@@ -1,24 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas.FiniteLimits
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLimitIdentities
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Transition
-import Mathlib.Analysis.Calculus.ContDiff.Defs
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLimitIdentities
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas.FiniteLimits
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Transition
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology Manifold Metric
 open scoped ContDiff NNReal
 open DifferentialGeometry.Geometry (pullbackMetricCoefficients)
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
-namespace GC.MetricGeometry
-
-private theorem contDiffOn_partialDiffeomorph_transition
-    {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M]
-    (a b : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞) :
-    ContDiffOn ℝ ∞ (fun u => b.symm (a u)) (a.trans b.symm).source :=
-  (a.trans b.symm).contMDiffOn_toFun.contDiffOn
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 theorem openPartialHomeomorph_limit_laws_of_radial_chart
     {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace X]
@@ -49,7 +46,7 @@ theorem openPartialHomeomorph_limit_laws_of_radial_chart
   refine ⟨Eventually.of_forall fun i x hx => ?_, Eventually.of_forall fun i v hv => ?_,
     Eventually.of_forall fun i y hy => ?_, ?_, ?_⟩
   · rw [hψs] at hx
-    exact hsub i x (ball_subset_ball hρr hx)
+    exact hsub i x (_root_.Metric.ball_subset_ball hρr hx)
   · have hv' : v ∈ (Φ i).source := hv
     rw [hΦs i] at hv'
     have h1 := hrad i v hv'
@@ -61,7 +58,7 @@ theorem openPartialHomeomorph_limit_laws_of_radial_chart
       exact h
     rw [← himage i ρ hρr] at hy'
     obtain ⟨w, hw, rfl⟩ := hy'
-    exact (Φ i).toOpenPartialHomeomorph.map_source (hsub i w (ball_subset_ball hρr hw))
+    exact (Φ i).toOpenPartialHomeomorph.map_source (hsub i w (_root_.Metric.ball_subset_ball hρr hw))
   · rw [hψs]
     exact hdom
   · rw [hψs]
@@ -164,7 +161,7 @@ theorem eventually_transition_regular_of_buffered_limit
   obtain ⟨s, _, _, hst, hbuf, hconv⟩ := hU
   refine ⟨?_, ⟨closedBall 0 s, isCompact_closedBall 0 s, hst.trans hψV, ?_⟩, ?_, ?_⟩
   · filter_upwards [hbuf] with i hi
-    exact ((contDiffOn_partialDiffeomorph_transition (Φa i) (Φd i)).mono
+    exact ((((Φa i).trans (Φd i).symm).contMDiffOn_toFun.contDiffOn).mono
       (subset_closure.trans hi.1)).of_le (by exact_mod_cast le_top)
   · filter_upwards [hbuf] with i hi
     exact fun x hx => hi.2 (subset_closure hx)
@@ -257,18 +254,23 @@ theorem exists_coefficient_and_transition_limits_of_countable_pieces
         ∀ D : Set E, IsCompact D → D ⊆ W j →
           MapCPConvergenceOn D K (fun i u => (Φ (tgt j) (σ i)).symm (Φ (src j) (σ i) u))
             ((ψ (src j)).trans (ψ (tgt j)).symm)) := by
+  have hsymm_all (a : ι) (i : ℕ) (u v w : E) :
+      pullbackMetricCoefficients (g i) (Φ a i) u v w =
+        pullbackMetricCoefficients (g i) (Φ a i) u w v := by
+    dsimp only [pullbackMetricCoefficients]
+    exact (g i).symm (Φ a i u) _ _
   have hsymm (a : ι) : ∀ᶠ i in atTop, ∀ u ∈ V a, ∀ v w : E,
       pullbackMetricCoefficients (g i) (Φ a i) u v w =
         pullbackMetricCoefficients (g i) (Φ a i) u w v :=
-    Eventually.of_forall fun i u _ _ _ => (g i).symm (Φ a i u) _ _
+    Eventually.of_forall fun i u _ v w => hsymm_all a i u v w
   obtain ⟨σ, b, hσ, hb, ht⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_normalized_atlas_finite_subsequence
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Atlas.exists_normalized_atlas_finite_subsequence
       K hK src tgt hV hW hWV (fun a i => pullbackMetricCoefficients (g i) (Φ a i))
       (fun j i u => (Φ (tgt j) i).symm (Φ (src j) i u))
       (fun j => ((ψ (src j)).trans (ψ (tgt j)).symm : E → E)) A
       hB hsymm hell hjets hΘ hbuffer hpull hT
   have hfin (a : ι) := limit_coefficient_symm_and_bounds (hb a).2
-    (fun i u _ _ => (g (σ i)).symm (Φ a (σ i) u) _ _) (hσ.tendsto_atTop.eventually (hell a))
+    (fun i u v w => hsymm_all a (σ i) u v w) (hσ.tendsto_atTop.eventually (hell a))
   exact ⟨σ, b, hσ, fun a => ⟨(hb a).1, (hfin a).1, (hfin a).2, (hb a).2⟩, ht⟩
 
 private theorem bilinearComp_identity_of_eventual_pullback
@@ -296,7 +298,7 @@ private theorem bilinearComp_identity_of_eventual_pullback
         (ContinuousLinearMap.bilinearComp_apply (C (k + N) (Θ (k + N) z))
           (fderiv ℝ (Θ (k + N)) z) (fderiv ℝ (Θ (k + N)) z) v w)
   have hident :=
-    DifferentialGeometry.CheegerGromovCompactness.bilinear_pullback_identity_of_mapCP_convergence
+    DifferentialGeometry.Analysis.Calculus.MapConvergence.bilinear_pullback_identity_of_mapCP_convergence
       (U := U) (V := V) (B := fun k => B (k + N)) (Binf := b)
       (C := fun k => C (k + N)) (Cinf := c) (Φ := fun k => Θ (k + N)) (Φinf := T) hU hV
       (fun D hD hDU => (hB D hD hDU).comp_subseq hshift)
@@ -357,4 +359,4 @@ theorem mapCPConvergenceOn_of_isOpen_sUnion_eq
     exact hQO
   exact mapCPConvergenceOn_of_isCompact_subset_sUnion hSo hloc hQ hQS
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

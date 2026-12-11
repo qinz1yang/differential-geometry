@@ -1,78 +1,55 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+public import DifferentialGeometry.Geometry.Neck.PositiveComponent
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.DeckCovering
+public import DifferentialGeometry.Topology.FundamentalGroup.RealProjective
+public import DifferentialGeometry.Topology.Homotopy.ProjectiveSpace
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology
 open Metric
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.RoundSphereQuotient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)] [NeZero n]
-
-theorem proj_injective_of_subsingleton_deckGroup
-    (D : RoundSphereQuotient E n) [Subsingleton D.Γ] :
-    Function.Injective D.proj := by
-  intro a b hab
-  obtain ⟨γ, hγ⟩ := D.proj_eq_imp a b hab
-  have hγ1 : γ = 1 := Subsingleton.elim γ 1
-  have hρ : D.ρ γ = 1 := by rw [hγ1, map_one]
-  have ha : sphereDiffeo (n := n) (D.ρ γ) a = a := by
-    rw [hρ]
-    apply Subtype.ext
-    simp
-  rw [ha] at hγ
-  exact hγ
-
-theorem proj_isLocalDiffeomorph_of_subsingleton_deckGroup
-    (D : RoundSphereQuotient E n) [Subsingleton D.Γ] :
-    IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ D.proj := by
-  classical
-  have hinj := D.proj_injective_of_subsingleton_deckGroup
-  intro a
-  let S := D.sectionAt (D.proj a)
-  let ψ : D.Q → sphere (0 : E) 1 := fun r =>
-    if hr : r ∈ S.baseNeighborhood then S.toSphere ⟨r, hr⟩ else a
-  have hψ : ∀ r ∈ (S.baseNeighborhood : Set D.Q), D.proj (ψ r) = r := by
-    intro r hr
-    dsimp only [ψ]
-    split_ifs with h
-    · exact S.toSphere_proj ⟨r, h⟩
-    · exact absurd hr h
-  have hψsmooth : ContMDiff (𝓡 n) (𝓡 n) ∞
-      (fun r : S.baseNeighborhood => S.toSphere r) := S.toSphere_contMDiff
-  refine ⟨{
-    toFun := D.proj
-    invFun := ψ
-    source := D.proj ⁻¹' (S.baseNeighborhood : Set D.Q)
-    target := (S.baseNeighborhood : Set D.Q)
-    map_source' := fun y hy => hy
-    map_target' := fun r hr => by
-      change D.proj (ψ r) ∈ (S.baseNeighborhood : Set D.Q)
-      rw [hψ r hr]
-      exact hr
-    left_inv' := fun y hy => hinj (hψ (D.proj y) hy)
-    right_inv' := fun r hr => hψ r hr
-    open_source := S.baseNeighborhood.isOpen.preimage D.proj_smooth.continuous
-    open_target := S.baseNeighborhood.isOpen
-    contMDiffOn_toFun := D.proj_smooth.contMDiffOn
-    contMDiffOn_invFun := by
-      intro r hr
-      apply ContMDiffAt.contMDiffWithinAt
-      rw [← contMDiffAt_subtype_iff (U := S.baseNeighborhood) (x := ⟨r, hr⟩)]
-      refine hψsmooth.contMDiffAt.congr_of_eventuallyEq (Filter.EventuallyEq.of_eq ?_)
-      funext z
-      dsimp only [ψ]
-      split_ifs with h
-      · exact congrArg (fun z : S.baseNeighborhood => S.toSphere z) (Subtype.ext rfl)
-      · exact absurd z.2 h }, ?_, ?_⟩
-  · exact S.mem_baseNeighborhood
-  · intro y hy
-    rfl
 
 noncomputable def sphereDiffeomorphOfSubsingletonDeckGroup
     (D : RoundSphereQuotient E n) [Subsingleton D.Γ] :
@@ -82,47 +59,30 @@ noncomputable def sphereDiffeomorphOfSubsingletonDeckGroup
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry (RealProjectiveThreeSpace)
 
 universe u
 
-private instance roundSphereFourFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem curvatureFormat_eq_vec4 {x : M} (v w : TangentSpace I3 x) :
-    (fun i : Fin 4 => ![v, w, w, v] i) = vec4 v w w v := by
-  funext i
-  fin_cases i <;> simp [vec4]
-
-theorem secLower_roundMetricSphereThree :
-    SecLower (M := Sphere 3)
-      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) 1 Set.univ := by
-  intro x _ v w
-  rw [one_mul, curvatureFormat_eq_vec4 v w,
-    ← metricRm04StandardAt_apply (I := 𝓡 3) (M := Sphere 3)
-      (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) x v w w v,
-    roundMetric_sec_value (E := EuclideanSpace ℝ (Fin 4)) (n := 3) x v w]
-  exact le_of_eq (by ring)
-
-def hasPositiveSecLowerBound (g : SmoothRiemannianMetric I3 M) (U : Set M) : Prop :=
+def hasPositiveSecLowerBound (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (U : Set M) : Prop :=
   ∃ c : ℝ, 0 < c ∧ SecLower g c U
 
 omit [SigmaCompactSpace M] in
 theorem hasPositiveSecLowerBound_iff_le_leastCurvatureOperatorEigenvalueAt
-    (g : SmoothRiemannianMetric I3 M)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M)
     (hdim : Module.finrank ℝ ThreeSpace = 3) (U : Set M) :
     hasPositiveSecLowerBound g U ↔ ∃ c : ℝ, 0 < c ∧ ∀ x ∈ U, c ≤
-      leastCurvatureOperatorEigenvalueAt (I := I3) g x
-        (metricAlgebraicCurvatureTensorAt (I := I3) (M := M) g x) := by
+      leastCurvatureOperatorEigenvalueAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g x
+        (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M) g x) := by
   constructor
   · rintro ⟨c, hc, h⟩
     exact ⟨c, hc, fun x hx =>
@@ -133,115 +93,85 @@ theorem hasPositiveSecLowerBound_iff_le_leastCurvatureOperatorEigenvalueAt
 theorem hasPositiveSecLowerBound_roundMetricSphereThree :
     hasPositiveSecLowerBound (M := Sphere 3)
       (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)) Set.univ :=
-  ⟨1, one_pos, secLower_roundMetricSphereThree⟩
-
-noncomputable def positiveComponentOfDiffeomorphSphereThree
-    (e : Diffeomorph (𝓡 3) I3 (Sphere 3) M ∞) :
-    PositiveComponent (M := M) Set.univ :=
-  PositiveComponent.sphere e.toPartialDiffeomorph rfl rfl
-
-noncomputable def realProjectiveThreePresentation :
-    ProjectivePresentation RealProjectiveThreeSpace :=
-  let D := realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 4))
-  { quotient := realProjectiveSpaceQuotientMap (E := EuclideanSpace ℝ (Fin 4))
-    smooth := D.contMDiff
-    onto := realProjectiveSpaceQuotientMap_surjective
-    fibers := fun a b => realProjectiveSpaceQuotientMap_eq_iff (x := a) (y := b)
-    local_diffeo := fun a => (D.mfderivToContinuousLinearEquiv (by simp) a).bijective }
-
-noncomputable def positiveComponentOfDiffeomorphProjective
-    (Z : Type u) [TopologicalSpace Z] [ChartedSpace ThreeSpace Z] [IsManifold I3 ∞ Z]
-    [T2Space Z] [CompactSpace Z] (P : ProjectivePresentation Z)
-    (e : Diffeomorph I3 I3 Z M ∞) :
-    PositiveComponent (M := M) Set.univ :=
-  PositiveComponent.projective Z P e.toPartialDiffeomorph rfl rfl
+  ⟨1, one_pos, Neck.secLower_roundMetricSphereThree⟩
 
 noncomputable def positiveComponentOfRoundSphereQuotient
     (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
-    (e : Diffeomorph (𝓡 3) I3 D.Q M ∞) :
-    PositiveComponent (M := M) Set.univ :=
-  PositiveComponent.sphere
-    ((D.sphereDiffeomorphOfSubsingletonDeckGroup).trans e).toPartialDiffeomorph rfl rfl
-
-theorem nonempty_positiveComponent_sphereThree :
-    Nonempty (PositiveComponent (M := Sphere 3) Set.univ) :=
-  ⟨positiveComponentOfDiffeomorphSphereThree
-    (Diffeomorph.refl (𝓡 3) (Sphere 3) ∞)⟩
+    (e : Diffeomorph (𝓡 3) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel D.Q M ∞) :
+    Neck.PositiveComponent (M := M) Set.univ :=
+  Geometry.Neck.PositiveComponent.sphere
+    ((D.sphereDiffeomorphOfSubsingletonDeckGroup).trans e).toPartialDiffeomorph
+      (by simp [Diffeomorph.toPartialDiffeomorph]) (by simp [Diffeomorph.toPartialDiffeomorph])
 
 theorem nonempty_positiveComponent_realProjectiveThree :
-    Nonempty (PositiveComponent (M := RealProjectiveThreeSpace) Set.univ) :=
-  ⟨positiveComponentOfDiffeomorphProjective RealProjectiveThreeSpace
-    realProjectiveThreePresentation (Diffeomorph.refl I3 RealProjectiveThreeSpace ∞)⟩
+    Nonempty (Neck.PositiveComponent (M := RealProjectiveThreeSpace) Set.univ) :=
+  ⟨Neck.positiveComponentOfDiffeomorphProjective RealProjectiveThreeSpace
+    DifferentialGeometry.Topology.ThreeManifold.realProjectiveThreePresentation (Diffeomorph.refl DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel RealProjectiveThreeSpace ∞)⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem exists_diffeomorph_sphereThree_of_sphericalSpaceFormQuotientModel
-    (P : SphericalSpaceFormQuotientModel I3 M) [Subsingleton P.quotient.Γ] :
-    Nonempty (Diffeomorph (𝓡 3) I3 (Sphere 3) M ∞) :=
-  ⟨(P.quotient.sphereDiffeomorphOfSubsingletonDeckGroup).trans P.equiv.symm⟩
-
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem nonempty_positiveComponent_of_sphericalSpaceFormQuotientModel
-    (P : SphericalSpaceFormQuotientModel I3 M) [Subsingleton P.quotient.Γ] :
-    Nonempty (PositiveComponent (M := M) Set.univ) :=
+    (P : SphericalSpaceFormQuotientModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) [Subsingleton P.quotient.Γ] :
+    Nonempty (Neck.PositiveComponent (M := M) Set.univ) :=
   ⟨positiveComponentOfRoundSphereQuotient P.quotient P.equiv.symm⟩
 
-omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem nonempty_positiveComponent_of_univ_eq {U : Set M} (h : Set.univ = U)
-    (hP : Nonempty (PositiveComponent (M := M) Set.univ)) :
-    Nonempty (PositiveComponent (M := M) U) :=
-  h ▸ hP
-
 omit [SigmaCompactSpace M] in
-theorem nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
-    {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)
+theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.nonempty_canonicalAlternative_positive_of_diffeomorph_sphereThree
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
     {eps C c : ℝ} {x : M} {t : ℝ}
     (hwhole : Set.univ = connectedComponent x)
-    (e : Diffeomorph (𝓡 3) I3 (Sphere 3) M ∞)
+    (e : Diffeomorph (𝓡 3) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Sphere 3) M ∞)
     (hQ : 0 < S.scalar t x) (hc : C⁻¹ ≤ c)
-    (h : ∀ y ∈ Set.univ, c ≤ leastCurvatureOperatorEigenvalueAt (I := I3)
-      (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) y
-      (metricAlgebraicCurvatureTensorAt (I := I3) (M := M)
-        (scaleMetric (I := I3) (S.scalar t x) hQ (S.base.metric t)) y)) :
-    Nonempty (CanonicalAlternative S eps C x t Set.univ) :=
+    (h : ∀ y ∈ Set.univ, c ≤ leastCurvatureOperatorEigenvalueAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
+      (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y
+      (metricAlgebraicCurvatureTensorAt (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)
+        (scaleMetric (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (S.scalar t x) hQ (S.metric t)) y)) :
+    Nonempty (CanonicalAlternative S D eps C x t Set.univ) :=
   canonicalAlternative_positive_of_scaleInvariant_lower_bound S hwhole
-    (positiveComponentOfDiffeomorphSphereThree e) hQ hc h
+    (Neck.positiveComponentOfDiffeomorphSphereThree e) hQ hc h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
+end
 
-section
+@[expose] public section
+
 set_option autoImplicit false
-
 noncomputable section
+open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
-open scoped Manifold ContDiff
+namespace DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-variable {Z M : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-  [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-def ProjectivePresentation.map (pr : ProjectivePresentation Z) (e : Z ≃ₘ⟮I3, I3⟯ M) :
-    ProjectivePresentation M where
-  quotient := e ∘ pr.quotient
-  smooth := e.contMDiff.comp pr.smooth
-  onto := e.surjective.comp pr.onto
-  fibers := fun a b => e.injective.eq_iff.trans (pr.fibers a b)
-  local_diffeo := by
-    intro a
-    rw [mfderiv_comp a (e.contMDiff.mdifferentiable (by simp) _)
-      (pr.smooth.mdifferentiable (by simp) a)]
-    exact (e.mfderivToContinuousLinearEquiv (by simp) (pr.quotient a)).bijective.comp (pr.local_diffeo a)
+universe u
 
-@[simp] theorem ProjectivePresentation.map_quotient (pr : ProjectivePresentation Z)
-    (e : Z ≃ₘ⟮I3, I3⟯ M) (a : Sphere 3) :
-    (pr.map e).quotient a = e (pr.quotient a) := rfl
+def finiteFundamentalGroupForcesTrivial : Prop :=
+  ∀ (M : Type u) [TopologicalSpace M] (m₀ : M),
+    Finite (FundamentalGroup M m₀) → Subsingleton (FundamentalGroup M m₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+theorem finiteFundamentalGroupForcesTrivial_false :
+    ¬ finiteFundamentalGroupForcesTrivial.{0} :=
+  fun h => DifferentialGeometry.Topology.not_subsingleton_fundamentalGroup_realProjectiveThree
+    (h RealProjectiveThree realProjectiveThreeBasepoint
+      DifferentialGeometry.Topology.finite_fundamentalGroup_realProjectiveThree)
+
+theorem exists_diffeomorph_sphereThree_of_subsingleton_deckGroup
+    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    (D : RoundSphereQuotient (EuclideanSpace ℝ (Fin 4)) 3) [Subsingleton D.Γ]
+    (e : Diffeomorph (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel D.Q M ∞) :
+    Nonempty (Diffeomorph (𝓡 3) ThreeManifold.CapCore.ThreeSpaceModel (Sphere 3) M ∞) :=
+  ⟨(RoundSphereQuotient.sphereDiffeomorphOfSubsingletonDeckGroup D).trans e⟩
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
-
 end

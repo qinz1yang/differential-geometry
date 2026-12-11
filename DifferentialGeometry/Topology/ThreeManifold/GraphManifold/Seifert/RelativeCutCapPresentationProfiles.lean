@@ -1,20 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationModels
+module
 
-/-!
-# Local model profiles for a concrete relative assembly
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationModels
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Order.Notation
 
-An actual compact map transports the old interior geometry without changing its model. Surface
-products supply the complementary native profile through their genuine circle fibrations.
--/
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem relativeCapHyperbolicProfile {C D : CompactCarrier.{u}}
     {U : TopologicalSpace.Opens C.Carrier} {V : TopologicalSpace.Opens D.Carrier}
@@ -29,4 +28,4 @@ theorem relativeCapHyperbolicProfile {C D : CompactCarrier.{u}}
       h.model = .hyperbolic :=
   ⟨transportInteriorGeometry e g, (relativeCapTransportInteriorGeometry_model e g).trans hg⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

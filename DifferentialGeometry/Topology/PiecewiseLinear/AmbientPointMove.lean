@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexComplex
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+
+public section
 
 open Set Topology
 

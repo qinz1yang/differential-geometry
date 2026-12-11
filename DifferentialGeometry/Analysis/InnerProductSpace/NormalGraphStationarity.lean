@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -65,9 +69,9 @@ theorem normal_equation_of_isMinOn_normal_graph
       norm_add_sq_eq_norm_sq_add_norm_sq_real horth
   have hlocal : IsMinOn (fun s => ‖s - u‖ ^ 2 + ‖g s - v‖ ^ 2) U t := by
     intro s hs
-    have hh : dist z (q t) ≤ dist z (q s) := hmin (hgraph s hs)
-    have ht0 : 0 ≤ dist z (q t) := dist_nonneg
-    have hs0 : 0 ≤ dist z (q s) := dist_nonneg
+    have : dist z (q t) ≤ dist z (q s) := hmin (hgraph s hs)
+    have : 0 ≤ dist z (q t) := dist_nonneg
+    have : 0 ≤ dist z (q s) := dist_nonneg
     change ‖t - u‖ ^ 2 + ‖g t - v‖ ^ 2 ≤ ‖s - u‖ ^ 2 + ‖g s - v‖ ^ 2
     rw [← hpyth t, ← hpyth s]
     nlinarith

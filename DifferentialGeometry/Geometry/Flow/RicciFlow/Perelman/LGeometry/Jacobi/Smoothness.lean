@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Regularized
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Regularized
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Set
-open scoped Manifold ContDiff Topology
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -20,25 +23,25 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lRegularizedJacobi_smooth
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (V : TangentSpace I x) :
     ContMDiffOn (𝓘(Real, E).prod 𝓘(Real, Real)) I.tangent ∞
       (fun p : E × Real =>
         (TotalSpace.mk' E (E := fun y : M => TangentSpace I y)
-          (lRegularizedCurve S T x p.1 p.2)
-          (lRegularizedJacobiField S T x p.1 V p.2) : TangentBundle I M))
-      (lRegularizedJointDom S T x) := by
+          (lRegularizedCurve S D T x p.1 p.2)
+          (lRegularizedJacobiField S D T x p.1 V p.2) : TangentBundle I M))
+      (lRegularizedJointDom S D T x) := by
   let J := 𝓘(Real, E).prod 𝓘(Real, Real)
-  let U := lRegularizedJointDom S T x
-  let F : E × Real → M := fun p => lRegularizedCurve S T x p.1 p.2
+  let U := lRegularizedJointDom S D T x
+  let F : E × Real → M := fun p => lRegularizedCurve S D T x p.1 p.2
   have hU : IsOpen U := lRegularizedJointDom_open S hS T x
   have hF : ContMDiffOn J I ∞ F U := lRegularizedCurve_smoothOn S hS T x
   have htm := hF.contMDiffOn_tangentMapWithin (m := ∞) le_rfl hU.uniqueMDiffOn
@@ -85,16 +88,16 @@ theorem lRegularizedJacobi_smooth
     (f := F) (p := p) (v := ((V : E), (0 : Real))) hdiff
   have hjoint :
       mfderiv J I F p ((V : E), (0 : Real)) =
-        lRegularizedJacobiField S T x p.1 V p.2 := by
+        lRegularizedJacobiField S D T x p.1 V p.2 := by
     have hzero : mfderiv 𝓘(Real, Real) I
         (fun z : Real => F (p.1, z)) p.2 (0 : Real) = 0 :=
       map_zero _
     rw [hzero, add_zero] at hsplit
     simpa only [F, lRegularizedJacobiField] using hsplit
   change TotalSpace.mk' E (E := fun y : M => TangentSpace I y)
-      (F p) (lRegularizedJacobiField S T x p.1 V p.2) =
+      (F p) (lRegularizedJacobiField S D T x p.1 V p.2) =
     tangentMapWithin J I F U
       (TotalSpace.mk' (E × Real) p ((V : E), (0 : Real)))
   simp only [tangentMapWithin, hwithin, hjoint]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

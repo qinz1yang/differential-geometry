@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.Symmetric
-import Mathlib.Analysis.Normed.Group.Quotient
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
-import Mathlib.Topology.LocallyConstant.Basic
+module
 
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.Symmetric
+public import Mathlib.Analysis.Normed.Group.Quotient
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.ODE.ExistUnique
+
+@[expose] public section
 
 noncomputable section
 
@@ -172,7 +176,7 @@ theorem _root_.ContinuousLinearMap.range_eq_on_Ioo_of_hasDerivAt_eq_comp
     let _ : FiniteDimensional ℝ S := by
       dsimp [S]
       infer_instance
-    let _ : IsClosed (S : Set G) := Submodule.closed_of_finiteDimensional S
+    let _ : IsClosed (S : Set G) := Submodule.isClosed_of_finiteDimensional S
     let Q : G →L[ℝ] G ⧸ S := S.mkQL
     let Z : ℝ → F →L[ℝ] G ⧸ S := fun τ => Q.comp (W τ)
     let R : ℝ → (F →L[ℝ] G ⧸ S) →L[ℝ] F →L[ℝ] G ⧸ S :=

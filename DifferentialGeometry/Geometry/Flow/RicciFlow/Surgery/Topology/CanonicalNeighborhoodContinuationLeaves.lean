@@ -1,34 +1,37 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-def CanonicalBoundsOn (ε C1 C2 qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (t₀ η : ℝ)
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.CanonicalBoundsOn (ε C1 C2 qcan τmin : ℝ) (Ctime Cgrad : ℝ≥0) (t₀ η : ℝ)
     (S : P.Carrier → ℝ → Prop) : Prop :=
   ∀ (y : P.Carrier) (t : ℝ), a < t → t₀ ≤ t → t < t₀ + η → t < s → qcan < G.flow.scalar t y →
     S y t →
     (τmin ≤ G.flow.scalar t y * (t - a) →
-      ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+      ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
     |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-    ∀ v : TangentSpace I3 y, |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+    ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y, |Evolution.Curvature.scalarDifferential G.flow t y v| ≤
       Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-        Real.sqrt ((G.flow.base.metric t).inner y v v)
+        Real.sqrt ((G.flow.metric t).inner y v v)
 
-theorem canonicalBoundsOn_of_cover {ε C1 C2 qcan τmin : ℝ} {Ctime Cgrad : ℝ≥0} {t₀ η₁ η₂ η₃ : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.canonicalBoundsOn_of_cover {ε C1 C2 qcan τmin : ℝ} {Ctime Cgrad : ℝ≥0} {t₀ η₁ η₂ η₃ : ℝ}
     {S₁ S₂ S₃ : P.Carrier → ℝ → Prop}
     (h₁ : G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η₁ S₁)
     (h₂ : G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η₂ S₂)
@@ -40,12 +43,12 @@ theorem canonicalBoundsOn_of_cover {ε C1 C2 qcan τmin : ℝ} {Ctime Cgrad : �
   have hall : ∀ y t, a < t → t₀ ≤ t → t < t₀ + min η₁ (min η₂ η₃) → t < s →
       qcan < G.flow.scalar t y →
       (τmin ≤ G.flow.scalar t y * (t - a) →
-        ∃ W : CanonicalWitness G.flow ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
+        ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) ε C1 C2 y t, W.capTubeHasNeckChart ε) ∧
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ Ctime * G.flow.scalar t y ^ 2 ∧
-      ∀ v : TangentSpace I3 y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        |Evolution.Curvature.scalarDifferential G.flow t y v| ≤
           Cgrad * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-            Real.sqrt ((G.flow.base.metric t).inner y v v) := by
+            Real.sqrt ((G.flow.metric t).inner y v v) := by
     intro y t hat ht₀ htη hts hR
     have hη₁ : t < t₀ + η₁ := htη.trans_le (by linarith [min_le_left η₁ (min η₂ η₃)])
     have hη₂ : t < t₀ + η₂ := htη.trans_le (by
@@ -113,42 +116,42 @@ theorem IsCanonicalCutoffRecordFamily.inv_two_mul_sq_lt_static_scale {H : Retain
   have hr : r < ρ₀ := by
     have h1 : p.delta (H.time i.succ) ^ 2 * p.neckRadius (H.time i.succ) ≤
         p.neckRadius (H.time i.succ) := by
-      have : p.delta (H.time i.succ) ^ 2 ≤ 1 := by nlinarith
-      nlinarith
+      have : p.delta (H.time i.succ) ^ 2 ≤ 1 := by nlinarith only [hdpos, hd1]
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right this hρpos.le
     exact hn.trans_le (h1.trans (hρ i))
   have hNlow : (ρ₀ ^ 2)⁻¹ < N := by
     rw [hsc]
-    exact inv_strictAnti₀ (pow_pos hnpos 2) (by nlinarith)
+    exact inv_strictAnti₀ (pow_pos hnpos 2) (by nlinarith only [hnpos, hr])
   have hNpos : 0 < N := (inv_pos.mpr (pow_pos (hnpos.trans hr) 2)).trans hNlow
   have hΛδα : p₀.recenterConstant * (records i).delta α ≤ 1 / 2 :=
-    (mul_le_mul_of_nonneg_left (hdα.trans (hδ i)) (by linarith)).trans hΛδ
+    (mul_le_mul_of_nonneg_left (hdα.trans (hδ i)) (by linarith only [hΛ])).trans hΛδ
   have hhalf : 1 / 2 ≤ S / N := by
     have := (abs_le.mp (hcmp.trans hΛδα)).1
-    linarith
+    linarith only [this]
   have hS : N / 2 ≤ S := by
     rw [le_div_iff₀ hNpos] at hhalf
-    linarith
+    linarith only [hhalf]
   have h2 : (2 * ρ₀ ^ 2)⁻¹ = (ρ₀ ^ 2)⁻¹ / 2 := by
     rw [mul_inv, div_eq_mul_inv]; ring
   rw [h2]
-  linarith
+  linarith only [hNlow, hS]
 
 def CapWindowPoint {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (k : Fin (H.eventCount + 1)) (y : (H.stage k).Carrier) (t Dcap θcap : ℝ) : Prop :=
   ∃ (j : Fin H.eventCount) (hl : j.succ ≤ k) (A : BackwardPointTrace H.toHistory j.succ k hl y)
-    (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+    (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
     A.point j.succ le_rfl hl = ((records j).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
       t - H.time j.succ ≤ θcap * (((records j).static b).neck.scale)⁻¹
 
 end RetainedCoreHistory
 
-def DeepContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def DeepContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε < 1 / 11 →
   ∃ (C1₀ C2₀ τ₀ : ℝ) (Ctime₀ Cgrad₀ : ℝ≥0), 1 ≤ C1₀ ∧ 1 ≤ C2₀ ∧ 0 < τ₀ ∧
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0),
     C1₀ ≤ C1 → C2₀ ≤ C2 → τ₀ ≤ τmin → Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
-  ∀ (κ : ℝ) (phi : ℝ → ℝ), 0 < κ → Perelman.AdmissiblePinchingFunction phi →
+  ∀ (κ : ℝ) (phi : ℝ → ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
   ∃ (θ q₀ δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
     0 < θ ∧ 0 < q₀ ∧ 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧ 0 < Dcap ∧
   ∀ qcan : ℝ, q₀ ≤ qcan →
@@ -185,12 +188,12 @@ def DeepContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop
           ∃ η : ℝ, 0 < η ∧ G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
             fun y t => θ ≤ G.flow.scalar t y * (t - H.time (Fin.last H.eventCount))
 
-def CapWindowContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def CapWindowContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε < 1 / 11 →
   ∃ (C1₀ C2₀ τ₀ : ℝ) (Ctime₀ Cgrad₀ : ℝ≥0), 1 ≤ C1₀ ∧ 1 ≤ C2₀ ∧ 0 < τ₀ ∧
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0),
     C1₀ ≤ C1 → C2₀ ≤ C2 → τ₀ ≤ τmin → Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
-  ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ Dcap θcap : ℝ), 0 < κ → Perelman.AdmissiblePinchingFunction phi →
+  ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ Dcap θcap : ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
     0 < θ → 0 < Dcap → θcap < 1 →
   ∃ (Rcap q₀ : ℝ) (mcap : ℕ), Dcap + 1 < Rcap ∧ 0 < q₀ ∧
   ∀ qcan : ℝ, q₀ ≤ qcan →
@@ -229,14 +232,14 @@ def CapWindowContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
           ∃ η : ℝ, 0 < η ∧ G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
             fun y t => H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap
 
-def CrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def CrossingContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∃ εbar : ℝ, 0 < εbar ∧
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε < 1 / 11 → ε ≤ εbar →
   ∃ (C1₀ C2₀ τ₀ : ℝ) (Ctime₀ Cgrad₀ : ℝ≥0), 1 ≤ C1₀ ∧ 1 ≤ C2₀ ∧ 0 < τ₀ ∧
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0),
     C1₀ ≤ C1 → C2₀ ≤ C2 → τ₀ ≤ τmin → Ctime₀ ≤ Ctime → Cgrad₀ ≤ Cgrad →
   ∀ (C1s C2s Cs : ℝ), 1 ≤ C1s → 1 ≤ C2s → 1 ≤ Cs →
-  ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ : ℝ), 0 < κ → Perelman.AdmissiblePinchingFunction phi → 0 < θ →
+  ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ : ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → 0 < θ →
   ∃ (Dcap θcap q₀ : ℝ) (mcap : ℕ), 0 < Dcap ∧ θcap < 1 ∧ 0 < q₀ ∧
   ∀ qcan : ℝ, q₀ ≤ qcan →
   ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
@@ -282,7 +285,7 @@ def CrossingContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : 
               ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap
 
 theorem canonicalNeighborhoodContinuation_of_deep_of_capWindow_of_crossing
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (hdeep : DeepContinuation P₀ g₀)
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) (hdeep : DeepContinuation P₀ g₀)
     (hcap : CapWindowContinuation P₀ g₀) (hcross : CrossingContinuation P₀ g₀) :
     CanonicalNeighborhoodContinuation P₀ g₀ := by
   obtain ⟨εbar, hεbar, hcross⟩ := hcross
@@ -363,6 +366,6 @@ theorem canonicalNeighborhoodContinuation_of_deep_of_capWindow_of_crossing
     · by_cases hc : H.CapWindowPoint records (Fin.last H.eventCount) y t Dx θcap
       · exact Or.inr (Or.inl hc)
       · exact Or.inr (Or.inr ⟨h, hc⟩)
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

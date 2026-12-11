@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X E Y ι : Type*} [MetricSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [MetricSpace Y] {p : X} {y : Y} {ε r : ℝ}
 
-theorem KleinerLottApprox.exists_exact_radius_unit_vector_lifts
+theorem exists_exact_radius_unit_vector_lifts
     (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : E), y)) ε)
     (hsegments : ∀ a b : X, ∃ c : Icc (0 : ℝ) 1 → X,
       Continuous c ∧ c ⟨0, by norm_num⟩ = a ∧ c ⟨1, by norm_num⟩ = b ∧
@@ -120,8 +124,7 @@ theorem KleinerLottApprox.exists_exact_radius_unit_vector_lifts
         |s * ‖v j - v l‖ - r * ‖v j - v l‖| := abs_add_three _ _ _
     _ < 27 * ε := by linarith
 
-
-theorem KleinerLottApprox.exists_exact_radius_signed_axis_lifts {k : ℕ}
+theorem exists_exact_radius_signed_axis_lifts {k : ℕ}
     (φ : KleinerLottApprox p
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), y)) ε)
     (hsegments : ∀ a b : X, ∃ c : Icc (0 : ℝ) 1 → X,
@@ -157,4 +160,4 @@ theorem KleinerLottApprox.exists_exact_radius_signed_axis_lifts {k : ℕ}
   · intro j
     simpa only [hsmul] using hamap j
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

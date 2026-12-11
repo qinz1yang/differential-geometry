@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -130,7 +136,7 @@ theorem norm_iteratedFDeriv_affine_normal_graph_remainder_le_scaled
       apply Finset.sum_le_sum
       intro i hi
       have hij : i ≤ j := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
-      have hlead : ‖iteratedFDeriv ℝ (i + 1) g (a + A z)‖ * ‖A‖ ^ i ≤
+      have : ‖iteratedFDeriv ℝ (i + 1) g (a + A z)‖ * ‖A‖ ^ i ≤
           ε * K ^ i * (R⁻¹) ^ i := by
         calc
           _ ≤ (ε * R * (R⁻¹) ^ (i + 1)) * K ^ i := by

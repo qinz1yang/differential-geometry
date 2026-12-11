@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.SlowScaleQuotient
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Metric.SlowScaleQuotient
+
+public section
 
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -81,4 +85,4 @@ theorem weak_edge_quotient_alternative {P ρ : X → ℝ} {K Λ : NNReal}
     have h2 := mul_le_mul_of_nonneg_right hΔ (hpos p).le
     nlinarith [mul_pos hΔ0 (hpos p)]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

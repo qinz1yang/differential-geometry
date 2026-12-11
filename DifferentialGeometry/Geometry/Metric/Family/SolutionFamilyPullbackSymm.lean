@@ -1,0 +1,89 @@
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.SolutionFamilyPullback
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross.Defs
+public import DifferentialGeometry.Geometry.Metric.SolutionBasic.Defs
+
+@[expose] public section
+
+section
+
+open DifferentialGeometry.RicciFlow
+
+noncomputable section
+
+open Set Function Filter Bundle Manifold
+open scoped Manifold Topology ContDiff ENNReal
+
+
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+
+
+section Pullback
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+
+variable [T2Space M] [T2Space N]
+variable [BoundarylessManifold I M] [BoundarylessManifold J N]
+
+end Pullback
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+
+
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+
+end
+
+end
+section
+
+set_option autoImplicit false
+
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+
+variable {E F H G M N : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [TopologicalSpace H] [TopologicalSpace G]
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
+  {D : Analysis.TimeInterval.RealTimeInterval}
+
+@[simp] theorem pullback_symm
+    (S : SolutionFamily (I := J) (M := N)) (Φ : M ≃ₘ⟮I, J⟯ N) :
+    (S.pullback Φ).pullback Φ.symm = S := by
+  cases S with
+  | mk metric =>
+    unfold SolutionFamily.pullback
+    congr 1
+    funext t
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, Φ.symm_trans_self,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
+
+end DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily
+
+end

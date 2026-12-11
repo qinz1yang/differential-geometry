@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+module
+
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+public import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,14 +19,14 @@ include I
 theorem finiteHomologyType_of_compact_boundaryless_manifold (K : Type) [Field K] :
     finiteHomologyType K (TopCat.of M) := by
   cases subsingleton_or_nontrivial E
-  · exact finiteHomologyType_of_subsingleton_model K I M
+  · exact DifferentialGeometry.Topology.Manifold.finiteHomologyType_of_subsingleton_model K I M
   · obtain ⟨_,_,_,_,_,hχ⟩ := DifferentialGeometry.Morse.exists_morse_eulerChar I (M := M)
     exact (hχ K).1
 
 theorem eulerChar_eq_of_compact_boundaryless_manifold
     (K L : Type) [Field K] [Field L] : eulerChar K (TopCat.of M) = eulerChar L (TopCat.of M) := by
   cases subsingleton_or_nontrivial E
-  · exact (eulerChar_of_subsingleton_model K I M).trans (eulerChar_of_subsingleton_model L I M).symm
+  · exact (DifferentialGeometry.Topology.Manifold.eulerChar_of_subsingleton_model K I M).trans (DifferentialGeometry.Topology.Manifold.eulerChar_of_subsingleton_model L I M).symm
   · obtain ⟨_,_,_,_,_,hχ⟩ := DifferentialGeometry.Morse.exists_morse_eulerChar I (M := M)
     exact (hχ K).2.trans (hχ L).2.symm
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeckScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TruncatedNeckScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,9 +12,10 @@ noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness (metricScalarAt_restrictOpen)
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction (metricScalarAt_restrictOpen)
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -20,18 +25,18 @@ def HasStrongNeckAt (eps : ℝ) (v : Icc (0 : ℝ) H.horizon) (p : (H.stageAt v)
   ∃ (s : ℝ) (G : (H.stage (H.activeStage v)).IncomingSlab (H.time (H.activeStage v)) s),
     (v : ℝ) < s ∧
     (∀ τ ∈ Icc (H.time (H.activeStage v)) (v : ℝ),
-      G.flow.base.metric τ = H.stageMetric (H.activeStage v) τ) ∧
+      G.flow.metric τ = H.stageMetric (H.activeStage v) τ) ∧
     H.HistoryStrongNeck (H.activeStage v) G eps p v
 
 theorem metricScalarAt_backwardSurvivor_eq_stageMetric {first k : Fin (H.eventCount + 1)}
     (hle : first ≤ k) {s t : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
-    (hG : ∀ τ ∈ Icc (H.time k) t, G.flow.base.metric τ = H.stageMetric k τ)
-    (gflow : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first k hle))
+    (hG : ∀ τ ∈ Icc (H.time k) t, G.flow.metric τ = H.stageMetric k τ)
+    (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.backwardSurvivorDomain first k hle))
     (hslab : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (H.time j.castSucc) (H.time j.succ),
         gflow τ = H.backwardSurvivorSlabMetric first k hle j hf hl τ)
     (hterm : ∀ τ ∈ Ico (H.time k) s,
-      gflow τ = (G.flow.base.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle))
+      gflow τ = (G.flow.metric τ).restrictOpen (H.backwardSurvivorDomain first k hle))
     (m : Fin (H.eventCount + 1)) (hfm : first ≤ m) (hmk : m ≤ k) {v : ℝ}
     (hv : v ∈ H.stageDomain m) (hvt : v ≤ t) (hvs : v < s)
     (z : H.backwardSurvivorDomain first k hle) :
@@ -68,7 +73,7 @@ theorem exists_backwardPointTrace_scalar_bounds_of_hasStrongNeckAt {eps : ℝ}
     0 < metricScalarAt (H.stageMetric (H.activeStage t) t) y ∧
     ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t),
       (a : ℝ) = t - (5 * metricScalarAt (H.stageMetric (H.activeStage t) t) y)⁻¹ ∧
-      ∃ A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y,
+      ∃ A : Surgery.Topology.BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y,
         ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
           |(metricScalarAt (H.stageMetric (H.activeStage t) t) y)⁻¹ *
               metricScalarAt (H.stageMetric (H.activeStage v) v)
@@ -80,13 +85,12 @@ theorem exists_backwardPointTrace_scalar_bounds_of_hasStrongNeckAt {eps : ℝ}
   let k := H.activeStage t
   let U := H.backwardSurvivorDomain first k hle
   have : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
   have htk : H.time k ≤ t := H.activeStage_time_le t
-  let S' : SolutionOn (I := ThreeModel) (M := U)
-      (RealTimeInterval.closedOpen (H.time first) s hfs) := { base := { metric := gflow } }
+  let S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U) := { metric := gflow }
   have hS'scalar (v : ℝ) : S'.scalar v z = metricScalarAt (gflow v) z := rfl
   have hGt : G.flow.scalar t z.val = metricScalarAt (H.stageMetric k t) z.val := by
-    change metricScalarAt (G.flow.base.metric t) z.val = _
+    change metricScalarAt (G.flow.metric t) z.val = _
     rw [hG t ⟨htk, le_rfl⟩]
   have hQ' : S'.scalar t z = G.flow.scalar t z.val := by
     rw [hS'scalar, hterm t ⟨htk, hts⟩, metricScalarAt_restrictOpen]
@@ -131,4 +135,4 @@ theorem exists_backwardPointTrace_scalar_bounds_of_hasStrongNeckAt {eps : ℝ}
   rw [htime] at hmain
   exact hmain
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

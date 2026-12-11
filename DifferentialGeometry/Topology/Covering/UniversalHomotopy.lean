@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Covering.UniversalMap
+module
+
+public import DifferentialGeometry.Topology.Covering.UniversalMap
+
+@[expose] public section
 
 noncomputable section
 
 open scoped unitInterval
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [LocallyPathConnectedSpace Y] [SemilocallySimplyConnectedSpace Y]
@@ -70,7 +74,7 @@ theorem mapHomotopy_smul (H : f.Homotopy g) (x₀ : X)
         @deckAct Y _ ⟨f x₀⟩ (FundamentalGroup.map f x₀ a)
           (mapHomotopy H x₀ (0, p))
       rw [mapHomotopy_zero, mapHomotopy_zero]
-      exact map_smul f x₀ a p)
+      exact UniversalCover.map_smul f x₀ a p)
   exact congrFun h t
 
 def mapHomotopyEndpoint (H : f.Homotopy g) (x₀ : X) :
@@ -117,4 +121,4 @@ theorem mapHomotopyEndpoint_smul (H : f.Homotopy g) (x₀ : X)
       FundamentalGroup.map f x₀ a • mapHomotopyEndpoint H x₀ p :=
   mapHomotopy_smul H x₀ a 1 p
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

@@ -1,30 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
-import Mathlib.Analysis.Calculus.MeanValue
+module
 
-/-!
-# Smooth approximation with Lipschitz control along a `C¹` family of curves (W-SUB, A)
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 
-The "C¹ control" of the external review of the finite soul (§8) for the smooth replacement of a
-compact `C^k` hypersurface (blueprint LFR47, design risk R7). Let `Ψ : S × ℝ → M` be `C¹` on
-`S × (-c, c)` with `S` a compact `C¹` manifold (the fibres `τ ↦ Ψ (s, τ)` are the normal lines of
-a tube), and let `g` be `C¹` on an open `U ⊇ Ψ (S × [-a, a])`, `a < c`.
-
-* `differentiableAt_fibre`, `exists_bound_deriv_fibre`: the fibre curves of a `C¹` map
-  `S × ℝ → F` into a normed space are differentiable, with derivative bounded uniformly on
-  `S × [-a, a]` (chart-local bound and compactness).
-* `exists_smooth_approx_fibre_lipschitz`: for every `η > 0` there is a globally smooth `f : M → ℝ`
-  with `|f - g| < η` on `Ψ (S × [-a, a])` and `f - g` `η`-Lipschitz along every fibre on `[-a, a]`.
-
-Route: a smooth embedding `e` into `ℝ^m` with a smooth retraction `r` near the compact set
-(`exists_contMDiff_embedding_retraction_near_isCompact`); the `C¹` function `χ · (g ∘ r)` on `ℝ^m`
-(cutoff `χ = 1` near `e (Ψ (S × [-a, a]))`) is mollified with uniform `C¹` convergence; `f = g_j ∘ e`.
-Along a fibre, `f - g = (g_j - χ · (g ∘ r)) ∘ (e ∘ Ψ (s, ·))`, so the mean value theorem and the
-uniform bound on `∂_t (e ∘ Ψ)` give the Lipschitz estimate.
--/
+public section
 
 set_option autoImplicit false
 
@@ -33,16 +15,15 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES]
   {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS}
   {S : Type*} [TopologicalSpace S] [ChartedSpace HS S]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The fibre curves of a `C¹` map on `S × (-c, c)` are differentiable. -/
 theorem differentiableAt_fibre {Ψ : S × ℝ → F} {c : ℝ}
     (hΨ : ContMDiffOn (IS.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) 1 Ψ (univ ×ˢ Ioo (-c) c)) (s : S) {t : ℝ}
     (ht : t ∈ Ioo (-c) c) : DifferentiableAt ℝ (fun τ => Ψ (s, τ)) t := by
@@ -52,7 +33,6 @@ theorem differentiableAt_fibre {Ψ : S × ℝ → F} {c : ℝ}
     h1.comp t (contMDiffAt_const.prodMk contMDiffAt_id)
   exact (contMDiffAt_iff_contDiffAt.mp h2).differentiableAt (by simp)
 
-/-- The chart representation `(u, τ) ↦ Ψ (φ⁻¹ u, τ)` of a `C^n` map on `S × ℝ` is `C^n`. -/
 theorem contDiffAt_chartRep_prod [IS.Boundaryless] {n : ℕ∞} {Ψ : S × ℝ → F} {s₀ : S} {t₀ : ℝ}
     (hΨ : ContMDiffAt (IS.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) n Ψ (s₀, t₀)) :
     ContDiffAt ℝ n (fun q : ES × ℝ => Ψ ((extChartAt IS s₀).symm q.1, q.2))
@@ -62,8 +42,6 @@ theorem contDiffAt_chartRep_prod [IS.Boundaryless] {n : ℕ∞} {Ψ : S × ℝ �
     PartialEquiv.refl_symm, ModelWithCorners.range_eq_univ, contDiffWithinAt_univ] at h2
   exact h2
 
-/-- **Uniform bound on the fibre derivative** of a `C¹` map `S × (-c, c) → F` over `S × [-a, a]`,
-`S` compact. -/
 theorem exists_bound_deriv_fibre [IS.Boundaryless] [CompactSpace S]
     {Ψ : S × ℝ → F} {a c : ℝ} (hac : a < c)
     (hΨ : ContMDiffOn (IS.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) 1 Ψ (univ ×ˢ Ioo (-c) c)) :
@@ -117,7 +95,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **A: smooth approximation with `C⁰` control and Lipschitz control along the fibres.** -/
 theorem exists_smooth_approx_fibre_lipschitz [IS.Boundaryless] [CompactSpace S] {g : M → ℝ} {U : Set M} (hU : IsOpen U) (hg : ContMDiffOn I 𝓘(ℝ, ℝ) 1 g U)
     {Ψ : S × ℝ → M} {a c : ℝ} (hac : a < c)
     (hΨ : ContMDiffOn (IS.prod 𝓘(ℝ, ℝ)) I 1 Ψ (univ ×ˢ Ioo (-c) c))
@@ -145,9 +122,8 @@ theorem exists_smooth_approx_fibre_lipschitz [IS.Boundaryless] [CompactSpace S] 
       rw [hKe] at this
       exact absurd this (notMem_empty _)
   obtain ⟨N, m, e, r, V, hKN, he, -, -, -, hV, heV, hr, hre⟩ :=
-    DifferentialGeometry.Geometry.exists_contMDiff_embedding_retraction_near_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_contMDiff_embedding_retraction_near_isCompact
       (I := I) hKc hKne
-  -- `g ∘ r` is `C¹` on an open set around `e (K)`
   set V' := V ∩ r ⁻¹' U with hV'def
   have hV' : IsOpen V' := hr.continuousOn.isOpen_inter_preimage hV hU
   have heKV' : e '' K ⊆ V' := by
@@ -181,7 +157,6 @@ theorem exists_smooth_approx_fibre_lipschitz [IS.Boundaryless] [CompactSpace S] 
     (hgs j).of_le (by exact_mod_cast le_top)
   have hGconv : MapCPConvergenceOn univ 1 gs G :=
     mapCPConvergenceOn_of_tendstoUniformly hgs1 hG fun j hj => (hconv j hj).tendstoUniformlyOn
-  -- the uniform bound on the fibre derivative of `e ∘ Ψ`
   have hΨe : ContMDiffOn (IS.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 1
       (fun p => e (Ψ p)) (univ ×ˢ Ioo (-c) c) :=
     (he.of_le (by exact_mod_cast le_top)).comp_contMDiffOn hΨ
@@ -233,4 +208,4 @@ theorem exists_smooth_approx_fibre_lipschitz [IS.Boundaryless] [CompactSpace S] 
   rw [Real.norm_eq_abs, Real.norm_eq_abs] at hmvt
   exact hmvt.trans (mul_le_mul_of_nonneg_right hεB (abs_nonneg _))
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

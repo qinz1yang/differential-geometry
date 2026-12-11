@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialPairImage
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialPairImage
+
+public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
-import DifferentialGeometry.Topology.Homology.SphereGenerator
+module
+
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+public import DifferentialGeometry.Topology.Homology.SphereHurewicz
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,6 @@ theorem surjective_sphereHurewicz_iff_forall_exists_map_eq [SimplyConnectedSpace
   · rintro h y
     obtain ⟨f, hf⟩ := h y
     exact ⟨ZerothHomotopy.mk f, hf⟩
-
 
 theorem forall_sphereHurewicz_eq_zero_iff_forall_freeSphereHomologyImage_eq_zero
     [SimplyConnectedSpace X] (n : ℕ) (x : X)
@@ -145,7 +148,6 @@ theorem sphereHurewicz_zpow_of_additive (n : ℕ) (x : X)
   · rw [hm, zpow_natCast, hnat m]
   · rw [hm, zpow_neg, zpow_natCast, hinv (a ^ m), hnat m, neg_zsmul]
 
-
 private def sphereHurewiczRange (n : ℕ) (x : X)
     (c : integralSingularHomology (n + 1) (liftedHomotopySphere.{u} n))
     (hmul : ∀ a b : HomotopyGroup (Fin (n + 1)) X x,
@@ -202,7 +204,6 @@ theorem surjective_sphereHurewicz_iff_closure_range_eq_top_of_additive [SimplyCo
       exact AddSubgroup.mem_top y
     exact (AddSubgroup.closure_le (sphereHurewiczRange n x c hmul)).mpr
       (by rintro _ ⟨a, rfl⟩; exact ⟨a, rfl⟩) hy
-
 
 theorem exists_sphereHurewicz_eq_sum_zsmul_of_additive [SimplyConnectedSpace X]
     (n : ℕ) [Nontrivial (Fin (n + 1))] (x : X)

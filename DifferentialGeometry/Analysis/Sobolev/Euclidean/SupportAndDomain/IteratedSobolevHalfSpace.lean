@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+module
 
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace.Defs
+public import Mathlib.Geometry.Manifold.Instances.Real
+
+public section
 
 noncomputable section
 
@@ -18,12 +22,6 @@ namespace Euclidean
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-def closedHalfSpace : Set E := {y : E | 0 ≤ y 0}
-
-def openHalfSpace : Set E := {y : E | 0 < y 0}
-
-def boundaryHyperplane : Set E := {y : E | y 0 = 0}
 
 @[simp] lemma closedHalfSpace_def :
     closedHalfSpace (d := d) = {y : E | 0 ≤ y 0} := rfl
@@ -118,8 +116,6 @@ theorem volume_boundaryHyperplane_eq_zero [NeZero d] :
   rw [h_one] at h_eval
   exact one_ne_zero (h_proj_zero.symm.trans h_eval).symm
 
-def interiorHalfSpace (Ω : Set E) : Set E := Ω ∩ openHalfSpace
-
 @[simp] lemma interiorHalfSpace_def (Ω : Set E) :
     interiorHalfSpace (d := d) Ω = Ω ∩ openHalfSpace := rfl
 
@@ -128,9 +124,6 @@ theorem interiorHalfSpace_subset (Ω : Set E) :
 
 theorem interiorHalfSpace_subset_openHalfSpace (Ω : Set E) :
     interiorHalfSpace (d := d) Ω ⊆ openHalfSpace := inter_subset_right
-
-def IsHalfSpaceRelOpen (Ω : Set E) : Prop :=
-  ∃ U : Set E, IsOpen U ∧ Ω = U ∩ closedHalfSpace
 
 theorem IsHalfSpaceRelOpen.of_isOpen_subset_open
     {Ω : Set E} (hΩ : IsOpen Ω) (hsub : Ω ⊆ openHalfSpace) :
@@ -209,9 +202,6 @@ theorem volume_restrict_interiorHalfSpace_eq [NeZero d]
       (volume : Measure E).restrict (interiorHalfSpace (d := d) Ω) :=
   MeasureTheory.Measure.restrict_congr_set (ae_eq_interiorHalfSpace hΩ)
 
-def MemWkpHalfSpace (k : ℕ) (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) : Prop :=
-  MemWkp (d := d) k p u (interiorHalfSpace Ω)
-
 @[simp] lemma MemWkpHalfSpace_def
     (k : ℕ) (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) :
     MemWkpHalfSpace (d := d) k p u Ω ↔
@@ -228,7 +218,7 @@ theorem MemWkpHalfSpace.zero_iff_memLp
     {p : ℝ≥0∞} {Ω : Set E} {u : E → ℝ} :
     MemWkpHalfSpace (d := d) 0 p u Ω ↔
       MemLp u p ((volume : Measure E).restrict (interiorHalfSpace Ω)) :=
-  MemWkp.zero_iff_memLp
+  MemWkp_zero p u (interiorHalfSpace Ω)
 
 omit [NeZero d] in
 theorem MemWkpHalfSpace.zero_iff_memLp_of_relOpen [NeZero d]
@@ -328,9 +318,6 @@ theorem MemWkpHalfSpace_congr_ae_of_carrier [NeZero d]
     MemWkpHalfSpace (d := d) k p u Ω ↔ MemWkpHalfSpace (d := d) k p v Ω := by
   rw [volume_restrict_interiorHalfSpace_eq hΩ] at huv
   exact MemWkpHalfSpace_congr_ae (d := d) hp hΩ huv
-
-def wkpNormHalfSpace (k : ℕ) (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) : ℝ≥0∞ :=
-  iteratedWeakSobolevNorm (d := d) k p u (interiorHalfSpace Ω)
 
 @[simp] lemma wkpNormHalfSpace_def
     (k : ℕ) (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) :
@@ -441,11 +428,11 @@ theorem partialDerivWithin_interiorHalfSpace_eq_partialDeriv
     {Ω : Set E} (hΩ : IsHalfSpaceRelOpen (d := d) Ω)
     (i : Fin (Module.finrank ℝ E)) (u : E → ℝ) {y : E}
     (hy : y ∈ interiorHalfSpace Ω) :
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.partialDerivWithin
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.partialDerivWithin
         (interiorHalfSpace Ω) i u y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
         i u y :=
-  Integral.DivergenceTheorem.WithBoundary.partialDerivWithin_eq_partialDeriv_of_isOpen
+  Integration.DivergenceTheorem.WithBoundary.Divergence.partialDerivWithin_eq_partialDeriv_of_isOpen
     (interiorHalfSpace_isOpen hΩ) hy
 
 section EuclideanHalfSpaceChartTargets

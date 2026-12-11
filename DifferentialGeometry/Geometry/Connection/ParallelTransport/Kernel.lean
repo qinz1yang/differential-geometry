@@ -1,63 +1,16 @@
-import DifferentialGeometry.Bundle.SmoothSubbundle.Range
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Tensor.Alternating.Contraction
-import DifferentialGeometry.Tensor.Alternating.ContractionSubbundle
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
+public import DifferentialGeometry.Geometry.TensorField.Alternating.ContractionSubbundle
+public import DifferentialGeometry.Analysis.LinearAlgebra.Intertwining
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-
-namespace LinearEquiv
-
-variable {V W : Type*} [AddCommGroup V] [Module ℝ V]
-  [AddCommGroup W] [Module ℝ W]
-  {source : V →ₗ[ℝ] V} {target : W →ₗ[ℝ] W}
-
-private theorem map_ker_eq_ker_of_intertwining (e : V ≃ₗ[ℝ] W)
-    (h : e.toLinearMap.comp source =
-      target.comp e.toLinearMap) :
-    Submodule.map e.toLinearMap source.ker = target.ker := by
-  apply le_antisymm
-  · rintro y ⟨v, hv, rfl⟩
-    apply LinearMap.mem_ker.mpr
-    have hz := congrArg (fun L : V →ₗ[ℝ] W => L v) h
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.mem_ker.mp hv] at hz
-    simpa using hz.symm
-  · intro y hy
-    let v : V := e.symm y
-    have hv : source v = 0 := by
-      apply e.injective
-      have hmapv : e v = y := by simp [v]
-      calc
-        e (source v) = target (e v) := by
-          simpa [LinearMap.comp_apply] using
-            congrArg (fun L : V →ₗ[ℝ] W => L v) h
-        _ = target y := by rw [hmapv]
-        _ = 0 := LinearMap.mem_ker.mp hy
-        _ = e 0 := by simp
-    exact ⟨v, hv, by simp [v]⟩
-
-private theorem map_range_eq_range_of_intertwining (e : V ≃ₗ[ℝ] W)
-    (h : e.toLinearMap.comp source =
-      target.comp e.toLinearMap) :
-    Submodule.map e.toLinearMap source.range = target.range := by
-  apply le_antisymm
-  · rintro y ⟨v, ⟨z, rfl⟩, rfl⟩
-    refine ⟨e z, ?_⟩
-    have hz := congrArg (fun L : V →ₗ[ℝ] W => L z) h
-    simpa [LinearMap.comp_apply] using hz.symm
-  · intro y hy
-    rcases hy with ⟨w, rfl⟩
-    let z : V := e.symm w
-    refine ⟨source z, ⟨z, rfl⟩, ?_⟩
-    have hz := congrArg (fun L : V →ₗ[ℝ] W => L z) h
-    simpa [z, LinearMap.comp_apply] using hz
-
-end LinearEquiv
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -78,16 +31,18 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 theorem map_ker_eq_ker (h : LinearIsometryKernelIntertwining V W source target) :
     Submodule.map h.map.toLinearMap source.ker = target.ker := by
-  exact h.map.toLinearEquiv.map_ker_eq_ker_of_intertwining h.intertwining
+  exact h.map.toLinearEquiv.map_ker_eq_ker_of_comp_eq
+    source.toLinearMap target.toLinearMap h.intertwining
 
 theorem finrank_ker_eq (h : LinearIsometryKernelIntertwining V W source target) :
-    Module.finrank ℝ source.ker = Module.finrank ℝ target.ker := by
-  rw [← h.map_ker_eq_ker]
-  exact (Submodule.equivMapOfInjective h.map.toLinearMap h.map.injective source.ker).finrank_eq
+    Module.finrank ℝ source.ker = Module.finrank ℝ target.ker :=
+  h.map.toLinearEquiv.finrank_ker_eq_of_comp_eq
+    source.toLinearMap target.toLinearMap h.intertwining
 
 theorem map_range_eq_range (h : LinearIsometryKernelIntertwining V W source target) :
     Submodule.map h.map.toLinearMap source.range = target.range := by
-  exact h.map.toLinearEquiv.map_range_eq_range_of_intertwining h.intertwining
+  exact h.map.toLinearEquiv.map_range_eq_range_of_comp_eq
+    source.toLinearMap target.toLinearMap h.intertwining
 
 end LinearIsometryKernelIntertwining
 
@@ -239,54 +194,44 @@ theorem fixed_kernel_transport (h : UhlenbeckKernelTransfer V base fixedOperator
     (x : X) :
     Submodule.map (P.transport base x).toLinearMap fixedOperator.ker =
       (physicalOperator x).ker := by
-  exact (P.transport base x).toLinearEquiv.map_ker_eq_ker_of_intertwining
-    (h.baseIntertwining x)
+  exact (P.transport base x).toLinearEquiv.map_ker_eq_ker_of_comp_eq
+    fixedOperator.toLinearMap (physicalOperator x).toLinearMap (h.baseIntertwining x)
 
 theorem physical_kernel_transport (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x y : X) :
     Submodule.map (P.transport x y).toLinearMap (physicalOperator x).ker =
       (physicalOperator y).ker := by
-  exact (P.transport x y).toLinearEquiv.map_ker_eq_ker_of_intertwining
+  exact (P.transport x y).toLinearEquiv.map_ker_eq_ker_of_comp_eq
+    (physicalOperator x).toLinearMap (physicalOperator y).toLinearMap
     (h.pathIntertwining x y)
 
 theorem fixed_range_transport (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x : X) :
     Submodule.map (P.transport base x).toLinearMap fixedOperator.range =
       (physicalOperator x).range := by
-  exact (P.transport base x).toLinearEquiv.map_range_eq_range_of_intertwining
-    (h.baseIntertwining x)
+  exact (P.transport base x).toLinearEquiv.map_range_eq_range_of_comp_eq
+    fixedOperator.toLinearMap (physicalOperator x).toLinearMap (h.baseIntertwining x)
 
 theorem physical_range_transport (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x y : X) :
     Submodule.map (P.transport x y).toLinearMap (physicalOperator x).range =
       (physicalOperator y).range := by
-  exact (P.transport x y).toLinearEquiv.map_range_eq_range_of_intertwining
+  exact (P.transport x y).toLinearEquiv.map_range_eq_range_of_comp_eq
+    (physicalOperator x).toLinearMap (physicalOperator y).toLinearMap
     (h.pathIntertwining x y)
 
 theorem physical_kernel_finrank_eq (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x : X) :
-    Module.finrank ℝ fixedOperator.ker = Module.finrank ℝ (physicalOperator x).ker := by
-  calc
-    Module.finrank ℝ fixedOperator.ker =
-        Module.finrank ℝ (Submodule.map (P.transport base x).toLinearMap fixedOperator.ker) := by
-      exact (Submodule.equivMapOfInjective (P.transport base x).toLinearMap
-        (P.transport base x).injective fixedOperator.ker).finrank_eq
-    _ = Module.finrank ℝ (physicalOperator x).ker := by
-      exact congrArg (fun S : Submodule ℝ (V x) => Module.finrank ℝ S)
-        (fixed_kernel_transport (V := V) h x)
+    Module.finrank ℝ fixedOperator.ker = Module.finrank ℝ (physicalOperator x).ker :=
+  (P.transport base x).toLinearEquiv.finrank_ker_eq_of_comp_eq
+    fixedOperator.toLinearMap (physicalOperator x).toLinearMap (h.baseIntertwining x)
 
 theorem physical_range_finrank_eq (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P)
     (x : X) :
     Module.finrank ℝ fixedOperator.range =
-      Module.finrank ℝ (physicalOperator x).range := by
-  calc
-    Module.finrank ℝ fixedOperator.range =
-        Module.finrank ℝ (Submodule.map (P.transport base x).toLinearMap fixedOperator.range) := by
-      exact (Submodule.equivMapOfInjective (P.transport base x).toLinearMap
-        (P.transport base x).injective fixedOperator.range).finrank_eq
-    _ = Module.finrank ℝ (physicalOperator x).range := by
-      exact congrArg (fun S : Submodule ℝ (V x) => Module.finrank ℝ S)
-        (fixed_range_transport (V := V) h x)
+      Module.finrank ℝ (physicalOperator x).range :=
+  (P.transport base x).toLinearEquiv.finrank_range_eq_of_comp_eq
+    fixedOperator.toLinearMap (physicalOperator x).toLinearMap (h.baseIntertwining x)
 
 theorem physical_kernel_is_transport_invariant
     (h : UhlenbeckKernelTransfer V base fixedOperator physicalOperator P) :
@@ -360,30 +305,13 @@ attribute [local instance] DifferentialGeometry.seminormedAddCommGroupTangentSpa
 attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 
-local instance tangentT2Space (x : M) : T2Space (TangentSpace I x) :=
-  FiberBundle.t2Space E (TangentSpace I) x
-
-local instance tangentFiberBundle :
-    FiberBundle E (TangentSpace I : M → Type _) :=
-  TangentSpace.fiberBundle (I := I) (M := M)
-
-local instance tangentVectorBundle :
-    VectorBundle ℝ E (TangentSpace I : M → Type _) :=
-  TangentSpace.vectorBundle (I := I) (M := M)
-
-local instance tangentSmoothVectorBundle :
-    ContMDiffVectorBundle ∞ E (TangentSpace I : M → Type _) I := by
-  have h : IsManifold I ∞ M := inferInstance
-  have : IsManifold I (∞ + 1) M := h
-  exact TangentBundle.contMDiffVectorBundle (I := I) (M := M)
-
 def IsParallelSubmoduleFamily [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     (S : ∀ x : M, Submodule ℝ (TangentSpace I x)) : Prop :=
   ∀ (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b),
     Submodule.map
-      (Riemannian.Variation.parallelTransportLinearEquivBetween
+      (ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g γ hγ hab).toLinearMap (S (γ a)) = S (γ b)
 
 namespace IsParallelSubmoduleFamily
@@ -395,7 +323,7 @@ theorem map_parallelTransportBetween [I.Boundaryless]
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b) :
     Submodule.map
-      (Riemannian.Variation.parallelTransportLinearEquivBetween
+      (ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g γ hγ hab).toLinearMap (S (γ a)) = S (γ b) :=
   h γ hγ hab
 
@@ -405,7 +333,7 @@ theorem parallelTransportBetween_mem_iff [I.Boundaryless]
     (h : IsParallelSubmoduleFamily g S)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b) {v : TangentSpace I (γ a)} :
-    Riemannian.Variation.parallelTransportLinearEquivBetween
+    ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g γ hγ hab v ∈ S (γ b) ↔ v ∈ S (γ a) := by
   rw [← h γ hγ hab]
   simp
@@ -417,13 +345,13 @@ theorem parallelTransportSectionOnIcc_mem [I.Boundaryless]
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {L : ℝ} (hL : 0 < L) {v : TangentSpace I (γ 0)} (hv : v ∈ S (γ 0))
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) L) :
-    Riemannian.Variation.parallelTransportSectionOnIcc
+    ParallelTransport.Construction.parallelTransportSectionOnIcc
         (I := I) g γ hγ hL v t ∈ S (γ t) := by
   rcases ht.1.eq_or_lt with rfl | ht_pos
   · simpa using hv
   · have hmem := (h.parallelTransportBetween_mem_iff hγ ht_pos).mpr hv
-    rw [Riemannian.Variation.parallelTransportLinearEquivBetween_zero_apply] at hmem
-    rw [Riemannian.Variation.parallelTransportSectionOnIcc_eq_of_mem
+    rw [ParallelTransport.Construction.parallelTransportLinearEquivBetween_zero_apply] at hmem
+    rw [ParallelTransport.Construction.parallelTransportSectionOnIcc_eq_of_mem
       (I := I) g γ hγ ht_pos hL v (t := t) ⟨ht.1, le_rfl⟩ ht] at hmem
     exact hmem
 
@@ -433,23 +361,23 @@ theorem orthogonal [I.Boundaryless]
     (h : IsParallelSubmoduleFamily g S) :
     IsParallelSubmoduleFamily g
       (fun x =>
-        (Tensor0SBundle.tangentMetricData (I := I) g x).metric.orthogonal (S x)) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric.orthogonal (S x)) := by
   intro γ hγ a b hab
-  let e := Riemannian.Variation.parallelTransportLinearEquivBetween
+  let e := ParallelTransport.Construction.parallelTransportLinearEquivBetween
     (I := I) g γ hγ hab
   calc
     Submodule.map e.toLinearMap
-        ((Tensor0SBundle.tangentMetricData (I := I) g (γ a)).metric.orthogonal
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g (γ a)).metric.orthogonal
           (S (γ a))) =
-      (Tensor0SBundle.tangentMetricData (I := I) g (γ b)).metric.orthogonal
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g (γ b)).metric.orthogonal
         (Submodule.map e.toLinearMap (S (γ a))) := by
-          apply Tensor0SBundle.MetricFiberData.map_orthogonal_of_inner_eq
+          apply DifferentialGeometry.Geometry.Metric.MetricFiberData.map_orthogonal_of_inner_eq
           intro v w
-          rw [Tensor0SBundle.TangentMetricData.inner_eq,
-            Tensor0SBundle.TangentMetricData.inner_eq]
-          exact Riemannian.Variation.parallelTransportLinearEquivBetween_inner
+          rw [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner,
+            DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner]
+          exact ParallelTransport.Construction.parallelTransportLinearEquivBetween_inner
             (I := I) g γ hγ hab v w
-    _ = (Tensor0SBundle.tangentMetricData (I := I) g (γ b)).metric.orthogonal
+    _ = (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g (γ b)).metric.orthogonal
         (S (γ b)) := by rw [h γ hγ hab]
 
 end IsParallelSubmoduleFamily
@@ -460,7 +388,7 @@ def IsParallelContinuousAlternatingSubmoduleFamily [I.Boundaryless]
       Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ)) : Prop :=
   ∀ (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
     {a b : ℝ} (hab : a < b),
-    let e := (Riemannian.Variation.parallelTransportLinearEquivBetween
+    let e := (ParallelTransport.Construction.parallelTransportLinearEquivBetween
       (I := I) g γ hγ hab).toContinuousLinearEquiv
     Submodule.map
       (e.continuousAlternatingMapCongrLeft (ι := Fin 2)).toLinearMap
@@ -476,7 +404,7 @@ theorem contractionAnnihilator [I.Boundaryless]
     IsParallelSubmoduleFamily g
       (fun x => ContinuousAlternatingMap.contractionAnnihilator (K x)) := by
   intro γ hγ a b hab
-  let e := (Riemannian.Variation.parallelTransportLinearEquivBetween
+  let e := (ParallelTransport.Construction.parallelTransportLinearEquivBetween
     (I := I) g γ hγ hab).toContinuousLinearEquiv
   change Submodule.map e.toLinearMap
       (ContinuousAlternatingMap.contractionAnnihilator (K (γ a))) =
@@ -504,9 +432,9 @@ theorem exists_smooth_parallel_contractionAnnihilator [I.Boundaryless]
   obtain ⟨S, hSrank, hSfiber⟩ :=
     ContinuousAlternatingMap.exists_smooth_contractionAnnihilator
       (I := I) (M := M) (F := E) (V := TangentSpace I)
-      (fiberBundle := tangentFiberBundle (I := I) (M := M))
-      (vectorBundle := tangentVectorBundle (I := I) (M := M))
-      (smoothVectorBundle := tangentSmoothVectorBundle (I := I) (M := M))
+      (fiberBundle := TangentSpace.fiberBundle (I := I) (M := M))
+      (vectorBundle := TangentSpace.vectorBundle (I := I) (M := M))
+      (smoothVectorBundle := instContMDiffVectorBundleSomeENatTopTangentSpaceOfIsManifold)
       hE K hK
   refine ⟨S, hSrank, hSfiber, ?_⟩
   intro γ hγ a b hab
@@ -541,7 +469,7 @@ theorem exists_smooth_parallel_contractionAnnihilator_range [I.Boundaryless]
   apply exists_smooth_parallel_contractionAnnihilator hE g R rfl
   intro γ hγ a b hab
   change Submodule.map
-      (((Riemannian.Variation.parallelTransportLinearEquivBetween
+      (((ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g γ hγ hab).toContinuousLinearEquiv
           |>.continuousAlternatingMapCongrLeft (ι := Fin 2)).toLinearMap)
       (A (γ a)).range = (A (γ b)).range
@@ -550,7 +478,6 @@ theorem exists_smooth_parallel_contractionAnnihilator_range [I.Boundaryless]
 end LeviCivitaParallel
 
 end DifferentialGeometry.Geometry.Connection
-
 
 open Bundle Set
 open scoped Manifold ContDiff
@@ -568,10 +495,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem isParallelContinuousAlternatingSubmoduleFamily_of_covariantly_invariant
     (S : ContMDiffVectorSubbundle (I := I) (F := E [⋀^Fin 2]→L[ℝ] ℝ)
-      (V := Bundle.continuousAlternatingMap ℝ (Fin 2) E (TangentSpace I : M → Type _) ℝ
+      (V := Bundle.continuousAlternatingMap ℝ (Fin 2) (TangentSpace I : M → Type _)
         (Bundle.Trivial M ℝ)) (n := ∞))
     (g : SmoothRiemannianMetric I M)
-    (hS : IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating (LeviCivita g) 2) S.fiber) :
+    (hS : IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating (leviCivitaConnection g) 2) S.fiber) :
     IsParallelContinuousAlternatingSubmoduleFamily g S.fiber := by
   intro γ hγ a b hab
   exact S.map_parallelTransportLinearEquivBetween_alternating 2 g hS γ hγ hab

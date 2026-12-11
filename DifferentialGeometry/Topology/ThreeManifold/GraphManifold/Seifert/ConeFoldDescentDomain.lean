@@ -1,34 +1,137 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentIsometry
+module
 
-/-!
-# The domain of the cone-fold descent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentMap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldShapeBridges
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-For the one-cone shape (`θ₂ = 0`, `θ₁ p = π`) the descent domain is built from five open patches
-of the upper half-plane: the open triangle `patchInt`, a `σ₀`-stable band `patchZero` about wall 0
-(inside `V 0` and the region where the fibre phase is `1`), a `σ₁`-stable band `patchOne` about
-wall 1 and a `σ₂`-stable band `patchTwo` about wall 2 (inside `V i` and the region where the phase
-is `unitOf ω ^ q`), and the disc `patchDisc = {‖ω_v‖ < r}` about the apex, on which `f` is the
-branched model, the phase is `unitOf ω ^ q` and `Re z > 0` (`discRadius`). Their union `patches`
-contains the closed triangle (`triangle_subset_patches`); `descentBase` adds the mirror image under
-`σ₀`, and `descentDomain` is its preimage in the log coordinates of `ModelCoordinates`. Off the
-disc, every point of `patches` with `Re z ≥ 0` lies in `U`, is not the apex, and `f` maps it into
-the filled base minus the cone point (`patches_good`): it lies in the triangle or is reflected
-into it by `σ₁`, `σ₂` inside `V 1`, `V 2`.
--/
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+section
 
 variable (σ : ConeShape)
 
-theorem wallSide_continuous (i : Fin 3) : Continuous (σ.wallSide i) := by
+theorem continuous_wallSide (i : Fin 3) : Continuous (σ.wallSide i) := by
   fin_cases i
   · exact continuous_re
   · exact continuous_const.sub continuous_re
@@ -46,11 +149,11 @@ private theorem continuousAt_refl_of_im_pos {z : ℂ} (hz : 0 < z.im) (i : Fin 3
     exact continuousAt_const.add (continuousAt_const.div
       (continuous_conj.continuousAt.sub continuousAt_const) (σ.conj_centre_ne hz))
 
-theorem re_refl_zero (z : ℂ) : (σ.refl 0 z).re = -z.re := by simp [refl]
+theorem re_refl_zero (z : ℂ) : (σ.refl 0 z).re = -z.re := by simp [ConeShape.refl]
 
-theorem im_refl_zero (z : ℂ) : (σ.refl 0 z).im = z.im := by simp [refl]
+theorem im_refl_zero (z : ℂ) : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
 
-theorem re_refl_one (z : ℂ) : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [refl]
+theorem re_refl_one (z : ℂ) : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [ConeShape.refl]
 
 private theorem vertexOne_circle : (σ.width - σ.centre) ^ 2 + σ.vertexOne.im ^ 2 = 1 / 16 := by
   rw [vertexOne_im]
@@ -94,7 +197,7 @@ theorem wallSide_two_pos_of_re_eq {z : ℂ} (hz : 0 < z.im) (hx : z.re = σ.widt
   lt_of_le_of_ne hw fun h => hv (σ.eq_vertexOne_of_re_eq hz hx h.symm)
 
 theorem coneDisc_mem_slitPlane_of_re_eq {z : ℂ} (hz : 0 < z.im) (hx : z.re = σ.width)
-    (hw : 0 < σ.wallSide 2 z) : coneDisc σ.vertexOne z ∈ slitPlane := by
+    (hw : 0 < σ.wallSide 2 z) : Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane := by
   have hc := σ.vertexOne_circle
   have hv := σ.vertexOne_im_pos
   have hy : σ.vertexOne.im < z.im := by
@@ -105,14 +208,14 @@ theorem coneDisc_mem_slitPlane_of_re_eq {z : ℂ} (hz : 0 < z.im) (hx : z.re = �
   have hzc : z - conj σ.vertexOne = ((z.im + σ.vertexOne.im : ℝ) : ℂ) * I := by
     apply Complex.ext <;> simp [hx, vertexOne_re]
   have hpos : 0 < z.im + σ.vertexOne.im := by linarith
-  have he : coneDisc σ.vertexOne z =
+  have he : Hyperbolic.coneDisc σ.vertexOne z =
       (((z.im - σ.vertexOne.im) / (z.im + σ.vertexOne.im) : ℝ) : ℂ) := by
-    rw [coneDisc, hzv, hzc, mul_div_mul_right _ _ I_ne_zero, ← Complex.ofReal_div]
+    rw [Hyperbolic.coneDisc, hzv, hzc, mul_div_mul_right _ _ I_ne_zero, ← Complex.ofReal_div]
   rw [he]
   exact ofReal_mem_slitPlane.2 (div_pos (by linarith) hpos)
 
 theorem coneDisc_vertexOne_mem_slitPlane' {z : ℂ} (hx : z.re < σ.width) :
-    coneDisc σ.vertexOne z ∈ slitPlane :=
+    Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane :=
   σ.coneDisc_mem_slitPlane hx.ne
 
 def patchInt : Set ℂ := {z | 0 < z.im ∧ ∀ i, 0 < σ.wallSide i z}
@@ -126,7 +229,7 @@ theorem isOpen_patchInt : IsOpen σ.patchInt := by
     simp [patchInt]
   rw [this]
   exact (isOpen_lt continuous_const continuous_im).inter
-    (isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (σ.wallSide_continuous i))
+    (isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (σ.continuous_wallSide i))
 
 theorem re_pos_of_mem_patchInt {z : ℂ} (hz : z ∈ σ.patchInt) : 0 < z.re := hz.2 0
 
@@ -136,9 +239,9 @@ theorem ne_vertexOne_of_mem_patchInt {z : ℂ} (hz : z ∈ σ.patchInt) : z ≠ 
   rw [σ.wallSide_one_vertexOne_eq_zero] at this
   exact lt_irrefl _ this
 
-end ConeShape
+end
 
-namespace ConeShape.FoldData
+namespace FoldData
 
 variable {σ : ConeShape} (D : σ.FoldData) (c : ConeFilling) (hθ : σ.θ₁ * c.p = Real.pi)
 
@@ -173,7 +276,7 @@ theorem f_good_of_refl (hθ : σ.θ₁ * c.p = Real.pi) (hσ : σ.θ₂ = 0) {i 
   simp only [map_div₀, map_ofNat]
 
 theorem exists_discRadius (hθ : σ.θ₁ * c.p = Real.pi) : ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im →
-    ‖coneDisc σ.vertexOne z‖ < r →
+    ‖Hyperbolic.coneDisc σ.vertexOne z‖ < r →
       z ∈ D.U ∧ D.f z = σ.coneApexOne c.p z ∧ z ∈ σ.foldFar ∧ 0 < z.re := by
   set v := σ.vertexOne
   have hv := σ.vertexOne_im_pos
@@ -197,16 +300,16 @@ theorem exists_discRadius (hθ : σ.θ₁ * c.p = Real.pi) : ∃ r : ℝ, 0 < r 
   rw [← h0] at hS
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (hcont.preimage_mem_nhds hS)
   refine ⟨min ε 1, lt_min hε one_pos, min_le_right _ _, fun z hz hω => ?_⟩
-  have hω1 : ‖coneDisc v z‖ < 1 := lt_of_lt_of_le hω (min_le_right _ _)
-  have hne : 1 - coneDisc v z ≠ 0 := by
+  have hω1 : ‖Hyperbolic.coneDisc v z‖ < 1 := lt_of_lt_of_le hω (min_le_right _ _)
+  have hne : 1 - Hyperbolic.coneDisc v z ≠ 0 := by
     intro h1
-    have : coneDisc v z = 1 := (sub_eq_zero.1 h1).symm
+    have : Hyperbolic.coneDisc v z = 1 := (sub_eq_zero.1 h1).symm
     rw [this, norm_one] at hω1
     exact lt_irrefl _ hω1
-  have hz' : h (coneDisc v z) = z := by
+  have hz' : h (Hyperbolic.coneDisc v z) = z := by
     simp only [h]
-    rw [div_eq_iff hne, mul_one_sub_coneDisc hv hz]
-  have hmem : coneDisc v z ∈ Metric.ball (0 : ℂ) ε := by
+    rw [div_eq_iff hne, Hyperbolic.mul_one_sub_coneDisc hv hz]
+  have hmem : Hyperbolic.coneDisc v z ∈ Metric.ball (0 : ℂ) ε := by
     rw [Metric.mem_ball, dist_zero_right]
     exact lt_of_lt_of_le hω (min_le_left _ _)
   have := hball hmem
@@ -222,7 +325,7 @@ theorem discRadius_le_one : D.discRadius c hθ ≤ 1 :=
   (Classical.choose_spec (D.exists_discRadius c hθ)).2.1
 
 theorem discRadius_spec {z : ℂ} (hz : 0 < z.im)
-    (hω : ‖coneDisc σ.vertexOne z‖ < D.discRadius c hθ) :
+    (hω : ‖Hyperbolic.coneDisc σ.vertexOne z‖ < D.discRadius c hθ) :
     z ∈ D.U ∧ D.f z = σ.coneApexOne c.p z ∧ z ∈ σ.foldFar ∧ 0 < z.re :=
   (Classical.choose_spec (D.exists_discRadius c hθ)).2.2 z hz hω
 
@@ -238,7 +341,7 @@ def patchTwo : Set ℂ :=
   {z | 0 < z.im ∧ 0 < z.re ∧ z.re < σ.width ∧ 0 < (σ.refl 2 z).re ∧
     (σ.refl 2 z).re < σ.width ∧ z ∈ D.V 2 ∧ z ∈ σ.foldFar ∧ σ.refl 2 z ∈ σ.foldFar}
 
-def patchDisc : Set ℂ := {z | 0 < z.im ∧ ‖coneDisc σ.vertexOne z‖ < D.discRadius c hθ}
+def patchDisc : Set ℂ := {z | 0 < z.im ∧ ‖Hyperbolic.coneDisc σ.vertexOne z‖ < D.discRadius c hθ}
 
 def patches : Set ℂ := σ.patchInt ∪ D.patchZero ∪ D.patchOne ∪ D.patchTwo ∪ D.patchDisc c hθ
 
@@ -252,10 +355,10 @@ theorem isOpen_patchZero : IsOpen D.patchZero := by
   have e2 : ∀ᶠ w in 𝓝 z, |w.re| < σ.width :=
     (continuous_abs.comp continuous_re).continuousAt.eventually_lt continuousAt_const h1
   have e3 : ∀ᶠ w in 𝓝 z, 0 < σ.wallSide 2 w :=
-    continuousAt_const.eventually_lt (σ.wallSide_continuous 2).continuousAt h2
+    continuousAt_const.eventually_lt (σ.continuous_wallSide 2).continuousAt h2
   have e4 : ∀ᶠ w in 𝓝 z, 0 < σ.wallSide 2 (σ.refl 0 w) :=
     continuousAt_const.eventually_lt
-      ((σ.wallSide_continuous 2).continuousAt.comp (σ.continuousAt_refl_of_im_pos hz 0)) h3
+      ((σ.continuous_wallSide 2).continuousAt.comp (σ.continuousAt_refl_of_im_pos hz 0)) h3
   have e5 : D.V 0 ∈ 𝓝 z := (D.isOpen_V 0).mem_nhds h4
   have e6 : ∀ᶠ w in 𝓝 z, |foldSplit w| < σ.width / 3 :=
     (continuous_abs.continuousAt.comp (ConeShape.continuousAt_foldSplit hz0)).eventually_lt
@@ -271,10 +374,10 @@ theorem isOpen_patchOne : IsOpen D.patchOne := by
   have e3 : ∀ᶠ w in 𝓝 z, w.re < 2 * σ.width :=
     continuous_re.continuousAt.eventually_lt continuousAt_const h2
   have e4 : ∀ᶠ w in 𝓝 z, 0 < σ.wallSide 2 w :=
-    continuousAt_const.eventually_lt (σ.wallSide_continuous 2).continuousAt h3
+    continuousAt_const.eventually_lt (σ.continuous_wallSide 2).continuousAt h3
   have e5 : ∀ᶠ w in 𝓝 z, 0 < σ.wallSide 2 (σ.refl 1 w) :=
     continuousAt_const.eventually_lt
-      ((σ.wallSide_continuous 2).continuousAt.comp (σ.continuousAt_refl_of_im_pos hz 1)) h4
+      ((σ.continuous_wallSide 2).continuousAt.comp (σ.continuousAt_refl_of_im_pos hz 1)) h4
   have e6 : D.V 1 ∈ 𝓝 z := (D.isOpen_V 1).mem_nhds h5
   have e7 : σ.foldFar ∈ 𝓝 z := σ.isOpen_foldFar.mem_nhds h6
   have e8 : ∀ᶠ w in 𝓝 z, σ.refl 1 w ∈ σ.foldFar :=
@@ -304,9 +407,9 @@ theorem isOpen_patchDisc : IsOpen (D.patchDisc c hθ) := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨hz, h1⟩
   have e1 : {w : ℂ | 0 < w.im} ∈ 𝓝 z := (isOpen_lt continuous_const continuous_im).mem_nhds hz
-  have hcd : ContinuousAt (coneDisc σ.vertexOne) z :=
-    (contDiffAt_coneDisc σ.vertexOne_im_pos hz).continuousAt
-  have e2 : ∀ᶠ w in 𝓝 z, ‖coneDisc σ.vertexOne w‖ < D.discRadius c hθ :=
+  have hcd : ContinuousAt (Hyperbolic.coneDisc σ.vertexOne) z :=
+    (Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz).continuousAt
+  have e2 : ∀ᶠ w in 𝓝 z, ‖Hyperbolic.coneDisc σ.vertexOne w‖ < D.discRadius c hθ :=
     (continuous_norm.continuousAt.comp hcd).eventually_lt continuousAt_const h1
   filter_upwards [e1, e2] with w hw1 hw2
   exact ⟨hw1, hw2⟩
@@ -334,11 +437,11 @@ theorem isOpen_descentBase : IsOpen (D.descentBase c hθ) := by
       ((D.isOpen_patches c hθ).mem_nhds hz)) fun w hw => Or.inr hw
 
 def descentDomain : TopologicalSpace.Opens ModelCoordinates :=
-  ⟨{p | (logPoint p : ℂ) ∈ D.descentBase c hθ},
-    (D.isOpen_descentBase c hθ).preimage contDiff_coe_logPoint.continuous⟩
+  ⟨{p | (Hyperbolic.logPoint p : ℂ) ∈ D.descentBase c hθ},
+    (D.isOpen_descentBase c hθ).preimage Hyperbolic.contDiff_coe_logPoint.continuous⟩
 
 theorem mem_descentDomain {p : ModelCoordinates} :
-    p ∈ D.descentDomain c hθ ↔ (logPoint p : ℂ) ∈ D.descentBase c hθ :=
+    p ∈ D.descentDomain c hθ ↔ (Hyperbolic.logPoint p : ℂ) ∈ D.descentBase c hθ :=
   Iff.rfl
 
 theorem refl_zero_mem_patchZero {z : ℂ} (hz : z ∈ D.patchZero) : σ.refl 0 z ∈ D.patchZero := by
@@ -403,7 +506,7 @@ theorem refl_zero_mem_descentBase {z : ℂ} (hz : z ∈ D.descentBase c hθ) :
   · exact Or.inl hz
 
 theorem vertexOne_mem_patchDisc : σ.vertexOne ∈ D.patchDisc c hθ :=
-  ⟨σ.vertexOne_im_pos, by rw [coneDisc_self, norm_zero]; exact D.discRadius_pos c hθ⟩
+  ⟨σ.vertexOne_im_pos, by rw [Hyperbolic.coneDisc_self, norm_zero]; exact D.discRadius_pos c hθ⟩
 
 theorem triangle_subset_patches (hσ : σ.θ₂ = 0) : σ.triangle ⊆ D.patches c hθ := by
   intro z hz
@@ -538,10 +641,10 @@ theorem refl_ne_vertexOne_of_mem_patchTwo {z : ℂ} (hz : z ∈ D.patchTwo) :
 theorem patches_good (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ D.patches c hθ) (hre : 0 ≤ z.re)
     (hd : z ∉ D.patchDisc c hθ) :
     z ∈ D.U ∧ z ≠ σ.vertexOne ∧ D.f z ∈ filledBase ∧ D.f z ≠ 3 / 2 ∧
-      coneDisc σ.vertexOne z ∈ slitPlane := by
+      Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane := by
   have htri : ∀ {w : ℂ}, w ∈ σ.triangle → w ≠ σ.vertexOne → w.re < σ.width →
       w ∈ D.U ∧ w ≠ σ.vertexOne ∧ D.f w ∈ filledBase ∧ D.f w ≠ 3 / 2 ∧
-        coneDisc σ.vertexOne w ∈ slitPlane := fun hw hv hx =>
+        Hyperbolic.coneDisc σ.vertexOne w ∈ slitPlane := fun hw hv hx =>
     ⟨D.triangle_subset_U hw, hv, D.f_mem_filledBase_of_mem_triangle hσ hw,
       D.f_ne_of_mem_triangle c hθ hw hv, σ.coneDisc_vertexOne_mem_slitPlane' hx⟩
   rcases hz with (((h | h) | h) | h) | h
@@ -553,7 +656,7 @@ theorem patches_good (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ D.patches c hθ)
     linarith [le_abs_self z.re, h.2.1]
   · have hU : z ∈ D.U := D.V_subset_U 1 h.2.2.2.2.2.1
     have hv := D.ne_vertexOne_of_mem_patchOne h
-    have hslit : coneDisc σ.vertexOne z ∈ slitPlane := by
+    have hslit : Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane := by
       by_cases hx : z.re = σ.width
       · exact σ.coneDisc_mem_slitPlane_of_re_eq h.1 hx h.2.2.2.1
       · exact σ.coneDisc_mem_slitPlane hx
@@ -576,6 +679,6 @@ theorem patches_good (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ D.patches c hθ)
       exact ⟨hU, hv, hg.1, hg.2, hslit⟩
   · exact absurd h hd
 
-end ConeShape.FoldData
+end FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

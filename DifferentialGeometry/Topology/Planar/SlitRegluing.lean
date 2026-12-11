@@ -1,13 +1,18 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.LinearAlgebra.Complex.Determinant
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzSetTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,44 +20,37 @@ noncomputable section
 
 open Set
 open MeasureTheory
-open scoped NNReal
+open scoped NNReal ENNReal
 
 namespace DifferentialGeometry.Topology.Planar.SlitRegluing
 
-/-- The closed square on which the finite slit construction acts. -/
 def square : Set ℂ := {z | |z.re| ≤ 1 ∧ |z.im| ≤ 1}
 
-/-- The three open source triangles in the positive quadrant. -/
 def baseCell : Fin 3 → Set ℂ
   | 0 => {z | 0 < z.im ∧ z.im < z.re ∧ z.re < 1}
   | 1 => {z | 0 < z.re ∧ z.re < z.im ∧ 2 * z.im < 1 + z.re}
   | 2 => {z | 0 < z.re ∧ 1 + z.re < 2 * z.im ∧ z.im < 1}
 
-/-- The corresponding closed source triangles. -/
 def baseClosedCell : Fin 3 → Set ℂ
   | 0 => {z | 0 ≤ z.im ∧ z.im ≤ z.re ∧ z.re ≤ 1}
   | 1 => {z | 0 ≤ z.re ∧ z.re ≤ z.im ∧ 2 * z.im ≤ 1 + z.re}
   | 2 => {z | 0 ≤ z.re ∧ 1 + z.re ≤ 2 * z.im ∧ z.im ≤ 1}
 
-/-- The three affine formulas before reflection in the coordinate axes. -/
 def baseBranch : Fin 3 → ℂ → ℂ
   | 0, z => ⟨(1 + z.re) / 2, z.im⟩
   | 1, z => ⟨1 / 2 + 3 * z.re / 2 - z.im, z.re⟩
   | 2, z => ⟨z.re, 2 * z.im - 1⟩
 
-/-- The global affine inverses of the three branch formulas. -/
 def baseBranchInv : Fin 3 → ℂ → ℂ
   | 0, z => ⟨2 * z.re - 1, z.im⟩
   | 1, z => ⟨z.im, 1 / 2 + 3 * z.im / 2 - z.re⟩
   | 2, z => ⟨z.re, (1 + z.im) / 2⟩
 
-/-- The open target triangles of the three affine branches. -/
 def baseTargetCell : Fin 3 → Set ℂ
   | 0 => {z | 0 < z.im ∧ z.im < 2 * z.re - 1 ∧ z.re < 1}
   | 1 => {z | 0 < z.im ∧ z.im < z.re ∧ 2 * z.re < 1 + z.im}
   | 2 => {z | 0 < z.re ∧ z.re < z.im ∧ z.im < 1}
 
-/-- The closed target triangles of the three affine branches. -/
 def baseClosedTargetCell : Fin 3 → Set ℂ
   | 0 => {z | 0 ≤ z.im ∧ z.im ≤ 2 * z.re - 1 ∧ z.re ≤ 1}
   | 1 => {z | 0 ≤ z.im ∧ z.im ≤ z.re ∧ 2 * z.re ≤ 1 + z.im}
@@ -163,20 +161,19 @@ theorem baseBranch_eq_self_on_outer (i : Fin 3) {z : ℂ}
   fin_cases i <;> dsimp [baseClosedCell] at hz <;> rcases hz with ⟨h₁, h₂, h₃⟩
   all_goals rcases houter with h | h <;> apply Complex.ext <;> dsimp [baseBranch] <;> linarith
 
-private def coordinateLinear (a b c d : ℝ) : ℂ →ₗ[ℝ] ℂ where
+def coordinateLinear (a b c d : ℝ) : ℂ →ₗ[ℝ] ℂ where
   toFun z := ⟨a * z.re + b * z.im, c * z.re + d * z.im⟩
   map_add' z w := by
     apply Complex.ext <;> simp <;> ring
   map_smul' r z := by
     apply Complex.ext <;> simp <;> ring
 
-private def coordinateAffine (a b c d u v : ℝ) : ℂ →ᵃ[ℝ] ℂ where
+def coordinateAffine (a b c d u v : ℝ) : ℂ →ᵃ[ℝ] ℂ where
   toFun z := ⟨a * z.re + b * z.im + u, c * z.re + d * z.im + v⟩
   linear := coordinateLinear a b c d
   map_vadd' z w := by
     apply Complex.ext <;> simp [coordinateLinear] <;> ring
 
-/-- The bundled affine maps underlying the base formulas. -/
 def baseAffine : Fin 3 → ℂ →ᵃ[ℝ] ℂ
   | 0 => coordinateAffine (1 / 2) 0 0 1 (1 / 2) 0
   | 1 => coordinateAffine (3 / 2) (-1) 1 0 (1 / 2) 0
@@ -199,7 +196,6 @@ theorem baseAffine_det (i : Fin 3) :
     LinearMap.det (baseAffine i).linear = ![(1 / 2 : ℝ), 1, 2] i := by
   fin_cases i <;> norm_num [baseAffine, coordinateAffine, coordinateLinear_det]
 
-/-- Simultaneous input and output reflections produce all twelve branches. -/
 def reflect (s : Bool × Bool) (z : ℂ) : ℂ :=
   ⟨if s.1 then -z.re else z.re, if s.2 then -z.im else z.im⟩
 
@@ -207,7 +203,7 @@ theorem reflect_reflect (s : Bool × Bool) (z : ℂ) : reflect s (reflect s z) =
   rcases s with ⟨sx, sy⟩
   cases sx <;> cases sy <;> apply Complex.ext <;> simp [reflect]
 
-private def reflectAffine (s : Bool × Bool) : ℂ →ᵃ[ℝ] ℂ :=
+def reflectAffine (s : Bool × Bool) : ℂ →ᵃ[ℝ] ℂ :=
   coordinateAffine (if s.1 then -1 else 1) 0 0 (if s.2 then -1 else 1) 0 0
 
 private theorem reflectAffine_apply (s : Bool × Bool) (z : ℂ) :
@@ -215,29 +211,22 @@ private theorem reflectAffine_apply (s : Bool × Bool) (z : ℂ) :
   rcases s with ⟨sx, sy⟩
   cases sx <;> cases sy <;> apply Complex.ext <;> simp [reflectAffine, coordinateAffine, reflect]
 
-/-- The twelve open triangles of the slit construction. -/
 def sourceCell (s : Bool × Bool) (i : Fin 3) : Set ℂ := reflect s ⁻¹' baseCell i
 
-/-- The twelve closed triangles used for composed-map pasting. -/
 def sourceClosedCell (s : Bool × Bool) (i : Fin 3) : Set ℂ :=
   reflect s ⁻¹' baseClosedCell i
 
-/-- The twelve open image triangles. -/
 def targetCell (s : Bool × Bool) (i : Fin 3) : Set ℂ := reflect s ⁻¹' baseTargetCell i
 
-/-- The twelve closed image triangles. -/
 def targetClosedCell (s : Bool × Bool) (i : Fin 3) : Set ℂ :=
   reflect s ⁻¹' baseClosedTargetCell i
 
-/-- Each branch is defined on the whole plane, independently of its cell. -/
 def branch (s : Bool × Bool) (i : Fin 3) (z : ℂ) : ℂ :=
   reflect s (baseBranch i (reflect s z))
 
-/-- The explicit global inverse of each affine branch. -/
 def branchInv (s : Bool × Bool) (i : Fin 3) (z : ℂ) : ℂ :=
   reflect s (baseBranchInv i (reflect s z))
 
-/-- The real affine structure of each of the twelve formulas. -/
 def branchAffine (s : Bool × Bool) (i : Fin 3) : ℂ →ᵃ[ℝ] ℂ :=
   (reflectAffine s).comp ((baseAffine i).comp (reflectAffine s))
 
@@ -326,7 +315,6 @@ theorem baseBranch_eq_of_mem_closedCells (i j : Fin 3) {z : ℂ}
   all_goals rcases hi with ⟨h₁, h₂, h₃⟩; rcases hj with ⟨h₄, h₅, h₆⟩
   all_goals apply Complex.ext <;> dsimp [baseBranch] <;> linarith
 
-/-- The positive-quadrant representative, with either sign allowed on an axis. -/
 def quadrant (z : ℂ) : Bool × Bool :=
   (if z.re < 0 then true else false, if z.im < 0 then true else false)
 
@@ -348,7 +336,6 @@ private theorem reflect_eq_abs (s : Bool × Bool) {z : ℂ}
     | exact (abs_of_nonneg (by linarith [hz.1, hz.2])).symm
     | exact (abs_of_nonpos (by linarith [hz.1, hz.2])).symm
 
-/-- A deterministic choice on shared base edges. -/
 def baseIndex (z : ℂ) : Fin 3 :=
   if z.im ≤ z.re then 0 else if 2 * z.im ≤ 1 + z.re then 1 else 2
 
@@ -361,8 +348,6 @@ theorem mem_baseClosedCell_baseIndex {z : ℂ}
   · exact ⟨hx, le_of_not_ge h₀, h₁⟩
   · exact ⟨hx, le_of_not_ge h₁, hy'⟩
 
-/-- The single-valued slit map. It is the identity outside the square.
-Continuity is asserted only after composition with a map identifying the slit traces. -/
 def slitMap (z : ℂ) : ℂ := by
   classical
   exact if z ∈ square then branch (quadrant z) (baseIndex (reflect (quadrant z) z)) z else z
@@ -445,7 +430,6 @@ private theorem comp_reflect_eq {M : Type*} (f : ℂ → M)
       rcases t with ⟨tx, ty⟩
       cases sx <;> cases tx <;> simp [reflect, hv, hp]
 
-/-- On closed-cell overlaps, only the composed map has matching values. -/
 theorem comp_branch_eq_of_mem_closedCells {M : Type*} (f : ℂ → M)
     (hpair : ∀ r ∈ Icc (0 : ℝ) (1 / 2), f (r : ℂ) = f (-r : ℂ))
     (s t : Bool × Bool) (i j : Fin 3) {z : ℂ}
@@ -517,7 +501,6 @@ theorem exists_mem_targetClosedCell {z : ℂ} (hz : z ∈ square) :
     (by rw [reflect_quadrant]; exact hz.2)
   exact ⟨quadrant z, i, hi⟩
 
-/-- The slit can omit one trace as a point-set map, but the composed image is exact. -/
 theorem comp_slitMap_image_square {M : Type*} (f : ℂ → M)
     (hpair : ∀ r ∈ Icc (0 : ℝ) (1 / 2), f (r : ℂ) = f (-r : ℂ)) :
     (f ∘ slitMap) '' square = f '' square := by
@@ -585,7 +568,6 @@ theorem baseIndex_eq_of_mem_cell (i : Fin 3) {z : ℂ} (hz : z ∈ baseCell i) :
     simp only [baseIndex, ite_eq_right (not_le_of_gt hxy), ite_eq_right (not_le_of_gt h₂)]
     rfl
 
-/-- The raw map agrees with its affine formula on each open cell. -/
 theorem slitMap_eqOn_cell (s : Bool × Bool) (i : Fin 3) :
     EqOn slitMap (branch s i) (sourceCell s i) := by
   intro z hz
@@ -668,14 +650,12 @@ theorem targetCell_isOpen (s : Bool × Bool) (i : Fin 3) : IsOpen (targetCell s 
   obtain ⟨K, hK⟩ := branchInv_lipschitz s i
   exact (sourceCell_isOpen s i).preimage hK.continuous
 
-/-- The finitely many affine lines containing all source-cell edges. -/
 def sourceEdgeLines : Set ℂ :=
   {z | ∃ s : Bool × Bool, (reflect s z).re = 0 ∨ (reflect s z).im = 0 ∨
     (reflect s z).re = 1 ∨ (reflect s z).im = 1 ∨
     (reflect s z).re = (reflect s z).im ∨
     2 * (reflect s z).im = 1 + (reflect s z).re}
 
-/-- The finitely many affine lines containing all image-cell edges. -/
 def targetEdgeLines : Set ℂ :=
   {z | ∃ s : Bool × Bool, (reflect s z).re = 0 ∨ (reflect s z).im = 0 ∨
     (reflect s z).re = 1 ∨ (reflect s z).im = 1 ∨
@@ -741,7 +721,6 @@ theorem convex_square : Convex ℝ square := by
   exact ((convex_Icc (-1 : ℝ) 1).linear_preimage Complex.reLm).inter
     ((convex_Icc (-1 : ℝ) 1).linear_preimage Complex.imLm)
 
-/-- Local metric bounds on the original square suffice for the composed surgery. -/
 theorem lipschitzOnWith_comp_slitMap {M : Type*} [PseudoEMetricSpace M]
     {f : ℂ → M} {K : ℝ≥0} (hf : LipschitzOnWith K f square)
     (hpair : ∀ r ∈ Icc (0 : ℝ) (1 / 2), f (r : ℂ) = f (-r : ℂ)) :
@@ -778,7 +757,6 @@ theorem continuousOn_comp_slitMap {M : Type*} [TopologicalSpace M]
     hf.comp hK.continuous.continuousOn (fun z hz => branch_mem_square p.1 p.2 hz)
   exact hc.congr (comp_slitMap_eqOn_closedCell f hpair p.1 p.2)
 
-/-- The positive and negative traces of the chosen model seam point. -/
 theorem branch_seam_values :
     branch (false, false) 1 (Complex.I / 4) = (1 / 4 : ℂ) ∧
     branch (true, false) 1 (Complex.I / 4) = (-1 / 4 : ℂ) := by
@@ -904,13 +882,29 @@ theorem targetCell_ae_cover :
     obtain ⟨w, hw, rfl⟩ := hi
     exact branch_mem_square s i (sourceCell_subset_closedCell s i hw)
 
-/-- The square transported by the literal dilation used in a small source patch. -/
 def scaledSquare (r : ℝ) : Set ℂ := {z | z / (r : ℂ) ∈ square}
 
-/-- The actual scaled slit formula, with no change of the original target map. -/
+theorem scaledSquare_mem_iff {r : ℝ} (hr : 0 < r) (z : ℂ) :
+    z ∈ scaledSquare r ↔ |z.re| ≤ r ∧ |z.im| ≤ r := by
+  simp only [scaledSquare, square, mem_ofPred_eq, Complex.div_ofReal_re,
+    Complex.div_ofReal_im, abs_div, abs_of_pos hr, div_le_iff₀ hr, one_mul]
+
+theorem scaledSquare_norm_le {r : ℝ} (hr : 0 < r) {z : ℂ}
+    (hz : z ∈ scaledSquare r) : ‖z‖ ≤ 2 * r := by
+  have h := (scaledSquare_mem_iff hr z).mp hz
+  exact (Complex.norm_le_abs_re_add_abs_im z).trans (by linarith [h.1, h.2])
+
+private theorem isClosed_scaledSquare {r : ℝ} (hr : 0 < r) :
+    IsClosed (scaledSquare r) := by
+  have heq : scaledSquare r = {z : ℂ | |z.re| ≤ r} ∩ {z : ℂ | |z.im| ≤ r} := by
+    ext z
+    exact scaledSquare_mem_iff hr z
+  rw [heq]
+  exact (isClosed_le Complex.continuous_re.abs continuous_const).inter
+    (isClosed_le Complex.continuous_im.abs continuous_const)
+
 def scaledSlitMap (r : ℝ) (z : ℂ) : ℂ := (r : ℂ) * slitMap (z / (r : ℂ))
 
-/-- The corresponding globally defined scaled affine branch. -/
 def scaledBranch (r : ℝ) (s : Bool × Bool) (i : Fin 3) (z : ℂ) : ℂ :=
   (r : ℂ) * branch s i (z / (r : ℂ))
 
@@ -1025,5 +1019,284 @@ theorem comp_scaledSlitMap_image_scaledSquare {M : Type*} {f : ℂ → M} {r : �
     refine ⟨(r : ℂ) * w, ?_, ?_⟩
     · simpa only [scaledSquare, mem_ofPred_eq, mul_div_cancel_left₀ _ hc] using hw
     · simpa only [Function.comp_apply, scaledSlitMap, mul_div_cancel_left₀ _ hc] using heq
+
+private abbrev ScaledSlitIndex := Option ((Bool × Bool) × Fin 3)
+
+private def scaledSlitCell (R : ℝ) : ScaledSlitIndex → Set ℂ
+  | none => Metric.ball 0 R \ scaledSquare (R / 4)
+  | some p => (fun z : ℂ => ((R / 4 : ℝ) : ℂ) * z) '' sourceCell p.1 p.2
+
+private def scaledSlitTarget (R : ℝ) : ScaledSlitIndex → Set ℂ
+  | none => Metric.ball 0 R \ scaledSquare (R / 4)
+  | some p => (fun z : ℂ => ((R / 4 : ℝ) : ℂ) * z) '' targetCell p.1 p.2
+
+private def scaledSlitBranch (R : ℝ) : ScaledSlitIndex → ℂ → ℂ
+  | none => id
+  | some p => scaledBranch (R / 4) p.1 p.2
+
+private theorem scale_image_div (c : ℂ) (hc : c ≠ 0) (s : Set ℂ) :
+    (fun z : ℂ => c * z) '' s = (fun z : ℂ => z / c) ⁻¹' s := by
+  ext z
+  constructor
+  · rintro ⟨w, hw, rfl⟩
+    simpa only [mem_preimage, mul_div_cancel_left₀ _ hc] using hw
+  · intro hz
+    exact ⟨z / c, hz, by
+      change c * (z / c) = z
+      rw [← mul_div_assoc, mul_div_cancel_left₀ _ hc]⟩
+
+theorem scaledSlit_partition (R : ℝ) (hR : 0 < R) :
+    ∃ (ι : Type) (_ : Finite ι) (cell target : ι → Set ℂ) (branch : ι → ℂ → ℂ),
+      (∀ i, IsOpen (cell i)) ∧
+      (∀ i, IsOpen (target i)) ∧
+      (∀ i, cell i ⊆ Metric.ball 0 R) ∧
+      (∀ i, target i ⊆ Metric.ball 0 R) ∧
+      (∀ i, branch i '' cell i = target i) ∧
+      Pairwise (fun i j => Disjoint (cell i) (cell j)) ∧
+      Pairwise (fun i j => Disjoint (target i) (target j)) ∧
+      (⋃ i, cell i) =ᵐ[volume] Metric.ball 0 R ∧
+      (⋃ i, target i) =ᵐ[volume] Metric.ball 0 R ∧
+      (∃ K L : ι → ℝ≥0,
+        (∀ i, LipschitzOnWith (K i) (branch i) (cell i)) ∧
+        ∀ i, ∀ x ∈ cell i, ∀ y ∈ cell i,
+          edist x y ≤ (L i : ℝ≥0∞) * edist (branch i x) (branch i y)) ∧
+      (∀ i, EqOn (scaledSlitMap (R / 4)) (branch i) (cell i)) := by
+  classical
+  let r := R / 4
+  have hr : 0 < r := by dsimp [r]; linarith
+  have hc : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+  let m : ℂ → ℂ := fun z => (r : ℂ) * z
+  have hminj : Function.Injective m := by
+    intro z w h
+    exact mul_left_cancel₀ hc h
+  have hsq : m '' square = scaledSquare r := scale_image_div _ hc square
+  have hsqBall : scaledSquare r ⊆ Metric.ball (0 : ℂ) R := by
+    intro z hz
+    have hn := scaledSquare_norm_le hr hz
+    simp only [Metric.mem_ball, dist_zero_right]
+    dsimp [r] at hn
+    linarith
+  have hsqClosed : IsClosed (scaledSquare r) := isClosed_scaledSquare hr
+  have hsSq (p : (Bool × Bool) × Fin 3) : sourceCell p.1 p.2 ⊆ square :=
+    (sourceCell_subset_closedCell p.1 p.2).trans (sourceClosedCell_subset_square p.1 p.2)
+  have htSq (p : (Bool × Bool) × Fin 3) : targetCell p.1 p.2 ⊆ square := by
+    rw [← branch_image_cell]
+    rintro _ ⟨z, hz, rfl⟩
+    exact branch_mem_square p.1 p.2 (sourceCell_subset_closedCell p.1 p.2 hz)
+  have hscaledSq (s : Set ℂ) (hs : s ⊆ square) : m '' s ⊆ scaledSquare r := by
+    rw [← hsq]
+    exact image_mono hs
+  have hsourceOpen : ∀ i, IsOpen (scaledSlitCell R i) := by
+    intro i
+    cases i with
+    | none => exact Metric.isOpen_ball.sdiff hsqClosed
+    | some p =>
+      change IsOpen (m '' sourceCell p.1 p.2)
+      rw [scale_image_div _ hc]
+      exact (sourceCell_isOpen p.1 p.2).preimage (continuous_id.div_const (r : ℂ))
+  have htargetOpen : ∀ i, IsOpen (scaledSlitTarget R i) := by
+    intro i
+    cases i with
+    | none => exact Metric.isOpen_ball.sdiff hsqClosed
+    | some p =>
+      change IsOpen (m '' targetCell p.1 p.2)
+      rw [scale_image_div _ hc]
+      exact (targetCell_isOpen p.1 p.2).preimage (continuous_id.div_const (r : ℂ))
+  have hsBall : ∀ i, scaledSlitCell R i ⊆ Metric.ball 0 R := by
+    intro i
+    cases i with
+    | none => exact sdiff_subset
+    | some p => exact (hscaledSq _ (hsSq p)).trans hsqBall
+  have htBall : ∀ i, scaledSlitTarget R i ⊆ Metric.ball 0 R := by
+    intro i
+    cases i with
+    | none => exact sdiff_subset
+    | some p => exact (hscaledSq _ (htSq p)).trans hsqBall
+  have hbranchImage : ∀ i, scaledSlitBranch R i '' scaledSlitCell R i =
+      scaledSlitTarget R i := by
+    intro i
+    cases i with
+    | none => exact image_id _
+    | some p =>
+      change scaledBranch r p.1 p.2 '' (m '' sourceCell p.1 p.2) =
+        m '' targetCell p.1 p.2
+      rw [← branch_image_cell p.1 p.2, image_image, image_image]
+      apply congrArg (fun f : ℂ → ℂ => f '' sourceCell p.1 p.2)
+      funext z
+      simp only [scaledBranch, m, mul_div_cancel_left₀ _ hc]
+  have hdisj (cells : ((Bool × Bool) × Fin 3) → Set ℂ)
+      (hsub : ∀ p, cells p ⊆ square)
+      (hd : Pairwise (fun p q => Disjoint (cells p) (cells q))) :
+      Pairwise (fun i j : ScaledSlitIndex => Disjoint
+        (i.elim (Metric.ball 0 R \ scaledSquare r) (fun p => m '' cells p))
+        (j.elim (Metric.ball 0 R \ scaledSquare r) (fun p => m '' cells p))) := by
+    intro i j hij
+    cases i with
+    | none =>
+      cases j with
+      | none => exact (hij rfl).elim
+      | some q =>
+        apply Set.disjoint_left.mpr
+        intro z hz hzq
+        exact hz.2 (hscaledSq _ (hsub q) hzq)
+    | some p =>
+      cases j with
+      | none =>
+        apply Set.disjoint_left.mpr
+        intro z hzp hz
+        exact hz.2 (hscaledSq _ (hsub p) hzp)
+      | some q =>
+        exact (hd (fun hpq => hij (congrArg some hpq))).image
+          (Set.injOn_of_injective hminj) (subset_univ _) (subset_univ _)
+  have hcover (cells : ((Bool × Bool) × Fin 3) → Set ℂ)
+      (hsub : ∀ p, cells p ⊆ square)
+      (hae : (⋃ p, cells p) =ᵐ[volume] square) :
+      (⋃ i : ScaledSlitIndex, i.elim (Metric.ball 0 R \ scaledSquare r)
+        (fun p => m '' cells p)) =ᵐ[volume] Metric.ball 0 R := by
+    have hscaled := DifferentialGeometry.Analysis.image_iUnion_ae_eq_of_lipschitzOn
+      (lipschitz_mul_complex (r : ℂ)).lipschitzOnWith (subset_univ square) hsub hae
+    rw [hsq] at hscaled
+    filter_upwards [hscaled] with z hz
+    constructor
+    · intro h
+      rcases mem_iUnion.mp h with ⟨i, hi⟩
+      cases i with
+      | none => exact hi.1
+      | some p => exact hsqBall (hscaledSq _ (hsub p) hi)
+    · intro hzB
+      by_cases hzSq : z ∈ scaledSquare r
+      · obtain ⟨p, hp⟩ := mem_iUnion.mp (hz.mpr hzSq)
+        exact mem_iUnion.mpr ⟨some p, hp⟩
+      · exact mem_iUnion.mpr ⟨none, hzB, hzSq⟩
+  have hsCover : (⋃ p : (Bool × Bool) × Fin 3, sourceCell p.1 p.2) =ᵐ[volume] square := by
+    filter_upwards [sourceCell_ae_cover] with z hz
+    simpa only [mem_iUnion, Prod.exists] using hz.symm
+  have htCover : (⋃ p : (Bool × Bool) × Fin 3, targetCell p.1 p.2) =ᵐ[volume] square := by
+    filter_upwards [targetCell_ae_cover] with z hz
+    simpa only [mem_iUnion, Prod.exists] using hz.symm
+  choose K hK using (fun p : (Bool × Bool) × Fin 3 => branch_lipschitz p.1 p.2)
+  choose L hL using (fun p : (Bool × Bool) × Fin 3 => branchInv_lipschitz p.1 p.2)
+  let k : ScaledSlitIndex → ℝ≥0 := fun i =>
+    i.elim 1 (fun p => ‖(r : ℂ)‖₊ * (K p * ‖(r : ℂ)⁻¹‖₊))
+  let l : ScaledSlitIndex → ℝ≥0 := fun i =>
+    i.elim 1 (fun p => ‖(r : ℂ)‖₊ * (L p * ‖(r : ℂ)⁻¹‖₊))
+  have hLip : ∀ i, LipschitzWith (k i) (scaledSlitBranch R i) := by
+    intro i
+    cases i with
+    | none => exact LipschitzWith.id
+    | some p =>
+      have h1 : LipschitzWith (K p * ‖(r : ℂ)⁻¹‖₊)
+          (fun z : ℂ => branch p.1 p.2 (z / (r : ℂ))) :=
+        (hK p).comp (lipschitz_div_complex (r : ℂ))
+      have h2 : LipschitzWith (‖(r : ℂ)‖₊ * (K p * ‖(r : ℂ)⁻¹‖₊))
+          (fun z : ℂ => (r : ℂ) * branch p.1 p.2 (z / (r : ℂ))) :=
+        (lipschitz_mul_complex (r : ℂ)).comp h1
+      change LipschitzWith (‖(r : ℂ)‖₊ * (K p * ‖(r : ℂ)⁻¹‖₊))
+        (fun z : ℂ => (r : ℂ) * branch p.1 p.2 (z / (r : ℂ)))
+      exact h2
+  have hLow : ∀ i, ∀ x ∈ scaledSlitCell R i, ∀ y ∈ scaledSlitCell R i,
+      edist x y ≤ (l i : ℝ≥0∞) *
+        edist (scaledSlitBranch R i x) (scaledSlitBranch R i y) := by
+    intro i x _ y _
+    cases i with
+    | none =>
+      simpa only [scaledSlitBranch, id_eq, l, Option.elim_none, ENNReal.coe_one, one_mul]
+        using (le_refl (edist x y))
+    | some p =>
+      change edist x y ≤
+        (((‖(r : ℂ)‖₊ * (L p * ‖(r : ℂ)⁻¹‖₊)) : ℝ≥0) : ℝ≥0∞) *
+          edist (scaledBranch r p.1 p.2 x) (scaledBranch r p.1 p.2 y)
+      have h1 : LipschitzWith (L p * ‖(r : ℂ)⁻¹‖₊)
+          (fun z : ℂ => branchInv p.1 p.2 (z / (r : ℂ))) :=
+        (hL p).comp (lipschitz_div_complex (r : ℂ))
+      have hinv : LipschitzWith (‖(r : ℂ)‖₊ * (L p * ‖(r : ℂ)⁻¹‖₊))
+          (fun z : ℂ => (r : ℂ) * branchInv p.1 p.2 (z / (r : ℂ))) :=
+        (lipschitz_mul_complex (r : ℂ)).comp h1
+      have h := hinv (scaledBranch r p.1 p.2 x) (scaledBranch r p.1 p.2 y)
+      simpa only [Function.comp_apply, scaledBranch, mul_div_cancel_left₀ _ hc,
+        branchInv_branch, ← mul_div_assoc] using h
+  have hcell (i : ScaledSlitIndex) : scaledSlitCell R i =
+      i.elim (Metric.ball 0 R \ scaledSquare r) (fun p => m '' sourceCell p.1 p.2) := by
+    cases i <;> rfl
+  have htarget (i : ScaledSlitIndex) : scaledSlitTarget R i =
+      i.elim (Metric.ball 0 R \ scaledSquare r) (fun p => m '' targetCell p.1 p.2) := by
+    cases i <;> rfl
+  refine ⟨ScaledSlitIndex, inferInstance, scaledSlitCell R, scaledSlitTarget R,
+    scaledSlitBranch R, hsourceOpen, htargetOpen, hsBall, htBall, hbranchImage,
+    (by simpa only [hcell] using hdisj _ hsSq sourceCell_pairwiseDisjoint),
+    (by simpa only [htarget] using hdisj _ htSq targetCell_pairwiseDisjoint),
+    (by simpa only [hcell] using hcover _ hsSq hsCover),
+    (by simpa only [htarget] using hcover _ htSq htCover),
+    ⟨k, l, fun i => (hLip i).lipschitzOnWith, hLow⟩, ?_⟩
+  intro i z hz
+  cases i with
+  | none => exact scaledSlitMap_eq_self_of_notMem hr.ne' hz.2
+  | some p =>
+    apply scaledSlitMap_eq_scaledBranch
+    change z ∈ m '' sourceCell p.1 p.2 at hz
+    rwa [scale_image_div _ hc] at hz
+
+theorem _root_.DifferentialGeometry.Topology.Planar.lipschitzOnWith_comp_scaledSlitMap_closedBall
+    {Y : Type*} [PseudoEMetricSpace Y] {f : ℂ → Y} {R : ℝ} (hR : 0 < R)
+    {K : ℝ≥0} (hf : LipschitzOnWith K f (Metric.closedBall 0 R))
+    (hpair : ∀ t ∈ Icc (0 : ℝ) (R / 8), f (t : ℂ) = f (-(t : ℂ))) :
+    ∃ C : ℝ≥0, LipschitzOnWith C (f ∘ scaledSlitMap (R / 4))
+      (Metric.closedBall 0 R) := by
+  classical
+  let r := R / 4
+  have hr : 0 < r := by dsimp [r]; linarith
+  have hsq : scaledSquare r ⊆ Metric.closedBall (0 : ℂ) R := by
+    intro z hz
+    have hn := scaledSquare_norm_le hr hz
+    simp only [Metric.mem_closedBall, dist_zero_right]
+    dsimp [r] at hn
+    linarith
+  have hp : ∀ t ∈ Icc (0 : ℝ) (r / 2), f (t : ℂ) = f (-(t : ℂ)) := by
+    intro t ht
+    apply hpair t
+    simpa only [r, div_div, show (4 : ℝ) * 2 = 8 by norm_num] using ht
+  obtain ⟨L, hL⟩ := lipschitzOnWith_comp_scaledSlitMap hr (hf.mono hsq) hp
+  let outer : Set ℂ := {z | r ≤ |z.re| ∨ r ≤ |z.im|}
+  have houterClosed : IsClosed outer :=
+    (isClosed_le continuous_const Complex.continuous_re.abs).union
+      (isClosed_le continuous_const Complex.continuous_im.abs)
+  have houter (z : ℂ) (hz : z ∈ outer) : scaledSlitMap r z = z := by
+    by_cases hs : z ∈ scaledSquare r
+    · have hs' := (scaledSquare_mem_iff hr z).mp hs
+      apply scaledSlitMap_eq_self_on_outer hr
+      rcases hz with hz | hz
+      · exact Or.inl (le_antisymm hs'.1 hz)
+      · exact Or.inr (le_antisymm hs'.2 hz)
+    · exact scaledSlitMap_eq_self_of_notMem hr.ne' hs
+  let cells : Bool → Set ℂ := fun b => if b then outer else scaledSquare r
+  let constants : Bool → ℝ≥0 := fun b => if b then K else L
+  have hclosed : ∀ b, IsClosed ((Subtype.val : Metric.closedBall (0 : ℂ) R → ℂ) ⁻¹'
+      cells b) := by
+    intro b
+    cases b
+    · exact (isClosed_scaledSquare hr).preimage continuous_subtype_val
+    · exact houterClosed.preimage continuous_subtype_val
+  have hcover : ∀ z ∈ Metric.closedBall (0 : ℂ) R, ∃ b, z ∈ cells b := by
+    intro z _
+    by_cases hs : z ∈ scaledSquare r
+    · exact ⟨false, hs⟩
+    · refine ⟨true, ?_⟩
+      change r ≤ |z.re| ∨ r ≤ |z.im|
+      by_cases hx : |z.re| ≤ r
+      · exact Or.inr (le_of_lt (lt_of_not_ge (fun hy =>
+          hs ((scaledSquare_mem_iff hr z).mpr ⟨hx, hy⟩))))
+      · exact Or.inl (le_of_lt (lt_of_not_ge hx))
+  have hcellLip : ∀ b, LipschitzOnWith (constants b) (f ∘ scaledSlitMap r)
+      (Metric.closedBall (0 : ℂ) R ∩ cells b) := by
+    intro b
+    cases b
+    · exact hL.mono inter_subset_right
+    · intro z hz w hw
+      change edist (f (scaledSlitMap r z)) (f (scaledSlitMap r w)) ≤ _
+      rw [houter z hz.2, houter w hw.2]
+      exact hf hz.1 hw.1
+  exact ⟨Finset.univ.sup constants,
+    DifferentialGeometry.Analysis.lipschitzOnWith_of_finite_closed_cover
+      (convex_closedBall (0 : ℂ) R) cells hclosed hcover constants hcellLip⟩
 
 end DifferentialGeometry.Topology.Planar.SlitRegluing

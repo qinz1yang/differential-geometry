@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
+
+public section
 
 noncomputable section
 
@@ -12,14 +15,13 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ}
-local notation "E" => EuclideanSpace ℝ (Fin d)
 
 theorem exists_lp_mixed_weak_partial_trees_of_second_order_evolution
     {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [MeasurableSpace Z] [OpensMeasurableSpace Z]
     {μ : Measure Z} [IsLocallyFiniteMeasure μ]
     {J V : Set Z} (hJ : IsCompact J) (hV : IsOpen V) (hJV : J ⊆ V)
-    {W Ω : Set E} (hW : IsOpen W) (hΩ : IsOpen Ω)
+    {W Ω : Set (EuclideanSpace ℝ (Fin d))} (hW : IsOpen W) (hΩ : IsOpen Ω)
     (hΩc : IsCompact (closure Ω)) (hΩW : closure Ω ⊆ W)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (v : Z)
     (U : ∀ m : ℕ, (Fin m → Fin d) → Lp ℝ p ((μ.restrict J).prod (volume.restrict Ω)))
@@ -28,17 +30,17 @@ theorem exists_lp_mixed_weak_partial_trees_of_second_order_evolution
       (fun z => U (m + 1) (Fin.cons i β) (t, z)) (fun z => U m β (t, z)) Ω)
     (hF : ∀ k m β i, ∀ᵐ t ∂μ.restrict J, DeGiorgi.HasWeakPartialDeriv i
       (fun z => F k (m + 1) (Fin.cons i β) (t, z)) (fun z => F k m β (t, z)) Ω)
-    (hFt : ∀ k (φ : Z × E → ℝ), ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hFt : ∀ k (φ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ), ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ interior J ×ˢ Ω →
       (∫ q, F k 0 (fun i => Fin.elim0 i) q * fderiv ℝ φ q (v, 0)
         ∂(μ.restrict J).prod (volume.restrict Ω)) =
         -∫ q, F (k + 1) 0 (fun i => Fin.elim0 i) q * φ q ∂(μ.restrict J).prod (volume.restrict Ω))
-    (B : Fin d → Fin d → Z × E → ℝ) (C : Fin d → Z × E → ℝ) (s q : Z × E → ℝ)
+    (B : Fin d → Fin d → Z × (EuclideanSpace ℝ (Fin d)) → ℝ) (C : Fin d → Z × (EuclideanSpace ℝ (Fin d)) → ℝ) (s q : Z × (EuclideanSpace ℝ (Fin d)) → ℝ)
     (hB : ∀ i j, ContDiffOn ℝ (⊤ : ℕ∞) (B i j) (V ×ˢ W))
     (hC : ∀ i, ContDiffOn ℝ (⊤ : ℕ∞) (C i) (V ×ˢ W))
     (hs : ContDiffOn ℝ (⊤ : ℕ∞) s (V ×ˢ W))
     (hq : ContDiffOn ℝ (⊤ : ℕ∞) q (V ×ˢ W))
-    (hweak : ∀ φ : Z × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hweak : ∀ φ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ interior J ×ˢ Ω →
       (∫ x, U 0 (fun i => Fin.elim0 i) x * fderiv ℝ φ x (v, 0)
         ∂(μ.restrict J).prod (volume.restrict Ω)) =
@@ -51,7 +53,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_second_order_evolution
       P 0 0 (fun i => Fin.elim0 i) = U 0 (fun i => Fin.elim0 i) ∧
       (∀ k ≤ K, ∀ m < N, ∀ β i, ∀ᵐ t ∂μ.restrict J, DeGiorgi.HasWeakPartialDeriv i
         (fun z => P k (m + 1) (Fin.cons i β) (t, z)) (fun z => P k m β (t, z)) Ω) ∧
-      ∀ k < K, ∀ φ : Z × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      ∀ k < K, ∀ φ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
         tsupport φ ⊆ interior J ×ˢ Ω →
         (∫ x, P k 0 (fun i => Fin.elim0 i) x * fderiv ℝ φ x (v, 0)
           ∂(μ.restrict J).prod (volume.restrict Ω)) =
@@ -62,7 +64,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_second_order_evolution
     apply (Measure.ae_prod_iff_ae_ae (hJ.measurableSet.prod hΩ.measurableSet)).mpr
     filter_upwards [ae_restrict_mem hJ.measurableSet] with t ht
     exact (ae_restrict_mem hΩ.measurableSet).mono fun z hz => ⟨ht, hz⟩
-  have hbounded {A : Z × E → ℝ} (hA : ContDiffOn ℝ (⊤ : ℕ∞) A (V ×ˢ W)) :
+  have hbounded {A : Z × (EuclideanSpace ℝ (Fin d)) → ℝ} (hA : ContDiffOn ℝ (⊤ : ℕ∞) A (V ×ˢ W)) :
       MemLp A ∞ ((μ.restrict J).prod (volume.restrict Ω)) := by
     have h := (hA.continuousOn.mono (prod_mono hJV hΩW)).memLp_top_of_subset_isCompact
       (hJ.prod hΩc) (hJ.measurableSet.prod hΩ.measurableSet)
@@ -97,7 +99,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_second_order_evolution
     simpa only [r] using hr'
   let R := hr.toLp r
   have hR : R =ᵐ[(μ.restrict J).prod (volume.restrict Ω)] r := hr.coeFn_toLp
-  have hRtime (φ : Z × E → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
+  have hRtime (φ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ interior J ×ˢ Ω) :
       (∫ x, U 0 e x * fderiv ℝ φ x (v, 0) ∂(μ.restrict J).prod (volume.restrict Ω)) =
         -∫ x, R x * φ x ∂(μ.restrict J).prod (volume.restrict Ω) := by
@@ -122,7 +124,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_second_order_evolution
       (fun m _ β => (Lp.memLp (P (k + 1) m β)).locallyIntegrable hp)
       (hPw k (by omega)) (hPw (k + 1) (by omega)) (hPt k hk)
     let Idx := (Fin d × Fin d) ⊕ (Fin d ⊕ Bool)
-    let A : Idx → Z × E → ℝ :=
+    let A : Idx → Z × (EuclideanSpace ℝ (Fin d)) → ℝ :=
       Sum.elim (fun ij => B ij.1 ij.2) (Sum.elim C (fun b => if b then s else q))
     let Y : Idx → ℕ → ∀ m : ℕ, (Fin m → Fin d) →
         Lp ℝ p ((μ.restrict J).prod (volume.restrict Ω)) :=
@@ -151,7 +153,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_second_order_evolution
       ext j; fin_cases j; rfl
     have hsnoc₂ (i j : Fin d) : (Fin.snoc (Fin.cons j e) i : Fin 2 → Fin d) =
         Fin.cons j (Fin.cons i e) := by ext l; fin_cases l <;> rfl
-    have hYt (j : Idx) (k) (hk : k < K) (φ : Z × E → ℝ)
+    have hYt (j : Idx) (k) (hk : k < K) (φ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ)
         (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
         (hφs : tsupport φ ⊆ interior J ×ˢ Ω) :
         (∫ x, Y j k 0 e x * fderiv ℝ φ x (v, 0) ∂(μ.restrict J).prod (volume.restrict Ω)) =
@@ -197,7 +199,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_weighted_divergence
     [MeasurableSpace Z] [OpensMeasurableSpace Z]
     {μ : Measure Z} [IsLocallyFiniteMeasure μ]
     {J V : Set Z} (hJ : IsCompact J) (hV : IsOpen V) (hJV : J ⊆ V)
-    {W Ω : Set E} (hW : IsOpen W) (hΩ : IsOpen Ω)
+    {W Ω : Set (EuclideanSpace ℝ (Fin d))} (hW : IsOpen W) (hΩ : IsOpen Ω)
     (hΩc : IsCompact (closure Ω)) (hΩW : closure Ω ⊆ W)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (v : Z)
     (U : ∀ m : ℕ, (Fin m → Fin d) → Lp ℝ p ((μ.restrict J).prod (volume.restrict Ω)))
@@ -206,15 +208,15 @@ theorem exists_lp_mixed_weak_partial_trees_of_weighted_divergence
       (fun z => U (m + 1) (Fin.cons i β) (t, z)) (fun z => U m β (t, z)) Ω)
     (hF : ∀ k m β i, ∀ᵐ t ∂μ.restrict J, DeGiorgi.HasWeakPartialDeriv i
       (fun z => F k (m + 1) (Fin.cons i β) (t, z)) (fun z => F k m β (t, z)) Ω)
-    (hFt : ∀ k (φ : Z × E → ℝ), ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hFt : ∀ k (φ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ), ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ interior J ×ˢ Ω →
       (∫ q, F k 0 (fun i => Fin.elim0 i) q * fderiv ℝ φ q (v, 0)
         ∂(μ.restrict J).prod (volume.restrict Ω)) =
         -∫ q, F (k + 1) 0 (fun i => Fin.elim0 i) q * φ q ∂(μ.restrict J).prod (volume.restrict Ω))
-    (ρ : Z × E → ℝ) (A : Fin d → Fin d → Z × E → ℝ)
+    (ρ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ) (A : Fin d → Fin d → Z × (EuclideanSpace ℝ (Fin d)) → ℝ)
     (hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (V ×ˢ W)) (hρne : ∀ x ∈ V ×ˢ W, ρ x ≠ 0)
     (hA : ∀ i j, ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (V ×ˢ W))
-    (hweak : ∀ φ : Z × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hweak : ∀ φ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ interior J ×ˢ Ω →
       (∫ x, ρ x * U 0 (fun i => Fin.elim0 i) x * fderiv ℝ φ x (v, 0)
         ∂(μ.restrict J).prod (volume.restrict Ω)) =
@@ -226,7 +228,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_weighted_divergence
       P 0 0 (fun i => Fin.elim0 i) = U 0 (fun i => Fin.elim0 i) ∧
       (∀ k ≤ K, ∀ m < N, ∀ β i, ∀ᵐ t ∂μ.restrict J, DeGiorgi.HasWeakPartialDeriv i
         (fun z => P k (m + 1) (Fin.cons i β) (t, z)) (fun z => P k m β (t, z)) Ω) ∧
-      ∀ k < K, ∀ φ : Z × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      ∀ k < K, ∀ φ : Z × (EuclideanSpace ℝ (Fin d)) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
         tsupport φ ⊆ interior J ×ˢ Ω →
         (∫ x, P k 0 (fun i => Fin.elim0 i) x * fderiv ℝ φ x (v, 0)
           ∂(μ.restrict J).prod (volume.restrict Ω)) =
@@ -237,7 +239,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_weighted_divergence
     apply (Measure.ae_prod_iff_ae_ae (hJ.measurableSet.prod hΩ.measurableSet)).mpr
     filter_upwards [ae_restrict_mem hJ.measurableSet] with t ht
     exact (ae_restrict_mem hΩ.measurableSet).mono fun z hz => ⟨ht, hz⟩
-  have hbounded {B : Z × E → ℝ} (hB : ContDiffOn ℝ (⊤ : ℕ∞) B (V ×ˢ W)) :
+  have hbounded {B : Z × (EuclideanSpace ℝ (Fin d)) → ℝ} (hB : ContDiffOn ℝ (⊤ : ℕ∞) B (V ×ˢ W)) :
       MemLp B ∞ ((μ.restrict J).prod (volume.restrict Ω)) := by
     have h := (hB.continuousOn.mono (prod_mono hJV hΩW)).memLp_top_of_subset_isCompact
       (hJ.prod hΩc) (hJ.measurableSet.prod hΩ.measurableSet)
@@ -248,7 +250,7 @@ theorem exists_lp_mixed_weak_partial_trees_of_weighted_divergence
     ((hA i j).fderiv_snd (G := fun t z => A i j (t, z)) hW (by simp)).clm_apply contDiffOn_const
   have hinv := hρ.inv hρne
   have hlog := hinv.mul ((hρ.fderiv_of_isOpen (hV.prod hW) (by simp)).clm_apply
-    (contDiffOn_const (c := (v, (0 : E)))))
+    (contDiffOn_const (c := (v, (0 : (EuclideanSpace ℝ (Fin d)))))))
   have hAs (i j) : ∀ᵐ t ∂μ.restrict J, ContDiffOn ℝ (⊤ : ℕ∞) (fun z => A i j (t, z)) Ω := by
     filter_upwards [ae_restrict_mem hJ.measurableSet] with t ht
     exact (hA i j).comp (contDiffOn_const.prodMk contDiffOn_id)

@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+public import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+
+public section
 
 noncomputable section
 
@@ -111,7 +112,7 @@ theorem exists_smooth_extension_and_normalized_lift_of_minimizing_sequence
     (q : C(closedDisk, M))
     (hq : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       diskExtension q z = r (v (Complex.orthonormalBasisOneI.repr z)))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ)

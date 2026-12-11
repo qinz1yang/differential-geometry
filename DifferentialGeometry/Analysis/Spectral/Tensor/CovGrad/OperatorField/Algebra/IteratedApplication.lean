@@ -1,21 +1,24 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+
+open DifferentialGeometry.Geometry.Connection.OperatorField
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
+@[expose] public section
+
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -39,11 +42,11 @@ def operatorFieldApplicationLeibnizPsi (g : SmoothRiemannianMetric I M) (b c : �
             else 0) +
             castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + j) + 1 = b + (j + 1))
               (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-                (slotExtend (I := I) (M := M) g (b + j) (c + i) (operatorFieldApplicationLeibnizPsi g b c Φ i j)))
-
+                (Defs.Spectral.slotExtend (I := I) (M := M) g (b + j) (c + i) (operatorFieldApplicationLeibnizPsi g b c Φ i j)))
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem covGrad_operatorFieldApplicationLeibniz_sum (g : SmoothRiemannianMetric I M) (a b c i : ℕ)
     (Ψ : (k : ℕ) → SmoothCcTensor g (b + k) (c + i)) (W : SmoothCcTensor g a b) :
     covGrad (I := I) (M := M) g a (c + i)
@@ -54,7 +57,7 @@ private theorem covGrad_operatorFieldApplicationLeibniz_sum (g : SmoothRiemannia
         (ccOperatorFieldComp (I := I) (M := M) g a (b + k) (c + (i + 1))
             (covGrad (I := I) (M := M) g (b + k) (c + i) (Ψ k)) (iteratedCovGrad g a b k W) +
           ccOperatorFieldComp (I := I) (M := M) g a (b + (k + 1)) (c + (i + 1))
-            (slotExtend (I := I) (M := M) g (b + k) (c + i) (Ψ k))
+            (Defs.Spectral.slotExtend (I := I) (M := M) g (b + k) (c + i) (Ψ k))
             (iteratedCovGrad g a b (k + 1) W)) := by
   rw [covGrad_finset_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -63,18 +66,18 @@ private theorem covGrad_operatorFieldApplicationLeibniz_sum (g : SmoothRiemannia
       iteratedCovGrad g a b (k + 1) W from (iteratedCovGrad_succ g a b k W).symm]
   congr 1
 
-
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem operatorFieldApplicationLeibnizPsi_succ_zero (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : SmoothCcTensor g b c) (i : ℕ) :
     operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) 0 =
       covGrad (I := I) (M := M) g (b + 0) (c + i) (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) :=
   rfl
 
-
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private theorem operatorFieldApplicationLeibnizPsi_succ_succ (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : SmoothCcTensor g b c) (i j : ℕ) :
     operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (j + 1) =
@@ -84,13 +87,12 @@ private theorem operatorFieldApplicationLeibnizPsi_succ_succ (g : SmoothRiemanni
         else 0) +
         castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + j) + 1 = b + (j + 1))
           (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-            (slotExtend (I := I) (M := M) g (b + j) (c + i)
+            (Defs.Spectral.slotExtend (I := I) (M := M) g (b + j) (c + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) :=
   rfl
 
-
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) (i : ℕ) :
     iteratedCovGrad (I := I) g a c i (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W) =
@@ -113,7 +115,7 @@ theorem iteratedCovGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric 
                   (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i k))
                 (iteratedCovGrad g a b k W) +
               ccOperatorFieldComp (I := I) (M := M) g a (b + (k + 1)) (c + (i + 1))
-                (slotExtend (I := I) (M := M) g (b + k) (c + i)
+                (Defs.Spectral.slotExtend (I := I) (M := M) g (b + k) (c + i)
                   (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i k))
                 (iteratedCovGrad g a b (k + 1) W))) =
           (∑ k ∈ Finset.range (i + 1),
@@ -123,7 +125,7 @@ theorem iteratedCovGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric 
               (iteratedCovGrad g a b k W)) +
           (∑ k ∈ Finset.range (i + 1),
             ccOperatorFieldComp (I := I) (M := M) g a (b + (k + 1)) (c + (i + 1))
-              (slotExtend (I := I) (M := M) g (b + k) (c + i)
+              (Defs.Spectral.slotExtend (I := I) (M := M) g (b + k) (c + i)
                 (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i k))
               (iteratedCovGrad g a b (k + 1) W)) from Finset.sum_add_distrib]
       rw [Finset.sum_range_succ' (fun j =>
@@ -143,7 +145,7 @@ theorem iteratedCovGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric 
               (iteratedCovGrad g a b (k + 1) W)) +
           (∑ k ∈ Finset.range (i + 1),
             ccOperatorFieldComp (I := I) (M := M) g a (b + (k + 1)) (c + (i + 1))
-              (slotExtend (I := I) (M := M) g (b + k) (c + i)
+              (Defs.Spectral.slotExtend (I := I) (M := M) g (b + k) (c + i)
                 (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i k))
               (iteratedCovGrad g a b (k + 1) W)) from by
         rw [← Finset.sum_add_distrib]
@@ -151,9 +153,9 @@ theorem iteratedCovGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric 
         rw [operatorFieldApplicationLeibnizPsi_succ_succ]
         rw [show castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + k) + 1 = b + (k + 1))
               (castCcTensorRank g ((b + k) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-                (slotExtend (I := I) (M := M) g (b + k) (c + i)
+                (Defs.Spectral.slotExtend (I := I) (M := M) g (b + k) (c + i)
                   (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i k))) =
-            slotExtend (I := I) (M := M) g (b + k) (c + i)
+            Defs.Spectral.slotExtend (I := I) (M := M) g (b + k) (c + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i k) from by
           rw [castCcTensorRank, castCcTensorSourceRank]]
         rw [operatorFieldComposition_add_left]]
@@ -181,12 +183,11 @@ theorem iteratedCovGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric 
       rw [operatorFieldApplicationLeibnizPsi_succ_zero]
       abel
 
-
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem iteratedCovGrad_operatorFieldApply_eq (g : SmoothRiemannianMetric I M) (b s : ℕ)
     (Φ : SmoothCcTensor g b s) (W : SmoothCcTensor g 0 b) (i : ℕ) :
-    iteratedCovGrad (I := I) g 0 s i (operatorFieldApply (I := I) (M := M) g b s Φ W) =
+    iteratedCovGrad (I := I) g 0 s i (Defs.Spectral.operatorFieldApply (I := I) (M := M) g b s Φ W) =
       ∑ k ∈ Finset.range (i + 1),
         ccOperatorFieldComp (I := I) (M := M) g 0 (b + k) (s + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b s Φ i k)

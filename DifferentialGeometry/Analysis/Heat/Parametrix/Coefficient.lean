@@ -1,18 +1,22 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianLaplacian
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianLaplacian
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open Geometry.Riemannian (expMapC2Radius expMapC2Radius_pos
+open DifferentialGeometry.Geometry.Exponential.GaussLemma (expMapC2Radius expMapC2Radius_pos
   expMap_contMDiffAt_infty_of_norm_lt_radius mem_expMapDiffeo_source_of_norm_lt_radius)
-open Geometry.Riemannian.VolumeComparison Geometry.Riemannian.NormalCoordinates
-open Geometry.Riemannian.Exponential Geometry.Connection Geometry.Operator
-open DifferentialGeometry.Integral
+open DifferentialGeometry.Geometry.Comparison.Volume DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential Geometry.Connection Geometry.Operator
+open DifferentialGeometry.Analysis.Integration
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -35,7 +39,7 @@ theorem heatParametrixCoefficient_succ
     heatParametrixCoefficient g p (k + 1) q =
       (Real.sqrt (normalJacobian g p (normalChartAt g p q)))⁻¹ *
         radialIntegral k (fun v : E => Real.sqrt (normalJacobian g p v) *
-          laplacian (LeviCivita g) g (heatParametrixCoefficient g p k)
+          laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k)
             (expMap g p ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm v)))
           (normalChartAt g p q) := rfl
 
@@ -46,7 +50,7 @@ theorem heatParametrixCoefficient_zero_centre
 theorem heatParametrixCoefficient_succ_centre
     (g : SmoothRiemannianMetric I M) (p : M) (k : ℕ) :
     heatParametrixCoefficient g p (k + 1) p =
-      laplacian (LeviCivita g) g (heatParametrixCoefficient g p k) p / (k + 1 : ℝ) := by
+      laplacian (leviCivitaConnection g) g (heatParametrixCoefficient g p k) p / (k + 1 : ℝ) := by
   rw [heatParametrixCoefficient_succ, normalChartAt_centre, normalJacobian_inv_sqrt_zero,
     one_mul, radialIntegral_zero, normalJacobian_zero, Real.sqrt_one, one_mul, map_zero, expMap_zero]
   simp only [smul_eq_mul, Nat.cast_add, Nat.cast_one, div_eq_mul_inv, mul_comm]
@@ -61,7 +65,7 @@ theorem contMDiffOn_heatParametrixCoefficient
   let U := Metric.ball (0 : E) (expMapC2Radius g p)
   let V := (normalChartAt g p).source ∩ (normalChartAt g p) ⁻¹' U
   have hV : IsOpen V :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (normalChartAt g p) V := by
     apply (normal_chart_at_cont_mdiff_on_infty g p).mono
@@ -102,4 +106,4 @@ theorem heatParametrixCoefficient_one_centre
   simp only [Nat.cast_zero, zero_add, div_one] at h
   exact h.trans (laplacian_normalJacobian_inv_sqrt_centre g p)
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.InvariantSet
-import DifferentialGeometry.Geometry.Metric.BundleSetDistance
-import DifferentialGeometry.Analysis.Convex.NormalCone
-import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+module
+
+public import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
+public import DifferentialGeometry.Geometry.Metric.BundleSetDistance
+public import DifferentialGeometry.Analysis.Convex.DistanceSupport
+
+public section
 
 noncomputable section
 
@@ -82,30 +83,6 @@ theorem IsParallelSet.exists_parallel_support_on_Icc
     fun t ht w => inner_sub_le_infDist_of_mem_normalCone (hnormal t ht)
       ((hnorm t ht).le.trans hνnorm) w⟩
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-  [ContMDiffVectorBundle ∞ F V I] in
-private theorem derivWithin_inner_sub_inner_of_parallel
-    [ContMDiffVectorBundle 1 F V I]
-    {cov : CovariantDerivative I F V} (hmetric : cov.IsMetricCompatible)
-    {γ : ℝ → M} {P N Z : ∀ t : ℝ, V (γ t)} {s : Set ℝ} {t : ℝ}
-    (hP : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
-      (fun t => (⟨γ t, P t⟩ : TotalSpace F V)) s t)
-    (hN : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
-      (fun t => (⟨γ t, N t⟩ : TotalSpace F V)) s t)
-    (hZ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
-      (fun t => (⟨γ t, Z t⟩ : TotalSpace F V)) s t)
-    (hPpar : cov.derivAlongWithin γ P s t = 0)
-    (hNpar : cov.derivAlongWithin γ N s t = 0) :
-    derivWithin (fun t => inner ℝ (N t) (Z t) - inner ℝ (N t) (P t)) s t =
-      inner ℝ (N t) (cov.derivAlongWithin γ Z s t) := by
-  have hNZ : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (Z t)) s t :=
-    mdifferentiableWithinAt_iff_differentiableWithinAt.mp (hN.inner_bundle hZ)
-  have hNP : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (P t)) s t :=
-    mdifferentiableWithinAt_iff_differentiableWithinAt.mp (hN.inner_bundle hP)
-  rw [derivWithin_fun_sub hNZ hNP, hmetric.derivAlongWithin_inner hN hZ,
-    hmetric.derivAlongWithin_inner hN hP, hNpar, hPpar]
-  simp only [inner_zero_left, inner_zero_right, zero_add, add_zero, sub_zero]
-
 theorem IsParallelSet.inner_derivAlongWithin_eq_zero_of_fiberInfDist_max
     {cov : CovariantDerivative I F V} {K : Set (TotalSpace F V)}
     (hK : cov.IsParallelSet K) (hcov : ContMDiffCovariantDerivative cov ∞)
@@ -139,8 +116,15 @@ theorem IsParallelSet.inner_derivAlongWithin_eq_zero_of_fiberInfDist_max
   have hNd := (hN.mdifferentiableOn (by simp)) t₀ ht₀'
   have hd : derivWithin ψ (Icc a b) t₀ =
       inner ℝ ν (cov.derivAlongWithin γ Z (Icc a b) t₀) := by
-    have h := derivWithin_inner_sub_inner_of_parallel hmetric hPd hNd hZ
-      (hPpar t₀ ht₀') (hNpar t₀ ht₀')
+    have h : derivWithin (fun t => inner ℝ (N t) (Z t) - inner ℝ (N t) (P t)) (Icc a b) t₀ =
+        inner ℝ (N t₀) (cov.derivAlongWithin γ Z (Icc a b) t₀) := by
+      have hNZ : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (Z t)) (Icc a b) t₀ :=
+        mdifferentiableWithinAt_iff_differentiableWithinAt.mp (hNd.inner_bundle hZ)
+      have hNP : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (P t)) (Icc a b) t₀ :=
+        mdifferentiableWithinAt_iff_differentiableWithinAt.mp (hNd.inner_bundle hPd)
+      rw [derivWithin_fun_sub hNZ hNP, hmetric.derivAlongWithin_inner hNd hZ,
+        hmetric.derivAlongWithin_inner hNd hPd, hNpar t₀ ht₀', hPpar t₀ ht₀']
+      simp only [inner_zero_left, inner_zero_right, zero_add, add_zero, sub_zero]
     simpa only [hN₀] using h
   rw [← hd, derivWithin_of_mem_nhds hnhds]
   exact hψmax.deriv_eq_zero
@@ -191,16 +175,68 @@ theorem IsParallelSet.inner_second_derivAlongWithin_nonpos_of_fiberInfDist_max
     filter_upwards [Ioo_mem_nhds ht₀.1 ht₀.2] with t ht
     have ht' : t ∈ Icc a b := ⟨ht.1.le, ht.2.le⟩
     rw [← derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)]
-    exact derivWithin_inner_sub_inner_of_parallel hmetric (hPd t ht') (hNd t ht')
-      (hZd t ht') (hPpar t ht') (hNpar t ht')
+    exact (by
+      have hNZ : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (Z t)) (Icc a b) t :=
+        mdifferentiableWithinAt_iff_differentiableWithinAt.mp ((hNd t ht').inner_bundle (hZd t ht'))
+      have hNP : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (P t)) (Icc a b) t :=
+        mdifferentiableWithinAt_iff_differentiableWithinAt.mp ((hNd t ht').inner_bundle (hPd t ht'))
+      rw [derivWithin_fun_sub hNZ hNP, hmetric.derivAlongWithin_inner (hNd t ht') (hZd t ht'),
+        hmetric.derivAlongWithin_inner (hNd t ht') (hPd t ht'), hNpar t ht', hPpar t ht']
+      simp only [inner_zero_left, inner_zero_right, zero_add, add_zero, sub_zero])
   have hsecond : deriv (deriv ψ) t₀ =
       inner ℝ ν (cov.derivAlongWithin γ
         (fun t => cov.derivAlongWithin γ Z (Icc a b) t) (Icc a b) t₀) := by
     rw [hderiv.deriv_eq, ← derivWithin_of_mem_nhds hnhds,
       hmetric.derivAlongWithin_inner (hNd t₀ ht₀') hDZ, hNpar t₀ ht₀']
     simp only [inner_zero_left, zero_add, hN₀]
-  rw [← hsecond]
-  exact hψmax.deriv_deriv_nonpos hψcont
+  let z' : ℝ → ℝ := fun t => inner ℝ (N t)
+    (cov.derivAlongWithin γ Z (Icc a b) t)
+  let z'' : ℝ := inner ℝ ν (cov.derivAlongWithin γ
+    (fun t => cov.derivAlongWithin γ Z (Icc a b) t) (Icc a b) t₀)
+  have hderiv' : deriv ψ =ᶠ[𝓝 t₀] z' := hderiv
+  have hsecond' : deriv z' t₀ = z'' := by
+    rw [← hderiv.deriv_eq]
+    exact hsecond
+  have hz' : HasDerivAt z' z'' t₀ := by
+    have hz'diff : DifferentiableAt ℝ z' t₀ := by
+      have hinner := (hNd t₀ ht₀').inner_bundle hDZ
+      exact (mdifferentiableWithinAt_iff_differentiableWithinAt.mp hinner).differentiableAt hnhds
+    exact hz'diff.hasDerivAt.congr_deriv hsecond'
+  have hz : ∀ᶠ t in 𝓝 t₀, HasDerivAt ψ (z' t) t := by
+    filter_upwards [hderiv, Ioo_mem_nhds ht₀.1 ht₀.2] with t hdt ht
+    have ht' : t ∈ Icc a b := ⟨ht.1.le, ht.2.le⟩
+    have hdiff : DifferentiableAt ℝ ψ t := by
+      have hinner := ((hNd t ht').inner_bundle (hZd t ht')).sub
+        ((hNd t ht').inner_bundle (hPd t ht'))
+      exact (mdifferentiableWithinAt_iff_differentiableWithinAt.mp hinner).differentiableAt
+        (Icc_mem_nhds ht.1 ht.2)
+    exact hdiff.hasDerivAt.congr_deriv hdt
+  by_cases hψpos : 0 < ψ t₀
+  · let r : ℝ := ψ t₀
+    have hr : 0 < r := hψpos
+    have hdist : Metric.infDist (ψ t₀) ({0} : Set ℝ) = r := by
+      rw [Metric.infDist_singleton, Real.dist_eq, sub_zero, abs_of_pos hψpos]
+    have hmaxdist : IsLocalMax (fun t => Metric.infDist (ψ t) ({0} : Set ℝ)) t₀ := by
+      filter_upwards [hψmax, hψcont.eventually (Ioi_mem_nhds hψpos)] with t ht hpos
+      rw [Metric.infDist_singleton, Real.dist_eq, sub_zero, abs_of_pos hpos, hdist]
+      dsimp only [r]
+      exact ht
+    obtain ⟨p, hp, -, -, -, hsecondle⟩ :=
+      DifferentialGeometry.Analysis.Convex.exists_supporting_normal_inner_deriv_deriv_nonpos_of_local_max_infDist
+        (C := ({0} : Set ℝ)) (z := ψ) (z' := z') (z'' := z'') (t₀ := t₀) (r := r)
+        ⟨0, by simp⟩ isClosed_singleton (convex_singleton 0) hr hz hz' hmaxdist hdist
+    have hp0 : p = 0 := by simpa using hp
+    have hν : r⁻¹ • (ψ t₀ - p) = (1 : ℝ) := by
+      rw [hp0, smul_eq_mul, sub_zero]
+      dsimp only [r]
+      field_simp [hψpos.ne']
+    have hone : inner ℝ (1 : ℝ) z'' = z'' := by
+      rw [Real.inner_apply, one_mul]
+    have hz''le : z'' ≤ 0 := by
+      simpa only [hν, hone] using hsecondle
+    simpa only [z''] using hz''le
+  · rw [← hsecond]
+    exact hψmax.deriv_deriv_nonpos hψcont
 
 theorem IsParallelSet.exists_projection_support_test_on_Icc
     {cov : CovariantDerivative I F V} {K : Set (TotalSpace F V)}
@@ -223,7 +259,7 @@ theorem IsParallelSet.exists_projection_support_test_on_Icc
   let L := VectorBundle.continuousLinearEquivAt ℝ F V (γ t₀)
   have : FiniteDimensional ℝ (V (γ t₀)) :=
     FiniteDimensional.of_injective L.toLinearMap L.injective
-  have : CompleteSpace (V (γ t₀)) := FiniteDimensional.complete ℝ (V (γ t₀))
+  have : CompleteSpace (V (γ t₀)) := FiniteDimensional.completeSpace ℝ (V (γ t₀))
   obtain ⟨p, ⟨hp, hmin⟩, _⟩ :=
     existsUnique_norm_sub_eq_infDist hne hclosed.isComplete hconvex (Z t₀)
   have hnorm : ‖Z t₀ - p‖ = r := hmin.trans hcontact

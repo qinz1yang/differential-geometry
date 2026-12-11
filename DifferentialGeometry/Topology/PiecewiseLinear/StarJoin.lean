@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
-import DifferentialGeometry.Topology.PiecewiseLinear.JoinInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.StarAvoiding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
+public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarAvoiding
+
+public section
 
 open Set
 
@@ -14,7 +18,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem eq_of_mem_openSimplex_singleton {x v : E} (hx : x ∈ openSimplex {v}) : x = v := by
+theorem eq_of_mem_openSimplex_singleton {x v : E} (hx : x ∈ Analysis.Convex.openSimplex {v}) : x = v := by
   obtain ⟨w, -, hw1, hwx⟩ := hx
   rw [Finset.sum_singleton] at hw1 hwx
   rw [← hwx, hw1, one_smul]
@@ -134,7 +138,7 @@ theorem exists_isPLHomeomorphOn_starAvoiding [FiniteDimensional ℝ E] [Finite K
     (disjoint_of_mem_simplexBoundary_of_mem_geometricLink K)).isPLHomeomorphOn⟩
 
 theorem isPLBall_geometricLink_of_isPLBall_geometricLink [FiniteDimensional ℝ E] [Finite K.faces]
-    {x : E} (hx : x ∈ openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
     (hK' : IsSubdivision K' K) (hx' : {x} ∈ K'.faces) {k b : ℕ} (hcard : t.card = k + 1)
     (hball : IsPLBall b (SimplicialComplex.geometricLink K t).space) :
     IsPLBall (k + b) (SimplicialComplex.geometricLink K' {x}).space := by
@@ -156,7 +160,7 @@ theorem isPLBall_geometricLink_of_isPLBall_geometricLink [FiniteDimensional ℝ 
     rwa [show k + b + 1 = k + 1 + b by omega] at h
 
 theorem isPLSphere_geometricLink_of_isPLSphere_geometricLink [FiniteDimensional ℝ E]
-    [Finite K.faces] {x : E} (hx : x ∈ openSimplex t) {K' : Geometry.SimplicialComplex ℝ E}
+    [Finite K.faces] {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) {K' : Geometry.SimplicialComplex ℝ E}
     [Finite K'.faces] (hK' : IsSubdivision K' K) (hx' : {x} ∈ K'.faces) {k b : ℕ}
     (hcard : t.card = k + 1) (hsph : IsPLSphere b (SimplicialComplex.geometricLink K t).space) :
     IsPLSphere (k + b) (SimplicialComplex.geometricLink K' {x}).space := by

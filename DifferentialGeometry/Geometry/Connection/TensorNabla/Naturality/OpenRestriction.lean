@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import DifferentialGeometry.Bundle.TangentOpenRestriction
+module
+
+public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,12 +22,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [CompleteSpace E] in
 theorem tensor0SModelAt_opens (s : ℕ) {V : Opens M} (p x : V)
     (hxp : (x : M) ∈ (chartAt H (p : M)).source)
-    (A : Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       s (x : M)) :
-    TensorLieDeriv.tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := V) s p x
-        (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x)
-          (Tensor0SBundle.Tensor0SSpace.toModel A))
-      = TensorLieDeriv.tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    DifferentialGeometry.Geometry.Connection.TensorNabla.tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := V) s p x
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (I := I) (x := x)
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel A))
+      = DifferentialGeometry.Geometry.Connection.TensorNabla.tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           s (p : M) (x : M) A := by
   have hsrc : x ∈ (chartAt H p).source := by
     rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
@@ -35,12 +39,12 @@ theorem tensor0SModelAt_opens (s : ℕ) {V : Opens M} (p x : V)
       = (tangentBundleCore I M).coordChange (achart H (p : M)) (achart H (x : M)) (x : M) :=
     TangentBundle.symmL_trivializationAt_eq_core hxp
   change ContinuousMultilinearMap.compContinuousLinearMap
-      (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x
-        (Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x)
-          (Tensor0SBundle.Tensor0SSpace.toModel A)))
+      (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (I := I) (x := x)
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel A)))
       (fun _ => (trivializationAt E (TangentSpace I (M := V)) p).symmL ℝ x)
     = ContinuousMultilinearMap.compContinuousLinearMap
-      (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s (x : M) A)
+      (DifferentialGeometry.Geometry.TensorField.tensor0SSpaceFiberContinuousLinearEquiv (I := I) s (x : M) A)
       (fun _ => (trivializationAt E (TangentSpace I (M := M)) (p : M)).symmL ℝ (x : M))
   rw [hL, hR, tangentCoordChange_opens (I := I) p x x hxp]
   congr 1
@@ -56,20 +60,20 @@ noncomputable def restrictOpen0S {E : Type*} [NormedAddCommGroup E] [NormedSpace
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (s : ℕ) [IsManifold I 1 M] {V : Opens M}
-    (δ : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+    (δ : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) :
-    Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := V) (n := (∞ : WithTop ℕ∞)) s :=
-  letI := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
+  letI := DifferentialGeometry.Geometry.TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := V) s
   { toFun := fun x =>
-      Tensor0SBundle.Tensor0SSpace.ofModel (I := I) (x := x)
-        (Tensor0SBundle.Tensor0SSpace.toModel (δ (x : M)))
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (I := I) (x := x)
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (δ (x : M)))
     contMDiff_toFun := by
       intro x₀
-      rw [Bundle.contMDiffAt_section]
+      rw [Bundle.contMDiffAt_section_iff]
       have hM := δ.contMDiff_toFun.contMDiffAt (x := (x₀ : M))
-      rw [Bundle.contMDiffAt_section] at hM
+      rw [Bundle.contMDiffAt_section_iff] at hM
       have hval : ContMDiffAt I I (∞ : WithTop ℕ∞) (Subtype.val : V → M) x₀ :=
         (contMDiff_subtype_val (I := I) (U := V)).contMDiffAt
       have hcomp := hM.comp x₀ hval

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
-import DifferentialGeometry.Topology.VectorField.Transport
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+public import DifferentialGeometry.Topology.VectorField.Transport
+
+public section
 
 set_option autoImplicit false
 
@@ -33,7 +37,7 @@ theorem exists_local_unitSpeedField
   have hB : ContMDiff J J.tangent ∞
       (fun z => (⟨z, B z⟩ : TangentBundle J (MorseModel (m + 1)))) := by
     intro z
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiffAt_id, ?_⟩
     simpa [B, J] using (contMDiffAt_const (c := (levelSetLastBasis : MorseModel (m + 1))))
   refine ⟨Φ.source, Φ.open_source, hx, V,

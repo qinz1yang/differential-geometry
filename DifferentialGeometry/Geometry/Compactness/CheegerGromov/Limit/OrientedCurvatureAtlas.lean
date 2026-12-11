@@ -1,20 +1,26 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCurvatureSign
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.OrientedChart
-import DifferentialGeometry.Topology.Manifold.OrientedChartTransition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCurvatureSign
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.OrientedChart
+public import DifferentialGeometry.Topology.Manifold.OrientedChartTransition
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric Filter Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
-namespace DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Approximation
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 universe u
 
 theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_nonnegative_sectional_curvature
@@ -55,13 +61,13 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
       intro i x v
       with_unfolding_all
         exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
             (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i).metric x v
     ∀ (o : ∀ i, ManifoldOrientation 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) (P i).M n),
     (∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure _ (P i).M (P i).metric
       (riemannianBallOf (P i).metric (P i).basepoint r)) →
     (∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint R,
-      curvDerivNorm k (P i).metric y ≤ A R) →
+      CurvatureOperator.Derivatives.curvDerivNorm k (P i).metric y ≤ A R) →
     ∀ (η L : ℕ → ℝ), Tendsto η atTop (𝓝 0) → Tendsto L atTop atTop →
     (∀ i, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint (L i),
       SectionalBoundedBelowAt (P i).metric y (-η i)) →
@@ -88,7 +94,7 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
         EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ),
       (∀ j : Option (ℕ × ℕ), ∀ w ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),
         ∀ v u : EuclideanSpace ℝ (Fin n),
-          0 ≤ DifferentialGeometry.Analysis.coefficientRm04 (b j) w v u u v) ∧
+          0 ≤ DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 (b j) w v u u v) ∧
       (∀ (j : Option (ℕ × ℕ)) (i : ℕ),
         IsOrientedChart (o (φ (ν i))) (stdEuclideanOrientation n) (Φ j i)) ∧
       (∀ j d : Option (ℕ × ℕ), ∀ u ∈ ((ψ j).trans (ψ d).symm).source,
@@ -102,7 +108,7 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
           z j i ∈ ball (P (φ (ν i))).basepoint (((j.elim 0 Prod.fst : ℕ) : ℝ) + 2)) ∧
         Tendsto (fun i => (F i).extendToWholeSpace (z j i)) atTop (𝓝 (q j)) ∧
         (∀ i, (Φ j i).source = ball 0 (2 * a (j.elim 0 Prod.fst)) ∧
-          EqOn (Φ j i) (intrinsicFramedExp (P (φ (ν i))).metric (hEnorm (φ (ν i))) (z j i) ∘
+          EqOn (Φ j i) (Coordinates.intrinsicFramedExp (P (φ (ν i))).metric (hEnorm (φ (ν i))) (z j i) ∘
               orientedEuclideanNormalRotation (show 0 < n by omega) (P (φ (ν i))).metric
                 (o (φ (ν i))) (z j i))
             (ball 0 (2 * a (j.elim 0 Prod.fst))) ∧
@@ -151,7 +157,7 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
           (a (j.elim 0 Prod.fst) / 16) => ψ j u) ∧
         ∀ u : ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst) / 16),
           ψ j u = g j ⟨u, (ball_subset_closedBall.trans
-            (closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
+            (_root_.Metric.closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
       (∀ j : Option (ℕ × ℕ),
         ContDiffOn ℝ (K - 1 : ℕ) (b j) (ball 0 (a (j.elim 0 Prod.fst))) ∧
         (∀ u ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),
@@ -161,13 +167,13 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
             (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b j u v v ∧ b j u v v ≤ 2 * ‖v‖ ^ 2) ∧
         ∀ D : Set (EuclideanSpace ℝ (Fin n)), IsCompact D →
           D ⊆ ball 0 (a (j.elim 0 Prod.fst)) →
-          MapCPConvergenceOn D (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1)
             (fun i => pullbackMetricCoefficients (P (φ (ν (τ i)))).metric (Φ j (τ i))) (b j)) ∧
       (∀ j d : Option (ℕ × ℕ),
         ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source ∧
         ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S →
           S ⊆ ((ψ j).trans (ψ d).symm).source →
-          MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
             ((ψ j).trans (ψ d).symm) ∧
           ∃ s : ℝ, 0 < s ∧ s < a (d.elim 0 Prod.fst) / 16 ∧ ∀ᶠ i in atTop,
             S ⊆ ((Φ j (τ i)).trans (Φ d (τ i)).symm).source ∧
@@ -200,11 +206,13 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
              ⟨G.toRiemannianMetric⟩
             IsRiemannianManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) X)) := by
   classical
+  have hn0 : 0 < n := by omega
+  have hK1 : 1 ≤ K := by omega
+  have hK1' : (1 : ℕ∞ω) ≤ (K : ℕ∞ω) := by exact_mod_cast hK1
   let E := EuclideanSpace ℝ (Fin n)
-  let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (show n ≠ 0 by omega)⟩
+  let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (Nat.ne_of_gt hn0)⟩
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  dsimp only
   obtain ⟨a, C, ha, hC, hmain⟩ :=
     exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional_curvature.{u}
       n K hn hK hr hv A hA
@@ -231,27 +239,62 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
   let _ : ∀ i, ConnectedSpace (P i).M := hconn
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
-  intro o hvol hcurv η L hη hL hsec
-  obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, hsign, hrest⟩ := hmain P hcomplete hconn
-      (fun i => orientedEuclideanNormalRotation (show 0 < n by omega) (P i).metric (o i)) hvol hcurv
+  intro hEnorm o hvol hcurv η L hη hL hsec
+  have hatlas := hmain P hcomplete hconn
+      (fun i => orientedEuclideanNormalRotation hn0 (P i).metric (o i)) hvol hcurv
       η L hη hL hsec
+  refine Exists.imp ?_ hatlas
+  intro φ hφData
+  refine Exists.imp ?_ hφData
+  intro X hXData
+  refine Exists.imp ?_ hXData
+  intro m hmData
+  let : MetricSpace X := m
+  refine ⟨hmData.1, hmData.2.1, hmData.2.2.1, hmData.2.2.2.1, hmData.2.2.2.2.1, ?_⟩
+  refine Exists.imp ?_ hmData.2.2.2.2.2
+  intro p hGHData
+  refine ⟨hGHData.1, hGHData.2.1, hGHData.2.2.1, ?_⟩
+  refine Exists.imp ?_ hGHData.2.2.2
+  intro ν hRData
+  refine Exists.imp ?_ hRData
+  intro R hεData
+  refine Exists.imp ?_ hεData
+  intro ε hFData
+  refine Exists.imp ?_ hFData
+  intro F hνMonoData
+  refine ⟨hνMonoData.1, hνMonoData.2.1, hνMonoData.2.2.1, ?_⟩
+  refine Exists.imp ?_ hνMonoData.2.2.2
+  intro q hzData
+  refine Exists.imp ?_ hzData
+  intro z hΦData
+  refine Exists.imp ?_ hΦData
+  intro Φ hτData
+  refine Exists.imp ?_ hτData
+  intro τ hgData
+  refine Exists.imp ?_ hgData
+  intro g hψData
+  refine Exists.imp ?_ hψData
+  intro ψ hCoverData
+  refine Exists.imp ?_ hCoverData
+  intro hcover hbData
+  refine Exists.imp ?_ hbData
+  intro b hSignData
   have horient : ∀ (j : Option (ℕ × ℕ)) (i : ℕ),
       IsOrientedChart (o (φ (ν i))) (stdEuclideanOrientation n) (Φ j i) := by
     intro j i
-    have hchart := (hrest.2.2.2.2.1 j).2.2.2.2.1 i
+    have hchart := (hSignData.2.2.2.2.2.1 j).2.2.2.2.1 i
     exact isOrientedChart_of_eqOn_intrinsicFramedExp (P (φ (ν i))).metric _ (o (φ (ν i)))
-      (stdEuclideanOrientation n) (firstCoordinateReflection (show 0 < n by omega))
-      (det_firstCoordinateReflection_neg (show 0 < n by omega)) (z j i) (Φ j i)
-      (by linarith [ha (j.elim 0 Prod.fst)]) hchart.1 hchart.2.1
-  refine ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, hsign, horient, fun j d u hu => ?_, hrest⟩
-  have hT := hrest.2.2.2.2.2.2.1 j d
-  have hRev := hrest.2.2.2.2.2.2.1 d j
+      (stdEuclideanOrientation n) (firstCoordinateReflection hn0)
+      (det_firstCoordinateReflection_neg hn0) (z j i) (Φ j i)
+      (mul_pos (by norm_num) (ha (j.elim 0 Prod.fst))) hchart.1 hchart.2.1
+  refine ⟨hSignData.1, horient, ?_, hSignData.2⟩
+  intro j d u hu
+  have hT := hSignData.2.2.2.2.2.2.2.1 j d
+  have hRev := hSignData.2.2.2.2.2.2.2.1 d j
   have hT1 : ContDiffOn ℝ 1 ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source :=
-    hT.1.of_le (by exact_mod_cast (show 1 ≤ K by omega))
+    hT.1.of_le hK1'
   have hR1 : ContDiffOn ℝ 1 ((ψ d).trans (ψ j).symm) ((ψ d).trans (ψ j).symm).source :=
-    hRev.1.of_le (by exact_mod_cast (show 1 ≤ K by omega))
+    hRev.1.of_le hK1'
   have hTd : DifferentiableAt ℝ ((ψ j).trans (ψ d).symm) u :=
     (hT1.contDiffAt (((ψ j).trans (ψ d).symm).open_source.mem_nhds hu)).differentiableAt
       one_ne_zero
@@ -263,11 +306,11 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
   obtain ⟨hconvK, _, -, -, hev⟩ :=
     hT.2 {u} isCompact_singleton (Set.singleton_subset_iff.mpr hu)
   refine DifferentialGeometry.Analysis.det_fderiv_pos_of_mapCPConvergenceOn_at
-    (hconvK.mono_order (show 1 ≤ K by omega)) (Set.mem_singleton u) hTd hne ?_
+    (hconvK.mono_order hK1) (Set.mem_singleton u) hTd hne ?_
   filter_upwards [hev] with i hi
   have hui : u ∈ ((Φ j (τ i)).trans (Φ d (τ i)).symm).source := hi.1 (Set.mem_singleton u)
   exact ⟨Topology.Manifold.differentiableAt_symm_comp hui,
     Topology.Manifold.det_fderiv_symm_comp_pos (o (φ (ν (τ i)))) (stdEuclideanOrientation n)
       (Φ := Φ j (τ i)) (Ψ := Φ d (τ i)) (horient j (τ i)) (horient d (τ i)) hui⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

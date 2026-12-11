@@ -1,21 +1,27 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
+module
 
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-open DifferentialGeometry.Geometry.Curvature
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 open scoped Manifold ContDiff BigOperators
 
@@ -37,7 +43,7 @@ theorem gramInv_inverse
     [MemTrivializationAtlas e₀]
     (g : SmoothRiemannianMetric I M) (basisE : Module.Basis Idx Real E)
     {y : M} (hy : y ∈ e₀.baseSet) :
-    Tensor0SBundle.MetricInverseInBasis (I := I) g y
+    TensorInner.Cotangent.MetricInverseInBasis (I := I) g y
       ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE).toBasisAt hy)
       (fun i j => (gramE (I := I) e₀ g basisE y)⁻¹ i j) := by
   classical
@@ -124,13 +130,13 @@ theorem gramInv_near_id
       (Fin.snoc (fun _ : Fin 1 => i) j)).continuousOn
     have heq : ∀ z : M,
         gramE (I := I) e₀ g basisE z i j =
-          frameComp0S (I := I) (metricTensorField (I := I) g)
+          frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g)
             (fun a y' => e₀.localFrame basisE a y') z
             (Fin.snoc (fun _ : Fin 1 => i) j) := by
       intro z
       have h0 : (Fin.snoc (fun _ : Fin 1 => i) j : Fin 2 → Idx) 0 = i := by simp [Fin.snoc]
       have h1 : (Fin.snoc (fun _ : Fin 1 => i) j : Fin 2 → Idx) 1 = j := by simp [Fin.snoc]
-      rw [frameComp0S_apply, metricTensorField_apply, h0, h1]
+      rw [frameComp0S_apply, MetricCompatibility.Tensor.metricTensorField_apply, h0, h1]
       rfl
     exact ((h.congr fun z _ => (heq z)).continuousWithinAt hx)
   have hmat : ContinuousWithinAt
@@ -203,40 +209,17 @@ private theorem exists_orthonormalBasis_of_posDef
     ∃ b : Module.Basis (Fin (Module.finrank Real V)) Real V,
       ∀ i j, B (b i) (b j) = if i = j then 1 else 0 := by
   classical
-  obtain ⟨v, hv⟩ := LinearMap.BilinForm.exists_orthogonal_basis (B := B) hsymm
-  have hdpos : ∀ i, 0 < B (v i) (v i) := fun i => hpos (v i) (v.ne_zero i)
-  set w : Fin (Module.finrank Real V) → Real :=
-    fun i => (Real.sqrt (B (v i) (v i)))⁻¹ with hw
-  have hwunit : ∀ i, IsUnit (w i) := by
-    intro i
-    refine isUnit_iff_ne_zero.mpr ?_
-    simp only [hw]
-    exact inv_ne_zero (Real.sqrt_pos.mpr (hdpos i)).ne'
-  refine ⟨v.isUnitSMul hwunit, ?_⟩
-  intro i j
-  have hreduce :
-      B ((v.isUnitSMul hwunit) i) ((v.isUnitSMul hwunit) j) =
-        (w i * w j) * B (v i) (v j) := by
-    simp only [Module.Basis.isUnitSMul_apply, map_smul, LinearMap.smul_apply,
-      smul_eq_mul]
-    ring
-  rw [hreduce]
-  by_cases hij : i = j
-  · subst hij
-    rw [ite_eq_left rfl]
-    have hd : 0 < B (v i) (v i) := hdpos i
-    have hroot :
-        Real.sqrt (B (v i) (v i)) * Real.sqrt (B (v i) (v i)) = B (v i) (v i) :=
-      Real.mul_self_sqrt hd.le
-    simp only [hw]
-    rw [← mul_inv, hroot, inv_mul_cancel₀ hd.ne']
-  · rw [ite_eq_right hij]
-    have horth : B (v i) (v j) = 0 := (LinearMap.isOrthoᵢ_def.mp hv) i j hij
-    rw [horth, mul_zero]
+  let b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V := Module.finBasis ℝ V
+  obtain ⟨e, hON, hspan⟩ :=
+    gramSchmidt_orthonormal_of_pos_def_bilinear B (fun x y => hsymm.eq x y) hpos b b.linearIndependent
+  have hLIe : LinearIndependent ℝ e := GramSchmidt.orthonormal_linearIndependent B hON
+  refine ⟨Module.Basis.mk hLIe ?_, ?_⟩
+  · rw [hspan, b.span_eq]
+  · simpa using hON
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
-theorem exists_trivONBasis
+theorem exists_trivialization_orthonormalBasis
     (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ basisE : Module.Basis (Fin (Module.finrank Real E)) Real E,
       ∀ i j : Fin (Module.finrank Real E),
@@ -298,22 +281,22 @@ theorem exists_goodFrame_compBound
         (∀ z, ∀ hz : z ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet,
           z ∈ u' → ∀ (s : ℕ) (A : Tensor0SSpace s I z),
             (∑ I0 : Fin s → Fin (Module.finrank Real E),
-              Tensor0SBundle.component0S (I := I)
+              Coordinates.component0S (I := I)
                 (((trivializationAt E (TangentSpace I : M → Type _)
                   x).isLocalFrameOn_localFrame_baseSet
                     I 1 basisE).toBasisAt hz) A I0 ^ 2) ≤
-              2 ^ s * Tensor0SBundle.normSq0S (I := I) gRef z s A) ∧
+              2 ^ s * TensorInner.FiberMetric.normSq0S (I := I) gRef z s A) ∧
         ∀ z, ∀ hz : z ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet,
           z ∈ u' → ∀ (s : ℕ) (A : Tensor0SSpace s I z),
-            Tensor0SBundle.normSq0S (I := I) gRef z s A ≤
+            TensorInner.FiberMetric.normSq0S (I := I) gRef z s A ≤
               ((3 / 2) * ((Fintype.card (Fin (Module.finrank Real E)) : Real) + 1)) ^ s *
               (∑ I0 : Fin s → Fin (Module.finrank Real E),
-                Tensor0SBundle.component0S (I := I)
+                Coordinates.component0S (I := I)
                   (((trivializationAt E (TangentSpace I : M → Type _)
                     x).isLocalFrameOn_localFrame_baseSet
                       I 1 basisE).toBasisAt hz) A I0 ^ 2) := by
   classical
-  obtain ⟨basisE, hONraw⟩ := exists_trivONBasis (I := I) gRef x
+  obtain ⟨basisE, hONraw⟩ := exists_trivialization_orthonormalBasis (I := I) gRef x
   set e₀ := trivializationAt E (TangentSpace I : M → Type _) x with he₀
   have hxbase : x ∈ e₀.baseSet := mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x
   have hONx : gramE (I := I) e₀ gRef basisE x = 1 :=
@@ -335,22 +318,22 @@ theorem exists_goodFrame_compBound
     have hQlb := Matrix.quad_lb_of_near_id
       (fun i j => (gramE (I := I) e₀ gRef basisE z)⁻¹ i j) ε hε.le
       (fun i j => (hnear z hzu' i j).1) hsmall
-    have hkey := Tensor0SBundle.sum_comp_sq_le_pow_normSq0S (I := I) gRef z s
+    have hkey := TensorInner.Tensor0S.Coordinates.sum_comp_sq_le_pow_normSq0S (I := I) gRef z s
       (((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz)
       (fun i j => (gramE (I := I) e₀ gRef basisE z)⁻¹ i j) 2 two_pos
       (gramInv_inverse (I := I) e₀ gRef basisE hz)
       (fun i j => gramInv_symm (I := I) e₀ gRef basisE z i j)
       hQlb A
     calc (∑ I0 : Fin s → Fin (Module.finrank Real E),
-          Tensor0SBundle.component0S (I := I)
+          Coordinates.component0S (I := I)
             (((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz) A I0 ^ 2)
         = ∑ I0 : Fin s → Fin (Module.finrank Real E),
-            Tensor0SBundle.tensor0SComponent (I := I) A
+            TensorInner.FiberMetric.tensor0SComponent (I := I) A
               (fun i => ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz i)
               I0 ^ 2 := by
           refine Finset.sum_congr rfl fun I0 _ => ?_
-          rw [Tensor0SBundle.component0S_apply, Tensor0SBundle.tensor0SComponent_apply]
-      _ ≤ 2 ^ s * Tensor0SBundle.normSq0S (I := I) gRef z s A := hkey
+          rw [Coordinates.component0S_apply, TensorInner.FiberMetric.tensor0SComponent_apply]
+      _ ≤ 2 ^ s * TensorInner.FiberMetric.normSq0S (I := I) gRef z s A := hkey
   · intro z hz hzu' s A
     have hε12 : ε ≤ 1 / 2 := by
       rw [hε_def]
@@ -358,22 +341,22 @@ theorem exists_goodFrame_compBound
         have hn0 : (0 : Real) ≤ (n : Real) := Nat.cast_nonneg n
         linarith
       exact one_div_le_one_div_of_le two_pos h2
-    have hub := Tensor0SBundle.normSq0S_le_pow_sum_comp_sq (I := I) gRef z s
+    have hub := TensorInner.Tensor0S.Coordinates.normSq0S_le_pow_sum_comp_sq (I := I) gRef z s
       (((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz)
       (fun i j => (gramE (I := I) e₀ gRef basisE z)⁻¹ i j) ε hε.le
       (gramInv_inverse (I := I) e₀ gRef basisE hz)
       (fun i j => (hnear z hzu' i j).1) A
     have hbridge : (∑ I0 : Fin s → Fin (Module.finrank Real E),
-          Tensor0SBundle.tensor0SComponent (I := I) A
+          TensorInner.FiberMetric.tensor0SComponent (I := I) A
             (fun i => ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz i)
             I0 ^ 2)
         = ∑ I0 : Fin s → Fin (Module.finrank Real E),
-            Tensor0SBundle.component0S (I := I)
+            Coordinates.component0S (I := I)
               (((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz) A I0 ^ 2 := by
       refine Finset.sum_congr rfl fun I0 _ => ?_
-      rw [Tensor0SBundle.component0S_apply, Tensor0SBundle.tensor0SComponent_apply]
+      rw [Coordinates.component0S_apply, TensorInner.FiberMetric.tensor0SComponent_apply]
     have hcomp0 : (0 : Real) ≤ ∑ I0 : Fin s → Fin (Module.finrank Real E),
-        Tensor0SBundle.component0S (I := I)
+        Coordinates.component0S (I := I)
           (((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz) A I0 ^ 2 :=
       Finset.sum_nonneg fun I0 _ => sq_nonneg _
     have hmono : ((1 + ε) * (Fintype.card (Fin (Module.finrank Real E)) : Real)) ^ s
@@ -384,20 +367,20 @@ theorem exists_goodFrame_compBound
           ≤ (3 / 2) * ((Fintype.card (Fin (Module.finrank Real E)) : Real) + 1) := by
         nlinarith [hε.le, hε12]
       exact pow_le_pow_left₀ (by positivity) hbase s
-    calc Tensor0SBundle.normSq0S (I := I) gRef z s A
+    calc TensorInner.FiberMetric.normSq0S (I := I) gRef z s A
         ≤ ((1 + ε) * (Fintype.card (Fin (Module.finrank Real E)) : Real)) ^ s *
             ∑ I0 : Fin s → Fin (Module.finrank Real E),
-              Tensor0SBundle.tensor0SComponent (I := I) A
+              TensorInner.FiberMetric.tensor0SComponent (I := I) A
                 (fun i => ((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz i)
                 I0 ^ 2 := hub
       _ = ((1 + ε) * (Fintype.card (Fin (Module.finrank Real E)) : Real)) ^ s *
             ∑ I0 : Fin s → Fin (Module.finrank Real E),
-              Tensor0SBundle.component0S (I := I)
+              Coordinates.component0S (I := I)
                 (((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz) A I0 ^ 2 := by
           rw [hbridge]
       _ ≤ ((3 / 2) * ((Fintype.card (Fin (Module.finrank Real E)) : Real) + 1)) ^ s *
             ∑ I0 : Fin s → Fin (Module.finrank Real E),
-              Tensor0SBundle.component0S (I := I)
+              Coordinates.component0S (I := I)
                 (((e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE)).toBasisAt hz) A I0 ^ 2 :=
           mul_le_mul_of_nonneg_right hmono hcomp0
 
@@ -407,35 +390,35 @@ omit [I.Boundaryless] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in
 theorem compL2_tower_le
     (gM gRef : SmoothRiemannianMetric I M) {r : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
     (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u)
     {y : M} (hy : y ∈ u)
     (hcomp : ∀ (s : ℕ) (A : Tensor0SSpace s I y),
       (∑ I0 : Fin s → Idx,
-        Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy) A I0 ^ 2) ≤
-        2 ^ s * Tensor0SBundle.normSq0S (I := I) gRef y s A)
+        Coordinates.component0S (I := I) (hframe.toBasisAt hy) A I0 ^ 2) ≤
+        2 ^ s * TensorInner.FiberMetric.normSq0S (I := I) gRef y s A)
     (j : ℕ) :
     compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gM)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y) ≤
       2 ^ (r + j) *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (r + j)
           (iterCov (I := I) gM r T j y)) := by
   have hsq : compL2Sq (iterCovComp (I := I) frame
-      (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
+      (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gM)
         frame hframe y')
       (frameComp0S (I := I) T frame) j y) =
       ∑ I0 : Fin (r + j) → Idx,
-        Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy)
+        Coordinates.component0S (I := I) (hframe.toBasisAt hy)
           (iterCov (I := I) gM r T j y) I0 ^ 2 := by
     simp only [compL2Sq]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [iterCovComp_eq_iterCov (I := I) gM T frame hframe hu j hy n]
     congr 1
-    rw [Tensor0SBundle.component0S_apply]
+    rw [Coordinates.component0S_apply]
     congr 1
     funext q
     rw [IsLocalFrameOn.toBasisAt_coe]
@@ -449,24 +432,24 @@ theorem compL2_tower_le
         ≤ Real.sqrt (((2 : Real) ^ (r + j)) ^ 2) := Real.sqrt_le_sqrt h2
       _ = (2 : Real) ^ (r + j) := Real.sqrt_sq (by positivity)
   calc compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gM)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y)
       = Real.sqrt (compL2Sq (iterCovComp (I := I) frame
-          (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
+          (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gM)
             frame hframe y')
           (frameComp0S (I := I) T frame) j y)) := rfl
     _ = Real.sqrt (∑ I0 : Fin (r + j) → Idx,
-          Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy)
+          Coordinates.component0S (I := I) (hframe.toBasisAt hy)
             (iterCov (I := I) gM r T j y) I0 ^ 2) := by rw [hsq]
     _ ≤ Real.sqrt (2 ^ (r + j) *
-          Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
+          TensorInner.FiberMetric.normSq0S (I := I) gRef y (r + j)
             (iterCov (I := I) gM r T j y)) := Real.sqrt_le_sqrt hbound
     _ = Real.sqrt ((2 : Real) ^ (r + j)) *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (r + j)
             (iterCov (I := I) gM r T j y)) := Real.sqrt_mul (by positivity) _
     _ ≤ 2 ^ (r + j) *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (r + j)
             (iterCov (I := I) gM r T j y)) :=
         mul_le_mul_of_nonneg_right hs (Real.sqrt_nonneg _)
 
@@ -481,18 +464,18 @@ theorem metricComp_le
     {y : M} (hy : y ∈ u)
     (hcomp : ∀ (s : ℕ) (A : Tensor0SSpace s I y),
       (∑ I0 : Fin s → Idx,
-        Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy) A I0 ^ 2) ≤
-        2 ^ s * Tensor0SBundle.normSq0S (I := I) gRef y s A)
+        Coordinates.component0S (I := I) (hframe.toBasisAt hy) A I0 ^ 2) ≤
+        2 ^ s * TensorInner.FiberMetric.normSq0S (I := I) gRef y s A)
     (j : ℕ) {eps : Real}
-    (hbound : Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + j)
-      (iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) g) j y)) ≤ eps) :
+    (hbound : Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (2 + j)
+      (iterCov (I := I) gRef 2 (MetricCompatibility.Tensor.metricTensorField (I := I) g) j y)) ≤ eps) :
     compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
-        (frameComp0S (I := I) (Tensor0SBundle.metricTensorField (I := I) g) frame) j y) ≤
+        (frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g) frame) j y) ≤
       2 ^ (2 + j) * eps := by
   have h := compL2_tower_le (I := I) (gM := gRef) (gRef := gRef) (r := 2)
-    (T := Tensor0SBundle.metricTensorField (I := I) g) frame hframe hu hy hcomp j
+    (T := MetricCompatibility.Tensor.metricTensorField (I := I) g) frame hframe hu hy hcomp j
   exact le_trans h
     (mul_le_mul_of_nonneg_left hbound (by positivity : (0 : Real) ≤ 2 ^ (2 + j)))
 
@@ -507,24 +490,24 @@ theorem metricComp_mul
     {y : M} (hy : y ∈ u)
     (hcomp : ∀ (s : ℕ) (A : Tensor0SSpace s I y),
       (∑ I0 : Fin s → Idx,
-        Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy) A I0 ^ 2) ≤
-        2 ^ s * Tensor0SBundle.normSq0S (I := I) g y s A)
+        Coordinates.component0S (I := I) (hframe.toBasisAt hy) A I0 ^ 2) ≤
+        2 ^ s * TensorInner.FiberMetric.normSq0S (I := I) g y s A)
     (C : Real) (hC1 : 1 ≤ C) (hC2 : C ≤ 2)
     (hequiv : ∀ v : TangentSpace I y,
       C⁻¹ * gRef.inner y v v ≤ g.inner y v v ∧
         g.inner y v v ≤ C * gRef.inner y v v)
     (p j : ℕ) (hj : j ≤ p) {eps : Real} (heps0 : 0 ≤ eps)
-    (hbound : Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + j)
-      (iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) g) j y)) ≤ eps) :
+    (hbound : Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (2 + j)
+      (iterCov (I := I) gRef 2 (MetricCompatibility.Tensor.metricTensorField (I := I) g) j y)) ≤ eps) :
     compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
-        (frameComp0S (I := I) (Tensor0SBundle.metricTensorField (I := I) g) frame) j y) ≤
+        (frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g) frame) j y) ≤
       4 ^ (2 + p) * eps := by
-  let A := iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) g) j y
+  let A := iterCov (I := I) gRef 2 (MetricCompatibility.Tensor.metricTensorField (I := I) g) j y
   have htow := compL2_tower_le (I := I) (gM := gRef) (gRef := g) (r := 2)
-    (T := Tensor0SBundle.metricTensorField (I := I) g) frame hframe hu hy hcomp j
-  have hconv := Tensor0SBundle.sqrt_normSq0S_le_of_metric_equiv
+    (T := MetricCompatibility.Tensor.metricTensorField (I := I) g) frame hframe hu hy hcomp j
+  have hconv := TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_of_metric_equiv
     (I := I) gRef g y (2 + j) hC1 hequiv A
   have hC0 : (0 : Real) ≤ C := le_trans zero_le_one hC1
   have hCp1 : (1 : Real) ≤ C ^ (2 + j) := one_le_pow₀ hC1
@@ -549,14 +532,14 @@ theorem metricComp_mul
     pow_le_pow_right₀ (by norm_num) (by omega)
   calc
     compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
-        (frameComp0S (I := I) (Tensor0SBundle.metricTensorField (I := I) g) frame) j y)
-        ≤ 2 ^ (2 + j) * Real.sqrt (Tensor0SBundle.normSq0S (I := I) g y (2 + j) A) :=
+        (frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) g) frame) j y)
+        ≤ 2 ^ (2 + j) * Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g y (2 + j) A) :=
       htow
     _ ≤ 2 ^ (2 + j) *
         (Real.sqrt (C ^ (2 + j)) *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (2 + j) A)) :=
+          Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (2 + j) A)) :=
       mul_le_mul_of_nonneg_left hconv (by positivity)
     _ ≤ 2 ^ (2 + j) * (Real.sqrt (C ^ (2 + j)) * eps) :=
       mul_le_mul_of_nonneg_left
@@ -571,35 +554,35 @@ omit [I.Boundaryless] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in
 theorem sqrt_tower_le_compL2
     (gRef : SmoothRiemannianMetric I M) {r : ℕ}
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r)
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
     (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u)
     {y : M} (hy : y ∈ u)
     (Cu : Real) (hCu : 1 ≤ Cu)
     (hub : ∀ (s : ℕ) (A : Tensor0SSpace s I y),
-      Tensor0SBundle.normSq0S (I := I) gRef y s A ≤
+      TensorInner.FiberMetric.normSq0S (I := I) gRef y s A ≤
         Cu ^ s * (∑ I0 : Fin s → Idx,
-          Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy) A I0 ^ 2))
+          Coordinates.component0S (I := I) (hframe.toBasisAt hy) A I0 ^ 2))
     (j : ℕ) :
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
+    Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (r + j)
         (iterCov (I := I) gRef r T j y)) ≤
       Cu ^ (r + j) * compL2 (iterCovComp (I := I) frame
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y) := by
   have hsq : compL2Sq (iterCovComp (I := I) frame
-      (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+      (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
         frame hframe y')
       (frameComp0S (I := I) T frame) j y) =
       ∑ I0 : Fin (r + j) → Idx,
-        Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy)
+        Coordinates.component0S (I := I) (hframe.toBasisAt hy)
           (iterCov (I := I) gRef r T j y) I0 ^ 2 := by
     simp only [compL2Sq]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [iterCovComp_eq_iterCov (I := I) gRef T frame hframe hu j hy n]
     congr 1
-    rw [Tensor0SBundle.component0S_apply]
+    rw [Coordinates.component0S_apply]
     congr 1
     funext q
     rw [IsLocalFrameOn.toBasisAt_coe]
@@ -611,35 +594,34 @@ theorem sqrt_tower_le_compL2
     calc Real.sqrt (Cu ^ (r + j))
         ≤ Real.sqrt ((Cu ^ (r + j)) ^ 2) := Real.sqrt_le_sqrt h2
       _ = Cu ^ (r + j) := Real.sqrt_sq (by linarith)
-  calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
+  calc Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef y (r + j)
         (iterCov (I := I) gRef r T j y))
       ≤ Real.sqrt (Cu ^ (r + j) *
           ∑ I0 : Fin (r + j) → Idx,
-            Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy)
+            Coordinates.component0S (I := I) (hframe.toBasisAt hy)
               (iterCov (I := I) gRef r T j y) I0 ^ 2) := Real.sqrt_le_sqrt hbound
     _ = Real.sqrt (Cu ^ (r + j)) *
           Real.sqrt (∑ I0 : Fin (r + j) → Idx,
-            Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy)
+            Coordinates.component0S (I := I) (hframe.toBasisAt hy)
               (iterCov (I := I) gRef r T j y) I0 ^ 2) :=
         Real.sqrt_mul (by positivity) _
     _ ≤ Cu ^ (r + j) *
           Real.sqrt (∑ I0 : Fin (r + j) → Idx,
-            Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy)
+            Coordinates.component0S (I := I) (hframe.toBasisAt hy)
               (iterCov (I := I) gRef r T j y) I0 ^ 2) :=
         mul_le_mul_of_nonneg_right hs (Real.sqrt_nonneg _)
     _ = Cu ^ (r + j) * compL2 (iterCovComp (I := I) frame
-          (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+          (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
             frame hframe y')
           (frameComp0S (I := I) T frame) j y) := by
         rw [show compL2 (iterCovComp (I := I) frame
-            (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+            (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
               frame hframe y')
             (frameComp0S (I := I) T frame) j y) =
           Real.sqrt (compL2Sq (iterCovComp (I := I) frame
-            (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+            (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
               frame hframe y')
             (frameComp0S (I := I) T frame) j y)) from rfl, hsq]
-
 
 omit [I.Boundaryless] [IsManifold I 2 M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
     [Fintype Idx] [DecidableEq Idx] in
@@ -652,31 +634,31 @@ theorem ricCompField_mdiffOn
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => frameComp0S (I := I)
         (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-          (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
+          (I := I) (M := M) (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
         (fun a y' => e₀.localFrame basisE a y') y k) e₀.baseSet := by
   intro y hy
   have hT : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun x : M => Tensor0SSpace 2 I x) b
         ((DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-          (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
+          (I := I) (M := M) (leviCivitaConnection (I := I) g)
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (M := M) g))
           b)) y :=
     (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-      (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      (I := I) (M := M) (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)).contMDiff.contMDiffAt
   have hv : ∀ i : Fin 2,
       ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
         (fun b : M => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b
           (e₀.localFrame basisE (k i) b)) y :=
     fun i => (frame_e_mdiffOn e₀ basisE (k i)).contMDiffAt (e₀.open_baseSet.mem_nhds hy)
-  have h := TensorMultilinear.contMDiffAt_section_apply
+  have h := Multilinear.Bundle.contMDiffAt_section_apply
     (T := fun b : M =>
       (DifferentialGeometry.Geometry.Curvature.CovariantDerivative.ricciSection
-        (I := I) (M := M) (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+        (I := I) (M := M) (leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)) b) hT
     (v := fun (i : Fin 2) (b : M) => e₀.localFrame basisE (k i) b) hv
   exact h.contMDiffWithinAt
@@ -757,4 +739,4 @@ theorem movingGinv_le
     _ = Real.sqrt (Fintype.card Idx) * (2 * Beq) := by
         rw [one_div, div_eq_mul_inv, inv_inv]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

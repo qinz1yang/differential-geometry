@@ -3,9 +3,115 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Comparison.Toponogov.HingeAlgebra
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
+public import DifferentialGeometry.Geometry.Metric.TangentAngle
+
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
+
+@[expose] public section
+section
+open _root_.Manifold
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set
+
+namespace DifferentialGeometry.Toponogov
+
+theorem comparisonAngle_le_of_hinge_sq
+    {a b c θ : ℝ}
+    (ha : 0 < a) (hb : 0 < b)
+    (hreverse : |a - b| ≤ c) (htriangle : c ≤ a + b)
+    (hθ : θ ∈ Icc (0 : ℝ) Real.pi)
+    (hhinge : c ^ 2 ≤
+      a ^ 2 + b ^ 2 - 2 * a * b * Real.cos θ) :
+    comparisonAngle a b c ≤ θ := by
+  exact (comparisonAngle_le_iff_sq_le_cos ha hb hreverse htriangle
+    hθ.1 hθ.2).2 hhinge
+
+theorem metricComparisonAngle_le_of_hinge_sq
+    {X : Type*} [MetricSpace X] {x o y : X} {θ : ℝ}
+    (hxo : x ≠ o) (hyo : y ≠ o)
+    (hθ : θ ∈ Icc (0 : ℝ) Real.pi)
+    (hhinge : dist x y ^ 2 ≤
+      dist o x ^ 2 + dist o y ^ 2 -
+        2 * dist o x * dist o y * Real.cos θ) :
+    metricComparisonAngle x o y ≤ θ := by
+  have hx : 0 < dist o x := dist_pos.mpr hxo.symm
+  have hy : 0 < dist o y := dist_pos.mpr hyo.symm
+  have hside := Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities x o y
+  exact comparisonAngle_le_of_hinge_sq hx hy hside.1 hside.2 hθ hhinge
+
+theorem equalArm_le_two_mul_sin_half_of_sq_le
+    {a c θ : ℝ}
+    (ha : 0 ≤ a) (hc : 0 ≤ c)
+    (hθ : θ ∈ Icc (0 : ℝ) Real.pi)
+    (hhinge : c ^ 2 ≤ 2 * a ^ 2 * (1 - Real.cos θ)) :
+    c ≤ 2 * a * Real.sin (θ / 2) := by
+  have hsin : 0 ≤ Real.sin (θ / 2) :=
+    Real.sin_nonneg_of_nonneg_of_le_pi (div_nonneg hθ.1 zero_le_two)
+      ((div_le_iff₀ two_pos).mpr
+        (le_trans hθ.2 (le_mul_of_one_le_right Real.pi_pos.le one_le_two)))
+  have hrhs : 0 ≤ 2 * a * Real.sin (θ / 2) :=
+    mul_nonneg (mul_nonneg zero_le_two ha) hsin
+  have hhalf : 2 * Real.sin (θ / 2) ^ 2 = 1 - Real.cos θ := by
+    have h := Real.cos_two_mul_eq_one_sub (θ / 2)
+    rw [show 2 * (θ / 2) = θ by ring] at h
+    rw [h]
+    ring
+  exact (sq_le_sq₀ hc hrhs).mp (hhinge.trans (le_of_eq (by rw [← hhalf]; ring)))
+
+section TangentAngle
+
+open Bundle Manifold
+open scoped Manifold ContDiff
+open DifferentialGeometry
+open DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M]
+
+theorem comparisonAngle_le_tangentAngle_of_unit_hinge
+    (g : SmoothRiemannianMetric I M) {x : M}
+    {v w : TangentSpace I x}
+    (hv : IsUnitTangent g v) (hw : IsUnitTangent g w)
+    {a b c : ℝ}
+    (ha : 0 < a) (hb : 0 < b)
+    (hreverse : |a - b| ≤ c) (htriangle : c ≤ a + b)
+    (hhinge : c ^ 2 ≤
+      a ^ 2 + b ^ 2 - 2 * a * b * g.inner x v w) :
+    comparisonAngle a b c ≤ tangentAngle g v w := by
+  exact comparisonAngle_le_of_hinge_sq ha hb hreverse htriangle
+    (tangentAngle_mem_Icc g v w)
+    (by rw [cos_tangentAngle_of_unit g hv hw]; exact hhinge)
+
+theorem equalArm_le_two_mul_sin_half_tangentAngle_of_unit
+    (g : SmoothRiemannianMetric I M) {x : M}
+    {v w : TangentSpace I x}
+    (hv : IsUnitTangent g v) (hw : IsUnitTangent g w)
+    {a c : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c)
+    (hhinge : c ^ 2 ≤ 2 * a ^ 2 * (1 - g.inner x v w)) :
+    c ≤ 2 * a * Real.sin (tangentAngle g v w / 2) := by
+  exact equalArm_le_two_mul_sin_half_of_sq_le ha hc
+    (tangentAngle_mem_Icc g v w)
+    (by rw [cos_tangentAngle_of_unit g hv hw]; exact hhinge)
+
+end TangentAngle
+
+section Regression
+
+end Regression
+
+end DifferentialGeometry.Toponogov
+end
+end
 
 set_option autoImplicit false
 
@@ -17,9 +123,8 @@ open scoped ENNReal Manifold ContDiff Topology
 namespace DifferentialGeometry.Toponogov
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
 open DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -122,52 +227,52 @@ private theorem exists_smoothArmRepresentative
   have hrevSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I 1 sigmaRev (Ioo (-a) 0) := by
     exact hsmooth.comp contDiff_neg.contMDiff.contMDiffOn (by
       intro t ht
-      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩)
+      exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩)
   have hrevUnit : ∀ t ∈ Ioo (-a) 0,
       g.inner (sigmaRev t) (mfderiv 𝓘(ℝ, ℝ) I sigmaRev t 1)
         (mfderiv 𝓘(ℝ, ℝ) I sigmaRev t 1) = 1 := by
     intro t ht
     apply unitSpeed_comp_neg g hsmooth
       (fun s hs ↦ hsigma.unitSpeed s ⟨hs.1.le, hs.2.le⟩)
-    exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
+    exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩
   have hrevGeo : IsGeodesicOn (I := I) g sigmaRev (Ioo (-a) 0) := by
     have h := isGeodesicOn_comp_neg (I := I) hgeo
     exact h.mono (by
       intro t ht
-      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩)
+      exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩)
   have hrevContClosed : ContinuousOn sigmaRev (Icc (-a) 0) := by
     exact hsigma.continuousOn.comp continuous_neg.continuousOn (by
       intro t ht
-      constructor <;> linarith [ht.1, ht.2])
+      constructor <;> linarith only [ht.1, ht.2])
   have hrevLim : Tendsto sigmaRev (nhdsWithin 0 (Iio 0)) (nhds (sigmaRev 0)) := by
-    have hc := hrevContClosed 0 ⟨by linarith, le_rfl⟩
+    have hc := hrevContClosed 0 ⟨by linarith only [ha], le_rfl⟩
     apply hc.mono_left
     intro s hs
     rw [mem_nhdsWithin_iff_exists_mem_nhds_inter] at hs ⊢
     obtain ⟨u, hu, hus⟩ := hs
-    refine ⟨u ∩ Ioi (-a), inter_mem hu (Ioi_mem_nhds (by linarith)), ?_⟩
+    refine ⟨u ∩ Ioi (-a), inter_mem hu (Ioi_mem_nhds (by linarith only [ha])), ?_⟩
     intro t ht
     exact hus ⟨ht.1.1, ⟨ht.1.2.le, ht.2.le⟩⟩
-  have hleftEndpoint : HasEndpointContinuation (I := I) g sigmaRev 0 :=
-    hasEndpointContinuation_of_unitSpeed g (sigmaRev 0) (by linarith)
+  have hleftEndpoint : hasGeodesicExtension (I := I) g sigmaRev 0 :=
+    hasEndpointContinuation_of_unitSpeed g (sigmaRev 0) (by linarith only [ha])
       hrevSmooth hrevUnit hrevGeo hrevLim
   obtain ⟨sigmaRevExt, bLeft, hbLeft, hrevExtGeo, hrevExtCont,
       hrevExtAgree⟩ :=
-    isGeodesicOn_Ioo_extend (I := I) g (by linarith : -a < (0 : ℝ))
+    isGeodesicOn_Ioo_extend (I := I) g (by linarith only [ha] : -a < (0 : ℝ))
       hrevGeo hrevSmooth.continuousOn hleftEndpoint
   let sigmaLeft : ℝ → M := fun t ↦ sigmaRevExt (-t)
   have hleftGeo : IsGeodesicOn (I := I) g sigmaLeft (Ioo (-bLeft) a) := by
     have h := isGeodesicOn_comp_neg (I := I) hrevExtGeo
     exact h.mono (by
       intro t ht
-      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩)
+      exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩)
   have hleftCont : ContinuousOn sigmaLeft (Ioo (-bLeft) a) := by
     exact hrevExtCont.comp continuous_neg.continuousOn (by
       intro t ht
-      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩)
+      exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩)
   have hleftAgree : Set.EqOn sigmaLeft sigma (Ioo 0 a) := by
     intro t ht
-    have hagree := hrevExtAgree (-t) (by linarith [ht.1])
+    have hagree := hrevExtAgree (-t) (by linarith only [ht.1])
     simpa only [sigmaLeft, sigmaRev, neg_neg] using hagree
   have hrightLim : Tendsto sigma (nhdsWithin a (Iio a)) (nhds (sigma a)) := by
     have hc := hsigma.continuousOn a ⟨ha.le, le_rfl⟩
@@ -178,7 +283,7 @@ private theorem exists_smoothArmRepresentative
     refine ⟨u ∩ Ioi 0, inter_mem hu (Ioi_mem_nhds ha), ?_⟩
     intro t ht
     exact hus ⟨ht.1.1, ⟨ht.1.2.le, ht.2.le⟩⟩
-  have hrightEndpoint : HasEndpointContinuation (I := I) g sigma a :=
+  have hrightEndpoint : hasGeodesicExtension (I := I) g sigma a :=
     hasEndpointContinuation_of_unitSpeed g (sigma a) ha hsmooth
       (fun t ht ↦ hsigma.unitSpeed t ⟨ht.1.le, ht.2.le⟩)
       hgeo hrightLim
@@ -186,18 +291,18 @@ private theorem exists_smoothArmRepresentative
       sigmaLeft =ᶠ[nhdsWithin a (Iio a)] sigma := by
     filter_upwards [Ioo_mem_nhdsLT ha] with t ht
     exact hleftAgree ht
-  have hrightForLeft : HasEndpointContinuation (I := I) g sigmaLeft a :=
+  have hrightForLeft : hasGeodesicExtension (I := I) g sigmaLeft a :=
     hasEndpointContinuation_congr_left g hrightEndpoint hleftEventually
   obtain ⟨sigmaFinal, bRight, hbRight, hfinalGeo, hfinalCont,
       hfinalAgreeLeft⟩ :=
-    isGeodesicOn_Ioo_extend (I := I) g (by linarith : -bLeft < a)
+    isGeodesicOn_Ioo_extend (I := I) g (by linarith only [hbLeft, ha] : -bLeft < a)
       hleftGeo hleftCont hrightForLeft
   have hfinalAgreeOpen : Set.EqOn sigmaFinal sigma (Ioo 0 a) := by
     intro t ht
     exact (hfinalAgreeLeft t ht.2).trans (hleftAgree ht)
   have hIccSubset : Icc (0 : ℝ) a ⊆ Ioo (-bLeft) bRight := by
     intro t ht
-    constructor <;> linarith [ht.1, ht.2, hbLeft, hbRight]
+    constructor <;> linarith only [ht.1, ht.2, hbLeft, hbRight]
   have hfinalAgreeClosed : Set.EqOn sigmaFinal sigma (Icc 0 a) := by
     apply hfinalAgreeOpen.of_subset_closure
       (hfinalCont.mono hIccSubset) hsigma.continuousOn
@@ -207,7 +312,7 @@ private theorem exists_smoothArmRepresentative
       _ ⊆ closure (Ioo 0 a) := subset_rfl
   have hfinalSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ sigmaFinal
       (Ioo (-bLeft) bRight) :=
-    isGeodesicOn_contMDiffOn_infty (I := I) g isOpen_Ioo hfinalGeo hfinalCont
+    Geodesic.Chart.isGeodesicOn_contMDiffOn_infty (I := I) g isOpen_Ioo hfinalGeo hfinalCont
   let margin : ℝ := min bLeft (bRight - a)
   have hmargin : 0 < margin := lt_min hbLeft (sub_pos.mpr hbRight)
   let A : ℝ := -margin / 2
@@ -215,10 +320,10 @@ private theorem exists_smoothArmRepresentative
   let epsilon : ℝ := margin / 4
   have hAD : A < D := by
     dsimp only [A, D]
-    linarith [ha, hmargin]
+    linarith only [ha, hmargin]
   have hepsilon : 0 < epsilon := by
     dsimp only [epsilon]
-    linarith [hmargin]
+    linarith only [hmargin]
   obtain ⟨rho, hrhoSmooth, hrhoId, _hrhoDeriv, hrhoRange⟩ :=
     DifferentialGeometry.exists_smooth_time_clamp A D epsilon hAD hepsilon
   have hrhoRange' : ∀ t : ℝ, rho t ∈ Ioo (-bLeft) bRight := by
@@ -226,8 +331,8 @@ private theorem exists_smoothArmRepresentative
     have ht := hrhoRange t
     dsimp only [A, D, epsilon, margin] at ht
     constructor
-    · linarith [ht.1, hmargin, min_le_left bLeft (bRight - a)]
-    · linarith [ht.2, hmargin, min_le_right bLeft (bRight - a)]
+    · linarith only [ht.1, hmargin, min_le_left bLeft (bRight - a)]
+    · linarith only [ht.2, hmargin, min_le_right bLeft (bRight - a)]
   let gamma : ℝ → M := sigmaFinal ∘ rho
   have hgammaSmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma :=
     hfinalSmooth.comp_contMDiff hrhoSmooth.contMDiff hrhoRange'
@@ -235,7 +340,7 @@ private theorem exists_smoothArmRepresentative
     intro t ht
     have htAD : t ∈ Icc A D := by
       dsimp only [A, D]
-      constructor <;> linarith [ht.1, ht.2, hmargin]
+      constructor <;> linarith only [ht.1, ht.2, hmargin]
     change sigmaFinal (rho t) = sigma t
     rw [hrhoId t htAD]
     exact hfinalAgreeClosed ht
@@ -243,7 +348,7 @@ private theorem exists_smoothArmRepresentative
     intro t ht
     have htAD : t ∈ Ioo A D := by
       dsimp only [A, D]
-      constructor <;> linarith [ht.1, ht.2, hmargin]
+      constructor <;> linarith only [ht.1, ht.2, hmargin]
     have heq : gamma =ᶠ[nhds t] sigmaFinal := by
       filter_upwards [isOpen_Ioo.mem_nhds htAD] with s hs
       change sigmaFinal (rho s) = sigmaFinal s
@@ -293,8 +398,8 @@ private theorem mfderiv_comp_reverse_apply_one
     (hgamma : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma (L - t)) :
     mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ gamma (L - s)) t (1 : ℝ) =
       -(mfderiv 𝓘(ℝ, ℝ) I gamma (L - t) (1 : ℝ)) := by
-  have haff : HasDerivAt (fun s : ℝ ↦ L - s) (-1) t := by
-    exact (hasDerivAt_id t).const_sub L
+  have haff : HasDerivAt (fun s : ℝ ↦ L - s) (-1) t :=
+    (hasDerivAt_id t).const_sub L
   have hcomp := hgamma.hasMFDerivAt.comp t haff.hasFDerivAt.hasMFDerivAt
   have happly := congrArg (fun D ↦ D (1 : ℝ)) hcomp.mfderiv
   change mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ gamma (L - s)) t (1 : ℝ) =
@@ -308,7 +413,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E]
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
-private theorem riemannianEDistOf_ne_top_of_distance_pos
+theorem riemannianEDistOf_ne_top_of_distance_pos
     (g : SmoothRiemannianMetric I M) {x y : M}
     (h : 0 < riemannianDistance (I := I) g x y) :
     riemannianEDistOf (I := I) g x y ≠ ⊤ := by
@@ -351,7 +456,8 @@ theorem hingeComparison_of_realizedConnectors
     have h' := h.mono (by
       intro (t : ℝ) (ht : t ∈ Icc (0 : ℝ) a)
       change -1 * t + a ∈ Icc (0 : ℝ) a
-      constructor <;> linarith [ht.1, ht.2])
+      simp only [neg_one_mul, neg_add_eq_sub]
+      exact ⟨sub_nonneg.mpr ht.2, sub_le_self a ht.1⟩)
     intro t ht
     have heqt : gamma =ᶠ[nhds t]
         (fun s : ℝ ↦ rep.curve (-1 * s + a)) :=
@@ -366,13 +472,11 @@ theorem hingeComparison_of_realizedConnectors
         (mfderiv 𝓘(ℝ, ℝ) I gamma t 1) = 1 := by
     intro t ht
     have htime : a - t ∈ Icc (0 : ℝ) a := by
-      constructor <;> linarith [ht.1, ht.2]
+      exact ⟨sub_nonneg.mpr ht.2, sub_le_self a ht.1⟩
     have hderiv := mfderiv_comp_reverse_apply_one (I := I)
       (gamma := rep.curve) (L := a) (t := t)
       (rep.smooth.mdifferentiableAt (by norm_num))
-    change g.inner (rep.curve (a - t))
-      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ rep.curve (a - s)) t 1)
-      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ rep.curve (a - s)) t 1) = 1
+    dsimp only [gamma]
     calc
       g.inner (rep.curve (a - t))
           (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ ↦ rep.curve (a - s)) t 1)
@@ -386,10 +490,10 @@ theorem hingeComparison_of_realizedConnectors
         simpa only [map_neg, neg_apply, neg_neg] using
           rep.unitSpeed g ha hsigma htime
   have hgamma0 : gamma 0 = sigma a := by
-    change rep.curve (a - 0) = sigma a
+    dsimp only [gamma]
     simpa only [sub_zero] using rep.agrees ⟨ha.le, le_rfl⟩
   have hgammaa : gamma a = tau 0 := by
-    change rep.curve (a - a) = tau 0
+    dsimp only [gamma]
     rw [sub_self, rep.agrees ⟨le_rfl, ha.le⟩, hsigma0, htau0]
   have hdist : riemannianDistance (I := I) g (sigma a) (tau 0) = a := by
     rw [htau0, riemannianDistance_comm (I := I), hfirst]
@@ -447,54 +551,28 @@ theorem hingeComparison_of_realizedConnectors
       _ = 2 * a * g.inner (sigma 0)
           (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) := by
-        have hbase : gamma a = sigma 0 := by
-          rw [hgammaa, htau0, hsigma0]
+        have hbase : gamma a = sigma 0 := hgammaa.trans (htau0.trans hsigma0.symm)
         rw [hgammaDerivA, hbase]
         dsimp only [w]
-        change
-          2 * 0 - 2 * a * g.inner (sigma 0)
-            (-(mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)))
-            (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) =
-          2 * a * g.inner (sigma 0)
-            (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-            (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
-        have hinnerNeg :
-            g.inner (sigma 0)
-              (-(mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)))
-              (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) =
-            -g.inner (sigma 0)
-              (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-              (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) := by
+        have hinnerNeg (x : M) (u v : TangentSpace I x) :
+            g.inner x (-u) v = -g.inner x u v := by
           calc
-            g.inner (sigma 0)
-                (-(mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)))
-                (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) =
-              g.inner (sigma 0)
-                (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
-                (-(mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))) :=
-                  g.symm _ _ _
-            _ = -g.inner (sigma 0)
-                (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
-                (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)) := by
-                  rw [map_neg]
-            _ = -g.inner (sigma 0)
-                (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-                (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) := by
-                  exact congrArg Neg.neg
-                    (g.symm (sigma 0)
-                      (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
-                      (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)))
-        rw [hinnerNeg]
+            g.inner x (-u) v = g.inner x v (-u) := g.symm x (-u) v
+            _ = -g.inner x v u := map_neg (g.inner x v) u
+            _ = -g.inner x u v := congrArg Neg.neg (g.symm x v u)
+        rw [hinnerNeg (sigma 0)
+          (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
+          (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))]
         ring
   obtain ⟨delta, hdelta, hdeltaSub⟩ :=
     Metric.mem_nhds_iff.mp S.domain_mem_nhds
   let epsilon : ℝ := min delta b / 2
   have hepsilon : 0 < epsilon := by
     dsimp only [epsilon]
-    positivity
+    exact half_pos (lt_min hdelta hb)
   have hepsilonB : epsilon ≤ b := by
     dsimp only [epsilon]
-    linarith [min_le_right delta b, hb]
+    linarith only [min_le_right delta b, hb]
   have hsupport : ∀ r ∈ Ico (0 : ℝ) epsilon, S.support r ≤ F r := by
     intro r hr
     apply S.support_le r
@@ -502,8 +580,7 @@ theorem hingeComparison_of_realizedConnectors
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hr.1]
     have hepsDelta : epsilon < delta := by
       dsimp only [epsilon]
-      have hmin := min_le_left delta b
-      linarith
+      linarith only [min_le_left delta b, hdelta]
     exact hr.2.trans hepsDelta
   have hzeroDomain : 0 ∈ S.domain := mem_of_mem_nhds S.domain_mem_nhds
   have hendpoint := convex_endpoint_ge_of_lower_support hb hepsilon hepsilonB
@@ -521,22 +598,15 @@ theorem hingeComparison_of_realizedConnectors
   unfold F squaredRiemannianDistanceDefect at hendpoint
   rw [htau0, riemannianDistance_comm (I := I), hfirst] at hendpoint
   rw [hcos]
-  calc
-    riemannianDistance (I := I) g (sigma a) (tau b) ^ 2 ≤
-        b ^ 2 -
-          (-a ^ 2 + b *
-            (2 * a * g.inner (sigma 0)
-              (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-              (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)))) := by
-      apply (le_sub_iff_add_le).2
-      have h := (le_sub_iff_add_le).mp hendpoint
-      norm_num at h
-      rw [add_comm] at h
-      exact h
-    _ = a ^ 2 + b ^ 2 -
-        2 * a * b * g.inner (sigma 0)
-          (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-          (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) := by ring
+  have endpointAlgebra (d A B c : ℝ)
+      (h : 0 ^ 2 - A ^ 2 + B * (2 * A * c) ≤ B ^ 2 - d ^ 2) :
+      d ^ 2 ≤ A ^ 2 + B ^ 2 - 2 * A * B * c := by
+    nlinarith only [h]
+  exact endpointAlgebra
+    (riemannianDistance (I := I) g (sigma a) (tau b)) a b
+    (g.inner (sigma 0)
+      (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))) hendpoint
 
 theorem hingeComparison_of_complete
     [ConnectedSpace M]

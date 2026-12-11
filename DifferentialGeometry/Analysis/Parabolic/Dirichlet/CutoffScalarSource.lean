@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientRegularity
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set
@@ -76,11 +79,10 @@ private theorem exists_lp_scalar_source_of_weak_gradient
 
 end Euclidean
 
-open Manifold
-open scoped ContDiff Manifold
+open _root_.Manifold
+open scoped ContDiff _root_.Manifold
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -101,8 +103,8 @@ private local instance : MeasurableSpace EuStd :=
 omit [T2Space M] [CompactSpace M] in
 private theorem exists_lp_scalar_source_of_cutoff_gradient
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -113,8 +115,8 @@ private theorem exists_lp_scalar_source_of_cutoff_gradient
     (hweak : ∀ j, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
       (fun x => H j (t, x)) (fun x => V (t, x)) Ω) :
     let A := fun i j (p : ℝ × EuStd) =>
-      (MetricExtension.densityOnEuclid q α p.2 *
-        MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
+      (Elliptic.densityOnEuclid q α p.2 *
+        Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2) *
           fderiv ℝ η p.2 (EuclideanSpace.single i 1)
     ∃ f : Lp ℝ 2 (μ.prod (volume.restrict Ω)),
       (f =ᵐ[μ.prod (volume.restrict Ω)] fun p => B p - ∑ i, ∑ j,
@@ -129,18 +131,18 @@ private theorem exists_lp_scalar_source_of_cutoff_gradient
   intro A
   let U := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hU : IsOpen U := (toEuclidean (E := EuN)).isOpenMap _ isOpen_interior
-  have hUt : U ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+  have hUt : U ⊆ Elliptic.chartTargetEuclid (I := I_hs) α :=
     image_mono interior_subset
   have hA (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ U) := by
     have hden : ContDiffOn ℝ (⊤ : ℕ∞)
-        (fun p : ℝ × EuStd => MetricExtension.densityOnEuclid q α p.2)
+        (fun p : ℝ × EuStd => Elliptic.densityOnEuclid q α p.2)
         (D.regular ×ˢ U) :=
-      (MetricExtension.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
+      (Elliptic.densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn
         (fun p hp => hUt hp.2)
     have hηd : ContDiff ℝ (⊤ : ℕ∞)
         (fun p : ℝ × EuStd => fderiv ℝ η p.2 (EuclideanSpace.single i 1)) :=
       (hη.contDiff_fderiv_apply (by simp)).comp (contDiff_snd.prodMk contDiff_const)
-    exact (hden.mul (MetricExtension.invGramOnEuclid_family_contDiffOn
+    exact (hden.mul (Dirichlet.invGramOnEuclid_family_contDiffOn
       hG Subset.rfl α (show U ⊆ U from Subset.rfl) i j)).mul hηd.contDiffOn
   have hAmem (i j) : MemLp (A i j) ∞ (μ.prod (volume.restrict Ω)) := by
     have h := ((hA i j).continuousOn.mono (prod_mono hJ hΩs)).memLp_top_of_subset_isCompact
@@ -168,8 +170,8 @@ private theorem exists_lp_scalar_source_of_cutoff_gradient
 
 theorem exists_lp_scalar_source_of_cutoff_pairing
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -185,8 +187,8 @@ theorem exists_lp_scalar_source_of_cutoff_pairing
     (β : Lp (H1ComplDirichlet q →L[ℝ] ℝ) 2 μ)
     (hβ :
       let E := fun j p => ∑ i,
-        (MetricExtension.densityOnEuclid q α p.2 *
-          MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
+        (Elliptic.densityOnEuclid q α p.2 *
+          Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2) *
             fderiv ℝ η p.2 (EuclideanSpace.single i 1) * V p
       ∀ (τ : Lp ℝ 2 μ) (z : H1ComplDirichlet q),
         (∫ t, τ t * β t z ∂μ) =
@@ -197,8 +199,8 @@ theorem exists_lp_scalar_source_of_cutoff_pairing
             ∂μ.prod (volume.restrict Ω)) :
     ∃ f : Lp ℝ 2 (μ.prod (volume.restrict Ω)),
       let P := fun i j (p : ℝ × EuStd) =>
-        (MetricExtension.densityOnEuclid q α p.2 *
-          MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
+        (Elliptic.densityOnEuclid q α p.2 *
+          Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2) *
             fderiv ℝ η p.2 (EuclideanSpace.single i 1)
       (f =ᵐ[μ.prod (volume.restrict Ω)] fun p => B p - ∑ i, ∑ j,
         (P i j p * H j p +
@@ -210,10 +212,10 @@ theorem exists_lp_scalar_source_of_cutoff_pairing
   let : IsLocallyFiniteMeasure μ := Measure.isLocallyFiniteMeasure_of_le hμ
   have hηc : HasCompactSupport η :=
     hΩc.of_isClosed_subset (isClosed_tsupport η) (hηs.trans subset_closure)
-  let ν := μ.prod (volume.restrict Ω)
-  let σ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid q α p.2
-  let E := fun j p => ∑ i,
-    (σ p * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
+  let ν : Measure (ℝ × EuStd) := μ.prod (volume.restrict Ω)
+  let σ : ℝ × EuStd → ℝ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid q α p.2
+  let E : Fin (Module.finrank ℝ EuN) → ℝ × EuStd → ℝ := fun j p => ∑ i,
+    (σ p * Elliptic.invGramOnEuclid (G.metric p.1) α i j p.2) *
       fderiv ℝ η p.2 (EuclideanSpace.single i 1) * V p
   let W : Lp ℝ 2 ν := hV.toLp V
   have hW : W =ᵐ[ν] V := hV.coeFn_toLp
@@ -229,26 +231,34 @@ theorem exists_lp_scalar_source_of_cutoff_pairing
         fderiv ℝ (fun x => P i j (p.1, x)) p.2 (EuclideanSpace.single j 1) * V p) := by
     filter_upwards [hf, hW, hBWeq] with p hp hWp hBp
     simpa only [hWp, hBp] using hp
+  have hflux (j : Fin (Module.finrank ℝ EuN)) :
+      (fun p => ∑ i, P i j p * W p) =ᵐ[ν] E j := by
+    filter_upwards [hW] with p hp
+    change (∑ i, P i j p * W p) = ∑ i, P i j p * V p
+    exact congrArg (fun a : ℝ => ∑ i, P i j p * a) hp
   have htest (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ (univ : Set ℝ) ×ˢ Ω) :
       (∫ p, f p * φ p ∂ν) = (∫ p, B p * φ p ∂ν) +
         ∑ j, ∫ p, E j p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν := by
-    rw [hftest φ hφ hφc hφs]
+    refine (hftest φ hφ hφc hφs).trans ?_
     apply congrArg₂ (fun a b : ℝ => a + b)
     · apply integral_congr_ae
       filter_upwards [hBWeq] with p hp
-      rw [hp]
+      exact congrArg (fun a : ℝ => a * φ p) hp
     · apply Finset.sum_congr rfl
       intro j _
       apply integral_congr_ae
-      filter_upwards [hW] with p hp
-      rw [hp]
-  have hPs (t : ℝ) (i j) : tsupport (fun x => P i j (t, x)) ⊆ tsupport η :=
+      filter_upwards [hflux j] with p hp
+      exact congrArg (fun a : ℝ => a * fderiv ℝ φ p (0, EuclideanSpace.single j 1)) hp
+  have hPs (t : ℝ) (i j : Fin (Module.finrank ℝ EuN)) :
+      tsupport (fun x => P i j (t, x)) ⊆ tsupport η :=
     tsupport_mul_subset_right.trans (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1))
-  have hPzero (p : ℝ × EuStd) (hp : p.2 ∉ tsupport η) (i j) : P i j p = 0 := by
+  have hPzero (p : ℝ × EuStd) (hp : p.2 ∉ tsupport η)
+      (i j : Fin (Module.finrank ℝ EuN)) : P i j p = 0 := by
     exact image_eq_zero_of_notMem_tsupport (f := fun x => P i j (p.1, x))
       (fun hx => hp (hPs p.1 i j hx))
-  have hDPzero (p : ℝ × EuStd) (hp : p.2 ∉ tsupport η) (i j) :
+  have hDPzero (p : ℝ × EuStd) (hp : p.2 ∉ tsupport η)
+      (i j : Fin (Module.finrank ℝ EuN)) :
       fderiv ℝ (fun x => P i j (p.1, x)) p.2 (EuclideanSpace.single j 1) = 0 := by
     rw [fderiv_of_notMem_tsupport ℝ (fun hx => hp (hPs p.1 i j hx))]
     rfl
@@ -268,8 +278,8 @@ theorem exists_lp_scalar_source_of_cutoff_pairing
 open DifferentialGeometry.Geometry.Connection in
 theorem exists_lp_scalar_source_of_cutoff_flux
     (q : SmoothRiemannianMetric I_hs M)
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -290,8 +300,8 @@ theorem exists_lp_scalar_source_of_cutoff_flux
           ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2)) ∂μ.prod (volume.restrict Ω)) -
           ∑ j, ∫ p, τ p.1 * Q j p * dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j z p.2
             ∂μ.prod (volume.restrict Ω)) :
-    let c := fun i j (p : ℝ × EuStd) => MetricExtension.densityOnEuclid q α p.2 *
-      MetricExtension.invGramOnEuclid (g p.1) α i j p.2
+    let c := fun i j (p : ℝ × EuStd) => Elliptic.densityOnEuclid q α p.2 *
+      Elliptic.invGramOnEuclid (g p.1) α i j p.2
     let P := fun i j (p : ℝ × EuStd) => c i j p * fderiv ℝ η p.2 (EuclideanSpace.single i 1)
     let E := fun j p => ∑ i, P i j p * H p
     (∀ j, ∀ᵐ t ∂μ, ∀ᵐ x ∂volume.restrict Ω,
@@ -321,10 +331,10 @@ theorem exists_lp_scalar_source_of_cutoff_flux
       (H1ComplDirichlet q) (H1ComplDirichlet q →L[ℝ] ℝ)
       inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
       (RingHom.id ℝ) inferInstance
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   let : IsLocallyFiniteMeasure μ := Measure.isLocallyFiniteMeasure_of_le hμ
   intro c P E hflux
   have hexForm := exists_local_dirichlet_bilinear_form_family q (G := G) hG

@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-import DifferentialGeometry.Topology.Homology.SmallChains.Subspace
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import DifferentialGeometry.Topology.Homology.SmallChains.Subspace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,12 +14,10 @@ open CategoryTheory Opposite Simplicial
 
 universe u
 
-namespace DifferentialGeometry.SSet
-
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 def simplexBoundarySet (n : ℕ) : Set (SimplexCategory.toTop.{u}.obj ⦋n⦌) :=
   {p | ∃ i : Fin (n + 1), (p.down : Convexity.StdSimplex ℝ (Fin (n + 1))).weights i = 0}
-
 
 theorem isClosed_simplexBoundarySet (n : ℕ) : IsClosed (simplexBoundarySet.{u} n) := by
   change IsClosed (Set.ofPred (fun p : ULift.{u} (Convexity.StdSimplex ℝ (Fin (n + 1))) ↦
@@ -25,12 +27,10 @@ theorem isClosed_simplexBoundarySet (n : ℕ) : IsClosed (simplexBoundarySet.{u}
     ((Convexity.StdSimplex.continuous_weights_apply ℝ i).comp continuous_uliftDown)
       continuous_const)
 
-
 def boundaryRealizationMap (n : ℕ) :
     _root_.SSet.toTop.obj (_root_.SSet.boundary n : _root_.SSet.{u}) ⟶
       SimplexCategory.toTop.obj ⦋n⦌ :=
   _root_.SSet.toTop.map (_root_.SSet.boundary n).ι ≫ _root_.SSet.toTopSimplex.hom.app ⦋n⦌
-
 
 theorem stdSimplexToTop_app_down {n m : ℕ}
     (σ : (Δ[n] : _root_.SSet.{u}) _⦋m⦌) :
@@ -75,7 +75,7 @@ private theorem boundaryCanonicalSimplex_mem (n : ℕ) (m : SimplexCategoryᵒ�
   rw [stdSimplexToTop_app_down]
   exact coordinateMap_zero_of_not_mem_range σ.val i hi z
 
-private def boundaryToSmallSingular (n : ℕ) :
+def boundaryToSmallSingular (n : ℕ) :
     (_root_.SSet.boundary n : _root_.SSet.{u}) ⟶
       DifferentialGeometry.Homology.smallSingularSimplices (SimplexCategory.toTop.obj ⦋n⦌)
         (fun _ : Unit ↦ simplexBoundarySet n) :=
@@ -85,14 +85,12 @@ private def boundaryToSmallSingular (n : ℕ) :
       obtain ⟨σ, rfl⟩ := hρ
       exact boundaryCanonicalSimplex_mem n m σ)
 
-
 def boundarySingularMap (n : ℕ) :
     (_root_.SSet.boundary n : _root_.SSet.{u}) ⟶
       TopCat.toSSet.obj (TopCat.of (simplexBoundarySet n)) :=
   boundaryToSmallSingular n ≫
     (DifferentialGeometry.Homology.singularSubspaceIso (SimplexCategory.toTop.obj ⦋n⦌)
       (simplexBoundarySet n)).inv
-
 
 @[reassoc]
 theorem boundarySingularMap_inclusion (n : ℕ) :
@@ -104,12 +102,10 @@ theorem boundarySingularMap_inclusion (n : ℕ) :
     DifferentialGeometry.Homology.singularSubspaceIso_inv_inclusion]
   rfl
 
-
 def boundaryRealizationLift (n : ℕ) :
     _root_.SSet.toTop.obj (_root_.SSet.boundary n : _root_.SSet.{u}) ⟶
       TopCat.of (simplexBoundarySet n) :=
   (sSetTopAdj.homEquiv _ _).symm (boundarySingularMap n)
-
 
 @[reassoc]
 theorem boundaryRealizationLift_inclusion (n : ℕ) :
@@ -122,7 +118,6 @@ theorem boundaryRealizationLift_inclusion (n : ℕ) :
     Equiv.apply_symm_apply, boundarySingularMap_inclusion,
     boundaryRealizationMap, sSetTopAdj.homEquiv_naturality_left]
   rfl
-
 
 theorem range_boundaryRealizationMap_subset (n : ℕ) :
     Set.range (boundaryRealizationMap.{u} n) ⊆ simplexBoundarySet n := by
@@ -140,14 +135,12 @@ private theorem exists_coordinateFace_preimage {n : ℕ}
     Set.mem_singleton_iff, not_not] using hj
   simpa only [hji] using hi
 
-
 @[reassoc]
 theorem boundaryRealizationMap_face {n : ℕ} (i : Fin (n + 2)) :
     _root_.SSet.toTop.map (_root_.SSet.boundary.ι.{u} i) ≫ boundaryRealizationMap (n + 1) =
       _root_.SSet.toTopSimplex.hom.app ⦋n⦌ ≫ SimplexCategory.toTop.map (SimplexCategory.δ i) := by
   rw [boundaryRealizationMap, ← Category.assoc, ← Functor.map_comp, _root_.SSet.boundary.ι_ι]
   exact _root_.SSet.toTopSimplex.hom.naturality (SimplexCategory.δ i)
-
 
 theorem simplexBoundarySet_subset_range (n : ℕ) :
     simplexBoundarySet n ⊆ Set.range (boundaryRealizationMap.{u} n) := by
@@ -177,11 +170,9 @@ theorem simplexBoundarySet_subset_range (n : ℕ) :
     apply ULift.ext
     exact hq
 
-
 theorem range_boundaryRealizationMap (n : ℕ) :
     Set.range (boundaryRealizationMap.{u} n) = simplexBoundarySet n :=
   Set.Subset.antisymm (range_boundaryRealizationMap_subset n) (simplexBoundarySet_subset_range n)
-
 
 theorem surjective_boundaryRealizationLift (n : ℕ) :
     Function.Surjective (boundaryRealizationLift.{u} n) := by
@@ -205,4 +196,4 @@ theorem range_toTopHomeo_boundary (n : ℕ) :
     refine ⟨x, ?_⟩
     exact congrArg ULift.down hx
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

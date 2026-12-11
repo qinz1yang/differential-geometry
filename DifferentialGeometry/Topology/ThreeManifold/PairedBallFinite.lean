@@ -1,18 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoop
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallMerge
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmpty
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Topology.LocallyConstant.Basic
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientSmooth
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
+module
+
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallQuotientSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +21,7 @@ open scoped Manifold ContDiff
 
 section
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe v w t
 variable {V : Type v} {E : Type w} {A : Type t}
@@ -100,8 +100,7 @@ private theorem nodup_mergeLabels (hends : endpoint s false ≠ endpoint s true)
     intro a ha hb
     exact hends ((hL _ a).mp ha |>.symm.trans ((hL _ a).mp hb))
 
-
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold
 
 end
 
@@ -156,18 +155,16 @@ private theorem nonempty_orientedDiffeomorph_smoothConnectedSum_append_replicate
     rw [List.map_append, List.replicate_add, List.append_assoc, List.append_assoc]
     exact List.Perm.append_left (L.map original)
       (List.perm_append_comm_assoc (List.replicate b Z) (K.map original) (List.replicate c Z))
-  obtain ⟨F₃⟩ := finiteConnectedSum_perm_orientedDiffeomorph hperm
+  obtain ⟨F₃⟩ := DifferentialGeometry.Topology.finiteConnectedSum_perm hperm
   exact ⟨((F₀.trans F₁).trans F₂.symm).trans F₃⟩
-
 
 end DifferentialGeometry.Topology
 
 end
 
-namespace DifferentialGeometry.Topology.PairedBallGluing
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u v w t
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem remaining_card_lt {E : Type w} [Finite E] (s : E) :
     Nat.card {e // e ≠ s} < Nat.card E := by
@@ -183,11 +180,11 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
       (chart : (e : E) → (b : Bool) →
         OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
       (hdisj : Pairwise fun p q =>
-        Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-          (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+        Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+          (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
       (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
         {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-          ⋃ p, flagMap N endpoint chart p '' ball (0 : E3) 1})
+          ⋃ p, PairedBallGluing.flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
       (assign : A → V) (L : V → List A) (k : V → ℕ),
       (∀ v a, a ∈ L v ↔ assign a = v) → (∀ v, (L v).Nodup) → (∀ v, L v ≠ []) →
       (∀ v, Nonempty (ClosedOrientedManifold.OrientedDiffeomorph (N v).toClosedOrientedManifold
@@ -202,28 +199,28 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
             List.replicate (k' w) (sphereTwoTimesCircleLift.ulift.{0,
                 u}))).toClosedOrientedManifold)) ∧
         let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-          (PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
-        ∃ Qcharts : ChartedSpace E3
+          (PairedBallGluing.PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
+        ∃ Qcharts : ChartedSpace (EuclideanSpace ℝ (Fin 3))
           (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y)),
           let _ := Qcharts
           IsManifold (𝓡 3) ∞
             (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y)) ∧
           IsLocalDiffeomorph (𝓡∂ 3) (𝓡 3) ∞
-            (allCoreInclusion N endpoint chart hdisj (fun _ => boundaryAttachment)) ∧
+            (Surgery.FiniteCap.allCoreInclusion N endpoint chart hdisj (fun _ => boundaryAttachment)) ∧
           (∀ e, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-            (allSeamChart N endpoint chart hdisj (fun _ => boundaryAttachment) e)) ∧
+            (Surgery.FiniteCap.allSeamChart N endpoint chart hdisj (fun _ => boundaryAttachment) e)) ∧
           Nonempty (Diffeomorph (𝓡 3) (𝓡 3)
             (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y))
             (Σ w, (M w).Carrier) ∞) := by
   classical
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V E hV hE hcard N endpoint chart hdisj C assign L k hmem hnodup hnonempty hpres
     let := hV
     let := hE
     let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-      (PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
+      (PairedBallGluing.PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
     cases isEmpty_or_nonempty E with
     | inl he =>
       let := he
@@ -274,13 +271,12 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
             exact ⟨G.trans K⟩
         choose C' _ using fun v => exists_smoothBoundaryAtlas_puncturedFactor N' ep' ch' hd v
         let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-          (PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
+          (PairedBallGluing.PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
         obtain ⟨W, hW, M, assign'', L'', k'', hmem'', hn'', hne'', hp'',
           Qcharts', hm', hc', hs', ⟨K⟩⟩ :=
           ih _ hlt (V := Option {v // v ≠ endpoint s false}) (E := {e // e ≠ s}) rfl
             N' ep' ch' hd C' assign' L' k' hmem' hn' hne' hp'
         let _ := Qcharts'
-        let _ := hm'
         obtain ⟨A, hmH, hcH, hsH, G, hG⟩ :=
           exists_loop_smooth_atlas_of_factor_representatives N endpoint chart s hloop hdisj
             S F b hb C C' H hfirst hu
@@ -338,13 +334,12 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
               (k (endpoint s true)) (chart s false) (chart s true) (hpres _) (hpres _)
         choose C' _ using fun v => exists_smoothBoundaryAtlas_puncturedFactor N' ep' ch' hd v
         let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-          (PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
+          (PairedBallGluing.PuncturedFactor N' ep' ch' v) := fun v => (C' v).toChartedSpace
         obtain ⟨W, hW, M, assign'', L'', k'', hmem'', hn'', hne'', hp'',
           Qcharts', hm', hc', hs', ⟨K⟩⟩ :=
           ih _ hlt (V := Option {v // v ≠ endpoint s false ∧ v ≠ endpoint s true})
             (E := {e // e ≠ s}) rfl N' ep' ch' hd C' assign' L' k' hmem' hn' hne' hp'
         let _ := Qcharts'
-        let _ := hm'
         have hbd := pairwise_disjoint_survivorChart_of_mergeFlag N endpoint chart s
           boundaryAttachment hends b hd
         obtain ⟨A, hmH, hcH, hsH, G, hG⟩ :=
@@ -369,7 +364,6 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
         exact ⟨W, hW, M, assign'', L'', k'', hmem'', hn'', hne'', hp'',
           Qcharts, hm, hc, hs, ⟨D.trans K⟩⟩
 
-
 theorem exists_finite_connectedSum_diffeomorph
     {V : Type v} {E : Type w} [Finite V] [Finite E]
     (N : V → ConnectedClosedOrientedManifold.{u} 3)
@@ -377,24 +371,24 @@ theorem exists_finite_connectedSum_diffeomorph
     (chart : (e : E) → (b : Bool) →
       OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+      Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+        (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
     (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
       {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-        ⋃ p, flagMap N endpoint chart p '' ball (0 : E3) 1}) :
+        ⋃ p, PairedBallGluing.flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1}) :
     ∃ (W : Type v) (_ : Finite W) (assign : V → W) (L : W → List V) (k : W → ℕ),
       (∀ w v, v ∈ L w ↔ assign v = w) ∧ (∀ w, (L w).Nodup) ∧ (∀ w, L w ≠ []) ∧
       let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-        (PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
-      ∃ Qcharts : ChartedSpace E3
+        (PairedBallGluing.PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
+      ∃ Qcharts : ChartedSpace (EuclideanSpace ℝ (Fin 3))
         (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y)),
         let _ := Qcharts
         IsManifold (𝓡 3) ∞
           (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y)) ∧
         IsLocalDiffeomorph (𝓡∂ 3) (𝓡 3) ∞
-          (allCoreInclusion N endpoint chart hdisj (fun _ => boundaryAttachment)) ∧
+          (Surgery.FiniteCap.allCoreInclusion N endpoint chart hdisj (fun _ => boundaryAttachment)) ∧
         (∀ e, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-          (allSeamChart N endpoint chart hdisj (fun _ => boundaryAttachment) e)) ∧
+          (Surgery.FiniteCap.allSeamChart N endpoint chart hdisj (fun _ => boundaryAttachment) e)) ∧
         Nonempty (Diffeomorph (𝓡 3) (𝓡 3)
           (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y))
           (Σ w, (finiteConnectedSum ((L w).map N ++
@@ -410,7 +404,7 @@ theorem exists_finite_connectedSum_diffeomorph
       (fun v => [v]) (fun _ => 0) (fun _ _ => List.mem_singleton) (fun _ => List.nodup_singleton _)
       (fun _ => List.cons_ne_nil _ _) hpres
   let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
-    (PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
+    (PairedBallGluing.PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
   let _ := Qcharts
   let F := fun w => Classical.choice (hp w)
   exact ⟨W, hW, assign, L, k, hm, hn, hne, Qcharts, hman, hcore, hseam,
@@ -423,8 +417,8 @@ theorem exists_finite_connectedSum_quotient
     (chart : (e : E) → (t : Bool) →
       OrientedBallChart (N (endpoint e t)).toClosedOrientedManifold)
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : E3) 2)) :
+      Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+        (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)) :
     ∃ (W : Type v) (_ : Finite W) (assign : V → W) (L : W → List V) (k : W → ℕ),
       (∀ w v, v ∈ L w ↔ assign v = w) ∧ (∀ w, (L w).Nodup) ∧ (∀ w, L w ≠ []) ∧
       Nonempty (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y) ≃ₜ
@@ -443,8 +437,8 @@ theorem exists_connectedSum_quotient_of_preconnected
     (chart : (e : E) → (t : Bool) →
       OrientedBallChart (N (endpoint e t)).toClosedOrientedManifold)
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+      Disjoint (PairedBallGluing.flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+        (PairedBallGluing.flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
     [PreconnectedSpace (Quot (fun x y => ∃ e,
       seamRel N endpoint chart hdisj e boundaryAttachment x y))] :
     ∃ (L : List V) (k : ℕ), L.Nodup ∧ (∀ v, v ∈ L) ∧
@@ -485,4 +479,4 @@ theorem exists_connectedSum_quotient_of_preconnected
         (fun w => (M w).topology) w₀ }
   exact ⟨L w₀, k w₀, hn _, fun v => (hm _ v).mpr (Subsingleton.elim _ _), ⟨H.trans K⟩⟩
 
-end DifferentialGeometry.Topology.PairedBallGluing
+end DifferentialGeometry.Topology.ThreeManifold

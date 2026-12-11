@@ -1,33 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPairs
+module
 
-/-!
-# Normal form of the cone-fold descent: reduction and classification
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPairs
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
-Every point `y` of the descent domain is `FoldRel`-related to a point over the closed triangle
-with fibre coordinate in `[0, 1)` (`exists_foldRel_triangle`): points with `x < 0` by the flip,
-points of the wall bands outside the triangle by `wallOneLift`, `wallTwoLift (q/p)`, points of
-the apex disc by a screw `ω ↦ e^{-2πik/p} ω` bringing `arg ω` into `[0, 2π/p)`, followed if needed
-by the reflection `ω ↦ ω̄` and the screw by `2π/p`, so that `arg ω ∈ [0, θ₁]`, which is the
-triangle near the apex (`mem_triangle_of_disc_sector`), and finally an integer fibre
-translation. Over the triangle, `conePoint ∘ mirrorMap = f` (`conePoint_mirrorMap_of_mem_triangle`);
-`f` is injective there and real only on the walls (`exists_wallSide_eq_zero`, open mapping at
-interior points), so two points over the triangle whose images differ by a twist are related
-(`foldRel_of_mirrorMap_eq`): equal images give an integer fibre translation or, over the apex, a
-screw (`tubeOf_eq_tubeOf_iff`); conjugate images lie over a wall point and a wall lift reduces to
-equal images. Consequently two points of the domain with the same image are related with trivial
-twist (`foldRel_of_mirrorMap_eq_of_mem`), which is the pairing hypothesis of
-`metricFiberCompatible_of_foldPairs` for `foldMap` (`foldMap_pairs`).
--/
+open DifferentialGeometry.Geometry.Hyperbolic
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private theorem conj_ofReal_mul_exp (r ψ : ℝ) :
     conj ((r : ℂ) * exp (ψ * I)) = r * exp (((-ψ : ℝ) : ℂ) * I) := by
@@ -53,17 +42,17 @@ private theorem theta_eq (hθ : σ.θ₁ * c.p = Real.pi) : σ.θ₁ = Real.pi /
   field_simp [c.p_ne_zero]
 
 theorem mem_triangle_of_disc_sector {z : ℂ} (hz : z ∈ D.patchDisc c hθ) {r ψ : ℝ} (hr : 0 ≤ r)
-    (hω : coneDisc σ.vertexOne z = r * exp (ψ * I)) (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₁) :
+    (hω : Hyperbolic.coneDisc σ.vertexOne z = r * exp (ψ * I)) (h0 : 0 ≤ ψ) (h1 : ψ ≤ σ.θ₁) :
     z ∈ σ.triangle := by
   have hz0 := hz.1
   have hv := σ.vertexOne_im_pos
-  have hN := normSq_sub_conj_pos hv hz0
+  have hN := Hyperbolic.normSq_sub_conj_pos hv hz0
   have hθpi : σ.θ₁ ≤ Real.pi := by linarith [σ.θ₁_le, Real.pi_pos]
   refine ⟨hz0, fun i => ?_⟩
   fin_cases i
   · exact (D.re_pos_of_mem_patchDisc c hθ hz).le
   · have h := σ.im_coneDisc_vertexOne_mul z
-    rw [hω, im_ofReal_mul_cexp_ofReal_mul_I] at h
+    rw [hω, Complex.ofReal_mul_exp_mul_I_im] at h
     have hs : 0 ≤ Real.sin ψ := Real.sin_nonneg_of_nonneg_of_le_pi h0 (by linarith)
     have : 2 * σ.vertexOne.im * 0 ≤ 2 * σ.vertexOne.im * σ.wallSide 1 z := by
       rw [mul_zero, ← h]
@@ -76,7 +65,7 @@ theorem mem_triangle_of_disc_sector {z : ℂ} (hz : z ∈ D.patchDisc c hθ) {r 
       congr 2
       push_cast
       ring
-    rw [hω, he, im_ofReal_mul_cexp_ofReal_mul_I] at h
+    rw [hω, he, Complex.ofReal_mul_exp_mul_I_im] at h
     have hs : Real.sin (ψ - σ.θ₁) ≤ 0 :=
       Real.sin_nonpos_of_nonpos_of_neg_pi_le (by linarith) (by linarith)
     have hsθ := σ.sin_θ₁_pos
@@ -106,7 +95,7 @@ theorem mirrorMap_of_foldRel {b : Bool} {y y' : ModelCoordinates} (h : D.FoldRel
 theorem exists_foldRel_triangle_of_disc {y : ModelCoordinates}
     (hy : (logPoint y : ℂ) ∈ D.patchDisc c hθ) :
     ∃ b y₁, (logPoint y₁ : ℂ) ∈ σ.triangle ∧ D.FoldRel.{u} c hθ b y y₁ := by
-  set w0 := coneDisc σ.vertexOne (logPoint y) with hwdef
+  set w0 := Hyperbolic.coneDisc σ.vertexOne (logPoint y) with hwdef
   set r := ‖w0‖
   set φ := arg w0
   have hwe : w0 = r * exp (φ * I) := (Complex.norm_mul_exp_arg_mul_I w0).symm
@@ -137,7 +126,7 @@ theorem exists_foldRel_triangle_of_disc {y : ModelCoordinates}
     (((-k : ℤ) : ℝ) * c.q / c.p + ((0 : ℤ) : ℝ)) y with hy₂
   have h₂ : D.FoldRel.{u} c hθ false y y₂ := D.foldRel_screw c hθ (-k) 0 hy
   have hd₂ : (logPoint y₂ : ℂ) ∈ D.patchDisc c hθ := D.screw_mem_patchDisc c hθ (-k) _ hy
-  have hw₂ : coneDisc σ.vertexOne (logPoint y₂) = r * exp (ψ * I) := by
+  have hw₂ : Hyperbolic.coneDisc σ.vertexOne (logPoint y₂) = r * exp (ψ * I) := by
     rw [hy₂, coneDisc_screw (σ := σ) c, ← hwdef, hwe, circleExp_mul_ofReal_mul_exp]
     congr 3
     simp only [ψ]
@@ -151,14 +140,14 @@ theorem exists_foldRel_triangle_of_disc {y : ModelCoordinates}
     have hd₃ : (logPoint y₃ : ℂ) ∈ D.patchDisc c hθ := by
       rw [hy₃, σ.coe_logPoint_wallOneLift]
       exact D.refl_one_mem_patchDisc c hθ hd₂
-    have hw₃ : coneDisc σ.vertexOne (logPoint y₃) = r * exp (((-ψ : ℝ) : ℂ) * I) := by
+    have hw₃ : Hyperbolic.coneDisc σ.vertexOne (logPoint y₃) = r * exp (((-ψ : ℝ) : ℂ) * I) := by
       rw [hy₃, σ.coe_logPoint_wallOneLift, σ.coneDisc_vertexOne_refl_one, hw₂,
         conj_ofReal_mul_exp]
     set y₄ := screwLift σ.vertexOne σ.vertexOne_im_pos (Real.pi * ((1 : ℤ) : ℝ) / c.p)
       (((1 : ℤ) : ℝ) * c.q / c.p + ((0 : ℤ) : ℝ)) y₃ with hy₄
     have h₄ : D.FoldRel.{u} c hθ false y₃ y₄ := D.foldRel_screw c hθ 1 0 hd₃
     have hd₄ : (logPoint y₄ : ℂ) ∈ D.patchDisc c hθ := D.screw_mem_patchDisc c hθ 1 _ hd₃
-    have hw₄ : coneDisc σ.vertexOne (logPoint y₄) =
+    have hw₄ : Hyperbolic.coneDisc σ.vertexOne (logPoint y₄) =
         r * exp (((2 * Real.pi / c.p - ψ : ℝ) : ℂ) * I) := by
       rw [hy₄, coneDisc_screw (σ := σ) c, hw₃, circleExp_mul_ofReal_mul_exp]
       congr 3
@@ -234,13 +223,13 @@ theorem exists_foldRel_triangle (hσ : σ.θ₂ = 0) {y : ModelCoordinates}
     · have hz : (logPoint (flipMap y) : ℂ) ∈ D.patches c hθ := by
         rw [coe_logPoint_flipMap]
         exact D.refl_mem_patches_of_mem_descentBase c hθ hy'
-          (by rw [logPoint_re_eq']; exact h.le)
+          (by rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact h.le)
       have hre : 0 ≤ (logPoint (flipMap y) : ℂ).re := by
-        rw [logPoint_re_eq', flipMap_zero]
+        rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq, flipMap_zero]
         linarith
       obtain ⟨b, y₁, hT, h₁⟩ := D.exists_foldRel_triangle_of_patches c hθ hσ hz hre
       exact ⟨xor true b, y₁, hT, D.foldRel_trans c hθ (D.foldRel_flip c hθ hy) h₁⟩
-    · have hre : 0 ≤ (logPoint y : ℂ).re := by rw [logPoint_re_eq']; exact not_lt.1 h
+    · have hre : 0 ≤ (logPoint y : ℂ).re := by rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact not_lt.1 h
       exact D.exists_foldRel_triangle_of_patches c hθ hσ
         (D.mem_patches_of_mem_descentBase c hθ hy' hre) hre
   set n : ℤ := ⌊y₁ 2⌋
@@ -259,7 +248,7 @@ theorem exists_foldRel_triangle (hσ : σ.θ₂ = 0) {y : ModelCoordinates}
 theorem conePoint_mirrorMap_of_mem_triangle (hθ : σ.θ₁ * c.p = Real.pi) {p : ModelCoordinates}
     (hp : (logPoint p : ℂ) ∈ σ.triangle) :
     c.conePoint (D.mirrorMap.{u} c p) = D.f (logPoint p) := by
-  have hre : 0 ≤ p 0 := by rw [← logPoint_re_eq']; exact hp.2 0
+  have hre : 0 ≤ p 0 := by rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hp.2 0
   rw [D.mirrorMap_of_nonneg c hre]
   by_cases hv : (logPoint p : ℂ) = σ.vertexOne
   · rw [totalMap, ite_eq_left hv, conePoint_tubeMap, hv,
@@ -277,12 +266,12 @@ theorem exists_wallSide_eq_zero (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.tr
     exact hne 1 σ.wallSide_one_vertexOne_eq_zero
   have hv2 : z ≠ σ.vertexTwo := by
     rw [σ.cusp_vertexTwo hσ]
-    exact ConeShape.ne_zero_of_im_pos hz.1
+    exact DifferentialGeometry.Analysis.Complex.ne_zero_of_im_pos hz.1
   have hU := D.triangle_subset_U hz
   have hdet := (D.det_fderiv_pos z hU hv hv2).ne'
   have hcd : ContDiffAt ℝ ∞ D.f z := D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds hU)
   have himg : D.f '' σ.triangle ∈ 𝓝 (D.f z) := by
-    have hstrict := hcd.hasStrictFDerivAt (by decide)
+    have hstrict := hcd.hasStrictFDerivAt_fderiv (by decide)
     have hrange : LinearMap.range (fderiv ℝ D.f z : ℂ →ₗ[ℝ] ℂ) = ⊤ := by
       have hu : IsUnit ((fderiv ℝ D.f z) : ℂ →ₗ[ℝ] ℂ) :=
         (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hdet)
@@ -310,8 +299,8 @@ theorem foldRel_of_mirrorMap_eq_false (hσ : σ.θ₂ = 0) {y y' : ModelCoordina
     rw [← D.conePoint_mirrorMap_of_mem_triangle c hθ hy,
       ← D.conePoint_mirrorMap_of_mem_triangle c hθ hy', h]
   have hz : (logPoint y' : ℂ) = logPoint y := D.bijOn_f.injOn hy' hy hf
-  have hre : 0 ≤ y 0 := by rw [← logPoint_re_eq']; exact hy.2 0
-  have hre' : 0 ≤ y' 0 := by rw [← logPoint_re_eq']; exact hy'.2 0
+  have hre : 0 ≤ y 0 := by rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hy.2 0
+  have hre' : 0 ≤ y' 0 := by rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]; exact hy'.2 0
   rw [D.mirrorMap_of_nonneg c hre, D.mirrorMap_of_nonneg c hre'] at h
   by_cases hv : (logPoint y : ℂ) = σ.vertexOne
   · have hv' : (logPoint y' : ℂ) = σ.vertexOne := hz.trans hv
@@ -326,8 +315,8 @@ theorem foldRel_of_mirrorMap_eq_false (hσ : σ.θ₂ = 0) {y y' : ModelCoordina
     apply eq_of_coe_logPoint_eq_of_two_eq
     · rw [hv']
       symm
-      apply eq_vertex_of_coneDisc_eq_zero σ.vertexOne_im_pos (logPoint_im_pos _)
-      rw [coneDisc_screw (σ := σ) c, hv, coneDisc_self, mul_zero]
+      apply Geometry.Hyperbolic.eq_of_coneDisc_eq_zero σ.vertexOne_im_pos (logPoint_im_pos _)
+      rw [coneDisc_screw (σ := σ) c, hv, Hyperbolic.coneDisc_self, mul_zero]
     · rw [screwLift_two, hs]
       ring
   · have hv' : (logPoint y' : ℂ) ≠ σ.vertexOne := by rw [hz]; exact hv
@@ -412,7 +401,7 @@ theorem foldRel_of_mirrorMap_eq_of_mem (hσ : σ.θ₂ = 0) {y y' : ModelCoordin
 theorem foldMap_pairs (hσ : σ.θ₂ = 0) (y y' : D.descentDomain c hθ)
     (hyy : D.foldMap.{u} c hθ hσ y = D.foldMap c hθ hσ y') :
     ∃ γ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates,
-      Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
         coordinateModelMetric .hyperbolicProduct ∧ γ (y : ModelCoordinates) = y' ∧
         ∃ U : TopologicalSpace.Opens ModelCoordinates, (y : ModelCoordinates) ∈ U ∧
           ∃ hUN : (U : Set ModelCoordinates) ⊆ D.descentDomain c hθ,
@@ -427,4 +416,4 @@ theorem foldMap_pairs (hσ : σ.θ₂ = 0) (y y' : D.descentDomain c hθ)
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

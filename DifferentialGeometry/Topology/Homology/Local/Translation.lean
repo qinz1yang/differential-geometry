@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.Homology.Local.Generator
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Generator
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Set Metric
 namespace DifferentialGeometry.Homology
 universe u
-
 
 def localTranslationHomologyIso (G : Type u) [AddGroup G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] (p : G) {k : Type u} [Ring k] (R : ModuleCat.{u} k) (n : ℕ) :
@@ -15,7 +18,6 @@ def localTranslationHomologyIso (G : Type u) [AddGroup G] [TopologicalSpace G]
     (s := ({p}ᶜ : Set G)) (t := ({0}ᶜ : Set G))
     (fun y => by change y ≠ p ↔ y - p ≠ 0; exact sub_ne_zero.symm) n
 
-
 @[simp]
 theorem localTranslationHomologyIso_hom (G : Type u) [AddGroup G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] (p : G) {k : Type u} [Ring k] (R : ModuleCat.{u} k) (n : ℕ) :
@@ -24,7 +26,6 @@ theorem localTranslationHomologyIso_hom (G : Type u) [AddGroup G] [TopologicalSp
         (s := ({p}ᶜ : Set G)) (t := ({0}ᶜ : Set G))
         (TopCat.ofHom (⟨fun y => y-p,continuous_id.sub continuous_const⟩ : C(G,G)))
         (fun _ hy => sub_ne_zero.mpr hy) n := rfl
-
 
 @[simp]
 theorem localTranslationHomologyIso_zero (G : Type u) [AddGroup G] [TopologicalSpace G]
@@ -46,13 +47,11 @@ def euclideanLocalGeneratorAt (p : EuclideanSpace ℝ (Fin (d + 1))) :
       ({p}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) (ModuleCat.of ℤ ℤ) (d + 1) :=
   (localTranslationHomologyIso _ p (ModuleCat.of ℤ ℤ) (d + 1)).inv (euclideanLocalGenerator d)
 
-
 theorem euclideanLocalGeneratorAt_translate (p : EuclideanSpace ℝ (Fin (d + 1))) :
     (localTranslationHomologyIso _ p (ModuleCat.of ℤ ℤ) (d + 1)).hom (euclideanLocalGeneratorAt p) =
       euclideanLocalGenerator d :=
   congrArg (fun g => g (euclideanLocalGenerator d))
     (localTranslationHomologyIso _ p (ModuleCat.of ℤ ℤ) (d + 1)).inv_hom_id
-
 
 theorem euclideanLocalGeneratorAt_ne_zero (p : EuclideanSpace ℝ (Fin (d + 1))) :
     euclideanLocalGeneratorAt p ≠ 0 := by

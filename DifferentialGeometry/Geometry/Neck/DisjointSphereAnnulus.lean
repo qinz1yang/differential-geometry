@@ -1,23 +1,27 @@
-import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
-import DifferentialGeometry.Topology.Manifold.GraphBand
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
-import Batteries.Tactic.OpenPrivate
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Powerset
+module
 
-open private exists_compactDomain_of_cylinder_slab from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
+public import Batteries.Tactic.OpenPrivate
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Powerset
+public import DifferentialGeometry.Geometry.Neck.CompactDomain
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+public import Mathlib.Topology.Order.IntermediateValue
+import all DifferentialGeometry.Geometry.Neck.CompactDomain
+
+public section
+
+open DifferentialGeometry.Geometry.Neck (exists_compactDomain_of_cylinder_slab)
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology
 
 universe u v
@@ -44,27 +48,26 @@ private theorem exists_maximal_disjoint_subfamily
       exact not_nonempty_iff_eq_empty.mp (fun hij => h ⟨j, hj, hij⟩)
     have hnew : ((insert i t : Finset ι) : Set ι).PairwiseDisjoint S := by
       rw [Finset.coe_insert]
-      exact htd.insert_of_notMem hit hdis
+      exact htd.insert fun j hj _ => hdis j hj
     have hbound := hmax (insert i t)
       (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.insert_subset his hts), hnew⟩)
     rw [Finset.card_insert_of_notMem hit] at hbound
     exact Nat.not_succ_le_self _ hbound
 
-
 theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (a b c : ℝ), |a| ≤ 3 → |b| ≤ 3 → |c - a| < 1 / 2 →
           Disjoint (range (fun q : Sphere 2 => nk₀.map (q, a)))
             (range (fun q : Sphere 2 => nk₁.map (q, b))) →
           ∀ (u₀ u₁ : Sphere 2), nk₀.map (u₀, c) = nk₁.map (u₁, b) →
-          ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ)
-            (K : CompactDomain M) (F : PartialDiffeomorph IC I3 Cylinder M ∞),
-            ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a| < 3 / 5) ∧
+          ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ)
+            (K : CompactDomain M) (F : PartialDiffeomorph CylinderModel ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
+            ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a| < 3 / 5) ∧
             ((∀ q, a < h q) ∨ (∀ q, h q < a)) ∧ h u₀ = c ∧
             (∀ q, nk₀.map (q, h q) = nk₁.map (η q, b)) ∧
             K.carrier = nk₀.map '' {z : Cylinder | z.2 ∈ uIcc a (h z.1)} ∧
@@ -84,13 +87,15 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
                 Disjoint V (range (fun q : Sphere 2 => nk₀.map (q, a)) ∪
                   range (fun q : Sphere 2 => nk₁.map (q, b))) →
                 Disjoint V K.carrier ∧ Disjoint (closure V) (interior K.carrier) := by
-  obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_level_graph_tolerance.{u}
+  obtain ⟨eta, heta, hgraph⟩ := Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ a b c ha hb hc hdisj u₀ u₁ hmeet
   have hc4 : |c| ≤ 4 := by
     rw [abs_le] at ha ⊢
     have h := abs_lt.mp hc
-    constructor <;> linarith
+    constructor
+    · linarith only [ha.1, h.1]
+    · linarith only [ha.2, h.2]
   obtain ⟨η, h, hh, hbound, hcpoint, hmem, heq⟩ :=
     hgraph eps heps M g p₁ p₀ nk₁ nk₀ u₁ u₀ b c
       (hb.trans (by norm_num)) hc4 hmeet.symm
@@ -99,9 +104,11 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     have h := abs_lt.mp (hbound q)
     have hc' := abs_lt.mp hc
     rw [abs_lt]
-    constructor <;> linarith
+    constructor
+    · linarith only [h.1, hc'.1]
+    · linarith only [h.2, hc'.2]
   have hlen : (4 : ℝ) < eps⁻¹ :=
-    (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr (by linarith [nk₀.eps_small])
+    (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr (by linarith only [nk₀.eps_small])
   have hne : ∀ q, a ≠ h q := by
     intro q hqa
     apply disjoint_left.mp hdisj ⟨q, rfl⟩
@@ -112,15 +119,19 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
   have horder : (∀ q, a < h q) ∨ (∀ q, h q < a) := by
-    by_cases hhigher : ∀ q, a < h q
-    · exact Or.inl hhigher
-    · right
-      obtain ⟨q, hq⟩ := not_forall.mp hhigher
-      intro r
-      by_contra hr
+    rcases lt_or_gt_of_ne (hne nk₀.center) with hlt | hgt
+    · left
+      intro q
+      by_contra hq
       obtain ⟨w, hw⟩ := intermediate_value_univ₂ hh.continuous continuous_const
-        (le_of_not_gt hq) (le_of_not_gt hr)
+        (le_of_not_gt hq) hlt.le
       exact hne w hw.symm
+    · right
+      intro q
+      by_contra hq
+      obtain ⟨w, hw⟩ := intermediate_value_univ₂ continuous_const hh.continuous
+        (le_of_not_gt hq) hgt.le
+      exact hne w hw
   have hband4 : {z : Cylinder | z.2 ∈ uIcc a (h z.1)} ⊆
       univ ×ˢ Icc (-4 : ℝ) 4 := by
     intro z hz
@@ -128,12 +139,12 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     have h := abs_lt.mp (hsmall z.1)
     have ha' := abs_le.mp ha
     refine ⟨mem_univ _, ?_, ?_⟩
-    · rcases hz' with hz' | hz' <;> linarith [hz'.1, hz'.2]
-    · rcases hz' with hz' | hz' <;> linarith [hz'.1, hz'.2]
+    · rcases hz' with hz' | hz' <;> linarith only [ha'.1, ha'.2, h.1, h.2, hz'.1, hz'.2]
+    · rcases hz' with hz' | hz' <;> linarith only [ha'.1, ha'.2, h.1, h.2, hz'.1, hz'.2]
   have hsource : {z : Cylinder | z.2 ∈ uIcc a (h z.1)} ⊆ nk₀.map.source := by
     intro z hz
     have hz' := hband4 hz
-    exact nk₀.domain ⟨hz'.1, by linarith [hz'.2.1], by linarith [hz'.2.2]⟩
+    exact nk₀.domain ⟨hz'.1, by linarith only [hlen, hz'.2.1], by linarith only [hlen, hz'.2.2]⟩
   obtain ⟨F, hF, hformula, hFimage, hcompact, hfront⟩ := exists_graphBand_partialDiffeomorph
     nk₀.map (fun _ => a) h contMDiff_const hh hne hsource
   obtain ⟨K, hK⟩ := exists_compactDomain_of_cylinder_slab F zero_lt_one hF
@@ -171,7 +182,7 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
     rintro x ⟨z, hz, rfl⟩
     have hz' := hband4 hz
     exact nk₀.scalar_bounds_on_image_window
-      ⟨z, ⟨hz'.1, by linarith [hz'.2.1], by linarith [hz'.2.2]⟩, rfl⟩
+      ⟨z, ⟨hz'.1, by linarith only [hlen, hz'.2.1], by linarith only [hlen, hz'.2.2]⟩, rfl⟩
   refine ⟨η, h, K, F, hh, hsmall, horder, hcpoint, heq, hkrange, hKinterior, hKfront, hF,
     fun q t => hformula (q, t), hK, ?_, hscalar, ?_⟩
   · rw [hkrange]
@@ -187,13 +198,12 @@ theorem exists_spatial_neck_disjoint_sphere_annulus_tolerance :
       exact (not_lt_of_ge hxlow) (hA.trans_le (hscalar x (interior_subset (hsub hxV))).1)
     exact ⟨hdisjoint, (hdisjoint.mono_right interior_subset).closure_left isOpen_interior⟩
 
-
 theorem exists_spatial_neck_half_collar_avoids_sphere_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (a b ν A : ℝ), |a| ≤ 3 → |b| ≤ 3 → (ν = 1 ∨ ν = -1) →
           A < (1 - 4323 * eps) * metricScalarAt g p₀ →
@@ -250,13 +260,12 @@ theorem exists_spatial_neck_half_collar_avoids_sphere_tolerance :
       constructor <;> nlinarith [ht.1, htgap]
   exact disjoint_left.mp hav hv (hK.symm ▸ ⟨(v, a + ν * t), hmem, rfl⟩)
 
-
 theorem exists_spatial_neck_complement_half_collar_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) (p : ι → M)
+          [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ),
           (∀ i, |a i| ≤ 3) →
           Pairwise (fun i j => Disjoint (range (fun q : Sphere 2 => (nk i).map (q, a i)))
@@ -341,14 +350,13 @@ theorem exists_spatial_neck_complement_half_collar_tolerance :
   rw [← connectedComponentIn_eq hseed] at hsub
   exact hsub
 
-
 theorem exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error
     (d : ℝ) (hd : 0 < d) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) (p : ι → M)
+          [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∃ t : Finset ι, t ⊆ s ∧
@@ -360,13 +368,13 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error
               u.card ≤ t.card) ∧
             (s.Nonempty → t.Nonempty) ∧
             ∀ i ∈ s, i ∉ t → ∃ j ∈ t,
-              ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-                ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a j| < d) ∧
+              ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+                ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a j| < d) ∧
                 (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
                 (∀ q, (nk j).map (q, h q) = (nk i).map (η q, a i)) ∧
                 range (fun q : Sphere 2 => (nk i).map (q, a i)) =
                   range (fun q : Sphere 2 => (nk j).map (q, h q)) := by
-  obtain ⟨eta, heta, hgraph⟩ := exists_spatial_neck_level_graph_tolerance_of_error.{u} d hd
+  obtain ⟨eta, heta, hgraph⟩ := Geometry.Neck.exists_spatial_neck_level_graph_tolerance_of_error.{u} d hd
   refine ⟨eta, heta, ?_⟩
   intro eps heps M _ _ _ _ g ι p nk a s ha
   obtain ⟨t, hts, htd, hmax, hmeet⟩ := exists_maximal_disjoint_subfamily
@@ -394,13 +402,12 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error
     · rintro ⟨q, rfl⟩
       exact ⟨η q, (heq q).symm⟩
 
-
 theorem exists_finite_disjoint_spatial_neck_spheres_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (ι : Type v) (p : ι → M)
+          [IsManifold ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric ThreeManifold.CapCore.ThreeSpaceModel M) (ι : Type v) (p : ι → M)
           (nk : ∀ i, SpatialNeck g eps (p i)) (a : ι → ℝ) (s : Finset ι),
           (∀ i ∈ s, |a i| ≤ 3) →
           ∃ t : Finset ι, t ⊆ s ∧
@@ -412,12 +419,12 @@ theorem exists_finite_disjoint_spatial_neck_spheres_tolerance :
               u.card ≤ t.card) ∧
             (s.Nonempty → t.Nonempty) ∧
             ∀ i ∈ s, i ∉ t → ∃ j ∈ t,
-              ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-                ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a j| < 1 / 10) ∧
+              ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+                ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - a j| < 1 / 10) ∧
                 (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
                 (∀ q, (nk j).map (q, h q) = (nk i).map (η q, a i)) ∧
                 range (fun q : Sphere 2 => (nk i).map (q, a i)) =
                   range (fun q : Sphere 2 => (nk j).map (q, h q)) := by
   exact exists_finite_disjoint_spatial_neck_spheres_tolerance_of_error (1 / 10) (by norm_num)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

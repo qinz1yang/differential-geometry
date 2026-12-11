@@ -1,28 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DistanceCurvatureEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersMinimalFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBoundedCurvatureFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructureReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalShiDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBoundedCurvatureFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructureReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalShiDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 def NoPositiveDistanceCurvatureEscapeShell (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
   ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
@@ -43,8 +43,8 @@ theorem positiveDistanceCurvatureEscape_of_subsequenceCurvatureEscape
     PositiveDistanceCurvatureEscape X := by
   obtain ⟨radius, subseq, hradius, _hmono, hinner, points, hdist, hscal⟩ := h
   refine ⟨radius, hradius, hinner, fun r hr C => ?_⟩
-  have hclose : ∀ᶠ k : ℕ in Filter.atTop, metricDistance
-      ((X.term (subseq k)).S.base.metric 0) (X.term (subseq k)).basepoint (points k) < r :=
+  have hclose : ∀ᶠ k : ℕ in Filter.atTop, DifferentialGeometry.Geometry.Neck.metricDistance
+      ((X.term (subseq k)).S.metric 0) (X.term (subseq k)).basepoint (points k) < r :=
     hdist.eventually (eventually_lt_nhds hr)
   have hlarge : ∀ᶠ k : ℕ in Filter.atTop,
       C < (X.term (subseq k)).S.scalar 0 (points k) := hscal.eventually_gt_atTop C
@@ -164,31 +164,13 @@ theorem noPositiveDistanceCurvatureEscapeShell_of_boundedAtDistanceShell
   noPositiveDistanceCurvatureEscapeShell_iff_noSubsequenceCurvatureEscapeShell.mpr
     (noSubsequenceCurvatureEscapeShell_of_boundedAtDistanceShell h)
 
-private theorem scalar_at_zero_le_of_pointedFlowRmNormSqBounded
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (i : ℕ) {C : ℝ} (hC : PointedFlowRmNormSqBounded (X.term i) C) (y : (X.term i).M) :
-    (X.term i).S.scalar 0 y ≤
-      (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C 0) := by
-  have h0 : (0 : ℝ) ∈ (X.interval i).carrier := by
-    rw [X.carrier_eq i]
-    exact ⟨by linarith [X.depth_pos i], le_rfl⟩
-  have hrm : Tensor0SBundle.normSq0S (I := I3) ((X.term i).S.base.metric 0) y 4
-      (metricRm04At (I := I3) ((X.term i).S.base.metric 0) y) ≤ max C 0 :=
-    le_trans (hC 0 h0 y) (le_max_left _ _)
-  have hscal := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := I3)
-    ((X.term i).S.base.metric 0) y
-  have hdim : Module.finrank ℝ (TangentSpace I3 y) = Module.finrank ℝ ThreeSpace := rfl
-  rw [hdim] at hscal
-  exact le_trans (le_abs_self _) (le_trans hscal
-    (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
-
 theorem boundedAtDistance_of_uniformRmNormSqBound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (h : UniformRmNormSqBound X) : BoundedAtDistance X := by
   obtain ⟨K, hK⟩ := h
   refine fun rho _hrho =>
     ⟨(Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max K 0), fun i y _hy =>
-      scalar_at_zero_le_of_pointedFlowRmNormSqBounded X i (hK i) y⟩
+      scalar_le_of_rmNormSqBounded X i (hK i) y⟩
 
 theorem not_nonempty_finiteControlledRadius_of_uniformRmNormSqBound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
@@ -196,12 +178,12 @@ theorem not_nonempty_finiteControlledRadius_of_uniformRmNormSqBound
   not_nonempty_finiteControlledRadius_of_boundedAtDistance X
     (boundedAtDistance_of_uniformRmNormSqBound X h)
 
-theorem boundedAtDistanceShell_of_uniformRmNormSqBoundProducer
+theorem boundedAtDistanceShell_of_uniformRmNormSqBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : UniformRmNormSqBoundProducer.{u} kappa sigma Phi) :
+    (h : UniformRmNormSqBoundShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by
   obtain ⟨e, he, hb⟩ := h
   exact ⟨e, he, fun eps hp hle X =>
     boundedAtDistance_of_uniformRmNormSqBound X (hb eps hp hle X)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

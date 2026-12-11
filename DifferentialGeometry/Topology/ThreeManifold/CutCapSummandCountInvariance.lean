@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+
+@[expose] public section
 
 noncomputable section
 

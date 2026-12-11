@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
-import DifferentialGeometry.Topology.Manifold.SmoothExtension
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.ExtendInterval
+public import DifferentialGeometry.Topology.Manifold.SmoothExtension
+
+public section
 
 section
 

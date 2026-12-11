@@ -1,7 +1,11 @@
-import Mathlib.Analysis.LocallyConvex.HahnBanach
-import Mathlib.LinearAlgebra.Basis.Basic
+module
 
-noncomputable section
+public import Mathlib.Analysis.LocallyConvex.HahnBanach
+public import Mathlib.LinearAlgebra.Basis.Basic
+
+public section
+
+section
 
 open Set
 

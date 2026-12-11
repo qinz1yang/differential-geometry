@@ -2,18 +2,21 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocus
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocus
+
+public section
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.StratumIncidence
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicConvexity
-open OrbifoldStrata FixedLocusGeometry
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -143,4 +146,4 @@ theorem exists_higher_rank_incident_of_not_isOpen (hn : 1 ≤ n)
   exact ⟨τ, hσ.mono hsub.subset,
     locusRank_lt_of_incident hn Γ hΓ ε hσ hsub.ne hx hτ, x, hx, hτ⟩
 
-end DifferentialGeometry.StratumIncidence
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

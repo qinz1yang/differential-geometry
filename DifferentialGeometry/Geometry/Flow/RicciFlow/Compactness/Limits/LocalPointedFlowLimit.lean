@@ -1,16 +1,62 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.AncientPointedFlowLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.AncientPointedFlowLimit
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.AncientPointedFlowLimit
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Manifold TopologicalSpace
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open private mfderiv_codRestrict_restrict isLocalDiffeomorph_codRestrict_restrict from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.AncientPointedFlowLimit
+open DifferentialGeometry.RicciFlow (mfderiv_codRestrict_restrict isLocalDiffeomorph_codRestrict_restrict)
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,7 +69,7 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
     {f : ℕ → ℕ} (hf : StrictMono f)
-    (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
+    (F : Convergence.PointedRiemannianConvergenceMaps X P f) (C : Convergence.MetricConvergenceData F)
     (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData F i)
     (hcomplete : MetricComplete P) (hconn : ConnectedSpace P.M)
     (τ c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (hcτ : ∀ k, c k < τ k)
@@ -31,15 +77,14 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
     (h : ∀ k n, ℝ → SmoothRiemannianMetric I (W k n))
     (hball : ∀ k : ℕ, ∀ᶠ n in atTop,
       riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) ⊆ W k n)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := I) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))))
+    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)))
     (hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n))
     (hjets : ∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
       ∀ t ∈ Icc (-c k) 0, ∀ x : W k n,
         (x : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
-        curvDerivNorm m (h k n t) x ≤ B)
+        CurvatureOperator.Derivatives.curvDerivNorm m (h k n t) x ≤ B)
     (hcompat : ∀ k l : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-c k) 0, t ∈ Icc (-c l) 0 →
       (h k n t).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n t).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n)) :
@@ -53,21 +98,20 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
           F.map j z) ∧
         ∃ Gloc : ∀ k : ℕ, ℝ → SmoothRiemannianMetric I (V k),
           (∀ k, Gloc k 0 = P.metric.restrictOpen (V k)) ∧
-          (∀ k, IsSolutionOn ({ base.metric := Gloc k } : SolutionOn (I := I) (M := V k)
-            (RealTimeInterval.closed (-c k) 0 (neg_nonpos.mpr (hc k).le)))) ∧
+          (∀ k, IsSolutionOn ({ metric := Gloc k } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V k)) (Analysis.TimeInterval.RealTimeInterval.closed (-c k) 0 (neg_nonpos.mpr (hc k).le))) ∧
           (∀ k l, ∀ t ∈ Icc (-c k) 0, t ∈ Icc (-c l) 0 →
             (Gloc k t).restrictOpenOfSubset (inf_le_left : V k ⊓ V l ≤ V k) =
               (Gloc l t).restrictOpenOfSubset (inf_le_right : V k ⊓ V l ≤ V l)) ∧
           ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
               ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-c k) 0,
-                metricDerivNormSupOn K p
+                DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
                   (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                   (Gloc k t) (P.metric.restrictOpen (V k)) < η := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ∀ k n, SigmaCompactSpace (W k n) := fun k n =>
-    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen I (W k n).isOpen)
+    isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (W k n).isOpen)
   obtain ⟨Cd, hCd, href⟩ := exists_metricConvergenceData_canonicalSourceData F (by
     intro K hK p eps heps
     obtain ⟨k0, hk0⟩ := C.converges K hK p eps heps
@@ -84,8 +128,7 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
           riemannianClosedBallOf (X.obj (f j)).metric (F.map j P.basepoint) (3 / 2 * r k)) ∧
       riemannianClosedBallOf (X.obj (f j)).metric (X.obj (f j)).basepoint ((k + 1 : ℕ) : ℝ) ⊆
         W k (f j) ∧
-      IsSolutionOn ({ base.metric := h k (f j) } : SolutionOn (I := I) (M := W k (f j))
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))) ∧
+      IsSolutionOn ({ metric := h k (f j) } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := W k (f j))) (Analysis.TimeInterval.RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)) ∧
       h k (f j) 0 = (X.obj (f j)).metric.restrictOpen (W k (f j)) :=
     (F.eventually_image_closed_ball_subset Cd href hcomplete P.basepoint (hr k)
       (by norm_num : (1 : ℝ) < 3 / 2)).and
@@ -96,7 +139,7 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
   have hVopen (k : ℕ) : IsOpen (riemannianBallOf P.metric P.basepoint (r k)) :=
     isOpen_lt (by
       unfold riemannianEDistOf
-      exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
+      exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ _) continuous_const
   let V : ℕ → Opens P.M := fun k => ⟨riemannianBallOf P.metric P.basepoint (r k), hVopen k⟩
   have hVball (k : ℕ) (z : P.M) (hz : z ∈ V k) :
       z ∈ riemannianClosedBallOf P.metric P.basepoint (r k) := by
@@ -122,49 +165,49 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
       mfderiv I I (φ k j hj) z v = mfderiv I I (F.partialDiffeomorph j) z v :=
     mfderiv_codRestrict_restrict (F.partialDiffeomorph j) (V k) (hsrc k j hj) (W k (f j))
       (hmem k j hj) z v
-  let D : ℕ → RealTimeInterval := fun k =>
-    RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)
-  let T : ∀ k j, N k ≤ j → SolutionOn (I := I) (M := V k) (D k) := fun k j hj =>
-    SolutionOn.localPullback ({ base.metric := h k (f j) } :
-      SolutionOn (I := I) (M := W k (f j)) (D k)) (φ k j hj) (hφ k j hj)
-  have hTsol (k j : ℕ) (hj : N k ≤ j) : IsSolutionOn (T k j hj) :=
+  let D : ℕ → Analysis.TimeInterval.RealTimeInterval := fun k =>
+    Analysis.TimeInterval.RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)
+  let T : ∀ k j, N k ≤ j → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V k) := fun k j hj =>
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.localPullback ({ metric := h k (f j) } :
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := W k (f j))) (φ k j hj) (hφ k j hj)
+  have hTsol (k j : ℕ) (hj : N k ≤ j) : IsSolutionOn (T k j hj) _ :=
     (hN k j hj).2.2.1.localPullback _ _
   have hTcongr (k j j' : ℕ) (hj : N k ≤ j) (hj' : N k ≤ j') (hjj : j = j') :
       T k j hj = T k j' hj' := by
     subst hjj
     rfl
   have hinner (k j : ℕ) (hj : N k ≤ j) (t : ℝ) (z : V k) (v w : TangentSpace I z) :
-      ((T k j hj).base.metric t).inner z v w =
+      ((T k j hj).metric t).inner z v w =
         (h k (f j) t).inner (φ k j hj z) (mfderiv I I (F.partialDiffeomorph j) z v)
           (mfderiv I I (F.partialDiffeomorph j) z w) := by
     change (localPullMetric (h k (f j) t) (φ k j hj) (hφ k j hj)).inner z v w = _
     rw [localPullMetric_inner, hdφ k j hj, hdφ k j hj]
-  let S : ∀ k, ℕ → SolutionOn (I := I) (M := V k) (D k) := fun k i =>
+  let S : ∀ k, ℕ → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V k) := fun k i =>
     T k (i + N k) (Nat.le_add_left _ _)
-  have hterminal (k : ℕ) : MetricCInfConvergenceOnCompacts (fun i => (S k i).base.metric 0)
+  have hterminal (k : ℕ) : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts (fun i => (S k i).metric 0)
       (P.metric.restrictOpen (V k)) (P.metric.restrictOpen (V k)) := by
-    apply metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical (V k) (N k)
+    apply Convergence.metricCInfConvergenceOnCompacts_of_pointed_pullback F C hcanonical (V k) (N k)
       (fun i => hsrc k (i + N k) (Nat.le_add_left _ _))
     intro i z v w
-    change ((T k (i + N k) (Nat.le_add_left _ _)).base.metric 0).inner z v w = _
+    change ((T k (i + N k) (Nat.le_add_left _ _)).metric 0).inner z v w = _
     rw [hinner k (i + N k) (Nat.le_add_left _ _), (hN k (i + N k) (Nat.le_add_left _ _)).2.2.2]
     rfl
   have hcurv (k : ℕ) (K : Set (V k)) (_ : IsCompact K) (q : ℕ) : ∃ B : ℝ, 0 ≤ B ∧
       ∀ᶠ i in atTop, ∀ t ∈ Icc (-c k) 0, ∀ x ∈ K,
-        curvDerivNorm q ((S k i).base.metric t) x ≤ B := by
+        CurvatureOperator.Derivatives.curvDerivNorm q ((S k i).metric t) x ≤ B := by
     obtain ⟨B, hB, hb⟩ := hjets k q
     refine ⟨B, hB, ?_⟩
     have htend : Tendsto (fun i => f (i + N k)) atTop atTop :=
       hf.tendsto_atTop.comp (tendsto_add_atTop_nat (N k))
     filter_upwards [htend.eventually hb] with i hi t ht x _
-    change curvDerivNorm q (localPullMetric (h k (f (i + N k)) t)
+    change CurvatureOperator.Derivatives.curvDerivNorm q (localPullMetric (h k (f (i + N k)) t)
       (φ k (i + N k) (Nat.le_add_left _ _)) (hφ k (i + N k) (Nat.le_add_left _ _))) x ≤ B
-    rw [curvDerivNorm_localPullMetric]
+    rw [CurvatureOperator.Derivatives.curvDerivNorm_localPullMetric]
     exact hi t ht _ (himg k (i + N k) (Nat.le_add_left _ _) x)
   have hcompatS : ∀ n m t, t ∈ Icc (-c n) 0 → t ∈ Icc (-c m) 0 →
-      (fun i => ((S n (i - N n)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S n (i - N n)).metric t).restrictOpenOfSubset
         (inf_le_left : V n ⊓ V m ≤ V n)) =ᶠ[atTop]
-      (fun i => ((S m (i - N m)).base.metric t).restrictOpenOfSubset
+      (fun i => ((S m (i - N m)).metric t).restrictOpenOfSubset
         (inf_le_right : V n ⊓ V m ≤ V m)) := by
     intro n m t htn htm
     filter_upwards [eventually_ge_atTop (N n), eventually_ge_atTop (N m),
@@ -206,9 +249,9 @@ theorem exists_local_flow_limits_of_pointed_convergence_of_local_solutions
   rwa [show S k (ρ i - N k) = T k (ρ i) hNi from hTcongr k _ _ (Nat.le_add_left _ _) hNi
       (Nat.sub_add_cancel hNi)] at h1
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 universe v vE vH
 variable {E : Type vE} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -226,28 +269,27 @@ theorem exists_pointed_local_flow_limits_of_local_solutions
       ∃ a κ : ℝ, 0 < a ∧ 0 < κ ∧ r + a ≤ R ∧ a ^ 4 * C ^ 2 ≤ 1 ∧
       ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint r,
         ENNReal.ofReal (κ * a ^ Module.finrank ℝ E) ≤
-          Integral.Measure.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a))
     (τ c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (hcτ : ∀ k, c k < τ k)
     (W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M)
     (h : ∀ k n, ℝ → SmoothRiemannianMetric I (W k n))
     (hball : ∀ k : ℕ, ∀ᶠ n in atTop,
       riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) ⊆ W k n)
-    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
-      SolutionOn (I := I) (M := W k n)
-        (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le))))
+    (hsol : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ metric := h k n } :
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := W k n)) (Analysis.TimeInterval.RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr ((hc k).trans (hcτ k)).le)))
     (hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n))
     (hjets : ∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
       ∀ t ∈ Icc (-c k) 0, ∀ x : W k n,
         (x : (X.obj n).M) ∈
           riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →
-        curvDerivNorm m (h k n t) x ≤ B)
+        CurvatureOperator.Derivatives.curvDerivNorm m (h k n t) x ≤ B)
     (hcompat : ∀ k l : ℕ, ∀ᶠ n in atTop, ∀ t ∈ Icc (-c k) 0, t ∈ Icc (-c l) 0 →
       (h k n t).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n t).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n)) :
     ∃ (f : ℕ → ℕ), StrictMono f ∧
-      ∃ (P : PointedRiemannianManifold.{v, vE, vH} I) (F : PointedRiemannianConvergenceMaps X P f),
-        (∃ C : MetricConvergenceData F,
+      ∃ (P : PointedRiemannianManifold.{v, vE, vH} I) (F : Convergence.PointedRiemannianConvergenceMaps X P f),
+        (∃ C : Convergence.MetricConvergenceData F,
           ∀ n, C.domain n = CanonicalMetricCompactness.canonicalSourceData F n) ∧
         MetricComplete P ∧ ConnectedSpace P.M ∧
         (∀ R : ℝ, 0 < R → ∀ᶠ n in atTop,
@@ -262,19 +304,18 @@ theorem exists_pointed_local_flow_limits_of_local_solutions
               F.map j z) ∧
             ∃ Gloc : ∀ k : ℕ, ℝ → SmoothRiemannianMetric I (V k),
               (∀ k, Gloc k 0 = P.metric.restrictOpen (V k)) ∧
-              (∀ k, IsSolutionOn ({ base.metric := Gloc k } : SolutionOn (I := I) (M := V k)
-                (RealTimeInterval.closed (-c k) 0 (neg_nonpos.mpr (hc k).le)))) ∧
+              (∀ k, IsSolutionOn ({ metric := Gloc k } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := V k)) (Analysis.TimeInterval.RealTimeInterval.closed (-c k) 0 (neg_nonpos.mpr (hc k).le))) ∧
               (∀ k l, ∀ t ∈ Icc (-c k) 0, t ∈ Icc (-c l) 0 →
                 (Gloc k t).restrictOpenOfSubset (inf_le_left : V k ⊓ V l ≤ V k) =
                   (Gloc l t).restrictOpenOfSubset (inf_le_right : V k ⊓ V l ≤ V l)) ∧
               ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
                 ∀ k (K : Set (V k)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
                   ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ i, ∀ t ∈ Icc (-c k) 0,
-                    metricDerivNormSupOn K p
+                    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn K p
                       (localPullMetric (h k (f (ψ i)) t) (φ k (ψ i) hi) (hφ k (ψ i) hi))
                       (Gloc k t) (P.metric.restrictOpen (V k)) < η := by
   have hjetsX : ∀ R : ℝ, 0 < R → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ n in atTop, HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C := by
+      ∀ᶠ n in atTop, DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (X.obj n) (X.obj n).basepoint R p C := by
     intro R _ p
     obtain ⟨k, hk⟩ := exists_nat_ge R
     have hRk : R ≤ ((k + 1 : ℕ) : ℝ) := by push_cast; linarith
@@ -284,7 +325,7 @@ theorem exists_pointed_local_flow_limits_of_local_solutions
     have hxk : x ∈ riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint
         ((k + 1 : ℕ) : ℝ) := riemannianClosedBallOf_mono _ _ hRk hx
     have h1 := hn 0 ⟨neg_nonpos.mpr (hc k).le, le_rfl⟩ ⟨x, hbn hxk⟩ hxk
-    rw [hzn, curvDerivNorm_restrictOpen] at h1
+    rw [hzn, CurvatureOperator.Derivatives.curvDerivNorm_restrictOpen] at h1
     exact h1
   obtain ⟨f, hf, P, F, C, hC, hPc, hPconn, hcapture⟩ :=
     exists_pointed_convergence_on_base_components_of_eventually_compact_balls X hcompact hjetsX
@@ -296,6 +337,6 @@ theorem exists_pointed_local_flow_limits_of_local_solutions
     exists_local_flow_limits_of_pointed_convergence_of_local_solutions hf F' C hC hPc hPconn
       τ c hc hcτ W h hball hsol hzero hjets hcompat⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

@@ -2,15 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Dynamics.Ergodic.Action.Regular
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Topology.Metrizable.Urysohn
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Defs
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Faithfulness
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
 
-namespace DifferentialGeometry.HyperbolicConvexity
+@[expose] public section
+
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 open DifferentialGeometry.Hyperbolic
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
 open Matrix
 
 variable {n : ℕ}
@@ -107,7 +114,11 @@ noncomputable def geodFromTo (y y' : HUpper n) (hd : y ≠ y') (t : ℝ) : HUppe
         · rw [hu0.symm, mul_zero]
           exact mul_pos hcosh hA
         · exact mul_lt_mul hsinc hB.le hupos hcosh.le
-    rw [tc_add, tc_smul, tc_smul]
+    have hcosh_tc : tc (Real.cosh t • y.val) = Real.cosh t * tc y.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) y.val (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • dirVec y y') = Real.sinh t * tc (dirVec y y') := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.sinh t) (dirVec y y') (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc]
     linarith [hstep1, hstep2, hA, hcosh]
 
 theorem geodFromTo_zero {y y' : HUpper n} (hd : y ≠ y') : geodFromTo y y' hd 0 = y := by
@@ -185,4 +196,4 @@ theorem cosh_dist_geodFromTo {y y' : HUpper n} (hd : y ≠ y') (p : HUpper n) (t
   rw [lorB_add_right, lorB_smul_right, lorB_smul_right, hpu, cosh_dist p y, cosh_dist p y']
   ring
 
-end DifferentialGeometry.HyperbolicConvexity
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

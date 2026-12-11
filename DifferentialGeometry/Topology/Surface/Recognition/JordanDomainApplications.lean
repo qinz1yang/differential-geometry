@@ -1,14 +1,18 @@
-import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
-import DifferentialGeometry.Topology.Connected.DiskFaceDegree
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleApplications
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+module
 
-/-! # Actual round Jordan domains and compact one-dimensional bases -/
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import DifferentialGeometry.Topology.Connected.DiskFaceDegree
+public import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalApplications
+public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Metric Function
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 noncomputable section
 
@@ -61,11 +65,8 @@ theorem round_plane_disk_recognized :
       range e = closedBall 0 1 ∧ e '' diskSphere 2 = range unitPlaneCircle := by
   have h := round_image_data (Homeomorph.refl Schoenflies.Plane).isOpenEmbedding
   simp only [Homeomorph.refl_apply, image_id, Function.id_comp] at h
-  exact exists_disk_of_jordan_frontier_plane h.1 h.2.1 unitPlaneCircle_data.1
+  exact exists_disk_of_jordan_frontier_plane_core h.1 h.2.1 unitPlaneCircle_data.1
     unitPlaneCircle_data.2.1 h.2.2
-
-private instance sphereFinrank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def sphereRoundCap : Set SphereTwo :=
   (stereographic' 2 sphereTwoNorth).symm '' closedBall 0 1
@@ -138,9 +139,6 @@ theorem interval_base_components :
     Finite (ConnectedComponents (Icc (0 : ℝ) 1)) ∧ ∀ x : Icc (0 : ℝ) 1,
       Nonempty (Manifold.OneManifold.componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨
         Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ Manifold.OneManifold.componentOpens x) :=
-  Manifold.OneManifold.fdc02_base_components
-
-theorem circle_base_classified : Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) :=
-  Manifold.OneManifold.nonempty_diffeomorph_circle_self
+  DifferentialGeometry.Topology.Connected.base_components
 
 end DifferentialGeometry.Topology.Surface

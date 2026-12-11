@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Neck.InsertionOrientation
-import DifferentialGeometry.Geometry.Neck.Recentering
+module
+
+public import DifferentialGeometry.Geometry.Neck.InsertionChart
+public import DifferentialGeometry.Geometry.Neck.Orientation
+public import DifferentialGeometry.Geometry.Neck.Recentering
+public import DifferentialGeometry.Geometry.Neck.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

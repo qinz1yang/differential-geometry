@@ -3,17 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskMove
-import DifferentialGeometry.Topology.PiecewiseLinear.SmoothBoundaryPlane
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryIsotopyExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryIsotopyExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothBoundaryPlane
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskMove
+
+public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 universe u
 

@@ -3,10 +3,37 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -71,19 +98,6 @@ theorem isOpenEmbedding_toFun : IsOpenEmbedding h.toFun :=
 theorem toFun_zero (s : S) :
     h.toFun (s, ⟨0, neg_lt_zero.mpr h.radius_pos, h.radius_pos⟩) = e s :=
   h.zero_eq s
-
-theorem contMDiff (h : SmoothTwoSidedCollar I J e) : ContMDiff I J ∞ e := by
-  have he : e = fun s => h.toFun (s, ⟨0, neg_lt_zero.mpr h.radius_pos, h.radius_pos⟩) :=
-    funext fun s => (h.toFun_zero s).symm
-  rw [he]
-  exact (contMDiff_subtype_val.comp h.toDiffeomorph.contMDiff).comp
-    (contMDiff_id.prodMk contMDiff_const)
-
-theorem isEmbedding (h : SmoothTwoSidedCollar I J e) : IsEmbedding e := by
-  have he : e = fun s => h.toFun (s, ⟨0, neg_lt_zero.mpr h.radius_pos, h.radius_pos⟩) :=
-    funext fun s => (h.toFun_zero s).symm
-  rw [he]
-  exact h.isOpenEmbedding_toFun.isEmbedding.comp (isEmbedding_prodMkLeft _)
 
 noncomputable def transAmbientModel {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     (L : F ≃L[ℝ] F') : SmoothTwoSidedCollar I (J.transContinuousLinearEquiv L) e where
@@ -151,7 +165,7 @@ variable
     [TopologicalSpace M] [ChartedSpace G M]
     {e : S → M} (d : SmoothTwoSidedCollar I J e)
 
-private def intervalInclusion :
+def intervalInclusion :
     _root_.PartialDiffeomorph (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
       (S × symmetricOpenInterval d.radius) (S × ℝ) ∞ :=
   PartialDiffeomorph.prod (Diffeomorph.refl I S ∞).toPartialDiffeomorph
@@ -205,7 +219,7 @@ theorem toPartialDiffeomorph_symm_apply (p : d.neighborhood) :
 
 omit [Nonempty S]
 
-private def reverseInterval :
+def reverseInterval :
     Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (symmetricOpenInterval d.radius) (symmetricOpenInterval d.radius) ∞ where
   toFun t := ⟨-t.val, by constructor <;> linarith [t.property.1, t.property.2]⟩
   invFun t := ⟨-t.val, by constructor <;> linarith [t.property.1, t.property.2]⟩

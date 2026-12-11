@@ -1,0 +1,33 @@
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set
+
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage
+
+universe u
+
+
+
+theorem simplyConnectedSpace_connectedComponent (P : OrientedThreeStage.{u})
+    (x : P.Carrier) [SimplyConnectedSpace (P.component (ConnectedComponents.mk x)).Carrier] :
+    SimplyConnectedSpace (connectedComponent x) := by
+  have hs : ((P.componentOpen (ConnectedComponents.mk x) : Set P.Carrier)) =
+      connectedComponent x := by
+    ext y
+    exact ConnectedComponents.coe_eq_coe'
+  let e : (P.component (ConnectedComponents.mk x)).Carrier ≃ₜ connectedComponent x :=
+    Homeomorph.setCongr hs
+  exact e.symm.toHomotopyEquiv.simplyConnectedSpace
+
+
+
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage

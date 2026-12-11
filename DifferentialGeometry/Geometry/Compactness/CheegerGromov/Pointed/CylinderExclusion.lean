@@ -1,15 +1,19 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
-import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
+public import DifferentialGeometry.Topology.ProjectiveSpace.SmoothNonembedding
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 open _root_.Manifold
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open scoped ContDiff Manifold
 
 local notation "CylinderI" => ModelWithCorners.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ)
@@ -29,17 +33,6 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [TopologicalSpace P] [ChartedSpace H'' P]
   {n : ℕ∞ω} [IsManifold I n M] [IsManifold K n P] {f : M → N}
 
-private theorem isSmoothEmbedding_diffeomorph_comp
-    (hf : IsSmoothEmbedding I J n f) (d : Diffeomorph J K N P n) (hn : n ≠ 0) :
-    IsSmoothEmbedding I K n (d ∘ f) := by
-  refine ⟨DifferentialGeometry.Topology.Manifold.isImmersion_of_injective_mfderiv
-    hn (d.contMDiff.comp hf.contMDiff) ?_, d.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
-  intro x
-  rw [mfderiv_comp x (d.contMDiff.mdifferentiableAt hn) (hf.contMDiff.mdifferentiableAt hn)]
-  exact ((d.isLocalDiffeomorph (f x)).mfderivToContinuousLinearEquiv hn).injective.comp
-    ((hf.isImmersion.isImmersionAt x).mfderiv_injective hn)
-
-
 end
 
 universe u uE uH
@@ -57,14 +50,14 @@ include Phi
 
 theorem pointedLimit_not_projectiveSmoothEmbedding
     (hEuclidean : ∀ k : ℕ, (X.obj k).M ≃ₘ⟮I, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3)) :
-    ∀ e : SphereAntipodalQuotient → L.M, ¬ IsSmoothEmbedding (𝓡 2) I ∞ e := by
+    ∀ e : DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient → L.M, ¬ IsSmoothEmbedding (𝓡 2) I ∞ e := by
   intro e he
   obtain ⟨k0, hk0⟩ := pointedMaps_eventually_compactSmoothEmbedding Phi e he
   obtain ⟨f, hf, _, hfeq⟩ := hk0 k0 le_rfl
   let d := hEuclidean (subseq k0)
   have hcomp : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (d ∘ f) :=
-    isSmoothEmbedding_diffeomorph_comp hf d (by decide)
-  apply SphereAntipodalQuotient.not_isSmoothEmbedding_euclideanThree
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel hf d (by decide)
+  apply DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.not_isSmoothEmbedding_euclideanThree
     (fun x => d (Phi.map k0 (e x)))
   have hmaps : (fun x => d (Phi.map k0 (e x))) = d ∘ f := by
     funext x
@@ -74,17 +67,17 @@ theorem pointedLimit_not_projectiveSmoothEmbedding
 theorem pointedLimit_not_nontrivialCylinderQuotient_diffeomorph
     [FiniteDimensional ℝ E] [I.Boundaryless]
     (hEuclidean : ∀ k : ℕ, (X.obj k).M ≃ₘ⟮I, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3)) :
-    ¬ Nonempty ((SphereAntipodalQuotient × ℝ) ≃ₘ⟮CylinderI, I⟯ L.M) ∧
-      ¬ Nonempty (CylinderDiagonalQuotient ≃ₘ⟮CylinderI, I⟯ L.M) := by
+    ¬ Nonempty ((DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient × ℝ) ≃ₘ⟮CylinderI, I⟯ L.M) ∧
+      ¬ Nonempty (DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient ≃ₘ⟮CylinderI, I⟯ L.M) := by
   have hlimit := pointedLimit_not_projectiveSmoothEmbedding Phi hEuclidean
   constructor
   · rintro ⟨d⟩
-    apply hlimit (d ∘ SphereAntipodalQuotient.zeroSlice)
-    exact isSmoothEmbedding_diffeomorph_comp
-      SphereAntipodalQuotient.isSmoothEmbedding_zeroSlice d (by decide)
+    apply hlimit (d ∘ DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.zeroSlice)
+    exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel
+      DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient.isSmoothEmbedding_zeroSlice d (by decide)
   · rintro ⟨d⟩
-    apply hlimit (d ∘ CylinderDiagonalQuotient.projectiveSlice)
-    exact isSmoothEmbedding_diffeomorph_comp
-      CylinderDiagonalQuotient.isSmoothEmbedding_projectiveSlice d (by decide)
+    apply hlimit (d ∘ DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.projectiveSlice)
+    exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_comp_crossModel
+      DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient.isSmoothEmbedding_projectiveSlice d (by decide)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

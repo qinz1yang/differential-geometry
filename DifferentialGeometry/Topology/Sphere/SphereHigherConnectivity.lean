@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,25 +1,63 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.OneSidedConsumers
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+module
 
-/-!
-# A concrete one-sided model: the core circle of the open Möbius band
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
+public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Int.Parity
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Units
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.ZMod.IntUnitsPower
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
 
-The open Möbius band is lane CMS-T's normal line bundle with holonomy `-1`,
-`NormalLineBundle (-1) = (ℝ × ℝ) / ((t + 1, h) ∼ (t, -h))`. Its core circle is one-sided. The
-data of W-SUB's `exists_smooth_hypersurface_one_sided` are realised by
-
-* the double cover `Sc = ℝ/ℤ` with the deck involution `σ [s] = [s + 1/2]` (`moebiusHalf`),
-* the base `S = ℝ/ℤ` with the double cover `π [s] = [2 s]` (`moebiusDouble`),
-* the tube `Φ ([s], t) = [2 s, t]` (`moebiusTube`), a local diffeomorphism, equivariant
-  (`Φ (σ v, -t) = Φ (v, t)`) and injective modulo `(v, t) ↦ (σ v, -t)`.
-
-`moebius_one_sided_data` collects these facts (the consumer
-`exists_smooth_moebius_core_hypersurface` applies the one-sided smoothing theorem to them).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,12 +66,11 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface
 
-open DifferentialGeometry.Geometry.FiniteSoul
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
+open DifferentialGeometry.Geometry
 
-/-- Lowering the class of a local diffeomorphism. -/
 theorem isLocalDiffeomorphAt_of_le_top {E F H G M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     [TopologicalSpace G] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
@@ -59,16 +96,9 @@ theorem holonomyPow_neg_one_odd (m : ℤ) : holonomyPow (-1) (2 * m + 1) = -1 :=
   rw [holonomyPow_add, holonomyPow_neg_one_even, holonomyPow_one]
   simp
 
-theorem addCircle_coe_add_int (s : ℝ) (m : ℤ) :
-    (((s + m : ℝ)) : AddCircle (1 : ℝ)) = (s : AddCircle (1 : ℝ)) := by
-  rw [QuotientAddGroup.eq]
-  exact ⟨-m, by simp⟩
-
-/-- The deck involution `[s] ↦ [s + 1/2]` of the double cover `ℝ/ℤ → ℝ/ℤ`. -/
 def moebiusHalf (x : AddCircle (1 : ℝ)) : AddCircle (1 : ℝ) :=
   x + ((1 / 2 : ℝ) : AddCircle (1 : ℝ))
 
-/-- The double cover `[s] ↦ [2 s]` of the base circle. -/
 def moebiusDouble (x : AddCircle (1 : ℝ)) : AddCircle (1 : ℝ) := x + x
 
 theorem moebiusTube_periodic (t : ℝ) :
@@ -82,8 +112,6 @@ theorem moebiusTube_periodic (t : ℝ) :
   push_cast
   ring
 
-/-- The tube of the core circle of the Möbius band over its double cover:
-`Φ ([s], t) = [2 s, t]`. -/
 def moebiusTube (p : AddCircle (1 : ℝ) × ℝ) : NormalLineBundle (-1) :=
   (moebiusTube_periodic p.2).lift p.1
 
@@ -96,11 +124,9 @@ theorem moebiusHalf_coe (s : ℝ) :
 theorem moebiusHalf_moebiusHalf (v : AddCircle (1 : ℝ)) : moebiusHalf (moebiusHalf v) = v := by
   obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective v
   change ((s + 1 / 2 + 1 / 2 : ℝ) : AddCircle (1 : ℝ)) = (s : AddCircle (1 : ℝ))
-  have h := addCircle_coe_add_int s 1
+  have h := VectorField.coe_add_intCast_period s 1
   rw [show s + 1 / 2 + 1 / 2 = s + ((1 : ℤ) : ℝ) by push_cast; ring]
   exact h
-
-theorem continuous_moebiusHalf : Continuous moebiusHalf := continuous_id.add continuous_const
 
 theorem moebiusTube_equiv (v : AddCircle (1 : ℝ)) (t : ℝ) :
     moebiusTube (moebiusHalf v, -t) = moebiusTube (v, t) := by
@@ -114,7 +140,6 @@ theorem moebiusTube_equiv (v : AddCircle (1 : ℝ)) (t : ℝ) :
     ring
   · ring
 
-/-- Parity split of an integer translate on the circle `ℝ/ℤ` seen through doubling. -/
 theorem coe_eq_or_moebiusHalf_of_two_mul {s s' : ℝ} {n : ℤ} (h : 2 * s' = 2 * s + n) :
     ((s' : AddCircle (1 : ℝ)) = s ∧ Even n) ∨
       ((s' : AddCircle (1 : ℝ)) = moebiusHalf (s : AddCircle (1 : ℝ)) ∧ Odd n) := by
@@ -122,11 +147,11 @@ theorem coe_eq_or_moebiusHalf_of_two_mul {s s' : ℝ} {n : ℤ} (h : 2 * s' = 2 
   · left
     refine ⟨?_, ⟨m, by ring⟩⟩
     rw [show s' = s + ((m : ℤ) : ℝ) by push_cast at h; linarith]
-    exact addCircle_coe_add_int s m
+    exact VectorField.coe_add_intCast_period s m
   · right
     refine ⟨?_, ⟨m, rfl⟩⟩
     rw [moebiusHalf_coe, show s' = s + 1 / 2 + ((m : ℤ) : ℝ) by push_cast at h; linarith]
-    exact addCircle_coe_add_int _ m
+    exact VectorField.coe_add_intCast_period _ m
 
 theorem moebiusTube_inj {p q : AddCircle (1 : ℝ) × ℝ} (h : moebiusTube p = moebiusTube q) :
     q = p ∨ q = (moebiusHalf p.1, -p.2) := by
@@ -180,11 +205,10 @@ theorem moebiusDouble_eq_iff {v w : AddCircle (1 : ℝ)} :
     · have h2 := congrArg moebiusDouble h
       rw [moebiusDouble_coe, moebiusHalf_coe, moebiusDouble_coe] at h2
       rw [h2, show 2 * (s + 1 / 2) = 2 * s + ((1 : ℤ) : ℝ) by push_cast; ring]
-      exact (addCircle_coe_add_int _ 1).symm
+      exact (VectorField.coe_add_intCast_period _ 1).symm
 
 section Smooth
 
-/-- The covering of the tube domain by the plane. -/
 theorem isLocalDiffeomorph_coe_prodMap :
     IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
       (Prod.map (fun s : ℝ => (s : AddCircle (1 : ℝ))) (id : ℝ → ℝ)) :=
@@ -248,8 +272,6 @@ theorem injective_mfderiv_doubleCover (p : ℝ × ℝ) :
   rw [h2, h2] at e2
   exact Prod.ext (by linarith) e2
 
-/-- Immersion test through a cover: if `f ∘ c` has injective differential at `p` and `c` has
-surjective differential at `p`, then `f` has injective differential at `c p`. -/
 theorem injective_mfderiv_of_comp_cover {E₁ E₂ E₃ H₁ H₂ H₃ M₁ M₂ M₃ : Type*}
     [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
     [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [TopologicalSpace H₁] [TopologicalSpace H₂]
@@ -346,10 +368,6 @@ theorem isLocalDiffeomorph_moebiusDouble :
 
 end Smooth
 
-/-- **The Möbius data of the one-sided smoothing theorem.** The tube `Φ ([s], t) = [2 s, t]` is a
-`C^n` local diffeomorphism on `Sc × (-ε, ε)`, equivariant for `(v, t) ↦ (σ v, -t)` and injective
-modulo it; the double cover `π [s] = [2 s]` is a surjective `C^n` local diffeomorphism whose fibres
-are the `σ`-orbits. -/
 theorem moebius_one_sided_data (n : ℕ) (ε : ℝ) :
     IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × ℝ) n moebiusTube
         (univ ×ˢ Ioo (-ε) ε) ∧
@@ -360,9 +378,9 @@ theorem moebius_one_sided_data (n : ℕ) (ε : ℝ) :
       IsLocalDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) n moebiusDouble ∧ Surjective moebiusDouble ∧
       ∀ v w, moebiusDouble v = moebiusDouble w ↔ w = v ∨ w = moebiusHalf v :=
   ⟨fun x => isLocalDiffeomorphAt_of_le_top (isLocalDiffeomorph_moebiusTube x) n,
-    continuous_moebiusHalf, moebiusHalf_moebiusHalf, moebiusTube_equiv,
+    (continuous_id.add continuous_const), moebiusHalf_moebiusHalf, moebiusTube_equiv,
     fun _ _ _ _ h => moebiusTube_inj h,
     fun x => isLocalDiffeomorphAt_of_le_top (isLocalDiffeomorph_moebiusDouble x) n,
     surjective_moebiusDouble, fun _ _ => moebiusDouble_eq_iff⟩
 
-end DifferentialGeometry.Topology.Manifold.SmoothHypersurface
+end DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface

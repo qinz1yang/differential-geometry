@@ -1,11 +1,43 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Dual
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open scoped InnerProductSpace ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
+
+open _root_.Metric
+
+theorem abs_radial_diff_sub_dist_le
+    {X : Type*} [MetricSpace X] {η : X → ℝ} {k : X} {R r ε : ℝ}
+    (hR : 0 < R) (hr : 0 < r)
+    (hη : ∀ x y, |(η x - R⁻¹ * dist k x) - (η y - R⁻¹ * dist k y)| ≤
+      ε * (R⁻¹ * dist x y)) (x y : X) :
+    |R / r * (η x - η y) - r⁻¹ * (dist k x - dist k y)| ≤
+      ε * (r⁻¹ * dist x y) := by
+  have hR0 : R ≠ 0 := hR.ne'
+  have hr0 : r ≠ 0 := hr.ne'
+  have hmain : R / r * (η x - η y) - r⁻¹ * (dist k x - dist k y) =
+      R / r * ((η x - R⁻¹ * dist k x) - (η y - R⁻¹ * dist k y)) := by
+    field_simp
+    ring
+  rw [hmain, abs_mul, abs_of_pos (div_pos hR hr)]
+  calc
+    R / r * |(η x - R⁻¹ * dist k x) - (η y - R⁻¹ * dist k y)| ≤
+        R / r * (ε * (R⁻¹ * dist x y)) :=
+      mul_le_mul_of_nonneg_left (hη x y) (div_pos hR hr).le
+    _ = ε * (r⁻¹ * dist x y) := by
+      field_simp
+
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -68,15 +100,6 @@ theorem radialBilinearForm_upper_bound {e : E} (he : ‖e‖ = 1)
   · rw [max_eq_left hc]
     nlinarith [mul_nonneg (sub_nonneg.mpr hc) (sq_nonneg ⟪e, v⟫_ℝ)]
 
-theorem inner_sq_le_radialBilinearForm {e : E} (he : ‖e‖ = 1)
-    {c : ℝ} (hc : 0 ≤ c) (v : E) :
-    ⟪e, v⟫_ℝ ^ 2 ≤ radialBilinearForm e c v v := by
-  rw [radialBilinearForm_apply, real_inner_self_eq_norm_sq]
-  have hinner : ⟪e, v⟫_ℝ ^ 2 ≤ ‖v‖ ^ 2 := by
-    simpa [real_inner_self_eq_norm_sq, he, pow_two] using
-      real_inner_mul_inner_self_le e v
-  nlinarith [mul_nonneg hc (sub_nonneg.mpr hinner)]
-
 theorem radialBilinearForm_linearIsometry
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : E →ₗᵢ[ℝ] F)
     (e v w : E) (c : ℝ) :
@@ -95,4 +118,4 @@ theorem radialBilinearForm_polar {e : E} (he : ‖e‖ = 1)
   field_simp
   ring
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

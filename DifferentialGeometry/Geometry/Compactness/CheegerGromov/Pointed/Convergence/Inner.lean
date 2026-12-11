@@ -1,25 +1,22 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CompatibleChainLimits
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter Manifold Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open _root_.Bundle Filter _root_.Manifold Set
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-local instance pointedInnerManifoldOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
@@ -95,26 +92,26 @@ theorem pointed_metric_inner_tendsto
   obtain ⟨hsource, hsup⟩ := hk0 k hk
   let xu : MetricSourceDomain (I := I) Phi k := ⟨x, hsource (Set.mem_singleton x)⟩
   let gU := L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)
-  let hU := Diffeomorph.pullbackMetric (I := I)
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k)
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Phi k {x}) :=
     metric_source_compact_set_is_compact (I := I) Phi k isCompact_singleton hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Phi k {x}) 0 hU gU gU < _ at hsup
-  have hpoint := (derivNorm_le_sup (I := I) hcompact (le_refl 0)
+  have hpoint := (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact (le_refl 0)
     hU gU gU (x := xu) (Set.mem_singleton x)).trans_lt hsup
-  have hbound := metricInnerApply_diff_le (I := I) hU gU gU xu v w
+  have hbound := DifferentialGeometry.Geometry.Metric.Convergence.metricInnerApply_diff_le (I := I) hU gU gU xu v w
   have hpull : hU.inner xu v w = (X.obj (subseq k)).metric.inner (Phi.map k x)
       (mfderiv I I (Phi.map k) x v) (mfderiv I I (Phi.map k) x w) := by
     dsimp only [hU]
-    erw [Diffeomorph.pullbackMetric_inner]
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     change (X.obj (subseq k)).metric.inner _ _ _ = _
     erw [metric_source_target_diffeomorph_mfderiv,
       metric_source_target_diffeomorph_mfderiv]
     rfl
   change |hU.inner xu v w - L.metric.inner x v w| ≤
-    n * metricDerivNorm (I := I) 0 hU gU gU xu * S at hbound
+    n * DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 hU gU gU xu * S at hbound
   rw [hpull] at hbound
   rw [Real.dist_eq]
   apply hbound.trans_lt
@@ -126,5 +123,5 @@ theorem pointed_metric_inner_tendsto
       mul_lt_mul_of_pos_right (by linarith) (by positivity)
     _ = epsilon := by field_simp
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 end

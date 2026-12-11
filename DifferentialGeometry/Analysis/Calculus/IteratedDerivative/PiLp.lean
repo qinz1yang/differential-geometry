@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Normed.Lp.PiLp
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Normed.Lp.PiLp
+
+public section
 
 open scoped ENNReal
 

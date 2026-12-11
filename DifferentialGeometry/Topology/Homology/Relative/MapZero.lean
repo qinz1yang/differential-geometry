@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Relative.Map
+module
+
+public import DifferentialGeometry.Topology.Homology.Relative.Map
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +22,6 @@ theorem relativeChainMap_eq_zero_of_range_subset (f : X ⟶ Y) (hf : MapsTo f s 
   rw [relativeProjection_chainMap,he,Functor.map_comp,Category.assoc,comp_zero]
   change _ ≫ relativeInclusion Y t R ≫ relativeProjection Y t R = 0
   rw [show relativeInclusion Y t R ≫ relativeProjection Y t R = 0 from cokernel.condition _,comp_zero]
-
 
 theorem relativeHomologyMap_eq_zero_of_range_subset (f : X ⟶ Y) (hf : MapsTo f s t)
     (h : range f ⊆ t) (n : ℕ) : relativeHomologyMap R f hf n = 0 := by

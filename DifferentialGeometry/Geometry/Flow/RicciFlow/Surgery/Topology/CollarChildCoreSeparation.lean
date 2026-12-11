@@ -1,20 +1,38 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.Opposite
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
+
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
   (c : ConnectedComponents (H.stage i.succ).Carrier)
 
 theorem collarMap_notMem_childCore_range_of_recenter_mem_removedBand
-    (b : G.ChildBoundary c) (y : Sphere 2) (t : ↑(Icc (G.comparisonLevel c b) 0))
+    (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (t : ↑(Icc (G.comparisonLevel c b) 0))
     (hband : |(if b.1.1.2 then (1 : ℝ) else -1) * (1 + (t : ℝ))| < 1) :
     G.collarMap c b (y, t) ∉ Set.range (G.transition.childCoreIntoParent c) := by
   rintro ⟨x, hx⟩
@@ -22,10 +40,10 @@ theorem collarMap_notMem_childCore_range_of_recenter_mem_removedBand
     rw [← hx]
     rfl
   obtain ⟨hlo, hhi⟩ := abs_lt.mp hband
-  let Z : TubeDomain :=
+  let Z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain :=
     (y, ⟨(if b.1.1.2 then (1 : ℝ) else -1) * (1 + (t : ℝ)), by
       exact ⟨by linarith, by linarith⟩⟩)
-  have hZmem : (Z.1, (Z.2 : ℝ)) ∈ neckBuffer (G.delta b.1.1.1) :=
+  have hZmem : (Z.1, (Z.2 : ℝ)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.delta b.1.1.1) :=
     G.tube_in_buffer b.1.1.1 Z
   have hrem : (x.1.1 : (H.stage i.castSucc).Carrier) ∈
       G.transition.trace.tubes.removedBand b.1.1.1 := by
@@ -41,9 +59,8 @@ theorem collarMap_notMem_childCore_range_of_recenter_mem_removedBand
       _ = x.1.1 := hx1.symm
   exact x.1.2 (Set.mem_iUnion.mpr ⟨b.1.1.1, hrem⟩)
 
-
 theorem collarMap_mem_childCore_range_imp_eq_zero_of_delta_inv_le_two
-    (b : G.ChildBoundary c) (y : Sphere 2) (t : ↑(Icc (G.comparisonLevel c b) 0))
+    (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (t : ↑(Icc (G.comparisonLevel c b) 0))
     (hδ : ((G.static b.1).delta)⁻¹ ≤ 2)
     (h : G.collarMap c b (y, t) ∈ Set.range (G.transition.childCoreIntoParent c)) :
     (t : ℝ) = 0 := by
@@ -60,4 +77,4 @@ theorem collarMap_mem_childCore_range_imp_eq_zero_of_delta_inv_le_two
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

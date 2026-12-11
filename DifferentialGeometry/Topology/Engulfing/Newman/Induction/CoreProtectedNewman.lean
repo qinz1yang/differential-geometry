@@ -1,4 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanAssignedCharts
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -7,17 +14,17 @@ open scoped ContinuousMap
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-
 variable {M : Type*} [MetricSpace M]
 
 def preservesCoreValues {Z : Type*} (C : Set M) (f g : Z → M) : Prop :=
   (∀ x, g x ∈ C ↔ f x ∈ C) ∧ ∀ x, f x ∈ C → g x = f x
 
-theorem preservesCoreValues.refl {Z : Type*} (C : Set M) (f : Z → M) :
+omit [MetricSpace M] in
+protected theorem preservesCoreValues.refl {Z : Type*} (C : Set M) (f : Z → M) :
     preservesCoreValues C f f := ⟨fun _ => Iff.rfl, fun _ _ => rfl⟩
 
-theorem preservesCoreValues.trans {Z : Type*} {C : Set M} {f g h : Z → M}
+omit [MetricSpace M] in
+protected theorem preservesCoreValues.trans {Z : Type*} {C : Set M} {f g h : Z → M}
     (hfg : preservesCoreValues C f g) (hgh : preservesCoreValues C g h) :
     preservesCoreValues C f h :=
   ⟨fun x => (hgh.1 x).trans (hfg.1 x),

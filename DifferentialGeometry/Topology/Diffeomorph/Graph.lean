@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Logic.Equiv.Prod
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Logic.Equiv.Prod
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

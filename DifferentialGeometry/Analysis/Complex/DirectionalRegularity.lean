@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
-import Mathlib.Analysis.Calculus.LineDeriv.Measurable
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.Measurable
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
+
+public section
 
 namespace Homeomorph
 
@@ -268,7 +272,6 @@ theorem volume_pos_rational_lineDifferentiableAt_and_lineDeriv_ne_zero
       have hhorizontal : LineDifferentiableAt ℝ h z (1 : ℂ) := by
         simpa only [Rat.cast_one, Rat.cast_zero, Complex.ofReal_one, Complex.ofReal_zero,
           zero_mul, add_zero] using hz 1 0
-      apply propext
       constructor
       · rintro ⟨hre, him, _, hn⟩
         exact ⟨hre, him, hhorizontal, hn⟩

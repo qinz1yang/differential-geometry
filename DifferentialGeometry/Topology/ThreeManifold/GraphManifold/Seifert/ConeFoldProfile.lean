@@ -1,18 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+module
 
-/-!
-# The radial profile shared by the families of the cone fold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
 
-Lane A4, tier 1 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §3).
-For `K > 0`, `coneProfile K t = 1/2 + 2t²/(t² + K)` is smooth, strictly increasing on `t ≥ 0`, with
-values in `[1/2, 5/2)`, and satisfies the inversion identity
-`coneProfile K t + coneProfile K (K/t) = 3` (`coneProfile_add_inv`); the canonical height `√K` is
-its fixed point, `coneProfile K √K = 3/2`. Differences factor explicitly
-(`coneProfile_sub`, `coneProfile_add_sub_three`), which turns the second-order defects of the
-virtual heights into the vanishing Heron factors of the bridges. For `K = 1/4` it recovers K16f's
-profiles: `3/2 + coneProfile (1/4) y = bridgeRho y` and
-`coneProfile (1/4) (1/(4h)) = bridgeSigma h`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +10,7 @@ noncomputable section
 
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def coneProfile (K t : ℝ) : ℝ := 1 / 2 + 2 * t ^ 2 / (t ^ 2 + K)
 
@@ -134,18 +124,18 @@ theorem hasDerivAt_coneProfile (hK : 0 < K) (t : ℝ) :
   rw [e]
   exact h
 
-theorem bridgeRho_eq_coneProfile (y : ℝ) : bridgeRho y = 3 / 2 + coneProfile (1 / 4) y := by
-  unfold bridgeRho coneProfile
+theorem bridgeRho_eq_coneProfile (y : ℝ) : PantsBridges.bridgeRho y = 3 / 2 + coneProfile (1 / 4) y := by
+  unfold PantsBridges.bridgeRho coneProfile
   have h1 : 0 < 1 + 4 * y ^ 2 := by positivity
   have h2 : 0 < y ^ 2 + 1 / 4 := by positivity
   field_simp
   ring
 
 theorem bridgeSigma_eq_coneProfile {h : ℝ} (hh : 0 < h) :
-    bridgeSigma h = coneProfile (1 / 4) (1 / (4 * h)) := by
-  unfold bridgeSigma coneProfile
+    PantsBridges.bridgeSigma h = coneProfile (1 / 4) (1 / (4 * h)) := by
+  unfold PantsBridges.bridgeSigma coneProfile
   have h1 : 0 < 1 + 4 * h ^ 2 := by positivity
   have h2 : 0 < (1 / (4 * h)) ^ 2 + 1 / 4 := by positivity
   field_simp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

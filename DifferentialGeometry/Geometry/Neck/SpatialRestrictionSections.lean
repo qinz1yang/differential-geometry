@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Neck.SpatialRestriction
+module
+
+public import DifferentialGeometry.Geometry.Neck.Spatial
+
+public section
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
-theorem section_image_eq_restricted_neck_of_image_eq
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+theorem _root_.DifferentialGeometry.Geometry.Neck.section_image_eq_restricted_neck_of_image_eq
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M] (U : TopologicalSpace.Opens M)
-    {g : SmoothRiemannianMetric I3 M} {p : M} {hp : p ∈ U} {eps beta q : ℝ}
-    (nk : SpatialNeck g eps p) (parent : SpatialNeck (g.restrictOpen U) beta ⟨p, hp⟩)
-    (T : PartialDiffeomorph IC I3 Cylinder U ∞)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {hp : p ∈ U} {eps beta q : ℝ}
+    (nk : Geometry.Neck.SpatialNeck g eps p) (parent : Geometry.Neck.SpatialNeck (g.restrictOpen U) beta ⟨p, hp⟩)
+    (T : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Geometry.Neck.Cylinder U ∞)
     (hmap : ∀ z ∈ univ ×ˢ Ioo (-beta⁻¹) beta⁻¹, (parent.map z : M) = nk.map z)
     (himage : nk.map '' (univ ×ˢ ({0} : Set ℝ)) =
       (Subtype.val : U → M) '' (T '' (univ ×ˢ ({q} : Set ℝ)))) :
@@ -45,11 +49,11 @@ theorem section_image_eq_restricted_neck_of_image_eq
     obtain ⟨x, hx, heq⟩ := hximage
     exact (Subtype.ext heq : x = parent.map z) ▸ hx
 
-theorem half_slab_subset_restricted_neck
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+theorem _root_.DifferentialGeometry.Geometry.Neck.half_slab_subset_restricted_neck
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M] (U : TopologicalSpace.Opens M)
-    {g : SmoothRiemannianMetric I3 M} {p : M} {hp : p ∈ U} {eps beta : ℝ}
-    (nk : SpatialNeck g eps p) (parent : SpatialNeck (g.restrictOpen U) beta ⟨p, hp⟩)
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {hp : p ∈ U} {eps beta : ℝ}
+    (nk : Geometry.Neck.SpatialNeck g eps p) (parent : Geometry.Neck.SpatialNeck (g.restrictOpen U) beta ⟨p, hp⟩)
     (hmap : ∀ z ∈ univ ×ˢ Ioo (-beta⁻¹) beta⁻¹, (parent.map z : M) = nk.map z)
     {D : Set M} (hD : D ⊆ nk.map '' (univ ×ˢ Icc (-1 / 2 : ℝ) (1 / 2))) :
     (Subtype.val : U → M) ⁻¹' D ⊆ parent.map '' (univ ×ˢ Icc (-1 / 2 : ℝ) (1 / 2)) := by
@@ -61,4 +65,4 @@ theorem half_slab_subset_restricted_neck
     ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩
   exact (hmap z hzdom).trans heq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

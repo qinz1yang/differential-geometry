@@ -1,9 +1,13 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 open Set
@@ -44,7 +48,6 @@ private theorem not_bddBelow_range_of_abs_sub_le_abs_sub_add
   rw [heq, sub_self, abs_zero, zero_add] at hb
   rw [abs_of_nonpos (by linarith [hs.1] : -T - s ≤ 0)] at hb
   linarith [hs.1]
-
 
 variable {S X : Type*} [TopologicalSpace S] [PseudoMetricSpace X]
 

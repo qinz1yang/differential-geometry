@@ -1,12 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.Double
+module
 
-/-!
-# The double is a compact smooth one-manifold without boundary
+public import DifferentialGeometry.Topology.Manifold.OneManifold.Double
 
-All coordinate changes of the atlas of `Double M` are smooth (`contDiffOn_fold_fold`,
-`contDiffOn_fold_sheet`, `contDiffOn_sheet_fold`, `contDiffOn_sheet_sheet`), so `Double M` is a
-smooth manifold modelled on `𝓘(ℝ, ℝ)`; it is compact.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -39,7 +35,7 @@ theorem contDiffOn_fold_sheet (p : Bdry M) {e : OpenPartialHomeomorph M (Euclide
     rintro s ⟨hs, hs'⟩
     have h2 : 0 < sgn s₀ * (foldInv p s).1.2 := hs'.2
     rw [foldInv_snd p hs] at h2
-    exact mul_eq_abs_of_pos (abs_sgn s₀) h2
+    rw [← abs_of_pos h2, abs_mul, abs_sgn, one_mul]
   refine (hG.comp hlin.contDiffOn ?_).congr ?_
   · intro s hsrc
     obtain ⟨hs, hs'⟩ := hsrc

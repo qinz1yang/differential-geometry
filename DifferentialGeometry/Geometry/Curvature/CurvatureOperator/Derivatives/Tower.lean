@@ -1,32 +1,27 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureDerivative
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureDerivative
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.FrozenSlot
+public import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Curvature
+open Bundle Manifold Set DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Geometry.Curvature.CurvatureOperator.Derivatives
 
 universe u uE uH
 
@@ -35,30 +30,6 @@ variable {E : Type uE} [eAdd : NormedAddCommGroup E] [nE : NormedSpace Real E]
   [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [boundarylessI : I.Boundaryless]
-
-private theorem update_snoc_last
-    {V : Type*} {n : Nat} (v : Fin n -> V) (w z : V) :
-    Function.update (Fin.snoc v w : Fin (n + 1) -> V) (Fin.last n) z =
-      (Fin.snoc v z : Fin (n + 1) -> V) := by
-  funext i
-  rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
-  · rw [Function.update_of_ne (Fin.castSucc_lt_last j).ne,
-      Fin.snoc_castSucc, Fin.snoc_castSucc]
-  · rw [Function.update_self, Fin.snoc_last]
-
-private theorem update_snoc_castSucc
-    {V : Type*} {n : Nat} (v : Fin n -> V) (w z : V) (i : Fin n) :
-    Function.update (Fin.snoc v w : Fin (n + 1) -> V) i.castSucc z =
-      (Fin.snoc (Function.update v i z) w : Fin (n + 1) -> V) := by
-  funext j
-  rcases Fin.eq_castSucc_or_eq_last j with ⟨a, rfl⟩ | rfl
-  · rw [Fin.snoc_castSucc]
-    rcases eq_or_ne a i with rfl | hai
-    · rw [Function.update_self, Function.update_self]
-    · rw [Function.update_of_ne (fun h => hai (Fin.castSucc_injective _ h)),
-        Function.update_of_ne hai, Fin.snoc_castSucc]
-  · rw [Function.update_of_ne (Fin.castSucc_lt_last i).ne',
-      Fin.snoc_last, Fin.snoc_last]
 
 private theorem sum_erase_last
     {V : Type*} [AddCommGroup V] {n : Nat} (f : Fin (n + 1) -> V) :
@@ -100,16 +71,16 @@ private theorem oneForm_comp_smooth
     (a : M) (j : Fin (Module.finrank Real E)) :
     ContMDiffOn I 𝓘(Real, Real) ∞
       (fun b : M =>
-        beta b (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a j b))
+        beta b (fun _ : Fin 1 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) a j b))
       (chartAt H a).source := by
   intro x hx
   apply ContMDiffAt.contMDiffWithinAt
   have hEval :=
-    TensorMultilinear.contMDiffAt_section_apply
+    TensorField.Multilinear.Bundle.contMDiffAt_section_apply
       (I := I) (M := M) (n := 1)
       (T := fun b : M => beta b) (beta.contMDiff x)
       (fun _ : Fin 1 => fun b : M =>
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a j b) (by
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) a j b) (by
           intro i
           fin_cases i
           have hbase :
@@ -121,12 +92,12 @@ private theorem oneForm_comp_smooth
             rw [hbase]
             exact hx
           exact
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) a j x hxbase).contMDiffAt
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) a j x hxbase).contMDiffAt
               ((trivializationAt E (TangentSpace I) a).open_baseSet.mem_nhds
                 hxbase))
   exact hEval
 
-private noncomputable def curvLastCov
+noncomputable def curvLastCov
     (g : SmoothRiemannianMetric I M) (k : Nat) (x : M)
     (v : Fin (k + 3) -> TangentSpace I x) :
     Module.Dual Real (TangentSpace I x) where
@@ -138,7 +109,7 @@ private noncomputable def curvLastCov
     have hmap :=
       (curvCovDeriv (I := I) (M := M) g k x).map_update_add
         m (Fin.last (k + 3)) w z
-    simpa only [m, update_snoc_last] using hmap
+    simpa only [m, Fin.update_snoc_last] using hmap
   map_smul' := by
     intro c w
     let m : Fin (k + 4) -> TangentSpace I x := Fin.snoc v w
@@ -147,18 +118,18 @@ private noncomputable def curvLastCov
         m (Fin.last (k + 3)) c w
     change curvCovDeriv (I := I) (M := M) g k x (Fin.snoc v (c • w)) =
       c • curvCovDeriv (I := I) (M := M) g k x (Fin.snoc v w)
-    simpa only [m, update_snoc_last] using hmap
+    simpa only [m, Fin.update_snoc_last] using hmap
 
 noncomputable def curvOpN
     (g : SmoothRiemannianMetric I M) (k : Nat) (x : M)
     (v : Fin (k + 3) -> TangentSpace I x) :
     TangentSpace I x :=
-  DifferentialGeometry.Geometry.Operator.metricSharp (I := I) g x
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
     (curvLastCov (I := I) g k x v)
 
 private noncomputable def curvOpNMap
     (g : SmoothRiemannianMetric I M) (k : Nat) (x : M) :
-    MultilinearMap Real
+    MultilinearMap (RingHom.id Real)
       (fun _ : Fin (k + 3) => TangentSpace I x) (TangentSpace I x) where
   toFun := curvOpN (I := I) g k x
   map_update_add' := by
@@ -261,6 +232,7 @@ private theorem curvOpN_expand
   apply Finset.sum_congr rfl
   intro r hr
   rw [MultilinearMap.map_smul_univ, curvOpNMap_apply]
+  simp only [RingHom.id_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
@@ -283,7 +255,7 @@ private theorem curvOpN_update_smul
     curvOpN (I := I) g k x (Function.update v i (c • y)) =
       c • curvOpN (I := I) g k x (Function.update v i y) := by
   change curvOpNMap (I := I) g k x (Function.update v i (c • y)) = _
-  rw [MultilinearMap.map_update_smul, curvOpNMap_apply]
+  rw [MultilinearMap.map_update_smul, curvOpNMap_apply, RingHom.id_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
@@ -303,27 +275,27 @@ theorem curvOpN_eq_sharp
     (g : SmoothRiemannianMetric I M) (k : Nat) (x : M)
     (v : Fin (k + 3) -> TangentSpace I x) :
     curvOpN (I := I) g k x v =
-      Tensor0SBundle.cotangentSharp (I := I) g x
-        (DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x
+        (DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S
           (I := I) (curvCovDeriv (I := I) (M := M) g k x)
           (Fin.snoc v 0) (Fin.last (k + 3))) := by
   rw [DifferentialGeometry.Geometry.Operator.cotangentSharp_gen_eq_metricSharp]
   unfold curvOpN
   congr 1
   ext w
-  rw [Tensor0SBundle.cotangentToDual_apply,
-    DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply,
+    DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S_apply]
   exact congrArg (curvCovDeriv (I := I) (M := M) g k x)
-    (update_snoc_last v 0 w).symm
+    (@Fin.update_snoc_last (k + 3) (fun _ => TangentSpace I x) 0 v w).symm
 
 noncomputable def curvOpNForm
     (g : SmoothRiemannianMetric I M) (k : Nat)
     (Y : Fin (k + 3) ->
       ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _)) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=
-  DifferentialGeometry.PDE.RicciFlow.freezeAllBut0SField
+  Geometry.Metric.freezeAllBut0SField
     (I := I) (M := M) (curvCovDeriv (I := I) (M := M) g k)
     (Fin.last (k + 3))
     (Fin.snoc
@@ -340,11 +312,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
         (TangentSpace I : M -> Type _))
     (x : M) :
     curvOpNForm (I := I) g k Y x =
-      DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S
+      DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S
         (I := I) (curvCovDeriv (I := I) (M := M) g k x)
         (Fin.snoc (fun i => Y i x) 0) (Fin.last (k + 3)) := by
   unfold curvOpNForm
-  rw [DifferentialGeometry.PDE.RicciFlow.freezeAllBut0SField_apply]
+  rw [Geometry.Metric.freezeAllBut0SField_apply]
   rw [snoc_section_apply]
 
 noncomputable def curvOpNField
@@ -356,7 +328,7 @@ noncomputable def curvOpNField
       (TangentSpace I : M -> Type _) := by
   exact ContMDiffSection.mk
     (fun x : M =>
-      Tensor0SBundle.cotangentSharp (I := I) g x
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x
         (curvOpNForm (I := I) g k Y x))
     (DifferentialGeometry.Geometry.Operator.cotangentSharp_gen_contMDiff_total
       (I := I) g (fun a j => by
@@ -375,7 +347,7 @@ omit boundarylessI in
     curvOpNField (I := I) g k Y x =
       curvOpN (I := I) g k x (fun i => Y i x) := by
   rw [curvOpN_eq_sharp]
-  change Tensor0SBundle.cotangentSharp (I := I) g x
+  change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g x
       (curvOpNForm (I := I) g k Y x) = _
   rw [curvOpNForm_apply]
 
@@ -402,7 +374,7 @@ theorem curvOpN_smoothAlong
   obtain ⟨B, hBsm, hBnear⟩ :=
     exists_smooth_chartBasisExtension (I := I) (gamma t)
   choose c hcsm hcval hcexp using fun i : Fin (k + 3) =>
-    exists_frame_exp (I := I) gamma (Y i) t hgamma (hY i) B hBnear
+    ParallelTransport.Derivative.exists_frame_exp (I := I) gamma (Y i) t hgamma (hY i) B hBnear
   let Bsec : Fin (Module.finrank Real E) ->
       ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _) :=
@@ -450,7 +422,7 @@ theorem curvOpN_smoothAlong
                 curvOpN (I := I) g k (gamma s)
                   (fun i => B (r i) (gamma s))) : TangentBundle I M)) := by
     simpa using
-      (contMDiff_sum_along (I := I)
+      (ParallelTransport.Derivative.contMDiff_sum_along (I := I)
         (Finset.univ :
           Finset (Fin (k + 3) -> Fin (Module.finrank Real E)))
         gamma
@@ -518,13 +490,13 @@ private noncomputable def curvOpNablaForm
     (Y : Fin (k + 3) ->
       ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _)) :
-    Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
-  Tensor0SBundle.totalNabla0S (𝕜 := Real) (E := E) (H := H)
+  TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H)
     (I := I) (M := M) 1
     (DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g)
     (curvOpNForm (I := I) g k Y)
-    (Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H)
       (I := I) (M := M) 1
       (DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g)
       (DifferentialGeometry.Geometry.Curvature.metricCov_smooth
@@ -537,17 +509,17 @@ private theorem curvOpNabla_real
     (Y : Fin (k + 3) ->
       ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _)) :
-    Tensor0SBundle.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 1
       (DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g)
       (curvOpNForm (I := I) g k Y)
       (curvOpNablaForm (I := I) g k Y) := by
   simpa [curvOpNablaForm] using
-    (Tensor0SBundle.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
+    (TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 1
       (DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g)
       (curvOpNForm (I := I) g k Y)
-      (Tensor0SBundle.totalNabla0S_regularity (E := E) (H := H)
+      (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H)
         (I := I) (M := M) 1
         (DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g)
         (DifferentialGeometry.Geometry.Curvature.metricCov_smooth
@@ -596,7 +568,7 @@ private theorem curvOpNablaForm_apply
   have hBval :
       curvOpNablaForm (I := I) g k Y x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (X x) U) =
-        Tensor0SBundle.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
+        TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 1 cov
           (curvOpNForm (I := I) g k Y) x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (X x) U) := rfl
@@ -605,7 +577,7 @@ private theorem curvOpNablaForm_apply
           (Fin.cons (X x)
             (Function.update (fun i : Fin (k + 4) => Yfull i x)
               (Fin.last (k + 3)) U)) =
-        Tensor0SBundle.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
+        TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (k + 4) cov
           (curvCovDeriv (I := I) (M := M) g k) x
           (Fin.cons (X x)
@@ -618,7 +590,7 @@ private theorem curvOpNablaForm_apply
   rw [← hYfull_apply]
   rw [hBval, hAval]
   simpa [cov, curvOpNForm, Yfull, snoc_section_apply] using
-    (DifferentialGeometry.PDE.RicciFlow.freezeNabla_leibniz
+    (Geometry.Metric.freezeNabla_leibniz
       (I := I) cov
       (curvCovDeriv (I := I) (M := M) g k) (Fin.last (k + 3))
       X Yfull U)
@@ -643,8 +615,8 @@ private noncomputable def curvNextForm
       ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _))
     (x : M) :
-    Tensor0SSpace 1 I x :=
-  DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S
+    TensorField.Tensor0SSpace 1 I x :=
+  DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S
     (I := I) (curvCovDeriv (I := I) (M := M) g (k + 1) x)
     (Fin.snoc (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x)) 0)
     (Fin.last ((k + 1) + 3))
@@ -657,8 +629,8 @@ private noncomputable def curvCorrectionForm
       ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _))
     (x : M) (i : Fin (k + 3)) :
-    Tensor0SSpace 1 I x :=
-  DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S
+    TensorField.Tensor0SSpace 1 I x :=
+  DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S
     (I := I) (curvCovDeriv (I := I) (M := M) g k x)
     (Fin.snoc
       (Function.update (fun j : Fin (k + 3) => Y j x) i
@@ -686,12 +658,12 @@ private theorem curvOpNabla_eval_sum
                 (curvSlotCov (I := I) g k X Y x i))
               U) := by
   rw [curvOpNablaForm_apply (I := I) g k X Y x U]
-  rw [update_snoc_last]
+  rw [Fin.update_snoc_last]
   congr 1
   rw [sum_erase_last]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [update_snoc_castSucc]
+  rw [← Fin.snoc_update]
   have hsec :
       (fun p : M =>
         (Fin.snoc
@@ -720,7 +692,7 @@ private theorem curvOpNabla_curry
       ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _))
     (x : M) :
-    Tensor0SBundle.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+    TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
         (curvOpNablaForm (I := I) g k Y x) (X x) =
       curvNextForm (I := I) g k X Y x +
         ∑ i : Fin (k + 3), curvCorrectionForm (I := I) g k X Y x i := by
@@ -738,10 +710,10 @@ private theorem curvOpNabla_curry
     fin_cases i
     rfl
   calc
-    (Tensor0SBundle.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
+    (TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
         (curvOpNablaForm (I := I) g k Y x) (X x)) slots =
         curvOpNablaForm (I := I) g k Y x (Fin.cons (X x) slots) :=
-      Tensor0SBundle.tensor0S_curry_apply_cons (I := I) 1
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.tensor0S_curry_apply_cons (I := I) 1
         (curvOpNablaForm (I := I) g k Y x) (X x) slots
     _ = curvOpNablaForm (I := I) g k Y x
         (DifferentialGeometry.Geometry.Curvature.vec2
@@ -761,13 +733,13 @@ private theorem curvOpNabla_curry
         ∑ i : Fin (k + 3), curvCorrectionForm (I := I) g k X Y x i slots := by
       congr 1
       · rw [curvNextForm, hslots_one]
-        rw [DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
-        rw [update_snoc_last, Fin.cons_snoc_eq_snoc_cons]
+        rw [DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S_apply]
+        rw [Fin.update_snoc_last, Fin.cons_snoc_eq_snoc_cons]
       · apply Finset.sum_congr rfl
         intro i hi
         rw [curvCorrectionForm, hslots_one]
-        rw [DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
-        rw [update_snoc_last]
+        rw [DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.oneFormAtSlot0S_apply]
+        rw [Fin.update_snoc_last]
     _ = (curvNextForm (I := I) g k X Y x +
         ∑ i : Fin (k + 3), curvCorrectionForm (I := I) g k X Y x i) slots := by
       simp
@@ -811,7 +783,7 @@ private theorem curvOpNabla_eval
   have hBval :
       curvOpNablaForm (I := I) g k Y x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (X x) U) =
-        Tensor0SBundle.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
+        TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) 1 cov
           (curvOpNForm (I := I) g k Y) x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (X x) U) := rfl
@@ -820,7 +792,7 @@ private theorem curvOpNabla_eval
           (Fin.cons (X x)
             (Function.update (fun i : Fin (k + 4) => Yfull i x)
               (Fin.last (k + 3)) U)) =
-        Tensor0SBundle.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
+        TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H)
           (I := I) (M := M) (k + 4) cov
           (curvCovDeriv (I := I) (M := M) g k) x
           (Fin.cons (X x)
@@ -833,7 +805,7 @@ private theorem curvOpNabla_eval
   rw [← hYfull_apply]
   rw [hBval, hAval]
   simpa [cov, curvOpNForm, Yfull, snoc_section_apply] using
-    (DifferentialGeometry.PDE.RicciFlow.allBut0SFreezeNabla
+    (Geometry.Metric.allBut0SFreezeNabla
       (I := I) cov
       (curvCovDeriv (I := I) (M := M) g k) (Fin.last (k + 3))
       X Yfull hYfull U)
@@ -867,20 +839,20 @@ theorem curvOpN_cov_sum
         (I := I) cov g := by
     change DifferentialGeometry.Geometry.Connection.IsMetricCompatible
       (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
-    exact DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) g
+    exact DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g
   have hSharp :
       MDiffAt
         (T% (fun p : M =>
-          Tensor0SBundle.cotangentSharp (I := I) g p
+          DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g p
             (curvOpNForm (I := I) g k Y p))) x := by
     change MDiffAt (T% (fun p : M => curvOpNField (I := I) g k Y p)) x
     exact
       (curvOpNField (I := I) g k Y).contMDiff.contMDiffAt.mdifferentiableAt
         (by simp)
   have hcov :=
-    Tensor0SBundle.cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
       (I := I) cov g hmc
       (curvOpNForm (I := I) g k Y)
       (curvOpNablaForm (I := I) g k Y)
@@ -888,7 +860,7 @@ theorem curvOpN_cov_sum
   change
     cov
         (fun p : M =>
-          Tensor0SBundle.cotangentSharp (I := I) g p
+          DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) g p
             (curvOpNForm (I := I) g k Y p))
         x (X x) =
       curvOpN (I := I) g (k + 1) x
@@ -899,7 +871,7 @@ theorem curvOpN_cov_sum
               (curvSlotCov (I := I) g k X Y x i))
   rw [hcov, curvOpNabla_curry (I := I) g k X Y x]
   change
-    Tensor0SBundle.cotangentSharpLinear (I := I) g x
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharpLinear (I := I) g x
         (curvNextForm (I := I) g k X Y x +
           ∑ i : Fin (k + 3), curvCorrectionForm (I := I) g k X Y x i) =
       _
@@ -952,9 +924,8 @@ theorem curvOpN_cov_restrict
         (DifferentialGeometry.Geometry.Curvature.metricCov
           (I := I) (M := M) g
           (fun p : M => curvOpNField (I := I) g k Y p) (γ t)) v := by
-    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita,
-      DifferentialGeometry.Geometry.Curvature.metricCov] using
-      covDerivAlong_restrict_eq_leviCivita (I := I) g γ
+    simpa only [DifferentialGeometry.Geometry.Curvature.metricCov] using
+      Comparison.Variation.Covariant.covDerivAlong_restrict_eq_leviCivita (I := I) g γ
           (fun p : M => curvOpNField (I := I) g k Y p) t hγ
           (((curvOpNField (I := I) g k Y).contMDiff
             (γ t)).mdifferentiableAt (by simp))
@@ -963,9 +934,8 @@ theorem curvOpN_cov_restrict
         (DifferentialGeometry.Geometry.Curvature.metricCov
           (I := I) (M := M) g (fun p : M => Y i p) (γ t)) v := by
     intro i
-    simpa only [DifferentialGeometry.Geometry.Connection.LeviCivita,
-      DifferentialGeometry.Geometry.Curvature.metricCov] using
-      covDerivAlong_restrict_eq_leviCivita
+    simpa only [DifferentialGeometry.Geometry.Curvature.metricCov] using
+      Comparison.Variation.Covariant.covDerivAlong_restrict_eq_leviCivita
           (I := I) g γ (fun p : M => Y i p) t hγ
           (((Y i).contMDiff (γ t)).mdifferentiableAt (by simp))
   rw [hleft]
@@ -1020,13 +990,13 @@ private theorem curvOpNDeriv_congr
         covDerivAlong (I := I) g gamma
           (fun s : Real =>
             curvOpN (I := I) g k (gamma s) (fun i => Z i s)) t :=
-    covDerivAlong_congr_of_eventuallyEq (I := I) g gamma heval
+    ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g gamma heval
   have hval (i : Fin (k + 3)) : Y i t = Z i t :=
     (h i).self_of_nhds
   have hslot (i : Fin (k + 3)) :
       covDerivAlong (I := I) g gamma (Y i) t =
         covDerivAlong (I := I) g gamma (Z i) t :=
-    covDerivAlong_congr_of_eventuallyEq (I := I) g gamma (h i)
+    ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g gamma (h i)
   unfold curvOpNDerivAlong
   rw [hlead]
   congr 1
@@ -1087,13 +1057,13 @@ private theorem curvOpNDeriv_smul
         (chartRepAt (I := I) gamma
           (fun s : Real =>
             curvOpN (I := I) g k (gamma s) (fun j => Y j s)) t) t :=
-    chartRep_diff (I := I) gamma
+    ParallelTransport.Derivative.chartRep_diff (I := I) gamma
       (fun s : Real =>
         curvOpN (I := I) g k (gamma s) (fun j => Y j s))
       hEvalSmooth t
   have hYdiff (j : Fin (k + 3)) :
       DifferentiableAt Real (chartRepAt (I := I) gamma (Y j) t) t :=
-    chartRep_diff (I := I) gamma (Y j) (hY j) t
+    ParallelTransport.Derivative.chartRep_diff (I := I) gamma (Y j) (hY j) t
   have hDYf :
       covDerivAlong (I := I) g gamma (Yf i) t =
         (deriv f t) • Y i t + f t • dY i := by
@@ -1101,7 +1071,7 @@ private theorem curvOpNDeriv_smul
       simp only [Yf, Function.update_self]
     rw [hYfi]
     simpa only [dY] using
-      covDerivAlong_smulFun (I := I) g gamma f (Y i) t hf (hYdiff i)
+      ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g gamma f (Y i) t hf (hYdiff i)
   have hcorr_i :
       curvOpN (I := I) g k (gamma t)
           (Function.update (fun j => Yf j t) i
@@ -1175,7 +1145,7 @@ private theorem curvOpNDeriv_smul
     f t • curvOpNDerivAlong (I := I) g k gamma Y t
   unfold curvOpNDerivAlong
   rw [heval]
-  rw [covDerivAlong_smulFun (I := I) g gamma f
+  rw [ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g gamma f
     (fun s : Real =>
       curvOpN (I := I) g k (gamma s) (fun j => Y j s)) t hf hEvalDiff]
   change
@@ -1232,7 +1202,7 @@ private theorem curvOpNDeriv_add
       (fun s : Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (gamma s) (A s + B s) : TangentBundle I M)) := by
-    have hsum := contMDiff_sum_along (I := I)
+    have hsum := ParallelTransport.Derivative.contMDiff_sum_along (I := I)
       (Finset.univ : Finset (Fin 2)) gamma
       (fun q s => Fin.cases (A s) (fun _ => B s) q) hgamma (by
         intro q hq
@@ -1284,7 +1254,7 @@ private theorem curvOpNDeriv_add
         (chartRepAt (I := I) gamma
           (fun s : Real =>
             curvOpN (I := I) g k (gamma s) (fun j => YA j s)) t) t :=
-    chartRep_diff (I := I) gamma
+    ParallelTransport.Derivative.chartRep_diff (I := I) gamma
       (fun s : Real =>
         curvOpN (I := I) g k (gamma s) (fun j => YA j s))
       hEvalA t
@@ -1293,16 +1263,16 @@ private theorem curvOpNDeriv_add
         (chartRepAt (I := I) gamma
           (fun s : Real =>
             curvOpN (I := I) g k (gamma s) (fun j => YB j s)) t) t :=
-    chartRep_diff (I := I) gamma
+    ParallelTransport.Derivative.chartRep_diff (I := I) gamma
       (fun s : Real =>
         curvOpN (I := I) g k (gamma s) (fun j => YB j s))
       hEvalB t
   have hAdiff :
       DifferentiableAt Real (chartRepAt (I := I) gamma A t) t :=
-    chartRep_diff (I := I) gamma A hA t
+    ParallelTransport.Derivative.chartRep_diff (I := I) gamma A hA t
   have hBdiff :
       DifferentiableAt Real (chartRepAt (I := I) gamma B t) t :=
-    chartRep_diff (I := I) gamma B hB t
+    ParallelTransport.Derivative.chartRep_diff (I := I) gamma B hB t
   let v : Fin (k + 3) -> TangentSpace I (gamma t) := fun j => Y j t
   let dY : Fin (k + 3) -> TangentSpace I (gamma t) :=
     fun j => covDerivAlong (I := I) g gamma (Y j) t
@@ -1328,7 +1298,7 @@ private theorem curvOpNDeriv_add
         have hYABi : YAB i = fun s => A s + B s := by
           simp only [YAB, Function.update_self]
         rw [hYABi]
-        exact covDerivAlong_add (I := I) g gamma A B t hAdiff hBdiff
+        exact ParallelTransport.Derivative.covDerivAlong_add (I := I) g gamma A B t hAdiff hBdiff
       have hYAi : YA i = A := by
         simp only [YA, Function.update_self]
       have hYBi : YB i = B := by
@@ -1393,7 +1363,7 @@ private theorem curvOpNDeriv_add
       curvOpNDerivAlong (I := I) g k gamma YB t
   unfold curvOpNDerivAlong
   rw [heval]
-  rw [covDerivAlong_add (I := I) g gamma
+  rw [ParallelTransport.Derivative.covDerivAlong_add (I := I) g gamma
     (fun s : Real =>
       curvOpN (I := I) g k (gamma s) (fun j => YA j s))
     (fun s : Real =>
@@ -1451,7 +1421,7 @@ private theorem curvOpNDeriv_sum
         (differentiableAt_const (c := (0 : Real)))
       simpa only [Finset.sum_empty, zero_smul] using hzero
   | @insert a S ha ih =>
-      have htail := contMDiff_sum_along (I := I) S gamma V hgamma
+      have htail := ParallelTransport.Derivative.contMDiff_sum_along (I := I) S gamma V hgamma
         (fun b hb => hV b)
       have hadd := curvOpNDeriv_add (I := I) g k gamma Y i
         (V a) (fun s => ∑ b ∈ S, V b s) t hgamma hY (hV a) htail
@@ -1491,9 +1461,9 @@ private theorem curvOpNDeriv_slot
   obtain ⟨Frame, hFrameSm, hFrameNear⟩ :=
     exists_smooth_chartBasisExtension (I := I) (gamma t)
   obtain ⟨c, hcSm, hcVal, hcExp⟩ :=
-    exists_frame_exp (I := I) gamma A t hgamma hA Frame hFrameNear
+    ParallelTransport.Derivative.exists_frame_exp (I := I) gamma A t hgamma hA Frame hFrameNear
   obtain ⟨d, hdSm, hdVal, hdExp⟩ :=
-    exists_frame_exp (I := I) gamma B t hgamma hB Frame hFrameNear
+    ParallelTransport.Derivative.exists_frame_exp (I := I) gamma B t hgamma hB Frame hFrameNear
   have hFrameCurve :
       forall a, ContMDiff 𝓘(Real, Real) I.tangent ∞
         (fun s : Real =>
@@ -1508,8 +1478,8 @@ private theorem curvOpNDeriv_slot
     intro s
     rfl
   have hCoeff (a : Fin (Module.finrank Real E)) : c a t = d a t := by
-    rw [hcVal a, hdVal a, AlongCurve.chartSectionCoord_def,
-      AlongCurve.chartSectionCoord_def]
+    rw [hcVal a, hdVal a, ParallelTransport.chartSectionCoord_def,
+      ParallelTransport.chartSectionCoord_def]
     rw [chartRepAt_apply, chartRepAt_apply, hAt]
   have hScaledC :
       forall a, ContMDiff 𝓘(Real, Real) I.tangent ∞
@@ -1800,80 +1770,16 @@ theorem curvOpN_cov
         (fun p : M => curvOpNField (I := I) g k Y p) x) (X x) =
       curvOpN (I := I) g (k + 1) x
         (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x)) := by
-  let cov :=
-    DifferentialGeometry.Geometry.Curvature.metricCov (I := I) (M := M) g
-  have hmc :
-      DifferentialGeometry.Geometry.Connection.IsMetricCompatible
-        (I := I) cov g := by
-    change DifferentialGeometry.Geometry.Connection.IsMetricCompatible
-      (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) g
-    exact DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
-      (I := I) g
-  have hSharp :
-      MDiffAt
-        (T% (fun p : M =>
-          Tensor0SBundle.cotangentSharp (I := I) g p
-            (curvOpNForm (I := I) g k Y p))) x := by
-    change MDiffAt (T% (fun p : M => curvOpNField (I := I) g k Y p)) x
-    exact
-      (curvOpNField (I := I) g k Y).contMDiff.contMDiffAt.mdifferentiableAt
-        (by simp)
-  have hcov :=
-    Tensor0SBundle.cotangentSharp_cov_eq_sharp_curry_of_mdiffAt
-      (I := I) cov g hmc
-      (curvOpNForm (I := I) g k Y)
-      (curvOpNablaForm (I := I) g k Y)
-      (curvOpNabla_real (I := I) g k Y) X x hSharp
-  change
-    cov
-        (fun p : M =>
-          Tensor0SBundle.cotangentSharp (I := I) g p
-            (curvOpNForm (I := I) g k Y p))
-        x (X x) =
-      curvOpN (I := I) g (k + 1) x
-        (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x))
-  rw [hcov, curvOpN_eq_sharp]
-  congr 1
-  apply ContinuousMultilinearMap.ext
-  intro slots
-  have hslots :
-      Fin.cons (X x) slots =
-        DifferentialGeometry.Geometry.Curvature.vec2
-          (I := I) (X x) (slots 0) := by
-    funext i
-    fin_cases i <;> rfl
-  have hslots_one : slots = fun _ : Fin 1 => slots 0 := by
-    funext i
-    fin_cases i
-    rfl
-  calc
-    (Tensor0SBundle.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-        (curvOpNablaForm (I := I) g k Y x) (X x)) slots =
-        curvOpNablaForm (I := I) g k Y x (Fin.cons (X x) slots) :=
-      Tensor0SBundle.tensor0S_curry_apply_cons (I := I) 1
-        (curvOpNablaForm (I := I) g k Y x) (X x) slots
-    _ = curvOpNablaForm (I := I) g k Y x
-        (DifferentialGeometry.Geometry.Curvature.vec2
-          (I := I) (X x) (slots 0)) := by
-      rw [hslots]
-    _ = curvCovDeriv (I := I) (M := M) g (k + 1) x
-        (Fin.cons (X x)
-          (Function.update
-            (Fin.snoc (fun i : Fin (k + 3) => Y i x) 0)
-            (Fin.last (k + 3)) (slots 0))) :=
-      curvOpNabla_eval (I := I) g k X Y x hYzero (slots 0)
-    _ = curvCovDeriv (I := I) (M := M) g (k + 1) x
-        (Fin.snoc (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x))
-          (slots 0)) := by
-      rw [update_snoc_last, Fin.cons_snoc_eq_snoc_cons]
-    _ = DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S
-        (I := I) (curvCovDeriv (I := I) (M := M) g (k + 1) x)
-        (Fin.snoc (Fin.cons (X x) (fun i : Fin (k + 3) => Y i x)) 0)
-        (Fin.last ((k + 1) + 3)) slots := by
-      rw [hslots_one]
-      rw [DifferentialGeometry.Tensor.RSTensor.oneFormAtSlot0S_apply]
-      rw [update_snoc_last]
+  classical
+  rw [curvOpN_cov_sum]
+  simp only [hYzero]
+  have hsum : (∑ i : Fin (k + 3),
+      curvOpN (I := I) g k x
+        (Function.update (fun j : Fin (k + 3) => Y j x) i 0)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i _
+    exact curvOpN_zero_at (I := I) g k x _ i (by rw [Function.update_self])
+  rw [hsum, add_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
@@ -1883,10 +1789,10 @@ theorem curvOpN_inner
     g.inner x w (curvOpN (I := I) g k x v) =
       curvCovDeriv (I := I) (M := M) g k x (Fin.snoc v w) := by
   change g.inner x w
-      (DifferentialGeometry.Geometry.Operator.metricSharp (I := I) g x
+      (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x
         (curvLastCov (I := I) g k x v)) =
     curvLastCov (I := I) g k x v w
-  exact DifferentialGeometry.Geometry.Operator.inner_metricSharp_right
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp_right
     (I := I) g x (curvLastCov (I := I) g k x v) w
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
@@ -1966,9 +1872,9 @@ theorem curvOpN_zero
     curvOpN (I := I) g 0 x
         (DifferentialGeometry.Geometry.Curvature.vec3 (I := I) X Y Z) =
       DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         x X Y Z := by
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq g
   intro W
   calc
     g.inner x
@@ -1984,12 +1890,12 @@ theorem curvOpN_zero
       rw [curvOpN_inner, snoc_vec3]
     _ = g.inner x W
           (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             x X Y Z) :=
       curvZero_apply (I := I) g x X Y Z W
     _ = g.inner x
           (DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             x X Y Z) W :=
       (g.symm x _ _).symm
 
@@ -2002,7 +1908,7 @@ theorem curvOpN_one
         (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) D X Y Z) =
       DifferentialGeometry.Geometry.Curvature.nablaRiemannOp
         (I := I) g x D X Y Z := by
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq g
   intro W
   calc
     g.inner x
@@ -2067,7 +1973,7 @@ theorem curvDeriv_eq_op1
           (I := I) g (gamma t)
           ((mfderiv 𝓘(Real, Real) I gamma t : Real →L[Real] _) (1 : Real))
           (X t) (Y t) (Z t) :=
-      curvDeriv_eq_nabla (I := I) g gamma X Y Z t hgamma hX hY hZ
+      Comparison.Variation.Covariant.curvDeriv_eq_nabla (I := I) g gamma X Y Z t hgamma hX hY hZ
     _ = curvOpN (I := I) g 1 (gamma t)
           (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
             ((mfderiv 𝓘(Real, Real) I gamma t : Real →L[Real] _) (1 : Real))
@@ -2078,5 +1984,74 @@ theorem curvDeriv_eq_op1
 
 end FixedMetric
 
-end CheegerGromovCompactness
+end Geometry.Curvature.CurvatureOperator.Derivatives
 end DifferentialGeometry
+
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open scoped Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+  [FiniteDimensional Real E] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
+
+noncomputable def curvatureTowerSlotEquiv :
+    (m : Nat) → Fin (4 + m) ≃ Fin (m + 4)
+  | 0 => Equiv.refl _
+  | m + 1 => TensorNabla.Naturality.frontExtendEquiv (curvatureTowerSlotEquiv m)
+
+omit [SigmaCompactSpace M] in
+theorem curvCovDeriv_eq_domDomCongr_iterCov
+    (g : SmoothRiemannianMetric I M) (m : Nat) (x : M)
+    (v : Fin (m + 4) → TangentSpace I x) :
+    CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := M) g m x v =
+      (ContinuousMultilinearMap.domDomCongr (curvatureTowerSlotEquiv m)
+        ((iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) m) x)) v := by
+  have h : CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := M) g m =
+      Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (curvatureTowerSlotEquiv m)
+        (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) m) := by
+    induction m with
+    | zero =>
+        change metricRm04 (I := I) (M := M) g =
+          Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (Equiv.refl _)
+            (metricRm04 (I := I) (M := M) g)
+        exact (Tensor0SField.domDomCongr_refl (∞ : WithTop ℕ∞)
+          (metricRm04 (I := I) (M := M) g)).symm
+    | succ m ih =>
+        calc
+          CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := M) g (m + 1) =
+              CurvatureOperator.Derivatives.curvCovDerivStep (I := I) g m
+                (CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := M) g m) :=
+            CurvatureOperator.Derivatives.curvCovDeriv_succ (I := I) (M := M) g m
+          _ = covStep (I := I) g (m + 4)
+                (CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := M) g m) :=
+            CurvatureOperator.Derivatives.curvStep_eq_covStep (I := I) g m _
+          _ = covStep (I := I) g (m + 4)
+                (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+                  (curvatureTowerSlotEquiv m)
+                  (iterCov (I := I) g 4
+                    (metricRm04 (I := I) (M := M) g) m)) :=
+            congrArg (covStep (I := I) g (m + 4)) (ih (fun _ : Fin (m + 4) => 0))
+          _ = Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+                (TensorNabla.Naturality.frontExtendEquiv (curvatureTowerSlotEquiv m))
+                (covStep (I := I) g (4 + m)
+                  (iterCov (I := I) g 4
+                    (metricRm04 (I := I) (M := M) g) m)) :=
+            DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.covStep_domDomCongr (I := I) g (curvatureTowerSlotEquiv m) _
+          _ = Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+                (curvatureTowerSlotEquiv (m + 1))
+                (iterCov (I := I) g 4
+                  (metricRm04 (I := I) (M := M) g) (m + 1)) :=
+            congrArg (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
+              (TensorNabla.Naturality.frontExtendEquiv (curvatureTowerSlotEquiv m)))
+              (iterCov_succ (I := I) g 4
+                (metricRm04 (I := I) (M := M) g) m).symm
+  exact congrArg (fun A => A x v) h
+
+end DifferentialGeometry.Geometry.Curvature

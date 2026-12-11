@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.SourceCoefficients
-import DifferentialGeometry.Topology.Manifold.AffineCharts
+module
 
+public import DifferentialGeometry.Geometry.Metric.SourceCoefficients
+public import DifferentialGeometry.Topology.Manifold.AffineCharts
 
+public section
 
 open Set Bundle Manifold DifferentialGeometry Filter
 open scoped ContDiff Bundle Manifold Topology
@@ -14,10 +16,6 @@ variable {A E V : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
-
 
 theorem iteratedFDeriv_affineChart_metricPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {c : OpenPartialHomeomorph A M}

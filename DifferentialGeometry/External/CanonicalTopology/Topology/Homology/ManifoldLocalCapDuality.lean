@@ -1,7 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapToAbsoluteHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.NormedLocalCapDuality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapToAbsoluteHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.NormedLocalCapDuality
+
+@[expose] public section
+
 noncomputable section
 
 open CategoryTheory Module Set

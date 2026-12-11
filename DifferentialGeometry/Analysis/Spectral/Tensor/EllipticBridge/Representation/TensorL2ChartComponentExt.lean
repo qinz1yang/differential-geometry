@@ -1,25 +1,27 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation
 
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -67,11 +69,11 @@ private lemma smoothFnSmul_toSection_apply
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartAtlasPOU_finset_sum_eq_one (x : M) :
     ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ((chartAtlasPOU I M) α x) = 1 := by
+        ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) = 1 := by
   classical
-  have h_finsum : ∑ᶠ α : M, ((chartAtlasPOU I M) α x) = 1 :=
-    (chartAtlasPOU I M).sum_eq_one (Set.mem_univ x)
-  have h_support : Function.support (fun α : M => ((chartAtlasPOU I M) α x)) ⊆
+  have h_finsum : ∑ᶠ α : M, ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) = 1 :=
+    (Integration.Measure.Riemannian.chartAtlasPOU I M).sum_eq_one (Set.mem_univ x)
+  have h_support : Function.support (fun α : M => ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x)) ⊆
       (chartAtlasPOUFinset (I := I) (M := M) : Set M) := by
     intro α hα
     rw [Function.mem_support] at hα
@@ -81,88 +83,80 @@ private lemma chartAtlasPOU_finset_sum_eq_one (x : M) :
 
 private def pouSq (x : M) : ℝ :=
   ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-    ((chartAtlasPOU I M) α x) * ((chartAtlasPOU I M) α x)
+    ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) * ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma contMDiff_pouSq :
     ContMDiff I (𝓘(ℝ, ℝ)) ∞ (pouSq (I := I) (M := M)) := by
   classical
   refine contMDiff_finsetSum (fun α _ => ?_)
-  exact ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff).mul
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff)
+  exact ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff).mul
+    ((Integration.Measure.Riemannian.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pouSq_pos (x : M) : 0 < pouSq (I := I) (M := M) x := by
   classical
   have h_sum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
   have h_nonneg : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-      0 ≤ ((chartAtlasPOU I M) α x) := fun α _ => (chartAtlasPOU I M).nonneg α x
+      0 ≤ ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) := fun α _ => (Integration.Measure.Riemannian.chartAtlasPOU I M).nonneg α x
   have h_sum_lt :
       ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), (0 : ℝ) <
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), ((chartAtlasPOU I M) α x) := by
+        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) := by
     rw [Finset.sum_const_zero, h_sum]
     exact zero_lt_one
   obtain ⟨α₀, hα₀_mem, hα₀_pos⟩ :=
     Finset.exists_lt_of_sum_lt h_sum_lt
   refine lt_of_lt_of_le (mul_pos hα₀_pos hα₀_pos) ?_
   refine Finset.single_le_sum (f := fun α : M =>
-    ((chartAtlasPOU I M) α x) * ((chartAtlasPOU I M) α x))
+    ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) * ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x))
     (fun α hα => mul_nonneg (h_nonneg α hα) (h_nonneg α hα)) hα₀_mem
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma pouSq_ne_zero (x : M) : pouSq (I := I) (M := M) x ≠ 0 :=
-  (pouSq_pos (I := I) (M := M) x).ne'
-
 private def pouSqRecip (x : M) : ℝ := (pouSq (I := I) (M := M) x)⁻¹
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma contMDiff_pouSqRecip :
-    ContMDiff I (𝓘(ℝ, ℝ)) ∞ (pouSqRecip (I := I) (M := M)) :=
-  (contMDiff_pouSq (I := I) (M := M)).inv₀ (pouSq_ne_zero (I := I) (M := M))
 
 private def reconSeed
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     SmoothCcTensor g r s :=
   smoothFnSmul (I := I) (M := M) g r s
-    (pouSqRecip (I := I) (M := M)) (contMDiff_pouSqRecip (I := I) (M := M)) T
+    (pouSqRecip (I := I) (M := M))
+    (by change ContMDiff I (𝓘(ℝ, ℝ)) ∞ (fun x => (pouSq (I := I) (M := M) x)⁻¹); exact (contMDiff_pouSq (I := I) (M := M)).inv₀ (fun x => (pouSq_pos (I := I) (M := M) x).ne')) T
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sum_pouSmul_pouSmul_reconSeed_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        pouSmul (I := I) (M := M) g r s α
-          (pouSmul (I := I) (M := M) g r s α
+        EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+          (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
             (reconSeed (I := I) (M := M) g r s T)) = T := by
   classical
   refine SmoothCcTensor.ext (ContMDiffSection.ext (fun x => ?_))
   have h_eval :
       (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          pouSmul (I := I) (M := M) g r s α
-            (pouSmul (I := I) (M := M) g r s α
+          EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+            (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
               (reconSeed (I := I) (M := M) g r s T))).toSection x =
         ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          (pouSmul (I := I) (M := M) g r s α
-            (pouSmul (I := I) (M := M) g r s α
+          (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+            (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
               (reconSeed (I := I) (M := M) g r s T))).toSection x := by
     have h_sum_section :
         (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-            pouSmul (I := I) (M := M) g r s α
-              (pouSmul (I := I) (M := M) g r s α
+            EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+              (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
                 (reconSeed (I := I) (M := M) g r s T))).toSection =
           ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-            (pouSmul (I := I) (M := M) g r s α
-              (pouSmul (I := I) (M := M) g r s α
+            (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+              (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
                 (reconSeed (I := I) (M := M) g r s T))).toSection :=
       map_sum (SmoothCcTensor.toSectionAddHom (I := I) (M := M) (g := g)
         (r := r) (s := s)) _ _
     rw [h_sum_section]
     have h_coe : ⇑(∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          (pouSmul (I := I) (M := M) g r s α
-            (pouSmul (I := I) (M := M) g r s α
+          (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+            (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
               (reconSeed (I := I) (M := M) g r s T))).toSection) =
         ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ⇑(pouSmul (I := I) (M := M) g r s α
-            (pouSmul (I := I) (M := M) g r s α
+          ⇑(EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+            (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
               (reconSeed (I := I) (M := M) g r s T))).toSection :=
       map_sum (ContMDiffSection.coeAddHom I (TensorRSModel r s ℝ E) ∞
         (fun x : M => TensorRSSpace r s I x)) _ _
@@ -171,26 +165,27 @@ private lemma sum_pouSmul_pouSmul_reconSeed_eq
     exact h_eval'
   rw [h_eval]
   have h_summand : ∀ α : M,
-      (pouSmul (I := I) (M := M) g r s α
-          (pouSmul (I := I) (M := M) g r s α
+      (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+          (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
             (reconSeed (I := I) (M := M) g r s T))).toSection x =
-        (((chartAtlasPOU I M) α x) * ((chartAtlasPOU I M) α x) *
+        (((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) * ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) *
             pouSqRecip (I := I) (M := M) x) • T.toSection x := by
     intro α
-    rw [pouSmul_toSection_apply, pouSmul_toSection_apply]
+    rw [EigenvectorWeakSolution.Component.pouSmul_toSection_apply, EigenvectorWeakSolution.Component.pouSmul_toSection_apply]
     rw [show (reconSeed (I := I) (M := M) g r s T) =
         smoothFnSmul (I := I) (M := M) g r s
-          (pouSqRecip (I := I) (M := M)) (contMDiff_pouSqRecip (I := I) (M := M))
+          (pouSqRecip (I := I) (M := M))
+          (by change ContMDiff I (𝓘(ℝ, ℝ)) ∞ (fun x => (pouSq (I := I) (M := M) x)⁻¹); exact (contMDiff_pouSq (I := I) (M := M)).inv₀ (fun x => (pouSq_pos (I := I) (M := M) x).ne'))
           T from rfl,
       smoothFnSmul_toSection_apply, smul_smul, smul_smul]
   rw [Finset.sum_congr rfl (fun α _ => h_summand α), ← Finset.sum_smul]
   have h_weight :
       ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ((chartAtlasPOU I M) α x) * ((chartAtlasPOU I M) α x) *
+          ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) * ((Integration.Measure.Riemannian.chartAtlasPOU I M) α x) *
             pouSqRecip (I := I) (M := M) x = 1 := by
     rw [← Finset.sum_mul]
     change pouSq (I := I) (M := M) x * (pouSq (I := I) (M := M) x)⁻¹ = 1
-    exact mul_inv_cancel₀ (pouSq_ne_zero (I := I) (M := M) x)
+    exact mul_inv_cancel₀ (pouSq_pos (I := I) (M := M) x).ne'
   rw [h_weight, one_smul]
 
 omit [CompleteSpace E] in
@@ -199,20 +194,20 @@ private lemma inner_pouSmul_eq_zero_of_chartComponent_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Sg : SmoothCcTensor g r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source)
-    (w : TensorL2 r s g)
+    (w : Integration.L2.Hilbert.TensorL2 r s g)
     (hw : ∀ Q : CompIdx E r s,
-      tensorL2ChartComponent (I := I) (M := M) g r s w α Q = 0) :
-    (⟪(pouSmul (I := I) (M := M) g r s α Sg : TensorL2 r s g), w⟫_ℝ : ℝ) = 0 := by
+      Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s w α Q = 0) :
+    (⟪(EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α Sg : Integration.L2.Hilbert.TensorL2 r s g), w⟫_ℝ : ℝ) = 0 := by
   classical
   rw [tensorL2Inner_pouSmul_tensorL2ChartComponent_pull
     (I := I) (M := M) g r s α w Sg hSg]
   have h_each : ∀ Q : CompIdx E r s,
-      ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
+      ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
         (volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)] 0 := by
     intro Q
-    have h0 : ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
+    have h0 : ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
         chartLebesgueMeasure (I := I) (M := M) α] 0 := by
       rw [hw Q]
@@ -220,11 +215,11 @@ private lemma inner_pouSmul_eq_zero_of_chartComponent_eq_zero
         (μ := chartLebesgueMeasure (I := I) (M := M) α)
     exact h0
   have h_integrand_ae :
-      (fun y : EuclN => densityOnEuclid (I := I) g α y *
+      (fun y : EuclN => Elliptic.densityOnEuclid (I := I) g α y *
           (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-            covChartMetricGram (I := I) (M := M) g r s α P Q y *
-              tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
-              ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
+            Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+              Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
+              ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
                 y)) =ᵐ[
         (volume : Measure EuclN).restrict
@@ -232,24 +227,24 @@ private lemma inner_pouSmul_eq_zero_of_chartComponent_eq_zero
     have h_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)),
         ∀ Q : CompIdx E r s,
-          ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
+          ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
       rw [MeasureTheory.ae_all_iff]
       intro Q
       filter_upwards [h_each Q] with y hy using hy
     filter_upwards [h_all] with y hy
-    change densityOnEuclid (I := I) g α y *
+    change Elliptic.densityOnEuclid (I := I) g α y *
         (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-          covChartMetricGram (I := I) (M := M) g r s α P Q y *
-            tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
-            ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
+          Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+            Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
+            ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
               y) = 0
     have h_sum_zero :
         (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-          covChartMetricGram (I := I) (M := M) g r s α P Q y *
-            tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
-            ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
+          Elliptic.TensorRegularity.CovDeriv.ChartForm.covChartMetricGram (I := I) (M := M) g r s α P Q y *
+            Elliptic.TensorRegularity.WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
+            ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
               y) = 0 := by
       refine Finset.sum_eq_zero (fun P _ => Finset.sum_eq_zero (fun Q _ => ?_))
@@ -265,9 +260,9 @@ private lemma inner_pouSmul_eq_zero_of_chartComponent_eq_zero
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorL2_eq_zero_of_chartComponent_eq_zero
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (w : TensorL2 r s g)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (w : Integration.L2.Hilbert.TensorL2 r s g)
     (hw : ∀ (α : M) (Q : CompIdx E r s),
-      tensorL2ChartComponent (I := I) (M := M) g r s w α Q = 0) :
+      Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s w α Q = 0) :
     w = 0 := by
   classical
   refine inner_self_eq_zero (𝕜 := ℝ) |>.mp ?_
@@ -275,40 +270,40 @@ private lemma tensorL2_eq_zero_of_chartComponent_eq_zero
       SmoothCcTensor g r s → UniformSpace.Completion (SmoothCcTensor g r s)) :=
     UniformSpace.Completion.denseRange_coe
   have h_on_smooth : ∀ T : SmoothCcTensor g r s,
-      (⟪w, (T : TensorL2 r s g)⟫_ℝ : ℝ) = 0 := by
+      (⟪w, (T : Integration.L2.Hilbert.TensorL2 r s g)⟫_ℝ : ℝ) = 0 := by
     intro T
     have h_recon :
-        (T : TensorL2 r s g) =
+        (T : Integration.L2.Hilbert.TensorL2 r s g) =
           ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-            ((pouSmul (I := I) (M := M) g r s α
-              (pouSmul (I := I) (M := M) g r s α
-                (reconSeed (I := I) (M := M) g r s T))) : TensorL2 r s g) := by
+            ((EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+              (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+                (reconSeed (I := I) (M := M) g r s T))) : Integration.L2.Hilbert.TensorL2 r s g) := by
       have h_map := map_sum
         (UniformSpace.Completion.toComplL :
-          SmoothCcTensor g r s →L[ℝ] TensorL2 r s g)
-        (fun α : M => pouSmul (I := I) (M := M) g r s α
-          (pouSmul (I := I) (M := M) g r s α
+          SmoothCcTensor g r s →L[ℝ] Integration.L2.Hilbert.TensorL2 r s g)
+        (fun α : M => EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
+          (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
             (reconSeed (I := I) (M := M) g r s T)))
         (chartAtlasPOUFinset (I := I) (M := M))
       rw [sum_pouSmul_pouSmul_reconSeed_eq (I := I) (M := M) g r s T] at h_map
-      rw [show ((T : TensorL2 r s g)) =
+      rw [show ((T : Integration.L2.Hilbert.TensorL2 r s g)) =
           (UniformSpace.Completion.toComplL :
-            SmoothCcTensor g r s →L[ℝ] TensorL2 r s g) T from rfl, h_map]
+            SmoothCcTensor g r s →L[ℝ] Integration.L2.Hilbert.TensorL2 r s g) T from rfl, h_map]
       rfl
     rw [h_recon, inner_sum]
     refine Finset.sum_eq_zero (fun α _ => ?_)
     have hSg : tsupport
-        (pouSmul (I := I) (M := M) g r s α
+        (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α
           (reconSeed (I := I) (M := M) g r s T)).toFun ⊆ (chartAt H α).source :=
-      pouSmul_tsupport_subset_chartSource (I := I) (M := M) g r s α
+      EigenvectorWeakSolution.Component.pouSmul_tsupport_subset_chartSource (I := I) (M := M) g r s α
         (reconSeed (I := I) (M := M) g r s T)
     rw [real_inner_comm]
     exact inner_pouSmul_eq_zero_of_chartComponent_eq_zero
       (I := I) (M := M) g r s α
-      (pouSmul (I := I) (M := M) g r s α (reconSeed (I := I) (M := M) g r s T))
+      (EigenvectorWeakSolution.Component.pouSmul (I := I) (M := M) g r s α (reconSeed (I := I) (M := M) g r s T))
       hSg w (fun Q => hw α Q)
-  have h_zero : (fun x : TensorL2 r s g => (⟪w, x⟫_ℝ : ℝ)) =
-      (fun _ : TensorL2 r s g => (0 : ℝ)) := by
+  have h_zero : (fun x : Integration.L2.Hilbert.TensorL2 r s g => (⟪w, x⟫_ℝ : ℝ)) =
+      (fun _ : Integration.L2.Hilbert.TensorL2 r s g => (0 : ℝ)) := by
     refine h_dense.equalizer ?_ continuous_const ?_
     · exact (innerSL ℝ w).continuous
     · funext T
@@ -318,22 +313,22 @@ private lemma tensorL2_eq_zero_of_chartComponent_eq_zero
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorL2_eq_of_chartComponent_eq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u v : TensorL2 r s g)
-    (h : ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
-      tensorL2ChartComponent (I := I) (M := M) g r s u α P₀ =
-      tensorL2ChartComponent (I := I) (M := M) g r s v α P₀) :
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u v : Integration.L2.Hilbert.TensorL2 r s g)
+    (h : ∀ (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
+      Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s u α P₀ =
+      Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s v α P₀) :
     u = v := by
   classical
   rw [← sub_eq_zero]
   refine tensorL2_eq_zero_of_chartComponent_eq_zero (I := I) (M := M)
     g r s (u - v) (fun α P₀ => ?_)
-  rw [← tensorL2ChartComponentCLM_apply (I := I) (M := M) g r s α P₀,
-    map_sub, tensorL2ChartComponentCLM_apply, tensorL2ChartComponentCLM_apply,
+  rw [← Integration.L2.Tensor.tensorL2ChartComponentCLM_apply (I := I) (M := M) g r s α P₀,
+    map_sub, Integration.L2.Tensor.tensorL2ChartComponentCLM_apply, Integration.L2.Tensor.tensorL2ChartComponentCLM_apply,
     h α P₀, sub_self]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation
 
 end

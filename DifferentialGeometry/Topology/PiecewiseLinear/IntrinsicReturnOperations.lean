@@ -1,0 +1,74 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicReturnDisks
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+universe u
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
+  [MetricSpace M₂] [ChartedSpace E3 M₂]
+  {U W : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+
+theorem exists_bigonSlide_of_returning_model_trace_arc
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
+    (hnc : ∀ t, ¬ Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) fbl fblBd t)
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (e : EdgeIndex 𝒦 𝒦') {P B : Set E3} {u : E3 → M₂} {β : ℝ → E3}
+    (hu : IsPLHomeomorphInto 3 u P)
+    (hVP : vertexBallImage src f₁ w ⊆ u '' P)
+    (hβ : IsPLHomeomorphOn β (Icc 0 1) B) (hBP : B ⊆ P)
+    (hBF : B ⊆ u ⁻¹' fblBd s) (hBS : B ⊆ u ⁻¹' vertexBallImage srcBd f₁ w)
+    (hBN : B ⊆ u ⁻¹' frontier (⋃ v, vertexBallImage src f₁ v))
+    (hends : ({β 0, β 1} : Set E3) ⊆ u ⁻¹' splitDiskImage srcBd f₁ e)
+    (hmeet : B ∩ u ⁻¹' (⋃ d, splitDiskImage src f₁ d) = {β 0, β 1}) :
+    ∃ t : SimplexIndex 𝒦 3,
+      BigonSlide 𝒦 𝒦' (vertexBallImage src f₁)
+        (vertexBallImage srcBd f₁) (splitDiskImage src f₁)
+        (splitDiskImage srcBd f₁) fblBd t := by
+  have hf₁ := hgraph.2.2.1
+  obtain ⟨R₀, D₀, q₀, δ₀, hδ₀, hδ₀0, hδ₀1, hR₀, hBR₀, hq₀, hq₀B,
+    hD₀P, hD₀loc, hD₀E, hother⟩ :=
+    exists_model_return_disk_avoiding_split_disks hcut hf₁ hinv s w e hu hVP
+      hβ hBP hBF hBS hBN hends hmeet (fun J hJ hJV hJN t hwt hJF hJE =>
+        exists_vertex_disk_of_disjoint_face_trace_model hinv hcut hgraph
+          t w hwt hJ hJV hJN hJF hJE)
+  let g := Function.invFunOn u P
+  let S := g '' vertexBallImage srcBd f₁ w
+  have hleft : LeftInvOn g u P := hu.injOn.leftInvOn_invFunOn
+  have hV := hcut.isPLCellOn_vertexBallImage hf₁ w
+  obtain ⟨r, hr, hrS⟩ := hV.exists_isPLHomeomorphOn_invFunOn hu hVP
+  have hS : IsPLSphere 2 S := by
+    change IsPLSphere 2 (g '' vertexBallImage srcBd f₁ w)
+    rw [hrS]
+    exact hr.isPLSphere_image_stdSimplexBoundary
+  have hD₀S : D₀ ⊆ S := fun x hx => ⟨u x, (hD₀loc hx).1, hleft (hD₀P hx)⟩
+  apply exists_bigonSlide_of_model_return_disk_crosscuts hcut hf₁ hinv s w e
+    hu hS hβ hBF hδ₀ hδ₀0 hδ₀1 hR₀ hBR₀ hq₀ hq₀B hD₀S hD₀P hD₀loc hD₀E hother
+  intro t B R D q β δ hβ hBF _ _ _ hRR₀ hBR hq hqB hDD₀ _ hdirty
+  exact exists_model_trace_crosscut_in_return_disk hcut hgraph hinv hnc t w e
+    hu hβ hBF (hRR₀.trans hR₀) hBR hq hqB (hDD₀.trans hD₀P) (hDD₀.trans hD₀loc)
+    (fun d hd => (hother d hd).mono_left hDD₀) hdirty
+
+end DifferentialGeometry.Topology.PiecewiseLinear

@@ -1,30 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.RemainderLadder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.LowerScaleSecondOrderFibreBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.RemainderLadder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.LowerScaleSecondOrderFibreBounds
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Topology DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold Set Filter Topology ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -50,15 +46,15 @@ theorem secondOrderAction_ladder_affine_uniform
             (hT : ∀ (x : M) (u v : TangentSpace I x),
               ccTensorBilin (I := I) g T x u v =
                 ccTensorBilin (I := I) g T x v u)
-            (hδ : gFibreOpBound (I := I) (M := M) g
+            (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g T) δ)
-            (hδZ : gFibreOpBound (I := I) (M := M) g
+            (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g
                 (0 : SmoothCcTensor g 0 2)) δ)
-            (hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
+            (hT2 : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R)
             (m : ℕ),
               ‖smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
-                  ((lowerScaleActionCoefficients (I := I) (M := M) g gBase T
+                  ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g gBase T
                     (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ).secondOrderAction
                       (I := I) (M := M) T)‖ ≤
                 K * (δ / (1 - δ) ^ 2 + R) *
@@ -71,19 +67,19 @@ theorem secondOrderAction_ladder_affine_uniform
     secondOrderCoefficient_fibre_bound_uniform (I := I) (M := M) hDim gBase hΛ
   refine ⟨ρ, K, hρ, hK, ?_⟩
   intro δ hδ_le hδ0 R hR0 hRρ g hEq hjet
-  obtain ⟨Kc, hKc_nn, htower⟩ := secondOrderCoefficient_jet_tower_quadratic (I := I) (M := M) g gBase
+  obtain ⟨Kc, hKc_nn, htower⟩ := Energy.secondOrderCoefficient_jet_tower_quadratic (I := I) (M := M) g gBase
   have hε : 0 ≤ K * (δ / (1 - δ) ^ 2 + R) :=
     mul_nonneg hK (add_nonneg (div_nonneg hδ0 (sq_nonneg _)) hR0)
   obtain ⟨Cop, hCop, hop⟩ :=
-    operatorFieldApplication_cap_hs_affine_le (I := I) (M := M) g 3 (by omega)
+    exists_operatorFieldApplication_tame_bound (I := I) (M := M) g 3 (by omega)
       (K * (δ / (1 - δ) ^ 2 + R)) hε Kc hKc_nn
   refine ⟨Cop, hCop, ?_⟩
   intro T hT hδ hδZ hT2 m
-  let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T
+  let A := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g gBase T
     (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ
   have hball : ‖smoothCcToTensorHs (I := I) (M := M) g (((3 : ℕ) : ℝ) + 2) T‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g (5 : ℝ) T‖ :=
-    le_of_eq (smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+    le_of_eq (norm_smoothCc_congr (I := I) (M := M) g
       (by push_cast; norm_num) T)
   have hc2pt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 4 2 x (A.secondOrderCoefficient.toSection x) ≤
@@ -91,18 +87,18 @@ theorem secondOrderAction_ladder_affine_uniform
     simpa only [A] using
       hcap hδ_le hδ0 hR0 hRρ g hEq hjet T hT hδ hδZ hT2
   have hc2jet : ∀ i : ℕ,
-      ‖iteratedCovGrad (I := I) g 4 2 i A.secondOrderCoefficient‖ ^ 2 ≤
+      ‖CovariantGradient.iteratedCovGrad (I := I) g 4 2 i A.secondOrderCoefficient‖ ^ 2 ≤
         Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
+          ‖CovariantGradient.iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
     simpa only [A] using htower T hT hδ0 hδ_le hδ hδZ
   have hshape : A.secondOrderAction (I := I) (M := M) T =
-      operatorFieldApply (I := I) (M := M) g (2 + 2) 2 A.secondOrderCoefficient
-        (iteratedCovGrad (I := I) g 0 2 2 T) := rfl
+      OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g (2 + 2) 2 A.secondOrderCoefficient
+        (CovariantGradient.iteratedCovGrad (I := I) g 0 2 2 T) := rfl
   change ‖smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
       (A.secondOrderAction (I := I) (M := M) T)‖ ≤ _
   rw [hshape]
   exact le_trans (hop (norm_nonneg _) A.secondOrderCoefficient T hball hc2pt hc2jet m) (le_of_eq (by ring))
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting
 
 end

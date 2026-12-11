@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Integral.Circle
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
-import Mathlib.Topology.ContinuousMap.Units
+module
+
+public import Mathlib.Topology.ContinuousMap.Units
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
+public import DifferentialGeometry.Analysis.Integration.Integral.Circle
+
+public section
 
 set_option autoImplicit false
 
@@ -138,7 +142,7 @@ theorem DifferentiableAt.norm_fderiv_normalized_circleIntegral_resolvent_le
     rw [hi]
     calc
       _ ≤ (2 * Real.pi)⁻¹ * (2 * Real.pi * |r|) :=
-        mul_le_mul_of_nonneg_left (ContinuousMap.norm_circleIntegralCLM_le c r) (by positivity)
+        mul_le_mul_of_nonneg_left (LinearMap.mkContinuous_norm_le _ (by positivity) _) (by positivity)
       _ = |r| := by rw [← mul_assoc, inv_mul_cancel₀ Real.two_pi_pos.ne', one_mul]
   rw [(hd.congr_of_eventuallyEq heq).fderiv]
   calc
@@ -218,7 +222,7 @@ theorem ContDiffOn.norm_iteratedFDeriv_normalized_circleIntegral_resolvent_le
     rw [hi]
     calc
       _ ≤ (2 * Real.pi)⁻¹ * (2 * Real.pi * |r|) :=
-        mul_le_mul_of_nonneg_left (ContinuousMap.norm_circleIntegralCLM_le c r) (by positivity)
+        mul_le_mul_of_nonneg_left (LinearMap.mkContinuous_norm_le _ (by positivity) _) (by positivity)
       _ = |r| := by rw [← mul_assoc, inv_mul_cancel₀ Real.two_pi_pos.ne', one_mul]
   have hdg (j : ℕ) (hj : 1 ≤ j) (hjm : j ≤ m) :
       ‖iteratedFDeriv 𝕜 j g x‖ ≤ δ * B * σ ^ j := by

@@ -1,35 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
+module
 
-/-!
-# The two kinds of bridges of the cone fold
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldProfile
 
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §4).
-With the profile `G = coneProfile K`:
-
-* `outerBridge K b y η w q` is the point `u` with `|u| = 3/2 + G y`, `|u - b| = G η` (`b = ±3/2`)
-  and `Im u` of the sign of `w`, given the factorisation `η - y = w² q` of the defect between the
-  virtual height `η` of the vertex family and the height `y` of the cusp `∞`: the circles are
-  internally tangent where `w = 0` and the Heron product is `w²` times the explicit
-  `outerCofactor` (`outerBridge_heron`), positive when `q > 0` (`outerCofactor_pos`);
-* `innerBridge K η₂ η₁ w q` is the point with `|u - 3/2| = G η₂`, `|u + 3/2| = G η₁`, for the wall
-  between the two vertex families, given `η₁ η₂ - K = w² q`: the circles are externally tangent
-  where `w = 0`, by the inversion identity of `G`.
-
-The moduli (`norm_outerBridge`, `norm_outerBridge_sub`, `norm_innerBridge_sub`,
-`norm_innerBridge_add`) and the reflection identity (`outerBridge_neg`, `innerBridge_neg`: changing
-`w` into `-w` conjugates the point) follow from the generic `twoCircle`. Global facts used for the
-separation of images: `Re` of an outer bridge has the sign of `b` and its modulus is `> 2`
-(`outerBridge_re_mul_pos`), an inner bridge has modulus `< 2` (`norm_innerBridge_lt_two`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Complex
+open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {K : ℝ}
 
@@ -48,15 +32,12 @@ def innerCofactor (K η₂ η₁ q : ℝ) : ℝ :=
 def innerBridge (K η₂ η₁ w q : ℝ) : ℂ :=
   twoCircle (3 / 2) (-(3 / 2)) (coneProfile K η₂) (coneProfile K η₁) w (innerCofactor K η₂ η₁ q)
 
-theorem abs_three_halves {b : ℝ} (hb : b = 3 / 2 ∨ b = -(3 / 2)) : |b| = 3 / 2 := by
-  rcases hb with rfl | rfl <;> norm_num
-
 theorem outerBridge_heron (hK : 0 < K) {b y η w q : ℝ} (hb : b = 3 / 2 ∨ b = -(3 / 2))
     (hd : η - y = w ^ 2 * q) :
     ((3 / 2 + coneProfile K y + coneProfile K η) ^ 2 - (b - 0) ^ 2) *
         ((b - 0) ^ 2 - (3 / 2 + coneProfile K y - coneProfile K η) ^ 2) =
       w ^ 2 * outerCofactor K b y η q := by
-  have hab := abs_three_halves hb
+  have hab : |b| = 3 / 2 := by rcases hb with rfl | rfl <;> norm_num
   have hb2 : b ^ 2 = 9 / 4 := by rcases hb with rfl | rfl <;> norm_num
   have hG := coneProfile_sub hK η y
   have e : (b - 0) ^ 2 - (3 / 2 + coneProfile K y - coneProfile K η) ^ 2 =
@@ -68,7 +49,7 @@ theorem outerBridge_heron (hK : 0 < K) {b y η w q : ℝ} (hb : b = 3 / 2 ∨ b 
 
 theorem outerCofactor_pos (hK : 0 < K) {b y η q : ℝ} (hb : b = 3 / 2 ∨ b = -(3 / 2))
     (hy : 0 < y) (hη : 0 < η) (hq : 0 < q) : 0 < outerCofactor K b y η q := by
-  have hab := abs_three_halves hb
+  have hab : |b| = 3 / 2 := by rcases hb with rfl | rfl <;> norm_num
   have hb2 : b ^ 2 = 9 / 4 := by rcases hb with rfl | rfl <;> norm_num
   have h1 := half_le_coneProfile hK y
   have h2 := half_le_coneProfile hK η
@@ -227,4 +208,4 @@ theorem contDiffAt_innerBridge (hK : 0 < K) {fη₂ fη₁ fw fq : ℂ → ℝ} 
         ((hη₂.pow 2 |>.add contDiffAt_const).mul (hη₁.pow 2 |>.add contDiffAt_const)) (hd z)))
   exact contDiffAt_twoCircle hA hB hw hP (innerCofactor_pos hK hη₂0 hη₁0 hq0) (by norm_num)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

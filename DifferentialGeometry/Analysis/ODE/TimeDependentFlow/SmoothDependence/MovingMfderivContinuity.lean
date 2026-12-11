@@ -1,7 +1,16 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
+module
 
-noncomputable section
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+
+public section
+
+section
 open Set Function Filter Bundle
 open scoped Topology Manifold ContDiff
 

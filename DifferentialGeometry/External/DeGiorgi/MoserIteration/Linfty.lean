@@ -1,6 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.Iteration
+module
 
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.Iteration
+
+@[expose] public section
 
 /-!
 # Moser Linfty Closeout

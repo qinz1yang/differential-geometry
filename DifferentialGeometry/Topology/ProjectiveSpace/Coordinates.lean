@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereQuotient
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Ball.Action
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Topology.ProjectiveSpace.Topology
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +16,6 @@ def coordinateExtensionHomeomorph (n : ℕ) :
     Projectivization ℝ ((Fin n → ℝ) × ℝ) ≃ₜ Projectivization ℝ (Fin (n + 1) → ℝ) :=
   homeomorphMap ((ContinuousLinearEquiv.prodComm ℝ (Fin n → ℝ) ℝ).trans
     (Fin.consEquivL ℝ (fun _ : Fin (n + 1) ↦ ℝ)))
-
 
 @[simp]
 theorem coordinateExtensionHomeomorph_mk (n : ℕ) (v : Fin n → ℝ) (t : ℝ)
@@ -24,7 +29,6 @@ theorem coordinateExtensionHomeomorph_mk (n : ℕ) (v : Fin n → ℝ) (t : ℝ)
 def euclideanCoordinateHomeomorph (n : ℕ) :
     Projectivization ℝ (EuclideanSpace ℝ (Fin n)) ≃ₜ Projectivization ℝ (Fin n → ℝ) :=
   homeomorphMap (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n ↦ ℝ))
-
 
 @[simp]
 theorem euclideanCoordinateHomeomorph_mk (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) (hv : v ≠ 0) :

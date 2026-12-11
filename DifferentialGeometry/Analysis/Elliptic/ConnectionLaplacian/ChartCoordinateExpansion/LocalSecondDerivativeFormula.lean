@@ -1,13 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.ChartComponentFrameTrace
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Coordinates
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.LocalSecondCovariantDerivativeProjection
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SmoothExtensionExpansion
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.Defs
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
@@ -18,13 +16,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,8 +27,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private noncomputable def principalSecondDerivSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -46,7 +39,7 @@ private noncomputable def principalSecondDerivSum
       weightedInvGramEuclid (I := I) (M := M) g α k l y *
         euclidPartial (E := E) l
           (euclidPartial (E := E) k
-            (chartPushedRaw I α
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y
 
 omit [BoundarylessManifold I M] in
@@ -58,50 +51,50 @@ private lemma principalSecondDerivSum_contDiffOn
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (principalSecondDerivSum (I := I) (M := M) g r s α T₀ Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   have hk : ∀ k : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ ∞
         (euclidPartial (E := E) k
-          (chartPushedRaw I α
+          (Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)))
-        (chartTargetEuclid (I := I) (M := M) α) := fun k =>
-    euclidPartial_chartPushedRaw_contDiffOn (I := I) (M := M) g r s T₀ α k Idx Jdx
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := fun k =>
+    TensorRegularity.WeakSolution.euclidPartial_chartPushedRaw_contDiffOn (I := I) (M := M) g r s T₀ α k Idx Jdx
+  have hopen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hkl : ∀ k l : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ ∞
         (euclidPartial (E := E) l
           (euclidPartial (E := E) k
-            (chartPushedRaw I α
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))))
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
     intro k l
     have hu := hk k
     have hsucc : ContDiffOn ℝ ((∞ : WithTop ℕ∞) + 1)
         (euclidPartial (E := E) k
-          (chartPushedRaw I α
+          (Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)))
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
       rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]; exact hu
     have hfw : ContDiffOn ℝ ∞
         (fderivWithin ℝ
           (euclidPartial (E := E) k
-            (chartPushedRaw I α
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)))
-          (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
       ((contDiffOn_succ_iff_fderivWithin hopen.uniqueDiffOn).mp hsucc).2.2
     have hfderiv : ContDiffOn ℝ ∞
         (fun z => fderiv ℝ
           (euclidPartial (E := E) k
-            (chartPushedRaw I α
+            (Integration.Measure.Chart.chartPushedRaw I α
               (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) z)
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
       refine hfw.congr (fun z hz => ?_)
       exact (fderivWithin_of_isOpen (f :=
         euclidPartial (E := E) k
-          (chartPushedRaw I α
+          (Integration.Measure.Chart.chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)))
         (𝕜 := ℝ) hopen hz).symm
     have hcomp : ContDiffOn ℝ ∞
@@ -109,9 +102,9 @@ private lemma principalSecondDerivSum_contDiffOn
             L (EuclideanSpace.single l 1)) ∘
           (fun z => fderiv ℝ
             (euclidPartial (E := E) k
-              (chartPushedRaw I α
+              (Integration.Measure.Chart.chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) z))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
       (ContinuousLinearMap.apply ℝ ℝ
         (EuclideanSpace.single l 1)).contDiff.comp_contDiffOn hfderiv
     refine hcomp.congr (fun z _ => ?_)
@@ -122,9 +115,9 @@ private lemma principalSecondDerivSum_contDiffOn
           weightedInvGramEuclid (I := I) (M := M) g α k l y *
             euclidPartial (E := E) l
               (euclidPartial (E := E) k
-                (chartPushedRaw I α
+                (Integration.Measure.Chart.chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y)
-        (chartTargetEuclid (I := I) (M := M) α) := fun k l =>
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := fun k l =>
     (weightedInvGramEuclid_contDiffOn (I := I) (M := M) g α k l).mul (hkl k l)
   have hsum_inner : ∀ k : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ ∞
@@ -133,9 +126,9 @@ private lemma principalSecondDerivSum_contDiffOn
             weightedInvGramEuclid (I := I) (M := M) g α k l y *
               euclidPartial (E := E) l
                 (euclidPartial (E := E) k
-                  (chartPushedRaw I α
+                  (Integration.Measure.Chart.chartPushedRaw I α
                     (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y)
-        (chartTargetEuclid (I := I) (M := M) α) := fun k =>
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := fun k =>
     ContDiffOn.sum (fun l _ => hsum_pair k l)
   exact ContDiffOn.sum (fun k _ => hsum_inner k)
 
@@ -145,12 +138,13 @@ private noncomputable def chartPushed_rawConnLapComponent
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  chartPushedRaw I α
+  Integration.Measure.Chart.chartPushedRaw I α
     (tensorChartComponentRaw (I := I) (M := M) g r s
-      (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx)
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma chartPushed_rawConnLapComponent_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -158,9 +152,9 @@ private lemma chartPushed_rawConnLapComponent_contDiffOn
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (chartPushed_rawConnLapComponent (I := I) (M := M) g r s α T₀ Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  chartPushedRaw_tensorChartComponentRaw_contDiffOn (I := I) (M := M) g r s
-    (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+  TensorRegularity.WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn (I := I) (M := M) g r s
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx
 
 private noncomputable def lowerOrderCorrection
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -173,6 +167,7 @@ private noncomputable def lowerOrderCorrection
       principalSecondDerivSum (I := I) (M := M) g r s α T₀ Idx Jdx y
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma lowerOrderCorrection_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -180,13 +175,14 @@ private lemma lowerOrderCorrection_contDiffOn
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (lowerOrderCorrection (I := I) (M := M) g r s α T₀ Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
   (chartPushed_rawConnLapComponent_contDiffOn (I := I) (M := M) g r s α T₀
     Idx Jdx).sub
     (principalSecondDerivSum_contDiffOn (I := I) (M := M) g r s α T₀ Idx Jdx)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma chartPushed_rawConnLapComponent_eq_principal_add_LO
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -197,10 +193,11 @@ private lemma chartPushed_rawConnLapComponent_eq_principal_add_LO
       principalSecondDerivSum (I := I) (M := M) g r s α T₀ Idx Jdx y +
         lowerOrderCorrection (I := I) (M := M) g r s α T₀ Idx Jdx y := by
   unfold lowerOrderCorrection
-  ring
+  exact ((add_comm _ _).trans (sub_add_cancel _ _)).symm
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma chartPushed_rawConnLapComponent_apply_of_good
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -210,7 +207,7 @@ private lemma chartPushed_rawConnLapComponent_apply_of_good
     chartPushed_rawConnLapComponent (I := I) (M := M) g r s α T₀ Idx Jdx
         ((toEuclidean (E := E)) ((extChartAt I α) b)) =
       tensorChartComponentRaw (I := I) (M := M) g r s
-        (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b := by
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b := by
   classical
   unfold chartPushed_rawConnLapComponent
   have hb_source : b ∈ (extChartAt I α).source :=
@@ -218,9 +215,9 @@ private lemma chartPushed_rawConnLapComponent_apply_of_good
   have hb_target : (extChartAt I α) b ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source hb_source
   have hy_chart : (toEuclidean (E := E)) ((extChartAt I α) b) ∈
-      chartTargetEuclid (I := I) (M := M) α :=
+      Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
     ⟨(extChartAt I α) b, hb_target, rfl⟩
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_chart]
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy_chart]
   have hsymm_te :
       (toEuclidean (E := E)).symm
         ((toEuclidean (E := E)) ((extChartAt I α) b)) =
@@ -231,6 +228,7 @@ private lemma chartPushed_rawConnLapComponent_apply_of_good
   rw [hsymm_te, hleft_inv]
 
 omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_α_coord_formula
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
@@ -246,16 +244,16 @@ theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_α_coord_formula
                   EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ),
     ∃ (Coeff_LO : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ),
       (∀ k l, ContDiffOn ℝ ∞ (Coeff_2 k l)
-        (chartTargetEuclid (I := I) (M := M) α)) ∧
-      (ContDiffOn ℝ ∞ Coeff_LO (chartTargetEuclid (I := I) (M := M) α)) ∧
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) ∧
+      (ContDiffOn ℝ ∞ Coeff_LO (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) ∧
       ∀ b ∈ U,
         tensorChartComponentRaw (I := I) (M := M) g r s
-          (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b =
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b =
           (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
             Coeff_2 k l ((toEuclidean (E := E)) ((extChartAt I α) b)) *
               euclidPartial (E := E) l
                 (euclidPartial (E := E) k
-                  (chartPushedRaw I α
+                  (Integration.Measure.Chart.chartPushedRaw I α
                     (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)))
                 ((toEuclidean (E := E)) ((extChartAt I α) b))) +
           Coeff_LO ((toEuclidean (E := E)) ((extChartAt I α) b)) := by
@@ -268,18 +266,11 @@ theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_α_coord_formula
     exact weightedInvGramEuclid_contDiffOn (I := I) (M := M) g α k l
   · exact lowerOrderCorrection_contDiffOn (I := I) (M := M) g r s α T₀ Idx Jdx
   · intro b hb
-    set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-      (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
-    have hLHS_eq :
-        tensorChartComponentRaw (I := I) (M := M) g r s
-            (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b =
-          chartPushed_rawConnLapComponent (I := I) (M := M) g r s α T₀ Idx Jdx y :=
-      (chartPushed_rawConnLapComponent_apply_of_good
-        (I := I) (M := M) g r s α T₀ Idx Jdx hb).symm
-    rw [hLHS_eq]
-    rw [chartPushed_rawConnLapComponent_eq_principal_add_LO
-        (I := I) (M := M) g r s α T₀ Idx Jdx y]
-    rfl
+    exact (chartPushed_rawConnLapComponent_apply_of_good
+      (I := I) (M := M) g r s α T₀ Idx Jdx hb).symm.trans
+      (chartPushed_rawConnLapComponent_eq_principal_add_LO
+        (I := I) (M := M) g r s α T₀ Idx Jdx
+        ((toEuclidean (E := E)) ((extChartAt I α) b)))
 
 end Elliptic
 end Analysis

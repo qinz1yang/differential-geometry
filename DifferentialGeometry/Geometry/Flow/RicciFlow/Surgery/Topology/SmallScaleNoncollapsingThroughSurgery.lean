@@ -1,28 +1,47 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageBallVolumeRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageComponentSimplyConnected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowPointScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingSliceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialLayerNoncollapsing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessBallVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovVolumeRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowPointScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingSliceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialLayerNoncollapsing
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
-  DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
 namespace RetainedCoreHistory
@@ -31,12 +50,12 @@ variable (H : RetainedCoreHistory.{u})
 
 theorem noncollapsedAtRegularTimesBefore_of_cases {κ₁ κH κ₀ cBG M η r₀ ε t₀ : ℝ}
     (hr₀ε : r₀ ≤ ε) (hr₀1 : r₀ ≤ 1) (hcBG : 0 ≤ cBG) (hκ₁ : 0 ≤ κ₁)
-    (hBG : ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier) {r R : ℝ},
+    (hBG : ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier) {r R : ℝ},
       0 < r → r ≤ R →
       (∀ x ∈ riemannianBallOf g p R, R ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1) →
       ENNReal.ofReal (cBG * (r / R) ^ 3) *
-          riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p R) ≤
-        riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p r))
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g p R) ≤
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g p r))
     (habove : H.NoncollapsedAboveBefore κ₁ r₀ ε t₀)
     (hlow : ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier),
       (t : ℝ) < t₀ → (∀ i : Fin (H.eventCount + 1), H.time i ≠ t) → η < t →
@@ -47,19 +66,19 @@ theorem noncollapsedAtRegularTimesBefore_of_cases {κ₁ κH κ₀ cBG M η r₀
       M < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p →
       H.toHistory.isParabolicallyRmControlledBall t p r →
       ENNReal.ofReal κH * ENNReal.ofReal r ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
           (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
           (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r))
     (hinit : ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier)
       (r : ℝ), (t : ℝ) ≤ η → r ≤ 1 → H.toHistory.isParabolicallyRmControlledBall t p r →
       ENNReal.ofReal κ₀ * ENNReal.ofReal r ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
           (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
           (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r)) :
     H.NoncollapsedAtRegularTimesBefore (min (min (cBG * κ₁) κH) κ₀) r₀ t₀ := by
   intro t p r ht hreg hr hball
   have hrpos : 0 < r := hball.1
-  set V := riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+  set V := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
     (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
     (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r)
   have hmono : ∀ κ' : ℝ, min (min (cBG * κ₁) κH) κ₀ ≤ κ' →
@@ -102,7 +121,7 @@ private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.ho
   rw [he] at h
   exact h
 
-private theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
+theorem isParabolicallyRmControlledBall_of_scalar_le_on_eventSlab
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -110,9 +129,9 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime Cgrad : ℝ≥0} {qcan M c Dcap Dstar θcap r₀ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     (hwinScale : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
       ((records j).static b).neck.scale / 2 ≤
         metricScalarAt (H.initialMetric j.succ) (((records j).static b).window x))
     (hbig : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex),
@@ -121,7 +140,7 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
     (hc : 0 < c) (hcgrad : (Cgrad : ℝ) * c ≤ 1 / 4) (hctime : 8 * Ctime * c ^ 2 ≤ 1)
     (hcpinch : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ 1)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius) (hθ : 16 * c ^ 2 ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd +
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd +
       Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) < Dcap)
     (hr₀ : 0 < r₀) (hr₀c : r₀ ≤ c / Real.sqrt M)
     (t : Icc (0 : ℝ) H.toHistory.horizon) (i : Fin H.eventCount)
@@ -132,12 +151,12 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
     (hslabs : H.EventSlabsDerivative Ctime qcan (H.toHistory.activeStage t))
     (hcurrent : (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime qcan t)
     (hgrad : ∀ w, qcan < (H.toHistory.event i).incoming.flow.scalar t w →
-      ∀ v : TangentSpace I3 w,
-        |Perelman.CanonicalNeighborhood.scalarDifferential (H.toHistory.event i).incoming.flow
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel w,
+        |Evolution.Curvature.scalarDifferential (H.toHistory.event i).incoming.flow
           t w v| ≤
           Cgrad * (H.toHistory.event i).incoming.flow.scalar t w *
             Real.sqrt ((H.toHistory.event i).incoming.flow.scalar t w) *
-            Real.sqrt (((H.toHistory.event i).incoming.flow.base.metric t).inner w v v)) :
+            Real.sqrt (((H.toHistory.event i).incoming.flow.metric t).inner w v v)) :
     H.toHistory.isParabolicallyRmControlledBall t y r₀ := by
   have hMpos : 0 < M := by linarith
   let u : Icc (0 : ℝ) H.toHistory.horizon :=
@@ -150,7 +169,7 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
   · exact absurd h (H.not_capWindowPoint_of_scalar_le records hqM one_le_two hwinScale hbig t i
       hi y hyM hslabs hcurrent)
 
-private theorem isParabolicallyRmControlledBall_of_scalar_le_of_last
+theorem isParabolicallyRmControlledBall_of_scalar_le_on_terminalSlab
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -158,9 +177,9 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_last
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime Cgrad : ℝ≥0} {qcan M c Dcap Dstar θcap r₀ : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     (hwinScale : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
       ((records j).static b).neck.scale / 2 ≤
         metricScalarAt (H.initialMetric j.succ) (((records j).static b).window x))
     (hbig : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex),
@@ -169,7 +188,7 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_last
     (hc : 0 < c) (hcgrad : (Cgrad : ℝ) * c ≤ 1 / 4) (hctime : 8 * Ctime * c ^ 2 ≤ 1)
     (hcpinch : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ 1)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius) (hθ : 16 * c ^ 2 ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd +
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd +
       Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) < Dcap)
     (hr₀ : 0 < r₀) (hr₀c : r₀ ≤ c / Real.sqrt M)
     (t : Icc (0 : ℝ) H.toHistory.horizon) (h : H.time (Fin.last H.eventCount) < H.horizon)
@@ -183,11 +202,11 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_last
     (hfinal : ((H.finalSlab h).restrictIncoming le_rfl h le_rfl).DerivativeBoundBefore Ctime
       qcan t)
     (hgrad : ∀ w, qcan < (H.finalSlab h).flow.scalar t w →
-      ∀ v : TangentSpace I3 w,
-        |Perelman.CanonicalNeighborhood.scalarDifferential (H.finalSlab h).flow t w v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel w,
+        |Evolution.Curvature.scalarDifferential (H.finalSlab h).flow t w v| ≤
           Cgrad * (H.finalSlab h).flow.scalar t w *
             Real.sqrt ((H.finalSlab h).flow.scalar t w) *
-            Real.sqrt (((H.finalSlab h).flow.base.metric t).inner w v v)) :
+            Real.sqrt (((H.finalSlab h).flow.metric t).inner w v v)) :
     H.toHistory.isParabolicallyRmControlledBall t y r₀ := by
   have hMpos : 0 < M := by linarith
   let u : Icc (0 : ℝ) H.toHistory.horizon :=
@@ -203,19 +222,19 @@ private theorem isParabolicallyRmControlledBall_of_scalar_le_of_last
       one_le_two hwinScale hbig t h hlastA y hyM hslabs hfinal)
 
 private theorem ball_volume_of_spatialCanonicalWitness {κW ε C1 C2 : ℝ} (hκW : 0 ≤ κW)
-    (hW : ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+    (hW : ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κW * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r))
+        riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r))
     (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ)
     (hsc : SimplyConnectedSpace (connectedComponent p))
-    (hwit : ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
+    (hwit : ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
       ε C1 C2 p, W.capTubeHasNeckChart ε)
     (hball : H.toHistory.isParabolicallyRmControlledBall t p r) :
     ENNReal.ofReal κW * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
         (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
         (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r) := by
   obtain ⟨W, hW'⟩ := hwit
@@ -228,22 +247,22 @@ private theorem ball_volume_of_spatialCanonicalWitness {κW ε C1 C2 : ℝ} (hκ
   rw [← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_mul hκW]
   exact hv
 
-private theorem exists_spatialCanonicalWitness_of_castSucc {ε C1 C2 qs t₁ : ℝ}
+theorem exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_eventSlab {ε C1 C2 qs t₁ : ℝ}
     (t : Icc (0 : ℝ) H.toHistory.horizon) (i : Fin H.eventCount)
     (hi : H.toHistory.activeStage t = i.castSucc)
     (hSC : (H.toHistory.event i).incoming.SpatiallyCanonicalBefore ε C1 C2 qs t₁)
     (ht : (t : ℝ) ∈ Ioo (H.time i.castSucc) t₁) :
     ∀ p : (H.toHistory.stageAt t).Carrier,
       qs < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p →
-      ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
         ε C1 C2 p, W.capTubeHasNeckChart ε := by
   change ∀ p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier, _
   rw [hi]
   intro p hp
-  rw [ObservedHistory.stageMetric_castSucc_apply] at hp ⊢
+  rw [EventData.ObservedHistory.stageMetric_castSucc_apply] at hp ⊢
   exact hSC p t ht hp
 
-private theorem exists_spatialCanonicalWitness_of_last {ε C1 C2 qs t₁ : ℝ}
+theorem exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_terminalSlab {ε C1 C2 qs t₁ : ℝ}
     (t : Icc (0 : ℝ) H.toHistory.horizon) (h : H.time (Fin.last H.eventCount) < H.horizon)
     (hlastA : H.toHistory.activeStage t = Fin.last H.eventCount)
     (hSC : ((H.finalSlab h).restrictIncoming le_rfl h le_rfl).SpatiallyCanonicalBefore ε C1 C2
@@ -251,15 +270,15 @@ private theorem exists_spatialCanonicalWitness_of_last {ε C1 C2 qs t₁ : ℝ}
     (ht : (t : ℝ) ∈ Ioo (H.time (Fin.last H.eventCount)) t₁) :
     ∀ p : (H.toHistory.stageAt t).Carrier,
       qs < metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p →
-      ∃ W : SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
         ε C1 C2 p, W.capTubeHasNeckChart ε := by
   change ∀ p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier, _
   rw [hlastA]
   intro p hp
-  rw [ObservedHistory.stageMetric_last_of_lt (h := h)] at hp ⊢
+  rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)] at hp ⊢
   exact hSC p t ht hp
 
-private theorem exists_eventSlab_bounds_of_castSucc_lt {Ctime Cgrad : ℝ≥0} {qcan qs ε C1 C2 : ℝ}
+theorem exists_eventSlab_bounds_of_stage_lt {Ctime Cgrad : ℝ≥0} {qcan qs ε C1 C2 : ℝ}
     {k : Fin (H.eventCount + 1)} (hder : H.EventSlabsDerivative Ctime qcan k)
     (hgrad : H.EventSlabsGradient Cgrad qcan k)
     (hspat : H.EventSlabsSpatiallyCanonical ε C1 C2 qs k)
@@ -284,9 +303,9 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime Cgrad : ℝ≥0} {qcan qs M c Dcap Dstar θcap r₀ η ε C1 C2 κ₁ κW κ₀ cBG t₀ : ℝ}
     {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     (hwinScale : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
       ((records j).static b).neck.scale / 2 ≤
         metricScalarAt (H.initialMetric j.succ) (((records j).static b).window x))
     (hbig : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex),
@@ -295,30 +314,30 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
     (hc : 0 < c) (hcgrad : (Cgrad : ℝ) * c ≤ 1 / 4) (hctime : 8 * Ctime * c ^ 2 ≤ 1)
     (hcpinch : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ 1)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius) (hθ : 16 * c ^ 2 ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd +
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd +
       Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) < Dcap)
     (hr₀ : 0 < r₀) (hr₀c : r₀ ≤ c / Real.sqrt M) (hr₀ε : r₀ ≤ ε) (hr₀1 : r₀ ≤ 1)
     (hcη : c ^ 2 / M ≤ η) (hcBG : 0 ≤ cBG) (hκ₁ : 0 ≤ κ₁)
-    (hBG : ∀ {P : OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier) {r R : ℝ},
+    (hBG : ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (g : P.Metric) (p : P.Carrier) {r R : ℝ},
       0 < r → r ≤ R →
       (∀ x ∈ riemannianBallOf g p R, R ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1) →
       ENNReal.ofReal (cBG * (r / R) ^ 3) *
-          riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p R) ≤
-        riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p r))
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g p R) ≤
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g (riemannianBallOf g p r))
     (hκW : 0 ≤ κW)
-    (hW : ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
-      (W : SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
+    (hW : ∀ {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}
+      (W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness g ε C1 C2 x), W.capTubeHasNeckChart ε →
       SimplyConnectedSpace (connectedComponent x) → ∀ r : ℝ, 0 < r →
       r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 →
       ENNReal.ofReal (κW * r ^ 3) ≤
-        riemannianVolumeMeasure I3 P.Carrier g (riemannianBallOf g x r))
+        riemannianVolumeMeasure DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel P.Carrier g (riemannianBallOf g x r))
     (hsimply : ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (x : (H.toHistory.stageAt t).Carrier),
       SimplyConnectedSpace (connectedComponent x))
     (habove : H.NoncollapsedAboveBefore κ₁ r₀ ε t₀)
     (hinit : ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier)
       (r : ℝ), (t : ℝ) ≤ η → r ≤ 1 → H.toHistory.isParabolicallyRmControlledBall t p r →
       ENNReal.ofReal κ₀ * ENNReal.ofReal r ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
           (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
           (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r))
     (hsupply : ∀ t : Icc (0 : ℝ) H.toHistory.horizon, (t : ℝ) < t₀ →
@@ -346,12 +365,12 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
     have htM : c ^ 2 / M ≤ t := hcη.trans hηt.le
     rcases hsupply t ht hreg with ⟨i, hi, t₁, ht₁, hslabs, hder, hgrad, -⟩ |
       ⟨h, hlastA, hfp, t₁, ht₁, hslabs, hder, hgrad, -⟩
-    · exact H.isParabolicallyRmControlledBall_of_scalar_le_of_castSucc records hcan hscale hacc
+    · exact H.isParabolicallyRmControlledBall_of_scalar_le_on_eventSlab records hcan hscale hacc
         hphi hpinch hwinScale hbig hqM hM hc hcgrad hctime hcpinch hDstar hDmodel hθ hwin hr₀
         hr₀c t i hi y hyM htM hslabs
         ((H.toHistory.event i).incoming.derivativeBoundBefore_mono ht₁.2.le hder)
         (fun w hw v => hgrad w t ht₁ hw v)
-    · exact H.isParabolicallyRmControlledBall_of_scalar_le_of_last records hcan hscale hacc
+    · exact H.isParabolicallyRmControlledBall_of_scalar_le_on_terminalSlab records hcan hscale hacc
         hphi hpinch hwinScale hbig hqM hM hc hcgrad hctime hcpinch hDstar hDmodel hθ hwin hr₀
         hr₀c t h hlastA hfp y hyM htM hslabs
         (((H.finalSlab h).restrictIncoming le_rfl h le_rfl).derivativeBoundBefore_mono
@@ -363,13 +382,13 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
     refine H.ball_volume_of_spatialCanonicalWitness hκW hW t y r (hsimply t y) ?_ hball
     rcases hsupply t ht hreg with ⟨i, hi, t₁, ht₁, -, -, -, hSC⟩ |
       ⟨h, hlastA, -, t₁, ht₁, -, -, -, hSC⟩
-    · exact H.exists_spatialCanonicalWitness_of_castSucc t i hi hSC ht₁ y hq
-    · exact H.exists_spatialCanonicalWitness_of_last t h hlastA hSC ht₁ y hq
+    · exact H.exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_eventSlab t i hi hSC ht₁ y hq
+    · exact H.exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_terminalSlab t h hlastA hSC ht₁ y hq
 
 end RetainedCoreHistory
 
-private theorem exists_cutoff_record_bounds (Dcw K : ℝ) (hK : 0 < K)
-    (hDcw : StandardCap.transitionEnd < Dcw) :
+theorem exists_cutoff_records_with_canonical_windows_and_neck_scale_lower_bound (Dcw K : ℝ) (hK : 0 < K)
+    (hDcw : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcw) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (H : RetainedCoreHistory.{u})
       {p₀ : CutoffParameters} {δbound ρbound : ℝ},
       H.hasCanonicalCutoffRecords p₀ δbound ρbound → p₀.recenterConstant * δbound ≤ 1 / 2 →
@@ -383,7 +402,7 @@ private theorem exists_cutoff_record_bounds (Dcw K : ℝ) (hK : 0 < K)
             (((records i).static b).witness.cap z)) ∧
         p.modelAccuracy ≤ 1 / 2 ∧ Dcw + 2 ≤ p.modelRadius ∧
         (∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-          (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcw + 1 →
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius), ‖x.val‖ < Dcw + 1 →
           ((records j).static b).neck.scale / 2 ≤
             metricScalarAt (H.initialMetric j.succ) (((records j).static b).window x)) ∧
         ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex),
@@ -429,45 +448,17 @@ private theorem exists_cutoff_record_bounds (Dcw K : ℝ) (hK : 0 < K)
 
 namespace ObservedHistory
 
-private theorem ball_volume_lower_bound_of_closedSlab_stage_zero
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
-    (A : InitialIdentification P g H) {τ ρ κ : ℝ}
-    (hbound : ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
-        (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier),
-        (∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
-          (G.flow.base.metric 0).inner (φ x)
-            (mfderiv ThreeModel ThreeModel φ x v)
-            (mfderiv ThreeModel ThreeModel φ x w) = g.inner x v w) →
-        ∀ t ∈ Icc (0 : ℝ) b, t ≤ τ → ∀ x : Q.Carrier,
-          ∀ r : ℝ, 0 < r → r ≤ ρ →
-            ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.base.metric t)
-                (riemannianBallOf (G.flow.base.metric t) x r))
-    (k : Fin (H.eventCount + 1)) (hk : k = 0) {a b : ℝ} (ha : a = H.time k)
-    (G : (H.stage k).ClosedSlab a b) (hG : G.flow.base.metric a = H.initialMetric k)
-    (t : ℝ) (ht : t ∈ Icc a b) (htτ : t ≤ τ) (x : (H.stage k).Carrier)
-    (r : ℝ) (hr : 0 < r) (hrρ : r ≤ ρ) :
-    ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stage k).Carrier (G.flow.base.metric t)
-        (riemannianBallOf (G.flow.base.metric t) x r) := by
-  subst hk
-  rw [H.time_zero] at ha
-  subst ha
-  refine hbound G A.map (fun y v w => ?_) t ht htτ x r hr hrρ
-  rw [hG]
-  exact A.metric_eq y v w
-
 end ObservedHistory
 
-private theorem exists_initial_layer_noncollapsed_of_initialIdentification
-    (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem exists_initial_layer_noncollapsed_of_initialIdentification
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ κ η : ℝ, 0 < κ ∧ 0 < η ∧
       ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
       (∀ j : Fin H.eventCount, (H.toHistory.event j).incoming.SingularEndpoint) →
       ∀ (t : Icc (0 : ℝ) H.toHistory.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ),
         (t : ℝ) ≤ η → r ≤ 1 → H.toHistory.isParabolicallyRmControlledBall t p r →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel (H.toHistory.stageAt t).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.toHistory.stageAt t).Carrier
             (H.toHistory.stageMetric (H.toHistory.activeStage t) t)
             (riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p r) := by
   obtain ⟨τ, ρ, κ, hτ, hρ, hκ, hbound⟩ :=
@@ -502,7 +493,7 @@ private theorem exists_initial_layer_noncollapsed_of_initialIdentification
     exact ht0
   set s := min r ρ with hs
   have hs0 : 0 < s := lt_min hr hρ
-  have hv := ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
+  have hv := EventData.ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
     (H.toHistory.activeStage t) hk rfl (H.toHistory.closedPrefixAt t hlt)
     (H.toHistory.closedPrefixAt_initial t hlt) t ⟨(H.toHistory.activeStage_time_le t), le_rfl⟩
     (htη.trans (min_le_left _ _)) p s hs0 (min_le_right _ _)
@@ -517,13 +508,23 @@ private theorem exists_initial_layer_noncollapsed_of_initialIdentification
     _ ≤ ENNReal.ofReal κ * ENNReal.ofReal s ^ 3 := by
         gcongr
     _ ≤ _ := hv
-    _ ≤ _ := MeasureTheory.measure_mono (riemannianBallOf_mono _ _ (min_le_left _ _))
+    _ ≤ _ := MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ (min_le_left _ _))
+
+private theorem RetainedCoreHistory.simplyConnectedSpace_connectedComponent_stage
+    {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} [SimplyConnectedSpace P₀.Carrier] {g₀ : P₀.Metric}
+    {B : ℝ} {p₀ : CutoffParameters} {δbound ρbound : ℝ} (H : RetainedCoreHistory.{u})
+    (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound) (j : Fin (H.eventCount + 1))
+    (x : (H.stage j).Carrier) : SimplyConnectedSpace (connectedComponent x) := by
+  let h0 := Extinction.Width.initialIdentification_components_simplyConnected P₀ g₀
+    H.toHistory hH.1.some
+  have := rfs_simply_connected_history H.toHistory h0 j (ConnectedComponents.mk x)
+  exact (H.stage j).simplyConnectedSpace_connectedComponent x
 
 theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
-    (P₀ : OrientedThreeStage.{u}) [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric) :
-    SmallScaleNoncollapsingThroughSurgery P₀ g₀ := by
+    (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric) :
+    Noncollapsing.SmallScaleNoncollapsingThroughSurgery P₀ g₀ := by
   intro B ε C1 C2 C1s C2s τmin Ctime Cgrad phi κ₁ hB hε hε' hC1 hC2 hC1s hC2s hτ hphi hκ₁
-  obtain ⟨cBG, hcBG, hBG⟩ := exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
+  obtain ⟨cBG, hcBG, hBG⟩ := DifferentialGeometry.Geometry.Comparison.exists_riemannianVolumeMeasure_ball_ge_of_rm_le.{u}
   obtain ⟨κW, hκW, hW⟩ :=
     exists_ball_volume_of_spatialCanonicalWitness_of_simplyConnected.{u} ε C1s C2s
   obtain ⟨κ₀, η, hκ₀, hη, hinit⟩ :=
@@ -532,26 +533,35 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
   have hCg : (0 : ℝ) ≤ Cgrad := Cgrad.2
   have hCt : (0 : ℝ) ≤ Ctime := Ctime.2
   set L : ℝ := 1 + (Cgrad : ℝ) + 8 * (Ctime : ℝ) + 3072 * (1 + phi 1 + phi 0) ^ 2 with hLdef
-  have hL1 : 1 ≤ L := by nlinarith [sq_nonneg (1 + phi 1 + phi 0)]
+  have hL1 : 1 ≤ L := by
+    linarith only [hCg, hCt, sq_nonneg (1 + phi 1 + phi 0), hLdef]
   set c : ℝ := 1 / (4 * L) with hcdef
   have hc : 0 < c := by positivity
   have hLc : L * c = 1 / 4 := by
     rw [hcdef]
     field_simp
-  have hc4 : c ≤ 1 / 4 := by nlinarith
-  have hcgrad : (Cgrad : ℝ) * c ≤ 1 / 4 := by nlinarith
+  have hc4 : c ≤ 1 / 4 := by
+    simpa only [one_mul, hLc] using mul_le_mul_of_nonneg_right hL1 hc.le
+  have hcgrad : (Cgrad : ℝ) * c ≤ 1 / 4 := by
+    have hle : (Cgrad : ℝ) ≤ L := by
+      linarith only [hCt, sq_nonneg (1 + phi 1 + phi 0), hLdef]
+    calc (Cgrad : ℝ) * c ≤ L * c := mul_le_mul_of_nonneg_right hle hc.le
+      _ = 1 / 4 := hLc
   have hctime : 8 * (Ctime : ℝ) * c ^ 2 ≤ 1 := by
     have h1 : 8 * (Ctime : ℝ) * c ^ 2 ≤ L * c ^ 2 :=
-      mul_le_mul_of_nonneg_right (by linarith [sq_nonneg (1 + phi 1 + phi 0)]) (sq_nonneg c)
-    nlinarith
+      mul_le_mul_of_nonneg_right
+        (by linarith only [hCg, sq_nonneg (1 + phi 1 + phi 0), hLdef]) (sq_nonneg c)
+    calc 8 * (Ctime : ℝ) * c ^ 2 ≤ L * c ^ 2 := h1
+      _ = c / 4 := by rw [pow_two, ← mul_assoc, hLc]; ring
+      _ ≤ 1 := by linarith only [hc4]
   have hcpinch : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ 1 := by
     have h1 : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ L * c ^ 4 :=
-      mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+      mul_le_mul_of_nonneg_right (by linarith only [hCg, hCt, hLdef]) (by positivity)
     have h2 : L * c ^ 4 = c ^ 3 / 4 := by
       rw [show L * c ^ 4 = L * c * c ^ 3 by ring, hLc]
       ring
-    have h3 : c ^ 3 ≤ 1 := pow_le_one₀ hc.le (by linarith)
-    linarith
+    have h3 : c ^ 3 ≤ 1 := pow_le_one₀ hc.le (hc4.trans (by norm_num))
+    linarith only [h1, h2, h3]
   have hκpos : 0 < min (min (cBG * κ₁) κW) κ₀ := lt_min (lt_min (mul_pos hcBG hκ₁) hκW) hκ₀
   refine ⟨cT * min (min (cBG * κ₁) κW) κ₀, mul_pos hcT hκpos, ?_⟩
   intro qcan qs hqcan hqs
@@ -559,8 +569,8 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
   have hqsM : qs ≤ M := (le_max_left _ _).trans (le_max_left _ _)
   have hM4 : 1 ≤ 4 * M := by
     have := (le_max_right qs (1 / 4)).trans (le_max_left _ (c ^ 2 / η))
-    linarith
-  have hMpos : 0 < M := by linarith
+    linarith only [this]
+  have hMpos : 0 < M := by linarith only [hM4]
   have hqM : qcan ≤ M := hqs.trans hqsM
   have hcη : c ^ 2 / M ≤ η := by
     rw [div_le_iff₀ hMpos]
@@ -573,23 +583,23 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
   have hr₀ε : r₀ ≤ ε := (min_le_left _ _).trans (min_le_left _ _)
   have hr₀c : r₀ ≤ c / Real.sqrt M := (min_le_left _ _).trans (min_le_right _ _)
   have hr₀1 : r₀ ≤ 1 := min_le_right _ _
-  set Dcw : ℝ := 2 * StandardCap.transitionEnd +
+  set Dcw : ℝ := 2 * DifferentialGeometry.Geometry.Neck.transitionEnd +
     Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) + 1
     with hDcwdef
-  have hTE := StandardCap.transitionEnd_pos
-  have hwin : 2 * StandardCap.transitionEnd +
+  have hTE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
+  have hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd +
       Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) < Dcw := by
     rw [hDcwdef]
-    linarith
-  have hDcw : StandardCap.transitionEnd < Dcw := by
+    linarith only
+  have hDcw : DifferentialGeometry.Geometry.Neck.transitionEnd < Dcw := by
     have : 0 ≤ Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) :=
       by positivity
-    linarith
+    linarith only [hTE, this, hDcwdef]
   set K : ℝ := (2 + Ctime * (16 * c ^ 2)) * M with hKdef
   have hK : 0 < K := by positivity
-  obtain ⟨ε₀, hε₀, hrecords⟩ := exists_cutoff_record_bounds.{u} Dcw K hK hDcw
+  obtain ⟨ε₀, hε₀, hrecords⟩ := exists_cutoff_records_with_canonical_windows_and_neck_scale_lower_bound.{u} Dcw K hK hDcw
   refine ⟨r₀, 1, (Real.sqrt (4 * K))⁻¹, ε₀, Dcw + 2, 2, hr₀, one_pos, by positivity, hε₀,
-    by linarith, ?_⟩
+    by linarith only [hDcw, hTE], ?_⟩
   intro p₀ δbound ρbound hacc₀ hD₀ hm₀ _ hρ₀ H hH hpinch
   have hsimply : ∀ (k : Fin (H.eventCount + 1)) (x : (H.stage k).Carrier),
       SimplyConnectedSpace (connectedComponent x) :=
@@ -600,7 +610,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
       hrecords H hH.2.2.2.1 hH.2.2.2.2 hacc₀ hD₀ hm₀ hρ₀
     refine hS0 H hκpos ?_
     refine H.noncollapsedAtRegularTimesBefore_of_slab_supply records hcan hscale hacc hphi hpinch
-      hwinScale hbig hqM hqsM hM4 hc hcgrad hctime hcpinch (by linarith : Dcw ≤ Dcw + 2) hradius
+      hwinScale hbig hqM hqsM hM4 hc hcgrad hctime hcpinch (by linarith only : Dcw ≤ Dcw + 2) hradius
       le_rfl hwin hr₀ hr₀c hr₀ε hr₀1 hcη hcBG.le hκ₁.le hBG hκW.le hW
       (fun t x => hsimply _ x) habove (hinit H hH.1 (fun i => (records i).singular)) ?_
     intro t ht hreg
@@ -612,7 +622,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
       have h2 : H.time j.succ ≤ H.time (Fin.last H.eventCount) :=
         H.time_strictMono.monotone (Fin.le_last _)
       have h3 : H.time (Fin.last H.eventCount) ≤ (t : ℝ) := h1
-      linarith [ht₀.2]
+      exact (not_lt_of_ge (h2.trans h3)) (ht.trans_le ht₀.2)
     obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hk
     have hle := H.toHistory.activeStage_time_le t
     rw [← hi] at hle
@@ -620,12 +630,12 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
     have hij : i ≤ j := by
       by_contra hji
       have hlt : j < i := lt_of_not_ge hji
-      have : H.time j.succ ≤ H.time i.castSucc :=
+      have htime : H.time j.succ ≤ H.time i.castSucc :=
         H.time_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hlt)
-      linarith [ht₀.2]
+      exact (not_lt_of_ge (htime.trans hle')) (ht.trans_le ht₀.2)
     refine ⟨i, hi.symm, ?_⟩
     rcases hij.lt_or_eq with hlt | rfl
-    · exact H.exists_eventSlab_bounds_of_castSucc_lt hder hgrad hspat t hreg i hi.symm
+    · exact H.exists_eventSlab_bounds_of_stage_lt hder hgrad hspat t hreg i hi.symm
         (Fin.castSucc_lt_castSucc_iff.mpr hlt)
     · refine ⟨t₀, ⟨lt_of_le_of_ne hle' (hreg _), ht⟩, fun j' hj' => hder j' ?_, hdb, hgb, hsb⟩
       rw [← hi] at hj'
@@ -640,7 +650,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
     refine hS0 _ hκpos ?_
     refine RetainedCoreHistory.noncollapsedAtRegularTimesBefore_of_slab_supply _ records hcan
       hscale hacc hphi (H.eventSlabsPinched_extendHorizon hpinch hHT _ hG.2) hwinScale hbig hqM
-      hqsM hM4 hc hcgrad hctime hcpinch (by linarith : Dcw ≤ Dcw + 2) hradius le_rfl hwin hr₀
+      hqsM hM4 hc hcgrad hctime hcpinch (by linarith only : Dcw ≤ Dcw + 2) hradius le_rfl hwin hr₀
       hr₀c hr₀ε hr₀1 hcη hcBG.le hκ₁.le hBG hκW.le hW (fun t x => hsimply _ x)
       (habove T hT hTs hTt)
       (hinit _ (hH.1.elim fun A => ⟨⟨A.map, A.positive, A.metric_eq⟩⟩)
@@ -663,9 +673,9 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
       exact H.eventSlabsDerivative_extendHorizon hder hHT _ hG.2
     · left
       obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hlastA
-      exact ⟨i, hi.symm, RetainedCoreHistory.exists_eventSlab_bounds_of_castSucc_lt _
+      exact ⟨i, hi.symm, RetainedCoreHistory.exists_eventSlab_bounds_of_stage_lt _
         (H.eventSlabsDerivative_extendHorizon hder hHT _ hG.2)
         (H.eventSlabsGradient_extendHorizon hgrad hHT _ hG.2) hspat t hreg i hi.symm
         (Fin.castSucc_lt_last i)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

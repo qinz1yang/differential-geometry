@@ -1,6 +1,58 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapStep
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+
+@[expose] public section
+
+section IteratedSobolev
+
+noncomputable section
+
+open MeasureTheory Set Filter Topology
+open scoped ENNReal NNReal
+
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
+
+
+
+
+variable {d : ℕ}
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+theorem classicalPartial_memWkp_and_wkpNorm_le
+    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
+    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
+    (hu_mem : Sobolev.Euclidean.MemWkp (d := d) (k + 1) p u Ω) (l : Fin d) :
+    Sobolev.Euclidean.MemWkp (d := d) k p
+        (fun x => (fderiv ℝ u x) (EuclideanSpace.single l 1)) Ω ∧
+      Sobolev.Euclidean.iteratedWeakSobolevNorm (d := d) k p
+          (fun x => (fderiv ℝ u x) (EuclideanSpace.single l 1)) Ω ≤
+        Sobolev.Euclidean.iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω := by
+  classical
+  have hu_W1 : DeGiorgi.MemW1p (d := d) p u Ω := hu_mem.memW1p
+  have h_ae := Sobolev.Euclidean.chosenWeakPartial_smooth_ae_eq (d := d) hp hΩ hu hu_W1 l
+  constructor
+  · have h_chosen_mem : Sobolev.Euclidean.MemWkp (d := d) k p
+        (Sobolev.Euclidean.chosenWeakPartialOrZero (d := d) p l u Ω) Ω :=
+      hu_mem.chosenWeakPartial_mem l
+    exact (Sobolev.Euclidean.MemWkp_congr_ae (d := d) hp hΩ h_ae).mp h_chosen_mem
+  · rw [← Sobolev.Euclidean.wkpNorm_congr_ae (d := d) hp hΩ h_ae]
+    exact Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k u l
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
+
+end
+
+end IteratedSobolev
+
 
 noncomputable section
 
@@ -8,24 +60,21 @@ open Bundle Manifold Set Filter MeasureTheory Topology Function
 open scoped Manifold Topology ContDiff BigOperators Matrix InnerProductSpace
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
-open DifferentialGeometry.Analysis.Sobolev.NirenbergIteration
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -91,26 +140,9 @@ theorem memWkp_finset_sum
     {k : ℕ} {Ω : Set EE} (hΩ : IsOpen Ω)
     {ι : Type*} (S : Finset ι) (F : ι → EE → ℝ)
     (hF : ∀ a ∈ S, MemWkp (d := d) k 2 (F a) Ω) :
-    MemWkp (d := d) k 2 (fun x => ∑ a ∈ S, F a x) Ω := by
-  classical
-  induction S using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact MemWkp_zero_fun (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ
-  | insert a S ha ih =>
-      have hF_a : MemWkp (d := d) k 2 (F a) Ω :=
-        hF a (Finset.mem_insert_self a S)
-      have hF_S : ∀ b ∈ S, MemWkp (d := d) k 2 (F b) Ω :=
-        fun b hb => hF b (Finset.mem_insert_of_mem hb)
-      have h_sum : MemWkp (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω := ih hF_S
-      have h_add :=
-        MemWkp.add (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hF_a h_sum
-      have h_eq :
-          (fun x => F a x + ∑ b ∈ S, F b x) =
-            (fun x => ∑ b ∈ insert a S, F b x) := by
-        funext x
-        rw [Finset.sum_insert ha]
-      rwa [h_eq] at h_add
+    MemWkp (d := d) k 2 (fun x => ∑ a ∈ S, F a x) Ω :=
+  DifferentialGeometry.Analysis.Sobolev.Euclidean.memWkp_finset_sum
+    (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ S F hF
 
 omit [NeZero d] in
 theorem wkpNorm_finset_sum_le
@@ -121,45 +153,9 @@ theorem wkpNorm_finset_sum_le
     (hbound : ∀ a ∈ S,
       iteratedWeakSobolevNorm (d := d) k 2 (F a) Ω ≤ ENNReal.ofReal (κ a) * D) :
     iteratedWeakSobolevNorm (d := d) k 2 (fun x => ∑ a ∈ S, F a x) Ω ≤
-      ENNReal.ofReal (∑ a ∈ S, κ a) * D := by
-  classical
-  induction S using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      rw [wkpNorm_zero_fun_zero (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ,
-        ENNReal.ofReal_zero, zero_mul]
-  | insert a S ha ih =>
-      have hF_a : MemWkp (d := d) k 2 (F a) Ω :=
-        hF a (Finset.mem_insert_self a S)
-      have hF_S : ∀ b ∈ S, MemWkp (d := d) k 2 (F b) Ω :=
-        fun b hb => hF b (Finset.mem_insert_of_mem hb)
-      have hκ_S : ∀ b ∈ S, 0 ≤ κ b :=
-        fun b hb => hκ_nn b (Finset.mem_insert_of_mem hb)
-      have hbound_S : ∀ b ∈ S,
-          iteratedWeakSobolevNorm (d := d) k 2 (F b) Ω ≤ ENNReal.ofReal (κ b) * D :=
-        fun b hb => hbound b (Finset.mem_insert_of_mem hb)
-      have h_sum_mem : MemWkp (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω :=
-        memWkp_finset_sum (d := d) hΩ S F hF_S
-      have h_ih := ih hF_S hκ_S hbound_S
-      have h_eq :
-          (fun x => ∑ b ∈ insert a S, F b x) =
-            (fun x => F a x + ∑ b ∈ S, F b x) := by
-        funext x
-        rw [Finset.sum_insert ha]
-      rw [h_eq]
-      have h_tri :=
-        wkpNorm_add_le (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hF_a h_sum_mem
-      refine h_tri.trans ?_
-      have h_terms :
-          iteratedWeakSobolevNorm (d := d) k 2 (F a) Ω +
-              iteratedWeakSobolevNorm (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω ≤
-            ENNReal.ofReal (κ a) * D + ENNReal.ofReal (∑ b ∈ S, κ b) * D :=
-        add_le_add (hbound a (Finset.mem_insert_self a S)) h_ih
-      refine h_terms.trans ?_
-      rw [Finset.sum_insert ha,
-        ENNReal.ofReal_add (hκ_nn a (Finset.mem_insert_self a S))
-          (Finset.sum_nonneg hκ_S),
-        add_mul]
+      ENNReal.ofReal (∑ a ∈ S, κ a) * D :=
+  DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_finset_sum_le
+    (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ S F hF κ hκ_nn D hbound
 
 omit [NeZero d] in
 theorem classicalPartial_memWkp_of_memWkp_succ
@@ -167,15 +163,9 @@ theorem classicalPartial_memWkp_of_memWkp_succ
     {ψ : EE → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ : MemWkp (d := d) (k + 1) 2 ψ Ω) (l : Fin d) :
     MemWkp (d := d) k 2
-      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) Ω := by
-  classical
-  have hψ_W1 : DeGiorgi.MemW1p (d := d) 2 ψ Ω := hψ.memW1p
-  have h_ae := chosenWeakPartial_smooth_ae_eq (d := d)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ_W1 l
-  have h_chosen_mem : MemWkp (d := d) k 2 (chosenWeakPartialOrZero 2 l ψ Ω) Ω :=
-    hψ.chosenWeakPartial_mem l
-  exact (MemWkp_congr_ae (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ h_ae).mp
-    h_chosen_mem
+      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) Ω :=
+  (DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.classicalPartial_memWkp_and_wkpNorm_le
+    (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ l).1
 
 omit [NeZero d] in
 theorem wkpNorm_classicalPartial_le
@@ -184,13 +174,9 @@ theorem wkpNorm_classicalPartial_le
     (hψ : MemWkp (d := d) (k + 1) 2 ψ Ω) (l : Fin d) :
     iteratedWeakSobolevNorm (d := d) k 2
         (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) Ω ≤
-      iteratedWeakSobolevNorm (d := d) (k + 1) 2 ψ Ω := by
-  classical
-  have hψ_W1 : DeGiorgi.MemW1p (d := d) 2 ψ Ω := hψ.memW1p
-  have h_ae := chosenWeakPartial_smooth_ae_eq (d := d)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ_W1 l
-  rw [← wkpNorm_congr_ae (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ h_ae]
-  exact wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k ψ l
+      iteratedWeakSobolevNorm (d := d) (k + 1) 2 ψ Ω :=
+  (DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.classicalPartial_memWkp_and_wkpNorm_le
+    (d := d) (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hψ_smooth hψ l).2
 
 private theorem exists_wkpNorm_smul_smooth_le_on_precompact
     (k : ℕ) {Ω : Set EE} (hΩ_open : IsOpen Ω)
@@ -205,7 +191,7 @@ private theorem exists_wkpNorm_smul_smooth_le_on_precompact
       hΩ_compact_closure k
   obtain ⟨K, hK_pos, hK_bound⟩ :=
     wkpNorm_smul_smooth_bounded_le (d := d) k
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       hΩ_open hη_smooth hC_nn hC_bound
   refine ⟨K, hK_pos.le, fun {u} hu => ⟨?_, hK_bound hu⟩⟩
   exact MemWkp.smul_smooth_bounded (d := d) k (by norm_num : (1 : ℝ≥0∞) ≤ 2)
@@ -218,7 +204,6 @@ section ArithmeticHeadline
 variable {d : ℕ} [NeZero d]
 
 local notation "EE" => EuclideanSpace ℝ (Fin d)
-
 
 theorem perturbedSource_memWkp_of_source_memWkp
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE)) (m : ℕ)
@@ -244,7 +229,7 @@ theorem perturbedSource_memWkp_of_source_memWkp
   have h_dla_smooth : ∀ i j : Fin d, ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE =>
         (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    fun i j => contDiff_partial_eta (d := d) (B.contDiff_a i j) l
+    fun i j => contDiff_partial_eta (d := d) (B.smooth_a i j) l
   have h_pair_data : ∀ i j : Fin d, ∃ K' : ℝ, 0 ≤ K' ∧
       ∀ {w : EE → ℝ}, MemWkp (d := d) (m + 1) 2 w Ω →
         MemWkp (d := d) (m + 1) 2
@@ -361,7 +346,7 @@ theorem perturbedSource_memWkp_of_source_memWkp
       (fun i _ => hCrow_mem i) (fun i => ∑ j : Fin d, K_pair i j)
       (fun i _ => Finset.sum_nonneg (fun j _ => hK_pair_nn i j))
       (iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) (fun i _ => hCrow_norm i)
-    rwa [hKdiv_def]
+    exact h
   have h_pert_eq :
       perturbedSource (d := d) B u f l =
         (fun x => (termA x - termB x) + termC x) := by
@@ -447,11 +432,13 @@ noncomputable def iteratedPerturbedSource
         (perturbedSource (d := d) B u f (idx 0))
         (fun i : Fin m => idx i.succ)
 
+omit [NeZero d] in
 @[simp] theorem iteratedPerturbedSource_zero
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     (u f : EE → ℝ) (idx : Fin 0 → Fin d) :
     iteratedPerturbedSource (d := d) B 0 u f idx = f := rfl
 
+omit [NeZero d] in
 theorem iteratedPerturbedSource_succ
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     (m : ℕ) (u f : EE → ℝ) (idx : Fin (m + 1) → Fin d) :
@@ -461,6 +448,7 @@ theorem iteratedPerturbedSource_succ
         (perturbedSource (d := d) B u f (idx 0))
         (fun i : Fin m => idx i.succ) := rfl
 
+omit [NeZero d] in
 theorem contDiff_perturbedSource
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     {u f : EE → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -484,12 +472,13 @@ theorem contDiff_perturbedSource
   have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE =>
         (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    contDiff_partial_eta (d := d) (B.contDiff_a i j) l
+    contDiff_partial_eta (d := d) (B.smooth_a i j) l
   have h_diu : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
     contDiff_partial_eta (d := d) hu i
   exact contDiff_partial_eta (d := d) (h_deTurckLieConnectionDifferenceDerivative.mul h_diu) j
 
+omit [NeZero d] in
 theorem iterated_partial_isSmoothWeakSolution
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
     (m : ℕ) :
@@ -523,49 +512,50 @@ section TensorMixed
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponent_iterated_partial_isSmoothWeakSolution
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
-    (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (hK_target : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
+    (P₀ : DirichletForm.CovChartMetricGramInv.CompIdx E r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
-    (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
+    (hT_K : tsupport (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
     (hweak : ∀ v : SmoothCcTensor g r s,
       ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun)
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun)
     (m : ℕ) (idx : Fin m → Fin (Module.finrank ℝ E)) :
-    (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
+    (WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
       (iterClassicalPartial (d := Module.finrank ℝ E) m idx
-        (tensorComponentEuclid (I := I) (M := M) g r s T α P₀))
+        (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀))
       (iteratedPerturbedSource (d := Module.finrank ℝ E)
-        (tensorPrincipalForm (I := I) (M := M) g α hK hK_target) m
-        (tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
-        (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀)
+        (WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target) m
+        (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
+        (WeakSolution.tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀)
         idx) := by
   classical
   have h_base :
-      (tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
-        (tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
-        (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) :=
-    tensorComponent_isSmoothWeakSolution (I := I) (M := M)
+      (WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target).IsSmoothWeakSolution
+        (WeakSolution.tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
+        (WeakSolution.tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) :=
+    WeakSolution.tensorComponent_isSmoothWeakSolution (I := I) (M := M)
       g r s T F α hK hK_target P₀ hT_support hF_support hT_K hweak
   have h_base_source_smooth :
       ContDiff ℝ (⊤ : ℕ∞)
-        (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) :=
-    tensorComponentWeakRHS_contDiff (I := I) (M := M)
+        (WeakSolution.tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) :=
+    WeakSolution.tensorComponentWeakRHS_contDiff (I := I) (M := M)
       g r s T F α P₀ hT_support hF_support
   exact iterated_partial_isSmoothWeakSolution (d := Module.finrank ℝ E)
-    (tensorPrincipalForm (I := I) (M := M) g α hK hK_target) m h_base
+    (WeakSolution.tensorPrincipalForm (I := I) (M := M) g α hK hK_target) m h_base
     h_base_source_smooth idx
 
 end TensorMixed
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap
 
 end

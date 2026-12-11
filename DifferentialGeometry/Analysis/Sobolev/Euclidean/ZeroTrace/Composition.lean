@@ -1,13 +1,115 @@
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
-import Mathlib.Topology.Order.LiminfLimsup
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Profiles
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition.OpenBall
+module
+
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
+
+public section
+section
+
+noncomputable section
+
+open Set MeasureTheory Filter
+open scoped ContDiff ENNReal NNReal
+
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+variable {d : ℕ} {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+local notation "F" => EuclideanSpace ℝ ι
+local notation "H" => EuclideanSpace ℝ κ
+
+private theorem hasWeakPartialDeriv_ball_of_forall_smaller_ball
+    {c : E} {a : ℝ} {u v : E → ℝ} {j : Fin d}
+    (h : ∀ r < a, DeGiorgi.HasWeakPartialDeriv j v u (Metric.ball c r)) :
+    DeGiorgi.HasWeakPartialDeriv j v u (Metric.ball c a) := by
+  intro ψ hψ hψc hψB
+  obtain ⟨r, hra, hψr⟩ := exists_lt_subset_ball (isClosed_tsupport ψ) hψB
+  have hid := h r hra ψ hψ hψc hψr
+  have hleft (s : Set E) (hs : tsupport ψ ⊆ s) :
+      (∫ x in s, u x * fderiv ℝ ψ x (EuclideanSpace.single j 1)) =
+        ∫ x, u x * fderiv ℝ ψ x (EuclideanSpace.single j 1) := by
+    apply setIntegral_eq_integral_of_forall_compl_eq_zero
+    intro x hx
+    have hxs : x ∉ tsupport ψ := fun hmem => hx (hs hmem)
+    rw [fderiv_of_notMem_tsupport ℝ hxs, zero_apply, mul_zero]
+  have hright (s : Set E) (hs : tsupport ψ ⊆ s) :
+      (∫ x in s, v x * ψ x) = ∫ x, v x * ψ x := by
+    apply setIntegral_eq_integral_of_forall_compl_eq_zero
+    intro x hx
+    have hxs : x ∉ tsupport ψ := fun hmem => hx (hs hmem)
+    rw [image_eq_zero_of_notMem_tsupport hxs, mul_zero]
+  rw [hleft (Metric.ball c r) hψr, hright (Metric.ball c r) hψr] at hid
+  rw [hleft (Metric.ball c a) hψB, hright (Metric.ball c a) hψB]
+  exact hid
+
+theorem exists_memW1pWitnesses_comp_contDiff_on_ball_of_bounded_fderiv
+    {c : E} {a : ℝ} {f : E → F}
+    (hf : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => f x i) (Metric.ball c a))
+    (T : F → H) (hT : ContDiff ℝ 1 T)
+    {C : ℝ} (hC : ∀ y, ‖fderiv ℝ T y‖ ≤ C) :
+    ∃ hw : ∀ k, DeGiorgi.MemW1pWitness 2 (fun x => T (f x) k) (Metric.ball c a),
+      ∀ k x j, (hw k).weakGrad x j =
+        (fderiv ℝ T (f x) (WithLp.toLp 2 (fun i => (hf i).weakGrad x j))) k := by
+  let B := Metric.ball c a
+  let : IsFiniteMeasure (volume.restrict B) := isFiniteMeasure_restrict.mpr
+    ((measure_mono Metric.ball_subset_closedBall).trans_lt
+      (isCompact_closedBall c a).measure_lt_top).ne
+  have hfm : MemLp f 2 (volume.restrict B) :=
+    MemLp.of_eval_piLp fun i => (hf i).memLp
+  have hC0 : 0 ≤ C := (norm_nonneg (fderiv ℝ T 0)).trans (hC 0)
+  let L : ℝ≥0 := NNReal.mk C hC0
+  have hLip : LipschitzWith L T := lipschitzWith_of_nnNorm_fderiv_le
+    (hT.differentiable one_ne_zero) (fun y => hC y)
+  have hTm : MemLp (fun x => T (f x)) 2 (volume.restrict B) := by
+    have hsub : MemLp (fun x => T (f x) - T 0) 2 (volume.restrict B) := by
+      apply hfm.of_le_mul
+        ((hT.continuous.comp_aestronglyMeasurable hfm.aestronglyMeasurable).sub
+          aestronglyMeasurable_const)
+      exact Filter.Eventually.of_forall fun x => by
+        change ‖T (f x) - T 0‖ ≤ (L : ℝ) * ‖f x‖
+        simpa only [sub_zero] using hLip.norm_sub_le (f x) 0
+    simpa only [Pi.add_def, sub_add_cancel] using hsub.add (memLp_const (T 0))
+  let G (j : Fin d) (x : E) : F := WithLp.toLp 2 (fun i => (hf i).weakGrad x j)
+  have hG (j : Fin d) : MemLp (G j) 2 (volume.restrict B) :=
+    MemLp.of_eval_piLp fun i => (hf i).weakGrad_component_memLp j
+  have htarget (j : Fin d) :
+      MemLp (fun x => fderiv ℝ T (f x) (G j x)) 2 (volume.restrict B) :=
+    MemLp.clm_apply_of_ae_norm_le
+      ((hT.continuous_fderiv one_ne_zero).comp_aestronglyMeasurable hfm.aestronglyMeasurable)
+      (Filter.Eventually.of_forall fun x => hC (f x)) (hG j)
+  have hweak (k : κ) (j : Fin d) :
+      DeGiorgi.HasWeakPartialDeriv j
+        (fun x => (fderiv ℝ T (f x) (G j x)) k) (fun x => T (f x) k) B := by
+    apply hasWeakPartialDeriv_ball_of_forall_smaller_ball
+    intro r hra
+    obtain ⟨hw, hweq⟩ := exists_memW1pWitnesses_comp_contDiff_on_ball
+      Metric.isOpen_ball hf T hT hC (Metric.closedBall_subset_ball hra)
+    have heq : (fun x => (hw k).weakGrad x j) =
+        fun x => (fderiv ℝ T (f x) (G j x)) k := by
+      funext x
+      exact hweq k x j
+    have hh := (hw k).isWeakGrad j
+    change DeGiorgi.HasWeakPartialDeriv j (fun x => (hw k).weakGrad x j)
+      (fun x => T (f x) k) (Metric.ball c r) at hh
+    rw [heq] at hh
+    exact hh
+  let hw (k : κ) : DeGiorgi.MemW1pWitness 2 (fun x => T (f x) k) B :=
+    { memLp := hTm.eval_piLp k
+      weakGrad := fun x => WithLp.toLp 2 (fun j => (fderiv ℝ T (f x) (G j x)) k)
+      weakGrad_component_memLp := fun j => (htarget j).eval_piLp k
+      isWeakGrad := fun j => hweak k j }
+  exact ⟨hw, fun k x j => rfl⟩
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+end
+
+end
+
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -18,7 +120,6 @@ namespace DeGiorgi
 
 variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
 
 private theorem norm_gradLp_compSmoothBounded_le
     {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ} (hu : MemW1pWitness 2 u Ω)
@@ -45,7 +146,7 @@ private theorem norm_gradLp_compSmoothBounded_le
   apply hmono.trans_eq
   change eLpNorm ((L : ℝ) • hu.weakGrad) 2 (volume.restrict Ω) = _
   rw [eLpNorm_const_smul]
-  simp only [Real.enorm_eq_ofReal_abs, abs_of_nonneg L.coe_nonneg, ENNReal.ofReal_coe_nnreal]
+  simp only [Real.eNorm_eq_ofReal_abs, abs_of_nonneg L.coe_nonneg, ENNReal.ofReal_coe_nnreal]
 
 omit [NeZero d] in
 private theorem norm_gradLp_add_le
@@ -139,7 +240,7 @@ theorem MemW01p.comp_smooth_of_eq_zero_on_datum
       ((hfnSupport n).trans (hφΩ n))
   let hv : MemW1pWitness 2 v Ω := (hu.add hd).congr (Eventually.of_forall fun x => by ring)
   let hΦv : MemW1pWitness 2 (fun x => Φ (v x)) Ω := hv.compSmoothBounded hΩ Φ hΦ hΦ0 ⟨(L : ℝ), by simpa only [Real.norm_eq_abs] using hL⟩
-  have hLip : LipschitzWith L Φ := lipschitzWith_of_nnnorm_deriv_le
+  have hLip : LipschitzWith L Φ := lipschitzWith_of_nnNorm_deriv_le
     (hΦ.differentiable (by simp)) (fun x => by exact_mod_cast hL x)
   have hfunlim : Tendsto (fun n => eLpNorm (fun x => fn n x - Φ (v x)) 2
       (volume.restrict Ω)) atTop (𝓝 0) := by
@@ -165,7 +266,7 @@ theorem MemW01p.comp_smooth_of_eq_zero_on_datum
       _ = (L : ℝ≥0∞) * eLpNorm (fun x => φ n x - (v x - u x)) 2 (volume.restrict Ω) := by
         change eLpNorm ((L : ℝ) • (fun x => φ n x - (v x - u x))) 2 _ = _
         rw [eLpNorm_const_smul]
-        simp only [Real.enorm_eq_ofReal_abs, abs_of_nonneg L.coe_nonneg,
+        simp only [Real.eNorm_eq_ofReal_abs, abs_of_nonneg L.coe_nonneg,
           ENNReal.ofReal_coe_nnreal]
   have hbound (n : ℕ) : ‖gradLpOfWitness (Classical.choose (hfn0 n).2)‖ ≤
       (L : ℝ) * (‖gradLpOfWitness hb‖ + B) := by
@@ -176,7 +277,7 @@ theorem MemW01p.comp_smooth_of_eq_zero_on_datum
     exact (norm_gradLp_compSmoothBounded_le hΩ (hb.add (hφw n)) Φ hΦ hΦ0 hL).trans
       (mul_le_mul_of_nonneg_left ((norm_gradLp_add_le hb (hφw n)).trans
         (add_le_add_right (hB' n) _)) L.coe_nonneg)
-  exact (exists_weakly_convergent_gradients_of_tendsto_L2
+  exact (exists_weakly_convergent_gradients_of_tendsto_eLpNorm
     hΩ hfn0 hΦv.memLp hbound hfunlim).1
 
 end DeGiorgi
@@ -300,7 +401,7 @@ theorem memW01p_comp_sub_of_bounded_fderiv
   have hΩ : IsOpen Ω := Metric.isOpen_ball
   have hC0 : 0 ≤ C := (norm_nonneg (fderiv ℝ T 0)).trans (hC 0)
   let L : ℝ≥0 := NNReal.mk C hC0
-  have hLip : LipschitzWith L T := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith L T := lipschitzWith_of_nnNorm_fderiv_le
     (hT.differentiable one_ne_zero) hC
   choose φ B ht hφlim hφbound using fun i =>
     exists_smooth_h01_approximation_bounded_gradient hΩ (hvu i)
@@ -394,8 +495,8 @@ theorem memW01p_comp_sub_of_bounded_fderiv
     have hn : ‖DeGiorgi.gradLpOfWitness (hs n i)‖ ≤ ‖DeGiorgi.gradLpOfWitness (hu i)‖ + B i := by
       rw [heq]
       exact (norm_add_le _ _).trans (add_le_add_right (hφbound i n) _)
-    rw [← Lp.enorm_toLp (hs n i).weakGrad_memLp]
-    simpa only [enorm_eq_nnnorm, ENNReal.coe_nnreal_eq, coe_nnnorm,
+    rw [← Lp.eNorm_toLp (hs n i).weakGrad_memLp]
+    simpa only [eNorm_eq_nnNorm, ENNReal.coe_nnreal_eq, coe_nnNorm,
       DeGiorgi.gradLpOfWitness] using ENNReal.ofReal_le_ofReal hn
   have htarget (n : ℕ) (k : κ) : eLpNorm (hTs n k).weakGrad 2 (volume.restrict Ω) ≤
       (d : ℝ≥0∞) * ENNReal.ofReal C * S :=
@@ -426,7 +527,7 @@ theorem memW01p_comp_sub_of_bounded_fderiv
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hfnLim (fun _ => zero_le)
       (fun n => eLpNorm_mono_ae ((hfn n k).memLp.sub (hf k).memLp).aestronglyMeasurable
         (Eventually.of_forall fun x => PiLp.norm_apply_le (fn n x - f x) k))
-  exact (exists_weakly_convergent_gradients_of_tendsto_L2 hΩ (fun n => hfn0 n k)
+  exact (exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ (fun n => hfn0 n k)
     (hf k).memLp hbound hlimk).1
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

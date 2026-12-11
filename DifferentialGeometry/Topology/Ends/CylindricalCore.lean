@@ -1,10 +1,14 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Lattice
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Lattice
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Maps.Proper.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.ProperConeFace
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
+module
+
+public import DifferentialGeometry.Analysis.Convex.ProperConeFace
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,10 +11,9 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
-open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH uF
 
@@ -27,8 +30,8 @@ def dualScalarization
   fun t x ↦ phi (u t x)
 
 def IsDualHeatPotSupersolutionOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (potential : Real → M → Real)
     (C : ProperCone Real F)
     (u : Real → M → F) : Prop :=
@@ -37,8 +40,8 @@ def IsDualHeatPotSupersolutionOn
       IsHeatPotSupersolutionOn D G potential (dualScalarization u phi)
 
 abbrev IsDualHeatSupersolutionOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (C : ProperCone Real F)
     (u : Real → M → F) : Prop :=
   IsDualHeatPotSupersolutionOn D G (fun _ _ ↦ 0) C u
@@ -47,13 +50,13 @@ omit [CompleteSpace E] in
 theorem properCone_mem_of_dual_heat_pot_supersolution_of_potential_le
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (potential : Real → M → Real)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (hsol : IsDualHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G potential C u)
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G potential C u)
     (B : Real)
     (hpotential : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, potential t x ≤ B)
     (hinit : ∀ x : M, u 0 x ∈ C) :
@@ -75,12 +78,12 @@ omit [CompleteSpace E] in
 theorem properCone_mem_of_dual_heat_supersolution
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (C : ProperCone Real F)
     (u : Real → M → F)
     (hsol : IsDualHeatSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G C u)
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G C u)
     (hinit : ∀ x : M, u 0 x ∈ C) :
     ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, u t x ∈ C := by
   exact properCone_mem_of_dual_heat_pot_supersolution_of_potential_le

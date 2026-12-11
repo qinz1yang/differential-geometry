@@ -1,15 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -63,17 +69,17 @@ theorem eventPrefix_stageMetric (j : Fin H.eventCount) {T : ℝ}
         (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt)) m) v := by
   cases m using Fin.lastCases with
   | last =>
-    rw [ObservedHistory.stageMetric_last_of_lt (h := hjT)]
-    change (H.toHistory.event j).incoming.flow.base.metric v =
+    rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hjT)]
+    change (H.toHistory.event j).incoming.flow.metric v =
       H.toHistory.stageMetric j.castSucc v
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
   | cast i =>
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     change _ = H.toHistory.stageMetric (Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i).castSucc v
-    rw [ObservedHistory.stageMetric_castSucc_apply]
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
     rfl
 
-private theorem rm_bound_of_stage_eq {K : ObservedHistory.{u}}
+private theorem rm_bound_of_stage_eq {K : EventData.ObservedHistory.{u}}
     {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
     (B : BackwardPointTrace K first last hle x) {m m' : Fin (K.eventCount + 1)} (hm : m' = m)
     (h1 : first ≤ m) (h2 : m ≤ last) (h1' : first ≤ m') (h2' : m' ≤ last) (v r : ℝ)
@@ -110,7 +116,7 @@ private theorem volume_lower_bound_of_stage_index {κ ρ t₀ : ℝ} (hH : H.Non
           r ^ 4 * normSq0S (H.toHistory.event i).terminal.metric y 4
             (metricRm04At (H.toHistory.event i).terminal.metric y) ≤ 1) :
     ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stage last).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier
         (H.toHistory.stageMetric last τ)
         (riemannianBallOf (H.toHistory.stageMetric last τ) p r) := by
   subst hlast
@@ -131,7 +137,9 @@ theorem noncollapsedBefore_eventPrefix (j : Fin H.eventCount) {T : ℝ}
   have hAτ := H.eventPrefix_activeStage_val j hjT hTj τ τ' rfl
   have hAa := H.eventPrefix_activeStage_val j hjT hTj a a' rfl
   have hka := (H.eventPrefix j T hjT hTj).toHistory.activeStage_mono hat
-  rw [H.eventPrefix_stageMetric j hjT hTj]
+  have hmetric := H.eventPrefix_stageMetric j hjT hTj
+    ((H.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ
+  rw [hmetric]
   refine H.volume_lower_bound_of_stage_index hH τ' (hτ.trans hT)
     (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
       ((H.eventPrefix j T hjT hTj).toHistory.activeStage τ)) (Fin.ext hAτ.symm) p hr0 hr a'
@@ -141,10 +149,11 @@ theorem noncollapsedBefore_eventPrefix (j : Fin H.eventCount) {T : ℝ}
   intro x hx
   have hx' : x ∈ riemannianBallOf ((H.eventPrefix j T hjT hTj).toHistory.stageMetric
       ((H.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ) p r := by
-    rw [H.eventPrefix_stageMetric j hjT hTj]
+    rw [hmetric]
     exact hx
   obtain ⟨A, hA1, hA2⟩ := htr x hx'
-  refine ⟨H.backwardPointTraceOfPrefix j.castSucc ⟨A.point, A.endpoint_eq, A.crossing⟩, ?_, ?_⟩
+  let B := H.backwardPointTraceOfPrefix j.castSucc ⟨A.point, A.endpoint_eq, A.crossing⟩
+  refine ⟨B, ?_, ?_⟩
   · intro v hav hvt
     have hvT : (v : ℝ) ≤ T := (show (v : ℝ) ≤ τ from hvt).trans τ.2.2
     let vK : Icc (0 : ℝ) (H.eventPrefix j T hjT hTj).toHistory.horizon := ⟨v, v.2.1, hvT⟩
@@ -152,16 +161,16 @@ theorem noncollapsedBefore_eventPrefix (j : Fin H.eventCount) {T : ℝ}
     have hav' : a ≤ vK := show (a : ℝ) ≤ v from hav
     have hvt' : vK ≤ τ := show (v : ℝ) ≤ τ from hvt
     have h := hA1 vK hav' hvt'
-    rw [H.eventPrefix_stageMetric j hjT hTj] at h
-    refine rm_bound_of_stage_eq _ (m' := Fin.castLE
+    rw [H.eventPrefix_stageMetric j hjT hTj
+      ((H.eventPrefix j T hjT hTj).toHistory.activeStage vK) vK] at h
+    exact rm_bound_of_stage_eq B (m' := Fin.castLE
       (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
         ((H.eventPrefix j T hjT hTj).toHistory.activeStage vK))
       (m := H.toHistory.activeStage v) (Fin.ext hAv) _ _
       (Fin.le_def.mpr (Fin.le_def.mp
         ((H.eventPrefix j T hjT hTj).toHistory.activeStage_mono hav')))
       (Fin.le_def.mpr (Fin.le_def.mp
-        ((H.eventPrefix j T hjT hTj).toHistory.activeStage_mono hvt'))) v r ?_
-    exact h
+        ((H.eventPrefix j T hjT hTj).toHistory.activeStage_mono hvt'))) v r h
   · intro i hi hil
     have hil' : i.val + 1 ≤ ((H.eventPrefix j T hjT hTj).toHistory.activeStage τ).val :=
       Fin.le_def.mp hil
@@ -216,4 +225,4 @@ theorem eventSlabsPinched_prefixAt (k : Fin (H.eventCount + 1)) {phi : ℝ → �
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

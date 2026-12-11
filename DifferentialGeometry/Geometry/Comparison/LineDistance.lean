@@ -1,13 +1,19 @@
-import DifferentialGeometry.Analysis.Convex.Affine
-import DifferentialGeometry.Geometry.Comparison.FourPoint
+module
+
+public import DifferentialGeometry.Analysis.Convex.Affine
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-variable {X : Type*} [MetricSpace X]
+variable {X Z : Type*} [MetricSpace X] [MetricSpace Z] {k : ℕ}
 
 noncomputable def lineCoordinate (γ : ℝ → X) (x : X) : ℝ :=
   (dist x (γ 0) ^ 2 + 1 - dist x (γ 1) ^ 2) / 2
@@ -16,25 +22,16 @@ theorem concaveOn_sq_dist_sub_sq_of_isometry
     (hs : fourPointComparison 0 (univ : Set X)) {γ : ℝ → X}
     (hγ : Isometry γ) (x : X) :
     ConcaveOn ℝ univ (fun t => dist x (γ t) ^ 2 - t ^ 2) := by
-  refine ⟨convex_univ, ?_⟩
-  intro u hu v hv a b ha hb hab
-  have hb1 : b ≤ 1 := by linarith
-  have haeq : a = 1 - b := by linarith
-  subst a
-  have hd₁ : dist (γ u) (γ ((1 - b) * u + b * v)) = b * dist (γ u) (γ v) := by
-    simp only [hγ.dist_eq, Real.dist_eq]
-    rw [show u - ((1 - b) * u + b * v) = b * (u - v) by ring,
-      abs_mul, abs_of_nonneg hb]
-  have hd₂ : dist (γ ((1 - b) * u + b * v)) (γ v) = (1 - b) * dist (γ u) (γ v) := by
-    simp only [hγ.dist_eq, Real.dist_eq]
-    rw [show (1 - b) * u + b * v - v = (1 - b) * (u - v) by ring,
-      abs_mul, abs_of_nonneg ha]
-  have h := quadratic_side_comparison_of_fourPointComparison hs
-    (mem_univ (γ u)) (mem_univ (γ v)) (mem_univ (γ ((1 - b) * u + b * v)))
-    (mem_univ x) ⟨hb, hb1⟩ hd₁ hd₂
-  rw [hγ.dist_eq, Real.dist_eq, sq_abs] at h
-  simp only [smul_eq_mul]
-  nlinarith
+  have hconv : ConvexOn ℝ univ (fun t => t ^ 2 - dist x (γ t) ^ 2) :=
+    convexOn_sq_sub_sq_dist_of_quadratic_side convex_univ
+      (fun s _ t _ => by simpa only [Real.dist_eq] using hγ.dist_eq s t) x
+      (fun a _ b _ z _ _ ht haz hzb =>
+        quadratic_side_comparison_of_fourPointComparison hs (mem_univ a) (mem_univ b)
+          (mem_univ z) (mem_univ x) ht haz hzb)
+  have hneg := hconv.neg
+  change ConcaveOn ℝ univ (fun t => -(t ^ 2 - dist x (γ t) ^ 2)) at hneg
+  simpa only [neg_sub] using hneg
+
 
 theorem sq_dist_isometry_line
     (hs : fourPointComparison 0 (univ : Set X)) {γ : ℝ → X}
@@ -143,4 +140,24 @@ theorem lineCoordinate_affine_of_dist
   dsimp [δ] at hδ
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+theorem lineCoordinate_eq_euclidean_coordinate_of_aligned_isometry
+    (e : X ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin k) × Z))
+    {γ : ℝ → X} {z : Z} {j : Fin k}
+    (halign : ∀ t, e (γ t) = WithLp.toLp 2 (PiLp.single 2 j t, z)) (x : X) :
+    lineCoordinate γ x = (e x).fst j := by
+  have hd (t : ℝ) := WithLp.prod_dist_sq_eq_add_sq (e x) (e (γ t))
+  have hzero := hd 0
+  have hone := hd 1
+  rw [e.dist_eq, halign] at hzero hone
+  change dist x (γ 0) ^ 2 = dist (e x).fst (PiLp.single 2 j 0) ^ 2 + dist (e x).snd z ^ 2 at hzero
+  change dist x (γ 1) ^ 2 = dist (e x).fst (PiLp.single 2 j 1) ^ 2 + dist (e x).snd z ^ 2 at hone
+  rw [(PiLp.single_eq_zero_iff 2 j).mpr rfl, dist_zero_right] at hzero
+  rw [dist_eq_norm, norm_sub_sq_real] at hone
+  have hinner : inner ℝ (e x).fst (PiLp.single 2 j (1 : ℝ)) = (e x).fst j := by
+    simpa only [EuclideanSpace.single, one_mul, conj_trivial] using
+      EuclideanSpace.inner_single_right j (1 : ℝ) (e x).fst
+  rw [hinner, PiLp.norm_single, norm_one, one_pow] at hone
+  unfold lineCoordinate
+  linarith
+
+end DifferentialGeometry.Geometry.Comparison

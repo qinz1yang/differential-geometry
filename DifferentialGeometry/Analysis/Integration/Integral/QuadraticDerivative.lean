@@ -1,11 +1,16 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
-import DifferentialGeometry.Analysis.Integration.Lp.Compact
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+
+public section
 
 noncomputable section
 
@@ -66,7 +71,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Integral
 
 variable {d : ℕ} {ι : Type*} [Fintype ι]
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -110,6 +115,6 @@ theorem tendsto_integral_target_metric_energy_of_strong_approximation
     (fun n x => fderiv ℝ (u n) x (EuclideanSpace.single j 1)) (G j)
     (fun n => hdu n j) (hG j) (hder j)
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Integration.Integral
 
 end

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+
+public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X Z : Type*} [MetricSpace X] [MetricSpace Z]
 
@@ -41,4 +45,4 @@ theorem tsupport_slim_chart_cutoff_subset {p : X} {Δ : ℝ} (hΔ : 0 < Δ) (z�
   change dist y.val p ≤ 901002 * Δ
   linarith [hfactor (φ y).snd]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

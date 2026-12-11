@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,13 +11,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -21,15 +23,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
-
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
@@ -74,11 +74,10 @@ private theorem dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
     dist (intrinsicGeodesic (I := I) g hEnorm p v s)
         (intrinsicGeodesic (I := I) g hEnorm p v t)
       ≤ Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
+  have h := Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
   rw [← riemannian_toReal_eq_dist (I := I)]
   refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
   rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
-
 
 private theorem tendsto_mul_nhdsGT_zero {t : ℝ} (ht : 0 < t) :
     Tendsto (fun s : ℝ => t * s) (𝓝[>] (0 : ℝ)) (𝓝[>] (0 : ℝ)) := by
@@ -104,11 +103,9 @@ theorem sdiff_relBoundary {C : Set M} : C \ relBoundary I C = maxSliceLocus I C 
   · intro hx
     exact ⟨maxSliceLocus_subset hx, fun h => h.2 hx⟩
 
-
-
 theorem isInnerDirection_of_frequently
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ C)
     {v : TangentSpace I p}
     (hfreq : ∃ᶠ s in 𝓝[>] (0 : ℝ),
       intrinsicGeodesic (I := I) g hEnorm p v s ∈ maxSliceLocus I C) :
@@ -119,11 +116,11 @@ theorem isInnerDirection_of_frequently
   have hcont : Continuous (intrinsicGeodesic (I := I) g hEnorm p v) :=
     intrinsicGeodesic_continuous (I := I) g hEnorm p v
   have hchord := minJoin_intrinsicGeodesic_near (I := I) (g := g) (hEnorm := hEnorm) v 0
-    (standardDiagonalInverseBranch (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p v 0))
+    (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p v 0))
   have hmapchord : Tendsto (fun s : ℝ => (s, (0 : ℝ))) (𝓝 (0 : ℝ))
       (𝓝 ((0 : ℝ), (0 : ℝ))) := (continuous_id.prodMk continuous_const).continuousAt
   have hchord' : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ t : ℝ,
-      minJoin (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p v 0)
+      Comparison.Convexity.minJoin (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p v 0)
           (intrinsicGeodesic (I := I) g hEnorm p v s) t =
         intrinsicGeodesic (I := I) g hEnorm p v (t * (s - 0) + 0) :=
     Eventually.filter_mono nhdsWithin_le_nhds (hmapchord.eventually hchord)
@@ -136,10 +133,10 @@ theorem isInnerDirection_of_frequently
   have hpair' : ∀ᶠ s in 𝓝[>] (0 : ℝ),
       intrinsicGeodesic (I := I) g hEnorm p v s ∈ maxSliceLocus I C → p ∈ C →
         ∀ t ∈ Ioc (0 : ℝ) 1,
-          minJoin (I := I) g hEnorm p (intrinsicGeodesic (I := I) g hEnorm p v s) t
+          Comparison.Convexity.minJoin (I := I) g hEnorm p (intrinsicGeodesic (I := I) g hEnorm p v s) t
             ∈ maxSliceLocus I C :=
     Eventually.filter_mono nhdsWithin_le_nhds
-      (hmappair.eventually (maxSliceLocus_pair (C := C) hEnorm hC (standardDiagonalInverseBranch (I := I) g hEnorm p)))
+      (hmappair.eventually (maxSliceLocus_pair (C := C) hEnorm hC (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p)))
   obtain ⟨s₀, hs₀N, hs₀chord, hs₀pair, hs₀pos⟩ :=
     (hfreq.and_eventually (hchord'.and (hpair'.and self_mem_nhdsWithin))).exists
   have hs₀ : (0 : ℝ) < s₀ := hs₀pos
@@ -156,7 +153,7 @@ theorem isInnerDirection_of_frequently
 
 theorem eventually_not_mem_maxSliceLocus_of_not_isInnerDirection
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ C)
     {v : TangentSpace I p} (hv : ¬ IsInnerDirection (I := I) g hEnorm C p v) :
     ∀ᶠ s in 𝓝[>] (0 : ℝ),
       expMapIntrinsic (I := I) g hEnorm p (s • v) ∉ maxSliceLocus I C := by
@@ -179,7 +176,7 @@ theorem isInnerDirection_smul
 
 theorem not_isInnerDirection_neg
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C)
     {p : M} (hp : p ∈ relBoundary I C) {v : TangentSpace I p}
     (hv : IsInnerDirection (I := I) g hEnorm C p v) :
     ¬ IsInnerDirection (I := I) g hEnorm C p (-v) := by
@@ -193,8 +190,6 @@ theorem not_isInnerDirection_neg
     (hv.and (eventually_not_mem_maxSliceLocus_of_back hEnorm hC hp hback)).exists
   exact hns hs
 
-
-
 def IsSupportingDirection (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) (p : M) (w : TangentSpace I p) :
     Prop :=
@@ -205,7 +200,7 @@ def IsSupportingDirection (g : SmoothRiemannianMetric I M)
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 theorem isInnerDirection_of_isSupportingDirection
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ C)
     {w : TangentSpace I p} (hw : IsSupportingDirection (I := I) g hEnorm C p w) :
     IsInnerDirection (I := I) g hEnorm C p w := by
   obtain ⟨hwu, l, hl, hqN, hqd⟩ := hw
@@ -262,7 +257,7 @@ theorem isInnerDirection_of_eventually_mem
   have hn : 0 < n := Real.sqrt_pos.2 hzz
   have hnsq : n ^ 2 = g.inner p z z := Real.sq_sqrt hzz.le
   have hunit : g.inner p (n⁻¹ • z) (n⁻¹ • z) = 1 := by
-    rw [gInner_smul_self (I := I) g p n⁻¹ z, ← hnsq, inv_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p n⁻¹ z, ← hnsq, inv_pow,
       inv_mul_cancel₀ (pow_ne_zero 2 (ne_of_gt hn))]
   have hwz : 0 < g.inner p w (n⁻¹ • z) := by
     rw [gInner_smul_right, g.symm p w z]
@@ -277,8 +272,6 @@ theorem isInnerDirection_of_eventually_mem
     isInnerDirection_iff.2 hkey
   have hfinal := isInnerDirection_smul (t := n) hn hscaled
   rwa [smul_smul, mul_inv_cancel₀ (ne_of_gt hn), one_smul] at hfinal
-
-
 
 def HasOpenTangentCone (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) : Prop :=
@@ -295,13 +288,11 @@ def HasAcuteTangentCone (g : SmoothRiemannianMetric I M)
         (∃ a b : ℝ, z = a • v + b • w) → 0 < g.inner p z w →
           ∀ᶠ s in 𝓝[>] (0 : ℝ), intrinsicGeodesic (I := I) g hEnorm p z s ∈ C
 
-
-
 theorem not_isInnerDirection_of_inner_lt_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C)
     (hacute : HasAcuteTangentCone (I := I) g hEnorm C)
     {p : M} (hp : p ∈ relBoundary I C) {w : TangentSpace I p}
     (hw : IsSupportingDirection (I := I) g hEnorm C p w)
@@ -321,7 +312,7 @@ theorem not_isInnerDirection_of_inner_nonpos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C)
     (hopen : HasOpenTangentCone (I := I) g hEnorm C)
     (hacute : HasAcuteTangentCone (I := I) g hEnorm C)
     {p : M} (hp : p ∈ relBoundary I C) {w : TangentSpace I p}
@@ -350,7 +341,7 @@ theorem eventually_not_mem_maxSliceLocus_of_inner_nonpos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C)
     (hopen : HasOpenTangentCone (I := I) g hEnorm C)
     (hacute : HasAcuteTangentCone (I := I) g hEnorm C)
     {p : M} (hp : p ∈ relBoundary I C) {w : TangentSpace I p}
@@ -365,10 +356,10 @@ theorem hasSupportingHalfSpaces_relBoundary
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hopen : HasOpenTangentCone (I := I) g hEnorm C)
     (hacute : HasAcuteTangentCone (I := I) g hEnorm C) :
-    HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C) := by
+    Nonnegative.HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C) := by
   intro q hq u hu hp v hvel
   have hqN : q ∈ maxSliceLocus I C := by
     rw [← sdiff_relBoundary (I := I) (C := C)]
@@ -386,7 +377,7 @@ theorem hasSupportingHalfSpaces_relBoundary
         (Metric.infDist q (relBoundary I C)) 1)
       (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm q u)
         (Metric.infDist q (relBoundary I C)) 1) = 1 := by
-    rw [intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u
+    rw [Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u
       (Metric.infDist q (relBoundary I C))]
     exact hu
   have hcontn : intrinsicGeodesic (I := I) g hEnorm q u
@@ -396,7 +387,7 @@ theorem hasSupportingHalfSpaces_relBoundary
           (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm q u)
             (Metric.infDist q (relBoundary I C)) 1)
           (-Metric.infDist q (relBoundary I C)) :=
-    congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm q u
+    congrFun (Exponential.intrinsicGeodesic_continuation (I := I) g hEnorm q u
       (Metric.infDist q (relBoundary I C))) (-Metric.infDist q (relBoundary I C))
   have hback_eq : intrinsicGeodesic (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm q u (Metric.infDist q (relBoundary I C)))
@@ -410,7 +401,7 @@ theorem hasSupportingHalfSpaces_relBoundary
         (Metric.infDist q (relBoundary I C)) 1)) := by
     refine ⟨?_, Metric.infDist q (relBoundary I C), hlpos, ?_, ?_⟩
     · rw [← neg_one_smul ℝ (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm q u)
-        (Metric.infDist q (relBoundary I C)) 1), gInner_smul_self (I := I) g _ (-1) _,
+        (Metric.infDist q (relBoundary I C)) 1), SmoothRiemannianMetric.metric_inner_smul_self (I := I) g _ (-1) _,
         hspeed]
       norm_num
     · rw [hback_eq]
@@ -427,4 +418,4 @@ theorem hasSupportingHalfSpaces_relBoundary
   rw [sdiff_relBoundary]
   exact hs
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison

@@ -1,24 +1,32 @@
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.Morse.NormalForm.Local
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.Handle.Defs
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Complex.ExponentialBounds
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
 
-namespace DifferentialGeometry.Topology.Morse
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell.Basic
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Attachment.Union
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+public import DifferentialGeometry.Topology.Handle.ModelHandle
+public import DifferentialGeometry.Analysis.Calculus.RadialStretch
+public import DifferentialGeometry.Analysis.ODE.RadialFlow
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.Morse.Attachment
 
 open Filter
 open DifferentialGeometry.Topology.Handle
 open scoped _root_.Topology
 
-
 noncomputable section
 
-namespace CellAttachment
+
 
 namespace Real
 
@@ -65,50 +73,6 @@ theorem smoothTransition_deriv_eq {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
       expNegInvGlue x * expNegInvGlue (1 - x) * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) := by
     ring
   rw [hnum2]
-
-theorem smoothTransition_deriv_zero_of_nonpos (x : ℝ) (hx : x ≤ 0) :
-    deriv Real.smoothTransition x = 0 := by
-  by_cases hx0 : x < 0
-  · have hconst' : Filter.EventuallyEq (nhds x)
-        (fun y : ℝ => Real.smoothTransition y) (fun _ => (0 : ℝ)) := by
-      rw [Filter.EventuallyEq]
-      filter_upwards [Iio_mem_nhds hx0] with y hy
-      exact Real.smoothTransition.zero_of_nonpos (le_of_lt hy)
-    have hd : HasDerivAt Real.smoothTransition 0 x := by
-      exact (hasDerivAt_const (x := x) (c := (0 : ℝ))).congr_of_eventuallyEq hconst'
-    rw [hd.deriv]
-  · have hxeq : x = 0 := le_antisymm hx (le_of_not_gt hx0)
-    subst x
-    have hτw : HasDerivWithinAt Real.smoothTransition 0 (Set.Iic 0) 0 := by
-      have hconst : HasDerivWithinAt (fun _ : ℝ => (0 : ℝ)) 0 (Set.Iic 0) 0 :=
-        hasDerivWithinAt_const (x := (0 : ℝ)) (s := Set.Iic 0) (c := (0 : ℝ))
-      refine hconst.congr_of_eventuallyEq ?_ ?_
-      · filter_upwards [self_mem_nhdsWithin] with y hy
-        exact Real.smoothTransition.zero_of_nonpos hy
-      · simp
-    exact HasDerivWithinAt.deriv_eq_zero hτw (uniqueDiffWithinAt_Iic 0)
-
-theorem smoothTransition_deriv_zero_of_one_le (x : ℝ) (hx : 1 ≤ x) :
-    deriv Real.smoothTransition x = 0 := by
-  by_cases hx0 : 1 < x
-  · have hconst' : Filter.EventuallyEq (nhds x)
-        (fun y : ℝ => Real.smoothTransition y) (fun _ => (1 : ℝ)) := by
-      rw [Filter.EventuallyEq]
-      filter_upwards [Ioi_mem_nhds hx0] with y hy
-      exact Real.smoothTransition.one_of_one_le (le_of_lt hy)
-    have hd : HasDerivAt Real.smoothTransition 0 x := by
-      exact (hasDerivAt_const (x := x) (c := (1 : ℝ))).congr_of_eventuallyEq hconst'
-    rw [hd.deriv]
-  · have hxeq : x = 1 := le_antisymm (by linarith) hx
-    subst x
-    have hτw : HasDerivWithinAt Real.smoothTransition 0 (Set.Ici 1) 1 := by
-      have hconst : HasDerivWithinAt (fun _ : ℝ => (1 : ℝ)) 0 (Set.Ici 1) 1 :=
-        hasDerivWithinAt_const (x := (1 : ℝ)) (s := Set.Ici 1) (c := (1 : ℝ))
-      refine hconst.congr_of_eventuallyEq ?_ ?_
-      · filter_upwards [self_mem_nhdsWithin] with y hy
-        exact Real.smoothTransition.one_of_one_le hy
-      · simp
-    exact HasDerivWithinAt.deriv_eq_zero hτw (uniqueDiffWithinAt_Ici 1)
 
 private theorem smoothTransition_deriv_le_forty_of_le_quarter (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) (hxlo : x ≤ 1 / 4) :
     deriv Real.smoothTransition x ≤ 40 := by
@@ -369,9 +333,9 @@ private theorem smoothTransition_deriv_le_forty_middle (x : ℝ) (hx0 : 0 < x) (
 theorem smoothTransition_deriv_le_forty (x : ℝ) : deriv Real.smoothTransition x ≤ 40 := by
   by_cases hx : x ≤ 0 ∨ 1 ≤ x
   · rcases hx with hxle | hxge
-    · rw [smoothTransition_deriv_zero_of_nonpos x hxle]
+    · rw [ModelCell.Real.smoothTransition_deriv_zero_of_nonpos x hxle]
       norm_num
-    · rw [smoothTransition_deriv_zero_of_one_le x hxge]
+    · rw [ModelCell.Real.smoothTransition_deriv_zero_of_one_le x hxge]
       norm_num
   · have hx0 : 0 < x := by
       rw [not_or] at hx
@@ -404,21 +368,6 @@ private theorem one_add_sub_one_mul_sq_le {U β : ℝ} (hU : 1 ≤ U)
     (1 + (U - 1) * β) ^ 2 ≤ U ^ 2 := by
   have hbounds := one_add_sub_one_mul_mem_Icc hU hβ
   exact (sq_le_sq₀ hbounds.1 (le_trans zero_le_one hU)).2 hbounds.2
-
-
-def negIdx {n k : ℕ} (hk : k ≤ n) (i : Fin k) : Fin n :=
-  Fin.castLE hk i
-
-def posIdx {n k : ℕ} (hk : k ≤ n) (j : Fin (n - k)) : Fin n :=
-  ⟨k + j, by omega⟩
-
-def morseNormalForm {n k : ℕ} (hk : k ≤ n) (c : ℝ) (y : MorseModel n) : ℝ :=
-  c + (1 / 2) * (∑ i : Fin k, - (y (negIdx hk i)) ^ 2 +
-    ∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2)
-
-def cellMap {n k : ℕ} (r : ℝ) (x : EuclideanSpace ℝ (Fin k)) :
-    MorseModel n :=
-  fun i => if h : i.val < k then r * x ⟨i.val, h⟩ else 0
 
 theorem cellMap_negIdx {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (x : EuclideanSpace ℝ (Fin k)) (i : Fin k) :
@@ -490,58 +439,30 @@ theorem cellMap_mem_sublevel_upper {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
     nlinarith only [hε, sq_nonneg ‖(x : EuclideanSpace ℝ (Fin k))‖]
   linarith
 
-def negPart {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) : EuclideanSpace ℝ (Fin k) :=
-  WithLp.toLp 2 (fun i : Fin k => y (negIdx hk i))
-
-def posPart {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) : EuclideanSpace ℝ (Fin (n - k)) :=
-  WithLp.toLp 2 (fun j : Fin (n - k) => y (posIdx hk j))
-
 theorem negPart_top {n : ℕ} (y : MorseModel n) :
-    (negPart (le_rfl : n ≤ n) y : EuclideanSpace ℝ (Fin n)) = y := by
+    (ModelCell.negPart (le_rfl : n ≤ n) y : EuclideanSpace ℝ (Fin n)) = y := by
   funext i
   rfl
 
 theorem posPart_top {n : ℕ} (y : MorseModel n) :
-    posPart (le_rfl : n ≤ n) y = (0 : EuclideanSpace ℝ (Fin (n - n))) := by
+    ModelCell.posPart (le_rfl : n ≤ n) y = (0 : EuclideanSpace ℝ (Fin (n - n))) := by
   ext i
   have hn : n - n = 0 := Nat.sub_self n
   have hi : i.1 < 0 := by simpa [hn] using i.isLt
   exact False.elim (Nat.not_lt_zero i.1 hi)
 
 theorem negPart_bot {n : ℕ} (y : MorseModel n) :
-    negPart (Nat.zero_le n) y = (0 : EuclideanSpace ℝ (Fin 0)) := by
+    ModelCell.negPart (Nat.zero_le n) y = (0 : EuclideanSpace ℝ (Fin 0)) := by
   ext i
   exact False.elim (Nat.not_lt_zero i.1 i.isLt)
 
 theorem posPart_bot {n : ℕ} (y : MorseModel n) :
-    (posPart (Nat.zero_le n) y : EuclideanSpace ℝ (Fin n)) = y := by
+    (ModelCell.posPart (Nat.zero_le n) y : EuclideanSpace ℝ (Fin n)) = y := by
   ext i
   change y (posIdx (Nat.zero_le n) i) = y i
   congr 1
   apply Fin.ext
   simp [posIdx]
-
-def recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) : MorseModel n :=
-  fun i => if h : i.val < k then a ⟨i.val, h⟩ else b ⟨i.val - k, by
-    have hkle : k ≤ i.val := le_of_not_gt h
-    have hi : i.val < n := i.isLt
-    omega⟩
-
-theorem recombine_negPart {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) (i : Fin k) :
-    recombine hk a b (negIdx hk i) = a i := by
-  dsimp [recombine, negIdx]
-  simp [i.isLt]
-
-theorem recombine_posPart {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) (j : Fin (n - k)) :
-    recombine hk a b (posIdx hk j) = b j := by
-  dsimp [recombine, posIdx]
-  rw [dite_eq_right (by omega : ¬ k + (j : ℕ) < k)]
-  apply congrArg b.ofLp
-  apply Fin.ext
-  simp
 
 theorem recombine_top {n : ℕ} (a : EuclideanSpace ℝ (Fin n))
     (b : EuclideanSpace ℝ (Fin (n - n))) :
@@ -556,52 +477,19 @@ theorem recombine_bot {n : ℕ} (a : EuclideanSpace ℝ (Fin 0))
   funext i
   dsimp [recombine]
 
-theorem recombine_decompose {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    recombine hk (negPart hk y) (posPart hk y) = y := by
-  funext i
-  by_cases h : i.val < k
-  · have hi : i = negIdx hk ⟨i.val, h⟩ := by
-      apply Fin.ext
-      rfl
-    calc
-      recombine hk (negPart hk y) (posPart hk y) i
-          = recombine hk (negPart hk y) (posPart hk y) (negIdx hk ⟨i.val, h⟩) := by rw [← hi]
-      _ = negPart hk y ⟨i.val, h⟩ := recombine_negPart hk (negPart hk y) (posPart hk y) ⟨i.val, h⟩
-      _ = y i := by
-        have hi' : negIdx hk ⟨i.val, h⟩ = i := hi.symm
-        change y (negIdx hk ⟨i.val, h⟩) = y i
-        rw [hi']
-  · have hi : i = posIdx hk ⟨i.val - k, by
-        have hkle : k ≤ i.val := le_of_not_gt h
-        have hi' : i.val < n := i.isLt
-        omega⟩ := by
-      apply Fin.ext
-      have hkle : k ≤ i.val := le_of_not_gt h
-      change ↑i = k + (↑i - k)
-      rw [Nat.add_sub_of_le hkle]
-    calc
-      recombine hk (negPart hk y) (posPart hk y) i
-          = recombine hk (negPart hk y) (posPart hk y) (posIdx hk ⟨i.val - k, _⟩) := by
-            rw [← hi]
-      _ = posPart hk y ⟨i.val - k, _⟩ := recombine_posPart hk (negPart hk y) (posPart hk y) ⟨i.val - k, _⟩
-      _ = y i := by
-        have hi' : posIdx hk ⟨i.val - k, _⟩ = i := hi.symm
-        change y (posIdx hk ⟨i.val - k, _⟩) = y i
-        rw [hi']
-
 theorem negPart_cellMap_apply {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (u : EuclideanSpace ℝ (Fin k)) (i : Fin k) :
-    negPart hk (cellMap ε u) i = ε * u i := by
-  dsimp [negPart, cellMap, negIdx]
+    ModelCell.negPart hk (cellMap ε u) i = ε * u i := by
+  dsimp [ModelCell.negPart, cellMap, negIdx]
   simp [i.isLt]
 
 theorem negPart_cellMap_norm_sq {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (u : EuclideanSpace ℝ (Fin k)) :
-    ‖negPart hk (cellMap ε u)‖ ^ 2 = ε ^ 2 * ‖u‖ ^ 2 := by
+    ‖ModelCell.negPart hk (cellMap ε u)‖ ^ 2 = ε ^ 2 * ‖u‖ ^ 2 := by
   calc
-    ‖negPart hk (cellMap ε u)‖ ^ 2
-        = ∑ i : Fin k, (negPart hk (cellMap ε u) i) ^ 2 := by
-          rw [EuclideanSpace.real_norm_sq_eq (negPart hk (cellMap ε u))]
+    ‖ModelCell.negPart hk (cellMap ε u)‖ ^ 2
+        = ∑ i : Fin k, (ModelCell.negPart hk (cellMap ε u) i) ^ 2 := by
+          rw [EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk (cellMap ε u))]
     _ = ∑ i : Fin k, (ε * u i) ^ 2 := by
       apply Finset.sum_congr rfl
       intro i hi
@@ -616,39 +504,43 @@ theorem negPart_cellMap_norm_sq {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
 
 theorem morseNormalForm_recombine {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
     (u : EuclideanSpace ℝ (Fin k)) (v : EuclideanSpace ℝ (Fin (n - k))) :
-    morseNormalForm hk c (recombine hk (negPart hk (cellMap ε u)) v) =
+    morseNormalForm hk c (recombine hk (ModelCell.negPart hk (cellMap ε u)) v) =
       c + (1 / 2) * (-(ε ^ 2) * ‖u‖ ^ 2 + ‖v‖ ^ 2) := by
   dsimp [morseNormalForm]
-  have hneg : (∑ i : Fin k, - (recombine hk (negPart hk (cellMap ε u)) v (negIdx hk i)) ^ 2) =
+  have hneg : (∑ i : Fin k, - (recombine hk (ModelCell.negPart hk (cellMap ε u)) v (negIdx hk i)) ^ 2) =
       -(ε ^ 2) * ‖u‖ ^ 2 := by
     calc
-      (∑ i : Fin k, - (recombine hk (negPart hk (cellMap ε u)) v (negIdx hk i)) ^ 2)
-          = ∑ i : Fin k, - (negPart hk (cellMap ε u) i) ^ 2 := by
+      (∑ i : Fin k, - (recombine hk (ModelCell.negPart hk (cellMap ε u)) v (negIdx hk i)) ^ 2)
+          = ∑ i : Fin k, - (ModelCell.negPart hk (cellMap ε u) i) ^ 2 := by
             apply Finset.sum_congr rfl
             intro i hi
-            rw [recombine_negPart]
+            rw [ofLp_recombine_eq_split,
+              show negIdx hk i = Attachment.negIdx hk i from rfl,
+              Attachment.recombine_negPart]
       _ = -((ε ^ 2) * ‖u‖ ^ 2) := by
         rw [Finset.sum_neg_distrib]
         congr 1
-        rw [← EuclideanSpace.real_norm_sq_eq (negPart hk (cellMap ε u))]
+        rw [← EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk (cellMap ε u))]
         exact negPart_cellMap_norm_sq hk ε u
       _ = -(ε ^ 2) * ‖u‖ ^ 2 := by
         ring
   have hpos : (∑ j : Fin (n - k),
-      (recombine hk (negPart hk (cellMap ε u)) v (posIdx hk j)) ^ 2) = ‖v‖ ^ 2 := by
+      (recombine hk (ModelCell.negPart hk (cellMap ε u)) v (posIdx hk j)) ^ 2) = ‖v‖ ^ 2 := by
     calc
-      (∑ j : Fin (n - k), (recombine hk (negPart hk (cellMap ε u)) v (posIdx hk j)) ^ 2)
+      (∑ j : Fin (n - k), (recombine hk (ModelCell.negPart hk (cellMap ε u)) v (posIdx hk j)) ^ 2)
           = ∑ j : Fin (n - k), (v j) ^ 2 := by
             apply Finset.sum_congr rfl
             intro j hj
-            rw [recombine_posPart]
+            rw [ofLp_recombine_eq_split,
+              show posIdx hk j = Attachment.posIdx hk j from rfl,
+              Attachment.recombine_posPart]
       _ = ‖v‖ ^ 2 := by
         exact (EuclideanSpace.real_norm_sq_eq v).symm
   rw [hneg, hpos]
 
 theorem morseNormalForm_recombine_cellMap {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤ ε)
     (u : EuclideanSpace ℝ (Fin k)) (v : EuclideanSpace ℝ (Fin (n - k))) :
-    morseNormalForm hk c (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) v) =
+    morseNormalForm hk c (recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)) v) =
       c + (1 / 2) * (-(2 * ε) * ‖u‖ ^ 2 + ‖v‖ ^ 2) := by
   rw [morseNormalForm_recombine hk c (Real.sqrt (2 * ε)) u v]
   have hsq : (Real.sqrt (2 * ε)) ^ 2 = 2 * ε := by
@@ -658,7 +550,7 @@ theorem morseNormalForm_recombine_cellMap {n k : ℕ} (hk : k ≤ n) (c ε : ℝ
 theorem morseNormalForm_cocoreMap_boundary {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤ ε)
     (u : EuclideanSpace ℝ (Fin k)) (hu : ‖u‖ = 1)
     (v : EuclideanSpace ℝ (Fin (n - k))) :
-    morseNormalForm hk c (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) v) =
+    morseNormalForm hk c (recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)) v) =
       c - ε + (1 / 2) * ‖v‖ ^ 2 := by
   have hval := morseNormalForm_recombine_cellMap hk c ε hε u v
   rw [hval, hu]
@@ -666,7 +558,7 @@ theorem morseNormalForm_cocoreMap_boundary {n k : ℕ} (hk : k ≤ n) (c ε : �
 
 theorem morseNormalForm_recombine_scaled {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 ≤ ε)
     (u : EuclideanSpace ℝ (Fin k)) (v : EuclideanSpace ℝ (Fin (n - k))) :
-    morseNormalForm hk c (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) =
+    morseNormalForm hk c (recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) =
       c + (1 / 2) * (-(2 * ε) * ‖u‖ ^ 2 + r ^ 2 * ‖v‖ ^ 2) := by
   rw [morseNormalForm_recombine_cellMap hk c ε hε u (r • v)]
   have hnorm : ‖(r • v : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 = r ^ 2 * ‖v‖ ^ 2 := by
@@ -676,63 +568,45 @@ theorem morseNormalForm_recombine_scaled {n k : ℕ} (hk : k ≤ n) (c ε r : �
     rw [sq_abs]
   rw [hnorm]
 
-theorem morseNormalForm_split {n k : ℕ} (hk : k ≤ n) (c : ℝ) (y : MorseModel n) :
-    morseNormalForm hk c y =
-      c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
-  dsimp [morseNormalForm]
-  have hneg : (∑ i : Fin k, - (y (negIdx hk i)) ^ 2) = -‖negPart hk y‖ ^ 2 := by
-    calc
-      (∑ i : Fin k, - (y (negIdx hk i)) ^ 2) = -(∑ i : Fin k, (negPart hk y i) ^ 2) := by
-        rw [Finset.sum_neg_distrib]
-        congr 1
-      _ = -‖negPart hk y‖ ^ 2 := by
-        rw [EuclideanSpace.real_norm_sq_eq (negPart hk y)]
-  have hpos : (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) = ‖posPart hk y‖ ^ 2 := by
-    calc
-      (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2)
-          = ∑ j : Fin (n - k), (posPart hk y j) ^ 2 := by
-            apply Finset.sum_congr rfl
-            intro j hj
-            rfl
-      _ = ‖posPart hk y‖ ^ 2 := by
-        exact (EuclideanSpace.real_norm_sq_eq (posPart hk y)).symm
-  rw [hneg, hpos]
-  ring_nf
-
 def spineMap {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y) 0
+  recombine hk (ModelCell.negPart hk y) 0
 
 theorem spineMap_split {n k : ℕ} (hk : k ≤ n) (c : ℝ) (y : MorseModel n) :
-    morseNormalForm hk c (spineMap hk y) = c - (1 / 2) * ‖negPart hk y‖ ^ 2 := by
-  have hneg : negPart hk (spineMap hk y) = negPart hk y := by
+    morseNormalForm hk c (spineMap hk y) = c - (1 / 2) * ‖ModelCell.negPart hk y‖ ^ 2 := by
+  have hneg : ModelCell.negPart hk (spineMap hk y) = ModelCell.negPart hk y := by
     ext i
-    dsimp [spineMap, negPart]
-    rw [recombine_negPart]
-  have hpos : posPart hk (spineMap hk y) = 0 := by
+    dsimp [spineMap, ModelCell.negPart]
+    rw [ofLp_recombine_eq_split,
+      show negIdx hk i = Attachment.negIdx hk i from rfl,
+      Attachment.recombine_negPart]
+    rfl
+  have hpos : ModelCell.posPart hk (spineMap hk y) = 0 := by
     ext j
-    dsimp [spineMap, posPart]
-    rw [recombine_posPart]
+    dsimp [spineMap, ModelCell.posPart]
+    rw [ofLp_recombine_eq_split,
+      show posIdx hk j = Attachment.posIdx hk j from rfl,
+      Attachment.recombine_posPart]
     simp
   rw [morseNormalForm_split hk c (spineMap hk y), hpos, hneg]
   simp
   ring_nf
 
 theorem spineMap_mem_lower {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
-    {y : MorseModel n} (hy : 2 * ε ≤ ‖negPart hk y‖ ^ 2) :
+    {y : MorseModel n} (hy : 2 * ε ≤ ‖ModelCell.negPart hk y‖ ^ 2) :
     spineMap hk y ∈ sublevel (morseNormalForm hk c) (c - ε) := by
   change morseNormalForm hk c (spineMap hk y) ≤ c - ε
   rw [spineMap_split]
-  nlinarith only [hy, sq_nonneg ‖negPart hk y‖]
+  nlinarith only [hy, sq_nonneg ‖ModelCell.negPart hk y‖]
 
 theorem spineMap_mem_cell {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε)
-    {y : MorseModel n} (hy : ‖negPart hk y‖ ^ 2 ≤ 2 * ε) :
+    {y : MorseModel n} (hy : ‖ModelCell.negPart hk y‖ ^ 2 ≤ 2 * ε) :
     spineMap hk y ∈ Set.range (fun x : ClosedCell k => cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k))) := by
   have hr : 0 < Real.sqrt (2 * ε) := by
     exact Real.sqrt_pos.2 (by positivity : 0 < 2 * ε)
   let x : ClosedCell k :=
-    ⟨(Real.sqrt (2 * ε))⁻¹ • negPart hk y, by
-      have hnorm : ‖negPart hk y‖ ≤ Real.sqrt (2 * ε) := by
-        have hsq : ‖negPart hk y‖ ^ 2 ≤ (Real.sqrt (2 * ε)) ^ 2 := by
+    ⟨(Real.sqrt (2 * ε))⁻¹ • ModelCell.negPart hk y, by
+      have hnorm : ‖ModelCell.negPart hk y‖ ≤ Real.sqrt (2 * ε) := by
+        have hsq : ‖ModelCell.negPart hk y‖ ^ 2 ≤ (Real.sqrt (2 * ε)) ^ 2 := by
           rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε)]
           exact hy
         have habs := (sq_le_sq.mp hsq)
@@ -742,7 +616,7 @@ theorem spineMap_mem_cell {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε)
         rw [abs_of_pos]
         positivity
       rw [Real.norm_eq_abs, habs]
-      have h1 : (Real.sqrt (2 * ε))⁻¹ * ‖negPart hk y‖ ≤
+      have h1 : (Real.sqrt (2 * ε))⁻¹ * ‖ModelCell.negPart hk y‖ ≤
           (Real.sqrt (2 * ε))⁻¹ * Real.sqrt (2 * ε) := by
         exact mul_le_mul_of_nonneg_left hnorm (inv_nonneg.mpr (le_of_lt hr))
       have h2 : (Real.sqrt (2 * ε))⁻¹ * Real.sqrt (2 * ε) = 1 := by
@@ -759,14 +633,16 @@ theorem spineMap_mem_cell {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε)
           = cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) (negIdx hk ⟨i.val, hi⟩) := by rw [← hi']
       _ = Real.sqrt (2 * ε) * (x : EuclideanSpace ℝ (Fin k)) ⟨i.val, hi⟩ :=
         cellMap_negIdx hk (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) ⟨i.val, hi⟩
-      _ = Real.sqrt (2 * ε) * ((Real.sqrt (2 * ε))⁻¹ * negPart hk y ⟨i.val, hi⟩) := by
+      _ = Real.sqrt (2 * ε) * ((Real.sqrt (2 * ε))⁻¹ * ModelCell.negPart hk y ⟨i.val, hi⟩) := by
         dsimp [x]
-      _ = negPart hk y ⟨i.val, hi⟩ := by
+      _ = ModelCell.negPart hk y ⟨i.val, hi⟩ := by
         field_simp [hr.ne']
-      _ = recombine hk (negPart hk y) 0 (negIdx hk ⟨i.val, hi⟩) := by
-        rw [recombine_negPart]
-      _ = recombine hk (negPart hk y) 0 i := by
-        exact congrArg (recombine hk (negPart hk y) 0) hi'.symm
+      _ = recombine hk (ModelCell.negPart hk y) 0 (negIdx hk ⟨i.val, hi⟩) := by
+        rw [ofLp_recombine_eq_split,
+          show negIdx hk ⟨i.val, hi⟩ = Attachment.negIdx hk ⟨i.val, hi⟩ from rfl,
+          Attachment.recombine_negPart]
+      _ = recombine hk (ModelCell.negPart hk y) 0 i := by
+        exact congrArg (recombine hk (ModelCell.negPart hk y) 0) hi'.symm
   · have hi' : i = posIdx hk ⟨i.val - k, by
         have hkle : k ≤ i.val := le_of_not_gt hi
         have hii : i.val < n := i.isLt
@@ -779,11 +655,14 @@ theorem spineMap_mem_cell {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε)
       cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) i
           = cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) (posIdx hk ⟨i.val - k, _⟩) := by rw [← hi']
       _ = 0 := cellMap_posIdx hk (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) ⟨i.val - k, _⟩
-      _ = recombine hk (negPart hk y) 0 (posIdx hk ⟨i.val - k, _⟩) := by
-        rw [recombine_posPart]
+      _ = recombine hk (ModelCell.negPart hk y) 0 (posIdx hk ⟨i.val - k, _⟩) := by
+        rw [ofLp_recombine_eq_split,
+          show posIdx hk ⟨i.val - k, by omega⟩ =
+            Attachment.posIdx hk ⟨i.val - k, by omega⟩ from rfl,
+          Attachment.recombine_posPart]
         rfl
-      _ = recombine hk (negPart hk y) 0 i := by
-        exact congrArg (recombine hk (negPart hk y) 0) hi'.symm
+      _ = recombine hk (ModelCell.negPart hk y) 0 i := by
+        exact congrArg (recombine hk (ModelCell.negPart hk y) 0) hi'.symm
 
 noncomputable def lowerCellUnion {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) : Set (MorseModel n) :=
   sublevel (morseNormalForm hk c) (c - ε) ∪
@@ -799,7 +678,7 @@ theorem spineMap_mem_union {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε
     (y : MorseModel n) :
     spineMap hk y ∈ lowerCellUnion hk c ε := by
   dsimp [lowerCellUnion]
-  by_cases h : 2 * ε ≤ ‖negPart hk y‖ ^ 2
+  by_cases h : 2 * ε ≤ ‖ModelCell.negPart hk y‖ ^ 2
   · exact Or.inl (spineMap_mem_lower hk c ε h)
   · exact Or.inr (spineMap_mem_cell hk ε hε (le_of_not_ge h))
 
@@ -824,7 +703,7 @@ def cellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤
     ⟨z.1, cellAttachmentInclusion_mem hk c ε hε z⟩
 
 def cellRetractionStep {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y) (t • posPart hk y)
+  recombine hk (ModelCell.negPart hk y) (t • ModelCell.posPart hk y)
 
 theorem cellRetractionStep_decompose {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     cellRetractionStep hk 1 y = y := by
@@ -839,16 +718,22 @@ theorem cellRetractionStep_spine {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
 
 theorem cellRetractionStep_level {n k : ℕ} (hk : k ≤ n) (c : ℝ) {t : ℝ} (y : MorseModel n) :
     morseNormalForm hk c (cellRetractionStep hk t y) =
-      c + (1 / 2) * (t ^ 2 * ‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
-  have hneg : negPart hk (cellRetractionStep hk t y) = negPart hk y := by
+      c + (1 / 2) * (t ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
+  have hneg : ModelCell.negPart hk (cellRetractionStep hk t y) = ModelCell.negPart hk y := by
     ext i
-    dsimp [cellRetractionStep, negPart]
-    rw [recombine_negPart]
-  have hpos : posPart hk (cellRetractionStep hk t y) = t • posPart hk y := by
+    dsimp [cellRetractionStep, ModelCell.negPart]
+    rw [ofLp_recombine_eq_split,
+      show negIdx hk i = Attachment.negIdx hk i from rfl,
+      Attachment.recombine_negPart]
+    rfl
+  have hpos : ModelCell.posPart hk (cellRetractionStep hk t y) = t • ModelCell.posPart hk y := by
     ext j
-    dsimp [cellRetractionStep, posPart]
-    rw [recombine_posPart]
-    simp
+    dsimp [cellRetractionStep, ModelCell.posPart]
+    rw [ofLp_recombine_eq_split,
+      show posIdx hk j = Attachment.posIdx hk j from rfl,
+      Attachment.recombine_posPart]
+    change t * y (posIdx hk j) = t * y (Attachment.posIdx hk j)
+    rfl
   rw [morseNormalForm_split hk c (cellRetractionStep hk t y), hpos, hneg]
   rw [norm_smul, mul_pow]
   rw [Real.norm_eq_abs, sq_abs]
@@ -862,7 +747,7 @@ theorem cellRetractionStep_mem_upper {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) {t 
   have hy' : morseNormalForm hk c y ≤ c + ε := by simpa [sublevel] using hy
   have hsplit := morseNormalForm_split hk c y
   rw [hsplit] at hy'
-  nlinarith only [hy', hle, sq_nonneg ‖negPart hk y‖, sq_nonneg ‖posPart hk y‖]
+  nlinarith only [hy', hle, sq_nonneg ‖ModelCell.negPart hk y‖, sq_nonneg ‖ModelCell.posPart hk y‖]
 
 def cellRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) :
     Set.Icc (0 : ℝ) 1 × upperSublevel hk c ε → upperSublevel hk c ε :=
@@ -897,20 +782,20 @@ def cellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) :
         have hsplit := morseNormalForm_split hk c p.2.1
         rw [hsplit] at hz'
         have hle : (p.1 : ℝ) ^ 2 ≤ 1 := by nlinarith only [sq_nonneg (p.1 : ℝ), p.1.2.1, p.1.2.2]
-        nlinarith only [hz', hle, sq_nonneg ‖negPart hk p.2.1‖,
-          sq_nonneg ‖posPart hk p.2.1‖]
+        nlinarith only [hz', hle, sq_nonneg ‖ModelCell.negPart hk p.2.1‖,
+          sq_nonneg ‖ModelCell.posPart hk p.2.1‖]
       · right
-        have hposz : posPart hk p.2.1 = 0 := by
+        have hposz : ModelCell.posPart hk p.2.1 = 0 := by
           ext j
           rw [← hx]
-          dsimp [posPart]
+          dsimp [ModelCell.posPart]
           exact cellMap_posIdx hk (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) j
         have hstep : cellRetractionStep hk (p.1 : ℝ) p.2.1 = p.2.1 := by
           calc
             cellRetractionStep hk (p.1 : ℝ) p.2.1
-                = recombine hk (negPart hk p.2.1) ((p.1 : ℝ) • posPart hk p.2.1) := rfl
-            _ = recombine hk (negPart hk p.2.1) 0 := by rw [hposz, smul_zero]
-            _ = recombine hk (negPart hk p.2.1) (posPart hk p.2.1) := by rw [hposz]
+                = recombine hk (ModelCell.negPart hk p.2.1) ((p.1 : ℝ) • ModelCell.posPart hk p.2.1) := rfl
+            _ = recombine hk (ModelCell.negPart hk p.2.1) 0 := by rw [hposz, smul_zero]
+            _ = recombine hk (ModelCell.negPart hk p.2.1) (ModelCell.posPart hk p.2.1) := by rw [hposz]
             _ = p.2.1 := recombine_decompose hk p.2.1
         rw [hstep]
         exact ⟨x, hx⟩⟩
@@ -927,20 +812,20 @@ theorem cellInclusionStep_mem {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
     have hsplit := morseNormalForm_split hk c z.1
     rw [hsplit] at hz'
     have hle : (t : ℝ) ^ 2 ≤ 1 := by nlinarith only [sq_nonneg (t : ℝ), t.2.1, t.2.2]
-    nlinarith only [hz', hle, sq_nonneg ‖negPart hk z.1‖,
-      sq_nonneg ‖posPart hk z.1‖]
+    nlinarith only [hz', hle, sq_nonneg ‖ModelCell.negPart hk z.1‖,
+      sq_nonneg ‖ModelCell.posPart hk z.1‖]
   · right
-    have hposz : posPart hk z.1 = 0 := by
+    have hposz : ModelCell.posPart hk z.1 = 0 := by
       ext j
       rw [← hx]
-      dsimp [posPart]
+      dsimp [ModelCell.posPart]
       exact cellMap_posIdx hk (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) j
     have hstep : cellRetractionStep hk (t : ℝ) z.1 = z.1 := by
       calc
         cellRetractionStep hk (t : ℝ) z.1
-            = recombine hk (negPart hk z.1) ((t : ℝ) • posPart hk z.1) := rfl
-        _ = recombine hk (negPart hk z.1) 0 := by rw [hposz, smul_zero]
-        _ = recombine hk (negPart hk z.1) (posPart hk z.1) := by rw [hposz]
+            = recombine hk (ModelCell.negPart hk z.1) ((t : ℝ) • ModelCell.posPart hk z.1) := rfl
+        _ = recombine hk (ModelCell.negPart hk z.1) 0 := by rw [hposz, smul_zero]
+        _ = recombine hk (ModelCell.negPart hk z.1) (ModelCell.posPart hk z.1) := by rw [hposz]
         _ = z.1 := recombine_decompose hk z.1
     rw [hstep]
     exact ⟨x, hx⟩
@@ -960,72 +845,50 @@ theorem cellInclusionStep_one {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
   dsimp [cellInclusionStepFun]
   exact cellRetractionStep_decompose hk z.1
 
-theorem continuous_negPart {n k : ℕ} (hk : k ≤ n) :
-    Continuous (fun y : MorseModel n => negPart hk y) := by
-  dsimp [negPart]
-  have hpi : Continuous (fun y : MorseModel n => (fun i : Fin k => y (negIdx hk i))) :=
-    continuous_pi (fun i => continuous_apply (negIdx hk i))
-  exact (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin k => ℝ)).comp hpi
-
-theorem continuous_posPart {n k : ℕ} (hk : k ≤ n) :
-    Continuous (fun y : MorseModel n => posPart hk y) := by
-  dsimp [posPart]
-  have hpi : Continuous (fun y : MorseModel n => (fun j : Fin (n - k) => y (posIdx hk j))) :=
-    continuous_pi (fun j => continuous_apply (posIdx hk j))
-  exact (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin (n - k) => ℝ)).comp hpi
-
+protected theorem continuous_negPart {n k : ℕ} (hk : k ≤ n) :
+    Continuous (fun y : MorseModel n => ModelCell.negPart hk y) := by
+  have h : Continuous (fun y : MorseModel n => Attachment.negPart hk (WithLp.toLp 2 y)) :=
+    (DifferentialGeometry.Topology.Attachment.continuous_negPart hk).comp
+      (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ))
+  simpa [negPart_eq_split] using h
+protected theorem continuous_posPart {n k : ℕ} (hk : k ≤ n) :
+    Continuous (fun y : MorseModel n => ModelCell.posPart hk y) := by
+  have h : Continuous (fun y : MorseModel n => Attachment.posPart hk (WithLp.toLp 2 y)) :=
+    (DifferentialGeometry.Topology.Attachment.continuous_posPart hk).comp
+      (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ))
+  simpa [posPart_eq_split] using h
 theorem continuous_recombine {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
       recombine hk p.1 p.2) := by
-  rw [continuous_iff_continuousAt]
-  intro p
-  rw [continuousAt_pi]
-  intro i
-  by_cases hi : i.val < k
-  · have hfun : (fun q : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk q.1 q.2 i) = fun q => q.1 ⟨i.val, hi⟩ := by
-      funext q
-      dsimp [recombine]
-      rw [dite_eq_left hi]
-    rw [hfun]
-    exact (PiLp.continuous_apply (p := (2 : ENNReal)) (β := fun _ : Fin k => ℝ)
-      ⟨i.val, hi⟩).continuousAt.comp continuous_fst.continuousAt
-  · have hproof : i.val - k < n - k := by
-      have hkle : k ≤ i.val := le_of_not_gt hi
-      have hii : i.val < n := i.isLt
-      omega
-    have hfun : (fun q : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk q.1 q.2 i) = fun q => q.2 ⟨i.val - k, hproof⟩ := by
-      funext q
-      dsimp [recombine]
-      rw [dite_eq_right hi]
-    rw [hfun]
-    exact (PiLp.continuous_apply (p := (2 : ENNReal)) (β := fun _ : Fin (n - k) => ℝ)
-      ⟨i.val - k, hproof⟩).continuousAt.comp continuous_snd.continuousAt
-
+  have h : Continuous (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+      Attachment.recombine hk p.1 p.2) := DifferentialGeometry.Topology.Attachment.continuous_recombine hk
+  have h2 : Continuous (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+      WithLp.ofLp (Attachment.recombine hk p.1 p.2)) :=
+    (PiLp.continuous_ofLp (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ)).comp h
+  simpa [ofLp_recombine_eq_split] using h2
 theorem continuous_cellRetractionStep {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n =>
       cellRetractionStep hk (p.1 : ℝ) p.2) := by
   dsimp [cellRetractionStep]
-  have hneg' : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n => negPart hk p.2) :=
-    (continuous_negPart hk).comp continuous_snd
+  have hneg' : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n => ModelCell.negPart hk p.2) :=
+    (Attachment.continuous_negPart hk).comp continuous_snd
   have hpair1 : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n =>
-      ((p.1 : ℝ), posPart hk p.2)) :=
+      ((p.1 : ℝ), ModelCell.posPart hk p.2)) :=
     (continuous_subtype_val.comp continuous_fst).prodMk
-      ((continuous_posPart hk).comp continuous_snd)
+      ((Attachment.continuous_posPart hk).comp continuous_snd)
   have hsmul : Continuous (fun p : ℝ × EuclideanSpace ℝ (Fin (n - k)) => p.1 • p.2) :=
     continuous_smul
   have hpos' : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n =>
-      (p.1 : ℝ) • posPart hk p.2) := hsmul.comp hpair1
+      (p.1 : ℝ) • ModelCell.posPart hk p.2) := hsmul.comp hpair1
   have hcomp : Continuous (fun p : Set.Icc (0 : ℝ) 1 × MorseModel n =>
-      (negPart hk p.2, (p.1 : ℝ) • posPart hk p.2)) := by
+      (ModelCell.negPart hk p.2, (p.1 : ℝ) • ModelCell.posPart hk p.2)) := by
     exact hneg'.prodMk hpos'
   exact continuous_recombine hk |>.comp hcomp
 
 theorem continuous_spineMap {n k : ℕ} (hk : k ≤ n) :
     Continuous (fun y : MorseModel n => spineMap hk y) := by
   dsimp [spineMap]
-  exact continuous_recombine hk |>.comp ((continuous_negPart hk).prodMk continuous_const)
+  exact continuous_recombine hk |>.comp ((Attachment.continuous_negPart hk).prodMk continuous_const)
 
 theorem continuous_cellMap {n k : ℕ} (r : ℝ) :
     Continuous (fun x : ClosedCell k => (cellMap r (x : EuclideanSpace ℝ (Fin k)) : MorseModel n)) := by
@@ -1096,54 +959,15 @@ theorem cellInterior_disjoint {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 <
 theorem isClosed_sublevel_normalForm {n k : ℕ} (hk : k ≤ n) (c a : ℝ) :
     IsClosed (sublevel (morseNormalForm hk c) a) := by
   have hcont : Continuous (morseNormalForm hk c) := by
-    rw [show morseNormalForm hk c = fun y => c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) by
+    rw [show morseNormalForm hk c = fun y => c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) by
       funext y
       exact morseNormalForm_split hk c y]
-    have hposc : Continuous (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) :=
-      (continuous_norm.comp (continuous_posPart hk)).pow 2
-    have hnegc : Continuous (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) :=
-      (continuous_norm.comp (continuous_negPart hk)).pow 2
+    have hposc : Continuous (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) :=
+      (continuous_norm.comp (Attachment.continuous_posPart hk)).pow 2
+    have hnegc : Continuous (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) :=
+      (continuous_norm.comp (Attachment.continuous_negPart hk)).pow 2
     exact (continuous_const.add ((continuous_const.mul (hposc.sub hnegc))))
   exact (isClosed_Iic.preimage hcont)
-
-instance closedCellCompactSpace (k : ℕ) : CompactSpace (ClosedCell k) := by
-  let f : ClosedCell k → Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 :=
-    fun x => ⟨(x : EuclideanSpace ℝ (Fin k)), by simpa [Metric.mem_closedBall, dist_eq_norm] using x.2⟩
-  let g : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 → ClosedCell k :=
-    fun y => ⟨(y : EuclideanSpace ℝ (Fin k)), by
-      have hy : ‖(y : EuclideanSpace ℝ (Fin k))‖ ≤ 1 := by
-        have hmem : dist (y : EuclideanSpace ℝ (Fin k)) 0 ≤ 1 := y.2
-        simpa [dist_eq_norm] using hmem
-      exact hy⟩
-  let e : ClosedCell k ≃ₜ Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 :=
-    { toEquiv :=
-        { toFun := f
-          invFun := g
-          left_inv := by intro x; apply Subtype.ext; rfl
-          right_inv := by intro y; apply Subtype.ext; rfl }
-      continuous_toFun := by
-        have hcomp : (fun x : ClosedCell k =>
-            ((f x : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1) : EuclideanSpace ℝ (Fin k))) =
-            fun x : ClosedCell k => (x : EuclideanSpace ℝ (Fin k)) := by
-          funext x
-          rfl
-        exact (Topology.IsInducing.subtypeVal.continuous_iff).2 (by
-          change Continuous (fun x : ClosedCell k =>
-            ((f x : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1) : EuclideanSpace ℝ (Fin k)))
-          rw [hcomp]
-          exact continuous_subtype_val)
-      continuous_invFun := by
-        have hcomp : (fun y : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 =>
-            ((g y : ClosedCell k) : EuclideanSpace ℝ (Fin k))) =
-            fun y : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 => (y : EuclideanSpace ℝ (Fin k)) := by
-          funext y
-          rfl
-        exact (Topology.IsInducing.subtypeVal.continuous_iff).2 (by
-          change Continuous (fun y : Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 =>
-            ((g y : ClosedCell k) : EuclideanSpace ℝ (Fin k)))
-          rw [hcomp]
-          exact continuous_subtype_val) }
-  exact e.symm.compactSpace
 
 theorem continuous_cellAttachmentMap {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε) :
     Continuous (cellAttachmentMap hk c ε hε) := by
@@ -1200,11 +1024,11 @@ theorem continuous_cellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) 
   exact (Topology.IsInducing.subtypeVal.continuous_iff).2
     (h.congr fun p => (congrFun hcomp p).symm)
 
-private noncomputable def cellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε) :
+noncomputable def cellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 < ε) :
     C(upperSublevel hk c ε, lowerUnion hk c ε) :=
   ⟨cellAttachmentMap hk c ε hε, continuous_cellAttachmentMap hk c ε hε⟩
 
-private noncomputable def cellAttachmentInclusionC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤ ε) :
+noncomputable def cellAttachmentInclusionC {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (hε : 0 ≤ ε) :
     C(lowerUnion hk c ε, upperSublevel hk c ε) :=
   ⟨cellAttachmentInclusion hk c ε hε, continuous_cellAttachmentInclusion hk c ε hε⟩
 
@@ -1257,50 +1081,7 @@ noncomputable def cellAttachmentModel {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (h
   (cellAttachmentHomotopyEquiv hk c ε hε).trans
     (cellAttachmentAdjunctionHomeo hk c ε hε).symm.toHomotopyEquiv
 
-abbrev morseNorm (n : ℕ) (y : MorseModel n) : ℝ :=
-  ‖(WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n))‖
-
-theorem morseNorm_piNorm_le {n : ℕ} (y : MorseModel n) : ‖y‖ ≤ morseNorm n y := by
-  exact (pi_norm_le_iff_of_nonneg (ι := Fin n) (x := y) (r := morseNorm n y)
-      (norm_nonneg _)).mpr (by
-    intro i
-    have h := PiLp.norm_apply_le (p := 2) (x := WithLp.toLp 2 y) i
-    simpa [morseNorm] using h)
-
-theorem sum_split_fin {n k : ℕ} (hk : k ≤ n) (f : Fin n → ℝ) :
-    (∑ i : Fin n, f i) =
-      (∑ i : Fin k, f (negIdx hk i)) + (∑ j : Fin (n - k), f (posIdx hk j)) := by
-  let e : Sum (Fin k) (Fin (n - k)) ≃ Fin n :=
-    { toFun := Sum.elim (negIdx hk) (posIdx hk)
-      invFun := fun z => if h : z.val < k then Sum.inl ⟨z.val, h⟩ else Sum.inr ⟨z.val - k, by
-        have hkle : k ≤ z.val := le_of_not_gt h
-        have hz : z.val < n := z.isLt
-        omega⟩
-      left_inv := by
-        intro s
-        cases s with
-        | inl i =>
-            simp [negIdx]
-        | inr j =>
-            simp [posIdx]
-      right_inv := by
-        intro z
-        by_cases h : z.val < k
-        · simp [h, negIdx]
-        · apply Fin.ext
-          simp [h, posIdx]
-          omega }
-  calc
-    (∑ i : Fin n, f i) = ∑ s : Sum (Fin k) (Fin (n - k)), f (e s) := by
-      symm
-      exact Fintype.sum_equiv e (fun s : Sum (Fin k) (Fin (n - k)) => f (e s))
-        (fun i : Fin n => f i) (by intro s; rfl)
-    _ = (∑ i : Fin k, f (e (Sum.inl i))) + (∑ j : Fin (n - k), f (e (Sum.inr j))) := by
-      rw [Fintype.sum_sum_type]
-    _ = (∑ i : Fin k, f (negIdx hk i)) + (∑ j : Fin (n - k), f (posIdx hk j)) := by
-      simp [e]
-
-private theorem morseNorm_sq_recombine {n k : ℕ} (hk : k ≤ n)
+theorem morseNorm_sq_recombine {n k : ℕ} (hk : k ≤ n)
     (a : EuclideanSpace ℝ (Fin k)) (b : EuclideanSpace ℝ (Fin (n - k))) :
     morseNorm n (recombine hk a b) ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
   have h1 : morseNorm n (recombine hk a b) ^ 2 = ∑ i : Fin n, ((recombine hk a b) i) ^ 2 := by
@@ -1310,14 +1091,14 @@ private theorem morseNorm_sq_recombine {n k : ℕ} (hk : k ≤ n)
   have h3 : ‖b‖ ^ 2 = ∑ j : Fin (n - k), (b j) ^ 2 := by
     simpa using (EuclideanSpace.real_norm_sq_eq b)
   rw [h1, h2, h3]
-  rw [sum_split_fin hk (fun i : Fin n => ((recombine hk a b) i) ^ 2)]
+  rw [Attachment.sum_split_fin hk (fun i : Fin n => ((recombine hk a b) i) ^ 2)]
   congr 1
   · apply Finset.sum_congr rfl
     intro i hi
-    rw [recombine_negPart]
+    rw [ofLp_recombine_eq_split, Attachment.recombine_negPart]
   · apply Finset.sum_congr rfl
     intro j hj
-    rw [recombine_posPart]
+    rw [ofLp_recombine_eq_split, Attachment.recombine_posPart]
 
 private theorem morseNorm_le_of_sq_le {n : ℕ} {y z : MorseModel n}
     (h : morseNorm n y ^ 2 ≤ morseNorm n z ^ 2) : morseNorm n y ≤ morseNorm n z := by
@@ -1329,30 +1110,30 @@ private theorem morseNorm_le_of_sq_le {n : ℕ} {y z : MorseModel n}
 theorem norm_spineMap_le {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     morseNorm n (spineMap hk y) ≤ morseNorm n y := by
   apply morseNorm_le_of_sq_le
-  rw [show spineMap hk y = recombine hk (negPart hk y) 0 by rfl]
-  rw [morseNorm_sq_recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))]
+  rw [show spineMap hk y = recombine hk (ModelCell.negPart hk y) 0 by rfl]
+  rw [morseNorm_sq_recombine hk (ModelCell.negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))]
   conv_rhs => rw [← recombine_decompose hk y]
-  rw [morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)]
+  rw [morseNorm_sq_recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y)]
   have hz : ‖(0 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2 = 0 := by simp
-  nlinarith only [sq_nonneg ‖posPart hk y‖, hz]
+  nlinarith only [sq_nonneg ‖ModelCell.posPart hk y‖, hz]
 
 theorem norm_cellRetractionStep_le {n k : ℕ} (hk : k ≤ n) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     (y : MorseModel n) : morseNorm n (cellRetractionStep hk t y) ≤ morseNorm n y := by
   apply morseNorm_le_of_sq_le
-  rw [show cellRetractionStep hk t y = recombine hk (negPart hk y) (t • posPart hk y) by rfl]
-  rw [morseNorm_sq_recombine hk (negPart hk y) (t • posPart hk y)]
+  rw [show cellRetractionStep hk t y = recombine hk (ModelCell.negPart hk y) (t • ModelCell.posPart hk y) by rfl]
+  rw [morseNorm_sq_recombine hk (ModelCell.negPart hk y) (t • ModelCell.posPart hk y)]
   conv_rhs => rw [← recombine_decompose hk y]
-  rw [morseNorm_sq_recombine hk (negPart hk y) (posPart hk y)]
+  rw [morseNorm_sq_recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y)]
   have ht2 : t ^ 2 ≤ 1 := by nlinarith only [sq_nonneg t, ht0, ht1]
-  have hts : ‖t • posPart hk y‖ ^ 2 ≤ ‖posPart hk y‖ ^ 2 := by
+  have hts : ‖t • ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 := by
     calc
-      ‖t • posPart hk y‖ ^ 2 = ‖t‖ ^ 2 * ‖posPart hk y‖ ^ 2 := by
+      ‖t • ModelCell.posPart hk y‖ ^ 2 = ‖t‖ ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         rw [norm_smul, mul_pow]
-      _ = t ^ 2 * ‖posPart hk y‖ ^ 2 := by
+      _ = t ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         rw [Real.norm_eq_abs, abs_of_nonneg ht0]
-      _ ≤ 1 * ‖posPart hk y‖ ^ 2 := by
+      _ ≤ 1 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         exact mul_le_mul_of_nonneg_right ht2 (sq_nonneg _)
-      _ = ‖posPart hk y‖ ^ 2 := by rw [one_mul]
+      _ = ‖ModelCell.posPart hk y‖ ^ 2 := by rw [one_mul]
   nlinarith only [hts]
 
 theorem norm_cellMap_le {n k : ℕ} (hk : k ≤ n) (ε R : ℝ) (hR : Real.sqrt (2 * ε) ≤ R)
@@ -1363,7 +1144,10 @@ theorem norm_cellMap_le {n k : ℕ} (hk : k ≤ n) (ε R : ℝ) (hR : Real.sqrt 
       simpa [morseNorm] using
         (EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 (cellMap (Real.sqrt (2 * ε)) x)))
     rw [h1]
-    rw [sum_split_fin hk (fun i : Fin n => ((cellMap (Real.sqrt (2 * ε)) x) i) ^ 2)]
+    rw [Attachment.sum_split_fin hk (fun i : Fin n => ((cellMap (Real.sqrt (2 * ε)) x) i) ^ 2)]
+    change (∑ i : Fin k, ((cellMap (Real.sqrt (2 * ε)) x) (negIdx hk i)) ^ 2) +
+        (∑ j : Fin (n - k), ((cellMap (Real.sqrt (2 * ε)) x) (posIdx hk j)) ^ 2) ≤
+      (Real.sqrt (2 * ε)) ^ 2
     have hneg : (∑ i : Fin k, ((cellMap (Real.sqrt (2 * ε)) x) (negIdx hk i)) ^ 2) ≤
         (Real.sqrt (2 * ε)) ^ 2 * ‖x‖ ^ 2 := by
       calc
@@ -1399,82 +1183,20 @@ theorem norm_cellMap_le {n k : ℕ} (hk : k ≤ n) (ε R : ℝ) (hR : Real.sqrt 
       _ = Real.sqrt (2 * ε) := abs_of_nonneg (Real.sqrt_nonneg (2 * ε))
   exact le_trans hnorm hR
 
-theorem morseNorm_sq_eq_negPart_add_posPart {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    morseNorm n y ^ 2 = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := by
-  have h1 : morseNorm n y ^ 2 = ∑ i : Fin n, (y i) ^ 2 := by
-    dsimp [morseNorm]
-    simpa using (EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n)))
-  have h2 : ‖negPart hk y‖ ^ 2 = ∑ i : Fin k, (negPart hk y i) ^ 2 := by
-    simpa using (EuclideanSpace.real_norm_sq_eq (negPart hk y))
-  have h3 : ‖posPart hk y‖ ^ 2 = ∑ j : Fin (n - k), (posPart hk y j) ^ 2 := by
-    simpa using (EuclideanSpace.real_norm_sq_eq (posPart hk y))
-  rw [h1, h2, h3]
-  rw [sum_split_fin hk (fun i : Fin n => (y i) ^ 2)]
-  have hk_eq : (∑ i : Fin k, (y (negIdx hk i)) ^ 2) = ∑ i : Fin k, (negPart hk y i) ^ 2 := by
-    apply Finset.sum_congr rfl
-    intro i hi
-    rfl
-  have hp_eq : (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) =
-      ∑ j : Fin (n - k), (posPart hk y j) ^ 2 := by
-    apply Finset.sum_congr rfl
-    intro j hj
-    rfl
-  rw [hk_eq, hp_eq]
-
-theorem norm_negPart_cellMap {n k : ℕ} (hk : k ≤ n) (r : ℝ)
-    (u : EuclideanSpace ℝ (Fin k)) :
-    ‖negPart hk (cellMap r u)‖ ^ 2 = r ^ 2 * ‖u‖ ^ 2 := by
-  have hsum : (∑ i : Fin k, (negPart hk (cellMap r u) i) ^ 2) = r ^ 2 * ∑ i : Fin k, (u i) ^ 2 := by
-    calc
-      (∑ i : Fin k, (negPart hk (cellMap r u) i) ^ 2)
-          = ∑ i : Fin k, ((cellMap r u) (negIdx hk i)) ^ 2 := by
-            apply Finset.sum_congr rfl
-            intro i hi
-            rfl
-      _ = ∑ i : Fin k, (r * u i) ^ 2 := by
-            apply Finset.sum_congr rfl
-            intro i hi
-            rw [cellMap_negIdx]
-      _ = r ^ 2 * ∑ i : Fin k, (u i) ^ 2 := by
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro i hi
-            rw [mul_pow]
-  calc
-    ‖negPart hk (cellMap r u)‖ ^ 2 = ∑ i : Fin k, (negPart hk (cellMap r u) i) ^ 2 := by
-      simpa using (EuclideanSpace.real_norm_sq_eq (negPart hk (cellMap r u)))
-    _ = r ^ 2 * ∑ i : Fin k, (u i) ^ 2 := hsum
-    _ = r ^ 2 * ‖u‖ ^ 2 := by
-      rw [EuclideanSpace.real_norm_sq_eq u]
-
-theorem negPart_recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) :
-    negPart hk (recombine hk a b) = a := by
-  ext i
-  change recombine hk a b (negIdx hk i) = a i
-  exact recombine_negPart hk a b i
-
-theorem posPart_recombine {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) :
-    posPart hk (recombine hk a b) = b := by
-  ext j
-  change recombine hk a b (posIdx hk j) = b j
-  exact recombine_posPart hk a b j
-
 theorem recombine_contDiff {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) (r • p.2)) := by
+        recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) (r • p.2)) := by
   rw [contDiff_pi]
   intro i
   by_cases hi : i.val < k
   · have hcomp : (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) (r • p.2) i) =
+        recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) (r • p.2) i) =
         fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
           Real.sqrt (2 * ε) * p.1 ⟨i.val, hi⟩ := by
       funext p
-      have hrew : recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) (r • p.2) i =
-          (negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) ⟨i.val, hi⟩ := by
+      have hrew : recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) (r • p.2) i =
+          (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) ⟨i.val, hi⟩ := by
         dsimp [recombine]
         rw [dite_eq_left hi]
       rw [hrew]
@@ -1482,7 +1204,7 @@ theorem recombine_contDiff {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) :
     rw [hcomp]
     fun_prop
   · have hcomp : (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) (r • p.2) i) =
+        recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) p.1)) (r • p.2) i) =
         fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
           r * p.2 ⟨i.val - k, by
             have hkle : k ≤ i.val := le_of_not_gt hi
@@ -1497,17 +1219,17 @@ theorem recombine_contDiff {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) :
 theorem recombine_contDiff_cocore {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) (hε : 0 < ε) :
     ContDiff ℝ (⊤ : ℕ∞)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1)) (r • p.2)) := by
+        recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1)) (r • p.2)) := by
   rw [contDiff_pi]
   intro i
   by_cases hi : i.val < k
   · have hcomp : (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1)) (r • p.2) i) =
+        recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1)) (r • p.2) i) =
         fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
           Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2) * p.1 ⟨i.val, hi⟩ := by
       funext p
-      have hrew : recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1))
-            (r • p.2) i = (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1))
+      have hrew : recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1))
+            (r • p.2) i = (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1))
             ⟨i.val, hi⟩ := by
         dsimp [recombine]
         rw [dite_eq_left hi]
@@ -1531,7 +1253,7 @@ theorem recombine_contDiff_cocore {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) (hε :
       fun_prop
     exact hsqrt.mul hcoord
   · have hcomp : (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1)) (r • p.2) i) =
+        recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) p.1)) (r • p.2) i) =
         fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
           r * p.2 ⟨i.val - k, by
             have hkle : k ≤ i.val := le_of_not_gt hi
@@ -1543,22 +1265,16 @@ theorem recombine_contDiff_cocore {n k : ℕ} (hk : k ≤ n) (r ε : ℝ) (hε :
     rw [hcomp]
     fun_prop
 
-theorem morseNorm_recombine_sq {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) :
-    morseNorm n (recombine hk a b) ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
-  rw [morseNorm_sq_eq_negPart_add_posPart hk (recombine hk a b)]
-  rw [negPart_recombine, posPart_recombine]
-
 theorem morseNorm_recombine_cellMap_bound {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ ε)
     (u : EuclideanSpace ℝ (Fin k)) (hu : ‖u‖ = 1)
     (v : EuclideanSpace ℝ (Fin (n - k))) (hv : ‖v‖ ≤ 1) :
-    morseNorm n (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) ≤
+    morseNorm n (recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) ≤
       Real.sqrt (2 * ε + r ^ 2) := by
-  have hsq : morseNorm n (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) ^ 2 ≤
+  have hsq : morseNorm n (recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) ^ 2 ≤
       2 * ε + r ^ 2 := by
-    rw [morseNorm_recombine_sq hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)]
-    have h1 : ‖negPart hk (cellMap (Real.sqrt (2 * ε)) u)‖ ^ 2 ≤ 2 * ε := by
-      have hnorm := norm_negPart_cellMap hk (Real.sqrt (2 * ε)) u
+    rw [morseNorm_sq_recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)]
+    have h1 : ‖ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)‖ ^ 2 ≤ 2 * ε := by
+      have hnorm := negPart_cellMap_norm_sq hk (Real.sqrt (2 * ε)) u
       rw [hnorm, hu]
       have hsq : (Real.sqrt (2 * ε)) ^ 2 = 2 * ε := by
         rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε)]
@@ -1576,17 +1292,17 @@ theorem morseNorm_recombine_cellMap_bound {n k : ℕ} (hk : k ≤ n) (ε r : ℝ
         exact (sq_le_sq' hneg hv).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
       nlinarith only [hv2, sq_nonneg r]
     nlinarith
-  have hnn : 0 ≤ morseNorm n (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) :=
+  have hnn : 0 ≤ morseNorm n (recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) :=
     norm_nonneg _
   have hns : 0 ≤ Real.sqrt (2 * ε + r ^ 2) := Real.sqrt_nonneg _
-  have hsq' : morseNorm n (recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) ^ 2 ≤
+  have hsq' : morseNorm n (recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) u)) (r • v)) ^ 2 ≤
       (Real.sqrt (2 * ε + r ^ 2)) ^ 2 := by
     rwa [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε + r ^ 2)]
   exact le_of_sq_le_sq hsq' hns
 
 theorem negPart_cellMap_injective {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε) :
     Function.Injective (fun u : CellBoundary k =>
-      negPart hk (cellMap (Real.sqrt (2 * ε)) (u : EuclideanSpace ℝ (Fin k)))) := by
+      ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) (u : EuclideanSpace ℝ (Fin k)))) := by
   intro u v h
   have hneg : ∀ i : Fin k,
       (cellMap (Real.sqrt (2 * ε)) (u : EuclideanSpace ℝ (Fin k)) (negIdx hk i)) =
@@ -1630,20 +1346,16 @@ theorem recombine_injective {n k : ℕ} (hk : k ≤ n) :
     Function.Injective (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
       recombine hk p.1 p.2) := by
   intro p q h
-  apply Prod.ext
-  · have hneg := congrArg (negPart hk) h
-    simpa [negPart_recombine] using hneg
-  · have hpos := congrArg (posPart hk) h
-    simpa [posPart_recombine] using hpos
-
+  exact DifferentialGeometry.Topology.Attachment.recombine_injective hk (by
+    simpa only [recombine_eq_split] using congrArg (WithLp.toLp 2) h)
 theorem recombine_cellMap_injective {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < ε) (hr : r ≠ 0) :
     Function.Injective (fun p : CellBoundary k × ClosedCell (n - k) =>
-      recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε)) (p.1 : EuclideanSpace ℝ (Fin k))))
+      recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) (p.1 : EuclideanSpace ℝ (Fin k))))
         (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))) := by
   intro p q h
-  have h1 : (negPart hk (cellMap (Real.sqrt (2 * ε)) (p.1 : EuclideanSpace ℝ (Fin k))),
+  have h1 : (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) (p.1 : EuclideanSpace ℝ (Fin k))),
         r • (p.2 : EuclideanSpace ℝ (Fin (n - k)))) =
-      (negPart hk (cellMap (Real.sqrt (2 * ε)) (q.1 : EuclideanSpace ℝ (Fin k))),
+      (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε)) (q.1 : EuclideanSpace ℝ (Fin k))),
         r • (q.2 : EuclideanSpace ℝ (Fin (n - k)))) := by
     exact recombine_injective hk h
   apply Prod.ext
@@ -1655,17 +1367,17 @@ theorem recombine_cellMap_injective {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε
 theorem recombine_cellMap_cocore_injective {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < ε)
     (hr : r ≠ 0) :
     Function.Injective (fun p : CellBoundary k × ClosedCell (n - k) =>
-      recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
+      recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
           (p.1 : EuclideanSpace ℝ (Fin k)))) (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))) := by
   intro p q h
-  have hneg : negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
+  have hneg : ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (p.1 : EuclideanSpace ℝ (Fin k))) =
-      negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
+      ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (q.1 : EuclideanSpace ℝ (Fin k))) := by
-    have h' := congrArg (negPart hk) h
-    simpa [negPart_recombine] using h'
+    have h' := congrArg (ModelCell.negPart hk) h
+    simpa [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine] using h'
   have hpos : r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) = r • (q.2 : EuclideanSpace ℝ (Fin (n - k))) := by
-    have h' := congrArg (posPart hk) h
+    have h' := congrArg (ModelCell.posPart hk) h
     simpa [posPart_recombine] using h'
   have hw : (p.2 : EuclideanSpace ℝ (Fin (n - k))) = (q.2 : EuclideanSpace ℝ (Fin (n - k))) :=
     (smul_right_injective (EuclideanSpace ℝ (Fin (n - k))) (r := r) hr) hpos
@@ -1673,7 +1385,7 @@ theorem recombine_cellMap_cocore_injective {n k : ℕ} (hk : k ≤ n) (ε r : �
       Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) := by
     rw [hw]
   have hinj : Function.Injective (fun u : CellBoundary k =>
-      negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
+      ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (u : EuclideanSpace ℝ (Fin k)))) := by
     intro u v huv
     apply Subtype.ext
@@ -1692,20 +1404,18 @@ theorem recombine_cellMap_cocore_injective {n k : ℕ} (hk : k ≤ n) (ε r : �
     exact hw
 
 noncomputable def modelFlow {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y) ((Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)) • posPart hk y)
+  recombine hk (ModelCell.negPart hk y) ((Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)) • ModelCell.posPart hk y)
 
 theorem modelFlow_zero {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     modelFlow hk 0 y = y := by
-  dsimp [modelFlow]
-  have hsq : Real.sqrt (1 - 2 * 0 / ‖posPart hk y‖ ^ 2) = 1 := by norm_num
-  rw [hsq, one_smul]
-  exact recombine_decompose hk y
-
+  have h : modelFlow hk 0 y = recombine hk (ModelCell.negPart hk y)
+      (DifferentialGeometry.Analysis.radialFlow 0 (ModelCell.posPart hk y)) := rfl
+  rw [h, DifferentialGeometry.Analysis.radialFlow_zero, recombine_decompose]
 theorem modelFlow_f_sub {n k : ℕ} (hk : k ≤ n) (c t : ℝ) (y : MorseModel n)
-    (ht0 : 0 ≤ t) (ht : t ≤ ‖posPart hk y‖ ^ 2 / 2) :
+    (ht0 : 0 ≤ t) (ht : t ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 2) :
     morseNormalForm hk c (modelFlow hk t y) = morseNormalForm hk c y - t := by
-  let a : EuclideanSpace ℝ (Fin k) := negPart hk y
-  let b : EuclideanSpace ℝ (Fin (n - k)) := posPart hk y
+  let a : EuclideanSpace ℝ (Fin k) := ModelCell.negPart hk y
+  let b : EuclideanSpace ℝ (Fin (n - k)) := ModelCell.posPart hk y
   have hsq : 0 ≤ 1 - 2 * t / ‖b‖ ^ 2 := by
     have hb2 : 0 ≤ ‖b‖ ^ 2 := sq_nonneg ‖b‖
     have hdiv : 2 * t / ‖b‖ ^ 2 ≤ 1 := by
@@ -1739,41 +1449,41 @@ theorem modelFlow_f_sub {n k : ℕ} (hk : k ≤ n) (c t : ℝ) (y : MorseModel n
   have hnf : morseNormalForm hk c (modelFlow hk t y) =
       c + (1 / 2) * (-‖a‖ ^ 2 + ‖Real.sqrt (1 - 2 * t / ‖b‖ ^ 2) • b‖ ^ 2) := by
     dsimp [modelFlow, a, b]
-    have hcid : negPart hk (cellMap 1 (negPart hk y)) = negPart hk y := by
+    have hcid : ModelCell.negPart hk (cellMap 1 (ModelCell.negPart hk y)) = ModelCell.negPart hk y := by
       ext i
       rw [negPart_cellMap_apply]
       simp
-    have hrec := morseNormalForm_recombine hk c 1 (negPart hk y)
-      (Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) • posPart hk y)
+    have hrec := morseNormalForm_recombine hk c 1 (ModelCell.negPart hk y)
+      (Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) • ModelCell.posPart hk y)
     rw [hcid] at hrec
-    have h1 : (1 : ℝ) ^ 2 * ‖negPart hk y‖ ^ 2 = ‖negPart hk y‖ ^ 2 := by ring
+    have h1 : (1 : ℝ) ^ 2 * ‖ModelCell.negPart hk y‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 := by ring
     simpa [h1] using hrec
   have hnfy : morseNormalForm hk c y = c + (1 / 2) * (-‖a‖ ^ 2 + ‖b‖ ^ 2) := by
     dsimp [morseNormalForm, a, b]
     congr 1
     rw [show (∑ i : Fin k, - (y (negIdx hk i)) ^ 2) = -(∑ i : Fin k, (y (negIdx hk i)) ^ 2) by
       rw [Finset.sum_neg_distrib]]
-    rw [show (∑ i : Fin k, (y (negIdx hk i)) ^ 2) = ‖negPart hk y‖ ^ 2 by
-      rw [EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+    rw [show (∑ i : Fin k, (y (negIdx hk i)) ^ 2) = ‖ModelCell.negPart hk y‖ ^ 2 by
+      rw [EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
       apply Finset.sum_congr rfl
       intro i hi
-      change (y (negIdx hk i)) ^ 2 = ((negPart hk y).ofLp i) ^ 2
+      change (y (negIdx hk i)) ^ 2 = ((ModelCell.negPart hk y).ofLp i) ^ 2
       rfl]
-    rw [show (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) = ‖posPart hk y‖ ^ 2 by
-      rw [EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+    rw [show (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) = ‖ModelCell.posPart hk y‖ ^ 2 by
+      rw [EuclideanSpace.real_norm_sq_eq (ModelCell.posPart hk y)]
       apply Finset.sum_congr rfl
       intro j hj
-      change (y (posIdx hk j)) ^ 2 = ((posPart hk y).ofLp j) ^ 2
+      change (y (posIdx hk j)) ^ 2 = ((ModelCell.posPart hk y).ofLp j) ^ 2
       rfl]
   rw [hnf, hnfy, hnorm]
   ring
 
 theorem modelFlow_norm_le {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (ht0 : 0 ≤ t) (ht : t ≤ ‖posPart hk y‖ ^ 2 / 2) :
+    (ht0 : 0 ≤ t) (ht : t ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 2) :
     morseNorm n (modelFlow hk t y) ≤ morseNorm n y := by
   apply le_of_sq_le_sq
-  · let a : EuclideanSpace ℝ (Fin k) := negPart hk y
-    let b : EuclideanSpace ℝ (Fin (n - k)) := posPart hk y
+  · let a : EuclideanSpace ℝ (Fin k) := ModelCell.negPart hk y
+    let b : EuclideanSpace ℝ (Fin (n - k)) := ModelCell.posPart hk y
     have hsq : 0 ≤ 1 - 2 * t / ‖b‖ ^ 2 := by
       have hdiv : 2 * t / ‖b‖ ^ 2 ≤ 1 := by
         by_cases hb : ‖b‖ = 0
@@ -1807,73 +1517,48 @@ theorem modelFlow_norm_le {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n
       rw [morseNorm_sq_eq_negPart_add_posPart hk (modelFlow hk t y)]
       rw [morseNorm_sq_eq_negPart_add_posPart hk y]
       dsimp [modelFlow]
-      rw [negPart_recombine]
+      rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
       rw [posPart_recombine]
-      have hnorm2' : ‖(Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) • posPart hk y)‖ ^ 2 =
-          ‖posPart hk y‖ ^ 2 - 2 * t := by
+      have hnorm2' : ‖(Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) • ModelCell.posPart hk y)‖ ^ 2 =
+          ‖ModelCell.posPart hk y‖ ^ 2 - 2 * t := by
         simpa [a, b] using hnorm2
       nlinarith only [hnorm2', ht0]
     exact hmain
   · exact norm_nonneg _
 
 theorem modelFlow_negPart {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n) :
-    negPart hk (modelFlow hk t y) = negPart hk y := by
+    ModelCell.negPart hk (modelFlow hk t y) = ModelCell.negPart hk y := by
   dsimp [modelFlow]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelFlow_posPart {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n) :
-    posPart hk (modelFlow hk t y) =
-      (Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)) • posPart hk y := by
+    ModelCell.posPart hk (modelFlow hk t y) =
+      (Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)) • ModelCell.posPart hk y := by
   dsimp [modelFlow]
   rw [posPart_recombine]
 
 theorem modelFlow_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (ht0 : 0 ≤ t) (ht : t ≤ ‖posPart hk y‖ ^ 2 / 2) :
-    ‖posPart hk (modelFlow hk t y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 - 2 * t := by
-  rw [modelFlow_posPart]
-  rw [norm_smul]
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [mul_pow]
-  have hsq : 0 ≤ 1 - 2 * t / ‖posPart hk y‖ ^ 2 := by
-    have hdiv : 2 * t / ‖posPart hk y‖ ^ 2 ≤ 1 := by
-      by_cases hb : ‖posPart hk y‖ = 0
-      · have ht' : t = 0 := by
-          rw [hb] at ht
-          exact le_antisymm (by simpa using ht) ht0
-        rw [ht', hb]
-        norm_num
-      · have hbpos : 0 < ‖posPart hk y‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hb)
-        have hb2pos : 0 < ‖posPart hk y‖ ^ 2 := sq_pos_of_pos hbpos
-        rw [div_le_one hb2pos]
-        nlinarith only [ht, hb2pos, ht0]
-    nlinarith only [hdiv, ht0]
-  rw [Real.sq_sqrt hsq]
-  by_cases hb2 : ‖posPart hk y‖ ^ 2 = 0
-  · have ht0' : t = 0 := by
-      have hle : t ≤ 0 := by
-        rw [hb2] at ht
-        simpa using ht
-      linarith
-    have hb0 : posPart hk y = 0 := norm_eq_zero.mp (sq_eq_zero_iff.mp hb2)
-    rw [ht0', hb0]
-    simp
-  · rw [sub_mul, one_mul]
-    rw [div_mul_cancel₀ (2 * t) hb2]
-
+    (ht0 : 0 ≤ t) (ht : t ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 2) :
+    ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 - 2 * t := by
+  have h : ModelCell.posPart hk (modelFlow hk t y) = DifferentialGeometry.Analysis.radialFlow t (ModelCell.posPart hk y) := by
+    rw [modelFlow_posPart]
+    rfl
+  rw [h]
+  exact DifferentialGeometry.Analysis.radialFlow_norm_sq ht0 ht
 theorem modelFlow_posPart_norm_sq_neg {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (ht0 : t ≤ 0) (hp : ‖posPart hk y‖ ≠ 0) :
-    ‖posPart hk (modelFlow hk t y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 - 2 * t := by
+    (ht0 : t ≤ 0) (hp : ‖ModelCell.posPart hk y‖ ≠ 0) :
+    ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 - 2 * t := by
   rw [modelFlow_posPart]
   rw [norm_smul]
   rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
   rw [mul_pow]
-  have hb2pos : 0 < ‖posPart hk y‖ ^ 2 :=
+  have hb2pos : 0 < ‖ModelCell.posPart hk y‖ ^ 2 :=
     sq_pos_of_pos (lt_of_le_of_ne (norm_nonneg _) (Ne.symm hp))
-  have hsq : 0 ≤ 1 - 2 * t / ‖posPart hk y‖ ^ 2 := by
+  have hsq : 0 ≤ 1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2 := by
     have hnum : 2 * t ≤ 0 := by
       have hm := mul_nonpos_of_nonpos_of_nonneg ht0 (by norm_num : (0 : ℝ) ≤ 2)
       simpa [mul_comm] using hm
-    have hterm : 2 * t / ‖posPart hk y‖ ^ 2 ≤ 0 :=
+    have hterm : 2 * t / ‖ModelCell.posPart hk y‖ ^ 2 ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg hnum (le_of_lt hb2pos)
     nlinarith
   rw [Real.sq_sqrt hsq]
@@ -1883,28 +1568,28 @@ theorem modelFlow_posPart_norm_sq_neg {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : 
 theorem modelFlow_norm_le_of_nonneg {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
     (ht0 : 0 ≤ t) :
     morseNorm n (modelFlow hk t y) ≤ morseNorm n y := by
-  have hneg : ‖negPart hk (modelFlow hk t y)‖ ^ 2 = ‖negPart hk y‖ ^ 2 := by
+  have hneg : ‖ModelCell.negPart hk (modelFlow hk t y)‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [modelFlow_negPart]
-  have hpos : ‖posPart hk (modelFlow hk t y)‖ ^ 2 ≤ ‖posPart hk y‖ ^ 2 := by
+  have hpos : ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 := by
     rw [modelFlow_posPart]
     rw [norm_smul]
     rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
     rw [mul_pow]
-    have hsc : (Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)) ^ 2 ≤ 1 := by
-      have hle : 1 - 2 * t / ‖posPart hk y‖ ^ 2 ≤ 1 := by
+    have hsc : (Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)) ^ 2 ≤ 1 := by
+      have hle : 1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2 ≤ 1 := by
         have hnum : 0 ≤ 2 * t := by
           have hm := mul_nonneg ht0 (by norm_num : (0 : ℝ) ≤ 2)
           simpa [mul_comm] using hm
-        have hnon : 0 ≤ 2 * t / ‖posPart hk y‖ ^ 2 :=
+        have hnon : 0 ≤ 2 * t / ‖ModelCell.posPart hk y‖ ^ 2 :=
           div_nonneg hnum (sq_nonneg _)
         nlinarith
-      have hs : Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) ≤ 1 := Real.sqrt_le_one.mpr hle
-      have hsq : 0 ≤ Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) := Real.sqrt_nonneg _
-      have hm : |Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)| ≤ |(1 : ℝ)| := by
+      have hs : Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) ≤ 1 := Real.sqrt_le_one.mpr hle
+      have hsq : 0 ≤ Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) := Real.sqrt_nonneg _
+      have hm : |Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)| ≤ |(1 : ℝ)| := by
         rw [abs_of_nonneg hsq, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1)]
         exact hs
       simpa using sq_le_sq.mpr hm
-    have hp : 0 ≤ ‖posPart hk y‖ ^ 2 := by positivity
+    have hp : 0 ≤ ‖ModelCell.posPart hk y‖ ^ 2 := by positivity
     nlinarith only [hsc, hp]
   apply le_of_sq_le_sq
   · rw [morseNorm_sq_eq_negPart_add_posPart hk (modelFlow hk t y),
@@ -1914,132 +1599,58 @@ theorem modelFlow_norm_le_of_nonneg {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : Mo
     exact norm_nonneg _
 
 theorem modelFlow_up_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (ht0 : 0 ≤ t) (hy : 0 < ‖posPart hk y‖) :
-    ‖posPart hk (modelFlow hk (-t) y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 + 2 * t := by
-  rw [modelFlow_posPart]
-  rw [norm_smul]
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [mul_pow]
-  have hsq : 0 ≤ 1 - 2 * (-t) / ‖posPart hk y‖ ^ 2 := by
-    have hb2pos : 0 < ‖posPart hk y‖ ^ 2 := sq_pos_of_pos hy
-    have h2t : 0 ≤ 2 * t := by positivity
-    have hdiv : 0 ≤ 2 * t / ‖posPart hk y‖ ^ 2 := div_nonneg h2t (le_of_lt hb2pos)
-    rw [show 1 - 2 * (-t) / ‖posPart hk y‖ ^ 2 = 1 + 2 * t / ‖posPart hk y‖ ^ 2 by ring]
-    linarith
-  rw [Real.sq_sqrt hsq]
-  have hb2 : ‖posPart hk y‖ ^ 2 ≠ 0 := by
-    exact ne_of_gt (sq_pos_of_pos hy)
-  rw [show 1 - 2 * (-t) / ‖posPart hk y‖ ^ 2 =
-      1 + 2 * t / ‖posPart hk y‖ ^ 2 by ring]
-  rw [add_mul, one_mul]
-  rw [div_mul_cancel₀ (2 * t) hb2]
-
-theorem modelFlow_f_add {n k : ℕ} (hk : k ≤ n) (c t : ℝ) (y : MorseModel n)
-    (ht0 : 0 ≤ t) (hy : 0 < ‖posPart hk y‖) :
-    morseNormalForm hk c (modelFlow hk (-t) y) = morseNormalForm hk c y + t := by
-  let a : EuclideanSpace ℝ (Fin k) := negPart hk y
-  let b : EuclideanSpace ℝ (Fin (n - k)) := posPart hk y
-  have hnorm : ‖(Real.sqrt (1 - 2 * (-t) / ‖b‖ ^ 2) • b)‖ ^ 2 = ‖b‖ ^ 2 + 2 * t := by
-    rw [norm_smul]
-    rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-    rw [mul_pow]
-    have hsq : 0 ≤ 1 - 2 * (-t) / ‖b‖ ^ 2 := by
-      have hb2pos : 0 < ‖b‖ ^ 2 := sq_pos_of_pos hy
-      have h2t : 0 ≤ 2 * t := by positivity
-      have hdiv : 0 ≤ 2 * t / ‖b‖ ^ 2 := div_nonneg h2t (le_of_lt hb2pos)
-      rw [show 1 - 2 * (-t) / ‖b‖ ^ 2 = 1 + 2 * t / ‖b‖ ^ 2 by ring]
-      linarith
-    rw [Real.sq_sqrt hsq]
-    rw [show 1 - 2 * (-t) / ‖b‖ ^ 2 = 1 + 2 * t / ‖b‖ ^ 2 by ring]
-    have hb2 : ‖b‖ ^ 2 ≠ 0 := by
-      exact ne_of_gt (sq_pos_of_pos hy)
-    rw [add_mul, one_mul]
-    rw [div_mul_cancel₀ (2 * t) hb2]
-  have hval : morseNormalForm hk c (modelFlow hk (-t) y) =
-      c + (1 / 2) * (-‖a‖ ^ 2 + (‖b‖ ^ 2 + 2 * t)) := by
-    have hsplit := morseNormalForm_split hk c (modelFlow hk (-t) y)
-    rw [hsplit]
-    rw [modelFlow_negPart]
+    (ht0 : 0 ≤ t) (hy : 0 < ‖ModelCell.posPart hk y‖) :
+    ‖ModelCell.posPart hk (modelFlow hk (-t) y)‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 + 2 * t := by
+  have h : ModelCell.posPart hk (modelFlow hk (-t) y) = DifferentialGeometry.Analysis.radialFlow (-t) (ModelCell.posPart hk y) := by
     rw [modelFlow_posPart]
-    rw [hnorm]
-    ring
-  have hfy : morseNormalForm hk c y = c + (1 / 2) * (‖b‖ ^ 2 - ‖a‖ ^ 2) := by
-    have hsplit := morseNormalForm_split hk c y
-    rw [hsplit]
-  rw [hval, hfy]
+    rfl
+  rw [h]
+  exact DifferentialGeometry.Analysis.radialFlow_norm_sq_neg ht0 (norm_pos_iff.mp hy)
+theorem modelFlow_f_add {n k : ℕ} (hk : k ≤ n) (c t : ℝ) (y : MorseModel n)
+    (ht0 : 0 ≤ t) (hy : 0 < ‖ModelCell.posPart hk y‖) :
+    morseNormalForm hk c (modelFlow hk (-t) y) = morseNormalForm hk c y + t := by
+  have h2 : ‖ModelCell.posPart hk (modelFlow hk (-t) y)‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 + 2 * t := by
+    have h : ModelCell.posPart hk (modelFlow hk (-t) y) = DifferentialGeometry.Analysis.radialFlow (-t) (ModelCell.posPart hk y) := by
+      rw [modelFlow_posPart]
+      rfl
+    rw [h]
+    exact DifferentialGeometry.Analysis.radialFlow_norm_sq_neg ht0 (norm_pos_iff.mp hy)
+  rw [morseNormalForm_split, morseNormalForm_split, modelFlow_negPart, h2]
   ring
-
 theorem modelFlow_rev {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (ht0 : 0 ≤ t) (ht : 2 * t < ‖posPart hk y‖ ^ 2) :
+    (ht0 : 0 ≤ t) (ht : 2 * t < ‖ModelCell.posPart hk y‖ ^ 2) :
     modelFlow hk (-t) (modelFlow hk t y) = y := by
-  let b : EuclideanSpace ℝ (Fin (n - k)) := posPart hk y
-  have hBpos : 0 < ‖b‖ ^ 2 := by
-    nlinarith only [ht0, ht, sq_nonneg ‖b‖]
-  have hBsubPos : 0 < ‖b‖ ^ 2 - 2 * t := by
-    nlinarith only [ht]
-  have hnonneg : 0 ≤ 1 - 2 * t / ‖b‖ ^ 2 := by
-    have hdiv : 2 * t / ‖b‖ ^ 2 ≤ 1 := by
-      rw [div_le_one hBpos]
-      nlinarith only [ht]
-    nlinarith only [hdiv, ht0]
-  have hplus : 0 ≤ 1 + 2 * t / (‖b‖ ^ 2 - 2 * t) := by positivity
-  have hsq : (Real.sqrt (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) *
-      Real.sqrt (1 - 2 * t / ‖b‖ ^ 2)) ^ 2 = 1 := by
-    rw [mul_pow]
-    rw [Real.sq_sqrt hplus]
-    rw [Real.sq_sqrt hnonneg]
-    have h1 : 1 + 2 * t / (‖b‖ ^ 2 - 2 * t) = ‖b‖ ^ 2 / (‖b‖ ^ 2 - 2 * t) := by
-      have hmain : (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) * (‖b‖ ^ 2 - 2 * t) = ‖b‖ ^ 2 := by
-        rw [add_mul, one_mul]
-        rw [div_mul_cancel₀ (2 * t) (ne_of_gt hBsubPos)]
-        ring
-      exact ((div_eq_iff (ne_of_gt hBsubPos)).mpr hmain.symm).symm
-    have h2 : 1 - 2 * t / ‖b‖ ^ 2 = (‖b‖ ^ 2 - 2 * t) / ‖b‖ ^ 2 := by
-      have hmain : (1 - 2 * t / ‖b‖ ^ 2) * ‖b‖ ^ 2 = ‖b‖ ^ 2 - 2 * t := by
-        rw [sub_mul, one_mul]
-        rw [div_mul_cancel₀ (2 * t) (ne_of_gt hBpos)]
-      exact ((div_eq_iff (ne_of_gt hBpos)).mpr hmain.symm).symm
-    rw [h1, h2]
-    field_simp [ne_of_gt hBsubPos, ne_of_gt hBpos]
-    have hBnorm : 0 < ‖b‖ :=
-      lt_of_le_of_ne (norm_nonneg b) (Ne.symm (sq_pos_iff.mp hBpos))
-    exact div_self (ne_of_gt hBnorm)
-  have hnonneg' : 0 ≤ Real.sqrt (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) *
-      Real.sqrt (1 - 2 * t / ‖b‖ ^ 2) := by positivity
-  have hscalar : Real.sqrt (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) *
-      Real.sqrt (1 - 2 * t / ‖b‖ ^ 2) = 1 := by
-    have hsq' : (Real.sqrt (1 + 2 * t / (‖b‖ ^ 2 - 2 * t)) *
-        Real.sqrt (1 - 2 * t / ‖b‖ ^ 2)) ^ 2 = (1 : ℝ) ^ 2 := by
-      simpa using hsq
-    exact (sq_eq_sq_iff_eq_or_eq_neg.mp hsq').resolve_right (by nlinarith only [hnonneg'])
-  calc
-    modelFlow hk (-t) (modelFlow hk t y) =
-        recombine hk (negPart hk (modelFlow hk (-t) (modelFlow hk t y)))
-          (posPart hk (modelFlow hk (-t) (modelFlow hk t y))) :=
-      (recombine_decompose hk (modelFlow hk (-t) (modelFlow hk t y))).symm
-    _ = recombine hk (negPart hk y) (posPart hk y) := by
-      congr 1
-      · rw [modelFlow_negPart, modelFlow_negPart]
-      · change posPart hk (modelFlow hk (-t) (modelFlow hk t y)) = b
-        rw [modelFlow_posPart]
-        rw [modelFlow_posPart_norm_sq hk t y ht0 (by nlinarith only [ht])]
-        rw [modelFlow_posPart]
-        rw [smul_smul]
-        have hrew : 1 - 2 * (-t) / (‖b‖ ^ 2 - 2 * t) =
-            1 + 2 * t / (‖b‖ ^ 2 - 2 * t) := by ring
-        rw [hrew, hscalar, one_smul]
+  have hne : ModelCell.posPart hk y ≠ 0 := by
+    intro h
+    rw [h] at ht
+    simp at ht
+    linarith
+  have h1 : ModelCell.posPart hk (modelFlow hk t y) = DifferentialGeometry.Analysis.radialFlow t (ModelCell.posPart hk y) := by
+    rw [modelFlow_posPart]
+    rfl
+  have h2 : ModelCell.posPart hk (modelFlow hk (-t) (modelFlow hk t y)) =
+      DifferentialGeometry.Analysis.radialFlow (-t) (DifferentialGeometry.Analysis.radialFlow t (ModelCell.posPart hk y)) := by
+    rw [modelFlow_posPart, h1]
+    rfl
+  calc modelFlow hk (-t) (modelFlow hk t y)
+      = recombine hk (ModelCell.negPart hk (modelFlow hk (-t) (modelFlow hk t y)))
+          (ModelCell.posPart hk (modelFlow hk (-t) (modelFlow hk t y))) :=
+        (recombine_decompose hk _).symm
+    _ = recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y) := by
+        congr 1
+        · rw [modelFlow_negPart, modelFlow_negPart]
+        · rw [h2, DifferentialGeometry.Analysis.radialFlow_rev hne ht]
     _ = y := recombine_decompose hk y
-
 noncomputable def modelFlowField {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) : MorseModel n :=
-  recombine hk 0 (-(‖posPart hk y‖ ^ 2)⁻¹ • posPart hk y)
+  recombine hk 0 (-(‖ModelCell.posPart hk y‖ ^ 2)⁻¹ • ModelCell.posPart hk y)
 
 theorem negPart_modelFlowField {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    negPart hk (modelFlowField hk y) = 0 := by
+    ModelCell.negPart hk (modelFlowField hk y) = 0 := by
   dsimp [modelFlowField]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem posPart_modelFlowField {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    posPart hk (modelFlowField hk y) = -(‖posPart hk y‖ ^ 2)⁻¹ • posPart hk y := by
+    ModelCell.posPart hk (modelFlowField hk y) = -(‖ModelCell.posPart hk y‖ ^ 2)⁻¹ • ModelCell.posPart hk y := by
   dsimp [modelFlowField]
   rw [posPart_recombine]
 
@@ -2050,69 +1661,68 @@ private lemma scalar_aux {x b : ℝ} (hx : 0 < x) (hb : b ≠ 0) (hs : Real.sqrt
       field_simp [hb, hs]
     _ = -(b * x)⁻¹ * Real.sqrt x := by
       field_simp [hb, hs, hx.ne']
-      try rw [Real.sq_sqrt hx.le]
-      try ring
+      rw [Real.sq_sqrt hx.le]
 
 theorem hasDerivAt_modelFlow_posPart_apply {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (j : Fin (n - k)) (hz : posPart hk (modelFlow hk t y) ≠ 0) :
-    HasDerivAt (fun s : ℝ => (Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y j)
-      ((-(‖posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • posPart hk (modelFlow hk t y)) j) t := by
-  have hzpos : posPart hk y ≠ 0 := by
+    (j : Fin (n - k)) (hz : ModelCell.posPart hk (modelFlow hk t y) ≠ 0) :
+    HasDerivAt (fun s : ℝ => (Real.sqrt (1 - 2 * s / ‖ModelCell.posPart hk y‖ ^ 2)) • ModelCell.posPart hk y j)
+      ((-(‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • ModelCell.posPart hk (modelFlow hk t y)) j) t := by
+  have hzpos : ModelCell.posPart hk y ≠ 0 := by
     intro hp
     apply hz
     rw [modelFlow_posPart, hp]
     simp
-  have hsmul : Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) • posPart hk y ≠ 0 := by
+  have hsmul : Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) • ModelCell.posPart hk y ≠ 0 := by
     simpa [modelFlow_posPart] using hz
-  have hsqrt_ne : Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) ≠ 0 := by
+  have hsqrt_ne : Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) ≠ 0 := by
     intro h
     apply hsmul
     rw [h]
     simp
-  have hsqrt_pos : 0 < Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) :=
+  have hsqrt_pos : 0 < Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) :=
     lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hsqrt_ne)
-  have harg_pos : 0 < 1 - 2 * t / ‖posPart hk y‖ ^ 2 := Real.sqrt_pos.mp hsqrt_pos
-  have harg_ne : 1 - 2 * t / ‖posPart hk y‖ ^ 2 ≠ 0 := ne_of_gt harg_pos
-  have hpnz : ‖posPart hk y‖ ^ 2 ≠ 0 := ne_of_gt (sq_pos_of_pos (norm_pos_iff.mpr hzpos))
-  have hlin : HasDerivAt (fun s : ℝ => 2 * s / ‖posPart hk y‖ ^ 2) (2 / ‖posPart hk y‖ ^ 2) t := by
+  have harg_pos : 0 < 1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2 := Real.sqrt_pos.mp hsqrt_pos
+  have harg_ne : 1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2 ≠ 0 := ne_of_gt harg_pos
+  have hpnz : ‖ModelCell.posPart hk y‖ ^ 2 ≠ 0 := ne_of_gt (sq_pos_of_pos (norm_pos_iff.mpr hzpos))
+  have hlin : HasDerivAt (fun s : ℝ => 2 * s / ‖ModelCell.posPart hk y‖ ^ 2) (2 / ‖ModelCell.posPart hk y‖ ^ 2) t := by
     have hmul : HasDerivAt (fun s : ℝ => 2 * s) 2 t := by
       exact (((hasDerivAt_const (c := (2 : ℝ)) t).mul
         (hasDerivAt_id t)).congr_deriv (by ring)).congr_of_eventuallyEq
           (Filter.Eventually.of_forall fun _ => rfl)
-    simpa using (hmul.div_const (‖posPart hk y‖ ^ 2))
-  have hinner : HasDerivAt (fun s : ℝ => 1 - 2 * s / ‖posPart hk y‖ ^ 2)
-      (-(2 / ‖posPart hk y‖ ^ 2)) t := by
+    simpa using (hmul.div_const (‖ModelCell.posPart hk y‖ ^ 2))
+  have hinner : HasDerivAt (fun s : ℝ => 1 - 2 * s / ‖ModelCell.posPart hk y‖ ^ 2)
+      (-(2 / ‖ModelCell.posPart hk y‖ ^ 2)) t := by
     exact ((((hasDerivAt_const (c := (1 : ℝ)) t).sub hlin).congr_deriv
       (by ring)).congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ => rfl))
-  have hderiv_sqrt : HasDerivAt (fun s : ℝ => Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2))
-      (1 / (2 * Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)) * (-(2 / ‖posPart hk y‖ ^ 2))) t := by
+  have hderiv_sqrt : HasDerivAt (fun s : ℝ => Real.sqrt (1 - 2 * s / ‖ModelCell.posPart hk y‖ ^ 2))
+      (1 / (2 * Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)) * (-(2 / ‖ModelCell.posPart hk y‖ ^ 2))) t := by
     exact ((Real.hasDerivAt_sqrt harg_ne).comp t hinner).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ => rfl)
-  have hnorm_flow_sq : ‖posPart hk (modelFlow hk t y)‖ ^ 2 =
-      ‖posPart hk y‖ ^ 2 * (1 - 2 * t / ‖posPart hk y‖ ^ 2) := by
+  have hnorm_flow_sq : ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 =
+      ‖ModelCell.posPart hk y‖ ^ 2 * (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) := by
     rw [modelFlow_posPart]
     rw [norm_smul]
     rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
     rw [mul_pow]
     rw [Real.sq_sqrt harg_pos.le]
     ring
-  have hscalar : (1 / (2 * Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)) *
-        (-(2 / ‖posPart hk y‖ ^ 2))) =
-      -(‖posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ *
-        Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) := by
+  have hscalar : (1 / (2 * Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)) *
+        (-(2 / ‖ModelCell.posPart hk y‖ ^ 2))) =
+      -(‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ *
+        Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) := by
     rw [hnorm_flow_sq]
     exact scalar_aux harg_pos hpnz hsqrt_ne
   have hmain0 : HasDerivAt (fun s : ℝ =>
-      (Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y j)
-      ((1 / (2 * Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)) * (-(2 / ‖posPart hk y‖ ^ 2))) •
-        posPart hk y j) t := by
-    simpa using (hderiv_sqrt.smul_const (posPart hk y j))
-  have hder_eq : (1 / (2 * Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)) *
-        (-(2 / ‖posPart hk y‖ ^ 2))) • posPart hk y j =
-      (-(‖posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • posPart hk (modelFlow hk t y)) j := by
+      (Real.sqrt (1 - 2 * s / ‖ModelCell.posPart hk y‖ ^ 2)) • ModelCell.posPart hk y j)
+      ((1 / (2 * Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)) * (-(2 / ‖ModelCell.posPart hk y‖ ^ 2))) •
+        ModelCell.posPart hk y j) t := by
+    simpa using (hderiv_sqrt.smul_const (ModelCell.posPart hk y j))
+  have hder_eq : (1 / (2 * Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)) *
+        (-(2 / ‖ModelCell.posPart hk y‖ ^ 2))) • ModelCell.posPart hk y j =
+      (-(‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • ModelCell.posPart hk (modelFlow hk t y)) j := by
     rw [modelFlow_posPart]
-    rw [show (1 / (2 * Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2)) * (-(2 / ‖posPart hk y‖ ^ 2))) =
-        -(‖posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ * Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) by
+    rw [show (1 / (2 * Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2)) * (-(2 / ‖ModelCell.posPart hk y‖ ^ 2))) =
+        -(‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ * Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) by
           exact hscalar]
     rw [modelFlow_posPart]
     simp
@@ -2120,7 +1730,7 @@ theorem hasDerivAt_modelFlow_posPart_apply {n k : ℕ} (hk : k ≤ n) (t : ℝ) 
   exact hmain0.congr_deriv hder_eq
 
 theorem hasDerivAt_modelFlow {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (hz : posPart hk (modelFlow hk t y) ≠ 0) :
+    (hz : ModelCell.posPart hk (modelFlow hk t y) ≠ 0) :
     HasDerivAt (fun s : ℝ => modelFlow hk s y) (modelFlowField hk (modelFlow hk t y)) t := by
   rw [hasDerivAt_pi]
   intro i
@@ -2130,16 +1740,16 @@ theorem hasDerivAt_modelFlow {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseMode
       apply Fin.ext
       rfl
     rw [hi']
-    have hconst : ∀ s : ℝ, modelFlow hk s y (negIdx hk i') = negPart hk y i' := by
+    have hconst : ∀ s : ℝ, modelFlow hk s y (negIdx hk i') = ModelCell.negPart hk y i' := by
       intro s
       dsimp [modelFlow]
-      exact recombine_negPart hk (negPart hk y)
-        ((Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y) i'
+      exact Attachment.recombine_negPart hk (ModelCell.negPart hk y)
+        ((Real.sqrt (1 - 2 * s / ‖ModelCell.posPart hk y‖ ^ 2)) • ModelCell.posPart hk y) i'
     have hfield : modelFlowField hk (modelFlow hk t y) (negIdx hk i') = 0 := by
-      change negPart hk (modelFlowField hk (modelFlow hk t y)) i' = 0
+      change ModelCell.negPart hk (modelFlowField hk (modelFlow hk t y)) i' = 0
       rw [negPart_modelFlowField]
       rfl
-    simpa [hconst, hfield] using (hasDerivAt_const (c := negPart hk y i') t)
+    simpa [hconst, hfield] using (hasDerivAt_const (c := ModelCell.negPart hk y i') t)
   · have hge : k ≤ i.val := le_of_not_gt hi
     let j : Fin (n - k) := ⟨i.val - k, by omega⟩
     have hji : i = posIdx hk j := by
@@ -2148,18 +1758,18 @@ theorem hasDerivAt_modelFlow {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseMode
       omega
     rw [hji]
     have hconst : ∀ s : ℝ, modelFlow hk s y (posIdx hk j) =
-        (Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y j := by
+        (Real.sqrt (1 - 2 * s / ‖ModelCell.posPart hk y‖ ^ 2)) • ModelCell.posPart hk y j := by
       intro s
       dsimp [modelFlow]
-      exact recombine_posPart hk (negPart hk y)
-        ((Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y) j
+      exact Attachment.recombine_posPart hk (ModelCell.negPart hk y)
+        ((Real.sqrt (1 - 2 * s / ‖ModelCell.posPart hk y‖ ^ 2)) • ModelCell.posPart hk y) j
     have hfield : modelFlowField hk (modelFlow hk t y) (posIdx hk j) =
-        (-(‖posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • posPart hk (modelFlow hk t y)) j := by
-      change posPart hk (modelFlowField hk (modelFlow hk t y)) j = _
+        (-(‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • ModelCell.posPart hk (modelFlow hk t y)) j := by
+      change ModelCell.posPart hk (modelFlowField hk (modelFlow hk t y)) j = _
       rw [posPart_modelFlowField]
     have hder : HasDerivAt (fun s : ℝ =>
-        (Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y j)
-        ((-(‖posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • posPart hk (modelFlow hk t y)) j) t :=
+        (Real.sqrt (1 - 2 * s / ‖ModelCell.posPart hk y‖ ^ 2)) • ModelCell.posPart hk y j)
+        ((-(‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • ModelCell.posPart hk (modelFlow hk t y)) j) t :=
       hasDerivAt_modelFlow_posPart_apply hk t y j hz
     simpa [hconst, hfield] using hder
 
@@ -2168,38 +1778,38 @@ theorem modelFlow_norm_sq_le_add {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 
     morseNorm n (modelFlow hk t y) ^ 2 ≤ morseNorm n y ^ 2 + 4 * ε := by
   have hnm := morseNorm_sq_eq_negPart_add_posPart hk (modelFlow hk t y)
   have hnm1 := morseNorm_sq_eq_negPart_add_posPart hk y
-  have hneg : ‖negPart hk (modelFlow hk t y)‖ ^ 2 = ‖negPart hk y‖ ^ 2 := by
+  have hneg : ‖ModelCell.negPart hk (modelFlow hk t y)‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [modelFlow_negPart]
-  have hpos : ‖posPart hk (modelFlow hk t y)‖ ^ 2 ≤ ‖posPart hk y‖ ^ 2 + 4 * ε := by
+  have hpos : ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 + 4 * ε := by
     by_cases ht0 : 0 ≤ t
-    · have hposle : ‖posPart hk (modelFlow hk t y)‖ ^ 2 ≤ ‖posPart hk y‖ ^ 2 := by
+    · have hposle : ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 := by
         rw [modelFlow_posPart]
         rw [norm_smul]
         rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
         rw [mul_pow]
-        have hsqrt : Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) ^ 2 ≤ 1 := by
-          by_cases harg : 0 ≤ 1 - 2 * t / ‖posPart hk y‖ ^ 2
+        have hsqrt : Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) ^ 2 ≤ 1 := by
+          by_cases harg : 0 ≤ 1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2
           · rw [Real.sq_sqrt harg]
-            have hle : 1 - 2 * t / ‖posPart hk y‖ ^ 2 ≤ 1 := by
-              have h2 : 0 ≤ 2 * t / ‖posPart hk y‖ ^ 2 := by positivity
+            have hle : 1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2 ≤ 1 := by
+              have h2 : 0 ≤ 2 * t / ‖ModelCell.posPart hk y‖ ^ 2 := by positivity
               nlinarith
             exact hle
-          · have hsqrt0 : Real.sqrt (1 - 2 * t / ‖posPart hk y‖ ^ 2) = 0 :=
+          · have hsqrt0 : Real.sqrt (1 - 2 * t / ‖ModelCell.posPart hk y‖ ^ 2) = 0 :=
               Real.sqrt_eq_zero_of_nonpos (lt_of_not_ge harg).le
             rw [hsqrt0]
             simp
-        nlinarith only [hsqrt, sq_nonneg (‖posPart hk y‖ : ℝ)]
+        nlinarith only [hsqrt, sq_nonneg (‖ModelCell.posPart hk y‖ : ℝ)]
       nlinarith only [hposle, hε]
     · have htneg : t < 0 := lt_of_not_ge ht0
-      have hposle : ‖posPart hk (modelFlow hk t y)‖ ^ 2 ≤ ‖posPart hk y‖ ^ 2 + 4 * ε := by
-        by_cases hpos0 : posPart hk y = 0
-        · have hpos' : ‖posPart hk (modelFlow hk t y)‖ ^ 2 = 0 := by
+      have hposle : ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 + 4 * ε := by
+        by_cases hpos0 : ModelCell.posPart hk y = 0
+        · have hpos' : ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 = 0 := by
             rw [modelFlow_posPart, hpos0]
             simp
           nlinarith only [hpos', hε]
-        · have hpospos : 0 < ‖posPart hk y‖ := norm_pos_iff.mpr hpos0
+        · have hpospos : 0 < ‖ModelCell.posPart hk y‖ := norm_pos_iff.mpr hpos0
           have hs : 0 ≤ -t := by linarith
-          have hsq : ‖posPart hk (modelFlow hk t y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 + 2 * (-t) := by
+          have hsq : ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 + 2 * (-t) := by
             simpa using (modelFlow_up_posPart_norm_sq hk (-t) y hs hpospos)
           have ht' : -t ≤ 2 * ε := by
             have habs : |t| = -t := abs_of_neg htneg
@@ -2209,7 +1819,6 @@ theorem modelFlow_norm_sq_le_add {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 
       exact hposle
   nlinarith only [hnm, hnm1, hpos, hneg]
 
-
 def modelHandleMap {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : StandardHandle k (n - k)) : MorseModel n :=
   recombine hk
@@ -2217,24 +1826,28 @@ def modelHandleMap {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
       (p.1 : EuclideanSpace ℝ (Fin k)))
     (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))
 
+theorem modelHandleMap_eq_general {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
+    (p : StandardHandle k (n - k)) :
+    modelHandleMap hk ε r p =
+      WithLp.ofLp (DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap hk ε r p) := rfl
+
 theorem negPart_cellMap_smul {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (u : EuclideanSpace ℝ (Fin k)) :
-    negPart hk (cellMap ε u) = ε • u := by
+    ModelCell.negPart hk (cellMap ε u) = ε • u := by
   ext i
   rw [negPart_cellMap_apply]
   rfl
 
 theorem modelHandleMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : StandardHandle k (n - k)) :
-    negPart hk (modelHandleMap hk ε r p) =
+    ModelCell.negPart hk (modelHandleMap hk ε r p) =
       (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) •
         (p.1 : EuclideanSpace ℝ (Fin k)) := by
-  dsimp [modelHandleMap]
-  rw [negPart_recombine]
-
+  rw [modelHandleMap_eq_general, negPart_eq_split]
+  exact DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_negPart hk ε r p
 theorem modelHandleMap_negPart_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ ε)
     (p : StandardHandle k (n - k)) :
-    ‖negPart hk (modelHandleMap hk ε r p)‖ ^ 2 ≤ 2 * ε + r ^ 2 := by
+    ‖ModelCell.negPart hk (modelHandleMap hk ε r p)‖ ^ 2 ≤ 2 * ε + r ^ 2 := by
   have h1sq : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 ≤ 1 := by
     have hneg : -1 ≤ ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ := by
       linarith [norm_nonneg (p.1 : EuclideanSpace ℝ (Fin k))]
@@ -2244,7 +1857,7 @@ theorem modelHandleMap_negPart_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ
       linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
     exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
   calc
-    ‖negPart hk (modelHandleMap hk ε r p)‖ ^ 2
+    ‖ModelCell.negPart hk (modelHandleMap hk ε r p)‖ ^ 2
         = (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) *
             ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 := by
           rw [modelHandleMap_negPart]
@@ -2258,13 +1871,6 @@ theorem modelHandleMap_negPart_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ
     _ ≤ 2 * ε + r ^ 2 := by
       nlinarith only [h2sq, hε, sq_nonneg r]
     _ = 2 * ε + r ^ 2 := rfl
-
-theorem modelHandleMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
-    (p : StandardHandle k (n - k)) :
-    posPart hk (modelHandleMap hk ε r p) =
-      r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) := by
-  dsimp [modelHandleMap]
-  rw [posPart_recombine]
 
 theorem modelHandleMap_f_value {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 ≤ ε)
     (p : StandardHandle k (n - k)) :
@@ -2364,7 +1970,7 @@ theorem modelHandleMap_norm_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 
         (p.1 : EuclideanSpace ℝ (Fin k)))
       (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))) ^ 2 ≤
       (Real.sqrt (2 * ε + 2 * r ^ 2)) ^ 2
-    rw [morseNorm_recombine_sq hk
+    rw [morseNorm_sq_recombine hk
       ((Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) •
         (p.1 : EuclideanSpace ℝ (Fin k)))
       (r • (p.2 : EuclideanSpace ℝ (Fin (n - k))))]
@@ -2409,65 +2015,45 @@ theorem modelHandleMap_injective {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 
     (hr : r ≠ 0) :
     Function.Injective (modelHandleMap hk ε r) := by
   intro p q h
-  have hneg := congrArg (negPart hk) h
-  have hpos := congrArg (posPart hk) h
-  simp only [modelHandleMap_negPart, modelHandleMap_posPart] at hneg hpos
-  have hw : (p.2 : EuclideanSpace ℝ (Fin (n - k))) = (q.2 : EuclideanSpace ℝ (Fin (n - k))) :=
-    (smul_right_injective (EuclideanSpace ℝ (Fin (n - k))) (r := r) hr) hpos
-  have hscale : Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) =
-      Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) := by
-    rw [hw]
-  have hneg' : (Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) •
-        (p.1 : EuclideanSpace ℝ (Fin k)) =
-      (Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) •
-        (q.1 : EuclideanSpace ℝ (Fin k)) := by
-    simpa [hscale] using hneg
-  have hu : (p.1 : EuclideanSpace ℝ (Fin k)) = (q.1 : EuclideanSpace ℝ (Fin k)) :=
-    (smul_right_injective (EuclideanSpace ℝ (Fin k))
-      (r := Real.sqrt (2 * ε + r ^ 2 * ‖(q.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) (by positivity))
-      hneg'
-  apply Prod.ext
-  · apply Subtype.ext
-    exact hu
-  · apply Subtype.ext
-    exact hw
-
+  apply DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_injective hk ε r hε hr
+  simpa only [modelHandleMap_eq_general] using congrArg (WithLp.toLp 2) h
 theorem modelHandleMap_attachingRegion {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (u : CellBoundary k) (w : ClosedCell (n - k)) :
     modelHandleMap hk ε r (cellBoundaryInclusion k u, w) =
-      recombine hk (negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(w : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
+      recombine hk (ModelCell.negPart hk (cellMap (Real.sqrt (2 * ε + r ^ 2 * ‖(w : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2))
         (u : EuclideanSpace ℝ (Fin k)))) (r • (w : EuclideanSpace ℝ (Fin (n - k)))) := by
   dsimp [modelHandleMap, cellBoundaryInclusion]
   rw [negPart_cellMap_smul]
 
 def modelHandle {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) : Set (MorseModel n) :=
-  {y : MorseModel n | ‖posPart hk y‖ ^ 2 ≤ r ^ 2 ∧
-    ‖negPart hk y‖ ^ 2 ≤ ‖posPart hk y‖ ^ 2 + 2 * ε}
+  {y : MorseModel n | ‖ModelCell.posPart hk y‖ ^ 2 ≤ r ^ 2 ∧
+    ‖ModelCell.negPart hk y‖ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 + 2 * ε}
 
 theorem modelFlow_mem_handle_of_up_le {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
     {z : MorseModel n} (hz : morseNormalForm hk c z = c - ε)
-    {L : ℝ} (hL0 : 0 ≤ L) (hL : L ≤ (r ^ 2 - ‖posPart hk z‖ ^ 2) / 2)
-    (hzpos : 0 < ‖posPart hk z‖) :
+    {L : ℝ} (hL0 : 0 ≤ L) (hL : L ≤ (r ^ 2 - ‖ModelCell.posPart hk z‖ ^ 2) / 2)
+    (hzpos : 0 < ‖ModelCell.posPart hk z‖) :
     modelFlow hk (-L) z ∈ modelHandle hk ε r := by
   dsimp [modelHandle]
-  have hnorm : ‖posPart hk (modelFlow hk (-L) z)‖ ^ 2 = ‖posPart hk z‖ ^ 2 + 2 * L :=
+  have hnorm : ‖ModelCell.posPart hk (modelFlow hk (-L) z)‖ ^ 2 = ‖ModelCell.posPart hk z‖ ^ 2 + 2 * L :=
     modelFlow_up_posPart_norm_sq hk L z hL0 hzpos
-  have hneg : ‖negPart hk (modelFlow hk (-L) z)‖ ^ 2 = ‖negPart hk z‖ ^ 2 := by
+  have hneg : ‖ModelCell.negPart hk (modelFlow hk (-L) z)‖ ^ 2 = ‖ModelCell.negPart hk z‖ ^ 2 := by
     rw [modelFlow_negPart]
   have hzsplit := morseNormalForm_split hk c z
-  have hnegeq : ‖negPart hk z‖ ^ 2 = ‖posPart hk z‖ ^ 2 + 2 * ε := by
+  have hnegeq : ‖ModelCell.negPart hk z‖ ^ 2 = ‖ModelCell.posPart hk z‖ ^ 2 + 2 * ε := by
     nlinarith only [hzsplit, hz]
   constructor
   · nlinarith only [hnorm, hL]
   · nlinarith only [hneg, hnorm, hnegeq, hL0]
-
 
 theorem modelHandleMap_mem {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ ε)
     (p : StandardHandle k (n - k)) :
     modelHandleMap hk ε r p ∈ modelHandle hk ε r := by
   dsimp [modelHandle]
   constructor
-  · rw [modelHandleMap_posPart]
+  · rw [show ModelCell.posPart hk (modelHandleMap hk ε r p) =
+        r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) from
+      DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_posPart hk ε r p]
     rw [norm_smul]
     rw [Real.norm_eq_abs]
     rw [mul_pow]
@@ -2477,7 +2063,10 @@ theorem modelHandleMap_mem {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ 
         linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
       exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
     nlinarith only [hw]
-  · rw [modelHandleMap_posPart, modelHandleMap_negPart]
+  · rw [show ModelCell.posPart hk (modelHandleMap hk ε r p) =
+        r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) from
+      DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_posPart hk ε r p,
+      modelHandleMap_negPart]
     rw [norm_smul]
     rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
     rw [mul_pow]
@@ -2509,8 +2098,8 @@ theorem mem_modelHandle {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < ε) (
   · intro hy
     dsimp [modelHandle] at hy
     rcases hy with ⟨hb, ha⟩
-    let a : EuclideanSpace ℝ (Fin k) := negPart hk y
-    let b : EuclideanSpace ℝ (Fin (n - k)) := posPart hk y
+    let a : EuclideanSpace ℝ (Fin k) := ModelCell.negPart hk y
+    let b : EuclideanSpace ℝ (Fin (n - k)) := ModelCell.posPart hk y
     have hscale : 0 < Real.sqrt (2 * ε + ‖b‖ ^ 2) := by
       have hpos : 0 < 2 * ε + ‖b‖ ^ 2 := by positivity
       exact Real.sqrt_pos.2 hpos
@@ -2574,7 +2163,7 @@ theorem mem_modelHandle {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < ε) (
     dsimp [modelHandleMap, x, w]
     rw [hcore_eq]
     rw [hsmul1, hsmul2]
-    change recombine hk (negPart hk y) (posPart hk y) = y
+    change recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y) = y
     exact recombine_decompose hk y
   · intro hp
     rcases hp with ⟨p, rfl⟩
@@ -2582,75 +2171,73 @@ theorem mem_modelHandle {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < ε) (
 
 noncomputable def modelLowerAttachingChartPoint {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    (Real.sqrt (‖negPart hk y‖ ^ 2 - 2 * ε) • ((‖posPart hk y‖)⁻¹ • posPart hk y))
+  recombine hk (ModelCell.negPart hk y)
+    (Real.sqrt (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) • ((‖ModelCell.posPart hk y‖)⁻¹ • ModelCell.posPart hk y))
 
 theorem modelLowerAttachingChartPoint_negPart {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
     (y : MorseModel n) :
-    negPart hk (modelLowerAttachingChartPoint hk ε y) = negPart hk y := by
+    ModelCell.negPart hk (modelLowerAttachingChartPoint hk ε y) = ModelCell.negPart hk y := by
   dsimp [modelLowerAttachingChartPoint]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelLowerAttachingChartPoint_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
-    {y : MorseModel n} (hpos : posPart hk y ≠ 0)
-    (hε : ‖negPart hk y‖ ^ 2 - 2 * ε ≥ 0) :
-    ‖posPart hk (modelLowerAttachingChartPoint hk ε y)‖ ^ 2 = ‖negPart hk y‖ ^ 2 - 2 * ε := by
+    {y : MorseModel n} (hpos : ModelCell.posPart hk y ≠ 0)
+    (hε : ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε ≥ 0) :
+    ‖ModelCell.posPart hk (modelLowerAttachingChartPoint hk ε y)‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
   dsimp [modelLowerAttachingChartPoint]
   rw [posPart_recombine]
   rw [norm_smul]
   rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
   rw [mul_pow]
   rw [Real.sq_sqrt hε]
-  have hnorm : ‖((‖posPart hk y‖)⁻¹ • posPart hk y : EuclideanSpace ℝ (Fin (n - k)))‖ = 1 := by
+  have hnorm : ‖((‖ModelCell.posPart hk y‖)⁻¹ • ModelCell.posPart hk y : EuclideanSpace ℝ (Fin (n - k)))‖ = 1 := by
     rw [norm_smul, Real.norm_eq_abs, abs_inv, abs_of_nonneg (norm_nonneg _)]
     rw [inv_mul_cancel₀ (norm_ne_zero_iff.mpr hpos)]
   rw [hnorm]
   ring
 
 theorem modelLowerAttachingChartPoint_fix {n k : ℕ} (hk : k ≤ n) (ε : ℝ)
-    {y : MorseModel n} (hpos : posPart hk y ≠ 0)
-    (hfix : ‖posPart hk y‖ ^ 2 = ‖negPart hk y‖ ^ 2 - 2 * ε) :
+    {y : MorseModel n} (hpos : ModelCell.posPart hk y ≠ 0)
+    (hfix : ‖ModelCell.posPart hk y‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) :
     modelLowerAttachingChartPoint hk ε y = y := by
   dsimp [modelLowerAttachingChartPoint]
   rw [← recombine_decompose hk y]
-  simp only [negPart_recombine, posPart_recombine]
-  have hsqrt : Real.sqrt (‖negPart hk y‖ ^ 2 - 2 * ε) = ‖posPart hk y‖ := by
+  simp only [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
+  have hsqrt : Real.sqrt (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) = ‖ModelCell.posPart hk y‖ := by
     rw [← hfix]
-    exact Real.sqrt_sq_eq_abs (‖posPart hk y‖) |>.trans (abs_of_nonneg (norm_nonneg _))
-  have hsmul' : Real.sqrt (‖negPart hk y‖ ^ 2 - 2 * ε) •
-      ((‖posPart hk y‖)⁻¹ • posPart hk y) = posPart hk y := by
+    exact Real.sqrt_sq_eq_abs (‖ModelCell.posPart hk y‖) |>.trans (abs_of_nonneg (norm_nonneg _))
+  have hsmul' : Real.sqrt (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) •
+      ((‖ModelCell.posPart hk y‖)⁻¹ • ModelCell.posPart hk y) = ModelCell.posPart hk y := by
     rw [hsqrt]
     rw [smul_smul]
     rw [mul_inv_cancel₀ (norm_ne_zero_iff.mpr hpos)]
     rw [one_smul]
   rw [hsmul']
 
-
 theorem modelLowerAttachingChartPoint_mem_modelHandle_sublevel {n k : ℕ} (hk : k ≤ n)
-    (c ε r : ℝ) (hε : 0 ≤ ε) {y : MorseModel n} (hpos : posPart hk y ≠ 0)
-    (hneg : ‖negPart hk y‖ ≤ r) (hlo : 2 * ε ≤ ‖negPart hk y‖ ^ 2) :
+    (c ε r : ℝ) (hε : 0 ≤ ε) {y : MorseModel n} (hpos : ModelCell.posPart hk y ≠ 0)
+    (hneg : ‖ModelCell.negPart hk y‖ ≤ r) (hlo : 2 * ε ≤ ‖ModelCell.negPart hk y‖ ^ 2) :
     modelLowerAttachingChartPoint hk ε y ∈ modelHandle hk ε r ∧
       morseNormalForm hk c (modelLowerAttachingChartPoint hk ε y) ≤ c - ε := by
   let z := modelLowerAttachingChartPoint hk ε y
-  have hε' : 0 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε := by linarith
-  have hpnorm : ‖posPart hk z‖ ^ 2 = ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hε' : 0 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by linarith
+  have hpnorm : ‖ModelCell.posPart hk z‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     dsimp [z]
     exact modelLowerAttachingChartPoint_posPart_norm_sq hk ε hpos hε'
-  have hn : negPart hk z = negPart hk y := by
+  have hn : ModelCell.negPart hk z = ModelCell.negPart hk y := by
     dsimp [z]
     exact modelLowerAttachingChartPoint_negPart hk ε y
   constructor
   · dsimp [modelHandle]
     constructor
     · rw [hpnorm]
-      have hle : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 := by
-        exact sq_le_sq' (by linarith [norm_nonneg (negPart hk y)]) hneg
+      have hle : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 := by
+        exact sq_le_sq' (by linarith [norm_nonneg (ModelCell.negPart hk y)]) hneg
       nlinarith only [hε, hle]
     · rw [hn, hpnorm]
       nlinarith
   · rw [morseNormalForm_split hk c z, hn, hpnorm]
     nlinarith
-
 
 theorem modelHandle_meets_lower_sublevel {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 < ε)
     (hr : r ≠ 0) :
@@ -2688,7 +2275,7 @@ theorem modelHandle_meets_lower_sublevel {n k : ℕ} (hk : k ≤ n) (c ε r : �
 
 theorem modelFlow_modelHandle_mem_attachingRegion {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
     (hε : 0 < ε) (hr : r ≠ 0) (y : MorseModel n) (hy : y ∈ modelHandle hk ε r)
-    (hflow : morseNormalForm hk c y - (c - ε) ≤ ‖posPart hk y‖ ^ 2 / 2) :
+    (hflow : morseNormalForm hk c y - (c - ε) ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 2) :
     modelFlow hk (morseNormalForm hk c y - (c - ε)) y ∈
       modelHandle hk ε r ∩ sublevel (morseNormalForm hk c) (c - ε) := by
   let t : ℝ := morseNormalForm hk c y - (c - ε)
@@ -2716,7 +2303,7 @@ theorem modelFlow_modelHandle_mem_attachingRegion {n k : ℕ} (hk : k ≤ n) (c 
     rw [hpos]
     constructor
     · nlinarith only [hb, ht0]
-    · have hmain : ‖negPart hk y‖ ^ 2 = ‖posPart hk y‖ ^ 2 - 2 * t + 2 * ε := by
+    · have hmain : ‖ModelCell.negPart hk y‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 - 2 * t + 2 * ε := by
         dsimp [t]
         have hsplit := morseNormalForm_split hk c y
         rw [hsplit]
@@ -2829,16 +2416,16 @@ private theorem one_le_sqrt_add_sq_div_smoothCap {ε r δ t : ℝ} (hε : 0 ≤ 
     exact hle)
 
 noncomputable def modelAttachedFunction {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ) (y : MorseModel n) : ℝ :=
-  c + (1 / 2) * (‖posPart hk y‖ ^ (2 : ℕ) - smoothCap ε r δ (‖negPart hk y‖ ^ (2 : ℕ)))
+  c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ (2 : ℕ) - smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ (2 : ℕ)))
 
 noncomputable def modelAttachedRegion {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) : Set (MorseModel n) :=
-  {y : MorseModel n | ‖posPart hk y‖ ^ (2 : ℕ) ≤ smoothCap ε r δ (‖negPart hk y‖ ^ (2 : ℕ))}
+  {y : MorseModel n | ‖ModelCell.posPart hk y‖ ^ (2 : ℕ) ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ (2 : ℕ))}
 
 theorem modelAttachedRegion_eq_sublevel {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ) :
     modelAttachedRegion hk ε r δ = sublevel (modelAttachedFunction hk c ε r δ) c := by
   ext y
-  change ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) ↔
-    c + (1 / 2) * (‖posPart hk y‖ ^ 2 - smoothCap ε r δ (‖negPart hk y‖ ^ 2)) ≤ c
+  change ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ↔
+    c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) ≤ c
   constructor
   · intro h
     nlinarith
@@ -2860,41 +2447,43 @@ theorem morseNormalForm_le_upper_of_mem_attachedRegion {n k : ℕ} (hk : k ≤ n
     (hy : y ∈ modelAttachedRegion hk ε r δ) :
     morseNormalForm hk c y ≤ c + r ^ 2 / 2 := by
   have hsc := smoothCap_le_max (ε := ε) (r := r) (δ := δ)
-    (t := ‖negPart hk y‖ ^ 2) hε hδ
-  have hpos : ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+    (t := ‖ModelCell.negPart hk y‖ ^ 2) hε hδ
+  have hpos : ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
     simpa [modelAttachedRegion] using hy
-  have hmax : max (r ^ 2) (‖negPart hk y‖ ^ 2) ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hmax : max (r ^ 2) (‖ModelCell.negPart hk y‖ ^ 2) ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     rw [max_le_iff]
-    constructor <;> nlinarith only [sq_nonneg ‖negPart hk y‖]
-  have hle : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+    constructor <;> nlinarith only [sq_nonneg ‖ModelCell.negPart hk y‖]
+  have hle : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     nlinarith only [hpos, hsc, hmax]
-  have hf : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) :=
+  have hf : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) :=
     morseNormalForm_split hk c y
   rw [hf]
   nlinarith only [hle]
 
 theorem contDiff_modelAttachedFunction {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) (modelAttachedFunction hk c ε r δ) := by
-  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
+  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ i : Fin k, (ModelCell.negPart hk y i) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
+    unfold ModelCell.negPart
     fun_prop
-  have hnormPos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ j : Fin (n - k), (posPart hk y j) ^ 2 by
+  have hnormPos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ j : Fin (n - k), (ModelCell.posPart hk y j) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.posPart hk y)]
+    unfold ModelCell.posPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (smoothCap_contDiff ε r δ).comp hnormNeg
   have hmain : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => c + (1 / 2) * (‖posPart hk y‖ ^ 2 - smoothCap ε r δ (‖negPart hk y‖ ^ 2))) := by
+      (fun y : MorseModel n => c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) := by
     exact (contDiff_const.add ((contDiff_const.mul (hnormPos.sub hcap))))
   change ContDiff ℝ (⊤ : ℕ∞)
-    (fun y : MorseModel n => c + (1 / 2) * (‖posPart hk y‖ ^ 2 - smoothCap ε r δ (‖negPart hk y‖ ^ 2)))
+    (fun y : MorseModel n => c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)))
   exact hmain
 
 theorem smoothCap_nonneg {ε r δ t : ℝ} (hδ0 : 0 < δ) (hδr : δ < r ^ 2) :
@@ -2903,134 +2492,153 @@ theorem smoothCap_nonneg {ε r δ t : ℝ} (hδ0 : 0 < δ) (hδr : δ < r ^ 2) :
 
 noncomputable def modelAttachedStretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    ((Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2))) •
-      posPart hk y)
+  recombine hk (ModelCell.negPart hk y)
+    ((Real.sqrt (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2))) •
+      ModelCell.posPart hk y)
 
 noncomputable def modelAttachedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    ((Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2))) •
-      posPart hk y)
+  recombine hk (ModelCell.negPart hk y)
+    ((Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) •
+      ModelCell.posPart hk y)
+
+theorem modelAttachedStretch_eq_radialStretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
+    (y : MorseModel n) :
+    modelAttachedStretch hk ε r δ y =
+      recombine hk
+        (DifferentialGeometry.Analysis.radialStretch (smoothCap ε r δ) r
+          (ModelCell.negPart hk y, ModelCell.posPart hk y)).1
+        (DifferentialGeometry.Analysis.radialStretch (smoothCap ε r δ) r
+          (ModelCell.negPart hk y, ModelCell.posPart hk y)).2 := rfl
+
+theorem modelAttachedUnstretch_eq_radialStretchInv {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
+    (y : MorseModel n) :
+    modelAttachedUnstretch hk ε r δ y =
+      recombine hk
+        (DifferentialGeometry.Analysis.radialStretchInv (smoothCap ε r δ) r
+          (ModelCell.negPart hk y, ModelCell.posPart hk y)).1
+        (DifferentialGeometry.Analysis.radialStretchInv (smoothCap ε r δ) r
+          (ModelCell.negPart hk y, ModelCell.posPart hk y)).2 := rfl
 
 theorem modelAttachedStretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
-    negPart hk (modelAttachedStretch hk ε r δ y) = negPart hk y := by
+    ModelCell.negPart hk (modelAttachedStretch hk ε r δ y) = ModelCell.negPart hk y := by
   dsimp [modelAttachedStretch]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelAttachedStretch_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
-    posPart hk (modelAttachedStretch hk ε r δ y) =
-      (Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2))) •
-        posPart hk y := by
+    ModelCell.posPart hk (modelAttachedStretch hk ε r δ y) =
+      (Real.sqrt (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2))) •
+        ModelCell.posPart hk y := by
   dsimp [modelAttachedStretch]
   rw [posPart_recombine]
 
 theorem modelAttachedStretch_negPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n) :
-    ‖negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ (2 : ℕ) = ‖negPart hk y‖ ^ (2 : ℕ) := by
-  have hne : ‖negPart hk (modelAttachedStretch hk ε r δ y)‖ = ‖negPart hk y‖ := by
+    ‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ (2 : ℕ) = ‖ModelCell.negPart hk y‖ ^ (2 : ℕ) := by
+  have hne : ‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ = ‖ModelCell.negPart hk y‖ := by
     exact congrArg (norm : EuclideanSpace ℝ (Fin k) → ℝ)
       (modelAttachedStretch_negPart hk ε r δ y)
   simp [hne]
 
 theorem modelAttachedUnstretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
-    negPart hk (modelAttachedUnstretch hk ε r δ y) = negPart hk y := by
+    ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y) = ModelCell.negPart hk y := by
   dsimp [modelAttachedUnstretch]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelAttachedUnstretch_negPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n) :
-    ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ (2 : ℕ) = ‖negPart hk y‖ ^ (2 : ℕ) := by
-  have hne : ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ = ‖negPart hk y‖ := by
+    ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ (2 : ℕ) = ‖ModelCell.negPart hk y‖ ^ (2 : ℕ) := by
+  have hne : ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ = ‖ModelCell.negPart hk y‖ := by
     exact congrArg (norm : EuclideanSpace ℝ (Fin k) → ℝ)
       (modelAttachedUnstretch_negPart hk ε r δ y)
   simp [hne]
 
 theorem modelAttachedUnstretch_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
-    posPart hk (modelAttachedUnstretch hk ε r δ y) =
-      (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2))) •
-        posPart hk y := by
+    ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y) =
+      (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) •
+        ModelCell.posPart hk y := by
   dsimp [modelAttachedUnstretch]
   rw [posPart_recombine]
 
 theorem modelAttachedStretch_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (y : MorseModel n) :
-    ‖posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
-      (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-        ‖posPart hk y‖ ^ 2 := by
-  rw [modelAttachedStretch_posPart]
-  rw [norm_smul]
-  rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-  rw [mul_pow]
-  rw [Real.sq_sqrt (div_nonneg (smoothCap_nonneg hδ0 hδr)
-    (by positivity : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2))]
-
+    ‖ModelCell.posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
+      (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 := by
+  have h : ModelCell.posPart hk (modelAttachedStretch hk ε r δ y) =
+      (DifferentialGeometry.Analysis.radialStretch (smoothCap ε r δ) r (ModelCell.negPart hk y, ModelCell.posPart hk y)).2 := by
+    rw [modelAttachedStretch_posPart]
+    rfl
+  rw [h]
+  exact DifferentialGeometry.Analysis.radialStretch_snd_norm_sq
+    (fun x => smoothCap_pos (ε := ε) (r := r) (δ := δ) hδ0 hδr)
+    (sq_pos_iff.mp (lt_trans hδ0 hδr)) _
 theorem modelAttachedUnstretch_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (y : MorseModel n) :
-    ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
-      ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-        ‖posPart hk y‖ ^ 2 := by
+    ‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
+      ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 := by
   rw [modelAttachedUnstretch_posPart]
   rw [norm_smul]
   rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
   rw [mul_pow]
-  rw [Real.sq_sqrt (div_nonneg (by positivity : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2)
+  rw [Real.sq_sqrt (div_nonneg (by positivity : 0 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)
     (smoothCap_nonneg hδ0 hδr))]
 
 theorem modelAttachedStretch_mem {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0)
-    (y : MorseModel n) (hy : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2) :
+    (y : MorseModel n) (hy : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) :
     modelAttachedStretch hk ε r δ y ∈ modelAttachedRegion hk ε r δ := by
   dsimp [modelAttachedRegion]
-  have hneg' : ‖negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ (2 : ℕ) = ‖negPart hk y‖ ^ (2 : ℕ) :=
+  have hneg' : ‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ (2 : ℕ) = ‖ModelCell.negPart hk y‖ ^ (2 : ℕ) :=
     modelAttachedStretch_negPart_norm_sq hk ε r δ y
-  have hden : 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hden : 0 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-    nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
-  have hnonneg : 0 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2) := by
+    nlinarith only [hr2, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
+  have hnonneg : 0 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) := by
     exact div_nonneg (smoothCap_nonneg hδ0 hδr) (le_of_lt hden)
-  have hmain : (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-        ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-    have hle' : (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-          ‖posPart hk y‖ ^ 2 ≤
-        (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-          (‖negPart hk y‖ ^ 2 + r ^ 2) :=
+  have hmain : (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+    have hle' : (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+          ‖ModelCell.posPart hk y‖ ^ 2 ≤
+        (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+          (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) :=
       mul_le_mul_of_nonneg_left hy hnonneg
-    rwa [div_mul_cancel₀ (smoothCap ε r δ (‖negPart hk y‖ ^ 2)) (ne_of_gt hden)] at hle'
+    rwa [div_mul_cancel₀ (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) (ne_of_gt hden)] at hle'
   calc
-    ‖posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2
-        = (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-            ‖posPart hk y‖ ^ 2 :=
+    ‖ModelCell.posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2
+        = (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+            ‖ModelCell.posPart hk y‖ ^ 2 :=
       modelAttachedStretch_posPart_norm_sq hk ε r δ hδ0 hδr y
-    _ ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := hmain
-    _ = smoothCap ε r δ (‖negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2) :=
+    _ ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := hmain
+    _ = smoothCap ε r δ (‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2) :=
       congrArg (smoothCap ε r δ) hneg'.symm
 
 theorem modelAttachedUnstretch_mem {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (hδ0 : 0 < δ)
     (hδr : δ < r ^ 2) (y : MorseModel n) (hy : y ∈ modelAttachedRegion hk ε r δ) :
-    ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+    ‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
   dsimp [modelAttachedRegion] at hy
   have hnorm := modelAttachedUnstretch_posPart_norm_sq hk ε r δ hδ0 hδr y
   rw [hnorm]
-  have hs : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
-    smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
-  have hnonneg : 0 ≤ (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-    exact div_nonneg (by positivity : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2) (le_of_lt hs)
-  have hmain : ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-        ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-    have hle' : ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-          ‖posPart hk y‖ ^ 2 ≤
-        ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
+  have hs : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
+    smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ0 hδr
+  have hnonneg : 0 ≤ (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+    exact div_nonneg (by positivity : 0 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) (le_of_lt hs)
+  have hmain : ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
+    have hle' : ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+          ‖ModelCell.posPart hk y‖ ^ 2 ≤
+        ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
       mul_le_mul_of_nonneg_left hy hnonneg
-    rwa [div_mul_cancel₀ (‖negPart hk y‖ ^ 2 + r ^ 2) (ne_of_gt hs)] at hle'
+    rwa [div_mul_cancel₀ (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) (ne_of_gt hs)] at hle'
   exact hmain
 
 theorem modelAttachedUnstretch_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) {y : MorseModel n}
     (hy : y ∈ modelAttachedRegion hk ε r δ) :
     morseNorm n (modelAttachedUnstretch hk ε r δ y) ^ 2 ≤
-      2 * ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+      2 * ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
   have hneg := modelAttachedUnstretch_negPart_norm_sq hk ε r δ y
   have hmem := modelAttachedUnstretch_mem hk ε r δ hδ0 hδr y hy
   have hnorm := morseNorm_sq_eq_negPart_add_posPart hk (modelAttachedUnstretch hk ε r δ y)
@@ -3040,15 +2648,15 @@ theorem modelAttachedUnstretch_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ : 
 theorem modelAttachedUnstretch_stretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) (y : MorseModel n) :
     modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y) = y := by
-  let s : ℝ := smoothCap ε r δ (‖negPart hk y‖ ^ 2)
-  let t : ℝ := ‖negPart hk y‖ ^ 2
+  let s : ℝ := smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)
+  let t : ℝ := ‖ModelCell.negPart hk y‖ ^ 2
   have hs : 0 < s := by
     dsimp [s]
-    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
+    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ0 hδr
   have ht : 0 < t + r ^ 2 := by
     dsimp [t]
     have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-    nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
+    nlinarith only [hr2, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
   have hnonneg1 : 0 ≤ s / (t + r ^ 2) := div_nonneg (le_of_lt hs) (le_of_lt ht)
   have hnonneg2 : 0 ≤ (t + r ^ 2) / s := div_nonneg (le_of_lt ht) (le_of_lt hs)
   have hsq : (Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s)) ^ 2 = 1 := by
@@ -3063,21 +2671,21 @@ theorem modelAttachedUnstretch_stretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ
     exact (sq_eq_sq_iff_eq_or_eq_neg.mp hsq').resolve_right (by nlinarith only [hnonneg'])
   calc
     modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y) =
-        recombine hk (negPart hk (modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y)))
-          (posPart hk (modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y))) :=
+        recombine hk (ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y)))
+          (ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y))) :=
       (recombine_decompose hk (modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y))).symm
-    _ = recombine hk (negPart hk y) (posPart hk y) := by
+    _ = recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y) := by
       congr 1
       · simp [modelAttachedUnstretch_negPart, modelAttachedStretch_negPart]
-      · have hneg : ‖negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 = t := by
+      · have hneg : ‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 = t := by
           dsimp [t]
           exact modelAttachedStretch_negPart_norm_sq hk ε r δ y
-        have hpos1 : posPart hk (modelAttachedStretch hk ε r δ y) =
-            Real.sqrt (s / (t + r ^ 2)) • posPart hk y := by
+        have hpos1 : ModelCell.posPart hk (modelAttachedStretch hk ε r δ y) =
+            Real.sqrt (s / (t + r ^ 2)) • ModelCell.posPart hk y := by
           dsimp [s, t]
           exact modelAttachedStretch_posPart hk ε r δ y
-        have hpos2 : posPart hk (modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y)) =
-            Real.sqrt ((t + r ^ 2) / s) • posPart hk (modelAttachedStretch hk ε r δ y) := by
+        have hpos2 : ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ (modelAttachedStretch hk ε r δ y)) =
+            Real.sqrt ((t + r ^ 2) / s) • ModelCell.posPart hk (modelAttachedStretch hk ε r δ y) := by
           dsimp [s, t]
           rw [modelAttachedUnstretch_posPart]
           rw [hneg]
@@ -3087,79 +2695,45 @@ theorem modelAttachedUnstretch_stretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ
 theorem modelAttachedStretch_unstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) (y : MorseModel n) :
     modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y) = y := by
-  let s : ℝ := smoothCap ε r δ (‖negPart hk y‖ ^ 2)
-  let t : ℝ := ‖negPart hk y‖ ^ 2
-  have hs : 0 < s := by
-    dsimp [s]
-    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
-  have ht : 0 < t + r ^ 2 := by
-    dsimp [t]
-    have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-    nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
-  have hnonneg1 : 0 ≤ s / (t + r ^ 2) := div_nonneg (le_of_lt hs) (le_of_lt ht)
-  have hnonneg2 : 0 ≤ (t + r ^ 2) / s := div_nonneg (le_of_lt ht) (le_of_lt hs)
-  have hsq : (Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s)) ^ 2 = 1 := by
-    rw [mul_pow]
-    rw [Real.sq_sqrt hnonneg1]
-    rw [Real.sq_sqrt hnonneg2]
-    field_simp [ne_of_gt hs, ne_of_gt ht]
-  have hnonneg' : 0 ≤ Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s) := by positivity
-  have hscalar : Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s) = 1 := by
-    have hsq' : (Real.sqrt (s / (t + r ^ 2)) * Real.sqrt ((t + r ^ 2) / s)) ^ 2 = (1 : ℝ) ^ 2 := by
-      simpa using hsq
-    exact (sq_eq_sq_iff_eq_or_eq_neg.mp hsq').resolve_right (by nlinarith only [hnonneg'])
-  calc
-    modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y) =
-        recombine hk (negPart hk (modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y)))
-          (posPart hk (modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y))) :=
-      (recombine_decompose hk (modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y))).symm
-    _ = recombine hk (negPart hk y) (posPart hk y) := by
-      congr 1
-      · simp [modelAttachedStretch_negPart, modelAttachedUnstretch_negPart]
-      · have hneg : ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 = t := by
-          dsimp [t]
-          exact modelAttachedUnstretch_negPart_norm_sq hk ε r δ y
-        have hpos1 : posPart hk (modelAttachedUnstretch hk ε r δ y) =
-            Real.sqrt ((t + r ^ 2) / s) • posPart hk y := by
-          dsimp [s, t]
-          exact modelAttachedUnstretch_posPart hk ε r δ y
-        have hpos2 : posPart hk (modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y)) =
-            Real.sqrt (s / (t + r ^ 2)) • posPart hk (modelAttachedUnstretch hk ε r δ y) := by
-          dsimp [s, t]
-          rw [modelAttachedStretch_posPart]
-          rw [hneg]
-        rw [hpos2, hpos1, smul_smul, hscalar, one_smul]
-    _ = y := recombine_decompose hk y
-
+  have hpos : ∀ x, 0 < smoothCap ε r δ x := fun x => smoothCap_pos hδ0 hδr
+  have hcomp : modelAttachedStretch hk ε r δ (modelAttachedUnstretch hk ε r δ y) =
+      recombine hk (ModelCell.negPart hk y) (DifferentialGeometry.Analysis.radialStretch (smoothCap ε r δ) r
+        (DifferentialGeometry.Analysis.radialStretchInv (smoothCap ε r δ) r (ModelCell.negPart hk y, ModelCell.posPart hk y))).2 := by
+    rw [modelAttachedStretch, modelAttachedUnstretch_negPart]
+    congr 1
+    rw [modelAttachedUnstretch_posPart]
+    rfl
+  rw [hcomp, DifferentialGeometry.Analysis.radialStretch_right_inverse hpos hr, recombine_decompose]
 theorem contDiff_modelAttachedStretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) :
     ContDiff ℝ (⊤ : ℕ∞) (modelAttachedStretch hk ε r δ) := by
-  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
+  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ i : Fin k, (ModelCell.negPart hk y i) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
+    unfold ModelCell.negPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (smoothCap_contDiff ε r δ).comp hnormNeg
   have hden : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => ‖negPart hk y‖ ^ 2 + r ^ 2) := by
+      (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) := by
     exact hnormNeg.add (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => r ^ 2))
-  have hden_pos : ∀ y : MorseModel n, 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hden_pos : ∀ y : MorseModel n, 0 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     intro y
     have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-    nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
+    nlinarith only [hr2, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
   have harg : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) :=
+      (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) :=
     hcap.div hden (by intro y; exact ne_of_gt (hden_pos y))
   have hsqrt : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) /
-        (‖negPart hk y‖ ^ 2 + r ^ 2))) :=
+      (fun y : MorseModel n => Real.sqrt (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) /
+        (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2))) :=
     harg.sqrt (by
       intro y
       exact ne_of_gt (div_pos (smoothCap_pos (ε := ε) (r := r) (δ := δ)
-        (t := ‖negPart hk y‖ ^ 2) hδ0 hδr) (hden_pos y)))
+        (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ0 hδr) (hden_pos y)))
   rw [contDiff_pi]
   intro i
   by_cases hi : i.val < k
@@ -3173,7 +2747,7 @@ theorem contDiff_modelAttachedStretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     fun_prop
   · have hcomp : (fun y : MorseModel n => modelAttachedStretch hk ε r δ y i) =
         fun y : MorseModel n =>
-          Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
+          Real.sqrt (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
             y (posIdx hk ⟨i.val - k, by
               have hkle : k ≤ i.val := le_of_not_gt hi
               have hi' : i.val < n := i.isLt
@@ -3194,32 +2768,33 @@ theorem contDiff_modelAttachedStretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
 theorem contDiff_modelAttachedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) :
     ContDiff ℝ (⊤ : ℕ∞) (modelAttachedUnstretch hk ε r δ) := by
-  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
+  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ i : Fin k, (ModelCell.negPart hk y i) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
+    unfold ModelCell.negPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (smoothCap_contDiff ε r δ).comp hnormNeg
   have hden : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => ‖negPart hk y‖ ^ 2 + r ^ 2) := by
+      (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) := by
     exact hnormNeg.add (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => r ^ 2))
-  have hden_pos : ∀ y : MorseModel n, 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hden_pos : ∀ y : MorseModel n, 0 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     intro y
     have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-    nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
-  have hcap_pos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+    nlinarith only [hr2, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
+  have hcap_pos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
     intro y
-    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
+    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ0 hδr
   have harg : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => (‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     hden.div hcap (by intro y; exact ne_of_gt (hcap_pos y))
   have hsqrt : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2))) :=
+      (fun y : MorseModel n => Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) :=
     harg.sqrt (by
       intro y
       exact ne_of_gt (div_pos (hden_pos y) (hcap_pos y)))
@@ -3236,7 +2811,7 @@ theorem contDiff_modelAttachedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : �
     fun_prop
   · have hcomp : (fun y : MorseModel n => modelAttachedUnstretch hk ε r δ y i) =
         fun y : MorseModel n =>
-          Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
+          Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
             y (posIdx hk ⟨i.val - k, by
               have hkle : k ≤ i.val := le_of_not_gt hi
               have hi' : i.val < n := i.isLt
@@ -3256,32 +2831,32 @@ theorem contDiff_modelAttachedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : �
 
 noncomputable def modelRoundedUnstretchDamped {n k : ℕ} (hk : k ≤ n) (ε r δ R₀ R₁ : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    ((1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-      (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
-      (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) • posPart hk y)
+  recombine hk (ModelCell.negPart hk y)
+    ((1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+      (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+      (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) • ModelCell.posPart hk y)
 
 theorem modelRoundedUnstretchDamped_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ R₀ R₁ : ℝ)
     (y : MorseModel n) :
-    negPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) = negPart hk y := by
+    ModelCell.negPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) = ModelCell.negPart hk y := by
   dsimp [modelRoundedUnstretchDamped]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelRoundedUnstretchDamped_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ R₀ R₁ : ℝ)
     (y : MorseModel n) :
-    posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) =
-      (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-        (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
-        (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) • posPart hk y := by
+    ModelCell.posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) =
+      (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+        (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+        (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) • ModelCell.posPart hk y := by
   dsimp [modelRoundedUnstretchDamped]
   rw [posPart_recombine]
 
 theorem modelRoundedUnstretchDamped_eq_self_of_negPart_large {n k : ℕ} (hk : k ≤ n)
-    (ε r δ R₀ R₁ : ℝ) (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) {y : MorseModel n} (hy : R₁ ≤ ‖negPart hk y‖) :
+    (ε r δ R₀ R₁ : ℝ) (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) {y : MorseModel n} (hy : R₁ ≤ ‖ModelCell.negPart hk y‖) :
     modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y = y := by
-  have harg : 1 ≤ (‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2) := by
-    have hsq : R₁ ^ 2 ≤ ‖negPart hk y‖ ^ 2 := by
-      have hnon : 0 ≤ ‖negPart hk y‖ := norm_nonneg _
+  have harg : 1 ≤ (‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2) := by
+    have hsq : R₁ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 := by
+      have hnon : 0 ≤ ‖ModelCell.negPart hk y‖ := norm_nonneg _
       exact sq_le_sq' (by nlinarith only [hR, hR0, hnon]) hy
     have hden : 0 < R₁ ^ 2 - R₀ ^ 2 := by
       have h01 : R₀ ^ 2 < R₁ ^ 2 := by
@@ -3292,7 +2867,7 @@ theorem modelRoundedUnstretchDamped_eq_self_of_negPart_large {n k : ℕ} (hk : k
           exact hR)
       nlinarith
     exact (one_le_div hden).mpr (by nlinarith only [hsq])
-  have hβ₁ : 1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)) = 0 := by
+  have hβ₁ : 1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)) = 0 := by
     rw [Real.smoothTransition.one_of_one_le harg]
     norm_num
   dsimp [modelRoundedUnstretchDamped]
@@ -3331,35 +2906,36 @@ theorem modelRoundedUnstretchDamped_eq_self_of_norm_large {n k : ℕ} (hk : k �
 theorem contDiff_modelRoundedUnstretchDamped {n k : ℕ} (hk : k ≤ n) (ε r δ R₀ R₁ : ℝ)
     (hδ : 0 < δ) (hδr : δ < r ^ 2) (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) :
     ContDiff ℝ (⊤ : ℕ∞) (modelRoundedUnstretchDamped hk ε r δ R₀ R₁) := by
-  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
+  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ i : Fin k, (ModelCell.negPart hk y i) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
+    unfold ModelCell.negPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (smoothCap_contDiff ε r δ).comp hnormNeg
   have hden : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => ‖negPart hk y‖ ^ 2 + r ^ 2) :=
+      (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) :=
     hnormNeg.add (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => r ^ 2))
-  have hcap_pos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+  have hcap_pos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
     intro y
-    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ hδr
-  have hden_pos : ∀ y : MorseModel n, 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ hδr
+  have hden_pos : ∀ y : MorseModel n, 0 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     intro y
     have hr2 : 0 < r ^ 2 := by nlinarith only [hδ, hδr]
-    nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
+    nlinarith only [hr2, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
   have harg : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => (‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     hden.div hcap (by intro y; exact ne_of_gt (hcap_pos y))
   have hsqrt : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2))) :=
+      (fun y : MorseModel n => Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) :=
     harg.sqrt (by intro y; exact ne_of_gt (div_pos (hden_pos y) (hcap_pos y)))
   have hβ₁arg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n =>
-      (‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)) := by
+      (‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)) := by
     have hden' : R₁ ^ 2 - R₀ ^ 2 ≠ 0 := by
       have h01 : R₀ ^ 2 < R₁ ^ 2 := by
         have h0 : 0 ≤ R₁ := by nlinarith only [hR, hR0]
@@ -3370,18 +2946,19 @@ theorem contDiff_modelRoundedUnstretchDamped {n k : ℕ} (hk : k ≤ n) (ε r δ
       nlinarith
     exact (hnormNeg.sub (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => R₀ ^ 2))).div_const (R₁ ^ 2 - R₀ ^ 2)
   have hβ₁ : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n =>
-      1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) :=
+      1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) :=
     (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 : ℝ))).sub
       ((Real.smoothTransition.contDiff (n := (⊤ : ℕ∞))).comp hβ₁arg)
-  have hnormPosSq : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ j : Fin (n - k), (posPart hk y j) ^ 2 by
+  have hnormPosSq : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ j : Fin (n - k), (ModelCell.posPart hk y j) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.posPart hk y)]
+    unfold ModelCell.posPart
     fun_prop
   have hnormSq : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => morseNorm n y ^ 2) := by
     rw [show (fun y : MorseModel n => morseNorm n y ^ 2) =
-        fun y : MorseModel n => ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 by
+        fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2 by
       funext y
       exact morseNorm_sq_eq_negPart_add_posPart hk y]
     exact hnormNeg.add hnormPosSq
@@ -3401,8 +2978,8 @@ theorem contDiff_modelRoundedUnstretchDamped {n k : ℕ} (hk : k ≤ n) (ε r δ
     (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 : ℝ))).sub
       ((Real.smoothTransition.contDiff (n := (⊤ : ℕ∞))).comp hβ₂arg)
   have hscale : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n =>
-      1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-        (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+      1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+        (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
         (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) := by
     simpa [mul_assoc] using
       ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 : ℝ))).add
@@ -3420,8 +2997,8 @@ theorem contDiff_modelRoundedUnstretchDamped {n k : ℕ} (hk : k ≤ n) (ε r δ
     fun_prop
   · have hcomp : (fun y : MorseModel n => modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y i) =
         fun y : MorseModel n =>
-          (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-            (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+          (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+            (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
             (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) *
             y (posIdx hk ⟨i.val - k, by
               have hkle : k ≤ i.val := le_of_not_gt hi
@@ -3444,72 +3021,70 @@ theorem modelRoundedUnstretchDamped_mem_upper {n k : ℕ} (hk : k ≤ n) (c ε r
     (hε : 0 < ε) (hδ : 0 < δ) (hδr : δ < r ^ 2)
     {y : MorseModel n} (hy : y ∈ modelAttachedRegion hk ε r δ) :
     morseNormalForm hk c (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) ≤ c + r ^ 2 / 2 := by
-  have hsc : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ hδr
-  have hU : 1 ≤ Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+  have hsc : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ hδr
+  have hU : 1 ≤ Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     one_le_sqrt_add_sq_div_smoothCap (le_of_lt hε) hδ hδr (sq_nonneg _)
-  have hβ₁01 : (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ∈ Set.Icc (0 : ℝ) 1 := by
+  have hβ₁01 : (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ∈ Set.Icc (0 : ℝ) 1 := by
     constructor
-    · exact sub_nonneg.mpr (Real.smoothTransition.le_one ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
-    · exact sub_le_self (1 : ℝ) (Real.smoothTransition.nonneg ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
+    · exact sub_nonneg.mpr (Real.smoothTransition.le_one ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
+    · exact sub_le_self (1 : ℝ) (Real.smoothTransition.nonneg ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
   have hβ₂01 : (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ∈ Set.Icc (0 : ℝ) 1 := by
     constructor
     · exact sub_nonneg.mpr (Real.smoothTransition.le_one ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
     · exact sub_le_self (1 : ℝ) (Real.smoothTransition.nonneg ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
-  have hβ01 : (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+  have hβ01 : (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
       (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ∈ Set.Icc (0 : ℝ) 1 := by
     constructor
     · exact mul_nonneg hβ₁01.1 hβ₂01.1
     · exact (mul_le_of_le_one_left hβ₂01.1 hβ₁01.2).trans hβ₂01.2
-  have hS : (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-        (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+  have hS : (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+        (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
       (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) ^ 2 ≤
-      (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-    have hUsq : (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2))) ^ 2 =
-        (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+      (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+    have hUsq : (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) ^ 2 =
+        (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       exact Real.sq_sqrt (by
-        have hnum : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by positivity
+        have hnum : 0 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by positivity
         exact div_nonneg hnum (le_of_lt hsc))
     calc
-      (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-          (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+      (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+          (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
           (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) ^ 2 ≤
-          (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-            smoothCap ε r δ (‖negPart hk y‖ ^ 2))) ^ 2 := by
+          (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+            smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) ^ 2 := by
         simpa only [mul_assoc] using one_add_sub_one_mul_sq_le hU hβ01
-      _ = (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) := hUsq
-  have hposSq : ‖posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+      _ = (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := hUsq
+  have hposSq : ‖ModelCell.posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     rw [modelRoundedUnstretchDamped_posPart]
     rw [norm_smul]
     rw [Real.norm_eq_abs]
-    have hSnonneg : 0 ≤ 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-        (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+    have hSnonneg : 0 ≤ 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+        (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
         (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) := by
       simpa only [mul_assoc] using (one_add_sub_one_mul_mem_Icc hU hβ01).1
     rw [abs_of_nonneg hSnonneg]
     rw [mul_pow]
-    have hle : ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+    have hle : ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       simpa [modelAttachedRegion] using hy
-    have hmul : ‖posPart hk y‖ ^ 2 *
-        (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-          (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+    have hmul : ‖ModelCell.posPart hk y‖ ^ 2 *
+        (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+          (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
           (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) ^ 2 ≤
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-          ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := by
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+          ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := by
       exact mul_le_mul hle hS (by positivity) (by positivity)
-    have hmain : smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-        ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) = ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+    have hmain : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+        ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) = ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
       field_simp [hsc.ne']
     nlinarith only [hmul, hmain]
   have hf : morseNormalForm hk c (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) =
-      c + (1 / 2) * (‖posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+      c + (1 / 2) * (‖ModelCell.posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
     rw [morseNormalForm_split]
     rw [modelRoundedUnstretchDamped_negPart]
   rw [hf]
   nlinarith only [hposSq]
-
-
 
 theorem smoothCap_ge_sub {ε r δ t : ℝ} (hδ : 0 < δ) :
     r ^ 2 - δ ≤ smoothCap ε r δ t := by
@@ -3539,17 +3114,17 @@ theorem smoothCap_ge_sub {ε r δ t : ℝ} (hδ : 0 < δ) :
         nlinarith only [hδ, hprod]
 
 theorem negPart_norm_le_morseNorm {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    ‖negPart hk y‖ ≤ morseNorm n y := by
-  have hsq : ‖negPart hk y‖ ^ 2 ≤ morseNorm n y ^ 2 := by
+    ‖ModelCell.negPart hk y‖ ≤ morseNorm n y := by
+  have hsq : ‖ModelCell.negPart hk y‖ ^ 2 ≤ morseNorm n y ^ 2 := by
     rw [morseNorm_sq_eq_negPart_add_posPart hk y]
-    nlinarith only [sq_nonneg ‖posPart hk y‖]
+    nlinarith only [sq_nonneg ‖ModelCell.posPart hk y‖]
   exact le_of_sq_le_sq hsq (norm_nonneg _)
 
 theorem posPart_norm_le_morseNorm {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    ‖posPart hk y‖ ≤ morseNorm n y := by
-  have hsq : ‖posPart hk y‖ ^ 2 ≤ morseNorm n y ^ 2 := by
+    ‖ModelCell.posPart hk y‖ ≤ morseNorm n y := by
+  have hsq : ‖ModelCell.posPart hk y‖ ^ 2 ≤ morseNorm n y ^ 2 := by
     rw [morseNorm_sq_eq_negPart_add_posPart hk y]
-    nlinarith only [sq_nonneg ‖negPart hk y‖]
+    nlinarith only [sq_nonneg ‖ModelCell.negPart hk y‖]
   exact le_of_sq_le_sq hsq (norm_nonneg _)
 
 theorem modelRoundedUnstretchDamped_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ R₀ R₁ : ℝ)
@@ -3557,105 +3132,105 @@ theorem modelRoundedUnstretchDamped_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r 
     {y : MorseModel n} (hy : morseNorm n y ≤ R₁) :
     morseNorm n (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) ^ 2 ≤
       R₁ ^ 2 + R₁ ^ 2 * (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
-  have hsc : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ hδr
-  have hU : 1 ≤ Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+  have hsc : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ hδr
+  have hU : 1 ≤ Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     one_le_sqrt_add_sq_div_smoothCap hε hδ hδr (sq_nonneg _)
-  have hβ₁01 : (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ∈ Set.Icc (0 : ℝ) 1 := by
+  have hβ₁01 : (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ∈ Set.Icc (0 : ℝ) 1 := by
     constructor
-    · exact sub_nonneg.mpr (Real.smoothTransition.le_one ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
-    · exact sub_le_self (1 : ℝ) (Real.smoothTransition.nonneg ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
+    · exact sub_nonneg.mpr (Real.smoothTransition.le_one ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
+    · exact sub_le_self (1 : ℝ) (Real.smoothTransition.nonneg ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
   have hβ₂01 : (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ∈ Set.Icc (0 : ℝ) 1 := by
     constructor
     · exact sub_nonneg.mpr (Real.smoothTransition.le_one ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
     · exact sub_le_self (1 : ℝ) (Real.smoothTransition.nonneg ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
-  have hβ01 : (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+  have hβ01 : (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
       (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ∈ Set.Icc (0 : ℝ) 1 := by
     constructor
     · exact mul_nonneg hβ₁01.1 hβ₂01.1
     · exact (mul_le_of_le_one_left hβ₂01.1 hβ₁01.2).trans hβ₂01.2
-  have hSnonneg : 0 ≤ 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-        (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+  have hSnonneg : 0 ≤ 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+        (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
         (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) := by
       simpa only [mul_assoc] using (one_add_sub_one_mul_mem_Icc hU hβ01).1
-  have hSsq : (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-        (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+  have hSsq : (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+        (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
       (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) ^ 2 ≤
-      (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-    have hUsq : (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2))) ^ 2 =
-        (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+      (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+    have hUsq : (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) ^ 2 =
+        (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       exact Real.sq_sqrt (by
-        have hnum : 0 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by positivity
+        have hnum : 0 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by positivity
         exact div_nonneg hnum (le_of_lt hsc))
     calc
-      (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-          (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+      (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+          (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
           (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) ^ 2 ≤
-          (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-            smoothCap ε r δ (‖negPart hk y‖ ^ 2))) ^ 2 := by
+          (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+            smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) ^ 2 := by
         simpa only [mul_assoc] using one_add_sub_one_mul_sq_le hU hβ01
-      _ = (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) := hUsq
-  have hposSq : ‖posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 ≤
+      _ = (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := hUsq
+  have hposSq : ‖ModelCell.posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 ≤
       R₁ ^ 2 * (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
     rw [modelRoundedUnstretchDamped_posPart]
     rw [norm_smul]
     rw [Real.norm_eq_abs]
     rw [abs_of_nonneg hSnonneg]
     rw [mul_pow]
-    have hpos_le : ‖posPart hk y‖ ^ 2 ≤ R₁ ^ 2 := by
+    have hpos_le : ‖ModelCell.posPart hk y‖ ^ 2 ≤ R₁ ^ 2 := by
       have hle := posPart_norm_le_morseNorm hk y
-      have hle' : ‖posPart hk y‖ ≤ R₁ := le_trans hle hy
+      have hle' : ‖ModelCell.posPart hk y‖ ≤ R₁ := le_trans hle hy
       exact sq_le_sq.mpr (by
         rw [abs_of_nonneg (norm_nonneg _)]
         rw [abs_of_nonneg (by nlinarith only [hR0, hR])]
         exact hle')
-    have hU2 : (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤
+    have hU2 : (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤
         (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
-      have hneg_le : ‖negPart hk y‖ ^ 2 ≤ R₁ ^ 2 := by
+      have hneg_le : ‖ModelCell.negPart hk y‖ ^ 2 ≤ R₁ ^ 2 := by
         have hle := negPart_norm_le_morseNorm hk y
-        have hle' : ‖negPart hk y‖ ≤ R₁ := le_trans hle hy
+        have hle' : ‖ModelCell.negPart hk y‖ ≤ R₁ := le_trans hle hy
         exact sq_le_sq.mpr (by
           rw [abs_of_nonneg (norm_nonneg _)]
           rw [abs_of_nonneg (by nlinarith only [hR0, hR])]
           exact hle')
-      have hscge : r ^ 2 - δ ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_ge_sub hδ
+      have hscge : r ^ 2 - δ ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_ge_sub hδ
       have hden : 0 < r ^ 2 - δ := by nlinarith only [hδ, hδr]
-      have hden' : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := hsc
+      have hden' : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := hsc
       rw [div_le_div_iff₀ hden' hden]
       calc
-        (‖negPart hk y‖ ^ 2 + r ^ 2) * (r ^ 2 - δ) ≤
+        (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) * (r ^ 2 - δ) ≤
             (R₁ ^ 2 + r ^ 2) * (r ^ 2 - δ) :=
           mul_le_mul_of_nonneg_right (add_le_add hneg_le le_rfl) (le_of_lt hden)
-        _ ≤ (R₁ ^ 2 + r ^ 2) * smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
+        _ ≤ (R₁ ^ 2 + r ^ 2) * smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
           mul_le_mul_of_nonneg_left hscge (by positivity)
-    have hmul2 : ‖posPart hk y‖ ^ 2 * (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-          (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+    have hmul2 : ‖ModelCell.posPart hk y‖ ^ 2 * (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+          (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
           (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) ^ 2 ≤
         R₁ ^ 2 * (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
-      have hmul3 : ‖posPart hk y‖ ^ 2 *
-          (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-            (1 - Real.smoothTransition ((‖negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
+      have hmul3 : ‖ModelCell.posPart hk y‖ ^ 2 *
+          (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+            (1 - Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) *
             (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) ^ 2 ≤
-          R₁ ^ 2 * ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+          R₁ ^ 2 * ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
         mul_le_mul hpos_le hSsq (by positivity) (by positivity)
-      have hU2' : R₁ ^ 2 * ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) ≤
+      have hU2' : R₁ ^ 2 * ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) ≤
           R₁ ^ 2 * ((R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ)) := by
         exact mul_le_mul_of_nonneg_left hU2 (by nlinarith only [hR0, hR])
-      have hmain : R₁ ^ 2 * ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) ≤
+      have hmain : R₁ ^ 2 * ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) ≤
           R₁ ^ 2 * (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
         simpa [mul_div_assoc] using hU2'
       exact le_trans hmul3 hmain
     rw [mul_comm]
     exact hmul2
   have hnormSq : morseNorm n (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y) ^ 2 =
-      ‖negPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 +
-        ‖posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 :=
+      ‖ModelCell.negPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 +
+        ‖ModelCell.posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 :=
     morseNorm_sq_eq_negPart_add_posPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)
-  have hneg2 : ‖negPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 ≤ R₁ ^ 2 := by
+  have hneg2 : ‖ModelCell.negPart hk (modelRoundedUnstretchDamped hk ε r δ R₀ R₁ y)‖ ^ 2 ≤ R₁ ^ 2 := by
     rw [modelRoundedUnstretchDamped_negPart]
     have hle := negPart_norm_le_morseNorm hk y
-    have hle' : ‖negPart hk y‖ ≤ R₁ := le_trans hle hy
+    have hle' : ‖ModelCell.negPart hk y‖ ≤ R₁ := le_trans hle hy
     exact sq_le_sq.mpr (by
       rw [abs_of_nonneg (norm_nonneg _)]
       rw [abs_of_nonneg (by nlinarith only [hR0, hR])]
@@ -3663,24 +3238,23 @@ theorem modelRoundedUnstretchDamped_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r 
   rw [hnormSq]
   nlinarith only [hneg2, hposSq]
 
-
 noncomputable def modelLevelDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ : ℝ) (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    ((1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-      Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) • posPart hk y)
+  recombine hk (ModelCell.negPart hk y)
+    ((1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+      Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) • ModelCell.posPart hk y)
 
 theorem modelLevelDampedUnstretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ : ℝ) (y : MorseModel n) :
-    negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) = negPart hk y := by
+    ModelCell.negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) = ModelCell.negPart hk y := by
   dsimp [modelLevelDampedUnstretch]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelLevelDampedUnstretch_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ : ℝ) (y : MorseModel n) :
-    posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) =
-      (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
-        Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) • posPart hk y := by
+    ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) =
+      (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
+        Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) • ModelCell.posPart hk y := by
   dsimp [modelLevelDampedUnstretch]
   rw [posPart_recombine]
 
@@ -3693,7 +3267,7 @@ theorem modelLevelDampedUnstretch_eq_self_of_deep {n k : ℕ} (hk : k ≤ n) (ε
     exact div_nonpos_of_nonpos_of_nonneg (by nlinarith) (le_of_lt hε₀)
   calc
     modelLevelDampedUnstretch hk ε r δ c η ε₀ y
-        = recombine hk (negPart hk y) (posPart hk y) := by
+        = recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y) := by
           dsimp [modelLevelDampedUnstretch]
           rw [hσ]
           simp
@@ -3709,9 +3283,9 @@ theorem modelLevelDampedUnstretch_eq_unstretch {n k : ℕ} (hk : k ≤ n) (ε r 
     nlinarith
   calc
     modelLevelDampedUnstretch hk ε r δ c η ε₀ y
-        = recombine hk (negPart hk y)
-            (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-              smoothCap ε r δ (‖negPart hk y‖ ^ 2)) • posPart hk y) := by
+        = recombine hk (ModelCell.negPart hk y)
+            (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+              smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) • ModelCell.posPart hk y) := by
           dsimp [modelLevelDampedUnstretch]
           rw [hσ]
           ring_nf
@@ -3721,28 +3295,29 @@ theorem modelLevelDampedUnstretch_eq_unstretch {n k : ℕ} (hk : k ≤ n) (ε r 
 theorem contDiff_modelLevelDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ : ℝ) (hδ : 0 < δ) (hδr : δ < r ^ 2) :
     ContDiff ℝ (⊤ : ℕ∞) (modelLevelDampedUnstretch hk ε r δ c η ε₀) := by
-  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
+  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ i : Fin k, (ModelCell.negPart hk y i) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
+    unfold ModelCell.negPart
     fun_prop
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (smoothCap_contDiff ε r δ).comp hnormNeg
   have hden : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => ‖negPart hk y‖ ^ 2 + r ^ 2) :=
+      (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) :=
     hnormNeg.add (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => r ^ 2))
-  have hcap_pos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+  have hcap_pos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
     intro y
-    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ hδr
+    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ hδr
   have harg : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => (‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     hden.div hcap (by intro y; exact ne_of_gt (hcap_pos y))
   have hsqrt : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2))) :=
+      (fun y : MorseModel n => Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) :=
     harg.sqrt (by
       intro y
       have hr2 : 0 < r ^ 2 := by nlinarith only [hδ, hδr]
@@ -3750,21 +3325,23 @@ theorem contDiff_modelLevelDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ :
   have hnf : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => morseNormalForm hk c y) :=
     by
       have hsplit : (fun y : MorseModel n => morseNormalForm hk c y) =
-          fun y : MorseModel n => c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+          fun y : MorseModel n => c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
         funext y
         exact morseNormalForm_split hk c y
       rw [hsplit]
-      have hpos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
-        rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
-            fun y : MorseModel n => ∑ i : Fin (n - k), (posPart hk y i) ^ 2 by
+      have hpos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) := by
+        rw [show (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) =
+            fun y : MorseModel n => ∑ i : Fin (n - k), (ModelCell.posPart hk y i) ^ 2 by
           funext y
-          exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+          exact EuclideanSpace.real_norm_sq_eq (ModelCell.posPart hk y)]
+        unfold ModelCell.posPart
         fun_prop
-      have hneg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-        rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-            fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
+      have hneg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := by
+        rw [show (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) =
+            fun y : MorseModel n => ∑ i : Fin k, (ModelCell.negPart hk y i) ^ 2 by
           funext y
-          exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+          exact EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
+        unfold ModelCell.negPart
         fun_prop
       exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => c)).add
         ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 / 2 : ℝ))).mul
@@ -3786,7 +3363,7 @@ theorem contDiff_modelLevelDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ :
         ((morseNormalForm hk c y - c + ε + η) / ε₀)) :=
     (Real.smoothTransition.contDiff (n := (⊤ : ℕ∞))).comp hσarg
   have hscale : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n =>
-      1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+      1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) := by
     simpa [mul_assoc] using
       ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 : ℝ))).add
@@ -3804,7 +3381,7 @@ theorem contDiff_modelLevelDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ :
     fun_prop
   · have hcomp : (fun y : MorseModel n => modelLevelDampedUnstretch hk ε r δ c η ε₀ y i) =
         fun y : MorseModel n =>
-          (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+          (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
             Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) *
             y (posIdx hk ⟨i.val - k, by
               have hkle : k ≤ i.val := le_of_not_gt hi
@@ -3822,51 +3399,51 @@ theorem modelLevelDampedUnstretch_mem_upper {n k : ℕ} (hk : k ≤ n) (c ε r �
     (hε : 0 < ε) (hδ : 0 < δ) (hδr : δ < r ^ 2) {y : MorseModel n}
     (hy : y ∈ modelAttachedRegion hk ε r δ) :
     morseNormalForm hk c (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) ≤ c + r ^ 2 / 2 := by
-  have hsc : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ hδr
-  have hU : 1 ≤ Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+  have hsc : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ hδr
+  have hU : 1 ≤ Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     one_le_sqrt_add_sq_div_smoothCap (le_of_lt hε) hδ hδr (sq_nonneg _)
   have hσ01 : Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) ∈
       Set.Icc (0 : ℝ) 1 :=
     ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-  have hfac0 : 0 ≤ 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+  have hfac0 : 0 ≤ 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) := by
     exact (one_add_sub_one_mul_mem_Icc hU hσ01).1
-  have hposSq : ‖posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 ≤
-      ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hposSq : ‖ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 ≤
+      ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     rw [modelLevelDampedUnstretch_posPart]
     rw [norm_smul]
     rw [Real.norm_eq_abs]
     rw [abs_of_nonneg hfac0]
     rw [mul_pow]
-    have h1 : ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+    have h1 : ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       simpa [modelAttachedRegion] using hy
-    have h2 : ‖posPart hk y‖ ^ 2 *
-        (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+    have h2 : ‖ModelCell.posPart hk y‖ ^ 2 *
+        (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
             Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) ^ 2 ≤
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-          ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := by
-      have hsq : (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+          ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := by
+      have hsq : (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
             Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) ^ 2 ≤
-          (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-        have hsqrt : (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-            smoothCap ε r δ (‖negPart hk y‖ ^ 2))) ^ 2 =
-            (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
+          (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+        have hsqrt : (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+            smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) ^ 2 =
+            (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
           Real.sq_sqrt (by
             have hr2 : 0 < r ^ 2 := by nlinarith only [hδ, hδr]
             exact div_nonneg (by positivity) (le_of_lt hsc))
         exact le_trans (one_add_sub_one_mul_sq_le hU hσ01) (le_of_eq hsqrt)
       exact mul_le_mul h1 hsq (by positivity) (by positivity)
-    have h3 : smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-        ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) =
-        ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+    have h3 : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+        ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) =
+        ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
       field_simp [ne_of_gt hsc]
     nlinarith only [h2, h3]
-  have hnegSq : ‖negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := by
+  have hnegSq : ‖ModelCell.negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [modelLevelDampedUnstretch_negPart]
   have hsplit := morseNormalForm_split hk c (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)
   rw [hsplit]
@@ -3878,57 +3455,57 @@ theorem modelLevelDampedUnstretch_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ
     {y : MorseModel n} (hy : morseNorm n y ≤ R₁) :
     morseNorm n (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) ^ 2 ≤
       R₁ ^ 2 + R₁ ^ 2 * (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
-  have hsc : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ hδr
-  have hU : 1 ≤ Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+  have hsc : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ hδr
+  have hU : 1 ≤ Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     one_le_sqrt_add_sq_div_smoothCap hε hδ hδr (sq_nonneg _)
   have hσ01 : Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) ∈
       Set.Icc (0 : ℝ) 1 :=
     ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-  have hfac0 : 0 ≤ 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+  have hfac0 : 0 ≤ 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) := by
     exact (one_add_sub_one_mul_mem_Icc hU hσ01).1
   have hR₁0 : 0 ≤ R₁ := by
     have hnon : 0 ≤ morseNorm n y := by dsimp [morseNorm]; exact norm_nonneg _
     linarith
-  have hpos_le : ‖posPart hk y‖ ^ 2 ≤ R₁ ^ 2 := by
+  have hpos_le : ‖ModelCell.posPart hk y‖ ^ 2 ≤ R₁ ^ 2 := by
     have hle := posPart_norm_le_morseNorm hk y
-    have hle' : ‖posPart hk y‖ ≤ R₁ := le_trans hle hy
+    have hle' : ‖ModelCell.posPart hk y‖ ≤ R₁ := le_trans hle hy
     exact sq_le_sq.mpr (by
       rw [abs_of_nonneg (norm_nonneg _)]
       rw [abs_of_nonneg hR₁0]
       exact hle')
-  have hneg_le : ‖negPart hk y‖ ^ 2 ≤ R₁ ^ 2 := by
+  have hneg_le : ‖ModelCell.negPart hk y‖ ^ 2 ≤ R₁ ^ 2 := by
     have hle := negPart_norm_le_morseNorm hk y
-    have hle' : ‖negPart hk y‖ ≤ R₁ := le_trans hle hy
+    have hle' : ‖ModelCell.negPart hk y‖ ≤ R₁ := le_trans hle hy
     exact sq_le_sq.mpr (by
       rw [abs_of_nonneg (norm_nonneg _)]
       rw [abs_of_nonneg hR₁0]
       exact hle')
-  have hU2 : (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤
+  have hU2 : (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤
       (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
-    have hscge : r ^ 2 - δ ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_ge_sub hδ
+    have hscge : r ^ 2 - δ ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_ge_sub hδ
     have hden : 0 < r ^ 2 - δ := by nlinarith only [hδ, hδr]
     rw [div_le_div_iff₀ hsc hden]
     calc
-      (‖negPart hk y‖ ^ 2 + r ^ 2) * (r ^ 2 - δ) ≤
+      (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) * (r ^ 2 - δ) ≤
           (R₁ ^ 2 + r ^ 2) * (r ^ 2 - δ) :=
         mul_le_mul_of_nonneg_right (add_le_add hneg_le le_rfl) (le_of_lt hden)
-      _ ≤ (R₁ ^ 2 + r ^ 2) * smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
+      _ ≤ (R₁ ^ 2 + r ^ 2) * smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
         mul_le_mul_of_nonneg_left hscge (by positivity)
-  have hSsq : (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+  have hSsq : (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
           Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) ^ 2 ≤
       (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
-    have hsqrt : (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2))) ^ 2 =
-        (‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
+    have hsqrt : (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) ^ 2 =
+        (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
       Real.sq_sqrt (by
         have hr2 : 0 < r ^ 2 := by nlinarith only [hδ, hδr]
         exact div_nonneg (by positivity) (le_of_lt hsc))
     exact le_trans (one_add_sub_one_mul_sq_le hU hσ01) (le_trans (le_of_eq hsqrt) hU2)
-  have hposSq : ‖posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 ≤
+  have hposSq : ‖ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 ≤
       R₁ ^ 2 * (R₁ ^ 2 + r ^ 2) / (r ^ 2 - δ) := by
     rw [modelLevelDampedUnstretch_posPart]
     rw [norm_smul]
@@ -3942,10 +3519,10 @@ theorem modelLevelDampedUnstretch_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ
     rw [hrew] at hmul
     simpa [mul_comm] using hmul
   have hnormSq : morseNorm n (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) ^ 2 =
-      ‖negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 +
-        ‖posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 :=
+      ‖ModelCell.negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 +
+        ‖ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 :=
     morseNorm_sq_eq_negPart_add_posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)
-  have hneg2 : ‖negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 ≤ R₁ ^ 2 := by
+  have hneg2 : ‖ModelCell.negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 ≤ R₁ ^ 2 := by
     rw [modelLevelDampedUnstretch_negPart]
     exact hneg_le
   rw [hnormSq]
@@ -3953,22 +3530,22 @@ theorem modelLevelDampedUnstretch_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ
 
 theorem modelLevelDampedUnstretch_radial_strictMono {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ : ℝ) (hε : 0 ≤ ε) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hε₀ : 0 < ε₀)
-    {y z : MorseModel n} (hneg : negPart hk y = negPart hk z)
-    (hlt : ‖posPart hk y‖ < ‖posPart hk z‖) :
-    ‖posPart hk y‖ *
-        (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+    {y z : MorseModel n} (hneg : ModelCell.negPart hk y = ModelCell.negPart hk z)
+    (hlt : ‖ModelCell.posPart hk y‖ < ‖ModelCell.posPart hk z‖) :
+    ‖ModelCell.posPart hk y‖ *
+        (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
           Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) <
-      ‖posPart hk z‖ *
-        (1 + (Real.sqrt ((‖negPart hk z‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk z‖ ^ 2)) - 1) *
+      ‖ModelCell.posPart hk z‖ *
+        (1 + (Real.sqrt ((‖ModelCell.negPart hk z‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk z‖ ^ 2)) - 1) *
           Real.smoothTransition ((morseNormalForm hk c z - c + ε + η) / ε₀)) := by
-  let A : ℝ := Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2))
+  let A : ℝ := Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))
   let σy : ℝ := Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)
   let σz : ℝ := Real.smoothTransition ((morseNormalForm hk c z - c + ε + η) / ε₀)
   let Sy : ℝ := 1 + (A - 1) * σy
   let Sz : ℝ := 1 + (A - 1) * σz
-  have hcap : smoothCap ε r δ (‖negPart hk y‖ ^ 2) = smoothCap ε r δ (‖negPart hk z‖ ^ 2) := by
+  have hcap : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) = smoothCap ε r δ (‖ModelCell.negPart hk z‖ ^ 2) := by
     rw [hneg]
-  have hnorm : ‖negPart hk y‖ ^ 2 = ‖negPart hk z‖ ^ 2 := by rw [hneg]
+  have hnorm : ‖ModelCell.negPart hk y‖ ^ 2 = ‖ModelCell.negPart hk z‖ ^ 2 := by rw [hneg]
   have hU : 1 ≤ A := by
     dsimp [A]
     exact one_le_sqrt_add_sq_div_smoothCap hε hδ hδr (sq_nonneg _)
@@ -3979,16 +3556,16 @@ theorem modelLevelDampedUnstretch_radial_strictMono {n k : ℕ} (hk : k ≤ n) (
   have hσle : σy ≤ σz := by
     dsimp [σy, σz]
     apply Real.smoothTransition.monotone
-    have hfy : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) :=
+    have hfy : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) :=
       morseNormalForm_split hk c y
-    have hfz : morseNormalForm hk c z = c + (1 / 2) * (‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2) :=
+    have hfz : morseNormalForm hk c z = c + (1 / 2) * (‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2) :=
       morseNormalForm_split hk c z
-    have hsq : ‖posPart hk y‖ ^ 2 < ‖posPart hk z‖ ^ 2 := by
+    have hsq : ‖ModelCell.posPart hk y‖ ^ 2 < ‖ModelCell.posPart hk z‖ ^ 2 := by
       exact sq_lt_sq.mpr (by
         rw [abs_of_nonneg (norm_nonneg _)]
         rw [abs_of_nonneg (norm_nonneg _)]
         exact hlt)
-    have hsub : ‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2 ≤ ‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2 := by
+    have hsub : ‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2 ≤ ‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2 := by
       rw [hnorm]
       exact sub_le_sub_right (le_of_lt hsq) _
     have hle' : morseNormalForm hk c y - c + ε + η ≤ morseNormalForm hk c z - c + ε + η := by
@@ -4006,12 +3583,12 @@ theorem modelLevelDampedUnstretch_radial_strictMono {n k : ℕ} (hk : k ≤ n) (
   have hSge1z : 1 ≤ Sz := by
     dsimp [Sz]
     nlinarith only [hU, hσz0]
-  have hmain : ‖posPart hk y‖ * Sy < ‖posPart hk z‖ * Sz := by
+  have hmain : ‖ModelCell.posPart hk y‖ * Sy < ‖ModelCell.posPart hk z‖ * Sz := by
     have hSpos : 0 < Sy := lt_of_lt_of_le zero_lt_one hSge1
     have hSposz : 0 < Sz := lt_of_lt_of_le zero_lt_one hSge1z
-    have h1 : ‖posPart hk z‖ * Sy ≤ ‖posPart hk z‖ * Sz :=
-      mul_le_mul_of_nonneg_left hSle (by positivity : 0 ≤ ‖posPart hk z‖)
-    have h2 : ‖posPart hk z‖ * Sy > ‖posPart hk y‖ * Sy := by
+    have h1 : ‖ModelCell.posPart hk z‖ * Sy ≤ ‖ModelCell.posPart hk z‖ * Sz :=
+      mul_le_mul_of_nonneg_left hSle (by positivity : 0 ≤ ‖ModelCell.posPart hk z‖)
+    have h2 : ‖ModelCell.posPart hk z‖ * Sy > ‖ModelCell.posPart hk y‖ * Sy := by
       exact (mul_lt_mul_of_pos_right hlt hSpos)
     exact lt_of_lt_of_le h2 h1
   rw [← hcap, ← hnorm]
@@ -4023,16 +3600,16 @@ theorem modelLevelDampedUnstretch_injective {n k : ℕ} (hk : k ≤ n)
     (h : modelLevelDampedUnstretch hk ε r δ c η ε₀ y = modelLevelDampedUnstretch hk ε r δ c η ε₀ z) :
     y = z := by
   let S : MorseModel n → ℝ := fun w =>
-    1 + (Real.sqrt ((‖negPart hk w‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk w‖ ^ 2)) - 1) *
+    1 + (Real.sqrt ((‖ModelCell.negPart hk w‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk w‖ ^ 2)) - 1) *
       Real.smoothTransition ((morseNormalForm hk c w - c + ε + η) / ε₀)
-  have hneg : negPart hk y = negPart hk z := by
-    have h' := congrArg (negPart hk) h
+  have hneg : ModelCell.negPart hk y = ModelCell.negPart hk z := by
+    have h' := congrArg (ModelCell.negPart hk) h
     rwa [modelLevelDampedUnstretch_negPart, modelLevelDampedUnstretch_negPart] at h'
   have hSpos : ∀ w : MorseModel n, 0 < S w := by
     intro w
     dsimp [S]
-    have hU : 1 ≤ Real.sqrt ((‖negPart hk w‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk w‖ ^ 2)) :=
+    have hU : 1 ≤ Real.sqrt ((‖ModelCell.negPart hk w‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk w‖ ^ 2)) :=
       one_le_sqrt_add_sq_div_smoothCap hε hδ hδr (sq_nonneg _)
     have hσ0 : 0 ≤ Real.smoothTransition ((morseNormalForm hk c w - c + ε + η) / ε₀) :=
       Real.smoothTransition.nonneg _
@@ -4040,39 +3617,39 @@ theorem modelLevelDampedUnstretch_injective {n k : ℕ} (hk : k ≤ n)
   have hSabs : ∀ w : MorseModel n, |S w| = S w := by
     intro w
     exact abs_of_pos (hSpos w)
-  have hpos' : S y • posPart hk y = S z • posPart hk z := by
-    have h' : posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) =
-        posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ z) := congrArg (posPart hk) h
+  have hpos' : S y • ModelCell.posPart hk y = S z • ModelCell.posPart hk z := by
+    have h' : ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) =
+        ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ z) := congrArg (ModelCell.posPart hk) h
     rw [modelLevelDampedUnstretch_posPart, modelLevelDampedUnstretch_posPart] at h'
     simpa [S] using h'
-  have hnorm : ‖posPart hk y‖ * S y = ‖posPart hk z‖ * S z := by
-    have hn : ‖S y • posPart hk y‖ = ‖S z • posPart hk z‖ := congrArg norm hpos'
+  have hnorm : ‖ModelCell.posPart hk y‖ * S y = ‖ModelCell.posPart hk z‖ * S z := by
+    have hn : ‖S y • ModelCell.posPart hk y‖ = ‖S z • ModelCell.posPart hk z‖ := congrArg norm hpos'
     rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, hSabs y, hSabs z] at hn
     simpa [mul_comm] using hn
-  have hnorm_eq : ‖posPart hk y‖ = ‖posPart hk z‖ := by
+  have hnorm_eq : ‖ModelCell.posPart hk y‖ = ‖ModelCell.posPart hk z‖ := by
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
     · have hmono := modelLevelDampedUnstretch_radial_strictMono hk ε r δ c η ε₀ hε hδ hδr hε₀ hneg hlt
-      have hmono' : ‖posPart hk y‖ * S y < ‖posPart hk z‖ * S z := by
+      have hmono' : ‖ModelCell.posPart hk y‖ * S y < ‖ModelCell.posPart hk z‖ * S z := by
         simpa [S] using hmono
       nlinarith only [hnorm, hmono']
     · have hmono := modelLevelDampedUnstretch_radial_strictMono hk ε r δ c η ε₀ hε hδ hδr hε₀ hneg.symm hgt
-      have hmono' : ‖posPart hk z‖ * S z < ‖posPart hk y‖ * S y := by
+      have hmono' : ‖ModelCell.posPart hk z‖ * S z < ‖ModelCell.posPart hk y‖ * S y := by
         simpa [S] using hmono
       nlinarith only [hnorm, hmono']
   have hfac : S y = S z := by
     dsimp [S]
-    have hnorm' : ‖negPart hk y‖ ^ 2 = ‖negPart hk z‖ ^ 2 := by rw [hneg]
-    have hcap : smoothCap ε r δ (‖negPart hk y‖ ^ 2) = smoothCap ε r δ (‖negPart hk z‖ ^ 2) := by
+    have hnorm' : ‖ModelCell.negPart hk y‖ ^ 2 = ‖ModelCell.negPart hk z‖ ^ 2 := by rw [hneg]
+    have hcap : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) = smoothCap ε r δ (‖ModelCell.negPart hk z‖ ^ 2) := by
       rw [hneg]
-    have hsqrt : Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) =
-        Real.sqrt ((‖negPart hk z‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk z‖ ^ 2)) := by
+    have hsqrt : Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) =
+        Real.sqrt ((‖ModelCell.negPart hk z‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk z‖ ^ 2)) := by
       rw [hcap, hnorm']
     have hσ : Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) =
         Real.smoothTransition ((morseNormalForm hk c z - c + ε + η) / ε₀) := by
-      have hfy : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) :=
+      have hfy : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) :=
         morseNormalForm_split hk c y
-      have hfz : morseNormalForm hk c z = c + (1 / 2) * (‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2) :=
+      have hfz : morseNormalForm hk c z = c + (1 / 2) * (‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2) :=
         morseNormalForm_split hk c z
       have harg : (morseNormalForm hk c y - c + ε + η) / ε₀ =
           (morseNormalForm hk c z - c + ε + η) / ε₀ := by
@@ -4081,15 +3658,15 @@ theorem modelLevelDampedUnstretch_injective {n k : ℕ} (hk : k ≤ n)
         rw [hle']
       rw [harg]
     rw [hsqrt, hσ]
-  have hpos : posPart hk y = posPart hk z := by
-    have hsmul : S y • posPart hk y = S y • posPart hk z := by
+  have hpos : ModelCell.posPart hk y = ModelCell.posPart hk z := by
+    have hsmul : S y • ModelCell.posPart hk y = S y • ModelCell.posPart hk z := by
       rwa [← hfac] at hpos'
     ext i
     exact mul_left_cancel₀ (ne_of_gt (hSpos y)) (by
       have hc := congrArg (fun v : EuclideanSpace ℝ (Fin (n - k)) => v i) hsmul
       simpa using hc)
   rw [← recombine_decompose hk y, ← recombine_decompose hk z]
-  have hpair : (negPart hk y, posPart hk y) = (negPart hk z, posPart hk z) := by
+  have hpair : (ModelCell.negPart hk y, ModelCell.posPart hk y) = (ModelCell.negPart hk z, ModelCell.posPart hk z) := by
     apply Prod.ext
     · exact hneg
     · exact hpos
@@ -4100,34 +3677,34 @@ theorem modelLevelDampedUnstretch_f_le_unstretch_f {n k : ℕ} (hk : k ≤ n) (c
     (η ε₀ : ℝ) (hε : 0 ≤ ε) (hδ : 0 < δ) (hδr : δ < r ^ 2) (y : MorseModel n) :
     morseNormalForm hk c (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) ≤
       morseNormalForm hk c (modelAttachedUnstretch hk ε r δ y) := by
-  have hU : 1 ≤ Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+  have hU : 1 ≤ Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     one_le_sqrt_add_sq_div_smoothCap hε hδ hδr (sq_nonneg _)
   have hσ01 : Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) ∈
       Set.Icc (0 : ℝ) 1 :=
     ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-  have hfac : 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+  have hfac : 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) ≤
-      Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := by
-    have hsub : 0 ≤ Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1 := by linarith
+      Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := by
+    have hsub : 0 ≤ Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1 := by linarith
     have hmul := mul_le_of_le_one_right hsub hσ01.2
     nlinarith
-  have hfac0 : 0 ≤ 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+  have hfac0 : 0 ≤ 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) := by
     nlinarith only [hU, hσ01.1]
-  have hSsqrt0 : 0 ≤ Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := Real.sqrt_nonneg _
-  have hposSq : ‖posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 ≤
-      ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 := by
+  have hSsqrt0 : 0 ≤ Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := Real.sqrt_nonneg _
+  have hposSq : ‖ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 ≤
+      ‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 := by
     rw [modelLevelDampedUnstretch_posPart, modelAttachedUnstretch_posPart]
-    let a : ℝ := 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+    let a : ℝ := 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
           Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)
-    let b : ℝ := Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2))
-    change ‖a • posPart hk y‖ ^ 2 ≤ ‖b • posPart hk y‖ ^ 2
+    let b : ℝ := Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))
+    change ‖a • ModelCell.posPart hk y‖ ^ 2 ≤ ‖b • ModelCell.posPart hk y‖ ^ 2
     have hle : a ≤ b := by
       dsimp [a, b]
       exact hfac
@@ -4138,28 +3715,28 @@ theorem modelLevelDampedUnstretch_f_le_unstretch_f {n k : ℕ} (hk : k ≤ n) (c
       dsimp [b]
       exact hSsqrt0
     calc
-      ‖a • posPart hk y‖ ^ 2 = (|a| * ‖posPart hk y‖) ^ 2 := by
+      ‖a • ModelCell.posPart hk y‖ ^ 2 = (|a| * ‖ModelCell.posPart hk y‖) ^ 2 := by
         rw [norm_smul, Real.norm_eq_abs]
-      _ = a ^ 2 * ‖posPart hk y‖ ^ 2 := by
+      _ = a ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         rw [abs_of_nonneg ha0]
         ring
-      _ ≤ b ^ 2 * ‖posPart hk y‖ ^ 2 := by
+      _ ≤ b ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         exact mul_le_mul_of_nonneg_right (by
           exact sq_le_sq.mpr (by
             calc
               |a| = a := abs_of_nonneg ha0
               _ ≤ b := hle
               _ = |b| := (abs_of_nonneg hb0).symm)) (sq_nonneg _)
-      _ = (|b| * ‖posPart hk y‖) ^ 2 := by
+      _ = (|b| * ‖ModelCell.posPart hk y‖) ^ 2 := by
         rw [abs_of_nonneg hb0]
         ring
-      _ = ‖b • posPart hk y‖ ^ 2 := by
+      _ = ‖b • ModelCell.posPart hk y‖ ^ 2 := by
         rw [norm_smul, Real.norm_eq_abs]
-  have hnegSq₁ : ‖negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := by
+  have hnegSq₁ : ‖ModelCell.negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [modelLevelDampedUnstretch_negPart]
-  have hnegSq₂ : ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := by
+  have hnegSq₂ : ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [modelAttachedUnstretch_negPart]
   rw [morseNormalForm_split hk c (modelLevelDampedUnstretch hk ε r δ c η ε₀ y),
     morseNormalForm_split hk c (modelAttachedUnstretch hk ε r δ y)]
@@ -4168,16 +3745,16 @@ theorem modelLevelDampedUnstretch_f_le_unstretch_f {n k : ℕ} (hk : k ≤ n) (c
 
 noncomputable def modelLevelRadiusDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ R₀ R₁ : ℝ) (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    ((1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+  recombine hk (ModelCell.negPart hk y)
+    ((1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
       Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) *
-      (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) • posPart hk y)
+      (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) • ModelCell.posPart hk y)
 
 theorem modelLevelRadiusDampedUnstretch_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ R₀ R₁ : ℝ) (y : MorseModel n) :
-    negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) = negPart hk y := by
+    ModelCell.negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) = ModelCell.negPart hk y := by
   dsimp [modelLevelRadiusDampedUnstretch]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelLevelRadiusDampedUnstretch_eq_levelDamped_of_norm_le {n k : ℕ} (hk : k ≤ n)
     (ε r δ : ℝ) (c η ε₀ R₀ R₁ : ℝ) (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) (y : MorseModel n)
@@ -4200,29 +3777,29 @@ theorem modelLevelRadiusDampedUnstretch_eq_levelDamped_of_norm_le {n k : ℕ} (h
       exact div_nonpos_of_nonpos_of_nonneg (by nlinarith only [hsq]) (le_of_lt hden)
     rw [Real.smoothTransition.zero_of_nonpos harg]
     norm_num
-  have hneg : negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) =
-      negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) := by
+  have hneg : ModelCell.negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) =
+      ModelCell.negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) := by
     rw [modelLevelRadiusDampedUnstretch_negPart, modelLevelDampedUnstretch_negPart]
-  have hpos : posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) =
-      posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) := by
+  have hpos : ModelCell.posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) =
+      ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) := by
     rw [modelLevelRadiusDampedUnstretch, modelLevelDampedUnstretch]
     rw [posPart_recombine, posPart_recombine]
-    have hfac : (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+    have hfac : (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
             Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) *
             (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) =
-        (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+        (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
             Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)) := by
       rw [hβ]
       ring
     rw [hfac]
   rw [← recombine_decompose hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)]
   rw [← recombine_decompose hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)]
-  have hpair : (negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y),
-        posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)) =
-      (negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y),
-        posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)) := by
+  have hpair : (ModelCell.negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y),
+        ModelCell.posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)) =
+      (ModelCell.negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y),
+        ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)) := by
     apply Prod.ext
     · exact hneg
     · exact hpos
@@ -4250,31 +3827,31 @@ theorem modelLevelRadiusDampedUnstretch_eq_self_of_norm_large {n k : ℕ} (hk : 
       exact (le_div_iff₀ hden).mpr (by nlinarith)
     rw [Real.smoothTransition.one_of_one_le harg]
     norm_num
-  have hneg : negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) = negPart hk y := by
+  have hneg : ModelCell.negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) = ModelCell.negPart hk y := by
     rw [modelLevelRadiusDampedUnstretch_negPart]
-  have hpos : posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) = posPart hk y := by
+  have hpos : ModelCell.posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) = ModelCell.posPart hk y := by
     rw [modelLevelRadiusDampedUnstretch]
     rw [posPart_recombine]
-    have hfac : (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+    have hfac : (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
             Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) *
             (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) = 1 := by
       rw [hβ]
       ring
     rw [hfac]
     simp
-  have hpair : (negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y),
-        posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)) =
-      (negPart hk y, posPart hk y) := by
+  have hpair : (ModelCell.negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y),
+        ModelCell.posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)) =
+      (ModelCell.negPart hk y, ModelCell.posPart hk y) := by
     apply Prod.ext
     · exact hneg
     · exact hpos
   calc
     modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y
-        = recombine hk (negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y))
-            (posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)) := by
+        = recombine hk (ModelCell.negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y))
+            (ModelCell.posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)) := by
           rw [recombine_decompose hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)]
-    _ = recombine hk (negPart hk y) (posPart hk y) := by
+    _ = recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y) := by
           simpa using congrArg (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
             recombine hk p.1 p.2) hpair
     _ = y := recombine_decompose hk y
@@ -4282,57 +3859,60 @@ theorem modelLevelRadiusDampedUnstretch_eq_self_of_norm_large {n k : ℕ} (hk : 
 theorem contDiff_modelLevelRadiusDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (c η ε₀ R₀ R₁ : ℝ) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) :
     ContDiff ℝ (⊤ : ℕ∞) (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁) := by
-  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
+  have hnormNeg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ i : Fin k, (ModelCell.negPart hk y i) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
+    unfold ModelCell.negPart
     fun_prop
   have hnormSq : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => morseNorm n y ^ 2) := by
     rw [show (fun y : MorseModel n => morseNorm n y ^ 2) =
-        fun y : MorseModel n => ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 by
+        fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2 by
       funext y
       exact morseNorm_sq_eq_negPart_add_posPart hk y]
-    have hnormPosSq : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
-      rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
-          fun y : MorseModel n => ∑ i : Fin (n - k), (posPart hk y i) ^ 2 by
+    have hnormPosSq : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) := by
+      rw [show (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) =
+          fun y : MorseModel n => ∑ i : Fin (n - k), (ModelCell.posPart hk y i) ^ 2 by
         funext y
-        exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+        exact EuclideanSpace.real_norm_sq_eq (ModelCell.posPart hk y)]
+      unfold ModelCell.posPart
       fun_prop
     exact hnormNeg.add hnormPosSq
   have hcap : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (smoothCap_contDiff ε r δ).comp hnormNeg
   have hden : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => ‖negPart hk y‖ ^ 2 + r ^ 2) :=
+      (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) :=
     hnormNeg.add (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => r ^ 2))
-  have hcap_pos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+  have hcap_pos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
     intro y
-    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ hδr
+    exact smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ hδr
   have harg : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => (‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     hden.div hcap (by intro y; exact ne_of_gt (hcap_pos y))
   have hsqrt : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2))) :=
+      (fun y : MorseModel n => Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) :=
     harg.sqrt (by
       intro y
       have hr2 : 0 < r ^ 2 := by nlinarith only [hδ, hδr]
       exact ne_of_gt (div_pos (by positivity) (hcap_pos y)))
   have hnf : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => morseNormalForm hk c y) := by
     have hsplit : (fun y : MorseModel n => morseNormalForm hk c y) =
-        fun y : MorseModel n => c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+        fun y : MorseModel n => c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
       funext y
       exact morseNormalForm_split hk c y
     rw [hsplit]
-    have hpos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
-      rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
-          fun y : MorseModel n => ∑ i : Fin (n - k), (posPart hk y i) ^ 2 by
+    have hpos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) := by
+      rw [show (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) =
+          fun y : MorseModel n => ∑ i : Fin (n - k), (ModelCell.posPart hk y i) ^ 2 by
         funext y
-        exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+        exact EuclideanSpace.real_norm_sq_eq (ModelCell.posPart hk y)]
+      unfold ModelCell.posPart
       fun_prop
-    have hneg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := hnormNeg
+    have hneg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := hnormNeg
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => c)).add
       ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 / 2 : ℝ))).mul
         (hpos.sub hneg))
@@ -4369,7 +3949,7 @@ theorem contDiff_modelLevelRadiusDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε 
     (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 : ℝ))).sub
       ((Real.smoothTransition.contDiff (n := (⊤ : ℕ∞))).comp hβarg)
   have hscale : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n =>
-      1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+      1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) *
         (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) := by
     simpa [mul_assoc] using
@@ -4389,7 +3969,7 @@ theorem contDiff_modelLevelRadiusDampedUnstretch {n k : ℕ} (hk : k ≤ n) (ε 
     fun_prop
   · have hcomp : (fun y : MorseModel n => modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y i) =
         fun y : MorseModel n =>
-          (1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+          (1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
             Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) *
             (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))) *
             y (posIdx hk ⟨i.val - k, by
@@ -4414,16 +3994,16 @@ theorem modelLevelRadiusDampedUnstretch_norm_sq_le {n k : ℕ} (hk : k ≤ n) (�
     constructor
     · exact sub_nonneg.mpr (Real.smoothTransition.le_one _)
     · exact sub_le_self (1 : ℝ) (Real.smoothTransition.nonneg _)
-  have hU : 1 ≤ Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
+  have hU : 1 ≤ Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     one_le_sqrt_add_sq_div_smoothCap hε hδ hδr (sq_nonneg _)
   have hσ01 : Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) ∈
       Set.Icc (0 : ℝ) 1 :=
     ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-  have hfac_le : 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+  have hfac_le : 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) *
         (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) ≤
-      1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+      1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) := by
     exact add_le_add (le_refl 1)
       (mul_le_of_le_one_right (mul_nonneg (sub_nonneg.mpr hU) hσ01.1) hβ01.2)
@@ -4433,23 +4013,23 @@ theorem modelLevelRadiusDampedUnstretch_norm_sq_le {n k : ℕ} (hk : k ≤ n) (�
     constructor
     · exact mul_nonneg hσ01.1 hβ01.1
     · exact le_trans (mul_le_of_le_one_right hσ01.1 hβ01.2) hσ01.2
-  have hfac0 : 0 ≤ 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+  have hfac0 : 0 ≤ 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
         Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) *
         (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2))) := by
     simpa only [mul_assoc] using (one_add_sub_one_mul_mem_Icc hU hσβ01).1
-  have hposSq : ‖posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)‖ ^ 2 ≤
-      ‖posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 := by
+  have hposSq : ‖ModelCell.posPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)‖ ^ 2 ≤
+      ‖ModelCell.posPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 := by
     rw [modelLevelRadiusDampedUnstretch, modelLevelDampedUnstretch]
     rw [posPart_recombine, posPart_recombine]
-    let a : ℝ := 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+    let a : ℝ := 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
           Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀) *
           (1 - Real.smoothTransition ((morseNorm n y ^ 2 - R₀ ^ 2) / (R₁ ^ 2 - R₀ ^ 2)))
-    let b : ℝ := 1 + (Real.sqrt ((‖negPart hk y‖ ^ 2 + r ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2)) - 1) *
+    let b : ℝ := 1 + (Real.sqrt ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) - 1) *
           Real.smoothTransition ((morseNormalForm hk c y - c + ε + η) / ε₀)
-    change ‖a • posPart hk y‖ ^ 2 ≤ ‖b • posPart hk y‖ ^ 2
+    change ‖a • ModelCell.posPart hk y‖ ^ 2 ≤ ‖b • ModelCell.posPart hk y‖ ^ 2
     have hle : a ≤ b := by
       dsimp [a, b]
       exact hfac_le
@@ -4460,28 +4040,28 @@ theorem modelLevelRadiusDampedUnstretch_norm_sq_le {n k : ℕ} (hk : k ≤ n) (�
       dsimp [b]
       exact (one_add_sub_one_mul_mem_Icc hU hσ01).1
     calc
-      ‖a • posPart hk y‖ ^ 2 = (|a| * ‖posPart hk y‖) ^ 2 := by
+      ‖a • ModelCell.posPart hk y‖ ^ 2 = (|a| * ‖ModelCell.posPart hk y‖) ^ 2 := by
         rw [norm_smul, Real.norm_eq_abs]
-      _ = a ^ 2 * ‖posPart hk y‖ ^ 2 := by
+      _ = a ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         rw [abs_of_nonneg ha0]
         ring
-      _ ≤ b ^ 2 * ‖posPart hk y‖ ^ 2 := by
+      _ ≤ b ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         exact mul_le_mul_of_nonneg_right (by
           exact sq_le_sq.mpr (by
             calc
               |a| = a := abs_of_nonneg ha0
               _ ≤ b := hle
               _ = |b| := (abs_of_nonneg hb0).symm)) (sq_nonneg _)
-      _ = (|b| * ‖posPart hk y‖) ^ 2 := by
+      _ = (|b| * ‖ModelCell.posPart hk y‖) ^ 2 := by
         rw [abs_of_nonneg hb0]
         ring
-      _ = ‖b • posPart hk y‖ ^ 2 := by
+      _ = ‖b • ModelCell.posPart hk y‖ ^ 2 := by
         rw [norm_smul, Real.norm_eq_abs]
-  have hnegSq₁ : ‖negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := by
+  have hnegSq₁ : ‖ModelCell.negPart hk (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [modelLevelRadiusDampedUnstretch_negPart]
-  have hnegSq₂ : ‖negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := by
+  have hnegSq₂ : ‖ModelCell.negPart hk (modelLevelDampedUnstretch hk ε r δ c η ε₀ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [modelLevelDampedUnstretch_negPart]
   have hnormC : morseNorm n (modelLevelRadiusDampedUnstretch hk ε r δ c η ε₀ R₀ R₁ y) ^ 2 ≤
       morseNorm n (modelLevelDampedUnstretch hk ε r δ c η ε₀ y) ^ 2 := by
@@ -4517,8 +4097,8 @@ theorem modelRoundedUnstretchDamped_mem_ball {n k : ℕ} (hk : k ≤ n) (ε r δ
 
 theorem modelAttachedRegion_contains_handleBelt {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (y : MorseModel n)
-    (hy₁ : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε - δ)
-    (hy₂ : ‖posPart hk y‖ ^ 2 ≤ r ^ 2) :
+    (hy₁ : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε - δ)
+    (hy₂ : ‖ModelCell.posPart hk y‖ ^ 2 ≤ r ^ 2) :
     y ∈ modelAttachedRegion hk ε r δ := by
   dsimp [modelAttachedRegion]
   rw [smoothCap_lower hδ0 hy₁]
@@ -4526,29 +4106,29 @@ theorem modelAttachedRegion_contains_handleBelt {n k : ℕ} (hk : k ≤ n) (ε r
 
 theorem modelAttachedRegion_contains_lowerBelt {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n)
-    (hy₁ : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε)
-    (hy₂ : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε) :
+    (hy₁ : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε)
+    (hy₂ : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) :
     y ∈ modelAttachedRegion hk ε r δ := by
   dsimp [modelAttachedRegion]
-  have hs : smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≥ ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hs : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≥ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     dsimp [smoothCap]
     have hτ : Real.smoothTransition
-        ((‖negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) ≤ 1 :=
+        ((‖ModelCell.negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) ≤ 1 :=
       Real.smoothTransition.le_one _
-    have hcoef : ‖negPart hk y‖ ^ 2 - 2 * ε - r ^ 2 ≤ 0 := by nlinarith only [hy₁]
+    have hcoef : ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε - r ^ 2 ≤ 0 := by nlinarith only [hy₁]
     have hτsub : Real.smoothTransition
-        ((‖negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) - 1 ≤ 0 := by
+        ((‖ModelCell.negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) - 1 ≤ 0 := by
       linarith [hτ]
-    have hmul : 0 ≤ (‖negPart hk y‖ ^ 2 - 2 * ε - r ^ 2) *
-        (Real.smoothTransition ((‖negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) - 1) :=
+    have hmul : 0 ≤ (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε - r ^ 2) *
+        (Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) - 1) :=
       mul_nonneg_of_nonpos_of_nonpos hcoef hτsub
     nlinarith only [hmul]
   nlinarith only [hy₂, hs]
 
 theorem modelAttachedRegion_upperBelt_eq_lower {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (y : MorseModel n)
-    (hy : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2) :
-    y ∈ modelAttachedRegion hk ε r δ ↔ ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε := by
+    (hy : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2) :
+    y ∈ modelAttachedRegion hk ε r δ ↔ ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
   dsimp [modelAttachedRegion]
   rw [smoothCap_upper hδ0 hy]
 
@@ -4576,13 +4156,13 @@ theorem modelHandleMap_mem_lower_iff {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (
 
 theorem morseNormalForm_split_ge {n k : ℕ} (hk : k ≤ n) (c ε : ℝ) (y : MorseModel n) :
     c - ε ≤ morseNormalForm hk c y ↔
-      ‖negPart hk y‖ ^ 2 ≤ ‖posPart hk y‖ ^ 2 + 2 * ε := by
+      ‖ModelCell.negPart hk y‖ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 + 2 * ε := by
   rw [morseNormalForm_split]
   constructor <;> intro h <;> nlinarith
 
 theorem modelHandle_eq_inter {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hr : 0 ≤ r) :
     modelHandle hk ε r =
-      {y : MorseModel n | ‖posPart hk y‖ ≤ r} ∩
+      {y : MorseModel n | ‖ModelCell.posPart hk y‖ ≤ r} ∩
         {y : MorseModel n | c - ε ≤ morseNormalForm hk c y} := by
   ext y
   constructor
@@ -4590,14 +4170,14 @@ theorem modelHandle_eq_inter {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hr : 0 �
     constructor
     · have hy1 := hy.1
       have hsq := (sq_le_sq).1 hy1
-      simpa [abs_of_nonneg (norm_nonneg (posPart hk y)), abs_of_nonneg hr] using hsq
+      simpa [abs_of_nonneg (norm_nonneg (ModelCell.posPart hk y)), abs_of_nonneg hr] using hsq
     · change c - ε ≤ morseNormalForm hk c y
       rw [morseNormalForm_split_ge]
       exact hy.2
   · intro hy
     constructor
     · exact (sq_le_sq).2 (by
-        simpa [abs_of_nonneg (norm_nonneg (posPart hk y)), abs_of_nonneg hr] using hy.1)
+        simpa [abs_of_nonneg (norm_nonneg (ModelCell.posPart hk y)), abs_of_nonneg hr] using hy.1)
     · have hy2 : c - ε ≤ morseNormalForm hk c y := by
         exact hy.2
       rw [morseNormalForm_split_ge] at hy2
@@ -4612,19 +4192,19 @@ theorem modelHandleMap_range {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < 
     rw [← hp]
     exact modelHandleMap_mem hk ε r (le_of_lt hε) p
   · intro hy
-    let w : EuclideanSpace ℝ (Fin (n - k)) := (r⁻¹) • (posPart hk y)
+    let w : EuclideanSpace ℝ (Fin (n - k)) := (r⁻¹) • (ModelCell.posPart hk y)
     let s : ℝ := Real.sqrt (2 * ε + r ^ 2 * ‖w‖ ^ 2)
-    let u : EuclideanSpace ℝ (Fin k) := s⁻¹ • (negPart hk y)
+    let u : EuclideanSpace ℝ (Fin k) := s⁻¹ • (ModelCell.negPart hk y)
     have hwle : ‖w‖ ≤ 1 := by
       dsimp [w]
       rw [norm_smul, Real.norm_eq_abs]
       have hpos : 0 ≤ r⁻¹ := inv_nonneg.mpr (le_of_lt hr)
       rw [abs_of_nonneg hpos]
-      have hle : ‖posPart hk y‖ ≤ r := by
+      have hle : ‖ModelCell.posPart hk y‖ ≤ r := by
         have hsq := (sq_le_sq).1 hy.1
         have hnr : 0 ≤ r := le_of_lt hr
-        simpa [abs_of_nonneg (norm_nonneg (posPart hk y)), abs_of_nonneg hnr] using hsq
-      have hmul : r⁻¹ * ‖posPart hk y‖ ≤ r⁻¹ * r :=
+        simpa [abs_of_nonneg (norm_nonneg (ModelCell.posPart hk y)), abs_of_nonneg hnr] using hsq
+      have hmul : r⁻¹ * ‖ModelCell.posPart hk y‖ ≤ r⁻¹ * r :=
         mul_le_mul_of_nonneg_left hle hpos
       have hc : r⁻¹ * r = 1 := by
         exact inv_mul_cancel₀ (ne_of_gt hr)
@@ -4637,25 +4217,25 @@ theorem modelHandleMap_range {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < 
       have hpos : 0 ≤ (Real.sqrt (2 * ε + r ^ 2 * ‖w‖ ^ 2))⁻¹ :=
         inv_nonneg.mpr (le_of_lt hs0)
       rw [abs_of_nonneg hpos]
-      have hw2 : r ^ 2 * ‖w‖ ^ 2 = ‖posPart hk y‖ ^ 2 := by
-        have hrw : r • w = posPart hk y := by
+      have hw2 : r ^ 2 * ‖w‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 := by
+        have hrw : r • w = ModelCell.posPart hk y := by
           dsimp [w]
           rw [smul_smul]
           have hrr : r * r⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt hr)
           rw [hrr]
           simp
-        have hnorm : ‖r • w‖ ^ 2 = ‖posPart hk y‖ ^ 2 := by rw [hrw]
+        have hnorm : ‖r • w‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 := by rw [hrw]
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (le_of_lt hr)] at hnorm
         simpa [mul_pow] using hnorm
-      have hneg2 : ‖negPart hk y‖ ^ 2 ≤ 2 * ε + ‖posPart hk y‖ ^ 2 := by
+      have hneg2 : ‖ModelCell.negPart hk y‖ ^ 2 ≤ 2 * ε + ‖ModelCell.posPart hk y‖ ^ 2 := by
         nlinarith only [hy.2]
-      have hsq2 : ‖negPart hk y‖ ^ 2 ≤ (Real.sqrt (2 * ε + r ^ 2 * ‖w‖ ^ 2)) ^ 2 := by
+      have hsq2 : ‖ModelCell.negPart hk y‖ ^ 2 ≤ (Real.sqrt (2 * ε + r ^ 2 * ‖w‖ ^ 2)) ^ 2 := by
         rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε + r ^ 2 * ‖w‖ ^ 2)]
         nlinarith only [hw2, hneg2]
-      have hsq3 : ‖negPart hk y‖ ≤ Real.sqrt (2 * ε + r ^ 2 * ‖w‖ ^ 2) := by
-        simpa [abs_of_nonneg (norm_nonneg (negPart hk y)),
+      have hsq3 : ‖ModelCell.negPart hk y‖ ≤ Real.sqrt (2 * ε + r ^ 2 * ‖w‖ ^ 2) := by
+        simpa [abs_of_nonneg (norm_nonneg (ModelCell.negPart hk y)),
           abs_of_nonneg (Real.sqrt_nonneg (2 * ε + r ^ 2 * ‖w‖ ^ 2))] using (sq_le_sq).1 hsq2
-      have hs : (Real.sqrt (2 * ε + r ^ 2 * ‖w‖ ^ 2))⁻¹ * ‖negPart hk y‖ ≤ 1 := by
+      have hs : (Real.sqrt (2 * ε + r ^ 2 * ‖w‖ ^ 2))⁻¹ * ‖ModelCell.negPart hk y‖ ≤ 1 := by
         rw [mul_comm]
         rw [← div_eq_mul_inv]
         exact (div_le_one hs0).2 (by simpa using hsq3)
@@ -4679,7 +4259,7 @@ theorem modelHandleMap_range {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 < 
 theorem lowerUnion_modelHandle {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ) (hr : 0 ≤ r) :
     (sublevel (morseNormalForm hk c) (c - ε) : Set (MorseModel (m + 1))) ∪ modelHandle hk ε r =
       (sublevel (morseNormalForm hk c) (c - ε) : Set (MorseModel (m + 1))) ∪
-        {y : MorseModel (m + 1) | ‖posPart hk y‖ ≤ r} := by
+        {y : MorseModel (m + 1) | ‖ModelCell.posPart hk y‖ ≤ r} := by
   rw [modelHandle_eq_inter hk c ε r hr]
   ext y
   constructor <;> intro hy
@@ -4696,7 +4276,7 @@ theorem lowerUnion_modelHandle {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ) (hr
         · change c - ε ≤ morseNormalForm hk c y
           rw [morseNormalForm_split_ge]
           have hnot : c - ε < morseNormalForm hk c y := lt_of_not_ge hl
-          have hineq : ‖negPart hk y‖ ^ 2 < ‖posPart hk y‖ ^ 2 + 2 * ε := by
+          have hineq : ‖ModelCell.negPart hk y‖ ^ 2 < ‖ModelCell.posPart hk y‖ ^ 2 + 2 * ε := by
             rw [morseNormalForm_split] at hnot
             nlinarith
           exact le_of_lt hineq
@@ -4719,20 +4299,20 @@ theorem modelAttachedStretch_equiv {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     ContDiff ℝ (⊤ : ℕ∞) (modelAttachedUnstretch hk ε r δ) := by
   constructor
   · intro y hy
-    have hle : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-      have hf : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+    have hle : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
+      have hf : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
         exact morseNormalForm_split hk c y
       nlinarith only [hy, hf]
     exact modelAttachedStretch_mem hk ε r δ hδ0 hδr hr y hle
   constructor
   · intro y hy
-    have hnorm : ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 :=
+    have hnorm : ‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 :=
       modelAttachedUnstretch_mem hk ε r δ hδ0 hδr y hy
     have hf : morseNormalForm hk c (modelAttachedUnstretch hk ε r δ y) =
-        c + (1 / 2) * (‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 -
-          ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2) :=
+        c + (1 / 2) * (‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 -
+          ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2) :=
       morseNormalForm_split hk c (modelAttachedUnstretch hk ε r δ y)
-    have hneg : ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 = ‖negPart hk y‖ ^ 2 :=
+    have hneg : ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 :=
       modelAttachedUnstretch_negPart_norm_sq hk ε r δ y
     rw [hf, hneg]
     nlinarith only [hnorm]
@@ -4750,40 +4330,40 @@ theorem modelAttachedFunction_stretch_boundary {n k : ℕ} (hk : k ≤ n) (c ε 
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) (y : MorseModel n)
     (hy : morseNormalForm hk c y = c + r ^ 2 / 2) :
     modelAttachedFunction hk c ε r δ (modelAttachedStretch hk ε r δ y) = c := by
-  have hle : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-    have hf : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+  have hle : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
+    have hf : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
       exact morseNormalForm_split hk c y
     nlinarith only [hy, hf]
-  have hmain : (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-        ‖posPart hk y‖ ^ 2 = smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-    have hpos : 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hmain : (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 = smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+    have hpos : 0 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
       have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-      nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
-    have hratio : (‖posPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2) = 1 := by
-      have hf : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+      nlinarith only [hr2, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
+    have hratio : (‖ModelCell.posPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) = 1 := by
+      have hf : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
         exact morseNormalForm_split hk c y
-      have hmain' : ‖posPart hk y‖ ^ 2 = ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+      have hmain' : ‖ModelCell.posPart hk y‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
         nlinarith only [hy, hf]
       field_simp [ne_of_gt hpos]
       nlinarith only [hmain']
-    have hmain'' : ‖posPart hk y‖ ^ 2 = ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-      have hf : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+    have hmain'' : ‖ModelCell.posPart hk y‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
+      have hf : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
         exact morseNormalForm_split hk c y
       nlinarith only [hy, hf]
     calc
-      (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-          ‖posPart hk y‖ ^ 2
-          = (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-              (‖negPart hk y‖ ^ 2 + r ^ 2) := by rw [hmain'']
-      _ = smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+      (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+          ‖ModelCell.posPart hk y‖ ^ 2
+          = (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+              (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) := by rw [hmain'']
+      _ = smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
         field_simp [ne_of_gt hpos]
-  have hposSq : ‖posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
-      smoothCap ε r δ (‖negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2) := by
+  have hposSq : ‖ModelCell.posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
+      smoothCap ε r δ (‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2) := by
     rw [modelAttachedStretch_posPart_norm_sq hk ε r δ hδ0 hδr y]
     rw [modelAttachedStretch_negPart_norm_sq hk ε r δ y]
     exact hmain
-  have hnegSq : ‖negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := modelAttachedStretch_negPart_norm_sq hk ε r δ y
+  have hnegSq : ‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := modelAttachedStretch_negPart_norm_sq hk ε r δ y
   dsimp [modelAttachedFunction]
   rw [hposSq]
   rw [hnegSq]
@@ -4794,34 +4374,34 @@ theorem modelAttachedFunction_unstretch_boundary {n k : ℕ} (hk : k ≤ n) (c �
     (hy : y ∈ modelAttachedRegion hk ε r δ)
     (hb : modelAttachedFunction hk c ε r δ y = c) :
     morseNormalForm hk c (modelAttachedUnstretch hk ε r δ y) = c + r ^ 2 / 2 := by
-  have hmem : ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 ≤
-      ‖negPart hk y‖ ^ 2 + r ^ 2 := modelAttachedUnstretch_mem hk ε r δ hδ0 hδr y hy
-  have hposSq : ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
-      ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-        ‖posPart hk y‖ ^ 2 := modelAttachedUnstretch_posPart_norm_sq hk ε r δ hδ0 hδr y
-  have hnegSq : ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := modelAttachedUnstretch_negPart_norm_sq hk ε r δ y
-  have hcap : smoothCap ε r δ (‖negPart hk y‖ ^ 2) > 0 :=
-    smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
-  have hmain : ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-        ‖posPart hk y‖ ^ 2 = ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hmem : ‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 ≤
+      ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := modelAttachedUnstretch_mem hk ε r δ hδ0 hδr y hy
+  have hposSq : ‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
+      ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 := modelAttachedUnstretch_posPart_norm_sq hk ε r δ hδ0 hδr y
+  have hnegSq : ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := modelAttachedUnstretch_negPart_norm_sq hk ε r δ y
+  have hcap : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) > 0 :=
+    smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ0 hδr
+  have hmain : ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     have hf : modelAttachedFunction hk c ε r δ y = c + (1 / 2) *
-        (‖posPart hk y‖ ^ 2 - smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := rfl
-    have hle' : ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+        (‖ModelCell.posPart hk y‖ ^ 2 - smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := rfl
+    have hle' : ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       dsimp [modelAttachedRegion] at hy
       exact hy
-    have hmain'' : ‖posPart hk y‖ ^ 2 = smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+    have hmain'' : ‖ModelCell.posPart hk y‖ ^ 2 = smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       nlinarith only [hb, hf, hle']
     calc
-      ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-          ‖posPart hk y‖ ^ 2
-          = ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-              smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by rw [hmain'']
-      _ = ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+      ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+          ‖ModelCell.posPart hk y‖ ^ 2
+          = ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+              smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by rw [hmain'']
+      _ = ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
         field_simp [ne_of_gt hcap]
   have hf : morseNormalForm hk c (modelAttachedUnstretch hk ε r δ y) =
-      c + (1 / 2) * (‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 -
-        ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2) :=
+      c + (1 / 2) * (‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 -
+        ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2) :=
     morseNormalForm_split hk c (modelAttachedUnstretch hk ε r δ y)
   rw [hf, hposSq, hnegSq, hmain]
   ring
@@ -4830,47 +4410,47 @@ theorem modelAttachedFunction_stretch_strict {n k : ℕ} (hk : k ≤ n) (c ε r 
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) (y : MorseModel n)
     (hy : morseNormalForm hk c y < c + r ^ 2 / 2) :
     modelAttachedFunction hk c ε r δ (modelAttachedStretch hk ε r δ y) < c := by
-  have hle : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-    have hf : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+  have hle : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
+    have hf : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
       exact morseNormalForm_split hk c y
     nlinarith only [hy, hf]
-  have hmain : (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-        ‖posPart hk y‖ ^ 2 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-    have hpos : 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hmain : (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+    have hpos : 0 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
       have hr2 : 0 < r ^ 2 := sq_pos_of_ne_zero hr
-      nlinarith only [hr2, sq_nonneg (‖negPart hk y‖ : ℝ)]
-    have hcap : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
-      smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
-    have hratio : (‖posPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2) < 1 := by
-      have hf : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) := by
+      nlinarith only [hr2, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
+    have hcap : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
+      smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ0 hδr
+    have hratio : (‖ModelCell.posPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) < 1 := by
+      have hf : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) := by
         exact morseNormalForm_split hk c y
-      have hmain' : ‖posPart hk y‖ ^ 2 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+      have hmain' : ‖ModelCell.posPart hk y‖ ^ 2 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
         nlinarith only [hy, hf]
       rw [div_lt_iff₀ hpos]
       nlinarith only [hmain']
-    have hmul : smoothCap ε r δ (‖negPart hk y‖ ^ 2) * (‖posPart hk y‖ ^ 2 / (‖negPart hk y‖ ^ 2 + r ^ 2)) <
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+    have hmul : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) * (‖ModelCell.posPart hk y‖ ^ 2 / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) <
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       simpa using (mul_lt_mul_of_pos_left hratio hcap)
     calc
-      (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 + r ^ 2)) *
-          ‖posPart hk y‖ ^ 2
-          = smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-              (‖posPart hk y‖ ^ 2 / (‖negPart hk y‖ ^ 2 + r ^ 2)) := by
+      (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) *
+          ‖ModelCell.posPart hk y‖ ^ 2
+          = smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+              (‖ModelCell.posPart hk y‖ ^ 2 / (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2)) := by
             field_simp [ne_of_gt hpos]
-      _ < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := hmul
-  have hposSq : ‖posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 <
-      smoothCap ε r δ (‖negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2) := by
+      _ < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := hmul
+  have hposSq : ‖ModelCell.posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 <
+      smoothCap ε r δ (‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2) := by
     rw [modelAttachedStretch_posPart_norm_sq hk ε r δ hδ0 hδr y]
     rw [modelAttachedStretch_negPart_norm_sq hk ε r δ y]
     exact hmain
-  have hnegSq : ‖negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := modelAttachedStretch_negPart_norm_sq hk ε r δ y
+  have hnegSq : ‖ModelCell.negPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := modelAttachedStretch_negPart_norm_sq hk ε r δ y
   dsimp [modelAttachedFunction]
   rw [hnegSq]
-  have hsub : ‖posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 -
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2) < 0 := by
-    have : ‖posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 <
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+  have hsub : ‖ModelCell.posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 -
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) < 0 := by
+    have : ‖ModelCell.posPart hk (modelAttachedStretch hk ε r δ y)‖ ^ 2 <
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       simpa [hnegSq] using hposSq
     nlinarith
   nlinarith only [hsub]
@@ -4880,334 +4460,181 @@ theorem modelAttachedFunction_unstretch_strict {n k : ℕ} (hk : k ≤ n) (c ε 
     (hy : y ∈ modelAttachedRegion hk ε r δ)
     (hb : modelAttachedFunction hk c ε r δ y < c) :
     morseNormalForm hk c (modelAttachedUnstretch hk ε r δ y) < c + r ^ 2 / 2 := by
-  have hmem : ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 ≤
-      ‖negPart hk y‖ ^ 2 + r ^ 2 := modelAttachedUnstretch_mem hk ε r δ hδ0 hδr y hy
-  have hposSq : ‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
-      ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-        ‖posPart hk y‖ ^ 2 := modelAttachedUnstretch_posPart_norm_sq hk ε r δ hδ0 hδr y
-  have hnegSq : ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
-      ‖negPart hk y‖ ^ 2 := modelAttachedUnstretch_negPart_norm_sq hk ε r δ y
-  have hcap : smoothCap ε r δ (‖negPart hk y‖ ^ 2) > 0 :=
-    smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
-  have hmain : ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-        ‖posPart hk y‖ ^ 2 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+  have hmem : ‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 ≤
+      ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := modelAttachedUnstretch_mem hk ε r δ hδ0 hδr y hy
+  have hposSq : ‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
+      ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 := modelAttachedUnstretch_posPart_norm_sq hk ε r δ hδ0 hδr y
+  have hnegSq : ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 =
+      ‖ModelCell.negPart hk y‖ ^ 2 := modelAttachedUnstretch_negPart_norm_sq hk ε r δ y
+  have hcap : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) > 0 :=
+    smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ0 hδr
+  have hmain : ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+        ‖ModelCell.posPart hk y‖ ^ 2 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
     have hf : modelAttachedFunction hk c ε r δ y = c + (1 / 2) *
-        (‖posPart hk y‖ ^ 2 - smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := rfl
-    have hle' : ‖posPart hk y‖ ^ 2 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+        (‖ModelCell.posPart hk y‖ ^ 2 - smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := rfl
+    have hle' : ‖ModelCell.posPart hk y‖ ^ 2 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       nlinarith only [hb, hf]
-    have hratio : ‖posPart hk y‖ ^ 2 / smoothCap ε r δ (‖negPart hk y‖ ^ 2) < 1 := by
+    have hratio : ‖ModelCell.posPart hk y‖ ^ 2 / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) < 1 := by
       rw [div_lt_iff₀ hcap]
       nlinarith only [hle']
-    have hden : 0 < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
-      nlinarith only [hδ0, hδr, sq_nonneg (‖negPart hk y‖ : ℝ)]
-    have hmul : (‖posPart hk y‖ ^ 2 / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-        (‖negPart hk y‖ ^ 2 + r ^ 2) < 1 * (‖negPart hk y‖ ^ 2 + r ^ 2) := by
+    have hden : 0 < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
+      nlinarith only [hδ0, hδr, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
+    have hmul : (‖ModelCell.posPart hk y‖ ^ 2 / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+        (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) < 1 * (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) := by
       exact mul_lt_mul_of_pos_right hratio hden
     calc
-      ((‖negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-          ‖posPart hk y‖ ^ 2
-          = (‖posPart hk y‖ ^ 2 / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) *
-              (‖negPart hk y‖ ^ 2 + r ^ 2) := by
+      ((‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+          ‖ModelCell.posPart hk y‖ ^ 2
+          = (‖ModelCell.posPart hk y‖ ^ 2 / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) *
+              (‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2) := by
             field_simp [ne_of_gt hcap]
-      _ < ‖negPart hk y‖ ^ 2 + r ^ 2 := by
+      _ < ‖ModelCell.negPart hk y‖ ^ 2 + r ^ 2 := by
         simpa using hmul
   have hf : morseNormalForm hk c (modelAttachedUnstretch hk ε r δ y) =
-      c + (1 / 2) * (‖posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 -
-        ‖negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2) :=
+      c + (1 / 2) * (‖ModelCell.posPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2 -
+        ‖ModelCell.negPart hk (modelAttachedUnstretch hk ε r δ y)‖ ^ 2) :=
     morseNormalForm_split hk c (modelAttachedUnstretch hk ε r δ y)
   rw [hf, hposSq, hnegSq]
   nlinarith only [hmain]
 
-noncomputable def coordClm {n : ℕ} (i : Fin n) : MorseModel n →L[ℝ] ℝ :=
-  { toFun := fun y => y i
-    map_add' := by intro x y; rfl
-    map_smul' := by intro a x; rfl
-    cont := continuous_apply i }
-
 theorem coordClm_apply {n : ℕ} (i : Fin n) (y : MorseModel n) :
     coordClm i y = y i := rfl
-
-theorem fderiv_coord_sq {n : ℕ} (i : Fin n) (y w : MorseModel n) :
-    fderiv ℝ (fun y : MorseModel n => (y i) ^ 2) y w =
-      2 * (y i) * (w i) := by
-  let L : MorseModel n →L[ℝ] ℝ := coordClm i
-  have hL : fderiv ℝ (fun y : MorseModel n => L y) y = L := L.fderiv
-  have hproj : fderiv ℝ (fun y : MorseModel n => y i) y = L := by
-    change fderiv ℝ (fun y : MorseModel n => L y) y = L
-    exact hL
-  have hpow : fderiv ℝ (fun z : ℝ => z ^ 2) (y i) =
-      (2 * y i) • (1 : ℝ →L[ℝ] ℝ) := by
-    rw [show (fun z : ℝ => z ^ 2) = (fun z : ℝ => z) ^ 2 by rfl]
-    rw [fderiv_pow (𝕜 := ℝ) (f := fun z : ℝ => z) (n := 2) (x := y i)
-      differentiableAt_id]
-    apply ContinuousLinearMap.ext
-    intro z
-    simp
-  have hfun : (fun y : MorseModel n => (y i) ^ 2) =
-      (fun z : ℝ => z ^ 2) ∘ (fun y : MorseModel n => L y) := by
-    funext y
-    change (y i) ^ 2 = (fun z : ℝ => z ^ 2) (L y)
-    rfl
-  calc
-    fderiv ℝ (fun y : MorseModel n => (y i) ^ 2) y w
-        = fderiv ℝ ((fun z : ℝ => z ^ 2) ∘ (fun y : MorseModel n => L y)) y w := by
-          rw [hfun]
-    _ = (fderiv ℝ (fun z : ℝ => z ^ 2) (L y) ∘ₗ fderiv ℝ (fun y : MorseModel n => L y) y) w := by
-          exact congrArg (fun φ : MorseModel n →L[ℝ] ℝ => φ w)
-            (fderiv_comp (x := y) (hg := (differentiableAt_id (x := L y)).pow 2)
-              (hf := L.differentiableAt))
-    _ = 2 * (y i) * (w i) := by
-          simp [coordClm, L, hproj]
-          ring
-
-theorem fderiv_posPart_normSq {n k : ℕ} (hk : k ≤ n) (y w : MorseModel n) :
-    fderiv ℝ (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) y w =
-      2 * ∑ j : Fin (n - k), (posPart hk y j) * (posPart hk w j) := by
-  have hfun : (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
-      ∑ j ∈ (Finset.univ : Finset (Fin (n - k))),
-        (fun y : MorseModel n => (posPart hk y j) ^ 2) := by
-    funext y
-    rw [EuclideanSpace.real_norm_sq_eq (posPart hk y)]
-    rw [Finset.sum_apply]
-  rw [hfun]
-  rw [fderiv_sum]
-  · rw [FunLike.coe_sum]
-    rw [Finset.sum_apply]
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl (by
-      intro j hj
-      have hcoord := fderiv_coord_sq (posIdx hk j) y w
-      simpa [posPart, mul_assoc] using hcoord)
-  · intro j hj
-    exact ((coordClm (posIdx hk j)).differentiableAt.pow 2)
-
-theorem fderiv_negPart_normSq {n k : ℕ} (hk : k ≤ n) (y w : MorseModel n) :
-    fderiv ℝ (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) y w =
-      2 * ∑ i : Fin k, (negPart hk y i) * (negPart hk w i) := by
-  have hfun : (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-      ∑ i ∈ (Finset.univ : Finset (Fin k)),
-        (fun y : MorseModel n => (negPart hk y i) ^ 2) := by
-    funext y
-    rw [EuclideanSpace.real_norm_sq_eq (negPart hk y)]
-    rw [Finset.sum_apply]
-  rw [hfun]
-  rw [fderiv_sum]
-  · rw [FunLike.coe_sum]
-    rw [Finset.sum_apply]
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl (by
-      intro i hi
-      have hcoord : fderiv ℝ (fun y : MorseModel n => (y (negIdx hk i)) ^ 2) y w =
-          2 * (y (negIdx hk i)) * (w (negIdx hk i)) := fderiv_coord_sq (negIdx hk i) y w
-      simpa [negPart, mul_assoc] using hcoord)
-  · intro i hi
-    exact ((coordClm (negIdx hk i)).differentiableAt.pow 2)
-
-theorem fderiv_posPart_normSq_self {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    fderiv ℝ (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) y
-      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) = 2 * ‖posPart hk y‖ ^ 2 := by
-  rw [fderiv_posPart_normSq]
-  have hw : posPart hk (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) =
-      posPart hk y :=
-    posPart_recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)
-  rw [hw]
-  have hsum : ∑ j : Fin (n - k), (posPart hk y j) * (posPart hk y j) =
-      ‖posPart hk y‖ ^ 2 := by
-    have hn := EuclideanSpace.real_norm_sq_eq (posPart hk y)
-    rw [hn]
-    apply Finset.sum_congr rfl
-    intro j hj
-    ring
-  rw [hsum]
-
-theorem fderiv_negPart_normSq_zero_direction {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    fderiv ℝ (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) y
-      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) = 0 := by
-  rw [fderiv_negPart_normSq]
-  have hw : negPart hk (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) =
-      (0 : EuclideanSpace ℝ (Fin k)) :=
-    negPart_recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)
-  rw [hw]
-  simp
-
-theorem contDiff_negPart_normSq {n k : ℕ} (hk : k ≤ n) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-  rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-      fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
-    funext y
-    exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
-  fun_prop
-
-theorem contDiff_posPart_normSq {n k : ℕ} (hk : k ≤ n) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
-  rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
-      fun y : MorseModel n => ∑ j : Fin (n - k), (posPart hk y j) ^ 2 by
-    funext y
-    exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
-  fun_prop
-
-theorem fderiv_negPart_normSq_self {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    fderiv ℝ (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) y
-      (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) =
-      2 * ‖negPart hk y‖ ^ 2 := by
-  rw [fderiv_negPart_normSq]
-  have hw : negPart hk (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) =
-      negPart hk y :=
-    negPart_recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))
-  rw [hw]
-  have hsum : ∑ i : Fin k, (negPart hk y i) * (negPart hk y i) =
-      ‖negPart hk y‖ ^ 2 := by
-    have hn := EuclideanSpace.real_norm_sq_eq (negPart hk y)
-    rw [hn]
-    apply Finset.sum_congr rfl
-    intro i hi
-    ring
-  rw [hsum]
-
-theorem fderiv_posPart_normSq_zero_direction {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    fderiv ℝ (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) y
-      (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) = 0 := by
-  rw [fderiv_posPart_normSq]
-  have hw : posPart hk (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) =
-      (0 : EuclideanSpace ℝ (Fin (n - k))) :=
-    posPart_recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))
-  rw [hw]
-  simp
 
 theorem fderiv_morseNormalForm_ne_zero_lower {n k : ℕ} (hk : k ≤ n) (c a : ℝ) (ha : 0 < a)
     (y : MorseModel n) (hy : morseNormalForm hk c y = c - a) :
     fderiv ℝ (morseNormalForm hk c) y ≠ 0 := by
-  have hsplit : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) :=
+  have hsplit : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) :=
     morseNormalForm_split hk c y
-  have hneg : 0 < ‖negPart hk y‖ ^ 2 := by
-    have hmain : ‖negPart hk y‖ ^ 2 = ‖posPart hk y‖ ^ 2 + 2 * a := by
+  have hneg : 0 < ‖ModelCell.negPart hk y‖ ^ 2 := by
+    have hmain : ‖ModelCell.negPart hk y‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 + 2 * a := by
       nlinarith only [hy, hsplit, ha]
-    nlinarith only [hmain, ha, sq_nonneg (‖posPart hk y‖ : ℝ)]
-  have hdiff : DifferentiableAt ℝ (fun z : MorseModel n => ‖posPart hk z‖ ^ 2) y := by
+    nlinarith only [hmain, ha, sq_nonneg (‖ModelCell.posPart hk y‖ : ℝ)]
+  have hdiff : DifferentiableAt ℝ (fun z : MorseModel n => ‖ModelCell.posPart hk z‖ ^ 2) y := by
     exact (contDiff_posPart_normSq hk).differentiable (by
       exact_mod_cast (ne_top_of_lt zero_lt_one).symm) |>.differentiableAt
-  have hdiffNeg : DifferentiableAt ℝ (fun z : MorseModel n => ‖negPart hk z‖ ^ 2) y := by
+  have hdiffNeg : DifferentiableAt ℝ (fun z : MorseModel n => ‖ModelCell.negPart hk z‖ ^ 2) y := by
     exact (contDiff_negPart_normSq hk).differentiable (by
       exact_mod_cast (ne_top_of_lt zero_lt_one).symm) |>.differentiableAt
   have hfderiv : fderiv ℝ (morseNormalForm hk c) y =
-      (1 / 2 : ℝ) • (fderiv ℝ (fun z : MorseModel n => ‖posPart hk z‖ ^ 2) y -
-        fderiv ℝ (fun z : MorseModel n => ‖negPart hk z‖ ^ 2) y) := by
+      (1 / 2 : ℝ) • (fderiv ℝ (fun z : MorseModel n => ‖ModelCell.posPart hk z‖ ^ 2) y -
+        fderiv ℝ (fun z : MorseModel n => ‖ModelCell.negPart hk z‖ ^ 2) y) := by
     have hmain : (fun z : MorseModel n =>
-        c + (1 / 2) * (‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2)) =
+        c + (1 / 2) * (‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2)) =
         morseNormalForm hk c := by
       funext z
       exact (morseNormalForm_split hk c z).symm
     rw [← hmain]
     rw [fderiv_const_add]
     have hsub : DifferentiableAt ℝ (fun z : MorseModel n =>
-        ‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2) y := hdiff.sub hdiffNeg
+        ‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2) y := hdiff.sub hdiffNeg
     have hmul : fderiv ℝ (fun z : MorseModel n =>
-        (1 / 2 : ℝ) * (‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2)) y =
+        (1 / 2 : ℝ) * (‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2)) y =
         (1 / 2 : ℝ) • fderiv ℝ (fun z : MorseModel n =>
-          ‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2) y :=
+          ‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2) y :=
       fderiv_const_mul hsub (1 / 2 : ℝ)
     rw [hmul]
     congr 1
-    exact fderiv_sub (f := fun z : MorseModel n => ‖posPart hk z‖ ^ 2)
-      (g := fun z : MorseModel n => ‖negPart hk z‖ ^ 2)
+    exact fderiv_sub (f := fun z : MorseModel n => ‖ModelCell.posPart hk z‖ ^ 2)
+      (g := fun z : MorseModel n => ‖ModelCell.negPart hk z‖ ^ 2)
       (hf := hdiff) (hg := hdiffNeg)
   intro hzero
   have hw : fderiv ℝ (morseNormalForm hk c) y
-      (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) = 0 := by
+      (recombine hk (ModelCell.negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) = 0 := by
     exact congrArg (fun L : MorseModel n →L[ℝ] ℝ =>
-      L (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k))))) hzero
+      L (recombine hk (ModelCell.negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k))))) hzero
   rw [hfderiv] at hw
-  have hd : (fderiv ℝ (fun z : MorseModel n => ‖posPart hk z‖ ^ 2) y)
-      (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) = 0 :=
+  have hd : (fderiv ℝ (fun z : MorseModel n => ‖ModelCell.posPart hk z‖ ^ 2) y)
+      (recombine hk (ModelCell.negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) = 0 :=
     fderiv_posPart_normSq_zero_direction hk y
-  have hdNeg : (fderiv ℝ (fun z : MorseModel n => ‖negPart hk z‖ ^ 2) y)
-      (recombine hk (negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) =
-      2 * ‖negPart hk y‖ ^ 2 :=
+  have hdNeg : (fderiv ℝ (fun z : MorseModel n => ‖ModelCell.negPart hk z‖ ^ 2) y)
+      (recombine hk (ModelCell.negPart hk y) (0 : EuclideanSpace ℝ (Fin (n - k)))) =
+      2 * ‖ModelCell.negPart hk y‖ ^ 2 :=
     fderiv_negPart_normSq_self hk y
   rw [smul_apply] at hw
   rw [sub_apply] at hw
   rw [hd, hdNeg] at hw
-  have hw' : (1 / 2 : ℝ) * (0 - 2 * ‖negPart hk y‖ ^ 2) = 0 := by
+  have hw' : (1 / 2 : ℝ) * (0 - 2 * ‖ModelCell.negPart hk y‖ ^ 2) = 0 := by
     simpa using hw
   nlinarith only [hneg, hw']
 
 theorem fderiv_morseNormalForm_ne_zero {n k : ℕ} (hk : k ≤ n) (c a : ℝ) (ha : 0 < a)
     (y : MorseModel n) (hy : morseNormalForm hk c y = c + a) :
     fderiv ℝ (morseNormalForm hk c) y ≠ 0 := by
-  have hsplit : morseNormalForm hk c y = c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) :=
+  have hsplit : morseNormalForm hk c y = c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) :=
     morseNormalForm_split hk c y
-  have hpos : 0 < ‖posPart hk y‖ ^ 2 := by
-    have hmain : ‖posPart hk y‖ ^ 2 = ‖negPart hk y‖ ^ 2 + 2 * a := by
+  have hpos : 0 < ‖ModelCell.posPart hk y‖ ^ 2 := by
+    have hmain : ‖ModelCell.posPart hk y‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 + 2 * a := by
       nlinarith only [hy, hsplit, ha]
-    nlinarith only [hmain, ha, sq_nonneg (‖negPart hk y‖ : ℝ)]
-  have hdiff : DifferentiableAt ℝ (fun z : MorseModel n => ‖posPart hk z‖ ^ 2) y := by
+    nlinarith only [hmain, ha, sq_nonneg (‖ModelCell.negPart hk y‖ : ℝ)]
+  have hdiff : DifferentiableAt ℝ (fun z : MorseModel n => ‖ModelCell.posPart hk z‖ ^ 2) y := by
     exact (contDiff_posPart_normSq hk).differentiable (by
       exact_mod_cast (ne_top_of_lt zero_lt_one).symm) |>.differentiableAt
-  have hdiffNeg : DifferentiableAt ℝ (fun z : MorseModel n => ‖negPart hk z‖ ^ 2) y := by
+  have hdiffNeg : DifferentiableAt ℝ (fun z : MorseModel n => ‖ModelCell.negPart hk z‖ ^ 2) y := by
     exact (contDiff_negPart_normSq hk).differentiable (by
       exact_mod_cast (ne_top_of_lt zero_lt_one).symm) |>.differentiableAt
   have hfderiv : fderiv ℝ (morseNormalForm hk c) y =
-      (1 / 2 : ℝ) • (fderiv ℝ (fun z : MorseModel n => ‖posPart hk z‖ ^ 2) y -
-        fderiv ℝ (fun z : MorseModel n => ‖negPart hk z‖ ^ 2) y) := by
+      (1 / 2 : ℝ) • (fderiv ℝ (fun z : MorseModel n => ‖ModelCell.posPart hk z‖ ^ 2) y -
+        fderiv ℝ (fun z : MorseModel n => ‖ModelCell.negPart hk z‖ ^ 2) y) := by
     have hmain : (fun z : MorseModel n =>
-        c + (1 / 2) * (‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2)) =
+        c + (1 / 2) * (‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2)) =
         morseNormalForm hk c := by
       funext z
       exact (morseNormalForm_split hk c z).symm
     rw [← hmain]
     rw [fderiv_const_add]
     have hsub : DifferentiableAt ℝ (fun z : MorseModel n =>
-        ‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2) y := hdiff.sub hdiffNeg
+        ‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2) y := hdiff.sub hdiffNeg
     have hmul : fderiv ℝ (fun z : MorseModel n =>
-        (1 / 2 : ℝ) * (‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2)) y =
+        (1 / 2 : ℝ) * (‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2)) y =
         (1 / 2 : ℝ) • fderiv ℝ (fun z : MorseModel n =>
-          ‖posPart hk z‖ ^ 2 - ‖negPart hk z‖ ^ 2) y :=
+          ‖ModelCell.posPart hk z‖ ^ 2 - ‖ModelCell.negPart hk z‖ ^ 2) y :=
       fderiv_const_mul hsub (1 / 2 : ℝ)
     rw [hmul]
     congr 1
-    exact fderiv_sub (f := fun z : MorseModel n => ‖posPart hk z‖ ^ 2)
-      (g := fun z : MorseModel n => ‖negPart hk z‖ ^ 2)
+    exact fderiv_sub (f := fun z : MorseModel n => ‖ModelCell.posPart hk z‖ ^ 2)
+      (g := fun z : MorseModel n => ‖ModelCell.negPart hk z‖ ^ 2)
       (hf := hdiff) (hg := hdiffNeg)
   intro hzero
   have hw : fderiv ℝ (morseNormalForm hk c) y
-      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) = 0 := by
+      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y)) = 0 := by
     exact congrArg (fun L : MorseModel n →L[ℝ] ℝ =>
-      L (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y))) hzero
+      L (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y))) hzero
   rw [hfderiv] at hw
-  have hd : (fderiv ℝ (fun z : MorseModel n => ‖posPart hk z‖ ^ 2) y)
-      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) = 2 * ‖posPart hk y‖ ^ 2 :=
+  have hd : (fderiv ℝ (fun z : MorseModel n => ‖ModelCell.posPart hk z‖ ^ 2) y)
+      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y)) = 2 * ‖ModelCell.posPart hk y‖ ^ 2 :=
     fderiv_posPart_normSq_self hk y
-  have hdNeg : (fderiv ℝ (fun z : MorseModel n => ‖negPart hk z‖ ^ 2) y)
-      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) = 0 :=
+  have hdNeg : (fderiv ℝ (fun z : MorseModel n => ‖ModelCell.negPart hk z‖ ^ 2) y)
+      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y)) = 0 :=
     fderiv_negPart_normSq_zero_direction hk y
   rw [smul_apply] at hw
   rw [sub_apply] at hw
   rw [hd, hdNeg] at hw
-  have hw' : (1 / 2 : ℝ) * (2 * ‖posPart hk y‖ ^ 2) = 0 := by
+  have hw' : (1 / 2 : ℝ) * (2 * ‖ModelCell.posPart hk y‖ ^ 2) = 0 := by
     simpa using hw
   nlinarith only [hpos, hw']
 
 theorem fderiv_cap_negPart_zero_direction {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n) :
-    fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) y
-      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) = 0 := by
-  have hcapDiff : DifferentiableAt ℝ (smoothCap ε r δ) (‖negPart hk y‖ ^ 2) :=
+    fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) y
+      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y)) = 0 := by
+  have hcapDiff : DifferentiableAt ℝ (smoothCap ε r δ) (‖ModelCell.negPart hk y‖ ^ 2) :=
     (smoothCap_contDiff ε r δ).differentiable (by
       exact_mod_cast (ne_top_of_lt zero_lt_one).symm) |>.differentiableAt
-  have hinnerDiff : DifferentiableAt ℝ (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) y :=
+  have hinnerDiff : DifferentiableAt ℝ (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) y :=
     (contDiff_negPart_normSq hk).differentiable (by
       exact_mod_cast (ne_top_of_lt zero_lt_one).symm) |>.differentiableAt
-  have hcomp : fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) y =
-      (fderiv ℝ (smoothCap ε r δ) (‖negPart hk y‖ ^ 2)).comp
-        (fderiv ℝ (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) y) :=
-    fderiv_comp (x := y) (f := fun y : MorseModel n => ‖negPart hk y‖ ^ 2)
+  have hcomp : fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) y =
+      (fderiv ℝ (smoothCap ε r δ) (‖ModelCell.negPart hk y‖ ^ 2)).comp
+        (fderiv ℝ (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) y) :=
+    fderiv_comp (x := y) (f := fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2)
       (g := smoothCap ε r δ) (hg := hcapDiff) (hf := hinnerDiff)
   calc
-    fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) y
-        (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y))
-        = ((fderiv ℝ (smoothCap ε r δ) (‖negPart hk y‖ ^ 2)).comp
-            (fderiv ℝ (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) y))
-            (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) := by
+    fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) y
+        (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y))
+        = ((fderiv ℝ (smoothCap ε r δ) (‖ModelCell.negPart hk y‖ ^ 2)).comp
+            (fderiv ℝ (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) y))
+            (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y)) := by
           rw [hcomp]
     _ = 0 := by
           simp [fderiv_negPart_normSq_zero_direction hk y]
@@ -5215,53 +4642,53 @@ theorem fderiv_cap_negPart_zero_direction {n k : ℕ} (hk : k ≤ n) (ε r δ : 
 theorem fderiv_modelAttachedFunction_direction {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     (y : MorseModel n) :
     fderiv ℝ (modelAttachedFunction hk c ε r δ) y
-      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) = ‖posPart hk y‖ ^ 2 := by
-  have hdiffPos : DifferentiableAt ℝ (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) y :=
+      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y)) = ‖ModelCell.posPart hk y‖ ^ 2 := by
+  have hdiffPos : DifferentiableAt ℝ (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) y :=
     (contDiff_posPart_normSq hk).differentiable (by
       exact_mod_cast (ne_top_of_lt zero_lt_one).symm) |>.differentiableAt
   have hdiffCap : DifferentiableAt ℝ (fun y : MorseModel n =>
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2)) y :=
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) y :=
     ((smoothCap_contDiff ε r δ).comp (contDiff_negPart_normSq hk)).differentiable (by
       exact_mod_cast (ne_top_of_lt zero_lt_one).symm) |>.differentiableAt
   have hderiv : fderiv ℝ (modelAttachedFunction hk c ε r δ) y =
-      (1 / 2 : ℝ) • (fderiv ℝ (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) y -
-        fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) y) := by
+      (1 / 2 : ℝ) • (fderiv ℝ (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) y -
+        fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) y) := by
     unfold modelAttachedFunction
     rw [fderiv_const_add]
     rw [fderiv_const_mul]
     · exact congrArg (fun L : MorseModel n →L[ℝ] ℝ => (1 / 2 : ℝ) • L)
-        (fderiv_sub (f := fun y : MorseModel n => ‖posPart hk y‖ ^ 2)
-          (g := fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2))
+        (fderiv_sub (f := fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2)
+          (g := fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))
           (hf := hdiffPos) (hg := hdiffCap))
     · exact hdiffPos.sub hdiffCap
   calc
     fderiv ℝ (modelAttachedFunction hk c ε r δ) y
-        (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y))
-        = ((1 / 2 : ℝ) • (fderiv ℝ (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) y -
-            fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) y))
-            (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) := by
+        (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y))
+        = ((1 / 2 : ℝ) • (fderiv ℝ (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) y -
+            fderiv ℝ (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) y))
+            (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y)) := by
           rw [hderiv]
-    _ = ‖posPart hk y‖ ^ 2 := by
+    _ = ‖ModelCell.posPart hk y‖ ^ 2 := by
           simp [fderiv_posPart_normSq_self hk y, fderiv_cap_negPart_zero_direction hk ε r δ y]
 
 theorem fderiv_modelAttachedFunction_ne_zero {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (y : MorseModel n)
     (hy : modelAttachedFunction hk c ε r δ y = c) :
     fderiv ℝ (modelAttachedFunction hk c ε r δ) y ≠ 0 := by
-  have hpos : 0 < ‖posPart hk y‖ ^ 2 := by
-    have hcap : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
-      smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hδ0 hδr
-    have hmain : ‖posPart hk y‖ ^ 2 = smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+  have hpos : 0 < ‖ModelCell.posPart hk y‖ ^ 2 := by
+    have hcap : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
+      smoothCap_pos (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hδ0 hδr
+    have hmain : ‖ModelCell.posPart hk y‖ ^ 2 = smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       have hf : modelAttachedFunction hk c ε r δ y = c + (1 / 2) *
-          (‖posPart hk y‖ ^ 2 - smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := rfl
+          (‖ModelCell.posPart hk y‖ ^ 2 - smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := rfl
       nlinarith only [hy, hf]
     rw [hmain]
     exact hcap
   intro h
   have hw : fderiv ℝ (modelAttachedFunction hk c ε r δ) y
-      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y)) = 0 := by
+      (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y)) = 0 := by
     exact congrArg (fun L : MorseModel n →L[ℝ] ℝ =>
-      L (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (posPart hk y))) h
+      L (recombine hk (0 : EuclideanSpace ℝ (Fin k)) (ModelCell.posPart hk y))) h
   rw [fderiv_modelAttachedFunction_direction hk c ε r δ y] at hw
   nlinarith only [hw, hpos]
 
@@ -5374,7 +4801,7 @@ theorem continuous_ballCellAttachmentMap {n k : ℕ} (hk : k ≤ n) (c ε R : �
       fun y => spineMap hk y.1 := by
     funext y
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2
     (h.congr fun y => (congrFun hcomp y).symm)
 
 theorem continuous_ballCellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε)
@@ -5384,7 +4811,7 @@ theorem continuous_ballCellAttachmentInclusion {n k : ℕ} (hk : k ≤ n) (c ε 
       fun z : ballLowerUnion hk c ε R => (z : MorseModel n) := by
     funext z
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2
     ((continuous_subtype_val : Continuous (fun z : ballLowerUnion hk c ε R => (z : MorseModel n))).congr
       fun z => (congrFun hcomp z).symm)
 
@@ -5401,7 +4828,7 @@ theorem continuous_ballCellRetractionHomotopyFun {n k : ℕ} (hk : k ≤ n) (c �
       fun p => cellRetractionStep hk (p.1 : ℝ) p.2.1 := by
     funext p
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2
     (h.congr fun p => (congrFun hcomp p).symm)
 
 theorem continuous_ballCellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ)
@@ -5417,14 +4844,14 @@ theorem continuous_ballCellInclusionStepFun {n k : ℕ} (hk : k ≤ n) (c ε R :
       fun p => cellRetractionStep hk (p.1 : ℝ) p.2.1 := by
     funext p
     rfl
-  exact (Topology.IsInducing.subtypeVal.continuous_iff).2
+  exact (Topology.IsEmbedding.subtypeVal.continuous_iff).2
     (h.congr fun p => (congrFun hcomp p).symm)
 
-private noncomputable def ballCellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε) :
+noncomputable def ballCellAttachmentMapC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε) :
     C(ballUpperSublevel hk c ε R, ballLowerUnion hk c ε R) :=
   ⟨ballCellAttachmentMap hk c ε R hε, continuous_ballCellAttachmentMap hk c ε R hε⟩
 
-private noncomputable def ballCellAttachmentInclusionC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε)
+noncomputable def ballCellAttachmentInclusionC {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε)
     (hR : Real.sqrt (2 * ε) ≤ R) : C(ballLowerUnion hk c ε R, ballUpperSublevel hk c ε R) :=
   ⟨ballCellAttachmentInclusion hk c ε R hε hR, continuous_ballCellAttachmentInclusion hk c ε R hε hR⟩
 
@@ -5483,7 +4910,9 @@ def ballAttachMap {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 ≤ ε) (hR
 noncomputable def ballCellAdjunctionHomeo {n k : ℕ} (hk : k ≤ n) (c ε R : ℝ) (hε : 0 < ε)
     (hR : Real.sqrt (2 * ε) ≤ R) :
     CellAdjunctionSpace k (ballAttachMap hk c ε R (le_of_lt hε) hR) ≃ₜ ballLowerUnion hk c ε R := by
-  refine cellAdjunctionHomeomorphUnionImage (n := k) (φ := ballAttachMap hk c ε R (le_of_lt hε) hR)
+  refine cellAdjunctionHomeomorphUnionImage (n := k)
+    (X₀ := {y : MorseModel n | y ∈ sublevel (morseNormalForm hk c) (c - ε) ∧ morseNorm n y ≤ R})
+    (φ := ballAttachMap hk c ε R (le_of_lt hε) hR)
     (c := fun x : ClosedCell k => cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)))
     ?hφ ?hc ?hcont ?hinterior ?hclosed
   · intro b
@@ -5507,226 +4936,28 @@ noncomputable def ballCellAttachmentModel {n k : ℕ} (hk : k ≤ n) (c ε R : �
   (ballCellAttachmentHomotopyEquiv hk c ε R hε hR).trans
     (ballCellAdjunctionHomeo hk c ε R hε hR).symm.toHomotopyEquiv
 
-theorem exists_reindexEquiv {n k : ℕ} (hk : k ≤ n) (w : Fin n → ℝ)
-    (hw : ∀ i, w i = -1 ∨ w i = 1) (hcard : {i : Fin n | w i < 0}.ncard = k) :
-    ∃ σe : Fin n ≃ Fin n,
-      (∀ i : Fin k, w (σe (negIdx hk i)) = -1) ∧
-      (∀ j : Fin (n - k), w (σe (posIdx hk j)) = 1) := by
-  let negs : Finset (Fin n) := Finset.univ.filter (fun i => w i = -1)
-  let poss : Finset (Fin n) := Finset.univ.filter (fun i => w i = 1)
-  have hneg_card : negs.card = k := by
-    have hset : {i : Fin n | w i < 0} = {i : Fin n | w i = -1} := by
-      ext i
-      constructor
-      · intro hi
-        rcases hw i with h | h
-        · exact h
-        · exfalso
-          norm_num [h] at hi
-      · intro hi
-        change w i < 0
-        rw [hi]
-        norm_num
-    have hcard' : ({i : Fin n | w i = -1} : Set (Fin n)).ncard = k := by
-      simpa [hset] using hcard
-    have hto : ({i : Fin n | w i = -1} : Set (Fin n)).toFinset = negs := by
-      ext i
-      simp [negs]
-    have hncard := Set.ncard_eq_toFinset_card ({i : Fin n | w i = -1} : Set (Fin n)) (Set.toFinite _)
-    have hto' : (Set.toFinite ({i : Fin n | w i = -1} : Set (Fin n))).toFinset = negs := by
-      ext i
-      simp [negs]
-    rw [← hto']
-    exact hncard.symm.trans hcard'
-  have hdisj : Disjoint negs poss := by
-    rw [Finset.disjoint_left]
-    intro i hi hp
-    have h1 : w i = -1 := (Finset.mem_filter.mp hi).2
-    have h2 : w i = 1 := (Finset.mem_filter.mp hp).2
-    linarith
-  have hpos_card : poss.card = n - k := by
-    have hunion : negs ∪ poss = Finset.univ := by
-      ext i
-      rcases hw i with h | h
-      · simp [negs, poss, h]
-      · simp [negs, poss, h]
-    have hcard' : negs.card + poss.card = n := by
-      rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ, Fintype.card_fin]
-    omega
-  let e0 : Sum (Fin k) (Fin (n - k)) ≃ Fin n :=
-    { toFun := Sum.elim (negIdx hk) (posIdx hk)
-      invFun := fun z => if h : z.val < k then Sum.inl ⟨z.val, h⟩ else Sum.inr ⟨z.val - k, by
-        have hkle : k ≤ z.val := le_of_not_gt h
-        have hz : z.val < n := z.isLt
-        omega⟩
-      left_inv := by
-        intro s
-        cases s with
-        | inl i => simp [negIdx]
-        | inr j => simp [posIdx]
-      right_inv := by
-        intro z
-        by_cases h : z.val < k
-        · simp [h, negIdx]
-        · apply Fin.ext
-          simp [h, posIdx]
-          omega }
-  let e1 : Sum (Fin k) (Fin (n - k)) ≃ Fin n :=
-    { toFun := Sum.elim (fun i : Fin k => ((negs.orderIsoOfFin hneg_card) i : Fin n))
-        (fun j : Fin (n - k) => ((poss.orderIsoOfFin hpos_card) j : Fin n))
-      invFun := fun z => if h : z ∈ negs then
-          Sum.inl ((negs.orderIsoOfFin hneg_card).symm ⟨z, h⟩)
-        else
-          Sum.inr ((poss.orderIsoOfFin hpos_card).symm ⟨z, by
-            have hne : w z ≠ -1 := by
-              intro hz
-              exact h (by simp [negs, hz])
-            rcases hw z with hwz | hwz
-            · exact (hne hwz).elim
-            · simp [poss, hwz]⟩)
-      left_inv := by
-        intro s
-        cases s with
-        | inl i =>
-            have hmem : ((negs.orderIsoOfFin hneg_card) i : Fin n) ∈ negs :=
-              ((negs.orderIsoOfFin hneg_card) i).2
-            have hmem' : negs.orderEmbOfFin hneg_card i ∈ negs := by
-              rw [← Finset.coe_orderIsoOfFin_apply]
-              exact hmem
-            dsimp
-            rw [dite_eq_left hmem']
-            apply congrArg Sum.inl
-            exact (negs.orderIsoOfFin hneg_card).symm_apply_apply i
-        | inr j =>
-            have hmem : ((poss.orderIsoOfFin hpos_card) j : Fin n) ∈ poss :=
-              ((poss.orderIsoOfFin hpos_card) j).2
-            have hnot : ((poss.orderIsoOfFin hpos_card) j : Fin n) ∉ negs := by
-              exact (Finset.disjoint_left.mp (Disjoint.symm hdisj)) hmem
-            have hnot' : poss.orderEmbOfFin hpos_card j ∉ negs := by
-              rw [← Finset.coe_orderIsoOfFin_apply]
-              exact hnot
-            dsimp
-            rw [dite_eq_right hnot']
-            apply congrArg Sum.inr
-            calc
-              (poss.orderIsoOfFin hpos_card).symm ⟨poss.orderEmbOfFin hpos_card j, _⟩ =
-                  (poss.orderIsoOfFin hpos_card).symm ((poss.orderIsoOfFin hpos_card) j) := by
-                    apply congrArg (poss.orderIsoOfFin hpos_card).symm
-                    apply Subtype.ext
-                    rfl
-              _ = j := (poss.orderIsoOfFin hpos_card).symm_apply_apply j
-      right_inv := by
-        intro z
-        by_cases h : z ∈ negs
-        · dsimp
-          rw [dite_eq_left h]
-          exact congrArg (fun w : negs => (w : Fin n))
-            ((negs.orderIsoOfFin hneg_card).apply_symm_apply ⟨z, h⟩)
-        · have hposs' : z ∈ poss := by
-            have hne : w z ≠ -1 := by
-              intro hz
-              exact h (by simp [negs, hz])
-            rcases hw z with hwz | hwz
-            · exact (hne hwz).elim
-            · simp [poss, hwz]
-          dsimp
-          rw [dite_eq_right h]
-          exact congrArg (fun w : poss => (w : Fin n))
-            ((poss.orderIsoOfFin hpos_card).apply_symm_apply ⟨z, hposs'⟩) }
-  refine ⟨e0.symm.trans e1, ?_, ?_⟩
-  · intro i
-    have hz : e0.symm (negIdx hk i) = Sum.inl i := by
-      dsimp [e0]
-      simp [negIdx]
-    change w (e1 (e0.symm (negIdx hk i))) = -1
-    rw [hz]
-    change w ((negs.orderIsoOfFin hneg_card) i : Fin n) = -1
-    exact (Finset.mem_filter.mp ((negs.orderIsoOfFin hneg_card) i).2).2
-  · intro j
-    have hz : e0.symm (posIdx hk j) = Sum.inr j := by
-      dsimp [e0]
-      simp [posIdx]
-    change w (e1 (e0.symm (posIdx hk j))) = 1
-    rw [hz]
-    change w ((poss.orderIsoOfFin hpos_card) j : Fin n) = 1
-    exact (Finset.mem_filter.mp ((poss.orderIsoOfFin hpos_card) j).2).2
-
-theorem w_sum_reindexed {n k : ℕ} (hk : k ≤ n) (w : Fin n → ℝ)
-    (σe : Fin n ≃ Fin n) (hwneg : ∀ i : Fin k, w (σe (negIdx hk i)) = -1)
-    (hwpos : ∀ j : Fin (n - k), w (σe (posIdx hk j)) = 1) (y : MorseModel n) :
-    (∑ i : Fin n, w i * (y (σe.symm i)) ^ 2) =
-      (∑ i : Fin k, - (y (negIdx hk i)) ^ 2) + (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) := by
-  calc
-    (∑ i : Fin n, w i * (y (σe.symm i)) ^ 2)
-        = ∑ j : Fin n, w (σe j) * (y j) ^ 2 := by
-          symm
-          exact Fintype.sum_equiv σe
-            (fun j : Fin n => w (σe j) * (y j) ^ 2)
-            (fun i : Fin n => w i * (y (σe.symm i)) ^ 2)
-            (by intro j; simp)
-    _ = (∑ i : Fin k, - (y (negIdx hk i)) ^ 2) + (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) := by
-      rw [sum_split_fin hk (fun j : Fin n => w (σe j) * (y j) ^ 2)]
-      congr 1
-      · apply Finset.sum_congr rfl
-        intro i hi
-        rw [hwneg i]
-        ring
-      · apply Finset.sum_congr rfl
-        intro j hj
-        rw [hwpos j]
-        simp
-
-def addHomeo (n : ℕ) (a : MorseModel n) : MorseModel n ≃ₜ MorseModel n where
-  toFun := fun z => a + z
-  invFun := fun z => z - a
-  left_inv := by intro z; simp
-  right_inv := by intro z; simp
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
-
-def reindexHomeo {n : ℕ} (σe : Fin n ≃ Fin n) : MorseModel n ≃ₜ MorseModel n where
-  toFun := fun y => y ∘ σe.symm
-  invFun := fun y => y ∘ σe
-  left_inv := by
-    intro y
-    funext i
-    simp
-  right_inv := by
-    intro y
-    funext i
-    simp
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
-
-theorem supNorm_le_morseNorm {n : ℕ} (y : MorseModel n) : ‖y‖ ≤ morseNorm n y := by
-  rw [Pi.norm_def]
-  exact_mod_cast (Finset.sup_le (s := Finset.univ) (f := fun i : Fin n => ‖y i‖₊)
-    (a := ⟨morseNorm n y, norm_nonneg _⟩) (by
-      intro i hi
-      exact PiLp.norm_apply_le (x := (WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n))) i))
-
 noncomputable def modelSharpUnionBound (ε r : ℝ) (t : ℝ) : ℝ :=
   max (r ^ 2) (t - 2 * ε)
 
 noncomputable def modelSharpUnionRound {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    ((Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) /
-        modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2))) • posPart hk y)
+  recombine hk (ModelCell.negPart hk y)
+    ((Real.sqrt (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) /
+        modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2))) • ModelCell.posPart hk y)
 
 theorem modelSharpUnionRound_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
-    negPart hk (modelSharpUnionRound hk ε r δ y) = negPart hk y := by
+    ModelCell.negPart hk (modelSharpUnionRound hk ε r δ y) = ModelCell.negPart hk y := by
   dsimp [modelSharpUnionRound]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem morseNorm_lt_of_mem_attached_negPart_lt {n k : ℕ} (hk : k ≤ n) (ε r δ R : ℝ)
     (hε : 0 ≤ ε) (hδ0 : 0 < δ) (hεr' : Real.sqrt (2 * ε + 2 * r ^ 2) < R / 2)
     (hRpos : 0 < R) {y : MorseModel n} (hy : y ∈ modelAttachedRegion hk ε r δ)
-    (hneg : ‖negPart hk y‖ < R / 2) :
+    (hneg : ‖ModelCell.negPart hk y‖ < R / 2) :
     morseNorm n y < R := by
-  have ht : ‖negPart hk y‖ ^ 2 < (R / 2) ^ 2 := by
-    have habs : |‖negPart hk y‖| < |R / 2| := by
-      rw [abs_of_nonneg (norm_nonneg (negPart hk y)), abs_of_nonneg (by nlinarith only [hRpos] : 0 ≤ R / 2)]
+  have ht : ‖ModelCell.negPart hk y‖ ^ 2 < (R / 2) ^ 2 := by
+    have habs : |‖ModelCell.negPart hk y‖| < |R / 2| := by
+      rw [abs_of_nonneg (norm_nonneg (ModelCell.negPart hk y)), abs_of_nonneg (by nlinarith only [hRpos] : 0 ≤ R / 2)]
       exact hneg
     exact sq_lt_sq.mpr habs
   have hle1 : r ^ 2 ≤ (R / 2) ^ 2 := by
@@ -5739,16 +4970,16 @@ theorem morseNorm_lt_of_mem_attached_negPart_lt {n k : ℕ} (hk : k ≤ n) (ε r
         exact sq_lt_sq.mpr habs
       simpa [Real.sq_sqrt (by positivity : 0 ≤ 2 * ε + 2 * r ^ 2)] using hsc
     nlinarith only [h1, hε, sq_nonneg r]
-  have hsc : smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤ (R / 2) ^ 2 := by
+  have hsc : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤ (R / 2) ^ 2 := by
     exact le_trans (smoothCap_le_max hε hδ0) (max_le hle1 (le_of_lt ht))
-  have hpos : ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+  have hpos : ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
     dsimp [modelAttachedRegion] at hy
     exact hy
-  have hnorm : morseNorm n y ^ 2 = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := by
+  have hnorm : morseNorm n y ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2 := by
     calc
-      morseNorm n y ^ 2 = morseNorm n (recombine hk (negPart hk y) (posPart hk y)) ^ 2 := by
+      morseNorm n y ^ 2 = morseNorm n (recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y)) ^ 2 := by
         rw [recombine_decompose hk y]
-      _ = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)
+      _ = ‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2 := morseNorm_sq_recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y)
   have hsq : morseNorm n y ^ 2 < (R / 2) ^ 2 + (R / 2) ^ 2 := by
     nlinarith only [hnorm, hpos, hsc, ht]
   have hsq' : morseNorm n y ^ 2 < R ^ 2 := by nlinarith only [hsq, hRpos]
@@ -5758,14 +4989,14 @@ theorem morseNorm_lt_of_mem_attached_negPart_lt {n k : ℕ} (hk : k ≤ n) (ε r
 
 noncomputable def modelSharpUnionUnround {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    ((Real.sqrt (modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) /
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2))) • posPart hk y)
+  recombine hk (ModelCell.negPart hk y)
+    ((Real.sqrt (modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) /
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))) • ModelCell.posPart hk y)
 
 theorem modelSharpUnionUnround_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n) :
-    negPart hk (modelSharpUnionUnround hk ε r δ y) = negPart hk y := by
+    ModelCell.negPart hk (modelSharpUnionUnround hk ε r δ y) = ModelCell.negPart hk y := by
   dsimp [modelSharpUnionUnround]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelSharpUnionBound_pos {ε r t : ℝ} (hr : r ≠ 0) : 0 < modelSharpUnionBound ε r t := by
   dsimp [modelSharpUnionBound]
@@ -5773,29 +5004,29 @@ theorem modelSharpUnionBound_pos {ε r t : ℝ} (hr : r ≠ 0) : 0 < modelSharpU
 
 theorem modelSharpUnionRound_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (y : MorseModel n) :
-    ‖posPart hk (modelSharpUnionRound hk ε r δ y)‖ ^ 2 =
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) *
-        ‖posPart hk y‖ ^ 2 := by
+    ‖ModelCell.posPart hk (modelSharpUnionRound hk ε r δ y)‖ ^ 2 =
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) *
+        ‖ModelCell.posPart hk y‖ ^ 2 := by
   dsimp [modelSharpUnionRound]
   rw [posPart_recombine]
   rw [norm_smul]
   rw [Real.norm_eq_abs]
-  have hsc : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
-  have hB : 0 < modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) :=
+  have hsc : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
+  have hB : 0 < modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) :=
     modelSharpUnionBound_pos (hr := by
       intro h
       rw [h] at hδr
       nlinarith only [hδ0, hδr])
   rw [abs_of_nonneg (Real.sqrt_nonneg _)]
   rw [mul_pow]
-  rw [Real.sq_sqrt (by positivity : 0 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) /
-    modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2))]
+  rw [Real.sq_sqrt (by positivity : 0 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) /
+    modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2))]
 
 theorem modelSharpUnionUnround_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0) (y : MorseModel n) :
-    ‖posPart hk (modelSharpUnionUnround hk ε r δ y)‖ ^ 2 =
-      modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-        ‖posPart hk y‖ ^ 2 := by
+    ‖ModelCell.posPart hk (modelSharpUnionUnround hk ε r δ y)‖ ^ 2 =
+      modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+        ‖ModelCell.posPart hk y‖ ^ 2 := by
   dsimp [modelSharpUnionUnround]
   rw [posPart_recombine]
   rw [norm_smul]
@@ -5814,60 +5045,60 @@ theorem modelSharpUnionRound_mem_attached {n k : ℕ} (hk : k ≤ n) (c ε r δ 
   dsimp [modelAttachedRegion]
   rw [modelSharpUnionRound_posPart_norm_sq hk ε r δ hδ0 hδr y]
   dsimp [modelSharpUnionRound]
-  rw [negPart_recombine]
-  have hB : ‖posPart hk y‖ ^ 2 ≤ modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
+  have hB : ‖ModelCell.posPart hk y‖ ^ 2 ≤ modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
     rcases hy with hl | hh
     · have hf : morseNormalForm hk c y ≤ c - ε := by simpa [sublevel] using hl
       rw [morseNormalForm_split] at hf
       dsimp [modelSharpUnionBound]
-      exact le_trans (by nlinarith) (le_max_right (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε))
+      exact le_trans (by nlinarith) (le_max_right (r ^ 2) (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε))
     · rcases hh with ⟨hp, hn⟩
       dsimp [modelSharpUnionBound]
-      exact le_trans hp (le_max_left (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε))
-  have hsc_pos : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
-  have hB_pos : 0 < modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
+      exact le_trans hp (le_max_left (r ^ 2) (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε))
+  have hsc_pos : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
+  have hB_pos : 0 < modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
     exact modelSharpUnionBound_pos (hr := by
       intro h
       rw [h] at hδr
       nlinarith only [hδ0, hδr])
-  have hmain : smoothCap ε r δ (‖negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) *
-      ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-    have hle' : ‖posPart hk y‖ ^ 2 / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) ≤ 1 :=
+  have hmain : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) *
+      ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+    have hle' : ‖ModelCell.posPart hk y‖ ^ 2 / modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) ≤ 1 :=
       (div_le_one hB_pos).2 hB
     calc
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) *
-          ‖posPart hk y‖ ^ 2
-          = smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-            (‖posPart hk y‖ ^ 2 / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2)) := by ring
-      _ ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) * 1 :=
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) *
+          ‖ModelCell.posPart hk y‖ ^ 2
+          = smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+            (‖ModelCell.posPart hk y‖ ^ 2 / modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2)) := by ring
+      _ ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) * 1 :=
         mul_le_mul_of_nonneg_left hle' (le_of_lt hsc_pos)
-      _ = smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by ring
+      _ = smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by ring
   exact hmain
 
 theorem modelSharpUnionUnround_posPart_le_bound {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2)
     {y : MorseModel n} (hy : y ∈ modelAttachedRegion hk ε r δ) :
-    ‖posPart hk (modelSharpUnionUnround hk ε r δ y)‖ ^ 2 ≤
-      modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
+    ‖ModelCell.posPart hk (modelSharpUnionUnround hk ε r δ y)‖ ^ 2 ≤
+      modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
   rw [modelSharpUnionUnround_posPart_norm_sq hk ε r δ hδ0 hδr
     (by intro h; rw [h] at hδr; nlinarith only [hδ0, hδr]) y]
   dsimp [modelAttachedRegion] at hy
-  have hB_pos : 0 < modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
+  have hB_pos : 0 < modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
     exact modelSharpUnionBound_pos (hr := by
       intro h
       rw [h] at hδr
       nlinarith only [hδ0, hδr])
-  have hsc_pos : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
-  have hle' : ‖posPart hk y‖ ^ 2 / smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤ 1 := by
+  have hsc_pos : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
+  have hle' : ‖ModelCell.posPart hk y‖ ^ 2 / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤ 1 := by
     exact (div_le_one hsc_pos).2 hy
   calc
-    modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-        ‖posPart hk y‖ ^ 2
-        = modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) *
-          (‖posPart hk y‖ ^ 2 / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := by ring
-    _ ≤ modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) * 1 :=
+    modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+        ‖ModelCell.posPart hk y‖ ^ 2
+        = modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) *
+          (‖ModelCell.posPart hk y‖ ^ 2 / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := by ring
+    _ ≤ modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) * 1 :=
       mul_le_mul_of_nonneg_left hle' (le_of_lt hB_pos)
-    _ = modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by ring
+    _ = modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by ring
 
 theorem modelSharpUnionUnround_mem_sharpUnion {n k : ℕ} (hk : k ≤ n) (c ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2)
@@ -5875,17 +5106,17 @@ theorem modelSharpUnionUnround_mem_sharpUnion {n k : ℕ} (hk : k ≤ n) (c ε r
     modelSharpUnionUnround hk ε r δ y ∈
       (sublevel (morseNormalForm hk c) (c - ε) : Set (MorseModel n)) ∪ modelHandle hk ε r := by
   let z : MorseModel n := modelSharpUnionUnround hk ε r δ y
-  have hpos_le : ‖posPart hk z‖ ^ 2 ≤ modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
+  have hpos_le : ‖ModelCell.posPart hk z‖ ^ 2 ≤ modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
     simpa [z] using modelSharpUnionUnround_posPart_le_bound hk ε r δ hδ0 hδr hy
-  have hneg_eq : ‖negPart hk z‖ ^ 2 = ‖negPart hk y‖ ^ 2 := by
+  have hneg_eq : ‖ModelCell.negPart hk z‖ ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 := by
     dsimp [z, modelSharpUnionUnround]
-    rw [negPart_recombine]
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
   by_cases hl : z ∈ sublevel (morseNormalForm hk c) (c - ε)
   · exact Or.inl hl
   · right
     constructor
-    · change ‖posPart hk z‖ ^ 2 ≤ r ^ 2
-      have hposgt : ‖negPart hk y‖ ^ 2 - 2 * ε < ‖posPart hk z‖ ^ 2 := by
+    · change ‖ModelCell.posPart hk z‖ ^ 2 ≤ r ^ 2
+      have hposgt : ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε < ‖ModelCell.posPart hk z‖ ^ 2 := by
         have hmem : ¬ (z ∈ sublevel (morseNormalForm hk c) (c - ε)) := hl
         have hf : ¬ morseNormalForm hk c z ≤ c - ε := by
           intro hh
@@ -5893,19 +5124,19 @@ theorem modelSharpUnionUnround_mem_sharpUnion {n k : ℕ} (hk : k ≤ n) (c ε r
         have hnot : c - ε < morseNormalForm hk c z := lt_of_not_ge hf
         rw [morseNormalForm_split] at hnot
         nlinarith
-      have hmax : modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) ≠ ‖negPart hk y‖ ^ 2 - 2 * ε := by
+      have hmax : modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) ≠ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
         intro hh
-        have : ‖posPart hk z‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε := by simpa [hh] using hpos_le
+        have : ‖ModelCell.posPart hk z‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by simpa [hh] using hpos_le
         nlinarith
-      have hnotle : modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) = r ^ 2 := by
+      have hnotle : modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) = r ^ 2 := by
         dsimp [modelSharpUnionBound]
         exact max_eq_left (by
           by_contra hh
-          have : max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) = ‖negPart hk y‖ ^ 2 - 2 * ε :=
+          have : max (r ^ 2) (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε :=
             max_eq_right (le_of_lt (lt_of_not_ge hh))
           exact hmax this)
       exact le_trans (by simpa [hnotle] using hpos_le) (le_of_eq hnotle)
-    · change ‖negPart hk z‖ ^ 2 ≤ ‖posPart hk z‖ ^ 2 + 2 * ε
+    · change ‖ModelCell.negPart hk z‖ ^ 2 ≤ ‖ModelCell.posPart hk z‖ ^ 2 + 2 * ε
       rw [hneg_eq]
       have hnot : c - ε < morseNormalForm hk c z := by
         have hmem : ¬ (z ∈ sublevel (morseNormalForm hk c) (c - ε)) := hl
@@ -5914,7 +5145,7 @@ theorem modelSharpUnionUnround_mem_sharpUnion {n k : ℕ} (hk : k ≤ n) (c ε r
           exact hmem (by simpa [sublevel] using hh)
         exact lt_of_not_ge hf
       rw [morseNormalForm_split] at hnot
-      have hineq : ‖negPart hk y‖ ^ 2 < ‖posPart hk z‖ ^ 2 + 2 * ε := by
+      have hineq : ‖ModelCell.negPart hk y‖ ^ 2 < ‖ModelCell.posPart hk z‖ ^ 2 + 2 * ε := by
         nlinarith
       exact le_of_lt hineq
 
@@ -5933,7 +5164,7 @@ private lemma sqrt_div_mul_sqrt_div (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
 theorem modelSharpUnionRound_unround {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) {z : MorseModel n} :
     modelSharpUnionRound hk ε r δ (modelSharpUnionUnround hk ε r δ z) = z := by
-  let t : ℝ := ‖negPart hk z‖ ^ 2
+  let t : ℝ := ‖ModelCell.negPart hk z‖ ^ 2
   let sc : ℝ := smoothCap ε r δ t
   let B : ℝ := modelSharpUnionBound ε r t
   have hsc : 0 < sc := by
@@ -5947,9 +5178,9 @@ theorem modelSharpUnionRound_unround {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
       nlinarith only [hδ0, hδr])
   calc
     modelSharpUnionRound hk ε r δ (modelSharpUnionUnround hk ε r δ z)
-        = recombine hk (negPart hk z) (posPart hk z) := by
+        = recombine hk (ModelCell.negPart hk z) (ModelCell.posPart hk z) := by
           dsimp [modelSharpUnionRound, modelSharpUnionUnround, sc, B, t]
-          rw [negPart_recombine, posPart_recombine]
+          rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
           congr 1
           rw [smul_smul]
           rw [sqrt_div_mul_sqrt_div sc B hsc hB]
@@ -5959,7 +5190,7 @@ theorem modelSharpUnionRound_unround {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
 theorem modelSharpUnionUnround_round {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) {y : MorseModel n} :
     modelSharpUnionUnround hk ε r δ (modelSharpUnionRound hk ε r δ y) = y := by
-  let t : ℝ := ‖negPart hk y‖ ^ 2
+  let t : ℝ := ‖ModelCell.negPart hk y‖ ^ 2
   let sc : ℝ := smoothCap ε r δ t
   let B : ℝ := modelSharpUnionBound ε r t
   have hsc : 0 < sc := by
@@ -5973,9 +5204,9 @@ theorem modelSharpUnionUnround_round {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
       nlinarith only [hδ0, hδr])
   calc
     modelSharpUnionUnround hk ε r δ (modelSharpUnionRound hk ε r δ y)
-        = recombine hk (negPart hk y) (posPart hk y) := by
+        = recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y) := by
           dsimp [modelSharpUnionUnround, modelSharpUnionRound, sc, B, t]
-          rw [negPart_recombine, posPart_recombine]
+          rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
           congr 1
           rw [smul_smul]
           rw [sqrt_div_mul_sqrt_div B sc hB hsc]
@@ -5984,20 +5215,20 @@ theorem modelSharpUnionUnround_round {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
 
 theorem modelSharpUnionRound_eq_self_of_negPart_large {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ)
-    {y : MorseModel n} (ht : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2) :
+    {y : MorseModel n} (ht : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2) :
     modelSharpUnionRound hk ε r δ y = y := by
-  have hsc : smoothCap ε r δ (‖negPart hk y‖ ^ 2) = ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hsc : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     exact smoothCap_upper hδ0 ht
-  have hB : modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) = ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hB : modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     dsimp [modelSharpUnionBound]
     exact max_eq_right (by nlinarith only [ht, hδ0])
   calc
-    modelSharpUnionRound hk ε r δ y = recombine hk (negPart hk y) (posPart hk y) := by
+    modelSharpUnionRound hk ε r δ y = recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y) := by
       dsimp [modelSharpUnionRound]
       rw [hsc, hB]
       congr 1
-      have hne : ‖negPart hk y‖ ^ 2 - 2 * ε ≠ 0 := by nlinarith only [ht, hδ0]
-      have hratio : (‖negPart hk y‖ ^ 2 - 2 * ε) / (‖negPart hk y‖ ^ 2 - 2 * ε) = 1 := by
+      have hne : ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε ≠ 0 := by nlinarith only [ht, hδ0]
+      have hratio : (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) / (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) = 1 := by
         field_simp [hne]
       rw [hratio, Real.sqrt_one]
       simp
@@ -6005,20 +5236,20 @@ theorem modelSharpUnionRound_eq_self_of_negPart_large {n k : ℕ} (hk : k ≤ n)
 
 theorem modelSharpUnionUnround_eq_self_of_negPart_large {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ)
-    {y : MorseModel n} (ht : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2) :
+    {y : MorseModel n} (ht : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2) :
     modelSharpUnionUnround hk ε r δ y = y := by
-  have hsc : smoothCap ε r δ (‖negPart hk y‖ ^ 2) = ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hsc : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     exact smoothCap_upper hδ0 ht
-  have hB : modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) = ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hB : modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     dsimp [modelSharpUnionBound]
     exact max_eq_right (by nlinarith only [ht, hδ0])
   calc
-    modelSharpUnionUnround hk ε r δ y = recombine hk (negPart hk y) (posPart hk y) := by
+    modelSharpUnionUnround hk ε r δ y = recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y) := by
       dsimp [modelSharpUnionUnround]
       rw [hsc, hB]
       congr 1
-      have hne : ‖negPart hk y‖ ^ 2 - 2 * ε ≠ 0 := by nlinarith only [ht, hδ0]
-      have hratio : (‖negPart hk y‖ ^ 2 - 2 * ε) / (‖negPart hk y‖ ^ 2 - 2 * ε) = 1 := by
+      have hne : ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε ≠ 0 := by nlinarith only [ht, hδ0]
+      have hratio : (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) / (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) = 1 := by
         field_simp [hne]
       rw [hratio, Real.sqrt_one]
       simp
@@ -6029,9 +5260,9 @@ theorem modelSharpUnionRound_eq_self_of_deep {n k : ℕ} (hk : k ≤ n) (c ε r 
     {y : MorseModel n} (hη : r ^ 2 + δ ≤ 2 * η)
     (hy : morseNormalForm hk c y ≤ c - ε - η) :
     modelSharpUnionRound hk ε r δ y = y := by
-  have ht : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2 := by
+  have ht : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [morseNormalForm_split] at hy
-    have h : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε - 2 * η := by nlinarith
+    have h : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε - 2 * η := by nlinarith
     nlinarith only [h, hη]
   exact modelSharpUnionRound_eq_self_of_negPart_large hk ε r δ hδ0 ht
 
@@ -6040,9 +5271,9 @@ theorem modelSharpUnionUnround_eq_self_of_deep {n k : ℕ} (hk : k ≤ n) (c ε 
     {y : MorseModel n} (hη : r ^ 2 + δ ≤ 2 * η)
     (hy : morseNormalForm hk c y ≤ c - ε - η) :
     modelSharpUnionUnround hk ε r δ y = y := by
-  have ht : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2 := by
+  have ht : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2 := by
     rw [morseNormalForm_split] at hy
-    have h : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε - 2 * η := by nlinarith
+    have h : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε - 2 * η := by nlinarith
     nlinarith only [h, hη]
   exact modelSharpUnionUnround_eq_self_of_negPart_large hk ε r δ hδ0 ht
 
@@ -6051,51 +5282,51 @@ theorem modelSharpUnionRound_morseNorm_le {n k : ℕ} (hk : k ≤ n) (ε r δ : 
     morseNorm n (modelSharpUnionRound hk ε r δ y) ≤ morseNorm n y := by
   have hsq : morseNorm n (modelSharpUnionRound hk ε r δ y) ^ 2 ≤ morseNorm n y ^ 2 := by
     dsimp [modelSharpUnionRound]
-    rw [morseNorm_recombine_sq hk (negPart hk y)
-      (Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2)) •
-        posPart hk y)]
-    have hnorm_y : morseNorm n y ^ 2 = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := by
+    rw [morseNorm_sq_recombine hk (ModelCell.negPart hk y)
+      (Real.sqrt (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2)) •
+        ModelCell.posPart hk y)]
+    have hnorm_y : morseNorm n y ^ 2 = ‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2 := by
       rw [← recombine_decompose hk y]
-      rw [morseNorm_recombine_sq hk (negPart hk y) (posPart hk y)]
-      simp [negPart_recombine, posPart_recombine]
+      rw [morseNorm_sq_recombine hk (ModelCell.negPart hk y) (ModelCell.posPart hk y)]
+      simp [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
     rw [hnorm_y]
-    have hsc_le : smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤ modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
+    have hsc_le : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤ modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
       dsimp [modelSharpUnionBound]
-      by_cases hle : ‖negPart hk y‖ ^ 2 - 2 * ε ≤ r ^ 2
-      · have hmax : max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) = r ^ 2 := max_eq_left hle
+      by_cases hle : ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε ≤ r ^ 2
+      · have hmax : max (r ^ 2) (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) = r ^ 2 := max_eq_left hle
         rw [hmax]
         dsimp [smoothCap]
-        have hst0 : 0 ≤ Real.smoothTransition ((‖negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) :=
+        have hst0 : 0 ≤ Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) :=
           Real.smoothTransition.nonneg _
         nlinarith
-      · have hmax : max (r ^ 2) (‖negPart hk y‖ ^ 2 - 2 * ε) = ‖negPart hk y‖ ^ 2 - 2 * ε :=
+      · have hmax : max (r ^ 2) (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) = ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε :=
           max_eq_right (le_of_not_ge hle)
         rw [hmax]
         dsimp [smoothCap]
-        have hst1 : Real.smoothTransition ((‖negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) ≤ 1 :=
+        have hst1 : Real.smoothTransition ((‖ModelCell.negPart hk y‖ ^ 2 - (r ^ 2 + 2 * ε - δ)) / (2 * δ)) ≤ 1 :=
           Real.smoothTransition.le_one _
         nlinarith
-    have hsq1 : ‖Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2)) •
-        posPart hk y‖ ^ 2 ≤ ‖posPart hk y‖ ^ 2 := by
+    have hsq1 : ‖Real.sqrt (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2)) •
+        ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 := by
       rw [norm_smul]
       rw [Real.norm_eq_abs]
       rw [abs_of_nonneg (Real.sqrt_nonneg _)]
       rw [mul_pow]
       rw [Real.sq_sqrt (by
-        have hBpos : 0 < modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
+        have hBpos : 0 < modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
           exact modelSharpUnionBound_pos (hr := by
             intro h
             rw [h] at hδr
             nlinarith only [hδ0, hδr])
         exact div_nonneg (le_of_lt (smoothCap_pos hδ0 hδr)) (le_of_lt hBpos))]
-      have hle' : smoothCap ε r δ (‖negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) ≤ 1 := by
+      have hle' : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) ≤ 1 := by
         exact (div_le_one (by
           exact modelSharpUnionBound_pos (hr := by
             intro h
             rw [h] at hδr
             nlinarith only [hδ0, hδr]))).2 hsc_le
-      nlinarith only [hle', sq_nonneg (smoothCap ε r δ (‖negPart hk y‖ ^ 2) /
-        modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2))]
+      nlinarith only [hle', sq_nonneg (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) /
+        modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2))]
     nlinarith only [hsq1]
   have habs : |morseNorm n (modelSharpUnionRound hk ε r δ y)| ≤ |morseNorm n y| := sq_le_sq.mp hsq
   rwa [abs_of_nonneg (norm_nonneg _), abs_of_nonneg (norm_nonneg _)] at habs
@@ -6104,85 +5335,52 @@ theorem modelSharpUnionUnround_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r δ : 
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) (hr : r ≠ 0)
     {y : MorseModel n} (hy : y ∈ modelAttachedRegion hk ε r δ) :
     morseNorm n (modelSharpUnionUnround hk ε r δ y) ^ 2 ≤
-      ‖negPart hk y‖ ^ 2 + modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
+      ‖ModelCell.negPart hk y‖ ^ 2 + modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
   dsimp [modelSharpUnionUnround]
-  rw [morseNorm_recombine_sq hk (negPart hk y)
-    (Real.sqrt (modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) •
-      posPart hk y)]
+  rw [morseNorm_sq_recombine hk (ModelCell.negPart hk y)
+    (Real.sqrt (modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) •
+      ModelCell.posPart hk y)]
   rw [norm_smul]
   rw [Real.norm_eq_abs]
   rw [abs_of_nonneg (Real.sqrt_nonneg _)]
   rw [mul_pow]
   rw [Real.sq_sqrt (by
-    have hsc : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
-    have hB : 0 < modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) :=
+    have hsc : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
+    have hB : 0 < modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) :=
       modelSharpUnionBound_pos hr
     exact div_nonneg (le_of_lt hB) (le_of_lt hsc))]
-  have hle : ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+  have hle : ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
     dsimp [modelAttachedRegion] at hy
     exact hy
-  have hmain : modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-      ‖posPart hk y‖ ^ 2 ≤ modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by
-    have hsc : 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
-    have hB : 0 < modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := modelSharpUnionBound_pos hr
-    have hle' : ‖posPart hk y‖ ^ 2 / smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤ 1 :=
+  have hmain : modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+      ‖ModelCell.posPart hk y‖ ^ 2 ≤ modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by
+    have hsc : 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_pos hδ0 hδr
+    have hB : 0 < modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := modelSharpUnionBound_pos hr
+    have hle' : ‖ModelCell.posPart hk y‖ ^ 2 / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤ 1 :=
       (div_le_one hsc).2 hle
     calc
-      modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) / smoothCap ε r δ (‖negPart hk y‖ ^ 2) *
-          ‖posPart hk y‖ ^ 2
-          = modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) *
-            (‖posPart hk y‖ ^ 2 / smoothCap ε r δ (‖negPart hk y‖ ^ 2)) := by ring
-      _ ≤ modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) * 1 :=
+      modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+          ‖ModelCell.posPart hk y‖ ^ 2
+          = modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) *
+            (‖ModelCell.posPart hk y‖ ^ 2 / smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) := by ring
+      _ ≤ modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) * 1 :=
         mul_le_mul_of_nonneg_left hle' (le_of_lt hB)
-      _ = modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := by ring
+      _ = modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := by ring
   nlinarith
-
-theorem norm_negPart_le_morseNorm {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
-    ‖negPart hk y‖ ≤ morseNorm n y := by
-  have hsq : ‖negPart hk y‖ ^ 2 ≤ morseNorm n y ^ 2 := by
-    rw [EuclideanSpace.real_norm_sq_eq (negPart hk y)]
-    rw [EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 y : EuclideanSpace ℝ (Fin n))]
-    have hinj : Function.Injective (negIdx hk) := Fin.castLE_injective hk
-    have hinjOn : Set.InjOn (negIdx hk) (↑(Finset.univ : Finset (Fin k))) := by
-      intro a ha b hb hab
-      exact hinj hab
-    let image : Finset (Fin n) := Finset.image (negIdx hk) (Finset.univ : Finset (Fin k))
-    have hsum : (∑ i : Fin k, ((negPart hk y).ofLp i) ^ 2) ≤
-        ∑ j : Fin n, ((WithLp.toLp 2 y).ofLp j) ^ 2 := by
-      calc
-        (∑ i : Fin k, ((negPart hk y).ofLp i) ^ 2) = ∑ i : Fin k, (y (negIdx hk i)) ^ 2 := by
-          apply Finset.sum_congr rfl
-          intro i hi
-          simp [negPart]
-        _ = ∑ j ∈ image, (y j) ^ 2 := by
-          dsimp [image]
-          rw [Finset.sum_image hinjOn]
-        _ ≤ ∑ j : Fin n, ((WithLp.toLp 2 y).ofLp j) ^ 2 := by
-          have hrew : (∑ j : Fin n, ((WithLp.toLp 2 y).ofLp j) ^ 2) = ∑ j : Fin n, (y j) ^ 2 := by
-            apply Finset.sum_congr rfl
-            intro j hj
-            simp
-          rw [hrew]
-          exact Finset.sum_le_sum_of_subset_of_nonneg
-            (by intro x hx; exact Finset.mem_univ x)
-            (by intro x hx hx0; positivity)
-    exact hsum
-  have habs : |‖negPart hk y‖| ≤ |morseNorm n y| := sq_le_sq.mp hsq
-  rwa [abs_of_nonneg (norm_nonneg _), abs_of_nonneg (norm_nonneg _)] at habs
 
 theorem continuous_modelSharpUnionRound {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ)
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) :
     Continuous (modelSharpUnionRound hk ε r δ) := by
   let hlfun : MorseModel n → ℝ := fun y =>
-    Real.sqrt (smoothCap ε r δ (‖negPart hk y‖ ^ 2) /
-      modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2))
+    Real.sqrt (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) /
+      modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2))
   have hl : Continuous hlfun := by
-    have hsc : Continuous (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
-      (smoothCap_contDiff ε r δ).continuous.comp ((continuous_norm.comp (continuous_negPart hk)).pow 2)
-    have hB : Continuous (fun y : MorseModel n => modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2)) :=
+    have hsc : Continuous (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
+      (smoothCap_contDiff ε r δ).continuous.comp ((continuous_norm.comp (Attachment.continuous_negPart hk)).pow 2)
+    have hB : Continuous (fun y : MorseModel n => modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2)) :=
       (continuous_const.max
-        (((continuous_norm.comp (continuous_negPart hk)).pow 2).sub continuous_const))
-    have hBpos : ∀ y : MorseModel n, 0 < modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) := fun y =>
+        (((continuous_norm.comp (Attachment.continuous_negPart hk)).pow 2).sub continuous_const))
+    have hBpos : ∀ y : MorseModel n, 0 < modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) := fun y =>
       modelSharpUnionBound_pos (hr := by
         intro h
         rw [h] at hδr
@@ -6190,10 +5388,10 @@ theorem continuous_modelSharpUnionRound {n k : ℕ} (hk : k ≤ n) (ε r δ : �
     exact (Real.continuous_sqrt.comp (hsc.div hB (fun y => ne_of_gt (hBpos y)))).congr
       (fun _ => rfl)
   have hpair : Continuous (fun y : MorseModel n =>
-      (negPart hk y, hlfun y • posPart hk y)) :=
-    (continuous_negPart hk).prodMk (hl.smul (continuous_posPart hk))
+      (ModelCell.negPart hk y, hlfun y • ModelCell.posPart hk y)) :=
+    (Attachment.continuous_negPart hk).prodMk (hl.smul (Attachment.continuous_posPart hk))
   have hmain : Continuous (fun y : MorseModel n =>
-      recombine hk (negPart hk y) (hlfun y • posPart hk y)) :=
+      recombine hk (ModelCell.negPart hk y) (hlfun y • ModelCell.posPart hk y)) :=
     (continuous_recombine hk).comp hpair
   refine hmain.congr ?_
   intro y
@@ -6203,23 +5401,23 @@ theorem continuous_modelSharpUnionUnround {n k : ℕ} (hk : k ≤ n) (ε r δ : 
     (hδ0 : 0 < δ) (hδr : δ < r ^ 2) :
     Continuous (modelSharpUnionUnround hk ε r δ) := by
   let hmfun : MorseModel n → ℝ := fun y =>
-    Real.sqrt (modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2) /
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2))
+    Real.sqrt (modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2) /
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2))
   have hm : Continuous hmfun := by
-    have hsc : Continuous (fun y : MorseModel n => smoothCap ε r δ (‖negPart hk y‖ ^ 2)) :=
-      (smoothCap_contDiff ε r δ).continuous.comp ((continuous_norm.comp (continuous_negPart hk)).pow 2)
-    have hB : Continuous (fun y : MorseModel n => modelSharpUnionBound ε r (‖negPart hk y‖ ^ 2)) :=
+    have hsc : Continuous (fun y : MorseModel n => smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2)) :=
+      (smoothCap_contDiff ε r δ).continuous.comp ((continuous_norm.comp (Attachment.continuous_negPart hk)).pow 2)
+    have hB : Continuous (fun y : MorseModel n => modelSharpUnionBound ε r (‖ModelCell.negPart hk y‖ ^ 2)) :=
       (continuous_const.max
-        (((continuous_norm.comp (continuous_negPart hk)).pow 2).sub continuous_const))
-    have hscpos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖negPart hk y‖ ^ 2) := fun y =>
+        (((continuous_norm.comp (Attachment.continuous_negPart hk)).pow 2).sub continuous_const))
+    have hscpos : ∀ y : MorseModel n, 0 < smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := fun y =>
       smoothCap_pos hδ0 hδr
     exact (Real.continuous_sqrt.comp (hB.div hsc (fun y => ne_of_gt (hscpos y)))).congr
       (fun _ => rfl)
   have hpair : Continuous (fun y : MorseModel n =>
-      (negPart hk y, hmfun y • posPart hk y)) :=
-    (continuous_negPart hk).prodMk (hm.smul (continuous_posPart hk))
+      (ModelCell.negPart hk y, hmfun y • ModelCell.posPart hk y)) :=
+    (Attachment.continuous_negPart hk).prodMk (hm.smul (Attachment.continuous_posPart hk))
   have hmain : Continuous (fun y : MorseModel n =>
-      recombine hk (negPart hk y) (hmfun y • posPart hk y)) :=
+      recombine hk (ModelCell.negPart hk y) (hmfun y • ModelCell.posPart hk y)) :=
     (continuous_recombine hk).comp hpair
   refine hmain.congr ?_
   intro y
@@ -6292,74 +5490,74 @@ noncomputable def modelSharpUnionToUpperHomeo {n k : ℕ} (hk : k ≤ n) (c ε r
       nlinarith only [hδ0, hδr]))
 
 theorem modelFlow_posPart_ne_zero_of_negTime {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (ht : t ≤ 0) (hy : 0 < ‖posPart hk y‖) :
-    posPart hk (modelFlow hk t y) ≠ 0 := by
+    (ht : t ≤ 0) (hy : 0 < ‖ModelCell.posPart hk y‖) :
+    ModelCell.posPart hk (modelFlow hk t y) ≠ 0 := by
   have hup := modelFlow_up_posPart_norm_sq hk (-t) y (by linarith : 0 ≤ -t) hy
-  have hmain : ‖posPart hk (modelFlow hk t y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 - 2 * t := by
+  have hmain : ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 - 2 * t := by
     calc
-      ‖posPart hk (modelFlow hk t y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 + 2 * (-t) := by
+      ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 + 2 * (-t) := by
         simpa only [neg_neg] using hup
-      _ = ‖posPart hk y‖ ^ 2 - 2 * t := by ring
-  have hpos : 0 < ‖posPart hk (modelFlow hk t y)‖ ^ 2 := by
+      _ = ‖ModelCell.posPart hk y‖ ^ 2 - 2 * t := by ring
+  have hpos : 0 < ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 := by
     rw [hmain]
     nlinarith only [sq_pos_of_pos hy, ht]
   exact norm_ne_zero_iff.mp (sq_pos_iff.mp hpos)
 
 theorem modelFlow_posPart_ne_zero_of_posTime {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
-    (ht0 : 0 ≤ t) (ht : t < ‖posPart hk y‖ ^ 2 / 2) :
-    posPart hk (modelFlow hk t y) ≠ 0 := by
+    (ht0 : 0 ≤ t) (ht : t < ‖ModelCell.posPart hk y‖ ^ 2 / 2) :
+    ModelCell.posPart hk (modelFlow hk t y) ≠ 0 := by
   have hsq := modelFlow_posPart_norm_sq hk t y ht0 (le_of_lt ht)
-  have hpos : 0 < ‖posPart hk (modelFlow hk t y)‖ ^ 2 := by
+  have hpos : 0 < ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 := by
     rw [hsq]
     nlinarith only [ht0, ht]
   exact norm_ne_zero_iff.mp (sq_pos_iff.mp hpos)
 
 theorem modelFlow_posPart_ne_zero_on_interval {n k : ℕ} (hk : k ≤ n) (a b : ℝ) (y : MorseModel n)
-    (hy : 0 < ‖posPart hk y‖)
-    (hbal : b ≤ ‖posPart hk y‖ ^ 2 / 2) :
-    ∀ t ∈ Set.Ioo a b, posPart hk (modelFlow hk t y) ≠ 0 := by
+    (hy : 0 < ‖ModelCell.posPart hk y‖)
+    (hbal : b ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 2) :
+    ∀ t ∈ Set.Ioo a b, ModelCell.posPart hk (modelFlow hk t y) ≠ 0 := by
   intro t ht
   by_cases ht0 : t ≤ 0
   · exact modelFlow_posPart_ne_zero_of_negTime hk t y ht0 hy
   · have htpos : 0 ≤ t := le_of_not_gt (by intro h; exact ht0 (le_of_lt h))
-    have htle : t < ‖posPart hk y‖ ^ 2 / 2 := lt_of_lt_of_le ht.2 hbal
+    have htle : t < ‖ModelCell.posPart hk y‖ ^ 2 / 2 := lt_of_lt_of_le ht.2 hbal
     exact modelFlow_posPart_ne_zero_of_posTime hk t y htpos htle
 
 theorem modelFlow_posPart_norm_sq_ge_half_of_interval {n k : ℕ} (hk : k ≤ n)
-    (a b : ℝ) (y : MorseModel n) (hy : 0 < ‖posPart hk y‖)
-    (hbal : b ≤ ‖posPart hk y‖ ^ 2 / 4) :
-    ∀ t ∈ Set.Ioo a b, ‖posPart hk y‖ ^ 2 / 2 ≤ ‖posPart hk (modelFlow hk t y)‖ ^ 2 := by
+    (a b : ℝ) (y : MorseModel n) (hy : 0 < ‖ModelCell.posPart hk y‖)
+    (hbal : b ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 4) :
+    ∀ t ∈ Set.Ioo a b, ‖ModelCell.posPart hk y‖ ^ 2 / 2 ≤ ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 := by
   intro t ht
   by_cases ht0 : t ≤ 0
   · have hup := modelFlow_up_posPart_norm_sq hk (-t) y (by linarith : 0 ≤ -t) hy
-    have hmain : ‖posPart hk y‖ ^ 2 ≤ ‖posPart hk (modelFlow hk t y)‖ ^ 2 := by
-      rw [show ‖posPart hk (modelFlow hk t y)‖ ^ 2 = ‖posPart hk y‖ ^ 2 + 2 * (-t) by
+    have hmain : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 := by
+      rw [show ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 = ‖ModelCell.posPart hk y‖ ^ 2 + 2 * (-t) by
         simpa [neg_neg] using hup]
       nlinarith only [ht0]
     nlinarith
   · have htpos : 0 ≤ t := le_of_not_gt (by intro h; exact ht0 (le_of_lt h))
-    have htle : t ≤ ‖posPart hk y‖ ^ 2 / 2 := by
+    have htle : t ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 2 := by
       have hbpos : 0 < b := lt_of_le_of_lt htpos ht.2
-      have htlt : t < ‖posPart hk y‖ ^ 2 / 4 := lt_of_lt_of_le ht.2 hbal
+      have htlt : t < ‖ModelCell.posPart hk y‖ ^ 2 / 4 := lt_of_lt_of_le ht.2 hbal
       nlinarith only [htlt]
     have hsq := modelFlow_posPart_norm_sq hk t y htpos htle
-    have hmain : ‖posPart hk y‖ ^ 2 / 2 ≤ ‖posPart hk (modelFlow hk t y)‖ ^ 2 := by
+    have hmain : ‖ModelCell.posPart hk y‖ ^ 2 / 2 ≤ ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 := by
       rw [hsq]
-      have htlt : t < ‖posPart hk y‖ ^ 2 / 4 := lt_of_lt_of_le ht.2 hbal
+      have htlt : t < ‖ModelCell.posPart hk y‖ ^ 2 / 4 := lt_of_lt_of_le ht.2 hbal
       nlinarith
     exact hmain
 
 theorem modelFlow_posPart_ge_eps_of_interval {n k : ℕ} (hk : k ≤ n) (ε₁ : ℝ)
-    (a b : ℝ) (y : MorseModel n) (hy : 0 < ‖posPart hk y‖)
-    (hbal : b ≤ ‖posPart hk y‖ ^ 2 / 4)
-    (hε : ε₁ ^ 2 ≤ ‖posPart hk y‖ ^ 2 / 2) :
-    ∀ t ∈ Set.Ioo a b, ε₁ ≤ ‖posPart hk (modelFlow hk t y)‖ := by
+    (a b : ℝ) (y : MorseModel n) (hy : 0 < ‖ModelCell.posPart hk y‖)
+    (hbal : b ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 4)
+    (hε : ε₁ ^ 2 ≤ ‖ModelCell.posPart hk y‖ ^ 2 / 2) :
+    ∀ t ∈ Set.Ioo a b, ε₁ ≤ ‖ModelCell.posPart hk (modelFlow hk t y)‖ := by
   have hsq := modelFlow_posPart_norm_sq_ge_half_of_interval hk a b y hy hbal
   intro t ht
-  have hmain : ε₁ ^ 2 ≤ ‖posPart hk (modelFlow hk t y)‖ ^ 2 :=
+  have hmain : ε₁ ^ 2 ≤ ‖ModelCell.posPart hk (modelFlow hk t y)‖ ^ 2 :=
     le_trans hε (hsq t ht)
   by_cases hε10 : 0 ≤ ε₁
-  · have hnonneg' : 0 ≤ ‖posPart hk (modelFlow hk t y)‖ := norm_nonneg _
+  · have hnonneg' : 0 ≤ ‖ModelCell.posPart hk (modelFlow hk t y)‖ := norm_nonneg _
     have habs := sq_le_sq.mp hmain
     rwa [abs_of_nonneg hε10, abs_of_nonneg hnonneg'] at habs
   · have hlt : ε₁ < 0 := lt_of_not_ge hε10
@@ -6701,34 +5899,34 @@ theorem modelRoundScale_sq_le_ratio {ε r δ θ t : ℝ} (hδ : 0 < δ) (hθ : 0
 
 noncomputable def modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y) (modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) • posPart hk y)
+  recombine hk (ModelCell.negPart hk y) (modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) • ModelCell.posPart hk y)
 
 theorem modelLowerRoundMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ) (y : MorseModel n) :
-    negPart hk (modelLowerRoundMap hk ε r δ θ y) = negPart hk y := by
+    ModelCell.negPart hk (modelLowerRoundMap hk ε r δ θ y) = ModelCell.negPart hk y := by
   dsimp [modelLowerRoundMap]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelLowerRoundMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ) (y : MorseModel n) :
-    posPart hk (modelLowerRoundMap hk ε r δ θ y) =
-      modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) • posPart hk y := by
+    ModelCell.posPart hk (modelLowerRoundMap hk ε r δ θ y) =
+      modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) • ModelCell.posPart hk y := by
   dsimp [modelLowerRoundMap]
   rw [posPart_recombine]
 
 theorem modelLowerRoundMap_eq_self_of_le {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ) (hθ : 0 < θ)
-    (y : MorseModel n) (ht : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε - θ) :
+    (y : MorseModel n) (ht : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε - θ) :
     modelLowerRoundMap hk ε r δ θ y = y := by
   rw [← recombine_decompose hk y]
   dsimp [modelLowerRoundMap]
-  rw [negPart_recombine, posPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
   rw [modelRoundScale_eq_one_of_le hθ ht]
   simp
 
 theorem modelLowerRoundMap_eq_self_of_ge {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ) (hθ : 0 < θ)
-    (hδ : 0 < δ) (y : MorseModel n) (ht : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2) :
+    (hδ : 0 < δ) (y : MorseModel n) (ht : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2) :
     modelLowerRoundMap hk ε r δ θ y = y := by
   rw [← recombine_decompose hk y]
   dsimp [modelLowerRoundMap]
-  rw [negPart_recombine, posPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
   rw [modelRoundScale_eq_one_of_ge hθ hδ ht]
   simp
 
@@ -6743,28 +5941,28 @@ theorem modelLowerRoundMap_mem_attached {n k : ℕ} (hk : k ≤ n) (c ε r δ θ
   rw [Real.norm_eq_abs]
   rw [mul_pow]
   rw [sq_abs]
-  have hle : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hle : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     have hsplit := morseNormalForm_split hk c y
     change morseNormalForm hk c y ≤ c - ε at hy
     nlinarith only [hsplit, hy]
-  by_cases ht : 2 * ε < ‖negPart hk y‖ ^ 2
+  by_cases ht : 2 * ε < ‖ModelCell.negPart hk y‖ ^ 2
   · have hsc := modelRoundScale_sq_le_ratio hδ hθ hδr ht
-    have hden : ‖negPart hk y‖ ^ 2 - 2 * ε ≠ 0 := by linarith [ht]
-    have hratio : modelRoundRatio ε r δ (‖negPart hk y‖ ^ 2) *
-        (‖negPart hk y‖ ^ 2 - 2 * ε) = smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+    have hden : ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε ≠ 0 := by linarith [ht]
+    have hratio : modelRoundRatio ε r δ (‖ModelCell.negPart hk y‖ ^ 2) *
+        (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) = smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       dsimp [modelRoundRatio]
       field_simp [hden]
-    have hmain : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 *
-        ‖posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-      have hle' : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 *
-          ‖posPart hk y‖ ^ 2 ≤
-          modelRoundRatio ε r δ (‖negPart hk y‖ ^ 2) * (‖negPart hk y‖ ^ 2 - 2 * ε) := by
+    have hmain : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 *
+        ‖ModelCell.posPart hk y‖ ^ 2 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+      have hle' : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 *
+          ‖ModelCell.posPart hk y‖ ^ 2 ≤
+          modelRoundRatio ε r δ (‖ModelCell.negPart hk y‖ ^ 2) * (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) := by
         nlinarith only [hsc, hle]
       nlinarith only [hle', hratio]
     exact hmain
-  · have ht' : ‖negPart hk y‖ ^ 2 ≤ 2 * ε := le_of_not_gt ht
-    have hpos : ‖posPart hk y‖ = 0 := by
-      have hsq : ‖posPart hk y‖ ^ 2 = 0 := by nlinarith only [hle, ht']
+  · have ht' : ‖ModelCell.negPart hk y‖ ^ 2 ≤ 2 * ε := le_of_not_gt ht
+    have hpos : ‖ModelCell.posPart hk y‖ = 0 := by
+      have hsq : ‖ModelCell.posPart hk y‖ ^ 2 = 0 := by nlinarith only [hle, ht']
       exact sq_eq_zero_iff.mp hsq
     rw [hpos]
     norm_num
@@ -6803,29 +6001,32 @@ theorem contDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ
     (hθ : 0 < θ) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2) :
     ContDiff ℝ (⊤ : ℕ∞) (modelLowerRoundMap hk ε r δ θ) := by
   have hsc : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (contDiff_modelRoundScale hθ hδ hδr hθr).comp (contDiff_negPart_normSq hk)
   rw [contDiff_pi]
   intro i
   by_cases hi : i.val < k
   · have hcoord : (fun y : MorseModel n => modelLowerRoundMap hk ε r δ θ y i) =
-        fun y : MorseModel n => (negPart hk y) ⟨i.val, hi⟩ := by
+        fun y : MorseModel n => (ModelCell.negPart hk y) ⟨i.val, hi⟩ := by
       funext y
       have hneq : i = negIdx hk ⟨i.val, hi⟩ := by
         apply Fin.ext
         rfl
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMap hk ε r δ θ y)]
-      rw [recombine_negPart hk (negPart hk (modelLowerRoundMap hk ε r δ θ y))
-        (posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val, hi⟩]
+      rw [ofLp_recombine_eq_split,
+        show negIdx hk ⟨i.val, hi⟩ = Attachment.negIdx hk ⟨i.val, hi⟩ from rfl,
+        Attachment.recombine_negPart hk (ModelCell.negPart hk (modelLowerRoundMap hk ε r δ θ y))
+          (ModelCell.posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMap_negPart]
     rw [hcoord]
+    unfold ModelCell.negPart
     fun_prop
   · have hi' : i.val - k < n - k := by
       omega
     have hcoord : (fun y : MorseModel n => modelLowerRoundMap hk ε r δ θ y i) =
         fun y : MorseModel n =>
-          modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) * (posPart hk y) ⟨i.val - k, hi'⟩ := by
+          modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) * (ModelCell.posPart hk y) ⟨i.val - k, hi'⟩ := by
       funext y
       have hneq : i = posIdx hk ⟨i.val - k, hi'⟩ := by
         apply Fin.ext
@@ -6833,11 +6034,14 @@ theorem contDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ
         omega
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMap hk ε r δ θ y)]
-      rw [recombine_posPart hk (negPart hk (modelLowerRoundMap hk ε r δ θ y))
-        (posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val - k, hi'⟩]
+      rw [ofLp_recombine_eq_split,
+        show posIdx hk ⟨i.val - k, hi'⟩ = Attachment.posIdx hk ⟨i.val - k, hi'⟩ from rfl,
+        Attachment.recombine_posPart hk (ModelCell.negPart hk (modelLowerRoundMap hk ε r δ θ y))
+          (ModelCell.posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val - k, hi'⟩]
       rw [modelLowerRoundMap_posPart]
       simp
     rw [hcoord]
+    unfold ModelCell.posPart
     fun_prop
 
 theorem contMDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
@@ -6848,24 +6052,24 @@ theorem contMDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : �
 
 noncomputable def modelLowerRoundScaleGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ θ η : ℝ)
     (y : MorseModel n) : ℝ :=
-  modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) +
+  modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) +
     Real.smoothTransition ((morseNormalForm hk c y - (c - ε)) / η) *
-      (1 - modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2))
+      (1 - modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2))
 
 noncomputable def modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ θ η : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y) (modelLowerRoundScaleGlobal hk c ε r δ θ η y • posPart hk y)
+  recombine hk (ModelCell.negPart hk y) (modelLowerRoundScaleGlobal hk c ε r δ θ η y • ModelCell.posPart hk y)
 
 theorem modelLowerRoundMapGlobal_negPart {n k : ℕ} (hk : k ≤ n) (c ε r δ θ η : ℝ)
     (y : MorseModel n) :
-    negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y) = negPart hk y := by
+    ModelCell.negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y) = ModelCell.negPart hk y := by
   dsimp [modelLowerRoundMapGlobal]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelLowerRoundMapGlobal_posPart {n k : ℕ} (hk : k ≤ n) (c ε r δ θ η : ℝ)
     (y : MorseModel n) :
-    posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y) =
-      modelLowerRoundScaleGlobal hk c ε r δ θ η y • posPart hk y := by
+    ModelCell.posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y) =
+      modelLowerRoundScaleGlobal hk c ε r δ θ η y • ModelCell.posPart hk y := by
   dsimp [modelLowerRoundMapGlobal]
   rw [posPart_recombine]
 
@@ -6873,11 +6077,11 @@ theorem contDiff_modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ 
     (hθ : 0 < θ) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2) :
     ContDiff ℝ (⊤ : ℕ∞) (modelLowerRoundMapGlobal hk c ε r δ θ η) := by
   have hsc : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (contDiff_modelRoundScale hθ hδ hδr hθr).comp (contDiff_negPart_normSq hk)
   have hnf : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => morseNormalForm hk c y) := by
     rw [show (fun y : MorseModel n => morseNormalForm hk c y) =
-        fun y : MorseModel n => c + (1 / 2) * (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) by
+        fun y : MorseModel n => c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - ‖ModelCell.negPart hk y‖ ^ 2) by
       funext y
       exact morseNormalForm_split hk c y]
     exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => c)).add
@@ -6888,9 +6092,9 @@ theorem contDiff_modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ 
     exact (hnf.sub contDiff_const).div_const η
   have hg : ContDiff ℝ (⊤ : ℕ∞) (modelLowerRoundScaleGlobal hk c ε r δ θ η) := by
     change ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n =>
-      modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) +
+      modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) +
         Real.smoothTransition ((morseNormalForm hk c y - (c - ε)) / η) *
-          (1 - modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2)))
+          (1 - modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)))
     have ht : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n =>
         Real.smoothTransition ((morseNormalForm hk c y - (c - ε)) / η)) :=
       (Real.smoothTransition.contDiff (n := (⊤ : ℕ∞))).comp harg
@@ -6900,23 +6104,26 @@ theorem contDiff_modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ 
   intro i
   by_cases hi : i.val < k
   · have hcoord : (fun y : MorseModel n => modelLowerRoundMapGlobal hk c ε r δ θ η y i) =
-        fun y : MorseModel n => (negPart hk y) ⟨i.val, hi⟩ := by
+        fun y : MorseModel n => (ModelCell.negPart hk y) ⟨i.val, hi⟩ := by
       funext y
       have hneq : i = negIdx hk ⟨i.val, hi⟩ := by
         apply Fin.ext
         rfl
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)]
-      rw [recombine_negPart hk (negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y))
-        (posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val, hi⟩]
+      rw [ofLp_recombine_eq_split,
+        show negIdx hk ⟨i.val, hi⟩ = Attachment.negIdx hk ⟨i.val, hi⟩ from rfl,
+        Attachment.recombine_negPart hk (ModelCell.negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y))
+          (ModelCell.posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMapGlobal_negPart]
     rw [hcoord]
+    unfold ModelCell.negPart
     fun_prop
   · have hi' : i.val - k < n - k := by
       omega
     have hcoord : (fun y : MorseModel n => modelLowerRoundMapGlobal hk c ε r δ θ η y i) =
         fun y : MorseModel n =>
-          modelLowerRoundScaleGlobal hk c ε r δ θ η y * (posPart hk y) ⟨i.val - k, hi'⟩ := by
+          modelLowerRoundScaleGlobal hk c ε r δ θ η y * (ModelCell.posPart hk y) ⟨i.val - k, hi'⟩ := by
       funext y
       have hneq : i = posIdx hk ⟨i.val - k, hi'⟩ := by
         apply Fin.ext
@@ -6924,11 +6131,14 @@ theorem contDiff_modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ 
         omega
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)]
-      rw [recombine_posPart hk (negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y))
-        (posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val - k, hi'⟩]
+      rw [ofLp_recombine_eq_split,
+        show posIdx hk ⟨i.val - k, hi'⟩ = Attachment.posIdx hk ⟨i.val - k, hi'⟩ from rfl,
+        Attachment.recombine_posPart hk (ModelCell.negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y))
+          (ModelCell.posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val - k, hi'⟩]
       rw [modelLowerRoundMapGlobal_posPart]
       simp
     rw [hcoord]
+    unfold ModelCell.posPart
     fun_prop
 
 theorem modelLowerRoundMapGlobal_eq_modelLowerRoundMap_of_sublevel {n k : ℕ} (hk : k ≤ n)
@@ -7347,42 +6557,42 @@ theorem modelLowerRoundMap_mem_attached_strict {n k : ℕ} (hk : k ≤ n) (c ε 
   dsimp [modelAttachedFunction]
   rw [modelLowerRoundMap_posPart, modelLowerRoundMap_negPart]
   rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
-  have hstrict : ‖posPart hk y‖ ^ 2 < ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hstrict : ‖ModelCell.posPart hk y‖ ^ 2 < ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     have hsplit := morseNormalForm_split hk c y
     nlinarith only [hsplit, hy]
-  have ht : 2 * ε < ‖negPart hk y‖ ^ 2 := by
-    have hpos0 : 0 ≤ ‖posPart hk y‖ ^ 2 := sq_nonneg _
+  have ht : 2 * ε < ‖ModelCell.negPart hk y‖ ^ 2 := by
+    have hpos0 : 0 ≤ ‖ModelCell.posPart hk y‖ ^ 2 := sq_nonneg _
     nlinarith only [hstrict, hpos0]
-  have hscale_pos : 0 < modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) :=
+  have hscale_pos : 0 < modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) :=
     modelRoundScale_pos hδ hθ hδr hθr
-  have hscale2_pos : 0 < modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 :=
+  have hscale2_pos : 0 < modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 :=
     sq_pos_of_pos hscale_pos
-  have hlt : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 * ‖posPart hk y‖ ^ 2 <
-      modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 *
-        (‖negPart hk y‖ ^ 2 - 2 * ε) := by
+  have hlt : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 <
+      modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 *
+        (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) := by
     exact mul_lt_mul_of_pos_left hstrict hscale2_pos
-  have hbnd : modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2) ≤
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2) :=
+  have hbnd : modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ≤
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) :=
     modelLowerRoundBound_le_smoothCap hδ hθ hδr ht
-  have hmain : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 * ‖posPart hk y‖ ^ 2 <
-      smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-    have hle' : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 *
-        (‖negPart hk y‖ ^ 2 - 2 * ε) ≤
-        smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+  have hmain : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 <
+      smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+    have hle' : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 *
+        (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) ≤
+        smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
       simpa [modelLowerRoundBound] using hbnd
     exact lt_of_lt_of_le hlt hle'
   nlinarith
 
 theorem morseNorm_le_of_negPart_le_lower {n k : ℕ} (hk : k ≤ n) (c ε r δ R₀ : ℝ)
     (hε : 0 ≤ ε) (hR0 : 0 ≤ R₀) (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2)
-    {y : MorseModel n} (hneg : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ)
+    {y : MorseModel n} (hneg : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ)
     (hlow : morseNormalForm hk c y ≤ c - ε) :
     morseNorm n y ≤ R₀ := by
   have hsplit := morseNormalForm_split hk c y
-  have hpos : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hpos : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     nlinarith only [hsplit, hlow]
-  have hpos_le : ‖posPart hk y‖ ^ 2 ≤ r ^ 2 + δ := by nlinarith only [hpos, hneg]
-  have hsum : ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 ≤ R₀ ^ 2 := by
+  have hpos_le : ‖ModelCell.posPart hk y‖ ^ 2 ≤ r ^ 2 + δ := by nlinarith only [hpos, hneg]
+  have hsum : ‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2 ≤ R₀ ^ 2 := by
     nlinarith only [hneg, hpos_le, hbig, hε]
   have hsq : morseNorm n y ^ 2 ≤ R₀ ^ 2 := by
     rw [morseNorm_sq_eq_negPart_add_posPart hk y]
@@ -7556,17 +6766,23 @@ noncomputable def modelHandleRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : �
         (‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) / ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖) •
       (p.2 : EuclideanSpace ℝ (Fin (n - k))))
 
+theorem modelHandleRoundMap_eq_general {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
+    (p : StandardHandle k (n - k)) :
+    modelHandleRoundMap hk ε r δ θ p =
+      WithLp.ofLp (DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleRoundMap hk
+        (fun a b => modelRoundCapQ ε r δ θ a b) ε r p) := rfl
+
 theorem modelHandleRoundMap_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (p : StandardHandle k (n - k)) :
-    negPart hk (modelHandleRoundMap hk ε r δ θ p) =
+    ModelCell.negPart hk (modelHandleRoundMap hk ε r δ θ p) =
       (Real.sqrt (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) •
         (p.1 : EuclideanSpace ℝ (Fin k))) := by
   dsimp [modelHandleRoundMap]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelHandleRoundMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (p : StandardHandle k (n - k)) :
-    posPart hk (modelHandleRoundMap hk ε r δ θ p) =
+    ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p) =
       ((Real.sqrt (modelRoundCapQ ε r δ θ (‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2)
         (‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) / ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖) •
         (p.2 : EuclideanSpace ℝ (Fin (n - k)))) := by
@@ -7668,16 +6884,18 @@ theorem modelHandleRoundMap_attaching_eq_lower {n k : ℕ} (hk : k ≤ n) (ε r 
       modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p) := by
   rw [← recombine_decompose hk (modelHandleRoundMap hk ε r δ θ p)]
   rw [← recombine_decompose hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p))]
-  have hneg : negPart hk (modelHandleRoundMap hk ε r δ θ p) =
-      negPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p)) := by
+  have hneg : ModelCell.negPart hk (modelHandleRoundMap hk ε r δ θ p) =
+      ModelCell.negPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p)) := by
     rw [modelHandleRoundMap_negPart]
     rw [modelLowerRoundMap_negPart]
     rw [modelHandleMap_negPart]
-  have hpos : posPart hk (modelHandleRoundMap hk ε r δ θ p) =
-      posPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p)) := by
+  have hpos : ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p) =
+      ModelCell.posPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p)) := by
     rw [modelHandleRoundMap_posPart]
     rw [modelLowerRoundMap_posPart]
-    rw [modelHandleMap_posPart]
+    rw [show ModelCell.posPart hk (modelHandleMap hk ε r p) =
+        r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) from
+      DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_posPart hk ε r p]
     let w : EuclideanSpace ℝ (Fin (n - k)) := p.2
     let t : ℝ := 2 * ε + r ^ 2 * ‖w‖ ^ 2
     have hq0 : modelRoundCapQ ε r δ θ (‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2) (‖w‖ ^ 2) =
@@ -7718,7 +6936,7 @@ theorem modelHandleRoundMap_attaching_eq_lower {n k : ℕ} (hk : k ≤ n) (ε r 
       congr 1
       have harg2 : 0 ≤ 2 * ε + r ^ 2 * ‖w‖ ^ 2 := by
         nlinarith only [hε, sq_nonneg ‖w‖]
-      have hneg_norm : ‖negPart hk (modelHandleMap hk ε r p)‖ ^ 2 = t := by
+      have hneg_norm : ‖ModelCell.negPart hk (modelHandleMap hk ε r p)‖ ^ 2 = t := by
         rw [modelHandleMap_negPart]
         rw [norm_smul]
         rw [Real.norm_eq_abs]
@@ -7731,10 +6949,10 @@ theorem modelHandleRoundMap_attaching_eq_lower {n k : ℕ} (hk : k ≤ n) (ε r 
         dsimp [t]
         rw [hu, mul_one]
       rw [hneg_norm]
-  have hpairs : (negPart hk (modelHandleRoundMap hk ε r δ θ p),
-      posPart hk (modelHandleRoundMap hk ε r δ θ p)) =
-      (negPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p)),
-        posPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p))) := by
+  have hpairs : (ModelCell.negPart hk (modelHandleRoundMap hk ε r δ θ p),
+      ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p)) =
+      (ModelCell.negPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p)),
+        ModelCell.posPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p))) := by
     apply Prod.ext
     · exact hneg
     · exact hpos
@@ -7830,28 +7048,30 @@ theorem modelRoundScale_sq_lt_ratio {ε r δ θ t : ℝ} (hδ : 0 < δ) (hθ : 0
 noncomputable def modelCapRoundedLowerFunctionInner {n k : ℕ} (hk : k ≤ n)
     (c ε r δ θ : ℝ) (y : MorseModel n) : ℝ :=
   c + (1 / 2) *
-    (‖posPart hk y‖ ^ (2 : ℕ) - modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ (2 : ℕ)))
+    (‖ModelCell.posPart hk y‖ ^ (2 : ℕ) - modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ (2 : ℕ)))
 
 theorem contDiff_modelCapRoundedLowerFunctionInner {n k : ℕ} (hk : k ≤ n)
     (c ε r δ θ : ℝ) (hθ : 0 < θ) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2) :
     ContDiff ℝ (⊤ : ℕ∞) (modelCapRoundedLowerFunctionInner hk c ε r δ θ) := by
-  have hneg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖negPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ i : Fin k, (negPart hk y i) ^ 2 by
+  have hneg : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.negPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ i : Fin k, (ModelCell.negPart hk y i) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (negPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.negPart hk y)]
+    unfold ModelCell.negPart
     fun_prop
-  have hpos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) := by
-    rw [show (fun y : MorseModel n => ‖posPart hk y‖ ^ 2) =
-        fun y : MorseModel n => ∑ j : Fin (n - k), (posPart hk y j) ^ 2 by
+  have hpos : ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) := by
+    rw [show (fun y : MorseModel n => ‖ModelCell.posPart hk y‖ ^ 2) =
+        fun y : MorseModel n => ∑ j : Fin (n - k), (ModelCell.posPart hk y j) ^ 2 by
       funext y
-      exact EuclideanSpace.real_norm_sq_eq (posPart hk y)]
+      exact EuclideanSpace.real_norm_sq_eq (ModelCell.posPart hk y)]
+    unfold ModelCell.posPart
     fun_prop
   have hbound : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (contDiff_modelLowerRoundBound hθ hδ hδr hθr).comp hneg
   change ContDiff ℝ (⊤ : ℕ∞) (fun y : MorseModel n =>
-    c + (1 / 2) * (‖posPart hk y‖ ^ 2 - modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2)))
+    c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)))
   exact (contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => c)).add
     (((contDiff_const : ContDiff ℝ (⊤ : ℕ∞) (fun _ : MorseModel n => (1 / 2 : ℝ))).mul
       (hpos.sub hbound)))
@@ -7861,22 +7081,22 @@ theorem modelCapRoundedLowerFunctionInner_le_c_iff {n k : ℕ} (hk : k ≤ n)
     (y : MorseModel n) :
     modelCapRoundedLowerFunctionInner hk c ε r δ θ y ≤ c ↔
       y ∈ modelLowerRoundMap hk ε r δ θ '' (sublevel (morseNormalForm hk c) (c - ε)) := by
-  let t : ℝ := ‖negPart hk y‖ ^ 2
+  let t : ℝ := ‖ModelCell.negPart hk y‖ ^ 2
   have hscale_pos : 0 < modelRoundScale ε r δ θ t := by
     exact modelRoundScale_pos hδ hθ hδr hθr
   have hscale_ne : modelRoundScale ε r δ θ t ≠ 0 := ne_of_gt hscale_pos
   constructor
   · intro hy
-    let z : MorseModel n := recombine hk (negPart hk y)
-      ((modelRoundScale ε r δ θ t)⁻¹ • posPart hk y)
+    let z : MorseModel n := recombine hk (ModelCell.negPart hk y)
+      ((modelRoundScale ε r δ θ t)⁻¹ • ModelCell.posPart hk y)
     have hround : modelLowerRoundMap hk ε r δ θ z = y := by
-      have hneg : negPart hk (modelLowerRoundMap hk ε r δ θ z) = negPart hk y := by
+      have hneg : ModelCell.negPart hk (modelLowerRoundMap hk ε r δ θ z) = ModelCell.negPart hk y := by
         dsimp [modelLowerRoundMap, z]
-        rw [negPart_recombine, negPart_recombine]
-      have hpos : posPart hk (modelLowerRoundMap hk ε r δ θ z) = posPart hk y := by
+        rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
+      have hpos : ModelCell.posPart hk (modelLowerRoundMap hk ε r δ θ z) = ModelCell.posPart hk y := by
         dsimp [modelLowerRoundMap, z]
-        rw [posPart_recombine, negPart_recombine, posPart_recombine]
-        change (modelRoundScale ε r δ θ t) • ((modelRoundScale ε r δ θ t)⁻¹ • posPart hk y) = posPart hk y
+        rw [posPart_recombine, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
+        change (modelRoundScale ε r δ θ t) • ((modelRoundScale ε r δ θ t)⁻¹ • ModelCell.posPart hk y) = ModelCell.posPart hk y
         rw [smul_smul]
         rw [mul_inv_cancel₀ hscale_ne]
         simp
@@ -7887,26 +7107,26 @@ theorem modelCapRoundedLowerFunctionInner_le_c_iff {n k : ℕ} (hk : k ≤ n)
     change morseNormalForm hk c z ≤ c - ε
     rw [morseNormalForm_split hk c z]
     dsimp [z]
-    rw [negPart_recombine, posPart_recombine]
-    have hpos' : ‖(modelRoundScale ε r δ θ t)⁻¹ • posPart hk y‖ ^ 2 =
-        ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖posPart hk y‖ ^ 2 := by
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
+    have hpos' : ‖(modelRoundScale ε r δ θ t)⁻¹ • ModelCell.posPart hk y‖ ^ 2 =
+        ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
       rw [norm_smul]
       rw [Real.norm_eq_abs]
       rw [mul_pow]
       rw [sq_abs]
-    have hinner : ‖posPart hk y‖ ^ 2 ≤ modelLowerRoundBound ε r δ θ t := by
+    have hinner : ‖ModelCell.posPart hk y‖ ^ 2 ≤ modelLowerRoundBound ε r δ θ t := by
       have hy' : c + (1 / 2) *
-          (‖posPart hk y‖ ^ 2 - modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2)) ≤ c := by
+          (‖ModelCell.posPart hk y‖ ^ 2 - modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)) ≤ c := by
         simpa [modelCapRoundedLowerFunctionInner] using hy
       nlinarith
-    have hinner' : ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖posPart hk y‖ ^ 2 ≤
+    have hinner' : ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 ≤
         t - 2 * ε := by
       have hsq : ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * modelLowerRoundBound ε r δ θ t = t - 2 * ε := by
         dsimp [modelLowerRoundBound]
         have hden : modelRoundScale ε r δ θ t ^ 2 ≠ 0 := pow_ne_zero 2 hscale_ne
         field_simp [hden]
       nlinarith only [hinner, hsq]
-    have hz : c + (1 / 2) * (((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖posPart hk y‖ ^ 2 - t) ≤ c - ε := by
+    have hz : c + (1 / 2) * (((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 - t) ≤ c - ε := by
       nlinarith only [hinner']
     simpa [hpos', t] using hz
   · intro hy
@@ -7917,15 +7137,15 @@ theorem modelCapRoundedLowerFunctionInner_le_c_iff {n k : ℕ} (hk : k ≤ n)
     rw [norm_smul]
     rw [Real.norm_eq_abs]
     rw [mul_pow, sq_abs]
-    have hle : ‖posPart hk z‖ ^ 2 ≤ ‖negPart hk z‖ ^ 2 - 2 * ε := by
+    have hle : ‖ModelCell.posPart hk z‖ ^ 2 ≤ ‖ModelCell.negPart hk z‖ ^ 2 - 2 * ε := by
       have hsplit := morseNormalForm_split hk c z
       change morseNormalForm hk c z ≤ c - ε at hz
       nlinarith only [hsplit, hz]
-    have hmain : modelRoundScale ε r δ θ (‖negPart hk z‖ ^ 2) ^ 2 *
-        ‖posPart hk z‖ ^ 2 ≤
-        modelLowerRoundBound ε r δ θ (‖negPart hk z‖ ^ 2) := by
+    have hmain : modelRoundScale ε r δ θ (‖ModelCell.negPart hk z‖ ^ 2) ^ 2 *
+        ‖ModelCell.posPart hk z‖ ^ 2 ≤
+        modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk z‖ ^ 2) := by
       dsimp [modelLowerRoundBound]
-      exact mul_le_mul_of_nonneg_left hle (sq_nonneg (modelRoundScale ε r δ θ (‖negPart hk z‖ ^ 2)))
+      exact mul_le_mul_of_nonneg_left hle (sq_nonneg (modelRoundScale ε r δ θ (‖ModelCell.negPart hk z‖ ^ 2)))
     nlinarith only [hmain]
 
 theorem modelLowerRoundBound_lt_smoothCap {ε r δ θ t : ℝ} (hδ : 0 < δ) (hθ : 0 < θ)
@@ -8075,32 +7295,32 @@ theorem modelLowerRoundMap_injective {n k : ℕ} (hk : k ≤ n) (c ε r δ θ : 
     (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2)
     {y z : MorseModel n} (hy : y ∈ sublevel (morseNormalForm hk c) (c - ε))
     (h : modelLowerRoundMap hk ε r δ θ y = modelLowerRoundMap hk ε r δ θ z) : y = z := by
-  have hneg : negPart hk y = negPart hk z := by
-    have hneg' := congrArg (negPart hk) h
+  have hneg : ModelCell.negPart hk y = ModelCell.negPart hk z := by
+    have hneg' := congrArg (ModelCell.negPart hk) h
     simpa [modelLowerRoundMap_negPart] using hneg'
-  have hpos : posPart hk y = posPart hk z := by
-    have hpos' := congrArg (posPart hk) h
+  have hpos : ModelCell.posPart hk y = ModelCell.posPart hk z := by
+    have hpos' := congrArg (ModelCell.posPart hk) h
     rw [modelLowerRoundMap_posPart, modelLowerRoundMap_posPart] at hpos'
-    have ht : ‖negPart hk y‖ ^ 2 = ‖negPart hk z‖ ^ 2 := by
+    have ht : ‖ModelCell.negPart hk y‖ ^ 2 = ‖ModelCell.negPart hk z‖ ^ 2 := by
       exact congrArg (fun v : EuclideanSpace ℝ (Fin k) => ‖v‖ ^ 2) hneg
-    have hsc : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) =
-        modelRoundScale ε r δ θ (‖negPart hk z‖ ^ 2) := by
+    have hsc : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) =
+        modelRoundScale ε r δ θ (‖ModelCell.negPart hk z‖ ^ 2) := by
       rw [ht]
-    have hsc_pos : 0 < modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) := by
-      have hle : 2 * ε ≤ ‖negPart hk y‖ ^ 2 := by
+    have hsc_pos : 0 < modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) := by
+      have hle : 2 * ε ≤ ‖ModelCell.negPart hk y‖ ^ 2 := by
         have hsplit := morseNormalForm_split hk c y
         change morseNormalForm hk c y ≤ c - ε at hy
-        have hpos0 : 0 ≤ ‖posPart hk y‖ ^ 2 := sq_nonneg _
+        have hpos0 : 0 ≤ ‖ModelCell.posPart hk y‖ ^ 2 := sq_nonneg _
         nlinarith only [hsplit, hy, hpos0]
       exact modelRoundScale_pos_of_ge hδ hθ hδr hθr hle
-    have hsmul : (modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) •
-        posPart hk y : EuclideanSpace ℝ (Fin (n - k))) =
-        modelRoundScale ε r δ θ (‖negPart hk z‖ ^ 2) • posPart hk z := hpos'
+    have hsmul : (modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) •
+        ModelCell.posPart hk y : EuclideanSpace ℝ (Fin (n - k))) =
+        modelRoundScale ε r δ θ (‖ModelCell.negPart hk z‖ ^ 2) • ModelCell.posPart hk z := hpos'
     rw [← hsc] at hsmul
     exact (smul_right_injective (EuclideanSpace ℝ (Fin (n - k))) (r :=
-      modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2)) (ne_of_gt hsc_pos)) hsmul
+      modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)) (ne_of_gt hsc_pos)) hsmul
   rw [← recombine_decompose hk y, ← recombine_decompose hk z]
-  have hpairs : (negPart hk y, posPart hk y) = (negPart hk z, posPart hk z) := by
+  have hpairs : (ModelCell.negPart hk y, ModelCell.posPart hk y) = (ModelCell.negPart hk z, ModelCell.posPart hk z) := by
     apply Prod.ext
     · exact hneg
     · exact hpos
@@ -8109,19 +7329,19 @@ theorem modelLowerRoundMap_injective {n k : ℕ} (hk : k ≤ n) (c ε r δ θ : 
 
 noncomputable def modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (y : MorseModel n) : MorseModel n :=
-  recombine hk (negPart hk y)
-    ((modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2))⁻¹ • posPart hk y)
+  recombine hk (ModelCell.negPart hk y)
+    ((modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2))⁻¹ • ModelCell.posPart hk y)
 
 theorem modelLowerRoundMapUnround_negPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (y : MorseModel n) :
-    negPart hk (modelLowerRoundMapUnround hk ε r δ θ y) = negPart hk y := by
+    ModelCell.negPart hk (modelLowerRoundMapUnround hk ε r δ θ y) = ModelCell.negPart hk y := by
   dsimp [modelLowerRoundMapUnround]
-  rw [negPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
 
 theorem modelLowerRoundMapUnround_posPart {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (y : MorseModel n) :
-    posPart hk (modelLowerRoundMapUnround hk ε r δ θ y) =
-      (modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2))⁻¹ • posPart hk y := by
+    ModelCell.posPart hk (modelLowerRoundMapUnround hk ε r δ θ y) =
+      (modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2))⁻¹ • ModelCell.posPart hk y := by
   dsimp [modelLowerRoundMapUnround]
   rw [posPart_recombine]
 
@@ -8129,32 +7349,35 @@ theorem contDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ �
     (hθ : 0 < θ) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2) :
     ContDiff ℝ (⊤ : ℕ∞) (modelLowerRoundMapUnround hk ε r δ θ) := by
   have hsc : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2)) :=
+      (fun y : MorseModel n => modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)) :=
     (contDiff_modelRoundScale hθ hδ hδr hθr).comp (contDiff_negPart_normSq hk)
   have hsc_inv : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : MorseModel n => (modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2))⁻¹) :=
+      (fun y : MorseModel n => (modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2))⁻¹) :=
     hsc.inv (fun y => ne_of_gt (modelRoundScale_pos hδ hθ hδr hθr))
   rw [contDiff_pi]
   intro i
   by_cases hi : i.val < k
   · have hcoord : (fun y : MorseModel n => modelLowerRoundMapUnround hk ε r δ θ y i) =
-        fun y : MorseModel n => (negPart hk y) ⟨i.val, hi⟩ := by
+        fun y : MorseModel n => (ModelCell.negPart hk y) ⟨i.val, hi⟩ := by
       funext y
       have hneq : i = negIdx hk ⟨i.val, hi⟩ := by
         apply Fin.ext
         rfl
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMapUnround hk ε r δ θ y)]
-      rw [recombine_negPart hk (negPart hk (modelLowerRoundMapUnround hk ε r δ θ y))
-        (posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val, hi⟩]
+      rw [ofLp_recombine_eq_split,
+        show negIdx hk ⟨i.val, hi⟩ = Attachment.negIdx hk ⟨i.val, hi⟩ from rfl,
+        Attachment.recombine_negPart hk (ModelCell.negPart hk (modelLowerRoundMapUnround hk ε r δ θ y))
+          (ModelCell.posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMapUnround_negPart]
     rw [hcoord]
+    unfold ModelCell.negPart
     fun_prop
   · have hi' : i.val - k < n - k := by
       omega
     have hcoord : (fun y : MorseModel n => modelLowerRoundMapUnround hk ε r δ θ y i) =
         fun y : MorseModel n =>
-          (modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2))⁻¹ * (posPart hk y) ⟨i.val - k, hi'⟩ := by
+          (modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2))⁻¹ * (ModelCell.posPart hk y) ⟨i.val - k, hi'⟩ := by
       funext y
       have hneq : i = posIdx hk ⟨i.val - k, hi'⟩ := by
         apply Fin.ext
@@ -8162,11 +7385,14 @@ theorem contDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ �
         omega
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMapUnround hk ε r δ θ y)]
-      rw [recombine_posPart hk (negPart hk (modelLowerRoundMapUnround hk ε r δ θ y))
-        (posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val - k, hi'⟩]
+      rw [ofLp_recombine_eq_split,
+        show posIdx hk ⟨i.val - k, hi'⟩ = Attachment.posIdx hk ⟨i.val - k, hi'⟩ from rfl,
+        Attachment.recombine_posPart hk (ModelCell.negPart hk (modelLowerRoundMapUnround hk ε r δ θ y))
+          (ModelCell.posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val - k, hi'⟩]
       rw [modelLowerRoundMapUnround_posPart]
       simp
     rw [hcoord]
+    unfold ModelCell.posPart
     fun_prop
 
 theorem contMDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
@@ -8178,18 +7404,18 @@ theorem contMDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ 
 theorem modelLowerRoundMapUnround_round {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (hθ : 0 < θ) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2) (z : MorseModel n) :
     modelLowerRoundMapUnround hk ε r δ θ (modelLowerRoundMap hk ε r δ θ z) = z := by
-  let t : ℝ := ‖negPart hk z‖ ^ 2
+  let t : ℝ := ‖ModelCell.negPart hk z‖ ^ 2
   have hscale_pos : 0 < modelRoundScale ε r δ θ t := modelRoundScale_pos hδ hθ hδr hθr
   have hscale_ne : modelRoundScale ε r δ θ t ≠ 0 := ne_of_gt hscale_pos
-  have hneg : negPart hk (modelLowerRoundMapUnround hk ε r δ θ (modelLowerRoundMap hk ε r δ θ z)) =
-      negPart hk z := by
+  have hneg : ModelCell.negPart hk (modelLowerRoundMapUnround hk ε r δ θ (modelLowerRoundMap hk ε r δ θ z)) =
+      ModelCell.negPart hk z := by
     dsimp [modelLowerRoundMapUnround, modelLowerRoundMap]
-    rw [negPart_recombine, negPart_recombine]
-  have hpos : posPart hk (modelLowerRoundMapUnround hk ε r δ θ (modelLowerRoundMap hk ε r δ θ z)) =
-      posPart hk z := by
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
+  have hpos : ModelCell.posPart hk (modelLowerRoundMapUnround hk ε r δ θ (modelLowerRoundMap hk ε r δ θ z)) =
+      ModelCell.posPart hk z := by
     dsimp [modelLowerRoundMapUnround, modelLowerRoundMap]
-    rw [posPart_recombine, negPart_recombine, posPart_recombine]
-    change (modelRoundScale ε r δ θ t)⁻¹ • (modelRoundScale ε r δ θ t • posPart hk z) = posPart hk z
+    rw [posPart_recombine, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
+    change (modelRoundScale ε r δ θ t)⁻¹ • (modelRoundScale ε r δ θ t • ModelCell.posPart hk z) = ModelCell.posPart hk z
     rw [smul_smul]
     rw [inv_mul_cancel₀ hscale_ne]
     simp
@@ -8209,7 +7435,7 @@ theorem modelLowerRoundMapUnround_mem_sublevel {n k : ℕ} (hk : k ≤ n) (c ε 
     (hθ : 0 < θ) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2) {y : MorseModel n}
     (hy : y ∈ modelLowerRoundMap hk ε r δ θ '' (sublevel (morseNormalForm hk c) (c - ε))) :
     modelLowerRoundMapUnround hk ε r δ θ y ∈ sublevel (morseNormalForm hk c) (c - ε) := by
-  let t : ℝ := ‖negPart hk y‖ ^ 2
+  let t : ℝ := ‖ModelCell.negPart hk y‖ ^ 2
   have hscale_pos : 0 < modelRoundScale ε r δ θ t := modelRoundScale_pos hδ hθ hδr hθr
   have hscale_ne : modelRoundScale ε r δ θ t ≠ 0 := ne_of_gt hscale_pos
   have hinner : modelCapRoundedLowerFunctionInner hk c ε r δ θ y ≤ c :=
@@ -8217,24 +7443,24 @@ theorem modelLowerRoundMapUnround_mem_sublevel {n k : ℕ} (hk : k ≤ n) (c ε 
   change morseNormalForm hk c (modelLowerRoundMapUnround hk ε r δ θ y) ≤ c - ε
   dsimp [modelLowerRoundMapUnround]
   rw [morseNormalForm_split]
-  rw [negPart_recombine, posPart_recombine]
-  have hpos' : ‖(modelRoundScale ε r δ θ t)⁻¹ • posPart hk y‖ ^ 2 =
-      ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖posPart hk y‖ ^ 2 := by
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
+  have hpos' : ‖(modelRoundScale ε r δ θ t)⁻¹ • ModelCell.posPart hk y‖ ^ 2 =
+      ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
     rw [norm_smul]
     rw [Real.norm_eq_abs]
     rw [mul_pow]
     rw [sq_abs]
-  have hinner_ineq : ‖posPart hk y‖ ^ 2 ≤ modelLowerRoundBound ε r δ θ t := by
-    change c + (1 / 2) * (‖posPart hk y‖ ^ 2 - modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2)) ≤ c at hinner
+  have hinner_ineq : ‖ModelCell.posPart hk y‖ ^ 2 ≤ modelLowerRoundBound ε r δ θ t := by
+    change c + (1 / 2) * (‖ModelCell.posPart hk y‖ ^ 2 - modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)) ≤ c at hinner
     nlinarith
-  have hinner' : ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖posPart hk y‖ ^ 2 ≤
+  have hinner' : ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 ≤
       t - 2 * ε := by
     have hsq : ((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * modelLowerRoundBound ε r δ θ t = t - 2 * ε := by
       dsimp [modelLowerRoundBound]
       have hden : modelRoundScale ε r δ θ t ^ 2 ≠ 0 := pow_ne_zero 2 hscale_ne
       field_simp [hden]
     nlinarith only [hinner_ineq, hsq]
-  have hz : c + (1 / 2) * (((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖posPart hk y‖ ^ 2 - t) ≤ c - ε := by
+  have hz : c + (1 / 2) * (((modelRoundScale ε r δ θ t)⁻¹) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 - t) ≤ c - ε := by
     nlinarith only [hinner']
   simpa [hpos', t] using hz
 
@@ -8242,9 +7468,9 @@ theorem modelLowerRoundMap_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε r δ θ :
     (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2)
     {y : MorseModel n} (hy : y ∈ sublevel (morseNormalForm hk c) (c - ε)) :
     morseNorm n (modelLowerRoundMap hk ε r δ θ y) ^ 2 ≤
-      ‖negPart hk y‖ ^ 2 + smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
-  have hatt : ‖posPart hk (modelLowerRoundMap hk ε r δ θ y)‖ ^ 2 ≤
-      smoothCap ε r δ (‖negPart hk (modelLowerRoundMap hk ε r δ θ y)‖ ^ 2) := by
+      ‖ModelCell.negPart hk y‖ ^ 2 + smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
+  have hatt : ‖ModelCell.posPart hk (modelLowerRoundMap hk ε r δ θ y)‖ ^ 2 ≤
+      smoothCap ε r δ (‖ModelCell.negPart hk (modelLowerRoundMap hk ε r δ θ y)‖ ^ 2) := by
     simpa [modelAttachedRegion] using
       (modelLowerRoundMap_mem_attached hk c ε r δ θ hδ hθ hδr y hy)
   rw [modelLowerRoundMap_negPart] at hatt
@@ -8256,15 +7482,15 @@ theorem modelLowerRoundMapUnround_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε r 
     (hθ : 0 < θ) (hδ : 0 < δ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2) {y : MorseModel n}
     (hy : y ∈ modelLowerRoundMap hk ε r δ θ '' (sublevel (morseNormalForm hk c) (c - ε))) :
     morseNorm n (modelLowerRoundMapUnround hk ε r δ θ y) ^ 2 ≤
-      2 * ‖negPart hk y‖ ^ 2 - 2 * ε := by
+      2 * ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
   have hsub := modelLowerRoundMapUnround_mem_sublevel hk c ε r δ θ hθ hδ hδr hθr hy
-  have hneg : negPart hk (modelLowerRoundMapUnround hk ε r δ θ y) = negPart hk y := by
+  have hneg : ModelCell.negPart hk (modelLowerRoundMapUnround hk ε r δ θ y) = ModelCell.negPart hk y := by
     dsimp [modelLowerRoundMapUnround]
-    rw [negPart_recombine]
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine]
   rw [morseNorm_sq_eq_negPart_add_posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)]
   rw [hneg]
-  have hle : ‖posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)‖ ^ 2 ≤
-      ‖negPart hk y‖ ^ 2 - 2 * ε := by
+  have hle : ‖ModelCell.posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)‖ ^ 2 ≤
+      ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by
     have hsplit := morseNormalForm_split hk c (modelLowerRoundMapUnround hk ε r δ θ y)
     rw [hneg] at hsplit
     change morseNormalForm hk c (modelLowerRoundMapUnround hk ε r δ θ y) ≤ c - ε at hsub
@@ -8274,30 +7500,30 @@ theorem modelLowerRoundMapUnround_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε r 
 theorem modelLowerRoundMap_norm_sq_le_of_negPart_le {n k : ℕ} (hk : k ≤ n) (c ε r δ θ : ℝ)
     (hε : 0 ≤ ε) (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) {y : MorseModel n}
     (hy : y ∈ sublevel (morseNormalForm hk c) (c - ε))
-    (ht : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ) :
+    (ht : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ) :
     morseNorm n (modelLowerRoundMap hk ε r δ θ y) ^ 2 ≤ 2 * (r ^ 2 + 2 * ε + δ) := by
   have hle := modelLowerRoundMap_norm_sq_le hk c ε r δ θ hδ hθ hδr hy
-  have hcap : smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤ r ^ 2 + 2 * ε + δ := by
+  have hcap : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤ r ^ 2 + 2 * ε + δ := by
     have hr : r ^ 2 ≤ r ^ 2 + 2 * ε + δ := by nlinarith only [hε, hδ]
-    exact le_trans (smoothCap_le_max hε hδ (t := ‖negPart hk y‖ ^ 2)) (max_le hr ht)
+    exact le_trans (smoothCap_le_max hε hδ (t := ‖ModelCell.negPart hk y‖ ^ 2)) (max_le hr ht)
   nlinarith only [hle, hcap, ht]
 
 theorem modelLowerRoundMapUnround_norm_sq_le_of_negPart_le {n k : ℕ} (hk : k ≤ n)
     (c ε r δ θ : ℝ) (hε : 0 ≤ ε) (hθ : 0 < θ) (hδ : 0 < δ) (hδr : δ < r ^ 2)
     (hθr : θ < r ^ 2) {y : MorseModel n}
     (hy : y ∈ modelLowerRoundMap hk ε r δ θ '' (sublevel (morseNormalForm hk c) (c - ε)))
-    (ht : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ) :
+    (ht : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ) :
     morseNorm n (modelLowerRoundMapUnround hk ε r δ θ y) ^ 2 ≤ 2 * (r ^ 2 + 2 * ε + δ) := by
   have hle := modelLowerRoundMapUnround_norm_sq_le hk c ε r δ θ hθ hδ hδr hθr hy
   nlinarith only [hε, hle, ht]
 
 theorem modelLowerRoundMapUnround_eq_self_of_ge {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (hθ : 0 < θ) (hδ : 0 < δ) {y : MorseModel n}
-    (ht : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2) :
+    (ht : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2) :
     modelLowerRoundMapUnround hk ε r δ θ y = y := by
   rw [← recombine_decompose hk y]
   dsimp [modelLowerRoundMapUnround]
-  rw [negPart_recombine, posPart_recombine]
+  rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, posPart_recombine]
   rw [modelRoundScale_eq_one_of_ge hθ hδ ht]
   simp
 
@@ -8306,7 +7532,7 @@ theorem modelLowerRoundMap_morseNorm_le_max {n k : ℕ} (hk : k ≤ n) (c ε r �
     (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2) {y : MorseModel n}
     (hy : y ∈ sublevel (morseNormalForm hk c) (c - ε)) :
     morseNorm n (modelLowerRoundMap hk ε r δ θ y) ≤ max R₀ (morseNorm n y) := by
-  by_cases hle : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ
+  by_cases hle : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ
   · have hnormle := modelLowerRoundMap_norm_sq_le_of_negPart_le hk c ε r δ θ hε hδ hθ hδr hy hle
     have hsq : morseNorm n (modelLowerRoundMap hk ε r δ θ y) ^ 2 ≤ R₀ ^ 2 := by
       nlinarith only [hnormle, hbig]
@@ -8314,7 +7540,7 @@ theorem modelLowerRoundMap_morseNorm_le_max {n k : ℕ} (hk : k ≤ n) (c ε r �
     have hnonneg : 0 ≤ morseNorm n (modelLowerRoundMap hk ε r δ θ y) := norm_nonneg _
     rw [abs_of_nonneg hnonneg, abs_of_nonneg hR0] at habs
     exact le_trans habs (le_max_left _ _)
-  · have hgt : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2 := le_of_not_ge hle
+  · have hgt : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2 := le_of_not_ge hle
     have hself := modelLowerRoundMap_eq_self_of_ge hk ε r δ θ hθ hδ y hgt
     rw [hself]
     exact le_max_right _ _
@@ -8333,13 +7559,13 @@ theorem modelLowerRoundMap_morseNorm_le_max_two_of_near_sublevel {n k : ℕ} (hk
     (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2) (y : MorseModel n)
     (hy : morseNormalForm hk c y < c - ε + η) :
     morseNorm n (modelLowerRoundMap hk ε r δ θ y) ≤ max (2 * R₀) (morseNorm n y) := by
-  by_cases hneg : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2
+  by_cases hneg : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2
   · have hself := modelLowerRoundMap_eq_self_of_ge hk ε r δ θ hθ hδ y hneg
     rw [hself]
     exact le_max_right _ _
-  · have hneg_lt : ‖negPart hk y‖ ^ 2 < r ^ 2 + 2 * ε + δ := lt_of_not_ge hneg
-    by_cases hsmall : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε - θ
-    · have hscale1 : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) = 1 :=
+  · have hneg_lt : ‖ModelCell.negPart hk y‖ ^ 2 < r ^ 2 + 2 * ε + δ := lt_of_not_ge hneg
+    by_cases hsmall : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε - θ
+    · have hscale1 : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) = 1 :=
         modelRoundScale_eq_one_of_le hθ hsmall
       have hself : modelLowerRoundMap hk ε r δ θ y = y := by
         dsimp [modelLowerRoundMap]
@@ -8348,42 +7574,42 @@ theorem modelLowerRoundMap_morseNorm_le_max_two_of_near_sublevel {n k : ℕ} (hk
         exact recombine_decompose hk y
       rw [hself]
       exact le_max_right _ _
-    · have hmid : r ^ 2 + 2 * ε - θ < ‖negPart hk y‖ ^ 2 := lt_of_not_ge hsmall
+    · have hmid : r ^ 2 + 2 * ε - θ < ‖ModelCell.negPart hk y‖ ^ 2 := lt_of_not_ge hsmall
       have hθr : θ < r ^ 2 := by nlinarith only [hηθ, hη]
-      have h2ε : 2 * ε < ‖negPart hk y‖ ^ 2 := by nlinarith only [hmid, hθr]
-      have hden_pos : 0 < ‖negPart hk y‖ ^ 2 - 2 * ε := by nlinarith only [h2ε]
-      have hden_ge : r ^ 2 - θ ≤ ‖negPart hk y‖ ^ 2 - 2 * ε := by nlinarith only [hmid]
-      have hpos_lt : ‖posPart hk y‖ ^ 2 < ‖negPart hk y‖ ^ 2 - 2 * ε + 2 * η := by
+      have h2ε : 2 * ε < ‖ModelCell.negPart hk y‖ ^ 2 := by nlinarith only [hmid, hθr]
+      have hden_pos : 0 < ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by nlinarith only [h2ε]
+      have hden_ge : r ^ 2 - θ ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := by nlinarith only [hmid]
+      have hpos_lt : ‖ModelCell.posPart hk y‖ ^ 2 < ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε + 2 * η := by
         rw [morseNormalForm_split hk c y] at hy
         nlinarith only [hy]
-      have hpos_le : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε + 2 * η := le_of_lt hpos_lt
-      have hratio2 : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 ≤
-          smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 - 2 * ε) :=
+      have hpos_le : ‖ModelCell.posPart hk y‖ ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε + 2 * η := le_of_lt hpos_lt
+      have hratio2 : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 ≤
+          smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) :=
         modelRoundScale_sq_le_ratio hδ hθ hδr h2ε
-      have hηden : 2 * η ≤ ‖negPart hk y‖ ^ 2 - 2 * ε := le_trans hηθ hden_ge
-      have hpos_ratio : ‖posPart hk y‖ ^ 2 / (‖negPart hk y‖ ^ 2 - 2 * ε) ≤ 2 := by
+      have hηden : 2 * η ≤ ‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε := le_trans hηθ hden_ge
+      have hpos_ratio : ‖ModelCell.posPart hk y‖ ^ 2 / (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) ≤ 2 := by
         rw [div_le_iff₀ hden_pos]
         nlinarith only [hpos_le, hηden]
-      have hcapmul : smoothCap ε r δ (‖negPart hk y‖ ^ 2) * (‖posPart hk y‖ ^ 2 /
-          (‖negPart hk y‖ ^ 2 - 2 * ε)) ≤ R₀ ^ 2 := by
-        have hcaple : smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤ r ^ 2 + 2 * ε + δ := by
-          have hmax := smoothCap_le_max (ε := ε) (r := r) (δ := δ) (t := ‖negPart hk y‖ ^ 2) hε hδ
-          have hmax2 : max (r ^ 2) (‖negPart hk y‖ ^ 2) ≤ r ^ 2 + 2 * ε + δ :=
+      have hcapmul : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) * (‖ModelCell.posPart hk y‖ ^ 2 /
+          (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε)) ≤ R₀ ^ 2 := by
+        have hcaple : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤ r ^ 2 + 2 * ε + δ := by
+          have hmax := smoothCap_le_max (ε := ε) (r := r) (δ := δ) (t := ‖ModelCell.negPart hk y‖ ^ 2) hε hδ
+          have hmax2 : max (r ^ 2) (‖ModelCell.negPart hk y‖ ^ 2) ≤ r ^ 2 + 2 * ε + δ :=
             max_le (by nlinarith only [hε, hδ]) (le_of_lt hneg_lt)
           exact le_trans hmax hmax2
-        have hcapnonneg : 0 ≤ smoothCap ε r δ (‖negPart hk y‖ ^ 2) := smoothCap_nonneg hδ hδr
-        have hpos_ratio_nonneg : 0 ≤ ‖posPart hk y‖ ^ 2 / (‖negPart hk y‖ ^ 2 - 2 * ε) :=
+        have hcapnonneg : 0 ≤ smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := smoothCap_nonneg hδ hδr
+        have hpos_ratio_nonneg : 0 ≤ ‖ModelCell.posPart hk y‖ ^ 2 / (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε) :=
           div_nonneg (sq_nonneg _) (le_of_lt hden_pos)
         have hle1 := mul_le_mul_of_nonneg_left hpos_ratio hcapnonneg
         have hle2 := mul_le_mul_of_nonneg_right hcaple hpos_ratio_nonneg
         nlinarith only [hle1, hle2, hbig]
-      have hround_pos : ‖modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) • posPart hk y‖ ^ 2 ≤ R₀ ^ 2 := by
+      have hround_pos : ‖modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) • ModelCell.posPart hk y‖ ^ 2 ≤ R₀ ^ 2 := by
         rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
-        have hle := mul_le_mul_of_nonneg_right hratio2 (sq_nonneg ‖posPart hk y‖)
-        have hrew : (smoothCap ε r δ (‖negPart hk y‖ ^ 2) / (‖negPart hk y‖ ^ 2 - 2 * ε)) *
-            ‖posPart hk y‖ ^ 2 =
-            smoothCap ε r δ (‖negPart hk y‖ ^ 2) * (‖posPart hk y‖ ^ 2 /
-              (‖negPart hk y‖ ^ 2 - 2 * ε)) := by
+        have hle := mul_le_mul_of_nonneg_right hratio2 (sq_nonneg ‖ModelCell.posPart hk y‖)
+        have hrew : (smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) / (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε)) *
+            ‖ModelCell.posPart hk y‖ ^ 2 =
+            smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) * (‖ModelCell.posPart hk y‖ ^ 2 /
+              (‖ModelCell.negPart hk y‖ ^ 2 - 2 * ε)) := by
           field_simp [ne_of_gt hden_pos]
         nlinarith only [hle, hrew, hcapmul]
       have hround_norm_sq : morseNorm n (modelLowerRoundMap hk ε r δ θ y) ^ 2 ≤ (2 * R₀) ^ 2 := by
@@ -8406,8 +7632,8 @@ theorem modelLowerRoundMapGlobal_morseNorm_le_max_two {n k : ℕ} (hk : k ≤ n)
     exact le_max_right _ _
   · have hbelow : morseNormalForm hk c y < c - ε + η := lt_of_not_ge habove
     have hscale_le : modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 ≤
-        max (modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2) (1 : ℝ) := by
-      let a : ℝ := modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2)
+        max (modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2) (1 : ℝ) := by
+      let a : ℝ := modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2)
       let s : ℝ := Real.smoothTransition ((morseNormalForm hk c y - (c - ε)) / η)
       dsimp [modelLowerRoundScaleGlobal, a, s]
       have hs0 : 0 ≤ s := Real.smoothTransition.nonneg _
@@ -8428,11 +7654,11 @@ theorem modelLowerRoundMapGlobal_morseNorm_le_max_two {n k : ℕ} (hk : k ≤ n)
       hε hδ hθ hδr hη hηθ hR0 hbig y hbelow
     have hnorm : morseNorm n (modelLowerRoundMapGlobal hk c ε r δ θ η y) ^ 2 ≤
         max (morseNorm n (modelLowerRoundMap hk ε r δ θ y) ^ 2) (morseNorm n y ^ 2) := by
-      have hsmul_global : ‖modelLowerRoundScaleGlobal hk c ε r δ θ η y • posPart hk y‖ ^ 2 =
-          modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 * ‖posPart hk y‖ ^ 2 := by
+      have hsmul_global : ‖modelLowerRoundScaleGlobal hk c ε r δ θ η y • ModelCell.posPart hk y‖ ^ 2 =
+          modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
-      have hsmul_round : ‖modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) • posPart hk y‖ ^ 2 =
-          modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 * ‖posPart hk y‖ ^ 2 := by
+      have hsmul_round : ‖modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) • ModelCell.posPart hk y‖ ^ 2 =
+          modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
         rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
       rw [morseNorm_sq_eq_negPart_add_posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)]
       rw [modelLowerRoundMapGlobal_negPart, modelLowerRoundMapGlobal_posPart]
@@ -8441,28 +7667,28 @@ theorem modelLowerRoundMapGlobal_morseNorm_le_max_two {n k : ℕ} (hk : k ≤ n)
       rw [modelLowerRoundMap_negPart, modelLowerRoundMap_posPart]
       rw [hsmul_round]
       rw [morseNorm_sq_eq_negPart_add_posPart hk y]
-      have hpos : 0 ≤ ‖posPart hk y‖ ^ 2 := sq_nonneg _
-      by_cases hle : modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 ≤ 1
+      have hpos : 0 ≤ ‖ModelCell.posPart hk y‖ ^ 2 := sq_nonneg _
+      by_cases hle : modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 ≤ 1
       · have hσ_le : modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 ≤ 1 := by
           simpa [hle] using hscale_le
-        have hmul : modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 * ‖posPart hk y‖ ^ 2 ≤
-            ‖posPart hk y‖ ^ 2 := by
+        have hmul : modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 ≤
+            ‖ModelCell.posPart hk y‖ ^ 2 := by
           simpa [mul_comm, mul_left_comm, mul_assoc] using mul_le_mul_of_nonneg_left hσ_le hpos
-        have hmax : ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 ≤
-            max (‖negPart hk y‖ ^ 2 + modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 * ‖posPart hk y‖ ^ 2)
-              (‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2) :=
+        have hmax : ‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2 ≤
+            max (‖ModelCell.negPart hk y‖ ^ 2 + modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2)
+              (‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2) :=
           le_max_right _ _
         nlinarith only [hmul, hmax]
-      · have hge : 1 ≤ modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 := le_of_not_ge hle
+      · have hge : 1 ≤ modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 := le_of_not_ge hle
         have hσ_le : modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 ≤
-            modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 := by
+            modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 := by
           simpa [hge] using hscale_le
-        have hmul : modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 * ‖posPart hk y‖ ^ 2 ≤
-            modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 * ‖posPart hk y‖ ^ 2 := by
+        have hmul : modelLowerRoundScaleGlobal hk c ε r δ θ η y ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 ≤
+            modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 := by
           simpa [mul_comm, mul_left_comm, mul_assoc] using mul_le_mul_of_nonneg_left hσ_le hpos
-        have hmax : ‖negPart hk y‖ ^ 2 + modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 * ‖posPart hk y‖ ^ 2 ≤
-            max (‖negPart hk y‖ ^ 2 + modelRoundScale ε r δ θ (‖negPart hk y‖ ^ 2) ^ 2 * ‖posPart hk y‖ ^ 2)
-              (‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2) :=
+        have hmax : ‖ModelCell.negPart hk y‖ ^ 2 + modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2 ≤
+            max (‖ModelCell.negPart hk y‖ ^ 2 + modelRoundScale ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) ^ 2 * ‖ModelCell.posPart hk y‖ ^ 2)
+              (‖ModelCell.negPart hk y‖ ^ 2 + ‖ModelCell.posPart hk y‖ ^ 2) :=
           le_max_left _ _
         nlinarith only [hmul, hmax]
     have hmax_le : max (morseNorm n (modelLowerRoundMap hk ε r δ θ y) ^ 2) (morseNorm n y ^ 2) ≤
@@ -8495,7 +7721,7 @@ theorem modelLowerRoundMapUnround_morseNorm_le_max {n k : ℕ} (hk : k ≤ n) (c
     (hR0 : 0 ≤ R₀) (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2) {y : MorseModel n}
     (hy : y ∈ modelLowerRoundMap hk ε r δ θ '' (sublevel (morseNormalForm hk c) (c - ε))) :
     morseNorm n (modelLowerRoundMapUnround hk ε r δ θ y) ≤ max R₀ (morseNorm n y) := by
-  by_cases hle : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ
+  by_cases hle : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ
   · have hnormle := modelLowerRoundMapUnround_norm_sq_le_of_negPart_le hk c ε r δ θ hε hθ hδ hδr hθr hy hle
     have hsq : morseNorm n (modelLowerRoundMapUnround hk ε r δ θ y) ^ 2 ≤ R₀ ^ 2 := by
       nlinarith only [hnormle, hbig]
@@ -8503,7 +7729,7 @@ theorem modelLowerRoundMapUnround_morseNorm_le_max {n k : ℕ} (hk : k ≤ n) (c
     have hnonneg : 0 ≤ morseNorm n (modelLowerRoundMapUnround hk ε r δ θ y) := norm_nonneg _
     rw [abs_of_nonneg hnonneg, abs_of_nonneg hR0] at habs
     exact le_trans habs (le_max_left _ _)
-  · have hgt : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2 := le_of_not_ge hle
+  · have hgt : r ^ 2 + 2 * ε + δ ≤ ‖ModelCell.negPart hk y‖ ^ 2 := le_of_not_ge hle
     have hself := modelLowerRoundMapUnround_eq_self_of_ge hk ε r δ θ hθ hδ hgt
     rw [hself]
     exact le_max_right _ _
@@ -8511,10 +7737,10 @@ theorem modelLowerRoundMapUnround_morseNorm_le_max {n k : ℕ} (hk : k ≤ n) (c
 theorem modelLowerRoundMap_image_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε r δ θ : ℝ)
     (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) {y : MorseModel n}
     (hy : y ∈ modelLowerRoundMap hk ε r δ θ '' (sublevel (morseNormalForm hk c) (c - ε))) :
-    morseNorm n y ^ 2 ≤ ‖negPart hk y‖ ^ 2 + smoothCap ε r δ (‖negPart hk y‖ ^ 2) := by
+    morseNorm n y ^ 2 ≤ ‖ModelCell.negPart hk y‖ ^ 2 + smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) := by
   rcases hy with ⟨z, hz, hzy⟩
   have hle := modelLowerRoundMap_norm_sq_le hk c ε r δ θ hδ hθ hδr hz
-  have hneg : negPart hk y = negPart hk z := by
+  have hneg : ModelCell.negPart hk y = ModelCell.negPart hk z := by
     rw [← hzy]
     exact modelLowerRoundMap_negPart hk ε r δ θ z
   rw [hzy] at hle
@@ -8524,12 +7750,12 @@ theorem modelLowerRoundMap_image_norm_sq_le {n k : ℕ} (hk : k ≤ n) (c ε r �
 theorem modelLowerRoundMap_image_norm_sq_le_of_negPart_le {n k : ℕ} (hk : k ≤ n)
     (c ε r δ θ : ℝ) (hε : 0 ≤ ε) (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) {y : MorseModel n}
     (hy : y ∈ modelLowerRoundMap hk ε r δ θ '' (sublevel (morseNormalForm hk c) (c - ε)))
-    (ht : ‖negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ) :
+    (ht : ‖ModelCell.negPart hk y‖ ^ 2 ≤ r ^ 2 + 2 * ε + δ) :
     morseNorm n y ^ 2 ≤ 2 * (r ^ 2 + 2 * ε + δ) := by
   have hle := modelLowerRoundMap_image_norm_sq_le hk c ε r δ θ hδ hθ hδr hy
-  have hcap : smoothCap ε r δ (‖negPart hk y‖ ^ 2) ≤ r ^ 2 + 2 * ε + δ := by
+  have hcap : smoothCap ε r δ (‖ModelCell.negPart hk y‖ ^ 2) ≤ r ^ 2 + 2 * ε + δ := by
     have hr : r ^ 2 ≤ r ^ 2 + 2 * ε + δ := by nlinarith only [hε, hδ]
-    exact le_trans (smoothCap_le_max hε hδ (t := ‖negPart hk y‖ ^ 2)) (max_le hr ht)
+    exact le_trans (smoothCap_le_max hε hδ (t := ‖ModelCell.negPart hk y‖ ^ 2)) (max_le hr ht)
   nlinarith only [hle, hcap, ht]
 
 theorem modelRoundCapInterp_eq {ε r a b t : ℝ} (hε : 0 < ε) (hr : 0 < r) (ha0 : 0 < a)
@@ -8737,7 +7963,7 @@ theorem modelRoundCapQ_nonneg {ε r δ θ a b : ℝ} (hε : 0 < ε) (hδ : 0 < �
 theorem modelHandleRoundMap_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (hε : 0 < ε) (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2) (hr : 0 < r)
     (p : StandardHandle k (n - k)) :
-    ‖posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
+    ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
       modelRoundCapQ ε r δ θ (‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2)
         (‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) := by
   rw [modelHandleRoundMap_posPart]
@@ -8774,7 +8000,7 @@ theorem modelHandleRoundMap_posPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ 
 
 theorem modelHandleRoundMap_negPart_norm_sq {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ)
     (hε : 0 ≤ ε) (p : StandardHandle k (n - k)) :
-    ‖negPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
+    ‖ModelCell.negPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
       (2 * ε + r ^ 2 * ‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) *
         ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 := by
   rw [modelHandleRoundMap_negPart]
@@ -9267,11 +8493,11 @@ theorem lowerRound_union_handleRound_subset_modelAttachedRegion {n k : ℕ} (hk 
 theorem modelAttachedRegion_mem_handleRound_of_negPart_gt {n k : ℕ} (hk : k ≤ n)
     (ε r δ θ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2)
     (hr : 0 < r) {y : MorseModel n} (hy : y ∈ modelAttachedRegion hk ε r δ)
-    (hq_gt : modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2) < ‖posPart hk y‖ ^ 2)
-    (ht2 : 2 * ε < ‖negPart hk y‖ ^ 2) :
+    (hq_gt : modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) < ‖ModelCell.posPart hk y‖ ^ 2)
+    (ht2 : 2 * ε < ‖ModelCell.negPart hk y‖ ^ 2) :
     y ∈ Set.range (modelHandleRoundMap hk ε r δ θ) := by
-  let t : ℝ := ‖negPart hk y‖ ^ 2
-  let q : ℝ := ‖posPart hk y‖ ^ 2
+  let t : ℝ := ‖ModelCell.negPart hk y‖ ^ 2
+  let q : ℝ := ‖ModelCell.posPart hk y‖ ^ 2
   let D : ℝ := r ^ 2 + 2 * ε - t
   have hq_le : q ≤ smoothCap ε r δ t := by
     simpa [modelAttachedRegion, t, q] using hy
@@ -9350,12 +8576,12 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_gt {n k : ℕ} (hk : k �
   have hsx_pos : 0 < sx := by dsimp [sx]; exact Real.sqrt_pos.2 hcpos
   have hsq_pos : 0 < sq := by dsimp [sq]; exact Real.sqrt_pos.2 hqpos
   have hsb_pos : 0 < sb := by dsimp [sb]; exact Real.sqrt_pos.2 hb_pos
-  let u : EuclideanSpace ℝ (Fin k) := sx⁻¹ • negPart hk y
-  let w : EuclideanSpace ℝ (Fin (n - k)) := (sb / sq) • posPart hk y
+  let u : EuclideanSpace ℝ (Fin k) := sx⁻¹ • ModelCell.negPart hk y
+  let w : EuclideanSpace ℝ (Fin (n - k)) := (sb / sq) • ModelCell.posPart hk y
   have hsq_u : ‖u‖ ^ 2 = a := by
     dsimp [u, sx]
     rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
-    rw [show ‖negPart hk y‖ ^ 2 = t by dsimp [t]]
+    rw [show ‖ModelCell.negPart hk y‖ ^ 2 = t by dsimp [t]]
     rw [← ht_eq]
     rw [show (Real.sqrt (2 * ε + r ^ 2 * b))⁻¹ ^ 2 = (2 * ε + r ^ 2 * b)⁻¹ by
       rw [inv_pow]
@@ -9371,7 +8597,7 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_gt {n k : ℕ} (hk : k �
   have hwnorm_sq : ‖w‖ ^ 2 = b := by
     dsimp [w, sb, sq]
     rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
-    rw [show ‖posPart hk y‖ ^ 2 = q by dsimp [q]]
+    rw [show ‖ModelCell.posPart hk y‖ ^ 2 = q by dsimp [q]]
     rw [div_pow]
     rw [show Real.sqrt b ^ 2 = b by exact Real.sq_sqrt hb0]
     rw [show Real.sqrt q ^ 2 = q by exact Real.sq_sqrt (le_of_lt hqpos)]
@@ -9388,7 +8614,7 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_gt {n k : ℕ} (hk : k �
     exact Real.sqrt_le_sqrt hb1
   let p : StandardHandle k (n - k) := (⟨u, hunorm_le⟩, ⟨w, hwnorm_le⟩)
   refine ⟨p, ?_⟩
-  have hneg : negPart hk (modelHandleRoundMap hk ε r δ θ p) = negPart hk y := by
+  have hneg : ModelCell.negPart hk (modelHandleRoundMap hk ε r δ θ p) = ModelCell.negPart hk y := by
     rw [modelHandleRoundMap_negPart]
     dsimp [p]
     rw [hwnorm_sq]
@@ -9396,7 +8622,7 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_gt {n k : ℕ} (hk : k �
     rw [smul_smul]
     rw [mul_inv_cancel₀ (ne_of_gt hsx_pos)]
     rw [one_smul]
-  have hpos : posPart hk (modelHandleRoundMap hk ε r δ θ p) = posPart hk y := by
+  have hpos : ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p) = ModelCell.posPart hk y := by
     rw [modelHandleRoundMap_posPart]
     dsimp [p]
     rw [hwnorm_eq]
@@ -9419,11 +8645,11 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_gt {n k : ℕ} (hk : k �
 theorem modelAttachedRegion_mem_handleRound_of_negPart_le {n k : ℕ} (hk : k ≤ n)
     (ε r δ θ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2)
     (hr : 0 < r) {y : MorseModel n} (hy : y ∈ modelAttachedRegion hk ε r δ)
-    (hq_gt : modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2) < ‖posPart hk y‖ ^ 2)
-    (ht_le : ‖negPart hk y‖ ^ 2 ≤ 2 * ε) :
+    (hq_gt : modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) < ‖ModelCell.posPart hk y‖ ^ 2)
+    (ht_le : ‖ModelCell.negPart hk y‖ ^ 2 ≤ 2 * ε) :
     y ∈ Set.range (modelHandleRoundMap hk ε r δ θ) := by
-  let t : ℝ := ‖negPart hk y‖ ^ 2
-  let q : ℝ := ‖posPart hk y‖ ^ 2
+  let t : ℝ := ‖ModelCell.negPart hk y‖ ^ 2
+  let q : ℝ := ‖ModelCell.posPart hk y‖ ^ 2
   have hq_le : q ≤ smoothCap ε r δ t := by
     simpa [modelAttachedRegion, t, q] using hy
   have hB : modelLowerRoundBound ε r δ θ t = t - 2 * ε := by
@@ -9486,12 +8712,12 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_le {n k : ℕ} (hk : k �
   let sx : ℝ := Real.sqrt (2 * ε + r ^ 2 * b)
   let sb : ℝ := Real.sqrt b
   have hsx_pos : 0 < sx := by dsimp [sx]; exact Real.sqrt_pos.2 hcpos
-  let u : EuclideanSpace ℝ (Fin k) := sx⁻¹ • negPart hk y
-  let w : EuclideanSpace ℝ (Fin (n - k)) := (r⁻¹ : ℝ) • posPart hk y
+  let u : EuclideanSpace ℝ (Fin k) := sx⁻¹ • ModelCell.negPart hk y
+  let w : EuclideanSpace ℝ (Fin (n - k)) := (r⁻¹ : ℝ) • ModelCell.posPart hk y
   have hsq_u : ‖u‖ ^ 2 = a := by
     dsimp [u, sx]
     rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
-    rw [show ‖negPart hk y‖ ^ 2 = t by rfl]
+    rw [show ‖ModelCell.negPart hk y‖ ^ 2 = t by rfl]
     rw [hteq]
     rw [show (Real.sqrt (2 * ε + r ^ 2 * b))⁻¹ ^ 2 = (2 * ε + r ^ 2 * b)⁻¹ by
       rw [inv_pow]
@@ -9520,7 +8746,7 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_le {n k : ℕ} (hk : k �
     exact Real.sqrt_le_sqrt hb1
   let p : StandardHandle k (n - k) := (⟨u, hunorm_le⟩, ⟨w, hwnorm_le⟩)
   refine ⟨p, ?_⟩
-  have hneg : negPart hk (modelHandleRoundMap hk ε r δ θ p) = negPart hk y := by
+  have hneg : ModelCell.negPart hk (modelHandleRoundMap hk ε r δ θ p) = ModelCell.negPart hk y := by
     rw [modelHandleRoundMap_negPart]
     dsimp [p]
     rw [hwnorm_sq]
@@ -9528,15 +8754,15 @@ theorem modelAttachedRegion_mem_handleRound_of_negPart_le {n k : ℕ} (hk : k �
     rw [smul_smul]
     rw [mul_inv_cancel₀ (ne_of_gt hsx_pos)]
     rw [one_smul]
-  have hpos : posPart hk (modelHandleRoundMap hk ε r δ θ p) = posPart hk y := by
+  have hpos : ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p) = ModelCell.posPart hk y := by
     by_cases hb0' : b = 0
     · have hq0 : q = 0 := by
         dsimp [b] at hb0'
         rcases (div_eq_zero_iff.mp hb0') with hq | hr2
         · exact hq
         · exact False.elim (ne_of_gt (sq_pos_of_pos hr) hr2)
-      have hposy : posPart hk y = 0 := by
-        have hsq0 : ‖posPart hk y‖ ^ 2 = 0 := by
+      have hposy : ModelCell.posPart hk y = 0 := by
+        have hsq0 : ‖ModelCell.posPart hk y‖ ^ 2 = 0 := by
           dsimp [q] at hq0
           exact hq0
         exact norm_eq_zero.mp (sq_eq_zero_iff.mp hsq0)
@@ -9594,11 +8820,11 @@ theorem modelAttachedRegion_subset_lowerRound_union_handleRound {n k : ℕ} (hk 
   · left
     exact (modelCapRoundedLowerFunctionInner_le_c_iff hk c ε r δ θ hθ hδ hδr hθr y).mp hlower
   · right
-    have hq_gt : modelLowerRoundBound ε r δ θ (‖negPart hk y‖ ^ 2) < ‖posPart hk y‖ ^ 2 := by
+    have hq_gt : modelLowerRoundBound ε r δ θ (‖ModelCell.negPart hk y‖ ^ 2) < ‖ModelCell.posPart hk y‖ ^ 2 := by
       have hinner_gt : c < modelCapRoundedLowerFunctionInner hk c ε r δ θ y := lt_of_not_ge hlower
       dsimp [modelCapRoundedLowerFunctionInner] at hinner_gt
       nlinarith
-    by_cases ht2 : 2 * ε < ‖negPart hk y‖ ^ 2
+    by_cases ht2 : 2 * ε < ‖ModelCell.negPart hk y‖ ^ 2
     · exact modelAttachedRegion_mem_handleRound_of_negPart_gt hk ε r δ θ hε hδ hθ hδr hr hy hq_gt ht2
     · exact modelAttachedRegion_mem_handleRound_of_negPart_le hk ε r δ θ hε hδ hθ hδr hθr hr hy hq_gt (le_of_not_gt ht2)
 
@@ -9745,16 +8971,16 @@ theorem modelHandleRoundMap_injective_cocore {n k : ℕ} (hk : k ≤ n) (ε r δ
     have hle := sq_le_sq' (by linarith [hnon]) p'.2.2
     simpa using hle
   have hq : modelRoundCapQ ε r δ θ 0 b = modelRoundCapQ ε r δ θ 0 b' := by
-    have hnorms : ‖posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
-        ‖posPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 := by
-      exact congrArg (fun v : EuclideanSpace ℝ (Fin (n - k)) => ‖v‖ ^ 2) (congrArg (posPart hk) h)
-    have hqn : ‖posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 = modelRoundCapQ ε r δ θ 0 b := by
+    have hnorms : ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
+        ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 := by
+      exact congrArg (fun v : EuclideanSpace ℝ (Fin (n - k)) => ‖v‖ ^ 2) (congrArg (ModelCell.posPart hk) h)
+    have hqn : ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 = modelRoundCapQ ε r δ θ 0 b := by
       have hqn0 := modelHandleRoundMap_posPart_norm_sq hk ε r δ θ hε hδ hθ hδr hθr hr p
       have hu : ‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 = 0 := by
         have hz : (p.1 : EuclideanSpace ℝ (Fin k)) = 0 := norm_eq_zero.mp ht0
         simp [hz]
       simpa [b, hu] using hqn0
-    have hqn' : ‖posPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 =
+    have hqn' : ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 =
         modelRoundCapQ ε r δ θ 0 b' := by
       have hqn0 := modelHandleRoundMap_posPart_norm_sq hk ε r δ θ hε hδ hθ hδr hθr hr p'
       have hu : ‖(p'.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2 = 0 := by
@@ -9821,7 +9047,7 @@ theorem modelHandleRoundMap_injective_cocore {n k : ℕ} (hk : k ≤ n) (ε r δ
           (Real.sqrt (modelRoundCapQ ε r δ θ 0 (‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) /
             ‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖) •
               (p'.2 : EuclideanSpace ℝ (Fin (n - k))) := by
-        have hpos0 := congrArg (posPart hk) h
+        have hpos0 := congrArg (ModelCell.posPart hk) h
         rw [modelHandleRoundMap_posPart, modelHandleRoundMap_posPart] at hpos0
         have hu0 : (p.1 : EuclideanSpace ℝ (Fin k)) = 0 := norm_eq_zero.mp ht0
         have hu0' : (p'.1 : EuclideanSpace ℝ (Fin k)) = 0 := norm_eq_zero.mp ht0'
@@ -9904,7 +9130,7 @@ theorem modelHandleRoundMap_injective_of_eq {n k : ℕ} (hk : k ≤ n) (ε r δ 
       (p.1 : EuclideanSpace ℝ (Fin k)) : EuclideanSpace ℝ (Fin k)) =
       Real.sqrt (2 * ε + r ^ 2 * ‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) •
         (p'.1 : EuclideanSpace ℝ (Fin k)) := by
-    have hneg' := congrArg (negPart hk) h
+    have hneg' := congrArg (ModelCell.negPart hk) h
     rw [modelHandleRoundMap_negPart, modelHandleRoundMap_negPart] at hneg'
     exact hneg'
   have hpos : ((Real.sqrt (modelRoundCapQ ε r δ θ (‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2)
@@ -9913,16 +9139,16 @@ theorem modelHandleRoundMap_injective_of_eq {n k : ℕ} (hk : k ≤ n) (ε r δ 
       (Real.sqrt (modelRoundCapQ ε r δ θ (‖(p'.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2)
         (‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2)) / ‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖) •
           (p'.2 : EuclideanSpace ℝ (Fin (n - k))) := by
-    have hpos' := congrArg (posPart hk) h
+    have hpos' := congrArg (ModelCell.posPart hk) h
     rw [modelHandleRoundMap_posPart, modelHandleRoundMap_posPart] at hpos'
     exact hpos'
   have hq : modelRoundCapQ ε r δ θ (‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2)
         (‖(p.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) =
       modelRoundCapQ ε r δ θ (‖(p'.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2)
         (‖(p'.2 : EuclideanSpace ℝ (Fin (n - k)))‖ ^ 2) := by
-    have hnorms : ‖posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
-        ‖posPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 := by
-      exact congrArg (fun v : EuclideanSpace ℝ (Fin (n - k)) => ‖v‖ ^ 2) (congrArg (posPart hk) h)
+    have hnorms : ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
+        ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 := by
+      exact congrArg (fun v : EuclideanSpace ℝ (Fin (n - k)) => ‖v‖ ^ 2) (congrArg (ModelCell.posPart hk) h)
     have hqn := modelHandleRoundMap_posPart_norm_sq hk ε r δ θ hε hδ hθ hδr hθr hr p
     have hqn' := modelHandleRoundMap_posPart_norm_sq hk ε r δ θ hε hδ hθ hδr hθr hr p'
     rw [hqn, hqn'] at hnorms
@@ -10014,18 +9240,18 @@ theorem modelHandleRoundMap_injective {n k : ℕ} (hk : k ≤ n) (ε r δ θ : �
   have hc0 : 0 < 2 * ε + r ^ 2 * b := by nlinarith only [hε, hb0, sq_nonneg r]
   have hc0' : 0 < 2 * ε + r ^ 2 * b' := by nlinarith only [hε, hb0', sq_nonneg r]
   have ht : t = t' := by
-    have hnorm : ‖negPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
-        ‖negPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 := by
-      exact congrArg (fun v : EuclideanSpace ℝ (Fin k) => ‖v‖ ^ 2) (congrArg (negPart hk) h)
+    have hnorm : ‖ModelCell.negPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
+        ‖ModelCell.negPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 := by
+      exact congrArg (fun v : EuclideanSpace ℝ (Fin k) => ‖v‖ ^ 2) (congrArg (ModelCell.negPart hk) h)
     have hnp := modelHandleRoundMap_negPart_norm_sq hk ε r δ θ (le_of_lt hε) p
     have hnp' := modelHandleRoundMap_negPart_norm_sq hk ε r δ θ (le_of_lt hε) p'
     rw [hnp, hnp'] at hnorm
     dsimp [t, t', a, a', b, b']
     exact hnorm
   have hq : modelRoundCapQ ε r δ θ a b = modelRoundCapQ ε r δ θ a' b' := by
-    have hnorms : ‖posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
-        ‖posPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 := by
-      exact congrArg (fun v : EuclideanSpace ℝ (Fin (n - k)) => ‖v‖ ^ 2) (congrArg (posPart hk) h)
+    have hnorms : ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p)‖ ^ 2 =
+        ‖ModelCell.posPart hk (modelHandleRoundMap hk ε r δ θ p')‖ ^ 2 := by
+      exact congrArg (fun v : EuclideanSpace ℝ (Fin (n - k)) => ‖v‖ ^ 2) (congrArg (ModelCell.posPart hk) h)
     have hqn := modelHandleRoundMap_posPart_norm_sq hk ε r δ θ hε hδ hθ hδr hθr hr p
     have hqn' := modelHandleRoundMap_posPart_norm_sq hk ε r δ θ hε hδ hθ hδr hθr hr p'
     rw [hqn, hqn'] at hnorms
@@ -10199,7 +9425,9 @@ private theorem contDiffOn_recombine_handle {n k : ℕ} (hk : k ≤ n)
         apply Fin.ext
         rfl
       conv_lhs => rw [hneq]
-      rw [recombine_negPart hk (f p • p.1) (g p • p.2) ⟨i.val, hi⟩]
+      rw [ofLp_recombine_eq_split,
+        show negIdx hk ⟨i.val, hi⟩ = Attachment.negIdx hk ⟨i.val, hi⟩ from rfl,
+        Attachment.recombine_negPart hk (f p • p.1) (g p • p.2) ⟨i.val, hi⟩]
       rfl
     rw [hcoord]
     exact hf.mul (by fun_prop : ContDiffOn ℝ (⊤ : ℕ∞)
@@ -10214,7 +9442,9 @@ private theorem contDiffOn_recombine_handle {n k : ℕ} (hk : k ≤ n)
         dsimp [posIdx]
         omega
       conv_lhs => rw [hneq]
-      rw [recombine_posPart hk (f p • p.1) (g p • p.2) ⟨i.val - k, hi'⟩]
+      rw [ofLp_recombine_eq_split,
+        show posIdx hk ⟨i.val - k, hi'⟩ = Attachment.posIdx hk ⟨i.val - k, hi'⟩ from rfl,
+        Attachment.recombine_posPart hk (f p • p.1) (g p • p.2) ⟨i.val - k, hi'⟩]
       rfl
     rw [hcoord]
     exact hg.mul (by fun_prop : ContDiffOn ℝ (⊤ : ℕ∞)
@@ -10231,24 +9461,10 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
     {p | 0 < ‖p.2‖}
   let S_flat : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k))) :=
     {p | ‖p.2‖ ^ 2 < 1 - δ / r ^ 2 ∧ ‖p.2‖ ^ 2 < 1 - θ / r ^ 2}
-  have hA : ContDiff ℝ (⊤ : ℕ∞) (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2) := by
-    rw [show (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2) = fun x => ∑ i : Fin k, (x i) ^ 2 by
-      funext x
-      exact EuclideanSpace.real_norm_sq_eq x]
-    fun_prop
-  have hB : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (n - k)) => ‖y‖ ^ 2) := by
-    rw [show (fun y : EuclideanSpace ℝ (Fin (n - k)) => ‖y‖ ^ 2) = fun y => ∑ j : Fin (n - k), (y j) ^ 2 by
-      funext y
-      exact EuclideanSpace.real_norm_sq_eq y]
-    fun_prop
-  have hAOn : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => ‖p.1‖ ^ 2) Set.univ :=
-    hA.comp (by fun_prop : ContDiff ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => p.1)) |>.contDiffOn
-  have hBOn : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => ‖p.2‖ ^ 2) Set.univ :=
-    hB.comp (by fun_prop : ContDiff ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => p.2)) |>.contDiffOn
+  have hA : ContDiff ℝ (⊤ : ℕ∞) (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2) :=
+    contDiff_norm_sq ℝ
+  have hB : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (n - k)) => ‖y‖ ^ 2) :=
+    contDiff_norm_sq ℝ
   have hpairOn : ContDiffOn ℝ (⊤ : ℕ∞)
       (Prod.map (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2)
         (fun y : EuclideanSpace ℝ (Fin (n - k)) => ‖y‖ ^ 2)) Set.univ :=
@@ -10262,14 +9478,10 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
     exact hpairOn.mono (by intro p hp; trivial)
   have hsq₁ : ∀ p ∈ S ∩ S_pos, ‖p.1‖ ^ 2 ≤ 1 := by
     intro p hp
-    have hnon : 0 ≤ ‖p.1‖ := norm_nonneg _
-    have hneg : (-1 : ℝ) ≤ ‖p.1‖ := by linarith [hnon]
-    simpa using sq_le_sq' hneg hp.1.1
+    simpa only [one_pow] using (sq_le_sq₀ (norm_nonneg p.1) zero_le_one).2 hp.1.1
   have hsq₂ : ∀ p ∈ S ∩ S_pos, ‖p.2‖ ^ 2 ≤ 1 := by
     intro p hp
-    have hnon : 0 ≤ ‖p.2‖ := norm_nonneg _
-    have hneg : (-1 : ℝ) ≤ ‖p.2‖ := by linarith [hnon]
-    simpa using sq_le_sq' hneg hp.1.2
+    simpa only [one_pow] using (sq_le_sq₀ (norm_nonneg p.2) zero_le_one).2 hp.1.2
   have hmaps : Set.MapsTo
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => (‖p.1‖ ^ 2, ‖p.2‖ ^ 2))
       (S ∩ S_pos) {q : ℝ × ℝ | 0 ≤ q.1 ∧ q.1 ≤ 1 ∧ 0 ≤ q.2 ∧ q.2 ≤ 1} := by
@@ -10294,8 +9506,8 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
   have hnorm : ContDiffOn ℝ (⊤ : ℕ∞)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => ‖p.2‖) (S ∩ S_pos) := by
     have hcont : ContDiffOn ℝ (⊤ : ℕ∞)
-        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => p.2) (S ∩ S_pos) := by
-      fun_prop
+        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => p.2) (S ∩ S_pos) :=
+      contDiff_snd.contDiffOn
     refine ContDiffOn.norm ℝ hcont ?_
     intro p hp
     exact (norm_ne_zero_iff.mp (ne_of_gt hp.2))
@@ -10305,21 +9517,22 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
     hsqrt.div hnorm (by
       intro p hp
       exact ne_of_gt hp.2)
+  have hsqrtArg : ContDiff ℝ (⊤ : ℕ∞)
+      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+        Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) := by
+    have harg : ContDiff ℝ (⊤ : ℕ∞)
+        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+          2 * ε + r ^ 2 * ‖p.2‖ ^ 2) :=
+      contDiff_const.add (contDiff_const.mul (hB.comp contDiff_snd))
+    exact harg.sqrt (by
+      intro p
+      exact ne_of_gt (add_pos_of_pos_of_nonneg
+        (mul_pos (by norm_num : (0 : ℝ) < 2) hε)
+        (mul_nonneg (sq_nonneg r) (sq_nonneg ‖p.2‖))))
   have hsqrtArg_pos : ContDiffOn ℝ (⊤ : ℕ∞)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) (S ∩ S_pos) := by
-    have harg : ContDiffOn ℝ (⊤ : ℕ∞)
-        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-          2 * ε + r ^ 2 * ‖p.2‖ ^ 2) (S ∩ S_pos) :=
-      (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-        (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => 2 * ε)).contDiffOn.add
-        ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-          (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r ^ 2)).contDiffOn.mul
-          (hBOn.mono (by intro p hp; trivial)))
-    exact harg.sqrt (by
-      intro p hp
-      have hpos : 0 < 2 * ε + r ^ 2 * ‖p.2‖ ^ 2 := by nlinarith only [hε, sq_nonneg (‖p.2‖ : ℝ)]
-      exact ne_of_gt hpos)
+        Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) (S ∩ S_pos) :=
+    hsqrtArg.contDiffOn
   have hSpos : ContDiffOn ℝ (⊤ : ℕ∞) (modelHandleRoundMapAmbient hk ε r δ θ) (S ∩ S_pos) := by
     have hraw := contDiffOn_recombine_handle hk (S ∩ S_pos)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
@@ -10328,56 +9541,27 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
         Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2)) / ‖p.2‖)
       hsqrtArg_pos hdiv
     exact hraw.congr fun _ _ => rfl
-  have hsqrtArg_flat : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) (S ∩ S_flat) := by
-    have harg : ContDiffOn ℝ (⊤ : ℕ∞)
-        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-          2 * ε + r ^ 2 * ‖p.2‖ ^ 2) (S ∩ S_flat) :=
-      (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-        (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => 2 * ε)).contDiffOn.add
-        ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-          (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r ^ 2)).contDiffOn.mul
-          (hBOn.mono (by intro p hp; trivial)))
-    exact harg.sqrt (by
-      intro p hp
-      have hpos : 0 < 2 * ε + r ^ 2 * ‖p.2‖ ^ 2 := by nlinarith only [hε, sq_nonneg (‖p.2‖ : ℝ)]
-      exact ne_of_gt hpos)
-  have hconst_flat : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r) (S ∩ S_flat) :=
-    (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-      (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r)).contDiffOn
   have hSflat : ContDiffOn ℝ (⊤ : ℕ∞) (modelHandleRoundMapAmbient hk ε r δ θ) (S ∩ S_flat) := by
     have hmain : ContDiffOn ℝ (⊤ : ℕ∞)
         (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-          recombine hk (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2) • p.1) (r • p.2)) (S ∩ S_flat) :=
-      contDiffOn_recombine_handle hk (S ∩ S_flat)
-        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-          Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2))
-        (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r)
-        hsqrtArg_flat hconst_flat
+          recombine hk (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2) • p.1) (r • p.2)) (S ∩ S_flat) := by
+      simpa only [negPart_cellMap_smul] using
+        (recombine_contDiff_cocore hk r ε hε).contDiffOn (s := S ∩ S_flat)
     refine ContDiffOn.congr (s := S ∩ S_flat) hmain ?_
     intro p hp
     dsimp [modelHandleRoundMapAmbient]
     have hqflat : modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2) = r ^ 2 * ‖p.2‖ ^ 2 := by
       refine modelRoundCapQ_eq_r2b_of_flat hε hδ hθ hr ?_ ?_ hp.2.1 hp.2.2
-      · have hnon : 0 ≤ ‖p.1‖ := norm_nonneg _
-        have hneg : (-1 : ℝ) ≤ ‖p.1‖ := by linarith [hnon]
-        simpa using sq_le_sq' hneg hp.1.1
+      · simpa only [one_pow] using (sq_le_sq₀ (norm_nonneg p.1) zero_le_one).2 hp.1.1
       · exact sq_nonneg (‖p.2‖ : ℝ)
     have hposEq : (Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2)) / ‖p.2‖) • p.2 = r • p.2 := by
       by_cases hv : p.2 = 0
-      · simp [hv]
+      · simp only [hv, smul_zero]
       · have hnorm_ne : ‖p.2‖ ≠ 0 := norm_ne_zero_iff.mpr hv
         have hsqrt : Real.sqrt (r ^ 2 * ‖p.2‖ ^ 2) = r * ‖p.2‖ := by
-          have hrew : (r * ‖p.2‖) ^ 2 = r ^ 2 * ‖p.2‖ ^ 2 := by ring
-          have hsq : Real.sqrt ((r * ‖p.2‖) ^ 2) = |r * ‖p.2‖| := Real.sqrt_sq_eq_abs _
-          rw [← hrew]
-          rw [hsq]
-          rw [abs_of_nonneg (mul_nonneg (le_of_lt hr) (norm_nonneg _))]
+          rw [← mul_pow, Real.sqrt_sq (mul_nonneg hr.le (norm_nonneg p.2))]
         have hmain : Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2)) / ‖p.2‖ = r := by
-          rw [hqflat, hsqrt]
-          field_simp [hnorm_ne]
+          rw [hqflat, hsqrt, mul_div_cancel_right₀ r hnorm_ne]
         rw [hmain]
     rw [hposEq]
   have hSpos_open : IsOpen S_pos := by
@@ -10393,18 +9577,12 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
       constructor
       · exact hp
       constructor
-      · have hpos : 0 < 1 - δ / r ^ 2 := by
-          have hdiv : δ / r ^ 2 < 1 := (div_lt_one (sq_pos_of_pos hr)).mpr hδr
-          linarith
-        rw [hv]
-        norm_num
-        linarith [hpos]
-      · have hpos : 0 < 1 - θ / r ^ 2 := by
-          have hdiv : θ / r ^ 2 < 1 := (div_lt_one (sq_pos_of_pos hr)).mpr hθr
-          linarith
-        rw [hv]
-        norm_num
-        linarith [hpos]
+      · have hpos : 0 < 1 - δ / r ^ 2 :=
+          sub_pos.mpr ((div_lt_one (sq_pos_of_pos hr)).mpr hδr)
+        simpa only [hv, norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0)] using hpos
+      · have hpos : 0 < 1 - θ / r ^ 2 :=
+          sub_pos.mpr ((div_lt_one (sq_pos_of_pos hr)).mpr hθr)
+        simpa only [hv, norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0)] using hpos
     have hmem : S ∩ S_flat ∈ nhdsWithin p S := by
       rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
       refine ⟨S_flat, hSflat_open.mem_nhds hpflat.2, ?_⟩
@@ -10424,7 +9602,7 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
       exact ⟨hx.2, hx.1⟩
     exact (hSpos.contDiffWithinAt hppos).mono_of_mem_nhdsWithin hmem
 
-end CellAttachment
+
 
 end
-end DifferentialGeometry.Topology.Morse
+end DifferentialGeometry.Topology.Morse.Attachment

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+
+public section
 
 open Set MeasureTheory Filter
 open scoped Topology InnerProductSpace

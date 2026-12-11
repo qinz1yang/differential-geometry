@@ -1,23 +1,20 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+module
 
-/-!
-# Interior geometry transport through actual compact component maps
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
 
-A whole compact component diffeomorphism restricts to its intrinsic interior. Composing the
-native component-interior identifications transports the existing geometry and keeps its model.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}}
   {T : TorusPresentation W} {U : TorusPresentation W'}
@@ -34,8 +31,8 @@ def componentInteriorTransportDiffeomorph :
   let D := componentCarrier U.cutCarrier U.components i'
   let et : (⊤ : TopologicalSpace.Opens D.Carrier) ≃ₘ⟮D.model, C.model⟯
       (⊤ : TopologicalSpace.Opens C.Carrier) :=
-    (topOpensDiffeomorph (I := D.model) D.Carrier).trans
-      (e.symm.trans (topOpensDiffeomorph (I := C.model) C.Carrier).symm)
+    (Manifold.topOpensDiffeomorph (I := D.model) D.Carrier).trans
+      (e.symm.trans (Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).symm)
   exact (componentInteriorDiffeomorph U.cutCarrier U.components i').symm.trans
     ((pieceInteriorCongr et).trans (componentInteriorDiffeomorph T.cutCarrier T.components i))
 
@@ -74,4 +71,4 @@ theorem exists_transportComponentHyperbolicGeometry
   ⟨transportComponentInteriorGeometry e g,
     (transportComponentInteriorGeometry_model e g).trans hg⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

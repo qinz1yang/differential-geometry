@@ -1,44 +1,27 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.ContinuousOn
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Algebra
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
+
+@[expose] public section
 
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -54,13 +37,14 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem tensorH1Inner_symm (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) :
     tensorH1Inner (I := I) (M := M) g r s S T =
       tensorH1Inner (I := I) (M := M) g r s T S := by
   unfold tensorH1Inner
   congr 1
-  · exact tensorL2Inner_symm (I := I) (M := M) g r s S.toFun T.toFun
+  · exact Integration.L2.Pairing.tensorL2Inner_symm (I := I) (M := M) g r s S.toFun T.toFun
   · refine MeasureTheory.integral_congr_ae ?_
     refine Filter.Eventually.of_forall ?_
     intro x
@@ -68,18 +52,19 @@ theorem tensorH1Inner_symm (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem tensorH1Inner_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     0 ≤ tensorH1Inner (I := I) (M := M) g r s S S := by
   unfold tensorH1Inner
   refine add_nonneg ?_ ?_
-  · exact tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun
+  · exact Integration.L2.Pairing.tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun
   · refine MeasureTheory.integral_nonneg ?_
     intro x
     exact tensorCovDerivPointwiseInner_nonneg (I := I) (M := M) g r s S x
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorH1Inner_add_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ T : SmoothCcTensor g r s) :
     tensorH1Inner (I := I) (M := M) g r s (S₁ + S₂) T =
@@ -87,11 +72,11 @@ theorem tensorH1Inner_add_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
         tensorH1Inner (I := I) (M := M) g r s S₂ T := by
   unfold tensorH1Inner
   have hL2 :
-      tensorL2Inner (I := I) (M := M) g r s (S₁ + S₂).toFun T.toFun =
-        tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun +
-          tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s (S₁ + S₂).toFun T.toFun =
+        Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun +
+          Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun := by
     rw [SmoothCcTensor.toFun_add]
-    exact tensorL2Inner_add_left (I := I) (M := M) g r s S₁.toFun S₂.toFun T.toFun
+    exact Integration.L2.Pairing.tensorL2Inner_add_left (I := I) (M := M) g r s S₁.toFun S₂.toFun T.toFun
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₁ T)
       (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₂ T)
   have hGrad : (fun x : M => tensorCovDerivPointwiseInner
@@ -110,16 +95,17 @@ theorem tensorH1Inner_add_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 theorem tensorH1Inner_smul_left (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (c : ℝ) (S T : SmoothCcTensor g r s) :
     tensorH1Inner (I := I) (M := M) g r s (c • S) T =
       c * tensorH1Inner (I := I) (M := M) g r s S T := by
   unfold tensorH1Inner
   have hL2 :
-      tensorL2Inner (I := I) (M := M) g r s (c • S).toFun T.toFun =
-        c * tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun := by
+      Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s (c • S).toFun T.toFun =
+        c * Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g r s S.toFun T.toFun := by
     rw [SmoothCcTensor.toFun_smul]
-    exact tensorL2Inner_smul_left (I := I) (M := M) g r s c S.toFun T.toFun
+    exact Integration.L2.Pairing.tensorL2Inner_smul_left (I := I) (M := M) g r s c S.toFun T.toFun
   have hGrad : (fun x : M => tensorCovDerivPointwiseInner
         (I := I) (M := M) g r s (c • S) T x) =
       (fun x : M => c * tensorCovDerivPointwiseInner
@@ -231,7 +217,6 @@ instance : Module ℝ (SmoothCcTensorH1 g r s) :=
 
 end SmoothCcTensorH1
 
-
 noncomputable instance instPreInnerProductSpaceCore
     {g : SmoothRiemannianMetric I M} {r s : ℕ} :
     PreInnerProductSpace.Core ℝ (SmoothCcTensorH1 g r s) where
@@ -259,39 +244,35 @@ noncomputable instance instPreInnerProductSpaceCore
     exact tensorH1Inner_smul_left (I := I) (M := M) g r s
       c S.toCcTensor T.toCcTensor
 
-
 noncomputable instance instSeminormedAddCommGroup
     {g : SmoothRiemannianMetric I M} {r s : ℕ} :
     SeminormedAddCommGroup (SmoothCcTensorH1 g r s) :=
   InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
-
 
 noncomputable instance instInnerProductSpace
     {g : SmoothRiemannianMetric I M} {r s : ℕ} :
     InnerProductSpace ℝ (SmoothCcTensorH1 g r s) :=
   InnerProductSpace.ofCore _
 
-
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] theorem SmoothCcTensorH1.inner_def
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S T : SmoothCcTensorH1 g r s) :
     ⟪S, T⟫_ℝ =
       tensorH1Inner (I := I) (M := M) g r s S.toCcTensor T.toCcTensor := rfl
 
-
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem SmoothCcTensorH1.norm_def
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensorH1 g r s) :
     ‖S‖ = Real.sqrt (tensorH1Inner
         (I := I) (M := M) g r s S.toCcTensor S.toCcTensor) := rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 end

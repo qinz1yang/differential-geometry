@@ -3,9 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundedSurfaceComponent
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.Connected.ComponentNeighborhood
+module
+
+public import DifferentialGeometry.Topology.Connected.ComponentNeighborhood
+public import DifferentialGeometry.Topology.Connected.BallComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
+
+public section
 
 open Set Topology
 
@@ -33,7 +40,7 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_closure_connectedCompone
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
-  have hint : interior K.space = openSimplex T := by
+  have hint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace, interior_convexHull_eq_openSimplex hT (by omega)]
   have hRint : R.space ⊆ interior K.space := hRT.trans hint.symm.subset
   have hLR : L.space ⊆ R.space := by
@@ -59,7 +66,7 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_closure_connectedCompone
     · exact ⟨_, hX, by rwa [hR], by rwa [hR]⟩
     · exact ⟨_, hY, by rwa [hR], by rwa [hR]⟩
   · have hpA : p ∈ connectedComponentIn L.spaceᶜ a :=
-      (Topology.closure_connectedComponentIn_inter L.spaceᶜ a).subset ⟨hR.subset hp, hpL⟩
+      (closure_connectedComponentIn_inter L.spaceᶜ a).subset ⟨hR.subset hp, hpL⟩
     have hopen : IsOpen (connectedComponentIn L.spaceᶜ a) :=
       (isPolyhedron_space L).isClosed.isOpen_compl.connectedComponentIn
     have hRnhds : R.space ∈ 𝓝[K.space] p := by

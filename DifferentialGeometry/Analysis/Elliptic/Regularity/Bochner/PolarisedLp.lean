@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLpSmooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.VariationalIdentity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLpSmooth
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Variational
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -10,30 +14,24 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace BochnerPolarisedLp
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
-open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianRhs
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianVariational
-open DifferentialGeometry.Analysis.Laplacian.RicciPairingCLM
-open DifferentialGeometry.Analysis.Laplacian.BochnerPolarised
-open DifferentialGeometry.Analysis.Laplacian.BochnerPolarisedLpSmooth
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianDomain
+open DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing
+open DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -47,39 +45,39 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem H1ComplToLp_injOn_laplacianDomain
     (g : SmoothRiemannianMetric I M)
     {w₁ w₂ : H1Compl (I := I) (M := M) g}
-    (hw₁ : w₁ ∈ laplacianDomain (I := I) (M := M) g)
-    (hw₂ : w₂ ∈ laplacianDomain (I := I) (M := M) g)
-    (heq : H1ComplToLp (I := I) (M := M) g w₁ =
-      H1ComplToLp (I := I) (M := M) g w₂) :
+    (hw₁ : w₁ ∈ Operator.laplacianDomain (I := I) (M := M) g)
+    (hw₂ : w₂ ∈ Operator.laplacianDomain (I := I) (M := M) g)
+    (heq : LaplacianDomain.H1ComplToLp (I := I) (M := M) g w₁ =
+      LaplacianDomain.H1ComplToLp (I := I) (M := M) g w₂) :
     w₁ = w₂ := by
   classical
-  set f₁ := laplacianDomain.preimage (I := I) (M := M) g ⟨w₁, hw₁⟩ with hf₁_def
-  set f₂ := laplacianDomain.preimage (I := I) (M := M) g ⟨w₂, hw₂⟩ with hf₂_def
-  have hw₁_eq : w₁ = resolvent (I := I) (M := M) g f₁ := by
+  set f₁ := Operator.laplacianDomain.preimage (I := I) (M := M) g ⟨w₁, hw₁⟩ with hf₁_def
+  set f₂ := Operator.laplacianDomain.preimage (I := I) (M := M) g ⟨w₂, hw₂⟩ with hf₂_def
+  have hw₁_eq : w₁ = Operator.resolvent (I := I) (M := M) g f₁ := by
     rw [hf₁_def]
-    exact (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨w₁, hw₁⟩).symm
-  have hw₂_eq : w₂ = resolvent (I := I) (M := M) g f₂ := by
+    exact (Operator.resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨w₁, hw₁⟩).symm
+  have hw₂_eq : w₂ = Operator.resolvent (I := I) (M := M) g f₂ := by
     rw [hf₂_def]
-    exact (resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨w₂, hw₂⟩).symm
+    exact (Operator.resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g ⟨w₂, hw₂⟩).symm
   have h_var₁ : ∀ v : H1Compl g,
-      ⟪w₁, v⟫_ℝ = ⟪H1ComplToLp (I := I) (M := M) g v, f₁⟫_ℝ := by
+      ⟪w₁, v⟫_ℝ = ⟪LaplacianDomain.H1ComplToLp (I := I) (M := M) g v, f₁⟫_ℝ := by
     intro v
     rw [hw₁_eq]
-    exact resolvent_inner_eq_lpFunctional (I := I) (M := M) g f₁ v
+    exact Operator.resolvent_inner_eq_lpFunctional (I := I) (M := M) g f₁ v
   have h_var₂ : ∀ v : H1Compl g,
-      ⟪w₂, v⟫_ℝ = ⟪H1ComplToLp (I := I) (M := M) g v, f₂⟫_ℝ := by
+      ⟪w₂, v⟫_ℝ = ⟪LaplacianDomain.H1ComplToLp (I := I) (M := M) g v, f₂⟫_ℝ := by
     intro v
     rw [hw₂_eq]
-    exact resolvent_inner_eq_lpFunctional (I := I) (M := M) g f₂ v
+    exact Operator.resolvent_inner_eq_lpFunctional (I := I) (M := M) g f₂ v
   have h_diff_var : ∀ v : H1Compl g,
       ⟪w₁ - w₂, v⟫_ℝ =
-        ⟪H1ComplToLp (I := I) (M := M) g v, f₁ - f₂⟫_ℝ := by
+        ⟪LaplacianDomain.H1ComplToLp (I := I) (M := M) g v, f₁ - f₂⟫_ℝ := by
     intro v
     rw [inner_sub_left, inner_sub_right]
     rw [h_var₁ v, h_var₂ v]
   specialize h_diff_var (w₁ - w₂)
-  have h_H1ComplToLp_diff : H1ComplToLp (I := I) (M := M) g (w₁ - w₂) = 0 := by
-    rw [(H1ComplToLp (I := I) (M := M) g).map_sub]
+  have h_H1ComplToLp_diff : LaplacianDomain.H1ComplToLp (I := I) (M := M) g (w₁ - w₂) = 0 := by
+    rw [(LaplacianDomain.H1ComplToLp (I := I) (M := M) g).map_sub]
     rw [heq, sub_self]
   rw [h_H1ComplToLp_diff, inner_zero_left] at h_diff_var
   rw [real_inner_self_eq_norm_sq] at h_diff_var
@@ -99,36 +97,36 @@ theorem preimageLift_smoothCase
   classical
   set u_h := smoothToH1Compl (I := I) (M := M) g v
   set hu_h := smoothToH1Compl_mem_laplacianDomainPow_two (I := I) (M := M) g v
-  set hu_dom : u_h ∈ laplacianDomain (I := I) (M := M) g :=
-    laplacianDomainPow_succ_subset_laplacianDomain
+  set hu_dom : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g :=
+    Iterated.laplacianDomainPow_succ_subset_laplacianDomain
       (I := I) (M := M) g 1 hu_h
   have h_pl_dom : preimageLift (I := I) (M := M) g hu_h ∈
-      laplacianDomain (I := I) (M := M) g :=
+      Operator.laplacianDomain (I := I) (M := M) g :=
     preimageLift_mem_laplacianDomain (I := I) (M := M) g hu_h
   have h_st_dom : smoothToH1Compl (I := I) (M := M) g v.oneSubLapClassical ∈
-      laplacianDomain (I := I) (M := M) g :=
-    smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v.oneSubLapClassical
+      Operator.laplacianDomain (I := I) (M := M) g :=
+    Operator.smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v.oneSubLapClassical
   have h_pl_H1ComplToLp :
-      H1ComplToLp (I := I) (M := M) g
+      LaplacianDomain.H1ComplToLp (I := I) (M := M) g
           (preimageLift (I := I) (M := M) g hu_h) =
-        laplacianDomain.preimage (I := I) (M := M) g
+        Operator.laplacianDomain.preimage (I := I) (M := M) g
           ⟨u_h, hu_dom⟩ :=
     H1ComplToLp_preimageLift (I := I) (M := M) g hu_h
   have h_st_H1ComplToLp :
-      H1ComplToLp (I := I) (M := M) g
+      LaplacianDomain.H1ComplToLp (I := I) (M := M) g
           (smoothToH1Compl (I := I) (M := M) g v.oneSubLapClassical) =
-        smoothToLp (I := I) (M := M) g v.oneSubLapClassical :=
-    H1ComplToLp_smoothToH1Compl (I := I) (M := M) g v.oneSubLapClassical
+        LaplacianDomain.smoothToLp (I := I) (M := M) g v.oneSubLapClassical :=
+    LaplacianDomain.H1ComplToLp_smoothToH1Compl (I := I) (M := M) g v.oneSubLapClassical
   have h_preimage_eq :
-      laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_dom⟩ =
-        smoothToLp (I := I) (M := M) g v.oneSubLapClassical := by
-    apply resolvent_injective (I := I) (M := M) g
-    rw [resolvent_laplacianDomain_preimage_eq]
-    exact smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M) v
+      Operator.laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_dom⟩ =
+        LaplacianDomain.smoothToLp (I := I) (M := M) g v.oneSubLapClassical := by
+    apply Operator.resolvent_injective (I := I) (M := M) g
+    rw [Operator.resolvent_laplacianDomain_preimage_eq]
+    exact Operator.smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M) v
   have h_H1ComplToLp_eq :
-      H1ComplToLp (I := I) (M := M) g
+      LaplacianDomain.H1ComplToLp (I := I) (M := M) g
           (preimageLift (I := I) (M := M) g hu_h) =
-        H1ComplToLp (I := I) (M := M) g
+        LaplacianDomain.H1ComplToLp (I := I) (M := M) g
           (smoothToH1Compl (I := I) (M := M) g v.oneSubLapClassical) := by
     rw [h_pl_H1ComplToLp, h_st_H1ComplToLp, h_preimage_eq]
   exact H1ComplToLp_injOn_laplacianDomain (I := I) (M := M) g h_pl_dom h_st_dom
@@ -140,9 +138,9 @@ theorem gradInnerLapU_smoothCase
     gradInnerLapU (I := I) (M := M) g φ
         (smoothToH1Compl_mem_laplacianDomainPow_two
           (I := I) (M := M) g v) =
-      smoothToLp (I := I) (M := M) g
+      LaplacianDomain.smoothToLp (I := I) (M := M) g
           (gradInnerSmoothBundle (I := I) (M := M) g φ v) -
-        smoothToLp (I := I) (M := M) g
+        LaplacianDomain.smoothToLp (I := I) (M := M) g
           (gradInnerSmoothBundle (I := I) (M := M) g φ
             v.oneSubLapClassical) := by
   classical
@@ -253,7 +251,7 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
     (h_hess :
       hessPairingLpOnLapDom (I := I) (M := M) g φ
-          (laplacianDomainPow_succ_subset_laplacianDomain
+          (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1
             (smoothToH1Compl_mem_laplacianDomainPow_two
               (I := I) (M := M) g v)) =
@@ -261,7 +259,7 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
     gradInnerLaplacianRhs (I := I) (M := M) g φ
         (smoothToH1Compl_mem_laplacianDomainPow_two
           (I := I) (M := M) g v) =
-      smoothToLp (I := I) (M := M) g
+      LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical := by
   classical
   unfold gradInnerLaplacianRhs
@@ -272,27 +270,27 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
   rw [ricciPairingCLM_smoothToH1Compl_eq_smoothToLp (I := I) (M := M) g φ v]
   rw [h_hess]
   apply MeasureTheory.Lp.ext
-  set A1 := smoothToLp (I := I) (M := M) g
+  set A1 := LaplacianDomain.smoothToLp (I := I) (M := M) g
       (gradInnerSmoothBundle (I := I) (M := M) g φ v) with hA1_def
-  set A2 := smoothToLp (I := I) (M := M) g
+  set A2 := LaplacianDomain.smoothToLp (I := I) (M := M) g
       (gradInnerSmoothBundle (I := I) (M := M) g
         (smoothLaplacianBundle (I := I) (M := M) g φ) v) with hA2_def
-  set A3 := smoothToLp (I := I) (M := M) g
+  set A3 := LaplacianDomain.smoothToLp (I := I) (M := M) g
       (gradInnerSmoothBundle (I := I) (M := M) g φ v) -
-    smoothToLp (I := I) (M := M) g
+    LaplacianDomain.smoothToLp (I := I) (M := M) g
       (gradInnerSmoothBundle (I := I) (M := M) g φ v.oneSubLapClassical) with hA3_def
   set A4 := ricciPairingSmooth (I := I) (M := M) g φ v with hA4_def
   set A5 := hessPairingSmoothLp (I := I) (M := M) g φ v with hA5_def
-  set RHS := smoothToLp (I := I) (M := M) g
+  set RHS := LaplacianDomain.smoothToLp (I := I) (M := M) g
       (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical with hRHS_def
-  have h_A1_coe : ((smoothToLp (I := I) (M := M) g
+  have h_A1_coe : ((LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v) :
         Lp ℝ 2 _) : M → ℝ) =ᵐ[
       riemannianVolumeMeasure (I := I) (M := M) g]
       (gradInnerSmoothBundle (I := I) (M := M) g φ v).toFun :=
     MemLp.coeFn_toLp
       (gradInnerSmoothBundle (I := I) (M := M) g φ v).memLp_two
-  have h_A2_coe : ((smoothToLp (I := I) (M := M) g
+  have h_A2_coe : ((LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g
           (smoothLaplacianBundle (I := I) (M := M) g φ) v) :
         Lp ℝ 2 _) : M → ℝ) =ᵐ[
@@ -302,14 +300,14 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
     MemLp.coeFn_toLp
       (gradInnerSmoothBundle (I := I) (M := M) g
         (smoothLaplacianBundle (I := I) (M := M) g φ) v).memLp_two
-  have h_A3a_coe : ((smoothToLp (I := I) (M := M) g
+  have h_A3a_coe : ((LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v) :
         Lp ℝ 2 _) : M → ℝ) =ᵐ[
       riemannianVolumeMeasure (I := I) (M := M) g]
       (gradInnerSmoothBundle (I := I) (M := M) g φ v).toFun :=
     MemLp.coeFn_toLp
       (gradInnerSmoothBundle (I := I) (M := M) g φ v).memLp_two
-  have h_A3b_coe : ((smoothToLp (I := I) (M := M) g
+  have h_A3b_coe : ((LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v.oneSubLapClassical) :
         Lp ℝ 2 _) : M → ℝ) =ᵐ[
       riemannianVolumeMeasure (I := I) (M := M) g]
@@ -317,8 +315,16 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
     MemLp.coeFn_toLp
       (gradInnerSmoothBundle (I := I) (M := M) g φ v.oneSubLapClassical).memLp_two
   have h_A4_coe := ricciPairingSmooth_coeFn (I := I) (M := M) g φ v
-  have h_A5_coe := hessPairingSmoothLp_coeFn (I := I) (M := M) g φ v
-  have h_RHS_coe : ((smoothToLp (I := I) (M := M) g
+  have h_A5_coe :
+      (hessPairingSmoothLp (I := I) (M := M) g φ v :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
+          riemannianVolumeMeasure (I := I) (M := M) g]
+        (hessPairingChart (I := I) g φ
+          (smoothScalarToContMDiffMap (I := I) (g := g) v)) :=
+    MemLp.coeFn_toLp
+      (hessPairingChart_memLp_two (I := I) g φ
+        (smoothScalarToContMDiffMap (I := I) (g := g) v))
+  have h_RHS_coe : ((LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical :
         Lp ℝ 2 _) : M → ℝ) =ᵐ[
       riemannianVolumeMeasure (I := I) (M := M) g]
@@ -330,15 +336,15 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
     fun b : M =>
       (gradInnerSmoothBundle (I := I) (M := M) g φ v).toFun b -
         (gradInnerSmoothBundle (I := I) (M := M) g φ v.oneSubLapClassical).toFun b := by
-    change ((smoothToLp (I := I) (M := M) g
+    change ((LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v) -
-      smoothToLp (I := I) (M := M) g
+      LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v.oneSubLapClassical) : Lp ℝ 2 _) :
         M → ℝ) =ᵐ[_] _
     have h_sub := MeasureTheory.Lp.coeFn_sub
-      (smoothToLp (I := I) (M := M) g
+      (LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v))
-      (smoothToLp (I := I) (M := M) g
+      (LaplacianDomain.smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v.oneSubLapClassical))
     refine h_sub.trans ?_
     filter_upwards [h_A3a_coe, h_A3b_coe] with b h_a h_b
@@ -411,7 +417,7 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
   have h_RHS_coe' : (RHS : M → ℝ) =ᵐ[
       riemannianVolumeMeasure (I := I) (M := M) g]
     fun b => (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical.toFun b := by
-    change ((smoothToLp (I := I) (M := M) g
+    change ((LaplacianDomain.smoothToLp (I := I) (M := M) g
       (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical :
       Lp ℝ 2 _) : M → ℝ) =ᵐ[_] _
     exact h_RHS_coe
@@ -448,25 +454,9 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
     exact h
   linarith [h_diff_eq]
 
-theorem gradInnerLaplacianRhs_smooth_eq_of_hessPairing
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_hess :
-      hessPairingLpOnLapDom (I := I) (M := M) g φ
-          (laplacianDomainPow_succ_subset_laplacianDomain
-            (I := I) (M := M) g 1
-            (smoothToH1Compl_mem_laplacianDomainPow_two
-              (I := I) (M := M) g v)) =
-        hessPairingSmoothLp (I := I) (M := M) g φ v) :
-    gradInnerLaplacianRhs (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomainPow_two (I := I) (M := M) g v) =
-      smoothToLp (I := I) (M := M) g
-        (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical := by
-  exact gradInnerLaplacianRhs_smooth_of_hessPairing
-    (I := I) (M := M) g φ v h_hess
 
-end BochnerPolarisedLp
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner
 
 end

@@ -1,39 +1,97 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
+module
 
-/-!
-# The split of the one-sided model slab
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OneSidedPants
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
+public import DifferentialGeometry.Topology.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Even
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.PUnit
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.LocallyConvex.SeparatingDual
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
 
-Lane MD3, T5. The one-sided model slab `K = slabSet mobiusHeight 0 2` (connected lower and upper
-level, one saddle) is the blow-up of the round annulus `1 ≤ |W| ≤ √3` at `W₀ = i√2`:
-`mobiusBlowDown [θ, y] = (y - √2 sin θ) e^{iθ} + i√2` satisfies `mobiusHeight = |β|² - 1`
-(`mobiusHeight_eq_norm_blowDown`) and is inverted off the core by `mobiusBlowUp`
-(`mobiusBlowUp_blowDown`, `mobiusBlowDown_blowUp`). The fibrewise affine diffeomorphism
-`mobiusShear [θ, y] = [θ, 7/5 sin θ + R(θ) y]` carries `{y² ≤ 1}` onto the preimage of the disc
-`|W - 7i/5| ≤ 1/5` (`ospF_blowDown_shear`), so `mobiusBase` embeds as the Möbius piece
-(`mobiusPieceMap`), and the slab of `ospFun` (the round pants of `OneSidedPants.lean`) embeds as the
-pants piece through `mobiusBlowUp` (`ospPantsMap`). Both pieces meet the boundary of the other
-inside `K`; they are immersions there by `isImmersionAt_of_ambient` (a piece that is the restriction
-of an ambient partial diffeomorphism is immersed at every point, its source charts being shifted off
-`0` by `shiftAtlas'`). The cut `mobiusCut (t, s) = Φ [arg t, 1 - s/8]` is the common bicollar.
-`exists_mobiusSlab_split` assembles the decomposition: the boundary circle `jc` of the pants
-model that goes to the hole is found by connectedness (`exists_jc`), the pants collars are replaced
-by halves of the cut (`pantsCutCollar`) and of the given level collars (`pantsCollarOf`), matched by
-circle diffeomorphisms (`exists_cut_match`, `exists_level_match`).
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.SmoothBoundaryAtlas
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -47,8 +105,6 @@ theorem contMDiff_mobiusBlowDown : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ
       (p.2 + 1)) := by fun_prop
   exact h.contMDiff.comp (contMDiff_mobiusVec.prodMk_space contMDiff_mobiusSq)
 
-theorem sqrt_two_sq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-
 theorem mobiusBlowDown_cover (t : Circle) (y : ℝ) :
     mobiusBlowDown (mobiusBandCover (t, y)) =
       (y - Real.sqrt 2 * (t : ℂ).im) • (t : ℂ) + ((Real.sqrt 2 : ℝ) : ℂ) * Complex.I := by
@@ -57,12 +113,12 @@ theorem mobiusBlowDown_cover (t : Circle) (y : ℝ) :
   apply Complex.ext
   · simp only [Complex.add_re, Complex.real_smul, Complex.mul_re,
       Complex.ofReal_re, Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.mul_im,
-      Complex.one_re, Complex.one_im, circleExp_re, circleExp_im, Complex.add_im]
+      Complex.one_re, Complex.one_im, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im, Complex.add_im]
     rw [Real.sin_two_mul]
     ring
   · simp only [Complex.add_im, Complex.real_smul, Complex.mul_im,
       Complex.ofReal_re, Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.mul_re,
-      Complex.one_re, Complex.one_im, circleExp_re, circleExp_im, Complex.add_re]
+      Complex.one_re, Complex.one_im, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im, Complex.add_re]
     rw [Real.cos_two_mul, Real.cos_sq']
     ring
 
@@ -70,7 +126,7 @@ theorem mobiusBlowDown_mk (θ y : ℝ) :
     mobiusBlowDown (mobiusProj (θ, y)) =
       (y - Real.sqrt 2 * Real.sin θ) • ((Circle.exp θ : Circle) : ℂ) +
         ((Real.sqrt 2 : ℝ) : ℂ) * Complex.I := by
-  rw [← mobiusBandCover_exp, mobiusBlowDown_cover, circleExp_im]
+  rw [← mobiusBandCover_exp, mobiusBlowDown_cover, DifferentialGeometry.Analysis.Circle.coe_exp_im]
 
 theorem mobiusHeight_eq_norm_blowDown (x : MobiusBand) :
     mobiusHeight x = ‖mobiusBlowDown x‖ ^ 2 - 1 := by
@@ -79,11 +135,11 @@ theorem mobiusHeight_eq_norm_blowDown (x : MobiusBand) :
     Complex.normSq_apply]
   simp only [Complex.add_re, Complex.real_smul, Complex.mul_re,
     Complex.ofReal_re, Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.add_im,
-    Complex.mul_im, circleExp_re, circleExp_im]
+    Complex.mul_im, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im]
   have hs := Real.sin_sq_add_cos_sq θ
   rw [Real.cos_two_mul]
   linear_combination (-(y - Real.sqrt 2 * Real.sin θ) ^ 2) * hs +
-    (-(Real.cos θ) ^ 2) * sqrt_two_sq + Real.sqrt 2 ^ 2 * hs
+    (-(Real.cos θ) ^ 2) * (Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)) + Real.sqrt 2 ^ 2 * hs
 
 def mobiusPole : ℂ := ((Real.sqrt 2 : ℝ) : ℂ) * Complex.I
 
@@ -115,17 +171,18 @@ theorem mobiusBlowUp_blowDown {x : MobiusBand} (hx : mobiusBlowDown x ≠ mobius
   rcases lt_or_gt_of_ne hne with hneg | hpos
   · have he : (y - Real.sqrt 2 * Real.sin θ) • ((Circle.exp θ : Circle) : ℂ) =
         (-(y - Real.sqrt 2 * Real.sin θ)) • ((Circle.exp (θ + Real.pi) : Circle) : ℂ) := by
-      have h1 := coe_circleExp_add_int_mul_pi θ 1
+      have h1 := DifferentialGeometry.Analysis.Circle.coe_exp_add_int_mul_pi θ 1
       simp only [Int.cast_one, one_mul, zpow_one] at h1
       rw [h1, Complex.real_smul, Complex.real_smul]
       push_cast
       ring
-    rw [he, unitOf_smul (by linarith), norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith),
-      Circle.norm_coe, mul_one, circleExp_im, Real.sin_add_pi, mobiusBandCover_exp]
+    rw [he, unitOf_smul (by linarith only [hneg]), norm_smul, Real.norm_eq_abs,
+      abs_of_pos (by linarith only [hneg]),
+      Circle.norm_coe, mul_one, DifferentialGeometry.Analysis.Circle.coe_exp_im, Real.sin_add_pi, mobiusBandCover_exp]
     have h2 : -(y - Real.sqrt 2 * Real.sin θ) + Real.sqrt 2 * -Real.sin θ = -y := by ring
     rw [h2, mobiusProj_add_pi]
   · rw [unitOf_smul hpos, norm_smul, Real.norm_eq_abs, abs_of_pos hpos, Circle.norm_coe,
-      mul_one, circleExp_im, mobiusBandCover_exp]
+      mul_one, DifferentialGeometry.Analysis.Circle.coe_exp_im, mobiusBandCover_exp]
     have h2 : y - Real.sqrt 2 * Real.sin θ + Real.sqrt 2 * Real.sin θ = y := by ring
     rw [h2]
 
@@ -163,36 +220,36 @@ def ospD : ℝ := Real.sqrt 2 - 7 / 5
 
 theorem ospD_pos : 0 < ospD := by
   unfold ospD
-  linarith [sqrt_two_gt]
+  linarith only [sqrt_two_gt]
 
 theorem ospD_lt : ospD < 1 / 50 := by
   unfold ospD
-  linarith [sqrt_two_lt]
+  linarith only [sqrt_two_lt]
 
-def ospK2 : ℝ := 1 / 25 - ospD ^ 2
+def mobiusRadialSqBase : ℝ := 1 / 25 - ospD ^ 2
 
-theorem ospK2_pos : 0 < ospK2 := by
-  unfold ospK2
-  nlinarith [ospD_pos, ospD_lt]
+theorem mobiusRadialSqBase_pos : 0 < mobiusRadialSqBase := by
+  unfold mobiusRadialSqBase
+  nlinarith only [ospD_pos, ospD_lt]
 
-def mobiusR (θ : ℝ) : ℝ := Real.sqrt (ospD ^ 2 * Real.sin θ ^ 2 + ospK2)
+def mobiusR (θ : ℝ) : ℝ := Real.sqrt (ospD ^ 2 * Real.sin θ ^ 2 + mobiusRadialSqBase)
 
-theorem mobiusR_arg_pos (θ : ℝ) : 0 < ospD ^ 2 * Real.sin θ ^ 2 + ospK2 := by
-  have := ospK2_pos
+theorem mobiusR_arg_pos (θ : ℝ) : 0 < ospD ^ 2 * Real.sin θ ^ 2 + mobiusRadialSqBase := by
+  have := mobiusRadialSqBase_pos
   positivity
 
 theorem mobiusR_pos (θ : ℝ) : 0 < mobiusR θ := Real.sqrt_pos.mpr (mobiusR_arg_pos θ)
 
-theorem mobiusR_sq (θ : ℝ) : mobiusR θ ^ 2 = ospD ^ 2 * Real.sin θ ^ 2 + ospK2 :=
+theorem mobiusR_sq (θ : ℝ) : mobiusR θ ^ 2 = ospD ^ 2 * Real.sin θ ^ 2 + mobiusRadialSqBase :=
   Real.sq_sqrt (mobiusR_arg_pos θ).le
 
 theorem mobiusR_sq_le (θ : ℝ) : mobiusR θ ^ 2 ≤ 1 / 25 := by
   rw [mobiusR_sq]
-  unfold ospK2
-  nlinarith [Real.sin_sq_le_one θ, sq_nonneg ospD]
+  unfold mobiusRadialSqBase
+  nlinarith only [Real.sin_sq_le_one θ, sq_nonneg ospD]
 
 theorem contDiff_mobiusR : ContDiff ℝ ∞ mobiusR := by
-  have h : ContDiff ℝ ∞ (fun θ : ℝ => ospD ^ 2 * Real.sin θ ^ 2 + ospK2) := by fun_prop
+  have h : ContDiff ℝ ∞ (fun θ : ℝ => ospD ^ 2 * Real.sin θ ^ 2 + mobiusRadialSqBase) := by fun_prop
   exact h.sqrt fun θ => (mobiusR_arg_pos θ).ne'
 
 theorem mobiusR_add_int_mul_pi (θ : ℝ) (n : ℤ) : mobiusR (θ + n * Real.pi) = mobiusR θ := by
@@ -296,160 +353,13 @@ theorem ospF_blowDown_shear (θ y : ℝ) :
   rw [mobiusShear_mk, mobiusShearLift, mobiusBlowDown_mk]
   simp only [ospF, Complex.add_re, Complex.real_smul, Complex.mul_re, Complex.ofReal_re,
     Complex.I_re, Complex.ofReal_im, Complex.I_im, Complex.add_im, Complex.mul_im,
-    circleExp_re, circleExp_im]
+    DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im]
   have hs := Real.sin_sq_add_cos_sq θ
   have hR := mobiusR_sq θ
-  unfold ospK2 ospD at hR
+  unfold mobiusRadialSqBase ospD at hR
   linear_combination hR + (mobiusR θ * y - (Real.sqrt 2 - 7 / 5) * Real.sin θ) ^ 2 * hs
 
 end Shear
-
-section AmbientImmersion
-
-variable {E E' H H' M M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
-  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace M'] [ChartedSpace H' M']
-
-variable [IsManifold I ∞ M] [IsManifold I' ∞ M'] {X : Set M} {Y : Set M'}
-
-open Classical in
-def ambientYChart (C' : SmoothBoundaryAtlas I' 2 Y) (P : PartialDiffeomorph I I' M M' ∞)
-    (hPY : P.target ⊆ Y)
-    (A : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) M (EuclideanSpace ℝ (Fin 2)) ∞)
-    (y₀ : Y) :
-    letI := C'.toChartedSpace
-    PartialDiffeomorph (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) Y (EuclideanSpace ℝ (Fin 2)) ∞ :=
-  letI := C'.toChartedSpace
-  letI := C'.isManifold
-  have hmem : ∀ v ∈ A.target ∩ A.symm ⁻¹' P.source, P (A.symm v) ∈ Y := fun v hv =>
-    hPY (P.map_source hv.2)
-  have hval : ∀ v ∈ A.target ∩ A.symm ⁻¹' P.source,
-      (if h : P (A.symm v) ∈ Y then (⟨P (A.symm v), h⟩ : Y) else y₀).val = P (A.symm v) :=
-    fun v hv => by rw [dite_eq_left (hmem v hv)]
-  { toFun := fun y => A (P.symm y.val)
-    invFun := fun v => if h : P (A.symm v) ∈ Y then ⟨P (A.symm v), h⟩ else y₀
-    source := {y | y.val ∈ P.target ∧ P.symm y.val ∈ A.source}
-    target := A.target ∩ A.symm ⁻¹' P.source
-    map_source' := fun y hy => by
-      refine ⟨A.map_source hy.2, ?_⟩
-      change A.symm (A (P.symm y.val)) ∈ P.source
-      erw [A.left_inv hy.2]
-      exact P.map_target hy.1
-    map_target' := fun v hv => by
-      refine ⟨?_, ?_⟩
-      · change (if h : P (A.symm v) ∈ Y then (⟨P (A.symm v), h⟩ : Y) else y₀).val ∈ P.target
-        rw [hval v hv]
-        exact P.map_source hv.2
-      · change P.symm (if h : P (A.symm v) ∈ Y then (⟨P (A.symm v), h⟩ : Y) else y₀).val ∈
-          A.source
-        rw [hval v hv]
-        erw [P.left_inv hv.2]
-        exact A.map_target hv.1
-    left_inv' := fun y hy => by
-      have hv : A (P.symm y.val) ∈ A.target ∩ A.symm ⁻¹' P.source := by
-        refine ⟨A.map_source hy.2, ?_⟩
-        change A.symm (A (P.symm y.val)) ∈ P.source
-        erw [A.left_inv hy.2]
-        exact P.map_target hy.1
-      apply Subtype.ext
-      change (if h : P (A.symm (A (P.symm y.val))) ∈ Y then
-        (⟨P (A.symm (A (P.symm y.val))), h⟩ : Y) else y₀).val = y.val
-      rw [hval _ hv]
-      erw [A.left_inv hy.2, P.right_inv hy.1]
-    right_inv' := fun v hv => by
-      change A (P.symm (if h : P (A.symm v) ∈ Y then
-        (⟨P (A.symm v), h⟩ : Y) else y₀).val) = v
-      rw [hval v hv]
-      erw [P.left_inv hv.2, A.right_inv hv.1]
-    open_source := by
-      have h := P.toOpenPartialHomeomorph.isOpen_inter_preimage_symm A.open_source
-      exact h.preimage continuous_subtype_val
-    open_target := A.toOpenPartialHomeomorph.isOpen_inter_preimage_symm P.open_source
-    contMDiffOn_toFun := by
-      refine A.contMDiffOn.comp (P.symm.contMDiffOn.comp C'.contMDiff_subtype_val.contMDiffOn
-        fun y hy => hy.1) fun y hy => hy.2
-    contMDiffOn_invFun := by
-      refine (C'.contMDiffOn_iff_subtype_val _ _).mpr ?_
-      refine (P.contMDiffOn.comp (A.symm.contMDiffOn.mono fun v hv => hv.1)
-        fun v hv => hv.2).congr fun v hv => ?_
-      exact hval v hv }
-
-
-omit [IsManifold I ∞ M] [IsManifold I' ∞ M'] in
-theorem isImmersionAt_of_ambient (C : SmoothBoundaryAtlas I 2 X)
-    (C' : SmoothBoundaryAtlas I' 2 Y) (ι : X → Y) (hιc : Continuous ι)
-    (P : PartialDiffeomorph I I' M M' ∞) (hPY : P.target ⊆ Y)
-    (hι : ∀ y : X, y.val ∈ P.source → (ι y).val = P y.val) (x : X) (hx : x.val ∈ P.source) :
-    letI := (shiftAtlas' C).toChartedSpace
-    letI := C'.toChartedSpace
-    Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) (𝓡∂ 2) ∞ ι x := by
-  let Cs := shiftAtlas' C
-  let inst : ChartedSpace (EuclideanHalfSpace 2) X := Cs.toChartedSpace
-  have instM : IsManifold (𝓡∂ 2) ∞ X := Cs.isManifold
-  let instY : ChartedSpace (EuclideanHalfSpace 2) Y := C'.toChartedSpace
-  have instMY : IsManifold (𝓡∂ 2) ∞ Y := C'.isManifold
-  let A := Cs.ambientChart x
-  have hAx : A x.val ≠ 0 := by
-    intro h
-    have h1 : A x.val 1 = 1 := shiftAtlas'_apply_self C x
-    rw [h] at h1
-    exact zero_ne_one h1
-  obtain ⟨w, hw, hw0⟩ := CoreDecomposition.exists_interior_halfSpace_ne_zero
-  obtain ⟨L, hL⟩ := SeparatingDual.exists_continuousLinearEquiv_apply_eq (R := ℝ) hAx hw0
-  let bb := ((ambientYChart C' P hPY A (ι x)).trans L.toDiffeomorph.toPartialDiffeomorph).trans
-    CoreDecomposition.halfInteriorInverse
-  have hιx : (ι x).val = P x.val := hι x hx
-  have hPx : P.symm (ι x).val = x.val := by
-    rw [hιx]
-    exact P.left_inv hx
-  have hbx : ι x ∈ bb.source := by
-    refine ⟨⟨⟨?_, ?_⟩, mem_univ _⟩, ?_⟩
-    · rw [hιx]
-      exact P.map_source hx
-    · change P.symm (ι x).val ∈ A.source
-      rw [hPx]
-      exact Cs.mem_source x
-    · change L (A (P.symm (ι x).val)) ∈ interior (range (𝓡∂ 2))
-      rw [hPx, hL]
-      exact hw
-  have hbmax : bb.toOpenPartialHomeomorph ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ Y :=
-    bb.toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
-      bb.contMDiffOn_toFun bb.contMDiffOn_invFun
-  let s : Set X := ι ⁻¹' bb.source ∩ {y | y.val ∈ P.source}
-  have hs : IsOpen s :=
-    (bb.open_source.preimage hιc).inter (P.open_source.preimage continuous_subtype_val)
-  let d := (Cs.chart x).restr s
-  have hdsource : d.source = (Cs.chart x).source ∩ s := by
-    rw [OpenPartialHomeomorph.restr_source, hs.interior_eq]
-  have hdmax : d ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ X :=
-    restr_mem_maximalAtlas (contDiffGroupoid ∞ (𝓡∂ 2)) (IsManifold.chart_mem_maximalAtlas x) hs
-  have hformula (y : X) (hy : y ∈ (Cs.chart x).source) (hyb : y ∈ s) :
-      bb.toOpenPartialHomeomorph.extend (𝓡∂ 2) (ι y) = L ((Cs.chart x).extend (𝓡∂ 2) y) := by
-    have hyP : P.symm (ι y).val = y.val := by
-      rw [hι y hyb.2]
-      exact P.left_inv hyb.2
-    have hyb' : L (A (P.symm (ι y).val)) ∈ interior (range (𝓡∂ 2)) := hyb.1.2
-    change (𝓡∂ 2) ((𝓡∂ 2).symm (L (A (P.symm (ι y).val)))) = L ((Cs.chart x y).val)
-    rw [(𝓡∂ 2).right_inv (interior_subset hyb'), hyP]
-    exact congrArg L (OpenPartialHomeomorph.restrictSubtypes_apply
-      (Cs.ambientChart x).toOpenPartialHomeomorph X
-      {v : EuclideanSpace ℝ (Fin 2) | 0 ≤ v 0} x (0 : EuclideanHalfSpace 2)
-      (Cs.mem_iff x) y hy).symm
-  refine Manifold.IsImmersionAtOfComplement.mk_of_charts
-    ((ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1}).trans L)
-    d bb.toOpenPartialHomeomorph (by rw [hdsource]; exact ⟨Cs.mem_source x, hbx, hx⟩) hbx hdmax
-    hbmax (fun y hy => by rw [hdsource] at hy; exact hy.2.1) ?_
-  intro u hu
-  let y := (d.extend (𝓡∂ 2)).symm u
-  have hy : y ∈ d.source := by
-    simpa only [OpenPartialHomeomorph.extend_source] using (d.extend (𝓡∂ 2)).map_target hu
-  rw [hdsource] at hy
-  change bb.toOpenPartialHomeomorph.extend (𝓡∂ 2) (ι y) = L u
-  rw [hformula y hy.1 hy.2]
-  exact congrArg L ((d.extend (𝓡∂ 2)).right_inv hu)
-
-end AmbientImmersion
 
 section MobiusPiece
 
@@ -468,8 +378,8 @@ theorem ospU_bounds_of_ospF_lt {z : ℂ} (h : ospF z < 17 / 1600) :
     1 / 4 < ospU z ∧ ospU z < 7 / 4 := by
   unfold ospF at h
   unfold ospU
-  constructor <;> nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 7 / 5), sq_nonneg (z.im - 47 / 40),
-    sq_nonneg (z.im - 13 / 8)]
+  constructor <;> nlinarith only [h, sq_nonneg z.re, sq_nonneg (z.im - 7 / 5),
+    sq_nonneg (z.im - 47 / 40), sq_nonneg (z.im - 13 / 8)]
 
 theorem exists_ospF_blowDown_eq (x : MobiusBand) : ∃ r : ℝ, 0 < r ∧ r ≤ 1 / 25 ∧
     ospF (mobiusBlowDown x) = r * (mobiusWidth (mobiusShearInv x) - 1) := by
@@ -483,8 +393,8 @@ theorem ospF_blowDown_lt {x : MobiusBand} (hx : mobiusWidth (mobiusShearInv x) <
   obtain ⟨r, hr0, hr1, he⟩ := exists_ospF_blowDown_eq x
   rw [he]
   rcases le_or_gt (mobiusWidth (mobiusShearInv x)) 1 with h | h
-  · nlinarith
-  · nlinarith
+  · nlinarith only [hr0, hr1, h]
+  · nlinarith only [hr0, hr1, h, hx]
 
 theorem mobiusHeight_bounds_of_width {x : MobiusBand}
     (hx : mobiusWidth (mobiusShearInv x) < 81 / 64) :
@@ -496,7 +406,7 @@ theorem mem_mobiusSlab_of_width {x : MobiusBand} (hx : mobiusWidth (mobiusShearI
     x ∈ slabSet mobiusHeight 0 2 := by
   have h := mobiusHeight_bounds_of_width hx
   rw [mem_mobiusSlab_iff]
-  constructor <;> linarith [h.1, h.2]
+  constructor <;> linarith only [h.1, h.2]
 
 def mobiusPieceMap (w : mobiusSet.{u}) : slabSet mobiusHeight 0 2 :=
   ⟨mobiusShear w.val.down, mem_mobiusSlab_of_width (by
@@ -548,16 +458,16 @@ theorem isSmoothEmbedding_mobiusPieceMap' :
   have hc : Continuous mobiusPieceMap.{u} := contMDiff_mobiusPieceMap.continuous
   refine ⟨Manifold.IsImmersionOfComplement.isImmersion (F := PUnit.{1}) fun x => ?_,
     (hc.isClosedEmbedding injective_mobiusPieceMap).isEmbedding⟩
-  refine isImmersionAt_of_ambient mobiusSublevelAtlas mobiusSlabAtlas mobiusPieceMap hc
+  refine DifferentialGeometry.Topology.Manifold.is_immersion_at_of_ambient mobiusSublevelAtlas mobiusSlabAtlas mobiusPieceMap hc
     mobiusPieceAmbient (fun z hz => mem_mobiusSlab_of_width hz) (fun y hy => rfl) x ?_
   change mobiusWidth x.val.down < 81 / 64
   have := x.2
   change mobiusWidth x.val.down ≤ 1 at this
-  linarith
+  exact lt_of_le_of_lt this (by norm_num)
 
 theorem isSmoothEmbedding_mobiusPieceMap :
     letI := mobiusSlabAtlas.toChartedSpace
-    Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞
       (fun x : mobiusBase.{u}.surface.Carrier => mobiusPieceMap.{u} x) :=
   isSmoothEmbedding_mobiusPieceMap'
 
@@ -570,15 +480,15 @@ theorem ospF_blowDown_le {x : MobiusBand} (hx : mobiusWidth (mobiusShearInv x) �
   obtain ⟨r, hr0, hr1, he⟩ := exists_ospF_blowDown_eq x
   rw [he]
   rcases le_or_gt (mobiusWidth (mobiusShearInv x)) 1 with h | h
-  · nlinarith
-  · nlinarith
+  · nlinarith only [hr0, hr1, h]
+  · nlinarith only [hr0, hr1, h, hx]
 
 theorem ospU_bounds_of_ospF_le {z : ℂ} (h : ospF z ≤ 17 / 1600) :
     1 / 4 < ospU z ∧ ospU z < 7 / 4 := by
   unfold ospF at h
   unfold ospU
-  constructor <;> nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 7 / 5), sq_nonneg (z.im - 47 / 40),
-    sq_nonneg (z.im - 13 / 8)]
+  constructor <;> nlinarith only [h, sq_nonneg z.re, sq_nonneg (z.im - 7 / 5),
+    sq_nonneg (z.im - 47 / 40), sq_nonneg (z.im - 13 / 8)]
 
 theorem mobiusHeight_bounds_of_width_le {x : MobiusBand}
     (hx : mobiusWidth (mobiusShearInv x) ≤ 81 / 64) :
@@ -590,7 +500,7 @@ theorem mem_mobiusSlab_of_width_le {x : MobiusBand}
     (hx : mobiusWidth (mobiusShearInv x) ≤ 81 / 64) : x ∈ slabSet mobiusHeight 0 2 := by
   have h := mobiusHeight_bounds_of_width_le hx
   rw [mem_mobiusSlab_iff]
-  constructor <;> linarith [h.1, h.2]
+  constructor <;> linarith only [h.1, h.2]
 
 def cutClamp (s : ℝ) : ℝ := max (-1) (min s 1)
 
@@ -618,7 +528,7 @@ theorem mobiusCutFun_val {q : Circle × ℝ} (hq : -1 < q.2 ∧ q.2 < 1) :
 theorem norm_mobiusVec_bounds {x : MobiusBand} (h1 : 49 / 64 < mobiusWidth x)
     (h2 : mobiusWidth x < 81 / 64) : 7 / 8 < ‖mobiusVec x‖ ∧ ‖mobiusVec x‖ < 9 / 8 := by
   rw [← norm_mobiusVec_sq] at h1 h2
-  constructor <;> nlinarith [norm_nonneg (mobiusVec x)]
+  constructor <;> nlinarith only [h1, h2, norm_nonneg (mobiusVec x)]
 
 def mobiusCut :
     letI := mobiusSlabAtlas.toChartedSpace
@@ -717,11 +627,11 @@ theorem mobiusCut_apply_val {t : Circle} {s : ℝ} (h1 : -1 < s) (h2 : s < 1) :
 
 theorem mobiusPieceMap_collar (t : Circle) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
     letI := mobiusSlabAtlas.toChartedSpace
-    mobiusPieceMap.{u} (mobiusBase.{u}.collar (t, halfPoint s hs)) = mobiusCut (t, s) := by
+    mobiusPieceMap.{u} (mobiusBase.{u}.collar (t, halfSpacePoint s hs)) = mobiusCut (t, s) := by
   apply Subtype.ext
-  rw [mobiusCut_apply_val (by linarith) hs1]
-  change mobiusShear (mobiusCollarFun.{u} (t, halfPoint s hs)).val.down = _
-  rw [mobiusCollarFun_val (show (t, halfPoint s hs) ∈ circleCollarSource from hs1)]
+  rw [mobiusCut_apply_val (by linarith only [hs]) hs1]
+  change mobiusShear (mobiusCollarFun.{u} (t, halfSpacePoint s hs)).val.down = _
+  rw [mobiusCollarFun_val (show (t, halfSpacePoint s hs) ∈ circleCollarSource from hs1)]
   rfl
 
 theorem mobiusHeight_bounds_of_mem_cutTarget {x : slabSet mobiusHeight 0 2}
@@ -737,7 +647,7 @@ theorem mobiusHeight_bounds_of_mem_range {w : mobiusSet.{u}} :
     rw [mobiusShearInv_shear]
     have := w.2
     change mobiusWidth w.val.down ≤ 1 at this
-    linarith
+    exact lt_of_le_of_lt this (by norm_num)
   have h := mobiusHeight_bounds_of_width hw
   exact ⟨h.1.le, h.2.le⟩
 
@@ -754,15 +664,15 @@ theorem ospF_pole_lt : ospF mobiusPole < -(1 / 50) := by
   unfold ospD at h1 h2
   simp only [ospF, mobiusPole, Complex.mul_re, Complex.ofReal_re, Complex.I_re, Complex.ofReal_im,
     Complex.I_im, Complex.mul_im]
-  nlinarith
+  nlinarith only [h1, h2]
 
 theorem ne_pole_of_ospF {z : ℂ} (h : -(1 / 50) < ospF z) : z ≠ mobiusPole := by
   rintro rfl
-  linarith [ospF_pole_lt]
+  linarith only [ospF_pole_lt, h]
 
 theorem im_lt_of_ospF_le {z : ℂ} (h : ospF z ≤ 17 / 1600) : z.im < 123 / 70 := by
   unfold ospF at h
-  nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 7 / 5)]
+  nlinarith only [h, sq_nonneg z.re, sq_nonneg (z.im - 7 / 5)]
 
 theorem mobiusHeight_blowUp {z : ℂ} : mobiusHeight (mobiusBlowUp z) = ospU z := by
   rw [mobiusHeight_eq_ospU, mobiusBlowDown_blowUp]
@@ -793,7 +703,7 @@ theorem contMDiff_ospPantsMap :
   refine (mobiusSlabAtlas.contMDiff_iff_subtype_val _).mpr ?_
   refine contMDiffOn_univ.mp ?_
   refine contMDiffOn_mobiusBlowUp.comp contMDiff_slab_val.contMDiffOn fun z _ => ?_
-  exact ne_pole_of_ospF (by linarith [(mem_ospSlab_of_mem z).2.2])
+  exact ne_pole_of_ospF (by linarith only [(mem_ospSlab_of_mem z).2.2])
 
 theorem injective_ospPantsMap : Injective ospPantsMap := by
   intro z z' h
@@ -886,7 +796,7 @@ theorem pantsMap_ospSlabPoint {y : slabSet mobiusHeight 0 2}
   apply Subtype.ext
   change mobiusBlowUp (ospSlabPoint y.val).val.val = y.val
   rw [ospSlabPoint_val (mem_ospSlab_of_mobiusSlab hy)]
-  exact mobiusBlowUp_blowDown (ne_pole_of_ospF (by linarith))
+  exact mobiusBlowUp_blowDown (ne_pole_of_ospF (by linarith only [hy]))
 
 theorem contMDiffOn_ospSlabPoint :
     letI := ospShiftAtlas.toChartedSpace
@@ -916,20 +826,20 @@ theorem isSmoothEmbedding_ospPantsMap :
   refine ⟨Manifold.IsImmersionOfComplement.isImmersion (F := PUnit.{1}) fun x => ?_,
     (hc.isClosedEmbedding injective_ospPantsMap).isEmbedding⟩
   by_cases hx : ospF x.val.val < 17 / 1600
-  · refine isImmersionAt_of_ambient ospSlabAtlas mobiusSlabAtlas ospPantsMap hc ospPantsAmbient
+  · refine DifferentialGeometry.Topology.Manifold.is_immersion_at_of_ambient ospSlabAtlas mobiusSlabAtlas ospPantsMap hc ospPantsAmbient
       (fun w hw => ?_) (fun y hy => rfl) x ⟨?_, hx⟩
     · have h := ospU_bounds_of_ospF_le hw.2.le
       rw [mem_mobiusSlab_iff, mobiusHeight_eq_ospU]
-      constructor <;> linarith [h.1, h.2]
-    · linarith [(mem_ospSlab_of_mem x).2.2]
-  · refine CoreDecomposition.isImmersionAtOfComplement_of_localInverse ospPantsMap
+      constructor <;> linarith only [h.1, h.2]
+    · linarith only [(mem_ospSlab_of_mem x).2.2]
+  · refine DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAtOfComplement_of_localInverse ospPantsMap
       contMDiff_ospPantsMap injective_ospPantsMap x (U := {y | 0 < ospF (mobiusBlowDown y.val)})
       (isOpen_lt continuous_const (contDiff_ospF.continuous.comp
         (contMDiff_mobiusBlowDown.continuous.comp continuous_subtype_val))) ?_
       contMDiffOn_ospSlabPoint (fun y hy => pantsMap_ospSlabPoint (le_of_lt hy))
     change 0 < ospF (mobiusBlowDown (mobiusBlowUp x.val.val))
     rw [mobiusBlowDown_blowUp]
-    linarith
+    exact lt_of_lt_of_le (by norm_num) (le_of_not_gt hx)
 
 end PantsPiece
 
@@ -959,7 +869,7 @@ theorem exists_ospPants_shift :
 
 theorem slab_isBoundaryPoint_iff' (z : slabSet ospFun 0 1) :
     (𝓡∂ 2).IsBoundaryPoint z ↔ ospFun z.val = 0 ∨ ospFun z.val = 1 := by
-  rw [shiftAtlas'_isBoundaryPoint_iff, ← ospSlabAtlas.isBoundaryPoint_iff]
+  rw [isBoundaryPoint_shift_iff, ← ospSlabAtlas.isBoundaryPoint_iff]
   exact slab_isBoundaryPoint z
 
 theorem exists_collar_of_boundary (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet ospFun 0 1)
@@ -1011,18 +921,18 @@ theorem pants_zero_dichotomy (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
         rcases hcases t₁ with h' | h'
         · simp only [ospU] at h'
           simp only [ospF]
-          nlinarith [sq_nonneg (z t₁).val.val.re, sq_nonneg (z t₁).val.val.im]
+          nlinarith only [h', sq_nonneg (z t₁).val.val.re, sq_nonneg (z t₁).val.val.im]
         · exact absurd h' ht₁
       have hiv := intermediate_value_univ t t₁ hcont
       rw [h] at hiv
-      obtain ⟨t₂, ht₂⟩ := hiv ⟨by norm_num, by linarith⟩ (a := 1 / 20)
+      obtain ⟨t₂, ht₂⟩ := hiv ⟨by norm_num, by linarith only [hpos']⟩ (a := 1 / 20)
       rcases hcases t₂ with h'' | h''
       · have : 3 / 25 ≤ ospF (z t₂).val.val := by
           simp only [ospU] at h''
           simp only [ospF]
-          nlinarith [sq_nonneg (z t₂).val.val.re, sq_nonneg (z t₂).val.val.im]
+          nlinarith only [h'', sq_nonneg (z t₂).val.val.re, sq_nonneg (z t₂).val.val.im]
         simp only at ht₂
-        linarith
+        linarith only [this, ht₂]
       · simp only at ht₂
         rw [h''] at ht₂
         norm_num at ht₂
@@ -1115,30 +1025,29 @@ theorem one_le_width_of_ospF {x : MobiusBand} (h : 0 ≤ ospF (mobiusBlowDown x)
   rw [he] at h
   by_contra hc
   have : r * (mobiusWidth (mobiusShearInv x) - 1) < 0 :=
-    mul_neg_of_pos_of_neg hr0 (by linarith [lt_of_not_ge hc])
-  linarith
+    mul_neg_of_pos_of_neg hr0 (by linarith only [lt_of_not_ge hc])
+  linarith only [h, this]
 
 theorem cut_snd_nonpos {y : slabSet mobiusHeight 0 2}
     (hF : 0 ≤ ospF (mobiusBlowDown y.val)) : (mobiusCut.symm y).2 ≤ 0 := by
   have hw := one_le_width_of_ospF hF
   have hn : 1 ≤ ‖mobiusVec (mobiusShearInv y.val)‖ := by
     rw [← norm_mobiusVec_sq] at hw
-    nlinarith [norm_nonneg (mobiusVec (mobiusShearInv y.val))]
+    nlinarith only [hw, norm_nonneg (mobiusVec (mobiusShearInv y.val))]
   change 8 * (1 - ‖mobiusVec (mobiusShearInv y.val)‖) ≤ 0
-  linarith
+  linarith only [hn]
 
 theorem ospF_cut_nonneg {t : Circle} {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     0 ≤ ospF (mobiusBlowDown (mobiusCut (t, -s)).val) := by
-  rw [mobiusCut_apply_val (by linarith) (by linarith)]
+  rw [mobiusCut_apply_val (by linarith only [hs1]) (by linarith only [hs])]
   obtain ⟨r, hr0, -, he⟩ := exists_ospF_blowDown_eq (mobiusShear (mobiusBandCover (t, 1 - -s / 8)))
   rw [he, mobiusShearInv_shear, mobiusWidth_cover]
   apply mul_nonneg hr0.le
-  nlinarith
+  nlinarith only [hs, hs1]
 
 theorem cut_target_of_snd {q : Circle × ℝ} (h1 : -1 < q.2) (h2 : q.2 < 1) :
     mobiusCut q ∈ mobiusCut.target := mobiusCut.map_source ⟨h1, h2⟩
 
-open CoreDecomposition in
 def pantsCutCollar (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet ospFun 0 1)
     (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) :
     PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
@@ -1182,7 +1091,7 @@ def pantsCutCollar (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet
         mobiusCut.left_inv hm
       rw [e.apply_symm_apply, pantsMap_ospSlabPoint (hval q hq), hl]
       simp only [Diffeomorph.symm_apply_apply, neg_neg]
-      rw [collarClamp_of_mem hq, halfSpaceOneLift_val_zero']
+      rw [collarClamp_of_mem hq, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     right_inv' := fun p hp => by
       have h1 : -1 < (mobiusCut.symm (ospPantsMap (e p))).2 ∧
           (mobiusCut.symm (ospPantsMap (e p))).2 < 1 := mobiusCut.map_target hp
@@ -1288,13 +1197,13 @@ theorem pantsCollarOf_apply (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
 
 theorem pantsCutCollar_apply (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet ospFun 0 1)
     (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (t : Circle) (s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
-    ospPantsMap (e (pantsCutCollar e σ (t, halfPoint s hs))) = mobiusCut (σ t, -s) := by
-  have hq : (t, halfPoint s hs) ∈ circleCollarSource := hs1
-  have hc : CoreDecomposition.collarClamp (t, halfPoint s hs) = s := by
-    rw [CoreDecomposition.collarClamp_of_mem hq]
+    ospPantsMap (e (pantsCutCollar e σ (t, halfSpacePoint s hs))) = mobiusCut (σ t, -s) := by
+  have hq : (t, halfSpacePoint s hs) ∈ circleCollarSource := hs1
+  have hc : Seifert.collarClamp (t, halfSpacePoint s hs) = s := by
+    rw [Seifert.collarClamp_of_mem hq]
     rfl
   change ospPantsMap (e (e.symm (ospSlabPoint (mobiusCut (σ t,
-    -CoreDecomposition.collarClamp (t, halfPoint s hs))).val))) = _
+    -Seifert.collarClamp (t, halfSpacePoint s hs))).val))) = _
   rw [hc, e.apply_symm_apply, pantsMap_ospSlabPoint (ospF_cut_nonneg hs hs1)]
 
 theorem width_eq_one_of_ospF {x : MobiusBand} (h : ospF (mobiusBlowDown x) = 0) :
@@ -1302,7 +1211,7 @@ theorem width_eq_one_of_ospF {x : MobiusBand} (h : ospF (mobiusBlowDown x) = 0) 
   obtain ⟨r, hr0, -, he⟩ := exists_ospF_blowDown_eq x
   rw [h] at he
   have := (mul_eq_zero.mp he.symm).resolve_left hr0.ne'
-  linarith
+  linarith only [this]
 
 theorem mem_cutTarget_of_ospF {y : slabSet mobiusHeight 0 2}
     (h : ospF (mobiusBlowDown y.val) = 0) : y ∈ mobiusCut.target := by
@@ -1317,7 +1226,7 @@ theorem cut_symm_snd_of_ospF {y : slabSet mobiusHeight 0 2}
   have hn : ‖mobiusVec (mobiusShearInv y.val)‖ = 1 := by
     have h2 := norm_mobiusVec_sq (mobiusShearInv y.val)
     rw [hw] at h2
-    nlinarith [norm_nonneg (mobiusVec (mobiusShearInv y.val))]
+    nlinarith only [h2, norm_nonneg (mobiusVec (mobiusShearInv y.val))]
   change 8 * (1 - ‖mobiusVec (mobiusShearInv y.val)‖) = 0
   rw [hn]
   norm_num
@@ -1340,7 +1249,7 @@ theorem contMDiff_pantsZero (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
       (fun t : Circle => ospPantsMap (e (pantsPlanarBase.{u}.collar j (t, halfZero)))) := by
   have h1 : ContMDiff (𝓡 1) circleCollarModel ∞ (fun t : Circle => (t, halfZero)) :=
     contMDiff_id.prodMk contMDiff_const
-  have h2 : ContMDiff (𝓡 1) (SurfaceModel.model pantsPlanarBase.{u}.surface.kind) ∞
+  have h2 : ContMDiff (𝓡 1) (Geometrization.GraphPresentation.SurfaceModel.model pantsPlanarBase.{u}.surface.kind) ∞
       (fun t : Circle => pantsPlanarBase.{u}.collar j (t, halfZero)) :=
     (pantsPlanarBase.{u}.collar j).contMDiffOn.comp_contMDiff h1 fun t => by
       rw [pantsPlanarBase.{u}.source_eq j]
@@ -1505,10 +1414,10 @@ theorem ospF_pos_of_height {y : slabSet mobiusHeight 0 2}
     (h : mobiusHeight y.val < 1 / 4 ∨ 7 / 4 < mobiusHeight y.val) :
     0 < ospF (mobiusBlowDown y.val) := by
   by_contra hc
-  have hle : ospF (mobiusBlowDown y.val) ≤ 17 / 1600 := by linarith [le_of_not_gt hc]
+  have hle : ospF (mobiusBlowDown y.val) ≤ 17 / 1600 := by linarith only [le_of_not_gt hc]
   have hb := ospU_bounds_of_ospF_le hle
   rw [← mobiusHeight_eq_ospU] at hb
-  rcases h with h | h <;> linarith [hb.1, hb.2]
+  rcases h with h | h <;> linarith only [h, hb.1, hb.2]
 
 theorem pantsMap_height (z : slabSet ospFun 0 1) :
     mobiusHeight (ospPantsMap z).val = ospU z.val.val :=
@@ -1543,10 +1452,9 @@ theorem exists_pants_of_hole (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
     have hb := mobiusHeight_bounds_of_width (x := y.val) (by
       rw [width_eq_one_of_ospF hy]; norm_num)
     rw [mobiusHeight_eq_ospU, h1] at hb
-    linarith [hb.1]
+    linarith only [hb.1]
   subst hjc
   exact ⟨t, by rw [hjt, pantsMap_ospSlabPoint hy.ge]⟩
-
 
 theorem exists_pants_of_level (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet ospFun 0 1)
     (he : ∀ j t, ospFun (e (pantsPlanarBase.{u}.collar j (t, halfZero))) =
@@ -1590,7 +1498,7 @@ theorem exists_pants_of_level (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2
         intro hc
         have := hF t
         rw [← hc, hjt, ospSlabPoint_val (mem_ospSlab_of_mobiusSlab hFy.le)] at this
-        linarith
+        linarith only [this, hFy]
       revert hj0 hj'0 hj'c hj hjc0
       fin_cases j <;> fin_cases j' <;> fin_cases jc <;> simp
   subst hj'
@@ -1602,7 +1510,7 @@ theorem isPreconnected_circleCollarSource : IsPreconnected circleCollarSource :=
     ext h
     constructor
     · intro hh
-      exact ⟨h.val 0, ⟨h.2, hh⟩, halfSpaceOneLift_val_zero' h⟩
+      exact ⟨h.val 0, ⟨h.2, hh⟩, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self h⟩
     · rintro ⟨t, ht, rfl⟩
       change max t 0 < 1
       rw [max_eq_left ht.1]
@@ -1637,14 +1545,14 @@ theorem col_target_side
       · exact Or.inl h
       · right
         change 7 / 4 < mobiusHeight x.val
-        linarith
+        linarith only [h]
   have hdisj : Disjoint {x : slabSet mobiusHeight 0 2 | mobiusHeight x.val < 1 / 4}
       {x | 7 / 4 < mobiusHeight x.val} := by
     rw [Set.disjoint_left]
     intro x h1 h2
     change mobiusHeight x.val < 1 / 4 at h1
     change 7 / 4 < mobiusHeight x.val at h2
-    linarith
+    linarith only [h1, h2]
   obtain ⟨t₀⟩ : Nonempty Circle := inferInstance
   have h0 : κ (t₀, halfZero) ∈ κ.target :=
     κ.map_source (by rw [hsrc]; exact halfZero_mem_circleCollarSource t₀)
@@ -1677,7 +1585,9 @@ def levelKappa (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
 theorem levelKappa_apply (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (κ : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
       (slabSet mobiusHeight 0 2) ∞) (q : Circle × EuclideanHalfSpace 1) :
-    levelKappa σ κ q = κ (σ q.1, q.2) := rfl
+    levelKappa σ κ q = κ (σ q.1, q.2) := by
+  rw [levelKappa]
+  rfl
 
 theorem levelKappa_source (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (κ : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
@@ -1716,7 +1626,38 @@ local instance instKCharted'' : ChartedSpace (EuclideanHalfSpace 2) (slabSet mob
 local instance instKManifold'' : IsManifold (𝓡∂ 2) ∞ (slabSet mobiusHeight 0 2) :=
   mobiusSlabAtlas.isManifold
 
-open CoreDecomposition in
+private theorem mobiusSlab_collar_targets_disjoint
+    (col : Bool → PartialDiffeomorph circleCollarModel (𝓡∂ 2)
+      (Circle × EuclideanHalfSpace 1) (slabSet mobiusHeight 0 2) ∞)
+    (jc : Fin 3)
+    (hlevel : ∀ i j : Fin 3, i ≠ jc → j ≠ jc →
+      decide (i = 0) = decide (j = 0) → i = j)
+    (hside : ∀ b, ∀ y ∈ (col b).target,
+      if b then 7 / 4 < mobiusHeight y.val else mobiusHeight y.val < 1 / 4)
+    (i j : Fin 3) (hij : i ≠ j) (y : slabSet mobiusHeight 0 2)
+    (hi : (i = jc ∧ y ∈ mobiusCut.target) ∨
+      (i ≠ jc ∧ y ∈ (col (decide (i = 0))).target))
+    (hj : (j = jc ∧ y ∈ mobiusCut.target) ∨
+      (j ≠ jc ∧ y ∈ (col (decide (j = 0))).target)) : False := by
+  have hcut : y ∈ mobiusCut.target →
+      1 / 4 < mobiusHeight y.val ∧ mobiusHeight y.val < 7 / 4 := fun hy =>
+    mobiusHeight_bounds_of_width hy.2
+  rcases hi with ⟨hi1, hi2⟩ | ⟨hi1, hi2⟩ <;>
+    rcases hj with ⟨hj1, hj2⟩ | ⟨hj1, hj2⟩
+  · exact hij (hi1.trans hj1.symm)
+  · have h1 := hcut hi2
+    have h2 := hside _ _ hj2
+    split_ifs at h2 <;> linarith only [h1.1, h1.2, h2]
+  · have h1 := hcut hj2
+    have h2 := hside _ _ hi2
+    split_ifs at h2 <;> linarith only [h1.1, h1.2, h2]
+  · have h1 := hside _ _ hi2
+    have h2 := hside _ _ hj2
+    have hne : decide (i = 0) ≠ decide (j = 0) := fun h => hij (hlevel i j hi1 hj1 h)
+    cases hdi : decide (i = 0) <;> cases hdj : decide (j = 0) <;> rw [hdi] at h1 <;>
+      rw [hdj] at h2 <;> simp only [Bool.false_eq_true, ↓reduceIte] at h1 h2 <;>
+      first | exact absurd (hdi.trans hdj.symm) hne | linarith only [h1, h2]
+
 theorem mobiusSlab_split_quarter :
     letI := mobiusSlabAtlas.toChartedSpace
     ∀ (col : Bool → PartialDiffeomorph circleCollarModel (𝓡∂ 2)
@@ -1731,29 +1672,43 @@ theorem mobiusSlab_split_quarter :
         (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ)
           (slabSet mobiusHeight 0 2) ∞) (jc : Fin 3) (lv : Fin 3 → Bool),
         Q.surface.kind = .withBoundary ∧
-        Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞ ιM ∧
-        Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ ιQ ∧
+        Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞ ιM ∧
+        Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ ιQ ∧
         c.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
         (∀ x, x ∈ c.target ∨ x ∈ range ιM → 1 / 4 ≤ mobiusHeight x ∧ mobiusHeight x ≤ 2 - 1 / 4) ∧
         range ιM ∪ range ιQ = univ ∧ (∀ x x', ιM x = ιQ x' → ∃ t, ιM x = c (t, 0)) ∧
         (∀ t s (hs : 0 ≤ s), s < 1 →
-          ιM (mobiusBase.{u}.collar (t, halfPoint s hs)) = c (t, s)) ∧
+          ιM (mobiusBase.{u}.collar (t, halfSpacePoint s hs)) = c (t, s)) ∧
         (∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-          ιQ (Q.collar jc (t, halfPoint s hs)) = c (σ t, -s)) ∧
+          ιQ (Q.collar jc (t, halfSpacePoint s hs)) = c (σ t, -s)) ∧
         (∀ j, j ≠ jc → ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-          ιQ (Q.collar j (t, halfPoint s hs)) = col (lv j) (σ t, halfPoint s hs)) ∧
+          ιQ (Q.collar j (t, halfSpacePoint s hs)) = col (lv j) (σ t, halfSpacePoint s hs)) ∧
         (∀ j j', j ≠ jc → j' ≠ jc → lv j = lv j' → j = j') ∧
         (∀ x, mobiusHeight (ιQ x) = 0 ∨ mobiusHeight (ιQ x) = 2 →
           ∃ j t, j ≠ jc ∧ x = Q.collar j (t, halfZero)) ∧
         ∃ W : Set (slabSet mobiusHeight 0 2), IsOpen W ∧
           (∀ x, mobiusHeight (ιQ x) = 0 ∨ mobiusHeight (ιQ x) = 2 → ιQ x ∈ W) ∧
           ∃ ψ : slabSet mobiusHeight 0 2 → Q.surface.Carrier,
-            ContMDiffOn (𝓡∂ 2) (SurfaceModel.model Q.surface.kind) ∞ ψ W ∧
+            ContMDiffOn (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞ ψ W ∧
             ∀ y ∈ W, ιQ (ψ y) = y := by
   let := mobiusSlabAtlas.toChartedSpace
   intro col hsrc hlev htgt hcov
   obtain ⟨e, he⟩ := exists_ospPants_shift.{u}
   obtain ⟨jc, hjc0, hFjc, hUo⟩ := exists_jc e he
+  have hlevel_injective : ∀ i j : Fin 3, i ≠ jc → j ≠ jc →
+      decide (i = 0) = decide (j = 0) → i = j := by
+    intro i j hi hj hij
+    by_cases hi0 : i = 0
+    · have hj0 : j = 0 := by simpa [hi0] using hij.symm
+      exact hi0.trans hj0.symm
+    · have hj0 : j ≠ 0 := by simpa [hi0] using hij.symm
+      apply Fin.ext
+      have hi_val : i.val ≠ jc.val := fun h => hi (Fin.ext h)
+      have hj_val : j.val ≠ jc.val := fun h => hj (Fin.ext h)
+      have hi0_val : i.val ≠ 0 := fun h => hi0 (Fin.ext h)
+      have hj0_val : j.val ≠ 0 := fun h => hj0 (Fin.ext h)
+      have hjc0_val : jc.val ≠ 0 := fun h => hjc0 (Fin.ext h)
+      omega
   have hside : ∀ b, ∀ x ∈ (col b).target,
       if b then 7 / 4 < mobiusHeight x.val else mobiusHeight x.val < 1 / 4 := fun b =>
     col_target_side (col b) (hsrc b) (htgt b) b (hlev b)
@@ -1797,11 +1752,11 @@ theorem mobiusSlab_split_quarter :
       (Circle × EuclideanHalfSpace 1) (planarSet.{u} 3) ∞ := fun j =>
     if hj : j = jc then pantsCutCollar e σc
     else pantsCollarOf e (levelKappa (σL j hj) (col (decide (j = 0)))) (hFlev j hj)
-  have hnewc : newcol jc = pantsCutCollar e σc := by simp [newcol]
+  have hnewc : newcol jc = pantsCutCollar e σc := by simp only [newcol, dite_eq_left rfl]
   have hnewl : ∀ j (hj : j ≠ jc), newcol j =
       pantsCollarOf e (levelKappa (σL j hj) (col (decide (j = 0)))) (hFlev j hj) := by
     intro j hj
-    simp [newcol, hj]
+    simp only [newcol, dite_eq_right hj]
   have hsrc' : ∀ j, (newcol j).source = circleCollarSource := by
     intro j
     by_cases hj : j = jc
@@ -1841,30 +1796,10 @@ theorem mobiusSlab_split_quarter :
     intro p hpi hpj
     obtain ⟨y, rfl, hi⟩ := htgt' i p hpi
     obtain ⟨y', rfl, hj⟩ := htgt' j p hpj
-    have hcut : ∀ y : slabSet mobiusHeight 0 2, y ∈ mobiusCut.target →
-        1 / 4 < mobiusHeight y.val ∧ mobiusHeight y.val < 7 / 4 := fun y hy =>
-      mobiusHeight_bounds_of_width hy.2
-    rcases hi with ⟨hi1, hi2⟩ | ⟨hi1, hi2⟩ <;> rcases hj with ⟨hj1, hj2⟩ | ⟨hj1, hj2⟩
-    · exact hij (hi1.trans hj1.symm)
-    · have h1 := hcut _ hi2
-      have h2 := hside _ _ hj2
-      split_ifs at h2 <;> linarith [h1.1, h1.2]
-    · have h1 := hcut _ hj2
-      have h2 := hside _ _ hi2
-      split_ifs at h2 <;> linarith [h1.1, h1.2]
-    · have h1 := hside _ _ hi2
-      have h2 := hside _ _ hj2
-      have hne : decide (i = 0) ≠ decide (j = 0) := by
-        intro hdec
-        apply hij
-        revert hi1 hj1 hjc0 hdec
-        fin_cases i <;> fin_cases j <;> fin_cases jc <;> simp
-      cases hdi : decide (i = 0) <;> cases hdj : decide (j = 0) <;> rw [hdi] at h1 <;>
-        rw [hdj] at h2 <;> simp only [Bool.false_eq_true, ↓reduceIte] at h1 h2 <;>
-        first | exact absurd (hdi.trans hdj.symm) hne | linarith
+    exact mobiusSlab_collar_targets_disjoint col jc hlevel_injective hside i j hij _ hi hj
   let Q := recollarBase pantsPlanarBase.{u} newcol hsrc' hzero hdisj
   have hQc : ∀ j, Q.collar j = newcol j := fun j => rfl
-  have hιQ : Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞
+  have hιQ : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞
       (fun p : Q.surface.Carrier => ospPantsMap (e p)) :=
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp ospPantsMap
       isSmoothEmbedding_ospPantsMap e
@@ -1881,9 +1816,9 @@ theorem mobiusSlab_split_quarter :
       e.symm.contMDiff.comp_contMDiffOn contMDiffOn_ospSlabPoint, fun y hy => ?_⟩⟩
   · rintro x (hx | ⟨w, rfl⟩)
     · have h := mobiusHeight_bounds_of_mem_cutTarget hx
-      exact ⟨h.1, by linarith [h.2]⟩
+      exact ⟨h.1, by linarith only [h.2]⟩
     · have h := mobiusHeight_bounds_of_mem_range (w := w)
-      exact ⟨h.1, by linarith [h.2]⟩
+      exact ⟨h.1, by linarith only [h.2]⟩
   · refine Set.eq_univ_of_forall fun y => ?_
     by_cases hF : ospF (mobiusBlowDown y.val) ≤ 0
     · left
@@ -1892,8 +1827,8 @@ theorem mobiusSlab_split_quarter :
       have hw : mobiusWidth (mobiusShearInv y.val) ≤ 1 := by
         by_contra hc
         have : 0 < r * (mobiusWidth (mobiusShearInv y.val) - 1) :=
-          mul_pos hr0 (by linarith [lt_of_not_ge hc])
-        linarith
+          mul_pos hr0 (by linarith only [lt_of_not_ge hc])
+        exact (not_lt_of_ge hF) this
       refine ⟨⟨ULift.up (mobiusShearInv y.val), hw⟩, Subtype.ext ?_⟩
       exact mobiusShear_shearInv y.val
     · right
@@ -1909,7 +1844,7 @@ theorem mobiusSlab_split_quarter :
         change mobiusWidth (mobiusShearInv (mobiusShear x.val.down)) ≤ 1
         rw [mobiusShearInv_shear]
         exact x.2
-      nlinarith
+      exact mul_nonpos_of_nonneg_of_nonpos hr0.le (sub_nonpos.mpr hw)
     have hge : 0 ≤ ospF (mobiusBlowDown (mobiusPieceMap.{u} x).val) := by
       rw [show (mobiusPieceMap.{u} x) = ospPantsMap (e x') from hxx]
       rw [show mobiusBlowDown (ospPantsMap (e x')).val = (e x').val.val from
@@ -1917,17 +1852,15 @@ theorem mobiusSlab_split_quarter :
       exact (mem_ospSlab_of_mem (e x')).2.2
     have h0 : ospF (mobiusBlowDown (mobiusPieceMap.{u} x).val) = 0 := le_antisymm hle hge
     exact ⟨_, (mobiusCut_symm_fst_of_ospF h0).symm⟩
-  · change ospPantsMap (e (newcol jc (t, halfPoint s hs))) = mobiusCut (σc t, -s)
+  · change ospPantsMap (e (newcol jc (t, halfSpacePoint s hs))) = mobiusCut (σc t, -s)
     rw [hnewc]
     exact pantsCutCollar_apply e σc t s hs hs1
   · intro j hj
     refine ⟨σL j hj, fun t s hs hs1 => ?_⟩
-    change ospPantsMap (e (newcol j (t, halfPoint s hs))) = _
+    change ospPantsMap (e (newcol j (t, halfSpacePoint s hs))) = _
     rw [hnewl j hj, pantsCollarOf_apply e _ (hFlev j hj)
       (by rw [levelKappa_source _ _ (hsrc _)]; exact hs1), levelKappa_apply]
-  · intro j j' hj hj' hlv
-    revert hj hj' hjc0 hlv
-    fin_cases j <;> fin_cases j' <;> fin_cases jc <;> simp
+  · exact hlevel_injective
   · intro x hx
     have hU : ospU (e x).val.val = 0 ∨ ospU (e x).val.val = 2 := by
       rw [← pantsMap_height]
@@ -1950,15 +1883,13 @@ theorem mobiusSlab_split_quarter :
             mobiusBlowDown_blowUp _]
           exact hF0)]
         norm_num)
-      rcases hx with h | h <;> linarith [hb.1, hb.2]
+      rcases hx with h | h <;> linarith only [h, hb.1, hb.2]
     refine ⟨j, t, hjc, ?_⟩
     rw [hQc, hzero]
     exact hx'
   · change ospPantsMap (e (e.symm (ospSlabPoint y.val))) = y
     rw [e.apply_symm_apply, pantsMap_ospSlabPoint (le_of_lt hy)]
 
-
-open CoreDecomposition in
 theorem exists_mobiusSlab_split :
     letI := mobiusSlabAtlas.toChartedSpace
     ∃ η : ℝ, 0 < η ∧ ∀ (col : Bool → PartialDiffeomorph circleCollarModel (𝓡∂ 2)
@@ -1973,28 +1904,27 @@ theorem exists_mobiusSlab_split :
         (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ)
           (slabSet mobiusHeight 0 2) ∞) (jc : Fin 3) (lv : Fin 3 → Bool),
         Q.surface.kind = .withBoundary ∧
-        Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞ ιM ∧
-        Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ ιQ ∧
+        Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model mobiusBase.{u}.surface.kind) (𝓡∂ 2) ∞ ιM ∧
+        Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞ ιQ ∧
         c.source = {p | -1 < p.2 ∧ p.2 < 1} ∧
         (∀ x, x ∈ c.target ∨ x ∈ range ιM → η ≤ mobiusHeight x ∧ mobiusHeight x ≤ 2 - η) ∧
         range ιM ∪ range ιQ = univ ∧ (∀ x x', ιM x = ιQ x' → ∃ t, ιM x = c (t, 0)) ∧
         (∀ t s (hs : 0 ≤ s), s < 1 →
-          ιM (mobiusBase.{u}.collar (t, halfPoint s hs)) = c (t, s)) ∧
+          ιM (mobiusBase.{u}.collar (t, halfSpacePoint s hs)) = c (t, s)) ∧
         (∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-          ιQ (Q.collar jc (t, halfPoint s hs)) = c (σ t, -s)) ∧
+          ιQ (Q.collar jc (t, halfSpacePoint s hs)) = c (σ t, -s)) ∧
         (∀ j, j ≠ jc → ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-          ιQ (Q.collar j (t, halfPoint s hs)) = col (lv j) (σ t, halfPoint s hs)) ∧
+          ιQ (Q.collar j (t, halfSpacePoint s hs)) = col (lv j) (σ t, halfSpacePoint s hs)) ∧
         (∀ j j', j ≠ jc → j' ≠ jc → lv j = lv j' → j = j') ∧
         (∀ x, mobiusHeight (ιQ x) = 0 ∨ mobiusHeight (ιQ x) = 2 →
           ∃ j t, j ≠ jc ∧ x = Q.collar j (t, halfZero)) ∧
         ∃ W : Set (slabSet mobiusHeight 0 2), IsOpen W ∧
           (∀ x, mobiusHeight (ιQ x) = 0 ∨ mobiusHeight (ιQ x) = 2 → ιQ x ∈ W) ∧
           ∃ ψ : slabSet mobiusHeight 0 2 → Q.surface.Carrier,
-            ContMDiffOn (𝓡∂ 2) (SurfaceModel.model Q.surface.kind) ∞ ψ W ∧
+            ContMDiffOn (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞ ψ W ∧
             ∀ y ∈ W, ιQ (ψ y) = y := by
   exact ⟨1 / 4, by norm_num, mobiusSlab_split_quarter⟩
 
 end Split
 
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

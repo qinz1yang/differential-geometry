@@ -1,16 +1,19 @@
-import DifferentialGeometry.Topology.PartitionOfUnity
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Const
+module
 
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import DifferentialGeometry.Topology.PartitionOfUnity
 
-noncomputable section
+public section
+
+section
 
 namespace DifferentialGeometry.Analysis
 
 open Filter Set MeasureTheory
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 
 private theorem integrable_mul_of_locallyIntegrableOn
     {X : Type*} [TopologicalSpace X] [MeasurableSpace X]

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
-import DifferentialGeometry.Topology.MetricSpace.ClosedBallRelativeDomain
-import DifferentialGeometry.External.DeGiorgi.Localization
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
+public import DifferentialGeometry.Topology.MetricSpace.ClosedBallRelativeDomain
+public import DifferentialGeometry.Topology.PlanarJordan.DiskAlternatingCross
+
+public section
 
 section
 
@@ -12,7 +16,7 @@ open Set Filter
 open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
-open Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -95,7 +99,7 @@ open scoped ContDiff ENNReal
 
 namespace DeGiorgi
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -111,7 +115,7 @@ theorem IsSolution.le_on_relatively_open_closedBall_of_le_frontier
     (hsub : ∀ x ∈ S, (x : V) ∈ Metric.ball (0 : V) R)
     {a : ℝ} (hbd : ∀ x ∈ frontier S, v x ≤ a) : ∀ x ∈ S, v x ≤ a := by
   let T : Set V := Subtype.val '' S
-  have hT : IsOpen T := isOpen_image_of_relatively_open_closedBall hS hsub
+  have hT : IsOpen T := DifferentialGeometry.Topology.MetricSpace.isOpen_image_of_relatively_open_closedBall hS hsub
   have hTR : T ⊆ Metric.ball (0 : V) R := by rintro x ⟨y, hy, rfl⟩; exact hsub y hy
   have hcl : closure T ⊆ Metric.closedBall (0 : V) R :=
     closure_minimal (hTR.trans Metric.ball_subset_closedBall) Metric.isClosed_closedBall
@@ -122,7 +126,7 @@ theorem IsSolution.le_on_relatively_open_closedBall_of_le_frontier
       (Metric.isOpen_ball.mem_nhds (hTR (interior_subset hx))))
     (fun x hx => le_of_eq (hdiv x (hTR (interior_subset hx))).symm)
     (fun x hx => by
-      obtain ⟨hxR, hxf⟩ := mem_frontier_relative_of_mem_frontier_image_closedBall hS hsub hx
+      obtain ⟨hxR, hxf⟩ := DifferentialGeometry.Topology.MetricSpace.mem_frontier_relative_of_mem_frontier_image_closedBall hS hsub hx
       exact hbd ⟨x, hxR⟩ hxf)
   intro x hx
   exact hmax x (subset_closure (mem_image_of_mem Subtype.val hx))
@@ -142,6 +146,55 @@ theorem IsSolution.le_on_relatively_open_closedBall_of_frontier_le
     (a := -a) (fun x hx => neg_le_neg (hbd x hx))
   intro x hx
   exact neg_le_neg_iff.mp (hh x hx)
+
+end DeGiorgi
+
+end
+
+end
+
+public section
+
+section
+
+noncomputable section
+open Set Filter MeasureTheory
+open scoped ContDiff ENNReal
+
+namespace DeGiorgi
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
+open DifferentialGeometry.Topology.PlanarJordan
+
+local notation "V" => EuclideanSpace ℝ (Fin 2)
+
+theorem IsSolution.not_local_alternating_cross_of_coordinate_boundary
+    {R : ℝ} (hR : 0 < R) {A : EllipticCoeff 2 (Metric.ball (0 : V) R)} {u v : V → ℝ}
+    (hu : IsSolution A u) (B : SmoothEllipticBilinearForm 2 (univ : Set V))
+    (hAB : EqOn A.a B.a (Metric.ball (0 : V) R))
+    (hv : ContDiffOn ℝ 2 v (Metric.ball (0 : V) R))
+    (hc : ContinuousOn v (Metric.closedBall (0 : V) R))
+    (huv : u =ᵐ[volume.restrict (Metric.ball (0 : V) R)] v)
+    (hbd : ∀ x ∈ Metric.sphere (0 : V) R, v x = x 0)
+    (e : OpenPartialHomeomorph (ℝ × ℝ) V)
+    (he : (0 : ℝ × ℝ) ∈ e.source) (heR : e (0, 0) ∈ Metric.ball (0 : V) R)
+    {η : ℝ} (hη : 0 < η)
+    (hpositive : ∀ t : ℝ, 0 < |t| → |t| < η → v (e (0, 0)) < v (e (t, 0)))
+    (hnegative : ∀ t : ℝ, 0 < |t| → |t| < η → v (e (0, t)) < v (e (0, 0))) : False := by
+  apply not_local_alternating_cross_of_disk_maximum_minimum_principle hR hc hbd
+    (fun S hS _ hsub a hfront => ?_) (fun S hS _ hsub a hfront => ?_)
+    e he heR hη hpositive hnegative
+  · apply hu.le_on_relatively_open_closedBall_of_le_frontier hR B hAB hv hc huv hS
+      (fun x hx => ?_) hfront
+    have hne : ‖(x : V)‖ ≠ R := hsub hx
+    have hle : ‖(x : V)‖ ≤ R := by
+      simpa only [Metric.mem_closedBall, dist_zero_right] using x.property
+    simpa using lt_of_le_of_ne hle hne
+  · apply hu.le_on_relatively_open_closedBall_of_frontier_le hR B hAB hv hc huv hS
+      (fun x hx => ?_) hfront
+    have hne : ‖(x : V)‖ ≠ R := hsub hx
+    have hle : ‖(x : V)‖ ≤ R := by
+      simpa only [Metric.mem_closedBall, dist_zero_right] using x.property
+    simpa using lt_of_le_of_ne hle hne
 
 end DeGiorgi
 

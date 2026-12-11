@@ -1,4 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+
+public section
 
 noncomputable section
 
@@ -31,6 +38,5 @@ theorem ae_add_right_timeMeasure {T a b : ℝ} (ha : 0 ≤ a) (hbT : b ≤ T)
   have hshift : ∀ᵐ t ∂timeMeasure (b - a), P (a + t) :=
     (measurePreserving_add_right_timeMeasure_restrict hI).quasiMeasurePreserving.ae hrestricted
   simpa only [add_comm a] using hshift
-
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev

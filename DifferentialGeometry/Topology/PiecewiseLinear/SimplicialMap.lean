@@ -3,22 +3,27 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Star
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.Star
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
 open Classical in
 noncomputable def carrierFace (K : Geometry.SimplicialComplex ℝ E) (x : E) : Finset E :=
   if h : x ∈ K.space then Classical.choose (exists_face_mem_openSimplex K h) else ∅
 
 theorem carrierFace_spec {K : Geometry.SimplicialComplex ℝ E} {x : E} (hx : x ∈ K.space) :
-    carrierFace K x ∈ K.faces ∧ x ∈ openSimplex (carrierFace K x) := by
+    carrierFace K x ∈ K.faces ∧ x ∈ Analysis.Convex.openSimplex (carrierFace K x) := by
   rw [carrierFace, dite_eq_left hx]
   exact Classical.choose_spec (exists_face_mem_openSimplex K hx)
 
@@ -27,43 +32,18 @@ theorem carrierFace_mem {K : Geometry.SimplicialComplex ℝ E} {x : E} (hx : x �
   (carrierFace_spec hx).1
 
 theorem mem_openSimplex_carrierFace {K : Geometry.SimplicialComplex ℝ E} {x : E}
-    (hx : x ∈ K.space) : x ∈ openSimplex (carrierFace K x) :=
+    (hx : x ∈ K.space) : x ∈ Analysis.Convex.openSimplex (carrierFace K x) :=
   (carrierFace_spec hx).2
 
 theorem mem_convexHull_carrierFace {K : Geometry.SimplicialComplex ℝ E} {x : E}
     (hx : x ∈ K.space) : x ∈ convexHull ℝ ((carrierFace K x : Finset E) : Set E) :=
-  openSimplex_subset_convexHull _ (mem_openSimplex_carrierFace hx)
+  DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (mem_openSimplex_carrierFace hx)
 
 theorem carrierFace_subset {K : Geometry.SimplicialComplex ℝ E} {x : E} (hx : x ∈ K.space)
     {s : Finset E} (hs : s ∈ K.faces) (hxs : x ∈ convexHull ℝ (s : Set E)) :
     carrierFace K x ⊆ s :=
   face_subset_of_mem_openSimplex_of_mem_convexHull K (carrierFace_mem hx) hs
     (mem_openSimplex_carrierFace hx) hxs
-
-theorem weights_eq_of_subset [DecidableEq E] {s t : Finset E}
-    (hs : AffineIndependent ℝ ((↑) : s → E)) (hts : t ⊆ s) {x : E}
-    (hxt : x ∈ convexHull ℝ (t : Set E)) :
-    ∀ v ∈ s, weights s x v = if v ∈ t then weights t x v else 0 := by
-  have hxs : x ∈ convexHull ℝ (s : Set E) := convexHull_mono (Finset.coe_subset.mpr hts) hxt
-  refine weights_eq hs hxs ?_ ?_
-  · rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hts]
-    exact sum_weights hxt
-  · simp_rw [ite_smul, zero_smul]
-    rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hts]
-    exact sum_weights_smul hxt
-
-theorem weights_eq_of_subset_of_mem {s t : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E))
-    (hts : t ⊆ s) {x : E} (hxt : x ∈ convexHull ℝ (t : Set E)) {v : E} (hv : v ∈ t) :
-    weights s x v = weights t x v := by
-  classical
-  rw [weights_eq_of_subset hs hts hxt v (hts hv), ite_eq_left hv]
-
-theorem weights_eq_zero_of_subset_of_notMem {s t : Finset E}
-    (hs : AffineIndependent ℝ ((↑) : s → E)) (hts : t ⊆ s) {x : E}
-    (hxt : x ∈ convexHull ℝ (t : Set E)) {v : E} (hvs : v ∈ s) (hvt : v ∉ t) :
-    weights s x v = 0 := by
-  classical
-  rw [weights_eq_of_subset hs hts hxt v hvs, ite_eq_right hvt]
 
 noncomputable def simplicialMap (K : Geometry.SimplicialComplex ℝ E) (φ : E → F) (x : E) : F :=
   ∑ v ∈ carrierFace K x, weights (carrierFace K x) x v • φ v
@@ -171,5 +151,40 @@ theorem isPLHomeomorphOn_simplicialMap [FiniteDimensional ℝ E] [FiniteDimensio
   have h1 := hbij.invOn_invFunOn
   exact hbij.injOn (hbij.surjOn.mapsTo_invFunOn hy) (simplicialMap_mapsTo L K ψ hψ hy)
     ((h1.2 hy).trans (hinv.2 hy).symm)
+
+section SimplicialComp
+
+theorem simplicialMap_comp_of_nondegenerate [DecidableEq F]
+    (K : Geometry.SimplicialComplex ℝ E) (L : Geometry.SimplicialComplex ℝ F)
+    (φ : E → F) (ψ : F → G) (χ : E → G)
+    (hφ : ∀ s ∈ K.faces, s.image φ ∈ L.faces ∧ (s.image φ).card = s.card)
+    (hψφ : ∀ s ∈ K.faces, ∀ v ∈ s, ψ (φ v) = χ v) {x : E} (hx : x ∈ K.space) :
+    simplicialMap L ψ (simplicialMap K φ x) = simplicialMap K χ x := by
+  classical
+  set s := carrierFace K x with hsdef
+  have hs : s ∈ K.faces := carrierFace_mem hx
+  have hxs : x ∈ convexHull ℝ (s : Set E) := mem_convexHull_carrierFace hx
+  have hinj : Set.InjOn φ s := Finset.card_image_iff.mp (hφ s hs).2
+  have ht : s.image φ ∈ L.faces := (hφ s hs).1
+  have hfx : simplicialMap K φ x = ∑ v ∈ s, weights s x v • φ v :=
+    simplicialMap_eq_of_mem K φ hs hxs
+  have hfxt : simplicialMap K φ x ∈ convexHull ℝ ((s.image φ : Finset F) : Set F) :=
+    simplicialMap_mem_convexHull_image K φ hs hxs
+  let σ : F → E := Function.invFunOn φ s
+  have hσ : ∀ v ∈ s, σ (φ v) = v := fun v hv => hinj.leftInvOn_invFunOn hv
+  have hwt : ∀ u ∈ s.image φ,
+      weights (s.image φ) (simplicialMap K φ x) u = weights s x (σ u) := by
+    refine weights_eq (L.indep ht) hfxt ?_ ?_
+    · rw [Finset.sum_image hinj, ← sum_weights hxs]
+      exact Finset.sum_congr rfl fun v hv => by rw [hσ v hv]
+    · rw [Finset.sum_image hinj, hfx]
+      exact Finset.sum_congr rfl fun v hv => by rw [hσ v hv]
+  rw [simplicialMap_eq_of_mem L ψ ht hfxt,
+    Finset.sum_congr rfl fun u hu => by rw [hwt u hu], Finset.sum_image hinj,
+    simplicialMap_eq_of_mem K χ hs hxs]
+  exact Finset.sum_congr rfl fun v hv => by rw [hσ v hv, hψφ s hs v hv]
+
+end SimplicialComp
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

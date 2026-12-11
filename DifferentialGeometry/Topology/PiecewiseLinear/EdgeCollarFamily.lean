@@ -3,7 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+public import Mathlib.Analysis.Convex.Star
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
+
+@[expose] public section
 
 open Set Topology Filter
 
@@ -96,7 +104,7 @@ theorem tetraRadialPoint_mem_stdSimplex {b : Fin 4 → ℝ} (hb : b ∈ Convexit
     (openSimplex_stdVertices_subset_stdSimplex (stdCenter_mem_openSimplex 2)) hb ⟨ht0, ht1⟩
 
 theorem tetraRadialPoint_mem_openSimplex {b : Fin 4 → ℝ} (hb : b ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) {t : ℝ}
-    (ht0 : 0 ≤ t) (ht1 : t < 1) : tetraRadialPoint b t ∈ openSimplex (stdVertices 2) := by
+    (ht0 : 0 ≤ t) (ht1 : t < 1) : tetraRadialPoint b t ∈ Analysis.Convex.openSimplex (stdVertices 2) := by
   refine (mem_openSimplex_stdVertices_iff 2).mpr
     ⟨fun i => ?_, (tetraRadialPoint_mem_stdSimplex hb ht0 ht1.le).2⟩
   rw [tetraRadialPoint_apply]
@@ -213,7 +221,7 @@ theorem stdCenter_notMem_tetraRadialCollar (hB : B ⊆ stdSimplexBoundary 3)
 
 theorem mem_of_mem_tetraRadialCollar_of_notMem_openSimplex (hB : B ⊆ stdSimplexBoundary 3)
     (hτ1 : ∀ b, τ b ≤ 1 / 2) {z : Fin 4 → ℝ} (hz : z ∈ tetraRadialCollar B τ)
-    (hzo : z ∉ openSimplex (stdVertices 2)) : z ∈ B := by
+    (hzo : z ∉ Analysis.Convex.openSimplex (stdVertices 2)) : z ∈ B := by
   obtain ⟨b, hb, t, ht1, ht2, rfl⟩ := hz
   rcases ht2.lt_or_eq with ht | ht
   · exact absurd (tetraRadialPoint_mem_openSimplex (hB hb).1 (by linarith [hτ1 b]) ht) hzo
@@ -278,44 +286,9 @@ theorem disjoint_tetraRadialCollar {B' : Set (Fin 4 → ℝ)} {τ' : (Fin 4 → 
 theorem starConvex_sdiff_tetraRadialCollar (hB : B ⊆ stdSimplexBoundary 3)
     (hτ1 : ∀ b, τ b ≤ 1 / 2) :
     StarConvex ℝ (stdCenter 2) (Convexity.StdSimplex.coordinateSet ℝ (Fin 4) \ tetraRadialCollar B τ) := by
-  have hcΔ : stdCenter 2 ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4) :=
-    openSimplex_stdVertices_subset_stdSimplex (stdCenter_mem_openSimplex 2)
-  intro y ⟨hyΔ, hyM⟩ a b ha hb hab
-  refine ⟨(Convexity.StdSimplex.convex_coordinateSet ℝ (Fin 4)) hcΔ hyΔ ha hb hab, fun hw => ?_⟩
-  have hwd := tetraDepth_le_of_mem_tetraRadialCollar hB hτ1 hw
-  have ha' : a = 1 - b := by linarith
-  subst ha'
-  by_cases hyc : tetraDepth y < 1 / 4
-  · have hs0 : 0 < 1 - 4 * tetraDepth y := by linarith
-    have hsne : 1 - 4 * tetraDepth y ≠ 0 := hs0.ne'
-    have hy0 : 0 ≤ tetraDepth y := le_tetraDepth hyΔ.1
-    have hπ := tetraRadialProjection_mem hyΔ hyc
-    have hweq : (1 - b) • stdCenter 2 + b • y =
-        tetraRadialPoint (tetraRadialProjection y) (b * (1 - 4 * tetraDepth y)) := by
-      funext i
-      rw [tetraRadialPoint_apply, tetraRadialProjection_apply]
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, stdCenter_two_apply]
-      field_simp
-      ring
-    obtain ⟨b₀, hb₀, t₀, ht₀1, ht₀2, hρ⟩ := hw
-    rw [hweq] at hρ
-    obtain ⟨hbb, htt⟩ := eq_of_tetraRadialPoint_eq (hB hb₀) hπ (by linarith [hτ1 b₀])
-      (mul_nonneg hb hs0.le) hρ
-    apply hyM
-    have hb1 : b ≤ 1 := by linarith
-    have hbs : b * (1 - 4 * tetraDepth y) ≤ 1 - 4 * tetraDepth y := by
-      nlinarith [mul_nonneg (sub_nonneg.mpr hb1) hs0.le]
-    refine ⟨tetraRadialProjection y, hbb ▸ hb₀, 1 - 4 * tetraDepth y, ?_, by linarith,
-      tetraRadialPoint_tetraRadialProjection hyc⟩
-    rw [← hbb]
-    linarith
-  · have hge : ∀ i, 1 / 4 ≤ y i := fun i => (not_lt.mp hyc).trans (tetraDepth_le y i)
-    have hw4 : 1 / 4 ≤ tetraDepth ((1 - b) • stdCenter 2 + b • y) := by
-      refine le_tetraDepth fun i => ?_
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, stdCenter_two_apply]
-      have := mul_le_mul_of_nonneg_left (hge i) hb
-      linarith
-    linarith
+  simpa only [tetraRadialCollar, radialCollar, tetraRadialPoint,
+    stdSimplexCenter_succ_eq_stdCenter 2] using
+    (starConvex_sdiff_radialCollar (n := 3) hB hτ1)
 
 theorem exists_ball_inter_subset_tetraRadialCollar {β : Fin 4 → ℝ}
     (hβ : β ∈ stdSimplexBoundary 3) (hτ : ContinuousAt τ β) (hτβ : 0 < τ β)
@@ -393,7 +366,7 @@ theorem exists_edgeCollarFamily (ht : IsTube K N C D Dbd h N') (V : E3 → Set E
   have hmodel : ∀ a : E3, ∃ g : (Fin 4 → ℝ) → E3, ∃ δ : ℝ, a ∈ K.vertices →
       ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ∧ InjOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin 4)) ∧
       g '' Convexity.StdSimplex.coordinateSet ℝ (Fin 4) = h '' C a ∧ g '' stdSimplexBoundary 3 = frontier (h '' C a) ∧
-      g '' openSimplex (stdVertices 2) = interior (h '' C a) ∧ 0 < δ ∧
+      g '' Analysis.Convex.openSimplex (stdVertices 2) = interior (h '' C a) ∧ 0 < δ ∧
       ∀ x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4), ∀ y ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4), dist x y < δ →
         dist (g x) (g y) < ε := by
     intro a
@@ -504,7 +477,7 @@ theorem exists_edgeCollarFamily (ht : IsTube K N C D Dbd h N') (V : E3 → Set E
     have ha := hvert e he a hae
     obtain ⟨-, -, -, -, hgint, -, -⟩ := hg a ha
     obtain ⟨w, hw, rfl⟩ := hz
-    have hwo : w ∉ openSimplex (stdVertices 2) := by
+    have hwo : w ∉ Analysis.Convex.openSimplex (stdVertices 2) := by
       intro hwo
       apply hzi
       rw [← hgint]
@@ -609,7 +582,7 @@ theorem exists_edgeCollarFamily (ht : IsTube K N C D Dbd h N') (V : E3 → Set E
       have h1 : g a ⁻¹' interior (h '' C a ∪ h '' C a') ∈ 𝓝[Convexity.StdSimplex.coordinateSet ℝ (Fin 4)] β :=
         (hgc β hβ.1).preimage_mem_nhdsWithin (isOpen_interior.mem_nhds hyI')
       have h2 : g a ⁻¹' interior (h '' C a ∪ h '' C a') ∈ 𝓝[stdSimplexBoundary 3] β :=
-        nhdsWithin_mono _ (fun b hb => hb.1) h1
+        nhdsWithin_mono _ (fun b hb => by exact hb.1) h1
       filter_upwards [h2, self_mem_nhdsWithin] with b hbI hb
       refine (hBmem a e b).mpr ⟨hb.1, hkey _ ?_ hbI⟩
       rw [← hgbd]

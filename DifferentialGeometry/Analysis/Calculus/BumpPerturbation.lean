@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.RegularValue
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.RegularValue
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,6 @@ open Set Metric Filter Function
 open scoped Topology ContDiff
 namespace DifferentialGeometry.Calculus
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
 
 def bumpPerturbation (f : E → E) (ρ : E → ℝ) (v : E) (x : E) : E := f x - ρ x • v
 
@@ -25,14 +28,6 @@ theorem contDiffOn_bumpPerturbation {f : E → E} {ρ : E → ℝ} {U : Set E}
     {n : ℕ∞} (hf : ContDiffOn ℝ n f U) (hρ : ContDiff ℝ n ρ) (v : E) :
     ContDiffOn ℝ n (bumpPerturbation f ρ v) U :=
   hf.sub (hρ.contDiffOn.smul contDiffOn_const)
-
-theorem fderiv_bumpPerturbation_of_eventuallyEq_one {f : E → E} {ρ : E → ℝ}
-    {x : E} (hρ : ρ =ᶠ[𝓝 x] 1) (v : E) :
-    fderiv ℝ (bumpPerturbation f ρ v) x = fderiv ℝ f x := by
-  have heq : bumpPerturbation f ρ v =ᶠ[𝓝 x] (fun y => f y - v) := by
-    filter_upwards [hρ] with y hy
-    simp only [bumpPerturbation,hy,Pi.one_apply,one_smul]
-  rw [heq.fderiv_eq,fderiv_sub_const]
 
 variable [FiniteDimensional ℝ E]
 
@@ -85,7 +80,11 @@ theorem exists_small_regular_bumpPerturbation {f : E → E} {ρ : E → ℝ}
         simpa only [g,bumpPerturbation,hρone (ball_subset_closedBall hxin),Pi.one_apply,one_smul] using hzero
       exact sub_eq_zero.mp hh
     refine ⟨hxin,?_⟩
-    rw [show fderiv ℝ g x = fderiv ℝ f x from fderiv_bumpPerturbation_of_eventuallyEq_one hplateau v]
+    rw [show fderiv ℝ g x = fderiv ℝ f x from by
+      have heq : g =ᶠ[𝓝 x] (fun y => f y - v) := by
+        filter_upwards [hplateau] with y hy
+        simp only [g, bumpPerturbation, hy, Pi.one_apply, one_smul]
+      rw [heq.fderiv_eq, fderiv_sub_const]]
     exact hreg x hxin hfx
   refine ⟨v,hvε,hreg,hg,?_,fun x => (norm_bumpPerturbation_sub_le f hρrange v x).trans_lt hvε,hzeros,?_⟩
   · intro x hx

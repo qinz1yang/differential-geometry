@@ -1,21 +1,24 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Homeomorph.Quotient
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Homeomorph.Quotient
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open scoped EuclideanSpace
 
-open Set Topology
+namespace DifferentialGeometry.Topology.ProjectiveSpace
+
+open Set _root_.Topology
 open scoped Manifold ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-
-private local instance sphereAntipodalQuotientDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def sphereAntipodalSetoid : Setoid SphereTwo where
   r x y := y = x ∨ y = -x
@@ -133,6 +136,6 @@ theorem exists_product_homeomorph {M : Type*} [TopologicalSpace M]
 
 end SphereAntipodalQuotient
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.ProjectiveSpace
 
 end

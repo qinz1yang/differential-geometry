@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.SimplexSmallness
-import Mathlib.LinearAlgebra.Quotient.Defs
+module
+
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import DifferentialGeometry.Topology.Homology.Subdivision.SimplexSmallness
+
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,7 @@ local notation "K" => _root_.SSet.chainComplex (TopCat.toSSet.obj X) R
 
 private def eventuallySmallChainSubmodule (n : ℕ) : Submodule k ((K).X n) where
   carrier := {c | ∃ N : ℕ, ∀ m ≥ N,
-    (End.of (singularSubdivision R X) ^ m).f n c ∈
+    (End.of (singularSubdivision R X) ^ m).asHom.f n c ∈
       LinearMap.range ((smallChainMap X U R).f n).hom}
   zero_mem' := ⟨0, fun _ _ ↦ by rw [map_zero]; exact Submodule.zero_mem _⟩
   add_mem' := by
@@ -50,11 +54,11 @@ private theorem singularChain_submodule_eq_top {n : ℕ} (P : Submodule k ((K).X
   have hc := congrArg (fun f ↦ ModuleCat.Hom.hom f c) hq
   exact (Submodule.Quotient.mk_eq_zero P).mp hc
 
-theorem exists_eventually_small_subdivision_power
+private theorem exists_eventually_small_subdivision_power
     (hopen : ∀ i, IsOpen (U i)) (hcover : ∀ x : X, ∃ i, x ∈ U i)
     (n : ℕ) (c : (K).X n) :
     ∃ N : ℕ, ∀ m ≥ N,
-      (End.of (singularSubdivision R X) ^ m).f n c ∈
+      (End.of (singularSubdivision R X) ^ m).asHom.f n c ∈
         LinearMap.range ((smallChainMap X U R).f n).hom := by
   have htop : eventuallySmallChainSubmodule R X U n = ⊤ := by
     apply singularChain_submodule_eq_top
@@ -67,7 +71,7 @@ theorem exists_eventually_small_subdivision_power
 theorem exists_small_subdivision_power
     (hopen : ∀ i, IsOpen (U i)) (hcover : ∀ x : X, ∃ i, x ∈ U i)
     (n : ℕ) (c : (K).X n) :
-    ∃ N : ℕ, (End.of (singularSubdivision R X) ^ N).f n c ∈
+    ∃ N : ℕ, (End.of (singularSubdivision R X) ^ N).asHom.f n c ∈
       LinearMap.range ((smallChainMap X U R).f n).hom := by
   obtain ⟨N, hN⟩ := exists_eventually_small_subdivision_power R X U hopen hcover n c
   exact ⟨N, hN N le_rfl⟩

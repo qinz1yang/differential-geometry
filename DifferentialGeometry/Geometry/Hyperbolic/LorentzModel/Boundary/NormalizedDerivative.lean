@@ -2,20 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.NormalizedDerivative
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.NormalizedDerivative
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.NormalizedDerivative
 
-open DerivativeEccentricity
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E] [Nontrivial E]
@@ -24,8 +26,8 @@ variable [MeasurableSpace E] [BorelSpace E]
 
 section Boundary
 
-open HyperbolicBoundary Horospherical EuclideanBoundary GeodesicFlow
-open BoundaryChartAction BoundaryChartConformal
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary GeodesicFlow
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
 
 variable {m : ℕ} [Nonempty (Fin m)]
 

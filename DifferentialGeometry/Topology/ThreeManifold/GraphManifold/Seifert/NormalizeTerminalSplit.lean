@@ -1,51 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedBelow
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
+module
 
-/-!
-# The strengthened split move from the capped surgery
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedBelow
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SplitMove
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 
-Chapter 5 plan P0, the backend of `MoveSplitTerminalRaw` (review 19 §6.2). Three steps.
-
-The terminal leaf `S² × S¹`. The product chart of `sphereTwoTimesCircleLift`, read through the
-universe lifts of the carrier and of the two-sphere (`sphereTwoSurfaceLift`), is a circle
-fibration of the whole universe-lifted carrier (`CircleFibration.ofProductDiffeomorph`), hence
-the one-piece raw presentation `sphereTwoTimesCircleUliftRawGraphPresentation`, the universe-`u`
-form of `sphereTwoTimesCircleRawGraphPresentation`. With the standard-factor proofs of `S² × S¹`
-and of its opposite this gives terminal presentations of both
-(`TerminalPresentation.sphereTwoTimesCircle`,
-`TerminalPresentation.nonempty_sphereTwoTimesCircle_opposite`).
-
-Oriented reconstruction. `FibreFillingSphereSurgery` gives `Q ≅ A # B` with
-`n_A + n_B + 1 = n` when the split sphere separates, and `Q ≅ A # S² × S¹` with `n_A + 1 = n`
-otherwise, by unoriented diffeomorphisms. If such a diffeomorphism reverses orientation,
-`Q ≅ A̅ # B̅` orientedly (`connectedSum_opposite`); opposite elementary presentations keep the
-count (`terminalBelow_of_complexity_lt`) and `S² × S¹` is terminal in both orientations. So the
-summands with an elementary presentation descend strictly and the `S² × S¹` summand is an
-immediate terminal leaf: `moveSplitTerminalRaw_of_fibreFillingSphereSurgery`.
-
-The capped surgery. For a linear split seam N2c's `exists_splitSeamSurgery` gives the explicit
-cut-cap transition along the split tube with its separating/non-separating dichotomy,
-`exists_cappedConditions` the avoidance of every other piece and every other seam collar, and
-`exists_cappedElementary_of_sideData` the capped elementary presentations with the seam counts
-`n_A + n_B + 1 = n` and `n′ + 1 = n`, from the capped solid tori `SideData` of the two sides;
-`TorusMappingClassLinear`, proved, linearizes every presentation. The only input left is the
-existence of `SideData`, the ledger item N4 (`exists_sideData`), which enters here as the
-explicit hypothesis `hN4` with exactly that statement: `fibreFillingSphereSurgery_of_sideData`
-and `moveSplitTerminalRaw_of_sideData`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
@@ -60,15 +32,15 @@ def sphereTwoTimesCircleUliftProduct :
         sphereOneDiffeomorphCircle))
 
 def sphereTwoTimesCircleUliftRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u}) :=
-  RawGraphPresentation.ofClosedCircleFibration _
-    (CircleFibration.ofProductDiffeomorph sphereTwoSurfaceLift.{u}
-      ((topOpensDiffeomorph (I := 𝓡 3) sphereTwoTimesCircleLift.ulift.{0, u}.Carrier).trans
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier sphereTwoTimesCircleLift.ulift.{0, u}) :=
+  Geometrization.GraphPresentation.RawGraphPresentation.ofClosedCircleFibration _
+    (Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph sphereTwoSurfaceLift.{u}
+      ((Manifold.topOpensDiffeomorph (I := 𝓡 3) sphereTwoTimesCircleLift.ulift.{0, u}.Carrier).trans
         sphereTwoTimesCircleUliftProduct))
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 open ElementaryPresentation
 
@@ -80,15 +52,15 @@ def sphereTwoTimesCircle : TerminalPresentation sphereTwoTimesCircleLift.ulift.{
 
 theorem nonempty_sphereTwoTimesCircle_opposite :
     Nonempty (TerminalPresentation sphereTwoTimesCircleLift.ulift.{0, u}.opposite) := by
-  obtain ⟨G⟩ := rawGraphPresentation_of_diffeomorph
-    (N := sphereTwoTimesCircleLift.ulift.{0, u}.opposite)
+  obtain ⟨G⟩ := Geometrization.nonempty_rawGraphPresentation_of_carrierDiffeomorph
+    (W' := Geometrization.carrier sphereTwoTimesCircleLift.ulift.{0, u}.opposite)
     sphereTwoTimesCircleUliftRawGraphPresentation (Diffeomorph.refl (𝓡 3) _ ∞)
   exact ⟨⟨G, seifertFactor_sphereTwoTimesCircle_opposite⟩⟩
 
 end TerminalPresentation
 
 theorem terminalBelow_of_complexity_lt {n : ℕ} {A : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier A)) (h : E.complexity < n) :
+    (E : ElementaryPresentation (Geometrization.carrier A)) (h : E.complexity < n) :
     TerminalBelow n A ∧ TerminalBelow n A.opposite := by
   obtain ⟨E', hE'⟩ := E.exists_of_diffeomorph (N := A.opposite)
     (Diffeomorph.refl (𝓡 3) A.Carrier ∞)
@@ -122,7 +94,7 @@ theorem moveSplitTerminalRaw_of_fibreFillingSphereSurgery (h : FibreFillingSpher
 
 theorem fibreFillingSphereSurgery_of_sideData
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
+      (E : ElementaryPresentation (Geometrization.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
       {T : SphericalTubeSystem Q.toClosedOrientedManifold}
       (_ : T = E.splitSeamTube j b h hlin) {N : ClosedOrientedManifold.{u} 3}
@@ -139,7 +111,9 @@ theorem fibreFillingSphereSurgery_of_sideData
   obtain ⟨δ₀, hδ₀, hside⟩ := hN4 Q E h hlin hX X.capping a
   obtain ⟨D⟩ := hside (min δ₁ δ₀) (lt_min hδ₁ hδ₀) (min_le_right _ _)
   have hC := hcond (min δ₁ δ₀) (lt_min hδ₁ hδ₀) (min_le_left _ _)
-  have hE := exists_cappedElementary_of_sideData E h X a D hC
+  have hE :=
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.exists_capped_elementary_of_side_data
+      E h X a D hC
   rcases hdich with ⟨hne, hd⟩ | ⟨heq, hd⟩
   · obtain ⟨EA, EB, hc⟩ := hE.1 hne
     exact Or.inl ⟨_, _, EA, EB, hd, hc⟩
@@ -148,7 +122,7 @@ theorem fibreFillingSphereSurgery_of_sideData
 
 theorem moveSplitTerminalRaw_of_sideData
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
+      (E : ElementaryPresentation (Geometrization.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
       {T : SphericalTubeSystem Q.toClosedOrientedManifold}
       (_ : T = E.splitSeamTube j b h hlin) {N : ClosedOrientedManifold.{u} 3}
@@ -157,4 +131,4 @@ theorem moveSplitTerminalRaw_of_sideData
     MoveSplitTerminalRaw.{u} :=
   moveSplitTerminalRaw_of_fibreFillingSphereSurgery (fibreFillingSphereSurgery_of_sideData hN4)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

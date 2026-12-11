@@ -1,12 +1,29 @@
-import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
+module
 
-/-!
-# One produced radial smoothing on every annular normalized ball
+public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
-The LC67 function is chosen once before all shell points and rescalings. Every adapted
-coordinate uses that same function and the original distance coordinate of the same cone.
--/
+public section
 
 set_option autoImplicit false
 
@@ -14,13 +31,16 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold ENNReal
-open GC.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+export DifferentialGeometry (simultaneousMetricAlignment)
 
 universe u v
 
@@ -28,23 +48,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-section Alignment
-
-variable {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem simultaneousMetricAlignment (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) :
-    ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b) := by
-  intro a b
-  rw [riemannianEDistOf_eq_riemannianEDist g hEnorm,
-    ← IsRiemannianManifold.out (I := I), edist_dist]
-
-end Alignment
 
 theorem exists_simultaneous_annular_radial_production {β ζ : ℝ}
     (hβ : 0 < β) (hβζ : β < ζ) (hζone : ζ < 1) :
@@ -54,8 +60,8 @@ theorem exists_simultaneous_annular_radial_production {β ζ : ℝ}
         [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
         [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
         (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (p : M),
-      (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
-      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
+      (∀ y ∈ ball p 400, Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
+      ∀ (C : Type v) [MetricSpace C] (o : C), DifferentialGeometry.Geometry.Metric.RadialConeData o →
       ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δstar →
       ∀ e : ℝ, 0 < e → e < 1 / 40 →
       ∃ η : M → ℝ, LipschitzWith (Real.toNNReal (1 + ε)) η ∧
@@ -78,7 +84,7 @@ theorem exists_simultaneous_annular_radial_production {β ζ : ℝ}
       let := m.rescale lam hlam
       letI := (m.rescale_completeSpace_iff lam hlam).mpr inferInstance
       letI := radialScaledBundle g lam hlam
-      letI := radialScaledContinuous g lam hlam
+      letI  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toContinuousRiemannianMetric)
       letI := radialScaledManifold (m := m) g hmetric lam hlam
       let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) g
       let ψ := fun x => lam * (η x - η q)

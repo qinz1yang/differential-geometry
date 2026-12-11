@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+
+public section
 
 open Set Topology
 
@@ -25,7 +29,16 @@ theorem IsTube.inter_image_pairs_eq (ht : IsTube K N C D Dbd h N')
   rw [← hI]
   ext x
   simp only [mem_inter_iff, mem_union]
-  tauto
+  constructor
+  · rintro ⟨h1, h2⟩
+    rcases h1 with ha | hb
+    · rcases h2 with hb' | hc
+      · exact Or.inl hb'
+      · exact Or.inr ⟨ha, hc⟩
+    · exact Or.inl hb
+  · rintro (hb | hca)
+    · exact ⟨Or.inr hb, Or.inl hb⟩
+    · exact ⟨Or.inl hca.1, Or.inr hca.2⟩
 
 theorem IsTube.mem_interior_inter_image_pairs (ht : IsTube K N C D Dbd h N')
     {v : E3} (hv : v ∈ K.vertices) (u w : E3) :

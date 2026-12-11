@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SimplicialComplex.FaceStar
-import DifferentialGeometry.Topology.Simplex.OpenCell
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.Simplex.OpenCell
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceStar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +25,7 @@ theorem mem_convexHull_of_mem_maximalFaceStar {x : E} (hx : x ∈ faceOpenStar K
   have hts : t ⊆ s := hmax (show (⟨s, hs⟩ : K.faces) ≤ ⟨t, ht⟩ from hst)
   exact convexHull_mono (show (t : Set E) ⊆ s from hts) hxt
 
-private theorem maximalFace_coordinate_mem_openCell
+theorem maximalFace_coordinate_mem_openCell
     (x : (Subtype.val : K.space → E) ⁻¹' faceOpenStar K s) :
     (geometricFaceHomeomorphism K hs).symm
       ⟨x.val.val, mem_convexHull_of_mem_maximalFaceStar K s hs hmax x.prop⟩ ∈
@@ -36,7 +40,7 @@ private theorem maximalFace_coordinate_mem_openCell
   exact x.prop.2 (he ▸ hh)
 
 omit [LinearOrder E] in
-private theorem geometricFace_openCell_mem_star (a : DifferentialGeometry.Simplex.openCell s) :
+theorem geometricFace_openCell_mem_star (a : DifferentialGeometry.Simplex.openCell s) :
     (geometricFaceHomeomorphism K hs a.val).val ∈ faceOpenStar K s := by
   refine ⟨Geometry.SimplicialComplex.convexHull_subset_space hs
     (geometricFaceHomeomorphism K hs a.val).prop, ?_⟩
@@ -68,7 +72,6 @@ def maximalFaceStarHomeomorphism :
     ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)).subtype_mk _
   continuous_invFun := (((continuous_subtype_val.comp
     ((geometricFaceHomeomorphism K hs).continuous.comp continuous_subtype_val)).subtype_mk _).subtype_mk _)
-
 
 @[simp]
 theorem maximalFaceStarHomeomorphism_symm_val (a : DifferentialGeometry.Simplex.openCell s) :
@@ -103,11 +106,9 @@ def maximalFaceEuclideanChart {n : ℕ} (hn : s.card = n + 1) :
     ⟨⟨geometricFaceBarycenter K s hs, ⟨(geometricFaceBarycenter K s hs).prop, geometricFaceBarycenter_not_mem_costar K s hs⟩⟩⟩
   exact (isOpenEmbedding_maximalFaceCoordinates K s hs hmax hn).toOpenPartialHomeomorph _
 
-
 @[simp]
 theorem maximalFaceEuclideanChart_source {n : ℕ} (hn : s.card = n + 1) :
     (maximalFaceEuclideanChart K s hs hmax hn).source = Set.univ := rfl
-
 
 @[simp]
 theorem maximalFaceEuclideanChart_apply {n : ℕ} (hn : s.card = n + 1)

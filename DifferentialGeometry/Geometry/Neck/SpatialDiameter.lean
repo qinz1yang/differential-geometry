@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarDiameter
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Neck.CollarBandDiameter
+public import DifferentialGeometry.Geometry.Neck.Spatial
+
+public section
 
 set_option autoImplicit false
 
@@ -9,23 +12,23 @@ noncomputable section
 open Manifold Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 theorem exists_uniform_spatial_neck_core_diameter :
-    ∃ C : ℝ, 0 < C ∧ ∀ (g : SmoothRiemannianMetric I3 M) (eps : ℝ) (x : M)
-      (nk : SpatialNeck g eps x),
+    ∃ C : ℝ, 0 < C ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (eps : ℝ) (x : M)
+      (nk : Geometry.Neck.SpatialNeck g eps x),
       ∀ v ∈ nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
         ∀ w ∈ nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10),
-          metricDistance g v w ≤ C / Real.sqrt (metricScalarAt g x) := by
-  obtain ⟨D, hD, hband⟩ := exists_uniform_collar_band_diameter_of_axis (M := M)
+          DifferentialGeometry.Geometry.Neck.metricDistance g v w ≤ C / Real.sqrt (metricScalarAt g x) := by
+  obtain ⟨D, hD, hband⟩ := Geometry.Neck.exists_uniform_collar_band_diameter_of_axis (M := M)
   refine ⟨D + 40, by linarith, ?_⟩
   intro g eps x nk v hv w hw
   have hslab : (univ : Set (Sphere 2)) ×ˢ Icc (-10 : ℝ) 10 ⊆
@@ -37,7 +40,7 @@ theorem exists_uniform_spatial_neck_core_diameter :
   have haxis (p : Sphere 2) (z : ℝ) (hz : z ∈ Icc (-10 : ℝ) 10) :
       riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
         (nk.map (p, z)) (nk.map (p, 0)) ≤ ENNReal.ofReal (20 : ℝ) := by
-    have hax := collar_axial_edist_le nk.cylinder _ nk.map nk.comparison rfl
+    have hax := Geometry.Neck.collar_axial_edist_le nk.cylinder _ nk.map nk.comparison rfl
       nk.eps_pos.le (by simp) nk.domain hslab p hz
     have hsqrt : Real.sqrt (1 + eps) ≤ 2 := by
       apply (Real.sqrt_le_iff).2
@@ -60,4 +63,4 @@ theorem exists_uniform_spatial_neck_core_diameter :
   change (riemannianEDistOf g v w).toReal * Real.sqrt (metricScalarAt g x) ≤ D + 40
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

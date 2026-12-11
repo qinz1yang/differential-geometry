@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.DeckRepresentation
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCoverDeckRepresentation
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff Bundle
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -17,8 +21,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def normalizedUniversalCoverQuotientHomeomorph (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -118,8 +122,8 @@ def normalizedUniversalCoverQuotientHomeomorph (g : SmoothRiemannianMetric I M)
   exact IsHomeomorph.homeomorph F
     (isHomeomorph_iff_isQuotientMap_injective.mpr ⟨hFquot, hFinj⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem normalizedUniversalCoverQuotientHomeomorph_apply_mk (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),

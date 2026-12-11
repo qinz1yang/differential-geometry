@@ -1,23 +1,27 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+module
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,37 +31,37 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 variable [CompleteSpace E]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
+local instance Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 lemma riemannianFiberNormSq_eq_bundle_norm_sq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (z : TensorRSSpace r s I x) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     riemannianFiberNormSq (I := I) (M := M) g r s x z = ‖z‖ ^ 2 := by
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   have h_inner :
-      (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM
           (I := I) (M := M) g r s x z z : ℝ) =
         riemannianFiberNormSq (I := I) (M := M) g r s x z := by
-    rw [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM_apply]
     exact (riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x z).symm
   have hself : (inner ℝ z z : ℝ) =
       riemannianFiberNormSq (I := I) (M := M) g r s x z := by
     rw [← h_inner]; rfl
   rw [← hself, real_inner_self_eq_norm_sq]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 theorem riemannianFiberNormSq_clm_apply_le_of_sqrt_le
@@ -70,9 +74,9 @@ theorem riemannianFiberNormSq_clm_apply_le_of_sqrt_le
       riemannianFiberNormSq (I := I) (M := M) g 0 s x (φ v) ≤
         μ ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 r x v := by
   let instSource : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 r I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 r
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 r
   let instTarget : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 s
   intro v
   have hsrc_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 r x v :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 r x v

@@ -1,13 +1,23 @@
-import DifferentialGeometry.Topology.Homology.ManifoldBoundary
-import DifferentialGeometry.Topology.Homology.ManifoldEulerParity
-import DifferentialGeometry.Topology.Homology.OpenCover
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+module
+
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Topology.Homology.ManifoldBoundary
+public import DifferentialGeometry.Topology.Homology.ManifoldEulerParity
+public import DifferentialGeometry.Topology.Homology.OpenCover
+public import Mathlib.Topology.Spectral.Prespectral
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.Homology
 variable {n : ℕ} {M : Type} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
@@ -32,13 +42,13 @@ theorem eulerChar_boundary_component_parity (K : Type) [Field K]
     eulerChar K (TopCat.of A) = (-1 : ℤ) ^ n * eulerChar K (TopCat.of A) := by
   let I := 𝓡∂ (n + 1)
   let B := BoundaryManifold I M
-  let J := HasSmoothBoundary.boundaryModel I
+  let J := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I
   let _ : CompactSpace B := isCompact_iff_compactSpace.mp
     (show IsCompact (I.boundary M) from (I.isClosed_boundary (n := ∞) (by simp)).isCompact)
   let U : TopologicalSpace.Opens B := ⟨A, hA.isOpen⟩
   let _ : CompactSpace U := isCompact_iff_compactSpace.mp hA.isClosed.isCompact
-  have hdim : Module.finrank ℝ (HasSmoothBoundary.boundaryE I) = n := by
-    have h := (inferInstance : HasSmoothBoundary (EuclideanSpace ℝ (Fin (n + 1)))
+  have hdim : Module.finrank ℝ (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryE I) = n := by
+    have h := (inferInstance : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary (EuclideanSpace ℝ (Fin (n + 1)))
       (EuclideanHalfSpace (n + 1)) I).finrank_boundaryE_succ
     simp only [finrank_euclideanSpace, Fintype.card_fin] at h
     omega

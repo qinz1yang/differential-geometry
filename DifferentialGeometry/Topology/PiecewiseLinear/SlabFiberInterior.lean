@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
+
+public section
 
 open Set
 
@@ -21,7 +25,7 @@ theorem interior_convexHull_inter_slab_nonempty_of_lt_of_lt
   have hinter : (interior (convexHull ℝ (T : Set E))).Nonempty := by
     rw [interior_convexHull_eq_openSimplex hT hcard]
     exact ⟨T.centroid ℝ id, centroid_mem_openSimplex (Finset.card_pos.mp (by omega))⟩
-  obtain ⟨x, hx, hxab⟩ := Topology.exists_mem_interior_preimage_Ioo_of_convex
+  obtain ⟨x, hx, hxab⟩ := Analysis.Convex.exists_mem_interior_preimage_Ioo_of_convex
     (convex_convexHull ℝ (T : Set E)) hinter ℓ.continuous_of_finiteDimensional hab hbelow habove
   refine ⟨x, ?_⟩
   rw [interior_inter]

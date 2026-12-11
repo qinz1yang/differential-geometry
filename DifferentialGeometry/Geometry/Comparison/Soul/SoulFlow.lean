@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import Mathlib.Dynamics.Flow
+module
+
+public import Mathlib.Dynamics.Flow
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,7 +12,7 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 open DifferentialGeometry.Analysis.ODE
 
@@ -59,7 +63,6 @@ theorem contMDiff_curveAt_joint
   filter_upwards [hnbd] with z hz
   change curveAt V hc z.2 z.1 = Φ (curveAt V hc z.2 t) (z.1 - t)
   rw [← hagree _ hz.2 _ hz.1, ← curveAt_add V hv1 hc, add_sub_cancel]
-
 
 def completeFieldFlow (V : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hc : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ V) : Flow ℝ M where
@@ -225,8 +228,7 @@ end LevelProduct
 section Riemannian
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -234,8 +236,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -283,7 +285,6 @@ theorem distance_shell_and_exterior_homeomorph
   exact ⟨hprod s hs (Ici s) (fun r hr => hs.trans hr),
     fun s' _ => hprod s hs (Icc s s') (fun r hr => hs.trans hr.1)⟩
 
-
 theorem distance_levels_homeomorphic_at_infinity
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
@@ -301,6 +302,6 @@ theorem distance_levels_homeomorphic_at_infinity
 
 end Riemannian
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

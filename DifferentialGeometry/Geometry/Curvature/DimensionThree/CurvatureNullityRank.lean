@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNullity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNullity
+
+public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ private theorem exists_orthonormalBasisAt_last_eq_of_unit
     (he : g.inner x e e = 1) :
     ∃ b : Module.Basis (Fin 3) ℝ (TangentSpace I x),
       OrthonormalBasisAt g x b ∧ b 2 = e := by
-  let D := (Tensor0SBundle.tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let _ : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
   let _ : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore

@@ -1,10 +1,14 @@
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+public section
 
 open Filter Set
 open scoped Topology NNReal
@@ -132,6 +136,5 @@ theorem eventually_lipschitzOnWith_rescaled_segment_tail
   intro s hs t ht
   rw [rescaled_segment_tail_dist gamma L a hell ha hsegment i hs ht, Real.dist_eq]
   exact mul_le_mul_of_nonneg_right hi.le (abs_nonneg _)
-
 
 end DifferentialGeometry.Geometry

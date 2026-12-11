@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalSummandCompletionReduction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalSummandCompletionReduction
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +29,7 @@ namespace SphericalCutCapTransition
 
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
-private theorem cappedCutComponents_finite' (C : ConnectedComponents M.Carrier) :
+theorem cappedCutComponents_finite' (C : ConnectedComponents M.Carrier) :
     (E.cappedCutComponents C).Finite := by
   let _ : Finite (ConnectedComponents E.capped.Carrier) :=
     ClosedOrientedManifold.finite_components E.capped
@@ -225,7 +229,7 @@ theorem cutComponentPieceGluing_iff_of_orientedDiffeomorph
       E.cutComponentPieceGluing X → E.cutComponentPieceGluing Y := by
     intro X Y hXY hf C hC
     obtain ⟨b, ⟨ρ⟩⟩ := hf C hC
-    obtain ⟨σ⟩ := finiteConnectedSum_congr
+    obtain ⟨σ⟩ := DifferentialGeometry.Topology.finiteConnectedSum_orientedDiffeomorph_of_forall₂
       (List.rel_append (List.forall₂_same.mpr fun A _ =>
         ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩)
         (forall₂_replicate_orientedDiffeomorph hXY b))

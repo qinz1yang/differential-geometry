@@ -1,25 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.PartialMetricTrace
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.PartialMetricTrace
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Connection.Laplacian
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -29,15 +25,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem firstSlotHessMap_eq_secondCovDeriv_field
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (y : M) :
@@ -56,6 +47,7 @@ noncomputable def frozenFrameTrace
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma frozenFrameTrace_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x y : M) :
@@ -66,6 +58,7 @@ lemma frozenFrameTrace_def
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem frozenFrameTrace_self_eq_metricTrace2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -73,7 +66,7 @@ theorem frozenFrameTrace_self_eq_metricTrace2
       metricTrace2 (I := I) g r s (tensorSecondCovDeriv (I := I) g r s) T x := by
   rw [frozenFrameTrace_def, metricTrace2_def]
 
-omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem frozenFrameTrace_eq_gWeighted_of_mem_neighborhood
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) {y : M}
@@ -108,8 +101,8 @@ theorem frozenFrameTrace_eq_gWeighted_of_mem_neighborhood
       (smoothOrthoFrame (I := I) g x j y))]
   rw [ite_eq_left (Finset.mem_univ i)]
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Connection.Laplacian
 
 end

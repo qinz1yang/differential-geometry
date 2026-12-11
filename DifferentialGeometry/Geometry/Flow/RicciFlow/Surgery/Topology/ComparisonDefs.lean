@@ -1,28 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
 
+@[expose] public section
 
 noncomputable section
 
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem standardCapL_pos : 0 < standardCapL := by
-  rw [standardCapL, standardCapA0]
-  have h : 0 < Real.pi / Real.sqrt 2 :=
-    div_pos Real.pi_pos (Real.sqrt_pos.2 (by norm_num))
-  linarith
-
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
   (c : ConnectedComponents (H.stage i.succ).Carrier)
 
@@ -32,8 +37,7 @@ abbrev Parent := (H.stage i.castSucc).component (G.transition.childParent c)
 abbrev Child (_G : GeometricCutoffRecord H i parameters)
     (c : ConnectedComponents (H.stage i.succ).Carrier) := (H.stage i.succ).component c
 
-
-abbrev ChildBoundary := {b : (H.event i).RetainedBoundaryIndex // ∀ y : Sphere 2,
+abbrev ChildBoundary := {b : (H.event i).RetainedBoundaryIndex // ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
   ConnectedComponents.mk (G.transition.trace.tubes.coreBoundarySphere b.1 y) =
     G.transition.childCoreComponent c}
 
@@ -43,16 +47,16 @@ structure ComparisonSupport where
   level_below_tip : ∀ b, level b < (G.static b.1).witness.tipCoordinate
   level_negative : ∀ b, level b < 0
   collarParameter : (b : G.ChildBoundary c) →
-    Sphere 2 × Icc (level b) 0 → neckCentralDomain (G.static b.1).delta
+    DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc (level b) 0 → DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta
   collarParameter_eq : ∀ b x, (collarParameter b x).1.1 = (x.1, x.2.1)
-  collar : (b : G.ChildBoundary c) → C(Sphere 2 × Icc (level b) 0, (G.Parent c).Carrier)
+  collar : (b : G.ChildBoundary c) → C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc (level b) 0, (G.Parent c).Carrier)
   collar_eq : ∀ b x, (collar b x).1 =
     ((G.static b.1).neck.chart (collarParameter b x).1).1
   collar_core_intersection : ∀ b,
     Set.range (collar b) ∩ Set.range (G.transition.childCoreIntoParent c) =
       Set.range (fun y => collar b (y, ⟨0, (level_negative b).le, le_rfl⟩))
   collar_disjoint : Pairwise fun b d => Disjoint (Set.range (collar b)) (Set.range (collar d))
-  support : SmoothSphericalRegion (G.Parent c)
+  support : DifferentialGeometry.Topology.ThreeManifold.SmoothSphericalRegion (G.Parent c)
   support_eq : support.region = Set.range (G.transition.childCoreIntoParent c) ∪
     (⋃ b, Set.range (collar b))
   support_terminal : ∀ x ∈ support.region, x.1 ∈ (H.event i).incoming.terminalRegularRegion
@@ -60,15 +64,15 @@ structure ComparisonSupport where
   boundary_eq : ∀ b,
     (Subtype.val : support.region → (G.Parent c).Carrier) '' Set.range (support.sphere (boundaryLabel b)) =
       Set.range (fun y => collar b (y, ⟨level b, le_rfl, (level_negative b).le⟩))
-  exterior : ExteriorRegions support
+  exterior : DifferentialGeometry.Topology.ThreeManifold.ExteriorRegions support
   localCollapse : (b : G.ChildBoundary c) →
-    C(neckCentralDomain (G.static b.1).delta, (G.Child c).Carrier)
+    C(DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta, (G.Child c).Carrier)
   localCollapse_eq : ∀ b x, (localCollapse b x).1 =
     (G.static b.1).inclusion ((G.static b.1).witness.collapse x)
   tip : G.ChildBoundary c → (G.Child c).Carrier
   tip_eq : ∀ b, (tip b).1 = (G.static b.1).inclusion (G.static b.1).witness.tip
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
   (c : ConnectedComponents (H.stage i.succ).Carrier)
 
@@ -90,7 +94,8 @@ theorem comparisonLevel_below_tip (b : G.ChildBoundary c) :
 theorem comparisonLevel_negative (b : G.ChildBoundary c) : G.comparisonLevel c b < 0 := by
   have h2 := (G.static b.1).witness.tipCoordinate_upper
   have h3 := parameters.fixed.collar_pos
-  have h4 : 0 < standardCapL := standardCapL_pos
+  have h4 : 0 < DifferentialGeometry.Geometry.Neck.standardCapL :=
+    DifferentialGeometry.Geometry.Neck.standardCapL_pos
   have h5 : 0 < (G.static b.1).delta⁻¹ := inv_pos.mpr (G.static b.1).neck.delta_pos
   simp only [comparisonLevel]
   linarith
@@ -100,7 +105,7 @@ theorem comparisonLevel_mem_Icc (b : G.ChildBoundary c) :
   ⟨le_rfl, (G.comparisonLevel_negative c b).le⟩
 
 theorem collarParameter_mem (b : G.ChildBoundary c)
-    (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
     -(G.static b.1).delta⁻¹ < (x.2 : ℝ) ∧ (x.2 : ℝ) < (G.static b.1).delta⁻¹ := by
   have h1 : -(G.static b.1).delta⁻¹ < (x.2 : ℝ) :=
     lt_of_lt_of_le (G.comparisonLevel_lower c b) x.2.2.1
@@ -109,61 +114,54 @@ theorem collarParameter_mem (b : G.ChildBoundary c)
   exact ⟨h1, h2⟩
 
 def collarParameter (b : G.ChildBoundary c)
-    (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
-    neckCentralDomain (G.static b.1).delta :=
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
+    DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain (G.static b.1).delta :=
   ⟨⟨(x.1, x.2.1), by
       obtain ⟨h1, h2⟩ := G.collarParameter_mem c b x
       exact ⟨by linarith, by linarith⟩⟩,
     G.collarParameter_mem c b x⟩
 
 theorem collarParameter_apply (b : G.ChildBoundary c)
-    (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
     (G.collarParameter c b x).1.1 = (x.1, x.2.1) := rfl
 
-theorem collarBuffer_continuous (b : G.ChildBoundary c) :
-    Continuous (fun x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0) =>
-      (⟨(x.1, x.2.1), by
-        obtain ⟨h1, h2⟩ := G.collarParameter_mem c b x
-        exact ⟨by linarith, by linarith⟩⟩ : neckBuffer (G.static b.1).delta)) := by
-  apply Continuous.subtype_mk
-  exact continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
-
-theorem collarParameter_continuous (b : G.ChildBoundary c) :
-    Continuous (G.collarParameter c b) :=
-  Continuous.subtype_mk (G.collarBuffer_continuous c b) (fun x => G.collarParameter_mem c b x)
-
-theorem collarSecond_preconnectedSpace (b : G.ChildBoundary c) :
-    PreconnectedSpace ↑(Icc (G.comparisonLevel c b) 0) :=
-  isPreconnected_iff_preconnectedSpace.mp (isPreconnected_Icc (a := G.comparisonLevel c b) (b := 0))
-
 def collarChartFun (b : G.ChildBoundary c) :
-    Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0) → (H.stage i.castSucc).Carrier :=
+    DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0) → (H.stage i.castSucc).Carrier :=
   fun x => ((G.static b.1).neck.chart (G.collarParameter c b x)).1
 
 theorem collarChartFun_continuous (b : G.ChildBoundary c) :
     Continuous (G.collarChartFun c b) :=
   (continuous_subtype_val.comp (G.static b.1).neck.chart.continuous).comp
-    (continuous_subtype_val.comp (G.collarParameter_continuous c b))
+    (continuous_subtype_val.comp
+      (Continuous.subtype_mk
+        (Continuous.subtype_mk
+          (show Continuous (fun x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0) =>
+              (x.1, x.2.1)) from
+            continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+          (fun x => by
+            obtain ⟨h1, h2⟩ := G.collarParameter_mem c b x
+            exact ⟨by linarith, by linarith⟩))
+        (fun x => G.collarParameter_mem c b x)))
 
-theorem collarChartFun_zero_eq_boundarySphere (b : G.ChildBoundary c) (y : Sphere 2) :
+theorem collarChartFun_zero_eq_boundarySphere (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     G.collarChartFun c b (y, ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩) =
       G.transition.trace.tubes.boundarySphere b.1.1 y := by
   set z0 : ↑(Icc (G.comparisonLevel c b) 0) :=
     ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩ with hz0
-  set Y : neckBuffer (G.static b.1).delta := (G.collarParameter c b (y, z0)).1 with hY
+  set Y : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.static b.1).delta := (G.collarParameter c b (y, z0)).1 with hY
   have hY1 : Y.1.1 = y := rfl
   have hY2 : Y.1.2 = 0 := rfl
-  set W : neckBuffer (G.delta b.1.1.1) :=
+  set W : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.delta b.1.1.1) :=
     ⟨(Y.1.1, (if b.1.1.2 then 1 else -1) * (1 + Y.1.2)), G.recenter_in_buffer b.1 Y⟩ with hW
   have hrc : (G.static b.1).neck.chart Y = (G.neck b.1.1.1).chart W :=
     G.recenter_chart b.1 Y (G.recenter_in_buffer b.1 Y)
-  set Z : TubeDomain := (y, TubeSystem.boundaryLevel b.1.1.2) with hZ
+  set Z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain := (y, DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel b.1.1.2) with hZ
   have htube : (G.transition.trace.tubes.tube b.1.1.1 Z) =
       ((G.neck b.1.1.1).chart ⟨(Z.1, Z.2.1), G.tube_in_buffer b.1.1.1 Z⟩).1 :=
     G.tube_eq b.1.1.1 Z (G.tube_in_buffer b.1.1.1 Z)
   have hpair : (Y.1.1, (if b.1.1.2 then 1 else -1) * (1 + Y.1.2)) = (Z.1, Z.2.1) := by
     rw [hY1, hY2, hZ]
-    cases b.1.1.2 <;> simp [TubeSystem.boundaryLevel]
+    cases b.1.1.2 <;> simp [DifferentialGeometry.Topology.ThreeManifold.TubeSystem.boundaryLevel]
   have hWval : W = ⟨(Z.1, Z.2.1), G.tube_in_buffer b.1.1.1 Z⟩ := by
     rw [hW]
     exact Subtype.ext hpair
@@ -176,9 +174,10 @@ theorem collarChartFun_zero_eq_boundarySphere (b : G.ChildBoundary c) (y : Spher
     _ = G.transition.trace.tubes.boundarySphere b.1.1 y := rfl
 
 theorem collarChartFun_mem_parent (b : G.ChildBoundary c)
-    (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
     ConnectedComponents.mk (G.collarChartFun c b x) = G.transition.childParent c := by
-  let : PreconnectedSpace ↑(Icc (G.comparisonLevel c b) 0) := G.collarSecond_preconnectedSpace c b
+  let : PreconnectedSpace ↑(Icc (G.comparisonLevel c b) 0) :=
+    isPreconnected_iff_preconnectedSpace.mp (isPreconnected_Icc (a := G.comparisonLevel c b) (b := 0))
   set z0 : ↑(Icc (G.comparisonLevel c b) 0) :=
     ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩ with hz0
   have hcont : Continuous (fun z : ↑(Icc (G.comparisonLevel c b) 0) =>
@@ -203,16 +202,16 @@ theorem collarChartFun_mem_parent (b : G.ChildBoundary c)
   exact heq1.trans heq2
 
 def collarMap (b : G.ChildBoundary c) :
-    C(Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0), (G.Parent c).Carrier) :=
+    C(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0), (G.Parent c).Carrier) :=
   ⟨fun x => ⟨G.collarChartFun c b x, G.collarChartFun_mem_parent c b x⟩,
     Continuous.subtype_mk (G.collarChartFun_continuous c b)
       (fun x => G.collarChartFun_mem_parent c b x)⟩
 
 theorem collarMap_apply (b : G.ChildBoundary c)
-    (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
     (G.collarMap c b x).1 = ((G.static b.1).neck.chart (G.collarParameter c b x)).1 := rfl
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
 theorem retainedBoundary_side_eq (G : GeometricCutoffRecord H i parameters)
     {α : (H.event i).transition.trace.tubes.Index} {s t : Bool}
@@ -228,8 +227,8 @@ variable (G : GeometricCutoffRecord H i parameters)
   (c : ConnectedComponents (H.stage i.succ).Carrier)
 
 theorem collarChartFun_mem_neckChart_range (b : G.ChildBoundary c)
-    (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
-    ∃ w : neckBuffer (G.delta b.1.1.1),
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
+    ∃ w : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (G.delta b.1.1.1),
       G.collarChartFun c b x = ((G.neck b.1.1.1).chart w).1 :=
   ⟨⟨((G.collarParameter c b x).1.1.1,
       (if b.1.1.2 then 1 else -1) * (1 + (G.collarParameter c b x).1.1.2)),
@@ -257,7 +256,7 @@ theorem collarMap_pairwise_disjoint :
     exact Set.mem_range_self w'
   exact (Set.disjoint_left.mp (G.buffer_disjoint hne)) (Set.mem_range_self w) hmem
 
-theorem collarMap_zero_mem_childCore_range (b : G.ChildBoundary c) (y : Sphere 2) :
+theorem collarMap_zero_mem_childCore_range (b : G.ChildBoundary c) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     G.collarMap c b (y, ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩) ∈
       Set.range (G.transition.childCoreIntoParent c) := by
   refine ⟨⟨⟨G.transition.trace.tubes.boundarySphere b.1.1 y,
@@ -273,7 +272,7 @@ theorem childCoreIntoParent_terminal (x : G.transition.ChildCore c) :
   exact G.retained_terminal x.1 hret
 
 theorem collarMap_terminal (b : G.ChildBoundary c)
-    (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
+    (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
     (G.collarMap c b x).1 ∈ (H.event i).incoming.terminalRegularRegion := by
   obtain ⟨w, hw⟩ := G.collarChartFun_mem_neckChart_range c b x
   have h1 : (G.collarMap c b x).1 = ((G.neck b.1.1.1).chart w).1 := hw
@@ -282,4 +281,4 @@ theorem collarMap_terminal (b : G.ChildBoundary c)
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

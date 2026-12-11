@@ -1,19 +1,19 @@
-import DifferentialGeometry.Analysis.Integration.Gaussian.VolumeTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceGrowth
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceGrowth
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceGrowth
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Integration
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory intervalIntegral
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -21,22 +21,7 @@ universe u uE uH
 
 section Numeric
 
-private theorem integral_rpow_neg_three_quarters :
-    (∫ s in (0 : ℝ)..1, s ^ (-(3 / 4) : ℝ)) = 4 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
-  norm_num
-
-private theorem integral_rpow_neg_one_quarter :
-    (∫ s in (0 : ℝ)..1, s ^ (-(1 / 4) : ℝ)) = 4 / 3 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(1 / 4)))]
-  norm_num
-
-private theorem integral_rpow_one_quarter :
-    (∫ s in (0 : ℝ)..1, s ^ ((1 / 4) : ℝ)) = 4 / 5 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < (1 / 4)))]
-  norm_num
-
-private def growthMajor : ℝ := (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5)
+def growthMajor : ℝ := (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5)
 
 private def growthMinor : ℝ := Real.sqrt 3 * 4
 
@@ -51,32 +36,6 @@ private theorem intervalIntegrable_growthSum :
     ((intervalIntegral.intervalIntegrable_rpow'
       (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _)
 
-private theorem integral_growthSum :
-    (∫ s in (0 : ℝ)..1, (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) =
-      (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5) := by
-  have h1 : IntervalIntegrable (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ))
-      volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _
-  have h2 : IntervalIntegrable (fun s : ℝ => 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ))
-      volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < -(1 / 4))).const_mul _
-  have h3 : IntervalIntegrable (fun s : ℝ => 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _
-  rw [intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
-    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_const_mul, integral_rpow_neg_three_quarters,
-    integral_rpow_neg_one_quarter, integral_rpow_one_quarter]
-
-private theorem integral_growthTail {LM : ℝ} :
-    (∫ s in (0 : ℝ)..1, Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) =
-      Real.sqrt 3 * 4 * Real.sqrt (LM + 1) := by
-  rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
-    integral_rpow_neg_three_quarters]
-
 private theorem integral_growthIntegrand_dimThree {Lm LM : ℝ} :
     (∫ s in (0 : ℝ)..1,
         ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) + 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) +
@@ -88,7 +47,7 @@ private theorem integral_growthIntegrand_dimThree {Lm LM : ℝ} :
     ((intervalIntegral.intervalIntegrable_rpow'
       (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _).mul_const _
   rw [intervalIntegral.integral_add (intervalIntegrable_growthSum.mul_const _) htail,
-    intervalIntegral.integral_mul_const, integral_growthTail, integral_growthSum]
+    intervalIntegral.integral_mul_const, integral_reducedCostGrowth_tail, integral_reducedCostGrowth_sum]
   simp only [growthMajor, growthMinor]
 
 private theorem growthMajor_sq_add_growthMinor_sq_le :
@@ -190,7 +149,7 @@ section DistanceGrowth
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance boundTopology : TopologicalSpace F.M := F.topology
 local instance boundCharted : ChartedSpace H F.M := F.charted
@@ -199,16 +158,16 @@ local instance boundT2 : T2Space F.M := F.t2
 local instance boundSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
 def ReducedCostDistanceEikonal
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) : Prop :=
   ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (hdim : Module.finrank ℝ E = 3),
     let _ := hdim
     ∀ (x a b : F.M) {tau : ℝ}, 0 < tau →
       redLength F.S 0 x b tau ≤ redLength F.S 0 x a tau →
       1 + redLength F.S 0 x b tau <
           collapsedVolumeChi *
-            ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau →
+            ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau →
         (Real.sqrt tau)⁻¹ *
-            (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal ≤
+            (riemannianEDistOf (F.S.metric (-tau)) a b).toReal ≤
           ∫ s in (0 : ℝ)..1,
             ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) *
                 s ^ (-(3 / 4) : ℝ) + 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) +
@@ -218,29 +177,29 @@ def ReducedCostDistanceEikonal
               Real.sqrt (redLength F.S 0 x a tau + 1)
 
 def ReducedCostDistanceBound
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) : Prop :=
   ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (hdim : Module.finrank ℝ E = 3),
     let _ := hdim
     ∀ (x a b : F.M) {tau : ℝ}, 0 < tau →
       redLength F.S 0 x b tau ≤ redLength F.S 0 x a tau →
       1 + redLength F.S 0 x b tau <
           collapsedVolumeChi *
-            ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau →
-        ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 ≤
+            ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau →
+        ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 ≤
           9216 * tau * (redLength F.S 0 x a tau + 1 + redLength F.S 0 x b tau)
 
 def ReducedCostAdditiveBound
-    (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
+    (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval) : Prop :=
   ∀ {kappa : ℝ}, IsAncientKappaSolution kappa F → ∀ (hdim : Module.finrank ℝ E = 3),
     let _ := hdim
     ∀ (x a b : F.M) {tau : ℝ}, 0 < tau →
       collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau - 1 ≤
+          ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau - 1 ≤
         lCost F.S 0 x a tau / (2 * Real.sqrt tau) +
           lCost F.S 0 x b tau / (2 * Real.sqrt tau)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem intervalIntegrable_growthIntegrand {Lm LM : ℝ} :
+theorem intervalIntegrable_reducedCostDistanceGrowthIntegrand {Lm LM : ℝ} :
     IntervalIntegrable (fun s : ℝ =>
       ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
@@ -270,66 +229,81 @@ theorem reducedCostDistanceEikonal_of_distanceGrowth
   obtain ⟨gamma₁, gamma₂, speed, h0₁, h0₂, h1₁, h1₂, hcont, hderiv, hint, hbound⟩ :=
     h hF hdim x a b htau hle hfar
   let U : ℝ → ℝ := fun s => (Real.sqrt tau)⁻¹ *
-    (riemannianEDistOf (F.S.base.metric (-(tau * s))) (gamma₁ s) (gamma₂ s)).toReal
-  have hftc : (∫ s in (0 : ℝ)..1, speed s) = U 1 - U 0 :=
-    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (by norm_num) hcont hderiv hint
+    (riemannianEDistOf (F.S.metric (-(tau * s))) (gamma₁ s) (gamma₂ s)).toReal
   have hU0 : U 0 = 0 := by
     dsimp only [U]
     rw [mul_zero, neg_zero, h0₁, h0₂, riemannianEDistOf_self, ENNReal.toReal_zero, mul_zero]
   have hU1 : U 1 = (Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal := by
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal := by
     dsimp only [U]
     rw [mul_one, h1₁, h1₂]
-  have hnormsq : U 1 ≤ ∫ s in (0 : ℝ)..1, |speed s| := by
-    have hval : U 1 = ∫ s in (0 : ℝ)..1, speed s := by rw [hftc, hU0, sub_zero]
-    rw [hval]
-    calc (∫ s in (0 : ℝ)..1, speed s) ≤ |∫ s in (0 : ℝ)..1, speed s| := le_abs_self _
-      _ ≤ ∫ s in (0 : ℝ)..1, |speed s| :=
-          intervalIntegral.norm_integral_le_integral_norm (μ := volume)
-            (f := speed) (a := 0) (b := 1) (by norm_num : (0 : ℝ) ≤ 1)
-  have hmono : (∫ s in (0 : ℝ)..1, |speed s|) ≤
+  have hcoef : 4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3 =
+      8 + Real.sqrt 3 := by
+    rw [hdim]
+    norm_num
+  have hle : |U 1 - U 0| ≤
       ∫ s in (0 : ℝ)..1,
         ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
           4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
           Real.sqrt (redLength F.S 0 x b tau + 1) +
         Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
           Real.sqrt (redLength F.S 0 x a tau + 1) :=
-    intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) (a := 0) (b := 1)
-      (by norm_num) hint.abs intervalIntegrable_growthIntegrand
+    DifferentialGeometry.Analysis.Calculus.abs_sub_le_integral_of_abs_deriv_le
+      hcont hderiv hint intervalIntegrable_reducedCostDistanceGrowthIntegrand
       (fun s hs => hbound s ⟨hs.1, hs.2.le⟩)
-  simpa only [hU1] using hnormsq.trans hmono
+  have hUle : U 1 ≤
+      ∫ s in (0 : ℝ)..1,
+        ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
+          4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
+          Real.sqrt (redLength F.S 0 x b tau + 1) +
+        Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
+          Real.sqrt (redLength F.S 0 x a tau + 1) := by
+    calc U 1 = U 1 - U 0 := by rw [hU0, sub_zero]
+      _ ≤ |U 1 - U 0| := le_abs_self _
+      _ ≤ _ := hle
+  have hIntEq :
+      (∫ s in (0 : ℝ)..1,
+        ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
+          4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
+          Real.sqrt (redLength F.S 0 x b tau + 1) +
+        Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
+          Real.sqrt (redLength F.S 0 x a tau + 1)) =
+      growthMajor * Real.sqrt (redLength F.S 0 x b tau + 1) +
+        growthMinor * Real.sqrt (redLength F.S 0 x a tau + 1) := by
+    rw [show (fun s : ℝ =>
+        ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
+          4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
+          Real.sqrt (redLength F.S 0 x b tau + 1) +
+        Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
+          Real.sqrt (redLength F.S 0 x a tau + 1)) =
+        fun s : ℝ =>
+        ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
+          4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
+          Real.sqrt (redLength F.S 0 x b tau + 1) +
+        Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
+          Real.sqrt (redLength F.S 0 x a tau + 1) by
+      funext s
+      rw [hcoef]]
+    exact integral_growthIntegrand_dimThree
+  simpa only [hU1, hIntEq] using hUle
 
 private theorem scalar_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {tau : ℝ} :
     ∀ s ∈ Icc 0 tau, ∀ y : F.M, 0 ≤ F.S.scalar (0 - s) y := by
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   intro s hs y
-  have hmem : -s ∈ ancientTimeInterval.carrier := by
-    rw [ancientTimeInterval_carrier]
+  have hmem : -s ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier]
     exact Set.mem_Iic.mpr (by linarith [hs.1])
   simpa only [zero_sub] using (hC (-s) hmem y).1
 
-private theorem redLength_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+theorem redLength_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (x y : F.M) {tau : ℝ} (htau : 0 < tau) :
     0 ≤ redLength F.S 0 x y tau := by
   rw [redLength]
   exact div_nonneg
     (lCost_nonneg_of_scalar_nonneg F.S 0 htau.le (scalar_nonneg_of_ancient (I := I) F hF) x y)
     (by positivity)
-
-private theorem self_le_of_near_regime {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (p q : F.M) {tau : ℝ} (htau : 0 < tau) {c : ℝ}
-    (hnear : c * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau ≤
-      1 + lCost F.S 0 p p tau / (2 * Real.sqrt tau)) :
-    c * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
-        lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
-      lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
-  have hother : 0 ≤ lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=
-    div_nonneg
-      (lCost_nonneg_of_scalar_nonneg F.S 0 htau.le
-        (scalar_nonneg_of_ancient (I := I) F hF) p q)
-      (by positivity)
-  linarith
 
 theorem reducedCostDistanceBound_of_eikonal
     (h : ReducedCostDistanceEikonal (I := I) F) : ReducedCostDistanceBound (I := I) F := by
@@ -363,24 +337,24 @@ theorem reducedCostDistanceBound_of_eikonal
       intervalIntegral.integral_congr (fun s _ => by rw [hcoef])]
     exact integral_growthIntegrand_dimThree
   have hbound : (Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal ≤
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal ≤
       growthMajor * Real.sqrt (redLength F.S 0 x b tau + 1) +
         growthMinor * Real.sqrt (redLength F.S 0 x a tau + 1) := hD.trans_eq hEq
   have hDnn : 0 ≤ (Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal :=
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal :=
     mul_nonneg (by positivity) (by positivity)
   have hsq := sq_le_of_growthBound hDnn
     (redLength_nonneg_of_ancient (I := I) F hF x b htau)
     (redLength_nonneg_of_ancient (I := I) F hF x a htau) hbound
   have hscale : tau * ((Real.sqrt tau)⁻¹ *
-      (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
-      ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 := by
+      (riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 =
+      ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 := by
     rw [mul_pow, inv_pow, Real.sq_sqrt htau.le]
     field_simp
   calc
-    ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
+    ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 =
         tau * ((Real.sqrt tau)⁻¹ *
-          (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 := hscale.symm
+          (riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 := hscale.symm
     _ ≤ tau * (9216 * (redLength F.S 0 x a tau + 1 + redLength F.S 0 x b tau)) :=
         mul_le_mul_of_nonneg_left hsq htau.le
     _ = 9216 * tau * (redLength F.S 0 x a tau + 1 + redLength F.S 0 x b tau) := by ring
@@ -392,26 +366,26 @@ theorem reducedCostDistanceBound_of_additive
   intro x a b tau htau hle hfar
   have hkey := h hF hdim x a b htau
   have hchiSq : collapsedVolumeChi * (9216 : ℝ) = 1 := by norm_num [collapsedVolumeChi]
-  change ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 ≤
+  change ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 ≤
     9216 * tau * (lCost F.S 0 x a tau / (2 * Real.sqrt tau) + 1 +
       lCost F.S 0 x b tau / (2 * Real.sqrt tau))
   have hkey' : collapsedVolumeChi *
-      ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 ≤
+      ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 ≤
       (lCost F.S 0 x a tau / (2 * Real.sqrt tau) + 1 +
         lCost F.S 0 x b tau / (2 * Real.sqrt tau)) * tau := by
     have h0 : collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 / tau ≤
+        ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 / tau ≤
         lCost F.S 0 x a tau / (2 * Real.sqrt tau) + 1 +
           lCost F.S 0 x b tau / (2 * Real.sqrt tau) := by linarith
     rwa [div_le_iff₀ htau] at h0
-  have hX : ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
-      collapsedVolumeChi * ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 *
+  have hX : ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 =
+      collapsedVolumeChi * ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 *
         9216 := by
-    rw [mul_assoc, mul_comm (((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2)
+    rw [mul_assoc, mul_comm (((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2)
       (9216 : ℝ), ← mul_assoc, hchiSq, one_mul]
   calc
-    ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
-        collapsedVolumeChi * ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 *
+    ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 =
+        collapsedVolumeChi * ((riemannianEDistOf (F.S.metric (-tau)) a b).toReal) ^ 2 *
           9216 := hX
     _ ≤ ((lCost F.S 0 x a tau / (2 * Real.sqrt tau) + 1 +
           lCost F.S 0 x b tau / (2 * Real.sqrt tau)) * tau) * 9216 :=
@@ -424,7 +398,7 @@ theorem ancientKappaThree_reducedCost_two_point_of_additive
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
   have hkey := hbound hF hdim p p q htau
@@ -435,62 +409,62 @@ theorem ancientKappaThree_reducedCost_two_point_of_distanceBound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
     collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
       lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
-  have hdist : (riemannianEDistOf (F.S.base.metric (-tau)) q p).toReal =
-      (riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal := by
+  have hdist : (riemannianEDistOf (F.S.metric (-tau)) q p).toReal =
+      (riemannianEDistOf (F.S.metric (-tau)) p q).toReal := by
     rw [riemannianEDistOf_comm]
   have hchi : collapsedVolumeChi = (9216 : ℝ)⁻¹ := by norm_num [collapsedVolumeChi]
   rcases le_total (redLength F.S 0 p q tau) (redLength F.S 0 p p tau) with hle | hle
   · by_cases hfar : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau
     · have hfar' : 1 + redLength F.S 0 p q tau < collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau := by linarith
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau := by linarith
       have hdata := hbound hF hdim p p q htau hle hfar'
       have hkey : collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau ≤
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau ≤
           redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau := by
         rw [hchi, div_le_iff₀ htau]
         calc
-          (9216 : ℝ)⁻¹ * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 ≤
+          (9216 : ℝ)⁻¹ * ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 ≤
               (9216 : ℝ)⁻¹ * (9216 * tau *
                 (redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau)) :=
             mul_le_mul_of_nonneg_left hdata (by norm_num)
           _ = (redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau) * tau := by
             field_simp
       have hmain : collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
           redLength F.S 0 p p tau ≤ redLength F.S 0 p q tau := by linarith [hkey]
       simpa only [redLength] using hmain
-    · exact self_le_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
+    · exact reducedCost_two_point_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
   · by_cases hfar : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau
+        ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau
     · have hfar' : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) q p).toReal) ^ 2 / tau := by
+          ((riemannianEDistOf (F.S.metric (-tau)) q p).toReal) ^ 2 / tau := by
         rw [hdist]
         exact hfar
       have hdata := hbound hF hdim p q p htau hle hfar'
       rw [hdist] at hdata
       have hkey : collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau ≤
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau ≤
           redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau := by
         rw [hchi, div_le_iff₀ htau]
         calc
-          (9216 : ℝ)⁻¹ * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 ≤
+          (9216 : ℝ)⁻¹ * ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 ≤
               (9216 : ℝ)⁻¹ * (9216 * tau *
                 (redLength F.S 0 p q tau + 1 + redLength F.S 0 p p tau)) :=
             mul_le_mul_of_nonneg_left hdata (by norm_num)
           _ = (redLength F.S 0 p p tau + 1 + redLength F.S 0 p q tau) * tau := by
             ring
       have hmain : collapsedVolumeChi *
-          ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
+          ((riemannianEDistOf (F.S.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
           redLength F.S 0 p p tau ≤ redLength F.S 0 p q tau := by linarith [hkey]
       simpa only [redLength] using hmain
-    · exact self_le_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
+    · exact reducedCost_two_point_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
 
 end DistanceGrowth
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

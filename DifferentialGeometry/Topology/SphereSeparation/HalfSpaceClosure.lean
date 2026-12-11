@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
-import DifferentialGeometry.Topology.SphereSeparation.SmoothClosure
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothClosure
+public import Mathlib.Tactic.Inclusion.Core.Elab
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -93,7 +98,6 @@ theorem exists_oriented_embeddedSphereNormalChart
     · exact Or.inl (Or.inr hyS)
     · exact Or.inr hyNeg
 
-
 inductive NormalOrientation where
   | positive
   | negative
@@ -101,11 +105,9 @@ inductive NormalOrientation where
 
 namespace NormalOrientation
 
-
 def orient : NormalOrientation → ℝ → ℝ
   | .positive, t => t
   | .negative, t => -t
-
 
 def continuousLinearEquiv : NormalOrientation → ℝ ≃L[ℝ] ℝ
   | .positive => ContinuousLinearEquiv.refl ℝ ℝ
@@ -140,8 +142,7 @@ noncomputable def tangentNormalEquiv
 
 end NormalOrientation
 
-namespace InteriorHalfSpace
-
+namespace HalfSpaceClosure.InteriorHalfSpace
 
 noncomputable def setFirst (z : EuclideanThree) (a : ℝ) : EuclideanThree :=
   WithLp.toLp 2 (Function.update z.ofLp 0 a)
@@ -417,12 +418,11 @@ theorem interiorized_transition_mem_contDiffGroupoid
       OpenPartialHomeomorph.symm_symm]
     exact contDiffOn_interiorized_transition b a hba
 
-end InteriorHalfSpace
+end HalfSpaceClosure.InteriorHalfSpace
 
-namespace SideInteriorChart
+namespace HalfSpaceClosure.SideInteriorChart
 
 variable {B : Set N}
-
 
 def inclusion : B → closure B :=
   Set.inclusion subset_closure
@@ -432,7 +432,6 @@ theorem isOpenEmbedding_inclusion (hB : IsOpen B) :
     Topology.IsOpenEmbedding (inclusion : B → closure B) :=
   Topology.IsOpenEmbedding.inclusion subset_closure
     (hB.preimage continuous_subtype_val)
-
 
 noncomputable def ambientChart (hB : IsOpen B)
     (p : closure B) (hp : p.1 ∈ B) :
@@ -505,7 +504,6 @@ noncomputable def chart (hB : IsOpen B) (p : closure B) (hp : p.1 ∈ B) :
     OpenPartialHomeomorph (closure B) (EuclideanHalfSpace 3) :=
   (liftedChart hB p hp).trans InteriorHalfSpace.chart
 
-
 theorem chart_transition_mem_contDiffGroupoid
     [IsManifold (modelWithCornersSelf ℝ EuclideanThree) ∞ N]
     (hB : IsOpen B) (p q : closure B)
@@ -562,7 +560,7 @@ theorem chart_transition_mem_contDiffGroupoid
       OpenPartialHomeomorph.lift_openEmbedding_trans]
     exact hba'
 
-theorem mem_chart_source (hB : IsOpen B) (p : closure B) (hp : p.1 ∈ B) :
+protected theorem mem_chart_source (hB : IsOpen B) (p : closure B) (hp : p.1 ∈ B) :
     p ∈ (chart hB p hp).source := by
   let U : TopologicalSpace.Opens N := ⟨B, hB⟩
   let pU : U := ⟨p.1, hp⟩
@@ -583,11 +581,11 @@ theorem mem_chart_source (hB : IsOpen B) (p : closure B) (hp : p.1 ∈ B) :
 theorem chart_apply_zero_pos (hB : IsOpen B) (p : closure B)
     (hp : p.1 ∈ B) :
     0 < ((chart hB p hp) p).1 0 := by
-  have hout := (chart hB p hp).map_source (mem_chart_source hB p hp)
+  have hout := (chart hB p hp).map_source (SideInteriorChart.mem_chart_source hB p hp)
   rw [chart, OpenPartialHomeomorph.trans_target] at hout
   exact hout.1
 
-end SideInteriorChart
+end HalfSpaceClosure.SideInteriorChart
 
 structure EmbeddedSphereSideNormalChart
     (e : SphereTwo → N) (B : Set N) (x : SphereTwo) where
@@ -785,7 +783,6 @@ theorem mem_side_iff_coordinate_pos
   rw [c.coordinate_zero_apply]
   exact c.mem_side_iff_oriented_pos hy
 
-
 noncomputable def coordinateInv
     (c : EmbeddedSphereSideNormalChart e B x) (z : EuclideanThree) : N :=
   c.base.normalForm.codChart.symm
@@ -862,13 +859,11 @@ theorem continuousOn_coordinateInv
         (c.orientation.tangentNormalEquiv.symm z))) c.coordinateTarget
   exact hinv
 
-
 noncomputable def closureSource
     (c : EmbeddedSphereSideNormalChart e B x) :
     TopologicalSpace.Opens (closure B) :=
   ⟨Subtype.val ⁻¹' c.base.neighborhood,
     c.base.isOpen_neighborhood.preimage continuous_subtype_val⟩
-
 
 noncomputable def halfSpaceTarget
     (c : EmbeddedSphereSideNormalChart e B x) :
@@ -899,7 +894,7 @@ theorem halfSpaceTarget_nonempty
   exact ⟨⟨⟨c.coordinate (e x), hnonneg⟩,
     c.coordinate_mem_target c.base.image_mem_neighborhood⟩⟩
 
-private noncomputable def closureBasePoint
+noncomputable def closureBasePoint
     (c : EmbeddedSphereSideNormalChart e B x) : closure B := by
   have hxcl : e x ∈ closure B := by
     apply (c.mem_closure_iff_coordinate_nonneg
@@ -910,14 +905,14 @@ private noncomputable def closureBasePoint
     cases c.orientation <;> simp [NormalOrientation.orient]
   exact ⟨e x, hxcl⟩
 
-private noncomputable def closureCoordinateInv
+noncomputable def closureCoordinateInv
     (c : EmbeddedSphereSideNormalChart e B x)
     (z : EuclideanHalfSpace 3) : closure B := by
   classical
   exact if h : c.coordinateInv z.1 ∈ closure B then
     ⟨c.coordinateInv z.1, h⟩ else c.closureBasePoint
 
-private theorem continuousOn_closureCoordinateInv
+theorem continuousOn_closureCoordinateInv
     (c : EmbeddedSphereSideNormalChart e B x) :
     ContinuousOn c.closureCoordinateInv
       (Subtype.val ⁻¹' c.coordinateTarget) := by
@@ -1297,25 +1292,25 @@ theorem contDiffOn_closureHalfSpaceChart_sideInteriorChart_transition
     (c : EmbeddedSphereSideNormalChart e B x)
     (hB : IsOpen B) (q : closure B) (hq : q.1 ∈ B) :
     let t := c.closureHalfSpaceChart.symm.trans
-      (SideInteriorChart.chart hB q hq)
+      (HalfSpaceClosure.SideInteriorChart.chart hB q hq)
     ContDiffOn ℝ ∞ ((𝓡∂ 3) ∘ t ∘ (𝓡∂ 3).symm)
       ((𝓡∂ 3).symm ⁻¹' t.source ∩ Set.range (𝓡∂ 3)) := by
   intro t
   let a := chartAt EuclideanThree q.1
   let F : EuclideanThree → EuclideanThree := fun z ↦
-    InteriorHalfSpace.setFirst z (Real.exp (z 0))
+    HalfSpaceClosure.InteriorHalfSpace.setFirst z (Real.exp (z 0))
   have ha : a ∈ IsManifold.maximalAtlas
       (modelWithCornersSelf ℝ EuclideanThree) ∞ N :=
     IsManifold.chart_mem_maximalAtlas q.1
   have hsmooth := c.contDiffOn_ambient_comp_coordinateInv a ha
   have hcomp : ContDiffOn ℝ ∞ (F ∘ a ∘ c.coordinateInv)
       (c.coordinateTarget ∩ c.coordinateInv ⁻¹' a.source) :=
-    InteriorHalfSpace.contDiff_setFirst_exp.comp_contDiffOn hsmooth
+    HalfSpaceClosure.InteriorHalfSpace.contDiff_setFirst_exp.comp_contDiffOn hsmooth
   apply hcomp.congr_mono
   · intro z hz
     have ht : (𝓡∂ 3).symm z ∈
         (c.closureHalfSpaceChart.symm.trans
-          (SideInteriorChart.chart hB q hq)).source := hz.1
+          (HalfSpaceClosure.SideInteriorChart.chart hB q hq)).source := hz.1
     rw [OpenPartialHomeomorph.trans_source] at ht
     have hcTarget : (𝓡∂ 3).symm z ∈
         c.closureHalfSpaceChart.target := ht.1
@@ -1325,28 +1320,28 @@ theorem contDiffOn_closureHalfSpaceChart_sideInteriorChart_transition
     rw [hval] at hcinv
     have hySource :
         c.closureHalfSpaceChart.symm ((𝓡∂ 3).symm z) ∈
-          (SideInteriorChart.liftedChart hB q hq).source := by
-      rw [SideInteriorChart.chart,
+          (HalfSpaceClosure.SideInteriorChart.liftedChart hB q hq).source := by
+      rw [HalfSpaceClosure.SideInteriorChart.chart,
         OpenPartialHomeomorph.trans_source] at ht
       exact ht.2.1
-    have hyFacts := (SideInteriorChart.mem_liftedChart_source_iff
+    have hyFacts := (HalfSpaceClosure.SideInteriorChart.mem_liftedChart_source_iff
       hB q _ hq).1 hySource
     rw [hcinv] at hyFacts
     change (((𝓡∂ 3) ∘ t ∘ (𝓡∂ 3).symm) z) =
       F (a (c.coordinateInv z))
     simp only [Function.comp_apply]
-    change (SideInteriorChart.chart hB q hq
+    change (HalfSpaceClosure.SideInteriorChart.chart hB q hq
         (c.closureHalfSpaceChart.symm ((𝓡∂ 3).symm z))).1 =
       F (a (c.coordinateInv z))
-    rw [SideInteriorChart.chart, OpenPartialHomeomorph.trans_apply,
-      SideInteriorChart.liftedChart_apply hB q _ hq
+    rw [HalfSpaceClosure.SideInteriorChart.chart, OpenPartialHomeomorph.trans_apply,
+      HalfSpaceClosure.SideInteriorChart.liftedChart_apply hB q _ hq
         (hcinv.symm ▸ hyFacts.1),
       hcinv]
     rfl
   · intro z hz
     have ht : (𝓡∂ 3).symm z ∈
         (c.closureHalfSpaceChart.symm.trans
-          (SideInteriorChart.chart hB q hq)).source := hz.1
+          (HalfSpaceClosure.SideInteriorChart.chart hB q hq)).source := hz.1
     rw [OpenPartialHomeomorph.trans_source] at ht
     have hcTarget : (𝓡∂ 3).symm z ∈
         c.closureHalfSpaceChart.target := ht.1
@@ -1356,11 +1351,11 @@ theorem contDiffOn_closureHalfSpaceChart_sideInteriorChart_transition
     rw [hval] at hcinv
     have hySource :
         c.closureHalfSpaceChart.symm ((𝓡∂ 3).symm z) ∈
-          (SideInteriorChart.liftedChart hB q hq).source := by
-      rw [SideInteriorChart.chart,
+          (HalfSpaceClosure.SideInteriorChart.liftedChart hB q hq).source := by
+      rw [HalfSpaceClosure.SideInteriorChart.chart,
         OpenPartialHomeomorph.trans_source] at ht
       exact ht.2.1
-    have hyFacts := (SideInteriorChart.mem_liftedChart_source_iff
+    have hyFacts := (HalfSpaceClosure.SideInteriorChart.mem_liftedChart_source_iff
       hB q _ hq).1 hySource
     rw [hcinv] at hyFacts
     constructor
@@ -1372,14 +1367,14 @@ theorem contDiffOn_sideInteriorChart_closureHalfSpaceChart_transition
     [IsManifold (modelWithCornersSelf ℝ EuclideanThree) ∞ N]
     (c : EmbeddedSphereSideNormalChart e B x)
     (hB : IsOpen B) (q : closure B) (hq : q.1 ∈ B) :
-    let t := (SideInteriorChart.chart hB q hq).symm.trans
+    let t := (HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm.trans
       c.closureHalfSpaceChart
     ContDiffOn ℝ ∞ ((𝓡∂ 3) ∘ t ∘ (𝓡∂ 3).symm)
       ((𝓡∂ 3).symm ⁻¹' t.source ∩ Set.range (𝓡∂ 3)) := by
   intro t
   let a := chartAt EuclideanThree q.1
   let G : EuclideanThree → EuclideanThree := fun z ↦
-    InteriorHalfSpace.setFirst z (Real.log (z 0))
+    HalfSpaceClosure.InteriorHalfSpace.setFirst z (Real.log (z 0))
   let D := (𝓡∂ 3).symm ⁻¹' t.source ∩ Set.range (𝓡∂ 3)
   have ha : a ∈ IsManifold.maximalAtlas
       (modelWithCornersSelf ℝ EuclideanThree) ∞ N :=
@@ -1388,15 +1383,15 @@ theorem contDiffOn_sideInteriorChart_closureHalfSpaceChart_transition
   have hpositive : D ⊆ {z : EuclideanThree | 0 < z 0} := by
     intro z hz
     have ht : (𝓡∂ 3).symm z ∈
-        ((SideInteriorChart.chart hB q hq).symm.trans
+        ((HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm.trans
           c.closureHalfSpaceChart).source := hz.1
     rw [OpenPartialHomeomorph.trans_source] at ht
     have hInteriorTarget : (𝓡∂ 3).symm z ∈
-        (SideInteriorChart.chart hB q hq).target := ht.1
-    rw [SideInteriorChart.chart,
+        (HalfSpaceClosure.SideInteriorChart.chart hB q hq).target := ht.1
+    rw [HalfSpaceClosure.SideInteriorChart.chart,
       OpenPartialHomeomorph.trans_target] at hInteriorTarget
     have hChartTarget : (𝓡∂ 3).symm z ∈
-        InteriorHalfSpace.chart.target := hInteriorTarget.1
+        HalfSpaceClosure.InteriorHalfSpace.chart.target := hInteriorTarget.1
     have hval : ((𝓡∂ 3).symm z).1 = z :=
       (𝓡∂ 3).right_inv hz.2
     change 0 < ((𝓡∂ 3).symm z).1 0 at hChartTarget
@@ -1405,39 +1400,39 @@ theorem contDiffOn_sideInteriorChart_closureHalfSpaceChart_transition
       (a.target ∩ a.symm ⁻¹' c.base.neighborhood) := by
     intro z hz
     have ht : (𝓡∂ 3).symm z ∈
-        ((SideInteriorChart.chart hB q hq).symm.trans
+        ((HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm.trans
           c.closureHalfSpaceChart).source := hz.1
     rw [OpenPartialHomeomorph.trans_source] at ht
     have hInteriorTarget : (𝓡∂ 3).symm z ∈
-        (SideInteriorChart.chart hB q hq).target := ht.1
+        (HalfSpaceClosure.SideInteriorChart.chart hB q hq).target := ht.1
     have hClosureSource :
-        (SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z) ∈
+        (HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z) ∈
           c.closureHalfSpaceChart.source := ht.2
-    rw [SideInteriorChart.chart,
+    rw [HalfSpaceClosure.SideInteriorChart.chart,
       OpenPartialHomeomorph.trans_target] at hInteriorTarget
-    have hLiftTarget : InteriorHalfSpace.chart.symm ((𝓡∂ 3).symm z) ∈
-        (SideInteriorChart.liftedChart hB q hq).target :=
+    have hLiftTarget : HalfSpaceClosure.InteriorHalfSpace.chart.symm ((𝓡∂ 3).symm z) ∈
+        (HalfSpaceClosure.SideInteriorChart.liftedChart hB q hq).target :=
       hInteriorTarget.2
     have hval : ((𝓡∂ 3).symm z).1 = z :=
       (𝓡∂ 3).right_inv hz.2
-    have hG : InteriorHalfSpace.chart.symm ((𝓡∂ 3).symm z) = G z := by
-      change InteriorHalfSpace.setFirst ((𝓡∂ 3).symm z).1
+    have hG : HalfSpaceClosure.InteriorHalfSpace.chart.symm ((𝓡∂ 3).symm z) = G z := by
+      change HalfSpaceClosure.InteriorHalfSpace.setFirst ((𝓡∂ 3).symm z).1
         (Real.log (((𝓡∂ 3).symm z).1 0)) = G z
       simp only [G]
       rw [hval]
     have hsideSymm :
-        (SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z) =
-          (SideInteriorChart.liftedChart hB q hq).symm (G z) := by
-      rw [SideInteriorChart.chart,
+        (HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z) =
+          (HalfSpaceClosure.SideInteriorChart.liftedChart hB q hq).symm (G z) := by
+      rw [HalfSpaceClosure.SideInteriorChart.chart,
         OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
         OpenPartialHomeomorph.trans_apply, hG]
-    have hAmbientTarget := SideInteriorChart.liftedChart_target_subset_chart_target
+    have hAmbientTarget := HalfSpaceClosure.SideInteriorChart.liftedChart_target_subset_chart_target
       hB q hq hLiftTarget
-    have hunder := SideInteriorChart.liftedChart_symm_coe
+    have hunder := HalfSpaceClosure.SideInteriorChart.liftedChart_symm_coe
       hB q hq hLiftTarget
     rw [hG] at hAmbientTarget hunder
     have hneigh :
-        ((SideInteriorChart.liftedChart hB q hq).symm (G z)).1 ∈
+        ((HalfSpaceClosure.SideInteriorChart.liftedChart hB q hq).symm (G z)).1 ∈
           c.base.neighborhood := by
       rw [← hsideSymm]
       exact hClosureSource
@@ -1445,37 +1440,37 @@ theorem contDiffOn_sideInteriorChart_closureHalfSpaceChart_transition
     exact ⟨hAmbientTarget, hneigh⟩
   have hcomp : ContDiffOn ℝ ∞
       (c.coordinate ∘ a.symm ∘ G) D :=
-    hsmooth.comp (InteriorHalfSpace.contDiffOn_setFirst_log.mono hpositive) hmaps
+    hsmooth.comp (HalfSpaceClosure.InteriorHalfSpace.contDiffOn_setFirst_log.mono hpositive) hmaps
   apply hcomp.congr
   intro z hz
   have ht : (𝓡∂ 3).symm z ∈
-      ((SideInteriorChart.chart hB q hq).symm.trans
+      ((HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm.trans
         c.closureHalfSpaceChart).source := hz.1
   rw [OpenPartialHomeomorph.trans_source] at ht
   have hInteriorTarget : (𝓡∂ 3).symm z ∈
-      (SideInteriorChart.chart hB q hq).target := ht.1
+      (HalfSpaceClosure.SideInteriorChart.chart hB q hq).target := ht.1
   have hClosureSource :
-      (SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z) ∈
+      (HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z) ∈
         c.closureHalfSpaceChart.source := ht.2
-  rw [SideInteriorChart.chart,
+  rw [HalfSpaceClosure.SideInteriorChart.chart,
     OpenPartialHomeomorph.trans_target] at hInteriorTarget
-  have hLiftTarget : InteriorHalfSpace.chart.symm ((𝓡∂ 3).symm z) ∈
-      (SideInteriorChart.liftedChart hB q hq).target :=
+  have hLiftTarget : HalfSpaceClosure.InteriorHalfSpace.chart.symm ((𝓡∂ 3).symm z) ∈
+      (HalfSpaceClosure.SideInteriorChart.liftedChart hB q hq).target :=
     hInteriorTarget.2
   have hval : ((𝓡∂ 3).symm z).1 = z :=
     (𝓡∂ 3).right_inv hz.2
-  have hG : InteriorHalfSpace.chart.symm ((𝓡∂ 3).symm z) = G z := by
-    change InteriorHalfSpace.setFirst ((𝓡∂ 3).symm z).1
+  have hG : HalfSpaceClosure.InteriorHalfSpace.chart.symm ((𝓡∂ 3).symm z) = G z := by
+    change HalfSpaceClosure.InteriorHalfSpace.setFirst ((𝓡∂ 3).symm z).1
       (Real.log (((𝓡∂ 3).symm z).1 0)) = G z
     simp only [G]
     rw [hval]
   have hsideSymm :
-      (SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z) =
-        (SideInteriorChart.liftedChart hB q hq).symm (G z) := by
-    rw [SideInteriorChart.chart,
+      (HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z) =
+        (HalfSpaceClosure.SideInteriorChart.liftedChart hB q hq).symm (G z) := by
+    rw [HalfSpaceClosure.SideInteriorChart.chart,
       OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
       OpenPartialHomeomorph.trans_apply, hG]
-  have hunder := SideInteriorChart.liftedChart_symm_coe
+  have hunder := HalfSpaceClosure.SideInteriorChart.liftedChart_symm_coe
     hB q hq hLiftTarget
   rw [hG] at hunder
   have hclosureValue := c.closureHalfSpaceChart_toFun_coe hClosureSource
@@ -1483,7 +1478,7 @@ theorem contDiffOn_sideInteriorChart_closureHalfSpaceChart_transition
     ((c.coordinate ∘ a.symm ∘ G) z)
   simp only [Function.comp_apply]
   change (c.closureHalfSpaceChart
-      ((SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z))).1 =
+      ((HalfSpaceClosure.SideInteriorChart.chart hB q hq).symm ((𝓡∂ 3).symm z))).1 =
     c.coordinate (a.symm (G z))
   rw [hclosureValue]
   rw [hsideSymm]
@@ -1494,14 +1489,14 @@ theorem closureHalfSpaceChart_sideInteriorChart_transition_mem_contDiffGroupoid
     (c : EmbeddedSphereSideNormalChart e B x)
     (hB : IsOpen B) (q : closure B) (hq : q.1 ∈ B) :
     c.closureHalfSpaceChart.symm.trans
-      (SideInteriorChart.chart hB q hq) ∈
+      (HalfSpaceClosure.SideInteriorChart.chart hB q hq) ∈
         contDiffGroupoid ∞ (𝓡∂ 3) := by
   rw [contDiffGroupoid, mem_groupoid_of_pregroupoid]
   constructor
   · exact c.contDiffOn_closureHalfSpaceChart_sideInteriorChart_transition
       hB q hq
   · let t := c.closureHalfSpaceChart.symm.trans
-      (SideInteriorChart.chart hB q hq)
+      (HalfSpaceClosure.SideInteriorChart.chart hB q hq)
     change ContDiffOn ℝ ∞ ((𝓡∂ 3) ∘ t.symm ∘ (𝓡∂ 3).symm)
       ((𝓡∂ 3).symm ⁻¹' t.target ∩ Set.range (𝓡∂ 3))
     rw [← OpenPartialHomeomorph.symm_source t,
@@ -1525,7 +1520,7 @@ noncomputable def sideChartAt
     OpenPartialHomeomorph (closure B) (EuclideanHalfSpace 3) := by
   classical
   by_cases hpB : p.1 ∈ B
-  · exact SideInteriorChart.chart hBopen p hpB
+  · exact HalfSpaceClosure.SideInteriorChart.chart hBopen p hpB
   · have hpClosure : p.1 ∈ closure B := p.property
     have hpRange : p.1 ∈ Set.range e := by
       exact (hclosure.le hpClosure).resolve_left hpB
@@ -1543,7 +1538,7 @@ theorem mem_sideChartAt_source
   classical
   by_cases hpB : p.1 ∈ B
   · simp only [sideChartAt, dite_eq_left hpB]
-    exact SideInteriorChart.mem_chart_source hBopen p hpB
+    exact HalfSpaceClosure.SideInteriorChart.mem_chart_source hBopen p hpB
   · simp only [sideChartAt, dite_eq_right hpB]
     have hpClosure : p.1 ∈ closure B := p.property
     have hpRange : p.1 ∈ Set.range e := by
@@ -1582,7 +1577,7 @@ theorem sideChartAt_transition_mem_contDiffGroupoid
   by_cases hpB : p.1 ∈ B
   · by_cases hqB : q.1 ∈ B
     · simp only [sideChartAt, dite_eq_left hpB, dite_eq_left hqB]
-      exact SideInteriorChart.chart_transition_mem_contDiffGroupoid
+      exact HalfSpaceClosure.SideInteriorChart.chart_transition_mem_contDiffGroupoid
         hBopen p q hpB hqB
     · simp only [sideChartAt, dite_eq_left hpB, dite_eq_right hqB]
       have hqRange : q.1 ∈ Set.range e :=
@@ -1654,44 +1649,44 @@ theorem sideClosure_inclusion_isSmoothEmbedding
   classical
   by_cases hpB : p.1 ∈ B
   · let a := chartAt EuclideanThree p.1
-    let dom := SideInteriorChart.chart hBopen p hpB
-    let cod := a.trans InteriorHalfSpace.ambientChart
+    let dom := HalfSpaceClosure.SideInteriorChart.chart hBopen p hpB
+    let cod := a.trans HalfSpaceClosure.InteriorHalfSpace.ambientChart
     apply Manifold.IsImmersionAtOfComplement.mk_of_continuousAt
       continuous_subtype_val.continuousAt
       (ContinuousLinearEquiv.prodUnique ℝ EuclideanThree PUnit)
       dom cod
-    · exact SideInteriorChart.mem_chart_source hBopen p hpB
-    · change p.1 ∈ (a.trans InteriorHalfSpace.ambientChart).source
+    · exact HalfSpaceClosure.SideInteriorChart.mem_chart_source hBopen p hpB
+    · change p.1 ∈ (a.trans HalfSpaceClosure.InteriorHalfSpace.ambientChart).source
       rw [OpenPartialHomeomorph.trans_source]
       exact ⟨mem_chart_source EuclideanThree p.1, Set.mem_univ _⟩
     · have hdom : sideChartAt hBopen hclosure normalChart p ∈
           IsManifold.maximalAtlas (𝓡∂ 3) ∞ (closure B) :=
         IsManifold.chart_mem_maximalAtlas p
       simpa only [sideChartAt, dite_eq_left hpB, dom] using hdom
-    · apply InteriorHalfSpace.trans_mem_maximalAtlas
+    · apply HalfSpaceClosure.InteriorHalfSpace.trans_mem_maximalAtlas
       · exact IsManifold.chart_mem_maximalAtlas p.1
-      · exact InteriorHalfSpace.ambientChart_mem_contDiffGroupoid
+      · exact HalfSpaceClosure.InteriorHalfSpace.ambientChart_mem_contDiffGroupoid
     · intro z hz
       rw [dom.extend_target_eq_image_source] at hz
       rcases hz with ⟨y, hy, rfl⟩
       have hy' :
           (dom.extend (𝓡∂ 3)).symm ((dom.extend (𝓡∂ 3)) y) = y :=
         (dom.extend (𝓡∂ 3)).left_inv (by simpa using hy)
-      have hyLift : y ∈ (SideInteriorChart.liftedChart
+      have hyLift : y ∈ (HalfSpaceClosure.SideInteriorChart.liftedChart
           hBopen p hpB).source := by
-        change y ∈ (SideInteriorChart.chart hBopen p hpB).source at hy
-        rw [SideInteriorChart.chart,
+        change y ∈ (HalfSpaceClosure.SideInteriorChart.chart hBopen p hpB).source at hy
+        rw [HalfSpaceClosure.SideInteriorChart.chart,
           OpenPartialHomeomorph.trans_source] at hy
         exact hy.1
-      have hyFacts := (SideInteriorChart.mem_liftedChart_source_iff
+      have hyFacts := (HalfSpaceClosure.SideInteriorChart.mem_liftedChart_source_iff
         hBopen p y hpB).1 hyLift
       rw [Function.comp_apply, Function.comp_apply, hy']
-      change (a.trans InteriorHalfSpace.ambientChart) y.1 =
-        ((𝓡∂ 3) ((SideInteriorChart.liftedChart hBopen p hpB).trans
-          InteriorHalfSpace.chart y))
+      change (a.trans HalfSpaceClosure.InteriorHalfSpace.ambientChart) y.1 =
+        ((𝓡∂ 3) ((HalfSpaceClosure.SideInteriorChart.liftedChart hBopen p hpB).trans
+          HalfSpaceClosure.InteriorHalfSpace.chart y))
       rw [OpenPartialHomeomorph.trans_apply,
         OpenPartialHomeomorph.trans_apply,
-        SideInteriorChart.liftedChart_apply hBopen p y hpB hyFacts.1]
+        HalfSpaceClosure.SideInteriorChart.liftedChart_apply hBopen p y hpB hyFacts.1]
       rfl
   · have hpRange : p.1 ∈ Set.range e :=
       (hclosure.le p.property).resolve_left hpB
@@ -1757,7 +1752,7 @@ theorem sideClosure_isInteriorPoint_iff
       exact hpB
     · intro _
       simpa only [sideChartAt, dite_eq_left hpB] using
-        SideInteriorChart.chart_apply_zero_pos hBopen p hpB
+        HalfSpaceClosure.SideInteriorChart.chart_apply_zero_pos hBopen p hpB
   · constructor
     · simp only [sideChartAt, dite_eq_right hpB]
       intro hpos
@@ -1866,7 +1861,6 @@ noncomputable def smoothSideClosure
   boundary_image :=
     sideClosure_boundary_image hBopen hclosure normalChart
 
-
 @[instance_reducible]
 noncomputable def compactClosureChartedSpace
     (he : Manifold.IsSmoothEmbedding (𝓡 2)
@@ -1875,7 +1869,6 @@ noncomputable def compactClosureChartedSpace
     ChartedSpace (EuclideanHalfSpace 3) (closure d.compactSide) :=
   sideClosureChartedSpace d.isOpen_compactSide d.closure_compactSide
     (compactSideNormalChart_nonempty he d)
-
 
 @[instance_reducible]
 noncomputable def endClosureChartedSpace

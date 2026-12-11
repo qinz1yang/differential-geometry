@@ -1,16 +1,14 @@
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
-import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
+module
 
-/-!
-The standard projective-space connected sum carries an actual descended thin cylindrical
-metric. The sphere and line scales are independent and positive, the quotient map is the fixed
-dihedral presentation recharted on the source, and the pullback is literally that product metric.
--/
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
+public import DifferentialGeometry.Geometry.Metric.Pullback.ProductReal
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+public import DifferentialGeometry.Geometry.Metric.Quotient
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,20 +16,19 @@ noncomputable section
 
 open Bundle Manifold Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open GC.Endpoint GC.Geometry.SphericalProduct
+open DifferentialGeometry.Geometry.Thurston
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereDimension
-  DifferentialGeometry.Geometry.Collapse.cylinderDimension
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-private theorem dihedral_line_metric_invariant (b : LineIsometry) :
-    Diffeomorph.pullbackMetric (DifferentialGeometry.euclideanMetric (E := ℝ)) (lineDiffeo b) =
+private theorem dihedral_line_metric_invariant (b : SphereLine.LineIsometry) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (DifferentialGeometry.euclideanMetric (E := ℝ)) (lineDiffeo b) =
       DifferentialGeometry.euclideanMetric (E := ℝ) := by
   have heq : lineDiffeo b =
       b.linearIsometryEquiv.toContinuousLinearEquiv.toDiffeomorph.trans
@@ -39,9 +36,9 @@ private theorem dihedral_line_metric_invariant (b : LineIsometry) :
     ext x
     change b x = b.linearIsometryEquiv x + b 0
     simpa only [vadd_eq_add, add_zero] using b.map_vadd (0 : ℝ) x
-  rw [heq, ← Diffeomorph.pullbackMetric_trans,
-    Diffeomorph.pullbackMetric_euclidean_translation,
-    LinearIsometryEquiv.pullbackMetric_euclidean]
+  rw [heq, ← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_euclidean_translation,
+    DifferentialGeometry.Geometry.Metric.Pullback.pullbackMetric_euclidean]
 
 def dihedralThinCylinderMetric (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) :
     SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereCylinder :=
@@ -51,28 +48,28 @@ def dihedralThinCylinderMetric (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) :
       (DifferentialGeometry.euclideanMetric (E := ℝ)))
 
 theorem dihedralThinCylinderMetric_invariant (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
-    (γ : CylinderIsometry) :
-    Diffeomorph.pullbackMetric (dihedralThinCylinderMetric ε L hε hL)
+    (γ : SphereLine.CylinderIsometry) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (dihedralThinCylinderMetric ε L hε hL)
       (cylinderActDiffeo γ) = dihedralThinCylinderMetric ε L hε hL := by
-  rw [dihedralThinCylinderMetric, cylinderActDiffeo, Diffeomorph.pullbackMetric_prodCongr]
-  simp only [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
-    Diffeomorph.pullbackMetricCross_scaleMetric]
-  simp only [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+  rw [dihedralThinCylinderMetric, cylinderActDiffeo, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr]
+  simp only [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
+    DifferentialGeometry.Geometry.Metric.Diffeomorph.pullbackMetricCross_scaleMetric]
+  simp only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
     pullbackMetric_round_eq, dihedral_line_metric_invariant]
 
 def dihedralRechartedMetric (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) :
     SmoothRiemannianMetric (𝓡 3) sphereCylinderRechart :=
-  Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
     sphereCylinderRechartDiffeomorph.symm
 
-def dihedralRechartedAction (γ : CylinderIsometry) :
+def dihedralRechartedAction (γ : SphereLine.CylinderIsometry) :
     sphereCylinderRechart ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereCylinderRechart :=
   sphereCylinderRechartDiffeomorph.symm.trans
     ((cylinderActDiffeo γ).trans sphereCylinderRechartDiffeomorph)
 
 theorem dihedralRechartedMetric_invariant (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
-    (γ : CylinderIsometry) :
-    Diffeomorph.pullbackMetric (dihedralRechartedMetric ε L hε hL)
+    (γ : SphereLine.CylinderIsometry) :
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (dihedralRechartedMetric ε L hε hL)
       (dihedralRechartedAction γ) = dihedralRechartedMetric ε L hε hL := by
   have heq : (dihedralRechartedAction γ).trans sphereCylinderRechartDiffeomorph.symm =
       sphereCylinderRechartDiffeomorph.symm.trans (cylinderActDiffeo γ) := by
@@ -83,9 +80,31 @@ theorem dihedralRechartedMetric_invariant (ε L : ℝ) (hε : 0 < ε) (hL : 0 < 
         (sphereCylinderRechartDiffeomorph.symm x))) =
       cylinderActDiffeo γ (sphereCylinderRechartDiffeomorph.symm x)
     exact sphereCylinderRechartDiffeomorph.symm_apply_apply _
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric, dihedralRechartedMetric,
-    Diffeomorph.pullbackMetricCross_trans, heq, ← Diffeomorph.pullbackMetricCross_trans,
-    Diffeomorph.pullbackMetricCross_eq_pullbackMetric, dihedralThinCylinderMetric_invariant]
+  have hγ : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+      (cylinderActDiffeo γ) = dihedralThinCylinderMetric ε L hε hL := by
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
+    exact dihedralThinCylinderMetric_invariant ε L hε hL γ
+  calc
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (dihedralRechartedMetric ε L hε hL)
+        (dihedralRechartedAction γ) =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralRechartedMetric ε L hε hL)
+          (dihedralRechartedAction γ) := by
+      symm
+      apply DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric
+    _ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+        ((dihedralRechartedAction γ).trans sphereCylinderRechartDiffeomorph.symm) := by
+      apply DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans
+    _ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+        (sphereCylinderRechartDiffeomorph.symm.trans (cylinderActDiffeo γ)) :=
+      congrArg (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)) heq
+    _ = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (dihedralThinCylinderMetric ε L hε hL)
+          (cylinderActDiffeo γ)) sphereCylinderRechartDiffeomorph.symm := by
+      symm
+      apply DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans
+    _ = dihedralRechartedMetric ε L hε hL :=
+      congrArg (fun g => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
+        sphereCylinderRechartDiffeomorph.symm) hγ
 
 def dihedralStandardPresentation :
     CylinderQuotientPresentation (dihedralGroup 0 (1 / 2))
@@ -104,7 +123,7 @@ theorem dihedralProjection_localDiffeomorph :
 theorem dihedralProjection_surjective : Surjective dihedralProjection.{u} :=
   dihedralStandardPresentation.surjective.comp sphereCylinderRechartDiffeomorph.symm.surjective
 
-theorem dihedralProjection_fibre_invariant (γ : CylinderIsometry)
+theorem dihedralProjection_fibre_invariant (γ : SphereLine.CylinderIsometry)
     (hγ : γ ∈ dihedralGroup 0 (1 / 2)) :
     dihedralProjection.{u} ∘ dihedralRechartedAction γ = dihedralProjection := by
   funext x

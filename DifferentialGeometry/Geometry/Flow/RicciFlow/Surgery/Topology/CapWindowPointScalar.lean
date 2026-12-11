@@ -1,4 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowRestriction
+public import DifferentialGeometry.Geometry.Neck.StandardCapWindowScalarBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 set_option autoImplicit false
 
@@ -8,28 +20,21 @@ open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
-private local instance (D : ℝ) : SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (standardCapWindow D).isOpen)
 
 theorem exists_presented_cap_window_scalar_lower_bound (Dcap Dstar : ℝ)
     (hD : Dcap + 1 < Dstar) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
-        {fixed : StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}, Dstar ≤ D → ε ≤ ε₀ → 2 ≤ m →
+      ∀ {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
+        {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D : ℝ} {m : ℕ} {ε : ℝ}, Dstar ≤ D → ε ≤ ε₀ → 2 ≤ m →
         ∀ {b : E.RetainedBoundaryIndex}
           (S : E.PresentedStaticCap fixed D m ε b), S.hasCanonicalWindow →
-          ∀ x : standardCapWindow D, ‖x.val‖ < Dcap + 1 →
+          ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D, ‖x.val‖ < Dcap + 1 →
             S.neck.scale / 2 ≤ metricScalarAt E.outputMetric (S.window x) := by
   obtain ⟨ε₀, C, hε₀, _, hbound⟩ :=
-    StandardCap.exists_uniform_window_scalar_bounds_of_metric_close Dstar (Dcap + 1)
+    DifferentialGeometry.Geometry.Neck.exists_uniform_window_scalar_bounds_of_metric_close Dstar (Dcap + 1)
       (hD.trans (lt_add_one Dstar))
   refine ⟨ε₀, hε₀, ?_⟩
   intro P Q a s E fixed D m ε hDD hε hm b S hcanonical x hxn
@@ -38,28 +43,28 @@ theorem exists_presented_cap_window_scalar_lower_bound (Dcap Dstar : ℝ)
     have := norm_nonneg x.val
     linarith
   let ws := w.restrictWindow hDpos hDD
-  have hs : standardCapWindow Dstar ≤ standardCapWindow D := fun _ hy =>
+  have hs : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar ≤ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D := fun _ hy =>
     hy.trans_le (add_le_add hDD le_rfl)
   let inc := TopologicalSpace.Opens.inclusion hs
-  let x' : standardCapWindow Dstar := ⟨x.val, show ‖x.val‖ < Dstar + 1 by linarith⟩
+  let x' : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar := ⟨x.val, show ‖x.val‖ < Dstar + 1 by linarith⟩
   have hsmall := ws.properties.window_close
   change metricDerivENormSupOn
-    {y : standardCapWindow Dstar |
-      (riemannianEDistOf StandardCap.metric 0 y.val).toReal < Dstar} m
-    ws.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow Dstar))
-      (StandardCap.metric.restrictOpen (standardCapWindow Dstar)) < ENNReal.ofReal ε at hsmall
-  simp only [StandardCap.distance_zero] at hsmall
+    {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar |
+      (riemannianEDistOf DifferentialGeometry.Geometry.Neck.metric 0 y.val).toReal < Dstar} m
+    ws.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar)) < ENNReal.ofReal ε at hsmall
+  simp only [Geometry.Neck.StandardCap.distance_zero] at hsmall
   have hrestrict := metricDerivENormSupOn_mono
-    (show {y : standardCapWindow Dstar | ‖y.val‖ ≤ Dcap + 1} ⊆
-      {y : standardCapWindow Dstar | ‖y.val‖ < Dstar} from fun y hy => hy.trans_lt hD)
-    hm ws.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow Dstar))
-      (StandardCap.metric.restrictOpen (standardCapWindow Dstar))
+    (show {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar | ‖y.val‖ ≤ Dcap + 1} ⊆
+      {y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar | ‖y.val‖ < Dstar} from fun y hy => hy.trans_lt hD)
+    hm ws.windowMetric (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar))
+      (DifferentialGeometry.Geometry.Neck.metric.restrictOpen (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow Dstar))
   have hscalar := (hbound ws.windowMetric
     (hrestrict.trans_lt (hsmall.trans_le (ENNReal.ofReal_le_ofReal hε))) x' hxn.le).1
-  have hinc : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion hs
-  have hJ : ContMDiff ThreeModel ThreeModel ∞ (S.window ∘ inc) :=
+  have hinc : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ inc := contMDiff_inclusion hs
+  have hJ : ContMDiff DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (S.window ∘ inc) :=
     S.window_smooth.contMDiff.comp hinc
-  have hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (S.window ∘ inc) :=
+  have hlocal : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (S.window ∘ inc) :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
       (S.window ∘ inc) hJ
       (fun p => by
@@ -72,7 +77,7 @@ theorem exists_presented_cap_window_scalar_lower_bound (Dcap Dstar : ℝ)
       rfl
   have hinj : Function.Injective (S.window ∘ inc) := fun p q h => by
     have h' := S.window_smooth.isEmbedding.injective h
-    exact Subtype.ext (congrArg (fun y : standardCapWindow D => y.val) h')
+    exact Subtype.ext (congrArg (fun y : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D => y.val) h')
   have heq := (curvature_of_injective_local_isometry ws.windowMetric
     (scaleMetric S.neck.scale S.neck.scale_pos E.outputMetric) (S.window ∘ inc) hlocal hinj
     (fun y v v' => by
@@ -105,7 +110,7 @@ theorem exists_window_scalar_lower_bound (Dcap Dstar : ℝ) (hD : Dcap + 1 < Dst
         (∀ i b, ((records i).static b).hasCanonicalWindow) →
         Dstar ≤ p.modelRadius → p.modelAccuracy ≤ ε₀ → 2 ≤ p.modelOrder →
         ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-          (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
+          (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
           ((records j).static b).neck.scale / 2 ≤
             metricScalarAt (H.initialMetric j.succ) (((records j).static b).window x) := by
   obtain ⟨ε₀, hε₀, hbound⟩ := exists_presented_cap_window_scalar_lower_bound.{u} Dcap Dstar hD
@@ -133,7 +138,7 @@ private theorem false_of_capWindowPoint_of_scalar_le {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     {Ctime : ℝ≥0} {qcan M Cw Dcap θcap : ℝ} (hqM : qcan ≤ M) (hCw : 1 ≤ Cw)
     (hwinScale : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
       ((records j).static b).neck.scale / Cw ≤
         metricScalarAt (H.initialMetric j.succ) (((records j).static b).window x))
     (hbig : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex),
@@ -202,7 +207,7 @@ theorem not_capWindowPoint_of_scalar_le {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     {Ctime : ℝ≥0} {qcan M Cw Dcap θcap : ℝ} (hqM : qcan ≤ M) (hCw : 1 ≤ Cw)
     (hwinScale : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
       ((records j).static b).neck.scale / Cw ≤
         metricScalarAt (H.initialMetric j.succ) (((records j).static b).window x))
     (hbig : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex),
@@ -226,7 +231,7 @@ theorem not_capWindowPoint_of_scalar_le_of_activeStage_eq_last {p : CutoffParame
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     {Ctime : ℝ≥0} {qcan M Cw Dcap θcap : ℝ} (hqM : qcan ≤ M) (hCw : 1 ≤ Cw)
     (hwinScale : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex)
-      (x : standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
+      (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius), ‖x.val‖ < Dcap + 1 →
       ((records j).static b).neck.scale / Cw ≤
         metricScalarAt (H.initialMetric j.succ) (((records j).static b).window x))
     (hbig : ∀ (j : Fin H.eventCount) (b : (H.toHistory.event j).RetainedBoundaryIndex),
@@ -249,4 +254,4 @@ theorem not_capWindowPoint_of_scalar_le_of_activeStage_eq_last {p : CutoffParame
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,11 +1,16 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
-import Mathlib.Topology.Covering.Basic
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Covering
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   [PreconnectedSpace X] [Nonempty X]
@@ -36,6 +41,6 @@ theorem covering_deck_iff_self_or_fibre_swap
     · rfl
     · exact htau
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Covering
 
 end

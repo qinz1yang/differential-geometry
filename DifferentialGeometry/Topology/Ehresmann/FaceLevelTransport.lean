@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportProducer
+module
+
+public import DifferentialGeometry.Topology.Morse.FaceTransport
+
+public section
 
 set_option autoImplicit false
 
@@ -16,7 +20,6 @@ variable {E F H Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
   [I.Boundaryless] [T2Space Y] [SigmaCompactSpace Y]
 
-/-- Level-only transversality yields a uniform band and an ambient transport of the WHOLE level. -/
 theorem exists_ambient_levelTransport_and_band_margin
     (h : Y × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) (a : F)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →
@@ -34,7 +37,7 @@ theorem exists_ambient_levelTransport_and_band_margin
       Surjective (mfderiv I 𝓘(ℝ, F × ℝ) (fun z => (h (z, τ), (0 : ℝ))) y) := by
     intro _τ _hτ _y _hy hfalse
     norm_num at hfalse
-  obtain ⟨Ψ, hsupp, himage, _hboundary⟩ := exists_diffeomorph_face_of_compact_transport
+  obtain ⟨Ψ, hsupp, himage, _hboundary⟩ := Morse.exists_ambientDiffeomorph_sublevel_of_compact_transport
     h (fun _x => 0) hh contMDiff_const a 1 (by norm_num : (0 : ℝ) < 1 / 2)
     (fun τ hτ y hy _hT => hreg τ hτ y hy) hpair hQ
     (fun τ hτ y hy _hT => hloc τ hτ y hy)

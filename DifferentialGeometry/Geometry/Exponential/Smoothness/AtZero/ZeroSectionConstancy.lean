@@ -1,32 +1,476 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.Chart
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.VelocitySlice
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Representation
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
+public import DifferentialGeometry.Geometry.Exponential.Defs
+public import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+
+@[expose] public section
+
+section VelocitySlice
+
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
+
+section ChartCoordSlice
+
+variable [I.Boundaryless] [CompleteSpace E]
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+lemma contDiffAt_chartFlow_slice_zero
+    {Φ : (E × E) × ℝ → E × E} {x₀ : E} {ρ T t' : ℝ}
+    (hρ : 0 < ρ) (ht' : t' ∈ Set.Ioo (-T) T)
+    (hcd : ContDiffOn ℝ 1 Φ
+      ((Metric.ball ((x₀, (0 : E)) : E × E) ρ) ×ˢ Set.Ioo (-T) T)) :
+    ContDiffAt ℝ 1 (fun v : E => Φ (((x₀, v) : E × E), t')) (0 : E) := by
+  have hpair_cd : ContDiff ℝ 1 (fun v : E => (((x₀, v) : E × E), t')) := by
+    have h_const_x₀ : ContDiff ℝ 1 (fun _ : E => x₀) := contDiff_const
+    have h_id : ContDiff ℝ 1 (fun v : E => v) := contDiff_id
+    have h_pair_E2 : ContDiff ℝ 1 (fun v : E => ((x₀, v) : E × E)) :=
+      h_const_x₀.prodMk h_id
+    have h_const_t : ContDiff ℝ 1 (fun _ : E => t') := contDiff_const
+    exact h_pair_E2.prodMk h_const_t
+  have hΦ_cda : ContDiffAt ℝ 1 Φ (((x₀, (0 : E)) : E × E), t') := by
+    apply hcd.contDiffAt
+    have hopen : IsOpen ((Metric.ball ((x₀, (0 : E)) : E × E) ρ) ×ˢ Set.Ioo (-T) T) :=
+      Metric.isOpen_ball.prod isOpen_Ioo
+    refine hopen.mem_nhds ?_
+    exact ⟨Metric.mem_ball_self hρ, ht'⟩
+  exact hΦ_cda.comp (0 : E) hpair_cd.contDiffAt
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+lemma contDiffAt_chartFlow_slice_fst_zero
+    {Φ : (E × E) × ℝ → E × E} {x₀ : E} {ρ T t' : ℝ}
+    (hρ : 0 < ρ) (ht' : t' ∈ Set.Ioo (-T) T)
+    (hcd : ContDiffOn ℝ 1 Φ
+      ((Metric.ball ((x₀, (0 : E)) : E × E) ρ) ×ˢ Set.Ioo (-T) T)) :
+    ContDiffAt ℝ 1 (fun v : E => (Φ (((x₀, v) : E × E), t')).1) (0 : E) := by
+  have hslice := contDiffAt_chartFlow_slice_zero (Φ := Φ) (x₀ := x₀)
+    (ρ := ρ) (T := T) (t' := t') hρ ht' hcd
+  have hfst : ContDiff ℝ 1 (Prod.fst : E × E → E) := contDiff_fst
+  exact hfst.contDiffAt.comp (0 : E) hslice
+
+end ChartCoordSlice
+
+section ManifoldFlowSlice
+
+variable [I.Boundaryless]
+
+def chartFlowSlice (Φ : (E × E) × ℝ → E × E) (p : M) (t' : ℝ) :
+    E → M :=
+  fun v => (extChartAt I p).symm (Φ (((extChartAt I p p, v) : E × E), t')).1
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] in
+@[simp] lemma chartFlowSlice_apply
+    (Φ : (E × E) × ℝ → E × E) (p : M) (t' : ℝ) (v : E) :
+    chartFlowSlice (I := I) Φ p t' v =
+      (extChartAt I p).symm (Φ (((extChartAt I p p, v) : E × E), t')).1 := rfl
+
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] in
+lemma chartFlowSlice_zero_at_initial
+    {Φ : (E × E) × ℝ → E × E} {p : M}
+    (hinit : Φ (((extChartAt I p p, (0 : E)) : E × E), 0) =
+      (extChartAt I p p, (0 : E))) :
+    chartFlowSlice (I := I) Φ p 0 (0 : E) = p := by
+  unfold chartFlowSlice
+  rw [hinit]
+  exact (extChartAt I p).left_inv (mem_extChartAt_source (I := I) p)
+
+end ManifoldFlowSlice
+
+section FlowSliceChartCoord
+
+variable [I.Boundaryless] [CompleteSpace E]
+
+omit [IsManifold I ∞ M] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+lemma extChartAt_chartFlowSlice_eventually_eq_at_zero_initial_time
+    {p : M} {Φ : (E × E) × ℝ → E × E} {ρ T : ℝ}
+    (hρ : 0 < ρ) (hT : 0 < T)
+    (hinit : Φ (((extChartAt I p p, (0 : E)) : E × E), 0) =
+      (extChartAt I p p, (0 : E)))
+    (hcd : ContDiffOn ℝ 1 Φ
+      ((Metric.ball ((extChartAt I p p, (0 : E)) : E × E) ρ) ×ˢ
+        Set.Ioo (-T) T)) :
+    ∀ᶠ v in 𝓝 (0 : E),
+      extChartAt I p (chartFlowSlice (I := I) Φ p 0 v) =
+        (Φ (((extChartAt I p p, v) : E × E), 0)).1 := by
+  classical
+  set x₀ : E := extChartAt I p p with hx₀_def
+  have ht0 : (0 : ℝ) ∈ Set.Ioo (-T) T := ⟨by linarith, hT⟩
+  have hcd_slice_fst :
+      ContDiffAt ℝ 1 (fun v : E => (Φ (((x₀, v) : E × E), (0 : ℝ))).1) (0 : E) :=
+    contDiffAt_chartFlow_slice_fst_zero (Φ := Φ) (x₀ := x₀)
+      (ρ := ρ) (T := T) (t' := 0) hρ ht0 hcd
+  have hcont0 : ContinuousAt
+      (fun v : E => (Φ (((x₀, v) : E × E), (0 : ℝ))).1) (0 : E) :=
+    hcd_slice_fst.continuousAt
+  have hval0 : (Φ (((x₀, (0 : E)) : E × E), (0 : ℝ))).1 = x₀ := by
+    rw [hinit]
+  have hx₀_source : p ∈ (extChartAt I p).source :=
+    mem_extChartAt_source (I := I) p
+  have hx₀_target : x₀ ∈ (extChartAt I p).target :=
+    (extChartAt I p).map_source hx₀_source
+  have hx₀_target_open : x₀ ∈ interior (extChartAt I p).target :=
+    extChartAt_target_subset_interior_of_boundaryless (I := I) p hx₀_target
+  have htarget_nhds : (extChartAt I p).target ∈ 𝓝 x₀ :=
+    mem_nhds_iff.mpr ⟨interior (extChartAt I p).target, interior_subset,
+      isOpen_interior, hx₀_target_open⟩
+  have htarget_preimage : ∀ᶠ v in 𝓝 (0 : E),
+      (Φ (((x₀, v) : E × E), (0 : ℝ))).1 ∈ (extChartAt I p).target := by
+    apply hcont0.preimage_mem_nhds
+    rw [hval0]; exact htarget_nhds
+  filter_upwards [htarget_preimage] with v hv
+  simp only [chartFlowSlice_apply]
+  exact (extChartAt I p).right_inv hv
+
+omit [IsManifold I ∞ M] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+lemma chartFlowSlice_chart_contDiffAt_zero_at_origin
+    {p : M} {Φ : (E × E) × ℝ → E × E} {ρ T : ℝ}
+    (hρ : 0 < ρ) (hT : 0 < T)
+    (hinit : Φ (((extChartAt I p p, (0 : E)) : E × E), 0) =
+      (extChartAt I p p, (0 : E)))
+    (hcd : ContDiffOn ℝ 1 Φ
+      ((Metric.ball ((extChartAt I p p, (0 : E)) : E × E) ρ) ×ˢ
+        Set.Ioo (-T) T)) :
+    ContDiffAt ℝ 1
+      (fun v : E => extChartAt I p (chartFlowSlice (I := I) Φ p 0 v))
+      (0 : E) := by
+  classical
+  set x₀ : E := extChartAt I p p with hx₀_def
+  have ht0 : (0 : ℝ) ∈ Set.Ioo (-T) T := ⟨by linarith, hT⟩
+  have hslice :
+      ContDiffAt ℝ 1 (fun v : E => (Φ (((x₀, v) : E × E), (0 : ℝ))).1) (0 : E) :=
+    contDiffAt_chartFlow_slice_fst_zero (Φ := Φ) (x₀ := x₀)
+      (ρ := ρ) (T := T) (t' := 0) hρ ht0 hcd
+  have hev := extChartAt_chartFlowSlice_eventually_eq_at_zero_initial_time
+    (I := I) (p := p) (Φ := Φ) (ρ := ρ) (T := T) hρ hT hinit hcd
+  exact hslice.congr_of_eventuallyEq hev
+
+end FlowSliceChartCoord
+
+section Headline
+
+variable [I.Boundaryless] [CompleteSpace E]
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem exists_chartFlow_slice_contDiffAt_zero
+    (g : SmoothRiemannianMetric I M) (p : M) :
+    ∃ (ρ T : ℝ) (Φ : (E × E) × ℝ → E × E),
+      0 < ρ ∧ 0 < T ∧
+      ContDiffOn ℝ 1 Φ
+        ((Metric.ball ((extChartAt I p p, (0 : E)) : E × E) ρ) ×ˢ
+          Set.Ioo (-T) T) ∧
+      Φ (((extChartAt I p p, (0 : E)) : E × E), 0) =
+        (extChartAt I p p, (0 : E)) ∧
+      (∀ (t' : ℝ), t' ∈ Set.Ioo (-T) T →
+        ContDiffAt ℝ 1
+          (fun v : E => (Φ (((extChartAt I p p, v) : E × E), t')).1)
+          (0 : E)) := by
+  classical
+  set x₀ : E := extChartAt I p p with hx₀_def
+  have hx₀_source : p ∈ (extChartAt I p).source :=
+    mem_extChartAt_source (I := I) p
+  have hx₀_target : x₀ ∈ (extChartAt I p).target :=
+    (extChartAt I p).map_source hx₀_source
+  have hx₀_interior : x₀ ∈ interior (extChartAt I p).target :=
+    extChartAt_target_subset_interior_of_boundaryless (I := I) p hx₀_target
+  obtain ⟨_b, ρ, T, Φ, hρ_pos, hT_pos, _hb_sub, hcd, hinit⟩ :=
+    DifferentialGeometry.Geometry.Geodesic.Flow.exists_chartPhase_contDiffOn_isLocalFlow
+      (I := I) (M := M) (g := g) (α := p) (x₀ := x₀) (v₀ := (0 : E)) hx₀_interior
+  refine ⟨ρ, T, Φ, hρ_pos, hT_pos, hcd, hinit, ?_⟩
+  intro t' ht'
+  exact contDiffAt_chartFlow_slice_fst_zero (Φ := Φ) (x₀ := x₀)
+    (ρ := ρ) (T := T) (t' := t') hρ_pos ht' hcd
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem exists_chartFlowSlice_chart_contDiffAt_zero
+    (g : SmoothRiemannianMetric I M) (p : M) :
+    ∃ (Φ : (E × E) × ℝ → E × E),
+      ContDiffAt ℝ 1
+        (fun v : E => extChartAt I p (chartFlowSlice (I := I) Φ p 0 v))
+        (0 : E) ∧
+      chartFlowSlice (I := I) Φ p 0 (0 : E) = p := by
+  classical
+  obtain ⟨ρ, T, Φ, hρ_pos, hT_pos, hcd, hinit, _⟩ :=
+    exists_chartFlow_slice_contDiffAt_zero (I := I) (g := g) (p := p)
+  refine ⟨Φ, ?_, ?_⟩
+  · exact chartFlowSlice_chart_contDiffAt_zero_at_origin
+      (I := I) (p := p) (Φ := Φ) (ρ := ρ) (T := T) hρ_pos hT_pos hinit hcd
+  · exact chartFlowSlice_zero_at_initial (I := I) (Φ := Φ) (p := p) hinit
+
+omit [IsManifold I ∞ M] [I.Boundaryless] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+lemma chartFlowSlice_continuousAt_zero_at_origin
+    {p : M} {Φ : (E × E) × ℝ → E × E} {ρ T : ℝ}
+    (hρ : 0 < ρ) (hT : 0 < T)
+    (hinit : Φ (((extChartAt I p p, (0 : E)) : E × E), 0) =
+      (extChartAt I p p, (0 : E)))
+    (hcd : ContDiffOn ℝ 1 Φ
+      ((Metric.ball ((extChartAt I p p, (0 : E)) : E × E) ρ) ×ˢ
+        Set.Ioo (-T) T)) :
+    ContinuousAt (chartFlowSlice (I := I) Φ p 0) (0 : E) := by
+  classical
+  set x₀ : E := extChartAt I p p with hx₀_def
+  have ht0 : (0 : ℝ) ∈ Set.Ioo (-T) T := ⟨by linarith, hT⟩
+  have hslice :
+      ContDiffAt ℝ 1 (fun v : E => (Φ (((x₀, v) : E × E), (0 : ℝ))).1) (0 : E) :=
+    contDiffAt_chartFlow_slice_fst_zero (Φ := Φ) (x₀ := x₀)
+      (ρ := ρ) (T := T) (t' := 0) hρ ht0 hcd
+  have hcont_slice : ContinuousAt
+      (fun v : E => (Φ (((x₀, v) : E × E), (0 : ℝ))).1) (0 : E) :=
+    hslice.continuousAt
+  have hval0 : (Φ (((x₀, (0 : E)) : E × E), (0 : ℝ))).1 = x₀ := by
+    rw [hinit]
+  have hsymm_cont : ContinuousAt (extChartAt I p).symm x₀ :=
+    continuousAt_extChartAt_symm (I := I) p
+  have hcont_slice' : ContinuousAt
+      (fun v : E => (Φ (((x₀, v) : E × E), (0 : ℝ))).1) (0 : E) := hcont_slice
+  have hsymm_at_x₀ : ContinuousAt (fun y : E => (extChartAt I p).symm y) x₀ := hsymm_cont
+  have hcomp_step : ContinuousAt
+      (fun v : E => (extChartAt I p).symm
+        ((fun v' : E => (Φ (((x₀, v') : E × E), (0 : ℝ))).1) v))
+      (0 : E) := by
+    refine ContinuousAt.comp ?_ hcont_slice'
+    show ContinuousAt (extChartAt I p).symm (Φ (((x₀, (0 : E)) : E × E), (0 : ℝ))).1
+    rw [hval0]
+    exact hsymm_at_x₀
+  exact hcomp_step
+
+omit [IsManifold I ∞ M] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+lemma chartFlowSlice_contMDiffAt_zero_at_origin
+    {p : M} {Φ : (E × E) × ℝ → E × E} {ρ T : ℝ}
+    (hρ : 0 < ρ) (hT : 0 < T)
+    (hinit : Φ (((extChartAt I p p, (0 : E)) : E × E), 0) =
+      (extChartAt I p p, (0 : E)))
+    (hcd : ContDiffOn ℝ 1 Φ
+      ((Metric.ball ((extChartAt I p p, (0 : E)) : E × E) ρ) ×ˢ
+        Set.Ioo (-T) T)) :
+    ContMDiffAt 𝓘(ℝ, E) I 1 (chartFlowSlice (I := I) Φ p 0) (0 : E) := by
+  classical
+  rw [contMDiffAt_iff]
+  refine ⟨?_, ?_⟩
+  · exact chartFlowSlice_continuousAt_zero_at_origin
+      (I := I) (p := p) (Φ := Φ) (ρ := ρ) (T := T) hρ hT hinit hcd
+  · have hval : chartFlowSlice (I := I) Φ p 0 (0 : E) = p :=
+      chartFlowSlice_zero_at_initial (I := I) (Φ := Φ) (p := p) hinit
+    rw [hval]
+    have hchart_cd :
+        ContDiffAt ℝ 1
+          (fun v : E => extChartAt I p (chartFlowSlice (I := I) Φ p 0 v))
+          (0 : E) :=
+      chartFlowSlice_chart_contDiffAt_zero_at_origin
+        (I := I) (p := p) (Φ := Φ) (ρ := ρ) (T := T) hρ hT hinit hcd
+    have hsimp_range : (range (𝓘(ℝ, E) : ModelWithCorners ℝ E E)) = Set.univ :=
+      ModelWithCorners.range_eq_univ _
+    have hsimp_base : (extChartAt (𝓘(ℝ, E) : ModelWithCorners ℝ E E) (0 : E)) (0 : E) =
+        (0 : E) := by simp [extChartAt, chartAt_self_eq]
+    rw [hsimp_base, hsimp_range]
+    have hsymm_id : ∀ v : E, (extChartAt (𝓘(ℝ, E) : ModelWithCorners ℝ E E) (0 : E)).symm v =
+      v := by
+      intro v
+      simp [extChartAt, chartAt_self_eq]
+    change ContDiffWithinAt ℝ 1
+        (extChartAt I p ∘ chartFlowSlice (I := I) Φ p 0 ∘
+          (extChartAt (𝓘(ℝ, E) : ModelWithCorners ℝ E E) (0 : E)).symm)
+        Set.univ (0 : E)
+    have hgoal_eq :
+        (extChartAt I p ∘ chartFlowSlice (I := I) Φ p 0 ∘
+          (extChartAt (𝓘(ℝ, E) : ModelWithCorners ℝ E E) (0 : E)).symm) =
+        (fun v : E => extChartAt I p (chartFlowSlice (I := I) Φ p 0 v)) := by
+      ext v
+      simp [Function.comp, extChartAt, chartAt_self_eq]
+    rw [hgoal_eq]
+    exact hchart_cd.contDiffWithinAt
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem exists_chartFlowSlice_contMDiffAt_zero
+    (g : SmoothRiemannianMetric I M) (p : M) :
+    ∃ (Φ : (E × E) × ℝ → E × E),
+      ContMDiffAt 𝓘(ℝ, E) I 1 (chartFlowSlice (I := I) Φ p 0) (0 : E) ∧
+      chartFlowSlice (I := I) Φ p 0 (0 : E) = p := by
+  classical
+  obtain ⟨ρ, T, Φ, hρ_pos, hT_pos, hcd, hinit, _⟩ :=
+    exists_chartFlow_slice_contDiffAt_zero (I := I) (g := g) (p := p)
+  refine ⟨Φ, ?_, ?_⟩
+  · exact chartFlowSlice_contMDiffAt_zero_at_origin
+      (I := I) (p := p) (Φ := Φ) (ρ := ρ) (T := T) hρ_pos hT_pos hinit hcd
+  · exact chartFlowSlice_zero_at_initial (I := I) (Φ := Φ) (p := p) hinit
+
+end Headline
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+end
+end VelocitySlice
+
+section Representation
+
+
+noncomputable section
+
+open Set Function Filter Metric Bundle Manifold
+open scoped Topology NNReal Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
+
+section ChartFlowRepresentation
+
+variable [I.Boundaryless] [CompleteSpace E]
+  [T2Space (TangentBundle I M)]
+
+def HasC1ChartFlowRepresentationAtZero (g : SmoothRiemannianMetric I M) (p : M) : Prop :=
+  ∃ (Φ : (E × E) × ℝ → E × E) (t' ρ : ℝ), 0 < t' ∧ 0 < ρ ∧
+    ContMDiffAt 𝓘(ℝ, E) I 1
+      (chartFlowSlice (I := I) Φ p t') (0 : E) ∧
+    ∀ v : E, v ∈ Metric.ball (0 : E) ρ →
+      (expMap (I := I) g p (show TangentSpace I p from (t' • v)) : M) =
+        chartFlowSlice (I := I) Φ p t' v
+
+end ChartFlowRepresentation
+
+section Headline
+
+variable [I.Boundaryless] [CompleteSpace E]
+  [T2Space (TangentBundle I M)]
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
+    [T2Space (TangentBundle I M)] in
+theorem expMap_contMDiffAt_zero_of_c1ChartFlowRepresentation
+    (g : SmoothRiemannianMetric I M) (p : M)
+    (h : HasC1ChartFlowRepresentationAtZero (I := I) g p) :
+    ContMDiffAt 𝓘(ℝ, E) I 1
+      (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
+      (0 : E) := by
+  classical
+  obtain ⟨Φ, t', ρ, ht'_pos, hρ_pos, hcand_cd, heq⟩ := h
+  set F : E → M := fun w : E =>
+    chartFlowSlice (I := I) Φ p t' ((1 / t') • w)
+    with hF_def
+  have hsmul_cd : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) 1 (fun w : E => (1 / t') • w) := by
+    have : ContDiff ℝ ∞ (fun w : E => (1 / t') • w) :=
+      (contDiff_const.smul contDiff_id)
+    have h1 : ContDiff ℝ 1 (fun w : E => (1 / t') • w) :=
+      this.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))
+    exact h1.contMDiff
+  have hsmul_cda : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) 1
+      (fun w : E => (1 / t') • w) (0 : E) := hsmul_cd.contMDiffAt
+  have hval0 : (1 / t') • (0 : E) = 0 := smul_zero _
+  have hF_cd : ContMDiffAt 𝓘(ℝ, E) I 1 F (0 : E) := by
+    have hcand_cd' : ContMDiffAt 𝓘(ℝ, E) I 1
+        (chartFlowSlice (I := I) Φ p t')
+        ((fun w : E => (1 / t') • w) (0 : E)) := by
+      change ContMDiffAt 𝓘(ℝ, E) I 1
+          (chartFlowSlice (I := I) Φ p t') ((1 / t') • (0 : E))
+      rw [hval0]
+      exact hcand_cd
+    have hcomp : ContMDiffAt 𝓘(ℝ, E) I 1
+        ((chartFlowSlice (I := I) Φ p t') ∘ (fun w : E => (1 / t') • w))
+        (0 : E) := hcand_cd'.comp (0 : E) hsmul_cda
+    exact hcomp
+  have ht'_ne : t' ≠ 0 := ne_of_gt ht'_pos
+  have hev :
+      (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
+        =ᶠ[𝓝 (0 : E)] F := by
+    have hsmul_cont : Continuous (fun w : E => (1 / t') • w) :=
+      continuous_const.smul continuous_id
+    have hsmul_at0_zero : (fun w : E => (1 / t') • w) (0 : E) = 0 := hval0
+    have hpre : (fun w : E => (1 / t') • w) ⁻¹' Metric.ball (0 : E) ρ ∈ 𝓝 (0 : E) := by
+      have hnhd : Metric.ball (0 : E) ρ ∈ 𝓝 ((fun w : E => (1 / t') • w) (0 : E)) := by
+        rw [hsmul_at0_zero]
+        exact Metric.ball_mem_nhds _ hρ_pos
+      exact hsmul_cont.continuousAt.preimage_mem_nhds hnhd
+    filter_upwards [hpre] with w hw
+    have hheq := heq ((1 / t') • w) hw
+    have htv_eq_w : t' • ((1 / t') • w) = w := by
+      rw [smul_smul, mul_one_div, div_self ht'_ne, one_smul]
+    rw [htv_eq_w] at hheq
+    change (expMap (I := I) g p (show TangentSpace I p from w) : M) = F w
+    rw [hF_def]
+    exact hheq
+  exact hF_cd.congr_of_eventuallyEq hev
+
+end Headline
+
+section Origin
+
+variable [I.Boundaryless] [CompleteSpace E]
+  [T2Space (TangentBundle I M)]
+
+omit [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] in
+lemma chartFlowSlice_zero_matches_expMap_at_origin
+    (g : SmoothRiemannianMetric I M) (p : M)
+    {Φ : (E × E) × ℝ → E × E}
+    (hinit : Φ (((extChartAt I p p, (0 : E)) : E × E), 0) =
+      (extChartAt I p p, (0 : E))) :
+    chartFlowSlice (I := I) Φ p 0 (0 : E) =
+      expMap (I := I) g p (show TangentSpace I p from (0 : E)) := by
+  classical
+  rw [show expMap (I := I) g p (show TangentSpace I p from (0 : E)) = p from
+    expMap_zero (I := I) g p]
+  exact chartFlowSlice_zero_at_initial (I := I) (Φ := Φ) (p := p) hinit
+
+end Origin
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+end
+end Representation
+
+
+noncomputable section
+
+open Set Function Filter Metric Bundle Manifold
+open scoped Topology NNReal Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
+
+
+
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+open DifferentialGeometry.Geometry.Geodesic.Flow
+open DifferentialGeometry.Geometry.Operator
 
 section RescaledOrbit
 
@@ -34,13 +478,13 @@ variable [I.Boundaryless]
 
 def chartFlowOrbitRescaled (Φ : (E × E) × ℝ → E × E) (x₀ : E) (v : E) (t' : ℝ) :
     ℝ → E × E :=
-  fun s => rescaleChartOrbit (E := E) t' (Φ (((x₀, v) : E × E), t' * s))
+  fun s => ChartFlow.Rescaling.rescaleChartOrbit (E := E) t' (Φ (((x₀, v) : E × E), t' * s))
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartFlowOrbitRescaled_apply
     (Φ : (E × E) × ℝ → E × E) (x₀ v : E) (t' s : ℝ) :
     chartFlowOrbitRescaled (E := E) Φ x₀ v t' s =
-      rescaleChartOrbit (E := E) t' (Φ (((x₀, v) : E × E), t' * s)) := rfl
+      ChartFlow.Rescaling.rescaleChartOrbit (E := E) t' (Φ (((x₀, v) : E × E), t' * s)) := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma chartFlowOrbitRescaled_zero
@@ -62,7 +506,7 @@ lemma chartFlowOrbitRescaled_hasDerivAt_chartPhaseVF
         (chartFlowOrbitRescaled (E := E) Φ x₀ v t' s₀)) s₀ := by
   classical
   set c : ℝ → E × E := fun s => Φ (((x₀, v) : E × E), s) with hc_def
-  exact hasDerivAt_rescaled_orbit (I := I) (g := g) (α := p)
+  exact ChartFlow.Rescaling.hasDerivAt_rescaled_orbit (I := I) (g := g) (α := p)
     (c := c) (s₀ := s₀) (a := t') hd
 
 end RescaledOrbit
@@ -77,11 +521,11 @@ lemma chartPhaseVF_zero_section
     chartPhaseVF (I := I) g p
       ((extChartAt I p p, (0 : E)) : E × E) = (0, 0) := by
   classical
-  have hΓ : chartChristoffelContraction (I := I) g p (0 : E) (0 : E)
+  have hΓ : Geodesic.Equation.chartChristoffelContraction (I := I) g p (0 : E) (0 : E)
       (extChartAt I p p) = 0 :=
-    chartChristoffelContraction_zero_left (I := I) g p (0 : E)
+    Geodesic.Equation.chartChristoffelContraction_zero_left (I := I) g p (0 : E)
       (extChartAt I p p)
-  change ((0 : E), -chartChristoffelContraction (I := I) g p (0 : E) (0 : E)
+  change ((0 : E), -Geodesic.Equation.chartChristoffelContraction (I := I) g p (0 : E) (0 : E)
       (extChartAt I p p)) = (0, 0)
   rw [hΓ, neg_zero]
 
@@ -148,7 +592,7 @@ lemma chartFlow_zero_section_eventually_const
         (chartPhaseVFCutoff (I := I) g p ((extChartAt I p p, (0 : E)) : E × E) b
           (c₁ s)) s := by
     intro s hs
-    exact chartFlowOrbit_hasDerivAt_chartPhaseVF_of_isLocalFlow
+    exact ChartFlow.Orbit.chartFlowOrbit_hasDerivAt_chartPhaseVF_of_isLocalFlow
       (I := I) (g := g) (α := p)
       (z₀ := ((extChartAt I p p, (0 : E)) : E × E)) (b := b) (r := r) (ε := ε)
       (Φ := Φ) hΦ
@@ -162,7 +606,7 @@ lemma chartFlow_zero_section_eventually_const
         Metric.closedBall ((extChartAt I p p, (0 : E)) : E × E) b.rIn ⊆
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) := by
       refine Set.Subset.trans ?_ hb_sub
-      exact Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
+      exact _root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
     filter_upwards [hc₁_inner_eventually, hIoo_nhds] with s hsInner hsIoo
     refine ⟨?_, hball_sub_chart hsInner⟩
     have hcutoff_eq :
@@ -188,7 +632,7 @@ lemma chartFlow_zero_section_eventually_const
     rw [show c₂ s = ((extChartAt I p p, (0 : E)) : E × E) from rfl, hVF_zero]
     exact h0
   have heq : c₁ =ᶠ[𝓝 (0 : ℝ)] c₂ :=
-    chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := p)
+    ChartFlow.Orbit.chartPhaseVF_orbit_uniqueness (I := I) (g := g) (α := p)
       (c₁ := c₁) (c₂ := c₂)
       (z₀ := ((extChartAt I p p, (0 : E)) : E × E))
       hz₀_interior hc₁_zero hc₂_zero hc₁_deriv_ev hc₂_deriv_ev
@@ -200,24 +644,6 @@ end FlowZeroSectionConstancy
 section FlowAtZeroEval
 
 variable [I.Boundaryless] [CompleteSpace E]
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartFlow_zero_section_apply_eventually_eq_origin
-    {g : SmoothRiemannianMetric I M} {p : M}
-    {Φ : (E × E) × ℝ → E × E} {b : ContDiffBump
-      ((extChartAt I p p, (0 : E)) : E × E)} {r : ℝ≥0} {ε : ℝ}
-    (hΦ : DifferentialGeometry.Analysis.ODE.Flow.IsLocalFlow
-        (chartPhaseVFTime (I := I) g p (extChartAt I p p, (0 : E)) b)
-        (0 : ℝ) ((extChartAt I p p, (0 : E)) : E × E) r (-ε) ε Φ)
-    (hb_sub : Metric.closedBall ((extChartAt I p p, (0 : E)) : E × E) b.rOut ⊆
-        (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E))
-    (hr : 0 < r) (hε : 0 < ε) :
-    ∀ᶠ t' in 𝓝 (0 : ℝ),
-      Φ (((extChartAt I p p, (0 : E)) : E × E), t') =
-        ((extChartAt I p p, (0 : E)) : E × E) :=
-  chartFlow_zero_section_eventually_const (I := I) (g := g) (p := p)
-    (Φ := Φ) (b := b) (r := r) (ε := ε) hΦ hb_sub hr hε
 
 end FlowAtZeroEval
 
@@ -404,9 +830,9 @@ theorem expMap_contMDiffAt_zero_of_chartFlowGeodesicMatch
 
 end Headline
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero
 
 end

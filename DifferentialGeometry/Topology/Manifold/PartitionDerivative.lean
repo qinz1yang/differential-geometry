@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold BigOperators
@@ -27,13 +31,6 @@ private theorem sum_differentiable_derivative (s : Finset ι) {f : ι → M → 
     · simp only [Finset.sum_insert hi]
       rw [mvfderiv_fun_add hi' hd, he]
 
-private theorem mvfderiv_eq_zero_of_eventually_zero {f : M → ℝ} {x : M}
-    (hf : f =ᶠ[𝓝 x] fun _ ↦ 0) : mvfderiv I f x = 0 := by
-  ext v
-  change (show ℝ from mfderiv I 𝓘(ℝ) f x v) = 0
-  rw [hf.mfderiv_eq, mfderiv_const]
-  rfl
-
 private theorem weighted_differentiable_derivative
     (ρ : SmoothPartitionOfUnity ι I M) (g : ι → M → ℝ) (i : ι) (x : M)
     (hg : x ∈ tsupport (ρ i) → MDifferentiableAt I 𝓘(ℝ) (g i) x) :
@@ -51,10 +48,15 @@ private theorem weighted_differentiable_derivative
     have hprod : (fun y ↦ ρ i y * g i y) =ᶠ[𝓝 x] fun _ ↦ 0 := by
       filter_upwards [hρzero] with y hy
       simp only [hy, Pi.zero_apply, zero_mul]
+    have hzero (f : M → ℝ) (hf : f =ᶠ[𝓝 x] fun _ ↦ 0) : mvfderiv I f x = 0 := by
+      ext v
+      change (show ℝ from mfderiv I 𝓘(ℝ) f x v) = 0
+      rw [hf.mfderiv_eq, mfderiv_const]
+      rfl
     refine ⟨mdifferentiableAt_const.congr_of_eventuallyEq hprod, ?_⟩
     intro v
-    rw [mvfderiv_eq_zero_of_eventually_zero hprod,
-      mvfderiv_eq_zero_of_eventually_zero hρzero, image_eq_zero_of_notMem_tsupport hx]
+    rw [hzero (fun y ↦ ρ i y * g i y) hprod,
+      hzero (fun y ↦ ρ i y) hρzero, image_eq_zero_of_notMem_tsupport hx]
     simp
 
 theorem mvfderiv_partition_finsum
@@ -99,8 +101,12 @@ theorem mvfderiv_partition_finsum
       change i ∉ ρ.fintsupport x at hit
       rw [ρ.mem_fintsupport_iff] at hit
       exact hit
-    have hz := mvfderiv_eq_zero_of_eventually_zero (I := I)
-      (notMem_tsupport_iff_eventuallyEq.mp hx)
+    have hzero (f : M → ℝ) (hf : f =ᶠ[𝓝 x] fun _ ↦ 0) : mvfderiv I f x = 0 := by
+      ext v
+      change (show ℝ from mfderiv I 𝓘(ℝ) f x v) = 0
+      rw [hf.mfderiv_eq, mfderiv_const]
+      rfl
+    have hz := hzero (fun y ↦ ρ i y) (notMem_tsupport_iff_eventuallyEq.mp hx)
     exact hi (by simp only [hz, zero_apply, zero_mul])
   have hderiv : mvfderiv I (fun y ↦ ∑ᶠ i, ρ i y * g i y) x =
       mvfderiv I (fun y ↦ ∑ i ∈ t, ρ i y * g i y) x := by
@@ -144,8 +150,12 @@ theorem abs_mvfderiv_partition_finsum_le
       change i ∉ ρ.fintsupport x at hit
       rw [ρ.mem_fintsupport_iff] at hit
       exact hit
-    have hz := mvfderiv_eq_zero_of_eventually_zero (I := I)
-      (notMem_tsupport_iff_eventuallyEq.mp hx)
+    have hzero (f : M → ℝ) (hf : f =ᶠ[𝓝 x] fun _ ↦ 0) : mvfderiv I f x = 0 := by
+      ext v
+      change (show ℝ from mfderiv I 𝓘(ℝ) f x v) = 0
+      rw [hf.mfderiv_eq, mfderiv_const]
+      rfl
+    have hz := hzero (fun y ↦ ρ i y) (notMem_tsupport_iff_eventuallyEq.mp hx)
     exact hi (by simp only [hz, zero_apply, zero_mul])
   have hmainBound : |∑ᶠ i, ρ i x * mvfderiv I (g i) x v| ≤ L := by
     rw [finsum_eq_sum_of_support_subset _ hmain]

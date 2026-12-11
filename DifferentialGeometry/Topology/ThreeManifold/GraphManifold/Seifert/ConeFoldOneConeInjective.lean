@@ -1,22 +1,17 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeImage
+module
 
-/-!
-# Injectivity of the assembled cone fold on the triangle
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeImage
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5–§6). The map
-`foldE p` is injective on the whole triangle `T` of a one-cone shape (`foldE_injOn`), not only
-outside the Jordan core: by the image regions of `SF/ConeFoldOneConeImage.lean` the four branches
-have pairwise disjoint images, and each branch is injective on its part of `T`:
-* `cornerZero` on `R₂`: the modulus `G(η₀)` fixes the horocycle, along which the angle strictly
-  decreases (`cornerZero_injective`);
-* `cornerCone` on `R₁`: the modulus `coneRadial η₁` fixes the circle about `v₁` (or the vertex),
-  along which the angle strictly decreases (`cornerCone_injective`);
-* `bridgeTwo`: the two moduli fix `η₀, η₁`, hence the Fermi chart point on the side
-  `Re ζ ≤ 0` (`bridgeTwo_injective`);
-* `cornerInfW`: the modulus `outerProfile y` fixes the height, along which the angle strictly
-  increases (`cornerInfW_injective`).
-In every case the angles lie in `[0, π]`, so equal values of `e^{iA}` give equal angles.
--/
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Calculus.CircularArc
+public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
+
+public section
 
 set_option autoImplicit false
 
@@ -25,86 +20,9 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-theorem eq_of_exp_eq_of_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ) * I))
-    (ha : 0 ≤ a ∧ a ≤ Real.pi) (hb : 0 ≤ b ∧ b ≤ Real.pi) : a = b := by
-  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1 h
-  have hre : a = b + n * (2 * Real.pi) := by
-    have := congrArg Complex.im hn
-    simp at this
-    linarith
-  have hpi := Real.pi_pos
-  have hn0 : n = 0 := by
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with hlt | hgt
-    · have : (n : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hlt
-      nlinarith
-    · have : (1 : ℝ) ≤ n := by exact_mod_cast hgt
-      nlinarith
-  rw [hn0] at hre
-  simpa using hre
-
-theorem strictAntiOn_Icc_of_hasDerivAt {g : ℝ → ℝ} {a b : ℝ}
-    (h : ∀ s ∈ Icc a b, ∃ D < 0, HasDerivAt g D s) : StrictAntiOn g (Icc a b) := by
-  refine strictAntiOn_of_deriv_neg (convex_Icc a b) (fun s hs => ?_) (fun s hs => ?_)
-  · obtain ⟨D, -, hD⟩ := h s hs
-    exact hD.continuousAt.continuousWithinAt
-  · obtain ⟨D, hDn, hD⟩ := h s (interior_subset hs)
-    rw [hD.deriv]
-    exact hDn
-
-theorem strictMonoOn_Icc_of_hasDerivAt {g : ℝ → ℝ} {a b : ℝ}
-    (h : ∀ s ∈ Icc a b, ∃ D, 0 < D ∧ HasDerivAt g D s) : StrictMonoOn g (Icc a b) := by
-  refine strictMonoOn_of_deriv_pos (convex_Icc a b) (fun s hs => ?_) (fun s hs => ?_)
-  · obtain ⟨D, -, hD⟩ := h s hs
-    exact hD.continuousAt.continuousWithinAt
-  · obtain ⟨D, hDn, hD⟩ := h s (interior_subset hs)
-    rw [hD.deriv]
-    exact hDn
-
-theorem eq_zero_of_strictAntiOn {g : ℝ → ℝ} {t : ℝ}
-    (h : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D < 0, HasDerivAt g D s) (he : g 0 = g t) : t = 0 := by
-  have hm := strictAntiOn_Icc_of_hasDerivAt h
-  have h0 : (0 : ℝ) ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_left _ _, le_max_left _ _⟩
-  have ht : t ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_right _ _, le_max_right _ _⟩
-  exact (hm.injOn h0 ht he).symm
-
-theorem eq_zero_of_strictMonoOn {g : ℝ → ℝ} {t : ℝ}
-    (h : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D, 0 < D ∧ HasDerivAt g D s) (he : g 0 = g t) :
-    t = 0 := by
-  have hm := strictMonoOn_Icc_of_hasDerivAt h
-  have h0 : (0 : ℝ) ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_left _ _, le_max_left _ _⟩
-  have ht : t ∈ Icc (min 0 t) (max 0 t) := ⟨min_le_right _ _, le_max_right _ _⟩
-  exact (hm.injOn h0 ht he).symm
-
-theorem hasDerivAt_of_shift {g : ℝ → ℝ} {D s : ℝ} (h : HasDerivAt (fun u => g (s + u)) D 0) :
-    HasDerivAt g D s := by
-  have h' :=
-    (show HasDerivAt (fun u => g (s + u)) D (s - s) by rw [sub_self]; exact h).comp_sub_const s s
-  refine h'.congr_of_eventuallyEq (Eventually.of_forall fun v => ?_)
-  simp
-
-theorem mem_Icc_minmax {a b s : ℝ} (hs : s ∈ Icc (min 0 (b - a)) (max 0 (b - a))) :
-    min a b ≤ a + s ∧ a + s ≤ max a b := by
-  obtain ⟨h1, h2⟩ := hs
-  constructor
-  · rcases le_total a b with h | h
-    · rw [min_eq_left h]
-      rw [min_eq_left (by linarith : (0 : ℝ) ≤ b - a)] at h1
-      linarith
-    · rw [min_eq_right h]
-      rw [min_eq_right (by linarith : b - a ≤ 0)] at h1
-      linarith
-  · rcases le_total a b with h | h
-    · rw [max_eq_right h]
-      rw [max_eq_right (by linarith : (0 : ℝ) ≤ b - a)] at h2
-      linarith
-    · rw [max_eq_left h]
-      rw [max_eq_left (by linarith : b - a ≤ 0)] at h2
-      linarith
-
-/-! ### Horocycles at the cusp `0` -/
+export Complex (eq_of_exp_eq_of_mem)
 
 theorem horoCurve_add {z : ℂ} (hz : 0 < z.im) (s u : ℝ) :
     horoCurve (horoCurve z s) u = horoCurve z (s + u) := by
@@ -128,12 +46,12 @@ theorem horoX_eq (z : ℂ) : horoX z = -z.re / (4 * normSq z) := by
   rw [normSq_apply] at hn
   field_simp
 
-theorem neg_inv_four_im {z : ℂ} (hz : 0 < z.im) :
-    (-1 / (4 * z)).im = 1 / (4 * cuspZeroHeight z) := by
+private theorem neg_inv_four_im {z : ℂ} (hz : 0 < z.im) :
+    (-1 / (4 * z)).im = 1 / (4 * Geometry.Hyperbolic.cuspZeroHeight z) := by
   have hz0 : z ≠ 0 := fun h => by rw [h] at hz; simp at hz
   have hn : normSq z ≠ 0 := normSq_eq_zero.not.2 hz0
   simp only [div_im, normSq_mul]
-  simp [normSq_apply, cuspZeroHeight]
+  simp [normSq_apply, Geometry.Hyperbolic.cuspZeroHeight]
   rw [normSq_apply] at hn
   field_simp
 
@@ -146,7 +64,7 @@ theorem neg_inv_four_horoCurve {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
   ring
 
 theorem eq_horoCurve {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
-    (hη : cuspZeroHeight z = cuspZeroHeight z') :
+    (hη : Geometry.Hyperbolic.cuspZeroHeight z = Geometry.Hyperbolic.cuspZeroHeight z') :
     z' = horoCurve z (horoX z' - horoX z) := by
   have hz0 : z ≠ 0 := fun h => by rw [h] at hz; simp at hz
   have hz0' : z' ≠ 0 := fun h => by rw [h] at hz'; simp at hz'
@@ -167,11 +85,6 @@ theorem eq_horoCurve {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
   have := (mul_eq_zero.1 this).resolve_left (by norm_num)
   linear_combination -this
 
-theorem cuspZeroHeight_horoCurve' {z : ℂ} (hz : 0 < z.im) (t : ℝ) :
-    cuspZeroHeight (horoCurve z t) = cuspZeroHeight z := cuspZeroHeight_horoCurve hz t
-
-/-! ### Circles about `v₁` -/
-
 theorem circleCurve_add (v ω₀ : ℂ) (s u : ℝ) :
     circleCurve v (ω₀ * exp ((s : ℂ) * I)) u = circleCurve v ω₀ (s + u) := by
   unfold circleCurve
@@ -179,20 +92,12 @@ theorem circleCurve_add (v ω₀ : ℂ) (s u : ℝ) :
   push_cast
   ring_nf
 
-theorem coneDisc_injOn {v z z' : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hz' : 0 < z'.im)
-    (h : coneDisc v z = coneDisc v z') : z = z' := by
-  have e := mul_one_sub_coneDisc hv hz
-  have e' := mul_one_sub_coneDisc hv hz'
-  rw [h] at e
-  have h1 : 1 - coneDisc v z' ≠ 0 := one_sub_ne_of_norm_lt (norm_coneDisc_lt_one hv hz')
-  exact mul_right_cancel₀ h1 (e.trans e'.symm)
-
 theorem strictMonoOn_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K : ℝ} (hab : a < b) (hy₁ : 0 < y₁)
     (hK : 0 < K) : StrictMonoOn (coneRadial p a b y₁ K) (Ici y₁) := by
   refine strictMonoOn_of_deriv_pos (convex_Ici y₁) (fun η hη => ?_) (fun η hη => ?_)
   · have hη0 : 0 < η := lt_of_lt_of_le hy₁ hη
     have hd : η + y₁ ≠ 0 := by linarith
-    have hτ := (contDiff_coneStep a b).continuous.continuousAt (x := η)
+    have hτ := (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).continuous.continuousAt (x := η)
     have hG := (contDiff_coneProfile hK).continuous.continuousAt (x := η)
     have hq : ContinuousAt (fun s : ℝ => (s - y₁) / (s + y₁)) η :=
       (continuousAt_id.sub continuousAt_const).div (continuousAt_id.add continuousAt_const) hd
@@ -211,7 +116,7 @@ theorem coneRadial_vertex (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos �
     (h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂) {p : ℕ} (hp : 1 ≤ p) :
     coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK σ.vertexOne.im = 0 := by
   unfold coneRadial
-  rw [coneStep_eq_zero (σ.foldA₁_lt_foldB₁ h₁ h₂) (σ.vertexOne_im_lt_foldA₁ h₁ h₂).le]
+  rw [timeCutoff_eq_zero_of_le (σ.foldA₁_lt_foldB₁ h₁ h₂) (σ.vertexOne_im_lt_foldA₁ h₁ h₂).le]
   simp [zero_pow (by omega : p ≠ 0)]
 
 theorem disc_facts {w : ℂ} (hw : 0 < w.im) {r ψ : ℝ} (hr : 0 < r)
@@ -254,8 +159,8 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   have hK := σ.constK_pos
   have hAB := σ.foldA₁_lt_foldB₁ h₁ h₂
   have hφ := σ.foldPhiA_lt_foldPhiB h₁ h₂
-  have hge : σ.vertexOne.im ≤ σ.etaOne z := coneHeight_ge hv hz.1
-  have hge' : σ.vertexOne.im ≤ σ.etaOne z' := coneHeight_ge hv hz'.1
+  have hge : σ.vertexOne.im ≤ σ.etaOne z := Geometry.Hyperbolic.le_coneHeight hv hz.1
+  have hge' : σ.vertexOne.im ≤ σ.etaOne z' := Geometry.Hyperbolic.le_coneHeight hv hz'.1
   set S := coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK with hSdef
   have hS0 : 0 ≤ S (σ.etaOne z) := (σ.coneRadial_lt_foldH hp hge h1).1
   have hS0' : 0 ≤ S (σ.etaOne z') := (σ.coneRadial_lt_foldH hp hge' h1').1
@@ -272,14 +177,14 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   by_cases hzv : z = σ.vertexOne
   · subst hzv
     by_contra hne
-    have := coneHeight_gt hv hz'.1 (Ne.symm hne)
+    have := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz'.1 (Ne.symm hne)
     change σ.vertexOne.im < σ.etaOne z' at this
     rw [← hη, σ.etaOne_vertexOne] at this
     linarith
   have hzv' : z' ≠ σ.vertexOne := by
     intro h'
     apply hzv
-    have := coneHeight_gt hv hz.1 hzv
+    have := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz.1 hzv
     change σ.vertexOne.im < σ.etaOne z at this
     rw [hη, h', σ.etaOne_vertexOne] at this
     linarith
@@ -288,7 +193,7 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   have hz1' := σ.mem_domOne_of_mem_triangle hz' hzv'
   have hz2' := σ.mem_domTwo_of_mem_triangle hz' hzv'
   have hSpos : 0 < S (σ.etaOne z) := by
-    have hlt : σ.vertexOne.im < σ.etaOne z := coneHeight_gt hv hz.1 hzv
+    have hlt : σ.vertexOne.im < σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz.1 hzv
     have := hmono (Set.mem_Ici.2 le_rfl) hge hlt
     rw [σ.coneRadial_vertex h₁ h₂ hp] at this
     exact this
@@ -311,7 +216,7 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   set φ' := discAngle (σ.discOne z') with hφ'def
   set r := ‖w₁‖ with hr
   have hr0 : 0 < r := norm_pos_iff.2 (σ.discOne_ne_zero hz1)
-  have hr1 : r < 1 := norm_coneDisc_lt_one hv hz.1
+  have hr1 : r < 1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1
   have hnorm : ‖σ.discOne z'‖ = r := by
     rw [hr, σ.norm_discOne_eq hz.1, σ.norm_discOne_eq hz'.1, hη]
   have hpol := σ.discOne_polar hz1
@@ -319,7 +224,7 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   rw [hnorm] at hpol'
   set t := φ' - φ with ht
   have hz't : z' = circleCurve σ.vertexOne w₁ t := by
-    apply coneDisc_injOn hv hz'.1 (circleCurve_im_pos hv hr1 t)
+    apply DifferentialGeometry.Geometry.Hyperbolic.coneDisc_injOn hv hz'.1 (circleCurve_im_pos hv hr1 t)
     change σ.discOne z' = _
     rw [coneDisc_circleCurve hv hr1 t, hpol', ← hφ'def]
     conv_rhs => rw [hω, hpol, ← hω, ← hr, ← hφdef]
@@ -334,11 +239,11 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
       HasDerivAt (fun u => σ.angleCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB
         (circleCurve σ.vertexOne w₁ u)) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := circleCurve σ.vertexOne w₁ s with hwdef
     have hwim : 0 < w.im := circleCurve_im_pos hv hr1 s
     have hwd : σ.discOne w = (r : ℂ) * exp (((φ + s : ℝ) : ℂ) * I) := by
-      change coneDisc σ.vertexOne w = _
+      change Geometry.Hyperbolic.coneDisc σ.vertexOne w = _
       rw [hwdef, coneDisc_circleCurve hv hr1 s]
       conv_lhs => rw [hω, hpol, ← hω, ← hr, ← hφdef]
       rw [mul_assoc, ← Complex.exp_add]
@@ -349,18 +254,16 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
       (by linarith [le_min hφm.1 hφm'.1]) (by linarith [max_le hφm.2 hφm'.2])
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleCone hθ hp σ.foldA₁ σ.foldB₁ hφ hw1 hw2
       (σ.angleTwoCone_le_angleOneCone hθ hw1 hw2 hwo hwt)
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     rw [hwdef, coneDisc_circleCurve hv hr1 s]
     simp only [circleCurve_add]
   have hc0 : circleCurve σ.vertexOne w₁ 0 = z := circleCurve_zero hv hz.1
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictAntiOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_neg hder ?_
     rw [← hz't, hc0]
     exact hAA
   rw [hz't, ht0, hc0]
-
-/-! ### The wall-2 bridge -/
 
 theorem fermiChart_injOn {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
     (h : σ.fermiChart z = σ.fermiChart z') : z = z' := by
@@ -387,12 +290,12 @@ theorem bridgeTwo_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tri
   have hK := σ.constK_pos
   have hz2 := σ.mem_domTwo_of_mem_triangle hz hzv
   have hz2' := σ.mem_domTwo_of_mem_triangle hz' hzv'
-  have hη₀ : cuspZeroHeight z = cuspZeroHeight z' := by
+  have hη₀ : Geometry.Hyperbolic.cuspZeroHeight z = Geometry.Hyperbolic.cuspZeroHeight z' := by
     have e1 := σ.norm_bridgeTwo_sub hθ hz2
     have e2 := σ.norm_bridgeTwo_sub hθ hz2'
     rw [heq, e2] at e1
-    exact (strictMonoOn_coneProfile hK).injOn (cuspZeroHeight_pos hz.1).le
-      (cuspZeroHeight_pos hz'.1).le e1.symm
+    exact (strictMonoOn_coneProfile hK).injOn (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).le
+      (Geometry.Hyperbolic.cuspZeroHeight_pos hz'.1).le e1.symm
   have hη₁ : σ.etaOne z = σ.etaOne z' := by
     have e1 := σ.norm_bridgeTwo_add hθ hz2
     have e2 := σ.norm_bridgeTwo_add hθ hz2'
@@ -400,7 +303,7 @@ theorem bridgeTwo_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tri
     exact (strictMonoOn_coneProfile hK).injOn (σ.etaOne_pos hz.1).le (σ.etaOne_pos hz'.1).le
       e1.symm
   have key : ∀ w : ℂ, 0 < w.im → (σ.fermiChart w).im *
-      (σ.etaOne w ^ 2 + σ.vertexOne.im ^ 2 - σ.tOne * σ.etaOne w * cuspZeroHeight w) =
+      (σ.etaOne w ^ 2 + σ.vertexOne.im ^ 2 - σ.tOne * σ.etaOne w * Geometry.Hyperbolic.cuspZeroHeight w) =
         Real.sqrt σ.constK * σ.etaOne w := by
     intro w hw
     have I0 := σ.sqrt_constK_mul_normSq_fermiChart hθ hw
@@ -411,7 +314,7 @@ theorem bridgeTwo_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tri
   have k1 := key z hz.1
   have k2 := key z' hz'.1
   rw [← hη₀, ← hη₁] at k2
-  set c := σ.etaOne z ^ 2 + σ.vertexOne.im ^ 2 - σ.tOne * σ.etaOne z * cuspZeroHeight z
+  set c := σ.etaOne z ^ 2 + σ.vertexOne.im ^ 2 - σ.tOne * σ.etaOne z * Geometry.Hyperbolic.cuspZeroHeight z
   have hpos : 0 < Real.sqrt σ.constK * σ.etaOne z := mul_pos σ.sqrt_constK_pos (σ.etaOne_pos hz.1)
   have hc : c ≠ 0 := by
     intro h0
@@ -449,15 +352,13 @@ theorem bridgeTwo_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tri
     · linarith
   exact σ.fermiChart_injOn hz.1 hz'.1 (Complex.ext hXe hY)
 
-/-! ### The corner at `∞` -/
-
 theorem mem_domOne_of_re_ne {w : ℂ} (hw : 0 < w.im) (hx : w.re ≠ σ.width) : w ∈ σ.domOne := by
   refine ⟨hw, ?_⟩
-  have hN := normSq_sub_conj_pos σ.vertexOne_im_pos hw
+  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hw
   have h := σ.im_coneDisc_vertexOne_mul w
   have hi : (σ.discOne w).im ≠ 0 := by
     intro h0
-    change (coneDisc σ.vertexOne w).im = 0 at h0
+    change (Geometry.Hyperbolic.coneDisc σ.vertexOne w).im = 0 at h0
     rw [h0, zero_mul] at h
     simp only [wallSide] at h
     have hv := σ.vertexOne_im_pos
@@ -475,14 +376,14 @@ theorem mem_domOne_of_im_gt {w : ℂ} (hw : σ.vertexOne.im < w.im) : w ∈ σ.d
   have hw0 : 0 < w.im := lt_trans σ.vertexOne_im_pos hw
   by_cases hx : w.re = σ.width
   · refine ⟨hw0, ?_⟩
-    have hN := normSq_sub_conj_pos σ.vertexOne_im_pos hw0
-    have h := coneDisc_re_mul σ.vertexOne w
+    have hN := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hw0
+    have h := Geometry.Hyperbolic.re_coneDisc_mul_normSq σ.vertexOne w
     rw [hx, vertexOne_re, sub_self] at h
-    have : 0 < (coneDisc σ.vertexOne w).re * normSq (w - conj σ.vertexOne) := by
+    have : 0 < (Geometry.Hyperbolic.coneDisc σ.vertexOne w).re * normSq (w - conj σ.vertexOne) := by
       rw [h]; nlinarith [σ.vertexOne_im_pos]
     have hre := pos_of_mul_pos_left this hN.le
-    change 0 < ‖coneDisc σ.vertexOne w‖ + (coneDisc σ.vertexOne w).re
-    linarith [norm_nonneg (coneDisc σ.vertexOne w)]
+    change 0 < ‖Geometry.Hyperbolic.coneDisc σ.vertexOne w‖ + (Geometry.Hyperbolic.coneDisc σ.vertexOne w).re
+    linarith [norm_nonneg (Geometry.Hyperbolic.coneDisc σ.vertexOne w)]
   · exact σ.mem_domOne_of_re_ne hw0 hx
 
 theorem re_lt_width_of_im_le {z : ℂ} (hz : z ∈ σ.triangle) (hzv : z ≠ σ.vertexOne)
@@ -542,7 +443,7 @@ theorem cornerInfW_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tr
   have hder : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D, 0 < D ∧
       HasDerivAt (fun u : ℝ => σ.angleInfW σ.blendWeight (z + (u : ℂ))) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := z + (s : ℂ) with hwdef
     have hwim : w.im = z.im := by simp [hwdef]
     have hwre : w.re = z.re + s := by simp [hwdef]
@@ -563,17 +464,16 @@ theorem cornerInfW_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tr
     obtain ⟨d, hd, hdd⟩ := σ.exists_hasDerivAt_blendWeight hw1.1 hwv (fun h => absurd hθ h) hx0 hxW
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleInfW hw1 hdd hd (σ.blendWeight_nonneg w)
       (σ.blendWeight_le_one w)
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     simp only [hwdef]
     push_cast
     ring_nf
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictMonoOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_pos hder ?_
     simp only [ofReal_zero, add_zero, ← hz't]
     exact hAA
   rw [hz't, ht0, ofReal_zero, add_zero]
-
 
 theorem wallSide_two_eq_horoX (hθ : σ.θ₂ = 0) (z : ℂ) :
     σ.wallSide 2 z = normSq z * (1 + 2 * horoX z) := by
@@ -602,7 +502,7 @@ theorem horoX_mem_of_mem_triangle (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.
     linarith
 
 theorem mem_triangle_of_horo (hθ : σ.θ₂ = 0) {w : ℂ} (hw : 0 < w.im) (hX0 : -1 / 2 ≤ horoX w)
-    (hX1 : horoX w ≤ 0) (hη : cuspZeroHeight w < 2 * σ.width) : w ∈ σ.triangle := by
+    (hX1 : horoX w ≤ 0) (hη : Geometry.Hyperbolic.cuspZeroHeight w < 2 * σ.width) : w ∈ σ.triangle := by
   have hw0 : w ≠ 0 := fun h => by rw [h] at hw; simp at hw
   have hn : 0 < normSq w := normSq_pos.2 hw0
   have hx : 0 ≤ w.re := by
@@ -615,11 +515,11 @@ theorem mem_triangle_of_horo (hθ : σ.θ₂ = 0) {w : ℂ} (hw : 0 < w.im) (hX0
   fin_cases i
   · exact hx
   · change 0 ≤ σ.width - w.re
-    have h1 : w.re ^ 2 + w.im ^ 2 = cuspZeroHeight w * w.im := by
-      rw [cuspZeroHeight, div_mul_cancel₀ _ hw.ne', normSq_apply]; ring
-    have h2 : (2 * w.re) ^ 2 ≤ cuspZeroHeight w ^ 2 := by
-      nlinarith [sq_nonneg (2 * w.im - cuspZeroHeight w)]
-    have h3 := (pow_le_pow_iff_left₀ (by positivity) (cuspZeroHeight_pos hw).le two_ne_zero).1 h2
+    have h1 : w.re ^ 2 + w.im ^ 2 = Geometry.Hyperbolic.cuspZeroHeight w * w.im := by
+      rw [Geometry.Hyperbolic.cuspZeroHeight, div_mul_cancel₀ _ hw.ne', normSq_apply]; ring
+    have h2 : (2 * w.re) ^ 2 ≤ Geometry.Hyperbolic.cuspZeroHeight w ^ 2 := by
+      nlinarith [sq_nonneg (2 * w.im - Geometry.Hyperbolic.cuspZeroHeight w)]
+    have h3 := (pow_le_pow_iff_left₀ (by positivity) (Geometry.Hyperbolic.cuspZeroHeight_pos hw).le two_ne_zero).1 h2
     linarith
   · change 0 ≤ σ.wallSide 2 w
     rw [σ.wallSide_two_eq_horoX hθ]
@@ -633,21 +533,21 @@ theorem two_width_gt_foldH (hθ : σ.θ₂ = 0) : σ.foldH < 2 * σ.width := by
   linarith
 
 theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
-    {z z' : ℂ} (hz : z ∈ σ.triangle) (hz' : z' ∈ σ.triangle) (h0 : cuspZeroHeight z < σ.foldH)
-    (h0' : cuspZeroHeight z' < σ.foldH)
+    {z z' : ℂ} (hz : z ∈ σ.triangle) (hz' : z' ∈ σ.triangle) (h0 : Geometry.Hyperbolic.cuspZeroHeight z < σ.foldH)
+    (h0' : Geometry.Hyperbolic.cuspZeroHeight z' < σ.foldH)
     (heq : σ.cornerZero σ.foldA₀ σ.foldB₀ z = σ.cornerZero σ.foldA₀ σ.foldB₀ z') : z = z' := by
   have hK := σ.constK_pos
-  have hG : coneProfile σ.constK (cuspZeroHeight z) = coneProfile σ.constK (cuspZeroHeight z') := by
+  have hG : coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) = coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z') := by
     have h1 : ‖σ.cornerZero σ.foldA₀ σ.foldB₀ z - 3 / 2‖ =
-        coneProfile σ.constK (cuspZeroHeight z) := by
+        coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) := by
       rw [cornerZero, add_sub_cancel_left, norm_ofReal_mul_exp _ _ (σ.holeModulus_pos z).le]
     have h2 : ‖σ.cornerZero σ.foldA₀ σ.foldB₀ z' - 3 / 2‖ =
-        coneProfile σ.constK (cuspZeroHeight z') := by
+        coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z') := by
       rw [cornerZero, add_sub_cancel_left, norm_ofReal_mul_exp _ _ (σ.holeModulus_pos z').le]
     rw [← h1, ← h2, heq]
-  have hη : cuspZeroHeight z = cuspZeroHeight z' :=
-    (strictMonoOn_coneProfile hK).injOn (cuspZeroHeight_pos hz.1).le
-      (cuspZeroHeight_pos hz'.1).le hG
+  have hη : Geometry.Hyperbolic.cuspZeroHeight z = Geometry.Hyperbolic.cuspZeroHeight z' :=
+    (strictMonoOn_coneProfile hK).injOn (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).le
+      (Geometry.Hyperbolic.cuspZeroHeight_pos hz'.1).le hG
   have hzv := σ.ne_vertexOne_of_cuspZeroHeight_le hθ h₁ h0.le
   have hzv' := σ.ne_vertexOne_of_cuspZeroHeight_le hθ h₁ h0'.le
   have hA := σ.angleHole_mem hθ σ.foldA₀ σ.foldB₀ (σ.mem_domTwo_of_mem_triangle hz hzv)
@@ -658,7 +558,7 @@ theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
       exp ((σ.angleHole σ.foldA₀ σ.foldB₀ z' : ℂ) * I) := by
     have h3 := heq
     rw [cornerZero, cornerZero, hη] at h3
-    have hG0 : ((coneProfile σ.constK (cuspZeroHeight z') : ℝ) : ℂ) ≠ 0 :=
+    have hG0 : ((coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z') : ℝ) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.2 (σ.holeModulus_pos z').ne'
     exact mul_left_cancel₀ hG0 (add_left_cancel h3)
   have hAA := eq_of_exp_eq_of_mem hexp hA hA'
@@ -669,11 +569,11 @@ theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   have hder : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D < 0,
       HasDerivAt (fun u => σ.angleHole σ.foldA₀ σ.foldB₀ (horoCurve z u)) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := horoCurve z s with hwdef
     have hwim : 0 < w.im := horoCurve_im_pos hz.1 s
     have hwX : horoX w = horoX z + s := horoX_horoCurve hz.1 s
-    have hwη : cuspZeroHeight w = cuspZeroHeight z := cuspZeroHeight_horoCurve hz.1 s
+    have hwη : Geometry.Hyperbolic.cuspZeroHeight w = Geometry.Hyperbolic.cuspZeroHeight z := cuspZeroHeight_horoCurve hz.1 s
     have hwT : w ∈ σ.triangle := σ.mem_triangle_of_horo hθ hwim
       (by rw [hwX]; linarith [min_le_iff.1 (le_refl (min (horoX z) (horoX z'))),
         le_min hX.1 hX'.1])
@@ -684,16 +584,14 @@ theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleHole hθ σ.foldA₀_lt_foldB₀ hw2
       (σ.angleZeroHole_le_angleTwoHole hθ hw2 (σ.re_nonneg_of_triangle hwT)
         (σ.wallTwo_nonneg_of_mem_triangle hwT))
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     simp only [hwdef, horoCurve_add hz.1]
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictAntiOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_neg hder ?_
     simp only [horoCurve_zero, ← hz't]
     exact hAA
   rw [hz't, ht0, horoCurve_zero]
-
-/-! ### Injectivity of `foldE` on the triangle -/
 
 section Inj
 
@@ -702,16 +600,16 @@ variable (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.c
 include hθ h₁ in
 theorem foldE_cases {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi) {z : ℂ}
     (hz : z ∈ σ.triangle) :
-    (cuspZeroHeight z < σ.foldH ∧ ‖σ.foldE p z - 3 / 2‖ < coneProfile σ.constK σ.foldH) ∨
-    (σ.foldH ≤ cuspZeroHeight z ∧ σ.etaOne z < σ.foldH ∧
+    (Geometry.Hyperbolic.cuspZeroHeight z < σ.foldH ∧ ‖σ.foldE p z - 3 / 2‖ < coneProfile σ.constK σ.foldH) ∨
+    (σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z ∧ σ.etaOne z < σ.foldH ∧
       ‖σ.foldE p z + 3 / 2‖ < coneProfile σ.constK σ.foldH) ∨
-    (σ.foldH ≤ cuspZeroHeight z ∧ σ.foldH ≤ σ.etaOne z ∧ |σ.sinhN z| < 1 / 10 ∧
+    (σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z ∧ σ.foldH ≤ σ.etaOne z ∧ |σ.sinhN z| < 1 / 10 ∧
       coneProfile σ.constK σ.foldH ≤ ‖σ.foldE p z - 3 / 2‖ ∧
       coneProfile σ.constK σ.foldH ≤ ‖σ.foldE p z + 3 / 2‖ ∧ ‖σ.foldE p z‖ < 2) ∨
-    (σ.foldH ≤ cuspZeroHeight z ∧ σ.foldH ≤ σ.etaOne z ∧ 1 / 10 ≤ |σ.sinhN z| ∧
+    (σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z ∧ σ.foldH ≤ σ.etaOne z ∧ 1 / 10 ≤ |σ.sinhN z| ∧
       coneProfile σ.constK σ.foldH ≤ ‖σ.foldE p z - 3 / 2‖ ∧
       coneProfile σ.constK σ.foldH ≤ ‖σ.foldE p z + 3 / 2‖ ∧ 2 < ‖σ.foldE p z‖) := by
-  rcases lt_or_ge (cuspZeroHeight z) σ.foldH with h0 | h0
+  rcases lt_or_ge (Geometry.Hyperbolic.cuspZeroHeight z) σ.foldH with h0 | h0
   · obtain ⟨e, hlt, -⟩ := σ.foldE_image_zero hθ h₁ (p := p) hz h0
     exact Or.inl ⟨h0, e ▸ hlt⟩
   rcases lt_or_ge (σ.etaOne z) σ.foldH with h1 | h1
@@ -777,13 +675,13 @@ theorem foldE_mem_target {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi
   have hK := σ.constK_pos
   have hG := σ.coneProfile_foldH_lt
   have hG' := σ.half_lt_coneProfile_foldH
-  rcases lt_or_ge (cuspZeroHeight z) σ.foldH with h0 | h0
+  rcases lt_or_ge (Geometry.Hyperbolic.cuspZeroHeight z) σ.foldH with h0 | h0
   · obtain ⟨e, hlt, him⟩ := σ.foldE_image_zero hθ h₁ (p := p) hz h0
     refine ⟨?_, him, ?_⟩
     · have := norm_le_norm_add_norm_sub' (σ.foldE p z) (3 / 2)
       have h3 : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by norm_num
       linarith
-    · rw [e]; exact half_lt_coneProfile hK (cuspZeroHeight_pos hz.1).ne'
+    · rw [e]; exact half_lt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).ne'
   rcases lt_or_ge (σ.etaOne z) σ.foldH with h1 | h1
   · obtain ⟨-, hlt, him⟩ := σ.foldE_image_cone hθ h₁ hp hpθ hz h1
     refine ⟨?_, him, ?_⟩
@@ -798,7 +696,7 @@ theorem foldE_mem_target {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi
   rcases lt_or_ge |σ.sinhN z| (1 / 10) with hL | hL
   · obtain ⟨e1, -, -, -, hn, him⟩ := σ.foldE_image_lens hθ h₁ (p := p) hz h0 h1 hL
     have h3 : 1 / 2 < ‖σ.foldE p z - 3 / 2‖ := by
-      rw [e1]; exact half_lt_coneProfile hK (cuspZeroHeight_pos hz.1).ne'
+      rw [e1]; exact half_lt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).ne'
     exact ⟨by linarith, him, h3⟩
   · obtain ⟨e, -, -, him⟩ := σ.foldE_image_inf hθ h₁ (p := p) hz h0 h1 hL
     have h2 : 2 < ‖σ.foldE p z‖ := by
@@ -818,4 +716,4 @@ end Inj
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

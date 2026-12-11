@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
+
+public section
 
 open Set
 
@@ -62,7 +65,7 @@ theorem signLE_signVec_simplicialMap_cellDerived
   rw [hxsign]
   apply convexHull_min ?_ (convex_closedCell m τ)
     (simplicialMap_mem_convexHull_image (cellDerived l P) _ ⟨d, hd, hne, rfl⟩
-      (openSimplex_subset_convexHull _ hxs))
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs))
   intro y hy
   obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hy
   obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp hv

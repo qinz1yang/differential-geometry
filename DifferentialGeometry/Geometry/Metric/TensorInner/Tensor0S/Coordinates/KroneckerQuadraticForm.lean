@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+public section
 
 namespace Matrix
 
@@ -110,16 +114,6 @@ private lemma sum_fin_succ_fun₂ {R : Type*} [AddCommMonoid R] (s : ℕ)
   rw [sum_fin_succ_fun (s := s) (f := fun I => ∑ J, f I J)]
   exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun I _ =>
     sum_fin_succ_fun (s := s) (f := fun J => f (Fin.cons k I) J)
-
-omit [Fintype Idx] [DecidableEq Idx] in
-private lemma prod_fin_succ_Q (s : ℕ) (Q : Idx → Idx → ℝ)
-    (k l : Idx) (I J : Fin s → Idx) :
-    (∏ a : Fin (s + 1),
-        Q ((Fin.cons k I : Fin (s + 1) → Idx) a)
-          ((Fin.cons l J : Fin (s + 1) → Idx) a))
-      = Q k l * ∏ a : Fin s, Q (I a) (J a) := by
-  rw [Fin.prod_univ_succ]
-  simp
 
 private lemma diag_pairing {ι : Type*} [Fintype ι] [DecidableEq ι]
     (α : ℝ) (G : ι → ι → ℝ) :
@@ -313,7 +307,12 @@ theorem quadForm_id_le_pow
         refine Finset.sum_congr rfl fun I _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun J _ => ?_
-        rw [prod_fin_succ_Q s Q k l I J]
+        rw [show (∏ a : Fin (s + 1),
+            Q ((Fin.cons k I : Fin (s + 1) → Idx) a)
+              ((Fin.cons l J : Fin (s + 1) → Idx) a))
+          = Q k l * ∏ a : Fin s, Q (I a) (J a) by
+          rw [Fin.prod_univ_succ]
+          simp]
         ring
       calc (1 / C) ^ (s + 1) * ∑ I0 : Fin (s + 1) → Idx, c I0 ^ 2
           = (1 / C) * ((1 / C) ^ s

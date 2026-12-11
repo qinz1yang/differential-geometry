@@ -1,153 +1,30 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
-import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+module
 
-/-!
-# Gluing along one seam
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
+public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
+public import DifferentialGeometry.Topology.VanKampen.OpenCover
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
 
-Chapter 6, K09, first tier. For a seam `j` of a torus presentation `G` of `W`, the open collar
-`seamCollar` (the target of `G.seam j`) is homotopy equivalent to the torus through the seam torus
-`seamTorus` (`t ↦ G.seam j (t, 0)`, the image of both sides of the pairing torus,
-`seamTorus_eq_cutMap`, `seamTorus_eq_cutMap_right`), so the seam torus is a π₁-isomorphism onto the
-collar (`bijective_seamTorusIn`). The sides `leftSide`, `rightSide` are the path components of the
-complement of the seam torus through the two halves of the collar; if `W` is connected they exhaust
-the complement (`compl_seamSurface_eq`), and the seam separates (`IsSeparating`, `isSeparating_iff`)
-when they are disjoint. Then the unions `leftRegion` and `rightRegion` of either side with the
-collar are path-connected open sets covering `W` and meeting exactly in the collar, and van Kampen
-identifies π₁ of `W` with the amalgamated product of the two regions over the collar
-(`seamVanKampen`). Base and factor maps of an amalgamated product with injective edge maps are
-injective (`Monoid.PushoutI.base_injective`, `of_injective`), so if the seam torus is π₁-injective
-into both regions at one basepoint, it is π₁-injective into `W` at every basepoint
-(`injective_seamTorus`) and both regions are π₁-injective (`injective_leftRegion`,
-`injective_rightRegion`). These open-cover statements are proved for arbitrary spaces first
-(`injective_fundamentalGroup_map_of_openCover`). For a closed presentation the seam torus is the
-torus of `toTorusDecomposition` (`toTorusDecomposition_torusInPrime_eq`), which is therefore
-incompressible when every seam separates with injective sides
-(`incompressible_toTorusDecomposition`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.VanKampen
 open scoped Manifold ContDiff Topology ContinuousMap
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section OpenCover
 variable {X : Type u} [TopologicalSpace X] {T : Type v} [TopologicalSpace T]
-
-private theorem mapOfEq_rfl {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    (f : C(Y, Z)) (y : Y) :
-    FundamentalGroup.mapOfEq f (rfl : f y = f y) = FundamentalGroup.map f y := by
-  ext p
-  rw [FundamentalGroup.mapOfEq_apply]
-  exact Path.Homotopic.Quotient.cast_rfl_rfl _
-
-theorem fundamentalGroupAmalgamation_injective (U V : Set X) (x : ↑(U ∩ V))
-    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
-    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
-    ∀ i, Function.Injective (fundamentalGroupAmalgamation U V x.1 x.2 i)
-  | false => by
-    change Function.Injective (FundamentalGroup.mapOfEq (interToLeft U V)
-      (rfl : interToLeft U V x = interToLeft U V x))
-    rw [mapOfEq_rfl]
-    exact hl
-  | true => by
-    change Function.Injective (FundamentalGroup.mapOfEq (interToRight U V)
-      (rfl : interToRight U V x = interToRight U V x))
-    rw [mapOfEq_rfl]
-    exact hr
-
-theorem fundamentalGroupEquivAmalgamatedProduct_of_false (U V : Set X) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U]
-    [PathConnectedSpace V] [PathConnectedSpace (↑(U ∩ V))]
-    (g : FundamentalGroup U (interToLeft U V x)) :
-    fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-        (Monoid.PushoutI.of (φ := fundamentalGroupAmalgamation U V x.1 x.2) false g) =
-      FundamentalGroup.map (subsetToAmbient U) (interToLeft U V x) g := by
-  have h := DFunLike.congr_fun
-    (fundamentalGroupEquivAmalgamatedProduct_comp_left U V hU hV hcover x.1 x.2) g
-  change _ = FundamentalGroup.mapOfEq (subsetToAmbient U)
-    (rfl : subsetToAmbient U (interToLeft U V x) = subsetToAmbient U (interToLeft U V x)) g at h
-  rw [mapOfEq_rfl] at h
-  exact h
-
-theorem fundamentalGroupEquivAmalgamatedProduct_of_true (U V : Set X) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U]
-    [PathConnectedSpace V] [PathConnectedSpace (↑(U ∩ V))]
-    (g : FundamentalGroup V (interToRight U V x)) :
-    fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-        (Monoid.PushoutI.of (φ := fundamentalGroupAmalgamation U V x.1 x.2) true g) =
-      FundamentalGroup.map (subsetToAmbient V) (interToRight U V x) g := by
-  have h := DFunLike.congr_fun
-    (fundamentalGroupEquivAmalgamatedProduct_comp_right U V hU hV hcover x.1 x.2) g
-  change _ = FundamentalGroup.mapOfEq (subsetToAmbient V)
-    (rfl : subsetToAmbient V (interToRight U V x) = subsetToAmbient V (interToRight U V x)) g at h
-  rw [mapOfEq_rfl] at h
-  exact h
-
-theorem fundamentalGroupEquivAmalgamatedProduct_base (U V : Set X) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U]
-    [PathConnectedSpace V] [PathConnectedSpace (↑(U ∩ V))]
-    (w : FundamentalGroup (↑(U ∩ V)) x) :
-    fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-        (Monoid.PushoutI.base (fundamentalGroupAmalgamation U V x.1 x.2) w) =
-      FundamentalGroup.map (subsetToAmbient (U ∩ V)) x w := by
-  rw [← Monoid.PushoutI.of_apply_eq_base _ false]
-  refine (fundamentalGroupEquivAmalgamatedProduct_of_false U V hU hV hcover x _).trans ?_
-  have h2 : fundamentalGroupAmalgamation U V x.1 x.2 false w =
-      FundamentalGroup.map (interToLeft U V) x w := by
-    change FundamentalGroup.mapOfEq (interToLeft U V)
-      (rfl : interToLeft U V x = interToLeft U V x) w = _
-    rw [mapOfEq_rfl]
-  rw [h2]
-  exact (DFunLike.congr_fun
-    (GC.Topology.fundamentalGroup_map_comp (interToLeft U V) (subsetToAmbient U) x) w).symm
-
-theorem injective_fundamentalGroup_map_inter (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))]
-    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
-    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient (U ∩ V)) x) := by
-  intro a b hab
-  apply Monoid.PushoutI.base_injective (fundamentalGroupAmalgamation_injective U V x hl hr)
-  apply (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2).injective
-  rw [fundamentalGroupEquivAmalgamatedProduct_base, fundamentalGroupEquivAmalgamatedProduct_base]
-  exact hab
-
-theorem injective_fundamentalGroup_map_left (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))]
-    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
-    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient U) (interToLeft U V x)) := by
-  intro a b hab
-  apply Monoid.PushoutI.of_injective (fundamentalGroupAmalgamation_injective U V x hl hr) false
-  apply (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2).injective
-  rw [fundamentalGroupEquivAmalgamatedProduct_of_false,
-    fundamentalGroupEquivAmalgamatedProduct_of_false]
-  exact hab
-
-theorem injective_fundamentalGroup_map_right (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = Set.univ) (x : ↑(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))]
-    (hl : Function.Injective (FundamentalGroup.map (interToLeft U V) x))
-    (hr : Function.Injective (FundamentalGroup.map (interToRight U V) x)) :
-    Function.Injective (FundamentalGroup.map (subsetToAmbient V) (interToRight U V x)) := by
-  intro a b hab
-  apply Monoid.PushoutI.of_injective (fundamentalGroupAmalgamation_injective U V x hl hr) true
-  apply (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2).injective
-  rw [fundamentalGroupEquivAmalgamatedProduct_of_true,
-    fundamentalGroupEquivAmalgamatedProduct_of_true]
-  exact hab
 
 private theorem injective_of_surjective_comp {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] (f : C(T, Y)) (g : C(Y, Z)) (t : T)
@@ -158,30 +35,15 @@ private theorem injective_of_surjective_comp {Y Z : Type*} [TopologicalSpace Y]
   obtain ⟨a', rfl⟩ := hf a
   obtain ⟨b', rfl⟩ := hf b
   have hab' : FundamentalGroup.map (g.comp f) t a' = FundamentalGroup.map (g.comp f) t b' := by
-    rw [GC.Topology.fundamentalGroup_map_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
     exact hab
   rw [h hab']
-
-theorem injective_fundamentalGroup_map_of_openCover (U V : Set X) (hU : IsOpen U)
-    (hV : IsOpen V) (hcover : U ∪ V = Set.univ) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))] (f : C(T, ↑(U ∩ V))) (t : T)
-    (hf : Function.Surjective (FundamentalGroup.map f t))
-    (hfU : Function.Injective (FundamentalGroup.map ((interToLeft U V).comp f) t))
-    (hfV : Function.Injective (FundamentalGroup.map ((interToRight U V).comp f) t)) :
-    Function.Injective (FundamentalGroup.map ((subsetToAmbient (U ∩ V)).comp f) t) := by
-  rw [GC.Topology.fundamentalGroup_map_comp]
-  exact (injective_fundamentalGroup_map_inter U V hU hV hcover (f t)
-    (injective_of_surjective_comp f _ t hf hfU) (injective_of_surjective_comp f _ t hf hfV)).comp
-    (GC.Topology.injective_inner_of_composite f (interToLeft U V) t hfU)
 
 end OpenCover
 
 section Collar
 
-private theorem zero_mem_signedCollarSource (t : Torus) : (t, (0 : ℝ)) ∈ signedCollarSource :=
-  ⟨by norm_num, by norm_num⟩
-
-private theorem mul_mem_signedCollarSource (τ : unitInterval) {p : Torus × ℝ}
+theorem mul_mem_signedCollarSource (τ : unitInterval) {p : Torus × ℝ}
     (hp : p ∈ signedCollarSource) : (p.1, (τ : ℝ) * p.2) ∈ signedCollarSource := by
   obtain ⟨h1, h2⟩ := hp
   have h0 := τ.2.1
@@ -191,7 +53,7 @@ private theorem mul_mem_signedCollarSource (τ : unitInterval) {p : Torus × ℝ
   · constructor <;> nlinarith
 
 def signedCollarCore : C(Torus, signedCollarSource) :=
-  ⟨fun t => ⟨(t, 0), zero_mem_signedCollarSource t⟩, by fun_prop⟩
+  ⟨fun t => ⟨(t, 0), DifferentialGeometry.Topology.ThreeManifold.zero_mem_signedCollarSource t⟩, by fun_prop⟩
 
 def signedCollarProjection : C(signedCollarSource, Torus) :=
   ⟨fun p => p.1.1, by fun_prop⟩
@@ -228,7 +90,7 @@ theorem isOpen_seamCollar : IsOpen (G.seamCollar j) := (G.seam j).open_target
 def seamTorus : C(Torus, W.Carrier) where
   toFun t := G.seam j (t, 0)
   continuous_toFun := (G.continuousOn_seam j).comp_continuous (by fun_prop)
-    fun t => G.mem_seam_source j (zero_mem_signedCollarSource t)
+    fun t => G.mem_seam_source j (DifferentialGeometry.Topology.ThreeManifold.zero_mem_signedCollarSource t)
 
 theorem seamTorus_apply (t : Torus) : G.seamTorus j t = G.seam j (t, 0) := rfl
 
@@ -243,7 +105,7 @@ theorem seamTorus_eq_cutMap_right (t : Torus) :
   rfl
 
 theorem seamTorus_mem_seamCollar (t : Torus) : G.seamTorus j t ∈ G.seamCollar j :=
-  (G.seam j).map_source' (G.mem_seam_source j (zero_mem_signedCollarSource t))
+  (G.seam j).map_source' (G.mem_seam_source j (DifferentialGeometry.Topology.ThreeManifold.zero_mem_signedCollarSource t))
 
 def seamTorusIn (S : Set W.Carrier) (hS : G.seamCollar j ⊆ S) : C(Torus, S) :=
   ⟨fun t => ⟨G.seamTorus j t, hS (G.seamTorus_mem_seamCollar j t)⟩,
@@ -259,7 +121,7 @@ theorem bijective_seamTorusIn (S : Set W.Carrier) (hS : S = G.seamCollar j) (t :
     ((Homeomorph.setCongr hS).toHomotopyEquiv.trans (G.seamCollarHomotopyEquiv j)) _
     (fun s => ?_) t
   change ((G.seam j).toPartialEquiv.symm (G.seam j (s, 0))).1 = s
-  rw [(G.seam j).toPartialEquiv.left_inv (G.mem_seam_source j (zero_mem_signedCollarSource s))]
+  rw [(G.seam j).toPartialEquiv.left_inv (G.mem_seam_source j (DifferentialGeometry.Topology.ThreeManifold.zero_mem_signedCollarSource s))]
 
 def seamSurface : Set W.Carrier := Set.range (G.seamTorus j)
 
@@ -273,23 +135,23 @@ private theorem snd_eq_zero_of_mem_seamSurface {p : Torus × ℝ} (hp : p ∈ si
     (h : G.seam j p ∈ G.seamSurface j) : p.2 = 0 := by
   obtain ⟨t, ht⟩ := h
   rw [← (G.seam j).toPartialEquiv.injOn
-    (G.mem_seam_source j (zero_mem_signedCollarSource t)) (G.mem_seam_source j hp) ht]
+    (G.mem_seam_source j (DifferentialGeometry.Topology.ThreeManifold.zero_mem_signedCollarSource t)) (G.mem_seam_source j hp) ht]
 
-private theorem prod_Ioo_subset {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
+theorem prod_univ_Ioo_subset_signedCollarSource {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
     (Set.univ : Set Torus) ×ˢ Set.Ioo a b ⊆ signedCollarSource :=
   fun _ hp => ⟨lt_of_le_of_lt ha hp.2.1, lt_of_lt_of_le hp.2.2 hb⟩
 
 private theorem isPathConnected_seam_image {a b : ℝ} (ha : -1 ≤ a) (hab : a < b)
     (hb : b ≤ 1) : IsPathConnected (G.seam j '' ((Set.univ : Set Torus) ×ˢ Set.Ioo a b)) :=
   (isPathConnected_univ.prod ((convex_Ioo a b).isPathConnected (Set.nonempty_Ioo.mpr hab))).image'
-    ((G.continuousOn_seam j).mono fun _ hp => G.mem_seam_source j (prod_Ioo_subset ha hb hp))
+    ((G.continuousOn_seam j).mono fun _ hp => G.mem_seam_source j (prod_univ_Ioo_subset_signedCollarSource ha hb hp))
 
 private theorem seam_image_subset_compl {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1)
     (h0 : (0 : ℝ) ∉ Set.Ioo a b) :
     G.seam j '' ((Set.univ : Set Torus) ×ˢ Set.Ioo a b) ⊆ (G.seamSurface j)ᶜ := by
   rintro _ ⟨p, hp, rfl⟩ hs
   apply h0
-  rw [← G.snd_eq_zero_of_mem_seamSurface j (prod_Ioo_subset ha hb hp) hs]
+  rw [← G.snd_eq_zero_of_mem_seamSurface j (prod_univ_Ioo_subset_signedCollarSource ha hb hp) hs]
   exact hp.2
 
 theorem isPathConnected_seamCollar : IsPathConnected (G.seamCollar j) := by
@@ -482,13 +344,13 @@ theorem injective_seamTorus [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t
     (hr : Function.Injective (FundamentalGroup.map (G.seamTorusToRight j) t₀)) (t : Torus) :
     Function.Injective (FundamentalGroup.map (G.seamTorus j) t) := by
   have := G.pathConnectedSpace_inter j h
-  rw [GC.Topology.injective_fundamentalGroup_map_iff (G.seamTorus j) t t₀]
+  rw [DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (G.seamTorus j) t t₀]
   have hinter := G.leftRegion_inter_rightRegion j h
-  exact injective_fundamentalGroup_map_of_openCover _ _ (G.isOpen_leftRegion j)
+  exact DifferentialGeometry.Topology.injective_fundamentalGroup_map_of_openCover _ _ (G.isOpen_leftRegion j)
     (G.isOpen_rightRegion j) (G.leftRegion_union_rightRegion j) (G.seamTorusIn j _ hinter.ge) t₀
     (G.bijective_seamTorusIn j _ hinter t₀).2 hl hr
 
-private theorem injective_inter_maps [ConnectedSpace W.Carrier] (h : G.IsSeparating j)
+private theorem injective_inter_maps (h : G.IsSeparating j)
     (t₀ : Torus) (hl : Function.Injective (FundamentalGroup.map (G.seamTorusToLeft j) t₀))
     (hr : Function.Injective (FundamentalGroup.map (G.seamTorusToRight j) t₀)) :
     Function.Injective (FundamentalGroup.map (interToLeft (G.leftRegion j) (G.rightRegion j))
@@ -507,7 +369,7 @@ theorem injective_leftRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (
       (FundamentalGroup.map (subsetToAmbient (G.leftRegion j)) (G.seamTorusToLeft j t₀)) := by
   have := G.pathConnectedSpace_inter j h
   have hi := G.injective_inter_maps j h t₀ hl hr
-  exact injective_fundamentalGroup_map_left _ _ (G.isOpen_leftRegion j) (G.isOpen_rightRegion j)
+  exact DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_left _ _ (G.isOpen_leftRegion j) (G.isOpen_rightRegion j)
     (G.leftRegion_union_rightRegion j) _ hi.1 hi.2
 
 theorem injective_rightRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t₀ : Torus)
@@ -517,11 +379,11 @@ theorem injective_rightRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) 
       (FundamentalGroup.map (subsetToAmbient (G.rightRegion j)) (G.seamTorusToRight j t₀)) := by
   have := G.pathConnectedSpace_inter j h
   have hi := G.injective_inter_maps j h t₀ hl hr
-  exact injective_fundamentalGroup_map_right _ _ (G.isOpen_leftRegion j)
+  exact DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_right _ _ (G.isOpen_leftRegion j)
     (G.isOpen_rightRegion j) (G.leftRegion_union_rightRegion j) _ hi.1 hi.2
 
 section Closed
-variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier P))
+variable {P : ConnectedClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier P))
 
 theorem toTorusDecomposition_torusInPrime_eq (i : Fin T.pairing.count) :
     T.toTorusDecomposition.reconstructionAtlas.torusInPrime T.toTorusDecomposition.reconstruction
@@ -537,14 +399,7 @@ theorem injective_torusInPrime (i : Fin T.pairing.count) (h : T.IsSeparating i) 
   rw [T.toTorusDecomposition_torusInPrime_eq i]
   exact T.injective_seamTorus i h t₀ hl hr x
 
-theorem incompressible_toTorusDecomposition (hsep : ∀ i, T.IsSeparating i)
-    (hl : ∀ i, Function.Injective (FundamentalGroup.map (T.seamTorusToLeft i) (1, 1)))
-    (hr : ∀ i, Function.Injective (FundamentalGroup.map (T.seamTorusToRight i) (1, 1))) :
-    T.toTorusDecomposition.reconstructionAtlas.Incompressible
-      T.toTorusDecomposition.reconstruction :=
-  fun i x => T.injective_torusInPrime i (hsep i) (1, 1) (hl i) (hr i) x
-
 end Closed
 
 end TorusPresentation
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

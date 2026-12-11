@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
+
+public section
 
 set_option autoImplicit false
 
@@ -19,9 +23,6 @@ variable
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
     [IsManifold J ∞ A] {m : ℕ∞} {f : B → A}
 
-/-- A smooth tangent field along an injective hypersurface with smooth normal
-charts extends to an ambient tangent field near each image point. The extension
-agrees with the original field at every image point in that neighborhood. -/
 theorem exists_local_ambientSection
     (C : SmoothEmbeddingRealNormalAtlas I J ∞ f) (hf : Injective f)
     (s : ∀ x, TangentSpace J (f x))
@@ -72,7 +73,7 @@ theorem exists_local_ambientSection
   have hl : ContMDiffOn J J.tangent (m : ℕ∞ω)
       (fun a ↦ (⟨a, l a⟩ : TangentBundle J A)) U := by
     intro a ha
-    rw [e.contMDiffWithinAt_section U ha.1.2]
+    rw [e.contMDiffWithinAt_section_iff U ha.1.2]
     have hgr : ContMDiffOn J 𝓘(ℝ, F) (m : ℕ∞ω) (fun b ↦ g (r b)) U :=
       hg.comp (hr.mono (fun _ hb ↦ hb.1.1.1)) (fun _ hb ↦ hb.2)
     apply (hgr a ha).congr

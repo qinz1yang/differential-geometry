@@ -1,24 +1,29 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
+module
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
+public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Basic
+
+public section
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_zero)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
-noncomputable section
+section
 set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.TensorField
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -65,14 +70,14 @@ theorem joint_riemannianFiberNormSq_cont
         (E := fun x : M =>
           TensorRSSpace r s I x →L[ℝ] TensorRSSpace r s I x →L[ℝ] ℝ)
         p.2
-        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM
           (I := I) (M := M) g₀ r s p.2))
       (K ×ˢ (Set.univ : Set M)) :=
-    ((tensorRSRiemannianInnerCLM_continuous
+    ((ChartTensor.Inner.tensorRSRiemannianInnerCLM_continuous
       (I := I) (M := M) g₀ r s).comp continuous_snd).continuousOn
   have happ : ContinuousOn
       (fun p : ℝ × M => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) p.2
-        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM
           (I := I) (M := M) g₀ r s p.2
           ((Φ p.1).toSection p.2) ((Φ p.1).toSection p.2)))
       (K ×ˢ (Set.univ : Set M)) :=
@@ -81,14 +86,14 @@ theorem joint_riemannianFiberNormSq_cont
       (F₃ := ℝ) (b := fun p : ℝ × M => p.2) hinner hv hv
   have hscalar : ContinuousOn
       (fun p : ℝ × M =>
-        DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+        DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM
           (I := I) (M := M) g₀ r s p.2
           ((Φ p.1).toSection p.2) ((Φ p.1).toSection p.2))
       (K ×ˢ (Set.univ : Set M)) := by
     intro p hp
     exact ((FiberBundle.continuousWithinAt_totalSpace ℝ
       (fun p : ℝ × M => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) p.2
-        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM
           (I := I) (M := M) g₀ r s p.2
           ((Φ p.1).toSection p.2) ((Φ p.1).toSection p.2)))).mp
       (happ p hp)).2
@@ -97,9 +102,9 @@ theorem joint_riemannianFiberNormSq_cont
   simp only
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise
     (I := I) (M := M) g₀ r s x ((Φ t).toSection x),
-    DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply]
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianInnerCLM_apply]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covGrad_iter_joint
@@ -115,15 +120,15 @@ theorem covGrad_iter_joint
       (I.prod 𝓘(ℝ, TensorRSModel r (s + i) ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r (s + i) ℝ E)
         (E := fun z : M => TensorRSSpace r (s + i) I z) p.1
-        ((iteratedCovGrad (I := I) g₀ r s i (Φ p.2)).toSection p.1))
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ p.2)).toSection p.1))
       ((Set.univ : Set M) ×ˢ S) := by
   induction i with
   | zero => exact hjoint
   | succ j ih =>
       exact covGrad_step_jointContMDiffOn (I := I) (M := M) g₀ r (s + j)
-        (fun t => iteratedCovGrad (I := I) g₀ r s j (Φ t)) S ih
+        (fun t => DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j (Φ t)) S ih
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem joint_jet_riemannianFiberNormSq
@@ -138,10 +143,10 @@ theorem joint_jet_riemannianFiberNormSq
       ((Set.univ : Set M) ×ˢ S)) :
     ContinuousOn (fun p : ℝ × M =>
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) p.2
-        ((iteratedCovGrad (I := I) g₀ r s i (Φ p.1)).toSection p.2))
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ p.1)).toSection p.2))
       (K ×ˢ (Set.univ : Set M)) :=
   joint_riemannianFiberNormSq_cont (I := I) (M := M) g₀ r (s + i)
-    (fun t => iteratedCovGrad (I := I) g₀ r s i (Φ t)) hKS
+    (fun t => DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ t)) hKS
     (covGrad_iter_joint (I := I) (M := M) g₀ r s i Φ S hjoint)
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -191,7 +196,7 @@ private theorem joint_small
   obtain ⟨x, hxF, hyW⟩ := Set.mem_iUnion₂.mp (hF (Set.mem_univ y))
   exact hloc x t (ht x hxF) y hyW
 
-omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem joint_jet_small
@@ -207,20 +212,20 @@ theorem joint_jet_small
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝 t₀, ∀ i : ℕ, i ≤ p → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) < ε := by
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) < ε := by
   classical
   have hiter0 (i : ℕ) :
-      iteratedCovGrad (I := I) g₀ r s i (0 : SmoothCcTensor g₀ r s) = 0 := by
+      DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (0 : SmoothCcTensor g₀ r s) = 0 := by
     induction i with
-    | zero => rw [iteratedCovGrad_zero]
-    | succ j ih => rw [iteratedCovGrad_succ, ih, covGrad_zero]
+    | zero => rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero]
+    | succ j ih => rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_succ, ih, DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad_zero]
   have hi (i : ℕ) :
       ∀ᶠ t in 𝓝 t₀, ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-          ((iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) < ε := by
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) < ε := by
     apply joint_small (f := fun t x =>
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x)) hS
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x)) hS
     · exact joint_jet_riemannianFiberNormSq (I := I) (M := M) g₀ r s i Φ
         (S := S) (K := S) (fun _ ht => ht) hjoint
     · intro x
@@ -234,20 +239,20 @@ theorem joint_jet_small
   have htime :
       ∀ᶠ t in 𝓝 t₀, ∀ i ∈ Finset.range (p + 1), ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-          ((iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) < ε := by
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) < ε := by
     exact
       (Finset.eventually_all
         (I := Finset.range (p + 1))
         (l := 𝓝 t₀)
         (p := fun i t => ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-            ((iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) < ε)).2
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) < ε)).2
         (fun i _ => hi i)
   filter_upwards [htime] with t ht
   intro i hip x
   exact ht i (by simp only [Finset.mem_range]; omega) x
 
-omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem joint_jet_bdd
@@ -263,18 +268,18 @@ theorem joint_jet_bdd
     ∃ B : ℕ → ℝ, (∀ i, 0 ≤ B i) ∧
       ∀ i t, t ∈ K → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-          ((iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) ≤ B i := by
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) ≤ B i := by
   classical
   have hprod : IsCompact (K ×ˢ (Set.univ : Set M)) :=
     hK.prod isCompact_univ
   have hex : ∀ i : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ t, t ∈ K → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-          ((iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) ≤ C := by
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ t)).toSection x) ≤ C := by
     intro i
     let F : ℝ × M → ℝ := fun p =>
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) p.2
-        ((iteratedCovGrad (I := I) g₀ r s i (Φ p.1)).toSection p.2)
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s i (Φ p.1)).toSection p.2)
     have hcont : ContinuousOn F (K ×ˢ (Set.univ : Set M)) :=
       joint_jet_riemannianFiberNormSq (I := I) (M := M) g₀ r s i Φ hKS hjoint
     obtain ⟨C₀, hC₀⟩ := (hprod.image_of_continuousOn hcont).bddAbove
@@ -285,9 +290,9 @@ theorem joint_jet_bdd
   choose B hB_nonneg hB using hex
   exact ⟨B, hB_nonneg, hB⟩
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
 
 end

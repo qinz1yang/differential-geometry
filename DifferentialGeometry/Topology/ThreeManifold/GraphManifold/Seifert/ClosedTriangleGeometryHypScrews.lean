@@ -1,27 +1,14 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatScrews
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
+module
 
-/-!
-# The disc base chart of the hyperbolic connection models and their screws
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Cayley
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
+public import DifferentialGeometry.Geometry.Thurston.ScrewLift
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §1–2).
-For the connection models `H² × ℝ` and `SL₂~` (`hyperbolicProfile l`, `l = 0, 1`) the plane
-coordinates of `ModelCoordinates` are the projection of the hyperboloid; the base coordinate
-`hb x = hypDisc (planeOf x)`, `hypDisc p = p/(1 + √(1 + |p|²))`, is the Poincaré disc of CF's
-`ε = 1` chart, a smooth map onto the unit disc with inverse `hypDiscInv w = 2w/(1 - |w|²)`
-(`hypDiscInv_hypDisc`, `hypDisc_hypDiscInv`) and injective derivative
-(`det_fderiv_hypDisc_ne_zero`), commuting with `conj` and with rotations about the axis.
-In upper half-plane coordinates `Z = X + i e^y` of `hyperboloidMap l (X, y, τ)` it is the Cayley
-map `cay Z = (iZ + 1)/(Z + i)` (`hb_hyperboloidMap`), X14's recentring acts by `Z ↦ aZ + b`
-with `a > 0` (`hb_recentre`), and for every such affine map the disc coordinate centred at the
-image of `i` is a rotation, `disc (cay (b + ai)) (cay (aZ + b)) = u · cay Z`, `|u| = 1`
-(`mob_cay_affine`, `norm_mobUnit`). Hence the unimodular rotation part of `recentre` cancels in
-a screw: in the Möbius coordinate centred at `hb v` the screw `screwAt v p q ℓ` is the rotation
-by `e^{-2πi/p}` (`mob_hb_screwAt`), for both hyperbolic models and every `v`. For `H² × ℝ` the
-fibre coordinate drops by `ℓ q/p` (`screwAt_hyperbolicProduct_two`). The point
-`hypVertex w = ofPlane (hypDiscInv w) 0` has base coordinate `w` (`hb_hypVertex`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,22 +17,18 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Hyp
 
-open GC.Geometry
 
-def hypDisc (p : ℂ) : ℂ := p / ((1 + Real.sqrt (1 + normSq p) : ℝ) : ℂ)
 
-def cay (Z : ℂ) : ℂ := (I * Z + 1) / (Z + I)
+open DifferentialGeometry.Geometry
 
-def hb (x : ModelCoordinates) : ℂ := hypDisc (planeOf x)
+def hb (x : ModelCoordinates) : ℂ := Complex.poincareDisk (SolidTorus.planeOf x)
 
-theorem normSq_planeOf (x : ModelCoordinates) : normSq (planeOf x) = x 0 ^ 2 + x 1 ^ 2 := by
-  rw [normSq_apply, planeOf_re, planeOf_im]
+theorem normSq_planeOf (x : ModelCoordinates) : normSq (SolidTorus.planeOf x) = x 0 ^ 2 + x 1 ^ 2 := by
+  rw [normSq_apply, SolidTorus.planeOf_re, SolidTorus.planeOf_im]
   ring
 
 theorem cay_alg (X E E' : ℝ) (hEE : E * E' = 1) :
@@ -60,7 +43,7 @@ theorem cay_alg (X E E' : ℝ) (hEE : E * E' = 1) :
 theorem hb_hyperboloidMap (l : ℝ) (g : ModelCoordinates) :
     hb (hyperboloidMap l g) = cay ((g 0 : ℂ) + I * (Real.exp (g 1) : ℂ)) := by
   have hH := hyperboloidHeight_hyperboloidMap l g
-  have hsq : Real.sqrt (1 + normSq (planeOf (hyperboloidMap l g))) =
+  have hsq : Real.sqrt (1 + normSq (SolidTorus.planeOf (hyperboloidMap l g))) =
       g 0 ^ 2 * Real.exp (-g 1) / 2 + (Real.exp (g 1) + Real.exp (-g 1)) / 2 := by
     rw [← hH, hyperboloidHeight, normSq_planeOf]
     congr 1
@@ -73,7 +56,7 @@ theorem hb_hyperboloidMap (l : ℝ) (g : ModelCoordinates) :
     rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   have hE := Real.exp_pos (g 1)
   have hE' := Real.exp_pos (-g 1)
-  unfold hb hypDisc cay
+  unfold hb Complex.poincareDisk cay
   rw [hsq]
   have hden : (g 0 : ℂ) + I * (Real.exp (g 1) : ℂ) + I ≠ 0 := by
     intro h
@@ -87,86 +70,12 @@ theorem hb_hyperboloidMap (l : ℝ) (g : ModelCoordinates) :
       positivity
     exact ofReal_ne_zero.mpr this.ne'
   rw [div_eq_div_iff hD hden]
-  have hp : planeOf (hyperboloidMap l g) = ((g 0 * Real.exp (-g 1) : ℝ) : ℂ) +
+  have hp : SolidTorus.planeOf (hyperboloidMap l g) = ((g 0 * Real.exp (-g 1) : ℝ) : ℂ) +
       ((g 0 ^ 2 * Real.exp (-g 1) / 2 + (Real.exp (g 1) - Real.exp (-g 1)) / 2 : ℝ) : ℂ) *
         I := by
-    rw [planeOf, h0, h1]
+    rw [SolidTorus.planeOf, h0, h1]
   rw [hp]
   exact cay_alg (g 0) (Real.exp (g 1)) (Real.exp (-g 1)) hEE
-
-theorem ne_zero_of_im_pos {w : ℂ} (h : 0 < w.im) : w ≠ 0 := by
-  intro h0; rw [h0, zero_im] at h; exact lt_irrefl _ h
-
-theorem add_I_ne_zero {Z : ℂ} (hZ : 0 < Z.im) : Z + I ≠ 0 := by
-  apply ne_zero_of_im_pos
-  simp only [add_im, I_im]; linarith
-
-theorem conj_sub_I_ne_zero {Z : ℂ} (hZ : 0 < Z.im) : conj Z - I ≠ 0 := by
-  intro h
-  have := congrArg Complex.im h
-  simp only [sub_im, conj_im, I_im, zero_im] at this
-  linarith
-
-theorem conj_cay (V : ℂ) : conj (cay V) = (1 - I * conj V) / (conj V - I) := by
-  unfold cay
-  rw [map_div₀]
-  congr 1
-  · simp only [map_add, map_mul, conj_I, map_one]; ring
-  · simp only [map_add, conj_I]; ring
-
-theorem cay_sub_cay {V W : ℂ} (hV : V + I ≠ 0) (hW : W + I ≠ 0) :
-    cay W - cay V = -2 * (W - V) / ((W + I) * (V + I)) := by
-  unfold cay
-  rw [div_sub_div _ _ hW hV]
-  congr 1
-  linear_combination (W - V) * I_sq
-
-theorem one_sub_conj_cay_mul {V W : ℂ} (hV : conj V - I ≠ 0) (hW : W + I ≠ 0) :
-    1 - conj (cay V) * cay W = -2 * I * (W - conj V) / ((conj V - I) * (W + I)) := by
-  rw [conj_cay]
-  unfold cay
-  rw [div_mul_div_comm, one_sub_div (mul_ne_zero hV hW)]
-  congr 1
-  linear_combination (conj V * W - 1) * I_sq
-
-theorem mob_cay_cay {V W : ℂ} (hV : V + I ≠ 0) (hV' : conj V - I ≠ 0) (hW : W + I ≠ 0)
-    (hWV : W - conj V ≠ 0) :
-    HypFold.mob (cay V) (cay W) = (W - V) * (conj V - I) / (I * (W - conj V) * (V + I)) := by
-  unfold HypFold.mob
-  rw [cay_sub_cay hV hW, one_sub_conj_cay_mul hV' hW, div_div_div_eq,
-    div_eq_div_iff (mul_ne_zero (mul_ne_zero hW hV)
-      (mul_ne_zero (mul_ne_zero (by norm_num) I_ne_zero) hWV))
-      (mul_ne_zero (mul_ne_zero I_ne_zero hWV) hV)]
-  ring
-
-def mobUnit (V : ℂ) : ℂ := (conj V - I) / (-(V + I))
-
-theorem mob_cay_affine {a : ℝ} (b : ℝ) (ha : 0 < a) {Z : ℂ} (hZ : 0 < Z.im) :
-    HypFold.mob (cay (b + a * I)) (cay (a * Z + b)) = mobUnit (b + a * I) * cay Z := by
-  set V : ℂ := b + a * I with hVdef
-  have hVim : 0 < V.im := by simp [hVdef, ha]
-  have hV := add_I_ne_zero hVim
-  have hV' := conj_sub_I_ne_zero hVim
-  have hWim : 0 < ((a : ℂ) * Z + b).im := by
-    simp only [add_im, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero]; positivity
-  have hW := add_I_ne_zero hWim
-  have hZI := add_I_ne_zero hZ
-  have hcV : conj V = b - a * I := by simp [hVdef]; ring
-  have hWV : (a : ℂ) * Z + b - conj V = a * (Z + I) := by rw [hcV]; ring
-  have ha' : (a : ℂ) ≠ 0 := ofReal_ne_zero.mpr ha.ne'
-  have hWV0 : (a : ℂ) * Z + b - conj V ≠ 0 := by rw [hWV]; exact mul_ne_zero ha' hZI
-  rw [mob_cay_cay hV hV' hW hWV0, hWV]
-  have hWV2 : (a : ℂ) * Z + b - V = a * (Z - I) := by rw [hVdef]; ring
-  rw [hWV2]
-  unfold mobUnit cay
-  rw [div_mul_div_comm, div_eq_div_iff (mul_ne_zero (mul_ne_zero I_ne_zero
-    (mul_ne_zero ha' hZI)) hV) (mul_ne_zero (neg_ne_zero.mpr hV) hZI)]
-  linear_combination (-(a * (conj V - I) * (V + I) * (Z + I) * Z)) * I_sq
-
-theorem norm_mobUnit {V : ℂ} (hV : V + I ≠ 0) : ‖mobUnit V‖ = 1 := by
-  unfold mobUnit
-  have h : conj V - I = conj (V + I) := by simp only [map_add, conj_I]; ring
-  rw [norm_div, norm_neg, h, norm_conj, div_self (norm_ne_zero_iff.mpr hV)]
 
 theorem hyperboloidInv_zero (l : ℝ) : hyperboloidInv l 0 = 0 := by
   ext i
@@ -236,28 +145,22 @@ theorem hb_recentre (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
 
 theorem mob_hb_recentre (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (hmm : m = .hyperbolicProduct ∨ m = .universalSL2) (v x : ModelCoordinates) :
-    HypFold.mob (hb v) (hb (recentre m hm v x)) = mobUnit (uhp v) * hb x := by
+    Complex.diskMoebius (hb v) (hb (recentre m hm v x)) = mobUnit (uhp v) * hb x := by
   rw [hb_recentre m hm hmm, hb_eq_cay_uhp 0 v, hb_eq_cay_uhp 0 x, uhp_eq_shift v]
   exact mob_cay_affine _ (Real.exp_pos _) (uhp_im_pos x)
 
-theorem hypDisc_mul_circle (θ : ℝ) (p : ℂ) :
-    hypDisc ((Circle.exp θ : ℂ) * p) = (Circle.exp θ : ℂ) * hypDisc p := by
-  unfold hypDisc
-  rw [normSq_mul, Complex.normSq_eq_norm_sq (Circle.exp θ : ℂ), Circle.norm_coe]
-  rw [one_pow, one_mul, mul_div_assoc]
-
 theorem hb_screwDiffeomorph (θ s : ℝ) (y : ModelCoordinates) :
     hb (screwDiffeomorph θ s y) = (Circle.exp θ : ℂ) * hb y := by
-  rw [hb, screwDiffeomorph_apply', planeOf_add_fibreShift, planeOf_planeRotation,
-    hypDisc_mul_circle]
+  rw [hb, screwDiffeomorph_apply, SolidTorus.planeOf_add_fibreShift, SolidTorus.planeOf_planeRotation,
+    Complex.poincareDisk_mul_circle]
   rfl
 
 theorem mob_hb_screwAt (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (hmm : m = .hyperbolicProduct ∨ m = .universalSL2) (v : ModelCoordinates) (p : ℕ+) (q : ℤ)
     (ℓ : ℝ) (x : ModelCoordinates) :
-    HypFold.mob (hb v) (hb (screwAt m hm v p q ℓ x)) =
-      (Circle.exp (-2 * Real.pi / p) : ℂ) * HypFold.mob (hb v) (hb x) := by
-  change HypFold.mob (hb v) (hb (recentre m hm v (screwDiffeomorph (-2 * Real.pi / p)
+    Complex.diskMoebius (hb v) (hb (screwAt m hm v p q ℓ x)) =
+      (Circle.exp (-2 * Real.pi / p) : ℂ) * Complex.diskMoebius (hb v) (hb x) := by
+  change Complex.diskMoebius (hb v) (hb (recentre m hm v (screwDiffeomorph (-2 * Real.pi / p)
     (-ℓ * q / p) ((recentre m hm v).symm x)))) = _
   rw [mob_hb_recentre m hm hmm, hb_screwDiffeomorph]
   conv_rhs => rw [← (recentre m hm v).apply_symm_apply x]
@@ -269,136 +172,18 @@ theorem screwAt_hyperbolicProduct_two (hm : ConnectionModel.hyperbolicProduct.ba
     screwAt .hyperbolicProduct hm v p q ℓ x 2 = x 2 - ℓ * q / p := by
   change recentre .hyperbolicProduct hm v (screwDiffeomorph (-2 * Real.pi / p)
     (-ℓ * q / p) ((recentre .hyperbolicProduct hm v).symm x)) 2 = _
-  rw [recentre_hyperbolicProduct_apply, screwDiffeomorph_apply',
+  rw [recentre_hyperbolicProduct_apply, screwDiffeomorph_apply,
     recentre_symm_hyperbolicProduct_apply]
   simp [hyperboloidMap, hyperboloidInv, coordinateShift, coordinateShiftLinear, fibreShift]
   ring
 
-def hypDiscInv (w : ℂ) : ℂ := 2 * w / ((1 - normSq w : ℝ) : ℂ)
-
-theorem hypDisc_hypDiscInv {w : ℂ} (hw : ‖w‖ < 1) : hypDisc (hypDiscInv w) = w := by
-  have hn : normSq w < 1 := by
-    rw [normSq_eq_norm_sq]; nlinarith [norm_nonneg w]
-  have h1 : 0 < 1 - normSq w := by linarith
-  have h0 := normSq_nonneg w
-  have hs : Real.sqrt (1 + normSq (hypDiscInv w)) = (1 + normSq w) / (1 - normSq w) := by
-    rw [Real.sqrt_eq_iff_mul_self_eq (by linarith [normSq_nonneg (hypDiscInv w)])
-      (div_nonneg (by linarith) h1.le)]
-    unfold hypDiscInv
-    rw [normSq_div, normSq_mul, normSq_ofReal]
-    have : normSq (2 : ℂ) = 4 := by norm_num [normSq_apply]
-    rw [this]
-    field_simp
-    ring
-  have e : (1 + (1 + normSq w) / (1 - normSq w) : ℝ) = 2 / (1 - normSq w) := by
-    field_simp
-    ring
-  unfold hypDisc
-  rw [hs, e]
-  unfold hypDiscInv
-  have hne : (1 : ℂ) - (normSq w : ℂ) ≠ 0 := by
-    have : ((1 - normSq w : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr h1.ne'
-    simpa using this
-  push_cast
-  field_simp
-
-def hypVertex (w : ℂ) : ModelCoordinates := ofPlane (hypDiscInv w) 0
+def hypVertex (w : ℂ) : ModelCoordinates := SolidTorus.ofPlane (Complex.poincareDiskInv w) 0
 
 theorem hb_hypVertex {w : ℂ} (hw : ‖w‖ < 1) : hb (hypVertex w) = w := by
-  rw [hb, hypVertex, planeOf_ofPlane, hypDisc_hypDiscInv hw]
+  rw [hb, hypVertex, SolidTorus.planeOf_ofPlane, Complex.poincareDisk_poincareDiskInv hw]
 
-theorem one_add_sqrt_pos (p : ℂ) : 0 < 1 + Real.sqrt (1 + normSq p) := by positivity
 
-theorem hypDisc_eq_smul (p : ℂ) : hypDisc p = (1 + Real.sqrt (1 + normSq p))⁻¹ • p := by
-  rw [hypDisc, Complex.real_smul, div_eq_inv_mul, ofReal_inv]
 
-theorem norm_hypDisc_lt_one (p : ℂ) : ‖hypDisc p‖ < 1 := by
-  have hs : ‖p‖ < Real.sqrt (1 + normSq p) := by
-    rw [normSq_eq_norm_sq]
-    exact Real.lt_sqrt_of_sq_lt (by linarith)
-  rw [hypDisc, norm_div, norm_real, Real.norm_of_nonneg (one_add_sqrt_pos p).le,
-    div_lt_one (one_add_sqrt_pos p)]
-  linarith
 
-theorem hypDisc_conj (p : ℂ) : hypDisc (conj p) = conj (hypDisc p) := by
-  rw [hypDisc, hypDisc, map_div₀, conj_ofReal, normSq_conj]
 
-theorem normSq_hypDisc (p : ℂ) :
-    normSq (hypDisc p) = normSq p / (1 + Real.sqrt (1 + normSq p)) ^ 2 := by
-  rw [hypDisc, normSq_div, normSq_ofReal, sq]
-
-theorem hypDiscInv_hypDisc (p : ℂ) : hypDiscInv (hypDisc p) = p := by
-  have hd := one_add_sqrt_pos p
-  have hn := normSq_nonneg p
-  have hs := Real.sq_sqrt (show 0 ≤ 1 + normSq p by linarith)
-  have e : 1 - normSq (hypDisc p) = 2 / (1 + Real.sqrt (1 + normSq p)) := by
-    rw [normSq_hypDisc]
-    field_simp
-    nlinarith [hs]
-  unfold hypDiscInv
-  rw [e, hypDisc]
-  have hd' : ((1 + Real.sqrt (1 + normSq p) : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr hd.ne'
-  push_cast
-  push_cast at hd'
-  field_simp
-
-theorem contDiff_normSq : ContDiff ℝ ∞ (fun u : ℂ => normSq u) := by
-  have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
-    funext u; rw [normSq_apply]
-  rw [this]
-  exact (reCLM.contDiff.mul reCLM.contDiff).add (imCLM.contDiff.mul imCLM.contDiff)
-
-theorem contDiff_hypDisc : ContDiff ℝ ∞ hypDisc := by
-  have hf : ContDiff ℝ ∞ (fun p : ℂ => (1 + Real.sqrt (1 + normSq p))⁻¹) := by
-    refine ContDiff.inv (contDiff_const.add (ContDiff.sqrt (contDiff_const.add contDiff_normSq)
-      fun p => ?_)) fun p => (one_add_sqrt_pos p).ne'
-    have := normSq_nonneg p
-    positivity
-  have : hypDisc = fun p => (1 + Real.sqrt (1 + normSq p))⁻¹ • p := funext hypDisc_eq_smul
-  rw [this]
-  exact hf.smul contDiff_id
-
-theorem hypDiscInv_eq_smul (w : ℂ) : hypDiscInv w = (2 / (1 - normSq w)) • w := by
-  rw [hypDiscInv, Complex.real_smul]
-  push_cast
-  ring
-
-theorem contDiffAt_hypDiscInv {w : ℂ} (hw : normSq w ≠ 1) :
-    ContDiffAt ℝ ∞ hypDiscInv w := by
-  have : hypDiscInv = fun w => (2 / (1 - normSq w)) • w := funext hypDiscInv_eq_smul
-  rw [this]
-  exact (contDiffAt_const.div (contDiffAt_const.sub contDiff_normSq.contDiffAt)
-    (sub_ne_zero.mpr (Ne.symm hw))).smul contDiffAt_id
-
-theorem normSq_hypDisc_lt_one (p : ℂ) : normSq (hypDisc p) < 1 := by
-  rw [normSq_eq_norm_sq]
-  have := norm_hypDisc_lt_one p
-  nlinarith [norm_nonneg (hypDisc p)]
-
-theorem fderiv_hypDisc_injective (p : ℂ) : Function.Injective (fderiv ℝ hypDisc p) := by
-  have h1 : HasFDerivAt hypDisc (fderiv ℝ hypDisc p) p :=
-    (contDiff_hypDisc.differentiable (by simp)).differentiableAt.hasFDerivAt
-  have h2 : HasFDerivAt hypDiscInv (fderiv ℝ hypDiscInv (hypDisc p)) (hypDisc p) :=
-    ((contDiffAt_hypDiscInv (normSq_hypDisc_lt_one p).ne).differentiableAt
-      (by simp)).hasFDerivAt
-  have hc := h2.comp p h1
-  have hid : (hypDiscInv ∘ hypDisc) = id := funext hypDiscInv_hypDisc
-  rw [hid] at hc
-  have heq := hc.unique (hasFDerivAt_id p)
-  intro u v huv
-  have := congrArg (fun L : ℂ →L[ℝ] ℂ => L u) heq
-  have h' := congrArg (fun L : ℂ →L[ℝ] ℂ => L v) heq
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at this h'
-  rw [← this, ← h', huv]
-
-theorem det_fderiv_hypDisc_ne_zero (p : ℂ) : (fderiv ℝ hypDisc p).det ≠ 0 := by
-  have hk : LinearMap.ker (fderiv ℝ hypDisc p : ℂ →ₗ[ℝ] ℂ) = ⊥ :=
-    LinearMap.ker_eq_bot.2 (fderiv_hypDisc_injective p)
-  have hu := (LinearMap.isUnit_iff_ker_eq_bot _).2 hk
-  exact ((LinearMap.isUnit_iff_isUnit_det _).1 hu).ne_zero
-
-end Hyp
-
-end ClosedTriangle
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

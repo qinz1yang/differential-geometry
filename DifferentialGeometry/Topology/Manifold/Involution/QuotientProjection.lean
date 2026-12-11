@@ -1,13 +1,23 @@
-import DifferentialGeometry.Topology.Manifold.Involution.QuotientManifold
+module
+
+public import DifferentialGeometry.Topology.Manifold.Involution.QuotientManifold
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Manifold
 
 open Set Filter
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -148,6 +158,6 @@ theorem involutionQuotient_projection_isLocalDiffeomorph
   involutionQuotient_projection_isLocalDiffeomorph_of_rightInverse tau hfree pi hfibres hlocal
     hsurjective.hasRightInverse.choose hsurjective.hasRightInverse.choose_spec
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Manifold
 
 end

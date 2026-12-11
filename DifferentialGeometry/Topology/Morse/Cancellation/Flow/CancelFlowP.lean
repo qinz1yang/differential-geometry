@@ -1,14 +1,20 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
+
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
+
+@[expose] public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -81,7 +87,7 @@ theorem image_qOpenSupportRegion_subset_interior : c.d.χ '' k.qOpenSupportRegio
 theorem q_mem_interior_perturbationSupportRegion : q ∈ interior k.perturbationSupportRegion := by
   refine k.image_qOpenSupportRegion_subset_interior ⟨0, ?_, c.d.hχ0⟩
   refine ⟨by rw [uq_zero]; have := c.uB_pos; nlinarith, ?_, ?_⟩
-  · rw [uq_zero, posPart_zero, norm_zero]; have := k.hδ; nlinarith [sq_nonneg k.τ]
+  · rw [uq_zero, Morse.Cancellation.Setup.posPart_zero, norm_zero]; have := k.hδ; nlinarith [sq_nonneg k.τ]
   · rw [uq_zero, mul_zero]; linarith [k.hδ]
 
 def openFlowTube : Set M :=

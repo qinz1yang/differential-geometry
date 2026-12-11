@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.StarIntersection
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarIntersection
+
+public section
 
 open Set
 
@@ -45,7 +49,7 @@ theorem dualCell_space_inter_subcomplex
       (barycentricSubdivision_faces_subset hAK hu) hxu hxD
     exact (dualCell A e he).convexHull_subset_space
       ((mem_dualCell_faces_iff_of_subcomplex K A hAK he hu).mp huD)
-      (openSimplex_subset_convexHull u hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu)
   · intro x hx
     refine ⟨space_mono_of_faces_subset (dualCell_faces_subset_of_subcomplex K A hAK he) hx, ?_⟩
     exact (barycentricSubdivision_isSubdivision A).space_eq ▸

@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
-import DifferentialGeometry.Geometry.Exponential.Flat.ThreeHolonomyComplement
+module
 
-/-!
-Actual free positive lattice affine holonomy cannot have twelve elements. A normal four-group
-is incompatible with internally chosen cubic motion; the actual Burnside complement gives
-that subgroup in order twelve and reduces order twenty-four to a normal eight-element group.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.ThreeHolonomyComplement
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -84,4 +82,4 @@ theorem affineFree_card_twentyFour_normalEight (G : Subgroup (E3 ≃ᵃⁱ[ℝ] 
       (by rw [hc]; norm_num)
   · exact ⟨K, hn, h, h2⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

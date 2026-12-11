@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Integrability
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -45,7 +49,7 @@ theorem integrable_weakMapMetricDensity [Finite ι]
   have hb : ∀ᵐ x ∂volume.restrict S, ‖A (f x)‖ ≤ C :=
     hfK.mono fun x hx => hC (mem_image_of_mem _ hx)
   apply integrable_finsetSum
-  intro j hj
+  intro j _
   have hG : MemLp (fun x =>
       (WithLp.toLp 2 (fun i => (hf i).weakGrad x j) : EuclideanSpace ℝ ι)) 2
       (volume.restrict S) := MemLp.of_eval_piLp fun i =>
@@ -69,7 +73,7 @@ theorem weakMapMetricDensity_integral_eq_sum [Finite ι]
   let _ := Fintype.ofFinite ι
   have hi := integrable_weakMapMetricDensity hSΩ hf hK A hA hfK
   apply integral_finsetSum
-  intro j hj
+  intro j _
   have hm : AEStronglyMeasurable (fun x => A (f x)
       (WithLp.toLp 2 (fun i => (hf i).weakGrad x j))
       (WithLp.toLp 2 (fun i => (hf i).weakGrad x j))) (volume.restrict S) := by

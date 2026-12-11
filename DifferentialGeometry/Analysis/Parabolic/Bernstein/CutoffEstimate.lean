@@ -1,0 +1,2078 @@
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
+public import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.Analysis.Parabolic.Bernstein
+
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Analysis.Parabolic
+open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle _root_.Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+variable [I.Boundaryless]
+variable [VectorBundle Real E (TangentSpace I : M → Type _)]
+
+def TowerNormGradUpTo
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G) (m : Nat) : Prop :=
+  ∀ k : Nat, k ≤ m → ∀ t : Real, t ∈ Set.Icc 0 B.T → 0 < t → ∀ x : M,
+    (G.metric t).inner x
+        (gradientFun (I := I) (G.metric t) (B.w k t) x)
+        (gradientFun (I := I) (G.metric t) (B.w k t) x) ≤
+      4 * B.w k t x * B.w (k + 1) t x
+
+def TowerNormGradOn
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G) : Prop :=
+  ∀ m : Nat, TowerNormGradUpTo (I := I) B m
+
+namespace TowerNormGradOn
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem upTo
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    {B : Bernstein.Tower (I := I) G}
+    (h : TowerNormGradOn (I := I) B) (m : Nat) :
+    TowerNormGradUpTo (I := I) B m :=
+  h m
+
+end TowerNormGradOn
+
+section
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.cross_le
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    {m n k : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hk : k ≤ m)
+    {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M) :
+    -2 * (G.metric t).inner x
+        (gradientFun (I := I) (G.metric t) (cut.chi n t) x)
+        (gradientFun (I := I) (G.metric t) (B.w k t) x) ≤
+      cut.chi n t x * B.w (k + 1) t x +
+        4 * cut.err n * B.w k t x := by
+  have h := DifferentialGeometry.Geometry.Operator.neg_two_mul_inner_gradient_pow_le
+      (g := G.metric t) (x := x)
+      (u := fun y => cut.chi n t y)
+      (w := gradientFun (I := I) (G.metric t) (B.w k t) x) (p := 0)
+      (a := 4 * B.w k t x) (b := B.w (k + 1) t x)
+      (ε := cut.err n) (δ := 1)
+      (cut.space_diff ht x) (cut.range n t x ht).1
+      (mul_nonneg (by norm_num) (B.quantity_nonneg k t ht x))
+      (B.quantity_nonneg (k + 1) t ht x)
+      (cut.err_nonneg n) (by norm_num)
+      (cut.grad_sq_le n t ht htpos x)
+      (hgrad k hk t ht htpos x)
+  have harg : (fun y : M => cut.chi n t y ^ (0 + 1)) = cut.chi n t := by
+    funext y
+    simp
+  rw [harg] at h
+  norm_num at h
+  ring_nf at h ⊢
+  exact h
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.pow_parabolic_le
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
+    (cut : ParabolicCutoffSequence (I := I) G T) (n p : Nat)
+    {t : Real} (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t) (x : M) :
+    parabolicOperatorWithDrift (I := I) G T
+        (fun _ y => (0 : TangentSpace I y))
+        (fun s y => (cut.chi n s y) ^ (p + 1)) t x ≤
+      (((p + 1 : Nat) : Real) * cut.err n) * (cut.chi n t x) ^ p := by
+  simpa only [Pi.pow_apply] using
+    (DifferentialGeometry.Analysis.Parabolic.parabolic_pow_le_nhds
+      (I := I) (M := M) (G := G) (T := T)
+      (X := fun _ y => (0 : TangentSpace I y))
+      (u := cut.chi n) (t := t) (x := x) (b := cut.err n)
+      (cut.range n t x ht).1 (cut.time_diff n t ht htpos x)
+      (Filter.Eventually.of_forall fun y => cut.space_diff ht y)
+      (cut.grad_diff ht x) (cut.parabolic_le n t ht htpos x) p)
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.pow_cross_le
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    {m n k p : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hk : k ≤ m)
+    {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M) :
+    -2 * (G.metric t).inner x
+        (gradientFun (I := I) (G.metric t)
+          (fun y : M => (cut.chi n t y) ^ (p + 1)) x)
+        (gradientFun (I := I) (G.metric t) (B.w k t) x) ≤
+      (1 / 2 : Real) * (cut.chi n t x) ^ (p + 1) * B.w (k + 1) t x +
+        8 * (((p + 1 : Nat) : Real) ^ 2) * cut.err n *
+          (cut.chi n t x) ^ p * B.w k t x := by
+  have h := DifferentialGeometry.Geometry.Operator.neg_two_mul_inner_gradient_pow_le
+    (g := G.metric t) (x := x)
+    (u := fun y => cut.chi n t y)
+    (w := gradientFun (I := I) (G.metric t) (B.w k t) x) (p := p)
+    (a := 4 * B.w k t x) (b := B.w (k + 1) t x)
+    (ε := cut.err n) (δ := (1 / 2 : Real))
+    (cut.space_diff ht x) (cut.range n t x ht).1
+    (mul_nonneg (by norm_num) (B.quantity_nonneg k t ht x))
+    (B.quantity_nonneg (k + 1) t ht x)
+    (cut.err_nonneg n) (by norm_num)
+    (cut.grad_sq_le n t ht htpos x)
+    (hgrad k hk t ht htpos x)
+  convert h using 1
+  ring
+
+end
+
+def cutErrCoeff (i : Nat) : Real :=
+  8 * (i + 1 : Real) ^ 2 + (i + 1 : Real)
+
+theorem cutErrCoeff_nonneg (i : Nat) : 0 ≤ cutErrCoeff i := by
+  unfold cutErrCoeff
+  positivity
+
+theorem cutErrCoeff_mono : Monotone cutErrCoeff := by
+  intro i j hij
+  have hij' : (i : Real) ≤ (j : Real) := by exact_mod_cast hij
+  have hi : 0 ≤ (i : Real) + 1 := by positivity
+  have hj : 0 ≤ (j : Real) + 1 := by positivity
+  have hfac :
+      0 ≤ (((j : Real) + 1) - ((i : Real) + 1)) *
+        (((j : Real) + 1) + ((i : Real) + 1)) :=
+    mul_nonneg (by linarith) (add_nonneg hj hi)
+  unfold cutErrCoeff
+  nlinarith
+
+section
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless]
+  [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffSequence.cutErr_small
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
+    (cut : ParabolicCutoffSequence (I := I) G T) (m : Nat) :
+    ∀ᶠ n in Filter.atTop, ∀ i ∈ Finset.range (m + 1),
+      cutErrCoeff i * cut.err n * T < (1 : Real) / 4 := by
+  refine (Filter.eventually_all_finset (Finset.range (m + 1))).mpr ?_
+  intro i hi
+  have hlim : Filter.Tendsto
+      (fun n ↦ cutErrCoeff i * cut.err n * T)
+      Filter.atTop (nhds 0) := by
+    simpa only [mul_zero, zero_mul] using
+      (cut.err_tendsto.const_mul (cutErrCoeff i)).mul_const T
+  exact hlim.eventually_lt_const (by norm_num)
+
+end
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+private theorem support_pow_cross
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    {m k p : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hk : k ≤ m)
+    {eps t : Real} {chi : Real → M → Real} {x : M}
+    (support : ParabolicCutoffLowerSupportAt (I := I) G B.T eps chi t x)
+    (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (heps : 0 ≤ eps) :
+    -2 * (G.metric t).inner x
+        (gradientFun (I := I) (G.metric t)
+          (fun y : M => support.phi t y ^ (p + 1)) x)
+        (gradientFun (I := I) (G.metric t) (B.w k t) x) ≤
+      (1 / 2 : Real) * support.phi t x ^ (p + 1) * B.w (k + 1) t x +
+        8 * (((p + 1 : Nat) : Real) ^ 2) * eps *
+          support.phi t x ^ p * B.w k t x := by
+  have hphi0 : 0 ≤ support.phi t x :=
+    (support.lower_nhds.self_of_nhdsWithin
+      (show (t, x) ∈ spacetimeSlab (M := M) B.T from ⟨ht, Set.mem_univ x⟩)).1
+  have h := neg_two_mul_inner_gradient_pow_le (G.metric t)
+    (gradientFun (G.metric t) (B.w k t) x) p
+    (a := 4 * B.w k t x) (b := B.w (k + 1) t x) (ε := eps) (δ := 1 / 2)
+    support.space_diff_nhds.self_of_nhds hphi0
+    (mul_nonneg (by norm_num) (B.quantity_nonneg k t ht x))
+    (B.quantity_nonneg (k + 1) t ht x) heps (by norm_num)
+    support.grad_sq_le (hgrad k hk t ht htpos x)
+  convert h using 1
+  ring
+
+private noncomputable def GfunLocal
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (q : Real → M → Real) (m : Nat) (t : Real) (x : M) : Real :=
+  ∑ i ∈ Finset.range (m + 1),
+    Bernstein.Tower.Gcoef (I := I) B m i * t ^ i *
+      (q t x) ^ (i + 1) * B.w i t x
+
+noncomputable def GfunCut
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    (m n : Nat) (t : Real) (x : M) : Real :=
+  ∑ i ∈ Finset.range (m + 1),
+    Bernstein.Tower.Gcoef (I := I) B m i * t ^ i *
+      (cut.chi n t x) ^ (i + 1) * B.w i t x
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] in
+omit [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem GfunCut_nonneg
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    (m n : Nat) {t : Real} (ht : t ∈ Set.Icc 0 B.T) (x : M) :
+    0 ≤ GfunCut (I := I) B cut m n t x := by
+  rw [GfunCut]
+  apply Finset.sum_nonneg
+  intro i hi
+  have hchi : 0 ≤ cut.chi n t x := (cut.range n t x ht).1
+  exact mul_nonneg
+    (mul_nonneg
+      (mul_nonneg (Bernstein.Tower.Gcoef_nonneg (I := I) B m i)
+        (pow_nonneg ht.1 i))
+      (pow_nonneg hchi (i + 1)))
+    (B.quantity_nonneg i t ht x)
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+@[simp] theorem GfunCut_zero
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    {m n : Nat} {t : Real} {x : M}
+    (hchi : cut.chi n t x = 0) :
+    GfunCut (I := I) B cut m n t x = 0 := by
+  simp [GfunCut, hchi]
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem GfunCut_off
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    (m n : Nat) {t : Real} (ht : t ∈ Set.Icc 0 B.T)
+    {x : M} (hx : x ∉ cut.support n) :
+    GfunCut (I := I) B cut m n t x = 0 :=
+  GfunCut_zero (I := I) B cut (cut.support_zero n t ht x hx)
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem GfunCut_cont
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    (m n : Nat) :
+    ContinuousOn (fun p : Real × M => GfunCut (I := I) B cut m n p.1 p.2)
+      (spacetimeSlab (M := M) B.T) := by
+  rw [show (fun p : Real × M => GfunCut (I := I) B cut m n p.1 p.2) =
+      (fun p : Real × M => ∑ i ∈ Finset.range (m + 1),
+        Bernstein.Tower.Gcoef (I := I) B m i * p.1 ^ i *
+          (cut.chi n p.1 p.2) ^ (i + 1) * B.w i p.1 p.2) from by
+    funext p
+    rw [GfunCut]]
+  apply continuousOn_finsetSum
+  intro i hi
+  exact (((continuous_const.mul (continuous_fst.pow i)).continuousOn.mul
+    ((cut.joint_cont n).pow (i + 1))).mul (B.continuous i))
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+theorem GfunCut_one
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    {m n : Nat} {t : Real} {x : M}
+    (hchi : cut.chi n t x = 1) :
+    GfunCut (I := I) B cut m n t x = Bernstein.Tower.Gfun (I := I) B m t x := by
+  simp [GfunCut, Bernstein.Tower.Gfun, hchi]
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+private theorem cutWterms_nonpos
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    {m : Nat} (hm : 1 ≤ m) {t q eps : Real}
+    (ht : t ∈ Set.Icc 0 B.T) (x : M)
+    (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (he0 : 0 ≤ eps)
+    (hsmall : 2 * eps * B.T * cutErrCoeff m ≤ 1) :
+    let beta := Bernstein.towerBeta B.c B.α (Bernstein.towerConst B.c B.α) m
+    let barTop := Bernstein.towerBarTop B.c (Bernstein.towerConst B.c B.α) m
+    (∑ k ∈ Finset.Ico 1 m, (
+        Bernstein.Tower.Gcoef (I := I) B m k *
+              ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) +
+            Bernstein.Tower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
+              t ^ k * q ^ k * B.w k t x -
+            (3 / 2 : Real) * beta * Bernstein.towerFactCoeff m (k - 1) *
+              t ^ (k - 1) * q ^ k * B.w k t x)) +
+      (Bernstein.Tower.Gcoef (I := I) B m m *
+              ((m : Real) * t ^ (m - 1) * q ^ (m + 1) * B.w m t x) +
+            Bernstein.Tower.Gcoef (I := I) B m m * cutErrCoeff m * eps *
+              t ^ m * q ^ m * B.w m t x -
+            (3 / 2 : Real) * beta * Bernstein.towerFactCoeff m (m - 1) *
+              t ^ (m - 1) * q ^ m * B.w m t x +
+            barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x)) ≤ 0 := by
+  classical
+  dsimp only
+  set beta : Real := Bernstein.towerBeta B.c B.α (Bernstein.towerConst B.c B.α) m with hbeta
+  set barTop : Real := Bernstein.towerBarTop B.c (Bernstein.towerConst B.c B.α) m with hbarTop
+  have ht0 : 0 ≤ t := ht.1
+  have hT0 : 0 ≤ B.T := le_trans ht.1 ht.2
+  have hbeta0 : 0 ≤ beta := by
+    simpa [beta] using Bernstein.towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
+  have hbarTop0 : 0 ≤ barTop := by
+    simpa [barTop] using Bernstein.towerBarTop_nonneg B.reactionConstant_nonneg B.α m
+  have hKt : t * B.K ≤ B.α := by
+    have htT : t ≤ B.T := ht.2
+    have htle : t ≤ B.α / B.K := htT.trans B.time_le_scale_div_curvatureBound
+    calc
+      t * B.K ≤ (B.α / B.K) * B.K :=
+        mul_le_mul_of_nonneg_right htle (le_of_lt B.curvatureBound_pos)
+      _ = B.α := div_mul_cancel₀ B.α (ne_of_gt B.curvatureBound_pos)
+  have herr_le (k : Nat) (hk : k ≤ m) :
+      eps * cutErrCoeff k * t ≤ (1 / 2 : Real) := by
+    have hck : cutErrCoeff k ≤ cutErrCoeff m := cutErrCoeff_mono hk
+    have hprod : 2 * eps * t * cutErrCoeff k ≤
+        2 * eps * B.T * cutErrCoeff m := by
+      have htprod : eps * t ≤ eps * B.T :=
+        mul_le_mul_of_nonneg_left ht.2 he0
+      have hleft0 : 0 ≤ 2 * eps * t := by positivity
+      have hmid0 : 0 ≤ 2 * eps * B.T := by positivity
+      calc
+        2 * eps * t * cutErrCoeff k ≤
+            2 * eps * t * cutErrCoeff m :=
+          mul_le_mul_of_nonneg_left hck hleft0
+        _ ≤ 2 * eps * B.T * cutErrCoeff m :=
+          mul_le_mul_of_nonneg_right (by linarith only [htprod]) (cutErrCoeff_nonneg m)
+    linarith only [hprod.trans hsmall]
+  have hmid : ∀ k ∈ Finset.Ico 1 m,
+      Bernstein.Tower.Gcoef (I := I) B m k *
+            ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) +
+          Bernstein.Tower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
+            t ^ k * q ^ k * B.w k t x -
+          (3 / 2 : Real) * beta * Bernstein.towerFactCoeff m (k - 1) *
+            t ^ (k - 1) * q ^ k * B.w k t x ≤ 0 := by
+    intro k hk
+    simp only [Finset.mem_Ico] at hk
+    have hk1 : 1 ≤ k := hk.1
+    have hkm : k < m := hk.2
+    have hkle : k ≤ m := hkm.le
+    have hGk : Bernstein.Tower.Gcoef (I := I) B m k =
+        beta * Bernstein.towerFactCoeff m k := by
+      rw [Bernstein.Tower.Gcoef, ite_eq_right (by omega : ¬ k = m)]
+    have hfac : (k : Real) * Bernstein.towerFactCoeff m k =
+        Bernstein.towerFactCoeff m (k - 1) :=
+      Bernstein.nat_mul_towerFactCoeff m hk1
+    have hG0 : 0 ≤ Bernstein.Tower.Gcoef (I := I) B m k :=
+      Bernstein.Tower.Gcoef_nonneg (I := I) B m k
+    have hw0 : 0 ≤ B.w k t x := B.quantity_nonneg k t ht x
+    have hz0 : 0 ≤ t ^ (k - 1) * q ^ k * B.w k t x := by positivity
+    have hqpow : q ^ (k + 1) ≤ q ^ k := by
+      rw [pow_succ]
+      exact mul_le_of_le_one_right (pow_nonneg hq0 k) hq1
+    have htime :
+        Bernstein.Tower.Gcoef (I := I) B m k *
+            ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) ≤
+          beta * Bernstein.towerFactCoeff m (k - 1) *
+            (t ^ (k - 1) * q ^ k * B.w k t x) := by
+      rw [hGk]
+      have hpowmul : t ^ (k - 1) * q ^ (k + 1) * B.w k t x ≤
+          t ^ (k - 1) * q ^ k * B.w k t x := by
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hqpow (pow_nonneg ht0 (k - 1))) hw0
+      calc
+        beta * Bernstein.towerFactCoeff m k *
+              ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) =
+            (beta * ((k : Real) * Bernstein.towerFactCoeff m k)) *
+              (t ^ (k - 1) * q ^ (k + 1) * B.w k t x) := by ring
+        _ = (beta * Bernstein.towerFactCoeff m (k - 1)) *
+              (t ^ (k - 1) * q ^ (k + 1) * B.w k t x) := by rw [hfac]
+        _ ≤ (beta * Bernstein.towerFactCoeff m (k - 1)) *
+              (t ^ (k - 1) * q ^ k * B.w k t x) :=
+          mul_le_mul_of_nonneg_left hpowmul
+            (mul_nonneg hbeta0 (Bernstein.towerFactCoeff_nonneg _ _))
+    have hGprev : Bernstein.Tower.Gcoef (I := I) B m k ≤
+        beta * Bernstein.towerFactCoeff m (k - 1) := by
+      rw [hGk, ← hfac]
+      have hfact0 : 0 ≤ Bernstein.towerFactCoeff m k := Bernstein.towerFactCoeff_nonneg _ _
+      apply mul_le_mul_of_nonneg_left _ hbeta0
+      calc
+        Bernstein.towerFactCoeff m k = 1 * Bernstein.towerFactCoeff m k := by ring
+        _ ≤ (k : Real) * Bernstein.towerFactCoeff m k :=
+          mul_le_mul_of_nonneg_right (by exact_mod_cast hk1) hfact0
+    have herr :
+        Bernstein.Tower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
+              t ^ k * q ^ k * B.w k t x ≤
+          (1 / 2 : Real) * (beta * Bernstein.towerFactCoeff m (k - 1)) *
+            (t ^ (k - 1) * q ^ k * B.w k t x) := by
+      have htk : t ^ k = t * t ^ (k - 1) := by
+        calc
+          t ^ k = t ^ ((k - 1) + 1) := by
+            congr 1
+            omega
+          _ = t * t ^ (k - 1) := pow_succ' t (k - 1)
+      rw [htk]
+      have he : eps * cutErrCoeff k * t ≤ (1 / 2 : Real) :=
+        herr_le k hkle
+      calc
+        Bernstein.Tower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
+              (t * t ^ (k - 1)) * q ^ k * B.w k t x =
+            (Bernstein.Tower.Gcoef (I := I) B m k *
+              (eps * cutErrCoeff k * t)) *
+              (t ^ (k - 1) * q ^ k * B.w k t x) := by ring
+        _ ≤ (Bernstein.Tower.Gcoef (I := I) B m k * (1 / 2 : Real)) *
+              (t ^ (k - 1) * q ^ k * B.w k t x) := by
+          exact mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left he hG0) hz0
+        _ ≤ ((beta * Bernstein.towerFactCoeff m (k - 1)) * (1 / 2 : Real)) *
+              (t ^ (k - 1) * q ^ k * B.w k t x) := by
+          exact mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_right hGprev (by norm_num)) hz0
+        _ = (1 / 2 : Real) * (beta * Bernstein.towerFactCoeff m (k - 1)) *
+              (t ^ (k - 1) * q ^ k * B.w k t x) := by ring
+    linarith only [htime, herr]
+  have hmidsum :
+      (∑ k ∈ Finset.Ico 1 m, (
+        Bernstein.Tower.Gcoef (I := I) B m k *
+              ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) +
+            Bernstein.Tower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
+              t ^ k * q ^ k * B.w k t x -
+            (3 / 2 : Real) * beta * Bernstein.towerFactCoeff m (k - 1) *
+              t ^ (k - 1) * q ^ k * B.w k t x)) ≤ 0 :=
+    Finset.sum_nonpos hmid
+  have hGm : Bernstein.Tower.Gcoef (I := I) B m m = 1 := by
+    rw [Bernstein.Tower.Gcoef]
+    simp
+  have hfactm : Bernstein.towerFactCoeff m (m - 1) = 1 := by
+    rw [Bernstein.towerFactCoeff]
+    rw [div_self (by exact_mod_cast (Nat.factorial_pos (m - 1)).ne')]
+  have hwm0 : 0 ≤ B.w m t x := B.quantity_nonneg m t ht x
+  have hz0 : 0 ≤ t ^ (m - 1) * q ^ m * B.w m t x := by positivity
+  have hqpow : q ^ (m + 1) ≤ q ^ m := by
+    rw [pow_succ]
+    exact mul_le_of_le_one_right (pow_nonneg hq0 m) hq1
+  have htimeTop :
+      (m : Real) * t ^ (m - 1) * q ^ (m + 1) * B.w m t x ≤
+        (m : Real) * (t ^ (m - 1) * q ^ m * B.w m t x) := by
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hqpow (pow_nonneg ht0 (m - 1))) hwm0)
+      (Nat.cast_nonneg m)
+  have herrTop :
+      cutErrCoeff m * eps * t ^ m * q ^ m * B.w m t x ≤
+        (1 / 2 : Real) * (t ^ (m - 1) * q ^ m * B.w m t x) := by
+    have htm : t ^ m = t * t ^ (m - 1) := by
+      calc
+        t ^ m = t ^ ((m - 1) + 1) := by
+          congr 1
+          omega
+        _ = t * t ^ (m - 1) := pow_succ' t (m - 1)
+    rw [htm]
+    have he : eps * cutErrCoeff m * t ≤ (1 / 2 : Real) :=
+      herr_le m le_rfl
+    calc
+      cutErrCoeff m * eps * (t * t ^ (m - 1)) * q ^ m * B.w m t x =
+          (eps * cutErrCoeff m * t) *
+            (t ^ (m - 1) * q ^ m * B.w m t x) := by ring
+      _ ≤ (1 / 2 : Real) * (t ^ (m - 1) * q ^ m * B.w m t x) :=
+        mul_le_mul_of_nonneg_right he hz0
+  have hreactTop :
+      barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x) ≤
+        (barTop * B.α) * (t ^ (m - 1) * q ^ m * B.w m t x) := by
+    have htm : t ^ m = t * t ^ (m - 1) := by
+      calc
+        t ^ m = t ^ ((m - 1) + 1) := by
+          congr 1
+          omega
+        _ = t * t ^ (m - 1) := pow_succ' t (m - 1)
+    rw [htm]
+    have hKtq : B.K * t * q ≤ B.α := by
+      have hKt' : B.K * t ≤ B.α := by simpa [mul_comm] using hKt
+      calc
+        B.K * t * q ≤ B.K * t * 1 :=
+          mul_le_mul_of_nonneg_left hq1 (mul_nonneg (le_of_lt B.curvatureBound_pos) ht0)
+        _ = B.K * t := by ring
+        _ ≤ B.α := hKt'
+    calc
+      barTop * B.K * ((t * t ^ (m - 1)) * q ^ (m + 1) * B.w m t x) =
+          (barTop * (B.K * t * q)) *
+            (t ^ (m - 1) * q ^ m * B.w m t x) := by
+        rw [pow_succ]
+        ring
+      _ ≤ (barTop * B.α) *
+            (t ^ (m - 1) * q ^ m * B.w m t x) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hKtq hbarTop0) hz0
+  have hbetaEq : beta = barTop * B.α + (m : Real) := by
+    rw [hbeta, Bernstein.towerBeta, ← hbarTop]
+  have htop :
+      Bernstein.Tower.Gcoef (I := I) B m m *
+              ((m : Real) * t ^ (m - 1) * q ^ (m + 1) * B.w m t x) +
+            Bernstein.Tower.Gcoef (I := I) B m m * cutErrCoeff m * eps *
+              t ^ m * q ^ m * B.w m t x -
+            (3 / 2 : Real) * beta * Bernstein.towerFactCoeff m (m - 1) *
+              t ^ (m - 1) * q ^ m * B.w m t x +
+            barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x) ≤ 0 := by
+    rw [hGm, hfactm, one_mul, one_mul]
+    have hcoef :
+        (m : Real) + (1 / 2 : Real) - (3 / 2 : Real) * beta +
+            barTop * B.α ≤ 0 := by
+      rw [hbetaEq]
+      have hm1 : (1 : Real) ≤ (m : Real) := by exact_mod_cast hm
+      linarith only [hm1, mul_nonneg hbarTop0 B.scale_nonneg]
+    linarith only [htimeTop, herrTop, hreactTop,
+      mul_nonpos_of_nonpos_of_nonneg hcoef hz0]
+  exact add_nonpos hmidsum htop
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
+  [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+private theorem cutWsum_nonpos
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    {m : Nat} (hm : 1 ≤ m) {t q eps : Real}
+    (ht : t ∈ Set.Icc 0 B.T) (x : M)
+    (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (he0 : 0 ≤ eps)
+    (hsmall : 2 * eps * B.T * cutErrCoeff m ≤ 1) :
+    let beta := Bernstein.towerBeta B.c B.α (Bernstein.towerConst B.c B.α) m
+    let barTop := Bernstein.towerBarTop B.c (Bernstein.towerConst B.c B.α) m
+    (∑ k ∈ Finset.range (m + 1),
+        Bernstein.Tower.Gcoef (I := I) B m k *
+          ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x)) -
+      (3 / 2 : Real) * beta *
+        (∑ k ∈ Finset.range m,
+          Bernstein.towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) +
+      barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x) +
+      (∑ k ∈ Finset.range (m + 1),
+        Bernstein.Tower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
+          t ^ k * q ^ k * B.w k t x) ≤
+        Bernstein.Tower.Gcoef (I := I) B m 0 * cutErrCoeff 0 * eps *
+          B.w 0 t x := by
+  classical
+  dsimp only
+  set beta : Real := Bernstein.towerBeta B.c B.α (Bernstein.towerConst B.c B.α) m with hbeta
+  set barTop : Real := Bernstein.towerBarTop B.c (Bernstein.towerConst B.c B.α) m with hbarTop
+  have hcore := cutWterms_nonpos (I := I) B hm ht x hq0 hq1 he0 hsmall
+  dsimp only at hcore
+  rw [← hbeta, ← hbarTop] at hcore
+  let timeTerm : Nat → Real := fun k =>
+    Bernstein.Tower.Gcoef (I := I) B m k *
+      ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x)
+  let errTerm : Nat → Real := fun k =>
+    Bernstein.Tower.Gcoef (I := I) B m k * cutErrCoeff k * eps *
+      t ^ k * q ^ k * B.w k t x
+  let negTerm : Nat → Real := fun k =>
+    Bernstein.towerFactCoeff m (k - 1) * t ^ (k - 1) * q ^ k * B.w k t x
+  have hcore' :
+      (∑ k ∈ Finset.Ico 1 m, timeTerm k) +
+          (∑ k ∈ Finset.Ico 1 m, errTerm k) -
+          (3 / 2 : Real) * beta * (∑ k ∈ Finset.Ico 1 m, negTerm k) +
+        (timeTerm m + errTerm m - (3 / 2 : Real) * beta * negTerm m +
+          barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x)) ≤ 0 := by
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib] at hcore
+    simpa only [timeTerm, errTerm, negTerm, Finset.mul_sum, mul_assoc] using hcore
+  have htime :
+      (∑ k ∈ Finset.range (m + 1), timeTerm k) =
+        (∑ k ∈ Finset.Ico 1 m, timeTerm k) + timeTerm m := by
+    rw [Bernstein.Tower.sum_range_succ_split timeTerm hm]
+    have hzero : timeTerm 0 = 0 := by simp [timeTerm]
+    rw [hzero, zero_add]
+  have herr :
+      (∑ k ∈ Finset.range (m + 1), errTerm k) =
+        errTerm 0 + (∑ k ∈ Finset.Ico 1 m, errTerm k) + errTerm m :=
+    Bernstein.Tower.sum_range_succ_split errTerm hm
+  have hnegIcc :
+      (∑ k ∈ Finset.range m,
+        Bernstein.towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) =
+        ∑ k ∈ Finset.Icc 1 m, negTerm k := by
+    have hIcc : Finset.Ico 1 (m + 1) = Finset.Icc 1 m := by
+      ext k
+      simp only [Finset.mem_Ico, Finset.mem_Icc]
+      omega
+    rw [← hIcc, Finset.sum_Ico_eq_sum_range]
+    rw [show m + 1 - 1 = m by omega]
+    apply Finset.sum_congr rfl
+    intro k _
+    simp only [negTerm]
+    rw [show 1 + k - 1 = k by omega, show 1 + k = k + 1 by omega]
+  have hmIcc : m ∈ Finset.Icc 1 m := by
+    simp only [Finset.mem_Icc]
+    omega
+  have herase : (Finset.Icc 1 m).erase m = Finset.Ico 1 m := by
+    ext k
+    simp only [Finset.mem_erase, Finset.mem_Icc, Finset.mem_Ico]
+    omega
+  have hneg :
+      (∑ k ∈ Finset.range m,
+        Bernstein.towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) =
+        (∑ k ∈ Finset.Ico 1 m, negTerm k) + negTerm m := by
+    rw [hnegIcc, ← Finset.sum_erase_add _ _ hmIcc, herase]
+  have herr0 : errTerm 0 =
+      Bernstein.Tower.Gcoef (I := I) B m 0 * cutErrCoeff 0 * eps *
+        B.w 0 t x := by
+    simp [errTerm]
+  rw [← herr0]
+  change (∑ k ∈ Finset.range (m + 1), timeTerm k) -
+      (3 / 2 : Real) * beta *
+        (∑ k ∈ Finset.range m,
+          Bernstein.towerFactCoeff m k * t ^ k * q ^ (k + 1) * B.w (k + 1) t x) +
+      barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x) +
+      (∑ k ∈ Finset.range (m + 1), errTerm k) ≤ errTerm 0
+  rw [htime, herr, hneg]
+  convert add_le_add_right hcore' (errTerm 0) using 1 <;> ring
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+private theorem supportLevel_le
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    {m i : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hi : i ≤ m)
+    {eps t : Real} {chi : Real → M → Real} {x : M}
+    (support : ParabolicCutoffLowerSupportAt (I := I) G B.T eps chi t x)
+    (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (heps : 0 ≤ eps)
+    (d : Real)
+    (hd : HasDerivWithinAt (fun s : Real => B.w i s x) d (Set.Icc 0 B.T) t)
+    (hheat : d - B.wLap i t x ≤
+      -2 * B.w (i + 1) t x + towerReactionSum (M := M) B.w B.c i t x) :
+    parabolicOperatorWithDrift (I := I) G B.T
+        (fun _ y => (0 : TangentSpace I y))
+        (fun s y => Bernstein.Tower.Gcoef (I := I) B m i *
+          (s ^ i * (support.phi s y) ^ (i + 1) * B.w i s y)) t x ≤
+      Bernstein.Tower.Gcoef (I := I) B m i *
+        ((support.phi t x) ^ (i + 1) *
+            ((i : Real) * t ^ (i - 1) * B.w i t x +
+              t ^ i * (-2 * B.w (i + 1) t x +
+                towerReactionSum (M := M) B.w B.c i t x)) +
+          (1 / 2 : Real) * t ^ i * (support.phi t x) ^ (i + 1) *
+            B.w (i + 1) t x +
+          cutErrCoeff i * eps * t ^ i * (support.phi t x) ^ i *
+            B.w i t x) := by
+  let qpow : Real → M → Real := fun s y => (support.phi s y) ^ (i + 1)
+  let v : Real → M → Real := fun s y => s ^ i * B.w i s y
+  have hq_time : DifferentiableWithinAt Real
+      (fun s : Real => qpow s x) (Set.Icc 0 B.T) t := by
+    have hpow := support.time_diff.pow (i + 1)
+    rw [show (fun s : Real => support.phi s x) ^ (i + 1) =
+        (fun s => support.phi s x ^ (i + 1)) by
+      funext s
+      rw [Pi.pow_apply]] at hpow
+    exact hpow
+  have hv_time : DifferentiableWithinAt Real
+      (fun s : Real => v s x) (Set.Icc 0 B.T) t := by
+    exact (((hasDerivWithinAt_id t (Set.Icc 0 B.T)).pow i).mul hd).differentiableWithinAt
+  have hq_space : ∀ᶠ y in 𝓝 x,
+      MDifferentiableAt I 𝓘(Real, Real) (qpow t) y := by
+    filter_upwards [support.space_diff_nhds] with y hy
+    have hpow := hy.pow (i + 1)
+    rw [show support.phi t ^ (i + 1) =
+        (fun z => support.phi t z ^ (i + 1)) by
+      funext z
+      rw [Pi.pow_apply]] at hpow
+    exact hpow
+  have hv_space : ∀ y : M,
+      MDifferentiableAt I 𝓘(Real, Real) (v t) y := by
+    intro y
+    have h := (B.spatial_differentiable i t ht htpos y).const_smul (t ^ i)
+    rw [show t ^ i • B.w i t = (fun z => t ^ i * B.w i t z) by
+      funext z
+      rw [Pi.smul_apply, smul_eq_mul]] at h
+    exact h
+  have hq_grad :
+      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M =>
+        gradientFun (I := I) (G.metric t) (qpow t) z) x := by
+    have hrhs :
+        MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
+          (((i + 1 : Nat) : Real) * support.phi t y ^ i) •
+            gradientFun (I := I) (G.metric t) (support.phi t) y) x :=
+      (((support.space_diff_nhds.self_of_nhds.pow i).const_smul
+        (((i + 1 : Nat) : Real))).smul_section support.grad_diff)
+    refine hrhs.congr_of_eventuallyEq ?_
+    filter_upwards [support.space_diff_nhds] with y hy
+    exact congrArg (fun b =>
+      (⟨y, b⟩ : TotalSpace E (TangentSpace I : M → Type _)))
+      (gradientFun_pow (I := I) (G.metric t) i hy)
+  have hv_grad : ∀ y : M,
+      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M =>
+        gradientFun (I := I) (G.metric t) (v t) z) y := by
+    intro y
+    have hplain :
+        (fun z : M => gradientFun (I := I) (G.metric t) (v t) z) =
+          (t ^ i • fun z : M =>
+            gradientFun (I := I) (G.metric t) (B.w i t) z) := by
+      funext z
+      rw [show v t = t ^ i • B.w i t by
+        funext w
+        simp [v, smul_eq_mul]]
+      exact gradientFun_const_smul (I := I) (G.metric t) (t ^ i)
+        (B.spatial_differentiable i t ht htpos z)
+    have hsection :
+        (T% fun z : M => gradientFun (I := I) (G.metric t) (v t) z) =
+          (T% (t ^ i • fun z : M =>
+            gradientFun (I := I) (G.metric t) (B.w i t) z)) := by
+      funext z
+      simpa using congrFun hplain z
+    rw [hsection]
+    exact (B.gradient_differentiable i t ht htpos y).smul_const_section (a := t ^ i)
+  have hprod_grad :
+      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M =>
+        gradientFun (I := I) (G.metric t)
+          (fun w : M => qpow t w * v t w) z) x := by
+    have hplain :
+        (fun z : M => gradientFun (I := I) (G.metric t)
+          (fun w : M => qpow t w * v t w) z) =ᶠ[𝓝 x]
+        (fun z : M => qpow t z •
+            gradientFun (I := I) (G.metric t) (v t) z +
+          v t z • gradientFun (I := I) (G.metric t) (qpow t) z) := by
+      filter_upwards [hq_space] with z hqz
+      exact gradientFun_mul (I := I) (G.metric t) hqz (hv_space z)
+    have hrhs := mdifferentiableAt_add_section
+      (hq_space.self_of_nhds.smul_section (hv_grad x))
+      ((hv_space x).smul_section hq_grad)
+    exact hrhs.congr_of_eventuallyEq (by
+      filter_upwards [hplain] with z hz
+      exact congrArg (fun b =>
+        (⟨z, b⟩ : TotalSpace E (TangentSpace I : M → Type _))) hz)
+  have hv_parabolic :
+      parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y => (0 : TangentSpace I y)) v t x =
+        (i : Real) * t ^ (i - 1) * B.w i t x +
+          t ^ i * (d - B.wLap i t x) := by
+    have huniq : UniqueDiffWithinAt Real (Set.Icc 0 B.T) t :=
+      (uniqueDiffOn_Icc B.time_pos).uniqueDiffWithinAt ht
+    have htime : derivWithin (fun s : Real => v s x) (Set.Icc 0 B.T) t =
+        (i : Real) * t ^ (i - 1) * B.w i t x + t ^ i * d := by
+      have hder :=
+        (((hasDerivWithinAt_id t (Set.Icc 0 B.T)).pow i).mul hd).derivWithin huniq
+      rw [show id ^ i * (fun s : Real => B.w i s x) =
+          (fun s => s ^ i * B.w i s x) by
+        funext s
+        rw [Pi.mul_apply, Pi.pow_apply, id_eq]] at hder
+      rw [show (fun s : Real => v s x) =
+          (fun s => s ^ i * B.w i s x) by rfl]
+      simpa only [id_eq, Pi.pow_apply, mul_one] using hder
+    have hheat : Family.heatOperatorWithDrift (I := I) G t
+        (fun y : M => (0 : TangentSpace I y)) (v t) x =
+        t ^ i * B.wLap i t x := by
+      have hscale := Family.heatOperatorWithDrift_const_smul
+        (I := I) G t (fun y : M => (0 : TangentSpace I y)) (t ^ i)
+        (B.spatial_differentiable i t ht htpos) (B.gradient_differentiable i t ht htpos x)
+      rw [show v t = t ^ i • B.w i t by
+        funext y
+        simp [v, smul_eq_mul]]
+      rw [hscale, B.heatOperator_eq i t ht htpos x]
+    rw [parabolicOperatorWithDrift_eq, htime, hheat]
+    ring
+  have hv_gradient : Family.gradientAt (I := I) G t (v t) x =
+      t ^ i • Family.gradientAt (I := I) G t (B.w i t) x := by
+    unfold Family.gradientAt
+    rw [show v t = t ^ i • B.w i t by
+      funext y
+      simp [v, smul_eq_mul]]
+    exact gradientFun_const_smul (I := I) (G.metric t) (t ^ i)
+      (B.spatial_differentiable i t ht htpos x)
+  have hmul := parabolic_mul_nhds (I := I) B.T
+    (fun _ y => (0 : TangentSpace I y)) qpow v t x
+    hq_time hv_time hq_space (Filter.Eventually.of_forall hv_space)
+    hq_grad (hv_grad x)
+  have hscale := parabolic_smul_nhds (I := I) B.T
+    (fun _ y => (0 : TangentSpace I y))
+    (Bernstein.Tower.Gcoef (I := I) B m i)
+    (fun s y => qpow s y * v s y) t x
+    (by
+      filter_upwards [hq_space] with y hy
+      exact hy.mul (hv_space y))
+    hprod_grad
+  have hq_bound :
+      parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y => (0 : TangentSpace I y)) qpow t x ≤
+        (((i + 1 : Nat) : Real) * eps) * (support.phi t x) ^ i := by
+    change parabolicOperatorWithDrift (I := I) G B.T
+        (fun _ y => (0 : TangentSpace I y))
+        (fun s y => support.phi s y ^ (i + 1)) t x ≤ _
+    exact parabolic_pow_le_nhds (I := I) B.T
+      (fun _ y => (0 : TangentSpace I y)) support.phi t x eps
+      (support.lower_nhds.self_of_nhdsWithin
+        (show (t, x) ∈ spacetimeSlab (M := M) B.T from ⟨ht, Set.mem_univ x⟩)).1
+      support.time_diff support.space_diff_nhds support.grad_diff support.parabolic_le i
+  have hcross := support_pow_cross (I := I) B (m := m) (k := i) (p := i)
+    hgrad hi support ht htpos heps
+  have hcoef0 : 0 ≤ Bernstein.Tower.Gcoef (I := I) B m i :=
+    Bernstein.Tower.Gcoef_nonneg (I := I) B m i
+  have hti0 : 0 ≤ t ^ i := pow_nonneg ht.1 i
+  have hwi0 : 0 ≤ B.w i t x := B.quantity_nonneg i t ht x
+  have hq_term :
+      v t x * parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y => (0 : TangentSpace I y)) qpow t x ≤
+        (((i + 1 : Nat) : Real) * eps) *
+          t ^ i * (support.phi t x) ^ i * B.w i t x := by
+    have hmult := mul_le_mul_of_nonneg_left hq_bound
+      (mul_nonneg hti0 hwi0)
+    dsimp [qpow, v] at hmult ⊢
+    calc
+      t ^ i * B.w i t x *
+            parabolicOperatorWithDrift (I := I) G B.T
+              (fun _ y => (0 : TangentSpace I y))
+              (fun s y => support.phi s y ^ (i + 1)) t x ≤
+          t ^ i * B.w i t x *
+            (((i + 1 : Nat) : Real) * eps * support.phi t x ^ i) := hmult
+      _ = (((i + 1 : Nat) : Real) * eps) *
+          t ^ i * support.phi t x ^ i * B.w i t x := by ring
+  have hcross_term :
+      -2 * (G.metric t).inner x
+          (Family.gradientAt (I := I) G t (qpow t) x)
+          (Family.gradientAt (I := I) G t (v t) x) ≤
+        (1 / 2 : Real) * t ^ i * (support.phi t x) ^ (i + 1) *
+            B.w (i + 1) t x +
+          8 * (((i + 1 : Nat) : Real) ^ 2) * eps * t ^ i *
+            (support.phi t x) ^ i * B.w i t x := by
+    rw [hv_gradient]
+    simp only [map_smul, smul_eq_mul]
+    have hmult := mul_le_mul_of_nonneg_left hcross hti0
+    dsimp [qpow] at hmult ⊢
+    unfold Family.gradientAt
+    calc
+      -2 * (t ^ i * (G.metric t).inner x
+            (gradientFun (I := I) (G.metric t)
+              (fun y : M => support.phi t y ^ (i + 1)) x)
+            (gradientFun (I := I) (G.metric t) (B.w i t) x)) =
+          t ^ i * (-2 * (G.metric t).inner x
+            (gradientFun (I := I) (G.metric t)
+              (fun y : M => support.phi t y ^ (i + 1)) x)
+            (gradientFun (I := I) (G.metric t) (B.w i t) x)) := by ring
+      _ ≤ t ^ i * ((1 / 2 : Real) * support.phi t x ^ (i + 1) *
+          B.w (i + 1) t x + 8 * (((i + 1 : Nat) : Real) ^ 2) * eps *
+            support.phi t x ^ i * B.w i t x) := hmult
+      _ = (1 / 2 : Real) * t ^ i * support.phi t x ^ (i + 1) *
+            B.w (i + 1) t x +
+          8 * (((i + 1 : Nat) : Real) ^ 2) * eps * t ^ i *
+            support.phi t x ^ i * B.w i t x := by ring
+  rw [show (fun s y => Bernstein.Tower.Gcoef (I := I) B m i *
+        (s ^ i * (support.phi s y) ^ (i + 1) * B.w i s y)) =
+      (fun s y => Bernstein.Tower.Gcoef (I := I) B m i *
+        (qpow s y * v s y)) by
+      funext s y
+      dsimp [qpow, v]
+      ring]
+  rw [hscale, hmul, hv_parabolic]
+  have hheat_mul :
+      (support.phi t x) ^ (i + 1) *
+          ((i : Real) * t ^ (i - 1) * B.w i t x +
+            t ^ i * (d - B.wLap i t x)) ≤
+        (support.phi t x) ^ (i + 1) *
+          ((i : Real) * t ^ (i - 1) * B.w i t x +
+            t ^ i * (-2 * B.w (i + 1) t x +
+              towerReactionSum (M := M) B.w B.c i t x)) := by
+    apply mul_le_mul_of_nonneg_left _
+      (pow_nonneg
+        (support.lower_nhds.self_of_nhdsWithin
+          (show (t, x) ∈ spacetimeSlab (M := M) B.T from
+            ⟨ht, Set.mem_univ x⟩)).1 (i + 1))
+    exact add_le_add_right (mul_le_mul_of_nonneg_left hheat hti0) _
+  apply mul_le_mul_of_nonneg_left _ hcoef0
+  calc
+    qpow t x *
+          ((i : Real) * t ^ (i - 1) * B.w i t x +
+            t ^ i * (d - B.wLap i t x)) +
+        v t x * parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y => (0 : TangentSpace I y)) qpow t x -
+        2 * (G.metric t).inner x
+          (Family.gradientAt (I := I) G t (qpow t) x)
+          (Family.gradientAt (I := I) G t (v t) x) ≤
+      (support.phi t x) ^ (i + 1) *
+          ((i : Real) * t ^ (i - 1) * B.w i t x +
+            t ^ i * (d - B.wLap i t x)) +
+        (((i + 1 : Nat) : Real) * eps) * t ^ i *
+          (support.phi t x) ^ i * B.w i t x +
+        ((1 / 2 : Real) * t ^ i * (support.phi t x) ^ (i + 1) *
+            B.w (i + 1) t x +
+          8 * (((i + 1 : Nat) : Real) ^ 2) * eps * t ^ i *
+            (support.phi t x) ^ i * B.w i t x) := by
+      dsimp [qpow, v]
+      linarith only [hq_term, hcross_term]
+    _ ≤ (support.phi t x) ^ (i + 1) *
+          ((i : Real) * t ^ (i - 1) * B.w i t x +
+            t ^ i * (-2 * B.w (i + 1) t x +
+              towerReactionSum (M := M) B.w B.c i t x)) +
+        (1 / 2 : Real) * t ^ i * (support.phi t x) ^ (i + 1) *
+          B.w (i + 1) t x +
+        cutErrCoeff i * eps * t ^ i * (support.phi t x) ^ i *
+          B.w i t x := by
+      rw [cutErrCoeff]
+      simp only [Nat.cast_add, Nat.cast_one]
+      linarith only [hheat_mul]
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
+  [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [I.Boundaryless] in
+private theorem cutLevel_le
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    {m n i : Nat} (hgrad : TowerNormGradUpTo (I := I) B m) (hi : i ≤ m)
+    {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M)
+    (d : Real)
+    (hd : HasDerivWithinAt (fun s : Real => B.w i s x) d (Set.Icc 0 B.T) t)
+    (hheat : d - B.wLap i t x ≤
+      -2 * B.w (i + 1) t x + towerReactionSum (M := M) B.w B.c i t x) :
+    parabolicOperatorWithDrift (I := I) G B.T
+        (fun _ y => (0 : TangentSpace I y))
+        (fun s y => Bernstein.Tower.Gcoef (I := I) B m i *
+          (s ^ i * cut.chi n s y ^ (i + 1) * B.w i s y)) t x ≤
+      Bernstein.Tower.Gcoef (I := I) B m i *
+        (cut.chi n t x ^ (i + 1) *
+            ((i : Real) * t ^ (i - 1) * B.w i t x +
+              t ^ i * (-2 * B.w (i + 1) t x +
+                towerReactionSum (M := M) B.w B.c i t x)) +
+          (1 / 2 : Real) * t ^ i * cut.chi n t x ^ (i + 1) *
+            B.w (i + 1) t x +
+          cutErrCoeff i * cut.err n * t ^ i * cut.chi n t x ^ i *
+            B.w i t x) := by
+  let support : ParabolicCutoffLowerSupportAt
+      (I := I) G B.T (cut.err n) (cut.chi n) t x :=
+    { phi := cut.chi n
+      eq_at := rfl
+      lower_nhds := by
+        filter_upwards [self_mem_nhdsWithin] with p hp
+        exact ⟨(cut.range n p.1 p.2 hp.1).1, le_rfl⟩
+      time_diff := cut.time_diff n t ht htpos x
+      space_diff_nhds := Filter.Eventually.of_forall fun y => cut.space_diff ht y
+      grad_diff := cut.grad_diff ht x
+      grad_sq_le := cut.grad_sq_le n t ht htpos x
+      parabolic_le := cut.parabolic_le n t ht htpos x }
+  exact supportLevel_le (I := I) B hgrad hi support ht htpos
+    (cut.err_nonneg n) d hd hheat
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
+  [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [I.Boundaryless] in
+private theorem GfunSupport_parabolic_le
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    {m : Nat} (hm : 1 ≤ m)
+    (hgrad : TowerNormGradUpTo (I := I) B m)
+    {eps t : Real} {chi : Real → M → Real} {x : M}
+    (support : ParabolicCutoffLowerSupportAt (I := I) G B.T eps chi t x)
+    (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t)
+    (hchi : chi t x ∈ Set.Icc (0 : Real) 1) (heps : 0 ≤ eps)
+    (hIH : ∀ j, j < m →
+      t ^ j * B.w j t x ≤ (Bernstein.towerConst B.c B.α j) ^ 2 * B.K ^ 2)
+    (hsmall : 2 * eps * B.T * cutErrCoeff m ≤ 1) :
+    let F := GfunLocal (I := I) B support.phi m
+    DifferentiableWithinAt Real (fun s => F s x) (Set.Icc 0 B.T) t ∧
+      (∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(Real, Real) (F t) y) ∧
+      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun y : M =>
+        gradientFun (I := I) (G.metric t) (F t) y) x ∧
+      parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y ↦ (0 : TangentSpace I y)) F t x ≤
+        (Bernstein.towerBarTop B.c (Bernstein.towerConst B.c B.α) m +
+          Bernstein.towerBeta B.c B.α (Bernstein.towerConst B.c B.α) m *
+            ∑ i ∈ Finset.range m,
+              Bernstein.towerFactCoeff m i *
+                Bernstein.towerBarGood B.c (Bernstein.towerConst B.c B.α) i) * B.K ^ 3 +
+        9 * eps * Bernstein.Tower.Gcoef (I := I) B m 0 * B.K ^ 2 := by
+  classical
+  dsimp only
+  set q : Real := support.phi t x with hq
+  set C : Nat → Real := Bernstein.towerConst B.c B.α with hC
+  set beta : Real := Bernstein.towerBeta B.c B.α C m with hbeta
+  set barTop : Real := Bernstein.towerBarTop B.c C m with hbarTop
+  have hq0 : 0 ≤ q := by simpa only [hq, support.eq_at] using hchi.1
+  have hq1 : q ≤ 1 := by simpa only [hq, support.eq_at] using hchi.2
+  have hqpow_le : ∀ k : Nat, q ^ k ≤ 1 := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+        rw [pow_succ]
+        calc
+          q ^ k * q ≤ q ^ k * 1 :=
+            mul_le_mul_of_nonneg_left hq1 (pow_nonneg hq0 k)
+          _ = q ^ k := mul_one _
+          _ ≤ 1 := ih
+  have hbeta0 : 0 ≤ beta := by
+    simpa only [hbeta, hC] using Bernstein.towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
+  have hbarTop0 : 0 ≤ barTop := by
+    simpa only [hbarTop, hC] using Bernstein.towerBarTop_nonneg B.reactionConstant_nonneg B.α m
+  let tau : TimeInterval.RealTimeInterval.RegularTime B.D :=
+    ⟨t, B.regular_on_positive_time t ht htpos⟩
+  set dvec : Nat → Real := fun i ↦ Classical.choose (B.towerHeatBound i tau x) with hdvec
+  have hspec : ∀ i : Nat,
+      HasDerivWithinAt (fun r : Real ↦ B.w i r x) (dvec i) B.D.carrier t ∧
+      dvec i ≤ B.wLap i t x +
+        (-2 * B.w (i + 1) t x + towerReactionSum (M := M) B.w B.c i t x) := by
+    intro i
+    have h := Classical.choose_spec (B.towerHeatBound i tau x)
+    simpa only [hdvec, tau] using h
+  have hd : ∀ i : Nat,
+      HasDerivWithinAt (fun r : Real ↦ B.w i r x) (dvec i) (Set.Icc 0 B.T) t :=
+    fun i ↦ (hspec i).1.mono B.time_window_subset
+  let term : Nat → Real → M → Real := fun i s y ↦
+    (Bernstein.Tower.Gcoef (I := I) B m i * s ^ i) *
+      (support.phi s y ^ (i + 1) * B.w i s y)
+  have htime : ∀ i ∈ Finset.range (m + 1),
+      DifferentiableWithinAt Real (fun s : Real ↦ term i s x) (Set.Icc 0 B.T) t := by
+    intro i _
+    have hprod :=
+      ((((hasDerivWithinAt_id t (Set.Icc 0 B.T)).pow i).differentiableWithinAt.mul
+        (support.time_diff.pow (i + 1))).mul
+          (hd i).differentiableWithinAt)
+    simpa only [term, Pi.mul_apply, Pi.pow_apply, id_eq, mul_assoc] using
+      hprod.const_mul (Bernstein.Tower.Gcoef (I := I) B m i)
+  have hspace : ∀ i ∈ Finset.range (m + 1), ∀ᶠ y in 𝓝 x,
+      MDifferentiableAt I 𝓘(Real, Real) (term i t) y := by
+    intro i _
+    filter_upwards [support.space_diff_nhds] with y hy
+    have hprod := (hy.pow (i + 1)).mul (B.spatial_differentiable i t ht htpos y)
+    rw [show term i t =
+        (Bernstein.Tower.Gcoef (I := I) B m i * t ^ i) •
+          (fun z : M => support.phi t z ^ (i + 1) * B.w i t z) by
+      funext z
+      simp only [term, Pi.smul_apply, smul_eq_mul]]
+    exact hprod.const_smul (Bernstein.Tower.Gcoef (I := I) B m i * t ^ i)
+  have hgradTerm : ∀ i ∈ Finset.range (m + 1),
+      MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
+        gradientFun (I := I) (G.metric t) (term i t) z) x := by
+    intro i _
+    let qpow : M → Real := fun z ↦ support.phi t z ^ (i + 1)
+    let wi : M → Real := B.w i t
+    have hq_space : ∀ᶠ z in 𝓝 x,
+        MDifferentiableAt I 𝓘(Real, Real) qpow z := by
+      filter_upwards [support.space_diff_nhds] with z hz
+      have hpow := hz.pow (i + 1)
+      rw [show support.phi t ^ (i + 1) =
+          (fun y => support.phi t y ^ (i + 1)) by
+        funext y
+        rw [Pi.pow_apply]] at hpow
+      exact hpow
+    have hw_space : ∀ z : M, MDifferentiableAt I 𝓘(Real, Real) wi z := by
+      intro z
+      simpa only [wi] using B.spatial_differentiable i t ht htpos z
+    have hq_grad :
+        MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun w : M ↦
+        gradientFun (I := I) (G.metric t) qpow w) x := by
+      have hrhs := (((support.space_diff_nhds.self_of_nhds.pow i).const_smul
+        (((i + 1 : Nat) : Real))).smul_section support.grad_diff)
+      refine hrhs.congr_of_eventuallyEq ?_
+      filter_upwards [support.space_diff_nhds] with z hz
+      exact congrArg (fun b =>
+        (⟨z, b⟩ : TotalSpace E (TangentSpace I : M → Type _)))
+        (gradientFun_pow (I := I) (G.metric t) i hz)
+    have hw_grad :
+        MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun w : M ↦
+        gradientFun (I := I) (G.metric t) wi w) x := by
+      simpa only [wi] using B.gradient_differentiable i t ht htpos x
+    have hprod_grad : MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
+        gradientFun (I := I) (G.metric t) (fun w ↦ qpow w * wi w) z) x := by
+      have hplain :
+          (fun z : M ↦ gradientFun (I := I) (G.metric t)
+            (fun w ↦ qpow w * wi w) z) =ᶠ[𝓝 x]
+            (fun z : M ↦ qpow z • gradientFun (I := I) (G.metric t) wi z +
+              wi z • gradientFun (I := I) (G.metric t) qpow z) := by
+        filter_upwards [hq_space] with z hz
+        exact gradientFun_mul (I := I) (G.metric t) hz (hw_space z)
+      exact (mdifferentiableAt_add_section
+        (hq_space.self_of_nhds.smul_section hw_grad)
+        ((hw_space x).smul_section hq_grad)).congr_of_eventuallyEq (by
+          filter_upwards [hplain] with z hz
+          exact congrArg (fun b =>
+            (⟨z, b⟩ : TotalSpace E (TangentSpace I : M → Type _))) hz)
+    let hcoef : Real := Bernstein.Tower.Gcoef (I := I) B m i * t ^ i
+    have hscaled := hprod_grad.smul_const_section (a := hcoef)
+    rw [show term i t =
+        hcoef • (fun z : M => qpow z * wi z) by
+      funext z
+      simp only [term, hcoef, qpow, wi, Pi.smul_apply, smul_eq_mul]]
+    refine hscaled.congr_of_eventuallyEq ?_
+    filter_upwards [hq_space] with z hz
+    exact congrArg (fun b =>
+      (⟨z, b⟩ : TotalSpace E (TangentSpace I : M → Type _)))
+      (by
+        exact gradientFun_const_smul (I := I) (G.metric t) hcoef
+          (hz.mul (hw_space z)))
+  have hF :
+      GfunLocal (I := I) B support.phi m =
+        (fun s y ↦ ∑ i ∈ Finset.range (m + 1), term i s y) := by
+    funext s y
+    rw [GfunLocal]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [term]
+    ring
+  have hsum :
+      parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y ↦ (0 : TangentSpace I y))
+          (GfunLocal (I := I) B support.phi m) t x =
+        ∑ i ∈ Finset.range (m + 1),
+          parabolicOperatorWithDrift (I := I) G B.T
+            (fun _ y ↦ (0 : TangentSpace I y)) (term i) t x := by
+    rw [hF]
+    exact parabolic_sum_nhds (I := I) (Finset.range (m + 1)) B.T
+      (fun _ y ↦ (0 : TangentSpace I y)) term t x htime hspace hgradTerm
+  have hreg := finset_sum_regularity (I := I) (G := G)
+    (Finset.range (m + 1)) term B.T t x htime hspace hgradTerm
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [hF]
+    exact hreg.1
+  · rw [hF]
+    exact hreg.2.1
+  · rw [hF]
+    exact hreg.2.2
+  have hlevel : ∀ i ∈ Finset.range (m + 1),
+      parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y ↦ (0 : TangentSpace I y)) (term i) t x ≤
+        Bernstein.Tower.Gcoef (I := I) B m i *
+          (q ^ (i + 1) *
+              ((i : Real) * t ^ (i - 1) * B.w i t x +
+                t ^ i * (-2 * B.w (i + 1) t x +
+                  towerReactionSum (M := M) B.w B.c i t x)) +
+            (1 / 2 : Real) * t ^ i * q ^ (i + 1) * B.w (i + 1) t x +
+            cutErrCoeff i * eps * t ^ i * q ^ i * B.w i t x) := by
+    intro i hi
+    have him : i ≤ m := by
+      simpa only [Finset.mem_range, Nat.lt_add_one_iff] using hi
+    have hheat : dvec i - B.wLap i t x ≤
+        -2 * B.w (i + 1) t x + towerReactionSum (M := M) B.w B.c i t x := by
+      linarith only [(hspec i).2]
+    rw [show term i =
+        (fun s y => Bernstein.Tower.Gcoef (I := I) B m i *
+          (s ^ i * support.phi s y ^ (i + 1) * B.w i s y)) by
+      funext s y
+      simp only [term]
+      ring]
+    simpa only [hq] using supportLevel_le (I := I) B hgrad him support
+      ht htpos heps (dvec i) (hd i) hheat
+  let timeTerm : Nat → Real := fun i ↦
+    Bernstein.Tower.Gcoef (I := I) B m i *
+      ((i : Real) * t ^ (i - 1) * q ^ (i + 1) * B.w i t x)
+  let negTerm : Nat → Real := fun i ↦
+    (3 / 2 : Real) * beta * Bernstein.towerFactCoeff m i * t ^ i * q ^ (i + 1) *
+      B.w (i + 1) t x
+  let errTerm : Nat → Real := fun i ↦
+    Bernstein.Tower.Gcoef (I := I) B m i * cutErrCoeff i * eps *
+      t ^ i * q ^ i * B.w i t x
+  let forceTerm : Nat → Real := fun i ↦
+    beta * Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i * B.K ^ 3
+  let lowerBound : Nat → Real := fun i ↦
+    timeTerm i - negTerm i + errTerm i + forceTerm i
+  let topNeg : Real := (3 / 2 : Real) * t ^ m * q ^ (m + 1) * B.w (m + 1) t x
+  let topSpace : Real := barTop * B.K * (t ^ m * q ^ (m + 1) * B.w m t x)
+  let topBound : Real :=
+    timeTerm m - topNeg + topSpace + barTop * B.K ^ 3 + errTerm m
+  have hlower : ∀ i ∈ Finset.range m,
+      parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y ↦ (0 : TangentSpace I y)) (term i) t x ≤ lowerBound i := by
+    intro i hi
+    have him : i < m := Finset.mem_range.mp hi
+    have hGi : Bernstein.Tower.Gcoef (I := I) B m i =
+        beta * Bernstein.towerFactCoeff m i := by
+      rw [Bernstein.Tower.Gcoef, ite_eq_right (by omega : ¬ i = m), hbeta, hC]
+    have hR := Bernstein.Tower.tpow_mul_reactionSum_le (I := I) B i htpos
+      (fun j hj ↦ hIH j (lt_of_le_of_lt hj him))
+    rw [← hC] at hR
+    have hforce0 : 0 ≤ Bernstein.towerBarGood B.c C i * B.K ^ 3 :=
+      mul_nonneg (by simpa only [hC] using Bernstein.towerBarGood_nonneg B.reactionConstant_nonneg B.α i)
+        (pow_nonneg (le_of_lt B.curvatureBound_pos) 3)
+    have hRq : q ^ (i + 1) *
+        (t ^ i * towerReactionSum (M := M) B.w B.c i t x) ≤
+          Bernstein.towerBarGood B.c C i * B.K ^ 3 := by
+      calc
+        q ^ (i + 1) * (t ^ i * towerReactionSum (M := M) B.w B.c i t x) ≤
+            q ^ (i + 1) * (Bernstein.towerBarGood B.c C i * B.K ^ 3) :=
+          mul_le_mul_of_nonneg_left hR (pow_nonneg hq0 (i + 1))
+        _ ≤ 1 * (Bernstein.towerBarGood B.c C i * B.K ^ 3) :=
+          mul_le_mul_of_nonneg_right (hqpow_le (i + 1)) hforce0
+        _ = Bernstein.towerBarGood B.c C i * B.K ^ 3 := one_mul _
+    have hcoef0 : 0 ≤ beta * Bernstein.towerFactCoeff m i :=
+      mul_nonneg hbeta0 (Bernstein.towerFactCoeff_nonneg _ _)
+    have hRqcoef := mul_le_mul_of_nonneg_left hRq hcoef0
+    have hraw := hlevel i (Finset.mem_range.mpr (lt_trans him (Nat.lt_succ_self m)))
+    rw [hGi] at hraw
+    dsimp only [lowerBound, timeTerm, negTerm, errTerm, forceTerm]
+    rw [hGi]
+    linarith only [hraw, hRqcoef]
+  have htop :
+      parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y ↦ (0 : TangentSpace I y)) (term m) t x ≤ topBound := by
+    have hGm : Bernstein.Tower.Gcoef (I := I) B m m = 1 := by
+      rw [Bernstein.Tower.Gcoef]
+      simp
+    have hreact := Bernstein.Tower.reactionSum_top_le (I := I) B hm htpos ht hIH
+    rw [← hC, ← hbarTop] at hreact
+    have htm0 : 0 ≤ t ^ m := pow_nonneg ht.1 m
+    have htmne : t ^ m ≠ 0 := ne_of_gt (pow_pos htpos m)
+    have htmR :
+        t ^ m * towerReactionSum (M := M) B.w B.c m t x ≤
+          barTop * B.K * (t ^ m * B.w m t x) + barTop * B.K ^ 3 := by
+      calc
+        t ^ m * towerReactionSum (M := M) B.w B.c m t x ≤
+            t ^ m * (barTop * B.K * (B.w m t x + B.K ^ 2 / t ^ m)) :=
+          mul_le_mul_of_nonneg_left hreact htm0
+        _ = barTop * B.K * (t ^ m * B.w m t x) + barTop * B.K ^ 3 := by
+          field_simp
+    have htopForce0 : 0 ≤ barTop * B.K ^ 3 :=
+      mul_nonneg hbarTop0 (pow_nonneg (le_of_lt B.curvatureBound_pos) 3)
+    have hRq : q ^ (m + 1) *
+        (t ^ m * towerReactionSum (M := M) B.w B.c m t x) ≤
+          topSpace + barTop * B.K ^ 3 := by
+      calc
+        q ^ (m + 1) * (t ^ m * towerReactionSum (M := M) B.w B.c m t x) ≤
+            q ^ (m + 1) *
+              (barTop * B.K * (t ^ m * B.w m t x) + barTop * B.K ^ 3) :=
+          mul_le_mul_of_nonneg_left htmR (pow_nonneg hq0 (m + 1))
+        _ = topSpace + q ^ (m + 1) * (barTop * B.K ^ 3) := by
+          dsimp only [topSpace]
+          ring
+        _ ≤ topSpace + 1 * (barTop * B.K ^ 3) :=
+          add_le_add_right
+            (mul_le_mul_of_nonneg_right (hqpow_le (m + 1)) htopForce0) topSpace
+        _ = topSpace + barTop * B.K ^ 3 := by ring
+    have hraw := hlevel m (Finset.mem_range.mpr (Nat.lt_succ_self m))
+    rw [hGm] at hraw
+    dsimp only [topBound, timeTerm, topNeg, topSpace, errTerm]
+    rw [hGm]
+    linarith only [hraw, hRq]
+  have hsumBound :
+      (∑ i ∈ Finset.range (m + 1),
+        parabolicOperatorWithDrift (I := I) G B.T
+          (fun _ y ↦ (0 : TangentSpace I y)) (term i) t x) ≤
+        (∑ i ∈ Finset.range m, lowerBound i) + topBound := by
+    rw [Finset.sum_range_succ]
+    exact add_le_add (Finset.sum_le_sum hlower) htop
+  have hW := cutWsum_nonpos (I := I) B hm ht x hq0 hq1 heps hsmall
+  dsimp only at hW
+  rw [← hbeta, ← hbarTop] at hW
+  rw [Finset.mul_sum] at hW
+  have hW' : (∑ i ∈ Finset.range (m + 1), timeTerm i) -
+      (∑ i ∈ Finset.range m, negTerm i) + topSpace +
+      (∑ i ∈ Finset.range (m + 1), errTerm i) ≤ errTerm 0 := by
+    simpa only [timeTerm, negTerm, topSpace, errTerm, Nat.cast_zero, zero_mul,
+      pow_zero, one_mul, mul_assoc] using hW
+  rw [Finset.sum_range_succ, Finset.sum_range_succ] at hW'
+  have hforceSum :
+      (∑ i ∈ Finset.range m, forceTerm i) =
+        beta * (∑ i ∈ Finset.range m,
+          Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i) * B.K ^ 3 := by
+    dsimp only [forceTerm]
+    rw [Finset.mul_sum, Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  have hlowerSum :
+      (∑ i ∈ Finset.range m, lowerBound i) =
+        (∑ i ∈ Finset.range m, timeTerm i) -
+          (∑ i ∈ Finset.range m, negTerm i) +
+          (∑ i ∈ Finset.range m, errTerm i) +
+          (∑ i ∈ Finset.range m, forceTerm i) := by
+    simp only [lowerBound, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  have htopNeg0 : 0 ≤ topNeg := by
+    dsimp only [topNeg]
+    exact mul_nonneg
+      (mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg ht.1 m))
+        (pow_nonneg hq0 (m + 1))) (B.quantity_nonneg (m + 1) t ht x)
+  have hassembled :
+      (∑ i ∈ Finset.range m, lowerBound i) + topBound ≤
+        errTerm 0 +
+          (barTop + beta * (∑ i ∈ Finset.range m,
+            Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i)) * B.K ^ 3 := by
+    rw [hlowerSum, hforceSum]
+    dsimp only [topBound]
+    linarith only [hW', htopNeg0]
+  have herr0 : errTerm 0 ≤
+      9 * eps * Bernstein.Tower.Gcoef (I := I) B m 0 * B.K ^ 2 := by
+    have hcoef0 : 0 ≤
+        9 * eps * Bernstein.Tower.Gcoef (I := I) B m 0 := by
+      exact mul_nonneg
+        (mul_nonneg (by norm_num) heps)
+        (Bernstein.Tower.Gcoef_nonneg (I := I) B m 0)
+    calc
+      errTerm 0 =
+          (9 * eps * Bernstein.Tower.Gcoef (I := I) B m 0) * B.w 0 t x := by
+        simp only [errTerm, cutErrCoeff, Nat.cast_zero, zero_add, pow_zero]
+        ring
+      _ ≤ (9 * eps * Bernstein.Tower.Gcoef (I := I) B m 0) * B.K ^ 2 :=
+        mul_le_mul_of_nonneg_left (B.initial_order_bound t ht x) hcoef0
+      _ = 9 * eps * Bernstein.Tower.Gcoef (I := I) B m 0 * B.K ^ 2 := rfl
+  rw [hsum]
+  linarith only [hsumBound, hassembled, herr0]
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
+  [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+theorem GfunCut_parabolic_le
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    {m n : Nat} (hm : 1 ≤ m)
+    (hgrad : TowerNormGradUpTo (I := I) B m)
+    {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t) (x : M)
+    (hIH : ∀ j, j < m →
+      t ^ j * B.w j t x ≤ (Bernstein.towerConst B.c B.α j) ^ 2 * B.K ^ 2)
+    (hsmall : 2 * cut.err n * B.T * cutErrCoeff m ≤ 1) :
+    parabolicOperatorWithDrift (I := I) G B.T
+        (fun _ y ↦ (0 : TangentSpace I y))
+        (GfunCut (I := I) B cut m n) t x ≤
+      (Bernstein.towerBarTop B.c (Bernstein.towerConst B.c B.α) m +
+          Bernstein.towerBeta B.c B.α (Bernstein.towerConst B.c B.α) m *
+            ∑ i ∈ Finset.range m,
+              Bernstein.towerFactCoeff m i *
+                Bernstein.towerBarGood B.c (Bernstein.towerConst B.c B.α) i) * B.K ^ 3 +
+        9 * cut.err n * Bernstein.Tower.Gcoef (I := I) B m 0 * B.K ^ 2 := by
+  let support : ParabolicCutoffLowerSupportAt
+      (I := I) G B.T (cut.err n) (cut.chi n) t x :=
+    { phi := cut.chi n
+      eq_at := rfl
+      lower_nhds := by
+        filter_upwards [self_mem_nhdsWithin] with p hp
+        exact ⟨(cut.range n p.1 p.2 hp.1).1, le_rfl⟩
+      time_diff := cut.time_diff n t ht htpos x
+      space_diff_nhds := Filter.Eventually.of_forall fun y => cut.space_diff ht y
+      grad_diff := cut.grad_diff ht x
+      grad_sq_le := cut.grad_sq_le n t ht htpos x
+      parabolic_le := cut.parabolic_le n t ht htpos x }
+  have hbound :=
+    (GfunSupport_parabolic_le (I := I) B hm hgrad support ht htpos
+      (cut.range n t x ht) (cut.err_nonneg n) hIH hsmall).2.2.2
+  rw [show GfunLocal (I := I) B (cut.chi n) m = GfunCut (I := I) B cut m n by
+    funext s y
+    rw [GfunLocal, GfunCut]] at hbound
+  exact hbound
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M]
+  [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+private theorem GfunCut_time_diff
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    (m n : Nat) {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t)
+    (x : M) :
+    DifferentiableWithinAt Real
+      (fun s : Real ↦ GfunCut (I := I) B cut m n s x)
+      (Set.Icc 0 B.T) t := by
+  classical
+  let τ : TimeInterval.RealTimeInterval.RegularTime B.D :=
+    ⟨t, B.regular_on_positive_time t ht htpos⟩
+  set dvec : Nat → Real := fun i ↦ Classical.choose (B.towerHeatBound i τ x) with hdvec
+  have hd : ∀ i : Nat,
+      HasDerivWithinAt (fun s : Real ↦ B.w i s x) (dvec i)
+        (Set.Icc 0 B.T) t := by
+    intro i
+    have hi := (Classical.choose_spec (B.towerHeatBound i τ x)).1
+    have hi' : HasDerivWithinAt (fun s : Real ↦ B.w i s x) (dvec i)
+        B.D.carrier t := by
+      simpa only [hdvec, τ] using hi
+    exact hi'.mono B.time_window_subset
+  let term : Nat → Real → Real := fun i s ↦
+    Bernstein.Tower.Gcoef (I := I) B m i * s ^ i *
+      (cut.chi n s x) ^ (i + 1) * B.w i s x
+  have hterm : ∀ i ∈ Finset.range (m + 1),
+      DifferentiableWithinAt Real (term i) (Set.Icc 0 B.T) t := by
+    intro i _
+    have hprod :=
+      ((((hasDerivWithinAt_id t (Set.Icc 0 B.T)).pow i).differentiableWithinAt.mul
+        ((cut.time_diff n t ht htpos x).pow (i + 1))).mul
+          (hd i).differentiableWithinAt)
+    simpa only [term, Pi.mul_apply, Pi.pow_apply, id_eq, mul_assoc] using
+      hprod.const_mul (Bernstein.Tower.Gcoef (I := I) B m i)
+  rw [show (fun s : Real ↦ GfunCut (I := I) B cut m n s x) =
+      (fun s : Real ↦ ∑ i ∈ Finset.range (m + 1), term i s) by
+    funext s
+    rw [GfunCut]]
+  exact DifferentiableWithinAt.fun_sum hterm
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M → Type _)] in
+private theorem GfunCut_space_diff
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    (m n : Nat) {t : Real} (ht : t ∈ Set.Icc 0 B.T) (htpos : 0 < t)
+    (x : M) :
+    MDifferentiableAt I 𝓘(Real, Real)
+      (GfunCut (I := I) B cut m n t) x := by
+  classical
+  let f : Nat → M → Real := fun i y ↦
+    (cut.chi n t y) ^ (i + 1) * B.w i t y
+  let c : Nat → Real := fun i ↦
+    Bernstein.Tower.Gcoef (I := I) B m i * t ^ i
+  rw [show GfunCut (I := I) B cut m n t =
+      (fun y : M ↦ ∑ i ∈ Finset.range (m + 1), c i * f i y) by
+    funext y
+    rw [GfunCut]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [c, f]
+    ring]
+  rw [show (fun y : M => ∑ i ∈ Finset.range (m + 1), c i * f i y) =
+      ∑ i ∈ Finset.range (m + 1), c i • f i by
+    funext y
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]]
+  exact MDifferentiableAt.sum (fun i _ =>
+    (((cut.space_diff (n := n) ht x).pow (i + 1)).mul
+      (B.spatial_differentiable i t ht htpos x)).const_smul (c i))
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [NeZero (Module.finrank Real E)] in
+theorem Tower.estimate_cutoff_at
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    (m : Nat)
+    (hgrad : TowerNormGradUpTo (I := I) B m) :
+    ∀ t : Real, t ∈ Set.Icc 0 B.T → 0 < t → ∀ x : M,
+      t ^ m * B.w m t x ≤ (Bernstein.towerConst B.c B.α m) ^ 2 * B.K ^ 2 := by
+  revert hgrad
+  induction m using Nat.strong_induction_on with
+  | ind m IH =>
+    intro hgrad
+    rcases Nat.eq_zero_or_pos m with hm0 | hmpos
+    · subst hm0
+      intro t ht _ x
+      simp only [pow_zero, one_mul, Bernstein.towerConst_zero, one_pow]
+      exact B.initial_order_bound t ht x
+    · classical
+      set C : Nat → Real := Bernstein.towerConst B.c B.α with hC
+      set beta : Real := Bernstein.towerBeta B.c B.α C m with hbeta
+      have hbeta0 : 0 ≤ beta := by
+        simpa only [hbeta, hC] using Bernstein.towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
+      set barTop : Real := Bernstein.towerBarTop B.c C m with hbarTop
+      have hbarTop0 : 0 ≤ barTop := by
+        simpa only [hbarTop, hC] using Bernstein.towerBarTop_nonneg B.reactionConstant_nonneg B.α m
+      set aBar : Real := beta * (Nat.factorial (m - 1) : Real) * B.K ^ 2
+        with haBar
+      set bCore : Real :=
+        (barTop + beta * ∑ i ∈ Finset.range m,
+          Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i) * B.K ^ 3
+        with hbCore
+      let bErr : Nat → Real := fun n ↦
+        9 * cut.err n * Bernstein.Tower.Gcoef (I := I) B m 0 * B.K ^ 2
+      let bBar : Nat → Real := fun n ↦ bCore + bErr n
+      have haBar0 : 0 ≤ aBar := by
+        rw [haBar]
+        exact mul_nonneg
+          (mul_nonneg hbeta0 (Nat.cast_nonneg (Nat.factorial (m - 1))))
+          (pow_nonneg (le_of_lt B.curvatureBound_pos) 2)
+      have hsum0 : 0 ≤ ∑ i ∈ Finset.range m,
+          Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i := by
+        apply Finset.sum_nonneg
+        intro i _
+        exact mul_nonneg (Bernstein.towerFactCoeff_nonneg _ _)
+          (by simpa only [hC] using Bernstein.towerBarGood_nonneg B.reactionConstant_nonneg B.α i)
+      have hbCore0 : 0 ≤ bCore := by
+        rw [hbCore]
+        exact mul_nonneg
+          (add_nonneg hbarTop0 (mul_nonneg hbeta0 hsum0))
+          (pow_nonneg (le_of_lt B.curvatureBound_pos) 3)
+      have hbErr0 : ∀ n, 0 ≤ bErr n := by
+        intro n
+        dsimp only [bErr]
+        exact mul_nonneg
+          (mul_nonneg
+            (mul_nonneg (by norm_num) (cut.err_nonneg n))
+            (Bernstein.Tower.Gcoef_nonneg (I := I) B m 0))
+          (pow_nonneg (le_of_lt B.curvatureBound_pos) 2)
+      have hbBar0 : ∀ n, 0 ≤ bBar n :=
+        fun n ↦ add_nonneg hbCore0 (hbErr0 n)
+      have htK_slab : ∀ s : Real, s ∈ Set.Icc 0 B.T → s * B.K ≤ B.α := by
+        intro s hs
+        have hsle : s ≤ B.α / B.K := le_trans hs.2 B.time_le_scale_div_curvatureBound
+        calc
+          s * B.K ≤ (B.α / B.K) * B.K :=
+            mul_le_mul_of_nonneg_right hsle (le_of_lt B.curvatureBound_pos)
+          _ = B.α := div_mul_cancel₀ B.α (ne_of_gt B.curvatureBound_pos)
+      have hbound_cut : ∀ n : Nat,
+          2 * cut.err n * B.T * cutErrCoeff m ≤ 1 →
+          ∀ s : Real, s ∈ Set.Icc 0 B.T → ∀ y : M,
+            GfunCut (I := I) B cut m n s y ≤ aBar + bBar n * s := by
+        intro n hsmall
+        let F : Real → M → Real := GfunCut (I := I) B cut m n
+        let w : Real → M → Real := fun s y ↦ (aBar + bBar n * s) - F s y
+        have hFrec : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
+            DifferentiableWithinAt Real (fun r : Real ↦ F r y)
+                (Set.Icc 0 B.T) s ∧
+              (∀ᶠ z in 𝓝 y, MDifferentiableAt I 𝓘(Real, Real) (F s) z) ∧
+              MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
+                gradientFun (I := I) (G.metric s) (F s) z) y ∧
+              parabolicOperatorWithDrift (I := I) G B.T
+                (fun _ z ↦ (0 : TangentSpace I z)) F s y ≤ bBar n := by
+          intro s hs hspos y
+          let support : ParabolicCutoffLowerSupportAt
+              (I := I) G B.T (cut.err n) (cut.chi n) s y :=
+            { phi := cut.chi n
+              eq_at := rfl
+              lower_nhds := by
+                filter_upwards [self_mem_nhdsWithin] with p hp
+                exact ⟨(cut.range n p.1 p.2 hp.1).1, le_rfl⟩
+              time_diff := cut.time_diff n s hs hspos y
+              space_diff_nhds := Filter.Eventually.of_forall fun z => cut.space_diff hs z
+              grad_diff := cut.grad_diff hs y
+              grad_sq_le := cut.grad_sq_le n s hs hspos y
+              parabolic_le := cut.parabolic_le n s hs hspos y }
+          have hrec := GfunSupport_parabolic_le (I := I) B hmpos hgrad support
+            hs hspos (cut.range n s y hs) (cut.err_nonneg n)
+            (fun j hj ↦ by
+              have hgrad_j : TowerNormGradUpTo (I := I) B j := by
+                intro k hk
+                exact hgrad k (hk.trans (Nat.le_of_lt hj))
+              exact IH j hj hgrad_j s hs hspos y)
+            hsmall
+          rw [show GfunLocal (I := I) B support.phi m = F by
+            funext r z
+            change GfunLocal (I := I) B (cut.chi n) m r z =
+              GfunCut (I := I) B cut m n r z
+            rw [GfunLocal, GfunCut]] at hrec
+          simpa only [bBar, hbCore, bErr, hbarTop, hbeta, hC] using hrec
+        have hFtime : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
+            DifferentiableWithinAt Real (fun r : Real ↦ F r y)
+              (Set.Icc 0 B.T) s :=
+          fun s hs hspos y ↦ (hFrec s hs hspos y).1
+        have hFspace : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
+            MDifferentiableAt I 𝓘(Real, Real) (F s) y :=
+          fun s hs hspos y ↦ (hFrec s hs hspos y).2.1.self_of_nhds
+        have hFgrad : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
+            MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
+              gradientFun (I := I) (G.metric s) (F s) z) y :=
+          fun s hs hspos y ↦ (hFrec s hs hspos y).2.2.1
+        have hFcont : ContinuousOn (fun p : Real × M ↦ F p.1 p.2)
+            (Set.Icc 0 B.T ×ˢ cut.support n) := by
+          simpa only [F] using
+            (GfunCut_cont (I := I) B cut m n).mono (fun p hp ↦ by exact ⟨hp.1, Set.mem_univ _⟩)
+        have hinit : ∀ y : M, F 0 y ≤ aBar := by
+          intro y
+          have h0mem : (0 : Real) ∈ Set.Icc 0 B.T :=
+            ⟨le_rfl, le_of_lt B.time_pos⟩
+          have hF0 : F 0 y =
+              Bernstein.Tower.Gcoef (I := I) B m 0 * cut.chi n 0 y * B.w 0 0 y := by
+            change GfunCut (I := I) B cut m n 0 y = _
+            rw [GfunCut]
+            rw [Finset.sum_eq_single 0]
+            · simp
+            · intro i _ hi0
+              rcases Nat.eq_zero_or_pos i with hi | hi
+              · exact absurd hi hi0
+              · simp [zero_pow (by omega : i ≠ 0)]
+            · intro h
+              simp at h
+          have hGc0 : Bernstein.Tower.Gcoef (I := I) B m 0 =
+              beta * (Nat.factorial (m - 1) : Real) := by
+            rw [Bernstein.Tower.Gcoef, ite_eq_right (by omega : ¬ (0 : Nat) = m),
+              Bernstein.towerFactCoeff]
+            rw [Nat.factorial_zero, Nat.cast_one, div_one, ← hC, ← hbeta]
+          have hchi := cut.range n 0 y h0mem
+          have hw0 := B.quantity_nonneg 0 0 h0mem y
+          have hchi_w : cut.chi n 0 y * B.w 0 0 y ≤ B.K ^ 2 := by
+            calc
+              cut.chi n 0 y * B.w 0 0 y ≤ 1 * B.w 0 0 y :=
+                mul_le_mul_of_nonneg_right hchi.2 hw0
+              _ = B.w 0 0 y := one_mul _
+              _ ≤ B.K ^ 2 := B.initial_order_bound 0 h0mem y
+          rw [hF0, hGc0, haBar]
+          calc
+            beta * (Nat.factorial (m - 1) : Real) * cut.chi n 0 y * B.w 0 0 y =
+                (beta * (Nat.factorial (m - 1) : Real)) *
+                  (cut.chi n 0 y * B.w 0 0 y) := by ring
+            _ ≤ (beta * (Nat.factorial (m - 1) : Real)) * B.K ^ 2 :=
+              mul_le_mul_of_nonneg_left hchi_w
+                (mul_nonneg hbeta0 (Nat.cast_nonneg (Nat.factorial (m - 1))))
+        have hw_out : ∀ s : Real, s ∈ Set.Icc 0 B.T →
+            ∀ y : M, y ∉ cut.support n → 0 ≤ w s y := by
+          intro s hs y hy
+          dsimp only [w]
+          rw [show F s y = 0 by
+            exact GfunCut_off (I := I) B cut m n hs hy]
+          simpa only [sub_zero] using
+            add_nonneg haBar0 (mul_nonneg (hbBar0 n) hs.1)
+        have hw_cont : ContinuousOn (fun p : Real × M ↦ w p.1 p.2)
+            (Set.Icc 0 B.T ×ˢ cut.support n) := by
+          have haffine : ContinuousOn
+              (fun p : Real × M ↦ aBar + bBar n * p.1)
+              (Set.Icc 0 B.T ×ˢ cut.support n) :=
+            (continuous_const.add (continuous_const.mul continuous_fst)).continuousOn
+          exact haffine.sub hFcont
+        have hw0 : ∀ y : M, 0 ≤ w 0 y := by
+          intro y
+          have hy := hinit y
+          dsimp only [w]
+          simpa only [mul_zero, add_zero] using sub_nonneg.mpr hy
+        have hw_time : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
+            DifferentiableWithinAt Real (fun r : Real ↦ w r y)
+              (Set.Icc 0 B.T) s := by
+          intro s hs hspos y
+          have haffine : DifferentiableWithinAt Real
+              (fun r : Real ↦ aBar + bBar n * r) (Set.Icc 0 B.T) s :=
+            (differentiableWithinAt_const aBar).add
+              ((differentiableWithinAt_fun_id (𝕜 := Real)
+                (s := Set.Icc 0 B.T) (x := s)).const_mul (bBar n))
+          exact haffine.sub (hFtime s hs hspos y)
+        have hw_mdiff : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
+            MDifferentiableAt I 𝓘(Real, Real) (w s) y := by
+          intro s hs hspos y
+          have hconst : MDifferentiableAt I 𝓘(Real, Real)
+              (fun _z : M => aBar + bBar n * s) y := mdifferentiableAt_const
+          exact hconst.sub (hFspace s hs hspos y)
+        have hw_grad : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s → ∀ y : M,
+            MDifferentiableAt I (I.prod 𝓘(Real, E)) (T% fun z : M ↦
+              gradientFun (I := I) (G.metric s) (w s) z) y := by
+          intro s hs hspos y
+          have hplain :
+              (fun z : M ↦ gradientFun (I := I) (G.metric s) (w s) z) =
+                (fun z : M ↦ -gradientFun (I := I) (G.metric s) (F s) z) := by
+            funext z
+            calc
+              gradientFun (I := I) (G.metric s) (w s) z =
+                  gradientFun (I := I) (G.metric s)
+                    (fun u : M ↦ aBar + bBar n * s) z -
+                    gradientFun (I := I) (G.metric s) (F s) z := by
+                exact gradientFun_sub (I := I) (G.metric s)
+                  mdifferentiableAt_const (hFspace s hs hspos z)
+              _ = -gradientFun (I := I) (G.metric s) (F s) z := by
+                rw [gradientFun_const]
+                simp
+          rw [show (T% fun z : M ↦
+              gradientFun (I := I) (G.metric s) (w s) z) =
+              (T% fun z : M ↦
+                -gradientFun (I := I) (G.metric s) (F s) z) by
+            funext z
+            simpa using congrFun hplain z]
+          rw [show (T% fun z : M ↦
+              -gradientFun (I := I) (G.metric s) (F s) z) =
+              (T% ((-1 : Real) • fun z : M ↦
+                gradientFun (I := I) (G.metric s) (F s) z)) by
+            funext z
+            simp]
+          exact (hFgrad s hs hspos y).smul_const_section (a := (-1 : Real))
+        have hw_negative : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s →
+            ∀ y : M, w s y < 0 →
+              0 ≤ parabolicOperatorWithDrift (I := I) G B.T
+                (fun _ z ↦ (0 : TangentSpace I z)) w s y := by
+          intro s hs hspos y _
+          have huniq : UniqueDiffWithinAt Real (Set.Icc 0 B.T) s :=
+            (uniqueDiffOn_Icc B.time_pos).uniqueDiffWithinAt hs
+          have hop :
+              parabolicOperatorWithDrift (I := I) G B.T
+                  (fun _ z ↦ (0 : TangentSpace I z)) w s y =
+                bBar n - parabolicOperatorWithDrift (I := I) G B.T
+                  (fun _ z ↦ (0 : TangentSpace I z)) F s y := by
+            simpa only [w] using
+              parabolic_affine_sub_nhds (I := I) (G := G) B.T
+                (fun _ z ↦ (0 : TangentSpace I z)) F aBar (bBar n) s y
+                huniq (hFtime s hs hspos y)
+                (Filter.Eventually.of_forall (fun z ↦ hFspace s hs hspos z))
+                (hFgrad s hs hspos y)
+          rw [hop]
+          exact sub_nonneg.mpr (hFrec s hs hspos y).2.2.2
+        have hw_nonneg := strict_barrier_compact (I := I) G B.T
+          (fun _ z ↦ (0 : TangentSpace I z)) w (cut.support n)
+          (cut.support_compact n) hw_out hw_cont hw0 hw_time hw_mdiff hw_grad
+          hw_negative
+        intro s hs y
+        have hw := hw_nonneg s hs y
+        dsimp only [w] at hw
+        exact sub_nonneg.mp hw
+      intro t ht htpos x
+      have hwm_le_G : t ^ m * B.w m t x ≤ Bernstein.Tower.Gfun (I := I) B m t x := by
+        rw [Bernstein.Tower.Gfun]
+        have hm_mem : m ∈ Finset.range (m + 1) := by simp
+        rw [← Finset.sum_erase_add _ _ hm_mem]
+        have htop : Bernstein.Tower.Gcoef (I := I) B m m * t ^ m * B.w m t x =
+            t ^ m * B.w m t x := by
+          rw [Bernstein.Tower.Gcoef]
+          simp
+        rw [htop]
+        have hrest : 0 ≤ ∑ i ∈ (Finset.range (m + 1)).erase m,
+            Bernstein.Tower.Gcoef (I := I) B m i * t ^ i * B.w i t x := by
+          apply Finset.sum_nonneg
+          intro i hi
+          exact mul_nonneg
+            (mul_nonneg (Bernstein.Tower.Gcoef_nonneg (I := I) B m i)
+              (pow_nonneg ht.1 i))
+            (B.quantity_nonneg i t ht x)
+        exact le_add_of_nonneg_left hrest
+      have hsmall_eventually : ∀ᶠ n in Filter.atTop,
+          2 * cut.err n * B.T * cutErrCoeff m ≤ 1 := by
+        filter_upwards [cut.cutErr_small m] with n hn
+        have hm_cut := hn m (by simp)
+        ring_nf at hm_cut ⊢
+        linarith only [hm_cut]
+      have hexhaust : ∀ᶠ n in Filter.atTop, cut.chi n t x = 1 := by
+        obtain ⟨n₀, hn₀⟩ := cut.exhausts t x ht
+        exact Filter.eventually_atTop.2 ⟨n₀, hn₀⟩
+      have hbound_eventually : ∀ᶠ n in Filter.atTop,
+          t ^ m * B.w m t x ≤ aBar + bBar n * t := by
+        filter_upwards [hsmall_eventually, hexhaust] with n hsmall hchi
+        have hcut := hbound_cut n hsmall t ht x
+        rw [GfunCut_one (I := I) B cut hchi] at hcut
+        exact hwm_le_G.trans hcut
+      have hbErr_tendsto : Filter.Tendsto bErr Filter.atTop (nhds 0) := by
+        simpa only [bErr, zero_mul, mul_zero] using
+          (((cut.err_tendsto.const_mul 9).mul_const
+            (Bernstein.Tower.Gcoef (I := I) B m 0)).mul_const (B.K ^ 2))
+      have hrhs_tendsto : Filter.Tendsto
+          (fun n ↦ aBar + bBar n * t) Filter.atTop (nhds (aBar + bCore * t)) := by
+        have hconst : Filter.Tendsto (fun _ : Nat ↦ aBar + bCore * t)
+            Filter.atTop (nhds (aBar + bCore * t)) := tendsto_const_nhds
+        simpa only [bBar, add_mul, add_assoc, zero_mul, add_zero] using
+          (hconst.add (hbErr_tendsto.mul_const t))
+      have hlimit : t ^ m * B.w m t x ≤ aBar + bCore * t :=
+        ge_of_tendsto hrhs_tendsto hbound_eventually
+      have hfinal : aBar + bCore * t ≤ Bernstein.towerConstSq B.c B.α m * B.K ^ 2 := by
+        rw [Bernstein.towerConstSq_pos B.c B.α hmpos, haBar, hbCore, ← hbeta, ← hC,
+          ← hbarTop]
+        have htK : t * B.K ≤ B.α := htK_slab t ht
+        have hcoeff0 : 0 ≤ barTop + beta * ∑ i ∈ Finset.range m,
+            Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i :=
+          add_nonneg hbarTop0 (mul_nonneg hbeta0 hsum0)
+        have hKsq0 : 0 ≤ B.K ^ 2 := pow_nonneg (le_of_lt B.curvatureBound_pos) 2
+        nlinarith only [mul_le_mul_of_nonneg_left htK (mul_nonneg hcoeff0 hKsq0)]
+      rw [Bernstein.towerConst_sq B.reactionConstant_nonneg B.scale_nonneg]
+      exact hlimit.trans hfinal
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [NeZero (Module.finrank Real E)] in
+theorem Tower.estimate_barrier_at
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (hcut : ∀ O : M,
+      Nonempty (ParabolicBarrierCutoffSequence (I := I) G B.T O))
+    (m : Nat)
+    (hgrad : TowerNormGradUpTo (I := I) B m) :
+    ∀ t : Real, t ∈ Set.Icc 0 B.T → 0 < t → ∀ x : M,
+      t ^ m * B.w m t x ≤ (Bernstein.towerConst B.c B.α m) ^ 2 * B.K ^ 2 := by
+  revert hgrad
+  induction m using Nat.strong_induction_on with
+  | ind m IH =>
+    intro hgrad
+    rcases Nat.eq_zero_or_pos m with hm0 | hmpos
+    · subst hm0
+      intro t ht _ x
+      simpa only [pow_zero, one_mul, Bernstein.towerConst_zero, one_pow] using
+        B.initial_order_bound t ht x
+    · classical
+      set C : Nat → Real := Bernstein.towerConst B.c B.α with hC
+      set beta : Real := Bernstein.towerBeta B.c B.α C m with hbeta
+      set barTop : Real := Bernstein.towerBarTop B.c C m with hbarTop
+      set aBar : Real := beta * (Nat.factorial (m - 1) : Real) * B.K ^ 2
+        with haBar
+      set bCore : Real :=
+        (barTop + beta * ∑ i ∈ Finset.range m,
+          Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i) * B.K ^ 3
+        with hbCore
+      have hbeta0 : 0 ≤ beta := by
+        simpa only [hbeta, hC] using Bernstein.towerBeta_nonneg B.reactionConstant_nonneg B.scale_nonneg m
+      have hbarTop0 : 0 ≤ barTop := by
+        simpa only [hbarTop, hC] using Bernstein.towerBarTop_nonneg B.reactionConstant_nonneg B.α m
+      have haBar0 : 0 ≤ aBar := by
+        rw [haBar]
+        exact mul_nonneg
+          (mul_nonneg hbeta0 (Nat.cast_nonneg (Nat.factorial (m - 1))))
+          (pow_nonneg (le_of_lt B.curvatureBound_pos) 2)
+      have hsum0 : 0 ≤ ∑ i ∈ Finset.range m,
+          Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i := by
+        apply Finset.sum_nonneg
+        intro i _
+        exact mul_nonneg (Bernstein.towerFactCoeff_nonneg _ _)
+          (by simpa only [hC] using Bernstein.towerBarGood_nonneg B.reactionConstant_nonneg B.α i)
+      have hbCore0 : 0 ≤ bCore := by
+        rw [hbCore]
+        exact mul_nonneg
+          (add_nonneg hbarTop0 (mul_nonneg hbeta0 hsum0))
+          (pow_nonneg (le_of_lt B.curvatureBound_pos) 3)
+      have htK_slab : ∀ s : Real, s ∈ Set.Icc 0 B.T → s * B.K ≤ B.α := by
+        intro s hs
+        calc
+          s * B.K ≤ (B.α / B.K) * B.K :=
+            mul_le_mul_of_nonneg_right (hs.2.trans B.time_le_scale_div_curvatureBound) (le_of_lt B.curvatureBound_pos)
+          _ = B.α := div_mul_cancel₀ B.α (ne_of_gt B.curvatureBound_pos)
+      have hbound_cut : ∀ {O : M}
+          (cut : ParabolicBarrierCutoffSequence (I := I) G B.T O) (n : Nat),
+          2 * cut.err n * B.T * cutErrCoeff m ≤ 1 →
+          ∀ s : Real, s ∈ Set.Icc 0 B.T → ∀ y : M,
+            GfunLocal (I := I) B (cut.chi n) m s y ≤
+              aBar + (bCore +
+                9 * cut.err n * Bernstein.Tower.Gcoef (I := I) B m 0 *
+                  B.K ^ 2) * s := by
+        intro O cut n hsmall
+        let bErr : Real :=
+          9 * cut.err n * Bernstein.Tower.Gcoef (I := I) B m 0 * B.K ^ 2
+        let bBar : Real := bCore + bErr
+        let F : Real → M → Real := GfunLocal (I := I) B (cut.chi n) m
+        let w : Real → M → Real := fun s y ↦ (aBar + bBar * s) - F s y
+        have hbErr0 : 0 ≤ bErr := by
+          dsimp only [bErr]
+          exact mul_nonneg
+            (mul_nonneg
+              (mul_nonneg (by norm_num) (cut.err_nonneg n))
+              (Bernstein.Tower.Gcoef_nonneg (I := I) B m 0))
+            (pow_nonneg (le_of_lt B.curvatureBound_pos) 2)
+        have hbBar0 : 0 ≤ bBar := add_nonneg hbCore0 hbErr0
+        have hFcont : ContinuousOn (fun p : Real × M ↦ F p.1 p.2)
+            (Set.Icc 0 B.T ×ˢ cut.support n) := by
+          rw [show (fun p : Real × M ↦ F p.1 p.2) =
+              (fun p : Real × M ↦ ∑ i ∈ Finset.range (m + 1),
+                Bernstein.Tower.Gcoef (I := I) B m i * p.1 ^ i *
+                  (cut.chi n p.1 p.2) ^ (i + 1) * B.w i p.1 p.2) by
+            funext p
+            change GfunLocal (I := I) B (cut.chi n) m p.1 p.2 = _
+            rw [GfunLocal]]
+          apply continuousOn_finsetSum
+          intro i _
+          exact (((continuous_const.mul (continuous_fst.pow i)).continuousOn.mul
+            ((cut.joint_cont n).pow (i + 1))).mul
+              ((B.continuous i).mono fun p hp ↦ ⟨hp.1, Set.mem_univ _⟩))
+        have hinit : ∀ y : M, F 0 y ≤ aBar := by
+          intro y
+          have h0mem : (0 : Real) ∈ Set.Icc 0 B.T :=
+            ⟨le_rfl, le_of_lt B.time_pos⟩
+          have hF0 : F 0 y =
+              Bernstein.Tower.Gcoef (I := I) B m 0 *
+                cut.chi n 0 y * B.w 0 0 y := by
+            change GfunLocal (I := I) B (cut.chi n) m 0 y = _
+            rw [GfunLocal, Finset.sum_eq_single 0]
+            · simp
+            · intro i _ hi0
+              rcases Nat.eq_zero_or_pos i with rfl | hi
+              · exact absurd rfl hi0
+              · simp [zero_pow (by omega : i ≠ 0)]
+            · simp
+          have hGc0 : Bernstein.Tower.Gcoef (I := I) B m 0 =
+              beta * (Nat.factorial (m - 1) : Real) := by
+            rw [Bernstein.Tower.Gcoef, ite_eq_right (by omega : ¬ (0 : Nat) = m),
+              Bernstein.towerFactCoeff, Nat.factorial_zero, Nat.cast_one, div_one,
+              ← hC, ← hbeta]
+          have hchi := cut.range n 0 y h0mem
+          have hchi_w : cut.chi n 0 y * B.w 0 0 y ≤ B.K ^ 2 := by
+            calc
+              cut.chi n 0 y * B.w 0 0 y ≤ 1 * B.w 0 0 y :=
+                mul_le_mul_of_nonneg_right hchi.2 (B.quantity_nonneg 0 0 h0mem y)
+              _ = B.w 0 0 y := one_mul _
+              _ ≤ B.K ^ 2 := B.initial_order_bound 0 h0mem y
+          rw [hF0, hGc0, haBar]
+          calc
+            beta * (Nat.factorial (m - 1) : Real) *
+                  cut.chi n 0 y * B.w 0 0 y =
+                (beta * (Nat.factorial (m - 1) : Real)) *
+                  (cut.chi n 0 y * B.w 0 0 y) := by ring
+            _ ≤ (beta * (Nat.factorial (m - 1) : Real)) * B.K ^ 2 :=
+              mul_le_mul_of_nonneg_left hchi_w
+                (mul_nonneg hbeta0 (Nat.cast_nonneg (Nat.factorial (m - 1))))
+        have hw_out : ∀ s : Real, s ∈ Set.Icc 0 B.T →
+            ∀ y : M, y ∉ cut.support n → 0 ≤ w s y := by
+          intro s hs y hy
+          have hchi0 := cut.support_zero n s hs y hy
+          have hF0 : F s y = 0 := by simp [F, GfunLocal, hchi0]
+          dsimp only [w]
+          rw [hF0, sub_zero]
+          exact add_nonneg haBar0 (mul_nonneg hbBar0 hs.1)
+        have hw_cont : ContinuousOn (fun p : Real × M ↦ w p.1 p.2)
+            (Set.Icc 0 B.T ×ˢ cut.support n) := by
+          have haffine : ContinuousOn
+              (fun p : Real × M ↦ aBar + bBar * p.1)
+              (Set.Icc 0 B.T ×ˢ cut.support n) :=
+            (continuous_const.add (continuous_const.mul continuous_fst)).continuousOn
+          exact haffine.sub hFcont
+        have hw0 : ∀ y : M, 0 ≤ w 0 y := by
+          intro y
+          dsimp only [w]
+          simpa only [mul_zero, add_zero] using sub_nonneg.mpr (hinit y)
+        have hsupport : ∀ s : Real, s ∈ Set.Icc 0 B.T → 0 < s →
+            ∀ y : M, w s y < 0 →
+              ParabolicUpperSupportAt (I := I) G B.T
+                (fun _ z ↦ (0 : TangentSpace I z)) w s y := by
+          intro s hs hspos y hneg
+          have haff0 : 0 ≤ aBar + bBar * s :=
+            add_nonneg haBar0 (mul_nonneg hbBar0 hs.1)
+          have hFpos : 0 < F s y := by
+            dsimp only [w] at hneg
+            exact haff0.trans_lt (sub_neg.mp hneg)
+          have hchiPos : 0 < cut.chi n s y := by
+            by_contra hnot
+            have hchi0 : cut.chi n s y = 0 :=
+              le_antisymm (le_of_not_gt hnot) (cut.range n s y hs).1
+            have : F s y = 0 := by simp [F, GfunLocal, hchi0]
+            exact (ne_of_gt hFpos) this
+          let support := cut.lowerSupport n s hs hspos y hchiPos
+          let Fs : Real → M → Real :=
+            GfunLocal (I := I) B support.phi m
+          let v : Real → M → Real := fun r z ↦ (aBar + bBar * r) - Fs r z
+          have hrec := GfunSupport_parabolic_le (I := I) B hmpos hgrad support
+            hs hspos (cut.range n s y hs) (cut.err_nonneg n)
+            (fun j hj ↦ by
+              have hgrad_j : TowerNormGradUpTo (I := I) B j := by
+                intro k hk
+                exact hgrad k (hk.trans (Nat.le_of_lt hj))
+              exact IH j hj hgrad_j s hs hspos y)
+            hsmall
+          have hFs_eq : Fs s y = F s y := by
+            simp only [Fs, F, GfunLocal, support.eq_at]
+          refine
+            { upperSupport := v
+              eq_at := by simp only [v, w, hFs_eq]
+              upper_nhds := ?_
+              time_diff := ?_
+              space_diff_nhds := ?_
+              grad_diff := ?_
+              operator_nonneg := ?_ }
+          · filter_upwards [support.lower_nhds, self_mem_nhdsWithin] with p hp hpslab
+            have hmono : Fs p.1 p.2 ≤ F p.1 p.2 := by
+              change GfunLocal (I := I) B support.phi m p.1 p.2 ≤
+                GfunLocal (I := I) B (cut.chi n) m p.1 p.2
+              rw [GfunLocal, GfunLocal]
+              apply Finset.sum_le_sum
+              intro i _
+              calc
+                Bernstein.Tower.Gcoef (I := I) B m i * p.1 ^ i *
+                      support.phi p.1 p.2 ^ (i + 1) * B.w i p.1 p.2 =
+                    (Bernstein.Tower.Gcoef (I := I) B m i * p.1 ^ i) *
+                      (support.phi p.1 p.2 ^ (i + 1) * B.w i p.1 p.2) := by ring
+                _ ≤ (Bernstein.Tower.Gcoef (I := I) B m i * p.1 ^ i) *
+                      (cut.chi n p.1 p.2 ^ (i + 1) * B.w i p.1 p.2) :=
+                  mul_le_mul_of_nonneg_left
+                    (mul_le_mul_of_nonneg_right
+                      (pow_le_pow_left₀ hp.1 hp.2 (i + 1))
+                      (B.quantity_nonneg i p.1 hpslab.1 p.2))
+                    (mul_nonneg
+                      (Bernstein.Tower.Gcoef_nonneg (I := I) B m i)
+                      (pow_nonneg hpslab.1.1 i))
+                _ = Bernstein.Tower.Gcoef (I := I) B m i * p.1 ^ i *
+                      cut.chi n p.1 p.2 ^ (i + 1) * B.w i p.1 p.2 := by ring
+            dsimp only [v, w]
+            exact sub_le_sub_left hmono _
+          · exact ((differentiableWithinAt_const aBar).add
+              ((differentiableWithinAt_fun_id
+                (𝕜 := Real) (s := Set.Icc 0 B.T) (x := s)).const_mul bBar)).sub
+              hrec.1
+          · filter_upwards [hrec.2.1] with z hz
+            have hconst : MDifferentiableAt I 𝓘(Real, Real)
+                (fun _y : M => aBar + bBar * s) z := mdifferentiableAt_const
+            have hsub := hconst.sub hz
+            rw [show (fun _y : M => aBar + bBar * s) - Fs s =
+                (fun y => aBar + bBar * s - Fs s y) by
+              funext y
+              rw [Pi.sub_apply]] at hsub
+            exact hsub
+          · refine (hrec.2.2.1.smul_const_section
+                (a := (-1 : Real))).congr_of_eventuallyEq ?_
+            filter_upwards [hrec.2.1] with z hz
+            exact congrArg (fun b ↦
+              (⟨z, b⟩ : TotalSpace E (TangentSpace I : M → Type _))) (by
+                calc
+                  gradientFun (I := I) (G.metric s) (v s) z =
+                      gradientFun (I := I) (G.metric s)
+                          (fun _ : M ↦ aBar + bBar * s) z -
+                        gradientFun (I := I) (G.metric s) (Fs s) z := by
+                    simpa only [v] using
+                      gradientFun_sub (I := I) (G.metric s)
+                        mdifferentiableAt_const hz
+                  _ = -gradientFun (I := I) (G.metric s) (Fs s) z := by
+                    rw [gradientFun_const]
+                    simp
+                  _ = (-1 : Real) •
+                      gradientFun (I := I) (G.metric s) (Fs s) z := by simp)
+          · have huniq : UniqueDiffWithinAt Real (Set.Icc 0 B.T) s :=
+              (uniqueDiffOn_Icc B.time_pos).uniqueDiffWithinAt hs
+            have hop := parabolic_affine_sub_nhds (I := I) B.T
+              (fun _ z ↦ (0 : TangentSpace I z)) Fs aBar bBar s y
+              huniq hrec.1 hrec.2.1 hrec.2.2.1
+            rw [show v = (fun r z ↦ (aBar + bBar * r) - Fs r z) from rfl,
+              hop]
+            dsimp only [bBar, bErr]
+            exact sub_nonneg.mpr hrec.2.2.2
+        have hw_nonneg := strict_barrier_compact_of_upperSupport
+          (I := I) G B.T
+          (fun _ z ↦ (0 : TangentSpace I z)) w (cut.support n)
+          (cut.support_compact n) hw_out hw_cont hw0 hsupport
+        intro s hs y
+        have hw := hw_nonneg s hs y
+        dsimp only [w, bBar, bErr] at hw
+        exact sub_nonneg.mp hw
+      intro t ht htpos x
+      let cut : ParabolicBarrierCutoffSequence (I := I) G B.T x :=
+        Classical.choice (hcut x)
+      have hwm_le_G :
+          t ^ m * B.w m t x ≤ Bernstein.Tower.Gfun (I := I) B m t x := by
+        rw [Bernstein.Tower.Gfun, ← Finset.sum_erase_add _ _ (by simp :
+          m ∈ Finset.range (m + 1))]
+        have hrest : 0 ≤ ∑ i ∈ (Finset.range (m + 1)).erase m,
+            Bernstein.Tower.Gcoef (I := I) B m i * t ^ i * B.w i t x := by
+          apply Finset.sum_nonneg
+          intro i _
+          exact mul_nonneg
+            (mul_nonneg (Bernstein.Tower.Gcoef_nonneg (I := I) B m i)
+              (pow_nonneg ht.1 i))
+            (B.quantity_nonneg i t ht x)
+        have htop : Bernstein.Tower.Gcoef (I := I) B m m *
+            t ^ m * B.w m t x = t ^ m * B.w m t x := by
+          rw [Bernstein.Tower.Gcoef]
+          simp
+        rw [htop]
+        exact le_add_of_nonneg_left hrest
+      have hsmall_eventually : ∀ᶠ n in Filter.atTop,
+          2 * cut.err n * B.T * cutErrCoeff m ≤ 1 := by
+        have hlim : Filter.Tendsto
+            (fun n ↦ 2 * cut.err n * B.T * cutErrCoeff m)
+            Filter.atTop (nhds 0) := by
+          simpa only [mul_zero, zero_mul] using
+            (((cut.err_tendsto.const_mul 2).mul_const B.T).mul_const
+              (cutErrCoeff m))
+        filter_upwards [hlim.eventually_lt_const zero_lt_one] with n hn
+        exact hn.le
+      have hbound_eventually : ∀ᶠ n in Filter.atTop,
+          t ^ m * B.w m t x ≤
+            aBar + (bCore +
+              9 * cut.err n * Bernstein.Tower.Gcoef (I := I) B m 0 *
+                B.K ^ 2) * t := by
+        filter_upwards [hsmall_eventually, cut.center_exhausts t ht] with n hsmall hchi
+        have hn := hbound_cut cut n hsmall t ht x
+        have hone : GfunLocal (I := I) B (cut.chi n) m t x =
+            Bernstein.Tower.Gfun (I := I) B m t x := by
+          simp [GfunLocal, Bernstein.Tower.Gfun, hchi]
+        rw [hone] at hn
+        exact hwm_le_G.trans hn
+      have herr_tendsto : Filter.Tendsto
+          (fun n ↦ 9 * cut.err n *
+            Bernstein.Tower.Gcoef (I := I) B m 0 * B.K ^ 2)
+          Filter.atTop (nhds 0) := by
+        simpa only [zero_mul, mul_zero] using
+          (((cut.err_tendsto.const_mul 9).mul_const
+            (Bernstein.Tower.Gcoef (I := I) B m 0)).mul_const (B.K ^ 2))
+      have hrhs_tendsto : Filter.Tendsto
+          (fun n ↦ aBar + (bCore +
+            9 * cut.err n * Bernstein.Tower.Gcoef (I := I) B m 0 *
+              B.K ^ 2) * t)
+          Filter.atTop (nhds (aBar + bCore * t)) := by
+        have hconst : Filter.Tendsto (fun _ : Nat ↦ aBar + bCore * t)
+            Filter.atTop (nhds (aBar + bCore * t)) := tendsto_const_nhds
+        simpa only [add_mul, add_assoc, zero_mul, add_zero] using
+          (hconst.add (herr_tendsto.mul_const t))
+      have hlimit : t ^ m * B.w m t x ≤ aBar + bCore * t :=
+        ge_of_tendsto hrhs_tendsto hbound_eventually
+      have hfinal : aBar + bCore * t ≤
+          Bernstein.towerConstSq B.c B.α m * B.K ^ 2 := by
+        rw [Bernstein.towerConstSq_pos B.c B.α hmpos, haBar, hbCore, ← hbeta, ← hC,
+          ← hbarTop]
+        have htK : t * B.K ≤ B.α := htK_slab t ht
+        have hcoeff0 : 0 ≤ barTop + beta * ∑ i ∈ Finset.range m,
+            Bernstein.towerFactCoeff m i * Bernstein.towerBarGood B.c C i :=
+          add_nonneg hbarTop0 (mul_nonneg hbeta0 hsum0)
+        have hKsq0 : 0 ≤ B.K ^ 2 := pow_nonneg (le_of_lt B.curvatureBound_pos) 2
+        nlinarith only [mul_le_mul_of_nonneg_left htK (mul_nonneg hcoeff0 hKsq0)]
+      rw [Bernstein.towerConst_sq B.reactionConstant_nonneg B.scale_nonneg]
+      exact hlimit.trans hfinal
+
+omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [NeZero (Module.finrank Real E)] in
+theorem Tower.estimate_of_cutoff
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
+    (B : Bernstein.Tower (I := I) G)
+    (cut : ParabolicCutoffSequence (I := I) G B.T)
+    (hgrad : TowerNormGradOn (I := I) B) :
+    ∀ m : Nat, ∀ t : Real, t ∈ Set.Icc 0 B.T → 0 < t → ∀ x : M,
+      t ^ m * B.w m t x ≤ (Bernstein.towerConst B.c B.α m) ^ 2 * B.K ^ 2 := by
+  intro m
+  exact Bernstein.Tower.estimate_cutoff_at (I := I) B cut m (hgrad.upTo m)
+
+end DifferentialGeometry.Analysis.Parabolic.Bernstein

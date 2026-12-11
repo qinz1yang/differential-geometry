@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.BundleModelNorm
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Metric.BundleModelNorm
+
+public section
 
 noncomputable section
 
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped Manifold ContDiff
 
 namespace Bundle
@@ -39,7 +43,7 @@ theorem contMDiffWithinAt_hom_totalSpace_model_metric_iff (D : MetricFiberData F
     ContMDiffWithinAt IA (IB.prod 𝓘(ℝ, G →L[ℝ] F)) n f s x := by
   let homNorm₀ : NormedAddCommGroup (G →L[ℝ] F) := inferInstance
   let homSpace₀ : NormedSpace ℝ (G →L[ℝ] F) := inferInstance
-  have hOld := @contMDiffWithinAt_totalSpace n ℝ B (G →L[ℝ] F) A
+  have hOld := @contMDiffWithinAt_totalSpace_iff n ℝ B (G →L[ℝ] F) A
     (fun x => W x →L[ℝ] V x) _ homNorm₀ homSpace₀ _ _ EB _ _ HB _ IB EA _ _ HA _ IA
     _ _ _ _ _ f s x
   let newNorm := D.toNormedAddCommGroupOfTopology
@@ -55,7 +59,7 @@ theorem contMDiffWithinAt_hom_totalSpace_model_metric_iff (D : MetricFiberData F
     @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ G F _ newNorm _ _ _ newInner.toNormedSpace _ _
   let : SeminormedAddCommGroup (G →L[ℝ] F) := homNorm₁.toSeminormedAddCommGroup
   let homSpace₁ : NormedSpace ℝ (G →L[ℝ] F) := inferInstance
-  rw [@contMDiffWithinAt_totalSpace n ℝ B (G →L[ℝ] F) A (fun x => W x →L[ℝ] V x)
+  rw [@contMDiffWithinAt_totalSpace_iff n ℝ B (G →L[ℝ] F) A (fun x => W x →L[ℝ] V x)
       _ homNorm₁ homSpace₁ _ _ EB _ _ HB _ IB EA _ _ HA _ IA _ _ _ _ _ f s x,
     hOld]
   apply and_congr_right
@@ -101,7 +105,7 @@ theorem contMDiffWithinAt_hom_totalSpace_model_metric_both_iff [FiniteDimensiona
   let norm₀ : Unit → NormedAddCommGroup (G →L[ℝ] F) := fun _ => inferInstance
   let space₀ : Unit → @NormedSpace ℝ (G →L[ℝ] F) _ (norm₀ ()).toSeminormedAddCommGroup :=
     fun _ => inferInstance
-  have hOld := @contMDiffWithinAt_totalSpace n ℝ B (G →L[ℝ] F) A
+  have hOld := @contMDiffWithinAt_totalSpace_iff n ℝ B (G →L[ℝ] F) A
     (fun x => W x →L[ℝ] V x) _ (norm₀ ()) (space₀ ()) _ _ EB _ _ HB _ IB EA _ _ HA _ IA
     _ _ _ _ _ f s x
   let newNorm := D.toNormedAddCommGroupOfTopology
@@ -124,7 +128,7 @@ theorem contMDiffWithinAt_hom_totalSpace_model_metric_both_iff [FiniteDimensiona
     @vector_bundle_model_metric B _ G gNorm gSpace _ W _ _ _ _ gVector Dg
   let norm₁ : NormedAddCommGroup (G →L[ℝ] F) := inferInstance
   let space₁ : NormedSpace ℝ (G →L[ℝ] F) := inferInstance
-  rw [@contMDiffWithinAt_totalSpace n ℝ B (G →L[ℝ] F) A (fun x => W x →L[ℝ] V x)
+  rw [@contMDiffWithinAt_totalSpace_iff n ℝ B (G →L[ℝ] F) A (fun x => W x →L[ℝ] V x)
       _ norm₁ space₁ _ _ EB _ _ HB _ IB EA _ _ HA _ IA _ _ _ _ _ f s x, hOld]
   apply and_congr_right
   intro _
@@ -161,7 +165,7 @@ theorem contMDiffWithinAt_hom_totalSpace_domain_model_metric_iff [FiniteDimensio
     ContMDiffWithinAt IA (IB.prod 𝓘(ℝ, G →L[ℝ] F)) n f s x := by
   let homNorm₀ : NormedAddCommGroup (G →L[ℝ] F) := inferInstance
   let homSpace₀ : NormedSpace ℝ (G →L[ℝ] F) := inferInstance
-  have hOld := @contMDiffWithinAt_totalSpace n ℝ B (G →L[ℝ] F) A
+  have hOld := @contMDiffWithinAt_totalSpace_iff n ℝ B (G →L[ℝ] F) A
     (fun x => W x →L[ℝ] V x) _ homNorm₀ homSpace₀ _ _ EB _ _ HB _ IB EA _ _ HA _ IA
     _ _ _ _ _ f s x
   let newNorm := D.toNormedAddCommGroupOfTopology
@@ -177,7 +181,7 @@ theorem contMDiffWithinAt_hom_totalSpace_domain_model_metric_iff [FiniteDimensio
     @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ G F newNorm _ _ _ newInner.toNormedSpace _ _ _
   let : SeminormedAddCommGroup (G →L[ℝ] F) := homNorm₁.toSeminormedAddCommGroup
   let homSpace₁ : NormedSpace ℝ (G →L[ℝ] F) := inferInstance
-  rw [@contMDiffWithinAt_totalSpace n ℝ B (G →L[ℝ] F) A (fun x => W x →L[ℝ] V x)
+  rw [@contMDiffWithinAt_totalSpace_iff n ℝ B (G →L[ℝ] F) A (fun x => W x →L[ℝ] V x)
       _ homNorm₁ homSpace₁ _ _ EB _ _ HB _ IB EA _ _ HA _ IA _ _ _ _ _ f s x,
     hOld]
   apply and_congr_right

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Displacement
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Calculus.Displacement
+
+public section
 
 open Set MeasureTheory
 open scoped InnerProductSpace
@@ -165,6 +169,5 @@ theorem exists_unique_inner_projection_of_tangent_variation_of_integrable_speed 
   have heq := hw.2.trans hsz.symm
   simp only [p, inner_sub_left] at heq
   linarith only [heq]
-
 
 end DifferentialGeometry.Analysis

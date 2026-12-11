@@ -1,22 +1,26 @@
-import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
-import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
-import DifferentialGeometry.Topology.Connected.ComponentFilling
+module
+
+public import DifferentialGeometry.Geometry.Neck.FiniteFrontierEnd
+public import DifferentialGeometry.Topology.ProperMap.HalfCylinderComponent
+
+public section
 
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 
 theorem exists_spatial_neck_compact_bridging_component_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M]
-        (g : SmoothRiemannianMetric I3 M) (W : Set M),
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (W : Set M),
         IsCompact W → closure (interior W) = W →
         ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
         (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -133,4 +137,4 @@ theorem exists_spatial_neck_compact_bridging_component_tolerance :
   exact DifferentialGeometry.Topology.isCompact_closed_exterior_component_of_connected_intersections
     K hK E (by rw [hcover]; exact subset_univ _) hcomponents hbaseConnected hp hq hne
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

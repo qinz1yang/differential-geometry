@@ -1,17 +1,24 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Riemannian
+module
 
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace RSTensor
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,8 +37,8 @@ omit [FiniteDimensional ℝ E] in
     (tangentContinuousRiemannianMetric (I := I) (M := M) g).inner b = g.inner b :=
   rfl
 
-end RSTensor
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
 end

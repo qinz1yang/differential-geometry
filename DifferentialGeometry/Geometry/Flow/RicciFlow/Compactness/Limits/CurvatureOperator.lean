@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+public import DifferentialGeometry.Analysis.Spectral.RayleighContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -19,10 +23,10 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
 def RmPullbackTendsto
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (Φ : PointedCGHMaps (I := I) X (L.atTime 0) subseq) : Prop :=
+    (Φ : Foundations.PointedCGHMaps (I := I) X (L.atTime 0) subseq) : Prop :=
   letI : TopologicalSpace L.M := L.topology
   letI : ChartedSpace H L.M := L.charted
   letI : IsManifold I ∞ L.M := L.smooth
@@ -38,22 +42,41 @@ def RmPullbackTendsto
           (X.term (subseq k)).charted
         letI : IsManifold I ∞ (X.term (subseq k)).M :=
           (X.term (subseq k)).smooth
-        metricRm04StandardAt (I := I) ((X.term (subseq k)).S.family.metric t)
+        metricRm04StandardAt (I := I) ((X.term (subseq k)).S.metric t)
           (Φ.map k x)
           (mfderiv I I (Φ.map k) x U)
           (mfderiv I I (Φ.map k) x V)
           (mfderiv I I (Φ.map k) x W)
           (mfderiv I I (Φ.map k) x Z))
       atTop
-      (nhds (metricRm04StandardAt (I := I) (L.S.family.metric t) x U V W Z))
+      (nhds (metricRm04StandardAt (I := I) (L.S.metric t) x U V W Z))
 
 namespace SmoothCGHConverges
 
-theorem rm_converges
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+open DifferentialGeometry.Analysis.Spectral
+
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.iInf_rayleigh_smul_one {a g : ℝ} (hg : 0 < g) :
+    (⨅ v : {v : ℝ // v ≠ 0},
+      ⟪(a • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫ /
+        ⟪(g • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫) = a / g := by
+  let f : {v : ℝ // v ≠ 0} → ℝ := fun v =>
+    ⟪(a • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫ /
+      ⟪(g • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫
+  have hf : ∀ v, f v = a / g := by
+    intro v
+    dsimp only [f]
+    simp only [smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+    field_simp [v.2]
+  have hbdd : BddBelow (Set.range f) := ⟨a / g, by rintro y ⟨v, rfl⟩; rw [hf v]⟩
+  change (⨅ v, f v) = a / g
+  exact le_antisymm ((ciInf_le hbdd ⟨1, one_ne_zero⟩).trans_eq (hf _))
+    (@le_ciInf ℝ {v : ℝ // v ≠ 0} _ ⟨⟨1, one_ne_zero⟩⟩ f (a / g) (fun v => by rw [hf v]))
+
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.rm_converges
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq)
+    (h : Foundations.SmoothCGHConverges (I := I) X L subseq)
     (hdim : Module.finrank Real E = 3) :
     RmPullbackTendsto (I := I) h.spatial.maps := by
   let : TopologicalSpace L.M := L.topology
@@ -104,22 +127,20 @@ theorem rm_converges
     let : T2Space (X.term (subseq k)).M :=
       (X.term (subseq k)).t2
     rw [metricRm04StdAt_eq_ricci3 (I := I)
-      ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)
+      ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)
       (by change Module.finrank Real E = 3; exact hdim)]
-    simp [DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar]
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
     rfl
-  · rw [metricRm04StdAt_eq_ricci3 (I := I) (L.S.family.metric t) x
+  · rw [metricRm04StdAt_eq_ricci3 (I := I) (L.S.metric t) x
       (by change Module.finrank Real E = 3; exact hdim)]
-    simp [DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar]
+    simp [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
     rfl
 
-theorem algebraicCurvatureIdentityQuadraticEval_converges
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.algebraicCurvatureIdentityQuadraticEval_converges
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq) :
+    (h : Foundations.SmoothCGHConverges (I := I) X L subseq) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
     letI : IsManifold I ∞ L.M := L.smooth
@@ -137,12 +158,12 @@ theorem algebraicCurvatureIdentityQuadraticEval_converges
         letI : IsManifold I ∞ (X.term (subseq k)).M :=
           (X.term (subseq k)).smooth
         algebraicCurvatureIdentityQuadraticEval (I := I)
-          ((X.term (subseq k)).S.family.metric t) c
+          ((X.term (subseq k)).S.metric t) c
           (fun i => mfderiv I I (h.spatial.maps.map k) x (v i))
           (fun i => mfderiv I I (h.spatial.maps.map k) x (w i)))
       atTop
       (nhds (algebraicCurvatureIdentityQuadraticEval (I := I)
-        (L.S.family.metric t) c v w)) := by
+        (L.S.metric t) c v w)) := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -161,11 +182,11 @@ theorem algebraicCurvatureIdentityQuadraticEval_converges
       ((h.metric_converges t ht x (v i) (w j)).mul
         (h.metric_converges t ht x (w i) (v j))))
 
-theorem algebraicCurvatureOperatorQuadraticEval_converges
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.algebraicCurvatureOperatorQuadraticEval_converges
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq)
+    (h : Foundations.SmoothCGHConverges (I := I) X L subseq)
     (hdim : Module.finrank Real E = 3) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
@@ -203,12 +224,12 @@ theorem algebraicCurvatureOperatorQuadraticEval_converges
           (X.term (subseq k)).t2
         algebraicCurvatureOperatorQuadraticEval (I := I)
           (metricAlgebraicCurvatureTensorAt (I := I)
-            ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)) c
+            ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)) c
           (fun i => mfderiv I I (h.spatial.maps.map k) x (v i))
           (fun i => mfderiv I I (h.spatial.maps.map k) x (w i)))
       atTop
       (nhds (algebraicCurvatureOperatorQuadraticEval (I := I)
-        (metricAlgebraicCurvatureTensorAt (I := I) (L.S.family.metric t) x) c v w)) := by
+        (metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) x) c v w)) := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -232,11 +253,11 @@ theorem algebraicCurvatureOperatorQuadraticEval_converges
   exact (tendsto_const_nhds.mul tendsto_const_nhds).mul
     (h.rm_converges hdim t ht x (v i) (w i) (w j) (v j))
 
-theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
-    {X : PointedFlowSeq (I := I)}
-    {L : PointedFlowData (I := I) X.D}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.SmoothCGHConverges.leastCurvatureOperatorEigenvalueAt_eventually_lt_add
+    {X : Foundations.PointedFlowSeq (I := I)}
+    {L : Foundations.PointedFlowData (I := I) X.D}
     {subseq : Nat → Nat}
-    (h : SmoothCGHConverges (I := I) X L subseq)
+    (h : Foundations.SmoothCGHConverges (I := I) X L subseq)
     (hdim : Module.finrank Real E = 3) :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
@@ -271,11 +292,11 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
         letI : T2Space (X.term (subseq k)).M :=
           (X.term (subseq k)).t2
         leastCurvatureOperatorEigenvalueAt (I := I)
-            ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)
+            ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)
             (metricAlgebraicCurvatureTensorAt (I := I)
-              ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)) <
-          leastCurvatureOperatorEigenvalueAt (I := I) (L.S.family.metric t) x
-            (metricAlgebraicCurvatureTensorAt (I := I) (L.S.family.metric t) x) + ε := by
+              ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)) <
+          leastCurvatureOperatorEigenvalueAt (I := I) (L.S.metric t) x
+            (metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) x) + ε := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : IsManifold I ∞ L.M := L.smooth
@@ -291,20 +312,20 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   let : ChartedSpace H (L.atTime 0).M := L.charted
   let : IsManifold I ∞ (L.atTime 0).M := L.smooth
   intro t ht x ε hε
-  let g := L.S.family.metric t
+  let g := L.S.metric t
   let A := metricAlgebraicCurvatureTensorAt (I := I) g x
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x
     (by change Module.finrank Real E = 3; exact hdim)
   obtain ⟨c, hidentity, hoperator⟩ :=
     exists_leastCurvatureOperatorEigenvalueAt_rayleigh_minimizer
       (I := I) g x basis horth A
-  let v : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).1
-  let w : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).2
+  let v : Fin 3 → TangentSpace I x := fun i => basis (Analysis.LinearAlgebra.bivectorIndex3 i).1
+  let w : Fin 3 → TangentSpace I x := fun i => basis (Analysis.LinearAlgebra.bivectorIndex3 i).2
   have hidentity' : algebraicCurvatureIdentityQuadraticEval (I := I) g c v w = 1 := by
-    simpa [v, w] using hidentity
+    exact hidentity
   have hoperator' : algebraicCurvatureOperatorQuadraticEval (I := I) A c v w =
       leastCurvatureOperatorEigenvalueAt (I := I) g x A := by
-    simpa [v, w] using hoperator
+    exact hoperator
   let identitySeq : Nat → Real := fun k =>
     letI : TopologicalSpace (X.term (subseq k)).M :=
       (X.term (subseq k)).topology
@@ -313,7 +334,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
     letI : IsManifold I ∞ (X.term (subseq k)).M :=
       (X.term (subseq k)).smooth
     algebraicCurvatureIdentityQuadraticEval (I := I)
-      ((X.term (subseq k)).S.family.metric t) c
+      ((X.term (subseq k)).S.metric t) c
       (fun i => mfderiv I I (h.spatial.maps.map k) x (v i))
       (fun i => mfderiv I I (h.spatial.maps.map k) x (w i))
   let operatorSeq : Nat → Real := fun k =>
@@ -335,7 +356,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
       (X.term (subseq k)).t2
     algebraicCurvatureOperatorQuadraticEval (I := I)
       (metricAlgebraicCurvatureTensorAt (I := I)
-        ((X.term (subseq k)).S.family.metric t) (h.spatial.maps.map k x)) c
+        ((X.term (subseq k)).S.metric t) (h.spatial.maps.map k x)) c
       (fun i => mfderiv I I (h.spatial.maps.map k) x (v i))
       (fun i => mfderiv I I (h.spatial.maps.map k) x (w i))
   have hidentityTendsto : Tendsto identitySeq atTop
@@ -344,20 +365,60 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   have hoperatorTendsto : Tendsto operatorSeq atTop
       (nhds (algebraicCurvatureOperatorQuadraticEval (I := I) A c v w)) := by
     exact h.algebraicCurvatureOperatorQuadraticEval_converges hdim t ht x c v w
-  have hquotientTendsto : Tendsto (fun k => operatorSeq k / identitySeq k) atTop
-      (nhds (leastCurvatureOperatorEigenvalueAt (I := I) g x A)) := by
-    have hquotient := hoperatorTendsto.div hidentityTendsto (by
-      rw [hidentity']
-      norm_num)
-    rw [hidentity', hoperator', div_one] at hquotient
-    exact hquotient
-  have hidentityPositive : ∀ᶠ k in atTop, 0 < identitySeq k :=
-    hidentityTendsto (Ioi_mem_nhds (by rw [hidentity']; norm_num))
-  have hquotientLt : ∀ᶠ k in atTop,
-      operatorSeq k / identitySeq k <
-        leastCurvatureOperatorEigenvalueAt (I := I) g x A + ε :=
-    hquotientTendsto (Iio_mem_nhds (lt_add_of_pos_right _ hε))
-  filter_upwards [hidentityPositive, hquotientLt] with k hkIdentity hkQuotient
+  let G : ℕ → ℝ →L[ℝ] ℝ := fun k => identitySeq k • (1 : ℝ →L[ℝ] ℝ)
+  let Aop : ℕ → ℝ →L[ℝ] ℝ := fun k => operatorSeq k • (1 : ℝ →L[ℝ] ℝ)
+  have hGconv : ∀ u v : ℝ, Tendsto (fun k => ⟪G k u, v⟫) atTop
+      (nhds ⟪(1 : ℝ →L[ℝ] ℝ) u, v⟫) := by
+    intro u v
+    have hfun : (fun k => ⟪G k u, v⟫) = fun k => identitySeq k * (v * u) := by
+      funext k
+      simp only [G, smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+      ring
+    rw [hfun]
+    simpa [hidentity', one_mul] using hidentityTendsto.mul_const (v * u)
+  have hAconv : ∀ u v : ℝ, Tendsto (fun k => ⟪Aop k u, v⟫) atTop
+      (nhds ⟪(leastCurvatureOperatorEigenvalueAt (I := I) g x A • (1 : ℝ →L[ℝ] ℝ)) u, v⟫) := by
+    intro u v
+    have hfun : (fun k => ⟪Aop k u, v⟫) = fun k => operatorSeq k * (v * u) := by
+      funext k
+      simp only [Aop, smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+      ring
+    rw [hfun]
+    have h := hoperatorTendsto.mul_const (v * u)
+    rw [hoperator'] at h
+    convert h using 1
+    congr 1
+    simp only [smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+    ring
+  have hidentityTendsto_one : Tendsto identitySeq atTop (nhds 1) := by
+    simpa only [hidentity'] using hidentityTendsto
+  have hGpos : ∀ᶠ k in atTop, ∀ u : ℝ, u ≠ 0 → 0 < ⟪G k u, u⟫ := by
+    filter_upwards [hidentityTendsto_one.eventually (Ioi_mem_nhds zero_lt_one)] with k hk
+    intro u hu
+    have hu2 : 0 < u ^ 2 := sq_pos_of_ne_zero hu
+    calc
+      0 < identitySeq k * u ^ 2 := mul_pos hk hu2
+      _ = ⟪G k u, u⟫ := by
+        simp only [G, smul_apply, one_apply_eq_self, smul_eq_mul, Real.inner_apply]
+        ring
+  have hGinfpos : ∀ u : ℝ, u ≠ 0 → 0 < ⟪(1 : ℝ →L[ℝ] ℝ) u, u⟫ := by
+    intro u hu
+    simpa only [one_apply_eq_self, Real.inner_apply, pow_two] using sq_pos_of_ne_zero hu
+  have hgen := leastEigenvalue_eventually_lt_add_of_tendsto (W := ℝ)
+    G Aop (1 : ℝ →L[ℝ] ℝ)
+    (leastCurvatureOperatorEigenvalueAt (I := I) g x A • (1 : ℝ →L[ℝ] ℝ))
+    hGconv hAconv hGpos hGinfpos hε
+  filter_upwards [hgen, hGpos] with k hk hkG
+  have hkIdentity : 0 < identitySeq k := by
+    simpa [G] using hkG 1 one_ne_zero
+  have hlim : (⨅ v : {v : ℝ // v ≠ 0},
+      ⟪(leastCurvatureOperatorEigenvalueAt (I := I) g x A • (1 : ℝ →L[ℝ] ℝ)) v.1, v.1⟫ /
+        ⟪(1 : ℝ →L[ℝ] ℝ) v.1, v.1⟫) =
+      leastCurvatureOperatorEigenvalueAt (I := I) g x A := by
+    simpa using Foundations.SmoothCGHConverges.iInf_rayleigh_smul_one
+      (a := leastCurvatureOperatorEigenvalueAt (I := I) g x A) (g := 1) zero_lt_one
+  rw [Foundations.SmoothCGHConverges.iInf_rayleigh_smul_one (a := operatorSeq k) (g := identitySeq k) hkIdentity,
+    hlim] at hk
   let : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M :=
@@ -374,7 +435,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
     (X.term (subseq k)).sigmaCompact
   let : T2Space (X.term (subseq k)).M :=
     (X.term (subseq k)).t2
-  let gk := (X.term (subseq k)).S.family.metric t
+  let gk := (X.term (subseq k)).S.metric t
   let xk := h.spatial.maps.map k x
   let Ak := metricAlgebraicCurvatureTensorAt (I := I) gk xk
   let vk : Fin 3 → TangentSpace I xk :=
@@ -382,19 +443,15 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   let wk : Fin 3 → TangentSpace I xk :=
     fun i => mfderiv I I (h.spatial.maps.map k) x (w i)
   change 0 < algebraicCurvatureIdentityQuadraticEval (I := I) gk c vk wk at hkIdentity
-  change algebraicCurvatureOperatorQuadraticEval (I := I) Ak c vk wk /
-      algebraicCurvatureIdentityQuadraticEval (I := I) gk c vk wk <
-    leastCurvatureOperatorEigenvalueAt (I := I) g x A + ε at hkQuotient
   obtain ⟨basisk, horthk⟩ := exists_orthonormalBasisAt (I := I) gk xk
     (by change Module.finrank Real E = 3; exact hdim)
   have hrayleigh := leastCurvatureOperatorEigenvalueAt_mul_identity_le
     (I := I) gk xk basisk horthk Ak c vk wk
   have hleastLe : leastCurvatureOperatorEigenvalueAt (I := I) gk xk Ak ≤
-      algebraicCurvatureOperatorQuadraticEval (I := I) Ak c vk wk /
-        algebraicCurvatureIdentityQuadraticEval (I := I) gk c vk wk :=
+      operatorSeq k / identitySeq k :=
     (le_div_iff₀ hkIdentity).2 hrayleigh
-  exact hleastLe.trans_lt hkQuotient
+  exact hleastLe.trans_lt hk
 
 end SmoothCGHConverges
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits

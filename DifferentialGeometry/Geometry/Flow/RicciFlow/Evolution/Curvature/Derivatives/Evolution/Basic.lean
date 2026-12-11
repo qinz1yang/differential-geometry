@@ -1,18 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.First
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNorm
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormEvolution
+public import DifferentialGeometry.Analysis.Parabolic.Reaction
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
 open scoped BigOperators
 
 section ComponentAlgebra
@@ -69,12 +72,6 @@ theorem sq_le_compNormSq5
             Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ m)
   exact le_trans hd (le_trans hc (le_trans hb (le_trans ha hm)))
 
-theorem abs_le_sqrt_compNormSq5
-    (T : Idx → Idx → Idx → Idx → Idx → Real) (m a b c d : Idx) :
-    |T m a b c d| ≤ Real.sqrt (compNormSq5 T) := by
-  rw [← Real.sqrt_sq_eq_abs]
-  exact Real.sqrt_le_sqrt (sq_le_compNormSq5 T m a b c d)
-
 def nablaStarRm (R : Idx → Idx → Idx → Idx → Real)
     (T : Idx → Idx → Idx → Idx → Idx → Real)
     (m a b c d : Idx) : Real :=
@@ -106,7 +103,7 @@ theorem abs_nablaStarRm_le
     have hbnd : |R a e c f| ≤ Real.sqrt (compNormSq4 R) :=
       abs_le_sqrt_compNormSq4 R a e c f
     have hbnd2 : |T m e b f d| ≤ Real.sqrt (compNormSq5 T) :=
-      abs_le_sqrt_compNormSq5 T m e b f d
+      Real.abs_le_sqrt (sq_le_compNormSq5 T m e b f d)
     exact mul_le_mul hbnd hbnd2 (abs_nonneg _) hsqrtR
   calc
     (∑ e : Idx, ∑ f : Idx, |R a e c f * T m e b f d|)
@@ -154,7 +151,7 @@ theorem abs_nablaRmReactionDown_le
     refine Finset.sum_le_sum fun d _ => ?_
     rw [abs_mul]
     have hbnd1 : |T m a b c d| ≤ Real.sqrt NT := by
-      rw [hNT]; exact abs_le_sqrt_compNormSq5 T m a b c d
+      rw [hNT]; exact Real.abs_le_sqrt (sq_le_compNormSq5 T m a b c d)
     have hbnd2 :
         |nablaStarRm R T m a b c d| ≤
           (Fintype.card Idx : Real) ^ 2 * (Real.sqrt NR * Real.sqrt NT) := by
@@ -219,67 +216,15 @@ theorem abs_nablaRmReactionMulti_le {k : ℕ}
       ∑ j ∈ Finset.range (k + 1),
         (2 * (Fintype.card Idx : Real) ^ (6 + k)) *
           Real.sqrt (w j) * Real.sqrt (w (k - j)) * Real.sqrt (w k) := by
-  classical
-  unfold nablaRmReactionMulti
-  refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-  refine Finset.sum_le_sum fun j hj => ?_
-  rw [abs_mul]
-  have h2 : |(2 : Real)| = 2 := by norm_num
-  rw [h2]
-  have hsqrtk : 0 ≤ Real.sqrt (w k) := Real.sqrt_nonneg _
-  have hsqrtj : 0 ≤ Real.sqrt (w j) := Real.sqrt_nonneg _
-  have hsqrtkj : 0 ≤ Real.sqrt (w (k - j)) := Real.sqrt_nonneg _
-  have hinner :
-      |∑ m : Fin (4 + k) → Idx, Tk m * star j m| ≤
-        ∑ m : Fin (4 + k) → Idx,
-          (Real.sqrt (w k) *
-            ((Fintype.card Idx : Real) ^ 2 *
-              (Real.sqrt (w j) * Real.sqrt (w (k - j))))) := by
-    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-    refine Finset.sum_le_sum fun m _ => ?_
-    rw [abs_mul]
-    have hTk : |Tk m| ≤ Real.sqrt (w k) := by
-      rw [← hwk]; exact abs_le_sqrt_compNormSqMulti Tk m
-    have hst : |star j m| ≤
-        (Fintype.card Idx : Real) ^ 2 * (Real.sqrt (w j) * Real.sqrt (w (k - j))) :=
-      hstar j hj m
-    exact mul_le_mul hTk hst (abs_nonneg _) hsqrtk
-  have hcardpi :
-      (Fintype.card (Fin (4 + k) → Idx) : Real) =
-        (Fintype.card Idx : Real) ^ (4 + k) := by
-    rw [Fintype.card_pi]
-    simp [Finset.prod_const, Finset.card_univ]
-  have hcard :
-      (∑ m : Fin (4 + k) → Idx,
-          (Real.sqrt (w k) *
-            ((Fintype.card Idx : Real) ^ 2 *
-              (Real.sqrt (w j) * Real.sqrt (w (k - j)))))) =
-        (Fintype.card Idx : Real) ^ (4 + k) *
-          (Real.sqrt (w k) *
-            ((Fintype.card Idx : Real) ^ 2 *
-              (Real.sqrt (w j) * Real.sqrt (w (k - j))))) := by
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcardpi]
-  have hpow :
-      (Fintype.card Idx : Real) ^ (4 + k) * (Fintype.card Idx : Real) ^ 2 =
-        (Fintype.card Idx : Real) ^ (6 + k) := by
-    rw [← pow_add]; congr 1; omega
-  calc
-    2 * |∑ m : Fin (4 + k) → Idx, Tk m * star j m|
-        ≤ 2 * ((Fintype.card Idx : Real) ^ (4 + k) *
-            (Real.sqrt (w k) *
-              ((Fintype.card Idx : Real) ^ 2 *
-                (Real.sqrt (w j) * Real.sqrt (w (k - j)))))) := by
-          exact mul_le_mul_of_nonneg_left (le_trans hinner (le_of_eq hcard)) (by norm_num)
-    _ = (2 * (Fintype.card Idx : Real) ^ (6 + k)) *
-          Real.sqrt (w j) * Real.sqrt (w (k - j)) * Real.sqrt (w k) := by
-          rw [← hpow]; ring
+  simpa only [nablaRmReactionMulti] using
+    DifferentialGeometry.Analysis.Parabolic.abs_starReaction_le Tk star w hwk hstar
 
 end ComponentAlgebra
 
 section Solution
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -352,9 +297,9 @@ theorem abs_nablaRmReactionInFrame_le
   exact abs_nablaRmReactionDown_le _ _
 
 def NablaRm04NormHeatEquationOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (nablaRmNormSq nablaRmNormLap nabla2RmNormSq reaction : Real -> M -> Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     HasDerivWithinAt
       (fun s : Real => nablaRmNormSq s x)
       (nablaRmNormLap (t : Real) x +
@@ -364,20 +309,20 @@ def NablaRm04NormHeatEquationOn
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem nablaRm04NormHeatBoundSharp_of_components
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (nablaRm04 : Real -> M -> Idx -> Idx -> Idx -> Idx -> Idx -> Real)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nablaRmNormLap nabla2RmNormSq : Real -> M -> Real)
-    (horth : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (horth : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       InverseMetricOrthonormalAt (M := M) gInv (t : Real) x)
     (h_heat : NablaRm04NormHeatEquationOn
       (D := D) (nablaRm04NormSqInFrame (M := M) nablaRm04 gInv)
       nablaRmNormLap nabla2RmNormSq
       (nablaRmReactionInFrame (I := I) Rm04 nablaRm04 frame)) :
-    ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+    ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
       ∃ d : Real,
         HasDerivWithinAt
           (fun s : Real => nablaRm04NormSqInFrame (M := M) nablaRm04 gInv s x)
@@ -406,16 +351,16 @@ theorem nablaRm04NormHeatBoundSharp_of_components
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem nablaRm04NormHeatBoundOn_of_components
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (nablaRm04 : Real -> M -> Idx -> Idx -> Idx -> Idx -> Idx -> Real)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nablaRmNormLap nabla2RmNormSq : Real -> M -> Real)
-    (horth : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (horth : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M),
       InverseMetricOrthonormalAt (M := M) gInv (t : Real) x)
-    (hnabla2_nonneg : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
+    (hnabla2_nonneg : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime
       D)
       (x : M), 0 ≤ nabla2RmNormSq (t : Real) x)
     (h_heat : NablaRm04NormHeatEquationOn
@@ -437,4 +382,4 @@ theorem nablaRm04NormHeatBoundOn_of_components
 
 end Solution
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

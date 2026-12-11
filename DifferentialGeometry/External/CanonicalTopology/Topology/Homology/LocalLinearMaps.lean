@@ -1,36 +1,42 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.Basic.Sign.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Finset.Dedup
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
-import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
-import Mathlib.LinearAlgebra.Span.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalSphere
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.Basic.Sign.Basic
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Finset.Dedup
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyShift
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
+public import Mathlib.LinearAlgebra.Span.Basic
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalSphere
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
+
+@[expose] public section
 
 noncomputable section
 
@@ -289,7 +295,7 @@ private def reflectionOrthogonalSphereHomeomorph {v : E} (hv : v ∈ K) :
 private theorem puncturedSpaceSphereHomotopyEquiv_reflection {v : E} (hv : v ∈ K) :
     (puncturedSpaceSphereHomotopyEquiv (ℝ ∙ v)ᗮ).toFun.comp
         (reflectionOrthogonalPunctureHomeomorph K hv) =
-      ContinuousMap.comp (toContinuousMap (reflectionOrthogonalSphereHomeomorph K hv))
+      ContinuousMap.comp (ContinuousMap.ofClass (reflectionOrthogonalSphereHomeomorph K hv))
         (puncturedSpaceSphereHomotopyEquiv (ℝ ∙ v)ᗮ).toFun := by
   apply ContinuousMap.ext
   intro x
@@ -311,8 +317,8 @@ private theorem puncturedSpaceSphereHomotopyEquiv_reflection {v : E} (hv : v ∈
 private theorem spherePoleIntersectionHomotopyEquiv_reflection
     (v : Metric.sphere (0 : E) 1) (hv : (v : E) ∈ K) :
     (spherePoleIntersectionHomotopyEquiv v).toFun.comp
-        (toContinuousMap (reflectionSphereDoublePunctureHomeomorph K v hv)) =
-      ContinuousMap.comp (toContinuousMap (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
+        (ContinuousMap.ofClass (reflectionSphereDoublePunctureHomeomorph K v hv)) =
+      ContinuousMap.comp (ContinuousMap.ofClass (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
         (spherePoleIntersectionHomotopyEquiv v).toFun := by
   apply ContinuousMap.ext
   intro x
@@ -333,46 +339,46 @@ private theorem integralSpherePoleIntersectionHomologyEquiv_reflection (n : ℕ)
     (a : integralSingularHomology n
       (subspaceIntersection ({v}ᶜ : Set (Metric.sphere (0 : E) 1)) {-v}ᶜ)) :
     integralSingularHomologyHomotopyEquiv n (spherePoleIntersectionHomotopyEquiv v)
-        (integralSingularHomologyMap n (toContinuousMap (reflectionSphereDoublePunctureHomeomorph K v hv)) a) =
-      integralSingularHomologyMap n (toContinuousMap (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
+        (integralSingularHomologyMap n (ContinuousMap.ofClass (reflectionSphereDoublePunctureHomeomorph K v hv)) a) =
+      integralSingularHomologyMap n (ContinuousMap.ofClass (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
         (integralSingularHomologyHomotopyEquiv n (spherePoleIntersectionHomotopyEquiv v) a) := by
   have h := congrArg (integralSingularHomologyMap n)
     (spherePoleIntersectionHomotopyEquiv_reflection K v hv)
   have hleft := integralSingularHomologyMap_comp n
-    (toContinuousMap (reflectionSphereDoublePunctureHomeomorph K v hv))
+    (ContinuousMap.ofClass (reflectionSphereDoublePunctureHomeomorph K v hv))
     (spherePoleIntersectionHomotopyEquiv v).toFun
   have hright := integralSingularHomologyMap_comp n
     (spherePoleIntersectionHomotopyEquiv v).toFun
-    (toContinuousMap (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
+    (ContinuousMap.ofClass (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
   exact LinearMap.congr_fun (hleft.symm.trans (h.trans hright)) a
 
 private theorem integralSphereHomologyShiftEquiv_reflection (n : ℕ)
     (v : Metric.sphere (0 : E) 1) (hv : (v : E) ∈ K)
     (a : integralSingularHomology (n + 2) (Metric.sphere (0 : E) 1)) :
     integralSphereHomologyShiftEquiv n v
-        (integralSingularHomologyMap (n + 2) (toContinuousMap (reflectionSphereHomeomorph K)) a) =
-      integralSingularHomologyMap (n + 1) (toContinuousMap (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
+        (integralSingularHomologyMap (n + 2) (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a) =
+      integralSingularHomologyMap (n + 1) (ContinuousMap.ofClass (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
         (integralSphereHomologyShiftEquiv n v a) := by
   let := spherePuncture_contractible v
   let := spherePuncture_contractible (-v)
-  have hfA : Set.MapsTo (toContinuousMap (reflectionSphereHomeomorph K))
+  have hfA : Set.MapsTo (ContinuousMap.ofClass (reflectionSphereHomeomorph K))
       ({v}ᶜ : Set (Metric.sphere (0 : E) 1)) {v}ᶜ :=
     fun x hx => (reflectionSpherePunctureHomeomorph K v hv ⟨x, hx⟩).property
-  have hfB : Set.MapsTo (toContinuousMap (reflectionSphereHomeomorph K))
+  have hfB : Set.MapsTo (ContinuousMap.ofClass (reflectionSphereHomeomorph K))
       ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)) {-v}ᶜ :=
     fun x hx => (reflectionSpherePunctureHomeomorph K (-v) (K.neg_mem hv) ⟨x, hx⟩).property
   let c := integralHomologyContractibleCoverEquiv n {v}ᶜ {-v}ᶜ
     isOpen_compl_singleton isOpen_compl_singleton (spherePunctures_cover v)
   have hcover := integralHomologyContractibleCoverEquiv_natural n
-    (toContinuousMap (reflectionSphereHomeomorph K)) {v}ᶜ {-v}ᶜ {v}ᶜ {-v}ᶜ
+    (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) {v}ᶜ {-v}ᶜ {v}ᶜ {-v}ᶜ
     isOpen_compl_singleton isOpen_compl_singleton (spherePunctures_cover v)
     isOpen_compl_singleton isOpen_compl_singleton (spherePunctures_cover v) hfA hfB a
-  change c (integralSingularHomologyMap (n + 2) (toContinuousMap (reflectionSphereHomeomorph K)) a) =
-    integralSingularHomologyMap (n + 1) (toContinuousMap (reflectionSphereDoublePunctureHomeomorph K v hv))
+  change c (integralSingularHomologyMap (n + 2) (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a) =
+    integralSingularHomologyMap (n + 1) (ContinuousMap.ofClass (reflectionSphereDoublePunctureHomeomorph K v hv))
       (c a) at hcover
   change integralSingularHomologyHomotopyEquiv (n + 1) (spherePoleIntersectionHomotopyEquiv v)
-      (c (integralSingularHomologyMap (n + 2) (toContinuousMap (reflectionSphereHomeomorph K)) a)) =
-    integralSingularHomologyMap (n + 1) (toContinuousMap (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
+      (c (integralSingularHomologyMap (n + 2) (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a)) =
+    integralSingularHomologyMap (n + 1) (ContinuousMap.ofClass (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
       (integralSingularHomologyHomotopyEquiv (n + 1) (spherePoleIntersectionHomotopyEquiv v) (c a))
   rw [hcover]
   exact integralSpherePoleIntersectionHomologyEquiv_reflection K (n + 1) v hv (c a)
@@ -397,19 +403,19 @@ private theorem integralSphereHomologyOneKernelEquiv_reflection
     (v : Metric.sphere (0 : E) 1) (hv : (v : E) ∈ K)
     (a : integralSingularHomology 1 (Metric.sphere (0 : E) 1)) :
     (integralSphereHomologyOneKernelEquiv v
-        (integralSingularHomologyMap 1 (toContinuousMap (reflectionSphereHomeomorph K)) a)).val =
-      integralSingularHomologyMap 0 (toContinuousMap (reflectionSphereDoublePunctureHomeomorph K v hv))
+        (integralSingularHomologyMap 1 (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a)).val =
+      integralSingularHomologyMap 0 (ContinuousMap.ofClass (reflectionSphereDoublePunctureHomeomorph K v hv))
         (integralSphereHomologyOneKernelEquiv v a).val := by
   let := spherePuncture_contractible v
   let := spherePuncture_contractible (-v)
-  have hfA : Set.MapsTo (toContinuousMap (reflectionSphereHomeomorph K))
+  have hfA : Set.MapsTo (ContinuousMap.ofClass (reflectionSphereHomeomorph K))
       ({v}ᶜ : Set (Metric.sphere (0 : E) 1)) {v}ᶜ :=
     fun x hx => (reflectionSpherePunctureHomeomorph K v hv ⟨x, hx⟩).property
-  have hfB : Set.MapsTo (toContinuousMap (reflectionSphereHomeomorph K))
+  have hfB : Set.MapsTo (ContinuousMap.ofClass (reflectionSphereHomeomorph K))
       ({-v}ᶜ : Set (Metric.sphere (0 : E) 1)) {-v}ᶜ :=
     fun x hx => (reflectionSpherePunctureHomeomorph K (-v) (K.neg_mem hv) ⟨x, hx⟩).property
   exact integralHomologyOneContractibleCoverEquiv_natural
-    (toContinuousMap (reflectionSphereHomeomorph K)) {v}ᶜ {-v}ᶜ {v}ᶜ {-v}ᶜ
+    (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) {v}ᶜ {-v}ᶜ {v}ᶜ {-v}ᶜ
     isOpen_compl_singleton isOpen_compl_singleton (spherePunctures_cover v)
     isOpen_compl_singleton isOpen_compl_singleton (spherePunctures_cover v) hfA hfB a
 
@@ -418,8 +424,8 @@ private theorem integralSphereHomologyOneReducedEquiv_reflection
     (v : Metric.sphere (0 : E) 1) (hv : (v : E) ∈ K)
     (a : integralSingularHomology 1 (Metric.sphere (0 : E) 1)) :
     (integralSphereHomologyOneReducedEquiv v
-        (integralSingularHomologyMap 1 (toContinuousMap (reflectionSphereHomeomorph K)) a)).val =
-      integralSingularHomologyMap 0 (toContinuousMap (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
+        (integralSingularHomologyMap 1 (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a)).val =
+      integralSingularHomologyMap 0 (ContinuousMap.ofClass (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
         (integralSphereHomologyOneReducedEquiv v a).val := by
   rw [integralSphereHomologyOneReducedEquiv_apply_val,
     integralSphereHomologyOneKernelEquiv_reflection K v hv,
@@ -592,7 +598,7 @@ private theorem reflectionOrthogonalSphereHomeomorph_eq_native
 
 private theorem reflectionSphereHomeomorph_bot_eq_neg
     {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
-    toContinuousMap (reflectionSphereHomeomorph (⊥ : Submodule ℝ E)) =
+    ContinuousMap.ofClass (reflectionSphereHomeomorph (⊥ : Submodule ℝ E)) =
       unitSphereNegation (E := E) := by
   apply ContinuousMap.ext
   intro x
@@ -605,7 +611,7 @@ private theorem integralReducedZeroMap_reflection_of_finrank_one
     (hK : finrank ℝ K + 1 = finrank ℝ E)
     (a : integralReducedHomologyZero (sphere (0 : E) 1)) :
     integralSingularHomologyMap 0
-      (toContinuousMap (reflectionSphereHomeomorph K)) a.val = -a.val := by
+      (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a.val = -a.val := by
   have hKbot : K = ⊥ := Submodule.finrank_eq_zero.mp (by omega)
   rw [hKbot, reflectionSphereHomeomorph_bot_eq_neg]
   exact integralReducedZeroMap_oneDimSphere_neg hd a
@@ -616,7 +622,7 @@ private theorem integralSphereTopHomologyMap_reflection (n : ℕ) (E : Type u)
     (hK : finrank ℝ K + 1 = finrank ℝ E)
     (a : integralSingularHomology (n + 1) (sphere (0 : E) 1)) :
     integralSingularHomologyMap (n + 1)
-      (toContinuousMap (reflectionSphereHomeomorph K)) a = -a := by
+      (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a = -a := by
   induction n generalizing E with
   | zero =>
       obtain ⟨v, hv⟩ := exists_unitSpherePoint_mem_submodule K (by omega)
@@ -635,11 +641,11 @@ private theorem integralSphereTopHomologyMap_reflection (n : ℕ) (E : Type u)
       apply e.injective
       apply Subtype.ext
       change (e (integralSingularHomologyMap 1
-          (toContinuousMap (reflectionSphereHomeomorph K)) a)).val =
+          (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a)).val =
         (e (-a)).val
       rw [map_neg]
       change (e (integralSingularHomologyMap 1
-          (toContinuousMap (reflectionSphereHomeomorph K)) a)).val =
+          (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a)).val =
         -(e a).val
       rw [integralSphereHomologyOneReducedEquiv_reflection K v hv,
         reflectionOrthogonalSphereHomeomorph_eq_native K (K.neg_mem hv)]
@@ -662,7 +668,7 @@ private theorem integralSphereTopHomologyMap_reflection (n : ℕ) (E : Type u)
       rw [map_neg]
       change integralSphereHomologyShiftEquiv n v
           (integralSingularHomologyMap (n + 2)
-            (toContinuousMap (reflectionSphereHomeomorph K)) a) = -e a
+            (ContinuousMap.ofClass (reflectionSphereHomeomorph K)) a) = -e a
       rw [integralSphereHomologyShiftEquiv_reflection K n v hv,
         reflectionOrthogonalSphereHomeomorph_eq_native K (K.neg_mem hv)]
       exact ih H hdH L hL (e a)
@@ -674,7 +680,7 @@ section
 private theorem reflection_mapsTo_pointComplement
     {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (K : Submodule ℝ E) [K.HasOrthogonalProjection] :
-    MapsTo (toContinuousMap K.reflection)
+    MapsTo (ContinuousMap.ofClass K.reflection)
       ({0}ᶜ : Set E) ({0}ᶜ : Set E) := by
   intro x hx
   change K.reflection x ≠ 0
@@ -685,15 +691,15 @@ private theorem puncturedSpaceSphereHomotopyEquiv_reflection_ambient
     {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (K : Submodule ℝ E) [K.HasOrthogonalProjection] :
     (puncturedSpaceSphereHomotopyEquiv E).toFun.comp
-        (singularPairRestriction (toContinuousMap K.reflection)
+        (singularPairRestriction (ContinuousMap.ofClass K.reflection)
           (reflection_mapsTo_pointComplement K)) =
-      (toContinuousMap (reflectionSphereHomeomorph K)).comp
+      (ContinuousMap.ofClass (reflectionSphereHomeomorph K)).comp
         (puncturedSpaceSphereHomotopyEquiv E).toFun := by
   apply ContinuousMap.ext
   intro x
   apply Subtype.ext
   change ((puncturedSpaceSphereHomotopyEquiv E).toFun
-      (singularPairRestriction (toContinuousMap K.reflection)
+      (singularPairRestriction (ContinuousMap.ofClass K.reflection)
         (reflection_mapsTo_pointComplement K) x) : E) =
     K.reflection ((puncturedSpaceSphereHomotopyEquiv E).toFun x : E)
   rw [puncturedSpaceSphereHomotopyEquiv_apply, puncturedSpaceSphereHomotopyEquiv_apply]
@@ -707,10 +713,10 @@ private theorem integralPuncturedSpaceSphereHomologyEquiv_reflection
     (a : integralSingularHomology n ({0}ᶜ : Set E)) :
     integralPuncturedSpaceSphereHomologyEquiv E n
         (integralSingularHomologyMap n
-          (singularPairRestriction (toContinuousMap K.reflection)
+          (singularPairRestriction (ContinuousMap.ofClass K.reflection)
             (reflection_mapsTo_pointComplement K)) a) =
       integralSingularHomologyMap n
-        (toContinuousMap (reflectionSphereHomeomorph K))
+        (ContinuousMap.ofClass (reflectionSphereHomeomorph K))
         (integralPuncturedSpaceSphereHomologyEquiv E n a) := by
   have h := congrArg (integralSingularHomologyMap n)
     (puncturedSpaceSphereHomotopyEquiv_reflection_ambient K)
@@ -729,19 +735,19 @@ private theorem integralLocalTopHomologyMap_reflection (n : ℕ) (E : Type u)
     (hd : finrank ℝ E = n + 1) (K : Submodule ℝ E)
     (hK : finrank ℝ K + 1 = finrank ℝ E)
     (a : integralRelativeHomology (n + 1) ({0}ᶜ : Set E)) :
-    integralRelativeHomologyMap (n + 1) (toContinuousMap K.reflection)
+    integralRelativeHomologyMap (n + 1) (ContinuousMap.ofClass K.reflection)
       (reflection_mapsTo_pointComplement K) a = -a := by
   apply integralRelativeConnecting_injective_of_contractible n ({0}ᶜ : Set E)
   rw [map_neg]
   have hnat : integralRelativeConnecting n ({0}ᶜ : Set E)
-      (integralRelativeHomologyMap (n + 1) (toContinuousMap K.reflection)
+      (integralRelativeHomologyMap (n + 1) (ContinuousMap.ofClass K.reflection)
         (reflection_mapsTo_pointComplement K) a) =
       integralSingularHomologyMap n
-        (singularPairRestriction (toContinuousMap K.reflection)
+        (singularPairRestriction (ContinuousMap.ofClass K.reflection)
           (reflection_mapsTo_pointComplement K))
         (integralRelativeConnecting n ({0}ᶜ : Set E) a) :=
     (LinearMap.congr_fun (integralRelativeConnecting_natural n
-        (toContinuousMap K.reflection)
+        (ContinuousMap.ofClass K.reflection)
         (reflection_mapsTo_pointComplement K)) a).symm
   rw [hnat]
   apply (integralPuncturedSpaceSphereHomologyEquiv E n).injective
@@ -1178,7 +1184,7 @@ private theorem integralRelativeHomologyMap_coordinate_reflection (i : ι) :
     rw [hn, neg_one_zsmul]
     apply LinearMap.ext
     intro a
-    change integralRelativeHomologyMap (n + 1) (toContinuousMap K.reflection)
+    change integralRelativeHomologyMap (n + 1) (ContinuousMap.ofClass K.reflection)
       (reflection_mapsTo_pointComplement K) a = -a
     exact integralLocalTopHomologyMap_reflection n E (by simpa only [E, finrank_euclideanSpace] using hn)
       K (euclidean_coordinate_hyperplane_codimension_one i) a
@@ -1359,7 +1365,7 @@ section
 theorem integralRelativeHomologyMap_linearEquiv_eq_det_sign
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (A : E ≃L[ℝ] E) :
-    integralRelativeHomologyMap (Module.finrank ℝ E) (toContinuousMap A)
+    integralRelativeHomologyMap (Module.finrank ℝ E) (ContinuousMap.ofClass A)
       (show MapsTo A ({0}ᶜ : Set E) ({0}ᶜ : Set E) from
         fun _ hx h => hx (A.injective (h.trans (map_zero A).symm))) =
       (SignType.sign (LinearMap.det A.toLinearMap) : ℤ) • LinearMap.id := by
@@ -1383,7 +1389,7 @@ theorem integralRelativeHomologyMap_linearEquiv_eq_det_sign
   obtain ⟨_, _, _, _, hscalar⟩ := integralRelativeHomologyMap_conjContinuousAlgEquiv
     e.symm B hpM (Module.finrank ℝ E)
   let g : C(E, E) := ⟨e.symm.conjContinuousAlgEquiv B, (e.symm.conjContinuousAlgEquiv B).continuous⟩
-  have hgmap : g = toContinuousMap A := by
+  have hgmap : g = ContinuousMap.ofClass A := by
     apply ContinuousMap.ext
     intro x
     exact congrArg (fun f : E →L[ℝ] E => f x) hconj

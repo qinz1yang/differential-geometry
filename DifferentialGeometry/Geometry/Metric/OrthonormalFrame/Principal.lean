@@ -1,7 +1,11 @@
-import DifferentialGeometry.Bundle.Equiv.Continuity
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
-import DifferentialGeometry.Bundle.Principal.Topology
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Equiv.Continuity
+public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Topology
+
+@[expose] public section
 
 noncomputable section
 
@@ -84,8 +88,9 @@ def orthonormalFramePrebundle :
           (fun x => (r x).toContinuousLinearEquiv) hq hr
         have ht : ContinuousOn (fun x => (q x).symm.trans (r x)) (U ∩ U') := by
           intro x hx
-          have h := LinearIsometryEquiv.isEmbedding_toContinuousLinearMap
-            (k := ℝ) (E := F) (F := F)
+          have h := ((PseudoMetricSpace.isometry_induced
+            (fun e : F ≃ₗᵢ[ℝ] F => (e : F →L[ℝ] F)) :
+              Isometry (fun e : F ≃ₗᵢ[ℝ] F => (e : F →L[ℝ] F)))).isEmbedding
           exact h.isInducing.continuousWithinAt_iff.mpr (htCLM x hx)
         have ht' : ContinuousOn
             (fun z : B × (F ≃ₗᵢ[ℝ] F) => (q z.1).symm.trans (r z.1))
@@ -112,7 +117,6 @@ theorem orthonormalFrame_isPrincipalBundle :
   obtain ⟨e₀, he₀, rfl⟩ := he.out
   obtain ⟨U, hU, q, hq, rfl⟩ := he₀
   rfl
-
 
 theorem continuousWithinAt_orthonormalFrame_of_symm
     {Z : Type*} [TopologicalSpace Z] {b : Z → B}
@@ -141,8 +145,9 @@ theorem continuousWithinAt_orthonormalFrame_of_symm
   rw [he]
   change ContinuousWithinAt (fun z => (r (b z)).symm.trans (q z)) s z₀
   have hi : ContinuousWithinAt (fun z => (q z).symm.trans (r (b z))) s z₀ := by
-    have hind := LinearIsometryEquiv.isEmbedding_toContinuousLinearMap
-      (k := ℝ) (E := F) (F := F)
+    have hind := ((PseudoMetricSpace.isometry_induced
+      (fun e : F ≃ₗᵢ[ℝ] F => (e : F →L[ℝ] F)) :
+        Isometry (fun e : F ≃ₗᵢ[ℝ] F => (e : F →L[ℝ] F)))).isEmbedding
     rw [hind.isInducing.continuousWithinAt_iff]
     apply continuousWithinAt_clm_apply.mpr
     intro w
@@ -167,7 +172,6 @@ theorem continuousOn_orthonormalFrame_of_symm
     ContinuousOn
       (fun z => (⟨b z, q z⟩ : TotalSpace (F ≃ₗᵢ[ℝ] F) (fun x => V x ≃ₗᵢ[ℝ] F))) s :=
   fun z hz => continuousWithinAt_orthonormalFrame_of_symm V (fun w => hq w z hz)
-
 
 theorem continuousAt_orthonormalFrame_of_symm
     {Z : Type*} [TopologicalSpace Z] {b : Z → B}

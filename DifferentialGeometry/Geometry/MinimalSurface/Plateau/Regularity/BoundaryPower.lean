@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryEnergy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.LocalLowerSemicontinuity
-import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Subsets
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Analysis.Integration.Integral.TruncatedBallPower
-import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientGlobal
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Integration.Integral.TruncatedBallPower
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.LocalLowerSemicontinuity
+public import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientGlobal
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryEnergy
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
+
+public section
 
 noncomputable section
 
@@ -45,8 +46,35 @@ private theorem le_mul_limsup_of_le_liminf
     ((limsup_le_limsup (Eventually.of_forall hle) halow.isCoboundedUnder_le hcbb).trans_eq
       hmul.symm))
 
-
 local notation "V" => EuclideanSpace ℝ (Fin 2)
+
+private theorem boundary_power_integral_columns_le
+    {ι : Type*} [Fintype ι] {f : V → EuclideanSpace ℝ ι}
+    {K : ℝ≥0} (hf : LipschitzWith K f)
+    {S : Set V} (hS : volume S ≠ (∞ : ℝ≥0∞)) :
+    (∫ x in S, ∑ j : Fin 2, ‖fderiv ℝ f x (EuclideanSpace.single j 1)‖ ^ 2) ≤
+      2 * ∫ x in S, ‖fderiv ℝ f x‖ ^ 2 := by
+  have hNormI := hf.integrableOn_norm_fderiv_sq (μ := volume) hS
+  have hpt (x : V) :
+      (∑ j : Fin 2, ‖fderiv ℝ f x (EuclideanSpace.single j 1)‖ ^ 2) ≤
+        2 * ‖fderiv ℝ f x‖ ^ 2 := by
+    have hj (j : Fin 2) :
+        ‖fderiv ℝ f x (EuclideanSpace.single j 1)‖ ≤ ‖fderiv ℝ f x‖ := by
+      simpa only [PiLp.norm_single, norm_one, mul_one] using
+        (fderiv ℝ f x).le_opNorm (EuclideanSpace.single j 1)
+    rw [Fin.sum_univ_two]
+    exact (add_le_add (pow_le_pow_left₀ (norm_nonneg _) (hj 0) 2)
+      (pow_le_pow_left₀ (norm_nonneg _) (hj 1) 2)).trans_eq (two_mul _).symm
+  have hcolumnsI : IntegrableOn
+      (fun x => ∑ j : Fin 2, ‖fderiv ℝ f x (EuclideanSpace.single j 1)‖ ^ 2) S := by
+    apply (hNormI.const_mul 2).mono'
+      ((Finset.measurable_sum Finset.univ fun j _ =>
+        (measurable_fderiv_apply_const ℝ f _).norm.pow_const 2).aestronglyMeasurable)
+    exact Eventually.of_forall fun x => by
+      rw [Real.norm_of_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+      exact hpt x
+  have hi := integral_mono_ae hcolumnsI (hNormI.const_mul 2) (Eventually.of_forall hpt)
+  simpa only [integral_const_mul] using hi
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {ι : Type*} [Fintype ι]
@@ -105,7 +133,7 @@ theorem exists_uniform_boundary_weak_gradient_power_bound
   let f (n : ℕ) : V → F := (Φ ∘ diskExtension (u n)) ∘ e
   let G (x : V) := ∑ j : Fin 2, ‖WithLp.toLp 2 (fun i => (hw i).weakGrad x j)‖ ^ 2
   let H : ℝ := 8 * (CΦ : ℝ) ^ 2
-  have hH : 0 ≤ H := by dsimp [H]; positivity
+  have hH : 0 ≤ H := mul_nonneg (by norm_num) (sq_nonneg _)
   have hf (n : ℕ) : LipschitzWith (CΦ * Ku n) (f n) := by
     simpa only [mul_one] using ((hEmb (u n) (Ku n) (hKu n)).1.comp e.isometry.lipschitzWith)
   have hG0 (x : V) : 0 ≤ G x := Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -127,37 +155,25 @@ theorem exists_uniform_boundary_weak_gradient_power_bound
   have hcolumnbound (n : ℕ) (c : V) (s : ℝ) :
       (∫ x in Q c s, ∑ j : Fin 2, ‖fderiv ℝ (f n) x (EuclideanSpace.single j 1)‖ ^ 2) ≤
         H * ∫ z in CC c s, diskMapEnergyDensity g (diskExtension (u n)) z := by
-    have hNormI := (hf n).integrableOn_norm_fderiv_sq
-      (μ := volume) ((measure_mono (show Q c s ⊆ closedBall (0 : V) 1 from
+    have hi₁ := boundary_power_integral_columns_le (hf n)
+      ((measure_mono (show Q c s ⊆ closedBall (0 : V) 1 from
         fun _ hx => ball_subset_closedBall hx.1)).trans_lt
           (isCompact_closedBall _ _).measure_lt_top).ne
-    have hpt (x : V) :
-        (∑ j : Fin 2, ‖fderiv ℝ (f n) x (EuclideanSpace.single j 1)‖ ^ 2) ≤
-        2 * ‖fderiv ℝ (f n) x‖ ^ 2 := by
-      have hj (j : Fin 2) :
-          ‖fderiv ℝ (f n) x (EuclideanSpace.single j 1)‖ ≤ ‖fderiv ℝ (f n) x‖ := by
-        simpa only [PiLp.norm_single, norm_one, mul_one] using
-          (fderiv ℝ (f n) x).le_opNorm (EuclideanSpace.single j 1)
-      rw [Fin.sum_univ_two]
-      nlinarith [pow_le_pow_left₀ (norm_nonneg _) (hj 0) 2,
-        pow_le_pow_left₀ (norm_nonneg _) (hj 1) 2]
-    have hcolumnsI : IntegrableOn
-        (fun x => ∑ j : Fin 2, ‖fderiv ℝ (f n) x (EuclideanSpace.single j 1)‖ ^ 2) (Q c s) := by
-      apply (hNormI.const_mul 2).mono'
-        ((Finset.measurable_sum Finset.univ fun j _ =>
-          (measurable_fderiv_apply_const ℝ (f n) _).norm.pow_const 2).aestronglyMeasurable)
-      exact Eventually.of_forall fun x => by
-        rw [Real.norm_of_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
-        exact hpt x
-    have hi₁ := integral_mono_ae hcolumnsI (hNormI.const_mul 2) (Eventually.of_forall hpt)
-    rw [integral_const_mul] at hi₁
     have hpre : e ⁻¹' SC c s = Q c s := by
       ext x
       simp only [SC, Q, mem_preimage, mem_inter_iff, mem_ball, dist_zero_right,
         e.norm_map, e.dist_map]
     have htransport : (∫ x in Q c s, ‖fderiv ℝ (f n) x‖ ^ 2) =
         ∫ z in SC c s, ‖fderiv ℝ (Φ ∘ diskExtension (u n)) z‖ ^ 2 := by
-      simp only [f, e.norm_fderiv_comp]
+      have hnorm : ∀ x, ‖fderiv ℝ (f n) x‖ =
+          ‖fderiv ℝ (Φ ∘ diskExtension (u n)) (e x)‖ := by
+        intro x
+        simp only [f]
+        have hd := e.toContinuousLinearEquiv.comp_right_fderiv
+          (f := Φ ∘ diskExtension (u n)) (x := x)
+        erw [hd]
+        exact ContinuousLinearMap.opNorm_comp_linearIsometryEquiv _ e
+      simp only [hnorm]
       have h := e.measurePreserving.setIntegral_preimage_emb e.toMeasurableEquiv.measurableEmbedding
         (fun z => ‖fderiv ℝ (Φ ∘ diskExtension (u n)) z‖ ^ 2) (SC c s)
       simpa only [hpre] using h
@@ -174,7 +190,7 @@ theorem exists_uniform_boundary_weak_gradient_power_bound
     calc
       _ = H * (∫ z in SC c s, diskMapEnergyDensity g (diskExtension (u n)) z) := by
         dsimp only [H]
-        ring
+        simp only [← mul_assoc, show (2 : ℝ) * 4 = 8 by norm_num]
       _ ≤ _ := hmul
   have hdyadic (c : V) (hc : c ∈ sphere (0 : V) 1) (k : ℕ) :
       (∫ x in Q c (δ / (2 : ℝ) ^ k), G x) ≤ θ ^ k * (H * B) := by
@@ -201,13 +217,14 @@ theorem exists_uniform_boundary_weak_gradient_power_bound
       (fun n => hcolumnbound n c s) hlsc
     have hec : e c ∈ sphere (0 : ℂ) 1 := by
       simpa only [mem_sphere, dist_zero_right, e.norm_map] using hc
-    exact hlim.trans ((mul_le_mul_of_nonneg_left (hdec (e c) hec k) hH).trans_eq (by ring))
+    exact hlim.trans ((mul_le_mul_of_nonneg_left (hdec (e c) hec k) hH).trans_eq
+      (mul_left_comm H (θ ^ k) B))
   let energy (c : sphere (0 : V) 1) (s : ℝ) := ∫ x in Q c s, G x
   have hmono (c : sphere (0 : V) 1) : MonotoneOn (energy c) (Ioc (0 : ℝ) δ) := by
     intro s hs t ht hst
     apply setIntegral_mono_set (hGi.mono_set inter_subset_left)
       (Eventually.of_forall hG0)
-    exact Eventually.of_forall (inter_subset_inter_right _ (ball_subset_ball hst))
+    exact Eventually.of_forall (inter_subset_inter_right _ (_root_.Metric.ball_subset_ball hst))
   obtain ⟨α, C, hα, hα1, hC, hpower⟩ := exists_radius_power_bound_of_dyadic_decay energy
     hδ hθ hθ1 (mul_nonneg hH hB) hmono (fun c k => hdyadic c c.property k)
   exact ⟨α, C, δ, hα, hα1, hC, hδ, fun c hc s hs => hpower ⟨c, hc⟩ s hs⟩

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.Sigma
-import DifferentialGeometry.Topology.Manifold.Components
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+public import DifferentialGeometry.Topology.Manifold.Sigma
+
+@[expose] public section
 
 noncomputable section
 open Manifold
@@ -27,7 +31,6 @@ theorem closedOrientedUnion_orientation (M : ι → ClosedOrientedManifold.{u} 3
     (y : (M i).Carrier) :
     (closedOrientedUnion M).orientation.orientation (⟨i, y⟩ : Σ j, (M j).Carrier) =
       (M i).orientation.orientation y := rfl
-
 
 end Union
 

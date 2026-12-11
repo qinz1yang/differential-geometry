@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+public section
 
 open Set
 
@@ -32,7 +36,7 @@ theorem exists_simplex_subdivision_graphDualCell_diam_lt [FiniteDimensional ℝ 
   obtain ⟨L₀, T₀, -, hT₀fin, hL₀, hT₀, hmap, -⟩ := exists_isSubdivision_affineMap L
     (simplexComplex Δ hΔ) (AffineMap.id ℝ E) fun x hx => by
       rw [hΔsp]
-      exact openSimplex_subset_convexHull Δ (hLΔ hx)
+      exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull Δ (hLΔ hx)
   let _ : Finite T₀.faces := hT₀fin.to_subtype
   have hL₀T₀ : L₀.faces ⊆ T₀.faces := fun s hs => by simpa using hmap s hs
   obtain ⟨T, L', hT, hL', hTfin, hL'T, hcard', hdiam⟩ :=

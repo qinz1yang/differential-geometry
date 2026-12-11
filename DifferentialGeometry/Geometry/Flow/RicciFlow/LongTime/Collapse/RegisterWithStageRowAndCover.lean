@@ -1,0 +1,46 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageRowAndCutCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainCutDecomposition
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+open DifferentialGeometry.Topology.Handle in
+attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
+
+theorem exists_register_with_stage_row_and_cover (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+    (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
+    (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
+    (hf : ∀ m, Boundary.ClosedMemberFacts (Wseq m))
+    (hg : ∀ m, Collapse.closedCollapseHypotheses (Wseq m) (gseq m) K A (Collapse.closedCounterexampleRatio (m + 2))) :
+    ∃ T : Collapse.ClosedStaticThresholds (Collapse.earlyDataShared K),
+      ∀ R : Collapse.ClosedStaticRegister (Collapse.earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
+        ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : Boundary.ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
+          ∀ x₀ : M.X, ∃ S : Collapse.ClosedChainOrientedRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
+            ∃ N : Collapse.ClosedRowsNumerics R εr, ∃ Hm :
+              Collapse.ClosedCutDecompositionFactsForAllChoices S, ∀ (Ab : Collapse.SmoothStageBases S),
+              type_of% (S.stage_row_and_cut_cover N (le_trans (by norm_num) hK) Ab
+                (Hm.facts _)) :=
+  (register_yields_fdcFacts K hK A hA Wseq gseq hf hg).imp fun T hT R =>
+    (hT.2.2.2 R).imp fun εr h1 => h1.imp fun δ h2 => h2.imp fun Λz h3 =>
+      ⟨h3.1, h3.2.1, h3.2.2.imp fun n hn m hm => (hn m hm).imp fun M h4 =>
+        ⟨h4.1, fun x₀ => (h4.2 x₀).imp fun S h5 =>
+          ⟨h5.1, h5.2.1.elim fun N => ⟨N, h5.2.2, fun Ab =>
+            S.stage_row_and_cut_cover N (le_trans (by norm_num) hK) Ab
+              (h5.2.2.facts _)⟩⟩⟩⟩
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse

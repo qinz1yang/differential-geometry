@@ -1,26 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCoreTopology
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
+module
 
-/-!
-# The one-cone fold with its Jordan core replaced
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import DifferentialGeometry.Analysis.Complex.Ray
+public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCoreTopology
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericWalls
+public import DifferentialGeometry.Topology.Order.LiminfSum
+public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §7 and
-erratum 7). In the disc chart `coreMap` of the core, the assembled fold `E = foldE p` composed with
-`coreInv` is smooth, has nonzero Jacobian and is injective on the annulus
-`85/1000 < ‖w‖ < 89/1000` (outside the inner core the local forms of `foldE_local` apply; the
-annulus lies in the open triangle; `foldE` is injective on the triangle). For `hout` take
-`w₀ = 88/1000` and `S = E(coreOut) ∪ ray`, where `coreOut` (the triangle outside the closed chart
-disc of radius `87/1000`) is preconnected and the outward ray starts at the image of a point
-high in the cusp `∞`, whose modulus `outerProfile y` exceeds the maximum of `‖E‖` on the core
-circle. K16f's `exists_core_replacement` then gives a plane diffeomorphism `Q` equal to
-`E ∘ coreInv` near the circle; `foldCore` is `Q ∘ coreMap` on the open chart disc of radius
-`87/1000` and `E` elsewhere (`exists_foldCore`). Every point outside the open target is on an
-unbounded preconnected set missing the open target (rays, as in K16f's `foldMap_outside_ray`), so
-`Q` maps the core disc into the open target; the core circle is mapped into the open target
-because `E` is a local diffeomorphism there.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,30 +22,10 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open ConeLayout
 
-theorem det_fderiv_comp {f g : ℂ → ℂ} {x : ℂ} (hf : DifferentiableAt ℝ f (g x))
-    (hg : DifferentiableAt ℝ g x) :
-    (fderiv ℝ (f ∘ g) x).det = (fderiv ℝ f (g x)).det * (fderiv ℝ g x).det := by
-  rw [fderiv_comp x hf hg]
-  change LinearMap.det ((fderiv ℝ f (g x) : ℂ →ₗ[ℝ] ℂ) ∘ₗ (fderiv ℝ g x : ℂ →ₗ[ℝ] ℂ)) = _
-  rw [LinearMap.det_comp]
-
-theorem im_pos_of_nhds {u : ℂ} (h : {v : ℂ | 0 ≤ v.im} ∈ 𝓝 u) : 0 < u.im := by
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 h
-  by_contra hle
-  push Not at hle
-  have hmem : u - ((ε / 2 : ℝ) : ℂ) * I ∈ ball u ε := by
-    rw [mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_mul, Complex.norm_I, mul_one,
-      Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
-    linarith
-  have := hball hmem
-  change 0 ≤ (u - ((ε / 2 : ℝ) : ℂ) * I).im at this
-  simp only [sub_im, mul_im, ofReal_re, I_im, mul_one, ofReal_im, I_re, mul_zero,
-    add_zero] at this
-  linarith
+export DifferentialGeometry.Analysis (det_fderiv_comp)
 
 def openTargetBefore : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ 1 / 2 < ‖u - 3 / 2‖}
 
@@ -83,10 +56,10 @@ theorem outside_ray {u : ℂ} (hu : u ∉ openTargetBefore) :
   by_cases h3 : 3 ≤ ‖u‖
   · have hu00 : u ≠ 0 := by
       intro h0; rw [h0, norm_zero] at h3; linarith
-    refine ⟨_, isPreconnected_ray u, ⟨1, mem_Ici.2 le_rfl, by simp⟩, disjoint_left.2 ?_,
-      not_isBounded_ray hu00⟩
+    refine ⟨_, DifferentialGeometry.Analysis.Complex.isPreconnected_ray u, ⟨1, mem_Ici.2 le_rfl, by simp⟩, disjoint_left.2 ?_,
+      DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu00⟩
     intro v hv hvp
-    have := norm_ray_ge hv
+    have := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
     linarith [hvp.1]
   · push Not at h3
     have hhole : ‖u - 3 / 2‖ ≤ 1 / 2 := by
@@ -149,18 +122,18 @@ theorem foldE_eventually_apex {p : ℕ} :
     rw [σ.etaOne_vertexOne]; exact σ.vertexOne_im_lt_foldA₁ h₁ h₂
   have hAB := σ.foldA₁_lt_foldB₁ h₁ h₂
   have hBH := σ.foldB₁_lt_foldH h₁ h₂
-  have h0 : σ.foldH < cuspZeroHeight σ.vertexOne :=
+  have h0 : σ.foldH < Geometry.Hyperbolic.cuspZeroHeight σ.vertexOne :=
     σ.foldH_lt_cuspZeroHeight_of_etaOne_le hθ hv (by linarith)
-  filter_upwards [continuousAt_const.eventually_lt (continuousAt_cuspZeroHeight hv) h0,
+  filter_upwards [continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hv) h0,
     (σ.continuousAt_etaOne hv).eventually_lt continuousAt_const h1] with w hw0 hw1
   simp only [foldE, not_lt.2 hw0.le, hw1, ↓reduceIte]
 
 include hθ h₁ in
 theorem foldE_good {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
-    (hcore : ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre)) :
+    (hcore : Seifert.coreInner ^ 2 ≤ normSq (σ.fermiChart z - Seifert.coreCentre)) :
     ∀ᶠ w in 𝓝 z, 0 < w.im ∧ ContDiffAt ℝ ∞ (σ.foldE p) w ∧
       (w ≠ σ.vertexOne → (fderiv ℝ (σ.foldE p) w).det ≠ 0) := by
-  have hup := isOpen_upper.mem_nhds hz.1
+  have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz.1
   by_cases hzv : z = σ.vertexOne
   · subst hzv
     have ha := σ.foldE_eventually_apex hθ h₁ (p := p)
@@ -170,7 +143,7 @@ theorem foldE_good {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
     exact σ.det_fderiv_apexBefore_ne_zero (by omega) hw hwv
   · obtain ⟨g, D, hD, hzD, hg, hEg, hdet⟩ := σ.foldE_local hθ h₁ hp hz hcore
     filter_upwards [hup, hD.mem_nhds hzD, hEg.eventuallyEq_nhds,
-      eventually_det_ne_zero hD hg hzD (hdet hzv)] with w hw hwD hwe hwdet
+      DifferentialGeometry.Analysis.eventually_det_fderiv_ne_zero hD hg hzD (hdet hzv)] with w hw hwD hwe hwdet
     refine ⟨hw, (hg.contDiffAt (hD.mem_nhds hwD)).congr_of_eventuallyEq hwe, fun _ => ?_⟩
     rw [hwe.fderiv_eq]
     exact hwdet
@@ -178,7 +151,7 @@ theorem foldE_good {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
 include hθ h₁ in
 theorem foldE_mem_openTarget {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi) {z : ℂ}
     (hz : z ∈ σ.triangle) (hint : ∀ i, 0 < σ.wallSide i z)
-    (hcore : ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre)) :
+    (hcore : Seifert.coreInner ^ 2 ≤ normSq (σ.fermiChart z - Seifert.coreCentre)) :
     σ.foldE p z ∈ openTargetBefore := by
   obtain ⟨h3, -, hh⟩ := σ.foldE_mem_target hθ h₁ hp hpθ hz
   refine ⟨h3, ?_, hh⟩
@@ -187,13 +160,13 @@ theorem foldE_mem_openTarget {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Rea
   obtain ⟨g, D, hD, hzD, hg, hEg, hdet⟩ := σ.foldE_local hθ h₁ hp hz hcore
   have hT : σ.triangle ∈ 𝓝 z := σ.interior_mem_of_wallSide_pos hz hint
   have hN : σ.triangle ∩ {w | σ.foldE p w = g w} ∈ 𝓝 z := inter_mem hT hEg
-  have himg := image_mem_nhds_of_det_ne_zero hN (hg.contDiffAt (hD.mem_nhds hzD)) (hdet hzv)
+  have himg := DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero hN (hg.contDiffAt (hD.mem_nhds hzD)) (hdet hzv)
   have hsub : g '' (σ.triangle ∩ {w | σ.foldE p w = g w}) ⊆ {v : ℂ | 0 ≤ v.im} := by
     rintro _ ⟨w, ⟨hwT, hwe⟩, rfl⟩
     change 0 ≤ (g w).im
     rw [← hwe]
     exact (σ.foldE_mem_target hθ h₁ hp hpθ hwT).2.1
-  have := im_pos_of_nhds (Filter.mem_of_superset himg hsub)
+  have := DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane.im_pos_of_upperHalf_mem_nhds (Filter.mem_of_superset himg hsub)
   rwa [← hEg.self_of_nhds] at this
 
 include hθ h₁ in
@@ -219,7 +192,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
     · exact hw1
     · exact hw2
   have hout_core : ∀ z : ℂ, 0 < z.im → 17 / 200 ≤ ‖σ.coreMap z‖ →
-      ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre) :=
+      Seifert.coreInner ^ 2 ≤ normSq (σ.fermiChart z - Seifert.coreCentre) :=
     fun z hz h => σ.inner_core_of_coreMap hz h
   have hann : ∀ w : ℂ, 87 / 1000 - 1 / 500 < ‖w - 0‖ → ‖w - 0‖ < 87 / 1000 + 1 / 500 →
       ‖w‖ < 1 ∧ σ.coreInv w ∈ σ.triangle ∧ (∀ i, 0 < σ.wallSide i (σ.coreInv w)) ∧
@@ -240,7 +213,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
     have hcomp : ContDiffAt ℝ ∞ Ew w := hc.comp w hcw
     refine ⟨hcomp, ?_⟩
     change (fderiv ℝ (E ∘ σ.coreInv) w).det ≠ 0
-    rw [det_fderiv_comp (hc.differentiableAt (by simp)) (hcw.differentiableAt (by simp))]
+    rw [DifferentialGeometry.Analysis.det_fderiv_comp (hc.differentiableAt (by simp)) (hcw.differentiableAt (by simp))]
     exact mul_ne_zero (hd hzv) (σ.det_fderiv_coreInv_pos hw1).ne'
   have hE : ContDiffOn ℝ ∞ Ew {w | 87 / 1000 - 1 / 500 < ‖w - 0‖ ∧ ‖w - 0‖ < 87 / 1000 + 1 / 500} :=
     fun w hw => (hgoodE w hw.1 hw.2).1.contDiffWithinAt
@@ -291,8 +264,8 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
     have hH := σ.foldH_pos
     have hHh := σ.foldH_lt_half
     have hzt1 : zt ∈ σ.domOne := σ.mem_domOne_of_re_ne hztT.1 (by simp [hzt]; linarith)
-    have h0 : σ.foldH ≤ cuspZeroHeight zt := by
-      linarith [im_le_cuspZeroHeight hztT.1, show zt.im = yt by simp [hzt]]
+    have h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight zt := by
+      linarith [Geometry.Hyperbolic.im_le_cuspZeroHeight hztT.1, show zt.im = yt by simp [hzt]]
     have h1 : σ.foldH ≤ σ.etaOne zt := by
       linarith [σ.im_le_etaOne hzt1, show zt.im = yt by simp [hzt]]
     have hL : 1 / 10 ≤ |σ.sinhN zt| := by
@@ -317,9 +290,9 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
       |>.continuousAt.continuousWithinAt
   have hSc : IsPreconnected S :=
     ((σ.isPreconnected_coreOut h₁ h₂).image E hEcont).union u₀ ⟨zt, hzt_out, rfl⟩
-      ⟨1, mem_Ici.2 le_rfl, by simp⟩ (isPreconnected_ray u₀)
+      ⟨1, mem_Ici.2 le_rfl, by simp⟩ (DifferentialGeometry.Analysis.Complex.isPreconnected_ray u₀)
   have hSb : ¬ Bornology.IsBounded S := fun hb =>
-    not_isBounded_ray hu0 (hb.subset subset_union_right)
+    DifferentialGeometry.Analysis.Complex.not_isBounded_ray hu0 (hb.subset subset_union_right)
   have hSd : Disjoint S (Ew '' sphere (0 : ℂ) (87 / 1000)) := by
     rw [disjoint_left]
     rintro v (⟨x, hx, hxv⟩ | hv) ⟨q, hq, hqv⟩
@@ -329,7 +302,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
       rw [← this] at hqm
       rw [hqm, hq'] at h2
       exact lt_irrefl _ h2
-    · have h1 := norm_ray_ge hv
+    · have h1 := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
       have h2 : ‖Ew q‖ ≤ M := hmax hq
       rw [hqv] at h2
       linarith
@@ -345,7 +318,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
     refine Or.inl ⟨σ.coreInv ((88 / 1000 : ℝ) : ℂ), ⟨hT, ?_⟩, rfl⟩
     rw [hm, Complex.norm_real, Real.norm_eq_abs]; norm_num
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
-    exists_core_replacement (by norm_num : (0 : ℝ) < 1 / 500) (by norm_num) hE hdet hinj hout
+    DifferentialGeometry.Topology.exists_core_replacement (by norm_num : (0 : ℝ) < 1 / 500) (by norm_num) hE hdet hinj hout
   have hQball : Q '' ball (0 : ℂ) (87 / 1000) ⊆ openTargetBefore := by
     rintro _ ⟨w, hw, rfl⟩
     by_contra hc
@@ -376,7 +349,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
   have hOQ : ∀ z, 0 < z.im → (σ.coreMap z ∈ V ∨ ‖σ.coreMap z‖ < 87 / 1000) →
       ∀ᶠ w in 𝓝 z, 0 < w.im ∧ (σ.coreMap w ∈ V ∨ ‖σ.coreMap w‖ < 87 / 1000) := by
     intro z hz h
-    have hup := isOpen_upper.mem_nhds hz
+    have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz
     rcases h with hV | hb
     · filter_upwards [hup, (hcontMap z hz).preimage_mem_nhds (hVo.mem_nhds hV)] with w hw hwV
       exact ⟨hw, Or.inl hwV⟩
@@ -391,7 +364,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
       exact hFQ v hv hvh
     have hc : ContDiffAt ℝ ∞ (Q ∘ σ.coreMap) w := hQs.contDiffAt.comp w (σ.contDiffAt_coreMap hw)
     refine ⟨hw, hc.congr_of_eventuallyEq hev, ?_⟩
-    rw [hev.fderiv_eq, det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
+    rw [hev.fderiv_eq, DifferentialGeometry.Analysis.det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
       ((σ.contDiffAt_coreMap hw).differentiableAt (by simp))]
     exact mul_ne_zero (hQd _) (σ.det_fderiv_coreMap_pos hw).ne'
   refine ⟨F, hF1, ?_, ?_, ?_⟩
@@ -447,4 +420,4 @@ end Core
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

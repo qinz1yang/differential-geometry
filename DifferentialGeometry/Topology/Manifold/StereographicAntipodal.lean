@@ -1,15 +1,20 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Topology.Manifold.SphereOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff InnerProductSpace
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.Manifold
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
@@ -79,8 +84,6 @@ open scoped Manifold ContDiff
 
 local notation "V" => EuclideanSpace ℝ (Fin 3)
 local notation "S" => Metric.sphere (0 : V) 1
-
-private local instance antipodalOrientationFact : Fact (Module.finrank ℝ V = 2 + 1) := ⟨by simp⟩
 
 private noncomputable abbrev antipodalDiffeomorph : S ≃ₘ⟮𝓡 2, 𝓡 2⟯ S :=
   Topology.Manifold.sphereAntipodalDiffeomorph (E := V) (n := 2)

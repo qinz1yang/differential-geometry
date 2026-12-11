@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
-import Mathlib.Topology.LocalAtTarget
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -88,19 +92,5 @@ theorem isClosed_buffered_graph_in_core_union
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
   exact (buffered_graph_isClosed_on_core (L i) (o i) (R i) (hR i)
     (g i) W (hg i) (hgraph i) (hsheet i)).preimage hc
-
-theorem isProperMap_buffered_graph_core_inclusion
-    {ι : Type*} (o : ι → H) (R : ι → ℝ) (hR : ∀ i, 0 < R i)
-    (L : ι → Submodule ℝ H) [∀ i, (L i).HasOrthogonalProjection]
-    (g : ∀ i, L i → (L i)ᗮ) (W : Set H)
-    (hg : ∀ i, ContinuousOn (g i) (ball (0 : L i) (4 * R i)))
-    (hgraph : ∀ i t, t ∈ ball (0 : L i) (4 * R i) →
-      o i + orthogonalCoordinateSum (L i) (t, g i t) ∈ W)
-    (hsheet : ∀ i y, y ∈ W ∩ ball (o i) (3 * R i) →
-      ∃ t ∈ ball (0 : L i) (4 * R i),
-        y = o i + orthogonalCoordinateSum (L i) (t, g i t)) :
-    IsProperMap (Subtype.val :
-      {y : (⋃ i, ball (o i) (R i)) | (y : H) ∈ W} → (⋃ i, ball (o i) (R i))) :=
-  (isClosed_buffered_graph_in_core_union o R hR L g W hg hgraph hsheet).isProperMap_subtypeVal
 
 end DifferentialGeometry.Analysis

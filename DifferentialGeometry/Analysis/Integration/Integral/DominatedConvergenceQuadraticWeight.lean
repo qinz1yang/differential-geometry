@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Tauto
+module
+
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Tauto
+
+public section
+
 open Filter
 open scoped Topology
 
@@ -26,7 +30,7 @@ private theorem tendsto_integral_one_sub_sq_div_sq_mul_zero_left
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with r hr
     by_cases har : a < r
     · have ha' : 0 < a := ha
-      have hquot : 0 ≤ a ^ 2 / r ^ 2 := div_nonneg (sq_nonneg a) (sq_nonneg r)
+      have : 0 ≤ a ^ 2 / r ^ 2 := div_nonneg (sq_nonneg a) (sq_nonneg r)
       have hquot1 : a ^ 2 / r ^ 2 ≤ 1 :=
         (div_le_one (sq_pos_of_pos hr.1)).mpr ((sq_le_sq₀ ha'.le hr.1.le).mpr har.le)
       simp only [F, Set.indicator_of_mem (show r ∈ Ioi a from har), norm_mul, Real.norm_eq_abs,

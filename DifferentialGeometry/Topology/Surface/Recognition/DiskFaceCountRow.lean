@@ -1,39 +1,10 @@
-import DifferentialGeometry.Topology.Connected.DiskFaceDegree
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
-import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
-import DifferentialGeometry.Topology.Surface.Recognition.IntervalBundleTrivial
+module
 
-/-!
-# FC40, the number of disk faces, for an actual compact circle-bundle surface
+public import DifferentialGeometry.Topology.Connected.DiskFaceDegree
+public import DifferentialGeometry.Topology.Surface.Recognition.IntervalBundleTrivial
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
-Lane C14-ROWS-S. Blueprint `master207B.tex`, FC40 (`lem:fibration-euler-faces`, B:7457–7463):
-"Let a connected closed surface `Y` be either `S²` or `T²`. Suppose `Y = A ∪ B`, where `A` is a
-finite disjoint union of `d` closed disks, `B` is a compact circle-bundle surface, and
-`A ∩ B = ∂A = ∂B` is a disjoint union of fiber circles. Then `d = 2` for `S²` and `d = 0` for
-`T²`."
-
-The row's data, stated without any face-data hypothesis:
-* `Y ≃ₜ S²` (`SphereTwo`) or `Y ≃ₜ T² = Circle × Circle`;
-* `A = ⋃ᵢ range hᵢ`, `hᵢ : D² → Y` continuous and injective (closed disks), pairwise disjoint,
-  `∂A = ⋃ᵢ hᵢ(S¹)`;
-* `B ⊆ Y` compact with a continuous `π : B → C` onto a smooth one-manifold with boundary `C`
-  (`𝓡∂ 1`), locally trivial with fibre `Circle` (every `c` has `U ∈ 𝓝 c` and
-  `π⁻¹(U) ≃ₜ U × Circle` over `U`); `∂B = π⁻¹(∂C)` (a union of whole fibre circles);
-* `A ∪ B = Y`, `A ∩ B = ∂A`, `∂A = ∂B`.
-
-Route (no Euler characteristic): every disk boundary circle is one whole fibre over a boundary
-point of `C` (`fc40_disk_boundary_fibre_RWS`); the pieces of `B` over the components of `C` carry
-`0` or `2` disks (`hdeg_of_boundary_equiv`, components of a compact one-manifold), so FC40a
-(`disk_face_count_dichotomy`) makes `C` connected and `d ∈ {0, 2}` (`fc40_dichotomy_RWS`). FC40b
-then decides: on `S²`, `d = 0` would make `Y = B` a bundle over a circle (open projection,
-`disk_face_count_sphereTwo`); on `T²`, `d = 2` makes `C ≅ [0, 1]`, `B` an annulus
-(`exists_homeomorph_prod_of_homeomorph_unitInterval_RWS`) and `Y` a sphere
-(`disk_face_count_torus`).
-
-* `fc40_sphere_RWS`, `fc40_torus_RWS`, ROW `fc40_row_RWS`.
-
-Consumer: `fc40_torus_eq_bundle_RWS` (on a torus face the circle-bundle surface is everything).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -42,12 +13,11 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Surface
 
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.OneManifold
+open DifferentialGeometry.Topology.Manifold.OneManifold
 
 section Helpers
 
-/-- A preconnected subset of a finite set in a `T₁` space has at most one point. -/
-theorem subsingleton_of_isPreconnected_of_finite_RWS {α : Type*} [TopologicalSpace α]
+theorem subsingleton_of_isPreconnected_of_finite {α : Type*} [TopologicalSpace α]
     [T1Space α] {s t : Set α} (ht : t.Finite) (hst : s ⊆ t) (hs : IsPreconnected s) :
     s.Subsingleton := by
   have : Finite s := (ht.subset hst).to_subtype
@@ -57,9 +27,7 @@ theorem subsingleton_of_isPreconnected_of_finite_RWS {α : Type*} [TopologicalSp
     (mem_univ ⟨y, hy⟩)
   exact congrArg Subtype.val h
 
-/-- A preconnected set covered by finitely many pairwise disjoint closed sets, meeting one of
-them, lies in it. -/
-theorem subset_of_isPreconnected_of_closed_cover_RWS {α κ : Type*} [TopologicalSpace α]
+theorem subset_of_isPreconnected_of_closed_cover {α κ : Type*} [TopologicalSpace α]
     [Finite κ] {K : κ → Set α} (hK : ∀ k, IsClosed (K k)) (hdisj : Pairwise (Disjoint on K))
     {s : Set α} (hs : IsPreconnected s) (hsub : s ⊆ ⋃ k, K k) {i : κ}
     (hi : (s ∩ K i).Nonempty) : s ⊆ K i := by
@@ -80,8 +48,7 @@ theorem subset_of_isPreconnected_of_closed_cover_RWS {α κ : Type*} [Topologica
     obtain ⟨k, hk⟩ := mem_iUnion.mp (h hys)
     exact absurd hyi (Set.disjoint_left.mp (hdisj k.2) hk)
 
-/-- The boundary circle of a parametrized closed disk is connected. -/
-theorem isConnected_image_diskSphere_RWS {Y : Type*} [TopologicalSpace Y] {h : Disk 2 → Y}
+theorem isConnected_image_diskSphere {Y : Type*} [TopologicalSpace Y] {h : Disk 2 → Y}
     (hh : Continuous h) : IsConnected (h '' diskSphere 2) := by
   have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) := by
     rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
@@ -101,8 +68,7 @@ theorem isConnected_image_diskSphere_RWS {Y : Type*} [TopologicalSpace Y] {h : D
   rw [heq]
   exact isConnected_range (hh.comp hk)
 
-/-- **The fibres of a locally trivial circle bundle on `B ⊆ Y` are connected subsets of `Y`.** -/
-theorem isConnected_fibre_RWS {Y C : Type*} [TopologicalSpace Y] [TopologicalSpace C]
+theorem isConnected_fibre {Y C : Type*} [TopologicalSpace Y] [TopologicalSpace C]
     {B : Set Y} (π : B → C)
     (hloc : ∀ c : C, ∃ U ∈ 𝓝 c, ∃ e : π ⁻¹' U ≃ₜ U × Circle,
       ∀ x : π ⁻¹' U, ((e x).1 : C) = π x) (c : C) :
@@ -132,12 +98,11 @@ theorem isConnected_fibre_RWS {Y C : Type*} [TopologicalSpace Y] [TopologicalSpa
   exact isConnected_range (continuous_subtype_val.comp
     (continuous_subtype_val.comp (e.symm.continuous.comp (continuous_const.prodMk continuous_id))))
 
-/-- A locally trivial circle bundle is onto its base. -/
-theorem surjective_of_localTrivialization_RWS {Y C : Type*} [TopologicalSpace Y]
+theorem surjective_of_localTrivialization {Y C : Type*} [TopologicalSpace Y]
     [TopologicalSpace C] {B : Set Y} (π : B → C)
     (hloc : ∀ c : C, ∃ U ∈ 𝓝 c, ∃ e : π ⁻¹' U ≃ₜ U × Circle,
       ∀ x : π ⁻¹' U, ((e x).1 : C) = π x) : Surjective π := fun c => by
-  obtain ⟨_, ⟨b, hb, -⟩⟩ := (isConnected_fibre_RWS π hloc c).nonempty
+  obtain ⟨_, ⟨b, hb, -⟩⟩ := (isConnected_fibre π hloc c).nonempty
   exact ⟨b, hb⟩
 
 end Helpers
@@ -147,9 +112,8 @@ section Row
 variable {Y ι C : Type*} [TopologicalSpace Y] [Fintype ι] [TopologicalSpace C] [T2Space C]
   [ChartedSpace (EuclideanHalfSpace 1) C] [IsManifold (𝓡∂ 1) ∞ C]
 
-/-- **Every disk boundary circle is one whole fibre over a boundary point of the base**, and the
-disk meets `B` exactly in it. -/
-theorem fc40_disk_boundary_fibre_RWS [T2Space Y] [CompactSpace C] (h : ι → Disk 2 → Y)
+omit [Fintype ι] in
+theorem disk_boundary_fibre [Finite ι] [T2Space Y] [CompactSpace C] (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hdisj : Pairwise (Disjoint on fun i => range (h i)))
     (B : Set Y) (π : B → C) (hπ : Continuous π)
     (hloc : ∀ c : C, ∃ U ∈ 𝓝 c, ∃ e : π ⁻¹' U ≃ₜ U × Circle,
@@ -161,16 +125,16 @@ theorem fc40_disk_boundary_fibre_RWS [T2Space Y] [CompactSpace C] (h : ι → Di
       (∀ i, h i '' diskSphere 2 = Subtype.val '' (π ⁻¹' {c i})) ∧
       ∀ i, range (h i) ∩ B = h i '' diskSphere 2 := by
   classical
+  cases nonempty_fintype ι
   have hsubB : ∀ i, h i '' diskSphere 2 ⊆ B := fun i y hy =>
     (hAB.symm.subset (mem_iUnion.mpr ⟨i, hy⟩)).2
   have hsubA : ∀ i, h i '' diskSphere 2 ⊆ range (h i) := fun i => image_subset_range _ _
   have hconn : ∀ i, IsConnected (h i '' diskSphere 2) := fun i =>
-    isConnected_image_diskSphere_RWS (hh i)
+    isConnected_image_diskSphere (hh i)
   have hclosedA : ∀ i, IsClosed (h i '' diskSphere 2) := fun i =>
     ((isClosed_diskSphere 2).isCompact.image (hh i)).isClosed
   have hdisjA : Pairwise (Disjoint on fun i => h i '' diskSphere 2) := fun i k hik =>
     (hdisj hik).mono (hsubA i) (hsubA k)
-  -- the preimage in `B` of a disk boundary circle
   have hTconn : ∀ i, IsConnected (Subtype.val ⁻¹' (h i '' diskSphere 2) : Set B) := fun i => by
     have himg : Subtype.val '' (Subtype.val ⁻¹' (h i '' diskSphere 2) : Set B) =
         h i '' diskSphere 2 := by
@@ -190,10 +154,9 @@ theorem fc40_disk_boundary_fibre_RWS [T2Space Y] [CompactSpace C] (h : ι → Di
     rw [← Subtype.ext hbb']
     exact hb'
   have hsing : ∀ i, (π '' (Subtype.val ⁻¹' (h i '' diskSphere 2) : Set B)).Subsingleton :=
-    fun i => subsingleton_of_isPreconnected_of_finite_RWS finite_boundary
+    fun i => subsingleton_of_isPreconnected_of_finite finite_boundary
       (by rintro _ ⟨b, hb, rfl⟩; exact hTbd i b hb) ((hTconn i).isPreconnected.image _
         hπ.continuousOn)
-  -- the boundary point under each disk
   have hTne : ∀ i, ∃ b : B, b ∈ (Subtype.val ⁻¹' (h i '' diskSphere 2) : Set B) := fun i =>
     (hTconn i).nonempty
   choose b₀ hb₀ using hTne
@@ -201,13 +164,12 @@ theorem fc40_disk_boundary_fibre_RWS [T2Space Y] [CompactSpace C] (h : ι → Di
   have hcT : ∀ i, ∀ b ∈ (Subtype.val ⁻¹' (h i '' diskSphere 2) : Set B), π b = c i :=
     fun i b hb => hsing i (mem_image_of_mem π hb) (mem_image_of_mem π (hb₀ i))
   have hcbd : ∀ i, c i ∈ (𝓡∂ 1).boundary C := fun i => hTbd i (b₀ i) (hb₀ i)
-  -- each disk boundary circle is the whole fibre over its point
   have hfib : ∀ i, h i '' diskSphere 2 = Subtype.val '' (π ⁻¹' {c i}) := fun i => by
     apply Subset.antisymm
     · intro y hy
       exact ⟨⟨y, hsubB i hy⟩, hcT i ⟨y, hsubB i hy⟩ hy, rfl⟩
-    · have hF := isConnected_fibre_RWS π hloc (c i)
-      refine subset_of_isPreconnected_of_closed_cover_RWS hclosedA hdisjA hF.isPreconnected
+    · have hF := isConnected_fibre π hloc (c i)
+      refine subset_of_isPreconnected_of_closed_cover hclosedA hdisjA hF.isPreconnected
         ?_ ⟨(b₀ i).1, ⟨b₀ i, rfl, rfl⟩, hb₀ i⟩
       rintro _ ⟨b, hb, rfl⟩
       rw [hbd]
@@ -222,7 +184,7 @@ theorem fc40_disk_boundary_fibre_RWS [T2Space Y] [CompactSpace C] (h : ι → Di
       exact hy
     exact Set.disjoint_left.mp (hdisjA hne) hy hy'
   refine ⟨c, hcinj, hcbd, fun b hb => ?_, hfib, fun i => ?_⟩
-  · obtain ⟨_, ⟨x, hx, rfl⟩⟩ := (isConnected_fibre_RWS π hloc b).nonempty
+  · obtain ⟨_, ⟨x, hx, rfl⟩⟩ := (isConnected_fibre π hloc b).nonempty
     have hx' : x.1 ∈ ⋃ i, h i '' diskSphere 2 := by
       rw [hbd]
       exact ⟨x, by rw [mem_preimage, mem_singleton_iff.mp hx]; exact hb, rfl⟩
@@ -241,9 +203,7 @@ theorem fc40_disk_boundary_fibre_RWS [T2Space Y] [CompactSpace C] (h : ι → Di
       · exact absurd hy.1 (Set.disjoint_left.mp (hdisj hki) (hsubA k hk))
     · exact subset_inter (hsubA i) (hsubB i)
 
-/-- **FC40a on the actual data**: the base is connected and the number of disks is `0` or `2`
-(with the disk-to-boundary-point correspondence of `fc40_disk_boundary_fibre_RWS`). -/
-theorem fc40_dichotomy_RWS [T2Space Y] [ConnectedSpace Y] (h : ι → Disk 2 → Y)
+theorem disk_face_count_row_dichotomy [T2Space Y] [ConnectedSpace Y] (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hdisj : Pairwise (Disjoint on fun i => range (h i)))
     (B : Set Y) (hBc : IsCompact B) (π : B → C) (hπ : Continuous π)
     (hloc : ∀ c : C, ∃ U ∈ 𝓝 c, ∃ e : π ⁻¹' U ≃ₜ U × Circle,
@@ -258,10 +218,10 @@ theorem fc40_dichotomy_RWS [T2Space Y] [ConnectedSpace Y] (h : ι → Disk 2 →
         ∀ i, range (h i) ∩ B = h i '' diskSphere 2 := by
   classical
   have : CompactSpace B := isCompact_iff_compactSpace.mp hBc
-  have hsurj := surjective_of_localTrivialization_RWS π hloc
+  have hsurj := surjective_of_localTrivialization π hloc
   have : CompactSpace C := ⟨by rw [← hsurj.range_eq]; exact isCompact_range hπ⟩
   obtain ⟨c, hcinj, hcbd, hcsurj, hfib, hAB'⟩ :=
-    fc40_disk_boundary_fibre_RWS h hh hdisj B π hπ hloc hAB hbd
+    disk_boundary_fibre h hh hdisj B π hπ hloc hAB hbd
   have : Finite (ConnectedComponents C) := finite_connectedComponents_of_oneManifold
   let _ : Fintype (ConnectedComponents C) := Fintype.ofFinite _
   let K : ConnectedComponents C → Set C := fun j => ConnectedComponents.mk ⁻¹' {j}
@@ -301,7 +261,6 @@ theorem fc40_dichotomy_RWS [T2Space Y] [ConnectedSpace Y] (h : ι → Disk 2 →
     change ConnectedComponents.mk (c i) = j
     rw [← mem_singleton_iff.mp hb']
     exact mem_singleton_iff.mp hb
-  -- the components of the base and the degree of each piece
   let rep : ConnectedComponents C → C := fun j => (ConnectedComponents.surjective_coe j).choose
   have hrep : ∀ j, ConnectedComponents.mk (rep j) = j := fun j =>
     (ConnectedComponents.surjective_coe j).choose_spec
@@ -327,7 +286,6 @@ theorem fc40_dichotomy_RWS [T2Space Y] [ConnectedSpace Y] (h : ι → Disk 2 →
           exact ⟨⟨i, hside⟩, Subtype.ext (Subtype.ext hi)⟩⟩
   have hdeg := hdeg_of_boundary_equiv side Cc e
   obtain ⟨hκ, hι⟩ := disk_face_count_dichotomy D Bj hD hB hBne hcov hdisj hBB side hDB hdeg
-  -- one component: the base is connected
   have hCne : Nonempty C := by
     obtain ⟨y⟩ := (inferInstance : Nonempty Y)
     rcases (hcover ▸ mem_univ y : y ∈ (⋃ i, range (h i)) ∪ B) with hy | hy
@@ -344,16 +302,14 @@ theorem fc40_dichotomy_RWS [T2Space Y] [ConnectedSpace Y] (h : ι → Disk 2 →
     exact isConnected_connectedComponent
   exact ⟨hι, hCconn', inferInstance, hsurj, c, hcinj, hcbd, hcsurj, hfib, hAB'⟩
 
-/-- `S¹ ⊆ ℝ²` and `Circle ⊆ ℂ` (the identification `ℂ ≃ ℝ²` of `Complex.orthonormalBasisOneI`). -/
-noncomputable def sphereTwoCircleHomeomorph_RWS :
+noncomputable def sphereTwoCircleHomeomorph :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃ₜ Circle :=
   (Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
     change z ∈ Metric.sphere (0 : ℂ) 1 ↔ Complex.orthonormalBasisOneI.repr z ∈ Metric.sphere 0 1
     rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
       Complex.orthonormalBasisOneI.repr.norm_map]).symm
 
-/-- **FC40, sphere case**: a two-sphere cut as in FC40 has exactly two disks. -/
-theorem fc40_sphere_RWS (φ : Y ≃ₜ SphereTwo) (h : ι → Disk 2 → Y)
+theorem disk_face_count_sphere_of_bundle (φ : Y ≃ₜ SphereTwo) (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hdisj : Pairwise (Disjoint on fun i => range (h i)))
     (B : Set Y) (hBc : IsCompact B) (π : B → C) (hπ : Continuous π)
     (hloc : ∀ c : C, ∃ U ∈ 𝓝 c, ∃ e : π ⁻¹' U ≃ₜ U × Circle,
@@ -366,7 +322,7 @@ theorem fc40_sphere_RWS (φ : Y ≃ₜ SphereTwo) (h : ι → Disk 2 → Y)
   have : T2Space Y := φ.isEmbedding.t2Space
   have : ConnectedSpace Y := φ.symm.surjective.connectedSpace φ.symm.continuous
   obtain ⟨hι, hCc, hCk, hsurj, c, -, -, hcsurj, -, -⟩ :=
-    fc40_dichotomy_RWS h hh hdisj B hBc π hπ hloc hcover hAB hbd
+    disk_face_count_row_dichotomy h hh hdisj B hBc π hπ hloc hcover hAB hbd
   have hBne : B.Nonempty := by
     obtain ⟨x⟩ := (inferInstance : Nonempty C)
     obtain ⟨b, -⟩ := hsurj x
@@ -391,8 +347,7 @@ theorem fc40_sphere_RWS (φ : Y ≃ₜ SphereTwo) (h : ι → Disk 2 → Y)
     (fun i => (isCompact_range (hh i)).isClosed) (fun _ => hBc.isClosed) (fun _ => hBne) hcov
     hdisj (Subsingleton.pairwise) (fun _ => ()) (fun _ _ _ => rfl) hdeg hbase).2
 
-/-- **FC40, torus case**: a two-torus cut as in FC40 has no disk. -/
-theorem fc40_torus_RWS (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y)
+theorem disk_face_count_torus_of_bundle (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hinj : ∀ i, Injective (h i))
     (hdisj : Pairwise (Disjoint on fun i => range (h i)))
     (B : Set Y) (hBc : IsCompact B) (π : B → C) (hπ : Continuous π)
@@ -406,7 +361,7 @@ theorem fc40_torus_RWS (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y
   have : T2Space Y := φ.isEmbedding.t2Space
   have : ConnectedSpace Y := φ.symm.surjective.connectedSpace φ.symm.continuous
   obtain ⟨hι, hCc, hCk, hsurj, c, -, hcbd, -, hfib, hAB'⟩ :=
-    fc40_dichotomy_RWS h hh hdisj B hBc π hπ hloc hcover hAB hbd
+    disk_face_count_row_dichotomy h hh hdisj B hBc π hπ hloc hcover hAB hbd
   have hBne : B.Nonempty := by
     obtain ⟨x⟩ := (inferInstance : Nonempty C)
     obtain ⟨b, -⟩ := hsurj x
@@ -430,9 +385,9 @@ theorem fc40_torus_RWS (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y
     have hne : Nonempty ι := Fintype.card_pos_iff.mp (by rw [h2]; norm_num)
     obtain ⟨i₀⟩ := hne
     obtain ⟨Ψ⟩ := nonempty_diffeomorph_Icc_of_boundary_nonempty ⟨c i₀, hcbd i₀⟩
-    obtain ⟨Θ, hΘ⟩ := exists_homeomorph_prod_of_homeomorph_unitInterval_RWS Ψ.toHomeomorph π hπ
+    obtain ⟨Θ, hΘ⟩ := exists_homeomorph_prod_of_homeomorph_unitInterval Ψ.toHomeomorph π hπ
       hloc
-    let σ := sphereTwoCircleHomeomorph_RWS
+    let σ := sphereTwoCircleHomeomorph
     let a : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1 → Y :=
       fun q => (Θ.symm (Ψ.symm q.2, σ q.1)).1
     have hπΘ : ∀ w, π (Θ.symm w) = w.1 := fun w => by
@@ -495,12 +450,7 @@ theorem fc40_torus_RWS (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y
     (fun i => (isCompact_range (hh i)).isClosed) (fun _ => hBc.isClosed) (fun _ => hBne) hcov
     hdisj (Subsingleton.pairwise) (fun _ => ()) (fun _ _ _ => rfl) hdeg hdisk hann).2
 
-/-- **FC40** (`lem:fibration-euler-faces`, B:7457–7463). Let `Y` be a connected closed surface
-that is `S²` or `T²`, `Y = A ∪ B` with `A = ⋃ᵢ hᵢ(D²)` a finite disjoint union of `d = |ι|`
-closed disks and `B` a compact circle-bundle surface (`π : B → C` locally trivial with fibre
-`Circle` over a smooth one-manifold with boundary `C`), and `A ∩ B = ∂A = ∂B = π⁻¹(∂C)` a union
-of fibre circles. Then `d = 2` for `S²` and `d = 0` for `T²`. -/
-theorem fc40_row_RWS (h : ι → Disk 2 → Y) (hh : ∀ i, Continuous (h i))
+theorem disk_face_count_row (h : ι → Disk 2 → Y) (hh : ∀ i, Continuous (h i))
     (hinj : ∀ i, Injective (h i)) (hdisj : Pairwise (Disjoint on fun i => range (h i)))
     (B : Set Y) (hBc : IsCompact B) (π : B → C) (hπ : Continuous π)
     (hloc : ∀ c : C, ∃ U ∈ 𝓝 c, ∃ e : π ⁻¹' U ≃ₜ U × Circle,
@@ -510,12 +460,11 @@ theorem fc40_row_RWS (h : ι → Disk 2 → Y) (hh : ∀ i, Continuous (h i))
     (hbd : ⋃ i, h i '' diskSphere 2 = Subtype.val '' (π ⁻¹' (𝓡∂ 1).boundary C)) :
     (Nonempty (Y ≃ₜ SphereTwo) → Fintype.card ι = 2) ∧
       (Nonempty (Y ≃ₜ Circle × Circle) → Fintype.card ι = 0) :=
-  ⟨fun ⟨φ⟩ => fc40_sphere_RWS φ h hh hdisj B hBc π hπ hloc hcover hAB hbd,
-    fun ⟨φ⟩ => fc40_torus_RWS φ h hh hinj hdisj B hBc π hπ hloc hcover hAB hbd⟩
+  ⟨fun ⟨φ⟩ => disk_face_count_sphere_of_bundle φ h hh hdisj B hBc π hπ hloc hcover hAB hbd,
+    fun ⟨φ⟩ => disk_face_count_torus_of_bundle φ h hh hinj hdisj B hBc π hπ hloc hcover hAB hbd⟩
 
-/-- **Consumer: on a torus face the circle-bundle surface is the whole face** (the cusp branch
-of BCF03 / FC42: no horizontal disk, `B = Y`). -/
-theorem fc40_torus_eq_bundle_RWS (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y)
+omit [Fintype ι] in
+theorem torus_eq_bundle [Finite ι] (φ : Y ≃ₜ Circle × Circle) (h : ι → Disk 2 → Y)
     (hh : ∀ i, Continuous (h i)) (hinj : ∀ i, Injective (h i))
     (hdisj : Pairwise (Disjoint on fun i => range (h i)))
     (B : Set Y) (hBc : IsCompact B) (π : B → C) (hπ : Continuous π)
@@ -525,7 +474,8 @@ theorem fc40_torus_eq_bundle_RWS (φ : Y ≃ₜ Circle × Circle) (h : ι → Di
     (hAB : (⋃ i, range (h i)) ∩ B = ⋃ i, h i '' diskSphere 2)
     (hbd : ⋃ i, h i '' diskSphere 2 = Subtype.val '' (π ⁻¹' (𝓡∂ 1).boundary C)) :
     B = univ := by
-  have h0 := (fc40_row_RWS h hh hinj hdisj B hBc π hπ hloc hcover hAB hbd).2 ⟨φ⟩
+  cases nonempty_fintype ι
+  have h0 := (disk_face_count_row h hh hinj hdisj B hBc π hπ hloc hcover hAB hbd).2 ⟨φ⟩
   have : IsEmpty ι := Fintype.card_eq_zero_iff.mp h0
   rw [iUnion_of_empty, empty_union] at hcover
   exact hcover

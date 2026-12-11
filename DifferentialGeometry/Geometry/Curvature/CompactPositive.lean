@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import Mathlib.Topology.FiberBundle.Constructions
+module
+
+public import Mathlib.Topology.FiberBundle.Constructions
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,8 +16,8 @@ open scoped Bundle Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -29,7 +31,7 @@ abbrev TangentPairBundle (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] :=
   TotalSpace (E × E) ((TangentSpace I : M → Type _) ×ᵇ (TangentSpace I : M → Type _))
 
-private def tangentPairMetricPairing
+def tangentPairMetricPairing
     (g : SmoothRiemannianMetric I M) (p : TangentPairBundle I M) : ℝ :=
   g.inner p.proj p.2.1 p.2.2
 
@@ -62,11 +64,11 @@ private theorem continuous_tangentPairMetricPairing
   have hmetric : Continuous (fun p : TangentPairBundle I M ↦
       TotalSpace.mk' (Tensor0SModel 2 ℝ E)
         (E := fun x : M ↦ Tensor0SSpace 2 I x) (b p)
-        (Tensor0SBundle.metricTensorField (I := I) g (b p))) :=
-    (Tensor0SBundle.metricTensorField (I := I) g).contMDiff.continuous.comp hb
-  have hEval := TensorMultilinear.continuous_section_apply_base
+        (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g (b p))) :=
+    (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g).contMDiff.continuous.comp hb
+  have hEval := Multilinear.Bundle.continuous_section_apply_base
     (𝕜 := ℝ) (I := I) (M := M) (P := TangentPairBundle I M)
-    (n := 2) b hb (fun p ↦ Tensor0SBundle.metricTensorField (I := I) g (b p))
+    (n := 2) b hb (fun p ↦ Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g (b p))
     hmetric v hv
   exact hEval.congr fun p ↦ by
     change g.inner p.proj p.2.1 p.2.2 = _
@@ -126,7 +128,7 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
 omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
-theorem isCompact_univ
+protected theorem isCompact_univ
     {g : SmoothRiemannianMetric I M} {K : Set M} (hK : IsCompact K) :
     IsCompact (Set.univ : Set (MetricOrthonormalTwoFrameOn (I := I) g K)) := by
   let U : Set (MetricUnitTangent (I := I) (M := M) g) :=
@@ -196,7 +198,7 @@ theorem nonempty
     Nonempty (MetricOrthonormalTwoFrameOn (I := I) g K) := by
   classical
   obtain ⟨x, hx⟩ := hK
-  obtain ⟨basis, hbasis⟩ := exists_orthonormal_basis (I := I) (M := M) g x
+  obtain ⟨basis, hbasis⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (M := M) g x
   have hdim' : 2 ≤ Module.finrank ℝ (TangentSpace I x) := by
     rw [show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl]
     exact hdim
@@ -266,7 +268,7 @@ theorem continuous_curvature {g : SmoothRiemannianMetric I M} {K : Set M} :
         (E := fun x : M ↦ Tensor0SSpace 4 I x) (b p)
         (metricRm04At (I := I) (M := M) g (b p))) :=
     (metricRm04 (I := I) (M := M) g).contMDiff.continuous.comp hb
-  have hEval := TensorMultilinear.continuous_section_apply_base
+  have hEval := Multilinear.Bundle.continuous_section_apply_base
     (𝕜 := ℝ) (I := I) (M := M) (P := MetricOrthonormalTwoFrameOn (I := I) g K)
     (n := 4) b hb (fun p ↦ metricRm04At (I := I) (M := M) g (b p)) hRm v hv
   exact hEval.congr fun p ↦ by
@@ -312,8 +314,8 @@ theorem exists_positive_curvature_lowerBound_on_compact
     MetricOrthonormalTwoFrameOn.second] using hmin
 
 omit [BoundarylessManifold I M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem compact_curvature_margin
     [ConnectedSpace M] [T2Space (TangentBundle I M)]
     (g : SmoothRiemannianMetric I M)

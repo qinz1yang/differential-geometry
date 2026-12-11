@@ -1,5 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+public section
 
 set_option autoImplicit false
 
@@ -44,7 +53,7 @@ theorem exists_contMDiffOn_extension_across_product_boundary
     exact φ.contMDiffOn_toFun
   have hfc : ContMDiffOn 𝓘(ℝ, F × ℝ) I ∞ (f ∘ φ.invFun)
       (A ∩ (univ ×ˢ Ici (0 : ℝ))) := by
-    apply hf.comp (hφi.mono (fun _ hx => hx.1.1))
+    apply hf.comp (hφi.mono (fun _ hx => by exact hx.1.1))
     intro x hx
     exact ⟨hx.1.2, hx.2⟩
   obtain ⟨W, hW, hpW, hWA, g, hg, heq⟩ :=

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import Mathlib.Analysis.Calculus.ContDiff.Operations
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open scoped BigOperators ContDiff
 namespace DifferentialGeometry.Analysis
 variable {H ι : Type*} [NormedAddCommGroup H]

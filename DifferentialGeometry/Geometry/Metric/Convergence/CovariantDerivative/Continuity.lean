@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+module
 
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+
+public section
+
 
 set_option autoImplicit false
 
@@ -10,8 +13,8 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -22,69 +25,90 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
 theorem metricCovDerivNorm_cont (a : Nat) (h gRef : SmoothRiemannianMetric I M) :
-    Continuous (fun z : M => metricCovDerivNorm (I := I) a h gRef z) := by
-  have hc := Tensor0SBundle.normSq0S_cont (I := I) (M := M) gRef
+    Continuous (fun z : M => Bounds.metricCovDerivNorm (I := I) a h gRef z) := by
+  have hc := TensorInner.FiberMetric.normSq0S_cont (I := I) (M := M) gRef
     (metricCovDeriv (I := I) h gRef a)
   change Continuous fun z : M =>
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z (a + 2)
+    Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef z (a + 2)
       (metricCovDeriv (I := I) h gRef a z))
   exact Real.continuous_sqrt.comp hc
 
 omit [SigmaCompactSpace M] in
 theorem metricDerivNorm_cont (a : Nat) (gk gInf gRef : SmoothRiemannianMetric I M) :
     Continuous (fun z : M => metricDerivNorm (I := I) a gk gInf gRef z) := by
-  have hc := Tensor0SBundle.normSq0S_cont (I := I) (M := M) gRef
+  have hc := TensorInner.FiberMetric.normSq0S_cont (I := I) (M := M) gRef
     (metricCovDeriv (I := I) gk gRef a - metricCovDeriv (I := I) gInf gRef a)
-  have heq : (fun z : M => Tensor0SBundle.normSq0S (I := I) gRef z (a + 2)
+  have heq : (fun z : M => TensorInner.FiberMetric.normSq0S (I := I) gRef z (a + 2)
       ((metricCovDeriv (I := I) gk gRef a - metricCovDeriv (I := I) gInf gRef a) z)) =
-      fun z : M => Tensor0SBundle.normSq0S (I := I) gRef z (a + 2)
+      fun z : M => TensorInner.FiberMetric.normSq0S (I := I) gRef z (a + 2)
         (metricDiffCovDerivAt (I := I) a gk gInf gRef z) := by
     funext z
     congr 1
   rw [heq] at hc
   change Continuous fun z : M =>
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z (a + 2)
+    Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef z (a + 2)
       (metricDiffCovDerivAt (I := I) a gk gInf gRef z))
   exact Real.continuous_sqrt.comp hc
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem sqrtNormSq0S_bddOn {K : Set M} (hK : IsCompact K) (s : Nat)
     (gRef : SmoothRiemannianMetric I M)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) s) :
     exists C : Real, 0 <= C /\ forall z, z ∈ K ->
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z s (A z)) <= C := by
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef z s (A z)) <= C := by
   rcases K.eq_empty_or_nonempty with rfl | hne
   · exact ⟨0, le_refl 0, fun z hz => absurd hz (Set.notMem_empty z)⟩
   have hc : Continuous (fun z : M =>
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z s (A z))) :=
-    Real.continuous_sqrt.comp (Tensor0SBundle.normSq0S_cont (I := I) gRef A)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef z s (A z))) :=
+    Real.continuous_sqrt.comp (TensorInner.FiberMetric.normSq0S_cont (I := I) gRef A)
   obtain ⟨z₀, _, hmax⟩ := hK.exists_isMaxOn hne hc.continuousOn
-  refine ⟨max 0 (Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef z₀ s (A z₀))),
+  refine ⟨max 0 (Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef z₀ s (A z₀))),
     le_max_left _ _, fun z hz => le_trans (hmax hz) (le_max_right _ _)⟩
 
 omit [SigmaCompactSpace M] in
 theorem metricCovDerivNorm_bddOn {K : Set M} (hK : IsCompact K)
     (a : Nat) (h gRef : SmoothRiemannianMetric I M) :
     exists C : Real, forall z, z ∈ K ->
-      metricCovDerivNorm (I := I) a h gRef z <= C := by
+      Bounds.metricCovDerivNorm (I := I) a h gRef z <= C := by
   rcases K.eq_empty_or_nonempty with rfl | hne
   · exact ⟨0, fun z hz => absurd hz (Set.notMem_empty z)⟩
   obtain ⟨z₀, _, hmax⟩ := hK.exists_isMaxOn hne
     ((metricCovDerivNorm_cont (I := I) a h gRef).continuousOn)
-  exact ⟨metricCovDerivNorm (I := I) a h gRef z₀, fun z hz => hmax hz⟩
+  exact ⟨Bounds.metricCovDerivNorm (I := I) a h gRef z₀, fun z hz => hmax hz⟩
+
+section InitialBound
+
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
+theorem exists_metricCovDerivNorm_bound
+    [Module.Finite ℝ E] [CompactSpace M]
+    (g gRef : SmoothRiemannianMetric I M) :
+    ∃ initialC : Nat → Real, (∀ r : Nat, 0 ≤ initialC r) ∧
+      ∀ r : Nat, ∀ x : M,
+        Bounds.metricCovDerivNorm (I := I) r g gRef x ≤ initialC r := by
+  have hb : ∀ r : Nat, ∃ C : Real, ∀ x : M,
+      Bounds.metricCovDerivNorm (I := I) r g gRef x ≤ C := by
+    intro r
+    obtain ⟨C, hC⟩ := metricCovDerivNorm_bddOn (I := I) isCompact_univ r g gRef
+    exact ⟨C, fun x => hC x (Set.mem_univ x)⟩
+  choose C hC using hb
+  refine ⟨fun r => max (C r) 0, fun r => le_max_right _ _, ?_⟩
+  intro r x
+  exact le_trans (hC r x) (le_max_left _ _)
+
+end InitialBound
 
 omit [SigmaCompactSpace M] in
 theorem cov_bdd_of_eventual {K : Set M} (hK : IsCompact K)
     (a : ℕ) (gSeq : ℕ → SmoothRiemannianMetric I M)
     (gRef : SmoothRiemannianMetric I M)
     (hevent : ∃ k₀ : ℕ, ∃ C : Real, ∀ k : ℕ, k₀ ≤ k → ∀ z ∈ K,
-      metricCovDerivNorm (I := I) a (gSeq k) gRef z ≤ C) :
+      Bounds.metricCovDerivNorm (I := I) a (gSeq k) gRef z ≤ C) :
     ∃ C : Real, ∀ k : ℕ, ∀ z ∈ K,
-      metricCovDerivNorm (I := I) a (gSeq k) gRef z ≤ C := by
+      Bounds.metricCovDerivNorm (I := I) a (gSeq k) gRef z ≤ C := by
   obtain ⟨k₀, Ctail, htail⟩ := hevent
   have hinit : ∀ n : ℕ, ∃ C : Real, ∀ k : ℕ, k < n → ∀ z ∈ K,
-      metricCovDerivNorm (I := I) a (gSeq k) gRef z ≤ C := by
+      Bounds.metricCovDerivNorm (I := I) a (gSeq k) gRef z ≤ C := by
     intro n
     induction n with
     | zero => exact ⟨0, fun k hk => by omega⟩
@@ -137,7 +161,7 @@ theorem derivNorm_le_sup {K : Set M} (hK : IsCompact K)
     exact hC q hqp z hz
   exact le_csSup hbdd ⟨a, hap, x, hx, rfl⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 end

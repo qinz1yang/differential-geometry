@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.ChartAnnulus
-import DifferentialGeometry.Topology.Manifold.PuncturedSphereChart
+module
+
+public import DifferentialGeometry.Geometry.Boundary.ChartAnnulus
+public import DifferentialGeometry.Topology.Manifold.PuncturedSphereChart
+
+public section
 
 noncomputable section
 open Set Metric Topology Manifold
@@ -7,7 +11,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.SphereSeparation
 
 theorem exists_diffeomorph_sphere_prod_interval_of_two_boundaries_in_sphere

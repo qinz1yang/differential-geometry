@@ -1,11 +1,16 @@
-import DifferentialGeometry.Topology.VectorField.MixedPoincareHopf
-import DifferentialGeometry.Topology.Homology.RelativeBoundaryDuality
+module
+
+public import DifferentialGeometry.Topology.Homology.Manifold
+public import DifferentialGeometry.Topology.Homology.ManifoldBoundary
+public import DifferentialGeometry.Topology.VectorField.MixedPoincareHopf
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open scoped ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.VectorField
 
 theorem interiorIndexSum_eq_relativeEulerChar_of_mixed

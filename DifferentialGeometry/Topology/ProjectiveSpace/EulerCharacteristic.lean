@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SimplexAttachment
-import DifferentialGeometry.Topology.ProjectiveSpace.Coordinates
-import DifferentialGeometry.Topology.Simplex.AttachmentEuler
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.Coordinates
+public import DifferentialGeometry.Topology.ProjectiveSpace.SimplexAttachment
+public import DifferentialGeometry.Topology.Simplex.AttachmentEuler
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,9 +20,9 @@ private theorem coordinateExtension_finite_euler (n : ℕ)
       DifferentialGeometry.Homology.eulerChar k (TopCat.of (Projectivization ℝ ((Fin n → ℝ) × ℝ))) =
         DifferentialGeometry.Homology.eulerChar k (TopCat.of (Projectivization ℝ (Fin n → ℝ))) + 1 -
           DifferentialGeometry.Homology.eulerChar k (TopCat.of (DifferentialGeometry.Simplex.boundary (Fin (n + 1)))) := by
-  have hfin := DifferentialGeometry.Simplex.Attachment.finiteHomologyType_of_attachment k
+  have hfin := DifferentialGeometry.Simplex.finiteHomologyType_of_attachment k
     (simplexAttachment_isPushout n) hOld
-  have he := DifferentialGeometry.Simplex.Attachment.eulerChar_attachment k
+  have he := DifferentialGeometry.Simplex.eulerChar_attachment k
     (simplexAttachment_isPushout n) hOld
   refine ⟨hfin, ?_⟩
   rw [DifferentialGeometry.Simplex.eulerChar_boundary]

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
+
+public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine)
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
@@ -34,7 +38,7 @@ theorem ModifiedWithin.eventuallyEq_of_notMem_Icc (h : ModifiedWithin f a' b' g)
   filter_upwards [hopen.mem_nhds hx] with y hy
   exact h.eqOn fun hy' => hy (Ioo_subset_Icc_self hy')
 
-theorem ModifiedWithin.morseStrip_of_substrip [IsManifold I ∞ M] (hf : MorseStrip I f a b)
+theorem ModifiedWithin.morseStrip_of_substrip (hf : MorseStrip I f a b)
     (ha : a ≤ a') (hb : b' ≤ b) (hreg : ∀ x, f x = a' ∨ f x = b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
     (hmod : ModifiedWithin f a' b' g) (hg : MorseStrip I g a' b') :
     MorseStrip I g a b ∧
@@ -60,9 +64,9 @@ theorem ModifiedWithin.morseStrip_of_substrip [IsManifold I ∞ M] (hf : MorseSt
       have hng : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x := hg.regular x (by rwa [hmod.eqOn hx])
       exact ⟨iff_of_false hng hnf, fun h => absurd h hnf⟩
     · have hev := hmod.eventuallyEq_of_notMem_Icc hfc hxI
-      exact ⟨MonotoneShift.isCriticalPointAt_congr_nhds hev, fun _ =>
-        ⟨MonotoneShift.isNondegenerateCriticalPointAt_congr_nhds hev,
-          MonotoneShift.morseIndex_congr_nhds hev⟩⟩
+      exact ⟨Morse.Rearrangement.isCriticalPointAt_congr_nhds hev, fun _ =>
+        ⟨Morse.Rearrangement.isNondegenerateCriticalPointAt_congr_nhds hev,
+          Morse.Rearrangement.morseIndex_congr_nhds hev⟩⟩
   refine ⟨⟨hg.smooth, hf.lt, ?_, fun x hx => ?_, fun x hx hxc => ?_⟩, hoff⟩
   · rw [hmod'.preimage_Icc]
     exact hf.compact

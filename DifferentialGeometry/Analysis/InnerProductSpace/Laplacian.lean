@@ -1,11 +1,16 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+public section
 
 open Filter InnerProductSpace
 open scoped Topology ContDiff InnerProductSpace
@@ -204,7 +209,7 @@ theorem tsupport_laplacian_subset
     tsupport (Laplacian.laplacian f) ⊆ tsupport f := by
   apply closure_minimal _ (isClosed_tsupport f)
   intro z hz
-  contrapose! hz
+  contrapose hz
   have he : iteratedFDeriv ℝ 2 f z = 0 := image_eq_zero_of_notMem_tsupport
     (fun h => hz (tsupport_iteratedFDeriv_subset (𝕜 := ℝ) (f := f) 2 h))
   simp [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis, he]
@@ -346,7 +351,7 @@ private theorem norm_sq_complex_clm_le_twice {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (L : ℂ →L[ℝ] E) :
     ‖L‖ ^ 2 ≤ 2 * (‖L 1‖ ^ 2 + ‖L Complex.I‖ ^ 2) := by
   have h := norm_complex_clm_le_add L
-  have hsq := (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr h
+  have := (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr h
   nlinarith [sq_nonneg (‖L 1‖ - ‖L Complex.I‖)]
 
 theorem ContDiffAt.norm_laplacian_clm_comp_le_of_energy_bound

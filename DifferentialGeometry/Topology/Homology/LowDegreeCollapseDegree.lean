@@ -1,10 +1,8 @@
-import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+
+public section
 
 noncomputable section
 
@@ -69,7 +67,7 @@ theorem isSphereHomologyGenerator_squareSphereFundamentalClass_iff_surjective
     LinearEquiv.ofBijective (integralAbsoluteToRelative 2
       (liftedSphereBasepoint.{u} : Set (liftedHomotopySphere.{u} 1)))
       (integralAbsoluteToRelative_singleton_bijective (ULift.up (cubeSphereBasepoint 1))
-        (n := 2) (by norm_num))
+        (n := 2) (Nat.lt_succ_self 1))
   constructor
   · intro hgen n
     obtain ⟨k, hk⟩ := (isSphereHomologyGenerator_iff_forall_exists_zsmul 1
@@ -108,7 +106,7 @@ theorem bijective_liftedSquareCollapse_of_surjective
     LinearEquiv.ofBijective (integralAbsoluteToRelative 2
       (liftedSphereBasepoint.{u} : Set (liftedHomotopySphere.{u} 1)))
       (integralAbsoluteToRelative_singleton_bijective (ULift.up (cubeSphereBasepoint 1))
-        (n := 2) (by norm_num))
+        (n := 2) (Nat.lt_succ_self 1))
   let η : integralRelativeHomology 2 (liftedSphereBasepoint.{u} :
       Set (liftedHomotopySphere.{u} 1)) →ₗ[ℤ] ℤ := eP.toLinearMap.comp habsE.symm.toLinearMap
   have hη : η ((integralRelativeHomologyMap 2 liftedSquareCollapse.{u}
@@ -134,19 +132,6 @@ theorem squareSphereFundamentalClass_ne_zero_of_surjective
     squareSphereFundamentalClass.{u} ≠ 0 :=
   IsSphereHomologyGenerator.ne_zero 1
     ((isSphereHomologyGenerator_squareSphereFundamentalClass_iff_surjective hx).mpr hsurj)
-
-theorem hurewiczTwoMultiplicative_of_surjective_liftedSquareCollapse {X : Type u}
-    [TopologicalSpace X]
-    (hx : ∀ z : integralRelativeHomology 2 (liftedSquareBoundary.{u} : Set (liftedSquare.{u})),
-      ∃ k : ℤ, z = k • liftedSquareRelativeFundamentalClass.{u})
-    (hrel : ∃ φ : integralRelativeHomology 2 (liftedSquareBoundary.{u} :
-      Set (liftedSquare.{u})) →ₗ[ℤ] ℤ,
-      φ liftedSquareRelativeFundamentalClass.{u} = 1)
-    (hsurj : Function.Surjective (integralRelativeHomologyMap 2 liftedSquareCollapse.{u}
-      liftedSquareCollapse_mapsTo.{u})) :
-    HurewiczTwoMultiplicative X :=
-  hurewiczTwoMultiplicative_of_liftedSquareCollapse_bijective
-    (bijective_liftedSquareCollapse_of_surjective hx hsurj) hrel
 
 theorem liftedSquareFundamentalChain_boundary_segments :
     (integralSingularChains (liftedSquare.{u})).d 2 1 liftedSquareFundamentalChain.{u} =
@@ -185,7 +170,7 @@ theorem isSphereHomologyGenerator_cubeSphereFundamentalClass_iff_surjective
     LinearEquiv.ofBijective (integralAbsoluteToRelative 3
       ({ULift.up (cubeSphereBasepoint 2)} : Set (liftedHomotopySphere.{0} 2)))
       (integralAbsoluteToRelative_singleton_bijective (ULift.up (cubeSphereBasepoint 2))
-        (n := 3) (by norm_num))
+        (n := 3) (Nat.lt_trans (Nat.lt_succ_self 1) (Nat.lt_succ_self 2)))
   constructor
   · intro hgen n
     obtain ⟨k, hk⟩ := (isSphereHomologyGenerator_iff_forall_exists_zsmul 2

@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ForwardFlatness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ForwardFlatness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarZeroPropagation
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
 
-open Bundle Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle Filter
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe u uE uH
@@ -22,10 +25,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) D)
-
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
 local instance scalarPositiveTopology : TopologicalSpace F.M := F.topology
 local instance scalarPositiveCharted : ChartedSpace H F.M := F.charted
@@ -46,41 +47,21 @@ theorem ancientKappa_scalar_nonneg (hF : IsAncientKappaSolution kappa F)
   exact (hC t (by simpa only [hF.carrier_eq, Set.mem_Iic] using ht) x).1
 
 omit [I.Boundaryless] in
-private theorem ancientKappa_operator_nonnegative
-    (hF : IsAncientKappaSolution kappa F) {t : Real} (ht : t ∈ D.carrier)
-    (x : F.M) :
-    metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
-  apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
-  intro n c v w
-  have h := hF.nonnegativeCurvatureOperator t ht x n c v w
-  simpa only [algebraicCurvatureOperatorQuadraticEval,
-    metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
-    metricRm04_apply] using h
-
-omit [I.Boundaryless] in
-private theorem ancientKappa_complete
-    (hF : IsAncientKappaSolution kappa F) {t : Real} (ht : t ∈ D.regular) :
-    RiemannianMetricComplete (I := I) (F.S.base.metric t) := by
-  refine ⟨?_⟩
-  exact hF.complete t (D.regular_subset ht)
-
-omit [I.Boundaryless] in
 theorem ancientKappa_rmNormLeScalar (hdim : Module.finrank Real E = 3)
     (hF : IsAncientKappaSolution kappa F) :
     PointedFlowRmNormLeScalar (I := I) F (Real.sqrt 3) := by
   intro t ht x
-  have hnonnegative : curvatureOperatorLowerBoundAt (I := I) (F.S.base.metric t) x
-      ⟨F.S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (F.S.base.metric t) x⟩ 0 := by
+  have hnonnegative : curvatureOperatorLowerBoundAt (I := I) (F.S.metric t) x
+      ⟨F.S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (F.S.metric t) x⟩ 0 := by
     intro n c v w
     have h := hF.nonnegativeCurvatureOperator t ht x n c v w
     simpa [algebraicCurvatureOperatorQuadraticEval,
       algebraicCurvatureIdentityQuadraticEval, tensor04StandardAt] using h
   have hbound := sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
     (I := I) F.S hdim t x hnonnegative
-  simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionOn.family] using hbound
+  simpa only [PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hbound
 
 omit [I.Boundaryless] in
 theorem ancientKappa_rmNormSqBounded (hdim : Module.finrank Real E = 3)
@@ -96,7 +77,7 @@ theorem ancientKappa_rmNormSq_eq_zero_of_scalar_eq_zero
     (hF : IsAncientKappaSolution kappa F)
     {t : Real} (ht : t ≤ 0) (x : F.M) (hx : F.S.scalar t x = 0) :
     F.rmNormSq (I := I) t x = 0 := by
-  have hbound := ancientKappa_rmNormLeScalar_finrank F hF t
+  have hbound := hF.rmNorm_le_scalar t
     (by simpa only [hF.carrier_eq, Set.mem_Iic] using ht) x
   rw [hx, mul_zero] at hbound
   have hzero : Real.sqrt (F.rmNormSq (I := I) t x) = 0 :=
@@ -112,34 +93,38 @@ theorem ancientKappa_past_flat_of_scalar_eq_zero
     ∀ y : F.M, F.rmNormSq (I := I) s y = 0 := by
   let : NeZero (Module.finrank Real E) := by
     obtain ⟨r, _hr, y, hy⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric r) y (by decide : 0 < 4) (F.S.base.rm04 r y) hy⟩
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (F.S.metric r) y (by decide : 0 < 4) (F.S.rm04 r y) hy⟩
   let : ConnectedSpace F.M := hF.connected
   let m : Real := (s + t) / 2
   have hsm : s < m := by dsimp only [m]; linarith
   have hmt : m < t := by dsimp only [m]; linarith
   have hm : m < 0 := hmt.trans_le ht
-  have hmonotone := ancientKappa_scalar_monotoneOn F hF x hm.le ht hmt.le
-  change F.S.scalar m x ≤ F.S.scalar t x at hmonotone
+  have hmonotone_x := ancientKappa_scalar_monotoneOn F hF x hm.le ht hmt.le
+  change F.S.scalar m x ≤ F.S.scalar t x at hmonotone_x
   have hmx : F.S.scalar m x = 0 := by
-    rw [hx] at hmonotone
-    exact le_antisymm hmonotone (ancientKappa_scalar_nonneg F hF hm.le x)
+    rw [hx] at hmonotone_x
+    exact le_antisymm hmonotone_x (ancientKappa_scalar_nonneg F hF hm.le x)
+  have hzero_all : ∀ y : F.M, F.S.scalar m y = 0 := by
+    apply DifferentialGeometry.RicciFlow.scalar_slice_zero_of_nonnegative_slab F hF.connected
+      (a := m - 1) (b := m / 2) (x := x)
+    · linarith
+    · linarith
+    · intro u hu
+      rw [hF.regular_eq]
+      exact Set.mem_Iio.mpr (by linarith only [hu.2, hm])
+    · intro u hu y
+      obtain ⟨C, hC⟩ := hF.globalScalarBound
+      exact (hC u (by
+        rw [hF.carrier_eq]
+        exact Set.mem_Iic.mpr (by linarith only [hu.2, hm])) y).1
+    · exact hmx
   intro y
-  have hHarnack := hamilton_ancient_trace_harnack_distance (I := I) F.S F.isSolution
-    (fun r hr => ancientKappa_complete F hF hr)
-    (ancientKappa_regularSlabBound_finrank F hF)
-    (fun r hr z => ancientKappa_operator_nonnegative F hF (D.regular_subset hr) z)
-    hsm (by
-      intro r hr
-      simpa only [hF.regular_eq, Set.mem_Iio] using hr.trans_lt hm)
-    y x (by simp only [PreconnectedSpace.connectedComponent_eq_univ, Set.mem_univ])
-  have hsy : F.S.scalar s y = 0 := by
-    rw [hmx] at hHarnack
-    have he := Real.exp_pos
-      (-((riemannianEDistOf (I := I) (F.S.base.metric s) y x).toReal ^ 2 /
-        (4 * (m - s))))
-    have hn := ancientKappa_scalar_nonneg F hF (hst.le.trans ht) y
-    nlinarith
+  have hmonotone := ancientKappa_scalar_monotoneOn F hF y (hst.le.trans ht) hm.le hsm.le
+  have h1 : F.S.scalar s y ≤ F.S.scalar m y := hmonotone
+  rw [hzero_all y] at h1
+  have hsy : F.S.scalar s y = 0 :=
+    le_antisymm h1 (ancientKappa_scalar_nonneg F hF (hst.le.trans ht) y)
   exact ancientKappa_rmNormSq_eq_zero_of_scalar_eq_zero F hF (hst.le.trans ht) y hsy
 
 theorem ancientKappa_scalar_pos
@@ -174,4 +159,4 @@ theorem ancientKappa_scalar_pos
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

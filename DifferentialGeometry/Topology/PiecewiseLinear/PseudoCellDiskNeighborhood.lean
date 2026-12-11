@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellFlatChart
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitEndpointDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
+
+public section
 
 open Set Topology
 
@@ -17,7 +20,7 @@ theorem IsPseudoCell.exists_disk_neighborhood {Ec Eint Ebd D Ω : Set E3} {P : E
     (hΩ : IsOpen Ω) (hDΩ : D ⊆ Ω) :
     ∃ (M : Set E3) (r : (Fin 3 → ℝ) → E3),
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) M ∧ M ⊆ Eint \ {P} ∧ M ⊆ Ω ∧
-      D ⊆ r '' openSimplex (stdVertices 1) ∧
+      D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧
       ∀ x ∈ D, ∀ᶠ y in 𝓝 x, y ∈ M ↔ y ∈ Ec := by
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
@@ -79,7 +82,7 @@ theorem IsPseudoCell.exists_disk_neighborhood {Ec Eint Ebd D Ω : Set E3} {P : E
           (s.centroid_mem_convexHull (A.nonempty_of_mem_faces hs))
       have hcentroidD : s.centroid ℝ id ∈ D := hAD ▸ hcentroidA
       have hcentroidNot : s.centroid ℝ id ∉ D := by
-        simpa only [V, mem_compl_iff] using hi' (mem_closedStar_self _ hc)
+        simpa only [V, mem_compl_iff] using hi' (mem_closedStar_of_singleton_mem _ hc)
       exact (hcentroidNot hcentroidD).elim
   let N := PiecewiseLinear.derivedNeighborhood R A
   have : Finite N.faces := (derivedNeighborhood_faces_finite R A).to_subtype

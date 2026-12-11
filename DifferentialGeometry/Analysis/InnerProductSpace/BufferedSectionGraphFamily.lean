@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphJets
+module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphJets
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Metric
 open scoped ContDiff Topology
 
@@ -52,10 +55,10 @@ theorem exists_uniform_buffered_section_graph_family
   have hgraphU (t : L i) (ht : t ∈ ball (0 : L i) (4 * b * r i)) :
       o i + orthogonalCoordinateSum (L i) (t, g i t) ∈ U := by
     apply hU i
-    have htbound : ‖t‖ < 4 * b * r i := by
+    have : ‖t‖ < 4 * b * r i := by
       simpa only [mem_ball, dist_zero_right] using ht
-    have hgbound : ‖g i t‖ ≤ r i / 4 := (hgi.2.1 t ht).1
-    have hbr : r i ≤ b * r i := by
+    have : ‖g i t‖ ≤ r i / 4 := (hgi.2.1 t ht).1
+    have : r i ≤ b * r i := by
       simpa only [one_mul] using mul_le_mul_of_nonneg_right hb (hr i).le
     change dist (o i + ((t : H) + (g i t : H))) (o i) < 8 * b * r i
     rw [dist_eq_norm]

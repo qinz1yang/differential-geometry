@@ -1,10 +1,16 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
-import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
-import DifferentialGeometry.Geometry.Metric.Approximation.Inverse
-import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
+public import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
+public import DifferentialGeometry.Geometry.Metric.Approximation.InverseMetricApproximationBall
+public import DifferentialGeometry.Topology.ContinuousMap.IntervalModification
+
+public section
 
 noncomputable section
 
@@ -12,52 +18,12 @@ open scoped Manifold ContDiff Bundle ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "I₃" => 𝓘(ℝ, E₃)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
-
-private theorem exists_continuous_extension_Icc {Y : Type*} [TopologicalSpace Y]
-    (γ : C(ℝ, Y)) {V : Set Y} (hV : IsOpen V)
-    (hγ : Set.MapsTo γ (Set.Icc (0 : ℝ) 1) V) :
-    ∃ γ' : C(ℝ, Y), (∀ t, γ' t ∈ V) ∧
-      ∀ t ∈ Set.Icc (0 : ℝ) 1, (γ' : ℝ → Y) =ᶠ[𝓝 t] γ := by
-  obtain ⟨a, b, hab, hsub₀⟩ := mem_nhds_iff_exists_Ioo_subset.mp
-    ((hV.preimage γ.continuous).mem_nhds (hγ (by simp : (0 : ℝ) ∈ Set.Icc 0 1)))
-  obtain ⟨c, d, hcd, hsub₁⟩ := mem_nhds_iff_exists_Ioo_subset.mp
-    ((hV.preimage γ.continuous).mem_nhds (hγ (by simp : (1 : ℝ) ∈ Set.Icc 0 1)))
-  let l := a / 2
-  let u := (1 + d) / 2
-  have hl : l < 0 := by dsimp only [l]; linarith [hab.1]
-  have hu : 1 < u := by dsimp only [u]; linarith [hcd.2]
-  have hlu : l ≤ u := by linarith
-  have hmaps : Set.MapsTo γ (Set.Icc l u) V := by
-    intro t ht
-    by_cases ht₀ : t < 0
-    · apply hsub₀
-      constructor
-      · have hat : a / 2 ≤ t := ht.1
-        linarith [hab.1]
-      · linarith [hab.2]
-    · by_cases ht₁ : 1 < t
-      · apply hsub₁
-        constructor
-        · linarith [hcd.1]
-        · have htd : t ≤ (1 + d) / 2 := ht.2
-          linarith [hcd.2]
-      · exact hγ ⟨le_of_not_gt ht₀, le_of_not_gt ht₁⟩
-  let τ : C(ℝ, ℝ) := ⟨fun t => (Set.projIcc l u hlu t : ℝ),
-    continuous_subtype_val.comp continuous_projIcc⟩
-  refine ⟨γ.comp τ, fun t => hmaps (Set.projIcc l u hlu t).property, ?_⟩
-  intro t ht
-  filter_upwards [Ioo_mem_nhds (show l < t by linarith [ht.1])
-    (show t < u by linarith [ht.2])] with s hs
-  change γ (Set.projIcc l u hlu s) = γ s
-  rw [Set.projIcc_of_mem hlu ⟨hs.1.le, hs.2.le⟩]
 
 section Obstruction
 
@@ -84,16 +50,16 @@ private theorem height_bound_of_inverse_cover
       let U : TopologicalSpace.Opens (Hyperboloid E₃) := ⟨q ⁻¹' S, S.isOpen.preimage q.continuous⟩
       let qU : U → S := fun x => ⟨q x, x.property⟩
       ∀ hqU : IsLocalDiffeomorph I₃ I ∞ qU,
-      let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
+      let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
       let g0 := (scaleMetric 4 (by norm_num) Hyperboloid.riemannianMetric).restrictOpen U
-      CheegerGromovCompactness.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 ≤
+      DifferentialGeometry.Geometry.Metric.Convergence.metricCkENormOn ((fun x : U => q x) ⁻¹' K) p h g0 g0 ≤
         ENNReal.ofReal (1 / 100))
     (γ : C(ℝ, N))
     (htarget : ∀ t ∈ Set.Icc (0 : ℝ) 1, γ t ∈ Φ.target)
     (hcusp : ∀ t ∈ Set.Icc (0 : ℝ) 1, Φ.symm (γ t) ∈ χ.target)
     (hK : ∀ t ∈ Set.Icc (0 : ℝ) 1, Φ.symm (γ t) ∈ K)
     (hγ : ∀ t ∈ Set.Icc (0 : ℝ) 1, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
-    (hgeo : Riemannian.Geodesic.IsGeodesicOn gTarget γ (Set.Icc (0 : ℝ) 1))
+    (hgeo : Geodesic.Equation.IsGeodesicOn gTarget γ (Set.Icc (0 : ℝ) 1))
     (hunit : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       gTarget.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1)
     (hzero : deriv (fun t => height (Φ.symm (γ t))) 0 = 0) :
@@ -103,13 +69,15 @@ private theorem height_bound_of_inverse_cover
     Φ.contMDiffOn_invFun.continuousOn.isOpen_inter_preimage Φ.open_target χ.open_target
   have hγV : Set.MapsTo γ (Set.Icc (0 : ℝ) 1) V :=
     fun t ht => ⟨htarget t ht, hcusp t ht⟩
-  obtain ⟨γ', hγ'V, hgerm⟩ := exists_continuous_extension_Icc γ hV hγV
+  obtain ⟨γ', hγ'V, hgerm⟩ :=
+    _root_.Topology.exists_continuousMap_eq_nhds_on_Icc_of_mapsTo_isOpen γ hV
+      (by norm_num : (0 : ℝ) ≤ 1) hγV
   have hγ'sm (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
       ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ' t :=
     (hγ t ht).congr_of_eventuallyEq (hgerm t ht)
-  have hγ'geo : Riemannian.Geodesic.IsGeodesicOn gTarget γ' (Set.Icc (0 : ℝ) 1) := by
+  have hγ'geo : Geodesic.Equation.IsGeodesicOn gTarget γ' (Set.Icc (0 : ℝ) 1) := by
     intro t ht
-    exact Riemannian.Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at
+    exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
       (hgerm t ht).eq_of_nhds (hgerm t ht) (hgeo t ht)
   have hγ'unit (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
       gTarget.inner (γ' t) (mfderiv 𝓘(ℝ, ℝ) I γ' t 1) (mfderiv 𝓘(ℝ, ℝ) I γ' t 1) = 1 := by
@@ -124,10 +92,10 @@ private theorem height_bound_of_inverse_cover
   have hqU : IsLocalDiffeomorph I₃ I ∞ qU := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict (fun y => y.property)
       ((isLocalDiffeomorph_comp hq (isLocalDiffeomorph_subtype_val U)) x)
-  let h := localPullMetric (PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
+  let h := localPullMetric (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn Φ S Set.Subset.rfl gTarget) qU hqU
   obtain ⟨z₀, hz₀⟩ := hcover_surj (χ.symm (Φ.symm (γ' 0)))
   obtain ⟨ℓ, _, hcoverℓ, hqℓ, hℓsm, hgeolift, hunitlift⟩ :=
-    Riemannian.Geodesic.exists_inverse_curve_lift gTarget Φ χ q hq cover hcover hcover_smooth hχ
+    Geodesic.Naturality.exists_inverse_curve_lift gTarget Φ χ q hq cover hcover hcover_smooth hχ
       γ' (fun t => (hγ'V t).1) (fun t => (hγ'V t).2) z₀ hz₀ (Set.Icc (0 : ℝ) 1)
         hγ'sm hγ'geo hγ'unit
   let ρ : U → ℝ := fun y => 2 * Real.log (y.val.time - inner ℝ (ξ : E₃) y.val.space)
@@ -170,8 +138,17 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   [SigmaCompactSpace M] [ConnectedSpace M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem po_subgroup_smul_regular
+    (P : Subgroup (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1)) :
+    let := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
+    ContinuousConstSMul P H₃ ∧ ContMDiffConstSMul I₃ ∞ P H₃ := by
+  let := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
+  exact ⟨⟨fun a =>
+    (LorentzModel.contMDiff_po_smul 2 ∞ (a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1)).continuous⟩,
+    ⟨fun a => LorentzModel.contMDiff_po_smul 2 ∞ (a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1)⟩⟩
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem abs_sub_height_le_of_captured_tangent_geodesic_in_cusp
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g) (x₀ : M)
     (hsec : ∀ (x : M) (v w : TangentSpace I x),
@@ -180,10 +157,10 @@ theorem abs_sub_height_le_of_captured_tangent_geodesic_in_cusp
     (gTarget : SmoothRiemannianMetric I N) (Φ : PartialDiffeomorph I I M N ∞) (o : M)
     {R A ε : ℝ} {p : ℕ} (hp : 1 ≤ p) (hA : 0 ≤ A) (hmargin : 2 * A < R)
     (hε : ε ≤ 1 / 100)
-    (hΦ : PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g o R) p ε g gTarget)
+    (hΦ : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ (riemannianClosedBallOf g o R) p ε g gTarget)
     (γ : C(ℝ, N))
     (hγ : ∀ t ∈ Set.Icc (0 : ℝ) 1, ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t)
-    (hgeo : Riemannian.Geodesic.IsGeodesicOn gTarget γ (Set.Icc (0 : ℝ) 1))
+    (hgeo : Geodesic.Equation.IsGeodesicOn gTarget γ (Set.Icc (0 : ℝ) 1))
     (hunit : ∀ t ∈ Set.Icc (0 : ℝ) 1,
       gTarget.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = 1)
     (hcaptured : Set.MapsTo γ (Set.Icc (0 : ℝ) 1) (riemannianClosedBallOf gTarget (Φ o) A))
@@ -211,8 +188,8 @@ theorem abs_sub_height_le_of_captured_tangent_geodesic_in_cusp
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (Nat.le_add_left 1 2) σ.range r)
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (Nat.le_add_left 1 2) σ.range r)
         (ξ : D.centers),
       riemannianClosedBallOf g o (2 * A) ⊆
         (normalizedUniversalCoverProjection g hg (-1 / 4) (by norm_num) x₀ hsec i) ''
@@ -245,28 +222,27 @@ theorem abs_sub_height_le_of_captured_tangent_geodesic_in_cusp
   intro i r D ξ hcollar hheight
   have hcpt : IsCompact (riemannianClosedBallOf g o R) := hg.closedEBall_isCompact o R
   have hcapture (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :=
-    PartialDiffeomorph.inverse_mem_closedBall_of_metric_approximation
+    DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.inverse_mem_closedBall_of_metric_approximation
       g gTarget Φ o hA hmargin (hε.trans (by norm_num : (1 / 100 : ℝ) ≤ 3 / 4)) hcpt hΦ
         (γ t) (hcaptured ht)
   let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
-  let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
-  let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
-  let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρ
+  let P := LorentzModel.Cusps.CrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
+  let := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) σ.range
+  let := LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) P
   let : IsCancelSMul σ.range H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
       g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
+  let : IsCancelSMul P H₃ := LorentzModel.isCancelSMul_subAction
     (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
-  let : ContinuousConstSMul P H₃ :=
-    ⟨fun a => (HyperbolicAction.contMDiff_po_smul 2 ∞ (a : ProjectiveOrthogonalGroup.PO 3 1)).continuous⟩
+  have hregular := po_subgroup_smul_regular P
+  let := hregular.1
   obtain ⟨hΓ, hχexists⟩ := exists_normalizedUniversalCoverCuspPartialDiffeomorph
     g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ
-  let := OrbifoldCompactness.properlyDiscontinuous_subAction
+  let := LorentzModel.Orbifolds.properlyDiscontinuous_subAction
     (Nat.le_add_left 1 2) P (hΓ.mono inf_le_left)
-  let : ContMDiffConstSMul I₃ ∞ P H₃ :=
-    ⟨fun a => HyperbolicAction.contMDiff_po_smul 2 ∞ (a : ProjectiveOrthogonalGroup.PO 3 1)⟩
+  let := hregular.2
   obtain ⟨χ, _, hχtarget, _, hχrep, hχinverse, _⟩ := hχexists
   let QP := MulAction.orbitRel.Quotient P H₃
   let coverPlus : C(H₃, QP) := ⟨Quotient.mk (MulAction.orbitRel P H₃), continuous_quot_mk⟩
@@ -289,30 +265,30 @@ theorem abs_sub_height_le_of_captured_tangent_geodesic_in_cusp
       (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := P) (n := ∞) I₃)
       J.symm.isLocalDiffeomorph
   have hχq (x : Hyperboloid E₃) : χ (cover x) = q x := hχrep (J.symm x)
-  have hhor := CuspCrossSections.horospherical_endStabilizer
+  have hhor := LorentzModel.Cusps.CrossSections.horospherical_endStabilizer
     (Nat.le_add_left 1 2) σ.range hΓ (D.region_nonempty ξ)
-  let B : QP → ℝ := fun u => 2 * HorosphereProjection.quotientBusemann
+  let B : QP → ℝ := fun u => 2 * LorentzModel.Horosphere.quotientBusemann
     (Nat.le_add_left 1 2) P ξ.val hhor u
   have hB (x : Hyperboloid E₃) :
-      2 * Real.log (x.time - inner ℝ (BoundaryTopology.toSphere ξ.val : E₃) x.space) = B (cover x) := by
-    have ht := Busemann.busemann_eq_log_native ξ.val (J.symm x)
+      2 * Real.log (x.time - inner ℝ (LorentzModel.Boundary.Topology.toSphere ξ.val : E₃) x.space) = B (cover x) := by
+    have ht := LorentzModel.Horosphere.busemann_eq_log_native ξ.val (J.symm x)
     have hJ : Hyperboloid.hUpperIsometryEquiv 3 (J.symm x) = x := J.apply_symm_apply x
     rw [hJ, real_inner_comm] at ht
-    change 2 * Real.log (x.time - inner ℝ (BoundaryTopology.spatial ξ.val) x.space) =
-      2 * HorosphereProjection.quotientBusemann (Nat.le_add_left 1 2) P ξ.val hhor
+    change 2 * Real.log (x.time - inner ℝ (LorentzModel.Boundary.Topology.spatial ξ.val) x.space) =
+      2 * LorentzModel.Horosphere.quotientBusemann (Nat.le_add_left 1 2) P ξ.val hhor
         (Quotient.mk (MulAction.orbitRel P H₃) (J.symm x))
-    rw [HorosphereProjection.quotientBusemann_mk]
+    rw [LorentzModel.Horosphere.quotientBusemann_mk]
     exact congrArg (fun t : ℝ => 2 * t) ht.symm
   have hdesc (y : M) (hy : y ∈ χ.target) : B (χ.symm y) = height y := by
     rw [hχtarget] at hy
     obtain ⟨z, hz, rfl⟩ := hy
     rw [hχinverse z hz]
-    change 2 * HorosphereProjection.quotientBusemann (Nat.le_add_left 1 2) P ξ.val hhor
+    change 2 * LorentzModel.Horosphere.quotientBusemann (Nat.le_add_left 1 2) P ξ.val hhor
       (Quotient.mk (MulAction.orbitRel P H₃) z) = _
-    rw [HorosphereProjection.quotientBusemann_mk]
+    rw [LorentzModel.Horosphere.quotientBusemann_mk]
     exact (hheight z hz).symm
   apply height_bound_of_inverse_cover gTarget Φ χ q hq cover hcover hcover_surj hcover_smooth
-    hχq (BoundaryTopology.toSphere ξ.val) B hB height hdesc (riemannianClosedBallOf g o R) p hp ?_
+    hχq (LorentzModel.Boundary.Topology.toSphere ξ.val) B hB height hdesc (riemannianClosedBallOf g o R) p hp ?_
       γ (fun t ht => (hcapture t ht).1) ?_ (fun t ht => (hcapture t ht).2.1) hγ hgeo hunit hzero
   · dsimp only
     intro hqU

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 noncomputable section
 
@@ -132,7 +136,6 @@ theorem recentered_tame_estimate
             (reaction t (J h + J u) - reaction t (J h + J v)) +
             (-(d (D (J h + J u)) - d (D (J h + J v))))‖ ≤ _)
     _ ≤ _ := by linarith only [hprincipal, hshift, hreaction, hcorrection]
-
 
 variable {𝕜 T A X Y Z : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup A] [NormedSpace 𝕜 A]

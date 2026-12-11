@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.Laplacian
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
@@ -13,9 +17,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -24,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 noncomputable def rawConnLapLin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -104,6 +106,7 @@ noncomputable def rawConnLapLin
     exact hsmul
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 @[simp] theorem rawConnLapLin_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     rawConnLapLin (I := I) g r s T =

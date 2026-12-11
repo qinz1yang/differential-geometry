@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem eventually_fourPointComparison_rescale_of_local
     {X : Type*} [m : MetricSpace X] {Ω : Set X} {q : X} {κ : ℝ}
@@ -39,4 +44,4 @@ theorem eventually_fourPointComparison_rescale_of_local
   have h := hcomp x (hmem x hx) u (hmem u hu) v (hmem v hv) w (hmem w hw) hux hvx hwx
   simpa only [MetricSpace.rescale_dist, hangle] using h
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

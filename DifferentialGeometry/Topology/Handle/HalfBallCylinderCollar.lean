@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Handle.CylinderCorner
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Topology.Handle.CylinderCorner
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -180,7 +182,7 @@ theorem exists_halfBall_cylinder_collar
       c.toOpenPartialHomeomorph.IsImage
         {p : E × ℝ | ‖p.1‖ ^ 2 + p.2 ^ 2 ≤ 1 ∧ 0 ≤ p.2}
         {p : E × ℝ | ‖p.1‖ ^ 2 ≤ 1 ∧ 0 ≤ p.2} := by
-  let _ : CompleteSpace (E × ℝ) := FiniteDimensional.complete ℝ (E × ℝ)
+  let _ : CompleteSpace (E × ℝ) := FiniteDimensional.completeSpace ℝ (E × ℝ)
   let f := EuclideanGeometry.halfBallCylinderMap (E := E)
   let K := closedBall (0 : E) 1 ×ˢ {(0 : ℝ)}
   have hlocal : IsLocalDiffeomorphOn 𝓘(ℝ, E × ℝ) 𝓘(ℝ, E × ℝ) ∞ f K := by
@@ -198,7 +200,7 @@ theorem exists_halfBall_cylinder_collar
     subst t
     exact EuclideanGeometry.halfBallCylinderMap_apply_zero x
   obtain ⟨c, hKc, hcf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hlocal
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hlocal
       ((isCompact_closedBall (0 : E) 1).prod isCompact_singleton)
       ⟨(0, 0), mem_closedBall_self zero_le_one, rfl⟩
       (fun p hp q hq hpq => (hfix hp).symm.trans (hpq.trans (hfix hq)))

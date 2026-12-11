@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+
+@[expose] public section
+
+section
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology

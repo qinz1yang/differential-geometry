@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
-import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
+
+public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X : Type*} [MetricSpace X]
 
@@ -97,4 +101,4 @@ theorem tsupport_edge_chart_cutoff_subset {p : X} {Δ δ C : ℝ} {Λ : NNReal}
   change dist y.val p ≤ 15 * Δ
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

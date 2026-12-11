@@ -1,25 +1,57 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterRadial
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+module
 
-/-!
-The actual plane compression restricts through the regular smooth boundary atlas to the standard
-radius-three filling disc. Its full collar identity uses the corrected radius 3 minus 3s/2.
--/
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Topology.Diffeomorph.Radial
+public import DifferentialGeometry.Topology.Homeomorph.Ball
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+public import DifferentialGeometry.Analysis.ODE.Flow.RadialCompression
+public import DifferentialGeometry.Topology.Manifold.RadialCollarCompression
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-private local instance : ChartedSpace (EuclideanHalfSpace 2)
+local instance instChartedSpaceMoveSplitCappedCollarAdapterDisc : ChartedSpace (EuclideanHalfSpace 2)
     (discPlanarBase.{u} 1).surface.Carrier :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 2) discSet.{u})
 
@@ -57,9 +89,10 @@ theorem exists_discCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
       (discPlanarBase.{u} 1).surface.Carrier,
       (∀ z, ‖(discPlanarBase.{u} 1).embedding z‖ ≤ 1 → R z = z) ∧
       ∀ (θ : Circle) (s : ℝ) (hs : 0 ≤ s), s < 1 →
-        R ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint s hs)) =
-          (discPlanarBase.{u} 1).collar 0 (θ, halfPoint (k * s) (mul_nonneg hk.le hs)) := by
-  obtain ⟨D, hfix, hray, hdisc⟩ := exists_ambientCollarCompression hk hk1
+        R ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint s hs)) =
+          (discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint (k * s) (mul_nonneg hk.le hs)) := by
+  obtain ⟨D, hfix, hray, hdisc⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_radialDiffeomorph_collar hk hk1
   refine ⟨compressionDisc D hdisc, ?_, ?_⟩
   · intro z hz
     apply Subtype.ext
@@ -70,8 +103,8 @@ theorem exists_discCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
       exact (mul_lt_mul_of_pos_left hs1 hk).trans_le (by simpa using hk1)
     apply Subtype.ext
     apply ULift.ext
-    change D ((discCollar.{u} 1 (θ, halfPoint s hs)).val.down) =
-      (discCollar.{u} 1 (θ, halfPoint (k * s) (mul_nonneg hk.le hs))).val.down
+    change D ((discCollar.{u} 1 (θ, halfSpacePoint s hs)).val.down) =
+      (discCollar.{u} 1 (θ, halfSpacePoint (k * s) (mul_nonneg hk.le hs))).val.down
     rw [discCollar_apply_val 1 hs1, discCollar_apply_val 1 hks,
       ElementaryPresentation.seamRadius_one, ElementaryPresentation.seamRadius_one]
     change D ((3 + 3 * -s / 2 : ℝ) • (θ : ℂ)) =
@@ -81,4 +114,4 @@ theorem exists_discCollarCompression {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) :
     congr 1
     ring
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

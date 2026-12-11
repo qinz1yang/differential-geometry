@@ -1,25 +1,23 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.Overlap
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.Overlap
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
-open DifferentialGeometry.Geometry.Curvature
+public section
+
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
-open Filter Topology
+
+open Filter _root_.Topology
 
 section HCGNormalTransition
 
-open Bundle
-open scoped Manifold ContDiff Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Bundle
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
 
 universe u uE uH
 
@@ -33,8 +31,8 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_normal_transition_subsequence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (metricInput : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (metricInput : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (x y : ∀ k : ℕ, (X.obj k).M)
     {U V Ua Va : Set E}
     (hU : IsOpen U) (hV : IsOpen V) (hUa : IsOpen Ua) (hVa : IsOpen Va)
@@ -77,39 +75,39 @@ theorem exists_normal_transition_subsequence
       Va ⊆ Metric.ball (0 : E)
         (expMapC2Radius (I := I) (X.obj k).metric (y k)))
     (hJ : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
-      (normalTransition (I := I) (X.obj k) (x k) (y k)) U)
+      (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) U)
     (hJbar : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
-      (normalTransition (I := I) (X.obj k) (y k) (x k)) V)
+      (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (y k) (x k)) V)
     (hovlJ : ∀ k, NormalOverlapOn (I := I) (X.obj k) (x k) (y k) U)
     (hovlJbar : ∀ k, NormalOverlapOn (I := I) (X.obj k) (y k) (x k) V)
     (hmapJ : ∀ k, Set.MapsTo
-      (normalTransition (I := I) (X.obj k) (x k) (y k)) U Va)
+      (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) U Va)
     (hmapJbar : ∀ k, Set.MapsTo
-      (normalTransition (I := I) (X.obj k) (y k) (x k)) V Ua)
+      (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (y k) (x k)) V Ua)
     (hLeft : ∀ k, ∀ z ∈ U,
-      normalTransition (I := I) (X.obj k) (y k) (x k)
-        (normalTransition (I := I) (X.obj k) (x k) (y k) z) = z)
+      NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (y k) (x k)
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k) z) = z)
     (hRight : ∀ k, ∀ w ∈ V,
-      normalTransition (I := I) (X.obj k) (x k) (y k)
-        (normalTransition (I := I) (X.obj k) (y k) (x k) w) = w) :
+      NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (y k) (x k) w) = w) :
     ∃ (φ : ℕ → ℕ) (Jinf : E → E) (Jbarinf : E → E),
       StrictMono φ ∧ ContDiffOn ℝ (⊤ : ℕ∞) Jinf U ∧
         ContDiffOn ℝ (⊤ : ℕ∞) Jbarinf V ∧
-        MapCInfConvergenceOnCompacts U
-          (fun k => normalTransition (I := I) (X.obj (φ k))
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
+          (fun k => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (φ k))
             (x (φ k)) (y (φ k))) Jinf ∧
-        MapCInfConvergenceOnCompacts V
-          (fun k => normalTransition (I := I) (X.obj (φ k))
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
+          (fun k => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (φ k))
             (y (φ k)) (x (φ k))) Jbarinf ∧
         (∀ z ∈ U, Jinf z ∈ V → Jbarinf (Jinf z) = z) ∧
         (∀ w ∈ V, Jbarinf w ∈ U → Jinf (Jbarinf w) = w) := by
-  apply exists_smooth_inverse_limit_subsequence_on hU hV
-    (fun k => normalTransition (I := I) (X.obj k) (x k) (y k))
-    (fun k => normalTransition (I := I) (X.obj k) (y k) (x k))
+  apply Analysis.Calculus.MapConvergence.exists_smooth_inverse_limit_subsequence_on hU hV
+    (fun k => NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k))
+    (fun k => NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (y k) (x k))
     hJ hJbar
-  · exact MetricIsometry.normal_bounds_on (I := I) X metricInput x y U Va hU hVa
+  · exact BoundedGeometry.NormalCoordinates.normal_bounds_on (I := I) X metricInput x y U Va hU hVa
       hVanorm hUmetric hVametric hUexp hVaexp hJ hovlJ hmapJ
-  · exact MetricIsometry.normal_bounds_on (I := I) X metricInput y x V Ua hV hUa
+  · exact BoundedGeometry.NormalCoordinates.normal_bounds_on (I := I) X metricInput y x V Ua hV hUa
       hUanorm hVmetric hUametric hVexp hUaexp hJbar hovlJbar hmapJbar
   · exact hLeft
   · exact hRight
@@ -118,5 +116,5 @@ end NormalTransitionCompactness
 
 end HCGNormalTransition
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition

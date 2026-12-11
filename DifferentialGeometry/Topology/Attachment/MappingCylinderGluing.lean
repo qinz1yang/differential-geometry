@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.MappingCylinder
+module
+
+public import DifferentialGeometry.Topology.Attachment.MappingCylinder
+
+@[expose] public section
 
 open Set Function Topology
 set_option autoImplicit false
@@ -6,7 +10,6 @@ noncomputable section
 namespace DifferentialGeometry.Topology
 
 variable {A X Y : Type*} [TopologicalSpace A] [TopologicalSpace X] [TopologicalSpace Y]
-
 
 def mappingCylinderDesc (f : C(A, X)) (g : C(A × Icc (0 : ℝ) 1, Y)) (j : C(X, Y))
     (hseam : ∀ a, g (a, 0) = j (f a)) : C(MappingCylinder f, Y) := by

@@ -1,46 +1,149 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusPullback
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+module
 
-/-!
-# Circle bundles over a Möbius base
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusPullback
+public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.LinearAlgebra.Complex.Orientation
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+public import DifferentialGeometry.Geometry.Bundle.TangentMap
 
-Chapter 6, lane MD5, tier T4 of the P1 Morse-decomposition plan, third file (after
-`SF/PlanarBundleMobiusCover.lean` and `SF/PlanarBundleMobiusPullback.lean`; the chart itself is
-assembled in `SF/PlanarBundleMobius.lean`).
-The pulled-back fibration over the annulus is a product by T1 (`exists_pullProduct`). The annulus
-is oriented by pulling back the constant orientation of `ℂ` (`annOrientation`); the deck involution
-reverses it (`annDeckDiffeo_reverses`: at `7/4` the derivative of `deck` is complex conjugation,
-`fderiv_deck_seven_quarters`). The deck of the fibre product (`deckP`, `deckT`) preserves the
-pulled-back orientation of the total space (`orientation_map_deckP`), so for a positive fibre
-coordinate `τ` the twisted coordinate `twistCoord τ = (deck × conj) ∘ τ ∘ deck` is again positive
-(`twistCoord_isPositive`). The half annuli `rightOpen`, `leftOpen` overlap in a contractible
-sector (`sectorHomeomorph` onto a convex box, `isSimplyConnected_sector`), the cutoff
-`seamCutoff` is a function of `re w / ‖w‖`, and `exists_upperCoord` glues `τ` with its twist
-once (`FibreCoordinate.glue`).
--/
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobiusCover
+open DifferentialGeometry.Topology.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace MobiusCover
 
-theorem tangentChartEquiv_plane (p x : ℂ)
-    (hx : x ∈ (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) p).baseSet) :
-    tangentChartEquiv 𝓘(ℝ, ℂ) ℂ p x hx = LinearEquiv.refl ℝ ℂ := by
-  apply LinearEquiv.ext
-  intro v
-  have h1 := Bundle.Trivialization.continuousLinearMapAt_apply_of_mem ℝ
-    (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) p) hx v
-  rw [TangentBundle.continuousLinearMapAt_model_space] at h1
-  exact h1.symm
 
 def planeConst : ManifoldOrientation 𝓘(ℝ, ℂ) ℂ 2 where
   dimension_eq := Complex.finrank_real_complex
@@ -49,35 +152,35 @@ def planeConst : ManifoldOrientation 𝓘(ℝ, ℂ) ℂ 2 where
     have hb : ∀ y : ℂ, y ∈ (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) p).baseSet := fun y => by
       simp
     refine ⟨univ, isOpen_univ, mem_univ x, fun y _ => hb y, fun y _ => ?_⟩
-    rw [tangentChartEquiv_plane, tangentChartEquiv_plane]
+    rw [DifferentialGeometry.Geometry.tangentChartEquiv_plane, DifferentialGeometry.Geometry.tangentChartEquiv_plane]
     rfl
 
 theorem bijective_mfderiv_annEmb (x : annulusSurface.{u}.Carrier) :
-    Function.Bijective (mfderiv (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ)
+    Function.Bijective (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ)
       annEmb x) := by
-  have hinj : Function.Injective (mfderiv (SurfaceModel.model annulusSurface.{u}.kind)
+  have hinj : Function.Injective (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
       𝓘(ℝ, ℂ) annEmb x) :=
     isSmoothEmbedding_annEmb.isImmersion.mfderiv_injective (by simp) x
   refine ⟨hinj, ?_⟩
-  have hdim : Module.finrank ℝ (TangentSpace (SurfaceModel.model annulusSurface.{u}.kind) x) =
+  have hdim : Module.finrank ℝ (TangentSpace (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) x) =
       Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) (annEmb x)) := by
     change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = Module.finrank ℝ ℂ
     rw [finrank_euclideanSpace_fin, Complex.finrank_real_complex]
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj
 
-def annOrientation : ManifoldOrientation (SurfaceModel.model annulusSurface.{u}.kind)
+def annOrientation : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
     annulusSurface.{u}.Carrier 2 :=
-  Manifold.manifoldOrientationPullback (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ)
+  Manifold.manifoldOrientationPullback (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ)
     (finrank_euclideanSpace_fin) annEmb isSmoothEmbedding_annEmb.isImmersion.contMDiff
     bijective_mfderiv_annEmb planeConst
 
 def annDiff (x : annulusSurface.{u}.Carrier) : EuclideanSpace ℝ (Fin 2) ≃ₗ[ℝ] ℂ :=
-  (Manifold.differentialEquivOfBijective (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ)
+  (Manifold.differentialEquivOfBijective (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ)
     annEmb bijective_mfderiv_annEmb x).toLinearEquiv
 
 theorem annDiff_apply (x : annulusSurface.{u}.Carrier)
-    (v : TangentSpace (SurfaceModel.model annulusSurface.{u}.kind) x) :
-    annDiff x v = mfderiv (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb x v := rfl
+    (v : TangentSpace (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) x) :
+    annDiff x v = mfderiv (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb x v := rfl
 
 theorem orientation_map_annOrientation (x : annulusSurface.{u}.Carrier) :
     Orientation.map (Fin 2) (annDiff x) (annOrientation.orientation x) = Complex.orientation :=
@@ -89,44 +192,44 @@ theorem seven_quarters_mem : (7 / 4 : ℂ) ∈ annulus := by
   constructor <;> norm_num
 
 theorem deck_real {t : ℝ} (ht : |t| < 7 / 4) :
-    deck ((7 / 4 + t : ℝ) : ℂ) = ((t - 7 / 4 : ℝ) : ℂ) := by
+    PlanarBundleMobiusCover.deck ((7 / 4 + t : ℝ) : ℂ) = ((t - 7 / 4 : ℝ) : ℂ) := by
   have hpos : 0 < 7 / 4 + t := by linarith [neg_abs_le t]
-  rw [deck, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hpos, Complex.real_smul,
+  rw [PlanarBundleMobiusCover.deck, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hpos, Complex.real_smul,
     ← Complex.ofReal_mul, ← Complex.ofReal_neg]
   congr 1
   rw [div_mul_cancel₀ _ hpos.ne']
   ring
 
 theorem deck_circle (t : ℝ) :
-    deck ((7 / 4 : ℂ) * Complex.exp (t * Complex.I)) =
+    PlanarBundleMobiusCover.deck ((7 / 4 : ℂ) * Complex.exp (t * Complex.I)) =
       -((7 / 4 : ℂ) * Complex.exp (t * Complex.I)) := by
   have hn : ‖(7 / 4 : ℂ) * Complex.exp (t * Complex.I)‖ = 7 / 4 := by
     rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one,
       show (7 / 4 : ℂ) = ((7 / 4 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
       Real.norm_eq_abs, abs_of_pos (by norm_num)]
-  rw [deck, hn]
+  rw [PlanarBundleMobiusCover.deck, hn]
   norm_num
 
 theorem fderiv_deck_seven_quarters :
-    fderiv ℝ deck (7 / 4 : ℂ) = (Complex.conjCLE : ℂ →L[ℝ] ℂ) := by
-  have hd : DifferentiableAt ℝ deck (7 / 4 : ℂ) :=
+    fderiv ℝ PlanarBundleMobiusCover.deck (7 / 4 : ℂ) = (Complex.conjCLE : ℂ →L[ℝ] ℂ) := by
+  have hd : DifferentiableAt ℝ PlanarBundleMobiusCover.deck (7 / 4 : ℂ) :=
     (contDiffAt_deck (ne_zero_of_mem_annulus seven_quarters_mem)).differentiableAt (by simp)
-  set L := fderiv ℝ deck (7 / 4 : ℂ)
+  set L := fderiv ℝ PlanarBundleMobiusCover.deck (7 / 4 : ℂ)
   have h1 : L 1 = 1 := by
     have hc : HasDerivAt (fun t : ℝ => ((7 / 4 + t : ℝ) : ℂ)) 1 0 := by
       have := ((hasDerivAt_id (0 : ℝ)).const_add (7 / 4 : ℝ)).ofReal_comp
       simpa using this
     have h0 : ((7 / 4 + (0 : ℝ) : ℝ) : ℂ) = 7 / 4 := by push_cast; ring
-    have hA : HasDerivAt (fun t : ℝ => deck ((7 / 4 + t : ℝ) : ℂ)) (L 1) 0 := by
-      have h' : HasFDerivAt deck L (((7 / 4 + (0 : ℝ) : ℝ) : ℂ)) := by
+    have hA : HasDerivAt (fun t : ℝ => PlanarBundleMobiusCover.deck ((7 / 4 + t : ℝ) : ℂ)) (L 1) 0 := by
+      have h' : HasFDerivAt PlanarBundleMobiusCover.deck L (((7 / 4 + (0 : ℝ) : ℝ) : ℂ)) := by
         rw [h0]
         exact hd.hasFDerivAt
-      exact HasFDerivAt.comp_hasDerivAt (l := deck)
+      exact HasFDerivAt.comp_hasDerivAt (l := PlanarBundleMobiusCover.deck)
         (f := fun t : ℝ => ((7 / 4 + t : ℝ) : ℂ)) (0 : ℝ) h' hc
     have hB : HasDerivAt (fun t : ℝ => ((t - 7 / 4 : ℝ) : ℂ)) 1 0 := by
       have := ((hasDerivAt_id (0 : ℝ)).sub_const (7 / 4 : ℝ)).ofReal_comp
       simpa using this
-    have hev : (fun t : ℝ => deck ((7 / 4 + t : ℝ) : ℂ)) =ᶠ[𝓝 0]
+    have hev : (fun t : ℝ => PlanarBundleMobiusCover.deck ((7 / 4 + t : ℝ) : ℂ)) =ᶠ[𝓝 0]
         fun t : ℝ => ((t - 7 / 4 : ℝ) : ℂ) := by
       filter_upwards [Metric.ball_mem_nhds (0 : ℝ) (show (0 : ℝ) < 7 / 4 by norm_num)]
         with t ht
@@ -140,12 +243,12 @@ theorem fderiv_deck_seven_quarters :
       have h2 := h.const_mul (7 / 4 : ℂ)
       simpa using h2
     have h0 : (7 / 4 : ℂ) * Complex.exp ((0 : ℝ) * Complex.I) = 7 / 4 := by simp
-    have hA : HasDerivAt (fun t : ℝ => deck ((7 / 4 : ℂ) * Complex.exp (t * Complex.I)))
+    have hA : HasDerivAt (fun t : ℝ => PlanarBundleMobiusCover.deck ((7 / 4 : ℂ) * Complex.exp (t * Complex.I)))
         (L ((7 / 4 : ℂ) * Complex.I)) 0 := by
-      have h' : HasFDerivAt deck L ((7 / 4 : ℂ) * Complex.exp ((0 : ℝ) * Complex.I)) := by
+      have h' : HasFDerivAt PlanarBundleMobiusCover.deck L ((7 / 4 : ℂ) * Complex.exp ((0 : ℝ) * Complex.I)) := by
         rw [h0]
         exact hd.hasFDerivAt
-      exact HasFDerivAt.comp_hasDerivAt (l := deck)
+      exact HasFDerivAt.comp_hasDerivAt (l := PlanarBundleMobiusCover.deck)
         (f := fun t : ℝ => (7 / 4 : ℂ) * Complex.exp (t * Complex.I)) (0 : ℝ) h' hc
     have hB : HasDerivAt (fun t : ℝ => -((7 / 4 : ℂ) * Complex.exp (t * Complex.I)))
         (-((7 / 4 : ℂ) * Complex.I)) 0 := hc.neg
@@ -166,8 +269,8 @@ theorem fderiv_deck_seven_quarters :
   rw [hv, map_add, map_smul, map_smul, h1, hI]
   apply Complex.ext <;> simp
 
-def annDeckDiffeo : annulusSurface.{u}.Carrier ≃ₘ⟮SurfaceModel.model annulusSurface.{u}.kind,
-    SurfaceModel.model annulusSurface.{u}.kind⟯ annulusSurface.{u}.Carrier where
+def annDeckDiffeo : annulusSurface.{u}.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind,
+    Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind⟯ annulusSurface.{u}.Carrier where
   toFun := annDeck
   invFun := annDeck
   left_inv := annDeck_annDeck
@@ -185,32 +288,32 @@ theorem annDeckDiffeo_reverses :
       (annDiff x₀).trans Complex.conjLIE.toLinearEquiv := by
     apply LinearEquiv.ext
     intro v
-    change mfderiv (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb (annDeck x₀)
-        (mfderiv (SurfaceModel.model annulusSurface.{u}.kind)
-          (SurfaceModel.model annulusSurface.{u}.kind) annDeck x₀ v) =
+    change mfderiv (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb (annDeck x₀)
+        (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
+          (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) annDeck x₀ v) =
       Complex.conjLIE.toLinearEquiv
-        (mfderiv (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb x₀ v)
-    have hE1 : MDifferentiableAt (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb
+        (mfderiv (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb x₀ v)
+    have hE1 : MDifferentiableAt (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb
         (annDeck x₀) := (isSmoothEmbedding_annEmb.isImmersion.contMDiff.mdifferentiable
           (by simp)) _
-    have hE2 : MDifferentiableAt (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb
+    have hE2 : MDifferentiableAt (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℂ) annEmb
         x₀ := (isSmoothEmbedding_annEmb.isImmersion.contMDiff.mdifferentiable (by simp)) _
-    have hD : MDifferentiableAt (SurfaceModel.model annulusSurface.{u}.kind)
-        (SurfaceModel.model annulusSurface.{u}.kind) annDeck x₀ :=
+    have hD : MDifferentiableAt (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
+        (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) annDeck x₀ :=
       (contMDiff_annDeck.mdifferentiable (by simp)) _
-    have hdk : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) deck (annEmb x₀) :=
+    have hdk : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) PlanarBundleMobiusCover.deck (annEmb x₀) :=
       ((contDiffAt_deck (ne_zero_of_mem_annulus (annEmb_mem x₀))).differentiableAt
         (by simp)).mdifferentiableAt
     rw [← mfderiv_comp_apply x₀ hE1 hD]
-    have he : annEmb.{u} ∘ annDeck.{u} = deck ∘ annEmb.{u} := rfl
+    have he : annEmb.{u} ∘ annDeck.{u} = PlanarBundleMobiusCover.deck ∘ annEmb.{u} := rfl
     rw [he, mfderiv_comp_apply x₀ hdk hE2, mfderiv_eq_fderiv, hx₀,
       fderiv_deck_seven_quarters]
     rfl
   have hinj := (Orientation.map (Fin 2) (annDiff (annDeckDiffeo x₀))).injective
   apply hinj
-  have e1 := orientation_map_trans_fin A (annDiff (annDeckDiffeo x₀))
+  have e1 := DifferentialGeometry.orientation_map_trans A (annDiff (annDeckDiffeo x₀))
     (annOrientation.orientation x₀)
-  have e2 := orientation_map_trans_fin (annDiff x₀) Complex.conjLIE.toLinearEquiv
+  have e2 := DifferentialGeometry.orientation_map_trans (annDiff x₀) Complex.conjLIE.toLinearEquiv
     (annOrientation.orientation x₀)
   have e3 := congrArg (fun L => Orientation.map (Fin 2) L (annOrientation.orientation x₀)) hcomp
   have e4 := congrArg (Orientation.map (Fin 2) Complex.conjLIE.toLinearEquiv)
@@ -227,73 +330,10 @@ theorem annDeckDiffeo_reverses :
     (annOrientation.orientation (annDeckDiffeo x₀))
   exact (congrArg Neg.neg e6.symm).trans e7.symm
 
-theorem productTangentBasis_orientation_neg_left {E E' H H' M N : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H] [TopologicalSpace H'] {I : ModelWithCorners ℝ E H}
-    {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N]
-    [ChartedSpace H' N] {m n : ℕ} {x : M} {y : N}
-    (b : Module.Basis (Fin m) ℝ (TangentSpace I x)) (c : Module.Basis (Fin n) ℝ (TangentSpace J y))
-    (i : Fin m) :
-    (productTangentBasis I J (b.unitsSMul (Function.update 1 i (-1))) c).orientation
-      = -(productTangentBasis I J b c).orientation := by
-  have hbp : (b.unitsSMul (Function.update 1 i (-1))).prod c
-      = (b.prod c).unitsSMul (Function.update 1 (Sum.inl i) (-1)) := by
-    ext j <;> cases j <;>
-      simp only [Module.Basis.unitsSMul_apply, Module.Basis.prod_apply, Function.update_apply,
-        Sum.elim_inl, Sum.elim_inr] <;>
-      (split_ifs <;> simp_all [Module.Basis.unitsSMul_apply, Units.smul_def])
-  rw [productTangentBasis_orientation_eq, productTangentBasis_orientation_eq, hbp,
-    Module.Basis.orientation_reindex, Module.Basis.orientation_reindex,
-    Module.Basis.orientation_neg_single, Orientation.reindex_neg]
-  rfl
-
-theorem productOrientation_opposite_left {E E' H H' M N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
-    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
-    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
-    [IsManifold I ∞ M] [IsManifold J ∞ N] {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
-    (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
-    (DifferentialGeometry.productOrientation I J hm hn oM oN).opposite
-      = DifferentialGeometry.productOrientation I J hm hn oM.opposite oN := by
-  refine productOrientation_unique I J hm hn oM.opposite oN
-    (DifferentialGeometry.productOrientation I J hm hn oM oN).opposite ?_
-  intro x y b c hb hc
-  have hb1 : (b.unitsSMul (Function.update 1 (⟨0, hm⟩ : Fin m) (-1))).orientation
-      = oM.orientation x := by
-    rw [Module.Basis.orientation_neg_single, hb, ManifoldOrientation.opposite_orientation]
-    exact neg_neg (oM.orientation x)
-  have hchar := productOrientation_characterization I J hm hn oM oN x y
-    (b.unitsSMul (Function.update 1 (⟨0, hm⟩ : Fin m) (-1))) c hb1 hc
-  rw [ManifoldOrientation.opposite_orientation, ← hchar,
-    productTangentBasis_orientation_neg_left b c ⟨0, hm⟩]
-  exact (neg_neg ((productTangentBasis I J b c).orientation)).symm
-
-theorem productOrientation_opposite_opposite {E E' H H' M N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
-    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
-    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
-    [IsManifold I ∞ M] [IsManifold J ∞ N] {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
-    (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
-    DifferentialGeometry.productOrientation I J hm hn oM.opposite oN.opposite
-      = DifferentialGeometry.productOrientation I J hm hn oM oN := by
-  rw [← productOrientation_opposite_right, ← productOrientation_opposite_left,
-    ManifoldOrientation.opposite_opposite]
 
 def sector : Set ℂ := {w | 0 < w.re + w.im ∧ 0 < w.im - w.re}
 
 def sectorBox : Set (ℝ × ℝ) := Ioo (-1 : ℝ) 1 ×ˢ Icc (1 / 2 : ℝ) 3
-
-theorem sqrt_sq_add_one_pos (a : ℝ) : 0 < Real.sqrt (a ^ 2 + 1) :=
-  Real.sqrt_pos.mpr (by positivity)
-
-theorem sq_sqrt_sq_add_one (a : ℝ) : Real.sqrt (a ^ 2 + 1) ^ 2 = a ^ 2 + 1 :=
-  Real.sq_sqrt (by positivity)
-
-theorem norm_sq_eq (w : ℂ) : ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
-  ring
 
 def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
   toFun w := ⟨(w.1.re / w.1.im, ‖w.1‖), by
@@ -306,28 +346,26 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
       linarith⟩
   invFun p := ⟨⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1), p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩, by
     obtain ⟨⟨h1, h2⟩, h3, h4⟩ := p.2
-    have hs := sqrt_sq_add_one_pos p.1.1
+    have hs : 0 < Real.sqrt (p.1.1 ^ 2 + 1) := Real.sqrt_pos.mpr (by positivity)
     have hr : 0 < p.1.2 := by linarith
     have hn : ‖(⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)‖ = p.1.2 := by
-      have h := norm_sq_eq (⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
+      have h := DifferentialGeometry.Geometry.sq_norm_complex (⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)
       simp only at h
       have e : (p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 +
           (p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 = p.1.2 ^ 2 := by
-        rw [div_pow, div_pow, sq_sqrt_sq_add_one]
+        rw [div_pow, div_pow, Real.sq_sqrt (by positivity)]
         field_simp
       rw [e] at h
       exact (pow_left_inj₀ (norm_nonneg _) hr.le two_ne_zero).mp h
     refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
     · change 0 < p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1) + p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)
-      rw [← add_div]
-      apply div_pos _ hs
-      nlinarith
+      rw [← add_div, show p.1.2 * p.1.1 + p.1.2 = p.1.2 * (p.1.1 + 1) by ring]
+      exact div_pos (mul_pos hr (by linarith)) hs
     · change 0 < p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1) - p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1)
-      rw [← sub_div]
-      apply div_pos _ hs
-      nlinarith
+      rw [← sub_div, show p.1.2 - p.1.2 * p.1.1 = p.1.2 * (1 - p.1.1) by ring]
+      exact div_pos (mul_pos hr (by linarith)) hs
     · rw [hn]
       exact h3
     · rw [hn]
@@ -338,7 +376,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
     have hs : Real.sqrt ((w.1.re / w.1.im) ^ 2 + 1) = ‖w.1‖ / w.1.im := by
       rw [Real.sqrt_eq_iff_mul_self_eq (by positivity) (div_nonneg (norm_nonneg _) him.le)]
       field_simp
-      rw [norm_sq_eq]
+      rw [DifferentialGeometry.Geometry.sq_norm_complex]
     have hn : 0 < ‖w.1‖ := by linarith [h3]
     apply Subtype.ext
     apply Complex.ext
@@ -350,16 +388,16 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
       field_simp
   right_inv p := by
     obtain ⟨⟨h1, h2⟩, h3, h4⟩ := p.2
-    have hs := sqrt_sq_add_one_pos p.1.1
+    have hs : 0 < Real.sqrt (p.1.1 ^ 2 + 1) := Real.sqrt_pos.mpr (by positivity)
     have hr : 0 < p.1.2 := by linarith
     have hn : ‖(⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)‖ = p.1.2 := by
-      have h := norm_sq_eq (⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
+      have h := DifferentialGeometry.Geometry.sq_norm_complex (⟨p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1),
         p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)⟩ : ℂ)
       simp only at h
       have e : (p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 +
           (p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1)) ^ 2 = p.1.2 ^ 2 := by
-        rw [div_pow, div_pow, sq_sqrt_sq_add_one]
+        rw [div_pow, div_pow, Real.sq_sqrt (by positivity)]
         field_simp
       rw [e] at h
       exact (pow_left_inj₀ (norm_nonneg _) hr.le two_ne_zero).mp h
@@ -383,7 +421,7 @@ def sectorHomeomorph : ↥(sector ∩ annulus) ≃ₜ ↥sectorBox where
     have hsq : Continuous fun p : ↥sectorBox => Real.sqrt (p.1.1 ^ 2 + 1) :=
       ((hu.pow 2).add continuous_const).sqrt
     have hne : ∀ p : ↥sectorBox, Real.sqrt (p.1.1 ^ 2 + 1) ≠ 0 := fun p =>
-      (sqrt_sq_add_one_pos _).ne'
+      (Real.sqrt_pos.mpr (by positivity)).ne'
     have hc : Continuous fun p : ↥sectorBox =>
         ((p.1.2 * p.1.1 / Real.sqrt (p.1.1 ^ 2 + 1) : ℝ) : ℂ) +
           ((p.1.2 / Real.sqrt (p.1.1 ^ 2 + 1) : ℝ) : ℂ) * Complex.I :=
@@ -436,7 +474,7 @@ def seamCutoff (x : annulusSurface.{u}.Carrier) : ℝ :=
   Real.smoothTransition (-cosAnn x + 1 / 2)
 
 theorem contMDiff_seamCutoff :
-    ContMDiff (SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℝ) ∞ seamCutoff.{u} := by
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind) 𝓘(ℝ, ℝ) ∞ seamCutoff.{u} := by
   intro x
   have hw := ne_zero_of_mem_annulus (annEmb_mem x)
   have hg : ContDiffAt ℝ ∞ (fun w : ℂ => -(w.re / ‖w‖) + 1 / 2) (annEmb x) :=
@@ -449,19 +487,31 @@ theorem half_lt_cosAnn {x : annulusSurface.{u}.Carrier} (h1 : |(annEmb x).im| �
     (h2 : 0 < (annEmb x).re) : 1 / 2 < cosAnn x := by
   have hn := norm_pos_of_mem_annulus (annEmb_mem x)
   rw [cosAnn, lt_div_iff₀ hn]
-  have hsq := norm_sq_eq (annEmb x)
+  have hsq := DifferentialGeometry.Geometry.sq_norm_complex (annEmb x)
   have h3 : (annEmb x).im ^ 2 ≤ (annEmb x).re ^ 2 := by
-    nlinarith [abs_nonneg (annEmb x).im, sq_abs (annEmb x).im]
-  nlinarith
+    have h := pow_le_pow_left₀ (abs_nonneg (annEmb x).im) h1 2
+    simpa only [pow_two, abs_mul_abs_self] using h
+  have h4 : ‖annEmb x‖ ^ 2 < (2 * (annEmb x).re) ^ 2 := by
+    rw [hsq, mul_pow, show (2 : ℝ) ^ 2 = 4 by norm_num]
+    linarith [h3, pow_pos h2 2]
+  have h5 : ‖annEmb x‖ < 2 * (annEmb x).re :=
+    (sq_lt_sq₀ (norm_nonneg (annEmb x)) (by linarith : (0 : ℝ) ≤ 2 * (annEmb x).re)).mp h4
+  linarith
 
 theorem cosAnn_lt_neg_half {x : annulusSurface.{u}.Carrier}
     (h1 : |(annEmb x).im| ≤ -(annEmb x).re) (h2 : (annEmb x).re < 0) : cosAnn x < -(1 / 2) := by
   have hn := norm_pos_of_mem_annulus (annEmb_mem x)
   rw [cosAnn, div_lt_iff₀ hn]
-  have hsq := norm_sq_eq (annEmb x)
+  have hsq := DifferentialGeometry.Geometry.sq_norm_complex (annEmb x)
   have h3 : (annEmb x).im ^ 2 ≤ (annEmb x).re ^ 2 := by
-    nlinarith [abs_nonneg (annEmb x).im, sq_abs (annEmb x).im]
-  nlinarith
+    have h := pow_le_pow_left₀ (abs_nonneg (annEmb x).im) h1 2
+    simpa only [pow_two, abs_mul_abs_self, neg_mul_neg] using h
+  have h4 : ‖annEmb x‖ ^ 2 < (2 * (-(annEmb x).re)) ^ 2 := by
+    rw [show (2 * (-(annEmb x).re)) ^ 2 = 4 * (annEmb x).re ^ 2 by ring, hsq]
+    linarith [h3, sq_pos_of_ne_zero (ne_of_lt h2)]
+  have h5 : ‖annEmb x‖ < 2 * (-(annEmb x).re) :=
+    (sq_lt_sq₀ (norm_nonneg (annEmb x)) (by linarith : (0 : ℝ) ≤ 2 * (-(annEmb x).re))).mp h4
+  linarith
 
 theorem seamCutoff_eq_zero {x : annulusSurface.{u}.Carrier} (h : 1 / 2 ≤ cosAnn x) :
     seamCutoff x = 0 :=
@@ -508,11 +558,11 @@ theorem deck_factor_pos (x : annulusSurface.{u}.Carrier) :
 
 theorem re_annEmb_annDeck (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x)).re = -((7 / 2 - ‖annEmb x‖) / ‖annEmb x‖ * (annEmb x).re) := by
-  rw [annEmb_annDeck, deck, Complex.neg_re, Complex.smul_re, smul_eq_mul]
+  rw [annEmb_annDeck, PlanarBundleMobiusCover.deck, Complex.neg_re, Complex.smul_re, smul_eq_mul]
 
 theorem im_annEmb_annDeck (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x)).im = -((7 / 2 - ‖annEmb x‖) / ‖annEmb x‖ * (annEmb x).im) := by
-  rw [annEmb_annDeck, deck, Complex.neg_im, Complex.smul_im, smul_eq_mul]
+  rw [annEmb_annDeck, PlanarBundleMobiusCover.deck, Complex.neg_im, Complex.smul_im, smul_eq_mul]
 
 theorem re_ne_zero_of_im_eq_zero {x : annulusSurface.{u}.Carrier} (h : (annEmb x).im = 0) :
     (annEmb x).re ≠ 0 := by
@@ -567,12 +617,22 @@ theorem seamZone_right {x : annulusSurface.{u}.Carrier} (hx : x ∈ seamZone.{u}
     linarith
   · refine (cosAnn_lt_neg_half ?_ ?_).le
     · rw [hre, him, abs_le]
-      constructor <;> nlinarith
-    · rw [hre]
-      nlinarith
+      have hA : k * (annEmb x).im ≤ k * (annEmb x).re :=
+        mul_le_mul_of_nonneg_left hi.2.le hk.le
+      have hB : -(k * (annEmb x).re) ≤ k * (annEmb x).im := by
+        have h := mul_lt_mul_of_pos_left hi.1 hk
+        rw [mul_neg] at h
+        exact h.le
+      constructor
+      · simpa only [neg_neg] using neg_le_neg hA
+      · simpa only [neg_neg] using neg_le_neg hB
+    · have hkr : 0 < k * (annEmb x).re := mul_pos hk hr
+      rw [hre]
+      linarith
   · change 0 < (annEmb (annDeck x)).im - (annEmb (annDeck x)).re
     rw [hre, him]
-    nlinarith
+    have hA : k * (annEmb x).im < k * (annEmb x).re := mul_lt_mul_of_pos_left hi.2 hk
+    linarith
 
 theorem seamZone_left {x : annulusSurface.{u}.Carrier} (hx : x ∈ seamZone.{u})
     (hr : (annEmb x).re < 0) :
@@ -592,12 +652,24 @@ theorem seamZone_left {x : annulusSurface.{u}.Carrier} (hx : x ∈ seamZone.{u})
     linarith
   · refine (half_lt_cosAnn ?_ ?_).le
     · rw [hre, him, abs_le]
-      constructor <;> nlinarith
-    · rw [hre]
-      nlinarith
+      have hi1 : (annEmb x).re < (annEmb x).im := by linarith [hi.1]
+      have hC : k * (annEmb x).re < k * (annEmb x).im := mul_lt_mul_of_pos_left hi1 hk
+      have hD : k * (annEmb x).im < -(k * (annEmb x).re) := by
+        have h := mul_lt_mul_of_pos_left hi.2 hk
+        rwa [mul_neg] at h
+      constructor
+      · simpa only [neg_neg] using neg_le_neg hD.le
+      · simpa only [neg_neg] using neg_le_neg hC.le
+    · have hkr : 0 < -(k * (annEmb x).re) := by
+        simpa only [mul_neg] using mul_pos hk (neg_pos.mpr hr)
+      rw [hre]
+      linarith
   · change 0 < (annEmb (annDeck x)).re + (annEmb (annDeck x)).im
     rw [hre, him]
-    nlinarith
+    have hD : k * (annEmb x).im < -(k * (annEmb x).re) := by
+      have h := mul_lt_mul_of_pos_left hi.2 hk
+      rwa [mul_neg] at h
+    linarith
 
 theorem im_annDeck_neg_iff (x : annulusSurface.{u}.Carrier) :
     (annEmb (annDeck x)).im < 0 ↔ 0 < (annEmb x).im := by
@@ -610,19 +682,18 @@ theorem im_annDeck_eq_zero_iff (x : annulusSurface.{u}.Carrier) :
   rw [im_annEmb_annDeck, neg_eq_zero, mul_eq_zero]
   exact ⟨fun h => h.resolve_left (deck_factor_pos x).ne', Or.inr⟩
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {E : F.base.Carrier → EuclideanSpace ℝ (Fin 3)}
-  (hE : Manifold.IsSmoothEmbedding (SurfaceModel.model F.base.kind)
+  (hE : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind)
     𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ E) (hrange : range E = mobiusModel)
 
 theorem exists_pullProduct :
     ∃ Φ : (⊤ : TopologicalSpace.Opens (pullCarrier F hE hrange).Carrier) ≃ₘ⟮
-        (pullCarrier F hE hrange).model, (SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)⟯
+        (pullCarrier F hE hrange).model, (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)⟯
         annulusSurface.{u}.Carrier × Circle,
       ∀ x, (Φ x).1 = (pullFibration F hE hrange).projection x :=
   circleBundlesOverPlanarBases_planar (pullCarrier F hE hrange) ⊤ (pullFibration F hE hrange) 2
     (by simp) annulusPlanarBase.{u} (Diffeomorph.refl _ _ ∞)
-
 
 def deckP (q : (pullCarrier F hE hrange).Carrier) : (pullCarrier F hE hrange).Carrier :=
   ⟨(annDeck q.val.1, q.val.2), (cover_annDeck hE hrange q.val.1).trans q.2⟩
@@ -648,7 +719,7 @@ theorem contMDiff_deckP :
 theorem bijective_mfderiv_pullProj (q : (pullCarrier F hE hrange).Carrier) :
     Function.Bijective (mfderiv (pullCarrier F hE hrange).model C.model
       (fun q : (pullCarrier F hE hrange).Carrier => pullProj F hrange q) q) := by
-  have h := bijective_mfderiv_of_isLocalHomeomorph (I := C.model)
+  have h := DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_coveringChartedSpace (I := C.model)
     (isLocalHomeomorph_pullProj F hE hrange) q
   exact h
 
@@ -667,7 +738,7 @@ theorem orientation_map_pullDiff (q : (pullCarrier F hE hrange).Carrier) :
   have h := Manifold.orientation_map_manifoldOrientationPullback C.model C.model
     (finrank_euclideanSpace_fin) (pullProj F hrange)
     (Manifold.covering_projection_contMDiff (isLocalHomeomorph_pullProj F hE hrange) C.model)
-    (bijective_mfderiv_of_isLocalHomeomorph (isLocalHomeomorph_pullProj F hE hrange))
+    (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_coveringChartedSpace (isLocalHomeomorph_pullProj F hE hrange))
     C.orientation q
   exact h
 
@@ -691,7 +762,7 @@ theorem orientation_map_deckP (q : (pullCarrier F hE hrange).Carrier) :
       (pullDiff F hE hrange (deckP F hE hrange q)).symm)
       ((pullCarrier F hE hrange).orientation.orientation q) =
         (pullCarrier F hE hrange).orientation.orientation (deckP F hE hrange q) := by
-  have e1 := orientation_map_trans_fin (pullDiff F hE hrange q)
+  have e1 := DifferentialGeometry.orientation_map_trans (pullDiff F hE hrange q)
     (pullDiff F hE hrange (deckP F hE hrange q)).symm
     ((pullCarrier F hE hrange).orientation.orientation q)
   have e2 := congrArg (Orientation.map (Fin 3) (pullDiff F hE hrange (deckP F hE hrange q)).symm)
@@ -699,7 +770,7 @@ theorem orientation_map_deckP (q : (pullCarrier F hE hrange).Carrier) :
   have e3 := orientation_map_pullDiff F hE hrange (deckP F hE hrange q)
   have e4 := congrArg (Orientation.map (Fin 3) (pullDiff F hE hrange (deckP F hE hrange q)).symm)
     e3
-  have e5 := orientation_map_trans_fin (pullDiff F hE hrange (deckP F hE hrange q))
+  have e5 := DifferentialGeometry.orientation_map_trans (pullDiff F hE hrange (deckP F hE hrange q))
     (pullDiff F hE hrange (deckP F hE hrange q)).symm
     ((pullCarrier F hE hrange).orientation.orientation (deckP F hE hrange q))
   rw [LinearEquiv.self_trans_symm, Orientation.map_refl] at e5
@@ -764,8 +835,8 @@ def twistCoord (τ : FibreCoordinate (pullFibration F hE hrange) ⊤) :
     (by
       intro q
       refine ((contMDiff_deckT F hE hrange) _).comp q ?_
-      have hp : ContMDiff ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
-          ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞
+      have hp : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+          ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞
           (fun q : (⊤ : TopologicalSpace.Opens annulusSurface.{u}.Carrier) × Circle =>
             (annDeck q.1.val, q.2⁻¹)) :=
         (contMDiff_annDeck.comp (contMDiff_subtype_val.comp contMDiff_fst)).prodMk
@@ -795,20 +866,20 @@ theorem twistCoord_symmFn (τ : FibreCoordinate (pullFibration F hE hrange) ⊤)
   rfl
 
 def deckProd : (annulusSurface.{u}.Carrier × Circle) ≃ₘ⟮
-    (SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1),
-    (SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)⟯
+    (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1),
+    (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)⟯
     (annulusSurface.{u}.Carrier × Circle) :=
   annDeckDiffeo.prodCongr circleInvDiffeo
 
 theorem deckProd_preservesOrientation :
     deckProd.{u}.preservesOrientation
-      (DifferentialGeometry.productOrientation (SurfaceModel.model annulusSurface.{u}.kind)
+      (DifferentialGeometry.productOrientation (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
         (𝓡 1) (by norm_num) le_rfl annOrientation circleOrientation)
-      (DifferentialGeometry.productOrientation (SurfaceModel.model annulusSurface.{u}.kind)
+      (DifferentialGeometry.productOrientation (Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind)
         (𝓡 1) (by norm_num) le_rfl annOrientation circleOrientation) := by
   have h := Diffeomorph.prodCongr_preservesOrientation (by norm_num) le_rfl annDeckDiffeo.{u}
     circleInvDiffeo annDeckDiffeo_reverses circleInvDiffeo_preservesOrientation
-  rw [productOrientation_opposite_opposite] at h
+  rw [DifferentialGeometry.productOrientation_opposite_opposite] at h
   exact h
 
 theorem twistCoord_isPositive (τ : FibreCoordinate (pullFibration F hE hrange) ⊤)
@@ -821,18 +892,18 @@ theorem twistCoord_isPositive (τ : FibreCoordinate (pullFibration F hE hrange) 
   let y' : TopologicalSpace.Opens.comap (pullFibration F hE hrange).projection ⊤ := ⟨y, trivial⟩
   let L₁ := (τ.toDiffeo.mfderivToContinuousLinearEquiv (by simp) y').toLinearEquiv
   have hL₁ : ∀ v, L₁ v = mfderiv (pullCarrier F hE hrange).model
-      ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+      ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
       (fun z => ((pullFibration F hE hrange).projection z, τ.angle z)) y v :=
     fun v => τ.mfderiv_toDiffeo_apply y' v
   let p := ((pullFibration F hE hrange).projection y, τ.angle y)
   let A₃ := (deckProd.{u}.mfderivToContinuousLinearEquiv (by simp) p).toLinearEquiv
   have hg₁ : MDifferentiableAt (pullCarrier F hE hrange).model
-      ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+      ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
       (fun z => ((pullFibration F hE hrange).projection z, τ.angle z)) y :=
     ((pullFibration F hE hrange).smooth.mdifferentiableAt (by simp)).prodMk
       (((τ.contMDiffOn_angle _ trivial).contMDiffAt (by simp)).mdifferentiableAt (by simp))
-  have hK : MDifferentiableAt ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
-      ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) deckProd.{u} p :=
+  have hK : MDifferentiableAt ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+      ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) deckProd.{u} p :=
     (deckProd.{u}.contMDiff.mdifferentiable (by simp)) p
   have hdT : MDifferentiableAt (pullCarrier F hE hrange).model (pullCarrier F hE hrange).model
       (deckT F hE hrange) x := ((contMDiff_deckT F hE hrange).mdifferentiable (by simp)) x
@@ -855,7 +926,7 @@ theorem twistCoord_isPositive (τ : FibreCoordinate (pullFibration F hE hrange) 
     have h1 := (mfderiv_deckT_apply F hE hrange x v).trans
       (mfderiv_deckP_apply F hE hrange x.val v)
     exact (DFunLike.congr_arg (mfderiv (pullCarrier F hE hrange).model
-      ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
+      ((Geometrization.GraphPresentation.SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1))
       (fun z => ((pullFibration F hE hrange).projection z, τ.angle z)) y) h1).trans
         (hL₁ (A₁ v)).symm
   subst hLeq
@@ -870,8 +941,8 @@ theorem twistCoord_isPositive (τ : FibreCoordinate (pullFibration F hE hrange) 
     exact Prod.ext (annDeck_annDeck _) rfl
   have e3 := deckProd_preservesOrientation.{u} p
   rw [hp] at e3
-  refine (orientation_map_trans_fin A₁ (L₁.trans A₃) _).trans ?_
-  refine (orientation_map_trans_fin L₁ A₃ _).trans ?_
+  refine (DifferentialGeometry.orientation_map_trans A₁ (L₁.trans A₃) _).trans ?_
+  refine (DifferentialGeometry.orientation_map_trans L₁ A₃ _).trans ?_
   exact (congrArg (Orientation.map (Fin 3) A₃) ((congrArg (Orientation.map (Fin 3) L₁) e1).trans
     e2)).trans e3
 
@@ -898,7 +969,11 @@ theorem exists_positive_pullCoord :
       (fun x _ => by
         change Φ.symm ((pullFibration F hE hrange).projection x, (Φ x).2) = x
         rw [← hΦ x, Prod.mk.eta, Diffeomorph.symm_apply_apply])
-  obtain ⟨τ, hτ, -⟩ := τ₀.exists_isPositive (annOrientation.restrictOpen ⊤)
+  obtain ⟨τ, hτ, -⟩ := @FibreCoordinate.exists_isPositive _ _ _ ⊤
+    (isConnected_iff_connectedSpace.mp (by
+      rw [TopologicalSpace.Opens.coe_top]
+      exact isConnected_univ))
+    τ₀ (annOrientation.restrictOpen ⊤)
   exact ⟨τ, hτ⟩
 
 theorem exists_upperCoord (τ : FibreCoordinate (pullFibration F hE hrange) ⊤)
@@ -920,6 +995,6 @@ theorem exists_upperCoord (τ : FibreCoordinate (pullFibration F hE hrange) ⊤)
       FibreCoordinate.symmFn_of_mem _ hl, FibreCoordinate.symm_restrict,
       FibreCoordinate.symmFn_of_mem _ (TopologicalSpace.Opens.mem_top w)]
 
-end MobiusCover
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

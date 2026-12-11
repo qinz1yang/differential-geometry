@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Homology.QuasiIso
-import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Topology.Homotopy.Contractible
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Homology.QuasiIso
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Topology.Homotopy.Contractible
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex
 
@@ -11,14 +15,9 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology
 
 abbrev integerCoefficients : ModuleCat.{u} ℤ := ModuleCat.of ℤ (ULift.{u} ℤ)
-
-example : Abelian (ModuleCat.{u} ℤ) := inferInstance
-example : HasCoproducts.{u} (ModuleCat.{u} ℤ) := inferInstance
-example : CategoryWithHomology (ModuleCat.{u} ℤ) := inferInstance
-instance : TopCat.toSSet.{u}.PreservesMonomorphisms := inferInstance
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -29,9 +28,6 @@ abbrev singularChains (X : TopCat.{u}) : ChainComplex (ModuleCat.{u} ℤ) ℕ :=
 
 abbrev singularHomology (X : TopCat.{u}) (n : ℕ) : ModuleCat.{u} ℤ :=
   ((singularHomologyFunctor (ModuleCat.{u} ℤ) n).obj R).obj X
-
-example (X : TopCat.{u}) (n : ℕ) : singularHomology R X n = (singularChains R X).homology n := rfl
-example (X : TopCat.{u}) : singularChains R X = (TopCat.toSSet.obj X).chainComplex R := rfl
 
 def incl (X : TopCat.{u}) (A : Set X) : TopCat.of A ⟶ X :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
@@ -61,15 +57,8 @@ def pair (X : TopCat.{u}) (A : Set X) : SSetPair.{u} :=
 abbrev relativeHomology (X : TopCat.{u}) (A : Set X) (n : ℕ) : ModuleCat.{u} ℤ :=
   (pair X A).homology R n
 
-example (X : TopCat.{u}) (A : Set X) (n : ℕ) : (pair X A).right.homology R n = singularHomology R X n := rfl
-example (X : TopCat.{u}) (A : Set X) (n : ℕ) :
-    (pair X A).left.homology R n = singularHomology R (TopCat.of A) n := rfl
-
 abbrev inclMap (X : TopCat.{u}) (A : Set X) (n : ℕ) : singularHomology R (TopCat.of A) n ⟶ singularHomology R X n :=
   SSet.homologyMap (pair X A).hom R n
-
-example (X : TopCat.{u}) (A : Set X) (n : ℕ) :
-    inclMap R X A n = homologyMap ((singularChainFunctor R).map (incl X A)) n := rfl
 
 abbrev relπ (X : TopCat.{u}) (A : Set X) (n : ℕ) : singularHomology R X n ⟶ relativeHomology R X A n :=
   (pair X A).homologyπ R n
@@ -137,4 +126,4 @@ theorem isZero_of_contractible (X : Type u) [TopologicalSpace X] [ContractibleSp
   have h2 : singularHomology R (TopCat.of X) n ≅ singularHomology R (TopCat.of PUnit.{u + 1}) n := homologyIso R e' n
   exact h1.of_iso h2
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology

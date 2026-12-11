@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X : Type*} [mX : MetricSpace X] {p : X} {C L s δ c : ℝ}
 
@@ -110,7 +114,6 @@ noncomputable def recenterRescaleInterval (hC : 0 ≤ C)
     obtain ⟨x, hx, hd⟩ := hcover y hyr
     exact (infDist_le_dist_of_mem (show F x ∈ F '' ball a δ⁻¹ from ⟨x, hx, rfl⟩)).trans hd
 
-
 theorem recenterRescaleInterval_apply (hC : 0 ≤ C)
     (f : KleinerLottApprox p (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
     (a : X) (hc : 0 < c) (hδ : 0 < δ) (hδone : δ < 1)
@@ -175,4 +178,4 @@ theorem exists_recenterRescaleInterval_strict (hC : 0 ≤ C)
   let : MetricSpace X := mX.rescale c hc
   exact ⟨L, hL, hLH, rfl, g, g.basepoint, hg⟩
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

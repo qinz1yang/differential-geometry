@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.FirstExit
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
+
+public section
 
 open Set MeasureTheory
 
@@ -138,7 +142,6 @@ theorem mapsTo_image_closedBall_of_integral_bound_of_mem_Icc (e : OpenPartialHom
   rcases le_total x t with hxt | htx
   · exact hfwd ⟨hxt, ht.2⟩
   · simpa only [neg_neg] using hbwd ⟨neg_le_neg htx, neg_le_neg ht.1⟩
-
 
 theorem mapsTo_image_closedBall_of_integral_bound (e : OpenPartialHomeomorph X E)
     {γ : ℝ → X} {a b R : ℝ} {v : ℝ → ℝ} (hab : a ≤ b) (hR : 0 < R)

@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Covering.Section
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Topology.Covering.Section
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -115,16 +119,13 @@ theorem reorientedParity_eq_false (i j : ι) (x : B)
 
 end Coorientation
 
-theorem isCoveringMap_proj : IsCoveringMap C.toFiberBundleCore.proj := by
-  exact FiberBundle.isCoveringMap
-
 theorem exists_continuous_section
     [SimplyConnectedSpace B] [LocallyPathConnectedSpace B]
     (b₀ : B) (side₀ : Bool) :
     ∃ s : C(B, C.toFiberBundleCore.TotalSpace),
       Function.RightInverse s C.toFiberBundleCore.proj := by
   exact exists_continuous_section_of_isCoveringMap_of_simplyConnected
-    C.isCoveringMap_proj b₀ ⟨b₀, side₀⟩ rfl
+    FiberBundle.isCoveringMap b₀ ⟨b₀, side₀⟩ rfl
 
 theorem nonempty_coorientation
     [SimplyConnectedSpace B] [LocallyPathConnectedSpace B]

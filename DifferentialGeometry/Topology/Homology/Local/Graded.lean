@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.Local.Manifold
-import DifferentialGeometry.Topology.Homology.Relative.Reduced
-import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
-import DifferentialGeometry.Topology.LocalDegree.SphereVanishing
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Manifold
+public import DifferentialGeometry.Topology.Homology.Relative.Reduced
+public import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
+public import DifferentialGeometry.Topology.LocalDegree.SphereVanishing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,13 +16,20 @@ namespace DifferentialGeometry.Homology
 
 variable {k : Type} [Ring k] (R : ModuleCat k)
 
-def localEuclideanSphereHomologyIso (n q : ℕ) :
+def relativeHomologyEuclideanSphereIso (n q : ℕ) :
     relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin n)))
       ({0}ᶜ : Set (EuclideanSpace ℝ (Fin n))) R (q + 1) ≅
         reducedSingularHomology R
           (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin n)) 1)) q :=
   relativeReducedConnectingIso _ _ R q ≪≫
     reducedSingularHomologyIso R (puncturedSpaceSphereHomotopyEquiv _) q
+
+def localEuclideanSphereHomologyIso (n q : ℕ) :
+    relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin n)))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin n))) R (q + 1) ≅
+        reducedSingularHomology R
+          (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin n)) 1)) q :=
+  relativeHomologyEuclideanSphereIso R n q
 
 theorem isZero_localEuclidean_succ (n q : ℕ) (h : q + 1 ≠ n) :
     IsZero (relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin n)))
@@ -27,7 +38,6 @@ theorem isZero_localEuclidean_succ (n q : ℕ) (h : q + 1 ≠ n) :
   cases n with
   | zero => exact isZero_reducedSingularHomology_of_isEmpty R _ q
   | succ n => exact DifferentialGeometry.LocalDegree.isZero_euclideanSphere_reducedHomology R n q (by omega)
-
 
 theorem isZero_localEuclidean_of_gt (n q : ℕ) (h : n < q) :
     IsZero (relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin n)))
@@ -43,7 +53,6 @@ theorem not_isZero_localEuclidean_top (n : ℕ) :
   have := ModuleCat.isZero_iff_subsingleton.mp hz
   exact DifferentialGeometry.LocalDegree.euclideanSphereTopGenerator_ne_zero n
     (Subsingleton.elim _ _)
-
 
 theorem isZero_localEuclidean_at_of_gt (n q : ℕ) (p : EuclideanSpace ℝ (Fin n)) (h : n < q) :
     IsZero (relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin n)))
@@ -64,7 +73,6 @@ theorem isZero_localEuclidean_at_succ (n q : ℕ) (p : EuclideanSpace ℝ (Fin n
     (Y := TopCat.of (EuclideanSpace ℝ (Fin n))) e p (mem_univ p) R (q + 1)
   rw [he] at hi
   exact (isZero_localEuclidean_succ R n q h).of_iso hi
-
 
 theorem not_isZero_localEuclidean_at_top (n : ℕ) (p : EuclideanSpace ℝ (Fin (n + 1))) :
     ¬IsZero (relativeHomology (TopCat.of (EuclideanSpace ℝ (Fin (n + 1))))

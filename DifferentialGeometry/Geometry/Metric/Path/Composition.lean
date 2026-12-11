@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+
+public section
 
 set_option autoImplicit false
 

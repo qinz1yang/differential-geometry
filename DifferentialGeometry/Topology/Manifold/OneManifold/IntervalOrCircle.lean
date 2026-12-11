@@ -1,14 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.Interval
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+module
 
-/-!
-# The dichotomy for compact connected one-manifolds modelled on the half-line
+public import DifferentialGeometry.Topology.Manifold.OneManifold.Interval
 
-A compact connected smooth one-manifold modelled on `EuclideanHalfSpace 1` is diffeomorphic to
-`[0, 1]` (nonempty boundary, `nonempty_diffeomorph_Icc_of_boundary_nonempty`) or to the circle
-(empty boundary: re-chart by interior charts, `interiorChartedSpace`, and apply
-`nonempty_circle_diffeomorph_of_finrank_eq_one`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -37,8 +31,6 @@ theorem nonempty_diffeomorph_Icc_or_circle [ConnectedSpace M] :
   · exact Or.inr (nonempty_circle_diffeomorph_of_boundary_eq_empty h)
   · exact Or.inl (nonempty_diffeomorph_Icc_of_boundary_nonempty h)
 
-/-- Every clopen connected open subset (e.g. a connected component) of a compact smooth
-one-manifold with boundary is a closed interval or a circle. -/
 theorem nonempty_diffeomorph_Icc_or_circle_of_isClosed (U : TopologicalSpace.Opens M)
     (hU : IsClosed (U : Set M)) (hconn : IsConnected (U : Set M)) :
     Nonempty (U ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨ Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ U) := by
@@ -71,22 +63,16 @@ instance : LocallyConnectedSpace (EuclideanHalfSpace 1) := by
   exact convex_halfSpace_ge (f := fun z : EuclideanSpace ℝ (Fin 1) => z 0)
     ⟨fun _ _ => rfl, fun _ _ => rfl⟩ 0
 
-omit [IsManifold (𝓡∂ 1) ∞ M] [CompactSpace M] [T2Space M] in
-theorem isOpen_connectedComponent_of_oneManifold (x : M) : IsOpen (connectedComponent x) := by
-  have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) M
-  exact isOpen_connectedComponent
-
 omit [IsManifold (𝓡∂ 1) ∞ M] [T2Space M] in
 theorem finite_connectedComponents_of_oneManifold : Finite (ConnectedComponents M) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) M
   infer_instance
 
-/-- The connected component of a point, as an open subset. -/
 def componentOpens (x : M) : TopologicalSpace.Opens M :=
-  ⟨connectedComponent x, isOpen_connectedComponent_of_oneManifold x⟩
+  ⟨connectedComponent x, by
+    have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) M
+    exact isOpen_connectedComponent⟩
 
-/-- **Compact one-manifolds with boundary, all components.** A compact smooth one-manifold with
-boundary has finitely many components, and each is a closed interval or a circle. -/
 theorem finite_connectedComponents_and_Icc_or_circle :
     Finite (ConnectedComponents M) ∧ ∀ x : M,
       Nonempty (componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨

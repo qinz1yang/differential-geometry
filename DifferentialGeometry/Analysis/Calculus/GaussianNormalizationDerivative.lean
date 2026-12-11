@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.Ring
+module
 
-namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.Ring
+
+public section
+
+namespace DifferentialGeometry.Analysis.Calculus
 
 theorem hasDerivAt_gaussian_normalization (n : ℝ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt
@@ -16,4 +20,4 @@ theorem hasDerivAt_gaussian_normalization (n : ℝ) {t : ℝ} (ht : 0 < t) :
   simp only [div_eq_mul_inv, mul_inv_rev]
   ring
 
-end DifferentialGeometry.Analysis.Parabolic.Euclidean
+end DifferentialGeometry.Analysis.Calculus

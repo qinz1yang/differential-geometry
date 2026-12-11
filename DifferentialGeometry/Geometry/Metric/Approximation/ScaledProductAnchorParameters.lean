@@ -1,28 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchorParameters
-import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
+module
 
-/-!
-# Long product anchors at an arbitrary scale (metric part of LFR19)
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductAnchorParameters
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
 
-The unit-scale anchor calculation `exists_uniform_product_anchor_parameters` (LC78, metric part)
-is transported to scale `L > 0`: the source and the factor are rescaled by `L⁻¹`
-(`KleinerLottApprox.recenterRescaleRealProduct`), the real coordinate becomes `u / L`, and the
-comparison cosines in curvature `-ν²` of the rescaled sides are the comparison cosines in
-curvature `-(ν / L)²` of the original sides. The anchors are produced here: they are lifts of
-`(± s L, y₀)` through the supplied approximation.
--/
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
-/-- Comparison cosines are invariant under a common rescaling of the sides and the inverse
-rescaling of the curvature parameter. -/
 theorem hyperbolicComparisonCosine_mul_sides (k c a b d : ℝ) :
     hyperbolicComparisonCosine k (c * a) (c * b) (c * d) =
       hyperbolicComparisonCosine (k * c) a b d := by
@@ -58,17 +49,12 @@ private theorem scaled_parameter_bounds {L β : ℝ} (hL : 0 < L) (hβ : 0 < β)
     rw [h1, hLL]
     nlinarith [mul_nonneg hβ.le (mul_pos hLi hLi).le]
 
-/-- **Long product anchors at scale `L`** (metric part of LFR19). For `R ≥ 1` and `ε > 0` there
-are `s` and `β₀` such that every normalized `(1, β)`-splitting with `β < β₀` has lifts
-`a₊, a₋` of `(± s L, y₀)` satisfying the value estimate on `B(q, R L)` with error `ε L` and the
-comparison-cosine estimates, in curvature `-k²` for a `k ≥ β` with `512 (s + R + 1) L < k⁻¹`,
-for every tested pair at distance at least `L`. -/
 theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR : 1 ≤ R)
     (hε : 0 < ε) :
     ∃ s > 2 * R + 10, ∃ β₀ > 0, ∀ β : ℝ, 0 < β → β < β₀ →
       ∃ k : ℝ, β ≤ k ∧ 512 * ((s + R + 1) * L) < k⁻¹ ∧
       ∀ (X : Type u) (Y : Type v) [MetricSpace X] [MetricSpace Y] (q : X) (y₀ : Y)
-        (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
+        (F : KleinerLottApproximation.KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         ∃ aPlus aMinus : X, |dist q aPlus - s * L| < 3 * L ∧ |dist q aMinus - s * L| < 3 * L ∧
         (∀ x ∈ ball q (R * L),
           |(dist q aPlus - dist x aPlus) - (F.toFun x).fst| < ε * L) ∧
@@ -115,19 +101,29 @@ theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR 
     rfl
   let mX' : MetricSpace X := mX.rescale L⁻¹ hLi
   let mY' : MetricSpace Y := mY.rescale L⁻¹ hLi
-  let G : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) δ :=
+  let G : KleinerLottApproximation.KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ), y₀)) δ :=
     G₀.mapTargetIsometryAt (IsometryEquiv.refl _) _ hsnd
   have hGfst (x : X) : (G.toFun x).fst = L⁻¹ * (u x - u q) := rfl
   have hdX (a b : X) : dist a b = L⁻¹ * @dist X mX.toDist a b := rfl
   have hcoverPlus : dist (WithLp.toLp 2 (s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) < δ⁻¹ - δ := by
-    rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
+    have hdist : dist (WithLp.toLp 2 (s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) =
+        Real.sqrt (dist s 0 ^ 2 + dist y₀ y₀ ^ 2) := by
+      simpa [Real.sqrt_eq_rpow, Real.rpow_two, WithLp.toLp_fst, WithLp.toLp_snd] using
+        (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal)
+          (WithLp.toLp 2 (s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)))
+    rw [hdist]
     change Real.sqrt (dist s 0 ^ 2 + dist y₀ y₀ ^ 2) < δ⁻¹ - δ
     rw [dist_self, Real.dist_eq, sub_zero, abs_of_pos hs0, zero_pow two_ne_zero, add_zero,
       Real.sqrt_sq hs0.le]
     linarith
   have hcoverMinus :
       dist (WithLp.toLp 2 (-s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) < δ⁻¹ - δ := by
-    rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
+    have hdist : dist (WithLp.toLp 2 (-s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) =
+        Real.sqrt (dist (-s) 0 ^ 2 + dist y₀ y₀ ^ 2) := by
+      simpa [Real.sqrt_eq_rpow, Real.rpow_two, WithLp.toLp_fst, WithLp.toLp_snd] using
+        (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal)
+          (WithLp.toLp 2 (-s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)))
+    rw [hdist]
     change Real.sqrt (dist (-s) 0 ^ 2 + dist y₀ y₀ ^ 2) < δ⁻¹ - δ
     rw [dist_self, Real.dist_eq, sub_zero, abs_neg, abs_of_pos hs0, zero_pow two_ne_zero,
       add_zero, Real.sqrt_sq hs0.le]
@@ -173,4 +169,4 @@ theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR 
     rw [neg_div, hratio, ← neg_div, hdX, hdX, hdX, hyperbolicComparisonCosine_mul_sides] at hm
     exact ⟨hp, hm⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

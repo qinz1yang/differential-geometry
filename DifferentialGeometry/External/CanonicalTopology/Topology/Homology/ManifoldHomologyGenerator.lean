@@ -1,5 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldFundamentalClass
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldFundamentalClass
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+
+@[expose] public section
+
 noncomputable section
 
 open CategoryTheory Module Set

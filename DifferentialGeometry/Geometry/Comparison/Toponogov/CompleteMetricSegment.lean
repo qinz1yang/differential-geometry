@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquality
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquality
+
+public section
+
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Filter Manifold Set
+open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -15,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -27,7 +32,7 @@ theorem exists_intrinsicGeodesic_eq_metric_segment
     {L : ℝ} (hL : 0 < L) (f : Icc (0 : ℝ) L → M)
     (hdist : ∀ s t, riemannianEDist I (f s) (f t) = ENNReal.ofReal |(s : ℝ) - t|) :
     ∃ u : TangentSpace I (f ⟨0, ⟨le_rfl, hL.le⟩⟩),
-      g.inner _ u u = 1 ∧ ∀ s, f s = intrinsicGeodesic g hEnorm _ u s := by
+      g.inner _ u u = 1 ∧ ∀ s, f s = Intrinsic.Geodesic.intrinsicGeodesic g hEnorm _ u s := by
   let zero : Icc (0 : ℝ) L := ⟨0, ⟨le_rfl, hL.le⟩⟩
   let r : ℝ := min (L / 2) (expDiffeoRadius g hEnorm (f zero) / 2)
   have hr : 0 < r := lt_min (half_pos hL) (half_pos (expDiffeoRadius_pos g hEnorm _))
@@ -44,7 +49,7 @@ theorem exists_intrinsicGeodesic_eq_metric_segment
   · exact heq ⟨s, ⟨s.property.1, hsr⟩⟩
   · have hrs : r < (s : ℝ) := not_le.mp hsr
     let middle : Icc (0 : ℝ) L := ⟨r, ⟨hr.le, hrL.le⟩⟩
-    have hmiddle : f middle = intrinsicGeodesic g hEnorm (f zero) u r :=
+    have hmiddle : f middle = Intrinsic.Geodesic.intrinsicGeodesic g hEnorm (f zero) u r :=
       heq ⟨r, ⟨hr.le, le_rfl⟩⟩
     have hfull : riemannianEDist I (f zero) (f s) =
         ENNReal.ofReal (r + ((s : ℝ) - r)) := by
@@ -53,7 +58,7 @@ theorem exists_intrinsicGeodesic_eq_metric_segment
       change |(0 : ℝ) - s| = r + ((s : ℝ) - r)
       rw [zero_sub, abs_neg, abs_of_nonneg s.property.1]
       ring
-    have hremaining : riemannianEDist I (intrinsicGeodesic g hEnorm (f zero) u r) (f s) =
+    have hremaining : riemannianEDist I (Intrinsic.Geodesic.intrinsicGeodesic g hEnorm (f zero) u r) (f s) =
         ENNReal.ofReal ((s : ℝ) - r) := by
       rw [← hmiddle, hdist]
       congr 1
@@ -64,4 +69,4 @@ theorem exists_intrinsicGeodesic_eq_metric_segment
       (f zero) (f s) u hu hr (sub_pos.mpr hrs) hfull hremaining
     simpa only [show r + ((s : ℝ) - r) = s by ring] using hcontinue.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Comparison.Toponogov

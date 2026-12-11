@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFlowConfinement
-import Mathlib.Topology.Order.IntermediateValue
+module
 
-/-!
-# Native geodesic-flow convergence on a whole closed interval
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFlowConfinement
 
-Chart confinement propagates the original native initial convergence along the limit curve.
-A supremum argument reaches the endpoint without choosing another metric or tangent bundle.
--/
+public section
 
 set_option autoImplicit false
 
@@ -15,9 +12,9 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,7 +38,7 @@ private theorem nativeFlow_converges_on_chart_interval
   obtain ⟨hstay, huniform⟩ := geodesicFlow_chart_confinement_of_metricCP g gInf gRef hconv
     q p pInf hab hdom hdomInf hchartInf hinit
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have heSource (x : TangentBundle I M) : x ∈ e.source ↔
       x.proj ∈ (chartAt H q.proj).source := by
     change x ∈ (extChartAt I.tangent q).source ↔ _
@@ -157,7 +154,7 @@ theorem realZero_geodesicFlow_converges_on_Icc {T : ℝ} (hT : 0 ≤ T) :
     g.mem_geodesicFlowDomain_zeroSection 0 t
   exact geodesicFlow_tendsto_on_Icc_of_metricCP (fun _i : ℕ => g) g g
     (fun C _hC epsilon hepsilon => ⟨0, fun _i _hi => by
-      rw [metricDerivNormSupOn_self]; exact hepsilon⟩) (fun _i : ℕ => p) p hT
+      rw [DerivativeNorm.metricDerivNormSupOn_self]; exact hepsilon⟩) (fun _i : ℕ => p) p hT
     (fun _i t _ht => hdom t) (fun t _ht => hdom t) tendsto_const_nhds
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

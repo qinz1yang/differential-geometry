@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
+public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+
+public section
 
 noncomputable section
 

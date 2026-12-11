@@ -1,16 +1,20 @@
-import DifferentialGeometry.Analysis.Calculus.Multilinear
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.ODE.ExistUnique
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.TensorField
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -20,18 +24,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
 theorem riemann_pullback_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime) (x : M)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
-      (ricciSharp (I := I) (S.family.metric t) x (ι t v)) J t)
+      (ricciSharp (I := I) (S.metric t) x (ι t v)) J t)
     (v : Fin 4 → F) :
-    HasDerivWithinAt (fun s => S.base.rm04 s x (fun q => ι s (v q)))
-      ((deriv (fun s => S.base.rm04 s x) t) (fun q => ι t (v q)) +
-        ∑ q : Fin 4, S.base.rm04 t x
+    HasDerivWithinAt (fun s => S.rm04 s x (fun q => ι s (v q)))
+      ((deriv (fun s => S.rm04 s x) t) (fun q => ι t (v q)) +
+        ∑ q : Fin 4, S.rm04 t x
           (fun p => ι t (Function.update v q
-            ((ι t).symm (ricciSharp (I := I) (S.family.metric t) x (ι t (v q)))) p))) J t := by
+            ((ι t).symm (ricciSharp (I := I) (S.metric t) x (ι t (v q)))) p))) J t := by
   let e := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x
   have hRm := (riemann_differentiableAt_of_solution S hS t x).hasDerivAt.hasDerivWithinAt
     (s := J)
@@ -41,7 +45,7 @@ theorem riemann_pullback_hasDerivWithinAt
   congr 1
   apply Finset.sum_congr rfl
   intro q _
-  change S.base.rm04 (t : ℝ) x _ = S.base.rm04 (t : ℝ) x _
+  change S.rm04 (t : ℝ) x _ = S.rm04 (t : ℝ) x _
   congr 1
   funext p
   by_cases hp : p = q
@@ -50,25 +54,25 @@ theorem riemann_pullback_hasDerivWithinAt
   · simp [hp]
 
 theorem riemann_pullback_four_slots_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime) (x : M)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
-      (ricciSharp (I := I) (S.family.metric t) x (ι t v)) J t)
+      (ricciSharp (I := I) (S.metric t) x (ι t v)) J t)
     (a b c d : F) :
     HasDerivWithinAt
-      (fun s => S.base.rm04 s x (vec4 (ι s a) (ι s b) (ι s c) (ι s d)))
-      ((deriv (fun s => S.base.rm04 s x) t)
+      (fun s => S.rm04 s x (vec4 (ι s a) (ι s b) (ι s c) (ι s d)))
+      ((deriv (fun s => S.rm04 s x) t)
           (vec4 (ι t a) (ι t b) (ι t c) (ι t d)) +
-        S.base.rm04 t x (vec4
-          (ricciSharp (I := I) (S.family.metric t) x (ι t a)) (ι t b) (ι t c) (ι t d)) +
-        S.base.rm04 t x (vec4 (ι t a)
-          (ricciSharp (I := I) (S.family.metric t) x (ι t b)) (ι t c) (ι t d)) +
-        S.base.rm04 t x (vec4 (ι t a) (ι t b)
-          (ricciSharp (I := I) (S.family.metric t) x (ι t c)) (ι t d)) +
-        S.base.rm04 t x (vec4 (ι t a) (ι t b) (ι t c)
-          (ricciSharp (I := I) (S.family.metric t) x (ι t d)))) J t := by
+        S.rm04 t x (vec4
+          (ricciSharp (I := I) (S.metric t) x (ι t a)) (ι t b) (ι t c) (ι t d)) +
+        S.rm04 t x (vec4 (ι t a)
+          (ricciSharp (I := I) (S.metric t) x (ι t b)) (ι t c) (ι t d)) +
+        S.rm04 t x (vec4 (ι t a) (ι t b)
+          (ricciSharp (I := I) (S.metric t) x (ι t c)) (ι t d)) +
+        S.rm04 t x (vec4 (ι t a) (ι t b) (ι t c)
+          (ricciSharp (I := I) (S.metric t) x (ι t d)))) J t := by
   have h := riemann_pullback_hasDerivWithinAt S hS t x ι hι ![a, b, c, d]
   have hslots (s : ℝ) : (fun q => ι s (![a, b, c, d] q)) =
       vec4 (ι s a) (ι s b) (ι s c) (ι s d) := by
@@ -76,10 +80,10 @@ theorem riemann_pullback_four_slots_hasDerivWithinAt
     fin_cases q <;> rfl
   have hupdate (q : Fin 4) :
       (fun p => ι t (Function.update ![a, b, c, d] q
-        ((ι t).symm (ricciSharp (I := I) (S.family.metric t) x
+        ((ι t).symm (ricciSharp (I := I) (S.metric t) x
           (ι t (![a, b, c, d] q)))) p)) =
       Function.update (vec4 (ι t a) (ι t b) (ι t c) (ι t d)) q
-        (ricciSharp (I := I) (S.family.metric t) x (ι t (![a, b, c, d] q))) := by
+        (ricciSharp (I := I) (S.metric t) x (ι t (![a, b, c, d] q))) := by
     funext p
     by_cases hp : p = q
     · subst p
@@ -115,38 +119,38 @@ theorem riemann_pullback_four_slots_hasDerivWithinAt
   simpa only [hv0, hv1, hv2, hv3, add_assoc] using h
 
 theorem riemann_pullback_components_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime) (x : M)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (t : D.RegularTime) (x : M)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (ι : ℝ → F ≃L[ℝ] TangentSpace I x) {J : Set ℝ}
     (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
-      (ricciSharp (I := I) (S.family.metric t) x (ι t v)) J t)
+      (ricciSharp (I := I) (S.metric t) x (ι t v)) J t)
     (h : F →L[ℝ] F →L[ℝ] ℝ)
-    (hmetric : ∀ v w, (S.family.metric t).inner x (ι t v) (ι t w) = h v w)
+    (hmetric : ∀ v w, (S.metric t).inner x (ι t v) (ι t w) = h v w)
     (b : Module.Basis Idx ℝ F) (hInv : Idx → Idx → ℝ)
     (hinv : ∀ i j,
       (∑ k, hInv i k * h (b k) (b j)) = (if i = j then 1 else 0) ∧
       (∑ k, h (b i) (b k) * hInv k j) = (if i = j then 1 else 0))
     (m : Fin 4 → Idx) :
-    HasDerivWithinAt (fun s => S.base.rm04 s x (fun q => ι s (b (m q))))
-      ((deriv (fun s => S.base.rm04 s x) t) (fun q => ι t (b (m q))) +
+    HasDerivWithinAt (fun s => S.rm04 s x (fun q => ι s (b (m q))))
+      ((deriv (fun s => S.rm04 s x) t) (fun q => ι t (b (m q))) +
         ∑ q : Fin 4, ∑ e,
-          (∑ f, hInv e f * ricciTensor (I := I) (S.family.metric t) x
+          (∑ f, hInv e f * ricciTensor (I := I) (S.metric t) x
             (ι t (b (m q))) (ι t (b f))) *
-          S.base.rm04 t x (fun p => ι t (b (Function.update m q e p)))) J t := by
+          S.rm04 t x (fun p => ι t (b (Function.update m q e p)))) J t := by
   have htensor := riemann_pullback_hasDerivWithinAt S hS t x ι hι (fun q => b (m q))
   refine htensor.congr_deriv ?_
   congr 1
   apply Finset.sum_congr rfl
   intro q _
-  rw [ricciSharp_conjugate_apply_eq_sum (S.family.metric t) x (ι t) h hmetric b hInv hinv]
+  rw [ricciSharp_conjugate_apply_eq_sum (S.metric t) x (ι t) h hmetric b hInv hinv]
   let R : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ :=
-    (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x (S.base.rm04 t x)).compContinuousLinearMap
+    (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x (S.rm04 t x)).compContinuousLinearMap
       (fun _ => (ι t).toContinuousLinearMap)
   change R (Function.update (fun q => b (m q)) q _) = _
   have hsum := R.toMultilinearMap.map_update_sum Finset.univ q
-    (fun e => (∑ f, hInv e f * ricciTensor (I := I) (S.family.metric t) x
+    (fun e => (∑ f, hInv e f * ricciTensor (I := I) (S.metric t) x
       (ι t (b (m q))) (ι t (b f))) • b e) (fun q => b (m q))
   refine hsum.trans ?_
   apply Finset.sum_congr rfl
@@ -162,4 +166,4 @@ theorem riemann_pullback_components_hasDerivWithinAt
   rw [harg]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

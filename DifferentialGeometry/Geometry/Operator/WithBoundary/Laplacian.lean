@@ -1,43 +1,34 @@
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
 
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
-open DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry
 namespace Geometry
 namespace Operator
 namespace WithBoundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M : IsOpen (I.interior M) :=
-  I.isOpen_interior (M := M) (n := ∞)
-    (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 
 private lemma gradFun_eq_zero_on_compl_tsupport
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
@@ -89,7 +80,7 @@ def gradGWithBoundarySection (g : SmoothRiemannianMetric I M)
     (hf_int : tsupport f ⊆ I.interior M) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
   ⟨fun x : M => gradFun (I := I) g f x, by
-    have hs_open : IsOpen (I.interior M) := isOpen_interior_M
+    have hs_open : IsOpen (I.interior M) := WithBoundary.isOpen_interior
     have ht_open : IsOpen ((tsupport f)ᶜ) := (isClosed_tsupport _).isOpen_compl
     have hs : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E x (gradFun (I := I) g f x))
@@ -175,8 +166,8 @@ theorem Δ_g_with_boundary_contMDiffOn_interior [T2Space M]
     (hf_int : tsupport f ⊆ I.interior M) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (ΔGWithBoundary (I := I) g hf hf_int)
       (I.interior M) :=
-  divergence_g_with_boundary_contMDiffOn_interior (I := I) g
-    (gradGWithBoundarySection (I := I) g hf hf_int)
+  (divergence_g_with_boundary_contMDiff g
+    (gradGWithBoundarySection (I := I) g hf hf_int)).contMDiffOn
 
 lemma tsupport_Δ_g_with_boundary_subset (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -205,7 +196,7 @@ theorem Δ_g_with_boundary_continuous [T2Space M]
     have hcont_int : ContinuousOn (ΔGWithBoundary (I := I) g hf hf_int)
         (I.interior M) :=
       (Δ_g_with_boundary_contMDiffOn_interior (I := I) g hf hf_int).continuousOn
-    exact (hcont_int x hx_int).continuousAt (isOpen_interior_M.mem_nhds hx_int)
+    exact (hcont_int x hx_int).continuousAt (WithBoundary.isOpen_interior.mem_nhds hx_int)
   · have h_open : IsOpen (tsupport (ΔGWithBoundary (I := I) g hf hf_int))ᶜ :=
       (isClosed_tsupport _).isOpen_compl
     have hev_zero : (ΔGWithBoundary (I := I) g hf hf_int) =ᶠ[𝓝 x]

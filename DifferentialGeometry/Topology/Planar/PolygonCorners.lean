@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
+module
+
+public import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
+
+public section
 
 open Set Metric
 
@@ -130,7 +134,7 @@ theorem isCornerAt_of_local_affine_graph
   let a := e.symm (Plane.mk (-1) 0)
   let b := e.symm (Plane.mk 1 d)
   have hmap (x : Plane) : e.linear (x - p) = e x := by
-    have h : e.linear (x - p) = e x - e p := e.toAffineMap.linearMap_vsub x p
+    have h : e.linear (x - p) = e x - e p := e.toAffineMap.linear_apply_vsub x p
     simpa only [hep, sub_zero] using h
   have haneq : a - p ≠ 0 := by
     intro h
@@ -171,7 +175,6 @@ theorem isCornerAt_of_local_affine_graph
   apply ((mem_union_segments_iff_max (d := d) zero_lt_one zero_lt_one).mp ?_).2
   simpa only [mul_one] using himage
 
-
 theorem PrePolygon.exists_corner_equiv_of_local_affine_graphs
     {m : ℕ} (P : PrePolygon m) {ι : Type*} (p : ι → Plane) (hp : Function.Injective p)
     (U : ι → Set Plane) (e : ι → Plane ≃ᵃ[ℝ] Plane) (d : ι → ℝ) {S : Set Plane}
@@ -205,6 +208,5 @@ theorem PrePolygon.exists_corner_equiv_of_local_affine_graphs
     refine ⟨⟨j, hdj⟩, Subtype.ext (P.vertex_inj ?_)⟩
     exact (hf ⟨j, hdj⟩).trans hij.symm
   exact ⟨Equiv.ofBijective f ⟨hinj, hsurj⟩, hf⟩
-
 
 end Schoenflies

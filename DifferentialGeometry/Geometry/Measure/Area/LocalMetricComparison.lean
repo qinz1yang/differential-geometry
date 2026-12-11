@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+module
 
-/-! # Area comparison from metric bounds along the image
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
-Quadratic-form bounds are needed only at points visited by the parametrization.
-In dimension two the area multiplier is the quadratic-form multiplier itself.
--/
+public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.DeGiorgi.StampacchiaTruncation
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.External.DeGiorgi.StampacchiaTruncation
+
+public section
 
 noncomputable section
 

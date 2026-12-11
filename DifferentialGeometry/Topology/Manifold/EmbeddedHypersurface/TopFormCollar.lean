@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.TopFormCoorientation
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Collar
+module
+
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Collar
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.TopFormCoorientation
+
+public section
 
 open Set Bundle DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology

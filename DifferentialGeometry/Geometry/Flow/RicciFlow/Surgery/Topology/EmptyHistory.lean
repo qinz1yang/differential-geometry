@@ -1,23 +1,29 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace OrientedThreeStage
 
-theorem metric_eq_of_isEmpty (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.metric_eq_of_isEmpty (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g h : P.Metric) : g = h :=
   SmoothRiemannianMetric.ext_inner fun x => isEmptyElim x
 
-def emptyClosedSlab (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
+def _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.emptyClosedSlab (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) {a b : ℝ} (hab : a < b) : P.ClosedSlab a b where
   lt := hab
-  flow := ⟨⟨fun _ => g⟩⟩
+  flow := ⟨fun _ => g⟩
   equation := {
     smoothMetric := {
       coeff := fun x => isEmptyElim x
@@ -27,7 +33,7 @@ def emptyClosedSlab (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
         intro Idx _ frame U hframe i j q hq
         exact isEmptyElim q.2 }
     smoothConnection := fun _ =>
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivative g
+      DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative g
     equation := fun _ x => isEmptyElim x
     scalarCont := fun q _ => isEmptyElim q.2
     scalarTime := fun _ _ x => isEmptyElim x
@@ -41,10 +47,10 @@ end OrientedThreeStage
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u})
+variable (H : EventData.ObservedHistory.{u})
 
-def emptyExtension [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
-    (B : ℝ) (hB : H.horizon ≤ B) : ObservedHistory.{u} :=
+def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.emptyExtension [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
+    (B : ℝ) (hB : H.horizon ≤ B) : EventData.ObservedHistory.{u} :=
   { H with
     horizon := B
     horizon_nonneg := H.horizon_nonneg.trans hB
@@ -53,11 +59,11 @@ def emptyExtension [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
       (H.initialMetric (Fin.last H.eventCount)) h
     final_initial := fun _ => rfl }
 
-@[simp] theorem emptyExtension_horizon
+@[simp] theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.emptyExtension_horizon
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
     (B : ℝ) (hB : H.horizon ≤ B) : (H.emptyExtension B hB).horizon = B := rfl
 
-theorem isPrefixOf_emptyExtension
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.isPrefixOf_emptyExtension
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
     (B : ℝ) (hB : H.horizon ≤ B) : H.IsPrefixOf (H.emptyExtension B hB) := by
   let E := H.emptyExtension B hB
@@ -71,7 +77,7 @@ theorem isPrefixOf_emptyExtension
     time_eq := fun _ => rfl
     stage_eq := fun _ => rfl
     initialMetric_heq := fun _ => HEq.rfl
-    event_eq := fun _ => MetricCutCapEvent.SamePresentation.refl _
+    event_eq := fun _ => EventData.MetricCutCapEvent.SamePresentation.refl _
     metric_heq := ?_ }⟩
   intro j t ht
   have hm := E.restrict_stageMetric b j t ht
@@ -80,21 +86,21 @@ theorem isPrefixOf_emptyExtension
   change HEq (E.stageMetric k t) (H.stageMetric k t)
   cases k using Fin.lastCases with
   | cast i =>
-    simp only [E, emptyExtension] at *
-    simp only [stageMetric, Fin.lastCases_castSucc]
+    simp only [E, EventData.ObservedHistory.emptyExtension] at *
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     rfl
   | last =>
     apply heq_of_eq
     exact (H.stage (Fin.last H.eventCount)).metric_eq_of_isEmpty _ _
 
-theorem IsPrefixOf.eventCount_eq_of_empty {H K : ObservedHistory.{u}}
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.IsPrefixOf.eventCount_eq_of_empty {H K : EventData.ObservedHistory.{u}}
     (h : H.IsPrefixOf K) [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier] :
     K.eventCount = H.eventCount := by
   let a : Icc (0 : ℝ) H.horizon := ⟨H.horizon, H.horizon_nonneg, le_rfl⟩
   let b : Icc (0 : ℝ) K.horizon := ⟨H.horizon, H.horizon_nonneg, h.horizon_le⟩
   have he : H.stage (Fin.last H.eventCount) = K.stageAt b := by
     have hs := h.stageAt_eq a
-    simpa only [a, b, stageAt, activeStage_at_horizon] using hs
+    simpa only [a, b, EventData.ObservedHistory.stageAt, EventData.ObservedHistory.activeStage_at_horizon] using hs
   let : IsEmpty (K.stageAt b).Carrier := he ▸ inferInstance
   have hb := K.empty_stage_is_last (K.activeStage b)
   have hc := h.presentation.count_eq
@@ -102,9 +108,9 @@ theorem IsPrefixOf.eventCount_eq_of_empty {H K : ObservedHistory.{u}}
   rw [hb] at hc
   exact hc
 
-theorem emptyExtension_unique
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.emptyExtension_unique
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
-    (B : ℝ) (hB : H.horizon ≤ B) (K : ObservedHistory.{u})
+    (B : ℝ) (hB : H.horizon ≤ B) (K : EventData.ObservedHistory.{u})
     (hK : H.IsPrefixOf K) (horizon_eq : K.horizon = B) :
     (H.emptyExtension B hB).SamePresentation K := by
   let E := H.emptyExtension B hB
@@ -124,9 +130,9 @@ theorem emptyExtension_unique
   cases j using Fin.lastCases with
   | cast i =>
     change Fin H.eventCount at i
-    dsimp only [emptyExtension] at *
+    dsimp only [EventData.ObservedHistory.emptyExtension] at *
     have htime : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
-      simpa only [emptyExtension, stageDomain, Fin.lastCases_castSucc] using ht
+      simpa only [EventData.ObservedHistory.emptyExtension, EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using ht
     have hevent : (H.event i).SamePresentation (K.event (Fin.cast hc i)) := R.event_eq i
     have hm := hevent.incomingMetric_heq t htime
     have hi : Fin.cast (congrArg (· + 1) hc) i.castSucc =
@@ -135,11 +141,11 @@ theorem emptyExtension_unique
     change HEq ((H.emptyExtension B hB).stageMetric iE.castSucc t)
       (K.stageMetric (Fin.cast (congrArg (· + 1) hc) i.castSucc) t)
     rw [hi]
-    simp only [stageMetric, Fin.lastCases_castSucc]
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     exact hm
   | last =>
     have he := R.stage_eq (Fin.last H.eventCount)
-    have hmetrics : ∀ (P Q : OrientedThreeStage.{u}), P = Q →
+    have hmetrics : ∀ (P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}), P = Q →
         IsEmpty P.Carrier → ∀ (g : P.Metric) (k : Q.Metric), HEq g k := by
       intro P Q he hempty g k
       subst Q
@@ -151,7 +157,7 @@ end ObservedHistory
 
 namespace InitialIdentification
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {H : EventData.ObservedHistory.{u}}
 
 def emptyExtension (A : InitialIdentification P g H)
     [IsEmpty (H.stage (Fin.last H.eventCount)).Carrier]
@@ -167,4 +173,4 @@ theorem isPrefixOf_emptyExtension (A : InitialIdentification P g H)
 
 end InitialIdentification
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Analysis.SpecificLimits.Basic
+module
 
-section
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+public section
+
 
 open Filter MeasureTheory Set
 open scoped Topology ENNReal
@@ -54,10 +57,8 @@ theorem exists_pos_abs_integral_ball_lt
     simpa only [mem_ofPred_eq, dist_zero_right, Real.norm_eq_abs] using hsmall hRball
   rwa [hrestrict] at ht
 
-
 end DifferentialGeometry.Analysis
 
-end
 
 section
 

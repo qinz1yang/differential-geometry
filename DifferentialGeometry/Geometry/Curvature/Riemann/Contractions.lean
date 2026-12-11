@@ -1,14 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+module
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
 set_option autoImplicit false
 
@@ -16,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -32,11 +29,11 @@ theorem oneForm_eq_sum_inv_flat
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
+    (β : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
     β =
       ∑ p : Idx,
         (∑ q : Idx, gInv p q * β (fun _ : Fin 1 => basis q)) •
-          dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)) := by
+          dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)) := by
   apply cotangentToDualLinear_injective (I := I) (x := x)
   ext V
   have hsharp := cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv β
@@ -56,22 +53,22 @@ theorem oneForm_eq_sum_inv_flat
               (∑ q : Idx, gInv p q * cotangentToDual (I := I) β (basis q)) •
                 basis p) V := by
             rw [hsharp]
-  simpa [tangentFlatLinear_apply, cotangentToDual_apply, map_sum, Finset.sum_mul,
+  simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply, cotangentToDual_apply, map_sum, Finset.sum_mul,
     smul_eq_mul] using hpair
 
-theorem rm13_oneForm_apply_eq_sum_inv_flat
+theorem oneForm_apply_eq_sum_inv_flat
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (hinv : MetricInverseInBasis (I := I) g x basis gInv)
     (Rm13 : Tensor13At (I := I) (M := M) x)
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+    (β : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (X Y Z : TangentSpace I x) :
     Rm13 β (vec3 X Y Z) =
       ∑ p : Idx,
         (∑ q : Idx, gInv p q * β (fun _ : Fin 1 => basis q)) *
           Rm13
-            (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+            (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
             (vec3 X Y Z) := by
   have hβ := oneForm_eq_sum_inv_flat (I := I) g basis gInv hinv β
   calc
@@ -80,14 +77,14 @@ theorem rm13_oneForm_apply_eq_sum_inv_flat
       Rm13
         (∑ p : Idx,
           (∑ q : Idx, gInv p q * β (fun _ : Fin 1 => basis q)) •
-            dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+            dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
         (vec3 X Y Z) :=
           congrArg (fun γ => Rm13 γ (vec3 X Y Z)) hβ
     _ =
       ∑ p : Idx,
         (∑ q : Idx, gInv p q * β (fun _ : Fin 1 => basis q)) *
           Rm13
-            (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+            (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
             (vec3 X Y Z) := by
           rw [_root_.map_sum Rm13]
           rw [tensor0SSpace_sum_apply]
@@ -103,7 +100,7 @@ def raised02CompAt
   ∑ a : Idx, ∑ b : Idx,
     gInv i a * gInv j b * A (vec2 (basis a) (basis b))
 
-def oneUp02CompAt
+def raisedSecondCompAt
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (A : Tensor02At (I := I) (M := M) x)
@@ -126,10 +123,10 @@ def ricciQuadraticAt
     (A : Tensor02At (I := I) (M := M) x)
     (a b : Idx) : Real :=
   ∑ k : Idx,
-    oneUp02CompAt (I := I) basis gInv A a k *
+    raisedSecondCompAt (I := I) basis gInv A a k *
       A (vec2 (basis k) (basis b))
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem raised02CompAt_symm
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -157,7 +154,7 @@ private theorem raised02CompAt_symm
           rw [hInv a p, hInv b q, hA p q]
           ring
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem ricciQuadraticAt_symm
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -169,7 +166,7 @@ theorem ricciQuadraticAt_symm
     ricciQuadraticAt (I := I) basis gInv A a b =
       ricciQuadraticAt (I := I) basis gInv A b a := by
   classical
-  unfold ricciQuadraticAt oneUp02CompAt
+  unfold ricciQuadraticAt raisedSecondCompAt
   calc
     (∑ k : Idx,
         (∑ p : Idx, gInv k p * A (vec2 (basis a) (basis p))) *
@@ -198,7 +195,7 @@ theorem ricciQuadraticAt_symm
           A (vec2 (basis p) (basis a)) := by
           simp [Finset.sum_mul, mul_assoc]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem rm04RicciContractionAt_symm
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -238,7 +235,7 @@ theorem rm04RicciContractionAt_symm
           refine Finset.sum_congr rfl fun l _ => ?_
           rw [raised02CompAt_symm (I := I) basis gInv A hA hInv l k]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem rm04_slot1_trace_eq_neg_ricci
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -279,8 +276,8 @@ private theorem rm04_slot1_trace_eq_neg_ricci
     _ = -A (vec2 (basis p) (basis a)) := by
           rw [hTrace p a]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
-theorem rm04_trace_first_third_eq_neg_ricci
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
+theorem trace_first_third_eq_neg_ricci
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (gInv : Idx -> Idx -> Real)
@@ -308,15 +305,13 @@ theorem rm04_trace_first_third_eq_neg_ricci
     _ = -A (vec2 (basis k) (basis l)) := by
         rw [hTrace k l]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem contracted_slot1_eq_quadratic
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
     (gInv : Idx -> Idx -> Real)
     (A : Tensor02At (I := I) (M := M) x)
     (hTrace : RicciRealizesRm04FirstTraceAt (I := I) A Rm04 gInv basis)
-    (_hPair : forall W X Y Z : TangentSpace I x,
-      Rm04 (vec4 W X Y Z) = Rm04 (vec4 Y Z W X))
     (hOutput : Rm04OutputSkewAt (I := I) Rm04)
     (hA : forall i j : Idx, A (vec2 (basis i) (basis j)) =
       A (vec2 (basis j) (basis i)))
@@ -389,7 +384,7 @@ private theorem contracted_slot1_eq_quadratic
           (-A (vec2 (basis a) (basis p))) := by
           refine congrArg Neg.neg ?_
           refine Finset.sum_congr rfl fun p _ => ?_
-          rw [rm04_trace_first_third_eq_neg_ricci
+          rw [trace_first_third_eq_neg_ricci
             (I := I) basis Rm04 gInv A hTrace hOutput a p]
     _ =
       ∑ p : Idx,
@@ -400,7 +395,7 @@ private theorem contracted_slot1_eq_quadratic
           rw [hA a p]
           ring
     _ = ricciQuadraticAt (I := I) basis gInv A a b := by
-          unfold ricciQuadraticAt oneUp02CompAt
+          unfold ricciQuadraticAt raisedSecondCompAt
           calc
             (∑ p : Idx,
               (∑ q : Idx, gInv p q * A (vec2 (basis b) (basis q))) *
@@ -429,7 +424,7 @@ private theorem contracted_slot1_eq_quadratic
                   A (vec2 (basis p) (basis b)) := by
                   simp [Finset.sum_mul, mul_assoc]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 private theorem contracted_slot0_eq_neg_rm04RicciContraction
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -438,10 +433,8 @@ private theorem contracted_slot0_eq_neg_rm04RicciContraction
     (hPair : forall W X Y Z : TangentSpace I x,
       Rm04 (vec4 W X Y Z) = Rm04 (vec4 Y Z W X))
     (hOutput : Rm04OutputSkewAt (I := I) Rm04)
-    (_hFirst : FirstBianchiAt (I := I) Rm04)
     (hA : forall i j : Idx, A (vec2 (basis i) (basis j)) =
       A (vec2 (basis j) (basis i)))
-    (_hInv : forall i j : Idx, gInv i j = gInv j i)
     (a b : Idx) :
     (∑ k : Idx, ∑ l : Idx,
         gInv k l *
@@ -523,7 +516,7 @@ private theorem contracted_slot0_eq_neg_rm04RicciContraction
           dsimp [B]
           simp [rm04RicciContractionAt, mul_comm]
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem metricTrace_rm04RicciContractionAt_eq_neg_inner
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -626,7 +619,7 @@ theorem metricTrace_rm04RicciContractionAt_eq_neg_inner
           (-A (vec2 (basis k) (basis l))) := by
         refine Finset.sum_congr rfl fun k _ => ?_
         refine Finset.sum_congr rfl fun l _ => ?_
-        rw [rm04_trace_first_third_eq_neg_ricci
+        rw [trace_first_third_eq_neg_ricci
           (I := I) basis Rm04 gInv A hTrace hOutput k l]
     _ =
       -(∑ k : Idx, ∑ l : Idx,
@@ -650,7 +643,6 @@ theorem contracted_curvatureAction0SAt_vec2_eq
     (hPair : forall W X Y Z : TangentSpace I x,
       Rm04 (vec4 W X Y Z) = Rm04 (vec4 Y Z W X))
     (hOutput : Rm04OutputSkewAt (I := I) Rm04)
-    (hFirst : FirstBianchiAt (I := I) Rm04)
     (hA : forall i j : Idx, A (vec2 (basis i) (basis j)) =
       A (vec2 (basis j) (basis i)))
     (hInv : forall i j : Idx, gInv i j = gInv j i)
@@ -679,9 +671,9 @@ theorem contracted_curvatureAction0SAt_vec2_eq
                 oneFormAtSlot0S (I := I) A (vec2 (basis b) (basis l)) 0
                   (fun _ : Fin 1 => basis q)) *
             Rm13 x
-              (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+              (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
               (vec3 (basis k) (basis a) (basis b)) := by
-            exact rm13_oneForm_apply_eq_sum_inv_flat
+            exact oneForm_apply_eq_sum_inv_flat
               (I := I) g basis gInv hinv (Rm13 x)
               (oneFormAtSlot0S (I := I) A (vec2 (basis b) (basis l)) 0)
               (basis k) (basis a) (basis b)
@@ -721,9 +713,9 @@ theorem contracted_curvatureAction0SAt_vec2_eq
                 oneFormAtSlot0S (I := I) A (vec2 (basis b) (basis l)) 1
                   (fun _ : Fin 1 => basis q)) *
             Rm13 x
-              (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis p)))
+              (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis p)))
               (vec3 (basis k) (basis a) (basis l)) := by
-            exact rm13_oneForm_apply_eq_sum_inv_flat
+            exact oneForm_apply_eq_sum_inv_flat
               (I := I) g basis gInv hinv (Rm13 x)
               (oneFormAtSlot0S (I := I) A (vec2 (basis b) (basis l)) 1)
               (basis k) (basis a) (basis l)
@@ -754,7 +746,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
         -rm04RicciContractionAt (I := I) basis Rm04 gInv A a b := by
     simp_rw [hslot0]
     exact contracted_slot0_eq_neg_rm04RicciContraction
-      (I := I) basis Rm04 gInv A hPair hOutput hFirst hA hInv a b
+      (I := I) basis Rm04 gInv A hPair hOutput hA a b
   have hslot1_contracted :
       -(∑ k : Idx, ∑ l : Idx,
         gInv k l *
@@ -763,7 +755,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
         ricciQuadraticAt (I := I) basis gInv A a b := by
     simp_rw [hslot1]
     exact contracted_slot1_eq_quadratic
-      (I := I) basis Rm04 gInv A hTrace hPair hOutput hA hInv a b
+      (I := I) basis Rm04 gInv A hTrace hOutput hA hInv a b
   calc
     (∑ k : Idx, ∑ l : Idx,
         gInv k l *
@@ -787,7 +779,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
           rw [← hslot1_contracted, hslot0_contracted]
           ring
 
-omit [FiniteDimensional ℝ E] [DecidableEq Idx] in
+omit [FiniteDimensional ℝ E] [DecidableEq Idx] [IsManifold I ∞ M] in
 theorem curvature_ricci_rhs_symm
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Rm04 : Tensor04At (I := I) (M := M) x)

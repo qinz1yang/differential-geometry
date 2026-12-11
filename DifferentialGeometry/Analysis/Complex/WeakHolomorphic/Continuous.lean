@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -50,7 +54,7 @@ private theorem convolution_fderiv_apply
     (hc.fderiv ℝ) (hρ.continuous_fderiv (by simp)) z v]
   rfl
 
-private theorem reflected_test_fderiv
+theorem fderiv_comp_const_sub
     {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (z y v : ℂ) :
     fderiv ℝ (fun t => ρ (z - t)) y v = -(fderiv ℝ ρ (z - y) v) := by
   have hd := ((hρ.differentiable (by simp)) (z - y)).hasFDerivAt.comp y
@@ -92,7 +96,7 @@ private theorem differentiableAt_convolution_of_weak_dbar_zero
       (fun y => (- (1 / 2 : ℂ)) • (D 1 y + Complex.I • D Complex.I y)) := by
     funext y
     dsimp only [ψ, D]
-    rw [reflected_test_fderiv hρ, reflected_test_fderiv hρ]
+    rw [fderiv_comp_const_sub hρ, fderiv_comp_const_sub hρ]
     have hreal (r : ℝ) : (r : ℂ) • F y = r • F y :=
       IsScalarTower.algebraMap_smul ℂ r (F y)
     simp only [Complex.ofReal_neg]
@@ -146,19 +150,16 @@ private theorem analyticOnNhd_of_continuous_of_weak_dbar_zero
       (weakHolomorphicBump n).contDiff_normed (weakHolomorphicBump n).hasCompactSupport_normed z
     intro y hy
     apply hrΩ
-    have hyz : dist y z ≤ (weakHolomorphicBump n).rOut := by
+    have : dist y z ≤ (weakHolomorphicBump n).rOut := by
       rw [(weakHolomorphicBump n).tsupport_normed_eq] at hy
       simpa only [mem_closedBall, dist_zero_right, dist_eq_norm, sub_zero, norm_sub_rev] using hy
-    have hzp : dist z p < r / 2 := hz
+    have : dist z p < r / 2 := hz
     exact (dist_triangle y z p).trans (by linarith)
   have hFdiff : DifferentiableOn ℂ F (ball p (r / 2)) :=
     ((tendstoLocallyUniformlyOn_univ.mpr hconv).mono (subset_univ _)).differentiableOn
       hdiff isOpen_ball
   exact (hFdiff.differentiableAt (ball_mem_nhds p (half_pos hr))).differentiableWithinAt
 
-/-- A continuous representative whose weak `∂bar` vanishes is analytic on the
-original open set. The real test-function normalization is the literal one used
-by the Cauchy integral weak equation. No Sobolev or Lipschitz premise is needed. -/
 theorem analyticOnNhd_of_continuousOn_of_integral_realTestDbar_smul_eq_zero
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {F : ℂ → V} (hF : ContinuousOn F Ω)
     (hweak : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →

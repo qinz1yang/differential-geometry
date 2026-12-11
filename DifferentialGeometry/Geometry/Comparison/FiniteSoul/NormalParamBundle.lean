@@ -1,24 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamRemodel
-import DifferentialGeometry.Geometry.Metric.Subbundle
-import DifferentialGeometry.Bundle.SmoothSubbundle.Range
+module
 
-/-!
-# The smoothed normal bundle `Ê = range P̂` and the binding of `ι` (lane CMS3-CARRIER, group G2b)
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamRemodel
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
 
-Design §0 decision 7 and review §11: the smooth Riemannian bundle `Ê` is the range of the smooth
-projection field `P̂` of §10, built by the EXISTING `ContMDiffVectorSubbundle.range` (wrap `P̂` as a
-smooth section `s ↦ (s, P̂ s)` of `Hom(B × ℝ^K, B × ℝ^K)`; `contMDiff_trivialHomSection`), with the
-Euclidean fibre norm of `ℝ^K`. Its model fibre `Fin k → ℝ` is re-modelled along
-`EuclideanSpace.equiv` to `ℝ^k = EuclideanSpace ℝ (Fin k)` (`NormalParamRemodel.lean`), as the frozen
-LFR46 / LFR47 interfaces demand an inner-product model fibre.
-
-`exists_soulNormalBundle` (same witness as `exists_normalParametrization`): there is a smooth
-Riemannian vector bundle `V → B` with model `ℝ^(dim − d)` and a map `ιE : TotalSpace ℝ^(dim−d) V → TM`
-satisfying EXACTLY the `ι`-hypotheses of LFR46 (`hι`, `hιb`, `hιlin`, `hιnorm`, `hιν`, `hιonto`),
-plus the zero-section formula `ιE (s, 0) = 0_{b s}` and the relation `ιE (s, w) = ι (s, w)` with the
-§10 map.
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,7 +16,7 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric Topology
 open scoped Manifold ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 section TrivialHom
 
@@ -35,7 +24,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {B : Type*} [TopologicalSpace B] [ChartedSpace EB B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞ω}
 
-/-- A smooth endomorphism field of `ℝ^K` is a smooth section of `Hom(B × ℝ^K, B × ℝ^K)`. -/
 theorem contMDiff_trivialHomSection (P : B → F →L[ℝ] F)
     (hP : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, F →L[ℝ] F) n P) :
     ContMDiff 𝓘(ℝ, EB) (𝓘(ℝ, EB).prod 𝓘(ℝ, F →L[ℝ] F)) n
@@ -49,10 +37,9 @@ theorem contMDiff_trivialHomSection (P : B → F →L[ℝ] F)
   ext v
   simp [ContinuousLinearMap.inCoordinates]
 
-/-- The fibre coordinate of the trivial bundle is smooth. -/
 theorem contMDiff_trivial_snd :
     ContMDiff (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) 𝓘(ℝ, F) n (fun w : TotalSpace F (Trivial B F) => w.snd) :=
-  fun w₀ => ((contMDiffAt_totalSpace (f := id) (x₀ := w₀) (IB := 𝓘(ℝ, EB)) (n := n)).mp
+  fun w₀ => ((contMDiffAt_totalSpace_iff (f := id) (x₀ := w₀) (IB := 𝓘(ℝ, EB)) (n := n)).mp
     contMDiffAt_id).2
 
 end TrivialHom
@@ -66,7 +53,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable {r : ℕ∞}
 
-/-- **`Ê` and the binding of `ι` to the LFR46 hypotheses** (`2 ≤ r`). -/
 theorem exists_soulNormalBundle
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r) {S : Set M} {d : ℕ} (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d S)
@@ -99,18 +85,21 @@ theorem exists_soulNormalBundle
   let V : B → Type := fun s => Sb.fiber s
   let tOld : TopologicalSpace (TotalSpace (Fin k → ℝ) V) := Sb.totalSpaceTopology
   let fbOld : FiberBundle (Fin k → ℝ) V := Sb.fiberBundle
-  have vbOld : VectorBundle ℝ (Fin k → ℝ) V := Sb.vector_bundle
+  have vbOld : VectorBundle ℝ (Fin k → ℝ) V := Sb.vectorPrebundle.toVectorBundle
   have cvbOld : ContMDiffVectorBundle ∞ (Fin k → ℝ) V 𝓘(ℝ, EB) := Sb.contMDiffVectorBundle
   let L : (Fin k → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin k) := (EuclideanSpace.equiv (Fin k) ℝ).symm
   let tE : TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin k)) V) :=
     remodelTopology (Fin k → ℝ) (EuclideanSpace ℝ (Fin k)) V
   have hσ : IsInducing (remodelEquiv (Fin k → ℝ) (EuclideanSpace ℝ (Fin k)) V) :=
-    isInducing_remodelEquiv
+    Topology.IsInducing.induced (remodelEquiv (Fin k → ℝ) (EuclideanSpace ℝ (Fin k)) V)
   let fbE : FiberBundle (EuclideanSpace ℝ (Fin k)) V := remodelFiberBundle L hσ
   have vbE : VectorBundle ℝ (EuclideanSpace ℝ (Fin k)) V := remodelVectorBundle L hσ
   have cvbE : ContMDiffVectorBundle ∞ (EuclideanSpace ℝ (Fin k)) V 𝓘(ℝ, EB) :=
     remodelContMDiffVectorBundle (IB := 𝓘(ℝ, EB)) L hσ
-  -- the inclusion of the re-modelled bundle into `B × ℝ^K`
+  have hfix (s : B) (w : V s) : Phat s (w : EuclideanSpace ℝ (Fin K)) = w := by
+    obtain ⟨u, hu⟩ := w.2
+    rw [← hu]
+    exact congrArg (fun T => T u) (hPi s)
   have hincl : ContMDiff (𝓘(ℝ, EB).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin k)))
       (𝓘(ℝ, EB).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin K))) ∞
       (fun z : TotalSpace (EuclideanSpace ℝ (Fin k)) V =>
@@ -119,7 +108,7 @@ theorem exists_soulNormalBundle
     by
       let _ := Sb.totalSpaceTopology
       let _ := Sb.fiberBundle
-      let _ := Sb.vector_bundle
+      let _ := Sb.vectorPrebundle.toVectorBundle
       let _ := Sb.contMDiffVectorBundle
       exact Sb.contMDiff_subtypeVal.comp (contMDiff_remodelEquiv (IB := 𝓘(ℝ, EB)) L hσ)
   have rbE : IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ (EuclideanSpace ℝ (Fin k)) V := by
@@ -143,19 +132,75 @@ theorem exists_soulNormalBundle
     obtain ⟨A, hA⟩ := hιlin s
     exact ⟨A.comp (Sb.fiber s).subtypeL, fun w => hA _⟩
   · rintro ⟨s, w⟩
-    have hw : Phat s (w : EuclideanSpace ℝ (Fin K)) = w := by
-      obtain ⟨u, hu⟩ := w.2
-      rw [← hu]
-      exact congrArg (fun T => T u) (hPi s)
-    exact (hιnor s _ hw).2
+    exact (hιnor s _ (hfix s w)).2
   · rintro ⟨s, w⟩
-    have hw : Phat s (w : EuclideanSpace ℝ (Fin K)) = w := by
-      obtain ⟨u, hu⟩ := w.2
-      rw [← hu]
-      exact congrArg (fun T => T u) (hPi s)
-    exact (hιnor s _ hw).1
+    exact (hιnor s _ (hfix s w)).1
   · intro v hv
     obtain ⟨s, w, hw, rfl⟩ := hιonto v hv
     exact ⟨⟨s, ⟨w, ⟨w, hw⟩⟩⟩, rfl⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+section NormalParamBundleApplications
+
+open Bundle Manifold Set Filter Function Metric
+open scoped Manifold ContDiff Topology InnerProductSpace
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+open DifferentialGeometry.Geometry.Comparison.Soul (embeddedSliceChartedSpace)
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+theorem exists_soulNormalBundle_surface [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hdim : Module.finrank ℝ E = 3) {S : Set M} (hSc : IsCompact S) (hSne : S.Nonempty)
+    (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) 2 S) :
+    ∃ (Shat : Set M) (hShat : IsEmbeddedSlice I 2 Shat),
+      let _ := embeddedSliceChartedSpace hShat
+      CompactSpace Shat ∧ T2Space Shat ∧ IsManifold 𝓘(ℝ, Fin 2 → ℝ) ∞ Shat ∧
+      ∃ b : Shat → M, ContMDiff 𝓘(ℝ, Fin 2 → ℝ) I ((r - 1 : ℕ∞) : ℕ∞ω) b ∧ Injective b ∧
+        range b = S ∧
+        ∃ (V : Shat → Type) (_ : ∀ s, NormedAddCommGroup (V s))
+          (_ : ∀ s, InnerProductSpace ℝ (V s))
+          (_ : TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin (Module.finrank ℝ E - 2))) V))
+          (_ : FiberBundle (EuclideanSpace ℝ (Fin (Module.finrank ℝ E - 2))) V)
+          (_ : VectorBundle ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E - 2))) V)
+          (_ : ContMDiffVectorBundle ∞ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E - 2))) V
+            𝓘(ℝ, Fin 2 → ℝ))
+          (_ : IsContMDiffRiemannianBundle 𝓘(ℝ, Fin 2 → ℝ) ∞
+            (EuclideanSpace ℝ (Fin (Module.finrank ℝ E - 2))) V)
+          (ιE : TotalSpace (EuclideanSpace ℝ (Fin (Module.finrank ℝ E - 2))) V →
+            TangentBundle I M),
+          ContMDiff (𝓘(ℝ, Fin 2 → ℝ).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E - 2))))
+            I.tangent ((r - 1 : ℕ∞) : ℕ∞ω) ιE ∧
+          (∀ z, (ιE z).proj = b z.proj) ∧
+          (∀ s : Shat, ∃ A : V s →L[ℝ] E, ∀ w : V s, @Eq E (ιE ⟨s, w⟩).snd (A w)) ∧
+          (∀ z, g.inner (ιE z).proj (ιE z).snd (ιE z).snd = ‖z.2‖ ^ 2) ∧
+          (∀ z, ιE z ∈ normalSetFinite g S) ∧
+          (∀ v ∈ normalSetFinite g S, ∃ z, ιE z = v) := by
+  obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier g hr hnorm hdim hSc hSne hS
+  refine ⟨Shat, hShat, ?_⟩
+  intro _
+  obtain ⟨hc, ht, hm, b, hb, hbinj, hbS, R, hRb, hR⟩ := hrest
+  have := hc
+  have := ht
+  have := hm
+  obtain ⟨V, i1, i2, i3, i4, i5, i6, i7, ιE, h1, h2, h3, h4, h5, h6, -⟩ :=
+    exists_soulNormalBundle (EB := Fin 2 → ℝ) g hr hS b hb hbS ⟨R, hRb, hR⟩
+  exact ⟨hc, ht, hm, b, hb, hbinj, hbS, V, i1, i2, i3, i4, i5, i6, i7, ιE, h1, h2, h3, h4, h5, h6⟩
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end NormalParamBundleApplications

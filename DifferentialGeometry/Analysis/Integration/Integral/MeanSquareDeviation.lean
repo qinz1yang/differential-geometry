@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Average
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Algebra.Order.Star.Real
+
+public section
 
 noncomputable section
 open MeasureTheory
@@ -92,7 +97,6 @@ theorem monotoneOn_integral_norm_sub_average_sq_ball
   apply (integral_norm_sub_average_sq_le_integral_norm_sub_sq hfr m).trans
   exact setIntegral_mono_set (hfs.sub (memLp_const m)).norm.integrable_sq
     (Filter.Eventually.of_forall fun x => sq_nonneg _) (Filter.Eventually.of_forall hrs')
-
 
 end DifferentialGeometry.Analysis
 

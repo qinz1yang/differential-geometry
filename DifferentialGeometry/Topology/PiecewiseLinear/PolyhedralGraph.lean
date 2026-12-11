@@ -3,18 +3,35 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.NatEmbedding
-import Mathlib.Topology.Order.AtTopBotIxx
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTower
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
+module
+
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph.Defs
+public import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology.Homotopy
@@ -154,23 +171,10 @@ theorem exists_tetrahedron_oneSkeleton :
     exact ⟨{(v : EuclideanSpace ℝ (Fin 3)), (w : EuclideanSpace ℝ (Fin 3))},
       ((SimplicialComplex.edgeGraph_adj L v w).mp hw).2,
       Finset.card_pair hvw⟩
-  refine ⟨L, hLfin, hdim, hedge, isConnected_space_of_edgeGraph_connected L ?_,
+  refine ⟨L, hLfin, hdim, hedge, DifferentialGeometry.Topology.SimplicialComplex.isConnected_space_of_edgeGraph_connected L ?_,
     fun v h => by rw [hdegree v] at h; omega, ?_⟩
   · simpa only [hgraph] using (SimpleGraph.connected_top : (⊤ : SimpleGraph L.vertices).Connected)
   · exact ⟨Classical.choice hnonempty, hdegree _⟩
-
-open Classical in
-def derivedNeighborhoodExhaustionAmbient {m : ℕ}
-    (A L : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))) :
-    Set (EuclideanSpace ℝ (Fin m)) :=
-  ⋃ i, (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space
-
-open Classical in
-def derivedNeighborhoodExhaustionCore {m : ℕ}
-    (A L : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))) :
-    Set (derivedNeighborhoodExhaustionAmbient A L) :=
-  deformationRetractExhaustionCore (fun i => (L i).space)
-    (fun i => (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space)
 
 open Classical in
 def IsDerivedNeighborhoodExhaustion (N K : Set X) : Prop :=
@@ -183,20 +187,15 @@ def IsDerivedNeighborhoodExhaustion (N K : Set X) : Prop :=
       (Subtype.val : J.space → EuclideanSpace ℝ (Fin m)) ⁻¹'
         convexHull ℝ ((s : Finset (EuclideanSpace ℝ (Fin m))) :
           Set (EuclideanSpace ℝ (Fin m)))) ∧
-    (∀ i, (A i).faces.Finite) ∧
-    (∀ i, (L i).faces ⊆ (A i).faces) ∧
-    (∀ i s, s ∈ (L i).faces → s.card ≤ 2) ∧
-    (∀ i, IsCombinatorialManifoldWithBoundary n (A i)) ∧
-    (∀ i, IsCombinatorialManifoldWithBoundary n
-      (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i))) ∧
-    Monotone (fun i => (A i).faces) ∧
-    Monotone (fun i => (L i).faces) ∧
-    (∀ {i j}, i ≤ j → ∀ s ∈ (A i).faces,
-      s ∈ (L j).faces → s ∈ (L i).faces) ∧
-    (∀ i {x : EuclideanSpace ℝ (Fin m)},
-      x ∈ (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space →
-        (@derivedNeighborhood _ _ _ (Classical.decEq _) (A (i + 1)) (L (i + 1))).space ∈
-          nhdsWithin x (derivedNeighborhoodExhaustionAmbient A L)) ∧
+    EuclideanComplexSequence.facesFinite ⟨m, A⟩ ∧
+    DerivedNeighborhoodExhaustion.graphFacesSubset ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.graphOneDimensional ⟨⟨m, A⟩, L⟩ ∧
+    EuclideanComplexSequence.isManifold ⟨m, A⟩ n ∧
+    DerivedNeighborhoodExhaustion.derivedNeighborhoodIsManifold ⟨⟨m, A⟩, L⟩ n ∧
+    EuclideanComplexSequence.monotoneFaces ⟨m, A⟩ ∧
+    DerivedNeighborhoodExhaustion.monotoneGraphFaces ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.graphRestrict ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.nextStageMemNhdsWithin ⟨⟨m, A⟩, L⟩ ∧
     IsEmbedding f ∧
     Set.range f = N ∧
     f '' derivedNeighborhoodExhaustionCore A L = K
@@ -207,20 +206,15 @@ def IsPLDerivedNeighborhoodExhaustion (N K U : Set X) : Prop :=
     (T : LocallyFinitePLPieceIn (EuclideanSpace ℝ (Fin m)) n X U)
     (A L : ℕ → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))),
     T.complex.faces = ⋃ i, (A i).faces ∧
-    (∀ i, (A i).faces.Finite) ∧
-    (∀ i, (L i).faces ⊆ (A i).faces) ∧
-    (∀ i s, s ∈ (L i).faces → s.card ≤ 2) ∧
-    (∀ i, IsCombinatorialManifoldWithBoundary n (A i)) ∧
-    (∀ i, IsCombinatorialManifoldWithBoundary n
-      (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i))) ∧
-    Monotone (fun i => (A i).faces) ∧
-    Monotone (fun i => (L i).faces) ∧
-    (∀ {i j}, i ≤ j → ∀ s ∈ (A i).faces,
-      s ∈ (L j).faces → s ∈ (L i).faces) ∧
-    (∀ i {x : EuclideanSpace ℝ (Fin m)},
-      x ∈ (@derivedNeighborhood _ _ _ (Classical.decEq _) (A i) (L i)).space →
-        (@derivedNeighborhood _ _ _ (Classical.decEq _) (A (i + 1)) (L (i + 1))).space ∈
-          nhdsWithin x (derivedNeighborhoodExhaustionAmbient A L)) ∧
+    EuclideanComplexSequence.facesFinite ⟨m, A⟩ ∧
+    DerivedNeighborhoodExhaustion.graphFacesSubset ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.graphOneDimensional ⟨⟨m, A⟩, L⟩ ∧
+    EuclideanComplexSequence.isManifold ⟨m, A⟩ n ∧
+    DerivedNeighborhoodExhaustion.derivedNeighborhoodIsManifold ⟨⟨m, A⟩, L⟩ n ∧
+    EuclideanComplexSequence.monotoneFaces ⟨m, A⟩ ∧
+    DerivedNeighborhoodExhaustion.monotoneGraphFaces ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.graphRestrict ⟨⟨m, A⟩, L⟩ ∧
+    DerivedNeighborhoodExhaustion.nextStageMemNhdsWithin ⟨⟨m, A⟩, L⟩ ∧
     Set.range (fun x : derivedNeighborhoodExhaustionAmbient A L => T.map x) = N ∧
     (fun x : derivedNeighborhoodExhaustionAmbient A L => T.map x) ''
       derivedNeighborhoodExhaustionCore A L = K
@@ -269,7 +263,7 @@ def IsLocallyFiniteRegularNeighborhoodOf (N K U : Set X) : Prop :=
     N ∈ nhdsSet K ∧
     IsLocallyFinitePolyhedralManifoldWithBoundary (n := n) n N
 
-theorem IsLocallyFiniteRegularNeighborhoodOf.mem_nhdsSet {N K U : Set X}
+protected theorem IsLocallyFiniteRegularNeighborhoodOf.mem_nhdsSet {N K U : Set X}
     (h : IsLocallyFiniteRegularNeighborhoodOf (n := n) N K U) : N ∈ nhdsSet K := by
   exact h.2.1
 
@@ -538,7 +532,7 @@ private theorem derivedNeighborhood_disjointUnionComplex_faces
     have hcentroidCj : σ.centroid ℝ id ∈ (C j).space := by
       apply space_mono_of_faces_subset (hHC j)
       exact (H j).convexHull_subset_space hσj
-        (openSimplex_subset_convexHull σ (centroid_mem_openSimplex_of_mem_faces (H j) σ hσj))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ (centroid_mem_openSimplex_of_mem_faces (H j) σ hσj))
     have hji : j = i := by
       by_contra hneji
       exact Set.disjoint_left.mp (hdis hneji) hcentroidCj hcentroidCi

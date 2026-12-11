@@ -1,29 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+module
 
-/-!
-# Recollaring the merge contraction from a product diffeomorphism
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
 
-A product diffeomorphism of the merged piece suffices to decrease the presentation complexity.
-The remaining collars are reconstructed by contraction recollaring; no agreement with the
-original full half collars is required. An annular host gives a product diffeomorphism by
-absorbing its long collar into the solid torus. A pants host uses the actual single-seam
-filling product for all three boundary circles, with linear matching or an explicit torus
-mapping-class classification input.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
   (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
@@ -41,7 +31,7 @@ theorem mergeBase_kind_mem :
 theorem exists_merge_of_diffeomorph
     (B : PlanarBase.{u} (E.kind (E.hostPiece j b) - 1))
     (he : Nonempty
-      ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       (E.mergeContraction j b h hf hext).cutCarrier.model⟯
         (E.mergeContraction j b h hf hext).components.piece
           (E.mergeLast j b h hf hext))) :
@@ -60,7 +50,7 @@ theorem exists_planarBase_diffeomorph_merge_of_hostKind_eq_two
     (hk2 : E.kind (E.hostPiece j b) = 2) :
     ∃ B : PlanarBase.{u} (E.kind (E.hostPiece j b) - 1),
       Nonempty
-        ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+        ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (E.mergeContraction j b h hf hext).cutCarrier.model⟯
           (E.mergeContraction j b h hf hext).components.piece
             (E.mergeLast j b h hf hext)) := by
@@ -78,10 +68,9 @@ theorem exists_merge_of_selfSeamFree_of_hostKind_eq_two
   obtain ⟨B, he⟩ := E.exists_planarBase_diffeomorph_merge_of_hostKind_eq_two j b h hf hext hk2
   exact E.exists_merge_of_diffeomorph j b h hf hext B he
 
-
 def fillingProductRestrictDiffeomorph
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q))
+    (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) :
     (fillingProductCarrier E j).Carrier ≃ₘ⟮(fillingProductCarrier E j).model,
@@ -98,7 +87,7 @@ def fillingProductRestrictDiffeomorph
       E.toTorus.rightPiece k ∈ E.toTorus.seamPair j → k ∈ ({j} : Finset _) := by
     intro k hk
     exact Finset.mem_singleton.mpr (h.eq_of_internal hf hk.1 hk.2)
-  let e := E.toTorus.restrictAlongHomeomorph_of_all (E.toTorus.seamPair j) {j}
+  let e := E.toTorus.restrictAlongHomeomorphOfAll (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) hAll
   refine { e with contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
   · apply (E.toTorus.contMDiff_restrictCarrier_iff (E.toTorus.seamPair j) hext e).mpr
@@ -110,7 +99,7 @@ def fillingProductRestrictDiffeomorph
         (fillingProduct_internal E j) ∘ e.symm = Subtype.val := by
       funext x
       exact congrArg Subtype.val (e.apply_symm_apply x)
-    have hs : ContMDiffOn (𝓡∂ 3) (NoCuts.carrier Q).model ∞
+    have hs : ContMDiffOn (𝓡∂ 3) (Geometrization.carrier Q).model ∞
         (E.toTorus.restrictAlongMap (E.toTorus.seamPair j) {j}
           (fillingProduct_internal E j) ∘ e.symm) Set.univ := by
       rw [heq]
@@ -121,10 +110,9 @@ def fillingProductRestrictDiffeomorph
         (N := (E.toTorus.restrictCarrier (E.toTorus.seamPair j) hext).Carrier)
         e.symm Set.univ e.symm.continuous.continuousOn hs)
 
-
 def fillingProductMergeDiffeomorph
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q))
+    (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) :
     (fillingProductCarrier E j).Carrier ≃ₘ⟮(fillingProductCarrier E j).model,
@@ -147,23 +135,21 @@ def fillingProductMergeDiffeomorph
         T.cutCarrier.kind hk.symm e.symm).mpr e.symm.contMDiff }
   exact d.trans (T.contractLastDiffeomorph S hext hk (h.isConnected_region hf hext))
 
-
 theorem exists_merge_of_fillingProduct
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q))
+    (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b)
     (B : PlanarBase.{u} (E.kind (E.hostPiece j b) - 1))
     (he : Nonempty
-      ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier)) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q),
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q),
       E'.complexity + 1 = E.complexity := by
   obtain ⟨e⟩ := he
   exact E.exists_merge_of_diffeomorph j b h hf
     (TorusPresentation.externalPiece_not_mem_of_closed _ _) B
     ⟨e.trans (E.fillingProductMergeDiffeomorph j b h hf)⟩
-
 
 include h in
 theorem hostSelfSeamFree_of_kind_two
@@ -174,12 +160,12 @@ theorem hostSelfSeamFree_of_kind_two
 
 theorem exists_fillingProduct_of_hostKind_eq_two
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q))
+    (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk2 : E.kind (E.hostPiece j b) = 2) :
     ∃ B : PlanarBase.{u} (E.kind (E.hostPiece j b) - 1),
       Nonempty
-        ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+        ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) := by
   have hf := E.hostSelfSeamFree_of_kind_two j b h hk2
   obtain ⟨B, e⟩ := E.exists_planarBase_diffeomorph_merge_of_hostKind_eq_two j b h hf
@@ -191,29 +177,29 @@ section ClosedConsumers
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 theorem exists_fillingProduct_of_hostKind_eq_three_of_linearSeam
-    (E : ElementaryPresentation (NoCuts.carrier Q))
+    (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) (hlin : E.IsLinearSeam j) :
     ∃ B : PlanarBase.{u} 2, Nonempty
-      ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) := by
   exact ⟨annulusPlanarBase, E.exists_fillingProductDiffeomorph_of_linear j b h hk3 hlin⟩
 
 theorem exists_fillingProduct_of_hostKind_eq_three_of_torusMappingClassLinear
-    (hT : TorusMappingClassLinear) (E : ElementaryPresentation (NoCuts.carrier Q))
+    (hT : TorusMappingClassLinear) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hk3 : E.kind (E.hostPiece j b) = 3) :
     ∃ B : PlanarBase.{u} 2, Nonempty
-      ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) := by
-  exact ⟨annulusPlanarBase, E.exists_fillingProductDiffeomorph hT j b h hk3⟩
+  exact ⟨annulusPlanarBase, E.exists_fillingProductDiffeomorph_of_torusMappingClassLinear hT j b h hk3⟩
 
 theorem exists_planarBase_diffeomorph_merge_of_linearSeam
-    (E : ElementaryPresentation (NoCuts.carrier Q))
+    (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) (hlin : E.IsLinearSeam j) :
     ∃ B : PlanarBase.{u} (E.kind (E.hostPiece j b) - 1), Nonempty
-      ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (E.mergeContraction j b h hf
           (TorusPresentation.externalPiece_not_mem_of_closed _ _)).cutCarrier.model⟯
         (E.mergeContraction j b h hf
@@ -233,11 +219,11 @@ theorem exists_planarBase_diffeomorph_merge_of_linearSeam
     exact ⟨B, ⟨e.trans (E.fillingProductMergeDiffeomorph j b h hf)⟩⟩
 
 theorem exists_planarBase_diffeomorph_merge_of_torusMappingClassLinear
-    (hT : TorusMappingClassLinear) (E : ElementaryPresentation (NoCuts.carrier Q))
+    (hT : TorusMappingClassLinear) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) :
     ∃ B : PlanarBase.{u} (E.kind (E.hostPiece j b) - 1), Nonempty
-      ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      ((B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (E.mergeContraction j b h hf
           (TorusPresentation.externalPiece_not_mem_of_closed _ _)).cutCarrier.model⟯
         (E.mergeContraction j b h hf
@@ -258,20 +244,20 @@ theorem exists_planarBase_diffeomorph_merge_of_torusMappingClassLinear
     exact ⟨B, ⟨e.trans (E.fillingProductMergeDiffeomorph j b h hf)⟩⟩
 
 theorem exists_merge_of_selfSeamFree_of_linearSeam
-    (E : ElementaryPresentation (NoCuts.carrier Q))
+    (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) (hlin : E.IsLinearSeam j) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q),
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q),
       E'.complexity + 1 = E.complexity := by
   obtain ⟨B, he⟩ := E.exists_planarBase_diffeomorph_merge_of_linearSeam j b h hf hlin
   exact E.exists_merge_of_diffeomorph j b h hf
     (TorusPresentation.externalPiece_not_mem_of_closed _ _) B he
 
 theorem exists_merge_of_selfSeamFree_of_torusMappingClassLinear
-    (hT : TorusMappingClassLinear) (E : ElementaryPresentation (NoCuts.carrier Q))
+    (hT : TorusMappingClassLinear) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q),
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q),
       E'.complexity + 1 = E.complexity := by
   obtain ⟨B, he⟩ := E.exists_planarBase_diffeomorph_merge_of_torusMappingClassLinear hT j b h hf
   exact E.exists_merge_of_diffeomorph j b h hf
@@ -279,4 +265,4 @@ theorem exists_merge_of_selfSeamFree_of_torusMappingClassLinear
 
 end ClosedConsumers
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

@@ -1,0 +1,77 @@
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.Connection.MetricLocality
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set Filter
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry
+
+section Christoffel
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+
+end Christoffel
+
+section Disk
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+  {U : ℂ → M} {z : ℂ}
+
+omit [FiniteDimensional ℝ E] in
+theorem diskMapConformalAt_congr_of_metric
+    (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (h : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z), g₁.inner (U z) v w = g₂.inner (U z) v w) :
+    DiskMapConformalAt g₁ U z ↔ DiskMapConformalAt g₂ U z := by
+  unfold DiskMapConformalAt
+  simp only [h]
+
+theorem diskMapTension_congr_of_metric_eventuallyEq
+    (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (h : ∀ᶠ y in 𝓝 (U z), ∀ v w : TangentSpace 𝓘(ℝ, E) y,
+      g₁.inner y v w = g₂.inner y v w) :
+    diskMapTension g₁ U z = diskMapTension g₂ U z := by
+  have hcov (v w : ℂ) :
+      diskMapCovariantPartial g₁ U z v w = diskMapCovariantPartial g₂ U z v w := by
+    unfold diskMapCovariantPartial
+    have h' : ∀ᶠ y in 𝓝 ((fun t : ℝ => U (z + t • v)) 0), ∀ a b : TangentSpace 𝓘(ℝ, E) y,
+        g₁.inner y a b = g₂.inner y a b := by
+      simpa only [zero_smul, add_zero] using h
+    exact DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_of_metric_eventuallyEq g₁ g₂ _ _ 0 h'
+  unfold diskMapTension
+  rw [hcov 1 1, hcov Complex.I Complex.I]
+
+omit [FiniteDimensional ℝ E] in
+theorem riemannianAreaDensity_congr_of_metric
+    (g₁ g₂ : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (h : ∀ v w : TangentSpace 𝓘(ℝ, E) (U z), g₁.inner (U z) v w = g₂.inner (U z) v w) :
+    riemannianAreaDensity g₁ U z = riemannianAreaDensity g₂ U z := by
+  unfold riemannianAreaDensity tangentTwoJacobian
+  simp only [h]
+
+end Disk
+
+end DifferentialGeometry.Geometry

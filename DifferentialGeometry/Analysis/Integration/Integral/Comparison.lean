@@ -1,25 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+public section
 
 noncomputable section
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
-
-namespace MeasureTheory
-
-theorem setIntegral_le_of_ae_eq_on_sdiff
-    {P : Type*} [MeasurableSpace P] {μ : Measure P} {s t : Set P}
-    (hs : MeasurableSet s) (hst : s ⊆ t) {f g : P → ℝ}
-    (hf : IntegrableOn f t μ) (hg : IntegrableOn g t μ)
-    (hfg : f =ᵐ[μ.restrict (t \ s)] g)
-    (hle : (∫ x in t, f x ∂μ) ≤ ∫ x in t, g x ∂μ) :
-    (∫ x in s, f x ∂μ) ≤ ∫ x in s, g x ∂μ := by
-  have hdiff := integral_congr_ae hfg
-  rw [setIntegral_sdiff hs hf hst, setIntegral_sdiff hs hg hst] at hdiff
-  linarith
-
-end MeasureTheory
 
 end
 
@@ -41,3 +30,31 @@ theorem integral_ge_of_mul_sq_le {a b C : ℝ} (hab : a ≤ b)
   rwa [heq] at hle
 
 end intervalIntegral
+
+namespace DifferentialGeometry.Analysis
+
+theorem intervalIntegrable_and_integral_le_of_abs_le_mul_sq {f : ℝ → ℝ} {l b C : ℝ}
+    (hlb : l ≤ b) (hcont : ContinuousOn f (Set.Ioo l b))
+    (hbound : ∀ s ∈ Set.Ioo l b, |f s| ≤ C * s ^ 2) :
+    IntervalIntegrable f volume l b ∧
+      (∫ s in l..b, f s) ≤ (C / 3) * (b ^ 3 - l ^ 3) := by
+  have hpoly : IntervalIntegrable (fun s : ℝ => C * s ^ 2) volume l b :=
+    (continuous_const.mul (continuous_id.pow 2)).intervalIntegrable _ _
+  have hfint : IntervalIntegrable f volume l b := by
+    rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hlb]
+    exact ((intervalIntegrable_iff_integrableOn_Ioo_of_le hlb).mp hpoly).mono'
+      (hcont.aestronglyMeasurable measurableSet_Ioo)
+      (by
+        filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
+        simpa only [Real.norm_eq_abs] using hbound s hs)
+  refine ⟨hfint, ?_⟩
+  have hle := intervalIntegral.integral_mono_on_of_le_Ioo hlb hfint hpoly
+    (fun s hs => (le_abs_self (f s)).trans (by
+      simpa only [Real.norm_eq_abs] using hbound s hs))
+  have hpolyval : (∫ s in l..b, C * s ^ 2) = (C / 3) * (b ^ 3 - l ^ 3) := by
+    rw [intervalIntegral.integral_const_mul, integral_pow]
+    norm_num
+    ring
+  rwa [hpolyval] at hle
+
+end DifferentialGeometry.Analysis

@@ -1,20 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
-import DifferentialGeometry.Geometry.Measure.MetricComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Measure.MetricComparison
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle MeasureTheory Set
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,28 +28,28 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedSetVolumeComparison.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [SigmaCompactSpace M] in
 theorem fixed_set_metric_comparison_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T r : ℝ) {U : Set M} (hr : 0 < r)
     (hslab : Icc (T - r ^ 2) T ⊆ D.carrier)
     (hreg : Ioc (T - r ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - r ^ 2) T, ∀ x ∈ U,
-      r ^ 4 * normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ 1)
+      r ^ 4 * normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ 1)
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
     ∀ t ∈ Icc (T - eps * r ^ 2) T, t ∈ D.carrier ∧
       ∀ x ∈ U, ∀ v : TangentSpace I x,
-        (S.base.metric T).inner x v v ≤
+        (S.metric T).inner x v v ≤
             Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * eps) *
-              (S.base.metric t).inner x v v ∧
-          (S.base.metric t).inner x v v ≤
+              (S.metric t).inner x v v ∧
+          (S.metric t).inner x v v ≤
             Real.exp (2 * (Module.finrank ℝ E : ℝ) ^ 2 * eps) *
-              (S.base.metric T).inner x v v := by
+              (S.metric T).inner x v v := by
   let n : ℝ := Module.finrank ℝ E
   let A : ℝ := n ^ 2 / r ^ 2
   let Q : ℝ := Real.exp (2 * n ^ 2 * eps)
@@ -68,20 +74,20 @@ theorem fixed_set_metric_comparison_of_rm
   have hric : ∀ t ∈ Icc (T - eps * r ^ 2) T, ∀ x ∈ U,
       ∀ v : TangentSpace I x,
         |S.ricciAt t x (vec2 (I := I) v v)| ≤
-          A * (S.base.metric t).inner x v v := by
+          A * (S.metric t).inner x v v := by
     intro t ht x hx v
-    have hcurv : normSq0S (I := I) (S.base.metric t) x 4
-        (S.base.rm04 t x) ≤ 1 / r ^ 4 := by
+    have hcurv : normSq0S (I := I) (S.metric t) x 4
+        (S.rm04 t x) ≤ 1 / r ^ 4 := by
       apply (le_div_iff₀ (pow_pos hr 4)).2
       simpa only [mul_comm] using hRm t (hbig ht) x hx
-    have hquad := ricci_quadratic_form_bound_of_solution_curvature_bound
+    have hquad := DifferentialGeometry.Geometry.Metric.Family.ricci_quadratic_form_bound_of_solution_curvature_bound
       (I := I) S x v hcurv
     rw [← metricRicciAt_apply_eq_ricciTensor, hsqrt] at hquad
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
       A, n, div_eq_mul_inv, one_mul] using hquad
-  have hequiv := metric_uniform_equivalent_on_window_of_solutions (I := I)
+  have hequiv := DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.metric_uniform_equivalent_on_window_of_solutions (I := I)
     (fun _ : ℕ ↦ S) (fun _ ↦ hS) U (T - eps * r ^ 2) T T 1 A
-    (S.base.metric T) hwin hT (by norm_num) hA
+    (S.metric T) hwin hT (by norm_num) hA
     (fun _ ↦ by
       refine ⟨by norm_num, ?_⟩
       intro x hx v
@@ -104,38 +110,38 @@ theorem fixed_set_metric_comparison_of_rm
       2 * A * |t - T| ≤ 2 * A * (eps * r ^ 2) :=
         mul_le_mul_of_nonneg_left habs (mul_nonneg (by norm_num) hA)
       _ = 2 * n ^ 2 * eps := hscale
-  have hpair := (metricUniformEquivalentOn_of_le
+  have hpair := (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le
     (hequiv 0 t ht) hFQ).2 x hx v
-  change (S.base.metric T).inner x v v ≤ Q * (S.base.metric t).inner x v v ∧
-    (S.base.metric t).inner x v v ≤ Q * (S.base.metric T).inner x v v
+  change (S.metric T).inner x v v ≤ Q * (S.metric t).inner x v v ∧
+    (S.metric t).inner x v v ≤ Q * (S.metric T).inner x v v
   refine ⟨?_, hpair.2⟩
   calc
-    (S.base.metric T).inner x v v =
-        Q * (Q⁻¹ * (S.base.metric T).inner x v v) := by
+    (S.metric T).inner x v v =
+        Q * (Q⁻¹ * (S.metric T).inner x v v) := by
       field_simp [hQ.ne']
-    _ ≤ Q * (S.base.metric t).inner x v v :=
+    _ ≤ Q * (S.metric t).inner x v v :=
       mul_le_mul_of_nonneg_left hpair.1 hQ.le
 
 theorem fixed_set_volume_comparison_of_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T r : ℝ) {U : Set M} (hU : MeasurableSet U) (hr : 0 < r)
     (hslab : Icc (T - r ^ 2) T ⊆ D.carrier)
     (hreg : Ioc (T - r ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - r ^ 2) T, ∀ x ∈ U,
-      r ^ 4 * normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ 1)
+      r ^ 4 * normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ 1)
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
     T - eps * r ^ 2 ∈ D.carrier ∧
       riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (T - eps * r ^ 2)) U ≤
+          (S.metric (T - eps * r ^ 2)) U ≤
         ENNReal.ofReal (Real.exp ((Module.finrank ℝ E : ℝ) ^ 3 * eps)) *
-          riemannianVolumeMeasure (I := I) (M := M) (S.base.metric T) U := by
+          riemannianVolumeMeasure (I := I) (M := M) (S.metric T) U := by
   have ht : T - eps * r ^ 2 ∈ Icc (T - eps * r ^ 2) T :=
     ⟨le_rfl, sub_le_self _ (mul_nonneg heps.le (sq_nonneg r))⟩
   have hmetric := fixed_set_metric_comparison_of_rm S hS T r hr hslab hreg hRm
     heps heps1 (T - eps * r ^ 2) ht
   refine ⟨hmetric.1, ?_⟩
   have hvolume := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-    (S.base.metric T) (S.base.metric (T - eps * r ^ 2))
+    (S.metric T) (S.metric (T - eps * r ^ 2))
     (Real.exp_pos (2 * (Module.finrank ℝ E : ℝ) ^ 2 * eps)) hU
     (fun x hx v ↦ (hmetric.2 x hx v).2)
   have hfactor : Real.sqrt
@@ -151,6 +157,6 @@ theorem fixed_set_volume_comparison_of_rm
     rw [hexp, Real.sqrt_sq (Real.exp_pos _).le]
   simpa only [hfactor] using hvolume
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

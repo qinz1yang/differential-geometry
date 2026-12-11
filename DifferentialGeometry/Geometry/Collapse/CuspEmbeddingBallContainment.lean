@@ -1,13 +1,21 @@
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingDiffeomorph
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FirstExit
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingGeometry
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FirstExit
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Topology.Manifold GC.Endpoint Bundle Manifold Set
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold Bundle Manifold Set
 open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -16,7 +24,7 @@ universe u
 
 private theorem isCompact_cusp_height_le (H : ℝ) :
     IsCompact {q : CuspHalfSpace | q.2.val 0 ≤ H} := by
-  let f : Torus × Icc (0 : ℝ) H → CuspHalfSpace := fun q =>
+  let f : Topology.Torus × Icc (0 : ℝ) H → CuspHalfSpace := fun q =>
     (q.1, halfSpaceOneHomeomorph.symm ⟨q.2.val, q.2.property.1⟩)
   have hf : Continuous f := by
     refine continuous_fst.prodMk ?_
@@ -42,8 +50,8 @@ private theorem isCompact_cusp_height_le (H : ℝ) :
   rw [← hrange]
   exact isCompact_range hf
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem metricPathELength_congr_path
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
     {γ γ' : ℝ → W.Carrier} {a b : ℝ} (heq : EqOn γ γ' (Icc a b)) :

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Double.InteriorPatches
-import DifferentialGeometry.Topology.Double.SeamPatch
-import DifferentialGeometry.Topology.Manifold.ContMDiff.DomainOpenSubtype
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveCoordinates
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Double.InteriorPatches
+public import DifferentialGeometry.Topology.Double.SeamPatch
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.DomainOpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,16 +23,13 @@ variable {M : Type*} [TopologicalSpace M] [CompactSpace M] [T2Space M]
   (hheight : ∀ q, r (c q) = q.2.val)
   (hsmall : ∀ x, r x ≤ a → x ∈ range c) (hc : IsEmbedding c) (ha : 0 < a) (b : B)
 
-
 def doublePositiveStrip : Opens (B × ℝ) :=
   ⟨{q | 0 < q.2 ∧ q.2 < a},
     (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)⟩
 
-
 def doublePositiveBand : Opens M :=
   ⟨{x | 0 < r x ∧ r x < a},
     (isOpen_lt continuous_const r.continuous).inter (isOpen_lt r.continuous continuous_const)⟩
-
 
 theorem source_doubleSeam_positive_transition :
     ((doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b).trans
@@ -45,7 +46,6 @@ theorem source_doubleSeam_positive_transition :
     have hqa : |q.2| < a := by rw [abs_of_pos hq.1]; exact hq.2
     exact ⟨hqa, by rw [doubleHeight_seamPatch B r hr hz hn c hheight hsmall hc ha b hqa]; exact hq.1⟩
 
-
 theorem source_doublePositive_seam_transition :
     ((doublePositivePatch B r hr hn).trans
       (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b).symm).source =
@@ -57,7 +57,6 @@ theorem source_doublePositive_seam_transition :
   change (0 < r x ∧ |r x| < a) ↔ _
   rw [abs_of_nonneg (hn x)]
   rfl
-
 
 theorem contMDiffOn_doubleSeam_positive_transition
     (d : Diffeomorph (J.prod 𝓘(ℝ, ℝ)) I (doublePositiveStrip B (a := a)) (doublePositiveBand r (a := a)) ∞)
@@ -75,7 +74,6 @@ theorem contMDiffOn_doubleSeam_positive_transition
   rw [doubleSeamPatch_of_nonneg B r hr hz hn c hheight hsmall hc ha b
     (by rw [abs_of_pos q.property.1]; exact q.property.2) q.property.1.le]
   exact (hd q).symm
-
 
 theorem contMDiffOn_doublePositive_seam_transition
     (d : Diffeomorph (J.prod 𝓘(ℝ, ℝ)) I (doublePositiveStrip B (a := a)) (doublePositiveBand r (a := a)) ∞)

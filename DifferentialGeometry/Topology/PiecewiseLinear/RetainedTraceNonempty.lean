@@ -1,0 +1,59 @@
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurvivingTrace
+
+public section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+universe u
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
+  [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : EdgeIndex 𝒦 𝒦' → ℕ}
+  {Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
+
+theorem modified_second_boundary_trace_nonempty
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+      Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') (Ψ : M₂ ≃ₜ M₂)
+    (hfix : EqOn Ψ id (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e))) :
+    (G (ends e).1 '' CpBd (ends e).1 ∩ Ψ '' (G (ends e).2 '' CpBd (ends e).2)).Nonempty := by
+  have hinv : EqOn Ψ.symm id (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)) := by
+    intro x hx
+    have heq := congrArg Ψ.symm (hfix hx)
+    simpa only [Homeomorph.symm_apply_apply, id_eq] using heq.symm
+  obtain ⟨x, ⟨y, hy, hyx⟩, hxB⟩ :=
+    modified_first_boundary_trace_nonempty hprep hpack e Ψ.symm hinv
+  refine ⟨Ψ x, ?_, mem_image_of_mem Ψ hxB⟩
+  rw [← hyx, Ψ.apply_symm_apply]
+  exact hy
+
+theorem retained_trace_nonempty
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
+      Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
+    (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀
+      Bb₁ Sp Tp cnt Pg G) (e : EdgeIndex 𝒦 𝒦') (Ψ : M₂ ≃ₜ M₂)
+    (hfix : EqOn Ψ id (G (ends e).1 '' (Ab₀ e ∪ Ab₁ e)))
+    {ι : Type*} {Γ : ι → Set M₂} (I : Set ι)
+    (htrace : G (ends e).1 '' CpBd (ends e).1 ∩
+      Ψ '' (G (ends e).2 '' CpBd (ends e).2) = ⋃ k : I, Γ k.1) :
+    I.Nonempty := by
+  obtain ⟨x, hx⟩ := modified_second_boundary_trace_nonempty hprep hpack e Ψ hfix
+  obtain ⟨k, -⟩ := mem_iUnion.mp (htrace.subset hx)
+  exact ⟨k.1, k.2⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear

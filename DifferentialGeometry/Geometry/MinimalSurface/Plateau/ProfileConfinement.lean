@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.BarrierProfile
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexBarrier
-import DifferentialGeometry.Geometry.HarmonicMap.StrictConvexBarrier
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientCriticalSet
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientCriticalSet
+public import DifferentialGeometry.Geometry.HarmonicMap.StrictConvexBarrier
+public import DifferentialGeometry.Geometry.Metric.Conformal.BarrierProfile
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConvexBarrier
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ noncomputable section
 open Bundle Filter Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
+open DifferentialGeometry.Geometry.Metric.Conformal
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
@@ -18,9 +22,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- A Morrey disk for the conformal completion profile stays in the original
-sublevel, has strict interior confinement, and sees the original metric germ.
-The disk and its prescribed boundary loop are unchanged. -/
 theorem IsMorreyDisk.profile_confinement
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -64,7 +65,7 @@ theorem IsMorreyDisk.profile_confinement
     have hxzero : ρ x = 0 :=
       (barrier_eq_self ha (hxle.trans (half_pos ha).le)).symm.trans hx
     rw [hess_profileMetric_barrier]
-    exact mul_pos (sq_pos_of_pos (inv_pos.mpr ((cutoff_pos_iff ha (ρ x)).2 (hρa x))))
+    exact mul_pos (sq_pos_of_pos (inv_pos.mpr ((DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha (ρ x)).2 (hρa x))))
       (add_pos_of_pos_of_nonneg (hcontact x hxzero v hv)
         (mul_nonneg (hnonneg x) (metric_inner_self_nonneg g x v)))
   have hstrict := lt_of_planarTension_eq_zero_of_hessian_pos_of_finite_critical_set
@@ -89,5 +90,22 @@ theorem IsMorreyDisk.profile_confinement
   · intro z
     exact profile_preserved_germs g a ha ρ hρ hρa (u z)
       ((hle z).trans_lt (half_pos ha))
+
+theorem IsMorreyDisk.range_le_of_profile
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a)
+    (ρ : M → ℝ) (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ)
+    (hρa : ∀ x, ρ x < a)
+    (hbase : ∀ x : M, 0 < ρ x → ∀ v : TangentSpace 𝓘(ℝ, E) x,
+      0 ≤ hessFun g ρ x v v)
+    (hcontact : ∀ x : M, ρ x = 0 → ∀ v : TangentSpace 𝓘(ℝ, E) x,
+      v ≠ 0 → 0 < hessFun g ρ x v v)
+    {γ : freeLoop M} {u : C(closedDisk, M)}
+    (hu : IsMorreyDisk (profileMetric g a ha ρ hρ hρa) γ u)
+    (hγ : IsSmoothEmbeddedLoop (E := E) γ)
+    (hboundary : ∀ θ : loopCircle, ρ (γ θ) ≤ 0) :
+    range u ⊆ {x | ρ x ≤ 0} := by
+  rintro _ ⟨z, rfl⟩
+  exact (IsMorreyDisk.profile_confinement g a ha ρ hρ hρa hbase hcontact hu hγ
+    hboundary).1 z
 
 end DifferentialGeometry.Geometry

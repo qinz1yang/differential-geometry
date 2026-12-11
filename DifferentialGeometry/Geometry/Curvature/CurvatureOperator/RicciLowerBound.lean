@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+
+public section
 
 set_option autoImplicit false
 
@@ -8,8 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
-open DifferentialGeometry.Geometry.Riemannian (SectionalBoundedBelowAt
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Comparison (SectionalBoundedBelowAt
   ricci_lower_of_sectionalBoundedBelowAt)
 open scoped _root_.Manifold ContDiff
 
@@ -37,6 +40,25 @@ theorem neg_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt [I.Bound
   rw [metricRicciAt_apply_eq_ricciTensor]
   have hric := ricci_lower_of_sectionalBoundedBelowAt g x
     (sectionalBoundedBelowAt_of_curvatureOperatorLowerBoundAt g x h) u
+  linarith
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+open scoped _root_.Manifold ContDiff
+
+theorem neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M) (x : M) {δ : ℝ}
+    (h : curvatureOperatorLowerBoundAt g x (metricAlgebraicCurvatureTensorAt g x) δ)
+    (u : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) x) :
+    -(2 * δ) * g.inner x u u ≤ metricRicciAt g x (vec2 u u) := by
+  have hric := neg_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt g x h u
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
+  rw [hdim] at hric
+  norm_num at hric
   linarith
 
 end DifferentialGeometry.Geometry.Curvature

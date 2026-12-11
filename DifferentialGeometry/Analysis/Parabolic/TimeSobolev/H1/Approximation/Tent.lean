@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,25 +17,16 @@ namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace Real X]
   [CompleteSpace X]
 
-private def tentSlope (T c : Real) (z : X) : Real → X :=
+def tentSlope (T c : Real) (z : X) : Real → X :=
   Set.piecewise (Iic c) (fun _ ↦ c⁻¹ • z)
     (fun _ ↦ -(T - c)⁻¹ • z)
-
-omit [CompleteSpace X] in
-private theorem tentSlope_mem (T c : Real) (z : X) :
-    MemLp (tentSlope T c z) 2 (timeMeasure T) := by
-  exact MemLp.piecewise measurableSet_Iic (memLp_const _)
-    (memLp_const _)
 
 namespace timeH1
 
 noncomputable def tent (T c : Real) (z : X) : timeH1 X T :=
-  mk 0 ((tentSlope_mem T c z).toLp (tentSlope T c z))
-
-omit [CompleteSpace X] in
-theorem tent_deriv (T c : Real) (z : X) :
-    (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z := by
-  exact (tentSlope_mem T c z).coeFn_toLp
+  mk 0 (((MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
+    (memLp_const _)) : MemLp (tentSlope T c z) 2 (timeMeasure T)).toLp
+      (tentSlope T c z))
 
 omit [CompleteSpace X] in
 @[simp] theorem tent_initial (T c : Real) (z : X) :
@@ -47,7 +42,10 @@ theorem tent_deriv_left {T c : Real} (z : X) (hcT : c < T) :
   have hle : volume.restrict (Ioo (0 : Real) c) ≤ timeMeasure T := by
     unfold timeMeasure
     exact Measure.restrict_mono hsub le_rfl
-  have h := (tent_deriv T c z).filter_mono (ae_mono hle)
+  have h0 : (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z :=
+    (MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
+      (memLp_const _) : MemLp (tentSlope T c z) 2 (timeMeasure T)).coeFn_toLp
+  have h := h0.filter_mono (ae_mono hle)
   filter_upwards [h, ae_restrict_mem measurableSet_Ioo] with t ht htc
   rw [ht]
   exact (Iic c).piecewise_eq_of_mem _ _
@@ -63,7 +61,10 @@ theorem tent_deriv_right {T c : Real} (z : X) (hc : 0 < c) :
   have hle : volume.restrict (Ioo c T) ≤ timeMeasure T := by
     unfold timeMeasure
     exact Measure.restrict_mono hsub le_rfl
-  have h := (tent_deriv T c z).filter_mono (ae_mono hle)
+  have h0 : (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z :=
+    (MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
+      (memLp_const _) : MemLp (tentSlope T c z) 2 (timeMeasure T)).coeFn_toLp
+  have h := h0.filter_mono (ae_mono hle)
   filter_upwards [h, ae_restrict_mem measurableSet_Ioo] with t ht htc
   rw [ht]
   exact (Iic c).piecewise_eq_of_notMem _ _
@@ -79,7 +80,10 @@ theorem tent_toFun_left {T c t : Real} (z : X) (hcT : c < T)
   have hle : volume.restrict (uIoc (0 : Real) t) ≤ timeMeasure T := by
     unfold timeMeasure
     exact Measure.restrict_mono hsub le_rfl
-  have hder := (tent_deriv T c z).filter_mono (ae_mono hle)
+  have hder0 : (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z :=
+    (MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
+      (memLp_const _) : MemLp (tentSlope T c z) 2 (timeMeasure T)).coeFn_toLp
+  have hder := hder0.filter_mono (ae_mono hle)
   have hint : (∫ s in (0 : Real)..t, (tent T c z).deriv s) =
       ∫ _ in (0 : Real)..t, c⁻¹ • z := by
     apply intervalIntegral.integral_congr_ae_restrict
@@ -109,7 +113,10 @@ theorem tent_toFun_right {T c t : Real} (z : X) (hc : 0 < c) (hcT : c < T)
   have hle : volume.restrict (uIoc c t) ≤ timeMeasure T := by
     unfold timeMeasure
     exact Measure.restrict_mono hsub le_rfl
-  have hder := (tent_deriv T c z).filter_mono (ae_mono hle)
+  have hder0 : (tent T c z).deriv =ᵐ[timeMeasure T] tentSlope T c z :=
+    (MemLp.piecewise measurableSet_Iic.nullMeasurableSet (memLp_const _)
+      (memLp_const _) : MemLp (tentSlope T c z) 2 (timeMeasure T)).coeFn_toLp
+  have hder := hder0.filter_mono (ae_mono hle)
   have hint : (∫ s in c..t, (tent T c z).deriv s) =
       ∫ _ in c..t, -(T - c)⁻¹ • z := by
     apply intervalIntegral.integral_congr_ae_restrict

@@ -1,14 +1,15 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -28,7 +29,7 @@ private theorem inclusionTangentEquiv_apply (U : TopologicalSpace.Opens M) (x : 
   rfl
 
 omit [BoundarylessManifold I M] in
-private theorem restrict_inner (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
+theorem inner_restrictOpen (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (v w : TangentSpace I x) :
     (g.restrictOpen U).inner x v w = g.inner (x : M)
       (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
@@ -37,17 +38,17 @@ private theorem restrict_inner (g : SmoothRiemannianMetric I M) (U : Topological
 theorem riemannOp_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (u v w : TangentSpace I x) :
-    mfderiv I I (Subtype.val : U → M) x (riemannOp (LeviCivita (g.restrictOpen U)) x u v w) =
-      riemannOp (LeviCivita g) (x : M) (mfderiv I I (Subtype.val : U → M) x u)
+    mfderiv I I (Subtype.val : U → M) x (riemannOp (leviCivitaConnection (g.restrictOpen U)) x u v w) =
+      riemannOp (leviCivitaConnection g) (x : M) (mfderiv I I (Subtype.val : U → M) x u)
         (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  apply tangentFlatLinear_injective (I := I) g (x : M)
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) g (x : M)
   ext z
-  simp only [tangentFlatLinear_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply]
   obtain ⟨q, rfl⟩ := (inclusionTangentEquiv (I := I) U x).surjective z
   rw [inclusionTangentEquiv_apply]
   have h := metricRm04StandardAt_restrictOpen g U x u v w q
-  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp, restrict_inner] at h
+  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp, inner_restrictOpen] at h
   exact (g.symm (x : M) _ _).trans (h.trans (g.symm (x : M) _ _))
 
 theorem ricciTensor_restrictOpen
@@ -63,7 +64,7 @@ theorem ricciTensor_restrictOpen
     apply LinearMap.ext
     intro z
     apply e.injective
-    change e (riemannOp (LeviCivita (g.restrictOpen U)) x z v w) = e (e.symm (A (e z)))
+    change e (riemannOp (leviCivitaConnection (g.restrictOpen U)) x z v w) = e (e.symm (A (e z)))
     rw [e.apply_symm_apply]
     change inclusionTangentEquiv U x _ = A (inclusionTangentEquiv U x z)
     rw [he, he]
@@ -76,23 +77,22 @@ theorem ricciSharp_restrictOpen
     (x : U) (v : TangentSpace I x) :
     mfderiv I I (Subtype.val : U → M) x (ricciSharp (g.restrictOpen U) x v) =
       ricciSharp g (x : M) (mfderiv I I (Subtype.val : U → M) x v) := by
-  apply tangentFlatLinear_injective (I := I) g (x : M)
+  apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) g (x : M)
   ext z
-  simp only [tangentFlatLinear_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply]
   obtain ⟨w, rfl⟩ := (inclusionTangentEquiv (I := I) U x).surjective z
-  rw [inclusionTangentEquiv_apply, ← restrict_inner, inner_ricciSharp, inner_ricciSharp]
+  rw [inclusionTangentEquiv_apply, ← inner_restrictOpen, inner_ricciSharp, inner_ricciSharp]
   exact ricciTensor_restrictOpen g U x v w
 
 end DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Filter Bundle Manifold DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RicciIdentity DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open Set Function Filter Bundle Manifold DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold Topology ContDiff ENNReal
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.RicciRestriction
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)]
@@ -100,7 +100,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
   [IsManifold I 1 M] [IsManifold I 2 M]
-
 
 omit [IsManifold I 2 M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -115,7 +114,7 @@ theorem ricciTensor_restrictOpen
           (mfderiv I I (Subtype.val : U → M) x v)
           (mfderiv I I (Subtype.val : U → M) x w) := by
   classical
-  obtain ⟨B, hB⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (M := M) g (x : M)
+  obtain ⟨B, hB⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (M := M) g (x : M)
   let hdim : Module.finrank ℝ E = Module.finrank ℝ (TangentSpace I (x : M)) := by
     rfl
   let Bf : Fin (Module.finrank ℝ E) → TangentSpace I (x : M) :=
@@ -164,17 +163,31 @@ theorem ricciTensor_restrictOpen
       (mfderiv I I (Subtype.val : U → M) x v)
       (mfderiv I I (Subtype.val : U → M) x w) Bf hBf]
   refine Finset.sum_congr rfl (fun i _ => ?_)
+  have hstdU :
+      metricRm04StandardAt (I := I) (M := U) (g.restrictOpen (I := I) U) x (BU i) v w (BU i) =
+        (g.restrictOpen (I := I) U).inner x (BU i)
+          (riemannOp (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U)) x (BU i) v w) :=
+    metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := U) (g.restrictOpen (I := I) U)
+      x (BU i) v w (BU i)
+  have hstdM :
+      metricRm04StandardAt (I := I) (M := M) g (x : M) (Bf i)
+          (mfderiv I I (Subtype.val : U → M) x v)
+          (mfderiv I I (Subtype.val : U → M) x w) (Bf i) =
+        g.inner (x : M) (Bf i)
+          (riemannOp (leviCivitaConnection (I := I) g) (x : M) (Bf i)
+            (mfderiv I I (Subtype.val : U → M) x v)
+            (mfderiv I I (Subtype.val : U → M) x w)) :=
+    metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := M) g (x : M) (Bf i)
+      (mfderiv I I (Subtype.val : U → M) x v)
+      (mfderiv I I (Subtype.val : U → M) x w) (Bf i)
   rw [(g.restrictOpen (I := I) U).symm x
-        (riemannOp (LeviCivita (I := I) (g.restrictOpen (I := I) U)) x (BU i) v w) (BU i),
-    ← metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := U) (g.restrictOpen (I := I) U)
-        x (BU i) v w (BU i),
+        (riemannOp (leviCivitaConnection (I := I) (g.restrictOpen (I := I) U)) x (BU i) v w) (BU i),
+    ← hstdU,
     metricRm04StandardAt_restrictOpen (I := I) g U x (BU i) v w (BU i),
     hBU_apply,
-    metricRm04StandardAt_eq_inner_riemannOp (I := I) (M := M) g (x : M)
-      (Bf i) (mfderiv I I (Subtype.val : U → M) x v)
-      (mfderiv I I (Subtype.val : U → M) x w) (Bf i),
+    hstdM,
     g.symm (x : M) (Bf i)
-      (riemannOp (LeviCivita (I := I) g) (x : M) (Bf i)
+      (riemannOp (leviCivitaConnection (I := I) g) (x : M) (Bf i)
         (mfderiv I I (Subtype.val : U → M) x v)
         (mfderiv I I (Subtype.val : U → M) x w))]
 
@@ -225,7 +238,7 @@ theorem metricScalarAt_restrictOpen
     metricScalarAt (I := I) (M := U) (g.restrictOpen (I := I) U) x
       = metricScalarAt (I := I) (M := M) g (x : M) := by
   classical
-  obtain ⟨basisU, hONU⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (M := U)
+  obtain ⟨basisU, hONU⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) (M := U)
     (g.restrictOpen (I := I) U) x
   let eM : TangentSpace I x ≃ₗ[ℝ] TangentSpace I (x : M) :=
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).toLinearEquiv.trans
@@ -253,18 +266,18 @@ theorem metricScalarAt_restrictOpen
         exact (SmoothRiemannianMetric.restrictOpen_inner g U x
           (basisU i) (basisU j)).symm
       _ = _ := hONU i j
-  have hinvU : MetricInverseInBasis (I := I) (M := U)
+  have hinvU : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := U)
       (g.restrictOpen (I := I) U) x basisU
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    change MetricInverseInBasis (I := I) (M := U)
+    change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := U)
       (g.restrictOpen (I := I) U) x basisU (fun a k => if a = k then 1 else 0)
-    exact DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) (M := U)
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) (M := U)
       (g.restrictOpen (I := I) U) basisU hONU
-  have hinvM : MetricInverseInBasis (I := I) (M := M) g (x : M) basisM
+  have hinvM : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g (x : M) basisM
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    change MetricInverseInBasis (I := I) (M := M) g (x : M) basisM
+    change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) g (x : M) basisM
       (fun a k => if a = k then 1 else 0)
-    exact DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) (M := M) g basisM hONM
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) (M := M) g basisM hONM
   rw [metricScalarAt_def, metricScalarAt_def,
     metricTracePair0SAt_eq_sum_basis (I := I) (M := U)
       (g.restrictOpen (I := I) U) basisU
@@ -335,6 +348,5 @@ theorem metricRm04_restrictOpen_eval
   rw [hLHS, hRHS]
   exact metricRm04StandardAt_restrictOpen (I := I) g U x (slots 0) (slots 1) (slots 2) (slots 3)
 
-
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.RicciRestriction
 end

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Morse.CylinderCap
-import DifferentialGeometry.Topology.Morse.ExtremumIndex
-import DifferentialGeometry.Topology.Morse.ConstantGerm
-import DifferentialGeometry.Topology.Morse.Naturality
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.Morse.ConstantGerm
+public import DifferentialGeometry.Topology.Morse.CylinderCap
+public import DifferentialGeometry.Topology.Morse.ExtremumIndex
+public import DifferentialGeometry.Topology.Morse.Naturality
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -179,7 +183,7 @@ theorem ncard_criticalPoints_cylinderCap_replacement
   have hc := criticalPoints_cylinderCap_replacement φ hballφ hD hφD hfix ha hheight hnear
   have hzero : (0 : E) ∈ closedBall (0 : E) 1 := mem_closedBall_self zero_le_one
   have hcenter : φ 0 ∈ D := hφD.subset ⟨0, hzero, rfl⟩
-  rw [hc, union_singleton, ncard_insert_of_notMem (fun h => h.2 hcenter) hfinite.sdiff]
+  rw [hc, union_singleton, ncard_insert_of_notMem (fun h => by exact h.2 hcenter) hfinite.sdiff]
   have h := ncard_inter_add_ncard_sdiff_eq_ncard (criticalPoints I (h ∘ e)) D hfinite
   omega
 

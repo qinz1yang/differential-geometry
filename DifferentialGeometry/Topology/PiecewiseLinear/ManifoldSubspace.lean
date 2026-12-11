@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
-import Mathlib.LinearAlgebra.Projection
+module
+
+public import Mathlib.LinearAlgebra.Projection
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+
+public section
 
 open Set Topology
 
@@ -19,7 +22,6 @@ theorem eventually_mem_space_iff_sub_mem_submodule
     (hdim : Module.finrank ℝ P = n + 1) {x : E} (hx : x ∈ K.space)
     (hsub : ∀ᶠ y in 𝓝 x, y ∈ K.space → y - x ∈ P) :
     ∀ᶠ y in 𝓝 x, y ∈ K.space ↔ y - x ∈ P := by
-  classical
   let _ := combinatorialChartedSpace K hK
   obtain ⟨Q, hPQ⟩ := Submodule.exists_isCompl P
   let π : E →L[ℝ] P := (P.projectionOnto Q hPQ).toContinuousLinearMap

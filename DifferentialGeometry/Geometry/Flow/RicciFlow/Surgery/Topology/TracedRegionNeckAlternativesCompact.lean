@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAlternativesLocalPullCompact
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAlternativesLocalPullCompact
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 set_option autoImplicit false
 
@@ -10,23 +14,24 @@ open Set Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-namespace ObservedHistory
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_neckAlternatives_or_isCompact_of_survivor_maps :
     ∃ D : ℝ, 0 < D ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
       {R θ t₀ qs qW L : ℝ} (hR : 0 < R) {eps C1 C2 : ℝ} (_ : qs ≤ R * qW) (_ : 0 < L)
       {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
-      {h : ℝ → SmoothRiemannianMetric ThreeModel W}
+      {h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
       (a : Icc (0 : ℝ) H.horizon) (_ : (a : ℝ) = t - θ / R)
       (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
         (H.stage j.val).Carrier)
-      (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j)),
+      (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j)),
       (∀ j, Injective (f j)) →
       (∀ s ∈ Icc (-θ) 0, ∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
         (t : ℝ) + s / R ∈ H.stageDomain j.val →
@@ -34,26 +39,26 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps :
             (localPullMetric (H.stageMetric j.val ((t : ℝ) + s / R)) (f j) (hf j))) →
       (∀ v : Icc (0 : ℝ) H.horizon, (v : ℝ) < t₀ → H.time (H.activeStage v) < v →
         ∀ p : (H.stageAt v).Carrier, qs < metricScalarAt (H.stageMetric (H.activeStage v) v) p →
-          ∃ Wt : SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 p,
+          ∃ Wt : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 p,
             Wt.capTubeHasNeckChart eps) →
       ∀ {s : ℝ}, s ∈ Icc (-θ) 0 → (t : ℝ) + s / R < t₀ →
       (∀ hv : (t : ℝ) + s / R ∈ Icc (0 : ℝ) H.horizon,
         H.time (H.activeStage ⟨_, hv⟩) < (t : ℝ) + s / R) →
       ∀ z : W, IsCompact (riemannianClosedBallOf (h 0) z 1) →
-      (∀ y ∈ riemannianClosedBallOf (h 0) z 1, ∀ u : TangentSpace ThreeModel y,
+      (∀ y ∈ riemannianClosedBallOf (h 0) z 1, ∀ u : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         (h 0).inner y u u ≤ L ^ 2 * (h s).inner y u u) →
       qW < metricScalarAt (h s) z →
       L * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) * Real.sqrt (max (2 * |C1|) C2)) <
         Real.sqrt (metricScalarAt (h s) z) →
-      Nonempty (SpatialNeck (h s) eps z) ∨
-        (∃ w : W, Nonempty (SpatialNeck (h s) eps w) ∧
+      Nonempty (Geometry.Neck.SpatialNeck (h s) eps z) ∨
+        (∃ w : W, Nonempty (Geometry.Neck.SpatialNeck (h s) eps w) ∧
           metricScalarAt (h s) z ≤ max (2 * |C1|) C2 * metricScalarAt (h s) w ∧
           metricScalarAt (h s) w ≤ max (2 * |C1|) C2 * metricScalarAt (h s) z ∧
           riemannianEDistOf (h s) z w <
             ENNReal.ofReal (max (2 * |C1|) C2 / Real.sqrt (metricScalarAt (h s) z))) ∨
         IsCompact (connectedComponent z) := by
   obtain ⟨D, hD, hcore⟩ :=
-    exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness.{u}
+    DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness.{u}
   refine ⟨D, hD, ?_⟩
   intro H t R θ t₀ qs qW L hR eps C1 C2 hqs hL W h a ha f hf hinj hp hwit s hs hst₀ hreg z
     hcpt hlower hz hsmall
@@ -85,8 +90,8 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps :
   rw [← hs1] at key
   exact key
 
-end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

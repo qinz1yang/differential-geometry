@@ -1,34 +1,64 @@
-import DifferentialGeometry.Topology.Handle.SphereChartSign
-import DifferentialGeometry.Topology.Handle.BallPairExtension
-import DifferentialGeometry.Topology.Diffeomorph.SphereIsotopy
+module
 
-/-!
-# Two boundary disks of the unit ball of `ℝ³`
+public import DifferentialGeometry.Topology.Handle.BallPairExtension
+public import DifferentialGeometry.Topology.Handle.SphereChartSign
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.InnerProductSpace.Continuous
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
 
-Chapter-14 assembly, item L1 (lane ASM-L1), group G2: the exact two-disk normalization of route A
-(design `docs/geometrization/chapter14/design-fc39-fc42-assembly-20261004.md` §3 "L1", step 2, as
-corrected by review item 2: two disks, orientation signs, simultaneous extension relative to the
-first disk).
-
-`exists_diffeomorph_closedBall_eqOn_two_boundary_disks`: two germs `F₀`, `F₁` of partial
-diffeomorphisms of `ℝ³`, defined near two disjoint disks of the unit sphere, each mapping the sphere
-to itself and the closed ball into itself, with Jacobians of the same sign, are realized near the
-two disks by ONE diffeomorphism `Q` of `ℝ³` preserving the closed unit ball. The first disk contains
-a closed round cap `{a ≤ ⟪θ, p₀⟫}`, near which `Q = F₀`; near any compact part `K₁` of the second
-disk, `Q = F₁`.
-
-Route:
-1. `Q₀` (tree, one disk): `PartialDiffeomorph.exists_diffeomorph_eqOn_of_boundary_disk_chart`;
-2. `F₁' = Q₀⁻¹ ∘ F₁` is a sphere germ with positive Jacobian, and its sphere chart `ψ₁ = F₁' ∘ φ₁`
-   has the orientation of `φ₁` in the stereographic chart from `p₀` (`det_stereoChart_comp_mul_pos`);
-3. a sphere isotopy fixing a neighbourhood of the cap moves `φ₁` to `ψ₁`
-   (`exists_sphere_isotopy_eqOn_disk_off_cap`), extended radially to `C₁`
-   (`Diffeomorph.exists_isotopy_extension_sphere_product_collar`);
-4. the remaining collar germ `C₁⁻¹ ∘ F₁'` fixes the sphere near the second disk and is realized by a
-   ball-preserving isotopy supported in a half-space away from the cap
-   (`PartialDiffeomorph.exists_contDiff_compact_isotopy_eqOn_neighborhood_of_eqOn_sphere`);
-5. `Q = Q₀ ∘ C₁ ∘ Φ 1`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -39,15 +69,12 @@ open scoped ContDiff Manifold InnerProductSpace Topology
 
 namespace DifferentialGeometry.Topology.Handle
 
-local instance fact_finrank_three_ASML1B :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
-/-- A homeomorphism of `ℝ³` preserving the closed unit ball preserves the unit sphere. -/
 theorem image_unitSphere_of_image_closedBall (Q : EuclideanSpace ℝ (Fin 3) ≃ₜ EuclideanSpace ℝ (Fin 3))
     (hQ : Q '' closedBall 0 1 = closedBall 0 1) : Q '' sphere 0 1 = sphere 0 1 := by
   rw [← frontier_closedBall (0 : EuclideanSpace ℝ (Fin 3)) one_ne_zero, Q.image_frontier, hQ]
 
-/-- The Jacobian of a global diffeomorphism of `ℝ³` has constant sign. -/
 theorem det_fderiv_diffeomorph_pos_iff {Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ]
     EuclideanSpace ℝ (Fin 3)} (x y : EuclideanSpace ℝ (Fin 3)) :
     0 < (fderiv ℝ Q x).det ↔ 0 < (fderiv ℝ Q y).det :=
@@ -57,7 +84,6 @@ theorem det_fderiv_diffeomorph_pos_iff {Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[�
       exact isPreconnected_univ)
     (mem_univ x) (mem_univ y)
 
-/-- The Jacobian of the inverse of a global diffeomorphism. -/
 theorem det_fderiv_symm_mul (Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3))
     (z : EuclideanSpace ℝ (Fin 3)) :
     (fderiv ℝ Q.symm z).det * (fderiv ℝ Q (Q.symm z)).det = 1 := by
@@ -83,13 +109,6 @@ theorem det_fderiv_symm_mul (Q : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] Euclidea
   rw [mul_comm]
   exact hdet
 
-/-- **Two boundary disks of the unit ball (route A, exact normalization).** Germs `F₀`, `F₁` of
-`ℝ³` near two disjoint disks of the unit sphere (disk charts `φ₀`, `φ₁` on `closedBall 0 R`), each
-mapping the sphere to itself and the closed ball into itself, with Jacobians of the same sign: one
-diffeomorphism `Q` of `ℝ³` with `Q (closedBall 0 1) = closedBall 0 1` agrees with `F₀` on a
-neighbourhood of the round cap `{a ≤ ⟪θ, p₀⟫} ⊆ φ₀ (ball 0 R)` and with `F₁` on a neighbourhood
-of a compact `K₁ ⊆ φ₁ (ball 0 R)`. The second disk avoids the cap, and its `F₁`-image avoids the
-`F₀`-image of the cap. -/
 theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
     (F₀ F₁ : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (EuclideanSpace ℝ (Fin 3)) ∞)
@@ -128,7 +147,6 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
   classical
   let E3 := EuclideanSpace ℝ (Fin 3)
   let S := sphere (0 : E3) 1
-  -- the cap and the first disk (tree, one disk)
   let σ : Set S := {θ | a ≤ ⟪(θ : E3), (p₀ : E3)⟫_ℝ}
   have hσclosed : IsClosed σ :=
     isClosed_le continuous_const (continuous_subtype_val.inner continuous_const)
@@ -146,7 +164,6 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
     rw [hpp]
     exact ha'.le
   have hp₀V₀ : (p₀ : E3) ∈ V₀ := hKV₀ ⟨p₀, hp₀σ, rfl⟩
-  -- `Q₀` preserves the sphere and the ball, and its Jacobian has the sign of that of `F₀`
   have hQ₀sph : Q₀ '' sphere 0 1 = sphere 0 1 :=
     image_unitSphere_of_image_closedBall Q₀.toHomeomorph hQ₀ball
   have hQ₀symm_sph (z : E3) (hz : z ∈ sphere (0 : E3) 1) : Q₀.symm z ∈ sphere (0 : E3) 1 := by
@@ -162,7 +179,6 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
     exact hw
   have hdQ₀ : fderiv ℝ Q₀ (p₀ : E3) = fderiv ℝ F₀ (p₀ : E3) :=
     Filter.EventuallyEq.fderiv_eq (Filter.eventuallyEq_of_mem (hV₀.mem_nhds hp₀V₀) hQ₀F)
-  -- the transported second germ
   let F₁' := F₁.trans Q₀.symm.toPartialDiffeomorph
   have hF₁'s (z : E3) : z ∈ F₁'.source ↔ z ∈ F₁.source :=
     ⟨fun h => h.1, fun h => ⟨h, mem_univ _⟩⟩
@@ -207,14 +223,13 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
         rcases lt_or_gt_of_ne hrne with hr' | hr'
         · exact hr'
         · exact absurd (hsign.mp hr') (not_lt.mpr hd0.le)
-      have hq : q < 0 := by nlinarith
-      have hd1 : d1 < 0 := by nlinarith
-      nlinarith
+      have hq : q < 0 := by nlinarith only [hinv, hr]
+      have hd1 : d1 < 0 := by nlinarith only [hori, hd0]
+      exact mul_pos_of_neg_of_neg hq hd1
     · have hr : 0 < r := hsign.mpr hd0
-      have hq : 0 < q := by nlinarith
-      have hd1 : 0 < d1 := by nlinarith
-      positivity
-  -- the sphere chart of the second disk after `F₁'`
+      have hq : 0 < q := by nlinarith only [hinv, hr]
+      have hd1 : 0 < d1 := by nlinarith only [hori, hd0]
+      exact mul_pos hq hd1
   have hne : (φ₁.source ∩ (fun x => (φ₁ x : E3)) ⁻¹' F₁'.source).Nonempty :=
     ⟨0, hφ₁ h0R, (hF₁'s _).mpr (hF₁ 0 h0R)⟩
   obtain ⟨ψ₁, hψ₁s, hψ₁⟩ := exists_partialDiffeomorph_sphereChartComp F₁' φ₁ hbd₁' hne
@@ -231,14 +246,13 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
     rw [← hQ₀F hV, hψ₁ x (hψ₁src hx), hF₁', Q₀.apply_symm_apply]
   have hne_p (θ : S) (hθ : ⟪(θ : E3), (p₀ : E3)⟫_ℝ < a) : θ ≠ p₀ := by
     rintro rfl
-    linarith
+    linarith only [hθ, hpp, ha']
   have hori2 := det_stereoChart_comp_mul_pos p₀ F₁' hbd₁' hside₁' φ₁ ψ₁ (hφ₁ h0R)
     (hne_p _ (hφ₁cap 0 h0R)) (hne_p _ (hψ₁cap 0 h0R)) ((hF₁'s _).mpr (hF₁ 0 h0R))
     (by
       filter_upwards [ψ₁.open_source.mem_nhds (hψ₁src h0R)] with x hx
       exact hψ₁ x hx)
     hdet'
-  -- the sphere isotopy off the cap and its radial extension
   obtain ⟨h, hh, hhi, hh0, hh1, U, hU, hσU, hUfix⟩ :=
     exists_sphere_isotopy_eqOn_disk_off_cap p₀ ha ha' φ₁ ψ₁ hR hφ₁ hψ₁src hφ₁cap hψ₁cap hori2
   obtain ⟨H, -, -, -, hHnorm, -, hHcollar, hHimage⟩ :=
@@ -250,7 +264,6 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
     have h1 := (hHcollar 1 (φ₁ x) 1 ⟨by norm_num, by norm_num⟩).1
     rw [one_smul, one_smul, hh1 x hx] at h1
     exact h1
-  -- `C₁` is the identity on a neighbourhood of the cap
   let V₀' : Set E3 := {z | z ≠ 0 ∧ 1 / 2 < ‖z‖ ∧ ‖z‖ < 3 / 2 ∧
     DifferentialGeometry.Topology.Manifold.sphereDirection p₀ z ∈ U}
   have hV₀' : IsOpen V₀' := by
@@ -287,7 +300,6 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
         one_smul]
     rw [hdθ]
     exact hσU hθ
-  -- the collar germ of the second disk
   have hpatch : IsOpen (φ₁ '' ball (0 : EuclideanSpace ℝ (Fin 2)) R) :=
     φ₁.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
       (ball_subset_closedBall.trans hφ₁)
@@ -325,10 +337,9 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
     intro z hz
     rw [mem_closedBall_zero_iff, hG, (hHnorm 1 (F₁' z)).2]
     exact mem_closedBall_zero_iff.mp (hside₁' ⟨hz.1, (hGs ▸ hz.2).1⟩)
-  -- a half-space separating `K₁` from the cap
   obtain ⟨a₂, ha₂, hK₁a₂⟩ : ∃ a₂ < a, ∀ z ∈ K₁, ⟪z, (p₀ : E3)⟫_ℝ < a₂ := by
     rcases K₁.eq_empty_or_nonempty with hemp | hK₁ne
-    · exact ⟨a - 1, by linarith, fun z hz => by rw [hemp] at hz; exact hz.elim⟩
+    · exact ⟨a - 1, sub_lt_self a one_pos, fun z hz => by rw [hemp] at hz; exact hz.elim⟩
     · have hcont : Continuous (fun z : E3 => ⟪z, (p₀ : E3)⟫_ℝ) :=
         continuous_id.inner continuous_const
       obtain ⟨z₀, hz₀, hmax⟩ := hK₁.exists_isMaxOn hK₁ne hcont.continuousOn
@@ -336,10 +347,10 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
         obtain ⟨θ, ⟨x, hx, hxθ⟩, hθz⟩ := hK₁φ hz₀
         rw [← hθz, ← hxθ]
         exact hφ₁cap x (ball_subset_closedBall hx)
-      refine ⟨(⟪z₀, (p₀ : E3)⟫_ℝ + a) / 2, by linarith, fun z hz => ?_⟩
+      refine ⟨(⟪z₀, (p₀ : E3)⟫_ℝ + a) / 2, by linarith only [hz₀a], fun z hz => ?_⟩
       have := hmax hz
       simp only [mem_ofPred_eq] at this
-      linarith
+      linarith only [hz₀a, this]
   let O : Set E3 := {z | ⟪z, (p₀ : E3)⟫_ℝ < a₂}
   let N₀ : Set E3 := {z | a₂ < ⟪z, (p₀ : E3)⟫_ℝ}
   have hcontp : Continuous (fun z : E3 => ⟪z, (p₀ : E3)⟫_ℝ) :=
@@ -353,7 +364,6 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
   obtain ⟨V, hV, hK₁V, hVG, Φ, -, -, -, hΦ1, -, hΦball, L, -, hLO, hLfix⟩ :=
     G.exists_contDiff_compact_isotopy_eqOn_neighborhood_of_eqOn_sphere (c := 0) one_pos hfixed
       hK₁ hKG hGside hO hK₁O
-  -- assembly
   let Q := (Φ 1).trans (C₁.trans Q₀)
   have hQ (z : E3) : Q z = Q₀ (C₁ (Φ 1 z)) := rfl
   refine ⟨Q, ?_, ⟨V₀ ∩ V₀' ∩ N₀, (hV₀.inter hV₀').inter hN₀,
@@ -368,7 +378,7 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
       have h2 : z ∈ N₀ := hz.2
       change ⟪z, (p₀ : E3)⟫_ℝ < a₂ at h1
       change a₂ < ⟪z, (p₀ : E3)⟫_ℝ at h2
-      linarith
+      exact (not_lt_of_ge h1.le) h2
     rw [hQ, (hLfix 1).1 hzL, id, hC₁fix z hz.1.2]
     exact hQ₀F hz.1.1
   · intro z hz

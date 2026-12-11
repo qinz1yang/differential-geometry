@@ -1,9 +1,15 @@
-import DifferentialGeometry.Topology.Covering.LiftEnumeration
-import Mathlib.AlgebraicTopology.SingularHomology.Basic
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import Mathlib.Geometry.Convex.ConvexSpace.Barycenter
-import Mathlib.Algebra.BigOperators.Finprod
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import Mathlib.Geometry.Convex.ConvexSpace.Barycenter
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import DifferentialGeometry.Topology.Covering.LiftEnumeration
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Simplicial
 

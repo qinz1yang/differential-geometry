@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.BasepointCompactness
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistortion
-import DifferentialGeometry.Topology.MetricSpace.ProperApproximation
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.BasepointCompactness
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistortion
+public import DifferentialGeometry.Topology.MetricSpace.ProperApproximation
+
+@[expose] public section
 
 noncomputable section
 
 open Filter Set
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -16,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem metric_bounds_of_approximation
     {g : SmoothRiemannianMetric I M} {Φ : PartialDiffeomorph I I M M ∞}
@@ -56,11 +59,11 @@ variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isometry_close_of_metric_approximation
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
-    (hvol : Integral.Measure.riemannianVolumeMeasure I M g Set.univ < ⊤)
+    (hvol : Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g Set.univ < ⊤)
     (o : M) {ζ : ℝ} (hζ : 0 < ζ) :
     letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
     letI : PseudoMetricSpace M := g.toPseudoMetricSpace
@@ -134,7 +137,7 @@ theorem exists_isometry_close_of_metric_approximation
         (hx : x ∈ Metric.closedBall o r) (hy : y ∈ Metric.closedBall o r) :
         dist (Φ n x) (Φ n y) ≤ L n * dist x y ∧
         dist x y ≤ L n * dist (Φ n x) (Φ n y) := by
-      have hb := edist_bounds_of_metric_bounds_on_buffered_ball g g (Φ n) o (x := x) (y := y) hr (hLone n) hbuf
+      have hb := Comparison.PartialDiffeomorph.edist_bounds_of_metric_bounds_on_buffered_ball g g (Φ n) o (x := x) (y := y) hr (hLone n) hbuf
         (hg.closedEBall_isCompact o (n + 2 : ℝ)) (hΦ n).1 (hquad n)
         (by rwa [hclosed o hr]) (by rwa [hclosed o hr])
       exact ⟨hreal (zero_le_one.trans (hLone n)) hb.1,
@@ -166,8 +169,8 @@ theorem exists_isometry_close_of_metric_approximation
       have hLs : L n ^ 2 ≤ 4 := by nlinarith [hLone n, hLtwo n]
       have hbuf : 3 * L n ^ 2 * r < (n : ℝ) + 2 := by
         nlinarith [mul_le_mul_of_nonneg_right hLs hr]
-      have hx' : x ∈ Metric.closedBall o r := Metric.closedBall_subset_closedBall (le_max_left _ _) hx
-      have hy' : y ∈ Metric.closedBall o r := Metric.closedBall_subset_closedBall (le_max_left _ _) hy
+      have hx' : x ∈ Metric.closedBall o r := _root_.Metric.closedBall_subset_closedBall (le_max_left _ _) hx
+      have hy' : y ∈ Metric.closedBall o r := _root_.Metric.closedBall_subset_closedBall (le_max_left _ _) hy
       obtain ⟨hu, hl⟩ := hdist_bounds n hr hbuf hx' hy'
       have hxy : dist x y ≤ 2 * r := by
         have htri := dist_triangle x o y
@@ -207,7 +210,7 @@ theorem exists_isometry_close_of_metric_approximation
           · exact (g.pos (Φ n x) _ hv).le
         exact (hquad n x (hsub hx) v).1.trans
           (mul_le_mul_of_nonneg_right (by nlinarith [hLone n, hLtwo n]) hp)
-      have hc := PDE.RicciFlow.Perelman.CanonicalNeighborhood.closedBall_subset_image_of_metric_lower
+      have hc := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
         g g (Φ n) o hS (by norm_num : (0 : ℝ) < 2) (by dsimp [S]; linarith : R < S / 2)
         (hg.closedEBall_isCompact o S) (hsub.trans (hΦ n).1) hlower
       rw [hclosed (Φ n o) hR.le, hclosed o hS.le] at hc
@@ -244,4 +247,4 @@ theorem exists_isometry_close_of_metric_approximation
       (Nat.add_le_add_right (le_max_left N B) 1)
     exact one_div_le_one_div_of_le (by positivity : (0 : ℝ) < N + 1) hNM
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph

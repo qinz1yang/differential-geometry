@@ -1,26 +1,65 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.PartitionOfUnityChartKernel
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.PartitionOfUnityChartKernel
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution
 
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
+open DifferentialGeometry.Geometry.Coordinates
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -35,6 +74,17 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+    [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+private lemma norm_mul_le_mul_norm
+    {c : EuclN → ℝ} {C : ℝ} (hC : 0 ≤ C) (hc_bd : ∀ y, ‖c y‖ ≤ C)
+    (f : EuclN → ℝ) (y : EuclN) :
+    ‖c y * f y‖ ≤ C * ‖f y‖ := by
+  rw [norm_mul, ← abs_of_nonneg hC]
+  exact mul_le_mul_of_nonneg_right
+    (by simpa [abs_of_nonneg hC] using hc_bd y) (norm_nonneg _)
+
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma memLp_bdd_mul
@@ -43,48 +93,8 @@ lemma memLp_bdd_mul
     {f : EuclN → ℝ}
     (hf : MemLp f 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
     MemLp (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-  classical
-  have hpt : ∀ y : EuclN, ‖c y * f y‖ ≤ ‖(C : ℝ) • f y‖ := by
-    intro y
-    have h1 : ‖c y * f y‖ = ‖c y‖ * ‖f y‖ := norm_mul _ _
-    have h2 : ‖(C : ℝ) • f y‖ = C * ‖f y‖ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hC]
-    rw [h1, h2]
-    exact mul_le_mul_of_nonneg_right (hc_bd y) (norm_nonneg _)
-  have hmono := eLpNorm_mono (μ := chartLebesgueMeasure (I := I) (M := M) α)
-    (p := 2) (hc_meas.mul hf.aestronglyMeasurable) hpt
-  calc eLpNorm (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α)
-      ≤ eLpNorm ((C : ℝ) • f) 2 (chartLebesgueMeasure (I := I) (M := M) α) := hmono
-    _ = ‖(C : ℝ)‖ₑ * eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-        eLpNorm_const_smul (C : ℝ) f 2 _
-    _ < ⊤ := ENNReal.mul_lt_top (by simp) hf
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma eLpNorm_bdd_mul_le
-    (α : M) {c : EuclN → ℝ} {C : ℝ} (hC : 0 ≤ C) (hc_bd : ∀ y, ‖c y‖ ≤ C)
-    (f : EuclN → ℝ)
-    (hcf : AEStronglyMeasurable (fun y => c y * f y)
-      (chartLebesgueMeasure (I := I) (M := M) α)) :
-    eLpNorm (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α) ≤
-      ENNReal.ofReal C *
-        eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-  classical
-  have hpt : ∀ y : EuclN, ‖c y * f y‖ ≤ ‖(C : ℝ) • f y‖ := by
-    intro y
-    have h1 : ‖c y * f y‖ = ‖c y‖ * ‖f y‖ := norm_mul _ _
-    have h2 : ‖(C : ℝ) • f y‖ = C * ‖f y‖ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hC]
-    rw [h1, h2]
-    exact mul_le_mul_of_nonneg_right (hc_bd y) (norm_nonneg _)
-  calc eLpNorm (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α)
-      ≤ eLpNorm ((C : ℝ) • f) 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-        eLpNorm_mono hcf hpt
-    _ = ‖(C : ℝ)‖ₑ * eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-        eLpNorm_const_smul (C : ℝ) f 2 _
-    _ = ENNReal.ofReal C *
-          eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-        rw [Real.enorm_eq_ofReal hC]
+  exact hf.of_le_mul (hc_meas.mul hf.aestronglyMeasurable)
+    (Filter.Eventually.of_forall (norm_mul_le_mul_norm hC hc_bd f))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -128,10 +138,7 @@ lemma tendsto_bdd_mul
         (fun y => c y * ((F n : EuclN → ℝ) y - (Flim : EuclN → ℝ) y)) := by
     funext y; ring
   rw [hsub_eq]
-  have hle := eLpNorm_bdd_mul_le (I := I) (M := M) α hC hc_bd
-    (fun y => (F n : EuclN → ℝ) y - (Flim : EuclN → ℝ) y)
-    (hc_meas.mul ((Lp.memLp (F n)).aestronglyMeasurable.sub
-      (Lp.memLp Flim).aestronglyMeasurable))
+  have hle := eLpNorm_le_mul_eLpNorm_of_ae_le_mul (hc_meas.mul ((Lp.memLp (F n)).aestronglyMeasurable.sub (Lp.memLp Flim).aestronglyMeasurable)) (Filter.Eventually.of_forall (norm_mul_le_mul_norm hC hc_bd (fun y => (F n : EuclN → ℝ) y - (Flim : EuclN → ℝ) y))) 2
   have hsub_ae :
       (fun y => (F n : EuclN → ℝ) y - (Flim : EuclN → ℝ) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
@@ -176,9 +183,9 @@ lemma tensorChartComponent_contDiff_top
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiff ℝ (⊤ : ℕ∞)
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) :=
+      (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) :=
   (contMDiff_iff_contDiff (n := (⊤ : ℕ∞))).mp
-    (tensorChartComponent_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
+    (Tensor.tensorChartComponent_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorChartComponent_tsupport_subset_chartPouKernel
@@ -186,11 +193,11 @@ lemma tensorChartComponent_tsupport_subset_chartPouKernel
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tsupport (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
+    tsupport (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
       chartPouKernel (I := I) (M := M) α := by
   classical
   have hsupp : Function.support
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
+      (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
       chartPouKernel (I := I) (M := M) α := by
     intro z hz
     by_contra hzk
@@ -207,18 +214,18 @@ lemma chosenWeakPartialOrZero_tensorChartComponent_ae_eq
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     (k : Fin (Module.finrank ℝ E)) :
     chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k
-        (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx)
+        (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx)
         (chartTargetEuclid (I := I) (M := M) α)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       euclidPartial (E := E) k
-        (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
+        (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
   classical
   set u : EuclN → ℝ :=
-    tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx with hu_def
+    Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx with hu_def
   have hu_smooth : ContDiff ℝ (⊤ : ℕ∞) u :=
     tensorChartComponent_contDiff_top (I := I) (M := M) g r s S α Idx Jdx
   have hu_compact : HasCompactSupport u :=
-    tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx
+    Tensor.tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx
   have hu_tsupp : tsupport u ⊆ chartTargetEuclid (I := I) (M := M) α :=
     (tensorChartComponent_tsupport_subset_chartPouKernel
       (I := I) (M := M) g r s S α Idx Jdx).trans
@@ -240,25 +247,6 @@ lemma chosenWeakPartialOrZero_tensorChartComponent_ae_eq
   refine h_ae.trans (Filter.EventuallyEq.of_eq ?_)
   funext y; rw [euclidPartial_def]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma coeFn_finsetSum_lp
-    (α : M) {ι : Type*} (s : Finset ι)
-    (G : ι → Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    (((∑ a ∈ s, G a) : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-        EuclN → ℝ)
-      =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
-      fun y => ∑ a ∈ s, ((G a : EuclN → ℝ) y) := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact Lp.coeFn_zero _ _ _
-  | insert a t ha ih =>
-      rw [Finset.sum_insert ha]
-      refine (Lp.coeFn_add (G a) (∑ b ∈ t, G b)).trans ?_
-      filter_upwards [ih] with y hy
-      rw [Pi.add_apply, hy, Finset.sum_insert ha]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -271,7 +259,7 @@ lemma coeFn_finsetSum_toLp
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       fun y => ∑ a ∈ s, f a y := by
   classical
-  refine (coeFn_finsetSum_lp (I := I) (M := M) α s
+  refine (DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.coeFn_finsetSum_chartL2 (I := I) (M := M) α s
     (fun a => (hf a).toLp (f a))).trans ?_
   induction s using Finset.induction with
   | empty => simp
@@ -504,7 +492,7 @@ lemma differentiableAt_tensorChartComponent
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) (y : EuclN) :
     DifferentiableAt ℝ
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) y :=
+      (Tensor.Components.tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) y :=
   ((tensorChartComponent_contDiff_top (I := I) (M := M) g r s S α Idx Jdx).differentiable
     (by simp)).differentiableAt
 
@@ -526,9 +514,9 @@ lemma toLp_add_eq
   filter_upwards [MemLp.coeFn_toLp hf₁, MemLp.coeFn_toLp hf₂] with y hy₁ hy₂
   rw [Pi.add_apply, hy₁, hy₂]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution
 
 end

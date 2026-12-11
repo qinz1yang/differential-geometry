@@ -1,130 +1,32 @@
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Topology.ContinuousOn
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+module
 
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Topology.ContinuousOn
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.ChartEquivalence
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff Matrix BigOperators ENNReal
 
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates
 namespace DifferentialGeometry
 namespace Geometry
 namespace Operator
 namespace WithBoundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-
-
-private lemma partialDerivWithin_scalarOnE_continuousOn_target
-    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn
-      (partialDerivWithin (E := E) (extChartAt I α).target j
-        (scalarOnE (I := I) α f))
-      (extChartAt I α).target := by
-  have hUD : UniqueDiffOn ℝ (extChartAt I α).target :=
-    uniqueDiffOn_extChartAt_target (I := I) α
-  have hbase : ContDiffOn ℝ ∞ (scalarOnE (I := I) α f)
-      (extChartAt I α).target :=
-    scalarOnE_contDiffOn (I := I) α hf
-  have hpartial_target : ContDiffOn ℝ ∞
-      (partialDerivWithin (E := E) (extChartAt I α).target j
-        (scalarOnE (I := I) α f))
-      (extChartAt I α).target :=
-    partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := j) hbase hUD
-  exact hpartial_target.continuousOn
-
-
-private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
-    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn
-      (fun y : M =>
-        partialDerivWithin (E := E) (extChartAt I α).target j
-          (scalarOnE (I := I) α f) (extChartAt I α y))
-      (chartAt H α).source := by
-  have hpartial : ContinuousOn
-      (partialDerivWithin (E := E) (extChartAt I α).target j
-        (scalarOnE (I := I) α f))
-      (extChartAt I α).target :=
-    partialDerivWithin_scalarOnE_continuousOn_target (I := I) α hf j
-  have hchart : ContinuousOn (extChartAt I α : M → E) (chartAt H α).source := by
-    have h1 : ContinuousOn (extChartAt I α : M → E) (extChartAt I α).source :=
-      continuousOn_extChartAt (I := I) α
-    refine h1.mono ?_
-    intro x hx
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
-  have hmaps : Set.MapsTo (extChartAt I α : M → E) (chartAt H α).source
-      (extChartAt I α).target := by
-    intro x hx
-    have hxsrc : x ∈ (extChartAt I α).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
-    exact (extChartAt I α).map_source hxsrc
-  exact hpartial.comp hchart hmaps
-
-
-private lemma gradChartCoeffWithin_continuousOn_source
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (i : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (gradChartCoeffWithin (I := I) g α f i) (chartAt H α).source := by
-  classical
-  have heq : ∀ y ∈ (chartAt H α).source,
-      gradChartCoeffWithin (I := I) g α f i y =
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α y i j *
-            partialDerivWithin (E := E) (extChartAt I α).target j
-              (scalarOnE (I := I) α f) (extChartAt I α y) := by
-    intro y _; rfl
-  refine ContinuousOn.congr ?_ heq
-  refine continuousOn_finsetSum _ (fun j _ => ?_)
-  refine ContinuousOn.mul ?_ ?_
-  · have h1 : ContMDiffOn I 𝓘(ℝ) ∞
-        (fun y => chartInvGramMatrix (I := I) g α y i j)
-        (trivializationAt E (TangentSpace I) α).baseSet :=
-      chartInvGramMatrix_entry_contMDiffOn (I := I) g α i j
-    have h2 : ContinuousOn
-        (fun y => chartInvGramMatrix (I := I) g α y i j)
-        (trivializationAt E (TangentSpace I) α).baseSet := h1.continuousOn
-    refine h2.mono ?_
-    intro y hy
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    exact hy
-  · exact partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
-      (I := I) α hf j
-
-
-private lemma chartGramMatrix_entry_continuousOn_source
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j)
-      (chartAt H α).source := by
-  have h := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
-  have hcont : ContinuousOn (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j)
-      (trivializationAt E (TangentSpace I) α).baseSet := h.continuousOn
-  refine hcont.mono ?_
-  intro y hy
-  rw [trivializationAt_baseSet_eq_chartAt_source]
-  exact hy
-
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private lemma g_inner_gradChartLocalWithin_expand
     (g : SmoothRiemannianMetric I M) (α : M) (f h : M → ℝ) (y : M) :
@@ -134,29 +36,29 @@ private lemma g_inner_gradChartLocalWithin_expand
         ∑ j : Fin (Module.finrank ℝ E),
           gradChartCoeffWithin (I := I) g α f i y *
             gradChartCoeffWithin (I := I) g α h j y *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j := by
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α y i j := by
   classical
   unfold gradChartLocalWithin
   rw [show
         g.inner y (∑ i : Fin (Module.finrank ℝ E),
             gradChartCoeffWithin (I := I) g α f i y •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y)
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y)
           (∑ j : Fin (Module.finrank ℝ E),
             gradChartCoeffWithin (I := I) g α h j y •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y) =
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y) =
         ∑ i : Fin (Module.finrank ℝ E),
           gradChartCoeffWithin (I := I) g α f i y *
-            (g.inner y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y))
+            (g.inner y (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y))
               (∑ j : Fin (Module.finrank ℝ E),
                 gradChartCoeffWithin (I := I) g α h j y •
-                  DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y) from ?_]
+                  DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y) from ?_]
   swap
   · rw [show g.inner y (∑ i : Fin (Module.finrank ℝ E),
               gradChartCoeffWithin (I := I) g α f i y •
-                DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y) =
+                DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y) =
             ∑ i : Fin (Module.finrank ℝ E),
               gradChartCoeffWithin (I := I) g α f i y •
-                g.inner y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y) from ?_]
+                g.inner y (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y) from ?_]
     · rw [sum_apply]
       refine Finset.sum_congr rfl ?_
       intro i _
@@ -167,25 +69,24 @@ private lemma g_inner_gradChartLocalWithin_expand
       rw [map_smul]
   refine Finset.sum_congr rfl ?_
   intro i _
-  rw [show (g.inner y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y))
+  rw [show (g.inner y (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y))
           (∑ j : Fin (Module.finrank ℝ E),
             gradChartCoeffWithin (I := I) g α h j y •
-              DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y) =
+              DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y) =
         ∑ j : Fin (Module.finrank ℝ E),
           gradChartCoeffWithin (I := I) g α h j y *
-            g.inner y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i y)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y) from ?_]
+            g.inner y (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i y)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y) from ?_]
   · rw [Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro j _
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     ring
   · rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro j _
     rw [map_smul]
     rfl
-
 
 private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -209,10 +110,9 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
-  · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hf i
-  · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hh j
-  · exact chartGramMatrix_entry_continuousOn_source (I := I) g α i j
-
+  · exact Analysis.Sobolev.WithBoundary.Equivalence.continuousOn_gradChartCoeffWithin_source (I := I) g α hf i
+  · exact Analysis.Sobolev.WithBoundary.Equivalence.continuousOn_gradChartCoeffWithin_source (I := I) g α hh j
+  · exact Analysis.Spectral.Tensor.UniformChartBounds.Metric.chartGramMatrix_entry_continuousOn_chartSource (I := I) g α i j
 
 theorem continuous_g_inner_gradFun_gradFun
     (g : SmoothRiemannianMetric I M)
@@ -231,10 +131,10 @@ theorem continuous_g_inner_gradFun_gradFun
   exact (hcontOn x hx_chart).continuousAt (hopen.mem_nhds hx_chart)
 
 private lemma gradChartCoeffWithin_family_continuousOn_goodSet
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := I) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJreg : J ⊆ D.regular)
     (α : M) {f : M → ℝ}
@@ -265,7 +165,7 @@ private lemma gradChartCoeffWithin_family_continuousOn_goodSet
             (scalarOnE (I := I) α f) (extChartAt I α p.2)) S
   refine continuousOn_finsetSum Finset.univ fun j _ => ?_
   have hinv :=
-    (DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.chartInvGramOnE_continuousOn
+    (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartInvGramOnE_continuousOn
       (I := I) hG hJreg α i j).comp hψ hmaps
   have hinv' : ContinuousOn
       (fun p : ℝ × M => chartInvGramMatrix (I := I) (G.metric p.1) α p.2 i j)
@@ -281,16 +181,16 @@ private lemma gradChartCoeffWithin_family_continuousOn_goodSet
       (fun p : ℝ × M =>
         partialDerivWithin (E := E) (extChartAt I α).target j
           (scalarOnE (I := I) α f) (extChartAt I α p.2)) S :=
-    (partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+    (Analysis.Sobolev.WithBoundary.Equivalence.continuousOn_partialDerivWithin_scalarOnE_extChartAt_source
       (I := I) α hf j).comp continuous_snd.continuousOn
         (fun p hp => hp.2.1)
   exact hinv'.mul hpartial
 
 theorem gradient_inner_continuousOn_interior
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := I) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJreg : J ⊆ D.regular)
     {f h : M → ℝ}
@@ -357,10 +257,10 @@ theorem gradient_inner_continuousOn_interior
     exact ⟨hq.1.1, hq.2.2⟩
 
 theorem gradient_inner_continuousOn_of_tsupport_subset_interior
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
       (I := I) (M := M) D}
-    (hG : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
       (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJreg : J ⊆ D.regular)
     {f h : M → ℝ}
@@ -423,7 +323,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem continuous_g_inner_gradFun_gradFun_euclideanHalfSpace
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)

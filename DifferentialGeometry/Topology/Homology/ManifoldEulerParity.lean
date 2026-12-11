@@ -1,36 +1,26 @@
-import DifferentialGeometry.Topology.Homology.ClosedManifold
-import DifferentialGeometry.Topology.Homology.ManifoldBoundary
-import DifferentialGeometry.Topology.Morse.Affine
+module
+
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+public import DifferentialGeometry.Topology.Morse.Affine
+public import DifferentialGeometry.Topology.Morse.ClosedEulerCharacteristic
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.Homology
-
-private theorem hessian_const_sub {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (f : E → ℝ) (b : ℝ) (x : E) :
-    chartHessianAt (fun y => b - f y) x = -chartHessianAt f x := by
-  ext v
-  change (fderiv ℝ (fderiv ℝ (fun y => b - f y)) x v) v =
-    -((fderiv ℝ (fderiv ℝ f) x v) v)
-  rw [show fderiv ℝ (fun y => b - f y) = -fderiv ℝ f from
-    funext fun y => fderiv_const_sub b, fderiv_neg]
-  rfl
 
 private theorem signature_neg_sign {E : Type} [AddCommGroup E] [Module ℝ E]
     [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
     (hQ : (QuadraticMap.associated (R := ℝ) Q).SeparatingLeft) :
-    (-1 : ℤ)^sigNeg (-Q) = (-1 : ℤ)^Module.finrank ℝ E * (-1 : ℤ)^sigNeg Q := by
-  let _ : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
-  have hr : Q.radical = ⊥ := by
-    rw [QuadraticMap.radical_eq_ker_associated, LinearMap.separatingLeft_iff_ker_eq_bot.mp hQ]
-  have hs := QuadraticForm.sigPos_add_sigNeg_add_radical (Q := Q)
-  rw [hr, finrank_bot, add_zero] at hs
-  rw [sigNeg_neg, ← hs, pow_add, mul_assoc, ← mul_pow]
-  norm_num
+    (-1 : ℤ)^sigNeg (-Q) = (-1 : ℤ)^Module.finrank ℝ E * (-1 : ℤ)^sigNeg Q :=
+  DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.neg_one_pow_sigNeg_neg Q hQ
 
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -87,7 +77,7 @@ theorem eulerChar_eq_neg_one_pow_mul_of_compact_boundaryless_manifold
       intro p hp
       change (-1 : ℤ)^sigNeg (chartHessianAt (fun y => 0 - f ((extChartAt I p).symm y))
         (extChartAt I p p)) = _
-      rw [hessian_const_sub]
+      rw [Morse.chartHessianAt_const_sub]
       exact signature_neg_sign _ (hnd p (hfinite.mem_toFinset.mp hp)).2
     _ = _ := (Finset.mul_sum _ _ _).symm
 
@@ -103,7 +93,7 @@ end DifferentialGeometry.Homology
 namespace DifferentialGeometry.Homology
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]
+  (I : ModelWithCorners ℝ E H) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
 theorem eulerChar_intrinsicBoundary_eq_zero_of_even (K : Type) [Field K]

@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.DirectLimit.Basic
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Topology.DirectLimit.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ universe u uE uH
 
 namespace DifferentialGeometry
 
-open Set Topology
+open Set _root_.Topology
 open scoped Manifold ContDiff
 
 namespace SeqSystem
@@ -56,12 +60,10 @@ theorem mem_limChart_source (k : ℕ) (a : A k) :
     rw [inclHomeo_symm_apply]
     exact mem_chart_source H a
 
-
 omit [∀ (k : ℕ), Nonempty (A k)] in
 theorem exists_sigma_incl (z : S.Lim) : ∃ p : Σ k, A k, S.incl p.1 p.2 = z := by
   obtain ⟨k, x, hx⟩ := S.exists_incl_eq z
   exact ⟨⟨k, x⟩, hx⟩
-
 
 def rep (z : S.Lim) : Σ k, A k := (S.exists_sigma_incl z).choose
 
@@ -93,10 +95,8 @@ theorem mem_atlas_iff {e : OpenPartialHomeomorph S.Lim H} :
   change e ∈ ⋃ (k : ℕ) (a : A k), {S.limChart k a} ↔ _
   simp only [mem_iUnion, mem_singleton_iff]
 
-
 instance instSigmaCompactSpaceLim [∀ k, SigmaCompactSpace (A k)] :
     SigmaCompactSpace S.Lim := S.sigmaCompact
-
 
 instance instT2SpaceLim [∀ k, T2Space (A k)] : T2Space S.Lim := S.t2Space
 
@@ -152,7 +152,7 @@ structure SmoothSeqSystem
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     (A : ℕ → Type u) [∀ k, TopologicalSpace (A k)] [∀ k, ChartedSpace H (A k)]
-    [∀ k, IsManifold I ∞ (A k)] [∀ k, Nonempty (A k)]
+    [∀ k, Nonempty (A k)]
     extends SeqSystem A where
   contMDiff_map : ∀ {k ℓ : ℕ} (h : k ≤ ℓ), ContMDiff I I ∞ (toSeqSystem.map h)
   contMDiffOn_invFun_map : ∀ {k ℓ : ℕ} (h : k ≤ ℓ),
@@ -189,7 +189,6 @@ variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {A : ℕ → Type u} [∀ k, TopologicalSpace (A k)] [∀ k, ChartedSpace H (A k)]
   [∀ k, IsManifold I ∞ (A k)] [∀ k, Nonempty (A k)]
 variable (S : SmoothSeqSystem I A)
-
 
 omit [∀ (k : ℕ), IsManifold I ∞ (A k)] [∀ (k : ℕ), Nonempty (A k)] in
 theorem succMap_contMDiff (f : ∀ k, A k → A (k + 1))
@@ -269,7 +268,7 @@ def ofSucc (f : ∀ k, A k → A (k + 1))
   contMDiff_map h := succMap_contMDiff f hf h
   contMDiffOn_invFun_map h := succMap_inv_mdiff f hemb hfInv h
 
-
+omit [∀ (k : ℕ), IsManifold I ∞ (A k)] in
 @[simp] theorem ofSucc_map_succ (f : ∀ k, A k → A (k + 1))
     (hemb : ∀ k, IsOpenEmbedding (f k))
     (hf : ∀ k, ContMDiff I I ∞ (f k))
@@ -282,6 +281,7 @@ def ofSucc (f : ∀ k, A k → A (k + 1))
   rw [show Nat.le_succ k = Nat.le.step (Nat.le_refl k) by rfl,
     Nat.leRecOn_succ (Nat.le_refl k) x, Nat.leRecOn_self]
 
+omit [∀ (k : ℕ), IsManifold I ∞ (A k)] in
 theorem transitionHomeo_contMDiffOn (k ℓ : ℕ) :
     ContMDiffOn I I ∞ (S.toSeqSystem.transitionHomeo k ℓ)
       (S.toSeqSystem.transitionHomeo k ℓ).source := by
@@ -424,6 +424,7 @@ noncomputable def inclPartialDiffeo (k : ℕ) :
 @[simp] theorem inclPartialDiffeo_apply (k : ℕ) (z : S.toSeqSystem.Lim) :
     S.inclPartialDiffeo k z = Function.invFun (S.toSeqSystem.incl k) z := rfl
 
+omit [∀ (k : ℕ), IsManifold I ∞ (A k)] in
 theorem invIncl_incl_le {j k : ℕ} (hjk : j ≤ k) (a : A j) :
     Function.invFun (S.toSeqSystem.incl k) (S.toSeqSystem.incl j a)
       = S.toSeqSystem.map hjk a := by

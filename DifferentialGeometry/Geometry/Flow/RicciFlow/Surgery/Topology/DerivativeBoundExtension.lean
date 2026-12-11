@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.DerivativeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SliverForwardComparison
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SliverForwardComparison
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -39,9 +42,9 @@ theorem derivWithin_Ici_scalar_eq_Iic {t : ℝ} (ht : t ∈ Ioo a s) (x : P.Carr
     derivWithin (fun v => G.flow.scalar v x) (Ici t) t =
       derivWithin (fun v => G.flow.scalar v x) (Iic t) t := by
   have hd := (G.equation.scalarTime
-    (show t ∈ (RealTimeInterval.closedOpen a s G.lt).carrier from ⟨ht.1.le, ht.2⟩)
+    (show t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier from ⟨ht.1.le, ht.2⟩)
     Subset.rfl x).differentiableAt
-    ((RealTimeInterval.closedOpen a s G.lt).regular_mem_nhds ht)
+    ((Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular_mem_nhds ht)
   rw [hd.derivWithin (uniqueDiffWithinAt_Ici t), hd.derivWithin (uniqueDiffWithinAt_Iic t)]
 
 private theorem scalar_continuousWithinAt_Ici {t₀ : ℝ} (ht₀ : t₀ ∈ Ico a s) (y : P.Carrier) :
@@ -55,8 +58,8 @@ private theorem derivWithin_Ici_continuousAt {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 
     ContinuousAt (fun z : ℝ × P.Carrier =>
       derivWithin (fun v => G.flow.scalar v z.2) (Ici z.1) z.1) (t₀, y) := by
   have hc := (G.flow.scalar_time_derivWithin_Iic_continuousOn G.equation).continuousAt
-    (((RealTimeInterval.closedOpen a s G.lt).regular_isOpen.prod isOpen_univ).mem_nhds
-      (show (t₀, y) ∈ (RealTimeInterval.closedOpen a s G.lt).regular ×ˢ univ from
+    (((Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular_isOpen.prod isOpen_univ).mem_nhds
+      (show (t₀, y) ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular ×ˢ univ from
         ⟨ht₀, mem_univ y⟩))
   refine hc.congr ?_
   filter_upwards [(isOpen_Ioo.prod isOpen_univ).mem_nhds
@@ -124,40 +127,40 @@ theorem exists_derivativeBoundBefore_extend {C : ℝ≥0} {q t₀ : ℝ} (hC : 0
     (fun h' => absurd h' ht₀.1.ne') (fun h' => absurd h' ht₀.1.ne') h
 
 theorem scalarDifferential_eq_inner_gradientFun (t : ℝ) (x : P.Carrier)
-    (v : TangentSpace ThreeModel x) :
-    Perelman.CanonicalNeighborhood.scalarDifferential G.flow t x v =
-      (G.flow.base.metric t).inner x
-        (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x) v := by
+    (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+    RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v =
+      (G.flow.metric t).inner x
+        (gradientFun (G.flow.metric t) (G.flow.scalar t) x) v := by
   rw [inner_gradientFun]
   rfl
 
 theorem inner_gradientFun_scalar_le_sq_of_abs_scalarDifferential_le {t K : ℝ} (x : P.Carrier)
     (hK : 0 ≤ K)
-    (h : ∀ v : TangentSpace ThreeModel x,
-      |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t x v| ≤
-        K * Real.sqrt ((G.flow.base.metric t).inner x v v)) :
-    (G.flow.base.metric t).inner x (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x)
-      (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x) ≤ K ^ 2 := by
-  set w := gradientFun (G.flow.base.metric t) (G.flow.scalar t) x
+    (h : ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+      |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤
+        K * Real.sqrt ((G.flow.metric t).inner x v v)) :
+    (G.flow.metric t).inner x (gradientFun (G.flow.metric t) (G.flow.scalar t) x)
+      (gradientFun (G.flow.metric t) (G.flow.scalar t) x) ≤ K ^ 2 := by
+  set w := gradientFun (G.flow.metric t) (G.flow.scalar t) x
   have hw := h w
   rw [G.scalarDifferential_eq_inner_gradientFun] at hw
-  have hn := metric_inner_self_nonneg (G.flow.base.metric t) x w
+  have hn := metric_inner_self_nonneg (G.flow.metric t) x w
   rw [abs_of_nonneg hn] at hw
   have hs := Real.sq_sqrt hn
-  have hr := Real.sqrt_nonneg ((G.flow.base.metric t).inner x w w)
-  have hle : Real.sqrt ((G.flow.base.metric t).inner x w w) ≤ K := by
+  have hr := Real.sqrt_nonneg ((G.flow.metric t).inner x w w)
+  have hle : Real.sqrt ((G.flow.metric t).inner x w w) ≤ K := by
     by_contra hlt
     nlinarith
   nlinarith
 
 theorem abs_scalarDifferential_le_of_inner_gradientFun_le_sq {t K : ℝ} (x : P.Carrier)
     (hK : 0 ≤ K)
-    (h : (G.flow.base.metric t).inner x
-      (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x)
-      (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x) ≤ K ^ 2)
-    (v : TangentSpace ThreeModel x) :
-    |Perelman.CanonicalNeighborhood.scalarDifferential G.flow t x v| ≤
-      K * Real.sqrt ((G.flow.base.metric t).inner x v v) := by
+    (h : (G.flow.metric t).inner x
+      (gradientFun (G.flow.metric t) (G.flow.scalar t) x)
+      (gradientFun (G.flow.metric t) (G.flow.scalar t) x) ≤ K ^ 2)
+    (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+    |RicciFlow.Evolution.Curvature.scalarDifferential G.flow t x v| ≤
+      K * Real.sqrt ((G.flow.metric t).inner x v v) := by
   rw [G.scalarDifferential_eq_inner_gradientFun]
   refine (DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
     _ x _ v).trans (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))
@@ -165,32 +168,32 @@ theorem abs_scalarDifferential_le_of_inner_gradientFun_le_sq {t K : ℝ} (x : P.
     _ = K := Real.sqrt_sq hK
 
 private theorem gradient_normSq_continuousAt {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a s) (y : P.Carrier) :
-    ContinuousAt (fun z : ℝ × P.Carrier => (G.flow.base.metric z.1).inner z.2
-      (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)
-      (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)) (t₀, y) :=
+    ContinuousAt (fun z : ℝ × P.Carrier => (G.flow.metric z.1).inner z.2
+      (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
+      (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)) (t₀, y) :=
   (G.flow.scalar_gradient_norm_sq_contMDiffOn G.equation).continuousOn.continuousAt
-    (((RealTimeInterval.closedOpen a s G.lt).regular_isOpen.prod isOpen_univ).mem_nhds
-      (show (t₀, y) ∈ (RealTimeInterval.closedOpen a s G.lt).regular ×ˢ univ from
+    (((Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular_isOpen.prod isOpen_univ).mem_nhds
+      (show (t₀, y) ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular ×ˢ univ from
         ⟨ht₀, mem_univ y⟩))
 
 theorem exists_gradientBoundBefore_extend_of_slice {C : ℝ≥0} {q t₀ : ℝ} (hC : 0 < C)
     (hq : 0 < q) (ht₀ : t₀ ∈ Ico a s)
     (hreg : t₀ = a → ∀ y : P.Carrier, ContinuousWithinAt (fun z : ℝ × P.Carrier =>
-      (G.flow.base.metric z.1).inner z.2
-        (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)
-        (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)) (Ici a ×ˢ univ) (a, y))
+      (G.flow.metric z.1).inner z.2
+        (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
+        (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)) (Ici a ×ˢ univ) (a, y))
     (hstart : t₀ = a → ∀ y : P.Carrier, q < G.flow.scalar a y →
-      ∀ v : TangentSpace ThreeModel y,
-        |Perelman.CanonicalNeighborhood.scalarDifferential G.flow a y v| ≤
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        |RicciFlow.Evolution.Curvature.scalarDifferential G.flow a y v| ≤
           C * G.flow.scalar a y * Real.sqrt (G.flow.scalar a y) *
-            Real.sqrt ((G.flow.base.metric a).inner y v v))
+            Real.sqrt ((G.flow.metric a).inner y v v))
     (h : G.GradientBoundBefore C q t₀) :
     ∃ η : ℝ, 0 < η ∧ t₀ + η < s ∧ G.GradientBoundBefore (2 * C) (2 * q) (t₀ + η) := by
   have hC' : (0 : ℝ) < C := hC
   have hD : ∀ y : P.Carrier, ContinuousWithinAt (fun z : ℝ × P.Carrier =>
-      (G.flow.base.metric z.1).inner z.2
-        (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)
-        (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2))
+      (G.flow.metric z.1).inner z.2
+        (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
+        (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2))
       (Ici t₀ ×ˢ univ) (t₀, y) := by
     intro y
     rcases ht₀.1.eq_or_lt with hat₀ | hat₀
@@ -199,16 +202,16 @@ theorem exists_gradientBoundBefore_extend_of_slice {C : ℝ≥0} {q t₀ : ℝ} 
     · exact (G.gradient_normSq_continuousAt ⟨hat₀, ht₀.2⟩ y).continuousWithinAt
   obtain ⟨η, hη, hηs, hgood⟩ := exists_forall_Ico_of_eventually (P := P)
     (Q := fun t x => 2 * q < G.flow.scalar t x →
-      (G.flow.base.metric t).inner x (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x)
-        (gradientFun (G.flow.base.metric t) (G.flow.scalar t) x) ≤
+      (G.flow.metric t).inner x (gradientFun (G.flow.metric t) (G.flow.scalar t) x)
+        (gradientFun (G.flow.metric t) (G.flow.scalar t) x) ≤
         (2 * C * G.flow.scalar t x * Real.sqrt (G.flow.scalar t x)) ^ 2)
     ht₀.2 (fun y => by
       have hR := G.scalar_continuousWithinAt_Ici ht₀ y
       rcases lt_or_ge q (G.flow.scalar t₀ y) with hy | hy
       · have hF : ContinuousWithinAt (fun z : ℝ × P.Carrier =>
-            (G.flow.base.metric z.1).inner z.2
-              (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2)
-              (gradientFun (G.flow.base.metric z.1) (G.flow.scalar z.1) z.2) -
+            (G.flow.metric z.1).inner z.2
+              (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2)
+              (gradientFun (G.flow.metric z.1) (G.flow.scalar z.1) z.2) -
             (2 * C * G.flow.scalar z.1 z.2 * Real.sqrt (G.flow.scalar z.1 z.2)) ^ 2)
             (Ici t₀ ×ˢ univ) (t₀, y) :=
           (hD y).sub (((continuousWithinAt_const.mul hR).mul hR.sqrt).pow 2)
@@ -219,9 +222,9 @@ theorem exists_gradientBoundBefore_extend_of_slice {C : ℝ≥0} {q t₀ : ℝ} 
         have hsl := G.inner_gradientFun_scalar_le_sq_of_abs_scalarDifferential_le y hK.le
           (G.abs_scalarDifferential_le_at_slice ht₀
             (fun t ht x hx v => h x t ht hx v) hstart y hy)
-        have hneg : (G.flow.base.metric t₀).inner y
-            (gradientFun (G.flow.base.metric t₀) (G.flow.scalar t₀) y)
-            (gradientFun (G.flow.base.metric t₀) (G.flow.scalar t₀) y) -
+        have hneg : (G.flow.metric t₀).inner y
+            (gradientFun (G.flow.metric t₀) (G.flow.scalar t₀) y)
+            (gradientFun (G.flow.metric t₀) (G.flow.scalar t₀) y) -
             (2 * C * G.flow.scalar t₀ y * Real.sqrt (G.flow.scalar t₀ y)) ^ 2 < 0 := by
           nlinarith
         filter_upwards [hF.eventually (gt_mem_nhds hneg)] with z hz _
@@ -233,11 +236,11 @@ theorem exists_gradientBoundBefore_extend_of_slice {C : ℝ≥0} {q t₀ : ℝ} 
   push_cast
   have hRpos : 0 < G.flow.scalar t y := by linarith
   have hsq := Real.sqrt_nonneg (G.flow.scalar t y)
-  have hsv := Real.sqrt_nonneg ((G.flow.base.metric t).inner y v v)
+  have hsv := Real.sqrt_nonneg ((G.flow.metric t).inner y v v)
   rcases lt_or_ge t t₀ with htt | htt
   · have hb := h y t ⟨ht.1, htt⟩ (by linarith) v
     have hm : 0 ≤ (C : ℝ) * G.flow.scalar t y * Real.sqrt (G.flow.scalar t y) *
-        Real.sqrt ((G.flow.base.metric t).inner y v v) := by positivity
+        Real.sqrt ((G.flow.metric t).inner y v v) := by positivity
     linarith
   · exact G.abs_scalarDifferential_le_of_inner_gradientFun_le_sq y (by positivity)
       (hgood t ⟨htt, ht.2⟩ y hR) v
@@ -260,4 +263,4 @@ theorem exists_derivative_gradientBoundBefore_extend {Ctime Cgrad : ℝ≥0} {q 
   · exact G.derivativeBoundBefore_mono (by linarith [min_le_left η₁ η₂]) h₁
   · exact G.gradientBoundBefore_mono (by linarith [min_le_right η₁ η₂]) h₂
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

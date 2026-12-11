@@ -1,18 +1,23 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
+module
 
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
 open scoped Manifold ContDiff BigOperators
 
@@ -26,39 +31,21 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u : Set M}
 
-def iterCovComp {r : ℕ}
-    (frame : Idx → (x : M) → TangentSpace I x)
-    (chr : M → Idx → Idx → Idx → Real)
-    (base : M → (Fin r → Idx) → Real) :
-    (a : ℕ) → M → (Fin (r + a) → Idx) → Real
-  | 0 => base
-  | (a + 1) => fun x =>
-      covDerivStepComp
-        (frameDirectionalDerivatives (I := I) frame
-          (fun y : M => iterCovComp frame chr base a y) x)
-        (chr x)
-        (iterCovComp frame chr base a x)
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
-@[simp] theorem iterCovComp_zero {r : ℕ}
-    (frame : Idx → (x : M) → TangentSpace I x)
-    (chr : M → Idx → Idx → Idx → Real)
-    (base : M → (Fin r → Idx) → Real) :
-    iterCovComp (I := I) frame chr base 0 = base := rfl
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
-theorem iterCovComp_succ {r : ℕ}
-    (frame : Idx → (x : M) → TangentSpace I x)
-    (chr : M → Idx → Idx → Idx → Real)
-    (base : M → (Fin r → Idx) → Real) (a : ℕ) (x : M) :
-    iterCovComp (I := I) frame chr base (a + 1) x =
-      covDerivStepComp
-        (frameDirectionalDerivatives (I := I) frame
-          (fun y : M => iterCovComp (I := I) frame chr base a y) x)
-        (chr x)
-        (iterCovComp (I := I) frame chr base a x) := rfl
+omit [I.Boundaryless] [IsManifold I 2 M] [SigmaCompactSpace M] in
+private theorem iterCov_eq_iteratedCovariantDerivative
+    (gRef : SmoothRiemannianMetric I M) {r : ℕ}
+    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) r) (a : ℕ) :
+    iterCov (I := I) gRef r T a =
+      iteratedCovariantDerivative
+        (leviCivitaConnection (I := I) gRef)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) gRef)
+        r T a := by
+  induction a with
+  | zero => rfl
+  | succ a ih =>
+      rw [iterCov_succ, iteratedCovariantDerivative_succ, ih]
+      rfl
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -66,23 +53,23 @@ theorem iterCov_realizes
     (gRef : SmoothRiemannianMetric I M) {r : ℕ}
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) r) (a : ℕ) :
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (r + a) (leviCivitaConnectionOfMetric (I := I) gRef)
+    TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (r + a) (leviCivitaConnection (I := I) gRef)
       (iterCov (I := I) gRef r T a)
       (iterCov (I := I) gRef r T (a + 1)) := by
   have hcov :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (I := I) (E := E) (M := M) (leviCivitaConnectionOfMetric (I := I) gRef)
+        (I := I) (E := E) (M := M) (leviCivitaConnection (I := I) gRef)
         (∞ : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) gRef
   intro X x slots
   rw [iterCov_succ, covStep_apply]
-  exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (r + a) (leviCivitaConnectionOfMetric (I := I) gRef)
+  exact TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (r + a) (leviCivitaConnection (I := I) gRef)
     (iterCov (I := I) gRef r T a)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) (r + a)
-      (leviCivitaConnectionOfMetric (I := I) gRef) hcov
+    (TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M) (r + a)
+      (leviCivitaConnection (I := I) gRef) hcov
       (iterCov (I := I) gRef r T a))
     X x slots
 
@@ -98,60 +85,17 @@ theorem iterCovComp_eq_iterCov
       iterCovComp (I := I) frame
           (fun y : M =>
             christoffelSymbolInFrame
-              (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe y)
+              (leviCivitaConnection (I := I) gRef) frame hframe y)
           (frameComp0S (I := I) T frame) a x n =
         iterCov (I := I) gRef r T a x (frameTuple (I := I) frame x n) := by
   classical
   intro a
-  induction a with
-  | zero =>
-      intro x hx n
-      rw [iterCovComp_zero]
-      rfl
-  | succ a ih =>
-      intro x hx n
-      have hlevela :
-          (fun y : M =>
-              iterCovComp (I := I) frame
-                (fun z : M =>
-                  christoffelSymbolInFrame
-                    (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe z)
-                (frameComp0S (I := I) T frame) a y) =ᶠ[nhds x]
-            fun y : M =>
-              frameComp0S (I := I) (iterCov (I := I) gRef r T a) frame y := by
-        refine Filter.eventually_of_mem (hu.mem_nhds hx) ?_
-        intro y hy
-        funext m
-        simpa [frameComp0S, frameTuple] using ih hy m
-      rw [iterCovComp_succ]
-      have hext :
-          frameDirectionalDerivatives (I := I) frame
-              (fun y : M =>
-                iterCovComp (I := I) frame
-                  (fun z : M =>
-                    christoffelSymbolInFrame
-                      (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe z)
-                  (frameComp0S (I := I) T frame) a y) x =
-            frameDirectionalDerivatives (I := I) frame
-              (frameComp0S (I := I) (iterCov (I := I) gRef r T a) frame) x := by
-        funext m d
-        simp only [frameDirectionalDerivatives]
-        refine mvfderiv_eventuallyEq_congr (I := I) _ ?_
-        exact hlevela.mono fun y hy => congrFun hy m
-      have hbase :
-          iterCovComp (I := I) frame
-              (fun z : M =>
-                christoffelSymbolInFrame
-                  (leviCivitaConnectionOfMetric (I := I) gRef) frame hframe z)
-              (frameComp0S (I := I) T frame) a x =
-            frameComp0S (I := I) (iterCov (I := I) gRef r T a) frame x :=
-        hlevela.self_of_nhds
-      rw [hext, hbase]
-      exact covDerivStepComp_frameComp_eq
-        (I := I) (leviCivitaConnectionOfMetric (I := I) gRef)
-        (iterCov (I := I) gRef r T a)
-        (iterCov (I := I) gRef r T (a + 1))
-        (iterCov_realizes (I := I) gRef T a)
-        frame hframe hu hx n
+  have hbridge := iterCov_eq_iteratedCovariantDerivative gRef T a
+  rw [hbridge]
+  intro x hx n
+  exact iterCovComp_eq_iteratedCovariantDerivative
+    (I := I) (leviCivitaConnection (I := I) gRef)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) gRef)
+    T frame hframe hu a hx n
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

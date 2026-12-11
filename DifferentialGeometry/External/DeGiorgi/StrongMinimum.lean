@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.DeGiorgi.WeakHarnack
-import DifferentialGeometry.External.DeGiorgi.BallScaling
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+public import DifferentialGeometry.External.DeGiorgi.BallScaling
+
+@[expose] public section
 
 /-!
 # Strong minimum principle on a ball

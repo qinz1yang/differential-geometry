@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PDE
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
+public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
+public import DifferentialGeometry.Analysis.Integration.Convolution.Volterra
+
+@[expose] public section
 
 noncomputable section
 open Asymptotics Filter MeasureTheory Real Set
@@ -177,9 +182,9 @@ theorem heatScaled_cont (u : BoundedContinuousFunction V F) (x : V) :
   · intro t
     apply Filter.Eventually.of_forall
     intro z
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (baseHeat_nonneg z)]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
     simpa only [mul_comm] using
-      mul_le_mul_of_nonneg_left (u.norm_coe_le_norm _) (baseHeat_nonneg z)
+      mul_le_mul_of_nonneg_left (u.norm_coe_le_norm _) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
   · exact (baseHeat_int (V := V)).const_mul ‖u‖
   · apply Filter.Eventually.of_forall
     intro z
@@ -205,9 +210,9 @@ theorem heatScaled_norm (t : ℝ) (u : BoundedContinuousFunction V F) (x : V) :
         ((baseHeat_int (V := V)).const_mul ‖u‖)
       filter_upwards with z
       rw [norm_smul, Real.norm_eq_abs,
-        abs_of_nonneg (baseHeat_nonneg z)]
+        abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
       simpa only [mul_comm] using mul_le_mul_of_nonneg_left
-        (u.norm_coe_le_norm (x - heatScale t • z)) (baseHeat_nonneg z)
+        (u.norm_coe_le_norm (x - heatScale t • z)) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
     _ = ‖u‖ := by
       rw [integral_const_mul, integral_baseHeat, mul_one]
 omit [Nontrivial V]
@@ -269,9 +274,9 @@ theorem heatScaled_space (t : ℝ)
     intro z y hy
     dsimp only [F₁, bound]
     rw [norm_smul, Real.norm_eq_abs,
-      abs_of_nonneg (baseHeat_nonneg z)]
+      abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
     simpa only [mul_comm] using mul_le_mul_of_nonneg_left
-      (du.norm_coe_le_norm (y - heatScale t • z)) (baseHeat_nonneg z)
+      (du.norm_coe_le_norm (y - heatScale t • z)) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
   have hbound_int : Integrable bound := by
     dsimp only [bound]
     exact (baseHeat_int (V := V)).const_mul ‖du‖
@@ -313,20 +318,7 @@ theorem heatSup_zero {K : ℝ≥0} (u : BoundedContinuousFunction V F)
   filter_upwards [self_mem_nhdsWithin] with t ht
   exact heatSup_id_norm ht hu x
 
-private theorem baseFirst_int :
-    Integrable (fun z : V => ‖z‖ * baseHeat z) := by
-  have h := (gaussMoment_int (V := V) 1
-    (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul (baseHeatMass V)⁻¹
-  have heq : (fun z : V => ‖z‖ * baseHeat z) = fun z : V =>
-      (baseHeatMass V)⁻¹ *
-        (‖z‖ ^ 1 * Real.exp (-(4 : ℝ)⁻¹ * ‖z‖ ^ 2)) := by
-    funext z
-    unfold baseHeat
-    ring
-  rw [heq]
-  exact h
-
-private def scaledDt (t : ℝ)
+def scaledDt (t : ℝ)
     (du : BoundedContinuousFunction V (V →L[ℝ] F)) (x z : V) : F :=
   baseHeat z •
     du (x - heatScale t • z) ((-(2 * heatScale t)⁻¹) • z)
@@ -370,7 +362,7 @@ theorem heatScaled_time {t : ℝ} (ht : 0 < t)
     fun_prop
   have hbound_int : Integrable bound := by
     dsimp only [bound]
-    exact (baseFirst_int (V := V)).const_mul _
+    exact (integrable_norm_mul_baseHeat (V := V)).const_mul _
   have hcoef : ∀ s ∈ Set.Ioi s₀,
       ‖(-(2 * heatScale s)⁻¹ : ℝ)‖ ≤ (2 * r₀)⁻¹ := by
     intro s hs_mem
@@ -388,17 +380,17 @@ theorem heatScaled_time {t : ℝ} (ht : 0 < t)
     intro z s hs_mem
     have hc := hcoef s hs_mem
     dsimp only [F₁, scaledDt, bound]
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (baseHeat_nonneg z)]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
     calc
       baseHeat z *
           ‖du (x - heatScale s • z) ((-(2 * heatScale s)⁻¹) • z)‖ ≤
           baseHeat z *
             (‖du (x - heatScale s • z)‖ * ‖(-(2 * heatScale s)⁻¹ : ℝ) • z‖) := by
         exact mul_le_mul_of_nonneg_left
-          ((du (x - heatScale s • z)).le_opNorm _) (baseHeat_nonneg z)
+          ((du (x - heatScale s • z)).le_opNorm _) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
       _ ≤ baseHeat z * (‖du‖ * ((2 * r₀)⁻¹ * ‖z‖)) := by
         rw [norm_smul]
-        apply mul_le_mul_of_nonneg_left _ (baseHeat_nonneg z)
+        apply mul_le_mul_of_nonneg_left _ (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
         calc
           ‖du (x - heatScale s • z)‖ *
                 (‖(-(2 * heatScale s)⁻¹ : ℝ)‖ * ‖z‖) ≤
@@ -663,173 +655,6 @@ theorem heatSup_primitive {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
 
 section Duhamel
 
-omit [CompleteSpace F] in
-private theorem volterra_zero {t : ℝ}
-    (b db : BoundedContinuousFunction ℝ ℝ)
-    (hb : ∀ q : ℝ, HasDerivAt (b : ℝ → ℝ) (db q) q)
-    (hb0 : b 0 = 0) (k : ℝ → F) (hk : Continuous k)
-    (Ck : ℝ) (hk_bound : ∀ r : ℝ, ‖k r‖ ≤ Ck) :
-    HasDerivAt
-      (fun q : ℝ => ∫ r in (0 : ℝ)..q, b (q - r) • k r)
-      (∫ r in (0 : ℝ)..t, db (t - r) • k r) t := by
-  let fixed : ℝ → F := fun q =>
-    ∫ r in (0 : ℝ)..t, b (q - r) • k r
-  let tail : ℝ → F := fun q =>
-    ∫ r in t..q, b (q - r) • k r
-  let F₀ : ℝ → ℝ → F := fun q r => b (q - r) • k r
-  let F₁ : ℝ → ℝ → F := fun q r => db (q - r) • k r
-  let bound : ℝ → ℝ := fun _ => ‖db‖ * Ck
-  have hfixed : HasDerivAt fixed
-      (∫ r in (0 : ℝ)..t, db (t - r) • k r) t := by
-    have hs : (Set.univ : Set ℝ) ∈ 𝓝 t := Filter.univ_mem
-    have hmeas : ∀ᶠ q in 𝓝 t,
-        AEStronglyMeasurable (F₀ q)
-          (volume.restrict (Set.uIoc (0 : ℝ) t)) := by
-      apply Filter.Eventually.of_forall
-      intro q
-      exact ((b.continuous.comp (continuous_const.sub continuous_id)).smul hk)
-        |>.aestronglyMeasurable.restrict
-    have hint : IntervalIntegrable (F₀ t) volume 0 t :=
-      ((b.continuous.comp (continuous_const.sub continuous_id)).smul hk)
-        |>.intervalIntegrable 0 t
-    have hder_meas : AEStronglyMeasurable (F₁ t)
-        (volume.restrict (Set.uIoc (0 : ℝ) t)) :=
-      ((db.continuous.comp (continuous_const.sub continuous_id)).smul hk)
-        |>.aestronglyMeasurable.restrict
-    have hbound : ∀ᵐ r ∂(volume : Measure ℝ), r ∈ Set.uIoc (0 : ℝ) t →
-        ∀ q ∈ Set.univ, ‖F₁ q r‖ ≤ bound r := by
-      apply Filter.Eventually.of_forall
-      intro r hr q hq
-      dsimp only [F₁, bound]
-      rw [norm_smul]
-      exact mul_le_mul (db.norm_coe_le_norm (q - r)) (hk_bound r)
-        (norm_nonneg _) (norm_nonneg _)
-    have hbound_int : IntervalIntegrable bound volume 0 t := by
-      apply Continuous.intervalIntegrable
-      fun_prop
-    have hdiff : ∀ᵐ r ∂(volume : Measure ℝ), r ∈ Set.uIoc (0 : ℝ) t →
-        ∀ q ∈ Set.univ, HasDerivAt (F₀ · r) (F₁ q r) q := by
-      apply Filter.Eventually.of_forall
-      intro r hr q hq
-      have harg : HasDerivAt (fun s : ℝ => s - r) 1 q := by
-        simpa using (hasDerivAt_id q).sub_const r
-      have hcomp := (hb (q - r)).comp q harg
-      dsimp only [F₀, F₁]
-      simpa only [Function.comp_apply, mul_one, one_mul] using
-        hcomp.smul_const (k r)
-    have key := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
-      (F := F₀) (F' := F₁) (bound := bound) hs hmeas hint hder_meas
-        hbound hbound_int hdiff
-    simpa only [fixed, F₀, F₁] using key.2
-  have hb_lip : ∀ q r : ℝ, ‖b (q - r)‖ ≤ ‖db‖ * |q - r| := by
-    intro q r
-    calc
-      ‖b (q - r)‖ = ‖b (q - r) - b 0‖ := by rw [hb0, sub_zero]
-      _ ≤ ‖db‖ * ‖(q - r) - 0‖ := by
-        exact Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-          (f := (b : ℝ → ℝ)) (f' := fun s => db s)
-          (s := Set.univ)
-          (fun s hs => (hb s).hasDerivWithinAt)
-          (fun s hs => db.norm_coe_le_norm s) convex_univ
-          (Set.mem_univ 0) (Set.mem_univ (q - r))
-      _ = ‖db‖ * |q - r| := by simp [Real.norm_eq_abs]
-  have htail_bound : ∀ q : ℝ,
-      ‖tail q‖ ≤ (‖db‖ * Ck) * ‖q - t‖ ^ 2 := by
-    have hCk : 0 ≤ Ck := (norm_nonneg (k 0)).trans (hk_bound 0)
-    intro q
-    have hraw := intervalIntegral.norm_integral_le_of_norm_le_const
-      (a := t) (b := q)
-      (C := (‖db‖ * Ck) * |q - t|)
-      (f := fun r : ℝ => b (q - r) • k r) (fun r hr => by
-        have hr' : r ∈ Set.uIcc t q := Set.uIoc_subset_uIcc hr
-        have hdist : |q - r| ≤ |q - t| :=
-          abs_sub_right_of_mem_uIcc hr'
-        rw [norm_smul]
-        calc
-          ‖b (q - r)‖ * ‖k r‖ ≤
-              (‖db‖ * |q - r|) * Ck := by
-            exact mul_le_mul (hb_lip q r) (hk_bound r)
-              (norm_nonneg _) (mul_nonneg (norm_nonneg _) (abs_nonneg _))
-          _ ≤ (‖db‖ * |q - t|) * Ck := by
-            exact mul_le_mul_of_nonneg_right
-              (mul_le_mul_of_nonneg_left hdist (norm_nonneg db)) hCk
-          _ = (‖db‖ * Ck) * |q - t| := by ring)
-    dsimp only [tail]
-    calc
-      ‖∫ r in t..q, b (q - r) • k r‖ ≤
-          ((‖db‖ * Ck) * |q - t|) * |q - t| := hraw
-      _ = (‖db‖ * Ck) * ‖q - t‖ ^ 2 := by
-        rw [Real.norm_eq_abs]
-        ring
-  have htail_big : tail =O[𝓝 t] (fun q : ℝ => ‖q - t‖ ^ 2) := by
-    apply isBigO_iff.2
-    refine ⟨‖db‖ * Ck, ?_⟩
-    filter_upwards with q
-    simpa only [Real.norm_eq_abs, abs_pow, abs_abs,
-      abs_of_nonneg (sq_nonneg |q - t|)] using htail_bound q
-  have htail_der : HasDerivAt tail 0 t := by
-    rw [hasDerivAt_iff_hasFDerivAt]
-    simpa using htail_big.hasFDerivAt (by norm_num : 1 < (2 : ℕ))
-  have hsplit :
-      (fun q : ℝ => ∫ r in (0 : ℝ)..q, b (q - r) • k r) =
-        fun q => fixed q + tail q := by
-    funext q
-    symm
-    apply intervalIntegral.integral_add_adjacent_intervals
-    · exact ((b.continuous.comp (continuous_const.sub continuous_id)).smul hk)
-        |>.intervalIntegrable 0 t
-    · exact ((b.continuous.comp (continuous_const.sub continuous_id)).smul hk)
-        |>.intervalIntegrable t q
-  rw [hsplit]
-  exact ((hfixed.add htail_der).congr_deriv (by simp)).congr_of_eventuallyEq <|
-    Filter.Eventually.of_forall fun q => by rfl
-private theorem volterra_time {t : ℝ}
-    (b db : BoundedContinuousFunction ℝ ℝ)
-    (hb : ∀ q : ℝ, HasDerivAt (b : ℝ → ℝ) (db q) q)
-    (k : ℝ → F) (hk : Continuous k)
-    (Ck : ℝ) (hk_bound : ∀ r : ℝ, ‖k r‖ ≤ Ck) :
-    HasDerivAt
-      (fun q : ℝ => ∫ r in (0 : ℝ)..q, b (q - r) • k r)
-      (b 0 • k t + ∫ r in (0 : ℝ)..t, db (t - r) • k r) t := by
-  let bz : BoundedContinuousFunction ℝ ℝ :=
-    b - BoundedContinuousFunction.const ℝ (b 0)
-  have hbz : ∀ q : ℝ, HasDerivAt (bz : ℝ → ℝ) (db q) q := by
-    intro q
-    exact ((hb q).sub_const (b 0)).congr_of_eventuallyEq <|
-      Filter.Eventually.of_forall fun s => by rfl
-  have hbz0 : bz 0 = 0 := by simp [bz]
-  have hz := volterra_zero (t := t) bz db hbz hbz0 k hk Ck hk_bound
-  have hc : HasDerivAt
-      (fun q : ℝ => ∫ r in (0 : ℝ)..q, b 0 • k r) (b 0 • k t) t :=
-    (continuous_const.smul hk).integral_hasStrictDerivAt 0 t |>.hasDerivAt
-  have hsplit :
-      (fun q : ℝ => ∫ r in (0 : ℝ)..q, b (q - r) • k r) =
-        fun q => (∫ r in (0 : ℝ)..q, b 0 • k r) +
-          ∫ r in (0 : ℝ)..q, bz (q - r) • k r := by
-    funext q
-    have hb0cont : Continuous (fun _ : ℝ => b 0) := continuous_const
-    have hconst :=
-      (hb0cont.smul hk).intervalIntegrable (μ := volume) 0 q
-    have hshift : Continuous (fun r : ℝ => q - r) :=
-      continuous_const.sub continuous_id
-    have hbzint :=
-      ((bz.continuous.comp hshift).smul hk).intervalIntegrable
-        (μ := volume) 0 q
-    rw [← intervalIntegral.integral_add
-      (f := fun r : ℝ => b 0 • k r)
-      (g := fun r : ℝ => bz (q - r) • k r) hconst hbzint]
-    apply intervalIntegral.integral_congr
-    intro r hr
-    dsimp only [bz]
-    simp only [BoundedContinuousFunction.coe_sub,
-      BoundedContinuousFunction.const_apply, Pi.sub_apply]
-    rw [← add_smul]
-    congr 1
-    ring
-  rw [hsplit]
-  exact (hc.add hz).congr_of_eventuallyEq <|
-    Filter.Eventually.of_forall fun q => by rfl
-
 def frozenDuhamel (t : ℝ) (a : BoundedContinuousFunction ℝ ℝ)
     (u : BoundedContinuousFunction V F) (x : V) : F :=
   ∫ r in (0 : ℝ)..t, a (t - r) • heatScaled r u x
@@ -930,9 +755,10 @@ theorem frozenDuhamel_time {t : ℝ} (ht : 0 < t)
     (x : V) :
     HasDerivAt (fun q : ℝ => frozenDuhamel q a u x)
       (a t • u x + frozenDuhamel t a (coreLap d2u) x) t := by
-  have hraw := volterra_time (t := t) a da ha
-    (fun r : ℝ => heatScaled r u x) (heatScaled_cont u x) ‖u‖
-      (fun r => heatScaled_norm r u x)
+  have hraw := HasDerivAt.integral_volterra (t := t) (b := (a : ℝ → ℝ))
+    (db := (da : ℝ → ℝ)) (k := fun r : ℝ => heatScaled r u x)
+    (Cdb := ‖da‖) (Ck := ‖u‖) ha (fun q => da.norm_coe_le_norm q)
+    (heatScaled_cont u x) (fun r => heatScaled_norm r u x)
   let g : ℝ → F := fun r => a (t - r) • heatScaled r u x
   let gp : ℝ → F := fun r =>
     a (t - r) • heatScaled r (coreLap d2u) x -

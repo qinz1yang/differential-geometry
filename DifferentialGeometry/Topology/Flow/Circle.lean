@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Topology.Flow.PeriodicOrbit
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Flow.PeriodicOrbit
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+public import DifferentialGeometry.Topology.Manifold.Quotient
+
+public section
 
 open Set
 open scoped Manifold ContDiff
@@ -95,7 +100,7 @@ theorem exists_addCircle_diffeomorph_of_nonvanishing_vectorField
     (hv : ContMDiff I I.tangent ∞ (fun x => (⟨x, v x⟩ : TangentBundle I M)))
     (hne : ∀ x, v x ≠ 0) :
     Nonempty (AddCircle (1 : ℝ) ≃ₘ⟮𝓘(ℝ, ℝ), I⟯ M) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hc := DifferentialGeometry.Analysis.ODE.exists_globalIntegralCurve_of_compactSupport
     v hv (isClosed_tsupport v).isCompact
   have hsmooth := DifferentialGeometry.Analysis.ODE.contMDiff_curveAt v hv hc

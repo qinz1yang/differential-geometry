@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -12,8 +15,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Operator
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -29,7 +32,7 @@ def IsLaplacianLEBarrierAt
       ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞) φ x ∧
       φ x = u x ∧
       (∀ᶠ y in 𝓝 x, u y ≤ φ y) ∧
-      laplacian (I := I) (LeviCivita (I := I) g) g φ x ≤ c + ε
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g φ x ≤ c + ε
 
 def IsLaplacianLEBarrierOn
     (g : SmoothRiemannianMetric I M) (u b : M → Real) (s : Set M) : Prop :=
@@ -43,7 +46,7 @@ theorem IsLaplacianLEBarrierAt.of_upperSupport
     (hφ : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞) φ x)
     (hφx : φ x = u x)
     (huφ : ∀ᶠ y in 𝓝 x, u y ≤ φ y)
-    (hlap : laplacian (I := I) (LeviCivita (I := I) g) g φ x ≤ c) :
+    (hlap : laplacian (I := I) (leviCivitaConnection (I := I) g) g φ x ≤ c) :
     IsLaplacianLEBarrierAt (I := I) g u c x := by
   intro ε hε
   exact ⟨φ, hφ, hφx, huφ,

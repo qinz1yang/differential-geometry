@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
-import DifferentialGeometry.Topology.Category.TopCat.PushoutClosedEmbedding
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+public import DifferentialGeometry.Topology.Category.TopCat.PushoutClosedEmbedding
+public import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ open CategoryTheory CategoryTheory.Limits Simplicial
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 private theorem compactSpace_pushout {A D X P : TopCat.{u}} {f : A ⟶ D} {g : A ⟶ X}
     {r : D ⟶ P} {b : X ⟶ P} (h : IsPushout f g r b)
@@ -20,10 +24,9 @@ private theorem compactSpace_pushout {A D X P : TopCat.{u}} {f : A ⟶ D} {g : A
     continuous_sum_dom.mpr ⟨r.hom.continuous, b.hom.continuous⟩
   apply Function.Surjective.compactSpace hc
   intro p
-  rcases DifferentialGeometry.TopCat.Pushout.jointly_surjective h p with ⟨d, hd⟩ | ⟨x, hx⟩
+  rcases Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) p with ⟨d, hd⟩ | ⟨x, hx⟩
   · exact ⟨Sum.inl d, hd⟩
   · exact ⟨Sum.inr x, hx⟩
-
 
 instance compactSpace_realization (X : _root_.SSet.{u}) [X.Finite] :
     CompactSpace (_root_.SSet.toTop.obj X) := by
@@ -39,4 +42,4 @@ instance compactSpace_realization (X : _root_.SSet.{u}) [X.Finite] :
       (SimplexCategory.toTopHomeo ⦋n⦌).symm.compactSpace
     exact compactSpace_pushout (h.map _root_.SSet.toTop)
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

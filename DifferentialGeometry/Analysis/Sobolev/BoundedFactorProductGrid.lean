@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
+
+@[expose] public section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Combinatorics
+namespace DifferentialGeometry.Analysis.Sobolev
+
 
 noncomputable def boundedFactorGrid (b : ℕ → ℝ) (K k : ℕ) : ℝ :=
   ∑ n ∈ Finset.range (k + 1),
@@ -16,15 +20,15 @@ lemma boundedFactorGrid_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k : 
     Finset.sum_nonneg (fun _ _ => Finset.prod_nonneg (fun _ _ => hb _)))
 
 lemma boundedFactorGrid_le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k : ℕ) :
-    boundedFactorGrid b K k ≤ antidiagonalTupleGrid b k := by
-  rw [boundedFactorGrid, antidiagonalTupleGrid]
+    boundedFactorGrid b K k ≤ Combinatorics.compositionGrid b k := by
+  rw [boundedFactorGrid, Combinatorics.compositionGrid]
   refine Finset.sum_le_sum (fun n _ => ?_)
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
     (fun e _ _ => Finset.prod_nonneg (fun _ _ => hb _))
 
 lemma antidiagonalTupleGrid_eq_boundedFactorGrid (b : ℕ → ℝ) {K k : ℕ} (hk : k ≤ K) :
-    antidiagonalTupleGrid b k = boundedFactorGrid b K k := by
-  rw [boundedFactorGrid, antidiagonalTupleGrid]
+    Combinatorics.compositionGrid b k = boundedFactorGrid b K k := by
+  rw [boundedFactorGrid, Combinatorics.compositionGrid]
   refine Finset.sum_congr rfl (fun n _ => ?_)
   refine (Finset.sum_congr ?_ (fun _ _ => rfl)).symm
   refine Finset.filter_true_of_mem (fun e he => ?_)
@@ -36,7 +40,7 @@ lemma antidiagonalTupleGrid_eq_boundedFactorGrid (b : ℕ → ℝ) {K k : ℕ} (
 
 lemma boundedFactorGrid_zero (b : ℕ → ℝ) (K : ℕ) : boundedFactorGrid b K 0 = 1 := by
   rw [← antidiagonalTupleGrid_eq_boundedFactorGrid b (Nat.zero_le K)]
-  exact antidiagonalTupleGrid_zero b
+  exact Combinatorics.compositionGrid_zero b
 
 lemma boundedFactorGrid_mono_bound (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {K K' : ℕ}
     (hK : K ≤ K') (k : ℕ) :
@@ -295,7 +299,7 @@ lemma boundedFactorGridWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {K 
 
 lemma antidiagonalTupleGrid_le_boundedFactorGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     {K k W : ℕ} (hk : k ≤ K) (hkW : k < W) :
-    antidiagonalTupleGrid b k ≤ boundedFactorGridWindow b K W := by
+    Combinatorics.compositionGrid b k ≤ boundedFactorGridWindow b K W := by
   rw [antidiagonalTupleGrid_eq_boundedFactorGrid b hk]
   exact boundedFactorGrid_le_boundedFactorGridWindow b hb hkW
 
@@ -356,5 +360,84 @@ lemma boundedFactorGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (
         rw [windowPairCellCount, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun k₁ _ => by rw [Finset.sum_mul])
 
-end Combinatorics
-end DifferentialGeometry
+
+lemma antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ
+    (b : ℕ → ℝ) {K W : ℕ} (hW : W ≤ K + 1) :
+    antidiagonalTupleGridWindow b W ≤ boundedFactorGridWindow b K W := by
+  rw [antidiagonalTupleGridWindow, boundedFactorGridWindow]
+  refine Finset.sum_le_sum (fun k hk => ?_)
+  rw [Finset.mem_range] at hk
+  have hEq : Combinatorics.compositionGrid b k = boundedFactorGrid b K k :=
+    antidiagonalTupleGrid_eq_boundedFactorGrid b (K := K) (k := k) (by omega)
+  rw [hEq]
+
+
+theorem boundedFactorGridWindow_convolution_le
+    (b c1 c2 p q : ℕ → ℝ) (i : ℕ) (hb : ∀ l, 0 ≤ b l)
+    (hc1 : ∀ u, 0 ≤ c1 u) (hc2 : ∀ w, 0 ≤ c2 w)
+    (hp : ∀ u, u ≤ i → p u ≤ c1 u * boundedFactorGridWindow b (i + 1) (u + 1))
+    (hq : ∀ w, w ≤ i → q w ≤ c2 w * boundedFactorGridWindow b (i + 1) (w + 3))
+    (hq0 : ∀ w, 0 ≤ q w) :
+    (∑ u ∈ Finset.range (i + 1), p u * ∑ w ∈ Finset.range (i + 1 - u), q w) ≤
+      (∑ u ∈ Finset.range (i + 1),
+        c1 u * ∑ w ∈ Finset.range (i + 1 - u),
+          c2 w * windowPairCellCount (u + 1) (w + 3)) *
+        boundedFactorGridWindow b (i + 1) (i + 3) := by
+  have hWnn : ∀ n : ℕ, 0 ≤ boundedFactorGridWindow b (i + 1) n :=
+    fun n => boundedFactorGridWindow_nonneg b hb (i + 1) n
+  have hstep : (∑ u ∈ Finset.range (i + 1),
+        p u * ∑ w ∈ Finset.range (i + 1 - u), q w) ≤
+      ∑ u ∈ Finset.range (i + 1),
+        ∑ w ∈ Finset.range (i + 1 - u),
+          (c1 u * c2 w * windowPairCellCount (u + 1) (w + 3)) *
+            boundedFactorGridWindow b (i + 1) (i + 3) := by
+    refine Finset.sum_le_sum (fun u hu => ?_)
+    rw [Finset.mem_range] at hu
+    have hpu : p u ≤ c1 u * boundedFactorGridWindow b (i + 1) (u + 1) :=
+      hp u (by omega)
+    have hqsum : (∑ w ∈ Finset.range (i + 1 - u), q w) ≤
+        ∑ w ∈ Finset.range (i + 1 - u),
+          c2 w * boundedFactorGridWindow b (i + 1) (w + 3) := by
+      refine Finset.sum_le_sum (fun w hw => ?_)
+      rw [Finset.mem_range] at hw
+      exact hq w (by omega)
+    have hqsum_nn : 0 ≤ ∑ w ∈ Finset.range (i + 1 - u), q w :=
+      Finset.sum_nonneg (fun w _ => hq0 w)
+    have hbnd : p u * ∑ w ∈ Finset.range (i + 1 - u), q w ≤
+        (c1 u * boundedFactorGridWindow b (i + 1) (u + 1)) *
+          ∑ w ∈ Finset.range (i + 1 - u),
+            (c2 w * boundedFactorGridWindow b (i + 1) (w + 3)) :=
+      mul_le_mul hpu hqsum hqsum_nn (mul_nonneg (hc1 u) (hWnn (u + 1)))
+    refine hbnd.trans ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum (fun w hw => ?_)
+    rw [Finset.mem_range] at hw
+    have hcell := boundedFactorGridWindow_mul_le b hb (i + 1) (u + 1) (w + 3)
+      (by omega) (by omega)
+    have hcell' : boundedFactorGridWindow b (i + 1) (u + 1) *
+        boundedFactorGridWindow b (i + 1) (w + 3) ≤
+        windowPairCellCount (u + 1) (w + 3) *
+          boundedFactorGridWindow b (i + 1) (i + 3) := by
+      refine hcell.trans ?_
+      refine mul_le_mul_of_nonneg_left ?_ (windowPairCellCount_nonneg _ _)
+      exact boundedFactorGridWindow_mono b hb (le_refl _) (by omega)
+    calc
+      c1 u * boundedFactorGridWindow b (i + 1) (u + 1) *
+          (c2 w * boundedFactorGridWindow b (i + 1) (w + 3))
+          = (c1 u * c2 w) * (boundedFactorGridWindow b (i + 1) (u + 1) *
+              boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
+      _ ≤ (c1 u * c2 w) * (windowPairCellCount (u + 1) (w + 3) *
+            boundedFactorGridWindow b (i + 1) (i + 3)) := by
+          exact mul_le_mul_of_nonneg_left hcell'
+            (mul_nonneg (hc1 u) (hc2 w))
+      _ = (c1 u * c2 w * windowPairCellCount (u + 1) (w + 3)) *
+            boundedFactorGridWindow b (i + 1) (i + 3) := by ring
+  refine hstep.trans ?_
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum (fun u hu => ?_)
+  rw [Finset.mul_sum, Finset.sum_mul]
+  refine le_of_eq (Finset.sum_congr rfl (fun w hw => ?_))
+  ring
+
+
+end DifferentialGeometry.Analysis.Sobolev

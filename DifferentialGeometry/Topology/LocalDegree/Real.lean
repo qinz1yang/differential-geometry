@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.ZeroSphere
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.Deriv.Inverse
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import DifferentialGeometry.Topology.LocalDegree.ZeroSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +20,6 @@ structure RealIsolatingRadius (f : ℝ → ℝ) (x R : ℝ) : Prop where
   continuousOn : ContinuousOn f (closedBall x R)
   zero_iff : ∀ y ∈ closedBall x R, f y = 0 ↔ y = x
 
-
 def realIsolatedZero (f : ℝ → ℝ) (x : ℝ) : Prop :=
   ∃ R, RealIsolatingRadius f x R
 
@@ -26,49 +29,45 @@ variable {f g : ℝ → ℝ} {x R : ℝ} (h : RealIsolatingRadius f x R)
 
 include h
 
-
 theorem zero : f x = 0 := (h.zero_iff x (mem_closedBall_self h.pos.le)).mpr rfl
-
 
 theorem nonzero (y : ℝ) (hy : y ∈ closedBall x R) (hne : y ≠ x) : f y ≠ 0 :=
   mt (h.zero_iff y hy).mp hne
-
 
 theorem mono {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) : RealIsolatingRadius f x r where
   pos := hr
   continuousOn := h.continuousOn.mono (closedBall_subset_closedBall hrR)
   zero_iff y hy := h.zero_iff y (closedBall_subset_closedBall hrR hy)
 
-
-theorem congr (hfg : EqOn f g (closedBall x R)) : RealIsolatingRadius g x R where
+protected theorem congr (hfg : EqOn f g (closedBall x R)) : RealIsolatingRadius g x R where
   pos := h.pos
   continuousOn := h.continuousOn.congr hfg.symm
   zero_iff y hy := by rw [← hfg hy]; exact h.zero_iff y hy
 
 end RealIsolatingRadius
 
-private def radiusSphereMap {f : ℝ → ℝ} {x R : ℝ} (h : RealIsolatingRadius f x R) :
+def Real.radiusSphereMap {f : ℝ → ℝ} {x R : ℝ} (h : RealIsolatingRadius f x R) :
     C(ZeroSphere, ZeroSphere) :=
   sphereMap f x R h.continuousOn h.nonzero ⟨R, h.pos, le_rfl⟩
 
 private theorem radius_degree_eq {f : ℝ → ℝ} {x R S : ℝ}
     (hR : RealIsolatingRadius f x R) (hS : RealIsolatingRadius f x S) :
-    zeroSphereDegree (radiusSphereMap hR) = zeroSphereDegree (radiusSphereMap hS) := by
+    zeroSphereDegree (Real.radiusSphereMap hR) = zeroSphereDegree (Real.radiusSphereMap hS) := by
   let r : ℝ := min R S
   have hr : 0 < r := lt_min hR.pos hS.pos
   have hrR : r ≤ R := min_le_left _ _
   have hrS : r ≤ S := min_le_right _ _
   calc
-    zeroSphereDegree (radiusSphereMap hR) =
+    zeroSphereDegree (Real.radiusSphereMap hR) =
         zeroSphereDegree (sphereMap f x R hR.continuousOn hR.nonzero ⟨r, hr, hrR⟩) :=
       zeroSphereDegree_sphereMap_eq _ _ _ _ _ _ _
     _ = zeroSphereDegree (sphereMap f x S hS.continuousOn hS.nonzero ⟨r, hr, hrS⟩) := by
       congr 1
-    _ = zeroSphereDegree (radiusSphereMap hS) :=
+    _ = zeroSphereDegree (Real.radiusSphereMap hS) :=
       zeroSphereDegree_sphereMap_eq _ _ _ _ _ _ _
 
 def realLocalDegree (f : ℝ → ℝ) (x : ℝ) (h : realIsolatedZero f x) : ℤ :=
-  zeroSphereDegree (radiusSphereMap h.choose_spec)
+  zeroSphereDegree (Real.radiusSphereMap h.choose_spec)
 
 theorem realLocalDegree_eq_sphereDegree {f : ℝ → ℝ} {x : ℝ} (h : realIsolatedZero f x)
     {R : ℝ} (hR : RealIsolatingRadius f x R) (r : Ioc (0 : ℝ) R) :
@@ -101,7 +100,6 @@ theorem realIsolatedZero_of_nhds {f : ℝ → ℝ} {x : ℝ} {s : Set ℝ}
       by_contra hne
       exact (hsub hy).2 hne hfy, fun hyx ↦ hyx ▸ hz⟩ }
 
-
 theorem realIsolatedZero_congr {f g : ℝ → ℝ} {x : ℝ} (hfg : f =ᶠ[𝓝 x] g) :
     realIsolatedZero f x ↔ realIsolatedZero g x := by
   suffices transfer : ∀ {f g : ℝ → ℝ}, f =ᶠ[𝓝 x] g →
@@ -116,7 +114,6 @@ theorem realIsolatedZero_congr {f g : ℝ → ℝ} {x : ℝ} (hfg : f =ᶠ[𝓝 
   intro y hy
   exact hball (closedBall_subset_ball (lt_of_le_of_lt (min_le_right _ _)
     (by linarith)) hy)
-
 
 theorem realLocalDegree_congr {f g : ℝ → ℝ} {x : ℝ}
     (hf : realIsolatedZero f x) (hg : realIsolatedZero g x) (hfg : f =ᶠ[𝓝 x] g) :
@@ -165,7 +162,6 @@ theorem realLocalDegree_eq_endpoints {f : ℝ → ℝ} {x : ℝ} (h : realIsolat
   simp only [sphereMap_eq_positive_iff hR r zeroSpherePositive,
     sphereMap_eq_positive_iff hR r zeroSphereNegative]
   simp [zeroSpherePositive, zeroSphereNegative, sub_eq_add_neg]
-
 
 theorem realIsolatedZero_of_hasDerivAt {f : ℝ → ℝ} {x d : ℝ} {s : Set ℝ}
     (hs : s ∈ 𝓝 x) (hc : ContinuousOn f s) (hz : f x = 0)
@@ -226,7 +222,6 @@ theorem realLocalDegree_eq_sign_of_hasDerivAt {f : ℝ → ℝ} {x d : ℝ}
       · exact h.1
     rw [realLocalDegree_eq_endpoints h hR r]
     simp [hp', not_lt_of_gt hm', sign_pos hpos]
-
 
 theorem realLocalDegree_eq_sign_deriv {f : ℝ → ℝ} {x : ℝ}
     (h : realIsolatedZero f x) (hd : DifferentiableAt ℝ f x) (hne : deriv f x ≠ 0) :

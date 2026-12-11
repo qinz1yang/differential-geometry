@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+
+public section
 
 set_option autoImplicit false
 

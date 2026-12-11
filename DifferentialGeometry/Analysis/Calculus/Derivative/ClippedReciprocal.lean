@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 open Set Filter
@@ -63,7 +67,7 @@ theorem lipschitzOnWith_inv_max_of_quadratic_deriv_bound
       exact hm.elim
     obtain ⟨c, hcA, hcmin⟩ := hcompact.exists_isMinOn hn continuousOn_id
     obtain ⟨d, hdA, hdmax⟩ := hcompact.exists_isMaxOn hn continuousOn_id
-    have hcd : c ≤ d := isMaxOn_iff.mp hdmax c hcA
+    have : c ≤ d := isMaxOn_iff.mp hdmax c hcA
     have hfc : f c = q⁻¹ := by simp only [f, max_eq_left (show r c ≤ q from hcA.2)]
     have hfd : f d = q⁻¹ := by simp only [f, max_eq_left (show r d ≤ q from hdA.2)]
     have hleft : |f c - f u| ≤ C * (c - u) := by
@@ -93,7 +97,6 @@ theorem lipschitzOnWith_inv_max_of_quadratic_deriv_bound
   · rw [abs_of_nonneg (sub_nonneg.mpr hvu)]
     exact hordered hv hu hvu
 
-
 theorem lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc
     {r r' : ℝ → ℝ} {a b q : ℝ} {C : ℝ≥0}
     (hq : 0 < q) (hc : ContinuousOn r (Icc a b))
@@ -117,5 +120,63 @@ theorem lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc
       rcases hu with ⟨hau, hub⟩
       linarith
     simp only [heq, dist_self, mul_zero, le_refl]
+
+
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry
+
+theorem lt_of_two_mul_lt_of_abs_inv_max_sub_le
+    {M R Rt Δ : ℝ} {C : ℝ≥0}
+    (hM : 0 < M) (hRt : 2 * M < Rt)
+    (hrec : |(max M R)⁻¹ - Rt⁻¹| ≤ C * Δ) (htime : C * Rt * Δ ≤ 1 / 2) :
+    M < R := by
+  by_contra hle
+  push Not at hle
+  have hRt0 : 0 < Rt := by linarith
+  have hmax : max M R = M := max_eq_left hle
+  rw [hmax] at hrec
+  have h1 : M⁻¹ - Rt⁻¹ ≤ C * Δ := (abs_le.mp hrec).2
+  have hpos : 0 < M⁻¹ - Rt⁻¹ := by
+    have : M < Rt := by linarith
+    have hsplit : M⁻¹ - Rt⁻¹ = (Rt - M) / (M * Rt) := by
+      field_simp
+    rw [hsplit]
+    exact div_pos (by linarith) (mul_pos hM hRt0)
+  have hCΔ : 0 < C * Δ := lt_of_lt_of_le hpos h1
+  have : 0 < Δ := pos_of_mul_pos_right hCΔ C.coe_nonneg
+  have : 1 < C * Rt * Δ := by
+    have : Rt * (M⁻¹ - Rt⁻¹) = Rt / M - 1 := by
+      field_simp
+    have : (1 : ℝ) < Rt / M - 1 := by
+      have : (2 : ℝ) < Rt / M := (lt_div_iff₀ hM).mpr (by linarith)
+      linarith
+    have : Rt * (M⁻¹ - Rt⁻¹) ≤ Rt * (C * Δ) :=
+      mul_le_mul_of_nonneg_left h1 hRt0.le
+    nlinarith
+  nlinarith
+
+end DifferentialGeometry
+
+namespace DifferentialGeometry.Analysis
+
+theorem sublevel_avoidance_of_quadratic_deriv_bound
+    {f f' : ℝ → ℝ} {a t q : ℝ} {C : ℝ≥0}
+    (hq : 0 < q) (hat : a ≤ t) (hc : ContinuousOn f (Icc a t))
+    (hd : ∀ v ∈ Ioo a t, q < f v → HasDerivAt f (f' v) v)
+    (hb : ∀ v ∈ Ioo a t, q < f v → |f' v| ≤ C * f v ^ 2)
+    (hend : 2 * q < f t) (htime : C * f t * (t - a) ≤ 1 / 2) :
+    ∀ v ∈ Icc a t, q < f v := by
+  intro v hv
+  have hlip := lipschitzOnWith_inv_max_of_quadratic_deriv_bound_Icc hq hc hd hb
+  have hrec := hlip.dist_le_mul v hv t ⟨hat, le_rfl⟩
+  rw [Real.dist_eq, Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hv.2),
+    max_eq_right (by linarith : q ≤ f t)] at hrec
+  have hCt : 0 ≤ (C : ℝ) * f t := mul_nonneg C.coe_nonneg (by linarith)
+  have hle : (C : ℝ) * f t * (t - v) ≤ (C : ℝ) * f t * (t - a) := by
+    apply mul_le_mul_of_nonneg_left _ hCt
+    linarith [hv.1]
+  exact lt_of_two_mul_lt_of_abs_inv_max_sub_le hq hend hrec (by linarith [hle, htime])
+
 
 end DifferentialGeometry.Analysis

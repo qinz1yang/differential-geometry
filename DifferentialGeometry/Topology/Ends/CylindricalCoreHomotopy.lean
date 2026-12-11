@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Ends.CylindricalCore
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.Algebra.Ring.Basic
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Ends.CylindricalCore
+
+public section
 
 noncomputable section
 
@@ -122,7 +126,6 @@ theorem exists_deformation_retraction_cylindricalCore
         exact hex ⟨⟨i, p⟩, hp⟩)).symm
   · intro t x hx
     exact hfixed t R (fun _ ↦ le_rfl) hx
-
 
 theorem exists_homotopyEquiv_cylindricalCore
     {ι X : Type*} [Finite ι] [TopologicalSpace X]

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -55,7 +59,7 @@ theorem image_opens_isOpen
   exact Φ.symm.contMDiffOn_toFun.continuousOn.isOpen_inter_preimage
     Φ.open_target U.2
 
-namespace PartialDiffeomorph
+namespace Topology.Manifold.PartialDiffeomorph
 
 omit [IsManifold I ∞ M] [IsManifold J ∞ N] in
 theorem symm_eventuallyEq_on_image_of_eq
@@ -303,7 +307,7 @@ theorem opensMap_invFun_contMDiffOn
   change Function.invFun (inc ∘ F) ((inc ∘ F) x) = x
   exact Function.leftInverse_invFun htotal x
 
-end PartialDiffeomorph
+end Topology.Manifold.PartialDiffeomorph
 
 omit [IsManifold J ∞ N] in
 theorem contMDiffOn_invFun_subtypeVal
@@ -321,7 +325,7 @@ theorem contMDiffOn_invFun_subtypeVal
   exact (codRestr_contMDiffAt
     (fun z => (Function.invFun (Subtype.val : U → N) z).2) hamb).contMDiffWithinAt
 
-namespace PartialDiffeomorph
+namespace Topology.Manifold.PartialDiffeomorph
 
 noncomputable def liftTargetOpen
     {U : Opens N} [Nonempty U] (Φ : PartialDiffeomorph I J M U (∞ : WithTop ℕ∞))
@@ -413,5 +417,5 @@ theorem mfderiv_liftTargetOpen
   rw [mfderiv_subtype_val (I := J) U (Φ x)] at hcomp
   exact DFunLike.congr_fun hcomp v
 
-end PartialDiffeomorph
+end Topology.Manifold.PartialDiffeomorph
 end DifferentialGeometry

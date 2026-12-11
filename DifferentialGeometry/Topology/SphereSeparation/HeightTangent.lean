@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
-import DifferentialGeometry.Topology.Embedding.TangentLift
+module
+
+public import DifferentialGeometry.Topology.Embedding.TangentLift
+public import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
+
+@[expose] public section
 
 open Set Manifold Matrix
 open scoped ContDiff
@@ -16,7 +20,7 @@ theorem contMDiff_embeddedSphereHeightTangent {e : SphereTwo → EuclideanThree}
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, EuclideanThree) ∞
       (embeddedSphereHeightTangent e) := by
   apply e3coord.symm.contDiff.contMDiff.comp
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   fin_cases i
   · exact (EuclideanSpace.proj 1).contMDiff.comp (contMDiff_embeddedSphereAdjugateNormal he)
@@ -101,7 +105,7 @@ theorem exists_contMDiff_embeddedSphere_height_tangent_field {e : SphereTwo → 
       (fun x => (⟨e x, embeddedSphereHeightTangent e x⟩ :
         TangentBundle 𝓘(ℝ, EuclideanThree) EuclideanThree)) := by
     intro x
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     refine ⟨he.contMDiff x, ?_⟩
     apply (contMDiff_embeddedSphereHeightTangent he x).congr_of_eventuallyEq
     filter_upwards with y

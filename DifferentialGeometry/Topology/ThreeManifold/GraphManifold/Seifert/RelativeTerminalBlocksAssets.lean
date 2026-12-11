@@ -1,26 +1,28 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksTransfer
+module
 
-/-!
-# Composition and interior restriction of actual piece transfers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-Full compact transfers compose with their exact half collars. Their interior restrictions
-transport geometries without changing the model or replacing the compact carrier.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.PieceTransfer
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceTransfer
 
 variable {W V Z : CompactCarrier.{u}} {T : TorusPresentation W} {U : TorusPresentation V}
   {R : TorusPresentation Z} {i : Fin T.components.count} {j : Fin U.components.count}
@@ -41,8 +43,8 @@ def relativeInteriorDiffeomorph (τ : PieceTransfer T i U j) :
   let D := componentCarrier U.cutCarrier U.components j
   let et : (⊤ : TopologicalSpace.Opens C.Carrier) ≃ₘ⟮C.model, D.model⟯
       (⊤ : TopologicalSpace.Opens D.Carrier) :=
-    (topOpensDiffeomorph (I := C.model) C.Carrier).trans
-      (τ.map.trans (topOpensDiffeomorph (I := D.model) D.Carrier).symm)
+    (Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
+      (τ.map.trans (Manifold.topOpensDiffeomorph (I := D.model) D.Carrier).symm)
   exact (componentInteriorDiffeomorph T.cutCarrier T.components i).symm.trans
     ((pieceInteriorCongr et).trans (componentInteriorDiffeomorph U.cutCarrier U.components j))
 
@@ -63,4 +65,4 @@ theorem relativeGeometry_model (τ : PieceTransfer T i U j)
       (M := U.cutCarrier.pieceInterior (U.components.piece j))
     (τ.relativeGeometry g).model = g.model := rfl
 
-end GC.Seifert.PieceTransfer
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceTransfer

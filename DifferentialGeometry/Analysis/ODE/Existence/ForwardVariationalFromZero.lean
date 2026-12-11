@@ -1,14 +1,16 @@
-import Mathlib.Analysis.ODE.PicardLindelof
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.PicardIntegral
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
+module
+
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
+
+@[expose] public section
 
 open Set Function Filter Metric Asymptotics Real MeasureTheory
 open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis.ODE
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
@@ -54,14 +56,6 @@ theorem forward_picard_solution_from_zero
   · intro t ht
     have htIcc : t ∈ Icc (0 : ℝ) δ := ⟨ht.1, le_of_lt ht.2⟩
     exact hasDerivWithinAt_Ici_zero_of_Icc (hγd t htIcc) ht
-
-theorem forward_field_ftc_from_zero
-    {γ : ℝ → E} {f : ℝ → E → E} {δ : ℝ}
-    (hγcont : ContinuousOn γ (Icc 0 δ))
-    (hγderiv : ∀ t ∈ Ico (0 : ℝ) δ, HasDerivWithinAt γ (f t (γ t)) (Ici (0 : ℝ)) t)
-    (hfcont : ContinuousOn (fun r : ℝ => f r (γ r)) (Icc 0 δ)) :
-    ∀ s ∈ Icc (0 : ℝ) δ, γ s = γ 0 + ∫ r in (0 : ℝ)..s, f r (γ r) :=
-  ode_field_ftc_integral hγcont hγderiv hfcont
 
 theorem forward_variational_solution_from_zero
     {A : ℝ → (E →L[ℝ] E)} {M : ℝ} {δ : ℝ} (hδ : 0 < δ) (hM : 0 ≤ M) (hMδ : M * δ < 1)
@@ -205,22 +199,13 @@ theorem forward_orbit_dist_le
   simpa [sub_zero] using h
 
 omit [NormedSpace ℝ E] [CompleteSpace E] in
-theorem forward_flow_jointContinuousOn
-    {Φ : E → ℝ → E} {x₀ : E} {r : ℝ} {K : ℝ≥0} {δ : ℝ}
-    (hcont_t : ∀ x ∈ closedBall x₀ r, ContinuousOn (fun s : ℝ => Φ x s) (Icc (0 : ℝ) δ))
-    (hlip_x : ∀ s ∈ Icc (0 : ℝ) δ, LipschitzOnWith K (fun x : E => Φ x s) (closedBall x₀ r)) :
-    ContinuousOn (fun p : E × ℝ => Φ p.1 p.2) (closedBall x₀ r ×ˢ Icc (0 : ℝ) δ) :=
-  continuousOn_prod_of_continuousOn_lipschitzOnWith
-    (fun p : E × ℝ => Φ p.1 p.2) K hcont_t hlip_x
-
-omit [NormedSpace ℝ E] [CompleteSpace E] in
 theorem forward_orbit_jointContinuousAt_zero
     {Φ : E → ℝ → E} {x₀ : E} {r : ℝ} {K : ℝ≥0} {δ : ℝ} (hr : 0 ≤ r) (hδ : 0 ≤ δ)
     (hcont_t : ∀ x ∈ closedBall x₀ r, ContinuousOn (fun s : ℝ => Φ x s) (Icc (0 : ℝ) δ))
     (hlip_x : ∀ s ∈ Icc (0 : ℝ) δ, LipschitzOnWith K (fun x : E => Φ x s) (closedBall x₀ r)) :
     ContinuousWithinAt (fun p : E × ℝ => Φ p.1 p.2)
       (closedBall x₀ r ×ˢ Icc (0 : ℝ) δ) (x₀, 0) := by
-  have hjoint := forward_flow_jointContinuousOn hcont_t hlip_x
+  have hjoint := continuousOn_prod_of_continuousOn_lipschitzOnWith (fun p : E × ℝ => Φ p.1 p.2) K hcont_t hlip_x
   have hmem : ((x₀, 0) : E × ℝ) ∈ closedBall x₀ r ×ˢ Icc (0 : ℝ) δ :=
     ⟨Metric.mem_closedBall_self hr, ⟨le_rfl, hδ⟩⟩
   exact hjoint (x₀, 0) hmem
@@ -341,7 +326,6 @@ section Differentiation
 open DifferentialGeometry.Analysis.ODE.Flow (gronwallBound_zero_le norm_residual_le_of_diffOn
   exists_uniform_partial_fderiv_of_contDiffOn_univ)
 
-
 theorem forward_flow_hasFDerivAt_initial
     {f : ℝ → E → E} {Φ : E → ℝ → E} {x₀ : E} {r : ℝ} {M δ : ℝ}
     (hf_C1 : ContDiffOn ℝ 1 (uncurry f) (univ : Set (ℝ × E)))
@@ -400,7 +384,7 @@ theorem forward_flow_hasFDerivAt_initial
       LipschitzOnWith (Real.toNNReal K_lip) (f τ)
         (closedBall (Φ x₀ τ) δ_K_strict) := by
     intro τ hτ
-    apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le (fun z _ => hf_diff_pt τ z) ?_
+    apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le (fun z _ => hf_diff_pt τ z) ?_
       (convex_closedBall _ _)
     intro z hz
     have h_norm_le : ‖z - Φ x₀ τ‖ ≤ δ_K_strict := by

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Operator
@@ -26,7 +30,7 @@ theorem gradientFun_eq_of_touching_upper_support
     filter_upwards [hupper] with y hy
     rw [hcontact, sub_self]
     exact sub_nonneg.mpr hy
-  have hzero := gradientFun_eq_zero_at_spatial_min g hmin (hphi.sub hf)
+  have hzero := gradientFun_eq_zero_of_isLocalMin g hmin (hphi.sub hf)
   rw [gradientFun_sub g hphi hf] at hzero
   exact (sub_eq_zero.mp hzero).symm
 

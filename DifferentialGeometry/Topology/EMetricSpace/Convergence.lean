@@ -1,4 +1,8 @@
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+public section
 
 set_option autoImplicit false
 

@@ -1,19 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
+module
 
-/-!
-The actual velocity derivative of a native phase-flow point map is a linear Jacobi family.
-Each direction field is smooth and Jacobi along the same existing central ray.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set TopologicalSpace
+open Bundle Set TopologicalSpace
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -40,7 +39,7 @@ theorem boundaryPhasePoint_smooth (g : SmoothRiemannianMetric I N)
   let P : Set (E × ℝ) := (W : Set E) ×ˢ univ
   let phase : E × ℝ → TangentBundle I N × ℝ := fun q => (σ q.1, q.2)
   have hphase : ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) (I.tangent.prod 𝓘(ℝ)) ∞ phase P :=
-    (hσ.comp contMDiff_fst.contMDiffOn (fun q hq => hq.1)).prodMk
+    (hσ.comp contMDiff_fst.contMDiffOn Set.mapsTo_fst_prod).prodMk
       contMDiff_snd.contMDiffOn
   have hD : D = P ∩ phase ⁻¹' g.geodesicFlowDomain := by
     ext q
@@ -56,7 +55,7 @@ theorem boundaryPhasePoint_smooth (g : SmoothRiemannianMetric I N)
     contMDiff_proj (TangentSpace I : N → Type _)
   have hfoot := hproj.comp_contMDiffOn (g.contMDiffOn_geodesicFlow (r := ⊤) le_top)
   refine ⟨hopen, ?_⟩
-  exact hfoot.comp (hphase.mono (fun q hq => ⟨hq.1, mem_univ q.2⟩)) (fun q hq => hq.2)
+  exact hfoot.comp (hphase.mono (fun q hq => by exact ⟨hq.1, mem_univ q.2⟩)) (fun q hq => hq.2)
 
 theorem boundaryPhasePoint_smoothAt (g : SmoothRiemannianMetric I N)
     (W : Opens E) (σ : E → TangentBundle I N)
@@ -129,4 +128,4 @@ theorem boundaryPhaseJacobiLinear_jacobi (g : SmoothRiemannianMetric I N)
   exact ⟨(hJac t hdom).1.congr_of_eventuallyEq hfield,
     (hJac t hdom).2.congr_of_eventuallyEq hfield.symm⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

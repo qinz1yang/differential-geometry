@@ -1,6 +1,10 @@
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Compactness.Compact
+
+public section
 
 set_option autoImplicit false
 open Set Topology
@@ -107,6 +111,5 @@ theorem eq_univ_of_isOpen_of_isCompact_connectedComponent
   intro y
   obtain ⟨z, _, hzy⟩ := Set.eq_univ_iff_forall.mp heq y
   exact hzy ▸ z.property
-
 
 end DifferentialGeometry.Topology

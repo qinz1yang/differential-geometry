@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRmAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
 
-open Bundle Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle Filter
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
@@ -20,7 +24,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 local instance surfaceScalarPositiveTopology : TopologicalSpace F.M := F.topology
 local instance surfaceScalarPositiveCharted : ChartedSpace H F.M := F.charted
@@ -38,27 +42,27 @@ omit [I.Boundaryless] in
 theorem pointedSurface_rmNormSq_eq_scalar_sq (hdim : Module.finrank ℝ E = 2)
     (t : ℝ) (x : F.M) : F.rmNormSq (I := I) t x = F.S.scalar t x ^ 2 := by
   have h := metricRm_normSq_eq_scalar_sq_of_finrank_two (I := I)
-    (F.S.base.metric t) hdim x
-  simpa only [PointedFlowData.rmNormSq, FlowMetricBall.rmNormSq,
-    SolutionOn.family, SolutionFamily.rm04, metricRm04_apply,
-    SolutionOn.scalar, SolutionFamily.scalar] using h
+    (F.S.metric t) hdim x
+  simpa only [PointedFlowData.rmNormSq, Noncollapsing.FlowMetricBall.rmNormSq,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply,
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using h
 
 omit [I.Boundaryless] in
 private theorem surfaceAncient_operator_nonnegative
     (hF : IsAncientKappaSolution kappa F) {t : ℝ} (ht : t ∈ D.carrier) (x : F.M) :
-    metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
+    metricAlgebraicCurvatureTensorAt (I := I) (F.S.metric t) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
   have h := hF.nonnegativeCurvatureOperator t ht x n c v w
   simpa only [algebraicCurvatureOperatorQuadraticEval,
-    metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+    metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
     metricRm04_apply] using h
 
 omit [I.Boundaryless] in
 private theorem surfaceAncient_complete
     (hF : IsAncientKappaSolution kappa F) {t : ℝ} (ht : t ∈ D.regular) :
-    RiemannianMetricComplete (I := I) (F.S.base.metric t) := by
+    RiemannianMetricComplete (I := I) (F.S.metric t) := by
   refine ⟨?_⟩
   exact hF.complete t (D.regular_subset ht)
 
@@ -86,7 +90,7 @@ private theorem surfaceAncient_regularSlabBound (hdim : Module.finrank ℝ E = 2
     (hF : IsAncientKappaSolution kappa F) :
     ∀ a b : ℝ, Set.Icc a b ⊆ D.regular →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : F.M,
-        normSq0S (I := I) (F.S.base.metric t) x 4 (F.S.base.rm04 t x) ≤ C := by
+        normSq0S (I := I) (F.S.metric t) x 4 (F.S.rm04 t x) ≤ C := by
   obtain ⟨C, _, hC⟩ := ancientKappaSurface_rmNormSqBounded F hdim hF
   intro a b hslab
   refine ⟨C ^ 2, ?_⟩
@@ -126,7 +130,7 @@ theorem ancientKappaSurface_past_flat_of_scalar_eq_zero
   have hsy : F.S.scalar s y = 0 := by
     rw [hmx] at hHarnack
     have he := Real.exp_pos
-      (-((riemannianEDistOf (I := I) (F.S.base.metric s) y x).toReal ^ 2 /
+      (-((riemannianEDistOf (I := I) (F.S.metric s) y x).toReal ^ 2 /
         (4 * (m - s))))
     have hn := ancientKappa_scalar_nonneg F hF (hst.le.trans ht) y
     nlinarith
@@ -164,4 +168,4 @@ theorem ancientKappaSurface_scalar_pos (hdim : Module.finrank ℝ E = 2)
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+
+public section
 
 noncomputable section
 
 open Bundle Set
 open scoped Manifold ContDiff Matrix
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Metric.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -33,7 +37,7 @@ theorem exists_pos_mul_dotProduct_le_chartGramMatrix
       apply continuousOn_finsetSum
       intro j _
       exact (((chartGramMatrix_entry_contMDiffOn g alpha i j).continuousOn.mono hKchart).comp
-        continuous_fst.continuousOn (fun _ hp => hp.1)).mul
+        continuous_fst.continuousOn Set.mapsTo_fst_prod).mul
           (((PiLp.continuous_apply 2 _ j).comp continuous_snd).continuousOn)
   have hnorm (v : V) : ‖v‖ ^ 2 = v.ofLp ⬝ᵥ v.ofLp := by
     simpa only [dotProduct, ← sq] using EuclideanSpace.real_norm_sq_eq v
@@ -77,4 +81,4 @@ theorem exists_pos_mul_dotProduct_le_chartGramMatrix
     have hξ : ξ = 0 := congrArg WithLp.ofLp hv
     simp only [hξ, dotProduct_zero, mul_zero, Matrix.mulVec_zero, le_refl]
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Metric.Coordinates

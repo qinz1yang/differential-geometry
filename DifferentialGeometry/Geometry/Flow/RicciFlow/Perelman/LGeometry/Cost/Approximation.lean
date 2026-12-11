@@ -1,20 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+
+public section
 
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 section
 
@@ -22,7 +25,7 @@ variable [T2Space M]
 
 omit [T2Space M] in
 theorem lCost_le_lRegularizedAction_of_scalar_nonneg
-    (S : SolutionOn (I := I) (M := M) D) {T tau : ℝ} (htau : 0 ≤ tau)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {T tau : ℝ} (htau : 0 ≤ tau)
     (hscalar : ∀ s ∈ Icc 0 tau, ∀ z : M, 0 ≤ S.scalar (T - s) z)
     (alpha : ℝ → M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) :
     lCost S T (alpha 0) (alpha (Real.sqrt tau)) tau ≤
@@ -40,7 +43,7 @@ theorem lCost_le_lRegularizedAction_of_scalar_nonneg
 end
 
 theorem exists_lRegularizedAction_lt_of_lCost_lt
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
     (tau : ℝ) (htau : 0 ≤ tau)
     (hreach : ∃ alpha : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
       alpha 0 = x ∧ alpha (Real.sqrt tau) = y)
@@ -58,23 +61,23 @@ theorem exists_lRegularizedAction_lt_of_lCost_lt
   rw [← lLength_squareRootReparametrization_eq_lRegularizedAction S T alpha tau htau, hr]
   exact hlt
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_lRegularizedAction_lt_of_lCost_lt_of_preconnected
     [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x y : M)
     (tau : ℝ) (htau : 0 < tau) (A : ℝ) (hA : lCost S T x y tau < A) :
     ∃ alpha : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
       alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
         lRegularizedAction S T alpha 0 (Real.sqrt tau) < A := by
   apply exists_lRegularizedAction_lt_of_lCost_lt S T x y tau htau.le ?_ A hA
   let _ : RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨(S.base.metric T).toRiemannianMetric⟩
+    ⟨(S.metric T).toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
-    ⟨(S.base.metric T).inner, (S.base.metric T).contMDiff.continuous, fun _ _ _ ↦ rfl⟩
+    ⟨(S.metric T).inner, (S.metric T).contMDiff.continuous, fun _ _ _ ↦ rfl⟩
   obtain ⟨alpha, ha, hb, halpha, _, _, _⟩ :=
     Manifold.exists_lt_locally_constant_of_riemannianEDist_lt
       (Manifold.riemannianEDist_lt_top (I := I) x y) (Real.sqrt_pos.2 htau)
   exact ⟨alpha, halpha, ha, hb⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

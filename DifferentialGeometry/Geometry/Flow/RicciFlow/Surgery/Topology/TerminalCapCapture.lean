@@ -1,21 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.LocalMetricBallContainment
-import DifferentialGeometry.Geometry.Metric.Distance.Boundary
-import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Geometry.Neck.SpatialChart
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
+public import DifferentialGeometry.Geometry.Metric.LocalMetricBallContainment
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+
+public section
 
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
@@ -24,7 +25,7 @@ private theorem TerminalLimitMetric.exists_compact_containing_spatial_neck_windo
     (L : G.TerminalLimitMetric) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) {eps C2 : ℝ} (heps : 0 ≤ eps) (hC2 : 0 ≤ C2) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
@@ -32,7 +33,7 @@ private theorem TerminalLimitMetric.exists_compact_containing_spatial_neck_windo
         ∀ U : Set P.Carrier,
           (∀ y ∈ U, G.flow.scalar t y ≤ C2 * G.flow.scalar t x.val) →
           U ⊆ Subtype.val '' K ∧
-          ∀ v ∈ U, ∀ nk : SpatialNeck (G.flow.base.metric t) eps v,
+          ∀ v ∈ U, ∀ nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps v,
             nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ Subtype.val '' K := by
   let B := (1 + 4323 * eps) * (C2 * (|metricScalarAt L.metric x| + 1))
   obtain ⟨K₀, hK₀, hKreg, d, hd, hcapture⟩ :=
@@ -85,25 +86,25 @@ theorem TerminalLimitMetric.exists_compact_containing_spatial_neck_windows
         ∀ U : Set P.Carrier,
           (∀ y ∈ U, G.flow.scalar t y ≤ C2 * G.flow.scalar t x.val) →
           U ⊆ Subtype.val '' K ∧
-          ∀ v ∈ U, ∀ nk : SpatialNeck (G.flow.base.metric t) eps v,
+          ∀ v ∈ U, ∀ nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps v,
             nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ Subtype.val '' K := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   exact L.exists_compact_containing_spatial_neck_windows_of_pinching hq hbound hPhi hpinch x heps hC2
 
 theorem TerminalLimitMetric.exists_compact_containing_canonical_domains_and_neck_windows
     (L : G.TerminalLimitMetric) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) {epsCanonical eps C1 C2 : ℝ} (heps : 0 ≤ eps) (hC2 : 0 ≤ C2) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
       ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-        ∀ W : CanonicalWitness G.flow epsCanonical C1 C2 x.val t,
+        ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val t,
           W.domain.carrier ⊆ Subtype.val '' K ∧
-          ∀ v ∈ W.domain.carrier, ∀ nk : StrongNeck G.flow eps v t,
+          ∀ v ∈ W.domain.carrier, ∀ nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps v t,
             nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆ Subtype.val '' K := by
   obtain ⟨K, hK, d, hd, hcapture⟩ :=
     L.exists_compact_containing_spatial_neck_windows_of_pinching hq hbound hPhi hpinch x heps hC2
@@ -116,17 +117,17 @@ theorem TerminalLimitMetric.exists_compact_containing_cap_neck_windows
     (L : G.TerminalLimitMetric) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) {epsCanonical eps C1 C2 : ℝ}
     (heps : 0 ≤ eps) (hC2 : 0 ≤ C2) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
       ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-        ∀ W : CanonicalWitness G.flow epsCanonical C1 C2 x.val t,
+        ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val t,
           W.capTubeHasNeckChart eps →
-          ∀ (cap : LocalCap G.flow epsCanonical x.val t W.domain.carrier) (depth),
+          ∀ (cap : LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val t W.domain.carrier) (depth),
             W.alternative = CanonicalAlternative.cap cap depth →
-            ∃ (v : P.Carrier) (nk : StrongNeck G.flow eps v t),
+            ∃ (v : P.Carrier) (nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps v t),
               (∀ z, cap.tubeMap z = nk.map z) ∧ v ∈ cap.tube ∧
               W.domain.carrier ∪ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆
                 Subtype.val '' K := by
@@ -148,17 +149,17 @@ theorem TerminalLimitMetric.exists_uniform_scalar_comparison_on_cap_neck_windows
     (L : G.TerminalLimitMetric) {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ y : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t y →
       |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) {epsCanonical eps C1 C2 : ℝ}
     (heps : 0 ≤ eps) (hC2 : 0 ≤ C2) :
     ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
       ∀ eta : ℝ, 0 < eta → ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-        ∀ W : CanonicalWitness G.flow epsCanonical C1 C2 x.val t,
+        ∀ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical C1 C2 x.val t,
           W.capTubeHasNeckChart eps →
-          ∀ (cap : LocalCap G.flow epsCanonical x.val t W.domain.carrier) (depth),
+          ∀ (cap : LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) epsCanonical x.val t W.domain.carrier) (depth),
             W.alternative = CanonicalAlternative.cap cap depth →
-            ∃ (v : P.Carrier) (nk : StrongNeck G.flow eps v t),
+            ∃ (v : P.Carrier) (nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps v t),
               (∀ z, cap.tubeMap z = nk.map z) ∧ v ∈ cap.tube ∧
               W.domain.carrier ∪ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆
                 Subtype.val '' K ∧
@@ -181,6 +182,16 @@ theorem TerminalLimitMetric.exists_uniform_scalar_comparison_on_cap_neck_windows
   have hzy : z = y := Subtype.ext he
   exact hclose (⟨(le_max_right _ _).trans_lt ht.1, ht.2⟩) y (hzy ▸ hz)
 
+private theorem terminal_scalar_comparison_of_bounds_and_abs_sub_lt
+    {lo hi r m eta : ℝ} (hs : lo ≤ r ∧ r ≤ hi) (herr : |r - m| < eta) :
+    lo - eta < m ∧ m < hi + eta := by
+  have he := abs_lt.mp herr
+  constructor
+  · exact (sub_le_sub_right hs.1 eta).trans_lt (sub_lt_comm.mp he.2)
+  · have hm : m - eta < r := by
+      simpa only [sub_eq_add_neg, add_comm] using (lt_sub_iff_add_lt.mp he.1)
+    exact (sub_lt_iff_lt_add.mp hm).trans_le (add_le_add hs.2 (le_refl eta))
+
 theorem TerminalLimitMetric.exists_canonical_cap_neck_scalar_comparison
     (L : G.TerminalLimitMetric) :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
@@ -188,11 +199,11 @@ theorem TerminalLimitMetric.exists_canonical_cap_neck_scalar_comparison
         ∀ x : G.terminalRegularOpen, q < metricScalarAt L.metric x →
           ∃ K : Set G.terminalRegularOpen, IsCompact K ∧
             ∀ eta : ℝ, 0 < eta → ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s,
-              ∃ W : CanonicalWitness G.flow eps C1 C2 x.val t,
+              ∃ W : CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val t,
                 W.capTubeHasNeckChart eps ∧
-                ∀ (cap : LocalCap G.flow eps x.val t W.domain.carrier) (depth),
+                ∀ (cap : LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps x.val t W.domain.carrier) (depth),
                   W.alternative = CanonicalAlternative.cap cap depth →
-                  ∃ (v : P.Carrier) (nk : StrongNeck G.flow eps v t),
+                  ∃ (v : P.Carrier) (nk : StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps v t),
                     (∀ z, cap.tubeMap z = nk.map z) ∧ v ∈ cap.tube ∧
                     W.domain.carrier ∪ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ⊆
                       Subtype.val '' K ∧
@@ -220,7 +231,7 @@ theorem TerminalLimitMetric.exists_canonical_cap_neck_scalar_comparison
     exact W.time_derivative
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   obtain ⟨K, hK, hcompare⟩ := L.exists_uniform_scalar_comparison_on_cap_neck_windows
     hq hbound hPhi hpinch x (epsCanonical := eps) (C1 := C1) heps.le (zero_le_one.trans hC2)
   refine ⟨K, hK, ?_⟩
@@ -240,23 +251,21 @@ theorem TerminalLimitMetric.exists_canonical_cap_neck_scalar_comparison
   refine ⟨v, nk, hmap, hv, hsub, herr, ?_, ?_⟩
   · intro y hy
     have hs := W.scalar_bounds y.val hy
-    have he := abs_lt.mp (herr y (Or.inl hy))
-    constructor <;> linarith [hs.1, hs.2, he.1, he.2]
+    exact terminal_scalar_comparison_of_bounds_and_abs_sub_lt hs (herr y (Or.inl hy))
   · intro y hy
     have hs := nk.toSpatialNeck.scalar_bounds_on_image_window hy
-    have he := abs_lt.mp (herr y (Or.inr hy))
     change (1 - 4323 * eps) * G.flow.scalar t v ≤ G.flow.scalar t y.val ∧
       G.flow.scalar t y.val ≤ (1 + 4323 * eps) * G.flow.scalar t v at hs
-    constructor <;> linarith [hs.1, hs.2, he.1, he.2]
+    exact terminal_scalar_comparison_of_bounds_and_abs_sub_lt hs (herr y (Or.inr hy))
 
 theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps : ℝ} {U : ℕ → Set P.Carrier}
-    (cap : ∀ n, LocalCap G.flow eps x.val (τ n) (U n))
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (U n))
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
       10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-        metricDistance (G.flow.base.metric (τ n)) x.val y)
+        DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric (τ n)) x.val y)
     {K : Set G.terminalRegularOpen} (hK : IsCompact K)
     (hcapture : ∀ᶠ n in atTop, (cap n).core.carrier ⊆ Subtype.val '' K) :
     ∀ᶠ n in atTop,
@@ -274,7 +283,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
   let Q := metricScalarAt L.metric x
   have hQ : 0 < Q := hx
   have hroot : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  let gt := (G.flow.base.metric (τ n)).restrictOpen G.terminalRegularOpen
+  let gt := (G.flow.metric (τ n)).restrictOpen G.terminalRegularOpen
   let r : ℝ := 4000 / Real.sqrt Q
   have hr : 0 < r := by dsimp only [r]; positivity
   have hrootn : Real.sqrt (G.flow.scalar (τ n) x.val) ≤ 2 * Real.sqrt Q := by
@@ -286,7 +295,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
     apply (div_le_div_iff₀ hroot (Real.sqrt_pos.mpr hRn)).mpr
     nlinarith
   have hcapBall := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
-    (G.flow.base.metric (τ n)) (cap n).center_inside
+    (G.flow.metric (τ n)) (cap n).center_inside
     (r := ENNReal.ofReal (10000 / Real.sqrt (G.flow.scalar (τ n) x.val))) (by
       intro y hy
       have hytube : y ∈ (cap n).tube := ((cap n).overlap_eq.symm ▸ hy).2
@@ -295,11 +304,11 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
       (hy : riemannianEDistOf gt x y < ENNReal.ofReal r) :
       y.val ∈ interior (cap n).core.carrier := by
     apply hcapBall
-    exact ((riemannianEDistOf_le_restrictOpen (G.flow.base.metric (τ n))
+    exact ((riemannianEDistOf_le_restrictOpen (G.flow.metric (τ n))
       G.terminalRegularOpen x y).trans_lt hy).trans_le (ENNReal.ofReal_le_ofReal hrsource)
   have hupper (y : G.terminalRegularOpen)
       (hy : riemannianEDistOf gt x y < ENNReal.ofReal r)
-      (v : TangentSpace ThreeModel y) : gt.inner y v v ≤ (4 : ℝ) * L.metric.inner y v v := by
+      (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y) : gt.inner y v v ≤ (4 : ℝ) * L.metric.inner y v v := by
     obtain ⟨z, hz, hzy⟩ := hcn (interior_subset (hcore y hy))
     have hyK : y ∈ K := (Subtype.ext hzy : z = y) ▸ hz
     have hb := (DifferentialGeometry.Geometry.Metric.inner_bounds_of_metricDerivNorm_le
@@ -320,16 +329,15 @@ theorem TerminalLimitMetric.eventually_ball_subset_cap_core_of_compact_capture
   rw [hradius]
   exact hy
 
-
 theorem TerminalLimitMetric.eventually_ball_subset_canonical_cap_core
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
     (x : G.terminalRegularOpen) (hx : 0 < metricScalarAt L.metric x)
     {eps C1 C2 : ℝ}
-    (W : ∀ n, CanonicalWitness G.flow eps C1 C2 x.val (τ n))
-    (cap : ∀ n, LocalCap G.flow eps x.val (τ n) (W n).domain.carrier)
+    (W : ∀ n, CanonicalWitness G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps C1 C2 x.val (τ n))
+    (cap : ∀ n, LocalCap G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) eps x.val (τ n) (W n).domain.carrier)
     (depth : ∀ n, ∀ y ∈ (cap n).tube,
       10000 / Real.sqrt (G.flow.scalar (τ n) x.val) ≤
-        metricDistance (G.flow.base.metric (τ n)) x.val y) :
+        DifferentialGeometry.Geometry.Neck.metricDistance (G.flow.metric (τ n)) x.val y) :
     ∀ᶠ n in atTop,
       riemannianBallOf L.metric x (1000 / Real.sqrt (metricScalarAt L.metric x)) ⊆
         Subtype.val ⁻¹' interior (cap n).core.carrier := by
@@ -342,7 +350,7 @@ theorem TerminalLimitMetric.eventually_ball_subset_canonical_cap_core
     exact (hmodels y t ⟨ht.1.le, ht.2⟩ hy.le).some.time_derivative
   obtain ⟨Phi, hPhi, hpinch⟩ :=
     exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   obtain ⟨K, hK, hregular, d, hd, hcapture⟩ :=
     G.exists_compact_subset_terminalRegularRegion_containing_scalar_sublevels
       hq hbound hPhi hpinch (C2 * (metricScalarAt L.metric x + 1))
@@ -365,4 +373,4 @@ theorem TerminalLimitMetric.eventually_ball_subset_canonical_cap_core
   exact ((W n).scalar_bounds y (interior_subset ((cap n).core_inside hy))).2.trans
     (mul_le_mul_of_nonneg_left hsn.le hC2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

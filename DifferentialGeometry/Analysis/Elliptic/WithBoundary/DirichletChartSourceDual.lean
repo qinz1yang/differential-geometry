@@ -1,12 +1,15 @@
-import DifferentialGeometry.Analysis.Integration.Lp.SpacetimeDual
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Integration.Lp.SpacetimeDual
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold NNReal Topology InnerProductSpace
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -17,8 +20,6 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd := WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 theorem exists_lp_chart_source_dual
     {q : SmoothRiemannianMetric I_hs M} (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -126,7 +127,6 @@ theorem exists_lp_chart_source_sub_divergence_dual
         apply integral_congr_ae
         filter_upwards [(hQ j).coeFn_toLp] with p hp
         rw [hp]
-
 
 theorem exists_lp_chart_source_dual_integral
     {Z : Type*} [MeasurableSpace Z] {μ : Measure Z} [SFinite μ]
@@ -282,6 +282,23 @@ theorem exists_lp_chart_divergence_dual_integral_integral
     MeasureTheory.Lp.exists_lp_dual_integral_uncurry
       (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j) (F j)
   choose L hL hLv using hparts
+  have hsum (z : Lp (H1ComplDirichlet q) 2 μ) :
+      (∫ t, (∑ j, L j) t (z t) ∂μ) = ∑ j, ∫ t, L j t (z t) ∂μ := by
+    have hint (j : Fin (Module.finrank ℝ EuN)) : Integrable (fun t => L j t (z t)) μ := by
+      apply ((Lp.memLp (L j)).norm.integrable_mul (Lp.memLp z).norm).mono'
+      · exact (ContinuousLinearMap.apply ℝ ℝ).aestronglyMeasurable_comp₂
+          (Lp.aestronglyMeasurable z) (Lp.aestronglyMeasurable (L j))
+      · exact Eventually.of_forall fun t => (L j t).le_opNorm (z t)
+    calc
+      (∫ t, (∑ j, L j) t (z t) ∂μ) = ∫ t, ∑ j, L j t (z t) ∂μ := by
+        apply integral_congr_ae
+        filter_upwards [Lp.coeFn_finsetSum Finset.univ L] with t ht
+        rw [ht]
+        simp only [Finset.sum_apply]
+        change ((ContinuousLinearMap.apply ℝ ℝ (z t)) (∑ j, L j t)) = _
+        rw [map_sum]
+        rfl
+      _ = ∑ j, ∫ t, L j t (z t) ∂μ := integral_finsetSum _ (fun j _ => hint j)
   refine ⟨∑ j, L j, ?_, ?_, ?_⟩
   · intro η v
     have hint (j : Fin (Module.finrank ℝ EuN)) : Integrable (fun t => η t * L j t v) μ := by
@@ -304,51 +321,20 @@ theorem exists_lp_chart_divergence_dual_integral_integral
         filter_upwards with p
         simp only [Real.inner_apply, mul_assoc]
   · intro z
-    have hint (j : Fin (Module.finrank ℝ EuN)) : Integrable (fun t => L j t (z t)) μ := by
-      apply ((Lp.memLp (L j)).norm.integrable_mul (Lp.memLp z).norm).mono'
-      · exact (ContinuousLinearMap.apply ℝ ℝ).aestronglyMeasurable_comp₂
-          (Lp.aestronglyMeasurable z) (Lp.aestronglyMeasurable (L j))
-      · exact Eventually.of_forall fun t => (L j t).le_opNorm (z t)
-    calc
-      (∫ t, (∑ j, L j) t (z t) ∂μ) = ∫ t, ∑ j, L j t (z t) ∂μ := by
-        apply integral_congr_ae
-        filter_upwards [Lp.coeFn_finsetSum Finset.univ L] with t ht
-        rw [ht]
-        simp only [Finset.sum_apply]
-        change ((ContinuousLinearMap.apply ℝ ℝ (z t)) (∑ j, L j t)) = _
-        rw [map_sum]
-        rfl
-      _ = ∑ j, ∫ t, L j t (z t) ∂μ := integral_finsetSum _ (fun j _ => hint j)
-      _ = _ := by
-        apply Finset.sum_congr rfl
-        intro j _
-        exact (hLv j z).trans (integral_congr_ae
-          (Eventually.of_forall fun p => by
-            exact mul_comm _ _))
+    apply (hsum z).trans
+    apply Finset.sum_congr rfl
+    intro j _
+    exact (hLv j z).trans (integral_congr_ae
+      (Eventually.of_forall fun p => by
+        exact mul_comm _ _))
   · intro z
-    have hint (j : Fin (Module.finrank ℝ EuN)) : Integrable (fun t => L j t (z t)) μ := by
-      apply ((Lp.memLp (L j)).norm.integrable_mul (Lp.memLp z).norm).mono'
-      · exact (ContinuousLinearMap.apply ℝ ℝ).aestronglyMeasurable_comp₂
-          (Lp.aestronglyMeasurable z) (Lp.aestronglyMeasurable (L j))
-      · exact Eventually.of_forall fun t => (L j t).le_opNorm (z t)
-    calc
-      (∫ t, (∑ j, L j) t (z t) ∂μ) = ∫ t, ∑ j, L j t (z t) ∂μ := by
-        apply integral_congr_ae
-        filter_upwards [Lp.coeFn_finsetSum Finset.univ L] with t ht
-        rw [ht]
-        simp only [Finset.sum_apply]
-        change ((ContinuousLinearMap.apply ℝ ℝ (z t)) (∑ j, L j t)) = _
-        rw [map_sum]
-        rfl
-      _ = ∑ j, ∫ t, L j t (z t) ∂μ := integral_finsetSum _ (fun j _ => hint j)
-      _ = _ := by
-        apply Finset.sum_congr rfl
-        intro j _
-        have hid := (hLv j z).trans
-          (MeasureTheory.Lp.integral_inner_uncurry_compLpL_eq_integral_integral
-            (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j) (F j) z)
-        exact hid.trans (integral_congr_ae (Eventually.of_forall fun t =>
-          integral_congr_ae (Eventually.of_forall fun x => mul_comm _ _)))
+    apply (hsum z).trans
+    apply Finset.sum_congr rfl
+    intro j _
+    have hid := (hLv j z).trans
+      (MeasureTheory.Lp.integral_inner_uncurry_compLpL_eq_integral_integral
+        (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j) (F j) z)
+    exact hid.trans (integral_congr_ae (Eventually.of_forall fun t =>
+      integral_congr_ae (Eventually.of_forall fun x => mul_comm _ _)))
 
-
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

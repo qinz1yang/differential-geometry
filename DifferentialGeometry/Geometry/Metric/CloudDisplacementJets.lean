@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
-import DifferentialGeometry.Analysis.Calculus.ContDiff.BufferedBall
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.BufferedBall
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
+public import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_cloud_displacement_jets
@@ -91,8 +95,10 @@ theorem exists_uniform_cloud_displacement_jets
   have hrall (i : H) (hi : i ∈ I) : 0 < r i := hrmin.trans_le (hlower i (hIS hi))
   have hballcover (i : H) (hi : i ∈ I) :
       ball i (6 * ℓ * r i) = ⋃ v ∈ ball i (5 * ℓ * r i), ball v (ℓ * r i) := by
-    rw [Metric.biUnion_ball_of_mem_ball_eq_ball_add i
-      (by have hp := hrall i hi; positivity) (mul_pos hℓ (hrall i hi))]
+    rw [← thickening_eq_biUnion_ball,
+      _root_.thickening_ball (mul_pos hℓ (hrall i hi))
+        (by have hp := hrall i hi; positivity),
+      add_comm (ℓ * r i) (5 * ℓ * r i)]
     congr 1
     ring
   have hlocalpoint (z : H) (hz : z ∈ Ω) :
@@ -224,4 +230,4 @@ theorem exists_uniform_cloud_displacement_jets
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcoef hδ.le) hr₀.le)
     (pow_nonneg (inv_nonneg.mpr hr₀.le) _)
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

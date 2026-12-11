@@ -1,25 +1,30 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.SmoothCheegerGromovLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 universe u uE uH
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff ENNReal
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 def PointedFlowCurvatureOperatorLowerBound
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : Real) (K : Real → Real) : Prop :=
@@ -33,12 +38,12 @@ def PointedFlowCurvatureOperatorLowerBound
   letI : T2Space F.M := F.t2
   ∀ x : F.M, ∀ (n : Nat) (c : Fin n → Real) (v w : Fin n → TangentSpace I x),
     0 ≤ ∑ i, ∑ j, c i * c j *
-      (F.S.base.rm04 t x (vec4 (I := I) (v i) (w i) (w j) (v j)) +
+      (F.S.rm04 t x (vec4 (I := I) (v i) (w i) (w j) (v j)) +
         K (F.S.scalar t x) *
-          ((F.S.base.metric t).inner x (v i) (v j) *
-              (F.S.base.metric t).inner x (w i) (w j) -
-            (F.S.base.metric t).inner x (v i) (w j) *
-              (F.S.base.metric t).inner x (w i) (v j)))
+          ((F.S.metric t).inner x (v i) (v j) *
+              (F.S.metric t).inner x (w i) (w j) -
+            (F.S.metric t).inner x (v i) (w j) *
+              (F.S.metric t).inner x (w i) (v j)))
 
 def PointedFlowRmNormLeScalar
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (C : Real) : Prop :=
@@ -66,11 +71,11 @@ def PointedFlowSpatiallyKappaNoncollapsed
     infer_instance
   letI : SigmaCompactSpace F.M := F.sigmaCompact
   letI : T2Space F.M := F.t2
-  ∀ (time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D)
-    (B : Perelman.FlowMetricBall (I := I) (M := F.M) F.S time),
+  ∀ (time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D)
+    (B : Noncollapsing.FlowMetricBall (I := I) (M := F.M) F.S time),
     B.radius ∈ scales →
     (∀ x ∈ B.set, B.radius ^ 4 *
-        Perelman.FlowMetricBall.rmNormSq (I := I) F.S (time : Real) x ≤ 1) →
+        Noncollapsing.FlowMetricBall.rmNormSq (I := I) F.S (time : Real) x ≤ 1) →
       B.IsKappaNoncollapsed kappa
 
 def SourceBallCapture
@@ -89,7 +94,7 @@ def SourceBallCapture
     letI : T2Space (X.term (subseq k)).M := (X.term (subseq k)).t2
     {y : (X.term (subseq k)).M |
         DifferentialGeometry.riemannianEDistOf (I := I)
-          ((X.term (subseq k)).S.base.metric 0)
+          ((X.term (subseq k)).S.metric 0)
           (X.term (subseq k)).basepoint y < ENNReal.ofReal r} ⊆
       Set.range (Φ.map (I := I) k)
 
@@ -120,7 +125,7 @@ def NoncollapsePassesToLimit (I : ModelWithCorners Real E H) : Prop :=
 
 def RmNormBoundedByScalarCurvature (I : ModelWithCorners Real E H) : Prop :=
   ∃ C : Real, 0 ≤ C ∧
-    ∀ (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
+    ∀ (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
       (F : PointedFlowData.{u, uE, uH} (I := I) D),
       (∀ t ∈ D.carrier,
         PointedFlowCurvatureOperatorLowerBound (I := I) F t (fun _ => 0)) →
@@ -128,4 +133,4 @@ def RmNormBoundedByScalarCurvature (I : ModelWithCorners Real E H) : Prop :=
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

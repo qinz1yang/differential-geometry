@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.DeckGroup
-import DifferentialGeometry.Topology.Covering.FiniteDeckGroup
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverQuotient
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverQuotient
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Metric.Sphere.DeckGroup
+public import DifferentialGeometry.Topology.Covering.FiniteDeckGroup
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,8 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private instance euclideanFourFinrankFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem solitonModelCovering_roundThreeSphere_isQuotientCoveringMap
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
@@ -45,7 +48,6 @@ theorem solitonModelCovering_roundThreeSphere_potential
   rw [← solitonModelCovering_potential hπ]
   exact roundThreeSphereShrinkerPotential_apply y
 
-
 theorem solitonModelCovering_roundThreeSphere_finite_deckGroup
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     {p : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → M}
@@ -56,7 +58,6 @@ theorem solitonModelCovering_roundThreeSphere_finite_deckGroup
     Subtype.preconnectedSpace (isPreconnected_sphere
       (Module.one_lt_rank_of_one_lt_finrank (by norm_num)) 0 1)
   exact finite_coveringDeckGroup_of_compactSpace (solitonModelCovering_isCoveringMap hπ)
-
 
 theorem solitonModelCovering_roundThreeSphere_quotient
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
@@ -73,7 +74,7 @@ theorem solitonModelCovering_roundThreeSphere_quotient
         (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₘ⟮𝓡 3, I⟯ M,
       (∀ x, e (Quotient.mk'' x) = p x) ∧
       (∀ x, e.symm (p x) = Quotient.mk'' x) ∧
-      Diffeomorph.pullbackMetricCross g e =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
         solitonModelQuotientMetric roundThreeSphereShrinkerMetric
           (solitonModelCovering_smul_metric hπ hp) ∧
       f.comp e.toContMDiffMap =
@@ -92,7 +93,6 @@ theorem solitonModelCovering_roundThreeSphere_quotient
     solitonModelCovering_quotient_metric hπ hp, solitonModelCovering_quotient_potential hπ hp,
     solitonModelCovering_roundThreeSphere_potential hπ⟩
 
-
 theorem solitonModelCovering_roundThreeSphere_of_quotient_isometry
     {G : Type*} [Group G] [Finite G]
     [MulAction G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)]
@@ -101,11 +101,11 @@ theorem solitonModelCovering_roundThreeSphere_of_quotient_isometry
     [ContMDiffConstSMul (𝓡 3) ∞ G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)]
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     (hsol : normalizedGradientRicciSoliton g f)
-    (hmetric : ∀ gamma : G, Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
+    (hmetric : ∀ gamma : G, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
       (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) gamma) = roundThreeSphereShrinkerMetric)
     (e : MulAction.orbitRel.Quotient G
       (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₘ⟮𝓡 3, I⟯ M)
-    (he : Diffeomorph.pullbackMetricCross g e =
+    (he : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
       solitonModelQuotientMetric roundThreeSphereShrinkerMetric hmetric)
     (hf : ∀ x : M, f x = (3 / 2 : ℝ)) :
     solitonModelCovering roundThreeSphereShrinkerMetric
@@ -114,8 +114,9 @@ theorem solitonModelCovering_roundThreeSphere_of_quotient_isometry
         MulAction.orbitRel.Quotient G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))) := by
   let q : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 →
       MulAction.orbitRel.Quotient G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := Quotient.mk''
-  let hq := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
-    (n := ∞) (G := G) (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) (𝓡 3)
+  have hq : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ q :=
+    MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
+      (n := ∞) (G := G) (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) (𝓡 3)
   refine ⟨normalizedGradientRicciSoliton_roundThreeSphere, hsol,
     isLocalDiffeomorph_comp e.isLocalDiffeomorph hq,
     e.surjective.comp Quotient.mk_surjective,
@@ -125,16 +126,16 @@ theorem solitonModelCovering_roundThreeSphere_of_quotient_isometry
     have hid := congrArg (fun k : SmoothRiemannianMetric (𝓡 3)
         (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) => k.inner x v w)
       (localPullMetric_solitonModelQuotientMetric roundThreeSphereShrinkerMetric hmetric)
-    rw [← he, localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner] at hid
-    rw [mfderiv_comp_apply x (e.contMDiff.mdifferentiableAt (by simp))
-      (hq.contMDiff.mdifferentiableAt (by simp)),
-      mfderiv_comp_apply x (e.contMDiff.mdifferentiableAt (by simp))
-      (hq.contMDiff.mdifferentiableAt (by simp))]
+    rw [← he, localPullMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at hid
+    have hchain : mfderiv (𝓡 3) I (e ∘ q) x =
+        (mfderiv (𝓡 3) I e (q x)).comp (mfderiv (𝓡 3) (𝓡 3) q x) :=
+      mfderiv_comp x (e.contMDiff.mdifferentiableAt (by simp))
+        (hq.contMDiff.mdifferentiableAt (by simp))
+    rw [hchain]
     exact hid.symm
   · intro x
     rw [hf]
     exact roundThreeSphereShrinkerPotential_apply x
-
 
 theorem exists_solitonModelCovering_roundThreeSphere_iff
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
@@ -147,11 +148,11 @@ theorem exists_solitonModelCovering_roundThreeSphere_iff
         (_ : IsCancelSMul G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContinuousConstSMul G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
         (_ : ContMDiffConstSMul (𝓡 3) ∞ G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),
-      ∃ hmetric : ∀ gamma : G, Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
+      ∃ hmetric : ∀ gamma : G, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric roundThreeSphereShrinkerMetric
           (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) gamma) = roundThreeSphereShrinkerMetric,
       ∃ e : MulAction.orbitRel.Quotient G
           (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ≃ₘ⟮𝓡 3, I⟯ M,
-        Diffeomorph.pullbackMetricCross g e =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e =
           solitonModelQuotientMetric roundThreeSphereShrinkerMetric hmetric ∧
         (∀ x : M, f x = (3 / 2 : ℝ)) := by
   constructor
@@ -167,11 +168,7 @@ theorem exists_solitonModelCovering_roundThreeSphere_iff
       hquot.orbitRelQuotientDiffeomorph (solitonModelCovering_isLocalDiffeomorph hp),
       solitonModelCovering_quotient_metric hp hquot,
       solitonModelCovering_roundThreeSphere_potential hp⟩
-  · rintro ⟨G, hfinite, hfree, hcont, hsmooth, hmetric, e, he, hf⟩
-    let _ := hfinite
-    let _ := hfree
-    let _ := hcont
-    let _ := hsmooth
+  · rintro ⟨G, _hfinite, _hfree, _hcont, _hsmooth, hmetric, e, he, hf⟩
     exact ⟨_, solitonModelCovering_roundThreeSphere_of_quotient_isometry hsol hmetric e he hf⟩
 
 end DifferentialGeometry.Geometry

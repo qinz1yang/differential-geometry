@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,11 +12,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 
-open Bundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open scoped Manifold ContDiff
+open _root_.Bundle DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -23,9 +27,9 @@ variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 variable [T2Space (TangentBundle I M)]
 
 def parabolicPointedFlowSeq
-    {D₀ D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D₀)
-    (hS : IsSolutionOn (I := I) S)
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscale : ∀ i, 0 < scale i)
     (htime : ∀ i, time i ∈ D₀.carrier)
@@ -34,7 +38,7 @@ def parabolicPointedFlowSeq
     (hregular : ∀ i,
       D.regular ⊆ (parabolicInterval D₀ (time i) (scale i) (htime i)).regular)
     (basepoint : Nat → M) :
-    PointedFlowSeq.{u, uE, uH} (I := I) := by
+    Foundations.PointedFlowSeq.{u, uE, uH} (I := I) := by
   letI : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
   exact {
@@ -48,16 +52,16 @@ def parabolicPointedFlowSeq
       t2 := inferInstance
       t2TangentBundle := inferInstance
       basepoint := basepoint i
-      S := (parabolicSolution (I := I) S (time i) (scale i) (hscale i) (htime i)).timeRestrict D
+      S := (parabolicSolution (I := I) S (time i) (scale i) (hscale i))
       isSolution := isSolutionOn_timeRestrict (I := I)
         (parabolicSolution_isSolutionOn (I := I) S hS (time i) (scale i) (hscale i) (htime i))
         (hcarrier i) (hregular i) } }
 
 @[simp]
 theorem parabolicPointedFlowSeq_metric
-    {D₀ D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D₀)
-    (hS : IsSolutionOn (I := I) S)
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscale : ∀ i, 0 < scale i)
     (htime : ∀ i, time i ∈ D₀.carrier)
@@ -78,9 +82,9 @@ theorem parabolicPointedFlowSeq_metric
       infer_instance
     letI : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
     letI : T2Space (X.term i).M := (X.term i).t2
-    (X.term i).S.family.metric s =
+    (X.term i).S.metric s =
       scaleMetric (I := I) (scale i) (hscale i)
-        (S.family.metric (parabolicTime (time i) (scale i) s)) := by
+        (S.metric (parabolicTime (time i) (scale i) s)) := by
   let X := parabolicPointedFlowSeq (I := I) S hS time scale hscale htime
     hcarrier hregular basepoint
   let : TopologicalSpace (X.term i).M := (X.term i).topology
@@ -97,9 +101,9 @@ theorem parabolicPointedFlowSeq_metric
 
 @[simp]
 theorem parabolicPointedFlowSeq_scalar
-    {D₀ D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D₀)
-    (hS : IsSolutionOn (I := I) S)
+    {D₀ D : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D₀)
     (time scale : Nat → Real)
     (hscale : ∀ i, 0 < scale i)
     (htime : ∀ i, time i ∈ D₀.carrier)
@@ -135,6 +139,6 @@ theorem parabolicPointedFlowSeq_scalar
   let : SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
   let : T2Space (X.term i).M := (X.term i).t2
   exact congrFun (congrFun
-    (parabolicSolution_scalar (I := I) S (time i) (scale i) (hscale i) (htime i)) s) x
+    (parabolicSolution_scalar (I := I) S (time i) (scale i) (hscale i)) s) x
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions

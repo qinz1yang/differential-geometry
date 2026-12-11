@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry.PointedBallApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R ε : ℝ}
@@ -16,11 +20,11 @@ theorem extendToWholeSpace_apply (f : PointedBallApprox p q R ε)
   classical
   simp only [extendToWholeSpace, dite_eq_left hx]
 
-end GC.MetricGeometry.PointedBallApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped Topology
 
 universe u v
@@ -51,4 +55,4 @@ theorem marked_point_limit_dist
   have hh := (hy.dist tendsto_const_nhds).congr_dist hz
   exact tendsto_nhds_unique hh hd
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

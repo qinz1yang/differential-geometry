@@ -1,28 +1,30 @@
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
-import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
-import DifferentialGeometry.Geometry.Measure.UniversalCover
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
+public import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
+public import DifferentialGeometry.Geometry.Measure.UniversalCover
+
+public section
 
 open scoped Manifold ContDiff Bundle
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
-namespace DifferentialGeometry.Geometry.Hyperbolic
+namespace DifferentialGeometry.Geometry.Measure
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open Riemannian.Exponential (hyperbolicComparison hyperbolicComparisonIsometryEquiv
-  hyperbolicComparisonIsometryEquiv_apply hyperbolicComparisonIsometryEquiv_origin
-  riemannianVolumeMeasure_ball_hyperbolicComparison)
+open DifferentialGeometry.Geometry.Exponential (hyperbolicComparison hyperbolicComparisonIsometryEquiv hyperbolicComparisonIsometryEquiv_apply hyperbolicComparisonIsometryEquiv_origin)
+open DifferentialGeometry.Geometry.Measure (riemannianVolumeMeasure_ball_hyperbolicComparison)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
-
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianVolumeMeasure_normalized_ball_eq_of_le_deck_displacement
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (κ : ℝ) (hκ : κ < 0) (x₀ : M)
@@ -54,7 +56,7 @@ theorem riemannianVolumeMeasure_normalized_ball_eq_of_le_deck_displacement
   dsimp only
   intro x r hx
   have hdeck := UniversalCover.riemannianVolumeMeasure_ball_eq_of_le_deck_displacement gN x r hx
-  have hR := normalized_lifted_riemannOp g κ hκ hsec
+  have hR := Hyperbolic.normalized_lifted_riemannOp g κ hκ hsec
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -76,4 +78,4 @@ theorem riemannianVolumeMeasure_normalized_ball_eq_of_le_deck_displacement
   rw [horigin] at hvolume
   exact hdeck.symm.trans hvolume
 
-end DifferentialGeometry.Geometry.Hyperbolic
+end DifferentialGeometry.Geometry.Measure

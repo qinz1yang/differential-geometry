@@ -1,23 +1,18 @@
-import DifferentialGeometry.Tensor.RSTensor.OutputLowering
-import DifferentialGeometry.Geometry.Curvature.MetricPairing
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.MetricPairing
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open scoped Manifold ContDiff BigOperators Topology
+open scoped Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -27,54 +22,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
-
 section Slots
 
 variable {x : M}
 
-omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private theorem drift_onFrame (g : SmoothRiemannianMetric I M) (x : M) :
-    ∃ b : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
-        (TangentSpace I x),
-      ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0 := by
-  classical
-  let D := (tangentMetricData (I := I) g x).metric
-  let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
-  let : InnerProductSpace Real (TangentSpace I x) :=
-    @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
-  let ob := stdOrthonormalBasis Real (TangentSpace I x)
-  refine ⟨ob.toBasis, ?_⟩
-  intro i j
-  have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-    MetricFiberData.toCore_inner D (ob i) (ob j)
-  change g.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
-    (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
-  change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
-  rw [← hinner]
-  exact ob.inner_eq_ite i j
-
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private theorem drift_onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (b : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x b (identityInvMetric (Idx := Idx)) := by
-  intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-
-private def driftPermutationCycleZeroTwoOneThree : Equiv.Perm (Fin 4) :=
+def driftPermutationCycleZeroTwoOneThree : Equiv.Perm (Fin 4) :=
   Equiv.ofBijective ![2, 3, 1, 0] (by decide)
 
-private def driftPermutationSwapZeroTwoOneThree : Equiv.Perm (Fin 4) :=
+def driftPermutationSwapZeroTwoOneThree : Equiv.Perm (Fin 4) :=
   Equiv.ofBijective ![2, 3, 0, 1] (by decide)
 
-private def driftPermutationSwapTwoThree : Equiv.Perm (Fin 4) :=
+def driftPermutationSwapTwoThree : Equiv.Perm (Fin 4) :=
   Equiv.ofBijective ![0, 1, 3, 2] (by decide)
 
-private def reindexDriftTensor (e : Equiv.Perm (Fin 4))
+def reindexDriftTensor (e : Equiv.Perm (Fin 4))
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
   T.domDomCongr e
@@ -136,29 +97,28 @@ theorem driftSlots_sub
 
 variable [NeZero (Module.finrank Real E)]
 
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem driftSlotsSq_le (g : SmoothRiemannianMetric I M)
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x) :
-    normSq0S (I := I) g x 4 (driftSlots (I := I) T) ≤
-      16 * normSq0S (I := I) g x 4 T := by
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (driftSlots (I := I) T) ≤
+      16 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 T := by
   classical
-  obtain ⟨basis, hON⟩ := drift_onFrame (I := I) g x
-  have hinv := drift_onFrame_inv (I := I) g basis hON
-  have hp1 : normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationCycleZeroTwoOneThree T) =
-      normSq0S (I := I) g x 4 T :=
-    normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationCycleZeroTwoOneThree T
-  have hp2 : normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationSwapZeroTwoOneThree T) =
-      normSq0S (I := I) g x 4 T :=
-    normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationSwapZeroTwoOneThree T
-  have hp3 : normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationSwapTwoThree T) =
-      normSq0S (I := I) g x 4 T :=
-    normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationSwapTwoThree T
-  have hleft := normSq0S_sub_le (I := I) g x 4 T
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  have hp1 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationCycleZeroTwoOneThree T) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 T :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationCycleZeroTwoOneThree T
+  have hp2 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationSwapZeroTwoOneThree T) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 T :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationSwapZeroTwoOneThree T
+  have hp3 : DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationSwapTwoThree T) =
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4 T :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationSwapTwoThree T
+  have hleft := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_sub_le (I := I) g x 4 T
     (reindexDriftTensor (I := I) driftPermutationCycleZeroTwoOneThree T)
-  have hright := normSq0S_sub_le (I := I) g x 4
+  have hright := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_sub_le (I := I) g x 4
     (reindexDriftTensor (I := I) driftPermutationSwapZeroTwoOneThree T) (reindexDriftTensor (I := I) driftPermutationSwapTwoThree T)
-  have houter := normSq0S_add_le (I := I) g x 4
+  have houter := DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_add_le (I := I) g x 4
     (T - reindexDriftTensor (I := I) driftPermutationCycleZeroTwoOneThree T)
     (reindexDriftTensor (I := I) driftPermutationSwapZeroTwoOneThree T - reindexDriftTensor (I := I) driftPermutationSwapTwoThree T)
   rw [hp1] at hleft
@@ -168,7 +128,7 @@ theorem driftSlotsSq_le (g : SmoothRiemannianMetric I M)
 
 end Slots
 
-def ricciDrift04 (g : SmoothRiemannianMetric I M) (x : M) :
+def ricciDrift (g : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
   driftSlots (I := I)
     (lowerTri (I := I) (metricRicciAt (I := I) g x)
@@ -196,6 +156,7 @@ private theorem rm04_swap12 (g : SmoothRiemannianMetric I M) (x : M)
     riemannOp_swap (metricCov (I := I) g) x A B C]
   simp
 
+
 omit [SigmaCompactSpace M] [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] in
 private theorem rm04_swap34 (g : SmoothRiemannianMetric I M) (x : M)
     (A B C D : TangentSpace I x) :
@@ -203,14 +164,14 @@ private theorem rm04_swap34 (g : SmoothRiemannianMetric I M) (x : M)
       -metricRm04At (I := I) g x (vec4 (I := I) A B D C) := by
   rw [metricRm04At_inner, metricRm04At_inner]
   change
-    g.inner x (riemannOp (LeviCivita (I := I) g) x A B C) D =
-      -g.inner x (riemannOp (LeviCivita (I := I) g) x A B D) C
+    g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B C) D =
+      -g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B D) C
   have h := riemannOp_metric_skew (I := I) g x A B C D
   calc
-    g.inner x (riemannOp (LeviCivita (I := I) g) x A B C) D =
-        -g.inner x C (riemannOp (LeviCivita (I := I) g) x A B D) := by
+    g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B C) D =
+        -g.inner x C (riemannOp (leviCivitaConnection (I := I) g) x A B D) := by
       linarith
-    _ = -g.inner x (riemannOp (LeviCivita (I := I) g) x A B D) C := by
+    _ = -g.inner x (riemannOp (leviCivitaConnection (I := I) g) x A B D) C := by
       rw [g.symm x C]
 
 omit [SigmaCompactSpace M] [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -227,7 +188,7 @@ private theorem ricciLow_comp
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (X Y Z : TangentSpace I x) (l : Idx) :
     Tensor0SSpace.eval
         (lowerTri (I := I) (metricRicciAt (I := I) g x)
@@ -243,10 +204,10 @@ private theorem ricciLow_comp
       ∑ a : Idx, gInv p a *
         metricRm04At (I := I) g x (vec4 (I := I) X Y Z (basis a)) := by
     intro p
-    rw [basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv V p]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv V p]
     exact Finset.sum_congr rfl fun a _ => by
       rw [metricRm04At_inner]
-  have hsym := MetricInverseInBasis.symmetric (I := I) g x basis gInv hinv
+  have hsym := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) g x basis gInv hinv
   change Tensor0SSpace.eval
     (lowerTri (I := I) (metricRicciAt (I := I) g x)
       (riemannOp (metricCov (I := I) g) x))
@@ -299,9 +260,9 @@ theorem ricciDrift_comp
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (i j k l : Idx) :
-    Tensor0SSpace.eval (ricciDrift04 (I := I) g x)
+    Tensor0SSpace.eval (ricciDrift (I := I) g x)
         (vec4 (I := I) (basis i) (basis j) (basis k) (basis l)) =
       (∑ p : Idx,
         (∑ a : Idx, gInv p a *
@@ -324,7 +285,7 @@ theorem ricciDrift_comp
         metricRm04At (I := I) g x
           (vec4 (I := I) (basis i) (basis j) (basis k) (basis p))) := by
   classical
-  rw [ricciDrift04, driftSlots_apply,
+  rw [ricciDrift, driftSlots_apply,
     ricciLow_comp (I := I) g basis gInv hinv (basis i) (basis j) (basis k) l,
     ricciLow_comp (I := I) g basis gInv hinv (basis k) (basis l) (basis j) i,
     ricciLow_comp (I := I) g basis gInv hinv (basis k) (basis l) (basis i) j,
@@ -375,10 +336,11 @@ theorem ricciDrift_comp
 
 end Components
 
+
 omit [SigmaCompactSpace M] in
-theorem ricciDrift04_apply
+theorem ricciDrift_apply
     (g : SmoothRiemannianMetric I M) (x : M) (a b c d : TangentSpace I x) :
-    ricciDrift04 g x (vec4 a b c d) =
+    ricciDrift g x (vec4 a b c d) =
       metricRm04At g x (vec4 (ricciSharp g x a) b c d) +
         metricRm04At g x (vec4 a (ricciSharp g x b) c d) +
         metricRm04At g x (vec4 a b (ricciSharp g x c) d) +
@@ -400,16 +362,19 @@ theorem ricciDrift04_apply
     change metricRicciAt g x (vec2 (riemannOp (metricCov g) x A B C) D) = _
     rw [metricRicciAt_apply_eq_ricciTensor, metricRm04At_inner, inner_ricciSharp_right,
       ricciTensor_symm]
-  change Tensor0SSpace.eval (ricciDrift04 g x) (vec4 a b c d) = _
-  rw [ricciDrift04, driftSlots_apply, hLow, hLow, hLow, hLow]
+  change Tensor0SSpace.eval (ricciDrift g x) (vec4 a b c d) = _
+  rw [ricciDrift, driftSlots_apply, hLow, hLow, hLow, hLow]
   have h1 : metricRm04At g x (vec4 c d b (ricciSharp g x a)) =
       -metricRm04At g x (vec4 (ricciSharp g x a) b c d) := by
     rw [metricRm04At_inner, metricRm04At_inner]
-    change g.inner x (riemannOp (LeviCivita g) x c d b) (ricciSharp g x a) =
-      -g.inner x (riemannOp (LeviCivita g) x (ricciSharp g x a) b c) d
-    rw [
-      riemannOp_inner_pair_symm (I := I) g x c d b (ricciSharp g x a),
-      riemannOp_swap (LeviCivita g) x b (ricciSharp g x a) c]
+    change g.inner x (riemannOp (leviCivitaConnection g) x c d b) (ricciSharp g x a) =
+      -g.inner x (riemannOp (leviCivitaConnection g) x (ricciSharp g x a) b c) d
+    have hsymm :
+        g.inner x (riemannOp (leviCivitaConnection g) x c d b) (ricciSharp g x a) =
+          g.inner x (riemannOp (leviCivitaConnection g) x b (ricciSharp g x a) c) d := by
+      exact
+        riemannOp_inner_pair_symm (I := I) g x c d b (ricciSharp g x a)
+    rw [hsymm, riemannOp_swap (leviCivitaConnection g) x b (ricciSharp g x a) c]
     simp
   have h2 : metricRm04At g x (vec4 c d a (ricciSharp g x b)) =
       metricRm04At g x (vec4 a (ricciSharp g x b) c d) := by
@@ -418,20 +383,19 @@ theorem ricciDrift04_apply
   have h3 : metricRm04At g x (vec4 a b d (ricciSharp g x c)) =
       -metricRm04At g x (vec4 a b (ricciSharp g x c) d) := by
     rw [metricRm04At_inner, metricRm04At_inner]
-    change g.inner x (riemannOp (LeviCivita g) x a b d) (ricciSharp g x c) =
-      -g.inner x (riemannOp (LeviCivita g) x a b (ricciSharp g x c)) d
+    change g.inner x (riemannOp (leviCivitaConnection g) x a b d) (ricciSharp g x c) =
+      -g.inner x (riemannOp (leviCivitaConnection g) x a b (ricciSharp g x c)) d
     have hs := riemannOp_metric_skew (I := I) g x a b d (ricciSharp g x c)
     rw [g.symm x d] at hs
     linarith
   rw [h1, h2, h3]
   ring
 
+end DifferentialGeometry.Geometry.Curvature
 
-end DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow
-
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -464,7 +428,7 @@ theorem ricciSharp_conjugate_apply_eq_sum
       ∑ e, (∑ f, hInv e f * ricciTensor (I := I) g x (ι (b a)) (ι (b f))) • b e := by
   let c := b.map ι.toLinearEquiv
   have hc (a : Idx) : c a = ι (b a) := rfl
-  have hreal : MetricInverseInBasis (I := I) g x c hInv := by
+  have hreal : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x c hInv := by
     intro i j
     change (∑ k, hInv i k * g.inner x (c k) (c j)) = _ ∧
       (∑ k, g.inner x (c i) (c k) * hInv k j) = _
@@ -472,7 +436,7 @@ theorem ricciSharp_conjugate_apply_eq_sum
   have hcoord (e : Idx) :
       c.repr (ricciSharp (I := I) g x (ι (b a))) e =
       ∑ f, hInv e f * ricciTensor (I := I) g x (ι (b a)) (ι (b f)) := by
-    rw [basis_repr_eq_sum_inv_inner (I := I) g x c hInv hreal]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x c hInv hreal]
     apply Finset.sum_congr rfl
     intro f _
     rw [inner_ricciSharp]
@@ -483,4 +447,4 @@ theorem ricciSharp_conjugate_apply_eq_sum
   have hexp := c.sum_repr (ricciSharp (I := I) g x (ι (b a)))
   simpa only [hcoord, hc] using hexp.symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

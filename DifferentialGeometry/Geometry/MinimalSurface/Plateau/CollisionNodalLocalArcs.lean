@@ -1,0 +1,228 @@
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Normed.Module.Ray
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.Curve.DistanceMonotone
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Metric
+open scoped Topology ContDiff
+
+namespace DifferentialGeometry.Geometry
+
+theorem exists_strictMonoOn_dist {γ : ℝ → ℂ} {S : ℝ} (hS : 0 < S) {v : ℂ} (hv : v ≠ 0)
+    (hC : ContDiffOn ℝ 1 γ (Icc 0 S)) (hd : HasDerivWithinAt γ v (Icc 0 S) 0) :
+    ∃ s₁ ∈ Ioc 0 S, StrictMonoOn (fun s => ‖γ s - γ 0‖) (Icc 0 s₁) := by
+  exact DifferentialGeometry.Analysis.exists_strictMonoOn_dist_of_hasDerivWithinAt_ne_zero
+    hS hv hC hd
+
+theorem exists_pos_le_finite {ι : Type*} [Finite ι] [Nonempty ι] (f : ι → ℝ)
+    (hf : ∀ i, 0 < f i) : ∃ ε > 0, ∀ i, ε ≤ f i := by
+  obtain ⟨i₀, hi₀⟩ := Finite.exists_min f
+  exact ⟨f i₀, hf i₀, hi₀⟩
+
+theorem ballify {R T : ℂ → ℂ → Prop} {z w : ℂ} {r₁ : ℝ} (hr₁ : 0 < r₁) {k : ℕ} (hk : 1 ≤ k)
+    {S : ℝ} (hS : 0 < S) (c d : Fin (2 * k) → ℝ → ℂ) (v v' : Fin (2 * k) → ℂ)
+    (hc0 : ∀ m, c m 0 = z) (hd0 : ∀ m, d m 0 = w)
+    (hcC : ∀ m, ContDiffOn ℝ 1 (c m) (Icc 0 S)) (hcinj : ∀ m, InjOn (c m) (Icc 0 S))
+    (hcv : ∀ m, v m ≠ 0 ∧ HasDerivWithinAt (c m) (v m) (Icc 0 S) 0)
+    (hdC : ∀ m, ContDiffOn ℝ 1 (d m) (Icc 0 S))
+    (hdv : ∀ m, v' m ≠ 0 ∧ HasDerivWithinAt (d m) (v' m) (Icc 0 S) 0)
+    (hpair : ∀ m m', m ≠ m' → ¬ SameRay ℝ (v m) (v m') ∧
+      ∀ s ∈ Icc 0 S, ∀ s' ∈ Icc 0 S, c m s = c m' s' → s = 0 ∧ s' = 0)
+    (hR : ∀ m, ∀ s ∈ Ico 0 S, R (c m s) (d m s))
+    (hcover : ∀ z' ∈ ball z r₁, ∀ w' ∈ ball w r₁, R z' w' →
+      ∃ m, ∃ s ∈ Ico 0 S, z' = c m s ∧ w' = d m s)
+    (hT : ∀ z' ∈ ball z r₁, ∀ w' ∈ ball w r₁, R z' w' → z' ≠ z → T z' w') :
+    ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ r₁ ∧ ∃ (Γ : Fin (2 * k) → ℝ → ℂ) (u : Fin (2 * k) → ℂ),
+      (∀ m, Γ m 0 = z ∧ ContDiffOn ℝ 1 (Γ m) (Icc 0 ρ) ∧ InjOn (Γ m) (Icc 0 ρ) ∧ u m ≠ 0 ∧
+        HasDerivWithinAt (Γ m) (u m) (Icc 0 ρ) 0 ∧ MapsTo (Γ m) (Ico 0 ρ) (ball z ρ)) ∧
+      (∀ m m', m ≠ m' → ¬ SameRay ℝ (u m) (u m') ∧
+        ∀ r ∈ Icc 0 ρ, ∀ r' ∈ Icc 0 ρ, Γ m r = Γ m' r' → r = 0 ∧ r' = 0) ∧
+      (∀ z' ∈ ball z ρ, (∃ w' ∈ ball w ρ, R z' w') ↔ ∃ m, ∃ r ∈ Ico 0 ρ, z' = Γ m r) ∧
+      (∀ m, ∀ r ∈ Ioo 0 ρ, ∀ w' ∈ ball w ρ, R (Γ m r) w' → T (Γ m r) w') ∧
+      (∀ m, ∃ σ : ℝ, 0 < σ ∧ σ * ρ ≤ S ∧ ∀ r, Γ m r = c m (σ * r)) := by
+  have hne : Nonempty (Fin (2 * k)) := ⟨⟨0, by omega⟩⟩
+  choose s₁c hs₁c hmc using fun m => exists_strictMonoOn_dist hS (hcv m).1 (hcC m) (hcv m).2
+  choose s₁d hs₁d hmd using fun m => exists_strictMonoOn_dist hS (hdv m).1 (hdC m) (hdv m).2
+  obtain ⟨s₁, hs₁pos, hs₁le⟩ := exists_pos_le_finite
+    (fun p : Fin (2 * k) ⊕ Fin (2 * k) => Sum.elim s₁c s₁d p)
+    (fun p => by rcases p with m | m; exacts [(hs₁c m).1, (hs₁d m).1])
+  have hs₁c' : ∀ m, s₁ ≤ s₁c m := fun m => hs₁le (Sum.inl m)
+  have hs₁d' : ∀ m, s₁ ≤ s₁d m := fun m => hs₁le (Sum.inr m)
+  have hs₁S : s₁ ≤ S := (hs₁c' ⟨0, by omega⟩).trans (hs₁c _).2
+  let f : Fin (2 * k) → ℝ → ℝ := fun m s => max ‖c m s - z‖ ‖d m s - w‖
+  have hfcont : ∀ m, ContinuousOn (f m) (Icc 0 S) := by
+    intro m
+    have h1 : ContinuousOn (fun s => ‖c m s - z‖) (Icc 0 S) :=
+      ((hcC m).continuousOn.sub continuousOn_const).norm
+    have h2 : ContinuousOn (fun s => ‖d m s - w‖) (Icc 0 S) :=
+      ((hdC m).continuousOn.sub continuousOn_const).norm
+    exact continuous_max.comp_continuousOn (h1.prodMk h2)
+  have hf0 : ∀ m, f m 0 = 0 := fun m => by simp [f, hc0, hd0]
+  have hfmono : ∀ m, StrictMonoOn (f m) (Icc 0 s₁) := by
+    intro m a ha b hb hab
+    have h1 := (hmc m).mono (Icc_subset_Icc le_rfl (hs₁c' m)) ha hb hab
+    have h2 := (hmd m).mono (Icc_subset_Icc le_rfl (hs₁d' m)) ha hb hab
+    simp only [hc0, hd0] at h1 h2
+    exact max_lt (lt_max_of_lt_left h1) (lt_max_of_lt_right h2)
+  have hfpos : ∀ m, ∀ s ∈ Icc 0 S, 0 < s → 0 < f m s := by
+    intro m s hs hs0
+    have : c m s ≠ z := by
+      intro h
+      have := hcinj m hs ⟨le_rfl, hS.le⟩ (h.trans (hc0 m).symm)
+      exact hs0.ne' this
+    exact lt_max_of_lt_left (norm_pos_iff.mpr (sub_ne_zero.mpr this))
+  have hμ : ∀ m, ∃ μ > 0, ∀ s ∈ Icc s₁ S, μ ≤ f m s := by
+    intro m
+    obtain ⟨s', hs', hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr hs₁S)
+      ((hfcont m).mono (Icc_subset_Icc hs₁pos.le le_rfl))
+    exact ⟨f m s', hfpos m s' ⟨hs₁pos.le.trans hs'.1, hs'.2⟩ (hs₁pos.trans_le hs'.1),
+      fun s hs => hmin hs⟩
+  choose μm hμpos hμle using hμ
+  obtain ⟨μ, hμ0, hμm⟩ := exists_pos_le_finite μm hμpos
+  set ρ : ℝ := min r₁ μ with hρdef
+  have hρpos : 0 < ρ := lt_min hr₁ hμ0
+  have hρr : ρ ≤ r₁ := min_le_left _ _
+  have hρμ : ρ ≤ μ := min_le_right _ _
+  have hσ : ∀ m, ∃ σ ∈ Ioc 0 s₁, f m σ = ρ := by
+    intro m
+    have hcont : ContinuousOn (f m) (Icc 0 s₁) :=
+      (hfcont m).mono (Icc_subset_Icc le_rfl hs₁S)
+    have hle : ρ ≤ f m s₁ :=
+      hρμ.trans ((hμm m).trans (hμle m s₁ ⟨le_rfl, hs₁S⟩))
+    have hmem : ρ ∈ Icc (f m 0) (f m s₁) := ⟨by rw [hf0]; exact hρpos.le, hle⟩
+    obtain ⟨σ, hσI, hσ⟩ := intermediate_value_Icc hs₁pos.le hcont hmem
+    refine ⟨σ, ⟨?_, hσI.2⟩, hσ⟩
+    rcases hσI.1.eq_or_lt with h0 | h0
+    · rw [← h0, hf0] at hσ
+      exact absurd hσ hρpos.ne
+    · exact h0
+  choose σ hσI hσf using hσ
+  have hσpos : ∀ m, 0 < σ m := fun m => (hσI m).1
+  have hσle : ∀ m, σ m ≤ s₁ := fun m => (hσI m).2
+  have hkey : ∀ m, ∀ s ∈ Icc 0 S, f m s < ρ ↔ s < σ m := by
+    intro m s hs
+    constructor
+    · intro h
+      by_contra hge
+      push Not at hge
+      by_cases hs1 : s ≤ s₁
+      · have := (hfmono m).monotoneOn ⟨hσpos m |>.le, hσle m⟩ ⟨hs.1, hs1⟩ hge
+        rw [hσf] at this
+        exact absurd h (not_lt.mpr this)
+      · push Not at hs1
+        have := hμle m s ⟨hs1.le, hs.2⟩
+        exact absurd h (not_lt.mpr (hρμ.trans ((hμm m).trans this)))
+    · intro h
+      have hs1 : s ≤ s₁ := h.le.trans (hσle m)
+      have := (hfmono m) ⟨hs.1, hs1⟩ ⟨(hσpos m).le, hσle m⟩ h
+      rwa [hσf] at this
+  have hρne : ρ ≠ 0 := hρpos.ne'
+  let κ : Fin (2 * k) → ℝ := fun m => σ m / ρ
+  have hκpos : ∀ m, 0 < κ m := fun m => div_pos (hσpos m) hρpos
+  have hκρ : ∀ m, κ m * ρ = σ m := fun m => by simp only [κ]; field_simp
+  have hmapsS : ∀ m, MapsTo (fun r : ℝ => κ m * r) (Icc 0 ρ) (Icc 0 S) := by
+    intro m r hr
+    refine ⟨mul_nonneg (hκpos m).le hr.1, ?_⟩
+    calc κ m * r ≤ κ m * ρ := mul_le_mul_of_nonneg_left hr.2 (hκpos m).le
+      _ = σ m := hκρ m
+      _ ≤ S := (hσle m).trans hs₁S
+  have hltσ : ∀ m, ∀ r ∈ Ico 0 ρ, κ m * r < σ m := by
+    intro m r hr
+    calc κ m * r < κ m * ρ := mul_lt_mul_of_pos_left hr.2 (hκpos m)
+      _ = σ m := hκρ m
+  have hballmem : ∀ m, ∀ s ∈ Icc 0 S, s < σ m → c m s ∈ ball z ρ ∧ d m s ∈ ball w ρ := by
+    intro m s hs hsσ
+    have h := (hkey m s hs).mpr hsσ
+    refine ⟨?_, ?_⟩
+    · rw [mem_ball, dist_eq_norm]
+      exact lt_of_le_of_lt (le_max_left _ _) h
+    · rw [mem_ball, dist_eq_norm]
+      exact lt_of_le_of_lt (le_max_right _ _) h
+  refine ⟨ρ, hρpos, hρr, fun m r => c m (κ m * r), fun m => κ m • v m, ?_, ?_, ?_, ?_, ?_⟩
+  · intro m
+    refine ⟨by simp [hc0], ?_, ?_, ?_, ?_, ?_⟩
+    · exact (hcC m).comp (contDiff_const.mul contDiff_id).contDiffOn (hmapsS m)
+    · intro r hr r' hr' h
+      have := hcinj m (hmapsS m hr) (hmapsS m hr') h
+      exact mul_left_cancel₀ (hκpos m).ne' this
+    · exact smul_ne_zero (hκpos m).ne' (hcv m).1
+    · have hh : HasDerivWithinAt (fun r : ℝ => κ m * r) (κ m) (Icc 0 ρ) 0 := by
+        simpa using (hasDerivWithinAt_id (0 : ℝ) (Icc 0 ρ)).const_mul (κ m)
+      have hg : HasDerivWithinAt (c m) (v m) (Icc 0 S) (κ m * 0) := by
+        rw [mul_zero]
+        exact (hcv m).2
+      exact hg.scomp (0 : ℝ) hh (hmapsS m)
+    · intro r hr
+      have hs : κ m * r ∈ Icc 0 S := hmapsS m ⟨hr.1, hr.2.le⟩
+      exact (hballmem m _ hs (hltσ m r hr)).1
+  · intro m m' hmm'
+    obtain ⟨hray, hmeet⟩ := hpair m m' hmm'
+    refine ⟨?_, ?_⟩
+    · intro hsr
+      apply hray
+      have h1 : SameRay ℝ (v m) (κ m • v m) :=
+        (SameRay.sameRay_pos_smul_left (v m) (hκpos m)).symm
+      have h2 : SameRay ℝ (κ m' • v m') (v m') :=
+        SameRay.sameRay_pos_smul_left (v m') (hκpos m')
+      refine (h1.trans hsr ?_).trans h2 ?_
+      · intro h0
+        exact absurd h0 (smul_ne_zero (hκpos m).ne' (hcv m).1)
+      · intro h0
+        exact absurd h0 (smul_ne_zero (hκpos m').ne' (hcv m').1)
+    · intro r hr r' hr' h
+      obtain ⟨h1, h2⟩ := hmeet _ (hmapsS m hr) _ (hmapsS m' hr') h
+      exact ⟨(mul_eq_zero.mp h1).resolve_left (hκpos m).ne',
+        (mul_eq_zero.mp h2).resolve_left (hκpos m').ne'⟩
+  · intro z' hz'
+    constructor
+    · rintro ⟨w', hw', hR'⟩
+      obtain ⟨m, s, hs, rfl, rfl⟩ := hcover z' (ball_subset_ball hρr hz') w'
+        (ball_subset_ball hρr hw') hR'
+      have hsI : s ∈ Icc 0 S := ⟨hs.1, hs.2.le⟩
+      have hf : f m s < ρ := by
+        refine max_lt ?_ ?_
+        · have := hz'
+          rwa [mem_ball, dist_eq_norm] at this
+        · have := hw'
+          rwa [mem_ball, dist_eq_norm] at this
+      have hsσ : s < σ m := (hkey m s hsI).mp hf
+      refine ⟨m, s / κ m, ⟨div_nonneg hs.1 (hκpos m).le, ?_⟩, ?_⟩
+      · rw [div_lt_iff₀ (hκpos m)]
+        calc s < σ m := hsσ
+          _ = ρ * κ m := by rw [mul_comm]; exact (hκρ m).symm
+      · simp only
+        rw [mul_div_cancel₀ _ (hκpos m).ne']
+    · rintro ⟨m, r, hr, rfl⟩
+      have hs : κ m * r ∈ Icc 0 S := hmapsS m ⟨hr.1, hr.2.le⟩
+      obtain ⟨-, hdw⟩ := hballmem m _ hs (hltσ m r hr)
+      have hsS : κ m * r < S := (hltσ m r hr).trans_le ((hσle m).trans hs₁S)
+      exact ⟨d m (κ m * r), hdw, hR m _ ⟨hs.1, hsS⟩⟩
+  · intro m r hr w' hw' hR'
+    have hrI : r ∈ Ico 0 ρ := ⟨hr.1.le, hr.2⟩
+    have hs : κ m * r ∈ Icc 0 S := hmapsS m ⟨hr.1.le, hr.2.le⟩
+    have hz' : c m (κ m * r) ∈ ball z ρ := (hballmem m _ hs (hltσ m r hrI)).1
+    have hne' : c m (κ m * r) ≠ z := by
+      intro h
+      have := hcinj m hs ⟨le_rfl, hS.le⟩ (h.trans (hc0 m).symm)
+      exact (mul_pos (hκpos m) hr.1).ne' this
+    exact hT _ (ball_subset_ball hρr hz') w' (ball_subset_ball hρr hw') hR' hne'
+  · intro m
+    refine ⟨κ m, hκpos m, ?_, fun r => rfl⟩
+    calc κ m * ρ = σ m := hκρ m
+      _ ≤ S := (hσle m).trans hs₁S
+
+end DifferentialGeometry.Geometry

@@ -1,6 +1,310 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.Supersolution
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Tactic
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open Set MeasureTheory
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Parabolic.Moser.Core
+
+theorem weighted_energy_inequality {W dW mass dissipation source : ℝ → ℝ} {a b : ℝ}
+    (hab : a ≤ b) (hdW : ContinuousOn dW (Icc a b))
+    (hW : ∀ t ∈ Icc a b, HasDerivAt W (dW t) t)
+    (hW0 : ∀ t ∈ Icc a b, 0 ≤ W t) (hM : ContDiff ℝ 1 mass)
+    (hdiss : ContinuousOn dissipation (Icc a b))
+    (hsource : ContinuousOn source (Icc a b))
+    (hpoint : ∀ t ∈ Icc a b, dissipation t ≤ deriv mass t + source t) :
+    W a * mass a - W b * mass b + (∫ t in a..b, W t * dissipation t) ≤
+      ∫ t in a..b, (-dW t) * mass t + W t * source t := by
+  have hWcont : ContinuousOn W (Icc a b) :=
+    fun t ht => (hW t ht).continuousAt.continuousWithinAt
+  have hdM : ContinuousOn (deriv mass) (Icc a b) :=
+    hM.continuous_deriv_one.continuousOn
+  let P : ℝ → ℝ := fun t => W t * mass t
+  let P' : ℝ → ℝ := fun t => dW t * mass t + W t * deriv mass t
+  have hPcont : ContinuousOn P (Icc a b) :=
+    hWcont.mul hM.continuous.continuousOn
+  have hPderiv : ∀ t ∈ Ioo a b, HasDerivAt P (P' t) t := by
+    intro t ht
+    have htIcc : t ∈ Icc a b := ⟨ht.1.le, ht.2.le⟩
+    exact HasDerivAt.mul (hW t htIcc) ((hM.differentiable (by norm_num) t).hasDerivAt)
+  have hPint : IntervalIntegrable P' volume a b := by
+    change IntervalIntegrable
+      (fun t => dW t * mass t + W t * deriv mass t) volume a b
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le hab]
+    exact ((hdW.mul hM.continuous.continuousOn).add
+      (hWcont.mul hdM)).congr (fun t ht => rfl)
+  have hP := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
+    hab hPcont hPderiv hPint
+  have hpoint' : ∀ t ∈ Icc a b,
+      W t * dissipation t - P' t ≤ W t * source t - dW t * mass t := by
+    intro t ht
+    have hmul := mul_le_mul_of_nonneg_left (hpoint t ht) (hW0 t ht)
+    dsimp only [P']
+    linarith
+  have hleft : ContinuousOn (fun t => W t * dissipation t - P' t) (Icc a b) :=
+    (hWcont.mul hdiss).sub ((hdW.mul hM.continuous.continuousOn).add (hWcont.mul hdM))
+  have hright : ContinuousOn (fun t => W t * source t - dW t * mass t) (Icc a b) :=
+    (hWcont.mul hsource).sub (hdW.mul hM.continuous.continuousOn)
+  have hleftInt : IntervalIntegrable (fun t => W t * dissipation t - P' t) volume a b := by
+    apply ContinuousOn.intervalIntegrable
+    simpa only [uIcc_of_le hab] using hleft
+  have hrightInt : IntervalIntegrable (fun t => W t * source t - dW t * mass t) volume a b := by
+    apply ContinuousOn.intervalIntegrable
+    simpa only [uIcc_of_le hab] using hright
+  have hmono := intervalIntegral.integral_mono_on hab hleftInt hrightInt hpoint'
+  have hdissInt : IntervalIntegrable (fun t => W t * dissipation t) volume a b := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le hab]
+    exact (hWcont.mul hdiss).congr (fun t ht => rfl)
+  have hsourceInt : IntervalIntegrable (fun t => W t * source t) volume a b := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le hab]
+    exact (hWcont.mul hsource).congr (fun t ht => rfl)
+  have hdWmassInt : IntervalIntegrable (fun t => dW t * mass t) volume a b := by
+    apply ContinuousOn.intervalIntegrable
+    rw [uIcc_of_le hab]
+    exact (hdW.mul hM.continuous.continuousOn).congr (fun t ht => rfl)
+  rw [intervalIntegral.integral_sub hdissInt hPint,
+    intervalIntegral.integral_sub hsourceInt hdWmassInt, hP] at hmono
+  have hPval : P b - P a = W b * mass b - W a * mass a := by
+    dsimp only [P]
+  have hrhs : (∫ t in a..b, (-dW t) * mass t + W t * source t) =
+      (∫ t in a..b, W t * source t) - ∫ t in a..b, dW t * mass t := by
+    rw [show (fun t : ℝ => (-dW t) * mass t + W t * source t) =
+        fun t => W t * source t - dW t * mass t by
+      funext t
+      ring]
+    exact intervalIntegral.integral_sub hsourceInt hdWmassInt
+  rw [hrhs]
+  linarith
+
+end Parabolic.Moser.Core
+end Analysis
+end DifferentialGeometry
+
+end
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set
+open scoped ContDiff Manifold Topology
+
+namespace DifferentialGeometry.Analysis.Parabolic.Moser.Core
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+theorem localized_energy_differential_of_supersolution
+    (g : SmoothRiemannianMetric I M)
+    (cutoff : SmoothScalar g)
+    (u dissipation error : ℝ → M → ℝ)
+    (hu : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M => u p.1 p.2))
+    (hdissipation : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M => dissipation p.1 p.2))
+    (herror : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun p : ℝ × M => error p.1 p.2))
+    (t : ℝ)
+    (hpde : ∀ x : M,
+      ΔG (I := I) g (Energy.smoothScalarSlice (I := I) g u hu t).toContMDiffMap x +
+          dissipation t x ≤
+        deriv (fun s => u s x) t)
+    (hcross : ∀ x : M,
+      2 * cutoff.toFun x *
+          g.inner x
+            (gradientFun (I := I) g cutoff.toFun x)
+            (gradientFun (I := I) g
+              (Energy.smoothScalarSlice (I := I) g u hu t).toFun x) ≤
+        (1 / 2 : ℝ) * cutoff.toFun x ^ 2 * dissipation t x + error t x) :
+    (1 / 2 : ℝ) *
+        ∫ x, cutoff.toFun x ^ 2 * dissipation t x
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
+      deriv
+          (fun s => Energy.localizedIntegral (I := I) (M := M) cutoff
+            (Energy.smoothScalarSlice (I := I) g u hu s)) t +
+        ∫ x, error t x
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let ut := Energy.smoothScalarSlice (I := I) g u hu t
+  let test : SmoothScalar g :=
+    ⟨fun x => cutoff.toFun x ^ 2, cutoff.smooth.pow 2⟩
+  let : IsFiniteMeasure μ := by
+    dsimp only [μ]
+    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (I := I) (M := M) g
+  have hdissipation_cont : Continuous (fun x : M => dissipation t x) :=
+    hdissipation.continuous.comp (continuous_const.prodMk continuous_id)
+  have herror_cont : Continuous (fun x : M => error t x) :=
+    herror.continuous.comp (continuous_const.prodMk continuous_id)
+  have hcross_cont : Continuous (fun x : M =>
+      cutoff.toFun x *
+        g.inner x
+          (gradientFun (I := I) g cutoff.toFun x)
+          (gradientFun (I := I) g ut.toFun x)) := by
+    have hinner := contMDiff_g_inner_of_smooth_sections (I := I) (M := M) g
+      (gradG (I := I) g cutoff.toContMDiffMap) (gradG (I := I) g ut.toContMDiffMap)
+    have hinner' : Continuous (fun x : M =>
+        g.inner x
+          (gradientFun (I := I) g cutoff.toFun x)
+          (gradientFun (I := I) g ut.toFun x)) := by
+      change Continuous (fun x : M =>
+        g.inner x
+          (gradG (I := I) g cutoff.toContMDiffMap x)
+          (gradG (I := I) g ut.toContMDiffMap x))
+      exact hinner.continuous
+    exact cutoff.smooth.continuous.mul hinner'
+  have hlap_cont : Continuous (fun x : M => ΔG (I := I) g ut.toContMDiffMap x) :=
+    (Δ_g_contMDiff (I := I) g ut.toContMDiffMap).continuous
+  let F : C^∞⟮𝓘(ℝ, ℝ).prod I, ℝ × M; ℝ⟯ := ⟨fun p => u p.1 p.2, hu⟩
+  have htime_cont : Continuous (fun x : M => deriv (fun s => u s x) t) := by
+    have hpartial := DifferentialGeometry.contMDiff_partial_deriv_fst I F
+    exact (hpartial.comp (contMDiff_const.prodMk contMDiff_id)).continuous
+  have hdissipation_int : Integrable (fun x : M =>
+      cutoff.toFun x ^ 2 * dissipation t x) μ :=
+    ((cutoff.smooth.continuous.pow 2).mul hdissipation_cont)
+      |>.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have herror_int : Integrable (fun x : M => error t x) μ :=
+    herror_cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hcross_int : Integrable (fun x : M =>
+      cutoff.toFun x *
+        g.inner x
+          (gradientFun (I := I) g cutoff.toFun x)
+          (gradientFun (I := I) g ut.toFun x)) μ :=
+    hcross_cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hlap_int : Integrable (fun x : M =>
+      cutoff.toFun x ^ 2 * ΔG (I := I) g ut.toContMDiffMap x) μ :=
+    ((cutoff.smooth.continuous.pow 2).mul hlap_cont)
+      |>.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have htime_int : Integrable (fun x : M =>
+      cutoff.toFun x ^ 2 * deriv (fun s => u s x) t) μ :=
+    ((cutoff.smooth.continuous.pow 2).mul htime_cont)
+      |>.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hpointwise : ∀ x : M,
+      cutoff.toFun x ^ 2 * ΔG (I := I) g ut.toContMDiffMap x +
+          cutoff.toFun x ^ 2 * dissipation t x ≤
+        cutoff.toFun x ^ 2 * deriv (fun s => u s x) t := by
+    intro x
+    have hmul := mul_le_mul_of_nonneg_left (hpde x) (sq_nonneg (cutoff.toFun x))
+    simpa only [mul_add] using hmul
+  have htime_le :
+      (∫ x, cutoff.toFun x ^ 2 * ΔG (I := I) g ut.toContMDiffMap x ∂μ) +
+          ∫ x, cutoff.toFun x ^ 2 * dissipation t x ∂μ ≤
+        ∫ x, cutoff.toFun x ^ 2 * deriv (fun s => u s x) t ∂μ := by
+    rw [← integral_add hlap_int hdissipation_int]
+    exact integral_mono (hlap_int.add hdissipation_int) htime_int hpointwise
+  have hgreen :=
+    green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
+      (I := I) g test.smooth ut.smooth (HasCompactSupport.of_compactSpace _)
+  change (∫ x, g.inner x
+      (gradFun (I := I) g test.toFun x)
+      (gradFun (I := I) g ut.toFun x)
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
+    -∫ x, test.toFun x * ΔG (I := I) g ut.toContMDiffMap x
+      ∂(riemannianVolumeMeasure (I := I) (M := M) g) at hgreen
+  have hgradient (f : M → ℝ) (x : M) :
+      gradientFun (I := I) g f x = gradFun (I := I) g f x := rfl
+  have htest_pointwise : ∀ x : M,
+      g.inner x
+          (gradientFun (I := I) g test.toFun x)
+          (gradientFun (I := I) g ut.toFun x) =
+        2 * cutoff.toFun x *
+          g.inner x
+            (gradientFun (I := I) g cutoff.toFun x)
+            (gradientFun (I := I) g ut.toFun x) := by
+    intro x
+    dsimp only [test]
+    rw [gradientFun_pow (I := I) g 1
+      (cutoff.smooth.mdifferentiable (by simp) x)]
+    simp only [map_smul, smul_apply, smul_eq_mul]
+    ring
+  have hlap_identity :
+      (∫ x, cutoff.toFun x ^ 2 * ΔG (I := I) g ut.toContMDiffMap x ∂μ) =
+        -2 * ∫ x, cutoff.toFun x *
+          g.inner x
+            (gradientFun (I := I) g cutoff.toFun x)
+            (gradientFun (I := I) g ut.toFun x) ∂μ := by
+    have hgreen' :
+        2 * ∫ x, cutoff.toFun x *
+            g.inner x
+              (gradientFun (I := I) g cutoff.toFun x)
+              (gradientFun (I := I) g ut.toFun x) ∂μ =
+          -∫ x, cutoff.toFun x ^ 2 * ΔG (I := I) g ut.toContMDiffMap x ∂μ := by
+      calc
+        2 * ∫ x, cutoff.toFun x *
+              g.inner x
+                (gradientFun (I := I) g cutoff.toFun x)
+                (gradientFun (I := I) g ut.toFun x) ∂μ =
+            ∫ x, 2 * (cutoff.toFun x *
+              g.inner x
+                (gradientFun (I := I) g cutoff.toFun x)
+                (gradientFun (I := I) g ut.toFun x)) ∂μ := by
+              rw [integral_const_mul]
+        _ = ∫ x, g.inner x
+              (gradientFun (I := I) g test.toFun x)
+              (gradientFun (I := I) g ut.toFun x) ∂μ := by
+              exact integral_congr_ae (ae_of_all μ fun x => by
+                simpa only [mul_assoc] using (htest_pointwise x).symm)
+        _ = -∫ x, cutoff.toFun x ^ 2 * ΔG (I := I) g ut.toContMDiffMap x ∂μ := by
+              simpa only [μ, test, ut, Energy.smoothScalarSlice_toFun,
+                hgradient] using hgreen
+    linarith
+  have hcross_integral :
+      2 * ∫ x, cutoff.toFun x *
+          g.inner x
+            (gradientFun (I := I) g cutoff.toFun x)
+            (gradientFun (I := I) g ut.toFun x) ∂μ ≤
+        (1 / 2 : ℝ) *
+            ∫ x, cutoff.toFun x ^ 2 * dissipation t x ∂μ +
+          ∫ x, error t x ∂μ := by
+    rw [← integral_const_mul, ← integral_const_mul]
+    rw [← integral_add (hdissipation_int.const_mul (1 / 2)) herror_int]
+    exact integral_mono (hcross_int.const_mul 2)
+      ((hdissipation_int.const_mul (1 / 2)).add herror_int)
+      (fun x => by simpa only [mul_assoc] using hcross x)
+  have hmass := Energy.hasDerivAt_localizedIntegral
+    (I := I) (M := M) cutoff u hu t
+  rw [hmass.deriv]
+  rw [hlap_identity] at htime_le
+  linarith
+
+end DifferentialGeometry.Analysis.Parabolic.Moser.Core
+
+end
+
+end
 
 noncomputable section
 
@@ -10,12 +314,12 @@ open scoped Manifold Topology ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -82,7 +386,7 @@ theorem rpow_subsolution
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_rpow (I := I)
-    (LeviCivita (I := I) g) g q
+    (leviCivitaConnection (I := I) g) g q
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t y) hgrad
   have hlap :
@@ -95,9 +399,9 @@ theorem rpow_subsolution
     unfold SmoothScalar.toContMDiffMap
     rw [← laplacian_levi_eq (I := I) g uqt.smooth x,
       ← laplacian_levi_eq (I := I) g ut.smooth x]
-    change laplacian (LeviCivita (I := I) g) g (fun y : M => u t y ^ q) x =
+    change laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y ^ q) x =
       q * u t x ^ (q - 1) *
-          laplacian (LeviCivita (I := I) g) g (fun y : M => u t y) x +
+          laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y) x +
         q * (q - 1) * u t x ^ (q - 2) *
           g.inner x (gradientFun (I := I) g (fun y : M => u t y) x)
             (gradientFun (I := I) g (fun y : M => u t y) x)
@@ -157,7 +461,7 @@ theorem rpow_subsolution_of_supersolution
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_rpow (I := I)
-    (LeviCivita (I := I) g) g q
+    (leviCivitaConnection (I := I) g) g q
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t y) hgrad
   have hlap :
@@ -170,9 +474,9 @@ theorem rpow_subsolution_of_supersolution
     unfold SmoothScalar.toContMDiffMap
     rw [← laplacian_levi_eq (I := I) g uqt.smooth x,
       ← laplacian_levi_eq (I := I) g ut.smooth x]
-    change laplacian (LeviCivita (I := I) g) g (fun y : M => u t y ^ q) x =
+    change laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y ^ q) x =
       q * u t x ^ (q - 1) *
-          laplacian (LeviCivita (I := I) g) g (fun y : M => u t y) x +
+          laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y) x +
         q * (q - 1) * u t x ^ (q - 2) *
           g.inner x (gradientFun (I := I) g (fun y : M => u t y) x)
             (gradientFun (I := I) g (fun y : M => u t y) x)
@@ -238,7 +542,7 @@ theorem rpow_supersolution_with_gradient_term
       (T% fun y : M => gradientFun (I := I) g ut.toFun y) x :=
     (gradG (I := I) g ut.toContMDiffMap).mdifferentiable x
   have hlap_raw := laplacian_rpow (I := I)
-    (LeviCivita (I := I) g) g q
+    (leviCivitaConnection (I := I) g) g q
     (fun y => ut.smooth.mdifferentiable (by simp) y)
     (fun y => hpos t y) hgrad
   have hlap :
@@ -251,9 +555,9 @@ theorem rpow_supersolution_with_gradient_term
     unfold SmoothScalar.toContMDiffMap
     rw [← laplacian_levi_eq (I := I) g uqt.smooth x,
       ← laplacian_levi_eq (I := I) g ut.smooth x]
-    change laplacian (LeviCivita (I := I) g) g (fun y : M => u t y ^ q) x =
+    change laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y ^ q) x =
       q * u t x ^ (q - 1) *
-          laplacian (LeviCivita (I := I) g) g (fun y : M => u t y) x +
+          laplacian (leviCivitaConnection (I := I) g) g (fun y : M => u t y) x +
         q * (q - 1) * u t x ^ (q - 2) *
           g.inner x (gradientFun (I := I) g (fun y : M => u t y) x)
             (gradientFun (I := I) g (fun y : M => u t y) x)
@@ -456,20 +760,20 @@ theorem localized_energy_positive_rpow_of_supersolution
       g.inner x
         (gradientFun (I := I) g cutoff.toFun x)
         (gradientFun (I := I) g cutoff.toFun x)
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
-      connection := fun _ => LeviCivita (I := I) g
+      connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ => by
-        simpa [LeviCivita] using
-          (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) }
+        simpa using
+          (leviCivitaConnection_isMetricCompatible (I := I) g) }
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
-    have hspace := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
-    exact (hspace.comp contMDiffOn_snd (fun p hp => hp.2)).congr (fun _ _ => rfl)
+    have hspace := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
+    exact (hspace.comp contMDiffOn_snd Set.mapsTo_snd_prod).congr (fun _ _ => rfl)
   have hgrad_joint : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M =>
         g.inner p.2
@@ -495,7 +799,7 @@ theorem localized_energy_positive_rpow_of_supersolution
       (fun p : ℝ × M => error p.1 p.2) := by
     exact ((contMDiff_const.mul (contMDiff_rpow_of_pos hu hpos q)).mul
       (hcutoff_grad.comp contMDiff_snd))
-  have hmain := localized_energy_differential_of_supersolution
+  have hmain := Moser.Core.localized_energy_differential_of_supersolution
     (I := I) (M := M) g cutoff (fun s x => u s x ^ q) dissipation error
       (contMDiff_rpow_of_pos hu hpos q) hdissipation herror t
     (fun x => by
@@ -686,19 +990,8 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
       (smoothScalarSlice (I := I) g w huHalf t)
   let c := 2 * (1 - q) / q
   let e := 2 * q / (1 - q)
-  let negMass : ℝ → ℝ := fun t => -mass t
-  have hmass_smooth : ContDiff ℝ ∞ mass := by
-    simpa only [mass] using
-      contDiff_localizedL2Mass (I := I) (M := M) cutoff w huHalf
-  have hnegMass_smooth : ContDiff ℝ ∞ negMass := by
-    exact hmass_smooth.neg
-  have hdnegMass_cont : ContinuousOn (deriv negMass) (Icc a b) :=
-    (hnegMass_smooth.continuous_deriv (by simp)).continuousOn
-  have hnegMass_deriv : ∀ t ∈ Icc a b, HasDerivAt negMass (deriv negMass t) t := by
-    intro t _
-    exact (hnegMass_smooth.differentiable (by simp) t).hasDerivAt
-  have hweight_cont : ContinuousOn weight (Icc a b) :=
-    fun t ht => (hweight t ht).continuousAt.continuousWithinAt
+  have hmass_smooth : ContDiff ℝ ∞ mass :=
+    contDiff_localizedL2Mass (I := I) (M := M) cutoff w huHalf
   have hdirichlet_cont : ContinuousOn dirichlet (Icc a b) := by
     simpa only [dirichlet] using
       (contDiff_localizedDirichletEnergy (I := I) (M := M) cutoff w huHalf)
@@ -707,13 +1000,6 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
     simpa only [error] using
       (contDiff_cutoffGradientError (I := I) (M := M) cutoff w huHalf)
         |>.continuous.continuousOn
-  have hdissipation : ContinuousOn (fun t => weight t * (c * dirichlet t))
-      (Icc a b) :=
-    hweight_cont.mul (continuousOn_const.mul hdirichlet_cont)
-  have hrhs : ContinuousOn
-      (fun t => dweight t * negMass t + weight t * (e * error t)) (Icc a b) :=
-    (hdweight.mul hnegMass_smooth.continuous.continuousOn).add
-      (hweight_cont.mul (continuousOn_const.mul herror_cont))
   have hmass_eq : mass = fun t =>
       localizedIntegral (I := I) (M := M) cutoff
         (smoothScalarSlice (I := I) g (fun s x => u s x ^ q)
@@ -725,46 +1011,17 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
       ∫ x, cutoff.toFun x ^ 2 * u t x ^ q
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)
     exact localizedL2Mass_rpow_half (I := I) (M := M) g cutoff u hu hpos q t
-  have hpointwise : ∀ t ∈ Icc a b,
-      dweight t * negMass t + weight t * deriv negMass t +
-          weight t * (c * dirichlet t) ≤
-        dweight t * negMass t + weight t * (e * error t) := by
-    intro t ht
-    have hdiff := caccioppoli_positive_rpow_of_supersolution
-      (I := I) (M := M) g cutoff u hu hpos hq_pos hq_one t (hpde t ht)
-    have hderiv_eq := congrArg (fun f : ℝ → ℝ => deriv f t) hmass_eq
-    change deriv mass t =
-      deriv
-        (fun s => localizedIntegral (I := I) (M := M) cutoff
-          (smoothScalarSlice (I := I) g (fun r x => u r x ^ q)
-            (contMDiff_rpow_of_pos hu hpos q) s)) t at hderiv_eq
-    change c * dirichlet t ≤
-      deriv
-          (fun s => localizedIntegral (I := I) (M := M) cutoff
-            (smoothScalarSlice (I := I) g (fun r x => u r x ^ q)
-              (contMDiff_rpow_of_pos hu hpos q) s)) t + e * error t at hdiff
-    have hdiff' : c * dirichlet t ≤ deriv mass t + e * error t := by
-      rw [hderiv_eq]
-      exact hdiff
-    have hneg_deriv : deriv negMass t = -deriv mass t := by
-      have h := ((hmass_smooth.differentiable (by simp) t).hasDerivAt.neg).deriv
-      change deriv (-mass) t = -deriv mass t
-      exact h
-    have hbase : deriv negMass t + c * dirichlet t ≤ e * error t := by
-      rw [hneg_deriv]
-      linarith
-    have hmul := mul_le_mul_of_nonneg_left hbase (hweight_nonneg t ht)
-    ring_nf at hmul ⊢
-    linarith
-  have hresult := weight_mul_energy_inequality
-    hab hdweight hweight hdnegMass_cont hnegMass_deriv hdissipation hrhs hpointwise
-  simp only [negMass, mass, dirichlet, error, c, e, w,
-    mul_neg, sub_neg_eq_add] at hresult
-  convert hresult using 1
-  · ring
-  · apply intervalIntegral.integral_congr
-    intro t _
-    ring
+  change weight a * mass a - weight b * mass b +
+      (∫ t in a..b, weight t * (c * dirichlet t)) ≤
+    ∫ t in a..b, (-dweight t) * mass t + weight t * (e * error t)
+  refine DifferentialGeometry.Analysis.Parabolic.Moser.Core.weighted_energy_inequality
+    hab hdweight hweight hweight_nonneg (hmass_smooth.of_le (by simp))
+    (continuousOn_const.mul hdirichlet_cont)
+    (continuousOn_const.mul herror_cont) ?_
+  intro t ht
+  rw [hmass_eq]
+  exact caccioppoli_positive_rpow_of_supersolution
+    (I := I) (M := M) g cutoff u hu hpos hq_pos hq_one t (hpde t ht)
 
 theorem backward_caccioppoli_inner_energy_positive_rpow_of_supersolution
     (g : SmoothRiemannianMetric I M)

@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ChartRamp
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.TwoPieceSplicing
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
+public import DifferentialGeometry.Topology.Manifold.CurveConnectivity
+public import DifferentialGeometry.Topology.Manifold.CurveSplice
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -20,14 +24,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem exists_lC1_join
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T a c b : Real) (hac : a < c) (hcb : c < b)
-    (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (a c b : Real) (hac : a < c) (hcb : c < b)
     (alpha beta : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha
       (Icc a c))
@@ -37,24 +40,17 @@ theorem exists_lC1_join
     ∃ gamma : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 gamma ∧
         gamma a = alpha a ∧ gamma b = beta b := by
-  obtain ⟨eta, m, t, p, w, heta0, heta1, htmono, ht0, htlast,
-      _hcnode, hsrc, hrep⟩ :=
-    exists_chartH1_join (I := I) a c b hac hcb alpha beta
-      halpha hbeta hnode
-  obtain ⟨delta, _u, hdelta, hdelta0, hdeltab, _hsrcDelta,
-      _hrepDelta, _hu, _huniform, _hdeltaAct⟩ :=
-    lAction_c1_dense (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩
-      T a b t htmono ht0 htlast p eta w hsrc hrep hreg
-  refine ⟨delta 0, hdelta 0, ?_, ?_⟩
-  · exact (hdelta0 0).trans (heta0 ⟨le_rfl, hac.le⟩)
-  · exact (hdeltab 0).trans (heta1 ⟨hcb.le, le_rfl⟩)
+  have _ : IsSolutionOn (I := I) S D := hS
+  let _ : I.Boundaryless := inferInstance
+  exact DifferentialGeometry.exists_contMDiffOn_join (I := I) (M := M)
+    (α := alpha) (β := beta) (a := a) (c := c) (b := b)
+    hac hcb halpha hbeta hnode
 
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem exists_lC1_move
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x : M) (b : Real) (hb : 0 < b)
-    (hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (x : M) (b : Real) (hb : 0 < b)
     (p : M) {K : Set E} (hK : Convex Real K)
     (hKtar : K ⊆ (extChartAt I p).target) {q q0 : E}
     (hq : q ∈ K) (hq0 : q0 ∈ K)
@@ -65,60 +61,45 @@ theorem exists_lC1_move
     ∃ gamma : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 gamma ∧
         gamma 0 = x ∧ gamma b = (extChartAt I p).symm q0 := by
-  let c : Real := b / 2
-  let L : Real := b - c
-  have hc : 0 < c := half_pos hb
-  have hcb : c < b := half_lt_self hb
-  have hL : 0 < L := sub_pos.mpr hcb
-  let alpha0 : Real → M := fun s ↦ alpha ((b / c) * s)
-  let z : Real → E := fun s ↦ q + ((s - c) / L) • (q0 - q)
-  let beta : Real → M := fun s ↦ (extChartAt I p).symm (z s)
-  have halpha0 : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha0
-      (Icc (0 : Real) c) := by
-    exact (halpha.comp
-      (contDiff_const.mul contDiff_id).contMDiff).contMDiffOn
-  have hz : ContMDiff (modelWithCornersSelf Real Real)
-      (modelWithCornersSelf Real E) 1 z := by
-    exact (contDiff_const.add
-      (((contDiff_id.sub contDiff_const).div_const L).smul
-        contDiff_const)).contMDiff
-  have hzK : MapsTo z (Icc c b) K := by
-    intro s hs
-    let r : Real := (s - c) / L
-    have hr : r ∈ Icc (0 : Real) 1 := by
-      exact ⟨div_nonneg (sub_nonneg.mpr hs.1) hL.le,
-        (div_le_one hL).2 (by simpa only [L] using sub_le_sub_right hs.2 c)⟩
-    simpa only [z, r, AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add,
-      add_comm] using hK.lineMap_mem hq hq0 hr
-  have hbeta : ContMDiffOn (modelWithCornersSelf Real Real) I 1 beta
-      (Icc c b) := by
-    exact (contMDiffOn_extChartAt_symm (I := I) (n := 1) p).comp
-      hz.contMDiffOn (fun s hs ↦ hKtar (hzK hs))
-  have halpha0c : alpha0 c = (extChartAt I p).symm q := by
-    change alpha ((b / c) * c) = (extChartAt I p).symm q
-    rw [div_mul_cancel₀ b hc.ne']
-    exact hend
-  have hbetac : beta c = (extChartAt I p).symm q := by
-    change (extChartAt I p).symm (q + ((c - c) / L) • (q0 - q)) = _
-    simp only [sub_self, zero_div, zero_smul, add_zero]
-  have hbetab : beta b = (extChartAt I p).symm q0 := by
-    change (extChartAt I p).symm (q + ((b - c) / L) • (q0 - q)) = _
-    rw [show b - c = L by rfl, div_self hL.ne', one_smul]
-    congr 1
-    abel
-  obtain ⟨gamma, hgamma, hgamma0, hgammab⟩ :=
-    exists_lC1_join (I := I) S hS T 0 c b hc hcb hreg
-      alpha0 beta halpha0 hbeta (halpha0c.trans hbetac.symm)
-  refine ⟨gamma, hgamma, ?_, ?_⟩
-  · rw [hgamma0]
-    change alpha ((b / c) * 0) = x
+  have _ : IsSolutionOn (I := I) S D := hS
+  let R : Set M := {y : M | ∃ γ : Real → M,
+    ContMDiff (modelWithCornersSelf Real Real) I 1 γ ∧ γ 0 = x ∧ γ 1 = y}
+  have hRclopen : IsClopen R :=
+    ⟨DifferentialGeometry.isClosed_setOf_exists_contMDiff_curve (I := I) (x := x),
+      DifferentialGeometry.isOpen_setOf_exists_contMDiff_curve (I := I) (x := x)⟩
+  let alpha1 : Real → M := fun t => alpha (b * t)
+  have halpha1 : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha1 := by
+    exact halpha.comp (contDiff_const.mul contDiff_id).contMDiff
+  have halpha10 : alpha1 0 = x := by
+    change alpha (b * 0) = x
     rw [mul_zero, hstart]
-  · exact hgammab.trans hbetab
+  have halpha11 : alpha1 1 = (extChartAt I p).symm q := by
+    change alpha (b * 1) = (extChartAt I p).symm q
+    rw [mul_one, hend]
+  have hqR : (extChartAt I p).symm q ∈ R :=
+    ⟨alpha1, halpha1, halpha10, halpha11⟩
+  let S : Set M := (extChartAt I p).symm '' K
+  have hSpre : IsPreconnected S :=
+    hK.isPreconnected.image _ ((continuousOn_extChartAt_symm (I := I) p).mono hKtar)
+  have hSR : (S ∩ R).Nonempty :=
+    ⟨(extChartAt I p).symm q, ⟨⟨q, hq, rfl⟩, hqR⟩⟩
+  have hSsub : S ⊆ R := hSpre.subset_isClopen hRclopen hSR
+  have hq0R : (extChartAt I p).symm q0 ∈ R := hSsub ⟨q0, hq0, rfl⟩
+  obtain ⟨gamma, hgamma, hgamma0, hgamma1⟩ := hq0R
+  let delta : Real → M := fun t => gamma (t / b)
+  refine ⟨delta, ?_, ?_, ?_⟩
+  · exact hgamma.comp (by
+      rw [contMDiff_iff_contDiff]
+      fun_prop)
+  · change gamma (0 / b) = x
+    rw [zero_div, hgamma0]
+  · change gamma (b / b) = (extChartAt I p).symm q0
+    rw [div_self hb.ne', hgamma1]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 theorem lCost_zero_no_curve
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (x y : M) (b : Real) (hb : 0 < b)
     (hno : ¬ ∃ alpha : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
@@ -139,9 +120,8 @@ theorem lCost_zero_no_curve
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem lNoCurve_nhds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x : M) (b : Real) (hb : 0 < b)
-    (hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    (x : M) (b : Real) (hb : 0 < b)
     (p : M) {q0 : E} (hq0 : q0 ∈ (extChartAt I p).target)
     (hno : ¬ ∃ alpha : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
@@ -150,23 +130,48 @@ theorem lNoCurve_nhds
       ¬ ∃ alpha : Real → M,
         ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
           alpha 0 = x ∧ alpha b = (extChartAt I p).symm q := by
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1
-    (isOpen_extChartAt_target (I := I) p) q0 hq0
+  have _ : IsSolutionOn (I := I) S D := hS
+  let R : Set M := {y : M | ∃ γ : Real → M,
+    ContMDiff (modelWithCornersSelf Real Real) I 1 γ ∧ γ 0 = x ∧ γ 1 = y}
+  have hRclosed : IsClosed R :=
+    DifferentialGeometry.isClosed_setOf_exists_contMDiff_curve (I := I) (x := x)
+  have hq0notR : (extChartAt I p).symm q0 ∉ R := by
+    rintro ⟨gamma, hgamma, hgamma0, hgamma1⟩
+    apply hno
+    refine ⟨fun t => gamma (t / b), ?_, ?_, ?_⟩
+    · exact hgamma.comp (by
+        rw [contMDiff_iff_contDiff]
+        fun_prop)
+    · change gamma (0 / b) = x
+      rw [zero_div, hgamma0]
+    · change gamma (b / b) = (extChartAt I p).symm q0
+      rw [div_self hb.ne', hgamma1]
+  have hOopen : IsOpen ((extChartAt I p).target ∩
+      (extChartAt I p).symm ⁻¹' Rᶜ) :=
+    (continuousOn_extChartAt_symm (I := I) p).isOpen_inter_preimage
+      (isOpen_extChartAt_target (I := I) p) hRclosed.isOpen_compl
+  have hq0O : q0 ∈ (extChartAt I p).target ∩ (extChartAt I p).symm ⁻¹' Rᶜ :=
+    ⟨hq0, hq0notR⟩
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hOopen q0 hq0O
   refine ⟨ε, hε, ?_⟩
   intro q hq hreach
-  obtain ⟨alpha, halpha, hstart, hend⟩ := hreach
-  obtain ⟨gamma, hgamma, hgamma0, hgammab⟩ :=
-    exists_lC1_move (I := I) S hS T x b hb hreg p
-      (convex_ball q0 ε) hball hq (Metric.mem_ball_self hε)
-      alpha halpha hstart hend
-  exact hno ⟨gamma, hgamma, hgamma0, hgammab⟩
+  have hqO : q ∈ (extChartAt I p).target ∩ (extChartAt I p).symm ⁻¹' Rᶜ :=
+    hball hq
+  have hqnotR : (extChartAt I p).symm q ∉ R := hqO.2
+  apply hqnotR
+  obtain ⟨gamma, hgamma, hgamma0, hgammab⟩ := hreach
+  refine ⟨fun t => gamma (b * t), ?_, ?_, ?_⟩
+  · exact hgamma.comp (contDiff_const.mul contDiff_id).contMDiff
+  · change gamma (b * 0) = x
+    rw [mul_zero, hgamma0]
+  · change gamma (b * 1) = (extChartAt I p).symm q
+    rw [mul_one, hgammab]
 
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem lCost_zero_lip
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (b : Real) (hb : 0 < b)
-    (hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular)
     (p : M) {q0 : E} (hq0 : q0 ∈ (extChartAt I p).target)
     (hno : ¬ ∃ alpha : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
@@ -175,7 +180,7 @@ theorem lCost_zero_lip
       (fun q ↦ lCost S T x ((extChartAt I p).symm q) (b ^ 2))
       (Metric.ball q0 ε) := by
   obtain ⟨ε, hε, hnoBall⟩ :=
-    lNoCurve_nhds (I := I) S hS T x b hb hreg p hq0 hno
+    lNoCurve_nhds (I := I) S hS x b hb p hq0 hno
   refine ⟨ε, hε, (LipschitzOnWith.zero_iff _).2 ?_⟩
   intro q hq r hr
   rw [lCost_zero_no_curve (I := I) S T x
@@ -183,6 +188,6 @@ theorem lCost_zero_lip
     lCost_zero_no_curve (I := I) S T x
       ((extChartAt I p).symm r) b hb (hnoBall r hr)]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -1,23 +1,28 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
+module
 
-/-!
-# Geometric decompositions from good Seifert blocks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-Boundary incompressibility is reindexed through the ports. Interior geometries transport through
-component and unfilled-block diffeomorphisms, without metric matching along seam tori.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace BlockedPresentation
 
@@ -38,7 +43,7 @@ theorem pieceBoundaryTori_incompressible_of_isGood (B : BlockedPresentation W)
   exact hB i r x
 
 theorem incompressible_of_isGood {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood) :
+    (B : BlockedPresentation (Geometrization.carrier Q)) (hB : B.IsGood) :
     B.base.toTorusDecomposition.reconstructionAtlas.Incompressible
       B.base.toTorusDecomposition.reconstruction :=
   B.base.incompressible_toTorusDecomposition_of_ports
@@ -50,7 +55,7 @@ def componentInteriorDiffeomorph (C : CompactCarrier.{u}) (D : C.Components)
     (i : Fin D.count) :
     (componentCarrier C D i).pieceInterior ⊤ ≃ₘ⟮(componentCarrier C D i).model, C.model⟯
       C.pieceInterior (D.piece i) :=
-  pieceInteriorCongr (topOpensDiffeomorph (I := C.model) (D.piece i))
+  pieceInteriorCongr (Manifold.topOpensDiffeomorph (I := C.model) (D.piece i))
 
 def transportInteriorGeometry {C : CompactCarrier.{u}} {D : CompactCarrier.{v}}
     {U : TopologicalSpace.Opens C.Carrier} {V : TopologicalSpace.Opens D.Carrier}
@@ -61,8 +66,8 @@ def transportInteriorGeometry {C : CompactCarrier.{u}} {D : CompactCarrier.{v}}
   exact interiorGeometryOfDiffeomorph g C U
     (e.trans (Manifold.interiorAtlasDiffeomorph D.model ∞))
 
-def geometricDecomposition_of_blockGeometry {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
+def geometricDecompositionOfBlockGeometry {Q : ConnectedClosedOrientedManifold.{u} 3}
+    (B : BlockedPresentation (Geometrization.carrier Q)) (hB : B.IsGood)
     (G : ∀ i, (componentCarrier B.base.cutCarrier B.base.components i).InteriorGeometry ⊤) :
     GeometricDecomposition Q :=
   B.base.toTorusDecomposition.toGeometricDecomposition (B.incompressible_of_isGood hB)
@@ -109,7 +114,7 @@ theorem interiorImage_eq_interior_of_pairing_count_zero (T : TorusPresentation W
 
 end TorusPresentation
 
-private theorem unionGeometry_piece_eq_top_of_count_one (C : CompactCarrier.{u})
+theorem unionGeometry_piece_eq_top_of_count_one (C : CompactCarrier.{u})
     (D : C.Components) (h : D.count = 1) (i : Fin D.count) : D.piece i = ⊤ := by
   apply TopologicalSpace.Opens.ext
   apply Set.eq_univ_of_forall
@@ -121,7 +126,7 @@ private theorem unionGeometry_piece_eq_top_of_count_one (C : CompactCarrier.{u})
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 def unfilledInteriorDiffeomorph (B : SeifertBlock W d) (h : d.fillingCount = 0) :
     B.presentation.cutCarrier.pieceInterior (B.presentation.components.piece (B.piece none))
@@ -152,14 +157,14 @@ namespace BlockedPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-private theorem unionGeometry_no_ownedSide (B : BlockedPresentation (NoCuts.carrier Q))
+private theorem unionGeometry_no_ownedSide (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     (s : B.base.OwnedSide i) : False := by
   have hc : (B.block i).presentation.externalCount = 0 :=
     (B.block i).externalCount_eq.trans h
   exact Fin.elim0 (hc ▸ (B.port i).symm s)
 
-private theorem unionGeometry_no_block (B : BlockedPresentation (NoCuts.carrier Q))
+private theorem unionGeometry_no_block (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     {x : B.base.cutCarrier.Carrier} (hx : x ∈ B.base.components.piece i)
     (j : Fin B.base.pairing.count) : x ∉ B.base.pairing.gluing.block j := by
@@ -174,7 +179,7 @@ private theorem unionGeometry_no_block (B : BlockedPresentation (NoCuts.carrier 
       exact (B.base.components.disjoint hn).le_bot ⟨B.base.right_owned j hb, hx⟩
     exact unionGeometry_no_ownedSide B i h ⟨.inr (.inl j), he⟩
 
-private theorem unionGeometry_saturated_piece (B : BlockedPresentation (NoCuts.carrier Q))
+private theorem unionGeometry_saturated_piece (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     {x y : B.base.cutCarrier.Carrier} (hx : x ∈ B.base.components.piece i)
     (he : B.base.cutMap x = B.base.cutMap y) : y ∈ B.base.components.piece i := by
@@ -182,7 +187,7 @@ private theorem unionGeometry_saturated_piece (B : BlockedPresentation (NoCuts.c
   · exact he ▸ hx
   · exact False.elim (unionGeometry_no_block B i h hx j hj)
 
-theorem unique_block_of_ports_eq_zero (B : BlockedPresentation (NoCuts.carrier Q))
+theorem unique_block_of_ports_eq_zero (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0) :
     B.base.components.count = 1 ∧ B.base.pairing.count = 0 := by
   let S : Set B.base.cutCarrier.Carrier := B.base.components.piece i
@@ -229,4 +234,4 @@ theorem unique_block_of_ports_eq_zero (B : BlockedPresentation (NoCuts.carrier Q
 
 end BlockedPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

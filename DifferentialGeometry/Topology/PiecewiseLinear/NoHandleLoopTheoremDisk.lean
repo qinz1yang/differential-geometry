@@ -3,14 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.SeparatorLocation
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceEulerChar
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePiecePushOff
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeHandlePieces
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeSurfaceTransfer
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePiecePushOff
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeHandlePieces
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeSurfaceTransfer
+
+public section
 
 open Set Topology
 

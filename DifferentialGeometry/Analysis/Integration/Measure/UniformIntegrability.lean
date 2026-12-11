@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Regular
+module
+
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Regular
+
+public section
 
 open Metric Set
 
@@ -17,12 +21,12 @@ private theorem integral_norm_small_sets {X F : Type*} [MeasurableSpace X]
   have hδpos : 0 < min δ 1 := lt_min hδ (by norm_num)
   have hδtop : min δ 1 < ⊤ := lt_of_le_of_lt (min_le_right _ _) (by simp)
   refine ⟨(min δ 1).toReal, ENNReal.toReal_pos hδpos.ne' hδtop.ne, fun s hs hμs => ?_⟩
-  have h := hbound s hs (hμs.trans (by
+  have h := hbound s hs.nullMeasurableSet (hμs.trans (by
     rw [ENNReal.ofReal_toReal hδtop.ne]
     exact min_le_left _ _))
-  rw [eLpNorm_indicator_eq_eLpNorm_restrict hs,
-    eLpNorm_one_eq_lintegral_enorm hf.aestronglyMeasurable.restrict,
-    ← ofReal_integral_norm_eq_lintegral_enorm hf.integrableOn] at h
+  rw [eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet,
+    eLpNorm_one_eq_lintegral_eNorm hf.aestronglyMeasurable.restrict,
+    ← ofReal_integral_norm_eq_lintegral_eNorm hf.integrableOn] at h
   exact (ENNReal.ofReal_le_ofReal_iff (half_pos hε).le).mp h |>.trans_lt (half_lt_self hε)
 
 theorem IntegrableOn.exists_pos_integral_norm_closedBall_lt {X F : Type*} [NormedAddCommGroup X]

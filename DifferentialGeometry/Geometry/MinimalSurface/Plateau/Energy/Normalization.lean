@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.LoopSpace.DiskAutomorphism
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ConformalReparametrization
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Composition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Orientation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Orientation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ConformalReparametrization
+public import DifferentialGeometry.Topology.LoopSpace.DiskAutomorphism
+public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Reparametrization
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Composition
+
+public section
 
 noncomputable section
 
@@ -161,7 +164,7 @@ theorem exists_three_point_normalized_disk_energy_eq
     (hu : u ∈ weaklyMonotoneDiskCompetitors g γ)
     {p q : ℝ} (hp : 0 < p) (hpq : p < q) (hq : q < 1) :
     ∃ v : C(closedDisk, M), ∃ τ : C(loopCircle, loopCircle),
-      v ∈ weaklyMonotoneDiskCompetitors g γ ∧ IsWeaklyMonotoneOnce τ ∧
+      v ∈ weaklyMonotoneDiskCompetitors g γ ∧ DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ ∧
       diskTrace v = γ.comp τ ∧ τ 0 = 0 ∧
       τ (p : loopCircle) = (p : loopCircle) ∧ τ (q : loopCircle) = (q : loopCircle) ∧
       riemannianDiskEnergy g v = riemannianDiskEnergy g u := by
@@ -175,7 +178,7 @@ theorem exists_three_point_normalized_disk_energy_eq
   obtain ⟨h, hh, _, hδ⟩ := exists_continuous_circleDeg1Lift_diskAutomorphismBoundary a η ha hη
   obtain ⟨k, hk, hklift⟩ := CircleDeg1Lift.exists_continuous_lift_comp
     (δ := ⟨δ, δ.continuous⟩) f h hf hh hflift hδ
-  have hτ : IsWeaklyMonotoneOnce τ :=
+  have hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ :=
     ⟨k, hk, hklift, Or.inl ⟨k.monotone, k.map_add_one⟩⟩
   have hw : diskTrace w = γ.comp τ := by
     rw [diskTrace_comp_of_map_boundary v ⟨φ, φ.continuous⟩ ⟨δ, δ.continuous⟩
@@ -189,7 +192,7 @@ theorem exists_three_point_normalized_disk_sequence_energy_eq
     {p q : ℝ} (hp : 0 < p) (hpq : p < q) (hq : q < 1) :
     ∃ v : ℕ → C(closedDisk, M), ∃ τ : ℕ → C(loopCircle, loopCircle),
       (∀ n, v n ∈ weaklyMonotoneDiskCompetitors g γ) ∧
-      (∀ n, IsWeaklyMonotoneOnce (τ n)) ∧
+      (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ n)) ∧
       (∀ n, diskTrace (v n) = γ.comp (τ n)) ∧
       (∀ n, τ n 0 = 0) ∧
       (∀ n, τ n (p : loopCircle) = (p : loopCircle)) ∧
@@ -206,7 +209,7 @@ theorem exists_three_point_normalized_disk_energy_minimizing_sequence
     {p q : ℝ} (hp : 0 < p) (hpq : p < q) (hq : q < 1) :
     ∃ u : ℕ → C(closedDisk, M), ∃ σ : ℕ → C(loopCircle, loopCircle),
       (∀ n, u n ∈ weaklyMonotoneDiskCompetitors g γ) ∧
-      (∀ n, IsWeaklyMonotoneOnce (σ n)) ∧
+      (∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (σ n)) ∧
       (∀ n, diskTrace (u n) = γ.comp (σ n)) ∧
       (∀ n, σ n 0 = 0) ∧
       (∀ n, σ n (p : loopCircle) = (p : loopCircle)) ∧

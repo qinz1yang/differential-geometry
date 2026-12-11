@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Data.Finset.Lattice.Fold
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Data.Finset.Lattice.Fold
+public import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
+
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold
@@ -69,7 +73,7 @@ theorem exists_uniform_localFlow_of_compact
     intro z hz
     obtain ⟨i, hi, hzi⟩ := hselect z.1 hz.1
     refine ⟨V i ×ˢ univ, (hV i).prod isOpen_univ, ⟨hzi, mem_univ _⟩, ?_⟩
-    apply ((hF i).mono (fun q hq ↦ ⟨hq.2.1, htime i hi hq.1.2⟩)).congr
+    apply ((hF i).mono (fun q hq ↦ by exact ⟨hq.2.1, htime i hi hq.1.2⟩)).congr
     intro q hq
     exact hΦeq i hi q.1 hq.2.1 q.2 hq.1.2
   refine ⟨ε, hε, U, hU, hs, Φ, ?_, hsmooth, ?_, ?_⟩

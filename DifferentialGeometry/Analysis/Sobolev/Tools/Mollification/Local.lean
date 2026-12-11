@@ -1,4 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+public section
+
+section CommutationBody
 
 noncomputable section
 
@@ -11,7 +18,7 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-theorem convolution_fderiv_eq_convolution_weakPartial_of_support
+theorem convolution_fderiv_eq_convolution_weak_partial_of_support
     {u g : E → ℝ} {i : Fin d} {Ω : Set E}
     (hweak : DeGiorgi.HasWeakPartialDeriv i g u Ω)
     {φ : E → ℝ} (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
@@ -96,6 +103,23 @@ theorem convolution_fderiv_eq_convolution_weakPartial_of_support
             smul_eq_mul, mul_comm] using
             (MeasureTheory.convolution_lsmul_swap (f := φ) (g := g) (x := x) (μ := volume)).symm
 
+
+end DifferentialGeometry.Analysis.Sobolev
+end
+end CommutationBody
+
+
+noncomputable section
+
+open MeasureTheory Metric Filter Topology Set Function
+open scoped ENNReal NNReal Convolution Pointwise BigOperators
+
+namespace DifferentialGeometry.Analysis.Sobolev
+
+variable {d : ℕ}
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
 theorem mollifyEps_partial_eq_mollifyEps_weakPartial_of_closedBall_subset
     {ε : ℝ} (hε : 0 < ε)
     {u g : E → ℝ} {j : Fin d} {Ω : Set E}
@@ -154,7 +178,7 @@ theorem mollifyEps_partial_eq_mollifyEps_weakPartial_of_closedBall_subset
   have hη_smooth' : ContDiff ℝ (⊤ : ℕ∞) (mollifierEps (d := d) hε) :=
     mollifierEps_smooth hε
   have h_ibp :=
-    convolution_fderiv_eq_convolution_weakPartial_of_support
+    convolution_fderiv_eq_convolution_weak_partial_of_support
       (d := d) (i := j) (g := g) (u := u) hweak hη_smooth' hη_compact x (fun y hy => by
       apply hball
       rw [mem_closedBall, dist_eq_norm]
@@ -163,7 +187,6 @@ theorem mollifyEps_partial_eq_mollifyEps_weakPartial_of_closedBall_subset
       simpa only [norm_sub_rev] using h)
   rw [h_ibp]
   rfl
-
 
 theorem mollifyEps_second_partial_eq_mollifyEps_weakPartial_on
     {ε : ℝ} (hε : 0 < ε)

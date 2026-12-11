@@ -1,6 +1,10 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic
+
+public section
 
 section
 
@@ -44,6 +48,5 @@ theorem TotallyBounded.exists_uniform_finite_image_cover
     _ = ε := ENNReal.mul_div_cancel hDpos.ne' ENNReal.coe_ne_top
 
 end EMetric
-
 
 end

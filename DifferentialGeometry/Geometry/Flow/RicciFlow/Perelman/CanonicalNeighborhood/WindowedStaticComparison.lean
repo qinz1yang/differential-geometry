@@ -1,18 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticRescalingComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedScalarComparison
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.StaticRescalingComparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedScalarComparison
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -20,8 +26,12 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 private theorem static_rescaling_weight_bound {K q c delta : ℝ} (hK : 1 ≤ K)
     (hq : K⁻¹ ≤ q) (hc0 : 0 ≤ c) (hc : c ≤ 2 * K) (hdelta : 0 ≤ delta)
@@ -52,12 +62,31 @@ private theorem static_rescaling_weight_bound {K q c delta : ℝ} (hK : 1 ≤ K)
         (mul_le_mul_of_nonneg_right hratio (Real.sqrt_nonneg _))
     _ = _ := by ring
 
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+
+open DifferentialGeometry.Geometry.Neck
+
 theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_of_curvature_bounds
     {delta kappa K : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t) (hK : 1 ≤ K)
+    (W : WindowedModelWitness delta kappa S D x t) (hK : 1 ≤ K)
     (hsmall : 486 * K * (1 + 3 * K) * delta ≤ 1)
     {y : W.model.M}
-    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+    (hy : y ∈ riemannianClosedBallOf (W.model.S.metric 0)
       W.model.basepoint (modelRadius delta))
     (hq : K⁻¹ ≤ W.model.S.scalar 0 y ∧ W.model.S.scalar 0 y ≤ K)
     (hrm : W.model.rmNormSq 0 y ≤ K ^ 2)
@@ -67,18 +96,18 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
           243 * K * (1 + 3 * K) * delta ∧
       (2 * K)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
       S.scalar t (W.embedding y) ≤ (2 * K) * S.scalar t x ∧
-      Nonempty (MetricComparisonOn
-        (fun _ => scaleMetric (W.model.S.scalar 0 y) hq0 (W.model.S.base.metric 0))
-        (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t)) W.embedding
-        (riemannianClosedBallOf (W.model.S.base.metric 0)
+      Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
+        (fun _ => scaleMetric (W.model.S.scalar 0 y) hq0 (W.model.S.metric 0))
+        (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.metric t)) W.embedding
+        (riemannianClosedBallOf (W.model.S.metric 0)
           W.model.basepoint (modelRadius delta)) {0} n
         ((2 * K * K ^ (n + 2) +
           243 * (1 + 3 * K) * K * Real.sqrt 3) * delta)) := by
   have hK0 : 0 < K := zero_lt_one.trans_le hK
   have hfactor : (4 : ℝ) ≤ K * (1 + 3 * K) := by
-    nlinarith [sq_nonneg (K - 1)]
+    nlinarith only [hK, sq_nonneg (K - 1)]
   have hscaled := mul_le_mul_of_nonneg_right hfactor W.eps_pos.le
-  have hdelta : delta ≤ 1 / 4 := by nlinarith [hsmall]
+  have hdelta : delta ≤ 1 / 4 := by nlinarith only [hsmall, hscaled]
   have hq0 : 0 < W.model.S.scalar 0 y := (inv_pos.mpr hK0).trans_le hq.1
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
@@ -87,7 +116,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
   have hnorm : metricScalarAt (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
       (W.embedding y) = c := by
     simp only [rescaledMetric, parabolicTime, zero_div, add_zero, metricScalarAt_scaleMetric,
-      SolutionOn.scalar, SolutionFamily.scalar]
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
     change (S.scalar t x)⁻¹ * S.scalar t (W.embedding y) = c
     dsimp only [c]
     rw [div_eq_mul_inv, mul_comm]
@@ -96,7 +125,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3) hK0.le)
   norm_num only [Nat.cast_ofNat, Nat.cast_pow, Nat.cast_mul, Nat.cast_add] at hcoef
   have hnear : |c - W.model.S.scalar 0 y| ≤ 243 * (1 + 3 * K) * delta := by
-    exact hcomp.trans (by nlinarith [hcoef])
+    exact hcomp.trans (by nlinarith only [hcoef])
   have hprod : 1 ≤ K * W.model.S.scalar 0 y := by
     have hh := mul_le_mul_of_nonneg_left hq.1 hK0.le
     rwa [mul_inv_cancel₀ hK0.ne'] at hh
@@ -115,12 +144,12 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
       _ = _ := by ring
   have hden : 0 < S.scalar t x * W.model.S.scalar 0 y := mul_pos W.scalar_pos hq0
   have hhalf : |S.scalar t (W.embedding y) / (S.scalar t x * W.model.S.scalar 0 y) - 1| ≤
-      1 / 2 := hratio.trans (by nlinarith [hsmall])
+      1 / 2 := hratio.trans (by nlinarith only [hsmall])
   have habs := abs_le.mp hhalf
   have hlo : (1 : ℝ) / 2 ≤ S.scalar t (W.embedding y) /
-      (S.scalar t x * W.model.S.scalar 0 y) := by linarith
+      (S.scalar t x * W.model.S.scalar 0 y) := by linarith only [habs.1]
   have hhi : S.scalar t (W.embedding y) / (S.scalar t x * W.model.S.scalar 0 y) ≤ 2 := by
-    linarith
+    linarith only [habs.2]
   have hlower := (le_div_iff₀ hden).mp hlo
   have hupper := (div_le_iff₀ hden).mp hhi
   have hmodelLower := mul_le_mul_of_nonneg_left hq.1 W.scalar_pos.le
@@ -129,21 +158,23 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
   rw [hinv] at hmodelLower
   have hsource : (2 * K)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧
       S.scalar t (W.embedding y) ≤ (2 * K) * S.scalar t x := by
-    constructor <;> nlinarith
+    constructor
+    · nlinarith only [hlower, hmodelLower]
+    · nlinarith only [hupper, hmodelUpper]
   have hR : 0 < S.scalar t (W.embedding y) :=
     (mul_pos (inv_pos.mpr (mul_pos (by norm_num) hK0)) W.scalar_pos).trans_le hsource.1
   have hc : 0 < c := div_pos hR W.scalar_pos
   have hcupper : c ≤ 2 * K := (div_le_iff₀ W.scalar_pos).mpr hsource.2
-  let C := W.comparison.mono (subset_refl _) hn le_rfl
+  let C := (W.comparison).mono (subset_refl _) hn le_rfl
   let C' := C.staticRescale
     (delta := (2 * K * K ^ (n + 2) + 243 * (1 + 3 * K) * K * Real.sqrt 3) * delta)
     ht0 (W.model.S.scalar 0 y) c hq0 hc
     (mul_nonneg (by positivity) W.eps_pos.le) (fun a ha => by
       simpa only [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace],
-        Nat.cast_ofNat] using static_rescaling_weight_bound hK
+        Nat.cast_ofNat] using DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.static_rescaling_weight_bound hK
           hq.1 hc.le hcupper W.eps_pos.le hnear ha)
   have heq : scaleMetric c hc (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) =
-      scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t) := by
+      scaleMetric (S.scalar t (W.embedding y)) hR (S.metric t) := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
     simp only [scaleMetric_inner, rescaledMetric, parabolicTime, zero_div, add_zero]
@@ -154,20 +185,19 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
   rw [← heq]
   exact ⟨C'⟩
 
-
 theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t)
-    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (W : WindowedModelWitness delta kappa S D x t)
+    (K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
     (hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1)
     {y : W.model.M} (hy : y ∈ K.domain.carrier)
     (n : ℕ) (hn : n ≤ modelOrder delta) :
     ∃ hq : 0 < W.model.S.scalar 0 y, ∃ hR : 0 < S.scalar t (W.embedding y),
-      Nonempty (MetricComparisonOn
-        (fun _ => scaleMetric (W.model.S.scalar 0 y) hq (W.model.S.base.metric 0))
-        (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t)) W.embedding
-        (riemannianClosedBallOf (W.model.S.base.metric 0)
+      Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
+        (fun _ => scaleMetric (W.model.S.scalar 0 y) hq (W.model.S.metric 0))
+        (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.metric t)) W.embedding
+        (riemannianClosedBallOf (W.model.S.metric 0)
           W.model.basepoint (modelRadius delta)) {0} n
         ((2 * C2 * C2 ^ (n + 2) +
           243 * (1 + 3 * C2) * C2 * Real.sqrt 3) * delta)) := by
@@ -190,17 +220,17 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison
       (W.canonical_domain_subset_comparison_ball K hbuffer hy) hq hrm n hn
   exact ⟨hq0, hR, hcomparison⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -208,21 +238,21 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [PreconnectedSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
 
 theorem WindowedModelWitness.scalar_le_of_bounded_model
     {delta kappa K rho : ℝ} {x z : M} {t : ℝ}
-    (W : WindowedModelWitness delta kappa S x t) (hK : 1 ≤ K)
+    (W : WindowedModelWitness delta kappa S D x t) (hK : 1 ≤ K)
     (hsmall : 486 * K * (1 + 3 * K) * delta ≤ 1)
     (hradius : rho ≤ modelRadius delta)
     (hmodel : ∀ y : W.model.M,
-      y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho ∧
+      y ∈ riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint rho ∧
       K⁻¹ ≤ W.model.S.scalar 0 y ∧ W.model.S.scalar 0 y ≤ K ∧
       W.model.rmNormSq 0 y ≤ K ^ 2) :
     S.scalar t x ≤ (2 * K) * S.scalar t z := by
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hcomplete : RiemannianMetricComplete (W.model.S.base.metric 0) :=
+  have hcomplete : RiemannianMetricComplete (W.model.S.metric 0) :=
     ⟨W.model_ancient.complete 0 (by simp)⟩
   have hballcompact := hcomplete.closedEBall_isCompact W.model.basepoint rho
   have hcompact : IsCompact (univ : Set W.model.M) :=
@@ -233,7 +263,7 @@ theorem WindowedModelWitness.scalar_le_of_bounded_model
     exact W.buffered_ball (riemannianClosedBallOf_mono _ _
       (hradius.trans (le_add_of_nonneg_right zero_le_one)) (hmodel y).1)
   have htarget : W.embedding.target = univ :=
-    KappaSolutions.partialDiffeomorph_target_eq_univ_of_compact_source W.embedding
+    Topology.Manifold.partialDiffeomorph_target_eq_univ_of_compact_source W.embedding
       (hsource.symm ▸ hcompact) ⟨W.model.basepoint, hsource.symm ▸ mem_univ _⟩
   let y := W.embedding.symm z
   have hy : y ∈ W.embedding.source := W.embedding.map_target (htarget.symm ▸ mem_univ z)
@@ -247,4 +277,4 @@ theorem WindowedModelWitness.scalar_le_of_bounded_model
   have hKpos : 0 < 2 * K := by linarith
   simpa only [← mul_assoc, mul_inv_cancel₀ hKpos.ne', one_mul] using hmul
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

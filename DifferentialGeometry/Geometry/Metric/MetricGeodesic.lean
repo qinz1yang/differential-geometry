@@ -1,16 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.ShortGeodesicBounds
+module
 
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import DifferentialGeometry.Geometry.Metric.ShortGeodesic
 
-
-
-
-
-
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -20,9 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 def metricShortGeodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) : M → M → ℝ → M :=
   letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -32,8 +29,6 @@ def metricShortGeodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) : M → M �
   let hg : IsMetricNorm (I := 𝓘(ℝ, E)) (M := M) g :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓘(ℝ, E)) g x v
   shortGeodesic g hg
-
-
 
 theorem metricShortGeodesic_spec (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     (∀ x y, metricShortGeodesic g x y 0 = x) ∧

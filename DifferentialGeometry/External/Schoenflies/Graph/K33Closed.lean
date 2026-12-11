@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Realization
-import DifferentialGeometry.External.Schoenflies.Graph.K33Planar
+module
+
+public import DifferentialGeometry.External.Schoenflies.Realization
+public import DifferentialGeometry.External.Schoenflies.Graph.K33Planar
+
+@[expose] public section
 
 /-!
 # Discharging the realization hypothesis of `lem:k33`

@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
+
+public section
 
 open Set Topology
 

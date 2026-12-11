@@ -1,12 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Linearization
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearOperatorNorm
+module
 
-open DifferentialGeometry.TensorMetric (
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Section
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (
   tensorInnerPointwise tensorPointwiseNorm)
 
 noncomputable section
@@ -14,12 +13,11 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open Bundle ContinuousLinearMap DifferentialGeometry.Tensor0SBundle
+open Bundle ContinuousLinearMap DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,7 +25,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private def retag (g₀ : SmoothRiemannianMetric I M)
+def retag (g₀ : SmoothRiemannianMetric I M)
     {g : SmoothRiemannianMetric I M} (S : SmoothCcTensor g 0 2) :
     SmoothCcTensor g₀ 0 2 where
   toSection := S.toSection
@@ -39,7 +37,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     {g : SmoothRiemannianMetric I M} (S : SmoothCcTensor g 0 2) :
     (retag (I := I) g₀ S).toFun = S.toFun := rfl
 
-private def rhsDiffSection (g_bg g g' g₀ : SmoothRiemannianMetric I M) :
+def rhsDiffSection (g_bg g g' g₀ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 0 2 :=
   retag (I := I) g₀ (deTurckRHSSection (I := I) g_bg g) -
     retag (I := I) g₀ (deTurckRHSSection (I := I) g_bg g')
@@ -102,16 +100,7 @@ private theorem rhsDiffSection_eval
       (deTurckRHSSection (I := I) g_bg g').toSection y
         (ContinuousMultilinearMap.constOfIsEmpty ℝ
           (fun _ : Fin 0 => TangentSpace I y) (1 : ℝ))) v = _
-  rw [Tensor0SSpace.eval_sub]
-  change Tensor0SSpace.eval
-      ((deTurckRHSSection (I := I) g_bg g).toSection y
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I y) (1 : ℝ))) v -
-    Tensor0SSpace.eval
-      ((deTurckRHSSection (I := I) g_bg g').toSection y
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I y) (1 : ℝ))) v = _
-  rw [deTurckRHSSection_eval (I := I) g_bg g y v,
+  rw [Tensor0SSpace.eval_sub, deTurckRHSSection_eval (I := I) g_bg g y v,
     deTurckRHSSection_eval (I := I) g_bg g' y v]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

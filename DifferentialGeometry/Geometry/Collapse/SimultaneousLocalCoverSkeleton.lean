@@ -1,45 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroPacketCutoffFamily
-import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
-import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
-import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
+module
 
-/-!
-# LPA06's simultaneous local cover on LPA04's tail: the skeleton of the four families
+public import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
+public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
-Blueprint `master207A.tex`, LPA06 (`thm:collapse-simultaneous-finite-local-cover`, A:30586–30660)
-on the single assignment and tail of LPA04 (A:30447–30546). On ONE tail of the closed standing
-sequence and with ONE LC02 scale `ρ`, `eventually_simultaneous_local_cover` gives:
-
-* everything of `eventually_shared_interior_assignment` (S2): LC02, LPA01's curvature clauses,
-  LC09's model everywhere, no three-stratum, the circle packet at every two-stratum point and the
-  finite circle family `J` with its cover and numerical multiplicity;
-* the SLIM family `Js`: a finite family in the slim one-stratum (an actual `(1, β 1)`-splitting
-  onto `ℝ × A` with `diam A < 1000Δ`), pairwise disjoint `B(j, Δρ(j)/3)`, every slim point `p` with
-  `B(p, Δρ(p)) ⊆ B(j, 2Δρ(j))`, and multiplicity of `B(j, 2·10⁶Δρ(j))` at most the numerical
-  `V(6·10⁶ + 2/3)/V(1/3)` (X77's support cover with `r = Δρ`, A:30594–30607, 30618–30645);
-* the STRONG-EDGE family `Je` of LFR44 on the SAME tail and scale: strong edges `(Δ, b, s)`,
-  pairwise disjoint `B(j, Δρ(j)/3)`, all strong edges within `Δρ(j)`, every NONSLIM one-stratum
-  point within `2Δρ(j)` (A:30610–30612), and a numerical multiplicity of `B(j, 2·10⁶Δρ(j))`
-  (`ncard_disjoint_family_balls_le`);
-* the covering balls exhaust the manifold: every point is in the zero stratum, a circle ball
-  `B(j, 2ρ(j))`, a slim ball `B(j, 2Δρ(j))` or within `2Δρ(j)` of a strong edge (A:30613–30615);
-* the ZERO family: for every `r ∈ [Tρ, Vρ]` (`V` fixed before the tail) and all witness families,
-  `exists_selected_zero_packets_with_cutoffs` with its buffer discharged by LPA01's zero-scale
-  clause: the zero stratum is covered by the tenth balls of one finite disjoint family, and the
-  LC31 cutoffs have the conclusions of `selected_zero_cutoffs`.
-
-Parameter order (LPA04 steps 1, 3–5): `a₂, γ, β₀`; `β₂ ≤ β₀`, `Δ > 100/β₂`; the endpoint quality
-`s`, then LFR44's `a₀`; the strong quality `b`, then LFR44's rank-one threshold `b₀`; `β` with
-`β 2 = β₂`, `β 1 < b₀`; LCP04's constants from `β 1 < ζ`; `σ ≤ min a₂ η₁₈ a₀`; `Λ` with
-`2·10⁶ΔΛ ≤ 1/100` and `Λ < 1/(10⁶Δ)`; LC09's `w₀`, `w`; then `T ≥ 20Λ'` and `V`. The tail is chosen
-last.
-
-NOT in this file (their rows do not exist): the slim packets (LFR20), the smooth edge disk bundles
-(LFR28), the zero witnesses at every centre (LPA02 ← LFR49), LFR54's sublevel types. The edge
-collars of LFR38 on `Je` are in `SimultaneousEdgeCollars` (F7-EDGE's
-`exists_strong_edge_full_collar_cover`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -49,9 +16,9 @@ open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Calculus
 
@@ -61,8 +28,8 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 universe uE uH u v
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -76,13 +43,8 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [ConnectedSpace M] [CompactSpace M]
 
-/-- **Multiplicity of a disjoint edge family.** A finite family whose balls `B(j, Δρ(j)/3)` are
-pairwise disjoint, with the sectional bound `-(Lρ(j))⁻²` on `B(j, Lρ(j))`,
-`L = 4(1 + 2·2·10⁶ + 1/3)Δ`, has at most the numerical number
-`V₋q²(4(1 + 4·10⁶ + 1/3)) / V₋q²(1/3)`, `q = 1/(4(1 + 4·10⁶ + 1/3))`, of balls
-`B(j, 2·10⁶Δρ(j))` through any point. -/
 theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g) (hdim : Module.finrank ℝ E = 3)
     {ρ : M → ℝ} {Λ : NNReal} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) {Δ : ℝ}
     (hΔ : 0 < Δ) (hbudget : (Λ : ℝ) * (2000000 * Δ) ≤ 1 / 4) {Je : Set M} (hfin : Je.Finite)
     (hdisj : Je.PairwiseDisjoint fun j => ball j (Δ * ρ j / 3))
@@ -99,7 +61,7 @@ theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
     convert hdisj using 2 with j
     simp only [id]
     ring_nf
-  have h := ncard_supports_meeting_ball_le_of_scaled_ricci_bound g hEnorm hfin.toFinset id
+  have h := Volume.ncard_supports_meeting_ball_le_of_scaled_ricci_bound g hEnorm hfin.toFinset id
     (fun j => ball j (2000000 * (Δ * ρ j))) hρ hρpos (Δ := Δ) (R := 1) (C := 2000000)
     (a := 1 / 3) (q := 1 / (4 * (1 + 2 * 2000000 + 1 / 3))) hΔ zero_le_one (by norm_num)
     (by norm_num) (by positivity) (by
@@ -109,7 +71,7 @@ theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
       linarith) hdisj' x (fun j hj _ => by
       have h2 : ((3 - 1 : ℕ) : ℝ) = 2 := by norm_num
       rw [hdim, h2]
-      apply ricciBoundedBelowOn_of_sectional_three g hdim
+      apply Volume.ricciBoundedBelowOn_of_sectional_three g hdim
       intro y hy
       have hj' : j ∈ Je := hfin.mem_toFinset.mp hj
       have h := hsec j hj' y (by simpa only [id] using hy)
@@ -133,7 +95,6 @@ theorem ncard_disjoint_family_balls_le (g : SmoothRiemannianMetric I M)
 
 end EdgeMultiplicity
 
-/-- **LPA06 skeleton on LPA04's tail** (see the module docstring). -/
 theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ →
@@ -152,12 +113,12 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
         (g : ∀ i, SmoothRiemannianMetric I (X i))
         (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
         (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
         ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ ∧ LipschitzWith (Real.toNNReal Λ) ρ ∧
-        (∀ p, firstVolumeScale (g i) p w / 2 < ρ p ∧
-          ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
+        (∀ p, Volume.firstVolumeScale (g i) p w / 2 < ρ p ∧
+          ρ p < 2 * Volume.firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         (∀ L : ℝ, 0 < L → 2 * L < α i → ∀ (p : X i), ∀ y ∈ ball p (L * ρ p),
           SectionalBoundedBelowAt (g i) y (-((L * ρ p) ^ 2)⁻¹)) ∧
         (∀ s : ℝ, 0 < s → 800 * s < α i → ∀ (p : X i), ∀ y ∈ ball p (400 * (s * ρ p)),
@@ -168,7 +129,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
             (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
               f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
               ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
-            Nonempty (@KleinerLottApprox (X i) C
+            Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) C
               ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ)) ∧
         (∀ p : X i, scaledSplittingRank.{u, 0} ρ hρpos β p ≤ 2) ∧
         (∀ p : X i, p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 0 ∨
@@ -178,17 +139,17 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
           ∃ (C : Type) (mC : MetricSpace C) (c : C), letI := mC
           CompleteSpace C ∧ ProperSpace C ∧ dimH (univ : Set C) ≤ 2 ∧
           fourPointComparison 0 (univ : Set C) ∧
-          Nonempty (@KleinerLottApprox (X i) C
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) C
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) mC p c σ) ∧
           ∃ (Y : Type) (mY : MetricSpace Y) (a : Y), letI := mY
-            ∃ F : @KleinerLottApprox (X i) _ ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
+            ∃ F : @DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) _ ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _
               p (WithLp.toLp 2 ((0 : ℝ²), a)) (β 2),
             let hmet := hmetric i
             let hMc : CompleteSpace (X i) := complete_of_compact
             letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI := ((mX i).rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).mpr hMc
             letI := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-            letI := radialScaledContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            letI  : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) (g i)).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mX i) (g i) hmet (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             ∃ η : X i → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball p 200),
             ∃ hrank : ∀ x ∈ ball p 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),
@@ -202,20 +163,20 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
                 (∀ x, Surjective (mfderiv I 𝓘(ℝ, ℝ²) f x)) ∧ IsProperMap f ∧ Surjective f ∧
                 (∀ z, IsCompact (f ⁻¹' {z}) ∧ IsConnected (f ⁻¹' {z})) ∧
                 ∀ R (hR : 0 < R) (hRr : R < 100),
-                  let y₀ : planeBallOpens 100 := ⟨0, zero_mem_planeBallOpens (hR.trans hRr)⟩
+                  let y₀ : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := ⟨0, DifferentialGeometry.Topology.FiberBundle.zero_mem_normedBallOpens (hR.trans hRr)⟩
                   letI := regularFiberChartedSpace f y₀
                     (contMDiff_diskPreimageMap isOpen_ball hη 100)
                     (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
                   let U : TopologicalSpace.Opens
                       (diskPreimageOpens (ball p 200) isOpen_ball η hη.continuousOn 100) :=
-                    ⟨f ⁻¹' planeBallInner 100 R,
-                      (planeBallInner 100 R).isOpen.preimage
+                    ⟨f ⁻¹' DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R,
+                      (DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R).isOpen.preimage
                         (continuous_diskPreimageMap isOpen_ball hη.continuousOn 100)⟩
-                  ∃ (hy : y₀ ∈ planeBallInner 100 R) (Θ : Diffeomorph
+                  ∃ (hy : y₀ ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) (Θ : Diffeomorph
                       (𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ²) → ℝ).prod 𝓘(ℝ, ℝ²)) I
-                      ({x // f x = y₀} × planeBallInner 100 R) U ∞),
+                      ({x // f x = y₀} × DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallInner (F := ℝ²) 100 R) U ∞),
                     (∀ z, f (Θ z).1 = z.2.1) ∧ (∀ x, (Θ (x, ⟨y₀, hy⟩)).1 = x.1)) ∧
-              (Module.finrank ℝ E = 3 → ∀ z : planeBallOpens 100,
+              (Module.finrank ℝ E = 3 → ∀ z : DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100,
                 let f := diskPreimageMap (ball p 200) isOpen_ball η hη.continuousOn 100
                 letI := regularFiberChartedSpace f z (contMDiff_diskPreimageMap isOpen_ball hη 100)
                   (fun x _ => surjective_mfderiv_diskPreimageMap isOpen_ball hη hrank 100 x)
@@ -243,14 +204,14 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
             Js ⊆ {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
               (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
                 Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-                Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+                Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
                   ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
                   (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))} ∧
             Js.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3)) ∧
             (∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
               (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
                 Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-                Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+                Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
                   ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
                   (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
               ∃ j ∈ Js, ball p (Δ * ρ p) ⊆ ball j (2 * (Δ * ρ j))) ∧
@@ -258,16 +219,16 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
               modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (3 * 2000000 + 2 / 3) /
                 modelVolume (-((1 / 2000000 : ℝ) ^ 2)) 3 (1 / 3)) ∧
             Je.Finite ∧
-            (∀ j ∈ Je, @isEdgePoint.{u, 0} (X i)
+            (∀ j ∈ Je, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} (X i)
               ((mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) j Δ b s) ∧
             Je.PairwiseDisjoint (fun j => ball j (Δ * ρ j / 3)) ∧
-            (∀ a : X i, @isEdgePoint.{u, 0} (X i)
+            (∀ a : X i, @DifferentialGeometry.Geometry.Metric.Approximation.isEdgePoint.{u, 0} (X i)
               ((mX i).rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s →
               ∃ j ∈ Je, dist a j < Δ * ρ j) ∧
             (∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
               ¬ (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
                   Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-                  Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+                  Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
                     ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
                     (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
               ∃ j ∈ Je, dist p j < 2 * Δ * ρ j) ∧
@@ -281,7 +242,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
             ∀ r : X i → ℝ, ∀ hlower : ∀ p, T * ρ p ≤ r p, (∀ p, r p ≤ V * ρ p) →
             ∀ (N C : X i → Type v) [mN : ∀ j, MetricSpace (N j)] [∀ j, ProperSpace (N j)]
               [mC : ∀ j, MetricSpace (C j)] [∀ j, ProperSpace (C j)]
-              (n₀ : ∀ j, N j) (o : ∀ j, C j), (∀ j, RadialConeData (o j)) →
+              (n₀ : ∀ j, N j) (o : ∀ j, C j), (∀ j, DifferentialGeometry.Geometry.Metric.RadialConeData (o j)) →
             ∀ (δ : X i → ℝ) (η : X i → X i → ℝ) (O : X i → Set (X i)) {e : ℝ}, e < 1 / 40 →
             ∃ J₀ : Set (X i), J₀.Finite ∧ J₀.PairwiseDisjoint (fun j => ball j (r j)) ∧
               ((∀ j ∈ J₀,
@@ -290,10 +251,10 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
                 Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
                 ∀ s t, dist (f s) (f t) = dist x y * dist s t) ∧
               (∀ δ₁ : ℝ, 0 < δ₁ → δ₁ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-                R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox (N j) (C j)
+                R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (N j) (C j)
                   ((mN j).rescale R⁻¹ (inv_pos.mpr hR)) (mC j) (n₀ j) (o j) δ₁)) ∧
               δ j < δ' ∧
-              Nonempty (@KleinerLottApprox (X i) (C j)
+              Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (C j)
                 ((mX i).rescale (r j)⁻¹ (inv_pos.mpr ((mul_pos hT (hρpos j)).trans_le (hlower j))))
                 (mC j) j (o j) (δ j)) ∧
               ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (η j)
@@ -336,14 +297,20 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
   obtain ⟨b₀, hb₀, hE44⟩ := hE44 b hb hbsmall
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   obtain ⟨εz, δ', Λ', hεz, -, hδ', hΛ', hZ⟩ :=
-    exists_selected_zero_packets_with_cutoffs.{u, v} (E := E) (H := H) (I := I) hdim hβ1 hβone
+    exists_zero_splitting_cover_with_cutoffs.{u, v} (E := E) (H := H) (I := I) hdim hβ1 hβone
       hβζ hζone
   refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
-  have hΛs : Λ * 2000000 ≤ 1 / 100 := by nlinarith
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
+  have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) hΔ1
+  have hΛs : Λ * 2000000 ≤ 1 / 100 := by
+    calc
+      Λ * 2000000 = 1 * (Λ * 2000000) := (one_mul _).symm
+      _ ≤ Δ * (Λ * 2000000) :=
+        mul_le_mul_of_nonneg_right hΔ1 (mul_nonneg hΛ.le (by norm_num))
+      _ = Δ * Λ * 2000000 := (mul_assoc _ _ _).symm
+      _ ≤ 1 / 100 := hΛΔ
   obtain ⟨w₀, hw₀, hS2⟩ := hS2 β (by rw [hβ2]; exact hβ₂) (by rw [hβ2]; exact hβ₂β₀) hβ3 σ hσ
     hσa hση Λ hΛ hΛs
   refine ⟨w₀, hw₀, fun w hw hww hwc T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand => ?_⟩
@@ -366,16 +333,15 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
   have : ConnectedSpace (X i) := connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
   let : RiemannianBundle (fun x : X i => TangentSpace I x) := ⟨(g i).toRiemannianMetric⟩
   have : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric (g i)
+    Bundle.instIsContinuousRiemannianBundle ((g i).toContinuousRiemannianMetric)
   have : IsRiemannianManifold I (X i) := by
     constructor
     intro a b
     change edist a b = riemannianEDistOf (g i) a b
     rw [edist_dist, hmetric]
-  have hEnorm : IsMetricNorm (I := I) (g i) := isMetricNorm_of_riemannianBundle (g i)
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (g i) := DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (g i)
   have : IsManifold I 1 (X i) := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have : T2Space (TangentBundle I (X i)) := inferInstance
-  -- the slim family: X77's support cover with `r = Δ ρ`
   have hrlip : LipschitzWith (Real.toNNReal (Δ * Λ)) (fun p => Δ * ρ p) := by
     refine LipschitzWith.of_dist_le_mul fun x y => ?_
     have h := hρlip.dist_le_mul x y
@@ -390,7 +356,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
   have hsecs : ∀ p ∈ {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
         (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
           Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))}, ∀ y ∈ ball p ((3 * 2000000 + 2 / 3) * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) y (-((2000000 * (Δ * ρ p)) ^ 2)⁻¹) := by
@@ -410,18 +376,17 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
       {p | p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1 ∧
         (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
           Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))} hrlip
       (fun p => mul_pos hΔpos (hρpos p)) hsmall hsecs
-  -- the strong-edge family: LFR44 on the same tail and scale
   obtain ⟨Je, hJefin, hJeE, hJedisj, hJecovE, hJecov⟩ :=
     hE44 (X i) (g i) (hmetric i) (Real.toNNReal Λ) ρ hρpos hρlip
       (by rw [Real.coe_toNNReal _ hΛ.le]; exact hΛ44) β hβ2 hβ1b 0 0 (by norm_num) (by norm_num)
   have hns : ∀ p ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 1,
       ¬ (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
           Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
             ((mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) _ p
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1))) →
       ∃ j ∈ Je, dist p j < 2 * Δ * ρ j := by
@@ -435,7 +400,10 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
   · intro x
     have hbudget : ((Real.toNNReal Λ : NNReal) : ℝ) * (2000000 * Δ) ≤ 1 / 4 := by
       rw [Real.coe_toNNReal _ hΛ.le]
-      nlinarith
+      calc
+        Λ * (2000000 * Δ) = Δ * Λ * 2000000 := by ring
+        _ ≤ 1 / 100 := hΛΔ
+        _ ≤ 1 / 4 := by norm_num
     exact ncard_disjoint_family_balls_le (g i) hEnorm hdim hρlip hρpos hΔpos hbudget hJefin
       hJedisj (fun j _ => hsecL _ (by positivity) hαe j) x
   · intro x
@@ -443,7 +411,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
     · exact Or.inl h0
     · by_cases hsl : (∃ (A : Type) (mA : MetricSpace A) (a : A), letI := mA
           Bornology.IsBounded (univ : Set A) ∧ diam (univ : Set A) < 1000 * Δ ∧
-          Nonempty (@KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
+          Nonempty (@DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox (X i) (WithLp 2 (ℝ × A))
             ((mX i).rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) _ x
             (WithLp.toLp 2 ((0 : ℝ), a)) (β 1)))
       · obtain ⟨j, hj, hsub⟩ := hJscov x ⟨h1, hsl⟩
@@ -459,7 +427,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
       have hsp : 0 < r p / ρ p := div_pos ((mul_pos hT hρp).trans_le (hlower p)) hρp
       have hrp : r p / ρ p * ρ p = r p := div_mul_cancel₀ _ hρp.ne'
       have hsV : r p / ρ p ≤ V := (div_le_iff₀ hρp).mpr (hupper p)
-      have h := hzero (r p / ρ p) hsp (by linarith) p y (by rw [hrp]; exact hy)
+      have h := hzero (r p / ρ p) hsp (by linarith only [hsV, hαV]) p y (by rw [hrp]; exact hy)
       rwa [hrp] at h
     obtain ⟨J₀, hfin, hdisj, -, -, himp⟩ := hZ (X i) (g i) (hmetric i) r ρ hρsm.continuous
       hρpos hT hTΛ hTV hlower hupper hsec N C n₀ o H δ η O he

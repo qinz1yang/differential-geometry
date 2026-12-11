@@ -1,23 +1,20 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerConstruction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbLedgerGeometry
+module
 
-/-!
-# Ledger-retaining mixed merge and absorption
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorbLedgerGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerConstruction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
 
-Selected whole product models give a genuine contraction. Finite native indices retain all
-protected seams and frozen compact pieces. Genuine common collar germs produce a strict mixed
-stage, and passive oriented compact maps supply its frozen ledger and exact decrease in seams.
--/
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-open Set Function DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open Set Function DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 namespace MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -27,7 +24,7 @@ theorem exists_selectedProductLedger (j : Fin σ.toTorus.pairing.count) (b : Boo
     (hhost : 2 ≤ σ.kind (σ.hostPiece j b)) {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ))
     (hkind : σ.kind (σ.hostPiece j b) = k + 1) (B : PlanarBase.{u} k)
     (theta : (B.surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), (σ.selectedCarrier j).model⟯
         (σ.selectedCarrier j).Carrier) :
     ∃ (σ' : MixedStage Q) (e : σ.ProtSeam ≃ σ'.ProtSeam) (f : σ.Frozen ≃ σ'.Frozen),
       σ'.innerCount + 1 = σ.innerCount ∧
@@ -35,7 +32,7 @@ theorem exists_selectedProductLedger (j : Fin σ.toTorus.pairing.count) (b : Boo
       ∀ i, Nonempty (FrozenLedger Eq σ i.1 σ' (f i).1) := by
   classical
   let D := σ.selectedProductModels j b hj hsolid hhost hk hkind B theta
-  obtain ⟨A⟩ := D.exists_mixedProductAssembly
+  obtain ⟨A⟩ := D.exists_mixedProduct
   let e := σ.toTorus.contractAlongProtectedEquiv {j} σ.prot
     (Finset.disjoint_singleton_right.mpr hj)
   let f := σ.toTorus.contractAlongFrozenEquiv (σ.toTorus.seamPair j) {j}
@@ -61,13 +58,16 @@ theorem exists_selectedProductLedger (j : Fin σ.toTorus.pairing.count) (b : Boo
     let F := σ.selectedKeptDiffeomorph j hi
     refine ⟨?_⟩
     change FrozenLedger Eq σ i.val A.stage (σ.selectedKeptIndex j hi)
-    let G := A.frozenDiffeomorph (σ.selectedKeptIndex j hi)
+    let G := Diffeomorph.refl
+      (componentCarrier D.T.cutCarrier D.T.components (σ.selectedKeptIndex j hi)).model
+      (componentCarrier D.T.cutCarrier D.T.components (σ.selectedKeptIndex j hi)).Carrier ∞
     refine { diffeo := F.trans G, oriented := ?_, map := ?_ }
     · exact Diffeomorph.preservesOrientation_trans
         (σ.toTorus.contractAlongKeptDiffeomorph_oriented (σ.toTorus.seamPair j) {j}
           (σ.selectedInternal j) (TorusPresentation.externalPiece_not_mem_of_closed _ _)
           (σ.toTorus.cutCarrier_kind_of_pos j.pos) (σ.selectedCarrier_interior_connected j) hi)
-        (A.frozen_oriented (σ.selectedKeptIndex j hi))
+        (Diffeomorph.preservesOrientation_refl
+          (componentCarrier D.T.cutCarrier D.T.components (σ.selectedKeptIndex j hi)).orientation)
     · intro x
       have hF := σ.toTorus.contractAlongKeptDiffeomorph_cutMap
         (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
@@ -103,10 +103,10 @@ theorem exists_mergeLedger (j : Fin σ.toTorus.pairing.count) (b : Bool)
 
 end MixedStage
 
-theorem mx_moves : MX.{u} := by
+theorem mx_moves : MixedMergeAbsorbExpansion.{u} := by
   intro Q σ j b h
   rcases h with hm | ha
   · exact σ.exists_mergeLedger j b hm
   · exact σ.exists_absorbLedger j b ha
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.Nesting
-import Mathlib.Order.Preorder.Finite
+module
+
+public import Mathlib.Order.Preorder.Finite
+public import DifferentialGeometry.Topology.SphereSeparation.Nesting
+
+public section
 
 section
 

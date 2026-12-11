@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitWitnesses
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitWitnesses
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.ScalarDerivative
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 set_option autoImplicit false
 
@@ -8,22 +14,21 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem abs_derivWithin_scalar_le_of_survivor_maps_of_lt (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.abs_derivWithin_scalar_le_of_survivor_maps_of_lt (H : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {R θ t₀ q qD C : ℝ} (hR : 0 < R) (hC : 0 ≤ C)
     (hqD : q ≤ R * qD) {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
-    {h : ℝ → SmoothRiemannianMetric ThreeModel W}
+    {h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel W}
     (a : Icc (0 : ℝ) H.horizon) (ha : (a : ℝ) = t - θ / R)
     (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
       (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hp : ∀ s ∈ Icc (-θ) 0, ∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
       (t : ℝ) + s / R ∈ H.stageDomain j.val →
         h s = scaleMetric R hR
@@ -74,7 +79,7 @@ theorem abs_derivWithin_scalar_le_of_survivor_maps_of_lt (H : ObservedHistory.{u
     have h1 : R * qD < R * metricScalarAt (h s) z := mul_lt_mul_of_pos_left hz hR
     rw [hRz, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
     exact hqD.trans_lt h1
-  exact abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
+  exact DifferentialGeometry.Geometry.Curvature.abs_derivWithin_scalar_le_of_scaleMetric_localPullMetric (hf j) hR hC hev hs0 z
     (hstage v hst₀ hreg' (f j z) hqz)
 
 end ObservedHistory
@@ -111,18 +116,18 @@ theorem abs_derivWithin_stageMetric_scalar_le_of_derivative_bounds_of_lt {Ctime 
     have hval : ∀ v' : ℝ, metricScalarAt (H.toHistory.stageMetric (Fin.last H.eventCount) v') p =
         ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).flow.scalar v' p := by
       intro v'
-      rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)]
+      rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hlt)]
       rfl
     simp only [hval] at hq ⊢
     exact hfinal hlt hkt p v ⟨hv, hvt⟩ hq
   | cast i =>
     have hnext : (v : ℝ) < H.time i.succ := by
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hmem
       exact hmem.2
     have hval : ∀ v' : ℝ, metricScalarAt (H.toHistory.stageMetric i.castSucc v') p =
         (H.toHistory.event i).incoming.flow.scalar v' p := by
       intro v'
-      rw [ObservedHistory.stageMetric_castSucc_apply]
+      rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
       rfl
     simp only [hval] at hq ⊢
     rcases hmono.lt_or_eq with hlt | heq
@@ -131,6 +136,6 @@ theorem abs_derivWithin_stageMetric_scalar_le_of_derivative_bounds_of_lt {Ctime 
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

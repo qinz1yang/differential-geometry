@@ -2,13 +2,17 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
-namespace DifferentialGeometry.GeodesicProjection
+@[expose] public section
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.GromovBoundary
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
 variable {n : ℕ}
 
@@ -98,7 +102,7 @@ theorem cosh_dist_geod_eq (o x y : HUpper n) (hd : x ≠ y) :
   set K := orthCoeff o x y with hK
   have hKbound : K ^ 2 ≤ Real.sinh A ^ 2 := orthCoeff_sq_le o x y hd
   have hA0 : 0 ≤ A := dist_nonneg
-  have hsinhA : 0 ≤ Real.sinh A := sinh_nonneg_of_nonneg hA0
+  have hsinhA : 0 ≤ Real.sinh A := Mathlib.Meta.Positivity.sinh_nonneg_of_nonneg hA0
   have hR2 : 1 ≤ Real.cosh A ^ 2 - K ^ 2 := by
     have h1 : Real.cosh A ^ 2 - Real.sinh A ^ 2 = 1 := Real.cosh_sq_sub_sinh_sq A
     nlinarith [h1, hKbound, hsinhA, Real.cosh_pos A]
@@ -363,4 +367,4 @@ theorem gromovProduct_ge_of_forall_dist_ge (o x y : HUpper n) (hd : x ≠ y) {M 
   obtain ⟨t, ht0, htT, ht⟩ := exists_dist_geodFromTo_le_gromovProduct_add o x y hd
   linarith [h t ht0 htT, ht]
 
-end DifferentialGeometry.GeodesicProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

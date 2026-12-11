@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+
+public section
 
 noncomputable section
 
@@ -35,15 +39,6 @@ theorem abs_diffQuot_le_of_norm_fderiv_le
   rw [diffQuot_apply_of_ne k hs, abs_div]
   exact (div_le_iff₀ (abs_pos.mpr hs)).mpr hb
 
-theorem abs_diffQuot_le_of_differentiableOn
-    {c : E → ℝ} {Ω : Set E} {L : ℝ} (hΩ : IsOpen Ω)
-    (hc : DifferentiableOn ℝ c Ω) (hL : ∀ y ∈ Ω, ‖fderiv ℝ c y‖ ≤ L)
-    (k : Fin d) (s : ℝ) {x : E}
-    (hx : cthickening |s| ({x} : Set E) ⊆ Ω) :
-    |diffQuot k s c x| ≤ L :=
-  abs_diffQuot_le_of_norm_fderiv_le
-    (fun y hy => (hc y hy).differentiableAt (hΩ.mem_nhds hy)) hL k s hx
-
 theorem exists_uniform_diffQuot_bound_on_compact
     {c : E → ℝ} {Ω K : Set E} (hΩ : IsOpen Ω)
     (hc : ContDiffOn ℝ 1 c Ω) (hK : IsCompact K) (hKs : K ⊆ Ω) :
@@ -66,7 +61,7 @@ theorem exists_uniform_translate_diffQuot_bound_on_compact
     (hc : ∀ i, ContDiffOn ℝ 1 (c i) Ω) (hK : IsCompact K) (hKs : K ⊆ Ω) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℝ, 0 ≤ L ∧ cthickening δ K ⊆ Ω ∧
       ∀ (i : ι) (k : Fin d) (s : ℝ), |s| ≤ δ → ∀ x ∈ K,
-        |translate k s (c i) x| ≤ L ∧ |diffQuot k s (c i) x| ≤ L := by
+        |Sobolev.translate k s (c i) x| ≤ L ∧ |diffQuot k s (c i) x| ≤ L := by
   classical
   let _ := Fintype.ofFinite ι
   obtain ⟨δ, hδ, hδΩ⟩ := hK.exists_cthickening_subset_open hΩ hKs
@@ -98,7 +93,6 @@ theorem exists_uniform_translate_diffQuot_bound_on_compact
     (fun y hy => ((hc i).differentiableOn (by norm_num) y (hδΩ hy)).differentiableAt (hΩ.mem_nhds (hδΩ hy)))
     (fun y hy => (hbound i y hy).2) k s hset).trans (hiC i)
 
-
 theorem exists_uniform_translate_diffQuot_bound_on_compact_family
     {ι Z : Type*} [Finite ι] [TopologicalSpace Z]
     {c : ι → Z → E → ℝ} {J : Set Z} {Ω K : Set E}
@@ -108,7 +102,7 @@ theorem exists_uniform_translate_diffQuot_bound_on_compact_family
     (hDc : ∀ i, ContinuousOn (fun p : Z × E => fderiv ℝ (c i p.1) p.2) (J ×ˢ Ω)) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ L : ℝ, 0 ≤ L ∧ cthickening δ K ⊆ Ω ∧
       ∀ (i : ι) (t : Z), t ∈ J → ∀ (k : Fin d) (s : ℝ), |s| ≤ δ → ∀ x ∈ K,
-        |translate k s (c i t) x| ≤ L ∧ |diffQuot k s (c i t) x| ≤ L := by
+        |Sobolev.translate k s (c i t) x| ≤ L ∧ |diffQuot k s (c i t) x| ≤ L := by
   classical
   let _ := Fintype.ofFinite ι
   obtain ⟨δ, hδ, hδΩ⟩ := hK.exists_cthickening_subset_open hΩ hKs

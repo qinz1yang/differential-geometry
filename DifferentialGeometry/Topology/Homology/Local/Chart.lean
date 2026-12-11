@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Local.Neighborhood
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+public import Mathlib.Data.Num.ZNum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +20,6 @@ theorem chart_puncture_iff (y : e.source) :
         ({(⟨e x, e.map_source hx⟩ : e.target)}ᶜ : Set e.target) := by
   change y ≠ ⟨x, hx⟩ ↔ e.toHomeomorphSourceTarget y ≠ ⟨e x, e.map_source hx⟩
   exact not_congr e.toHomeomorphSourceTarget.injective.eq_iff.symm
-
 
 def chartSourceTargetHomologyIso (n : ℕ) :
     relativeHomology (TopCat.of e.source) ({(⟨x, hx⟩ : e.source)}ᶜ : Set e.source) R n ≅
@@ -43,7 +47,6 @@ section Field
 variable (k : Type u) [Field k]
 include hx
 
-
 theorem relativeEulerChar_chart [T1Space X] [T1Space Y] :
     relativeEulerChar X ({x}ᶜ : Set X) k = relativeEulerChar Y ({e x}ᶜ : Set Y) k := by
   apply finsum_congr
@@ -51,16 +54,15 @@ theorem relativeEulerChar_chart [T1Space X] [T1Space Y] :
   exact congrArg (fun d : ℕ => ((ComplexShape.down ℕ).χ n : ℤ) * (d : ℤ))
     (chartLocalHomologyIso e x hx (ModuleCat.of k k) n).toLinearEquiv.finrank_eq
 
-
 theorem finiteHomologyType_chart_iff [T1Space X] [T1Space Y] :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
         (relativeChainComplex X ({x}ᶜ : Set X) (ModuleCat.of k k)) ↔
-      DifferentialGeometry.HomologicalComplex.finiteHomologyType
+      DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
         (relativeChainComplex Y ({e x}ᶜ : Set Y) (ModuleCat.of k k)) := by
   have transfer {A B : ChainComplex (ModuleCat.{u} k) ℕ}
       (h : ∀ n, A.homology n ≅ B.homology n)
-      (hA : DifferentialGeometry.HomologicalComplex.finiteHomologyType A) :
-      DifferentialGeometry.HomologicalComplex.finiteHomologyType B := by
+      (hA : DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType A) :
+      DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType B := by
     constructor
     · intro n
       let :=  hA.1 n

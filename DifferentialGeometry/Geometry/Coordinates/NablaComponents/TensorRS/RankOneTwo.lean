@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Formula
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Formula
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -26,54 +31,54 @@ theorem nablaRS_coordFrame_1_2_of_smooth
     (x₀ : M)
     (k i j : CoordinateIdx (𝕜 := 𝕜) E) :
     coordComponentRSAt (I := I)
-      (nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (Connection.TensorNabla.nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         1 2 cov X A x₀)
-      (upperIdx1 k)
-      (lowerIdx2 i j)
+      (Fields.upperIdx1 k)
+      (Fields.lowerIdx2 i j)
     =
       coordDerivRSAt (I := I) (fun x => X x) x₀ (fun x => A x)
-        (upperIdx1 k)
-        (lowerIdx2 i j)
+        (Fields.upperIdx1 k)
+        (Fields.lowerIdx2 i j)
       +
       ∑ m : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov
+        Connection.christoffelAlongInFrame cov
           (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) m k
         *
         coordComponentRSAt (I := I)
           (A x₀)
-          (upperIdx1 m)
-          (lowerIdx2 i j)
+          (Fields.upperIdx1 m)
+          (Fields.lowerIdx2 i j)
       -
       ∑ m : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov
+        Connection.christoffelAlongInFrame cov
           (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) i m
         *
         coordComponentRSAt (I := I)
           (A x₀)
-          (upperIdx1 k)
-          (lowerIdx2 m j)
+          (Fields.upperIdx1 k)
+          (Fields.lowerIdx2 m j)
       -
       ∑ m : CoordinateIdx (𝕜 := 𝕜) E,
-        christoffelAlongInFrame cov
+        Connection.christoffelAlongInFrame cov
           (coordinateFrameAt (I := I) x₀)
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           x₀ (X x₀) j m
         *
         coordComponentRSAt (I := I)
           (A x₀)
-          (upperIdx1 k)
-          (lowerIdx2 i m) := by
+          (Fields.upperIdx1 k)
+          (Fields.lowerIdx2 i m) := by
   classical
   have h := nablaRS_coordFrame_slots_of_smooth
-    (I := I) cov X A x₀ (upperIdx1 k) (lowerIdx2 i j)
+    (I := I) cov X A x₀ (Fields.upperIdx1 k) (Fields.lowerIdx2 i j)
   rw [h]
-  simp only [Fin.sum_univ_one, Fin.sum_univ_two, upperIdx1_apply,
-    lowerIdx2_zero, lowerIdx2_one, Function_update_upperIdx1,
-    Function_update_lowerIdx2_zero, Function_update_lowerIdx2_one]
+  simp only [Fin.sum_univ_one, Fin.sum_univ_two, Fields.upperIdx1_apply,
+    Fields.lowerIdx2_zero, Fields.lowerIdx2_one, Fields.Function_update_upperIdx1,
+    Fields.Function_update_lowerIdx2_zero, Fields.Function_update_lowerIdx2_one]
   abel
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS

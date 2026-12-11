@@ -1,10 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
-import DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Parametrix
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix
 
 variable
     {X Y : Type*}
@@ -69,4 +74,4 @@ theorem split_right_inv [CompleteSpace Y]
   exact (splitError_lt_half B₂ B₁₀ hB₂ hB₁₀).trans
     (by norm_num)
 
-end DifferentialGeometry.Analysis.Parametrix
+end DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix

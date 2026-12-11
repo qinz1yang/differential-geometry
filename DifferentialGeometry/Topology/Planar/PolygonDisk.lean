@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Planar.PolygonRounding
-import DifferentialGeometry.Topology.Planar.TriangleRounding
-import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshGeometricFree
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshGeometricFree
+public import DifferentialGeometry.Topology.Planar.TriangleRounding
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -30,7 +33,7 @@ private theorem PrePolygon.exists_diffeomorph_corner_replacement_of_triangle_mes
               {x | 0 ≤ σ i * ((e i x) 1 - Real.smoothMax (ε i) ((e i x) 0) 0)} := by
   classical
   induction hcard : M.triangles.card using Nat.strong_induction_on generalizing M m with
-  | h N ih =>
+  | ind N ih =>
     dsimp only
     intro e U r σ ε R hnorm hU hσ hε hR hKU hdisj hside
     obtain ⟨x, hx⟩ := P.isSeparating_carrier.isConnected_inside.nonempty
@@ -165,7 +168,7 @@ private theorem normalized_corner_det_eq_zero
     (hb : e b = Plane.mk r (d * r)) :
     d = 0 ↔ Plane.det (a - p) (b - p) = 0 := by
   have he (x y : Plane) : e.linear (x - y) = e x - e y :=
-    e.toAffineMap.linearMap_vsub x y
+    e.toAffineMap.linear_apply_vsub x y
   have hea : e.linear (a - p) = Plane.mk (-1) 0 := by rw [he, ha, hp, sub_zero]
   have heb : e.linear (b - p) = Plane.mk r (d * r) := by rw [he, hb, hp, sub_zero]
   have hane : a - p ≠ 0 := by

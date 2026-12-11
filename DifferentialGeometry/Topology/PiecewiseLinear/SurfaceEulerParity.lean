@@ -3,10 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryEuler
-import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

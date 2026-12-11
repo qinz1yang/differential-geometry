@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -40,12 +44,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable {N : Type v} [TopologicalSpace N] [ChartedSpace H N]
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 private theorem range_restrict_eq {α : Type*} {β : Type*}
     {f : α → β} {p : α → Prop} {q : β → Prop} (H : ∀ x, p x → q (f x))
     (H' : ∀ x, q (f x) → p x) :
-    range (MapsTo.restrict f p q H) = Subtype.val ⁻¹' range f := by
+    range (MapsTo.restrict f {x | p x} {y | q y} H) = Subtype.val ⁻¹' range f := by
   ext y
   constructor
   · rintro ⟨x, rfl⟩
@@ -59,23 +63,25 @@ private theorem image_connectedComponent_restrict {α : Type*} {β : Type*}
     [TopologicalSpace α] [TopologicalSpace β] {f : α → β} (hf : IsEmbedding f)
     {p : α → Prop} {q : β → Prop} (H : ∀ x, p x → q (f x)) (H' : ∀ x, q (f x) → p x)
     (hcl : IsClopen (range f)) (z : Subtype p) :
-    MapsTo.restrict f p q H '' connectedComponent z =
-      connectedComponent (MapsTo.restrict f p q H z) := by
-  have hT : IsClopen (range (MapsTo.restrict f p q H)) := by
+    MapsTo.restrict f {x | p x} {y | q y} H '' connectedComponent z =
+      connectedComponent (MapsTo.restrict f {x | p x} {y | q y} H z) := by
+  have hT : IsClopen (range (MapsTo.restrict f {x | p x} {y | q y} H)) := by
     rw [range_restrict_eq H H']
     exact hcl.preimage continuous_subtype_val
-  let phi : Subtype p ≃ₜ ↥(range (MapsTo.restrict f p q H)) := (hf.restrict H).toHomeomorph
+  let phi : Subtype p ≃ₜ ↥(range (MapsTo.restrict f {x | p x} {y | q y} H)) :=
+    (hf.restrict (s := {x | p x}) (t := {y | q y}) H).toHomeomorph
   have h1 : phi '' connectedComponent z = connectedComponent (phi z) := by
     simpa [phi, connectedComponentIn_univ] using
       Homeomorph.image_connectedComponentIn phi (mem_univ z)
   have h3 : Subtype.val '' connectedComponent (phi z) =
-      connectedComponent (MapsTo.restrict f p q H z) := by
-    have hphi : (⟨MapsTo.restrict f p q H z, mem_range_self z⟩ :
-        ↥(range (MapsTo.restrict f p q H))) = phi z := Subtype.ext rfl
-    rw [← hT.connectedComponentIn_eq (x := MapsTo.restrict f p q H z) (mem_range_self z),
-      connectedComponentIn_eq_image (F := range (MapsTo.restrict f p q H))
-        (x := MapsTo.restrict f p q H z) (mem_range_self z), hphi]
-  have h4 : MapsTo.restrict f p q H '' connectedComponent z =
+      connectedComponent (MapsTo.restrict f {x | p x} {y | q y} H z) := by
+    have hphi : (⟨MapsTo.restrict f {x | p x} {y | q y} H z, mem_range_self z⟩ :
+        ↥(range (MapsTo.restrict f {x | p x} {y | q y} H))) = phi z := Subtype.ext rfl
+    rw [← hT.connectedComponentIn_eq (x := MapsTo.restrict f {x | p x} {y | q y} H z)
+        (mem_range_self z),
+      connectedComponentIn_eq_image (F := range (MapsTo.restrict f {x | p x} {y | q y} H))
+        (x := MapsTo.restrict f {x | p x} {y | q y} H z) (mem_range_self z), hphi]
+  have h4 : MapsTo.restrict f {x | p x} {y | q y} H '' connectedComponent z =
       Subtype.val '' (phi '' connectedComponent z) := by
     change (fun a : Subtype p => (phi a).1) '' connectedComponent z =
       Subtype.val '' (phi '' connectedComponent z)
@@ -235,8 +241,6 @@ theorem carrierEquivInl_apply_coe (C : BoundaryComponent I M)
   rw [carrierEquivInl, Homeomorph.trans_apply]
   exact (carrierHomeomorphInl_symm_apply_coe (I := I) (N := N) C _).trans h2
 
-
-
 noncomputable def carrierHomeomorphInr (C : BoundaryComponent I N) :
     ↥(BoundaryComponent.carrier C) ≃ₜ
       ↥((Sum.inr : N → M ⊕ N) '' BoundaryComponent.carrier C) :=
@@ -278,7 +282,6 @@ theorem carrierEquivInr_apply_coe (C : BoundaryComponent I N)
   rw [carrierEquivInr, Homeomorph.trans_apply]
   exact (carrierHomeomorphInr_symm_apply_coe (I := I) (M := M) C _).trans h2
 
-
 structure BinaryCollaredGluing (I : ModelWithCorners ℝ E H) (M : Type u) (N : Type v)
     [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H N] where
   left : BoundaryComponent I M
@@ -310,7 +313,6 @@ def toCollaredGluing (G : BinaryCollaredGluing I M N) : CollaredGluing I (M ⊕ 
     subst hij
     cases b <;> cases c <;> simp only [Bool.cond_true, Bool.cond_false] at h ⊢
     all_goals first
-      | rfl
       | exact absurd h (BoundaryComponent.sumInl_ne_sumInr (I := I) G.left G.right)
       | exact absurd h.symm (BoundaryComponent.sumInl_ne_sumInr (I := I) G.left G.right)
   ε _ := G.ε
@@ -362,7 +364,6 @@ def toCollaredGluing (G : BinaryCollaredGluing I M N) : CollaredGluing I (M ⊕ 
   attaching _ := (carrierEquivInl (I := I) (N := N) G.left).trans
     (G.attaching.trans (carrierEquivInr (I := I) (M := M) G.right).symm)
 
-
 theorem blocks_ne (G : BinaryCollaredGluing I M N) :
     BoundaryComponent.sumInl (I := I) (N := N) G.left ≠
       BoundaryComponent.sumInr (I := I) (M := M) G.right :=
@@ -404,7 +405,6 @@ theorem exists_ungluedChart_or_seamChart (G : BinaryCollaredGluing I M N) [IsMan
   have hman : IsManifold I 1 (M ⊕ N) := IsManifold.disjointUnion
   exact G.toCollaredGluing.exists_ungluedChart_or_seamChart x
 
-
 def ofCollaredGluing (G : CollaredGluing I M (Fin 1)) : BinaryCollaredGluing I M M where
   left := G.left 0
   right := G.right 0
@@ -424,7 +424,7 @@ end BinaryCollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 noncomputable def unitIntervalBinaryCollaredGluing :
     BinaryCollaredGluing (𝓡∂ 1) (Icc (0 : ℝ) 1) (Icc (0 : ℝ) 1) :=
@@ -434,10 +434,6 @@ theorem unitIntervalBinaryCollaredGluing_blocks_ne :
     BoundaryComponent.sumInl (I := 𝓡∂ 1) unitIntervalBinaryCollaredGluing.left ≠
       BoundaryComponent.sumInr (I := 𝓡∂ 1) unitIntervalBinaryCollaredGluing.right :=
   BinaryCollaredGluing.blocks_ne unitIntervalBinaryCollaredGluing
-
-theorem unitIntervalBinaryCollaredGluing_t2Space :
-    T2Space (Quotient unitIntervalBinaryCollaredGluing.toBoundaryGluing.setoid) :=
-  BinaryCollaredGluing.t2Space_quotient unitIntervalBinaryCollaredGluing
 
 theorem unitIntervalCollaredGluing_notMem_carrier :
     (⟨1 / 2, by norm_num⟩ : Icc (0 : ℝ) 1) ∉

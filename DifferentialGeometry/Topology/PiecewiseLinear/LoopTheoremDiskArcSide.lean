@@ -3,9 +3,37 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskMeetsPseudoCells
+
+public section
 
 open Set Topology
 

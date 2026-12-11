@@ -1,8 +1,11 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Order.Filter.Finite
-import Mathlib.Tactic
+module
 
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 
@@ -10,7 +13,6 @@ namespace IsCompact
 
 open Filter Set
 open scoped Topology
-
 
 theorem eventually_uniform_of_weighted_lipschitz
     {α : Type*} (F : ℕ → ℝ → α → ℝ) (F₀ : ℝ → α → ℝ) (w : α → ℝ)

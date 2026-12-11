@@ -1,8 +1,14 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
+module
 
-noncomputable section
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
+public import Mathlib.Algebra.EuclideanDomain.Basic
+public import Mathlib.Algebra.EuclideanDomain.Field
+
+public section
+
+section
 open Set
 
 namespace DifferentialGeometry.Analysis
@@ -21,7 +27,7 @@ theorem radius_power_bound_of_geometric_decay
   have hscale : r ≤ θ ^ n * R := (div_le_iff₀ hR).mp hhi
   have hnear : θ ^ n ≤ r / (θ * R) := by
     rw [pow_succ] at hlo
-    have hh := (lt_div_iff₀ hR).mp hlo
+    have := (lt_div_iff₀ hR).mp hlo
     apply (le_div_iff₀ (mul_pos hθ hR)).mpr
     nlinarith
   have hp : (θ ^ q) ^ n ≤ (r / (θ * R)) ^ q := by
@@ -39,7 +45,7 @@ end DifferentialGeometry.Analysis
 
 end
 
-noncomputable section
+section
 open Set
 
 namespace DifferentialGeometry.Analysis

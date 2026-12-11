@@ -1,52 +1,61 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallSublevelType
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointNormalFlowOpenCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.RadialClausesAtScale
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
+module
 
-/-!
-# LC57/LC61, noncompact branch, from LC56 at one fixed scale: every open ball is the model
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunctionAtScale
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Collapse.DistanceScaleBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.BufferedMapsAtScale
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphInterior
+public import DifferentialGeometry.Geometry.Metric.BallComparison
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTypeConclusions
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialClausesAtScale
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
+public import DifferentialGeometry.Topology.Filter.AtTop
 
-Master207A, A:23106 (LC57) and A:23460 (LC61), the branch of a NONCOMPACT model `(N, g, n)` with
-`sec ≥ 0`. The data are LC56's items, unbundled: (1) pointed Gromov–Hausdorff convergence
-`(M_i, p_i) → (N, n)` with `p_i = j i n`; (2) actual partial diffeomorphisms `j i : N ⇀ M i` with
-the A1 encoding of the exhaustion and `C¹` convergence (per radius, after a shift, of the pullbacks
-`pullbackMetricOn`); (3) a supplied LC21 cone package `(C, o)` of `(N, n)`; (4) the separate
-curvature bounds `sec_{g_i} ≥ -H_i⁻²` on `B(p_i, H_i)`, `H_i → ∞`.
-
-Conclusion: there is `R₀ > 0` such that for every fixed `R ≥ R₀` one tail has, for every
-`ρ ∈ [1/5, 2]`, a diffeomorphism of the OPEN distance ball `B(p_i, ρ R)` (original metric) onto the
-model `N` (an open partial diffeomorphism with target everything).
-
-Proof at the fixed scale `R` (rescaled instances supplied by name):
-* LC54 with open cores (`exists_point_outward_normalFlow_openCore`): field `V`, coordinate `u`,
-  `int {u ≤ T} ≅ N`;
-* LC30 at `R` on the model (`exists_point_distance_core_function_at_scale`): `ζ`;
-* LC57 (1)–(2) (`exists_scale_eventually_cone_radial_witnesses`): `η_i`;
-* GAP A2 (`exists_shifted_buffered_maps_at_scale`): the buffered LC50 data on `B(n, 11R)`;
-* GAP B (`radialScaled_field_pairing_le`): the collar pairing of `R • V` at `R⁻² g`;
-* `eventually_open_ball_sublevel_type`: `B_R(p_i, ρ) ≅ int {u ≤ ρ'}`.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Bundle
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Manifold
-open GC.MetricGeometry
+open DifferentialGeometry.Geometry.Metric
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -62,55 +71,42 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, IsRiemannianManifold I (M i)] [hMc : ∀ i, CompleteSpace (M i)]
   [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
 
-/-- Shifting the index of an eventual statement. -/
-theorem eventually_atTop_of_eventually_add_nat {P : ℕ → Prop} (i₀ : ℕ)
-    (h : ∀ᶠ k in atTop, P (k + i₀)) : ∀ᶠ i in atTop, P i := by
-  obtain ⟨K, hK⟩ := eventually_atTop.mp h
-  refine eventually_atTop.mpr ⟨K + i₀, fun i hi => ?_⟩
-  have h' := hK (i - i₀) (by omega)
-  rwa [Nat.sub_add_cancel (by omega : i₀ ≤ i)] at h'
-
-/-- **LC57/LC61 noncompact branch from LC56 at a fixed scale.** For a complete connected
-noncompact model with `sec ≥ 0`, LC56's data (pointed convergence with `p_i = j i n`, the A1
-maps, a cone package, separate curvature bounds) give `R₀ > 0` such that for every `R ≥ R₀` one
-tail has every open ball `B(p_i, ρ R)`, `ρ ∈ [1/5, 2]`, diffeomorphic to the model `N`. -/
+omit [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)] in
 theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim : ℕ}
     (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
-    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
+    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, Comparison.SectionalBoundedBelowAt g x 0)
     (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : RadialConeData o)
     (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
     (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
     (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
-    (hGH : PointedGHConverges (fun i => j i n) n)
+    (hGH : Approximation.PointedGHConverges (fun i => j i n) n)
     (hC1 : ∀ r : ℝ, 0 < r → ∃ i₀ : ℕ, ∃ hsub : ∀ k,
       ((⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N) : Set N) ⊆
         (j (k + i₀)).source,
       ∀ C : Set (⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
         IsCompact C → MetricCPConvergenceOn C 1
-          (fun k => PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
+          (fun k => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
           (g.restrictOpen _) (g.restrictOpen _))
     (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
     (hsecM : ∀ i, ∀ y ∈ Metric.ball (j i n) (Hb i),
-      SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
+      Comparison.SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
     ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
       ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
         Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ := by
-  -- LC54 with open cores, in the original metric
   obtain ⟨V, ℓ, hℓ, A₂, hA₂, hVB, hVdir, u, hu, hucpt, -, hsmooth, hdu, hcore⟩ :=
     exists_point_outward_normalFlow_openCore g hNorm
-      (fun x => (sectionalBoundedBelowAt_zero_iff g x).mp (hsec x)) n
+      (fun x => (Comparison.sectionalBoundedBelowAt_zero_iff g x).mp (hsec x)) n
   set T₀ : ℝ := ℓ + 1 with hT₀def
   obtain ⟨B₀, hB₀⟩ := (hucpt T₀).isBounded.subset_ball n
-  -- thresholds: the model cone map for `ζ`, and LC57 (1)–(2) for `η_i`
   set τ : ℝ := radialSmoothingConeError ((1 / 64) / 4) / 2 with hτdef
   have hrs : 0 < radialSmoothingConeError ((1 / 64 : ℝ) / 4) :=
     radialSmoothingConeError_pos (by norm_num)
   have hrs1 : radialSmoothingConeError ((1 / 64 : ℝ) / 4) ≤ 1 / 600 := min_le_left _ _
   obtain ⟨R₁, hR₁⟩ := hcone τ (by positivity) (by linarith)
-  have hmetricN := riemannianEDistOf_eq_ofReal_dist g hNorm
+  have hmetricN := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hNorm
   have hmetricM : ∀ i a b, riemannianEDistOf (gSeq i) a b = ENNReal.ofReal (dist a b) :=
-    fun i => riemannianEDistOf_eq_ofReal_dist (gSeq i) (hSeqNorm i)
+    fun i => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment (gSeq i) (hSeqNorm i)
   obtain ⟨R₂, -, hG1⟩ := exists_scale_eventually_cone_radial_witnesses (M := M) gSeq hmetricM
     hGH Hc hcone Hb hHb hsecM (δ := 1 / 2) (ε := ((1 / 64 : ℝ≥0) : ℝ)) (e := 1 / 80)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
@@ -123,14 +119,12 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
   have hRB : 2 * B₀ + 1 ≤ R := (le_max_right _ _).trans ((le_max_right _ _).trans hRR)
   have hR : 0 < R := by linarith
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
-  -- `ζ`: LC30 at scale `R` on the model
   have hsecN : ∀ y ∈ Metric.ball n (400 * R),
-      SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := fun y _ =>
+      Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := fun y _ =>
     (hsec y).mono (by have := sq_nonneg R⁻¹; nlinarith)
   obtain ⟨ζ, hζclose, hζlip, Wζ, hWζ, hcollarW, hζW⟩ :=
     exists_point_distance_core_function_at_scale g hmetricN hR (hR₁ R hR hR1).some Hc hsecN
       (by linarith)
-  -- `η_i`: LC57 (1)–(2) at scale `R`, as the core theorems' inputs
   let Q : ∀ i, (M i → ℝ) → Prop := fun i F =>
     letI := (mM i).rescale R⁻¹ (inv_pos.mpr hR)
     let gR : SmoothRiemannianMetric I (M i) :=
@@ -154,7 +148,6 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     have hηi : η i = hi.choose := dite_eq_left hi
     rw [hηi]
     exact hi.choose_spec
-  -- the buffered LC50 data at scale `R`
   obtain ⟨i₀, hsub, hU, hsrc, hpull, hconvR, hball⟩ :=
     exists_shifted_buffered_maps_at_scale g gSeq n j hC1 hR
   have hnU : n ∈ Metric.ball n (11 * R) := Metric.mem_ball_self (by positivity)
@@ -163,18 +156,18 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     (mN := m.rescale R⁻¹ hRi) (rbN := radialScaledBundle g R⁻¹ hRi)
     (rmN := radialScaledManifold (m := m) g hmetricN R⁻¹ hRi)
     (cN := (m.rescale_completeSpace_iff R⁻¹ hRi).mpr hNc)
-    (crN := radialScaledContinuous g R⁻¹ hRi)
+    (crN := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) g).toContinuousRiemannianMetric))
     (M := fun k => M (k + i₀)) (mM := fun k => (mM (k + i₀)).rescale R⁻¹ hRi)
     (rbM := fun k => radialScaledBundle (gSeq (k + i₀)) R⁻¹ hRi)
     (rmM := fun k => radialScaledManifold (m := mM (k + i₀)) (gSeq (k + i₀)) (hmetricM (k + i₀))
       R⁻¹ hRi)
     (cM := fun k => ((mM (k + i₀)).rescale_completeSpace_iff R⁻¹ hRi).mpr (hMc (k + i₀)))
-    (crM := fun k => radialScaledContinuous (gSeq (k + i₀)) R⁻¹ hRi)
+    (crM := fun k => Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq (k + i₀))).toContinuousRiemannianMetric))
     (T₀ := T₀) (Wu := {x | 0 < u x}) (ε := (1 / 64 : ℝ≥0))
     hdim (scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) g) (isMetricNorm_of_riemannianBundle _)
     ⟨Metric.ball n (11 * R), Metric.isOpen_ball⟩ ⟨n, hnU⟩ ?hbuf
     (fun k => scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2)
-      (PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀))))
+      (DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀))))
     (fun k => scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq (k + i₀)))
     (fun k => isMetricNorm_of_riemannianBundle _)
     (fun k => (openSubtypePartialDiffeomorph I _ hU).trans (j (k + i₀))) hsrc hpull ?hconv
@@ -230,9 +223,9 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     exact hk
   obtain ⟨T₁, hT₁, hfin⟩ := hstep
   obtain ⟨Ψb, hΨbs, hΨbt⟩ := hcore ((T₀ + T₁) / 2) (by linarith)
-  refine eventually_atTop_of_eventually_add_nat i₀ (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
+  refine (Filter.eventually_atTop_add_nat_iff (P := fun i => ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
     ∃ Ψ : PartialDiffeomorph I I (M i) N ∞,
-      Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ) ?_
+      Ψ.source = Metric.ball (j i n) (ρ * R) ∧ Ψ.target = univ) i₀).mp ?_
   filter_upwards [hfin] with k hk
   intro ρ hρ
   obtain ⟨Ψ, hΨs, hΨt⟩ := hk ρ hρ ((T₀ + T₁) / 2) ⟨by linarith, by linarith⟩
@@ -256,5 +249,50 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     rw [hΨt]
     rw [hΨbs] at h
     exact h
+
+
+omit [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)] in
+theorem exists_scale_eventually_open_balls_diffeomorphic [NoncompactSpace N] {mdim : ℕ}
+    (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
+    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, Comparison.SectionalBoundedBelowAt g x 0)
+    (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : RadialConeData o)
+    (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
+      Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+    (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
+    (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
+    (hGH : Approximation.PointedGHConverges (fun i => j i n) n)
+    (hC1 : ∀ r : ℝ, 0 < r → ∃ i₀ : ℕ, ∃ hsub : ∀ k,
+      ((⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N) : Set N) ⊆
+        (j (k + i₀)).source,
+      ∀ C : Set (⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
+        IsCompact C → MetricCPConvergenceOn C 1
+          (fun k => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
+          (g.restrictOpen _) (g.restrictOpen _))
+    (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
+    (hsecM : ∀ i, ∀ y ∈ Metric.ball (j i n) (Hb i),
+      Comparison.SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
+    ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ₁ ∈ Icc (1 / 5 : ℝ) 2,
+      ∀ ρ₂ ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I I (M i) (M i) ∞,
+        Ψ.source = Metric.ball (j i n) (ρ₁ * R) ∧ Ψ.target = Metric.ball (j i n) (ρ₂ * R) := by
+  obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_open_ball_model_type hdim g hNorm hsec n Hc
+    hcone gSeq hSeqNorm j hGH hC1 Hb hHb hsecM
+  refine ⟨R₀, hR₀, fun R hR => ?_⟩
+  filter_upwards [hall R hR] with i hi ρ₁ hρ₁ ρ₂ hρ₂
+  obtain ⟨Ψ₁, h1s, h1t⟩ := hi ρ₁ hρ₁
+  obtain ⟨Ψ₂, h2s, h2t⟩ := hi ρ₂ hρ₂
+  refine ⟨Ψ₁.trans Ψ₂.symm, ?_, ?_⟩
+  · rw [PartialDiffeomorph.trans_source, h1s, PartialDiffeomorph.symm_source, h2t, preimage_univ,
+      inter_univ]
+  · ext y
+    constructor
+    · intro hy
+      have hy' : y ∈ Ψ₂.source := hy.1
+      rwa [h2s] at hy'
+    · intro hy
+      have hy' : y ∈ Ψ₂.source := by rwa [h2s]
+      refine ⟨hy', ?_⟩
+      change Ψ₂ y ∈ Ψ₁.target
+      rw [h1t]
+      exact mem_univ _
 
 end DifferentialGeometry.Geometry.Collapse

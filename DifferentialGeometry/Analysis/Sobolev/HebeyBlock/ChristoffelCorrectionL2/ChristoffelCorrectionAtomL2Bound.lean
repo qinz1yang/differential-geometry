@@ -1,20 +1,13 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.SobolevBound
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.SobolevBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -25,10 +18,9 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,12 +60,12 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 private lemma trivToE_chartBasisVecFiber_eq_chartModelBasis
     (α : M) (m : Fin (Module.finrank ℝ E)) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+    trivToE (I := I) α b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m := by
   classical
   change trivToE (I := I) α b
-      (trivFromE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m)) = _
-  exact trivToE_trivFromE (I := I) α hb _
+      (trivFromE (I := I) α b (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m)) = _
+  exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb _
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -82,25 +74,25 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVec_apply_chartBasisVec_eq_su
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (k m : Fin (Module.finrank ℝ E)) :
     chartLeviCivitaParallelCLM (I := I) g α b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) =
       ∑ p : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α k m p (extChartAt I α b) •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b := by
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α k m p (extChartAt I α b) •
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p b := by
   classical
   rw [chartLeviCivitaParallelCLM_apply]
   have hX_id :
-      trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m :=
+      trivToE (I := I) α b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α m b) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m :=
     trivToE_chartBasisVecFiber_eq_chartModelBasis (I := I) α m hb
   have hv_id :
-      trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k :=
+      trivToE (I := I) α b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) =
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k :=
     trivToE_chartBasisVecFiber_eq_chartModelBasis (I := I) α k hb
   rw [christoffelCorrection_apply]
   rw [hv_id, hX_id]
   have hrepr_v : ∀ i : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) i =
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) i =
         if i = k then (1 : ℝ) else 0 := by
     intro i
     rw [Module.Basis.repr_self]
@@ -108,7 +100,7 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVec_apply_chartBasisVec_eq_su
     · subst hi; simp
     · simp [hi]
   have hrepr_Y : ∀ j : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m)) j =
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m)) j =
         if j = m then (1 : ℝ) else 0 := by
     intro j
     rw [Module.Basis.repr_self]
@@ -121,15 +113,15 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVec_apply_chartBasisVec_eq_su
         trivFromE (I := I) α b
             (∑ j : Fin (Module.finrank ℝ E),
               ∑ p : Fin (Module.finrank ℝ E),
-                (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) i *
-                    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m)) j *
-                    chartChristoffel (I := I) g α i j p
+                (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k)) i *
+                    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m)) j *
+                    ChartBridge.Christoffel.chartChristoffel (I := I) g α i j p
                       (extChartAt I α b)) •
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p) =
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p) =
           (if i = k then
               ∑ p : Fin (Module.finrank ℝ E),
-                chartChristoffel (I := I) g α k m p (extChartAt I α b) •
-                  trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)
+                ChartBridge.Christoffel.chartChristoffel (I := I) g α k m p (extChartAt I α b) •
+                  trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p)
             else 0) := by
     intro i
     by_cases hik : i = k
@@ -140,16 +132,16 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVec_apply_chartBasisVec_eq_su
           ∀ j : Fin (Module.finrank ℝ E),
             trivFromE (I := I) α b
                 (∑ p : Fin (Module.finrank ℝ E),
-                  (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) i *
-                      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m)) j *
-                      chartChristoffel (I := I) g α i j p
+                  (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) i *
+                      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m)) j *
+                      ChartBridge.Christoffel.chartChristoffel (I := I) g α i j p
                         (extChartAt I α b)) •
-                    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p) =
+                    (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p) =
               (if j = m then
                   ∑ p : Fin (Module.finrank ℝ E),
-                    chartChristoffel (I := I) g α i m p
+                    ChartBridge.Christoffel.chartChristoffel (I := I) g α i m p
                         (extChartAt I α b) •
-                      trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)
+                      trivFromE (I := I) α b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p)
                 else 0) := by
         intro j
         by_cases hjm : j = m
@@ -166,11 +158,11 @@ private lemma chartLeviCivitaParallelCLM_chartBasisVec_apply_chartBasisVec_eq_su
           have h_sum_zero :
               (∑ p : Fin (Module.finrank ℝ E),
                   trivFromE (I := I) α b
-                    ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) i *
-                        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m)) j *
-                        chartChristoffel (I := I) g α i j p
+                    ((((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) i *
+                        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m)) j *
+                        ChartBridge.Christoffel.chartChristoffel (I := I) g α i j p
                           (extChartAt I α b)) •
-                      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)) = 0 := by
+                      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p)) = 0 := by
             refine Finset.sum_eq_zero ?_
             intro p _
             rw [map_smul]
@@ -201,16 +193,16 @@ private lemma g_inner_sum_smul_chartBasisVec_self_eq_double_sum
     (g : SmoothRiemannianMetric I M) (α : M) (b : M)
     (a : Fin (Module.finrank ℝ E) → ℝ) :
     g.inner b (∑ p : Fin (Module.finrank ℝ E),
-                  a p • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b)
+                  a p • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p b)
             (∑ q : Fin (Module.finrank ℝ E),
-                  a q • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q b) =
+                  a q • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α q b) =
       ∑ p : Fin (Module.finrank ℝ E),
         ∑ q : Fin (Module.finrank ℝ E),
-          a p * a q * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q := by
+          a p * a q * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q := by
   classical
   have h_left :
-      g.inner b (∑ p, a p • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b) =
-        ∑ p, a p • g.inner b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p b) := by
+      g.inner b (∑ p, a p • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p b) =
+        ∑ p, a p • g.inner b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α p b) := by
     rw [map_sum]
     refine Finset.sum_congr rfl ?_
     intro p _
@@ -235,21 +227,21 @@ private lemma g_inner_Phi_eq_double_sum
     (k : Fin (Module.finrank ℝ E)) :
     g.inner b
         (chartLeviCivitaParallelCLM (I := I) g α b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
         (chartLeviCivitaParallelCLM (I := I) g α b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)) =
       ∑ p : Fin (Module.finrank ℝ E),
         ∑ q : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-            chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q := by
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q := by
   classical
   rw [chartLeviCivitaParallelCLM_chartBasisVec_apply_chartBasisVec_eq_sum
       (I := I) (M := M) g α hb_base k k]
   exact g_inner_sum_smul_chartBasisVec_self_eq_double_sum (I := I) (M := M) g α b
-    (fun p => chartChristoffel (I := I) g α k k p (extChartAt I α b))
+    (fun p => ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b))
 
 private theorem g_inner_chartLeviCivitaParallelCLM_chartBasisVec_self_le_const_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -260,28 +252,28 @@ private theorem g_inner_chartLeviCivitaParallelCLM_chartBasisVec_self_le_const_o
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         g.inner b
             (chartLeviCivitaParallelCLM (I := I) g α b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
             (chartLeviCivitaParallelCLM (I := I) g α b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) ≤ K := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)) ≤ K := by
   classical
   obtain ⟨CΓ, hCΓ_nn, hCΓ_le⟩ :=
-    chartChristoffel_bdd_on_pou_tsupport (I := I) (M := M) g α
+    Spectral.Tensor.Estimates.ChristoffelCorrection.chartChristoffel_bdd_on_pou_tsupport (I := I) (M := M) g α
   set K_M : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_M_def
   have hK_M_compact : IsCompact K_M :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.pouTsupport_isCompact
+    DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.pouTsupport_isCompact
       (I := I) (M := M) α
   have hK_M_sub : K_M ⊆ (chartAt H α).source := by
     intro b hb
-    exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α hb
+    exact (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) α hb
   have h_gram_each : ∀ p q : Fin (Module.finrank ℝ E),
       ∃ Cpq : ℝ, 0 < Cpq ∧ ∀ b ∈ K_M,
-        |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| ≤ Cpq := by
+        |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| ≤ Cpq := by
     intro p q
     exact
-      chartGramMatrix_entry_isBounded_on_compact
+      Spectral.Tensor.UniformChartBounds.Metric.chartGramMatrix_entry_isBounded_on_compact
         (I := I) (M := M) g α p q hK_M_compact hK_M_sub
   choose Cpq_fn hCpq_pos hCpq_le using h_gram_each
   set s : Finset (Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)) :=
@@ -297,7 +289,7 @@ private theorem g_inner_chartLeviCivitaParallelCLM_chartBasisVec_self_le_const_o
     refine (hCpq_pos pq₀.1 pq₀.2).le.trans ?_
     exact Finset.le_sup' (fun pq => Cpq_fn pq.1 pq.2) hpq₀_mem
   have hC_G_bd : ∀ p q : Fin (Module.finrank ℝ E), ∀ b ∈ K_M,
-      |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| ≤ C_G := by
+      |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| ≤ C_G := by
     intro p q b hb
     refine (hCpq_le p q b hb).trans ?_
     have hpq_mem : (p, q) ∈ s := Finset.mem_univ _
@@ -305,87 +297,87 @@ private theorem g_inner_chartLeviCivitaParallelCLM_chartBasisVec_self_le_const_o
   refine ⟨(Module.finrank ℝ E : ℝ) ^ 2 * CΓ ^ 2 * C_G, by positivity, ?_⟩
   intro b hb
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     exact hK_M_sub hb
   have hb_in_chartImage :
       extChartAt I α b ∈ (extChartAt I α) '' K_M := by
     exact ⟨b, hb, rfl⟩
   have hCΓ_at : ∀ i j p : Fin (Module.finrank ℝ E),
-      |chartChristoffel (I := I) g α i j p (extChartAt I α b)| ≤ CΓ :=
+      |ChartBridge.Christoffel.chartChristoffel (I := I) g α i j p (extChartAt I α b)| ≤ CΓ :=
     fun i j p => hCΓ_le (extChartAt I α b) hb_in_chartImage i j p
   rw [g_inner_Phi_eq_double_sum (I := I) (M := M) g α hb_base k]
   have h_tri :
       |∑ p : Fin (Module.finrank ℝ E),
           ∑ q : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-              chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| ≤
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| ≤
         ∑ p : Fin (Module.finrank ℝ E),
           ∑ q : Fin (Module.finrank ℝ E),
-            |chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-              chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| :=
+            |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| :=
     (Finset.abs_sum_le_sum_abs _ _).trans
       (Finset.sum_le_sum (fun p _ => Finset.abs_sum_le_sum_abs _ _))
   have h_per : ∀ p q : Fin (Module.finrank ℝ E),
-      |chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-        chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| ≤ CΓ * CΓ * C_G := by
+      |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+        ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| ≤ CΓ * CΓ * C_G := by
     intro p q
     have hΓp := hCΓ_at k k p
     have hΓq := hCΓ_at k k q
     have hG := hC_G_bd p q b hb
     have h_abs :
-        |chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-          chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| =
-        |chartChristoffel (I := I) g α k k p (extChartAt I α b)| *
-          |chartChristoffel (I := I) g α k k q (extChartAt I α b)| *
-          |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| := by
+        |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| =
+        |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b)| *
+          |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b)| *
+          |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| := by
       rw [abs_mul, abs_mul]
     rw [h_abs]
-    have hΓq_nn : 0 ≤ |chartChristoffel (I := I) g α k k q (extChartAt I α b)| :=
+    have hΓq_nn : 0 ≤ |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b)| :=
       abs_nonneg _
-    have hG_nn : 0 ≤ |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| := abs_nonneg _
-    have hΓp_nn : 0 ≤ |chartChristoffel (I := I) g α k k p (extChartAt I α b)| :=
+    have hG_nn : 0 ≤ |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| := abs_nonneg _
+    have hΓp_nn : 0 ≤ |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b)| :=
       abs_nonneg _
     have h_step1 :
-        |chartChristoffel (I := I) g α k k p (extChartAt I α b)| *
-          |chartChristoffel (I := I) g α k k q (extChartAt I α b)| ≤
+        |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b)| *
+          |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b)| ≤
         CΓ * CΓ :=
       mul_le_mul hΓp hΓq hΓq_nn hCΓ_nn
     have h_step1_nn : 0 ≤ CΓ * CΓ := mul_nonneg hCΓ_nn hCΓ_nn
     have h_lhs_nn :
-        0 ≤ |chartChristoffel (I := I) g α k k p (extChartAt I α b)| *
-              |chartChristoffel (I := I) g α k k q (extChartAt I α b)| :=
+        0 ≤ |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b)| *
+              |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b)| :=
       mul_nonneg hΓp_nn hΓq_nn
     have h_step2 :
-        (|chartChristoffel (I := I) g α k k p (extChartAt I α b)| *
-            |chartChristoffel (I := I) g α k k q (extChartAt I α b)|) *
-          |DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| ≤
+        (|ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b)| *
+            |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b)|) *
+          |DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| ≤
         (CΓ * CΓ) * C_G :=
       mul_le_mul h_step1 hG hG_nn h_step1_nn
     exact h_step2
   have h_dbl_sum_le :
       (∑ p : Fin (Module.finrank ℝ E),
           ∑ q : Fin (Module.finrank ℝ E),
-            |chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-              chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q|) ≤
+            |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q|) ≤
         (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) * (CΓ * CΓ * C_G)) := by
     have h_inner_sum_le : ∀ p : Fin (Module.finrank ℝ E),
         (∑ q : Fin (Module.finrank ℝ E),
-            |chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-              chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q|) ≤
+            |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q|) ≤
           (Module.finrank ℝ E : ℝ) * (CΓ * CΓ * C_G) := by
       intro p
       have h_le :=
         Finset.sum_le_sum (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
           (f := fun q =>
-            |chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-              chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q|)
+            |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q|)
           (g := fun _ => CΓ * CΓ * C_G)
           (fun q _ => h_per p q)
       have h_const :
@@ -398,9 +390,9 @@ private theorem g_inner_chartLeviCivitaParallelCLM_chartBasisVec_self_le_const_o
       Finset.sum_le_sum (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
         (f := fun p =>
           ∑ q : Fin (Module.finrank ℝ E),
-            |chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-              chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q|)
+            |ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q|)
         (g := fun _ => (Module.finrank ℝ E : ℝ) * (CΓ * CΓ * C_G))
         (fun p _ => h_inner_sum_le p)
     have h_const_outer :
@@ -412,14 +404,14 @@ private theorem g_inner_chartLeviCivitaParallelCLM_chartBasisVec_self_le_const_o
   have h_abs_le_self :
       ∑ p : Fin (Module.finrank ℝ E),
           ∑ q : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-              chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q ≤
+            ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q ≤
         |∑ p : Fin (Module.finrank ℝ E),
             ∑ q : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) g α k k p (extChartAt I α b) *
-                chartChristoffel (I := I) g α k k q (extChartAt I α b) *
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b p q| := le_abs_self _
+              ChartBridge.Christoffel.chartChristoffel (I := I) g α k k p (extChartAt I α b) *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g α k k q (extChartAt I α b) *
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α b p q| := le_abs_self _
   have h_chain := h_abs_le_self.trans (h_tri.trans h_dbl_sum_le)
   have h_arith :
       (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) * (CΓ * CΓ * C_G)) =
@@ -435,11 +427,11 @@ private theorem chartAtlasPOU_mul_sqrt_g_inner_Phi_le_sqrt_const_globally
             Real.sqrt
               (g.inner b
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))) ≤ Real.sqrt K := by
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))) ≤ Real.sqrt K := by
   classical
   obtain ⟨K, hK_nn, h_pt⟩ :=
     g_inner_chartLeviCivitaParallelCLM_chartBasisVec_self_le_const_on_pouTsupport
@@ -449,8 +441,8 @@ private theorem chartAtlasPOU_mul_sqrt_g_inner_Phi_le_sqrt_const_globally
   set ρ_b : ℝ := ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b with hρ_b_def
   set Φ_b : TangentSpace I b :=
     chartLeviCivitaParallelCLM (I := I) g α b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b) with hΦ_b_def
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b) with hΦ_b_def
   set q_b : ℝ := g.inner b Φ_b Φ_b with hq_b_def
   have hq_b_nn : 0 ≤ q_b := by
     rw [hq_b_def]
@@ -495,11 +487,11 @@ theorem chartAtlasPOU_mul_sqrt_g_inner_chartLeviCivitaParallelCLM_chartBasisVec_
             Real.sqrt
               (g.inner b
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)))) 2
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)))) 2
         (riemannianVolumeMeasure (I := I) (M := M) g) ≤
       ENNReal.ofReal C := by
   classical
@@ -513,11 +505,11 @@ theorem chartAtlasPOU_mul_sqrt_g_inner_chartLeviCivitaParallelCLM_chartBasisVec_
       Real.sqrt
         (g.inner b
           (chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
           (chartLeviCivitaParallelCLM (I := I) g α b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))) with hf_def
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))) with hf_def
   have hf_nn : ∀ b : M, 0 ≤ f b := by
     intro b
     rw [hf_def]
@@ -531,18 +523,18 @@ theorem chartAtlasPOU_mul_sqrt_g_inner_chartLeviCivitaParallelCLM_chartBasisVec_
     exact h_pt b
   let Φ : ∀ b : M, TangentSpace I b := fun b =>
     chartLeviCivitaParallelCLM (I := I) g α b
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)
   let S : Set M := tsupport (fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
   have hΦ_repr : ContMDiffOn I 𝓘(ℝ, E) ∞
       (fun b : M => chartESectionRepr (I := I) α Φ b)
       ((chartAt H α).source) := by
     have hop :=
-      chartLeviCivitaParallelCLM_chartBasisVec_trivImage_contMDiffOn_chartSource
+      Spectral.Tensor.UniformChartBounds.chartLeviCivitaParallelCLM_chartBasisVec_trivImage_contMDiffOn_chartSource
         (I := I) (M := M) g α k
     have hconst : ContMDiffOn I 𝓘(ℝ, E) ∞
-        (fun _ : M => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+        (fun _ : M => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
         ((chartAt H α).source) := contMDiffOn_const
     have happly := hop.clm_apply hconst
     refine happly.congr ?_
@@ -561,7 +553,7 @@ theorem chartAtlasPOU_mul_sqrt_g_inner_chartLeviCivitaParallelCLM_chartBasisVec_
     exact h_at'.continuousWithinAt.mono (fun x hx =>
       (pouTsupport_subset_baseSet (I := I) (M := M) α) hx)
   have hi : ContinuousOn (fun b : M => g.inner b (Φ b) (Φ b)) S :=
-    metric_inner_sections_continuousOn (I := I) (M := M) g hΦ_on hΦ_on
+    Spectral.Tensor.NormEstimates.continuousOn_g_inner (I := I) (M := M) g hΦ_on hΦ_on
   have hf_restrict : AEStronglyMeasurable f
       ((riemannianVolumeMeasure (I := I) (M := M) g).restrict S) := by
     apply ContinuousOn.aestronglyMeasurable_of_isCompact
@@ -621,7 +613,7 @@ theorem chartAtlasPOU_mul_sqrt_g_inner_chartLeviCivitaParallelCLM_chartBasisVec_
 theorem g3_christoffel_atom_eLpNorm_le_uniform_intrinsic_pou
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (_S : SmoothCcTensorH1 g r s) (α : M)
+      ∀ (_S : Spectral.Tensor.Variational.SmoothCcTensorH1 g r s) (α : M)
         (k : Fin (Module.finrank ℝ E)),
         eLpNorm
           (fun b : M =>
@@ -629,16 +621,16 @@ theorem g3_christoffel_atom_eLpNorm_le_uniform_intrinsic_pou
               Real.sqrt
                 (g.inner b
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)))) 2
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)))) 2
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         ENNReal.ofReal C := by
   classical
   set S_act : Finset M :=
-    chartAtlasPOUActiveFinset (I := I) (M := M) with hS_act_def
+    Spectral.Tensor.NormEstimates.TensorComponent.chartAtlasPOUActiveFinset (I := I) (M := M) with hS_act_def
   have hper : ∀ α : M, ∀ k : Fin (Module.finrank ℝ E),
       ∃ C : ℝ, 0 ≤ C ∧
         eLpNorm
@@ -647,11 +639,11 @@ theorem g3_christoffel_atom_eLpNorm_le_uniform_intrinsic_pou
               Real.sqrt
                 (g.inner b
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
                   (chartLeviCivitaParallelCLM (I := I) g α b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)))) 2
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)))) 2
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         ENNReal.ofReal C := by
     intro α k
@@ -669,11 +661,11 @@ theorem g3_christoffel_atom_eLpNorm_le_uniform_intrinsic_pou
             Real.sqrt
               (g.inner b
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)))) 2
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)))) 2
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         ENNReal.ofReal (Cα_k α k) :=
     fun α k => (Classical.choose_spec (hper α k)).2
@@ -716,18 +708,18 @@ theorem g3_christoffel_atom_eLpNorm_le_uniform_intrinsic_pou
       ENNReal.ofReal_le_ofReal h_in_sum
     exact (hCα_k_bd α k).trans hofReal_le
   · have h_zero : ∀ b : M, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b = 0 :=
-      chartAtlasPOU_eq_zero_of_notMem_activeFinset (I := I) (M := M) hα
+      Spectral.Tensor.NormEstimates.TensorComponent.chartAtlasPOU_eq_zero_of_notMem_activeFinset (I := I) (M := M) hα
     have h_integrand_zero :
         (fun b : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
             Real.sqrt
               (g.inner b
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b))
                 (chartLeviCivitaParallelCLM (I := I) g α b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)))) =
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)))) =
         (fun _ : M => (0 : ℝ)) := by
       funext b
       rw [h_zero b]; ring

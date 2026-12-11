@@ -1,31 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
 
-/-!
-# Chart-wise convergence of maps between manifolds: local consequences
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
 
-The chart-wise `C^m` convergence `hs j → h` of maps `A → B` used by W1 and W2 is the clause
-```
-∀ p q K, IsCompact K → K ⊆ (extChartAt I p).target →
-  MapsTo (h ∘ (extChartAt I p).symm) K (extChartAt J q).source →
-  (∀ᶠ j in atTop, MapsTo (hs j ∘ (extChartAt I p).symm) K (extChartAt J q).source) ∧
-  MapCPConvergenceOn K m (ψ_q ∘ hs j ∘ φ_p⁻¹) (ψ_q ∘ h ∘ φ_p⁻¹)
-```
-This file proves its local consequences:
-* `eventually_injOn_isInvertible_fderiv_of_mapCPConvergenceOn` (Euclidean kernel): `C¹`
-  convergence on a convex set to a map whose derivative is close to a fixed isomorphism gives,
-  eventually, injectivity and invertible derivatives;
-* `isInvertible_fderiv_chartRep_iff`: invertibility of the derivative of a coordinate
-  expression in arbitrary charts is invertibility of `mfderiv`;
-* `eventually_mapsTo_of_chart_tendsto` (LU): local uniform `C⁰` convergence;
-* `exists_isOpen_eventually_injOn_isInvertible_mfderiv`: near a point where `mfderiv h` is
-  invertible, eventually every `hs j` is injective with invertible `mfderiv` on one fixed open
-  neighbourhood.
--/
+public section
 
 set_option autoImplicit false
 
@@ -36,16 +19,13 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 section Kernel
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Euclidean kernel of W2.** If `G i → G₀` in `C¹` on a convex set `s` and the derivative of
-`G₀` is within `(4 (‖L⁻¹‖ + 1))⁻¹` of a fixed isomorphism `L` on `s`, then eventually every `G i`
-is injective on `s` with invertible derivatives there. -/
 theorem eventually_injOn_isInvertible_fderiv_of_mapCPConvergenceOn
     {G : ℕ → E → F} {G₀ : E → F} {s : Set E} (hs : Convex ℝ s) (L : E ≃L[ℝ] F)
     (hG₀ : ∀ y ∈ s, DifferentiableAt ℝ G₀ y)
@@ -93,11 +73,11 @@ theorem eventually_injOn_isInvertible_fderiv_of_mapCPConvergenceOn
       (L.symm : F →L[ℝ] E).comp (fderiv ℝ (G i) y) := fun y hy =>
     ((L.symm : F →L[ℝ] E).hasFDerivAt.comp y (hdi y hy).hasFDerivAt).fderiv
   refine ⟨?_, fun y hy => ?_⟩
-  · have hinj := DifferentialGeometry.Coordinates.injOn_of_fderiv_near_id hs
+  · have hinj := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.injOn_of_fderiv_near_id hs
       (G := fun z => L.symm (G i z)) (ε := 1 / 2) (by norm_num) hdiff'
       (fun y hy => by rw [hfd' y hy]; exact hT y hy)
     exact InjOn.of_comp (f := G i) (g := L.symm) hinj
-  · have hTinv := DifferentialGeometry.Coordinates.isInvertible_of_norm_id_sub_lt
+  · have hTinv := ContinuousLinearMap.invertible_of_id_sub
       ((hT y hy).trans_lt (by norm_num))
     exact (ContinuousLinearMap.isInvertible_equiv_comp (e := L.symm)).mp hTinv
 
@@ -111,8 +91,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {B : Type*} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [FiniteDimensional ℝ E'] [J.Boundaryless] in
-/-- The coordinate expression of a `C¹` map in arbitrary extended charts is `C¹` on the open set
-where it is defined. -/
 theorem contDiffOn_one_chartRep {f : A → B} (hf : ContMDiff I J 1 f) (p : A) (q : B) :
     ContDiffOn ℝ 1 (fun y => extChartAt J q (f ((extChartAt I p).symm y)))
       ((extChartAt I p).target ∩ (extChartAt I p).symm ⁻¹' (f ⁻¹' (extChartAt J q).source)) :=
@@ -123,17 +101,7 @@ theorem contDiffOn_one_chartRep {f : A → B} (hf : ContMDiff I J 1 f) (p : A) (
       simp only [mem_preimage, extChartAt_source] at h ⊢
       exact h))
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ A] [FiniteDimensional ℝ E'] [J.Boundaryless]
-  [IsManifold J ∞ B] in
-theorem isOpen_chartRep_domain {f : A → B} (hf : Continuous f) (p : A) (q : B) :
-    IsOpen ((extChartAt I p).target ∩
-      (extChartAt I p).symm ⁻¹' (f ⁻¹' (extChartAt J q).source)) :=
-  (continuousOn_extChartAt_symm p).isOpen_inter_preimage (isOpen_extChartAt_target p)
-    ((isOpen_extChartAt_source q).preimage hf)
-
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [J.Boundaryless] in
-/-- Invertibility of the derivative of the coordinate expression of `f` in arbitrary extended
-charts is invertibility of `mfderiv f`. -/
 theorem isInvertible_fderiv_chartRep_iff {f : A → B} (hf : ContMDiff I J 1 f) {p : A} {q : B}
     {y : E} (hy : y ∈ (extChartAt I p).target)
     (hfy : f ((extChartAt I p).symm y) ∈ (extChartAt J q).source) :
@@ -171,9 +139,6 @@ theorem isInvertible_fderiv_chartRep_iff {f : A → B} (hf : ContMDiff I J 1 f) 
   exact hiff1.symm.trans hiff2
 
 omit [IsManifold I ∞ A] [FiniteDimensional ℝ E'] [IsManifold J ∞ B] in
-/-- **LU (local uniform `C⁰` convergence).** Chart-wise convergence `hs j → h` (any order `m`)
-implies: for every `a` and every open `V ∋ h a`, some neighbourhood of `a` is eventually mapped
-into `V` by every `hs j`. -/
 theorem eventually_mapsTo_of_chart_tendsto {m : ℕ} {h : A → B} (hh : Continuous h)
     {hs : ℕ → A → B}
     (hconv : ∀ (p : A) (q : B) (K : Set E), IsCompact K → K ⊆ (extChartAt I p).target →
@@ -253,9 +218,6 @@ theorem eventually_mapsTo_of_chart_tendsto {m : ℕ} {h : A → B} (hh : Continu
   rwa [(extChartAt J (h a)).left_inv hsrc] at hV'
 
 omit [FiniteDimensional ℝ E'] [J.Boundaryless] in
-/-- **Local step of W2.** If `hs j → h` chart-wise in `C^m`, `1 ≤ m`, all maps are `C¹` and
-`mfderiv h a` is invertible, then on one open neighbourhood `N` of `a` eventually every `hs j` is
-injective with invertible `mfderiv`. -/
 theorem exists_isOpen_eventually_injOn_isInvertible_mfderiv {m : ℕ} (hm : 1 ≤ m) {h : A → B}
     (hh : ContMDiff I J 1 h) {hs : ℕ → A → B} (hsm : ∀ j, ContMDiff I J 1 (hs j))
     (hconv : ∀ (p : A) (q : B) (K : Set E), IsCompact K → K ⊆ (extChartAt I p).target →
@@ -270,7 +232,9 @@ theorem exists_isOpen_eventually_injOn_isInvertible_mfderiv {m : ℕ} (hm : 1 �
   let rep : E → E' := fun y => extChartAt J (h a) (h ((extChartAt I a).symm y))
   let O : Set E := (extChartAt I a).target ∩
     (extChartAt I a).symm ⁻¹' (h ⁻¹' (extChartAt J (h a)).source)
-  have hO : IsOpen O := isOpen_chartRep_domain (I := I) (J := J) hh.continuous a (h a)
+  have hO : IsOpen O :=
+    (continuousOn_extChartAt_symm a).isOpen_inter_preimage (isOpen_extChartAt_target a)
+      ((isOpen_extChartAt_source (h a)).preimage hh.continuous)
   have hsrc₀ : h ((extChartAt I a).symm (extChartAt I a a)) ∈ (extChartAt J (h a)).source := by
     rw [extChartAt_to_inv]
     exact mem_extChartAt_source (h a)
@@ -304,7 +268,10 @@ theorem exists_isOpen_eventually_injOn_isInvertible_mfderiv {m : ℕ} (hm : 1 �
   have hGd : ∀ᶠ j in atTop, ∀ y ∈ closedBall (extChartAt I a a) ρ,
       DifferentiableAt ℝ (fun y => extChartAt J (h a) (hs j ((extChartAt I a).symm y))) y := by
     filter_upwards [hev] with j hj y hy
-    have hOj := isOpen_chartRep_domain (I := I) (J := J) (hsm j).continuous a (h a)
+    have hOj : IsOpen ((extChartAt I a).target ∩
+        (extChartAt I a).symm ⁻¹' (hs j ⁻¹' (extChartAt J (h a)).source)) :=
+      (continuousOn_extChartAt_symm a).isOpen_inter_preimage (isOpen_extChartAt_target a)
+        ((isOpen_extChartAt_source (h a)).preimage (hsm j).continuous)
     have hyO : y ∈ (extChartAt I a).target ∩
         (extChartAt I a).symm ⁻¹' (hs j ⁻¹' (extChartAt J (h a)).source) :=
       ⟨(hKO hy).1, hj hy⟩

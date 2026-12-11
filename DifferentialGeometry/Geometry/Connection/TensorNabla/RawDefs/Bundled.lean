@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCovariant
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+module
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Nabla0S
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCovariant
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+
+public section
+
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs
+
 
 noncomputable section
 
-
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter Function
-    DifferentialGeometry.TensorLieDeriv
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter Function
+    DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -25,7 +28,7 @@ omit [IsManifold I ∞ M] in
 theorem nabla0SFun_apply_selfChart_slots (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (slots : Fin s → E) :
     (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -40,9 +43,9 @@ theorem nabla0SFun_apply_selfChart_slots (s : ℕ)
     (I := I) (M := M) s x x
     (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       s cov X α x) slots]
-  unfold nabla0SFun TensorLieDeriv.mcovariantDerivTensor0SFromConnection
-    TensorLieDeriv.mcovariantDerivTensor0SWithinFromConnection
-  rw [TensorLieDeriv.mcovariantDeriv_tensor0SWithin_apply_slots
+  unfold nabla0SFun TensorNabla.mcovariantDerivTensor0SFromConnection
+    TensorNabla.mcovariantDerivTensor0SWithinFromConnection
+  rw [RawDefs.mcovariantDeriv_tensor0SWithin_apply_slots
     (n := (∞ : WithTop ℕ∞))]
   rw [fixedChartNabla0SModel_apply_slots
     (n := (∞ : WithTop ℕ∞))]
@@ -54,8 +57,8 @@ end
 
 noncomputable section RealDerivationSmoothness
 
-open Bundle
-open scoped Manifold Topology Bundle ContDiff BigOperators
+open _root_.Bundle
+open scoped Manifold Topology _root_.Bundle ContDiff BigOperators
 
 variable {E₀ : Type*} [NormedAddCommGroup E₀] [NormedSpace Real E₀]
 variable [FiniteDimensional Real E₀]
@@ -68,7 +71,7 @@ theorem tensor0S_eval_covariantDerivative_slot_contMDiff {s : ℕ}
     (cov : CovariantDerivative I₀ E₀ (TangentSpace I₀ : M₀ → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞)
     (X : ContMDiffSection I₀ E₀ ∞ (TangentSpace I₀ : M₀ → Type _))
-    (α : Tensor0SField (𝕜 := Real) (E := E₀) (H := H₀) (I := I₀) (M := M₀)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E₀) (H := H₀) (I := I₀) (M := M₀)
       (n := ∞) s)
     (Y : Fin s → ContMDiffSection I₀ E₀ ∞ (TangentSpace I₀ : M₀ → Type _))
     (a : Fin s) :
@@ -99,7 +102,7 @@ theorem tensor0S_eval_covariantDerivative_slot_contMDiff {s : ℕ}
     · simpa [V, Function.update, hi] using (Y i).contMDiff
   let Vsec : Fin s → ContMDiffSection I₀ E₀ ∞ (TangentSpace I₀ : M₀ → Type _) :=
     fun i => ⟨V i, hV i⟩
-  have hev' := TensorMultilinear.contMDiff_tensor0SField_apply
+  have hev' := TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
     (E := E₀) (H := H₀) (I := I₀) (M := M₀) (n := s) α Vsec
   refine hev'.congr ?_
   intro p
@@ -112,5 +115,5 @@ theorem tensor0S_eval_covariantDerivative_slot_contMDiff {s : ℕ}
 
 end RealDerivationSmoothness
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs

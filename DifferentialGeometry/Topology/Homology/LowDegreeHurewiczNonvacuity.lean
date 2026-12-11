@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
+public import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+
+public section
 
 noncomputable section
 

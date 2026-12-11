@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
-import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
+module
+
+public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
+public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
+
+public section
 
 noncomputable section
 
@@ -99,12 +103,5 @@ theorem nonempty_linearEquiv_homologyTwo_compl_singleton_sphereThree_dual
   (noncompactPoincareDualityTwoOne_iff_nonempty_linearEquiv_homologyOneDual
       SphereThree v).mp
     (noncompactPoincareDualityTwoOne_sphereThree_compl_singleton v)
-
-theorem subsingleton_integralSingularHomology_two_compl_singleton_sphereThree
-    (v : SphereThree) :
-    Subsingleton (integralSingularHomology 2 ({v}ᶜ : Set SphereThree)) :=
-  (subsingleton_integralSingularCohomology_one_iff_subsingleton_integralSingularHomology_two_compl_singleton
-      SphereThree v (noncompactPoincareDualityTwoOne_sphereThree_compl_singleton v)).mp
-    (integralSingularCohomology_one_subsingleton (X := SphereThree))
 
 end DifferentialGeometry.Topology

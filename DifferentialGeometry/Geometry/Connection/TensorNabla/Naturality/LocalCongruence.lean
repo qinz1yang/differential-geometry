@@ -1,19 +1,20 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+
+public section
+
 
 noncomputable section
 
-
-open Bundle CovariantDerivative Filter DifferentialGeometry.Tensor0SBundle
+open Bundle CovariantDerivative Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,6 +27,7 @@ variable
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorRSCovariantDerivative_congr_of_eventuallyEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {σ σ' : Π b : M, TensorRSSpace r s I b}
@@ -36,12 +38,12 @@ theorem tensorRSCovariantDerivative_congr_of_eventuallyEq
     (hσ' : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
             (fun y : M =>
               TotalSpace.mk' (TensorRSModel r s ℝ E) y (σ' y)) x) :
-    (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun σ x =
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
-        (LeviCivita (I := I) g)).toFun σ' x := by
-  set cov := TensorRSNabla.tensorRSCovariantDerivative I M r s
-    (LeviCivita (I := I) g) with hcov_def
+    (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+        (leviCivitaConnection (I := I) g)).toFun σ x =
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+        (leviCivitaConnection (I := I) g)).toFun σ' x := by
+  set cov := TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+    (leviCivitaConnection (I := I) g) with hcov_def
   exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     (σ := σ) (σ' := σ') (x := x)
     hσ hσ' Filter.univ_mem hagree

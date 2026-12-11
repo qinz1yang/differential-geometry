@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.PointPicking
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Geometry.Metric.PointPicking
+
+public section
 
 noncomputable section
 

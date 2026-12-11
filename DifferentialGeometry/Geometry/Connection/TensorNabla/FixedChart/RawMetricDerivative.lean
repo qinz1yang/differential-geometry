@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
-import DifferentialGeometry.Bundle.Section
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
+
+public section
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor DifferentialGeometry.TensorLieDeriv Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Connection.TensorNabla Bundle
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -15,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [FiniteDimensional ℝ E] in
 private theorem mvfderiv_tangentConstInChart_eq_fderivWithin
@@ -64,32 +65,7 @@ private theorem mvfderiv_tangentConstInChart_eq_fderivWithin
   rw [mvfderiv_real_eq_mfderiv, hfield]
   exact hchain_apply.symm
 
-private theorem tensor0SModelInChart_contDiffWithinAt_of_contMDiffAt
-    (n s : ℕ) (A : (p : M) → Tensor0SSpace s I p) (x₀ : M)
-    {y : E} (hy : y ∈ (extChartAt I x₀).target)
-    (hA : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) n
-      (fun p => (⟨p, A p⟩ : TotalSpace (Tensor0SModel s ℝ E)
-        (fun q => Tensor0SSpace s I q))) ((extChartAt I x₀).symm y)) :
-    ContDiffWithinAt ℝ n (tensor0SModelInChart s x₀ A) (Set.range I) y := by
-  let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
-  let e := trivializationAt (Tensor0SModel s ℝ E) (fun p => Tensor0SSpace s I p) x₀
-  have hp : (extChartAt I x₀).symm y ∈ e.baseSet := by
-    change (extChartAt I x₀).symm y ∈
-      (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet
-    simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
-      (extChartAt I x₀).map_target hy
-  have hcoord : ContMDiffAt I 𝓘(ℝ, Tensor0SModel s ℝ E) n
-      (fun p => (e ⟨p, A p⟩).2) ((extChartAt I x₀).symm y) :=
-    (e.contMDiffAt_section_iff hp).mp hA
-  have hcomp := hcoord.comp_contMDiffWithinAt (x := y)
-    (contMDiffWithinAt_extChartAt_symm_range (I := I) (n := n) x₀ hy)
-  change ContDiffWithinAt ℝ n
-    ((fun p : M => (e ⟨p, A p⟩).2) ∘ (extChartAt I x₀).symm) (Set.range I) y
-  exact hcomp.contDiffWithinAt
 
-/-- In any fixed chart, the actual metric covariant derivative of a raw tensor
-with `C¹` regularity at the evaluation point has the usual coordinate formula.
-The within derivative preserves the model's boundary convention. -/
 theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : (p : M) → Tensor0SSpace s I p) (x₀ : M)
@@ -98,9 +74,9 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
       (fun p => (⟨p, A p⟩ : TotalSpace (Tensor0SModel s ℝ E)
         (fun q => Tensor0SSpace s I q))) ((extChartAt I x₀).symm y)) :
     tensor0SModelInChart (s + 1) x₀ (metricCovariantDerivative g s A) y =
-      totalCovDerivTensor0SModelAt s
+      Iterated.totalCovDerivTensor0SModelAt s
         (fderivWithin ℝ (tensor0SModelInChart s x₀ A) (Set.range I) y)
-        (connectionEndomorphismInChartL (leviCivitaConnectionOfMetric g) x₀ y)
+        (connectionEndomorphismInChartL (leviCivitaConnection g) x₀ y)
         (tensor0SModelInChart s x₀ A y) := by
   classical
   let p := (extChartAt I x₀).symm y
@@ -111,17 +87,36 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
   have hpbase : p ∈ e.baseSet := by
     simpa only [e, TangentBundle.trivializationAt_baseSet] using hpchart
   have hpy : extChartAt I x₀ p = y := (extChartAt I x₀).right_inv hy
+  let n := 1
+  have hmodelC :
+      ContDiffWithinAt ℝ n (tensor0SModelInChart s x₀ A) (Set.range I) y
+      := by
+        let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
+        let e := trivializationAt (Tensor0SModel s ℝ E) (fun p => Tensor0SSpace s I p) x₀
+        have hp : (extChartAt I x₀).symm y ∈ e.baseSet := by
+          change (extChartAt I x₀).symm y ∈
+            (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet
+          simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
+            (extChartAt I x₀).map_target hy
+        have hcoord : ContMDiffAt I 𝓘(ℝ, Tensor0SModel s ℝ E) n
+            (fun p => (e ⟨p, A p⟩).2) ((extChartAt I x₀).symm y) :=
+          (e.contMDiffAt_section_iff hp).mp hA
+        have hcomp := hcoord.comp_contMDiffWithinAt (x := y)
+          (contMDiffWithinAt_extChartAt_symm_range (I := I) (n := n) x₀ hy)
+        change ContDiffWithinAt ℝ n
+          ((fun p : M => (e ⟨p, A p⟩).2) ∘ (extChartAt I x₀).symm) (Set.range I) y
+        exact hcomp.contDiffWithinAt
   have hmodel : DifferentiableWithinAt ℝ (tensor0SModelInChart s x₀ A)
       (Set.range I) y :=
-    (tensor0SModelInChart_contDiffWithinAt_of_contMDiffAt 1 s A x₀ hy hA).differentiableWithinAt
+    hmodelC.differentiableWithinAt
       (by norm_num)
   apply ContinuousMultilinearMap.ext
   intro slots
   let v := slots 0
   let w : Fin s → E := Fin.tail slots
   have hslots : slots = Fin.cons v w := (Fin.cons_self_tail slots).symm
-  rw [hslots, totalCovDeriv_tensor0SModelAt_apply_cons,
-    covariantDeriv_tensor0SModelAt_apply_slots]
+  rw [hslots, Iterated.totalCovDeriv_tensor0SModelAt_apply_cons,
+    TensorNabla.Model.covariantDeriv_tensor0SModelAt_apply_slots]
   let V : Fin s → (q : M) → TangentSpace I q :=
     fun a => tangentConstInChart (I := I) x₀ (w a)
   have hV : ∀ a, ContMDiffAt I (I.prod 𝓘(ℝ, E)) 1
@@ -142,14 +137,14 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
           (Fin.cons v w) =
         metricCovariantDerivative g s A p
           (Fin.cons (tangentConstInChart (I := I) x₀ v p) (fun a => V a p)) := by
-    rw [tensor0SModelInChart_apply]
+    rw [FixedChart.tensor0SModelInChart_apply]
     congr 1
     funext a
     cases a using Fin.cases <;> rfl
   rw [hleft, hleibniz]
   have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun q => A q (fun a => V a q)) p :=
-    (TensorMultilinear.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
+    (Multilinear.Bundle.contMDiffAt_section_apply_one A hA V hV).mdifferentiableAt
       (by norm_num)
   have hprincipal :
       mvfderiv (I := I) (fun q => A q (fun a => V a q)) p
@@ -159,7 +154,7 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
     have hfun : (fun q => A q (fun a => V a q)) ∘ (extChartAt I x₀).symm =
         fun z => tensor0SModelInChart s x₀ A z w := by
       funext z
-      rw [tensor0SModelInChart_apply]
+      rw [FixedChart.tensor0SModelInChart_apply]
       rfl
     rw [hfun]
     let L := ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ w
@@ -171,16 +166,16 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
   congr 1
   apply Finset.sum_congr rfl
   intro a ha
-  rw [tensor0SModelInChart_apply]
+  rw [FixedChart.tensor0SModelInChart_apply]
   congr 1
   funext b
   by_cases hb : b = a
   · subst b
     simp only [Function.update_self]
     rw [connectionEndomorphismInChartL_apply_of_mem
-      (leviCivitaConnectionOfMetric g) x₀ hy]
+      (leviCivitaConnection g) x₀ hy]
     exact (e.symmL_continuousLinearMapAt (R := ℝ) hpbase
-      ((leviCivitaConnectionOfMetric g (V a) p)
+      ((leviCivitaConnection g (V a) p)
         (tangentConstInChart (I := I) x₀ v p))).symm
   · simp only [Function.update_of_ne hb]
     rfl

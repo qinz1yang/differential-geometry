@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedWeights
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedWeights
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+
+@[expose] public section
 
 open Set
 
@@ -95,19 +98,7 @@ theorem weights_sum_centroid_of_sum_eq_one [DecidableEq E] {T : Finset E}
 theorem centroid_mem_convexHull_of_subset {T : Finset E} {f : Finset E} (hfT : f ⊆ T)
     (hf : f.Nonempty) : f.centroid ℝ id ∈ convexHull ℝ (T : Set E) :=
   convexHull_mono (Finset.coe_subset.mpr hfT)
-    (openSimplex_subset_convexHull f (centroid_mem_openSimplex hf))
-
-theorem weights_centroid_of_mem {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {f : Finset E} (hfT : f ⊆ T) (hf : f.Nonempty) {v : E} (hv : v ∈ f) :
-    weights T (f.centroid ℝ id) v = (f.card : ℝ)⁻¹ := by
-  classical
-  rw [weights_centroid hT hfT hf (hfT hv), ite_eq_left hv]
-
-theorem weights_centroid_of_notMem {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {f : Finset E} (hfT : f ⊆ T) (hf : f.Nonempty) {v : E} (hv : v ∈ T) (hvf : v ∉ f) :
-    weights T (f.centroid ℝ id) v = 0 := by
-  classical
-  rw [weights_centroid hT hfT hf hv, ite_eq_right hvf]
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull f (centroid_mem_openSimplex hf))
 
 theorem exists_weights_of_mem_convexHull_image [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
@@ -352,7 +343,7 @@ theorem exists_ray_centroid_mem_convexHull [DecidableEq E] {f s τ : Finset E} (
     (Nat.cast_pos.mpr (Finset.card_pos.mpr hg)), ?_⟩
   rw [centroid_sdiff_eq_add_smul_sub hfs hf hne]
   exact convexHull_mono (Finset.coe_subset.mpr hsub)
-    (openSimplex_subset_convexHull _ (centroid_mem_openSimplex hg))
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (centroid_mem_openSimplex hg))
 
 theorem exists_ray_of_mem_image [DecidableEq E] {f τ : Finset E} {d : Finset (Finset E)}
     (hf : f.Nonempty) (hd : ∀ s ∈ d, s.Nonempty) (hfd : f ∉ d)
@@ -367,7 +358,7 @@ theorem exists_ray_of_mem_image [DecidableEq E] {f τ : Finset E} {d : Finset (F
   · refine ⟨1, one_pos, ?_⟩
     rw [one_smul, add_sub_cancel]
     exact convexHull_mono (Finset.coe_subset.mpr (hsub s hs hfs))
-      (openSimplex_subset_convexHull _ (centroid_mem_openSimplex (hd s hs)))
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (centroid_mem_openSimplex (hd s hs)))
 
 theorem exists_adapted_face [DecidableEq E] {T f : Finset E} (hf : f.Nonempty)
     {d : Finset (Finset E)} (hd : ∀ s ∈ d, s.Nonempty ∧ s ⊆ T)
@@ -460,7 +451,7 @@ theorem mem_faceRadialFrontier_space_of_frontier [DecidableEq E] {T : Finset E}
     ⟨v₁, Finset.mem_inter.mpr ⟨hmin s hs (hmem_min v₁ (hfT hv₁f) hv₁max), hv₁f⟩⟩
   refine (faceRadialFrontier T hT f).mem_space_iff.mpr
     ⟨d.image fun s => s.centroid ℝ id, ⟨d, hd, hflag.2, hne, hmeet, ?_, rfl⟩,
-      openSimplex_subset_convexHull _ hyu⟩
+      DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hyu⟩
   rcases hfront with ⟨v, hvf, hv0⟩ | ⟨w, hw, hwmax⟩
   · refine Or.inr ⟨v, hvf, fun s hs hvs => ?_⟩
     obtain ⟨μ, hμ₀, hμ₁, hμy⟩ := exists_weights_of_mem_openSimplex_image hT hflag hyu

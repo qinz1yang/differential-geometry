@@ -1,19 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CoordinateRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Basic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CoordinateRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateRegularity
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle
+open _root_.Bundle
 
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.Coordinates
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -27,12 +31,11 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem coordTowerSmooth
     {alpha omega : Real} {hAlphaOmega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (x0 : M)
-    (t : RealTimeInterval.RegularTime
-      (RealTimeInterval.closedOpen alpha omega hAlphaOmega))
+    (t : Analysis.TimeInterval.RealTimeInterval.RegularTime
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hAlphaOmega))
     (x : M) (hx : x ∈ chartLeviCivitaGoodSet (I := I) x0)
     (k : Nat) (idx : Fin (4 + k) -> CoordinateIdx (𝕜 := Real) E) :
     ContMDiffAt ((modelWithCornersSelf Real Real).prod I)
@@ -56,4 +59,4 @@ theorem coordTowerSmooth
   · intro slots
     exact coordRmFinSmooth (I := I) hS x0 t x hx slots
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

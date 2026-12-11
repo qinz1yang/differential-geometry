@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+
+public section
 
 noncomputable section
 
 open Bundle Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold Topology ContDiff Matrix
@@ -30,11 +32,11 @@ theorem ricciSharp_chart
         (∑ j : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g α x i j *
             ∑ k : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
                 ricciTensor (I := I) g x
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i := by
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)) •
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i := by
   classical
   let cv : ∀ y : M, TangentSpace I y →ₗ[ℝ] ℝ := fun y ↦
     (ricciTensor (I := I) g y
@@ -42,21 +44,21 @@ theorem ricciSharp_chart
   have hsharp := trivToE_metricSharp (I := I) g α cv hx
   rw [ricciSharp_apply]
   change trivToE (I := I) α x
-      (metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap)) = _
+      (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap)) = _
   have hv : trivFromE (I := I) α x (trivToE (I := I) α x v) = v :=
-    trivFromE_trivToE (I := I) α hx v
+    (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hx v
   have hcvx : cv x = (ricciTensor (I := I) g x v).toLinearMap := by
     simp only [cv, hv]
   rw [← hcvx]
   rw [hsharp]
   have hrec := chartBasisVecFiber_recompose (I := I) α hx v
   have hcomponent (j : Fin (Module.finrank ℝ E)) :
-      ricciTensor (I := I) g x v (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
+      ricciTensor (I := I) g x v (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) =
         ∑ k : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *
             ricciTensor (I := I) g x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x) := by
     conv_lhs => rw [hrec]
     rw [map_sum, sum_apply]
     refine Finset.sum_congr rfl (fun k _ ↦ ?_)

@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+
+public section
 
 noncomputable section
 
 open Set Filter Bundle
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace HopfRinow
+namespace DifferentialGeometry.Geometry.Comparison.HopfRinow
 
-open Geodesic
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -22,12 +26,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_isGeodesicOn_of_isCompact_closedEBall
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) (v : TangentSpace I x) {r : ℝ}
     (hv : Real.sqrt (g.inner x v v) < r)
     (hcpt : @IsCompact M PseudoEMetricSpace.toUniformSpace.toTopologicalSpace
@@ -84,7 +88,7 @@ theorem exists_isGeodesicOn_of_isCompact_closedEBall
       IsGeodesicOn (I := I) g γ (Set.Ioo (-δ) b) →
       ContinuousOn γ (Set.Ioo (-δ) b) →
       (∀ t < δ, t < b → γ t = η t) →
-      HasEndpointContinuation (I := I) g γ b := by
+      hasGeodesicExtension (I := I) g γ b := by
     intro γ b hb hbB hγ hγ_cont hagree
     have hγ_smooth : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Ioo (-δ) b) :=
       isGeodesicOn_contMDiffOn_one (I := I) g isOpen_Ioo hγ hγ_cont
@@ -147,7 +151,7 @@ theorem exists_isGeodesicOn_of_isCompact_closedEBall
   · rw [hγ_eq_η.mfderiv_eq]
     exact hη_deriv
 
-end HopfRinow
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.HopfRinow

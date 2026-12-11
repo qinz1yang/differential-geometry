@@ -3,12 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.TwoFoldCrossing
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoFoldCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+
+public section
 
 open Set Topology
 
@@ -137,7 +138,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_halfSpace_germ_of_mem_boundar
   have haff : a ∉ affineSpan ℝ (σ : Set E) :=
     notMem_affineSpan_of_affineIndependent_insert hac.1 (K.indep hac.2)
   have hpaff : p ∈ affineSpan ℝ (σ : Set E) :=
-    convexHull_subset_affineSpan _ (openSimplex_subset_convexHull σ hpσ)
+    convexHull_subset_affineSpan _ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ)
   have hu : a - p ∉ vectorSpan ℝ (σ : Set E) := by
     intro h
     apply haff

@@ -2,18 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.IdealEndpoints
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.IdealEndpoints
+public import DifferentialGeometry.Analysis.Ergodic.InvariantFactor
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory MeasureTheory.Measure
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.BoundaryPairErgodicity
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary BoundaryTopology
-open GeodesicFlow BoundaryMeasure BoundaryGeodesic
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open GeodesicFlow DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {m : ℕ}
 
@@ -84,7 +88,12 @@ theorem null_or_conull_of_invariant
   have hcompl : ν Vᶜ = 0 ↔ ((boundaryMeasure m).prod (boundaryMeasure m)) Uᶜ = 0 := by
     rw [hN Vᶜ hV.compl, preimage_compl, haar_preimage_descendedSet, ← preimage_compl]
     exact haar_endpointPair_null_iff hU.compl
-  rcases hE V hV (fun t => Filter.EventuallyEq.of_eq (descendedSet_flow Γ U hInv t)) with h | h
+  have hν : ν V = 0 ∨ ν Vᶜ = 0 :=
+    DifferentialGeometry.Analysis.Ergodic.measure_eq_zero_or_compl_eq_zero_of_invariant_factor
+      (id : GeodesicQuotient Γ → GeodesicQuotient Γ) ν ν measurable_id
+      (fun W _ => Iff.rfl) (quotientFlow Γ) (quotientFlow Γ) (fun _ => rfl) hE hV
+      (fun t => descendedSet_flow Γ U hInv t)
+  rcases hν with h | h
   · exact Or.inl (hzero.mp h)
   · exact Or.inr (hcompl.mp h)
 
@@ -106,7 +115,6 @@ theorem null_or_conull_of_ae_invariant
     MeasurableSet.iInter fun γ => (continuous_const_smul (γ : IsometryGroup m)).measurable hU
   have hSU : S =ᵐ[(boundaryMeasure m).prod (boundaryMeasure m)] U := by
     filter_upwards [ae_all_iff.mpr hInv] with p hp
-    apply propext
     change p ∈ S ↔ p ∈ U
     simp only [S, mem_iInter, mem_preimage]
     constructor

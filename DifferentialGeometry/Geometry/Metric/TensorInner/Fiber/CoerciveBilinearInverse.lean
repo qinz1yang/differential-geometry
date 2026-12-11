@@ -1,32 +1,21 @@
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 namespace DifferentialGeometry
 
-class CoerciveBilinInverse (E : Type*) [NormedAddCommGroup E]
-    [NormedSpace Real E] : Prop where
-  surjective : ∀ {B : E →L[Real] E →L[Real] Real},
-    IsCoercive B → Function.Surjective B
-
-class ContinuousDualEquiv (E : Type*) [NormedAddCommGroup E]
-    [NormedSpace Real E] where
-  equiv : E ≃L[Real] (E →L[Real] Real)
-
 namespace ContinuousDualEquiv
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace Real E]
   [ContinuousDualEquiv E]
-
-noncomputable def normalization : Realˣ :=
-  Units.mk0
-    (1 + ‖((equiv (E := E)).symm : (E →L[Real] Real) →L[Real] E)‖)
-    (by positivity)
-
-noncomputable def normalizedEquiv : E ≃L[Real] (E →L[Real] Real) :=
-  (ContinuousLinearEquiv.smulLeft (R₁ := Real) (M₁ := E)
-      (normalization E)).trans (equiv (E := E))
 
 theorem normalizedEquiv_symm_apply (eta : E →L[Real] Real) :
     (normalizedEquiv E).symm eta =
@@ -103,12 +92,6 @@ noncomputable instance coerciveBilinInverseOfFiniteDimensional
         rw [← LinearEquiv.finrank_eq LinearMap.toContinuousLinearMap]
         exact Subspace.dual_finrank_eq.symm)).surjective
 
-noncomputable instance continuousDualEquivOfFiniteDimensional
-    [FiniteDimensional Real E] : ContinuousDualEquiv E where
-  equiv := ContinuousLinearEquiv.ofFinrankEq (by
-    rw [← LinearEquiv.finrank_eq LinearMap.toContinuousLinearMap]
-    exact Subspace.dual_finrank_eq.symm)
-
 noncomputable instance (priority := 900) coerciveBilinInverseOfInnerProduct
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace Real F]
     [CompleteSpace F] : CoerciveBilinInverse F where
@@ -154,7 +137,7 @@ theorem symm_norm_le
       ‖u‖ ≤ ‖xi‖ / c := (le_div_iff₀ hc).mpr (by simpa [mul_comm] using hcu)
       _ = c⁻¹ * ‖xi‖ := by rw [div_eq_mul_inv, mul_comm]
 
-private noncomputable def toDualEquiv {B : E →L[Real] E →L[Real] Real}
+noncomputable def toDualEquiv {B : E →L[Real] E →L[Real] Real}
     (hco : IsCoercive B) : E ≃L[Real] (E →L[Real] Real) :=
   ContinuousLinearEquiv.ofBijective B
     (LinearMap.ker_eq_bot.mpr (bilin_injective hco))
@@ -243,12 +226,7 @@ theorem sharpCLM_norm_le {B : E →L[Real] E →L[Real] Real}
   intro eta
   rw [sharpCLM_apply]
   exact hco.sharp_norm_le hc hB eta
-noncomputable def gramCLM
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace Real F]
-    [CompleteSpace F] :
-    (F →L[Real] F →L[Real] Real) →L[Real] (F →L[Real] F) :=
-  ContinuousLinearMap.compL Real F (F →L[Real] Real) F
-    (InnerProductSpace.toDual Real F).symm.toContinuousLinearEquiv.toContinuousLinearMap
+
 @[simp] theorem gramCLM_apply
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace Real F]
     [CompleteSpace F] (B : F →L[Real] F →L[Real] Real) :
@@ -374,3 +352,65 @@ theorem sharp_var_le
       · exact hBco.sharp_sub_le hCco hcB hcC hB hC theta
 
 end IsCoercive
+
+namespace DifferentialGeometry
+
+open scoped ContDiff
+
+private theorem gramCLM_norm_le
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F] :
+    ‖(IsCoercive.gramCLM : (F →L[Real] F →L[Real] Real) →L[Real] F →L[Real] F)‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+  intro B
+  rw [one_mul]
+  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B)
+  intro v
+  change ‖(InnerProductSpace.toDual Real F).symm (B v)‖ ≤ ‖B‖ * ‖v‖
+  rw [LinearIsometryEquiv.norm_map]
+  exact B.le_opNorm v
+
+theorem contDiffOn_ringInverse_gramCLM
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E] [CompleteSpace E]
+    (K : Nat) (D : Real) {U : Set E} (hU : IsOpen U)
+    {B : E → E →L[Real] E →L[Real] Real} (hB : ContDiffOn Real K B U)
+    (hlower : ∀ x ∈ U, ∀ v : E, (1 / 2 : Real) * ‖v‖ ^ 2 ≤ B x v v)
+    (hderiv : ∀ q, q ≤ K → ∀ x ∈ U, ‖iteratedFDeriv Real q B x‖ ≤ D) :
+    ContDiffOn Real K (fun x => Ring.inverse (IsCoercive.gramCLM (B x))) U ∧
+      ∀ q, q ≤ K → ∀ x ∈ U,
+        ‖iteratedFDeriv Real q
+          (fun y => Ring.inverse (IsCoercive.gramCLM (B y))) x‖ ≤
+          (K.factorial : Real) * ((K.factorial : Real) * 2 ^ (K + 1)) * max D 1 ^ K := by
+  let G : E → E →L[Real] E := fun x => IsCoercive.gramCLM (B x)
+  have hG : ContDiffOn Real K G U :=
+    (IsCoercive.gramCLM (F := E)).contDiff.comp_contDiffOn hB
+  have hco (x : E) (hx : x ∈ U) : IsCoercive (B x) :=
+    ⟨1 / 2, by norm_num, fun v => by
+      simpa only [pow_two, mul_assoc] using hlower x hx v⟩
+  have hGunit : ∀ x ∈ U, IsUnit (G x) := fun x hx =>
+    IsCoercive.gramCLM_isUnit (hco x hx)
+  have hGinv : ∀ x ∈ U, ‖Ring.inverse (G x)‖ ≤ 2 := by
+    intro x hx
+    apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+    intro v
+    have hc := (hco x hx).sharp_norm_le (c := 1 / 2) (by norm_num)
+      (fun u => by simpa only [pow_two, mul_assoc] using hlower x hx u)
+      (InnerProductSpace.toDual Real E v)
+    rw [(hco x hx).sharp_eq_inverse] at hc
+    change ‖Ring.inverse (IsCoercive.gramCLM (B x)) v‖ ≤ 2 * ‖v‖
+    simpa only [IsCoercive.gramCLM_apply, LinearIsometryEquiv.symm_apply_apply,
+      LinearIsometryEquiv.norm_map, one_div, inv_inv, Nat.cast_ofNat] using hc
+  have hGderiv : ∀ q, 1 ≤ q → q ≤ K → ∀ x ∈ U,
+      ‖iteratedFDeriv Real q G x‖ ≤ D := by
+    intro q _ hq x hx
+    have hb := (IsCoercive.gramCLM (F := E)).norm_iteratedFDeriv_comp_left
+      (x := x) (hB.contDiffAt (hU.mem_nhds hx)) (Nat.cast_le.mpr hq)
+    refine hb.trans ((mul_le_mul_of_nonneg_right gramCLM_norm_le (norm_nonneg _)).trans ?_)
+    simpa only [one_mul] using hderiv q hq x hx
+  obtain ⟨hreg, hbound⟩ := Analysis.uniform_iteratedFDeriv_ringInverse_bound K 2 D
+    (fun _ : Unit => G) U hU (fun _ => hG) (fun _ x hx => hGunit x hx)
+    (fun _ x hx => hGinv x hx) (fun _ => hGderiv)
+  refine ⟨hreg (), ?_⟩
+  intro q hq x hx
+  simpa only [max_eq_left (by norm_num : (1 : Real) ≤ 2)] using hbound () q hq x hx
+
+end DifferentialGeometry

@@ -3,8 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+
+public section
 
 open Set
 

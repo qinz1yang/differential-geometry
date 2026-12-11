@@ -3,9 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Instances.ENat
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
+
+public section
 
 open Set Topology
 
@@ -111,8 +120,7 @@ theorem isClopen_preimage_space_of_le_isCombinatorialManifold_one
   refine ⟨(isPolyhedron_space H).isClosed.preimage continuous_subtype_val, ?_⟩
   apply isClosed_compl_iff.mp
   convert hclosed.preimage continuous_subtype_val using 1
-  ext x
-  simp only [mem_compl_iff, mem_preimage, mem_sdiff, x.property, true_and]
+  exact Set.ext fun x => (and_iff_right x.property).symm
 
 theorem space_eq_of_le_isCombinatorialManifold_one
     (H K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hHK : H ≤ K)
@@ -120,9 +128,8 @@ theorem space_eq_of_le_isCombinatorialManifold_one
     (hconnected : IsPreconnected K.space) (hne : H.space.Nonempty) : H.space = K.space := by
   let _ : PreconnectedSpace K.space := Subtype.preconnectedSpace hconnected
   have hsub : H.space ⊆ K.space := by
-    intro x hx
-    obtain ⟨s, hs, hxs⟩ := H.mem_space_iff.mp hx
-    exact K.convexHull_subset_space (hHK hs) hxs
+    apply space_mono_of_faces_subset
+    exact hHK
   have hnonempty : (((↑) ⁻¹' H.space : Set K.space)).Nonempty := by
     obtain ⟨x, hx⟩ := hne
     exact ⟨⟨x, hsub hx⟩, hx⟩

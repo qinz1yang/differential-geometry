@@ -1,5 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
+public import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
+
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,14 +19,13 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -24,20 +33,148 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+  [T2Space (TangentBundle I M)] in
+private theorem mfderiv_shift {f : ℝ → M} {s : ℝ}
+    (hf : MDifferentiableAt 𝓘(ℝ, ℝ) I f s) :
+    (mfderiv 𝓘(ℝ, ℝ) I (fun σ : ℝ => f (s + σ)) 0 1 : E)
+      = (mfderiv 𝓘(ℝ, ℝ) I f s 1 : E) := by
+  have hline : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun σ : ℝ => s + σ) 0
+      (ContinuousLinearMap.id ℝ ℝ) :=
+    ((hasFDerivAt_id (0 : ℝ)).const_add s).hasMFDerivAt
+  have hf0 : MDifferentiableAt 𝓘(ℝ, ℝ) I f ((fun σ : ℝ => s + σ) 0) := by
+    simpa only [add_zero] using hf
+  have hcomp : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun σ : ℝ => f (s + σ)) 0
+      ((mfderiv 𝓘(ℝ, ℝ) I f ((fun σ : ℝ => s + σ) 0)).comp
+        (ContinuousLinearMap.id ℝ ℝ)) :=
+    HasMFDerivAt.comp (0 : ℝ) hf0.hasMFDerivAt hline
+  rw [hcomp.mfderiv]
+  exact congrArg (fun t : ℝ => (mfderiv 𝓘(ℝ, ℝ) I f t 1 : E)) (add_zero s)
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+  [T2Space (TangentBundle I M)] in
+theorem curveVelocity_mem_sliceTangent {S : Set M} {c : ℝ → M} {t : ℝ}
+    (hc : MDifferentiableAt 𝓘(ℝ, ℝ) I c t)
+    (hev : ∀ᶠ σ in 𝓝[>] (0 : ℝ), c (t + σ) ∈ S) :
+    (mfderiv 𝓘(ℝ, ℝ) I c t 1 : TangentSpace I (c t)) ∈ sliceTangent I S (c t) := by
+  have hline : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun σ : ℝ => t + σ) 0 :=
+    (((hasFDerivAt_id (0 : ℝ)).const_add t).hasMFDerivAt).mdifferentiableAt
+  have hf0 : MDifferentiableAt 𝓘(ℝ, ℝ) I c ((fun σ : ℝ => t + σ) 0) := by
+    simpa only [add_zero] using hc
+  have hshift : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun σ : ℝ => c (t + σ)) 0 :=
+    MDifferentiableAt.comp (0 : ℝ) hf0 hline
+  have h := mem_sliceTangent_of_curve (I := I) (S := S) (f := fun σ : ℝ => c (t + σ))
+    (x := c t) (by simp) hev hshift
+  have heq : (mfderiv 𝓘(ℝ, ℝ) I c t 1 : TangentSpace I (c t))
+      = (mfderiv 𝓘(ℝ, ℝ) I (fun σ : ℝ => c (t + σ)) 0 1 : TangentSpace I (c t)) :=
+    (mfderiv_shift hc).symm
+  rw [heq]
+  exact h
+
+omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
+theorem curveVelocity_intrinsicGeodesic_mem_sliceTangent
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    {C : Set M} {y : M} {u : TangentSpace I y} {L : ℝ}
+    (hτ : ∀ s ∈ Icc (0 : ℝ) L,
+      intrinsicGeodesic (I := I) g hEnorm y u s ∈ maxSliceLocus I C)
+    {t : ℝ} (ht : t ∈ Ico (0 : ℝ) L) :
+    curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) t
+      ∈ sliceTangent I (maxSliceLocus I C) (intrinsicGeodesic (I := I) g hEnorm y u t) := by
+  have hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (intrinsicGeodesic (I := I) g hEnorm y u) :=
+    intrinsicGeodesic_contMDiff (I := I) g hEnorm y u
+  have hc : MDifferentiableAt 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm y u) t :=
+    hsmooth.contMDiffAt.mdifferentiableAt (by simp)
+  have hev : ∀ᶠ σ in 𝓝[>] (0 : ℝ),
+      intrinsicGeodesic (I := I) g hEnorm y u (t + σ) ∈ maxSliceLocus I C := by
+    filter_upwards [Ioo_mem_nhdsGT (sub_pos.2 ht.2)] with σ hσ
+    exact hτ (t + σ) ⟨by linarith [hσ.1, ht.1], by linarith [hσ.2]⟩
+  exact curveVelocity_mem_sliceTangent hc hev
+
+theorem parallelShift_mem_maxSliceLocus
+    {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {y : M} {u : TangentSpace I y}
+    {ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t)} {t : ℝ}
+    (hτt : intrinsicGeodesic (I := I) g hEnorm y u t ∈ maxSliceLocus I C)
+    (hunit : g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t) (ξ t) = 1)
+    (hξt : ξ t ∈
+      sliceTangent I (maxSliceLocus I C) (intrinsicGeodesic (I := I) g hEnorm y u t))
+    {h : ℝ} (hh : |h| < Metric.infDist (intrinsicGeodesic (I := I) g hEnorm y u t)
+      (relBoundary I C)) :
+    Nonnegative.parallelShift (I := I) g hEnorm y u ξ h t ∈ maxSliceLocus I C := by
+  have hmem : h • ξ t ∈
+      sliceTangent I (maxSliceLocus I C) (intrinsicGeodesic (I := I) g hEnorm y u t) :=
+    (sliceTangent I (maxSliceLocus I C)
+      (intrinsicGeodesic (I := I) g hEnorm y u t)).smul_mem h hξt
+  have hlen : Real.sqrt (g.inner (intrinsicGeodesic (I := I) g hEnorm y u t)
+      (h • ξ t) (h • ξ t)) = |h| := by
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (intrinsicGeodesic (I := I) g hEnorm y u t) h (ξ t),
+      hunit, mul_one, Real.sqrt_sq_eq_abs]
+  have hexp := expMapIntrinsic_mem_maxSliceLocus hEnorm hC hCclosed hτt hmem
+    (by rw [hlen]; exact hh)
+  rw [Nonnegative.parallelShift]
+  exact hexp
+
+omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
+theorem mem_sliceTangent_of_parallelShift_mem
+    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
+    {C : Set M} {y : M} {u : TangentSpace I y}
+    {ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t)} {t : ℝ}
+    (hmem : ∀ᶠ h in 𝓝[>] (0 : ℝ),
+      Nonnegative.parallelShift (I := I) g hEnorm y u ξ h t ∈ maxSliceLocus I C) :
+    ξ t ∈ sliceTangent I (maxSliceLocus I C)
+      (intrinsicGeodesic (I := I) g hEnorm y u t) := by
+  refine mem_sliceTangent_of_isInnerDirection (g := g) (hEnorm := hEnorm) (C := C) ?_
+  exact hmem
+
+def HasSliceParallelTransport (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) g) (C : Set M) : Prop :=
+  ∀ (y : M) (u : TangentSpace I y)
+    (ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t)) (L : ℝ),
+    Nonnegative.IsParallelPerpUnitField (I := I) g hEnorm y u ξ L →
+      (∀ t ∈ Icc (0 : ℝ) L,
+        intrinsicGeodesic (I := I) g hEnorm y u t ∈ maxSliceLocus I C) →
+        ξ 0 ∈ sliceTangent I (maxSliceLocus I C)
+            (intrinsicGeodesic (I := I) g hEnorm y u 0) →
+          ∀ t ∈ Icc (0 : ℝ) L, ξ t ∈ sliceTangent I (maxSliceLocus I C)
+            (intrinsicGeodesic (I := I) g hEnorm y u t)
+
+private theorem parallelShift_mem_maxSliceLocus_of_sliceParallelTransport
+    {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    (hpar : HasSliceParallelTransport (I := I) g hEnorm C)
+    {y : M} {u : TangentSpace I y}
+    {ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t)} {L : ℝ}
+    (hξ : Nonnegative.IsParallelPerpUnitField (I := I) g hEnorm y u ξ L)
+    (hτ : ∀ t ∈ Icc (0 : ℝ) L,
+      intrinsicGeodesic (I := I) g hEnorm y u t ∈ maxSliceLocus I C)
+    (hξ0 : ξ 0 ∈ sliceTangent I (maxSliceLocus I C)
+      (intrinsicGeodesic (I := I) g hEnorm y u 0))
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) L)
+    {h : ℝ} (hh : |h| < Metric.infDist (intrinsicGeodesic (I := I) g hEnorm y u t)
+      (relBoundary I C)) :
+    Nonnegative.parallelShift (I := I) g hEnorm y u ξ h t ∈ maxSliceLocus I C :=
+  parallelShift_mem_maxSliceLocus hEnorm hC hCclosed (hτ t ht) (hξ.unit t ht)
+    (hpar y u ξ L hξ hτ hξ0 t ht) hh
 
 omit [T2Space (TangentBundle I M)] in
 theorem eventually_intrinsicGeodesic_mem_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {x : M} (hx : x ∈ maxSliceLocus I C) {v : TangentSpace I x}
     (hv : v ∈ sliceTangent I (maxSliceLocus I C) x) :
     ∀ᶠ s in 𝓝 (0 : ℝ),
@@ -84,8 +221,6 @@ theorem eventually_intrinsicGeodesic_mem_maxSliceLocus
   · have hmem := hbwd (-s) ⟨by linarith, by linarith [hs.1]⟩
     rwa [intrinsicGeodesic_neg, neg_neg] at hmem
 
-
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [ConnectedSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -106,7 +241,7 @@ private theorem hessFun_transfer
 omit [T2Space (TangentBundle I M)] in
 theorem hessFun_apply_self_eq_zero_of_mem_sliceTangent
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {F : M → ℝ} (hF : ContMDiff I 𝓘(ℝ, ℝ) ∞ F)
     {x : M} (hx : x ∈ maxSliceLocus I C)
     (hconst : ∀ᶠ z in 𝓝 x, z ∈ maxSliceLocus I C → F z = F x)
@@ -132,7 +267,7 @@ theorem hessFun_apply_self_eq_zero_of_mem_sliceTangent
       Filter.EventuallyEq.deriv_eq h2
     have h4 : deriv (deriv (fun _ : ℝ => F x)) 0 = 0 := by simp
     rw [show (deriv^[2] (F ∘ γ)) 0 = deriv (deriv (F ∘ γ)) 0 from rfl, h3, h4]
-  have hHess := deriv2_comp_geo_at (I := I) g hF hγsm (hgeo 0)
+  have hHess := Hessian.deriv2_comp_geo_at (I := I) g hF hγsm (hgeo 0)
   rw [hderiv2] at hHess
   have hvel : (curveVelocity (I := I) γ 0 : E) = (a : E) :=
     intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm x a
@@ -141,7 +276,7 @@ theorem hessFun_apply_self_eq_zero_of_mem_sliceTangent
 omit [T2Space (TangentBundle I M)] in
 theorem hessFun_apply_eq_zero_of_mem_sliceTangent
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {F : M → ℝ} (hF : ContMDiff I 𝓘(ℝ, ℝ) ∞ F)
     {x : M} (hx : x ∈ maxSliceLocus I C)
     (hconst : ∀ᶠ z in 𝓝 x, z ∈ maxSliceLocus I C → F z = F x)
@@ -167,8 +302,6 @@ theorem hessFun_apply_eq_zero_of_mem_sliceTangent
     rw [← hzero _ hab, hin, hout a, hout b]
   rw [hzero _ ha, hzero _ hb, ← hsymm] at key
   linarith
-
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M]
@@ -205,16 +338,16 @@ theorem hasDerivAt_inner_gradFun
           (covDerivAlong (I := I) g γ V t)) t := by
   have hgrad : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% fun x => gradFun (I := I) g F x) :=
-    gradFun_contMDiff_total_section (I := I) g hF
+    gradFun_contMDiff_total (I := I) g hF
   have hGdiff : DifferentiableAt ℝ
       (chartRepAt (I := I) γ (fun s => gradFun (I := I) g F (γ s)) t) t :=
     chartRep_sec_diff (I := I) hγ (fun x => gradFun (I := I) g F x) hgrad t
   have hinner := metric_compat_hasDerivAt_inner (I := I) (n := ∞) (by simp) g γ
     (fun s => gradFun (I := I) g F (γ s)) V t hγ hGdiff hV
   have hGcov : covDerivAlong (I := I) g γ (fun s => gradFun (I := I) g F (γ s)) t =
-      (LeviCivita (I := I) g) (fun x => gradFun (I := I) g F x) (γ t)
+      (leviCivitaConnection (I := I) g) (fun x => gradFun (I := I) g F x) (γ t)
         (curveVelocity (I := I) γ t) :=
-    covDerivAlong_restrict_eq_leviCivita (I := I) g γ
+    Variation.Covariant.covDerivAlong_restrict_eq_leviCivita (I := I) g γ
       (fun x => gradFun (I := I) g F x) t hγ
       (hgrad.contMDiffAt.mdifferentiableAt (by simp))
   have hfirst : g.inner (γ t)
@@ -229,7 +362,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)] in
-theorem hasDerivAt_inner_gradFun_of_parallel
+private theorem hasDerivAt_inner_gradFun_of_parallel
     (g : SmoothRiemannianMetric I M) {F : M → ℝ} (hF : ContMDiff I 𝓘(ℝ, ℝ) ∞ F)
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (V : ∀ t : ℝ, TangentSpace I (γ t)) {t : ℝ}
@@ -241,8 +374,6 @@ theorem hasDerivAt_inner_gradFun_of_parallel
   rw [hpar] at h
   simpa using h
 
-
-
 theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {y y' : ℝ → F} {a b K t₁ : ℝ}
     (hy : ∀ t ∈ Icc a b, HasDerivAt y (y' t) t)
@@ -251,8 +382,9 @@ theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
     ∀ t ∈ Icc a b, y t = 0 := by
   have hcont : ContinuousOn y (Icc a b) := fun t ht => ((hy t ht).continuousAt).continuousWithinAt
   have hforward : ∀ t ∈ Icc t₁ b, y t = 0 := by
-    refine eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right (K := K) (f' := y')
-      (hcont.mono (Icc_subset_Icc_left ht₁.1)) (fun t ht => ?_) h0 (fun t ht => ?_)
+    refine _root_.eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right
+      (K := K) (f' := y') (hcont.mono (Icc_subset_Icc_left ht₁.1)) (fun t ht => ?_)
+      h0 (fun t ht => ?_)
     · exact (hy t ⟨le_trans ht₁.1 ht.1, ht.2.le⟩).hasDerivWithinAt
     · exact hbound t ⟨le_trans ht₁.1 ht.1, ht.2.le⟩
   have hbackward : ∀ t ∈ Icc a t₁, y t = 0 := by
@@ -274,8 +406,9 @@ theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
         ⟨by linarith [hs.2], by linarith [hs.1, ht₁.2]⟩
       simpa [hzdef, hz'def] using hbound (t₁ - s) hmem
     have hz0 : z 0 = 0 := by simpa [hzdef] using h0
-    have hzzero := eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right (K := K) (f' := z')
-      hzcont (fun s hs => (hzderiv s ⟨hs.1, hs.2.le⟩).hasDerivWithinAt) hz0 hzbound
+    have hzzero := _root_.eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right
+      (K := K) (f' := z') hzcont
+      (fun s hs => (hzderiv s ⟨hs.1, hs.2.le⟩).hasDerivWithinAt) hz0 hzbound
     intro t ht
     have hs : t₁ - t ∈ Icc (0 : ℝ) (t₁ - a) := ⟨by linarith [ht.2], by linarith [ht.1]⟩
     have := hzzero (t₁ - t) hs
@@ -285,23 +418,15 @@ theorem eq_zero_of_norm_deriv_le_mul_norm {F : Type*} [NormedAddCommGroup F]
   · exact hbackward t ⟨ht.1, hle⟩
   · exact hforward t ⟨hlt.le, ht.2⟩
 
-
-
 structure IsSliceDefiningFamilyOn (g : SmoothRiemannianMetric I M) (C : Set M)
     {m : ℕ} (F : Fin m → M → ℝ) (W : Set M) : Prop where
-
   isOpen : IsOpen W
-
   contMDiff : ∀ i : Fin m, ContMDiff I 𝓘(ℝ, ℝ) ∞ (F i)
-
-
   locallyConstant : ∀ z ∈ W, z ∈ maxSliceLocus I C → ∀ i : Fin m,
     ∀ᶠ z' in 𝓝 z, z' ∈ maxSliceLocus I C → F i z' = F i z
-
   mem_iff : ∀ z ∈ W, z ∈ maxSliceLocus I C → ∀ v : TangentSpace I z,
     (v ∈ sliceTangent I (maxSliceLocus I C) z ↔
       ∀ i : Fin m, g.inner z (gradFun (I := I) g (F i) z) v = 0)
-
   indep : ∀ z ∈ W, z ∈ maxSliceLocus I C → ∀ c : Fin m → ℝ,
     (∑ i : Fin m, c i • gradFun (I := I) g (F i) z) = 0 → c = 0
 
@@ -317,12 +442,10 @@ def HasSliceDefiningFamilies (g : SmoothRiemannianMetric I M) (C : Set M) : Prop
   ∀ x ∈ maxSliceLocus I C, ∃ (m : ℕ) (F : Fin m → M → ℝ) (W : Set M),
     x ∈ W ∧ IsSliceDefiningFamilyOn (I := I) g C F W
 
-
-
 omit [T2Space (TangentBundle I M)] in
 private theorem forall_mem_sliceTangent_of_gram_bound
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {m : ℕ} {F : Fin m → M → ℝ} {W : Set M}
     (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {τ : ℝ → M} (hτsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ τ)
@@ -517,7 +640,7 @@ private theorem exists_gram_lower_bound
 omit [T2Space (TangentBundle I M)] in
 private theorem exists_local_sliceTangent_iff
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {m : ℕ} {F : Fin m → M → ℝ} {W : Set M}
     (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {τ : ℝ → M} (hτsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ τ)
@@ -534,12 +657,12 @@ private theorem exists_local_sliceTangent_iff
   classical
   set ν : Fin m → ∀ z : M, TangentSpace I z := fun i z => gradFun (I := I) g (F i) z with hνdef
   have hνsm : ∀ i : Fin m, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (ν i)) := fun i =>
-    gradFun_contMDiff_total_section (I := I) g (hfam.contMDiff i)
+    gradFun_contMDiff_total (I := I) g (hfam.contMDiff i)
   set S : Fin m → Fin m → ∀ z : M, TangentSpace I z := fun i j =>
-    covApply (LeviCivita (I := I) g) (ν j) (ν i) with hSdef
+    covApply (leviCivitaConnection (I := I) g) (ν j) (ν i) with hSdef
   have hSsm : ∀ i j : Fin m, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (S i j)) := by
     intro i j
-    refine contMDiffOn_univ.mp (covApply_contMDiffOn (cov := LeviCivita (I := I) g)
+    refine contMDiffOn_univ.mp (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g)
       (hνsm j) ?_)
     rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]
     exact hνsm i
@@ -558,7 +681,7 @@ private theorem exists_local_sliceTangent_iff
     exact (metric_compat_hasDerivAt_inner (I := I) (n := ∞) (by simp) g τ
       (fun s => S i j (τ s)) (fun s => curveVelocity (I := I) τ s) t₀ hτsm
       (chartRep_sec_diff (I := I) hτsm (S i j) (hSsm i j) t₀)
-      (velocity_chartRepAt_differentiableAt (I := I) τ hτsm t₀)).continuousAt
+      (Variation.PerpendicularFrame.velocity_chartRepAt_differentiableAt (I := I) τ hτsm t₀)).continuousAt
   have hHess : ∀ (i j : Fin m) (t : ℝ),
       hessFun (I := I) g (F i) (τ t) (curveVelocity (I := I) τ t) (ν j (τ t))
         = Hf i j t := by
@@ -574,7 +697,7 @@ private theorem exists_local_sliceTangent_iff
     rw [hBdef]
     have : 0 ≤ ∑ i : Fin m, ∑ j : Fin m, |Hf i j t₀| :=
       Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => abs_nonneg _
-    linarith
+    exact add_nonneg zero_le_one this
   have hBle : ∀ i j : Fin m, |Hf i j t₀| + 1 ≤ B := by
     intro i j
     rw [hBdef]
@@ -584,7 +707,7 @@ private theorem exists_local_sliceTangent_iff
         (fun i' _ => Finset.sum_nonneg fun j' _ => abs_nonneg _) (Finset.mem_univ i))
       exact Finset.single_le_sum (f := fun j' : Fin m => |Hf i j' t₀|)
         (fun j' _ => abs_nonneg _) (Finset.mem_univ j)
-    linarith
+    linarith only [hsub]
   have hev1 : ∀ᶠ t in 𝓝 t₀, τ t ∈ W :=
     (hτsm.continuous.continuousAt).preimage_mem_nhds (hfam.isOpen.mem_nhds hτ₀)
   have hev2 : ∀ᶠ t in 𝓝 t₀, ∀ i j : Fin m, |Gf i j t - Gf i j t₀| < η := by
@@ -594,7 +717,8 @@ private theorem exists_local_sliceTangent_iff
     intro j
     have hc : ContinuousAt (fun t => |Gf i j t - Gf i j t₀|) t₀ :=
       ((hGcont i j).sub continuousAt_const).abs
-    have hlt : |Gf i j t₀ - Gf i j t₀| < η := by simpa using hηpos
+    have hlt : |Gf i j t₀ - Gf i j t₀| < η := by
+      simpa only [sub_self, abs_zero] using hηpos
     exact Filter.Tendsto.eventually_lt_const hlt hc
   have hev3 : ∀ᶠ t in 𝓝 t₀, ∀ i j : Fin m, |Hf i j t - Hf i j t₀| < 1 := by
     rw [Filter.eventually_all]
@@ -603,7 +727,8 @@ private theorem exists_local_sliceTangent_iff
     intro j
     have hc : ContinuousAt (fun t => |Hf i j t - Hf i j t₀|) t₀ :=
       ((hHcont i j).sub continuousAt_const).abs
-    have hlt : |Hf i j t₀ - Hf i j t₀| < 1 := by simp
+    have hlt : |Hf i j t₀ - Hf i j t₀| < 1 := by
+      simp only [sub_self, abs_zero, zero_lt_one]
     exact Filter.Tendsto.eventually_lt_const hlt hc
   obtain ⟨ε, hεpos, hεsub⟩ :=
     Metric.eventually_nhds_iff.mp (hev1.and (hev2.and hev3))
@@ -618,24 +743,24 @@ private theorem exists_local_sliceTangent_iff
     intro s hs
     rw [Real.dist_eq]
     rcases le_total t t₀ with hle | hle
-    · have h1 : t ≤ s := by simpa [ha'def, min_eq_left hle] using hs.1
-      have h2 : s ≤ t₀ := by simpa [hb'def, max_eq_right hle] using hs.2
-      have : |t - t₀| = t₀ - t := by rw [abs_of_nonpos (by linarith)]; ring
-      rw [abs_of_nonpos (by linarith)]
+    · have h1 : t ≤ s := by simpa only [ha'def, min_eq_left hle] using hs.1
+      have h2 : s ≤ t₀ := by simpa only [hb'def, max_eq_right hle] using hs.2
+      have : |t - t₀| = t₀ - t := by
+        rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hle)]
+      rw [abs_of_nonpos (sub_nonpos.mpr h2)]
       rw [this] at hdist
-      linarith
-    · have h1 : t₀ ≤ s := by simpa [ha'def, min_eq_right hle] using hs.1
-      have h2 : s ≤ t := by simpa [hb'def, max_eq_left hle] using hs.2
-      have : |t - t₀| = t - t₀ := by rw [abs_of_nonneg (by linarith)]
-      rw [abs_of_nonneg (by linarith)]
+      linarith only [h1, hdist]
+    · have h1 : t₀ ≤ s := by simpa only [ha'def, min_eq_right hle] using hs.1
+      have h2 : s ≤ t := by simpa only [hb'def, max_eq_left hle] using hs.2
+      have : |t - t₀| = t - t₀ := abs_of_nonneg (sub_nonneg.mpr hle)
+      rw [abs_of_nonneg (sub_nonneg.mpr h1)]
       rw [this] at hdist
-      linarith
+      linarith only [h2, hdist]
   have hprop : ∀ s ∈ Icc a' b',
       τ s ∈ W ∧ (∀ i j : Fin m, |Gf i j s - Gf i j t₀| < η) ∧
         (∀ i j : Fin m, |Hf i j s - Hf i j t₀| < 1) := by
     intro s hs
-    obtain ⟨h1, h2, h3⟩ := hεsub (hnear s hs)
-    exact ⟨h1, h2, h3⟩
+    exact hεsub (hnear s hs)
   have hgram : ∀ s ∈ Icc a' b', ∀ c : Fin m → ℝ,
       (δ₀ / 2) * ‖c‖ ≤ ‖(sliceGram (I := I) g F (τ s)).mulVec c‖ := by
     intro s hs c
@@ -649,13 +774,14 @@ private theorem exists_local_sliceTangent_iff
         rw [abs_mul]
         have h1 : |sliceGram (I := I) g F (τ s) i j
             - sliceGram (I := I) g F (τ t₀) i j| ≤ η := le_of_lt ((hprop s hs).2.1 i j)
-        have h2 : |c j| ≤ ‖c‖ := by simpa [Real.norm_eq_abs] using norm_le_pi_norm c j
+        have h2 : |c j| ≤ ‖c‖ := by
+          simpa only [Real.norm_eq_abs] using norm_le_pi_norm c j
         exact mul_le_mul h1 h2 (abs_nonneg _) hηpos.le
       have hrw : ((sliceGram (I := I) g F (τ s)).mulVec c
             - (sliceGram (I := I) g F (τ t₀)).mulVec c) i
           = ∑ j : Fin m,
             (sliceGram (I := I) g F (τ s) i j - sliceGram (I := I) g F (τ t₀) i j) * c j := by
-        simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib, sub_mul]
+        simp only [Matrix.mulVec, dotProduct, Pi.sub_apply, Finset.sum_sub_distrib, sub_mul]
       rw [Real.norm_eq_abs, hrw]
       calc |∑ j : Fin m,
             (sliceGram (I := I) g F (τ s) i j - sliceGram (I := I) g F (τ t₀) i j) * c j|
@@ -669,7 +795,7 @@ private theorem exists_local_sliceTangent_iff
             have hkey : (m : ℝ) * η ≤ δ₀ / 2 := by
               rw [hηdef, mul_div_assoc',
                 div_le_div_iff₀ (by positivity) (by norm_num : (0 : ℝ) < 2)]
-              nlinarith [hδ₀.le, Nat.cast_nonneg (α := ℝ) m]
+              nlinarith only [hδ₀.le, Nat.cast_nonneg (α := ℝ) m]
             calc (m : ℝ) * (η * ‖c‖) = ((m : ℝ) * η) * ‖c‖ := by ring
               _ ≤ (δ₀ / 2) * ‖c‖ := mul_le_mul_of_nonneg_right hkey (norm_nonneg c)
     have hbase := hδ₀bd c
@@ -679,19 +805,18 @@ private theorem exists_local_sliceTangent_iff
           - (sliceGram (I := I) g F (τ t₀)).mulVec c‖ := by
       rw [norm_sub_rev]
       exact norm_sub_norm_le _ _
-    linarith
+    linarith only [hbase, htri, hdiff]
   have hbnd : ∀ s ∈ Icc a' b', ∀ i j : Fin m,
       |hessFun (I := I) g (F i) (τ s) (curveVelocity (I := I) τ s)
         (gradFun (I := I) g (F j) (τ s))| ≤ B := by
     intro s hs i j
-    have := (hprop s hs).2.2 i j
     have h2 : hessFun (I := I) g (F i) (τ s) (curveVelocity (I := I) τ s)
         (gradFun (I := I) g (F j) (τ s)) = Hf i j s := hHess i j s
     rw [h2]
     have h3 : |Hf i j s| ≤ |Hf i j t₀| + 1 := by
-      have := abs_sub_abs_le_abs_sub (Hf i j s) (Hf i j t₀)
-      linarith [(hprop s hs).2.2 i j]
-    linarith [hBle i j]
+      have hsub := abs_sub_abs_le_abs_sub (Hf i j s) (Hf i j t₀)
+      linarith only [hsub, (hprop s hs).2.2 i j]
+    exact h3.trans (hBle i j)
   have hcore : ∀ t₂ ∈ Icc a' b', ξ t₂ ∈ sliceTangent I (maxSliceLocus I C) (τ t₂) →
       ∀ s ∈ Icc a' b', ξ s ∈ sliceTangent I (maxSliceLocus I C) (τ s) := by
     intro t₂ ht₂ hmem₂
@@ -704,8 +829,6 @@ private theorem exists_local_sliceTangent_iff
   constructor
   · intro h; exact hcore t ht' h t₀ ht₀'
   · intro h; exact hcore t₀ ht₀' h t ht'
-
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -770,7 +893,7 @@ theorem curveVelocity_mem_sliceTangent_Icc {S : Set M} {c : ℝ → M} {a b t : 
 omit [T2Space (TangentBundle I M)] in
 private theorem forall_mem_sliceTangent_of_hasFamilies
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hfam : HasSliceDefiningFamilies (I := I) g C)
     {τ : ℝ → M} (hτsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ τ)
     {ξ : ∀ t : ℝ, TangentSpace I (τ t)} {a b : ℝ}
@@ -815,34 +938,10 @@ private theorem forall_mem_sliceTangent_of_hasFamilies
   have hmem : (⟨t, ht⟩ : ↥(Icc a b)) ∈ T := by rw [huniv]; exact Set.mem_univ _
   exact hmem
 
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem mfderiv_symm_apply_mfderiv
-    {c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {x : M} (hxc : x ∈ c.source)
-    (v : TangentSpace I x) :
-    mfderiv 𝓘(ℝ, E) I c.symm (c x) (mfderiv I 𝓘(ℝ, E) c x v) = v := by
-  have hcdiff : MDifferentiableAt I 𝓘(ℝ, E) c x := c.mdifferentiableAt (by simp) hxc
-  have hcx : c x ∈ c.target := c.toPartialEquiv.map_source hxc
-  have hsymm : MDifferentiableAt 𝓘(ℝ, E) I c.symm (c x) :=
-    c.symm.mdifferentiableAt (by simp) hcx
-  have hcomp : mfderiv I I (fun y : M => c.symm (c y)) x =
-      (mfderiv 𝓘(ℝ, E) I c.symm (c x)).comp (mfderiv I 𝓘(ℝ, E) c x) :=
-    mfderiv_comp x hsymm hcdiff
-  have heq : (fun y : M => c.symm (c y)) =ᶠ[𝓝 x] id := by
-    filter_upwards [c.open_source.mem_nhds hxc] with y hy
-    exact c.toPartialEquiv.left_inv hy
-  rw [heq.mfderiv_eq, mfderiv_id] at hcomp
-  exact congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x => L v) hcomp.symm
-
 omit [T2Space (TangentBundle I M)] in
 theorem hasSliceDefiningFamilies_of_totallyConvex
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) :
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) :
     HasSliceDefiningFamilies (I := I) g C := by
   classical
   intro x hx
@@ -923,12 +1022,12 @@ theorem hasSliceDefiningFamilies_of_totallyConvex
     constructor
     · intro hv i
       have hv' : mfderiv I 𝓘(ℝ, E) c z v ∈ K := by rw [hst] at hv; exact hv
-      rw [gradFun_metricDual (I := I) g (F i) z v, hmfderivF z hz i v]
+      rw [inner_gradFun (I := I) g (F i) z v, hmfderivF z hz i v]
       exact (hker _).2 hv' i
     · intro h
       have hall : ∀ i : Fin m, μ i (mfderiv I 𝓘(ℝ, E) c z v) = 0 := by
         intro i
-        rw [← hmfderivF z hz i v, ← gradFun_metricDual (I := I) g (F i) z v]
+        rw [← hmfderivF z hz i v, ← inner_gradFun (I := I) g (F i) z v]
         exact h i
       rw [hst]
       exact (hker _).1 hall
@@ -942,13 +1041,13 @@ theorem hasSliceDefiningFamilies_of_totallyConvex
       rw [inner_sum_smul (I := I) g z cf _ v] at h1
       rw [← h1]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [g.symm z v, gradFun_metricDual (I := I) g (F i) z v, hmfderivF z hz i v]
+      rw [g.symm z v, inner_gradFun (I := I) g (F i) z v, hmfderivF z hz i v]
     have hsurj : Function.Surjective (mfderiv I 𝓘(ℝ, E) c z) := by
       have hinj : Function.Injective
           ((mfderiv I 𝓘(ℝ, E) c z).toLinearMap : TangentSpace I z →ₗ[ℝ] E) := by
         intro v w hvw
-        have h1 := mfderiv_symm_apply_mfderiv (c := c) (hWc z hz) v
-        have h2 := mfderiv_symm_apply_mfderiv (c := c) (hWc z hz) w
+        have h1 := DifferentialGeometry.Geometry.mfderiv_symm_apply_mfderiv (c := c) (hWc z hz) v
+        have h2 := DifferentialGeometry.Geometry.mfderiv_symm_apply_mfderiv (c := c) (hWc z hz) w
         rw [← h1, ← h2]
         exact congrArg _ hvw
       have hfin : Module.finrank ℝ (TangentSpace I z) = Module.finrank ℝ E := rfl
@@ -974,12 +1073,10 @@ theorem hasSliceDefiningFamilies_of_totallyConvex
     rw [Finset.sum_ite_eq' Finset.univ j cf] at hj
     simpa using hj
 
-
-
 omit [T2Space (TangentBundle I M)] in
 theorem hasSliceParallelTransport_of_hasSliceDefiningFamilies
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hfam : HasSliceDefiningFamilies (I := I) g C) :
     HasSliceParallelTransport (I := I) g hEnorm C := by
   intro y u ξ L hξ hτN hξ0 t ht
@@ -991,7 +1088,7 @@ theorem hasSliceParallelTransport_of_hasSliceDefiningFamilies
         curveVelocity (I := I) τ s ∈ sliceTangent I (maxSliceLocus I C) (τ s) := fun s hs =>
       curveVelocity_mem_sliceTangent_Icc hτsm hL hs hτN
     exact forall_mem_sliceTangent_of_hasFamilies hEnorm hC hCclosed hfam hτsm
-      hξ.1 hξ.2.1 hτN hvel (left_mem_Icc.2 hL.le) hξ0 t ht
+      hξ.differentiableAt hξ.parallel hτN hvel (left_mem_Icc.2 hL.le) hξ0 t ht
   · rcases lt_or_ge L 0 with hLneg | hL0
     · exact absurd (le_trans ht.1 ht.2) (not_le.2 hLneg)
     · have hL0' : L = 0 := le_antisymm hL hL0
@@ -1002,7 +1099,7 @@ theorem hasSliceParallelTransport_of_hasSliceDefiningFamilies
 omit [T2Space (TangentBundle I M)] in
 theorem hasSliceParallelTransport_of_totallyConvex
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C) :
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C) :
     HasSliceParallelTransport (I := I) g hEnorm C :=
   hasSliceParallelTransport_of_hasSliceDefiningFamilies hEnorm hC hCclosed
     (hasSliceDefiningFamilies_of_totallyConvex hEnorm hC)
@@ -1010,7 +1107,7 @@ theorem hasSliceParallelTransport_of_totallyConvex
 omit [T2Space (TangentBundle I M)] in
 theorem forall_mem_sliceTangent_of_parallel
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {τ : ℝ → M} (hτsm : ContMDiff 𝓘(ℝ, ℝ) I ∞ τ)
     {ξ : ∀ t : ℝ, TangentSpace I (τ t)} {a b : ℝ}
     (hξdiff : ∀ t ∈ Icc a b, DifferentiableAt ℝ (chartRepAt (I := I) τ ξ t) t)
@@ -1035,10 +1132,10 @@ theorem forall_mem_sliceTangent_of_parallel
 
 theorem parallelShift_mem_maxSliceLocus_of_totallyConvex
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     {y : M} {u : TangentSpace I y}
     {ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t)} {L : ℝ}
-    (hξ : IsParallelPerpUnitField (I := I) g hEnorm y u ξ L)
+    (hξ : Nonnegative.IsParallelPerpUnitField (I := I) g hEnorm y u ξ L)
     (hτ : ∀ t ∈ Icc (0 : ℝ) L,
       intrinsicGeodesic (I := I) g hEnorm y u t ∈ maxSliceLocus I C)
     (hξ0 : ξ 0 ∈ sliceTangent I (maxSliceLocus I C)
@@ -1046,10 +1143,10 @@ theorem parallelShift_mem_maxSliceLocus_of_totallyConvex
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) L)
     {h : ℝ} (hh : |h| < Metric.infDist (intrinsicGeodesic (I := I) g hEnorm y u t)
       (relBoundary I C)) :
-    parallelShift (I := I) g hEnorm y u ξ h t ∈ maxSliceLocus I C :=
+    Nonnegative.parallelShift (I := I) g hEnorm y u ξ h t ∈ maxSliceLocus I C :=
   parallelShift_mem_maxSliceLocus_of_sliceParallelTransport hEnorm hC hCclosed
     (hasSliceParallelTransport_of_totallyConvex hEnorm hC hCclosed) hξ hτ hξ0 ht hh
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison
 
 end

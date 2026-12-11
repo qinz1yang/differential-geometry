@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.PoincareStandard
-import DifferentialGeometry.Topology.VanKampen.ParenthesizedFiniteConnectedSum
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.PoincareStandard
+public import DifferentialGeometry.Topology.VanKampen.ParenthesizedFiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
 open DifferentialGeometry.Algebra.Group
 
@@ -20,17 +24,12 @@ structure PoincareStandardConnectedSumPresentation
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, MulAction (Gamma j) DifferentialGeometry.Topology.SphereThree]
     (b : ℕ) where
-
   result : BasedConnectedClosedSmoothThreeManifold
-
   leafIndex : Type
-
   construction : ParenthesizedConnectedSumConstruction (a + b) leafIndex result
-
   factorHomeomorph : ∀ i : Fin (a + b),
     construction.orderedFactorManifold i ≃ₜ
       DifferentialGeometry.Topology.poincareStandardSpaceFactor Gamma b (finSumFinEquiv.symm i)
-
   factorHomeomorph_basepoint : ∀ i : Fin (a + b),
     factorHomeomorph i (construction.orderedFactorManifold i).basepoint =
       DifferentialGeometry.Topology.poincareStandardSpaceFactorBasepoint Gamma b (finSumFinEquiv.symm i)
@@ -155,4 +154,4 @@ theorem PoincareStandardConnectedSumPresentation.factors_trivial_of_simplyConnec
   DifferentialGeometry.Topology.poincareStandard_factors_trivial_of_fundamentalGroupEquivOfIsometric
     Gamma b p.result.basepoint (p.connectedSumFundamentalGroupEquiv Gamma b)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

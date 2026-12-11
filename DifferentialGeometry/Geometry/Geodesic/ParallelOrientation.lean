@@ -1,17 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
-import DifferentialGeometry.Bundle.Orientation.FrameTransport
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.VectorBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+open DifferentialGeometry.Topology.Orientation.VectorBundle
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -23,7 +25,6 @@ def parallelTransportLinearMapToTime (g : SmoothRiemannianMetric I M) (γ : ℝ 
   toFun v := parallelTransportSectionOnIcc (I := I) g γ hγ hL v t
   map_add' v w := parallelTransportSectionOnIcc_add g γ hγ hL v w t.property
   map_smul' c v := parallelTransportSectionOnIcc_smul g γ hγ hL c v t.property
-
 
 theorem parallelTransportLinearMapToTime_injective (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ) {L : ℝ} (hL : 0 < L)
@@ -38,7 +39,6 @@ theorem parallelTransportLinearMapToTime_injective (g : SmoothRiemannianMetric I
     (fun s hs => parallelTransportSectionOnIcc_covDerivAlong g γ hγ hL w hs)
     t.property hvw 0 ⟨le_rfl, hL.le⟩
   simpa only [parallelTransportSectionOnIcc_initial] using hh
-
 
 def parallelTransportLinearEquivToTime (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ) {L : ℝ} (hL : 0 < L)
@@ -55,7 +55,7 @@ theorem parallelTransportToTime_continuous (g : SmoothRiemannianMetric I M) (γ 
       (⟨γ t, parallelTransportLinearEquivToTime g γ (hγ.of_le (by decide)) hL t v⟩ :
         TangentBundle I M)) := by
   obtain ⟨V, hV0, hdiff, hpar, hs⟩ := parallelTransport_section_contMDiffOn g γ hγ hL v
-  have heq := parallel_field_eq_section g γ (hγ.of_le (by decide)) hL V v hV0 hdiff hpar
+  have heq := Comparison.Variation.parallel_field_eq_section g γ (hγ.of_le (by decide)) hL V v hV0 hdiff hpar
   have hc := continuousOn_iff_continuous_domRestrict.mp hs.continuousOn
   convert hc using 1
   funext t
@@ -97,4 +97,4 @@ theorem parallelTransport_preserves_orientation {n : ℕ} [NeZero n]
   exact (b₀.orientation_map (parallelTransportLinearEquivOnIcc (I := I) g γ
     (hγ.of_le (by decide)) hL)).symm.trans hend
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic

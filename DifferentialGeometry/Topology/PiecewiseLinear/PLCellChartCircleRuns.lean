@@ -3,10 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcCycle
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleClosedCover
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactResidualPatch
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34TargetCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.Connected.RelativeSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualPatch
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
+
+public section
 
 open Set
 

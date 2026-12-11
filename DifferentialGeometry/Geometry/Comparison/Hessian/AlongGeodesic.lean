@@ -1,10 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
-import Mathlib.Analysis.Convex.Deriv
+module
 
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+public import DifferentialGeometry.Topology.Compactness.UniformPositivity
+public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+
+public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -14,15 +19,11 @@ noncomputable section
 open Bundle Filter Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Hessian
 
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -60,7 +61,7 @@ theorem deriv_comp_eq_inner_grad_velocity
       exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).apply_symm_apply 1,
       fderiv_apply_one_eq_deriv]
   rw [hd, mvfderiv_comp_apply t hfmd hγmd e, he]
-  exact (gradFun_metricDual (I := I) g f (γ t)
+  exact (inner_gradFun (I := I) g f (γ t)
     ((mfderiv 𝓘(ℝ, ℝ) I γ t : ℝ →L[ℝ] TangentSpace I (γ t)) 1)).symm
 
 omit [InnerProductSpace ℝ E] in
@@ -85,7 +86,6 @@ theorem deriv2_comp_geo_at
     (hf.contMDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
     (hγ.contMDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
     (BoundarylessManifold.isInteriorPoint (I := I)) hgeo).symm
-
 
 omit [InnerProductSpace ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -178,6 +178,6 @@ theorem strictConvex_geo
   strictConvex_geo_on (I := I) g hU hf hγ
     (fun t _ => hgeo t) hD hcont hmem hpos
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Hessian

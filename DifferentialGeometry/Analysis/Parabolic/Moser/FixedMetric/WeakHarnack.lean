@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.ReverseHolder
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,10 +12,9 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

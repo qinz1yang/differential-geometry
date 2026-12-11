@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+
+@[expose] public section
 
 noncomputable section
 
@@ -269,10 +274,10 @@ theorem spaceJet_comp_Icc
     FormalMultilinearSeries.compAlongOrderedFinpartition, ftaylorSeries, Function.comp_def] using
     iteratedFDeriv_comp hΦp hup le_rfl
 
-theorem SpaceJetDiff.fderiv
+protected theorem SpaceJetDiff.fderiv
     {G : ℝ → E → F} {J : Set ℝ} {V : Set E} {q : ℕ}
     (hG : SpaceJetDiff q G J V) :
-    SpaceJetDiff q (fun t x => fderiv ℝ (G t) x) J V := by
+    SpaceJetDiff q (fun t x => _root_.fderiv ℝ (G t) x) J V := by
   intro r
   let curryFun : (E [×(r + 1)]→L[ℝ] F) → E [×r]→L[ℝ] (E →L[ℝ] F) :=
     fun A => (continuousMultilinearCurryRightEquiv' ℝ r E F) A
@@ -350,7 +355,7 @@ theorem SpaceJetDiff.jet2
     {G : ℝ → E → F} {J : Set ℝ} {V : Set E} {q : ℕ}
     (hV : IsOpen V) (hGs : ∀ t ∈ J, ContDiffOn ℝ ∞ (G t) V)
     (hG : SpaceJetDiff q G J V) :
-    SpaceJetDiff q (fun t x => jet2 (G t) x) J V := by
+    SpaceJetDiff q (fun t x => Analysis.jet2 (G t) x) J V := by
   have hG₁s : ∀ t ∈ J,
       ContDiffOn ℝ ∞ (fun x => _root_.fderiv ℝ (G t) x) V := by
     intro t ht x hx
@@ -524,7 +529,7 @@ theorem continuousOn_iterated_spatial_fderiv_of_eq_sub_smul
       (J ×ˢ W) := by
   have hLj := (spaceJet_contOn (hS.prod hW) hL N hN).mono (Set.prod_mono hJS Subset.rfl)
   have hPj := (spaceJet_contOn (hS.prod hW) hP N hN).mono (Set.prod_mono hJS Subset.rfl)
-  exact (hLj.sub ((ha.comp continuousOn_fst (fun _ hp => hp.1)).smul hPj)).congr
+  exact (hLj.sub ((ha.comp continuousOn_fst Set.mapsTo_fst_prod).smul hPj)).congr
     (fun p hp => iterated_spatial_fderiv_eq_sub_smul hW hJS hL hP heq N hN hp.1 hp.2)
 
 section MemLpIteratedSpatialFDeriv
@@ -664,12 +669,6 @@ theorem spatialJetProjection_comp {l m n : ℕ} (hlm : l ≤ m) (hmn : m ≤ n) 
       spatialJetProjection (hlm.trans hmn) := by
   ext v i
   rfl
-
-theorem continuousOn_spatialJetPrefix {P : Type*} [TopologicalSpace P]
-    {S : Set P} {G : P → E → F} {x : P → E} (n : ℕ)
-    (h : ∀ r ≤ n, ContinuousOn (fun p => iteratedFDeriv ℝ r (G p) (x p)) S) :
-    ContinuousOn (fun p => spatialJetPrefix n (G p) (x p)) S := by
-  exact continuousOn_pi.mpr fun i => h i.val (Nat.le_of_lt_succ i.isLt)
 
 theorem hasDerivWithinAt_spatialJetPrefix [CompleteSpace F]
     {G R : ℝ → E → F} {a b : ℝ} {V : Set E} (hV : IsOpen V) (n : ℕ)

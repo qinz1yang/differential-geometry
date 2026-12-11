@@ -1,21 +1,27 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointedModels
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+module
 
-/-! Actual connected dihedral zero-model families with original LC58 moving limits,
-internal cone/model data, and at least two distinct centres from two genuine rank-zero tips. -/
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointedModels
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroSource
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
+
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Collapse GC.Endpoint GC.Geometry.SphericalProduct
-open DifferentialGeometry.Geometry.Riemannian Bundle GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Comparison Bundle DifferentialGeometry.Geometry.Metric
 open Filter Set
 open scoped Topology Manifold ContDiff
-attribute [local instance] sphereDimension cylinderDimension
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open scoped EuclideanSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 namespace DifferentialGeometry.Geometry.Collapse
 
 def dihedralZeroConeCarrier (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) : Type :=
@@ -27,11 +33,11 @@ def dihedralZeroConeBase (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) : dihedral
   Classical.choose (Classical.choose_spec (Classical.choose_spec (dihedralModelCone ε hε b)))
 theorem dihedralZeroConeClauses (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     let modelMetric : MetricSpace (dihedralModelCarrier b) := dihedralModelMetricSpace ε hε b
-    let _coneMetric : MetricSpace (dihedralZeroConeCarrier ε hε b) := dihedralZeroConeMetric ε hε b
+    let : MetricSpace (dihedralZeroConeCarrier ε hε b) := dihedralZeroConeMetric ε hε b
     Nonempty (RadialConeData (dihedralZeroConeBase ε hε b)) ∧
       ProperSpace (dihedralZeroConeCarrier ε hε b) ∧ ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R0 : ℝ,
       ∀ R : ℝ, ∀ hR : 0 < R, R0 ≤ R →
-        Nonempty (@KleinerLottApprox (dihedralModelCarrier b) (dihedralZeroConeCarrier ε hε b)
+        Nonempty (@Approximation.KleinerLottApproximation.KleinerLottApprox (dihedralModelCarrier b) (dihedralZeroConeCarrier ε hε b)
           (modelMetric.rescale R⁻¹ (inv_pos.mpr hR)) (dihedralZeroConeMetric ε hε b)
           (dihedralModelBase b) (dihedralZeroConeBase ε hε b) τ) :=
   Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (dihedralModelCone ε hε b)))
@@ -41,10 +47,6 @@ def dihedralZeroConeRadial (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
 theorem dihedralZeroConeProper (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     letI := dihedralZeroConeMetric ε hε b
     ProperSpace (dihedralZeroConeCarrier ε hε b) := (dihedralZeroConeClauses ε hε b).2.1
-abbrev dihedralZeroSource :=
-  (connectedSum projectiveThreeSpaceLift.{0} projectiveThreeSpaceLift.{0}).Carrier
-
-
 theorem dihedralZeroScaleMetricUnit (g : SmoothRiemannianMetric (𝓡 3) dihedralZeroSource) :
     scaleMetric ((1 : ℝ)⁻¹ ^ 2) (by positivity) g = g := by
   apply SmoothRiemannianMetric.ext_inner
@@ -55,7 +57,7 @@ theorem dihedralZeroUnitModel :
   ∀ (ε : ℝ) (hε : 0 < ε) (L : ℕ → ℝ) (hL : ∀ i, 0 < L i),
     Tendsto L atTop atTop → ∀ z : ℕ → dihedralZeroSource,
     ∃ b : Unit ⊕ ℝ, ∃ k : ℕ → ℕ, StrictMono k ∧
-      @PointedGHConverges (fun _i : ℕ => dihedralZeroSource)
+      @Approximation.PointedGHConverges (fun _i : ℕ => dihedralZeroSource)
         (fun i => (inducedMetricSpace (dihedralMetric ε (L (k i)) hε (hL (k i)))).rescale
           (1 : ℝ)⁻¹ (by positivity))
         (dihedralModelCarrier b) (dihedralModelMetricSpace ε hε b)
@@ -68,8 +70,8 @@ theorem dihedralZeroUnitModel :
             (jm (l + i0)).source,
         ∀ K : Set (⟨Metric.ball (dihedralModelBase b) r, Metric.isOpen_ball⟩ :
           TopologicalSpace.Opens (dihedralModelCarrier b)),
-          IsCompact K → CheegerGromovCompactness.MetricCPConvergenceOn K 1
-            (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
+          IsCompact K → Convergence.MetricCPConvergenceOn K 1
+            (fun l => DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) _ (hsub l)
               (scaleMetric ((1 : ℝ)⁻¹ ^ 2) (by positivity)
                 (dihedralMetric ε (L (k (l + i0))) hε (hL (k (l + i0))))))
             ((dihedralModelMetric ε hε b).restrictOpen _)
@@ -123,22 +125,23 @@ theorem exists_dihedralZeroModelFamily :
       dihedralModelCarrier (dihedralZeroConeCarrier ε hε) (dihedralZeroConeBase ε hε)
       δ εsel (1 / 1000) T V) := by
   intro ε hε
-  let _modelMetrics : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralModelCarrier b) :=
+  let : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralModelCarrier b) :=
     fun b => dihedralModelMetricSpace ε hε b
-  let _coneMetrics : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralZeroConeCarrier ε hε b) :=
+  let : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralZeroConeCarrier ε hε b) :=
     fun b => dihedralZeroConeMetric ε hε b
   let _modelBundles : ∀ b : Unit ⊕ ℝ,
       RiemannianBundle (fun x : dihedralModelCarrier b => TangentSpace (𝓡 3) x) :=
     fun b => dihedralModelBundle ε hε b
-  let _modelRiemannian : ∀ b : Unit ⊕ ℝ, IsRiemannianManifold (𝓡 3) (dihedralModelCarrier b) :=
+  let : ∀ b : Unit ⊕ ℝ, IsRiemannianManifold (𝓡 3) (dihedralModelCarrier b) :=
     fun b => dihedralModelRiemannian ε hε b
   let _modelContinuous : ∀ b : Unit ⊕ ℝ,
       IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
         (fun x : dihedralModelCarrier b => TangentSpace (𝓡 3) x) :=
-    fun b => dihedralModelContinuousBundle ε hε b
-  let _modelComplete : ∀ b : Unit ⊕ ℝ, CompleteSpace (dihedralModelCarrier b) :=
+    fun b => Bundle.instIsContinuousRiemannianBundle
+      (dihedralModelMetric ε hε b).toContinuousRiemannianMetric
+  let : ∀ b : Unit ⊕ ℝ, CompleteSpace (dihedralModelCarrier b) :=
     fun b => dihedralModelCompleteSpace ε hε b
-  let _coneProper : ∀ b : Unit ⊕ ℝ, ProperSpace (dihedralZeroConeCarrier ε hε b) :=
+  let : ∀ b : Unit ⊕ ℝ, ProperSpace (dihedralZeroConeCarrier ε hε b) :=
     fun b => dihedralZeroConeProper ε hε b
   have hLt : Tendsto dihedralZeroLengths atTop atTop :=
     tendsto_atTop_add_const_right _ 201 tendsto_natCast_atTop_atTop
@@ -155,7 +158,6 @@ theorem exists_dihedralZeroModelFamily :
     (fun b => dihedralModelSectional ε hε b) dihedralModelBase (dihedralZeroConeBase ε hε)
     (dihedralZeroConeRadial ε hε) (fun b => (dihedralZeroConeClauses ε hε b).2.2) hmodel
     (e := (1 / 1000 : ℝ)) (by norm_num) (by norm_num)
-
 
 theorem exists_dihedralZeroModelFamily_twoCentres :
   ∃ (ε : ℝ) (hε : 0 < ε),
@@ -174,9 +176,9 @@ theorem exists_dihedralZeroModelFamily_twoCentres :
   obtain ⟨ε, hε, hTips⟩ := exists_dihedral_zeroRankTips_scale.{0, 0}
     (fun _k => (1 / 1000 : ℝ)) (by intro _k _hk _hk3; norm_num)
   refine ⟨ε, hε, ?_⟩
-  let _modelMetrics : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralModelCarrier b) :=
+  let : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralModelCarrier b) :=
     fun b => dihedralModelMetricSpace ε hε b
-  let _coneMetrics : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralZeroConeCarrier ε hε b) :=
+  let : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralZeroConeCarrier ε hε b) :=
     fun b => dihedralZeroConeMetric ε hε b
   obtain ⟨εsel, δ, T, V, hεsel, hεquarter, hδ, hT, hTV, α0, hFamily⟩ :=
     exists_dihedralZeroModelFamily ε hε
@@ -197,11 +199,11 @@ theorem exists_dihedralZeroModelFamily_twoCentres :
   have hscale : sourceMetric.rescale (1 : ℝ)⁻¹ (by positivity) = sourceMetric := by
     simp only [inv_one, MetricSpace.rescale_one]
   have hmem (p : dihedralZeroSource)
-      (hp : @splittingRank.{0, 0} dihedralZeroSource sourceMetric p
+      (hp : @Approximation.SplittingRank.splittingRank.{0, 0} dihedralZeroSource sourceMetric p
         (fun _k => (1 / 1000 : ℝ)) 3 = 0) :
       p ∈ scaledSplittingStratum.{0, 0} (fun _p => (1 : ℝ)) (fun _p => by norm_num)
         (fun _k => (1 / 1000 : ℝ)) 0 := by
-    change @splittingRank.{0, 0} dihedralZeroSource
+    change @Approximation.SplittingRank.splittingRank.{0, 0} dihedralZeroSource
       (sourceMetric.rescale (1 : ℝ)⁻¹ (by positivity)) p (fun _k => (1 / 1000 : ℝ)) 3 = 0
     rw [hscale]
     exact hp

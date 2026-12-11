@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.Extension
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Embedding.Extension
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+
+public section
 
 open Set
 open scoped ContDiff Manifold Topology
@@ -17,7 +20,7 @@ theorem isImmersion_Icc_of_injective_mfderiv
     IsImmersion (𝓡∂ 1) 𝓘(ℝ, F) ∞ f := by
   let _ : ChartedSpace (EuclideanHalfSpace (0 + 1)) (Icc a b) :=
     inferInstanceAs (ChartedSpace (EuclideanHalfSpace 1) (Icc a b))
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hi : IsSmoothEmbedding (𝓡∂ 1) 𝓘(ℝ) ∞ (fun x : Icc a b => (x : ℝ)) :=
     isSmoothEmbedding_subtypeVal_Icc
   have hlocal (x : Icc a b) : IsImmersionAt (𝓡∂ 1) 𝓘(ℝ, F) ∞ f x := by

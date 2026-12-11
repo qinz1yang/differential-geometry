@@ -1,13 +1,22 @@
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
+
+public section
+
+open Bundle Manifold
+open scoped ContDiff
 
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff RealInnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -22,9 +31,9 @@ theorem metricRm04StandardAt_prodEuclidean_axis
       ((0 : TangentSpace I x.1), (1 : ℝ)) u = 0 := by
   let T : TangentSpace (I.prod 𝓘(ℝ, ℝ)) x := ((0 : TangentSpace I x.1), (1 : ℝ))
   change metricRm04StandardAt (g.prod (euclideanMetric (E := ℝ))) x u T T u = 0
-  have hinner := rm04_eq_inner_riem (g.prod (euclideanMetric (E := ℝ))) x u T T u
+  have hinner := eq_inner_riem (g.prod (euclideanMetric (E := ℝ))) x u T T u
   have hzero : riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
         (g.prod (euclideanMetric (E := ℝ)))) x u T T = 0 :=
     riemannOp_productReal_vertical_eq_zero g x u T 1
   rw [hzero] at hinner
@@ -60,9 +69,6 @@ theorem metricScalarAt_roundCylinder_pos
 
 section Countermodel
 
-private local instance factFinrankEuclideanSpaceThree :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 theorem metricScalarAt_roundCylinderModel_pos
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
     0 < metricScalarAt
@@ -76,24 +82,28 @@ theorem not_hasPositiveSectionalCurvature_roundCylinder :
   intro hsec
   let x₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
     ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), by
-      simp [PiLp.norm_single]⟩
+      simp only [Metric.mem_sphere, dist_zero_right, PiLp.norm_single, norm_one]⟩
   let z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ := (x₀, 0)
   let v : EuclideanSpace ℝ (Fin 2) := (PiLp.basisFun 2 ℝ (Fin 2)) (0 : Fin 2)
   let W : EuclideanSpace ℝ (Fin 2) × ℝ := (v, 0)
   let T : EuclideanSpace ℝ (Fin 2) × ℝ := (0, 1)
   have hv : v ≠ 0 := (PiLp.basisFun 2 ℝ (Fin 2)).ne_zero (0 : Fin 2)
   have hli : LinearIndependent ℝ ![W, T] := by
-    rw [LinearIndependent.pair_iff]
+    apply LinearIndependent.pair_iff.mpr
     intro a b hab
     have hb : b = 0 := by
       have h2 := congrArg Prod.snd hab
-      simpa [W, T] using h2
+      change a * 0 + b * 1 = 0 at h2
+      simpa only [mul_zero, mul_one, zero_add] using h2
     refine ⟨?_, hb⟩
     have h1 : a • v = 0 := by
       have h1 := congrArg Prod.fst hab
-      simpa [W, T, hb] using h1
+      change a • v + b • (0 : EuclideanSpace ℝ (Fin 2)) = 0 at h1
+      simpa only [smul_zero, add_zero] using h1
     exact (smul_eq_zero.mp h1).resolve_right hv
-  have hpos := hsec z W T hli
+  have hpos : 0 < metricRm04StandardAt
+      (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) z W T T W :=
+    hsec z W T hli
   have hzero : metricRm04StandardAt
       (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) z W T T W = 0 :=
     metricRm04StandardAt_roundCylinder_axis (x := z) (v := v)

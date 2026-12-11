@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.FlatCapNormalCharts
-import DifferentialGeometry.Topology.SphereSeparation.SmoothReconstructionRegions
-import DifferentialGeometry.Topology.Handle.SphereEmbedding
+module
+
+public import DifferentialGeometry.Topology.Handle.SphereEmbedding
+public import DifferentialGeometry.Topology.SphereSeparation.FlatCapNormalCharts
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothReconstructionRegions
+
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold

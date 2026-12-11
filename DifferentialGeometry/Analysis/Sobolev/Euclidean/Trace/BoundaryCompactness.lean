@@ -1,21 +1,24 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Oscillation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Analysis.Complex.CircleRotation
-import Mathlib.Topology.MetricSpace.Equicontinuity
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
+public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
+public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Closure
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Oscillation
+
+public section
 
 noncomputable section
 
 open Set MeasureTheory
 open scoped NNReal
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace
 
 private theorem exists_pos_boundary_oscillation_lt_of_energy_bound_at
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,14 +26,14 @@ private theorem exists_pos_boundary_oscillation_lt_of_energy_bound_at
     {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (f : ℂ → E) (K : ℝ≥0), LipschitzWith K f →
       (∫ z in Metric.closedBall (0 : ℂ) 1, ‖fderiv ℝ f z‖ ^ 2) ≤ B →
-      ∀ σ : C(loopCircle, loopCircle), IsWeaklyMonotoneOnce σ →
+      ∀ σ : C(loopCircle, loopCircle), DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ →
       σ 0 = 0 → σ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) →
       σ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle) →
       (∀ t : ℝ, f (circleMap 0 1 (2 * Real.pi * t)) = γ (σ (t : loopCircle))) →
       ∀ (t₀ s : ℝ), s ∈ Icc (t₀ - δ) (t₀ + δ) →
       ∀ (t : ℝ), t ∈ Icc (t₀ - δ) (t₀ + δ) →
         dist (γ (σ (s : loopCircle))) (γ (σ (t : loopCircle))) < ε := by
-  obtain ⟨η, hη, hηbound⟩ := exists_pos_dist_comp_lt_of_three_fixed_points γ hγ hε
+  obtain ⟨η, hη, hηbound⟩ := DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.exists_pos_dist_comp_lt_of_three_fixed_points γ hγ hε
   obtain ⟨r, hr, hrbound⟩ := exists_radius_circle_arc_oscillation_lt_of_energy_bound
     (E := E) (R := 1 / 2) (by norm_num) hB hη
   refine ⟨r / (2 * Real.pi), div_pos hr.1 (by positivity), ?_⟩
@@ -68,7 +71,7 @@ private theorem exists_pos_boundary_oscillation_lt_of_energy_bound_at
   have hρ0 : 0 < ρ := hr.1.trans hρ.1
   have hρ1 : ρ < 1 := hρ.2.trans (by norm_num)
   let a := Real.arccos (ρ / 2)
-  have ha0 : 0 ≤ a := Real.arccos_nonneg _
+  have : 0 ≤ a := Real.arccos_nonneg _
   have hapi : a ≤ Real.pi := Real.arccos_le_pi _
   have hcl := hosc (-a) ⟨by linarith, by linarith [Real.pi_pos]⟩
     a ⟨by linarith [Real.pi_pos], hapi⟩ (by linarith)
@@ -103,14 +106,13 @@ private theorem exists_pos_boundary_oscillation_lt_of_energy_bound_at
   exact hηbound σ hσ h0 h1 h2 (d + a / Real.pi) (d + (1 - a / Real.pi)) hab hend s
     hsin t htin
 
-
 theorem exists_pos_boundary_oscillation_lt_of_energy_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (γ : C(loopCircle, E)) (hγ : _root_.Topology.IsEmbedding γ)
     {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (f : ℂ → E) (K : ℝ≥0), LipschitzWith K f →
       (∫ z in Metric.closedBall (0 : ℂ) 1, ‖fderiv ℝ f z‖ ^ 2) ≤ B →
-      ∀ σ : C(loopCircle, loopCircle), IsWeaklyMonotoneOnce σ →
+      ∀ σ : C(loopCircle, loopCircle), DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ →
       σ 0 = 0 → σ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) →
       σ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle) →
       (∀ t : ℝ, f (circleMap 0 1 (2 * Real.pi * t)) = γ (σ (t : loopCircle))) →
@@ -136,7 +138,7 @@ theorem uniform_equicontinuous_boundary_trace_of_energy_bound
     {B : ℝ} (hB : 0 ≤ B) (f : ι → ℂ → E) (K : ι → ℝ≥0)
     (hf : ∀ i, LipschitzWith (K i) (f i))
     (henergy : ∀ i, (∫ z in Metric.closedBall (0 : ℂ) 1, ‖fderiv ℝ (f i) z‖ ^ 2) ≤ B)
-    (σ : ι → C(loopCircle, loopCircle)) (hσ : ∀ i, IsWeaklyMonotoneOnce (σ i))
+    (σ : ι → C(loopCircle, loopCircle)) (hσ : ∀ i, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (σ i))
     (h0 : ∀ i, σ i 0 = 0)
     (h1 : ∀ i, σ i ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (h2 : ∀ i, σ i ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
@@ -148,14 +150,13 @@ theorem uniform_equicontinuous_boundary_trace_of_energy_bound
   exact ⟨δ, hδ, fun x y hxy i =>
     hbound (f i) (K i) (hf i) (henergy i) (σ i) (hσ i) (h0 i) (h1 i) (h2 i) (htrace i) x y hxy⟩
 
-
 theorem uniform_equicontinuous_circle_restriction_of_normalized_trace_energy_bound
     {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (γ : C(loopCircle, E)) (hγ : _root_.Topology.IsEmbedding γ)
     {B : ℝ} (hB : 0 ≤ B) (f : ι → ℂ → E) (K : ι → ℝ≥0)
     (hf : ∀ i, LipschitzWith (K i) (f i))
     (henergy : ∀ i, (∫ z in Metric.closedBall (0 : ℂ) 1, ‖fderiv ℝ (f i) z‖ ^ 2) ≤ B)
-    (σ : ι → C(loopCircle, loopCircle)) (hσ : ∀ i, IsWeaklyMonotoneOnce (σ i))
+    (σ : ι → C(loopCircle, loopCircle)) (hσ : ∀ i, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (σ i))
     (h0 : ∀ i, σ i 0 = 0)
     (h1 : ∀ i, σ i ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (h2 : ∀ i, σ i ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
@@ -183,7 +184,7 @@ theorem uniform_equicontinuous_circle_restriction_of_normalized_trace_energy_bou
   rw [← hident, ← hident, hinv, hinv] at h
   exact h
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace
 
 end
 
@@ -193,7 +194,7 @@ open Set Filter MeasureTheory ContinuousMap
 open scoped Topology NNReal BoundedContinuousFunction
 open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace
 
 private theorem uniform_equicontinuous_of_comp_embedding
     {ι M : Type*} [PseudoMetricSpace M] (γ : C(loopCircle, M))
@@ -239,13 +240,13 @@ theorem exists_subseq_tendsto_normalized_boundary_of_energy_bound
     {B : ℝ} (f : ℕ → ℂ → E) (K : ℕ → ℝ≥0)
     (hf : ∀ n, LipschitzWith (K n) (f n))
     (henergy : ∀ n, (∫ z in Metric.closedBall (0 : ℂ) 1, ‖fderiv ℝ (f n) z‖ ^ 2) ≤ B)
-    (σ : ℕ → C(loopCircle, loopCircle)) (hσ : ∀ n, IsWeaklyMonotoneOnce (σ n))
+    (σ : ℕ → C(loopCircle, loopCircle)) (hσ : ∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (σ n))
     (h0 : ∀ n, σ n 0 = 0)
     (h1 : ∀ n, σ n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (h2 : ∀ n, σ n ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : ∀ n (t : ℝ), f n (circleMap 0 1 (2 * Real.pi * t)) = γ (σ n (t : loopCircle))) :
     ∃ (τ : C(loopCircle, loopCircle)) (φ : ℕ → ℕ),
-      StrictMono φ ∧ IsWeaklyMonotoneOnce τ ∧
+      StrictMono φ ∧ DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ ∧
       τ 0 = 0 ∧ τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
       τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle) ∧
       Tendsto (σ ∘ φ) atTop (𝓝 τ) ∧
@@ -264,7 +265,7 @@ theorem exists_subseq_tendsto_normalized_boundary_of_energy_bound
     change Tendsto (fun n => (σ ∘ φ) n t) atTop (𝓝 (τ t)) at hl
     rw [heq] at hl
     exact tendsto_nhds_unique hl tendsto_const_nhds
-  refine ⟨τ, φ, hφ, IsWeaklyMonotoneOnce.of_tendsto
+  refine ⟨τ, φ, hφ, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.of_tendsto
     (Eventually.of_forall fun n => hσ (φ n)) hlim,
     hfixed 0 h0, hfixed _ h1, hfixed _ h2, hlim, ?_⟩
   have htraceLim : Tendsto (fun n => γ.comp (σ (φ n))) atTop (𝓝 (γ.comp τ)) :=
@@ -279,6 +280,6 @@ theorem exists_subseq_tendsto_normalized_boundary_of_energy_bound
   rw [heq]
   exact huniform
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace
 
 end

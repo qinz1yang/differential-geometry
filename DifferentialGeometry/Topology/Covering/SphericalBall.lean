@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.Covering.SphereLifts
-import DifferentialGeometry.Topology.SphereSeparation.InnermostBall
-import DifferentialGeometry.Topology.Covering.RegionDescent
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Embedding.Frontier
+module
+
+public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+public import DifferentialGeometry.Topology.Covering.RegionDescent
+public import DifferentialGeometry.Topology.Covering.SphereLifts
+public import DifferentialGeometry.Topology.SphereSeparation.InnermostBall
+
+public section
 
 section
 
@@ -36,7 +38,7 @@ theorem exists_ball_chart_of_spherical_cover
   obtain ⟨lifts, hbase, hemb, hproj, hdis, hcover⟩ :=
     exists_disjoint_smooth_sphere_lifts hp hlocal e he z₀
   let _ : Finite (p ⁻¹' {e z₀}) :=
-    Geometry.Riemannian.Topology.UniversalCover.isCoveringMap_fibre_finite_of_compact hp _
+    DifferentialGeometry.Topology.Covering.UniversalCover.isCoveringMap_fibre_finite_of_compact hp _
   let _ : Nonempty (p ⁻¹' {e z₀}) := by
     obtain ⟨y, hy⟩ := honto (e z₀)
     exact ⟨y, hy⟩
@@ -72,7 +74,7 @@ theorem exists_ball_chart_of_spherical_cover
   have hBavoid : Disjoint B (p ⁻¹' range e) := by rw [hcover]; exact hFavoid
   let _ : SimplyConnectedSpace S3 := inferInstance
   let _ : LocallyPathConnectedSpace S3 := ChartedSpace.locallyPathConnectedSpace E3 S3
-  have hinj := DifferentialGeometry.IsCoveringMap.injOn_closure_of_lifted_frontier hp he.isEmbedding.injective (hproj a)
+  have hinj := DifferentialGeometry.Topology.Covering.IsCoveringMap.injOn_closure_of_lifted_frontier hp he.isEmbedding.injective (hproj a)
     hBopen hBconn.isPreconnected hBfront hBavoid
   have hcompinj : InjOn (p ∘ F) (Metric.closedBall (0 : E3) 1) := by
     intro z hz w hw hzw
@@ -86,7 +88,7 @@ theorem exists_ball_chart_of_spherical_cover
     have hf := F.isLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (x := z.val)
       (by rw [hFsrc]; trivial)
     exact hf.comp (𝓡 3) M (hlocal (F z.val))
-  obtain ⟨G, hGsrc, hG⟩ := DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hcompLocal
+  obtain ⟨G, hGsrc, hG⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact hcompLocal
     (isCompact_closedBall (0 : E3) 1) ⟨0, Metric.mem_closedBall_self zero_le_one⟩ hcompinj
   refine ⟨G, hGsrc, ?_⟩
   rw [hG, image_comp, hFsphere, ← range_comp]

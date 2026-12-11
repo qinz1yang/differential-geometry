@@ -1,23 +1,30 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedEscapeLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedSegmentNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedSpatialNecks
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedEscapeLimit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedSegmentNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedSpatialNecks
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+
+public section
+
+
 set_option autoImplicit false
 noncomputable section
 
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 universe u
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.topology DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.charted
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.smooth DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2 DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.sigmaCompact
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.t2TangentBundle
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
@@ -27,33 +34,33 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
     {alpha : ℝ} (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
     ∃ epsStar c : ℝ, 0 < epsStar ∧ 0 < c ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
-        ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
+        ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             ¬ BoundedAtDistance X → ∃ f : ℕ → ℕ, ∃ hf : StrictMono f,
               ∃ F : FiniteControlledRadius (X.reindex f hf), ∃ r : ℕ → ℝ,
                 (∀ k, 0 < r k ∧ r k < F.radius) ∧ Tendsto r atTop (nhds F.radius) ∧
-                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := I3),
+                ∃ L : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel),
                 ∃ hL : PathConnectedSpace L.M,
                 let _ : PathConnectedSpace L.M := hL
-                ∃ maps : PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
-                  ∃ C : PointedRiemannianConverges (X.toFlowSequence.atTime 0) L f maps,
+                ∃ maps : Convergence.PointedRiemannianConvergenceMaps (X.toFlowSequence.atTime 0) L f,
+                  ∃ C : Convergence.PointedRiemannianConverges (X.toFlowSequence.atTime 0) L f maps,
                   (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
-                  (∀ k, maps.target k = riemannianBallOf ((X.term (f k)).S.base.metric 0)
+                  (∀ k, maps.target k = riemannianBallOf ((X.term (f k)).S.metric 0)
                     (X.term (f k)).basepoint (r k)) ∧
                   (∀ eta : ℝ, 0 < eta → ∃ N : ℕ, ∀ k : ℕ, N ≤ k →
-                    ∀ x ∈ maps.source k, ∀ v : TangentSpace I3 x,
+                    ∀ x ∈ maps.source k, ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
                       (1 - eta) * L.metric.inner x v v ≤
-                        ((X.term (f k)).S.base.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv I3 I3 (maps.partialDiffeomorph k) x v)
-                          (mfderiv I3 I3 (maps.partialDiffeomorph k) x v) ∧
-                      ((X.term (f k)).S.base.metric 0).inner (maps.partialDiffeomorph k x)
-                          (mfderiv I3 I3 (maps.partialDiffeomorph k) x v)
-                          (mfderiv I3 I3 (maps.partialDiffeomorph k) x v) ≤
+                        ((X.term (f k)).S.metric 0).inner (maps.partialDiffeomorph k x)
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ∧
+                      ((X.term (f k)).S.metric 0).inner (maps.partialDiffeomorph k x)
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v)
+                          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (maps.partialDiffeomorph k) x v) ≤
                         (1 + eta) * L.metric.inner x v v) ∧
                   (∀ R : ℝ, 0 ≤ R → R < F.radius →
                     IsCompact (riemannianClosedBallOf L.metric L.basepoint R)) ∧
                   metricScalarAt L.metric L.basepoint = 1 ∧
-                  (∀ (x : L.M) (v w : TangentSpace I3 x),
+                  (∀ (x : L.M) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x),
                     0 ≤ metricRm04StandardAt L.metric x v w w v) ∧
                     let _ : EMetricSpace L.M := L.emetricSpace
                     let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
@@ -62,16 +69,16 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
                       (s : ℕ → ℝ) (g : C(Ico 0 F.radius, L.M)),
                       StrictMono phi ∧ Isometry g ∧ g ⟨0, le_rfl, F.radius_pos⟩ = L.basepoint ∧
                       (∀ n,
-                        let ell := metricDistance ((X.term (f (phi n))).S.base.metric 0)
+                        let ell := DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
                           (X.term (f (phi n))).basepoint (F.points (phi n))
                         s n ∈ Ico 0 ell ∧ γ n 0 = (X.term (f (phi n))).basepoint ∧
-                          γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) I3 ∞ (γ n) ∧
-                          (∀ t, IsGeodesicAt ((X.term (f (phi n))).S.base.metric 0) (γ n) t) ∧
-                          (∀ t, ((X.term (f (phi n))).S.base.metric 0).inner (γ n t)
-                            (mfderiv 𝓘(ℝ, ℝ) I3 (γ n) t 1)
-                            (mfderiv 𝓘(ℝ, ℝ) I3 (γ n) t 1) = 1) ∧
+                          γ n ell = F.points (phi n) ∧ ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (γ n) ∧
+                          (∀ t, IsGeodesicAt ((X.term (f (phi n))).S.metric 0) (γ n) t) ∧
+                          (∀ t, ((X.term (f (phi n))).S.metric 0).inner (γ n t)
+                            (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1)
+                            (mfderiv 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (γ n) t 1) = 1) ∧
                           (∀ t ∈ Icc 0 ell, ∀ v ∈ Icc 0 ell,
-                            metricDistance ((X.term (f (phi n))).S.base.metric 0)
+                            DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
                               (γ n t) (γ n v) = |t - v|) ∧
                           (X.term (f (phi n))).S.scalar 0 (γ n (s n)) = 2 ∧
                           (∀ t ∈ Ioc (s n) ell, 2 < (X.term (f (phi n))).S.scalar 0 (γ n t)) ∧
@@ -94,11 +101,11 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
                             dist q (g t : UniformSpace.Completion L.M) ^ 2) ∧
                         ∀ᶠ (tau : Ico 0 F.radius) in
                           comap (Subtype.val : Ico 0 F.radius → ℝ) (𝓝 F.radius),
-                          Nonempty (SpatialNeck L.metric (2 * alpha) (g tau)) := by
-  have htol : 0 < neckModelTolerance alpha / 2 := half_pos (neckModelTolerance_pos ha)
-  have htolSmall : neckModelTolerance alpha / 2 < 1 / 32 := by
-    have hh := neckModelTolerance_le alpha
-    linarith
+                          Nonempty (Geometry.Neck.SpatialNeck L.metric (2 * alpha) (g tau)) := by
+  have htol : 0 < Geometry.Neck.neckModelTolerance alpha / 2 := half_pos (Geometry.Neck.neckModelTolerance_pos ha)
+  have htolSmall : Geometry.Neck.neckModelTolerance alpha / 2 < 1 / 32 := by
+    have hh := Geometry.Neck.neckModelTolerance_le alpha
+    linarith only [hh, hsmall]
   obtain ⟨B, epsNeck, hB, hepsNeck, hneck⟩ :=
     exists_eventually_strongNeck_at_pointed_images_near_scalar_blowup_endpoint.{u}
       kappa htol htolSmall
@@ -116,7 +123,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
   let _ : EMetricSpace L.M := L.emetricSpace
   let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
     (fun x y => riemannianEDistOf_ne_top L.metric x y)
-  let ell : ℕ → ℝ := fun n => metricDistance ((X.term (f (phi n))).S.base.metric 0)
+  let ell : ℕ → ℝ := fun n => DifferentialGeometry.Geometry.Neck.metricDistance ((X.term (f (phi n))).S.metric 0)
     (X.term (f (phi n))).basepoint (F.points (phi n))
   have hell : Tendsto ell atTop (𝓝 F.radius) := F.distance_limit.comp hphi.tendsto_atTop
   let Θ := maps.compSubseq phi hphi
@@ -130,7 +137,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
       hell.eventually (eventually_gt_nhds tau.property.2)] with n hn hn'
     change γ n tau ∈ maps.target (phi n)
     rw [htargets]
-    change riemannianEDistOf ((X.term (f (phi n))).S.base.metric 0)
+    change riemannianEDistOf ((X.term (f (phi n))).S.metric 0)
       (X.term (f (phi n))).basepoint (γ n tau) < ENNReal.ofReal (r (phi n))
     let _ : ConnectedSpace (X.term (f (phi n))).M := X.connected (f (phi n))
     have hdist' := (hγ n).2.2.2.2.2.2.1 0
@@ -138,8 +145,8 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
     rw [(hγ n).2.1] at hdist'
     simp only [zero_sub, abs_neg, abs_of_nonneg tau.property.1] at hdist'
     have heq := (ENNReal.ofReal_toReal (riemannianEDistOf_ne_top
-      ((X.term (f (phi n))).S.base.metric 0) (X.term (f (phi n))).basepoint (γ n tau))).symm
-    change _ = ENNReal.ofReal (metricDistance _ _ _) at heq
+      ((X.term (f (phi n))).S.metric 0) (X.term (f (phi n))).basepoint (γ n tau))).symm
+    change _ = ENNReal.ofReal (DifferentialGeometry.Geometry.Neck.metricDistance _ _ _) at heq
     rw [hdist'] at heq
     rw [heq]
     exact ENNReal.ofReal_lt_ofReal_iff (hr (phi n)).1 |>.mpr hn
@@ -159,7 +166,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
   · intro tau hR
     exact (pow_le_pow_left₀ hA (le_max_left A (max B (4 * D))) 2).trans (hquant tau hR)
   · filter_upwards [hblow.eventually (eventually_gt_atTop 2), hnecks] with tau hQ hn
-    have hQpos : 0 < metricScalarAt L.metric (g tau) := by linarith
+    have hQpos : 0 < metricScalarAt L.metric (g tau) := lt_trans zero_lt_two hQ
     let R : ℝ := (F.radius - tau) / 2
     have hgap : 0 < F.radius - tau := sub_pos.mpr tau.property.2
     have hR : 0 < R := half_pos hgap
@@ -173,8 +180,8 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
       change IsClosed {y | edist (g tau) y ≤ ENNReal.ofReal R}
       exact isClosed_le (continuous_const.edist continuous_id) continuous_const
     have hKR : IsCompact (riemannianClosedBallOf L.metric (g tau) R) := by
-      apply (hcompact (tau + R) (by linarith [tau.property.1])
-        (by dsimp only [R]; linarith)).of_isClosed_subset hclosed
+      apply (hcompact (tau + R) (add_nonneg tau.property.1 hR.le)
+        (by dsimp only [R]; linarith only [tau.property.2])).of_isClosed_subset hclosed
       intro y hy
       change riemannianEDistOf L.metric L.basepoint y ≤ ENNReal.ofReal (tau + R)
       calc
@@ -196,11 +203,11 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_and_spatialNecks
       exact hDquant
     have hfit : D < Real.sqrt (metricScalarAt L.metric (g tau)) * R := by
       dsimp only [R]
-      nlinarith
+      nlinarith only [hmul, hD]
     apply htransport X.toFlowSequence (f ∘ phi) L Θ (C.metrics.compSubseq phi hphi)
       hcanonical' (g tau) hQpos R hR hKR hfit
-    have heq : 2 * (neckModelTolerance alpha / 2) = neckModelTolerance alpha := by ring
+    have heq : 2 * (Geometry.Neck.neckModelTolerance alpha / 2) = Geometry.Neck.neckModelTolerance alpha := by ring
     simpa only [heq] using hn
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end

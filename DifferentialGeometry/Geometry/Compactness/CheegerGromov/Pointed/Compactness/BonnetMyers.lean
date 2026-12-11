@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+
+public section
+
 open scoped ContDiff Manifold Topology
 
 set_option autoImplicit false
@@ -11,18 +13,18 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
-namespace PointedRiemannianManifold
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem compact_of_ricci
     [NeZero (Module.finrank Real E)]
@@ -39,7 +41,7 @@ theorem compact_of_ricci
       letI : IsManifold I ∞ P.M := P.smooth
       letI : SigmaCompactSpace P.M := P.sigmaCompact
       letI : T2Space P.M := P.t2
-      DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+      DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
         (I := I) P.metric (((Module.finrank Real E : Real) - 1) * K))
     (hcomplete : MetricComplete (I := I) P) :
     letI : TopologicalSpace P.M := P.topology
@@ -67,12 +69,12 @@ theorem compact_of_ricci
   let : IsRiemannianManifold I P.M := inferInstance
   let : CompleteSpace P.M := hComplete
   exact
-    DifferentialGeometry.Geometry.Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_ricci_bound
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.bonnet_myers_compactSpace_of_ricci_bound
       (E := E) g hdim hK hRic (fun x v =>
-        DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) g x v)
 
-end PointedRiemannianManifold
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold

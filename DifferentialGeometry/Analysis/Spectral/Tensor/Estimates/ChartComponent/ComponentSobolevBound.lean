@@ -1,23 +1,23 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+
+@[expose] public section
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,8 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -37,7 +35,7 @@ noncomputable def tensorChartComponentScalar
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     M → ℝ :=
-  tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx
+  DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 @[simp] lemma tensorChartComponentScalar_def
@@ -46,7 +44,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx =
-      tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx := rfl
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponentScalar_contMDiff
@@ -56,17 +54,7 @@ theorem tensorChartComponentScalar_contMDiff
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContMDiff I (𝓘(ℝ, ℝ)) ∞
       (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
-  tensorChartComponentPou_contMDiff (I := I) (M := M) g r s S α Idx Jdx
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem tensorChartComponentScalar_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    HasCompactSupport
-      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
-  tensorChartComponentPou_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx
+  DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentPou_contMDiff (I := I) (M := M) g r s S α Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponentScalar_add
@@ -80,16 +68,16 @@ theorem tensorChartComponentScalar_add
         tensorChartComponentScalar (I := I) (M := M)
           g r s S₂ α Idx Jdx x) := by
   funext x
-  unfold tensorChartComponentScalar tensorChartComponentPou
+  unfold tensorChartComponentScalar DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou
   have hraw_add :
-      tensorChartComponentRaw (I := I) (M := M) g r s (S₁ + S₂) α Idx Jdx x =
-        tensorChartComponentRaw (I := I) (M := M) g r s S₁ α Idx Jdx x +
-          tensorChartComponentRaw (I := I) (M := M) g r s S₂ α Idx Jdx x := by
-    unfold tensorChartComponentRaw
-    rw [show tensorTrivProj (I := I) (M := M) g r s (S₁ + S₂) α x =
-          tensorTrivProj (I := I) (M := M) g r s S₁ α x +
-            tensorTrivProj (I := I) (M := M) g r s S₂ α x from by
-      unfold tensorTrivProj
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s (S₁ + S₂) α Idx Jdx x =
+        DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S₁ α Idx Jdx x +
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S₂ α Idx Jdx x := by
+    unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw
+    rw [show DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s (S₁ + S₂) α x =
+          DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S₁ α x +
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S₂ α x from by
+      unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
       rw [show (S₁ + S₂).toSection x = S₁.toSection x + S₂.toSection x from
         by rw [SmoothCcTensor.toSection_add]; rfl]
       exact ContinuousLinearMap.map_add _ _ _]
@@ -106,14 +94,14 @@ theorem tensorChartComponentScalar_smul
       (fun x => c * tensorChartComponentScalar (I := I) (M := M)
         g r s S α Idx Jdx x) := by
   funext x
-  unfold tensorChartComponentScalar tensorChartComponentPou
+  unfold tensorChartComponentScalar DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentPou
   have hraw_smul :
-      tensorChartComponentRaw (I := I) (M := M) g r s (c • S) α Idx Jdx x =
-        c * tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x := by
-    unfold tensorChartComponentRaw
-    rw [show tensorTrivProj (I := I) (M := M) g r s (c • S) α x =
-          c • tensorTrivProj (I := I) (M := M) g r s S α x from by
-      unfold tensorTrivProj
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s (c • S) α Idx Jdx x =
+        c * DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x := by
+    unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw
+    rw [show DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s (c • S) α x =
+          c • DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α x from by
+      unfold DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj
       rw [show (c • S).toSection x = c • S.toSection x from
         by rw [SmoothCcTensor.toSection_smul]; rfl]
       exact ContinuousLinearMap.map_smul _ _ _]
@@ -124,7 +112,7 @@ theorem tensorChartComponentScalar_smul
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponent_memWkpChart_one_two
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) (α : M)
+    (S : Variational.SmoothCcTensorH1 g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     MemWkpChart (I := I) (M := M) 1 2
@@ -133,14 +121,13 @@ theorem tensorChartComponent_memWkpChart_one_two
   have hsmooth :=
     tensorChartComponentScalar_contMDiff (I := I) (M := M)
       g r s S.toCcTensor α Idx Jdx
-  have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   exact DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-    (I := I) (M := M) hp hsmooth
+    (I := I) (M := M) hsmooth
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponentScalar_wkpNormChart_lt_top
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) (α : M)
+    (S : Variational.SmoothCcTensorH1 g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     wkpNormChart (I := I) (M := M) 1 2
@@ -154,7 +141,7 @@ theorem tensorChartComponentScalar_wkpNormChart_lt_top
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponent_wkpNormChart_le_per_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) (α : M)
+    (S : Variational.SmoothCcTensorH1 g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -196,7 +183,7 @@ theorem tensorChartComponent_wkpNormChart_le_per_section_forall
     (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ∀ S : SmoothCcTensorH1 g r s,
+    ∀ S : Variational.SmoothCcTensorH1 g r s,
       ∃ C : ℝ, 0 ≤ C ∧
         wkpNormChart (I := I) (M := M) 1 2
           (tensorChartComponentScalar (I := I) (M := M)
@@ -205,9 +192,9 @@ theorem tensorChartComponent_wkpNormChart_le_per_section_forall
   tensorChartComponent_wkpNormChart_le_per_section
     (I := I) (M := M) g r s S α Idx Jdx
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
 end

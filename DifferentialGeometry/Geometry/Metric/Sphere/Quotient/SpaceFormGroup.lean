@@ -1,44 +1,72 @@
-import DifferentialGeometry.Topology.Manifold.SphereIsometryOrientation
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+public import DifferentialGeometry.Topology.Manifold.SphereIsometryOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Metric Module
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry
 
 universe u
 
-private instance : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by rw [finrank_euclideanSpace_fin]⟩
-
-private abbrev RoundSphereE4 := EuclideanSpace ℝ (Fin 4)
-private abbrev RoundSphereS3 := sphere (0 : RoundSphereE4) 1
+abbrev SpaceFormGroup.RoundSphereE4 := EuclideanSpace ℝ (Fin 4)
+abbrev SpaceFormGroup.RoundSphereS3 := sphere (0 : SpaceFormGroup.RoundSphereE4) 1
 
 namespace Geometry
 
 theorem linearIsometryEquiv_det_eq_one_of_fixed_point_free
-    (e : RoundSphereE4 ≃ₗᵢ[ℝ] RoundSphereE4)
-    (hfree : ∀ x : RoundSphereS3, sphereDiffeo (n := 3) e x ≠ x) :
-    LinearMap.det (e.toLinearEquiv : RoundSphereE4 →ₗ[ℝ] RoundSphereE4) = 1 := by
+    (e : SpaceFormGroup.RoundSphereE4 ≃ₗᵢ[ℝ] SpaceFormGroup.RoundSphereE4)
+    (hfree : ∀ x : SpaceFormGroup.RoundSphereS3, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e x ≠ x) :
+    LinearMap.det (e.toLinearEquiv : SpaceFormGroup.RoundSphereE4 →ₗ[ℝ] SpaceFormGroup.RoundSphereE4) = 1 := by
   classical
-  let b := stdOrthonormalBasis ℝ RoundSphereE4
-  let f : Module.End ℝ RoundSphereE4 := e.toLinearEquiv.toLinearMap
-  let A : Matrix (Fin (finrank ℝ RoundSphereE4)) (Fin (finrank ℝ RoundSphereE4)) ℝ :=
+  let b := stdOrthonormalBasis ℝ SpaceFormGroup.RoundSphereE4
+  let f : Module.End ℝ SpaceFormGroup.RoundSphereE4 := e.toLinearEquiv.toLinearMap
+  let A : Matrix (Fin (finrank ℝ SpaceFormGroup.RoundSphereE4)) (Fin (finrank ℝ SpaceFormGroup.RoundSphereE4)) ℝ :=
     LinearMap.toMatrix b.toBasis b.toBasis f
-  have horth : A ∈ Matrix.orthogonalGroup (Fin (finrank ℝ RoundSphereE4)) ℝ :=
+  have horth : A ∈ Matrix.orthogonalGroup (Fin (finrank ℝ SpaceFormGroup.RoundSphereE4)) ℝ :=
     e.toMatrix_mem_unitaryGroup b b
   have hAtA : A.transpose * A = 1 :=
-    (Matrix.mem_orthogonalGroup_iff' (Fin (finrank ℝ RoundSphereE4)) ℝ).mp horth
-  have hcard : Fintype.card (Fin (finrank ℝ RoundSphereE4)) = 4 := by
-    simp [RoundSphereE4]
+    (Matrix.mem_orthogonalGroup_iff' (Fin (finrank ℝ SpaceFormGroup.RoundSphereE4)) ℝ).mp horth
+  have hcard : Fintype.card (Fin (finrank ℝ SpaceFormGroup.RoundSphereE4)) = 4 := by
+    simp [SpaceFormGroup.RoundSphereE4]
   have hdet : A.det = 1 ∨ A.det = -1 := by
     rw [← sq_eq_one_iff]
     simpa [unitary, sq] using! Matrix.det_of_mem_unitary horth
@@ -51,7 +79,7 @@ theorem linearIsometryEquiv_det_eq_one_of_fixed_point_free
         simp
       have hneg : (-(A - 1)).det = (A - 1).det := by
         rw [Matrix.det_neg]
-        have hpow : ((-1 : ℝ) ^ Fintype.card (Fin (finrank ℝ RoundSphereE4))) = 1 := by
+        have hpow : ((-1 : ℝ) ^ Fintype.card (Fin (finrank ℝ SpaceFormGroup.RoundSphereE4))) = 1 := by
           rw [hcard]
           norm_num
         rw [hpow, one_mul]
@@ -60,14 +88,18 @@ theorem linearIsometryEquiv_det_eq_one_of_fixed_point_free
       linarith
     have hfdet : LinearMap.det (f - 1) = 0 := by
       rw [← LinearMap.det_toMatrix b.toBasis]
-      simpa only [A, map_sub, LinearMap.toMatrix_one] using hdet_sub
+      have hmap : LinearMap.toMatrix b.toBasis b.toBasis (f - 1) = A - 1 := by
+        simpa only [A, LinearEquiv.coe_coe, LinearMap.toMatrix_one] using
+          (LinearMap.toMatrix b.toBasis b.toBasis).toLinearMap.map_sub f 1
+      rw [hmap]
+      exact hdet_sub
     obtain ⟨v, hv, hv_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
       (LinearMap.det_eq_zero_iff_ker_ne_bot.mp hfdet)
     have hv' : f v - v = 0 := hv
     have hev : e v = v := by
       change e.toLinearEquiv v - v = 0 at hv'
       exact sub_eq_zero.mp hv'
-    let x : RoundSphereS3 :=
+    let x : SpaceFormGroup.RoundSphereS3 :=
       ⟨‖v‖⁻¹ • v, by
         rw [mem_sphere_zero_iff_norm, norm_smul]
         simp [hv_ne]⟩
@@ -84,15 +116,15 @@ theorem linearIsometryEquiv_det_eq_one_of_fixed_point_free
   rw [this, hA1]
 
 theorem sphereDiffeo_preservesOrientation_of_fixed_point_free
-    (e : RoundSphereE4 ≃ₗᵢ[ℝ] RoundSphereE4)
-    (hfree : ∀ x : RoundSphereS3, sphereDiffeo (n := 3) e x ≠ x) :
-    (sphereDiffeo (n := 3) e).preservesOrientation
+    (e : SpaceFormGroup.RoundSphereE4 ≃ₗᵢ[ℝ] SpaceFormGroup.RoundSphereE4)
+    (hfree : ∀ x : SpaceFormGroup.RoundSphereS3, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e x ≠ x) :
+    (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) e).preservesOrientation
       (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide)) :=
-  sphereDiffeo_preservesOrientation_of_det_eq_one e
+  DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one e
     (linearIsometryEquiv_det_eq_one_of_fixed_point_free e hfree)
 
 theorem roundSphereQuotient_subgroup_finite
-    (D : RoundSphereQuotient (RoundSphereE4) 3) :
+    (D : RoundSphereQuotient (SpaceFormGroup.RoundSphereE4) 3) :
     Finite ↥(D.ρ.range) :=
   Finite.of_surjective (fun γ : D.Γ => (⟨D.ρ γ, ⟨γ, rfl⟩⟩ : ↥(D.ρ.range)))
     (fun g => by
@@ -100,7 +132,7 @@ theorem roundSphereQuotient_subgroup_finite
       exact ⟨γ, Subtype.ext hγ⟩)
 
 noncomputable def sphericalSpaceFormGroupOfRoundSphereQuotient
-    (D : RoundSphereQuotient (RoundSphereE4) 3) :
+    (D : RoundSphereQuotient (SpaceFormGroup.RoundSphereE4) 3) :
     Topology.SphericalSpaceFormGroup where
   group := D.ρ.range
   finite := roundSphereQuotient_subgroup_finite D
@@ -111,26 +143,26 @@ noncomputable def sphericalSpaceFormGroupOfRoundSphereQuotient
     by_cases h1 : γ₀ = 1
     · subst h1
       rw [map_one]
-      exact sphereDiffeo_preservesOrientation_of_det_eq_one _ (by
-        change LinearMap.det (1 : RoundSphereE4 →ₗ[ℝ] RoundSphereE4) = 1
+      exact DifferentialGeometry.Topology.Manifold.sphereDiffeo_preservesOrientation_of_det_eq_one _ (by
+        change LinearMap.det (1 : SpaceFormGroup.RoundSphereE4 →ₗ[ℝ] SpaceFormGroup.RoundSphereE4) = 1
         exact LinearMap.det_id)
     · exact sphereDiffeo_preservesOrientation_of_fixed_point_free _
         (fun x hx => h1 (D.action_free γ₀ x hx))
   free := by
     intro γ x hγx
     obtain ⟨γ₀, hγ₀⟩ := γ.2
-    have hx : sphereDiffeo (n := 3) (D.ρ γ₀) x = x := by
+    have hx : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (D.ρ γ₀) x = x := by
       rw [hγ₀]
       exact hγx
     have h1 : γ₀ = 1 := D.action_free γ₀ x hx
     exact Subtype.ext (by rw [← hγ₀, h1, map_one]; rfl)
 
-variable (D : RoundSphereQuotient (RoundSphereE4) 3)
+variable (D : RoundSphereQuotient (SpaceFormGroup.RoundSphereE4) 3)
 
-theorem orbitMk_eq_iff (x y : RoundSphereS3) :
+theorem orbitMk_eq_iff (x y : SpaceFormGroup.RoundSphereS3) :
     (sphericalSpaceFormGroupOfRoundSphereQuotient D).projection x =
         (sphericalSpaceFormGroupOfRoundSphereQuotient D).projection y ↔
-      ∃ γ : D.Γ, sphereDiffeo (n := 3) (D.ρ γ) x = y := by
+      ∃ γ : D.Γ, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 3) (D.ρ γ) x = y := by
   rw [Topology.SphericalSpaceFormGroup.projection_eq_iff]
   constructor
   · rintro ⟨γ, hγ⟩
@@ -146,7 +178,7 @@ noncomputable def orbitToQuotient :
     rw [← hγ₀]
     exact (D.proj_smul γ₀ a).symm)
 
-theorem orbitToQuotient_projection (x : RoundSphereS3) :
+theorem orbitToQuotient_projection (x : SpaceFormGroup.RoundSphereS3) :
     orbitToQuotient D
       ((sphericalSpaceFormGroupOfRoundSphereQuotient D).projection x) = D.proj x :=
   rfl
@@ -195,13 +227,13 @@ theorem orbitToQuotient_isLocalDiffeomorph :
   let ψ : D.Q → (sphericalSpaceFormGroupOfRoundSphereQuotient D).Orbit := fun r =>
     if hr : r ∈ S.baseNeighborhood then
       (sphericalSpaceFormGroupOfRoundSphereQuotient D).projection
-        (S.toSphere ⟨r, hr⟩ : RoundSphereS3)
+        (S.toSphere ⟨r, hr⟩ : SpaceFormGroup.RoundSphereS3)
     else
       (sphericalSpaceFormGroupOfRoundSphereQuotient D).projection x
   have hψsmooth : ContMDiff (𝓡 3) (𝓡 3) ∞
       (fun r : S.baseNeighborhood =>
         (sphericalSpaceFormGroupOfRoundSphereQuotient D).projection
-          (S.toSphere r : RoundSphereS3)) :=
+          (S.toSphere r : SpaceFormGroup.RoundSphereS3)) :=
     ((Topology.SphericalSpaceFormGroup.projection_isLocalDiffeomorph
         (sphericalSpaceFormGroupOfRoundSphereQuotient D)).contMDiff).comp
       S.toSphere_contMDiff
@@ -238,7 +270,7 @@ theorem orbitToQuotient_isLocalDiffeomorph :
       split_ifs with h
       · exact congrArg (fun z : S.baseNeighborhood =>
           (sphericalSpaceFormGroupOfRoundSphereQuotient D).projection
-            (S.toSphere z : RoundSphereS3)) (Subtype.ext rfl)
+            (S.toSphere z : SpaceFormGroup.RoundSphereS3)) (Subtype.ext rfl)
       · exact absurd z.2 h }, ?_, ?_⟩
   · change orbitToQuotient D
       ((sphericalSpaceFormGroupOfRoundSphereQuotient D).projection x) ∈
@@ -259,7 +291,10 @@ noncomputable def sphericalSpaceFormOrbitDiffeomorph :
 
 theorem sphericalSpaceFormOrbitDiffeomorph_apply
     (x : (sphericalSpaceFormGroupOfRoundSphereQuotient D).Orbit) :
-    sphericalSpaceFormOrbitDiffeomorph D x = orbitToQuotient D x :=
+    sphericalSpaceFormOrbitDiffeomorph D x = orbitToQuotient D x := by
+  change (orbitToQuotient_isLocalDiffeomorph D).diffeomorphOfBijective
+    (orbitToQuotient_bijective D) x = orbitToQuotient D x
+  rw [IsLocalDiffeomorph.diffeomorphOfBijective.eq_1]
   rfl
 
 theorem exists_diffeomorph_sphericalSpaceFormOrbit_of_roundSphereQuotient

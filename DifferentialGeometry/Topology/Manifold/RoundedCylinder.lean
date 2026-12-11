@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.RoundedStrip
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Topology.Manifold.RoundedStrip
+
+@[expose] public section
 
 open Set Metric Topology
 open scoped Manifold ContDiff
@@ -143,7 +147,6 @@ theorem ballPrismCollarChart_mem_atlas (n : ℕ)
     ballPrismCollarChart n v upper ∈
       atlas (ModelProd (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace 2))
         (ballPrismCollar (EuclideanSpace ℝ (Fin (n + 1)))) := by
-  let _ := halfOpenStripChartedSpace
   refine ⟨_, ?_, rfl⟩
   exact mem_image2_of_mem (chart_mem_atlas (EuclideanSpace ℝ (Fin n)) v)
     (mem_range_self upper)

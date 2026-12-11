@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Neck.SeparatingChainGeometry
-import DifferentialGeometry.Geometry.Neck.RecordedCollarGraph
+module
+
+public import DifferentialGeometry.Geometry.Neck.RecordedCollarGraph
+public import DifferentialGeometry.Geometry.Neck.SeparatingChainGeometry
+
+@[expose] public section
 
 noncomputable section
 open Set Topology
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open DifferentialGeometry.Geometry.Affine
 
 namespace DifferentialGeometry.Geometry.Neck

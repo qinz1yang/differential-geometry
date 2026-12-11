@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
-import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
-import DifferentialGeometry.Analysis.Complex.CircleRotation
-import DifferentialGeometry.Topology.MetricSpace.BoundaryExtension
-import Mathlib.MeasureTheory.Measure.Restrict
+module
 
-noncomputable section
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.Analysis.Complex.Isometry
+public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
+public import DifferentialGeometry.Topology.MetricSpace.BoundaryExtension
+
+public section
+
+section
 
 open Set Filter MeasureTheory
 open scoped Topology NNReal
@@ -70,7 +74,7 @@ theorem exists_interior_boundary_approach_of_lipschitz_sequence_energy_bound
     simpa only [mul_one] using (hf n).comp e.isometry.lipschitzWith
   have hv' : ContinuousOn (v ∘ e) (Metric.ball (0 : ℂ) 1) :=
     hv.comp e.continuous.continuousOn hmap
-  have hq : Measure.QuasiMeasurePreserving e
+  have hq : MeasureTheory.QuasiMeasurePreserving e
       (volume.restrict (Metric.ball (0 : ℂ) 1))
       (volume.restrict (Metric.ball (0 : ℂ) 1)) :=
     e.measurePreserving.quasiMeasurePreserving.restrict hmap

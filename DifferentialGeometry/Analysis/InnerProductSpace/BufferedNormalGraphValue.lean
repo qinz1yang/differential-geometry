@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Metric
 open scoped Topology
 namespace DifferentialGeometry.Analysis
@@ -31,7 +35,7 @@ theorem norm_sub_affine_projection_le_of_isMinOn_buffered_normal_graph
   obtain ⟨_, _, t, ht, hyrep⟩ := minimizer_mem_buffered_normal_graph L o g W R a
     hR ha hvalue hgraph hsheet z y hz hy hmin
   have ht4 : t ∈ ball (0 : L) (4 * R) := by
-    have hh : dist t 0 < 5 * R / 2 := ht
+    have : dist t 0 < 5 * R / 2 := ht
     change dist t 0 < 4 * R
     linarith
   have hmin' : IsMinOn (fun w => dist (o + orthogonalCoordinateSum L (u, v)) w)

@@ -1,34 +1,32 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorThirdOrderBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.RemainderConvexBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
+public import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.LaplacianPairing
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Path
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply ccTensorToHs ccTensorToHs_smul
-    covsum_hs_three h3CovsumC h3CovsumC_nonneg norm_ccHs_eq_smoothHs
-    exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower
-    iteratedCovGrad_comp_norm oneMinusConnLapSmooth)
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (operatorFieldApply)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs ccTensorToHs_smul)
+open DifferentialGeometry.Analysis.Spectral (covsum_hs_three h3CovsumC h3CovsumC_nonneg norm_ccHs_eq_smoothHs exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower iteratedCovGrad_comp_norm oneMinusConnLapSmooth oneMinusConnLapSmooth_pair_h5_h3)
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -37,19 +35,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-private lemma two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
-    2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hs := mul_nonneg hinv (sq_nonneg (eta * x - y))
-  have hexpand : eta⁻¹ * (eta * x - y) ^ 2 =
-      eta * x ^ 2 - 2 * x * y + eta⁻¹ * y ^ 2 := by
-    field_simp [ne_of_gt heta]
-    ring
-  rw [hexpand] at hs
-  linarith
 
 private lemma shifted_three_sq_le (a : ℕ → ℝ) :
     ∑ j ∈ Finset.range 3, a (1 + j) ^ 2 ≤
@@ -101,48 +86,8 @@ private lemma low1_second_poly
     Ca * ((A0 + A1 * y) ^ 2 * (q ^ 2 + Cw * y ^ 2)) ≤
       (2 * Ca * A0 ^ 2) * q ^ 2 +
         (2 * Ca * A1 ^ 2 + 2 * Ca * Cw * (A0 ^ 2 + A1 ^ 2)) *
-          (y + y * q + y ^ 2) ^ 2 := by
-  let P : ℝ := y + y * q + y ^ 2
-  have hyP : y ^ 2 ≤ P ^ 2 := pow_le_pow_left₀ hy (by
-    dsimp only [P]
-    nlinarith only [mul_nonneg hy hq, sq_nonneg y]) 2
-  have hyqP : (y * q) ^ 2 ≤ P ^ 2 := pow_le_pow_left₀ (mul_nonneg hy hq) (by
-    dsimp only [P]
-    nlinarith only [hy, mul_nonneg hy hq, sq_nonneg y]) 2
-  have hy2P : (y ^ 2) ^ 2 ≤ P ^ 2 := pow_le_pow_left₀ (sq_nonneg y) (by
-    dsimp only [P]
-    nlinarith only [hy, mul_nonneg hy hq, sq_nonneg y]) 2
-  have hsum : (A0 + A1 * y) ^ 2 ≤ 2 * (A0 ^ 2 + (A1 * y) ^ 2) := by
-    nlinarith only [sq_nonneg (A0 - A1 * y)]
-  have hfac : 0 ≤ q ^ 2 + Cw * y ^ 2 :=
-    add_nonneg (sq_nonneg q) (mul_nonneg hCw (sq_nonneg y))
-  have hraw := mul_le_mul_of_nonneg_right hsum hfac
-  have hraw' := mul_le_mul_of_nonneg_left hraw hCa
-  have h1 : 2 * Ca * A1 ^ 2 * (y * q) ^ 2 ≤
-      2 * Ca * A1 ^ 2 * P ^ 2 :=
-    mul_le_mul_of_nonneg_left hyqP
-      (mul_nonneg (mul_nonneg (by norm_num) hCa) (sq_nonneg A1))
-  have h2 : 2 * Ca * Cw * A0 ^ 2 * y ^ 2 ≤
-      2 * Ca * Cw * A0 ^ 2 * P ^ 2 :=
-    mul_le_mul_of_nonneg_left hyP
-      (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCa) hCw) (sq_nonneg A0))
-  have h3 : 2 * Ca * Cw * A1 ^ 2 * (y ^ 2) ^ 2 ≤
-      2 * Ca * Cw * A1 ^ 2 * P ^ 2 :=
-    mul_le_mul_of_nonneg_left hy2P
-      (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hCa) hCw) (sq_nonneg A1))
-  calc
-    Ca * ((A0 + A1 * y) ^ 2 * (q ^ 2 + Cw * y ^ 2)) ≤
-        Ca * (2 * (A0 ^ 2 + (A1 * y) ^ 2) * (q ^ 2 + Cw * y ^ 2)) := hraw'
-    _ = (2 * Ca * A0 ^ 2) * q ^ 2 +
-        2 * Ca * A1 ^ 2 * (y * q) ^ 2 +
-        2 * Ca * Cw * A0 ^ 2 * y ^ 2 +
-        2 * Ca * Cw * A1 ^ 2 * (y ^ 2) ^ 2 := by ring
-    _ ≤ (2 * Ca * A0 ^ 2) * q ^ 2 +
-        2 * Ca * A1 ^ 2 * P ^ 2 +
-        2 * Ca * Cw * A0 ^ 2 * P ^ 2 +
-        2 * Ca * Cw * A1 ^ 2 * P ^ 2 := by linarith only [h1, h2, h3]
-    _ = (2 * Ca * A0 ^ 2) * q ^ 2 +
-        (2 * Ca * A1 ^ 2 + 2 * Ca * Cw * (A0 ^ 2 + A1 ^ 2)) * P ^ 2 := by ring
+          (y + y * q + y ^ 2) ^ 2 :=
+  DifferentialGeometry.Analysis.weighted_sq_mul_le hCa hCw hy hq
 
 theorem low1_path_h3
     (hDim : Module.finrank ℝ E = 3)
@@ -159,9 +104,9 @@ theorem low1_path_h3
             (hTsymm : ∀ (x : M) (u v : TangentSpace I x),
               ccTensorBilin (I := I) g T x u v =
                 ccTensorBilin (I := I) g T x v u)
-            (hdelta : gFibreOpBound (I := I) (M := M) g
+            (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) delta)
-              (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+              (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g
                   (0 : SmoothCcTensor g 0 2)) delta),
             ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1 →
@@ -179,16 +124,17 @@ theorem low1_path_h3
                     ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2) := by
   classical
   obtain ⟨Ca, hCa, happ⟩ :=
-    operatorFieldComposition_h3_sup_uniform_bound (I := I) (M := M) gBase Lambda 0 3 2
+    DifferentialGeometry.Analysis.Sobolev.operatorFieldComposition_h3_sup_uniform_bound
+      (I := I) (M := M) gBase Lambda 0 3 2
   obtain ⟨Cm0, hCm0, hmor0⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 3
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 3
   obtain ⟨Cm3, hCm3, hmor3⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 3 2
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 3 2
   obtain ⟨B0, B1, hB0, hB1, hcoeff⟩ :=
     ricciDeTurckRemainderFirstOrderPathIntegral_h2_uniform_bound (I := I) (M := M) hDim gBase hLambda
       hdelta0 (lt_of_le_of_lt hdelta_le (by norm_num))
   obtain ⟨Kcurv, hKcurv⟩ :=
-    exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
+    DifferentialGeometry.Analysis.Spectral.exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
   let Cj : ℝ := h3CovsumC Kcurv.rankTwo Kcurv.rankThree
   let Ct : ℝ := Cm0 * Cj
   let Ch : ℝ := 2 + 2 * 3 + max 0 Kcurv.rankTwo
@@ -209,7 +155,7 @@ theorem low1_path_h3
   intro g hEq hjet
   obtain ⟨hact2, hact3⟩ := hKcurv.bounds g hEq hjet
   obtain ⟨Kc, hKc, htow⟩ :=
-    firstOrderCoefficient_jet_tower_quadratic_background (I := I) (M := M) g gBase
+    Coefficients.firstOrderCoefficient_jet_tower_quadratic_background (I := I) (M := M) g gBase
   obtain ⟨Cgap, hCgap, hgap⟩ :=
     exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower
       (I := I) (M := M) g 3
@@ -269,7 +215,7 @@ theorem low1_path_h3
         q ^ 2 + Cw * y ^ 2 := by
     rw [Finset.sum_range_succ]
     dsimp only [Cw]
-    nlinarith [hTlowSq, hTtop]
+    nlinarith only [hTlowSq, hTtop]
   have hWjet : ∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g 0 3 j W‖ ^ 2 ≤
         q ^ 2 + Cw * y ^ 2 := by
@@ -339,7 +285,7 @@ theorem low1_path_h3
       have hi : ‖iteratedCovGrad (I := I) g 3 2 i D1‖ ^ 2 ≤
           Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
             ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
-        simpa only [D1, delta_lt, RicciDeTurckLowOrder.firstOrderCoefficient_eq] using hi0
+        simpa only [D1, delta_lt, DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.firstOrderCoefficient_eq] using hi0
       refine hi.trans (mul_le_mul_of_nonneg_left ?_ (hKc i))
       have hisub : ∑ j ∈ Finset.range (i + 2),
           ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 ≤
@@ -350,7 +296,7 @@ theorem low1_path_h3
           (Finset.range_mono (by omega))
         intro j _ _
         exact sq_nonneg _
-      linarith [hisub.trans hTjet5]
+      linarith only [hisub.trans hTjet5]
     calc
       _ ≤ ∑ i ∈ Finset.range 4,
           Kc i * (1 + q ^ 2 + Cw * y ^ 2) := Finset.sum_le_sum hterm
@@ -408,7 +354,8 @@ theorem low1_path_h3
       rw [show (2 * (Real.sqrt K0 * q + Real.sqrt K1 * P)) ^ 2 =
         4 * (K0 * q ^ 2 + K1 * P ^ 2 +
           2 * Real.sqrt K0 * Real.sqrt K1 * q * P) by
-        nlinarith only [Real.sq_sqrt hK0, Real.sq_sqrt hK1]]
+        simp only [mul_pow, add_sq, Real.sq_sqrt hK0, Real.sq_sqrt hK1]
+        ring]
       have hcross : 0 ≤ 2 * Real.sqrt K0 * Real.sqrt K1 * q * P :=
         mul_nonneg
           (mul_nonneg
@@ -424,7 +371,7 @@ theorem low1_path_h3
         (mul_nonneg (Real.sqrt_nonneg _) hP))
     have := (sq_le_sq₀ hJY hrhs).mp htarget
     simpa only [JY] using this
-  have hHs := hs_three_le_jet (I := I) (M := M) g hact2 Y
+  have hHs := Analysis.Spectral.hs_three_le_jet (I := I) (M := M) g hact2 Y
   change ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ ≤ C * q + D * P
   calc
     _ ≤ Ch * ∑ j ∈ Finset.range 4,
@@ -455,9 +402,9 @@ theorem low1_pair_h5_uniform
               (hTsymm : ∀ (x : M) (u v : TangentSpace I x),
                 ccTensorBilin (I := I) g T x u v =
                   ccTensorBilin (I := I) g T x v u)
-              (hdelta : gFibreOpBound (I := I) (M := M) g
+              (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) delta)
-              (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+              (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g
                   (0 : SmoothCcTensor g 0 2)) delta),
               ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1 →
@@ -466,7 +413,7 @@ theorem low1_pair_h5_uniform
                   hdelta (lt_of_le_of_lt hdelta_le (by norm_num)) hdeltaZ
               let Y := operatorFieldApply (I := I) (M := M) g 3 2 D1
                 (iteratedCovGrad (I := I) g 0 2 1 T)
-              2 * |tensorL2Inner (I := I) (M := M) g 0 2
+              2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
                   (oneMinusConnLapSmooth (I := I) g 0 2
                     (oneMinusConnLapSmooth (I := I) g 0 2
                       (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
@@ -511,7 +458,7 @@ theorem low1_pair_h5_uniform
       hY T hTsymm hdelta hdeltaZ hT2
   have hpair := oneMinusConnLapSmooth_pair_h5_h3
     (I := I) (M := M) g T Y
-  have hraw : 2 * |tensorL2Inner (I := I) (M := M) g 0 2
+  have hraw : 2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
       (oneMinusConnLapSmooth (I := I) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
@@ -525,8 +472,8 @@ theorem low1_pair_h5_uniform
       _ = 2 * z * (C * q + D * P) := by ring
   have hsplit : 2 * z * (C * q + D * P) =
       2 * z * (C * q) + 2 * z * (D * P) := by ring
-  have hY1 := two_mul_le_eps (eta := e) (x := z) (y := C * q) he
-  have hY2 := two_mul_le_eps (eta := e) (x := z) (y := D * P) he
+  have hY1 := two_mul_le_add_mul_sq (a := z) (b := C * q) he
+  have hY2 := two_mul_le_add_mul_sq (a := z) (b := D * P) he
   have heinv : e⁻¹ = 2 * eta⁻¹ := by
     dsimp only [e]
     field_simp [ne_of_gt heta]
@@ -534,7 +481,7 @@ theorem low1_pair_h5_uniform
     dsimp only [P]
     nlinarith [sq_nonneg (y - y * q), sq_nonneg (y - y ^ 2),
       sq_nonneg (y * q - y ^ 2)]
-  change 2 * |tensorL2Inner (I := I) (M := M) g 0 2
+  change 2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
       (oneMinusConnLapSmooth (I := I) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
@@ -552,6 +499,6 @@ theorem low1_pair_h5_uniform
       have hDP := mul_le_mul_of_nonneg_left hP2 (sq_nonneg D)
       nlinarith [inv_nonneg.mpr heta.le, hDP]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Path
 
 end

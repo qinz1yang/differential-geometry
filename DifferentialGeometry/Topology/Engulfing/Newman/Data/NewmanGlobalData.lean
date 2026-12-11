@@ -1,12 +1,14 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanChartRefinement
-import Mathlib.Geometry.Manifold.ChartedSpace
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanChartRefinement
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
 open Set Metric _root_.Geometry _root_.Topology
 open scoped ContinuousMap
-
-set_option linter.unusedSectionVars false
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] {n p : ℕ}
@@ -32,7 +34,7 @@ theorem hasAdaptedPiecewiseLinearCharts.toFinite {K L : SimplicialComplex ℝ E}
 theorem hasAdaptedPiecewiseLinearCharts.refine {K L : SimplicialComplex ℝ E}
     {f : C(K.space, M)} {X : Set M} (h : hasAdaptedPiecewiseLinearCharts K L f X n p)
     (P J : SimplicialComplex ℝ E) (hspace : P.space = K.space)
-    (hJL : simplicialRefines J L) (hJspace : J.space ⊆ L.space)
+    (hJL : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J L) (hJspace : J.space ⊆ L.space)
     (g : C(P.space, M)) (hg : ∀ x, g x = f ⟨x.1, hspace ▸ x.2⟩) :
     hasAdaptedPiecewiseLinearCharts P J g X n p := by
   intro y
@@ -96,9 +98,9 @@ theorem exists_adaptedPiecewiseLinearChart_off_fixed_obstacle [T2Space M]
     {y : M} (hy : y ∉ X ∪ f '' (Subtype.val ⁻¹' L.space)) :
     ∃ b : AdaptedPiecewiseLinearChart K L f X n p, y ∈ b.toBufferedChart.core := by
   let : CompactSpace K.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have hsource : IsCompact (Subtype.val ⁻¹' L.space : Set K.space) :=
-    ((isCompact_space_of_finite_faces L hL).isClosed.preimage continuous_subtype_val).isCompact
+    ((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces L hL).isClosed.preimage continuous_subtype_val).isCompact
   have hopen : IsOpen (X ∪ f '' (Subtype.val ⁻¹' L.space))ᶜ :=
     (hX.union (hsource.image f.continuous).isClosed).isOpen_compl
   obtain ⟨b, _, hyb⟩ := exists_bufferedChart_at
@@ -154,9 +156,9 @@ theorem hasAdaptedPiecewiseLinearCharts.of_union [T2Space M]
     hasAdaptedPiecewiseLinearCharts K J f X n p := by
   classical
   let : CompactSpace K.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   have hcompact : IsCompact (f '' (Subtype.val ⁻¹' D.space)) :=
-    (((isCompact_space_of_finite_faces D hD).isClosed.preimage
+    (((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces D hD).isClosed.preimage
       continuous_subtype_val).isCompact).image f.continuous
   intro y
   by_cases hy : y ∈ f '' (Subtype.val ⁻¹' D.space)

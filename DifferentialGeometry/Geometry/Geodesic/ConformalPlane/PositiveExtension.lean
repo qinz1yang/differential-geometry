@@ -1,0 +1,115 @@
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Metric
+open scoped Topology ContDiff Manifold
+
+namespace DifferentialGeometry.Geometry
+
+theorem exists_cutoff {Ω K : Set ℂ} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
+    ∃ (χ : ℂ → ℝ) (V : Set ℂ), ContDiff ℝ ∞ χ ∧ IsOpen V ∧ K ⊆ V ∧ V ⊆ Ω ∧
+      (∀ z ∈ V, χ z = 1) ∧ (∀ z, 0 ≤ χ z ∧ χ z ≤ 1) ∧ IsCompact (tsupport χ) ∧
+      tsupport χ ⊆ Ω := by
+  obtain ⟨δ, hδ, hδΩ⟩ := hK.exists_cthickening_subset_open hΩ hKΩ
+  have hdisj : Disjoint (thickening δ K)ᶜ K :=
+    disjoint_compl_left_iff_subset.mpr (self_subset_thickening hδ K)
+  obtain ⟨f, hf0, hf1, hf01⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed 𝓘(ℝ, ℂ)
+    (n := (⊤ : ℕ∞)) isOpen_thickening.isClosed_compl hK.isClosed hdisj
+  obtain ⟨U, hU, hKU, hUf⟩ := mem_nhdsSet_iff_exists.mp hf1
+  have hsupp : tsupport f ⊆ cthickening δ K := by
+    refine (closure_mono ?_).trans (closure_thickening_subset_cthickening δ K)
+    intro z hz
+    by_contra hzt
+    exact hz (hf0.self_of_nhdsSet z hzt)
+  refine ⟨f, U ∩ thickening δ K, contMDiff_iff_contDiff.mp f.contMDiff,
+    hU.inter isOpen_thickening, subset_inter hKU (self_subset_thickening hδ K),
+    fun z hz => hδΩ (thickening_subset_cthickening δ K hz.2), fun z hz => hUf hz.1,
+    fun z => hf01 z, (hK.cthickening (r := δ)).of_isClosed_subset (isClosed_tsupport _) hsupp,
+    hsupp.trans hδΩ⟩
+
+def posExt (χ f : ℂ → ℝ) (z : ℂ) : ℝ := χ z * f z + (1 - χ z)
+
+theorem posExt_eq {χ f : ℂ → ℝ} {z : ℂ} (h : χ z = 1) : posExt χ f z = f z := by
+  simp [posExt, h]
+
+theorem posExt_eq_one {χ f : ℂ → ℝ} {Ω : Set ℂ} (hχΩ : tsupport χ ⊆ Ω) {z : ℂ}
+    (hz : z ∉ Ω) : posExt χ f z = 1 := by
+  have : χ z = 0 := image_eq_zero_of_notMem_tsupport (fun h => hz (hχΩ h))
+  simp [posExt, this]
+
+theorem contDiff_posExt {χ f : ℂ → ℝ} {Ω : Set ℂ} (hΩ : IsOpen Ω) (hχ : ContDiff ℝ ∞ χ)
+    (hχΩ : tsupport χ ⊆ Ω) (hf : ContDiffOn ℝ ∞ f Ω) : ContDiff ℝ ∞ (posExt χ f) := by
+  refine contDiff_iff_contDiffAt.mpr fun z => ?_
+  by_cases hz : z ∈ Ω
+  · exact (hχ.contDiffAt.mul (hf.contDiffAt (hΩ.mem_nhds hz))).add
+      (contDiffAt_const.sub hχ.contDiffAt)
+  · have hev : χ =ᶠ[𝓝 z] fun _ => (0 : ℝ) :=
+      notMem_tsupport_iff_eventuallyEq.mp (fun h => hz (hχΩ h))
+    have hev' : posExt χ f =ᶠ[𝓝 z] fun _ => (1 : ℝ) := by
+      filter_upwards [hev] with w hw
+      simp [posExt, hw]
+    exact contDiffAt_const.congr_of_eventuallyEq hev'
+
+theorem posExt_pos {χ f : ℂ → ℝ} {Ω : Set ℂ} (hχΩ : tsupport χ ⊆ Ω)
+    (hχ01 : ∀ z, 0 ≤ χ z ∧ χ z ≤ 1) (hf : ∀ z ∈ Ω, 0 < f z) (z : ℂ) :
+    0 < posExt χ f z := by
+  by_cases hz : z ∈ Ω
+  · have h0 := (hχ01 z).1
+    have h1 := (hχ01 z).2
+    have hfz := hf z hz
+    unfold posExt
+    rcases le_total 1 (f z) with h | h
+    · nlinarith
+    · nlinarith
+  · rw [posExt_eq_one hχΩ hz]
+    exact one_pos
+
+theorem exists_posExt_le {χ f : ℂ → ℝ} {Ω : Set ℂ} (hχΩ : tsupport χ ⊆ Ω)
+    (hχc : IsCompact (tsupport χ)) (hχ01 : ∀ z, 0 ≤ χ z ∧ χ z ≤ 1)
+    (hf : ContinuousOn f Ω) : ∃ C : ℝ, ∀ z, posExt χ f z ≤ C := by
+  obtain ⟨C, hC⟩ := hχc.exists_bound_of_continuousOn (hf.mono hχΩ)
+  refine ⟨max C 1, fun z => ?_⟩
+  by_cases hz : z ∈ tsupport χ
+  · have h0 := (hχ01 z).1
+    have h1 := (hχ01 z).2
+    have hfz : f z ≤ max C 1 := ((le_abs_self _).trans (hC z hz)).trans (le_max_left _ _)
+    have h1' : (1 : ℝ) ≤ max C 1 := le_max_right _ _
+    unfold posExt
+    nlinarith
+  · have : χ z = 0 := image_eq_zero_of_notMem_tsupport hz
+    simp [posExt, this]
+
+theorem exists_le_posExt {χ f : ℂ → ℝ} {Ω : Set ℂ} (hχΩ : tsupport χ ⊆ Ω)
+    (hχc : IsCompact (tsupport χ)) (hχ01 : ∀ z, 0 ≤ χ z ∧ χ z ≤ 1)
+    (hf : ContinuousOn f Ω) (hfpos : ∀ z ∈ Ω, 0 < f z) :
+    ∃ δ > 0, ∀ z, δ ≤ posExt χ f z := by
+  have hpt : ∀ z, min (f z) 1 ≤ posExt χ f z := by
+    intro z
+    have h0 := (hχ01 z).1
+    have h1 := (hχ01 z).2
+    unfold posExt
+    rcases le_total 1 (f z) with h | h
+    · rw [min_eq_right h]
+      nlinarith
+    · rw [min_eq_left h]
+      nlinarith
+  rcases (tsupport χ).eq_empty_or_nonempty with he | hne
+  · refine ⟨1, one_pos, fun z => ?_⟩
+    have : χ z = 0 := image_eq_zero_of_notMem_tsupport (by rw [he]; exact notMem_empty z)
+    simp [posExt, this]
+  · obtain ⟨z₀, hz₀, hmin⟩ := hχc.exists_isMinOn hne (hf.mono hχΩ)
+    refine ⟨min (f z₀) 1, lt_min (hfpos z₀ (hχΩ hz₀)) one_pos, fun z => ?_⟩
+    by_cases hz : z ∈ tsupport χ
+    · exact (min_le_min_right 1 (isMinOn_iff.mp hmin z hz)).trans (hpt z)
+    · have : χ z = 0 := image_eq_zero_of_notMem_tsupport hz
+      simp [posExt, this]
+
+end DifferentialGeometry.Geometry

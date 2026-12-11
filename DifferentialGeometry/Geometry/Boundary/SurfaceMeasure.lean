@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Geometry.Boundary
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,80 +24,80 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace (BoundaryManifold I M) :=
-  borel (BoundaryManifold I M)
-private local instance : BorelSpace (BoundaryManifold I M) := ⟨rfl⟩
+local instance instMeasurableSpaceBoundaryManifold : MeasurableSpace (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :=
+  borel (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M)
+private local instance : BorelSpace (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) := ⟨rfl⟩
 
 noncomputable def surfaceMeasure
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) :
-    MeasureTheory.Measure (BoundaryManifold I M) :=
-  DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
-    (I := hI.boundaryI) (M := BoundaryManifold I M) (inducedMetric g)
+    MeasureTheory.Measure (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :=
+  DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
+    (I := hI.boundaryI) (M := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetric g)
 
 omit [FiniteDimensional ℝ E] in
 lemma surfaceMeasure_def
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) :
     surfaceMeasure (I := I) (M := M) g =
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
-        (I := hI.boundaryI) (M := BoundaryManifold I M) (inducedMetric g) := rfl
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
+        (I := hI.boundaryI) (M := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetric g) := rfl
 
 omit [FiniteDimensional ℝ E] in
 theorem surfaceMeasure_isOpenPosMeasure
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) :
     (surfaceMeasure (I := I) (M := M) g).IsOpenPosMeasure := by
   rw [surfaceMeasure_def]
-  exact DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure
-    (I := hI.boundaryI) (M := BoundaryManifold I M) (inducedMetric g)
+  exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure
+    (I := hI.boundaryI) (M := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetric g)
 
 omit [FiniteDimensional ℝ E] in
 theorem surfaceMeasure_sigmaFinite
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) :
     SigmaFinite (surfaceMeasure (I := I) (M := M) g) := by
   rw [surfaceMeasure_def]
-  exact DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_sigmaFinite
-    (I := hI.boundaryI) (M := BoundaryManifold I M) (inducedMetric g)
+  exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_sigmaFinite
+    (I := hI.boundaryI) (M := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetric g)
 
 omit [FiniteDimensional ℝ E] in
 theorem surfaceMeasure_isLocallyFiniteMeasure
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) :
     IsLocallyFiniteMeasure (surfaceMeasure (I := I) (M := M) g) := by
   rw [surfaceMeasure_def]
-  exact DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isLocallyFiniteMeasure
-    (I := hI.boundaryI) (M := BoundaryManifold I M) (inducedMetric g)
+  exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isLocallyFiniteMeasure
+    (I := hI.boundaryI) (M := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetric g)
 
 omit [FiniteDimensional ℝ E] in
 theorem surfaceMeasure_isFiniteMeasureOnCompacts
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) :
     IsFiniteMeasureOnCompacts (surfaceMeasure (I := I) (M := M) g) := by
   rw [surfaceMeasure_def]
-  exact DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
-    (I := hI.boundaryI) (M := BoundaryManifold I M) (inducedMetric g)
+  exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
+    (I := hI.boundaryI) (M := DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) (DifferentialGeometry.Geometry.Boundary.Metric.inducedMetric g)
 
 omit [FiniteDimensional ℝ E] in
 theorem surfaceMeasure_eq_zero_of_boundaryless
-    [I.Boundaryless] [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+    [I.Boundaryless] [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) :
     surfaceMeasure (I := I) (M := M) g = 0 := by
   have : IsEmpty hI.boundaryH :=
-    HasSmoothBoundary.boundaryH_isEmpty_of_boundaryless I
-  have : IsEmpty (BoundaryManifold I M) :=
-    BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
+    DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryH_isEmpty_of_boundaryless I
+  have : IsEmpty (DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold I M) :=
+    DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold.isEmpty_of_isEmpty_boundaryH (I := I)
   exact MeasureTheory.Measure.eq_zero_of_isEmpty _
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Boundary

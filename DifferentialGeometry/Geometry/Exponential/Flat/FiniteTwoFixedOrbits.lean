@@ -1,18 +1,16 @@
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
 
-/-!
-A finite action in which every nonidentity fixes exactly two points, and every point has a
-nonidentity stabilizer, has at most three orbits. Actual fixed-point/stabilizer incidence
-counting and Burnside's lemma give this bound without a supplied orbit classification.
--/
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem finite_twoFixed_orbits_le_three (G X : Type*) [instG : Group G]
     [instFG : Finite G] [instFX : Finite X] [instAction : MulAction G X]
@@ -76,4 +74,4 @@ theorem finite_twoFixed_orbits_le_three (G X : Type*) [instG : Group G]
     Nat.mul_le_mul_right _ (by omega)
   omega
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

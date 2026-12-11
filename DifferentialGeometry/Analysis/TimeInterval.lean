@@ -1,160 +1,26 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Order.Real
+module
+
+public import DifferentialGeometry.Analysis.TimeInterval.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Order.Real
+
+public section
 
 set_option autoImplicit false
 
-open scoped Topology
+open Filter Set
+open scoped Topology Interval
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Analysis
 
-inductive TimeEndpoint where
-  | negInf
-  | finite (t : Real)
-  | posInf
-
-namespace TimeEndpoint
-
-def lowerLt (a : TimeEndpoint) (t : Real) : Prop :=
-  match a with
-  | negInf => True
-  | finite s => s < t
-  | posInf => False
-
-def lowerLe (a : TimeEndpoint) (t : Real) : Prop :=
-  match a with
-  | negInf => True
-  | finite s => s <= t
-  | posInf => False
-
-def upperLt (t : Real) (b : TimeEndpoint) : Prop :=
-  match b with
-  | negInf => False
-  | finite s => t < s
-  | posInf => True
-
-def upperLe (t : Real) (b : TimeEndpoint) : Prop :=
-  match b with
-  | negInf => False
-  | finite s => t <= s
-  | posInf => True
-
-def lowerMem (closed : Bool) (a : TimeEndpoint) (t : Real) : Prop :=
-  match closed, a with
-  | _, negInf => True
-  | true, finite s => s <= t
-  | false, finite s => s < t
-  | _, posInf => False
-
-def upperMem (closed : Bool) (t : Real) (b : TimeEndpoint) : Prop :=
-  match closed, b with
-  | _, negInf => False
-  | true, finite s => t <= s
-  | false, finite s => t < s
-  | _, posInf => True
-
-theorem lowerLt_to_mem (closed : Bool) {a : TimeEndpoint} {t : Real}
-    (h : lowerLt a t) :
-  lowerMem closed a t := by
-  cases closed
-  · cases a with
-    | negInf => simp [lowerMem]
-    | finite s => exact h
-    | posInf => simp [lowerLt] at h
-  · cases a with
-    | negInf => simp [lowerMem]
-    | finite s =>
-        exact le_of_lt h
-    | posInf => simp [lowerLt] at h
-
-theorem upperLt_to_mem (closed : Bool) {b : TimeEndpoint} {t : Real}
-    (h : upperLt t b) :
-  upperMem closed t b := by
-  cases closed
-  · cases b with
-    | negInf => simp [upperLt] at h
-    | finite s => exact h
-    | posInf => simp [upperMem]
-  · cases b with
-    | negInf => simp [upperLt] at h
-    | finite s =>
-        exact le_of_lt h
-    | posInf => simp [upperMem]
-
-end TimeEndpoint
-
-structure RealTimeInterval where
-  carrier : Set Real
-  regular : Set Real
-  initial : Real
-  initial_mem : initial ∈ carrier
-  regular_subset : regular ⊆ carrier
-  regular_isOpen : IsOpen regular
-  regular_mem_nhds : ∀ {t : Real}, t ∈ regular -> carrier ∈ 𝓝 t
-
-namespace RealTimeInterval
-
-private theorem endpointCarrier_mem_nhds
-    (a b : TimeEndpoint) (lowerClosed upperClosed : Bool) {t : Real}
-    (ht : TimeEndpoint.lowerLt a t ∧ TimeEndpoint.upperLt t b) :
-    {s : Real |
-      TimeEndpoint.lowerMem lowerClosed a s ∧
-        TimeEndpoint.upperMem upperClosed s b} ∈ 𝓝 t := by
-  have hstrict :
-      {s : Real | TimeEndpoint.lowerLt a s ∧ TimeEndpoint.upperLt s b} ∈ 𝓝 t := by
-    cases a with
-    | negInf =>
-        cases b with
-        | negInf =>
-            simp [TimeEndpoint.upperLt] at ht
-        | finite b =>
-            refine Filter.mem_of_superset (Iio_mem_nhds ht.2) ?_
-            intro s hs
-            exact ⟨trivial, hs⟩
-        | posInf =>
-            simp [TimeEndpoint.lowerLt, TimeEndpoint.upperLt]
-    | finite a =>
-        cases b with
-        | negInf =>
-            simp [TimeEndpoint.upperLt] at ht
-        | finite b =>
-            change Set.Ioo a b ∈ 𝓝 t
-            exact Ioo_mem_nhds ht.1 ht.2
-        | posInf =>
-            refine Filter.mem_of_superset (Ioi_mem_nhds ht.1) ?_
-            intro s hs
-            exact ⟨hs, trivial⟩
-    | posInf =>
-        simp [TimeEndpoint.lowerLt] at ht
-  exact
-    Filter.mem_of_superset hstrict (by
-      intro s hs
-      exact
-        ⟨TimeEndpoint.lowerLt_to_mem lowerClosed hs.1,
-          TimeEndpoint.upperLt_to_mem upperClosed hs.2⟩)
-
-abbrev FlowTime (D : RealTimeInterval) : Type := {t : Real // t ∈ D.carrier}
-
-abbrev RegularTime (D : RealTimeInterval) : Type := {t : Real // t ∈ D.regular}
-
-def initialTime (D : RealTimeInterval) : D.FlowTime :=
-  ⟨D.initial, D.initial_mem⟩
-
-def regularToFlow {D : RealTimeInterval} (t : D.RegularTime) : D.FlowTime :=
-  ⟨t.1, D.regular_subset t.2⟩
-
-@[simp] theorem initialTime_val (D : RealTimeInterval) :
-    (D.initialTime : Real) = D.initial := by
-  rfl
-
-@[simp] theorem regularToFlow_val {D : RealTimeInterval} (t : D.RegularTime) :
-    (D.regularToFlow t : Real) = (t : Real) := by
-  rfl
+namespace TimeInterval.RealTimeInterval
 
 theorem exists_Icc_regular (D : RealTimeInterval) {t : Real}
     (ht : t ∈ D.regular) :
@@ -163,161 +29,71 @@ theorem exists_Icc_regular (D : RealTimeInterval) {t : Real}
     exists_Icc_mem_subset_of_mem_nhds (D.regular_isOpen.mem_nhds ht)
   exact ⟨a, b, Icc_mem_nhds_iff.mp hIcc, hsub⟩
 
-def timeShift (D : RealTimeInterval) (τ : Real) : RealTimeInterval where
-  carrier := {s : Real | s + τ ∈ D.carrier}
-  regular := {s : Real | s + τ ∈ D.regular}
-  initial := D.initial - τ
-  initial_mem := by
-    simpa [sub_add_cancel] using D.initial_mem
-  regular_subset := by
-    intro s hs
-    exact D.regular_subset hs
-  regular_isOpen := by
-    exact D.regular_isOpen.preimage (continuous_id.add continuous_const)
-  regular_mem_nhds := by
-    intro s hs
-    simpa [Set.preimage] using
-      (continuous_id.add continuous_const).continuousAt.preimage_mem_nhds
-        (D.regular_mem_nhds hs)
+theorem exists_Icc_regular_enlargement (D : RealTimeInterval) {lo t : Real}
+    (hlo : lo < t) (hsub : Set.Icc lo t ⊆ D.regular) :
+    ∃ a c b : Real, a < c ∧ c < lo ∧ t < b ∧
+      Set.Icc a b ⊆ D.carrier ∧ Set.Ioo a b ⊆ D.regular := by
+  have hlo_reg : lo ∈ D.regular := hsub ⟨le_rfl, hlo.le⟩
+  have ht_reg : t ∈ D.regular := hsub ⟨hlo.le, le_rfl⟩
+  obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp (D.regular_isOpen.mem_nhds hlo_reg)
+  obtain ⟨η, hη, hηsub⟩ := Metric.mem_nhds_iff.mp (D.regular_isOpen.mem_nhds ht_reg)
+  let a := lo - δ / 2
+  let b := t + η / 2
+  let c := (a + lo) / 2
+  have ha_lt_lo : a < lo := by dsimp only [a]; linarith
+  have ht_lt_b : t < b := by dsimp only [b]; linarith
+  have ha_ball : a ∈ Metric.ball lo δ := by
+    rw [Metric.mem_ball, Real.dist_eq]
+    have hdist : a - lo = -(δ / 2) := by dsimp only [a]; ring
+    rw [hdist, abs_neg, abs_of_pos (by linarith : (0 : Real) < δ / 2)]
+    linarith
+  have hb_ball : b ∈ Metric.ball t η := by
+    rw [Metric.mem_ball, Real.dist_eq]
+    have hdist : b - t = η / 2 := by dsimp only [b]; ring
+    rw [hdist, abs_of_pos (by linarith : (0 : Real) < η / 2)]
+    linarith
+  have ha_reg : a ∈ D.regular := hδsub ha_ball
+  have hb_reg : b ∈ D.regular := hηsub hb_ball
+  have hregular : Set.Ioo a b ⊆ D.regular := by
+    intro u hu
+    by_cases hul : u < lo
+    · apply hδsub
+      rw [Metric.mem_ball, Real.dist_eq]
+      have hdist : u - lo < 0 := by linarith
+      rw [abs_of_neg hdist]
+      have ha_eq : a = lo - δ / 2 := rfl
+      linarith only [hu.1, ha_eq, hδ, hdist]
+    · have hlu : lo ≤ u := le_of_not_gt hul
+      by_cases hut : u ≤ t
+      · exact hsub ⟨hlu, hut⟩
+      · have htu : t < u := lt_of_not_ge hut
+        apply hηsub
+        rw [Metric.mem_ball, Real.dist_eq]
+        rw [abs_of_pos (by linarith : (0 : Real) < u - t)]
+        have hb_eq : b = t + η / 2 := rfl
+        linarith only [hu.2, hb_eq, hη]
+  refine ⟨a, c, b, ?_, ?_, ht_lt_b, ?_, hregular⟩
+  · dsimp only [c]
+    linarith
+  · dsimp only [c]
+    linarith
+  · intro u hu
+    by_cases hua : u = a
+    · subst u
+      exact D.regular_subset ha_reg
+    · by_cases hub : u = b
+      · subst u
+        exact D.regular_subset hb_reg
+      · exact D.regular_subset (hregular ⟨lt_of_le_of_ne hu.1 (Ne.symm hua),
+          lt_of_le_of_ne hu.2 hub⟩)
 
-@[simp] theorem timeShift_carrier (D : RealTimeInterval) (τ : Real) :
-    (D.timeShift τ).carrier = {s : Real | s + τ ∈ D.carrier} := by
-  rfl
-
-@[simp] theorem timeShift_regular (D : RealTimeInterval) (τ : Real) :
-    (D.timeShift τ).regular = {s : Real | s + τ ∈ D.regular} := by
-  rfl
-
-@[simp] theorem timeShift_initial (D : RealTimeInterval) (τ : Real) :
-    (D.timeShift τ).initial = D.initial - τ := by
-  rfl
-
-def ofEndpoints
-    (a b : TimeEndpoint) (lowerClosed upperClosed : Bool)
-    (initial : Real)
-    (hinit :
-      TimeEndpoint.lowerMem lowerClosed a initial ∧
-        TimeEndpoint.upperMem upperClosed initial b) : RealTimeInterval where
-  carrier := {t : Real |
-    TimeEndpoint.lowerMem lowerClosed a t ∧
-      TimeEndpoint.upperMem upperClosed t b}
-  regular := {t : Real | TimeEndpoint.lowerLt a t ∧ TimeEndpoint.upperLt t b}
-  initial := initial
-  initial_mem := hinit
-  regular_subset := by
-    intro t ht
-    exact
-      ⟨TimeEndpoint.lowerLt_to_mem lowerClosed ht.1,
-        TimeEndpoint.upperLt_to_mem upperClosed ht.2⟩
-  regular_isOpen := by
-    have h1 : IsOpen {t : Real | TimeEndpoint.lowerLt a t} := by
-      cases a with
-      | negInf => simp [TimeEndpoint.lowerLt]
-      | finite s =>
-          change IsOpen (Set.Ioi s)
-          exact isOpen_Ioi
-      | posInf => simp [TimeEndpoint.lowerLt]
-    have h2 : IsOpen {t : Real | TimeEndpoint.upperLt t b} := by
-      cases b with
-      | negInf => simp [TimeEndpoint.upperLt]
-      | finite s =>
-          change IsOpen (Set.Iio s)
-          exact isOpen_Iio
-      | posInf => simp [TimeEndpoint.upperLt]
-    exact h1.inter h2
-  regular_mem_nhds := by
-    intro t ht
-    exact endpointCarrier_mem_nhds a b lowerClosed upperClosed ht
-
-def closed (a b : Real) (hab : a ≤ b) : RealTimeInterval where
-  carrier := Set.Icc a b
-  regular := Set.Ioo a b
-  initial := a
-  initial_mem := ⟨le_rfl, hab⟩
-  regular_subset := by
-    intro t ht
-    exact ⟨le_of_lt ht.1, le_of_lt ht.2⟩
-  regular_isOpen := isOpen_Ioo
-  regular_mem_nhds := by
-    intro t ht
-    exact Icc_mem_nhds ht.1 ht.2
-
-def closedOpen (a b : Real) (hab : a < b) : RealTimeInterval where
-  carrier := Set.Ico a b
-  regular := Set.Ioo a b
-  initial := a
-  initial_mem := ⟨le_rfl, hab⟩
-  regular_subset := by
-    intro t ht
-    exact ⟨le_of_lt ht.1, ht.2⟩
-  regular_isOpen := isOpen_Ioo
-  regular_mem_nhds := by
-    intro t ht
-    exact Ico_mem_nhds ht.1 ht.2
-
-theorem timeShift_closedOpen_carrier
-    {a b : Real} (hab : a < b) :
-    ((closedOpen a b hab).timeShift a).carrier = Set.Ico 0 (b - a) := by
-  ext s
-  constructor
-  · intro hs
-    rcases hs with ⟨hleft, hright⟩
-    exact ⟨by linarith, by linarith⟩
-  · intro hs
-    rcases hs with ⟨hleft, hright⟩
-    exact ⟨by linarith, by linarith⟩
-
-theorem timeShift_closedOpen_regular
-    {a b : Real} (hab : a < b) :
-    ((closedOpen a b hab).timeShift a).regular = Set.Ioo 0 (b - a) := by
-  ext s
-  constructor
-  · intro hs
-    rcases hs with ⟨hleft, hright⟩
-    exact ⟨by linarith, by linarith⟩
-  · intro hs
-    rcases hs with ⟨hleft, hright⟩
-    exact ⟨by linarith, by linarith⟩
-
-def openInterval (a b t₀ : Real) (ht₀ : t₀ ∈ Set.Ioo a b) : RealTimeInterval where
-  carrier := Set.Ioo a b
-  regular := Set.Ioo a b
-  initial := t₀
-  initial_mem := ht₀
-  regular_subset := by
-    intro t ht
-    exact ht
-  regular_isOpen := isOpen_Ioo
-  regular_mem_nhds := by
-    intro t ht
-    exact Ioo_mem_nhds ht.1 ht.2
-
-def ancient (T : Real) : RealTimeInterval :=
-  ofEndpoints TimeEndpoint.negInf (TimeEndpoint.finite T) false false (T - 1) (by
-    simp [TimeEndpoint.lowerMem, TimeEndpoint.upperMem])
-
-@[simp] theorem ancient_carrier (T : Real) :
-    (ancient T).carrier = Set.Iio T := by
-  ext t
-  simp [ancient, ofEndpoints, TimeEndpoint.lowerMem, TimeEndpoint.upperMem]
-
-@[simp] theorem ancient_regular (T : Real) :
-    (ancient T).regular = Set.Iio T := by
-  ext t
-  simp [ancient, ofEndpoints, TimeEndpoint.lowerLt, TimeEndpoint.upperLt]
-
-@[simp] theorem ancient_initial (T : Real) :
-    (ancient T).initial = T - 1 := by
-  rfl
-
-noncomputable def openWindowLeft (a t₀ : Real) (n : Nat) : Real :=
-  a + (t₀ - a) / ((n : Real) + 2)
-
-noncomputable def openWindowRight (b t₀ : Real) (n : Nat) : Real :=
-  b - (b - t₀) / ((n : Real) + 2)
-
-def openWindow (a b t₀ : Real) (n : Nat) : Set Real :=
-  Set.Icc (openWindowLeft a t₀ n) (openWindowRight b t₀ n)
+theorem neg_mem_carrier_of_mem_of_add_pos
+    {D : RealTimeInterval} (hcar : D.carrier = Iic 0) {b tau : ℝ}
+    (hbmem : b ∈ D.carrier) (hsigma : 0 < tau + b) : -tau ∈ D.carrier := by
+  have hb : b ≤ 0 := by simpa only [hcar, mem_Iic] using hbmem
+  rw [hcar]
+  change -tau ≤ 0
+  linarith
 
 theorem openWindow_subset {a b t₀ : Real} (ht₀ : t₀ ∈ Set.Ioo a b) (n : Nat) :
     openWindow a b t₀ n ⊆ Set.Ioo a b := by
@@ -458,85 +234,169 @@ theorem exists_window_nhds {a b t₀ t : Real}
   obtain ⟨n, hn⟩ := exists_window_superset ht₀ hsub
   exact ⟨n, Filter.mem_of_superset hmem hn⟩
 
-def openClosed (a b t₀ : Real) (ht₀ : t₀ ∈ Set.Ioc a b) : RealTimeInterval where
-  carrier := Set.Ioc a b
-  regular := Set.Ioo a b
-  initial := t₀
-  initial_mem := ht₀
-  regular_subset := by
-    intro t ht
-    exact ⟨ht.1, le_of_lt ht.2⟩
-  regular_isOpen := isOpen_Ioo
-  regular_mem_nhds := by
-    intro t ht
-    exact Ioc_mem_nhds ht.1 ht.2
+theorem icc_subset_carrier_closedOpen {a b : Real} (hb : (0 : Real) < b) (hab : a < b) :
+    Set.Icc (0 : Real) a ⊆ (closedOpen 0 b hb).carrier :=
+  fun _ hs => ⟨hs.1, lt_of_le_of_lt hs.2 hab⟩
 
-def closedInfinite (a : Real) : RealTimeInterval where
-  carrier := Set.Ici a
-  regular := Set.Ioi a
-  initial := a
-  initial_mem := by
-    exact Set.mem_Ici.mpr le_rfl
-  regular_subset := by
-    intro t ht
-    exact Set.mem_Ici.mpr (le_of_lt (Set.mem_Ioi.mp ht))
-  regular_isOpen := isOpen_Ioi
-  regular_mem_nhds := by
-    intro t ht
-    exact Ici_mem_nhds (Set.mem_Ioi.mp ht)
+theorem mem_regular_of_mem_Ico {T t s r : ℝ} (hT : 0 < T) (hs : 0 < s) (hr : r ∈ Ico s t)
+    (ht : t < T) : r ∈ (closedOpen 0 T hT).regular :=
+  (⟨hs.trans_le hr.1, hr.2.trans ht⟩ : r ∈ Ioo 0 T)
 
-def openInfinite (a t₀ : Real) (ht₀ : a < t₀) : RealTimeInterval where
-  carrier := Set.Ioi a
-  regular := Set.Ioi a
-  initial := t₀
-  initial_mem := ht₀
-  regular_subset := by
-    intro t ht
-    exact ht
-  regular_isOpen := isOpen_Ioi
-  regular_mem_nhds := by
-    intro t ht
-    exact Ioi_mem_nhds ht
+theorem exists_interval_Iic_subset_regular :
+    ∃ D' : RealTimeInterval, Set.Iic (0 : Real) ⊆ D'.regular :=
+  ⟨infiniteOpen 1 0 one_pos, fun t ht => by
+    change t < 1
+    exact lt_of_le_of_lt ht one_pos⟩
 
-def infiniteClosed (b t₀ : Real) (ht₀ : t₀ ≤ b) : RealTimeInterval where
-  carrier := Set.Iic b
-  regular := Set.Iio b
-  initial := t₀
-  initial_mem := ht₀
-  regular_subset := by
-    intro t ht
-    exact Set.mem_Iic.mpr (le_of_lt (Set.mem_Iio.mp ht))
-  regular_isOpen := isOpen_Iio
-  regular_mem_nhds := by
-    intro t ht
-    exact Iic_mem_nhds (Set.mem_Iio.mp ht)
+theorem infiniteOpen_terminal_slab_regular (b : ℝ) (hb : 0 < b) :
+    (0 : ℝ) ∈ (infiniteOpen b 0 hb).regular ∧
+      ∀ {tau₂ : ℝ}, 0 < tau₂ →
+        Set.Ico ((0 : ℝ) - tau₂) 0 ⊆ (infiniteOpen b 0 hb).regular := by
+  refine ⟨hb, ?_⟩
+  intro tau₂ htau₂ t ht
+  exact ht.2.trans hb
 
-def infiniteOpen (b t₀ : Real) (ht₀ : t₀ < b) : RealTimeInterval where
-  carrier := Set.Iio b
-  regular := Set.Iio b
-  initial := t₀
-  initial_mem := ht₀
-  regular_subset := by
-    intro t ht
-    exact ht
-  regular_isOpen := isOpen_Iio
-  regular_mem_nhds := by
-    intro t ht
-    exact Iio_mem_nhds ht
+theorem terminalTime_not_mem_regular
+    (D : RealTimeInterval)
+    (hcarrier : D.carrier = Set.Iic 0) :
+    (0 : ℝ) ∉ D.regular := by
+  intro h0
+  obtain ⟨eps, heps, hball⟩ := Metric.mem_nhds_iff.mp (D.regular_isOpen.mem_nhds h0)
+  have hpos : (0 : ℝ) < eps / 2 := by linarith
+  have hdist : dist (eps / 2) (0 : ℝ) < eps := by
+    rw [Real.dist_eq, sub_zero, abs_of_pos hpos]
+    linarith
+  have hreg : eps / 2 ∈ D.regular := hball hdist
+  have hmem : eps / 2 ∈ D.carrier := D.regular_subset hreg
+  rw [hcarrier] at hmem
+  exact absurd (Set.mem_Iic.mp hmem) (not_le.mpr hpos)
 
-def univ (t₀ : Real) : RealTimeInterval where
-  carrier := Set.univ
-  regular := Set.univ
-  initial := t₀
-  initial_mem := trivial
-  regular_subset := by
-    intro t ht
-    exact ht
-  regular_isOpen := isOpen_univ
-  regular_mem_nhds := by
-    intro t ht
-    simp
+theorem ancientTimeInterval_slab_not_regular_of_carrier
+    (D : RealTimeInterval) {tau : ℝ}
+    (hcarrier : D.carrier = Set.Iic 0) (htau : 0 < tau) :
+    ¬ (Set.Icc (0 - tau) 0 ⊆ D.regular) := by
+  intro hslab
+  exact terminalTime_not_mem_regular D hcarrier (hslab ⟨by linarith, le_rfl⟩)
 
-end RealTimeInterval
+theorem iInter_arcHorizon_of_const (c : Real) :
+    (⋂ _n : Nat, Set.Icc (-c) 0) = Set.Icc (-c) 0 := by
+  ext t
+  simp
 
-end DifferentialGeometry.Geometry.Curvature
+theorem exists_nondegenerate_carrier_subset_iInter_arcHorizon_of_const (c : Real) (hc : 0 < c) :
+    ∃ D : RealTimeInterval, D.regular.Nonempty ∧
+      D.carrier ⊆ ⋂ _n : Nat, Set.Icc (-c) 0 :=
+  ⟨closed (-c) 0 (by linarith),
+    ⟨-c / 2, by
+      simp only [closed]
+      exact ⟨by linarith, by linarith⟩⟩,
+    by
+      simp only [iInter_arcHorizon_of_const, closed]
+      rfl⟩
+
+theorem ne_openInterval_of_carrier_subset_Iic {D : RealTimeInterval}
+    (hD : D.carrier ⊆ Set.Iic 0) {α b : Real} (h0 : (0 : Real) ∈ Set.Ioo α b) :
+    D ≠ openInterval α b 0 h0 := by
+  intro h
+  have hb : 0 < b := h0.2
+  have hmem : b / 2 ∈ (openInterval α b 0 h0).carrier :=
+    ⟨by linarith [h0.1], by linarith⟩
+  have hmemD : b / 2 ∈ D.carrier := by
+    rw [← h] at hmem
+    exact hmem
+  exact (not_le.mpr (by linarith : (0 : ℝ) < b / 2)) (hD hmemD)
+
+theorem not_Icc_subset_carrier_of_carrier_subset_iInter_arcHorizon {T : Nat → Real}
+    {D : RealTimeInterval} (h : D.carrier ⊆ ⋂ m : Nat, Set.Icc (-(T m)) 0) {A : Real}
+    (hApos : 0 < A) (hA : T 0 < A) : ¬ (Set.Icc (-A) 0 ⊆ D.carrier) := by
+  intro hsub
+  have h0 : Set.Icc (-A) 0 ⊆ Set.Icc (-(T 0)) 0 :=
+    hsub.trans (h.trans (Set.iInter_subset _ 0))
+  have hmem : (-A) ∈ Set.Icc (-A) 0 := ⟨le_rfl, by linarith⟩
+  have := (h0 hmem).1
+  linarith
+
+theorem closedOpen_carrier_inter_Iic_leftEndpoint {T : ℝ} (hT : 0 < T) :
+    (closedOpen 0 T hT).carrier ∩ Set.Iic 0 = {0} := by
+  ext s
+  simp only [Set.mem_inter_iff, Set.mem_Iic, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨hcar, hle⟩
+    exact le_antisymm hle hcar.1
+  · rintro rfl
+    exact ⟨⟨le_rfl, hT⟩, le_rfl⟩
+
+theorem closedOpen_carrier_inter_Iic_ssubset {T t : ℝ} (hT : 0 < T)
+    (ht : t ∈ Set.Ioo 0 T) :
+    (closedOpen 0 T hT).carrier ∩ Set.Iic t ⊂
+      (closedOpen 0 T hT).carrier := by
+  refine ⟨Set.inter_subset_left, fun hsub => ?_⟩
+  have hmid : (t + T) / 2 ∈ (closedOpen 0 T hT).carrier :=
+    ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have hgt : t < (t + T) / 2 := by linarith [ht.2]
+  exact absurd (Set.mem_of_mem_inter_right (hsub hmid)) (not_le.mpr hgt)
+
+
+theorem exists_regular_window_containing_zero :
+    ∃ (D : RealTimeInterval) (a b : ℝ), Set.Ioo a b ⊆ D.regular ∧ (0 : ℝ) ∈ Set.Ioo a b := by
+  refine ⟨{ carrier := Set.univ
+            regular := Set.univ
+            initial := 0
+            initial_mem := trivial
+            regular_subset := fun _ _ => trivial
+            regular_isOpen := isOpen_univ
+            regular_mem_nhds := fun {_} _ => Filter.univ_mem },
+    -1, 1, fun _ _ => trivial, ⟨by norm_num, by norm_num⟩⟩
+
+theorem eventually_sub_sq_mem_regular_nhds (D : RealTimeInterval) (T a b : Real)
+    (hreg : ∀ s ∈ uIcc a b, T - s ^ 2 ∈ D.regular) :
+    ∀ᶠ R in nhds T, ∀ s ∈ uIcc a b, R - s ^ 2 ∈ D.regular := by
+  let J₀ : Set Real := (fun s : Real ↦ T - s ^ 2) '' uIcc a b
+  have hJ₀c : IsCompact J₀ :=
+    isCompact_uIcc.image_of_continuousOn
+      (continuous_const.sub (continuous_id.pow 2)).continuousOn
+  have hJ₀regularity : J₀ ⊆ D.regular := by
+    rintro _ ⟨s, hs, rfl⟩
+    exact hreg s hs
+  obtain ⟨delta, hdelta, hthick⟩ :=
+    hJ₀c.exists_thickening_subset_open D.regular_isOpen hJ₀regularity
+  filter_upwards [Metric.ball_mem_nhds T hdelta] with R hR s hs
+  apply hthick
+  apply Metric.mem_thickening_iff.mpr
+  refine ⟨T - s ^ 2, ⟨s, hs, rfl⟩, ?_⟩
+  rw [Metric.mem_ball] at hR
+  simpa only [dist_sub_right] using hR
+end TimeInterval.RealTimeInterval
+
+
+private theorem not_uniqueDiffWithinAt_singleton_zero :
+    ¬ UniqueDiffWithinAt ℝ ({0} : Set ℝ) 0 := by
+  intro h
+  have hcone : ∀ y ∈ tangentConeAt ℝ ({0} : Set ℝ) 0, y = 0 := by
+    intro y hy
+    obtain ⟨α, l, hl, c, d, hd0, hds, hcd⟩ := exists_fun_of_mem_tangentConeAt hy
+    have hzero : ∀ᶠ n in l, d n = 0 := by
+      filter_upwards [hds] with n hn
+      simpa using hn
+    have hlim : Tendsto (fun n => c n • d n) l (𝓝 0) := by
+      refine Tendsto.congr' ?_ tendsto_const_nhds
+      filter_upwards [hzero] with n hn
+      simp [hn]
+    exact tendsto_nhds_unique hcd hlim
+  have hspan : (Submodule.span ℝ (tangentConeAt ℝ ({0} : Set ℝ) 0) : Set ℝ) ⊆ {0} := by
+    intro y hy
+    exact Submodule.span_induction (p := fun z _ => z = 0)
+      (fun z hz => hcone z hz) rfl
+      (fun a b _ _ ha hb => by rw [ha, hb, add_zero])
+      (fun a b _ hb => by rw [hb, smul_zero]) hy
+  have hd : Dense ({0} : Set ℝ) := h.dense_tangentConeAt.mono hspan
+  have huniv : (Set.univ : Set ℝ) = {0} := by rw [← hd.closure_eq, closure_singleton]
+  have h10 : (1 : ℝ) = 0 := by
+    simpa using congrArg (fun s : Set ℝ => (1 : ℝ) ∈ s) huniv
+  norm_num at h10
+
+theorem derivWithin_closedOpen_inter_Iic_leftEndpoint (f : ℝ → ℝ) {T : ℝ} (hT : 0 < T) :
+    derivWithin f ((TimeInterval.RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0) 0 = 0 := by
+  rw [TimeInterval.RealTimeInterval.closedOpen_carrier_inter_Iic_leftEndpoint hT]
+  exact derivWithin_zero_of_not_uniqueDiffWithinAt not_uniqueDiffWithinAt_singleton_zero
+end DifferentialGeometry.Analysis

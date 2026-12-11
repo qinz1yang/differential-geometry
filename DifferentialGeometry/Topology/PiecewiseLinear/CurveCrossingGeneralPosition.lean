@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+
+public section
 
 open Set Topology
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem HasPLCurveCrossingOnAt.congr {S A B S' A' B' : Set E} {x : E}
+protected theorem HasPLCurveCrossingOnAt.congr {S A B S' A' B' : Set E} {x : E}
     (hc : HasPLCurveCrossingOnAt S A B x) (hS : ∀ᶠ y in 𝓝 x, y ∈ S ↔ y ∈ S')
     (hA : ∀ᶠ y in 𝓝 x, y ∈ A ↔ y ∈ A') (hB : ∀ᶠ y in 𝓝 x, y ∈ B ↔ y ∈ B') :
     HasPLCurveCrossingOnAt S' A' B' x := by
@@ -24,7 +28,7 @@ open Classical in
 theorem exists_isPLHomeomorphOn_linearize_coface_pair_fixing [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {s : Finset E} (hs : s ∈ K.faces)
     (hbound : ∀ t ∈ K.faces, s ⊆ t → t.card ≤ s.card + 1) {x a b : E}
-    (hx : x ∈ openSimplex s) (hab : a ≠ b)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hab : a ≠ b)
     (hpair : {w | w ∉ s ∧ insert w s ∈ K.faces} = {a, b}) (T : Submodule ℝ E)
     (hcompl : IsCompl (vectorSpan ℝ (s : Set E)) T) :
     ∃ (u : E) (h : E → E), u ∈ T ∧ u ≠ 0 ∧ IsPLHomeomorphOn h univ univ ∧
@@ -133,8 +137,8 @@ theorem hasPLCurveCrossingOnAt_of_transverse_faces [FiniteDimensional ℝ E]
   obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hx.1
   obtain ⟨t, ht, hxt⟩ := exists_face_mem_openSimplex C hx.2
   have htL := hCL ht
-  have hst := htrans s hs t htL ⟨x, openSimplex_subset_convexHull _ hxs,
-    openSimplex_subset_convexHull _ hxt⟩
+  have hst := htrans s hs t htL ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs,
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxt⟩
   have hsRank := finrank_vectorSpan_add_one_of_mem_faces K hs
   have htRank := finrank_vectorSpan_add_one_of_mem_faces C ht
   have hdim := Submodule.finrank_sup_add_finrank_inf_eq

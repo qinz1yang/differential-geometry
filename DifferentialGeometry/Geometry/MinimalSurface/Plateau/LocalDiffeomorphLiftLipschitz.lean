@@ -1,8 +1,34 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+public section
 
 set_option autoImplicit false
 
@@ -20,11 +46,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- A continuous lift of a metric-Lipschitz disk through a local diffeomorphism
-is metric-Lipschitz for the literal pullback metric. The same lift selects each
-inverse branch; no smooth extension of the lift is assumed. -/
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_lipschitz_disk_lift_of_localDiffeomorph
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)

@@ -6,8 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.RefinementStars
-import DifferentialGeometry.External.Schoenflies.Inversion
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.RefinementStars
+public import DifferentialGeometry.External.Schoenflies.Inversion
+
+@[expose] public section
 
 /-!
 # The limit homeomorphism of the interiors
@@ -386,10 +392,10 @@ def region' : Set Plane := L.dom' \ L.bdry'
 
 /-- `St_{Γ'_n}(σ'_n(x))`, written `T_n(x)` in the blueprint: the closed target star of the cell
 corresponding to the source carrier of `x`. -/
-def tgtStar (n : ℕ) (x : Plane) : Set Plane := (L.tgt n).star ((L.src n).carrier x)
+noncomputable def tgtStar (n : ℕ) (x : Plane) : Set Plane := (L.tgt n).star ((L.src n).carrier x)
 
 /-- `St_{Γ_n}(x)`, the closed source star of the source carrier of `x`. -/
-def srcStar (n : ℕ) (x : Plane) : Set Plane := (L.src n).star ((L.src n).carrier x)
+noncomputable def srcStar (n : ℕ) (x : Plane) : Set Plane := (L.src n).star ((L.src n).carrier x)
 
 variable {L}
 
@@ -674,7 +680,7 @@ of their intersection is already a preimage of `y`. -/
 
 /-- `St_{Γ_n}(car_{Γ'_n}(y))`: the source star of the target carrier of `y`. This is the set the
 blueprint calls `K`, read at every stage instead of at one. -/
-def preStar (L : LimitTower γ) (n : ℕ) (y : Plane) : Set Plane :=
+noncomputable def preStar (L : LimitTower γ) (n : ℕ) (y : Plane) : Set Plane :=
   (L.src n).star ((L.tgt n).carrier y)
 
 theorem preStar_succ_subset (hy : y ∈ L.dom') (n : ℕ) :

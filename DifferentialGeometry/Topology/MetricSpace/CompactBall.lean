@@ -1,10 +1,15 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.Normed.Module.Basic
+
+public section
 
 set_option autoImplicit false
 open Set Filter
@@ -75,3 +80,19 @@ theorem Isometry.eventually_isCompact_scaled_closedBall
   have htri₂ := dist_triangle (f y) (f (x n)) q
   rw [dist_comm (f (x n)) (f y)] at htri₁
   constructor <;> linarith only [htri₁, htri₂, hxy, hsmall]
+
+namespace DifferentialGeometry.Topology.MetricSpace.IsCompact
+
+theorem exists_closedBall_subset_ball {E : Type*} [NormedAddCommGroup E]
+    {K : Set E} (hK : IsCompact K) {r : ℝ} (hr : 0 < r)
+    (hKr : K ⊆ Metric.ball 0 r) : ∃ R < r, K ⊆ Metric.closedBall 0 R := by
+  rcases K.eq_empty_or_nonempty with he | hne
+  · exact ⟨r / 2, by linarith, by rw [he]; exact empty_subset _⟩
+  · have hc : ContinuousOn (fun x : E => ‖x‖) K := continuous_norm.continuousOn
+    obtain ⟨x₀, hx₀, hmax⟩ := hK.exists_isMaxOn hne hc
+    have hx₀r : ‖x₀‖ < r := by
+      simpa only [Metric.mem_ball, dist_zero_right] using hKr hx₀
+    refine ⟨‖x₀‖, hx₀r, fun x hx => ?_⟩
+    simpa only [Metric.mem_closedBall, dist_zero_right, mem_ofPred_eq] using hmax hx
+
+end DifferentialGeometry.Topology.MetricSpace.IsCompact

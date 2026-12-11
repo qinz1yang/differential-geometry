@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornCanonicalNeckUniform
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalFineNeckOfSpatialNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckOpenSubset
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckOpenSubset
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalFineNeckOfSpatialNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornCanonicalNeckUniform
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -10,18 +16,18 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
-    {eps depth : ℝ} {x : M} {t : ℝ} (nk : TruncatedNeck S eps depth x t) :
-    SpatialNeck (S.base.metric t) eps x := by
+def TruncatedNeck.toSpatialNeck {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
+    {eps depth : ℝ} {x : M} {t : ℝ} (nk : TruncatedNeck S D eps depth x t) :
+    Geometry.Neck.SpatialNeck (S.metric t) eps x := by
   let C := nk.comparison.singleton
     (show (0 : ℝ) ∈ Set.Icc (-depth) 0 from ⟨by linarith [nk.depth_pos], le_rfl⟩)
   refine {
@@ -42,7 +48,7 @@ def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := I3)
       equivalence := ?_
       close := ?_ } }
   · intro s y hy v
-    have hscale : S.scalar t x = metricScalarAt (S.base.metric t) x := rfl
+    have hscale : S.scalar t x = metricScalarAt (S.metric t) x := rfl
     simpa only [rescaledMetric, parabolicTime_zero, hscale] using C.pullback_eq 0 y hy v
   · intro s y v
     exact C.jet_zero 0 y v
@@ -59,43 +65,43 @@ def TruncatedNeck.toSpatialNeck {D : RealTimeInterval} {S : SolutionOn (I := I3)
   · intro a b hab s hs y hy
     exact C.close a b hab 0 (by simp) y hy
 
-theorem TruncatedNeck.toSpatialNeck_map {D : RealTimeInterval}
-    {S : SolutionOn (I := I3) (M := M) D} {eps depth : ℝ} {x : M} {t : ℝ}
-    (nk : TruncatedNeck S eps depth x t) : nk.toSpatialNeck.map = nk.map :=
+theorem TruncatedNeck.toSpatialNeck_map {D : Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)} {eps depth : ℝ} {x : M} {t : ℝ}
+    (nk : TruncatedNeck S D eps depth x t) : nk.toSpatialNeck.map = nk.map :=
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
 namespace ObservedHistory
 
-theorem nonempty_spatialNeck_of_historyStrongNeck (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.nonempty_spatialNeck_of_historyStrongNeck (H : EventData.ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) {eps : ℝ}
     {y : (H.stage k).Carrier} {t : ℝ} (h : H.HistoryStrongNeck k G eps y t)
-    (ht : H.time k ≤ t) : Nonempty (SpatialNeck (G.flow.base.metric t) eps y) := by
+    (ht : H.time k ≤ t) : Nonempty (Geometry.Neck.SpatialNeck (G.flow.metric t) eps y) := by
   obtain ⟨first, hle, hts, gflow, -, -, hG, -, z, hz, ⟨nk⟩⟩ := h
   have hts' : t < s := (nk.time_domain
     ⟨sub_le_self _ (mul_nonneg nk.depth_pos.le (inv_nonneg.mpr nk.Q_pos.le)), le_rfl⟩).2
   have hmetric : gflow t =
-      (G.flow.base.metric t).restrictOpen (H.backwardSurvivorDomain first k hle) :=
+      (G.flow.metric t).restrictOpen (H.backwardSurvivorDomain first k hle) :=
     hG t ⟨ht, hts'⟩
-  let sn : SpatialNeck (gflow t) eps z := nk.toSpatialNeck
+  let sn : Geometry.Neck.SpatialNeck (gflow t) eps z := nk.toSpatialNeck
   subst hz
   exact ⟨(hmetric ▸ sn).ofRestrictOpen⟩
 
-theorem exists_normalizedNeck_of_frequently_historyStrongNeck (H : ObservedHistory.{u})
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_normalizedNeck_of_frequently_historyStrongNeck (H : EventData.ObservedHistory.{u})
     (k : Fin (H.eventCount + 1)) {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s)
     (L : G.TerminalLimitMetric) (x : G.terminalRegularOpen)
     (hx : 0 < metricScalarAt L.metric x) {εc eps : ℝ} (hεc : 0 < εc) (hεc1 : εc < 1)
     (hfit : εc⁻¹ + 1 ≤ eps⁻¹)
     (h : ∃ᶠ t in 𝓝[<] s, H.HistoryStrongNeck k G eps x.val t) :
-    ∃ N : NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
+    ∃ N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck L.metric εc (⌊εc⁻¹⌋₊ + 1), N.center = x := by
   apply L.exists_normalizedNeck_of_frequently_spatialNeck x hx hεc hεc1 hfit
   apply (h.and_eventually (Ioo_mem_nhdsLT G.lt)).mono
   intro t ht
@@ -110,7 +116,7 @@ theorem eventually_forall_historyStrongNeck_of_subset_hornHalfRange :
     ∀ (H : RetainedCoreHistory.{u}) (k : Fin (H.eventCount + 1))
       {s : ℝ} (G : (H.stage k).IncomingSlab (H.time k) s) (L : G.TerminalLimitMetric)
       (hsing : G.SingularEndpoint) (parameters : CutoffParameters) {εP Λ : ℝ}
-      (P : TerminalCorePresentation
+      (P : Contract.TerminalCorePresentation
         { stage := H.stage k
           startTime := H.time k
           endTime := s
@@ -128,7 +134,7 @@ theorem eventually_forall_historyStrongNeck_of_subset_hornHalfRange :
       H.StronglyCanonicalBefore k G ε ε₁ C1 C2 qcan s →
       ∀ᶠ t in 𝓝[<] s, ∀ x ∈ B, H.toHistory.HistoryStrongNeck k G ε₁ x.val t := by
   obtain ⟨eta, heta, hneck⟩ :=
-    TerminalCorePresentation.eventually_forall_neck_alternative_of_subset_hornHalfRange.{u}
+    Contract.TerminalCorePresentation.eventually_forall_neck_alternative_of_subset_hornHalfRange.{u}
   refine ⟨eta, heta, ?_⟩
   intro H k s G L hsing parameters εP Λ P hεP c e B hB hBsub ε ε₁ C1 C2 qcan hε hεη hscalar
     hq hcan
@@ -144,7 +150,7 @@ theorem eventually_forall_historyStrongNeck_of_subset_hornHalfRange :
     intro x hx
     have hc := abs_lt.mp (ht x hx)
     have hmx : metricScalarAt L.metric m ≤ metricScalarAt L.metric x := hmin hx
-    change qcan < metricScalarAt (G.flow.base.metric t) x.val
+    change qcan < metricScalarAt (G.flow.metric t) x.val
     linarith [hc.1]
   filter_upwards [hev, hhigh, Ioo_mem_nhdsLT G.lt] with t ht hqt hts
   intro x hx
@@ -153,4 +159,4 @@ theorem eventually_forall_historyStrongNeck_of_subset_hornHalfRange :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

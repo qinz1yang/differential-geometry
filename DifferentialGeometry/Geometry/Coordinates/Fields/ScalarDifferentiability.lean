@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+
+public section
 
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Fields
 
 theorem mdifferentiableAt_of_differentiableAt_scalarOnE
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -20,4 +24,4 @@ theorem mdifferentiableAt_of_differentiableAt_scalarOnE
   simpa only [(extChartAt I a).right_inv hz] using
     hf'.mdifferentiableAt.mdifferentiableWithinAt
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Fields

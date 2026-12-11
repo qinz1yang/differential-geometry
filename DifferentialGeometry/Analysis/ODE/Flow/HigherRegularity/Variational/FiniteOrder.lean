@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
+module
 
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
+public import DifferentialGeometry.Topology.MetricSpace.ClosedBallTime
+public import DifferentialGeometry.Analysis.ODE.Flow.VariationalEquation
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,18 +17,6 @@ namespace ODE
 namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-
-section AugmentedVectorFieldDefinition
-
-def augmentedVectorField (f : ℝ → E → E) : ℝ → (E × (E →L[ℝ] E)) → (E × (E →L[ℝ] E)) :=
-  fun t p => (f t p.1, ((fderiv ℝ (f t) p.1).comp p.2))
-
-omit [CompleteSpace E] in
-@[simp]
-lemma augmentedVectorField_apply (f : ℝ → E → E) (t : ℝ) (x : E) (Z : E →L[ℝ] E) :
-    augmentedVectorField f t (x, Z) = (f t x, ((fderiv ℝ (f t) x).comp Z)) := rfl
-
-end AugmentedVectorFieldDefinition
 
 section PartialFDerivSmoothness
 
@@ -43,36 +36,9 @@ lemma partial_fderiv_eq_comp_inr_on_univ
 omit [CompleteSpace E] in
 theorem contDiffOn_partial_fderiv_of_succ
     {k : ℕ∞} (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E))) :
-    ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) (Set.univ : Set (ℝ × E)) := by
-  have hfderiv_Ck : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) (Set.univ : Set (ℝ × E)) := by
-    have h : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) (Set.univ : Set (ℝ × E)) :=
-      hf_succ.fderiv_of_isOpen isOpen_univ le_rfl
-    exact h
-  set postL : ((ℝ × E) →L[ℝ] E) →L[ℝ] (E →L[ℝ] E) :=
-    (ContinuousLinearMap.compL ℝ E (ℝ × E) E).flip
-      (ContinuousLinearMap.inr ℝ ℝ E) with hpostL_def
-  have hpostL_apply : ∀ R : (ℝ × E) →L[ℝ] E,
-      postL R = R.comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-    intro R
-    rfl
-  have hcomp_Ck : ContDiffOn ℝ k
-      (fun p : ℝ × E => postL (fderiv ℝ (uncurry f) p)) (Set.univ : Set (ℝ × E)) :=
-    hfderiv_Ck.continuousLinearMap_comp postL
-  have heq : ∀ p ∈ (Set.univ : Set (ℝ × E)),
-      fderiv ℝ (f p.1) p.2 = postL (fderiv ℝ (uncurry f) p) := by
-    intro p _
-    have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
-      have h1 : (1 : ℕ∞) ≤ k + 1 := by
-        calc (1 : ℕ∞) = 0 + 1 := by simp
-          _ ≤ k + 1 := by gcongr; exact bot_le
-      have h1' : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast h1
-      have := hf_succ.of_le h1'
-      simpa using this
-    have h := partial_fderiv_eq_comp_inr_on_univ hf_C1 p
-    rw [hpostL_apply]
-    exact h
-  exact hcomp_Ck.congr heq
-
+    ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) (Set.univ : Set (ℝ × E)) :=
+  DifferentialGeometry.Analysis.Calculus.contDiffOn_partialFDeriv_of_succ
+    isOpen_univ hf_succ
 
 omit [CompleteSpace E] in
 lemma partial_fderiv_eq_comp_inr_on_open
@@ -90,33 +56,8 @@ omit [CompleteSpace E] in
 theorem contDiffOn_partial_fderiv_of_succ_local
     {k : ℕ∞} {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
     (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) Ω) :
-    ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) Ω := by
-  have hfderiv_Ck : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) Ω :=
-    hf_succ.fderiv_of_isOpen hΩ le_rfl
-  set postL : ((ℝ × E) →L[ℝ] E) →L[ℝ] (E →L[ℝ] E) :=
-    (ContinuousLinearMap.compL ℝ E (ℝ × E) E).flip
-      (ContinuousLinearMap.inr ℝ ℝ E) with hpostL_def
-  have hpostL_apply : ∀ R : (ℝ × E) →L[ℝ] E,
-      postL R = R.comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-    intro R
-    rfl
-  have hcomp_Ck : ContDiffOn ℝ k
-      (fun p : ℝ × E => postL (fderiv ℝ (uncurry f) p)) Ω :=
-    hfderiv_Ck.continuousLinearMap_comp postL
-  have heq : ∀ p ∈ Ω,
-      fderiv ℝ (f p.1) p.2 = postL (fderiv ℝ (uncurry f) p) := by
-    intro p hp
-    have hf_C1 : ContDiffOn ℝ 1 (uncurry f) Ω := by
-      have h1 : (1 : ℕ∞) ≤ k + 1 := by
-        calc (1 : ℕ∞) = 0 + 1 := by simp
-          _ ≤ k + 1 := by gcongr; exact bot_le
-      have h1' : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by
-        exact_mod_cast h1
-      exact hf_succ.of_le h1'
-    have h := partial_fderiv_eq_comp_inr_on_open hΩ hf_C1 p hp
-    rw [hpostL_apply]
-    exact h
-  exact hcomp_Ck.congr heq
+    ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) Ω :=
+  DifferentialGeometry.Analysis.Calculus.contDiffOn_partialFDeriv_of_succ hΩ hf_succ
 
 end PartialFDerivSmoothness
 
@@ -129,76 +70,11 @@ theorem augmentedVectorField_uncurry_contDiff
     {k : ℕ∞} (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E))) :
     ContDiffOn ℝ k (uncurry (augmentedVectorField f))
       (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-  set proj1 : ℝ × (E × (E →L[ℝ] E)) → ℝ × E := fun q => (q.1, q.2.1) with hproj1_def
-  have hproj1_Ck : ContDiffOn ℝ k proj1 (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-    refine ContDiffOn.prodMk ?_ ?_
-    · exact contDiff_fst.contDiffOn
-    · exact (contDiff_fst.comp contDiff_snd).contDiffOn
-  have hmaps1 : MapsTo proj1 (Set.univ : Set (ℝ × (E × (E →L[ℝ] E))))
-      (Set.univ : Set (ℝ × E)) := fun _ _ => mem_univ _
-  have hf_Ck : ContDiffOn ℝ k (uncurry f) (Set.univ : Set (ℝ × E)) := by
-    have h_le : ((k : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by
-      have hk_le : (k : ℕ∞) ≤ k + 1 := le_self_add
-      exact_mod_cast hk_le
-    exact hf_succ.of_le h_le
-  have hcomp1 : ContDiffOn ℝ k (uncurry f ∘ proj1)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hf_Ck.comp hproj1_Ck hmaps1
-  have heq1 : (fun q : ℝ × (E × (E →L[ℝ] E)) => f q.1 q.2.1) = uncurry f ∘ proj1 := by
-    funext q; rfl
-  have hC1 : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) => f q.1 q.2.1)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by rw [heq1]; exact hcomp1
-  have hpartial_Ck := contDiffOn_partial_fderiv_of_succ hf_succ
-  have hA_Ck : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      fderiv ℝ (f q.1) q.2.1) (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-    have hcomp := hpartial_Ck.comp hproj1_Ck hmaps1
-    have heq : (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) ∘ proj1
-        = (fun q : ℝ × (E × (E →L[ℝ] E)) => fderiv ℝ (f q.1) q.2.1) := by
-      funext q; rfl
-    rw [← heq]; exact hcomp
-  have hZ_Ck : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) => q.2.2)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) :=
-    (contDiff_snd.comp contDiff_snd).contDiffOn
-  have hpair_Ck : ContDiffOn ℝ k
-      (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-        ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E)))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hA_Ck.prodMk hZ_Ck
-  have hbilin_smooth : ContDiff ℝ (k : ℕ∞)
-      (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) :=
-    (isBoundedBilinearMap_comp (𝕜 := ℝ) (E := E) (F := E) (G := E)).contDiff
-  have hbilin_Ck : ContDiffOn ℝ k
-      (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2)
-      (Set.univ : Set ((E →L[ℝ] E) × (E →L[ℝ] E))) := hbilin_smooth.contDiffOn
-  have hmaps_pair : MapsTo (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E)))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E))))
-      (Set.univ : Set ((E →L[ℝ] E) × (E →L[ℝ] E))) := fun _ _ => mem_univ _
-  have hC2_pre : ContDiffOn ℝ k
-      ((fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) ∘
-       (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-        ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E))))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) :=
-    hbilin_Ck.comp hpair_Ck hmaps_pair
-  have heq2 : ((fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) ∘
-        (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-         ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E))))
-      = (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-          (fderiv ℝ (f q.1) q.2.1).comp q.2.2) := by
-    funext q; rfl
-  have hC2 : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      (fderiv ℝ (f q.1) q.2.1).comp q.2.2)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by rw [heq2] at hC2_pre; exact hC2_pre
-  have hpair_final : ContDiffOn ℝ k
-      (fun q : ℝ × (E × (E →L[ℝ] E)) => (f q.1 q.2.1, (fderiv ℝ (f q.1) q.2.1).comp q.2.2))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hC1.prodMk hC2
-  have heq_final : (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      (f q.1 q.2.1, (fderiv ℝ (f q.1) q.2.1).comp q.2.2))
-      = uncurry (augmentedVectorField f) := by
-    funext q; rfl
-  rw [heq_final] at hpair_final
-  exact hpair_final
+  have h := contDiffOn_augmentedVectorField (f := f) (k := k) isOpen_univ hf_succ
+  simpa using h
 
 omit [CompleteSpace E] in
-theorem augmentedVectorField_uncurry_continuousOn_of_C1
+theorem augmentedVectorField_uncurry_continuousOn_of_contDiffOn_one
     (hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E))) :
     ContinuousOn (uncurry (augmentedVectorField f))
       (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
@@ -258,7 +134,7 @@ theorem exists_norm_fderiv_le_along_flow_joint
   exact hp_max hmem
 
 omit [CompleteSpace E] in
-theorem exists_lipschitzOnWith_closedBall_of_C1
+theorem exists_lipschitzOnWith_closedBall_of_contDiffOn_one
     (hf : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
     (x₀ : E) (ρ : ℝ) (a b : ℝ) (hab : a ≤ b) :
     ∃ K : ℝ≥0, ∀ t ∈ Icc a b, LipschitzOnWith K (f t) (closedBall x₀ ρ) := by
@@ -288,7 +164,7 @@ theorem exists_lipschitzOnWith_closedBall_of_C1
     let K : ℝ≥0 := ⟨C, norm_nonneg _⟩
     have hK : ∀ t ∈ Icc a b, LipschitzOnWith K (f t) (closedBall x₀ ρ) := by
       intro t ht
-      apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le (𝕜 := ℝ)
+      apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le (𝕜 := ℝ)
         (fun x _ => hdiff t x) ?_ (convex_closedBall x₀ ρ)
       intro x hx
       have hmem : ((t, x) : ℝ × E) ∈ (Icc a b) ×ˢ (closedBall x₀ ρ) :=
@@ -376,17 +252,17 @@ section ProjectionPredicate
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
 structure IsVariationalFlowProjection
-    (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ) (T : ℝ) (ρ : ℝ≥0)
+    (f : ℝ → E → E) (t₀ : ℝ) (x₀ : E) (Φ : E × ℝ → E) (T : ℝ) (ρ : ℝ≥0)
     (Y : E × ℝ → (E →L[ℝ] E)) (k : ℕ∞) : Prop where
   contDiffOn : ContDiffOn ℝ k Y ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T))
   fderiv_eq : ∀ q ∈ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)),
     fderiv ℝ Φ q = (Y q).coprod (timePieceFn f Φ q)
 
 omit [CompleteSpace E] in
-lemma IsVariationalFlowProjection.of_le {hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ}
+lemma IsVariationalFlowProjection.of_le
     {T : ℝ} {ρ : ℝ≥0} {Y : E × ℝ → (E →L[ℝ] E)} {k j : ℕ∞}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y k) (hjk : j ≤ k) :
-    IsVariationalFlowProjection hΦ T ρ Y j := by
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y k) (hjk : j ≤ k) :
+    IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y j := by
   refine
   { contDiffOn := ?_,
     fderiv_eq := hY.fderiv_eq }
@@ -414,7 +290,7 @@ theorem contDiffOn_flow_succ_of_isVariationalFlowProjection
     (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E)))
     (hΦ_Ck : ContDiffOn ℝ k Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)))
     {Y : E × ℝ → (E →L[ℝ] E)}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y k) :
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y k) :
     ContDiffOn ℝ (k + 1) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) :=
   contDiffOn_flow_succ_of_spatial_smooth hΦ hT hT_lt_mid hT_mid_lt_out hM hMT_mid
     hsub hr' hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd hf_succ hΦ_Ck
@@ -435,7 +311,7 @@ theorem contDiffOn_flow_of_isVariationalFlowProjection_seq
     (hf_Ck : ContDiffOn ℝ (k : ℕ∞) (uncurry f) (Set.univ : Set (ℝ × E)))
     (Y_seq : ℕ → E × ℝ → (E →L[ℝ] E))
     (hY_seq : ∀ j : ℕ, j + 1 ≤ k →
-      IsVariationalFlowProjection hΦ T ρ (Y_seq j) (j : ℕ∞)) :
+      IsVariationalFlowProjection f t₀ x₀ Φ T ρ (Y_seq j) (j : ℕ∞)) :
     ContDiffOn ℝ (k : ℕ∞) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   refine contDiffOn_flow_of_spatial_smooth_seq hΦ hT hT_lt_mid hT_mid_lt_out hM hMT_mid hsub hr'
     hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd k hf_Ck Y_seq ?_ ?_
@@ -458,7 +334,7 @@ theorem contDiffOn_flow_of_isVariationalFlowProjection_top
     (k : ℕ) (hk : 1 ≤ k)
     (hf_Ck : ContDiffOn ℝ (k : ℕ∞) (uncurry f) (Set.univ : Set (ℝ × E)))
     {Y : E × ℝ → (E →L[ℝ] E)}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y ((k - 1 : ℕ) : ℕ∞)) :
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y ((k - 1 : ℕ) : ℕ∞)) :
     ContDiffOn ℝ (k : ℕ∞) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   set Y_seq : ℕ → E × ℝ → (E →L[ℝ] E) := fun _ => Y with hY_seq_def
   refine contDiffOn_flow_of_isVariationalFlowProjection_seq hΦ hT hT_lt_mid hT_mid_lt_out hM
@@ -536,7 +412,7 @@ section LevelTwo
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-theorem exists_isLocalFlow_augmentedVectorField_of_C2
+theorem exists_isLocalFlow_augmentedVectorField_of_contDiffOn_two
     (hf_C2 : ContDiffOn ℝ 2 (uncurry f) (Set.univ : Set (ℝ × E)))
     (t₀ : ℝ) (p₀ : E × (E →L[ℝ] E)) :
     ∃ (R : ℝ≥0) (ε : ℝ) (_ : 0 < R) (_ : 0 < ε)
@@ -563,7 +439,7 @@ theorem contDiffOn_flow_of_isLocalFlow_C2_of_isVariationalFlowProjection
     (hA_bd : ∀ x ∈ closedBall x₀ (ρ_out : ℝ), ∀ τ ∈ Icc (t₀ - T_out) (t₀ + T_out),
       ‖fderiv ℝ (f τ) (Φ ⟨x, τ⟩)‖ ≤ M)
     {Y : E × ℝ → (E →L[ℝ] E)}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y 1) :
+    (hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ Y 1) :
     ContDiffOn ℝ 2 Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
     have h_le : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((2 : ℕ∞) : WithTop ℕ∞) := by
@@ -666,7 +542,7 @@ theorem contDiffOn_flow_succ_of_augmentedFlow
     ContDiffOn ℝ (k + 1) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   have hY_Ck : ContDiffOn ℝ k (fromAugmentedFlow aΦ)
       ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := contDiffOn_fromAugmentedFlow haΦ_Ck hmap
-  have hY : IsVariationalFlowProjection hΦ T ρ (fromAugmentedFlow aΦ) k :=
+  have hY : IsVariationalFlowProjection f t₀ x₀ Φ T ρ (fromAugmentedFlow aΦ) k :=
     { contDiffOn := hY_Ck, fderiv_eq := h_fderiv_eq }
   exact contDiffOn_flow_succ_of_isVariationalFlowProjection hΦ hT hT_lt_mid hT_mid_lt_out hM
     hMT_mid hsub hr' hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd hf_succ hΦ_Ck hY
@@ -771,7 +647,7 @@ theorem Z_eq_variationalLinearMapAt
   intro δ
   have h_Z_solution := isVariationalSolutionOn_apply (T := T) (Z := Z) hZ_initial hZ_deriv δ
   have h_var_solution := variationalSolutionFun_isSolution hT hM hMT hA_cont hA_bd δ
-  have h_eq := IsVariationalSolutionOn.unique_Icc hT hA_cont h_Z_solution h_var_solution
+  have h_eq := C1Regularity.unique_Icc hT hA_cont h_Z_solution h_var_solution
   have hZδ_t : Z t δ
       = variationalSolutionFun (f := f) (α := α) (t₀ := t₀) hT hM hMT hA_cont hA_bd δ t :=
     h_eq ht
@@ -859,74 +735,44 @@ theorem exists_uniform_time_containment
     ∃ ρ_c > 0, ∃ T_c > 0, ρ_c ≤ ρ₀ ∧ Icc (t₀ - T_c) (t₀ + T_c) ⊆ Icc tmin tmax ∧
       ∀ x ∈ closedBall x₀ ρ_c, ∀ t ∈ Ioo (t₀ - T_c) (t₀ + T_c),
         Ψ (x, t) ∈ closedBall x₀ ρ_b := by
-  have hcompact : IsCompact (closedBall x₀ ρ₀ ×ˢ Icc tmin tmax) :=
-    (isCompact_closedBall x₀ ρ₀).prod isCompact_Icc
-  have huc : UniformContinuousOn Ψ (closedBall x₀ ρ₀ ×ˢ Icc tmin tmax) :=
-    hcompact.uniformContinuousOn_of_continuous hΨ_cont
-  rw [Metric.uniformContinuousOn_iff] at huc
-  obtain ⟨δ, hδ_pos, hδ⟩ := huc (ρ_b / 2) (by positivity)
-  set ρ_c : ℝ := min ρ₀ (ρ_b / 2) with hρ_c_def
-  have hρ_c_pos : 0 < ρ_c := lt_min hρ₀_pos (by positivity)
-  have hρ_c_le : ρ_c ≤ ρ₀ := min_le_left _ _
-  have hρ_c_le_b : ρ_c ≤ ρ_b / 2 := min_le_right _ _
+  obtain ⟨ρ_c, hρ_c_pos, hρ_c_le, T_c, hT_c_pos, hmaps⟩ :=
+    DifferentialGeometry.Topology.exists_closedBall_time_mapsTo (X := E) (x0 := x₀)
+      (rho0 := ρ₀) (tmin := tmin) (tmax := tmax) (t0 := t₀)
+      hρ₀_pos ht₀ (Psi := Ψ) hΨ_cont hΨ_initial (rho_b := ρ_b) hρ_b_pos
   set d : ℝ := min (t₀ - tmin) (tmax - t₀) with hd_def
   have hd_pos : 0 < d := lt_min (by linarith [ht₀.1]) (by linarith [ht₀.2])
-  set T_c : ℝ := min (δ / 2) (d / 2) with hT_c_def
-  have hT_c_pos : 0 < T_c := lt_min (by linarith) (by linarith)
-  have hT_c_lt_δ : T_c < δ := by
-    calc T_c ≤ δ / 2 := min_le_left _ _
-      _ < δ := by linarith
-  have hsub : Icc (t₀ - T_c) (t₀ + T_c) ⊆ Icc tmin tmax := by
+  set T_c' : ℝ := min T_c d with hT_c'_def
+  have hT_c'_pos : 0 < T_c' := lt_min hT_c_pos hd_pos
+  have hT_c'_le_T : T_c' ≤ T_c := min_le_left _ _
+  have hsub : Icc (t₀ - T_c') (t₀ + T_c') ⊆ Icc tmin tmax := by
     apply Icc_subset_Icc
-    · have hh : d ≤ t₀ - tmin := min_le_left _ _
-      have ht : T_c ≤ d / 2 := min_le_right _ _
+    · have hd_le : d ≤ t₀ - tmin := by
+        rw [hd_def]
+        exact min_le_left _ _
+      have hT_le : T_c' ≤ t₀ - tmin := le_trans (min_le_right _ _) hd_le
       linarith
-    · have hh : d ≤ tmax - t₀ := min_le_right _ _
-      have ht : T_c ≤ d / 2 := min_le_right _ _
+    · have hd_le : d ≤ tmax - t₀ := by
+        rw [hd_def]
+        exact min_le_right _ _
+      have hT_le : T_c' ≤ tmax - t₀ := le_trans (min_le_right _ _) hd_le
       linarith
-  refine ⟨ρ_c, hρ_c_pos, T_c, hT_c_pos, hρ_c_le, hsub, ?_⟩
+  refine ⟨ρ_c, hρ_c_pos, T_c', hT_c'_pos, hρ_c_le, hsub, ?_⟩
   intro x hx t ht
-  have hx₀ : x ∈ closedBall x₀ ρ₀ := closedBall_subset_closedBall hρ_c_le hx
-  have ht_Icc : t ∈ Icc tmin tmax := hsub (Ioo_subset_Icc_self ht)
-  have ht₀_Icc : t₀ ∈ Icc tmin tmax := ⟨le_of_lt ht₀.1, le_of_lt ht₀.2⟩
-  have hmem1 : ((x, t) : E × ℝ) ∈ closedBall x₀ ρ₀ ×ˢ Icc tmin tmax := ⟨hx₀, ht_Icc⟩
-  have hmem2 : ((x, t₀) : E × ℝ) ∈ closedBall x₀ ρ₀ ×ˢ Icc tmin tmax := ⟨hx₀, ht₀_Icc⟩
-  have hdist_xt : dist ((x, t) : E × ℝ) (x, t₀) < δ := by
-    rw [Prod.dist_eq]
-    simp only [dist_self, max_eq_right (dist_nonneg)]
-    rw [Real.dist_eq, abs_lt]
-    exact ⟨by linarith [ht.1, hT_c_lt_δ], by linarith [ht.2, hT_c_lt_δ]⟩
-  have hclose : dist (Ψ (x, t)) (Ψ (x, t₀)) < ρ_b / 2 := hδ _ hmem1 _ hmem2 hdist_xt
-  rw [hΨ_initial x hx₀] at hclose
-  rw [mem_closedBall]
-  have hx_dist : dist x x₀ ≤ ρ_b / 2 := le_trans (mem_closedBall.mp hx) hρ_c_le_b
-  calc dist (Ψ (x, t)) x₀ ≤ dist (Ψ (x, t)) x + dist x x₀ := dist_triangle _ _ _
-    _ ≤ ρ_b / 2 + ρ_b / 2 := add_le_add (le_of_lt hclose) hx_dist
-    _ = ρ_b := by ring
+  have ht1 : t₀ - T_c' < t := ht.1
+  have ht2 : t < t₀ + T_c' := ht.2
+  exact hmaps x hx t (by
+    have ht_abs : |t - t₀| < T_c' := by
+      rw [abs_lt]
+      constructor
+      · linarith
+      · linarith
+    exact lt_of_lt_of_le ht_abs hT_c'_le_T)
 
 end UniformContainment
 
 section OrbitUniqueness
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
-
-omit [CompleteSpace E] in
-theorem orbit_unique_Ioo
-    {a b : ℝ} {y₁ y₂ : ℝ → E} {K : ℝ≥0} {c : E} {ρ : ℝ}
-    (ht₀ : t₀ ∈ Ioo a b)
-    (hLip : ∀ t ∈ Ioo a b, LipschitzOnWith K (f t) (closedBall c ρ))
-    (hy₁ : ∀ t ∈ Ioo a b, HasDerivAt y₁ (f t (y₁ t)) t)
-    (hy₂ : ∀ t ∈ Ioo a b, HasDerivAt y₂ (f t (y₂ t)) t)
-    (hy₁_mem : ∀ t ∈ Ioo a b, y₁ t ∈ closedBall c ρ)
-    (hy₂_mem : ∀ t ∈ Ioo a b, y₂ t ∈ closedBall c ρ)
-    (hinit : y₁ t₀ = y₂ t₀) :
-    EqOn y₁ y₂ (Ioo a b) := by
-  exact ODE_solution_unique_of_mem_Ioo (v := fun t y => f t y)
-    (s := fun _ => closedBall c ρ) (K := K)
-    hLip ht₀
-    (fun t ht => ⟨hy₁ t ht, hy₁_mem t ht⟩)
-    (fun t ht => ⟨hy₂ t ht, hy₂_mem t ht⟩)
-    hinit
 
 omit [CompleteSpace E] in
 theorem augmentedFlow_fst_eq_flow
@@ -980,7 +826,12 @@ theorem augmentedFlow_fst_eq_flow
       change Φ ⟨x, t₀⟩ = x
       exact hΦ.apply_initial x hx
     rw [h1, h2]
-  exact orbit_unique_Ioo ht₀ hLip hy₁_deriv hy₂_deriv hy₁_mem hy₂_mem hinit
+  exact ODE_solution_unique_of_mem_Ioo (v := fun t y => f t y)
+    (s := fun _ => closedBall c ρ_b) (K := K)
+    hLip ht₀
+    (fun t ht => ⟨hy₁_deriv t ht, hy₁_mem t ht⟩)
+    (fun t ht => ⟨hy₂_deriv t ht, hy₂_mem t ht⟩)
+    hinit
 
 end OrbitUniqueness
 
@@ -989,7 +840,7 @@ section VariationalLinearMapCongr
 variable {f : ℝ → E → E} {α₁ α₂ : ℝ → E} {t₀ : ℝ}
 
 omit [CompleteSpace E] in
-theorem IsVariationalSolutionOn.congr_central
+theorem HigherRegularity.Variational.congr_central
     {T : ℝ} {δ : E} {y : ℝ → E}
     (hαeq : EqOn α₁ α₂ (Icc (t₀ - T) (t₀ + T)))
     (hy : IsVariationalSolutionOn f α₁ δ t₀ y (Icc (t₀ - T) (t₀ + T))) :
@@ -1015,8 +866,8 @@ theorem variationalLinearMapAt_congr_central
   have h₂ := variationalSolutionFun_isSolution hT hM hMT hA_cont₂ hA_bd₂ δ
   have h₁' : IsVariationalSolutionOn f α₂ δ t₀
       (variationalSolutionFun hT hM hMT hA_cont₁ hA_bd₁ δ) (Icc (t₀ - T) (t₀ + T)) :=
-    IsVariationalSolutionOn.congr_central hαeq h₁
-  have h_eq := IsVariationalSolutionOn.unique_Icc hT hA_cont₂ h₁' h₂
+    HigherRegularity.Variational.congr_central hαeq h₁
+  have h_eq := C1Regularity.unique_Icc hT hA_cont₂ h₁' h₂
   rw [variationalLinearMapAt_apply, variationalLinearMapAt_apply]
   exact h_eq ht
 
@@ -1236,7 +1087,7 @@ section C1
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-theorem exists_contDiffOn_flow_C1 [FiniteDimensional ℝ E]
+theorem exists_contDiffOn_flow_of_contDiffOn_one [FiniteDimensional ℝ E]
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
     (ht₀ : t₀ ∈ Ioo tmin tmax) (hr_pos : 0 < (r : ℝ)) :
@@ -1468,7 +1319,7 @@ private theorem exists_contDiffOn_flow_succ_driver
   have hsubO' : Ioo (t₀ - T_mid) (t₀ + T_mid) ⊆ Icc tmin' tmax' := by
     intro s hs
     exact hsub_c1 (Icc_subset_Icc (by linarith) (by linarith) (Ioo_subset_Icc_self hs))
-  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_closedBall_of_C1 hf_C1 x₀ (r : ℝ)
+  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_closedBall_of_contDiffOn_one hf_C1 x₀ (r : ℝ)
     (t₀ - T_out) (t₀ + T_out) (by linarith)
   have hLip : ∀ t ∈ Ioo (t₀ - T_mid) (t₀ + T_mid),
       LipschitzOnWith K (f t) (closedBall x₀ (r : ℝ)) := by
@@ -1529,7 +1380,7 @@ private def flowCkPred (n : ℕ) : Prop :=
 private theorem flowCkPred_base : flowCkPred.{u} 1 := by
   intro E' _ _ _ _ g t₀ x₀ r tmin tmax Ψ hΨ hg ht₀ hr
   have hg1 : ContDiffOn ℝ 1 (uncurry g) (Set.univ : Set (ℝ × E')) := by simpa using hg
-  exact exists_contDiffOn_flow_C1 hΨ hg1 ht₀ hr
+  exact exists_contDiffOn_flow_of_contDiffOn_one hΨ hg1 ht₀ hr
 
 private theorem flowCkPred_step {n : ℕ} (hn : 1 ≤ n) (IH : flowCkPred.{u} n) :
     flowCkPred.{u} (n + 1) := by
@@ -1583,7 +1434,7 @@ theorem exists_contDiffOn_flow_Cnat
     ∃ U : Set (E × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ (n : ℕ∞) Φ U :=
   flowCkPred_all n hn hΦ hf ht₀ hr
 
-theorem exists_contDiffOn_flow_C2
+theorem exists_contDiffOn_flow_of_contDiffOn_two
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ 2 (uncurry f) (Set.univ : Set (ℝ × E)))
     (ht₀ : t₀ ∈ Ioo tmin tmax) (hr : 0 < (r : ℝ)) :

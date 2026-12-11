@@ -1,15 +1,19 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+
+public section
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
 
-private theorem exists_radial_shortening {v : H} {R e : ℝ}
+theorem exists_radial_shortening {v : H} {R e : ℝ}
     (hR : 0 ≤ R) (he : 0 ≤ e) (hv : ‖v‖ ≤ R + e) :
     ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ ‖t • v‖ ≤ R ∧ ‖v - t • v‖ ≤ e := by
   by_cases hi : ‖v‖ ≤ R
@@ -78,4 +82,4 @@ theorem hausdorffDist_truncated_range_le {E : Type*}
     rw [dist_comm (x + T (t • v)) y] at hh
     linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

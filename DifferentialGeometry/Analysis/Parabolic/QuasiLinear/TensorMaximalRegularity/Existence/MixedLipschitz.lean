@@ -1,12 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.LocallyLipschitzTruncation
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.TimeSupremumTrace
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.Estimates
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.MixedNorm
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.Estimates
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.TimeSupremumTrace
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.MixedNorm
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -16,13 +16,9 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral (tensorResolventL2_isCompactOperator)
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,27 +52,23 @@ theorem nemytskiiExistenceTime_pos (C₁ C₂ : ℝ≥0) {D : ℝ} (hD : 0 ≤ D
   · have hR := nemytskiiForcingRadius_pos C₁
     positivity
 
-theorem nemytskiiExistenceTime_le_one (C₁ C₂ : ℝ≥0) (D : ℝ) :
-    nemytskiiExistenceTime C₁ C₂ D ≤ 1 :=
-  min_le_left _ _
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskii_time_mixed_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun) {C₁ C₂ : ℝ≥0}
-    (hsingle : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+    (hsingle : ∀ (u u' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖Nfun u - Nfun u'‖ ≤
-        (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₁ : ℝ) * max ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-                       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                       ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖
           * ‖u - u'‖ +
-        (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₂ : ℝ) * ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
     {T : ℝ} (R : ℝ) (hR : 0 ≤ R)
-    (f f' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
+    (f f' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
     (hfR : ∀ᵐ t ∂(timeMeasure T),
       ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) f) t‖ ≤ R)
@@ -91,6 +83,7 @@ theorem nemytskii_time_mixed_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
         (C₂ : ℝ) *
           ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')‖ := by
+  have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 := by linarith only []
   have hNf := nemytskii_coeFn (I := I) (M := M) hLip f
   have hNf' := nemytskii_coeFn (I := I) (M := M) hLip f'
   have hsub := Lp.coeFn_sub
@@ -98,27 +91,27 @@ theorem nemytskii_time_mixed_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
   have hsubff' := Lp.coeFn_sub f f'
   have hinclf :
       ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) f) =ᵐ[timeMeasure T]
-        fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)).coeFn_compLpL
+          ha12 f) =ᵐ[timeMeasure T]
+        fun t => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ha12 (f t) :=
+    (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      ha12).coeFn_compLpL
       (p := 2) (μ := timeMeasure T) f
   have hinclf' :
       ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) f') =ᵐ[timeMeasure T]
-        fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f' t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)).coeFn_compLpL
+          ha12 f') =ᵐ[timeMeasure T]
+        fun t => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ha12 (f' t) :=
+    (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      ha12).coeFn_compLpL
       (p := 2) (μ := timeMeasure T) f'
   have hincldiff :
       ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')) =ᵐ[timeMeasure T]
-        fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((f - f') t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)).coeFn_compLpL
+          ha12 (f - f')) =ᵐ[timeMeasure T]
+        fun t => Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+          ha12 ((f - f') t) :=
+    (Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+      ha12).coeFn_compLpL
       (p := 2) (μ := timeMeasure T) (f - f')
   have hbound : ∀ᵐ t ∂(timeMeasure T),
       ‖(nemytskii (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
@@ -128,24 +121,24 @@ theorem nemytskii_time_mixed_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
         (C₁ : ℝ) * R * ‖(f - f') t‖ +
           (C₂ : ℝ) *
             ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')) t‖ := by
+                ha12 (f - f')) t‖ := by
     filter_upwards [hsub, hNf, hNf', hsubff', hfR, hf'R, hinclf, hinclf', hincldiff]
       with t ht htf htf' htsubff' htfR htf'R htinclf htinclf' htincldiff
     rw [ht, Pi.sub_apply, htf, htf']
     have hsg := hsingle (f t) (f' t)
     have hmax_le :
-        max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                  (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f t)‖
-               ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                  (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f' t)‖ ≤ R := by
+        max ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                  ha12 (f t)‖
+               ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                  ha12 (f' t)‖ ≤ R := by
       refine max_le ?_ ?_
       · rw [← htinclf]; exact htfR
       · rw [← htinclf']; exact htf'R
     have hstep1 :
-        (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f t)‖
-                       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f' t)‖
+        (C₁ : ℝ) * max ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                          ha12 (f t)‖
+                       ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                          ha12 (f' t)‖
             * ‖(f t) - (f' t)‖ ≤ (C₁ : ℝ) * R * ‖(f t) - (f' t)‖ := by
       have hnn : (0 : ℝ) ≤ ‖(f t) - (f' t)‖ := norm_nonneg _
       have hmul : (C₁ : ℝ) * max _ _ ≤ (C₁ : ℝ) * R :=
@@ -154,22 +147,22 @@ theorem nemytskii_time_mixed_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     have hff'eq : ‖(f t) - (f' t)‖ = ‖(f - f') t‖ := by
       rw [htsubff', Pi.sub_apply]
     have hstep2 :
-        (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((f t) - (f' t))‖
+        (C₂ : ℝ) * ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                      ha12 ((f t) - (f' t))‖
           = (C₂ : ℝ) * ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')) t‖ := by
+                ha12 (f - f')) t‖ := by
       rw [htincldiff, htsubff', Pi.sub_apply]
     calc ‖Nfun (f t) - Nfun (f' t)‖
-        ≤ (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                            (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f t)‖
-                         ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                            (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f' t)‖
+        ≤ (C₁ : ℝ) * max ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                            ha12 (f t)‖
+                         ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                            ha12 (f' t)‖
             * ‖(f t) - (f' t)‖ +
-          (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                        (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((f t) - (f' t))‖ := hsg
+          (C₂ : ℝ) * ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                        ha12 ((f t) - (f' t))‖ := hsg
       _ ≤ (C₁ : ℝ) * R * ‖(f - f') t‖ +
             (C₂ : ℝ) * ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')) t‖ := by
+                ha12 (f - f')) t‖ := by
           refine add_le_add ?_ (le_of_eq hstep2)
           rw [← hff'eq]
           exact hstep1
@@ -180,62 +173,63 @@ theorem nemytskii_time_mixed_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
         (a := (a : ℝ)) (T := T) hLip f')
     (f - f')
     (timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f'))
+      ha12 (f - f'))
     (mul_nonneg C₁.coe_nonneg hR) C₂.coe_nonneg hbound
 
 def nemytskiiMixedForcingMap (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun)
     {T : ℝ} (hT : 0 < T) :
-    timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
+    timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
   fun F => nemytskii (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
     (a := (a : ℝ)) (T := T) hLip
     (maximalRegularityDuhamelSolutionField (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (T := T) (a : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F)
+      (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem nemytskiiMixedForcingMap_apply (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun)
     {T : ℝ} (hT : 0 < T)
-    (F : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) :
+    (F : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T) :
     nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT F =
       nemytskii (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (a := (a : ℝ)) (T := T) hLip
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           (T := T) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F) :=
+          (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) F) :=
   rfl
 
 omit [BoundarylessManifold I M] in
 theorem nemytskiiMixedForcingMap_dist_le (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun) {C₁ C₂ : ℝ≥0}
-    (hsingle : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+    (hsingle : ∀ (u u' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖Nfun u - Nfun u'‖ ≤
-        (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₁ : ℝ) * max ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-                       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                       ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖
           * ‖u - u'‖ +
-        (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₂ : ℝ) * ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
     {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
     {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (F F' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
+    (F F' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (hF : ‖F‖ ≤ ρ) (hF' : ‖F'‖ ≤ ρ) :
     ‖nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT F -
         nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT F'‖ ≤
       ((C₁ : ℝ) * (Real.sqrt (1 + T)) * ρ * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T)) * ‖F - F'‖ := by
+  have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 := by linarith only []
   classical
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-  set z : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) := 0 with hz
+  set z : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) := 0 with hz
   set fF := maximalRegularityDuhamelSolutionField (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
     (T := T) (a : ℝ) hT z F with hfF
   set fF' := maximalRegularityDuhamelSolutionField (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
@@ -246,7 +240,7 @@ theorem nemytskiiMixedForcingMap_dist_le (g₀ : SmoothRiemannianMetric I M) (a 
   have hRnn : 0 ≤ R := mul_nonneg hsqrtnn hρ
   have hfR : ∀ᵐ t ∂(timeMeasure T),
       ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) fF) t‖ ≤ R := by
+          ha12 fF) t‖ ≤ R := by
     filter_upwards [maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
       (I := I) (M := M) (g₀ := g₀) hT F] with t ht
     refine le_trans ht ?_
@@ -254,7 +248,7 @@ theorem nemytskiiMixedForcingMap_dist_le (g₀ : SmoothRiemannianMetric I M) (a 
     exact mul_le_mul_of_nonneg_left hF hsqrtnn
   have hf'R : ∀ᵐ t ∂(timeMeasure T),
       ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) fF') t‖ ≤ R := by
+          ha12 fF') t‖ ≤ R := by
     filter_upwards [maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
       (I := I) (M := M) (g₀ := g₀) hT F'] with t ht
     refine le_trans ht ?_
@@ -265,7 +259,7 @@ theorem nemytskiiMixedForcingMap_dist_le (g₀ : SmoothRiemannianMetric I M) (a 
       hT z F F'
   have hincl_dist :
       ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (fF - fF')‖ ≤
+          ha12 (fF - fF')‖ ≤
         2 * Real.sqrt T * ‖F - F'‖ := by
     rw [map_sub, timeL2Inclusion_maximalRegularityDuhamelSolutionField (I := I) (M := M) hT hT1 z F,
       timeL2Inclusion_maximalRegularityDuhamelSolutionField (I := I) (M := M) hT hT1 z F']
@@ -282,7 +276,7 @@ theorem nemytskiiMixedForcingMap_dist_le (g₀ : SmoothRiemannianMetric I M) (a 
         rw [nemytskiiMixedForcingMap_apply, nemytskiiMixedForcingMap_apply]
     _ ≤ (C₁ : ℝ) * R * ‖fF - fF'‖ +
           (C₂ : ℝ) * ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (fF - fF')‖ := hmain
+              ha12 (fF - fF')‖ := hmain
     _ ≤ (C₁ : ℝ) * R * ((1 + T) * ‖F - F'‖) +
           (C₂ : ℝ) * (2 * Real.sqrt T * ‖F - F'‖) := by
         refine add_le_add ?_ ?_
@@ -295,19 +289,19 @@ theorem nemytskiiMixedForcingMap_dist_le (g₀ : SmoothRiemannianMetric I M) (a 
 omit [BoundarylessManifold I M] in
 private theorem norm_nemytskiiMixedForcingMap_zero_le (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     {L : ℝ≥0}
-    {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
+    {Nfun : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)}
     (hLip : LipschitzWith L Nfun)
     {T : ℝ} (hT : 0 < T) :
     ‖nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT
-        (0 : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)‖ ≤
-      Real.sqrt T * ‖Nfun (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ := by
+        (0 : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)‖ ≤
+      Real.sqrt T * ‖Nfun (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ := by
   rw [nemytskiiMixedForcingMap_apply,
     maximalRegularityDuhamelSolutionField_zero_zero (I := I) (M := M) (g₀ := g₀) hT]
   refine timeL2_norm_le_of_ae_bound _ (norm_nonneg _) ?_
   have hcoe := nemytskii_coeFn (I := I) (M := M) hLip
-    (0 : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
-  have hzero := Lp.coeFn_zero (E := TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
+    (0 : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T)
+  have hzero := Lp.coeFn_zero (E := Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
     (p := 2) (μ := timeMeasure T)
   filter_upwards [hcoe, hzero] with t ht htz
   rw [ht, htz, Pi.zero_apply]
@@ -315,58 +309,54 @@ private theorem norm_nemytskiiMixedForcingMap_zero_le (g₀ : SmoothRiemannianMe
 omit [BoundarylessManifold I M] in
 private theorem nemytskii_solution_const
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    (Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+    (Nfun : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
     (hLip : LipschitzWith L Nfun)
     (C₁ C₂ : ℝ≥0) (D : ℝ) (hD : 0 ≤ D)
-    (hzero : ‖Nfun (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ ≤ D)
-    (hsingle : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+    (hzero : ‖Nfun (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ ≤ D)
+    (hsingle : ∀ (u u' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖Nfun u - Nfun u'‖ ≤
-        (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₁ : ℝ) * max ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-                       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                       ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖
           * ‖u - u'‖ +
-        (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₂ : ℝ) * ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖) :
     ∃ T₀ : ℝ,
       T₀ = min 1 (min (1 / (64 * ((C₂ : ℝ) + 1) ^ 2))
         ((1 / (16 * ((C₁ : ℝ) + 1)) / (2 * (D + 1))) ^ 2)) ∧
       0 < T₀ ∧ ∀ {T : ℝ} (hT : 0 < T) (_hTT₀ : T ≤ T₀) (_hT1 : T ≤ 1),
       ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
-        (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
+        (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
         u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-            (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
+            (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
           gforce =ᵐ[timeMeasure T]
             (fun t => Nfun (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                 (g := g₀) (r := 0) (s := 2) (T := T) (a : ℝ) hT
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)) ∧
+                (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)) ∧
           timeH1.trace0 _ T u = 0 ∧
           timeH1.timeDeriv _ T u =
             timeScaleLaplacian (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (T := T) (a : ℝ)
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                   (g := g₀) (r := 0) (s := 2) (T := T) (a : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce) + gforce ∧
+                  (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce) + gforce ∧
           ‖gforce‖ ≤ 1 / (16 * ((C₁ : ℝ) + 1)) := by
   classical
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-  set M₀ := ‖Nfun (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ with hM₀def
+  set M₀ := ‖Nfun (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ with hM₀def
   have hM₀ : 0 ≤ M₀ := norm_nonneg _
-  have hM₀D : M₀ ≤ D := by simpa only [hM₀def] using hzero
-  have hD1pos : 0 < D + 1 := by linarith
+  have hM₀D : M₀ ≤ D := hzero
+  have hD1pos : 0 < D + 1 := add_pos_of_nonneg_of_pos hD zero_lt_one
   set ρ : ℝ := 1 / (16 * ((C₁ : ℝ) + 1)) with hρdef
   have hC₁p : (0 : ℝ) < 16 * ((C₁ : ℝ) + 1) := by positivity
-  have hρpos : 0 < ρ := by rw [hρdef]; positivity
+  have hρpos : 0 < ρ := one_div_pos.mpr hC₁p
   set T₀ : ℝ := min 1 (min (1 / (64 * ((C₂ : ℝ) + 1) ^ 2))
     ((ρ / (2 * (D + 1))) ^ 2)) with hT₀def
-  have hT₀pos : 0 < T₀ := by
-    refine lt_min one_pos (lt_min ?_ ?_)
-    · positivity
-    · have : 0 < ρ / (2 * (D + 1)) := by positivity
-      positivity
+  have hT₀pos : 0 < T₀ := nemytskiiExistenceTime_pos C₁ C₂ hD
   refine ⟨T₀, ?_, hT₀pos, ?_⟩
-  · rw [hT₀def, hρdef]
+  · rfl
   intro T hT hTT₀ hT1
   have hT_le1 : T ≤ 1 := hT1
   have hT_lo : T ≤ 1 / (64 * ((C₂ : ℝ) + 1) ^ 2) :=
@@ -376,27 +366,27 @@ private theorem nemytskii_solution_const
   set Λ : ℝ := (C₁ : ℝ) * (Real.sqrt (1 + T)) * ρ * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T) with
     hΛdef
   have hΛnn : 0 ≤ Λ := by
-    rw [hΛdef]; have : (0:ℝ) ≤ 1 + T := by linarith
+    rw [hΛdef]; have : (0:ℝ) ≤ 1 + T := by linarith only [hT]
     positivity
-  have h1T : (1 : ℝ) + T ≤ 2 := by linarith
+  have h1T : (1 : ℝ) + T ≤ 2 := by linarith only [hT1]
   have hsqrt1T_le : Real.sqrt (1 + T) ≤ 1 + T := by
-    have h1le : (1 : ℝ) ≤ 1 + T := by linarith
+    have h1le : (1 : ℝ) ≤ 1 + T := by linarith only [hT]
     calc Real.sqrt (1 + T) ≤ Real.sqrt ((1 + T) ^ 2) :=
-          Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (1 + T)])
-      _ = 1 + T := Real.sqrt_sq (by linarith)
+          Real.sqrt_le_sqrt (by nlinarith only [h1le])
+      _ = 1 + T := Real.sqrt_sq (by linarith only [hT])
   have harm1 : (C₁ : ℝ) * (Real.sqrt (1 + T)) * ρ * (1 + T) ≤ 1 / 4 := by
     have hle : (C₁ : ℝ) * (Real.sqrt (1 + T)) * ρ * (1 + T) ≤ (C₁ : ℝ) * 2 * ρ * 2 := by
       have hc1 : (0:ℝ) ≤ (C₁:ℝ) := C₁.coe_nonneg
-      have h0 : (0:ℝ) ≤ 1 + T := by linarith
+      have h0 : (0:ℝ) ≤ 1 + T := by linarith only [hT]
       have hsqrt2 : Real.sqrt (1 + T) ≤ 2 := le_trans hsqrt1T_le h1T
-      gcongr
+      exact mul_le_mul
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hsqrt2 hc1) hρpos.le)
+        h1T h0 (by positivity)
     refine le_trans hle ?_
     rw [hρdef]
-    rw [show (C₁ : ℝ) * 2 * (1 / (16 * ((C₁ : ℝ) + 1))) * 2 =
-        (C₁ : ℝ) / ((C₁ : ℝ) + 1) * (4 / 16) by field_simp; ring]
-    have hfrac : (C₁ : ℝ) / ((C₁ : ℝ) + 1) ≤ 1 := by
-      rw [div_le_one (by positivity)]; linarith [C₁.coe_nonneg]
-    nlinarith [hfrac, div_nonneg C₁.coe_nonneg (by positivity : (0:ℝ) ≤ (C₁:ℝ)+1)]
+    calc (C₁ : ℝ) * 2 * (1 / (16 * ((C₁ : ℝ) + 1))) * 2
+        = (4 * (C₁ : ℝ)) / (16 * ((C₁ : ℝ) + 1)) := by ring
+      _ ≤ 1 / 4 := (div_le_iff₀ (by positivity)).mpr (by linarith only [])
   have hsqrtT : Real.sqrt T ≤ 1 / (8 * ((C₂ : ℝ) + 1)) := by
     rw [show (1 : ℝ) / (8 * ((C₂ : ℝ) + 1)) =
         Real.sqrt ((1 / (8 * ((C₂ : ℝ) + 1))) ^ 2) from (Real.sqrt_sq (by positivity)).symm]
@@ -408,29 +398,21 @@ private theorem nemytskii_solution_const
         = 2 * (C₂ : ℝ) * Real.sqrt T := by ring
       _ ≤ 2 * (C₂ : ℝ) * (1 / (8 * ((C₂ : ℝ) + 1))) := by
           apply mul_le_mul_of_nonneg_left hsqrtT (by positivity)
-      _ = (C₂ : ℝ) / ((C₂ : ℝ) + 1) * (1 / 4) := by
-          have hne : ((C₂ : ℝ) + 1) ≠ 0 := by positivity
-          field_simp
-          ring
-      _ ≤ 1 / 4 := by
-          have hfrac : (C₂ : ℝ) / ((C₂ : ℝ) + 1) ≤ 1 := by
-            rw [div_le_one (by positivity)]; linarith
-          nlinarith [hfrac, div_nonneg hc2 (by positivity : (0:ℝ) ≤ (C₂:ℝ)+1)]
-  have hΛ_le : Λ ≤ 1 / 2 := by rw [hΛdef]; linarith
-  have hΛ_lt : Λ < 1 := by linarith
+      _ = (2 * (C₂ : ℝ)) / (8 * ((C₂ : ℝ) + 1)) := by ring
+      _ ≤ 1 / 4 := (div_le_iff₀ (by positivity)).mpr (by linarith only [])
+  have hΛ_le : Λ ≤ 1 / 2 := by rw [hΛdef]; linarith only [harm1, harm2]
+  have hΛ_lt : Λ < 1 := lt_of_le_of_lt hΛ_le (by norm_num)
   set Ψ := nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT
     with hΨdef
-  set z₀ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := 0 with hz₀
+  set z₀ : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := 0 with hz₀
   set ρt := recenteredBallRetraction (z₀) ρ with hρtdef
-  set Ψ' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
-      timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := fun F => Ψ (ρt F) with hΨ'def
-  have hΨ_ball : ∀ (F F' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
+  set Ψ' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
+      timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := fun F => Ψ (ρt F) with hΨ'def
+  have hΨ_ball : ∀ (F F' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
       ‖F‖ ≤ ρ → ‖F'‖ ≤ ρ → ‖Ψ F - Ψ F'‖ ≤ Λ * ‖F - F'‖ := by
     intro F F' hF hF'
-    have h := nemytskiiMixedForcingMap_dist_le (I := I) (M := M) g₀ a hLip hsingle
+    exact nemytskiiMixedForcingMap_dist_le (I := I) (M := M) g₀ a hLip hsingle
       hT hT1 hρpos.le F F' hF hF'
-    rw [hΛdef]
-    exact h
   have hρt_mem : ∀ F, ρt F ∈ Metric.closedBall z₀ ρ := fun F =>
     recenteredBallRetraction_mapsTo (X := _) hρpos.le z₀ (Set.mem_univ F)
   have hρt_norm : ∀ F, ‖ρt F‖ ≤ ρ := by
@@ -440,7 +422,7 @@ private theorem nemytskii_solution_const
     exact this
   have hρt_lip : LipschitzWith 1 ρt :=
     recenteredBallRetraction_lipschitzWith_one hρpos.le z₀
-  have hΨ'_lip : ∀ (F F' : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
+  have hΨ'_lip : ∀ (F F' : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
       ‖Ψ' F - Ψ' F'‖ ≤ Λ * ‖F - F'‖ := by
     intro F F'
     have hbase := hΨ_ball (ρt F) (ρt F') (hρt_norm F) (hρt_norm F')
@@ -453,15 +435,14 @@ private theorem nemytskii_solution_const
   have hcontr : ContractingWith Λ.toNNReal Ψ' := by
     refine ⟨?_, ?_⟩
     · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hΛnn]
-      simpa using hΛ_lt
+      exact hΛ_lt
     · refine LipschitzWith.of_dist_le_mul (fun F F' => ?_)
       rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ hΛnn]
       exact hΨ'_lip F F'
   set Fstar := ContractingWith.fixedPoint Ψ' hcontr with hFstar_def
   have hFstar_fix : Ψ' Fstar = Fstar := ContractingWith.fixedPoint_isFixedPt hcontr
-  have hΨ0 : ‖Ψ z₀‖ ≤ Real.sqrt T * M₀ := by
-    rw [hΨdef, hz₀, hM₀def]
-    exact norm_nemytskiiMixedForcingMap_zero_le (I := I) (M := M) g₀ a hLip hT
+  have hΨ0 : ‖Ψ z₀‖ ≤ Real.sqrt T * M₀ :=
+    norm_nemytskiiMixedForcingMap_zero_le (I := I) (M := M) g₀ a hLip hT
   have hsqrtTM : Real.sqrt T * M₀ ≤ ρ / 2 := by
     have hsqrtT_le : Real.sqrt T ≤ ρ / (2 * (D + 1)) := by
       rw [show ρ / (2 * (D + 1)) = Real.sqrt ((ρ / (2 * (D + 1))) ^ 2) from
@@ -470,10 +451,9 @@ private theorem nemytskii_solution_const
     calc Real.sqrt T * M₀ ≤ (ρ / (2 * (D + 1))) * M₀ :=
           mul_le_mul_of_nonneg_right hsqrtT_le hM₀
       _ ≤ (ρ / (2 * (D + 1))) * (D + 1) := by
-          exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+          exact mul_le_mul_of_nonneg_left (by linarith only [hM₀D]) (by positivity)
       _ = ρ / 2 := by
-          have hne : (D + 1) ≠ 0 := ne_of_gt hD1pos
-          field_simp
+          rw [div_mul_eq_mul_div, mul_div_mul_right _ _ (ne_of_gt hD1pos)]
   have hz₀norm : ‖z₀‖ = 0 := by rw [hz₀, norm_zero]
   have hΨ_stay : ∀ G, ‖G‖ ≤ ρ → ‖Ψ G‖ ≤ ρ := by
     intro G hG
@@ -495,15 +475,13 @@ private theorem nemytskii_solution_const
   have hρt_Fstar : ρt Fstar = Fstar :=
     recenteredBallRetraction_eq_self_of_mem (by
       rw [Metric.mem_closedBall, hz₀, dist_zero_right]; exact hFstar_mem)
-  have hΨFstar : Ψ Fstar = Fstar := by
-    have hstep : Ψ' Fstar = Ψ Fstar := by simp only [hΨ'def, hρt_Fstar]
-    rw [← hstep]; exact hFstar_fix
+  have hΨFstar : Ψ Fstar = Fstar :=
+    (congrArg Ψ hρt_Fstar).symm.trans hFstar_fix
   set field := maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-    (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar with hfielddef
-  have hforce_eq : Fstar = nemytskii (I := I) (M := M) hLip field := by
-    rw [← hΨFstar, hΨdef, nemytskiiMixedForcingMap_apply]
+    (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar with hfielddef
+  have hforce_eq : Fstar = nemytskii (I := I) (M := M) hLip field := hΨFstar.symm
   refine ⟨maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar, Fstar, rfl, ?_, ?_, ?_, ?_⟩
+      (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar, Fstar, rfl, ?_, ?_, ?_, ?_⟩
   · have hcoe := nemytskii_coeFn (I := I) (M := M) hLip field
     have hforce_ae : ⇑Fstar =ᵐ[timeMeasure T]
         ⇑(nemytskii (I := I) (M := M) hLip field) := by
@@ -511,90 +489,90 @@ private theorem nemytskii_solution_const
     refine hforce_ae.trans ?_
     exact hcoe
   · rw [maximalRegularityDuhamelMap_trace0 (I := I) (M := M) (a := (a : ℝ)) (T := T) hT
-      (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar, map_zero]
+      (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar, map_zero]
   · rw [maximalRegularityDuhamelMap_timeDeriv_eq (I := I) (M := M) (h_compact := h_compact)
-      (a := (a : ℝ)) (T := T) hT (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar]
+      (a := (a : ℝ)) (T := T) hT (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) Fstar]
   · exact hFstar_mem
 
 omit [BoundarylessManifold I M] in
 theorem quasilinear_strong_existence_of_time_le_mixed_lipschitz_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    (Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+    (Nfun : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
     (hLip : LipschitzWith L Nfun)
     (C₁ C₂ : ℝ≥0) (D : ℝ) (hD : 0 ≤ D)
-    (hzero : ‖Nfun (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ ≤ D)
-    (hsingle : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+    (hzero : ‖Nfun (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ ≤ D)
+    (hsingle : ∀ (u u' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖Nfun u - Nfun u'‖ ≤
-        (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₁ : ℝ) * max ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-                       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                       ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖
           * ‖u - u'‖ +
-        (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₂ : ℝ) * ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
     {T : ℝ} (hT : 0 < T)
     (hTsmall : T ≤ nemytskiiExistenceTime C₁ C₂ D) :
     ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
-      (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
+      (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
       u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
+          (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
         gforce =ᵐ[timeMeasure T]
           (fun t => Nfun (maximalRegularityDuhamelSolutionField (I := I) (M := M)
               (g := g₀) (r := 0) (s := 2) (T := T) (a : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)) ∧
+              (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)) ∧
         timeH1.trace0 _ T u = 0 ∧
         timeH1.timeDeriv _ T u =
           timeScaleLaplacian (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
             (T := T) (a : ℝ)
               (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                 (g := g₀) (r := 0) (s := 2) (T := T) (a : ℝ) hT
-                (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce) + gforce ∧
+                (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce) + gforce ∧
         ‖gforce‖ ≤ 1 / (16 * ((C₁ : ℝ) + 1)) := by
   obtain ⟨T₀, hT₀eq, _, hsol⟩ :=
     nemytskii_solution_const (I := I) (M := M) g₀ a Nfun hLip C₁ C₂ D hD hzero hsingle
   have hTT₀ : T ≤ T₀ := by
     rw [hT₀eq]
     simpa only [nemytskiiExistenceTime, nemytskiiForcingRadius] using hTsmall
-  exact hsol hT hTT₀ (hTsmall.trans (nemytskiiExistenceTime_le_one C₁ C₂ D))
+  exact hsol hT hTT₀ (hTsmall.trans (min_le_left _ _))
 
 omit [BoundarylessManifold I M] in
 theorem quasilinear_strong_existence_of_mixed_lipschitz
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
-    (Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
-      TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
+    (Nfun : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →
+      Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
     (hLip : LipschitzWith L Nfun)
-    (hmix : ∃ C₁ C₂ : ℝ≥0, ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
+    (hmix : ∃ C₁ C₂ : ℝ≥0, ∀ (u u' : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
       ‖Nfun u - Nfun u'‖ ≤
-        (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₁ : ℝ) * max ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-                       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+                       ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                           (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖
           * ‖u - u'‖ +
-        (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
+        (C₂ : ℝ) * ‖Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖) :
     ∃ T₀ : ℝ, 0 < T₀ ∧ T₀ ≤ 1 ∧
       ∀ {T : ℝ} (hT : 0 < T), T ≤ T₀ →
         ∃ (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
-          (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
+          (gforce : timeL2 (Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T),
           u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
-              (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
+              (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce ∧
             gforce =ᵐ[timeMeasure T]
               (fun t => Nfun (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                   (g := g₀) (r := 0) (s := 2) (T := T) (a : ℝ) hT
-                  (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)) ∧
+                  (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)) ∧
             timeH1.trace0 _ T u = 0 ∧
             timeH1.timeDeriv _ T u =
               timeScaleLaplacian (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                 (T := T) (a : ℝ)
                   (maximalRegularityDuhamelSolutionField (I := I) (M := M)
                     (g := g₀) (r := 0) (s := 2) (T := T) (a : ℝ) hT
-                    (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce) + gforce := by
+                    (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce) + gforce := by
   obtain ⟨C₁, C₂, hsingle⟩ := hmix
-  let D := ‖Nfun (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖
+  let D := ‖Nfun (0 : Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖
   refine ⟨nemytskiiExistenceTime C₁ C₂ D,
     nemytskiiExistenceTime_pos C₁ C₂ (norm_nonneg _),
-    nemytskiiExistenceTime_le_one C₁ C₂ D, ?_⟩
+    min_le_left _ _, ?_⟩
   intro T hT hTsmall
   obtain ⟨u, gforce, hu, hforce, htrace, hderiv, _⟩ :=
     quasilinear_strong_existence_of_time_le_mixed_lipschitz_bound (I := I) (M := M)

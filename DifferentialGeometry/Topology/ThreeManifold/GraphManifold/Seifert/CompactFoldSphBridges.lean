@@ -1,56 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBridge
+module
 
-/-!
-# Profile and bridges of the spherical compact fold
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
+public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
-Lane CF-S, tier 2, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §3). The moduli are linear in the profile functions
-`sphCanon j = tan ((dⱼ - rⱼ)/2)` with slope `compactProfileSlope = 2/5`:
-`sphModOne = 3/2 + κ T₁` (about `+3/2`), `sphModTwo = 3/2 + κ T₂` (about `-3/2`) and
-`sphModThree = 3 - κ T₃` (about `0`); on the triangle `|Tⱼ| < 1`, so the first two lie in
-`(11/10, 19/10)` and the third in `(13/5, 17/5)` (`sphModOne_mem`, …).
-
-Each wall has a coordinate `ζ` in which its first vertex is `0` and its second vertex is `t > 0`:
-`ζ = z` (wall 0), `ζ = e^{-iθ₃} z` (wall 1), `ζ = rotTwo z` (wall 2). In it the sum of the two
-profile functions is `(Im ζ)² · sphPairCof t τᵢ τⱼ ζ` (`sphCanon_add_*_cof`), and `sphPairDom t` is
-an
-open set of `ζ` (`isOpen_pairDom_sph`) on which the cofactor is smooth and positive. The bridges are
-A4's `twoCircle` with this factorisation: `sphBridgeOne` (wall 1, circles `|u| = R₃`,
-`|u - 3/2| = R₁`, side `wallSide 1`), `sphBridgeZero` (wall 0, `|u| = R₃`, `|u + 3/2| = R₂`, side
-`wallSide 0`) and `sphBridgeTwo` (wall 2, `|u - 3/2| = R₁`, `|u + 3/2| = R₂`, side
-`Im rotTwo`). On the open domains `sphDomOne`, `sphDomZero`, `sphDomTwo`, which contain the
-triangle minus the two vertices of the wall, each bridge is smooth, lies on its two circles and
-has the sign of its side function as the sign of its imaginary part; it satisfies the wall
-identity `bridge ∘ refl = conj ∘ bridge`. On the triangle `Re sphBridgeOne > 0`,
-`Re sphBridgeZero < 0`, `‖sphBridgeTwo‖ < 3/2` and `‖sphBridgeOne‖, ‖sphBridgeZero‖ > 13/5`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Complex Set
+open DifferentialGeometry.Geometry.Euclidean
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
-
-theorem contDiffAt_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
-    ContDiffAt ℝ ∞ (sphMoeb a) z := by
-  have h1 : ContDiffAt ℂ ∞ (fun w : ℂ => w - a) z := contDiffAt_id.sub contDiffAt_const
-  have h2 : ContDiffAt ℂ ∞ (fun w : ℂ => 1 + conj a * w) z :=
-    contDiffAt_const.add (contDiffAt_const.mul contDiffAt_id)
-  exact (h1.div h2 h).restrict_scalars ℝ
-
-theorem contDiff_re_sph' : ContDiff ℝ ∞ (fun z : ℂ => z.re) := reCLM.contDiff
-
-theorem contDiff_im_sph' : ContDiff ℝ ∞ (fun z : ℂ => z.im) := imCLM.contDiff
-
-theorem one_add_real_mul_ne_sph {t : ℝ} {ζ : ℂ} (h : 0 < 1 + t * ζ.re) : (1 : ℂ) + t * ζ ≠ 0 := by
-  intro h0
-  have := congrArg Complex.re h0
-  simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero, zero_re] at this
-  linarith
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def sphPairDom (t : ℝ) : Set ℂ :=
   {ζ | 0 < ‖ζ‖ + ζ.re ∧ 0 < 1 + t * ζ.re ∧ 0 < sphPairNum t ζ ∧ 0 < sphPairQ t ζ ∧ ‖ζ‖ < 2 ∧
@@ -59,14 +26,10 @@ def sphPairDom (t : ℝ) : Set ℂ :=
 def sphPairCof (t a b : ℝ) (ζ : ℂ) : ℝ :=
   (1 - a * b) * sphPairQ t ζ / ((1 + ‖ζ‖ * a) * (1 + ‖sphMoeb t ζ‖ * b))
 
-theorem ne_zero_of_pos_norm_add_re_sph {ζ : ℂ} (h : 0 < ‖ζ‖ + ζ.re) : ζ ≠ 0 := by
-  rintro rfl
-  simp at h
-
 theorem sphMoeb_ne_zero_of_pairNum {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re)
     (h3 : 0 < sphPairNum t ζ) : sphMoeb t ζ ≠ 0 := by
   intro h0
-  have hne := one_add_real_mul_ne_sph h2
+  have hne := Complex.one_add_real_mul_ne_sph h2
   have hζ : ζ = t := by
     rw [sphMoeb, Complex.conj_ofReal, div_eq_zero_iff] at h0
     rcases h0 with h0 | h0
@@ -76,32 +39,28 @@ theorem sphMoeb_ne_zero_of_pairNum {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re)
   rw [h0, norm_zero, hζ, ofReal_re] at h3
   linarith
 
-theorem contDiffAt_norm_sphMoeb_real {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re)
-    (hne : sphMoeb t ζ ≠ 0) : ContDiffAt ℝ ∞ (fun w : ℂ => ‖sphMoeb t w‖) ζ :=
-  (contDiffAt_sphMoeb (by rw [Complex.conj_ofReal]; exact one_add_real_mul_ne_sph h2)).norm ℝ hne
-
 theorem contDiffAt_pairNum_sph {t : ℝ} {ζ : ℂ} (h2 : 0 < 1 + t * ζ.re) (hne : sphMoeb t ζ ≠ 0) :
     ContDiffAt ℝ ∞ (sphPairNum t) ζ := by
-  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := contDiff_re_sph'.contDiffAt
+  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := Complex.contDiff_re.contDiffAt
   exact ((contDiffAt_const.add (contDiffAt_const.mul hr)).mul
-    (contDiffAt_norm_sphMoeb_real h2 hne)).add contDiffAt_const |>.sub hr
+    (contDiffAt_norm_sphMoeb_ofReal h2 hne)).add contDiffAt_const |>.sub hr
 
 theorem contDiffAt_pairQ_sph {t : ℝ} {ζ : ℂ} (h1 : 0 < ‖ζ‖ + ζ.re) (h2 : 0 < 1 + t * ζ.re)
     (h3 : 0 < sphPairNum t ζ) : ContDiffAt ℝ ∞ (sphPairQ t) ζ := by
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
-  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := contDiff_re_sph'.contDiffAt
-  have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := contDiff_im_sph'.contDiffAt
+  have hr : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) ζ := Complex.contDiff_re.contDiffAt
+  have hi : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) ζ := Complex.contDiff_im.contDiffAt
   have hn : ContDiffAt ℝ ∞ (fun w : ℂ => ‖w‖) ζ :=
-    contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)
-  have hm := contDiffAt_norm_sphMoeb_real h2 hne
+    contDiffAt_norm ℝ (Complex.ne_zero_of_pos_norm_add_re h1)
+  have hm := contDiffAt_norm_sphMoeb_ofReal h2 hne
   have hN : (fun w : ℂ => Complex.normSq (1 + t * w)) =
-      fun w : ℂ => (1 + t * w.re) ^ 2 + t ^ 2 * w.im ^ 2 := funext (normSq_one_add_real_sph t)
+      fun w : ℂ => (1 + t * w.re) ^ 2 + t ^ 2 * w.im ^ 2 := funext (Complex.normSq_one_add_ofReal_mul t)
   have hNs : ContDiffAt ℝ ∞ (fun w : ℂ => Complex.normSq (1 + t * w)) ζ := by
     rw [hN]
     exact ((contDiffAt_const.add (contDiffAt_const.mul hr)).pow 2).add
       (contDiffAt_const.mul (hi.pow 2))
   have hNpos : 0 < Complex.normSq (1 + t * ζ) := by
-    rw [normSq_one_add_real_sph]
+    rw [Complex.normSq_one_add_ofReal_mul]
     positivity
   exact ((contDiffAt_const.add (contDiffAt_const.mul hm)).div (hn.add hr) h1.ne').add
     ((contDiffAt_const.mul ((contDiffAt_const.add (contDiffAt_const.mul hr)).sub
@@ -119,7 +78,7 @@ theorem isOpen_pairDom_sph (t : ℝ) : IsOpen (sphPairDom t) := by
   have c4 : ContinuousAt (sphPairQ t) ζ := (contDiffAt_pairQ_sph h1 h2 h3).continuousAt
   have c5 : ContinuousAt (fun w : ℂ => ‖w‖) ζ := by fun_prop
   have c6 : ContinuousAt (fun w : ℂ => ‖sphMoeb t w‖) ζ :=
-    (contDiffAt_norm_sphMoeb_real h2 hne).continuousAt
+    (contDiffAt_norm_sphMoeb_ofReal h2 hne).continuousAt
   filter_upwards [continuousAt_const.eventually_lt c1 h1, continuousAt_const.eventually_lt c2 h2,
     continuousAt_const.eventually_lt c3 h3, continuousAt_const.eventually_lt c4 h4,
     c5.eventually_lt continuousAt_const h5, c6.eventually_lt continuousAt_const h6]
@@ -134,21 +93,17 @@ theorem pairCof_pos_sph {t a b : ℝ} {ζ : ℂ} (ha : 0 ≤ a) (hb : 0 ≤ b) (
   unfold sphPairCof
   positivity
 
-theorem norm_sphMoeb_real_conj (t : ℝ) (ζ : ℂ) : ‖sphMoeb t (conj ζ)‖ = ‖sphMoeb t ζ‖ := by
-  conv_lhs => rw [← Complex.conj_ofReal]
-  rw [sphMoeb_conj, Complex.norm_conj]
-
 theorem pairNum_conj_sph (t : ℝ) (ζ : ℂ) : sphPairNum t (conj ζ) = sphPairNum t ζ := by
-  rw [sphPairNum, sphPairNum, norm_sphMoeb_real_conj, Complex.conj_re]
+  rw [sphPairNum, sphPairNum, Complex.norm_sphMoeb_ofReal_conj, Complex.conj_re]
 
 theorem pairQ_conj_sph (t : ℝ) (ζ : ℂ) : sphPairQ t (conj ζ) = sphPairQ t ζ := by
-  rw [sphPairQ, sphPairQ, norm_sphMoeb_real_conj, Complex.conj_re, Complex.norm_conj,
+  rw [sphPairQ, sphPairQ, Complex.norm_sphMoeb_ofReal_conj, Complex.conj_re, Complex.norm_conj,
       pairNum_conj_sph,
-    normSq_one_add_real_sph, normSq_one_add_real_sph, Complex.conj_re, Complex.conj_im]
+    Complex.normSq_one_add_ofReal_mul, Complex.normSq_one_add_ofReal_mul, Complex.conj_re, Complex.conj_im]
   ring
 
 theorem pairCof_conj_sph (t a b : ℝ) (ζ : ℂ) : sphPairCof t a b (conj ζ) = sphPairCof t a b ζ := by
-  rw [sphPairCof, sphPairCof, pairQ_conj_sph, Complex.norm_conj, norm_sphMoeb_real_conj]
+  rw [sphPairCof, sphPairCof, pairQ_conj_sph, Complex.norm_conj, Complex.norm_sphMoeb_ofReal_conj]
 
 theorem contDiffAt_pairCof_sph {t a b : ℝ} {ζ : ℂ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hζ : ζ ∈ sphPairDom t)
     :
@@ -156,8 +111,8 @@ theorem contDiffAt_pairCof_sph {t a b : ℝ} {ζ : ℂ} (ha : 0 ≤ a) (hb : 0 �
   obtain ⟨h1, h2, h3, -, -, -⟩ := hζ
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
   have hn : ContDiffAt ℝ ∞ (fun w : ℂ => ‖w‖) ζ :=
-    contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)
-  have hm := contDiffAt_norm_sphMoeb_real h2 hne
+    contDiffAt_norm ℝ (Complex.ne_zero_of_pos_norm_add_re h1)
+  have hm := contDiffAt_norm_sphMoeb_ofReal h2 hne
   have hd : 0 < (1 + ‖ζ‖ * a) * (1 + ‖sphMoeb (t : ℂ) ζ‖ * b) := by
     have := norm_nonneg ζ
     have := norm_nonneg (sphMoeb (t : ℂ) ζ)
@@ -165,7 +120,6 @@ theorem contDiffAt_pairCof_sph {t a b : ℝ} {ζ : ℂ} (ha : 0 ≤ a) (hb : 0 �
   exact (contDiffAt_const.mul (contDiffAt_pairQ_sph h1 h2 h3)).div
     ((contDiffAt_const.add (hn.mul contDiffAt_const)).mul
       (contDiffAt_const.add (hm.mul contDiffAt_const))) hd.ne'
-
 
 namespace CompactShape
 
@@ -180,10 +134,10 @@ def sphModThree (σ : CompactShape) (z : ℂ) : ℝ := 3 - compactProfileSlope *
 def sphSideTwo (σ : CompactShape) (z : ℂ) : ℝ := (σ.rotTwo z).im
 
 def sphCofZero (σ : CompactShape) (z : ℂ) : ℝ :=
-  sphPairCof σ.sphTTwoThree (σ.sphTau 2) (σ.sphTau 1) z
+  sphPairCof σ.sideTanTwo (σ.sphTau 2) (σ.sphTau 1) z
 
 def sphCofOne (σ : CompactShape) (z : ℂ) : ℝ :=
-  sphPairCof σ.sphTOneThree (σ.sphTau 2) (σ.sphTau 0) (exp (-((σ.θ₃ : ℂ) * I)) * z)
+  sphPairCof σ.sideTanOne (σ.sphTau 2) (σ.sphTau 0) (exp (-((σ.θ₃ : ℂ) * I)) * z)
 
 def sphCofTwo (σ : CompactShape) (z : ℂ) : ℝ :=
   sphPairCof σ.sphTOneTwo (σ.sphTau 1) (σ.sphTau 0) (σ.rotTwo z)
@@ -211,10 +165,10 @@ def sphBridgeTwo (σ : CompactShape) (z : ℂ) : ℂ :=
   twoCircle (3 / 2) (-(3 / 2)) (σ.sphModOne z) (σ.sphModTwo z) (σ.sphSideTwo z)
     (σ.sphCofBridgeTwo z)
 
-def sphDomZero (σ : CompactShape) : Set ℂ := {z | z ∈ sphPairDom σ.sphTTwoThree}
+def sphDomZero (σ : CompactShape) : Set ℂ := {z | z ∈ sphPairDom σ.sideTanTwo}
 
 def sphDomOne (σ : CompactShape) : Set ℂ :=
-  {z | exp (-((σ.θ₃ : ℂ) * I)) * z ∈ sphPairDom σ.sphTOneThree}
+  {z | exp (-((σ.θ₃ : ℂ) * I)) * z ∈ sphPairDom σ.sideTanOne}
 
 def sphDomTwo (σ : CompactShape) : Set ℂ :=
   {z | 1 + σ.vertexTwo * z ≠ 0 ∧ 1 + conj σ.vertexOne * z ≠ 0 ∧
@@ -230,8 +184,8 @@ theorem sphDist_two_eq (z : ℂ) : σ.sphDist 2 z = ‖exp (-((σ.θ₃ : ℂ) *
 
 theorem exp_neg_mul_refl_one_sph (z : ℂ) :
     exp (-((σ.θ₃ : ℂ) * I)) * σ.refl 1 z = conj (exp (-((σ.θ₃ : ℂ) * I)) * z) := by
-  rw [refl_one_apply_sph, map_mul, conj_exp_neg_sph, exp_two_mul_eq_sph]
-  have := exp_mul_exp_neg_sph σ.θ₃
+  rw [refl_one_apply_sph, map_mul, Complex.conj_exp_neg_ofReal_mul_I, Complex.exp_two_mul_ofReal_mul_I]
+  have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (exp ((σ.θ₃ : ℂ) * I) * conj z) * this
 
 theorem sphCofZero_refl_zero (z : ℂ) : σ.sphCofZero (σ.refl 0 z) = σ.sphCofZero z := by
@@ -239,10 +193,6 @@ theorem sphCofZero_refl_zero (z : ℂ) : σ.sphCofZero (σ.refl 0 z) = σ.sphCof
 
 theorem sphCofOne_refl_one (z : ℂ) : σ.sphCofOne (σ.refl 1 z) = σ.sphCofOne z := by
   rw [sphCofOne, sphCofOne, exp_neg_mul_refl_one_sph, pairCof_conj_sph]
-
-theorem twoCircle_congr {a b A B w P A' B' w' P' : ℝ} (hA : A' = A) (hB : B' = B)
-    (hw : w' = -w) (hP : P' = P) : twoCircle a b A' B' w' P' = conj (twoCircle a b A B w P) := by
-  rw [hA, hB, hw, hP, twoCircle_neg]
 
 section Spherical
 
@@ -255,7 +205,7 @@ theorem rotTwo_eq_fun_sph : σ.rotTwo = fun w => -exp ((σ.θ₂ : ℂ) * I) * s
 theorem contDiffAt_rotTwo_sph {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     ContDiffAt ℝ ∞ σ.rotTwo z := by
   rw [rotTwo_eq_fun_sph hs]
-  exact contDiffAt_const.mul (contDiffAt_sphMoeb (by rwa [conj_vertexTwo_sph]))
+  exact contDiffAt_const.mul (Complex.contDiffAt_sphMoeb (by rwa [conj_vertexTwo_sph]))
 
 theorem isOpen_sphDomTwo : IsOpen σ.sphDomTwo := by
   rw [isOpen_iff_mem_nhds]
@@ -268,12 +218,12 @@ theorem isOpen_sphDomTwo : IsOpen σ.sphDomTwo := by
     hc.preimage_mem_nhds ((isOpen_pairDom_sph _).mem_nhds h3)] with w e1 e2 e3
   exact ⟨e1, e2, e3⟩
 
-theorem sphDist_one_eq (z : ℂ) : σ.sphDist 1 z = ‖sphMoeb σ.sphTTwoThree z‖ := by
+theorem sphDist_one_eq (z : ℂ) : σ.sphDist 1 z = ‖sphMoeb σ.sideTanTwo z‖ := by
   change ‖σ.rotTwo z‖ = _
-  rw [norm_rotTwo_sph hs, vertexTwo_eq_sph]
+  rw [norm_rotTwo_sph hs, σ.vertexTwo_eq_real]
 
 theorem sphDist_zero_eq (z : ℂ) :
-    σ.sphDist 0 z = ‖sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
+    σ.sphDist 0 z = ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
   change ‖σ.rotOne z‖ = _
   rw [rotOne_eq_neg_sphMoeb hs, norm_neg]
 
@@ -526,14 +476,14 @@ theorem contDiffAt_exp_neg_mul (z : ℂ) :
   (contDiff_const.mul contDiff_id).contDiffAt
 
 theorem contDiffAt_wallSide_zero_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 0) z :=
-  contDiff_im_sph'.contDiffAt
+  Complex.contDiff_im.contDiffAt
 
 theorem contDiffAt_wallSide_one_sph (z : ℂ) : ContDiffAt ℝ ∞ (σ.wallSide 1) z := by
   have h : σ.wallSide 1 = fun w => Real.sin σ.θ₃ * w.re - Real.cos σ.θ₃ * w.im :=
-    funext wallSide_one_apply_sph
+    funext σ.wallSide_one_eq
   rw [h]
-  exact (contDiffAt_const.mul contDiff_re_sph'.contDiffAt).sub
-    (contDiffAt_const.mul contDiff_im_sph'.contDiffAt)
+  exact (contDiffAt_const.mul Complex.contDiff_re.contDiffAt).sub
+    (contDiffAt_const.mul Complex.contDiff_im.contDiffAt)
 
 section Spherical
 
@@ -543,8 +493,8 @@ include hs
 theorem sphBridgeOne_refl_one (z : ℂ) : σ.sphBridgeOne (σ.refl 1 z) = conj (σ.sphBridgeOne z) := by
   have h0 := sphCanon_refl_one_zero hs z
   have h2 := sphCanon_refl_one_two (σ := σ) z
-  rw [sphBridgeOne, sphBridgeOne]
-  apply twoCircle_congr
+  rw [sphBridgeOne, sphBridgeOne, ← twoCircle_neg]
+  congr 1
   · rw [sphModThree, sphModThree, h2]
   · rw [sphModOne, sphModOne, h0]
   · exact wallSide_refl_one_sph z
@@ -555,11 +505,10 @@ theorem sphBridgeZero_refl_zero (z : ℂ) :
     σ.sphBridgeZero (σ.refl 0 z) = conj (σ.sphBridgeZero z) := by
   have h1 := sphCanon_refl_zero_one hs z
   have h2 := sphCanon_refl_zero_two (σ := σ) z
-  rw [sphBridgeZero, sphBridgeZero]
-  apply twoCircle_congr
+  rw [sphBridgeZero, sphBridgeZero, ← twoCircle_neg]
+  congr 1
   · rw [sphModThree, sphModThree, h2]
   · rw [sphModTwo, sphModTwo, h1]
-  · exact wallSide_refl_zero_sph z
   · rw [sphCofBridgeZero, sphCofBridgeZero, sphModThree, sphModThree, sphModTwo, sphModTwo, h1,
       h2, sphCofZero_refl_zero]
 
@@ -576,8 +525,8 @@ theorem sphBridgeTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2)
     σ.sphBridgeTwo (σ.refl 2 z) = conj (σ.sphBridgeTwo z) := by
   have h0 := sphCanon_refl_two_zero hs hz h1
   have h1' := sphCanon_refl_two_one hs hz
-  rw [sphBridgeTwo, sphBridgeTwo]
-  apply twoCircle_congr
+  rw [sphBridgeTwo, sphBridgeTwo, ← twoCircle_neg]
+  congr 1
   · rw [sphModOne, sphModOne, h0]
   · rw [sphModTwo, sphModTwo, h1']
   · exact sphSideTwo_refl_two hs hz
@@ -598,18 +547,18 @@ theorem contDiffAt_sphCanon_of {j : Fin 3} {z : ℂ} {d : ℂ → ℝ} (hd : Con
 
 theorem contDiffAt_sphSideTwo {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     ContDiffAt ℝ ∞ σ.sphSideTwo z :=
-  contDiff_im_sph'.contDiffAt.comp z (contDiffAt_rotTwo_sph hs h)
+  Complex.contDiff_im.contDiffAt.comp z (contDiffAt_rotTwo_sph hs h)
 
 theorem contDiffAt_sphBridgeZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
     ContDiffAt ℝ ∞ σ.sphBridgeZero z := by
   obtain ⟨h1, h2, h3, -, -, -⟩ := id hz
   have hne := sphMoeb_ne_zero_of_pairNum h2 h3
   have c1 : ContDiffAt ℝ ∞ (σ.sphCanon 1) z :=
-    contDiffAt_sphCanon_of hs (contDiffAt_norm_sphMoeb_real h2 hne)
+    contDiffAt_sphCanon_of hs (contDiffAt_norm_sphMoeb_ofReal h2 hne)
       (Filter.Eventually.of_forall (sphDist_one_eq hs))
   have c2 : ContDiffAt ℝ ∞ (σ.sphCanon 2) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖w‖)
-      (contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1))
+      (contDiffAt_norm ℝ (Complex.ne_zero_of_pos_norm_add_re h1))
       (Filter.Eventually.of_forall fun w => rfl)
   have hA : ContDiffAt ℝ ∞ σ.sphModThree z := contDiffAt_const.sub (contDiffAt_const.mul c2)
   have hB : ContDiffAt ℝ ∞ σ.sphModTwo z := contDiffAt_const.add (contDiffAt_const.mul c1)
@@ -628,12 +577,12 @@ theorem contDiffAt_sphBridgeOne {z : ℂ} (hz : z ∈ σ.sphDomOne) :
   have hL := contDiffAt_exp_neg_mul (σ := σ) z
   have c0 : ContDiffAt ℝ ∞ (σ.sphCanon 0) z :=
     contDiffAt_sphCanon_of hs
-      (d := fun w => ‖sphMoeb σ.sphTOneThree (exp (-((σ.θ₃ : ℂ) * I)) * w)‖)
-      ((contDiffAt_norm_sphMoeb_real h2 hne).comp z hL)
+      (d := fun w => ‖sphMoeb σ.sideTanOne (exp (-((σ.θ₃ : ℂ) * I)) * w)‖)
+      ((contDiffAt_norm_sphMoeb_ofReal h2 hne).comp z hL)
       (Filter.Eventually.of_forall (sphDist_zero_eq hs))
   have c2 : ContDiffAt ℝ ∞ (σ.sphCanon 2) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖exp (-((σ.θ₃ : ℂ) * I)) * w‖)
-      ((contDiffAt_norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)).comp z hL)
+      ((contDiffAt_norm ℝ (Complex.ne_zero_of_pos_norm_add_re h1)).comp z hL)
       (Filter.Eventually.of_forall sphDist_two_eq)
   have hA : ContDiffAt ℝ ∞ σ.sphModThree z := contDiffAt_const.sub (contDiffAt_const.mul c2)
   have hB : ContDiffAt ℝ ∞ σ.sphModOne z := contDiffAt_const.add (contDiffAt_const.mul c0)
@@ -656,10 +605,10 @@ theorem contDiffAt_sphBridgeTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
     filter_upwards [c1.eventually_ne hv2, c2.eventually_ne hv1] with w e1 e2
     exact sphDist_zero_eq_two hs e2 e1
   have c0 : ContDiffAt ℝ ∞ (σ.sphCanon 0) z :=
-    contDiffAt_sphCanon_of hs ((contDiffAt_norm_sphMoeb_real h2 hne).comp z hR) hev
+    contDiffAt_sphCanon_of hs ((contDiffAt_norm_sphMoeb_ofReal h2 hne).comp z hR) hev
   have c1 : ContDiffAt ℝ ∞ (σ.sphCanon 1) z :=
     contDiffAt_sphCanon_of hs (d := fun w => ‖σ.rotTwo w‖)
-      (hR.norm ℝ (ne_zero_of_pos_norm_add_re_sph h1)) (Filter.Eventually.of_forall fun w => rfl)
+      (hR.norm ℝ (Complex.ne_zero_of_pos_norm_add_re h1)) (Filter.Eventually.of_forall fun w => rfl)
   have hA : ContDiffAt ℝ ∞ σ.sphModOne z := contDiffAt_const.add (contDiffAt_const.mul c0)
   have hB : ContDiffAt ℝ ∞ σ.sphModTwo z := contDiffAt_const.add (contDiffAt_const.mul c1)
   have hC : ContDiffAt ℝ ∞ σ.sphCofTwo z :=
@@ -748,9 +697,9 @@ theorem norm_sphBridgeTwo_lt {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
   obtain ⟨e1, e2⟩ := norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)
   have hA := sphModOne_mem hs hz
   have hB := sphModTwo_mem hs hz
-  have q1 := sq_norm_eq_sph (σ.sphBridgeTwo z - 3 / 2)
-  have q2 := sq_norm_eq_sph (σ.sphBridgeTwo z + 3 / 2)
-  have q := sq_norm_eq_sph (σ.sphBridgeTwo z)
+  have q1 := _root_.DifferentialGeometry.Geometry.sq_norm_complex (σ.sphBridgeTwo z - 3 / 2)
+  have q2 := _root_.DifferentialGeometry.Geometry.sq_norm_complex (σ.sphBridgeTwo z + 3 / 2)
+  have q := _root_.DifferentialGeometry.Geometry.sq_norm_complex (σ.sphBridgeTwo z)
   rw [e1] at q1
   rw [e2] at q2
   simp only [sub_re, add_re, sub_im, add_im, div_ofNat_re, div_ofNat_im, Complex.re_ofNat,
@@ -760,7 +709,6 @@ theorem norm_sphBridgeTwo_lt {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
 
 end Spherical
 
-
 end CompactShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

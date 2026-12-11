@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergTimeEnergy
-import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergTimeEnergy
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+
+public section
 
 noncomputable section
 
@@ -8,11 +12,9 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -24,8 +26,8 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem exists_local_dirichlet_nirenberg_integral_Icc_bound
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a ≤ b) (hreg : Icc a b ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -115,6 +117,5 @@ theorem exists_local_dirichlet_nirenberg_integral_Icc_bound
     C * ((K : ℝ) + 1) * ((∫ t, ‖v t‖^2 ∂μ) +
       (∫ t, (∫ z in Ω, (f (t,z))^2) ∂μ))
   nlinarith only [hu, hp, hkp]
-
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

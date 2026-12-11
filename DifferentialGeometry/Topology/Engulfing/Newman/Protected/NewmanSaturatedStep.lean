@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedProblem
-import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPartialChartStep
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedProblem
+public import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPartialChartStep
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -71,7 +75,7 @@ theorem exists_simplex_step_of_local_saturation
     (localCoveredSet a C.space H.space B.space ∪ (C.space ∩ a ⁻¹' T.space))
   have hC_range : C.space ⊆ range (Subtype.val : K.space → E) := by
     intro x hx
-    exact ⟨⟨x, subcomplex_space_subset K C hCK hx⟩, rfl⟩
+    exact ⟨⟨x, DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := C) hCK hx⟩, rfl⟩
   have hcovers (x : K.space) (hx : F x ∈ b.chart.source)
       (hb : b.chart (F x) ∈ B.space) : x.1 ∈ C.space := by
     have hbc : F x ∈ b.core := hBcore ⟨b.chart (F x), hb, b.chart.left_inv hx⟩
@@ -118,7 +122,7 @@ theorem exists_simplex_step_of_local_saturation
   have hTimage : T.space ⊆ (a ∘ Subtype.val) '' (Subtype.val ⁻¹' C.space : Set K.space) := by
     intro t ht
     obtain ⟨x, hx, hxt⟩ := hσimage (hTσ ht)
-    exact ⟨⟨x, subcomplex_space_subset K C hCK hx⟩, hx, hxt⟩
+    exact ⟨⟨x, DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := C) hCK hx⟩, hx, hxt⟩
   have hattach' : b.chart.symm ⁻¹' (X ∪ F '' R) ∩ convexHull ℝ (range v) ⊆
       s.lowerRoof v ∪ T.space := by
     rw [hRset]
@@ -142,7 +146,7 @@ theorem exists_simplex_step_of_local_saturation
       π F hfactor hRcompact hX hV hπfixed hπtarget b.chart hA hB₀ hU hB₀U hUA
       c hrr' hr' hsource hrange s v hv b.chart
       (fun x hx => hbuffer (hFS (mem_image_of_mem F hx))) hFS havoid
-      (isCompact_space_of_finite_faces T hT) hW hWbounded hWa hσ hmoving
+      (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces T hT) hW hWbounded hWa hσ hmoving
       hattach' hroof' hcolumns' hconclusion hε
   refine ⟨G, h, hfix, hBfix, hnear, ?_, hcompact⟩
   apply subset_trans _ hcover

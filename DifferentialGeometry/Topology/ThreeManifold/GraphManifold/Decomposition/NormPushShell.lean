@@ -1,0 +1,251 @@
+module
+
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Geometry.Thurston.FlatPrime
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.Manifold.ChartPush
+public import DifferentialGeometry.Topology.Manifold.ChartRadius
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Filter
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+abbrev radialPushProfile (η r : ℝ) : ℝ :=
+  DifferentialGeometry.Topology.Manifold.radialPushProfile η r
+
+theorem contDiff_radialPushProfile (η : ℝ) : ContDiff ℝ ∞ (radialPushProfile η) :=
+  DifferentialGeometry.Topology.Manifold.contDiff_radialPushProfile η
+
+theorem isLocalDiffeomorphAt_radialPushProfile {B η : ℝ}
+    (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) (r : ℝ) :
+    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (radialPushProfile η) r :=
+  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_radialPushProfile hB hη hηB r
+
+abbrev radialPush (η : ℝ) (v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
+  DifferentialGeometry.Topology.Manifold.radialPush (n := 2) η v
+
+theorem isLocalDiffeomorphAt_radialPush {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B)
+    (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) {v : EuclideanSpace ℝ (Fin 3)} (hv : v ≠ 0) :
+    IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
+      (radialPush η) v :=
+  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_radialPush (n := 2) hB hη hηB hv
+
+theorem norm_radialPush_lt_two {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B)
+    (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) {v : EuclideanSpace ℝ (Fin 3)} (hv0 : v ≠ 0)
+    (hv : ‖v‖ < 2) : ‖radialPush η v‖ < 2 :=
+  DifferentialGeometry.Topology.Manifold.norm_radialPush_lt_two (n := 2) hB hη hηB hv0 hv
+
+section ChartPush
+
+variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
+  (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) Y ∞)
+
+open Classical in
+abbrev chartPush (η : ℝ) (y : Y) : Y :=
+  DifferentialGeometry.Topology.Manifold.chartPush (n := 2) c η y
+
+variable {c}
+
+theorem chartPush_chart (hc : Metric.closedBall 0 2 ⊆ c.source) (η : ℝ)
+    {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ < 2) : chartPush c η (c v) = c (radialPush η v) :=
+  DifferentialGeometry.Topology.Manifold.chartPush_chart (n := 2) hc η hv
+
+theorem chartPush_of_not_mem (η : ℝ) {y : Y} (hy : y ∉ c '' Metric.ball 0 2) :
+    chartPush c η y = y :=
+  DifferentialGeometry.Topology.Manifold.chartPush_of_not_mem (n := 2) η hy
+
+theorem chartPush_eq_self (η : ℝ) {y : Y} (hy : y ∉ c '' Metric.closedBall 0 (3 / 2)) :
+    chartPush c η y = y :=
+  DifferentialGeometry.Topology.Manifold.chartPush_eq_self (n := 2) η hy
+
+theorem isLocalDiffeomorphAt_chartPush [T2Space Y]
+    (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
+    (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) {y : Y}
+    (hy : y ∉ c '' Metric.closedBall 0 (1 / 2)) :
+    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (chartPush c η) y :=
+  DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_chartPush (n := 2) hc hB hη hηB hy
+
+theorem mem_chart_image_ball_chartPush (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
+    (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4)
+    {v : EuclideanSpace ℝ (Fin 3)} (hv0 : v ≠ 0) (hv : ‖v‖ < 2) :
+    chartPush c η (c v) ∈ c '' Metric.ball 0 2 :=
+  DifferentialGeometry.Topology.Manifold.mem_chart_image_ball_chartPush (n := 2) hc hB hη hηB hv0 hv
+
+theorem injOn_chartPush (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
+    (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) :
+    InjOn (chartPush c η) (c '' Metric.closedBall 0 (1 / 2))ᶜ :=
+  DifferentialGeometry.Topology.Manifold.injOn_chartPush (n := 2) hc hB hη hηB
+
+theorem chartPush_not_mem (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
+    (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4)
+    (hη2 : η < 1 / 2) {y : Y} (hy : y ∉ c '' Metric.ball 0 1) :
+    chartPush c η y ∉ c '' Metric.ball 0 (1 + η) :=
+  DifferentialGeometry.Topology.Manifold.chartPush_not_mem (n := 2) hc hB hη hηB hη2 hy
+
+theorem exists_chartPush_eq (hc : Metric.closedBall 0 2 ⊆ c.source) {η : ℝ} (hη : 0 ≤ η)
+    {y : Y} (hy : y ∉ c '' Metric.ball 0 (1 + η)) :
+    ∃ y', y' ∉ c '' Metric.ball 0 1 ∧ chartPush c η y' = y :=
+  DifferentialGeometry.Topology.Manifold.exists_chartPush_eq (n := 2) hc hη hy
+
+end ChartPush
+
+def pushAffine (a b : ℝ) (hb : b ≠ 0) : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
+  toFun t := a + b * t
+  invFun t := (t - a) / b
+  left_inv t := by
+    change (a + b * t - a) / b = t
+    field_simp
+    ring
+  right_inv t := by
+    change a + b * ((t - a) / b) = t
+    field_simp
+    ring
+  contMDiff_toFun := (contDiff_const.add (contDiff_const.mul contDiff_id)).contMDiff
+  contMDiff_invFun := ((contDiff_id.sub contDiff_const).div_const b).contMDiff
+
+def pushShellRadial (η : ℝ) (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) :
+    EuclideanSpace ℝ (Fin 3) :=
+  (1 + η * (p.2 : ℝ)) • (p.1 : EuclideanSpace ℝ (Fin 3))
+
+theorem norm_pushShellRadial {η : ℝ} (hη : 0 ≤ η)
+    (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) :
+    ‖pushShellRadial η p‖ = 1 + η * (p.2 : ℝ) := by
+  have h0 : 0 ≤ η * (p.2 : ℝ) := mul_nonneg hη p.2.2.1
+  rw [pushShellRadial, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith),
+    norm_eq_of_mem_sphere, mul_one]
+
+theorem pushShellRadial_injective {η : ℝ} (hη : 0 < η) : Injective (pushShellRadial η) := by
+  intro p q h
+  have hn := congrArg norm h
+  rw [norm_pushShellRadial hη.le, norm_pushShellRadial hη.le] at hn
+  have ht : (p.2 : ℝ) = q.2 := by
+    have : η * (p.2 : ℝ) = η * q.2 := by linarith
+    exact mul_left_cancel₀ hη.ne' this
+  have hpos : (1 + η * (p.2 : ℝ)) ≠ 0 := by nlinarith [p.2.2.1]
+  have hz : (p.1 : EuclideanSpace ℝ (Fin 3)) = q.1 := by
+    have h' : (1 + η * (p.2 : ℝ)) • (p.1 : EuclideanSpace ℝ (Fin 3)) =
+        (1 + η * (p.2 : ℝ)) • (q.1 : EuclideanSpace ℝ (Fin 3)) := by
+      have h1 : pushShellRadial η p = pushShellRadial η q := h
+      unfold pushShellRadial at h1
+      rw [h1, ht]
+    exact smul_right_injective _ hpos h'
+  exact Prod.ext (Subtype.ext hz) (Subtype.ext ht)
+
+theorem contMDiff_pushShellRadial (η : ℝ) :
+    ContMDiff ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞ (pushShellRadial η) := by
+  have ht : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞
+      (fun p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 =>
+        1 + η * (p.2 : ℝ)) := by
+    have hs : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ (fun z : Icc (0 : ℝ) 1 => (z : ℝ)) :=
+      contMDiff_subtypeVal_Icc
+    have ha : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : ℝ => 1 + η * t) :=
+      (contDiff_const.add (contDiff_const.mul contDiff_id)).contMDiff
+    exact ha.comp (hs.comp contMDiff_snd)
+  exact ht.smul (contMDiff_coe_sphere.comp contMDiff_fst)
+
+theorem mfderiv_pushShellRadial_bijective {η : ℝ} (hη : 0 < η)
+    (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1) :
+    Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) (pushShellRadial η) p) := by
+  let e : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1 →
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ := Prod.map id Subtype.val
+  have hs : IsSmoothEmbedding (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ (fun z : Icc (0 : ℝ) 1 => (z : ℝ)) :=
+    isSmoothEmbedding_subtypeVal_Icc
+  have he : ContMDiff ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ e :=
+    contMDiff_id.prodMap hs.contMDiff
+  have hBe : Bijective (mfderiv ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) e p) := by
+    have hBs : Bijective (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (fun z : Icc (0 : ℝ) 1 => (z : ℝ)) p.2) :=
+      bijective_mfderiv_of_isImmersionAt (𝓡∂ 1) 𝓘(ℝ, ℝ) _ p.2
+        (hs.isImmersion.isImmersionAt p.2) (by simp)
+    rw [mfderiv_prodMap mdifferentiableAt_id (hs.contMDiff.mdifferentiable (by simp) _), mfderiv_id]
+    exact Function.bijective_id.prodMap hBs
+  let R : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) ∞ :=
+    (Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).prodCongr
+      (pushAffine 1 η hη.ne')
+  let g : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ → EuclideanSpace ℝ (Fin 3) :=
+    fun q => (R q).2 • ((R q).1 : EuclideanSpace ℝ (Fin 3))
+  have hpos : 0 < (R (e p)).2 := by
+    change 0 < 1 + η * (p.2 : ℝ)
+    nlinarith [p.2.2.1]
+  have hg : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ g (e p) :=
+    (R.isLocalDiffeomorph (e p)).comp (𝓡 3) (EuclideanSpace ℝ (Fin 3))
+      (DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_sphere_smul (R (e p)) hpos)
+  have hBg : Bijective (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) g (e p)) :=
+    (hg.mfderivToContinuousLinearEquiv (by simp)).bijective
+  have hcomp : pushShellRadial η = g ∘ e := rfl
+  rw [hcomp, mfderiv_comp p (hg.mdifferentiableAt (by simp)) (he.mdifferentiableAt (by simp))]
+  exact hBg.comp hBe
+
+def pushCollarRadial (η : ℝ) (q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
+    EuclideanSpace ℝ (Fin 3) :=
+  (1 + η + η / 4 * q.2) • (q.1 : EuclideanSpace ℝ (Fin 3))
+
+theorem norm_pushCollarRadial {η : ℝ}
+    (q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) (hq : 0 ≤ 1 + η + η / 4 * q.2) :
+    ‖pushCollarRadial η q‖ = 1 + η + η / 4 * q.2 := by
+  rw [pushCollarRadial, norm_smul, Real.norm_eq_abs, abs_of_nonneg hq, norm_eq_of_mem_sphere,
+    mul_one]
+
+theorem isLocalDiffeomorphAt_pushCollarRadial {η : ℝ} (hη : 0 < η)
+    (q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) (hq : 0 < 1 + η + η / 4 * q.2) :
+    IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (pushCollarRadial η) q := by
+  let R : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
+      (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) ∞ :=
+    (Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).prodCongr
+      (pushAffine (1 + η) (η / 4) (by positivity))
+  have hpos : 0 < (R q).2 := hq
+  exact (R.isLocalDiffeomorph q).comp (𝓡 3) (EuclideanSpace ℝ (Fin 3))
+    (DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_sphere_smul (R q) hpos)
+
+section ChartRadius
+
+variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
+  (c : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) Y ∞)
+
+open Classical in
+def chartRadius (y : Y) : ℝ :=
+  if y ∈ c '' Metric.ball 0 2 then min ‖c.symm y‖ (3 / 2) else 3 / 2
+
+variable {c}
+
+theorem chartRadius_chart (hc : Metric.closedBall 0 2 ⊆ c.source)
+    {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ < 2) : chartRadius c (c v) = min ‖v‖ (3 / 2) :=
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorphChartRadius_apply hc hv
+
+theorem chartRadius_le (y : Y) : chartRadius c y ≤ 3 / 2 :=
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorphChartRadius_le y
+
+theorem exists_chart_of_chartRadius_lt (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
+    (hy : chartRadius c y < 3 / 2) :
+    ∃ v : EuclideanSpace ℝ (Fin 3), ‖v‖ < 3 / 2 ∧ c v = y ∧ chartRadius c y = ‖v‖ :=
+  DifferentialGeometry.Topology.Manifold.exists_chart_of_partialDiffeomorphChartRadius_lt hc hy
+
+theorem continuous_chartRadius [T2Space Y] (hc : Metric.closedBall 0 2 ⊆ c.source) :
+    Continuous (chartRadius c) :=
+  DifferentialGeometry.Topology.Manifold.continuous_partialDiffeomorphChartRadius hc
+
+end ChartRadius
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,7 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import DifferentialGeometry.Topology.Manifold.Coincidences
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.AddCircle
+public import DifferentialGeometry.Topology.Manifold.Coincidences
+
+public section
 
 noncomputable section
 

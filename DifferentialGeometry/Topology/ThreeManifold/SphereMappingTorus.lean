@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.MappingTorus.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -61,10 +66,6 @@ theorem sphereMappingTorusDescend_mk (D : SphereMappingTorusIsotopy)
     (p : SphereTwo × Set.Icc (0 : ℝ) 1) :
     sphereMappingTorusDescend D (Quotient.mk _ p) =
       (D.isotopy (p.2 : ℝ) p.1, ((p.2 : ℝ) : AddCircle (1 : ℝ))) := rfl
-
-theorem continuous_sphereMappingTorusDescend (D : SphereMappingTorusIsotopy) :
-    Continuous (sphereMappingTorusDescend D) :=
-  Continuous.quotient_lift (continuous_sphereMappingTorusToCircle D) _
 
 private lemma addCircle_one_coe_eq_coe {s t : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1)
     (ht : t ∈ Set.Icc (0 : ℝ) 1)
@@ -141,9 +142,12 @@ theorem sphereMappingTorusDescend_bijective (D : SphereMappingTorusIsotopy) :
 
 def sphereMappingTorusHomeomorph (D : SphereMappingTorusIsotopy) :
     SphereMappingTorus D.target ≃ₜ SphereTwo × AddCircle (1 : ℝ) :=
-  Continuous.homeoOfEquivCompactToT2
-    (f := Equiv.ofBijective _ (sphereMappingTorusDescend_bijective D))
-    (continuous_sphereMappingTorusDescend D)
+  MappingTorus.homeomorph D.target.toHomeomorph
+    (fun t => (D.isotopy t).toHomeomorph)
+    (by simpa only [Diffeomorph.coe_toHomeomorph] using D.continuous_apply)
+    (by intro x; rw [D.isotopy_zero]; simp only [Diffeomorph.coe_toHomeomorph, Diffeomorph.coe_refl, id_eq])
+    (by intro x; rw [show (D.isotopy 1).toHomeomorph = D.target.toHomeomorph from
+      congrArg Diffeomorph.toHomeomorph D.isotopy_one])
 
 @[simp]
 theorem sphereMappingTorusHomeomorph_apply (D : SphereMappingTorusIsotopy)
@@ -200,7 +204,6 @@ theorem sphereMappingTorusHomeomorphSphereTwoTimesCircle_circleExp
     Homeomorph.trans_apply, AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
   congr 1
   ring_nf
-
 
 def sphereMappingTorusIsotopyRefl : SphereMappingTorusIsotopy where
   target := Diffeomorph.refl (𝓡 2) SphereTwo ∞

@@ -1,36 +1,36 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 def parallelTransportVF (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
     (s : ℝ) (y : E) : E :=
   - chartChristoffelContraction (I := I) g α
       (deriv (chartCurve (I := I) α γ) s) y (chartCurve (I := I) α γ s)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransportVF_contDiffOn
@@ -51,10 +51,10 @@ theorem parallelTransportVF_contDiffOn
         fun z : ℝ × E =>
           - ∑ k : Fin (Module.finrank ℝ E),
               (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-                  chartChristoffel (I := I) g α i j k (u z.1) *
+                  ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (u z.1) *
                     chartCoord (E := E) i (deriv u z.1) *
                     chartCoord (E := E) j z.2) •
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k := by
     funext z
     rfl
   rw [huncurry]
@@ -64,9 +64,9 @@ theorem parallelTransportVF_contDiffOn
   refine ContDiffOn.sum (fun i _ => ?_)
   refine ContDiffOn.sum (fun j _ => ?_)
   have hΓ : ContDiffOn ℝ ∞
-      (fun z : ℝ × E => chartChristoffel (I := I) g α i j k (u z.1))
+      (fun z : ℝ × E => ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (u z.1))
       (W ×ˢ (Set.univ : Set E)) := by
-    have hbase : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
+    have hbase : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k)
         (interior (extChartAt I α).target) :=
       chartChristoffel_contDiffOn_interior (I := I) g α i j k
     have hcomp : ContDiffOn ℝ ∞ (fun z : ℝ × E => u z.1) (W ×ˢ (Set.univ : Set E)) :=
@@ -78,27 +78,27 @@ theorem parallelTransportVF_contDiffOn
   have hvi : ContDiffOn ℝ ∞
       (fun z : ℝ × E => chartCoord (E := E) i (deriv u z.1))
       (W ×ˢ (Set.univ : Set E)) := by
-    have hCLM : ContDiff ℝ ∞ (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff
+    have hCLM : ContDiff ℝ ∞ (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff
     have hcomp : ContDiffOn ℝ ∞ (fun z : ℝ × E => deriv u z.1)
         (W ×ˢ (Set.univ : Set E)) :=
       hderiv_cd.comp contDiffOn_fst (fun z hz => hz.1)
     have hci : ContDiffOn ℝ ∞
-        (fun z : ℝ × E => (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap)
+        (fun z : ℝ × E => (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap)
           (deriv u z.1)) (W ×ˢ (Set.univ : Set E)) :=
       hCLM.comp_contDiffOn hcomp
     exact hci
   have hwj : ContDiffOn ℝ ∞
       (fun z : ℝ × E => chartCoord (E := E) j z.2)
       (W ×ˢ (Set.univ : Set E)) := by
-    have hCLM : ContDiff ℝ ∞ (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff
+    have hCLM : ContDiff ℝ ∞ (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff
     have hsnd : ContDiff ℝ ∞ (Prod.snd : ℝ × E → E) := contDiff_snd
     exact (hCLM.comp hsnd).contDiffOn
   exact (hΓ.mul hvi).mul hwj
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransport_section_contMDiffOn [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -111,7 +111,7 @@ theorem parallelTransport_section_contMDiffOn [I.Boundaryless]
         (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t) (V t))
         (Set.Icc 0 L) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨V, hV0, hVdiff, hVpar⟩ :=
     exists_parallel_transport_on_Icc (I := I) g γ (N := 2) le_rfl
       (hγ.of_le (by exact_mod_cast le_top)) hL v₀
@@ -226,7 +226,7 @@ theorem parallelTransport_section_contMDiffOn [I.Boundaryless]
     (hY_smooth.contDiffWithinAt ht₀_mem_Icc).mono_of_mem_nhdsWithin hIcc_nhdsWithin
   have hY_cmwa : ContMDiffWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ Y (Set.Icc (0:ℝ) L) t₀ :=
     hY_cdwa.contMDiffWithinAt
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨(hγ t₀).contMDiffWithinAt, ?_⟩
   have hbase₀ : γ t₀ ∈ (trivializationAt E (TangentSpace I) (γ t₀)).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t₀)
@@ -244,8 +244,8 @@ theorem parallelTransport_section_contMDiffOn [I.Boundaryless]
     rw [(trivializationAt E (TangentSpace I) (γ t₀)).coe_linearMapAt_of_mem hs]
   exact hY_cmwa.congr_of_eventuallyEq heq (heq.eq_of_nhdsWithin ht₀)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransport_section_contMDiffOn_Ioo [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -258,7 +258,7 @@ theorem parallelTransport_section_contMDiffOn_Ioo [I.Boundaryless]
         (fun t => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t) (V t))
         (Set.Ioo (-δ) (L + δ)) := by
   classical
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨δ, hδ_pos, V, hV0, hVdiff, hVpar⟩ :=
     exists_global_parallel_transport_on_Ioo (I := I) g γ (N := 2) le_rfl
       (hγ.of_le (by exact_mod_cast le_top)) hL v₀
@@ -378,7 +378,7 @@ theorem parallelTransport_section_contMDiffOn_Ioo [I.Boundaryless]
       (hY_smooth.contDiffWithinAt ht₀_mem_Icc).contDiffAt hIcc_nhds
     have hY_cmat : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ Y t₀ :=
       hY_cdat.contMDiffAt
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     refine ⟨hγ t₀, ?_⟩
     have hbase₀ : γ t₀ ∈ (trivializationAt E (TangentSpace I) (γ t₀)).baseSet :=
       FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (γ t₀)
@@ -397,7 +397,7 @@ theorem parallelTransport_section_contMDiffOn_Ioo [I.Boundaryless]
     exact hY_cmat.congr_of_eventuallyEq heq
   exact hmdat.contMDiffWithinAt
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction

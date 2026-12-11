@@ -1,21 +1,63 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.OriginalRayLocalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.GaussianTailRate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeHorizon
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeEndpoint
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.GaussianTailRate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeInitialUpperBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.OriginalRayLocalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeHorizon
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.MinMax
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Set MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def boundedGeometryNoncollapseEpsilon (n : ℕ) (H K c : ℝ) : ℝ :=
   min (originalRayLocalizationEpsilon n / 2)
@@ -132,32 +174,30 @@ variable {E F M : Type*}
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem fixed_terminal_ball_noncollapsed_connected
     (H K c : ℝ) (hH : 0 < H) (hK : 0 < K) (hc : 0 < c)
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (time : RealTimeInterval.FlowTime D) (hT : 0 < (time : ℝ)) (hTH : (time : ℝ) ≤ H)
+    (S : SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
+    (time : Analysis.TimeInterval.RealTimeInterval.FlowTime D) (hT : 0 < (time : ℝ)) (hTH : (time : ℝ) ≤ H)
     (hnonneg : D.carrier ⊆ Ici (0 : ℝ))
     (hcarrier : Icc (0 : ℝ) (time : ℝ) ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) (time : ℝ) ⊆ D.regular)
     (hcomplete : ∀ t ∈ Icc (0 : ℝ) (time : ℝ),
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     (hbounded : ∃ Q : ℝ, ∀ t ∈ Icc (0 : ℝ) (time : ℝ), ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ Q)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ Q)
     (hinit : ∀ z : M,
-      Real.sqrt (normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z)) ≤ K)
+      Real.sqrt (normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z)) ≤ K)
     (hInj : ∀ p : M, ENNReal.ofReal c ≤
-      intrinsicInjectivityRadiusOf (I := I) (S.base.metric 0)
+      intrinsicInjectivityRadiusOf (I := I) (S.metric 0)
         (hcomplete 0 ⟨le_rfl, hT.le⟩) p)
-    (B : FlowMetricBall S time)
+    (B : Noncollapsing.FlowMetricBall S time)
     (hballSlab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hRm : ∀ t ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ), ∀ z ∈ B.set,
-      B.radius ^ 4 * FlowMetricBall.rmNormSq S t z ≤ 1) :
+      B.radius ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq S t z ≤ 1) :
     B.IsKappaNoncollapsed
       (boundedGeometryNoncollapseCoeff (Module.finrank ℝ E) H K c) := by
   let n := Module.finrank ℝ E
@@ -182,34 +222,34 @@ theorem fixed_terminal_ball_noncollapsed_connected
   have hballReg : Ioc (T - r ^ 2) T ⊆ D.regular :=
     fun _ ht ↦ hregular ⟨hleft.trans_lt ht.1, ht.2⟩
   have hballComplete : ∀ t ∈ Icc (T - r ^ 2) T,
-      RiemannianMetricComplete (I := I) (S.base.metric t) :=
+      RiemannianMetricComplete (I := I) (S.metric t) :=
     fun t ht ↦ hcomplete t (hballTimes ht)
   have hgT := hcomplete T ⟨hT.le, le_rfl⟩
   have hg0 := hcomplete 0 ⟨le_rfl, hT.le⟩
   obtain ⟨Q, hQ⟩ := hbounded
   have hqual : ∃ Q' : ℝ, 0 ≤ Q' ∧ ∀ t ∈ Icc (T - r ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ Q' :=
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ Q' :=
     ⟨max Q 0, le_max_right _ _, fun t ht z ↦ (hQ t (hballTimes ht) z).trans (le_max_left _ _)⟩
   have hRmQual : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ Q' : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ Q' := by
+        normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ Q' := by
     intro sigma _hsigma hslab
     exact ⟨Q, fun t ht z ↦ hQ t
       ⟨hnonneg (D.regular_subset (hslab ht)), ht.2⟩ z⟩
-  have hcontain : ∀ Z : E, Z ∈ lInjDomain S T B.center tau →
-      Real.sqrt ((S.base.metric T).inner B.center Z Z) ≤ 1 / (10 * Real.sqrt eps) →
-      ∀ s ∈ Icc (0 : ℝ) (Real.sqrt tau), lRegularizedCurve S T B.center Z s ∈ B.set := by
+  have hcontain : ∀ Z : E, Z ∈ lInjDomain S D T B.center tau →
+      Real.sqrt ((S.metric T).inner B.center Z Z) ≤ 1 / (10 * Real.sqrt eps) →
+      ∀ s ∈ Icc (0 : ℝ) (Real.sqrt tau), lRegularizedCurve S D T B.center Z s ∈ B.set := by
     intro Z hZ hnorm s hs
     have hloc := lRegCurve_mem_terminal_third_ball_of_fixed_rm S hS B
       hballSlab hballReg hRm hballComplete hqual eps heps hepsLoc Z hnorm hZ s hs
-    change riemannianEDistOf (I := I) (S.base.metric T) B.center
-      (lRegularizedCurve S T B.center Z s) < ENNReal.ofReal r
+    change riemannianEDistOf (I := I) (S.metric T) B.center
+      (lRegularizedCurve S D T B.center Z s) < ENNReal.ofReal r
     exact hloc.2.trans_le (ENNReal.ofReal_le_ofReal (by linarith only [hr] : r / 3 ≤ r))
-  have hinitial : ENNReal.ofReal nu ≤ DifferentialGeometry.PDE.RicciFlow.redVolume S T B.center T :=
+  have hinitial : ENNReal.ofReal nu ≤ DifferentialGeometry.RicciFlow.redVolume S T B.center T :=
     initial_reducedVolume_lower_connected H K c hH hK hc S hS T hT hTH
       hg0 hcarrier hregular ⟨Q, hQ⟩ hinit hInj B.center
-  have htransfer : DifferentialGeometry.PDE.RicciFlow.redVolume S T B.center T ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T B.center tau :=
+  have htransfer : DifferentialGeometry.RicciFlow.redVolume S T B.center T ≤
+      DifferentialGeometry.RicciFlow.redVolume S T B.center tau :=
     redVolume_initial_le_of_bounded_rm_on_nonnegative_carrier S hS T hgT B.center
       hnonneg hcarrier hregular ⟨Q, hQ⟩ tau htau htauT
   have hsplit := redVolume_fixed_terminal_ball_split S hS time hgT B
@@ -266,6 +306,6 @@ theorem fixed_terminal_ball_noncollapsed_connected
     _ ≤ ENNReal.ofReal B.volume.toReal := ENNReal.ofReal_le_ofReal hmass
     _ ≤ B.volume := ENNReal.ofReal_toReal_le
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

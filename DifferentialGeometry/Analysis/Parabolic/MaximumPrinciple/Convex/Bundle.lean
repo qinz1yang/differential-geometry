@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
-import DifferentialGeometry.Geometry.Operator.Family.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Semilinear
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,10 +11,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open Bundle Set Filter
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle Set Filter
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff Topology RealInnerProductSpace
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
 universe u uE uH uF
 
@@ -34,9 +36,8 @@ omit F [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
 structure IsBundleHeatReactionWithDriftOn
     [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
-    [∀ x, CompleteSpace (V x)]
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
-    (D : RealTimeInterval) (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval) (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (X : Real → (x : M) → TangentSpace I x)
     (source : Real → (x : M) → V x → V x → Real)
     (u : Real → (x : M) → V x) : Prop where
@@ -49,16 +50,15 @@ structure IsBundleHeatReactionWithDriftOn
   equation :
     ∀ ν : (x : M) → V x, ∀ t : Real, t ∈ D.regular → ∀ x : M, Flat t x ν →
       HasDerivAt (fun s : Real => bundleInnerScalarization u ν s x)
-        (laplacianAt (I := I) G t (bundleInnerScalarization u ν t) x +
-          driftTerm (I := I) G t (X t) (bundleInnerScalarization u ν t) x +
+        (Family.laplacianAt (I := I) G t (bundleInnerScalarization u ν t) x +
+          Family.driftTerm (I := I) G t (X t) (bundleInnerScalarization u ν t) x +
           source t x (u t x) (ν x)) t
 
 omit F [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
 structure IsBundleHeatReactionOn [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
-    [∀ x, CompleteSpace (V x)]
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
-    (D : RealTimeInterval) (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval) (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (source : Real → (x : M) → V x → V x → Real)
     (u : Real → (x : M) → V x) : Prop where
   scalarTimeContinuousWithinAt :
@@ -70,14 +70,13 @@ structure IsBundleHeatReactionOn [∀ x, NormedAddCommGroup (V x)] [∀ x, Inner
   equation :
     ∀ ν : (x : M) → V x, ∀ t : Real, t ∈ D.regular → ∀ x : M, Flat t x ν →
       HasDerivAt (fun s : Real => bundleInnerScalarization u ν s x)
-        (laplacianAt (I := I) G t (bundleInnerScalarization u ν t) x +
+        (Family.laplacianAt (I := I) G t (bundleInnerScalarization u ν t) x +
           source t x (u t x) (ν x)) t
 
 omit F [NormedAddCommGroup F] [InnerProductSpace Real F] [CompleteSpace F]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V] in
-structure HasFlatSupportSectionsOn (I : ModelWithCorners Real E H)
-    [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
-    [∀ x, CompleteSpace (V x)]
+structure HasFlatSupportSectionsOn
+    [∀ x, NormedAddCommGroup (V x)]
     (timeSet : Set Real)
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
     (N : (x : M) → Set (V x)) (support : Real → (x : M) → V x → Real) : Prop where
@@ -108,7 +107,7 @@ omit [CompleteSpace E] F [NormedAddCommGroup F] [InnerProductSpace Real F]
 theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_support_tangent
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (X : Real → (x : M) → TangentSpace I x)
     {T : Real} (hT : 0 < T)
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
@@ -124,7 +123,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
       (∀ q : V x, q ∈ C t x → inner ℝ ν (q - p) ≤ 0) → ν ∈ N x)
     (source : Real → (x : M) → V x → V x → Real)
     (u : Real → (x : M) → V x)
-    (hsol : IsBundleHeatReactionWithDriftOn Flat (RealTimeInterval.closed 0 T hT.le) G X source u)
+    (hsol : IsBundleHeatReactionWithDriftOn Flat (TimeInterval.RealTimeInterval.closed 0 T hT.le) G X source u)
     (R : ℝ)
     (hbound : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, ‖u t x‖ ≤ R)
     (R₀ : ℝ)
@@ -136,7 +135,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
     (hCdist_cont : ContinuousOn
       (fun q : Real × M => Metric.infDist (u q.1 q.2) (C q.1 q.2))
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
-    (hflat : HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T) Flat N support)
+    (hflat : HasFlatSupportSectionsOn (Set.Icc 0 T) Flat N support)
     (hsupport_cont : ∀ ν : (x : M) → V x, ∀ x : M,
       ContinuousOn (fun t : Real => support t x (ν x)) (Set.Icc 0 T))
     (hsupport_time : ∀ ν : (x : M) → V x, ∀ t : Real, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M,
@@ -158,7 +157,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
       (isCompact_Icc (a := (0 : Real)) (b := t)).prod CompactSpace.isCompact_univ
     have hQne : Q.Nonempty :=
       ⟨(0, x), Set.mk_mem_prod ⟨le_rfl, ht.1⟩ (Set.mem_univ x)⟩
-    have hQsub : Q ⊆ (RealTimeInterval.closed 0 T hT.le).carrier ×ˢ univ := by
+    have hQsub : Q ⊆ (TimeInterval.RealTimeInterval.closed 0 T hT.le).carrier ×ˢ univ := by
       intro q hq
       exact ⟨⟨hq.1.1, hq.1.2.trans ht.2.le⟩, hq.2⟩
     have hdcont : ContinuousOn d Q := by
@@ -179,19 +178,19 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         have hinit' : u 0 q₀.2 ∈ C 0 q₀.2 := hinit q₀.2
         have hinitC : u q₀.1 q₀.2 ∈ C q₀.1 q₀.2 := by
           simpa [hzero] using hinit'
-        have hz : Metric.infDist (u q₀.1 q₀.2) (C q₀.1 q₀.2) = 0 :=
+        have : Metric.infDist (u q₀.1 q₀.2) (C q₀.1 q₀.2) = 0 :=
           Metric.infDist_zero_of_mem hinitC
         dsimp [d]
         rw [hzero]
         have hz0 : Metric.infDist (u 0 q₀.2) (C 0 q₀.2) = 0 :=
           Metric.infDist_zero_of_mem (hinit q₀.2)
         simp [hz0]
-      linarith
-    have hq₀regularity : q₀.1 ∈ (RealTimeInterval.closed 0 T hT.le).regular := by
+      exact (ne_of_gt hdq₀pos) this
+    have hq₀regularity : q₀.1 ∈ (TimeInterval.RealTimeInterval.closed 0 T hT.le).regular := by
       change q₀.1 ∈ Set.Ioo 0 T
       exact ⟨hq₀tpos, lt_of_le_of_lt hq₀Q.1.2 ht.2⟩
-    have hq₀carrier : q₀.1 ∈ (RealTimeInterval.closed 0 T hT.le).carrier :=
-      (RealTimeInterval.closed 0 T hT.le).regular_subset hq₀regularity
+    have hq₀carrier : q₀.1 ∈ (TimeInterval.RealTimeInterval.closed 0 T hT.le).carrier :=
+      (TimeInterval.RealTimeInterval.closed 0 T hT.le).regular_subset hq₀regularity
     obtain ⟨p, hpC, hpmin⟩ :=
       exists_norm_eq_iInf_of_complete_convex (hCne q₀.1 q₀.2) (hCclosed q₀.1 q₀.2).isComplete
         (hCconvex q₀.1 q₀.2) (u q₀.1 q₀.2)
@@ -228,7 +227,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
             rw [real_inner_comm]
             rw [← inner_sub_right]
             exact hqle
-          linarith
+          exact sub_nonpos.mp hqle'
       · exact (hsupp q₀.1 q₀.2 p).mp hpC ν' hν'N
     have hmain : inner ℝ (u q₀.1 q₀.2) ν' - support q₀.1 q₀.2 ν' = ‖ν'‖ ^ 2 := by
       rw [hsupp_eq]
@@ -325,7 +324,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
       have hgrad_eq : (fun y : M => gradientFun (I := I) (G.metric q₀.1) (z q₀.1) y) =ᶠ[nhds q₀.2]
           (fun y : M => gradientFun (I := I) (G.metric q₀.1) z' y) := by
         filter_upwards [heq_z.eventuallyEq_nhds] with y hy
-        unfold gradientFun metricSharp
+        unfold gradientFun DifferentialGeometry.Geometry.Metric.metricSharp
         congr 1
         apply LinearMap.ext
         intro v
@@ -340,8 +339,8 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
           TotalSpace.mk' E y (gradientFun (I := I) (G.metric q₀.1) z' y)
         rw [hy]
       exact hgrad'.congr_of_eventuallyEq htotal
-    have hzlap : laplacianAt (I := I) G q₀.1 (z q₀.1) q₀.2 ≤ 0 :=
-      laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint (I := I) G q₀.1 hzspatial
+    have hzlap : Family.laplacianAt (I := I) G q₀.1 (z q₀.1) q₀.2 ≤ 0 :=
+      Family.laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint (I := I) G q₀.1 hzspatial
         BoundarylessManifold.isInteriorPoint hf hf_near hgrad
     have hztimeMax : IsMaxOn (fun s ↦ z s q₀.2) (Set.Icc 0 q₀.1) q₀.1 := by
       intro s hs
@@ -351,18 +350,18 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         (bundleInnerScalarization u ν₀ q₀.1) q₀.2 :=
       (hsol.scalarSliceSmooth ν₀ q₀.1 hq₀regularity q₀.2 hν₀flat).mdifferentiableAt
         (by simp)
-    have hz'drift : driftTerm (I := I) G q₀.1 (X q₀.1) z' q₀.2 = 0 := by
-      have hneg := driftTerm_eq_zero_at_spatial_min_of_isInteriorPoint
+    have hz'drift : Family.driftTerm (I := I) G q₀.1 (X q₀.1) z' q₀.2 = 0 := by
+      have hneg := Family.driftTerm_eq_zero_at_spatial_min_of_isInteriorPoint
         (I := I) G q₀.1 (X q₀.1) hz'spatial.neg
           BoundarylessManifold.isInteriorPoint
           (hz'ContMDiffAt.mdifferentiableAt (by simp)).neg
       have hneg_eq : (fun y : M => -z' y) = (-1 : Real) • z' := by
         funext y
         simp
-      rw [hneg_eq, driftTerm_const_smul (I := I) G q₀.1 (X q₀.1) (-1)
+      rw [hneg_eq, Family.driftTerm_const_smul (I := I) G q₀.1 (X q₀.1) (-1)
         (hz'ContMDiffAt.mdifferentiableAt (by simp))] at hneg
-      linarith
-    have hdriftScalar : driftTerm (I := I) G q₀.1 (X q₀.1)
+      linarith only [hneg]
+    have hdriftScalar : Family.driftTerm (I := I) G q₀.1 (X q₀.1)
         (bundleInnerScalarization u ν₀ q₀.1) q₀.2 = 0 := by
       let fsub : M → Real :=
         fun y ↦ bundleInnerScalarization u ν₀ q₀.1 y - c
@@ -371,12 +370,12 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
       have hscale : z' = Real.exp (-KK * q₀.1) • fsub := by
         funext y
         simp [z', fsub, smul_eq_mul]
-      rw [hscale, driftTerm_const_smul (I := I) G q₀.1 (X q₀.1)
+      rw [hscale, Family.driftTerm_const_smul (I := I) G q₀.1 (X q₀.1)
         (Real.exp (-KK * q₀.1)) hfsub] at hz'drift
-      have hfsubDrift : driftTerm (I := I) G q₀.1 (X q₀.1) fsub q₀.2 =
-          driftTerm (I := I) G q₀.1 (X q₀.1)
+      have hfsubDrift : Family.driftTerm (I := I) G q₀.1 (X q₀.1) fsub q₀.2 =
+          Family.driftTerm (I := I) G q₀.1 (X q₀.1)
             (bundleInnerScalarization u ν₀ q₀.1) q₀.2 := by
-        exact driftTerm_sub_const (I := I) G q₀.1 (X q₀.1) c hscalarMDiff
+        exact Family.driftTerm_sub_const (I := I) G q₀.1 (X q₀.1) c hscalarMDiff
       rw [hfsubDrift] at hz'drift
       exact (mul_eq_zero.mp hz'drift).resolve_left (Real.exp_ne_zero _)
     have hscalarEq := hsol.equation ν₀ q₀.1 hq₀regularity q₀.2 hν₀flat
@@ -392,14 +391,14 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         (Filter.Eventually.of_forall fun _ => rfl)
     have hinnerDiff : HasDerivAt
         (fun s : Real => inner ℝ (u s q₀.2) (ν₀ q₀.2) - support s q₀.2 (ν₀ q₀.2))
-        (laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 +
+        (Family.laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 +
           source q₀.1 q₀.2 (u q₀.1 q₀.2) (ν₀ q₀.2) -
           support' q₀.1 q₀.2 (ν₀ q₀.2)) q₀.1 := by
       exact (hscalarEq.sub hsupport_time_s).congr_of_eventuallyEq
         (Filter.Eventually.of_forall fun _ => rfl)
     have hzderiv : HasDerivAt (fun s ↦ z s q₀.2)
         (Real.exp (-KK * q₀.1) *
-            (laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 +
+            (Family.laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 +
               source q₀.1 q₀.2 (u q₀.1 q₀.2) (ν₀ q₀.2) -
               support' q₀.1 q₀.2 (ν₀ q₀.2)) -
           KK * Real.exp (-KK * q₀.1) *
@@ -409,7 +408,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
       ring
     have hztime : 0 ≤
         Real.exp (-KK * q₀.1) *
-            (laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 +
+            (Family.laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 +
               source q₀.1 q₀.2 (u q₀.1 q₀.2) (ν₀ q₀.2) -
               support' q₀.1 q₀.2 (ν₀ q₀.2)) -
           KK * Real.exp (-KK * q₀.1) *
@@ -425,9 +424,9 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
       exact
         (gradientFun_contMDiffAt (I := I) (G.metric q₀.1)
           (hg.sub contMDiffAt_const)).mdifferentiableAt (by simp)
-    have hzlapEq : laplacianAt (I := I) G q₀.1 (z q₀.1) q₀.2 =
+    have hzlapEq : Family.laplacianAt (I := I) G q₀.1 (z q₀.1) q₀.2 =
         Real.exp (-KK * q₀.1) *
-          laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 := by
+          Family.laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 := by
       have hcongr := laplacian_congr_of_eventuallyEq (I := I) (G.connection q₀.1) (G.metric q₀.1)
         hzContMDiffAt hz'ContMDiffAt heq_z
       have hsmul : laplacian (I := I) (G.connection q₀.1) (G.metric q₀.1) z' q₀.2 =
@@ -438,7 +437,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         simpa [z', Pi.smul_def, smul_eq_mul] using hsm
       have haddc : laplacian (I := I) (G.connection q₀.1) (G.metric q₀.1)
           (fun y : M => bundleInnerScalarization u ν₀ q₀.1 y - c) q₀.2 =
-          laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 := by
+          Family.laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 := by
         have hg_near : ∀ᶠ y in nhds q₀.2, MDifferentiableAt I 𝓘(Real, Real)
             (bundleInnerScalarization u ν₀ q₀.1) y := by
           have hg := hsol.scalarSliceSmooth ν₀ q₀.1 hq₀regularity q₀.2 hν₀flat
@@ -449,25 +448,22 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
           exact (gradientFun_contMDiffAt (I := I) (G.metric q₀.1) hg).mdifferentiableAt (by simp)
         have hadd := laplacian_add_const (I := I) (G.connection q₀.1) (G.metric q₀.1) (-c)
           hg_near hgradg
-        simpa [laplacianAt, sub_eq_add_neg, add_comm] using hadd
+        simpa [Family.laplacianAt, sub_eq_add_neg, add_comm] using hadd
       calc
-        laplacianAt (I := I) G q₀.1 (z q₀.1) q₀.2
+        Family.laplacianAt (I := I) G q₀.1 (z q₀.1) q₀.2
             = laplacian (I := I) (G.connection q₀.1) (G.metric q₀.1) (z q₀.1) q₀.2 := by rfl
         _ = laplacian (I := I) (G.connection q₀.1) (G.metric q₀.1) z' q₀.2 := hcongr
         _ = Real.exp (-KK * q₀.1) * laplacian (I := I) (G.connection q₀.1) (G.metric q₀.1)
               (fun y : M => bundleInnerScalarization u ν₀ q₀.1 y - c) q₀.2 := hsmul
         _ = Real.exp (-KK * q₀.1) *
-              laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 := by
+              Family.laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 := by
                 rw [haddc]
     have hparabolicNonneg : 0 ≤
         Real.exp (-KK * q₀.1) *
           (source q₀.1 q₀.2 (u q₀.1 q₀.2) ν' - support' q₀.1 q₀.2 ν' - KK * ‖ν'‖ ^ 2) := by
       rw [hzlapEq] at hzlap
       rw [hν₀at, hmain] at hztime
-      have hL' : laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 ≤ 0 := by
-        have hpos : 0 < Real.exp (-KK * q₀.1) := Real.exp_pos _
-        nlinarith
-      nlinarith [hL', hztime, Real.exp_pos (-KK * q₀.1)]
+      nlinarith only [hzlap, hztime]
     have hsupp_eq' : support q₀.1 q₀.2 (ν₀ q₀.2) = inner ℝ (ν₀ q₀.2) p := by
       rw [hν₀at]
       exact hsupp_eq
@@ -482,7 +478,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
     have hu_ball : u q₀.1 q₀.2 ∈ Metric.closedBall (0 : V q₀.2) (2 * R + R₀) := by
       have hb : ‖u q₀.1 q₀.2‖ ≤ 2 * R + R₀ := by
         have hb0 := hbound q₀.1 hq₀carrier q₀.2
-        nlinarith
+        linarith only [hb0, hRge, hR₀ge]
       rw [Metric.mem_closedBall]
       simpa [dist_eq_norm, sub_zero] using hb
     have hp_ball : p ∈ Metric.closedBall (0 : V q₀.2) (2 * R + R₀) := by
@@ -501,7 +497,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         simpa [ν'] using hdist₀.symm
       have hb : ‖p‖ ≤ 2 * R + R₀ := by
         have hb0 := hbound q₀.1 hq₀carrier q₀.2
-        nlinarith
+        linarith only [hdist, hinf, hdistp, hb0]
       rw [Metric.mem_closedBall]
       simpa [dist_eq_norm, sub_zero] using hb
     have hLip := (hL q₀.1 hq₀regularity q₀.2 (ν₀ q₀.2)).norm_sub_le hu_ball hp_ball
@@ -522,15 +518,15 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
     have hreaction : source q₀.1 q₀.2 (u q₀.1 q₀.2) ν' - support' q₀.1 q₀.2 ν' ≤
         (L : Real) * ‖ν'‖ ^ 2 := by
       rw [hν₀at] at hinnerLip hreactionp
-      linarith
+      linarith only [hinnerLip, hreactionp]
     have hstrict :
         Real.exp (-KK * q₀.1) *
           (source q₀.1 q₀.2 (u q₀.1 q₀.2) ν' - support' q₀.1 q₀.2 ν' -
             KK * ‖ν'‖ ^ 2) < 0 := by
       apply mul_neg_of_pos_of_neg (Real.exp_pos _)
       dsimp [KK]
-      nlinarith [sq_pos_of_pos hνpos]
-    linarith
+      nlinarith only [hreaction, sq_pos_of_pos hνpos]
+    exact (not_lt_of_ge hparabolicNonneg) hstrict
   intro t ht x
   rcases eq_or_lt_of_le ht.2 with htEq | htlt
   · by_cases hTzero : T = 0
@@ -546,7 +542,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         have hfilterT : 𝓝[Set.Iio T] T ≤ 𝓝[Set.Icc 0 T] T := by
           have hmem : Set.Icc 0 T ∈ 𝓝[Set.Iio T] T := by
             rw [mem_nhdsWithin]
-            refine ⟨Set.Ioi (T / 2), isOpen_Ioi, (by linarith : T / 2 < T), ?_⟩
+            refine ⟨Set.Ioi (T / 2), isOpen_Ioi, (by linarith only [hTpos] : T / 2 < T), ?_⟩
             rintro s ⟨hsgt, hslt⟩
             have hsgt' : T / 2 < s := hsgt
             have hslt' : s < T := hslt
@@ -587,10 +583,10 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
           have hle := (hsupp s x (u s x)).mp huC (ν₀ x) (hν₀N x)
           have hle' : inner ℝ (u s x) (ν₀ x) ≤ support s x (ν₀ x) := by
             simpa [real_inner_comm] using hle
-          linarith
+          exact sub_nonpos.mpr hle'
         have hnonpos : inner ℝ (u T x) (ν₀ x) - support T x (ν₀ x) ≤ 0 :=
           le_of_tendsto htend' hevent'
-        have hle' : inner ℝ (u T x) (ν₀ x) ≤ support T x (ν₀ x) := by linarith
+        have hle' : inner ℝ (u T x) (ν₀ x) ≤ support T x (ν₀ x) := sub_nonpos.mp hnonpos
         simpa [hν₀at, real_inner_comm] using hle'
       exact hmemC
   · exact hIco t ⟨ht.1, htlt⟩ x
@@ -600,7 +596,7 @@ omit [CompleteSpace E] F [NormedAddCommGroup F] [InnerProductSpace Real F]
 theorem bundle_closed_convex_time_dependent_heat_reaction_mem_of_support_tangent
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
     (C : Real → (x : M) → Set (V x)) (N : (x : M) → Set (V x))
@@ -615,7 +611,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_mem_of_support_tangent
       (∀ q : V x, q ∈ C t x → inner ℝ ν (q - p) ≤ 0) → ν ∈ N x)
     (source : Real → (x : M) → V x → V x → Real)
     (u : Real → (x : M) → V x)
-    (hsol : IsBundleHeatReactionOn Flat (RealTimeInterval.closed 0 T hT.le) G source u)
+    (hsol : IsBundleHeatReactionOn Flat (TimeInterval.RealTimeInterval.closed 0 T hT.le) G source u)
     (R : ℝ)
     (hbound : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, ‖u t x‖ ≤ R)
     (R₀ : ℝ)
@@ -627,7 +623,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_mem_of_support_tangent
     (hCdist_cont : ContinuousOn
       (fun q : Real × M => Metric.infDist (u q.1 q.2) (C q.1 q.2))
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
-    (hflat : HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T) Flat N support)
+    (hflat : HasFlatSupportSectionsOn (Set.Icc 0 T) Flat N support)
     (hsupport_cont : ∀ ν : (x : M) → V x, ∀ x : M,
       ContinuousOn (fun t : Real => support t x (ν x)) (Set.Icc 0 T))
     (hsupport_time : ∀ ν : (x : M) → V x, ∀ t : Real, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M,
@@ -637,13 +633,13 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_mem_of_support_tangent
         source t x p ν ≤ support' t x ν)
     (hinit : ∀ x : M, u 0 x ∈ C 0 x) :
     ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, u t x ∈ C t x := by
-  have hsol' : IsBundleHeatReactionWithDriftOn Flat (RealTimeInterval.closed 0 T hT.le)
+  have hsol' : IsBundleHeatReactionWithDriftOn Flat (TimeInterval.RealTimeInterval.closed 0 T hT.le)
       G (fun _ _ => 0) source u := by
     refine ⟨hsol.scalarTimeContinuousWithinAt, ?_, ?_⟩
     · intro ν t ht x hflat
       exact hsol.scalarSliceSmooth ν t ⟨ht.1.le, ht.2.le⟩ x hflat
     · intro ν t ht x hflat
-      simpa only [driftTerm_zero_drift, add_zero] using hsol.equation ν t ht x hflat
+      simpa only [Family.driftTerm_zero_drift, add_zero] using hsol.equation ν t ht x hflat
   exact bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_support_tangent
     G (fun _ _ => 0) hT Flat C N support support' hCclosed hCconvex hCne hsupp
     hsupport_sup hNnormal source u hsol' R hbound R₀ hCdist_bound L hL
@@ -654,7 +650,7 @@ omit [CompleteSpace E] F [NormedAddCommGroup F] [InnerProductSpace Real F]
 theorem bundle_closed_convex_heat_reaction_with_drift_mem_of_support_tangent
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (X : Real → (x : M) → TangentSpace I x)
     {T : Real} (hT : 0 < T)
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
@@ -669,7 +665,7 @@ theorem bundle_closed_convex_heat_reaction_with_drift_mem_of_support_tangent
       (∀ q : V x, q ∈ C x → inner ℝ ν (q - p) ≤ 0) → ν ∈ N x)
     (source : Real → (x : M) → V x → V x → Real)
     (u : Real → (x : M) → V x)
-    (hsol : IsBundleHeatReactionWithDriftOn Flat (RealTimeInterval.closed 0 T hT.le) G X source u)
+    (hsol : IsBundleHeatReactionWithDriftOn Flat (TimeInterval.RealTimeInterval.closed 0 T hT.le) G X source u)
     (R : ℝ)
     (hbound : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, ‖u t x‖ ≤ R)
     (L : NNReal)
@@ -678,7 +674,7 @@ theorem bundle_closed_convex_heat_reaction_with_drift_mem_of_support_tangent
     (hCdist_cont : ContinuousOn
       (fun q : Real × M => Metric.infDist (u q.1 q.2) (C q.2))
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
-    (hflat : HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T) Flat N (fun _ => support))
+    (hflat : HasFlatSupportSectionsOn (Set.Icc 0 T) Flat N (fun _ => support))
     (htangent : ∀ t : Real, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M, ∀ p : V x,
       p ∈ C x → ∀ ν : V x, ν ∈ N x → support x ν = inner ℝ ν p →
         source t x p ν ≤ 0)
@@ -706,7 +702,7 @@ omit [CompleteSpace E] F [NormedAddCommGroup F] [InnerProductSpace Real F]
 theorem bundle_closed_convex_heat_reaction_mem_of_support_tangent
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 < T)
     (Flat : Real → (x : M) → ((x : M) → V x) → Prop)
     (C : (x : M) → Set (V x)) (N : (x : M) → Set (V x))
@@ -720,7 +716,7 @@ theorem bundle_closed_convex_heat_reaction_mem_of_support_tangent
       (∀ q : V x, q ∈ C x → inner ℝ ν (q - p) ≤ 0) → ν ∈ N x)
     (source : Real → (x : M) → V x → V x → Real)
     (u : Real → (x : M) → V x)
-    (hsol : IsBundleHeatReactionOn Flat (RealTimeInterval.closed 0 T hT.le) G source u)
+    (hsol : IsBundleHeatReactionOn Flat (TimeInterval.RealTimeInterval.closed 0 T hT.le) G source u)
     (R : ℝ)
     (hbound : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, ‖u t x‖ ≤ R)
     (L : NNReal)
@@ -729,7 +725,7 @@ theorem bundle_closed_convex_heat_reaction_mem_of_support_tangent
     (hCdist_cont : ContinuousOn
       (fun q : Real × M => Metric.infDist (u q.1 q.2) (C q.2))
       (Set.Icc 0 T ×ˢ (Set.univ : Set M)))
-    (hflat : HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T) Flat N (fun _ => support))
+    (hflat : HasFlatSupportSectionsOn (Set.Icc 0 T) Flat N (fun _ => support))
     (htangent : ∀ t : Real, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M, ∀ p : V x,
       p ∈ C x → ∀ ν : V x, ν ∈ N x → support x ν = inner ℝ ν p →
         source t x p ν ≤ 0)

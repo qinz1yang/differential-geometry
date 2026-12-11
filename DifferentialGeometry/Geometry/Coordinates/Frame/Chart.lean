@@ -1,19 +1,23 @@
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import DifferentialGeometry.Tensor.Coordinates.ModelBasis
-import DifferentialGeometry.Bundle.TangentSpace
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -47,7 +51,7 @@ def centeredChartTangentEquiv (x : M) : TangentSpace I x ≃L[ℝ] E :=
 
 def centeredChartTangentBasis (x : M) :
     Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-  (chartModelBasis E).map
+  (Analysis.Multilinear.Coordinates.chartModelBasis E).map
     (centeredChartTangentEquiv (I := I) x).symm.toLinearEquiv
 
 omit [Module.Finite ℝ E] in
@@ -77,27 +81,27 @@ omit [Module.Finite ℝ E] in
 @[simp] lemma centeredChartTangentBasis_apply (x : M)
     (i : Fin (Module.finrank ℝ E)) :
     centeredChartTangentBasis (I := I) x i =
-      (centeredChartTangentEquiv (I := I) x).symm (chartModelBasis E i) := by
+      (centeredChartTangentEquiv (I := I) x).symm (Analysis.Multilinear.Coordinates.chartModelBasis E i) := by
   rfl
 
 lemma tangent_model_equiv_centered_chart_basis (x : M)
     (i : Fin (Module.finrank ℝ E)) :
     tangentSpaceModelContinuousLinearEquiv (I := I) x
         (centeredChartTangentBasis (I := I) x i) =
-      chartModelBasis E i := by
+      Analysis.Multilinear.Coordinates.chartModelBasis E i := by
   calc
     tangentSpaceModelContinuousLinearEquiv (I := I) x
         (centeredChartTangentBasis (I := I) x i) =
       centeredChartTangentEquiv (I := I) x
         (centeredChartTangentBasis (I := I) x i) := by
           exact (centeredChartTangentEquiv_apply (I := I) x _).symm
-    _ = chartModelBasis E i := by
+    _ = Analysis.Multilinear.Coordinates.chartModelBasis E i := by
       rw [centeredChartTangentBasis_apply, ContinuousLinearEquiv.apply_symm_apply]
 
 lemma tangent_model_equiv_symm_chart_basis (x : M)
     (i : Fin (Module.finrank ℝ E)) :
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-        (chartModelBasis E i) =
+        (Analysis.Multilinear.Coordinates.chartModelBasis E i) =
       centeredChartTangentBasis (I := I) x i := by
   apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
   rw [ContinuousLinearEquiv.apply_symm_apply,
@@ -105,28 +109,28 @@ lemma tangent_model_equiv_symm_chart_basis (x : M)
 
 @[simp] lemma centeredChartTangentBasis_repr (x : M) (v : TangentSpace I x) :
     (centeredChartTangentBasis (I := I) x).repr v =
-      (chartModelBasis E).repr (centeredChartTangentEquiv (I := I) x v) := by
+      (Analysis.Multilinear.Coordinates.chartModelBasis E).repr (centeredChartTangentEquiv (I := I) x v) := by
   simp only [centeredChartTangentBasis, Module.Basis.map_repr,
     LinearEquiv.trans_apply, ContinuousLinearEquiv.coe_symm_toLinearEquiv,
     ContinuousLinearEquiv.symm_symm]
 
 def chartBasisVecFiber (x₀ : M) (i : Fin (Module.finrank ℝ E)) (x : M) :
     TangentSpace I x :=
-  (trivializationAt E (TangentSpace I) x₀).symmL ℝ x ((chartModelBasis E) i)
+  (trivializationAt E (TangentSpace I) x₀).symmL ℝ x ((Analysis.Multilinear.Coordinates.chartModelBasis E) i)
 
 theorem localFrame_eq_chartBasisVec
     (alpha : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) alpha).baseSet)
     (i : Fin (Module.finrank Real E)) :
     (trivializationAt E (TangentSpace I) alpha).localFrame
-        (chartModelBasis E) i x =
+        (Analysis.Multilinear.Coordinates.chartModelBasis E) i x =
       chartBasisVecFiber (I := I) alpha i x := by
   rw [(trivializationAt E (TangentSpace I) alpha).localFrame_apply_of_mem_baseSet
-    (chartModelBasis E) hx]
+    (Analysis.Multilinear.Coordinates.chartModelBasis E) hx]
   rw [Bundle.Trivialization.basisAt, Module.Basis.map_apply]
   change ((trivializationAt E (TangentSpace I) alpha).linearEquivAt Real x hx).symm
-      (chartModelBasis E i) =
-    (trivializationAt E (TangentSpace I) alpha).symmL Real x (chartModelBasis E i)
+      (Analysis.Multilinear.Coordinates.chartModelBasis E i) =
+    (trivializationAt E (TangentSpace I) alpha).symmL Real x (Analysis.Multilinear.Coordinates.chartModelBasis E i)
   rw [(trivializationAt E (TangentSpace I) alpha).symmL_apply hx]
   rfl
 
@@ -145,9 +149,9 @@ lemma trivializationAt_chartBasisVec_snd
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     (trivializationAt E (TangentSpace I) x₀
         ⟨x, chartBasisVecFiber (I := I) x₀ i x⟩).2
-      = (chartModelBasis E) i := by
+      = (Analysis.Multilinear.Coordinates.chartModelBasis E) i := by
   have h := (trivializationAt E (TangentSpace I) x₀).apply_mk_symm hx
-    ((chartModelBasis E) i)
+    ((Analysis.Multilinear.Coordinates.chartModelBasis E) i)
   rw [chartBasisVecFiber, Trivialization.symmL_apply _ hx]
   exact congrArg Prod.snd h
 
@@ -160,7 +164,7 @@ lemma chartBasisVec_contMDiffOn
       (IB := I) (n := ∞) (s := fun x => chartBasisVecFiber (I := I) x₀ i x)
   refine hiff.mpr ?_
   have hconst : ContMDiffOn I 𝓘(ℝ, E) ∞
-      (fun _ : M => (chartModelBasis E) i)
+      (fun _ : M => (Analysis.Multilinear.Coordinates.chartModelBasis E) i)
       (trivializationAt E (TangentSpace I) x₀).baseSet :=
     contMDiffOn_const
   refine hconst.congr ?_
@@ -172,7 +176,7 @@ lemma chartAlphaFrame_section_contMDiffOn
     ContMDiffOn I I.tangent ∞
       (fun b : M => TotalSpace.mk' E b
         ((trivializationAt E (TangentSpace I) α).symmL ℝ b
-          (chartModelBasis E i)))
+          (Analysis.Multilinear.Coordinates.chartModelBasis E i)))
       (chartAt H α).source := by
   have h_baseSet :
       (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
@@ -186,7 +190,7 @@ lemma chartAlphaFrame_section_contMDiffOn
 def chartBasisFamily (x₀ : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-  (chartModelBasis E).map
+  (Analysis.Multilinear.Coordinates.chartModelBasis E).map
     (ContinuousLinearEquiv.toLinearEquiv
       ((trivializationAt E (TangentSpace I) x₀).continuousLinearEquivAt ℝ x hx).symm)
 
@@ -198,7 +202,7 @@ lemma chartBasisFamily_apply (x₀ : M) {x : M}
   unfold chartBasisFamily chartBasisVecFiber
   rw [Module.Basis.map_apply]
   exact congrFun ((trivializationAt E (TangentSpace I) x₀).symm_continuousLinearEquivAt_eq hx)
-    ((chartModelBasis E) i)
+    ((Analysis.Multilinear.Coordinates.chartModelBasis E) i)
 
 lemma chartBasisFamily_linearIndependent (x₀ : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
@@ -217,8 +221,8 @@ theorem mfderiv_chartModelBasis_eq_sum
     (f : E → M) {x : E} (hf : MDifferentiableAt (modelWithCornersSelf ℝ E) I f x)
     (y₀ : M) (hy : f x ∈ (trivializationAt E (TangentSpace I) y₀).baseSet)
     (i : Fin (Module.finrank ℝ E)) :
-    mfderiv (modelWithCornersSelf ℝ E) I f x ((chartModelBasis E) i) =
-      ∑ k, (LinearMap.toMatrix (chartModelBasis E) (chartModelBasis E)
+    mfderiv (modelWithCornersSelf ℝ E) I f x ((Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+      ∑ k, (LinearMap.toMatrix (Analysis.Multilinear.Coordinates.chartModelBasis E) (Analysis.Multilinear.Coordinates.chartModelBasis E)
             (fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x).toLinearMap) k i •
         chartBasisVecFiber (I := I) y₀ k (f x) := by
   have hy_chart : f x ∈ (chartAt H y₀).source := by
@@ -237,30 +241,30 @@ theorem mfderiv_chartModelBasis_eq_sum
     trivializationAt E (TangentSpace I) y₀
   apply (T₀.continuousLinearEquivAt ℝ (f x) hy).injective
   have hrepr :
-      (fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x) ((chartModelBasis E) i) =
-        ∑ k, (LinearMap.toMatrix (chartModelBasis E) (chartModelBasis E)
+      (fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x) ((Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+        ∑ k, (LinearMap.toMatrix (Analysis.Multilinear.Coordinates.chartModelBasis E) (Analysis.Multilinear.Coordinates.chartModelBasis E)
               (fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x).toLinearMap) k i •
-          (chartModelBasis E) k := by
+          (Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
     simp only [LinearMap.toMatrix_apply]
     exact
-      (((chartModelBasis E).sum_repr
+      (((Analysis.Multilinear.Coordinates.chartModelBasis E).sum_repr
         ((fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x)
-          ((chartModelBasis E) i))).symm)
+          ((Analysis.Multilinear.Coordinates.chartModelBasis E) i))).symm)
   calc
     T₀.continuousLinearEquivAt ℝ (f x) hy
-        (mfderiv (modelWithCornersSelf ℝ E) I f x ((chartModelBasis E) i))
+        (mfderiv (modelWithCornersSelf ℝ E) I f x ((Analysis.Multilinear.Coordinates.chartModelBasis E) i))
         = (fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x)
-            ((chartModelBasis E) i) := by
+            ((Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
           rw [Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ) T₀ hy]
           rw [TangentBundle.continuousLinearMapAt_trivializationAt
             (I := I) (x₀ := y₀) (x := f x) hy_chart]
           rw [hchain]
           rfl
-    _ = ∑ k, (LinearMap.toMatrix (chartModelBasis E) (chartModelBasis E)
+    _ = ∑ k, (LinearMap.toMatrix (Analysis.Multilinear.Coordinates.chartModelBasis E) (Analysis.Multilinear.Coordinates.chartModelBasis E)
           (fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x).toLinearMap) k i •
-            (chartModelBasis E) k := hrepr
+            (Analysis.Multilinear.Coordinates.chartModelBasis E) k := hrepr
     _ = T₀.continuousLinearEquivAt ℝ (f x) hy
-          (∑ k, (LinearMap.toMatrix (chartModelBasis E) (chartModelBasis E)
+          (∑ k, (LinearMap.toMatrix (Analysis.Multilinear.Coordinates.chartModelBasis E) (Analysis.Multilinear.Coordinates.chartModelBasis E)
               (fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x).toLinearMap) k i •
             chartBasisVecFiber (I := I) y₀ k (f x)) := by
           rw [map_sum]
@@ -270,10 +274,10 @@ theorem mfderiv_chartModelBasis_eq_sum
           have hbasis :
               chartBasisVecFiber (I := I) y₀ k (f x) =
                 (T₀.continuousLinearEquivAt ℝ (f x) hy).symm
-                  ((chartModelBasis E) k) := by
+                  ((Analysis.Multilinear.Coordinates.chartModelBasis E) k) := by
             unfold chartBasisVecFiber
             exact (congrFun (T₀.symm_continuousLinearEquivAt_eq hy)
-              ((chartModelBasis E) k)).symm
+              ((Analysis.Multilinear.Coordinates.chartModelBasis E) k)).symm
           rw [hbasis, ContinuousLinearEquiv.apply_symm_apply]
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Frame

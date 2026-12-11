@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
-import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
+
+public section
 
 noncomputable section
 
@@ -50,13 +54,10 @@ private theorem integrable_fixed_density_tensor_terms
     (0, EuclideanSpace.single j 1))] using
     integrable_tensor_mul_lp hτ hψ (hdηr j) (hP j)
 
-open Bundle Manifold
-open scoped ContDiff Manifold NNReal
+open _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold NNReal
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -82,7 +83,7 @@ private theorem smoothScalarDirichlet_chartInverse_bounds
   let U := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hU : IsOpen U := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
   have hP : ContDiffOn ℝ (⊤ : ℕ∞) ψ U := by
-    apply (scalarOnE_contDiffOn α v.smooth).comp
+    apply (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn α v.smooth).comp
       (toEuclidean (E := EuN)).symm.contDiff.contDiffOn
     rintro z ⟨y, hy, rfl⟩
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hy
@@ -137,7 +138,7 @@ theorem exists_lp_dual_of_fixed_density_cutoff_equation
   have hlift {f : ℝ × EuStd → ℝ} (hf : ContinuousOn f O) : MemLp f ∞ ν := by
     have hb := (hf.mono hKO).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (μ.restrict (Icc a b)).prod volume)
+      (_root_.Set.prod_mono Subset.rfl subset_closure) (μ := (μ.restrict (Icc a b)).prod volume)
     rw [← Measure.prod_restrict, Measure.restrict_restrict_of_subset (Subset.rfl : Icc a b ⊆ Icc a b)] at hb
     exact hb
   have hηall : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : ℝ × EuStd => η p.2) O :=

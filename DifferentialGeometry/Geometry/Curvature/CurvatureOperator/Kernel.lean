@@ -1,7 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Tactic
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.TensorField.Algebra.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,8 +22,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -25,7 +38,7 @@ def twoFormTensorAt {x : M}
     Tensor0SSpace 2 I x :=
   a.toContinuousMultilinearMap
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] in
 @[simp] theorem twoFormTensorAt_apply {x : M}
     (a : TangentSpace I x [⋀^Fin 2]→L[Real] Real)
     (v : Fin 2 -> TangentSpace I x) :
@@ -35,7 +48,7 @@ omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
 def curvatureOperatorPairingAt (g : SmoothRiemannianMetric I M) (x : M)
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (a b : TangentSpace I x [⋀^Fin 2]→L[Real] Real) : Real :=
-  -(1 / 2 : Real) * inner0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x)
+  -(1 / 2 : Real) * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 4 (A : Tensor04At (I := I) (M := M) x)
     (Tensor0SSpace.product (twoFormTensorAt (I := I) a) (twoFormTensorAt (I := I) b))
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
@@ -62,7 +75,7 @@ private theorem twoFormTensorProduct_add_left {x : M}
   intro v
   rw [Tensor0SSpace.product_apply]
   change (a + b) (v ∘ Fin.castAdd 2) * c (v ∘ Fin.natAdd 2) = _
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.product_apply,
+  rw [ContinuousAlternatingMap.add_apply, add_apply, Tensor0SSpace.product_apply,
     Tensor0SSpace.product_apply]
   change (a (v ∘ Fin.castAdd 2) + b (v ∘ Fin.castAdd 2)) *
       c (v ∘ Fin.natAdd 2) =
@@ -93,7 +106,7 @@ omit [CompleteSpace E] [T2Space M] in
     (b : TangentSpace I x [⋀^Fin 2]→L[Real] Real) :
     curvatureOperatorPairingAt (I := I) g x A 0 b = 0 := by
   rw [curvatureOperatorPairingAt, twoFormTensorProduct_zero_left]
-  simp [inner0S, MetricFiberData.inner]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
 omit [CompleteSpace E] [T2Space M] in
 theorem curvatureOperatorPairingAt_add_left
@@ -103,7 +116,7 @@ theorem curvatureOperatorPairingAt_add_left
     curvatureOperatorPairingAt (I := I) g x A (a + b) c =
       curvatureOperatorPairingAt (I := I) g x A a c +
         curvatureOperatorPairingAt (I := I) g x A b c := by
-  rw [curvatureOperatorPairingAt, twoFormTensorProduct_add_left, inner0S_add_right]
+  rw [curvatureOperatorPairingAt, twoFormTensorProduct_add_left, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_add_right]
   unfold curvatureOperatorPairingAt
   ring
 
@@ -115,7 +128,7 @@ theorem curvatureOperatorPairingAt_smul_left
     curvatureOperatorPairingAt (I := I) g x A (c • a) b =
       c * curvatureOperatorPairingAt (I := I) g x A a b := by
   rw [curvatureOperatorPairingAt, twoFormTensorProduct_smul_left]
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_smul_right]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_right]
   unfold curvatureOperatorPairingAt
   ring
 
@@ -143,7 +156,7 @@ private theorem twoFormTensorProduct_add_right {x : M}
   intro v
   rw [Tensor0SSpace.product_apply]
   change a (v ∘ Fin.castAdd 2) * (b + c) (v ∘ Fin.natAdd 2) = _
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.product_apply,
+  rw [ContinuousAlternatingMap.add_apply, add_apply, Tensor0SSpace.product_apply,
     Tensor0SSpace.product_apply]
   change a (v ∘ Fin.castAdd 2) *
       (b (v ∘ Fin.natAdd 2) + c (v ∘ Fin.natAdd 2)) =
@@ -174,7 +187,7 @@ omit [CompleteSpace E] [T2Space M] in
     (a : TangentSpace I x [⋀^Fin 2]→L[Real] Real) :
     curvatureOperatorPairingAt (I := I) g x A a 0 = 0 := by
   rw [curvatureOperatorPairingAt, twoFormTensorProduct_zero_right]
-  simp [inner0S, MetricFiberData.inner]
+  simp [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
 omit [CompleteSpace E] [T2Space M] in
 theorem curvatureOperatorPairingAt_add_right
@@ -184,7 +197,7 @@ theorem curvatureOperatorPairingAt_add_right
     curvatureOperatorPairingAt (I := I) g x A a (b + c) =
       curvatureOperatorPairingAt (I := I) g x A a b +
         curvatureOperatorPairingAt (I := I) g x A a c := by
-  rw [curvatureOperatorPairingAt, twoFormTensorProduct_add_right, inner0S_add_right]
+  rw [curvatureOperatorPairingAt, twoFormTensorProduct_add_right, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_add_right]
   unfold curvatureOperatorPairingAt
   ring
 
@@ -196,7 +209,7 @@ theorem curvatureOperatorPairingAt_smul_right
     curvatureOperatorPairingAt (I := I) g x A a (c • b) =
       c * curvatureOperatorPairingAt (I := I) g x A a b := by
   rw [curvatureOperatorPairingAt, twoFormTensorProduct_smul_right]
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_smul_right]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_right]
   unfold curvatureOperatorPairingAt
   ring
 
@@ -240,6 +253,6 @@ omit [CompleteSpace E] [T2Space M] in
   ext a
   simp only [Submodule.mem_top, iff_true]
   intro b
-  simp [curvatureOperatorPairingAt, inner0S, MetricFiberData.inner]
+  simp [curvatureOperatorPairingAt, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
 end DifferentialGeometry.Geometry.Curvature

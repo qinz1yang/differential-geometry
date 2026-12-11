@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
+
+@[expose] public section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Combinatorics
+namespace DifferentialGeometry.Analysis.Sobolev
+
 
 noncomputable def markGrid (b : ℕ → ℝ) : ℕ → ℕ → ℝ
   | 0, w => antidiagonalTupleGridWindow b (w + 1)
@@ -50,21 +54,21 @@ lemma mulConst_mono {a c a' c' : ℕ} (ha : a ≤ a') (hc : c ≤ c') :
     antidiagonalTupleGridWindowMulConst a c ≤
       antidiagonalTupleGridWindowMulConst a' c' := by
   have hnn : ∀ j k : ℕ, (0 : ℝ) ≤
-      antidiagonalTupleGridCount j * antidiagonalTupleGridCount k :=
-    fun j k => mul_nonneg (antidiagonalTupleGridCount_nonneg j)
-      (antidiagonalTupleGridCount_nonneg k)
+      Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k :=
+    fun j k => mul_nonneg (Combinatorics.compositionGridCount_nonneg j)
+      (Combinatorics.compositionGridCount_nonneg k)
   rw [antidiagonalTupleGridWindowMulConst, antidiagonalTupleGridWindowMulConst]
   have h1 : (∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-        antidiagonalTupleGridCount j * antidiagonalTupleGridCount k) ≤
+        Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k) ≤
       ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c' + 1),
-        antidiagonalTupleGridCount j * antidiagonalTupleGridCount k := by
+        Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k := by
     refine Finset.sum_le_sum (fun j _ => ?_)
     exact Finset.sum_le_sum_of_subset_of_nonneg
       (fun z hz => Finset.mem_range.mpr (by rw [Finset.mem_range] at hz; omega)) (fun k _ _ => hnn j k)
   have h2 : (∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c' + 1),
-        antidiagonalTupleGridCount j * antidiagonalTupleGridCount k) ≤
+        Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k) ≤
       ∑ j ∈ Finset.range (a' + 1), ∑ k ∈ Finset.range (c' + 1),
-        antidiagonalTupleGridCount j * antidiagonalTupleGridCount k :=
+        Combinatorics.compositionGridCount j * Combinatorics.compositionGridCount k :=
     Finset.sum_le_sum_of_subset_of_nonneg
       (fun z hz => Finset.mem_range.mpr (by rw [Finset.mem_range] at hz; omega))
       (fun j _ _ => Finset.sum_nonneg (fun k _ => hnn j k))
@@ -165,7 +169,7 @@ theorem markGrid_mul (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (u₁ u₂ w₁ w
 
 lemma markOne_of_term (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {j c k : ℕ}
     (h : c + 1 + k ≤ j + 1) :
-    b (c + 1) * antidiagonalTupleGrid b k ≤ markGrid b 1 j := by
+    b (c + 1) * Combinatorics.compositionGrid b k ≤ markGrid b 1 j := by
   rw [markGrid_succ]
   have hc : c ∈ Finset.range (j + 1) := Finset.mem_range.mpr (by omega)
   refine le_trans ?_ (Finset.single_le_sum
@@ -177,9 +181,9 @@ lemma markOne_of_term (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {j c k : ℕ}
 
 lemma prodLeGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) :
     ∀ (n : ℕ) (e : Fin n → ℕ),
-      (∏ m : Fin n, b (e m)) ≤ antidiagonalTupleGrid b (∑ m, e m)
+      (∏ m : Fin n, b (e m)) ≤ Combinatorics.compositionGrid b (∑ m, e m)
   | 0, e => by
-      rw [Fin.prod_univ_zero, Fin.sum_univ_zero, antidiagonalTupleGrid_zero]
+      rw [Fin.prod_univ_zero, Fin.sum_univ_zero, Combinatorics.compositionGrid_zero]
   | (n + 1), e => by
       rw [Fin.prod_univ_succ, Fin.sum_univ_succ]
       have hih := prodLeGrid b hb hb0 n (fun m => e m.succ)
@@ -191,7 +195,7 @@ lemma prodLeGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) :
           exact le_trans (mul_le_of_le_one_left htail hb0) hih
       | (q + 1) =>
           refine le_trans (mul_le_mul_of_nonneg_left hih (hb _)) ?_
-          have h := single_factor_mul_antidiagonalTupleGrid_le b hb
+          have h := Combinatorics.single_factor_mul_compositionGrid_le b hb
             (∑ m : Fin n, e m.succ) (q + 1) (by omega)
           rwa [Nat.add_comm (∑ m : Fin n, e m.succ) (q + 1)] at h
 
@@ -219,10 +223,10 @@ lemma prodLeMark1 (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) (i
           exact markOne_of_term b hb (by rw [hq] at he; omega)
 
 lemma atgLeMark1 (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) (i : ℕ) :
-    antidiagonalTupleGrid b (i + 1) ≤
-      antidiagonalTupleGridCount (i + 1) * markGrid b 1 i := by
+    Combinatorics.compositionGrid b (i + 1) ≤
+      Combinatorics.compositionGridCount (i + 1) * markGrid b 1 i := by
   classical
-  rw [antidiagonalTupleGrid, antidiagonalTupleGridCount, Finset.sum_mul]
+  rw [Combinatorics.compositionGrid, Combinatorics.compositionGridCount, Finset.sum_mul]
   refine Finset.sum_le_sum (fun n _ => ?_)
   calc (∑ e ∈ Finset.Nat.antidiagonalTuple n (i + 1), ∏ m : Fin n, b (e m))
       ≤ ∑ _e ∈ Finset.Nat.antidiagonalTuple n (i + 1), markGrid b 1 i := by
@@ -232,5 +236,5 @@ lemma atgLeMark1 (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) (i 
     _ = ((Finset.Nat.antidiagonalTuple n (i + 1)).card : ℝ) * markGrid b 1 i := by
         rw [Finset.sum_const, nsmul_eq_mul]
 
-end Combinatorics
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Sobolev

@@ -1,12 +1,11 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
+module
 
-/-!
-A compact base vector field admits an actual compact smooth lift preserving the side profile.
-The base may have any finite dimension; the construction uses the rank of the base map in the
-interior and the joint base and boundary rank near the side. This supplies complete flows for
-radial ball transport without assuming a family of source diffeomorphisms.
--/
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+
+public section
 
 set_option autoImplicit false
 
@@ -33,7 +32,7 @@ variable {E G H M : Type*}
 def sideBoundaryProfileBump : ContDiffBump (1 / 4 : ℝ) :=
   ⟨3 / 8, 1 / 2, by norm_num, by norm_num⟩
 
-def sideBoundaryProfileField (V : G → G) (y : G × ℝ) : G × ℝ :=
+@[expose] def sideBoundaryProfileField (V : G → G) (y : G × ℝ) : G × ℝ :=
   (sideBoundaryProfileBump y.2 • V y.1, 0)
 
 omit finiteE finiteG topH boundaryI topM chartsM smoothM hausdorffM sigmaM in
@@ -66,7 +65,7 @@ theorem sideBoundaryProfileField_compact {V : G → G} (hV : HasCompactSupport V
     (isClosed_tsupport (sideBoundaryProfileField V)) (sideBoundaryProfileField_support V)
 
 omit finiteE normG spaceG finiteG topH boundaryI topM chartsM smoothM hausdorffM sigmaM in
-theorem sideBoundaryProfileBump_lower {u : ℝ} (hu : u ∈ tsupport sideBoundaryProfileBump) :
+private theorem sideBoundaryProfileBump_lower {u : ℝ} (hu : u ∈ tsupport sideBoundaryProfileBump) :
     -(1 / 4 : ℝ) ≤ u := by
   rw [sideBoundaryProfileBump.tsupport_eq, Metric.mem_closedBall, Real.dist_eq, abs_le] at hu
   change -(1 / 2 : ℝ) ≤ u - 1 / 4 ∧ u - 1 / 4 ≤ 1 / 2 at hu
@@ -106,7 +105,7 @@ private theorem sideProfile_derivative_pair {P : M → G} {B : M → ℝ}
     (((contDiff_sideProfile r).differentiable (by simp)) (B x)) v
 
 omit boundaryI in
-theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
+private theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
     (hP : ContMDiff I 𝓘(ℝ, G) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
     (V : G → G) (hV : ContDiff ℝ ∞ V)
     (r : ℝ) (hr : 0 < r)
@@ -137,7 +136,7 @@ theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
           sideBoundaryProfileField V (p.1, sideProfile r p.2)
         have hw : ContDiff ℝ ∞ W := (sideBoundaryProfileField_contDiff hV).comp
           (contDiff_fst.prodMk ((contDiff_sideProfile r).comp contDiff_snd))
-        obtain ⟨U, hu, L, hl, he, hz⟩ := exists_local_smoothDerivativeLift_of_surjective
+        obtain ⟨U, hu, L, hl, he, hz⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective
           (fun y => (P y, B y)) (hP.prodMk_space hB) W
           (contMDiff_vectorSpace_iff_contDiff.mpr hw) x (hsPB x hp hnear)
         refine ⟨U, hu, L, hl, ?_, hz⟩
@@ -158,7 +157,7 @@ theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
           rcases hab with hab | hab <;> linarith
         let W : G → G := fun p => sideBoundaryProfileBump (1 / 2) • V p
         have hw : ContDiff ℝ ∞ W := contDiff_const.smul hV
-        obtain ⟨U, hu, L, hl, he, hz⟩ := exists_local_smoothDerivativeLift_of_surjective
+        obtain ⟨U, hu, L, hl, he, hz⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective
           P hP W (contMDiff_vectorSpace_iff_contDiff.mpr hw) x (hsP x hp (by linarith))
         have ho : IsOpen {y | r / 2 < B y} := isOpen_lt continuous_const hB.continuous
         refine ⟨U ∩ {y | r / 2 < B y}, inter_mem hu (ho.mem_nhds hbfar), L,
@@ -185,7 +184,7 @@ theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
         exact (image_eq_zero_of_notMem_tsupport hy).symm
       · intro y hy hz
         rfl
-  obtain ⟨X, hx, hsupport⟩ := exists_smoothDerivativeLift_of_local Q hQ.continuous
+  obtain ⟨X, hx, hsupport⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_vector_field_lift_of_local Q hQ.continuous
     (sideBoundaryProfileField V) hlocal
   refine ⟨X, hC.of_isClosed_subset (isClosed_tsupport X) ?_, hx⟩
   intro x hxt
@@ -199,7 +198,7 @@ private theorem sideBoundaryProfileField_flow_snd {V : G → G}
     (compactSupportFlowDiffeomorph (sideBoundaryProfileField V)
       (contMDiff_vectorSpace_iff_contDiff.mpr (sideBoundaryProfileField_contDiff hV))
       (sideBoundaryProfileField_compact hVc) t y).2 = y.2 := by
-  let completeG : CompleteSpace G := FiniteDimensional.complete ℝ G
+  let completeG : CompleteSpace G := FiniteDimensional.completeSpace ℝ G
   have hd : ∀ z : G × ℝ,
       mfderiv 𝓘(ℝ, G × ℝ) 𝓘(ℝ, ℝ) Prod.snd z (sideBoundaryProfileField V z) = 0 := by
     intro z
@@ -239,8 +238,8 @@ theorem exists_sideBoundary_profileFlow {P : M → G} {B : M → ℝ}
         sideProfile r (B (compactSupportFlowDiffeomorph X X.contMDiff hc t x)) =
           sideProfile r (B x) ∧
         (0 ≤ B (compactSupportFlowDiffeomorph X X.contMDiff hc t x) ↔ 0 ≤ B x) := by
-  let completeE : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let completeG : CompleteSpace G := FiniteDimensional.complete ℝ G
+  let completeE : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let completeG : CompleteSpace G := FiniteDimensional.completeSpace ℝ G
   obtain ⟨X, hc, hd⟩ := exists_sideBoundary_profileLift hP hB V hV r hr hC hsP hsPB
   have hQ := hP.prodMk_space ((contDiff_sideProfile r).contMDiff.comp hB)
   have hm := compactSupportFlowDiffeomorph_map_of_mfderiv_eq

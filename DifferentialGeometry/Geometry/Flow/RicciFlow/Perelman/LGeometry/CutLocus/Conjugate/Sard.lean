@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Defs
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import Mathlib.MeasureTheory.Function.Jacobian
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Manifold MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle _root_.Manifold MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -21,7 +25,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -29,27 +33,27 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lConjugateChart_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (alpha : M) :
-    DifferentialGeometry.Integral.Measure.modelHaar (E := E)
-        ((fun Z : E => (extChartAt I alpha) (lExp S T x Z tau)) ''
-          {Z : E | IsLConjugate S T x Z tau ∧
-            lExp S T x Z tau ∈ (chartAt H alpha).source}) = 0 := by
-  let f : E → M := fun Z => lExp S T x Z tau
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)
+        ((fun Z : E => (extChartAt I alpha) (lExp S D T x Z tau)) ''
+          {Z : E | IsLConjugate S D T x Z tau ∧
+            lExp S D T x Z tau ∈ (chartAt H alpha).source}) = 0 := by
+  let f : E → M := fun Z => lExp S D T x Z tau
   let g : E → E := fun Z => (extChartAt I alpha) (f Z)
-  let s : Set E := {Z : E | IsLConjugate S T x Z tau ∧
+  let s : Set E := {Z : E | IsLConjugate S D T x Z tau ∧
     f Z ∈ (chartAt H alpha).source}
   have hpair : ContMDiff 𝓘(Real, E)
       (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
       (fun Z : E => (Z, tau)) :=
     contMDiff_id.prodMk contMDiff_const
   have hUopen : IsOpen
-      ((fun Z : E => (Z, tau)) ⁻¹' lExpPosDom S T x) :=
+      ((fun Z : E => (Z, tau)) ⁻¹' lExpPosDom S D T x) :=
     (lExpPosDom_open S hS T x).preimage hpair.continuous
   have hf (Z : E) (hZ : Z ∈ s) :
       MDifferentiableAt 𝓘(Real, E) I f Z := by
     have hfU : ContMDiffOn 𝓘(Real, E) I ∞ f
-        ((fun W : E => (W, tau)) ⁻¹' lExpPosDom S T x) := by
+        ((fun W : E => (W, tau)) ⁻¹' lExpPosDom S D T x) := by
       apply (lExp_smoothOn S hS T x).comp hpair.contMDiffOn
       intro W hW
       exact hW
@@ -91,9 +95,9 @@ theorem lConjugateChart_null
     exact hV (by simpa only [Submodule.mem_bot] using hVker)
   simpa only [f, g, s] using
     (addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
-      (μ := DifferentialGeometry.Integral.Measure.modelHaar (E := E))
+      (μ := DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E))
       (f := g) (s := s) (f' := dg)
       (hf' := fun Z hZ => (hg Z hZ).hasFDerivWithinAt)
       (h'f' := hdet))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

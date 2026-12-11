@@ -1,5 +1,9 @@
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Connected.Basic
+
+public section
 
 open Set
 
@@ -91,7 +95,7 @@ theorem Continuous.isPreconnected_ge_of_isPreconnected_gt {X α : Type*}
       obtain ⟨t, ht, htc⟩ := exists_between (max_lt hbc (lt_of_not_ge hcx))
       have htb : b < t := lt_of_le_of_lt (le_max_left _ _) ht
       have htfx : t ≤ f x :=
-        closure_minimal (fun y hy => hy.le) (isClosed_le continuous_const hf)
+        closure_minimal (s := {y | t < f y}) (fun y hy => hy.le) (isClosed_le continuous_const hf)
           (mem_iInter.mp hx ⟨t, htb, htc⟩)
       exact (lt_of_le_of_lt (le_max_right _ _) ht).not_ge htfx
     · intro hx

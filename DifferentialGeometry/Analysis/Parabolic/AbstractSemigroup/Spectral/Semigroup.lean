@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
 
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 variable {ι : Type*} {X : Type*} [NormedAddCommGroup X]
   [InnerProductSpace ℝ X] [CompleteSpace X]
@@ -186,17 +189,17 @@ private lemma norm_sq_heatTerm_sum_le (b : HilbertBasis ι ℝ X) {lam : ι → 
   refine le_trans h_dom ?_
   rw [← parseval_norm_sq b v]
 
-private lemma norm_heatTerm_sum_le (b : HilbertBasis ι ℝ X) {lam : ι → ℝ}
+lemma norm_heatTerm_sum_le (b : HilbertBasis ι ℝ X) {lam : ι → ℝ}
     (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 ≤ t) (v : X) :
     ‖∑' i : ι, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i‖ ≤ ‖v‖ := by
   have h_sq := norm_sq_heatTerm_sum_le b hlam ht v
   exact (abs_le_of_sq_le_sq' h_sq (norm_nonneg v)).2
 
-private def abstractSpectralSemigroupFun (b : HilbertBasis ι ℝ X)
+def abstractSpectralSemigroupFun (b : HilbertBasis ι ℝ X)
     (lam : ι → ℝ) (t : ℝ) (v : X) : X :=
   ∑' i : ι, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i
 
-private lemma abstractSpectralSemigroupFun_add (b : HilbertBasis ι ℝ X)
+lemma abstractSpectralSemigroupFun_add (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 ≤ t)
     (v₁ v₂ : X) :
     abstractSpectralSemigroupFun b lam t (v₁ + v₂) =
@@ -210,7 +213,7 @@ private lemma abstractSpectralSemigroupFun_add (b : HilbertBasis ι ℝ X)
   rw [h_sum_eq, Summable.tsum_add
     (summable_heatTerm b hlam ht v₁) (summable_heatTerm b hlam ht v₂)]
 
-private lemma abstractSpectralSemigroupFun_smul (b : HilbertBasis ι ℝ X)
+lemma abstractSpectralSemigroupFun_smul (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 ≤ t)
     (c : ℝ) (v : X) :
     abstractSpectralSemigroupFun b lam t (c • v) =
@@ -300,6 +303,130 @@ theorem abstractSpectralSemigroup_apply_basis (b : HilbertBasis ι ℝ X)
     · simp [hji]
     · simp [hji]
   rw [h_sum_eq, tsum_ite_eq i]
+
+theorem abstractSpectralSemigroup_isSelfAdjoint (b : HilbertBasis ι ℝ X)
+    {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 ≤ t) :
+    IsSelfAdjoint (abstractSpectralSemigroup b hlam t) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
+  intro u v
+  change ⟪abstractSpectralSemigroup b hlam t u, v⟫_ℝ =
+    ⟪u, abstractSpectralSemigroup b hlam t v⟫_ℝ
+  rw [abstractSpectralSemigroup_apply_of_nonneg b hlam ht u,
+    abstractSpectralSemigroup_apply_of_nonneg b hlam ht v]
+  let φv : X →L[ℝ] ℝ := (innerSL ℝ).flip v
+  let φu : X →L[ℝ] ℝ := innerSL ℝ u
+  have h_lhs : ⟪∑' i : ι, heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i, v⟫_ℝ =
+      ∑' i : ι, heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
+    have h_summable := summable_heatTerm b hlam ht u
+    have h_hsum := h_summable.hasSum
+    have h_inner_hsum := h_hsum.mapL φv
+    have h_summand_eq : ∀ i : ι,
+        φv (heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i) =
+          heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
+      intro i
+      change ⟪heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i, v⟫_ℝ = _
+      rw [real_inner_smul_left, real_inner_smul_left]
+      ring
+    have h_inner_hsum' : HasSum (fun i =>
+        heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ)
+        (φv (∑' i, heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i)) := by
+      convert h_inner_hsum using 1
+      funext i
+      exact (h_summand_eq i).symm
+    have h_apply : φv (∑' i : ι,
+          heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i) =
+        ⟪∑' i, heatCoeff lam t i • ⟪b i, u⟫_ℝ • b i, v⟫_ℝ := rfl
+    rw [h_apply] at h_inner_hsum'
+    exact h_inner_hsum'.tsum_eq.symm
+  have h_rhs : ⟪u, ∑' i : ι,
+        heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i⟫_ℝ =
+      ∑' i : ι, heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
+    have h_summable := summable_heatTerm b hlam ht v
+    have h_hsum := h_summable.hasSum
+    have h_inner_hsum := h_hsum.mapL φu
+    have h_summand_eq : ∀ i : ι,
+        φu (heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i) =
+          heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ := by
+      intro i
+      change ⟪u, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i⟫_ℝ = _
+      rw [real_inner_smul_right, real_inner_smul_right,
+          show ⟪u, b i⟫_ℝ = ⟪b i, u⟫_ℝ from real_inner_comm _ _]
+      ring
+    have h_inner_hsum' : HasSum (fun i =>
+        heatCoeff lam t i * ⟪b i, u⟫_ℝ * ⟪b i, v⟫_ℝ)
+        (φu (∑' i, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i)) := by
+      convert h_inner_hsum using 1
+      funext i
+      exact (h_summand_eq i).symm
+    have h_apply : φu (∑' i : ι,
+          heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i) =
+        ⟪u, ∑' i, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i⟫_ℝ := rfl
+    rw [h_apply] at h_inner_hsum'
+    exact h_inner_hsum'.tsum_eq.symm
+  rw [h_lhs, h_rhs]
+
+theorem abstractSpectralSemigroup_apply_zero (b : HilbertBasis ι ℝ X)
+    {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) :
+    abstractSpectralSemigroup b hlam 0 =
+      ContinuousLinearMap.id ℝ X := by
+  apply ContinuousLinearMap.ext
+  intro v
+  rw [abstractSpectralSemigroup_apply_of_nonneg b hlam (le_refl 0) v,
+      ContinuousLinearMap.id_apply]
+  have h_coeff_one : ∀ i : ι, heatCoeff lam 0 i = 1 := by
+    intro i
+    rw [heatCoeff_def, show -(lam i) * (0 : ℝ) = 0 from by ring, Real.exp_zero]
+  have h_summand_eq :
+      (fun i : ι => heatCoeff lam 0 i • ⟪b i, v⟫_ℝ • b i) =
+      (fun i => ⟪b i, v⟫_ℝ • b i) := by
+    funext i; rw [h_coeff_one i, one_smul]
+  rw [h_summand_eq]
+  have h_hsum : HasSum (fun i => b.repr v i • b i) v := b.hasSum_repr v
+  have h_eq : (fun i => b.repr v i • b i) = (fun i => ⟪b i, v⟫_ℝ • b i) := by
+    funext i; rw [b.repr_apply_apply]
+  rw [h_eq] at h_hsum
+  exact h_hsum.tsum_eq
+
+theorem abstractSpectralSemigroup_apply_add (b : HilbertBasis ι ℝ X)
+    {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
+    {t s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) :
+    abstractSpectralSemigroup b hlam (t + s) =
+      (abstractSpectralSemigroup b hlam t).comp
+        (abstractSpectralSemigroup b hlam s) := by
+  apply ContinuousLinearMap.ext
+  intro v
+  have hts_nn : 0 ≤ t + s := add_nonneg ht hs
+  rw [abstractSpectralSemigroup_apply_of_nonneg b hlam hts_nn,
+      ContinuousLinearMap.comp_apply,
+      abstractSpectralSemigroup_apply_of_nonneg b hlam hs v]
+  have h_summable_s := summable_heatTerm b hlam hs v
+  have h_pull :
+      abstractSpectralSemigroup b hlam t
+          (∑' i : ι, heatCoeff lam s i • ⟪b i, v⟫_ℝ • b i) =
+      ∑' i : ι, abstractSpectralSemigroup b hlam t
+          (heatCoeff lam s i • ⟪b i, v⟫_ℝ • b i) := by
+    have h_hsum := h_summable_s.hasSum
+    exact (h_hsum.mapL (abstractSpectralSemigroup b hlam t)).tsum_eq.symm
+  rw [h_pull]
+  apply tsum_congr
+  intro i
+  rw [(abstractSpectralSemigroup b hlam t).map_smul,
+      (abstractSpectralSemigroup b hlam t).map_smul]
+  have h_basis_apply :
+      abstractSpectralSemigroup b hlam t (b i) = heatCoeff lam t i • b i :=
+    abstractSpectralSemigroup_apply_basis b hlam ht i
+  rw [h_basis_apply]
+  have h_exp_add : heatCoeff lam (t + s) i = heatCoeff lam t i * heatCoeff lam s i := by
+    rw [heatCoeff_def, heatCoeff_def, heatCoeff_def,
+        show -(lam i) * (t + s) = -(lam i) * t + -(lam i) * s from by ring,
+        Real.exp_add]
+  rw [show heatCoeff lam (t + s) i • ⟪b i, v⟫_ℝ • b i =
+      (heatCoeff lam (t + s) i * ⟪b i, v⟫_ℝ) • b i from by rw [mul_smul]]
+  rw [show heatCoeff lam s i • ⟪b i, v⟫_ℝ • heatCoeff lam t i • b i =
+      (heatCoeff lam s i * (⟪b i, v⟫_ℝ * heatCoeff lam t i)) • b i from by
+    rw [mul_smul, mul_smul]]
+  congr 1
+  rw [h_exp_add]; ring
 
 end Parabolic
 end Analysis

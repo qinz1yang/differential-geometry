@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuity
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuity
+public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +14,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Measure
 
-open Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -50,7 +52,7 @@ theorem riemannianVolumeMeasure_ball_bounds_of_partialDiffeomorph_metric_bounds
         ENNReal.ofReal (a ^ Module.finrank ℝ E) *
           riemannianVolumeMeasure I M g (riemannianBallOf g p (b * r)) := by
   have hmeas (s : ℝ) : MeasurableSet (riemannianBallOf g p s) :=
-    (isOpen_lt (Riemannian.continuous_riemannianEDist g p) continuous_const).measurableSet
+    (isOpen_lt (Comparison.Distance.continuous_riemannianEDist g p) continuous_const).measurableSet
   have hsub (s : ℝ) (hs : s < R) :
       riemannianBallOf g p s ⊆ riemannianClosedBallOf g p R :=
     fun _ hx => hx.le.trans (ENNReal.ofReal_le_ofReal hs.le)
@@ -59,7 +61,7 @@ theorem riemannianVolumeMeasure_ball_bounds_of_partialDiffeomorph_metric_bounds
     rw [← pow_mul, mul_comm 2 (Module.finrank ℝ E), pow_mul,
       Real.sqrt_sq (pow_nonneg hc _)]
   constructor
-  · have himage := PartialDiffeomorph.image_riemannianBall_subset_of_metric_upper
+  · have himage := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_riemannianBall_subset_of_metric_upper
       g h Φ p ha hsmall hsource hupper
     have hcancel : a * (r / a) = r := mul_div_cancel₀ r ha.ne'
     rw [hcancel] at himage
@@ -68,7 +70,7 @@ theorem riemannianVolumeMeasure_ball_bounds_of_partialDiffeomorph_metric_bounds
       (sq_pos_of_pos hb) (fun x hx => hlower x (hsub (r / a) hsmall hx))
     rw [hsqrt b hb.le] at hvol
     exact hvol.trans (mul_le_mul' le_rfl (measure_mono himage))
-  · have hcapture := PartialDiffeomorph.riemannianBall_subset_image_of_metric_lower
+  · have hcapture := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBall_subset_image_of_metric_lower
       g h Φ p hb hlarge hcpt hsource hlower
     have hvol := riemannianVolumeMeasure_image_le_of_partialDiffeomorph_metric_le
       g h Φ (hmeas (b * r)) ((hsub (b * r) hlarge).trans hsource)
@@ -80,7 +82,7 @@ end DifferentialGeometry.Geometry.Measure
 
 namespace DifferentialGeometry.Geometry.Measure
 
-open Integral.Measure (riemannianVolumeMeasure continuousAt_riemannianBallOf_realVolume)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure continuousAt_riemannianBallOf_realVolume)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -222,7 +224,7 @@ theorem exists_riemannianBallOf_realVolume_close_of_partialDiffeomorph_metric_bo
   have hcpt : IsCompact (riemannianClosedBallOf g p R) :=
     riemannianClosedBallOf_isCompact_of_complete g hcomplete p R
   let _ : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure I M g) :=
-    Integral.Measure.riemannianVolumeMeasure_isFiniteMeasureOnCompacts g
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts g
   have hsub (r : ℝ) (hr : r < R) :
       riemannianBallOf g p r ⊆ riemannianClosedBallOf g p R :=
     fun _ hx => hx.le.trans (ENNReal.ofReal_le_ofReal hr.le)

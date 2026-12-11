@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
-import DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximation
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximation
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
+public import DifferentialGeometry.Topology.LoopSpace.RegularBounds
 
+public section
 
 noncomputable section
 
@@ -15,8 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
   {n : ℕ}
-
-
 
 theorem exists_smoothFamily_maximum_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -38,13 +39,15 @@ theorem exists_smoothFamily_maximum_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   let : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology e he₁
   obtain ⟨Γ, hΓclass, hΓmax⟩ := exists_regularFamily_maximum_lt g e he hemb ξ (half_pos hε)
   obtain ⟨V, hV⟩ := exists_regular_family_lipschitz_bound g e he hemb hi
-    (fun k => (Γ k).val) ((continuous_regularContractibleLoop_iff e he₁ Γ).mp Γ.continuous)
+    (fun k => (Γ k).val) ((continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := Γ) (t₂ := regularLoopTopology e he₁)).mp Γ.continuous)
   let Γ₀ := regularSphereFamilyInclusion e he₁ hemb Γ
   obtain ⟨S, hs, H, hCr, harea, _⟩ := exists_smooth_family_leastArea_approximation g e he hemb
     Γ₀ V hV (half_pos hε)
   refine ⟨S, hs, ?_, ?_, hCr⟩
-  · change LoopFamily.classOf (regularSphereFamilyInclusion e he₁ hemb S) = ξ
-    exact ((LoopFamily.classOf_eq_iff _ _).mpr ⟨H.symm⟩).trans hΓclass
+  · change DifferentialGeometry.Topology.LoopSpace.classOf (regularSphereFamilyInclusion e he₁ hemb S) = ξ
+    exact ((DifferentialGeometry.Topology.LoopSpace.classOf_eq_iff _ _).mpr ⟨H.symm⟩).trans hΓclass
   · obtain ⟨k, hk⟩ := regularFamilyMaximum_attained g e he hemb hi S
     have heq : (⟨Γ₀ k, V, hV k⟩ : lipschitzContractibleLoop g) =
         regularContractibleToLipschitz g (Γ k) := by

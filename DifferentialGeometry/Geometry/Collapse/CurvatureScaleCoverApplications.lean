@@ -1,51 +1,52 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCover
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
+module
 
-/-!
-# Consumers of the curvature-scale cover on closed 3-manifolds
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCover
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedProperties
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
 
-The selection and the LC86 cover of `CurvatureScaleCover.lean` are applied to an arbitrary smooth
-metric `g` on an actual connected closed oriented 3-manifold
-(`DifferentialGeometry.Topology.ConnectedClosedOrientedManifold 3`) whose sectional curvature is
-somewhere negative. The instance block of the cover (boundaryless model, `T3Space`, the tangent
-bundle's `T2Space`, `NeZero` of the dimension) is discharged here from the manifold structure; no
-hypothesis about the cover is made.
-
-* `closedThreeManifold_curvatureScale_selection`: LC63 for the radii `R_p / 100` from any set of
-  centres, with `g`-balls and the distance of `g`.
-* `closedThreeManifold_curvatureScale_cover`: LC86 at the scale `ρ = R / 100` with `Δ = C = 1`:
-  disjoint `ρ/3`-balls, `2ρ`-balls covering every `ρ`-ball, and multiplicity of the `ρ`-balls at
-  most `V_{-q²}(11/3) / V_{-q²}(1/3)` in dimension 3, `q = 3/11`.
-* `exists_nat_curvatureScale_cover_multiplicity`: one natural number `N` bounds that multiplicity
-  for every such metric on every connected closed oriented 3-manifold.
--/
+public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 open DifferentialGeometry.Topology
 open Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-/-- The tangent bundle of a closed oriented manifold is Hausdorff. -/
-theorem closedOrientedManifold_t2Space_tangentBundle {n : ℕ}
-    (M : ClosedOrientedManifold.{u} n) :
-    T2Space (TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M.Carrier) := by
-  have : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 M.Carrier :=
-    IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  infer_instance
-
-/-- LC63 at the curvature scale on a connected closed oriented 3-manifold: radii `R_p / 100`,
-centres in an arbitrary set `P`. -/
 theorem closedThreeManifold_curvatureScale_selection (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
-    (hneg : ¬ SectionalBoundedBelow g 0) (P : Set M.Carrier) :
+    (hneg : ¬ Comparison.SectionalBoundedBelow g 0) (P : Set M.Carrier) :
     ∃ J : Set M.Carrier, J ⊆ P ∧ J.Finite ∧
       J.PairwiseDisjoint (fun p => riemannianBallOf g p ((curvatureRadius g p).toReal / 100)) ∧
       ∀ p ∈ P, ∃ i ∈ J,
@@ -66,11 +67,9 @@ theorem closedThreeManifold_curvatureScale_selection (M : ConnectedClosedOriente
   obtain ⟨i, hi, hmeet, hscale, hdist, hball⟩ := hsel p hp
   exact ⟨i, hi, hmeet, by linarith, hdist, hball⟩
 
-/-- LC86 at the curvature scale on a connected closed oriented 3-manifold, at `ρ = R / 100` with
-`Δ = C = 1`; the multiplicity bound is the 3-dimensional model-volume ratio for `q = 3/11`. -/
 theorem closedThreeManifold_curvatureScale_cover (M : ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier)
-    (hneg : ¬ SectionalBoundedBelow g 0) :
+    (hneg : ¬ Comparison.SectionalBoundedBelow g 0) :
     ∃ J : Set M.Carrier, J.Finite ∧
       J.PairwiseDisjoint
         (fun p => riemannianBallOf g p ((curvatureRadius g p).toReal / 100 / 3)) ∧
@@ -81,7 +80,7 @@ theorem closedThreeManifold_curvatureScale_cover (M : ConnectedClosedOrientedMan
         ((J ∩ {i | x ∈ riemannianBallOf g i ((curvatureRadius g i).toReal / 100)}).ncard : ℝ) ≤
           modelVolume (-((3 / 11 : ℝ) ^ 2)) 3 (11 / 3) /
             modelVolume (-((3 / 11 : ℝ) ^ 2)) 3 (1 / 3) := by
-  have := closedOrientedManifold_t2Space_tangentBundle M.toClosedOrientedManifold
+  have := ClosedOrientedManifold.t2Space_tangentBundle M.toClosedOrientedManifold
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
   have hfin := curvatureRadius_ne_top_of_not_sectionalBoundedBelow hneg
   obtain ⟨J, -, hJ, hdisj, hcover, hmult⟩ :=
@@ -95,13 +94,10 @@ theorem closedThreeManifold_curvatureScale_cover (M : ConnectedClosedOrientedMan
     at hdisj hcover hmult
   exact ⟨J, hJ, hdisj, fun p => hcover p (mem_univ p), hmult⟩
 
-/-- The multiplicity of the curvature-scale cover is bounded by one natural number, uniformly over
-all connected closed oriented 3-manifolds and all metrics with somewhere negative sectional
-curvature. -/
 theorem exists_nat_curvatureScale_cover_multiplicity :
     ∃ N : ℕ, ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
       (g : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) M.Carrier),
-      ¬ SectionalBoundedBelow g 0 →
+      ¬ Comparison.SectionalBoundedBelow g 0 →
       ∃ J : Set M.Carrier, J.Finite ∧
         J.PairwiseDisjoint
           (fun p => riemannianBallOf g p ((curvatureRadius g p).toReal / 100 / 3)) ∧

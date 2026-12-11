@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CollarStrip
-import DifferentialGeometry.Topology.Collar.Attachment
+module
+
+public import DifferentialGeometry.Topology.Collar.Attachment
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CollarStrip
+
+public section
 
 open Set Function Manifold Topology
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
@@ -19,7 +23,7 @@ theorem exists_boundaryAttachment_realization
       ∃ (δ : ℝ) (hδ : 0 < δ) (hδε : δ < ε)
         (c : C(BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) ε, M))
         (hc : IsClosedEmbedding c),
-        ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) ∞ c ∧
         (∀ p, c (p, ⟨0, ⟨le_rfl, hε.le⟩⟩) = boundaryInclusion (𝓡∂ (n + 1)) M p) ∧
         ∃ h : BoundaryAttachment (M := M) (𝓡∂ (n + 1)) ≃ₜ M,

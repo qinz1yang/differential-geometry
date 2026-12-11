@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry.Integral.DivergenceTheorem
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
@@ -13,8 +16,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Operator
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,30 +26,30 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 omit [InnerProductSpace ℝ E] in
 theorem cotangentSharp_gen_eq_metricSharp
     (g : SmoothRiemannianMetric I M) (x : M)
-    (β : Tensor0SSpace 1 I x) :
+    (β : TensorField.Tensor0SSpace 1 I x) :
     cotangentSharp (I := I) g x β =
-      metricSharp (I := I) g x (cotangentToDual (I := I) β) := by
-  apply metricFlatLinear_injective (I := I) g x
+      DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cotangentToDual (I := I) β) := by
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext w
   change g.inner x (cotangentSharp (I := I) g x β) w =
-    g.inner x (metricSharp (I := I) g x (cotangentToDual (I := I) β)) w
+    g.inner x (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x (cotangentToDual (I := I) β)) w
   rw [cotangentSharp_inner (I := I) g x β w,
-    inner_metricSharp (I := I) g x (cotangentToDual (I := I) β) w]
+    DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x (cotangentToDual (I := I) β) w]
 
 omit [InnerProductSpace ℝ E] in
 theorem cotangentToDual_gen_chartBasis_eval
     (α : M) (j : Fin (Module.finrank ℝ E))
-    (β : Π b : M, Tensor0SSpace 1 I b) (b : M) :
-    cotangentToDual (I := I) (β b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) =
-      β b (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) :=
-  cotangentToDual_apply (I := I) (β b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
+    (β : Π b : M, TensorField.Tensor0SSpace 1 I b) (b : M) :
+    cotangentToDual (I := I) (β b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) =
+      β b (fun _ : Fin 1 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) :=
+  cotangentToDual_apply (I := I) (β b) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)
 
 omit [InnerProductSpace ℝ E] in
 theorem cotangentSharp_gen_contMDiff_total (g : SmoothRiemannianMetric I M)
-    {β : Π b : M, Tensor0SSpace 1 I b}
+    {β : Π b : M, TensorField.Tensor0SSpace 1 I b}
     (hβ : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (fun b : M => β b (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (fun b : M => β b (fun _ : Fin 1 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
         (chartAt H α).source) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M =>
@@ -56,12 +58,12 @@ theorem cotangentSharp_gen_contMDiff_total (g : SmoothRiemannianMetric I M)
     fun b => cotangentToDual (I := I) (β b) with hcv
   have hcv_smooth : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (fun b : M => cv b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (fun b : M => cv b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
         (chartAt H α).source := by
     intro α j
     have heq :
-        (fun b : M => cv b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) =
-          fun b : M => β b (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) := by
+        (fun b : M => cv b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) =
+          fun b : M => β b (fun _ : Fin 1 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) := by
       funext b
       exact cotangentToDual_gen_chartBasis_eval (I := I) α j β b
     rw [heq]
@@ -72,20 +74,20 @@ theorem cotangentSharp_gen_contMDiff_total (g : SmoothRiemannianMetric I M)
       (fun b : M =>
           TotalSpace.mk' E b (cotangentSharp (I := I) g b (β b))) =
         fun b : M =>
-          TotalSpace.mk' E b (metricSharp (I := I) g b (cv b)) := by
+          TotalSpace.mk' E b (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g b (cv b)) := by
     funext b
     change TotalSpace.mk' E b (cotangentSharp (I := I) g b (β b)) =
-      TotalSpace.mk' E b (metricSharp (I := I) g b (cotangentToDual (I := I) (β b)))
+      TotalSpace.mk' E b (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g b (cotangentToDual (I := I) (β b)))
     rw [cotangentSharp_gen_eq_metricSharp (I := I) g b (β b)]
   rw [hsection_eq]
   exact hmetric
 
 omit [InnerProductSpace ℝ E] in
 theorem cotangentSharp_gen_mdiffAt (g : SmoothRiemannianMetric I M)
-    {β : Π b : M, Tensor0SSpace 1 I b}
+    {β : Π b : M, TensorField.Tensor0SSpace 1 I b}
     (hβ : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn I 𝓘(ℝ) ∞
-        (fun b : M => β b (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (fun b : M => β b (fun _ : Fin 1 => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
         (chartAt H α).source)
     (x : M) :
     MDiffAt (T% (fun y : M => cotangentSharp (I := I) g y (β y))) x :=

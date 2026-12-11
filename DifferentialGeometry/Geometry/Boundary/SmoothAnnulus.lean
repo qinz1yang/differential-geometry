@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -262,8 +267,7 @@ theorem dist_lt_rIn_of_chartRadiusSq_lt
   have hgap : 0 < b.rIn - dist (extChartAt I a c) (extChartAt I a a) :=
     sub_pos.mpr hc_dist
   have hs : 0 < s := by
-    dsimp [s]
-    positivity
+    exact div_pos hgap (mul_pos two_pos hC)
   have hxc_eucl : ‖(toEuclidean (E := E))
       (extChartAt I a x - extChartAt I a c)‖ < s := by
     apply (sq_lt_sq₀ (norm_nonneg _) hs.le).mp

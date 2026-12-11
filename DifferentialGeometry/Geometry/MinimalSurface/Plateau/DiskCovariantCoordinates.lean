@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
-import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+module
 
+public import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 
-
-
-
+public section
 
 noncomputable section
 
@@ -13,14 +12,10 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem diskMapCovariantPartial_chart
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -32,8 +27,6 @@ theorem diskMapCovariantPartial_chart
       fderiv ℝ (fun q => fderiv ℝ F q w) z v +
         chartChristoffelContraction g (U z) (fderiv ℝ F z v) (fderiv ℝ F z w) (F z) :=
   sourceCovariantPartial_chart g hs hU hz v w
-
-
 
 theorem diskMapCovariantPartial_symm
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

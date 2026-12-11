@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
+
+public section
 
 set_option autoImplicit false
 
@@ -15,9 +19,6 @@ variable {X Y Z : Type*}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
 
-/-- A vanishing slope derivative gives a quadratic slope bound while allowing
-linear dependence on the remaining variables. The same neighborhood controls
-both the full derivative and its slope restriction. -/
 theorem exists_local_bounds_of_vanishing_slope_derivative
     {F : X × Y → Z} {a : X} (hF : ContDiffAt ℝ 2 F (a, 0))
     (hzero : (fderiv ℝ F (a, 0)).comp (ContinuousLinearMap.inr ℝ X Y) = 0) :

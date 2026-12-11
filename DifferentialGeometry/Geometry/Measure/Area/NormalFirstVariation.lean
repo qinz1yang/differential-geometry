@@ -1,14 +1,11 @@
-import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
-import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
-import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+module
 
-/-! # Normal first variation of the original area density
+public import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
+public import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
 
-The original complex immersion and its induced metric are retained. A supplied
-orthonormal basis at one point stays fixed in variation time; no smooth global
-frame or conformal parametrization is used.
--/
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,9 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- The actual area density under the supplied canonical flow has derivative
-minus its original density times the normal speed and the normal scalar trace
-of the second fundamental form for the same induced metric. -/
 theorem hasDerivAt_compactSupportFlow_areaDensity_of_normal_velocity
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M)
@@ -59,7 +53,7 @@ theorem hasDerivAt_compactSupportFlow_areaDensity_of_normal_velocity
     mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F p a
   let B : M → E →L[ℝ] E →L[ℝ] ℝ := fun x => g.inner x
   let gN := g.pullback (fun q : N => U q) hU hi
-  let G := fun t => (Diffeomorph.pullbackMetric g (Φ t)).pullback
+  let G := fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).pullback
     (fun q : N => U q) hU hi
   have hUon : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := by
     intro q hq
@@ -164,9 +158,9 @@ theorem hasDerivAt_compactSupportFlow_areaDensity_of_normal_velocity
     (x := fun _ => z) (v := fun _ => b 0) (w := fun _ => b 1)
     (hcoefdiag (b 0)) (hcoef (b 0) (b 1)) (hcoefdiag (b 1)) hframe
   have hG₀ : G 0 = gN := by
-    have hpull : Diffeomorph.pullbackMetric g (Φ 0) = g :=
+    have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ 0) = g :=
       (congrArg (fun Ψ : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) M M ∞ =>
-        Diffeomorph.pullbackMetric g Ψ) hΦ₀).trans (Diffeomorph.pullbackMetric_refl g)
+        DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Ψ) hΦ₀).trans (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl g)
     exact congrArg (fun k : SmoothRiemannianMetric 𝓘(ℝ, E) M =>
       k.pullback (fun q : N => U q) hU hi) hpull
   have h00 : (G 0).inner z (b 0) (b 0) = 1 := by

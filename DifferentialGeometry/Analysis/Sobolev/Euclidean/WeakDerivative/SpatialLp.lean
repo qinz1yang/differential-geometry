@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Measure.Prod
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Measure.Prod
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.WeakDerivative
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology

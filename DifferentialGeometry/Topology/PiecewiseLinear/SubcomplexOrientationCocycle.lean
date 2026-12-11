@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -27,10 +30,6 @@ theorem faceStarComplex_mono (hLK : L.faces ⊆ K.faces) (s : Finset E) :
     faceStarComplex L s ≤ faceStarComplex K s := fun _ ht => ⟨hLK ht.1, hLK ht.2⟩
 
 variable [FiniteDimensional ℝ E] [Finite K.faces] [Finite L.faces] {n : ℕ}
-
-local instance finite_faceStarComplex_faces_subcomplexCocycle
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
 
 open Classical in
 noncomputable def orientationOfLe (hLK : L.faces ⊆ K.faces)
@@ -93,7 +92,7 @@ theorem orientationCocycle_parity_of_faces_subset (hLK : L.faces ⊆ K.faces)
   have hcL : q.centroid ℝ id ∈ L.space := by
     rw [← hspaceL]
     exact (barycentricSubdivision L).convexHull_subset_space hq
-      (openSimplex_subset_convexHull q
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull q
         (centroid_mem_openSimplex ((barycentricSubdivision L).nonempty_of_mem_faces hq)))
   rw [orientationCocycle_parity_eq_localSubdivisionOrientationSign hL
       (orientationOfLe hLK hK hL o) hq ha hb hqcard,

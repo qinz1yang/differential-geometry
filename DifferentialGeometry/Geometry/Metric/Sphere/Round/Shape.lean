@@ -1,12 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
-import Mathlib.Analysis.InnerProductSpace.Orthogonal
+module
 
+public import Mathlib.Analysis.InnerProductSpace.Orthogonal
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -102,8 +101,8 @@ theorem ambDeriv_bracket_symm
   set gw := embedDeriv (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun (E := E) (n := n) w) with hgwdef
   have hgw : (⇑gw : sphere (0 : E) 1 → ℝ) = fun p => ⟪w, dInclField (n := n) (⇑Z) p⟫ := by
     funext p
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) p = _
-    simp only [vectorFieldAction]
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) Z (innerCoordFun w) p = _
+    simp only [VectorField.smoothVectorFieldAction]
     rw [show mvfderiv (I := 𝓡 n) (innerCoordFun w) p (Z p)
           = mfderiv (𝓡 n) 𝓘(ℝ, ℝ) (innerCoordFun (E := E) (n := n) w) p (Z p) from rfl,
       mfderiv_innerCoordFun, dInclField_apply]
@@ -113,8 +112,8 @@ theorem ambDeriv_bracket_symm
         = fun p => ⟪w, ambDeriv (n := n) (⇑Z) p (W p)⟫ := by
     intro W
     funext p
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) W gw p = _
-    simp only [vectorFieldAction]
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) W gw p = _
+    simp only [VectorField.smoothVectorFieldAction]
     rw [hgw, mvfderiv_inner_left w (hZdiff p) (W p), ambDeriv_apply]
   have hsecond : ∀ (V W : Cₛ^∞⟮𝓡 n; EuclideanSpace ℝ (Fin n),
         (TangentSpace (𝓡 n) : sphere (0 : E) 1 → Type _)⟯),
@@ -124,9 +123,9 @@ theorem ambDeriv_bracket_symm
         = ⟪w, mvfderiv (𝓡 n)
             (fun p => ambDeriv (n := n) (⇑Z) p (W p)) x (V x)⟫ := by
     intro V W hD
-    change vectorFieldAction (𝓡 n) (sphere (0 : E) 1) V
+    change VectorField.smoothVectorFieldAction (𝓡 n) (sphere (0 : E) 1) V
       (embedDeriv (𝓡 n) (sphere (0 : E) 1) W gw) x = _
-    simp only [vectorFieldAction]
+    simp only [VectorField.smoothVectorFieldAction]
     rw [hWlevel W, mvfderiv_inner_left w hD (V x)]
   have hbr := embedDeriv_mlieBracket (I := 𝓡 n) (M := sphere (0 : E) 1) X Y gw
   have hbrx : (embedDeriv (𝓡 n) (sphere (0 : E) 1)
@@ -271,40 +270,9 @@ theorem inner_ambDeriv_nested
         * (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) p) x :=
     hφ.mul ((innerCoordFun (E := E) (n := n)
       (dIncl (n := n) x W)).contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-  have h1CLM : mvfderiv (𝓡 n)
-      (fun p => ⟪dIncl (n := n) x W, ambDeriv (n := n) (⇑Z) p (Yf p)⟫) x
-        = (innerSL ℝ (dIncl (n := n) x W)).comp (ambDeriv2 (n := n) Z Yf x) := by
-    ext u
-    change mvfderiv (𝓡 n)
-        (fun p => ⟪dIncl (n := n) x W, ambDeriv (n := n) (⇑Z) p (Yf p)⟫) x u
-          = ⟪dIncl (n := n) x W, ambDeriv2 (n := n) Z Yf x u⟫
-    rw [mvfderiv_inner_left (dIncl (n := n) x W) hD u, ← ambDeriv2_apply]
-  have hψ0' : (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) x = 0 := by
-    change ⟪dIncl (n := n) x W, (↑x : E)⟫ = 0
-    exact hψ0
-  have hψCLM : mvfderiv (𝓡 n) (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) x
-      = (innerSL ℝ (dIncl (n := n) x W)).comp (dIncl (n := n) x) := by
-    ext u
-    change mvfderiv (𝓡 n) (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) x u
-        = ⟪dIncl (n := n) x W, dIncl (n := n) x u⟫
-    rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv]
-    have hraw := mfderiv_innerCoordFun
-      (E := E) (n := n) (dIncl (n := n) x W) x u
-    have h := congrArg
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ)
-        ((innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) x)) hraw
-    with_unfolding_all exact h
-  have h2CLM : mvfderiv (𝓡 n)
-      (fun p => roundInner (n := n) p (Z p) (Yf p)
-        * (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) p) x
-        = (roundInner (n := n) x (Z x) (Yf x))
-          • (innerSL ℝ (dIncl (n := n) x W)).comp (dIncl (n := n) x) := by
-    change mvfderiv (𝓡 n) ((fun p => roundInner (n := n) p (Z p) (Yf p))
-        * ⇑(innerCoordFun (E := E) (n := n) (dIncl (n := n) x W))) x = _
-    rw [mvfderiv_mul hφ ((innerCoordFun (E := E) (n := n)
-      (dIncl (n := n) x W)).contMDiff.contMDiffAt.mdifferentiableAt (by simp)),
-      hψCLM, hψ0', zero_smul, add_zero]
-  rw [hscal, mvfderiv_add hMh1 hMh2, h1CLM, h2CLM]
+  rw [hscal, mvfderiv_add hMh1 hMh2, add_apply,
+    mvfderiv_inner_left (dIncl (n := n) x W) hD v,
+    mfderiv_mul_innerCoordFun_of_inner_eq_zero (n := n) (dIncl (n := n) x W) hφ hψ0 v]
   rfl
 
 omit [FiniteDimensional ℝ E] in

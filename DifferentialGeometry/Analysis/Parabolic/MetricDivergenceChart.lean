@@ -1,10 +1,45 @@
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceClosedBall
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceClosedBall
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.MeasureTheory.Measure.CompleteLattice
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Analysis.Parabolic
-open Tensor.Coordinates Integral.Measure Geometry.Operator
+open DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Analysis.Integration.Measure.Chart Geometry.Operator
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -71,30 +106,28 @@ variable {n : ℕ} [NeZero n]
   {H M : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-open Geometry.Curvature Laplacian.MetricExtension
-open scoped Matrix
-local notation "EuN" => EuclideanSpace ℝ (Fin n)
-local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
-private local instance : MeasurableSpace EuN := borel EuN
-private local instance : BorelSpace EuN := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
+open Geometry.Curvature DifferentialGeometry.Analysis.Elliptic
+open scoped _root_.Matrix
+local instance instMeasurableSpaceMetricDivergenceChart : MeasurableSpace (EuclideanSpace ℝ (Fin n)) := borel (EuclideanSpace ℝ (Fin n))
+private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
+private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) :=
+  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) → ℝ)
 
 theorem contDiffOn_of_chart_weak_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hG : MetricFamilySmoothOn D g) {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
-    (α : M) {Ω₀ : Set EuN} (hΩ₀ : IsOpen Ω₀)
-    (hΩ₀s : Ω₀ ⊆ interior (extChartAt I α).target) {U : ℝ × EuN → ℝ}
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
+    (α : M) {Ω₀ : Set (EuclideanSpace ℝ (Fin n))} (hΩ₀ : IsOpen Ω₀)
+    (hΩ₀s : Ω₀ ⊆ interior (extChartAt I α).target) {U : ℝ × (EuclideanSpace ℝ (Fin n)) → ℝ}
     (hU : LocallyLipschitzOn (Ioo a b ×ˢ Ω₀) U)
-    (hweak : ∀ φ : ℝ × EuN → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hweak : ∀ φ : ℝ × (EuclideanSpace ℝ (Fin n)) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ z, chartDensityOnE (g z.1) α z.2 * U z * fderiv ℝ φ z (1, 0)
-        ∂volume.prod (modelHaar (E := EuN))) =
+        ∂volume.prod (modelHaar (E := (EuclideanSpace ℝ (Fin n))))) =
         ∑ i, ∑ j, ∫ z, (chartInvGramOnE (g z.1) α i j z.2 * chartDensityOnE (g z.1) α z.2) *
-          lineDeriv ℝ U z (0, chartModelBasis EuN j) * fderiv ℝ φ z (0, chartModelBasis EuN i)
-            ∂volume.prod (modelHaar (E := EuN))) :
+          lineDeriv ℝ U z (0, chartModelBasis (EuclideanSpace ℝ (Fin n)) j) * fderiv ℝ φ z (0, chartModelBasis (EuclideanSpace ℝ (Fin n)) i)
+            ∂volume.prod (modelHaar (E := (EuclideanSpace ℝ (Fin n))))) :
     ContDiffOn ℝ (⊤ : ℕ∞) U (Ioo a b ×ˢ Ω₀) := by
-  let e := toEuclidean (E := EuN)
+  let e := toEuclidean (E := (EuclideanSpace ℝ (Fin n)))
   let ep := (ContinuousLinearEquiv.refl ℝ ℝ).prodCongr e
   let Ω := e '' Ω₀
   have hΩ : IsOpen Ω := e.toHomeomorph.isOpenMap _ hΩ₀
@@ -112,41 +145,44 @@ theorem contDiffOn_of_chart_weak_equation
         (Ioo a b ×ˢ Ω₀) :=
       hsm.comp ep.contDiff.contDiffOn (fun z hz => ⟨hz.1, mem_image_of_mem e hz.2⟩)
     simpa only [Function.comp_def, ContinuousLinearEquiv.symm_apply_apply] using hc
-  · let ρ := fun p : ℝ × EuStd => densityOnEuclid (g p.1) α p.2
-    let A := fun p : ℝ × EuStd => Matrix.of fun i j => weightedInvGramOnEuclid (g p.1) α i j p.2
-    let V : ℝ × EuStd → ℝ := U ∘ ep.symm
-    let ν : Measure (ℝ × EuStd) := (volume.restrict (Ioo a b)).prod (volume.restrict Ω)
-    have htest (f : ℝ × EuStd → ℝ) (v : ℝ × EuStd) :
-        (∫ z, f z * fderiv ℝ φ z v ∂ν) = ∫ z, f z * fderiv ℝ φ z v ∂volume.prod volume := by
-      rw [show ν = (volume.prod volume).restrict (Ioo a b ×ˢ Ω) from Measure.prod_restrict _ _]
+  · let ρ := fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) => densityOnEuclid (g p.1) α p.2
+    let A := fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) => Matrix.of fun i j => weightedInvGramOnEuclid (g p.1) α i j p.2
+    let V : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) → ℝ := U ∘ ep.symm
+    let ν : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))) := (volume.restrict (Ioo a b)).prod (volume.restrict Ω)
+    have htest (f : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) → ℝ) (v : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))) :
+        (∫ z, f z * fderiv ℝ φ z v
+          ∂(volume.restrict (Ioo a b)).prod (volume.restrict Ω)) =
+        ∫ z, f z * fderiv ℝ φ z v ∂volume.prod volume := by
+      rw [show (volume.restrict (Ioo a b)).prod (volume.restrict Ω) =
+        (volume.prod volume).restrict (Ioo a b ×ˢ Ω) from Measure.prod_restrict _ _]
       apply setIntegral_eq_integral_of_forall_compl_eq_zero
       intro z hz
       rw [image_eq_zero_of_notMem_tsupport (f := fun z => fderiv ℝ φ z v)
         (fun h => hz (hφs (tsupport_fderiv_apply_subset ℝ v h))), mul_zero]
     have h := hw φ hφ hφc hφs
     have hAc (i j) : ContinuousOn (fun p => A p i j) (Ioo a b ×ˢ Ω) :=
-      ((weightedInvGramOnEuclid_family_contDiffOn (G :=
-        { metric := g, connection := fun t => Geometry.Connection.leviCivitaConnectionOfMetric (g t),
-          metricCompatible := fun t => Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible (g t) })
-        hG Subset.rfl α Subset.rfl i j).mono (prod_mono hreg hΩs)).continuousOn
+      ((Dirichlet.weightedInvGramOnEuclid_family_contDiffOn (G :=
+        { metric := g, connection := fun t => Geometry.Connection.leviCivitaConnection (g t),
+          metricCompatible := fun t => Geometry.Connection.leviCivitaConnection_isMetricCompatible (g t) })
+        hG Subset.rfl α Subset.rfl i j).mono (_root_.Set.prod_mono hreg hΩs)).continuousOn
     have hdl (i) : LocallyIntegrableOn (fun z => lineDeriv ℝ V z (0, EuclideanSpace.single i 1))
         (Ioo a b ×ˢ Ω) (volume.prod volume) := by
       apply (locallyIntegrableOn_iff (isOpen_Ioo.prod hΩ).isLocallyClosed).mpr
       intro K hKs hK
       exact memLp_one_iff_integrable.mp (hUl.memLp_lineDeriv_of_isCompact
         (isOpen_Ioo.prod hΩ) hK hKs hK.measure_ne_top (0, EuclideanSpace.single i 1) 1)
-    have hint (i j) : Integrable (fun p => A p i j * lineDeriv ℝ V p (0, EuclideanSpace.single i 1) *
+    have hint (i j) : Integrable (fun p => weightedInvGramOnEuclid (g p.1) α i j p.2 *
+        lineDeriv ℝ V p (0, EuclideanSpace.single i 1) *
         fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ν := by
       exact (((hdl i).continuousOn_mul (hAc i j) (isOpen_Ioo.prod hΩ).isLocallyClosed).integrable_smul_right_of_hasCompactSupport
         ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const)
         (hφc.fderiv_apply ℝ _) ((tsupport_fderiv_apply_subset ℝ _).trans hφs)).mono_measure
         (by rw [show ν = (volume.prod volume).restrict (Ioo a b ×ˢ Ω) from Measure.prod_restrict _ _];
             exact Measure.restrict_le_self)
-    change (∫ p, ρ p * V p * fderiv ℝ φ p (1, 0) ∂ν) =
-      ∑ j, ∫ p, ((A p).transpose *ᵥ (fun i => lineDeriv ℝ V p (0, EuclideanSpace.single i 1))) j *
-        fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν
+    dsimp only
     rw [htest]
-    have hρeq (z : ℝ × EuStd) : ρ z = chartDensityOnE (g z.1) α (e.symm z.2) := rfl
+    have hρeq (z : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))) :
+        densityOnEuclid (g z.1) α z.2 = chartDensityOnE (g z.1) α (e.symm z.2) := rfl
     simp only [hρeq]
     have h' : (∫ z, chartDensityOnE (g z.1) α (e.symm z.2) * V z * fderiv ℝ φ z (1, 0)
         ∂volume.prod volume) =
@@ -158,26 +194,34 @@ theorem contDiffOn_of_chart_weak_equation
         ContinuousLinearEquiv.prodCongr_apply, ContinuousLinearEquiv.refl_symm,
         ContinuousLinearEquiv.refl_apply, Function.comp_def] using h
     rw [h']
-    simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Finset.sum_mul]
-    simp_rw [integral_finsetSum _ (fun i _ => hint i _)]
+    simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Matrix.of_apply, Finset.sum_mul]
+    conv_rhs =>
+      enter [2, x]
+      rw [integral_finsetSum (s := Finset.univ)
+        (f := fun i p => weightedInvGramOnEuclid (g p.1) α i x p.2 *
+          lineDeriv ℝ (U ∘ ep.symm) p (0, EuclideanSpace.single i 1) *
+          fderiv ℝ φ p (0, EuclideanSpace.single x 1))
+        (fun i _ => hint i x)]
     apply Finset.sum_congr rfl
-    intro i _
+    intro x _
     apply Finset.sum_congr rfl
     intro j _
-    rw [htest]
+    rw [htest (fun p => weightedInvGramOnEuclid (g p.1) α j x p.2 *
+      lineDeriv ℝ (U ∘ ep.symm) p (0, EuclideanSpace.single j 1))
+      (0, EuclideanSpace.single x 1)]
     apply integral_congr_ae
     filter_upwards with z
     by_cases hz : z ∈ Ioo a b ×ˢ Ω
-    · have hs := weightedInvGramOnEuclid_symm_of_mem (g z.1) α i j
+    · have hs := weightedInvGramOnEuclid_symm_of_mem (g z.1) α x j
         ((image_mono (hΩ₀s.trans interior_subset)) hz.2)
-      change (chartInvGramOnE (g z.1) α i j (e.symm z.2) * chartDensityOnE (g z.1) α (e.symm z.2)) *
-          lineDeriv ℝ V z (0, EuclideanSpace.single j 1) * fderiv ℝ φ z (0, EuclideanSpace.single i 1) = _
-      have hAeq : A z j i = chartInvGramOnE (g z.1) α i j (e.symm z.2) *
-          chartDensityOnE (g z.1) α (e.symm z.2) := by
-        rw [show A z j i = weightedInvGramOnEuclid (g z.1) α j i z.2 from rfl, ← hs]
+      have hAeq : weightedInvGramOnEuclid (g z.1) α j x z.2 =
+          chartInvGramOnE (g z.1) α x j (e.symm z.2) *
+            chartDensityOnE (g z.1) α (e.symm z.2) := by
+        rw [show weightedInvGramOnEuclid (g z.1) α j x z.2 =
+          weightedInvGramOnEuclid (g z.1) α x j z.2 from hs.symm]
         exact mul_comm _ _
       rw [hAeq]
-    · rw [image_eq_zero_of_notMem_tsupport (f := fun z => fderiv ℝ φ z (0, EuclideanSpace.single i 1))
+    · rw [image_eq_zero_of_notMem_tsupport (f := fun z => fderiv ℝ φ z (0, EuclideanSpace.single x 1))
         (fun ht => hz (hφs (tsupport_fderiv_apply_subset ℝ _ ht))), mul_zero, mul_zero]
 end
 

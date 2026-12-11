@@ -1,12 +1,41 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Compatibility
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Sobolev
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Topology.Manifold.FineChartCover
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Sobolev
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.Compactness.Paracompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -14,10 +43,10 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,8 +57,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : Fact (IsOpen (Set.univ : Set EuclN)) :=
-  ⟨isOpen_univ⟩
 
 abbrev FineCompArray (ι : Type*) (r s : ℕ) :=
   ι → TensorCompIdx (E := E) r s → EuclN → ℝ
@@ -50,27 +77,23 @@ theorem modelReconstruct_proj (r s : ℕ)
         (modelReconstruct (E := E) r s u y) =
       u P y := by
   classical
-  rw [modelReconstruct, map_sum, Finset.sum_eq_single P.1]
-  · rw [map_sum, Finset.sum_eq_single P.2]
-    · rw [map_smul, smul_eq_mul,
-        tensorChartComponentProjection_basisElement (E := E)
-          r s P.1 P.1 P.2 P.2]
-      simp
-    · intro Jdx _ hJdx
-      rw [map_smul, smul_eq_mul,
-        tensorChartComponentProjection_basisElement (E := E)
-          r s P.1 P.1 P.2 Jdx, ite_eq_left rfl, ite_eq_right hJdx,
-        mul_zero, mul_zero]
-    · simp
-  · intro Idx _ hIdx
-    rw [map_sum]
-    refine Finset.sum_eq_zero ?_
-    intro Jdx _
+  rw [modelReconstruct, ← Finset.sum_product', map_sum,
+    Finset.sum_eq_single_of_mem P
+      (Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩)]
+  · rw [map_smul, smul_eq_mul,
+      DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentProjection_basisElement (E := E)
+        r s P.1 P.1 P.2 P.2, ite_eq_left rfl, ite_eq_left rfl,
+      mul_one, mul_one]
+  · intro p _ hp
     rw [map_smul, smul_eq_mul,
-      tensorChartComponentProjection_basisElement (E := E)
-        r s P.1 Idx P.2 Jdx, ite_eq_right (Ne.symm hIdx),
-      zero_mul, mul_zero]
-  · simp
+      DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentProjection_basisElement (E := E)
+        r s P.1 p.1 P.2 p.2]
+    by_cases h1 : p.1 = P.1
+    · have h2 : p.2 ≠ P.2 := by
+        intro h2
+        exact hp (Prod.ext h1 h2)
+      rw [ite_eq_left h1.symm, ite_eq_right h2, mul_zero, mul_zero]
+    · rw [ite_eq_right (Ne.symm h1), zero_mul, mul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem modelReconstruct_eq (r s : ℕ) (T : TensorRSModel r s ℝ E)
@@ -83,12 +106,12 @@ theorem modelReconstruct_eq (r s : ℕ) (T : TensorRSModel r s ℝ E)
       ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
         tensorChartComponentProjection (E := E) r s Idx Jdx T •
           tensorChartBasisElement (E := E) r s Idx Jdx) = T
-  exact (tensorRSModel_eq_sum_basis (E := E) r s T).symm
+  exact (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s T).symm
 
 noncomputable def chartExtract (r s : ℕ) (α : M)
     (S : RSTensorSection I M r s) :
     TensorCompIdx (E := E) r s → EuclN → ℝ :=
-  fun P => chartPushedRaw (I := I) (M := M) α
+  fun P => Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
     (secCompRaw (I := I) (M := M) r s S α P.1 P.2)
 
 noncomputable def chartReconstruct (r s : ℕ) (α : M)
@@ -121,10 +144,10 @@ theorem chartExtract_coord (r s : ℕ) (α : M)
         (toEuclidean (E := E) (extChartAt I α x)) =
       secCompRaw (I := I) (M := M) r s S α P.1 P.2 x := by
   unfold chartExtract
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _
-      (toEuclidean_extChartAt_mem_chartTargetEuclid
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _
+      (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid
         (I := I) (M := M) α hx),
-    symm_toEuclidean_symm_toEuclidean_extChartAt
+    Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.symm_toEuclidean_symm_toEuclidean_extChartAt
       (I := I) (M := M) α hx]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -159,7 +182,7 @@ theorem chartReconstruct_extract (r s : ℕ) (α : M)
           (toEuclidean (E := E) (extChartAt I α x)) =
         secTriv (I := I) (M := M) r s S α x := by
     unfold modelReconstruct
-    rw [tensorRSModel_eq_sum_basis (E := E) r s
+    rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s
       (secTriv (I := I) (M := M) r s S α x)]
     refine Finset.sum_congr rfl ?_
     intro Idx _
@@ -191,7 +214,7 @@ theorem chartReconstruct_fine (r s : ℕ) (α : M)
   by_cases hx : x ∈ (chartAt H α).source
   · have hy : toEuclidean (E := E) (extChartAt I α x) ∈
         chartTargetEuclid (I := I) (M := M) α :=
-      toEuclidean_extChartAt_mem_chartTargetEuclid
+      Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.toEuclidean_extChartAt_mem_chartTargetEuclid
         (I := I) (M := M) α hx
     let c : ℝ := (φ : M → ℝ) x *
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x
@@ -219,7 +242,7 @@ theorem chartReconstruct_fine (r s : ℕ) (α : M)
           rw [fineLocal_apply (I := I) (M := M) r s φ S α
               (Idx, Jdx) hy,
             secComp_coord (I := I) (M := M) r s S α (Idx, Jdx) hx,
-            symm_toEuclidean_symm_toEuclidean_extChartAt
+            Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.symm_toEuclidean_symm_toEuclidean_extChartAt
               (I := I) (M := M) α hx]
           unfold secCompPou c
           rw [smul_smul]
@@ -237,7 +260,7 @@ theorem chartReconstruct_fine (r s : ℕ) (α : M)
         _ = c • secTriv (I := I) (M := M) r s S α x := by
           apply congrArg (fun T : TensorRSModel r s ℝ E => c • T)
           simpa only [secCompRaw] using
-            (tensorRSModel_eq_sum_basis (E := E) r s
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorRSModel_eq_sum_basis (E := E) r s
               (secTriv (I := I) (M := M) r s S α x)).symm
     have hxbase : x ∈
         (trivializationAt (TensorRSModel r s ℝ E)
@@ -264,7 +287,7 @@ noncomputable def finePouReconstruct
     (r s : ℕ) (φ : ∀ α, κ α → C^∞⟮I, M; ℝ⟯)
     (S : RSTensorSection I M r s) : RSTensorSection I M r s :=
   fun x =>
-    ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       ∑ z : κ α,
         chartReconstruct (I := I) (M := M) r s α
           (fun P => fineLocalComp (I := I) (M := M) r s (φ α z) S α P) x
@@ -273,7 +296,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem finePou_retract
     {κ : M → Type*} [∀ α, Fintype (κ α)]
     (r s : ℕ) (φ : ∀ α, κ α → C^∞⟮I, M; ℝ⟯)
-    (hsum : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    (hsum : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       ∀ x ∈ tsupport
         (((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)),
         ∑ z : κ α, ((φ α z : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 1)
@@ -282,7 +305,7 @@ theorem finePou_retract
   classical
   funext x
   unfold finePouReconstruct
-  have hinner : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+  have hinner : ∀ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
       (∑ z : κ α,
           chartReconstruct (I := I) (M := M) r s α
             (fun P => fineLocalComp (I := I) (M := M) r s
@@ -310,30 +333,30 @@ theorem finePou_retract
           · rw [hρ, mul_zero]
           · rw [hsum α hα x (subset_tsupport _ hρ), one_mul]
   calc
-    (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    (∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ∑ z : κ α,
           chartReconstruct (I := I) (M := M) r s α
             (fun P => fineLocalComp (I := I) (M := M) r s
               (φ α z) S α P) x) =
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x • S x := by
           refine Finset.sum_congr rfl ?_
           intro α hα
           exact hinner α hα
-    _ = (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    _ = (∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) • S x := by
         rw [Finset.sum_smul]
     _ = S x := by
-      rw [chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x, one_smul]
+      rw [Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x, one_smul]
 
 noncomputable def canonicalFineChartCover
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α) (α : M) :
-    FineChartCover (I := I)
-      (extChartOpenPartialHomeomorph (I := I) α)
+    DifferentialGeometry.Topology.Manifold.FineChartCover (I := I)
+      (DifferentialGeometry.Topology.Manifold.extChartOpenPartialHomeomorph (I := I) α)
       (tsupport (((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
       (rFine α) :=
-  Classical.choice (existsFineChartCover (I := I)
-    (extChartOpenPartialHomeomorph (I := I) α)
+  Classical.choice (DifferentialGeometry.Topology.Manifold.existsFineChartCover (I := I)
+    (DifferentialGeometry.Topology.Manifold.extChartOpenPartialHomeomorph (I := I) α)
     (isClosed_tsupport _).isCompact
     (by
       change tsupport
@@ -366,7 +389,7 @@ noncomputable def canonicalFinePsi
   (canonicalFineChartCover (I := I) (M := M) rFine hr α).psi z
 
 abbrev CanonicalChartIndex : Type _ :=
-  chartAtlasPOUFinset (I := I) (M := M)
+  Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)
 
 abbrev CanonicalFineFlatIndex
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α) : Type _ :=
@@ -425,38 +448,38 @@ theorem canonChi_weight
 noncomputable def canonicalFineQMap
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞)) :
+    {p : ℝ≥0∞} (hp : 1 ≤ p) :
     WkpTensorQuot (I := I) (M := M) r s k p hp →
       FineWkpArray (E := E)
         (CanonicalFineFlatIndex (I := I) (M := M) rFine hr) r s k p hp :=
-  fineExtractMap (I := I) (M := M) r s k hp hp_top
+  fineExtractMap (I := I) (M := M) r s k hp
     (canonicalFlatWeight (I := I) (M := M) rFine hr)
     (canonicalFlatBase (I := I) (M := M) rFine hr)
 
 theorem canonicalFineQ_add
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (a b : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top
+    canonicalFineQMap (I := I) (M := M) rFine hr r s k hp
         (qadd (I := I) (M := M) r s k p hp a b) =
       fun z P => eadd k p hp Set.univ
-        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top a z P)
-        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top b z P) := by
-  exact fineExtract_add (I := I) (M := M) r s k hp hp_top
+        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp a z P)
+        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp b z P) := by
+  exact fineExtract_add (I := I) (M := M) r s k hp
     (canonicalFlatWeight (I := I) (M := M) rFine hr)
     (canonicalFlatBase (I := I) (M := M) rFine hr) a b
 
 theorem canonicalFineQ_smul
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
+    {p : ℝ≥0∞} (hp : 1 ≤ p)
     (c : ℝ) (a : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top
+    canonicalFineQMap (I := I) (M := M) rFine hr r s k hp
         (qsmul (I := I) (M := M) r s k p hp c a) =
       fun z P => esmul k p hp Set.univ c
-        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp hp_top a z P) := by
-  exact fineExtract_smul (I := I) (M := M) r s k hp hp_top
+        (canonicalFineQMap (I := I) (M := M) rFine hr r s k hp a z P) := by
+  exact fineExtract_smul (I := I) (M := M) r s k hp
     (canonicalFlatWeight (I := I) (M := M) rFine hr)
     (canonicalFlatBase (I := I) (M := M) rFine hr) c a
 
@@ -545,12 +568,12 @@ theorem canonicalCut_retract
       (∑ a : CanonicalChartIndex (I := I) (M := M),
           ((chartAtlasPOU I M a.1 : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) = 1 := by
     exact (Finset.sum_subtype
-      (s := chartAtlasPOUFinset (I := I) (M := M))
-      (p := fun a => a ∈ chartAtlasPOUFinset (I := I) (M := M))
+      (s := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))
+      (p := fun a => a ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M))
       (fun _ => Iff.rfl)
       (fun a =>
         ((chartAtlasPOU I M a : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).symm.trans
-          (chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x)
+          (Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x)
   calc
     (∑ a : CanonicalChartIndex (I := I) (M := M),
         ∑ z : CanonicalFineIndex (I := I) (M := M) rFine hr a.1,

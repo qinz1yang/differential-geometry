@@ -1,17 +1,20 @@
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
-import DifferentialGeometry.Topology.Morse.RelativePerturbationGlobal
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationGlobal
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Function Bundle
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.Morse
 variable {n : ℕ} [NeZero n] {M : Type} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M]
   [T2Space M] [CompactSpace M]
-
 
 theorem exists_morse_boundary_definingFunction :
     ∃ (r : M → ℝ) (W : TopologicalSpace.Opens M), ContMDiff (𝓡∂ n) 𝓘(ℝ, ℝ) ∞ r ∧

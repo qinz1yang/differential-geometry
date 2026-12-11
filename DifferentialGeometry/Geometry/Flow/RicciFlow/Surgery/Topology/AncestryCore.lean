@@ -1,22 +1,37 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Topology.Combinatorics.FiniteReverseChain
+
+@[expose] public section
 
 noncomputable section
 
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-structure FiniteAncestorChain (H : ObservedHistory.{u})
+structure FiniteAncestorChain (H : EventData.ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) where
   component : (j : Fin (H.eventCount + 1)) → ConnectedComponents (H.stage j).Carrier
   terminal_eq : component (Fin.last H.eventCount) = terminal
   parent_eq : ∀ j : Fin H.eventCount,
     component j.castSucc = (H.event j).transition.childParent (component j.succ)
 
-@[ext] theorem FiniteAncestorChain.ext {H : ObservedHistory.{u}}
+@[ext] theorem FiniteAncestorChain.ext {H : EventData.ObservedHistory.{u}}
     {terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier}
     (A B : FiniteAncestorChain H terminal) (h : A.component = B.component) : A = B := by
   cases A
@@ -24,29 +39,29 @@ structure FiniteAncestorChain (H : ObservedHistory.{u})
   cases h
   rfl
 
-def ancestorComponent (H : ObservedHistory.{u})
+def ancestorComponent (H : EventData.ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     (j : Fin (H.eventCount + 1)) → ConnectedComponents (H.stage j).Carrier :=
   Fin.reverseInduction terminal (fun j c => (H.event j).transition.childParent c)
 
-def finiteAncestorChain (H : ObservedHistory.{u})
+def finiteAncestorChain (H : EventData.ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     FiniteAncestorChain H terminal where
   component := ancestorComponent H terminal
   terminal_eq := by simp [ancestorComponent]
   parent_eq j := by simp [ancestorComponent]
 
-theorem exists_unique_finiteAncestorChain (H : ObservedHistory.{u})
+theorem exists_unique_finiteAncestorChain (H : EventData.ObservedHistory.{u})
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier) :
     Nonempty (Unique (FiniteAncestorChain H terminal)) := by
-  let canonical := finiteAncestorChain H terminal
+  obtain ⟨c, hc, huniq⟩ := DifferentialGeometry.Topology.exists_unique_finite_reverse_chain
+    (X := fun j : Fin (H.eventCount + 1) => ConnectedComponents (H.stage j).Carrier)
+    (f := fun j : Fin H.eventCount => (H.event j).transition.childParent) terminal
+  let canonical : FiniteAncestorChain H terminal := ⟨c, hc.1, hc.2⟩
   refine ⟨{ default := canonical, uniq := ?_ }⟩
   intro chain
-  have hcomponent : chain.component = canonical.component := by
-    funext j
-    induction j using Fin.reverseInduction with
-    | last => exact chain.terminal_eq.trans canonical.terminal_eq.symm
-    | cast j ih => rw [chain.parent_eq, canonical.parent_eq, ih]
-  exact FiniteAncestorChain.ext chain canonical hcomponent
+  have hchain : chain.component = c :=
+    huniq chain.component ⟨chain.terminal_eq, chain.parent_eq⟩
+  exact FiniteAncestorChain.ext chain canonical (by simpa [canonical] using hchain)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

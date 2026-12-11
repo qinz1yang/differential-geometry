@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjGeometryComplete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeComplete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RedJacobian
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InjGeometryComplete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RedJacobian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeComplete
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,14 +12,13 @@ noncomputable section
 
 open Bundle Set MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -24,25 +27,25 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 theorem redVolume_lint_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     (tau : ℝ) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau =
-      ∫⁻ Z in lInjDomain S T x tau,
-        ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
+    DifferentialGeometry.RicciFlow.redVolume S T x tau =
+      ∫⁻ Z in lInjDomain S D T x tau,
+        ENNReal.ofReal (lReducedJacobian S D T x Z tau * lSourceDensity S T x)
         ∂modelHaar (E := E) := by
   obtain ⟨Φ, hsource, _himage, hmap, _hcut, hnull⟩ :=
     exists_lExpPartial_full_of_rm S hS T hg x hRm tau htau hslab
@@ -50,30 +53,30 @@ theorem redVolume_lint_of_rm
     Φ hsource hmap hnull
 
 theorem redVolume_anti_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4
-          (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4
+          (S.rm04 t z) ≤ K)
     {tau₁ tau₂ : ℝ} (htau₁ : 0 < tau₁) (h12 : tau₁ ≤ tau₂)
     (hslab : Icc (T - tau₂) T ⊆ D.regular) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau₂ ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau₁ := by
+    DifferentialGeometry.RicciFlow.redVolume S T x tau₂ ≤
+      DifferentialGeometry.RicciFlow.redVolume S T x tau₁ := by
   have htau₂ : 0 < tau₂ := htau₁.trans_le h12
   have hslab₁ : Icc (T - tau₁) T ⊆ D.regular := by
     intro t ht
     exact hslab ⟨(sub_le_sub_left h12 T).trans ht.1, ht.2⟩
-  have hdomain : lInjDomain S T x tau₂ ⊆ lInjDomain S T x tau₁ := by
+  have hdomain : lInjDomain S D T x tau₂ ⊆ lInjDomain S D T x tau₁ := by
     rintro Z ⟨sigma, hsigma, hmin⟩
     exact ⟨sigma, lt_of_le_of_lt h12 hsigma, hmin⟩
-  have hpoint : ∀ Z ∈ lInjDomain S T x tau₂,
-      lReducedJacobian S T x Z tau₂ ≤ lReducedJacobian S T x Z tau₁ := by
+  have hpoint : ∀ Z ∈ lInjDomain S D T x tau₂,
+      lReducedJacobian S D T x Z tau₂ ≤ lReducedJacobian S D T x Z tau₁ := by
     rintro Z ⟨sigma, hsigma, hmin⟩
     have hsigmapos : 0 < sigma := htau₂.trans hsigma
-    have hdom : (Z, sigma) ∈ lExpPosDom S T x :=
+    have hdom : (Z, sigma) ∈ lExpPosDom S D T x :=
       ((mem_lMinDomain S T x Z sigma).mp hmin).1
     have hregSigma : Icc (T - sigma) T ⊆ D.regular := by
       intro t ht
@@ -92,11 +95,11 @@ theorem redVolume_anti_of_rm
   rw [redVolume_lint_of_rm S hS T hg x hRm tau₂ htau₂ hslab,
     redVolume_lint_of_rm S hS T hg x hRm tau₁ htau₁ hslab₁]
   calc
-    (∫⁻ Z in lInjDomain S T x tau₂,
-        ENNReal.ofReal (lReducedJacobian S T x Z tau₂ * lSourceDensity S T x)
+    (∫⁻ Z in lInjDomain S D T x tau₂,
+        ENNReal.ofReal (lReducedJacobian S D T x Z tau₂ * lSourceDensity S T x)
         ∂modelHaar (E := E)) ≤
-        ∫⁻ Z in lInjDomain S T x tau₂,
-          ENNReal.ofReal (lReducedJacobian S T x Z tau₁ * lSourceDensity S T x)
+        ∫⁻ Z in lInjDomain S D T x tau₂,
+          ENNReal.ofReal (lReducedJacobian S D T x Z tau₁ * lSourceDensity S T x)
           ∂modelHaar (E := E) := by
       refine MeasureTheory.setLIntegral_mono'
         (lInj_isOpen_of_rm S hS T hg x hRm tau₂).measurableSet ?_
@@ -104,8 +107,8 @@ theorem redVolume_anti_of_rm
       exact ENNReal.ofReal_le_ofReal
         (mul_le_mul_of_nonneg_right (hpoint Z hZ)
           (lSourceDensity_pos S T x).le)
-    _ ≤ ∫⁻ Z in lInjDomain S T x tau₁,
-        ENNReal.ofReal (lReducedJacobian S T x Z tau₁ * lSourceDensity S T x)
+    _ ≤ ∫⁻ Z in lInjDomain S D T x tau₁,
+        ENNReal.ofReal (lReducedJacobian S D T x Z tau₁ * lSourceDensity S T x)
         ∂modelHaar (E := E) :=
       MeasureTheory.lintegral_mono_set hdomain
 
@@ -113,66 +116,59 @@ namespace Perelman
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
   [ConnectedSpace M] in
-theorem redVolume_congr_base {D D' : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := I) (M := M) D')
-    (h : S'.base = S.base) (T : ℝ) (x : M) (tau : ℝ) :
+theorem redVolume_congr_base
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (h : S' = S) (T : ℝ) (x : M) (tau : ℝ) :
     redVolume S' T x tau = redVolume S T x tau := by
   simp only [redVolume, redDensity, redLength, lCost, lLength, lDensity, lSpeedSq,
-    SolutionOn.scalar, SolutionFamily.scalar]
+    DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar]
   rw [h]
 
 omit [T2Space (TangentBundle I M)] in
 theorem redVolume_anti_Ico_of_base_eq
     [CompactSpace M]
-    {D D' : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := I) (M := M) D')
-    (hbase : S'.base = S.base) (hS' : IsSolutionOn (I := I) S')
+    {D' : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hbase : S' = S) (hS' : IsSolutionOn (I := I) S' D')
     (T : ℝ) (x : M) {tau₁ tau₂ : ℝ}
     (htau₁ : 0 < tau₁) (h12 : tau₁ ≤ tau₂)
     (hslab : Set.Icc (T - tau₂) T ⊆ D'.regular) :
     redVolume (I := I) (M := M) S T x tau₂ ≤ redVolume (I := I) (M := M) S T x tau₁ := by
   have h := redVolume_anti (I := I) (M := M) (D := D') S' hS' T x htau₁ h12 hslab
-  rw [redVolume_congr_base (I := I) (M := M) (D := D) (D' := D') S S' hbase T x tau₂,
-    redVolume_congr_base (I := I) (M := M) (D := D) (D' := D') S S' hbase T x tau₁] at h
+  rw [redVolume_congr_base (I := I) (M := M) S S' hbase T x tau₂,
+    redVolume_congr_base (I := I) (M := M) S S' hbase T x tau₁] at h
   exact h
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
-  [ConnectedSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-theorem redVolume_standard_eq {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) (tau : ℝ) :
-    DifferentialGeometry.PDE.RicciFlow.redVolume S T x tau = redVolume S T x tau := rfl
-
 theorem redVolume_anti_of_rm_Ico_of_base_eq
-    {D D' : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := I) (M := M) D')
-    (hbase : S'.base = S.base) (hS' : IsSolutionOn (I := I) S')
+    {D' : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hbase : S' = S) (hS' : IsSolutionOn (I := I) S' D')
     (T : ℝ) (x : M)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (hRm : ∀ sigma : ℝ, 0 < sigma → Set.Icc (T - sigma) T ⊆ D'.regular →
       ∃ K : ℝ, ∀ t ∈ Set.Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+        normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ K)
     {tau₁ tau₂ : ℝ} (htau₁ : 0 < tau₁) (h12 : tau₁ ≤ tau₂)
     (hslab : Set.Icc (T - tau₂) T ⊆ D'.regular) :
     redVolume (I := I) (M := M) S T x tau₂ ≤ redVolume (I := I) (M := M) S T x tau₁ := by
-  have hg' : RiemannianMetricComplete (I := I) (S'.base.metric T) := by
+  have hg' : RiemannianMetricComplete (I := I) (S'.metric T) := by
     rw [hbase]; exact hg
   have hRm' : ∀ sigma : ℝ, 0 < sigma → Set.Icc (T - sigma) T ⊆ D'.regular →
       ∃ K : ℝ, ∀ t ∈ Set.Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S'.base.metric t) z 4 (S'.base.rm04 t z) ≤ K := by
+        normSq0S (I := I) (S'.metric t) z 4 (S'.rm04 t z) ≤ K := by
     intro sigma hsigma hsub
     obtain ⟨K, hK⟩ := hRm sigma hsigma hsub
     exact ⟨K, fun t ht z => by rw [hbase]; exact hK t ht z⟩
-  have h := DifferentialGeometry.PDE.RicciFlow.redVolume_anti_of_rm (I := I) (M := M)
+  have h := DifferentialGeometry.RicciFlow.redVolume_anti_of_rm (I := I) (M := M)
     (D := D') S' hS' T hg' x hRm' htau₁ h12 hslab
-  rw [redVolume_standard_eq (I := I) (M := M) (D := D') S' T x tau₂,
-    redVolume_standard_eq (I := I) (M := M) (D := D') S' T x tau₁] at h
-  rw [redVolume_congr_base (I := I) (M := M) (D := D) (D' := D') S S' hbase T x tau₂,
-    redVolume_congr_base (I := I) (M := M) (D := D) (D' := D') S S' hbase T x tau₁] at h
+  rw [redVolume_eq_upstream (I := I) (M := M) S' T x tau₂,
+    redVolume_eq_upstream (I := I) (M := M) S' T x tau₁] at h
+  rw [redVolume_congr_base (I := I) (M := M) S S' hbase T x tau₂,
+    redVolume_congr_base (I := I) (M := M) S S' hbase T x tau₁] at h
   exact h
 
 end Perelman
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

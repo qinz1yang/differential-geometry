@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,21 +10,17 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace DiffChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -157,7 +156,6 @@ lemma densityDerivOnEuclid_bounded_on_compact
   exact h_max hy
 
 structure DiffChartBilinearH1ComplData
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) where
   base : ChartBilinearH1ComplData (I := I) (M := M) g α
   direction : Fin (Module.finrank ℝ E)
@@ -221,59 +219,18 @@ structure DiffChartBilinearH1ComplData
           base.fChart y * ψ y
         ∂(volume : Measure EuclN))
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem differentiated_chart_bilinear_identity
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    {g : SmoothRiemannianMetric I M} {α : M}
-    (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α)
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramOnEuclid (I := I) g α i j y *
-            D.weakPartialDeriv i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.uChartDeriv y * ψ y
-      ∂(volume : Measure EuclN)) =
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.fChartDeriv y * ψ y
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramDerivOnEuclid (I := I) g α i j D.direction y *
-            D.base.weakPartial i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityDerivOnEuclid (I := I) g α D.direction y *
-        D.base.uChart y * ψ y
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityDerivOnEuclid (I := I) g α D.direction y *
-        D.base.fChart y * ψ y
-      ∂(volume : Measure EuclN)) :=
-  D.differentiated_variational_identity ψ hψ hψ_cs hψ_support
-
 abbrev base
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α) :
     ChartBilinearH1ComplData (I := I) (M := M) g α := D.base
 
 abbrev direction
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α) :
     Fin (Module.finrank ℝ E) := D.direction
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem base_chart_bilinear_identity
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffChartBilinearH1ComplData (I := I) (M := M) g α)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -294,7 +251,7 @@ theorem base_chart_bilinear_identity
       ∂(volume : Measure EuclN) :=
   D.base.variational_identity ψ hψ hψ_cs hψ_support
 
-end DiffChartBilinearH1Compl
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated

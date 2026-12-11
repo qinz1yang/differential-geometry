@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.CylindricalModel
+module
+
+public import DifferentialGeometry.Topology.Covering.CylindricalModel
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Bundle

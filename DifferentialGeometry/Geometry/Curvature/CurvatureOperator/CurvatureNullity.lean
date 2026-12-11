@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+
+public section
 
 set_option autoImplicit false
 
@@ -45,11 +49,11 @@ theorem riemannOp_apply_eq_zero_of_covApply_eq_smul
     exact hcovZ z (X z)
   have hcovY :
       cov.toFun (c • Y) x = c • cov.toFun Y x := by
-    exact cov.isCovariantDerivativeOn.smul_const c
+    exact cov.isCovariantDerivativeOn.smul_const (hx := Set.mem_univ _) c
       (hY.mdifferentiableAt (by simp))
   have hcovX :
       cov.toFun (c • X) x = c • cov.toFun X x := by
-    exact cov.isCovariantDerivativeOn.smul_const c
+    exact cov.isCovariantDerivativeOn.smul_const (hx := Set.mem_univ _) c
       (hX.mdifferentiableAt (by simp))
   rw [← hXx, ← hYx]
   rw [riemannOp_apply_smooth cov hX hY hZ]

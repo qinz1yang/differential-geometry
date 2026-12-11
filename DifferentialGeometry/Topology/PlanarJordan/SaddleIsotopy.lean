@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Compactness.ProductNeighborhood
-import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
-import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+public import DifferentialGeometry.Topology.Compactness.ProductNeighborhood
+public import DifferentialGeometry.Topology.Diffeomorph.SaddleFiberFlow
+public import DifferentialGeometry.Topology.Embedding.RelativeAmbientIsotopy
+public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+
+public section
 
 open Set Manifold Filter
 open scoped ContDiff Manifold Topology
@@ -996,6 +1000,5 @@ theorem exists_closing_arc_homotopy_field_neighborhood_of_saddle_rectangle
   change θ (t, v u) • B.saddleFiberVectorField
     (B (saddleBandLevelCurve s (τ (r, t)) σ (v u))) = _
   rw [hθ t (v u) huouter, one_smul, (hd'.congr_of_eventuallyEq hevent).deriv]
-
 
 end DifferentialGeometry.Topology.PlanarJordan

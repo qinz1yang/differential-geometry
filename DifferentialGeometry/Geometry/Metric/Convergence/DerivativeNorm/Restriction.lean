@@ -1,13 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+module
 
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -16,10 +16,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 
-open scoped Manifold ContDiff Topology
+
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -36,10 +36,10 @@ theorem metricCovDeriv_zero_restrictOpen_apply
     (g gRef : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] (x : U)
     (slots : Fin 2 -> TangentSpace I x) :
-    metricCovDeriv (I := I) (g.restrictOpen (I := I) U)
+    Convergence.CovariantDerivative.metricCovDeriv (I := I) (g.restrictOpen (I := I) U)
         (gRef.restrictOpen (I := I) U) 0 x slots =
-      metricCovDeriv (I := I) g gRef 0 (x : M) slots := by
-  simp [metricCovDeriv, Tensor0SBundle.metricTensorField]
+      Convergence.CovariantDerivative.metricCovDeriv (I := I) g gRef 0 (x : M) slots := by
+  simp [Convergence.CovariantDerivative.metricCovDeriv, MetricCompatibility.Tensor.metricTensorField]
   rfl
 
 omit [SigmaCompactSpace M] in
@@ -47,9 +47,9 @@ theorem metricCovDeriv_restrictOpen_apply
     (h gRef : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U] :
     ∀ a : Nat, ∀ x : U, ∀ slots : Fin (a + 2) -> TangentSpace I x,
-      metricCovDeriv (I := I) (h.restrictOpen (I := I) U)
+      Convergence.CovariantDerivative.metricCovDeriv (I := I) (h.restrictOpen (I := I) U)
           (gRef.restrictOpen (I := I) U) a x slots =
-        metricCovDeriv (I := I) h gRef a (x : M) slots := by
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a (x : M) slots := by
   let _ := (inferInstance : (SigmaCompactSpace ↥U))
   classical
   intro a
@@ -80,62 +80,62 @@ theorem metricCovDeriv_restrictOpen_apply
       let hU : SmoothRiemannianMetric I U := h.restrictOpen (I := I) U
       let refU : SmoothRiemannianMetric I U := gRef.restrictOpen (I := I) U
       have hsmooth :
-          metricCovDeriv (I := I) hU refU (a + 1) x
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) hU refU (a + 1) x
               (Fin.cons (XU x) (fun q : Fin (a + 2) => VU q x)) =
-            metricCovDeriv (I := I) h gRef (a + 1) (x : M)
+            Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef (a + 1) (x : M)
               (Fin.cons (X (x : M)) (fun q : Fin (a + 2) => V q (x : M))) := by
         have hleft :=
-          metricCovDeriv_succ_eval_smooth_slots
+          Convergence.CovariantDerivative.metricCovDeriv_succ_eval_smooth_slots
             (I := I) (M := U) hU refU a XU VU x
         have hright :=
-          metricCovDeriv_succ_eval_smooth_slots
+          Convergence.CovariantDerivative.metricCovDeriv_succ_eval_smooth_slots
             (I := I) (M := M) h gRef a X V (x : M)
         rw [hleft, hright]
         have hderiv :
             mvfderiv (I := I)
-                (fun y : U => metricCovDeriv (I := I) hU refU a y
+                (fun y : U => Convergence.CovariantDerivative.metricCovDeriv (I := I) hU refU a y
                   (fun q : Fin (a + 2) => VU q y)) x (XU x) =
               mvfderiv (I := I)
-                (fun y : M => metricCovDeriv (I := I) h gRef a y
+                (fun y : M => Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a y
                   (fun q : Fin (a + 2) => V q y)) (x : M) (X (x : M)) := by
           have hscalar :
-              (fun y : U => metricCovDeriv (I := I) hU refU a y
+              (fun y : U => Convergence.CovariantDerivative.metricCovDeriv (I := I) hU refU a y
                 (fun q : Fin (a + 2) => VU q y)) =
-                fun y : U => metricCovDeriv (I := I) h gRef a (y : M)
+                fun y : U => Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a (y : M)
                   (fun q : Fin (a + 2) => V q (y : M)) := by
             funext y
             simpa [hU, refU, VU] using ih y (fun q : Fin (a + 2) => V q (y : M))
           have hf :
               MDifferentiableAt I 𝓘(Real, Real)
-                (fun y : M => metricCovDeriv (I := I) h gRef a y
+                (fun y : M => Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a y
                   (fun q : Fin (a + 2) => V q y)) (x : M) :=
-            (Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
-              (I := I) (metricCovDeriv (I := I) h gRef a) V (x : M)).mdifferentiableAt
+            (TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
+              (I := I) (Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a) V (x : M)).mdifferentiableAt
               (by simp)
           rw [hscalar]
           simpa [XU] using
             DifferentialGeometry.Geometry.Curvature.mvfderiv_restrictOpen
               (I := I) U
-              (fun y : M => metricCovDeriv (I := I) h gRef a y
+              (fun y : M => Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a y
                 (fun q : Fin (a + 2) => V q y)) x (X (x : M)) hf
         have hsum :
             (∑ p : Fin (a + 2),
-              metricCovDeriv (I := I) hU refU a x
+              Convergence.CovariantDerivative.metricCovDeriv (I := I) hU refU a x
                 (Function.update (fun q : Fin (a + 2) => VU q x) p
-                  (((leviCivitaConnectionOfMetric (I := I) refU)
+                  (((leviCivitaConnection (I := I) refU)
                       (fun y : U => VU p y) x) (XU x)))) =
               ∑ p : Fin (a + 2),
-                metricCovDeriv (I := I) h gRef a (x : M)
+                Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a (x : M)
                   (Function.update (fun q : Fin (a + 2) => V q (x : M)) p
-                    (((leviCivitaConnectionOfMetric (I := I) gRef)
+                    (((leviCivitaConnection (I := I) gRef)
                         (fun y : M => V p y) (x : M)) (X (x : M)))) := by
           apply Finset.sum_congr rfl
           intro p _
           set covU : TangentSpace I x :=
-            ((leviCivitaConnectionOfMetric (I := I) refU)
+            ((leviCivitaConnection (I := I) refU)
               (fun y : U => VU p y) x) (XU x) with hcovU_def
           set covM : TangentSpace I (x : M) :=
-            ((leviCivitaConnectionOfMetric (I := I) gRef)
+            ((leviCivitaConnection (I := I) gRef)
               (fun y : M => V p y) (x : M)) (X (x : M)) with hcovM_def
           have hcov : covU = covM := by
             have hcov' :=
@@ -160,16 +160,16 @@ theorem metricCovDeriv_restrictOpen_apply
             · rw [Function.update_of_ne hqp, Function.update_of_ne hqp]
               exact hVU q
           calc
-            metricCovDeriv (I := I) hU refU a x
+            Convergence.CovariantDerivative.metricCovDeriv (I := I) hU refU a x
                 (Function.update (fun q : Fin (a + 2) => VU q x) p covU) =
-              metricCovDeriv (I := I) h gRef a (x : M)
+              Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a (x : M)
                 (Function.update (fun q : Fin (a + 2) => VU q x) p covU) := by
                 exact ih x _
             _ =
-              metricCovDeriv (I := I) h gRef a (x : M)
+              Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a (x : M)
                 (Function.update (fun q : Fin (a + 2) => V q (x : M)) p covM) := by
                 exact congrArg (fun s =>
-                  metricCovDeriv (I := I) h gRef a (x : M) s) hslots
+                  Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a (x : M) s) hslots
         rw [hderiv, hsum]
       have hslots :
           slots = Fin.cons (slots 0) (fun q : Fin (a + 2) => slots q.succ) := by
@@ -201,21 +201,21 @@ theorem metricCovDeriv_restrictOpen_apply
         · change V p (x : M) = slots p.succ
           exact hV p
       calc
-        metricCovDeriv (I := I) (h.restrictOpen (I := I) U)
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) (h.restrictOpen (I := I) U)
             (gRef.restrictOpen (I := I) U) (a + 1) x
             (Fin.cons (slots 0) (fun q : Fin (a + 2) => slots q.succ)) =
-          metricCovDeriv (I := I) hU refU (a + 1) x
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) hU refU (a + 1) x
             (Fin.cons (XU x) (fun q : Fin (a + 2) => VU q x)) := by
-            change metricCovDeriv (I := I) hU refU (a + 1) x
+            change Convergence.CovariantDerivative.metricCovDeriv (I := I) hU refU (a + 1) x
                 (Fin.cons (slots 0) (fun q : Fin (a + 2) => slots q.succ)) =
-              metricCovDeriv (I := I) hU refU (a + 1) x
+              Convergence.CovariantDerivative.metricCovDeriv (I := I) hU refU (a + 1) x
                 (Fin.cons (XU x) (fun q : Fin (a + 2) => VU q x))
             rw [← hleftSlots]
         _ =
-          metricCovDeriv (I := I) h gRef (a + 1) (x : M)
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef (a + 1) (x : M)
             (Fin.cons (X (x : M)) (fun q : Fin (a + 2) => V q (x : M))) := hsmooth
         _ =
-          metricCovDeriv (I := I) h gRef (a + 1) (x : M)
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef (a + 1) (x : M)
             (Fin.cons (slots 0) (fun q : Fin (a + 2) => slots q.succ)) := by
             rw [hrightSlots]
 
@@ -229,21 +229,21 @@ theorem metricDiffCovDerivAt_restrictOpen_apply
   ext slots
   unfold metricDiffCovDerivAt
   calc
-    (metricCovDeriv (I := I) (gk.restrictOpen (I := I) U)
+    (Convergence.CovariantDerivative.metricCovDeriv (I := I) (gk.restrictOpen (I := I) U)
           (gRef.restrictOpen (I := I) U) a x -
-        metricCovDeriv (I := I) (gInf.restrictOpen (I := I) U)
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) (gInf.restrictOpen (I := I) U)
           (gRef.restrictOpen (I := I) U) a x) slots =
-        metricCovDeriv (I := I) (gk.restrictOpen (I := I) U)
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) (gk.restrictOpen (I := I) U)
             (gRef.restrictOpen (I := I) U) a x slots -
-          metricCovDeriv (I := I) (gInf.restrictOpen (I := I) U)
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) (gInf.restrictOpen (I := I) U)
             (gRef.restrictOpen (I := I) U) a x slots :=
-      Tensor0SBundle.Tensor0SSpace.sub_apply (a + 2) x _ _ slots
-    _ = metricCovDeriv (I := I) gk gRef a (x : M) slots -
-        metricCovDeriv (I := I) gInf gRef a (x : M) slots := by
+      TensorField.Tensor0SSpace.sub_apply (a + 2) x _ _ slots
+    _ = Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef a (x : M) slots -
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef a (x : M) slots := by
       rw [metricCovDeriv_restrictOpen_apply, metricCovDeriv_restrictOpen_apply]
-    _ = (metricCovDeriv (I := I) gk gRef a (x : M) -
-          metricCovDeriv (I := I) gInf gRef a (x : M)) slots :=
-      (Tensor0SBundle.Tensor0SSpace.sub_apply (a + 2) (x : M) _ _ slots).symm
+    _ = (Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef a (x : M) -
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef a (x : M)) slots :=
+      (TensorField.Tensor0SSpace.sub_apply (a + 2) (x : M) _ _ slots).symm
 
 omit [SigmaCompactSpace M] in
 theorem metricDerivNorm_restrictOpen
@@ -256,7 +256,7 @@ theorem metricDerivNorm_restrictOpen
   rw [metricDerivNorm]
   rw [metricDiffCovDerivAt_restrictOpen_apply]
   apply congrArg Real.sqrt
-  exact Tensor0SBundle.normSq0S_restrictOpen_apply (I := I) gRef U (a + 2) x _
+  exact TensorInner.Tensor0S.normSq0S_restrictOpen_apply (I := I) gRef U (a + 2) x _
 
 omit [SigmaCompactSpace M] in
 theorem metricDerivNormSupOn_restrictOpen
@@ -281,26 +281,26 @@ omit [SigmaCompactSpace M] in
 theorem covNorm_restrictOpen
     (h gRef : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [SigmaCompactSpace U] [T2Space U] (a : Nat) (x : U) :
-    metricCovDerivNorm (I := I) a (h.restrictOpen (I := I) U)
+    Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a (h.restrictOpen (I := I) U)
         (gRef.restrictOpen (I := I) U) x =
-      metricCovDerivNorm (I := I) a h gRef (x : M) := by
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) a h gRef (x : M) := by
   have hcov :
-      metricCovDeriv (I := I) (h.restrictOpen (I := I) U)
+      Convergence.CovariantDerivative.metricCovDeriv (I := I) (h.restrictOpen (I := I) U)
           (gRef.restrictOpen (I := I) U) a x =
-        metricCovDeriv (I := I) h gRef a (x : M) := by
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) h gRef a (x : M) := by
     ext slots
     exact metricCovDeriv_restrictOpen_apply (I := I) h gRef U a x slots
-  unfold metricCovDerivNorm
-  rw [Tensor0SBundle.normSq0S_restrictOpen_apply, hcov]
+  unfold Convergence.CovariantDerivative.Bounds.metricCovDerivNorm
+  rw [TensorInner.Tensor0S.normSq0S_restrictOpen_apply, hcov]
 
 end FixedManifold
 
-end CheegerGromovCompactness
-end DifferentialGeometry
 
-namespace DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 
-open scoped Manifold ContDiff Topology
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -360,4 +360,4 @@ theorem iterCovComp_restrict {r : Nat} (U : TopologicalSpace.Opens E)
         (hdiff a x (Fin.tail n))]
       simp_rw [ih, tangentSpaceModelContinuousLinearEquiv_symm_apply]
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction

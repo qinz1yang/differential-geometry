@@ -1,20 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
+module
+
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Inequality
+public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
+
+public section
+
+open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffAt_apply metricDiffAt_self metricDiffSq metricDiffSq_def)
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -36,7 +42,7 @@ private theorem normSq0S_zero (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 private theorem eq_zero_of_normSq0S (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
-    {A : Tensor0SSpace s I x} (h : normSq0S (I := I) g x s A = 0) : A = 0 :=
+    {A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace s I x} (h : normSq0S (I := I) g x s A = 0) : A = 0 :=
   ((tensor0SMetricData (I := I) g x s).inner_self_eq_zero_iff A).1 h
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -65,18 +71,18 @@ section EnergyZero
 
 theorem energy_zero_on
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)
-    (Adot : ℝ → (x : M) → Tensor0SSpace 3 I x)
-    (Sdot : ℝ → (x : M) → Tensor0SSpace 4 I x)
-    (Sfield : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (Adot : ℝ → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x)
+    (Sdot : ℝ → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
+    (Sfield : ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
-    (Uflux : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (Uflux : ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5)
-    (rem : ℝ → (x : M) → Tensor0SSpace 4 I x)
+    (rem : ℝ → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
     {a c ε δ C_A C_R C_Ric C_V C_U C_rem : ℝ}
     (hac : a < c)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Ioo a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdens : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => forwardUniqueDensity (I := I) g₁ g₂ p.1 p.2)
@@ -96,8 +102,8 @@ theorem energy_zero_on
     (hε : 0 < ε) (hδ : 0 < δ) (habs : δ * C_A + ε ≤ 1)
     (hcar : ∀ t ∈ Ioo a c, ∀ x, Sfield t x = rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)
     (hSdec : ∀ t ∈ Ioo a c, ∀ x, Sdot t x =
-      roughLap0SField (I := I) (g₁ t) (Sfield t) x +
-        covDiv0SField (I := I) (g₁ t) (Uflux t) x + rem t x)
+      DifferentialGeometry.Geometry.Operator.roughLap0SField (I := I) (g₁ t) (Sfield t) x +
+        DifferentialGeometry.Geometry.Operator.covDiv0SField (I := I) (g₁ t) (Uflux t) x + rem t x)
     (hUb : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 5 (Uflux t x) ≤
       C_U * forwardUniqueDensity (I := I) g₁ g₂ t x)
     (hrem : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 4 (rem t x) ≤
@@ -115,7 +121,7 @@ theorem energy_zero_on
       C_Ric * forwardUniqueDensity (I := I) g₁ g₂ t x)
     (hAdot : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 3 (Adot t x) ≤
       C_A * (forwardUniqueDensity (I := I) g₁ g₂ t x +
-        normSq0S (I := I) (g₁ t) x 5 (metricNabla0S (I := I) (g₁ t) (Sfield t) x)))
+        normSq0S (I := I) (g₁ t) x 5 (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₁ t) (Sfield t) x)))
     (hvol : ∀ t ∈ Ioo a c, ∀ x, (1 / 2 : ℝ) * traceTimeDerivMetric (I := I) g₁ t x ≤ C_V)
     (hirest : ∀ t ∈ Ioo a c, Integrable (fun x => rateRest (I := I) g₁ g₂ Adot t x)
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
@@ -124,19 +130,19 @@ theorem energy_zero_on
         (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hilap : ∀ t ∈ Ioo a c, Integrable (fun x => inner0S (I := I) (g₁ t) x 4
-        (roughLap0SField (I := I) (g₁ t) (Sfield t) x) (Sfield t x))
+        (DifferentialGeometry.Geometry.Operator.roughLap0SField (I := I) (g₁ t) (Sfield t) x) (Sfield t x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hidiv : ∀ t ∈ Ioo a c, Integrable (fun x => inner0S (I := I) (g₁ t) x 4
-        (covDiv0SField (I := I) (g₁ t) (Uflux t) x) (Sfield t x))
+        (DifferentialGeometry.Geometry.Operator.covDiv0SField (I := I) (g₁ t) (Uflux t) x) (Sfield t x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hirem : ∀ t ∈ Ioo a c, Integrable
       (fun x => inner0S (I := I) (g₁ t) x 4 (rem t x) (Sfield t x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hinab : ∀ t ∈ Ioo a c, Integrable (fun x => inner0S (I := I) (g₁ t) x 5
-        (metricNabla0S (I := I) (g₁ t) (Sfield t) x) (Uflux t x))
+        (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₁ t) (Sfield t) x) (Uflux t x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hidis : ∀ t ∈ Ioo a c, Integrable (fun x => normSq0S (I := I) (g₁ t) x 5
-        (metricNabla0S (I := I) (g₁ t) (Sfield t) x))
+        (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₁ t) (Sfield t) x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hidens : ∀ t ∈ Ioo a c, Integrable (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
@@ -163,16 +169,6 @@ end EnergyZero
 
 section IntegralZero
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-private theorem metricExtInner {g g' : SmoothRiemannianMetric I M}
-    (h : ∀ (x : M) (v w : TangentSpace I x), g.inner x v w = g'.inner x v w) : g = g' := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := g'
-  have hi : i₁ = i₂ :=
-    funext fun x => ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => h x v w
-  subst hi
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem metric_eq_of_energy_zero (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {t : ℝ}
     (hdcont : Continuous (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x))
@@ -180,29 +176,39 @@ theorem metric_eq_of_energy_zero (g₁ g₂ : ℝ → SmoothRiemannianMetric I M
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hE : forwardUniqueEnergy (I := I) (M := M) g₁ g₂ t = 0) :
     g₁ t = g₂ t := by
+  let : MeasurableSpace M := borel M
+  let : BorelSpace M := ⟨rfl⟩
   rw [forwardUniqueEnergy] at hE
-  have hae : (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
-      =ᵐ[riemannianMeasureFamily (I := I) (M := M) g₁ t] 0 :=
-    (MeasureTheory.integral_eq_zero_iff_of_nonneg
-      (fun x => density_nonneg (I := I) g₁ g₂ t x) hidens).mp hE
-  have : (riemannianMeasureFamily (I := I) (M := M) g₁ t).IsOpenPosMeasure := by
-    rw [riemannianMeasureFamily_def]
-    exact riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ t)
-  have heq : (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x) = 0 :=
-    (Continuous.ae_eq_iff_eq (riemannianMeasureFamily (I := I) (M := M) g₁ t)
-      hdcont continuous_const).mp hae
-  refine metricExtInner (I := I) fun x X Y => ?_
-  have hx : forwardUniqueDensity (I := I) g₁ g₂ t x = 0 := congrFun heq x
+  have hdenzero : ∀ x : M,
+      forwardUniqueDensity (I := I) g₁ g₂ t x = 0 := by
+    let : (riemannianMeasureFamily (I := I) (M := M) g₁ t).IsOpenPosMeasure := by
+      rw [riemannianMeasureFamily_def]
+      exact Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) (g₁ t)
+    apply DifferentialGeometry.Analysis.Integration.Measure.eq_zero_of_integral_mul_pos_weight_eq_zero
+      (μ := riemannianMeasureFamily (I := I) (M := M) g₁ t)
+      (ρ := fun _ => (1 : ℝ))
+      (Sq := fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
+      continuous_const (fun _ => zero_lt_one)
+      (by simpa only [one_mul] using hdcont)
+      (fun x => density_nonneg (I := I) g₁ g₂ t x)
+    · simpa only [one_mul] using hidens
+    · simpa only [one_mul] using hE
+  refine SmoothRiemannianMetric.ext_inner ?_
+  intro x X Y
+  have hx : forwardUniqueDensity (I := I) g₁ g₂ t x = 0 := hdenzero x
   have hmnn : (0 : ℝ) ≤ metricDiffSq (I := I) (g₁ t) (g₂ t) x := by
-    rw [metricDiffSq_def]; exact normSq0S_nonneg (I := I) (g₁ t) x 2 _
+    rw [metricDiffSq_def]
+    exact normSq0S_nonneg (I := I) (g₁ t) x 2 _
   have hmle := metricDiffSq_le_dens (I := I) g₁ g₂ t x
-  have hm : normSq0S (I := I) (g₁ t) x 2 (metricDiffAt (I := I) (g₁ t) (g₂ t) x) = 0 := by
-    rw [← metricDiffSq_def]; linarith
+  have hm : normSq0S (I := I) (g₁ t) x 2
+      (metricDiffAt (I := I) (g₁ t) (g₂ t) x) = 0 := by
+    rw [← metricDiffSq_def]
+    linarith
   have h0 : metricDiffAt (I := I) (g₁ t) (g₂ t) x = 0 :=
     eq_zero_of_normSq0S (I := I) (g₁ t) x 2 hm
-  have hval := congrArg (fun A : Tensor0SSpace 2 I x =>
+  have hval := congrArg (fun A : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x =>
     A (fun i : Fin 2 => if i = 0 then X else Y)) h0
-  simp only [metricDiffAt_apply, Tensor0SSpace.zero_apply] at hval
+  simp only [metricDiffAt_apply, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.zero_apply] at hval
   norm_num at hval
   linarith [hval]
 
@@ -212,18 +218,18 @@ section Capstone
 
 theorem metrics_eq_on
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M)
-    (Adot : ℝ → (x : M) → Tensor0SSpace 3 I x)
-    (Sdot : ℝ → (x : M) → Tensor0SSpace 4 I x)
-    (Sfield : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (Adot : ℝ → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 3 I x)
+    (Sdot : ℝ → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
+    (Sfield : ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
-    (Uflux : ℝ → Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (Uflux : ℝ → DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5)
-    (rem : ℝ → (x : M) → Tensor0SSpace 4 I x)
+    (rem : ℝ → (x : M) → DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 4 I x)
     {a c ε δ C_A C_R C_Ric C_V C_U C_rem : ℝ}
     (hac : a < c)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Ioo a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdens : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => forwardUniqueDensity (I := I) g₁ g₂ p.1 p.2)
@@ -243,8 +249,8 @@ theorem metrics_eq_on
     (hε : 0 < ε) (hδ : 0 < δ) (habs : δ * C_A + ε ≤ 1)
     (hcar : ∀ t ∈ Ioo a c, ∀ x, Sfield t x = rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)
     (hSdec : ∀ t ∈ Ioo a c, ∀ x, Sdot t x =
-      roughLap0SField (I := I) (g₁ t) (Sfield t) x +
-        covDiv0SField (I := I) (g₁ t) (Uflux t) x + rem t x)
+      DifferentialGeometry.Geometry.Operator.roughLap0SField (I := I) (g₁ t) (Sfield t) x +
+        DifferentialGeometry.Geometry.Operator.covDiv0SField (I := I) (g₁ t) (Uflux t) x + rem t x)
     (hUb : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 5 (Uflux t x) ≤
       C_U * forwardUniqueDensity (I := I) g₁ g₂ t x)
     (hrem : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 4 (rem t x) ≤
@@ -262,7 +268,7 @@ theorem metrics_eq_on
       C_Ric * forwardUniqueDensity (I := I) g₁ g₂ t x)
     (hAdot : ∀ t ∈ Ioo a c, ∀ x, normSq0S (I := I) (g₁ t) x 3 (Adot t x) ≤
       C_A * (forwardUniqueDensity (I := I) g₁ g₂ t x +
-        normSq0S (I := I) (g₁ t) x 5 (metricNabla0S (I := I) (g₁ t) (Sfield t) x)))
+        normSq0S (I := I) (g₁ t) x 5 (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₁ t) (Sfield t) x)))
     (hvol : ∀ t ∈ Ioo a c, ∀ x, (1 / 2 : ℝ) * traceTimeDerivMetric (I := I) g₁ t x ≤ C_V)
     (hirest : ∀ t ∈ Ioo a c, Integrable (fun x => rateRest (I := I) g₁ g₂ Adot t x)
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
@@ -271,19 +277,19 @@ theorem metrics_eq_on
         (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hilap : ∀ t ∈ Ioo a c, Integrable (fun x => inner0S (I := I) (g₁ t) x 4
-        (roughLap0SField (I := I) (g₁ t) (Sfield t) x) (Sfield t x))
+        (DifferentialGeometry.Geometry.Operator.roughLap0SField (I := I) (g₁ t) (Sfield t) x) (Sfield t x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hidiv : ∀ t ∈ Ioo a c, Integrable (fun x => inner0S (I := I) (g₁ t) x 4
-        (covDiv0SField (I := I) (g₁ t) (Uflux t) x) (Sfield t x))
+        (DifferentialGeometry.Geometry.Operator.covDiv0SField (I := I) (g₁ t) (Uflux t) x) (Sfield t x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hirem : ∀ t ∈ Ioo a c, Integrable
       (fun x => inner0S (I := I) (g₁ t) x 4 (rem t x) (Sfield t x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hinab : ∀ t ∈ Ioo a c, Integrable (fun x => inner0S (I := I) (g₁ t) x 5
-        (metricNabla0S (I := I) (g₁ t) (Sfield t) x) (Uflux t x))
+        (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₁ t) (Sfield t) x) (Uflux t x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hidis : ∀ t ∈ Ioo a c, Integrable (fun x => normSq0S (I := I) (g₁ t) x 5
-        (metricNabla0S (I := I) (g₁ t) (Sfield t) x))
+        (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₁ t) (Sfield t) x))
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
     (hidens : ∀ t ∈ Icc a c, Integrable (fun x => forwardUniqueDensity (I := I) g₁ g₂ t x)
       (riemannianMeasureFamily (I := I) (M := M) g₁ t))
@@ -297,17 +303,8 @@ theorem metrics_eq_on
   exact fun t ht => metric_eq_of_energy_zero (I := I) g₁ g₂ (hdcont t ht) (hidens t ht)
     (hzero t ht)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem metrics_eq_ico (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b : ℝ}
-    (h : ∀ c ∈ Ioo a b, ∀ t ∈ Icc a c, g₁ t = g₂ t) :
-    ∀ t ∈ Ico a b, g₁ t = g₂ t := by
-  intro t ht
-  have htb : t < b := ht.2
-  have hat : a ≤ t := ht.1
-  refine h ((t + b) / 2) ⟨by linarith, by linarith⟩ t ⟨hat, by linarith⟩
-
 end Capstone
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

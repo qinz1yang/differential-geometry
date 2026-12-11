@@ -1,5 +1,9 @@
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+
+public section
 
 namespace DifferentialGeometry.Topology
 

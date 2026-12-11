@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Local.Translation
-import DifferentialGeometry.Topology.Homeomorph.SphereAffine
-import DifferentialGeometry.Topology.Homotopy.SphereRadial
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.SphereAffine
+public import DifferentialGeometry.Topology.Homology.Local.Translation
+public import DifferentialGeometry.Topology.Homotopy.SphereRadial
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +15,7 @@ section Metric
 variable {E : Type u} [PseudoMetricSpace E] (a : E) (r : ℝ)
   {k : Type u} [Ring k] (A : ModuleCat.{u} k)
 
-private theorem closedBallBoundary_mapsTo (p : E) (hp : p ∈ ball a r) :
+theorem closedBallBoundary_mapsTo (p : E) (hp : p ∈ ball a r) :
     MapsTo (Subtype.val : closedBall a r → E) {y : closedBall a r | y.val ∈ sphere a r}
       ({p}ᶜ : Set E) := by
   intro y hy he
@@ -19,7 +23,6 @@ private theorem closedBallBoundary_mapsTo (p : E) (hp : p ∈ ball a r) :
   have hs := mem_sphere.mp hy
   rw [he] at hs
   exact (ne_of_lt hp) hs
-
 
 def closedBallLocalHomologyMap (p : E) (hp : p ∈ ball a r) (n : ℕ) :
     relativeHomology (TopCat.of (closedBall a r)) {y : closedBall a r | y.val ∈ sphere a r} A n ⟶
@@ -33,7 +36,7 @@ end Metric
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (a : E) (r : ℝ) (hr : 0 < r)
 
-private def closedBallBoundaryHomeomorph :
+def closedBallBoundaryHomeomorph :
     sphere (0 : E) 1 ≃ₜ {y : closedBall a r | y.val ∈ sphere a r} :=
   (sphereAffineHomeomorph a r hr).trans {
     toFun := fun y => ⟨⟨y.val,sphere_subset_closedBall y.property⟩,y.property⟩
@@ -44,7 +47,6 @@ private def closedBallBoundaryHomeomorph :
     continuous_invFun := by fun_prop }
 
 variable {k : Type u} [Ring k] (A : ModuleCat.{u} k)
-
 
 def closedBallBoundaryHomologyIso (n : ℕ) :
     relativeHomology (TopCat.of (closedBall a r)) {y : closedBall a r | y.val ∈ sphere a r} A (n + 1) ≅
@@ -108,13 +110,11 @@ private theorem closedBallLocalHomologyMap_sphere_comparison (p : E) (hp : p ∈
   exact (reducedSingularHomologyMap_eq_of_homotopy A (sphereRadialHomotopy a r p hp) n).symm.trans
     (reducedSingularHomologyMap_id A n)
 
-
 def euclideanClosedBallFundamentalClass {d : ℕ} (a : EuclideanSpace ℝ (Fin (d + 1)))
     (r : ℝ) (hr : 0 < r) :
     relativeHomology (TopCat.of (closedBall a r)) {y : closedBall a r | y.val ∈ sphere a r}
       (ModuleCat.of ℤ ℤ) (d + 1) :=
   (closedBallBoundaryHomologyIso a r hr (ModuleCat.of ℤ ℤ) d).inv (euclideanSphereTopGenerator d)
-
 
 theorem closedBallLocalHomologyMap_fundamentalClass {d : ℕ}
     (a : EuclideanSpace ℝ (Fin (d + 1))) (r : ℝ) (hr : 0 < r)
@@ -132,7 +132,6 @@ theorem closedBallLocalHomologyMap_fundamentalClass {d : ℕ}
         (euclideanClosedBallFundamentalClass a r hr))) = euclideanSphereTopGenerator d at h
   exact h.trans (congrArg (fun g => g (euclideanSphereTopGenerator d))
     (localEuclideanSphereHomologyIso (ModuleCat.of ℤ ℤ) (d + 1) d).inv_hom_id).symm
-
 
 theorem euclideanClosedBallFundamentalClass_ne_zero {d : ℕ}
     (a : EuclideanSpace ℝ (Fin (d + 1))) (r : ℝ) (hr : 0 < r) :

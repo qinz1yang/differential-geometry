@@ -1,33 +1,13 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffelC1
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+module
 
-/-!
-# LFR09 on manifolds: uniform short joining geodesics for `C²`-convergent metrics
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffelC1
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz
 
-Blueprint row LFR09 (A:25443): `C ⊆ W` compact, `W` open in a manifold carrying a metric `g` with
-distance `d_g`; `C²` metrics `h_i → g` in `C²` on compact subsets of `W`. There are `τ, L > 0` and
-a tail such that `d_g(x, y) < τ`, `x ∈ C`, gives an `h_i`-geodesic from `x` to `y` inside `W` of
-`h_i`-length `≤ L d_g(x, y)`.
-
-The metrics `h_i` enter through their coefficient fields `b i z` in the extended chart at `z`
-(e.g. `pullbackMetricCoefficients (g i) (j i ∘ (extChartAt I z).symm)` for Cheeger–Gromov
-comparison maps `j i`); an `h_i`-geodesic is a solution of the chart geodesic equation
-`γ'' = -Γ(b i z)(γ)(γ', γ')` (the second component of the tree's `metricSpray (b i z)`), and its
-`h_i`-speed is `√(b i z (γ t) (γ' t) (γ' t))`.
-
-* `exists_short_geodesics_of_metric_C2_eventually`: the chart kernel with regularity of the `h_i`
-  only for a tail, no coercivity hypothesis on the `h_i` (it follows from the convergence), the
-  geodesics inside `U`, and the metric speed bound `b i (γ t) (γ' t) (γ' t) ≤ (L ‖y - x‖)²`.
-* `exists_short_geodesics_in_charts`: the manifold / `d_g` form, for any metric space `N` whose
-  distance is the Riemannian distance of a continuous Riemannian structure (finite chart cover,
-  coordinate margin, local Lipschitz bound of the charts for `d_g`).
-* `exists_short_geodesics_of_contMDiffRiemannianMetric`: **LFR09 for actual finite-order
-  Riemannian manifolds** — the limit coefficients are `chartCoeff G z` of a `C^n` metric `G`,
-  `2 ≤ n`, and `d_g` is the Riemannian distance of `G`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,18 +18,13 @@ open scoped Topology NNReal Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.MetricKoszul
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
 section Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
 
-/-- **LFR09, chart kernel, tail form with metric speed.** `C²` coefficient fields `b i` (for a
-tail of `i`) converging in `C²` on compact subsets of the open set `U` to a coercive `C²` field
-`b∞`: for `C ⊆ U` compact there are `τ, L > 0` such that eventually every `x ∈ C` and `y` with
-`‖y - x‖ ≤ τ` are joined by a `b i`-geodesic `γ : [0, 1] → U` with coordinate speed
-`≤ L ‖y - x‖` and metric speed `√(b i (γ t) (γ' t) (γ' t)) ≤ L ‖y - x‖`. -/
 theorem exists_short_geodesics_of_metric_C2_eventually {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ᶠ i in atTop, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
@@ -68,7 +43,6 @@ theorem exists_short_geodesics_of_metric_C2_eventually {U : Set E} (hU : IsOpen 
   have hU'Q : thickening δ C ⊆ cthickening δ C := thickening_subset_cthickening δ C
   have hU'U : thickening δ C ⊆ U := hU'Q.trans hδU
   have hCU' : C ⊆ thickening δ C := self_subset_thickening hδ C
-  -- uniform coercivity and a bound of the limit on the compact `cthickening δ C`
   obtain ⟨c, hc, hcQ⟩ := exists_uniform_coercive_of_isCompact hQ (hbInf.continuousOn.mono hδU)
     (fun x hx => hco x (hδU hx))
   obtain ⟨B₀, hB₀⟩ := hQ.exists_bound_of_continuousOn (hbInf.continuousOn.mono hδU)
@@ -100,8 +74,7 @@ theorem exists_short_geodesics_of_metric_C2_eventually {U : Set E} (hU : IsOpen 
       _ ≤ ‖b i x - bInf x‖ + ‖bInf x‖ := norm_add_le _ _
       _ ≤ 1 + max B₀ 0 := add_le_add hd.le ((hB₀ x hx).trans (le_max_left _ _))
       _ = B := by rw [hB_def]; ring
-  -- the coefficient kernel for the shifted sequence on `thickening δ C`
-  obtain ⟨τ, L, hτ, hL, hev⟩ := exists_short_geodesics_of_metric_C2 hU'o
+  obtain ⟨τ, L, hτ, hL, hev⟩ := exists_short_geodesics_of_contDiff_two hU'o
     (b := fun k => b (k + N)) (bInf := bInf)
     (fun k => (hN (k + N) (Nat.le_add_left N k)).1.mono hU'U) (hbInf.mono hU'U)
     (fun k x hx => hcoQ (k + N) (Nat.le_add_left N k) x (hU'Q hx)) (fun x hx => hco x (hU'U hx))
@@ -150,14 +123,6 @@ theorem isOpen_extChartAt_target_inter_preimage {W : Set N} (hW : IsOpen W) (z :
 variable [RiemannianBundle (fun x : N => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **LFR09, manifold / `d_g` form.** `N` a manifold whose distance is the Riemannian distance of
-a continuous Riemannian structure; `W ⊆ N` open, `C ⊆ W` compact. The metrics `h_i` are given by
-their coefficient fields `b i z` in the extended charts at `z`, `C²` (for a tail of `i`) on
-`chart target ∩ chart⁻¹ W`, converging in `C²` on its compact subsets to coercive `C²` fields
-`b∞ z`. Then there are `τ, L > 0` and a tail such that any `x ∈ C` and `y` with `d(x, y) < τ`
-are joined, in the chart at some `z`, by a `b i z`-geodesic `γ : [0, 1]` running in
-`chart target ∩ chart⁻¹ W` with `h_i`-speed `√(b i z (γ t) (γ' t) (γ' t)) ≤ L d(x, y)` (hence
-`h_i`-length `≤ L d(x, y)`) and coordinate speed `≤ L d(x, y)`. -/
 theorem exists_short_geodesics_in_charts
     (b : ℕ → N → E → E →L[ℝ] E →L[ℝ] ℝ) (bInf : N → E → E →L[ℝ] E →L[ℝ] ℝ)
     {W : Set N} (hW : IsOpen W)
@@ -179,7 +144,6 @@ theorem exists_short_geodesics_in_charts
             (-(raisedKoszulOp (b i z (γ t)) (fderiv ℝ (b i z) (γ t)) (γ' t) (γ' t))) (Icc 0 1) t ∧
           ‖γ' t‖ ≤ L * dist x y ∧ b i z (γ t) (γ' t) (γ' t) ≤ (L * dist x y) ^ 2 := by
   classical
-  -- per centre: a Lipschitz neighbourhood of the chart, a ball, and the chart kernel
   have hloc : ∀ z ∈ C, ∃ ε K τ L : ℝ, 0 < ε ∧ 0 ≤ K ∧ 0 < τ ∧ 0 < L ∧
       ball z (2 * ε) ⊆ W ∩ (extChartAt I z).source ∧
       (∀ x ∈ ball z (2 * ε), ∀ y ∈ ball z (2 * ε),
@@ -194,7 +158,7 @@ theorem exists_short_geodesics_in_charts
           b i z (γ t) (γ' t) (γ' t) ≤ (L * ‖y' - extChartAt I z x‖) ^ 2 := by
     intro z hz
     obtain ⟨K, s, hs, hKs⟩ :=
-      DifferentialGeometry.Geometry.Riemannian.exists_lipschitzOnWith_extChartAt (I := I) z
+      DifferentialGeometry.Geometry.Metric.exists_lipschitzOnWith_extChartAt (I := I) z
     have hnhds : s ∩ (W ∩ (extChartAt I z).source) ∈ 𝓝 z :=
       inter_mem hs (inter_mem (hW.mem_nhds (hCW hz)) (extChartAt_source_mem_nhds z))
     obtain ⟨ε₀, hε₀, hball⟩ := Metric.mem_nhds_iff.mp hnhds
@@ -227,7 +191,6 @@ theorem exists_short_geodesics_in_charts
   choose! ε K τ L hε hK hτ hL hballW hlip hev using hloc
   obtain ⟨t, htC, hCt⟩ := hC.elim_nhds_subcover (fun z => ball z (ε z))
     (fun z hz => ball_mem_nhds z (hε z hz))
-  -- the threshold and the length constant over the finite cover
   set τz : N → ℝ := fun z => min (ε z) (τ z / (K z + 1)) with hτz_def
   have hτzpos : ∀ z ∈ C, 0 < τz z := fun z hz =>
     lt_min (hε z hz) (div_pos (hτ z hz) (by linarith [hK z hz]))
@@ -294,14 +257,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-open DifferentialGeometry.Geometry.MetricSmoothing in
-/-- **LFR09 for actual finite-order Riemannian manifolds.** `(N, G)` a manifold with a `C^n`
-Riemannian metric `G`, `2 ≤ n`, whose distance is the Riemannian distance of `G`; `W ⊆ N` open,
-`C ⊆ W` compact; metrics `h_i` with chart coefficients `b i z` (`C²` for a tail, on
-`chart target ∩ chart⁻¹ W`) converging in `C²` on compact subsets to the chart coefficients
-`chartCoeff G z` of `G`. Then there are `τ, L > 0` and a tail such that any `x ∈ C` and `y` with
-`d_G(x, y) < τ` are joined by an `h_i`-geodesic (chart geodesic equation of `b i z`) inside `W`
-of `h_i`-speed, hence `h_i`-length, at most `L d_G(x, y)`. -/
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing in
 theorem exists_short_geodesics_of_contMDiffRiemannianMetric {n : ℕ∞ω}
     (G : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hG : letI : RiemannianBundle (fun x : N => TangentSpace I x) := ⟨G.toRiemannianMetric⟩
@@ -325,11 +281,94 @@ theorem exists_short_geodesics_of_contMDiffRiemannianMetric {n : ℕ∞ω}
     ⟨⟨G.inner, G.contMDiff.continuous, by intro x v w; rfl⟩⟩
   have := hG
   exact exists_short_geodesics_in_charts b (chartCoeff G) hW hb
-    (fun z => (contDiffOn_chartCoeff G hn z).mono inter_subset_left)
+    (fun z => (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.contDiffOn_chartCoeff G hn z).mono inter_subset_left)
     (fun z u hu => ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
-      chartCoeff_pos G z hu.1 hv)
+      DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_pos G z hu.1 hv)
     hconv hC hCW
 
 end FiniteOrder
+
+end DifferentialGeometry.Analysis.ODE.GeodesicLimits
+
+namespace DifferentialGeometry.Analysis.ODE.GeodesicLimits
+
+open DifferentialGeometry.Analysis.Calculus.MapConvergence DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
+section Chart
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [ContinuousDualEquiv E]
+
+omit [FiniteDimensional ℝ E] [ContinuousDualEquiv E] in
+theorem mapCPConvergenceOn_two_const_add (B₀ : E →L[ℝ] E →L[ℝ] ℝ) {c : ℕ → E →L[ℝ] E →L[ℝ] ℝ}
+    (hc : Tendsto c atTop (𝓝 0)) (K : Set E) :
+    MapCPConvergenceOn K 2 (fun i (_ : E) => B₀ + c i) (fun _ => B₀) := by
+  intro ε hε
+  obtain ⟨k₀, hk₀⟩ := Metric.tendsto_atTop.mp hc ε hε
+  refine ⟨k₀, fun k hk r _ x _ => ?_⟩
+  simp only [mapDerivNorm, add_sub_cancel_left]
+  rcases r with _ | r
+  · rw [norm_iteratedFDeriv_zero, ← dist_zero_right]
+    exact (hk₀ k hk).le
+  · rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero r), Pi.zero_apply]
+    exact (le_of_eq ContinuousMultilinearMap.opNorm_zero).trans hε.le
+
+theorem exists_short_geodesics_const_metric (B₀ : E →L[ℝ] E →L[ℝ] ℝ) (hB₀ : IsCoercive B₀)
+    {c : ℕ → E →L[ℝ] E →L[ℝ] ℝ} (hc : Tendsto c atTop (𝓝 0)) {C : Set E} (hC : IsCompact C) :
+    ∃ τ L : ℝ, 0 < τ ∧ 0 < L ∧ ∀ᶠ i in atTop, ∀ x ∈ C, ∀ y : E, ‖y - x‖ ≤ τ →
+      ∃ γ γ' : ℝ → E, γ 0 = x ∧ γ 1 = y ∧ ∀ t ∈ Icc (0 : ℝ) 1,
+        HasDerivWithinAt γ (γ' t) (Icc 0 1) t ∧
+        HasDerivWithinAt γ' (-(raisedKoszulOp (B₀ + c i) (fderiv ℝ (fun _ : E => B₀ + c i) (γ t))
+          (γ' t) (γ' t))) (Icc 0 1) t ∧
+        (B₀ + c i) (γ' t) (γ' t) ≤ (L * ‖y - x‖) ^ 2 := by
+  obtain ⟨τ, L, hτ, hL, hev⟩ := exists_short_geodesics_of_metric_C2_eventually isOpen_univ
+    (b := fun i (_ : E) => B₀ + c i) (bInf := fun _ => B₀)
+    (Eventually.of_forall fun _ => contDiffOn_const) contDiffOn_const (fun _ _ => hB₀)
+    (fun K _ _ => mapCPConvergenceOn_two_const_add B₀ hc K) hC (subset_univ C)
+  refine ⟨τ, L, hτ, hL, ?_⟩
+  filter_upwards [hev] with i hi x hx y hy
+  obtain ⟨γ, γ', h0, h1, hγ⟩ := hi x hx y hy
+  exact ⟨γ, γ', h0, h1, fun t ht => ⟨(hγ t ht).2.1, (hγ t ht).2.2.1, (hγ t ht).2.2.2.2⟩⟩
+
+end Chart
+
+section Manifold
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [ContinuousDualEquiv E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+
+end Manifold
+
+section VectorSpace
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+
+private noncomputable local instance shortGeodManifoldDual : ContinuousDualEquiv F :=
+  IsCoercive.continuousDualEquivOfFiniteDimensional
+
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing in
+theorem exists_short_geodesics_vectorSpace {W : Set F} (hW : IsOpen W) {C : Set F}
+    (hC : IsCompact C) (hCW : C ⊆ W) :
+    ∃ τ L : ℝ, 0 < τ ∧ 0 < L ∧ ∀ᶠ (_ : ℕ) in atTop, ∀ x ∈ C, ∀ y : F, dist x y < τ →
+      ∃ z : F, ∃ γ γ' : ℝ → F, γ 0 = extChartAt 𝓘(ℝ, F) z x ∧ γ 1 = extChartAt 𝓘(ℝ, F) z y ∧
+        ∀ t ∈ Icc (0 : ℝ) 1, (extChartAt 𝓘(ℝ, F) z).symm (γ t) ∈ W ∧
+          HasDerivWithinAt γ (γ' t) (Icc 0 1) t ∧
+          ‖γ' t‖ ≤ L * dist x y := by
+  have hn : (2 : ℕ∞ω) ≤ ω := le_top
+  obtain ⟨τ, L, hτ, hL, hev⟩ := exists_short_geodesics_of_contMDiffRiemannianMetric
+    (riemannianMetricVectorSpace F) hn inferInstance
+    (fun _ z => chartCoeff (riemannianMetricVectorSpace F) z) hW
+    (fun z => Eventually.of_forall fun _ =>
+      (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.contDiffOn_chartCoeff (riemannianMetricVectorSpace F) hn z).mono inter_subset_left)
+    (fun z K _ _ => MapCPConvergenceOn.const_seq _) hC hCW
+  refine ⟨τ, L, hτ, hL, ?_⟩
+  filter_upwards [hev] with i hi x hx y hxy
+  obtain ⟨z, γ, γ', -, -, h0, h1, hγ⟩ := hi x hx y hxy
+  exact ⟨z, γ, γ', h0, h1, fun t ht =>
+    ⟨(hγ t ht).2.1, (hγ t ht).2.2.1, (hγ t ht).2.2.2.2.1⟩⟩
+
+end VectorSpace
 
 end DifferentialGeometry.Analysis.ODE.GeodesicLimits

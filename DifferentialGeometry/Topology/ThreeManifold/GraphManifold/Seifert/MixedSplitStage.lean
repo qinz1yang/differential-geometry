@@ -1,46 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNativeSystem
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationPassive
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationModels
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationInitial
+module
 
-/-!
-# The mixed stages on the capped components
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitNativeSystem
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationPassive
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationInitial
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane MS, tier MS5 (design `handoffs/20261004-design-ms-mixed-split.md` §3.5, review 30 §5.3, §6.1).
-A product certificate of a piece of a `MixedClosedSystem` is a planar base, an INTRINSIC
-diffeomorphism of the product onto the piece, a port bijection and the collar equation
-(`MixedClosedSystem.ProductCert`); it survives restriction to a component and becomes Codex X45's
-`RelativeCapNativeProduct` of the reindexed cut system (`ProductCert.toNative`).
-
-For the capped system of a mixed split every non-frozen piece has one (`capCert`): a passive
-product piece the product of the fixed presentation (the stage's own product, shrunk by `δ₂`;
-the reparametrisation is the identity on its sides, `capProduct`) followed by the recast onto
-the native piece, a capped solid torus the intrinsic model `discTheta : D² × S¹ ≃ cutModelPiece 1`
-(its map into the capped manifold is `D.solid t ∘ discTheta⁻¹`). A frozen piece carries the old
-hyperbolic geometry on its old component carrier together with the recast onto the native piece
-(`capPart_frozen_geom`). `capStage c` is the mixed stage of the component `c`: the presentation of
-the restricted cut system, frozen pieces the passive frozen pieces, protected seams exactly the
-surviving old protected seams, product pieces from `capCert` through X45's `.piece`, hyperbolic
-geometries through the transport of X45's `Build`, and every side of a frozen piece protected
-because it is an old side of an old frozen piece (`capStage_left_prot`, `capStage_right_prot`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace MixedClosedSystem
 
@@ -50,7 +27,7 @@ structure ProductCert {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (P : MixedClosedSystem.{u} M kind) (i : P.Piece)
     (k : ℕ) where
   base : PlanarBase.{u} k
-  map : (base.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model base.surface.kind).prod (𝓡 1),
+  map : (base.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1),
     kind.model⟯ P.Part i
   port : Fin k ≃ Fin (P.torusCount i)
   collar : ∀ l p, p ∈ halfCollarSource →
@@ -68,19 +45,9 @@ def ProductCert.toNative {A : ConnectedClosedOrientedManifold.{u} 3}
     (C : P.ProductCert (P.pieceEquiv z) k) : RelativeCapNativeProduct P.toCutSystem z k :=
   ⟨C.base, C.map, C.port, C.collar⟩
 
-theorem pieceEquiv_portEquiv_symm_fst {A : ConnectedClosedOrientedManifold.{u} 3}
-    (P : MixedClosedSystem.{u} A.Carrier kind) (x : Σ i, Fin (P.torusCount i)) :
-    P.pieceEquiv (P.portEquiv.symm x).1 = x.1 :=
-  congrArg Sigma.fst (P.portEquiv.apply_symm_apply x)
-
-theorem pieceEquiv_side_fst {A : ConnectedClosedOrientedManifold.{u} 3}
-    (P : MixedClosedSystem.{u} A.Carrier kind) (d : Fin P.toCutSystem.seamCount) (β : Bool) :
-    P.pieceEquiv (P.toCutSystem.side d β).1 = (P.side (P.seamEquiv d) β).1 :=
-  P.pieceEquiv_portEquiv_symm_fst _
-
 end MixedClosedSystem
 
-namespace RelativeNormalization
+
 
 theorem recastDiffeomorph_apply (D : CompactCarrier.{u}) (k : CarrierModel) (h : D.kind = k)
     (x : (recastCarrier D k h).Carrier) : (recastDiffeomorph D k h x : D.Carrier) = x := by
@@ -239,7 +206,7 @@ def capStage (c : ConnectedComponents N.Carrier) : MixedStage (N.component c) wh
     let e' : C.Carrier ≃ₘ⟮C.model, (relativeCapNativePieceCarrier (capCutSystem D hC c) z).model⟯
         (relativeCapNativePieceCarrier (capCutSystem D hC c) z).Carrier := e
     exact relativeCapHyperbolicProfile (pieceInteriorCongr
-      ((topOpensDiffeomorph (I := C.model) C.Carrier).trans
+      ((Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
         (e'.trans (relativeCapNativePieceDiffeomorph (capCutSystem D hC c) z)))).symm g hg
   kind z := capKind σ j b ((capComponentSystem D hC c).pieceEquiv z).1
   kind_mem z hz := capKind_mem _ fun hf => hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩)
@@ -247,7 +214,9 @@ def capStage (c : ConnectedComponents N.Carrier) : MixedStage (N.component c) wh
     (capCert D hC _ fun hf => hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩)))).piece
   left_prot d hd := by
     have hf := (Finset.mem_filter.mp hd).2
-    have e := MixedClosedSystem.pieceEquiv_side_fst (capComponentSystem D hC c) d true
+    have e := congrArg Sigma.fst
+      ((capComponentSystem D hC c).portEquiv.apply_symm_apply
+        ((capComponentSystem D hC c).side ((capComponentSystem D hC c).seamEquiv d) true))
     have hf' : capFrozen σ j b ((capComponentSystem D hC c).side
         ((capComponentSystem D hC c).seamEquiv d) true).1.1 := by
       rw [← e]
@@ -255,7 +224,9 @@ def capStage (c : ConnectedComponents N.Carrier) : MixedStage (N.component c) wh
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, capSide_frozen_prot D hC _ true hf'⟩
   right_prot d hd := by
     have hf := (Finset.mem_filter.mp hd).2
-    have e := MixedClosedSystem.pieceEquiv_side_fst (capComponentSystem D hC c) d false
+    have e := congrArg Sigma.fst
+      ((capComponentSystem D hC c).portEquiv.apply_symm_apply
+        ((capComponentSystem D hC c).side ((capComponentSystem D hC c).seamEquiv d) false))
     have hf' : capFrozen σ j b ((capComponentSystem D hC c).side
         ((capComponentSystem D hC c).seamEquiv d) false).1.1 := by
       rw [← e]
@@ -264,6 +235,6 @@ def capStage (c : ConnectedComponents N.Carrier) : MixedStage (N.component c) wh
 
 end MixedStage
 
-end RelativeNormalization
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

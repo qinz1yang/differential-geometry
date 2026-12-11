@@ -1,21 +1,65 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
 
-noncomputable section
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+public section
+
+
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open scoped Manifold ContDiff
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
+theorem lRegularizedAction_ge_of_scalar_lower_bound
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (T a b B : ℝ) (hab : a ≤ b)
+    (gamma : ℝ → M)
+    (hscalar : ∀ s ∈ Ioo a b, -B ≤ S.scalar (T - s ^ 2) (gamma s))
+    (hInt : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume a b) :
+    -(2 * B / 3) * (b ^ 3 - a ^ 3) ≤
+      lRegularizedAction S T gamma a b := by
+  have hleftInt : IntervalIntegrable
+      (fun s : ℝ ↦ -2 * B * s ^ 2) volume a b :=
+    (continuous_const.mul (continuous_id.pow 2)).intervalIntegrable a b
+  have hpoint : ∀ s ∈ Ioo a b,
+      -2 * B * s ^ 2 ≤ lRegularizedLagrangian S T gamma s := by
+    intro s hs
+    have hs2 : (0 : ℝ) ≤ s ^ 2 := sq_nonneg s
+    have hpot : 2 * s ^ 2 * (-B) ≤
+        2 * s ^ 2 * S.scalar (T - s ^ 2) (gamma s) :=
+      mul_le_mul_of_nonneg_left (hscalar s hs)
+        (mul_nonneg (by norm_num) hs2)
+    have hkin : 0 ≤ (1 / 2 : ℝ) *
+        (S.metric (T - s ^ 2)).inner (gamma s)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) := by
+      by_cases hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s = 0
+      · rw [hv]
+        simp
+      · exact mul_nonneg (by norm_num)
+          ((S.metric (T - s ^ 2)).pos (gamma s) _ hv).le
+    change -2 * B * s ^ 2 ≤
+      (1 / 2 : ℝ) * (S.metric (T - s ^ 2)).inner (gamma s)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) +
+        2 * s ^ 2 * S.scalar (T - s ^ 2) (gamma s)
+    nlinarith only [hkin, hpot]
+  have hpoly : (∫ s in a..b, -2 * B * s ^ 2) =
+      -(2 * B / 3) * (b ^ 3 - a ^ 3) := by
+    rw [intervalIntegral.integral_const_mul, integral_pow]
+    ring
+  have hmono := intervalIntegral.integral_mono_on_of_le_Ioo hab hleftInt hInt hpoint
+  rw [hpoly] at hmono
+  exact hmono
+
 theorem lLength_ge_of_scalar_lower_bound
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T a b K : ℝ) (ha : 0 ≤ a) (hab : a ≤ b)
     (gamma : ℝ → M)
     (hR : ∀ s ∈ Icc a b, -K ≤ S.scalar (T - s) (gamma s))
@@ -78,4 +122,4 @@ theorem lLength_ge_of_scalar_lower_bound
     _ ≤ ∫ s in a..b, lDensity S T gamma s := hmono
     _ = lLength S T gamma a b := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionNaturality
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionNaturality
+
+@[expose] public section
 
 /-! # Naturality of the same affine subdivision homotopy -/
 

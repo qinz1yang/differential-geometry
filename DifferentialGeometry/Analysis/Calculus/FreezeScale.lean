@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+
+public section
 
 set_option autoImplicit false
 
@@ -21,14 +25,14 @@ theorem scalar_weight_c1_perturbation_le {σ : E → ℝ} {F : E → H} {x : E}
   have hδ : 0 ≤ δ := (norm_nonneg _).trans hDσ
   have hM : 0 ≤ M := (norm_nonneg _).trans hvalue
   have hA : 0 ≤ A := (norm_nonneg _).trans hDF
-  have hv : ‖σ x • F x - F x‖ ≤ ε * M := by
+  have : ‖σ x • F x - F x‖ ≤ ε * M := by
     have heq : (σ x - 1) • F x = σ x • F x - F x := by rw [sub_smul, one_smul]
     rw [← heq, norm_smul, Real.norm_eq_abs]
     exact mul_le_mul hclose hvalue (norm_nonneg _) hε
   have hd := hσ.hasFDerivAt.smul hF.hasFDerivAt
   have hsplit : σ x • fderiv ℝ F x + (fderiv ℝ σ x).smulRight (F x) - fderiv ℝ F x =
       (σ x - 1) • fderiv ℝ F x + (fderiv ℝ σ x).smulRight (F x) := by module
-  have hderiv : ‖fderiv ℝ (fun y => σ y • F y) x - fderiv ℝ F x‖ ≤ ε * A + δ * M := by
+  have : ‖fderiv ℝ (fun y => σ y • F y) x - fderiv ℝ F x‖ ≤ ε * A + δ * M := by
     change ‖fderiv ℝ (σ • F) x - fderiv ℝ F x‖ ≤ _
     rw [hd.fderiv, hsplit]
     apply (norm_add_le _ _).trans
@@ -53,8 +57,8 @@ theorem freeze_scale_quotient_c1_le {σ u : E → ℝ} {x : E}
     (hDσ : ‖fderiv ℝ σ x‖ ≤ Λ) (hvalue : |u x| ≤ C * Δ) (hDu : ‖fderiv ℝ u x‖ ≤ D₁) :
     max |u x / σ x - u x| ‖fderiv ℝ (fun y => u y / σ y) x - fderiv ℝ u x‖ ≤
       Λ * ((2 * L + 4) * C * Δ + 2 * L * D₁) := by
-  have hΛ : 0 ≤ Λ := (norm_nonneg _).trans hDσ
-  have hs : (1 / 2 : ℝ) ≤ σ x := by linarith [(abs_le.mp hclose).1]
+  have : 0 ≤ Λ := (norm_nonneg _).trans hDσ
+  have : (1 / 2 : ℝ) ≤ σ x := by linarith [(abs_le.mp hclose).1]
   have hs0 : 0 < σ x := by linarith
   have hi : (σ x)⁻¹ ≤ 2 := by
     rw [← one_div]
@@ -63,7 +67,7 @@ theorem freeze_scale_quotient_c1_le {σ u : E → ℝ} {x : E}
   have hiclose : |(σ x)⁻¹ - 1| ≤ 2 * L * Λ := by
     have heq : (σ x)⁻¹ - 1 = (1 - σ x) * (σ x)⁻¹ := by field_simp
     rw [heq, abs_mul, abs_sub_comm 1, abs_of_pos (inv_pos.mpr hs0)]
-    have hm := mul_le_mul hclose hi (inv_nonneg.mpr hs0.le)
+    have := mul_le_mul hclose hi (inv_nonneg.mpr hs0.le)
       ((abs_nonneg _).trans hclose)
     nlinarith
   have hinv := (hasDerivAt_inv hs0.ne').comp_hasFDerivAt x hσ.hasFDerivAt

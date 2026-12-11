@@ -1,40 +1,30 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.PerturbationOperatorBounds
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.PerturbedInnerProductBound
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.CurvatureOperatorBounds
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent fiberNormSqComponent_add
-  riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent fiberNormSqComponent_add riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Curvature
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -43,38 +33,32 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance tensorRSRiemannianNormedAddCommGroup_local
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
+local instance tensorRSRiemannianNormedAddCommGroup
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b)]
+    (b : M) : NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 private local instance tensorRSModelAdd_local (r s : ℕ) :
-    Add (Tensor0SBundle.TensorRSModel r s ℝ E) :=
+    Add (DifferentialGeometry.Geometry.TensorField.TensorRSModel r s ℝ E) :=
   ContinuousLinearMap.addCommGroup.toAddCommMonoid.toAddCommSemigroup.toAddCommMagma.toAdd
 
 private local instance tensorRSModelSub_local (r s : ℕ) :
-    Sub (Tensor0SBundle.TensorRSModel r s ℝ E) :=
+    Sub (DifferentialGeometry.Geometry.TensorField.TensorRSModel r s ℝ E) :=
   ContinuousLinearMap.sub
 
 private local instance tensorRSModelNeg_local (r s : ℕ) :
-    Neg (Tensor0SBundle.TensorRSModel r s ℝ E) :=
+    Neg (DifferentialGeometry.Geometry.TensorField.TensorRSModel r s ℝ E) :=
   ContinuousLinearMap.neg
 
 private local instance tensorRSModelZero_local (r s : ℕ) :
-    Zero (Tensor0SBundle.TensorRSModel r s ℝ E) :=
+    Zero (DifferentialGeometry.Geometry.TensorField.TensorRSModel r s ℝ E) :=
   ContinuousLinearMap.zero
 
 private local instance tensorRSModelSMul_local (r s : ℕ) :
-    SMul ℝ (Tensor0SBundle.TensorRSModel r s ℝ E) :=
+    SMul ℝ (DifferentialGeometry.Geometry.TensorField.TensorRSModel r s ℝ E) :=
   ContinuousLinearMap.mulAction.toSMul
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-private lemma inv_le_inv_of_le_of_pos {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
-    a⁻¹ ≤ b⁻¹ := by
-  have ha : 0 < a := lt_of_lt_of_le hb hab
-  rw [inv_le_inv₀ ha hb]; exact hab
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -106,8 +90,8 @@ private theorem orthoFrame_to_basis
   refine ⟨basisOfLinearIndependentOfCardEqFinrank he_li hcard, fun i => ?_⟩
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 private theorem componentSlice_sq_sum_le_riemannianFiberNormSq
@@ -122,7 +106,7 @@ private theorem componentSlice_sq_sum_le_riemannianFiberNormSq
       riemannianFiberNormSq (I := I) (M := M) g 2 2 x S := by
   classical
   obtain ⟨bse, hbse⟩ := orthoFrame_to_basis (I := I) (M := M) g x e horth
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g 2 2 x S e bse rfl hbse
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 2 2 x S e bse rfl hbse
     horth]
   refine Finset.single_le_sum
     (f := fun K' : Fin 2 → Fin (Module.finrank ℝ E) =>
@@ -130,13 +114,12 @@ private theorem componentSlice_sq_sum_le_riemannianFiberNormSq
         (fiberNormSqComponent (I := I) (M := M) g x 2 2 S (Module.finrank ℝ E) e K' J) ^ 2)
     (fun K' _ => Finset.sum_nonneg (fun J _ => sq_nonneg _)) (Finset.mem_univ K)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem riemannianFiberNormSq_le_of_componentSlice_sq_sum_le
     (g₀ : SmoothRiemannianMetric I M) (x : M) (S : TensorRSSpace 2 2 I x) (C : ℝ)
-    (_hC : 0 ≤ C)
     (hslice : ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
       (_horth : ∀ a b : Fin (Module.finrank ℝ E),
         g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
@@ -154,7 +137,7 @@ private theorem riemannianFiberNormSq_le_of_componentSlice_sq_sum_le
   subst hnE
   have horth' : ∀ a b : Fin (Module.finrank ℝ E),
       g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0 := horth
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x S e bse rfl hbse
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x S e bse rfl hbse
     horth']
   calc (∑ K : Fin 2 → Fin (Module.finrank ℝ E), ∑ J : Fin 2 → Fin (Module.finrank ℝ E),
           (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2 S (Module.finrank ℝ E) e K J) ^ 2)
@@ -178,7 +161,7 @@ private lemma riemannBiContr_fiberComponent_expand
         (Module.finrank ℝ E) e K J =
       2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         g₁.inner x
-            (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
+            (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (e (J 0))
               (smoothOrthoFrame (I := I) g₁ x a x)
               (smoothOrthoFrame (I := I) g₁ x b x))
             (e (J 1)) *
@@ -219,23 +202,23 @@ private lemma g_inner_off_frame_le
   rw [hkk, Real.sqrt_one, one_mul] at hCS
   exact le_trans hCS (Real.sqrt_le_sqrt hw)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
     (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (_htie : ∀ (x : M) (v w : TangentSpace I x),
           g₁.inner x v w = g₀.inner x v w +
             ccTensorBilinSymm (I := I) g₀ P x v w)
         (x : M),
         (∑ j ∈ Finset.range 3,
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+            ‖(CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
           ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
             (_horth : ∀ a b : Fin (Module.finrank ℝ E),
               g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
@@ -247,64 +230,66 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
                 (Module.finrank ℝ E) e K J) ^ 2) ≤ C ^ 2 := by
   classical
   obtain ⟨C0, hC0_nn, hC0⟩ :=
-    exists_riemannOp_LeviCivita_perturbed_gQuadratic_le_of_jetEnvelope
+    Calculus.MetricPerturbation.exists_riemannOp_LeviCivita_perturbed_gQuadratic_le_of_jetEnvelope
       (I := I) (M := M) g₀ hδ₀ B hB
   set m : ℝ := max δ₀ 0 with hm_def
   have hm0 : 0 ≤ m := le_max_right _ _
   have hm1 : m < 1 := max_lt hδ₀ (by norm_num)
-  have hmpos : 0 < 1 - m := by linarith
+  have hmpos : 0 < 1 - m := sub_pos.mpr hm1
   have hm_inv_nn : (0 : ℝ) ≤ (1 - m)⁻¹ := inv_nonneg.mpr (le_of_lt hmpos)
   set N : ℝ := (Module.finrank ℝ E : ℝ) with hN_def
   have hN1 : (1 : ℝ) ≤ N := by
     have : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
     rw [hN_def]; exact_mod_cast this
-  have hN0 : (0 : ℝ) ≤ N := by linarith
+  have hN0 : (0 : ℝ) ≤ N := le_trans zero_le_one hN1
   set Ccomp : ℝ := 2 * N ^ 2 * ((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹ with hCcomp_def
-  have h1m_nn : (0 : ℝ) ≤ 1 + m := by linarith
+  have h1m_nn : (0 : ℝ) ≤ 1 + m := add_nonneg zero_le_one hm0
   have hCcomp_nn : 0 ≤ Ccomp := by
     rw [hCcomp_def]
     have hpre : 0 ≤ (1 + m) ^ 2 * C0 * (1 - m)⁻¹ :=
-      mul_nonneg (mul_nonneg (by positivity) hC0_nn) hm_inv_nn
+      mul_nonneg (mul_nonneg (sq_nonneg _) hC0_nn) hm_inv_nn
     have h2N : 0 ≤ 2 * N ^ 2 := by positivity
     exact mul_nonneg (mul_nonneg h2N hpre) hm_inv_nn
   refine ⟨N * Ccomp, mul_nonneg hN0 hCcomp_nn, ?_⟩
   intro g₁ P δ hδ_le hδ htie x henv e horth K
+  let frame : Fin (Module.finrank ℝ E) → TangentSpace I x :=
+    fun a => smoothOrthoFrame (I := I) g₁ x a x
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hm1
-  have hδ_inv_nn : (0 : ℝ) ≤ (1 - δ)⁻¹ := inv_nonneg.mpr (by linarith)
+  have hδ_inv_nn : (0 : ℝ) ≤ (1 - δ)⁻¹ := inv_nonneg.mpr (le_of_lt (sub_pos.mpr hδ_lt))
   have hg1δ : ∀ v : TangentSpace I x, g₁.inner x v v ≤ (1 + δ) * g₀.inner x v v := by
     intro v
-    have h := gInner_self_le_of_gFibreOpBound (I := I) (M := M) g₀
+    have h := Intrinsic.MetricRealization.Positivity.gInner_self_le_of_gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ P) hδ x v
     rw [← htie x v v] at h; exact h
   have hframe_g0 : ∀ a : Fin (Module.finrank ℝ E),
-      g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-        (smoothOrthoFrame (I := I) g₁ x a x) ≤ (1 - δ)⁻¹ := by
+      g₀.inner x (frame a)
+        (frame a) ≤ (1 - δ)⁻¹ := by
     intro a
-    refine gZeroInner_self_le_neumann_of_g1_unit (I := I) (M := M) g₀ g₁ P hδ_lt hδ htie x _ ?_
-    rw [show g₁.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-          (smoothOrthoFrame (I := I) g₁ x a x)
+    refine Calculus.MetricPerturbation.gZeroInner_self_le_neumann_of_g1_unit (I := I) (M := M) g₀ g₁ P hδ_lt hδ htie x _ ?_
+    rw [show g₁.inner x (frame a)
+          (frame a)
         = if a = a then (1 : ℝ) else 0 from
       smoothOrthoFrame_orthonormal_at_center (I := I) g₁ x a a]
     simp
   have hgterm : ∀ (a b : Fin (Module.finrank ℝ E)),
-      |g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x)
-          * g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x)|
+      |g₀.inner x (e (K 0)) (frame a)
+          * g₀.inner x (e (K 1)) (frame b)|
         ≤ (1 - m)⁻¹ := by
     intro a b
     have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ :=
-      inv_le_inv_of_le_of_pos hmpos (by linarith)
+      Calculus.MetricPerturbation.inv_le_inv_of_le_of_pos hmpos (sub_le_sub_left hδ_le 1)
     have hinv_nn : (0 : ℝ) ≤ (1 - δ)⁻¹ := hδ_inv_nn
     have hsqrt_le : Real.sqrt ((1 - δ)⁻¹) ≤ Real.sqrt ((1 - m)⁻¹) :=
       Real.sqrt_le_sqrt hinv_le
     have hA := g_inner_off_frame_le (I := I) (M := M) g₀ x e horth (K 0)
-      (smoothOrthoFrame (I := I) g₁ x a x) (hframe_g0 a)
+      (frame a) (hframe_g0 a)
     have hB := g_inner_off_frame_le (I := I) (M := M) g₀ x e horth (K 1)
-      (smoothOrthoFrame (I := I) g₁ x b x) (hframe_g0 b)
+      (frame b) (hframe_g0 b)
     have hsqrt_inv_m : Real.sqrt ((1 - m)⁻¹) * Real.sqrt ((1 - m)⁻¹) = (1 - m)⁻¹ := by
       rw [← Real.sqrt_mul (by positivity), Real.sqrt_mul_self (by positivity)]
     rw [abs_mul]
-    calc |g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x)|
-          * |g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x)|
+    calc |g₀.inner x (e (K 0)) (frame a)|
+          * |g₀.inner x (e (K 1)) (frame b)|
         ≤ Real.sqrt ((1 - m)⁻¹) * Real.sqrt ((1 - m)⁻¹) :=
           mul_le_mul (le_trans hA hsqrt_le) (le_trans hB hsqrt_le) (abs_nonneg _)
             (Real.sqrt_nonneg _)
@@ -312,37 +297,37 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
   have htterm : ∀ (J : Fin 2 → Fin (Module.finrank ℝ E))
       (a b : Fin (Module.finrank ℝ E)),
       |g₁.inner x
-          (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-            (smoothOrthoFrame (I := I) g₁ x a x)
-            (smoothOrthoFrame (I := I) g₁ x b x))
+          (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (e (J 0))
+            (frame a)
+            (frame b))
           (e (J 1))|
         ≤ (1 + m) ^ 2 * C0 * (1 - m)⁻¹ := by
     intro J a b
-    set R := riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-      (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x) with hR
+    set R := riemannOp (cov := leviCivitaConnection (I := I) g₁) x (e (J 0))
+      (frame a) (frame b) with hR
     have hCS := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₁ x R (e (J 1))
     have hg0RR : g₀.inner x R R ≤ C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹ := by
       have hR2 := hC0 g₁ P hδ_le hδ htie x henv (e (J 0))
-        (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
+        (frame a) (frame b)
       have hJ0 : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by rw [horth (J 0) (J 0)]; simp
       have hfa := hframe_g0 a
       have hfb := hframe_g0 b
       have hC0sq_nn : 0 ≤ C0 ^ 2 := sq_nonneg _
-      have hfa_nn : 0 ≤ g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-          (smoothOrthoFrame (I := I) g₁ x a x) :=
+      have hfa_nn : 0 ≤ g₀.inner x (frame a)
+          (frame a) :=
         metric_inner_self_nonneg (I := I) (M := M) g₀ x _
-      have hfb_nn : 0 ≤ g₀.inner x (smoothOrthoFrame (I := I) g₁ x b x)
-          (smoothOrthoFrame (I := I) g₁ x b x) :=
+      have hfb_nn : 0 ≤ g₀.inner x (frame b)
+          (frame b) :=
         metric_inner_self_nonneg (I := I) (M := M) g₀ x _
       have hstep_le : C0 ^ 2 * g₀.inner x (e (J 0)) (e (J 0))
-              * g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-                  (smoothOrthoFrame (I := I) g₁ x a x)
-              * g₀.inner x (smoothOrthoFrame (I := I) g₁ x b x)
-                  (smoothOrthoFrame (I := I) g₁ x b x)
+              * g₀.inner x (frame a)
+                  (frame a)
+              * g₀.inner x (frame b)
+                  (frame b)
             ≤ C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹ := by
         rw [hJ0, mul_one]
-        have h1 : C0 ^ 2 * g₀.inner x (smoothOrthoFrame (I := I) g₁ x a x)
-            (smoothOrthoFrame (I := I) g₁ x a x) ≤ C0 ^ 2 * (1 - δ)⁻¹ :=
+        have h1 : C0 ^ 2 * g₀.inner x (frame a)
+            (frame a) ≤ C0 ^ 2 * (1 - δ)⁻¹ :=
           mul_le_mul_of_nonneg_left hfa hC0sq_nn
         have hb_nn : (0 : ℝ) ≤ C0 ^ 2 * (1 - δ)⁻¹ := mul_nonneg hC0sq_nn hδ_inv_nn
         exact mul_le_mul h1 hfb hfb_nn hb_nn
@@ -350,31 +335,31 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
     have hg1RR : g₁.inner x R R ≤ (1 + m) * (C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹) := by
       have h := hg1δ R
       have hg0RR_nn : 0 ≤ g₀.inner x R R := metric_inner_self_nonneg (I := I) (M := M) g₀ x R
-      have hδm : (1 + δ) ≤ (1 + m) := by linarith
+      have hδm : (1 + δ) ≤ (1 + m) := add_le_add (le_refl 1) hδ_le
       calc g₁.inner x R R ≤ (1 + δ) * g₀.inner x R R := h
         _ ≤ (1 + m) * g₀.inner x R R :=
             mul_le_mul_of_nonneg_right hδm hg0RR_nn
         _ ≤ (1 + m) * (C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹) :=
-            mul_le_mul_of_nonneg_left hg0RR (by linarith)
+            mul_le_mul_of_nonneg_left hg0RR h1m_nn
     have hg1JJ : g₁.inner x (e (J 1)) (e (J 1)) ≤ (1 + m) := by
       have h := hg1δ (e (J 1))
       have hJ1 : g₀.inner x (e (J 1)) (e (J 1)) = 1 := by rw [horth (J 1) (J 1)]; simp
       rw [hJ1, mul_one] at h
-      linarith
+      exact le_trans h (add_le_add (le_refl 1) hδ_le)
     have hRR_nn : 0 ≤ g₁.inner x R R := metric_inner_self_nonneg (I := I) (M := M) g₁ x R
     have hJJ_nn : 0 ≤ g₁.inner x (e (J 1)) (e (J 1)) :=
       metric_inner_self_nonneg (I := I) (M := M) g₁ x (e (J 1))
     have hbnd1 : (1 + m) * (C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹) ≤
         ((1 + m) * C0 * (1 - m)⁻¹) ^ 2 := by
-      have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ := inv_le_inv_of_le_of_pos hmpos (by linarith)
+      have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ := Calculus.MetricPerturbation.inv_le_inv_of_le_of_pos hmpos (sub_le_sub_left hδ_le 1)
       have hinv_nn : (0 : ℝ) ≤ (1 - δ)⁻¹ := hδ_inv_nn
-      have h1m : (1 : ℝ) ≤ 1 + m := by linarith
+      have h1m : (1 : ℝ) ≤ 1 + m := le_add_of_nonneg_right hm0
       have hC0sq_nn : (0 : ℝ) ≤ C0 ^ 2 := sq_nonneg _
       have hinvsq_le : (1 - δ)⁻¹ * (1 - δ)⁻¹ ≤ (1 - m)⁻¹ * (1 - m)⁻¹ :=
         mul_le_mul hinv_le hinv_le hinv_nn hm_inv_nn
       have hstep1 : (1 + m) * (C0 ^ 2 * (1 - δ)⁻¹ * (1 - δ)⁻¹)
           ≤ (1 + m) * (C0 ^ 2 * (1 - m)⁻¹ * (1 - m)⁻¹) := by
-        apply mul_le_mul_of_nonneg_left _ (by linarith)
+        apply mul_le_mul_of_nonneg_left _ h1m_nn
         rw [mul_assoc, mul_assoc]
         exact mul_le_mul_of_nonneg_left hinvsq_le hC0sq_nn
       have hstep2 : (1 + m) * (C0 ^ 2 * (1 - m)⁻¹ * (1 - m)⁻¹)
@@ -383,7 +368,7 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
           mul_nonneg (mul_nonneg hC0sq_nn hm_inv_nn) hm_inv_nn
         have hfac : (1 + m) ≤ (1 + m) * (1 + m) := by
           simpa only [mul_one] using
-            mul_le_mul_of_nonneg_left h1m (le_trans (by norm_num) h1m)
+            mul_le_mul_of_nonneg_left h1m (le_trans zero_le_one h1m)
         calc (1 + m) * (C0 ^ 2 * (1 - m)⁻¹ * (1 - m)⁻¹)
             ≤ ((1 + m) * (1 + m)) * (C0 ^ 2 * (1 - m)⁻¹ * (1 - m)⁻¹) :=
               mul_le_mul_of_nonneg_right hfac hpre_nn
@@ -391,7 +376,7 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
       exact le_trans hstep1 hstep2
     have hsqrt_RR : Real.sqrt (g₁.inner x R R) ≤ (1 + m) * C0 * (1 - m)⁻¹ := by
       have hb_nn : 0 ≤ (1 + m) * C0 * (1 - m)⁻¹ :=
-        mul_nonneg (mul_nonneg (by linarith) hC0_nn) hm_inv_nn
+        mul_nonneg (mul_nonneg h1m_nn hC0_nn) hm_inv_nn
       have : Real.sqrt (g₁.inner x R R) ≤
           Real.sqrt (((1 + m) * C0 * (1 - m)⁻¹) ^ 2) :=
         Real.sqrt_le_sqrt (le_trans hg1RR hbnd1)
@@ -399,16 +384,16 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
     have hsqrt_JJ : Real.sqrt (g₁.inner x (e (J 1)) (e (J 1))) ≤ Real.sqrt (1 + m) :=
       Real.sqrt_le_sqrt hg1JJ
     have hsqrt_1m_le : Real.sqrt (1 + m) ≤ 1 + m := by
-      have h1m : (1 : ℝ) ≤ 1 + m := by linarith
+      have h1m : (1 : ℝ) ≤ 1 + m := le_add_of_nonneg_right hm0
       calc Real.sqrt (1 + m) ≤ Real.sqrt ((1 + m) ^ 2) :=
             Real.sqrt_le_sqrt (by
               simpa only [pow_two, mul_one] using
-                mul_le_mul_of_nonneg_left h1m (le_trans (by norm_num) h1m))
-        _ = 1 + m := Real.sqrt_sq (by linarith)
+                mul_le_mul_of_nonneg_left h1m (le_trans zero_le_one h1m))
+        _ = 1 + m := Real.sqrt_sq h1m_nn
     have hsqrtRR_nn : 0 ≤ Real.sqrt (g₁.inner x R R) := Real.sqrt_nonneg _
     have hsqrtJJ_nn : 0 ≤ Real.sqrt (g₁.inner x (e (J 1)) (e (J 1))) := Real.sqrt_nonneg _
     have hRbnd_nn : 0 ≤ (1 + m) * C0 * (1 - m)⁻¹ :=
-      mul_nonneg (mul_nonneg (by linarith) hC0_nn) hm_inv_nn
+      mul_nonneg (mul_nonneg h1m_nn hC0_nn) hm_inv_nn
     have hfinal : Real.sqrt (g₁.inner x R R)
         * Real.sqrt (g₁.inner x (e (J 1)) (e (J 1)))
         ≤ (1 + m) ^ 2 * C0 * (1 - m)⁻¹ := by
@@ -427,73 +412,31 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
     rw [abs_mul, show |(2 : ℝ)| = 2 from by norm_num]
     have hsum_abs : |∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           g₁.inner x
-              (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                (smoothOrthoFrame (I := I) g₁ x a x)
-                (smoothOrthoFrame (I := I) g₁ x b x))
+              (riemannOp (cov := leviCivitaConnection (I := I) g₁) x (e (J 0))
+                (frame a)
+                (frame b))
               (e (J 1)) *
-            (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-              g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|
+            (g₀.inner x (e (K 0)) (frame a) *
+              g₀.inner x (e (K 1)) (frame b))|
         ≤ N ^ 2 * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
       refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-      have hinner : ∀ a : Fin (Module.finrank ℝ E),
-          |∑ b : Fin (Module.finrank ℝ E),
-              g₁.inner x
-                  (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                    (smoothOrthoFrame (I := I) g₁ x a x)
-                    (smoothOrthoFrame (I := I) g₁ x b x))
-                  (e (J 1)) *
-                (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-                  g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|
-            ≤ N * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
-        intro a
-        refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-        calc (∑ b : Fin (Module.finrank ℝ E),
-              |g₁.inner x
-                  (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                    (smoothOrthoFrame (I := I) g₁ x a x)
-                    (smoothOrthoFrame (I := I) g₁ x b x))
-                  (e (J 1)) *
-                (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-                  g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|)
-            ≤ ∑ _b : Fin (Module.finrank ℝ E),
-                (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
-              refine Finset.sum_le_sum (fun b _ => ?_)
-              rw [abs_mul]
-              exact mul_le_mul (htterm J a b) (hgterm a b) (abs_nonneg _) (by positivity)
-          _ = N * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
-              rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hN_def]
-      calc (∑ a : Fin (Module.finrank ℝ E),
-            |∑ b : Fin (Module.finrank ℝ E),
-                g₁.inner x
-                    (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                      (smoothOrthoFrame (I := I) g₁ x a x)
-                      (smoothOrthoFrame (I := I) g₁ x b x))
-                    (e (J 1)) *
-                  (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-                    g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|)
-          ≤ ∑ _a : Fin (Module.finrank ℝ E),
-              (N * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹)) :=
-            Finset.sum_le_sum (fun a _ => hinner a)
+      calc
+        _ ≤ ∑ _a : Fin (Module.finrank ℝ E), ∑ _b : Fin (Module.finrank ℝ E),
+            (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
+          refine Finset.sum_le_sum (fun a _ => ?_)
+          refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+          refine Finset.sum_le_sum (fun b _ => ?_)
+          rw [abs_mul]
+          exact mul_le_mul (htterm J a b) (hgterm a b) (abs_nonneg _)
+            (mul_nonneg (mul_nonneg (sq_nonneg _) hC0_nn) hm_inv_nn)
         _ = N ^ 2 * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹) := by
-            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hN_def]
-            ring
-    calc (2 : ℝ) * |∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            g₁.inner x
-                (riemannOp (cov := LeviCivita (I := I) g₁) x (e (J 0))
-                  (smoothOrthoFrame (I := I) g₁ x a x)
-                  (smoothOrthoFrame (I := I) g₁ x b x))
-                (e (J 1)) *
-              (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a x) *
-                g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b x))|
-        ≤ 2 * (N ^ 2 * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹)) :=
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+            ← hN_def]
+          ring
+    calc _ ≤ 2 * (N ^ 2 * (((1 + m) ^ 2 * C0 * (1 - m)⁻¹) * (1 - m)⁻¹)) :=
           mul_le_mul_of_nonneg_left hsum_abs (by norm_num)
       _ = Ccomp := by rw [hCcomp_def]; ring
-  calc (∑ J : Fin 2 → Fin (Module.finrank ℝ E),
-          (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-            (show TensorRSSpace 2 2 I x from
-              TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x))
-            (Module.finrank ℝ E) e K J) ^ 2)
-      ≤ ∑ _J : Fin 2 → Fin (Module.finrank ℝ E), Ccomp ^ 2 := by
+  calc _ ≤ ∑ _J : Fin 2 → Fin (Module.finrank ℝ E), Ccomp ^ 2 := by
         refine Finset.sum_le_sum (fun J _ => ?_)
         rw [← sq_abs]
         exact pow_le_pow_left₀ (abs_nonneg _) (hcomp_abs J) 2
@@ -503,23 +446,23 @@ theorem exists_riemannBiContrFib_perturbed_frameComponentSlice_sq_le_of_jetEnvel
         push_cast
         ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem exists_riemannBiContrFib_perturbed_riemannianFiberNormSq_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
     (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (_htie : ∀ (x : M) (v w : TangentSpace I x),
           g₁.inner x v w = g₀.inner x v w +
             ccTensorBilinSymm (I := I) g₀ P x v w)
         (x : M),
         (∑ j ∈ Finset.range 3,
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+            ‖(CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
               (show TensorRSSpace 2 2 I x from
                 TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x)) ≤ C ^ 2 := by
@@ -531,7 +474,7 @@ theorem exists_riemannBiContrFib_perturbed_riemannianFiberNormSq_le_of_jetEnvelo
   intro g₁ P δ hδ_le hδ htie x henv
   have hred := riemannianFiberNormSq_le_of_componentSlice_sq_sum_le (I := I) (M := M) g₀ x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x)) C
-    hC_nn (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
+    (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
   refine le_trans hred (le_of_eq ?_)
   rw [mul_pow]
 
@@ -583,15 +526,15 @@ private lemma slotEndo_fiberComponent_slotk_eq
     (k : Fin 2) (K J : Fin 2 → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
         (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) 2 k x Λ)) n e K J =
+          TensorRSSpace.ofCLM (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 2 k x Λ)) n e K J =
       g₀.inner x (e (K k)) (Λ (e (J k))) *
         ∏ i ∈ Finset.univ.erase k, (if K i = J i then (1 : ℝ) else 0) := by
   classical
   have hcomp : fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
       (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) 2 k x Λ)) n e K J =
+        TensorRSSpace.ofCLM (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 2 k x Λ)) n e K J =
       Tensor0SSpace.eval
-        ((slotInsertEndoFib (I := I) (M := M) 2 k x Λ) (coframeS (I := I) (M := M) g₀ x 2 e K))
+        ((SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 2 k x Λ) (coframeS (I := I) (M := M) g₀ x 2 e K))
         (fun i => e (J i)) := by
     unfold fiberNormSqComponent coframeS; rfl
   rw [hcomp, slotInsertEndoFib_apply_natural]
@@ -623,10 +566,10 @@ private lemma ricciCovariantTerm_fiberComponent_eq
   have hsplit : (show TensorRSSpace 2 2 I x from
         TensorRSSpace.ofCLM (ricciOrderZeroCurvCoeffFib (I := I) g₁ x)) =
       (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) 2 0 x
+        TensorRSSpace.ofCLM (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 2 0 x
           (ricEndoRaisedFib (I := I) g₁ x))) +
         (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) 2 1 x
+          TensorRSSpace.ofCLM (SlotSubstitution.slotInsertEndoFib (I := I) (M := M) 2 1 x
             (ricEndoRaisedFib (I := I) g₁ x))) := by
     rfl
   rw [hsplit, fiberNormSqComponent_add,
@@ -668,23 +611,23 @@ private lemma ricciCovariantTerm_component_abs_le
   rw [hKKunit, Real.sqrt_one, one_mul] at hCS
   exact le_trans hCS hsqrtΛ
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_frameComponentSlice_sq_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
     (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (_htie : ∀ (x : M) (v w : TangentSpace I x),
           g₁.inner x v w = g₀.inner x v w +
             ccTensorBilinSymm (I := I) g₀ P x v w)
         (x : M),
         (∑ j ∈ Finset.range 3,
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+            ‖(CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
           ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
             (_horth : ∀ a b : Fin (Module.finrank ℝ E),
               g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
@@ -696,7 +639,7 @@ theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_frameComponentSlice_sq_le_of
                 (Module.finrank ℝ E) e K J) ^ 2) ≤ C ^ 2 := by
   classical
   obtain ⟨C0, hC0_nn, hC0⟩ :=
-    exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
+    Calculus.MetricPerturbation.exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
       (I := I) (M := M) g₀ hδ₀ B hB
   refine ⟨2 * (Module.finrank ℝ E : ℝ) * C0, by positivity, ?_⟩
   intro g₁ P δ hδ_le hδ htie x henv e horth K
@@ -768,23 +711,23 @@ theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_frameComponentSlice_sq_le_of
             mul_le_mul_of_nonneg_right hn1 (by positivity)
           _ = (2 * (Module.finrank ℝ E : ℝ) * C0) ^ 2 := by ring
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_riemannianFiberNormSq_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
     (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+        (_hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (_htie : ∀ (x : M) (v w : TangentSpace I x),
           g₁.inner x v w = g₀.inner x v w +
             ccTensorBilinSymm (I := I) g₀ P x v w)
         (x : M),
         (∑ j ∈ Finset.range 3,
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+            ‖(CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
               (show TensorRSSpace 2 2 I x from
                 TensorRSSpace.ofCLM (ricciOrderZeroCurvCoeffFib (I := I) g₁ x)) ≤ C ^ 2 := by
@@ -796,89 +739,12 @@ theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_riemannianFiberNormSq_le_of_
   intro g₁ P δ hδ_le hδ htie x henv
   have hred := riemannianFiberNormSq_le_of_componentSlice_sq_sum_le (I := I) (M := M) g₀ x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (ricciOrderZeroCurvCoeffFib (I := I) g₁ x))
-    C hC_nn (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
+    C (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
   refine le_trans hred (le_of_eq ?_)
   rw [mul_pow]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-theorem exists_riemannBiContrFib_perturbed_frameComponent_sum_sq_le_of_jetEnvelope
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
-    (hB : 0 ≤ B) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
-        {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
-        (_htie : ∀ (x : M) (v w : TangentSpace I x),
-          g₁.inner x v w = g₀.inner x v w +
-            ccTensorBilinSymm (I := I) g₀ P x v w)
-        (x : M),
-        (∑ j ∈ Finset.range 3,
-            (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
-          ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
-            (_horth : ∀ a b : Fin (Module.finrank ℝ E),
-              g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
-            (K : Fin 2 → Fin (Module.finrank ℝ E)),
-            (∑ J : Fin 2 → Fin (Module.finrank ℝ E),
-              (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-                (show TensorRSSpace 2 2 I x from
-                  TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x))
-                (Module.finrank ℝ E) e K J) ^ 2) ≤ C ^ 2 := by
-  classical
-  obtain ⟨C, hC_nn, hC⟩ :=
-    exists_riemannBiContrFib_perturbed_riemannianFiberNormSq_le_of_jetEnvelope
-      (I := I) (M := M) g₀ hδ₀ B hB
-  refine ⟨C, hC_nn, ?_⟩
-  intro g₁ P δ hδ_le hδ htie x henv e horth K
-  refine le_trans
-    (componentSlice_sq_sum_le_riemannianFiberNormSq (I := I) (M := M) g₀ x
-      (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x))
-      e horth K)
-    (hC g₁ P hδ_le hδ htie x henv)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_frameComponent_sum_sq_le_of_jetEnvelope
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ)
-    (hB : 0 ≤ B) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
-        {δ : ℝ} (_hδ_le : δ ≤ max δ₀ 0)
-        (_hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
-        (_htie : ∀ (x : M) (v w : TangentSpace I x),
-          g₁.inner x v w = g₀.inner x v w +
-            ccTensorBilinSymm (I := I) g₀ P x v w)
-        (x : M),
-        (∑ j ∈ Finset.range 3,
-            (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-            ‖(iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x‖)) ≤ B →
-          ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
-            (_horth : ∀ a b : Fin (Module.finrank ℝ E),
-              g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
-            (K : Fin 2 → Fin (Module.finrank ℝ E)),
-            (∑ J : Fin 2 → Fin (Module.finrank ℝ E),
-              (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-                (show TensorRSSpace 2 2 I x from
-                  TensorRSSpace.ofCLM (ricciOrderZeroCurvCoeffFib (I := I) g₁ x))
-                (Module.finrank ℝ E) e K J) ^ 2) ≤ C ^ 2 := by
-  classical
-  obtain ⟨C, hC_nn, hC⟩ :=
-    exists_ricciOrderZeroCurvCoeffFib_perturbed_riemannianFiberNormSq_le_of_jetEnvelope
-      (I := I) (M := M) g₀ hδ₀ B hB
-  refine ⟨C, hC_nn, ?_⟩
-  intro g₁ P δ hδ_le hδ htie x henv e horth K
-  refine le_trans
-    (componentSlice_sq_sum_le_riemannianFiberNormSq (I := I) (M := M) g₀ x
-      (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
-        (ricciOrderZeroCurvCoeffFib (I := I) g₁ x))
-      e horth K)
-    (hC g₁ P hδ_le hδ htie x henv)
 
-end Curvature
-end Geometry
-end DifferentialGeometry
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature
 
 end

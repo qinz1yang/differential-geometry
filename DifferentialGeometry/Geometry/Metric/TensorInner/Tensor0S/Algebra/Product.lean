@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
+
 
 noncomputable section
 
@@ -21,25 +26,25 @@ theorem inner0S_product_one_two
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (α β : Tensor0SSpace 1 I x)
-    (A B : Tensor0SSpace 2 I x) :
-    inner0S (I := I) g x 3
-        (Tensor0SSpace.product (r := 1) (s := 2) α A)
-        (Tensor0SSpace.product (r := 1) (s := 2) β B) =
-      inner0S (I := I) g x 1 α β *
-        inner0S (I := I) g x 2 A B := by
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
+    (α β : TensorField.Tensor0SSpace 1 I x)
+    (A B : TensorField.Tensor0SSpace 2 I x) :
+    FiberMetric.inner0S (I := I) g x 3
+        (TensorField.Tensor0SSpace.product (r := 1) (s := 2) α A)
+        (TensorField.Tensor0SSpace.product (r := 1) (s := 2) β B) =
+      FiberMetric.inner0S (I := I) g x 1 α β *
+        FiberMetric.inner0S (I := I) g x 2 A B := by
   classical
-  rw [inner0S_eq_coord (I := I) g x 3 basis gInv hinv,
-    inner0S_eq_coord (I := I) g x 1 basis gInv hinv,
-    inner0S_eq_coord (I := I) g x 2 basis gInv hinv]
-  rw [coordInner0S_succ_eq (I := I) 2 gInv
-    (Tensor0SSpace.product (r := 1) (s := 2) α A)
-    (Tensor0SSpace.product (r := 1) (s := 2) β B) basis]
-  simp_rw [tensor0S_curry_product_one_two (I := I)]
-  simp_rw [coordInner0S_smul_smul (I := I) 2 gInv A B basis]
-  rw [coordInner0S_one_eq (I := I) gInv α β basis]
-  simp only [cotangentToDual_apply]
+  rw [FiberMetric.inner0S_eq_coord (I := I) g x 3 basis gInv hinv,
+    FiberMetric.inner0S_eq_coord (I := I) g x 1 basis gInv hinv,
+    FiberMetric.inner0S_eq_coord (I := I) g x 2 basis gInv hinv]
+  rw [Coordinates.coordInner0S_succ_eq (I := I) 2 gInv
+    (TensorField.Tensor0SSpace.product (r := 1) (s := 2) α A)
+    (TensorField.Tensor0SSpace.product (r := 1) (s := 2) β B) basis]
+  simp_rw [Coordinates.tensor0S_curry_product_one_two (I := I)]
+  simp_rw [Coordinates.coordInner0S_smul_smul (I := I) 2 gInv A B basis]
+  rw [Coordinates.coordInner0S_one_eq (I := I) gInv α β basis]
+  simp only [TensorInner.Cotangent.cotangentToDual_apply]
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _
@@ -53,30 +58,30 @@ theorem inner0S_three_product_right
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (N : Tensor0SSpace 3 I x)
-    (α : Tensor0SSpace 1 I x)
-    (A : Tensor0SSpace 2 I x) :
-    inner0S (I := I) g x 3 N
-        (Tensor0SSpace.product (r := 1) (s := 2) α A) =
-      inner0S (I := I) g x 2
-        ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x N)
-          (cotangentSharp (I := I) g x α))
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
+    (N : TensorField.Tensor0SSpace 3 I x)
+    (α : TensorField.Tensor0SSpace 1 I x)
+    (A : TensorField.Tensor0SSpace 2 I x) :
+    FiberMetric.inner0S (I := I) g x 3 N
+        (TensorField.Tensor0SSpace.product (r := 1) (s := 2) α A) =
+      FiberMetric.inner0S (I := I) g x 2
+        ((TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x N)
+          (TensorInner.Cotangent.cotangentSharp (I := I) g x α))
         A := by
   classical
-  rw [inner0S_eq_coord (I := I) g x 3 basis gInv hinv,
-    inner0S_eq_coord (I := I) g x 2 basis gInv hinv]
-  rw [coordInner0S_succ_eq (I := I) 2 gInv N
-    (Tensor0SSpace.product (r := 1) (s := 2) α A) basis]
-  simp_rw [tensor0S_curry_product_one_two (I := I)]
-  simp_rw [coordInner0S_smul_right (I := I) 2 gInv _ A basis]
-  rw [cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv α]
-  simp_rw [cotangentToDual_apply]
+  rw [FiberMetric.inner0S_eq_coord (I := I) g x 3 basis gInv hinv,
+    FiberMetric.inner0S_eq_coord (I := I) g x 2 basis gInv hinv]
+  rw [Coordinates.coordInner0S_succ_eq (I := I) 2 gInv N
+    (TensorField.Tensor0SSpace.product (r := 1) (s := 2) α A) basis]
+  simp_rw [Coordinates.tensor0S_curry_product_one_two (I := I)]
+  simp_rw [Coordinates.coordInner0S_smul_right (I := I) 2 gInv _ A basis]
+  rw [TensorInner.Cotangent.cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv α]
+  simp_rw [TensorInner.Cotangent.cotangentToDual_apply]
   rw [map_sum]
   simp_rw [map_smul]
-  rw [coordInner0S_sum_left (I := I) 2 gInv
+  rw [Coordinates.coordInner0S_sum_left (I := I) 2 gInv
     (fun i : Idx =>
-      ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x N) (basis i)))
+      ((TensorField.tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x N) (basis i)))
     A basis
     (fun i : Idx =>
       ∑ j : Idx, gInv i j * α (fun _ : Fin 1 => basis j))]
@@ -92,85 +97,85 @@ theorem normSq0S_smul_sub_product_one_two
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (r : Real)
-    (N : Tensor0SSpace 3 I x)
-    (α : Tensor0SSpace 1 I x)
-    (A : Tensor0SSpace 2 I x) :
-    normSq0S (I := I) g x 3
+    (N : TensorField.Tensor0SSpace 3 I x)
+    (α : TensorField.Tensor0SSpace 1 I x)
+    (A : TensorField.Tensor0SSpace 2 I x) :
+    FiberMetric.normSq0S (I := I) g x 3
         (r • N -
-          Tensor0SSpace.product (r := 1) (s := 2) α A) =
-      r ^ 2 * normSq0S (I := I) g x 3 N -
-        2 * r * inner0S (I := I) g x 3 N
-          (Tensor0SSpace.product (r := 1) (s := 2) α A) +
-        inner0S (I := I) g x 1 α α *
-          normSq0S (I := I) g x 2 A := by
+          TensorField.Tensor0SSpace.product (r := 1) (s := 2) α A) =
+      r ^ 2 * FiberMetric.normSq0S (I := I) g x 3 N -
+        2 * r * FiberMetric.inner0S (I := I) g x 3 N
+          (TensorField.Tensor0SSpace.product (r := 1) (s := 2) α A) +
+        FiberMetric.inner0S (I := I) g x 1 α α *
+          FiberMetric.normSq0S (I := I) g x 2 A := by
   classical
-  let P : Tensor0SSpace 3 I x :=
-    Tensor0SSpace.product (r := 1) (s := 2) α A
+  let P : TensorField.Tensor0SSpace 3 I x :=
+    TensorField.Tensor0SSpace.product (r := 1) (s := 2) α A
   have hprod :
-      inner0S (I := I) g x 3 P P =
-        inner0S (I := I) g x 1 α α *
-          inner0S (I := I) g x 2 A A := by
+      FiberMetric.inner0S (I := I) g x 3 P P =
+        FiberMetric.inner0S (I := I) g x 1 α α *
+          FiberMetric.inner0S (I := I) g x 2 A A := by
     simpa [P] using
       inner0S_product_one_two (I := I) g x basis gInv hinv α α A A
   have hsymm :
-      inner0S (I := I) g x 3 P N =
-        inner0S (I := I) g x 3 N P := by
-    simpa [inner0S] using
+      FiberMetric.inner0S (I := I) g x 3 P N =
+        FiberMetric.inner0S (I := I) g x 3 N P := by
+    simpa [FiberMetric.inner0S] using
       (MetricFiberData.inner_comm
-        (tensor0SMetricData (I := I) g x 3) P N)
-  unfold normSq0S
-  change inner0S (I := I) g x 3 (r • N - P) (r • N - P) =
-      r ^ 2 * inner0S (I := I) g x 3 N N -
-        2 * r * inner0S (I := I) g x 3 N P +
-        inner0S (I := I) g x 1 α α *
-          inner0S (I := I) g x 2 A A
+        (FiberMetric.tensor0SMetricData (I := I) g x 3) P N)
+  unfold FiberMetric.normSq0S
+  change FiberMetric.inner0S (I := I) g x 3 (r • N - P) (r • N - P) =
+      r ^ 2 * FiberMetric.inner0S (I := I) g x 3 N N -
+        2 * r * FiberMetric.inner0S (I := I) g x 3 N P +
+        FiberMetric.inner0S (I := I) g x 1 α α *
+          FiberMetric.inner0S (I := I) g x 2 A A
   rw [← hprod]
   have hsymmFlat :
-      ((tensor0SMetricData (I := I) g x 3).flat P) N =
-        ((tensor0SMetricData (I := I) g x 3).flat N) P := by
-    simpa [inner0S, MetricFiberData.inner] using hsymm
+      ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) N =
+        ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) P := by
+    simpa [FiberMetric.inner0S, MetricFiberData.inner] using hsymm
   change
-    ((tensor0SMetricData (I := I) g x 3).flat (r • N - P)) (r • N - P) =
-      r ^ 2 * ((tensor0SMetricData (I := I) g x 3).flat N) N -
-        2 * r * ((tensor0SMetricData (I := I) g x 3).flat N) P +
-        ((tensor0SMetricData (I := I) g x 3).flat P) P
+    ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat (r • N - P)) (r • N - P) =
+      r ^ 2 * ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) N -
+        2 * r * ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) P +
+        ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) P
   have hflatSub :
-      ((tensor0SMetricData (I := I) g x 3).flat (r • N - P)) (r • N - P) =
-        (((tensor0SMetricData (I := I) g x 3).flat (r • N)) -
-          ((tensor0SMetricData (I := I) g x 3).flat P)) (r • N - P) := by
-    exact congrArg (fun L : Module.Dual Real (Tensor0SSpace 3 I x) =>
+      ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat (r • N - P)) (r • N - P) =
+        (((FiberMetric.tensor0SMetricData (I := I) g x 3).flat (r • N)) -
+          ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P)) (r • N - P) := by
+    exact congrArg (fun L : Module.Dual Real (TensorField.Tensor0SSpace 3 I x) =>
       L (r • N - P))
-      ((tensor0SMetricData (I := I) g x 3).flat.map_sub (r • N) P)
+      ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat.map_sub (r • N) P)
   rw [hflatSub]
-  rw [((tensor0SMetricData (I := I) g x 3).flat.map_smul r N)]
+  rw [((FiberMetric.tensor0SMetricData (I := I) g x 3).flat.map_smul r N)]
   simp only [LinearMap.sub_apply, LinearMap.smul_apply]
   have hNapp :
-      ((tensor0SMetricData (I := I) g x 3).flat N) (r • N - P) =
-        r * ((tensor0SMetricData (I := I) g x 3).flat N) N -
-          ((tensor0SMetricData (I := I) g x 3).flat N) P := by
+      ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) (r • N - P) =
+        r * ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) N -
+          ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) P := by
     calc
-      ((tensor0SMetricData (I := I) g x 3).flat N) (r • N - P)
-          = ((tensor0SMetricData (I := I) g x 3).flat N) (r • N) -
-              ((tensor0SMetricData (I := I) g x 3).flat N) P := by
-            exact ((tensor0SMetricData (I := I) g x 3).flat N).map_sub (r • N) P
-      _ = r * ((tensor0SMetricData (I := I) g x 3).flat N) N -
-            ((tensor0SMetricData (I := I) g x 3).flat N) P := by
-            rw [((tensor0SMetricData (I := I) g x 3).flat N).map_smul r N]
+      ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) (r • N - P)
+          = ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) (r • N) -
+              ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) P := by
+            exact ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N).map_sub (r • N) P
+      _ = r * ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) N -
+            ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N) P := by
+            rw [((FiberMetric.tensor0SMetricData (I := I) g x 3).flat N).map_smul r N]
             rfl
   have hPapp :
-      ((tensor0SMetricData (I := I) g x 3).flat P) (r • N - P) =
-        r * ((tensor0SMetricData (I := I) g x 3).flat P) N -
-          ((tensor0SMetricData (I := I) g x 3).flat P) P := by
+      ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) (r • N - P) =
+        r * ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) N -
+          ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) P := by
     calc
-      ((tensor0SMetricData (I := I) g x 3).flat P) (r • N - P)
-          = ((tensor0SMetricData (I := I) g x 3).flat P) (r • N) -
-              ((tensor0SMetricData (I := I) g x 3).flat P) P := by
-            exact ((tensor0SMetricData (I := I) g x 3).flat P).map_sub (r • N) P
-      _ = r * ((tensor0SMetricData (I := I) g x 3).flat P) N -
-            ((tensor0SMetricData (I := I) g x 3).flat P) P := by
-            rw [((tensor0SMetricData (I := I) g x 3).flat P).map_smul r N]
+      ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) (r • N - P)
+          = ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) (r • N) -
+              ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) P := by
+            exact ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P).map_sub (r • N) P
+      _ = r * ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) N -
+            ((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P) P := by
+            rw [((FiberMetric.tensor0SMetricData (I := I) g x 3).flat P).map_smul r N]
             rfl
   rw [hNapp, hPapp, hsymmFlat]
   simp only [smul_eq_mul]
@@ -324,7 +329,7 @@ theorem sum5_swap_fourth_last
   rw [Fintype.sum_prod_type]
   rw [Fintype.sum_prod_type]
 
-theorem inner0S_two_metricCompatible_coord_correctionA1
+theorem inner0S_two_metricCompatible_coord_connection_firstTensor_firstSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B : Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -362,7 +367,7 @@ theorem inner0S_two_metricCompatible_coord_correctionA1
             _ = (∑ a : Idx, Γ a i * U a k) * U j l * A i j * B k l := by
                   ring
 
-theorem inner0S_two_metricCompatible_coord_correctionA2
+theorem inner0S_two_metricCompatible_coord_connection_firstTensor_secondSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B : Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -404,7 +409,7 @@ theorem inner0S_two_metricCompatible_coord_correctionA2
             _ = U i k * (∑ a : Idx, Γ a j * U a l) * A i j * B k l := by
                   ring
 
-theorem inner0S_two_metricCompatible_coord_correctionB1
+theorem inner0S_two_metricCompatible_coord_connection_secondTensor_firstSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B : Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -442,7 +447,7 @@ theorem inner0S_two_metricCompatible_coord_correctionB1
             _ = (∑ a : Idx, Γ a k * U i a) * U j l * A i j * B k l := by
                   ring
 
-theorem inner0S_two_metricCompatible_coord_correctionB2
+theorem inner0S_two_metricCompatible_coord_connection_secondTensor_secondSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B : Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -522,7 +527,7 @@ private theorem sum_four_sub {Idx : Type*} [Fintype Idx]
         (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l)
         (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, h i j k l))
 
-private theorem sum_four_neg {Idx : Type*} [Fintype Idx]
+theorem sum_neg_eq_neg_sum {Idx : Type*} [Fintype Idx]
     (f : Idx → Idx → Idx → Idx → Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, -f i j k l) =
       -(∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l) := by
@@ -552,7 +557,7 @@ private theorem sum_four_neg {Idx : Type*} [Fintype Idx]
       simpa only using (Finset.sum_neg_distrib (s := Finset.univ)
         (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l))
 
-theorem inner0S_two_metricCompatible_coord_DU_first
+theorem inner0S_two_metricCompatible_coord_inverseMetricDerivative_firstSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B DU : Idx -> Idx -> Real)
     (hDU : ∀ p q : Idx,
@@ -565,8 +570,8 @@ theorem inner0S_two_metricCompatible_coord_DU_first
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           U i k * U j l * (A i j * (∑ a : Idx, Γ k a * B a l))) := by
   classical
-  have hA1 := inner0S_two_metricCompatible_coord_correctionA1 (U := U) (Γ := Γ) (A := A) (B := B)
-  have hB1 := inner0S_two_metricCompatible_coord_correctionB1 (U := U) (Γ := Γ) (A := A) (B := B)
+  have hA1 := inner0S_two_metricCompatible_coord_connection_firstTensor_firstSlot (U := U) (Γ := Γ) (A := A) (B := B)
+  have hB1 := inner0S_two_metricCompatible_coord_connection_secondTensor_firstSlot (U := U) (Γ := Γ) (A := A) (B := B)
   rw [hA1, hB1]
   calc
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -587,9 +592,9 @@ theorem inner0S_two_metricCompatible_coord_DU_first
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           (∑ a : Idx, Γ a k * U i a) * U j l * A i j * B k l) := by
           rw [sum_four_sub]
-          rw [sum_four_neg]
+          rw [sum_neg_eq_neg_sum]
 
-theorem inner0S_two_metricCompatible_coord_DU_second
+theorem inner0S_two_metricCompatible_coord_inverseMetricDerivative_secondSlot
     {Idx : Type*} [Fintype Idx]
     (U Γ A B DU : Idx -> Idx -> Real)
     (hDU : ∀ p q : Idx,
@@ -602,8 +607,8 @@ theorem inner0S_two_metricCompatible_coord_DU_second
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           U i k * U j l * (A i j * (∑ a : Idx, Γ l a * B k a))) := by
   classical
-  have hA2 := inner0S_two_metricCompatible_coord_correctionA2 (U := U) (Γ := Γ) (A := A) (B := B)
-  have hB2 := inner0S_two_metricCompatible_coord_correctionB2 (U := U) (Γ := Γ) (A := A) (B := B)
+  have hA2 := inner0S_two_metricCompatible_coord_connection_firstTensor_secondSlot (U := U) (Γ := Γ) (A := A) (B := B)
+  have hB2 := inner0S_two_metricCompatible_coord_connection_secondTensor_secondSlot (U := U) (Γ := Γ) (A := A) (B := B)
   rw [hA2, hB2]
   calc
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -624,9 +629,9 @@ theorem inner0S_two_metricCompatible_coord_DU_second
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           U i k * (∑ a : Idx, Γ a l * U j a) * A i j * B k l) := by
           rw [sum_four_sub]
-          rw [sum_four_neg]
+          rw [sum_neg_eq_neg_sum]
 
-theorem inner0S_two_metricCompatible_coord_NA_sum
+theorem inner0S_two_metricCompatible_coord_firstTensor_connectionCorrection_sum
     {Idx : Type*} [Fintype Idx]
     (U Γ A B DA NA : Idx -> Idx -> Real)
     (hNA : ∀ p q : Idx,
@@ -666,7 +671,7 @@ theorem inner0S_two_metricCompatible_coord_NA_sum
           rw [sum_four_sub]
           rw [sum_four_sub]
 
-theorem inner0S_two_metricCompatible_coord_NB_sum
+theorem inner0S_two_metricCompatible_coord_secondTensor_connectionCorrection_sum
     {Idx : Type*} [Fintype Idx]
     (U Γ A B DB NB : Idx -> Idx -> Real)
     (hNB : ∀ p q : Idx,
@@ -754,25 +759,25 @@ theorem inner0S_two_metricCompatible_coord_algebra
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         DU i k * U j l * A i j * B k l) = -A1 - B1 := by
     simpa [A1, B1] using
-      inner0S_two_metricCompatible_coord_DU_first
+      inner0S_two_metricCompatible_coord_inverseMetricDerivative_firstSlot
         (U := U) (Γ := Γ) (A := A) (B := B) (DU := DU) hDU
   have hDU2 :
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         U i k * DU j l * A i j * B k l) = -A2 - B2 := by
     simpa [A2, B2] using
-      inner0S_two_metricCompatible_coord_DU_second
+      inner0S_two_metricCompatible_coord_inverseMetricDerivative_secondSlot
         (U := U) (Γ := Γ) (A := A) (B := B) (DU := DU) hDU
   have hNA_sum :
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         U i k * U j l * (NA i j * B k l)) = P - A1 - A2 := by
     simpa [P, A1, A2] using
-      inner0S_two_metricCompatible_coord_NA_sum
+      inner0S_two_metricCompatible_coord_firstTensor_connectionCorrection_sum
         (U := U) (Γ := Γ) (A := A) (B := B) (DA := DA) (NA := NA) hNA
   have hNB_sum :
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
         U i k * U j l * (A i j * NB k l)) = Q - B1 - B2 := by
     simpa [Q, B1, B2] using
-      inner0S_two_metricCompatible_coord_NB_sum
+      inner0S_two_metricCompatible_coord_secondTensor_connectionCorrection_sum
         (U := U) (Γ := Γ) (A := A) (B := B) (DB := DB) (NB := NB) hNB
   have hleft :
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
@@ -883,11 +888,11 @@ theorem deriv4sum
           U x i k * U x j l *
             ((mvfderiv (I := I) (fun y : M => A y i j) x v) * B x k l +
               A x i j * (mvfderiv (I := I) (fun y : M => B y k l) x v)) := by
-    have hUU := DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real
+    have hUU := DifferentialGeometry.Geometry.Operator.mvfderiv_mul
       (I := I) (x := x) v (hU i k) (hU j l)
-    have hAB := DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real
+    have hAB := DifferentialGeometry.Geometry.Operator.mvfderiv_mul
       (I := I) (x := x) v (hA i j) (hB k l)
-    have hAll := DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real
+    have hAll := DifferentialGeometry.Geometry.Operator.mvfderiv_mul
       (I := I) (x := x) v ((hU i k).mul (hU j l)) ((hA i j).mul (hB k l))
     have hUUfun : (fun y : M => U y i k * U y j l) =
         (fun y : M => U y i k) * (fun y : M => U y j l) := rfl
@@ -925,9 +930,9 @@ theorem deriv4sum
       MDifferentiableAt I 𝓘(Real, Real) (F3 i j k) x := by
     dsimp [F3]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset Idx))
-      (fun l : Idx => fun y : M => F i j k l y)
+      MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset Idx))
+      (f := fun l : Idx => fun y : M => F i j k l y)
       (by
         intro l _hl
         exact hmdiff_l i j k l)
@@ -935,9 +940,9 @@ theorem deriv4sum
       MDifferentiableAt I 𝓘(Real, Real) (F2 i j) x := by
     dsimp [F2]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset Idx))
-      (fun k : Idx => F3 i j k)
+      MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset Idx))
+      (f := fun k : Idx => F3 i j k)
       (by
         intro k _hk
         exact hF3_mdiff i j k)
@@ -945,9 +950,9 @@ theorem deriv4sum
       MDifferentiableAt I 𝓘(Real, Real) (F1 i) x := by
     dsimp [F1]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset Idx))
-      (fun j : Idx => F2 i j)
+      MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset Idx))
+      (f := fun j : Idx => F2 i j)
       (by
         intro j _hj
         exact hF2_mdiff i j)
@@ -955,9 +960,9 @@ theorem deriv4sum
       MDifferentiableAt I 𝓘(Real, Real) F0 x := by
     dsimp [F0]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset Idx))
-      (fun i : Idx => F1 i)
+      MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset Idx))
+      (f := fun i : Idx => F1 i)
       (by
         intro i _hi
         exact hF1_mdiff i)
@@ -966,7 +971,7 @@ theorem deriv4sum
         ∑ l : Idx, mvfderiv (I := I) (F i j k l) x v := by
     dsimp [F3]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
       (I := I) (t := (Finset.univ : Finset Idx))
       (fun l : Idx => F i j k l) v
       (by
@@ -976,7 +981,7 @@ theorem deriv4sum
       mvfderiv (I := I) (F2 i j) x v =
         ∑ k : Idx, ∑ l : Idx,
           mvfderiv (I := I) (F i j k l) x v := by
-    have h := DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
+    have h := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
       (I := I) (t := (Finset.univ : Finset Idx))
       (fun k : Idx => F3 i j k) v
       (by
@@ -987,7 +992,7 @@ theorem deriv4sum
       mvfderiv (I := I) (F1 i) x v =
         ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           mvfderiv (I := I) (F i j k l) x v := by
-    have h := DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
+    have h := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
       (I := I) (t := (Finset.univ : Finset Idx))
       (fun j : Idx => F2 i j) v
       (by
@@ -998,7 +1003,7 @@ theorem deriv4sum
       mvfderiv (I := I) F0 x v =
         ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           mvfderiv (I := I) (F i j k l) x v := by
-    have h := DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
+    have h := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
       (I := I) (t := (Finset.univ : Finset Idx))
       (fun i : Idx => F1 i) v
       (by
@@ -1039,5 +1044,5 @@ theorem fin2_apply_ite {α β : Type*} (f : α -> β) (i j : α) :
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra

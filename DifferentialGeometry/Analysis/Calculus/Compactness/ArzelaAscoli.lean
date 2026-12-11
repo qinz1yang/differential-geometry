@@ -1,18 +1,129 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.PointwiseCompact
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Topology.UniformSpace.CompleteSeparated
-import Mathlib.Topology.UniformSpace.Real
+module
+
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Topology.UniformSpace.CompleteSeparated
+public import Mathlib.Topology.UniformSpace.Real
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+public section
+section PointwiseCompact
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Analysis
+
+open Filter Set Topology
+open scoped Topology
+
+section CompactClosure
+
+variable {X : Type*} [TopologicalSpace X] [CompactlyCoherentSpace X]
+  {Y ι : Type*} [UniformSpace Y] [T2Space Y]
+
+theorem arzela_ascoli_isCompact_closure_of_pointwise_compact
+    (f : ι -> C(X, Y))
+    (hequi : Equicontinuous (fun k => (f k : X -> Y)))
+    (hpoint : ∀ x : X, ∃ K : Set Y, IsCompact K ∧ ∀ k : ι, f k x ∈ K) :
+    IsCompact (closure (Set.range f : Set C(X, Y))) := by
+  classical
+  have hclosedEmbedding :
+      IsClosedEmbedding
+        (UniformOnFun.ofFun {K : Set X | IsCompact K} ∘
+          (fun g : C(X, Y) => (g : X -> Y))) := by
+    refine ⟨⟨⟨?_⟩, DFunLike.coe_injective⟩, ?_⟩
+    · change ContinuousMap.compactOpen =
+        TopologicalSpace.induced ContinuousMap.toUniformOnFunIsCompact _
+      unfold UniformOnFun.topologicalSpace
+      rw [← (ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact
+          (α := X) (β := Y)).isInducing.eq_induced]
+      unfold ContinuousMap.compactConvergenceUniformSpace
+      rfl
+    · rw [show
+          Set.range
+              (UniformOnFun.ofFun {K : Set X | IsCompact K} ∘
+                (fun g : C(X, Y) => (g : X -> Y))) =
+            {g : UniformOnFun X Y {K : Set X | IsCompact K} |
+              Continuous (UniformOnFun.toFun {K : Set X | IsCompact K} g)} by
+          exact ContinuousMap.range_toUniformOnFunIsCompact]
+      exact UniformOnFun.isClosed_setOfPred_continuous
+        (β := Y) (𝔖 := {K : Set X | IsCompact K})
+        CompactlyCoherentSpace.isCoherentWith
+  have hEq :
+      forall K : Set X, K ∈ ({K : Set X | IsCompact K}) ->
+        EquicontinuousOn
+          ((fun g : C(X, Y) => (g : X -> Y)) ∘
+            ((↑) : {g : C(X, Y) // g ∈ Set.range f} -> C(X, Y))) K := by
+    intro K _hK
+    let idx : {g : C(X, Y) // g ∈ Set.range f} -> ι :=
+      fun g => Classical.choose g.2
+    have hidx :
+        forall g : {g : C(X, Y) // g ∈ Set.range f}, f (idx g) = g.1 :=
+      fun g => Classical.choose_spec g.2
+    have hglobal :
+        Equicontinuous (fun g : {g : C(X, Y) // g ∈ Set.range f} =>
+          (g.1 : X -> Y)) := by
+      have hsub := hequi.comp idx
+      have hfun :
+          ((fun k : ι => (f k : X -> Y)) ∘ idx) =
+            (fun g : {g : C(X, Y) // g ∈ Set.range f} => (g.1 : X -> Y)) := by
+        funext g x
+        change f (idx g) x = g.1 x
+        rw [hidx g]
+      simpa [hfun] using hsub
+    simpa [Function.comp_def] using hglobal.equicontinuousOn K
+  have hPoint :
+      forall K : Set X, K ∈ ({K : Set X | IsCompact K}) ->
+        forall x : X, x ∈ K ->
+        exists Q : Set Y, IsCompact Q ∧
+          forall i : C(X, Y), i ∈ (Set.range f : Set C(X, Y)) ->
+            ((fun g : C(X, Y) => (g : X -> Y)) i) x ∈ Q := by
+    intro _K _hK x _hx
+    obtain ⟨Q, hQ, hmem⟩ := hpoint x
+    refine ⟨Q, hQ, ?_⟩
+    intro i hi
+    obtain ⟨k, rfl⟩ := hi
+    exact hmem k
+  exact
+    ArzelaAscoli.isCompact_closure_of_isClosedEmbedding
+      (X := X) (α := Y) (ι := C(X, Y))
+      (𝔖 := {K : Set X | IsCompact K})
+      (F := fun g : C(X, Y) => (g : X -> Y))
+      (fun K hK => hK) hclosedEmbedding
+      (s := Set.range f) hEq hPoint
+
+end CompactClosure
+
+variable {X : Type*} [TopologicalSpace X] [WeaklyLocallyCompactSpace X]
+  {Y : Type*} [PseudoMetricSpace Y] [T2Space Y]
+
+theorem arzela_ascoli_subseq_tendsto_locally_uniformly_of_pointwise_compact
+    [SigmaCompactSpace X]
+    (f : ℕ → C(X, Y))
+    (hequi : Equicontinuous (fun k => (f k : X → Y)))
+    (hpoint : ∀ x : X, ∃ K : Set Y, IsCompact K ∧ ∀ k : ℕ, f k x ∈ K) :
+    ∃ (phi : ℕ → ℕ) (g : C(X, Y)), StrictMono phi ∧
+      ∀ K : Set X, IsCompact K → TendstoUniformlyOn (fun n => f (phi n)) g atTop K := by
+  have hmem : ∀ n : ℕ, f n ∈ closure (Set.range f : Set C(X, Y)) :=
+    fun n => subset_closure ⟨n, rfl⟩
+  obtain ⟨g, _hg, phi, hphi, htendsto⟩ :=
+    (arzela_ascoli_isCompact_closure_of_pointwise_compact f hequi hpoint).tendsto_subseq hmem
+  exact ⟨phi, g, hphi,
+    ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp
+      (by simpa [Function.comp_def] using htendsto)⟩
+
+end DifferentialGeometry.Analysis
+end PointwiseCompact
 
 set_option autoImplicit false
 
@@ -47,7 +158,7 @@ theorem arzela_ascoli_subseq_tendsto_of_pointwise_compact
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace Analysis.Calculus.Compactness
 
 open Filter Set Topology
 open scoped Topology
@@ -86,18 +197,6 @@ section VectorTarget
 
 variable {V : Type*} [NormedAddCommGroup V] [ProperSpace V]
 
-omit [SigmaCompactSpace X] [T2Space X] in
-theorem arzelaAscoli_isCompact_closure
-    (f : Nat -> C(X, V))
-    (hequi : Equicontinuous (fun k => (f k : X -> V)))
-    (hbdd : forall x : X, exists M : Real, forall k : Nat, ‖f k x‖ <= M) :
-    IsCompact (closure (Set.range f : Set C(X, V))) := by
-  apply DifferentialGeometry.Analysis.arzela_ascoli_isCompact_closure_of_pointwise_compact f hequi
-  intro x
-  obtain ⟨B, hB⟩ := hbdd x
-  exact ⟨Metric.closedBall 0 B, isCompact_closedBall 0 B,
-    fun k => mem_closedBall_zero_iff.mpr (hB k)⟩
-
 omit [T2Space X] in
 theorem arzelaAscoli_subseq_vec
     (f : Nat -> C(X, V))
@@ -107,24 +206,24 @@ theorem arzelaAscoli_subseq_vec
       StrictMono phi ∧
         forall K : Set X, IsCompact K ->
           TendstoUniformlyOn (fun n => f (phi n)) g atTop K := by
-  have hmem : forall n : Nat, f n ∈ closure (Set.range f : Set C(X, V)) :=
-    fun n => subset_closure ⟨n, rfl⟩
-  rcases (arzelaAscoli_isCompact_closure f hequi hbdd).tendsto_subseq hmem with
-    ⟨g, _hg, phi, hphi, htendsto⟩
-  exact
-    ⟨phi, g, hphi,
-      ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp
-        (by simpa [Function.comp_def] using htendsto)⟩
+  obtain ⟨phi, g, hphi, htendsto⟩ :=
+    DifferentialGeometry.Analysis.arzela_ascoli_subseq_tendsto_of_pointwise_compact f hequi
+      (fun x => by
+        obtain ⟨M, hM⟩ := hbdd x
+        exact ⟨Metric.closedBall 0 M, isCompact_closedBall 0 M,
+          Eventually.of_forall fun k => mem_closedBall_zero_iff.mpr (hM k)⟩)
+  exact ⟨phi, g, hphi,
+    ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp htendsto⟩
 
 end VectorTarget
 
-end CheegerGromovCompactness
+end Analysis.Calculus.Compactness
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Analysis
 
 open Filter Set Topology
-open scoped Topology BoundedContinuousFunction
+open scoped Topology
 
 theorem arzela_subseq_compact
     {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -134,46 +233,28 @@ theorem arzela_subseq_compact
     (hequi : Equicontinuous (fun n => (f n : X -> Y))) :
     exists (phi : Nat -> Nat) (g : C(X, Y)),
       StrictMono phi ∧ TendstoUniformly (fun n => f (phi n)) g atTop := by
-  classical
-  let fb : Nat → (X →ᵇ Y) := fun n => BoundedContinuousFunction.mkOfCompact (f n)
-  let A : Set (X →ᵇ Y) := Set.range fb
-  have hEq : Equicontinuous ((↑) : A -> X -> Y) := by
-    let idx : A -> Nat := fun q => Classical.choose q.2
-    have hidx : forall q : A, fb (idx q) = q.1 :=
-      fun q => Classical.choose_spec q.2
-    have hsub := hequi.comp idx
-    have hfun :
-        ((fun n : Nat => (f n : X -> Y)) ∘ idx) =
-          (fun q : A => (q.1 : X -> Y)) := by
-      funext q x
-      calc
-        f (idx q) x = fb (idx q) x := rfl
-        _ = q.1 x := by rw [hidx q]
-    simpa only [hfun] using hsub
-  have hcompact : IsCompact (closure A) :=
-    BoundedContinuousFunction.arzela_ascoli K hK A
-      (by
-        intro q x hq
-        rcases hq with ⟨n, rfl⟩
-        exact hval n x)
-      hEq
-  have hmem : forall n : Nat, fb n ∈ closure A :=
+  have hmem : ∀ n : ℕ, f n ∈ closure (Set.range f : Set C(X, Y)) :=
     fun n => subset_closure ⟨n, rfl⟩
-  rcases hcompact.tendsto_subseq hmem with
-    ⟨g, _hg, phi, hphi, htendsto⟩
-  refine ⟨phi, g.toContinuousMap, hphi, ?_⟩
-  have huniform : TendstoUniformly (fun n => fb (phi n)) g atTop :=
-    BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mp
-      (by simpa only [Function.comp_def] using htendsto)
-  change TendstoUniformly (fun n x => f (phi n) x) (fun x => g x) atTop
-  change TendstoUniformly (fun n x => fb (phi n) x) (fun x => g x) atTop at huniform
-  simpa only [fb, BoundedContinuousFunction.mkOfCompact_apply] using huniform
+  obtain ⟨g, _hg, phi, hphi, hconv⟩ :=
+    (arzela_ascoli_isCompact_closure_of_pointwise_compact f hequi
+      (fun x => ⟨K, hK, fun n => hval n x⟩)).tendsto_subseq hmem
+  exact ⟨phi, g, hphi,
+    tendstoUniformlyOn_univ.mp
+      ((ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn.mp hconv)
+        univ isCompact_univ)⟩
 
-alias arzela_ascoli_isCompact_closure :=
-  CheegerGromovCompactness.arzelaAscoli_isCompact_closure
-
-alias arzela_ascoli_subseq_tendsto_locally_uniformly :=
-  CheegerGromovCompactness.arzelaAscoli_subseq_vec
+theorem arzela_ascoli_isCompact_closure
+    {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
+    {V : Type*} [NormedAddCommGroup V] [ProperSpace V]
+    (f : Nat -> C(X, V))
+    (hequi : Equicontinuous (fun k => (f k : X -> V)))
+    (hbdd : forall x : X, exists M : Real, forall k : Nat, ‖f k x‖ <= M) :
+    IsCompact (closure (Set.range f : Set C(X, V))) := by
+  apply DifferentialGeometry.Analysis.arzela_ascoli_isCompact_closure_of_pointwise_compact f hequi
+  intro x
+  obtain ⟨B, hB⟩ := hbdd x
+  exact ⟨Metric.closedBall 0 B, isCompact_closedBall 0 B,
+    fun k => mem_closedBall_zero_iff.mpr (hB k)⟩
 
 end DifferentialGeometry.Analysis
 
@@ -220,7 +301,7 @@ theorem exists_lipschitz_subseq_limit_of_eventually_lipschitzOn_closedBall
   have hequi : Equicontinuous (fun n => (G n : X → ℝ)) :=
     (LipschitzWith.uniformEquicontinuous _ K hg).equicontinuous
   obtain ⟨sigma, limit, hsigma, hconv⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.arzelaAscoli_subseq_tendstoUniformlyOnCompacts
+    DifferentialGeometry.Analysis.Calculus.Compactness.arzelaAscoli_subseq_tendstoUniformlyOnCompacts
       G hequi hbound
   have hpoint (x : X) : Tendsto (fun n => G (sigma n) x) atTop (𝓝 (limit x)) :=
     (hconv {x} isCompact_singleton).tendsto_at (mem_singleton x)
@@ -236,7 +317,6 @@ theorem exists_lipschitz_subseq_limit_of_eventually_lipschitzOn_closedBall
   filter_upwards [hlarge] with n hn
   intro x hx
   exact (heq (sigma n) (Metric.closedBall_subset_closedBall hn (hR hx))).symm
-
 
 theorem exists_lipschitz_subseq_limit_on_Ico
     {Y : Type*} [EMetricSpace Y] (f : ℕ → ℝ → Y) {rho : ℝ} {K : ℝ≥0}

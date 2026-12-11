@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.MetricSpace.FiniteDimensionalBallPacking
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Topology.MetricSpace.FiniteDimensionalBallPacking
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 namespace Submodule
 
@@ -24,7 +28,7 @@ theorem card_le_of_near_subspace_separated_family
         (P.starProjection (c i - o) - P.starProjection (c j - o)) +
         ((c i - o - P.starProjection (c i - o)) -
           (c j - o - P.starProjection (c j - o))) := by abel
-    have hn : ‖c i - c j‖ ≤
+    have : ‖c i - c j‖ ≤
         ‖P.starProjection (c i - o) - P.starProjection (c j - o)‖ + 2 * δ := by
       calc
         _ = ‖(P.starProjection (c i - o) - P.starProjection (c j - o)) +

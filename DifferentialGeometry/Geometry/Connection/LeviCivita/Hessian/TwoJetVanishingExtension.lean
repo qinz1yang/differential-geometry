@@ -1,25 +1,23 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter
 open scoped Manifold Topology ContDiff
 
-open DifferentialGeometry.Integral
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,14 +26,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma tangentCoord_eq_centeredChartTangentEquiv (x : M) (v : TangentSpace I x) :
-    tangentCoord (I := I) x v = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x v := by
-  change trivToE (I := I) x x v = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x v
+    tangentCoord (I := I) x v = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x v := by
+  change trivToE (I := I) x x v = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x v
   exact trivToE_self_apply (I := I) x v
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -58,11 +54,11 @@ private lemma chartE_section_repr_linExt_eventuallyEq_const_at
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
-private lemma LeviCivita_covApply_linExt_firstLayer_pointwise
+private lemma leviCivitaConnection_covApply_linExt_firstLayer_pointwise
     (g : SmoothRiemannianMetric I M) (x₀ : M) (w v : TangentSpace I x₀)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) x₀)
     (hb1 : (linExtBump (I := I) x₀ : M → ℝ) =ᶠ[𝓝 b] (fun _ => (1 : ℝ))) :
-    (LeviCivita (I := I) g).toFun (linearExtensionTangent (I := I) x₀ w) b
+    (leviCivitaConnection (I := I) g).toFun (linearExtensionTangent (I := I) x₀ w) b
         (linearExtensionTangent (I := I) x₀ v b) =
       trivFromE (I := I) x₀ b
         (christoffelCorrection (I := I) g x₀ b (tangentCoord (I := I) x₀ w)
@@ -74,7 +70,7 @@ private lemma LeviCivita_covApply_linExt_firstLayer_pointwise
   have hconst := chartE_section_repr_linExt_eventuallyEq_const_at (I := I) x₀ w hb1 hbbase
   have hWat : MDiffAt (T% (linearExtensionTangent (I := I) x₀ w)) b :=
     (linearExtensionTangent_smooth (I := I) x₀ w).mdifferentiableAt (by norm_num)
-  rw [LeviCivita_chart_apply (I := I) g x₀ hb hWat
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hb hWat
     (linearExtensionTangent (I := I) x₀ v b)]
   rw [chartLeviCivita_apply (I := I) g x₀ (linearExtensionTangent (I := I) x₀ w) hb
     (linearExtensionTangent (I := I) x₀ v b)]
@@ -111,17 +107,17 @@ omit [SigmaCompactSpace M] in
 private lemma chartE_section_repr_covApply_linExt_eventuallyEq
     (g : SmoothRiemannianMetric I M) (x₀ : M) (v w : TangentSpace I x₀) :
     (chartESectionRepr (I := I) x₀
-        (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g)
           (linearExtensionTangent (I := I) x₀ v) (linearExtensionTangent (I := I) x₀ w))
         ∘ (extChartAt I x₀).symm)
       =ᶠ[𝓝 (extChartAt I x₀ x₀)]
         (fun y : E =>
           ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∑ m : Fin (Module.finrank ℝ E),
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) i *
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ w)) j *
-                  chartChristoffel (I := I) g x₀ i j m y) •
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
+              (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) i *
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ w)) j *
+                  ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) •
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) := by
   classical
   have hbump1 : {b : M | (linExtBump (I := I) x₀ : M → ℝ) b = 1} ∈ 𝓝 x₀ :=
     (linExtBump (I := I) x₀).eventuallyEq_one
@@ -157,19 +153,14 @@ private lemma chartE_section_repr_covApply_linExt_eventuallyEq
     filter_upwards [hW₀_open.mem_nhds hy_W₀] with c hc using hW₀_sub hc
   simp only [Function.comp_apply, chartE_section_repr_eq_trivToE,
     DifferentialGeometry.Geometry.Curvature.covApply_apply]
-  rw [show (LeviCivita (I := I) g).toFun (linearExtensionTangent (I := I) x₀ w) b
-        (linearExtensionTangent (I := I) x₀ v b) =
-      trivFromE (I := I) x₀ b
-        (christoffelCorrection (I := I) g x₀ b (tangentCoord (I := I) x₀ w)
-          (linearExtensionTangent (I := I) x₀ v b)) from
-    LeviCivita_covApply_linExt_firstLayer_pointwise (I := I) g x₀ w v hy_good hb1]
-  rw [trivToE_trivFromE (I := I) x₀ hbbase]
+  rw [leviCivitaConnection_covApply_linExt_firstLayer_pointwise (I := I) g x₀ w v hy_good hb1]
+  rw [(trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hbbase]
   rw [christoffelCorrection_apply (I := I) g x₀ b (tangentCoord (I := I) x₀ w)
     (linearExtensionTangent (I := I) x₀ v b)]
   have hreprVb :
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           (trivToE (I := I) x₀ b (linearExtensionTangent (I := I) x₀ v b)) =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v) := by
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v) := by
     have hVb : chartESectionRepr (I := I) x₀ (linearExtensionTangent (I := I) x₀ v) b =
         tangentCoord (I := I) x₀ v :=
       (chartE_section_repr_linExt_eventuallyEq_const_at (I := I) x₀ v hb1
@@ -182,9 +173,9 @@ private lemma chartE_section_repr_covApply_linExt_eventuallyEq
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartChristoffel_differentiableAt_basepoint
+lemma chartChristoffel_differentiableAt_basepoint
     (g : SmoothRiemannianMetric I M) (x₀ : M) (i j m : Fin (Module.finrank ℝ E)) :
-    DifferentiableAt ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
+    DifferentiableAt ℝ (fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y)
       (extChartAt I x₀ x₀) := by
   classical
   have hx₀source_ext : x₀ ∈ (extChartAt I x₀).source := by
@@ -193,7 +184,7 @@ private lemma chartChristoffel_differentiableAt_basepoint
     (extChartAt I x₀).map_source hx₀source_ext
   have hx₀int : extChartAt I x₀ x₀ ∈ interior ((extChartAt I x₀).target : Set E) :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) x₀ hx₀target
-  have hcd : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g x₀ i j m)
+  have hcd : ContDiffOn ℝ ∞ (ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m)
       (interior (extChartAt I x₀).target) :=
     chartChristoffel_contDiffOn_interior (I := I) g x₀ i j m
   exact (hcd.differentiableOn (by norm_num)).differentiableAt
@@ -207,24 +198,24 @@ private lemma fderiv_christoffelVWSum_apply
         (fun y : E =>
           ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∑ m : Fin (Module.finrank ℝ E),
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                  chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)
+              (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr W) j *
+                  ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)
         (extChartAt I x₀ x₀) d =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ∑ m : Fin (Module.finrank ℝ E),
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-              (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                (extChartAt I x₀ x₀)) d) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr W) j *
+              (fderiv ℝ (fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y)
+                (extChartAt I x₀ x₀)) d) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m := by
   classical
   have hdiff_inner : ∀ i j m : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ (fun y : E =>
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-            chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr W) j *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)
         (extChartAt I x₀ x₀) := by
     intro i j m
     exact (((chartChristoffel_differentiableAt_basepoint (I := I) g x₀ i j m).const_mul
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j)).smul_const
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m))
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr W) j)).smul_const
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m))
   rw [fderiv_fun_sum (fun i _ => DifferentiableAt.fun_sum
     (fun j _ => DifferentiableAt.fun_sum (fun m _ => hdiff_inner i j m)))]
   rw [sum_apply]
@@ -237,26 +228,26 @@ private lemma fderiv_christoffelVWSum_apply
   refine Finset.sum_congr rfl (fun m _ => ?_)
   rw [fderiv_smul_const (((chartChristoffel_differentiableAt_basepoint (I := I) g x₀ i j
     m).const_mul
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j)))
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)]
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr W) j)))
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)]
   rw [ContinuousLinearMap.smulRight_apply]
   rw [fderiv_const_mul (chartChristoffel_differentiableAt_basepoint (I := I) g x₀ i j m)
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j)]
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr W) j)]
   rw [smul_apply, smul_eq_mul, mul_assoc]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma sum3_collect_basis_inner
     (F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ) :
     (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      ∑ z : Fin (Module.finrank ℝ E), (F a b z) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z) =
+      ∑ z : Fin (Module.finrank ℝ E), (F a b z) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) z) =
       ∑ z : Fin (Module.finrank ℝ E),
         (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F a b z) •
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z := by
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) z := by
   classical
   rw [show (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        ∑ z : Fin (Module.finrank ℝ E), (F a b z) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z) =
+        ∑ z : Fin (Module.finrank ℝ E), (F a b z) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) z) =
       ∑ z : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
-        ∑ b : Fin (Module.finrank ℝ E), (F a b z) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z from by
+        ∑ b : Fin (Module.finrank ℝ E), (F a b z) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) z from by
     simp_rw [← Finset.sum_product']
     refine Finset.sum_nbij' (fun x => (x.2.2, x.1, x.2.1)) (fun x => (x.2.1, x.2.2, x.1))
       (fun x _ => Finset.mem_univ _) (fun x _ => Finset.mem_univ _)
@@ -272,18 +263,18 @@ private lemma sum5_collect_basis_inner
       Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ) :
     (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
       ∑ c : Fin (Module.finrank ℝ E), ∑ d : Fin (Module.finrank ℝ E),
-        ∑ z : Fin (Module.finrank ℝ E), (F a b c d z) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z) =
+        ∑ z : Fin (Module.finrank ℝ E), (F a b c d z) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) z) =
       ∑ z : Fin (Module.finrank ℝ E),
         (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           ∑ c : Fin (Module.finrank ℝ E), ∑ d : Fin (Module.finrank ℝ E),
-            F a b c d z) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z := by
+            F a b c d z) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) z := by
   classical
   rw [show (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         ∑ c : Fin (Module.finrank ℝ E), ∑ d : Fin (Module.finrank ℝ E),
-          ∑ z : Fin (Module.finrank ℝ E), (F a b c d z) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z) =
+          ∑ z : Fin (Module.finrank ℝ E), (F a b c d z) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) z) =
       ∑ z : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
         ∑ b : Fin (Module.finrank ℝ E), ∑ c : Fin (Module.finrank ℝ E),
-          ∑ d : Fin (Module.finrank ℝ E), (F a b c d z) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z from by
+          ∑ d : Fin (Module.finrank ℝ E), (F a b c d z) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) z from by
     simp_rw [← Finset.sum_product']
     refine Finset.sum_nbij' (fun x => (x.2.2.2.2, x.1, x.2.1, x.2.2.1, x.2.2.2.1))
       (fun x => (x.2.1, x.2.2.1, x.2.2.2.1, x.2.2.2.2, x.1))
@@ -318,14 +309,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
 private lemma chartModelBasis_repr_christoffelVWSum
     (g : SmoothRiemannianMetric I M) (x₀ : M) (V W : E) (y : E)
     (q : Fin (Module.finrank ℝ E)) :
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) q =
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr W) j *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)) q =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-          chartChristoffel (I := I) g x₀ i j q y := by
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr W) j *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j q y := by
   classical
   rw [map_sum]
   simp only [Finsupp.coe_finsetSum, Finset.sum_apply]
@@ -341,39 +332,93 @@ private lemma chartModelBasis_repr_christoffelVWSum
     (fun hq => absurd (Finset.mem_univ q) hq)]
   rw [Module.Basis.repr_self_apply, ite_eq_left rfl, mul_one]
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma basis_linearMap_weighted_sum
+    {ι : Type*} [Fintype ι] (B : Module.Basis ι ℝ E) (V W : E)
+    (D : ι → ι → ι → E →L[ℝ] ℝ) :
+    (∑ i : ι, ∑ j : ι, ∑ m : ι,
+      ((B.repr V) i * (B.repr W) j * D i j m V) • B m) =
+      ∑ i : ι, ∑ j : ι, ∑ k : ι, ∑ m : ι,
+        ((B.repr V) k * (B.repr V) i * (B.repr W) j) •
+          (D i j m (B k) • B m) := by
+  classical
+  refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
+  have hD (m : ι) : D i j m V = ∑ k : ι, (B.repr V) k * D i j m (B k) := by
+    conv_lhs => rw [← B.sum_repr V]
+    rw [map_sum]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [map_smul, smul_eq_mul]
+  simp_rw [hD, Finset.mul_sum, Finset.sum_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun m _ => ?_))
+  rw [smul_smul]
+  congr 1
+  ac_rfl
+
+private lemma christoffel_weighted_coeff_sum
+    {ι : Type*} [Fintype ι] (a b : ι → ℝ) (Γ : ι → ι → ι → ℝ) (z : ι) :
+    (∑ p : ι, ∑ q : ι, a p * (∑ i : ι, ∑ j : ι, a i * b j * Γ i j q) * Γ p q z) =
+      ∑ i : ι, ∑ j : ι, ∑ k : ι, ∑ l : ι,
+        a i * a k * b j * Γ k l z * Γ i j l := by
+  classical
+  simp only [Finset.mul_sum, Finset.sum_mul]
+  calc
+    (∑ p : ι, ∑ q : ι, ∑ i : ι, ∑ j : ι, a p * (a i * b j * Γ i j q) * Γ p q z) =
+        ∑ p : ι, ∑ i : ι, ∑ j : ι, ∑ q : ι,
+          a p * (a i * b j * Γ i j q) * Γ p q z := by
+      refine Finset.sum_congr rfl (fun p _ => ?_)
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finset.sum_comm]
+    _ = ∑ i : ι, ∑ j : ι, ∑ p : ι, ∑ q : ι,
+          a p * (a i * b j * Γ i j q) * Γ p q z := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finset.sum_comm]
+    _ = _ := by
+      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
+        Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))))
+      ac_rfl
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem covApply_covApply_linearExtensionTangent_basepoint_eq
     (g : SmoothRiemannianMetric I M) (x₀ : M) (w : TangentSpace I x₀)
     (v : TangentSpace I x₀) :
-    (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ v)
+    (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ v)
           (linearExtensionTangent (I := I) x₀ w)) x₀
         (linearExtensionTangent (I := I) x₀ v x₀) =
       trivFromE (I := I) x₀ x₀
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) k *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ w)) j) •
-              ((fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                  (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) +
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) k *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) i *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ w)) j) •
+              ((fderiv ℝ (fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y)
+                  (extChartAt I x₀ x₀)) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)) +
       trivFromE (I := I) x₀ x₀
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
             ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) k *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ w)) j *
-                chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
-                chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) i *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ v)) k *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ w)) j *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
+  set B := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
+  set Γ := ChartBridge.Christoffel.chartChristoffel (I := I) g x₀
+  set c := extChartAt I x₀ x₀
   classical
   set V : E := tangentCoord (I := I) x₀ v with hV_def
   set W : E := tangentCoord (I := I) x₀ w with hW_def
   set S : Π b : M, TangentSpace I b :=
-    DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g)
+    DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g)
       (linearExtensionTangent (I := I) x₀ v)
       (linearExtensionTangent (I := I) x₀ w) with hS_def
   have hLv1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
@@ -381,7 +426,7 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
     have h : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
     rw [h]; exact linearExtensionTangent_smooth (I := I) x₀ w
   have hS_at : MDiffAt (T% S) x₀ :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g)
       (linearExtensionTangent_smooth (I := I) x₀ v) hLv1
   have hx₀_good : x₀ ∈ chartLeviCivitaGoodSet (I := I) x₀ :=
@@ -392,7 +437,7 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
   have hLv_x₀ : linearExtensionTangent (I := I) x₀ v x₀ = v :=
     linearExtensionTangent_eq (I := I) x₀ v
   rw [hLv_x₀]
-  rw [LeviCivita_chart_apply (I := I) g x₀ hx₀_good hS_at v]
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hx₀_good hS_at v]
   rw [chartLeviCivita_apply (I := I) g x₀ S hx₀_good v]
   rw [trivToE_self_apply (I := I) x₀ v]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ v]
@@ -402,9 +447,9 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
       chartESectionRepr (I := I) x₀ S x₀ =
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+            ((B.repr V) i * (B.repr W) j *
+                Γ i j m c) •
+              B m := by
     have h0 := hev.self_of_nhds
     simp only [Function.comp_apply] at h0
     rw [(extChartAt I x₀).left_inv hx₀source_ext] at h0
@@ -413,107 +458,43 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
   rw [christoffelCorrection_apply (I := I) g x₀ x₀
     (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
       ∑ m : Fin (Module.finrank ℝ E),
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-            chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) v]
+        ((B.repr V) i * (B.repr W) j *
+            Γ i j m c) •
+          B m) v]
   rw [trivToE_self_apply (I := I) x₀ v]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ v]
   rw [map_add]
-  have hv_basis : V =
-      ∑ k : Fin (Module.finrank ℝ E), ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
-    exact ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr V).symm
-  congr 1
-  · have hLHS1 :
-        (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                  (extChartAt I x₀ x₀)) (tangentCoord (I := I) x₀ v)) •
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) =
-          ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ∑ k : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i *
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j) •
-                ((fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                    (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      have hfd : ∀ m : Fin (Module.finrank ℝ E),
-          (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-              (extChartAt I x₀ x₀)) (tangentCoord (I := I) x₀ v) =
-            ∑ k : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k *
-                (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                  (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := by
-        intro m
-        conv_lhs => rw [← hV_def, hv_basis]
-        rw [map_sum]
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [map_smul, smul_eq_mul]
-      rw [show (∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                  (extChartAt I x₀ x₀)) (tangentCoord (I := I) x₀ v)) •
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) =
-          ∑ m : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k *
-                  (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                    (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m from by
-        refine Finset.sum_congr rfl (fun m _ => ?_)
-        rw [hfd m, Finset.mul_sum, Finset.sum_smul]]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun m _ => ?_))
-      rw [smul_smul]
-      congr 1
-      ring
-    rw [hLHS1]
+  rw [congrArg (trivFromE (I := I) x₀ x₀)
+      (basis_linearMap_weighted_sum B V W
+        (fun i j m => fderiv ℝ (fun y : E => Γ i j m y) c))]
+  rw [add_right_inj]
   · refine congrArg (trivFromE (I := I) x₀ x₀) ?_
     rw [sum3_collect_basis_inner (fun p q r =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) p *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (B.repr V) p *
+        (B.repr
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∑ m : Fin (Module.finrank ℝ E),
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                  chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) q *
-        chartChristoffel (I := I) g x₀ p q r (extChartAt I x₀ x₀))]
+              ((B.repr V) i * (B.repr W) j *
+                  Γ i j m c) •
+                B m)) q *
+        Γ p q r c)]
     rw [sum5_collect_basis_inner (fun i j k l m =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-        chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
-        chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀))]
+      (B.repr V) i * (B.repr V) k *
+        (B.repr W) j *
+        Γ k l m c *
+        Γ i j l c)]
     refine Finset.sum_congr rfl (fun z _ => ?_)
-    refine congrArg (fun t : ℝ => t • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z) ?_
-    have hLHScoeff :
-        (∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) p *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-              (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-                ∑ m : Fin (Module.finrank ℝ E),
-                  (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                      chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-                    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) q *
-            chartChristoffel (I := I) g x₀ p q z (extChartAt I x₀ x₀)) =
-          ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-            ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) p * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                chartChristoffel (I := I) g x₀ i j q (extChartAt I x₀ x₀) *
-                chartChristoffel (I := I) g x₀ p q z (extChartAt I x₀ x₀) := by
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      rw [chartModelBasis_repr_christoffelVWSum (I := I) g x₀ V W (extChartAt I x₀ x₀) q]
-      simp only [Finset.sum_mul, Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      ring
-    rw [hLHScoeff]
-    rw [sum4_scalar_swap_pairs (fun p q i j =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) p * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-        chartChristoffel (I := I) g x₀ i j q (extChartAt I x₀ x₀) *
-        chartChristoffel (I := I) g x₀ p q z (extChartAt I x₀ x₀))]
-    refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
-      Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))))
-    ring
+    refine congrArg (fun t : ℝ => t • B z) ?_
+    have hrepr (q : Fin (Module.finrank ℝ E)) :
+        (B.repr (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+          ∑ m : Fin (Module.finrank ℝ E),
+            ((B.repr V) i * (B.repr W) j * Γ i j m c) • B m)) q =
+          ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+            (B.repr V) i * (B.repr W) j * Γ i j q c :=
+      chartModelBasis_repr_christoffelVWSum (I := I) g x₀ V W c q
+    simp_rw [hrepr]
+    exact christoffel_weighted_coeff_sum (B.repr V) (B.repr W)
+      (fun i j m => Γ i j m c) z
 
 def polyCoordExtensionTangent (x₀ : M) (P : E → E) :
     Π b : M, TangentSpace I b :=
@@ -531,7 +512,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma polyCoordExtensionTangent_basepoint (x₀ : M) (P : E → E) :
     polyCoordExtensionTangent (I := I) x₀ P x₀ =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm (P 0) := by
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm (P 0) := by
   classical
   rw [polyCoordExtensionTangent_apply, linExtBump_eq_one, one_smul, sub_self,
     trivFromE_self_apply]
@@ -560,7 +541,7 @@ lemma chartE_section_repr_polyCoordExtensionTangent_eventuallyEq
     change chartESectionRepr (I := I) x₀ (polyCoordExtensionTangent (I := I) x₀ P) b = P
       (φ b - φ x₀)
     rw [chartE_section_repr_eq_trivToE, hWb]
-    exact trivToE_trivFromE (I := I) x₀ hbbase _
+    exact (trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hbbase _
   have hsymm_cont : ContinuousAt φ.symm (φ x₀) := continuousAt_extChartAt_symm x₀
   have hsymm_pt : φ.symm (φ x₀) = x₀ := extChartAt_to_inv x₀
   have hpre : φ.symm ⁻¹' {b : M | chartESectionRepr (I := I) x₀
@@ -590,7 +571,7 @@ lemma chartE_section_repr_polyCoordExtensionTangent_eq
         P (extChartAt I x₀ b - extChartAt I x₀ x₀) := by
   classical
   rw [chartE_section_repr_eq_trivToE, polyCoordExtensionTangent_apply, map_smul]
-  rw [trivToE_trivFromE (I := I) x₀ hb]
+  rw [(trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hb]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -619,25 +600,16 @@ theorem polyCoordExtensionTangent_smooth (x₀ : M) {P : E → E}
     exact hP_cm.comp_contMDiffOn hsub
   have hF_smooth : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (T% F) u := by
     rw [hbaseEq]
-    have hiff :=
-      ((trivializationAt E (TangentSpace I) x₀)).contMDiffOn_section_baseSet_iff
-        (IB := I) (n := ∞) (s := fun b => F b)
-    refine hiff.mpr ?_
+    refine (((trivializationAt E (TangentSpace I) x₀)).contMDiffOn_section_baseSet_iff
+        (IB := I) (n := ∞) (s := fun b => F b)).mpr ?_
     rw [← hbaseEq]
     refine hPval.congr ?_
     intro b hb
     have hb_base : b ∈ (trivializationAt E (TangentSpace I) x₀).baseSet := by
       rw [← hbaseEq]; exact hb
-    change (trivializationAt E (TangentSpace I) x₀ ⟨b, F b⟩).2 =
-      P (extChartAt I x₀ b - extChartAt I x₀ x₀)
-    have happ :
-        (trivializationAt E (TangentSpace I) x₀
-          ⟨b, (trivializationAt E (TangentSpace I) x₀).symm b
-            (P (extChartAt I x₀ b - extChartAt I x₀ x₀))⟩).2
-          = P (extChartAt I x₀ b - extChartAt I x₀ x₀) := by
-      have h := (trivializationAt E (TangentSpace I) x₀).apply_mk_symm hb_base
-        (P (extChartAt I x₀ b - extChartAt I x₀ x₀))
-      simpa using congrArg Prod.snd h
+    have happ := congrArg Prod.snd
+      ((trivializationAt E (TangentSpace I) x₀).apply_mk_symm hb_base
+        (P (extChartAt I x₀ b - extChartAt I x₀ x₀)))
     simpa [hF_def, trivFromE,
       Trivialization.symmL_apply _ hb_base] using happ
   have h := ContMDiffOn.smul_section_of_tsupport (𝕜 := ℝ) (n := ∞)
@@ -659,7 +631,7 @@ omit [SigmaCompactSpace M] in
 theorem covApply_polyCoordExtensionTangent_basepoint_eq
     (g : SmoothRiemannianMetric I M) (x₀ : M) {P : E → E} (hP : ContDiff ℝ ∞ P)
     (u : TangentSpace I x₀) :
-    (LeviCivita (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) x₀ u =
+    (leviCivitaConnection (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) x₀ u =
       trivFromE (I := I) x₀ x₀
         (fderiv ℝ (fun y : E => P (y - extChartAt I x₀ x₀)) (extChartAt I x₀ x₀)
             (tangentCoord (I := I) x₀ u) +
@@ -669,7 +641,7 @@ theorem covApply_polyCoordExtensionTangent_basepoint_eq
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x₀)
   have hMDiff : MDiffAt (T% (polyCoordExtensionTangent (I := I) x₀ P)) x₀ :=
     (polyCoordExtensionTangent_smooth (I := I) x₀ hP).mdifferentiableAt (by norm_num)
-  rw [LeviCivita_chart_apply (I := I) g x₀ hself hMDiff u]
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hself hMDiff u]
   rw [chartLeviCivita_apply (I := I) g x₀ (polyCoordExtensionTangent (I := I) x₀ P) hself u]
   have hfd :
       fderiv ℝ (chartESectionRepr (I := I) x₀ (polyCoordExtensionTangent (I := I) x₀ P)
@@ -688,12 +660,12 @@ omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
+private lemma leviCivitaConnection_covApply_polyCoordExt_firstLayer_pointwise
     (g : SmoothRiemannianMetric I M) (x₀ : M) {P : E → E} (hP : ContDiff ℝ ∞ P)
     (u : TangentSpace I x₀)
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) x₀)
     (hb1 : (linExtBump (I := I) x₀ : M → ℝ) =ᶠ[𝓝 b] (fun _ => (1 : ℝ))) :
-    (LeviCivita (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) b
+    (leviCivitaConnection (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) b
         (linearExtensionTangent (I := I) x₀ u b) =
       trivFromE (I := I) x₀ b
         (fderiv ℝ P (extChartAt I x₀ b - extChartAt I x₀ x₀) (tangentCoord (I := I) x₀ u) +
@@ -711,7 +683,7 @@ private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
   have hb_source : b ∈ φ.source := chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
   have hCat : MDiffAt (T% (polyCoordExtensionTangent (I := I) x₀ P)) b :=
     (polyCoordExtensionTangent_smooth (I := I) x₀ hP).mdifferentiableAt (by norm_num)
-  rw [LeviCivita_chart_apply (I := I) g x₀ hb hCat (linearExtensionTangent (I := I) x₀ u b)]
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hb hCat (linearExtensionTangent (I := I) x₀ u b)]
   rw [chartLeviCivita_apply (I := I) g x₀ (polyCoordExtensionTangent (I := I) x₀ P) hb
     (linearExtensionTangent (I := I) x₀ u b)]
   have hev :
@@ -728,7 +700,7 @@ private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
       change chartESectionRepr (I := I) x₀ (polyCoordExtensionTangent (I := I) x₀ P) d = P
         (φ d - c)
       rw [chartE_section_repr_eq_trivToE, hWd]
-      exact trivToE_trivFromE (I := I) x₀ hdbase _
+      exact (trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hdbase _
     have htgt : φ.target ∈ 𝓝 (φ b) :=
       Filter.mem_of_superset (isOpen_interior.mem_nhds
         (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb)) interior_subset
@@ -767,7 +739,7 @@ private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
         trivFromE (I := I) x₀ b (P (φ b - c)) := by
       rw [polyCoordExtensionTangent_apply, hb1.self_of_nhds, one_smul]
     rw [chartE_section_repr_eq_trivToE, hWb]
-    exact trivToE_trivFromE (I := I) x₀ hb_base _
+    exact (trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hb_base _
   rw [hreprb]
 
 omit [CompactSpace M] in
@@ -777,7 +749,7 @@ private lemma chartE_section_repr_covApply_polyCoordExt_eventuallyEq
     (g : SmoothRiemannianMetric I M) (x₀ : M) {P : E → E} (hP : ContDiff ℝ ∞ P)
     (u : TangentSpace I x₀) :
     (chartESectionRepr (I := I) x₀
-        (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g)
           (linearExtensionTangent (I := I) x₀ u)
           (polyCoordExtensionTangent (I := I) x₀ P)) ∘ (extChartAt I x₀).symm)
       =ᶠ[𝓝 (extChartAt I x₀ x₀)]
@@ -785,10 +757,10 @@ private lemma chartE_section_repr_covApply_polyCoordExt_eventuallyEq
           fderiv ℝ P (y - extChartAt I x₀ x₀) (tangentCoord (I := I) x₀ u) +
           ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∑ m : Fin (Module.finrank ℝ E),
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ u)) i *
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - extChartAt I x₀ x₀))) j *
-                  chartChristoffel (I := I) g x₀ i j m y) •
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
+              (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ u)) i *
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - extChartAt I x₀ x₀))) j *
+                  ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) •
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) := by
   classical
   set φ := extChartAt I x₀ with hφ_def
   set c := extChartAt I x₀ x₀ with hc_def
@@ -822,16 +794,10 @@ private lemma chartE_section_repr_covApply_polyCoordExt_eventuallyEq
   have hφb : φ b = y := by rw [hb_def, φ.right_inv hy_target]
   simp only [Function.comp_apply, chartE_section_repr_eq_trivToE,
     DifferentialGeometry.Geometry.Curvature.covApply_apply]
-  rw [show (LeviCivita (I := I) g).toFun (polyCoordExtensionTangent (I := I) x₀ P) b
-        (linearExtensionTangent (I := I) x₀ u b) =
-      trivFromE (I := I) x₀ b
-        (fderiv ℝ P (φ b - c) (tangentCoord (I := I) x₀ u) +
-          christoffelCorrection (I := I) g x₀ b (P (φ b - c))
-            (linearExtensionTangent (I := I) x₀ u b)) from
-    LeviCivita_covApply_polyCoordExt_firstLayer_pointwise (I := I) g x₀ hP u hy_good hb1]
+  rw [leviCivitaConnection_covApply_polyCoordExt_firstLayer_pointwise (I := I) g x₀ hP u hy_good hb1]
   have hbbase : b ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hy_good
-  rw [trivToE_trivFromE (I := I) x₀ hbbase]
+  rw [(trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hbbase]
   rw [christoffelCorrection_apply (I := I) g x₀ b (P (φ b - c))
     (linearExtensionTangent (I := I) x₀ u b)]
   have hreadrepr :
@@ -850,10 +816,10 @@ private def innerReprPoly (g : SmoothRiemannianMetric I M) (x₀ : M) (P : E →
     fderiv ℝ P (y - extChartAt I x₀ x₀) (tangentCoord (I := I) x₀ u) +
     ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
       ∑ m : Fin (Module.finrank ℝ E),
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ u)) i *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - extChartAt I x₀ x₀))) j *
-            chartChristoffel (I := I) g x₀ i j m y) •
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ u)) i *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - extChartAt I x₀ x₀))) j *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) •
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -861,8 +827,8 @@ omit [SigmaCompactSpace M] in
 private lemma covApply_covApply_polyCoordExt_basepoint_reduce
     (g : SmoothRiemannianMetric I M) (x₀ : M) {P : E → E} (hP : ContDiff ℝ ∞ P)
     (u : TangentSpace I x₀) :
-    (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+    (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
           (polyCoordExtensionTangent (I := I) x₀ P)) x₀ u =
       trivFromE (I := I) x₀ x₀
         (fderiv ℝ (innerReprPoly (I := I) g x₀ P u) (extChartAt I x₀ x₀)
@@ -870,10 +836,13 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
           christoffelCorrection (I := I) g x₀ x₀
             (innerReprPoly (I := I) g x₀ P u (extChartAt I x₀ x₀)) u) := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   set φ := extChartAt I x₀ with hφ_def
   set c := extChartAt I x₀ x₀ with hc_def
   set S : Π b : M, TangentSpace I b :=
-    DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g)
+    DifferentialGeometry.Geometry.Curvature.covApply (leviCivitaConnection (I := I) g)
       (linearExtensionTangent (I := I) x₀ u)
       (polyCoordExtensionTangent (I := I) x₀ P) with hS_def
   have hC1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1)
@@ -881,7 +850,7 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
     have h : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
     rw [h]; exact polyCoordExtensionTangent_smooth (I := I) x₀ hP
   have hS_at : MDiffAt (T% S) x₀ :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g)
       (linearExtensionTangent_smooth (I := I) x₀ u) hC1
   have hx₀_good : x₀ ∈ chartLeviCivitaGoodSet (I := I) x₀ :=
@@ -889,7 +858,7 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
   have hx₀source_ext : x₀ ∈ φ.source := by
     rw [hφ_def, extChartAt_source_eq_chartAt_source]; exact mem_chart_source H x₀
   have hev := chartE_section_repr_covApply_polyCoordExt_eventuallyEq (I := I) g x₀ hP u
-  rw [LeviCivita_chart_apply (I := I) g x₀ hx₀_good hS_at u]
+  rw [leviCivitaConnection_chart_apply (I := I) g x₀ hx₀_good hS_at u]
   rw [chartLeviCivita_apply (I := I) g x₀ S hx₀_good u]
   rw [trivToE_self_apply (I := I) x₀ u]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ u]
@@ -908,7 +877,7 @@ private lemma covApply_covApply_polyCoordExt_basepoint_reduce
 private def jetCancelPoly (g : SmoothRiemannianMetric I M) (x₀ : M) (v : TangentSpace I x₀)
     (Qbil : E →L[ℝ] E →L[ℝ] E) : E → E :=
   fun h => -(christoffelCorrection (I := I) g x₀ x₀ (tangentCoord (I := I) x₀ v)
-      ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm h)) +
+      ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm h)) +
     (1 / 2 : ℝ) • Qbil h h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -923,13 +892,11 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma hasFDerivAt_centredQuad_at_centre
     (Qbil : E →L[ℝ] E →L[ℝ] E) (c : E) :
     HasFDerivAt (fun y : E => (1 / 2 : ℝ) • Qbil (y - c) (y - c)) (0 : E →L[ℝ] E) c := by
-  have hc : HasFDerivAt (fun y : E => Qbil (y - c)) (Qbil.comp (ContinuousLinearMap.id ℝ E)) c := by
-    have hshift : HasFDerivAt (fun y : E => y - c) (ContinuousLinearMap.id ℝ E) c :=
-      (hasFDerivAt_id c).sub_const c
-    exact (Qbil.hasFDerivAt).comp c hshift
-  have hu : HasFDerivAt (fun y : E => y - c) (ContinuousLinearMap.id ℝ E) c :=
+  have hshift : HasFDerivAt (fun y : E => y - c) (ContinuousLinearMap.id ℝ E) c :=
     (hasFDerivAt_id c).sub_const c
-  have happ := hc.clm_apply hu
+  have hc : HasFDerivAt (fun y : E => Qbil (y - c)) (Qbil.comp (ContinuousLinearMap.id ℝ E)) c :=
+    (Qbil.hasFDerivAt).comp c hshift
+  have happ := hc.clm_apply hshift
   have hzero : (Qbil (c - c)).comp (ContinuousLinearMap.id ℝ E) +
       (Qbil.comp (ContinuousLinearMap.id ℝ E)).flip (c - c) = (0 : E →L[ℝ] E) := by
     rw [sub_self]; ext w; simp
@@ -946,9 +913,9 @@ private lemma jetCancelPoly_contDiff (g : SmoothRiemannianMetric I M) (x₀ : M)
   unfold jetCancelPoly
   have h1 : ContDiff ℝ ∞ (fun h : E =>
       -(christoffelCorrection (I := I) g x₀ x₀ (tangentCoord (I := I) x₀ v)
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm h))) :=
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm h))) :=
     (((christoffelCorrection (I := I) g x₀ x₀ (tangentCoord (I := I) x₀ v)).comp
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm.toContinuousLinearMap).contDiff).neg
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm.toContinuousLinearMap).contDiff).neg
   have h2 : ContDiff ℝ ∞ (fun h : E => (1 / 2 : ℝ) • Qbil h h) := by
     have hb : ContDiff ℝ ∞ (fun h : E => (Qbil h) h) :=
       (Qbil.contDiff.clm_apply contDiff_id)
@@ -963,12 +930,12 @@ private lemma fderiv_jetCancelPoly_centred
     fderiv ℝ (fun y : E => jetCancelPoly (I := I) g x₀ v Qbil (y - extChartAt I x₀ x₀))
         (extChartAt I x₀ x₀) u =
       -(christoffelCorrection (I := I) g x₀ x₀ (tangentCoord (I := I) x₀ v)
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm u)) := by
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm u)) := by
   classical
   set c := extChartAt I x₀ x₀ with hc
   set L : E →L[ℝ] E :=
     (christoffelCorrection (I := I) g x₀ x₀ (tangentCoord (I := I) x₀ v)).comp
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm.toContinuousLinearMap with hL
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm.toContinuousLinearMap with hL
   have hlinFD : HasFDerivAt (fun y : E => -(L (y - c))) (-L) c := by
     have h0 : HasFDerivAt (fun y : E => L (y - c)) L c := by
       have hshift : HasFDerivAt (fun y : E => y - c) (ContinuousLinearMap.id ℝ E) c :=
@@ -977,8 +944,7 @@ private lemma fderiv_jetCancelPoly_centred
         (L.hasFDerivAt).comp c hshift
       rwa [ContinuousLinearMap.comp_id] at hcomp
     exact h0.neg
-  have hquadFD : HasFDerivAt (fun y : E => (1 / 2 : ℝ) • Qbil (y - c) (y - c)) 0 c :=
-    hasFDerivAt_centredQuad_at_centre Qbil c
+  have hquadFD := hasFDerivAt_centredQuad_at_centre Qbil c
   have hsum : HasFDerivAt (fun y : E => jetCancelPoly (I := I) g x₀ v Qbil (y - c)) (-L) c := by
     have hadd := hlinFD.add hquadFD
     rw [add_zero] at hadd
@@ -995,9 +961,9 @@ private def christoffelCorrectionBilin (g : SmoothRiemannianMetric I M) (x₀ : 
     E →L[ℝ] E →L[ℝ] E :=
   ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
     ∑ k : Fin (Module.finrank ℝ E),
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).smulRight
-        ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).smulRight
-          (chartChristoffel (I := I) g x₀ i j k (extChartAt I x₀ x₀) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).smulRight
+        ((((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).smulRight
+          (ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j k (extChartAt I x₀ x₀) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -1005,7 +971,7 @@ private lemma christoffelCorrectionBilin_apply (g : SmoothRiemannianMetric I M) 
     (Y U : E) :
     christoffelCorrectionBilin (I := I) g x₀ Y U =
       christoffelCorrection (I := I) g x₀ x₀ Y
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U) := by
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U) := by
   classical
   rw [christoffelCorrection_apply]
   unfold christoffelCorrectionBilin
@@ -1018,12 +984,12 @@ private lemma christoffelCorrectionBilin_apply (g : SmoothRiemannianMetric I M) 
   rw [ContinuousLinearMap.smulRight_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply, smul_smul, smul_smul]
   congr 1
-  change ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j) Y * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) U *
-      chartChristoffel (I := I) g x₀ i j k (extChartAt I x₀ x₀) =
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i)
-        (trivToE (I := I) x₀ x₀ ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U)) *
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j) Y *
-      chartChristoffel (I := I) g x₀ i j k (extChartAt I x₀ x₀)
+  change ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j) Y * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i) U *
+      ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j k (extChartAt I x₀ x₀) =
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i)
+        (trivToE (I := I) x₀ x₀ ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U)) *
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j) Y *
+      ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j k (extChartAt I x₀ x₀)
   rw [trivToE_self_apply, ContinuousLinearEquiv.apply_symm_apply]
   ring
 
@@ -1031,11 +997,11 @@ private def christoffelDerivQuadraticCorrection (g : SmoothRiemannianMetric I M)
     E →L[ℝ] E →L[ℝ] E :=
   ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
     ∑ k : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap).smulRight
-        ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).smulRight
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j •
-            ((fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)))
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap).smulRight
+        ((((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).smulRight
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j •
+            ((fderiv ℝ (fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y)
+                (extChartAt I x₀ x₀)) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -1043,10 +1009,10 @@ private lemma psiDGamma_apply (g : SmoothRiemannianMetric I M) (x₀ : M) (V : E
     christoffelDerivQuadraticCorrection (I := I) g x₀ V a b =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ∑ k : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr a) k * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr b) i *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j) •
-            ((fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr a) k * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr b) i *
+              ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j) •
+            ((fderiv ℝ (fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y)
+                (extChartAt I x₀ x₀)) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) := by
   classical
   unfold christoffelDerivQuadraticCorrection
   rw [sum_apply, sum_apply]
@@ -1060,10 +1026,10 @@ private lemma psiDGamma_apply (g : SmoothRiemannianMetric I M) (x₀ : M) (V : E
   rw [ContinuousLinearMap.smulRight_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply]
   conv_rhs =>
-    rw [show ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr a) k * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr b) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j =
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr a) k *
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr b) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j) from by ring,
+    rw [show ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr a) k * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr b) i *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j =
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr a) k *
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr b) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j) from by ring,
       mul_smul, mul_smul]
   rfl
 
@@ -1073,12 +1039,12 @@ private def christoffelSquaredQuadraticCorrection (g : SmoothRiemannianMetric I 
   ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
     ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
       ∑ m : Fin (Module.finrank ℝ E),
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).smulRight
-          ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap).smulRight
-            ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j *
-                chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
-                chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m))
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap).smulRight
+          ((((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord k).toContinuousLinearMap).smulRight
+            ((((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -1087,11 +1053,11 @@ private lemma psiGG_apply (g : SmoothRiemannianMetric I M) (x₀ : M) (V : E) (a
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
           ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr a) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr b) k *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j *
-                chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
-                chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr a) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr b) k *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m := by
   classical
   unfold christoffelSquaredQuadraticCorrection
   rw [sum_apply, sum_apply]
@@ -1107,15 +1073,15 @@ private lemma psiGG_apply (g : SmoothRiemannianMetric I M) (x₀ : M) (V : E) (a
   rw [ContinuousLinearMap.smulRight_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply]
   conv_rhs =>
-    rw [show ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr a) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr b) k *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j *
-          chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
-          chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀) =
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr a) i *
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr b) k *
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j *
-              chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
-              chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀))) from by ring,
+    rw [show ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr a) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr b) k *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀) =
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr a) i *
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr b) k *
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀))) from by ring,
       mul_smul, mul_smul]
   rfl
 
@@ -1125,20 +1091,15 @@ private lemma fderiv_jetCancelPoly_apply (g : SmoothRiemannianMetric I M) (x₀ 
     (v : TangentSpace I x₀) (Qbil : E →L[ℝ] E →L[ℝ] E) (z w : E) :
     fderiv ℝ (jetCancelPoly (I := I) g x₀ v Qbil) z w =
       -(christoffelCorrection (I := I) g x₀ x₀ (tangentCoord (I := I) x₀ v)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm w)) +
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm w)) +
         (1 / 2 : ℝ) • (Qbil z w + Qbil w z) := by
   classical
   set L : E →L[ℝ] E :=
     (christoffelCorrection (I := I) g x₀ x₀ (tangentCoord (I := I) x₀ v)).comp
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm.toContinuousLinearMap with hL
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm.toContinuousLinearMap with hL
   have hlin : HasFDerivAt (fun y : E => -(L y)) (-L) z := (L.hasFDerivAt).neg
   have hid : HasFDerivAt (fun y : E => y) (ContinuousLinearMap.id ℝ E) z := hasFDerivAt_id z
-  have hc : HasFDerivAt (fun y : E => Qbil y) (Qbil.comp (ContinuousLinearMap.id ℝ E)) z :=
-    (Qbil.hasFDerivAt).comp z hid
-  have hquad : HasFDerivAt (fun y : E => (1 / 2 : ℝ) • Qbil y y)
-      ((1 / 2 : ℝ) • ((Qbil z).comp (ContinuousLinearMap.id ℝ E) +
-        (Qbil.comp (ContinuousLinearMap.id ℝ E)).flip z)) z :=
-    (hc.clm_apply hid).const_smul (1 / 2 : ℝ)
+  have hquad := (((Qbil.hasFDerivAt).comp z hid).clm_apply hid).const_smul (1 / 2 : ℝ)
   have hsum : HasFDerivAt (jetCancelPoly (I := I) g x₀ v Qbil)
       (-L + (1 / 2 : ℝ) • ((Qbil z).comp (ContinuousLinearMap.id ℝ E) +
         (Qbil.comp (ContinuousLinearMap.id ℝ E)).flip z)) z := by
@@ -1162,7 +1123,7 @@ private lemma fderiv_jetCancelPoly_zero_apply (g : SmoothRiemannianMetric I M) (
     (v : TangentSpace I x₀) (Qbil : E →L[ℝ] E →L[ℝ] E) (w : E) :
     fderiv ℝ (jetCancelPoly (I := I) g x₀ v Qbil) 0 w =
       -(christoffelCorrection (I := I) g x₀ x₀ (tangentCoord (I := I) x₀ v)
-        ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm w)) := by
+        ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm w)) := by
   rw [fderiv_jetCancelPoly_apply]; simp
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -1177,7 +1138,7 @@ private lemma fderiv_jetCancel_Aterm (g : SmoothRiemannianMetric I M) (x₀ : M)
   have hfun : (fun y : E => fderiv ℝ (jetCancelPoly (I := I) g x₀ v Qbil) (y - c) U) =
       (fun y : E => -(christoffelCorrection (I := I) g x₀ x₀
           (tangentCoord (I := I) x₀ v)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U)) +
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U)) +
         (1 / 2 : ℝ) • (Qbil (y - c) U + Qbil U (y - c))) := by
     funext y; rw [fderiv_jetCancelPoly_apply]
   rw [hfun]
@@ -1203,13 +1164,13 @@ private lemma fderiv_jetCancel_Aterm (g : SmoothRiemannianMetric I M) (x₀ : M)
   have hAfull : HasFDerivAt
       (fun y : E => -(christoffelCorrection (I := I) g x₀ x₀
           (tangentCoord (I := I) x₀ v)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U)) +
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U)) +
         (1 / 2 : ℝ) • (Qbil (y - c) U + Qbil U (y - c)))
       ((1 / 2 : ℝ) • (Qbil.flip U + Qbil U)) c := by
     have hconst : HasFDerivAt
         (fun _ : E => -(christoffelCorrection (I := I) g x₀ x₀
           (tangentCoord (I := I) x₀ v)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U)))
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U)))
         (0 : E →L[ℝ] E) c := hasFDerivAt_const _ c
     have := hconst.add ((hA1.add hA2).const_smul (1 / 2 : ℝ))
     rwa [zero_add] at this
@@ -1218,31 +1179,23 @@ private lemma fderiv_jetCancel_Aterm (g : SmoothRiemannianMetric I M) (x₀ : M)
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartChristoffel_differentiableAt_basepoint'
-    (g : SmoothRiemannianMetric I M) (x₀ : M) (i j m : Fin (Module.finrank ℝ E)) :
-    DifferentiableAt ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-      (extChartAt I x₀ x₀) :=
-  chartChristoffel_differentiableAt_basepoint (I := I) g x₀ i j m
-
-omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma diffAt_jetCancel_Bsummand (g : SmoothRiemannianMetric I M) (x₀ : M)
     {P : E → E} (hP : ContDiff ℝ ∞ P) (U : E) (i j m : Fin (Module.finrank ℝ E)) :
     DifferentiableAt ℝ (fun y : E =>
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i *
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - extChartAt I x₀ x₀))) j) *
-            chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) i *
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - extChartAt I x₀ x₀))) j) *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)
         (extChartAt I x₀ x₀) := by
   classical
   set c := extChartAt I x₀ x₀ with hc
   have hPshift : Differentiable ℝ (fun y : E => P (y - c)) :=
     (hP.differentiable (by norm_num)).comp ((differentiable_id).sub_const c)
-  have hcoordj : DifferentiableAt ℝ (fun y : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - c))) j) c :=
-    (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.differentiable.comp
+  have hcoordj : DifferentiableAt ℝ (fun y : E => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - c))) j) c :=
+    (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.differentiable.comp
       hPshift).differentiableAt
-  have hγ : DifferentiableAt ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y) c :=
+  have hγ : DifferentiableAt ℝ (fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) c :=
     chartChristoffel_differentiableAt_basepoint (I := I) g x₀ i j m
-  exact (((hcoordj.const_mul _).mul hγ)).smul_const ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)
+  exact (((hcoordj.const_mul _).mul hγ)).smul_const ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1250,20 +1203,20 @@ private lemma fderiv_jetCancel_Bsummand (g : SmoothRiemannianMetric I M) (x₀ :
     {P : E → E} (hP : ContDiff ℝ ∞ P) (hP0 : P 0 = 0) (U u : E)
     (i j m : Fin (Module.finrank ℝ E)) :
     fderiv ℝ (fun y : E =>
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i *
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - extChartAt I x₀ x₀))) j) *
-            chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) i *
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - extChartAt I x₀ x₀))) j) *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m)
         (extChartAt I x₀ x₀) u =
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i *
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 u)) j) *
-          chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+      (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) i *
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 u)) j) *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m := by
   classical
   set c := extChartAt I x₀ x₀ with hc
-  set cst := ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i with hcst
-  set γ := fun y : E => chartChristoffel (I := I) g x₀ i j m y with hγ
+  set cst := ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) i with hcst
+  set γ := fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y with hγ
   have hγdiff : DifferentiableAt ℝ γ c :=
     chartChristoffel_differentiableAt_basepoint (I := I) g x₀ i j m
-  set e := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m with he
+  set e := (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m with he
   have hcomp : HasFDerivAt (fun y : E => P (y - c)) (fderiv ℝ P 0) c := by
     have hcompgen : ∀ z : E, HasFDerivAt (fun y : E => P (y - c)) (fderiv ℝ P (z - c)) z := by
       intro z
@@ -1275,28 +1228,25 @@ private lemma fderiv_jetCancel_Bsummand (g : SmoothRiemannianMetric I M) (x₀ :
           ((fderiv ℝ P (z - c)).comp (ContinuousLinearMap.id ℝ E)) z := hPdz.comp z hshiftz
       rwa [ContinuousLinearMap.comp_id] at hcz
     have h := hcompgen c; rwa [sub_self] at h
-  have hcoordj : HasFDerivAt (fun y : E => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - c))) j)
-      ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).comp (fderiv ℝ P 0)) c :=
-    ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).hasFDerivAt).comp c hcomp
-  have hγ' : HasFDerivAt γ (fderiv ℝ γ c) c := hγdiff.hasFDerivAt
-  have h1 : HasFDerivAt (fun y : E => cst * (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - c))) j))
-      ((cst : ℝ) • ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).comp (fderiv ℝ P 0))) c :=
-    hcoordj.const_mul cst
+  have hcoordj :=
+    ((((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).hasFDerivAt).comp c hcomp
+  have hγ' := hγdiff.hasFDerivAt
+  have h1 := hcoordj.const_mul cst
   have hs := (h1.mul hγ').smul_const e
   have hFD : fderiv ℝ (fun y : E =>
-        (cst * (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - c))) j) * γ y) • e) c =
-      ((fun y => cst * (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - c))) j)) c • fderiv ℝ γ c +
-        γ c • ((cst : ℝ) • ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).comp
+        (cst * (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - c))) j) * γ y) • e) c =
+      ((fun y => cst * (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - c))) j)) c • fderiv ℝ γ c +
+        γ c • ((cst : ℝ) • ((((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).comp
           (fderiv ℝ P 0)))).smulRight e := hs.fderiv
   rw [hFD, ContinuousLinearMap.smulRight_apply]
-  have hP0c : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (c - c))) j = 0 := by rw [sub_self, hP0]; simp
-  have hcoordeq : (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) (fderiv ℝ P 0 u) =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 u)) j := rfl
+  have hP0c : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (c - c))) j = 0 := by rw [sub_self, hP0]; simp
+  have hcoordeq : (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) (fderiv ℝ P 0 u) =
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 u)) j := rfl
   have hcoeff :
-      (((fun y => cst * (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - c))) j)) c • fderiv ℝ γ c +
-        γ c • ((cst : ℝ) • ((((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).comp
+      (((fun y => cst * (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - c))) j)) c • fderiv ℝ γ c +
+        γ c • ((cst : ℝ) • ((((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap).comp
           (fderiv ℝ P 0)))) u) =
-        cst * (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 u)) j) * γ c := by
+        cst * (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 u)) j) * γ c := by
     simp only [add_apply, smul_apply,
       ContinuousLinearMap.comp_apply, hcoordeq, hP0c, smul_eq_mul]
     ring
@@ -1311,15 +1261,8 @@ private lemma innerReprPoly_centre (g : SmoothRiemannianMetric I M) (x₀ : M)
   classical
   unfold innerReprPoly
   rw [sub_self, hP0]
-  have hzero : ∀ i j m : Fin (Module.finrank ℝ E),
-      (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ u)) i *
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (0 : E)) j *
-          chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m = 0 := by
-    intro i j m; rw [map_zero]; simp
-  rw [Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
-    Finset.sum_congr rfl (fun m _ => hzero i j m)))]
-  simp
+  simp only [map_zero, Finsupp.zero_apply, mul_zero, zero_mul,
+    zero_smul, Finset.sum_const_zero, add_zero]
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1332,12 +1275,12 @@ private lemma fderiv_innerReprPoly_jetCancel (g : SmoothRiemannianMetric I M) (x
             Qbil (tangentCoord (I := I) x₀ u) (tangentCoord (I := I) x₀ u)) +
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ u)) i *
-                (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (tangentCoord (I := I) x₀ u)) i *
+                (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                   (fderiv ℝ (jetCancelPoly (I := I) g x₀ v Qbil) 0
                     (tangentCoord (I := I) x₀ u))) j) *
-                chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m := by
   classical
   set c := extChartAt I x₀ x₀ with hc
   set U := tangentCoord (I := I) x₀ u with hU
@@ -1348,8 +1291,8 @@ private lemma fderiv_innerReprPoly_jetCancel (g : SmoothRiemannianMetric I M) (x
   set Bfun : E → E := fun y : E =>
     ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
       ∑ m : Fin (Module.finrank ℝ E),
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (P (y - c))) j *
-            chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m with hBfun
+        (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (P (y - c))) j *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m with hBfun
   have hsplit : innerReprPoly (I := I) g x₀ P u = fun y => Afun y + Bfun y := by funext y; rfl
   rw [hsplit]
   have hAdiff : DifferentiableAt ℝ Afun c := by
@@ -1357,7 +1300,7 @@ private lemma fderiv_innerReprPoly_jetCancel (g : SmoothRiemannianMetric I M) (x
     have hfun : (fun y : E => fderiv ℝ P (y - c) U) =
         (fun y : E => -(christoffelCorrection (I := I) g x₀ x₀
             (tangentCoord (I := I) x₀ v)
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U)) +
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U)) +
           (1 / 2 : ℝ) • (Qbil (y - c) U + Qbil U (y - c))) := by
       funext y; rw [hP, fderiv_jetCancelPoly_apply]
     rw [hfun]
@@ -1396,11 +1339,11 @@ private lemma psiDGamma_diag (g : SmoothRiemannianMetric I M) (x₀ : M) (V : E)
     christoffelDerivQuadraticCorrection (I := I) g x₀ V U U =
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) k *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j) •
-              ((fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                  (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) k *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) i *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j) •
+              ((fderiv ℝ (fun y : E => ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m y)
+                  (extChartAt I x₀ x₀)) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) := by
   classical
   rw [psiDGamma_apply]
 
@@ -1412,12 +1355,12 @@ private lemma psiGG_diag (g : SmoothRiemannianMetric I M) (x₀ : M) (V : E)
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
             ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) k *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) j *
-                chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
-                chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) i *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) k *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr V) j *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m := by
   classical
   rw [psiGG_apply]
 
@@ -1428,17 +1371,17 @@ private lemma exists_jetCancelQuadraticCoeff
     (g : SmoothRiemannianMetric I M) (x₀ : M) (v : TangentSpace I x₀) :
     ∃ Qbil : E →L[ℝ] E →L[ℝ] E,
       ∀ u : TangentSpace I x₀,
-        (LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+        (leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
               (polyCoordExtensionTangent (I := I) x₀ (jetCancelPoly (I := I) g x₀ v Qbil))) x₀ u =
-          -((LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+          -((leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
               (linearExtensionTangent (I := I) x₀ v)) x₀ u) := by
   classical
   set V : E := tangentCoord (I := I) x₀ v with hV
   set ΓV : E →L[ℝ] E :=
     (christoffelCorrection (I := I) g x₀ x₀ V).comp
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm.toContinuousLinearMap with hΓV
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm.toContinuousLinearMap with hΓV
   set Φ₁ : E →L[ℝ] E →L[ℝ] E :=
     (christoffelCorrectionBilin (I := I) g x₀).comp (-ΓV) with hΦ₁
   refine ⟨-(christoffelDerivQuadraticCorrection (I := I) g x₀ V) -
@@ -1449,7 +1392,7 @@ private lemma exists_jetCancelQuadraticCoeff
   set P : E → E := jetCancelPoly (I := I) g x₀ v Qbil with hP
   set c := extChartAt I x₀ x₀ with hc
   set U : E := tangentCoord (I := I) x₀ u with hU
-  have hU_symm : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U = u := by
+  have hU_symm : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U = u := by
     rw [hU, tangentCoord_eq_centeredChartTangentEquiv,
       ContinuousLinearEquiv.symm_apply_apply]
   have hfP0 : fderiv ℝ P 0 U =
@@ -1459,20 +1402,14 @@ private lemma exists_jetCancelQuadraticCoeff
     (jetCancelPoly_contDiff (I := I) g x₀ v Qbil) u]
   rw [show jetCancelPoly (I := I) g x₀ v Qbil = P from rfl]
   rw [innerReprPoly_centre (I := I) g x₀ (jetCancelPoly_zero (I := I) g x₀ v Qbil) u]
-  rw [show fderiv ℝ (innerReprPoly (I := I) g x₀ P u) c U =
-        (1 / 2 : ℝ) • (Qbil U U + Qbil U U) +
-          ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ∑ m : Fin (Module.finrank ℝ E),
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i *
-                  (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 U)) j) *
-                  chartChristoffel (I := I) g x₀ i j m c) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m from
-      by simpa [hP, hc, hU] using
-        fderiv_innerReprPoly_jetCancel (I := I) g x₀ v Qbil u]
+  have hfd_eq := fderiv_innerReprPoly_jetCancel (I := I) g x₀ v Qbil u
+  rw [← hP] at hfd_eq
+  rw [hfd_eq]
   rw [show (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         ∑ m : Fin (Module.finrank ℝ E),
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr U) i *
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 U)) j) *
-              chartChristoffel (I := I) g x₀ i j m c) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) =
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr U) i *
+              (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (fderiv ℝ P 0 U)) j) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j m c) • (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) m) =
       christoffelCorrection (I := I) g x₀ x₀ (fderiv ℝ P 0 U) u from by
     rw [christoffelCorrection_apply]
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
@@ -1484,11 +1421,11 @@ private lemma exists_jetCancelQuadraticCoeff
   rw [show Qbil U U + Cterm + Cterm = Qbil U U + (2 : ℝ) • Cterm from by
     rw [add_assoc, ← two_smul ℝ Cterm]]
   rw [map_add, map_smul]
-  rw [show (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+  rw [show (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
           (linearExtensionTangent (I := I) x₀ v)) x₀ u =
-      (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+      (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
           (linearExtensionTangent (I := I) x₀ v)) x₀ (linearExtensionTangent (I := I) x₀ u x₀)
             from by
     rw [linearExtensionTangent_eq (I := I) x₀ u]]
@@ -1503,8 +1440,8 @@ private lemma exists_jetCancelQuadraticCoeff
       hΓV, ContinuousLinearMap.comp_apply, christoffelCorrectionBilin_apply]
     change christoffelCorrection (I := I) g x₀ x₀
         (-(christoffelCorrection (I := I) g x₀ x₀ V
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U)))
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm U) =
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U)))
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm U) =
       christoffelCorrection (I := I) g x₀ x₀
         (-(christoffelCorrection (I := I) g x₀ x₀ V u)) u
     rw [hU_symm]]
@@ -1519,13 +1456,13 @@ theorem exists_linExtJetCancellingCorrection
     ∃ C : Π b : M, TangentSpace I b,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% C) ∧
       C x₀ = 0 ∧
-      (∀ u : TangentSpace I x₀, (LeviCivita (I := I) g).toFun C x₀ u =
-        -((LeviCivita (I := I) g).toFun (linearExtensionTangent (I := I) x₀ v) x₀ u)) ∧
+      (∀ u : TangentSpace I x₀, (leviCivitaConnection (I := I) g).toFun C x₀ u =
+        -((leviCivitaConnection (I := I) g).toFun (linearExtensionTangent (I := I) x₀ v) x₀ u)) ∧
       (∀ u : TangentSpace I x₀,
-        (LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u) C) x₀ u =
-          -((LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+        (leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u) C) x₀ u =
+          -((leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
               (linearExtensionTangent (I := I) x₀ v)) x₀ u)) := by
   classical
   obtain ⟨Qbil, hQbil⟩ := exists_jetCancelQuadraticCoeff (I := I) g x₀ v
@@ -1538,7 +1475,7 @@ theorem exists_linExtJetCancellingCorrection
     rw [covApply_polyCoordExtensionTangent_basepoint_eq (I := I) g x₀ hP_cd u]
     rw [hP_def, jetCancelPoly_zero,
       fderiv_jetCancelPoly_centred (I := I) g x₀ v Qbil (tangentCoord (I := I) x₀ u)]
-    have hU_symm : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x₀).symm
+    have hU_symm : (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv (I := I) x₀).symm
         (tangentCoord (I := I) x₀ u) = u := by
       rw [tangentCoord_eq_centeredChartTangentEquiv,
         ContinuousLinearEquiv.symm_apply_apply]
@@ -1560,12 +1497,15 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
     ∃ W : Π b : M, TangentSpace I b,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W) ∧
       W x₀ = v ∧
-      (∀ u : TangentSpace I x₀, (LeviCivita (I := I) g).toFun W x₀ u = 0) ∧
+      (∀ u : TangentSpace I x₀, (leviCivitaConnection (I := I) g).toFun W x₀ u = 0) ∧
       (∀ u : TangentSpace I x₀,
-        (LeviCivita (I := I) g).toFun
-            (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u) W) x₀ u =
+        (leviCivitaConnection (I := I) g).toFun
+            (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u) W) x₀ u =
               0) := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   obtain ⟨C, hC_sm, hC_x, hC_grad, hC_hess⟩ :=
     exists_linExtJetCancellingCorrection (I := I) g x₀ v
   refine ⟨fun b => linearExtensionTangent (I := I) x₀ v b + C b, ?_, ?_, ?_, ?_⟩
@@ -1576,18 +1516,18 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
     have hLv : MDiffAt (T% (linearExtensionTangent (I := I) x₀ v)) x₀ :=
       (linearExtensionTangent_smooth (I := I) x₀ v).mdifferentiableAt (by norm_num)
     have hCd : MDiffAt (T% C) x₀ := hC_sm.mdifferentiableAt (by norm_num)
-    have hadd := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.add hLv hCd
+    have hadd := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.add hLv hCd
       (Set.mem_univ x₀)
     rw [show (fun b => linearExtensionTangent (I := I) x₀ v b + C b) =
         linearExtensionTangent (I := I) x₀ v + C from rfl, hadd]
     rw [add_apply]
     rw [hC_grad u, add_neg_cancel]
   · intro u
-    have hsplit : covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+    have hsplit : covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
           (fun b => linearExtensionTangent (I := I) x₀ v b + C b) =
-        covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u)
+        covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u)
             (linearExtensionTangent (I := I) x₀ v) +
-          covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ u) C := by
+          covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ u) C := by
       funext b
       have hLvb : MDiffAt (T% (linearExtensionTangent (I := I) x₀ v)) b :=
         (linearExtensionTangent_smooth (I := I) x₀ v).mdifferentiableAt (by norm_num)
@@ -1595,7 +1535,7 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
       simp only [DifferentialGeometry.Geometry.Curvature.covApply_apply, Pi.add_apply]
       rw [show (fun b => linearExtensionTangent (I := I) x₀ v b + C b) =
           linearExtensionTangent (I := I) x₀ v + C from rfl]
-      rw [(LeviCivita (I := I) g).isCovariantDerivativeOnUniv.add
+      rw [(leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.add
         hLvb hCb (Set.mem_univ b)]
       rfl
     rw [hsplit]
@@ -1606,17 +1546,17 @@ theorem exists_linExtTwoJetVanishing_tangentExtension
     have hC1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% C) := by
       rw [show ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) from by rw [ENat.coe_top_add_one]]
       exact hC_sm
-    have hBLv : MDiffAt (T% (covApply (LeviCivita (I := I) g)
+    have hBLv : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g)
         (linearExtensionTangent (I := I) x₀ u) (linearExtensionTangent (I := I) x₀ v))) x₀ :=
-      DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+      DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
         (I := I) g)
         (linearExtensionTangent_smooth (I := I) x₀ u) hLu1
-    have hBC : MDiffAt (T% (covApply (LeviCivita (I := I) g)
+    have hBC : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g)
         (linearExtensionTangent (I := I) x₀ u) C)) x₀ :=
-      DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+      DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
         (I := I) g)
         (linearExtensionTangent_smooth (I := I) x₀ u) hC1
-    have hadd := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.add hBLv hBC
+    have hadd := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.add hBLv hBC
       (Set.mem_univ x₀)
     rw [hadd, add_apply]
     rw [hC_hess u, add_neg_cancel]
@@ -1627,13 +1567,16 @@ omit [SigmaCompactSpace M] in
 theorem covApply_covApply_eq_linExt_of_covApply_zero
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     {W : Π b : M, TangentSpace I b} (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
-    (hgrad : ∀ u : TangentSpace I x₀, (LeviCivita (I := I) g).toFun W x₀ u = 0)
+    (hgrad : ∀ u : TangentSpace I x₀, (leviCivitaConnection (I := I) g).toFun W x₀ u = 0)
     {Y : Π b : M, TangentSpace I b} (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) Y W) x₀ (Y x₀) =
-      (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (linearExtensionTangent (I := I) x₀ (Y x₀)) W) x₀
+    (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) Y W) x₀ (Y x₀) =
+      (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (linearExtensionTangent (I := I) x₀ (Y x₀)) W) x₀
         (Y x₀) := by
   classical
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=
+    leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   set Z : Π b : M, TangentSpace I b := linearExtensionTangent (I := I) x₀ (Y x₀) with hZ_def
   have hZ_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z) :=
     linearExtensionTangent_smooth (I := I) x₀ (Y x₀)
@@ -1643,8 +1586,8 @@ theorem covApply_covApply_eq_linExt_of_covApply_zero
   have hD_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% D) := by
     have := hY.sub_section hZ_sm
     simpa [hD_def, Pi.sub_apply] using this
-  have hsplit : covApply (LeviCivita (I := I) g) Y W =
-      covApply (LeviCivita (I := I) g) Z W + covApply (LeviCivita (I := I) g) D W := by
+  have hsplit : covApply (leviCivitaConnection (I := I) g) Y W =
+      covApply (leviCivitaConnection (I := I) g) Z W + covApply (leviCivitaConnection (I := I) g) D W := by
     funext b
     simp only [DifferentialGeometry.Geometry.Curvature.covApply_apply, Pi.add_apply, hD_def]
     rw [map_sub]
@@ -1652,42 +1595,42 @@ theorem covApply_covApply_eq_linExt_of_covApply_zero
   have hW1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% W) := by
     have h : ((∞ : WithTop ℕ∞) + 1) = (∞ : WithTop ℕ∞) := by rw [ENat.coe_top_add_one]
     rw [h]; exact hW
-  have hBZ : MDiffAt (T% (covApply (LeviCivita (I := I) g) Z W)) x₀ :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+  have hBZ : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Z W)) x₀ :=
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g) hZ_sm hW1
-  have hBD : MDiffAt (T% (covApply (LeviCivita (I := I) g) D W)) x₀ :=
-    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := LeviCivita
+  have hBD : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) D W)) x₀ :=
+    DifferentialGeometry.Geometry.Curvature.covApply_mdifferentiableAt (cov := leviCivitaConnection
       (I := I) g) hD_sm hW1
-  have hadd := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.add hBZ hBD (Set.mem_univ x₀)
+  have hadd := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.add hBZ hBD (Set.mem_univ x₀)
   rw [hsplit]
   rw [hadd]
   rw [add_apply]
-  have hDvanish : (LeviCivita (I := I) g).toFun
-      (covApply (LeviCivita (I := I) g) D W) x₀ (Y x₀) = 0 := by
+  have hDvanish : (leviCivitaConnection (I := I) g).toFun
+      (covApply (leviCivitaConnection (I := I) g) D W) x₀ (Y x₀) = 0 := by
     have hτ_sm : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
         (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
           (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) x
-          ((LeviCivita (I := I) g).toFun W x)) := by
+          ((leviCivitaConnection (I := I) g).toFun W x)) := by
       rw [← contMDiffOn_univ]
-      refine LeviCivita_section_contMDiffOn_univ (I := I) g ?_
+      refine leviCivitaConnection_section_contMDiffOn_univ (I := I) g ?_
       rw [ENat.coe_top_add_one]
       exact hW.contMDiffOn
     set τ : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x⟯ :=
-      ⟨fun x => (LeviCivita (I := I) g).toFun W x, hτ_sm⟩ with hτ_def
+      ⟨fun x => (leviCivitaConnection (I := I) g).toFun W x, hτ_sm⟩ with hτ_def
     set Dsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := ⟨D, hD_sm⟩ with hDsec_def
-    have hleib := HomConnection.homBundleCovariantDerivative_apply
+    have hleib := HomBundle.Basic.homBundleCovariantDerivative_apply
       (I := I) (M := M) (E_U := E) (U := (TangentSpace I : M → Type _)) (F := E)
-      (V := (TangentSpace I : M → Type _)) (LeviCivita (I := I) g) (LeviCivita (I := I) g)
+      (V := (TangentSpace I : M → Type _)) (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g)
       τ Dsec x₀ (Y x₀)
     rw [show (Dsec : Π b : M, TangentSpace I b) x₀ = 0 from hD_x] at hleib
     rw [ContinuousLinearMap.map_zero] at hleib
     have hτD : (fun y => (τ : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x) y
           ((Dsec : Π b : M, TangentSpace I b) y)) =
-        covApply (LeviCivita (I := I) g) D W := by
+        covApply (leviCivitaConnection (I := I) g) D W := by
       funext y; rfl
     rw [hτD] at hleib
     have hτterm : (τ : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x) x₀
-          ((LeviCivita (I := I) g) (Dsec : Π b : M, TangentSpace I b) x₀ (Y x₀)) = 0 :=
+          ((leviCivitaConnection (I := I) g) (Dsec : Π b : M, TangentSpace I b) x₀ (Y x₀)) = 0 :=
       hgrad _
     rw [hτterm, sub_zero] at hleib
     exact hleib.symm
@@ -1701,9 +1644,9 @@ theorem exists_twoJetVanishing_tangentExtension
     ∃ W : Π b : M, TangentSpace I b,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W) ∧
       W x₀ = v ∧
-      (∀ u : TangentSpace I x₀, (LeviCivita (I := I) g).toFun W x₀ u = 0) ∧
+      (∀ u : TangentSpace I x₀, (leviCivitaConnection (I := I) g).toFun W x₀ u = 0) ∧
       (∀ Y : Π b : M, TangentSpace I b, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y) →
-        (LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) Y W) x₀ (Y x₀) = 0) := by
+        (leviCivitaConnection (I := I) g).toFun (covApply (leviCivitaConnection (I := I) g) Y W) x₀ (Y x₀) = 0) := by
   obtain ⟨W, hW_sm, hW_x, hW_grad, hW_linHess⟩ :=
     exists_linExtTwoJetVanishing_tangentExtension (I := I) g x₀ v
   refine ⟨W, hW_sm, hW_x, hW_grad, fun Y hY => ?_⟩

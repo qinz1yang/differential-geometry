@@ -3,9 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+module
+
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import DifferentialGeometry.Analysis.Convex.OpenSimplex
+
+@[expose] public section
 
 open Set
+open DifferentialGeometry.Analysis.Convex (openSimplex)
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -57,31 +65,6 @@ theorem mem_of_mem_convexHull_of_affineIndependent {s t : Finset E}
   have hvv := eq_on_of_sum_smul_eq hs hw'₁ hδ₁ (hw'x.trans hδx.symm) v hv
   by_contra hvt
   simp [w', δ, hvt] at hvv
-
-def openSimplex (s : Finset E) : Set E :=
-  {x | ∃ w : E → ℝ, (∀ v ∈ s, 0 < w v) ∧ ∑ v ∈ s, w v = 1 ∧ ∑ v ∈ s, w v • v = x}
-
-theorem openSimplex_subset_convexHull (s : Finset E) :
-    openSimplex s ⊆ convexHull ℝ (s : Set E) := by
-  rintro x ⟨w, hw₀, hw₁, hwx⟩
-  exact mem_convexHull_iff_exists_weights.mpr ⟨w, fun v hv => (hw₀ v hv).le, hw₁, hwx⟩
-
-theorem exists_openSimplex_of_mem_convexHull {s : Finset E} {x : E}
-    (hx : x ∈ convexHull ℝ (s : Set E)) : ∃ t ⊆ s, t.Nonempty ∧ x ∈ openSimplex t := by
-  classical
-  obtain ⟨w, hw₀, hw₁, hwx⟩ := mem_convexHull_iff_exists_weights.mp hx
-  refine ⟨s.filter fun v => 0 < w v, Finset.filter_subset _ _, ?_, w,
-    fun v hv => (Finset.mem_filter.mp hv).2, ?_, ?_⟩
-  · by_contra hne
-    rw [Finset.not_nonempty_iff_eq_empty, Finset.filter_eq_empty_iff] at hne
-    have h0 : ∑ v ∈ s, w v = 0 :=
-      Finset.sum_eq_zero fun v hv => le_antisymm (not_lt.mp (hne hv)) (hw₀ v hv)
-    linarith
-  · rw [← hw₁]
-    exact Finset.sum_filter_of_ne fun v hv hne => lt_of_le_of_ne (hw₀ v hv) (Ne.symm hne)
-  · rw [← hwx]
-    refine Finset.sum_filter_of_ne fun v hv hne => lt_of_le_of_ne (hw₀ v hv) fun h => hne ?_
-    rw [← h, zero_smul]
 
 theorem subset_convexHull_of_mem_openSimplex {s t u : Finset E}
     (ht : AffineIndependent ℝ ((↑) : t → E)) (hu : u ⊆ t)
@@ -138,27 +121,24 @@ theorem subset_convexHull_of_mem_openSimplex {s t u : Finset E}
   · exact (Finset.sum_subset hu fun q hq hqu => by
       rw [hμzero v hv q hq hqu, zero_smul]).trans (hμv v hv)
 
-theorem subset_of_mem_openSimplex_of_mem_convexHull {s t₁ t₂ : Finset E}
-    (hs : AffineIndependent ℝ ((↑) : s → E)) (ht₁ : t₁ ⊆ s) (ht₂ : t₂ ⊆ s) {x : E}
-    (hx₁ : x ∈ openSimplex t₁) (hx₂ : x ∈ convexHull ℝ (t₂ : Set E)) : t₁ ⊆ t₂ := by
-  have h := subset_convexHull_of_mem_openSimplex hs ht₂
-    ((subset_convexHull ℝ _).trans (convexHull_mono (Finset.coe_subset.mpr ht₁))) hx₁ hx₂
-  intro v hv
-  exact mem_of_mem_convexHull_of_affineIndependent hs ht₂ (ht₁ hv) (h (Finset.mem_coe.mpr hv))
-
 theorem eq_of_mem_openSimplex_of_mem_openSimplex {s t₁ t₂ : Finset E}
     (hs : AffineIndependent ℝ ((↑) : s → E)) (ht₁ : t₁ ⊆ s) (ht₂ : t₂ ⊆ s) {x : E}
-    (hx₁ : x ∈ openSimplex t₁) (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ :=
-  Finset.Subset.antisymm
-    (subset_of_mem_openSimplex_of_mem_convexHull hs ht₁ ht₂ hx₁
-      (openSimplex_subset_convexHull _ hx₂))
-    (subset_of_mem_openSimplex_of_mem_convexHull hs ht₂ ht₁ hx₂
-      (openSimplex_subset_convexHull _ hx₁))
+    (hx₁ : x ∈ openSimplex t₁) (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ := by
+  have hx : x ∈ convexHull ℝ (s : Set E) :=
+    convexHull_mono (Finset.coe_subset.mpr ht₁) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t₁ hx₁)
+  obtain ⟨u, -, huniq⟩ :=
+    DifferentialGeometry.Analysis.Convex.existsUnique_openSimplex_of_affineIndependent hs hx
+  exact (huniq t₁ ⟨ht₁, DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
+      hx₁,
+hx₁⟩).trans
+    (huniq t₂ ⟨ht₂, DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
+      hx₂,
+hx₂⟩).symm
 
 theorem exists_face_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E) {x : E}
     (hx : x ∈ K.space) : ∃ t ∈ K.faces, x ∈ openSimplex t := by
   obtain ⟨s, hs, hxs⟩ := K.mem_space_iff.mp hx
-  obtain ⟨t, hts, htne, hxt⟩ := exists_openSimplex_of_mem_convexHull hxs
+  obtain ⟨t, hts, htne, hxt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxs
   exact ⟨t, K.down_closed hs hts htne, hxt⟩
 
 theorem face_subset_of_mem_openSimplex_of_mem_convexHull (K : Geometry.SimplicialComplex ℝ E)
@@ -167,18 +147,27 @@ theorem face_subset_of_mem_openSimplex_of_mem_convexHull (K : Geometry.Simplicia
   classical
   have hx' : x ∈ convexHull ℝ ((t ∩ s : Finset E) : Set E) := by
     rw [Finset.coe_inter]
-    exact K.inter_subset_convexHull ht hs ⟨openSimplex_subset_convexHull t hx, hxs⟩
-  exact (subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht) (Finset.Subset.refl t)
+    exact K.inter_subset_convexHull ht hs ⟨DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hx, hxs⟩
+  exact (DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht) (Finset.Subset.refl t)
     Finset.inter_subset_left hx hx').trans Finset.inter_subset_right
 
 theorem face_eq_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E) {t₁ t₂ : Finset E}
     (h₁ : t₁ ∈ K.faces) (h₂ : t₂ ∈ K.faces) {x : E} (hx₁ : x ∈ openSimplex t₁)
-    (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ :=
-  Finset.Subset.antisymm
-    (face_subset_of_mem_openSimplex_of_mem_convexHull K h₁ h₂ hx₁
-      (openSimplex_subset_convexHull _ hx₂))
-    (face_subset_of_mem_openSimplex_of_mem_convexHull K h₂ h₁ hx₂
-      (openSimplex_subset_convexHull _ hx₁))
+    (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ := by
+  have h₂₁ : t₂ ⊆ t₁ :=
+    face_subset_of_mem_openSimplex_of_mem_convexHull K h₂ h₁ hx₂
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t₁ hx₁)
+  have hx : x ∈ convexHull ℝ (t₁ : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t₁ hx₁
+  obtain ⟨u, -, huniq⟩ :=
+    DifferentialGeometry.Analysis.Convex.existsUnique_openSimplex_of_affineIndependent
+      (K.indep h₁) hx
+  exact (huniq t₁ ⟨Finset.Subset.refl t₁,
+      DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
+        hx₁,
+hx₁⟩).trans
+    (huniq t₂ ⟨h₂₁, DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
+      hx₂,
+hx₂⟩).symm
 
 open Classical in
 noncomputable def weights (s : Finset E) (x : E) : E → ℝ :=
@@ -208,6 +197,31 @@ theorem weights_eq {s : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E))
     (hx : x ∈ convexHull ℝ (s : Set E)) {w : E → ℝ} (hw : ∑ v ∈ s, w v = 1)
     (hwx : ∑ v ∈ s, w v • v = x) : ∀ v ∈ s, weights s x v = w v :=
   eq_on_of_sum_smul_eq hs (sum_weights hx) hw ((sum_weights_smul hx).trans hwx.symm)
+
+theorem weights_eq_of_subset [DecidableEq E] {s t : Finset E}
+    (hs : AffineIndependent ℝ ((↑) : s → E)) (hts : t ⊆ s) {x : E}
+    (hxt : x ∈ convexHull ℝ (t : Set E)) :
+    ∀ v ∈ s, weights s x v = if v ∈ t then weights t x v else 0 := by
+  have hxs : x ∈ convexHull ℝ (s : Set E) := convexHull_mono (Finset.coe_subset.mpr hts) hxt
+  refine weights_eq hs hxs ?_ ?_
+  · rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hts]
+    exact sum_weights hxt
+  · simp_rw [ite_smul, zero_smul]
+    rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hts]
+    exact sum_weights_smul hxt
+
+theorem weights_eq_of_subset_of_mem {s t : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E))
+    (hts : t ⊆ s) {x : E} (hxt : x ∈ convexHull ℝ (t : Set E)) {v : E} (hv : v ∈ t) :
+    weights s x v = weights t x v := by
+  classical
+  rw [weights_eq_of_subset hs hts hxt v (hts hv), ite_eq_left hv]
+
+theorem weights_eq_zero_of_subset_of_notMem {s t : Finset E}
+    (hs : AffineIndependent ℝ ((↑) : s → E)) (hts : t ⊆ s) {x : E}
+    (hxt : x ∈ convexHull ℝ (t : Set E)) {v : E} (hvs : v ∈ s) (hvt : v ∉ t) :
+    weights s x v = 0 := by
+  classical
+  rw [weights_eq_of_subset hs hts hxt v hvs, ite_eq_right hvt]
 
 theorem weights_combo {s : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E)) {a b : E}
     (ha : a ∈ convexHull ℝ (s : Set E)) (hb : b ∈ convexHull ℝ (s : Set E)) {α β : ℝ}

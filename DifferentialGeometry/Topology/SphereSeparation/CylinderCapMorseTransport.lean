@@ -1,5 +1,71 @@
-import DifferentialGeometry.Topology.SphereSeparation.CylinderCapTransport
-import DifferentialGeometry.Topology.Morse.ReplacementTransport
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Order.SuccPred.Fin
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.Separation.Connected
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import DifferentialGeometry.Topology.Embedding.CylinderCap
+public import DifferentialGeometry.Topology.Morse.ReplacementTransport
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+
+public section
 
 open Set Metric Manifold Filter
 open scoped ContDiff Manifold Topology

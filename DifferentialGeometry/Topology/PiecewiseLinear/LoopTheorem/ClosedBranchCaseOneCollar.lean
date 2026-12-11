@@ -3,12 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
+
+@[expose] public section
 
 open Set Topology
 
@@ -16,25 +15,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-private theorem subset_interior_or_disjoint_of_preconnected {X : Type*} [TopologicalSpace X]
-    {S E : Set X} (hS : IsPreconnected S) (hE : IsClosed E)
-    (hdisjoint : Disjoint S (frontier E)) : S ⊆ interior E ∨ Disjoint S E := by
-  by_cases hin : (S ∩ E).Nonempty
-  · refine Or.inl fun x hx => ?_
-    by_contra hxi
-    obtain ⟨y, hyS, hyE, hyout⟩ :=
-      isPreconnected_closed_iff.mp hS E (interior E)ᶜ hE isOpen_interior.isClosed_compl
-        (fun z _ => by
-          by_cases hz : z ∈ E
-          · exact Or.inl hz
-          · exact Or.inr fun hzi => hz (interior_subset hzi))
-        hin ⟨x, hx, hxi⟩
-    refine Set.disjoint_left.mp hdisjoint hyS ?_
-    rw [hE.frontier_eq]
-    exact ⟨hyE, hyout⟩
-  · exact Or.inr (Set.disjoint_iff_inter_eq_empty.mpr (Set.not_nonempty_iff_eq_empty.mp hin))
-
-private theorem collar_halves_of_upper_inside {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
+theorem collar_halves_eq_image_Icc_of_upper_inside {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
     {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)} (hQ : IsClosed Q)
     (hfrontQ : frontier Q = J) (hρ : IsPLHomeomorphOn ρ (J ×ˢ Icc (-1 : ℝ) 1) C)
     (hρ0 : ∀ x ∈ J, ρ (x, 0) = x) (hup : ρ '' (J ×ˢ Ioc (0 : ℝ) 1) ⊆ interior Q)
@@ -80,7 +61,7 @@ private theorem collar_halves_of_upper_inside {J Q C : Set (EuclideanSpace ℝ (
       · exact fun hcon =>
           Set.disjoint_left.mp hlo ⟨(x, t), ⟨hx, ht.1, h⟩, rfl⟩ (interior_subset hcon)
 
-private theorem isPLHomeomorphOn_neg_Icc :
+theorem isPLHomeomorphOn_neg_Icc :
     IsPLHomeomorphOn (fun t : ℝ => -t) (Icc (-1 : ℝ) 1) (Icc (-1 : ℝ) 1) := by
   apply isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn isHPolytope_Icc.isPolyhedron
     (isPiecewiseAffineOn_of_affine_of_isHPolytope
@@ -107,6 +88,31 @@ def IsTwoSidedBranchCollar (hD : NormalSingularCellData D BdM B) (c : hD.singula
           IsPLHomeomorphOn ρ (J ×ˢ Icc (0 : ℝ) 1) (C ∩ Q) ∧
             IsPLHomeomorphOn ρ (J ×ˢ Icc (-1 : ℝ) 0) (C \ interior Q) ∧
               D '' (C ∩ Q) ∩ doublePointSet D D.domain = D '' J
+
+namespace TwoSidedBranchCollarData
+
+theorem toIsTwoSidedBranchCollar {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
+    (d : TwoSidedBranchCollarData) (hpre : d.branchPreimage hD c) (hpoly : d.isPolyhedron)
+    (hint : d.subsetInterior D) (hsub : d.subsetCollar) (hnhds : d.mem_nhds)
+    (hpl : d.isPLHomeomorphOn) (hzero : d.fixesZero) (hdpp : d.doublePointPreimageInter D)
+    (hup : d.upperImage) (hlo : d.lowerImage) (hplup : d.isPLHomeomorphOnUpper)
+    (hpllo : d.isPLHomeomorphOnLower) (himg : d.branchImage D) :
+    hD.IsTwoSidedBranchCollar c d.J d.Q d.C d.ρ :=
+  ⟨hpre, hpoly, hint, hsub, hnhds, hpl, hzero, hdpp, hup, hlo, hplup, hpllo, himg⟩
+
+end TwoSidedBranchCollarData
+
+theorem isTwoSidedBranchCollar_iff_components
+    (hD : NormalSingularCellData D BdM B) (c : hD.singularSet.Branch)
+    (J Q C : Set (EuclideanSpace ℝ (Fin 2)))
+    (ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)) :
+    hD.IsTwoSidedBranchCollar c J Q C ρ ↔
+      let d : TwoSidedBranchCollarData := ⟨J, Q, C, ρ⟩
+      d.branchPreimage hD c ∧ d.isPolyhedron ∧ d.subsetInterior D ∧ d.subsetCollar ∧
+        d.mem_nhds ∧ d.isPLHomeomorphOn ∧ d.fixesZero ∧ d.doublePointPreimageInter D ∧
+          d.upperImage ∧ d.lowerImage ∧ d.isPLHomeomorphOnUpper ∧ d.isPLHomeomorphOnLower ∧
+            d.branchImage D :=
+  Iff.rfl
 
 open Classical in
 theorem exists_isTwoSidedBranchCollar_of_branchPreimage_eq [T2Space M]
@@ -219,10 +225,10 @@ theorem exists_isTwoSidedBranchCollar_of_branchPreimage_eq [T2Space M]
     exact ht
   have hIoc : Ioc (0 : ℝ) 1 ⊆ Icc (-1 : ℝ) 1 := fun t ht => ⟨by linarith [ht.1], ht.2⟩
   have hIco : Ico (-1 : ℝ) 0 ⊆ Icc (-1 : ℝ) 1 := fun t ht => ⟨ht.1, by linarith [ht.2]⟩
-  have hupdich := subset_interior_or_disjoint_of_preconnected
+  have hupdich := subset_interior_or_disjoint_of_isPreconnected
     (hpre' _ hIoc (convex_Ioc (0 : ℝ) 1).isPreconnected) hQclosed
     (by rw [hfrontQ]; exact hdisjJ _ hIoc (by simp))
-  have hlodich := subset_interior_or_disjoint_of_preconnected
+  have hlodich := subset_interior_or_disjoint_of_isPreconnected
     (hpre' _ hIco (convex_Ico (-1 : ℝ) 0).isPreconnected) hQclosed
     (by rw [hfrontQ]; exact hdisjJ _ hIco (by simp))
   obtain ⟨x₀, hx₀⟩ := hJconn.nonempty
@@ -264,7 +270,7 @@ theorem exists_isTwoSidedBranchCollar_of_branchPreimage_eq [T2Space M]
         · exact absurd (interior_subset hyQ) (Set.disjoint_left.mp hloout h)
         · exact absurd hyQ (hJQ y h).2
         · exact absurd (interior_subset hyQ) (Set.disjoint_left.mp hupout h)
-  obtain ⟨hCQ, hCout⟩ := collar_halves_of_upper_inside hQclosed hfrontQ hρ' hρ'0 hup hlo
+  obtain ⟨hCQ, hCout⟩ := collar_halves_eq_image_Icc_of_upper_inside hQclosed hfrontQ hρ' hρ'0 hup hlo
   refine ⟨W, ρ', hpre, hWpoly, hWint, hJW, hWnhd, hρ', hρ'0, hWdpp, hCQ, hCout, ?_, ?_, ?_⟩
   · rw [hCQ]
     exact hρ'.restrict

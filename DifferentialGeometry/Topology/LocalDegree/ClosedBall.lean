@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Local.ClosedBall
-import DifferentialGeometry.Topology.Homology.Relative.ContractibleHomotopy
-import DifferentialGeometry.Topology.Homology.Relative.MapZero
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.ClosedBall
+public import DifferentialGeometry.Topology.Homology.Relative.ContractibleHomotopy
+public import DifferentialGeometry.Topology.Homology.Relative.MapZero
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +16,6 @@ universe u
 section Maps
 variable {E F : Type u} [PseudoMetricSpace E] [TopologicalSpace F] [Zero F]
   {a : E} {r : ℝ} {k : Type u} [Ring k] (A : ModuleCat.{u} k)
-
 
 def closedBallRelativeHomologyMap (f : C(closedBall a r, F))
     (hb : ∀ y : closedBall a r, y.val ∈ sphere a r → f y ≠ 0) (n : ℕ) :
@@ -46,13 +49,11 @@ variable {d : ℕ} {a : EuclideanSpace ℝ (Fin (d + 1))} {r : ℝ}
   (hr : 0 < r) (f : C(closedBall a r, EuclideanSpace ℝ (Fin (d + 1))))
   (hb : ∀ y : closedBall a r, y.val ∈ sphere a r → f y ≠ 0)
 
-
 def euclideanBallDegree : ℤ :=
   euclideanSphereTopReducedHomologyEquiv d
     ((localEuclideanSphereHomologyIso (ModuleCat.of ℤ ℤ) (d + 1) d).hom
       (closedBallRelativeHomologyMap (ModuleCat.of ℤ ℤ) f hb (d + 1)
         (euclideanClosedBallFundamentalClass a r hr)))
-
 
 theorem euclideanBallDegree_relativeHomology :
     closedBallRelativeHomologyMap (ModuleCat.of ℤ ℤ) f hb (d + 1)
@@ -67,7 +68,6 @@ theorem euclideanBallDegree_relativeHomology :
     (euclideanLocalGenerator d) = euclideanSphereTopGenerator d at he
   rw [he]
   exact (euclideanSphereTopReducedHomologyEquiv_smul_generator d _).symm
-
 
 theorem euclideanBallDegree_eq_iff (m : ℤ) :
     euclideanBallDegree hr f hb = m ↔
@@ -86,7 +86,6 @@ theorem euclideanBallDegree_eq_iff (m : ℤ) :
       (euclideanLocalGenerator d) = euclideanSphereTopGenerator d at he
     rw [he,map_zsmul,euclideanSphereTopReducedHomologyEquiv_generator,smul_eq_mul,mul_one]
 
-
 theorem euclideanBallDegree_eq_zero_of_nonzero (hf : ∀ x, f x ≠ 0) :
     euclideanBallDegree hr f hb = 0 := by
   have hz : closedBallRelativeHomologyMap (ModuleCat.of ℤ ℤ) f hb (d + 1) = 0 := by
@@ -98,7 +97,6 @@ theorem euclideanBallDegree_eq_zero_of_nonzero (hf : ∀ x, f x ≠ 0) :
   change euclideanSphereTopReducedHomologyEquiv d
     ((localEuclideanSphereHomologyIso (ModuleCat.of ℤ ℤ) (d + 1) d).hom 0) = 0
   rw [map_zero,map_zero]
-
 
 theorem euclideanBallDegree_eq_of_homotopy
     {g : C(closedBall a r, EuclideanSpace ℝ (Fin (d + 1)))}

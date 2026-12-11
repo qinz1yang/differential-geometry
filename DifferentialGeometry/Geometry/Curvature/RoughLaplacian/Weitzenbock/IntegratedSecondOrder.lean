@@ -1,26 +1,26 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedCovariantTensor
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
+module
 
-open DifferentialGeometry.TensorMetric
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,10 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secondCovDeriv_covGrad_antisymm_eq_riemannOp_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {X Y : Π b : M, TangentSpace I b} {x : M}
@@ -48,8 +45,7 @@ theorem secondCovDeriv_covGrad_antisymm_eq_riemannOp_covariantTensor
     (T := fun y : M => (covGrad (I := I) (M := M) g 0 s S).toSection y)
     hX hY (covGrad (I := I) (M := M) g 0 s S).toSection.contMDiff
 
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem riemannOp_covGrad_fiberNormSq_le_covariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) :
     ∃ Cx : ℝ, 0 ≤ Cx ∧

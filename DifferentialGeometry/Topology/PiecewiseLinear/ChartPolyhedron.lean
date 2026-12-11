@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartGlue
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+
+public section
 
 open Set Topology
 open scoped Manifold
@@ -17,18 +20,6 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {n : ℕ} {X : Type u} [TopologicalSpace X] [T2Space X]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
-
-theorem PLPieceIn.isPolyhedron_inter_preimage_chart_of_isPolyhedron
-    {Y : Set X} (T : PLPieceIn E n X Y)
-    (e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin n)))
-    (he : e ∈ atlas (EuclideanSpace ℝ (Fin n)) X) {C : Set (EuclideanSpace ℝ (Fin n))}
-    (hC : IsPolyhedron C) (hCe : C ⊆ e.target) :
-    IsPolyhedron (T.complex.space ∩ T.map ⁻¹' (e.symm '' C)) := by
-  obtain ⟨ι, hι, D, hD, rfl⟩ := hC
-  let _ := hι
-  rw [image_iUnion, preimage_iUnion, inter_iUnion]
-  exact IsPolyhedron.iUnion fun i => T.isPolyhedron_inter_preimage_chart e he (hD i)
-    ((subset_iUnion D i).trans hCe)
 
 theorem PLPieceIn.isPolyhedron_inter_preimage_chart_symm
     {Y : Set X} (T : PLPieceIn E n X Y)
@@ -99,27 +90,17 @@ private theorem isPolyhedron_of_isCompact_of_eventuallyEq
     {Q : Set F} (hQ : IsCompact Q)
     (hlocal : ∀ x ∈ Q, ∃ P : Set F, IsPolyhedron P ∧ Q =ᶠ[𝓝 x] P) :
     IsPolyhedron Q := by
-  choose P hP hQP using fun x : Q => hlocal x x.property
-  choose C hC hCsub hCnhds using fun x : Q =>
-    exists_isHPolytope_subset_mem_nhds (hQP x)
-  have hcover : Q ⊆ ⋃ x : Q, interior (C x) := by
-    intro x hx
-    exact mem_iUnion.mpr ⟨⟨x, hx⟩, mem_interior_iff_mem_nhds.mpr (hCnhds ⟨x, hx⟩)⟩
-  obtain ⟨t, ht⟩ := hQ.elim_finite_subcover (fun x : Q => interior (C x))
-    (fun _ => isOpen_interior) hcover
-  let R : t → Set F := fun x => P x ∩ C x
-  have hR : ∀ x : t, IsPolyhedron (R x) := fun x =>
-    (hP x).inter (hC x).isPolyhedron
-  rw [show Q = ⋃ x : t, R x by
-    apply Subset.antisymm
-    · intro y hy
-      obtain ⟨x, hxt, hyC⟩ := mem_iUnion₂.mp (ht hy)
-      have hyP : y ∈ P x := (hCsub x (interior_subset hyC)).mp hy
-      exact mem_iUnion.mpr ⟨⟨x, hxt⟩, hyP, interior_subset hyC⟩
-    · refine iUnion_subset fun x => ?_
-      rintro y ⟨hyP, hyC⟩
-      exact (hCsub x hyC).mpr hyP]
-  exact IsPolyhedron.iUnion hR
+  apply IsLocallyPolyhedral.isPolyhedron_of_isCompact _ hQ
+  intro x hx
+  obtain ⟨P, hP, hQP⟩ := hlocal x hx
+  obtain ⟨C, hC, hCsub, hCnhds⟩ := exists_isHPolytope_subset_mem_nhds hQP
+  refine ⟨P ∩ C, hP.inter hC.isPolyhedron, ?_, ?_⟩
+  · rintro y ⟨hyP, hyC⟩
+    exact (hCsub hyC).mpr hyP
+  · refine Filter.mem_of_superset
+      (Filter.inter_mem (mem_nhdsWithin_of_mem_nhds hCnhds) self_mem_nhdsWithin) ?_
+    rintro y ⟨hyC, hyQ⟩
+    exact ⟨(hCsub hyC).mp hyQ, hyC⟩
 
 open Classical in
 theorem PLPieceIn.isPolyhedron_inter_preimage_of_isCompact
@@ -140,8 +121,7 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_of_isCompact
   have hcoord := (hf x hx.1).prop
   change IsPiecewiseAffineWithinAt (e ∘ f) S x at hcoord
   have hcoordcont := hcoord.continuousWithinAt
-  obtain ⟨ι, hι, D, A, hDA, hDnhds⟩ := hcoord
-  let _ := hι
+  obtain ⟨ι, _hι, D, A, hDA, hDnhds⟩ := hcoord
   let R : Set (EuclideanSpace ℝ (Fin m)) := ⋃ i, D i ∩ A i ⁻¹' P
   have hR : IsPolyhedron R := IsPolyhedron.iUnion fun i =>
     (hDA i).1.isPolyhedron.inter_preimage hP (A i)
@@ -161,7 +141,6 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_of_isCompact
     have hzfsource : f z ∈ e.source := hzgood.1.2
     have hzC : e (f z) ∈ C := hzgood.2
     have hAeq : A i z = e (f z) := ((hDA i).2.2 hzi).symm
-    apply propext
     constructor
     · intro hzQ
       apply mem_iUnion.mpr
@@ -179,8 +158,7 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_of_isCompact
       change A j z ∈ C ∩ e.symm ⁻¹' Y at h
       rw [hAjeq] at h
       simpa only [mem_preimage, e.left_inv hzfsource] using h.2
-  · apply propext
-    constructor
+  · constructor
     · intro h
       exact (hzS h.1).elim
     · intro h

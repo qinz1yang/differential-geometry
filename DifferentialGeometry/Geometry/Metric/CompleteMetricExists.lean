@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,10 +24,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
 namespace Geometry
-
 
 def addGradSqForm (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -124,8 +124,6 @@ theorem SmoothRiemannianMetric.sq_mvfderiv_le_addGradSq_inner
 section SigmaCompact
 
 variable [SigmaCompactSpace M] [T2Space M]
-
-
 
 theorem exists_contMDiff_of_compact_family
     (A : ℕ → Set M) (hAc : ∀ n, IsCompact (A n))
@@ -235,11 +233,9 @@ theorem exists_contMDiff_properFun_eqZero_of_isCompact
     push_cast at hlow
     linarith
 
-
-
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem ofReal_abs_sub_le_riemannianEDistOf
     (h : SmoothRiemannianMetric I M) (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hbound : ∀ (x : M) (v : TangentSpace I x),
@@ -309,12 +305,12 @@ theorem ofReal_abs_sub_le_riemannianEDistOf
     have hint : MeasureTheory.IntegrableOn (deriv fun s : ℝ => f (γ s))
         (Set.Ioo (0 : ℝ) 1) := by
       refine ⟨(measurable_deriv (fun s : ℝ => f (γ s))).aestronglyMeasurable.restrict, ?_⟩
-      rw [MeasureTheory.hasFiniteIntegral_iff_enorm]
+      rw [MeasureTheory.hasFiniteIntegral_iff_eNorm]
       calc ∫⁻ t in Set.Ioo (0 : ℝ) 1, ‖deriv (fun s : ℝ => f (γ s)) t‖ₑ
           = ∫⁻ t in Set.Ioo (0 : ℝ) 1,
               ENNReal.ofReal |deriv (fun s : ℝ => f (γ s)) t| := by
             refine MeasureTheory.lintegral_congr fun t => ?_
-            rw [Real.enorm_eq_ofReal_abs]
+            rw [Real.eNorm_eq_ofReal_abs]
         _ ≤ pathELength I γ 0 1 := hbdd
         _ < ⊤ := hLtop.lt_top
     have hIint : IntervalIntegrable (deriv fun s : ℝ => f (γ s)) MeasureTheory.volume 0 1 := by
@@ -353,10 +349,8 @@ theorem ofReal_abs_sub_le_riemannianEDistOf
   rw [hγ0, hγ1] at hkey
   exact absurd (hkey.trans_lt hlen) (lt_irrefl _)
 
-
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem RiemannianMetricComplete.of_properFun
     {h : SmoothRiemannianMetric I M} {f : M → ℝ}
     (hcpt : ∀ c : ℝ, IsCompact {x : M | f x ≤ c})
@@ -388,8 +382,6 @@ theorem RiemannianMetricComplete.of_properFun
     cauchySeq_tendsto_of_isComplete (hcpt (f (s N) + 1)).isComplete hmem
       (hs.comp_tendsto (Filter.tendsto_add_atTop_nat N))
   exact ⟨z, (Filter.tendsto_add_atTop_iff_nat N).mp hz⟩
-
-
 
 theorem exists_riemannianMetricComplete_eqOn_of_isCompact
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) :

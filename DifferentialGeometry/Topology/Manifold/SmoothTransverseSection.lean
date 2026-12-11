@@ -3,11 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Manifold.SmoothNormalReorientation
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import DifferentialGeometry.Topology.Manifold.SmoothNormalReorientation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -148,10 +152,6 @@ noncomputable def positiveNormalFunctional (x : B) : TangentSpace J (f x) →L[�
 def positiveNormalHalfSpace (x : B) : Set (TangentSpace J (f x)) :=
   C.positiveNormalFunctional x ⁻¹' Ioi 0
 
-theorem convex_positiveNormalHalfSpace (x : B) :
-    Convex ℝ (C.positiveNormalHalfSpace x) :=
-  (convex_Ioi 0).linear_preimage (C.positiveNormalFunctional x).toLinearMap
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem contMDiff_normalInput [IsManifold I 1 B] :
     ContMDiff I (I.prod (modelWithCornersSelf ℝ ℝ)).tangent (m : ℕ∞ω)
@@ -215,7 +215,7 @@ theorem contMDiffOn_localNormal
   have hy₀e : y₀ ∈ ep.baseSet := by
     change f y₀ ∈ e.baseSet
     exact mem_baseSet_trivializationAt F (TangentSpace J) (f y₀)
-  rw [ep.contMDiffWithinAt_section (R.baseSet i) hy₀e]
+  rw [ep.contMDiffWithinAt_section_iff (R.baseSet i) hy₀e]
   have ht₀ : t y₀ = ⟨f y₀, C.localNormal i y₀⟩ := by
     refine TotalSpace.ext (R.apply_zero i hy₀) ?_
     apply heq_of_eq
@@ -359,7 +359,8 @@ theorem exists_contMDiffSection_mem_positiveNormalHalfSpace
     fun x ↦ inferInstanceAs (AddCommGroup (TangentSpace J (f x)))
   apply exists_contMDiffSection_forall_mem_convex_of_local I
     (C.continuousMap *ᵖ (TangentSpace J : A → Type _))
-    C.positiveNormalHalfSpace C.convex_positiveNormalHalfSpace
+    C.positiveNormalHalfSpace
+      (fun x => (convex_Ioi 0).linear_preimage (C.positiveNormalFunctional x).toLinearMap)
   intro x₀
   exact ⟨R.baseSet x₀, (R.isOpen_baseSet x₀).mem_nhds (R.mem_baseSet_self x₀),
     C.localNormal x₀, C.contMDiffOn_localNormal hmn x₀,

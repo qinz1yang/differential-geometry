@@ -1,5 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Defs
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Defs
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
+
+@[expose] public section
+
 noncomputable section
 
 open Set TopologicalSpace
@@ -11,12 +16,12 @@ namespace DifferentialGeometry.Topology
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
 
 omit [T2Space Y] in
-private theorem compact_support_excision_mapsTo (f : ContinuousMap X Y)
+theorem compact_support_excision_mapsTo (f : ContinuousMap X Y)
     (hf : _root_.Topology.IsOpenEmbedding f) (K : Compacts X) :
     MapsTo f (K : Set X)ᶜ (K.map f f.continuous : Set Y)ᶜ :=
   mapsTo_iff_image_subset.mpr (image_compl_subset hf.injective)
 
-private def compactSupportExcision (n : ℕ) (f : ContinuousMap X Y)
+def compactSupportExcision (n : ℕ) (f : ContinuousMap X Y)
     (hf : _root_.Topology.IsOpenEmbedding f) (K : Compacts X) :
     integralRelativeCohomology n (K.map f f.continuous : Set Y)ᶜ ≃ₗ[ℤ]
       integralRelativeCohomology n (K : Set X)ᶜ :=

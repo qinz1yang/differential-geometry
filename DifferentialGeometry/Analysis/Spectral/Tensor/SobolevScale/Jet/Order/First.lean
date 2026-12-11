@@ -1,24 +1,34 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,18 +37,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [BoundarylessManifold I M] in
 private theorem cc_toHs_eq_smooth
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g 0 2) :
-    ccTensorToHs (I := I) (M := M) g 2 σ T =
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 σ T =
       smoothCcToTensorHs (I := I) (M := M) g σ T := by
-  refine TensorHs.ext ?_
+  refine Tensor.SobolevScale.TensorHs.ext ?_
   funext i
-  simp only [ccTensorToHs_coeff, smoothCcToTensorHs_coeff]
+  simp only [TensorHilbert.CovariantJet.ccTensorToHs_coeff, smoothCcToTensorHs_coeff]
 
+omit [BoundarylessManifold I M] in
 theorem cc_h1_jet_sq
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) T‖ ^ 2 =
+    ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) T‖ ^ 2 =
       ‖T‖ ^ 2 + ‖covGrad (I := I) (M := M) g 0 2 T‖ ^ 2 := by
   rw [cc_toHs_eq_smooth (I := I) (M := M) g (1 : ℝ) T]
   have h := smoothCcToTensorHs_odd_norm_sq_eq_toL2_iter_add_covGrad

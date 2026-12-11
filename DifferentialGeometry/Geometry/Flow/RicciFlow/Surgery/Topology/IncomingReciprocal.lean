@@ -1,22 +1,28 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+module
 
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+public section
+
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
@@ -41,7 +47,7 @@ theorem mem_terminalRegularRegion_of_inv_max_scalar_gt
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {x : P.Carrier} {t : ℝ} (ht : t ∈ Ioo a s)
     (hsmall : 4 * C * (s - t) < (max q (G.flow.scalar t x))⁻¹) :
@@ -50,7 +56,7 @@ theorem mem_terminalRegularRegion_of_inv_max_scalar_gt
   have hB : 0 < B := hq.trans_le (le_max_left _ _)
   let U : Set P.Carrier := {y | (2 * B)⁻¹ < (max q (G.flow.scalar t y))⁻¹}
   have hcont : Continuous (fun y : P.Carrier => (max q (G.flow.scalar t y))⁻¹) := by
-    apply (continuous_const.max (scalarSmoothOfSolution G.flow t).continuous).inv₀
+    apply (continuous_const.max (RicciFlow.scalarSmoothOfSolution G.flow t).continuous).inv₀
     intro y
     exact ne_of_gt (hq.trans_le (le_max_left _ _))
   have hU : IsOpen U := isOpen_lt continuous_const hcont
@@ -79,7 +85,7 @@ theorem mem_terminalRegularRegion_of_inv_max_scalar_gt
     have hmax : max q (G.flow.scalar v y) < 4 * B :=
       (inv_lt_inv₀ (by positivity) (hq.trans_le (le_max_left _ _))).mp hpos
     exact (le_max_right _ _).trans hmax.le
-  obtain ⟨C3, hC3, hbridge⟩ := exists_rmNormLeOfCurvatureOperatorBounds.{u} ThreeModel
+  obtain ⟨C3, hC3, hbridge⟩ := exists_rmNormLeOfCurvatureOperatorBounds.{u} DifferentialGeometry.Topology.Manifold.Background.ThreeModel
   have hnorm := hbridge P.Carrier G.flow
   refine ⟨U, hU, hxU, t, ⟨ht.1.le, ht.2⟩,
     2 * C3 * (B + Phi (4 * B) + Phi 0), by
@@ -87,14 +93,14 @@ theorem mem_terminalRegularRegion_of_inv_max_scalar_gt
       have := hPhi.pos 0
       positivity, ?_⟩
   intro y hy v hv
-  exact sqrt_rmNormSq_le_of_scalar_le hC3 hnorm hPhi hpinch (by simp [ThreeSpace])
+  exact sqrt_rmNormSq_le_of_scalar_le hC3 hnorm hPhi hpinch (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
     ⟨ht.1.le.trans hv.1, hv.2⟩ y hB (hscalar y hy v hv)
 
 theorem inv_max_scalar_le_of_not_mem_terminalRegularRegion
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {x : P.Carrier} (hx : x ∉ G.terminalRegularRegion) {t : ℝ} (ht : t ∈ Ioo a s) :
     (max q (G.flow.scalar t x))⁻¹ ≤ 4 * C * (s - t) := by
@@ -105,7 +111,7 @@ theorem exists_uniform_scalar_lower_bound_on_nonregular_region
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi) (A : ℝ) :
     ∃ d ∈ Ico a s, ∀ t ∈ Ioo d s, ∀ x : P.Carrier,
       x ∉ G.terminalRegularRegion → A < G.flow.scalar t x := by
@@ -131,7 +137,7 @@ theorem exists_nhds_scalar_lower_bound_of_not_mem_terminalRegularRegion
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hbound : ∀ x : P.Carrier, ∀ t ∈ Ioo a s, q < G.flow.scalar t x →
       |derivWithin (fun v => G.flow.scalar v x) (Iic t) t| ≤ C * G.flow.scalar t x ^ 2)
-    {Phi : ℝ → ℝ} (hPhi : AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {x : P.Carrier} (hx : x ∉ G.terminalRegularRegion) (A : ℝ) :
     ∃ U : Set P.Carrier, IsOpen U ∧ x ∈ U ∧
@@ -140,33 +146,55 @@ theorem exists_nhds_scalar_lower_bound_of_not_mem_terminalRegularRegion
   have hB : 0 < B := hq.trans_le (le_max_left _ _)
   have hlim : Tendsto (fun t : ℝ => 5 * C * (s - t)) (𝓝[<] s) (𝓝 0) := by
     have hi : Tendsto (fun t : ℝ => t) (𝓝[<] s) (𝓝 s) := tendsto_id'.mpr nhdsWithin_le_nhds
-    simpa using ((tendsto_const_nhds (x := s)).sub hi).const_mul (5 * (C : ℝ))
+    simpa only [sub_self, mul_zero] using
+      ((tendsto_const_nhds (x := s)).sub hi).const_mul (5 * (C : ℝ))
   obtain ⟨d, hd, hwindow⟩ := (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset G.lt).mp
     (hlim.eventually (Iio_mem_nhds (inv_pos.mpr hB)))
   let t₀ := (d + s) / 2
-  have ht₀ : t₀ ∈ Ioo d s := ⟨by dsimp [t₀]; linarith [hd.2], by dsimp [t₀]; linarith [hd.2]⟩
+  have ht₀ : t₀ ∈ Ioo d s := by
+    constructor
+    · change d < (d + s) / 2
+      apply (lt_div_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).mpr
+      calc
+        d * 2 = d + d := mul_two d
+        _ < d + s := add_lt_add_of_le_of_lt le_rfl hd.2
+    · change (d + s) / 2 < s
+      apply (div_lt_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).mpr
+      calc
+        d + s < s + s := add_lt_add_of_lt_of_le hd.2 le_rfl
+        _ = s * 2 := (mul_two s).symm
   have ht₀a : t₀ ∈ Ioo a s := ⟨hd.1.trans_lt ht₀.1, ht₀.2⟩
   let U : Set P.Carrier := {y | (max q (G.flow.scalar t₀ y))⁻¹ < B⁻¹ - C * (s - t₀)}
   have hcont : Continuous (fun y : P.Carrier => (max q (G.flow.scalar t₀ y))⁻¹) := by
-    apply (continuous_const.max (scalarSmoothOfSolution G.flow t₀).continuous).inv₀
+    apply (continuous_const.max (RicciFlow.scalarSmoothOfSolution G.flow t₀).continuous).inv₀
     intro y
     exact ne_of_gt (hq.trans_le (le_max_left _ _))
   have hxU : x ∈ U := by
     have hrec := G.inv_max_scalar_le_of_not_mem_terminalRegularRegion hq hbound hPhi hpinch hx ht₀a
     have hs₀ : 5 * C * (s - t₀) < B⁻¹ := hwindow ht₀
     change (max q (G.flow.scalar t₀ x))⁻¹ < B⁻¹ - C * (s - t₀)
-    nlinarith
+    apply (lt_sub_iff_add_lt).mpr
+    calc
+      (max q (G.flow.scalar t₀ x))⁻¹ + C * (s - t₀)
+          ≤ 4 * C * (s - t₀) + C * (s - t₀) := add_le_add hrec le_rfl
+      _ = 5 * C * (s - t₀) := by ring
+      _ < B⁻¹ := hs₀
   refine ⟨U, isOpen_lt hcont continuous_const, hxU, t₀, ⟨ht₀a.1.le, ht₀a.2⟩, ?_⟩
   intro t ht y hy
   have hta : t ∈ Ioo a s := ⟨ht₀a.1.trans ht.1, ht.2⟩
   have h := (G.lipschitzOnWith_inv_max_scalar hq hbound y).dist_le_mul t hta t₀ ht₀a
   rw [Real.dist_eq, Real.dist_eq, abs_of_pos (sub_pos.mpr ht.1)] at h
   have htime : C * (t - t₀) ≤ C * (s - t₀) :=
-    mul_le_mul_of_nonneg_left (by linarith [ht.2]) C.coe_nonneg
+    mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le t₀) C.coe_nonneg
   have hrec : (max q (G.flow.scalar t y))⁻¹ < B⁻¹ := by
     change (max q (G.flow.scalar t₀ y))⁻¹ < B⁻¹ - C * (s - t₀) at hy
     have hh := le_abs_self ((max q (G.flow.scalar t y))⁻¹ - (max q (G.flow.scalar t₀ y))⁻¹)
-    linarith
+    calc
+      (max q (G.flow.scalar t y))⁻¹
+          ≤ C * (s - t₀) + (max q (G.flow.scalar t₀ y))⁻¹ :=
+        (sub_le_iff_le_add).mp (hh.trans (h.trans htime))
+      _ = (max q (G.flow.scalar t₀ y))⁻¹ + C * (s - t₀) := add_comm _ _
+      _ < B⁻¹ := (lt_sub_iff_add_lt).mp hy
   have hmax : B < max q (G.flow.scalar t y) :=
     (inv_lt_inv₀ (hq.trans_le (le_max_left _ _)) hB).mp hrec
   rcases lt_max_iff.mp hmax with hq' | hR
@@ -180,8 +208,8 @@ theorem tendsto_scalar_atTop_of_not_mem_terminalRegularRegion
     {x : P.Carrier} (hx : x ∉ G.terminalRegularRegion) :
     Tendsto (fun t => G.flow.scalar t x) (𝓝[<] s) atTop := by
   obtain ⟨Phi, hPhi, hpinch⟩ :=
-    Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
-      G.lt G.flow G.equation (by simp [ThreeSpace])
+    RicciFlow.Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_closedOpen
+      G.lt G.flow G.equation (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace])
   apply tendsto_atTop.mpr
   intro A
   obtain ⟨d, hd, hnear⟩ :=
@@ -206,17 +234,16 @@ theorem exists_eventually_scalar_le_of_mem_terminalRegularRegion
   obtain ⟨U, _, hxU, a', ha', K, _, hcurv⟩ := hx
   refine ⟨9 * K, ?_⟩
   filter_upwards [Ioo_mem_nhdsLT ha'.2] with t ht
-  have habs := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (G.flow.base.metric t) x
-  have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
+  have habs := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (G.flow.metric t) x
+  have hdim : Module.finrank ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) = 3 := by
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   rw [hdim] at habs
   have hr := hcurv x hxU t ⟨ht.1.le, ht.2⟩
   change G.flow.scalar t x ≤ _
   have hb : |G.flow.scalar t x| ≤ 9 * G.riemannNorm t x := by
-    simpa only [DifferentialGeometry.PDE.RicciFlow.SolutionOn.scalar_eq,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.scalar,
-      DifferentialGeometry.PDE.RicciFlow.SolutionFamily.rm04, riemannNorm,
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar,
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, riemannNorm,
       DifferentialGeometry.Geometry.Curvature.metricRm04_apply,
       Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using habs
   exact (le_abs_self _).trans (hb.trans (mul_le_mul_of_nonneg_left hr (by norm_num)))
@@ -234,4 +261,4 @@ theorem mem_terminalRegularRegion_iff_frequently_scalar_le
   · rintro ⟨B, hB⟩
     exact G.mem_terminalRegularRegion_of_frequently_scalar_le hq hbound hB
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

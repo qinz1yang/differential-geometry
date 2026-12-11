@@ -1,5 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
+module
 
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Analysis.Convolution
+public import Mathlib.Order.Filter.Tendsto
+public import Mathlib.Probability.Density
+
+public section
 
 noncomputable section
 
@@ -24,14 +32,11 @@ private lemma restrict_mem_Icc_of_abs_le
   exact ⟨hL, hR⟩
 
 omit [NeZero d] in
-private lemma C_nonneg_of_pos {C : ℝ} (hC : 0 < C) : 0 ≤ C := hC.le
-
-omit [NeZero d] in
 theorem tendsto_subseq_of_uniformly_lipschitz_uniformly_bounded
     {K : Set E} (hK_compact : IsCompact K)
     {f : ℕ → E → ℝ}
     (hf_cont : ∀ n, Continuous (f n))
-    {C : ℝ} (hC_pos : 0 < C) (hf_bdd : ∀ n, ∀ x, |f n x| ≤ C)
+    {C : ℝ} (hf_bdd : ∀ n, ∀ x, |f n x| ≤ C)
     {L : ℝ} (hL_pos : 0 ≤ L)
     (hf_lip : ∀ n, LipschitzWith ⟨L, hL_pos⟩ (f n)) :
     ∃ (φ : ℕ → ℕ), StrictMono φ ∧
@@ -39,7 +44,6 @@ theorem tendsto_subseq_of_uniformly_lipschitz_uniformly_bounded
         Continuous fInf ∧
         TendstoUniformlyOn (fun k => f (φ k)) fInf Filter.atTop K := by
   classical
-  have _hC_le : (0 : ℝ) ≤ C := hC_pos.le
   by_cases hK_empty : K = ∅
   · subst hK_empty
     refine ⟨id, strictMono_id, fun _ => 0, continuous_const, ?_⟩

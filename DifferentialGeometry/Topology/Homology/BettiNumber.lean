@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.HomotopyEquivalence
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import DifferentialGeometry.Topology.Homology.HomotopyEquivalence
+
+@[expose] public section
 
 open CategoryTheory AlgebraicTopology
 

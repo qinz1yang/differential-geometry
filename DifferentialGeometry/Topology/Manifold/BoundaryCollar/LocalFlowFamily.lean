@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
+
+public section
 
 open Set Function Topology Manifold
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 

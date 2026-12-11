@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 def fourPointComparison {X : Type*} [MetricSpace X] (κ : ℝ) (s : Set X) : Prop :=
   ∀ x ∈ s, ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, a ≠ x → b ≠ x → c ≠ x →
@@ -47,7 +51,7 @@ theorem fourPointComparison_of_distinct {X : Type*} [MetricSpace X] {κ : ℝ}
     linarith [hbound a b, hbound b a]
   exact h x hx a ha b hb c hc hax hbx hcx hab hbc hca
 
-private theorem cos_add_cos_nonneg_of_sum_le_pi {θ φ : ℝ}
+theorem cos_add_cos_nonneg_of_sum_le_pi {θ φ : ℝ}
     (hθ : θ ∈ Icc 0 Real.pi) (hφ : φ ∈ Icc 0 Real.pi)
     (hsum : θ + φ ≤ Real.pi) : 0 ≤ Real.cos θ + Real.cos φ := by
   have hcos := Real.cos_le_cos_of_nonneg_of_le_pi hφ.1
@@ -105,20 +109,20 @@ theorem quadratic_side_comparison_of_fourPointComparison
   have hparts : dist z a + dist z b = dist a b := by
     rw [dist_comm z a, haz, hzb]
     ring
-  have hstraight : comparisonAngle (dist z a) (dist z b) (dist a b) = Real.pi := by
+  have hstraight : Toponogov.comparisonAngle (dist z a) (dist z b) (dist a b) = Real.pi := by
     rw [← hparts]
-    exact comparisonAngle_add hα hβ
+    exact Toponogov.comparisonAngle_add hα hβ
   have hangles := hs z hz a ha b hb v hv (dist_pos.mp hα).symm
     (dist_pos.mp hβ).symm hvz
   simp only [comparisonAngleNegCurvature_zero] at hangles
   rw [hstraight] at hangles
-  have hsum : 0 ≤ Real.cos (metricComparisonAngle b z v) +
-      Real.cos (metricComparisonAngle v z a) := by
-    apply cos_add_cos_nonneg_of_sum_le_pi (comparisonAngle_mem_Icc _ _ _)
-      (comparisonAngle_mem_Icc _ _ _)
+  have hsum : 0 ≤ Real.cos (Toponogov.metricComparisonAngle b z v) +
+      Real.cos (Toponogov.metricComparisonAngle v z a) := by
+    apply cos_add_cos_nonneg_of_sum_le_pi (Toponogov.comparisonAngle_mem_Icc _ _ _)
+      (Toponogov.comparisonAngle_mem_Icc _ _ _)
     linarith
-  rw [cos_metricComparisonAngle (dist_pos.mp hβ).symm hvz,
-    cos_metricComparisonAngle hvz (dist_pos.mp hα).symm] at hsum
+  rw [Toponogov.cos_metricComparisonAngle (dist_pos.mp hβ).symm hvz,
+    Toponogov.cos_metricComparisonAngle hvz (dist_pos.mp hα).symm] at hsum
   have hweighted := weighted_sq_le_of_cosine_sum hα hβ hh hsum
   apply (mul_le_mul_iff_left₀ hL).mp
   calc
@@ -131,4 +135,29 @@ theorem quadratic_side_comparison_of_fourPointComparison
     _ ≤ (dist z a + dist z b) * dist z v ^ 2 := by linarith
     _ = dist v z ^ 2 * dist a b := by rw [hparts, dist_comm z v]; ring
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+theorem convexOn_sq_sub_sq_dist_of_quadratic_side {X : Type*} [MetricSpace X]
+    {J : Set ℝ} (hJ : Convex ℝ J) {σ : ℝ → X}
+    (hσ : ∀ s ∈ J, ∀ t ∈ J, dist (σ s) (σ t) = |s - t|) (q : X)
+    (hquad : ∀ a ∈ J, ∀ b ∈ J, ∀ z ∈ J, ∀ t ∈ Icc 0 1,
+      dist (σ a) (σ z) = t * dist (σ a) (σ b) →
+      dist (σ z) (σ b) = (1 - t) * dist (σ a) (σ b) →
+      (1 - t) * dist q (σ a) ^ 2 + t * dist q (σ b) ^ 2 -
+        t * (1 - t) * dist (σ a) (σ b) ^ 2 ≤ dist q (σ z) ^ 2) :
+    ConvexOn ℝ J (fun t => t ^ 2 - dist q (σ t) ^ 2) := by
+  refine ⟨hJ, fun x hx y hy a b ha hb hab => ?_⟩
+  have hm : a • x + b • y ∈ J := hJ hx hy ha hb hab
+  simp only [smul_eq_mul] at hm ⊢
+  have ha' : a = 1 - b := by linarith
+  subst ha'
+  have hxm : dist (σ x) (σ ((1 - b) * x + b * y)) = b * dist (σ x) (σ y) := by
+    rw [hσ x hx _ hm, hσ x hx y hy,
+      show x - ((1 - b) * x + b * y) = b * (x - y) by ring, abs_mul, abs_of_nonneg hb]
+  have hmy : dist (σ ((1 - b) * x + b * y)) (σ y) = (1 - b) * dist (σ x) (σ y) := by
+    rw [hσ _ hm y hy, hσ x hx y hy,
+      show (1 - b) * x + b * y - y = (1 - b) * (x - y) by ring, abs_mul,
+      abs_of_nonneg ha]
+  have hk := hquad x hx y hy _ hm b ⟨hb, by linarith⟩ hxm hmy
+  rw [hσ x hx y hy, sq_abs] at hk
+  nlinarith
+
+end DifferentialGeometry.Geometry.Comparison

@@ -3,12 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionOfEdgeCollars
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionOfEdgeCollars
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
+
+public section
 
 open Set Topology
 
@@ -197,7 +199,7 @@ theorem isTube_graphDualCell {A K : Geometry.SimplicialComplex ℝ E3} (hAfin : 
   · intro v hv
     have hS : IsPLSphere 2 (frontier (graphDualCell A K v).space) := by
       obtain ⟨f, hf⟩ := hball v hv
-      rw [← IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier (n := 2) hf]
+      rw [← IsPLHomeomorphOn.image_stdSimplexBoundary (n := 2) hf]
       exact hf.isPLSphere_image_stdSimplexBoundary
     have hsub : ∀ e ∈ K.faces, e.card = 2 → v ∈ e →
         (if he : e ∈ A.faces then (splittingDisk A e he).space else ∅) ⊆
@@ -383,7 +385,7 @@ theorem exists_isTube : ∃ (K : Geometry.SimplicialComplex ℝ E3) (N : Set E3)
   have huK : u ∈ (subcomplexGeneratedBy A {u}).faces :=
     ⟨u, ⟨huA, rfl⟩, subset_rfl, Finset.card_pos.mp (by omega)⟩
   have hopen : ∀ d : Finset (Finset E3), IsFlag (simplexComplex T hT) d → T ∈ d →
-      (d.image fun s => s.centroid ℝ id).centroid ℝ id ∈ openSimplex T := fun d hd hTd =>
+      (d.image fun s => s.centroid ℝ id).centroid ℝ id ∈ Analysis.Convex.openSimplex T := fun d hd hTd =>
     mem_openSimplex_top (simplexComplex T hT)
       (centroid_mem_openSimplex_of_mem_faces (simplexComplex T hT)) hd hTd
       (fun s hs => (hd.mem_faces hs).2)

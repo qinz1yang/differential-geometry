@@ -3,8 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeChain
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
+
+@[expose] public section
 
 open Set
 

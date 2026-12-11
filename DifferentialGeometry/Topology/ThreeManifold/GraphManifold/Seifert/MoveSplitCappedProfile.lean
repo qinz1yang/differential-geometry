@@ -1,23 +1,134 @@
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+module
 
-/-!
-# Profiles of the split sphere
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+public import DifferentialGeometry.Analysis.Calculus.SmoothSign
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile.Defs
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
 
-Lane N2c, tier 1 (real profiles). The split sphere of a split seam is swept, level by level, by
-a meridian profile: the latitude `x₃` of the round sphere goes to the seam height
-`4 √(1 - x₃²) - 2` near the two junction circles `x₃ = ± √3 / 2`, and to a signed host radius
-in between. `smoothSign` is the smooth sign (`-1` below `-1/2`, `1` above `1/2`, odd);
-`hostRadius l r` is the radius at collar height `r` of the round pants circle `l` in its host
-chart (`3 - r/4` for the outer circle, `4 / (2 + r)` after inversion about a hole), and
-`bandHeight l x₃ = smoothSign x₃ · hostRadius l (4 √(1 - x₃²) - 2)`. Its derivative is positive
-on `(-1, 1)` (`hasDerivAt_bandHeight`, `bandHeight_deriv_pos`), so it is strictly increasing
-there and a local diffeomorphism of the line (`isLocalDiffeomorphAt_bandHeight`).
--/
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
+
+public section
 
 set_option autoImplicit false
 
@@ -28,23 +139,7 @@ open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Topology.Manifold
   (isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv)
 
-namespace GC.Seifert.SplitTube
-
-theorem smoothTransition_one_sub (y : ℝ) :
-    Real.smoothTransition (1 - y) = 1 - Real.smoothTransition y := by
-  unfold Real.smoothTransition
-  have hd := (Real.smoothTransition.pos_denom y).ne'
-  rw [sub_sub_cancel, add_comm (expNegInvGlue (1 - y)) (expNegInvGlue y), eq_sub_iff_add_eq,
-    ← add_div, div_eq_one_iff_eq hd]
-  ring
-
-theorem smoothTransition_deriv_nonneg' (y : ℝ) : 0 ≤ deriv Real.smoothTransition y := by
-  rw [(DifferentialGeometry.Topology.smoothTransition_hasDerivAt y).deriv]
-  have h1 := expNegInvGlue.nonneg y
-  have h2 := expNegInvGlue.nonneg (1 - y)
-  positivity
-
-def smoothSign (x : ℝ) : ℝ := 2 * Real.smoothTransition (x + 1 / 2) - 1
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem contDiff_smoothSign : ContDiff ℝ ∞ smoothSign :=
   (contDiff_const.mul (Real.smoothTransition.contDiff.comp
@@ -60,7 +155,7 @@ theorem smoothSign_of_le {x : ℝ} (hx : x ≤ -1 / 2) : smoothSign x = -1 := by
 
 theorem smoothSign_neg (x : ℝ) : smoothSign (-x) = -smoothSign x := by
   have h : -x + 1 / 2 = 1 - (x + 1 / 2) := by ring
-  rw [smoothSign, smoothSign, h, smoothTransition_one_sub]
+  rw [smoothSign, smoothSign, h, Analysis.smoothTransition_one_sub]
   ring
 
 theorem smoothSign_zero : smoothSign 0 = 0 := by
@@ -102,19 +197,6 @@ theorem hasDerivAt_smoothSign (x : ℝ) :
     simp [smoothSign]
   · ring
 
-theorem smoothSign_deriv_nonneg (x : ℝ) : 0 ≤ 2 * deriv Real.smoothTransition (x + 1 / 2) := by
-  have := smoothTransition_deriv_nonneg' (x + 1 / 2)
-  positivity
-
-theorem smoothSign_deriv_pos {x : ℝ} (hx : |x| < 1 / 2) :
-    0 < 2 * deriv Real.smoothTransition (x + 1 / 2) := by
-  rw [abs_lt] at hx
-  have := DifferentialGeometry.Topology.smoothTransition_deriv_pos
-    (show 0 < x + 1 / 2 by linarith) (show x + 1 / 2 < 1 by linarith)
-  positivity
-
-def latRadius (x : ℝ) : ℝ := Real.sqrt (1 - x ^ 2)
-
 theorem latRadius_pos {x : ℝ} (hx : |x| < 1) : 0 < latRadius x := by
   apply Real.sqrt_pos.mpr
   have : x ^ 2 < 1 := by
@@ -153,12 +235,6 @@ theorem contDiffAt_latRadius {x : ℝ} (hx : |x| < 1) : ContDiffAt ℝ ∞ latRa
     rw [latRadius, Real.sqrt_pos] at this
     exact this.ne'
   exact (contDiffAt_const.sub (contDiffAt_id.pow 2)).sqrt h
-
-def seamHeight (x : ℝ) : ℝ := 4 * latRadius x - 2
-
-def hostRadius (l : ℕ) (r : ℝ) : ℝ := if l = 0 then 3 - r / 4 else 4 / (2 + r)
-
-def hostRadiusDeriv (l : ℕ) (r : ℝ) : ℝ := if l = 0 then -(1 / 4) else -4 / (2 + r) ^ 2
 
 theorem hostRadius_pos (l : ℕ) {r : ℝ} (hr : -2 < r) (hr' : r < 12) : 0 < hostRadius l r := by
   unfold hostRadius
@@ -205,12 +281,6 @@ theorem seamHeight_le (x : ℝ) : seamHeight x ≤ 2 := by
   unfold seamHeight
   linarith
 
-def bandHeight (l : ℕ) (x : ℝ) : ℝ := smoothSign x * hostRadius l (seamHeight x)
-
-def bandHeightDeriv (l : ℕ) (x : ℝ) : ℝ :=
-  2 * deriv Real.smoothTransition (x + 1 / 2) * hostRadius l (seamHeight x) +
-    smoothSign x * (hostRadiusDeriv l (seamHeight x) * (4 * (-x / latRadius x)))
-
 theorem hasDerivAt_bandHeight (l : ℕ) {x : ℝ} (hx : |x| < 1) :
     HasDerivAt (bandHeight l) (bandHeightDeriv l x) x := by
   have hs : HasDerivAt seamHeight (4 * (-x / latRadius x)) x := by
@@ -223,7 +293,7 @@ theorem bandHeightDeriv_pos (l : ℕ) {x : ℝ} (hx : |x| < 1) : 0 < bandHeightD
   have hR := hostRadius_pos l (seamHeight_gt hx) (by linarith [seamHeight_le x])
   have hR' := hostRadiusDeriv_neg l (seamHeight_gt hx)
   have hL := latRadius_pos hx
-  have hsd := smoothSign_deriv_nonneg x
+  have hsd := DifferentialGeometry.Analysis.Calculus.smoothSign_deriv_nonneg x
   have hxs := mul_smoothSign_nonneg x
   have e : smoothSign x * (hostRadiusDeriv l (seamHeight x) * (4 * (-x / latRadius x))) =
       (x * smoothSign x) * (-hostRadiusDeriv l (seamHeight x)) * (4 / latRadius x) := by
@@ -235,7 +305,7 @@ theorem bandHeightDeriv_pos (l : ℕ) {x : ℝ} (hx : |x| < 1) : 0 < bandHeightD
     have : 0 < -hostRadiusDeriv l (seamHeight x) := by linarith
     positivity
   by_cases hsmall : |x| < 1 / 2
-  · have := smoothSign_deriv_pos hsmall
+  · have := DifferentialGeometry.Analysis.Calculus.smoothSign_deriv_pos hsmall
     have : 0 < 2 * deriv Real.smoothTransition (x + 1 / 2) * hostRadius l (seamHeight x) :=
       mul_pos this hR
     linarith
@@ -296,10 +366,6 @@ theorem isLocalDiffeomorphAt_bandHeight (l : ℕ) {x : ℝ} (hx : |x| < 1) :
     ext
     simp [A, ContinuousLinearEquiv.unitsEquivAut_apply]
 
-def tubeSlope : ℝ := 1 / 1000
-
-def angleScale (h : ℝ) : ℝ := Real.sqrt (1 + (tubeSlope * h) ^ 2)
-
 theorem angleScale_pos (h : ℝ) : 0 < angleScale h :=
   Real.sqrt_pos.mpr (by positivity)
 
@@ -317,8 +383,6 @@ theorem angleScale_le (h : ℝ) : angleScale h ≤ 1 + (tubeSlope * h) ^ 2 := by
 theorem abs_tubeSlope_mul_lt {h : ℝ} (hh : |h| < 3) : |tubeSlope * h| < 3 / 1000 := by
   rw [abs_mul, tubeSlope, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 1000)]
   linarith
-
-def hostTheta (h : ℝ) : ℝ := Real.pi / 2 + Real.arctan (tubeSlope * h)
 
 theorem cos_hostTheta (h : ℝ) : Real.cos (hostTheta h) = -(tubeSlope * h) / angleScale h := by
   rw [hostTheta, add_comm, Real.cos_add_pi_div_two, Real.sin_arctan, angleScale, neg_div]
@@ -339,10 +403,6 @@ theorem exp_neg_hostTheta (h : ℝ) :
   rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.cos_neg,
     Real.sin_neg, cos_hostTheta, sin_hostTheta]
   apply Complex.ext <;> simp
-
-def stripBump (Y : ℝ) : ℝ := 1 - Real.smoothTransition ((4 * Y ^ 2 - 1) / 3)
-
-def stripWidth (Y : ℝ) : ℝ := Real.sqrt (Y ^ 2 + stripBump Y)
 
 theorem stripBump_nonneg (Y : ℝ) : 0 ≤ stripBump Y := by
   have := Real.smoothTransition.le_one ((4 * Y ^ 2 - 1) / 3)
@@ -396,11 +456,6 @@ theorem contDiff_stripWidth : ContDiff ℝ ∞ stripWidth := by
   exact ((contDiffAt_id.pow 2).add contDiff_stripBump.contDiffAt).sqrt
     (stripWidth_sq_pos Y).ne'
 
-def stripCenter (l : Fin 3) : ℝ := if l.val = 1 then -(1 / 4) else if l.val = 2 then 1 / 4 else 0
-
-def strip (l : Fin 3) (q : ℝ × ℝ) : ℂ :=
-  ⟨-(tubeSlope * q.2) * stripWidth q.1 + stripCenter l * stripBump q.1, q.1⟩
-
 theorem strip_top (l : Fin 3) {R h : ℝ} (hR : angleScale h ≤ R) :
     strip l (R / angleScale h, h) = (R : ℂ) * Complex.exp ((hostTheta h : ℂ) * Complex.I) := by
   have hs := angleScale_pos h
@@ -432,9 +487,6 @@ theorem strip_bot (l : Fin 3) {R h : ℝ} (hR : angleScale h ≤ R) :
   · simp only [strip, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
     ring
 
-def hostChart (l : Fin 3) (w : ℂ) : ℂ :=
-  if l.val = 0 then w else (planarCenter 3 l : ℂ) + w⁻¹
-
 theorem hostChart_collar (l : Fin 3) (t : Circle) {r : ℝ} (hr : -2 < r) :
     hostChart l ((hostRadius l.val r : ℂ) * t) = planarCollarFormula 3 l ((t : ℂ), r) := by
   unfold hostChart hostRadius planarCollarFormula
@@ -454,9 +506,6 @@ theorem hostChart_collar (l : Fin 3) (t : Circle) {r : ℝ} (hr : -2 < r) :
     push_cast
     field_simp
     ring
-
-def pantsInterior : Set ℂ :=
-  {z | ‖z‖ < 3 ∧ 1 / 2 < ‖z - ((3 / 2 : ℝ) : ℂ)‖ ∧ 1 / 2 < ‖z + ((3 / 2 : ℝ) : ℂ)‖}
 
 theorem isOpen_pantsInterior : IsOpen pantsInterior :=
   (isOpen_lt continuous_norm continuous_const).inter
@@ -604,11 +653,11 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
       have : ‖w‖ ^ 2 < 9 := by
         by_cases h1 : 1 ≤ |Y|
         · rw [hfar h1, ← sq_abs]
-          nlinarith [abs_nonneg (bandHeight l.val x)]
+          nlinarith only [hband, abs_nonneg (bandHeight l.val x)]
         · push Not at h1
           rw [hn]
-          nlinarith [sq_abs Y, abs_nonneg Y]
-      nlinarith [norm_nonneg w]
+          nlinarith only [hwre'.1, hwre'.2, h1, sq_abs Y, abs_nonneg Y]
+      nlinarith only [this, norm_nonneg w]
     have hsub : ∀ c : ℝ, |c| = 3 / 2 → 1 / 2 < ‖w - (c : ℂ)‖ := by
       intro c hc
       have h2 : ‖w - (c : ℂ)‖ ^ 2 = (w.re - c) ^ 2 + Y ^ 2 := by
@@ -619,8 +668,8 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
       have h3 : (1 / 2) ^ 2 < ‖w - (c : ℂ)‖ ^ 2 := by
         rw [h2]
         rcases abs_eq (by norm_num : (0 : ℝ) ≤ 3 / 2) |>.mp hc with hc' | hc' <;>
-          rw [hc'] <;> nlinarith [sq_nonneg Y]
-      nlinarith [norm_nonneg (w - (c : ℂ))]
+          rw [hc'] <;> nlinarith only [hwre'.1, hwre'.2, sq_nonneg w.re, sq_nonneg Y]
+      nlinarith only [h3, norm_nonneg (w - (c : ℂ))]
     refine ⟨⟨hnorm, hsub (3 / 2) (by norm_num), ?_⟩, fun h => absurd hl0 h⟩
     have := hsub (-(3 / 2)) (by norm_num)
     simpa [sub_neg_eq_add] using this
@@ -639,7 +688,7 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
     have hY2 : w.re ^ 2 + Y ^ 2 < 4 := by
       by_cases h1 : 1 ≤ |Y|
       · rw [← hn, hfar h1, ← sq_abs]
-        nlinarith [abs_nonneg (bandHeight l.val x)]
+        nlinarith only [hband, abs_nonneg (bandHeight l.val x)]
       · push Not at h1
         have h4 : |stripCenter l * stripBump Y| ≤ 1 / 4 := by
           rw [hcen, abs_mul, abs_neg, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 4),
@@ -652,7 +701,7 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
             (stripCenter l * stripBump Y)
           rw [sub_add_cancel] at h7
           linarith
-        nlinarith [sq_abs w.re, abs_nonneg w.re, sq_abs Y, abs_nonneg Y]
+        nlinarith only [h6, sq_abs w.re, abs_nonneg w.re, h1, sq_abs Y, abs_nonneg Y]
     have hnear : |Y| ≤ 1 / 2 → b + 1 / 4 ≤ |A| * (3 / 2) ∧ -(b + 1 / 4) ≤ |A| * (3 / 2) := by
       intro h1
       have e := strip_re_near l (h := h) h1
@@ -734,4 +783,4 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
       rw [hnsq, show (1 / 2 * ‖w‖) ^ 2 = (1 / 2) ^ 2 * ‖w‖ ^ 2 from mul_pow _ _ _, hn]
       exact hP3
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

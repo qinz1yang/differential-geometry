@@ -1,285 +1,49 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.POUReduction
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
 
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Defs
+public import DifferentialGeometry.Topology.LoopSpace.Loops
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Function
 open scoped Manifold Topology ContDiff ENNReal NNReal Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace WithBoundary
-namespace IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Geometry.Operator.WithBoundary
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceLp : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_add_left
-    (g : SmoothRiemannianMetric I M) (x : M) (v w y : TangentSpace I x) :
-    g.inner x (v + w) y = g.inner x v y + g.inner x w y := by
-  rw [map_add (g.inner x), add_apply]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_add_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v y w : TangentSpace I x) :
-    g.inner x v (y + w) = g.inner x v y + g.inner x v w :=
-  ContinuousLinearMap.map_add (g.inner x v) y w
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_smul_left
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v y : TangentSpace I x) :
-    g.inner x (c • v) y = c * g.inner x v y := by
-  rw [map_smul (g.inner x), smul_apply, smul_eq_mul]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_smul_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) (c : ℝ)
-    (y : TangentSpace I x) :
-    g.inner x v (c • y) = c * g.inner x v y := by
-  rw [ContinuousLinearMap.map_smul, smul_eq_mul]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_zero_left
-    (g : SmoothRiemannianMetric I M) (x : M) (y : TangentSpace I x) :
-    g.inner x (0 : TangentSpace I x) y = 0 := by
-  rw [map_zero, zero_apply]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_neg_left
-    (g : SmoothRiemannianMetric I M) (x : M) (v y : TangentSpace I x) :
-    g.inner x (-v) y = - g.inner x v y := by
-  rw [map_neg, neg_apply]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_neg_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v y : TangentSpace I x) :
-    g.inner x v (-y) = - g.inner x v y := by
-  rw [ContinuousLinearMap.map_neg]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_add_diag
-    (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
-    g.inner x (v + w) (v + w) =
-      g.inner x v v + 2 * g.inner x v w + g.inner x w w := by
-  rw [g_inner_add_left g x v w (v + w),
-    g_inner_add_right g x v v w, g_inner_add_right g x w v w]
-  have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
-  rw [hsymm]; ring
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_smul_add_diag
-    (g : SmoothRiemannianMetric I M) (x : M) (t : ℝ) (v w : TangentSpace I x) :
-    g.inner x (t • v + w) (t • v + w) =
-      t * t * g.inner x v v + 2 * t * g.inner x v w + g.inner x w w := by
-  rw [g_inner_add_left g x (t • v) w (t • v + w),
-    g_inner_add_right g x (t • v) (t • v) w,
-    g_inner_add_right g x w (t • v) w]
-  rw [g_inner_smul_left g x t v (t • v), g_inner_smul_right g x v t v,
-    g_inner_smul_left g x t v w, g_inner_smul_right g x w t v]
-  have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
-  rw [hsymm]; ring
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_cauchy_schwarz
-    (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
-    |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
-  set a := g.inner x v v
-  set b := g.inner x w w
-  set c := g.inner x v w
-  have ha_nn : 0 ≤ a := by
-    rcases eq_or_ne v 0 with hv0 | hv0
-    · simp [a, hv0]
-    · exact (g.pos x v hv0).le
-  have hb_nn : 0 ≤ b := by
-    rcases eq_or_ne w 0 with hw0 | hw0
-    · simp [b, hw0]
-    · exact (g.pos x w hw0).le
-  have hquad : ∀ t : ℝ, 0 ≤ t * t * a + 2 * t * c + b := by
-    intro t
-    have hpos : 0 ≤ g.inner x (t • v + w) (t • v + w) := by
-      rcases eq_or_ne (t • v + w) 0 with hz | hnz
-      · rw [hz, g_inner_zero_left]
-      · exact (g.pos x _ hnz).le
-    have h_expand := g_inner_smul_add_diag g x t v w
-    rw [h_expand] at hpos
-    exact hpos
-  have hCS_sq : c ^ 2 ≤ a * b := by
-    rcases lt_or_eq_of_le ha_nn with ha_pos | ha_zero
-    · have hroot := hquad (-c / a)
-      have ha_ne : a ≠ 0 := ne_of_gt ha_pos
-      have hsimp : -c / a * (-c / a) * a + 2 * (-c / a) * c + b =
-          b - c^2 / a := by field_simp; ring
-      rw [hsimp] at hroot
-      have hcsa : c ^ 2 / a ≤ b := by linarith
-      have h1 : c ^ 2 = a * (c ^ 2 / a) := by field_simp
-      rw [h1]
-      exact mul_le_mul_of_nonneg_left hcsa ha_nn
-    · have ha_eq : a = 0 := ha_zero.symm
-      have hv_zero : v = 0 := by
-        by_contra hne
-        have hpos : 0 < g.inner x v v := g.pos x v hne
-        rw [show g.inner x v v = a from rfl, ha_eq] at hpos
-        exact lt_irrefl 0 hpos
-      have hc_eq : c = 0 := by
-        change g.inner x v w = 0
-        rw [hv_zero]
-        exact g_inner_zero_left g x w
-      rw [hc_eq, ha_eq]; simp
-  have hC : |c| ≤ Real.sqrt (a * b) := by
-    rw [← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_le_sqrt hCS_sq
-  have hsqrt_mul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b :=
-    Real.sqrt_mul ha_nn b
-  rw [hsqrt_mul] at hC
-  exact hC
-
-omit [Module.Finite ℝ E] in
-private lemma g_norm_triangle
-    (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
-    Real.sqrt (g.inner x (v + w) (v + w)) ≤
-      Real.sqrt (g.inner x v v) + Real.sqrt (g.inner x w w) := by
-  set a := g.inner x v v
-  set b := g.inner x w w
-  set c := g.inner x v w
-  have ha_nn : 0 ≤ a := by
-    rcases eq_or_ne v 0 with hv0 | hv0
-    · simp [a, hv0]
-    · exact (g.pos x v hv0).le
-  have hb_nn : 0 ≤ b := by
-    rcases eq_or_ne w 0 with hw0 | hw0
-    · simp [b, hw0]
-    · exact (g.pos x w hw0).le
-  have h_expand := g_inner_add_diag g x v w
-  rw [h_expand]
-  have hCS : |c| ≤ Real.sqrt a * Real.sqrt b :=
-    g_inner_cauchy_schwarz g x v w
-  have hc_le : c ≤ Real.sqrt a * Real.sqrt b :=
-    (le_abs_self c).trans hCS
-  have h_le_sq : a + 2 * c + b ≤ (Real.sqrt a + Real.sqrt b) ^ 2 := by
-    have h_sq_expand : (Real.sqrt a + Real.sqrt b) ^ 2 =
-        a + 2 * (Real.sqrt a * Real.sqrt b) + b := by
-      have ha_sq : Real.sqrt a ^ 2 = a := Real.sq_sqrt ha_nn
-      have hb_sq : Real.sqrt b ^ 2 = b := Real.sq_sqrt hb_nn
-      nlinarith [ha_sq, hb_sq]
-    rw [h_sq_expand]
-    linarith
-  have h_nn : 0 ≤ Real.sqrt a + Real.sqrt b :=
-    add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  have h_sqrt_le := Real.sqrt_le_sqrt h_le_sq
-  rw [show Real.sqrt ((Real.sqrt a + Real.sqrt b) ^ 2) = Real.sqrt a + Real.sqrt b
-      from Real.sqrt_sq h_nn] at h_sqrt_le
-  exact h_sqrt_le
-
-omit [Module.Finite ℝ E] in
-private lemma g_norm_const_smul
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
-    Real.sqrt (g.inner x (c • v) (c • v)) =
-      |c| * Real.sqrt (g.inner x v v) := by
-  rw [g_inner_smul_left g x c v (c • v), g_inner_smul_right g x v c v]
-  rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
-  rw [Real.sqrt_mul (sq_nonneg c)]
-  rw [Real.sqrt_sq_eq_abs]
-
-omit [Module.Finite ℝ E] in
-private lemma g_norm_neg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    Real.sqrt (g.inner x (-v) (-v)) = Real.sqrt (g.inner x v v) := by
-  rw [g_inner_neg_left g x v (-v), g_inner_neg_right g x v v]
-  simp
-
-omit [Module.Finite ℝ E] in
-private lemma continuous_g_inner_smooth_sections
-    (g : SmoothRiemannianMetric I M)
-    (G X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Continuous (fun b : M => g.inner b (G b) (X b)) :=
-  TangentBundle.continuous_g_inner_of_smooth_sections (I := I) (M := M) g G X
-
-omit [Module.Finite ℝ E] in
-private lemma continuous_g_norm_smooth_section
-    (g : SmoothRiemannianMetric I M)
-    (G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Continuous (fun b : M => Real.sqrt (g.inner b (G b) (G b))) :=
-  Real.continuous_sqrt.comp (continuous_g_inner_smooth_sections g G G)
-
-private lemma exists_bound_continuous_compactSpace
-    [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
-    ∃ C : ℝ, ∀ x : M, |f x| ≤ C := by
-  by_cases hM : Nonempty M
-  · have hrange : IsCompact (Set.range f) := isCompact_range hf
-    obtain ⟨C₁, hC₁⟩ := hrange.bddAbove
-    have hrange_neg : IsCompact (Set.range (-f)) := isCompact_range hf.neg
-    obtain ⟨C₂, hC₂⟩ := hrange_neg.bddAbove
-    refine ⟨max C₁ C₂, ?_⟩
-    intro x
-    rw [abs_le]
-    refine ⟨?_, ?_⟩
-    · have : -f x ≤ C₂ := hC₂ ⟨x, rfl⟩
-      linarith [le_max_right C₁ C₂]
-    · have : f x ≤ C₁ := hC₁ ⟨x, rfl⟩
-      linarith [le_max_left C₁ C₂]
-  · refine ⟨0, ?_⟩
-    intro x
-    exact (hM ⟨x⟩).elim
-
-private lemma continuous_memLp_of_compactSpace
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (p : ℝ≥0∞)
-    {f : M → ℝ} (hf : Continuous f) :
-    MemLp f p (riemannianVolumeMeasure I M g) := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  have hmeas : AEStronglyMeasurable f (riemannianVolumeMeasure I M g) :=
-    hf.aestronglyMeasurable
-  obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace hf
-  exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
-
-private lemma continuous_integrable_of_compactSpace
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : Continuous f) :
-    Integrable f (riemannianVolumeMeasure I M g) := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  have h_one : MemLp f 1 (riemannianVolumeMeasure I M g) :=
-    continuous_memLp_of_compactSpace g 1 hf
-  exact memLp_one_iff_integrable.mp h_one
 
 def HasWeakRiemannianGradLpWithBoundary
     [T2Space M] [SigmaCompactSpace M]
@@ -344,7 +108,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.zero
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (Y x) = 0
-      exact g_inner_zero_left g x (Y x)
+      exact Intrinsic.Lp.inner_zero_left g x (Y x)
     rw [hcongr]
     exact aestronglyMeasurable_const
   · intro X _ _
@@ -353,7 +117,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.zero
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (X x) = 0
-      exact g_inner_zero_left g x (X x)
+      exact Intrinsic.Lp.inner_zero_left g x (X x)
     rw [h_LHS]
     rw [show (fun x : M => (0 : ℝ) * divergenceGWithBoundary (I := I) g X x) =
         (fun _ : M => (0 : ℝ)) from by funext x; simp]
@@ -371,7 +135,7 @@ theorem MemW1pIntrinsicLpWithBoundary.zero
       (fun _ : M => (0 : ℝ)) := by
     funext x
     change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-    rw [g_inner_zero_left g x (0 : TangentSpace I x)]
+    rw [Intrinsic.Lp.inner_zero_left g x (0 : TangentSpace I x)]
     exact Real.sqrt_zero
   rw [hcongr]
   exact MemLp.zero
@@ -388,7 +152,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (Y x) = 0
-      exact g_inner_zero_left g x (Y x)
+      exact Intrinsic.Lp.inner_zero_left g x (Y x)
     rw [hcongr]
     exact aestronglyMeasurable_const
   · intro X hX hX_int
@@ -397,7 +161,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (X x) = 0
-      exact g_inner_zero_left g x (X x)
+      exact Intrinsic.Lp.inner_zero_left g x (X x)
     rw [h_LHS]
     rw [integral_zero]
     have hX' : HasCompactSupport (X : ∀ x, TangentSpace I x) := hX
@@ -424,13 +188,13 @@ theorem MemW1pIntrinsicLp_withBoundary_const
       (I := I) (M := M) g
   refine ⟨?_, (fun _ : M => (0 : E)),
     HasWeakRiemannianGradLpWithBoundary.const (I := I) (M := M) g c, ?_⟩
-  · exact continuous_memLp_of_compactSpace g p continuous_const
+  · exact Intrinsic.continuous_memLp_of_compactSpace g p continuous_const
   · have hcongr : (fun x : M => Real.sqrt
         (g.inner x ((fun _ : M => (0 : E)) x) ((fun _ : M => (0 : E)) x))) =
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-      rw [g_inner_zero_left g x (0 : TangentSpace I x)]
+      rw [Intrinsic.Lp.inner_zero_left g x (0 : TangentSpace I x)]
       exact Real.sqrt_zero
     rw [hcongr]
     exact MemLp.zero
@@ -459,7 +223,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
         (fun x : M => g.inner x (G x) (Y x) +
           g.inner x (G' x) (Y x)) := by
       funext x
-      exact g_inner_add_left g x (G x) (G' x) (Y x)
+      exact Intrinsic.Lp.inner_add_left g x (G x) (G' x) (Y x)
     rw [hcongr]
     exact (h₁.1 Y).add (h₂.1 Y)
   · intro X hX hX_int
@@ -467,17 +231,17 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
         g.inner x ((fun y : M => G y + G' y) x) (X x) =
           g.inner x (G x) (X x) + g.inner x (G' x) (X x) := by
       intro x
-      exact g_inner_add_left g x (G x) (G' x) (X x)
+      exact Intrinsic.Lp.inner_add_left g x (G x) (G' x) (X x)
     rw [integral_congr_ae (Filter.Eventually.of_forall hpt)]
     have hX_norm_cont : Continuous (fun x : M =>
         Real.sqrt (g.inner x (X x) (X x))) :=
-      continuous_g_norm_smooth_section g X
-    obtain ⟨C_X, hC_X⟩ := exists_bound_continuous_compactSpace hX_norm_cont
+      Intrinsic.continuous_sqrt_inner_smooth_section g X
+    obtain ⟨C_X, hC_X⟩ := Intrinsic.exists_bound_continuous_compactSpace hX_norm_cont
     have h_bound_aux : ∀ (W : M → E), ∀ x : M,
         |g.inner x (W x) (X x)| ≤
           C_X * Real.sqrt (g.inner x (W x) (W x)) := by
       intro W x
-      have hCS := g_inner_cauchy_schwarz g x (W x) (X x)
+      have hCS := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x (W x) (X x)
       have hX_bd : Real.sqrt (g.inner x (X x) (X x)) ≤ C_X := by
         have h := hC_X x
         have hnn : 0 ≤ Real.sqrt (g.inner x (X x) (X x)) := Real.sqrt_nonneg _
@@ -555,7 +319,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
         hu.mono_exponent hp
       have hu_int : Integrable u (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hu_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hu_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x
@@ -567,7 +331,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
         hv.mono_exponent hp
       have hv_int : Integrable v (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hv_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hv_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x
@@ -604,7 +368,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const_smul
         g.inner x ((fun y : M => c • G y) x) (Y x)) =
         (fun x : M => c * g.inner x (G x) (Y x)) := by
       funext x
-      exact g_inner_smul_left g x c (G x) (Y x)
+      exact Intrinsic.Lp.inner_smul_left g x c (G x) (Y x)
     rw [hcongr]
     exact (h.1 Y).const_mul c
   · intro X hX hX_int
@@ -612,7 +376,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const_smul
         g.inner x ((fun y : M => c • G y) x) (X x) =
           c * g.inner x (G x) (X x) := by
       intro x
-      exact g_inner_smul_left g x c (G x) (X x)
+      exact Intrinsic.Lp.inner_smul_left g x c (G x) (X x)
     rw [integral_congr_ae (Filter.Eventually.of_forall hpt)]
     rw [integral_const_mul c]
     rw [h.pairing_eq X hX hX_int]
@@ -649,7 +413,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const_smul
         hu.mono_exponent hp
       have hu_int : Integrable u (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hu_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hu_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x
@@ -677,7 +441,7 @@ theorem MemW1pIntrinsicLpWithBoundary.const_smul
           ((fun y : M => c • G y) x))) =
         (fun x : M => |c| * Real.sqrt (g.inner x (G x) (G x))) := by
       funext x
-      exact g_norm_const_smul g x c (G x)
+      exact sqrt_metric_smul_tangent g x c (G x)
     rw [hcongr]
     exact hG_p.const_mul (|c|)
 
@@ -762,7 +526,7 @@ theorem w1pNormIntrinsicLp_withBoundary_zero
           (fun _ : M => (0 : ℝ)) := by
         funext x
         change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-        rw [g_inner_zero_left g x (0 : TangentSpace I x)]
+        rw [Intrinsic.Lp.inner_zero_left g x (0 : TangentSpace I x)]
         exact Real.sqrt_zero
       rw [hcongr]
       exact eLpNorm_zero
@@ -771,10 +535,10 @@ theorem w1pNormIntrinsicLp_withBoundary_zero
     exact iInf_le_of_le (fun _ : M => (0 : E)) (iInf_le _ hzero_grad)
   · exact zero_le
 
-end IntrinsicLp
-end WithBoundary
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic
 
 end

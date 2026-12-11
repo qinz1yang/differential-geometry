@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
+module
 
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,11 +13,10 @@ open scoped Manifold Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -95,12 +97,12 @@ theorem moserLocalizedMass_le_toReal_mul_evolvingMoserLocalizedMass
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ s₀ : ℝ} (haτ : a < τ) (hτt₁ : τ ≤ t₁)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    {p₀ a τ t₁ : ℝ} (haτ : a < τ) (hτt₁ : τ ≤ t₁)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (C : ℝ≥0∞) (hC : C ≠ ⊤)
     (k : ℕ)
     (hvolume : ∀ t ∈ Icc (moserTimeLevel a τ k) t₁,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         C • riemannianMeasureFamily (I := I) (M := M) g t) :
     moserLocalizedMass (I := I) (M := M) n rho u p₀ a τ t₁ k ≤
       C.toReal * evolvingMoserLocalizedMass
@@ -109,13 +111,13 @@ theorem moserLocalizedMass_le_toReal_mul_evolvingMoserLocalizedMass
   let p := parabolicMoserExponent n p₀ k
   let fixed : ℝ → ℝ := fun t =>
     ∫ x, (spatialMoserCutoff rho (2 * k)).toFun x ^ 2 * u t x ^ p
-      ∂(riemannianVolumeMeasure (I := I) (M := M) q)
+      ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q)
   let moving : ℝ → ℝ := fun t =>
     ∫ x, (spatialMoserCutoff rho (2 * k)).toFun x ^ 2 * u t x ^ p
       ∂(riemannianMeasureFamily (I := I) (M := M) g t)
   let : IsFiniteMeasure
-      (riemannianVolumeMeasure (I := I) (M := M) q) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q) :=
+    Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) q
   have hlower : lower ≤ t₁ :=
     (moserTimeLevel_lt haτ k).le.trans hτt₁
@@ -125,9 +127,9 @@ theorem moserLocalizedMass_le_toReal_mul_evolvingMoserLocalizedMass
       continuous_snd).pow 2 |>.mul
         (hu.continuous.rpow_const (fun z => Or.inl (hpos z.1 z.2).ne'))
   have hfixed_cont : ContinuousOn fixed (Icc lower t₁) := by
-    have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
+    have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.integral_contOn_compact
       (K := Icc lower t₁)
-      (riemannianVolumeMeasure (I := I) (M := M) q)
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q)
       (fun t x => (spatialMoserCutoff rho (2 * k)).toFun x ^ 2 * u t x ^ p)
       isCompact_Icc hintegrand.continuousOn
     simpa only [fixed] using h
@@ -148,7 +150,7 @@ theorem moserLocalizedMass_le_toReal_mul_evolvingMoserLocalizedMass
     let μ := riemannianMeasureFamily (I := I) (M := M) g t
     let : IsFiniteMeasure μ := by
       dsimp only [μ, riemannianMeasureFamily]
-      exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
         (I := I) (M := M) (g t)
     let : IsFiniteMeasure (C • μ) := μ.smul_finite hC
     let f : M → ℝ := fun x =>
@@ -182,13 +184,13 @@ theorem evolvingMoserLocalizedMass_le_toReal_mul_moserLocalizedMass
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ s₀ : ℝ} (haτ : a < τ) (hτt₁ : τ ≤ t₁)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    {p₀ a τ t₁ : ℝ} (haτ : a < τ) (hτt₁ : τ ≤ t₁)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (C : ℝ≥0∞) (hC : C ≠ ⊤)
     (k : ℕ)
     (hvolume : ∀ t ∈ Icc (moserTimeLevel a τ k) t₁,
       riemannianMeasureFamily (I := I) (M := M) g t ≤
-        C • riemannianVolumeMeasure (I := I) (M := M) q) :
+        C • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q) :
     evolvingMoserLocalizedMass
         (I := I) (M := M) n g rho u p₀ a τ t₁ k ≤
       C.toReal * moserLocalizedMass
@@ -197,13 +199,13 @@ theorem evolvingMoserLocalizedMass_le_toReal_mul_moserLocalizedMass
   let p := parabolicMoserExponent n p₀ k
   let fixed : ℝ → ℝ := fun t =>
     ∫ x, (spatialMoserCutoff rho (2 * k)).toFun x ^ 2 * u t x ^ p
-      ∂(riemannianVolumeMeasure (I := I) (M := M) q)
+      ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q)
   let moving : ℝ → ℝ := fun t =>
     ∫ x, (spatialMoserCutoff rho (2 * k)).toFun x ^ 2 * u t x ^ p
       ∂(riemannianMeasureFamily (I := I) (M := M) g t)
   let : IsFiniteMeasure
-      (riemannianVolumeMeasure (I := I) (M := M) q) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q) :=
+    Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) q
   have hlower : lower ≤ t₁ :=
     (moserTimeLevel_lt haτ k).le.trans hτt₁
@@ -213,9 +215,9 @@ theorem evolvingMoserLocalizedMass_le_toReal_mul_moserLocalizedMass
       continuous_snd).pow 2 |>.mul
         (hu.continuous.rpow_const (fun z => Or.inl (hpos z.1 z.2).ne'))
   have hfixed_cont : ContinuousOn fixed (Icc lower t₁) := by
-    have h := DifferentialGeometry.Integral.Measure.integral_contOn_compact
+    have h := DifferentialGeometry.Analysis.Integration.Measure.Parametric.integral_contOn_compact
       (K := Icc lower t₁)
-      (riemannianVolumeMeasure (I := I) (M := M) q)
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q)
       (fun t x => (spatialMoserCutoff rho (2 * k)).toFun x ^ 2 * u t x ^ p)
       isCompact_Icc hintegrand.continuousOn
     simpa only [fixed] using h
@@ -233,7 +235,7 @@ theorem evolvingMoserLocalizedMass_le_toReal_mul_moserLocalizedMass
     simpa [uIcc_of_le hlower] using hmoving_cont
   have hpoint : ∀ t ∈ Icc lower t₁, moving t ≤ C.toReal * fixed t := by
     intro t ht
-    let μ := riemannianVolumeMeasure (I := I) (M := M) q
+    let μ := Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q
     let : IsFiniteMeasure (C • μ) := μ.smul_finite hC
     let f : M → ℝ := fun x =>
       (spatialMoserCutoff rho (2 * k)).toFun x ^ 2 * u t x ^ p
@@ -266,8 +268,8 @@ theorem evolvingMoserLocalizedMass_succ_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ s₀ : ℝ} (haτ : a < τ) (hτt₁ : τ ≤ t₁)
-    (hg : MetricFamilyRegularAt (I := I) g s₀) (k : ℕ) :
+    {p₀ a τ t₁ : ℝ} (haτ : a < τ) (hτt₁ : τ ≤ t₁)
+    (hg : MetricFamilyRegularAt (I := I) g) (k : ℕ) :
     evolvingMoserLocalizedMass
         (I := I) (M := M) n g rho u p₀ a τ t₁ (k + 1) ≤
       ∫ t in moserTimeLevel a τ (k + 1)..t₁,
@@ -331,7 +333,7 @@ theorem evolvingMoserLocalizedMass_succ_le
     let : IsFiniteMeasure
         (riemannianMeasureFamily (I := I) (M := M) g t) := by
       dsimp only [riemannianMeasureFamily]
-      exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
         (I := I) (M := M) (g t)
     have hu_slice : Continuous (u t) :=
       hu.continuous.comp (continuous_const.prodMk continuous_id)
@@ -376,15 +378,15 @@ theorem evolvingMoserLocalizedMass_succ_le_of_subsolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ B C G s₀ : ℝ}
+    {p₀ a τ t₁ B C G : ℝ}
     (hp₀ : 2 ≤ p₀) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -434,7 +436,12 @@ theorem evolvingMoserLocalizedMass_succ_le_of_subsolution
   have hL : 0 ≤ L := evolvingMoserLocalizedMass_nonneg
     (I := I) (M := M) n g rho u haτ hτt₁
       (fun t x => (hpos t x).le) k
-  have hD : 0 ≤ D := moserTimeDerivativeCost_nonneg haτ k
+  have hD : 0 ≤ D :=
+    mul_nonneg
+      (div_nonneg
+        (mul_nonneg (by norm_num) timeCutoffDerivConstant_nonneg)
+        (sub_pos.mpr haτ).le)
+      (pow_nonneg (by norm_num) k)
   have hK : 0 ≤ K := by
     exact mul_nonneg hG (pow_nonneg (by norm_num) _)
   have hbridge := evolvingMoserLocalizedMass_succ_le
@@ -518,7 +525,12 @@ theorem evolvingMoserStepCoefficient_nonneg
   exact add_nonneg
     (mul_nonneg hduration
       (add_nonneg
-        (add_nonneg (moserTimeDerivativeCost_nonneg haτ k)
+        (add_nonneg
+          (mul_nonneg
+            (div_nonneg
+              (mul_nonneg (by norm_num) timeCutoffDerivConstant_nonneg)
+              (sub_pos.mpr haτ).le)
+            (pow_nonneg (by norm_num) k))
           (mul_nonneg (by norm_num)
             (mul_nonneg hG (pow_nonneg (by norm_num) _))))
         (mul_nonneg (by norm_num) hB)))
@@ -603,15 +615,15 @@ theorem evolvingMoserLocalizedMass_succ_le_majorant
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ B C G s₀ : ℝ}
+    {p₀ a τ t₁ B C G : ℝ}
     (hp₀ : 2 ≤ p₀) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -684,15 +696,15 @@ theorem evolvingMoserNormalizedMass_succ_le_of_subsolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ B C G s₀ : ℝ}
+    {p₀ a τ t₁ B C G : ℝ}
     (hp₀ : 2 ≤ p₀) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -756,15 +768,15 @@ theorem evolvingMoserNormalizedMass_le_of_subsolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ B C G s₀ : ℝ}
+    {p₀ a τ t₁ B C G : ℝ}
     (hp₀ : 2 ≤ p₀) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -840,15 +852,15 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ B C G s₀ : ℝ}
+    {p₀ a τ t₁ B C G : ℝ}
     (hp₀ : 2 ≤ p₀) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -868,32 +880,32 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
           (spatialMoserCutoff rho (2 * k)).toFun x ^ 2)
     (V : ℝ≥0∞) (hV : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a t₁,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         V • riemannianMeasureFamily (I := I) (M := M) g t) :
     ∀ t ∈ Ioo τ t₁, ∀ x : M, 1 < rho.toFun x →
       u t x ≤ max 1 V.toReal *
         evolvingMoserLocalBound
           (I := I) (M := M) (Module.finrank ℝ E) g rho u
             C G B p₀ a τ t₁ := by
-  let n := Module.finrank ℝ E
+  let n : ℕ := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
     exact_mod_cast (by linarith : 0 < (n : ℝ))
-  let μ := riemannianVolumeMeasure (I := I) (M := M) q
-  let ν := (volume : Measure ℝ).prod μ
+  let μ : Measure M := Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q
+  let ν : Measure (ℝ × M) := (volume : Measure ℝ).prod μ
   let W : Set M := {x | 1 < rho.toFun x}
   let U : Set (ℝ × M) := Ioo τ t₁ ×ˢ W
-  let localBound := evolvingMoserLocalBound
+  let localBound : ℝ := evolvingMoserLocalBound
     (I := I) (M := M) n g rho u C G B p₀ a τ t₁
-  let volumeFactor := max 1 V.toReal
-  let bound := volumeFactor * localBound
+  let volumeFactor : ℝ := max 1 V.toReal
+  let bound : ℝ := volumeFactor * localBound
   let : IsFiniteMeasure μ := by
     dsimp only [μ]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) q
   let : μ.IsOpenPosMeasure := by
     dsimp only [μ]
-    exact riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) q
+    exact Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) q
   let : ν.IsOpenPosMeasure := by
     dsimp only [ν]
     infer_instance
@@ -914,6 +926,7 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
             (fun t x => (hpos t x).le) 0) _)
   have hbound_nonneg : 0 ≤ bound :=
     mul_nonneg (zero_le_one.trans hvolumeFactor) hlocalBound
+  have hucont : Continuous (fun z : ℝ × M => u z.1 z.2) := hu.continuous
   have hintegrable : ∀ k,
       Integrable
         (fun z : ℝ × M => u z.1 z.2 ^ parabolicMoserExponent n p₀ k)
@@ -922,7 +935,7 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
     let f : ℝ × M → ℝ := fun z =>
       u z.1 z.2 ^ parabolicMoserExponent n p₀ k
     have hf : Continuous f :=
-      hu.continuous.rpow_const (fun z => Or.inl (hpos z.1 z.2).ne')
+      hucont.rpow_const (fun z => Or.inl (hpos z.1 z.2).ne')
     have hcompact : IsCompact (Icc τ t₁ ×ˢ (Set.univ : Set M)) :=
       isCompact_Icc.prod isCompact_univ
     have hcompact_integrable : IntegrableOn f
@@ -934,8 +947,8 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
       (∫ z, u z.1 z.2 ^ parabolicMoserExponent n p₀ k ∂ν.restrict U) ≤
         bound ^ parabolicMoserExponent n p₀ k := by
     intro k
-    let p := parabolicMoserExponent n p₀ k
-    let L := evolvingMoserLocalizedMass
+    let p : ℝ := parabolicMoserExponent n p₀ k
+    let L : ℝ := evolvingMoserLocalizedMass
       (I := I) (M := M) n g rho u p₀ a τ t₁ k
     have hp : 0 < p := parabolicMoserExponent_pos n hp₀pos k
     have hp_one : 1 ≤ p := one_le_two.trans (by
@@ -952,20 +965,23 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
     have hL : 0 ≤ L := evolvingMoserLocalizedMass_nonneg
       (I := I) (M := M) n g rho u haτ hτt₁
         (fun t x => (hpos t x).le) k
-    have hintegral_fixed := integral_rpow_le_moserLocalizedMass
+    have hintegral_fixed : (∫ z, u z.1 z.2 ^ p ∂ν.restrict U) ≤
+        moserLocalizedMass (I := I) (M := M) n rho u p₀ a τ t₁ k :=
+      integral_rpow_le_moserLocalizedMass
       (I := I) (M := M) n rho u hu hpos
         (p₀ := p₀) haτ hτt₁ k
-    have hmass_compare := moserLocalizedMass_le_toReal_mul_evolvingMoserLocalizedMass
+    have hmass_compare :
+        moserLocalizedMass (I := I) (M := M) n rho u p₀ a τ t₁ k ≤
+          V.toReal * L :=
+      moserLocalizedMass_le_toReal_mul_evolvingMoserLocalizedMass
       (I := I) (M := M) n g rho u hu hpos
         (p₀ := p₀) haτ hτt₁ hg V hV k
       (fun t ht => hvolume t
         ⟨(moserTimeLevel_le haτ k).trans ht.1, ht.2⟩)
-    have hnormalized := evolvingMoserNormalizedMass_le_of_subsolution
-      (I := I) (M := M) g hdim rho u hu hpos hp₀ haτ hτt₁
-        hB hC hG hg hgram hSobolev hpde htrace hgradient k
-    have hroot : L ^ (1 / p) ≤ localBound := by
-      change L ^ (1 / p) ≤ localBound at hnormalized
-      exact hnormalized
+    have hroot : L ^ (1 / p) ≤ localBound :=
+      evolvingMoserNormalizedMass_le_of_subsolution
+        (I := I) (M := M) g hdim rho u hu hpos hp₀ haτ hτt₁
+          hB hC hG hg hgram hSobolev hpde htrace hgradient k
     have hLbound : L ≤ localBound ^ p := by
       calc
         L = L ^ (1 : ℝ) := (Real.rpow_one L).symm
@@ -987,12 +1003,12 @@ theorem evolving_local_boundedness_of_subsolution_of_volume_le
           rw [Real.mul_rpow (zero_le_one.trans hvolumeFactor) hlocalBound]
         _ = bound ^ p := rfl
     exact hintegral_fixed.trans (hmass_compare.trans hscaled)
-  have hpoint :=
+  have hpoint : ∀ z ∈ U, u z.1 z.2 ≤ bound :=
     DifferentialGeometry.Analysis.Integration.le_on_open_of_integral_rpow_le
       (μ := ν) (U := U) hU hbound_nonneg
       (parabolicMoserExponent_pos n hp₀pos)
       (parabolicMoserExponent_tendsto_atTop n hp₀pos)
-      hu.continuous.continuousOn (fun z => (hpos z.1 z.2).le)
+      hucont.continuousOn (fun z => (hpos z.1 z.2).le)
       hintegrable hintegral
   intro t ht x hx
   simpa only [bound, volumeFactor, localBound, n] using
@@ -1007,15 +1023,15 @@ theorem evolving_local_boundedness_of_subsolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ B C G s₀ : ℝ}
+    {p₀ a τ t₁ B C G : ℝ}
     (hp₀ : 2 ≤ p₀) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1037,7 +1053,7 @@ theorem evolving_local_boundedness_of_subsolution
       u t x ≤ A * evolvingMoserLocalBound
         (I := I) (M := M) (Module.finrank ℝ E) g rho u
           C G B p₀ a τ t₁ := by
-  obtain ⟨V, _hVzero, hVtop, hvolume⟩ := volume_uniform_equiv
+  obtain ⟨V, _hVzero, hVtop, hvolume⟩ := Integration.Measure.Riemannian.volume_uniform_equiv
     (I := I) (M := M) q g isCompact_Icc (fun x₀ i j =>
       (hgram x₀ i j).continuousOn.mono
         (Set.prod_mono (Set.subset_univ (Icc a t₁)) Set.Subset.rfl))
@@ -1057,15 +1073,15 @@ theorem evolving_reciprocal_local_boundedness_of_supersolution_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ B C G s₀ : ℝ}
+    {p₀ a τ t₁ B C G : ℝ}
     (hp₀ : 2 ≤ p₀) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1085,7 +1101,7 @@ theorem evolving_reciprocal_local_boundedness_of_supersolution_of_volume_le
           (spatialMoserCutoff rho (2 * k)).toFun x ^ 2)
     (V : ℝ≥0∞) (hV : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a t₁,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         V • riemannianMeasureFamily (I := I) (M := M) g t) :
     ∀ t ∈ Ioo τ t₁, ∀ x : M, 1 < rho.toFun x →
       (u t x)⁻¹ ≤ max 1 V.toReal *
@@ -1123,15 +1139,15 @@ theorem evolving_reciprocal_local_boundedness_of_supersolution
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p₀ a τ t₁ B C G s₀ : ℝ}
+    {p₀ a τ t₁ B C G : ℝ}
     (hp₀ : 2 ≤ p₀) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1185,15 +1201,15 @@ theorem evolving_reciprocal_local_boundedness_of_supersolution_rpow_of_volume_le
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p a τ t₁ B C G s₀ : ℝ}
+    {p a τ t₁ B C G : ℝ}
     (hp : 0 < p) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1213,7 +1229,7 @@ theorem evolving_reciprocal_local_boundedness_of_supersolution_rpow_of_volume_le
           (spatialMoserCutoff rho (2 * k)).toFun x ^ 2)
     (V : ℝ≥0∞) (hV : V ≠ ⊤)
     (hvolume : ∀ t ∈ Icc a t₁,
-      riemannianVolumeMeasure (I := I) (M := M) q ≤
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) q ≤
         V • riemannianMeasureFamily (I := I) (M := M) g t) :
     let v : ℝ → M → ℝ := fun t x => u t x ^ (-p / 2)
     let F := max 1 V.toReal *
@@ -1289,15 +1305,15 @@ theorem evolving_reciprocal_local_boundedness_of_supersolution_rpow
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun z : ℝ × M => u z.1 z.2))
     (hpos : ∀ t x, 0 < u t x)
-    {p a τ t₁ B C G s₀ : ℝ}
+    {p a τ t₁ B C G : ℝ}
     (hp : 0 < p) (haτ : a < τ) (hτt₁ : τ ≤ t₁)
     (hB : 0 ≤ B) (hC : 0 ≤ C) (hG : 0 ≤ G)
-    (hg : MetricFamilyRegularAt (I := I) g s₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun z : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g z.1) x₀ z.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)
@@ -1323,7 +1339,7 @@ theorem evolving_reciprocal_local_boundedness_of_supersolution_rpow
             (evolvingMoserLocalizedMass
               (I := I) (M := M) (Module.finrank ℝ E) g rho
                 (fun s y => u s y ^ (-p / 2)) 2 a τ t₁ 0) ^ (1 / p) := by
-  obtain ⟨V, _hVzero, hVtop, hvolume⟩ := volume_uniform_equiv
+  obtain ⟨V, _hVzero, hVtop, hvolume⟩ := Integration.Measure.Riemannian.volume_uniform_equiv
     (I := I) (M := M) q g isCompact_Icc (fun x₀ i j =>
       (hgram x₀ i j).continuousOn.mono
         (Set.prod_mono (Set.subset_univ (Icc a t₁)) Set.Subset.rfl))

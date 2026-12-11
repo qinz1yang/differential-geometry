@@ -3,9 +3,23 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.SurfaceChartSmoothing
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.SurfaceChartSmoothing
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 open Set Metric Filter Topology Manifold
 open scoped ContDiff Manifold
@@ -81,7 +95,7 @@ theorem exists_smooth_at_in_chart (h : M ≃ₜ N)
       exact (hceq (a y)).symm
   refine ⟨K, hK, hKU, g, hgout, hgx, hg, ?_⟩
   intro y hy hhy
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hhy
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hhy
   filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hy] with z hz
   exact hgout hz
 

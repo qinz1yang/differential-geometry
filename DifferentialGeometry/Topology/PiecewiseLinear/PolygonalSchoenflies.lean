@@ -3,15 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+public import DifferentialGeometry.Topology.PlanarJordan.Regions
+public import DifferentialGeometry.Topology.PlanarJordan.CutPair
+
+@[expose] public section
 
 open Set Topology
 
@@ -19,7 +20,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem convex_openSimplex (s : Finset E) : Convex ℝ (openSimplex s) := by
+theorem convex_openSimplex (s : Finset E) : Convex ℝ (Analysis.Convex.openSimplex s) := by
   rintro x ⟨u, hu, hu₁, hux⟩ y ⟨v, hv, hv₁, hvy⟩ a b ha hb hab
   refine ⟨fun w => a * u w + b * v w, ?_, ?_, ?_⟩
   · intro w hw
@@ -48,16 +49,16 @@ theorem convexHull_subset_closure_of_mem_openSimplex_of_frontier_subset_subcompl
     (K L : Geometry.SimplicialComplex ℝ E) (hLK : L.faces ⊆ K.faces) {U : Set E}
     (hU : IsOpen U) (hL : frontier U ⊆ L.space) (hUL : Disjoint U L.space)
     {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hxs : x ∈ openSimplex s) (hxU : x ∈ U) :
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxU : x ∈ U) :
     convexHull ℝ (s : Set E) ⊆ closure U := by
-  have havoid : Disjoint (openSimplex s) (frontier U) := by
+  have havoid : Disjoint (Analysis.Convex.openSimplex s) (frontier U) := by
     refine Set.disjoint_left.mpr fun z hzs hzU => ?_
     obtain ⟨t, ht, hzt⟩ := L.mem_space_iff.mp (hL hzU)
     have hst := face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hLK ht) hzs hzt
     have hxL := L.convexHull_subset_space ht
-      (convexHull_mono (Finset.coe_subset.mpr hst) (openSimplex_subset_convexHull s hxs))
+      (convexHull_mono (Finset.coe_subset.mpr hst) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs))
     exact Set.disjoint_left.mp hUL hxU hxL
-  have hcover : openSimplex s ⊆ U ∪ (closure U)ᶜ := by
+  have hcover : Analysis.Convex.openSimplex s ⊆ U ∪ (closure U)ᶜ := by
     intro z hz
     by_cases hzU : z ∈ U
     · exact Or.inl hzU
@@ -67,14 +68,14 @@ theorem convexHull_subset_closure_of_mem_openSimplex_of_frontier_subset_subcompl
   have hsplit := IsPreconnected.subset_or_subset hU isClosed_closure.isOpen_compl
     (Set.disjoint_left.mpr fun _ hz hz' => hz' (subset_closure hz)) hcover
     (convex_openSimplex s).isPreconnected
-  have hopen : openSimplex s ⊆ U := hsplit.resolve_right fun h => h hxs (subset_closure hxU)
+  have hopen : Analysis.Convex.openSimplex s ⊆ U := hsplit.resolve_right fun h => h hxs (subset_closure hxU)
   exact (convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hs)).trans
     (closure_mono hopen)
 
 theorem convexHull_subset_closure_of_mem_openSimplex_of_frontier_subcomplex
     (K L : Geometry.SimplicialComplex ℝ E) (hLK : L.faces ⊆ K.faces) {U : Set E}
     (hU : IsOpen U) (hL : L.space = frontier U) {s : Finset E} (hs : s ∈ K.faces)
-    {x : E} (hxs : x ∈ openSimplex s) (hxU : x ∈ U) :
+    {x : E} (hxs : x ∈ Analysis.Convex.openSimplex s) (hxU : x ∈ U) :
     convexHull ℝ (s : Set E) ⊆ closure U := by
   have hUL : Disjoint U L.space := by
     refine Set.disjoint_left.mpr fun z hz hzL => ?_
@@ -96,7 +97,7 @@ theorem restrict_closure_space_of_frontier_subset_subcomplex [FiniteDimensional 
   exact (restrict K (closure U)).convexHull_subset_space
     ⟨hs, convexHull_subset_closure_of_mem_openSimplex_of_frontier_subset_subcomplex
       K L hLK hU hL hUL hs hxs hx⟩
-    (openSimplex_subset_convexHull s hxs)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 theorem restrict_closure_space_of_frontier_subcomplex [FiniteDimensional ℝ E]
     (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hLK : L.faces ⊆ K.faces)
@@ -259,7 +260,7 @@ theorem boundaryComplex_space_eq_of_isPLBall_of_frontier
     hK.isCombinatorialManifoldWithBoundary
   have hsub : (boundaryComplex 2 K).space ⊆ frontier K.space :=
     boundaryComplex_space_subset_frontier_of_finrank (n := 1) (by simp) K hman
-  exact DifferentialGeometry.Topology.PlanarJordan.eq_of_isJordanCurve_of_subset
+  exact _root_.Schoenflies.IsJordanCurve.eq_of_subset
     (isJordanCurve_of_isPLSphere_one (isPLSphere_boundaryComplex_space_of_isPLBall K hK))
     (isJordanCurve_of_isPLSphere_one hJ)
     (hsub.trans hfrontier.subset)
@@ -652,7 +653,7 @@ theorem exists_isPLBall_pair_with_segment_inter_and_finite_frontier_inter :
     simp only [Finset.mem_erase, Finset.mem_insert, Finset.mem_singleton]
     aesop
   let p := (T.erase a).centroid ℝ id
-  have hp : p ∈ openSimplex (T.erase a) := centroid_mem_openSimplex ⟨b, hb⟩
+  have hp : p ∈ Analysis.Convex.openSimplex (T.erase a) := centroid_mem_openSimplex ⟨b, hb⟩
   have hpb : p ∉ T.erase b := notMem_erase_of_mem_openSimplex_erase hT hp hb
   have hpc : p ∉ T.erase c := notMem_erase_of_mem_openSimplex_erase hT hp hc
   have hpa : p ≠ a := fun h => hpb (h.symm ▸ Finset.mem_erase.mpr ⟨hba.symm, ha⟩)
@@ -801,14 +802,14 @@ theorem segment_sdiff_pair_subset_inside_of_mem_faces
   rintro x ⟨hx, hxpq⟩
   have hxconv : x ∈ convexHull ℝ (({p, q} : Finset (EuclideanSpace ℝ (Fin 2))) : Set _) := by
     simpa only [Finset.coe_pair, convexHull_pair] using hx
-  obtain ⟨s, hspq, hsne, hxs⟩ := exists_openSimplex_of_mem_convexHull hxconv
+  obtain ⟨s, hspq, hsne, hxs⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxconv
   have hs : s = {p, q} := by
     by_contra hsne'
     have hcard := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨hspq, hsne'⟩)
     have hpaircard : ({p, q} : Finset (EuclideanSpace ℝ (Fin 2))).card = 2 := by simp [hpq]
     have hspos := Finset.card_pos.mpr hsne
     obtain ⟨r, hr⟩ := Finset.card_eq_one.mp (show s.card = 1 by omega)
-    have hxr : x = r := by simpa [hr] using openSimplex_subset_convexHull s hxs
+    have hxr : x = r := by simpa [hr] using DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs
     have hrpq : r ∈ ({p, q} : Finset (EuclideanSpace ℝ (Fin 2))) := hspq (by simp [hr])
     exact hxpq (by simpa [hxr] using hrpq)
   have hxnot : x ∉ J := by
@@ -952,7 +953,7 @@ theorem isPLBall_or_exists_isCrosscut_of_triangulation
                 aesop
               rw [herase] at hxv
               exact hprJ.2 hxv
-        have hboundary := PlanarJordan.eq_of_isJordanCurve_of_subset
+        have hboundary := _root_.Schoenflies.IsJordanCurve.eq_of_subset
           (isJordanCurve_of_isPLSphere_one hS) hJordan hSJ
         rw [space_eq_convexHull_of_simplexBoundary_eq K hJordan hK hT hcard hboundary]
         exact isPLBall_convexHull_of_affineIndependent T (K.indep hT) hcard
@@ -1021,37 +1022,37 @@ theorem restrict_arc_space_of_isCutPair
     by_cases hsmall : s.card ≤ 1
     · have hpos := Finset.card_pos.mpr (K.nonempty_of_mem_faces hs)
       obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp (show s.card = 1 by omega)
-      have hxa : x = a := by simpa using openSimplex_subset_convexHull _ hxs
+      have hxa : x = a := by simpa using DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs
       subst x
       simpa using hxA
-    have hnot : ∀ z, {z} ∈ K.faces → z ∉ openSimplex s := by
+    have hnot : ∀ z, {z} ∈ K.faces → z ∉ Analysis.Convex.openSimplex s := by
       intro z hz hzs
       have hsz := face_subset_of_mem_openSimplex_of_mem_convexHull K hs hz hzs
         (subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self z)))
       have hcard := Finset.card_le_card hsz
       exact hsmall (by simpa using hcard)
-    have havoid : Disjoint (openSimplex s) ({p, q} : Set (EuclideanSpace ℝ (Fin 2))) := by
+    have havoid : Disjoint (Analysis.Convex.openSimplex s) ({p, q} : Set (EuclideanSpace ℝ (Fin 2))) := by
       refine Set.disjoint_left.mpr fun z hz hzpq => ?_
       rcases hzpq with rfl | rfl
       · exact hnot _ hp hz
       · exact hnot _ hq hz
-    have hcover : openSimplex s ⊆ Aᶜ ∪ Bᶜ := by
+    have hcover : Analysis.Convex.openSimplex s ⊆ Aᶜ ∪ Bᶜ := by
       intro z hz
       by_cases hzA : z ∈ A
       · exact Or.inr fun hzB => Set.disjoint_left.mp havoid hz (hcut.inter_eq.subset ⟨hzA, hzB⟩)
       · exact Or.inl hzA
     have hxBc : x ∈ Bᶜ := fun hxB =>
       Set.disjoint_left.mp havoid hxs (hcut.inter_eq.subset ⟨hxA, hxB⟩)
-    have hopen : openSimplex s ⊆ A := by
+    have hopen : Analysis.Convex.openSimplex s ⊆ A := by
       intro z hz
       by_contra hzA
       obtain ⟨y, hy, hyA, hyB⟩ := (convex_openSimplex s).isPreconnected _ _
         hcut.fst.isArc.isClosed.isOpen_compl hcut.snd.isArc.isClosed.isOpen_compl
         hcover ⟨z, hz, hzA⟩ ⟨x, hxs, hxBc⟩
-      exact (hcut.union_eq.symm.subset (hsJ (openSimplex_subset_convexHull s hy))).elim hyA hyB
+      exact (hcut.union_eq.symm.subset (hsJ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hy))).elim hyA hyB
     exact (convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hs)).trans
       (closure_minimal hopen hcut.fst.isArc.isClosed)
-  exact (restrict K A).convexHull_subset_space ⟨hs, hsA⟩ (openSimplex_subset_convexHull s hxs)
+  exact (restrict K A).convexHull_subset_space ⟨hs, hsA⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 theorem restrict_closure_inside_boundary_space_of_isCrosscut
     (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))
@@ -1260,7 +1261,7 @@ theorem isPLBall_space_of_triangulation_closure_inside
             by
     intro N
     induction N using Nat.strong_induction_on with
-    | h N ih =>
+    | ind N ih =>
       intro L hLfin hcount C hC hLC hCL
       have : Finite L.faces := hLfin
       rcases isPLBall_or_exists_isCrosscut_of_triangulation L hC hLC hCL with

@@ -1,53 +1,31 @@
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.Sections.Connection
-import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Hessian.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricCoord
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Pairing
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantFourTensor
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Higher
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+module
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
+public import DifferentialGeometry.Geometry.Curvature.Components.Lowering
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+public import DifferentialGeometry.Geometry.Connection.Curvature.Bianchi
+
+public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Topology Manifold ContDiff
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open DifferentialGeometry.Geometry.Coordinates
+open scoped _root_.Topology Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
+variable [FiniteDimensional Real E] [completeSpaceE : CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -60,57 +38,18 @@ omit [FiniteDimensional ℝ E] in
 private theorem directionalDeriv_congr_nhds
     {X : (p : M) -> TangentSpace I p} {f h : M -> Real} {x : M}
     (hfh : f =ᶠ[𝓝 x] h) :
-    directionalDerivAlong (I := I) X f x = directionalDerivAlong (I := I) X h x := by
+    mvfderiv (I := I) (f) (x) ((X) (x)) = mvfderiv (I := I) (h) (x) ((X) (x)) := by
   have hx : f x = h x := hfh.self_of_nhds
-  unfold directionalDerivAlong mvfderiv
+  unfold mvfderiv
   rw [hfh.mfderiv_eq]
   rw [hx]
   rfl
 
-omit [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
-private theorem directionalDeriv_add_fun
-    (X : (p : M) -> TangentSpace I p) {f h : M -> Real} (x : M)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    directionalDerivAlong (I := I) X (fun y : M => f y + h y) x =
-        directionalDerivAlong (I := I) X f x +
-        directionalDerivAlong (I := I) X h x := by
-  unfold directionalDerivAlong
-  change (mvfderiv (I := I) (f + h) x) (X x) =
-    (mvfderiv (I := I) f x) (X x) + (mvfderiv (I := I) h x) (X x)
-  rw [mvfderiv_add hf hh]
-  rw [add_apply]
-
-omit [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
-private theorem directionalDeriv_sub_fun
-    (X : (p : M) -> TangentSpace I p) {f h : M -> Real} (x : M)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    directionalDerivAlong (I := I) X (fun y : M => f y - h y) x =
-        directionalDerivAlong (I := I) X f x -
-        directionalDerivAlong (I := I) X h x := by
-  unfold directionalDerivAlong
-  change (mvfderiv (I := I) (f - h) x) (X x) =
-    (mvfderiv (I := I) f x) (X x) - (mvfderiv (I := I) h x) (X x)
-  have hsub :
-      mvfderiv (I := I) (f - h) x =
-        mvfderiv (I := I) f x - mvfderiv (I := I) h x := by
-    unfold mvfderiv
-    ext v
-    simp [mfderiv_sub hf hh, NormedSpace.fromTangentSpace]
-    rfl
-  rw [hsub]
-  rw [sub_apply]
-
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_add {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (A B : TangentSpace I x) :
     alpha (fun _ : Fin 1 => A + B) =
       alpha (fun _ : Fin 1 => A) + alpha (fun _ : Fin 1 => B) := by
@@ -120,10 +59,10 @@ private theorem oneForm_eval_const_add {x : M}
   exact map_add (cotangentToDual (I := I) alpha) A B
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_sub {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (A B : TangentSpace I x) :
     alpha (fun _ : Fin 1 => A - B) =
       alpha (fun _ : Fin 1 => A) - alpha (fun _ : Fin 1 => B) := by
@@ -133,10 +72,10 @@ private theorem oneForm_eval_const_sub {x : M}
   exact map_sub (cotangentToDual (I := I) alpha) A B
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_neg {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (A : TangentSpace I x) :
     alpha (fun _ : Fin 1 => -A) = -alpha (fun _ : Fin 1 => A) := by
   rw [← cotangentToDual_apply (I := I) alpha (-A)]
@@ -144,10 +83,10 @@ private theorem oneForm_eval_const_neg {x : M}
   exact map_neg (cotangentToDual (I := I) alpha) A
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_smul {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (c : Real) (A : TangentSpace I x) :
     alpha (fun _ : Fin 1 => c • A) = c * alpha (fun _ : Fin 1 => A) := by
   rw [← cotangentToDual_apply (I := I) alpha (c • A)]
@@ -155,10 +94,10 @@ private theorem oneForm_eval_const_smul {x : M}
   simp [smul_eq_mul]
 
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I ∞ M] in
 private theorem oneForm_eval_const_sub_add_sub {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (A B C D : TangentSpace I x) :
     alpha (fun _ : Fin 1 => A - B + C - D) =
       alpha (fun _ : Fin 1 => A) - alpha (fun _ : Fin 1 => B) +
@@ -219,7 +158,7 @@ private theorem contMDiffAt_metric_inner
             (g.inner y (X y) (Y y))) x := by
     exact ContMDiffAt.clm_bundle_apply₂
       (F₁ := E) (F₂ := E) hg hX hY
-  rw [contMDiffAt_totalSpace] at htotal
+  rw [contMDiffAt_totalSpace_iff] at htotal
   exact htotal.2
 
 omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
@@ -228,7 +167,7 @@ theorem nabla0S_two_apply
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (A : TwoTensorSection (I := I) (M := M)) (x : M) :
-    (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 cov X A x) (vec2 (Y x) (Z x)) =
       mvfderiv (I := I)
           (fun p : M => A p (vec2 (Y p) (Z p))) x (X x) -
@@ -244,7 +183,7 @@ theorem nabla0S_two_apply
     fin_cases a <;> simp [V, Vsec, vec2, DifferentialGeometry.Geometry.Curvature.vec2]
   have hpair : MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => A p (fun a : Fin 2 => V a p)) x := by
-    have hEval := TensorMultilinear.contMDiff_tensor0SField_apply
+    have hEval := TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := 2)
       A Vsec
     exact (by
@@ -254,23 +193,23 @@ theorem nabla0S_two_apply
     exact (Vsec a).contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hVmodel : ∀ a : Fin 2,
       DifferentiableWithinAt Real
-        (TensorLieDeriv.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a))
+        (TensorNabla.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a))
         (Set.range I) (extChartAt I x x) := by
     intro a
     exact
-      tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
+      TensorNabla.Regularity.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
         (I := I) (V a) x (Vsec a).contMDiff.contMDiffAt
   have hcoord : ∀ a : Fin 2, ∀ i : Fin (Module.finrank Real E),
       MDifferentiableAt I 𝓘(Real, Real)
         (fun p : M =>
           (Module.finBasis Real E).coord i
-            (TensorLieDeriv.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a)
+            (TensorNabla.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a)
               (extChartAt I x p))) x := by
     intro a i
     exact
-      tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
+      TensorNabla.Regularity.tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
         (I := I) (V a) x (Vsec a).contMDiff.contMDiffAt i
-  have h := Tensor0SBundle.nabla0SFun_eval_coordFrame_moving
+  have h := TensorNabla.Regularity.nabla0SFun_eval_coordFrame_moving
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (s := 2) cov X V A x hpair hV hVmodel hcoord
   have hsum :
@@ -302,9 +241,9 @@ theorem nabla0S_two_apply
     funext a
     fin_cases a <;> simp [V, Vsec, vec2, DifferentialGeometry.Geometry.Curvature.vec2]
   calc
-    (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 cov X A x) (vec2 (Y x) (Z x))
-        = (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        = (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov X A x) (fun a : Fin 2 => V a x) := by rw [hslots]
     _ = mvfderiv (I := I) (fun p : M => A p (fun a : Fin 2 => V a p))
           x (X x) -
@@ -414,7 +353,7 @@ private theorem oneForm_eval_moving_C1_slot_mdiffAt
           fun y : M => zfun j y * afun j y)
         (fun j _ =>
           (coordinateFrame_coeff_mdiffAt_of_contMDiffAt_one (I := I) Z hZ j).mul
-            ((DifferentialGeometry.Tensor.Coordinates.oneForm_eval_coordinateFrame_contMDiffAt
+            ((DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_eval_coordinateFrame_contMDiffAt
               (I := I) alpha x₀ j).mdifferentiableAt (by simp))))
     have hfun :
         (fun y : M =>
@@ -427,7 +366,7 @@ private theorem oneForm_eval_moving_C1_slot_mdiffAt
     exact hraw
   refine hsum.congr_of_eventuallyEq ?_
   simpa [zfun, afun, hframe] using
-    (DifferentialGeometry.Tensor.Coordinates.oneForm_pair_coordFrame_eventually
+    (DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_pair_coordFrame_eventually
       (I := I) Z alpha x₀)
 
 omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
@@ -446,43 +385,44 @@ private theorem nablaOneFormRealizes_eval_moving_C1_slot
     nablaAlpha x (vec2 (X x) (Z x)) =
       mvfderiv (I := I) (fun y : M => alpha y (fun _ : Fin 1 => Z y)) x (X x) -
         alpha x (fun _ : Fin 1 => (cov Z x) (X x)) := by
-  have hraw := nabla0SFun_one_eval_coordFrame_moving
+  have hraw := NablaComponents.OneForm.nabla0SFun_one_eval_coordFrame_moving
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     cov X Z alpha x
-    (modelDeriv_eq_coordDeriv0SAt (𝕜 := Real) (E := E) (H := H)
+    (NablaComponents.modelDeriv_eq_coordDeriv0SAt (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) X x alpha)
     (fun j => coordinateFrame_coeff_mdiffAt_of_contMDiffAt_one
       (I := I) Z hZ j)
-    (fun j => (DifferentialGeometry.Tensor.Coordinates.oneForm_eval_coordinateFrame_contMDiffAt
+    (fun j => (DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_eval_coordinateFrame_contMDiffAt
       (I := I) alpha x j).mdifferentiableAt (by simp))
     (hZ.mdifferentiableAt (by norm_num : (1 : WithTop ℕ∞) ≠ 0))
   have hreal := hnabla x X (Z x)
   calc
     nablaAlpha x (vec2 (X x) (Z x))
-        = (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        = (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             1 cov X alpha x) (fun _ : Fin 1 => Z x) := hreal
     _ = mvfderiv (I := I) (fun y : M => alpha y (fun _ : Fin 1 => Z y)) x (X x) -
         alpha x (fun _ : Fin 1 => (cov Z x) (X x)) := hraw
 
 omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 omit [FiniteDimensional ℝ E] in
+omit [IsManifold I ∞ M] in
 private theorem mdifferentiableAt_tangentConstAt_of_mem
     (x₀ : M) (v : TangentSpace I x₀) {p : M}
     (hp : p ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     MDiffAt
-      (T% (tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (p : M) -> TangentSpace I p)) p := by
-  unfold tangentConstAt
-  exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+  exact TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
     (𝕜 := Real) (I := I) (x₀ := x₀) (p := p)
       ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) hp
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 omit [FiniteDimensional ℝ E] [IsManifold I 2 M] in
+omit [IsManifold I ∞ M] in
 private theorem contMDiffAt_tangentConstAt_self_minTwo
     (x₀ : M) (v : TangentSpace I x₀) :
     ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2)
-      (T% (tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (p : M) -> TangentSpace I p)) x₀ := by
   let _ : IsManifold I (minSmoothness Real 2) M := by
     rw [minSmoothness_of_isRCLikeNormedField]
@@ -494,11 +434,11 @@ private theorem contMDiffAt_tangentConstAt_self_minTwo
     exact h.symm ▸ (inferInstance : IsManifold I 3 M)
   have h_on :
       ContMDiffOn I (I.prod 𝓘(Real, E)) (minSmoothness Real 2)
-        (T% (tangentConstAt (I := I) x₀ v :
+        (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
           (p : M) -> TangentSpace I p))
         (trivializationAt E (TangentSpace I) x₀).baseSet := by
-    simpa [tangentConstAt] using
-      (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
+    simpa using
+      (TensorNabla.tangentConstInChart_contMDiffOn_baseSet
         (𝕜 := Real) (I := I) (M := M)
         (n := minSmoothness Real 2) x₀
         ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v))
@@ -507,6 +447,7 @@ private theorem contMDiffAt_tangentConstAt_self_minTwo
       (mem_baseSet_trivializationAt E (TangentSpace I) x₀))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem cov_tangentConstAt_apply_contMDiffOn_baseSet
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -514,8 +455,8 @@ private theorem cov_tangentConstAt_apply_contMDiffOn_baseSet
     (x₀ : M) (v w : TangentSpace I x₀) :
     ContMDiffOn I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
       (T% (fun p : M =>
-        (cov (tangentConstAt (I := I) x₀ w) p)
-          ((tangentConstAt (I := I) x₀ v) p)))
+        (cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ w)) p)
+          ((DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v)) p)))
       (trivializationAt E (TangentSpace I) x₀).baseSet := by
   let e := trivializationAt E (TangentSpace I) x₀
   let _ : IsManifold I ((1 : WithTop ℕ∞) + 1) M := by
@@ -528,17 +469,17 @@ private theorem cov_tangentConstAt_apply_contMDiffOn_baseSet
     exact h.symm ▸ (inferInstance : IsManifold I 3 M)
   have hw :
       ContMDiffOn I (I.prod 𝓘(Real, E)) ((1 : WithTop ℕ∞) + 1)
-        (T% (tangentConstAt (I := I) x₀ w :
+        (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ w) :
           (p : M) -> TangentSpace I p)) e.baseSet := by
-    simpa [e, tangentConstAt] using
-      (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
+    simpa [e] using
+      (TensorNabla.tangentConstInChart_contMDiffOn_baseSet
         (𝕜 := Real) (I := I) (M := M)
         (n := (1 : WithTop ℕ∞) + 1) x₀
         ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ w))
   have hcovw :
       ContMDiffOn I (I.prod 𝓘(Real, E →L[Real] E)) (1 : WithTop ℕ∞)
         (fun p : M =>
-          (⟨p, cov (tangentConstAt (I := I) x₀ w) p⟩ :
+          (⟨p, cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ w)) p⟩ :
             TotalSpace (E →L[Real] E)
               (fun p : M =>
                 TangentSpace I p →L[Real] TangentSpace I p)))
@@ -546,16 +487,17 @@ private theorem cov_tangentConstAt_apply_contMDiffOn_baseSet
     exact (hcov e.open_baseSet).contMDiff hw
   have hv :
       ContMDiffOn I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
-        (T% (tangentConstAt (I := I) x₀ v :
+        (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
           (p : M) -> TangentSpace I p)) e.baseSet := by
-    simpa [e, tangentConstAt] using
-      (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
+    simpa [e] using
+      (TensorNabla.tangentConstInChart_contMDiffOn_baseSet
         (𝕜 := Real) (I := I) (M := M)
         (n := (1 : WithTop ℕ∞)) x₀
         ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v))
   simpa [e] using hcovw.clm_bundle_apply hv
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem cov_tangentConstAt_apply_mdiffAt_of_mem
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -564,8 +506,8 @@ private theorem cov_tangentConstAt_apply_mdiffAt_of_mem
     (hp : p ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     MDiffAt
       (T% (fun q : M =>
-        (cov (tangentConstAt (I := I) x₀ w) q)
-          ((tangentConstAt (I := I) x₀ v) q))) p := by
+        (cov (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ w)) q)
+          ((DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v)) q))) p := by
   let e := trivializationAt E (TangentSpace I) x₀
   have h_on :=
     cov_tangentConstAt_apply_contMDiffOn_baseSet (I := I) cov hcov x₀ v w
@@ -591,7 +533,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] in
 private theorem exists_contMDiffSection_eventuallyEq_tangentConstAt
     (x : M) (v : TangentSpace I x) :
     ∃ V : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _),
-      (fun p : M => V p) =ᶠ[𝓝 x] tangentConstAt (I := I) x v ∧ V x = v := by
+      (fun p : M => V p) =ᶠ[𝓝 x] DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) ∧ V x = v := by
   classical
   let e := trivializationAt E (TangentSpace I) x
   let b := Module.finBasis Real E
@@ -602,11 +544,11 @@ private theorem exists_contMDiffSection_eventuallyEq_tangentConstAt
   obtain ⟨s', hs'⟩ := hframe.exists_contMDiffSection_eqOn_nhd e.open_baseSet he
   let V : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     ∑ i, (b.repr vModel i) • s' i
-  have hV : (fun p : M => V p) =ᶠ[𝓝 x] tangentConstAt (I := I) x v := by
+  have hV : (fun p : M => V p) =ᶠ[𝓝 x] DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) := by
     filter_upwards [hs', e.open_baseSet.mem_nhds he] with p hs'p hp
     have hbasis :
         (∑ i, (b.repr vModel i) • e.localFrame b i p) =
-          tangentConstAt (I := I) x v p := by
+          DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p := by
       have hframe_apply (i) :
           e.localFrame b i p = e.symmL Real p (b i) := by
         rw [Bundle.Trivialization.localFrame_apply_of_mem_baseSet
@@ -619,7 +561,7 @@ private theorem exists_contMDiffSection_eventuallyEq_tangentConstAt
         _ = e.symmL Real p (∑ i, (b.repr vModel i) • b i) := by
               rw [map_sum]
               simp
-        _ = tangentConstAt (I := I) x v p := by
+        _ = DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p := by
               rw [show (∑ i, (b.repr vModel i) • b i) = vModel from b.sum_repr vModel]
               rfl
     calc
@@ -629,9 +571,9 @@ private theorem exists_contMDiffSection_eventuallyEq_tangentConstAt
         apply Finset.sum_congr rfl
         intro i hi
         rw [hs'p i]
-      _ = tangentConstAt (I := I) x v p := hbasis
+      _ = DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) p := hbasis
   refine ⟨V, hV, ?_⟩
-  exact hV.self_of_nhds.trans (tangentConstAt_self (I := I) x v)
+  exact hV.self_of_nhds.trans (TensorNabla.tangentConstInChart_self_continuousLinearMapAt (I := I) x v)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
@@ -641,18 +583,18 @@ private theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangen
     {x : M} (X Y Z : TangentSpace I x)
     (Xs Ys Zs :
       ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (hX : (fun p : M => Xs p) =ᶠ[𝓝 x] tangentConstAt (I := I) x X)
-    (hY : (fun p : M => Ys p) =ᶠ[𝓝 x] tangentConstAt (I := I) x Y)
-    (hZ : (fun p : M => Zs p) =ᶠ[𝓝 x] tangentConstAt (I := I) x Z) :
+    (hX : (fun p : M => Xs p) =ᶠ[𝓝 x] DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+    (hY : (fun p : M => Ys p) =ᶠ[𝓝 x] DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+    (hZ : (fun p : M => Zs p) =ᶠ[𝓝 x] DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) :
     connectionRiemannCurvatureField (I := I) cov
-        (tangentConstAt (I := I) x X) (tangentConstAt (I := I) x Y)
-        (tangentConstAt (I := I) x Z) x =
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x =
       connectionRiemannCurvatureField (I := I) cov
         (fun p : M => Xs p) (fun p : M => Ys p) (fun p : M => Zs p) x := by
   classical
-  let Xc : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x X
-  let Yc : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x Y
-  let Zc : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x Z
+  let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)
+  let Yc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y)
+  let Zc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)
   have hX' : Xc =ᶠ[𝓝 x] fun p : M => Xs p := by
     simpa [Xc] using hX.symm
   have hY' : Yc =ᶠ[𝓝 x] fun p : M => Ys p := by
@@ -668,7 +610,7 @@ private theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangen
   have hZ_at :
       cov Zc x = cov (fun p : M => Zs p) x := by
     exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-      (by simpa [Zc] using mdifferentiableAt_tangentConstAt_self (I := I) x Z)
+      (by simpa [Zc] using DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x Z)
       (Zs.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
       (by simp) hZ'
   let e := trivializationAt E (TangentSpace I) x
@@ -726,9 +668,9 @@ private theorem connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangen
           cov_tangentConstAt_apply_mdiffAt_of_mem (I := I) cov hcov x X Z he)
       (cov_smooth_apply_mdiffAt_one (I := I) cov hcov Xs Zs x)
       (by simp) hinnerX
-  have hXval : tangentConstAt (I := I) x X x = Xs x := by
+  have hXval : DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X) x = Xs x := by
     simpa [Xc] using hXx
-  have hYval : tangentConstAt (I := I) x Y x = Ys x := by
+  have hYval : DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y) x = Ys x := by
     simpa [Yc] using hYx
   simp only [connectionRiemannCurvatureField,
     DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField]
@@ -747,9 +689,9 @@ private theorem rm04_tconst_eval
     Rm04 x (vec4 X Y Z W) =
       g.inner x W
         ((connectionRiemannCurvatureField (I := I) cov
-          (tangentConstAt (I := I) x X)
-          (tangentConstAt (I := I) x Y)
-          (tangentConstAt (I := I) x Z)) x) := by
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z))) x) := by
   obtain ⟨Wsec, hWnear, hWx⟩ :=
     exists_contMDiffSection_eventuallyEq_tangentConstAt (I := I) x W
   obtain ⟨Xsec, hXnear, hXx⟩ :=
@@ -760,9 +702,9 @@ private theorem rm04_tconst_eval
     exists_contMDiffSection_eventuallyEq_tangentConstAt (I := I) x Z
   have hcurv :
       connectionRiemannCurvatureField (I := I) cov
-          (tangentConstAt (I := I) x X)
-          (tangentConstAt (I := I) x Y)
-          (tangentConstAt (I := I) x Z) x =
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x =
         connectionRiemannCurvatureField (I := I) cov
           (fun p : M => Xsec p) (fun p : M => Ysec p) (fun p : M => Zsec p) x :=
     connectionRiemannCurvatureField_eq_smooth_of_eventuallyEq_tangentConst
@@ -777,9 +719,9 @@ private theorem rm04_tconst_eval
           (fun p : M => Xsec p) (fun p : M => Ysec p) (fun p : M => Zsec p)) x) := hRm
     _ = g.inner x W
         ((connectionRiemannCurvatureField (I := I) cov
-          (tangentConstAt (I := I) x X)
-          (tangentConstAt (I := I) x Y)
-          (tangentConstAt (I := I) x Z)) x) := by
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z))) x) := by
           rw [hWx, ← hcurv]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 3 M]
@@ -789,11 +731,10 @@ theorem directionalDeriv_directionalDeriv_sub_commutator
     (hX : ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2) (T% X) x)
     (hY : ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2) (T% Y) x)
     (hf : ContMDiffAt I 𝓘(Real, Real) (minSmoothness Real 2) f x) :
-    directionalDerivAlong (I := I) X (fun y : M => directionalDerivAlong (I := I) Y f y) x -
-        directionalDerivAlong (I := I) Y (fun y : M => directionalDerivAlong (I := I) X f y) x -
-          directionalDerivAlong (I := I) (VectorField.mlieBracket I X Y) f x = 0 := by
+    mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((Y) (y)))) (x) ((X) (x)) -
+        mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((X) (y)))) (x) ((Y) (x)) -
+          mvfderiv (I := I) (f) (x) (((VectorField.mlieBracket I X Y)) (x)) = 0 := by
   have h := vderiv_mlieBracket (I := I) X Y f x hX hY hf
-  unfold directionalDerivAlong
   unfold vderiv at h
   rw [h]
   ring
@@ -808,18 +749,18 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
     {x : M} (W X Y Z : TangentSpace I x) :
     g.inner x W
         ((connectionRiemannCurvatureField (I := I) cov
-          (tangentConstAt (I := I) x X)
-          (tangentConstAt (I := I) x Y)
-          (tangentConstAt (I := I) x Z)) x) =
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z))) x) =
       -g.inner x Z
         ((connectionRiemannCurvatureField (I := I) cov
-          (tangentConstAt (I := I) x X)
-          (tangentConstAt (I := I) x Y)
-          (tangentConstAt (I := I) x W)) x) := by
-  let Xc : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x X
-  let Yc : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x Y
-  let Zc : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x Z
-  let Wc : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x W
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x W))) x) := by
+  let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)
+  let Yc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y)
+  let Zc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)
+  let Wc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x W)
   let YZc : (p : M) -> TangentSpace I p := fun p => (cov Zc p) (Yc p)
   let YWc : (p : M) -> TangentSpace I p := fun p => (cov Wc p) (Yc p)
   let XZc : (p : M) -> TangentSpace I p := fun p => (cov Zc p) (Xc p)
@@ -827,13 +768,13 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
   let Bc : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Xc Yc
   let f : M -> Real := fun p => g.inner p (Zc p) (Wc p)
   have hX : MDiffAt (T% Xc) x := by
-    simpa [Xc] using mdifferentiableAt_tangentConstAt_self (I := I) x X
+    simpa [Xc] using DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x X
   have hY : MDiffAt (T% Yc) x := by
-    simpa [Yc] using mdifferentiableAt_tangentConstAt_self (I := I) x Y
+    simpa [Yc] using DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x Y
   have hZ : MDiffAt (T% Zc) x := by
-    simpa [Zc] using mdifferentiableAt_tangentConstAt_self (I := I) x Z
+    simpa [Zc] using DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x Z
   have hW : MDiffAt (T% Wc) x := by
-    simpa [Wc] using mdifferentiableAt_tangentConstAt_self (I := I) x W
+    simpa [Wc] using DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := I) x W
   have hX2 : ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2) (T% Xc) x := by
     simpa [Xc] using contMDiffAt_tangentConstAt_self_minTwo (I := I) x X
   have hY2 : ContMDiffAt I (I.prod 𝓘(Real, E)) (minSmoothness Real 2) (T% Yc) x := by
@@ -880,7 +821,7 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
   have hB : MDiffAt (T% Bc) x :=
     hB1.mdifferentiableAt (by norm_num : ((1 : ℕ∞) : WithTop ℕ∞) ≠ 0)
   have hYf_eq :
-      (fun p : M => directionalDerivAlong (I := I) Yc f p) =ᶠ[𝓝 x]
+      (fun p : M => mvfderiv (I := I) (f) (p) ((Yc) (p))) =ᶠ[𝓝 x]
         fun p => g.inner p (YZc p) (Wc p) + g.inner p (Zc p) (YWc p) := by
     let e := trivializationAt E (TangentSpace I) x
     filter_upwards [e.open_baseSet.mem_nhds
@@ -891,10 +832,10 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
       simpa [Wc] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x W hp
     have hmetric := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner (I := I) hmc
       (x := p) (Yc p) hZp hWp
-    simpa [directionalDerivAlong, mvfderiv, NormedSpace.fromTangentSpace, f, YZc, YWc]
+    simpa [mvfderiv, NormedSpace.fromTangentSpace, f, YZc, YWc]
       using hmetric
   have hXf_eq :
-      (fun p : M => directionalDerivAlong (I := I) Xc f p) =ᶠ[𝓝 x]
+      (fun p : M => mvfderiv (I := I) (f) (p) ((Xc) (p))) =ᶠ[𝓝 x]
         fun p => g.inner p (XZc p) (Wc p) + g.inner p (Zc p) (XWc p) := by
     let e := trivializationAt E (TangentSpace I) x
     filter_upwards [e.open_baseSet.mem_nhds
@@ -905,7 +846,7 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
       simpa [Wc] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x W hp
     have hmetric := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner (I := I) hmc
       (x := p) (Xc p) hZp hWp
-    simpa [directionalDerivAlong, mvfderiv, NormedSpace.fromTangentSpace, f, XZc, XWc]
+    simpa [mvfderiv, NormedSpace.fromTangentSpace, f, XZc, XWc]
       using hmetric
   have hYZ_W : MDiffAt (fun p : M => g.inner p (YZc p) (Wc p)) x :=
     mdifferentiableAt_metric_inner (I := I) g hYZ hW
@@ -916,8 +857,7 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
   have hZ_XW : MDiffAt (fun p : M => g.inner p (Zc p) (XWc p)) x :=
     mdifferentiableAt_metric_inner (I := I) g hZ hXW
   have hXYf :
-      directionalDerivAlong (I := I) Xc
-          (fun y : M => directionalDerivAlong (I := I) Yc f y) x =
+      mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((Yc) (y)))) (x) ((Xc) (x)) =
         (g.inner x ((cov YZc x) (Xc x)) (Wc x) +
           g.inner x (YZc x) ((cov Wc x) (Xc x))) +
         (g.inner x ((cov Zc x) (Xc x)) (YWc x) +
@@ -925,33 +865,33 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
     have h1 := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner (I := I) hmc
       (x := x) (Xc x) hYZ hW
     have h1' :
-        directionalDerivAlong (I := I) Xc (fun p : M => g.inner p (YZc p) (Wc p)) x =
+        mvfderiv (I := I) ((fun p : M => g.inner p (YZc p) (Wc p))) (x) ((Xc) (x)) =
           g.inner x ((cov YZc x) (Xc x)) (Wc x) +
             g.inner x (YZc x) ((cov Wc x) (Xc x)) := by
-      simpa [directionalDerivAlong, mvfderiv, NormedSpace.fromTangentSpace] using h1
+      simpa [mvfderiv, NormedSpace.fromTangentSpace] using h1
     have h2 := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner (I := I) hmc
       (x := x) (Xc x) hZ hYW
     have h2' :
-        directionalDerivAlong (I := I) Xc (fun p : M => g.inner p (Zc p) (YWc p)) x =
+        mvfderiv (I := I) ((fun p : M => g.inner p (Zc p) (YWc p))) (x) ((Xc) (x)) =
           g.inner x ((cov Zc x) (Xc x)) (YWc x) +
             g.inner x (Zc x) ((cov YWc x) (Xc x)) := by
-      simpa [directionalDerivAlong, mvfderiv, NormedSpace.fromTangentSpace] using h2
+      simpa [mvfderiv, NormedSpace.fromTangentSpace] using h2
     calc
-      directionalDerivAlong (I := I) Xc
-          (fun y : M => directionalDerivAlong (I := I) Yc f y) x
-          = directionalDerivAlong (I := I) Xc
-              (fun p : M => g.inner p (YZc p) (Wc p) +
-                g.inner p (Zc p) (YWc p)) x :=
+      mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((Yc) (y)))) (x) ((Xc) (x))
+          = mvfderiv (I := I) ((fun p : M => g.inner p (YZc p) (Wc p) +
+                g.inner p (Zc p) (YWc p))) (x) ((Xc) (x)) :=
             directionalDeriv_congr_nhds (I := I) (X := Xc) hYf_eq
-      _ = directionalDerivAlong (I := I) Xc
-              (fun p : M => g.inner p (YZc p) (Wc p)) x +
-            directionalDerivAlong (I := I) Xc
-              (fun p : M => g.inner p (Zc p) (YWc p)) x :=
-            directionalDeriv_add_fun (I := I) Xc x hYZ_W hZ_YW
+      _ = mvfderiv (I := I) ((fun p : M => g.inner p (YZc p) (Wc p))) (x) ((Xc) (x)) +
+            mvfderiv (I := I) ((fun p : M => g.inner p (Zc p) (YWc p))) (x) ((Xc) (x)) :=
+            (by
+              change (mvfderiv (I := I) ((fun p : M => g.inner p (YZc p) (Wc p)) +
+                (fun p : M => g.inner p (Zc p) (YWc p))) x) (Xc x) =
+                (mvfderiv (I := I) (fun p : M => g.inner p (YZc p) (Wc p)) x) (Xc x) +
+                (mvfderiv (I := I) (fun p : M => g.inner p (Zc p) (YWc p)) x) (Xc x)
+              rw [mvfderiv_add hYZ_W hZ_YW, add_apply])
       _ = _ := by rw [h1', h2']
   have hYXf :
-      directionalDerivAlong (I := I) Yc
-          (fun y : M => directionalDerivAlong (I := I) Xc f y) x =
+      mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((Xc) (y)))) (x) ((Yc) (x)) =
         (g.inner x ((cov XZc x) (Yc x)) (Wc x) +
           g.inner x (XZc x) ((cov Wc x) (Yc x))) +
         (g.inner x ((cov Zc x) (Yc x)) (XWc x) +
@@ -959,49 +899,50 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
     have h1 := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner (I := I) hmc
       (x := x) (Yc x) hXZ hW
     have h1' :
-        directionalDerivAlong (I := I) Yc (fun p : M => g.inner p (XZc p) (Wc p)) x =
+        mvfderiv (I := I) ((fun p : M => g.inner p (XZc p) (Wc p))) (x) ((Yc) (x)) =
           g.inner x ((cov XZc x) (Yc x)) (Wc x) +
             g.inner x (XZc x) ((cov Wc x) (Yc x)) := by
-      simpa [directionalDerivAlong, mvfderiv, NormedSpace.fromTangentSpace] using h1
+      simpa [mvfderiv, NormedSpace.fromTangentSpace] using h1
     have h2 := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner (I := I) hmc
       (x := x) (Yc x) hZ hXW
     have h2' :
-        directionalDerivAlong (I := I) Yc (fun p : M => g.inner p (Zc p) (XWc p)) x =
+        mvfderiv (I := I) ((fun p : M => g.inner p (Zc p) (XWc p))) (x) ((Yc) (x)) =
           g.inner x ((cov Zc x) (Yc x)) (XWc x) +
             g.inner x (Zc x) ((cov XWc x) (Yc x)) := by
-      simpa [directionalDerivAlong, mvfderiv, NormedSpace.fromTangentSpace] using h2
+      simpa [mvfderiv, NormedSpace.fromTangentSpace] using h2
     calc
-      directionalDerivAlong (I := I) Yc
-          (fun y : M => directionalDerivAlong (I := I) Xc f y) x
-          = directionalDerivAlong (I := I) Yc
-              (fun p : M => g.inner p (XZc p) (Wc p) +
-                g.inner p (Zc p) (XWc p)) x :=
+      mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((Xc) (y)))) (x) ((Yc) (x))
+          = mvfderiv (I := I) ((fun p : M => g.inner p (XZc p) (Wc p) +
+                g.inner p (Zc p) (XWc p))) (x) ((Yc) (x)) :=
             directionalDeriv_congr_nhds (I := I) (X := Yc) hXf_eq
-      _ = directionalDerivAlong (I := I) Yc
-              (fun p : M => g.inner p (XZc p) (Wc p)) x +
-            directionalDerivAlong (I := I) Yc
-              (fun p : M => g.inner p (Zc p) (XWc p)) x :=
-            directionalDeriv_add_fun (I := I) Yc x hXZ_W hZ_XW
+      _ = mvfderiv (I := I) ((fun p : M => g.inner p (XZc p) (Wc p))) (x) ((Yc) (x)) +
+            mvfderiv (I := I) ((fun p : M => g.inner p (Zc p) (XWc p))) (x) ((Yc) (x)) :=
+            (by
+              change (mvfderiv (I := I) ((fun p : M => g.inner p (XZc p) (Wc p)) +
+                (fun p : M => g.inner p (Zc p) (XWc p))) x) (Yc x) =
+                (mvfderiv (I := I) (fun p : M => g.inner p (XZc p) (Wc p)) x) (Yc x) +
+                (mvfderiv (I := I) (fun p : M => g.inner p (Zc p) (XWc p)) x) (Yc x)
+              rw [mvfderiv_add hXZ_W hZ_XW, add_apply])
       _ = _ := by rw [h1', h2']
   have hBf :
-      directionalDerivAlong (I := I) Bc f x =
+      mvfderiv (I := I) (f) (x) ((Bc) (x)) =
         g.inner x ((cov Zc x) (Bc x)) (Wc x) +
           g.inner x (Zc x) ((cov Wc x) (Bc x)) := by
     have hmetric := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner (I := I) hmc
       (x := x) (Bc x) hZ hW
-    simpa [directionalDerivAlong, mvfderiv, NormedSpace.fromTangentSpace, f] using hmetric
+    simpa [mvfderiv, NormedSpace.fromTangentSpace, f] using hmetric
   have hcomm :=
     directionalDeriv_directionalDeriv_sub_commutator
       (I := I) Xc Yc f x hX2 hY2 hf2
   rw [hXYf, hYXf, hBf] at hcomm
   have hXc_self : Xc x = X := by
-    simpa [Xc] using tangentConstAt_self (I := I) x X
+    simpa [Xc] using TensorNabla.tangentConstInChart_self_continuousLinearMapAt (I := I) x X
   have hYc_self : Yc x = Y := by
-    simpa [Yc] using tangentConstAt_self (I := I) x Y
+    simpa [Yc] using TensorNabla.tangentConstInChart_self_continuousLinearMapAt (I := I) x Y
   have hZc_self : Zc x = Z := by
-    simpa [Zc] using tangentConstAt_self (I := I) x Z
+    simpa [Zc] using TensorNabla.tangentConstInChart_self_continuousLinearMapAt (I := I) x Z
   have hWc_self : Wc x = W := by
-    simpa [Wc] using tangentConstAt_self (I := I) x W
+    simpa [Wc] using TensorNabla.tangentConstInChart_self_continuousLinearMapAt (I := I) x W
   have hcurv_zero :
       g.inner x ((cov YZc x) X) W +
         g.inner x Z ((cov YWc x) X) -
@@ -1047,11 +988,12 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] in
 omit [SigmaCompactSpace M] in
+omit completeSpaceE in
 theorem rm04InputSkewAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     ∀ X Y Z W : TangentSpace I x,
       Rm04 x (vec4 Y X Z W) = -Rm04 x (vec4 X Y Z W) := by
@@ -1076,17 +1018,17 @@ theorem rm04InputSkewAt_of_leviCivita_realizes
   have hright := hRm04 Xsec Ysec Zsec Wsec x
   have hswap :=
     DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField_swap
-      (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+      (I := I) (leviCivitaConnection (I := I) g)
       Xsec Ysec Zsec x
   have hinner :
       g.inner x (Wsec x)
           (connectionRiemannCurvatureField (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun p : M => Ysec p) (fun p : M => Xsec p)
             (fun p : M => Zsec p) x) =
         -g.inner x (Wsec x)
           (connectionRiemannCurvatureField (I := I)
-            (leviCivitaConnectionOfMetric (I := I) g)
+            (leviCivitaConnection (I := I) g)
             (fun p : M => Xsec p) (fun p : M => Ysec p)
             (fun p : M => Zsec p) x) := by
     simpa using
@@ -1140,7 +1082,7 @@ theorem rm04InputSkew_ofRealizes
     hleft.trans (hinner.trans (congrArg Neg.neg hright.symm))
 
 omit [SigmaCompactSpace M] in
-theorem firstBianchi_ofTF
+theorem firstBianchiAt_of_torsionFree_realizes
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -1155,7 +1097,7 @@ theorem firstBianchi_ofTF
   have hYZX := rm04_tconst_eval (I := I) g cov hcov Rm04 hRm04 Y Z X W
   have hZXY := rm04_tconst_eval (I := I) g cov hcov Rm04 hRm04 Z X Y W
   have hBianchi :=
-    connectionRiemannCurvatureField_tangentConst_first_bianchi_of_torsionFree
+    first_bianchi_of_torsionFree
       (I := I) cov hcov htf x X Y Z
   have hinner := congrArg (fun V : TangentSpace I x => g.inner x W V) hBianchi
   rw [hXYZ, hYZX, hZXY]
@@ -1167,26 +1109,26 @@ theorem firstBianchiAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     FirstBianchiAt (I := I) (Rm04 x) := by
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (leviCivitaConnectionOfMetric (I := I) g) (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) g
+      (leviCivitaConnection (I := I) g) (1 : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) g
   intro X Y Z W
   have hXYZ :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 X Y Z W
   have hYZX :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 Y Z X W
   have hZXY :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 Z X Y W
   have hBianchi :=
-    connectionRiemannCurvatureField_tangentConst_first_bianchi_of_torsionFree
-      (I := I) (leviCivitaConnectionOfMetric (I := I) g) hcov
-      (leviCivitaConnectionOfMetric_isTorsionFree (I := I) g) x X Y Z
+    first_bianchi_of_torsionFree
+      (I := I) (leviCivitaConnection (I := I) g) hcov
+      (leviCivitaConnection_isTorsionFree (I := I) g) x X Y Z
   have hinner :=
     congrArg (fun V : TangentSpace I x => g.inner x W V) hBianchi
   rw [hXYZ, hYZX, hZXY]
@@ -1194,7 +1136,7 @@ theorem firstBianchiAt_of_leviCivita_realizes
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem rm04_pair_symm_of_input_output_first
     {x : M}
     {Rm04 : Tensor04At (I := I) (M := M) x}
@@ -1228,27 +1170,27 @@ theorem rm04OutputSkewAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     Rm04OutputSkewAt (I := I) (Rm04 x) := by
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (leviCivitaConnectionOfMetric (I := I) g) (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) g
+      (leviCivitaConnection (I := I) g) (1 : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) g
   intro X Y Z W
   have hleft :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 X Y Z W
   have hright :=
-    rm04_tconst_eval (I := I) g (leviCivitaConnectionOfMetric (I := I) g)
+    rm04_tconst_eval (I := I) g (leviCivitaConnection (I := I) g)
       hcov Rm04 hRm04 X Y W Z
   have hskew :=
     connectionRiemannCurvatureField_metric_skew_at_of_metricCompatible
-      (I := I) g (leviCivitaConnectionOfMetric (I := I) g) hcov
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) W X Y Z
+      (I := I) g (leviCivitaConnection (I := I) g) hcov
+      (leviCivitaConnection_isMetricCompatible (I := I) g) W X Y Z
   exact hleft.trans (hskew.trans (congrArg (fun r : Real => -r) hright.symm))
 
 omit [SigmaCompactSpace M] in
-theorem rm04OutputSkew_ofMC
+theorem riemannTensorOutputSkew_of_metricCompatible
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -1267,7 +1209,7 @@ theorem rm04OutputSkew_ofMC
   exact hleft.trans (hskew.trans (congrArg (fun r : Real => -r) hright.symm))
 
 omit [SigmaCompactSpace M] in
-theorem rm04PairSymm_ofLC
+theorem riemannTensorPairSymmetry_of_leviCivita
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
@@ -1280,9 +1222,9 @@ theorem rm04PairSymm_ofLC
       Rm04 x (vec4 X Y Z W) = Rm04 x (vec4 Z W X Y) :=
   rm04_pair_symm_of_input_output_first (I := I)
     (rm04InputSkew_ofRealizes (I := I) g cov Rm04 hRm04)
-    (rm04OutputSkew_ofMC (I := I) g cov hcov
+    (riemannTensorOutputSkew_of_metricCompatible (I := I) g cov hcov
       (metricCompatible_of_isLeviCivita (I := I) hLC) Rm04 hRm04)
-    (firstBianchi_ofTF (I := I) g cov hcov
+    (firstBianchiAt_of_torsionFree_realizes (I := I) g cov hcov
       (torsionFree_of_isLeviCivita (I := I) hLC) Rm04 hRm04)
 
 omit [SigmaCompactSpace M] in
@@ -1290,7 +1232,7 @@ theorem rm04PairSymmAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     forall X Y Z W : TangentSpace I x,
       Rm04 x (vec4 X Y Z W) = Rm04 x (vec4 Z W X Y) :=
@@ -1306,40 +1248,40 @@ theorem rm13MetricSkewAt_of_leviCivita_realizes
     (Rm13 : Tensor13Section (I := I) (M := M))
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm13 : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13)
+      (leviCivitaConnection (I := I) g) Rm13)
     (hRm04 : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (leviCivitaConnection (I := I) g) Rm04)
     {x : M} :
     Rm13MetricSkewAt (I := I) g x (Rm13 x) :=
   rm13MetricSkewAt_of_realizes_outputSkew (I := I) g
-    (leviCivitaConnectionOfMetric (I := I) g) Rm13 Rm04 hRm13 hRm04
+    (leviCivitaConnection (I := I) g) Rm13 Rm04 hRm13 hRm04
     (rm04OutputSkewAt_of_leviCivita_realizes (I := I) g Rm04 hRm04)
 
 omit [IsManifold I 3 M] [SigmaCompactSpace M] in
-private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
+theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
     (g : SmoothRiemannianMetric I M)
     (Rm13 : Tensor13Section (I := I) (M := M))
     (alphaSec : OneFormSection (I := I) (M := M))
     (nablaAlphaSec : TwoTensorSection (I := I) (M := M))
     {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (nabla2Alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (hRm13 : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13)
+      (leviCivitaConnection (I := I) g) Rm13)
     (halpha : alphaSec x = alpha)
     (hnabla2 : Nabla2OneFormRealizesAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) alphaSec nablaAlphaSec x
+      (leviCivitaConnection (I := I) g) alphaSec nablaAlphaSec x
       nabla2Alpha) :
     OneFormThirdCovDerivCommAt (I := I) Rm13 alpha nabla2Alpha := by
   classical
   intro X Y Z
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       cov (1 : WithTop ℕ∞) := by
     simpa [cov] using
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) g
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) g
   obtain ⟨Xsec, hXx⟩ :=
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
@@ -1401,7 +1343,7 @@ private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
     let Zslot : Fin 1 -> ContMDiffSection I E (∞ : WithTop ℕ∞)
         (TangentSpace I : M -> Type _) := fun _ => Zsec
     simpa [f, Zf, Zslot] using
-      TensorMultilinear.contMDiff_tensor0SField_apply
+      TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := 1) alphaSec Zslot
   have hf2 : ContMDiffAt I 𝓘(Real, Real) (minSmoothness Real 2) f x := by
@@ -1410,14 +1352,14 @@ private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
       exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
   have hYf_mdiff :
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun p : M => directionalDerivAlong (I := I) Yf f p) x := by
-    simpa [directionalDerivAlong, Yf] using
+        (fun p : M => mvfderiv (I := I) (f) (p) ((Yf) (p))) x := by
+    simpa [Yf] using
       (mvfderiv_apply_contMDiffAt I hf_smooth.contMDiffAt Ysec).mdifferentiableAt
         (by simp)
   have hXf_mdiff :
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun p : M => directionalDerivAlong (I := I) Xf f p) x := by
-    simpa [directionalDerivAlong, Xf] using
+        (fun p : M => mvfderiv (I := I) (f) (p) ((Xf) (p))) x := by
+    simpa [Xf] using
       (mvfderiv_apply_contMDiffAt I hf_smooth.contMDiffAt Xsec).mdifferentiableAt
         (by simp)
   have hgYZ_mdiff : MDifferentiableAt I 𝓘(Real, Real) gYZ x := by
@@ -1428,46 +1370,52 @@ private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
       oneForm_eval_moving_C1_slot_mdiffAt (I := I) alphaSec XZc hXZc1
   have hFYZ :
       (fun p : M => nablaAlphaSec p (vec2 (I := I) (Yf p) (Zf p))) =
-        fun p : M => directionalDerivAlong (I := I) Yf f p - gYZ p := by
+        fun p : M => mvfderiv (I := I) (f) (p) ((Yf) (p)) - gYZ p := by
     funext p
     have h := nablaOneFormRealizes_eval_moving_C1_slot
       (I := I) cov Ysec alphaSec nablaAlphaSec hnabla Zf p (hZ1_at p)
-    simpa [directionalDerivAlong, f, gYZ, YZc, Yf, Zf, cov] using h
+    simpa [f, gYZ, YZc, Yf, Zf, cov] using h
   have hFXZ :
       (fun p : M => nablaAlphaSec p (vec2 (I := I) (Xf p) (Zf p))) =
-        fun p : M => directionalDerivAlong (I := I) Xf f p - gXZ p := by
+        fun p : M => mvfderiv (I := I) (f) (p) ((Xf) (p)) - gXZ p := by
     funext p
     have h := nablaOneFormRealizes_eval_moving_C1_slot
       (I := I) cov Xsec alphaSec nablaAlphaSec hnabla Zf p (hZ1_at p)
-    simpa [directionalDerivAlong, f, gXZ, XZc, Xf, Zf, cov] using h
+    simpa [f, gXZ, XZc, Xf, Zf, cov] using h
   have hDX_FYZ :
-      directionalDerivAlong (I := I) Xf
-          (fun p : M => nablaAlphaSec p (vec2 (I := I) (Yf p) (Zf p))) x =
-        directionalDerivAlong (I := I) Xf
-          (fun p : M => directionalDerivAlong (I := I) Yf f p) x -
-          directionalDerivAlong (I := I) Xf gYZ x := by
+      mvfderiv (I := I) ((fun p : M => nablaAlphaSec p (vec2 (I := I) (Yf p) (Zf p)))) (x) ((Xf) (x)) =
+        mvfderiv (I := I) ((fun p : M => mvfderiv (I := I) (f) (p) ((Yf) (p)))) (x) ((Xf) (x)) -
+          mvfderiv (I := I) (gYZ) (x) ((Xf) (x)) := by
     rw [hFYZ]
-    exact directionalDeriv_sub_fun (I := I) Xf x hYf_mdiff hgYZ_mdiff
+    exact (by
+      change (mvfderiv (I := I) ((fun p : M => mvfderiv (I := I) (f) (p) ((Yf) (p))) - gYZ) x)
+          (Xf x) =
+        (mvfderiv (I := I) (fun p : M => mvfderiv (I := I) (f) (p) ((Yf) (p))) x) (Xf x) -
+          (mvfderiv (I := I) gYZ x) (Xf x)
+      rw [mvfderiv_sub hYf_mdiff hgYZ_mdiff, sub_apply])
   have hDY_FXZ :
-      directionalDerivAlong (I := I) Yf
-          (fun p : M => nablaAlphaSec p (vec2 (I := I) (Xf p) (Zf p))) x =
-        directionalDerivAlong (I := I) Yf
-          (fun p : M => directionalDerivAlong (I := I) Xf f p) x -
-          directionalDerivAlong (I := I) Yf gXZ x := by
+      mvfderiv (I := I) ((fun p : M => nablaAlphaSec p (vec2 (I := I) (Xf p) (Zf p)))) (x) ((Yf) (x)) =
+        mvfderiv (I := I) ((fun p : M => mvfderiv (I := I) (f) (p) ((Xf) (p)))) (x) ((Yf) (x)) -
+          mvfderiv (I := I) (gXZ) (x) ((Yf) (x)) := by
     rw [hFXZ]
-    exact directionalDeriv_sub_fun (I := I) Yf x hXf_mdiff hgXZ_mdiff
+    exact (by
+      change (mvfderiv (I := I) ((fun p : M => mvfderiv (I := I) (f) (p) ((Xf) (p))) - gXZ) x)
+          (Yf x) =
+        (mvfderiv (I := I) (fun p : M => mvfderiv (I := I) (f) (p) ((Xf) (p))) x) (Yf x) -
+          (mvfderiv (I := I) gXZ x) (Yf x)
+      rw [mvfderiv_sub hXf_mdiff hgXZ_mdiff, sub_apply])
   have hA_X_YZ :
       nablaAlphaSec x (vec2 (I := I) (Xf x) (YZc x)) =
-        directionalDerivAlong (I := I) Xf gYZ x -
+        mvfderiv (I := I) (gYZ) (x) ((Xf) (x)) -
           alphaSec x (fun _ : Fin 1 => (cov YZc x) (Xf x)) := by
-    simpa [directionalDerivAlong, gYZ, Xf, cov] using
+    simpa [gYZ, Xf, cov] using
       nablaOneFormRealizes_eval_moving_C1_slot
         (I := I) cov Xsec alphaSec nablaAlphaSec hnabla YZc x hYZc1
   have hA_Y_XZ :
       nablaAlphaSec x (vec2 (I := I) (Yf x) (XZc x)) =
-        directionalDerivAlong (I := I) Yf gXZ x -
+        mvfderiv (I := I) (gXZ) (x) ((Yf) (x)) -
           alphaSec x (fun _ : Fin 1 => (cov XZc x) (Yf x)) := by
-    simpa [directionalDerivAlong, gXZ, Yf, cov] using
+    simpa [gXZ, Yf, cov] using
       nablaOneFormRealizes_eval_moving_C1_slot
         (I := I) cov Ysec alphaSec nablaAlphaSec hnabla XZc x hXZc1
   obtain ⟨XYsec, hXYsecx⟩ :=
@@ -1480,22 +1428,21 @@ private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
   let YXf : (p : M) -> TangentSpace I p := fun p => YXsec p
   have hA_XY_Z :
       nablaAlphaSec x (vec2 (I := I) XYv (Zf x)) =
-        directionalDerivAlong (I := I) XYf f x -
+        mvfderiv (I := I) (f) (x) ((XYf) (x)) -
           alphaSec x (fun _ : Fin 1 => (cov Zf x) (XYf x)) := by
     have h := nablaOneFormRealizes_eval_moving_C1_slot
       (I := I) cov XYsec alphaSec nablaAlphaSec hnabla Zf x (hZ1_at x)
-    simpa [directionalDerivAlong, f, XYf, Zf, cov, hXYsecx] using h
+    simpa [f, XYf, Zf, cov, hXYsecx] using h
   have hA_YX_Z :
       nablaAlphaSec x (vec2 (I := I) YXv (Zf x)) =
-        directionalDerivAlong (I := I) YXf f x -
+        mvfderiv (I := I) (f) (x) ((YXf) (x)) -
           alphaSec x (fun _ : Fin 1 => (cov Zf x) (YXf x)) := by
     have h := nablaOneFormRealizes_eval_moving_C1_slot
       (I := I) cov YXsec alphaSec nablaAlphaSec hnabla Zf x (hZ1_at x)
-    simpa [directionalDerivAlong, f, YXf, Zf, cov, hYXsecx] using h
+    simpa [f, YXf, Zf, cov, hYXsecx] using h
   have hXYZ :
       nabla2Alpha (vec3 (I := I) X Y Z) =
-        directionalDerivAlong (I := I) Xf
-            (fun p : M => nablaAlphaSec p (vec2 (I := I) (Yf p) (Zf p))) x -
+        mvfderiv (I := I) ((fun p : M => nablaAlphaSec p (vec2 (I := I) (Yf p) (Zf p)))) (x) ((Xf) (x)) -
           nablaAlphaSec x (vec2 (I := I) XYv (Zf x)) -
           nablaAlphaSec x (vec2 (I := I) (Yf x) (XZc x)) := by
     have h2 := nabla2OneFormRealizesAt_apply (I := I) cov alphaSec
@@ -1506,16 +1453,14 @@ private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
       nabla2Alpha (vec3 (I := I) X Y Z)
           = nabla2Alpha (vec3 (I := I) (Xsec x) Y Z) := by
               simp [hXx]
-      _ = directionalDerivAlong (I := I) Xf
-              (fun p : M => nablaAlphaSec p (vec2 (I := I) (Yf p) (Zf p))) x -
+      _ = mvfderiv (I := I) ((fun p : M => nablaAlphaSec p (vec2 (I := I) (Yf p) (Zf p)))) (x) ((Xf) (x)) -
             nablaAlphaSec x (vec2 (I := I) XYv (Zf x)) -
             nablaAlphaSec x (vec2 (I := I) (Yf x) (XZc x)) := by
               rw [h2]
-              simpa [directionalDerivAlong, Xf, Yf, Zf, XZc, XYv, hYx, hZx, cov] using hraw
+              simpa [Xf, Yf, Zf, XZc, XYv, hYx, hZx, cov] using hraw
   have hYXZ :
       nabla2Alpha (vec3 (I := I) Y X Z) =
-        directionalDerivAlong (I := I) Yf
-            (fun p : M => nablaAlphaSec p (vec2 (I := I) (Xf p) (Zf p))) x -
+        mvfderiv (I := I) ((fun p : M => nablaAlphaSec p (vec2 (I := I) (Xf p) (Zf p)))) (x) ((Yf) (x)) -
           nablaAlphaSec x (vec2 (I := I) YXv (Zf x)) -
           nablaAlphaSec x (vec2 (I := I) (Xf x) (YZc x)) := by
     have h2 := nabla2OneFormRealizesAt_apply (I := I) cov alphaSec
@@ -1526,25 +1471,23 @@ private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
       nabla2Alpha (vec3 (I := I) Y X Z)
           = nabla2Alpha (vec3 (I := I) (Ysec x) X Z) := by
               simp [hYx]
-      _ = directionalDerivAlong (I := I) Yf
-              (fun p : M => nablaAlphaSec p (vec2 (I := I) (Xf p) (Zf p))) x -
+      _ = mvfderiv (I := I) ((fun p : M => nablaAlphaSec p (vec2 (I := I) (Xf p) (Zf p)))) (x) ((Yf) (x)) -
             nablaAlphaSec x (vec2 (I := I) YXv (Zf x)) -
             nablaAlphaSec x (vec2 (I := I) (Xf x) (YZc x)) := by
               rw [h2]
-              simpa [directionalDerivAlong, Xf, Yf, Zf, YZc, YXv, hXx, hZx, cov] using hraw
+              simpa [Xf, Yf, Zf, YZc, YXv, hXx, hZx, cov] using hraw
   have hcomm :=
     directionalDeriv_directionalDeriv_sub_commutator
       (I := I) Xf Yf f x hX2 hY2 hf2
-  have htf := leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+  have htf := leviCivitaConnection_isTorsionFree (I := I) g
   have htorsion : XYv - YXv = bracket := by
     simpa [cov, XYv, YXv, bracket, Xf, Yf] using
       torsion_free_apply (I := I) htf (x := x) (X := Xf) (Y := Yf)
         hXmd hYmd
   have hdir_XY_YX :
-      directionalDerivAlong (I := I) XYf f x -
-          directionalDerivAlong (I := I) YXf f x =
-        directionalDerivAlong (I := I)
-          (fun p : M => VectorField.mlieBracket I Xf Yf p) f x := by
+      mvfderiv (I := I) (f) (x) ((XYf) (x)) -
+          mvfderiv (I := I) (f) (x) ((YXf) (x)) =
+        mvfderiv (I := I) (f) (x) (((fun p : M => VectorField.mlieBracket I Xf Yf p)) (x)) := by
     change (mvfderiv (I := I) f x) (XYf x) -
         (mvfderiv (I := I) f x) (YXf x) =
       (mvfderiv (I := I) f x) (VectorField.mlieBracket I Xf Yf x)
@@ -1602,39 +1545,14 @@ private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
   rw [hXYZ, hYXZ, hDX_FYZ, hDY_FXZ, hA_XY_Z, hA_YX_Z,
     hA_Y_XZ, hA_X_YZ]
   have hcomm' :
-      directionalDerivAlong (I := I) Xf
-          (fun y : M => directionalDerivAlong (I := I) Yf f y) x -
-        directionalDerivAlong (I := I) Yf
-          (fun y : M => directionalDerivAlong (I := I) Xf f y) x =
-        directionalDerivAlong (I := I)
-          (fun p : M => VectorField.mlieBracket I Xf Yf p) f x := by
+      mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((Yf) (y)))) (x) ((Xf) (x)) -
+        mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((Xf) (y)))) (x) ((Yf) (x)) =
+        mvfderiv (I := I) (f) (x) (((fun p : M => VectorField.mlieBracket I Xf Yf p)) (x)) := by
     linarith
   linarith
 
-omit [IsManifold I 3 M] [SigmaCompactSpace M] in
-theorem oneFormThirdCovDerivCommAt_of_leviCivita
-    (g : SmoothRiemannianMetric I M)
-    (Rm13 : Tensor13Section (I := I) (M := M))
-    (alphaSec : OneFormSection (I := I) (M := M))
-    (nablaAlphaSec : TwoTensorSection (I := I) (M := M))
-    {x : M}
-    (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
-    (nabla2Alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (hRm13 : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13)
-    (halpha : alphaSec x = alpha)
-    (hnabla2 : Nabla2OneFormRealizesAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) alphaSec nablaAlphaSec x
-      nabla2Alpha) :
-    OneFormThirdCovDerivCommAt (I := I) Rm13 alpha nabla2Alpha :=
-  oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
-    (I := I) g Rm13 alphaSec nablaAlphaSec alpha nabla2Alpha hRm13
-    halpha hnabla2
-
 omit [IsManifold I 3 M] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [IsManifold I 1 M] in
 theorem tensor0S_ricciIdentity_of_leviCivita
     (g : SmoothRiemannianMetric I M)
     (Rm13 : Tensor13Section (I := I) (M := M))
@@ -1643,27 +1561,27 @@ theorem tensor0S_ricciIdentity_of_leviCivita
     (nablaAlphaSec : Tensor0SSection (I := I) (M := M) (s + 1))
     {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (nablaAlpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 1) x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 1) x)
     (nabla2Alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x)
     (hRm13 : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13)
+      (leviCivitaConnection (I := I) g) Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
-    (hnabla2 : Nabla20SRealizesAt (I := I) s
-      (leviCivitaConnectionOfMetric (I := I) g) alphaSec nablaAlphaSec x
+    (hnabla2 : SecondNablaRealizesAt (I := I) s
+      (leviCivitaConnection (I := I) g) alphaSec nablaAlphaSec x
       nabla2Alpha) :
     Tensor0SRicciIdentityAt (I := I) Rm13 alpha nabla2Alpha := by
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (leviCivitaConnectionOfMetric (I := I) g) (1 : WithTop ℕ∞) :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally_one (I := I) g
+      (leviCivitaConnection (I := I) g) (1 : WithTop ℕ∞) :=
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one (I := I) g
   refine tensor0S_ricciIdentity_of_torsionFree
-    (I := I) (leviCivitaConnectionOfMetric (I := I) g) hcov Rm13
+    (I := I) (leviCivitaConnection (I := I) g) hcov Rm13
     alphaSec nablaAlphaSec alpha nablaAlpha nabla2Alpha hRm13 halpha
     hnablaAlpha hnabla2 ?_
-  have htf := leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+  have htf := leviCivitaConnection_isTorsionFree (I := I) g
   simpa [IsTorsionFreeAt] using htf x
 
 end DifferentialGeometry.Geometry.Connection

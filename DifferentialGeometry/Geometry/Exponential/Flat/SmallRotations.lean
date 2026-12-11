@@ -1,18 +1,14 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Analysis.Normed.Ring.Basic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
 
-/-!
-# Small rotational parts in a cocompact Euclidean group
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Analysis.Normed.Ring.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+public import Mathlib.Data.Fintype.Order
 
-A finite set of actual group elements approximates every rotational part. Cocompactness then
-forces the displacement vectors of elements with arbitrarily small rotational part to span the
-ambient space. No translation lattice, finite-index subgroup, or supplied spanning family is
-assumed in this consequence of the actual affine action.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +16,7 @@ noncomputable section
 
 open Set Module Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instSpace : NormedSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -184,4 +180,4 @@ theorem exists_smallRotation_basis (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) {R ε : �
   choose a ha using hmem
   exact ⟨b, a, ha⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

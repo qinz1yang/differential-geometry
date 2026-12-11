@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryEuler
-import DifferentialGeometry.Topology.SimplicialComplex.LinkEulerSum
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryEuler
+public import DifferentialGeometry.Topology.SimplicialComplex.LinkEulerSum
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace (EuclideanHalfSpace n) M] (e : K.space ≃ₜ M)
   (hboundary : e '' ((Subtype.val : K.space → E) ⁻¹' L.space) = (𝓡∂ n).boundary M)
 include hLK e hboundary
-
 
 theorem faceEulerChar_boundary_of_geometric_pair :
     faceEulerChar L.toPreAbstractSimplicialComplex =
@@ -63,14 +66,12 @@ theorem faceEulerChar_boundary_of_geometric_pair :
   rw [← mul_assoc, hsq, one_mul] at hmul
   linarith
 
-
 theorem eulerChar_boundary_of_geometric_pair (k : Type) [Field k] :
     eulerChar k (TopCat.of ((𝓡∂ n).boundary M)) =
       (1 - (-1 : ℤ) ^ n) * eulerChar k (TopCat.of M) := by
   rw [eulerChar_boundary_eq_faceEulerChar hLK e hboundary k,
     eulerChar_eq_faceEulerChar_of_geometric_homeomorphism e k]
   exact faceEulerChar_boundary_of_geometric_pair hLK e hboundary
-
 
 theorem relativeEulerChar_boundary_of_geometric_pair (k : Type) [Field k] :
     relativeEulerChar (TopCat.of M) ((𝓡∂ n).boundary M) k =

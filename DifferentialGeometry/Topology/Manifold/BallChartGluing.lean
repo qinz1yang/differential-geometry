@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Manifold.BallDiffeomorphExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -23,7 +27,6 @@ theorem exists_diffeomorph_eqOn_of_partialDiffeomorphs_closedBall {ι : Type*}
     (isCompact_closedBall _ _) ⟨0, mem_closedBall_self hr.le⟩ hU hs hcover heq himage
   obtain ⟨D, hD⟩ := exists_diffeomorph_eqOn_of_partialDiffeomorph_closedBall ψ hr hsrc
   exact ⟨D, fun i x hx => (hD hx.1).trans (hψ i ⟨hsrc hx.1, hx.2⟩)⟩
-
 
 theorem exists_diffeomorph_eqOn_of_partialDiffeomorphs_closedBall_of_fiber_preserving {ι : Type*}
     (φ : ι → PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞)

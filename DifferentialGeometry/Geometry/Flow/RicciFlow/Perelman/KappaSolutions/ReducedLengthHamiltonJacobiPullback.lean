@@ -1,28 +1,35 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
-import DifferentialGeometry.Geometry.Operator.GradientPullback
-import DifferentialGeometry.Geometry.Operator.NormGradSqScaling
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
+public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+public import DifferentialGeometry.Geometry.Operator.NormGradSqScaling
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+variable (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold J ∞ M]
+
+private theorem hamiltonian_rescaled_pullback_algebra
+    (c theta a b s p : ℝ) (hc : c ≠ 0) (htheta : theta ≠ 0) :
+    c * (a / c + (1 / 2 : ℝ) * b - (1 / 2 : ℝ) * s + p / (2 * (c * theta))) =
+      a + (1 / 2 : ℝ) * (c * b) - (c / 2) * s + p / (2 * theta) := by
+  field_simp [hc, htheta]
 
 omit [I.Boundaryless] in
 private theorem hamiltonian_rescaled_pullback
@@ -30,13 +37,13 @@ private theorem hamiltonian_rescaled_pullback
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ v w : TangentSpace J x,
-      g.inner x v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ x)
+      g.inner x v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ x)
         (mfderiv J I Φ x v) (mfderiv J I Φ x w))
     (phi : ℝ → M → ℝ)
     (hphi : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ)
       (fun z : ℝ × M => phi z.1 z.2) (theta, x)) :
     c * (deriv (fun a => phi (a / c) (Φ.symm (Φ x))) (c * theta) +
-      (1 / 2 : ℝ) * normGradSqFun (F.S.base.metric (-(c * theta)))
+      (1 / 2 : ℝ) * normGradSqFun (F.S.metric (-(c * theta)))
         (fun y => phi ((c * theta) / c) (Φ.symm y)) (Φ x) -
       (1 / 2 : ℝ) * F.S.scalar (-(c * theta)) (Φ x) +
       phi ((c * theta) / c) (Φ.symm (Φ x)) / (2 * (c * theta))) =
@@ -60,11 +67,10 @@ private theorem hamiltonian_rescaled_pullback
     simpa only [hleft x hx] using hspace
   have hsurj : Function.Surjective (mfderiv J I Φ x) :=
     ((Φ.isLocalDiffeomorphAt J I ∞ hx).mfderivToContinuousLinearEquiv (by simp)).surjective
-  have hnorm := normGradSqFun_eq_of_pullback_inner g
-    (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))) Φ x
+  have hnorm := normGradSqFun_comp_of_pullback_inner g
+    (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta))))
     (Φ.mdifferentiableAt (by simp) hx)
-    (by intro v w; rw [scaleMetric_inner]; exact hg v w) hsurj
-    (fun y => phi theta (Φ.symm y)) hfun
+    (by intro v w; rw [scaleMetric_inner]; exact hg v w) hsurj hfun
   have heq : (fun y => phi theta (Φ.symm (Φ y))) =ᶠ[𝓝 x] phi theta := by
     filter_upwards [Φ.open_source.mem_nhds hx] with y hy
     rw [hleft y hy]
@@ -83,14 +89,14 @@ private theorem hamiltonian_rescaled_pullback
       intro v
       rfl
     exact congrArg (fun A : TangentSpace J x →L[ℝ] ℝ =>
-      metricSharp g x A.toLinearMap) hmv
+      DifferentialGeometry.Geometry.Metric.metricSharp g x A.toLinearMap) hmv
   change g.inner x
     (gradientFun g (fun y => phi theta (Φ.symm (Φ y))) x)
     (gradientFun g (fun y => phi theta (Φ.symm (Φ y))) x) = _ at hnorm
   rw [hgrad, normGradSqFun_scaleMetric, inv_inv] at hnorm
   change normGradSqFun g (phi theta) x = _ at hnorm
   rw [hcancel, hleft x hx, hderiv, hnorm]
-  field_simp
+  exact hamiltonian_rescaled_pullback_algebra c theta _ _ _ _ hc.ne' htheta.ne'
 
 private theorem redLength_upper_test_pullback_of_touching
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -98,7 +104,7 @@ private theorem redLength_upper_test_pullback_of_touching
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ v w : TangentSpace J x,
-      g.inner x v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ x)
+      g.inner x v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ x)
         (mfderiv J I Φ x v) (mfderiv J I Φ x w))
     (phi : ℝ → M → ℝ)
     (hphi : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ)
@@ -144,7 +150,7 @@ private theorem redLength_upper_test_pullback_of_touching
     (mul_pos hc htheta) p (Φ x) psi hpsi hpsieq hpsile
   have hm := mul_nonpos_of_nonneg_of_nonpos hc.le h
   change c * (deriv (fun a => phi (a / c) (Φ.symm (Φ x))) (c * theta) +
-    (1 / 2 : ℝ) * normGradSqFun (F.S.base.metric (-(c * theta)))
+    (1 / 2 : ℝ) * normGradSqFun (F.S.metric (-(c * theta)))
       (fun y => phi ((c * theta) / c) (Φ.symm y)) (Φ x) -
     (1 / 2 : ℝ) * F.S.scalar (-(c * theta)) (Φ x) +
     phi ((c * theta) / c) (Φ.symm (Φ x)) / (2 * (c * theta))) ≤ 0 at hm
@@ -156,7 +162,7 @@ private theorem redLength_lower_test_pullback_of_touching
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ v w : TangentSpace J x,
-      g.inner x v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ x)
+      g.inner x v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ x)
         (mfderiv J I Φ x v) (mfderiv J I Φ x w))
     (phi : ℝ → M → ℝ)
     (hphi : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ)
@@ -202,7 +208,7 @@ private theorem redLength_lower_test_pullback_of_touching
     (mul_pos hc htheta) p (Φ x) psi hpsi hpsieq hpsige
   have hm := mul_nonneg hc.le h
   change 0 ≤ c * (deriv (fun a => phi (a / c) (Φ.symm (Φ x))) (c * theta) +
-    (1 / 2 : ℝ) * normGradSqFun (F.S.base.metric (-(c * theta)))
+    (1 / 2 : ℝ) * normGradSqFun (F.S.metric (-(c * theta)))
       (fun y => phi ((c * theta) / c) (Φ.symm y)) (Φ x) -
     (1 / 2 : ℝ) * F.S.scalar (-(c * theta)) (Φ x) +
     phi ((c * theta) / c) (Φ.symm (Φ x)) / (2 * (c * theta))) at hm
@@ -214,7 +220,7 @@ theorem ancient_redLength_hamilton_jacobi_upper_test_pullback
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ v w : TangentSpace J x,
-      g.inner x v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ x)
+      g.inner x v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ x)
         (mfderiv J I Φ x v) (mfderiv J I Φ x w))
     (phi : ℝ → M → ℝ)
     (hphi : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ)
@@ -258,7 +264,7 @@ theorem ancient_redLength_hamilton_jacobi_lower_test_pullback
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ v w : TangentSpace J x,
-      g.inner x v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ x)
+      g.inner x v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ x)
         (mfderiv J I Φ x v) (mfderiv J I Φ x w))
     (phi : ℝ → M → ℝ)
     (hphi : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ)
@@ -304,7 +310,7 @@ theorem ancient_redLength_hamilton_jacobi_upper_test_of_local_pullback_metric
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ y ∈ U, ∀ v w : TangentSpace J y,
-      g.inner y v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ y)
+      g.inner y v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w))
     (phi : ℝ → M → ℝ)
     (hphi : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ)
@@ -316,9 +322,9 @@ theorem ancient_redLength_hamilton_jacobi_upper_test_of_local_pullback_metric
       redLength F.S 0 p (Φ x) (c * theta) / (2 * theta) ≤ 0 := by
   have hscalar : metricScalarAt g x = c * F.S.scalar (-(c * theta)) (Φ x) := by
     have h := metricScalarAt_eq_of_partialDiffeomorph_inner g
-      (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))) Φ U hU
+      (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta)))) Φ U hU
       (by intro y hy v w; rw [scaleMetric_inner]; exact hg y hy v w) hx
-    simpa only [metricScalarAt_scaleMetric, inv_inv, SolutionOn.scalar, SolutionFamily.scalar] using h
+    simpa only [metricScalarAt_scaleMetric, inv_inv, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using h
   have h := ancient_redLength_hamilton_jacobi_upper_test_pullback
     F hF p Φ (hU hx) hc htheta g (hg x hx) phi hphi htest
   rw [hscalar]
@@ -332,7 +338,7 @@ theorem ancient_redLength_hamilton_jacobi_lower_test_of_local_pullback_metric
     {c theta : ℝ} (hc : 0 < c) (htheta : 0 < theta)
     (g : SmoothRiemannianMetric J M)
     (hg : ∀ y ∈ U, ∀ v w : TangentSpace J y,
-      g.inner y v w = c⁻¹ * (F.S.base.metric (-(c * theta))).inner (Φ y)
+      g.inner y v w = c⁻¹ * (F.S.metric (-(c * theta))).inner (Φ y)
         (mfderiv J I Φ y v) (mfderiv J I Φ y w))
     (phi : ℝ → M → ℝ)
     (hphi : MDifferentiableAt (𝓘(ℝ, ℝ).prod J) 𝓘(ℝ, ℝ)
@@ -344,12 +350,12 @@ theorem ancient_redLength_hamilton_jacobi_lower_test_of_local_pullback_metric
       redLength F.S 0 p (Φ x) (c * theta) / (2 * theta) := by
   have hscalar : metricScalarAt g x = c * F.S.scalar (-(c * theta)) (Φ x) := by
     have h := metricScalarAt_eq_of_partialDiffeomorph_inner g
-      (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.base.metric (-(c * theta)))) Φ U hU
+      (scaleMetric c⁻¹ (inv_pos.mpr hc) (F.S.metric (-(c * theta)))) Φ U hU
       (by intro y hy v w; rw [scaleMetric_inner]; exact hg y hy v w) hx
-    simpa only [metricScalarAt_scaleMetric, inv_inv, SolutionOn.scalar, SolutionFamily.scalar] using h
+    simpa only [metricScalarAt_scaleMetric, inv_inv, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar] using h
   have h := ancient_redLength_hamilton_jacobi_lower_test_pullback
     F hF p Φ (hU hx) hc htheta g (hg x hx) phi hphi htest
   rw [hscalar]
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

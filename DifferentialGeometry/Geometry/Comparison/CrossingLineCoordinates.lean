@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.LineDistance
-import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+public import DifferentialGeometry.Geometry.Comparison.LineDistance
+
+public section
 
 set_option autoImplicit false
 
-open Set Filter Topology
+open Set Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X]
 variable {γ β : ℝ → X}
@@ -41,8 +45,8 @@ theorem sq_dist_crossing_isometries
 theorem comparisonAngle_crossing_isometries
     (hs : fourPointComparison 0 (univ : Set X)) (hγ : Isometry γ) (hβ : Isometry β)
     (hbase : γ 0 = β 0) {s t : ℝ} (hspos : 0 < s) (htpos : 0 < t) :
-    comparisonAngle s t (dist (γ s) (β t)) = Real.arccos (lineCoordinate γ (β 1)) := by
-  rw [comparisonAngle, comparisonCosine, sq_dist_crossing_isometries hs hγ hβ hbase]
+    Toponogov.comparisonAngle s t (dist (γ s) (β t)) = Real.arccos (lineCoordinate γ (β 1)) := by
+  rw [Toponogov.comparisonAngle, Toponogov.comparisonCosine, sq_dist_crossing_isometries hs hγ hβ hbase]
   congr 1
   apply (div_eq_iff (mul_ne_zero (mul_ne_zero (by norm_num) hspos.ne') htpos.ne')).mpr
   ring
@@ -66,4 +70,4 @@ theorem lineCoordinate_crossing_isometry_eq_zero_of_right_angle
   rw [lineCoordinate_crossing_isometry hs hγ hβ hbase,
     Real.arccos_eq_pi_div_two.mp hangle, mul_zero]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

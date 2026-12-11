@@ -1,19 +1,23 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 def coefficientSectional {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (x v u : E) : ℝ :=
-  coefficientRm04 b x v u u v / (b x v v * b x u u - (b x v u) ^ 2)
+  DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x v u u v / (b x v v * b x u u - (b x v u) ^ 2)
 
 theorem coefficientSectional_def {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (x v u : E) :
     coefficientSectional b x v u =
-      coefficientRm04 b x v u u v / (b x v v * b x u u - (b x v u) ^ 2) :=
+      DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x v u u v / (b x v v * b x u u - (b x v u) ^ 2) :=
   rfl
 
 private theorem bilin_smul_add_smul_self {E : Type*} [NormedAddCommGroup E]
@@ -55,4 +59,4 @@ theorem bilin_gram_pos_of_linearIndependent {E : Type*} [NormedAddCommGroup E]
   have h2 : 0 < B v v * (B v v * B u u - B v u ^ 2) := by linarith
   exact pos_of_mul_pos_right h2 ha.le
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

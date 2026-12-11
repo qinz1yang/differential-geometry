@@ -1,7 +1,131 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinWeakIdentity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakCompactness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakCompactness
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.WeightedBilinear
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set
+open scoped BigOperators ContDiff ENNReal InnerProductSpace Manifold NNReal
+  RealInnerProductSpace Topology
+
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+variable {n : ℕ} [NeZero n]
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+abbrev WeakLimit.GalerkinWeakIdentity.halfSpaceModel (n : ℕ) [NeZero n] :
+    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
+  modelWithCornersEuclideanHalfSpace n
+
+theorem dirichletGalerkin_integrated_weak_identity
+    {q : SmoothRiemannianMetric (WeakLimit.GalerkinWeakIdentity.halfSpaceModel n) M}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn
+      (I := WeakLimit.GalerkinWeakIdentity.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
+      (I := WeakLimit.GalerkinWeakIdentity.halfSpaceModel n) (M := M) D G.metric)
+    {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
+    {ι : Type*} [Fintype ι]
+    (φ : ι → SmoothScalarDirichlet q)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.GalerkinWeakIdentity.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.GalerkinWeakIdentity.halfSpaceModel n) : M → Type _)⟯)
+    (a : ℝ → ℝ)
+    {γ : ℝ → EuclideanSpace ℝ ι}
+    (hγcont : ContinuousOn γ (Icc (0 : ℝ) T))
+    (hγweak : ∀ t, (ht : t ∈ Ico (0 : ℝ) T) →
+      ∃ v : EuclideanSpace ℝ ι,
+        HasDerivWithinAt γ v (Ici (0 : ℝ)) t ∧
+          dirichletFinMass (G.metric t) (dirichletFinIncl φ) v =
+            dirichletFinWeakForm (G.metric t) (X t) (a t)
+              (dirichletFinIncl φ) (γ t))
+    (w : EuclideanSpace ℝ ι)
+    (η dη : ℝ → ℝ)
+    (hηcont : ContinuousOn η (Icc (0 : ℝ) T))
+    (hηderiv : ∀ t ∈ Ioo (0 : ℝ) T,
+      HasDerivWithinAt η (dη t) (Ioi t) t)
+    (hηT : η T = 0)
+    (hmassInt : IntervalIntegrable
+      (fun t => dη t * dirichletMass (G.metric t)
+        (dirichletFinIncl φ (γ t)) (dirichletFinIncl φ w)) volume 0 T)
+    (hvariationInt : IntervalIntegrable
+      (fun t => η t * dirichletMassVariation G.metric t
+        (dirichletFinIncl φ (γ t)) (dirichletFinIncl φ w)) volume 0 T)
+    (hweakInt : IntervalIntegrable
+      (fun t => η t * dirichletWeakForm (G.metric t) (X t) (a t)
+        (dirichletFinIncl φ (γ t)) (dirichletFinIncl φ w)) volume 0 T) :
+    -(∫ t in (0 : ℝ)..T, dη t * dirichletMass (G.metric t)
+        (dirichletFinIncl φ (γ t)) (dirichletFinIncl φ w)) -
+      (∫ t in (0 : ℝ)..T, η t * dirichletMassVariation G.metric t
+        (dirichletFinIncl φ (γ t)) (dirichletFinIncl φ w)) -
+      η 0 * dirichletMass (G.metric 0)
+        (dirichletFinIncl φ (γ 0)) (dirichletFinIncl φ w) =
+      ∫ t in (0 : ℝ)..T, η t * dirichletWeakForm (G.metric t) (X t) (a t)
+        (dirichletFinIncl φ (γ t)) (dirichletFinIncl φ w) := by
+  let J := dirichletFinIncl φ
+  let mass : ℝ → ℝ := fun t => dirichletMass (G.metric t) (J (γ t)) (J w)
+  let variation : ℝ → ℝ := fun t =>
+    dirichletMassVariation G.metric t (J (γ t)) (J w)
+  let weak : ℝ → ℝ := fun t =>
+    dirichletWeakForm (G.metric t) (X t) (a t) (J (γ t)) (J w)
+  have hmassForm : ContinuousOn
+      (fun t => dirichletFinMass (G.metric t) J) (Icc (0 : ℝ) T) :=
+    dirichletFinMass_cont G.metric isCompact_Icc
+      (fun x₀ i j => hG.chartGramMatrix_continuousOn hreg x₀ i j) J
+  have hmassCont : ContinuousOn mass (Icc (0 : ℝ) T) := by
+    exact (hmassForm.clm_apply hγcont).clm_apply continuousOn_const
+  have hprodCont : ContinuousOn (fun t => η t * mass t) (Icc (0 : ℝ) T) :=
+    hηcont.mul hmassCont
+  have hmassDeriv : ∀ t ∈ Ioo (0 : ℝ) T,
+      HasDerivWithinAt mass (weak t + variation t) (Ioi t) t := by
+    intro t ht
+    obtain ⟨v, hγv, hv⟩ := hγweak t ⟨ht.1.le, ht.2⟩
+    have hγv' : HasDerivWithinAt γ v (Ioi t) t :=
+      hγv.mono (fun s hs => le_trans ht.1.le hs.le)
+    have hmass := hasDerivWithinAt_dirichletFinIncl_mass_left hG
+      (hreg ⟨ht.1.le, ht.2.le⟩) φ (J w) hγv'
+    apply hmass.congr_deriv
+    have heval := congrArg (fun L : EuclideanSpace ℝ ι →L[ℝ] ℝ => L w) hv
+    have heval' : dirichletMass (G.metric t) (J v) (J w) = weak t := by
+      simpa only [J, weak, dirichletFinMass_apply,
+        dirichletFinWeakForm_apply] using heval
+    rw [heval']
+  have hprodDeriv : ∀ t ∈ Ioo (0 : ℝ) T,
+      HasDerivWithinAt (fun s => η s * mass s)
+        (dη t * mass t + η t * weak t + η t * variation t) (Ioi t) t := by
+    intro t ht
+    exact ((hηderiv t ht).mul (hmassDeriv t ht)).congr_deriv (by ring)
+  have htotalInt : IntervalIntegrable
+      (fun t => dη t * mass t + η t * weak t + η t * variation t)
+      volume 0 T := by
+    exact (hmassInt.add hweakInt).add hvariationInt
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hT
+    hprodCont hprodDeriv htotalInt
+  rw [intervalIntegral.integral_add (hmassInt.add hweakInt) hvariationInt,
+    intervalIntegral.integral_add hmassInt hweakInt, hηT, zero_mul, zero_sub] at hftc
+  change -(∫ t in (0 : ℝ)..T, dη t * mass t) -
+      (∫ t in (0 : ℝ)..T, η t * variation t) - η 0 * mass 0 =
+    ∫ t in (0 : ℝ)..T, η t * weak t
+  linarith
+
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+
+end
+
+end
 
 noncomputable section
 
@@ -11,11 +135,9 @@ open scoped BigOperators ContDiff ENNReal InnerProductSpace Manifold NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -23,36 +145,36 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev WeakLimit.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 def IsIntegratedWeakSolution
-    {q : SmoothRiemannianMetric (I_half n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {q : SmoothRiemannianMetric (WeakLimit.halfSpaceModel n) M}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeakLimit.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeakLimit.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.halfSpaceModel n) : M → Type _)⟯)
     (a : ℝ → ℝ) (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := WeakLimit.halfSpaceModel n) G.metric t x| ≤ Bv)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q))
+      (riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q))
     (u : timeL2 (H1ComplDirichlet q) T) : Prop :=
   ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞,
     ∃ hCg : 1 ≤ Cg,
     ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (WeakLimit.halfSpaceModel n) x,
         Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
           (G.metric t).inner x v v ≤ Cg * q.inner x v v,
     ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
     ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q,
+      riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q,
     ∀ (η dη : ℝ → ℝ),
       ContinuousOn η (Icc (0 : ℝ) T) →
       ContinuousOn dη (Icc (0 : ℝ) T) →
@@ -73,7 +195,7 @@ def IsIntegratedWeakSolution
               hCg hequiv Cv hCv0 hCvtop hvol t (u t) v
 
 private theorem smoothDirichletBasisFinIncl_single
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.halfSpaceModel n) M}
     (s : Finset (SmoothDirichletBasisIndex q))
     (i : SmoothDirichletBasisIndex q) (hi : i ∈ s) :
     smoothDirichletBasisFinIncl s
@@ -83,7 +205,7 @@ private theorem smoothDirichletBasisFinIncl_single
   simp
 
 private theorem eventually_mem_smoothDirichletBasisFinset_comp
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.halfSpaceModel n) M}
     {φ : ℕ → ℕ} (hφ : StrictMono φ)
     (i : SmoothDirichletBasisIndex q) :
     ∀ᶠ m in atTop, i ∈ smoothDirichletBasisFinset q (φ m) := by
@@ -91,58 +213,6 @@ private theorem eventually_mem_smoothDirichletBasisFinset_comp
     (eventually_ge_atTop i.1.succ)] with m hm
   rw [mem_smoothDirichletBasisFinset_iff]
   exact Nat.lt_of_succ_le hm
-
-private theorem norm_integral_weighted_bilinear_le
-    {Y Z : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
-    [CompleteSpace Y] [TopologicalSpace.SeparableSpace Y]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    {T : ℝ} (u : timeL2 Y T)
-    (B : ℝ → Y →L[ℝ] Z →L[ℝ] ℝ)
-    (hB : ∀ y z, AEStronglyMeasurable (fun t ↦ B t y z) (timeMeasure T))
-    {C : ℝ} (hC : ∀ᵐ t ∂(timeMeasure T), ‖B t‖ ≤ C)
-    (c : ℝ → ℝ) (hc : AEStronglyMeasurable c (timeMeasure T))
-    {K : ℝ} (hK : ∀ᵐ t ∂(timeMeasure T), ‖c t‖ ≤ K)
-    (z : Z) :
-    ‖∫ t in Icc (0 : ℝ) T, c t * B t (u t) z‖ ≤
-      max 0 K * max 0 C * Real.sqrt T * ‖u‖ * ‖z‖ := by
-  have hint := integrable_weighted_bilinear_of_apply_aestronglyMeasurable
-    u B hB hC c hc hK z
-  have hmajor : Integrable
-      (fun t ↦ max 0 K * max 0 C * ‖u t‖ * ‖z‖) (timeMeasure T) :=
-    (((TimeSobolev.integrable u).norm.const_mul
-      (max 0 K * max 0 C)).mul_const ‖z‖)
-  have hpoint : ∀ᵐ t ∂(timeMeasure T),
-      ‖c t * B t (u t) z‖ ≤
-        max 0 K * max 0 C * ‖u t‖ * ‖z‖ := by
-    filter_upwards [hC, hK] with t hBt hct
-    calc
-      ‖c t * B t (u t) z‖ = ‖c t‖ * ‖B t (u t) z‖ := norm_mul _ _
-      _ ≤ ‖c t‖ * (‖B t‖ * (‖u t‖ * ‖z‖)) := by
-        gcongr
-        calc
-          ‖B t (u t) z‖ ≤ ‖B t (u t)‖ * ‖z‖ := (B t (u t)).le_opNorm z
-          _ ≤ (‖B t‖ * ‖u t‖) * ‖z‖ := by
-            gcongr
-            exact (B t).le_opNorm (u t)
-          _ = ‖B t‖ * (‖u t‖ * ‖z‖) := by ring
-      _ ≤ max 0 K * (max 0 C * (‖u t‖ * ‖z‖)) := by
-        gcongr
-        · exact hct.trans (le_max_right 0 K)
-        · exact hBt.trans (le_max_right 0 C)
-      _ = max 0 K * max 0 C * ‖u t‖ * ‖z‖ := by ring
-  change ‖∫ t, c t * B t (u t) z ∂(timeMeasure T)‖ ≤ _
-  calc
-    ‖∫ t, c t * B t (u t) z ∂(timeMeasure T)‖ ≤
-        ∫ t, ‖c t * B t (u t) z‖ ∂(timeMeasure T) :=
-      norm_integral_le_integral_norm _
-    _ ≤ ∫ t, max 0 K * max 0 C * ‖u t‖ * ‖z‖ ∂(timeMeasure T) :=
-      integral_mono_ae hint.norm hmajor hpoint
-    _ = max 0 K * max 0 C * (∫ t, ‖u t‖ ∂(timeMeasure T)) * ‖z‖ := by
-      rw [integral_mul_const, integral_const_mul]
-    _ ≤ max 0 K * max 0 C * (Real.sqrt T * ‖u‖) * ‖z‖ := by
-      gcongr
-      exact TimeSobolev.integral_norm_le u
-    _ = max 0 K * max 0 C * Real.sqrt T * ‖u‖ * ‖z‖ := by ring
 
 private noncomputable def integralWeightedBilinearRight
     {Y Z : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
@@ -226,17 +296,17 @@ private theorem weighted_bilinear_identity_of_dense_span
   linarith
 
 private theorem dirichlet_weak_limit_identity_basis
-    {q : SmoothRiemannianMetric (I_half n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {q : SmoothRiemannianMetric (WeakLimit.halfSpaceModel n) M}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeakLimit.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeakLimit.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.halfSpaceModel n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakLimit.halfSpaceModel n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv A : ℝ) (hA : 0 ≤ A)
@@ -244,18 +314,18 @@ private theorem dirichlet_weak_limit_identity_basis
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := WeakLimit.halfSpaceModel n) G.metric t x| ≤ Bv)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q))
+      (riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q))
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (WeakLimit.halfSpaceModel n) x,
         Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
           (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
+      riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q)
     (γ : (m : ℕ) → ℝ →
       EuclideanSpace ℝ (smoothDirichletBasisFinset q m))
     (U : ℕ → timeL2 (H1ComplDirichlet q) T)
@@ -381,7 +451,7 @@ private theorem dirichlet_weak_limit_identity_basis
     filter_upwards [(Ico_ae_eq_Icc :
       Ico (0 : ℝ) T =ᵐ[volume] Icc (0 : ℝ) T)] with t ht
     intro htIcc
-    exact Eq.mpr ht htIcc
+    exact ht.mpr htIcc
   have hsequenceIdentity : ∀ᶠ m in atTop,
       -(∫ t in Icc (0 : ℝ) T,
           dη t * massForm t (U (φ m) t) v) -
@@ -398,8 +468,7 @@ private theorem dirichlet_weak_limit_identity_basis
     let w : EuclideanSpace ℝ s := EuclideanSpace.single j 1
     let J := smoothDirichletBasisFinIncl s
     have hw : J w = smoothDirichletBasisFunction q i := by
-      simpa only [s, j, w, J] using
-        smoothDirichletBasisFinIncl_single s i him
+      exact smoothDirichletBasisFinIncl_single s i him
     have hv : smoothToH1ComplDirichlet q (J w) = v := by
       rw [hw]
     have hmassIntegrable :=
@@ -445,14 +514,14 @@ private theorem dirichlet_weak_limit_identity_basis
       rw [intervalIntegrable_iff_integrableOn_Icc_of_le hT.le]
       change Integrable (fun t ↦ dη t * dirichletMass (G.metric t)
         (J (γ (φ m) t)) (J w)) (volume.restrict (Icc (0 : ℝ) T))
-      simpa only [timeMeasure] using hmassIntegrable.congr hmassEq
+      exact hmassIntegrable.congr hmassEq
     have hvariationInt : IntervalIntegrable
         (fun t ↦ η t * dirichletMassVariation G.metric t
           (J (γ (φ m) t)) (J w)) volume 0 T := by
       rw [intervalIntegrable_iff_integrableOn_Icc_of_le hT.le]
       change Integrable (fun t ↦ η t * dirichletMassVariation G.metric t
         (J (γ (φ m) t)) (J w)) (volume.restrict (Icc (0 : ℝ) T))
-      simpa only [timeMeasure] using hvariationIntegrable.congr hvariationEq
+      exact hvariationIntegrable.congr hvariationEq
     have hweakInt : IntervalIntegrable
         (fun t ↦ η t * dirichletWeakForm (G.metric t) (X t) (a t)
           (J (γ (φ m) t)) (J w)) volume 0 T := by
@@ -460,13 +529,13 @@ private theorem dirichlet_weak_limit_identity_basis
       change Integrable (fun t ↦ η t *
         dirichletWeakForm (G.metric t) (X t) (a t)
           (J (γ (φ m) t)) (J w)) (volume.restrict (Icc (0 : ℝ) T))
-      simpa only [timeMeasure] using hweakIntegrable.congr hweakEq
+      exact hweakIntegrable.congr hweakEq
     have hgalerkin := dirichletGalerkin_integrated_weak_identity hG hT.le hreg
       (fun k : s ↦ smoothDirichletBasisFunction q k) X a
       (hγcont (φ m)) (hγweak (φ m)) w η dη hηcont hηderiv hηT
-      (by simpa only [J, s, smoothDirichletBasisFinIncl] using hmassInt)
-      (by simpa only [J, s, smoothDirichletBasisFinIncl] using hvariationInt)
-      (by simpa only [J, s, smoothDirichletBasisFinIncl] using hweakInt)
+      hmassInt
+      hvariationInt
+      hweakInt
     have hgalerkin' :
         -(∫ t in (0 : ℝ)..T, dη t * dirichletMass (G.metric t)
             (J (γ (φ m) t)) (J w)) -
@@ -477,28 +546,28 @@ private theorem dirichlet_weak_limit_identity_basis
           ∫ t in (0 : ℝ)..T, η t *
             dirichletWeakForm (G.metric t) (X t) (a t)
               (J (γ (φ m) t)) (J w) := by
-      simpa only [J, s, smoothDirichletBasisFinIncl] using hgalerkin
+      exact hgalerkin
     have hmassIntegral :
         (∫ t in (0 : ℝ)..T, dη t * dirichletMass (G.metric t)
           (J (γ (φ m) t)) (J w)) =
         ∫ t in Icc (0 : ℝ) T, dη t * massForm t (U (φ m) t) v := by
       rw [intervalIntegral.integral_of_le hT.le,
         ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-      simpa only [timeMeasure] using integral_congr_ae hmassEq.symm
+      exact integral_congr_ae hmassEq.symm
     have hvariationIntegral :
         (∫ t in (0 : ℝ)..T, η t * dirichletMassVariation G.metric t
           (J (γ (φ m) t)) (J w)) =
         ∫ t in Icc (0 : ℝ) T, η t * variationForm t (U (φ m) t) v := by
       rw [intervalIntegral.integral_of_le hT.le,
         ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-      simpa only [timeMeasure] using integral_congr_ae hvariationEq.symm
+      exact integral_congr_ae hvariationEq.symm
     have hweakIntegral :
         (∫ t in (0 : ℝ)..T, η t * dirichletWeakForm (G.metric t) (X t) (a t)
           (J (γ (φ m) t)) (J w)) =
         ∫ t in Icc (0 : ℝ) T, η t * weakForm t (U (φ m) t) v := by
       rw [intervalIntegral.integral_of_le hT.le,
         ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-      simpa only [timeMeasure] using integral_congr_ae hweakEq.symm
+      exact integral_congr_ae hweakEq.symm
     have hinitial : dirichletMass (G.metric 0)
         (J (γ (φ m) 0)) (J w) =
         initialForm (smoothToLpDirichlet q
@@ -523,41 +592,40 @@ private theorem dirichlet_weak_limit_identity_basis
   have hleftLimit := (hmassLimit.neg.sub hvariationLimit).sub hinitialLimit
   have hleftAsRight := hleftLimit.congr' hsequenceIdentity
   have hidentity := tendsto_nhds_unique hleftAsRight hweakLimit
-  simpa only [massForm, variationForm, weakForm, initialForm, v,
-    ContinuousLinearMap.flip_apply] using hidentity
+  exact hidentity
 
 private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
-    {q : SmoothRiemannianMetric (I_half n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {q : SmoothRiemannianMetric (WeakLimit.halfSpaceModel n) M}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeakLimit.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeakLimit.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.halfSpaceModel n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakLimit.halfSpaceModel n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := WeakLimit.halfSpaceModel n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)),
+      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q)),
     ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞,
       ∃ hCg : 1 ≤ Cg,
       ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-        ∀ v : TangentSpace (I_half n) x,
+        ∀ v : TangentSpace (WeakLimit.halfSpaceModel n) x,
           Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
             (G.metric t).inner x v v ≤ Cg * q.inner x v v,
       ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
       ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-        riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-          Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q,
+        riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) (G.metric t) ≤
+          Cv • riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q,
       ∃ u : timeL2 (H1ComplDirichlet q) T, ‖u‖ ^ 2 ≤ C * ‖f₀‖ ^ 2 ∧
       ∀ (η dη : ℝ → ℝ),
         ContinuousOn η (Icc (0 : ℝ) T) →
@@ -582,14 +650,14 @@ private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
   refine ⟨C, hC, ?_⟩
   intro f₀
   obtain ⟨Cg, hCg, hequiv⟩ :=
-    exists_metric_equivalence_bound_on_icc_of_metricFamilySmoothOn
+    DifferentialGeometry.Geometry.Metric.Family.exists_metric_equivalence_bound_on_icc_of_metricFamilySmoothOn
       G.metric hG (fun _ ht ↦ D.regular_subset (hreg ht)) q
   obtain ⟨Cv, hCv0, hCvtop, hvolBoth⟩ := volume_uniform_equiv
-    (I := I_half n) (M := M) q G.metric isCompact_Icc
+    (I := WeakLimit.halfSpaceModel n) (M := M) q G.metric isCompact_Icc
     (fun x₀ i j ↦ hG.chartGramMatrix_continuousOn hreg x₀ i j)
   let hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q :=
+      riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q :=
     fun t ht ↦ (hvolBoth t ht).1
   obtain ⟨γ, U, hseq⟩ := hsequence f₀
   have hUnorm : ∀ m, ‖U m‖ ≤ Real.sqrt (C * ‖f₀‖ ^ 2) := by
@@ -597,7 +665,7 @@ private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
     rw [← Real.sqrt_sq (norm_nonneg (U m))]
     exact Real.sqrt_le_sqrt (hseq m).2.2.2.2
   obtain ⟨φ, u, hφ, hUweak⟩ :=
-    exists_weakly_convergent_subsequence_timeL2_H1ComplDirichlet q U hUnorm
+    exists_weakly_convergent_subsequence_timeL2 q U hUnorm
   have hunorm : ‖u‖ ^ 2 ≤ C * ‖f₀‖ ^ 2 := by
     have hs : ‖u‖ ^ 2 ≤ Real.sqrt (C * ‖f₀‖ ^ 2) * ‖u‖ := by
       have hlim : Tendsto (fun m => inner ℝ (U (φ m)) u) atTop (𝓝 (‖u‖ ^ 2)) := by
@@ -702,27 +770,27 @@ private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
     smul_eq_mul] using hall
 
 theorem exists_uniform_dirichlet_integrated_weak_solution_norm_sq_le
-    {q : SmoothRiemannianMetric (I_half n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {q : SmoothRiemannianMetric (WeakLimit.halfSpaceModel n) M}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeakLimit.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeakLimit.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.halfSpaceModel n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakLimit.halfSpaceModel n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := WeakLimit.halfSpaceModel n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)),
+      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q)),
     ∃ u : timeL2 (H1ComplDirichlet q) T,
       IsIntegratedWeakSolution hG hT.le hreg X a Bx Bv hX htrace f₀ u ∧
       ‖u‖ ^ 2 ≤ C * ‖f₀‖ ^ 2 := by
@@ -734,27 +802,27 @@ theorem exists_uniform_dirichlet_integrated_weak_solution_norm_sq_le
   exact ⟨u, ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, hu⟩, hubound⟩
 
 theorem exists_dirichlet_integrated_weak_solution
-    {q : SmoothRiemannianMetric (I_half n) M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {q : SmoothRiemannianMetric (WeakLimit.halfSpaceModel n) M}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := WeakLimit.halfSpaceModel n) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := WeakLimit.halfSpaceModel n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.halfSpaceModel n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakLimit.halfSpaceModel n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |Integration.Measure.Family.traceTimeDerivMetric (I := WeakLimit.halfSpaceModel n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+      (riemannianVolumeMeasure (I := WeakLimit.halfSpaceModel n) (M := M) q)) :
     ∃ u : timeL2 (H1ComplDirichlet q) T,
       IsIntegratedWeakSolution hG hT.le hreg X a Bx Bv hX htrace f₀ u := by
   obtain ⟨C, hC, hsolution⟩ := exists_uniform_dirichlet_integrated_weak_solution_norm_sq_le

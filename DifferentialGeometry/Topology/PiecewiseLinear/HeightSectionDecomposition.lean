@@ -3,9 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
-import DifferentialGeometry.Topology.PiecewiseLinear.FiberFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
+public import DifferentialGeometry.Topology.PlanarJordan.RegionRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
+
+@[expose] public section
 
 open Set
 

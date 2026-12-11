@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Neck.CollarPartition
-import DifferentialGeometry.Geometry.Neck.CollarPatch
-import DifferentialGeometry.Geometry.Neck.ScaleComparison
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CollarScaleEstimate
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CollarScaleEstimate
+public import DifferentialGeometry.Geometry.Neck.CollarPartition
+public import DifferentialGeometry.Geometry.Neck.CollarPatch
+public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+
+public section
 
 noncomputable section
 open Set Bundle Topology
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Geometry.Affine DifferentialGeometry.Topology.Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 private theorem abs_mvfderiv_affine_sign

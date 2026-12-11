@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ImmersionPullback
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ImmersionPullback
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+
+public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ open scoped Bundle Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-private theorem diskMapPartial_comp_of_mdifferentiableAt
+theorem diskMapPartial_comp_of_mdifferentiableAt
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]
@@ -24,15 +28,13 @@ private theorem diskMapPartial_comp_of_mdifferentiableAt
   exact congrArg (fun L : ℂ →L[ℝ] F => L v)
     (mfderiv_comp z (hp.mdifferentiableAt (by simp)) hU)
 
-
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
 
-/-- An immersion preserves energy density for its literal pullback metric at
-any point where the parametrization is differentiable. -/
+omit [T2Space M] in
 theorem diskMapEnergyDensity_pullback_immersion
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
@@ -51,8 +53,7 @@ theorem diskMapEnergyDensity_pullback_immersion
     rfl
   simp only [diskMapEnergyDensity, hinner]
 
-/-- Interior smoothness suffices to preserve the area of the same continuous
-disk under an immersion with the pullback metric. -/
+omit [T2Space M] in
 theorem riemannianDiskArea_pullback_immersion_of_smoothInterior
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
@@ -65,8 +66,7 @@ theorem riemannianDiskArea_pullback_immersion_of_smoothInterior
   exact riemannianAreaDensity_pullback_immersion g p hp himm
     ((hu.contMDiffAt (Metric.isOpen_ball.mem_nhds hz)).mdifferentiableAt (by simp))
 
-/-- The energy densities of the same smooth-interior disk and its projection
-agree almost everywhere on the closed disk. -/
+omit [T2Space M] in
 theorem diskMapEnergyDensity_pullback_immersion_ae_of_smoothInterior
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)
@@ -79,8 +79,7 @@ theorem diskMapEnergyDensity_pullback_immersion_ae_of_smoothInterior
   exact diskMapEnergyDensity_pullback_immersion g p hp himm
     ((hu.contMDiffAt (Metric.isOpen_ball.mem_nhds hz)).mdifferentiableAt (by simp))
 
-/-- Finite energy transfers between the same smooth-interior disk and its
-projection without a Lipschitz hypothesis on that disk. -/
+omit [T2Space M] in
 theorem integrableOn_diskMapEnergyDensity_pullback_immersion_iff_of_smoothInterior
     (g : SmoothRiemannianMetric 𝓘(ℝ, F) N) (p : M → N)
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ p)

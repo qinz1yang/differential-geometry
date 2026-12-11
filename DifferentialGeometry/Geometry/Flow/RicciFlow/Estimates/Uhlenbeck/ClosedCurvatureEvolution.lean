@@ -1,5 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.ClosedMetricGauge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.ClosedMetricGauge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 
@@ -12,7 +40,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open CovariantDerivative
 open scoped Bundle Manifold ContDiff Topology RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -24,28 +52,28 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem exists_uhlenbeck_curvatureOperator_sections_evolution_on_closed_interval
-    [SigmaCompactSpace M] {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    [SigmaCompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Set.Icc a b ⊆ D.carrier) (hreg : Set.Ioo a b ⊆ D.regular)
     {t₀ : ℝ} (ht₀ : t₀ ∈ Set.Icc c b) (hdim : Module.finrank ℝ F = 3)
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι₀ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι₀ x).toContinuousLinearMap))
-    (h₀ : ∀ x v w, (S.family.metric t₀).inner x (ι₀ x v) (ι₀ x w) = ⟪v, w⟫) :
+    (h₀ : ∀ x v w, (S.metric t₀).inner x (ι₀ x v) (ι₀ x w) = ⟪v, w⟫) :
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     ∃ ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x,
       (∀ x, ι t₀ x = ι₀ x) ∧
-      (∀ t ∈ Set.Icc c b, ∀ x v w, (S.family.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫) ∧
+      (∀ t ∈ Set.Icc c b, ∀ x v w, (S.metric t).inner x (ι t x v) (ι t x w) = ⟪v, w⟫) ∧
       let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
-        ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
+        ((S.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
         (by
           have hT := mem_algebraicCurvatureTensorSubmodule.mp
-            (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric t) x)
+            (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric t) x)
           exact hT.compContinuousLinearMap (ι t x).toContinuousLinearMap)
       ∃ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
         (fun x : M => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x))⟯,
@@ -61,12 +89,12 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution_on_closed_interval
       ∀ t ∈ Set.Ioo c b, ∃ cov : CovariantDerivative I (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)),
         CovariantDerivative.ContMDiffCovariantDerivative cov ∞ ∧ cov.IsMetricCompatible ∧
         ∀ x, HasDerivAt (fun s => A s x)
-          (rawBundleEndomorphismConnLap (S.family.metric t) cov (fun y => A t y) x +
+          (rawBundleEndomorphismConnLap (S.metric t) cov (fun y => A t y) x +
             (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap) t := by
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   obtain ⟨ι, hinit, hι, _, hder, hmetric⟩ :=
@@ -87,16 +115,17 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution_on_closed_interval
   have hιt : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι t y).toContinuousLinearMap) :=
     hι.comp_contMDiff hpair (fun y => ⟨htclosed, Set.mem_univ y⟩)
-  let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
+  let cov : CovariantDerivative I F V := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
-    (LeviCivita (S.family.metric t))
+    (leviCivitaConnection (S.metric t))
   have hp := traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_of_ricci_ode
     (F := F) (V := V) S hS ι hopen ht hιt (hmetric t htclosed) hdim
     (fun x v => (hder x v t htclosed).mono Set.Ioo_subset_Icc_self)
+  have hAder := hp.2.2 A (fun s hs => hA s ⟨hs.1.le, hs.2.le⟩)
   refine ⟨cov.exteriorPower 2, hp.1, hp.2.1, ?_⟩
   intro x
-  exact (hp.2.2 A (fun s hs => hA s ⟨hs.1.le, hs.2.le⟩) x).hasDerivAt
+  exact (hAder x).hasDerivAt
     (isOpen_Ioo.mem_nhds ht)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

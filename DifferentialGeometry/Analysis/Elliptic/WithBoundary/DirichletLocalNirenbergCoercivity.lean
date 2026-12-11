@@ -1,20 +1,20 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.FluxBounds
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMulDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergDerivative
-import DifferentialGeometry.Analysis.Elliptic.MetricDensity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergDerivative
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMulDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.FluxBounds
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
@@ -29,9 +29,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 omit [T2Space M] [CompactSpace M] in
 private theorem continuousOn_chart_inverse_partial
     (α : M) {Ω : Set EuStd}
@@ -116,7 +113,7 @@ private theorem integral_local_dirichlet_nirenberg_flux_eq
   have hsecond : MemLp (fun z => R z * D i u z) 2 (volume.restrict Ω) :=
     hR.fun_mul (r := 2) (Lp.memLp (D i u))
   have hV : MemLp V 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs v).memLp
   have hCP : EqOn (fun z => C z * P z) A Ω := by
     intro z hz
     dsimp only [C, P]
@@ -166,7 +163,6 @@ private theorem integral_local_dirichlet_nirenberg_sum_eq
         hη hηc k i j s hηs u u (A i j) (hA i j)).symm))
   simpa only [Finset.sum_neg_distrib] using hs
 
-
 theorem local_dirichlet_nirenberg_lower_bound
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -206,7 +202,7 @@ theorem local_dirichlet_nirenberg_lower_bound
       C * ((∑ i, ∫ z in tsupport η, (D i u z)^2) + ∫ z in tsupport η, (Sobolev.diffQuot k s U z)^2) := by
   intro P U D R hcoer hAL hRL hηd d ε Cg Cw C
   have hU : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hRcont (i j) : ContinuousOn (R i j) Ω :=
     ((((densityOnEuclid_contDiffOn q α).continuousOn.mono
       (hΩs.trans (image_mono interior_subset))).mul (hA i j)).mul
@@ -228,4 +224,4 @@ theorem local_dirichlet_nirenberg_lower_bound
   rw [hsum] at hflux
   exact hflux.2
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

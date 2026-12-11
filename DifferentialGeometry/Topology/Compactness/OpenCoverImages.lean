@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Compactness.EventualLocality
-import Mathlib.Topology.Compactness.LocallyCompact
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Topology.Compactness.EventualLocality
+
+public section
 
 open Set Filter
 

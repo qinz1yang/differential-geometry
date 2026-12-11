@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoRegrouping
+module
 
-/-!
-# The transverse coordinate bound on an actual rank-two splitting
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
-A length-two minimizing prefix nearly saturating one coordinate has small
-transverse coordinate. Both endpoints remain in the source ball of the same KL map.
--/
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +12,7 @@ noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem rankTwo_transverse_bound {ν e : ℝ} (he : 0 ≤ e) (he1 : e < 1)
     (hν : 0 ≤ ν) (hνe : ν ≤ e) (v : EuclideanSpace ℝ (Fin 2))
@@ -32,7 +31,7 @@ private theorem rankTwo_transverse_bound {ν e : ℝ} (he : 0 ≤ e) (he1 : e < 
     nlinarith [sq_nonneg e]
   exact (sq_le_sq₀ (abs_nonneg _) (by positivity)).mp (by rwa [sq_abs])
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] {q : X} {y : Y} {ν e : ℝ}
 
@@ -51,6 +50,6 @@ theorem rankTwo_transverse_coordinate_bound
       simpa only [v, dist_eq_norm] using hf).trans (by linarith)
   exact rankTwo_transverse_bound he he1 F.error_pos.le hνe v hnorm hsat
 
-end KleinerLottApprox
+end KleinerLottApproximation.KleinerLottApprox
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

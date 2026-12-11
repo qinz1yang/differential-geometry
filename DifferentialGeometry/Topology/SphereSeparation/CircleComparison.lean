@@ -1,6 +1,16 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.Homotopy.Equiv
-import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
+public import DifferentialGeometry.Topology.Homotopy.PuncturedSpace
+public import DifferentialGeometry.Topology.Homotopy.PuncturedSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,15 +19,11 @@ open unitInterval
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 abbrev EuclideanPlane := EuclideanSpace ℝ (Fin 2)
 
-
-abbrev CircleOne := Metric.sphere (0 : EuclideanPlane) 1
-
+noncomputable abbrev CircleOne := Metric.sphere (0 : EuclideanPlane) 1
 
 abbrev PuncturedPlane := ({0}ᶜ : Set EuclideanPlane)
-
 
 noncomputable def puncturedPlaneRadialProjection : C(PuncturedPlane, CircleOne) where
   toFun x := ⟨NormedSpace.normalize x.1, by
@@ -27,7 +33,6 @@ noncomputable def puncturedPlaneRadialProjection : C(PuncturedPlane, CircleOne) 
     apply Continuous.subtype_mk
     exact ((continuous_norm.comp continuous_subtype_val).inv₀
       (fun x ↦ norm_ne_zero_iff.mpr x.2)).smul continuous_subtype_val
-
 
 def circleOneInclusionPuncturedPlane : C(CircleOne, PuncturedPlane) where
   toFun x := ⟨x.1, by
@@ -46,7 +51,7 @@ theorem puncturedPlaneRadialProjection_circleOneInclusion (x : CircleOne) :
   exact NormedSpace.normalize_eq_self_of_norm_eq_one
     (by simpa only [mem_sphere_zero_iff_norm] using x.2)
 
-private theorem radialHomotopyCoefficient_pos
+theorem radialHomotopyCoefficient_pos
     (t : unitInterval) (x : PuncturedPlane) :
     0 < (1 - (t : ℝ)) * ‖(x.1 : EuclideanPlane)‖⁻¹ + (t : ℝ) := by
   have hnorm : 0 < ‖(x.1 : EuclideanPlane)‖ := norm_pos_iff.mpr x.2
@@ -96,16 +101,8 @@ noncomputable def puncturedPlaneRadialHomotopy :
     simp
 
 noncomputable def puncturedPlaneHomotopyEquivCircleOne :
-    ContinuousMap.HomotopyEquiv PuncturedPlane CircleOne where
-  toFun := puncturedPlaneRadialProjection
-  invFun := circleOneInclusionPuncturedPlane
-  left_inv := ⟨puncturedPlaneRadialHomotopy⟩
-  right_inv := by
-    rw [show puncturedPlaneRadialProjection.comp circleOneInclusionPuncturedPlane =
-      ContinuousMap.id CircleOne by
-        apply ContinuousMap.ext
-        intro x
-        exact puncturedPlaneRadialProjection_circleOneInclusion x]
+    ContinuousMap.HomotopyEquiv PuncturedPlane CircleOne :=
+  puncturedSpaceHomotopyEquivSphere (E := EuclideanPlane)
 
 noncomputable def singularChainsPuncturedPlaneHomotopyEquivCircleOne :
     HomotopyEquiv
@@ -125,7 +122,7 @@ noncomputable def euclideanPlanePunctureHomotopyEquivCircleOne
     (a : EuclideanPlane) :
     ContinuousMap.HomotopyEquiv ({a}ᶜ : Set EuclideanPlane) CircleOne :=
   (euclideanPlanePunctureHomeomorphPuncturedPlane a).toHomotopyEquiv.trans
-    puncturedPlaneHomotopyEquivCircleOne
+    (puncturedSpaceHomotopyEquivSphere (E := EuclideanPlane))
 
 noncomputable def singularChainsEuclideanPlanePunctureHomotopyEquivCircleOne
     (a : EuclideanPlane) :
@@ -173,22 +170,8 @@ def twoPointComplHomeomorphNestedCompl
 
 noncomputable def sphereTwoTwoPointComplHomotopyEquivCircleOne
     (p q : SphereTwo) (hpq : p ≠ q) :
-    ContinuousMap.HomotopyEquiv ({p, q}ᶜ : Set SphereTwo) CircleOne := by
-  let qp : ({p}ᶜ : Set SphereTwo) := ⟨q, by simp [hpq.symm]⟩
-  let e := sphereTwoPunctureHomeomorph p
-  let a : EuclideanPlane := e qp
-  let er : ({qp}ᶜ : Set ({p}ᶜ : Set SphereTwo)) ≃ₜ
-      ({a}ᶜ : Set EuclideanPlane) :=
-    e.subtype (by
-      intro x
-      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-      constructor
-      · intro hx h
-        exact hx (e.injective h)
-      · intro hx h
-        exact hx (congr_arg e h))
-  exact ((twoPointComplHomeomorphNestedCompl p q hpq).trans er).toHomotopyEquiv.trans
-    (euclideanPlanePunctureHomotopyEquivCircleOne a)
+    ContinuousMap.HomotopyEquiv ({p, q}ᶜ : Set SphereTwo) CircleOne :=
+  twoPointComplSphereHomotopyEquivSphere 2 p q hpq
 
 noncomputable def singularChainsSphereTwoTwoPointComplHomotopyEquivCircleOne
     (p q : SphereTwo) (hpq : p ≠ q) :

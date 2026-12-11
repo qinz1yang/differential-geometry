@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.ProductSlice
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,13 +16,13 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
 
-private theorem halfLineT2 : T2Space (EuclideanHalfSpace 1) := by
+theorem halfLineT2 : T2Space (EuclideanHalfSpace 1) := by
   unfold EuclideanHalfSpace
   infer_instance
 
 attribute [local instance] halfLineT2
 
-private def halfLineMetric : SmoothRiemannianMetric (𝓡∂ 1) (EuclideanHalfSpace 1) :=
+def halfLineMetric : SmoothRiemannianMetric (𝓡∂ 1) (EuclideanHalfSpace 1) :=
   (euclideanMetric (E := EuclideanSpace ℝ (Fin 1))).pullback
     (𝓡∂ 1) (𝓡∂ 1).contMDiff (fun _ => by
       rw [(𝓡∂ 1).hasMFDerivAt.mfderiv]
@@ -38,7 +41,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem contMDiff_exponentialDepth (κ : ℝ) :
+theorem contMDiff_exponentialDepth (κ : ℝ) :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞
       (fun r : EuclideanHalfSpace 1 => Real.exp (-κ * r.val 0)) := by
   have hcoord : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞
@@ -49,7 +52,7 @@ private theorem contMDiff_exponentialDepth (κ : ℝ) :
 
 def SmoothRiemannianMetric.exponentialWarpedEnd (g : SmoothRiemannianMetric I M)
     (κ : ℝ) : SmoothRiemannianMetric (I.prod (𝓡∂ 1)) (M × EuclideanHalfSpace 1) :=
-  Diffeomorph.pullbackMetricCross
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (halfLineMetric.warpedProduct g
       (fun r => Real.exp (-κ * r.val 0)) (contMDiff_exponentialDepth κ)
       (fun _ => Real.exp_pos _))
@@ -71,12 +74,11 @@ def SmoothRiemannianMetric.exponentialWarpedEnd (g : SmoothRiemannianMetric I M)
     congr 1
     ring
   simp only [SmoothRiemannianMetric.exponentialWarpedEnd,
-    Diffeomorph.pullbackMetricCross_inner, Diffeomorph.coe_prodComm]
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, Diffeomorph.coe_prodComm]
   erw [hd, SmoothRiemannianMetric.warpedProduct_inner]
   change halfLineMetric.inner p.2 v.2 w.2 +
     Real.exp (-κ * p.2.val 0) ^ 2 * g.inner p.1 v.1 w.1 = _
   rw [halfLineMetric_inner, he]
-
 
 theorem SmoothRiemannianMetric.exponentialWarpedEnd_sliceFst
     (g : SmoothRiemannianMetric I M) (κ : ℝ) (r : EuclideanHalfSpace 1) :

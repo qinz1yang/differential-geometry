@@ -1,25 +1,127 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
+module
 
-/-!
-# Bijectivity of the cone fold from local data
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldFermi
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
+public import DifferentialGeometry.Analysis.Complex.NormSq
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-Lane A4Q (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §8 and erratum
-item 8). For a `ConeShape` `σ` the target is `basePlus = {‖u‖ < 3, 0 ≤ Im u}`, with the hole
-`‖u + 3/2‖ > 1/2` removed when `v₂` is the cusp `0` (`θ₂ = 0`). `bijOn_of_local` turns the local
-facts of the concrete fold (smoothness on an open set containing the closed triangle, positive
-Jacobian off the vertices, real values exactly on the walls, injectivity, the one-sided wall
-images, the vertex values and the cusp limits) into `Set.BijOn f σ.triangle σ.basePlus` by
-K16f's open–closed argument: `f` of the open triangle is open (inverse function theorem), hence
-lies in `{Im > 0}`; it is closed in the preconnected open upper target because the cusp limits
-confine the preimage of a neighbourhood to the compact truncation `{Im z ≤ Y, δ ≤ ‖z‖}` of the
-triangle and the walls have real image (`isPreconnected_upperDisc`, `isCompact_truncation`,
-`closure_image_inter_subset`); the real segments are reached by the intermediate value theorem
-along the three walls (`exists_wallOne_eq`, `exists_wallZero_eq`, `exists_wallTwo_eq`). No apex
-germ and no monotonicity along the walls is needed; the vertices lie on the walls and never
-enter the interior argument. `im_eq_zero_of_wall_identities` derives the wall reality from the
-frozen reflection identities.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,15 +130,13 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def upperDisc (S : Set ℂ) : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ ∀ c ∈ S, 1 / 2 < ‖u - c‖}
 
 private def arcSet : Set ℂ :=
   (fun θ : ℝ => ((5 / 2 : ℝ) : ℂ) * exp (θ * I)) '' Set.Ioo 0 Real.pi
 
-private theorem isPreconnected_arcSet : IsPreconnected arcSet :=
-  isPreconnected_Ioo.image _ (by fun_prop)
 
 private theorem mem_arcSet {v : ℂ} (hv : ‖v‖ = 5 / 2) (him : 0 < v.im) : v ∈ arcSet := by
   refine ⟨Complex.arg v, ⟨lt_of_le_of_ne (Complex.arg_nonneg_iff.2 him.le) fun h => by
@@ -80,51 +180,60 @@ theorem isPreconnected_upperDisc {S : Set ℂ} (hS : ∀ c ∈ S, c.im = 0 ∧ �
     have hk : (5 / 2) / ‖u‖ ≤ 1 := (div_le_one hu0).2 hbig
     refine ⟨seg ∪ arcSet, ?_, Or.inr hbase, Or.inl ⟨1, ⟨hk, le_rfl⟩, by simp⟩,
       (isPreconnected_Icc.image _ (by fun_prop)).union _ ⟨(5 / 2) / ‖u‖, ⟨le_rfl, hk⟩, rfl⟩
-        (mem_arcSet ?_ ?_) isPreconnected_arcSet⟩
+        (mem_arcSet ?_ ?_) (isPreconnected_Ioo.image _ (by fun_prop))⟩
     · rintro w (⟨t, ⟨ht1, ht2⟩, rfl⟩ | hw)
       · have ht0 : 0 < t := lt_of_lt_of_le (by positivity) ht1
         have hnt : ‖(t : ℂ) * u‖ = t * ‖u‖ := by
           rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
         have hlo : 5 / 2 ≤ t * ‖u‖ := by rwa [div_le_iff₀ hu0] at ht1
-        have hhi : t * ‖u‖ ≤ ‖u‖ := by nlinarith
-        refine ⟨by rw [hnt]; linarith, ?_, fun c hc => ?_⟩
+        have hhi : t * ‖u‖ ≤ ‖u‖ := by
+          calc t * ‖u‖ ≤ 1 * ‖u‖ := mul_le_mul_of_nonneg_right ht2 hu0.le
+            _ = ‖u‖ := one_mul _
+        refine ⟨by rw [hnt]; exact lt_of_le_of_lt hhi hn3, ?_, fun c hc => ?_⟩
         · simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
-          positivity
+          exact mul_pos ht0 him
         · have h2 := norm_sub_norm_le ((t : ℂ) * u) c
           rw [hnt] at h2
-          linarith [(hS c hc).2]
+          linarith only [hlo, h2, (hS c hc).2]
       · exact arcSet_subset hS hw
     · rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
       field_simp
     · simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
       positivity
-  · have hre : |u.re| < 5 / 2 := by
-      have := Complex.abs_re_le_norm u
-      linarith
+  · have hre : |u.re| < 5 / 2 :=
+      lt_of_le_of_lt (Complex.abs_re_le_norm u) hsmall
     have hq : 0 < 25 / 4 - u.re ^ 2 := by
       have := sq_lt_sq' (abs_lt.1 hre).1 (abs_lt.1 hre).2
-      nlinarith
+      nlinarith only [this]
     set T := Real.sqrt (25 / 4 - u.re ^ 2)
     have hT2 : T ^ 2 = 25 / 4 - u.re ^ 2 := Real.sq_sqrt hq.le
     have hT0 : 0 < T := Real.sqrt_pos.2 hq
     have hnu : ‖u‖ ^ 2 = u.re ^ 2 + u.im ^ 2 := by
       rw [Complex.sq_norm, Complex.normSq_apply]
       ring
-    have hiT : u.im < T := by nlinarith
+    have hnsmall : ‖u‖ ^ 2 < (5 / 2 : ℝ) ^ 2 :=
+      (sq_lt_sq₀ (norm_nonneg u) (by norm_num)).2 hsmall
+    have hiT : u.im < T :=
+      (sq_lt_sq₀ him.le hT0.le).1 (by nlinarith only [hnu, hT2, hnsmall])
     let seg := (fun t : ℝ => (u.re : ℂ) + (t : ℂ) * I) '' Set.Icc u.im T
     have hend : (u.re : ℂ) + (T : ℂ) * I ∈ arcSet := by
       apply mem_arcSet
       · have : ‖(u.re : ℂ) + (T : ℂ) * I‖ ^ 2 = (5 / 2) ^ 2 := by
           rw [Complex.sq_norm, Complex.normSq_apply]
           simp
-          nlinarith
+          nlinarith only [hT2]
         exact (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).1 this
       · simpa using hT0
     refine ⟨seg ∪ arcSet, ?_, Or.inr hbase, Or.inl ⟨u.im, ⟨le_rfl, hiT.le⟩, ?_⟩,
       (isPreconnected_Icc.image _ (by fun_prop)).union _ ⟨T, ⟨hiT.le, le_rfl⟩, rfl⟩ hend
-        isPreconnected_arcSet⟩
+        (isPreconnected_Ioo.image _ (by fun_prop))⟩
     · rintro w (⟨t, ⟨ht1, ht2⟩, rfl⟩ | hw)
-      · have hw2 : ∀ c : ℂ, ‖(u.re : ℂ) + (t : ℂ) * I - c‖ ^ 2 =
+      · have ht0 : 0 < t := lt_of_lt_of_le him ht1
+        have htsq_lo : u.im ^ 2 ≤ t ^ 2 := by
+          simpa only [pow_two] using mul_le_mul ht1 ht1 him.le ht0.le
+        have htsq_hi : t ^ 2 ≤ T ^ 2 := by
+          simpa only [pow_two] using mul_le_mul ht2 ht2 ht0.le hT0.le
+        have hw2 : ∀ c : ℂ, ‖(u.re : ℂ) + (t : ℂ) * I - c‖ ^ 2 =
             (u.re - c.re) ^ 2 + (t - c.im) ^ 2 := by
           intro c
           rw [Complex.sq_norm, Complex.normSq_apply]
@@ -138,31 +247,24 @@ theorem isPreconnected_upperDisc {S : Set ℂ} (hS : ∀ c ∈ S, c.im = 0 ∧ �
         refine ⟨?_, ?_, fun c hc => ?_⟩
         · have h0 := hw2 0
           simp only [Complex.zero_re, Complex.zero_im, sub_zero] at h0
-          have : ‖(u.re : ℂ) + (t : ℂ) * I‖ ^ 2 < 3 ^ 2 := by nlinarith
+          have : ‖(u.re : ℂ) + (t : ℂ) * I‖ ^ 2 < 3 ^ 2 := by
+            nlinarith only [h0, hT2, htsq_hi]
           exact (sq_lt_sq₀ (norm_nonneg _) (by norm_num)).1 this
         · simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re,
             Complex.I_re, Complex.I_im, mul_zero, mul_one, zero_add]
-          linarith
+          simpa only [add_zero] using ht0
         · obtain ⟨hci, -⟩ := hS c hc
           have h0 := hw2 c
           have h1 := hu2 c
           have h3 := hholes c hc
-          have h3' : (1 / 2) ^ 2 < ‖u - c‖ ^ 2 := by nlinarith [norm_nonneg (u - c)]
+          have h3' : (1 / 2) ^ 2 < ‖u - c‖ ^ 2 :=
+            (sq_lt_sq₀ (by norm_num) (norm_nonneg _)).2 h3
           rw [hci] at h0 h1
-          have : (1 / 2) ^ 2 < ‖(u.re : ℂ) + (t : ℂ) * I - c‖ ^ 2 := by nlinarith
+          have : (1 / 2) ^ 2 < ‖(u.re : ℂ) + (t : ℂ) * I - c‖ ^ 2 := by
+            nlinarith only [h0, h1, htsq_lo, h3']
           exact (sq_lt_sq₀ (by norm_num) (norm_nonneg _)).1 this
       · exact arcSet_subset hS hw
     · exact Complex.re_add_im u
-
-theorem norm_of_im_eq_zero {u : ℂ} (h : u.im = 0) : ‖u‖ = |u.re| := by
-  have e : u = (u.re : ℂ) := Complex.ext (by simp) (by simp [h])
-  calc ‖u‖ = ‖(u.re : ℂ)‖ := by rw [← e]
-    _ = |u.re| := by rw [Complex.norm_real, Real.norm_eq_abs]
-
-theorem norm_add_three_halves_of_im_eq_zero {u : ℂ} (h : u.im = 0) :
-    ‖u + 3 / 2‖ = |u.re + 3 / 2| := by
-  have e : u + 3 / 2 = ((u.re + 3 / 2 : ℝ) : ℂ) := Complex.ext (by simp) (by simp [h])
-  rw [e, Complex.norm_real, Real.norm_eq_abs]
 
 def wallZeroPt (y : ℝ) : ℂ := (y : ℂ) * I
 
@@ -186,45 +288,25 @@ variable (σ : ConeShape)
 
 def openTarget : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ (σ.θ₂ = 0 → 1 / 2 < ‖u + 3 / 2‖)}
 
-def triangleInterior : Set ℂ := {z | 0 < z.im ∧ ∀ i, 0 < σ.wallSide i z}
-
-theorem continuous_wallSide (i : Fin 3) : Continuous (σ.wallSide i) := by
-  fin_cases i
-  · exact Complex.continuous_re
-  · exact continuous_const.sub Complex.continuous_re
-  · change Continuous fun z : ℂ => (z.re - σ.centre) ^ 2 + z.im ^ 2 - 1 / 16
-    fun_prop
-
-theorem isOpen_triangleInterior : IsOpen σ.triangleInterior := by
-  have : σ.triangleInterior = {z | 0 < z.im} ∩ ⋂ i, {z | 0 < σ.wallSide i z} := by
-    ext z
-    simp [triangleInterior]
-  rw [this]
-  exact (isOpen_lt continuous_const Complex.continuous_im).inter
-    (isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (σ.continuous_wallSide i))
-
-theorem triangleInterior_subset : σ.triangleInterior ⊆ σ.triangle :=
-  fun _ hz => ⟨hz.1, fun i => (hz.2 i).le⟩
-
 theorem exists_wall_of_not_mem_interior {z : ℂ} (hz : z ∈ σ.triangle)
-    (hz' : z ∉ σ.triangleInterior) : ∃ i, σ.wallSide i z = 0 := by
+    (hz' : z ∉ σ.patchInt) : ∃ i, σ.wallSide i z = 0 := by
   by_contra hc
   push Not at hc
   exact hz' ⟨hz.1, fun i => lt_of_le_of_ne (hz.2 i) (Ne.symm (hc i))⟩
 
-theorem vertexOne_not_mem_triangleInterior : σ.vertexOne ∉ σ.triangleInterior := fun h => by
+theorem vertexOne_not_mem_triangleInterior : σ.vertexOne ∉ σ.patchInt := fun h => by
   have := h.2 1
   change 0 < σ.width - σ.vertexOne.re at this
   rw [vertexOne_re] at this
   linarith
 
-theorem vertexTwo_not_mem_triangleInterior : σ.vertexTwo ∉ σ.triangleInterior := fun h => by
+theorem vertexTwo_not_mem_triangleInterior : σ.vertexTwo ∉ σ.patchInt := fun h => by
   have := h.2 0
   change 0 < σ.vertexTwo.re at this
   rw [vertexTwo_re] at this
   linarith
 
-theorem centre_mem_triangleInterior : (⟨σ.width / 2, 1⟩ : ℂ) ∈ σ.triangleInterior := by
+theorem centre_mem_triangleInterior : (⟨σ.width / 2, 1⟩ : ℂ) ∈ σ.patchInt := by
   have hW := σ.width_pos
   refine ⟨by change (0 : ℝ) < 1; norm_num, fun i => ?_⟩
   fin_cases i
@@ -274,11 +356,6 @@ theorem isPreconnected_openTarget : IsPreconnected σ.openTarget := by
   · rw [norm_neg]
     norm_num
 
-theorem cos_θ₁_lt_one' : Real.cos σ.θ₁ < 1 := by
-  have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [σ.θ₁_le, Real.pi_pos])
-    σ.θ₁_pos
-  rwa [Real.cos_zero] at this
-
 theorem cos_θ₂_lt_one (h : 0 < σ.θ₂) : Real.cos σ.θ₂ < 1 := by
   have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [σ.θ₂_le, Real.pi_pos]) h
   rwa [Real.cos_zero] at this
@@ -307,7 +384,7 @@ theorem im_pos_of_truncation {z : ℂ} {δ : ℝ} (hδ : 0 < δ) (h0 : 0 ≤ z.i
   change 0 ≤ σ.width - z.re at h1'
   change 0 ≤ (z.re - σ.centre) ^ 2 + z.im ^ 2 - 1 / 16 at h2'
   rw [← h] at h2'
-  have hc1 := σ.cos_θ₁_lt_one'
+  have hc1 := σ.cos_θ₁_lt_one
   have hW := σ.width_sub_centre
   have hcq := σ.centre_le_quarter
   have hs1 : z.re - σ.centre < 1 / 4 := by linarith
@@ -390,20 +467,20 @@ variable {U : Set ℂ} {f : ℂ → ℂ}
 theorem isOpen_image_triangleInterior (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
     (hf : ContDiffOn ℝ ∞ f U)
     (hdet : ∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → (fderiv ℝ f z).det ≠ 0) :
-    IsOpen (f '' σ.triangleInterior) := by
+    IsOpen (f '' σ.patchInt) := by
   rw [isOpen_iff_mem_nhds]
   rintro _ ⟨z, hz, rfl⟩
-  have hzU := hTU (σ.triangleInterior_subset hz)
-  exact image_mem_nhds_of_det_ne_zero (σ.isOpen_triangleInterior.mem_nhds hz)
+  have hzU := hTU (σ.patchInt_subset_triangle hz)
+  exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (σ.isOpen_patchInt.mem_nhds hz)
     (hf.contDiffAt (hU.mem_nhds hzU))
     (hdet z hzU (fun h => σ.vertexOne_not_mem_triangleInterior (h ▸ hz))
       (fun h => σ.vertexTwo_not_mem_triangleInterior (h ▸ hz)))
 
-theorem mapsTo_triangleInterior_openTarget (hopen : IsOpen (f '' σ.triangleInterior))
+theorem mapsTo_triangleInterior_openTarget (hopen : IsOpen (f '' σ.patchInt))
     (hmaps : Set.MapsTo f σ.triangle σ.basePlus) :
-    Set.MapsTo f σ.triangleInterior σ.openTarget := by
+    Set.MapsTo f σ.patchInt σ.openTarget := by
   intro z hz
-  have hfz := hmaps (σ.triangleInterior_subset hz)
+  have hfz := hmaps (σ.patchInt_subset_triangle hz)
   refine ⟨hfz.1, lt_of_le_of_ne hfz.2.1 fun h0 => ?_, hfz.2.2⟩
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hopen (f z) ⟨z, hz, rfl⟩
   have hmem : f z - ((r / 2 : ℝ) : ℂ) * I ∈ Metric.ball (f z) r := by
@@ -411,7 +488,7 @@ theorem mapsTo_triangleInterior_openTarget (hopen : IsOpen (f '' σ.triangleInte
       mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
     linarith
   obtain ⟨w, hw, hfw⟩ := hball hmem
-  have := (hmaps (σ.triangleInterior_subset hw)).2.1
+  have := (hmaps (σ.patchInt_subset_triangle hw)).2.1
   rw [hfw] at this
   simp only [Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one,
     Complex.ofReal_im, Complex.I_re, mul_zero, add_zero] at this
@@ -422,13 +499,14 @@ theorem closure_image_inter_subset (hTU : σ.triangle ⊆ U) (hf : ContDiffOn �
     (hinf : ∀ ε > 0, ∃ Y : ℝ, ∀ z ∈ σ.triangle, Y < z.im → 3 - ε < ‖f z‖)
     (hzero : σ.θ₂ = 0 → ∀ ε > 0, ∃ δ > 0, ∀ z ∈ σ.triangle, ‖z‖ < δ →
       ‖f z + 3 / 2‖ < 1 / 2 + ε) :
-    closure (f '' σ.triangleInterior) ∩ σ.openTarget ⊆ f '' σ.triangleInterior := by
+    closure (f '' σ.patchInt) ∩ σ.openTarget ⊆ f '' σ.patchInt := by
   rintro v ⟨hvc, hv3, hvim, hvh⟩
   obtain ⟨Y, hY⟩ := hinf ((3 - ‖v‖) / 2) (by linarith)
   set s := (‖v + 3 / 2‖ + 1 / 2) / 2 with hs
   set N := {w : ℂ | ‖w‖ < (‖v‖ + 3) / 2 ∧ (σ.θ₂ = 0 → s < ‖w + 3 / 2‖)} with hN
   have hNo : IsOpen N := by
-    refine (isOpen_lt continuous_norm continuous_const).inter ?_
+    refine IsOpen.inter (s := {w : ℂ | ‖w‖ < (‖v‖ + 3) / 2})
+      (t := {w : ℂ | σ.θ₂ = 0 → s < ‖w + 3 / 2‖}) (isOpen_lt continuous_norm continuous_const) ?_
     by_cases h : σ.θ₂ = 0
     · simp only [h, true_implies]
       exact isOpen_lt continuous_const ((continuous_id.add continuous_const).norm)
@@ -466,13 +544,13 @@ theorem closure_image_inter_subset (hTU : σ.triangle ⊆ U) (hf : ContDiffOn �
   have hcomp : IsCompact (f '' K) :=
     (σ.isCompact_truncation Y δ hδ0).image_of_continuousOn
       (hf.continuousOn.mono fun z hz => hTU hz.1)
-  have hv1 : v ∈ closure (N ∩ f '' σ.triangleInterior) := hNo.inter_closure ⟨hvN, hvc⟩
+  have hv1 : v ∈ closure (N ∩ f '' σ.patchInt) := hNo.inter_closure ⟨hvN, hvc⟩
   have hv2 : v ∈ f '' K := by
     refine hcomp.isClosed.closure_subset (closure_mono ?_ hv1)
     rintro _ ⟨hwN, z, hz, rfl⟩
-    exact ⟨z, hKmem z (σ.triangleInterior_subset hz) hwN, rfl⟩
+    exact ⟨z, hKmem z (σ.patchInt_subset_triangle hz) hwN, rfl⟩
   obtain ⟨z, hzK, rfl⟩ := hv2
-  by_cases hzI : z ∈ σ.triangleInterior
+  by_cases hzI : z ∈ σ.patchInt
   · exact ⟨z, hzI, rfl⟩
   · obtain ⟨i, hi⟩ := σ.exists_wall_of_not_mem_interior hzK.1 hzI
     have := hreal i z hzK.1 hi
@@ -486,9 +564,9 @@ theorem openTarget_subset_image (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
     (hinf : ∀ ε > 0, ∃ Y : ℝ, ∀ z ∈ σ.triangle, Y < z.im → 3 - ε < ‖f z‖)
     (hzero : σ.θ₂ = 0 → ∀ ε > 0, ∃ δ > 0, ∀ z ∈ σ.triangle, ‖z‖ < δ →
       ‖f z + 3 / 2‖ < 1 / 2 + ε) :
-    σ.openTarget ⊆ f '' σ.triangleInterior := by
+    σ.openTarget ⊆ f '' σ.patchInt := by
   have hopen := isOpen_image_triangleInterior hU hTU hf hdet
-  have hne : (σ.openTarget ∩ f '' σ.triangleInterior).Nonempty :=
+  have hne : (σ.openTarget ∩ f '' σ.patchInt).Nonempty :=
     ⟨_, mapsTo_triangleInterior_openTarget hopen hmaps σ.centre_mem_triangleInterior,
       _, σ.centre_mem_triangleInterior, rfl⟩
   exact σ.isPreconnected_openTarget.subset_of_closure_inter_subset hopen hne
@@ -565,7 +643,7 @@ theorem wallZeroPt_mem {y : ℝ} (hy : Real.sin σ.θ₂ / 4 ≤ y) (hy0 : 0 < y
 theorem arcPt_sq_lt {x : ℝ} (hx0 : 0 ≤ x) (hxW : x ≤ σ.width) (hpos : 0 < x ∨ 0 < σ.θ₂) :
     (x - σ.centre) ^ 2 < 1 / 16 := by
   have hW := σ.width_sub_centre
-  have hc1 := σ.cos_θ₁_lt_one'
+  have hc1 := σ.cos_θ₁_lt_one
   have hcq := σ.centre_le_quarter
   have hcn := σ.centre_nonneg
   have h1 : x - σ.centre < 1 / 4 := by linarith
@@ -634,7 +712,8 @@ variable {f : ℂ → ℂ}
 theorem re_lt_three_of_mem_basePlus {u : ℂ} (hu : u ∈ σ.basePlus) (h : u.im = 0) :
     |u.re| < 3 := by
   have := hu.1
-  rwa [norm_of_im_eq_zero h] at this
+  have e : u = (u.re : ℂ) := Complex.ext (by simp) (by simp [h])
+  rwa [e, Complex.norm_real, Real.norm_eq_abs] at this
 
 theorem exists_wallOne_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
     (hreal : ∀ i : Fin 3, ∀ z ∈ σ.triangle, σ.wallSide i z = 0 → (f z).im = 0)
@@ -661,7 +740,10 @@ theorem exists_wallOne_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
     obtain ⟨hz, hw⟩ := σ.wallOnePt_mem hY'2
     have h1 := hY _ hz (by rw [wallOnePt_im]; exact hY'1)
     have h2 := hw1 _ hz hw
-    rw [norm_of_im_eq_zero (hreal 1 _ hz hw), abs_of_nonneg (by linarith)] at h1
+    have him := hreal 1 _ hz hw
+    have e : f (σ.wallOnePt Y') = ((f (σ.wallOnePt Y')).re : ℂ) :=
+      Complex.ext (by simp) (by simp [him])
+    rw [e, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (by linarith)] at h1
     simp only [hg]
     linarith
   obtain ⟨y, hy, hgy⟩ := intermediate_value_Icc hY'2 hgc ⟨by rw [hga]; exact ht1, hgb.le⟩
@@ -695,7 +777,10 @@ theorem exists_wallZero_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
     obtain ⟨hz, hw⟩ := σ.wallZeroPt_mem (le_trans hsin hY'2) (by linarith)
     have h1 := hY _ hz (by rw [wallZeroPt_im]; exact hY'1)
     have h2 := hw0 _ hz hw
-    rw [norm_of_im_eq_zero (hreal 0 _ hz hw), abs_of_neg (by linarith)] at h1
+    have him := hreal 0 _ hz hw
+    have e : f (wallZeroPt Y') = ((f (wallZeroPt Y')).re : ℂ) :=
+      Complex.ext (by simp) (by simp [him])
+    rw [e, Complex.norm_real, Real.norm_eq_abs, abs_of_neg (by linarith)] at h1
     simp only [hg]
     linarith
   have key : ∀ y₀, 0 < y₀ → Real.sin σ.θ₂ / 4 ≤ y₀ → y₀ ≤ Y' → t ≤ g y₀ →
@@ -717,7 +802,7 @@ theorem exists_wallZero_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
     obtain ⟨hz, hw⟩ := σ.wallZeroPt_mem (by rw [h, Real.sin_zero]; linarith) hy₀0
     have h1 := hδ _ hz (by rw [norm_wallZeroPt hy₀0.le]; exact hy₀δ)
     have h2 := hw0 _ hz hw
-    rw [norm_add_three_halves_of_im_eq_zero (hreal 0 _ hz hw), abs_of_nonpos (by linarith)] at h1
+    rw [DifferentialGeometry.Analysis.Complex.norm_add_ofReal_of_im_eq_zero (hreal 0 _ hz hw), abs_of_nonpos (by linarith)] at h1
     simp only [hg]
     linarith
   · have hθ : 0 < σ.θ₂ := lt_of_le_of_ne σ.θ₂_nonneg (Ne.symm h)
@@ -773,7 +858,7 @@ theorem exists_wallTwo_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
       exact (sq_lt_sq₀ (norm_nonneg _) hδ0.le).1 h2
     have h1 := hδ _ hz hn
     have h2 := hw2 _ hz hw
-    rw [norm_add_three_halves_of_im_eq_zero (hreal 2 _ hz hw), abs_of_nonneg (by linarith)] at h1
+    rw [DifferentialGeometry.Analysis.Complex.norm_add_ofReal_of_im_eq_zero (hreal 2 _ hz hw), abs_of_nonneg (by linarith)] at h1
     simp only [hg]
     linarith
   · have hθ : 0 < σ.θ₂ := lt_of_le_of_ne σ.θ₂_nonneg (Ne.symm h)
@@ -804,13 +889,13 @@ theorem bijOn_of_local {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : σ
   rcases hu.2.1.lt_or_eq with him | him
   · obtain ⟨z, hz, hzu⟩ := openTarget_subset_image hU hTU hf hdet hreal hmaps hinf hzero
       ⟨hu.1, him, hu.2.2⟩
-    exact ⟨z, σ.triangleInterior_subset hz, hzu⟩
+    exact ⟨z, σ.patchInt_subset_triangle hz, hzu⟩
   · have him' : u.im = 0 := him.symm
     have hu3 := re_lt_three_of_mem_basePlus hu him'
     have hue : u = (u.re : ℂ) := Complex.ext (by simp) (by simp [him'])
     have hhole : σ.θ₂ = 0 → 1 / 2 < |u.re + 3 / 2| := fun h => by
       have := hu.2.2 h
-      rwa [norm_add_three_halves_of_im_eq_zero him'] at this
+      rwa [DifferentialGeometry.Analysis.Complex.norm_add_ofReal_of_im_eq_zero him'] at this
     obtain ⟨a1, a2⟩ := abs_lt.1 hu3
     rw [hue]
     rcases le_or_gt (3 / 2) u.re with h1 | h1
@@ -846,7 +931,7 @@ theorem tendsto_outerProfile_atTop {K Y₁ Y₂ : ℝ} (hK : 0 < K) (hY : Y₁ <
   have h2 : Filter.Tendsto (outerReparam K Y₁ Y₂) Filter.atTop (𝓝 (Real.sqrt K)) := by
     refine h1.congr' ?_
     filter_upwards [Filter.eventually_ge_atTop Y₂] with y hy
-    rw [outerReparam, coneStep_eq_one hY hy]
+    rw [outerReparam, timeCutoff_eq_one_of_le hY hy]
     ring
   have h3 := ((contDiff_coneProfile hK).continuous.tendsto (Real.sqrt K)).comp h2
   rw [coneProfile_sqrt hK] at h3
@@ -863,7 +948,7 @@ theorem exists_outerProfile_gt {K Y₁ Y₂ : ℝ} (hK : 0 < K) (hY : Y₁ < Y�
   linarith [(abs_lt.1 this).1]
 
 theorem cuspZeroHeight_lt_of_norm_lt (h : σ.θ₂ = 0) {η : ℝ} (hη : 0 < η) :
-    ∃ δ > 0, ∀ z ∈ σ.triangle, ‖z‖ < δ → cuspZeroHeight z < η := by
+    ∃ δ > 0, ∀ z ∈ σ.triangle, ‖z‖ < δ → Geometry.Hyperbolic.cuspZeroHeight z < η := by
   refine ⟨min (1 / 4) (η / 2), lt_min (by norm_num) (by positivity), fun z hz hzn => ?_⟩
   have hc := σ.cusp_centre h
   have hy := hz.1
@@ -884,7 +969,7 @@ theorem cuspZeroHeight_lt_of_norm_lt (h : σ.θ₂ = 0) {η : ℝ} (hη : 0 < η
   have hx2 : z.re * z.re ≤ (4 * z.im ^ 2) * (4 * z.im ^ 2) := mul_le_mul hxy hxy h0 (by positivity)
   have hy2 : z.im ^ 2 ≤ 1 / 16 := by nlinarith
   have hy4' : (4 * z.im ^ 2) * (4 * z.im ^ 2) ≤ z.im * z.im := by nlinarith
-  rw [cuspZeroHeight, Complex.normSq_apply, div_lt_iff₀ hy]
+  rw [Geometry.Hyperbolic.cuspZeroHeight, Complex.normSq_apply, div_lt_iff₀ hy]
   nlinarith
 
 theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
@@ -899,8 +984,8 @@ theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : �
     {Y₁ Y₂ H : ℝ} (hY : Y₁ < Y₂)
     (hinf : ∀ z ∈ σ.triangle, H < z.im → ‖f z‖ = outerProfile σ.constK Y₁ Y₂ z.im)
     {B : ℝ} (hB : 0 < B)
-    (hzero : σ.θ₂ = 0 → ∀ z ∈ σ.triangle, cuspZeroHeight z < B →
-      ‖f z + 3 / 2‖ = coneProfile σ.constK (cuspZeroHeight z)) :
+    (hzero : σ.θ₂ = 0 → ∀ z ∈ σ.triangle, Geometry.Hyperbolic.cuspZeroHeight z < B →
+      ‖f z + 3 / 2‖ = coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z)) :
     Set.BijOn f σ.triangle σ.basePlus := by
   have hK := σ.constK_pos
   refine σ.bijOn_of_local hU hTU hf hdet hreal hinj hmaps hw0 hw1 hw2 hv1 hv2 ?_ ?_
@@ -916,8 +1001,8 @@ theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : �
     refine ⟨δ, hδ, fun z hz hzn => ?_⟩
     have hlt := hδ' z hz hzn
     rw [hzero h z hz (lt_of_lt_of_le hlt (min_le_right _ _))]
-    have hnn : 0 ≤ cuspZeroHeight z := div_nonneg (normSq_nonneg _) hz.1.le
-    have := hηε (x := cuspZeroHeight z) (by
+    have hnn : 0 ≤ Geometry.Hyperbolic.cuspZeroHeight z := div_nonneg (normSq_nonneg _) hz.1.le
+    have := hηε (x := Geometry.Hyperbolic.cuspZeroHeight z) (by
       rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
       exact lt_of_lt_of_le hlt (min_le_left _ _))
     have h0 : coneProfile σ.constK 0 = 1 / 2 := by simp [coneProfile]
@@ -926,4 +1011,4 @@ theorem bijOn_of_local' {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : �
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

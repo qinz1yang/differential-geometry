@@ -3,20 +3,21 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.Slope
+
+@[expose] public section
 
 open Filter Set Topology
 
 namespace DifferentialGeometry.Toponogov
 
 structure LowerSupportAt (f : ℝ → ℝ) (I : Set ℝ) (x : ℝ) where
-
   support : ℝ → ℝ
-
   supportDeriv : ℝ → ℝ
-
   supportSecondDeriv : ℝ
-
   domain : Set ℝ
   domain_mem_nhds : domain ∈ 𝓝 x
   domain_subset : domain ⊆ I

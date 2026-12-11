@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullSectionalRankRigidity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullSectionalRankRigidity
+
+public section
 
 set_option autoImplicit false
 
@@ -10,8 +13,6 @@ open scoped Manifold ContDiff RealInnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

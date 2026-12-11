@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
+public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
+
+public section
 
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open VanKampen
 
@@ -39,8 +43,7 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_simplyConnectedSpace
   let _ : PathConnectedSpace (↑(c.negativeCover ∩ c.positiveCover)) :=
     c.collarMiddleHomeomorph.surjective.pathConnectedSpace c.collarMiddleHomeomorph.continuous
   have hn : ¬ SimplyConnectedSpace (↑(c.negativeCover ∩ c.positiveCover)) := by
-    intro h
-    let _ := h
+    intro _h
     exact hS eh.symm.simplyConnectedSpace
   obtain ⟨g, hg⟩ := exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace hn
     (overlapBasepoint c.negativeCover c.positiveCover x hx)
@@ -53,4 +56,4 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_simplyConnectedSpace
   · exact ⟨a, ha, Or.inl hleft⟩
   · exact ⟨a, ha, Or.inr hright⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

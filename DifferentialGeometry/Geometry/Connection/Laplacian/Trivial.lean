@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Connection.Trivial
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import Mathlib.Analysis.InnerProductSpace.Trace
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+
+public section
 
 noncomputable section
 
@@ -15,10 +18,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem rawBundleConnLap_trivial_eq_laplacian [BoundarylessManifold I M]
+theorem rawBundleConnLap_trivial_eq_laplacian
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     rawBundleConnLap g (CovariantDerivative.trivial I M ℝ) f x =
-      laplacian (LeviCivita g) g f x := by
+      laplacian (leviCivitaConnection g) g f x := by
   let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
   let targetNorm : ∀ y : M, NormedAddCommGroup (TangentSpace I y) := fun y =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y
@@ -42,13 +45,13 @@ theorem rawBundleConnLap_trivial_eq_laplacian [BoundarylessManifold I M]
   let _ : NeZero (Module.finrank ℝ E) := ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
   have hX := (smoothOrthoFrame_smooth g x i).mdifferentiableAt (x := x) (by simp)
   have hfSection : ContMDiffAt I (I.prod 𝓘(ℝ, ℝ)) 2 (T% f) x :=
-    (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
+    (contMDiffAt_section_iff (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr hf
   have hθ := ((CovariantDerivative.trivial_contMDiff I M ℝ ∞).contMDiffAt
     (m := 1) hfSection (by norm_num)).mdifferentiableAt one_ne_zero
   change MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
     (fun y => (⟨y, mvfderiv I f y⟩ : TotalSpace (E →L[ℝ] ℝ)
       (fun y => TangentSpace I y →L[ℝ] ℝ))) x at hθ
-  have hpair := cotangentCov_dualPairing (LeviCivita g) hθ hX (frame i)
+  have hpair := cotangentCov_dualPairing (leviCivitaConnection g) hθ hX (frame i)
   have hflat : metricFlat g (gradientFun g f) = mvfderiv I f := by
     funext y
     ext v
@@ -57,7 +60,7 @@ theorem rawBundleConnLap_trivial_eq_laplacian [BoundarylessManifold I M]
     (frame i) (frame i)
   rw [hflat] at hdual
   change mvfderiv I (fun y => mvfderiv I f y (smoothOrthoFrame g x i y)) x (frame i) -
-    mvfderiv I f x (LeviCivita g (smoothOrthoFrame g x i) x (frame i)) = _
+    mvfderiv I f x (leviCivitaConnection g (smoothOrthoFrame g x i) x (frame i)) = _
   rw [hpair, hdual, add_sub_cancel_right]
   change g.inner x _ (frame i) = g.inner x (b i) _
   have hb : b i = frame i := congrFun (OrthonormalBasis.coe_mk _ _) i

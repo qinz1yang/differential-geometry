@@ -1,31 +1,25 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
-import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremOrientableCh5Port
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.CenteredDiskSimplexMap
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
+module
+
+public import Mathlib.Basic.Finite.Sigma
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressingDiskOfTwoSidedSurface
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
+
 set_option autoImplicit false
-
-/-!
-# Compressing discs and π₁-injectivity of embedded tori
-
-A compressing disc for a map `τ : S → X` is a topological embedding of the closed unit disc
-whose boundary circle runs through the image of `τ` along a loop that is not nullhomotopic in
-`S`, while its interior misses that image. Such a disc makes `π₁(τ)` non-injective. Conversely,
-let `τ` be an injective two-sided torus in a Hausdorff space `X` that becomes a polyhedron under
-a homeomorphism from an oriented closed combinatorial 3-manifold `|K|`. If `π₁(τ)` is not
-injective, the PL loop theorem gives a PL compressing disc in `|K|`, which is carried back to
-`X`. Such a presentation exists as soon as `X` has a PL atlas in which `τ` is a PL piece and
-every combinatorial triangulation of `X` is orientable. The tori of a reconstruction of a
-smooth torus assembly are two-sided through their seams, so incompressibility is equivalent to
-the absence of compressing discs once these two triangulation inputs are available.
--/
 
 noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v w
 variable {S : Type u} {X : Type v} [TopologicalSpace S] [TopologicalSpace X]
 
@@ -40,16 +34,18 @@ theorem not_injective_fundamentalGroup_map_of_freeLoop (τ : C(S, X)) (γ : free
   let p : Path (γ 0) (γ 0) := circleToPath ⟨γ, rfl⟩
   have hp : pathToCircle p = γ :=
     congrArg Subtype.val ((basedPathCircleHomeomorph (γ 0)).apply_symm_apply ⟨γ, rfl⟩)
-  have h1 : FundamentalGroup.map τ (γ 0) (Path.Homotopic.Quotient.mk p) = 1 := by
+  have h1 : FundamentalGroup.map τ (γ 0) (.fromPath (Path.Homotopic.Quotient.mk p)) = 1 := by
+    apply CategoryTheory.End.ext
     apply Path.Homotopic.Quotient.eq.mpr
     apply (pathToCircle_nullhomotopic_iff (p.map τ.continuous)).mp
     rw [pathToCircle_natural, hp]
     exact hτγ
-  have h2 : (show FundamentalGroup S (γ 0) from Path.Homotopic.Quotient.mk p) = 1 :=
+  have h2 : (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) = 1 :=
     hinj (h1.trans (map_one _).symm)
   apply hγ
   rw [← hp]
-  exact (pathToCircle_nullhomotopic_iff p).mpr (Path.Homotopic.Quotient.eq.mp h2)
+  exact (pathToCircle_nullhomotopic_iff p).mpr
+    (Path.Homotopic.Quotient.eq.mp (congrArg CategoryTheory.End.asHom h2))
 
 theorem IsCompressingDisk.not_injective {τ : C(S, X)} {d : C(closedDisk, X)}
     (h : IsCompressingDisk τ d) : ∃ x, ¬ Function.Injective (FundamentalGroup.map τ x) := by
@@ -395,15 +391,15 @@ theorem hasPLPresentation_of_hasPLPieceAtlas [T2Space X] [CompactSpace X] {τ : 
   rw [heq, ← htr.1.image_eq]
   exact (isPolyhedron_space S.complex).image_of_isPiecewiseAffineOn htr.2.1 htr.1.injOn
 
-end GC.Topology
+end DifferentialGeometry.Topology
 
-namespace GC.Endpoint
-namespace SmoothAssembly
-open GC.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold
+namespace Smooth
+open DifferentialGeometry.Topology
 universe u
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
 
-theorem isTwoSided_range_torusInPrime (A : SmoothAssembly G)
+theorem isTwoSided_range_torusInPrime (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count) :
     IsTwoSided (range (A.torusInPrime r i)) := by
   have h := isTwoSided_range_of_openPartialHomeomorph
@@ -419,14 +415,14 @@ theorem isTwoSided_range_torusInPrime (A : SmoothAssembly G)
   rw [he] at h
   exact h
 
-theorem not_incompressible_of_isCompressingDisk (A : SmoothAssembly G)
+theorem not_incompressible_of_isCompressingDisk (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count)
     {d : C(closedDisk, P.Carrier)} (hd : IsCompressingDisk (A.torusInPrime r i) d) :
     ¬ A.Incompressible r := by
   obtain ⟨x, hx⟩ := hd.not_injective
   exact fun h => hx (h i x)
 
-theorem exists_isTameCompressingDisk_of_not_incompressible (A : SmoothAssembly G)
+theorem exists_isTameCompressingDisk_of_not_incompressible (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P)
     (hP : ∀ i, HasPLPresentation (A.torusInPrime r i)) (h : ¬ A.Incompressible r) :
     ∃ i d, IsTameCompressingDisk (A.torusInPrime r i) d := by
@@ -435,7 +431,7 @@ theorem exists_isTameCompressingDisk_of_not_incompressible (A : SmoothAssembly G
   exact ⟨i, exists_isTameCompressingDisk_of_hasPLPresentation
     (A.torusInPrime_isEmbedding r i).injective (hP i) (A.isTwoSided_range_torusInPrime r i) hx⟩
 
-theorem incompressible_iff_of_hasPLPresentation (A : SmoothAssembly G)
+theorem incompressible_iff_of_hasPLPresentation (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P)
     (hP : ∀ i, HasPLPresentation (A.torusInPrime r i)) :
     A.Incompressible r ↔ ∀ i d, ¬ IsCompressingDisk (A.torusInPrime r i) d := by
@@ -447,7 +443,7 @@ theorem incompressible_iff_of_hasPLPresentation (A : SmoothAssembly G)
     obtain ⟨i, d, hd⟩ := A.exists_isTameCompressingDisk_of_not_incompressible r hP hn
     exact h i d hd.isCompressingDisk
 
-theorem incompressible_iff_of_hasPLPieceAtlas (A : SmoothAssembly G)
+theorem incompressible_iff_of_hasPLPieceAtlas (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P)
     (hA : ∀ i, HasPLPieceAtlas (A.torusInPrime r i))
     (hO : IsTriangulationOrientable P.Carrier) :
@@ -455,5 +451,5 @@ theorem incompressible_iff_of_hasPLPieceAtlas (A : SmoothAssembly G)
   A.incompressible_iff_of_hasPLPresentation r fun i =>
     hasPLPresentation_of_hasPLPieceAtlas (hA i) hO
 
-end SmoothAssembly
-end GC.Endpoint
+end Smooth
+end DifferentialGeometry.Topology.ThreeManifold

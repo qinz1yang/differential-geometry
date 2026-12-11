@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Geodesic.EquationGerm
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry
 
 open Filter Set TopologicalSpace
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -25,14 +29,14 @@ private theorem isGeodesicAt_map_of_local_isometry
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
     (hmetric : ∀ (x : M) (v w : TangentSpace I x),
       g.inner x v w = h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
-    {gamma : ℝ → M} {t : ℝ} (hgamma : IsGeodesicAt g gamma t) :
-    IsGeodesicAt h (fun s ↦ f (gamma s)) t := by
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+    {gamma : ℝ → M} {t : ℝ} (hgamma : Equation.IsGeodesicAt g gamma t) :
+    Equation.IsGeodesicAt h (fun s ↦ f (gamma s)) t := by
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨U, hUsub, hUopen, htU⟩ := mem_nhds_iff.mp
     (DifferentialGeometry.Geometry.eventually_isGeodesicAt hgamma)
   have hcont : ContinuousOn gamma U :=
     fun s hs ↦ (hUsub hs).continuousAt.continuousWithinAt
-  have hgeo : IsGeodesicOn g gamma U :=
+  have hgeo : Equation.IsGeodesicOn g gamma U :=
     fun s hs ↦ (hUsub hs).hasGeodesicEquationAt
   apply DifferentialGeometry.Geometry.isGeodesicAt_of_isGeodesicOn h
     (hUopen.mem_nhds htU) (geoOn_map_localIso g h hf hmetric hUopen hcont hgeo)
@@ -45,10 +49,10 @@ theorem isGeodesicAt_map_of_local_isometry_on
     (hmetric : ∀ (x : M), x ∈ U → ∀ v w : TangentSpace I x,
       g.inner x v w = h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w))
     {gamma : ℝ → M} {t : ℝ} (ht : gamma t ∈ U)
-    (hgamma : IsGeodesicAt g gamma t) :
-    IsGeodesicAt h (fun s ↦ f (gamma s)) t := by
+    (hgamma : Equation.IsGeodesicAt g gamma t) :
+    Equation.IsGeodesicAt h (fun s ↦ f (gamma s)) t := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let O : Opens M := ⟨U, hU⟩
   let gammaO : ℝ → O := fun s ↦
     if hs : gamma s ∈ U then ⟨gamma s, hs⟩ else ⟨gamma t, ht⟩
@@ -60,7 +64,7 @@ theorem isGeodesicAt_map_of_local_isometry_on
   have hgammaOamb := DifferentialGeometry.Geometry.isGeodesicAt_congr hgamma heq
   obtain ⟨V, hVsub, hVopen, htV⟩ := mem_nhds_iff.mp
     (DifferentialGeometry.Geometry.eventually_isGeodesicAt hgammaOamb)
-  have hgeoO : IsGeodesicOn (g.restrictOpen O) gammaO V :=
+  have hgeoO : Equation.IsGeodesicOn (g.restrictOpen O) gammaO V :=
     (geodesicOn_open_iff g O gammaO V).mpr
       (fun s hs ↦ (hVsub hs).hasGeodesicEquationAt)
   have hcontO : ContinuousOn gammaO V := by
@@ -68,7 +72,7 @@ theorem isGeodesicAt_map_of_local_isometry_on
     apply continuous_induced_rng.mpr
     exact continuousOn_iff_continuous_domRestrict.mp
       (fun s hs ↦ (hVsub hs).continuousAt.continuousWithinAt)
-  have hgammaO : IsGeodesicAt (g.restrictOpen O) gammaO t :=
+  have hgammaO : Equation.IsGeodesicAt (g.restrictOpen O) gammaO t :=
     DifferentialGeometry.Geometry.isGeodesicAt_of_isGeodesicOn
       (g.restrictOpen O) (hVopen.mem_nhds htV) hgeoO hcontO
   have hfO : IsLocalDiffeomorph I J ∞ (fun x : O ↦ f (x : M)) :=
@@ -92,4 +96,4 @@ theorem isGeodesicAt_map_of_local_isometry_on
   filter_upwards [heq] with s hs
   exact congrArg f hs.symm
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry

@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.DiscreteSubset
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.DiscreteSubset
+
+public section
 
 set_option autoImplicit false
 
 open Bundle Filter Set Topology
 open scoped Manifold
 
-namespace DifferentialGeometry.VectorBundle
+namespace DifferentialGeometry.Topology.VectorField.VectorBundle
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜]
   {B : Type*} [TopologicalSpace B]
@@ -54,7 +58,7 @@ theorem finite_zeroSet_of_isolated [CompactSpace B] {v : ∀ x, E x}
     self_mem_nhdsWithin] with y hy hyv
   exact hy hyv
 
-end DifferentialGeometry.VectorBundle
+end DifferentialGeometry.Topology.VectorField.VectorBundle
 
 namespace DifferentialGeometry.VectorField
 
@@ -67,6 +71,6 @@ theorem finite_zeroSet [CompactSpace M] {v : ∀ x : M, TangentSpace I x}
     (hv : Continuous (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hzeros : ∀ x, v x = 0 → ∀ᶠ y in 𝓝 x, v y = 0 → y = x) :
     {x | v x = 0}.Finite :=
-  DifferentialGeometry.VectorBundle.finite_zeroSet_of_isolated 𝕜 hv hzeros
+  DifferentialGeometry.Topology.VectorField.VectorBundle.finite_zeroSet_of_isolated 𝕜 hv hzeros
 
 end DifferentialGeometry.VectorField

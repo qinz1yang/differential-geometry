@@ -1,27 +1,66 @@
-import DifferentialGeometry.Analysis.Elliptic.Poisson
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
 
-/-!
-# Variable-metric Poisson stability
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
+public import DifferentialGeometry.Analysis.Elliptic.Poincare
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.MeasureTheory.Measure.OpenPos
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
 
-Review 17 §6.2 (and §5.3 step 4): stability of mean-zero solutions of `Δ_g f = q` when the metric
-varies, on a compact connected closed manifold.
-
-* `exists_poincare_const`: the Poincaré inequality `∫ u² ≤ C ∫ |∇u|²` for mean-zero smooth `u`,
-  from the spectral gap and the eigenbasis of the Laplacian (Parseval) and Green's identity.
-* `exists_poincare_const_of_uniformlyEquivalent`: one Poincaré constant for all metrics that are
-  `Λ`-equivalent to a fixed metric (volume densities and gradient norms are compared pointwise).
-* `tendsto_meanZero_poisson_of_metric_tendsto`: if `g k → gInf` in the background `C¹` sense
-  (`metricDerivNorm a (g k) gInf h → 0` uniformly for `a ≤ 1`), `q k → qInf` uniformly, and
-  `f k`, `fInf` are the mean-zero solutions, then `f k → fInf` in `L²(g k)` and
-  `∇(f k - fInf) → 0` in `L²(g k)` (estimates of order one in `L²`). The proof combines the uniform
-  Poincaré inequality, the energy identity, the Laplacian difference estimate
-  `lapDiff_sq_le` and the convergence of the volume densities (mean normalisation).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -31,14 +70,14 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators lp
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic
 
-open DifferentialGeometry.Integral.Measure
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
 
 section Poincare
 
@@ -53,365 +92,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem inner_smoothToLp_eq_integral_mul'
-    (g : SmoothRiemannianMetric I M) (f h : SmoothScalar g) :
-    ⟪smoothToLp (I := I) (M := M) g f, smoothToLp (I := I) (M := M) g h⟫_ℝ =
-      ∫ x, f.toFun x * h.toFun x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [MeasureTheory.L2.inner_def]
-  apply integral_congr_ae
-  filter_upwards [MemLp.coeFn_toLp (p := (2 : ℝ≥0∞))
-      (μ := riemannianVolumeMeasure (I := I) (M := M) g) f.memLp_two,
-    MemLp.coeFn_toLp (p := (2 : ℝ≥0∞))
-      (μ := riemannianVolumeMeasure (I := I) (M := M) g) h.memLp_two] with x hx₁ hx₂
-  rw [smoothToLp_apply, smoothToLp_apply, hx₁, hx₂, Real.inner_apply]
-
-private theorem inner_eigenbasis_eq_zero_of_eigenvalue_zero [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I M) (q : SmoothScalar g)
-    (hq : (∫ x, q.toFun x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0)
-    (i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-      Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val)))
-    (hi : laplacianEigenvalueOf i.1.val = 0) :
-    ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
-      smoothToLp (I := I) (M := M) g q⟫_ℝ = 0 := by
-  classical
-  let b := resolventEigenbasisSigma (I := I) (M := M) g i
-  have hbridge : b = resolventHilbertEigenbasisSigma (I := I) (M := M) g i := rfl
-  have hμ1 : i.1.val = 1 := by
-    have hne : i.1.val ≠ 0 := i.1.val_ne_zero
-    unfold laplacianEigenvalueOf at hi
-    rw [div_eq_zero_iff] at hi
-    rcases hi with h | h
-    · linarith
-    · exact absurd h hne
-  have hmem : b ∈ resolventEigenspace (I := I) (M := M) g i.1.val := by
-    rw [hbridge]
-    simpa only [resolventHilbertEigenbasisSigma_apply] using
-      resolventEigenbasisVec_mem (I := I) (M := M) g i
-  have hRu : resolventL2 (I := I) (M := M) g b = b := by
-    have h := (mem_resolventEigenspace_iff (I := I) (M := M) g i.1.val b).mp hmem
-    rw [hμ1, one_smul] at h
-    exact h
-  let v : laplacianDomain (I := I) (M := M) g :=
-    ⟨resolvent (I := I) (M := M) g b,
-      (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨b, rfl⟩⟩
-  have hv : (v : H1Compl (I := I) (M := M) g) = resolvent (I := I) (M := M) g b := rfl
-  have hpre : laplacianDomain.preimage (I := I) (M := M) g v = b := by
-    apply resolvent_injective (I := I) (M := M) g
-    rw [resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g v, hv]
-  have hlap : laplacianOp (I := I) (M := M) g v = 0 := by
-    rw [laplacianOp_apply, hpre, hv, ← resolventL2_apply, hRu, sub_self]
-  obtain ⟨f, hfΔ, hfcls⟩ := exists_smooth_representative_of_laplacianOp_eq_smoothToLp
-    (I := I) (M := M) g (0 : SmoothScalar g) v (by rw [hlap, map_zero])
-  have hfΔzero : ∀ x : M, ΔG (I := I) g (⟨f.toFun, f.smooth⟩ : C^∞⟮I, M; ℝ⟯) x = 0 := by
-    intro x
-    have := hfΔ x
-    simpa using this
-  obtain ⟨c, hc⟩ := exists_eq_const_of_laplacian_eq_zero (I := I) (M := M) g
-    (⟨f.toFun, f.smooth⟩ : C^∞⟮I, M; ℝ⟯) hfΔzero
-  have hfconst : f = (⟨(fun _ : M => c), contMDiff_const⟩ : SmoothScalar g) := by
-    apply SmoothScalar.ext
-    funext x
-    exact hc x
-  have hcls : smoothToLp (I := I) (M := M) g f = b := by
-    rw [← H1ComplToLp_smoothToH1Compl (I := I) (M := M) g f]
-    rw [hfcls, hv, ← resolventL2_apply, hRu]
-  have hb : resolventHilbertEigenbasisSigma (I := I) (M := M) g i =
-      smoothToLp (I := I) (M := M) g
-        (⟨(fun _ : M => c), contMDiff_const⟩ : SmoothScalar g) := by
-    rw [← hbridge, ← hcls, hfconst]
-  rw [hb, inner_smoothToLp_eq_integral_mul']
-  have hint : (∫ x, (fun _ : M => c) x * q.toFun x
-      ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = c * ∫ x, q.toFun x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    have hfun : (fun x : M => (fun _ : M => c) x * q.toFun x) =
-        (fun x : M => c * q.toFun x) := rfl
-    rw [hfun, integral_const_mul]
-  rw [hint, hq, mul_zero]
-
-theorem exists_poincare_const [ConnectedSpace M] (g : SmoothRiemannianMetric I M) :
-    ∃ C : ℝ, 0 < C ∧ ∀ u : C^∞⟮I, M; ℝ⟯,
-      (∫ x, u x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 →
-        (∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
-          C * ∫ x, g.inner x ((gradG (I := I) g u :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  obtain ⟨c₀, hc₀, hgap⟩ := exists_pos_le_nonzeroLaplacianEigenvalueSet (I := I) (M := M) g
-  refine ⟨c₀⁻¹, inv_pos.2 hc₀, fun u hu => ?_⟩
-  set ū : SmoothScalar g := ⟨fun x => u x, u.contMDiff⟩ with hū
-  set U := smoothToLp (I := I) (M := M) g ū with hU
-  set uh : laplacianDomain (I := I) (M := M) g :=
-    ⟨smoothToH1Compl (I := I) (M := M) g ū,
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) ū⟩ with huh
-  have hHU : H1ComplToLp (I := I) (M := M) g (uh : H1Compl g) = U :=
-    H1ComplToLp_smoothToH1Compl (I := I) (M := M) g ū
-  have hLU : laplacianOp (I := I) (M := M) g uh = smoothToLp (I := I) (M := M) g ū.laplacian :=
-    laplacianOp_smoothToH1Compl_eq_smoothToLp_laplacian (I := I) (M := M) ū
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g with hb
-  have hcoef := fun i => laplacianOp_inner_eigenbasis (I := I) (M := M) g uh i
-  have hP1 := b.hasSum_inner_mul_inner U U
-  have hP2 := b.hasSum_inner_mul_inner U (laplacianOp (I := I) (M := M) g uh)
-  have hterm : ∀ i, c₀ * (⟪U, b i⟫_ℝ * ⟪b i, U⟫_ℝ) ≤
-      -(⟪U, b i⟫_ℝ * ⟪b i, laplacianOp (I := I) (M := M) g uh⟫_ℝ) := by
-    intro i
-    rw [hcoef i, hHU, real_inner_comm U (b i)]
-    by_cases hi : laplacianEigenvalueOf i.1.val = 0
-    · have h0 := inner_eigenbasis_eq_zero_of_eigenvalue_zero (I := I) (M := M) g ū hu i hi
-      rw [← hU] at h0
-      have h0' : ⟪U, b i⟫_ℝ = 0 := by rw [real_inner_comm]; exact h0
-      simp [h0']
-    · have hge := hgap _ (mem_nonzeroLaplacianEigenvalueSet_of_laplacianEigenvalueOf_ne_zero
-        (I := I) (M := M) i.1 hi)
-      have hsq := sq_nonneg ⟪b i, U⟫_ℝ
-      nlinarith
-  have hle := hasSum_le hterm (hP1.mul_left c₀) hP2.neg
-  have hUU : ⟪U, U⟫_ℝ = ∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hU, inner_smoothToLp_eq_integral_mul']
-    congr 1
-    funext x
-    simp [hū, sq]
-  have hUL : ⟪U, laplacianOp (I := I) (M := M) g uh⟫_ℝ =
-      -∫ x, g.inner x ((gradG (I := I) g u :
-          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hLU, hU, inner_smoothToLp_eq_integral_mul']
-    have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
-      (I := I) g u.contMDiff u.contMDiff (HasCompactSupport.of_compactSpace _)
-    rw [show (⟨_, u.contMDiff⟩ : C^∞⟮I, M; ℝ⟯) = u from rfl] at hgreen
-    rw [hgreen, neg_neg]
-    congr 1
-  rw [hUU, hUL, neg_neg] at hle
-  rw [inv_mul_eq_div, le_div_iff₀ hc₀]
-  linarith
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-private theorem gradFun_sub_const (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
-    (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (c : ℝ) :
-    gradFun (I := I) g (fun y => f y - c) x = gradFun (I := I) g f x := by
-  have h2 := (hf.hasMFDerivAt.sub (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, ℝ)) c x)).mfderiv
-  have h3 : mfderiv I 𝓘(ℝ, ℝ) (fun y => f y - c) x = mfderiv I 𝓘(ℝ, ℝ) f x :=
-    h2.trans (sub_zero _)
-  simp only [gradFun_def, h3]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-private theorem inner_gradFun_le_of_le (g g₀ : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 ≤ Q)
-    (f : M → ℝ) (x : M) (hcomp : ∀ v : TangentSpace I x, g.inner x v v ≤ Q * g₀.inner x v v) :
-    g₀.inner x (gradFun (I := I) g₀ f x) (gradFun (I := I) g₀ f x) ≤
-      Q * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) := by
-  set X := gradFun (I := I) g₀ f x
-  set Y := gradFun (I := I) g f x
-  have hXX : g₀.inner x X X = g.inner x Y X := by
-    rw [inner_gradFun (I := I) g₀ f x X, inner_gradFun (I := I) g f x X]
-  have hnn : ∀ (q : SmoothRiemannianMetric I M) (v : TangentSpace I x), 0 ≤ q.inner x v v := by
-    intro q v
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (q.pos x v hv).le
-  have hcs := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g x Y X
-  set A := g₀.inner x X X
-  set B := g.inner x Y Y
-  have hA := hnn g₀ X
-  have hB := hnn g Y
-  have hXg : g.inner x X X ≤ Q * A := hcomp X
-  have h1 : A ≤ Real.sqrt B * Real.sqrt (Q * A) := by
-    calc A = g.inner x Y X := hXX
-      _ ≤ |g.inner x Y X| := le_abs_self _
-      _ ≤ Real.sqrt B * Real.sqrt (g.inner x X X) := hcs
-      _ ≤ Real.sqrt B * Real.sqrt (Q * A) :=
-          mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hXg) (Real.sqrt_nonneg _)
-  have h2 : A ^ 2 ≤ B * (Q * A) := by
-    have := mul_self_le_mul_self hA h1
-    rwa [mul_mul_mul_comm, Real.mul_self_sqrt hB, Real.mul_self_sqrt (mul_nonneg hQ hA),
-      ← sq] at this
-  by_cases hA0 : A = 0
-  · rw [hA0]; exact mul_nonneg hQ hB
-  · have hApos : 0 < A := lt_of_le_of_ne hA (Ne.symm hA0)
-    nlinarith
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem integral_le_of_volumeDensity (g₀ g : SmoothRiemannianMetric I M) {Q : ℝ}
-    (hQ : 0 < Q) (hcomp : ∀ x : M, ∀ v : TangentSpace I x, g.inner x v v ≤ Q * g₀.inner x v v)
-    {F : M → ℝ} (hF : Continuous F) (hF0 : ∀ x, 0 ≤ F x) :
-    (∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
-      Real.sqrt (Q ^ Module.finrank ℝ E) *
-        ∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-  have hfmc : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g₀
-  rw [integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) g₀ g F,
-    ← integral_const_mul]
-  refine integral_mono ?_ ?_ fun x => ?_
-  · exact ((riemannianVolumeDensity_contMDiff (I := I) g₀ g).continuous.smul
-      hF).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  · exact (continuous_const.mul hF).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
-  · simp only [smul_eq_mul]
-    exact mul_le_mul_of_nonneg_right
-      (riemannianVolumeDensity_le_of_inner_le (I := I) g₀ g hQ x (hcomp x)) (hF0 x)
-
-theorem exists_poincare_const_of_uniformlyEquivalent [ConnectedSpace M]
-    (g₀ : SmoothRiemannianMetric I M) (Λ : ℝ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ g : SmoothRiemannianMetric I M,
-      (∀ x : M, ∀ v : TangentSpace I x,
-        Λ⁻¹ * g₀.inner x v v ≤ g.inner x v v ∧ g.inner x v v ≤ Λ * g₀.inner x v v) →
-      ∀ u : C^∞⟮I, M; ℝ⟯,
-        (∫ x, u x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 →
-        (∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
-          C * ∫ x, g.inner x ((gradG (I := I) g u :
-              Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  obtain ⟨P, hP, hPo⟩ := exists_poincare_const (I := I) (M := M) g₀
-  set Λ' : ℝ := max Λ 1 with hΛ'
-  have hΛ'1 : 1 ≤ Λ' := le_max_right _ _
-  have hΛ'0 : 0 < Λ' := lt_of_lt_of_le one_pos hΛ'1
-  set D : ℝ := Real.sqrt (Λ' ^ Module.finrank ℝ E) with hD
-  have hD0 : 0 ≤ D := Real.sqrt_nonneg _
-  refine ⟨D * P * Λ' * D + 1, by positivity, fun g hg u hu => ?_⟩
-  have hnn : ∀ (q : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x),
-      0 ≤ q.inner x v v := by
-    intro q x v
-    by_cases hv : v = 0
-    · subst hv; simp
-    · exact (q.pos x v hv).le
-  have hup : ∀ x : M, ∀ v : TangentSpace I x, g.inner x v v ≤ Λ' * g₀.inner x v v :=
-    fun x v => (hg x v).2.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hnn g₀ x v))
-  have hdown : ∀ x : M, ∀ v : TangentSpace I x, g₀.inner x v v ≤ Λ' * g.inner x v v := by
-    intro x v
-    by_cases hv : v = 0
-    · subst hv; simp
-    have hg0 := g₀.pos x v hv
-    have hg1 := g.pos x v hv
-    have hΛpos : 0 < Λ := by
-      by_contra hneg
-      push Not at hneg
-      have := (hg x v).2
-      nlinarith
-    have h1 := (hg x v).1
-    rw [inv_mul_le_iff₀ hΛpos] at h1
-    exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hg1.le)
-  have hfmc : ∀ q : SmoothRiemannianMetric I M,
-      IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) q) :=
-    fun q => riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) q
-  have hfin : ∀ q : SmoothRiemannianMetric I M,
-      IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) q) :=
-    fun q => riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) q
-  have hint : ∀ (q : SmoothRiemannianMetric I M) {F : M → ℝ}, Continuous F →
-      Integrable F (riemannianVolumeMeasure (I := I) (M := M) q) :=
-    fun q F hF => hF.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  set μ := riemannianVolumeMeasure (I := I) (M := M) g with hμ
-  set μ₀ := riemannianVolumeMeasure (I := I) (M := M) g₀ with hμ₀
-  set c : ℝ := (∫ x, u x ∂μ₀) / (μ₀.real Set.univ) with hc
-  have huc : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => u y - c) := u.contMDiff.sub contMDiff_const
-  set u' : C^∞⟮I, M; ℝ⟯ := ⟨fun y => u y - c, huc⟩ with hu'
-  have hu'mean : (∫ x, u' x ∂μ₀) = 0 := by
-    change (∫ x, (u x - c) ∂μ₀) = 0
-    rw [integral_sub (hint g₀ u.contMDiff.continuous) (integrable_const c), integral_const,
-      smul_eq_mul]
-    rcases isEmpty_or_nonempty M with hM | hM
-    · have h0 : riemannianVolumeMeasure (I := I) (M := M) g₀ = 0 :=
-        Measure.eq_zero_of_isEmpty _
-      simp [h0]
-    · have hvolpos : (riemannianVolumeMeasure (I := I) (M := M) g₀).IsOpenPosMeasure :=
-        riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g₀
-      have hpos : 0 < μ₀.real Set.univ := by
-        rw [measureReal_def]
-        exact ENNReal.toReal_pos (Measure.IsOpenPosMeasure.open_pos _ isOpen_univ univ_nonempty)
-          (measure_ne_top _ _)
-      have hcancel : μ₀.real Set.univ * c = ∫ x, u x ∂μ₀ := by
-        rw [hc]; field_simp
-      linarith
-  have hstep1 : (∫ x, u x ^ 2 ∂μ) ≤ ∫ x, (u x - c) ^ 2 ∂μ := by
-    have hexp : ∀ x, (u x - c) ^ 2 = u x ^ 2 - 2 * c * u x + c ^ 2 := fun x => by ring
-    simp_rw [hexp]
-    have hI1 : Integrable (fun x => u x ^ 2) μ := hint g (u.contMDiff.continuous.pow 2)
-    have hI2 : Integrable (fun x => 2 * c * u x) μ :=
-      (hint g u.contMDiff.continuous).const_mul (2 * c)
-    rw [integral_add (f := fun x => u x ^ 2 - 2 * c * u x) (g := fun _ => c ^ 2)
-      (hI1.sub hI2) (integrable_const _),
-      integral_sub (f := fun x => u x ^ 2) (g := fun x => 2 * c * u x) hI1 hI2,
-      integral_const_mul, hu, integral_const, smul_eq_mul]
-    have : 0 ≤ μ.real Set.univ * c ^ 2 := mul_nonneg measureReal_nonneg (sq_nonneg c)
-    linarith
-  have hstep2 : (∫ x, (u x - c) ^ 2 ∂μ) ≤ D * ∫ x, (u x - c) ^ 2 ∂μ₀ :=
-    integral_le_of_volumeDensity (I := I) g₀ g hΛ'0 hup
-      ((u.contMDiff.continuous.sub continuous_const).pow 2) (fun x => sq_nonneg _)
-  have hstep3 : (∫ x, (u x - c) ^ 2 ∂μ₀) ≤ P * ∫ x, g₀.inner x
-      ((gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ₀ := by
-    have h := hPo u' hu'mean
-    have hgr : ∀ x, (gradG (I := I) g₀ u' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
-        (gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := fun x => by
-      simp only [grad_g_apply]
-      exact gradFun_sub_const (I := I) g₀ (u.contMDiff.mdifferentiableAt (by simp)) c
-    simp_rw [hgr] at h
-    exact h
-  have hgcont : ∀ q : SmoothRiemannianMetric I M, Continuous fun x => q.inner x
-      ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := by
-    intro q
-    have h := (tangentSectionAction_contMDiff (I := I) (gradG (I := I) q u)
-      u.contMDiff).continuous
-    refine h.congr fun x => ?_
-    exact tangentSectionAction_eq_inner_grad_g (I := I) q u (gradG (I := I) q u) x
-  have hgnn : ∀ (q : SmoothRiemannianMetric I M) (x : M), 0 ≤ q.inner x
-      ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) :=
-    fun q x => hnn q x _
-  have hcont' : Continuous fun x => g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := hgcont g
-  have hstep4 : (∫ x, g₀.inner x
-      ((gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ₀) ≤
-      Λ' * ∫ x, g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ₀ := by
-    rw [← integral_const_mul]
-    refine integral_mono (hint g₀ (hgcont g₀)) (hint g₀ (continuous_const.mul hcont'))
-      fun x => ?_
-    simp only [grad_g_apply]
-    exact inner_gradFun_le_of_le (I := I) g g₀ hΛ'0.le u x (hup x)
-  have hstep5 : (∫ x, g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ₀) ≤
-      D * ∫ x, g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ :=
-    integral_le_of_volumeDensity (I := I) g g₀ hΛ'0 hdown hcont' (hgnn g)
-  have hJ0 : 0 ≤ ∫ x, g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ :=
-    integral_nonneg (hgnn g)
-  have hDP : 0 ≤ D * P := mul_nonneg hD0 hP.le
-  calc (∫ x, u x ^ 2 ∂μ) ≤ D * (P * (Λ' * (D * ∫ x, g.inner x
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ))) := by
-        refine hstep1.trans (hstep2.trans (mul_le_mul_of_nonneg_left
-          (hstep3.trans (mul_le_mul_of_nonneg_left (hstep4.trans
-            (mul_le_mul_of_nonneg_left hstep5 hΛ'0.le)) hP.le)) hD0))
-    _ ≤ (D * P * Λ' * D + 1) * ∫ x, g.inner x
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ := by
-        nlinarith
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
-private theorem ΔG_sub_const' (g : SmoothRiemannianMetric I M) {f : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (c : ℝ) (x : M) :
-    ΔG (I := I) g (⟨(fun y : M => f y - c), hf.sub contMDiff_const⟩ : C^∞⟮I, M; ℝ⟯) x =
-      ΔG (I := I) g (⟨f, hf⟩ : C^∞⟮I, M; ℝ⟯) x := by
-  have h := BochnerPolarised.Δ_g_sub (I := I) (M := M) g (f := f) (h := fun _ : M => c)
-    hf contMDiff_const (hf.sub contMDiff_const) x
-  have hc : ΔG (I := I) g (⟨(fun _ : M => c), contMDiff_const⟩ : C^∞⟮I, M; ℝ⟯) x = 0 := by
-    convert Δ_g_const (I := I) g c x using 1
-    rfl
-  linarith [h, hc]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem poisson_energy_estimate [ConnectedSpace M]
+private theorem poisson_energy_estimate
     (g : SmoothRiemannianMetric I M) (P : ℝ) (hP : 0 < P)
     (hPo : ∀ u : C^∞⟮I, M; ℝ⟯,
       (∫ x, u x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 →
@@ -456,11 +137,16 @@ private theorem poisson_energy_estimate [ConnectedSpace M]
       smul_eq_mul]
     linarith
   have hΔu : ∀ x, ΔG (I := I) g u x = ΔG (I := I) g F x := fun x =>
-    ΔG_sub_const' (I := I) g F.contMDiff c x
+    Poisson.ΔG_sub_const (I := I) g F.contMDiff c x
   have hgru : ∀ x, (gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
       (gradG (I := I) g F : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := fun x => by
     simp only [grad_g_apply]
-    exact gradFun_sub_const (I := I) g (F.contMDiff.mdifferentiableAt (by simp)) c
+    change gradFun (I := I) g (fun y : M => F y - c) x = gradFun (I := I) g F x
+    have h2 := ((F.contMDiff.mdifferentiableAt (by simp)).hasMFDerivAt.sub
+      (hasMFDerivAt_const (I := I) (I' := 𝓘(ℝ, ℝ)) c x)).mfderiv
+    have h3 : mfderiv I 𝓘(ℝ, ℝ) (fun y => F y - c) x = mfderiv I 𝓘(ℝ, ℝ) F x :=
+      h2.trans (sub_zero _)
+    simp only [gradFun_def, h3]
   set En := ∫ x, g.inner x ((gradG (I := I) g F : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
     ((gradG (I := I) g F : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ with hEn
   have hgreen := green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
@@ -539,7 +225,7 @@ private theorem eventually_derivNorm_self_lt (h gInf : SmoothRiemannianMetric I 
       metricDerivNorm (I := I) a (g k) gInf h x < ε) :
     ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → ∀ a : ℕ, a ≤ 1 → ∀ x : M,
       metricDerivNorm (I := I) a (g k) gInf gInf x < ε := by
-  obtain ⟨D, hD0, hD⟩ := exists_metric_deriv_norm_reference_bound (I := I) isCompact_univ h gInf 1
+  obtain ⟨D, hD0, hD⟩ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.exists_metric_deriv_norm_reference_bound (I := I) isCompact_univ h gInf 1
   intro ε hε
   obtain ⟨k₀, hk₀⟩ := hg (ε / (2 * D + 1)) (by positivity)
   refine ⟨k₀, fun k hk a ha x => ?_⟩
@@ -568,11 +254,11 @@ private theorem eventually_abs_laplacian_sub_lt (h gInf : SmoothRiemannianMetric
   set n : ℝ := (Module.finrank ℝ E : ℝ) with hn
   have hn0 : 0 ≤ n := Nat.cast_nonneg _
   obtain ⟨B1, hB1⟩ := isCompact_univ.exists_bound_of_continuousOn
-    ((DifferentialGeometry.Tensor.RSTensor.normSq0S_smooth (I := I) gInf
+    ((DifferentialGeometry.Geometry.Connection.MetricTrace.normSq0S_smooth (I := I) gInf
       (DifferentialGeometry.Geometry.Connection.leviHessSec (I := I) gInf f
         f.contMDiff)).continuous.continuousOn)
   obtain ⟨B2, hB2⟩ := isCompact_univ.exists_bound_of_continuousOn
-    ((DifferentialGeometry.Tensor.RSTensor.normSq0S_smooth (I := I) gInf
+    ((DifferentialGeometry.Geometry.Connection.MetricTrace.normSq0S_smooth (I := I) gInf
       (duSec (I := I) f f.contMDiff)).continuous.continuousOn)
   set K : ℝ := 8 * n ^ 2 * |B1| + 72 * n * |B2| + 1 with hK
   have hK0 : 0 < K := by positivity
@@ -582,10 +268,10 @@ private theorem eventually_abs_laplacian_sub_lt (h gInf : SmoothRiemannianMetric
   obtain ⟨k₀, hk₀⟩ := eventually_derivNorm_self_lt (I := I) h gInf g hg η hηpos
   refine ⟨k₀, fun k hk x => ?_⟩
   set ρ := metricDerivNormSupOn (I := I) Set.univ 1 (g k) gInf gInf with hρ
-  have hρη : ρ ≤ η := metricDerivNormSupOn_le_of_forall (I := I) Set.univ 1 (g k) gInf gInf η
+  have hρη : ρ ≤ η := DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall (I := I) Set.univ 1 (g k) gInf gInf η
     hηpos.le (fun a ha y _ => (hk₀ k hk a ha y).le)
   have hρ0 : 0 ≤ ρ :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.metricDerivNormSupOn_nonneg
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn_nonneg
       (I := I) Set.univ 1 (g k) gInf gInf
   have hsmall : n * ρ ≤ 1 / 2 := by
     have h1 : η ≤ 1 / (2 * (n + 1)) := min_le_left _ _
@@ -594,7 +280,7 @@ private theorem eventually_abs_laplacian_sub_lt (h gInf : SmoothRiemannianMetric
       rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
       nlinarith
     linarith
-  have hlap := lapDiff_sq_le (I := I) gInf (g k) f.contMDiff x hsmall
+  have hlap := Curvature.lapDiff_sq_le (I := I) gInf (g k) f.contMDiff x hsmall
   have hb1 := hB1 x (Set.mem_univ x)
   have hb2 := hB2 x (Set.mem_univ x)
   rw [Real.norm_eq_abs] at hb1 hb2
@@ -603,10 +289,10 @@ private theorem eventually_abs_laplacian_sub_lt (h gInf : SmoothRiemannianMetric
     have hh2 := ((le_abs_self _).trans hb2).trans (le_abs_self B2)
     have hρ2 : 0 ≤ ρ ^ 2 := sq_nonneg _
     calc (ΔG (I := I) (g k) f x - ΔG (I := I) gInf f x) ^ 2
-        ≤ 8 * n ^ 2 * ρ ^ 2 * Tensor0SBundle.normSq0S (I := I) gInf x 2
+        ≤ 8 * n ^ 2 * ρ ^ 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gInf x 2
             (DifferentialGeometry.Geometry.Connection.leviHessSec (I := I) gInf f
               f.contMDiff x) +
-          72 * n * ρ ^ 2 * Tensor0SBundle.normSq0S (I := I) gInf x 1
+          72 * n * ρ ^ 2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) gInf x 1
             (duSec (I := I) f f.contMDiff x) := hlap
       _ ≤ 8 * n ^ 2 * ρ ^ 2 * |B1| + 72 * n * ρ ^ 2 * |B2| := by
           gcongr
@@ -631,7 +317,7 @@ private theorem exists_delta_density_close (gInf : SmoothRiemannianMetric I M) (
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧ ∀ g' : SmoothRiemannianMetric I M,
       (∀ x : M, ∀ v : TangentSpace I x,
         |g'.inner x v v - gInf.inner x v v| ≤ δ * gInf.inner x v v) →
-      ∀ x : M, |riemannianVolumeDensity gInf g' x - 1| ≤ η := by
+      ∀ x : M, |Integration.Measure.riemannianVolumeDensity gInf g' x - 1| ≤ η := by
   set φ : ℝ → ℝ := fun t => Real.sqrt ((1 + 2 * t) ^ Module.finrank ℝ E) with hφ
   have hφc : Continuous φ := by
     rw [hφ]; fun_prop
@@ -664,20 +350,20 @@ private theorem exists_delta_density_close (gInf : SmoothRiemannianMetric I M) (
     have := (abs_le.1 (hg' x v)).1
     have h0 := hnn gInf v
     nlinarith [mul_nonneg (mul_nonneg hδ0.le (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
-  have hd1 := riemannianVolumeDensity_le_of_inner_le (I := I) gInf g' hQ x hup
-  have hd2 := riemannianVolumeDensity_le_of_inner_le (I := I) g' gInf hQ x hdown
-  have hmul := riemannianVolumeDensity_mul (I := I) gInf g' gInf x
-  rw [riemannianVolumeDensity_self] at hmul
-  have hp1 := riemannianVolumeDensity_pos (I := I) gInf g' x
-  have hp2 := riemannianVolumeDensity_pos (I := I) g' gInf x
-  change riemannianVolumeDensity gInf g' x ≤ φ δ at hd1
-  change riemannianVolumeDensity g' gInf x ≤ φ δ at hd2
+  have hd1 := Integration.Measure.riemannianVolumeDensity_le_of_inner_le (I := I) gInf g' hQ x hup
+  have hd2 := Integration.Measure.riemannianVolumeDensity_le_of_inner_le (I := I) g' gInf hQ x hdown
+  have hmul := Integration.Measure.riemannianVolumeDensity_mul (I := I) gInf g' gInf x
+  rw [Integration.Measure.riemannianVolumeDensity_self] at hmul
+  have hp1 := Integration.Measure.riemannianVolumeDensity_pos (I := I) gInf g' x
+  have hp2 := Integration.Measure.riemannianVolumeDensity_pos (I := I) g' gInf x
+  change Integration.Measure.riemannianVolumeDensity gInf g' x ≤ φ δ at hd1
+  change Integration.Measure.riemannianVolumeDensity g' gInf x ≤ φ δ at hd2
   rw [abs_le]
   constructor
-  · have : 1 ≤ riemannianVolumeDensity gInf g' x * (1 + η) := by
-      calc (1 : ℝ) = riemannianVolumeDensity gInf g' x * riemannianVolumeDensity g' gInf x :=
+  · have : 1 ≤ Integration.Measure.riemannianVolumeDensity gInf g' x * (1 + η) := by
+      calc (1 : ℝ) = Integration.Measure.riemannianVolumeDensity gInf g' x * Integration.Measure.riemannianVolumeDensity g' gInf x :=
             hmul.symm
-        _ ≤ riemannianVolumeDensity gInf g' x * (1 + η) :=
+        _ ≤ Integration.Measure.riemannianVolumeDensity gInf g' x * (1 + η) :=
             mul_le_mul_of_nonneg_left (hd2.trans hφδ.le) hp1.le
     nlinarith
   · linarith
@@ -731,7 +417,7 @@ private theorem volume_mean_bounds_of_density (gInf g' : SmoothRiemannianMetric 
     (fInf : C^∞⟮I, M; ℝ⟯)
     (hfInfmean : (∫ x, fInf x ∂(riemannianVolumeMeasure (I := I) (M := M) gInf)) = 0)
     (η : ℝ) (hη12 : η ≤ 1 / 2)
-    (hρ : ∀ x : M, |riemannianVolumeDensity gInf g' x - 1| ≤ η) :
+    (hρ : ∀ x : M, |Integration.Measure.riemannianVolumeDensity gInf g' x - 1| ≤ η) :
     (riemannianVolumeMeasure (I := I) (M := M) gInf).real Set.univ / 2 ≤
         (riemannianVolumeMeasure (I := I) (M := M) g').real Set.univ ∧
       (riemannianVolumeMeasure (I := I) (M := M) g').real Set.univ ≤
@@ -746,46 +432,46 @@ private theorem volume_mean_bounds_of_density (gInf g' : SmoothRiemannianMetric 
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) gInf
   have hint : ∀ {G : M → ℝ}, Continuous G → Integrable G μI :=
     fun hG => hG.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hρcont : Continuous fun x => riemannianVolumeDensity gInf g' x :=
-    (riemannianVolumeDensity_contMDiff (I := I) gInf g').continuous
+  have hρcont : Continuous fun x => Integration.Measure.riemannianVolumeDensity gInf g' x :=
+    (Integration.Measure.riemannianVolumeDensity_contMDiff (I := I) gInf g').continuous
   rcases isEmpty_or_nonempty M with hM | hM
   · have h0 : ∀ r : SmoothRiemannianMetric I M,
         riemannianVolumeMeasure (I := I) (M := M) r = 0 := fun r => Measure.eq_zero_of_isEmpty _
     simp [hμI, hμk, h0]
   have hη0 : 0 ≤ η := (abs_nonneg _).trans (hρ (Classical.arbitrary M))
   set V := μI.real Set.univ with hV
-  have hvolk : μk.real Set.univ = ∫ x, riemannianVolumeDensity gInf g' x ∂μI := by
-    have h1 := integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) gInf
+  have hvolk : μk.real Set.univ = ∫ x, Integration.Measure.riemannianVolumeDensity gInf g' x ∂μI := by
+    have h1 := Integration.Measure.integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) gInf
       g' (fun _ : M => (1 : ℝ))
     simp only [integral_const, smul_eq_mul, mul_one] at h1
     exact h1
   have hvolb : |μk.real Set.univ - V| ≤ η * V := by
-    have h1 : μk.real Set.univ - V = ∫ x, (riemannianVolumeDensity gInf g' x - 1) ∂μI := by
+    have h1 : μk.real Set.univ - V = ∫ x, (Integration.Measure.riemannianVolumeDensity gInf g' x - 1) ∂μI := by
       rw [integral_sub (hint hρcont) (integrable_const 1), integral_const, smul_eq_mul,
         mul_one, ← hvolk]
     rw [h1]
     refine (abs_integral_le_integral_abs).trans ?_
-    calc (∫ x, |riemannianVolumeDensity gInf g' x - 1| ∂μI) ≤ ∫ _x, η ∂μI :=
+    calc (∫ x, |Integration.Measure.riemannianVolumeDensity gInf g' x - 1| ∂μI) ≤ ∫ _x, η ∂μI :=
           integral_mono (hint (hρcont.sub continuous_const).abs) (integrable_const η)
             (fun x => hρ x)
       _ = η * V := by rw [integral_const, smul_eq_mul, mul_comm]
   have hV0 : 0 ≤ V := measureReal_nonneg
   have hfInfk : |∫ x, fInf x ∂μk| ≤ η * ∫ x, |fInf x| ∂μI := by
     have h1 : (∫ x, fInf x ∂μk) =
-        ∫ x, (riemannianVolumeDensity gInf g' x - 1) * fInf x ∂μI := by
-      have hI1 : Integrable (fun x => riemannianVolumeDensity gInf g' x * fInf x) μI :=
+        ∫ x, (Integration.Measure.riemannianVolumeDensity gInf g' x - 1) * fInf x ∂μI := by
+      have hI1 : Integrable (fun x => Integration.Measure.riemannianVolumeDensity gInf g' x * fInf x) μI :=
         hint (hρcont.mul fInf.contMDiff.continuous)
       have hI2 : Integrable (fun x => fInf x) μI := hint fInf.contMDiff.continuous
-      have heq : (fun x => (riemannianVolumeDensity gInf g' x - 1) * fInf x) =
-          fun x => riemannianVolumeDensity gInf g' x * fInf x - fInf x := by
+      have heq : (fun x => (Integration.Measure.riemannianVolumeDensity gInf g' x - 1) * fInf x) =
+          fun x => Integration.Measure.riemannianVolumeDensity gInf g' x * fInf x - fInf x := by
         funext x; ring
       rw [heq, integral_sub hI1 hI2, hfInfmean, sub_zero,
-        integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) gInf g']
+        Integration.Measure.integral_riemannianVolumeMeasure_eq_integral_volumeDensity_smul (I := I) gInf g']
       simp only [smul_eq_mul]
       rfl
     rw [h1]
     refine (abs_integral_le_integral_abs).trans ?_
-    calc (∫ x, |(riemannianVolumeDensity gInf g' x - 1) * fInf x| ∂μI) ≤
+    calc (∫ x, |(Integration.Measure.riemannianVolumeDensity gInf g' x - 1) * fInf x| ∂μI) ≤
         ∫ x, η * |fInf x| ∂μI := by
           refine integral_mono (hint ((hρcont.sub continuous_const).mul
             fInf.contMDiff.continuous).abs)
@@ -798,7 +484,6 @@ private theorem volume_mean_bounds_of_density (gInf g' : SmoothRiemannianMetric 
   refine ⟨?_, ?_, hfInfk⟩
   · nlinarith
   · nlinarith
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] [SigmaCompactSpace M]
   [IsManifold I 1 M] [IsManifold I 2 M] [VectorBundle ℝ E (TangentSpace I : M → Type _)]
@@ -842,7 +527,7 @@ private theorem abs_laplacian_sub_le (g' gInf : SmoothRiemannianMetric I M)
   have hsub : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => fk y - fInf y) :=
     fk.contMDiff.sub fInf.contMDiff
   have hFk : (fk - fInf) = (⟨fun y : M => fk y - fInf y, hsub⟩ : C^∞⟮I, M; ℝ⟯) := rfl
-  rw [hFk, BochnerPolarised.Δ_g_sub (I := I) (M := M) g' fk.contMDiff fInf.contMDiff hsub x]
+  rw [hFk, Regularity.Bochner.Δ_g_sub (I := I) (M := M) g' fk.contMDiff fInf.contMDiff hsub x]
   change |ΔG (I := I) g' fk x - ΔG (I := I) g' fInf x| ≤ σ
   rw [hf x]
   have h1 := hq x
@@ -890,7 +575,7 @@ theorem tendsto_meanZero_poisson_of_metric_tendsto [ConnectedSpace M]
       (measure_ne_top _ _)
   set V := (riemannianVolumeMeasure (I := I) (M := M) gInf).real Set.univ with hV
   set A := ∫ x, |fInf x| ∂(riemannianVolumeMeasure (I := I) (M := M) gInf) with hA
-  obtain ⟨P, hP, hPo⟩ := exists_poincare_const_of_uniformlyEquivalent (I := I) (M := M) gInf 2
+  obtain ⟨P, hP, hPo⟩ := exists_poincare_const_of_uniformly_equivalent (I := I) (M := M) gInf 2
   have hgnn : ∀ (r : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x),
       0 ≤ r.inner x v v := by
     intro r x v
@@ -966,6 +651,6 @@ end Stability
 
 end Poincare
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic

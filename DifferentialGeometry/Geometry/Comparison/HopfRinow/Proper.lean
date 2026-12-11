@@ -1,10 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Exhaustion
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Geometry.Metric.Exhaustion
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -17,8 +18,8 @@ namespace DifferentialGeometry
 
 namespace RiemannianMetricComplete
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,8 +28,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem closedEBall_isCompact
     {g : SmoothRiemannianMetric I M}
     (hg : RiemannianMetricComplete (I := I) g)
@@ -87,7 +88,7 @@ theorem closedEBall_isCompact
     change riemannianEDist I O x ≤ ENNReal.ofReal R at hx
     exact hx
   obtain ⟨v, hv_exp, hv_len⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+    DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top
       (I := I) g hEnorm O x hfin
   refine ⟨v, ?_, hv_exp⟩
   rw [Metric.mem_closedBall, dist_zero_right]
@@ -104,11 +105,11 @@ theorem closedEBall_isCompact
 
 end RiemannianMetricComplete
 
-namespace Geometry
-namespace Riemannian
-namespace HopfRinow
+namespace Geometry.Comparison.HopfRinow
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -120,18 +121,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [ConnectedSpace M] [T3Space M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[reducible] noncomputable def riemMetricSpace
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] :
     MetricSpace M :=
   letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   EMetricSpace.toMetricSpace (fun x y : M => by
     rw [IsRiemannianManifold.out (I := I) x y]
-    exact riemannianEDist_ne_top (I := I) x y)
+    exact Exponential.riemannianEDist_ne_top (I := I) x y)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem riemMetric_realizes
@@ -146,8 +147,8 @@ theorem riemMetric_realizes
   intro x y
   exact edist_dist x y
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem riemMetric_dist_eq
@@ -158,7 +159,7 @@ theorem riemMetric_dist_eq
   let : MetricSpace M := riemMetricSpace (I := I) (M := M)
   have hreal := riemMetric_realizes (I := I) (M := M) x y
   have hfin : riemannianEDist I x y ≠ (⊤ : ℝ≥0∞) :=
-    riemannianEDist_ne_top (I := I) x y
+    Exponential.riemannianEDist_ne_top (I := I) x y
   have hout :
       (letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
        edist x y) = riemannianEDist I x y := by
@@ -169,8 +170,8 @@ theorem riemMetric_dist_eq
     exact hreal
   rw [hriem, ENNReal.toReal_ofReal dist_nonneg]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 omit [T2Space (TangentBundle I M)] in
 theorem expImageClosedBall_compact
@@ -179,7 +180,7 @@ theorem expImageClosedBall_compact
       letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
       CompleteSpace M)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (R : ℝ) :
     letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
     IsCompact ((fun v => expMapIntrinsic (I := I) g hEnorm p v) ''
@@ -193,15 +194,15 @@ theorem expImageClosedBall_compact
   exact (isCompact_closedBall (0 : TangentSpace I p) R).image
     (expMapIntrinsic_continuous (I := I) g hEnorm p)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem closedBall_subset_expImage
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (hcomplete :
       letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
       CompleteSpace M)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) {R : ℝ} :
     letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
     (letI : MetricSpace M := riemMetricSpace (I := I) (M := M)
@@ -213,7 +214,7 @@ theorem closedBall_subset_expImage
   let : MetricSpace M := riemMetricSpace (I := I) (M := M)
   intro y hy
   obtain ⟨v, hv_exp, hv_len⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm p y
+    Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm p y
   refine ⟨v, ?_, hv_exp⟩
   rw [Metric.mem_closedBall, dist_zero_right]
   have hnorm : ‖v‖ = Real.sqrt (g.inner p v v) := by
@@ -226,15 +227,15 @@ theorem closedBall_subset_expImage
   rw [riemMetric_dist_eq (I := I) (M := M) p y] at hy'
   exact hy'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem properSpace_riemMetric
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (hcomplete :
       letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
       CompleteSpace M)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) :
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g) :
     letI : MetricSpace M := riemMetricSpace (I := I) (M := M)
     ProperSpace M := by
   let : MetricSpace M := riemMetricSpace (I := I) (M := M)
@@ -249,15 +250,15 @@ theorem properSpace_riemMetric
       (Metric.isClosed_closedBall : IsClosed (Metric.closedBall p R))
   exact himg.of_isClosed_subset hclosed hsubset
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intermediateDist_riemMetric
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (hcomplete :
       letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
       CompleteSpace M)
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (O : M) :
     letI : MetricSpace M := riemMetricSpace (I := I) (M := M)
     ∀ p : M, ∀ t : ℝ, 0 ≤ t → t ≤ dist p O →
@@ -267,7 +268,7 @@ theorem intermediateDist_riemMetric
   let : MetricSpace M := riemMetricSpace (I := I) (M := M)
   intro p t ht0 htp
   obtain ⟨v, hv_exp, _hv_len⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm O p
+    Exponential.hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm O p
   let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm O v
   let f : ℝ → ℝ := fun s => dist (γ s) O
   have hγ0 : γ 0 = O := intrinsicGeodesic_zero (I := I) g hEnorm O v
@@ -285,8 +286,8 @@ theorem intermediateDist_riemMetric
     intermediate_value_Icc (show (0 : ℝ) ≤ 1 by norm_num) hf_cont hmem
   exact ⟨γ s, by simpa [f] using hs⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 theorem properSpace_riemMetric_of_complete_metric
     (g : SmoothRiemannianMetric I M)
@@ -321,13 +322,13 @@ theorem properSpace_riemMetric_of_complete_metric
   let : PseudoEMetricSpace M :=
     (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   exact properSpace_riemMetric (I := I) (M := M) hcomplete.complete g hEnorm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def metricExhaustionOfCompleteMetric
     (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g)
@@ -367,8 +368,8 @@ noncomputable def metricExhaustionOfCompleteMetric
     properSpace_riemMetric_of_complete_metric (I := I) (M := M) g hg
   exact MetricExhaustion.closedBall x₀
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)] in
 theorem riemMetric_dist_eq_of_complete_metric
@@ -391,7 +392,6 @@ theorem riemMetric_dist_eq_of_complete_metric
     letI : CompleteSpace M := hcomplete.complete
     letI : MetricSpace M := riemMetricSpace (I := I) (M := M)
     dist x y = (riemannianEDist I x y).toReal := by
-  let _ := hcomplete
   let : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
       (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
@@ -408,8 +408,8 @@ theorem riemMetric_dist_eq_of_complete_metric
   let : CompleteSpace M := hcomplete.complete
   exact riemMetric_dist_eq (I := I) (M := M) x y
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 theorem intermediateDist_riemMetric_of_complete_metric
     (g : SmoothRiemannianMetric I M)
@@ -446,14 +446,14 @@ theorem intermediateDist_riemMetric_of_complete_metric
   let : PseudoEMetricSpace M :=
     (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
   let : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g := by
     intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   exact intermediateDist_riemMetric (I := I) (M := M) hcomplete.complete g hEnorm O
 
-end HopfRinow
-end Riemannian
-end Geometry
+
+
+end Geometry.Comparison.HopfRinow
 end DifferentialGeometry
 
 end

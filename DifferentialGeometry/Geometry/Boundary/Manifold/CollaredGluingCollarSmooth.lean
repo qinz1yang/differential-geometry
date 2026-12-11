@@ -1,5 +1,19 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -9,7 +23,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 universe u v
 
@@ -36,6 +50,7 @@ def collarRightExtend (G : CollaredGluing I X ι) (i : ι)
       (G.collarRight i (⟨(p.1 : X), h⟩, p.2) : X)
     else (p.1 : X)
 
+omit [Finite ι] in
 theorem collarLeftExtend_apply_of_mem (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} {t : Icc (0 : ℝ) (G.ε i)}
     (h : (y : X) ∈ (G.left i).carrier) :
@@ -43,6 +58,7 @@ theorem collarLeftExtend_apply_of_mem (G : CollaredGluing I X ι) (i : ι)
   rw [collarLeftExtend]
   simp only [dite_eq_left h]
 
+omit [Finite ι] in
 theorem collarLeftExtend_apply_of_notMem (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} {t : Icc (0 : ℝ) (G.ε i)}
     (h : (y : X) ∉ (G.left i).carrier) :
@@ -50,6 +66,7 @@ theorem collarLeftExtend_apply_of_notMem (G : CollaredGluing I X ι) (i : ι)
   rw [collarLeftExtend]
   simp only [dite_eq_right h]
 
+omit [Finite ι] in
 theorem collarRightExtend_apply_of_mem (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} {t : Icc (0 : ℝ) (G.ε i)}
     (h : (y : X) ∈ (G.right i).carrier) :
@@ -57,6 +74,7 @@ theorem collarRightExtend_apply_of_mem (G : CollaredGluing I X ι) (i : ι)
   rw [collarRightExtend]
   simp only [dite_eq_left h]
 
+omit [Finite ι] in
 theorem collarRightExtend_apply_of_notMem (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} {t : Icc (0 : ℝ) (G.ε i)}
     (h : (y : X) ∉ (G.right i).carrier) :
@@ -64,29 +82,33 @@ theorem collarRightExtend_apply_of_notMem (G : CollaredGluing I X ι) (i : ι)
   rw [collarRightExtend]
   simp only [dite_eq_right h]
 
+omit [Finite ι] in
 theorem collarLeftExtend_apply_zero (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} (h : (y : X) ∈ (G.left i).carrier) :
     G.collarLeftExtend i (y, ⟨0, le_rfl, (G.ε_pos i).le⟩) = (y : X) := by
   rw [collarLeftExtend_apply_of_mem G i h, G.collarLeft_zero]
 
+omit [Finite ι] in
 theorem collarRightExtend_apply_zero (G : CollaredGluing I X ι) (i : ι)
     {y : BoundaryManifold I X} (h : (y : X) ∈ (G.right i).carrier) :
     G.collarRightExtend i (y, ⟨0, le_rfl, (G.ε_pos i).le⟩) = (y : X) := by
   rw [collarRightExtend_apply_of_mem G i h, G.collarRight_zero]
 
-def CollarSmooth (G : CollaredGluing I X ι) [hI : HasSmoothBoundary E H I]
+def CollarSmooth (G : CollaredGluing I X ι) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] : Prop :=
   ∀ i, letI : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩;
     ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarLeftExtend i) ∧
       ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarRightExtend i)
 
-theorem CollarSmooth.collarLeft {G : CollaredGluing I X ι} [hI : HasSmoothBoundary E H I]
+omit [Finite ι] in
+theorem CollarSmooth.collarLeft {G : CollaredGluing I X ι} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     letI : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
     ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarLeftExtend i) :=
   (h i).1
 
-theorem CollarSmooth.collarRight {G : CollaredGluing I X ι} [hI : HasSmoothBoundary E H I]
+omit [Finite ι] in
+theorem CollarSmooth.collarRight {G : CollaredGluing I X ι} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     letI : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
     ContMDiff (hI.boundaryI.prod (𝓡∂ 1)) I ∞ (G.collarRightExtend i) :=
@@ -100,8 +122,9 @@ def collarRightClamp (G : CollaredGluing I X ι) (i : ι) :
     BoundaryManifold I X × ℝ → X :=
   fun p => G.collarRightExtend i (p.1, Set.projIcc (0 : ℝ) (G.ε i) (G.ε_pos i).le p.2)
 
+omit [Finite ι] in
 private theorem contMDiffOn_projIcc_prod_snd (G : CollaredGluing I X ι) (i : ι)
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] [hε : Fact (0 < G.ε i)] :
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ X] [hε : Fact (0 < G.ε i)] :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) (hI.boundaryI.prod (𝓡∂ 1)) ∞
       (fun p : BoundaryManifold I X × ℝ =>
         (p.1, Set.projIcc (0 : ℝ) (G.ε i) (G.ε_pos i).le p.2))
@@ -118,8 +141,9 @@ private theorem contMDiffOn_projIcc_prod_snd (G : CollaredGluing I X ι) (i : ι
       ((contMDiff_snd (I := hI.boundaryI) (J := 𝓘(ℝ)) (n := ∞) p).contMDiffWithinAt)
       (fun q hq => by rw [Set.mem_prod] at hq; exact hq.2)
 
+omit [Finite ι] in
 theorem CollarSmooth.contMDiffOn_collarLeftClamp {G : CollaredGluing I X ι}
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞ (G.collarLeftClamp i)
       (univ ×ˢ Icc (0 : ℝ) (G.ε i)) := by
   have hε : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
@@ -128,8 +152,9 @@ theorem CollarSmooth.contMDiffOn_collarLeftClamp {G : CollaredGluing I X ι}
   exact hc.contMDiffWithinAt.comp p
     (G.contMDiffOn_projIcc_prod_snd i p hp) (fun _ _ => mem_univ _)
 
+omit [Finite ι] in
 theorem CollarSmooth.contMDiffOn_collarRightClamp {G : CollaredGluing I X ι}
-    [hI : HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
+    [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ X] (h : G.CollarSmooth) (i : ι) :
     ContMDiffOn (hI.boundaryI.prod 𝓘(ℝ)) I ∞ (G.collarRightClamp i)
       (univ ×ˢ Icc (0 : ℝ) (G.ε i)) := by
   have hε : Fact (0 < G.ε i) := ⟨G.ε_pos i⟩
@@ -142,16 +167,11 @@ end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 private abbrev unitIntervalGluingStrip : Type :=
   BoundaryManifold (𝓡∂ 1) (Icc (0 : ℝ) 1) ×
     Icc (0 : ℝ) (unitIntervalCollaredGluing.ε 0)
-
-private theorem unitIntervalCollaredGluing_eps_le_one :
-    unitIntervalCollaredGluing.ε 0 ≤ (1 : ℝ) := by
-  rw [show unitIntervalCollaredGluing.ε 0 = (1 : ℝ) / 4 from rfl]
-  norm_num
 
 private theorem unitIntervalCollaredGluing_boundary_val
     (y : BoundaryManifold (𝓡∂ 1) (Icc (0 : ℝ) 1)) :
@@ -160,59 +180,17 @@ private theorem unitIntervalCollaredGluing_boundary_val
     (boundary_Icc (x := (0 : ℝ)) (y := 1)) ▸ y.2
   simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using hy
 
-private theorem unitIntervalCollaredGluing_carrier_left_val
-    (z : ↥(BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0))) :
-    (z : Icc (0 : ℝ) 1) = ⊥ := by
-  have hz : (z : Icc (0 : ℝ) 1) ∈ (𝓡∂ 1).boundary (Icc (0 : ℝ) 1) :=
-    BoundaryComponent.carrier_subset_boundary (unitIntervalCollaredGluing.left 0) z.2
-  rw [boundary_Icc] at hz
-  rcases hz with h | h
-  · simpa only [Set.mem_singleton_iff] using h
-  · exfalso
-    have htop : (z : Icc (0 : ℝ) 1) = ⊤ := by simpa only [Set.mem_singleton_iff] using h
-    have ht : (1 : ℝ) / 8 ∈ Icc (0 : ℝ) (unitIntervalCollaredGluing.ε 0) := by
-      rw [show unitIntervalCollaredGluing.ε 0 = (1 : ℝ) / 4 from rfl]
-      norm_num
-    have hv := (unitIntervalCollaredGluing.collarLeft 0 (z, ⟨(1 : ℝ) / 8, ht⟩)).2.2
-    have hval : ((unitIntervalCollaredGluing.collarLeft 0 (z, ⟨(1 : ℝ) / 8, ht⟩) :
-        Icc (0 : ℝ) 1) : ℝ) = ((z : Icc (0 : ℝ) 1) : ℝ) + (1 : ℝ) / 8 := rfl
-    rw [hval] at hv
-    have hzval : ((z : Icc (0 : ℝ) 1) : ℝ) = 1 := by rw [htop]; rfl
-    rw [hzval] at hv
-    norm_num at hv
-
-private theorem unitIntervalCollaredGluing_carrier_right_val
-    (z : ↥(BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0))) :
-    (z : Icc (0 : ℝ) 1) = ⊤ := by
-  have hz : (z : Icc (0 : ℝ) 1) ∈ (𝓡∂ 1).boundary (Icc (0 : ℝ) 1) :=
-    BoundaryComponent.carrier_subset_boundary (unitIntervalCollaredGluing.right 0) z.2
-  rw [boundary_Icc] at hz
-  rcases hz with h | h
-  · exfalso
-    have hbot : (z : Icc (0 : ℝ) 1) = ⊥ := by simpa only [Set.mem_singleton_iff] using h
-    have ht : (1 : ℝ) / 8 ∈ Icc (0 : ℝ) (unitIntervalCollaredGluing.ε 0) := by
-      rw [show unitIntervalCollaredGluing.ε 0 = (1 : ℝ) / 4 from rfl]
-      norm_num
-    have hv := (unitIntervalCollaredGluing.collarRight 0 (z, ⟨(1 : ℝ) / 8, ht⟩)).2.1
-    have hval : ((unitIntervalCollaredGluing.collarRight 0 (z, ⟨(1 : ℝ) / 8, ht⟩) :
-        Icc (0 : ℝ) 1) : ℝ) = ((z : Icc (0 : ℝ) 1) : ℝ) - (1 : ℝ) / 8 := rfl
-    rw [hval] at hv
-    have hzval : ((z : Icc (0 : ℝ) 1) : ℝ) = 0 := by rw [hbot]; rfl
-    rw [hzval] at hv
-    norm_num at hv
-  · simpa only [Set.mem_singleton_iff] using h
-
 private theorem unitIntervalCollaredGluing_mem_carrier_left :
     (⊥ : Icc (0 : ℝ) 1) ∈ BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0) := by
   obtain ⟨y, hy⟩ := BoundaryComponent.carrier_nonempty (unitIntervalCollaredGluing.left 0)
-  have h := unitIntervalCollaredGluing_carrier_left_val ⟨y, hy⟩
+  have h := unitIntervalCollaredGluing_left_carrier_eq_bot ⟨y, hy⟩
   rw [← h]
   exact hy
 
 private theorem unitIntervalCollaredGluing_mem_carrier_right :
     (⊤ : Icc (0 : ℝ) 1) ∈ BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) := by
   obtain ⟨y, hy⟩ := BoundaryComponent.carrier_nonempty (unitIntervalCollaredGluing.right 0)
-  have h := unitIntervalCollaredGluing_carrier_right_val ⟨y, hy⟩
+  have h := unitIntervalCollaredGluing_right_carrier_eq_top ⟨y, hy⟩
   rw [← h]
   exact hy
 
@@ -228,8 +206,8 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left :
       change ((q.1 : Icc (0 : ℝ) 1) : ℝ) < 1 / 2
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0) at hq
-      rw [unitIntervalCollaredGluing_carrier_left_val ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
-      norm_num
+      rw [unitIntervalCollaredGluing_left_carrier_eq_bot ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
+      exact one_half_pos
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0)
@@ -238,7 +216,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left :
       · rw [h]
         exact unitIntervalCollaredGluing_mem_carrier_left
       · rw [h] at hq
-        norm_num at hq
+        exact absurd hq (not_lt_of_ge (le_of_lt one_half_lt_one))
   rw [hset]
   exact isOpen_lt (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
     continuous_const
@@ -258,15 +236,15 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left_compl :
       rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
       · exact absurd (h ▸ unitIntervalCollaredGluing_mem_carrier_left) hq
       · rw [h]
-        norm_num
+        exact one_half_lt_one
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∉
         BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0)
       change 1 / 2 < ((q.1 : Icc (0 : ℝ) 1) : ℝ) at hq
       intro hmem
-      have h := unitIntervalCollaredGluing_carrier_left_val ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
+      have h := unitIntervalCollaredGluing_left_carrier_eq_bot ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
       rw [h] at hq
-      norm_num at hq
+      exact absurd hq (not_lt_of_ge (le_of_lt one_half_pos))
   rw [hset]
   exact isOpen_lt continuous_const
     (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
@@ -283,15 +261,15 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_right :
       change 1 / 2 < ((q.1 : Icc (0 : ℝ) 1) : ℝ)
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) at hq
-      rw [unitIntervalCollaredGluing_carrier_right_val ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
-      norm_num
+      rw [unitIntervalCollaredGluing_right_carrier_eq_top ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
+      exact one_half_lt_one
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0)
       change 1 / 2 < ((q.1 : Icc (0 : ℝ) 1) : ℝ) at hq
       rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
       · rw [h] at hq
-        norm_num at hq
+        exact absurd hq (not_lt_of_ge (le_of_lt one_half_pos))
       · rw [h]
         exact unitIntervalCollaredGluing_mem_carrier_right
   rw [hset]
@@ -312,23 +290,23 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_right_compl :
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) at hq
       rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
       · rw [h]
-        norm_num
+        exact one_half_pos
       · exact absurd (h ▸ unitIntervalCollaredGluing_mem_carrier_right) hq
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∉
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0)
       change ((q.1 : Icc (0 : ℝ) 1) : ℝ) < 1 / 2 at hq
       intro hmem
-      have h := unitIntervalCollaredGluing_carrier_right_val ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
+      have h := unitIntervalCollaredGluing_right_carrier_eq_top ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
       rw [h] at hq
-      norm_num at hq
+      exact absurd hq (not_lt_of_ge (le_of_lt one_half_lt_one))
   rw [hset]
   exact isOpen_lt (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_fst))
     continuous_const
 
 private theorem unitIntervalCollaredGluing_val_le_one (q : unitIntervalGluingStrip) :
     (q.2 : ℝ) ≤ 1 :=
-  le_trans q.2.2.2 unitIntervalCollaredGluing_eps_le_one
+  le_trans q.2.2.2 unitIntervalCollaredGluing_eps_zero_le_one
 
 private theorem unitIntervalCollaredGluing_one_sub_nonneg (q : unitIntervalGluingStrip) :
     0 ≤ 1 - (q.2 : ℝ) :=
@@ -367,7 +345,7 @@ theorem unitIntervalCollaredGluing_collarSmooth :
             = ((⟨(q.1 : Icc (0 : ℝ) 1), hq⟩ : ↥(BoundaryComponent.carrier
                 (unitIntervalCollaredGluing.left 0))) : Icc (0 : ℝ) 1) + (q.2 : ℝ) := rfl
         have hbot : ((⊥ : Icc (0 : ℝ) 1) : ℝ) = 0 := rfl
-        rw [hval, unitIntervalCollaredGluing_carrier_left_val, hbot, zero_add]
+        rw [hval, unitIntervalCollaredGluing_left_carrier_eq_bot, hbot, zero_add]
       · rw [CollaredGluing.collarLeftExtend_apply_of_notMem _ _ hq,
           Set.piecewise_eq_of_notMem (s := S) (f := A) (g := B) hq]
         rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
@@ -380,7 +358,7 @@ theorem unitIntervalCollaredGluing_collarSmooth :
         (contMDiff_subtypeVal_Icc.comp contMDiff_snd).congr (fun q => rfl)⟩
     · exact contMDiff_const
     · intro x hx
-      rw [isClopen_iff_frontier_eq_empty.mp ⟨by simpa using hSc.isClosed_compl, hS⟩] at hx
+      rw [isClopen_iff_frontier_eq_empty.mp ⟨by simpa only [compl_compl] using hSc.isClosed_compl, hS⟩] at hx
       exact absurd hx (Set.notMem_empty x)
   · classical
     let S : Set unitIntervalGluingStrip :=
@@ -404,7 +382,7 @@ theorem unitIntervalCollaredGluing_collarSmooth :
             = ((⟨(q.1 : Icc (0 : ℝ) 1), hq⟩ : ↥(BoundaryComponent.carrier
                 (unitIntervalCollaredGluing.right 0))) : Icc (0 : ℝ) 1) - (q.2 : ℝ) := rfl
         have htop : ((⊤ : Icc (0 : ℝ) 1) : ℝ) = 1 := rfl
-        rw [hval, unitIntervalCollaredGluing_carrier_right_val, htop]
+        rw [hval, unitIntervalCollaredGluing_right_carrier_eq_top, htop]
       · rw [CollaredGluing.collarRightExtend_apply_of_notMem _ _ hq,
           Set.piecewise_eq_of_notMem (s := S) (f := A) (g := B) hq]
         rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
@@ -418,7 +396,7 @@ theorem unitIntervalCollaredGluing_collarSmooth :
           (fun q => rfl)⟩
     · exact contMDiff_const
     · intro x hx
-      rw [isClopen_iff_frontier_eq_empty.mp ⟨by simpa using hSc.isClosed_compl, hS⟩] at hx
+      rw [isClopen_iff_frontier_eq_empty.mp ⟨by simpa only [compl_compl] using hSc.isClosed_compl, hS⟩] at hx
       exact absurd hx (Set.notMem_empty x)
 
 end UnitInterval

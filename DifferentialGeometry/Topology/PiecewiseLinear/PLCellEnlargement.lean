@@ -3,11 +3,25 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPolyhedralBall
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPrismShift
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteOpenEnlargements
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteOpenEnlargements
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPrismShift
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
+
+public section
 
 open Set Topology
 
@@ -98,7 +112,7 @@ theorem IsPLCellOn.exists_enlargement {M : Type*} [TopologicalSpace M]
   have hWC : frontier C ⊆ W := (subset_interior_iff_mem_nhdsSet.mpr hW).trans interior_subset
   rcases bicollar_sides_of_regular_closed hclosed hregular hconn hW hρ hρbij hzero with
     ⟨hneg, hpos⟩ | ⟨hneg, hpos⟩
-  · exact ⟨φ '' C, hC.enlargement_of_bicollar_shift φ hφ hφi hCO hWO hWC hρbij
+  · exact ⟨φ '' C, hC.enlargement_of_bicollar_shift φ hφ hCO hWO hWC hρbij
       hneg hpos hβ hβzero hβbij.surjOn hmoveρ hfix⟩
   · have hinside := subset_interior_symm_image_of_bicollar_shift φ hWC hρbij hneg hpos
       hβ hβzero hβbij.mapsTo hmoveρ hfix

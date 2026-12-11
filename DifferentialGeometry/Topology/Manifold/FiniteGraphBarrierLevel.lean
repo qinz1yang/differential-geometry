@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.Manifold.ProductChartCollar
+
+public section
 
 set_option autoImplicit false
 noncomputable section

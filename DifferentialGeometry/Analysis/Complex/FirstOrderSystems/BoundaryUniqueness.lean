@@ -3,34 +3,28 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
-import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Prod
+module
 
-noncomputable section
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Prod
+public import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
+
+public section
+
+section
 
 open Set Filter Metric MeasureTheory
 open scoped Topology ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis
 
-private theorem ae_im_ne_zero : ∀ᵐ z : ℂ ∂volume, z.im ≠ 0 := by
-  have h : ∀ᵐ p : ℝ × ℝ ∂(volume.prod volume), p.2 ≠ 0 := by
-    apply (Measure.ae_prod_iff_ae_ae
-      (measurable_snd (measurableSet_singleton 0).compl)).mpr
-    filter_upwards with x
-    simp [ae_iff, measure_singleton]
-  exact Complex.volume_preserving_equiv_real_prod.quasiMeasurePreserving.ae h
-
-/-- Zero extension of the actual upper-half holomorphic function has a lower-half
-zero germ. A finite Lipschitz bound, rather than a derivative jump assumption,
-justifies removal of the real axis. -/
 private theorem eq_zero_on_upperHalfBall_of_contDiffOn
     {R : ℝ} (hR : 0 < R) {f : ℂ → ℂ}
     (hf : ContDiffOn ℝ 1 f (ball 0 R))
@@ -95,9 +89,6 @@ private theorem eq_zero_on_upperHalfBall_of_contDiffOn
   · exact hzero z (hball hz) hzim.symm
   · exact (piecewise_eq_of_mem U f (fun _ => 0) hzim).symm.trans (hZzero hz)
 
-/-- A finite-product C¹ first-order system with zero real-diameter values has a
-zero germ on the closed upper side. The unit gauge is constructed from B;
-the section equation is required only on the strict upper half of the ball. -/
 theorem exists_pos_radius_eq_zero_on_upperHalfBall
     {n : ℕ} {R : ℝ} (hR : 0 < R)
     (B : ℂ → (Fin n → ℂ) →L[ℂ] (Fin n → ℂ))

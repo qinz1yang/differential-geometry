@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+
+public section
 
 noncomputable section
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 open Filter Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
   {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -46,7 +50,7 @@ theorem exists_strictMono_tendstoUniformly_of_curveEnergy_le
     rw [Metric.uniformEquicontinuous_iff]
     intro epsilon hepsilon
     obtain ⟨rho, hrho, htoDist⟩ :=
-      dist_lt_riedist_compact (I := I) gRef Q hQc hepsilon
+      Comparison.Distance.dist_lt_riedist_compact (I := I) gRef Q hQc hepsilon
     obtain ⟨delta, hdelta, hmodDelta⟩ :=
       Metric.tendsto_nhds_nhds.1 hmod rho hrho
     refine ⟨delta, hdelta, ?_⟩
@@ -108,4 +112,4 @@ theorem exists_strictMono_tendstoUniformly_of_curveEnergy_le_of_endpoints
       simpa only [hfixb] using hlim
     exact tendsto_nhds_unique hlim' tendsto_const_nhds
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Comparison

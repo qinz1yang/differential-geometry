@@ -1,21 +1,14 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+module
 
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 
-
-
-
-
-
-
-
-
+public section
 
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set MeasureTheory
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
@@ -25,8 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 theorem continuous_of_riemannian_lipschitz {X : Type*} [PseudoEMetricSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : X → M} {C : ℝ≥0}
@@ -59,7 +52,6 @@ theorem sqrt_metric_mfderiv_le [NeZero (Module.finrank ℝ E)]
   exact h.trans_eq (congrArg (fun r : ℝ => (C : ℝ) * r) hs)
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannianAreaDensity_le_of_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} {C : ℝ≥0}
@@ -105,9 +97,7 @@ theorem diskExtension_riemannian_lipschitz
     simpa only [ENNReal.coe_one, one_mul] using diskRetraction_lipschitz x y
   gcongr
 
-local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
-  isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
-
+attribute [local instance] DifferentialGeometry.Geometry.instIsFiniteMeasureComplexRestrictVolumeClosedBallOfNatReal_differentialGeometry
 
 theorem integrable_riemannianDiskAreaDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : closedDisk → M} {C : ℝ≥0}

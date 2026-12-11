@@ -1,65 +1,39 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Bounds
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Product
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Metric.Product.ChartBounds
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Product
+public import DifferentialGeometry.Geometry.Metric.Product.ChartBounds
+public import DifferentialGeometry.Geometry.Metric.Compactness.BoundedGeometry
+
+public section
 
 open Set
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem exists_chartGram_jet_bound_on_compact
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
-    (hJreg : J ⊆ D.regular) (hJc : IsCompact J)
-    {ι : Type*} [Finite ι] (α : ι → M) (K : ι → Set E)
-    (hK : ∀ i, IsCompact (K i)) (hKt : ∀ i, K i ⊆ interior (extChartAt I (α i)).target)
-    (k : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ b i j t, t ∈ J → ∀ x ∈ K b,
-      ‖iteratedFDeriv ℝ k (chartGramOnE (g t) (α b) i j) x‖ ≤ C := by
-  obtain ⟨C, hC, hbound⟩ := DifferentialGeometry.Analysis.exists_bound_spatial_iteratedFDeriv_on_compact
-    (G := fun (b : ι × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)) t x =>
-      chartGramOnE (g t) (α b.1) b.2.1 b.2.2 x)
-    (V := fun b => interior (extChartAt I (α b.1)).target) (K := fun b => K b.1)
-    (fun _ => isOpen_interior) hJc (fun b => hK b.1) (fun b => hKt b.1)
-    (fun b => chartGramOnE_contDiffOn hg hJreg (α b.1) b.2.1 b.2.2) k
-    (by exact_mod_cast le_top)
-  exact ⟨C, hC, fun b i j t ht x hx => hbound (b, i, j) t ht x hx⟩
 
 theorem exists_chartChristoffel_jet_bound_on_compact
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn ℝ J) (hJc : IsCompact J)
     {ι : Type*} [Finite ι] (α : ι → M) (K : ι → Set E)
     (hK : ∀ i, IsCompact (K i)) (hKt : ∀ i, K i ⊆ interior (extChartAt I (α i)).target)
     (k : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ b i j l t, t ∈ J → ∀ x ∈ K b,
-      ‖iteratedFDeriv ℝ k (chartChristoffel (g t) (α b) i j l) x‖ ≤ C := by
-  obtain ⟨C, hC, hbound⟩ := DifferentialGeometry.Analysis.exists_bound_spatial_iteratedFDeriv_on_compact
-    (G := fun (b : ι × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E) ×
-        Fin (Module.finrank ℝ E)) t x =>
-      chartChristoffel (g t) (α b.1) b.2.1 b.2.2.1 b.2.2.2 x)
-    (V := fun b => interior (extChartAt I (α b.1)).target) (K := fun b => K b.1)
-    (fun _ => isOpen_interior) hJc (fun b => hK b.1) (fun b => hKt b.1)
-    (fun b => chartChristoffelOnE_contDiffOn hg hJreg hJ (α b.1) b.2.1 b.2.2.1 b.2.2.2) k
-    (by exact_mod_cast le_top)
-  exact ⟨C, hC, fun b i j l t ht x hx => hbound (b, i, j, l) t ht x hx⟩
+      ‖iteratedFDeriv ℝ k (ChartBridge.Christoffel.chartChristoffel (g t) (α b) i j l) x‖ ≤ C := by
+  have hJ' : UniqueDiffOn ℝ J := hJ
+  exact DifferentialGeometry.Geometry.Metric.Compactness.exists_chartChristoffel_jet_bound_of_metricFamily
+    hg hJreg hJc α K hK hKt k
 
 theorem exists_finite_extChartAt_jet_bounds [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn ℝ J) (hJc : IsCompact J) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∃ S : Finset M, ∃ K : M → Set E,
@@ -68,25 +42,17 @@ theorem exists_finite_extChartAt_jet_bounds [I.Boundaryless] [CompactSpace M]
         Metric.closedBall (extChartAt I p q) ρ ⊆ K p) ∧
       ∀ k : ℕ, ∃ C : ℝ, 0 < C ∧
         (∀ p ∈ S, ∀ i j t, t ∈ J → ∀ x ∈ K p,
-          ‖iteratedFDeriv ℝ k (chartGramOnE (g t) p i j) x‖ ≤ C) ∧
+          ‖iteratedFDeriv ℝ k (Coordinates.chartGramOnE (g t) p i j) x‖ ≤ C) ∧
         (∀ p ∈ S, ∀ i j l t, t ∈ J → ∀ x ∈ K p,
-          ‖iteratedFDeriv ℝ k (chartChristoffel (g t) p i j l) x‖ ≤ C) := by
-  obtain ⟨ρ, hρ, S, K, hK, hcover⟩ :=
-    DifferentialGeometry.Topology.exists_finite_extChartAt_cover_with_margin (I := I) (M := M)
-  have hKt (p : S) : K p ⊆ interior (extChartAt I (p : M)).target := by
-    rw [(isOpen_extChartAt_target (I := I) (p : M)).interior_eq]
-    exact (hK p p.property).2
-  refine ⟨ρ, hρ, S, K, hK, hcover, fun k => ?_⟩
-  obtain ⟨C₁, hC₁, hb₁⟩ := exists_chartGram_jet_bound_on_compact hg hJreg hJc
-    (fun p : S => (p : M)) (fun p => K p) (fun p => (hK p p.property).1) hKt k
-  obtain ⟨C₂, _, hb₂⟩ := exists_chartChristoffel_jet_bound_on_compact hg hJreg hJ hJc
-    (fun p : S => (p : M)) (fun p => K p) (fun p => (hK p p.property).1) hKt k
-  refine ⟨max C₁ C₂, hC₁.trans_le (le_max_left _ _), ?_, ?_⟩
-  · exact fun p hp i j t ht x hx => (hb₁ ⟨p, hp⟩ i j t ht x hx).trans (le_max_left _ _)
-  · exact fun p hp i j l t ht x hx => (hb₂ ⟨p, hp⟩ i j l t ht x hx).trans (le_max_right _ _)
+          ‖iteratedFDeriv ℝ k (ChartBridge.Christoffel.chartChristoffel (g t) p i j l) x‖ ≤ C) := by
+  have hJ' : UniqueDiffOn ℝ J := hJ
+  obtain ⟨ρ, C, B, hρ, hC, hB, S, K, hK, hcover, hcomp, hjets, hcontr⟩ :=
+    DifferentialGeometry.Geometry.Metric.Compactness.exists_uniform_bounded_geometry_of_metricFamily
+      (I := I) (M := M) hg hJreg hJc
+  exact ⟨ρ, hρ, S, K, hK, hcover, hjets⟩
 
 theorem exists_finite_extChartAt_metric_bounds [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn ℝ J) (hJc : IsCompact J) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧ ∃ S : Finset M, ∃ K : M → Set E,
@@ -101,27 +67,18 @@ theorem exists_finite_extChartAt_metric_bounds [I.Boundaryless] [CompactSpace M]
             C * Real.sqrt ((g t).inner q v v)) ∧
       ∀ k : ℕ, ∃ B : ℝ, 0 < B ∧
         (∀ p ∈ S, ∀ i j t, t ∈ J → ∀ x ∈ K p,
-          ‖iteratedFDeriv ℝ k (chartGramOnE (g t) p i j) x‖ ≤ B) ∧
+          ‖iteratedFDeriv ℝ k (Coordinates.chartGramOnE (g t) p i j) x‖ ≤ B) ∧
         (∀ p ∈ S, ∀ i j l t, t ∈ J → ∀ x ∈ K p,
-          ‖iteratedFDeriv ℝ k (chartChristoffel (g t) p i j l) x‖ ≤ B) := by
-  obtain ⟨ρ, hρ, S, K, hK, hcover, hjets⟩ := exists_finite_extChartAt_jet_bounds hg hJreg hJ hJc
-  obtain ⟨C, hC, hcomp⟩ := hg.exists_chart_norm_comparison_on_compact hJreg hJc
-    (fun p : S => (p : M)) (fun p => K p)
-    (fun p => (hK p p.property).2) (fun p => (hK p p.property).1)
-  refine ⟨ρ, C, hρ, hC, S, K, hK, hcover, ?_, hjets⟩
-  intro p hp t ht q hq hKq v
-  let e := trivializationAt E (TangentSpace I) p
-  have he : q ∈ e.baseSet := by
-    rwa [TangentBundle.trivializationAt_baseSet, ← extChartAt_source (I := I)]
-  have h := hcomp ⟨p, hp⟩ t ht (extChartAt I p q) hKq (e.continuousLinearMapAt ℝ q v)
-  dsimp only at h
-  rw [(extChartAt I p).left_inv hq] at h
-  rw [e.symmL_continuousLinearMapAt he] at h
-  exact h
+          ‖iteratedFDeriv ℝ k (ChartBridge.Christoffel.chartChristoffel (g t) p i j l) x‖ ≤ B) := by
+  have hJ' : UniqueDiffOn ℝ J := hJ
+  obtain ⟨ρ, C, B, hρ, hC, hB, S, K, hK, hcover, hcomp, hjets, hcontr⟩ :=
+    DifferentialGeometry.Geometry.Metric.Compactness.exists_uniform_bounded_geometry_of_metricFamily
+      (I := I) (M := M) hg hJreg hJc
+  exact ⟨ρ, C, hρ, lt_of_lt_of_le zero_lt_one hC, S, K, hK, hcover, hcomp, hjets⟩
 
 theorem exists_finite_extChartAt_prod_euclidean_norm_comparison [I.Boundaryless] [CompactSpace M]
     [T2Space M] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJreg : J ⊆ D.regular) (hJc : IsCompact J) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧ ∃ S : Finset M, ∃ K : M → Set E,
@@ -136,47 +93,33 @@ theorem exists_finite_extChartAt_prod_euclidean_norm_comparison [I.Boundaryless]
           ‖(trivializationAt (E × V) (TangentSpace (I.prod 𝓘(ℝ, V))) (p, z₀)).continuousLinearMapAt
               ℝ (q, z) v‖ ≤
             C * Real.sqrt (((g t).prod (euclideanMetric (E := V))).inner (q, z) v v) := by
-  obtain ⟨ρ, hρ, S, K, hK, hcover⟩ :=
-    DifferentialGeometry.Topology.exists_finite_extChartAt_cover_with_margin (I := I) (M := M)
-  obtain ⟨C, hC, hcomp⟩ := hg.exists_chart_norm_comparison_on_compact hJreg hJc
-    (fun p : S => (p : M)) (fun p => K p)
-    (fun p => (hK p p.property).2) (fun p => (hK p p.property).1)
+  obtain ⟨ρ, C, B, hρ, hC, hB, S, K, hK, hcover, hcomp, hjets, hcontr⟩ :=
+    DifferentialGeometry.Geometry.Metric.Compactness.exists_uniform_bounded_geometry_of_metricFamily
+      (I := I) (M := M) hg hJreg hJc
   refine ⟨ρ, C + 1, hρ, by linarith only [hC], S, K, hK, hcover, ?_⟩
   intro p hp t ht q hq hKq z₀ z v
   let e := trivializationAt E (TangentSpace I) p
   have he : q ∈ e.baseSet := by
     rwa [TangentBundle.trivializationAt_baseSet, ← extChartAt_source (I := I)]
-  apply (g t).prod_euclidean_chart_norm_comparison (p, z₀) he hC.le
+  apply (g t).prod_euclidean_chart_norm_comparison (p, z₀) he (le_trans zero_le_one hC)
   intro w
-  have h := hcomp ⟨p, hp⟩ t ht (extChartAt I p q) hKq (e.continuousLinearMapAt ℝ q w)
-  dsimp only at h
-  rw [(extChartAt I p).left_inv hq, e.symmL_continuousLinearMapAt he] at h
-  exact h
+  exact hcomp p hp t ht q hq hKq w
 
 theorem exists_chartChristoffelContraction_bound_on_compact
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn ℝ J) (hJc : IsCompact J)
     {ι : Type*} [Finite ι] (α : ι → M) (K : ι → Set E)
     (hK : ∀ i, IsCompact (K i)) (hKt : ∀ i, K i ⊆ interior (extChartAt I (α i)).target) :
     ∃ C : ℝ, 0 < C ∧ ∀ b t, t ∈ J → ∀ x ∈ K b, ∀ u v : E,
       ‖chartChristoffelContraction (g t) (α b) u v x‖ ≤ C * ‖u‖ * ‖v‖ := by
-  obtain ⟨B, hB, hb⟩ := exists_chartChristoffel_jet_bound_on_compact hg hJreg hJ hJc α K hK hKt 0
-  let C := B * (∑ i, ‖((chartModelBasis E).coord i).toContinuousLinearMap‖) ^ 2 *
-    (∑ k, ‖chartModelBasis E k‖)
-  have hC : 0 ≤ C := by positivity
-  refine ⟨C + 1, by positivity, ?_⟩
-  intro b t ht x hx u v
-  have hb' (i j k) : ‖chartChristoffel (g t) (α b) i j k x‖ ≤ B := by
-    simpa only [norm_iteratedFDeriv_zero] using hb b i j k t ht x hx
-  exact (norm_chartChristoffelContraction_le (g t) (α b) x u v hB.le hb').trans
-    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-      (by linarith : C ≤ C + 1) (norm_nonneg u)) (norm_nonneg v))
-
+  have hJ' : UniqueDiffOn ℝ J := hJ
+  exact DifferentialGeometry.Geometry.Metric.Compactness.exists_chartChristoffelContraction_bound_of_metricFamily
+    hg hJreg hJc α K hK hKt
 
 theorem exists_finite_extChartAt_prod_euclidean_bounds [I.Boundaryless] [CompactSpace M]
     [T2Space M] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn ℝ J) (hJc : IsCompact J) :
     ∃ ρ C B : ℝ, 0 < ρ ∧ 0 < C ∧ 0 < B ∧ ∃ S : Finset M, ∃ K : M → Set E,
@@ -215,7 +158,7 @@ theorem exists_finite_extChartAt_prod_euclidean_bounds [I.Boundaryless] [Compact
 theorem exists_finite_extChartAt_prod_euclidean_linear_bounds [I.Boundaryless] [CompactSpace M]
     [T2Space M] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] (A : (E × V) ≃L[ℝ] F)
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn ℝ J) (hJc : IsCompact J) :
     ∃ ρ C B : ℝ, 0 < ρ ∧ 0 < C ∧ 0 < B ∧ ∃ S : Finset M, ∃ K : M → Set E,
@@ -281,7 +224,7 @@ theorem exists_finite_extChartAt_prod_euclidean_linear_bounds [I.Boundaryless] [
 theorem exists_uniform_extChartAt_prod_euclidean_bounds [I.Boundaryless] [CompactSpace M] [T2Space M]
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : (E × V) ≃L[ℝ] F) {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    (A : (E × V) ≃L[ℝ] F) {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJreg : J ⊆ D.regular) (hJ : UniqueDiffOn ℝ J) (hJc : IsCompact J) :
     ∃ R C B : ℝ, 0 < R ∧ 1 ≤ C ∧ 0 ≤ B ∧ ∀ x : M × V, ∃ β : M × V,
@@ -368,4 +311,5 @@ theorem exists_uniform_extChartAt_prod_euclidean_bounds [I.Boundaryless] [Compac
     rw [extChartAt_prod]
     exact hh
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
+

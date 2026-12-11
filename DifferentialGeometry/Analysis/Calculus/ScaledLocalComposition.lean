@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Rescaling
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
+
+public section
 
 set_option autoImplicit false
 noncomputable section

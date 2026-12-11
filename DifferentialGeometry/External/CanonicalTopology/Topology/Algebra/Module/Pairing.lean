@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Group.Units.Basic
-import Mathlib.Data.Int.Cast.Lemmas
-import Mathlib.Algebra.Group.Int.Units
-import Mathlib.Algebra.Group.Equiv.Basic
-import Mathlib.Tactic.Conv
+module
+
+public import Mathlib.Algebra.Group.Units.Basic
+public import Mathlib.Data.Int.Cast.Lemmas
+public import Mathlib.Algebra.Group.Int.Units
+public import Mathlib.Algebra.Group.Equiv.Basic
+public import Mathlib.Tactic.Conv
+
+@[expose] public section
 
 universe v w
 

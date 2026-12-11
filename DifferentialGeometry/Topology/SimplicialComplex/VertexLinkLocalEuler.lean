@@ -1,7 +1,13 @@
-import DifferentialGeometry.Topology.SimplicialComplex.VertexStarContractible
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
-import DifferentialGeometry.Topology.Homology.Local.Manifold
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.VertexStarContractible
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +16,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
   (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (p : E)
-
 
 def vertexStarNeighborhoodHomeomorphism :
     ((Subtype.val : K.space → E) ⁻¹' vertexOpenStar K p) ≃ₜ vertexOpenStar K p where
@@ -23,7 +28,6 @@ def vertexStarNeighborhoodHomeomorphism :
 
 variable (hp : {p} ∈ K.faces)
 include hp
-
 
 def puncturedOpenStarHomeomorphism :
     ({(⟨p, vertex_mem_openStar K p hp⟩ : vertexOpenStar K p)}ᶜ : Set (vertexOpenStar K p)) ≃ₜ
@@ -44,13 +48,11 @@ private theorem neighborhood_puncture_iff
         ({(⟨p, vertex_mem_openStar K p hp⟩ : vertexOpenStar K p)}ᶜ : Set _) :=
   not_congr (vertexStarNeighborhoodHomeomorphism K p).injective.eq_iff.symm
 
-
 def puncturedVertexStarHomotopyEquiv :
     puncturedVertexOpenStar K p ≃ₕ (geometricLink K {p}).space :=
   (puncturedVertexStarHomeomorphism K p hp).toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex _ (convex_Ioo (0 : ℝ) 1)
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex _ (convex_Ioo (0 : ℝ) 1)
       ⟨1 / 2, by constructor <;> norm_num⟩)
-
 
 @[simp]
 theorem puncturedVertexStarHomotopyEquiv_symm_apply (y : (geometricLink K {p}).space) :
@@ -58,7 +60,6 @@ theorem puncturedVertexStarHomotopyEquiv_symm_apply (y : (geometricLink K {p}).s
       (1 / 2 : ℝ) • p + (1 / 2 : ℝ) • y.val := by
   change (1 / 2 : ℝ) • p + (1 - 1 / 2 : ℝ) • y.val = _
   norm_num
-
 
 theorem finiteHomologyType_puncturedVertexStar (k : Type u) [Field k] :
     finiteHomologyType k (TopCat.of (puncturedVertexOpenStar K p)) :=
@@ -68,7 +69,6 @@ theorem finiteHomologyType_puncturedVertexStar (k : Type u) [Field k] :
     (puncturedVertexStarHomotopyEquiv K p hp)).mpr
       (finiteHomologyType_geometricSpace (geometricLink K {p}) k)
 
-
 theorem eulerChar_puncturedVertexStar (k : Type u) [Field k] :
     eulerChar k (TopCat.of (puncturedVertexOpenStar K p)) =
       eulerChar k (TopCat.of (geometricLink K {p}).space) :=
@@ -77,9 +77,8 @@ theorem eulerChar_puncturedVertexStar (k : Type u) [Field k] :
     (Y := TopCat.of (geometricLink K {p}).space)
     (puncturedVertexStarHomotopyEquiv K p hp)
 
-
 theorem finiteHomologyType_localGeometricVertex (k : Type u) [Field k] :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex (TopCat.of K.space)
         ({(⟨p, Geometry.SimplicialComplex.vertices_subset_space hp⟩ : K.space)}ᶜ : Set K.space)
         (ModuleCat.of k k)) := by
@@ -97,10 +96,9 @@ theorem finiteHomologyType_localGeometricVertex (k : Type u) [Field k] :
   let e := relativeChainIso (X := TopCat.of U) (Y := TopCat.of (vertexOpenStar K p))
     (ModuleCat.of k k) (vertexStarNeighborhoodHomeomorphism K p)
     (neighborhood_puncture_iff K p hp)
-  have hn := (DifferentialGeometry.HomologicalComplex.finiteHomologyType_iff_of_quasiIso e.hom).mpr hs
+  have hn := (DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType_iff_of_quasiIso e.hom).mpr hs
   exact (finiteHomologyType_puncturedNeighborhood_iff (TopCat.of K.space) U x hx k
     (isOpen_vertexOpenStar K p)).mp hn
-
 
 theorem relativeEulerChar_vertex_eq_one_sub_link (k : Type u) [Field k] :
     relativeEulerChar (TopCat.of K.space)
@@ -135,7 +133,6 @@ theorem relativeEulerChar_vertex_eq_one_sub_link (k : Type u) [Field k] :
           (X := TopCat.of ({(⟨p, vertex_mem_openStar K p hp⟩ : vertexOpenStar K p)}ᶜ : Set _))
           (Y := TopCat.of (puncturedVertexOpenStar K p)) (puncturedOpenStarHomeomorphism K p hp),
         eulerChar_puncturedVertexStar K p hp k]
-
 
 theorem faceEulerChar_vertexLink_eq_one_sub_local (k : Type u) [Field k] :
     faceEulerChar (link K.toPreAbstractSimplicialComplex {p}) =

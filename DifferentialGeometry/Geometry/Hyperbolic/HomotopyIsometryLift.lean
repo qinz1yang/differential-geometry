@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
-import DifferentialGeometry.Topology.Covering.UniversalHomotopy
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
+public import DifferentialGeometry.Topology.Covering.UniversalHomotopy
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -53,4 +57,4 @@ theorem exists_isometryEquiv_mapHomotopyEndpoint
     rw [heY, eX.apply_symm_apply, eY.apply_symm_apply, heY]
     exact mapHomotopyEndpoint_smul H x₀ γ (eX z)
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

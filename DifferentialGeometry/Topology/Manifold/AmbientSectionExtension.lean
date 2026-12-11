@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
-import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
+module
+
+public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+public import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
+
+public section
 
 set_option autoImplicit false
 
@@ -91,7 +95,7 @@ theorem exists_compactlySupported_ambientSection
     let l (a : A) : TangentSpace J a := e.symm a (g (r a))
     refine ⟨U, hU, l, ?_, ?_⟩
     · intro a ha
-      rw [e.contMDiffWithinAt_section U ha.1.2]
+      rw [e.contMDiffWithinAt_section_iff U ha.1.2]
       have hgr : ContMDiffOn J (modelWithCornersSelf ℝ F) (m : ℕ∞ω)
           (fun b ↦ g (r b)) U := hg.comp (hr.mono (fun _ hb ↦ hb.1.1.1))
             (fun _ hb ↦ hb.2)

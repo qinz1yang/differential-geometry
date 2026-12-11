@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.PuncturedBoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
+
+@[expose] public section
 
 noncomputable section
 
@@ -92,7 +99,6 @@ def puncturedBallChartTransition (a : A) (b : B)
       ↥((⋃ b, (d b).chart '' ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)ᶜ) ∞ :=
   C.partialDiffeomorphOfAmbient D (ballChartTransition c d a b) x₀ y₀
     (fun _ hx => ballChartTransition_complement_iff c hc d hd a b hx)
-
 
 theorem puncturedBallChartTransition_isLocalDiffeomorphAt
     (a : A) (b : B)

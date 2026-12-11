@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 
+public section
 
 noncomputable section
 
@@ -9,7 +11,6 @@ open Bundle Manifold Set DifferentialGeometry Filter
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
-
 
 theorem riemannianCurveSpeed_real (ν : ℝ → ℝ) (x : ℝ) :
     riemannianCurveSpeed (standardEuclideanMetric ℝ) ν x = |deriv ν x| := by
@@ -24,7 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T3Space M]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem abs_deriv_le_of_riemannian_distance_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M} {ν : ℝ → ℝ} {x : ℝ}
@@ -53,7 +53,6 @@ theorem abs_deriv_le_of_riemannian_distance_bound
   simpa only [riemannianCurveSpeed_real, NNReal.coe_one, one_mul] using h
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannianCurveSpeed_le_abs_deriv_of_distance_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M} {ν : ℝ → ℝ} {x : ℝ}

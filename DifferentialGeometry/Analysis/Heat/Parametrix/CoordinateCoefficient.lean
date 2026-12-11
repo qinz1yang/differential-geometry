@@ -1,16 +1,90 @@
-import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
-import DifferentialGeometry.Analysis.Integration.RadialIntegralParameter
-import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
+public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
+
+section
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
+
+theorem contMDiffOn_radialIntegral_joint
+    {EP E F : Type*}
+    [NormedAddCommGroup EP] [NormedSpace ℝ EP]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
+    [IP.Boundaryless] {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
+    (n : ℕ∞) [IsManifold IP n P]
+    (k : ℕ) {S : Set P} {U : Set E} (hS : IsOpen S) (hU : IsOpen U)
+    (hstar : StarConvex ℝ 0 U) {f : P → E → F}
+    (hf : ContMDiffOn (IP.prod 𝓘(ℝ, E)) 𝓘(ℝ, F) n
+      (Function.uncurry f) (S ×ˢ U)) :
+    ContMDiffOn (IP.prod 𝓘(ℝ, E)) 𝓘(ℝ, F) n
+      (fun p : P × E => Integration.radialIntegral k (f p.1) p.2) (S ×ˢ U) := by
+  intro z hz
+  let V : Set EP := (extChartAt IP z.1).target ∩ (extChartAt IP z.1).symm ⁻¹' S
+  have hV : IsOpen V := (continuousOn_extChartAt_symm z.1).isOpen_inter_preimage
+    (isOpen_extChartAt_target z.1) hS
+  have hcoord : ContMDiffOn (𝓘(ℝ, EP).prod 𝓘(ℝ, E)) 𝓘(ℝ, F) n
+      (fun w : EP × E => f ((extChartAt IP z.1).symm w.1) w.2) (V ×ˢ U) := by
+    change ContMDiffOn _ _ n (Function.uncurry f ∘
+      fun w : EP × E => ((extChartAt IP z.1).symm w.1, w.2)) _
+    apply hf.comp
+    · exact ((contMDiffOn_extChartAt_symm (I := IP) z.1).comp contMDiffOn_fst
+        (fun w hw => by exact hw.1.1)).prodMk contMDiffOn_snd
+    · intro w hw
+      exact ⟨hw.1.2, hw.2⟩
+  have hcoord' : ContMDiffOn (𝓘(ℝ, EP × E)) 𝓘(ℝ, F) n
+      (Function.uncurry (fun p x => f ((extChartAt IP z.1).symm p) x)) (V ×ˢ U) := by
+    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+    exact hcoord
+  have hint := DifferentialGeometry.Analysis.Integration.contDiffOn_radialIntegral_joint n k hV hU hstar
+    (f := fun p x => f ((extChartAt IP z.1).symm p) x) hcoord'.contDiffOn
+  let W := (S ∩ (extChartAt IP z.1).source) ×ˢ U
+  have hW : IsOpen W := (hS.inter (isOpen_extChartAt_source z.1)).prod hU
+  have hzW : z ∈ W := ⟨⟨hz.1, mem_extChartAt_source z.1⟩, hz.2⟩
+  have harg : ContMDiffOn (IP.prod 𝓘(ℝ, E)) 𝓘(ℝ, EP × E) n
+      (fun w : P × E => (extChartAt IP z.1 w.1, w.2)) W := by
+    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+    exact ((contMDiffOn_extChartAt (I := IP) (x := z.1)).comp contMDiffOn_fst
+      (fun w hw => by simpa only [mem_preimage, extChartAt_source] using hw.1.2)).prodMk contMDiffOn_snd
+  have hmaps : MapsTo (fun w : P × E => (extChartAt IP z.1 w.1, w.2)) W (V ×ˢ U) := by
+    intro w hw
+    refine ⟨⟨(extChartAt IP z.1).map_source hw.1.2, ?_⟩, hw.2⟩
+    change (extChartAt IP z.1).symm (extChartAt IP z.1 w.1) ∈ S
+    rw [(extChartAt IP z.1).left_inv hw.1.2]
+    exact hw.1.1
+  have hresult := hint.contMDiffOn.comp harg hmaps
+  have hfinal : ContMDiffOn (IP.prod 𝓘(ℝ, E)) 𝓘(ℝ, F) n
+      (fun w : P × E => Integration.radialIntegral k (f w.1) w.2) W := by
+    apply hresult.congr
+    intro w hw
+    simp only [Function.comp_apply, (extChartAt IP z.1).left_inv hw.1.2]
+  exact (hfinal.contMDiffAt (hW.mem_nhds hzW)).contMDiffWithinAt
+
+end DifferentialGeometry.Analysis.Heat.Parametrix
+end
+end
+
+noncomputable section
+
+open Set
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
 open Geometry.Connection Geometry.Operator
-open DifferentialGeometry.Integral
+open DifferentialGeometry.Analysis.Integration
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,7 +96,7 @@ def heatParametrixCoefficientInCoordinates (g : SmoothRiemannianMetric I M)
   | 0, q => (Real.sqrt (J (Ψ q)))⁻¹
   | k + 1, q => (Real.sqrt (J (Ψ q)))⁻¹ *
       radialIntegral k (fun v : E => Real.sqrt (J v) *
-        laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v)) (Ψ q)
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v)) (Ψ q)
 
 theorem heatParametrixCoefficientInCoordinates_comp_linearEquiv
     (g : SmoothRiemannianMetric I M) (Φ : E → M) (Ψ : M → E) (J : E → ℝ)
@@ -40,7 +114,7 @@ theorem heatParametrixCoefficientInCoordinates_comp_linearEquiv
         LinearEquiv.apply_symm_apply]
       congr 1
       exact (radialIntegral_comp_linear k (fun v => Real.sqrt (J v) *
-        laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v))
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v))
         L.toLinearMap (L.symm (Ψ q))).trans (congrArg _ (L.apply_symm_apply (Ψ q)))
 
 variable [I.Boundaryless] [T2Space M]
@@ -61,7 +135,7 @@ theorem contMDiffOn_heatParametrixCoefficientInCoordinates
   | succ k ih =>
     have hΔ := contMDiffOn_laplacian_leviCivita g hV ih
     have hin : ContDiffOn ℝ ∞ (fun v => Real.sqrt (J v) *
-        laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v)) U :=
+        laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ Ψ J k) (Φ v)) U :=
       hsqrt.mul (contMDiffOn_iff_contDiffOn.mp (hΔ.comp hΦ hΦV))
     have hrad := contDiffOn_radialIntegral (⊤ : ℕ∞) k hU hstar hin
     exact hinv.mul (hrad.contMDiffOn.comp hΨ hΨU)
@@ -86,14 +160,14 @@ theorem heatParametrixCoefficientInCoordinates_congrOn
     rw [hJeq (hΨU hq), hΨeq hq]
   | succ k ih =>
     have hΔ : EqOn
-        (laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ₁ Ψ₁ J₁ k))
-        (laplacian (LeviCivita g) g (heatParametrixCoefficientInCoordinates g Φ₂ Ψ₂ J₂ k)) V := by
+        (laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ₁ Ψ₁ J₁ k))
+        (laplacian (leviCivitaConnection g) g (heatParametrixCoefficientInCoordinates g Φ₂ Ψ₂ J₂ k)) V := by
       intro q hq
       have heq : heatParametrixCoefficientInCoordinates g Φ₁ Ψ₁ J₁ k =ᶠ[nhds q]
           heatParametrixCoefficientInCoordinates g Φ₂ Ψ₂ J₂ k :=
         Filter.eventuallyEq_of_mem (hV.mem_nhds hq) ih
       have h₁ := (hs k q hq).contMDiffAt (hV.mem_nhds hq)
-      exact laplacian_congr_of_eventuallyEq (LeviCivita g) g h₁
+      exact laplacian_congr_of_eventuallyEq (leviCivitaConnection g) g h₁
         (h₁.congr_of_eventuallyEq heq.symm) heq
     intro q hq
     simp only [heatParametrixCoefficientInCoordinates]
@@ -108,11 +182,11 @@ theorem heatParametrixCoefficientInCoordinates_congrOn
       s ^ k • (Real.sqrt (J₂ (s • Ψ₁ q)) * _)
     rw [hJeq hx, hΔ (hΦV hx), hΦeq hx]
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open DifferentialGeometry.Integral
+open DifferentialGeometry.Analysis.Integration
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -190,13 +264,13 @@ private theorem contMDiffOn_coefficient_succ_engine
     (hΨU : MapsTo (fun z : P × M => (z.1, Ψ z.1 z.2)) D (S ×ˢ U))
     (k : ℕ)
     (hDelta : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : P × M => Geometry.Operator.laplacian (Geometry.Connection.LeviCivita g) g
+      (fun z : P × M => Geometry.Operator.laplacian (Geometry.Connection.leviCivitaConnection g) g
         (heatParametrixCoefficientInCoordinates g (Φ z.1) (Ψ z.1) (J z.1) k) z.2) D) :
     ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
       (fun z : P × M => heatParametrixCoefficientInCoordinates g
         (Φ z.1) (Ψ z.1) (J z.1) (k + 1) z.2) D :=
   contMDiffOn_weighted_radial_integral_comp
-    (F := fun p q => Geometry.Operator.laplacian (Geometry.Connection.LeviCivita g) g
+    (F := fun p q => Geometry.Operator.laplacian (Geometry.Connection.leviCivitaConnection g) g
       (heatParametrixCoefficientInCoordinates g (Φ p) (Ψ p) (J p) k) q)
     hS hU hstar hΦ hΨ hJ hJpos hΦD hΨU k hDelta
 
@@ -227,10 +301,10 @@ theorem contMDiffOn_heatParametrixCoefficientInCoordinates_prod
     let a : P → M → ℝ := fun p => heatParametrixCoefficientInCoordinates g (Φ p) (Ψ p) (J p) k
     have ha : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞ (Function.uncurry a) D := ih
     have hDelta : ContMDiffOn (IP.prod I) 𝓘(ℝ, ℝ) ∞
-        (fun z : P × M => Geometry.Operator.laplacian (Geometry.Connection.LeviCivita g) g
+        (fun z : P × M => Geometry.Operator.laplacian (Geometry.Connection.leviCivitaConnection g) g
           (a z.1) z.2) D :=
       Geometry.Operator.contMDiffOn_laplacian_leviCivita_prod_of_isOpen
         (IP := IP) (I := I) (f := a) g hD ha
     exact contMDiffOn_coefficient_succ_engine g hS hU hstar hΦ hΨ hJ hJpos hΦD hΨU k hDelta
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix

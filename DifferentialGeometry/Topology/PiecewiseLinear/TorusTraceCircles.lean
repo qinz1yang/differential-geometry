@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
+public import DifferentialGeometry.Topology.Homology.CircleHomology
+
+public section
 
 open Set Topology
 open scoped ContinuousMap
@@ -24,10 +26,10 @@ theorem IsTopologicalSolidTorus.nontrivial_integralSingularHomology_one
   let p : D := ⟨0, by simp [D]⟩
   let e : S ≃ₕ T := φ.toHomotopyEquiv.trans
     ((Homeomorph.prodComm D T).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex T (convex_closedBall _ _) p))
-  let eH : integralSingularHomology 1 S ≃ₗ[ℤ] ℤ :=
-    (integralSingularHomologyHomotopyEquiv 1 e).trans
-      (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))
+      (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex T (convex_closedBall _ _) p))
+  obtain ⟨eH⟩ :=
+    DifferentialGeometry.Topology.nontrivial_integralSingularHomology_one_of_homotopyEquiv_circle
+      (E := EuclideanSpace ℝ (Fin 2)) (by simp) e
   exact ⟨⟨eH.symm 0, eH.symm 1, fun heq => zero_ne_one (eH.symm.injective heq)⟩⟩
 
 theorem exists_surjective_trace_circle {ι : Type*} [Finite ι] {T : Set E3}
@@ -41,10 +43,9 @@ theorem exists_surjective_trace_circle {ι : Type*} [Finite ι] {T : Set E3}
   have hc : CarriesFirstHomologyOnto (id '' ⋃ i, J i) T := by
     simpa only [image_id] using hcarry
   rcases hΘ.carriesFirstHomologyOnto_or_subsingleton_of_iUnion hJ hJT hdisj
-      continuous_id.continuousOn (fun _ _ _ _ heq => heq) hΘT hc with hsome | htriv
+      continuous_id.continuousOn (fun _ _ _ _ heq => heq) hΘT hc with hsome | _htriv
   · simpa only [image_id] using hsome
   · obtain ⟨a, b, hab⟩ := hT.1.nontrivial_integralSingularHomology_one.exists_pair_ne
-    let _ := htriv
     exact (hab (Subsingleton.elim a b)).elim
 
 theorem trace_circle_separates_of_zero_homology_image {ι : Type*} [Finite ι] {T : Set E3}

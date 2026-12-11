@@ -1,21 +1,24 @@
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Maximal
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 section Homogeneity
 
@@ -36,9 +39,9 @@ theorem maximalGeodesic_one_velocity
 
 end Homogeneity
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Maximal
 
 end

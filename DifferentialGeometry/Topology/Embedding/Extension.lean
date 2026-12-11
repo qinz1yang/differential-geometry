@@ -3,15 +3,17 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
-import DifferentialGeometry.Topology.Embedding.Retraction
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.LocallyFlat.Smooth
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
+public import DifferentialGeometry.Topology.Embedding.Retraction
+
+public section
 
 section
 open scoped ContDiff Manifold Topology
@@ -49,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {n : ℕ∞} {f : M → V} {g : M → F} {K : Set M}
 
-theorem IsSmoothEmbedding.exists_contDiff_extension_of_isClosed_image
+private theorem IsSmoothEmbedding.exists_contDiff_extension_of_isClosed_image
     (hf : IsSmoothEmbedding I 𝓘(ℝ, V) n f) (hg : ContMDiff I 𝓘(ℝ, F) n g)
     (hK : IsClosed (f '' K)) :
     ∃ G : V → F, ContDiff ℝ n G ∧ EqOn (G ∘ f) g K := by
@@ -114,7 +116,7 @@ end
 section
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Embedding
 
 open Set Filter
 
@@ -199,7 +201,7 @@ private theorem exists_contDiff_extension_halfspace_local
     exact ⟨mem_univ _, hz⟩
   exact hGeq.comp_tendsto ht
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Embedding
 
 namespace Manifold
 
@@ -280,7 +282,7 @@ theorem IsImmersionAtOfComplement.exists_contDiffOn_local_extension_halfspace
       ContDiffOn ℝ ∞ G U ∧ ∀ y, f y ∈ U → G (f y) = g y := by
   apply h.exists_contDiffOn_local_extension_of_model_extension hf hg
   intro W φ z hW hφ hz
-  exact DifferentialGeometry.Analysis.exists_contDiff_extension_halfspace_local hW hφ hz
+  exact DifferentialGeometry.Topology.Embedding.exists_contDiff_extension_halfspace_local hW hφ hz
 
 theorem IsSmoothEmbedding.exists_contDiffOn_local_extension_halfspace
     {d : ℕ} {M : Type*} [TopologicalSpace M]
@@ -321,7 +323,7 @@ theorem IsSmoothEmbedding.exists_contDiff_extension_halfspace_of_isClosed_image
   obtain ⟨U, hU, hxU, G, hG, hGf⟩ := hf.exists_contDiffOn_local_extension_halfspace hg x
   exact ⟨U, hU.mem_nhds hxU, G, hG, fun y _ hy => hGf y hy⟩
 
-theorem IsSmoothEmbedding.exists_contDiff_compact_extension_halfspace_of_tsupport_image_subset
+private theorem IsSmoothEmbedding.exists_contDiff_compact_extension_halfspace_of_tsupport_image_subset
     (hf : IsSmoothEmbedding (𝓡∂ (d + 1)) 𝓘(ℝ, V) ∞ f)
     (hg : ContMDiff (𝓡∂ (d + 1)) 𝓘(ℝ, F) ∞ g)
     (hK : IsCompact K) {O : Set V} (hO : IsOpen O)
@@ -392,7 +394,7 @@ private theorem exists_contDiff_extension_prod_halfspace_chart
     rw [I.image_eq]
     exact ⟨hq.1.2, hq.2.2⟩
   obtain ⟨H, hH, hHeq⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_extension_prod_halfspace_local
+    DifferentialGeometry.Topology.Embedding.exists_contDiff_extension_prod_halfspace_local
       (isOpen_univ.prod hB) hread (show (p, (c.extend I) x) ∈ univ ×ˢ B from ⟨mem_univ _, hxB⟩)
   refine ⟨H, hH, ?_⟩
   have ht : Tendsto (fun q : P × M => (q.1, (c.extend I) q.2)) (𝓝 (p, x))
@@ -479,7 +481,7 @@ theorem IsImmersionAtOfComplement.exists_contDiffOn_local_extension_prod_halfspa
   apply h.exists_contDiffOn_local_extension_of_model_extension hf hg
   intro W φ z hW hφ hz
   rw [ModelWithCorners.range_prod, (𝓘(ℝ, P)).range_eq_univ] at hφ ⊢
-  exact DifferentialGeometry.Analysis.exists_contDiff_extension_prod_halfspace_local hW hφ hz
+  exact DifferentialGeometry.Topology.Embedding.exists_contDiff_extension_prod_halfspace_local hW hφ hz
 
 theorem IsSmoothEmbedding.exists_contDiffOn_local_extension_prod_halfspace
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]

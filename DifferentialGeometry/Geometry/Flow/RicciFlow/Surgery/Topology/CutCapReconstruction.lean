@@ -1,9 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+module
 
-namespace GC.Surgery
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapConnectedSumSmooth
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
+
+namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 universe u
 
@@ -21,7 +30,7 @@ structure CutCapSumData {M Q : ClosedOrientedManifold.{u} 3}
     (Σ w, (finiteConnectedSum ((factors w).map E.capped.component ++
       List.replicate (sphereProducts w) (sphereTwoTimesCircleLift.ulift.{0, u}))).Carrier) ∞
 
-theorem actual_cutCapSumData {M Q : ClosedOrientedManifold.{u} 3}
+theorem cutCapSumData {M Q : ClosedOrientedManifold.{u} 3}
     (E : SphericalCutCapTransition M Q) : Nonempty (CutCapSumData E) := by
   obtain ⟨W, hW, assign, L, k, hm, hn, hne, ⟨D⟩⟩ :=
     E.exists_diffeomorph_finiteConnectedSum_capComponents
@@ -54,34 +63,31 @@ def componentEquiv : (Σ w : R.Group, {K // K ∈ R.factors w}) ≃
     rfl
   right_inv _ := rfl
 
-theorem source_reconstructed_without_loss :
-    Function.Bijective R.reconstruct := R.reconstruct.bijective
-
 end CutCapSumData
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem smooth_event_reconstruction {P Q D N : OrientedThreeStage.{u}}
-    (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X) :
+theorem smooth_event_reconstruction {P Q D N : ThreeManifold.EventData.OrientedThreeStage.{u}}
+    (X : ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) (h : ThreeManifold.Surgery.SmoothCutCapCompletion X) :
     Nonempty (CutCapSumData
-      (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition X h)) :=
-  actual_cutCapSumData _
+      (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h)) :=
+  cutCapSumData _
 
-theorem smooth_event_maps_are_actual {P Q D N : OrientedThreeStage.{u}}
-    (X : SmoothCutCapTransition P Q D N) (h : SmoothCutCapCompletion X) :
-    let E := DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition X h
+theorem smooth_event_maps_are {P Q D N : ThreeManifold.EventData.OrientedThreeStage.{u}}
+    (X : ThreeManifold.Surgery.SmoothCutCapTransition P Q D N) (h : ThreeManifold.Surgery.SmoothCutCapCompletion X) :
+    let E := DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition X h
     (E.presentation : N.Carrier → Q.Carrier ⊕ D.Carrier) = X.presentation ∧
       ∀ x : X.trace.tubes.core, E.capping.coreInclusion x = X.trace.capping.coreInclusion x :=
   ⟨rfl, h.coreInclusion_eq⟩
 
-theorem observation_event_reconstructions {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem observation_event_reconstructions {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (T : RetainedCoreObservationTower P g) (hbfr : T.hasBoundaryFrameReversing)
     (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.toObservationTower.observe b hb).eventCount) :
-    ∃ h : SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition,
+    ∃ h : ThreeManifold.Surgery.SmoothCutCapCompletion ((T.toObservationTower.observe b hb).event i).transition,
       Nonempty (CutCapSumData
-        (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SphericalCutCapTransition.ofSmoothCutCapTransition
+        (DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion.Defs.SphericalCutCapTransition.ofSmoothCutCapTransition
           ((T.toObservationTower.observe b hb).event i).transition h)) := by
   obtain ⟨h⟩ := T.hasCutCapCompletion_toObservationTower hbfr b hb i
   exact ⟨h, smooth_event_reconstruction _ h⟩
 
-end GC.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

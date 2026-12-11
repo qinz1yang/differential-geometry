@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.Component
-import DifferentialGeometry.Topology.Attachment.BoundaryGluing
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Component
+public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -18,7 +22,7 @@ variable {X : Type u} [TopologicalSpace X] [ChartedSpace H X]
 variable {ι : Type v} [Finite ι]
 
 structure CollaredGluing (I : ModelWithCorners ℝ E H) (X : Type u) [TopologicalSpace X]
-    [ChartedSpace H X] (ι : Type v) [Finite ι] where
+    [ChartedSpace H X] (ι : Type v) where
   left : ι → BoundaryComponent I X
   right : ι → BoundaryComponent I X
   blocks_injective : Function.Injective fun p : ι × Bool => cond p.2 (left p.1) (right p.1)
@@ -43,6 +47,7 @@ namespace CollaredGluing
 
 variable {G : CollaredGluing I X ι}
 
+omit [Finite ι] in
 theorem left_ne_right (i : ι) : G.left i ≠ G.right i := by
   intro h
   have hc := G.blocks_injective (a₁ := (i, true)) (a₂ := (i, false)) (by
@@ -50,24 +55,28 @@ theorem left_ne_right (i : ι) : G.left i ≠ G.right i := by
     exact h)
   nomatch (Prod.mk.inj hc).2
 
+omit [Finite ι] in
 theorem left_ne_left {i j : ι} (h : i ≠ j) : G.left i ≠ G.left j := by
   intro hij
   exact h (Prod.mk.inj (G.blocks_injective (a₁ := (i, true)) (a₂ := (j, true)) (by
     simp only [Bool.cond_true]
     exact hij))).1
 
+omit [Finite ι] in
 theorem left_ne_right' (i j : ι) : G.left i ≠ G.right j := by
   intro hij
   exact nomatch (Prod.mk.inj (G.blocks_injective (a₁ := (i, true)) (a₂ := (j, false)) (by
     simp only [Bool.cond_true, Bool.cond_false]
     exact hij))).2
 
+omit [Finite ι] in
 theorem right_ne_right {i j : ι} (h : i ≠ j) : G.right i ≠ G.right j := by
   intro hij
   exact h (Prod.mk.inj (G.blocks_injective (a₁ := (i, false)) (a₂ := (j, false)) (by
     simp only [Bool.cond_false]
     exact hij))).1
 
+omit [Finite ι] in
 theorem disjoint_blocks {i j : ι} (h : i ≠ j) :
     Disjoint ((G.left i).carrier ∪ (G.right i).carrier)
       ((G.left j).carrier ∪ (G.right j).carrier) := by
@@ -78,6 +87,7 @@ theorem disjoint_blocks {i j : ι} (h : i ≠ j) :
   · exact G.left_ne_right' j i (BoundaryComponent.eq_of_mem_carrier hy hx)
   · exact G.right_ne_right h (BoundaryComponent.eq_of_mem_carrier hx hy)
 
+omit [Finite ι] in
 theorem disjoint_left_right (i : ι) :
     Disjoint (G.left i).carrier (G.right i).carrier :=
   BoundaryComponent.disjoint_carrier (G.left_ne_right i)
@@ -96,16 +106,19 @@ theorem t2Space_quotient [IsManifold I 1 X] [T2Space X] [CompactSpace X]
     (G : CollaredGluing I X ι) : T2Space (Quotient G.toBoundaryGluing.setoid) :=
   Topology.BoundaryGluing.instT2SpaceQuotient G.toBoundaryGluing
 
+omit [Finite ι] in
 theorem block_subset_boundary [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι) :
     (G.toBoundaryGluing).block i ⊆ I.boundary X := by
   rintro x (hx | hx)
   · exact BoundaryComponent.carrier_subset_boundary (G.left i) hx
   · exact BoundaryComponent.carrier_subset_boundary (G.right i) hx
 
+omit [Finite ι] in
 theorem notMem_block_of_not_isBoundaryPoint [IsManifold I 1 X] (G : CollaredGluing I X ι)
     {x : X} (hx : ¬ I.IsBoundaryPoint x) (i : ι) : x ∉ (G.toBoundaryGluing).block i :=
   fun h => hx (G.block_subset_boundary i h)
 
+omit [Finite ι] in
 theorem rel_iff_of_mem_block [IsManifold I 1 X] (G : CollaredGluing I X ι) {i : ι} {x y : X}
     (hx : x ∈ (G.toBoundaryGluing).block i) (h : (G.toBoundaryGluing).rel x y) :
     y = x ∨ y = (G.toBoundaryGluing).flip i x := by
@@ -116,10 +129,12 @@ theorem rel_iff_of_mem_block [IsManifold I 1 X] (G : CollaredGluing I X ι) {i :
       exact Or.inr hy
     · exact ((Set.disjoint_left.mp (G.disjoint_blocks hij)) hx hxj).elim
 
+omit [Finite ι] in
 theorem notMem_range_collarLeft_of_mem_range_collarRight (G : CollaredGluing I X ι)
     (i : ι) {x : X} (hx : x ∈ range (G.collarRight i)) : x ∉ range (G.collarLeft i) :=
   fun hy => (Set.disjoint_left.mp (G.collar_disjoint i)) hy hx
 
+omit [Finite ι] in
 theorem notMem_range_collarRight_of_mem_range_collarLeft (G : CollaredGluing I X ι)
     (i : ι) {x : X} (hx : x ∈ range (G.collarLeft i)) : x ∉ range (G.collarRight i) :=
   fun hy => (Set.disjoint_left.mp (G.collar_disjoint i)) hx hy
@@ -165,6 +180,7 @@ def seamChart [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι) :
                 Icc (0 : ℝ) (G.ε i))) := by fun_prop
       exact (continuous_quotient_mk'.comp (G.collarLeft i).continuous).comp hmid
 
+omit [Finite ι] in
 theorem seamChart_apply_of_nonneg [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.left i).carrier × Icc (-(G.ε i)) (G.ε i)) (hp : 0 ≤ (p.2 : ℝ)) :
     G.seamChart i p = Quotient.mk'' (G.collarRight i (G.attaching i p.1,
@@ -174,6 +190,7 @@ theorem seamChart_apply_of_nonneg [IsManifold I 1 X] (G : CollaredGluing I X ι)
   refine congrArg (G.collarRight i : ↥(G.right i).carrier × Icc (0 : ℝ) (G.ε i) → X) ?_
   exact Prod.ext rfl (Subtype.ext (max_eq_left hp))
 
+omit [Finite ι] in
 theorem seamChart_apply_of_nonpos [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.left i).carrier × Icc (-(G.ε i)) (G.ε i)) (hp : (p.2 : ℝ) ≤ 0) :
     G.seamChart i p = Quotient.mk'' (G.collarLeft i (p.1,
@@ -194,6 +211,7 @@ theorem seamChart_apply_of_nonpos [IsManifold I 1 X] (G : CollaredGluing I X ι)
       G.collarRight_zero i (G.attaching i p.1), h1, G.collarLeft_zero i p.1]
     exact Quotient.sound' (G.toBoundaryGluing.rel_of_attaching i p.1)
 
+omit [Finite ι] in
 theorem seamChart_zero [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
     (z : ↥(G.left i).carrier) :
     G.seamChart i (z, ⟨0, neg_nonpos.mpr (G.ε_pos i).le, (G.ε_pos i).le⟩)
@@ -201,6 +219,7 @@ theorem seamChart_zero [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
   rw [seamChart_apply_of_nonneg G i _ le_rfl, G.collarRight_zero i (G.attaching i z)]
   exact Quotient.sound' (G.toBoundaryGluing.rel_of_attaching i z)
 
+omit [Finite ι] in
 theorem seamChart_injective [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι) :
     Function.Injective (G.seamChart i) := by
   intro p p' h
@@ -302,7 +321,7 @@ end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 def unitIntervalCollaredGluing : CollaredGluing (𝓡∂ 1) (Icc (0 : ℝ) 1) (Fin 1) := by
   classical

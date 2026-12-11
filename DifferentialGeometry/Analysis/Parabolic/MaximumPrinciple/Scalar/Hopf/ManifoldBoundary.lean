@@ -1,6 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
-import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
-import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
+public import DifferentialGeometry.Geometry.Boundary.Normal.Derivative
+public import DifferentialGeometry.Geometry.Boundary.Normal.InwardCurve
+
+open DifferentialGeometry.Geometry.Boundary.Normal
+open DifferentialGeometry.Geometry.Boundary.Manifold
+open DifferentialGeometry.Geometry.Metric.Family
+
+public section
 
 set_option autoImplicit false
 
@@ -8,12 +16,10 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Boundary.Normal
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*}
 variable {H : Type*} [TopologicalSpace H]
@@ -24,7 +30,7 @@ variable [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] hI in
 private theorem boundaryHopf_hasDerivWithinAt_comp_mfderivWithin
@@ -48,50 +54,6 @@ private theorem boundaryHopf_hasDerivWithinAt_comp_mfderivWithin
   change z = (ContinuousLinearMap.toSpanSingleton Real z) 1
   change z = 1 * z
   rw [one_mul]
-
-private theorem boundaryHopf_derivWithin_nonpos_at_Icc_min_of_pos
-    {phi : Real → Real} {T t : Real}
-    (hmin : IsLocalMinOn phi (Set.Icc 0 T) t)
-    (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
-    (_hphi : DifferentiableWithinAt Real phi (Set.Icc 0 T) t) :
-    derivWithin phi (Set.Icc 0 T) t ≤ 0 := by
-  have hdir : (0 : Real) - t ∈ posTangentConeAt (Set.Icc 0 T) t := by
-    have hseg : segment Real t 0 ⊆ Set.Icc 0 T := by
-      rw [segment_symm, segment_eq_Icc ht.1]
-      intro y hy
-      exact ⟨hy.1, hy.2.trans ht.2⟩
-    exact sub_mem_posTangentConeAt_of_segment_subset hseg
-  have hnonneg : 0 ≤
-      (fderivWithin Real phi (Set.Icc 0 T) t : Real →L[Real] Real) (0 - t) :=
-    hmin.fderivWithin_nonneg hdir
-  have hlin :
-      (fderivWithin Real phi (Set.Icc 0 T) t : Real →L[Real] Real) (0 - t) =
-        (0 - t) * derivWithin phi (Set.Icc 0 T) t := by
-    rw [← fderivWithin_derivWithin (f := phi) (s := Set.Icc 0 T) (x := t)]
-    simpa [smul_eq_mul] using
-      ((fderivWithin Real phi (Set.Icc 0 T) t : Real →L[Real] Real).map_smul
-        (0 - t) (1 : Real))
-  rw [hlin] at hnonneg
-  exact nonpos_of_mul_nonneg_right hnonneg (sub_neg.mpr htpos)
-
-omit [TopologicalSpace M] [FiniteDimensional Real E] [IsManifold I ∞ M] hI in
-private theorem boundaryHopf_derivWithin_add_eps_mul_time
-    {w : Real → M → Real} {T t epsilon : Real} {x : M}
-    (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
-    (hw : DifferentiableWithinAt Real (fun s => w s x) (Set.Icc 0 T) t) :
-    derivWithin (fun s => w s x + epsilon * s) (Set.Icc 0 T) t =
-      derivWithin (fun s => w s x) (Set.Icc 0 T) t + epsilon := by
-  have hlinear : DifferentiableWithinAt Real (fun s => epsilon * s)
-      (Set.Icc 0 T) t := by
-    simpa using
-      (differentiableWithinAt_fun_id (s := Set.Icc 0 T) (x := t)).const_mul epsilon
-  have hderiv_linear : derivWithin (fun s => epsilon * s)
-      (Set.Icc 0 T) t = epsilon := by
-    rw [derivWithin_const_mul epsilon (d := fun s : Real => s)
-      (s := Set.Icc 0 T) (x := t) differentiableWithinAt_id]
-    rw [derivWithin_id' (s := Set.Icc 0 T) (x := t) huniq]
-    ring
-  rw [derivWithin_fun_add hw hlinear, hderiv_linear]
 
 omit hI in
 theorem strict_barrier_on_compact_manifold_with_boundary
@@ -118,7 +80,7 @@ theorem strict_barrier_on_compact_manifold_with_boundary
     ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ w t x := by
   apply strict_barrier_on_compact_manifold_interior_region
     (I := I) G T X w (I.interior M)
-    (I.isOpen_interior (M := M) (n := ∞) (by simp)) Set.Subset.rfl
+    Set.Subset.rfl
     hw_cont hw0
   · intro t ht x hx
     rcases I.isInteriorPoint_or_isBoundaryPoint x with hxint | hxbdy
@@ -146,7 +108,7 @@ private theorem boundaryHopf_deriv_nonneg_at_right_endpoint
   have huniq : UniqueDiffWithinAt Real (Set.Icc 0 a) 0 :=
     (uniqueDiffOn_Icc ha).uniqueDiffWithinAt (left_mem_Icc.mpr ha.le)
   have hderivWithin : derivWithin f (Set.Icc 0 a) 0 = d := by
-    exact (hderiv.mono fun _ hx => hx.1).derivWithin huniq
+    exact (hderiv.mono fun _ hx => by exact hx.1).derivWithin huniq
   have hlin :
       (fderivWithin Real f (Set.Icc 0 a) 0 : Real →L[Real] Real) (a - 0) =
         (a - 0) * derivWithin f (Set.Icc 0 a) 0 := by
@@ -163,7 +125,7 @@ variable [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
+  [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 theorem scalar_hopf_boundary_point_of_barrier_with_boundary
     [CompactSpace M]

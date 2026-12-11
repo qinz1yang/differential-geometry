@@ -1,12 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Modulus
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Analysis.Normed.Module.WeakDual
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Analysis.Normed.Module.WeakDual
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -43,7 +46,7 @@ theorem integral_uIoc_le (f : timeL2 X T) {a b : ℝ}
   have hint : ∫ s in uIoc a b, ‖f s‖ =
       (eLpNorm (fun s => f s) 1 μ).toReal := by
     rw [show (∫ s in uIoc a b, ‖f s‖) = ∫ s, ‖f s‖ ∂μ from rfl,
-      integral_norm_eq_lintegral_enorm hmeas, eLpNorm_one_eq_lintegral_enorm hmeas]
+      integral_norm_eq_lintegral_eNorm hmeas, eLpNorm_one_eq_lintegral_eNorm hmeas]
   have hholder := eLpNorm_le_eLpNorm_mul_rpow_measure_univ
     (μ := μ) (p := 1) (q := 2) (by norm_num) hmeas
   have hfin : eLpNorm (fun s => f s) 2 μ *
@@ -61,6 +64,14 @@ theorem integral_uIoc_le (f : timeL2 X T) {a b : ℝ}
   refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
   rw [Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) hmono
+
+omit [CompleteSpace X] in
+theorem tendsto_deriv_of_tendsto_timeH1
+    {L : Real} (v : Nat → timeH1 X L) (u : timeH1 X L)
+    (hv : Tendsto v atTop (nhds u)) :
+    Tendsto (fun n ↦ (v n).deriv) atTop (nhds u.deriv) := by
+  exact (((timeH1.timeDeriv X L).continuous.tendsto u).comp hv).congr'
+    (Eventually.of_forall fun _ ↦ rfl)
 
 namespace timeH1
 
@@ -139,7 +150,7 @@ theorem compact_subseq (u : ℕ → timeH1 Y T) {C : ℝ} (hu : ∀ n, ‖u n‖
       _ ≤ (1 + Real.sqrt T) * ‖u n‖ := (u n).norm_toFun_le_norm t.property
       _ ≤ (1 + Real.sqrt T) * C := by
         exact mul_le_mul_of_nonneg_left (hu n) (by positivity)
-  rcases DifferentialGeometry.CheegerGromovCompactness.arzelaAscoli_subseq_vec f hequi hbdd with
+  rcases DifferentialGeometry.Analysis.Calculus.Compactness.arzelaAscoli_subseq_vec f hequi hbdd with
     ⟨phi₁, g, hphi₁, hg⟩
   have hguniform : TendstoUniformly (fun n => f (phi₁ n)) g atTop :=
     tendstoUniformlyOn_univ.mp (hg Set.univ isCompact_univ)

@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.SuccessorSource
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.EffectiveSourceRegularity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.MixedPartials
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.SuccessorSource
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.VariationalIdentity
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -12,27 +13,24 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace IteratedEffectiveSourceSuccessorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.IteratedMixedPartials
-open DifferentialGeometry.Analysis.Laplacian.IteratedVariationalIdentitySuccessorSource
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DifferentiatedCrossTermIBP
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated (chartSupport)
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -43,109 +41,46 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private abbrev Kα (α : M) : Set EuclN :=
-  chartImagePOUTsupport (I := I) (M := M) α
-
-private abbrev Ωα (α : M) : Set EuclN :=
-  chartTargetEuclid (I := I) (M := M) α
+abbrev Ωα (α : M) : Set EuclN :=
+  Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma Kα_compact (α : M) :
-    IsCompact (Kα (I := I) (M := M) α) :=
-  chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    IsCompact (chartSupport (I := I) (M := M) α) :=
+  Sobolev.Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma Kα_meas (α : M) :
-    MeasurableSet (Kα (I := I) (M := M) α) :=
+    MeasurableSet (chartSupport (I := I) (M := M) α) :=
   (Kα_compact (I := I) (M := M) α).isClosed.measurableSet
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma Kα_subset_Ωα (α : M) :
-    Kα (I := I) (M := M) α ⊆ Ωα (I := I) (M := M) α :=
-  chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    chartSupport (I := I) (M := M) α ⊆ Ωα (I := I) (M := M) α :=
+  Sobolev.Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma Ωα_isOpen (α : M) : IsOpen (Ωα (I := I) (M := M) α) :=
-  chartTargetEuclid_isOpen (I := I) (M := M) α
+  Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartPushed_u_h_ae_zero_off_Kα
     (g : SmoothRiemannianMetric I M) (α : M)
     (u_h : H1Compl (I := I) (M := M) g) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
       =ᵐ[(volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
-  have h_diff_open : IsOpen (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α) :=
+  have h_diff_open : IsOpen (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α) :=
     (Ωα_isOpen (I := I) (M := M) α).sdiff
       (Kα_compact (I := I) (M := M) α).isClosed
   refine (ae_restrict_iff' h_diff_open.measurableSet).mpr ?_
   refine Filter.Eventually.of_forall ?_
   intro y hy
-  exact chartPushed_eq_zero_off_chartImagePOUTsupport
+  exact Sobolev.Approximation.Density.chartPushed_eq_zero_off_chartImagePOUTsupport
     (I := I) (M := M) α _ hy.1 hy.2
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma chosenWeakPartialOrZero_ae_zero_on_open_sub_of_ae_zero
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω V : Set EuclN}
-    (_hΩ : IsOpen Ω) (hV : IsOpen V) (hV_sub : V ⊆ Ω)
-    {u : EuclN → ℝ}
-    (hu : DeGiorgi.MemW1p (d := Module.finrank ℝ E) p u Ω)
-    (hu_ae_zero_V : u =ᵐ[(volume : Measure EuclN).restrict V] (fun _ => (0 : ℝ)))
-    (i : Fin (Module.finrank ℝ E)) :
-    chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω
-      =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ)) := by
-  classical
-  have hu_V : DeGiorgi.MemW1p (d := Module.finrank ℝ E) p u V := by
-    refine ⟨?_, ?_⟩
-    · exact hu.1.mono_measure
-        (MeasureTheory.Measure.restrict_mono_set _ hV_sub)
-    · intro j
-      obtain ⟨g, hg_memLp, hg_weak⟩ := hu.2 j
-      refine ⟨g, ?_, ?_⟩
-      · exact hg_memLp.mono_measure
-          (MeasureTheory.Measure.restrict_mono_set _ hV_sub)
-      · exact DeGiorgi.HasWeakPartialDeriv.restrict hV hV_sub hg_weak
-  have h_partial_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V) u V :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu_V i
-  have h_partial_Ω : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω) u Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu i
-  have h_partial_Ω_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω) u V :=
-    DeGiorgi.HasWeakPartialDeriv.restrict hV hV_sub h_partial_Ω
-  have h_chosen_V_zero :
-      chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V
-        =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := Module.finrank ℝ E)
-      hp hV hu_ae_zero_V i
-  have hg_lp_Ω : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω) p
-      ((volume : Measure EuclN).restrict Ω) :=
-    chosenWeakPartialOrZero_memLp_of_mem hu i
-  have hg_lp_Ω_V : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω) p
-      ((volume : Measure EuclN).restrict V) :=
-    hg_lp_Ω.mono_measure (MeasureTheory.Measure.restrict_mono_set _ hV_sub)
-  have hg_local_Ω_V : LocallyIntegrable
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω)
-      ((volume : Measure EuclN).restrict V) :=
-    hg_lp_Ω_V.locallyIntegrable hp
-  have hgV_lp : MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V) p
-      ((volume : Measure EuclN).restrict V) :=
-    chosenWeakPartialOrZero_memLp_of_mem hu_V i
-  have hgV_local : LocallyIntegrable
-      (chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V)
-      ((volume : Measure EuclN).restrict V) :=
-    hgV_lp.locallyIntegrable hp
-  have h_unique :
-      chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u Ω
-        =ᵐ[(volume : Measure EuclN).restrict V]
-        chosenWeakPartialOrZero (d := Module.finrank ℝ E) p i u V :=
-    DeGiorgi.HasWeakPartialDeriv.ae_eq hV h_partial_Ω_V h_partial_V
-      hg_local_Ω_V hgV_local
-  exact h_unique.trans h_chosen_V_zero
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chosenMthMixed_ae_zero_off_Kα
@@ -153,12 +88,12 @@ lemma chosenMthMixed_ae_zero_off_Kα
     (u_h : H1Compl (I := I) (M := M) g) (m : ℕ) :
     ∀ (_h_parent : MemWkp (d := Module.finrank ℝ E) m 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (Ωα (I := I) (M := M) α))
     (idx : Fin m → Fin (Module.finrank ℝ E)),
       chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m idx
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) := by
   induction m with
   | zero =>
@@ -169,7 +104,7 @@ lemma chosenMthMixed_ae_zero_off_Kα
       intro h_parent idx
       have h_parent_m : MemWkp (d := Module.finrank ℝ E) m 2
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-            ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+            ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
           (Ωα (I := I) (M := M) α) := h_parent.le_succ
       have h_inner_ae := ih h_parent_m (Fin.init idx)
       have h_inner_memWkp_1 : MemWkp (d := Module.finrank ℝ E) 1 2
@@ -178,7 +113,7 @@ lemma chosenMthMixed_ae_zero_off_Kα
           (Ωα (I := I) (M := M) α) := by
         have h_parent_1_m : MemWkp (d := Module.finrank ℝ E) (1 + m) 2
             (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-              ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+              ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
             (Ωα (I := I) (M := M) α) := by
           rw [Nat.add_comm]
           exact h_parent
@@ -191,13 +126,13 @@ lemma chosenMthMixed_ae_zero_off_Kα
         rw [MemWkp.one_iff_memW1p] at h_inner_memWkp_1
         exact h_inner_memWkp_1
       have h_diff_open : IsOpen
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α) :=
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α) :=
         (Ωα_isOpen (I := I) (M := M) α).sdiff
           (Kα_compact (I := I) (M := M) α).isClosed
-      have h_diff_subset : Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α ⊆
+      have h_diff_subset : Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α ⊆
           Ωα (I := I) (M := M) α := fun _ hy => hy.1
       have h_step :=
-        chosenWeakPartialOrZero_ae_zero_on_open_sub_of_ae_zero
+        DiffChart.TwiceDifferentiated.chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
           (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
           (Ωα_isOpen (I := I) (M := M) α)
           h_diff_open h_diff_subset
@@ -209,10 +144,10 @@ private structure SmoothExt (α : M) (f : EuclN → ℝ) where
   δ : ℝ
   ext : EuclN → ℝ
   δ_pos : 0 < δ
-  cthick_in_target : Metric.cthickening δ (Kα (I := I) (M := M) α) ⊆
+  cthick_in_target : Metric.cthickening δ (chartSupport (I := I) (M := M) α) ⊆
     Ωα (I := I) (M := M) α
   ext_smooth : ContDiff ℝ (⊤ : ℕ∞) ext
-  ext_eq_on_cthick : ∀ y ∈ Metric.cthickening δ (Kα (I := I) (M := M) α),
+  ext_eq_on_cthick : ∀ y ∈ Metric.cthickening δ (chartSupport (I := I) (M := M) α),
     ext y = f y
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -229,11 +164,11 @@ private structure ChartCutoff (α : M) where
   δ : ℝ
   η : EuclN → ℝ
   δ_pos : 0 < δ
-  cthick_in_target : Metric.cthickening δ (Kα (I := I) (M := M) α) ⊆
+  cthick_in_target : Metric.cthickening δ (chartSupport (I := I) (M := M) α) ⊆
     Ωα (I := I) (M := M) α
   η_smooth : ContDiff ℝ (⊤ : ℕ∞) η
   η_compactSupport : HasCompactSupport η
-  η_one_on_cthick : ∀ y ∈ Metric.cthickening δ (Kα (I := I) (M := M) α), η y = 1
+  η_one_on_cthick : ∀ y ∈ Metric.cthickening δ (chartSupport (I := I) (M := M) α), η y = 1
   η_tsupp_in_target : tsupport η ⊆ Ωα (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -284,7 +219,7 @@ private lemma memWkp_coef_mul_factor
     (hfactor_memWkp : MemWkp (d := Module.finrank ℝ E) K 2 factor
       (Ωα (I := I) (M := M) α))
     (hfactor_ae_zero : factor =ᵐ[(volume : Measure EuclN).restrict
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ))) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => coef y * factor y) (Ωα (I := I) (M := M) α) := by
@@ -315,10 +250,10 @@ private lemma memWkp_coef_mul_factor
   have hρ_pos : 0 < ρ := lt_min hδ_pos hε_pos
   have hρ_le_δ : ρ ≤ δ := min_le_left _ _
   have hρ_le_ε : ρ ≤ ε := min_le_right _ _
-  set Cρ : Set EuclN := Metric.cthickening ρ (Kα (I := I) (M := M) α) with hCρ_def
-  have hCρ_sub_Cδ : Cρ ⊆ Metric.cthickening δ (Kα (I := I) (M := M) α) :=
+  set Cρ : Set EuclN := Metric.cthickening ρ (chartSupport (I := I) (M := M) α) with hCρ_def
+  have hCρ_sub_Cδ : Cρ ⊆ Metric.cthickening δ (chartSupport (I := I) (M := M) α) :=
     Metric.cthickening_mono hρ_le_δ _
-  have hCρ_sub_Cε : Cρ ⊆ Metric.cthickening ε (Kα (I := I) (M := M) α) :=
+  have hCρ_sub_Cε : Cρ ⊆ Metric.cthickening ε (chartSupport (I := I) (M := M) α) :=
     Metric.cthickening_mono hρ_le_ε _
   have hCρ_in_target : Cρ ⊆ Ωα (I := I) (M := M) α := hCρ_sub_Cδ.trans hδ_in
   have h_ae_eq : (fun y => (χ y * coef_ext y) * factor y) =ᵐ[
@@ -334,23 +269,23 @@ private lemma memWkp_coef_mul_factor
         (fun y => coef y * factor y) := by
       refine (ae_restrict_iff' hCρ_meas).mpr ?_
       refine Filter.Eventually.of_forall fun y hy => ?_
-      have hy_Cδ : y ∈ Metric.cthickening δ (Kα (I := I) (M := M) α) :=
+      have hy_Cδ : y ∈ Metric.cthickening δ (chartSupport (I := I) (M := M) α) :=
         hCρ_sub_Cδ hy
-      have hy_Cε : y ∈ Metric.cthickening ε (Kα (I := I) (M := M) α) :=
+      have hy_Cε : y ∈ Metric.cthickening ε (chartSupport (I := I) (M := M) α) :=
         hCρ_sub_Cε hy
       have hχy : χ y = 1 := hχ_one y hy_Cε
       have h_coef : coef_ext y = coef y := hExt_eq y hy_Cδ
       change (χ y * coef_ext y) * factor y = coef y * factor y
       rw [hχy, h_coef]; ring
-    have hKα_in_Cρ : Kα (I := I) (M := M) α ⊆ Cρ :=
+    have hKα_in_Cρ : chartSupport (I := I) (M := M) α ⊆ Cρ :=
       Metric.self_subset_cthickening _
-    have h_diff_sub : Ω \ Cρ ⊆ Ω \ Kα (I := I) (M := M) α := by
+    have h_diff_sub : Ω \ Cρ ⊆ Ω \ chartSupport (I := I) (M := M) α := by
       intro y hy
       exact ⟨hy.1, fun hyK => hy.2 (hKα_in_Cρ hyK)⟩
     have h_factor_ae_zero_diff : factor =ᵐ[(volume : Measure EuclN).restrict
         (Ω \ Cρ)] (fun _ => (0 : ℝ)) := by
       have h_abs : (volume : Measure EuclN).restrict (Ω \ Cρ) ≪
-          (volume : Measure EuclN).restrict (Ω \ Kα (I := I) (M := M) α) :=
+          (volume : Measure EuclN).restrict (Ω \ chartSupport (I := I) (M := M) α) :=
         MeasureTheory.Measure.absolutelyContinuous_of_le
           (MeasureTheory.Measure.restrict_mono h_diff_sub le_rfl)
       exact h_abs.ae_le hfactor_ae_zero
@@ -398,7 +333,7 @@ private lemma layer_A_pair_memWkp
     (h_chart_H_succ_K :
       MemWkp (d := Module.finrank ℝ E) ((m + 1) + K) 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y =>
@@ -436,7 +371,7 @@ private lemma layer_A_pair_memWkp
     have h_parent_K_plus :
         MemWkp (d := Module.finrank ℝ E) (K + (m + 1)) 2
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-            ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+            ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
           (Ωα (I := I) (M := M) α) := by
       have h_eq : K + (m + 1) = (m + 1) + K := by ring
       rw [h_eq]; exact h_chart_H_succ_K
@@ -446,12 +381,12 @@ private lemma layer_A_pair_memWkp
       chosenMthMixedPartialChartPushedU
         (I := I) (M := M) g α u_h (m + 1) (Fin.cons i dirs)
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ => (0 : ℝ)) := by
     have h_parent_m_plus_1 :
         MemWkp (d := Module.finrank ℝ E) (m + 1) 2
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-            ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+            ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
           (Ωα (I := I) (M := M) α) :=
       h_chart_H_succ_K.le_of_le (by omega)
     exact chosenMthMixed_ae_zero_off_Kα (I := I) (M := M) g α u_h (m + 1)
@@ -468,7 +403,7 @@ private lemma layer_A_memWkp
     (h_chart_H_succ_K :
       MemWkp (d := Module.finrank ℝ E) ((m + 1) + K) 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => ∑ i : Fin (Module.finrank ℝ E),
@@ -516,7 +451,7 @@ private lemma layer_B_pair_memWkp
     (h_chart_H_m_plus_2_K :
       MemWkp (d := Module.finrank ℝ E) ((m + 2) + K) 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y =>
@@ -540,7 +475,7 @@ private lemma layer_B_pair_memWkp
     have h_parent_K_plus :
         MemWkp (d := Module.finrank ℝ E) (K + (m + 2)) 2
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-            ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+            ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
           (Ωα (I := I) (M := M) α) := by
       have h_eq : K + (m + 2) = (m + 2) + K := by ring
       rw [h_eq]; exact h_chart_H_m_plus_2_K
@@ -551,12 +486,12 @@ private lemma layer_B_pair_memWkp
       chosenMthMixedPartialChartPushedU
         (I := I) (M := M) g α u_h (m + 2) (Fin.cons i (Fin.snoc dirs j))
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ => (0 : ℝ)) := by
     have h_parent_m_plus_2 :
         MemWkp (d := Module.finrank ℝ E) (m + 2) 2
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-            ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+            ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
           (Ωα (I := I) (M := M) α) :=
       h_chart_H_m_plus_2_K.le_of_le (by omega)
     exact chosenMthMixed_ae_zero_off_Kα (I := I) (M := M) g α u_h (m + 2)
@@ -573,7 +508,7 @@ private lemma layer_B_memWkp
     (h_chart_H_m_plus_2_K :
       MemWkp (d := Module.finrank ℝ E) ((m + 2) + K) 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => ∑ i : Fin (Module.finrank ℝ E),
@@ -621,12 +556,12 @@ private lemma layer_C_memWkp
     (h_chart_H_m_K :
       MemWkp (d := Module.finrank ℝ E) (m + K) 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α))
     (h_parent_m :
       MemWkp (d := Module.finrank ℝ E) m 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y =>
@@ -647,7 +582,7 @@ private lemma layer_C_memWkp
     have h_parent_K_plus :
         MemWkp (d := Module.finrank ℝ E) (K + m) 2
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-            ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+            ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
           (Ωα (I := I) (M := M) α) := by
       have h_eq : K + m = m + K := by ring
       rw [h_eq]; exact h_chart_H_m_K
@@ -657,7 +592,7 @@ private lemma layer_C_memWkp
       chosenMthMixedPartialChartPushedU
         (I := I) (M := M) g α u_h m dirs
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ => (0 : ℝ)) :=
     chosenMthMixed_ae_zero_off_Kα (I := I) (M := M) g α u_h m h_parent_m dirs
   exact memWkp_coef_mul_factor (I := I) (M := M) α K h_coef_smooth
@@ -673,7 +608,7 @@ private lemma layer_D_memWkp
       MemWkp (d := Module.finrank ℝ E) K 2 prev_fChartEffective
         (Ωα (I := I) (M := M) α))
     (h_prev_ae_zero : prev_fChartEffective =ᵐ[(volume : Measure EuclN).restrict
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ))) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => densityDerivOnEuclid (I := I) g α l y * prev_fChartEffective y)
@@ -695,7 +630,7 @@ private lemma layer_E_memWkp
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2 prev_fChartEffective
         (Ωα (I := I) (M := M) α))
     (h_prev_ae_zero : prev_fChartEffective =ᵐ[(volume : Measure EuclN).restrict
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ))) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y =>
@@ -720,19 +655,19 @@ private lemma layer_E_memWkp
     rw [MemWkp.one_iff_memW1p] at h_prev_memWkp_1
     exact h_prev_memWkp_1
   have h_diff_open : IsOpen
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α) :=
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α) :=
     (Ωα_isOpen (I := I) (M := M) α).sdiff
       (Kα_compact (I := I) (M := M) α).isClosed
   have h_diff_subset :
-      Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α ⊆
+      Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α ⊆
         Ωα (I := I) (M := M) α := fun _ hy => hy.1
   have h_factor_ae_zero :
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l prev_fChartEffective
         (Ωα (I := I) (M := M) α)
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_on_open_sub_of_ae_zero
+    DiffChart.TwiceDifferentiated.chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
       (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (Ωα_isOpen (I := I) (M := M) α) h_diff_open h_diff_subset
       h_prev_memW1p h_prev_ae_zero l
@@ -750,11 +685,11 @@ private lemma fChartEffectiveStepNumerator_memWkp
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2 prev_fChartEffective
         (Ωα (I := I) (M := M) α))
     (h_prev_ae_zero : prev_fChartEffective =ᵐ[(volume : Measure EuclN).restrict
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)))
     (h_chart_H_u : MemWkp (d := Module.finrank ℝ E) (m + 2 + K) 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (Ωα (I := I) (M := M) α)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fChartEffectiveStepNumerator (I := I) (M := M)
@@ -764,17 +699,17 @@ private lemma fChartEffectiveStepNumerator_memWkp
   have h_open : IsOpen (Ωα (I := I) (M := M) α) := Ωα_isOpen (I := I) (M := M) α
   have h_chart_H_m_plus_1_K : MemWkp (d := Module.finrank ℝ E) ((m + 1) + K) 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (Ωα (I := I) (M := M) α) :=
     h_chart_H_u.le_of_le (by omega)
   have h_chart_H_m_K : MemWkp (d := Module.finrank ℝ E) (m + K) 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (Ωα (I := I) (M := M) α) :=
     h_chart_H_u.le_of_le (by omega)
   have h_parent_m : MemWkp (d := Module.finrank ℝ E) m 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (Ωα (I := I) (M := M) α) :=
     h_chart_H_u.le_of_le (by omega)
   have hA := layer_A_memWkp (I := I) (M := M) g α u_h m K dirs l
@@ -810,33 +745,33 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
     (h_prev_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
       prev_fChartEffective (Ωα (I := I) (M := M) α))
     (h_prev_ae_zero : prev_fChartEffective =ᵐ[(volume : Measure EuclN).restrict
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)))
     (h_chart_H_m_plus_2 :
       MemWkp (d := Module.finrank ℝ E) (m + 2) 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α)) :
     fChartEffectiveStepNumerator (I := I) (M := M) g α u_h m dirs prev_fChartEffective l
       =ᵐ[(volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
   have h_parent_m_plus_1 : MemWkp (d := Module.finrank ℝ E) (m + 1) 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (Ωα (I := I) (M := M) α) :=
     h_chart_H_m_plus_2.le_of_le (by omega)
   have h_parent_m : MemWkp (d := Module.finrank ℝ E) m 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (Ωα (I := I) (M := M) α) :=
     h_chart_H_m_plus_2.le_of_le (by omega)
   have hA_ae : ∀ i j : Fin (Module.finrank ℝ E),
       chosenMthMixedPartialChartPushedU
         (I := I) (M := M) g α u_h (m + 1) (Fin.cons i dirs)
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ => (0 : ℝ)) := fun i j =>
     chosenMthMixed_ae_zero_off_Kα (I := I) (M := M) g α u_h (m + 1)
       h_parent_m_plus_1 (Fin.cons i dirs)
@@ -844,7 +779,7 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
       chosenMthMixedPartialChartPushedU
         (I := I) (M := M) g α u_h (m + 2) (Fin.cons i (Fin.snoc dirs j))
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ => (0 : ℝ)) := fun i j =>
     chosenMthMixed_ae_zero_off_Kα (I := I) (M := M) g α u_h (m + 2)
       h_chart_H_m_plus_2 (Fin.cons i (Fin.snoc dirs j))
@@ -852,23 +787,23 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
       chosenMthMixedPartialChartPushedU
         (I := I) (M := M) g α u_h m dirs
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ => (0 : ℝ)) :=
     chosenMthMixed_ae_zero_off_Kα (I := I) (M := M) g α u_h m h_parent_m dirs
   have h_diff_open : IsOpen
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α) :=
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α) :=
     (Ωα_isOpen (I := I) (M := M) α).sdiff
       (Kα_compact (I := I) (M := M) α).isClosed
   have h_diff_subset :
-      Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α ⊆
+      Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α ⊆
         Ωα (I := I) (M := M) α := fun _ hy => hy.1
   have hE_ae :
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l prev_fChartEffective
         (Ωα (I := I) (M := M) α)
         =ᵐ[(volume : Measure EuclN).restrict
-          (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+          (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_on_open_sub_of_ae_zero
+    DiffChart.TwiceDifferentiated.chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
       (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (Ωα_isOpen (I := I) (M := M) α) h_diff_open h_diff_subset
       h_prev_memW1p h_prev_ae_zero l
@@ -880,10 +815,10 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
           chosenMthMixedPartialChartPushedU
             (I := I) (M := M) g α u_h (m + 1) (Fin.cons i dirs) y)
       =ᵐ[(volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)) := by
     have h_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)),
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
         ∀ i : Fin (Module.finrank ℝ E), ∀ j : Fin (Module.finrank ℝ E),
           chosenMthMixedPartialChartPushedU
             (I := I) (M := M) g α u_h (m + 1) (Fin.cons i dirs) y = 0 := by
@@ -909,10 +844,10 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
             (I := I) (M := M) g α u_h (m + 2)
             (Fin.cons i (Fin.snoc dirs j)) y)
       =ᵐ[(volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)) := by
     have h_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)),
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
         ∀ i : Fin (Module.finrank ℝ E), ∀ j : Fin (Module.finrank ℝ E),
           chosenMthMixedPartialChartPushedU
             (I := I) (M := M) g α u_h (m + 2)
@@ -936,7 +871,7 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
       chosenMthMixedPartialChartPushedU
         (I := I) (M := M) g α u_h m dirs y)
       =ᵐ[(volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)) := by
     filter_upwards [hC_ae] with y hy
     show densityDerivOnEuclid (I := I) g α l y *
@@ -946,7 +881,7 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
   have hD_term_ae : (fun y => densityDerivOnEuclid (I := I) g α l y *
       prev_fChartEffective y)
       =ᵐ[(volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)) := by
     filter_upwards [h_prev_ae_zero] with y hy
     show densityDerivOnEuclid (I := I) g α l y * prev_fChartEffective y = 0
@@ -955,7 +890,7 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
       chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l prev_fChartEffective
         (Ωα (I := I) (M := M) α) y)
       =ᵐ[(volume : Measure EuclN).restrict
-        (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+        (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)) := by
     filter_upwards [hE_ae] with y hy
     show densityOnEuclid (I := I) g α y *
@@ -996,11 +931,11 @@ private lemma fChartEffectiveStepNumerator_div_density_memWkp
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2 prev_fChartEffective
         (Ωα (I := I) (M := M) α))
     (h_prev_ae_zero : prev_fChartEffective =ᵐ[(volume : Measure EuclN).restrict
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)))
     (h_chart_H_u : MemWkp (d := Module.finrank ℝ E) (m + 2 + K) 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (Ωα (I := I) (M := M) α)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fun y =>
@@ -1031,7 +966,7 @@ private lemma fChartEffectiveStepNumerator_div_density_memWkp
   have h_chart_H_m_plus_2 :
       MemWkp (d := Module.finrank ℝ E) (m + 2) 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α) :=
     h_chart_H_u.le_of_le (by omega)
   have h_num_ae_zero :=
@@ -1050,18 +985,18 @@ theorem fChartEffectiveStep_memWkp_K_two
     (l : Fin (Module.finrank ℝ E))
     (h_prev_memWkp_succ :
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2 prev_fChartEffective
-        (chartTargetEuclid (I := I) (M := M) α))
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     (h_prev_ae_zero : prev_fChartEffective =ᵐ[(volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \
-        chartImagePOUTsupport (I := I) (M := M) α)]
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+        Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)))
     (h_chart_H_u : MemWkp (d := Module.finrank ℝ E) (m + 2 + K) 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
-      (chartTargetEuclid (I := I) (M := M) α)) :
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (fChartEffectiveStep (I := I) (M := M) g α u_h m dirs prev_fChartEffective l)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Q : EuclN → ℝ := fun y =>
     fChartEffectiveStepNumerator (I := I) (M := M) g α u_h m dirs
@@ -1080,14 +1015,14 @@ theorem fChartEffectiveStep_memWkp_K_two
   have h_chart_H_m_plus_2 :
       MemWkp (d := Module.finrank ℝ E) (m + 2) 2
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (Ωα (I := I) (M := M) α) :=
     h_chart_H_u.le_of_le (by omega)
   have h_num_ae_zero :=
     fChartEffectiveStepNumerator_ae_zero_off_Kα (I := I) (M := M) g α u_h m dirs
       prev_fChartEffective l h_prev_memW1p h_prev_ae_zero h_chart_H_m_plus_2
   have hQ_ae_zero : Q =ᵐ[(volume : Measure EuclN).restrict
-      (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
+      (Ωα (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)) := by
     filter_upwards [h_num_ae_zero] with y hy
     change fChartEffectiveStepNumerator (I := I) (M := M) g α u_h m dirs
@@ -1099,53 +1034,53 @@ theorem fChartEffectiveStep_memWkp_K_two
     set Ω : Set EuclN := Ωα (I := I) (M := M) α with hΩ_def
     have hΩ_meas : MeasurableSet Ω :=
       (Ωα_isOpen (I := I) (M := M) α).measurableSet
-    have hKα_meas : MeasurableSet (Kα (I := I) (M := M) α) :=
+    have hKα_meas : MeasurableSet (chartSupport (I := I) (M := M) α) :=
       Kα_meas (I := I) (M := M) α
-    have hKα_sub_Ω : Kα (I := I) (M := M) α ⊆ Ω :=
+    have hKα_sub_Ω : chartSupport (I := I) (M := M) α ⊆ Ω :=
       Kα_subset_Ωα (I := I) (M := M) α
     have h_eq_on_Kα : fChartEffectiveStep (I := I) (M := M) g α u_h m dirs
         prev_fChartEffective l =ᵐ[(volume : Measure EuclN).restrict
-          (Kα (I := I) (M := M) α)] Q := by
+          (chartSupport (I := I) (M := M) α)] Q := by
       refine (ae_restrict_iff' hKα_meas).mpr ?_
       refine Filter.Eventually.of_forall fun y hy => ?_
       unfold fChartEffectiveStep
       rw [Set.indicator_of_mem hy]
-    have h_diff_meas : MeasurableSet (Ω \ Kα (I := I) (M := M) α) :=
+    have h_diff_meas : MeasurableSet (Ω \ chartSupport (I := I) (M := M) α) :=
       hΩ_meas.diff hKα_meas
     have h_fStep_ae_zero : fChartEffectiveStep (I := I) (M := M) g α u_h m dirs
         prev_fChartEffective l =ᵐ[(volume : Measure EuclN).restrict
-          (Ω \ Kα (I := I) (M := M) α)] (fun _ => (0 : ℝ)) := by
+          (Ω \ chartSupport (I := I) (M := M) α)] (fun _ => (0 : ℝ)) := by
       refine (ae_restrict_iff' h_diff_meas).mpr ?_
       refine Filter.Eventually.of_forall fun y hy => ?_
       unfold fChartEffectiveStep
       exact Set.indicator_of_notMem hy.2 _
     have h_eq_on_diff : fChartEffectiveStep (I := I) (M := M) g α u_h m dirs
         prev_fChartEffective l =ᵐ[(volume : Measure EuclN).restrict
-          (Ω \ Kα (I := I) (M := M) α)] Q := by
+          (Ω \ chartSupport (I := I) (M := M) α)] Q := by
       filter_upwards [h_fStep_ae_zero, hQ_ae_zero] with y h0 hQ
       rw [h0, hQ]
-    have hKα_inter_Ω : Kα (I := I) (M := M) α = Ω ∩ Kα (I := I) (M := M) α := by
+    have hKα_inter_Ω : chartSupport (I := I) (M := M) α = Ω ∩ chartSupport (I := I) (M := M) α := by
       rw [Set.inter_eq_self_of_subset_right hKα_sub_Ω]
     have h_eq_on_inter : fChartEffectiveStep (I := I) (M := M) g α u_h m dirs
         prev_fChartEffective l =ᵐ[(volume : Measure EuclN).restrict
-          (Ω ∩ Kα (I := I) (M := M) α)] Q := by
+          (Ω ∩ chartSupport (I := I) (M := M) α)] Q := by
       rw [← hKα_inter_Ω]
       exact h_eq_on_Kα
-    have h_cover : Ω = (Ω ∩ Kα (I := I) (M := M) α) ∪
-        (Ω \ Kα (I := I) (M := M) α) := by
+    have h_cover : Ω = (Ω ∩ chartSupport (I := I) (M := M) α) ∪
+        (Ω \ chartSupport (I := I) (M := M) α) := by
       ext y; constructor
       · intro hy
-        by_cases h : y ∈ Kα (I := I) (M := M) α
+        by_cases h : y ∈ chartSupport (I := I) (M := M) α
         · exact Or.inl ⟨hy, h⟩
         · exact Or.inr ⟨hy, h⟩
       · rintro (⟨hy, _⟩ | ⟨hy, _⟩) <;> exact hy
-    have h_disj : Disjoint (Ω ∩ Kα (I := I) (M := M) α)
-        (Ω \ Kα (I := I) (M := M) α) := by
+    have h_disj : Disjoint (Ω ∩ chartSupport (I := I) (M := M) α)
+        (Ω \ chartSupport (I := I) (M := M) α) := by
       refine Set.disjoint_left.mpr ?_
       intro y hy hy'; exact hy'.2 hy.2
     have hΩ_restrict_eq : (volume : Measure EuclN).restrict Ω =
-        (volume : Measure EuclN).restrict ((Ω ∩ Kα (I := I) (M := M) α) ∪
-          (Ω \ Kα (I := I) (M := M) α)) := by
+        (volume : Measure EuclN).restrict ((Ω ∩ chartSupport (I := I) (M := M) α) ∪
+          (Ω \ chartSupport (I := I) (M := M) α)) := by
       rw [← h_cover]
     rw [hΩ_restrict_eq, MeasureTheory.Measure.restrict_union h_disj h_diff_meas]
     exact (MeasureTheory.ae_add_measure_iff).mpr ⟨h_eq_on_inter, h_eq_on_diff⟩
@@ -1162,26 +1097,26 @@ theorem fChartEffectiveStep_memW1p_two
     (l : Fin (Module.finrank ℝ E))
     (h_prev_memWkp_two :
       MemWkp (d := Module.finrank ℝ E) 2 2 prev_fChartEffective
-        (chartTargetEuclid (I := I) (M := M) α))
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     (h_prev_ae_zero : prev_fChartEffective =ᵐ[(volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \
-        chartImagePOUTsupport (I := I) (M := M) α)]
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+        Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ => (0 : ℝ)))
     (h_chart_H_u : MemWkp (d := Module.finrank ℝ E) (m + 3) 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
-      (chartTargetEuclid (I := I) (M := M) α)) :
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
     DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
       (fChartEffectiveStep (I := I) (M := M) g α u_h m dirs prev_fChartEffective l)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   have h_prev_memWkp_succ : MemWkp (d := Module.finrank ℝ E) (1 + 1) 2
-      prev_fChartEffective (chartTargetEuclid (I := I) (M := M) α) := by
+      prev_fChartEffective (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
     have h_eq : (1 + 1 : ℕ) = 2 := by norm_num
     rw [h_eq]; exact h_prev_memWkp_two
   have h_chart_H_u' : MemWkp (d := Module.finrank ℝ E) (m + 2 + 1) 2
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
-      (chartTargetEuclid (I := I) (M := M) α) := by
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
     have h_eq : m + 2 + 1 = m + 3 := by ring
     rw [h_eq]; exact h_chart_H_u
   have h_mem := fChartEffectiveStep_memWkp_K_two (I := I) (M := M) g α u_h m 1 dirs
@@ -1189,9 +1124,9 @@ theorem fChartEffectiveStep_memW1p_two
   rw [MemWkp.one_iff_memW1p] at h_mem
   exact h_mem
 
-end IteratedEffectiveSourceSuccessorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
 
 end

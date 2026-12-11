@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
-import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Metric.CompactDerivative
+public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
+
+public section
 
 set_option autoImplicit false
 
@@ -15,9 +17,6 @@ open scoped Bundle Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry
 
-/-- A positive defining function on a relatively compact open set yields a
-proper logarithmic exhaustion. The ambient superlevels are closed and stay
-inside the original positive domain. -/
 theorem isCompact_neg_log_sublevel
     {M : Type*} [TopologicalSpace M] {δ : M → ℝ} (hδ : Continuous δ)
     (U : TopologicalSpace.Opens M) (hU : ∀ x : M, x ∈ U ↔ 0 < δ x)
@@ -44,11 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M] [SecondCountableTopology M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- The actual metric `δ⁻² g` on a relatively compact positive domain is
-complete for its Riemannian extended distance. The domain may be disconnected
-or empty, and no regular-level assumption is imposed on `δ`. -/
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianMetricComplete_positive_domain
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
@@ -59,8 +55,9 @@ theorem riemannianMetricComplete_positive_domain
       G.inner x v w = (δ (x : M))⁻¹ ^ 2 * (g.restrictOpen U).inner x v w) :
     let : LocallyCompactSpace M :=
       Manifold.locallyCompact_of_finiteDimensional (M := M) 𝓘(ℝ, E)
+    let : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
     let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace 𝓘(ℝ, E) M
-    DifferentialGeometry.Geometry.RiemannianMetricComplete G := by
+    DifferentialGeometry.RiemannianMetricComplete G := by
   let : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional (M := M) 𝓘(ℝ, E)
   let : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
@@ -128,6 +125,6 @@ theorem riemannianMetricComplete_positive_domain
   have hcomplete : DifferentialGeometry.RiemannianMetricComplete G :=
     DifferentialGeometry.RiemannianMetricComplete.of_properFun hproper
       (ofReal_abs_sub_le_riemannianEDistOf G f hf hbound)
-  exact hcomplete.complete
+  exact hcomplete
 
 end DifferentialGeometry.Geometry

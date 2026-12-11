@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {E Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace Y]
 
@@ -28,9 +32,13 @@ def rescaledProductFstApprox (p : E) (q : Y)
       ((WithLp.prod_dist_sub_dist_fst_le x.val y.val).trans
         (dist_le_diam_of_mem hY (mem_univ _) (mem_univ _))) hc.le).trans_lt hdiam
   · intro y hy
+    have hprod : ∀ (a b : WithLp 2 (E × Y)),
+        dist a b = Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := fun a b => by
+      simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+        (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) a b)
     let x := WithLp.toLp 2 (c⁻¹ • y + p, q)
     have hdist : c * dist x (WithLp.toLp 2 (p, q)) = dist y 0 := by
-      simp [x, WithLp.prod_dist_eq_sqrt_sq_add_sq, dist_eq_norm, norm_smul,
+      simp [x, hprod, dist_eq_norm, norm_smul,
         Real.norm_eq_abs, abs_of_pos hc, Real.sqrt_sq_eq_abs, mul_inv_cancel_left₀ hc.ne']
     refine ⟨⟨x, ?_⟩, ?_⟩
     · change c * dist x (WithLp.toLp 2 (p, q)) ≤ R
@@ -51,4 +59,4 @@ theorem pointedGHConverges_rescaled_normed_product [CompleteSpace E]
   filter_upwards [hdlim.eventually (eventually_lt_nhds hε)] with n hn
   exact ⟨rescaledProductFstApprox p q hY (c n) (hc n) hε hεR hn⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

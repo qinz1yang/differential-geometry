@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Hermitian
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -225,11 +229,6 @@ theorem inner_matrixToEuclidean_symm
           apply Finset.sum_congr rfl
           intro ij _
           ring
-
-theorem euclid_entry_le_norm
-    (A : EuclideanSpace ℝ (m × n)) (ij : m × n) :
-    |A ij| ≤ ‖A‖ := by
-  simpa [abs_of_nonneg] using PiLp.norm_apply_le A ij
 
 end Finite
 

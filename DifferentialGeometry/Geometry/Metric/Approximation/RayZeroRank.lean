@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+module
 
-/-!
-A metric approximation based at the endpoint of a half-ray excludes every positive Euclidean
-splitting at sufficiently small error. Opposite unit vectors in the proposed Euclidean factor
-would lift to two points almost one unit from the basepoint and almost two units apart, while
-their half-ray coordinates are almost equal. The finite rank-zero consumer uses the original
-rank tolerances and does not assert the existence of a geometric zero-model family.
--/
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+public section
 
 set_option autoImplicit false
 
@@ -14,12 +11,12 @@ noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 
 private theorem lifted_unit_radius {X Y : Type*} [mX : MetricSpace X] [mY : MetricSpace Y]
-    {p : X} {q y : Y} {β : ℝ} (F : KleinerLottApprox p q β) {x : X}
+    {p : X} {q y : Y} {β : ℝ} (F : KleinerLottApproximation.KleinerLottApprox p q β) {x : X}
     (hx : x ∈ ball p β⁻¹) (hy : dist y q = 1) (hxy : dist y (F.toFun x) < 2 * β) :
     |dist x p - 1| ≤ 3 * β := by
   have hrad := abs_le.mp (F.radial_error x hx)
@@ -31,9 +28,9 @@ private theorem lifted_unit_radius {X Y : Type*} [mX : MetricSpace X] [mY : Metr
 
 theorem not_hasEuclideanSplitting_of_endpoint_ray {X : Type u} [mX : MetricSpace X]
     {p : X} {δ β : ℝ}
-    (F : KleinerLottApprox p (⟨0, by simp⟩ : Ici (0 : ℝ)) δ)
+    (F : KleinerLottApproximation.KleinerLottApprox p (⟨0, by simp⟩ : Ici (0 : ℝ)) δ)
     (hδ : δ < 1 / 100) (hβ : β < 1 / 100) {k : ℕ} (hk : 0 < k) :
-    ¬ HasEuclideanSplitting.{u, v} p k β := by
+    ¬ SplittingRank.HasEuclideanSplitting.{u, v} p k β := by
   rintro ⟨Y, mY, q, ⟨G⟩⟩
   let residualMetric : MetricSpace Y := mY
   let v : EuclideanSpace ℝ (Fin k) := EuclideanSpace.single ⟨0, hk⟩ 1
@@ -82,10 +79,10 @@ theorem not_hasEuclideanSplitting_of_endpoint_ray {X : Type u} [mX : MetricSpace
 
 theorem splittingRank_zero_of_endpoint_ray {X : Type u} [mX : MetricSpace X]
     {p : X} {δ : ℝ} {β : ℕ → ℝ}
-    (F : KleinerLottApprox p (⟨0, by simp⟩ : Ici (0 : ℝ)) δ) (hδ : δ < 1 / 100)
-    (hβ : ∀ k, 0 < k → k ≤ 3 → β k < 1 / 100) : splittingRank.{u, v} p β 3 = 0 := by
+    (F : KleinerLottApproximation.KleinerLottApprox p (⟨0, by simp⟩ : Ici (0 : ℝ)) δ) (hδ : δ < 1 / 100)
+    (hβ : ∀ k, 0 < k → k ≤ 3 → β k < 1 / 100) : SplittingRank.splittingRank.{u, v} p β 3 = 0 := by
   apply (splittingRank_zero_iff p β 3).mpr
   intro k hk hk3
   exact not_hasEuclideanSplitting_of_endpoint_ray F hδ (hβ k hk hk3) hk
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMap
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Category.ModuleCat.Products
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import DifferentialGeometry.Topology.LocalDegree.SphereMap
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,12 +18,9 @@ noncomputable section
 
 namespace DifferentialGeometry.LocalDegree
 
-
 abbrev ZeroSphere := sphere (0 : ℝ) 1
 
-
 def zeroSpherePositive : ZeroSphere := ⟨1, by simp⟩
-
 
 def zeroSphereNegative : ZeroSphere := ⟨-1, by simp⟩
 
@@ -31,39 +32,38 @@ private theorem zeroSphere_cases (v : ZeroSphere) :
   simp only [zero_sub, zero_add, mem_insert_iff, mem_singleton_iff] at hv
   exact hv.symm.imp (fun h ↦ Subtype.ext h) (fun h ↦ Subtype.ext h)
 
-private instance : Finite ZeroSphere := by
+instance instFiniteZeroSphere : Finite ZeroSphere := by
   unfold ZeroSphere
   rw [Real.sphere_eq_pair 0 (by norm_num)]
   infer_instance
 
-private instance : Fintype ZeroSphere := Fintype.ofFinite _
+instance instFintypeZeroSphere : Fintype ZeroSphere := Fintype.ofFinite _
 
-private def componentEquiv : ZerothHomotopy ZeroSphere ≃ ZeroSphere where
+def componentEquiv : ZerothHomotopy ZeroSphere ≃ ZeroSphere where
   toFun := ZerothHomotopy.lift id (fun _ _ p ↦ by
     simpa using TotallyDisconnectedSpace.eq_of_continuous p p.continuous 0 1)
   invFun := ZerothHomotopy.mk
   left_inv v := by induction v; rfl
   right_inv _ := rfl
 
-private abbrev sphereSpace : TopCat := TopCat.of ZeroSphere
+abbrev sphereSpace : TopCat := TopCat.of ZeroSphere
 
-private abbrev intCoefficient : ModuleCat ℤ := ModuleCat.of ℤ ℤ
+abbrev intCoefficient : ModuleCat ℤ := ModuleCat.of ℤ ℤ
 
-private abbrev homologyFunctor :=
+abbrev homologyFunctor :=
   (singularHomologyFunctor (ModuleCat ℤ) 0).obj intCoefficient
-
 
 abbrev ZeroSphereH0 :=
   ((singularHomologyFunctor (ModuleCat ℤ) 0).obj (ModuleCat.of ℤ ℤ)).obj
     (TopCat.of ZeroSphere)
 
-private def homologyEquiv : ZeroSphereH0 ≃ₗ[ℤ] (ZeroSphere → ℤ) :=
+def homologyEquiv : ZeroSphereH0 ≃ₗ[ℤ] (ZeroSphere → ℤ) :=
   ((TopCat.singularHomology₀Iso sphereSpace intCoefficient ≪≫
       (sigmaConst.obj intCoefficient).mapIso componentEquiv.toIso ≪≫
       ModuleCat.coprodIsoDirectSum (fun _ : ZeroSphere ↦ intCoefficient)).toLinearEquiv).trans
     (DirectSum.linearEquivFunOnFintype ℤ ZeroSphere (fun _ ↦ ℤ))
 
-private def pointClassHom (X : TopCat) (x : X) :
+def pointClassHom (X : TopCat) (x : X) :
     intCoefficient ⟶ homologyFunctor.obj X :=
   ((TopCat.toSSet.obj X).chainComplex intCoefficient).liftCycles
     ((TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm x)) 0
@@ -85,7 +85,6 @@ private theorem pointClassHom_map {X Y : TopCat} (f : X ⟶ Y) (x : X) :
   simp only [Category.assoc, HomologicalComplex.homologyπ_naturality,
     HomologicalComplex.liftCycles_comp_cyclesMap_assoc, SSet.ι_chainComplexMap_f]
   congr 3
-
 
 def zeroSphereClass (v : ZeroSphere) : ZeroSphereH0 := pointClassHom sphereSpace v 1
 
@@ -139,22 +138,18 @@ private theorem augmentation_eq (c : ZeroSphereH0) :
   rw [map_add, map_zsmul, map_zsmul, augmentation_class, augmentation_class]
   simp
 
-
 def zeroSphereReducedH0 : Submodule ℤ ZeroSphereH0 :=
   LinearMap.ker (TopCat.singularHomology₀ε (TopCat.of ZeroSphere) (ModuleCat.of ℤ ℤ)).hom
-
 
 theorem mem_zeroSphereReducedH0_iff (c : ZeroSphereH0) :
     c ∈ zeroSphereReducedH0 ↔
       TopCat.singularHomology₀ε (TopCat.of ZeroSphere) (ModuleCat.of ℤ ℤ) c = 0 := Iff.rfl
-
 
 def zeroSphereGenerator : zeroSphereReducedH0 :=
   ⟨zeroSphereClass zeroSpherePositive - zeroSphereClass zeroSphereNegative, by
     change TopCat.singularHomology₀ε sphereSpace intCoefficient
       (zeroSphereClass zeroSpherePositive - zeroSphereClass zeroSphereNegative) = 0
     rw [map_sub, augmentation_class, augmentation_class, sub_self]⟩
-
 
 @[simp]
 theorem zeroSphereGenerator_coe :
@@ -180,11 +175,9 @@ def zeroSphereReducedEquiv : zeroSphereReducedH0 ≃ₗ[ℤ] ℤ where
   map_add' c d := congrFun (homologyEquiv.map_add c d) zeroSpherePositive
   map_smul' n c := by simp
 
-
 theorem zeroSphereReducedEquiv_smul_generator (c : zeroSphereReducedH0) :
     zeroSphereReducedEquiv c • zeroSphereGenerator = c :=
   zeroSphereReducedEquiv.symm_apply_apply c
-
 
 @[simp]
 theorem zeroSphereReducedEquiv_generator :
@@ -192,20 +185,18 @@ theorem zeroSphereReducedEquiv_generator :
   change homologyEquiv (zeroSphereGenerator : ZeroSphereH0) zeroSpherePositive = 1
   simp [homologyEquiv_class, positive_ne_negative]
 
-
 theorem zeroSphereHomologyMap_class (f : C(ZeroSphere, ZeroSphere)) (v : ZeroSphere) :
     ((singularHomologyFunctor (ModuleCat ℤ) 0).obj (ModuleCat.of ℤ ℤ)).map
       (TopCat.ofHom f) (zeroSphereClass v) = zeroSphereClass (f v) :=
   congr($(pointClassHom_map (TopCat.ofHom f) v) 1)
 
-private theorem augmentation_map (f : C(ZeroSphere, ZeroSphere)) (c : ZeroSphereH0) :
+theorem augmentation_map (f : C(ZeroSphere, ZeroSphere)) (c : ZeroSphereH0) :
     TopCat.singularHomology₀ε sphereSpace intCoefficient
       (homologyFunctor.map (TopCat.ofHom f) c) =
         TopCat.singularHomology₀ε sphereSpace intCoefficient c := by
   rw [homology_decompose c]
   simp only [map_add, map_zsmul, zeroSphereHomologyMap_class]
   rw [augmentation_class, augmentation_class, augmentation_class, augmentation_class]
-
 
 def zeroSphereReducedMap (f : C(ZeroSphere, ZeroSphere)) :
     zeroSphereReducedH0 →ₗ[ℤ] zeroSphereReducedH0 where
@@ -215,13 +206,11 @@ def zeroSphereReducedMap (f : C(ZeroSphere, ZeroSphere)) :
   map_smul' n c := Subtype.ext (by
     simp)
 
-
 @[simp]
 theorem zeroSphereReducedMap_coe (f : C(ZeroSphere, ZeroSphere)) (c : zeroSphereReducedH0) :
     (zeroSphereReducedMap f c : ZeroSphereH0) =
       ((singularHomologyFunctor (ModuleCat ℤ) 0).obj (ModuleCat.of ℤ ℤ)).map
         (TopCat.ofHom f) c := rfl
-
 
 theorem zeroSphereReducedMap_generator_coe (f : C(ZeroSphere, ZeroSphere)) :
     (zeroSphereReducedMap f zeroSphereGenerator : ZeroSphereH0) =
@@ -231,11 +220,9 @@ theorem zeroSphereReducedMap_generator_coe (f : C(ZeroSphere, ZeroSphere)) :
 def zeroSphereDegree (f : C(ZeroSphere, ZeroSphere)) : ℤ :=
   zeroSphereReducedEquiv (zeroSphereReducedMap f zeroSphereGenerator)
 
-
 theorem zeroSphereDegree_smul_generator (f : C(ZeroSphere, ZeroSphere)) :
     zeroSphereDegree f • zeroSphereGenerator = zeroSphereReducedMap f zeroSphereGenerator :=
   zeroSphereReducedEquiv_smul_generator _
-
 
 theorem zeroSphereDegree_eq_iff (f : C(ZeroSphere, ZeroSphere)) (n : ℤ) :
     zeroSphereDegree f = n ↔
@@ -248,7 +235,6 @@ theorem zeroSphereDegree_eq_iff (f : C(ZeroSphere, ZeroSphere)) (n : ℤ) :
     have := congrArg zeroSphereReducedEquiv h
     simpa using this
 
-
 theorem zeroSphereReducedMap_comp (f g : C(ZeroSphere, ZeroSphere)) :
     zeroSphereReducedMap (g.comp f) = (zeroSphereReducedMap g).comp (zeroSphereReducedMap f) := by
   apply LinearMap.ext
@@ -259,7 +245,6 @@ theorem zeroSphereReducedMap_comp (f g : C(ZeroSphere, ZeroSphere)) :
   rw [Functor.map_comp]
   rfl
 
-
 @[simp]
 theorem zeroSphereDegree_id : zeroSphereDegree (ContinuousMap.id ZeroSphere) = 1 := by
   apply (zeroSphereDegree_eq_iff _ _).mpr
@@ -269,14 +254,12 @@ theorem zeroSphereDegree_id : zeroSphereDegree (ContinuousMap.id ZeroSphere) = 1
   rw [CategoryTheory.Functor.map_id]
   rfl
 
-
 @[simp]
 theorem zeroSphereDegree_const (v : ZeroSphere) :
     zeroSphereDegree (ContinuousMap.const ZeroSphere v) = 0 := by
   apply (zeroSphereDegree_eq_iff _ _).mpr
   apply Subtype.ext
   simp [zeroSphereReducedMap_coe, zeroSphereHomologyMap_class]
-
 
 def zeroSphereAntipodal : C(ZeroSphere, ZeroSphere) where
   toFun v := ⟨-(v : ℝ), by simpa only [mem_sphere_zero_iff_norm, norm_neg] using v.property⟩
@@ -292,7 +275,6 @@ private theorem antipodal_negative :
   apply Subtype.ext
   simp [zeroSphereAntipodal, zeroSpherePositive, zeroSphereNegative]
 
-
 @[simp]
 theorem zeroSphereDegree_antipodal : zeroSphereDegree zeroSphereAntipodal = -1 := by
   apply (zeroSphereDegree_eq_iff _ _).mpr
@@ -300,13 +282,11 @@ theorem zeroSphereDegree_antipodal : zeroSphereDegree zeroSphereAntipodal = -1 :
   simp [zeroSphereReducedMap_coe, zeroSphereHomologyMap_class, antipodal_positive,
     antipodal_negative, neg_sub]
 
-
 theorem zeroSphereDegree_comp (f g : C(ZeroSphere, ZeroSphere)) :
     zeroSphereDegree (g.comp f) = zeroSphereDegree g * zeroSphereDegree f := by
   apply (zeroSphereDegree_eq_iff _ _).mpr
   rw [zeroSphereReducedMap_comp, LinearMap.comp_apply, ← zeroSphereDegree_smul_generator,
     map_smul, ← zeroSphereDegree_smul_generator, smul_smul, mul_comm]
-
 
 theorem zeroSphereDegree_eq_of_homotopy {f g : C(ZeroSphere, ZeroSphere)}
     (H : f.Homotopy g) : zeroSphereDegree f = zeroSphereDegree g := by
@@ -317,7 +297,6 @@ theorem zeroSphereDegree_eq_of_homotopy {f g : C(ZeroSphere, ZeroSphere)}
   congr 1
   apply Subtype.ext
   exact congr($(h) (zeroSphereGenerator : ZeroSphereH0))
-
 
 theorem zeroSphereDegree_eq (f : C(ZeroSphere, ZeroSphere)) :
     zeroSphereDegree f =

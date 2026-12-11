@@ -1,11 +1,69 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTransport
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.PacketFibreSmooth
+module
 
-/-!
-Parameterized radial transport gives a genuine smooth product over a finite dimensional ball
-while preserving the actual side boundary. Normalizing at the zero parameter fixes the
-original zero fibre without imposing a choice of horizontal lift on that fibre.
--/
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryBallTransport
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Noetherian.Basic
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 
@@ -110,7 +168,7 @@ private theorem parameter_radial_transport {P : Y → G} {B : Y → ℝ}
       (fun p hp hb => parameter_boundary_rank hP hB p.1 p.2 (hregb p.2 hp.2 hb))
   let U₀ : TopologicalSpace.Opens (G × Y) := ⟨U, ho⟩
   let sigmaU : SigmaCompactSpace U₀ := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ((𝓘(ℝ, G)).prod I) ho)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen ((𝓘(ℝ, G)).prod I) ho)
   have hQr : ContMDiff ((𝓘(ℝ, G)).prod I) 𝓘(ℝ, G × G) ∞
       (fun x : U₀ => Q x) := hQ.comp contMDiff_subtype_val
   have hCr : ContMDiff ((𝓘(ℝ, G)).prod I) 𝓘(ℝ, ℝ) ∞
@@ -374,6 +432,5 @@ theorem exists_sideBoundary_ball_trivialization {d : ℕ}
       exact Prod.ext hf.symm (hnval.trans haz)
     change (D 1 (incl (⟨(Z ∘ A) y, ⟨hrp, hrb⟩⟩, ⟨P y, hy⟩))).val.2 = y
     rw [hi, hadd, neg_add_cancel, hD0]
-
 
 end DifferentialGeometry.Topology.Ehresmann

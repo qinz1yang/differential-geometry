@@ -1,15 +1,17 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Tactic
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
+
+
+
 
 open MeasureTheory
 
@@ -165,7 +167,7 @@ theorem ball_card_le_of_vol {α ι : Type*} [PseudoMetricSpace α]
     (fun _ _ => Metric.isOpen_ball.measurableSet)
     hsep hJz hlower hupper hcap
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume

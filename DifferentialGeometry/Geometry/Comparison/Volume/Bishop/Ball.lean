@@ -1,58 +1,64 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
+public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Filter Metric Set Bundle MeasureTheory
 open scoped ENNReal Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 private lemma hyperbolicSn_scale (q δ t : Real) (hδ : δ ≠ 0) :
-    δ * hyperbolicSn (q * δ) t = hyperbolicSn q (δ * t) := by
+    δ * HyperbolicModel.hyperbolicSn (q * δ) t = HyperbolicModel.hyperbolicSn q (δ * t) := by
   by_cases hq : q = 0
   · subst q
-    simp [hyperbolicSn]
-  · rw [hyperbolicSn, ite_eq_right (mul_ne_zero hq hδ), hyperbolicSn, ite_eq_right hq]
+    simp [HyperbolicModel.hyperbolicSn]
+  · rw [HyperbolicModel.hyperbolicSn, ite_eq_right (mul_ne_zero hq hδ), HyperbolicModel.hyperbolicSn, ite_eq_right hq]
     rw [show (q * δ) * t = q * (δ * t) by ring]
     field_simp
 
 theorem hyperbolicDens_scale (q δ : Real) (d : Nat) (t : Real)
     (hδ : δ ≠ 0) :
-    δ ^ d * hyperbolicDensity (q * δ) d t = hyperbolicDensity q d (δ * t) := by
-  rw [hyperbolicDensity, hyperbolicDensity, ← mul_pow, hyperbolicSn_scale q δ t hδ]
+    δ ^ d * HyperbolicModel.hyperbolicDensity (q * δ) d t = HyperbolicModel.hyperbolicDensity q d (δ * t) := by
+  rw [HyperbolicModel.hyperbolicDensity, HyperbolicModel.hyperbolicDensity, ← mul_pow, hyperbolicSn_scale q δ t hδ]
 
 private lemma ratio_rescale
     (F : Real → Real) (q δ b : Real) (d : Nat)
     (hq : 0 ≤ q) (hδ : 0 < δ)
     (hanti : AntitoneOn
-      (fun t => t ^ d * F (δ * t) / hyperbolicDensity (q * δ) d t)
+      (fun t => t ^ d * F (δ * t) / HyperbolicModel.hyperbolicDensity (q * δ) d t)
       (Ioo (0 : Real) b)) :
     AntitoneOn
-      (fun s => s ^ d * F s / hyperbolicDensity q d s)
+      (fun s => s ^ d * F s / HyperbolicModel.hyperbolicDensity q d s)
       (Ioo (0 : Real) (δ * b)) := by
   have hqδ : 0 ≤ q * δ := mul_nonneg hq hδ.le
   have ratio_eq (s : Real) (hs : 0 < s) :
       (s / δ) ^ d * F (δ * (s / δ)) /
-          hyperbolicDensity (q * δ) d (s / δ) =
-        s ^ d * F s / hyperbolicDensity q d s := by
+          HyperbolicModel.hyperbolicDensity (q * δ) d (s / δ) =
+        s ^ d * F s / HyperbolicModel.hyperbolicDensity q d s := by
     have hδne : δ ≠ 0 := hδ.ne'
     have ht : 0 < s / δ := div_pos hs hδ
     have hscale := hyperbolicDens_scale q δ d (s / δ) hδne
     rw [mul_div_cancel₀ s hδne] at hscale
     rw [mul_div_cancel₀ s hδne, div_pow]
     calc
-      (s ^ d / δ ^ d) * F s / hyperbolicDensity (q * δ) d (s / δ) =
+      (s ^ d / δ ^ d) * F s / HyperbolicModel.hyperbolicDensity (q * δ) d (s / δ) =
           s ^ d * F s /
-            (δ ^ d * hyperbolicDensity (q * δ) d (s / δ)) := by ring
-      _ = s ^ d * F s / hyperbolicDensity q d s := by rw [hscale]
+            (δ ^ d * HyperbolicModel.hyperbolicDensity (q * δ) d (s / δ)) := by ring
+      _ = s ^ d * F s / HyperbolicModel.hyperbolicDensity q d s := by rw [hscale]
   intro r hr s hs hrs
   have hrδ : r / δ ∈ Ioo (0 : Real) b := by
     constructor
@@ -101,72 +107,6 @@ private lemma radial_lintegral_eq
   · filter_upwards [] with r
     exact ENNReal.ofReal_lt_top
 
-private theorem integralRatio_anti_on
-    {f g : Real → Real} {b : Real}
-    (hf : ContinuousOn f (Icc (0 : Real) b))
-    (hg : ContinuousOn g (Icc (0 : Real) b))
-    (hgpos : ∀ x ∈ Ioo (0 : Real) b, 0 < g x)
-    (hratio : AntitoneOn (fun x => f x / g x) (Ioo (0 : Real) b)) :
-    AntitoneOn
-      (fun r => (∫ x in (0 : Real)..r, f x) / ∫ x in (0 : Real)..r, g x)
-      (Ioo (0 : Real) b) := by
-  have hderiv_f : ∀ r ∈ Ioo (0 : Real) b,
-      HasDerivAt (fun s => ∫ x in (0 : Real)..s, f x) (f r) r := by
-    intro r hr
-    have hfr : ContinuousOn f (Icc (0 : Real) r) :=
-      hf.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
-    have hfAt : ContinuousAt f r :=
-      (hf r ⟨hr.1.le, hr.2.le⟩).continuousAt (Icc_mem_nhds hr.1 hr.2)
-    exact intervalIntegral.integral_hasDerivAt_right
-      (hfr.intervalIntegrable_of_Icc hr.1.le)
-      (ContinuousOn.stronglyMeasurableAtFilter isOpen_Ioo
-        (hf.mono Ioo_subset_Icc_self) r hr) hfAt
-  have hderiv_g : ∀ r ∈ Ioo (0 : Real) b,
-      HasDerivAt (fun s => ∫ x in (0 : Real)..s, g x) (g r) r := by
-    intro r hr
-    have hgr : ContinuousOn g (Icc (0 : Real) r) :=
-      hg.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
-    have hgAt : ContinuousAt g r :=
-      (hg r ⟨hr.1.le, hr.2.le⟩).continuousAt (Icc_mem_nhds hr.1 hr.2)
-    exact intervalIntegral.integral_hasDerivAt_right
-      (hgr.intervalIntegrable_of_Icc hr.1.le)
-      (ContinuousOn.stronglyMeasurableAtFilter isOpen_Ioo
-        (hg.mono Ioo_subset_Icc_self) r hr) hgAt
-  refine ratio_anti_of_cross hderiv_f hderiv_g ?_ ?_
-  · intro r hr
-    have hgr : ContinuousOn g (Icc (0 : Real) r) :=
-      hg.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
-    exact intervalIntegral.intervalIntegral_pos_of_pos_on
-      (hgr.intervalIntegrable_of_Icc hr.1.le)
-      (fun x hx => hgpos x ⟨hx.1, hx.2.trans hr.2⟩) hr.1
-  · intro r hr
-    have hpoint : ∀ x ∈ Ioo (0 : Real) r,
-        f r * g x ≤ g r * f x := by
-      intro x hx
-      have hxb : x ∈ Ioo (0 : Real) b := ⟨hx.1, hx.2.trans hr.2⟩
-      have hdiv := hratio hxb hr hx.2.le
-      have hmul := (div_le_div_iff₀ (hgpos r hr) (hgpos x hxb)).mp hdiv
-      simpa only [mul_comm] using hmul
-    have hfr : ContinuousOn f (Icc (0 : Real) r) :=
-      hf.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
-    have hgr : ContinuousOn g (Icc (0 : Real) r) :=
-      hg.mono fun x hx => ⟨hx.1, hx.2.trans hr.2.le⟩
-    have hleft : IntervalIntegrable (fun x : Real => f r * g x) volume 0 r :=
-      (continuousOn_const.mul hgr).intervalIntegrable_of_Icc hr.1.le
-    have hright : IntervalIntegrable (fun x : Real => g r * f x) volume 0 r :=
-      (continuousOn_const.mul hfr).intervalIntegrable_of_Icc hr.1.le
-    have hint := intervalIntegral.integral_mono_on_of_le_Ioo
-      (μ := volume) hr.1.le hleft hright hpoint
-    simpa only [intervalIntegral.integral_const_mul,
-      intervalIntegral.integral_mul_const, mul_comm] using hint
-
-private theorem clm_smul_apply
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
-    (B : F →L[Real] F →L[Real] Real) (c : Real) (v w : F) :
-    B (c • v) w = c * B v w := by
-  have h := congrArg (fun L : F →L[Real] Real => L w) (B.map_smul c v)
-  simpa only [_root_.smul_apply, smul_eq_mul] using h
-
 private theorem linearIndependent_of_orthonormal
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [TopologicalSpace H] {I : ModelWithCorners Real E H}
@@ -197,7 +137,6 @@ private noncomputable def optionFamily
 
 private theorem exists_scaled_basis
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-    [hfinite : FiniteDimensional Real E]
     [TopologicalSpace H] {I : ModelWithCorners Real E H}
     [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M]
@@ -209,7 +148,6 @@ private theorem exists_scaled_basis
     {δ : Real} (hδ : δ ≠ 0) :
     ∃ B : Module.Basis (Option (Fin d)) Real E,
       B none = δ • x ∧ ∀ i, B (some i) = δ • e i := by
-  let _ := hfinite
   classical
   have hLI : LinearIndependent Real (optionFamily x e) :=
     linearIndependent_of_orthonormal g p (optionFamily x e) hON
@@ -234,7 +172,7 @@ private theorem exists_scaled_basis
     exact congrFun
       (coe_basisOfLinearIndependentOfCardEqFinrank hLI hcard') (some i)
 
-open BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -245,11 +183,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 def hyperbolicRadialVolume (q : Real) (d : Nat) (R : Real) : Real :=
-  ∫ t in (0 : Real)..R, hyperbolicDensity q d t
+  ∫ t in (0 : Real)..R, HyperbolicModel.hyperbolicDensity q d t
 
 theorem hyperbolicRadialVolume_zero (d : Nat) (R : Real) :
     hyperbolicRadialVolume 0 d R = R ^ (d + 1) / (d + 1) := by
-  simp [hyperbolicRadialVolume, hyperbolicDensity, hyperbolicSn, integral_pow]
+  simp [hyperbolicRadialVolume, HyperbolicModel.hyperbolicDensity, HyperbolicModel.hyperbolicSn, integral_pow]
 
 theorem volSphere_finrank
     [MeasurableSpace E] [BorelSpace E] :
@@ -276,7 +214,7 @@ theorem lintegral_hyperbolicDensity_eq_hyperbolicRadialVolume
     (q : Real) (hq : 0 ≤ q) (d : Nat) {R : Real} (hR : 0 < R) :
     (∫⁻ r : Ioi (0 : Real),
         (Iio (⟨R, hR⟩ : Ioi (0 : Real))).indicator
-          (fun r => ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1)) r
+          (fun r => ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * r.1) d 1)) r
         ∂Measure.volumeIoiPow d) =
       ENNReal.ofReal (hyperbolicRadialVolume q d R) := by
   have hpowMeas : Measurable (fun r : Ioi (0 : Real) =>
@@ -288,24 +226,24 @@ theorem lintegral_hyperbolicDensity_eq_hyperbolicRadialVolume
   · have hmul :
         (∫⁻ r : Ioi (0 : Real) in Iio (⟨R, hR⟩ : Ioi (0 : Real)),
             ENNReal.ofReal (r.1 ^ d) *
-              ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1)
+              ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * r.1) d 1)
             ∂Measure.comap Subtype.val volume) =
           ∫⁻ r : Ioi (0 : Real) in Iio (⟨R, hR⟩ : Ioi (0 : Real)),
-            ENNReal.ofReal (hyperbolicDensity q d r.1)
+            ENNReal.ofReal (HyperbolicModel.hyperbolicDensity q d r.1)
             ∂Measure.comap Subtype.val volume := by
           apply setLIntegral_congr_fun measurableSet_Iio
           intro r _hr
           change
             ENNReal.ofReal (r.1 ^ d) *
-                ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1) =
-              ENNReal.ofReal (hyperbolicDensity q d r.1)
+                ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * r.1) d 1) =
+              ENNReal.ofReal (HyperbolicModel.hyperbolicDensity q d r.1)
           rw [← ENNReal.ofReal_mul (pow_nonneg r.2.le d),
             hyperbolicDens_scale q r.1 d 1 r.2.ne']
           simp only [mul_one]
     simp only [Pi.mul_apply]
     rw [hmul]
     rw [setLIntegral_subtype measurableSet_Ioi _
-      (fun t : Real => ENNReal.ofReal (hyperbolicDensity q d t))]
+      (fun t : Real => ENNReal.ofReal (HyperbolicModel.hyperbolicDensity q d t))]
     rw [image_subtype_val_Ioi_Iio, Measure.restrict_congr_set Ioo_ae_eq_Ioc]
     rw [← ofReal_integral_eq_lintegral_ofReal]
     · rw [hyperbolicRadialVolume, intervalIntegral.integral_of_le hR.le]
@@ -320,7 +258,7 @@ theorem hyperbolicBall_lintegral
     (q : Real) (hq : 0 ≤ q) {R : Real} (hR : 0 < R) :
     (∫⁻ w in ball (0 : E) R,
         ENNReal.ofReal
-          (hyperbolicDensity (q * ‖w‖) (Module.finrank Real E - 1) 1)
+          (HyperbolicModel.hyperbolicDensity (q * ‖w‖) (Module.finrank Real E - 1) 1)
         ∂(volume : Measure E)) =
       (volume : Measure E).toSphere Set.univ *
         ENNReal.ofReal
@@ -330,21 +268,21 @@ theorem hyperbolicBall_lintegral
   let d : Nat := Module.finrank Real E - 1
   let F : E → ENNReal :=
     (ball (0 : E) R).indicator
-      (fun w => ENNReal.ofReal (hyperbolicDensity (q * ‖w‖) d 1))
+      (fun w => ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * ‖w‖) d 1))
   let G : Ioi (0 : Real) → ENNReal :=
     (Iio (⟨R, hR⟩ : Ioi (0 : Real))).indicator
-      (fun r => ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1))
+      (fun r => ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * r.1) d 1))
   have hscale (r : Ioi (0 : Real)) :
-      hyperbolicDensity (q * r.1) d 1 = hyperbolicDensity q d r.1 / r.1 ^ d := by
+      HyperbolicModel.hyperbolicDensity (q * r.1) d 1 = HyperbolicModel.hyperbolicDensity q d r.1 / r.1 ^ d := by
     apply (eq_div_iff (pow_ne_zero d r.2.ne')).2
     simpa only [mul_comm, mul_one] using
       (hyperbolicDens_scale q r.1 d 1 r.2.ne')
   have hrawMeas :
       Measurable (fun r : Ioi (0 : Real) =>
-        ENNReal.ofReal (hyperbolicDensity (q * r.1) d 1)) := by
+        ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * r.1) d 1)) := by
     have hreal :
         Measurable (fun r : Ioi (0 : Real) =>
-          hyperbolicDensity (q * r.1) d 1) := by
+          HyperbolicModel.hyperbolicDensity (q * r.1) d 1) := by
       simp_rw [hscale]
       exact ((hyperbolicDen_continuous q d).measurable.comp measurable_subtype_coe).div
         (measurable_subtype_coe.pow_const d)
@@ -375,7 +313,7 @@ theorem hyperbolicBall_lintegral
     exact lintegral_hyperbolicDensity_eq_hyperbolicRadialVolume q hq d hR
   calc
     (∫⁻ w in ball (0 : E) R,
-        ENNReal.ofReal (hyperbolicDensity (q * ‖w‖) d 1)
+        ENNReal.ofReal (HyperbolicModel.hyperbolicDensity (q * ‖w‖) d 1)
         ∂(volume : Measure E)) =
         ∫⁻ w, F w ∂(volume : Measure E) := by
           dsimp only [F]
@@ -400,7 +338,7 @@ theorem hyperbolicBall_lintegral
 
 def normalBallVolume (g : SmoothRiemannianMetric I M) (p : M)
     (R : Real) : ENNReal :=
-  riemannianVolumeMeasure (I := I) (M := M) g
+  Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
     (framedExpDiffeo (I := I) g p '' ball (0 : E) R)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -417,14 +355,14 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
             r ^ (Module.finrank Real E - 1) *
                 paramDensity (I := I) g (framedExpDiffeo (I := I) g p)
                   (r • u.1) /
-              hyperbolicDensity q (Module.finrank Real E - 1) r)
+              HyperbolicModel.hyperbolicDensity q (Module.finrank Real E - 1) r)
           (Ioo (0 : Real) ρ) := by
   let d : Nat := Module.finrank Real E - 1
   obtain ⟨r₀, hr₀, hcmp⟩ :=
     exists_radius_radialJacobiField_comparison (I := I) (ι := Fin d) g p
   let ιp : TangentSpace I p ≃L[Real] E :=
     tangentSpaceModelContinuousLinearEquiv (I := I) p
-  let rExp : Real := expMapC2Radius (I := I) g p
+  let rExp : Real := Exponential.GaussLemma.expMapC2Radius (I := I) g p
   let L : E →L[Real] E :=
     ιp.toContinuousLinearMap.comp
       (normalFrame (I := I) g p).toContinuousLinearMap
@@ -433,7 +371,7 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
   let δ : Real := a / (2 * (C + 1))
   let ρ : Real := δ / 2
   have hrExp : 0 < rExp := by
-    simpa only [rExp] using expMapC2Radius_pos (I := I) g p
+    simpa only [rExp] using Exponential.GaussLemma.expMapC2Radius_pos (I := I) g p
   have hC : 0 ≤ C := by
     simpa only [C] using norm_nonneg L
   have ha : 0 < a := by
@@ -474,7 +412,7 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
     have hL_apply :
         L z = ιp (normalFrame (I := I) g p z) := by rfl
     have hmodel :
-        ‖ιp (normalFrame (I := I) g p z)‖ < expMapC2Radius (I := I) g p := by
+        ‖ιp (normalFrame (I := I) g p z)‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p := by
       calc
         ‖ιp (normalFrame (I := I) g p z)‖ = ‖L z‖ := by rw [hL_apply]
         _ ≤ C * ‖z‖ := by simpa only [C] using hLz
@@ -485,8 +423,8 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
         _ = a / 2 := hδC1
         _ < a := by linarith
         _ ≤ rExp := min_le_right _ _
-        _ = expMapC2Radius (I := I) g p := rfl
-    have hmem := mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hmodel
+        _ = Exponential.GaussLemma.expMapC2Radius (I := I) g p := rfl
+    have hmem := Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hmodel
     with_unfolding_all exact hmem
   refine ⟨ρ, hρ, hballSource, ?_⟩
   intro u
@@ -506,7 +444,7 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
     rw [hxTangent]
     rw [normalFrame_inner, real_inner_self_eq_norm_sq, huNorm, one_pow]
   obtain ⟨e, heON, hePerp⟩ :=
-    exists_ortho_perp (I := I) g p (ιp.symm x) hxUnit
+    Variation.PerpendicularFrame.exists_ortho_perp (I := I) g p (ιp.symm x) hxUnit
   let eE : Fin d → E := fun i => ιp (e i)
   let gp : E →L[Real] E →L[Real] Real :=
     tangentBilinearFormToModel (I := I) p (g.inner p)
@@ -558,7 +496,7 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
     rw [hBnone, hBsome i]
     calc
       gp (δ • x) (δ • eE i) = δ * gp x (δ • eE i) :=
-        clm_smul_apply gp δ x (δ • eE i)
+        JacobiRiccati.bilin_smul_left gp δ x (δ • eE i)
       _ = δ * (δ * gp x (eE i)) := by
         rw [(gp x).map_smul]
         simp only [smul_eq_mul]
@@ -573,7 +511,7 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
       simpa only [smul_eq_mul] using (gp x).map_smul δ x
     calc
       gp (δ • x) (δ • x) = δ * gp x (δ • x) :=
-        clm_smul_apply gp δ x (δ • x)
+        JacobiRiccati.bilin_smul_left gp δ x (δ • x)
       _ = δ * (δ * gp x x) := by rw [hright]
       _ = δ ^ 2 := by rw [hxUnitModel]; ring
   have hscaledInner : g.inner p (B none) (B none) = δ ^ 2 := by
@@ -587,14 +525,14 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
     hBnone_r₀ (B.ne_zero none) htransLI hscaledPerp hq (by norm_num) hcard hRic
   have hcurve : AntitoneOn
       (fun t =>
-        curveDensity (I := I) g (radialCurve (I := I) g p (B none))
-            (fun i : Fin d => radialJacobiField (I := I) g p (B none)
+        curveDensity (I := I) g (Exponential.radialCurve (I := I) g p (B none))
+            (fun i : Fin d => Exponential.Variation.radialJacobiField (I := I) g p (B none)
               (B (some i))) t /
-          hyperbolicDensity (q * δ) d t)
+          HyperbolicModel.hyperbolicDensity (q * δ) d t)
       (Ioo (0 : Real) (1 / 2)) := by
     simpa only [hscaledSqrt, Fintype.card_fin] using hcmpData.2
   have hrad : ∀ t ∈ Ioo (0 : Real) (1 / 2),
-      ‖t • B none‖ < expMapC2Radius (I := I) g p := by
+      ‖t • B none‖ < Exponential.GaussLemma.expMapC2Radius (I := I) g p := by
     intro t ht
     rw [norm_smul, Real.norm_of_nonneg ht.1.le]
     calc
@@ -604,24 +542,24 @@ theorem exists_radius_antitoneOn_framedExpDiffeo_density_ratio
           (norm_nonneg (B none))
       _ = ‖B none‖ := one_mul _
       _ < rExp := hBnone_exp
-      _ = expMapC2Radius (I := I) g p := rfl
+      _ = Exponential.GaussLemma.expMapC2Radius (I := I) g p := rfl
   have hsrc : MapsTo (fun t : Real => t • B none)
-      (Ioo (0 : Real) (1 / 2)) (expMapDiffeo (I := I) g p).source := by
+      (Ioo (0 : Real) (1 / 2)) (NormalCoordinates.expMapDiffeo (I := I) g p).source := by
     intro t ht
-    exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p (hrad t ht)
+    exact Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p (hrad t ht)
   have hrawScaled := normalRatio_anti (I := I) g p (B none) B rfl
     hscaledPerp (q * δ) hsrc hrad (by
       simpa only [Fintype.card_fin, d] using hcurve)
   let F : Real → Real := fun s =>
     normalChartDensity (I := I) g p (s • x)
   have hrawParam : AntitoneOn
-      (fun t => t ^ d * F (δ * t) / hyperbolicDensity (q * δ) d t)
+      (fun t => t ^ d * F (δ * t) / HyperbolicModel.hyperbolicDensity (q * δ) d t)
       (Ioo (0 : Real) (1 / 2)) := by
     simpa only [F, hBnone, Fintype.card_fin, smul_smul, mul_comm] using hrawScaled
   have hrawPhysical := ratio_rescale F q δ (1 / 2) d hq hδ hrawParam
   have hrawPhysical' : AntitoneOn
       (fun s => s ^ d * normalChartDensity (I := I) g p
-          (s • ιp (normalFrame (I := I) g p u.1)) / hyperbolicDensity q d s)
+          (s • ιp (normalFrame (I := I) g p u.1)) / HyperbolicModel.hyperbolicDensity q d s)
       (Ioo (0 : Real) ρ) := by
     rw [← hxFrame]
     simpa only [F, ρ, div_eq_mul_inv, one_mul] using hrawPhysical
@@ -660,7 +598,7 @@ theorem exists_radius_normalBallVolume_mul_hyperbolicRadialVolume_le
       rw [normalBallVolume, normalBallVolume, hball R hRpos, hball r hr]
     have hmodel (s : ℝ) :
         hyperbolicRadialVolume q (Module.finrank Real E - 1) s = s := by
-      simp [hyperbolicRadialVolume, Module.finrank_zero_of_subsingleton, hyperbolicDensity]
+      simp [hyperbolicRadialVolume, Module.finrank_zero_of_subsingleton, HyperbolicModel.hyperbolicDensity]
     rw [hvol, hmodel r, hmodel R]
     exact mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal hrR) zero_le
   · let _ := hE
@@ -716,9 +654,9 @@ theorem exists_radius_normalBallVolume_mul_hyperbolicRadialVolume_le
     have hpolar (s : Real) (hs : 0 < s) (hsρ : s < ρ) :
         normalBallVolume (I := I) g p s =
           ∫⁻ u : sphere (0 : E) 1, ENNReal.ofReal (A u s)
-            ∂(modelHaar (E := E)).toSphere := by
+            ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
       rw [normalBallVolume, framedBall_polar (I := I) g p hs
-        ((Metric.ball_subset_ball hsρ.le).trans hsource)]
+        ((_root_.Metric.ball_subset_ball hsρ.le).trans hsource)]
       apply lintegral_congr
       intro u
       exact radial_lintegral_eq (P u) d hs
@@ -728,10 +666,10 @@ theorem exists_radius_normalBallVolume_mul_hyperbolicRadialVolume_le
       have hfcont : ContinuousOn (fun t : Real => t ^ d * P u t)
           (Icc (0 : Real) b) :=
         (continuousOn_pow d).mul (hP_cont u hb.le hbρ)
-      have hgcont : ContinuousOn (hyperbolicDensity q d) (Icc (0 : Real) b) :=
+      have hgcont : ContinuousOn (HyperbolicModel.hyperbolicDensity q d) (Icc (0 : Real) b) :=
         (hyperbolicDen_continuous q d).continuousOn
       have hpoint : AntitoneOn
-          (fun t => (t ^ d * P u t) / hyperbolicDensity q d t)
+          (fun t => (t ^ d * P u t) / HyperbolicModel.hyperbolicDensity q d t)
           (Ioo (0 : Real) b) := by
         exact (hratio u).mono fun t ht => ⟨ht.1, ht.2.trans hbρ⟩
       have hcum := integralRatio_anti_on hfcont hgcont
@@ -781,4 +719,4 @@ theorem exists_radius_antitoneOn_normalBallVolume_div_hyperbolicRadialVolume
   rw [ENNReal.le_div_iff_mul_le (Or.inl hmr0) (Or.inl ENNReal.ofReal_ne_top)]
   exact hcross hr.1 hrR hR.2
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop

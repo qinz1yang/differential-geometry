@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Congruence
-import DifferentialGeometry.Geometry.Connection.Laplacian.Congruence
-import DifferentialGeometry.Geometry.Connection.Laplacian.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Congruence
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Scaling
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Congruence
+
+public section
 
 noncomputable section
 
 open Bundle CovariantDerivative
-open DifferentialGeometry.Geometry.Curvature
 open scoped Bundle Manifold ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -37,14 +40,14 @@ theorem rawBundleConnLap_selfAdjoint_scaleMetric_const_smul
       (c⁻¹ * a) • rawBundleConnLap (F := Fin P.rank → ℝ) (V := fun y => P.fiber y)
         g (D.selfAdjoint hD) A x := by
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
-  let : ∀ y, CompleteSpace (V y) := fun y => FiniteDimensional.complete ℝ (V y)
+  let : ∀ y, CompleteSpace (V y) := fun y => FiniteDimensional.completeSpace ℝ (V y)
   let P := selfAdjointSubbundle (I := I) (F := F)
     (V := V) (n := ∞)
   let := P.totalSpaceTopology
   let normP : ∀ y, NormedAddCommGroup (P.fiber y) := fun y => inferInstance
   let spaceP : ∀ y, NormedSpace ℝ (P.fiber y) := fun y => inferInstance
   let := P.fiberBundle
-  let := P.vector_bundle
+  let := P.vectorPrebundle.toVectorBundle
   let := P.contMDiffVectorBundle
   dsimp only
   intro A x

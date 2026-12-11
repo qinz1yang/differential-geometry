@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
-import Mathlib.Analysis.Normed.Module.Dual
+module
+
+public import Mathlib.Analysis.Normed.Module.Dual
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+
+public section
 
 noncomputable section
 
@@ -58,31 +62,6 @@ private theorem absolutelyContinuousOnInterval_comp_clm
   rw [dist_eq_norm, dist_eq_norm, ← map_sub]
   exact L.le_opNorm _
 
-private theorem memLp_clm_apply_of_bound_right
-    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {A : ℝ → X →L[ℝ] Y} {u : ℝ → X} {μ : Measure ℝ}
-    {C : ℝ} (hA : MemLp A 2 μ) (hu : AEStronglyMeasurable u μ)
-    (hb : ∀ᵐ t ∂μ, ‖u t‖ ≤ C) : MemLp (fun t => A t (u t)) 2 μ := by
-  refine MemLp.of_le_mul (c := C) hA
-    ((ContinuousLinearMap.apply ℝ Y).aestronglyMeasurable_comp₂ hu hA.aestronglyMeasurable) ?_
-  filter_upwards [hb] with t ht
-  exact ((A t).le_opNorm _).trans (by
-    rw [mul_comm]
-    exact mul_le_mul_of_nonneg_right ht (norm_nonneg _))
-
-private theorem memLp_clm_apply_of_bound_left
-    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {A : ℝ → X →L[ℝ] Y} {u : ℝ → X} {μ : Measure ℝ}
-    {C : ℝ} (hA : AEStronglyMeasurable A μ) (hu : MemLp u 2 μ)
-    (hb : ∀ᵐ t ∂μ, ‖A t‖ ≤ C) : MemLp (fun t => A t (u t)) 2 μ := by
-  refine MemLp.of_le_mul (c := C) hu
-    ((ContinuousLinearMap.apply ℝ Y).aestronglyMeasurable_comp₂ hu.aestronglyMeasurable hA) ?_
-  filter_upwards [hb] with t ht
-  exact ((A t).le_opNorm _).trans
-    (mul_le_mul_of_nonneg_right ht (norm_nonneg _))
-
 variable {X Y : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y] {T : ℝ}
@@ -97,12 +76,21 @@ private theorem memLp_timeH1_clm_apply_derivative
     u.continuousOn_toFun.aestronglyMeasurable measurableSet_Icc
   have hAm : AEStronglyMeasurable A.toFun (timeMeasure T) :=
     A.continuousOn_toFun.aestronglyMeasurable measurableSet_Icc
-  have h1 : MemLp (fun t => A.deriv t (u.toFun t)) 2 (timeMeasure T) :=
-    memLp_clm_apply_of_bound_right (Lp.memLp A.deriv) hum
-      (by filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht; exact hC t ht)
-  have h2 : MemLp (fun t => A.toFun t (u.deriv t)) 2 (timeMeasure T) :=
-    memLp_clm_apply_of_bound_left hAm (Lp.memLp u.deriv)
-      (by filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht; exact hD t ht)
+  have h1 : MemLp (fun t => A.deriv t (u.toFun t)) 2 (timeMeasure T) := by
+    refine MemLp.of_le_mul (c := C) (Lp.memLp A.deriv) ?_ ?_
+    · exact (ContinuousLinearMap.apply ℝ Y).aestronglyMeasurable_comp₂ hum
+        (Lp.memLp A.deriv).aestronglyMeasurable
+    · filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+      exact ((A.deriv t).le_opNorm _).trans (by
+        rw [mul_comm]
+        exact mul_le_mul_of_nonneg_right (hC t ht) (norm_nonneg _))
+  have h2 : MemLp (fun t => A.toFun t (u.deriv t)) 2 (timeMeasure T) := by
+    refine MemLp.of_le_mul (c := D) (Lp.memLp u.deriv) ?_ ?_
+    · exact (ContinuousLinearMap.apply ℝ Y).aestronglyMeasurable_comp₂
+        (Lp.memLp u.deriv).aestronglyMeasurable hAm
+    · filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+      exact ((A.toFun t).le_opNorm _).trans
+        (mul_le_mul_of_nonneg_right (hD t ht) (norm_nonneg _))
   exact h1.add h2
 
 private theorem integral_timeH1_clm_apply_derivative
@@ -178,7 +166,6 @@ theorem exists_timeH1_clm_apply_of_contDiffOn
     rw [hwt, hvdt, hv t ht]
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

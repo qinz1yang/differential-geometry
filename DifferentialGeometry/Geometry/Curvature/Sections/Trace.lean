@@ -1,6 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
-import DifferentialGeometry.Tensor.RSTensor.Field
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -8,7 +22,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -17,11 +31,9 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 section MetricTrace
 
 variable {Idx : Type*} [Fintype Idx]
-
 
 def ricciRealizesRm04TraceInFrame
     (Ric : RawTwoTensorField (I := I) (M := M))
@@ -62,7 +74,6 @@ theorem scalarCurvatureFromRicciTraceInFrame_apply
       ∑ i : Idx, ∑ j : Idx, gInv x i j * Ric x (frame i x) (frame j x) := by
   exact scalarFromRicciTraceInFrame_apply (I := I) Ric gInv frame x
 
-
 def scalarRealizesRicciTraceInFrame
     (scalar : M -> Real)
     (Ric : RawTwoTensorField (I := I) (M := M))
@@ -81,7 +92,6 @@ theorem scalar_eq_trace
     scalar x =
       ∑ i : Idx, ∑ j : Idx, gInv x i j * Ric x (frame i x) (frame j x) := by
   simpa [scalarFromRicciTraceInFrame] using hScalar x
-
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem scalarCurvatureFromRicciTraceInFrame_realizes

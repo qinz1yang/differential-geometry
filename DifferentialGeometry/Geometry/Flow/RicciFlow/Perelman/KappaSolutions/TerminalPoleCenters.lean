@@ -1,21 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleCenters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.BaseTimeSemicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.AncientScalarTimeControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityGaussian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostContinuity
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import Mathlib.Topology.Order.Compact
+module
 
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.AncientScalarTimeControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityGaussian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleCenters
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.BaseTimeSemicontinuity
 
-noncomputable section
+public section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff _root_.Manifold _root_.Topology
 
@@ -24,17 +23,10 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-private local instance terminalCenterComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
-private local instance terminalCenterTopology : TopologicalSpace F.M := F.topology
-private local instance terminalCenterCharted : ChartedSpace H F.M := F.charted
-private local instance terminalCenterSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance terminalCenterC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance terminalCenterT2 : T2Space F.M := F.t2
-private local instance terminalCenterSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private theorem exists_terminal_redLength_comparison
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -44,8 +36,8 @@ private theorem exists_terminal_redLength_comparison
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _, x, hx⟩ := hF.notFlat
-    exact ⟨DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by norm_num : 0 < 4) _ hx⟩
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (F.S.metric t) x (by norm_num : 0 < 4) _ hx⟩
   obtain ⟨B, hB⟩ := ancientKappa_rmNormSqBounded_finrank F hF
   let K := |B| + 1
   have hK : 0 < K := by dsimp only [K]; positivity
@@ -57,18 +49,18 @@ private theorem exists_terminal_redLength_comparison
       F.S F.isSolution hF.carrier_eq hF.regular_eq hK
       (fun t ht => ⟨hF.complete t ht⟩) (fun t ht x => (hB t ht x).trans hBK)
   have hmetric (x : F.M) (v : TangentSpace I x) :
-      AntitoneOn (fun t => (F.S.base.metric t).inner x v v) (Iic 0) := by
+      AntitoneOn (fun t => (F.S.metric t).inner x v v) (Iic 0) := by
     intro s hs t ht hst
     have hRic : ∀ r ∈ Ioo s t, ∀ y : F.M, ∀ w : TangentSpace I y,
         0 ≤ F.S.ricciAt r y (vec2 w w) := by
       intro r hr y w
       apply metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-        (I := I) (F.S.base.metric r) y).mpr
+        (I := I) (F.S.metric r) y).mpr
       intro n c a b
-      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator r (hr.2.le.trans ht) y n c a b
-    exact CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
+    exact Estimates.metric_inner_antitoneOn_of_ricci_nonnegative_interior
       F.S F.isSolution (fun _ hr => hr.2.trans ht) (fun _ hr => hr.2.trans_le ht)
       hRic x v ⟨le_rfl, hst⟩ ⟨hst, le_rfl⟩ hst
   obtain ⟨Bscalar, hBscalar⟩ := hF.globalScalarBound
@@ -112,33 +104,33 @@ theorem exists_redLength_minimizer_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) {tau : ℝ} (htau : 0 < tau) :
     ∃ q : F.M, ∀ y : F.M, redLength F.S 0 p q tau ≤ redLength F.S 0 p y tau := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ConnectedSpace F.M := hF.connected
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by decide : 0 < 4) (F.S.base.rm04 t x) hx⟩
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
   let f : F.M → ℝ := fun q => redLength F.S 0 p q tau
   let R : ℝ := |4 * tau * f p| + 1
   have hcompact := RiemannianMetricComplete.closedEBall_isCompact (I := I)
-    (g := F.S.base.metric 0) ⟨hF.complete 0 (by simp [ancientTimeInterval_carrier])⟩ p R
+    (g := F.S.metric 0) ⟨hF.complete 0 (by simp [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier])⟩ p R
   apply (continuous_redLength_of_ancient F hF p htau).exists_forall_le' p
   filter_upwards [hcompact.compl_mem_cocompact] with q hq
   by_contra hlt
   have hlt' : f q < f p := lt_of_not_ge hlt
   have hlower := ancient_redLength_ge_terminal_distance_sq F hF le_rfl p q htau
-  have hsquare : (riemannianEDistOf (F.S.base.metric 0) p q).toReal ^ 2 ≤
+  have hsquare : (riemannianEDistOf (F.S.metric 0) p q).toReal ^ 2 ≤
       4 * tau * f p := by
     have := (div_le_iff₀ (show 0 < 4 * tau by positivity)).mp hlower
     change _ ≤ f q * (4 * tau) at this
     nlinarith
-  have hdist : (riemannianEDistOf (F.S.base.metric 0) p q).toReal ≤ R := by
+  have hdist : (riemannianEDistOf (F.S.metric 0) p q).toReal ≤ R := by
     dsimp only [R]
-    nlinarith [sq_nonneg ((riemannianEDistOf (F.S.base.metric 0) p q).toReal - 1 / 2),
+    nlinarith [sq_nonneg ((riemannianEDistOf (F.S.metric 0) p q).toReal - 1 / 2),
       le_abs_self (4 * tau * f p)]
   apply hq
-  change riemannianEDistOf (F.S.base.metric 0) p q ≤ ENNReal.ofReal R
-  rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.base.metric 0) p q)]
+  change riemannianEDistOf (F.S.metric 0) p q ≤ ENNReal.ofReal R
+  rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.metric 0) p q)]
   exact ENNReal.ofReal_le_ofReal hdist
 
 theorem exists_redLength_le_half_finrank_of_ancient
@@ -149,10 +141,10 @@ theorem exists_redLength_le_half_finrank_of_ancient
   let _ : T2Space (TangentBundle I F.M) := F.t2TangentBundle
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _, x, hx⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) x (by decide : 0 < 4) (F.S.base.rm04 t x) hx⟩
-  have hg : RiemannianMetricComplete (I := I) (F.S.base.metric 0) :=
-    ⟨hF.complete 0 (by simp only [ancientTimeInterval_carrier, mem_Iic, le_refl])⟩
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (F.S.metric t) x (by decide : 0 < 4) (F.S.rm04 t x) hx⟩
+  have hg : RiemannianMetricComplete (I := I) (F.S.metric 0) :=
+    ⟨hF.complete 0 (by simp only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, le_refl])⟩
   let f : F.M → ℝ := fun q => redLength F.S 0 p q tau
   have hf : Continuous f := continuous_redLength_of_ancient F hF p htau
   have hden : 0 < 4 * tau := by positivity
@@ -161,16 +153,16 @@ theorem exists_redLength_le_half_finrank_of_ancient
       (isClosed_le hf continuous_const) ?_
     intro q hq
     have hlower := ancient_redLength_ge_terminal_distance_sq F hF le_rfl p q htau
-    have hsq : (riemannianEDistOf (F.S.base.metric 0) p q).toReal ^ 2 ≤
+    have hsq : (riemannianEDistOf (F.S.metric 0) p q).toReal ^ 2 ≤
         f p * (4 * tau) :=
       (div_le_iff₀ hden).mp (hlower.trans hq)
     have hdist := Real.le_sqrt_of_sq_le hsq
-    have hfin := riemannianEDistOf_ne_top (F.S.base.metric 0) p q
-    change riemannianEDistOf (F.S.base.metric 0) p q ≤
+    have hfin := riemannianEDistOf_ne_top (F.S.metric 0) p q
+    change riemannianEDistOf (F.S.metric 0) p q ≤
       ENNReal.ofReal (Real.sqrt (f p * (4 * tau)))
     calc
-      riemannianEDistOf (F.S.base.metric 0) p q =
-          ENNReal.ofReal (riemannianEDistOf (F.S.base.metric 0) p q).toReal :=
+      riemannianEDistOf (F.S.metric 0) p q =
+          ENNReal.ofReal (riemannianEDistOf (F.S.metric 0) p q).toReal :=
         (ENNReal.ofReal_toReal hfin).symm
       _ ≤ ENNReal.ofReal (Real.sqrt (f p * (4 * tau))) :=
         ENNReal.ofReal_le_ofReal hdist
@@ -191,4 +183,4 @@ theorem exists_redLength_le_half_finrank_of_ancient
     (f q - (Module.finrank ℝ E : ℝ) / 2) / 2 at hx
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

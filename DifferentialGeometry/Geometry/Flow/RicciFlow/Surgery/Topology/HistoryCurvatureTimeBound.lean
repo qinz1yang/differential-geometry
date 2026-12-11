@@ -1,21 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingCurvatureLifespan
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialCurvatureLifespan
+
+public section
 
 set_option autoImplicit false
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.IncomingSlab.one_div_le_endpoint_sub_of_scalar_bound
+theorem Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.one_div_le_endpoint_sub_of_scalar_bound
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
     (hsing : G.SingularEndpoint) {a₀ h B : ℝ} (ha₀ : 0 < a₀) (hh : a₀ ≤ h)
-    (hfixed : ∀ x, InFixedHamiltonIveyRegion (G.flow.base.metric a) h x)
+    (hfixed : ∀ x, RicciFlow.Surgery.Topology.InFixedHamiltonIveyRegion (G.flow.metric a) h x)
     (hscalar : ∀ x, G.flow.scalar a x ≤ B) :
     1 / (2592 * (2 * Real.sqrt 3 * (max B 0 / 2 + max B (Real.exp 4 / a₀)))) ≤ s - a := by
   apply G.one_div_le_endpoint_sub_of_initial_curvature_bound hsing
@@ -24,15 +29,16 @@ theorem OrientedThreeStage.IncomingSlab.one_div_le_endpoint_sub_of_scalar_bound
     have hn : 0 ≤ max B 0 := le_max_right _ _
     positivity
   · intro x
-    exact sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.base.metric a) x
+    exact RicciFlow.Surgery.Topology.sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (G.flow.metric a) x
       ha₀ hh (hfixed x) (hscalar x)
 
-namespace ObservedHistory
+namespace RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable (H : ObservedHistory.{u}) {parameters : CutoffParameters}
-  (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+variable (H : ObservedHistory.{u}) {parameters : Surgery.Topology.CutoffParameters}
+  (records : ∀ i : Fin H.eventCount, Surgery.Topology.GeometricCutoffRecord H i parameters)
   {a₀ : ℝ} (ha₀ : 0 < a₀)
-  (hfixed : ∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
+  (hfixed : ∀ x, Surgery.Topology.InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x)
   (hlower : ∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x)
 
 include records ha₀ hfixed hlower
@@ -51,10 +57,10 @@ theorem riemannNorm_initial_le_of_scalar_upper_bound
   have hmetric : H.stageMetric i.castSucc (H.time i.castSucc) = H.initialMetric i.castSucc := by
     simpa only [ObservedHistory.stageMetric, Fin.lastCases_castSucc] using H.event_initial i
   intro x
-  change Real.sqrt (normSq0S ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) x 4
-    (metricRm04At ((H.event i).incoming.flow.base.metric (H.time i.castSucc)) x)) ≤ _
+  change Real.sqrt (normSq0S ((H.event i).incoming.flow.metric (H.time i.castSucc)) x 4
+    (metricRm04At ((H.event i).incoming.flow.metric (H.time i.castSucc)) x)) ≤ _
   rw [H.event_initial]
-  apply sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (H.initialMetric i.castSucc) x
+  apply Surgery.Topology.sqrt_normSq0S_le_of_fixedHamiltonIveyRegion (H.initialMetric i.castSucc) x
     (a := a₀ + H.time i.castSucc) ha₀ (by linarith [H.time_nonneg i.castSucc]) ?_ (hreset x)
   simpa only [hmetric] using (hpin.1 i.castSucc (H.time i.castSucc) htime x).1
 
@@ -109,5 +115,5 @@ theorem eventCount_le_of_output_scalar_upper_bound
   exact H.eventCount_le_of_scalar_upper_bound records ha₀ hfixed hlower hT
     (fun i => hreset i.castSucc)
 
-end ObservedHistory
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end RicciFlow.EventData.ObservedHistory
+end DifferentialGeometry

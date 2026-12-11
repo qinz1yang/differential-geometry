@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.OrientationTransport
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+module
+
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import DifferentialGeometry.Topology.Manifold.OrientationLinearVariation
+public import DifferentialGeometry.Topology.Manifold.OrientationTransport
+
+public section
 
 set_option autoImplicit false
 noncomputable section

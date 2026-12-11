@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Coorientation
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Coorientation
+
+@[expose] public section
 
 open Set Function Topology Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 
@@ -36,7 +40,7 @@ theorem exists_smooth_inwardField [T2Space M] [SigmaCompactSpace M]
       IsCompact (tsupport V) ∧
       ∀ y : BoundaryManifold (𝓡∂ n) M,
         0 < (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin n)) (V y) ∧
-          V y ∉ (boundaryInclusionMfderiv y).range := by
+          V y ∉ (DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv y).range := by
   classical
   let _ : LocallyCompactSpace (EuclideanHalfSpace n) := (𝓡∂ n).locallyCompactSpace
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace (EuclideanHalfSpace n) M

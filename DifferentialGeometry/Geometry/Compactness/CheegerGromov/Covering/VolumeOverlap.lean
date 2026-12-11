@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeComparison
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Basic
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -12,16 +15,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering
 
-open Bundle Manifold
-open scoped Manifold ContDiff Topology Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 
-open DifferentialGeometry.Integral.Measure
+open _root_.Bundle _root_.Manifold
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Segment
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -38,18 +40,18 @@ omit [NeZero (Module.finrank ℝ E)]
   [T2Space (TangentBundle I M)] in
 theorem riemannOp_dim1_zero (h1 : Module.finrank ℝ E = 1)
     (g : SmoothRiemannianMetric I M) (x : M) (u v w : TangentSpace I x) :
-    riemannOp (LeviCivita (I := I) g) x u v w = 0 := by
+    riemannOp (leviCivitaConnection (I := I) g) x u v w = 0 := by
   have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   have hfr : Module.finrank ℝ (TangentSpace I x) = 1 := h1
   have : Nontrivial (TangentSpace I x) :=
     Module.nontrivial_of_finrank_pos (by rw [hfr]; exact one_pos)
   obtain ⟨e, he⟩ := exists_ne (0 : TangentSpace I x)
-  have hspan := (finrank_eq_one_iff_of_nonzero' e he).mp hfr
+  have hspan := (finrank_eq_one_iff_of_ne_zero' e he).mp hfr
   obtain ⟨a, ha⟩ := hspan u
   obtain ⟨b, hb⟩ := hspan v
-  have hee : riemannOp (LeviCivita (I := I) g) x e e w = 0 := by
-    have hsw := riemannOp_swap (LeviCivita (I := I) g) x e e w
-    have h2 : (2 : ℝ) • riemannOp (LeviCivita (I := I) g) x e e w = 0 := by
+  have hee : riemannOp (leviCivitaConnection (I := I) g) x e e w = 0 := by
+    have hsw := riemannOp_swap (leviCivitaConnection (I := I) g) x e e w
+    have h2 : (2 : ℝ) • riemannOp (leviCivitaConnection (I := I) g) x e e w = 0 := by
       rw [two_smul]
       nth_rewrite 2 [hsw]
       exact add_neg_cancel _
@@ -70,19 +72,19 @@ theorem ricci_dim1_bddBelow (h1 : Module.finrank ℝ E = 1)
     rw [ricciTensor_apply_basisSum]
     refine Finset.sum_eq_zero ?_
     intro i _
-    rw [riemannOp_dim1_zero h1 g x ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis x) i) v v,
+    rw [riemannOp_dim1_zero h1 g x ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis x) i) v v,
       map_zero, Finsupp.zero_apply]
   rw [hzero]
 
 end Dim1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def volInputOfBg
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (bg : SeqBoundedGeometry (I := I) X)
-    (hd : InjectivityRadiusDecay (I := I) X) (hreal : hd.RealizesDistance)
-    (hcpl : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (bg : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (hreal : hd.RealizesDistance)
+    (hcpl : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -115,7 +117,7 @@ def volInputOfBg
   have : IsRiemannianManifold I (X.obj k).M := ⟨fun _ _ => rfl⟩
   let : ConnectedSpace (X.obj k).M := hconn k
   have : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (X.obj k) (hcpl.complete k)
+    CheegerGromov.Pointed.MetricComplete.complete (X.obj k) (hcpl.complete k)
   have hRic : RicciBoundedBelow (I := I) (X.obj k).metric
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2)) := by
     by_cases hn1 : Module.finrank ℝ E = 1
@@ -130,8 +132,8 @@ def volInputOfBg
       have hsrc : RicciBoundedBelow (I := I) (X.obj k).metric
           (-((Module.finrank ℝ E : ℝ) ^ 2 * bg.C 0)) :=
         ricciLower_of_rm (I := I) (X.obj k).metric
-          (by simpa [Geometry.Riemannian.VolumeComparison.Rm04GlobalBound]
-            using rm04Bound_of_seq (I := I) bg k)
+          (by simpa [Comparison.Volume.Ball.Rm04GlobalBound]
+            using CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) bg k)
       have hq2 : q ^ 2 = (Module.finrank ℝ E : ℝ) ^ 2 * bg.C 0 := by
         rw [hq_def, mul_pow, Real.sq_sqrt hC0]
       intro x v
@@ -177,10 +179,10 @@ def volInputOfBg
     centers hsep' z J hJz'
 
 def packInputOfBg
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (bg : SeqBoundedGeometry (I := I) X)
-    (hd : InjectivityRadiusDecay (I := I) X) (hreal : hd.RealizesDistance)
-    (hcpl : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (bg : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (hreal : hd.RealizesDistance)
+    (hcpl : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -233,5 +235,5 @@ def packInputOfBg
       subst J
       simp only [Finset.card_empty, hr, ↓reduceDIte, le_refl]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering

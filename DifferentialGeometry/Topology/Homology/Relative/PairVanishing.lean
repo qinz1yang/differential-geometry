@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Naturality
-import DifferentialGeometry.Topology.Morse.Strip.Defs
+module
+
+public import DifferentialGeometry.Topology.Homology.Naturality
+public import DifferentialGeometry.Topology.Morse.Strip.Defs
+
+@[expose] public section
 
 open CategoryTheory Limits
 open scoped ContinuousMap
@@ -10,12 +14,12 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open SingularPair
+open DifferentialGeometry.Topology.Homology
 
 def relHomologyVanishes (X : Type u) [TopologicalSpace X] (A : Set X) : Prop :=
   ∀ n, IsZero (relativeHomology integerCoefficients (TopCat.of X) A n)
 
-theorem relHomologyVanishes.congr {X : Type u} [TopologicalSpace X] {B B' A A' : Set X}
+protected theorem relHomologyVanishes.congr {X : Type u} [TopologicalSpace X] {B B' A A' : Set X}
     (hB : B = B') (hA : A = A') (h : relHomologyVanishes B (Subtype.val ⁻¹' A)) :
     relHomologyVanishes B' (Subtype.val ⁻¹' A') := by
   subst hB hA
@@ -32,7 +36,7 @@ def homeomorphPreimageVal {X : Type u} [TopologicalSpace X] {A B : Set X} (hAB :
 
 theorem isHomotopyEquivInclusion.relHomologyVanishes {X : Type u} [TopologicalSpace X]
     {A B : Set X} (h : isHomotopyEquivInclusion A B) :
-    relHomologyVanishes B (Subtype.val ⁻¹' A) := by
+    Topology.relHomologyVanishes B (Subtype.val ⁻¹' A) := by
   have hAB : A ⊆ B := h.subset
   obtain ⟨e, he⟩ := h
   let e' : (Subtype.val ⁻¹' A : Set B) ≃ₕ B := (homeomorphPreimageVal hAB).toHomotopyEquiv.trans e

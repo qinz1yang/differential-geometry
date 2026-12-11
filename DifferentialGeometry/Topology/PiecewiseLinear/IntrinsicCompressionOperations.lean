@@ -1,0 +1,85 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicPolygonFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicVertexCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicVertexTrace
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+universe u
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
+  [MetricSpace M₂] [ChartedSpace E3 M₂]
+  {U W : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {f₁ h : M₁ → M₂}
+  {η : M₁ → ℝ} {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea}
+  {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
+
+theorem exists_compression_of_vertex_circle_avoiding_split_disks
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J)
+    (hJP : J ⊆ fblBd s) (hJV : J ⊆ vertexBallImage src f₁ w)
+    (hJN : J ⊆ frontier (⋃ v, vertexBallImage src f₁ v))
+    (hJE : ∀ e : EdgeIndex 𝒦 𝒦', Disjoint J (splitDiskImage src f₁ e)) :
+    ∃ t : SimplexIndex 𝒦 3,
+      Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+        (splitDiskImage src f₁) fbl fblBd t := by
+  apply exists_compression_of_vertex_trace_circle hinv hcut hgraph.2.2.1
+    (fun t => ?_) s w hJ hJP hJV hJN hJE
+  · intro t hwt hJF hJγ
+    exact FaceBallInvariants.exists_vertex_disk_of_disjoint_face_trace hinv hcut hgraph t w hwt
+      hJ hJV hJN hJF hJγ
+  · obtain ⟨ι, hι, F, hF, hdis, hN, -⟩ :=
+      FaceBallInvariants.exists_finite_trace_circles_of_crossings hcut hgraph hinv t
+    exact ⟨ι, hι, F, hF, hdis, hN⟩
+
+theorem exists_compression_of_vertex_contained_trace
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J)
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ v, vertexBallImage src f₁ v))
+    (hJV : J ⊆ vertexBallImage src f₁ w) :
+    ∃ t : SimplexIndex 𝒦 3,
+      Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+        (splitDiskImage src f₁) fbl fblBd t := by
+  exact exists_compression_of_vertex_circle_avoiding_split_disks hinv hcut hgraph
+    s w hJ (fun x hx => (hJT hx).1) hJV (fun x hx => (hJT hx).2)
+      (hinv.disjoint_splitDiskImage_of_circle_subset_vertexBall hcut hgraph s w hJ
+        (fun x hx => (hJT hx).1) hJV (fun x hx => (hJT hx).2))
+
+theorem FaceBallInvariants.not_circle_subset_vertexBall_of_no_compression
+    (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
+      (splitDiskImage srcBd f₁) fbl fblBd)
+    (hcut : CutFrame U 𝒦 𝒦' src srcBd)
+    (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
+    (hnc : ∀ t, ¬ Compression 𝒦 𝒦' (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) fbl fblBd t)
+    (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    {J : Set M₂} (hJ : IsPolyhedralSphere (n := 3) 1 J)
+    (hJT : J ⊆ fblBd s ∩ frontier (⋃ v, vertexBallImage src f₁ v)) :
+    ¬ J ⊆ vertexBallImage src f₁ w := by
+  intro hJV
+  obtain ⟨t, ht⟩ :=
+    exists_compression_of_vertex_contained_trace hinv hcut hgraph s w hJ hJT hJV
+  exact hnc t ht
+
+end DifferentialGeometry.Topology.PiecewiseLinear

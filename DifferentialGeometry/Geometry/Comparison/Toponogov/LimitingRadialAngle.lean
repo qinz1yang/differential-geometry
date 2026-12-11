@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EuclideanSector
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-import Mathlib.Geometry.Euclidean.Triangle
-import Mathlib.Order.Filter.Prod
-import Mathlib.Topology.Order.Monotone
+module
+
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Triangle
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSector
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
+
+@[expose] public section
 
 open Filter Set Topology
 open scoped RealInnerProductSpace
@@ -52,11 +53,9 @@ theorem tendsto_sSup_positiveRectangle {L₁ L₂ : ℝ} {f : ℝ → ℝ → �
     intro s hs t ht
     exact (le_csSup hbdd ⟨s, hs, t, ht, rfl⟩).trans_lt hq
 
-
 def IsRadialFamily {X : Type*} [MetricSpace X] (E : X) {ι : Type*}
     (L : ι → ℝ) (γ : ι → ℝ → X) : Prop :=
   ∀ i s, s ∈ Ioc (0 : ℝ) (L i) → dist E (γ i s) = s
-
 
 def radialComparisonAngle {X : Type*} [MetricSpace X] {ι : Type*}
     (γ : ι → ℝ → X) (i j : ι) (s t : ℝ) : ℝ :=
@@ -73,13 +72,12 @@ theorem radialComparisonAngle_sideInequalities {X : Type*} [MetricSpace X]
     |s - t| ≤ dist (γ i s) (γ j t) ∧
       dist (γ i s) (γ j t) ≤ s + t := by
   simpa only [hrad i s hs, hrad j t ht] using
-    (metricComparisonAngle_sideInequalities (γ i s) E (γ j t))
-
+    (Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities (γ i s) E (γ j t))
 
 theorem radialComparisonAngle_mem_Icc {X : Type*} [MetricSpace X] {ι : Type*}
     (γ : ι → ℝ → X) (i j : ι) (s t : ℝ) :
     radialComparisonAngle γ i j s t ∈ Icc (0 : ℝ) Real.pi :=
-  comparisonAngle_mem_Icc _ _ _
+  Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
 
 theorem positiveRectangleValues_radial_nonempty {X : Type*} [MetricSpace X]
     {ι : Type*} {L : ι → ℝ} (γ : ι → ℝ → X) {i j : ι}
@@ -89,7 +87,6 @@ theorem positiveRectangleValues_radial_nonempty {X : Type*} [MetricSpace X]
   exact ⟨radialComparisonAngle γ i j (L i) (L j), L i, ⟨hLi, le_rfl⟩,
     L j, ⟨hLj, le_rfl⟩, rfl⟩
 
-
 theorem positiveRectangleValues_radial_bddAbove {X : Type*} [MetricSpace X]
     {ι : Type*} (L : ι → ℝ) (γ : ι → ℝ → X) (i j : ι) :
     BddAbove (positiveRectangleValues (L i) (L j)
@@ -97,7 +94,6 @@ theorem positiveRectangleValues_radial_bddAbove {X : Type*} [MetricSpace X]
   refine ⟨Real.pi, ?_⟩
   rintro z ⟨s, hs, t, ht, rfl⟩
   exact (radialComparisonAngle_mem_Icc γ i j s t).2
-
 
 theorem limitingRadialAngle_mem_Icc {X : Type*} [MetricSpace X] {ι : Type*}
     {L : ι → ℝ} (γ : ι → ℝ → X) {i j : ι}
@@ -122,7 +118,6 @@ theorem tendsto_limitingRadialAngle {X : Type*} [MetricSpace X] {ι : Type*}
   exact tendsto_sSup_positiveRectangle hLi hLj hmono
     (positiveRectangleValues_radial_bddAbove L γ i j)
 
-
 theorem limitingRadialAngle_comm {X : Type*} [MetricSpace X] {ι : Type*}
     (L : ι → ℝ) (γ : ι → ℝ → X) (i j : ι) :
     limitingRadialAngle L γ i j = limitingRadialAngle L γ j i := by
@@ -131,20 +126,10 @@ theorem limitingRadialAngle_comm {X : Type*} [MetricSpace X] {ι : Type*}
   constructor
   · rintro ⟨s, hs, t, ht, rfl⟩
     refine ⟨t, ht, s, hs, ?_⟩
-    simp only [radialComparisonAngle, comparisonAngle_comm, dist_comm]
+    simp only [radialComparisonAngle, Geometry.Comparison.Toponogov.comparisonAngle_comm, dist_comm]
   · rintro ⟨t, ht, s, hs, rfl⟩
     refine ⟨s, hs, t, ht, ?_⟩
-    simp only [radialComparisonAngle, comparisonAngle_comm, dist_comm]
-
-private theorem euclideanPlane_cosineLaw (O X Y : EuclideanPlane) :
-    dist X Y ^ 2 = dist O X ^ 2 + dist O Y ^ 2 -
-      2 * dist O X * dist O Y *
-        Real.cos (InnerProductGeometry.angle (X - O) (Y - O)) := by
-  have h :=
-    InnerProductGeometry.norm_sub_sq_eq_norm_sq_add_norm_sq_sub_two_mul_norm_mul_norm_mul_cos_angle
-      (X - O) (Y - O)
-  rw [show X - O - (Y - O) = X - Y by abel] at h
-  simpa only [pow_two, dist_eq_norm, norm_sub_rev] using h
+    simp only [radialComparisonAngle, Geometry.Comparison.Toponogov.comparisonAngle_comm, dist_comm]
 
 private theorem limitingRadialAngle_triangle_fin3 {X : Type*} [MetricSpace X]
     (E : X) (L : Fin 3 → ℝ) (γ : Fin 3 → ℝ → X)
@@ -164,7 +149,7 @@ private theorem limitingRadialAngle_triangle_fin3 {X : Type*} [MetricSpace X]
   · have hsum : A + B < Real.pi := lt_of_not_ge hlarge
     obtain ⟨O, X₀, Y, Z₀, hOX, hOZ, hOYpos, hOYle, hYseg,
         hangleA, hangleB⟩ :=
-      exists_euclideanSector_interpolation hA.1 hB.1 hsum
+      Analysis.InnerProductSpace.exists_euclideanSector_interpolation hA.1 hB.1 hsum
     have hne02 := positiveRectangleValues_radial_nonempty γ (hL 0) (hL 2)
     apply csSup_le hne02
     rintro z ⟨s, hs, t, ht, rfl⟩
@@ -204,9 +189,21 @@ private theorem limitingRadialAngle_triangle_fin3 {X : Type*} [MetricSpace X]
             2 * (ρ * dist O Y) * ρ * Real.cos B := by
       exact sq_le_cos_of_comparisonAngle_le hρYpos hρpos hsides12.1 hsides12.2
         hB.2 hΘ12
-    have hmodelXY := euclideanPlane_cosineLaw O X₀ Y
+    have hmodelXY :
+      dist X₀ Y ^ 2 = dist O X₀ ^ 2 + dist O Y ^ 2 -
+        2 * dist O X₀ * dist O Y *
+          Real.cos (InnerProductGeometry.angle (X₀ - O) (Y - O)) := by
+      simpa only [pow_two, dist_comm, EuclideanGeometry.angle, vsub_eq_sub] using
+      (EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle
+        X₀ O Y)
     rw [hOX, hangleA] at hmodelXY
-    have hmodelYZ := euclideanPlane_cosineLaw O Y Z₀
+    have hmodelYZ :
+      dist Y Z₀ ^ 2 = dist O Y ^ 2 + dist O Z₀ ^ 2 -
+        2 * dist O Y * dist O Z₀ *
+          Real.cos (InnerProductGeometry.angle (Y - O) (Z₀ - O)) := by
+      simpa only [pow_two, dist_comm, EuclideanGeometry.angle, vsub_eq_sub] using
+      (EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle
+        Y O Z₀)
     rw [hOZ, hangleB] at hmodelYZ
     have hscaledXY :
         (ρ * dist X₀ Y) ^ 2 =
@@ -238,7 +235,13 @@ private theorem limitingRadialAngle_triangle_fin3 {X : Type*} [MetricSpace X]
     let C : ℝ := InnerProductGeometry.angle (X₀ - O) (Z₀ - O)
     have hC0 : 0 ≤ C := InnerProductGeometry.angle_nonneg _ _
     have hCpi : C ≤ Real.pi := InnerProductGeometry.angle_le_pi _ _
-    have hmodelXZ := euclideanPlane_cosineLaw O X₀ Z₀
+    have hmodelXZ :
+        dist X₀ Z₀ ^ 2 = dist O X₀ ^ 2 + dist O Z₀ ^ 2 -
+          2 * dist O X₀ * dist O Z₀ *
+            Real.cos (InnerProductGeometry.angle (X₀ - O) (Z₀ - O)) := by
+      simpa only [pow_two, dist_comm, EuclideanGeometry.angle, vsub_eq_sub] using
+        (EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle
+          X₀ O Z₀)
     rw [hOX, hOZ] at hmodelXZ
     have hscaledXZ :
         (ρ * dist X₀ Z₀) ^ 2 =

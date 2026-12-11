@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+module
 
-/-! A weighted image-volume bound for maps which are locally Lipschitz on an open set. -/
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+
+public section
 
 open Filter Set
 open scoped ENNReal
@@ -12,8 +14,6 @@ namespace MeasureTheory
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The Jacobian bounds the weighted measure of an image without an injectivity assumption.
-Local Lipschitz regularity is needed only on the given open neighborhood of the source set. -/
 theorem image_lintegral_le_of_locallyLipschitzOn
     (μ : Measure E) [μ.IsAddHaarMeasure] {f : E → E} {U S : Set E}
     (hU : IsOpen U) (hS : MeasurableSet S) (hSU : S ⊆ U)
@@ -29,7 +29,6 @@ theorem image_lintegral_le_of_locallyLipschitzOn
   have hT : MeasurableSet T := hS.inter (measurableSet_of_differentiableAt ℝ f)
   have hTS : T =ᵐ[μ] S := by
     filter_upwards [hd] with x hx
-    apply propext
     exact ⟨fun hxT => hxT.1, fun hxS => ⟨hxS, hx (hSU hxS)⟩⟩
   have hnull : μ (S \ T) = 0 := by
     rw [measure_eq_zero_iff_ae_notMem]
@@ -44,7 +43,6 @@ theorem image_lintegral_le_of_locallyLipschitzOn
         rintro x ⟨⟨y, hy, rfl⟩, hxT⟩
         exact ⟨y, ⟨hy, fun hyT => hxT ⟨y, hyT, rfl⟩⟩, rfl⟩) hnullImage
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp he] with x hx
-    apply propext
     exact ⟨fun ⟨y, hy, hxy⟩ => ⟨y, hy.1, hxy⟩,
       fun hxS => not_not.mp (fun hxT => hx ⟨hxS, hxT⟩)⟩
   rw [← setLIntegral_congr himage, ← setLIntegral_congr hTS]

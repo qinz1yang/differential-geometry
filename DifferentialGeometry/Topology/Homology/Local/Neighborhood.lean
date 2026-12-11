@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Relative.Excision
-import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
+public import DifferentialGeometry.Topology.Homology.Relative.Excision
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +19,6 @@ theorem puncturedNeighborhood_mapsTo :
   change y ≠ ⟨x, hx⟩ at hy
   change y.val ≠ x
   exact fun he => hy (Subtype.ext he)
-
 
 def puncturedNeighborhoodChainMap :
     relativeChainComplex (TopCat.of U) ({(⟨x, hx⟩ : U)}ᶜ : Set U) R ⟶
@@ -69,19 +72,19 @@ section Field
 variable (k : Type u) [Field k]
 
 theorem finiteHomologyType_puncturedNeighborhood_iff [T1Space X] (hU : IsOpen U) :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
         (relativeChainComplex (TopCat.of U) ({(⟨x, hx⟩ : U)}ᶜ : Set U) (ModuleCat.of k k)) ↔
-      DifferentialGeometry.HomologicalComplex.finiteHomologyType
+      DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
         (relativeChainComplex X ({x}ᶜ : Set X) (ModuleCat.of k k)) := by
   let :=  quasiIso_puncturedNeighborhoodChainMap X U x hx (ModuleCat.of k k) hU
-  exact DifferentialGeometry.HomologicalComplex.finiteHomologyType_iff_of_quasiIso
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType_iff_of_quasiIso
     (puncturedNeighborhoodChainMap X U x hx (ModuleCat.of k k))
 
 theorem relativeEulerChar_puncturedNeighborhood [T1Space X] (hU : IsOpen U) :
     relativeEulerChar (TopCat.of U) ({(⟨x, hx⟩ : U)}ᶜ : Set U) k =
       relativeEulerChar X ({x}ᶜ : Set X) k := by
   let :=  quasiIso_puncturedNeighborhoodChainMap X U x hx (ModuleCat.of k k) hU
-  exact DifferentialGeometry.HomologicalComplex.homologyEulerChar_eq_of_quasiIso
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.homologyEulerChar_eq_of_quasiIso
     (puncturedNeighborhoodChainMap X U x hx (ModuleCat.of k k))
 
 end Field

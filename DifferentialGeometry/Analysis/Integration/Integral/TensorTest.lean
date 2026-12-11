@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+
+public section
 
 noncomputable section
 open MeasureTheory Set
@@ -15,13 +19,6 @@ private theorem tsupport_tensor_mul_subset {E F : Type*} [TopologicalSpace E] [T
     simp only [Function.mem_support, ne_eq, mul_eq_zero, not_or] at hp
     exact ⟨subset_tsupport τ hp.1, subset_tsupport ψ hp.2⟩
   · exact (isClosed_tsupport τ).prod (isClosed_tsupport ψ)
-
-private theorem hasCompactSupport_tensor_mul {E F : Type*} [TopologicalSpace E] [TopologicalSpace F]
-    {τ : E → ℝ} {ψ : F → ℝ}
-    (hτ : HasCompactSupport τ) (hψ : HasCompactSupport ψ) :
-    HasCompactSupport (fun p : E × F => τ p.1 * ψ p.2) :=
-  (hτ.isCompact.prod hψ.isCompact).of_isClosed_subset (isClosed_tsupport _)
-    tsupport_tensor_mul_subset
 
 private theorem exists_contDiff_cutoff_eq_one
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -124,7 +121,9 @@ theorem sum_integral_mul_fderiv_eq_zero_of_nonneg_and_tensor_test
     exists_contDiff_tensor_majorant hJ hΩ hφ.continuous hc hs
   let η : E × F → ℝ := fun z => f z.1 * g z.2
   have hη : ContDiff ℝ (⊤ : ℕ∞) η := (hf.comp contDiff_fst).mul (hg.comp contDiff_snd)
-  have hηc : HasCompactSupport η := hasCompactSupport_tensor_mul hfc hgc
+  have hηc : HasCompactSupport η :=
+    (hfc.isCompact.prod hgc.isCompact).of_isClosed_subset (isClosed_tsupport _)
+      tsupport_tensor_mul_subset
   have hηs : tsupport η ⊆ J ×ˢ Ω := tsupport_tensor_mul_subset.trans (Set.prod_mono hfs hgs)
   have hzero := htensor f g hf hfc hfs hf0 hg hgc hgs hg0
   have hminus := sum_integral_mul_fderiv_le_of_nonneg_test (hJ.prod hΩ) hb v hpos

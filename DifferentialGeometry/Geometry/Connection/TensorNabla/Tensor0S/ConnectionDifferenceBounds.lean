@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
+public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Connection
+
+namespace DifferentialGeometry.Geometry.Connection
+
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -29,7 +30,7 @@ variable {s : ℕ}
 
 omit [SigmaCompactSpace M] in
 theorem lapDiffFlux_eval (g₁ g₂ : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) (v : TangentSpace I x) (slots : Fin s -> TangentSpace I x) :
     lapDiffFlux (I := I) g₁ g₂ T x (Fin.cons v slots) =
@@ -44,9 +45,9 @@ theorem lapDiffFlux_eval (g₁ g₂ : SmoothRiemannianMetric I M)
   have _ : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   obtain ⟨Xf, hXsm, hXv⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorField_eq (I := I) x v
+    DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) x v
   choose Vf hVsm hVv using fun a : Fin s =>
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorField_eq (I := I) x (slots a)
+    DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) x (slots a)
   set X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     ContMDiffSection.mk Xf hXsm with hX
   set V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
@@ -55,29 +56,29 @@ theorem lapDiffFlux_eval (g₁ g₂ : SmoothRiemannianMetric I M)
   have hVx : ∀ a, V a x = slots a := by
     intro a; rw [hV]; simpa using hVv a
   have hslots : (fun a : Fin s => V a x) = slots := by funext a; exact hVx a
-  have key := nabla0SFun_sub_cov (I := I) (metricCov (I := I) g₁) (metricCov (I := I) g₂)
+  have key := TensorNabla.Iterated.nabla0SFun_sub_cov (I := I) (metricCov (I := I) g₁) (metricCov (I := I) g₂)
     X V T x
   have hsplit :
-      ((nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+      ((TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
             (metricCov (I := I) g₁) X T x) -
-          nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+          TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
             (metricCov (I := I) g₂) X T x) (fun a : Fin s => V a x) =
-        (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+        (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
             (metricCov (I := I) g₁) X T x) (fun a : Fin s => V a x) -
-          (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+          (TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
             (metricCov (I := I) g₂) X T x) (fun a : Fin s => V a x) :=
-    Tensor0SSpace.sub_apply (I := I) s x _ _ _
+    TensorField.Tensor0SSpace.sub_apply (I := I) s x _ _ _
   rw [hsplit] at key
   simp only [hXx, hVx] at key
   have hflux :
       lapDiffFlux (I := I) g₁ g₂ T x (Fin.cons (X x) (fun a : Fin s => V a x)) =
-        totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+        TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
             (metricCov (I := I) g₁) T x (Fin.cons (X x) (fun a : Fin s => V a x)) -
-          totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
+          TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
             (metricCov (I := I) g₂) T x (Fin.cons (X x) (fun a : Fin s => V a x)) := by
     rw [lapDiffFlux_apply]
-    exact Tensor0SSpace.sub_apply (I := I) (s + 1) x _ _ _
-  rw [totalNabla0SFun_apply_section, totalNabla0SFun_apply_section] at hflux
+    exact TensorField.Tensor0SSpace.sub_apply (I := I) (s + 1) x _ _ _
+  rw [TensorNabla.Iterated.totalNabla0SFun_apply_section, TensorNabla.Iterated.totalNabla0SFun_apply_section] at hflux
   rw [hXx, hslots] at hflux
   rw [hflux, key]
 
@@ -92,18 +93,18 @@ theorem connectionDifferenceVec_le (g₁ g₂ : SmoothRiemannianMetric I M) (x :
   classical
   set w : TangentSpace I x :=
     CovariantDerivative.difference (metricCov (I := I) g₁) (metricCov (I := I) g₂) x Y X with hw
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₁ x
   set v : Fin 3 -> TangentSpace I x := ![X, Y, w] with hv
   have h0 : v 0 = X := by simp [hv]
   have h1 : v 1 = Y := by simp [hv]
   have h2 : v 2 = w := by simp [hv]
   have hvalEval :
-      Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x) v =
+      TensorField.Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x) v =
         g₁.inner x w w := by
     rw [connectionDifferenceLowAt_apply, h0, h1, h2, ← hw]
   have hval : connectionDifferenceLowAt (I := I) g₁ g₂ x v = g₁.inner x w w :=
-    (Tensor0SSpace.eval_eq (connectionDifferenceLowAt (I := I) g₁ g₂ x) v).symm.trans hvalEval
-  have habs := abs_apply_le_sqrt_normSq0S (I := I) g₁ x 3 basis hON
+    (TensorField.Tensor0SSpace.eval_eq (connectionDifferenceLowAt (I := I) g₁ g₂ x) v).symm.trans hvalEval
+  have habs := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) g₁ x 3 basis hON
     (connectionDifferenceLowAt (I := I) g₁ g₂ x) v
   rw [← connectionDifferenceSq_def] at habs
   have hprod :
@@ -136,15 +137,15 @@ theorem connectionDifferenceVec_le (g₁ g₂ : SmoothRiemannianMetric I M) (x :
 
 omit [SigmaCompactSpace M] in
 theorem fluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x : M) :
     normSq0S (I := I) g₁ x (s + 1) (lapDiffFlux (I := I) g₁ g₂ T x) ≤
       (s : Real) ^ 2 * (Module.finrank Real E : Real) ^ (s + 1) *
         connectionDifferenceSq (I := I) g₁ g₂ x * normSq0S (I := I) g₁ x s (T x) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g₁ x
+  have hinv := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
   have hbnorm : ∀ i, Real.sqrt (g₁.inner x (basis i) (basis i)) = 1 := by
     intro i; rw [hON i i]; simp
   set NA := Real.sqrt (connectionDifferenceSq (I := I) g₁ g₂ x) with hNA
@@ -154,9 +155,9 @@ theorem fluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
   set B : Real := (s : Real) * NA * NT with hB
   have hBnn : 0 ≤ B := by rw [hB]; positivity
   have hcomp : ∀ φ : Fin (s + 1) -> Fin (Module.finrank Real (TangentSpace I x)),
-      |component0S (I := I) basis (lapDiffFlux (I := I) g₁ g₂ T x) φ| ≤ B := by
+      |TensorField.Coordinates.component0S (I := I) basis (lapDiffFlux (I := I) g₁ g₂ T x) φ| ≤ B := by
     intro φ
-    rw [component0S_apply]
+    rw [TensorField.Coordinates.component0S_apply]
     have hcons : (fun a : Fin (s + 1) => basis (φ a)) =
         Fin.cons (basis (φ 0)) (fun a : Fin s => basis (φ a.succ)) := by
       funext a
@@ -177,7 +178,7 @@ theorem fluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
         have h := connectionDifferenceVec_le (I := I) g₁ g₂ x (basis (φ 0)) (basis (φ a.succ))
         rw [hbnorm (φ 0), hbnorm (φ a.succ), mul_one, mul_one, ← hNA, ← hwa] at h
         exact h
-      have hcs := abs_apply_le_sqrt_normSq0S (I := I) g₁ x s basis hON (T x)
+      have hcs := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) g₁ x s basis hON (T x)
         (Function.update (fun a' : Fin s => basis (φ a'.succ)) a wa)
       have hprod :
           (∏ b : Fin s, Real.sqrt (g₁.inner x
@@ -200,7 +201,7 @@ theorem fluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
       _ = B := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, hB]
           simp [nsmul_eq_mul]; ring
-  have hcard := normSq0S_le_card_of_component_bound (I := I) g₁ x (s + 1) basis hinv
+  have hcard := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.normSq0S_le_card_of_component_bound (I := I) g₁ x (s + 1) basis hinv
     (lapDiffFlux (I := I) g₁ g₂ T x) B hBnn hcomp
   have hcard_eq :
       (Fintype.card (Fin (s + 1) -> Fin (Module.finrank Real (TangentSpace I x))) : Real)
@@ -220,5 +221,4 @@ theorem fluxNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M)
 
 end Flux
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Connection

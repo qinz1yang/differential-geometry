@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Composition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
-import DifferentialGeometry.Analysis.Integration.Lp.Compact
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+public import DifferentialGeometry.Analysis.Integration.Lp.Compact
+public import DifferentialGeometry.Analysis.Integration.Lp.Composition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+
+public section
 
 noncomputable section
 
@@ -140,14 +143,14 @@ theorem weakGrad_fixed_by_fderiv_retraction_on_ball
       =ᵐ[volume.restrict (Metric.ball c a)]
         (fun x => WithLp.toLp 2 (fun i => (hf i).weakGrad x j)) := by
   obtain ⟨R, hR, hRc, hfixR, hDR, C, _, hC⟩ :=
-    exists_contDiff_extension_eq_fixed_on_compact hK hU hKU r hr hfix
+    Calculus.SmoothExtension.exists_contDiff_extension_eq_fixed_on_compact hK hU hKU r hr hfix
   let S := Metric.closedBall c a
   let B := Metric.ball c a
   have hBΩ : B ⊆ Ω := Metric.ball_subset_closedBall.trans hball
   let hb (i : ι) := (hf i).restrict Metric.isOpen_ball hBΩ
   have hfm : MemLp f 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hf i).memLp
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hfm).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hfm).locallyIntegrable (by norm_num)
   let ε (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
   have hε (n : ℕ) : 0 < ε n := by dsimp [ε]; positivity
   have hε0 : Tendsto ε atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat

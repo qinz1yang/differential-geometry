@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
-import Mathlib.Analysis.Convex.GaugeRescale
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import DifferentialGeometry.External.Schoenflies.JordanSchoenflies
+
+public section
 
 noncomputable section
 open Set Metric Topology

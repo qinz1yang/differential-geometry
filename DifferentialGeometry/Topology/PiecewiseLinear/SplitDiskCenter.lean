@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+
+public section
 
 open Set
 
@@ -33,7 +38,7 @@ theorem IsTube.exists_centered_splitDisk_parametrization
     have hcfr : e.centroid ℝ id ∈ frontier N :=
       ((ht.splitProper e he hcard).symm.subset hcbd).2
     exact disjoint_left.mp disjoint_interior_frontier hcN hcfr
-  have hcopen : e.centroid ℝ id ∈ r '' openSimplex (stdVertices 1) := by
+  have hcopen : e.centroid ℝ id ∈ r '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hr.image_openSimplex_stdVertices, ← hrbd]
     exact ⟨hcD.1, hcnot⟩
   obtain ⟨f, hf, hfc⟩ := hr.exists_stdCenter_eq_of_mem_image_openSimplex hcopen

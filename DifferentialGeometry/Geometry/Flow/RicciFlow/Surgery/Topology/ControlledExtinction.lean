@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareControl
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareControl
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,7 +11,7 @@ open Manifold
 open DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -48,4 +52,4 @@ theorem controlled_extinct_trace :
 
 end PoincareControlledExtinction
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

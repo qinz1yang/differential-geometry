@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.HarmonicMap.HopfDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressCoordinates
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticResidual
-import DifferentialGeometry.Analysis.Complex.HolomorphicMoments
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Attainment
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryRecovery
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RecoveryStationarity
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.HopfDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Attainment
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RecoveryStationarity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
+public import DifferentialGeometry.Analysis.Complex.RadialMoments
+
+public section
 
 section
 
@@ -81,7 +82,6 @@ noncomputable section
 
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
@@ -99,8 +99,8 @@ theorem norm_hopfDifferentialCoefficient_le_diskMapEnergyDensity
   have hc := hp.abs_apply_le_mul_self_add_inv_mul_self (1 : ℂ) Complex.I
     (show (0 : ℝ) < 1 by norm_num)
   simp only [one_mul, inv_one] at hc
-  have ha := metric_inner_self_nonneg g (U z) (diskMapPartial U z 1)
-  have hb := metric_inner_self_nonneg g (U z) (diskMapPartial U z Complex.I)
+  have ha := DifferentialGeometry.metric_inner_self_nonneg g (U z) (diskMapPartial U z 1)
+  have hb := DifferentialGeometry.metric_inner_self_nonneg g (U z) (diskMapPartial U z Complex.I)
   change 0 ≤ Q 1 1 at ha
   change 0 ≤ Q Complex.I Complex.I at hb
   change |Q 1 Complex.I| ≤ (Q 1 1 + Q Complex.I Complex.I) / 2 at hc
@@ -155,7 +155,7 @@ theorem radialDiskEnergyFirstVariation_eq_re_hopf_integral
           (hopfDifferentialCoefficient g (diskExtension u) z *
             (Complex.exp ((Complex.arg z : ℂ) * Complex.I)) ^ 2).re := by
   unfold radialDiskEnergyFirstVariation
-  rw [← restrict_ball_eq_restrict_closedBall_complex (1 : ℝ), ← integral_const_mul]
+  rw [← Integration.Measure.restrict_ball_eq_restrict_closedBall_complex (1 : ℝ), ← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [ae_restrict_of_ae (Measure.ae_ne volume (0 : ℂ))] with z hz
   have he : (radialDirection z : ℂ) = Complex.exp ((Complex.arg z : ℂ) * Complex.I) := by
@@ -180,7 +180,6 @@ noncomputable section
 
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Geometry
@@ -200,7 +199,7 @@ theorem diskMapConformalAt_of_holomorphic_hopf_of_radial_variations
     ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g (diskExtension q) z := by
   have hi := integrableOn_hopfDifferentialCoefficient_of_differentiableOn g
     Metric.isOpen_ball.measurableSet hhol henergy
-  have hzero := eq_zero_on_unit_disk_of_holomorphic_radial_variations hhol hi (fun ψ hψ hLip hper => by
+  have hzero := Complex.eq_zero_on_unit_disk_of_holomorphic_radial_variations hhol hi (fun ψ hψ hLip hper => by
     have h := hstationary ψ hψ hLip hper
     rw [radialDiskEnergyFirstVariation_eq_re_hopf_integral] at h
     linarith)
@@ -262,7 +261,7 @@ theorem diskMapConformalAt_of_minimizing_sequence
     (hq : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       diskExtension q z = r (v (Complex.orthonormalBasisOneI.repr z)))
     {KΓ : ℝ≥0} (hΓ : LipschitzWith KΓ (fun t : ℝ => Φ (γ (t : loopCircle))))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ)
@@ -335,7 +334,7 @@ theorem diskMapConformalAt_of_harmonic_energy_minimizer
     (hharm : ∀ z ∈ Metric.ball (0 : ℂ) 1, diskMapTension g (diskExtension q) z = 0)
     (hE : IntegrableOn (diskMapEnergyDensity g (diskExtension q))
       (Metric.closedBall (0 : ℂ) 1))
-    (τ : C(loopCircle, loopCircle)) (hτ : IsWeaklyMonotoneOnce τ)
+    (τ : C(loopCircle, loopCircle)) (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (hτ0 : τ 0 = 0) (hτ1 : τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle))
     (hτ2 : τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle))
     (htrace : diskTrace q = γ.comp τ)
@@ -345,7 +344,7 @@ theorem diskMapConformalAt_of_harmonic_energy_minimizer
     ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g (diskExtension q) z := by
   have hhol := differentiableOn_hopfDifferentialCoefficient g Metric.isOpen_ball hq hharm
   obtain ⟨qn, τn, a, hqn, _, _, ha, halim, hcore, _, henergy, _⟩ :=
-    exists_weakly_monotone_disks_tendsto_energy_of_contMDiffOn
+    DifferentialGeometry.Geometry.exists_weakly_monotone_disk_approximation
       g γ hγ q (hq.of_le (by simp)) hE τ hτ hτ0 hτ1 hτ2 htrace
   apply diskMapConformalAt_of_holomorphic_hopf_of_radial_variations g q hhol
     (hE.mono_set Metric.ball_subset_closedBall)

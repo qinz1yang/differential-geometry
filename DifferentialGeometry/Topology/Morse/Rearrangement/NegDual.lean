@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+module
+
+public import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+
+public section
 
 namespace DifferentialGeometry.Topology
 
 open scoped Manifold ContDiff _root_.Topology
 open Set
 
-namespace NegDual
+namespace Morse.Rearrangement
 
 section Sets
 
@@ -70,7 +74,7 @@ theorem chartHessianAt_neg (g : E → ℝ) (x : E) :
     DifferentialGeometry.Topology.Morse.chartHessianAt (fun y => -g y) x = -DifferentialGeometry.Topology.Morse.chartHessianAt g x := by
   have h1 : fderiv ℝ (fun y => -g y) = fun y => -fderiv ℝ g y := funext fun _ => fderiv_fun_neg
   ext v
-  rw [neg_apply, MonotoneShift.chartHessianAt_apply, MonotoneShift.chartHessianAt_apply, h1,
+  rw [neg_apply, Rearrangement.chartHessianAt_apply, Rearrangement.chartHessianAt_apply, h1,
     fderiv_fun_neg]
   simp
 
@@ -168,11 +172,11 @@ theorem morseIndex_neg_lt_iff (hp : DifferentialGeometry.Topology.Morse.IsNondeg
 
 end Index
 
-end NegDual
+end Morse.Rearrangement
 
 section Structures
 
-open NegDual
+open DifferentialGeometry.Topology.Morse.Rearrangement
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]

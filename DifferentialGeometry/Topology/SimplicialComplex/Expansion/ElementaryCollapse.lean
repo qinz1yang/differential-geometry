@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
-import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Expansion
 
 open Set _root_.Topology
 
@@ -56,7 +59,7 @@ theorem subset (h : FiniteSimplexExpansion A C) : A ⊆ C := by
   | refl => exact subset_rfl
   | snoc _ _ ih => exact ih.trans subset_union_left
 
-theorem trans (h₁ : FiniteSimplexExpansion A C) (h₂ : FiniteSimplexExpansion C D) :
+protected theorem trans (h₁ : FiniteSimplexExpansion A C) (h₂ : FiniteSimplexExpansion C D) :
     FiniteSimplexExpansion A D := by
   induction h₂ with
   | refl => exact h₁
@@ -92,7 +95,7 @@ theorem forget (h : FiniteSimplexExpansionIn K A C) : FiniteSimplexExpansion A C
 
 theorem subset (h : FiniteSimplexExpansionIn K A C) : A ⊆ C := h.forget.subset
 
-theorem trans (h₁ : FiniteSimplexExpansionIn K A C) (h₂ : FiniteSimplexExpansionIn K C D) :
+protected theorem trans (h₁ : FiniteSimplexExpansionIn K A C) (h₂ : FiniteSimplexExpansionIn K C D) :
     FiniteSimplexExpansionIn K A D := by
   induction h₂ with
   | refl => exact h₁
@@ -112,7 +115,7 @@ namespace ProperSimplexRoof
 
 variable {V B : Finset E} (h : ProperSimplexRoof V B)
 
-noncomputable def split : SimplexSplit V where
+noncomputable def split : Engulfing.SimplexSplit V where
   left := Finset.univ.filter (fun i : V => i.val ∉ B)
   left_nonempty := by
     obtain ⟨i, hi⟩ := h.complement_nonempty
@@ -122,12 +125,12 @@ noncomputable def split : SimplexSplit V where
     exact ⟨⟨i, h.subset hi⟩, by simpa using hi⟩
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
-@[simp] theorem mem_split_right (i : V) : i ∈ h.split.right ↔ i.val ∈ B := by
-  simp [split, SimplexSplit.right]
+theorem mem_split_right (i : V) : i ∈ h.split.right ↔ i.val ∈ B := by
+  simp [split, Engulfing.SimplexSplit.right]
 
 theorem simplexFacet_subtype (i : V) :
-    simplexFacet ((↑) : V → E) i = convexHull ℝ ((V.erase i.val : Finset E) : Set E) := by
-  unfold simplexFacet
+    Engulfing.simplexFacet ((↑) : V → E) i = convexHull ℝ ((V.erase i.val : Finset E) : Set E) := by
+  unfold Engulfing.simplexFacet
   congr 1
   ext x
   simp only [mem_image, mem_compl_iff, mem_singleton_iff, Finset.mem_coe, Finset.mem_erase,
@@ -153,4 +156,4 @@ theorem split_lowerRoof : h.split.lowerRoof ((↑) : V → E) = simplexRoof V B 
 
 end ProperSimplexRoof
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Expansion

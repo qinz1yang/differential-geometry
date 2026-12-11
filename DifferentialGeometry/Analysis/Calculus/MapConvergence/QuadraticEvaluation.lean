@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,8 +11,8 @@ noncomputable section
 open Set
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
+
 
 universe uX uV
 
@@ -18,12 +22,6 @@ variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace Real V]
 def quadRead (B : X -> (V →L[Real] V →L[Real] Real))
     (v : X -> V) (x : X) : Real :=
   B x (v x) (v x)
-
-theorem quadRead_contDiff {B : X -> (V →L[Real] V →L[Real] Real)}
-    {v : X -> V} {n : WithTop ℕ∞}
-    (hB : ContDiff Real n B) (hv : ContDiff Real n v) :
-    ContDiff Real n (quadRead B v) := by
-  exact (hB.clm_apply hv).clm_apply hv
 
 theorem quadRead_convergence
     [FiniteDimensional Real V]
@@ -102,5 +100,4 @@ theorem quadPiBump_convergence {ι : Type*} [Fintype ι]
     hvc hvinfc f hf
 
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

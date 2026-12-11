@@ -2,20 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ExtremalPoints
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Incidence
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ExtremalPoints
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Incidence
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Displacement
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.StratumDeformation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open HyperbolicConvexity AsymptoticRays BusemannCocycle
-open OrbifoldStrata FixedLocusGeometry LorentzExtremal
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
 
 variable {n : ℕ}
 
@@ -28,7 +32,7 @@ theorem continuous_of_val {X : Type*} [TopologicalSpace X]
   have hd : Continuous (fun y => dist (f y) (f x)) := by
     change Continuous (fun y => Real.arcosh (-lorB (f y).val (f x).val))
     exact Real.continuousOn_arcosh.comp_continuous
-      ((HyperbolicGeometry.continuous_neg_lorB_right (f x).val).comp hf)
+      ((LorentzModel.continuous_neg_lorB_right (f x).val).comp hf)
       (fun y => HUpper.one_le_neg_lorB (f y) (f x))
   simpa only [dist_self] using hd.tendsto x
 
@@ -36,7 +40,7 @@ theorem continuous_rayTo_neg_start (ξ : BoundaryH n) (s : ℝ) :
     Continuous (fun x : HUpper n => rayTo x ξ (-s)) := by
   apply continuous_of_val
   have hc : Continuous (fun x : HUpper n => -lorB x.val ξ.val) :=
-    (HyperbolicGeometry.continuous_neg_lorB_right ξ.val).comp continuous_val
+    (LorentzModel.continuous_neg_lorB_right ξ.val).comp continuous_val
   have hne (x : HUpper n) : -lorB x.val ξ.val ≠ 0 :=
     (Busemann.neg_lorB_upper_boundary_pos x ξ).ne'
   have he : Continuous (fun x : HUpper n =>
@@ -60,7 +64,7 @@ theorem boundary_val_mem_locusSpan_of_fixed (hn : 1 ≤ n) (D : Subgroup (PO n 1
   obtain ⟨p, hp⟩ := hD
   have hq : rayTo p ξ 1 ∈ fixedLocus hn D := by
     intro γ
-    have he := BoundaryExtension.po_smul_rayTo hn (γ : PO n 1) p ξ 1
+    have he := LorentzModel.Boundary.po_smul_rayTo hn (γ : PO n 1) p ξ 1
     change (poMulAction hn).smul (γ : PO n 1) (rayTo p ξ 1) =
       rayTo ((poMulAction hn).smul (γ : PO n 1) p)
         ((poBoundaryMulAction hn).smul (γ : PO n 1) ξ) 1 at he
@@ -190,60 +194,12 @@ theorem not_isOpen_of_horospherical_extremal (hn : 1 ≤ n)
   exact not_isOpen_of_horospherical_exit hn Γ hΓ ε hx ξ hD
     (fun _ hs => rayTo_neg_notMem_of_extremal (locusSpan σ) hext hξ hs)
 
-theorem cosh_displacement_geodFromTo_sub_one (hn : 1 ≤ n) (g : PO n 1)
-    (p y : HUpper n) (hpy : p ≠ y)
-    (hfix : (poMulAction hn).smul g p = p) (t : ℝ) :
-    Real.cosh (dist ((poMulAction hn).smul g (geodFromTo p y hpy t))
-      (geodFromTo p y hpy t)) - 1 =
-        (Real.sinh t / Real.sinh (dist p y)) ^ 2 *
-          (Real.cosh (dist ((poMulAction hn).smul g y) y) - 1) := by
-  let := poMulAction hn
-  change g • p = p at hfix
-  let q := geodFromTo p y hpy
-  have hs : Real.sinh (dist p y) ≠ 0 := (Real.sinh_pos_iff.mpr (dist_pos.mpr hpy)).ne'
-  have hnear : Real.cosh (dist (g • q t) p) = Real.cosh t := by
-    have hd : dist (q t) p = |t| := by
-      simpa only [geodFromTo_zero, sub_zero] using dist_geodFromTo hpy t 0
-    calc
-      Real.cosh (dist (g • q t) p) = Real.cosh (dist (g • q t) (g • p)) := by rw [hfix]
-      _ = Real.cosh (dist (q t) p) := by rw [po_dist_smul hn]
-      _ = Real.cosh t := by rw [hd, Real.cosh_abs]
-  have hinvp : dist (g⁻¹ • y) p = dist p y := by
-    calc
-      dist (g⁻¹ • y) p = dist (g • (g⁻¹ • y)) (g • p) := (po_dist_smul hn g _ _).symm
-      _ = dist p y := by rw [smul_inv_smul, hfix, dist_comm]
-  have hinvy : dist (g⁻¹ • y) y = dist (g • y) y := by
-    calc
-      dist (g⁻¹ • y) y = dist (g • (g⁻¹ • y)) (g • y) := (po_dist_smul hn g _ _).symm
-      _ = dist (g • y) y := by rw [smul_inv_smul, dist_comm]
-  have hmove : dist (g • q t) y = dist (g⁻¹ • y) (q t) := by
-    calc
-      dist (g • q t) y = dist (g • q t) (g • (g⁻¹ • y)) := by rw [smul_inv_smul]
-      _ = dist (g⁻¹ • y) (q t) := by rw [po_dist_smul hn, dist_comm]
-  have hcross : Real.cosh (dist (g • q t) y) =
-      Real.cosh t * Real.cosh (dist p y) +
-        Real.sinh t * ((Real.cosh (dist (g • y) y) -
-          Real.cosh (dist p y) ^ 2) / Real.sinh (dist p y)) := by
-    rw [hmove, cosh_dist_geodFromTo hpy, hinvp, hinvy, pow_two]
-  have he := cosh_dist_geodFromTo hpy (g • q t) t
-  change Real.cosh (dist (g • q t) (q t)) =
-    Real.cosh t * Real.cosh (dist (g • q t) p) +
-      Real.sinh t * ((Real.cosh (dist (g • q t) y) -
-        Real.cosh (dist p y) * Real.cosh (dist (g • q t) p)) /
-          Real.sinh (dist p y)) at he
-  rw [hnear, hcross] at he
-  change Real.cosh (dist (g • q t) (q t)) - 1 = _
-  rw [he]
-  field_simp
-  linear_combination (Real.sinh (dist p y)) ^ 2 * Real.cosh_sq_sub_sinh_sq t -
-    (Real.sinh t) ^ 2 * Real.cosh_sq_sub_sinh_sq (dist p y)
-
 theorem displacement_le_geodFromTo (hn : 1 ≤ n) (g : PO n 1)
     (p y : HUpper n) (hpy : p ≠ y)
     (hfix : (poMulAction hn).smul g p = p) {t : ℝ} (ht : dist p y ≤ t) :
     dist ((poMulAction hn).smul g y) y ≤
       dist ((poMulAction hn).smul g (geodFromTo p y hpy t)) (geodFromTo p y hpy t) := by
-  have he := cosh_displacement_geodFromTo_sub_one hn g p y hpy hfix t
+  have he := DifferentialGeometry.Geometry.Hyperbolic.cosh_dist_smul_geodFromTo_sub_one hn g p y hpy hfix t
   have hs : 0 < Real.sinh (dist p y) := Real.sinh_pos_iff.mpr (dist_pos.mpr hpy)
   have hratio : 1 ≤ Real.sinh t / Real.sinh (dist p y) :=
     (one_le_div hs).mpr (Real.sinh_le_sinh.mpr ht)
@@ -381,7 +337,7 @@ theorem exists_axial_extremal_of_isOpen (hn : 1 ≤ n)
     (Γ : Subgroup (PO n 1)) (hΓ : IsDiscrete (SetLike.coe Γ))
     {ε : ℝ} (hε : 0 ≤ ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
+      LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
     {σ : Set (HUpper n)} (hσ : σ.Nonempty)
     (hF : (fixedStratum hn Γ ε σ).Nonempty) (hproper : σ ≠ univ)
     (hopen : IsOpen (fixedStratum hn Γ ε σ)) :
@@ -393,7 +349,7 @@ theorem exists_axial_extremal_of_isOpen (hn : 1 ≤ n)
         (poBoundaryMulAction hn).smul (γ : PO n 1) ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧
         (poBoundaryMulAction hn).smul (γ : PO n 1) η ∈ ({ξ, η} : Set (BoundaryH n)) := by
   have hnotSub : ¬fixedStratum hn Γ ε σ ⊆ σ :=
-    fun hsub => StratumIncidence.not_isOpen_of_subset_fixedLocus hn Γ ε hF hproper hsub hopen
+    fun hsub => Orbifolds.not_isOpen_of_subset_fixedLocus hn Γ ε hF hproper hsub hopen
   obtain ⟨z, hz, hzσ⟩ := Set.not_subset.mp hnotSub
   obtain ⟨x, hx, hxσ, hext⟩ :=
     exists_extremal_closure_fixedStratum hn Γ hΓ hε hσ hz hzσ
@@ -407,4 +363,4 @@ theorem exists_axial_extremal_of_isOpen (hn : 1 ≤ n)
   · exact ⟨x, hx, hxσ, hext, hInf, hpair⟩
   · exact (not_isOpen_of_horospherical_extremal hn Γ hΓ ε hσ hx hext ξ hhor hopen).elim
 
-end DifferentialGeometry.StratumDeformation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

@@ -1,0 +1,154 @@
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+import all DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Set
+open scoped Manifold ContDiff Topology
+
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ContinuousDualEquiv E]
+  [CompleteSpace E] [CoerciveBilinInverse E]
+
+private local instance scaledSprayDualNormedGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance scaledSprayDualNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace
+
+private local instance scaledSprayBilinNormedGroup :
+    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance scaledSprayBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace
+
+private local instance scaledSprayTriNormedGroup :
+    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance scaledSprayTriNormedSpace :
+    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace
+
+theorem metricSpray_const_smul_of_isCoercive {c : ℝ} (hc : 0 < c)
+    (φ : E → E →L[ℝ] E →L[ℝ] ℝ) (z : E × E) (hφ : IsCoercive (φ z.1)) :
+    Geodesic.Equation.MetricSpray.metricSpray (fun x => c • φ x) z = Geodesic.Equation.MetricSpray.metricSpray φ z := by
+  have hcφ : IsCoercive (c • φ z.1) := by
+    obtain ⟨κ, hκ, hκu⟩ := hφ
+    refine ⟨c * κ, mul_pos hc hκ, fun u => ?_⟩
+    have h := hκu u
+    simp only [smul_apply, smul_eq_mul]
+    nlinarith [mul_le_mul_of_nonneg_left h hc.le]
+  have hD : fderiv ℝ (fun x => c • φ x) z.1 = c • fderiv ℝ φ z.1 :=
+    congrFun (fderiv_const_smul_field (𝕜 := ℝ) (f := φ) c) z.1
+  rw [Geodesic.Equation.metricSpray_eq φ z hφ, Geodesic.Equation.metricSpray_eq (fun x => c • φ x) z hcφ]
+  congr 2
+  rw [hD]
+  apply hcφ.bilin_injective
+  rw [Geodesic.Equation.apply_koszul_vec]
+  ext w
+  simp only [smul_apply, Geodesic.Equation.apply_koszul_vec, Geodesic.Equation.koszul_cov_apply, smul_eq_mul]
+  ring
+
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric
+
+section Spray
+
+namespace Bundle.ContMDiffRiemannianMetric
+
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (metricSpray)
+open DifferentialGeometry.Geometry.Comparison.FiniteMetric (metricSpray_const_smul_of_isCoercive)
+open Bundle.ContMDiffRiemannianMetric (pullbackCoefficients)
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private local instance scaledSprayDualEquiv : DifferentialGeometry.ContinuousDualEquiv E :=
+  IsCoercive.continuousDualEquivOfFiniteDimensional
+
+theorem geodesicSpray_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
+    (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
+    (DifferentialGeometry.finiteScaleMetric c hc G).geodesicSpray = G.geodesicSpray := by
+  funext p
+  have hco : IsCoercive
+      (pullbackCoefficients G (extChartAt I p.proj).symm (extChartAt I p.proj p.proj)) :=
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff G p.proj
+      (mem_extChartAt_target p.proj)
+  have hcoef : pullbackCoefficients (DifferentialGeometry.finiteScaleMetric c hc G)
+      (extChartAt I p.proj).symm =
+      fun x => c • pullbackCoefficients G (extChartAt I p.proj).symm x := by
+    funext x
+    rfl
+  change metricSpray (pullbackCoefficients (DifferentialGeometry.finiteScaleMetric c hc G)
+      (extChartAt I p.proj).symm) (extChartAt I p.proj p.proj, p.snd) =
+    metricSpray (pullbackCoefficients G (extChartAt I p.proj).symm)
+      (extChartAt I p.proj p.proj, p.snd)
+  rw [hcoef]
+  exact metricSpray_const_smul_of_isCoercive hc _ _ hco
+
+theorem geodesicFlow_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
+    (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
+    (DifferentialGeometry.finiteScaleMetric c hc G).geodesicFlow = G.geodesicFlow := by
+  funext p t
+  unfold geodesicFlow
+  rw [geodesicSpray_finiteScaleMetric]
+
+theorem expMap_finiteScaleMetric {n : ℕ∞ω} (c : ℝ) (hc : 0 < c)
+    (G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
+    (DifferentialGeometry.finiteScaleMetric c hc G).expMap = G.expMap := by
+  funext p
+  unfold expMap
+  rw [geodesicFlow_finiteScaleMetric]
+
+end Bundle.ContMDiffRiemannianMetric
+
+end Spray
+
+namespace Bundle.ContMDiffRiemannianMetric
+
+open DifferentialGeometry
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem finiteMinimizingDirectionsTo_scaleMetric {n : ℕ∞ω}
+    {G : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)} {R : ℝ} (hR : 0 < R)
+    {o q : M} {v : TangentSpace I q} :
+    R⁻¹ • v ∈ G.finiteMinimizingDirectionsTo {o} q ↔
+      (letI := m.rescale R⁻¹ (inv_pos.mpr hR)
+      let GR := finiteScaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) G
+      v ∈ GR.finiteMinimizingDirectionsTo {o} q) := by
+  have hinf : @Metric.infDist M (m.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace q {o} =
+      R⁻¹ * Metric.infDist q {o} := by
+    rw [@Metric.infDist_singleton M (m.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace,
+      Metric.infDist_singleton]
+    rfl
+  have hinner : G.inner q (R⁻¹ • v) (R⁻¹ • v) = R⁻¹ ^ 2 * G.inner q v v := by
+    simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hexp : (finiteScaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) G).expMap = G.expMap :=
+    Bundle.ContMDiffRiemannianMetric.expMap_finiteScaleMetric _ _ G
+  change (G.inner q (R⁻¹ • v) (R⁻¹ • v) = 1 ∧
+      G.expMap (⟨q, Metric.infDist q {o} • R⁻¹ • v⟩ : TangentBundle I M) ∈ ({o} : Set M)) ↔
+    (R⁻¹ ^ 2 * G.inner q v v = 1 ∧
+      (finiteScaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) G).expMap
+        (⟨q, @Metric.infDist M (m.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace q {o} • v⟩ :
+          TangentBundle I M) ∈ ({o} : Set M))
+  rw [hexp, hinf, hinner, smul_smul, mul_comm (Metric.infDist q {o}) R⁻¹]
+
+end Bundle.ContMDiffRiemannianMetric

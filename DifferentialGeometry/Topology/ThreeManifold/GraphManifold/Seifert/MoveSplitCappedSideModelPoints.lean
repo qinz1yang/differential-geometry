@@ -1,27 +1,56 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
+module
 
-/-!
-# Points of the lift in the cut carrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelRegion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+public import DifferentialGeometry.Analysis.Complex.Circle
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.OrderClosed
 
-Lane N2d, side model, step 4 (cut carrier). Boundary points of the cut carrier on one side are
-determined by their image (`eq_of_cutMap_sideCollar_eq`), and boundary points of two different
-sides with the same image lie on the two sides of one seam (`exists_seam_of_cutMap_sideCollar`).
-For a split seam, the boundary torus of the solid torus `V` and the circle `l` of the host `H`
-read the side collars (`solidVal_three_smul`, `hostVal_collar`), and the seam chart of the split
-charts at height `0` is the boundary of `V` (`splitCharts_seam_zero`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
@@ -76,7 +105,7 @@ theorem not_isInteriorPoint_sideCollar (s : T.Side) (τ : Torus) :
 
 end TorusPresentation
 
-namespace SplitTube
+section
 
 theorem continuousOn_blaschke_comp {X : Type*} [TopologicalSpace X] {α : X → ℝ} {β : X → Circle}
     {s : Set X} (hα : ContinuousOn α s) (hβ : ContinuousOn β s) (h : ∀ x ∈ s, |α x| < 1) :
@@ -87,7 +116,7 @@ theorem continuousOn_blaschke_comp {X : Type*} [TopologicalSpace X] {α : X → 
     have ha : ContinuousOn (fun x => ((α x : ℝ) : ℂ)) s :=
       Complex.continuous_ofReal.comp_continuousOn hα
     exact (hb.add ha).div (continuousOn_const.add (ha.mul hb))
-      (fun x hx => one_add_mul_ne_zero (h x hx) (β x))
+      (fun x hx => DifferentialGeometry.Analysis.Complex.one_add_ofReal_mul_circle_ne_zero (h x hx) (β x))
   have hne : MapsTo (fun x => blaschkeVal (α x) ((β x : Circle) : ℂ)) s {z : ℂ | z ≠ 0} := by
     intro x hx h0
     have hn := norm_blaschkeVal (h x hx) (β x)
@@ -95,7 +124,7 @@ theorem continuousOn_blaschke_comp {X : Type*} [TopologicalSpace X] {α : X → 
     exact zero_ne_one hn
   exact contMDiffOn_unitOf.continuousOn.comp hval hne
 
-namespace CollarData
+namespace MoveSplitCappedSideModelFamily.CollarData
 
 variable {l : Fin 3} (D : CollarData l)
 
@@ -126,13 +155,13 @@ theorem continuousOn_point : ContinuousOn D.point (univ ×ˢ Icc 0 3) := by
     continuous_subtype_val.comp_continuousOn (hm.mul hb)
   exact hc.add ((Complex.continuous_ofReal.comp_continuousOn hr).mul hmb)
 
-end CollarData
+end MoveSplitCappedSideModelFamily.CollarData
 
-end SplitTube
+end
 
 namespace ElementaryPresentation
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
 
 def solidPt (z : ℂ) (w : Circle) : E.toTorus.cutCarrier.Carrier :=
@@ -160,7 +189,7 @@ theorem solidPt_isInteriorPoint {z : ℂ} (hz : ‖z‖ < 3) (w : Circle) :
   (E.toTorus.pieceChart_isInteriorPoint _ _ (E.splitData h).ΘV clampDisc (q := (z, w))
     (isLocalDiffeomorphAt_clampDisc hz)).1
 
-theorem hostPt_isInteriorPoint {z : ℂ} (hz : z ∈ SplitTube.pantsInterior) (ν : Circle) :
+theorem hostPt_isInteriorPoint {z : ℂ} (hz : z ∈ MoveSplitCappedProfile.pantsInterior) (ν : Circle) :
     E.toTorus.cutCarrier.model.IsInteriorPoint (E.hostPt h z ν) :=
   (E.toTorus.pieceChart_isInteriorPoint _ _ (E.splitData h).ΘH clampPants (q := (z, ν))
     (isLocalDiffeomorphAt_clampPants hz)).1
@@ -177,7 +206,7 @@ theorem solidPt_three_smul (θ w : Circle) :
   rw [E.standardPort_seamPiece h] at e2
   rw [← e1, e2]
   change ((E.splitData h).ΘV (clampDisc ((3 : ℝ) • (θ : ℂ)), w) : E.toTorus.cutCarrier.Carrier) =
-    ((E.splitData h).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint 0 le_rfl), w) :
+    ((E.splitData h).ΘV ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint 0 le_rfl), w) :
       E.toTorus.cutCarrier.Carrier)
   rw [discCollar_eq le_rfl zero_lt_one]
   norm_num
@@ -194,7 +223,7 @@ theorem hostPt_collar (l : Fin 3) (θ ν : Circle) :
   rw [← e1, e2]
   change ((E.splitData h).ΘH (clampPants (planarCollarFormula 3 l ((θ : ℂ), 0)), ν) :
       E.toTorus.cutCarrier.Carrier) =
-    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint 0 le_rfl), ν) :
+    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint 0 le_rfl), ν) :
       E.toTorus.cutCarrier.Carrier)
   rw [pantsCollar_eq l le_rfl zero_lt_one]
 
@@ -206,12 +235,12 @@ theorem splitCharts_seam_zero (hlin : E.IsLinearSeam j) (τ : Torus) :
 
 section Lift
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 
 variable (hlin : E.IsLinearSeam j)
 
 def sideDom (t : Bool) (q : ℂ × Circle) : Prop :=
-  ‖q.1‖ ≤ 3 ∧ -3 < sgnR t * stripLevel (E.hostSide h)
+  ‖q.1‖ ≤ 3 ∧ -3 < MoveSplitCappedCharts.sgnR t * stripLevel (E.hostSide h)
     ((sideData (E.hostSide h) t).point (q.2, ‖q.1‖))
 
 def liftFib (q : ℂ × Circle) : Circle :=
@@ -251,10 +280,10 @@ theorem hostChart_point_mem_pantsInterior {t : Bool} {q : ℂ × Circle} (hq : E
     ((le_norm_point_sub _ t (q := (q.2, ‖q.1‖)) (norm_nonneg _) hq.1).2 h3) hq.2
 
 theorem isOpen_sideDom_interior (t : Bool) :
-    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < sgnR t * stripLevel (E.hostSide h)
+    IsOpen {q : ℂ × Circle | ‖q.1‖ < 3 ∧ -3 < MoveSplitCappedCharts.sgnR t * stripLevel (E.hostSide h)
       ((sideData (E.hostSide h) t).point (q.2, ‖q.1‖))} := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
-  have hc : ContinuousOn (fun q : ℂ × Circle => sgnR t * stripLevel (E.hostSide h)
+  have hc : ContinuousOn (fun q : ℂ × Circle => MoveSplitCappedCharts.sgnR t * stripLevel (E.hostSide h)
       ((sideData (E.hostSide h) t).point (q.2, ‖q.1‖))) {q | ‖q.1‖ < 3} := by
     refine continuousOn_const.mul ((contDiff_stripLevel _).continuous.comp_continuousOn ?_)
     refine (sideData (E.hostSide h) t).continuousOn_point.comp
@@ -274,7 +303,8 @@ theorem portSide_ne_seamSide_not (t : Bool) : E.portSide' h t ≠ E.seamSide j (
   intro he
   have h1 : E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.hostSide h) t) =
       E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) := by
-    rw [E.standardPort_hostSide h]
+    rw [show E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) =
+      ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ from Equiv.apply_symm_apply _ _]
     exact Subtype.ext he
   exact sidePort_ne (E.hostSide h) t ((E.standardPort (E.hostPiece j b) h.2.1).injective h1)
 
@@ -301,7 +331,7 @@ theorem cutMap_seamSide_ne_portSide (t : Bool) (τ τ' : Torus) :
     rw [he'] at h1
     rw [E.sidePiece_portSide h] at h2
     rw [E.sidePiece_seamSide] at h1
-    exact E.seamPiece_ne_hostPiece h (E.toTorus.eq_of_mem_piece' h1 h2)
+    exact E.seamPiece_ne_hostPiece h (E.toTorus.eq_of_mem_piece h1 h2)
   obtain ⟨k, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩ := E.toTorus.exists_seam_of_cutMap_sideCollar he hne
   · cases b
     · exact absurd h1 (by simp [seamSide])
@@ -329,7 +359,7 @@ theorem liftPt_of_three (t : Bool) {q : ℂ × Circle} (h3 : ‖q.1‖ = 3) :
   unfold liftPt
   rw [ite_eq_right_of_eq_false _ _ (eq_false (by rw [h3]; norm_num)), h3,
     sideData_point_collar _ t (by norm_num) (by norm_num), hostChart_hostInv]
-  rw [show collarDepth 3 = 0 by simp [collarDepth]]
+  rw [show MoveSplitCappedSideModelFamily.collarDepth 3 = 0 by simp [MoveSplitCappedSideModelFamily.collarDepth]]
   exact E.hostPt_collar h _ _ _
 
 theorem liftPt_isInteriorPoint_of_lt (t : Bool) {q : ℂ × Circle} (h32 : ‖q.1‖ < 3 / 2) :
@@ -351,4 +381,4 @@ end Lift
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

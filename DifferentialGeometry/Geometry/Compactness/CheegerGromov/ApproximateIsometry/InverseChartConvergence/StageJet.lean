@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingInverse
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.StageJet
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Injectivity
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricConvergence.StageJet
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Injectivity
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+public section
+
 
 set_option autoImplicit false
 
@@ -12,17 +13,17 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace ApproximateIsometry.InverseChartConvergence
 
-open Set Filter Topology Bundle Manifold
-open scoped ContDiff Manifold Topology
+open Set Filter _root_.Topology _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Analysis
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_inv_seq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,14 +31,14 @@ theorem exists_inv_seq
     {A G : Nat → E → E} {Q W K : Set E}
     (hQ : IsOpen Q) (hW : IsOpen W) (hK : IsCompact K)
     (hKQ : K ⊆ Q) (hQW : closure Q ⊆ W)
-    (hconv : MapCInfConvergenceOnCompacts Q A id)
+    (hconv : Calculus.MapConvergence.MapCInfConvergenceOnCompacts Q A id)
     (hgood : ∀ᶠ n in atTop,
       IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E)
           (∞ : WithTop ℕ∞) (A n) W ∧
         Set.InjOn (A n) W ∧ LeftInvOn (G n) (A n) W) :
     ∃ V : Set E,
       IsOpen V ∧ IsCompact (closure V) ∧ K ⊆ V ∧
-        MapCInfConvergenceOnCompacts V G id ∧
+        Calculus.MapConvergence.MapCInfConvergenceOnCompacts V G id ∧
         ∀ᶠ n in atTop, ContDiffOn Real (∞ : WithTop ℕ∞) (G n) V := by
   classical
   obtain ⟨N, hN⟩ := eventually_atTop.mp hgood
@@ -47,7 +48,7 @@ theorem exists_inv_seq
         Φ.source = W ∧ Φ.target = A n '' W ∧
           Set.EqOn Φ (A n) W := by
     intro n hn
-    exact exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on (hN n hn).1 hW (hN n hn).2.1
+    exact NormalCoordinates.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on (hN n hn).1 hW (hN n hn).2.1
   let Φ : (n : Nat) → N ≤ n →
       PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E)
         E E (∞ : WithTop ℕ∞) := fun n hn ↦ Classical.choose (hex n hn)
@@ -89,7 +90,7 @@ theorem exists_inv_seq
     · simpa only [e, dite_eq_right hn, OpenPartialHomeomorph.refl_apply,
         id_eq] using
         (contDiff_id : ContDiff Real (∞ : WithTop ℕ∞) (id : E → E)).contDiffOn
-  have he_convergence : MapCInfConvergenceOnCompacts Q (fun n ↦ (e n : E → E)) id := by
+  have he_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts Q (fun n ↦ (e n : E → E)) id := by
     apply hconv.congr_eventually hQ
     · filter_upwards [eventually_atTop.2 ⟨N, fun n hn ↦ hn⟩] with n hn
       intro z hz
@@ -128,7 +129,7 @@ theorem exists_inv_seq
     calc
       G n w = G n (A n ((e n).symm w)) := congrArg (G n) hAw.symm
       _ = (e n).symm w := (hN n hn).2.2 hpreW
-  have hGconv : MapCInfConvergenceOnCompacts V G id := by
+  have hGconv : Calculus.MapConvergence.MapCInfConvergenceOnCompacts V G id := by
     apply hinv.congr_eventually hV
     · exact heq_inv
     · exact Set.eqOn_refl id V
@@ -161,30 +162,30 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-theorem HasStageJetConvergence.inv_chart_convergence
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HasStageJetConvergence.inv_chart_convergence
+    (inp : Gluing.MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
+    (U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack r → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (gInf : LiveSlot L inp.pack r →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack r →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergence (I := I) inp P L hr phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergence (I := I) inp P L hr phi hphi
       U C0 C1 aInf Jinf Jbarinf gInf)
     (S T Vrad : Real) (hST : S < T)
     (hroom : T + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < Vrad)
     (hVr : Vrad < r)
-    (alpha : LiveSlot L inp.pack r)
+    (alpha : Gluing.CenterMap.LiveSlot L inp.pack r)
     (Q W K : Set E) (hQ : IsOpen Q) (hW : IsOpen W)
     (hK : IsCompact K) (hKQ : K ⊆ Q) (hQW : closure Q ⊆ W)
     (hWint : W ⊆ interior (C0 alpha))
@@ -201,7 +202,7 @@ theorem HasStageJetConvergence.inv_chart_convergence
       letI : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
       Set.MapsTo
         (NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm
         W (Lphi.hatSourceBall inp.decay P S (kn n))) :
     let Lphi := L.subseq hphi
     let G : Nat → E → E := fun n w ↦
@@ -220,17 +221,17 @@ theorem HasStageJetConvergence.inv_chart_convergence
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
       let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-        (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))
       let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
-        (seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat))
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat))
       let F :
           (X.obj (Lphi.φ (kn n))).M → (X.obj (Lphi.φ (ln n))).M :=
-        stageComparisonMap (I := I) (X := X) (inp := inp) (P := P)
+        Gluing.StageComparison.stageComparisonMap (I := I) (X := X) (inp := inp) (P := P)
           (L := Lphi) (s := r) (hs := hr) (kn n) (ln n)
       chiK (Function.invFunOn F (Metric.ball Yk.basepoint T) (chiL.symm w))
     ∃ Vout : Set E,
       IsOpen Vout ∧ IsCompact (closure Vout) ∧ K ⊆ Vout ∧
-        MapCInfConvergenceOnCompacts Vout G id ∧
+        Calculus.MapConvergence.MapCInfConvergenceOnCompacts Vout G id ∧
         ∀ᶠ n in atTop,
           ContDiffOn Real (∞ : WithTop ℕ∞) (G n) Vout := by
   classical
@@ -250,10 +251,10 @@ theorem HasStageJetConvergence.inv_chart_convergence
     letI : T2Space Yl.M := Yl.t2
     letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
     let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-      (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))
     let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
-      (seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat))
-    chiL (stageComparisonMap (I := I) (X := X) inp P Lphi r hr
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat))
+    chiL (Gluing.StageComparison.stageComparisonMap (I := I) (X := X) inp P Lphi r hr
       (kn n) (ln n)
       (chiK.symm z))
   let G : Nat → E → E := fun n w ↦
@@ -272,16 +273,16 @@ theorem HasStageJetConvergence.inv_chart_convergence
     letI : T2Space Yl.M := Yl.t2
     letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
     let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-      (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))
     let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
-      (seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat))
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat))
     let F : Yk.M → Yl.M :=
-      stageComparisonMap (I := I) (X := X) inp P Lphi r hr
+      Gluing.StageComparison.stageComparisonMap (I := I) (X := X) inp P Lphi r hr
         (kn n) (ln n)
     chiK (Function.invFunOn F (Metric.ball Yk.basepoint T) (chiL.symm w))
   change ∃ Vout : Set E,
     IsOpen Vout ∧ IsCompact (closure Vout) ∧ K ⊆ Vout ∧
-      MapCInfConvergenceOnCompacts Vout G id ∧
+      Calculus.MapConvergence.MapCInfConvergenceOnCompacts Vout G id ∧
       ∀ᶠ n in atTop,
         ContDiffOn Real (∞ : WithTop ℕ∞) (G n) Vout
   rcases hstage with ⟨hdata, hmetric, hjets, hbase⟩
@@ -301,14 +302,14 @@ theorem HasStageJetConvergence.inv_chart_convergence
       letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
       Set.MapsTo
         (NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm
         Q (Lphi.hatSourceBall inp.decay P S (kn n)) := by
     filter_upwards [hsource] with n hn
     simpa only [Lphi] using
       hn.mono_left (subset_closure.trans hQW)
-  have hAconv : MapCInfConvergenceOnCompacts Q A id := by
+  have hAconv : Calculus.MapConvergence.MapCInfConvergenceOnCompacts Q A id := by
     simpa only [A, Lphi] using
-      HasStageJetConvergence.chart_convergence
+      Gluing.StageComparison.HasStageJetConvergence.chart_convergence
         (E := E) (H := H) (I := I) (X := X)
         (inp := inp) (P := P) (L := L) (r := r) (hr := hr)
         (phi := phi) (hphi := hphi)
@@ -321,7 +322,7 @@ theorem HasStageJetConvergence.inv_chart_convergence
         (hsource := hsourceQ)
   obtain ⟨Njet, hNjet⟩ := hjets S hSr 1 (1 / 2 : Real) (by norm_num)
   obtain ⟨Ninj, hNinj⟩ :=
-    HasStageJetConvergence.inj_tail
+    Gluing.StageComparison.HasStageJetConvergence.inj_tail
       (E := E) (H := H) (I := I) (X := X)
       (inp := inp) (P := P) (L := L) (s := r) (hs := hr)
       (phi := phi) (hphi := hphi) (hcomplete := hcomplete)
@@ -359,16 +360,16 @@ theorem HasStageJetConvergence.inv_chart_convergence
     let : MetricSpace Yl.M := (P (Lphi.φ (ln n))).ms
     let : Nonempty Yk.M := ⟨Yk.basepoint⟩
     let F : Yk.M → Yl.M :=
-      stageComparisonMap (I := I) (X := X) inp P Lphi r hr
+      Gluing.StageComparison.stageComparisonMap (I := I) (X := X) inp P Lphi r hr
         (kn n) (ln n)
-    let ck := seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)
-    let cl := seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat)
+    let ck := Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)
+    let cl := Gluing.CenterMap.seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat)
     let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric ck
     let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric cl
     have hjet (z : E) (hz : z ∈ W) :
-        F (chiK.symm z) ∈ (normalExpPD (I := I) Yl cl).target ∧
+        F (chiK.symm z) ∈ (NormalCoordinates.Metric.normalExpPD (I := I) Yl cl).target ∧
           ContDiffAt Real ∞ (A n) z ∧
-          ∀ j ≤ 1, mapDerivNorm j (A n) id z ≤ (1 / 2 : Real) := by
+          ∀ j ≤ 1, Calculus.MapConvergence.mapDerivNorm j (A n) id z ≤ (1 / 2 : Real) := by
       have hzInt : z ∈ interior (C0 alpha) := hWint hz
       have hzSource := hsrc hz
       with_unfolding_all
@@ -382,15 +383,15 @@ theorem HasStageJetConvergence.inv_chart_convergence
       intro z hz
       have hdiff : DifferentiableAt Real (A n) z :=
         (hjet z hz).2.1.differentiableAt (by simp)
-      have hraw : mapDerivNorm 1 (A n) id z ≤ (1 / 2 : Real) :=
+      have hraw : Calculus.MapConvergence.mapDerivNorm 1 (A n) id z ≤ (1 / 2 : Real) :=
         (hjet z hz).2.2 1 le_rfl
-      have hneu := neumannOfDerivNorm hdiff hraw
-      apply Coordinates.isInvertible_of_norm_id_sub_lt
+      have hneu := Calculus.Inverse.neumannOfDerivNorm hdiff hraw
+      apply ContinuousLinearMap.invertible_of_id_sub
       simpa only [writtenInExtChartAt_model_space, ext_chart_model_space_apply] using
         hneu.trans_lt (by norm_num)
     have hAloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞
         (A n) W := by
-      apply Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty hW
+      apply DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffOn_isLocalDiffeomorphOn_infty hW
       · simpa only [contMDiffOn_iff_contDiffOn] using hAcd
       · exact hAinv
     have hFInj := hNinj (kn n) hnkInj (ln n) hnlInj
@@ -402,25 +403,25 @@ theorem HasStageJetConvergence.inv_chart_convergence
       rw [Metric.mem_ball, dist_zero_right] at hzBall
       change z ∈ (NormalCoordinates.expMapDiffeo
         (I := I) Yk.metric ck).source
-      apply mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yk.metric ck
+      apply Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yk.metric ck
       exact hzBall
     have hsmallTarget : ∀ q : Yl.M,
-        q ∈ (normalExpPD (I := I) Yl cl).target → q ∈ chiL.source := by
+        q ∈ (NormalCoordinates.Metric.normalExpPD (I := I) Yl cl).target → q ∈ chiL.source := by
       intro q hq
       rcases hq with ⟨v, hv, rfl⟩
       rw [NormalCoordinates.normalChartAt_source_eq]
       apply (NormalCoordinates.expMapDiffeo (I := I) Yl.metric cl).map_source
-      apply mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yl.metric cl
-      change v ∈ Metric.ball (0 : E) (expMapC2Radius (I := I) Yl.metric cl) at hv
+      apply Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yl.metric cl
+      change v ∈ Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius (I := I) Yl.metric cl) at hv
       simpa only [Metric.mem_ball, dist_zero_right] using hv
     have hAinj : Set.InjOn (A n) W := by
       intro z hz w hw hzw
       have hzU : z ∈ U alpha := hIntU (hWint hz)
       have hwU : w ∈ U alpha := hIntU (hWint hw)
       have hzT : chiK.symm z ∈ Lphi.hatSourceBall inp.decay P T (kn n) :=
-        cball_subset_of_le hST.le (hsrc hz)
+        Metric.closedBall_subset_closedBall hST.le (hsrc hz)
       have hwT : chiK.symm w ∈ Lphi.hatSourceBall inp.decay P T (kn n) :=
-        cball_subset_of_le hST.le (hsrc hw)
+        Metric.closedBall_subset_closedBall hST.le (hsrc hw)
       have hFzSource : F (chiK.symm z) ∈ chiL.source := by
         exact hsmallTarget _ (hjet z hz).1
       have hFwSource : F (chiK.symm w) ∈ chiL.source := by
@@ -463,28 +464,28 @@ theorem HasStageJetConvergence.inv_chart_convergence
     exact ⟨hAloc, hAinj, hleft⟩
   exact exists_inv_seq hQ hW hK hKQ hQW hAconv hgood
 
-theorem HasStageJetConvergence.inv_chart_tail
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HasStageJetConvergence.inv_chart_tail
+    (inp : Gluing.MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
+    (U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack r → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (gInf : LiveSlot L inp.pack r →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack r →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergence (I := I) inp P L hr phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergence (I := I) inp P L hr phi hphi
       U C0 C1 aInf Jinf Jbarinf gInf)
     (S T Vrad : Real) (hST : S < T)
     (hroom : T + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < Vrad)
     (hVr : Vrad < r)
-    (alpha : LiveSlot L inp.pack r)
+    (alpha : Gluing.CenterMap.LiveSlot L inp.pack r)
     (Q W K : Set E) (hQ : IsOpen Q) (hW : IsOpen W)
     (hK : IsCompact K) (hKQ : K ⊆ Q) (hQW : closure Q ⊆ W)
     (hWint : W ⊆ interior (C0 alpha))
@@ -499,7 +500,7 @@ theorem HasStageJetConvergence.inv_chart_tail
       letI : MetricSpace Yk.M := (P (Lphi.φ k)).ms
       Set.MapsTo
         (NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))).symm
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))).symm
         W (Lphi.hatSourceBall inp.decay P S k))
     (p : Nat) (eps : Real) (heps : 0 < eps) :
     let Lphi := L.subseq hphi
@@ -519,15 +520,15 @@ theorem HasStageJetConvergence.inv_chart_tail
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
       let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-        (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
       let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
-        (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
       let F : (X.obj (Lphi.φ k)).M → (X.obj (Lphi.φ l)).M :=
-        stageComparisonMap (I := I) (X := X) (inp := inp) (P := P)
+        Gluing.StageComparison.stageComparisonMap (I := I) (X := X) (inp := inp) (P := P)
           (L := Lphi) (s := r) (hs := hr) k l
       chiK (Function.invFunOn F (Metric.ball Yk.basepoint T) (chiL.symm w))
     ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N, ∀ j ≤ p, ∀ w ∈ K,
-      mapDerivNorm j (G k l) id w ≤ eps := by
+      Calculus.MapConvergence.mapDerivNorm j (G k l) id w ≤ eps := by
   classical
   dsimp only
   let Lphi := L.subseq hphi
@@ -547,15 +548,15 @@ theorem HasStageJetConvergence.inv_chart_tail
     letI : T2Space Yl.M := Yl.t2
     letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
     let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-      (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
     let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
-      (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
     let F : Yk.M → Yl.M :=
-      stageComparisonMap (I := I) (X := X) inp P Lphi r hr k l
+      Gluing.StageComparison.stageComparisonMap (I := I) (X := X) inp P Lphi r hr k l
     chiK (Function.invFunOn F (Metric.ball Yk.basepoint T) (chiL.symm w))
   change ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N, ∀ j ≤ p, ∀ w ∈ K,
-    mapDerivNorm j (G k l) id w ≤ eps
-  apply mapCInf_pair_tail (U := K) (Φ := G) (Φinf := id)
+    Calculus.MapConvergence.mapDerivNorm j (G k l) id w ≤ eps
+  apply Calculus.MapConvergence.mapCInf_pair_tail (U := K) (Φ := G) (Φinf := id)
     ?_ hK Subset.rfl p eps heps
   intro kn ln hkn hln
   obtain ⟨Nsrc, hNsrc⟩ := hsource
@@ -569,12 +570,12 @@ theorem HasStageJetConvergence.inv_chart_tail
       letI : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
       Set.MapsTo
         (NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm
         W (Lphi.hatSourceBall inp.decay P S (kn n)) := by
     filter_upwards [hkn.eventually_ge_atTop Nsrc] with n hn
     simpa only [Lphi] using hNsrc (kn n) hn
   obtain ⟨Vout, _hVopen, _hVcompact, hKVout, hconv, _hGcd⟩ :=
-    HasStageJetConvergence.inv_chart_convergence (I := I) inp P L hr phi hphi
+    Gluing.StageComparison.HasStageJetConvergence.inv_chart_convergence (I := I) inp P L hr phi hphi
       hcomplete hconn U C0 C1 aInf Jinf Jbarinf gInf hstage
       S T Vrad hST hroom hVr alpha Q W K hQ hW hK hKQ hQW hWint
       kn ln hkn hln hsourceSeq
@@ -582,5 +583,5 @@ theorem HasStageJetConvergence.inv_chart_tail
   simpa only [G, Lphi] using
     hconv K' hK' (hK'K.trans hKVout) j
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end ApproximateIsometry.InverseChartConvergence
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

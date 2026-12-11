@@ -1,24 +1,53 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.TerminalKernel
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorSubmodule
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
-import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
-import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
-import DifferentialGeometry.Geometry.Connection.ModelNorm
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorSubmodule
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.TerminalKernel
+import all DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.VectorBundle.Constructions
+
+public section
 
 noncomputable section
 
 open Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle (MetricFiberData)
+open DifferentialGeometry.Geometry.Metric (MetricFiberData)
 open scoped Manifold ContDiff RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -30,7 +59,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
 private theorem curvature_kernel_covariantly_invariant_metric_at_right_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ F = 3)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular)
@@ -38,17 +67,17 @@ private theorem curvature_kernel_covariantly_invariant_metric_at_right_endpoint
     (ι₀ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι₀ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι₀ x).toContinuousLinearMap))
-    (h₀ : ∀ x v w, (S.family.metric b).inner x (ι₀ x v) (ι₀ x w) = h.inner x v w)
+    (h₀ : ∀ x v w, (S.metric b).inner x (ι₀ x v) (ι₀ x w) = h.inner x v w)
     (hR : ∀ t ∈ Set.Icc a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric b)) 2)
-        (fun x => curvatureOperatorKernelAt (S.family.metric b) x
-          ⟨metricRm04At (S.family.metric b) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric b) x⟩) := by
+        (CovariantDerivative.alternating (leviCivitaConnection (S.metric b)) 2)
+        (fun x => curvatureOperatorKernelAt (S.metric b) x
+          ⟨metricRm04At (S.metric b) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric b) x⟩) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let : RiemannianBundle V := ⟨h.toRiemannianMetric⟩
   let sourceNorm : ∀ y, NormedAddCommGroup (V y) := fun y =>
@@ -80,31 +109,31 @@ private theorem curvature_kernel_covariantly_invariant_metric_at_right_endpoint
   have hK := curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
     (F := F) (V := V) S hS hab hslab hreg hdim hR ι₀ hιnew h₀
   have hD := CovariantDerivative.isMetricCompatible_pullback_leviCivita
-    (S.family.metric b) ι₀ (hιnew.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)) h₀
+    (S.metric b) ι₀ (hιnew.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)) h₀
   have htransfer := isCovariantlyInvariantSubmoduleFamily_musical_pullback
-    (LeviCivita (S.family.metric b)) ι₀ hιnew 2 _ hD hK
+    (leviCivitaConnection (S.metric b)) ι₀ hιnew 2 _ hD hK
   convert htransfer using 1
   funext x
   exact (map_traceNormalizedCurvatureEndomorphism_ker
-    ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.family.metric b) x
-    ⟨metricRm04At (S.family.metric b) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric b) x⟩
+    ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.metric b) x
+    ⟨metricRm04At (S.metric b) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric b) x⟩
     (ι₀ x) (h₀ x)).symm
 
 theorem curvatureOperatorKernelAt_covariantly_invariant_at_right_endpoint
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc a b, ∀ x,
-      metricAlgebraicCurvatureTensorAt (S.family.metric r) x ∈
+      metricAlgebraicCurvatureTensorAt (S.metric r) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     IsCovariantlyInvariantSubmoduleFamily
-      (CovariantDerivative.alternating (LeviCivita (S.family.metric b)) 2)
-      (fun x => curvatureOperatorKernelAt (S.family.metric b) x
-        (metricAlgebraicCurvatureTensorAt (S.family.metric b) x)) := by
+      (CovariantDerivative.alternating (leviCivitaConnection (S.metric b)) 2)
+      (fun x => curvatureOperatorKernelAt (S.metric b) x
+        (metricAlgebraicCurvatureTensorAt (S.metric b) x)) := by
   exact curvature_kernel_covariantly_invariant_metric_at_right_endpoint
-    (F := E) (V := TangentSpace I) S hS hdim hab hslab hreg (S.family.metric b)
+    (F := E) (V := TangentSpace I) S hS hdim hab hslab hreg (S.metric b)
     (fun x => ContinuousLinearEquiv.refl ℝ (TangentSpace I x))
     (show ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
@@ -114,23 +143,23 @@ theorem curvatureOperatorKernelAt_covariantly_invariant_at_right_endpoint
 
 theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_right_endpoint
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a t : ℝ} (hat : a < t) (hslab : Set.Icc a t ⊆ D.carrier)
     (hreg : Set.Ioo a t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc a t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     ∃ K : ContMDiffVectorSubbundle (I := I) (F := E [⋀^Fin 2]→L[ℝ] ℝ)
         (V := fun x : M => TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) (n := ∞),
-      (∀ x, K.fiber x = curvatureOperatorKernelAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) ∧
+      (∀ x, K.fiber x = curvatureOperatorKernelAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) ∧
       IsCovariantlyInvariantSubmoduleFamily
-        (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2) K.fiber := by
-  let g := S.family.metric t
+        (CovariantDerivative.alternating (leviCivitaConnection (S.metric t)) 2) K.fiber := by
+  let g := S.metric t
   let A := curvatureOperatorEndomorphismField g (metricRm04 g)
     (fun x => metricRm04At_mem_algebraicCurvatureTensorSubmodule g x)
   let : FiniteDimensional ℝ (E [⋀^Fin 2]→L[ℝ] ℝ) :=
@@ -167,32 +196,29 @@ theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_right_e
   rw [hfun]
   exact hinv
 
-private instance twoFormModelFiniteDimensional : FiniteDimensional ℝ (E [⋀^Fin 2]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2) (Module.finBasis ℝ E)).finiteDimensional_of_finite
-
 theorem curvatureOperatorKernelAt_parallel_at_right_endpoint
     [ConnectedSpace M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 3)
     {a t : ℝ} (hat : a < t) (hslab : Set.Icc a t ⊆ D.carrier)
     (hreg : Set.Ioo a t ⊆ D.regular)
     (hR : ∀ r ∈ Set.Icc a t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
-    IsParallelContinuousAlternatingSubmoduleFamily (S.family.metric t)
-      (fun x => curvatureOperatorKernelAt (S.family.metric t) x
-        ⟨metricRm04At (S.family.metric t) x,
-          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) := by
+    IsParallelContinuousAlternatingSubmoduleFamily (S.metric t)
+      (fun x => curvatureOperatorKernelAt (S.metric t) x
+        ⟨metricRm04At (S.metric t) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩) := by
   obtain ⟨K, hK, hcov⟩ := exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_right_endpoint
     S hS hdim hat hslab hreg hR
   have h := K.isParallelContinuousAlternatingSubmoduleFamily_of_covariantly_invariant
-    (S.family.metric t) hcov
-  have heq : K.fiber = fun x => curvatureOperatorKernelAt (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ := funext hK
+    (S.metric t) hcov
+  have heq : K.fiber = fun x => curvatureOperatorKernelAt (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ := funext hK
   rw [heq] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

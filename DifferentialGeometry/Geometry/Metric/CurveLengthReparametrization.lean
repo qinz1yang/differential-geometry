@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation
-import DifferentialGeometry.Analysis.Calculus.Variation.Periodic
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Variation.Periodic
+public import DifferentialGeometry.Geometry.Metric.CurveVariation
 
+public section
 
 noncomputable section
 
@@ -14,10 +16,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem riemannianCurveLength_unit_period (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0}
@@ -30,9 +30,6 @@ theorem riemannianCurveLength_unit_period (g : SmoothRiemannianMetric 𝓘(ℝ, 
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _) := ⟨cg.toRiemannianMetric⟩
   let : PseudoEMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
   exact DifferentialGeometry.Analysis.eVariationOn_unit_period hp a
-
-
-
 
 theorem riemannianCurveLength_comp_monotone_lift (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C D : ℝ≥0}

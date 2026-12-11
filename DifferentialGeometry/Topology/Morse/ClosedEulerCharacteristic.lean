@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.FiniteBandEuler
-import DifferentialGeometry.Topology.Morse.RelativePerturbationGlobal
-import DifferentialGeometry.Topology.Morse.Excellent
+module
+
+public import DifferentialGeometry.Topology.Morse.Excellent
+public import DifferentialGeometry.Topology.Morse.FiniteBandEuler
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationGlobal
+
+public section
 
 set_option autoImplicit false
 noncomputable section

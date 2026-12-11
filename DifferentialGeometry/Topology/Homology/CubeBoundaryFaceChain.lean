@@ -1,16 +1,20 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.Topology.Homology.HurewiczCube
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+public import DifferentialGeometry.Topology.Homology.HurewiczCube
+
+@[expose] public section
 
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Module
 open scoped Topology unitInterval Simplicial
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
 abbrev cube3 : Type := Fin 3 → unitInterval
 
-private def cubeFace (k : Fin 4) : C(Convexity.StdSimplex ℝ (Fin 3), Convexity.StdSimplex ℝ (Fin 4)) :=
+def cubeFace (k : Fin 4) : C(Convexity.StdSimplex ℝ (Fin 3), Convexity.StdSimplex ℝ (Fin 4)) :=
   ⟨Convexity.StdSimplex.map (SimplexCategory.δ k).toOrderHom,
     Convexity.StdSimplex.continuous_map ℝ (SimplexCategory.δ k).toOrderHom⟩
 
@@ -82,14 +86,14 @@ private theorem staircase_face_two_swap (e : Equiv.Perm (Fin 3)) :
   rw [staircaseCoordinate_face, staircaseCoordinate_face]
   fin_cases k <;> simp [Fin.sum_univ_succ, Equiv.swap_apply_def, Fin.succAbove]
 
-def cubeChain : integralCoefficients ⟶ (IntegralChains cube3).X 3 :=
+def cubeChain : Homology.integerCoefficients ⟶ (IntegralChains cube3).X 3 :=
   ∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) • singularSimplexChain (staircaseSimplex e)
 
-def cubeTopFaceChain (i : Fin 3) : integralCoefficients ⟶ (IntegralChains cube3).X 2 :=
+def cubeTopFaceChain (i : Fin 3) : Homology.integerCoefficients ⟶ (IntegralChains cube3).X 2 :=
   ∑ e : Equiv.Perm (Fin 3), if e 0 = i then
     ((e.sign : ℤˣ) : ℤ) • singularSimplexChain ((staircaseSimplex e).comp (cubeFace 0)) else 0
 
-def cubeBottomFaceChain (i : Fin 3) : integralCoefficients ⟶ (IntegralChains cube3).X 2 :=
+def cubeBottomFaceChain (i : Fin 3) : Homology.integerCoefficients ⟶ (IntegralChains cube3).X 2 :=
   ∑ e : Equiv.Perm (Fin 3), if e 2 = i then
     ((e.sign : ℤˣ) : ℤ) • singularSimplexChain ((staircaseSimplex e).comp (cubeFace 3)) else 0
 
@@ -105,7 +109,7 @@ private theorem nativeCubeTetrahedronBoundary (s : C(Convexity.StdSimplex ℝ (F
     singularSimplexChain s ≫ (IntegralChains cube3).d 3 2 =
       ∑ k : Fin 4, (-1 : ℤ) ^ k.val • singularSimplexChain (s.comp (cubeFace k)) :=
   (TopCat.toSSet.obj (TopCat.of cube3)).ιChainComplex_d
-    (R := integralCoefficients)
+    (R := Homology.integerCoefficients)
     ((TopCat.toSSetObjEquiv (TopCat.of cube3) (.op ⦋3⦌)).symm s)
 
 private theorem cubeChain_tetrahedron_boundary (e : Equiv.Perm (Fin 3)) :
@@ -120,32 +124,14 @@ private theorem cubeChain_tetrahedron_boundary (e : Equiv.Perm (Fin 3)) :
   norm_num
   abel
 
-private theorem signed_swap_pairing {A : Type*} [AddCommGroup A] (F : Equiv.Perm (Fin 3) → A)
-    (i j : Fin 3) (hij : i ≠ j) (hF : ∀ e, F ((Equiv.swap i j).trans e) = F e) :
-    (∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) • F e) = 0 := by
-  classical
-  apply Finset.sum_ninvolution (fun e => (Equiv.swap i j).trans e)
-  · intro e
-    rw [hF]
-    simp [Equiv.Perm.sign_trans, Equiv.Perm.sign_swap hij]
-  · intro e _ he
-    have h := congrArg (fun p : Equiv.Perm (Fin 3) => p i) he
-    have hji : j = i := e.injective (by simpa using h)
-    exact hij hji.symm
-  · intro e
-    exact Finset.mem_univ _
-  · intro e
-    ext k
-    exact congrArg (fun z => (e z).val) (Equiv.swap_apply_self i j k)
-
 theorem cubeChain_boundary :
     cubeChain ≫ (IntegralChains cube3).d 3 2 =
       ∑ i : Fin 3, (cubeTopFaceChain i - cubeBottomFaceChain i) := by
   classical
-  have h₁ := signed_swap_pairing (fun e : Equiv.Perm (Fin 3) =>
+  have h₁ := sum_sign_smul_eq_zero_of_invariant_under_swap (fun e : Equiv.Perm (Fin 3) =>
     singularSimplexChain ((staircaseSimplex e).comp (cubeFace 1))) 0 1 (by decide)
     (fun e => by rw [← staircase_face_one_swap e])
-  have h₂ := signed_swap_pairing (fun e : Equiv.Perm (Fin 3) =>
+  have h₂ := sum_sign_smul_eq_zero_of_invariant_under_swap (fun e : Equiv.Perm (Fin 3) =>
     singularSimplexChain ((staircaseSimplex e).comp (cubeFace 2))) 1 2 (by decide)
     (fun e => by rw [← staircase_face_two_swap e])
   have htop : (∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) •
@@ -170,11 +156,10 @@ theorem cubeChain_boundary :
   rw [h₁, h₂, htop, hbot]
   abel
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 private theorem moduleCat_sum_apply {ι : Type*} {M N : ModuleCat ℤ} (s : Finset ι)
     (f : ι → (M ⟶ N)) (x : M) : (∑ i ∈ s, f i) x = ∑ i ∈ s, f i x := by
@@ -192,13 +177,13 @@ private theorem moduleCat_sum_sub_apply {ι : Type*} {M N : ModuleCat ℤ} (s : 
   | insert a s ha ih => simp [Finset.sum_insert ha]
 
 abbrev cubeTetrahedralChain : (integralSingularChains (Fin 3 → unitInterval)).X 3 :=
-  cubeChain (ULift.up (1 : ℤ) : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients)
+  cubeChain (ULift.up (1 : ℤ) : Homology.integerCoefficients)
 
 abbrev cubeTopFaceElement (i : Fin 3) : (integralSingularChains (Fin 3 → unitInterval)).X 2 :=
-  cubeTopFaceChain i (ULift.up (1 : ℤ) : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients)
+  cubeTopFaceChain i (ULift.up (1 : ℤ) : Homology.integerCoefficients)
 
 abbrev cubeBottomFaceElement (i : Fin 3) : (integralSingularChains (Fin 3 → unitInterval)).X 2 :=
-  cubeBottomFaceChain i (ULift.up (1 : ℤ) : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients)
+  cubeBottomFaceChain i (ULift.up (1 : ℤ) : Homology.integerCoefficients)
 
 theorem cubeTopFaceMap_mem_boundary (e : Equiv.Perm (Fin 3))
     (q : Convexity.StdSimplex ℝ (Fin 3)) :
@@ -214,10 +199,10 @@ theorem cubeTetrahedralChain_boundary :
     (integralSingularChains (Fin 3 → unitInterval)).d 3 2 cubeTetrahedralChain =
       ∑ i : Fin 3, (cubeTopFaceElement i - cubeBottomFaceElement i) := by
   have h := congrArg (fun k => k (ULift.up (1 : ℤ) :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients)) cubeChain_boundary
+    Homology.integerCoefficients)) cubeChain_boundary
   have h' : (integralSingularChains (Fin 3 → unitInterval)).d 3 2 cubeTetrahedralChain =
       (∑ i : Fin 3, (cubeTopFaceChain i - cubeBottomFaceChain i)) (ULift.up (1 : ℤ) :
-        DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients) := h
+        Homology.integerCoefficients) := h
   erw [moduleCat_sum_sub_apply Finset.univ] at h'
   exact h'
 

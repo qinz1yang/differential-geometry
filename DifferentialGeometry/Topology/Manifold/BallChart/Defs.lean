@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 
@@ -59,23 +63,12 @@ theorem continuous_boundaryMap : Continuous c.boundaryMap := by
   exact c.chart.contMDiffOn_toFun.continuousOn.comp_continuous
     continuous_subtype_val (fun x => c.sphere_subset_source x.2)
 
-theorem continuous_inclusion : Continuous (Subtype.val : c.Punctured → M) :=
+protected theorem continuous_inclusion : Continuous (Subtype.val : c.Punctured → M) :=
   continuous_subtype_val
 
-theorem inclusion_injective : Function.Injective (Subtype.val : c.Punctured → M) :=
-  Subtype.val_injective
-
-theorem isOpen_chart_image_ball : IsOpen (c.chart '' Metric.ball 0 1) := by
-  have hsub : Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1 ⊆ c.chart.toPartialEquiv.source :=
+theorem isOpen_chart_image_ball : IsOpen (c.chart '' Metric.ball 0 1) :=
+  c.chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball
     c.ball_subset_source
-  have hcont : ContinuousOn (⇑c.chart.toPartialEquiv.symm) c.chart.toPartialEquiv.target :=
-    c.chart.contMDiffOn_invFun.continuousOn
-  have hopen : IsOpen (c.chart.toPartialEquiv.target ∩
-      (⇑c.chart.toPartialEquiv.symm) ⁻¹' Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1) :=
-    hcont.isOpen_inter_preimage c.chart.open_target
-      (Metric.isOpen_ball (x := (0 : EuclideanSpace ℝ (Fin n))) (ε := 1))
-  rw [PartialEquiv.image_eq_target_inter_inv_preimage _ hsub]
-  exact hopen
 
 theorem isClosed_punctured : IsClosed {x : M | x ∉ c.chart '' Metric.ball 0 1} :=
   c.isOpen_chart_image_ball.isClosed_compl

@@ -1,25 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DistanceCurvatureEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersMinimalFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBoundedCurvatureFrontier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBoundedCurvatureFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersMinimalFrontier
+
+@[expose] public section
+
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
-  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
-  PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
   RealizedFiniteHorn.metricSpace RealizedFiniteHorn.charted RealizedFiniteHorn.smooth
   RealizedFiniteHorn.sigmaCompact
 
@@ -84,14 +86,14 @@ theorem nonempty_realizedFiniteHorn_of_curvatureEscapeRealization_of_escapeFinit
       ((nonempty_finiteControlledRadius_iff_realizedDistanceCurvatureEscape X).mp
         (h₁ eps hp (le_trans hle (min_le_left e₁ e₂)) X hne))⟩
 
-theorem boundedAtDistanceShell_of_escapeFiniteHornRealization_of_coneLimitProducer
+theorem boundedAtDistanceShell_of_escapeFiniteHornRealization_of_coneLimit
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (hesc : CurvatureEscapeRealization.{u} kappa sigma Phi)
     (hhorn : EscapeFiniteHornRealization.{u} kappa sigma Phi)
-    (hcone : FiniteHornConeLimitProducer.{u} kappa sigma Phi) :
+    (hcone : FiniteHornConeLimitShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi :=
-  boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimitProducer
+  boundedAtDistance_of_curvatureEscapeRealization_of_finiteHornConstruction_of_coneLimit
     hesc (escapeFiniteHornRealization_iff_finiteControlledRadiusFiniteHornRealization.mp hhorn)
     hcone
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

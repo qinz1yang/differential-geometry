@@ -3,12 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
-import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
+
+public section
 
 open Set
 
@@ -128,7 +130,7 @@ theorem IsTube.exists_isOrientable_frontier (ht : IsTube K N C D Dbd h N')
   have hNc : IsCombinatorialManifoldWithBoundary 3 Nc := hA.derivedNeighborhood K
   let BN := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) Nc
   have hFr : frontier Nc.space = BN.space := frontier_space_eq_boundaryComplex_space hNc
-  let _ : Finite BN.faces := ((Set.toFinite Nc.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BN.faces := ((Set.toFinite Nc.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BN := isCombinatorialManifold_boundaryComplex Nc hNc
   have hconnB : IsConnected BN.space := by
     rw [← hFr]
@@ -151,7 +153,7 @@ theorem exists_isOrientable_frontier_of_isCombinatorialManifoldWithBoundary
   let _ : Finite XK.faces := hfin.to_subtype
   let BX := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) XK
   have hFr : frontier XK.space = BX.space := frontier_space_eq_boundaryComplex_space hX
-  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BX.faces := ((Set.toFinite XK.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BX := isCombinatorialManifold_boundaryComplex XK hX
   have hconnB : IsConnected BX.space := hFr ▸ hc
   exact ⟨BX, inferInstance, hBman.isCombinatorialManifoldWithBoundary,
@@ -325,7 +327,7 @@ theorem IsHandleDecompositionOfTube.false_of_reversed_rim
         norm_num
         rw [hS₁0 t ht', h1 (1 - t) ht'', sub_sub_cancel]
       have hend := (hcyl.endMap_endpoints_of_isOrientable TN hTN hTNor hsubN
-        isPLHomeomorphOn_one_sub_Icc hfu).1
+        isPLHomeomorphOn_one_sub hfu).1
       norm_num at hend
   have hfwa : ∀ t ∈ Icc (0 : ℝ) 1, fw (a t) = f (a (1 - t)) := fun t ht' => by
     rw [hfwe (a t) (hac ⟨t, ht', rfl⟩), hra t ht']
@@ -410,7 +412,7 @@ theorem IsHandleDecompositionOfTube.false_of_reversed_rim
     norm_num
     rw [hS₁0 t ht', hσ1' (1 - t) ht'', hfwa (1 - t) ht'', sub_sub_cancel]
   have hend := (hcyl₂.endMap_endpoints_of_isOrientable TX hTX hTXor hsubX
-    isPLHomeomorphOn_one_sub_Icc hfu₂).1
+    isPLHomeomorphOn_one_sub hfu₂).1
   norm_num at hend
 
 end DifferentialGeometry.Topology.PiecewiseLinear

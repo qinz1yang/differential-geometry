@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import Mathlib.LinearAlgebra.Basis.SMul
+module
+
+public import Mathlib.LinearAlgebra.Basis.SMul
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+
+public section
 
 set_option autoImplicit false
 
@@ -8,8 +11,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -41,8 +44,8 @@ private theorem curvatureOperatorMatrixAt_scaleMetric
   simp only [curvatureOperatorMatrixAt, Module.Basis.isUnitSMul_apply,
     tensor04StandardAt]
   have hv := metricRm04At_scaleMetric_inv_sqrt_smul c hc g x
-    (vec4 (b (bivectorIndex3 i).1) (b (bivectorIndex3 i).2)
-      (b (bivectorIndex3 j).2) (b (bivectorIndex3 j).1))
+    (vec4 (b (Analysis.LinearAlgebra.bivectorIndex3 i).1) (b (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+      (b (Analysis.LinearAlgebra.bivectorIndex3 j).2) (b (Analysis.LinearAlgebra.bivectorIndex3 j).1))
   convert hv using 1 <;> congr 1
   ext k
   fin_cases k <;> rfl
@@ -53,7 +56,7 @@ theorem metricCurvatureOperatorRankAt_scaleMetric
     (hdim : Module.finrank ℝ (TangentSpace I x) = 3) :
     metricCurvatureOperatorRankAt (scaleMetric c hc g) x hdim =
       metricCurvatureOperatorRankAt g x hdim := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨b, hb⟩ := exists_orthonormalBasisAt g x hdim
   rw [metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
     (scaleMetric c hc g) x hdim _ (orthonormalBasisAt_scaleMetric c hc g x b hb),

@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open scoped BigOperators Manifold ContDiff
+open scoped BigOperators _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -18,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
 
 theorem exists_uhlenbeckFrame_on_Icc
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     (basisAt : ∀ x : M, Module.Basis Idx ℝ (TangentSpace I x)) :
@@ -30,11 +33,11 @@ theorem exists_uhlenbeckFrame_on_Icc
           (fun j y => basisAt y j) t x l k * ι t x i l) (Icc a b) t) ∧
       ∀ t ∈ Icc a b, ∀ x i j,
         movingFrameGramInFrame (metricCompInFrame S (fun k y => basisAt y k)) ι t x i j =
-          (S.family.metric a).inner x (basisAt x i) (basisAt x j) := by
+          (S.metric a).inner x (basisAt x i) (basisAt x j) := by
   let T := b - a
   have hT : 0 < T := sub_pos.mpr hab
-  let S₀ := (S.timeShift a).timeRestrict (RealTimeInterval.closed 0 T hT.le)
-  have hS₀ : IsSolutionOn S₀ := by
+  let S₀ := (S.timeShift a)
+  have hS₀ : IsSolutionOn S₀ (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le) := by
     apply isSolutionOn_timeRestrict (isSolutionOn_timeShift hS a)
     · intro s hs
       change s + a ∈ D.carrier
@@ -55,7 +58,7 @@ theorem exists_uhlenbeckFrame_on_Icc
       (fun t => uhlenbeckRupOfSolution S₀ (solutionInverseMetricComponents S₀ basisAt)
         (fun j y => basisAt y j) t x i k) (Icc 0 T) := by
     intro x i k
-    exact uhlenbeckRup_entry_continuousOn hT S₀ (solutionInverseMetricComponents S₀ basisAt)
+    exact uhlenbeckRup_entry_continuousOn S₀ (solutionInverseMetricComponents S₀ basisAt)
       (fun x i j => solutionInverseMetricComponents_entry_continuousOn hT S₀ hS₀ basisAt x i j)
       (fun x v w => ricciAt_continuousOn_time hT S₀ hS₀ x v w)
       (fun j y => basisAt y j) i k
@@ -99,10 +102,10 @@ theorem exists_uhlenbeckFrame_on_Icc
     have hz : ∀ i k, ι₀ 0 x i k = if i = k then 1 else 0 := hs.1 x
     change (∑ k : Idx, ∑ l : Idx,
       ι₀ (t - a) x i k * ι₀ (t - a) x j l *
-        (S.family.metric (t - a + a)).inner x (basisAt x k) (basisAt x l)) =
+        (S.metric (t - a + a)).inner x (basisAt x k) (basisAt x l)) =
       ∑ k : Idx, ∑ l : Idx,
         ι₀ 0 x i k * ι₀ 0 x j l *
-          (S.family.metric (0 + a)).inner x (basisAt x k) (basisAt x l) at hg
+          (S.metric (0 + a)).inner x (basisAt x k) (basisAt x l) at hg
     simpa [movingFrameGramInFrame, ι, metricCompInFrame, hz] using hg
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

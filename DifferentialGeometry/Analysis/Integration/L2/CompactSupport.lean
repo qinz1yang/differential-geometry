@@ -1,27 +1,30 @@
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
-import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.ContMDiffMap
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.SmoothApprox
-import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-open DifferentialGeometry.Geometry.Connection.Realization
+module
 
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.Realization
 
 noncomputable section
 
 open Manifold Set Filter Bundle CovariantDerivative
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -165,13 +168,6 @@ section DirectionalDerivative
 variable [T2Space M] [SigmaCompactSpace M]
 
 omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
-private lemma vectorFieldAction_eq_zero_of_vectorField_eq_zero
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : C^∞⟮I, M; ℝ⟯)
-    {x : M} (hx : X x = 0) :
-    vectorFieldAction I M X f x = 0 := by
-  simp [vectorFieldAction, hx]
-
-omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem compactlySupportedSmoothTangentSections_action_mem
     {X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯}
     (hX : X ∈ compactlySupportedSmoothTangentSections I M)
@@ -181,7 +177,7 @@ theorem compactlySupportedSmoothTangentSections_action_mem
     ((vectorFieldActionSmooth I M X f : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   have hcoe :
       ((vectorFieldActionSmooth I M X f : C^∞⟮I, M; ℝ⟯) : M → ℝ) =
-        vectorFieldAction I M X f := rfl
+        Geometry.VectorField.smoothVectorFieldAction I M X f := rfl
   rw [hcoe]
   refine HasCompactSupport.mono
     (f := fun x : M => tangentSpaceModelContinuousLinearEquiv (I := I) x (X x)) hX ?_
@@ -192,7 +188,7 @@ theorem compactlySupportedSmoothTangentSections_action_mem
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
     rw [map_zero]
     exact not_ne_iff.mp hXx
-  exact vectorFieldAction_eq_zero_of_vectorField_eq_zero X f this
+  simp [Geometry.VectorField.smoothVectorFieldAction, this]
 
 omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem compactlySupportedSmoothFunctions_action_of_smooth_section
@@ -204,7 +200,7 @@ theorem compactlySupportedSmoothFunctions_action_of_smooth_section
     ((vectorFieldActionSmooth I M X f : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   have hcoe :
       ((vectorFieldActionSmooth I M X f : C^∞⟮I, M; ℝ⟯) : M → ℝ) =
-        vectorFieldAction I M X f := rfl
+        Geometry.VectorField.smoothVectorFieldAction I M X f := rfl
   rw [hcoe]
   refine HasCompactSupport.mono' (f := (f : M → ℝ)) hf ?_
   intro x hx
@@ -219,7 +215,7 @@ theorem compactlySupportedSmoothFunctions_action_of_smooth_section
       rw [hmfd]
       exact mfderiv_const
     simp [mvfderiv, hmfd_zero]
-  simpa [vectorFieldAction] using this
+  simpa [Geometry.VectorField.smoothVectorFieldAction] using this
 
 end DirectionalDerivative
 
@@ -314,7 +310,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem compactlySupportedSmoothFunctions_memLp
     [T2Space M] [SigmaCompactSpace M]
@@ -384,7 +380,7 @@ private lemma eLpNorm_le_of_bound_and_support_le_measure
     have := eLpNorm_indicator_const_le (μ := μ) (s := K) (c := δ) p hKmeas.nullMeasurableSet
     simpa [one_div] using this
   have hδ_enorm : ‖(δ : ℝ)‖ₑ = ENNReal.ofReal δ := by
-    rw [Real.enorm_eq_ofReal hδ]
+    rw [Real.eNorm_eq_ofReal hδ]
   calc
     eLpNorm (K.indicator h) p μ ≤ eLpNorm (K.indicator (fun _ : M => δ)) p μ := h1
     _ ≤ ‖(δ : ℝ)‖ₑ * μ K ^ (p.toReal⁻¹) := h2
@@ -597,8 +593,8 @@ theorem compactlySupportedSmoothFunctions_dense_image_in_Lp
 
 end LpDensity
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2
 
 end

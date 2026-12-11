@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 
@@ -45,10 +48,10 @@ theorem boundary_eq (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :
     inl c d a (c.boundaryMap z) = inr c d a (d.boundaryMap (a z)) :=
   adjunction_coherence c.boundaryMap (d.boundaryMap ∘ a) z
 
-theorem continuous_inl : Continuous (inl c d a) :=
+protected theorem continuous_inl : Continuous (inl c d a) :=
   continuous_adjunctionCell c.boundaryMap (d.boundaryMap ∘ a)
 
-theorem continuous_inr : Continuous (inr c d a) :=
+protected theorem continuous_inr : Continuous (inr c d a) :=
   continuous_adjunctionLower c.boundaryMap (d.boundaryMap ∘ a)
 
 theorem inl_injective : Function.Injective (inl c d a) :=

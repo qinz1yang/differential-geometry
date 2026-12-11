@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+
+@[expose] public section
 
 open Set
 
@@ -125,7 +129,7 @@ open Classical in
 theorem isPLSphere_geometricLink_of_card_le_cofaces [FiniteDimensional ℝ E] {m : ℕ}
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {t : Finset E} (ht : t ∈ K.faces)
     (hcard : t.card = m + 2) (hK : ∀ u ∈ K.faces, t ⊆ u → u.card ≤ m + 2)
-    {x : E} (hx : x ∈ openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
     (hK' : IsSubdivision K' K) (hx' : {x} ∈ K'.faces) :
     IsPLSphere m (SimplicialComplex.geometricLink K' {x}).space := by
   obtain ⟨f, hf⟩ := exists_isPLHomeomorphOn_geometricLink_starAvoiding K ht hx hK' hx'
@@ -139,7 +143,7 @@ theorem isPLSphere_or_isPLBall_geometricLink_of_mem_openSimplex [FiniteDimension
     {v : E} (hv : v ∈ t)
     (h : IsPLSphere n (SimplicialComplex.geometricLink K {v}).space ∨
       IsPLBall n (SimplicialComplex.geometricLink K {v}).space)
-    {x : E} (hx : x ∈ openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
     (hK' : IsSubdivision K' K) (hx' : {x} ∈ K'.faces) :
     IsPLSphere n (SimplicialComplex.geometricLink K' {x}).space ∨
       IsPLBall n (SimplicialComplex.geometricLink K' {x}).space := by
@@ -198,7 +202,7 @@ theorem
     (hlower : IsPLBall k (SimplicialComplex.geometricLink
       (faceNeighborhood e ((barycentricSubdivision K).indep he)
         (e.filter fun v => ∃ σ ∈ L.faces, σ.centroid ℝ id = v)) {e.centroid ℝ id}).space) :
-    IsPLBall n (SimplicialComplex.geometricLink (derivedNeighborhood K L)
+    IsPLBall n (SimplicialComplex.geometricLink (PiecewiseLinear.derivedNeighborhood K L)
       {e.centroid ℝ id}).space := by
   have hK' := h.of_isSubdivision (barycentricSubdivision_isSubdivision K)
   have heL : (convexHull ℝ (e : Set E) ∩ L.space).Nonempty := by

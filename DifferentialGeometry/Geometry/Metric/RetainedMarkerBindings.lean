@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.Normed.Module.Convex
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem retained_marker_image_radius
     {P X A : Type*} [PseudoMetricSpace X]
@@ -88,24 +92,4 @@ theorem retained_marker_projected_half_buffer
         rw [mem_ball, dist_eq_norm]
         exact hd.trans_lt (by nlinarith [mul_pos hσ hρpx]))
 
-theorem retained_marker_selected_cloud_control {MP MI H : Type*} [PseudoMetricSpace H]
-    (f : MP → H) (ρ : MP → ℝ) (marker : MI → H → ℝ) (R : MI → ℝ)
-    (hR : ∀ i, 0 < R i) (hmarker : ∀ i, LipschitzWith 1 (marker i))
-    (hfull : ∀ p, ∃ i, marker i (f p) = R i)
-    (hsupport : ∀ i p, 0 < marker i (f p) → 3 * R i / 4 ≤ ρ p ∧ ρ p ≤ 5 * R i / 4)
-    (T : Set H) (select : H → MP) (hselect : ∀ x ∈ T, f (select x) = x)
-    (r : H → ℝ) {σ L : ℝ} (hr : ∀ x ∈ T, r x = σ * ρ (select x))
-    (hσ : 0 ≤ σ) (hL : 0 ≤ L) (hsmall : L * σ ≤ 1 / 5) :
-    ∀ x ∈ T, ∀ y ∈ T, dist y x ≤ L * max (r y) (r x) →
-      r x / (5 / 3) ≤ r y ∧ r y ≤ (5 / 3) * r x := by
-  intro x hx y hy hdist
-  have hn := nearby_scale_comparison_of_retained_markers f ρ marker R hR hmarker hfull
-    hsupport hσ hL hsmall (select x) (select y) (by
-      simpa only [hselect x hx, hselect y hy, ← hr x hx, ← hr y hy, dist_comm,
-        max_comm] using hdist)
-  rw [hr x hx, hr y hy]
-  have hlo := mul_le_mul_of_nonneg_left hn.1 hσ
-  have hup := mul_le_mul_of_nonneg_left hn.2 hσ
-  constructor <;> nlinarith
-
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

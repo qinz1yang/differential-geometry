@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
-import DifferentialGeometry.Tensor.Exterior.GlobalPoincare
-import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
+public import DifferentialGeometry.Geometry.Connection.GlobalParallelLine
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
+public import DifferentialGeometry.Geometry.Metric.ProductSlice
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.DifferentialForm.GlobalPoincare
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+public import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -35,7 +39,7 @@ theorem exists_global_gradient_potential_of_parallel_section
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hparallel : ∀ x, ∀ v : TangentSpace I x,
-      (LeviCivita (I := I) g) X x v = 0) :
+      (leviCivitaConnection (I := I) g) X x v = 0) :
     ∃ f : M → ℝ,
       ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧
       ∀ x, ∀ v : TangentSpace I x,
@@ -47,21 +51,13 @@ theorem exists_global_gradient_potential_of_parallel_section
     exact ContMDiff.clm_bundle_apply (b := id) g.contMDiff X.contMDiff
   let alpha : DifferentialGeometry.DifferentialForm I M 1 :=
     DifferentialGeometry.DifferentialForm.ofCotangent theta htheta
-  have hcovtheta :
-      (cotangentCov (LeviCivita (I := I) g)).toFun theta = 0 := by
-    funext x
-    apply ContinuousLinearMap.ext
-    intro v
-    apply ContinuousLinearMap.ext
-    intro y
-    rw [cotangentCov_metricDuality g
-      (X.contMDiff.mdifferentiableAt (by simp)) v y]
-    rw [hparallel x v]
-    simp
   have halpha : DifferentialGeometry.DifferentialForm.isClosed alpha := by
-    exact DifferentialGeometry.DifferentialForm.isClosed_of_cotangentCov_eq_zero_of_torsion_eq_zero
-      (LeviCivita (I := I) g) theta htheta hcovtheta
-      (LeviCivita_torsion_eq_zero (I := I) g)
+    exact isClosed_parallelTwoTensor_dual_of_parallel_section
+      g (totalNabla0SFun_metricTensorField_eq_zero g)
+      (X := X) hparallel (theta := theta)
+      (fun y v => by
+        simp [theta, DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply])
+      htheta
   obtain ⟨f, hf, hdf⟩ :=
     DifferentialGeometry.DifferentialForm.exists_global_potential alpha halpha
   refine ⟨f, hf, ?_⟩
@@ -78,7 +74,7 @@ theorem exists_globalIntegralCurve_of_unit_section
     (hunit : ∀ x, g.inner x (X x) (X x) = 1) :
     ∀ x : M, ∃ gamma : ℝ → M,
       And (gamma 0 = x) (IsMIntegralCurve gamma X) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let p : M := Classical.arbitrary M
   exact DifferentialGeometry.Analysis.ODE.exists_globalIntegralCurve_of_linearGrowth
     g hg X X.contMDiff p zero_le_one fun x => by
@@ -226,15 +222,6 @@ private noncomputable def globalIntegralCurveDiffeomorph
       contMDiff_toFun := hforward
       contMDiff_invFun := hreverse }
 
-private theorem globalIntegralCurveDiffeomorph_apply
-    [CompleteSpace E]
-    (X : Cₛ^∞⟮I; E, TangentSpace I⟯)
-    (hcomplete : ∀ x : M, ∃ gamma : ℝ → M,
-      And (gamma 0 = x) (IsMIntegralCurve gamma X))
-    (t : ℝ) (x : M) :
-    globalIntegralCurveDiffeomorph X hcomplete t x =
-      DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x t := rfl
-
 private theorem globalIntegralCurve_pairing_hasDerivAt
     [CompleteSpace E]
     (g : SmoothRiemannianMetric I M)
@@ -249,7 +236,7 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y r) x v)
         (mfderiv I I
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y r) x w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X
         (DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x t)
         (mfderiv I I
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y t) x v)
@@ -294,13 +281,13 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
     intro q _
     rfl
   have hshift :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt
+    DifferentialGeometry.Geometry.Metric.LieDerivative.flow_metric_pairing_hasDerivWithinAt
       (I := I) g (fun _ => X) 2 fam hfamOde hfamJoint 1 (by norm_num) x v w
   have hshiftAt : HasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) x)
         (mfderiv I I (fam u : M → M) x v)
         (mfderiv I I (fam u : M → M) x w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X
         ((fam 1 : M → M) x)
         (mfderiv I I (fam 1 : M → M) x v)
         (mfderiv I I (fam 1 : M → M) x w)) 1 :=
@@ -312,7 +299,7 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) x)
         (mfderiv I I (fam u : M → M) x v)
         (mfderiv I I (fam u : M → M) x w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g X
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g X
         ((fam 1 : M → M) x)
         (mfderiv I I (fam 1 : M → M) x v)
         (mfderiv I I (fam 1 : M → M) x w)) (t - t + 1) := by
@@ -344,14 +331,16 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
     rw [Function.comp_apply, hfamBack r]
     rfl
   rw [hfun] at hcomp
-  rw [globalIntegralCurveDiffeomorph_apply] at hcomp
+  have happly : ∀ y : M, globalIntegralCurveDiffeomorph X hcomplete t y =
+      DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y t := fun y => rfl
+  rw [happly] at hcomp
   have hderivOne :
       mfderiv I I (globalIntegralCurveDiffeomorph X hcomplete t : M → M) x =
         mfderiv I I
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y t) x := by
     apply Filter.EventuallyEq.mfderiv_eq
     filter_upwards with y
-    rw [globalIntegralCurveDiffeomorph_apply]
+    rw [happly]
   rw [hderivOne] at hcomp
   simpa only [mul_one] using hcomp
 
@@ -362,7 +351,7 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
     (hcomplete : ∀ x : M, ∃ gamma : ℝ → M,
       And (gamma 0 = x) (IsMIntegralCurve gamma X))
     (hparallel : ∀ x, ∀ q : TangentSpace I x,
-      (LeviCivita (I := I) g) X x q = 0)
+      (leviCivitaConnection (I := I) g) X x q = 0)
     (t : ℝ) (x : M) (v w : TangentSpace I x) :
     g.inner (DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x t)
         (mfderiv I I
@@ -381,7 +370,7 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
     have h := globalIntegralCurve_pairing_hasDerivAt
       g X hcomplete r x v w
     apply h.congr_deriv
-    rw [DifferentialGeometry.PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+    rw [DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
     rw [hparallel, hparallel]
     simp
   have hzero : DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x 0 = x :=
@@ -432,7 +421,6 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
     simpa only [ContinuousLinearMap.id_apply] using hconst.symm
 
 private theorem mfderiv_globalIntegralCurve_joint_apply
-    [CompleteSpace E]
     (X : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hcomplete : ∀ x : M, ∃ gamma : ℝ → M,
       And (gamma 0 = x) (IsMIntegralCurve gamma X))
@@ -463,7 +451,6 @@ private theorem mfderiv_globalIntegralCurve_joint_apply
   rw [mfderiv_prod_eq_add_apply hPhiMD, htime]
 
 private theorem mfderiv_globalIntegralCurve_product_apply
-    [CompleteSpace E]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'}
@@ -606,25 +593,22 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
       TangentSpace I⟯)
     (hunit : ∀ x, g.inner x (X x) (X x) = 1)
     (hparallel : ∀ x, ∀ v : TangentSpace I x,
-      (LeviCivita (I := I) g) X x v = 0) :
+      (leviCivitaConnection (I := I) g) X x v = 0) :
     ∃ (f : M → ℝ)
       (_ : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
       (_ : ∀ x, ∀ v : TangentSpace I x,
         mvfderiv (I := I) f x v = g.inner x (X x) v)
       (_ : ∀ x, f x = 0 →
         ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x),
-      ∃ hcs : ChartedSpace
+      ∃ _ : ChartedSpace
           (DifferentialGeometry.Topology.Morse.MorseModel m)
           (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0),
-        let _ := hcs
-        ∃ hmanifold : IsManifold
+        ∃ _ : IsManifold
             (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
             (↑(⊤ : ℕ∞) : WithTop ℕ∞)
             (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0),
-          let _ := hmanifold
-          ∃ hσ : SigmaCompactSpace
+          ∃ _ : SigmaCompactSpace
               (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0),
-            let _ := hσ
             ∃ h : SmoothRiemannianMetric
                 (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
                 (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0),
@@ -708,20 +692,17 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
     norm_num at hxX
   let hcs := DifferentialGeometry.Topology.Morse.manifoldLevelSetChartedSpace
     I f 0 hf hreg
-  let _ := hcs
   have hmanifold : IsManifold
       (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
       (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0) :=
     DifferentialGeometry.Topology.Morse.manifoldLevelSetIsManifold
       I f 0 hf hreg
-  let _ := hmanifold
   have hclosed : IsClosed {x : M | f x = 0} :=
     isClosed_eq hf.continuous continuous_const
   let hσ : SigmaCompactSpace
       (DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0) :=
     hclosed.sigmaCompactSpace
-  let _ := hσ
   refine ⟨f, hf, hdf, hreg, hcs, hmanifold, hσ, ?_⟩
   let hcomplete := exists_globalIntegralCurve_of_unit_section g hg X hunit
   let forward :
@@ -766,7 +747,7 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
         DifferentialGeometry.Analysis.ODE.curveAt X hcomplete p.2 p.1) := by
     let _ : CompleteSpace
         (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) :=
-      FiniteDimensional.complete ℝ
+      FiniteDimensional.completeSpace ℝ
         (DifferentialGeometry.Topology.Morse.MorseModel (m + 1))
     exact DifferentialGeometry.Analysis.ODE.contMDiff_globalFlow_joint_of_complete
       X X.contMDiff hcomplete
@@ -823,7 +804,7 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
     { toEquiv := e
       contMDiff_toFun := hforward
       contMDiff_invFun := hbackward }
-  let G := Diffeomorph.pullbackMetricCross g F
+  let G := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g F
   let h := G.sliceFst 0
   have hGcomplete : RiemannianMetricComplete
       (I := (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)).prod 𝓘(ℝ, ℝ)) G :=
@@ -979,7 +960,7 @@ theorem exists_global_product_diffeomorph_with_potential_from_parallel_unit_sect
               (show TangentSpace (J.prod 𝓘(ℝ, ℝ)) (y, 0) from (u, 0)))
             ((mfderiv (J.prod 𝓘(ℝ, ℝ)) I (fun w => F w) (y, 0))
               (show TangentSpace (J.prod 𝓘(ℝ, ℝ)) (y, 0) from (v, 0))) := by
-          exact Diffeomorph.pullbackMetricCross_inner g F (y, 0)
+          exact DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g F (y, 0)
             (show TangentSpace (J.prod 𝓘(ℝ, ℝ)) (y, 0) from (u, 0))
             (show TangentSpace (J.prod 𝓘(ℝ, ℝ)) (y, 0) from (v, 0))
         _ = g.inner y.1 du dv := by
@@ -1013,19 +994,15 @@ theorem exists_global_product_diffeomorph_from_parallel_unit_section
       TangentSpace I⟯)
     (hunit : ∀ x, g.inner x (X x) (X x) = 1)
     (hparallel : ∀ x, ∀ v : TangentSpace I x,
-      (LeviCivita (I := I) g) X x v = 0) :
+      (leviCivitaConnection (I := I) g) X x v = 0) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace
+      (_ : ChartedSpace
         (DifferentialGeometry.Topology.Morse.MorseModel m) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      ∃ _ : IsManifold
           (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
           (↑(⊤ : ℕ∞) : WithTop ℕ∞) N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ h : SmoothRiemannianMetric
                 (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)) N,
               And (ConnectedSpace N)
@@ -1070,9 +1047,6 @@ theorem exists_global_product_diffeomorph_from_parallel_unit_section
       F, hF, hdirection, hconnected, hsimplyConnected, hmetric⟩ :=
     exists_global_product_diffeomorph_with_potential_from_parallel_unit_section
       g hg X hunit hparallel
-  let _ := hcs
-  let _ := hmanifold
-  let _ := hσ
   exact ⟨DifferentialGeometry.Topology.Morse.LevelSetSpace (M := M) f 0,
     inferInstance, hcs, hmanifold, inferInstance, hσ, h,
     hconnected, hsimplyConnected, hhcomplete, F, hdirection, hmetric⟩
@@ -1095,17 +1069,13 @@ theorem ContMDiffVectorSubbundle.exists_global_product_diffeomorph_of_rank_eq_on
     (hSrank : S.rank = 1)
     (hS : IsParallelSubmoduleFamily g S.fiber) :
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace
+      (_ : ChartedSpace
         (DifferentialGeometry.Topology.Morse.MorseModel m) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      ∃ _ : IsManifold
           (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
           (↑(⊤ : ℕ∞) : WithTop ℕ∞) N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ h : SmoothRiemannianMetric
                 (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)) N,
               And (ConnectedSpace N)
@@ -1155,10 +1125,6 @@ theorem ContMDiffVectorSubbundle.exists_global_product_diffeomorph_of_rank_eq_on
     exists_global_product_diffeomorph_from_parallel_unit_section
       g hg X hunit hparallel
   let _ := topologyN
-  let _ := hcs
-  let _ := hmanifold
-  let _ := ht2
-  let _ := hσ
   refine ⟨N, topologyN, hcs, hmanifold, ht2, hσ, h,
     hconnected, hsimplyConnected, hhcomplete, F, ?_, hmetric⟩
   intro y t

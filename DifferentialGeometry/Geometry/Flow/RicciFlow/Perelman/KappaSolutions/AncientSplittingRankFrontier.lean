@@ -1,22 +1,57 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNegativeTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductEuclidean
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNegativeTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -27,7 +62,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientSplittingRankFrontierTopology : TopologicalSpace F.M := F.topology
 local instance ancientSplittingRankFrontierCharted : ChartedSpace H F.M := F.charted
@@ -54,22 +89,22 @@ local instance ancientSplittingRankFrontierSemilocallySimplyConnected :
 
 def ancientCurvatureOperatorImageRank (t : ℝ) (x : F.M) : ℕ :=
   Module.finrank ℝ
-    (curvatureOperatorImageAt (I := I) (F.S.base.metric t) x
-      ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+    (curvatureOperatorImageAt (I := I) (F.S.metric t) x
+      ⟨metricRm04At (I := I) (F.S.metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (F.S.base.metric t) x⟩)
+          (I := I) (F.S.metric t) x⟩)
 
 def AncientCurvatureOperatorConstantRank (q : ℕ) : Prop :=
   ∀ t : ℝ, t ≤ 0 → ∀ x : F.M, ancientCurvatureOperatorImageRank (I := I) F t x = q
 
 def AncientCurvatureOperatorKernelParallel : Prop :=
   ∀ t : ℝ, t ≤ 0 →
-    IsParallelContinuousAlternatingSubmoduleFamily (F.S.base.metric t)
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric t)
       (fun x : F.M =>
-        curvatureOperatorKernelAt (I := I) (F.S.base.metric t) x
-          ⟨metricRm04At (I := I) (F.S.base.metric t) x,
+        curvatureOperatorKernelAt (I := I) (F.S.metric t) x
+          ⟨metricRm04At (I := I) (F.S.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (F.S.base.metric t) x⟩)
+              (I := I) (F.S.metric t) x⟩)
 
 def AncientCurvatureOperatorConstantRankParallelKernel : Prop :=
   ∃ q : ℕ, (q = 0 ∨ q = 1) ∧
@@ -89,23 +124,23 @@ theorem ancientCurvatureOperatorConstantRankParallelKernel_of_terminal_null_plan
         F.rmNormSq (I := I) t x ≤ C)
     (hnotFlat : PointedFlowNotFlat (I := I) F)
     (x₀ : F.M) (v w : TangentSpace I x₀)
-    (hplane : 0 < (F.S.base.metric 0).inner x₀ v v * (F.S.base.metric 0).inner x₀ w w -
-      ((F.S.base.metric 0).inner x₀ v w) ^ 2)
-    (hnull : metricRm04StandardAt (F.S.base.metric 0) x₀ v w w v = 0) :
+    (hplane : 0 < (F.S.metric 0).inner x₀ v v * (F.S.metric 0).inner x₀ w w -
+      ((F.S.metric 0).inner x₀ v w) ^ 2)
+    (hnull : metricRm04StandardAt (F.S.metric 0) x₀ v w w v = 0) :
     AncientCurvatureOperatorConstantRankParallelKernel F := by
   let _ : ConnectedSpace F.M := hconnected
-  have hnonflat : ∃ t ≤ (0 : ℝ), ∃ x : F.M, metricRm04At (F.S.base.metric t) x ≠ 0 := by
+  have hnonflat : ∃ t ≤ (0 : ℝ), ∃ x : F.M, metricRm04At (F.S.metric t) x ≠ 0 := by
     obtain ⟨t, ht, x, hx⟩ := hnotFlat
     refine ⟨t, ht, x, ?_⟩
     intro hz
     apply hx
-    exact (DifferentialGeometry.Tensor0SBundle.normSq0S_eq_zero_iff _ x 4 _).mpr hz
-  have hcomp (t : ℝ) (ht : t ≤ 0) : RiemannianMetricComplete (F.S.base.metric t) :=
+    exact (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff _ x 4 _).mpr hz
+  have hcomp (t : ℝ) (ht : t ≤ 0) : RiemannianMetricComplete (F.S.metric t) :=
     ⟨hcomplete t ht⟩
-  have hcar : Set.Iic (0 : ℝ) ⊆ ancientTimeInterval.carrier := fun _ ht => ht
-  have hreg : Set.Iio (0 : ℝ) ⊆ ancientTimeInterval.regular := fun _ ht => ht
+  have hcar : Set.Iic (0 : ℝ) ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := fun _ ht => ht
+  have hreg : Set.Iio (0 : ℝ) ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := fun _ ht => ht
   have hcone (t : ℝ) (ht : t ≤ 0) (x : F.M) :
-      metricAlgebraicCurvatureTensorAt (F.S.base.metric t) x ∈
+      metricAlgebraicCurvatureTensorAt (F.S.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) :=
     curvatureOperator_nonnegative_of_complete_ancient F.S F.isSolution
       (fun _ hr => hcar (hr.trans ht))
@@ -133,22 +168,22 @@ theorem scalar_pos_at_zero_of_constantRank_one
     ∀ x : F.M, 0 < F.S.scalar 0 x := by
   intro x
   have hcone : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M)
-      (F.S.base.metric 0) x ∈
+      (F.S.metric 0) x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
     apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
     intro n c v w
     have h := hcurvature 0 le_rfl x n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
   exact metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
-    (I := I) hdim (F.S.base.metric 0) x hcone (hrank 0 le_rfl x)
+    (I := I) hdim (F.S.metric 0) x hcone (hrank 0 le_rfl x)
 
 theorem ancient_fixed_universal_cover_product_of_null_plane_of_frontier
     (hconnected : ConnectedSpace F.M)
     (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
     (hfrontier : AncientNullPlaneSplittingFrontier (I := I) F) :
     let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
+    ∃ G : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, 0, 0} (I := 𝓡 2) DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
       let _ : TopologicalSpace G.M := G.topology
       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
       let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
@@ -162,19 +197,19 @@ theorem ancient_fixed_universal_cover_product_of_null_plane_of_frontier
       ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
         ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
           (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-          (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
+          (UniversalCover.liftedMetric (I := I) (F.S.metric t)).inner (Phi (y, s))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
               (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-            (G.S.family.metric t).inner y v w + a * c :=
+            (G.S.metric t).inner y v w + a * c :=
   ancient_fixed_universal_cover_product_of_negative_time_splitting F hconnected hcomplete
     hfrontier.2
 
-open DifferentialGeometry.Geometry.Riemannian in
+open DifferentialGeometry.Geometry.Curvature.DimensionTwo in
 theorem nonempty_terminalSurfaceProduct_of_frontier
     (hconnected : ConnectedSpace F.M)
     (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
     (hfrontier : AncientNullPlaneSplittingFrontier (I := I) F) :
-    Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) := by
+    Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0)) := by
   let _ : ConnectedSpace F.M := hconnected
   obtain ⟨G, hG⟩ :=
     ancient_fixed_universal_cover_product_of_null_plane_of_frontier F hconnected hcomplete
@@ -196,13 +231,13 @@ theorem nonempty_terminalSurfaceProduct_of_frontier
     t2 := G.t2
     sigmaCompact := G.sigmaCompact
     connected := hconnG
-    h := G.S.family.metric 0
+    h := G.S.metric 0
     Phi := Phi
     product := fun y s v w a c => hprod 0 le_rfl y s v w a c
     complete := ⟨hcompleteG 0 le_rfl⟩
     positive :=
       hasPositiveSectionalCurvature_of_forall_metricScalarAt_pos_of_finrank_eq_two
-        (G.S.family.metric 0) hdim2 (fun y => hscalarG 0 le_rfl y) }⟩
+        (G.S.metric 0) hdim2 (fun y => hscalarG 0 le_rfl y) }⟩
 
 theorem terminalNullPlaneSplitting_of_frontier
     (hconnected : ConnectedSpace F.M)
@@ -214,69 +249,7 @@ theorem terminalNullPlaneSplitting_of_frontier
 
 end AncientSplitting
 
-section PointwiseInsufficiency
 
-private def degenerateCurvatureOperatorFamily (t : ℝ) :
-    (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) where
-  toFun x := fun i => (if i = 0 then 1 else t) * x i
-  map_add' x y := by
-    funext i
-    simp only [Pi.add_apply]
-    ring
-  map_smul' c x := by
-    funext i
-    simp only [Pi.smul_apply, RingHom.id_apply]
-    ring
-
-private theorem degenerateCurvatureOperatorFamily_nonneg (t : ℝ) (ht : 0 ≤ t)
-    (x : Fin 3 → ℝ) :
-    0 ≤ ∑ i, x i * (degenerateCurvatureOperatorFamily t x) i := by
-  have h1 : (1 : Fin 3) ≠ 0 := by decide
-  have h2 : (2 : Fin 3) ≠ 0 := by decide
-  simp only [degenerateCurvatureOperatorFamily, LinearMap.coe_mk, AddHom.coe_mk,
-    Fin.sum_univ_three, h1, h2, ite_false, ite_true, one_mul]
-  nlinarith [sq_nonneg (x 0), sq_nonneg (x 1), sq_nonneg (x 2)]
-
-private theorem degenerateCurvatureOperatorFamily_ker_zero :
-    (degenerateCurvatureOperatorFamily 0).ker ≠ ⊥ := by
-  rw [Submodule.ne_bot_iff]
-  refine ⟨(fun i : Fin 3 => if i = 0 then (0 : ℝ) else 1), ?_, ?_⟩
-  · rw [LinearMap.mem_ker]
-    funext i
-    by_cases hi : i = 0 <;> simp [degenerateCurvatureOperatorFamily, hi]
-  · intro h
-    have h1 := congrFun h 1
-    simp at h1
-
-private theorem degenerateCurvatureOperatorFamily_ker_one :
-    (degenerateCurvatureOperatorFamily 1).ker = ⊥ := by
-  rw [Submodule.eq_bot_iff]
-  intro x hx
-  funext i
-  have h := congrFun (LinearMap.mem_ker.mp hx) i
-  simpa [degenerateCurvatureOperatorFamily] using h
-
-theorem exists_posSemidefinite_family_with_nonconstant_kernel :
-    ∃ A : ℝ → ((Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)),
-      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ x : Fin 3 → ℝ,
-        0 ≤ ∑ i, x i * (A t x) i) ∧
-      (A 0).ker ≠ ⊥ ∧ (A 1).ker = ⊥ :=
-  ⟨degenerateCurvatureOperatorFamily,
-    fun t ht x => degenerateCurvatureOperatorFamily_nonneg t ht.1 x,
-    degenerateCurvatureOperatorFamily_ker_zero,
-    degenerateCurvatureOperatorFamily_ker_one⟩
-
-theorem exists_posSemidefinite_family_with_constant_kernel :
-    ∃ A : ℝ → ((Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)),
-      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ x : Fin 3 → ℝ,
-        0 ≤ ∑ i, x i * (A t x) i) ∧
-      ∀ t ∈ Set.Icc (0 : ℝ) 1, (A t).ker = (A 0).ker :=
-  ⟨fun _ => degenerateCurvatureOperatorFamily 0,
-    fun _ _ x => degenerateCurvatureOperatorFamily_nonneg 0 le_rfl x,
-    fun _ _ => rfl⟩
-
-end PointwiseInsufficiency
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

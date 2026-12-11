@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport
 
-open AlongCurve CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -39,16 +43,15 @@ theorem covDeriv_comp_affine
         deriv_comp_mul_left c (fun r : ℝ => f (r + d)) t
       _ = c • deriv f (c * t + d) := by rw [deriv_comp_add_const]
   rw [hderiv, hderiv,
-    ChartChristoffel.contraction_smul_left, smul_add]
+    ParallelTransport.contraction_smul_left, smul_add]
 
-namespace Variation
+
 
 noncomputable def curveVelocity (γ : ℝ → M) (t : ℝ) : TangentSpace I (γ t) :=
   mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)
 
-end Variation
 
-open Variation
+
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem curveVelocity_comp_affine
@@ -97,4 +100,4 @@ theorem curveVelocity_comp_affine
     simp
   with_unfolding_all exact hA
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Connection.ParallelTransport

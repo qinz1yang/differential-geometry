@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+
+public section
 
 noncomputable section
 
@@ -51,7 +54,7 @@ theorem rawBundleConnLap_multilinear_pullbackFiberwiseLinearEquiv
   intro i hi
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
-  exact multilinear_secondCovDeriv_pullbackFiberwiseLinearEquiv φ hφ cov (LeviCivita g) k hT
+  exact multilinear_secondCovDeriv_pullbackFiberwiseLinearEquiv φ hφ cov (leviCivitaConnection g) k hT
     ((smoothOrthoFrame_smooth g x i).mdifferentiableAt (by simp)) (smoothOrthoFrame g x i x)
 
 theorem rawBundleConnLap_alternating_pullbackFiberwiseLinearEquiv
@@ -66,7 +69,7 @@ theorem rawBundleConnLap_alternating_pullbackFiberwiseLinearEquiv
       (I.prod 𝓘(ℝ, F₂ [⋀^Fin k]→L[ℝ] ℝ)) 2
       (fun y => (⟨y, T y⟩ : TotalSpace
         (F₂ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ)))) x) :
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₂ (Bundle.Trivial M ℝ)))) x) :
     rawBundleConnLap g
       (alternating
         (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov) k)
@@ -81,7 +84,7 @@ theorem rawBundleConnLap_alternating_pullbackFiberwiseLinearEquiv
   intro i hi
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
-  exact alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv φ hφ cov (LeviCivita g) k hT
+  exact alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv φ hφ cov (leviCivitaConnection g) k hT
     ((smoothOrthoFrame_smooth g x i).mdifferentiableAt (by simp)) (smoothOrthoFrame g x i x)
 
 end DifferentialGeometry.Geometry.Connection

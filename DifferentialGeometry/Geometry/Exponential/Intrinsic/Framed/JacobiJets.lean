@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,10 +12,10 @@ noncomputable section
 open Bundle
 open scoped Bundle Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
+
+
+
 
 universe u uE uH
 
@@ -27,26 +28,26 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def intrinsicLaunch3
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (q : (Real × Real) × Real) : M :=
-  intrinsicGeodesic (I := I) g hEnorm p
+  Geodesic.intrinsicGeodesic (I := I) g hEnorm p
     (show TangentSpace I p from u + q.1.1 • a + q.1.2 • b) q.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunch3_smooth
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) :
     ContMDiff
       (((modelWithCornersSelf Real Real).prod
@@ -74,29 +75,29 @@ theorem intrinsicLaunch3_smooth
   have hcomp :=
     (intrinsicFiber_smooth (I := I) g hEnorm p).comp hlaunch
   have heq :
-      ((fun v : E => expMapIntrinsic (I := I) g hEnorm p
+      ((fun v : E => Geodesic.expMapIntrinsic (I := I) g hEnorm p
           (show TangentSpace I p from v)) ∘ launch) =
         intrinsicLaunch3 (I := I) g hEnorm p u a b := by
     funext q
-    change intrinsicGeodesic (I := I) g hEnorm p
+    change Geodesic.intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from launch q) 1 =
-      intrinsicGeodesic (I := I) g hEnorm p
+      Geodesic.intrinsicGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from u + q.1.1 • a + q.1.2 • b) q.2
     unfold launch
-    convert intrinsicGeodesic_smul (I := I) g hEnorm p
+    convert Geodesic.intrinsicGeodesic_smul (I := I) g hEnorm p
       (show TangentSpace I p from u + q.1.1 • a + q.1.2 • b) q.2 using 1
     rfl
   rw [heq] at hcomp
   exact hcomp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def intrinsicLaunchJ
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (q : Real × Real) :
     TangentSpace I
       (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)) :=
@@ -105,14 +106,14 @@ noncomputable def intrinsicLaunchJ
     I (intrinsicLaunch3 (I := I) g hEnorm p u a b)
     ((q.1, 0), q.2) ((0, 1), 0)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchJ_smooth
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) :
     ContMDiff
       ((modelWithCornersSelf Real Real).prod
@@ -172,14 +173,14 @@ theorem intrinsicLaunchJ_smooth
   rw [hfun]
   exact hcomp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def intrinsicLaunchJet
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (n : Nat) (q : Real × Real) :
     TangentSpace I
       (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)) :=
@@ -187,34 +188,34 @@ noncomputable def intrinsicLaunchJet
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
   let V : forall r t : Real, TangentSpace I (f r t) := fun r t =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t)
-  Variation.covFstIter (I := I) g f n V q.1 q.2
+  Comparison.Variation.Covariant.covFstIter (I := I) g f n V q.1 q.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp]
 theorem intrinsicLaunchJet_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (q : Real × Real) :
     intrinsicLaunchJet (I := I) g hEnorm p u a b 0 q =
       intrinsicLaunchJ (I := I) g hEnorm p u a b q :=
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp]
 theorem intrinsicLaunchJet_succ
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (n : Nat) (r t : Real) :
     intrinsicLaunchJet (I := I) g hEnorm p u a b (Nat.succ n) (r, t) =
-      Variation.covFst (I := I) g
+      Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g
         (fun s v =>
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), v))
         (fun s v =>
@@ -222,14 +223,14 @@ theorem intrinsicLaunchJet_succ
         r t :=
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchJet_smooth
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (n : Nat) :
     ContMDiff
       ((modelWithCornersSelf Real Real).prod
@@ -255,17 +256,17 @@ theorem intrinsicLaunchJet_smooth
     simpa only [f, V] using
       intrinsicLaunchJ_smooth (I := I) g hEnorm p u a b
   have hjet :=
-    Variation.covFstIter_smooth (I := I) g f V hV n
+    Comparison.Variation.Covariant.covFstIter_smooth (I := I) g f V hV n
   simpa only [f, V, intrinsicLaunchJet] using hjet
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchMix_smooth
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) :
     let f : Real → Real → M := fun r t =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
@@ -278,7 +279,7 @@ theorem intrinsicLaunchMix_smooth
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (f q.1 q.2)
-          (Variation.covFst (I := I) g f V q.1 q.2) :
+          (Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V q.1 q.2) :
             TangentBundle I M)) := by
   dsimp only
   let f : Real → Real → M := fun r t =>
@@ -295,23 +296,23 @@ theorem intrinsicLaunchMix_smooth
             (f q.1 q.2) (V q.1 q.2) : TangentBundle I M)) := by
     simpa only [f, V] using
       intrinsicLaunchJ_smooth (I := I) g hEnorm p u a b
-  exact Variation.cov_fst_smooth (I := I) g f V hV
+  exact Comparison.Variation.Covariant.cov_fst_smooth (I := I) g f V hV
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicMixDeriv_smooth
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) :
     let f : Real → Real → M := fun r t =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
     let V : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
       intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t)
     let W : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
-      Variation.covFst (I := I) g f V r t
+      Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r t
     ContMDiff
       ((modelWithCornersSelf Real Real).prod
         (modelWithCornersSelf Real Real))
@@ -319,7 +320,7 @@ theorem intrinsicMixDeriv_smooth
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (f q.1 q.2)
-          (Variation.covSnd (I := I) g f W q.1 q.2) :
+          (Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f W q.1 q.2) :
             TangentBundle I M)) := by
   dsimp only
   let f : Real → Real → M := fun r t =>
@@ -327,7 +328,7 @@ theorem intrinsicMixDeriv_smooth
   let V : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t)
   let W : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
-    Variation.covFst (I := I) g f V r t
+    Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r t
   have hW :
       ContMDiff
         ((modelWithCornersSelf Real Real).prod
@@ -338,16 +339,16 @@ theorem intrinsicMixDeriv_smooth
             (f q.1 q.2) (W q.1 q.2) : TangentBundle I M)) := by
     simpa only [f, V, W] using
       intrinsicLaunchMix_smooth (I := I) g hEnorm p u a b
-  exact Variation.cov_snd_smooth (I := I) g f W hW
+  exact Comparison.Variation.Covariant.cov_snd_smooth (I := I) g f W hW
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchDir_smooth
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (v : (Real × Real) × Real) :
     ContMDiff
       ((modelWithCornersSelf Real Real).prod
@@ -411,20 +412,20 @@ theorem intrinsicLaunchDir_smooth
   rw [hfun]
   exact hcomp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchA_eq
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (q : Real × Real) :
     mfderiv
         (modelWithCornersSelf Real ((Real × Real) × Real))
         I (intrinsicLaunch3 (I := I) g hEnorm p u a b)
         ((q.1, 0), q.2) ((1, 0), 0) =
-      Variation.varFst (I := I)
+      Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I)
         (fun s t : Real =>
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), t))
         q.1 q.2 := by
@@ -461,28 +462,28 @@ theorem intrinsicLaunchA_eq
   rw [hι'] at hcomp
   rw [show F ∘ ι = fun r : Real ↦
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), q.2) by rfl] at hcomp
-  simpa only [D, F, ι, Function.comp_apply, Variation.varFst] using hcomp.symm
+  simpa only [D, F, ι, Function.comp_apply, Comparison.Variation.Covariant.TwoParameterFields.varFst] using hcomp.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchA_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (t : Real) :
-    Variation.varFst (I := I)
+    Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I)
         (fun s v : Real =>
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), v)) 0 t =
-      intrinsicJacobi (I := I) g hEnorm p u a t := by
-  unfold Variation.varFst intrinsicJacobi
+      Variation.intrinsicJacobi (I := I) g hEnorm p u a t := by
+  unfold Comparison.Variation.Covariant.TwoParameterFields.varFst Variation.intrinsicJacobi
   have hfun :
       (fun r : Real =>
-        intrinsicGeodesic (I := I) g hEnorm p
+        Geodesic.intrinsicGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from u + r • a + (0 : Real) • b) t) =
         fun r : Real =>
-          intrinsicGeodesic (I := I) g hEnorm p
+          Geodesic.intrinsicGeodesic (I := I) g hEnorm p
             (show TangentSpace I p from u + r • a) t := by
     funext r
     simp
@@ -492,20 +493,20 @@ theorem intrinsicLaunchA_zero
   convert h using 1
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchT_eq
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (q : Real × Real) :
     mfderiv
         (modelWithCornersSelf Real ((Real × Real) × Real))
         I (intrinsicLaunch3 (I := I) g hEnorm p u a b)
         ((q.1, 0), q.2) ((0, 0), 1) =
-      Variation.varSnd (I := I)
+      Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I)
         (fun s t : Real =>
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), t))
         q.1 q.2 := by
@@ -542,16 +543,16 @@ theorem intrinsicLaunchT_eq
   rw [hι'] at hcomp
   rw [show F ∘ ι = fun v : Real ↦
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), v) by rfl] at hcomp
-  simpa only [D, F, ι, Function.comp_apply, Variation.varSnd] using hcomp.symm
+  simpa only [D, F, ι, Function.comp_apply, Comparison.Variation.Covariant.TwoParameterFields.varSnd] using hcomp.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchJ_eq
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (q : Real × Real) :
     intrinsicLaunchJ (I := I) g hEnorm p u a b q =
       mfderiv (modelWithCornersSelf Real Real) I
@@ -592,18 +593,18 @@ theorem intrinsicLaunchJ_eq
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, s), q.2) by rfl] at hcomp
   simpa only [D, F, ι, Function.comp_apply, intrinsicLaunchJ] using hcomp.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchA_self
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a : E) (r t : Real) :
     let f : Real → Real → M := fun s v =>
       intrinsicLaunch3 (I := I) g hEnorm p u a a ((s, 0), v)
-    Variation.varFst (I := I) f r t =
+    Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f r t =
       intrinsicLaunchJ (I := I) g hEnorm p u a a (r, t) := by
   dsimp only
   let f : Real → Real → M := fun s v =>
@@ -623,10 +624,10 @@ theorem intrinsicLaunchA_self
           ∞ (fun q : Real × Real => ((q.1, (0 : Real)), q.2)) :=
       (contMDiff_fst.prodMk contMDiff_const).prodMk contMDiff_snd
     exact (intrinsicLaunch3_smooth (I := I) g hEnorm p u a a).comp hincl
-  have hf : Variation.IsSmoothVariation (I := I) f :=
+  have hf : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) f :=
     hfSmooth.of_le ENat.LEInfty.out
   have hshift :=
-    Variation.varFst_shift (I := I) f hf r t
+    Comparison.Variation.Covariant.varFst_shift (I := I) f hf r t
   have hfamily :
       (fun s v : Real => f (r + s) v) =
         fun s v : Real =>
@@ -636,8 +637,8 @@ theorem intrinsicLaunchA_self
     rw [add_assoc]
   rw [hfamily] at hshift
   calc
-    Variation.varFst (I := I) f r t =
-        Variation.varFst (I := I)
+    Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f r t =
+        Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I)
           (fun s v : Real =>
             intrinsicLaunch3 (I := I) g hEnorm p u a a ((r, s), v))
           0 t := hshift.symm
@@ -648,43 +649,43 @@ theorem intrinsicLaunchA_self
     _ = intrinsicLaunchJ (I := I) g hEnorm p u a a (r, t) :=
       (intrinsicLaunchJ_eq (I := I) g hEnorm p u a a (r, t)).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicAJet_self
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a : E) (n : Nat) (q : Real × Real) :
     let f : Real → Real → M := fun r t =>
       intrinsicLaunch3 (I := I) g hEnorm p u a a ((r, 0), t)
     let A : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
-      Variation.varFst (I := I) f r t
-    Variation.covFstIter (I := I) g f n A q.1 q.2 =
+      Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f r t
+    Comparison.Variation.Covariant.covFstIter (I := I) g f n A q.1 q.2 =
       intrinsicLaunchJet (I := I) g hEnorm p u a a n q := by
   dsimp only
   let f : Real → Real → M := fun r t =>
     intrinsicLaunch3 (I := I) g hEnorm p u a a ((r, 0), t)
   let A : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
-    Variation.varFst (I := I) f r t
+    Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f r t
   let B : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
     intrinsicLaunchJ (I := I) g hEnorm p u a a (r, t)
   have hAB : A = B := by
     funext r t
     exact intrinsicLaunchA_self (I := I) g hEnorm p u a r t
-  change Variation.covFstIter (I := I) g f n A q.1 q.2 =
-    Variation.covFstIter (I := I) g f n B q.1 q.2
+  change Comparison.Variation.Covariant.covFstIter (I := I) g f n A q.1 q.2 =
+    Comparison.Variation.Covariant.covFstIter (I := I) g f n B q.1 q.2
   rw [hAB]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchJ_time0
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (r : Real) :
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, 0) = 0 := by
   rw [intrinsicLaunchJ_eq]
@@ -693,42 +694,42 @@ theorem intrinsicLaunchJ_time0
         intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, s), 0)) =
         fun _ : Real => p := by
     funext s
-    exact intrinsicGeodesic_zero (I := I) g hEnorm p _
+    exact Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p _
   rw [hconst, mfderiv_const]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchJet_time0
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (n : Nat) (r : Real) :
     intrinsicLaunchJet (I := I) g hEnorm p u a b n (r, 0) = 0 := by
   let f : Real → Real → M := fun s t =>
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), t)
   let V : ∀ s t : Real, TangentSpace I (f s t) := fun s t =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (s, t)
-  change Variation.covFstIter (I := I) g f n V r 0 = 0
-  exact Variation.covFstIter_zero_of (I := I) g f V 0
+  change Comparison.Variation.Covariant.covFstIter (I := I) g f n V r 0 = 0
+  exact Comparison.Variation.Covariant.covFstIter_zero_of (I := I) g f V 0
     (fun s => intrinsicLaunchJ_time0 (I := I) g hEnorm p u a b s) n r
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsicLaunchDJ_time0
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem intrinsic_varSnd_initial_covariant_derivative
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (r : Real) :
     let f : Real → Real → M := fun s t =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), t)
     let V : ∀ s t : Real, TangentSpace I (f s t) := fun s t =>
       intrinsicLaunchJ (I := I) g hEnorm p u a b (s, t)
-    Variation.covSnd (I := I) g f V r 0 = b := by
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f V r 0 = b := by
   dsimp only
   let f : Real → Real → M := fun s t =>
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), t)
@@ -736,12 +737,12 @@ theorem intrinsicLaunchDJ_time0
     intrinsicLaunchJ (I := I) g hEnorm p u a b (s, t)
   let γ : Real → M := fun t => f r t
   let γ' : Real → M := fun t =>
-    intrinsicGeodesic (I := I) g hEnorm p
+    Geodesic.intrinsicGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from u + r • a) t
   let J' : ∀ t : Real, TangentSpace I (γ' t) := fun t =>
     mfderiv (modelWithCornersSelf Real Real) I
       (fun s : Real =>
-        intrinsicGeodesic (I := I) g hEnorm p
+        Geodesic.intrinsicGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from u + r • a + s • b) t)
       0 (1 : Real)
   have hcurve : γ =ᶠ[𝓝 (0 : Real)] γ' := by
@@ -753,46 +754,46 @@ theorem intrinsicLaunchDJ_time0
     convert intrinsicLaunchJ_eq (I := I) g hEnorm p u a b (r, t) using 1
     rfl
   have hcongr :=
-    covDerivAlong_congr_curve (I := I) g
+    Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g
       (γ := γ) (γ' := γ') (fun t => V r t) J' hcurve hfield
   have hd0 :=
-    intrinsic_jacobi_d0 (I := I) g hEnorm p (u + r • a) b
-  simpa only [Variation.covSnd, f, V, γ, γ', J'] using hcongr.trans hd0
+    Variation.intrinsic_jacobi_d0 (I := I) g hEnorm p (u + r • a) b
+  simpa only [Comparison.Variation.Covariant.TwoParameterFields.covSnd, f, V, γ, γ', J'] using hcongr.trans hd0
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchJ_at
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (r t : Real) :
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t) =
-      intrinsicJacobi (I := I) g hEnorm p (u + r • a) b t := by
+      Variation.intrinsicJacobi (I := I) g hEnorm p (u + r • a) b t := by
   rw [intrinsicLaunchJ_eq]
-  unfold intrinsicJacobi
+  unfold Variation.intrinsicJacobi
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunchJ_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (t : Real) :
     intrinsicLaunchJ (I := I) g hEnorm p u a b (0, t) =
-      intrinsicJacobi (I := I) g hEnorm p u b t := by
+      Variation.intrinsicJacobi (I := I) g hEnorm p u b t := by
   rw [intrinsicLaunchJ_eq]
-  unfold intrinsicJacobi
+  unfold Variation.intrinsicJacobi
   have hfun :
       (fun s : Real =>
-        intrinsicGeodesic (I := I) g hEnorm p
+        Geodesic.intrinsicGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from u + (0 : Real) • a + s • b) t) =
         fun s : Real =>
-          intrinsicGeodesic (I := I) g hEnorm p
+          Geodesic.intrinsicGeodesic (I := I) g hEnorm p
             (show TangentSpace I p from u + s • b) t := by
     funext s
     simp
@@ -802,31 +803,31 @@ theorem intrinsicLaunchJ_zero
   convert h using 1
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsicLaunchDA_zero
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem intrinsic_varFst_covariant_derivative_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (t : Real) :
     let f : Real → Real → M := fun r s =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), s)
-    Variation.covSnd (I := I) g f
-        (fun r s => Variation.varFst (I := I) f r s) 0 t =
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f
+        (fun r s => Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f r s) 0 t =
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
         (I := I) g
-        (intrinsicGeodesic (I := I) g hEnorm p u)
-        (intrinsicJacobi (I := I) g hEnorm p u a) t := by
+        (Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
+        (Variation.intrinsicJacobi (I := I) g hEnorm p u a) t := by
   dsimp only
   let f : Real → Real → M := fun r s =>
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), s)
   let A : ∀ s : Real, TangentSpace I (f 0 s) := fun s =>
-    Variation.varFst (I := I) f 0 s
-  let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
+    Comparison.Variation.Covariant.TwoParameterFields.varFst (I := I) f 0 s
+  let γ : Real → M := Geodesic.intrinsicGeodesic (I := I) g hEnorm p u
   let J : ∀ s : Real, TangentSpace I (γ s) :=
-    intrinsicJacobi (I := I) g hEnorm p u a
+    Variation.intrinsicJacobi (I := I) g hEnorm p u a
   have hγ : (fun s : Real => f 0 s) =ᶠ[𝓝 t] γ := by
     filter_upwards with s
     simp [f, γ, intrinsicLaunch3]
@@ -836,35 +837,35 @@ theorem intrinsicLaunchDA_zero
     convert congrArg (fun z => (z : E))
       (intrinsicLaunchA_zero (I := I) g hEnorm p u a b s) using 1
     rfl
-  simpa only [Variation.covSnd, f, A, γ, J] using
-    covDerivAlong_congr_curve (I := I) g A J hγ hA
+  simpa only [Comparison.Variation.Covariant.TwoParameterFields.covSnd, f, A, γ, J] using
+    Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g A J hγ hA
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsicLaunchDJ_zero
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem intrinsic_varSnd_covariant_derivative_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (t : Real) :
     let f : Real → Real → M := fun r s =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), s)
     let V : ∀ r s : Real, TangentSpace I (f r s) := fun r s =>
       intrinsicLaunchJ (I := I) g hEnorm p u a b (r, s)
-    Variation.covSnd (I := I) g f V 0 t =
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f V 0 t =
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
         (I := I) g
-        (intrinsicGeodesic (I := I) g hEnorm p u)
-        (intrinsicJacobi (I := I) g hEnorm p u b) t := by
+        (Geodesic.intrinsicGeodesic (I := I) g hEnorm p u)
+        (Variation.intrinsicJacobi (I := I) g hEnorm p u b) t := by
   dsimp only
   let f : Real → Real → M := fun r s =>
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), s)
   let V : ∀ r s : Real, TangentSpace I (f r s) := fun r s =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, s)
-  let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
+  let γ : Real → M := Geodesic.intrinsicGeodesic (I := I) g hEnorm p u
   let J : ∀ s : Real, TangentSpace I (γ s) :=
-    intrinsicJacobi (I := I) g hEnorm p u b
+    Variation.intrinsicJacobi (I := I) g hEnorm p u b
   have hγ : (fun s : Real => f 0 s) =ᶠ[𝓝 t] γ := by
     filter_upwards with s
     simp [f, γ, intrinsicLaunch3]
@@ -874,17 +875,17 @@ theorem intrinsicLaunchDJ_zero
     convert congrArg (fun z => (z : E))
       (intrinsicLaunchJ_zero (I := I) g hEnorm p u a b s) using 1
     rfl
-  simpa only [Variation.covSnd, f, V, γ, J] using
-    covDerivAlong_congr_curve (I := I) g (fun s => V 0 s) J hγ hV
+  simpa only [Comparison.Variation.Covariant.TwoParameterFields.covSnd, f, V, γ, J] using
+    Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g (fun s => V 0 s) J hγ hV
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunch_jacobi
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (r : Real) :
     let γ : Real → M := fun t =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
@@ -893,7 +894,7 @@ theorem intrinsicLaunch_jacobi
         (fun s : Real =>
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, s), t))
         0 (1 : Real)
-    DifferentialGeometry.Geometry.Riemannian.Variation.IsJacobiAlong
+    DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.IsJacobiAlong
       (I := I) g γ J := by
   dsimp only
   let x : E := u + r • a
@@ -901,23 +902,23 @@ theorem intrinsicLaunch_jacobi
       (fun t : Real =>
         intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)) =
         fun t : Real =>
-          intrinsicGeodesic (I := I) g hEnorm p
+          Geodesic.intrinsicGeodesic (I := I) g hEnorm p
             (show TangentSpace I p from x) t := by
     funext t
     simp [intrinsicLaunch3, x]
   rw [hγ]
   unfold x
-  convert intrinsic_jacobi (I := I) g hEnorm p (u + r • a) b using 1
+  convert Variation.intrinsic_jacobi (I := I) g hEnorm p (u + r • a) b using 1
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunch_mix_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) :
     let γ : Real → M := fun r =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), 0)
@@ -926,7 +927,7 @@ theorem intrinsicLaunch_mix_zero
         (fun s : Real =>
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, s), 0))
         0 (1 : Real)
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
       (I := I) g γ J 0 = 0 := by
   dsimp only
   let γ : Real → M := fun r =>
@@ -937,7 +938,7 @@ theorem intrinsicLaunch_mix_zero
         intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, s), 0))
       0 (1 : Real)
   change
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
       (I := I) g γ J 0 = 0
   have hJ : J = fun r : Real => (0 : TangentSpace I (γ r)) := by
     funext r
@@ -946,7 +947,7 @@ theorem intrinsicLaunch_mix_zero
           intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, s), 0)) =
           fun _ : Real => p := by
       funext s
-      exact intrinsicGeodesic_zero (I := I) g hEnorm p _
+      exact Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p _
     change
       mfderiv (modelWithCornersSelf Real Real) I
         (fun s : Real =>
@@ -956,26 +957,26 @@ theorem intrinsicLaunch_mix_zero
     rfl
   rw [hJ]
   exact
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong_zero
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_zero
       (I := I) g γ 0
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunch_commute
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (t : Real) :
     let f : Real → Real → M := fun r s =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, s), t)
-    DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
         (I := I) g (fun r : Real => f r 0)
         (fun r : Real =>
           mfderiv (modelWithCornersSelf Real Real) I
             (fun s : Real => f r s) 0 1) 0 =
-      DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
         (I := I) g (fun s : Real => f 0 s)
         (fun s : Real =>
           mfderiv (modelWithCornersSelf Real Real) I
@@ -997,35 +998,35 @@ theorem intrinsicLaunch_commute
       (contMDiff_fst.prodMk contMDiff_snd).prodMk contMDiff_const
     exact (intrinsicLaunch3_smooth (I := I) g hEnorm p u a b).comp hincl
   have hf :
-      DifferentialGeometry.Geometry.Riemannian.Variation.IsSmoothVariation
+      DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.IsSmoothVariation
         (I := I) f := by
     exact hfSmooth.of_le ENat.LEInfty.out
   exact
-    DifferentialGeometry.Geometry.Riemannian.Variation.commute_ds_dt_intrinsic
+    DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.commute_ds_dt_intrinsic
       (I := I) g f hf 0
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunch_dmix0
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) :
     let f : Real → Real → M := fun r t =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
     let V : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
       intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t)
-    Variation.covSnd (I := I) g f
-      (fun r t => Variation.covFst (I := I) g f V r t) 0 0 = 0 := by
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f
+      (fun r t => Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r t) 0 0 = 0 := by
   dsimp only
   let f : Real → Real → M := fun r t =>
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
   let V : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t)
-  change Variation.covSnd (I := I) g f
-    (fun r t => Variation.covFst (I := I) g f V r t) 0 0 = 0
+  change Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f
+    (fun r t => Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r t) 0 0 = 0
   have hfSmooth :
       ContMDiff
         ((modelWithCornersSelf Real Real).prod
@@ -1041,7 +1042,7 @@ theorem intrinsicLaunch_dmix0
           ∞ (fun q : Real × Real => ((q.1, (0 : Real)), q.2)) :=
       (contMDiff_fst.prodMk contMDiff_const).prodMk contMDiff_snd
     exact (intrinsicLaunch3_smooth (I := I) g hEnorm p u a b).comp hincl
-  have hf : Variation.IsSmoothVariation (I := I) f :=
+  have hf : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) f :=
     hfSmooth.of_le ENat.LEInfty.out
   have hV :
       ContMDiff
@@ -1054,88 +1055,50 @@ theorem intrinsicLaunch_dmix0
     simpa only [f, V] using
       intrinsicLaunchJ_smooth (I := I) g hEnorm p u a b
   have hcomm :=
-    Variation.cov_commute_smooth (I := I) g f hf V 0 hV
+    Comparison.Variation.Covariant.cov_commute_smooth (I := I) g f hf V 0 hV
   let A : ∀ r : Real, TangentSpace I (f r 0) := fun r =>
-    Variation.covSnd (I := I) g f V r 0
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f V r 0
   have hf0 : (fun r : Real => f r 0) =ᶠ[𝓝 (0 : Real)]
       (fun _ : Real => p) := by
     filter_upwards with r
-    exact intrinsicGeodesic_zero (I := I) g hEnorm p _
+    exact Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm p _
   have hA0 : ∀ᶠ r in 𝓝 (0 : Real), (A r : E) = b := by
     filter_upwards with r
-    let gamma : Real → M := fun t =>
-      intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
-    let gamma' : Real → M := fun t =>
-      intrinsicGeodesic (I := I) g hEnorm p
-        (show TangentSpace I p from u + r • a) t
-    let J' : ∀ t : Real, TangentSpace I (gamma' t) := fun t =>
-      mfderiv (modelWithCornersSelf Real Real) I
-        (fun s : Real =>
-          intrinsicGeodesic (I := I) g hEnorm p
-            (show TangentSpace I p from u + r • a + s • b) t)
-        0 (1 : Real)
-    have hcurve : gamma =ᶠ[𝓝 (0 : Real)] gamma' := by
-      filter_upwards with t
-      simp only [gamma, gamma', intrinsicLaunch3, zero_smul, add_zero]
-    have hfield : ∀ᶠ t in 𝓝 (0 : Real),
-        (intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t) : E) =
-          (J' t : E) := by
-      filter_upwards with t
-      unfold J'
-      convert intrinsicLaunchJ_eq (I := I) g hEnorm p u a b (r, t) using 1
-      rfl
-    have hcongr :=
-      covDerivAlong_congr_curve (I := I) g
-        (γ := gamma) (γ' := gamma')
-        (fun t => intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t))
-        J' hcurve hfield
-    have hd0 :=
-      intrinsic_jacobi_d0 (I := I) g hEnorm p (u + r • a) b
-    simpa only [A, Variation.covSnd, f, V, gamma, gamma', J'] using
-      hcongr.trans hd0
+    exact intrinsic_varSnd_initial_covariant_derivative (I := I) g hEnorm p u a b r
   have hleftCongr :=
-    covDerivAlong_congr_curve (I := I) g A
+    Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve (I := I) g A
       (fun _ : Real => (show TangentSpace I p from b)) hf0 hA0
   have hconst :=
-    covDerivAlong_const (I := I) g p
+    Connection.ParallelTransport.Derivative.covDerivAlong_const (I := I) g p
       (fun _ : Real => (show TangentSpace I p from b)) 0 (by fun_prop)
   have hconst' :
-      (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
           (I := I) g (fun _ : Real => p)
           (fun _ : Real => (show TangentSpace I p from b)) 0 : E) =
         deriv (fun _ : Real => (b : E)) 0 := by
     convert hconst using 1
     rfl
   have hleftCongr' :
-      (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
           (I := I) g (fun r : Real => f r 0) A 0 : E) =
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
           (I := I) g (fun _ : Real => p)
           (fun _ : Real => (show TangentSpace I p from b)) 0 : E) := by
     convert congrArg (fun z => (z : E)) hleftCongr using 1
     rfl
   have hderiv : deriv (fun _ : Real => (b : E)) 0 = 0 := deriv_const _ _
   have hleft :
-      (Variation.covFst (I := I) g f
-        (fun r t => Variation.covSnd (I := I) g f V r t) 0 0 : E) = 0 := by
+      (Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f
+        (fun r t => Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f V r t) 0 0 : E) = 0 := by
     change
-      (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+      (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
         (I := I) g (fun r : Real => f r 0) A 0 : E) = 0
     exact hleftCongr'.trans (hconst'.trans hderiv)
-  have hV00 : V 0 0 = 0 := by
-    change intrinsicLaunchJ (I := I) g hEnorm p u a b (0, 0) = 0
-    rw [intrinsicLaunchJ_eq]
-    have hconst :
-        (fun s : Real =>
-          intrinsicLaunch3 (I := I) g hEnorm p u a b ((0, s), 0)) =
-          fun _ : Real => p := by
-      funext s
-      exact intrinsicGeodesic_zero (I := I) g hEnorm p _
-    rw [hconst, mfderiv_const]
-    rfl
+  have hV00 : V 0 0 = 0 :=
+    intrinsicLaunchJ_time0 (I := I) g hEnorm p u a b 0
   have hcurv :
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         (f 0 0))
         (mfderiv (modelWithCornersSelf Real Real) I
           (fun r : Real => f r 0) 0 (1 : Real))
@@ -1145,42 +1108,52 @@ theorem intrinsicLaunch_dmix0
     rw [hV00]
     exact map_zero _
   change
-    (Variation.covFst (I := I) g f
-        (fun r t => Variation.covSnd (I := I) g f V r t) 0 0 : E) -
-      (Variation.covSnd (I := I) g f
-        (fun r t => Variation.covFst (I := I) g f V r t) 0 0 : E) =
+    (Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f
+        (fun r t => Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f V r t) 0 0 : E) -
+      (Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f
+        (fun r t => Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r t) 0 0 : E) =
       _ at hcomm
-  rw [hleft, hcurv] at hcomm
-  simpa only [zero_sub, neg_eq_zero] using hcomm
+  have hcomm_new := hcomm
+  change
+    (Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f
+        (fun r t => Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f V r t) 0 0 : E) -
+      (Comparison.Variation.Covariant.TwoParameterFields.covSnd (I := I) g f
+        (fun r t => Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r t) 0 0 : E) =
+      (((Curvature.riemannOp (Connection.leviCivitaConnection g) (f 0 0))
+          (((mfderiv% fun r ↦ f r 0) 0) 1))
+        (((mfderiv% fun t ↦ f 0 t) 0) 1)) (V 0 0) at hcomm_new
+  rw [hleft] at hcomm_new
+  have hzero := hcomm_new.trans hcurv
+  simpa only [zero_sub, neg_eq_zero] using hzero
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicLaunch_var_eq
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (t : Real) :
     let f : Real → Real → M := fun r v =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), v)
     let V : ∀ r v : Real, TangentSpace I (f r v) := fun r v =>
       intrinsicLaunchJ (I := I) g hEnorm p u a b (r, v)
-    Variation.covSnd2 (I := I) g f
-          (fun r v => Variation.covFst (I := I) g f V r v) 0 t +
-        Variation.jacobianCurv (I := I) g f
-          (fun r v => Variation.covFst (I := I) g f V r v) 0 t =
-      Variation.jacobianVarForce (I := I) g f V t := by
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd2 (I := I) g f
+          (fun r v => Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r v) 0 t +
+        Comparison.Variation.Covariant.TwoParameterFields.jacobianCurv (I := I) g f
+          (fun r v => Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r v) 0 t =
+      Comparison.Variation.Covariant.TwoParameterFields.jacobianVarForce (I := I) g f V t := by
   let f : Real → Real → M := fun r v =>
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), v)
   let V : ∀ r v : Real, TangentSpace I (f r v) := fun r v =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, v)
   change
-    Variation.covSnd2 (I := I) g f
-          (fun r v => Variation.covFst (I := I) g f V r v) 0 t +
-        Variation.jacobianCurv (I := I) g f
-          (fun r v => Variation.covFst (I := I) g f V r v) 0 t =
-      Variation.jacobianVarForce (I := I) g f V t
+    Comparison.Variation.Covariant.TwoParameterFields.covSnd2 (I := I) g f
+          (fun r v => Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r v) 0 t +
+        Comparison.Variation.Covariant.TwoParameterFields.jacobianCurv (I := I) g f
+          (fun r v => Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f V r v) 0 t =
+      Comparison.Variation.Covariant.TwoParameterFields.jacobianVarForce (I := I) g f V t
   have hfSmooth :
       ContMDiff
         ((modelWithCornersSelf Real Real).prod
@@ -1196,7 +1169,7 @@ theorem intrinsicLaunch_var_eq
           ∞ (fun q : Real × Real => ((q.1, (0 : Real)), q.2)) :=
       (contMDiff_fst.prodMk contMDiff_const).prodMk contMDiff_snd
     exact (intrinsicLaunch3_smooth (I := I) g hEnorm p u a b).comp hincl
-  have hf : Variation.IsSmoothVariation (I := I) f :=
+  have hf : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) f :=
     hfSmooth.of_le ENat.LEInfty.out
   have hV :
       ContMDiff
@@ -1209,28 +1182,28 @@ theorem intrinsicLaunch_var_eq
     simpa only [f, V] using
       intrinsicLaunchJ_smooth (I := I) g hEnorm p u a b
   have hJacobian : ∀ r : Real,
-      Variation.IsJacobiAlong (I := I) g (fun v : Real => f r v)
+      Comparison.Variation.Jacobi.IsJacobiAlong (I := I) g (fun v : Real => f r v)
         (fun v : Real => V r v) := by
     intro r
     simpa only [f, V, intrinsicLaunchJ_eq] using
       intrinsicLaunch_jacobi (I := I) g hEnorm p u a b r
   have hGeo : ∀ r : Real,
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic
+      DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic
         (I := I) g (fun v : Real => f r v) := by
     intro r
     simpa only [f, intrinsicLaunch3, zero_smul, add_zero] using
-      intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
+      Geodesic.intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
         (show TangentSpace I p from u + r • a)
-  exact Variation.jacobi_var_eq (I := I) g f hf V hV hJacobian hGeo t
+  exact Comparison.Variation.Covariant.jacobi_var_eq (I := I) g f hf V hV hJacobian hGeo t
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def intrinsicJetResidual
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (n : Nat) (q : Real × Real) :
     TangentSpace I
       (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)) :=
@@ -1238,16 +1211,16 @@ noncomputable def intrinsicJetResidual
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
   let V : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t)
-  Variation.jacobianJetResidual (I := I) g f V n q.1 q.2
+  Comparison.Variation.Covariant.jacobianJetResidual (I := I) g f V n q.1 q.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def intrinsicJetCorrection
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (n : Nat) (q : Real × Real) :
     TangentSpace I
       (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)) :=
@@ -1255,17 +1228,17 @@ noncomputable def intrinsicJetCorrection
     intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
   let V : ∀ r t : Real, TangentSpace I (f r t) := fun r t =>
     intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t)
-  Variation.jacobianJetCorrection (I := I) g f V n q.1 q.2
+  Comparison.Variation.Covariant.jacobianJetCorrection (I := I) g f V n q.1 q.2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp]
 theorem intrinsicJetResidual_zero
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (r t : Real) :
     intrinsicJetResidual (I := I) g hEnorm p u a b 0 (r, t) = 0 := by
   let γ : Real -> M := fun v =>
@@ -1280,19 +1253,19 @@ theorem intrinsicJetResidual_zero
         J := by
     funext v
     exact intrinsicLaunchJ_eq (I := I) g hEnorm p u a b (r, v)
-  change Variation.IsJacobiAt (I := I) g γ
+  change Comparison.Variation.Jacobi.IsJacobiAt (I := I) g γ
     (fun v : Real => intrinsicLaunchJ (I := I) g hEnorm p u a b (r, v)) t
   rw [hfield]
   exact intrinsicLaunch_jacobi (I := I) g hEnorm p u a b r t
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicJetCurv_smooth
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (n : Nat) :
     let f : Real -> Real -> M := fun r t =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
@@ -1303,7 +1276,7 @@ theorem intrinsicJetCurv_smooth
       (fun q : Real × Real =>
         (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
           (f q.1 q.2)
-          (Variation.jacobianCurv (I := I) g f
+          (Comparison.Variation.Covariant.TwoParameterFields.jacobianCurv (I := I) g f
             (fun r t =>
               intrinsicLaunchJet (I := I) g hEnorm p u a b n (r, t))
             q.1 q.2) : TangentBundle I M)) := by
@@ -1330,29 +1303,29 @@ theorem intrinsicJetCurv_smooth
         (fun q : Real × Real =>
           (TotalSpace.mk' E (E := (TangentSpace I : M -> Type _))
             (f q.1 q.2)
-            (Variation.varSnd (I := I) f q.1 q.2) :
+            (Comparison.Variation.Covariant.TwoParameterFields.varSnd (I := I) f q.1 q.2) :
               TangentBundle I M)) := by
     have hdir :=
       intrinsicLaunchDir_smooth (I := I) g hEnorm p u a b
         (((0 : Real), (0 : Real)), (1 : Real))
     simpa only [f, intrinsicLaunchT_eq] using hdir
   have hcurv :=
-    Variation.jacobianCurv_smooth (I := I) g f W hW hT
+    Comparison.Variation.Covariant.jacobianCurv_smooth (I := I) g f W hW hT
   simpa only [f, W] using hcurv
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicJetResidual_succ
     [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u a b : E) (n : Nat) (r t : Real) :
     let f : Real -> Real -> M := fun s v =>
       intrinsicLaunch3 (I := I) g hEnorm p u a b ((s, 0), v)
     intrinsicJetResidual (I := I) g hEnorm p u a b (Nat.succ n) (r, t) =
-      Variation.covFst (I := I) g f
+      Comparison.Variation.Covariant.TwoParameterFields.covFst (I := I) g f
           (fun s v =>
             intrinsicJetResidual (I := I) g hEnorm p u a b n (s, v))
           r t -
@@ -1377,7 +1350,7 @@ theorem intrinsicJetResidual_succ
           ∞ (fun q : Real × Real => ((q.1, (0 : Real)), q.2)) :=
       (contMDiff_fst.prodMk contMDiff_const).prodMk contMDiff_snd
     exact (intrinsicLaunch3_smooth (I := I) g hEnorm p u a b).comp hincl
-  have hf : Variation.IsSmoothVariation (I := I) f :=
+  have hf : Comparison.Variation.Coordinates.IsSmoothVariation (I := I) f :=
     hfSmooth.of_le ENat.LEInfty.out
   have hV :
       ContMDiff
@@ -1391,10 +1364,10 @@ theorem intrinsicJetResidual_succ
       intrinsicLaunchJ_smooth (I := I) g hEnorm p u a b
   have hJn := intrinsicJetCurv_smooth (I := I) g hEnorm p u a b n
   have hrec :=
-    Variation.jacobianJetResidual_succ (I := I) g f hf V hV n hJn r t
+    Comparison.Variation.Covariant.jacobianJetResidual_succ (I := I) g f hf V hV n hJn r t
   simpa only [intrinsicJetResidual, intrinsicJetCorrection, f, V] using hrec
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed

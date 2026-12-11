@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreComponentRetraction
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceEmbedding.Defs
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapLocality
+
+public section
 
 set_option autoImplicit false
 
@@ -9,17 +15,11 @@ noncomputable section
 open Set Topology Manifold Function Filter
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-
-def middleLevel : Icc (-2 : ℝ) 2 := ⟨0, by norm_num⟩
-
-def middleSphereSlice : Sphere 2 → TubeDomain := fun y => (y, middleLevel)
-
-@[simp] theorem middleSphereSlice_apply (y : Sphere 2) :
+@[simp] theorem middleSphereSlice_apply (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     middleSphereSlice y = (y, middleLevel) := rfl
 
 theorem injective_middleSphereSlice : Injective middleSphereSlice := by
@@ -34,7 +34,7 @@ theorem contMDiff_middleSphereSlice :
   contMDiff_id.prodMk contMDiff_const
 
 theorem range_middleSphereSlice :
-    range middleSphereSlice = {z : TubeDomain | z.2.1 = 0} := by
+    range middleSphereSlice = {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | z.2.1 = 0} := by
   ext z
   constructor
   · rintro ⟨y, rfl⟩
@@ -62,73 +62,45 @@ theorem chartAt_middleLevel_extend_ne_zero :
 
 namespace TubeSystem
 
-variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
+variable {M : Type*} [TopologicalSpace M] (T : DifferentialGeometry.Topology.ThreeManifold.TubeSystem M)
 
-theorem middleSphere_eq_image_middleSphereSlice (a : T.Index) :
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TubeSystem.middleSphere_eq_image_middleSphereSlice (a : T.Index) :
     T.middleSphere a = T.tube a '' range middleSphereSlice := by
   rw [range_middleSphereSlice]
   rfl
 
-theorem range_tube_middleSphereSlice (a : T.Index) :
-    range (fun y : Sphere 2 => T.tube a (middleSphereSlice y)) = T.middleSphere a := by
-  rw [show (fun y : Sphere 2 => T.tube a (middleSphereSlice y)) =
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TubeSystem.range_tube_middleSphereSlice (a : T.Index) :
+    range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => T.tube a (middleSphereSlice y)) = T.middleSphere a := by
+  rw [show (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => T.tube a (middleSphereSlice y)) =
       (T.tube a) ∘ middleSphereSlice from rfl,
     Set.range_comp, range_middleSphereSlice]
   rfl
 
-theorem isEmbedding_tube_middleSphereSlice (a : T.Index) :
-    IsEmbedding (fun y : Sphere 2 => T.tube a (middleSphereSlice y)) :=
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isEmbedding_tube_middleSphereSlice (a : T.Index) :
+    IsEmbedding (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => T.tube a (middleSphereSlice y)) :=
   (T.embedding a).comp isEmbedding_middleSphereSlice
-
-def middleSphereSliceSmoothEmbedding : Prop :=
-  IsSmoothEmbedding (𝓡 2) ((𝓡 2).prod (𝓡∂ 1)) ∞ middleSphereSlice
 
 section Smooth
 
-variable [ChartedSpace ThreeSpace M]
+variable [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
 
-theorem contMDiff_tube_middleSphereSlice (a : T.Index)
-    (hsm : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a)) :
-    ContMDiff (𝓡 2) ThreeModel ∞ (fun y : Sphere 2 => T.tube a (middleSphereSlice y)) :=
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TubeSystem.contMDiff_tube_middleSphereSlice (a : T.Index)
+    (hsm : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a)) :
+    ContMDiff (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => T.tube a (middleSphereSlice y)) :=
   hsm.contMDiff.comp contMDiff_middleSphereSlice
 
-theorem isSmoothEmbedding_tube_middleSphereSlice
-    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
-    (hslice : middleSphereSliceSmoothEmbedding) (a : T.Index) :
-    IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (fun y : Sphere 2 => T.tube a (middleSphereSlice y)) :=
-  IsSmoothEmbedding.comp (I := 𝓡 2) (J := (𝓡 2).prod (𝓡∂ 1)) (J' := ThreeModel)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TubeSystem.isSmoothEmbedding_tube_middleSphereSlice
+    (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (T.tube a))
+    (hslice : DifferentialGeometry.Topology.ThreeManifold.TubeSystem.middleSphereSliceSmoothEmbedding) (a : T.Index) :
+    IsSmoothEmbedding (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => T.tube a (middleSphereSlice y)) :=
+  IsSmoothEmbedding.comp (I := 𝓡 2) (J := (𝓡 2).prod (𝓡∂ 1)) (J' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
     (f := middleSphereSlice) (g := fun z => T.tube a z) (hsm a) hslice (by decide)
 
 end Smooth
 
 end TubeSystem
 
-theorem continuousLinearMap_eq_zero_of_eqOn_of_mem_nhds {E F : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {D : E →L[ℝ] F} {U : Set E} {z : E} {c : F} (hU : U ∈ 𝓝 z) (h : ∀ w ∈ U, D w = c) :
-    c = 0 := by
-  obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hU
-  have hz : D z = c := h z (hball (by rw [Metric.mem_ball, dist_self]; exact hδ))
-  have hw : ∀ w : E, D w = 0 := by
-    intro w
-    have hpos : 0 < δ / (2 * (‖w‖ + 1)) := by positivity
-    have hsmall : δ / (2 * (‖w‖ + 1)) * ‖w‖ < δ := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-      nlinarith [norm_nonneg w]
-    have hmem : z + (δ / (2 * (‖w‖ + 1))) • w ∈ U :=
-      hball (by
-        rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
-          abs_of_pos hpos]
-        exact hsmall)
-    have h1 : D z + (δ / (2 * (‖w‖ + 1))) • D w = D z := by
-      rw [← map_smul, ← map_add, h (z + _ • w) hmem, hz]
-    have h2 : (δ / (2 * (‖w‖ + 1))) • D w = 0 :=
-      add_left_cancel (show D z + (δ / (2 * (‖w‖ + 1))) • D w = D z + 0 by rw [add_zero]; exact h1)
-    exact (smul_eq_zero.mp h2).resolve_left (ne_of_gt hpos)
-  rw [← hz, hw z]
-
-
-theorem not_exists_eqOn_canonicalProductChart (y : Sphere 2)
+theorem not_exists_eqOn_canonicalProductChart (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (equiv : (EuclideanSpace ℝ (Fin 2) × F) ≃L[ℝ]
       (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))) :
@@ -168,25 +140,16 @@ theorem not_exists_eqOn_canonicalProductChart (y : Sphere 2)
       rw [χ.extend_target_eq_image_source]
       exact mem_image_of_mem _ (mem_chart_source _ y))
   refine chartAt_middleLevel_extend_ne_zero ?_
-  simpa only [e] using continuousLinearMap_eq_zero_of_eqOn_of_mem_nhds hmem hconst
+  simpa only [e] using DifferentialGeometry.Analysis.Calculus.continuousLinearMap_eq_zero_of_eqOn_of_mem_nhds hmem hconst
 
 namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+variable {P Q D N : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (E : DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition P Q D N)
 
-def middleSphereCuttingSeparation : Prop :=
-  ∀ c : ConnectedComponents Q.Carrier,
-    SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-      SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-
-theorem childCoreSimplyConnectedOfParent_of_middleSphereCuttingSeparation
-    (hsep : E.middleSphereCuttingSeparation) : E.childCoreSimplyConnectedOfParent :=
-  fun c hpar => E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c (hsep c hpar)
-
-theorem componentwisePuncturedCoreOfParent_of_middleSphereCuttingSeparation
-    (hsep : E.middleSphereCuttingSeparation) : E.ComponentwisePuncturedCoreOfParent :=
-  fun c hpar => hsep c hpar
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition.childCoreSimplyConnectedOfParent_of_componentwisePuncturedCoreOfParent
+    (h : E.ComponentwisePuncturedCoreOfParent) : E.childCoreSimplyConnectedOfParent :=
+  fun c hpar => E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c (h c hpar)
 
 end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

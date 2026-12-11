@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PlanarJordan.SaddleIsotopy
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoff
+module
+
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoff
+public import DifferentialGeometry.Topology.PlanarJordan.SaddleIsotopy
+
+public section
 
 open Set Manifold Filter
 open scoped ContDiff Manifold Topology
@@ -53,7 +57,6 @@ theorem image_circle_eq_of_closing_arc_and_saddle_band_time_change
     exact hcut₀.union_eq
   rw [← hforward]
   exact P.image_symm_image C
-
 
 private theorem exists_ambient_isotopy_closing_arc_homotopy_eqOn_integralCurve
     {Γ : ℝ × unitInterval → Plane}

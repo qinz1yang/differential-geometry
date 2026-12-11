@@ -1,22 +1,17 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeWalls
+module
 
-/-!
-# The fold data of the two-cone shapes `(p₁, p₂, ⊤)`
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeFoldData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeWalls
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShapeAngles
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
+public import DifferentialGeometry.Analysis.Complex.Circle
 
-Lane A4b3, milestone 5 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`,
-§0, §8, two-cone shapes). For a shape with cones of orders `p` at `v₁` (`θ₁ p = π`) and `q` at
-`v₂` (`θ₂ q = π`) the fold is the mirror `f = -conj ∘ F` of the core-replaced map `F` of
-`exists_foldCore₂`. It satisfies the frozen interface `ConeShape.FoldData` of
-`SF/ConeFoldSpec.lean` (`twoConeFoldData`):
-* `U` is the set of points near which `F` is smooth with nonzero Jacobian off both vertices, cut
-  down to positive Jacobian of `f` off the vertices; the Jacobian has one sign on the preconnected
-  set `T \ {v₁, v₂}` (`isPreconnected_triangle_diff₂`) and is positive near `v₁`, where `f` is the
-  branched model `coneApexOne p`; near `v₂` the map is `coneApexTwo q`;
-* the wall neighbourhoods are `U ∩ refl⁻¹ U ∩ wallSetC ∩ refl⁻¹ wallSetC` outside the core disc;
-* `bijOn_f` comes from A4Q's `bijOn_of_local'` (no hole: `basePlus = {‖u‖ < 3, Im u ≥ 0}`);
-* `‖f‖ = outerProfile K Y₁ Y₂ (Im z)` above height `2`; the cusp-`0` clause is vacuous.
-The condition `(p₁, p₂) ≠ (2, 2)` is part of `ConeShape` (`θ₁ + θ₂ < π`).
--/
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,21 +20,20 @@ noncomputable section
 open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-open ConeLayout
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
-theorem discTwo_self_aux : coneDisc σ.vertexTwo σ.vertexTwo = 0 := coneDisc_self _
+theorem discTwo_self_aux : Geometry.Hyperbolic.coneDisc σ.vertexTwo σ.vertexTwo = 0 := Geometry.Hyperbolic.coneDisc_self _
 
 theorem hasDerivAt_coneApexTwo (hθ : 0 < σ.θ₂) (q : ℕ) {z : ℂ} (hz : 0 < z.im) :
     HasDerivAt (σ.coneApexTwo q)
-      (-(q * coneDisc σ.vertexTwo z ^ (q - 1) *
+      (-(q * Geometry.Hyperbolic.coneDisc σ.vertexTwo z ^ (q - 1) *
         ((σ.vertexTwo - conj σ.vertexTwo) / (z - conj σ.vertexTwo) ^ 2) / 2)) z := by
-  have h := ((hasDerivAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).pow q).div_const 2
+  have h := ((Geometry.Hyperbolic.hasDerivAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).pow q).div_const 2
   exact (h.const_sub (-(3 / 2))).congr_deriv (by ring)
 
 theorem det_fderiv_coneApexTwo_pos (hθ : 0 < σ.θ₂) {q : ℕ} (hq : q ≠ 0) {z : ℂ} (hz : 0 < z.im)
@@ -47,9 +41,9 @@ theorem det_fderiv_coneApexTwo_pos (hθ : 0 < σ.θ₂) {q : ℕ} (hq : q ≠ 0)
   have hv := σ.vertexTwo_im_pos hθ
   rw [det_fderiv_of_hasDerivAt (σ.hasDerivAt_coneApexTwo hθ q hz)]
   apply normSq_pos.2
-  have h1 : coneDisc σ.vertexTwo z ≠ 0 := coneDisc_ne_zero hv hz hzv
-  have h2 : σ.vertexTwo - conj σ.vertexTwo ≠ 0 := sub_conj_self_ne hv
-  have h3 := sub_conj_ne_zero hv hz
+  have h1 : Geometry.Hyperbolic.coneDisc σ.vertexTwo z ≠ 0 := Geometry.Hyperbolic.coneDisc_ne_zero hv hz hzv
+  have h2 : σ.vertexTwo - conj σ.vertexTwo ≠ 0 := DifferentialGeometry.Analysis.Complex.sub_conj_ne_zero_of_im_pos hv
+  have h3 := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
   have hq' : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hq
   exact neg_ne_zero.2 (div_ne_zero (mul_ne_zero (mul_ne_zero hq' (pow_ne_zero _ h1))
     (div_ne_zero h2 (pow_ne_zero _ h3))) two_ne_zero)
@@ -59,7 +53,7 @@ theorem isPreconnected_triangle_diff₂ :
   have hW := σ.width_pos
   have hv := σ.vertexOne_im_pos
   have hv1 : σ.vertexOne.im ≤ 1 / 4 := by
-    rw [vertexOne_im]; linarith [Real.sin_le_one σ.θ₁]
+    rw [vertexOne_im]; linarith [_root_.Real.sin_le_one σ.θ₁]
   set pt : ℝ → ℝ → ℂ := fun x t => (x : ℂ) + (t : ℂ) * I with hpt
   have hpt_re : ∀ x t, (pt x t).re = x := fun x t => by simp [hpt]
   have hpt_im : ∀ x t, (pt x t).im = t := fun x t => by simp [hpt]
@@ -76,7 +70,7 @@ theorem isPreconnected_triangle_diff₂ :
     change 0 < (w.re - σ.centre) ^ 2 + w.im ^ 2 - 1 / 16
     nlinarith [sq_nonneg (w.re - σ.centre)]
   have hv2 : σ.vertexTwo.im ≤ 1 / 4 := by
-    rw [vertexTwo_im]; linarith [Real.sin_le_one σ.θ₂]
+    rw [vertexTwo_im]; linarith [_root_.Real.sin_le_one σ.θ₂]
   have htop : ∀ w : ℂ, 3 ≤ w.im → 0 ≤ w.re → w.re ≤ σ.width →
       w ∈ σ.triangle \ {σ.vertexOne, σ.vertexTwo} := by
     intro w hw h0 h1
@@ -156,10 +150,10 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     (σ.swap hθ).admissible_of_mul_eq_pi hqθ
   have hp2 := σ.two_le_of_mul_eq_pi hpθ
   have hq2 := (σ.swap hθ).two_le_of_mul_eq_pi hqθ
-  have hp : 1 ≤ p := by omega
-  have hp0 : p ≠ 0 := by omega
-  have hq : 1 ≤ q := by omega
-  have hq0 : q ≠ 0 := by omega
+  have hp : 1 ≤ p := le_trans (by decide : 1 ≤ 2) hp2
+  have hp0 : p ≠ 0 := Nat.ne_of_gt (lt_of_lt_of_le (by decide : 0 < 2) hp2)
+  have hq : 1 ≤ q := le_trans (by decide : 1 ≤ 2) hq2
+  have hq0 : q ≠ 0 := Nat.ne_of_gt (lt_of_lt_of_le (by decide : 0 < 2) hq2)
   have hv := σ.vertexOne_im_pos
   have hv2 := σ.vertexTwo_im_pos hθ
   obtain ⟨F, hF1, hF2, hF3, hF4⟩ := σ.exists_foldCore₂ hθ h₁ h₂ hp hq hpθ hqθ
@@ -170,17 +164,19 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
   have hU₀o : IsOpen U₀ := isOpen_interior
   have hU₀g : ∀ z ∈ U₀, z ∈ good := fun z hz => interior_subset hz
   have hTU₀ : σ.triangle ⊆ U₀ := fun z hz => mem_interior_iff_mem_nhds.2 (hF2 z hz)
-  have hfc : ∀ z ∈ U₀, ContDiffAt ℝ ∞ f z := fun z hz => contDiffAt_neg_conj (hU₀g z hz).2.1
+  have hfc : ∀ z ∈ U₀, ContDiffAt ℝ ∞ f z := fun z hz =>
+      DifferentialGeometry.Analysis.contDiffAt_neg_conj_comp (hU₀g z hz).2.1
   have hfU₀ : ContDiffOn ℝ ∞ f U₀ := fun z hz => (hfc z hz).contDiffWithinAt
   have hdetf : ∀ z ∈ U₀, (fderiv ℝ f z).det = -(fderiv ℝ F z).det := fun z hz =>
-    det_fderiv_neg_conj ((hU₀g z hz).2.1.differentiableAt (by simp))
+    DifferentialGeometry.Analysis.det_fderiv_neg_conj ((hU₀g z hz).2.1.differentiableAt (by simp))
   have hdetc : ContinuousOn (fun z => (fderiv ℝ f z).det) U₀ :=
-    continuous_det_clm.comp_continuousOn (hfU₀.continuousOn_fderiv_of_isOpen hU₀o (by simp))
+    ContinuousLinearMap.continuous_det.comp_continuousOn
+      (hfU₀.continuousOn_fderiv_of_isOpen hU₀o (by simp))
   have hFE : ∀ z : ℂ, 0 < z.im → 87 / 1000 < ‖σ.coreMap z‖ → F =ᶠ[𝓝 z] σ.foldE₂ hθ p q := by
     intro z hz h
     filter_upwards [continuousAt_const.eventually_lt (σ.contDiffAt_coreMap hz).continuousAt.norm h]
       with w hw
-    exact hF1 w fun h' => by linarith [h'.2]
+    exact hF1 w fun h' => (not_lt_of_ge hw.le) h'.2
   have hvT : σ.vertexOne ∈ σ.triangle := by
     refine ⟨hv, fun i => ?_⟩
     fin_cases i
@@ -190,10 +186,10 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
       have hW : σ.width - σ.centre = Real.cos σ.θ₁ / 4 := by unfold width centre; ring
       rw [vertexOne_re, vertexOne_im, hW]
       have hs := Real.sin_sq_add_cos_sq σ.θ₁
-      nlinarith
+      nlinarith only [hs]
   have hvcore : 87 / 1000 < ‖σ.coreMap σ.vertexOne‖ := by
     have := σ.not_core_of_wall h₁ h₂ hv (i := 1) (by simp [wallSide, vertexOne_re])
-    linarith
+    linarith only [this]
   have hfapex : f =ᶠ[𝓝 σ.vertexOne] σ.coneApexOne p := by
     filter_upwards [hFE _ hv hvcore, σ.foldE₂_eventually_apexOne hθ h₁ h₂ (p := p) (q := q)]
       with w h1 h2
@@ -204,16 +200,16 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     refine ⟨hv2, fun i => ?_⟩
     fin_cases i
     · change 0 ≤ σ.vertexTwo.re; rw [vertexTwo_re]
-    · change 0 ≤ σ.width - σ.vertexTwo.re; rw [vertexTwo_re]; linarith [σ.width_pos]
+    · change 0 ≤ σ.width - σ.vertexTwo.re; rw [vertexTwo_re]; linarith only [σ.width_pos]
     · change 0 ≤ (σ.vertexTwo.re - σ.centre) ^ 2 + σ.vertexTwo.im ^ 2 - 1 / 16
       rw [vertexTwo_re, vertexTwo_im]
       have hc : σ.centre = Real.cos σ.θ₂ / 4 := rfl
       rw [hc]
       have hs := Real.sin_sq_add_cos_sq σ.θ₂
-      nlinarith
+      nlinarith only [hs]
   have hvcore2 : 87 / 1000 < ‖σ.coreMap σ.vertexTwo‖ := by
     have := σ.not_core_of_wall h₁ h₂ hv2 (i := 0) (by simp [wallSide, vertexTwo_re])
-    linarith
+    linarith only [this]
   have hfapex2 : f =ᶠ[𝓝 σ.vertexTwo] σ.coneApexTwo q := by
     filter_upwards [hFE _ hv2 hvcore2, σ.foldE₂_eventually_apexTwo hθ h₁ h₂ (p := p) (q := q)]
       with w h1 h2
@@ -233,9 +229,9 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
         apply Complex.ext <;> simp [hzs, vertexOne_re]]
       rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
         abs_of_pos (by positivity)]
-      linarith
+      linarith only [hε]
     have hzsT : zs ∈ σ.triangle \ {σ.vertexOne, σ.vertexTwo} := by
-      refine ⟨⟨by change 0 < σ.vertexOne.im + ε / 2; linarith, fun i => ?_⟩, fun h => ?_⟩
+      refine ⟨⟨by change 0 < σ.vertexOne.im + ε / 2; linarith only [hv, hε], fun i => ?_⟩, fun h => ?_⟩
       · fin_cases i
         · change 0 ≤ σ.width; exact σ.width_pos.le
         · change 0 ≤ σ.width - σ.width; simp
@@ -244,15 +240,15 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
           have hW : σ.width - σ.centre = Real.cos σ.θ₁ / 4 := by unfold width centre; ring
           rw [hW, vertexOne_im]
           have hs := Real.sin_sq_add_cos_sq σ.θ₁
-          nlinarith [σ.sin_θ₁_pos]
+          nlinarith only [hs, σ.sin_θ₁_pos, hε]
       · rcases h with h | h
         · have := congrArg Complex.im h
           simp [hzs] at this
-          linarith
+          linarith only [this, hε]
         · rw [mem_singleton_iff] at h
           have := congrArg Complex.re h
           simp [hzs, vertexTwo_re] at this
-          linarith [σ.width_pos]
+          linarith only [this, σ.width_pos]
     have hpos : 0 < (fderiv ℝ f zs).det := by
       rw [(hball hzsd).fderiv_eq]
       exact σ.det_fderiv_coneApexOne_pos hp0 hzsT.1.1 (fun h => hzsT.2 (Or.inl h))
@@ -273,7 +269,7 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     rintro z ⟨hzU₀, hz | hz | hz⟩
     · subst hz
       filter_upwards [hU₀o.mem_nhds hzU₀, hfapex.eventuallyEq_nhds,
-        isOpen_upper.mem_nhds hv] with w hw hwe hwi
+        _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hv] with w hw hwe hwi
       refine ⟨hw, ?_⟩
       by_cases hwv : w = σ.vertexOne
       · exact Or.inl hwv
@@ -282,7 +278,7 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
         exact σ.det_fderiv_coneApexOne_pos hp0 hwi hwv
     · subst hz
       filter_upwards [hU₀o.mem_nhds hzU₀, hfapex2.eventuallyEq_nhds,
-        isOpen_upper.mem_nhds hv2] with w hw hwe hwi
+        _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hv2] with w hw hwe hwi
       refine ⟨hw, ?_⟩
       by_cases hwv : w = σ.vertexTwo
       · exact Or.inr (Or.inl hwv)
@@ -329,15 +325,15 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     have hrz := σ.refl_eq_self_of_mem_foldWall hz
     have hc := σ.not_core_of_wall h₁ h₂ hz.1.1 hz.2
     have hW := σ.foldWall_subset_wallSetC hθ h₁ h₂ i hz
-    refine ⟨hTU hz.1, ?_, hW, ?_, by linarith, ?_⟩ <;> rw [hrz]
+    refine ⟨hTU hz.1, ?_, hW, ?_, by linarith only [hc], ?_⟩ <;> rw [hrz]
     · exact hTU hz.1
     · exact hW
-    · linarith
+    · linarith only [hc]
   have hfrefl : ∀ i, ∀ z ∈ V i, f (σ.refl i z) = conj (f z) := by
     rintro i z ⟨hzU, hrU, hzW, hrW, hzc, hrc⟩
     have hz := hUim z hzU
-    have e1 : F z = σ.foldE₂ hθ p q z := hF1 z fun h' => by linarith [h'.2]
-    have e2 : F (σ.refl i z) = σ.foldE₂ hθ p q (σ.refl i z) := hF1 _ fun h' => by linarith [h'.2]
+    have e1 : F z = σ.foldE₂ hθ p q z := hF1 z fun h' => (not_lt_of_ge hzc.le) h'.2
+    have e2 : F (σ.refl i z) = σ.foldE₂ hθ p q (σ.refl i z) := hF1 _ fun h' => (not_lt_of_ge hrc.le) h'.2
     have key : σ.foldE₂ hθ p q (σ.refl i z) = conj (σ.foldE₂ hθ p q z) := by
       fin_cases i
       · exact σ.foldE₂_refl_zero hθ h₁ h₂ hzW hrW
@@ -349,21 +345,21 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     intro z hzU hy
     have hz := hUim z hzU
     have hnc : ¬ (0 < z.im ∧ ‖σ.coreMap z‖ < 87 / 1000) := fun h' =>
-      absurd (σ.im_lt_two_of_coreMap_le hz (by linarith [h'.2])) (by linarith)
+      absurd (σ.im_lt_two_of_coreMap_le hz (by linarith only [h'.2])) (by linarith only [hy])
     have hH := σ.foldH_pos
     have hHh := σ.foldH_lt_half
     have hd : z ∈ σ.domOne :=
-      σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith [Real.sin_le_one σ.θ₁])
+      σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith only [hy, _root_.Real.sin_le_one σ.θ₁])
     have hd0 : z ∈ σ.domZeroC :=
-      σ.mem_domZeroC_of_im_gt hθ (by rw [vertexTwo_im]; linarith [Real.sin_le_one σ.θ₂])
-    have h0 : σ.foldH ≤ σ.etaTwoC z := by linarith [σ.im_le_etaTwoC hθ hd0]
-    have h1 : σ.foldH ≤ σ.etaOne z := by linarith [σ.im_le_etaOne hd]
+      σ.mem_domZeroC_of_im_gt hθ (by rw [vertexTwo_im]; linarith only [hy, _root_.Real.sin_le_one σ.θ₂])
+    have h0 : σ.foldH ≤ σ.etaTwoC z := by linarith only [hHh, hy, σ.im_le_etaTwoC hθ hd0]
+    have h1 : σ.foldH ≤ σ.etaOne z := by linarith only [hHh, hy, σ.im_le_etaOne hd]
     have hL : 1 / 10 ≤ |σ.sinhN z| := by
       have hs : 1 / 10 ≤ σ.sinhN z := by
         unfold sinhN
         rw [le_div_iff₀ hz]
         simp only [wallSide]
-        nlinarith [sq_nonneg (z.re - σ.centre)]
+        nlinarith only [hy, sq_nonneg (z.re - σ.centre)]
       exact le_trans hs (le_abs_self _)
     have hR : 0 < outerProfile σ.constK σ.foldY₁ σ.foldY₂ z.im :=
       lt_trans (by norm_num) (two_lt_outerProfile σ.constK_pos σ.sqrt_constK_le_half
@@ -387,25 +383,25 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     · intro z hz
       obtain ⟨h3, him⟩ := hF4 z hz
       refine ⟨by simp only [hfdef]; rw [norm_neg, Complex.norm_conj]; exact h3, by
-        simp only [hfdef]; rw [neg_conj_im]; exact him, fun h => absurd h hθ.ne'⟩
+        simp only [hfdef]; rw [DifferentialGeometry.Analysis.Complex.im_neg_conj]; exact him, fun h => absurd h hθ.ne'⟩
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
-      linarith [σ.foldE₂_wall_zero_re hθ h₁ h₂ (p := p) hq hz hw]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
+      linarith only [σ.foldE₂_wall_zero_re hθ h₁ h₂ (p := p) hq hz hw]
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       have hx : z.re = σ.width := by
-        change σ.width - z.re = 0 at hw; linarith
+        change σ.width - z.re = 0 at hw; linarith only [hw]
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
-      linarith [σ.foldE₂_wall_one_re hθ h₁ h₂ (q := q) hp hz hx]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
+      linarith only [σ.foldE₂_wall_one_re hθ h₁ h₂ (q := q) hp hz hx]
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
       have := σ.foldE₂_wall_two_re hθ h₁ h₂ hp hq hpθ hqθ hz hw
-      constructor <;> linarith [this.1, this.2]
+      constructor <;> linarith only [this.1, this.2]
     · have := hfapex.self_of_nhds
       rw [this, σ.coneApexOne_vertexOne hp0]
     · have := hfapex2.self_of_nhds
@@ -459,16 +455,10 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
 
 end Data
 
-theorem θ₂_pos_of_mul_eq_pi {q : ℕ} (hqθ : σ.θ₂ * q = Real.pi) : 0 < σ.θ₂ := by
-  rcases σ.θ₂_nonneg.lt_or_eq with h | h
-  · exact h
-  · rw [← h, zero_mul] at hqθ
-    exact absurd hqθ Real.pi_pos.ne
-
 noncomputable def twoConeFoldData {p₁ p₂ : ℕ} (hθ₁ : σ.θ₁ * p₁ = Real.pi)
     (hθ₂ : σ.θ₂ * p₂ = Real.pi) : σ.FoldData :=
   Classical.choice (σ.nonempty_foldData₂ (σ.θ₂_pos_of_mul_eq_pi hθ₂) hθ₁ hθ₂)
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

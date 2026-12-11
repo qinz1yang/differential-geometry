@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence
-open DifferentialGeometry.Geometry.Curvature
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -9,11 +12,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace Gluing.Partition
 
 open Filter Set
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -21,7 +24,7 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 section FinitePOU
 
@@ -189,95 +192,90 @@ end FinitePOU
 
 namespace NetLimitData
 
-noncomputable def hatBall (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
+noncomputable def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatBall (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r)) :
     Set ((X.obj (L.φ k)).M) :=
   letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  match seqCenter hd D P (L.φ k) (γ : Nat) with
+  match Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (γ : Nat) with
   | some c => Metric.ball c (4 * L.lamInf (γ : Nat))
   | none => ∅
 
-noncomputable def innerBall (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
+noncomputable def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.innerBall (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r)) :
     Set ((X.obj (L.φ k)).M) :=
   letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  match seqCenter hd D P (L.φ k) (γ : Nat) with
+  match Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (γ : Nat) with
   | some c => Metric.ball c (3 * L.lamInf (γ : Nat))
   | none => ∅
 
-
-@[simp] theorem innerBall_subseq (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
+@[simp] theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.innerBall_subseq (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r))
     {ψ : Nat -> Nat} (hψ : StrictMono ψ) :
     (L.subseq hψ).innerBall hd D P pb r k γ =
       L.innerBall hd D P pb r (ψ k) γ := by
-  cases hcenter : seqCenter hd D P (L.φ (ψ k)) (γ : Nat) with
+  cases hcenter : Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ (ψ k)) (γ : Nat) with
   | none =>
-      simp [innerBall, NetLimitData.subseq, Function.comp_apply, hcenter] ; rfl
+      simp [Covering.GoodCovering.Sequence.NetLimitData.innerBall, Covering.GoodCovering.Sequence.NetLimitData.subseq, Function.comp_apply, hcenter] ; rfl
   | some c =>
-      simp [innerBall, NetLimitData.subseq, NetLimitData.lamInf, Function.comp_apply,
+      simp [Covering.GoodCovering.Sequence.NetLimitData.innerBall, Covering.GoodCovering.Sequence.NetLimitData.subseq, Covering.GoodCovering.Sequence.NetLimitData.lamInf, Function.comp_apply,
         hcenter] ; rfl
 
-
-theorem innerBall_open (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.innerBall_open (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r)) :
     letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
     IsOpen (L.innerBall hd D P pb r k γ) := by
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  unfold innerBall
+  unfold Covering.GoodCovering.Sequence.NetLimitData.innerBall
   split
   · exact Metric.isOpen_ball
   · exact isOpen_empty
 
-
-theorem innerBall_subset_hat (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.innerBall_subset_hat (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (hD : 0 < D) (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (γ : Fin (pb.A r)) :
     letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
     L.innerBall hd D P pb r k γ ⊆ L.hatBall hd D P pb r k γ := by
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  cases hcenter : seqCenter hd D P (L.φ k) (γ : Nat) with
-  | none => simp [innerBall, hatBall, hcenter]
+  cases hcenter : Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (γ : Nat) with
+  | none => simp [Covering.GoodCovering.Sequence.NetLimitData.innerBall, Covering.GoodCovering.Sequence.NetLimitData.hatBall, hcenter]
   | some c =>
-      simp only [innerBall, hatBall, hcenter]
-      apply Metric.ball_subset_ball
+      simp only [Covering.GoodCovering.Sequence.NetLimitData.innerBall, Covering.GoodCovering.Sequence.NetLimitData.hatBall, hcenter]
+      apply _root_.Metric.ball_subset_ball
       have hpos : 0 < L.lamInf (γ : Nat) := hd.lambda_pos hD (L.rInf (γ : Nat))
       nlinarith
 
-
-@[simp] theorem hatBall_subseq (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
+@[simp] theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatBall_subseq (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r))
     {ψ : Nat -> Nat} (hψ : StrictMono ψ) :
     (L.subseq hψ).hatBall hd D P pb r k γ =
       L.hatBall hd D P pb r (ψ k) γ := by
-  cases hcenter : seqCenter hd D P (L.φ (ψ k)) (γ : Nat) with
+  cases hcenter : Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ (ψ k)) (γ : Nat) with
   | none =>
-      simp [hatBall, NetLimitData.subseq, Function.comp_apply, hcenter] ; rfl
+      simp [Covering.GoodCovering.Sequence.NetLimitData.hatBall, Covering.GoodCovering.Sequence.NetLimitData.subseq, Function.comp_apply, hcenter] ; rfl
   | some c =>
-      simp [hatBall, NetLimitData.subseq, NetLimitData.lamInf, Function.comp_apply,
+      simp [Covering.GoodCovering.Sequence.NetLimitData.hatBall, Covering.GoodCovering.Sequence.NetLimitData.subseq, Covering.GoodCovering.Sequence.NetLimitData.lamInf, Function.comp_apply,
         hcenter] ; rfl
 
-
-theorem hatBall_open (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (L : NetLimitData hd D P)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatBall_open (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) (k : Nat) (γ : Fin (pb.A r)) :
     letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
     IsOpen (L.hatBall hd D P pb r k γ) := by
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  unfold hatBall
+  unfold Covering.GoodCovering.Sequence.NetLimitData.hatBall
   split
   · exact Metric.isOpen_ball
   · exact isOpen_empty
 
-theorem hatBall_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance) (pb : hd.PackingBound D)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatBall_cover (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (hD : 0 < D) (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance) (pb : hd.PackingBound D)
     (r : Real) :
     ∀ᶠ k in atTop,
       letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
@@ -290,11 +288,11 @@ theorem hatBall_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     simpa [Metric.mem_closedBall] using hp
   obtain ⟨γ, hγ, c, hc, hpc⟩ := hk p hpdist
   refine mem_iUnion.mpr ⟨⟨γ, hγ⟩, ?_⟩
-  simp [hatBall, hc, Metric.mem_ball, hpc]
+  simp [Covering.GoodCovering.Sequence.NetLimitData.hatBall, hc, Metric.mem_ball, hpc]
 
-theorem innerBall_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance) (pb : hd.PackingBound D)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.innerBall_cover (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (hD : 0 < D) (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance) (pb : hd.PackingBound D)
     (r : Real) :
     ∀ᶠ k in atTop,
       letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
@@ -307,11 +305,11 @@ theorem innerBall_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     simpa [Metric.mem_closedBall] using hp
   obtain ⟨γ, hγ, c, hc, hpc⟩ := hcover p hpdist
   refine mem_iUnion.mpr ⟨⟨γ, hγ⟩, ?_⟩
-  simp [innerBall, hc, Metric.mem_ball, hpc]
+  simp [Covering.GoodCovering.Sequence.NetLimitData.innerBall, hc, Metric.mem_ball, hpc]
 
-theorem hatPOU_of_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatPOU_of_cover (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (hcover :
       letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
       Metric.closedBall (X.obj (L.φ k)).basepoint r ⊆
@@ -331,7 +329,7 @@ theorem hatPOU_of_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   let : SigmaCompactSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).sigmaCompact
   let : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  have htop := ProperMetricOn.top_eq (X.obj (L.φ k)) (P (L.φ k))
+  have htop := CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq (X.obj (L.φ k)) (P (L.φ k))
   have hs :
       @IsClosed (X.obj (L.φ k)).M (X.obj (L.φ k)).topology
         (Metric.closedBall (X.obj (L.φ k)).basepoint r) := by
@@ -370,9 +368,9 @@ theorem hatPOU_of_cover (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     ho
     hcover
 
-theorem hatPOU_eventually (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance) (pb : hd.PackingBound D)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatPOU_eventually (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (hD : 0 < D) (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance) (pb : hd.PackingBound D)
     (r : Real) :
     ∀ᶠ k in atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
@@ -384,13 +382,12 @@ theorem hatPOU_eventually (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
       ∃ ρ : SmoothPartitionOfUnity (Fin (pb.A r)) I (X.obj (L.φ k)).M
           (Metric.closedBall (X.obj (L.φ k)).basepoint r),
         ρ.IsSubordinate (fun γ : Fin (pb.A r) => L.hatBall hd D P pb r k γ) := by
-  filter_upwards [hatBall_cover (I := I) hd hD P L hre pb r] with k hcover
-  exact hatPOU_of_cover (I := I) hd P L pb r k hcover
+  filter_upwards [Covering.GoodCovering.Sequence.NetLimitData.hatBall_cover (I := I) hd hD P L hre pb r] with k hcover
+  exact Covering.GoodCovering.Sequence.NetLimitData.hatPOU_of_cover (I := I) hd P L pb r k hcover
 
-
-theorem hatPOU_nonneg (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatPOU_nonneg (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (ρ :
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -416,10 +413,9 @@ theorem hatPOU_nonneg (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
   exact ρ.nonneg γ x
 
-
-theorem hatPOU_sum_one (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatPOU_sum_one (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (ρ :
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -452,9 +448,9 @@ theorem hatPOU_sum_one (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
       at hsum
   rwa [Fintype.sum_subset (by simp)] at hsum
 
-theorem hatPOU_pos (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatPOU_pos (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (ρ :
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -483,10 +479,9 @@ theorem hatPOU_pos (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
   exact ρ.exists_pos_of_mem hx
 
-
-theorem hatPOU_active_mem (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatPOU_active_mem (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (ρ :
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -524,24 +519,24 @@ theorem hatPOU_active_mem (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     simpa [Function.mem_support] using hγx
   exact hρ γ (subset_tsupport (ρ γ) hx_support)
 
-theorem binter_of_mem_hat (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.binter_of_mem_hat (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (hD : 0 < D) (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     {α β : Fin (pb.A r)} {z : (X.obj (L.φ k)).M}
     (hα : z ∈ L.hatBall hd D P pb r k α)
     (hβ : z ∈ L.hatBall hd D P pb r k β) :
-    BInter hd D P L.lamInf (α : Nat) (β : Nat) (L.φ k) := by
+    Covering.GoodCovering.Sequence.BInter hd D P L.lamInf (α : Nat) (β : Nat) (L.φ k) := by
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  cases hcα : seqCenter hd D P (L.φ k) (α : Nat) with
-  | none => simp [hatBall, hcα] at hα
+  cases hcα : Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (α : Nat) with
+  | none => simp [Covering.GoodCovering.Sequence.NetLimitData.hatBall, hcα] at hα
   | some x =>
-      cases hcβ : seqCenter hd D P (L.φ k) (β : Nat) with
-      | none => simp [hatBall, hcβ] at hβ
+      cases hcβ : Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (β : Nat) with
+      | none => simp [Covering.GoodCovering.Sequence.NetLimitData.hatBall, hcβ] at hβ
       | some y =>
           have hα' : z ∈ Metric.ball x (4 * L.lamInf (α : Nat)) := by
-            simpa only [hatBall, hcα] using hα
+            simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatBall, hcα] using hα
           have hβ' : z ∈ Metric.ball y (4 * L.lamInf (β : Nat)) := by
-            simpa only [hatBall, hcβ] using hβ
+            simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatBall, hcβ] using hβ
           have hlamAlpha : 0 < L.lamInf (α : Nat) :=
             hd.lambda_pos hD (L.rInf (α : Nat))
           have hlamBeta : 0 < L.lamInf (β : Nat) :=
@@ -552,9 +547,9 @@ theorem binter_of_mem_hat (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
           · rw [Metric.mem_ball] at hβ' ⊢
             nlinarith
 
-theorem binter_of_active (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (hD : 0 < D) (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.binter_of_active (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (hD : 0 < D) (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (ρ :
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -584,7 +579,7 @@ theorem binter_of_active (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
       letI : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
       letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
       ρ γ x ≠ 0) :
-    BInter hd D P L.lamInf (β : Nat) (γ : Nat) (L.φ k) := by
+    Covering.GoodCovering.Sequence.BInter hd D P L.lamInf (β : Nat) (γ : Nat) (L.φ k) := by
   let : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
   let : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
   let : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
@@ -594,9 +589,9 @@ theorem binter_of_active (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
   exact L.binter_of_mem_hat hd hD P pb r k hβx
     (L.hatPOU_active_mem hd P pb r k ρ hρ hγx)
 
-theorem hatPOU_weights (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatPOU_weights (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (ρ :
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -629,9 +624,9 @@ theorem hatPOU_weights (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     L.hatPOU_pos hd P pb r k ρ hx,
     L.hatPOU_sum_one hd P pb r k ρ hx⟩
 
-theorem hatPOU_nonneg_pos_sum_one_and_active_mem (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData.hatPOU_nonneg_pos_sum_one_and_active_mem (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (k : Nat)
     (ρ :
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -675,5 +670,5 @@ theorem hatPOU_nonneg_pos_sum_one_and_active_mem (hd : InjectivityRadiusDecay (I
 
 end NetLimitData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Gluing.Partition
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

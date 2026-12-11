@@ -1,28 +1,29 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.RSTensor.Coordinates.BundleBasis
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Riemannian
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.ContinuousLinearMap
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.CoordinateTensorInner
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
+
+@[expose] public section
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace Tensor0SInnerSectionContinuity
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
-open DifferentialGeometry.Tensor.Tensor0SRiemannianBundle
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -98,7 +99,7 @@ lemma continuousAt_bilin_of_basis_continuousAt
     (F := F) (G := F →L[ℝ] ℝ) (N := N) (v := v)
     (u := u) (x₀ := x₀) h_inner_each
 
-lemma chartTensorInnerPointwise_0sCLM_continuousAt_of_baseSet
+lemma chartTensorInnerPointwise_continuousAt_of_mem_baseSet
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α : M)
     {b₀ : M} (hb₀ : b₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
     ContinuousAt
@@ -115,7 +116,7 @@ lemma chartTensorInnerPointwise_0sCLM_continuousAt_of_baseSet
       = (fun b : M =>
         chartTensorInnerPointwise0s (I := I) (M := M) s g α b (basis i) (basis j)) := by
     funext b
-    rw [chartTensorInnerPointwise_0sCLM_apply]
+    rw [chartTensorInnerPointwise_continuousLinearMap_apply]
   rw [heq]
   have hSmooth := chartTensorInnerPointwise_0s_contMDiffOn (I := I) (M := M) g α s
     (basis i) (basis j)
@@ -169,7 +170,7 @@ lemma innerBundleCLM_inCoordinates_apply
         (fun b' : M => Tensor0SSpace s I b') α).symm b z =
       Tensor0SSpace.ofModel (I := I) (x := b)
         (z.compContinuousLinearMap
-          (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b)) := by
+          (fun _ : Fin s => Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMap (I := I) (M := M) α b)) := by
     intro z
     have hsymmL_eq :
         ((trivializationAt (Tensor0SModel s ℝ E)
@@ -190,7 +191,7 @@ lemma innerBundleCLM_inCoordinates_apply
       Tensor0SSpace.toModel
         (Tensor0SSpace.ofModel (I := I) (x := b)
           (z.compContinuousLinearMap
-            (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α b))) m
+            (fun _ : Fin s => Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMap (I := I) (M := M) α b))) m
     rw [Tensor0SSpace.toModel_ofModel,
       Tensor0SSpace.toModel_apply_model_vector,
       ContinuousMultilinearMap.compContinuousLinearMap_apply]
@@ -200,33 +201,33 @@ lemma innerBundleCLM_inCoordinates_apply
           (R := ℝ) hb' z
     have hroundApply := congrArg
       (fun T : Tensor0SModel s ℝ E =>
-        T (fun i => chartTrivializationLinearMap (I := I) (M := M) α b (m i)))
+        T (fun i => Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMap (I := I) (M := M) α b (m i)))
       hround
     rw [Tensor0SSpace.continuousLinearMapAt_apply
       (I := I) (M := M) (𝕜 := ℝ) (x₀ := α) (x := b) s hb] at hroundApply
     convert hroundApply using 1
     congr 1
     funext i
-    unfold chartTrivializationLinearMap
+    unfold Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMap
     simp only [ContinuousLinearMap.comp_apply]
     rw [(trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt hb]
     exact (ContinuousLinearEquiv.coe_apply _ _).symm
   rw [hsymm v, hsymm w]
   rw [innerBundleCLM_apply]
-  rw [chartTensorInnerPointwise_0sCLM_apply]
+  rw [chartTensorInnerPointwise_continuousLinearMap_apply]
   rw [Tensor0SSpace.toModel_ofModel, Tensor0SSpace.toModel_ofModel]
-  rw [tensorInnerPointwise_0s_bridge_identity (I := I) (M := M) g α s hb]
+  rw [Tensor0S.Coordinates.tensorInnerPointwise_0s_bridge_identity (I := I) (M := M) g α s hb]
   have hcomp : ∀ (z : Tensor0SModel s ℝ E),
       (z.compContinuousLinearMap
-        (fun _ : Fin s => chartTrivializationLinearMap (I := I) (M := M) α
+        (fun _ : Fin s => Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMap (I := I) (M := M) α
         b)).compContinuousLinearMap
-        (fun _ : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b) = z := by
+        (fun _ : Fin s => Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm (I := I) (M := M) α b) = z := by
     intro z
     ext m
     simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
     congr 1
     funext i
-    exact chartJ_chartJinv (I := I) (M := M) α hb (m i)
+    exact Tensor0S.Coordinates.chartJ_chartJinv (I := I) (M := M) α hb (m i)
   rw [hcomp v, hcomp w]
 
 theorem innerBundleCLM_continuousOn (g : SmoothRiemannianMetric I M) (s : ℕ) (α : M) :
@@ -251,7 +252,7 @@ theorem innerBundleCLM_continuousOn (g : SmoothRiemannianMetric I M) (s : ℕ) (
       (E := (TangentSpace I : M → Type _)) b₀
   have hOpen_b₀ : IsOpen (trivializationAt E (TangentSpace I) b₀).baseSet :=
     (trivializationAt E (TangentSpace I) b₀).open_baseSet
-  have hCont_clm := chartTensorInnerPointwise_0sCLM_continuousAt_of_baseSet
+  have hCont_clm := chartTensorInnerPointwise_continuousAt_of_mem_baseSet
     (I := I) (M := M) g s b₀ hb₀_self
   refine ContinuousAt.congr hCont_clm ?_
   have h_nhds : (trivializationAt E (TangentSpace I) b₀).baseSet ∈ 𝓝 b₀ :=
@@ -309,7 +310,7 @@ attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
 instance tensor0S_isContinuousRiemannianBundle
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
     letI rb : Bundle.RiemannianBundle (fun b : M => Tensor0SSpace s I b) :=
-      Tensor0SBundle.tensor0SRiemannianBundle (I := I) (M := M) g s
+      Tensor0S.Bundle.tensor0SRiemannianBundle (I := I) (M := M) g s
     letI nag : ∀ b : M, NormedAddCommGroup (Tensor0SSpace s I b) :=
       fun b
         => instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
@@ -320,7 +321,7 @@ instance tensor0S_isContinuousRiemannianBundle
     IsContinuousRiemannianBundle (Tensor0SModel s ℝ E)
       (Tensor0SSpace s I (M := M)) := by
   let rb : Bundle.RiemannianBundle (fun b : M => Tensor0SSpace s I b) :=
-    Tensor0SBundle.tensor0SRiemannianBundle (I := I) (M := M) g s
+    Tensor0S.Bundle.tensor0SRiemannianBundle (I := I) (M := M) g s
   let nag : ∀ b : M, NormedAddCommGroup (Tensor0SSpace s I b) :=
     fun b
       => instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
@@ -330,6 +331,6 @@ instance tensor0S_isContinuousRiemannianBundle
       _ _ _ rb (fun _ => inferInstance) (fun _ => inferInstance) b
   exact ⟨exists_continuous_tensor0S_inner (I := I) (M := M) g s⟩
 
-end Tensor0SInnerSectionContinuity
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Topology.Homology.ChainSupportCompact
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontierInstances
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+module
+
+public import DifferentialGeometry.Topology.Homology.ChainSupportCompact
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontierInstances
+
+@[expose] public section
 
 noncomputable section
 

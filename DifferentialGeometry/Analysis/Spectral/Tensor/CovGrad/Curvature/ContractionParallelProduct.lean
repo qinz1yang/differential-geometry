@@ -1,26 +1,22 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.SmoothTensor
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.ContractionCovariantLeibnizBounds
+module
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.ContractionLeibnizGrid
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -30,6 +26,24 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 variable [CompleteSpace E]
 
+theorem exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_kappaGrid_le
+    (g : SmoothRiemannianMetric I M) (s : ℕ)
+    {X Y : Π b : M, TangentSpace I b}
+    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
+    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
+    ∃ kappa : ℕ → ℕ → ℝ, (∀ p r, 0 ≤ kappa p r) ∧
+      ∀ (Z : SmoothCcTensor g 0 s) (j : ℕ) (x : M),
+        riemannianFiberNormSq (I := I) (M := M) g 0 (s + j) x
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g 0 s j
+              (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g s Z hX hY)).toSection
+              x) ≤
+          (4 : ℝ) ^ j * Calculus.CovariantDerivative.BilinearLeibniz.gridWindowSum kappa 0 s j *
+            ∑ q ∈ Finset.range (j + 1),
+              riemannianFiberNormSq (I := I) (M := M) g 0 (s + q) x
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g 0 s q Z).toSection x) :=
+  exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_kappaGrid_le_of_construction
+    (I := I) (M := M) g hX hY s
+
 theorem exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_grid_le
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     {X Y : Π b : M, TangentSpace I b}
@@ -38,17 +52,17 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_grid_l
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
       ∀ (Z : SmoothCcTensor g 0 s) (j : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g 0 (s + j) x
-            ((iteratedCovGrad g 0 s j
-              (curvatureContraction (I := I) (M := M) g s Z hX hY)).toSection
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g 0 s j
+              (CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g s Z hX hY)).toSection
               x) ≤
           C j * ∑ q ∈ Finset.range (j + 1),
             riemannianFiberNormSq (I := I) (M := M) g 0 (s + q) x
-              ((iteratedCovGrad g 0 s q Z).toSection x) := by
+              ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g 0 s q Z).toSection x) := by
   obtain ⟨kappa, hkappa_nn, hbound⟩ :=
     exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_kappaGrid_le
       (I := I) (M := M) g s hX hY
-  refine ⟨fun j => (4 : ℝ) ^ j * gridWindowSum kappa 0 s j,
-    fun j => mul_nonneg (by positivity) (gridWindowSum_nonneg hkappa_nn 0 s j), fun Z j x => ?_⟩
+  refine ⟨fun j => (4 : ℝ) ^ j * Calculus.CovariantDerivative.BilinearLeibniz.gridWindowSum kappa 0 s j,
+    fun j => mul_nonneg (by positivity) (Calculus.CovariantDerivative.gridWindowSum_nonneg hkappa_nn 0 s j), fun Z j x => ?_⟩
   exact hbound Z j x
 
 theorem curvatureContraction_grid_const_nonneg
@@ -68,15 +82,15 @@ theorem riemannianFiberNormSq_curvatureContraction_le
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (Z : SmoothCcTensor g 0 s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
-        ((curvatureContraction (I := I) (M := M) g s Z hX hY).toSection x) ≤
+        ((CurvatureOperator.Bounds.Uniform.curvatureContraction (I := I) (M := M) g s Z hX hY).toSection x) ≤
       (exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_grid_le
           (I := I) (M := M) g s hX hY).choose 0 *
         riemannianFiberNormSq (I := I) (M := M) g 0 s x (Z.toSection x) := by
   have hgrid :=
     (exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_grid_le
       (I := I) (M := M) g s hX hY).choose_spec.2 Z 0 x
-  rw [iteratedCovGrad_zero] at hgrid
-  rw [Finset.sum_range_one, iteratedCovGrad_zero] at hgrid
+  rw [DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero] at hgrid
+  rw [Finset.sum_range_one, DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad_zero] at hgrid
   exact hgrid
 
 end Spectral

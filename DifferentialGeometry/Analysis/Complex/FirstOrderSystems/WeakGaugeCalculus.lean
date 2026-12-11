@@ -1,13 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,12 +25,9 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The real-derivative formula for the complex anti-holomorphic derivative of a section. -/
 def complexDbar (f : ℂ → V) (z : ℂ) : V :=
   (1 / 2 : ℂ) • (fderiv ℝ f z 1 + Complex.I • fderiv ℝ f z Complex.I)
 
-/-- Compatibility with the literal real-test convention in the bounded Cauchy
-weak equation and the continuous weak-holomorphic supplier. -/
 theorem complexDbar_ofReal {φ : ℂ → ℝ} {z : ℂ}
     (hφ : DifferentiableAt ℝ φ z) :
     complexDbar (fun w => (φ w : ℂ)) z =
@@ -35,18 +37,6 @@ theorem complexDbar_ofReal {φ : ℂ → ℝ} {z : ℂ}
     congrArg (fun L : ℂ →L[ℝ] ℂ => L t) hh
   simp only [complexDbar, hd, smul_eq_mul, div_eq_mul_inv]
   ring
-
-private theorem fderiv_complex_clm_apply
-    {P : ℂ → V →L[ℂ] V} {f : ℂ → V} {z : ℂ}
-    (hP : DifferentiableAt ℝ P z) (hf : DifferentiableAt ℝ f z) (v : ℂ) :
-    fderiv ℝ (fun w => P w (f w)) z v =
-      P z (fderiv ℝ f z v) + (fderiv ℝ P z v) (f z) := by
-  let r : (V →L[ℂ] V) →L[ℝ] (V →L[ℝ] V) :=
-    (ContinuousLinearMap.restrictScalarsIsometry ℂ V V ℝ ℝ).toContinuousLinearMap
-  have hPr : HasFDerivAt (fun w => (P w).restrictScalars ℝ)
-      (r.comp (fderiv ℝ P z)) z :=
-    r.hasFDerivAt.comp z hP.hasFDerivAt
-  exact congrArg (fun L : ℂ →L[ℝ] V => L v) (hPr.clm_apply hf.hasFDerivAt).fderiv
 
 private theorem complexDbar_clm_apply
     {P : ℂ → V →L[ℂ] V} {f : ℂ → V} {z : ℂ}
@@ -59,8 +49,6 @@ private theorem complexDbar_clm_apply
 
 variable [CompleteSpace V]
 
-/-- An approximate gauge has an exact inverse-section residual. Only the smooth
-approximating gauge is differentiated; the limiting gauge need not be differentiable. -/
 theorem complexDbar_inverse_gauge_residual
     {Q A : ℂ → V →L[ℂ] V} {ξ : ℂ → V} {z : ℂ}
     (hQ : DifferentiableAt ℝ Q z) (hξ : DifferentiableAt ℝ ξ z)
@@ -101,8 +89,6 @@ theorem complexDbar_inverse_gauge_residual
   rw [hcancel] at hh
   exact hh
 
-/-- Uniform inverse control converts the coefficient residual into a differential
-residual for the literal inverse-gauged section. -/
 theorem norm_complexDbar_inverse_gauge_le
     {Q A : ℂ → V →L[ℂ] V} {ξ : ℂ → V} {z : ℂ}
     (hQ : DifferentiableAt ℝ Q z) (hξ : DifferentiableAt ℝ ξ z)
@@ -201,10 +187,6 @@ private theorem integrable_and_integral_complexDbar_smul
   have hh := congrArg Neg.neg heq
   simpa only [neg_neg] using hh.symm
 
-/-- Smooth inverse gauges pass to a weakly holomorphic section when their actual
-coefficient residual tends to zero in the weighted local `L¹` norm. The two limit
-hypotheses are explicit mollification obligations: no regularity or weak product
-rule for the limiting gauge is assumed. -/
 theorem integral_complexDbar_smul_inverse_gauge_eq_zero_of_approximation
     {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (P A : ℂ → V →L[ℂ] V) (ξ : ℂ → V) (Q : ℕ → ℂ → V →L[ℂ] V)
@@ -247,7 +229,8 @@ theorem integral_complexDbar_smul_inverse_gauge_eq_zero_of_approximation
                   (hξ.differentiableOn_one.differentiableAt (hΩ.mem_nhds hz))
                   (hunit n z hz) (hξeq z hz) hL (hinv n z hz) (hval z hz))
                 (norm_nonneg _)
-            _ = _ := by ring
+            _ = _ := mul_left_comm ‖φ z‖ (L ^ 2 * M)
+              ‖A z * Q n z - complexDbar (Q n) z‖
         · have hφz : φ z = 0 := by
             by_contra hn
             exact hz (hs (subset_tsupport φ hn))

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.ModelCollarInverse
-import DifferentialGeometry.Topology.Manifold.ModelRestriction
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Boundary.ModelCollarInverse
+public import DifferentialGeometry.Topology.Manifold.ModelRestriction
+
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -8,7 +12,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]

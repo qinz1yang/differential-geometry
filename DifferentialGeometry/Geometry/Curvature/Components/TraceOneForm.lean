@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
+public import DifferentialGeometry.Geometry.Curvature.Components.Basic
+public import DifferentialGeometry.Geometry.Curvature.Components.Lowering
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 
 set_option autoImplicit false
 
@@ -9,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -24,7 +29,7 @@ def curvatureTraceOneFormAt
     (Rm13 : Tensor13Section (I := I) (M := M))
     {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (Y : TangentSpace I x) : Real :=
@@ -36,7 +41,7 @@ def CurvatureTraceOneFormEqRicVectorAt
     (Rm13 : Tensor13Section (I := I) (M := M))
     {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (curvatureVector : TangentSpace I x) : Prop :=
@@ -50,7 +55,7 @@ theorem curvatureActionTraceEqualsRicVectorCoord_of_tensor
     (Rm13 : Tensor13Section (I := I) (M := M))
     {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (curvatureVector : TangentSpace I x)
@@ -104,7 +109,7 @@ theorem basis_coord_eq_sum_inv_inner
     _ = basis.coord a V := by
           simp
 
-theorem rm13_dualCoord_apply_eq_sum_inv_flat
+theorem dualCoord_apply_eq_sum_inv_flat
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -114,22 +119,22 @@ theorem rm13_dualCoord_apply_eq_sum_inv_flat
     Rm13 (dualToCotangent (I := I) (basis.coord a)) (vec3 X Y Z) =
       ∑ k : Idx,
         gInv a k *
-          Rm13 (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis k)))
+          Rm13 (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis k)))
             (vec3 X Y Z) := by
   have hdual :
       dualToCotangent (I := I) (basis.coord a) =
         ∑ k : Idx, gInv a k •
-          dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (basis k)) := by
+          dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis k)) := by
     apply cotangentToDualLinear_injective (I := I) (x := x)
     ext V
-    simp [tangentFlatLinear_apply,
+    simp [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply,
       basis_coord_eq_sum_inv_inner (I := I) g basis gInv hinv a V]
   rw [hdual]
   rw [_root_.map_sum Rm13]
   rw [tensor0SSpace_sum_apply]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [map_smul]
-  rw [Tensor0SSpace.smul_apply]
+  rw [TensorField.Tensor0SSpace.smul_apply]
   simp [smul_eq_mul]
 
 theorem curvatureTraceOneFormEqRicVectorAt_of_metric_dual
@@ -138,7 +143,7 @@ theorem curvatureTraceOneFormEqRicVectorAt_of_metric_dual
     (Rm13 : Tensor13Section (I := I) (M := M))
     {x : M}
     (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
     (curvatureVector : TangentSpace I x)
@@ -148,7 +153,7 @@ theorem curvatureTraceOneFormEqRicVectorAt_of_metric_dual
     (hAlpha :
       alpha =
         dualToCotangent (I := I)
-          ((tangentFlatLinear (I := I) g x) curvatureVector)) :
+          ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) curvatureVector)) :
     CurvatureTraceOneFormEqRicVectorAt (I := I) Ric Rm13 alpha basis gInv
       curvatureVector := by
   intro Y
@@ -159,22 +164,22 @@ theorem curvatureTraceOneFormEqRicVectorAt_of_metric_dual
         gInv i j *
           Rm13 x
             (dualToCotangent (I := I)
-              ((tangentFlatLinear (I := I) g x) curvatureVector))
+              ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) curvatureVector))
             (vec3 (basis i) Y (basis j)))
         = ∑ i : Idx, ∑ j : Idx,
             gInv i j *
               Rm13 x
                 (dualToCotangent (I := I)
-                  ((tangentFlatLinear (I := I) g x) (basis j)))
+                  ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis j)))
                 (vec3 (basis i) Y curvatureVector) := by
           have hrewrite : ∀ i j : Idx,
               Rm13 x
                 (dualToCotangent (I := I)
-                  ((tangentFlatLinear (I := I) g x) curvatureVector))
+                  ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) curvatureVector))
                 (vec3 (basis i) Y (basis j)) =
               -Rm13 x
                 (dualToCotangent (I := I)
-                  ((tangentFlatLinear (I := I) g x) (basis j)))
+                  ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (basis j)))
                 (vec3 (basis i) Y curvatureVector) := by
             intro i j
             exact hSkew curvatureVector (basis i) Y (basis j)
@@ -185,7 +190,7 @@ theorem curvatureTraceOneFormEqRicVectorAt_of_metric_dual
           Rm13 x (dualToCotangent (I := I) (basis.coord i))
             (vec3 (basis i) Y curvatureVector) := by
           refine Finset.sum_congr rfl fun i _ => ?_
-          exact (rm13_dualCoord_apply_eq_sum_inv_flat (I := I) g basis gInv hinv
+          exact (dualCoord_apply_eq_sum_inv_flat (I := I) g basis gInv hinv
             (Rm13 x) i (basis i) Y curvatureVector).symm
     _ = ricciFromRm13At (I := I) (M := M) (Rm13 x)
           (vec2 Y curvatureVector) := by

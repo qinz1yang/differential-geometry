@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import Mathlib.Geometry.Manifold.ChartedSpace
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import Mathlib.Geometry.Manifold.ChartedSpace
+
+@[expose] public section
 
 /-! # Actual local homology through the same open chart -/
 

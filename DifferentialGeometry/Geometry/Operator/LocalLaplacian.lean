@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Filter Manifold Function
 open scoped Manifold ContDiff Topology ENNReal
-open DifferentialGeometry DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Operator
 

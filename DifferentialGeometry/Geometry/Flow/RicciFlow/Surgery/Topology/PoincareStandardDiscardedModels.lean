@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardDiscarded
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -23,16 +27,16 @@ end FiniteCutCapTrace
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem poincareStandardDiscarded_of_componentwiseStandardFactorOrProjectiveThreeSpaceSum
-    (E : MetricCutCapEvent P Q a s)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseStandardFactorOrProjectiveThreeSpaceSum
+    (E : EventData.MetricCutCapEvent P Q a s)
     (h : E.discarded.toClosedOrientedManifold.componentwiseStandardFactorOrProjectiveThreeSpaceSum) :
     E.poincareStandardDiscarded :=
   fun q =>
@@ -43,7 +47,7 @@ end MetricCutCapEvent
 
 namespace RetainedCoreObservationTower
 
-variable {P : OrientedThreeStage.{u}} {g : P.Metric}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem hasPoincareStandardDiscarded_of_componentwiseStandardFactorOrProjectiveThreeSpaceSum
     (T : RetainedCoreObservationTower P g)
@@ -52,18 +56,18 @@ theorem hasPoincareStandardDiscarded_of_componentwiseStandardFactorOrProjectiveT
         |>.componentwiseStandardFactorOrProjectiveThreeSpaceSum) :
     T.hasPoincareStandardDiscarded :=
   fun n j =>
-    MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseStandardFactorOrProjectiveThreeSpaceSum
+    EventData.MetricCutCapEvent.poincareStandardDiscarded_of_componentwiseStandardFactorOrProjectiveThreeSpaceSum
       ((T.history n).coreEvent j).toMetricCutCapEvent (h n j)
 
 end RetainedCoreObservationTower
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace FiniteSurgeryHistory
 
@@ -78,4 +82,4 @@ theorem poincareControlled_of_componentwiseStandardFactorOrProjectiveThreeSpaceS
 
 end FiniteSurgeryHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

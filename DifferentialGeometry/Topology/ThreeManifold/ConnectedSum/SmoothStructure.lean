@@ -1,14 +1,27 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorChart
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorChart
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
+public import DifferentialGeometry.Analysis.Calculus.NormDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Topology TopologicalSpace
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 universe u v w
 
@@ -47,9 +60,6 @@ theorem seamShellChart_target : seamShellChart.target = SeamShell := by
   · intro hx
     exact ⟨⟨x, hx⟩, rfl⟩
 
-
-private local instance : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
-
 theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
     ContMDiffAt 𝓘(ℝ, csModel) (𝓡 2) ∞ (fun y : csModel => unitVecFun y) x := by
   set U : TopologicalSpace.Opens csModel := ⟨{y | y ≠ 0}, isOpen_ne⟩ with hU
@@ -58,8 +68,8 @@ theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
     intro y
     exact (contMDiffAt_subtype_iff (U := U) (f := fun z : csModel => (‖z‖)⁻¹ • z)
       (x := y)).mpr (contMDiffAt_iff_contDiffAt.mpr
-      (((contDiffAt_norm ℝ y.2).inv (norm_ne_zero_iff.mpr y.2)).smul
-        (contDiffAt_id (x := (y : csModel)))))
+      ((DifferentialGeometry.Analysis.contDiffOn_normalize).contDiffAt
+        (isOpen_ne.mem_nhds y.2)))
   have hmem : ∀ y : U, (‖(y : csModel)‖)⁻¹ • (y : csModel) ∈ Metric.sphere (0 : csModel) 1 := by
     intro y
     rw [Metric.mem_sphere, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_inv,
@@ -106,14 +116,13 @@ theorem contDiffOn_reflectMapInv (a : csSphere ≃ₘ⟮𝓡 2, 𝓡 2⟯ csSphe
   rw [heq]
   exact h
 
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace csModel M] [IsManifold (𝓡 3) ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace csModel N] [IsManifold (𝓡 3) ∞ N]
   [T2Space M] [T2Space N]
   (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡 3) N)
   (a : csSphere ≃ₜ csSphere)
 
-abbrev CSIndex := {f : OpenPartialHomeomorph M csModel // f ∈ atlas csModel M} ⊕
+abbrev ConnectedSumChartIndex := {f : OpenPartialHomeomorph M csModel // f ∈ atlas csModel M} ⊕
   ({g : OpenPartialHomeomorph N csModel // g ∈ atlas csModel N} ⊕ Unit)
 
 def seamChartX : OpenPartialHomeomorph (ConnectedSumQuotient c d a) csModel :=
@@ -129,18 +138,11 @@ theorem seamChartX_source :
     (isOpenEmbedding_seamMap c d a)
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] [T2Space N] in
-theorem seamShellChart_inv (x : Seam) :
-    ((isOpenEmbedding_seamMap c d a).toOpenPartialHomeomorph (seamMap c d a)).symm
-      (seamMap c d a x) = x := by
-  rw [← congrFun (IsOpenEmbedding.toOpenPartialHomeomorph_apply (seamMap c d a)
-    (isOpenEmbedding_seamMap c d a)) x]
-  exact OpenPartialHomeomorph.left_inv _ (Set.mem_univ x)
-
-omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] [T2Space N] in
 theorem seamChartX_apply_seamMap (x : Seam) :
     seamChartX c d a (seamMap c d a x) = (x : csModel) := by
   simp only [seamChartX, OpenPartialHomeomorph.trans_apply]
-  rw [seamShellChart_inv c d a x, seamShellChart_apply]
+  rw [IsOpenEmbedding.toOpenPartialHomeomorph_left_inv (seamMap c d a)
+    (isOpenEmbedding_seamMap c d a), seamShellChart_apply]
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] [T2Space N] in
 theorem seamChartX_symm_apply (x : Seam) :
@@ -150,7 +152,7 @@ theorem seamChartX_symm_apply (x : Seam) :
     rw [seamChartX_source]
     exact Set.mem_range_self x)
 
-def csChart (k : CSIndex (M := M) (N := N)) :
+def csChart (k : ConnectedSumChartIndex (M := M) (N := N)) :
     OpenPartialHomeomorph (ConnectedSumQuotient c d a) csModel :=
   match k with
   | .inl f => (leftChart c d a (by norm_num : 0 < (3 : ℕ)) f.1).symm
@@ -172,7 +174,7 @@ theorem csChart_inr_inl (g : {g : OpenPartialHomeomorph N csModel // g ∈ atlas
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] in
 theorem csChart_covers (x : ConnectedSumQuotient c d a) :
-    ∃ k : CSIndex (M := M) (N := N), x ∈ (csChart c d a k).source := by
+    ∃ k : ConnectedSumChartIndex (M := M) (N := N), x ∈ (csChart c d a k).source := by
   rcases jointly_surjective c d a x with ⟨p, rfl⟩ | ⟨q, rfl⟩
   · rcases BallChart.interior_boundary_cover c p with ⟨y, rfl⟩ | ⟨z, rfl⟩
     · refine ⟨Sum.inl ⟨chartAt csModel (y : M), chart_mem_atlas csModel (y : M)⟩, ?_⟩
@@ -211,7 +213,6 @@ theorem csChart_covers (x : ConnectedSumQuotient c d a) :
       rw [seamMap_of_one_le c d a _ (le_of_eq hnorm.symm),
         seamLeft_eq_boundary c d a _ hnorm, boundary_eq]
       exact congrArg (inr c d a) (congrArg d.boundaryMap (by rw [hdir, a.apply_symm_apply]))
-
 
 theorem radialMap_mem_interior {M : Type*} [TopologicalSpace M] [ChartedSpace csModel M] [T2Space M]
     (c : BallChart 3 (𝓡 3) M) {z : csSphere} {r : ℝ}
@@ -307,7 +308,6 @@ theorem rightChart_symm_seamMap {g : OpenPartialHomeomorph N csModel} {x : Seam}
   rw [← hqx, rightChart_symm_apply_inr c d a (by norm_num : 0 < (3 : ℕ)) g hq]
   exact congrArg g hval
 
-
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] [T2Space N] in
 theorem seamChartX_target : (seamChartX c d a).target = SeamShell := by
   rw [seamChartX, OpenPartialHomeomorph.trans_target, seamShellChart_target,
@@ -396,7 +396,6 @@ theorem contDiffOn_seamChart_trans_seamChart :
   rw [OpenPartialHomeomorph.trans_source] at hx
   exact OpenPartialHomeomorph.right_inv _ hx.1
 
-
 omit [IsManifold (𝓡 3) ∞ N] in
 theorem contDiffOn_seamChart_trans_leftChart (f : OpenPartialHomeomorph M csModel)
     (hf : f ∈ atlas csModel M) :
@@ -434,7 +433,6 @@ theorem contDiffOn_seamChart_trans_leftChart (f : OpenPartialHomeomorph M csMode
       exact hx.2
     rw [OpenPartialHomeomorph.trans_apply, seamChartX_symm_apply_of_mem c d a hx.1,
       leftChart_symm_seamMap c d a hx2]
-
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] in
 theorem symm_mem_chart_target_of_leftChart_mem_range {f : OpenPartialHomeomorph M csModel}
@@ -475,7 +473,7 @@ theorem contDiffOn_leftChart_trans_seamChart (f : OpenPartialHomeomorph M csMode
       ((leftChart c d a (by norm_num : 0 < (3 : ℕ)) f).trans (seamChartX c d a)).source := by
   have hcm_mem : ((c.chart.symm).toOpenPartialHomeomorph) ∈
       IsManifold.maximalAtlas (𝓡 3) ∞ M :=
-    DifferentialGeometry.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
       (I := 𝓡 3) (c.chart.symm)
   have htrans : f.symm.trans ((c.chart.symm).toOpenPartialHomeomorph) ∈
       contDiffGroupoid ∞ (𝓡 3) :=
@@ -532,7 +530,6 @@ theorem contDiffOn_leftChart_trans_seamChart (f : OpenPartialHomeomorph M csMode
     exact (c.chart.toPartialEquiv.left_inv (mem_chart_source_of_norm_le_two c (by
       have := z.2.2
       linarith))).symm
-
 
 omit [IsManifold (𝓡 3) ∞ M] in
 theorem contDiffOn_seamChart_trans_rightChart (g : OpenPartialHomeomorph N csModel)
@@ -593,8 +590,6 @@ theorem contDiffOn_seamChart_trans_rightChart (g : OpenPartialHomeomorph N csMod
     rw [OpenPartialHomeomorph.trans_apply,
       seamChartX_symm_apply_of_mem c d a hx1, rightChart_symm_seamMap c d a hx2']
 
-
-
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] in
 theorem mem_inter_of_rightChart_trans_mem {g : OpenPartialHomeomorph N csModel} {x : csModel}
     (hx : x ∈ ((rightChart c d a (by norm_num : 0 < (3 : ℕ)) g).trans (seamChartX c d a)).source) :
@@ -652,7 +647,7 @@ theorem contDiffOn_rightChart_trans_seamChart (g : OpenPartialHomeomorph N csMod
       ((rightChart c d a (by norm_num : 0 < (3 : ℕ)) g).trans (seamChartX c d a)).source := by
   have hcm_mem : ((d.chart.symm).toOpenPartialHomeomorph) ∈
       IsManifold.maximalAtlas (𝓡 3) ∞ N :=
-    DifferentialGeometry.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpenPartialHomeomorph_mem_maximalAtlas
       (I := 𝓡 3) (d.chart.symm)
   have htrans : g.symm.trans ((d.chart.symm).toOpenPartialHomeomorph) ∈
       contDiffGroupoid ∞ (𝓡 3) :=
@@ -706,9 +701,7 @@ theorem contDiffOn_rightChart_trans_seamChart (g : OpenPartialHomeomorph N csMod
     rw [hz3]
     exact (reflectMapInv_reflectMap a z).symm
 
-
-/-- The chart family of the connected-sum atlas, as a bundled function. -/
-def csChartFamily : CSIndex (M := M) (N := N) →
+def csChartFamily : ConnectedSumChartIndex (M := M) (N := N) →
     OpenPartialHomeomorph (ConnectedSumQuotient c d a) csModel :=
   fun k => csChart c d a k
 

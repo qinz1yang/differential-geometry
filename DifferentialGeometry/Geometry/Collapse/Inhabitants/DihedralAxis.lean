@@ -1,39 +1,33 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
-import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import Mathlib.Analysis.Normed.Group.AddCircle
+module
 
-/-!
-The folded axis of the same thin projective-sum metric has two genuine distinct tips.
-The quotient projection is a covering by the actual complete cylindrical metric, allowing
-lower distance estimates to be checked through lifted paths rather than presumed isometry.
--/
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
+public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 
 open Manifold Set Function
 open DifferentialGeometry DifferentialGeometry.Topology
-open GC.Endpoint GC.Geometry.SphericalProduct GC.GraphManifold.Assembly
+open DifferentialGeometry.Geometry.Thurston DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereDimension
-  DifferentialGeometry.Geometry.Collapse.cylinderDimension
-  DifferentialGeometry.Geometry.Collapse.sphereCompact
-  DifferentialGeometry.Geometry.Collapse.sphereConnected
-  DifferentialGeometry.Geometry.Collapse.threeSigmaCompact
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereCompact
 
-open private slimSphere_factor_bound
-from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+open private slimSphere_factor_bound from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem dihedralFold_invariant {γ : CylinderIsometry} (hγ : γ ∈ dihedralGroup 0 (1 / 2)) :
+theorem dihedralFold_invariant {γ : SphereLine.CylinderIsometry} (hγ : γ ∈ dihedralGroup 0 (1 / 2)) :
     ∀ t : ℝ, ‖(γ.2 t : AddCircle (1 : ℝ))‖ = ‖(t : AddCircle (1 : ℝ))‖ := by
   induction hγ using Subgroup.closure_induction with
   | mem a ha =>
@@ -207,8 +201,7 @@ theorem dihedralTips_distance_ge (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) :
   simpa only [dihedralAxis_leftTip, dihedralAxis_rightTip, zero_sub, abs_neg,
     abs_of_pos hL] using h
 
-
-private theorem dihedralAct_projection (γ : CylinderIsometry)
+private theorem dihedralAct_projection (γ : SphereLine.CylinderIsometry)
     (hγ : γ ∈ dihedralGroup 0 (1 / 2)) (p : sphereCylinder) :
     dihedralProjection.{u} (sphereCylinderRechartDiffeomorph (cylinderAct γ p)) =
       dihedralProjection (sphereCylinderRechartDiffeomorph p) := by
@@ -223,9 +216,11 @@ theorem exists_dihedralCanonicalLift
   obtain ⟨q, hq⟩ := dihedralProjection_surjective x
   let p := sphereCylinderRechartDiffeomorph.symm q
   let t := p.2
-  let a : CylinderIsometry :=
+  have haxis (L : ℝ) : dihedralAxis L x = 2 * L * ‖(t : AddCircle (1 : ℝ))‖ :=
+    (congrArg (dihedralAxis L) hq).symm.trans (dihedralAxis_projection L q)
+  let a : SphereLine.CylinderIsometry :=
     (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ 0)
-  let b : CylinderIsometry :=
+  let b : SphereLine.CylinderIsometry :=
     (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ (1 / 2))
   have ha : a ∈ dihedralGroup 0 (1 / 2) := Subgroup.subset_closure (Or.inl rfl)
   have hb : b ∈ dihedralGroup 0 (1 / 2) := Subgroup.subset_closure (Or.inr rfl)
@@ -240,15 +235,13 @@ theorem exists_dihedralCanonicalLift
   let n : ℤ := -(round t)
   let p' := cylinderAct (c ^ n) p
   have hn : c ^ n ∈ dihedralGroup 0 (1 / 2) := (dihedralGroup 0 (1 / 2)).zpow_mem hc n
-  have hp' : dihedralProjection (sphereCylinderRechartDiffeomorph p') = x := by
-    rw [dihedralAct_projection (c ^ n) hn p]
-    change dihedralProjection
-      (sphereCylinderRechartDiffeomorph (sphereCylinderRechartDiffeomorph.symm q)) = x
-    rw [sphereCylinderRechartDiffeomorph.apply_symm_apply]
-    exact hq
+  have hp' : dihedralProjection (sphereCylinderRechartDiffeomorph p') = x :=
+    (dihedralAct_projection (c ^ n) hn p).trans
+      ((congrArg dihedralProjection
+        (sphereCylinderRechartDiffeomorph.apply_symm_apply q)).trans hq)
   have ht' : p'.2 = t - (round t : ℝ) := by
     change ((c ^ n).2) t = _
-    rw [Prod.pow_snd, line_zpow_apply hcLine n t]
+    rw [Prod.pow_snd, SphereLine.line_zpow_apply hcLine n t]
     simp only [n, Int.cast_neg, mul_one, sub_eq_add_neg]
   have hnorm : ‖(t : AddCircle (1 : ℝ))‖ = |p'.2| := by
     rw [ht', AddCircle.norm_eq]
@@ -264,14 +257,8 @@ theorem exists_dihedralCanonicalLift
     have hy0 : 0 ≤ y.2 := ht.symm ▸ norm_nonneg _
     have hyhalf : y.2 ≤ 1 / 2 := ht.symm ▸ hhalf
     refine ⟨y, hy, ⟨hy0, hyhalf⟩, ?_⟩
-    have hny : ‖(y.2 : AddCircle (1 : ℝ))‖ = y.2 := by
-      have h := (AddCircle.norm_coe_eq_abs_iff (1 : ℝ) one_ne_zero).mpr
-        (show |y.2| ≤ |(1 : ℝ)| / 2 by
-          simpa only [abs_one, abs_of_nonneg hy0] using hyhalf)
-      exact h.trans (abs_of_nonneg hy0)
     intro L
-    rw [← hy, dihedralAxis_projection, sphereCylinderRechartDiffeomorph.symm_apply_apply]
-    exact congrArg (fun r => 2 * L * r) hny
+    exact (haxis L).trans (congrArg (fun r : ℝ => 2 * L * r) ht.symm)
   by_cases hp0 : 0 ≤ p'.2
   · apply assemble p' hp'
     simpa only [abs_of_nonneg hp0] using hnorm.symm
@@ -285,7 +272,6 @@ theorem exists_dihedralCanonicalLift
         zero_sub, vadd_eq_add, add_zero]
     rw [ht'']
     simpa only [abs_of_neg (lt_of_not_ge hp0)] using hnorm.symm
-
 
 theorem exists_dihedralAxis_distortion :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L),
@@ -311,7 +297,7 @@ theorem exists_dihedralAxis_distortion :
     (dihedralRechartedMetric ε L hε hL) (dihedralMetric ε L hε hL)
     dihedralProjection dihedralProjection_localDiffeomorph zero_lt_one
     (fun z v => by rw [one_mul]; exact (hinner z v).le) xp yp
-  simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hmap
+  simp only [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hmap
   change riemannianEDistOf (dihedralMetric ε L hε hL)
     (dihedralProjection (sphereCylinderRechartDiffeomorph px))
     (dihedralProjection (sphereCylinderRechartDiffeomorph py)) ≤ _ at hmap

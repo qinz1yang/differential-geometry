@@ -1,48 +1,49 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedCutoffTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Regularized
-import DifferentialGeometry.Bundle.Section
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedCutoffTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Integrability
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open scoped BigOperators Manifold ContDiff Topology
+open _root_.Bundle MeasureTheory Set
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open scoped BigOperators _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [TopologicalSpace H] {I : ModelWithCorners Real E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lRegularizedIndex_trace_linear_cutoff_eq_hamilton
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (a b : Real)
-    (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S T x Z)
+    (ha : 0 < a) (hab : a < b) (hbdom : b ∈ lRegularizedDomain S D T x Z)
     (P : Fin (Module.finrank Real E) →
-      ∀ s, TangentSpace I (lRegularizedCurve S T x Z s))
+      ∀ s, TangentSpace I (lRegularizedCurve S D T x Z s))
     {Omega : Set Real} (hOmega : IsOpen Omega)
     (hsegment : Icc (0 : Real) b ⊆ Omega)
     (hPsm : ∀ i, ContMDiffOn 𝓘(Real, Real) I.tangent (2 : Nat)
       (fun s : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (lRegularizedCurve S T x Z s) (P i s) : TangentBundle I M)) Omega)
-    (hDP : ∀ i, IsLAdapted S T (lRegularizedCurve S T x Z) (P i) (Icc a b))
+          (lRegularizedCurve S D T x Z s) (P i s) : TangentBundle I M)) Omega)
+    (hDP : ∀ i, IsLAdapted S T (lRegularizedCurve S D T x Z) (P i) (Icc a b))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (lRegularizedCurve S T x Z b)
+      (S.metric (T - b ^ 2)).inner (lRegularizedCurve S D T x Z b)
         (P i b) (P j b) = if i = j then 1 else 0) :
     2 * (∑ i : Fin (Module.finrank Real E),
-      lRegularizedIndex S T (lRegularizedCurve S T x Z)
+      lRegularizedIndex S T (lRegularizedCurve S D T x Z)
         (fun s ↦ ((s - a) / (b - a)) • P i s)
         (fun s ↦ ((s - a) / (b - a)) • P i s) a b) =
       (Module.finrank Real E : Real) / (b - a) -
-        2 * b * S.scalar (T - b ^ 2) (lRegularizedCurve S T x Z b) -
-        lKTail S T (lRegularizedCurve S T x Z) a b / (b - a) ^ 2 := by
-  let gamma : Real → M := lRegularizedCurve S T x Z
+        2 * b * S.scalar (T - b ^ 2) (lRegularizedCurve S D T x Z b) -
+        lKTail S T (lRegularizedCurve S D T x Z) a b / (b - a) ^ 2 := by
+  let gamma : Real → M := lRegularizedCurve S D T x Z
   let chi : Real → Real := fun s ↦ (s - a) / (b - a)
   have hb : 0 < b := ha.trans hab
   have hba : b - a ≠ 0 := sub_ne_zero.mpr hab.ne'
@@ -59,7 +60,7 @@ theorem lRegularizedIndex_trace_linear_cutoff_eq_hamilton
   have hPdiff : ∀ i s, s ∈ Icc a b →
       DifferentiableAt Real (chartRepAt (I := I) gamma (P i) s) s := by
     intro i s hs
-    apply differentiableAt_chartRepAt_of_contMDiffAt_two
+    apply DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
     exact ((hPsm i s (hsegment ⟨ha.le.trans hs.1, hs.2⟩)).contMDiffAt
       (hOmega.mem_nhds (hsegment ⟨ha.le.trans hs.1, hs.2⟩)))
   have hchi : ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) (2 : Nat) chi :=
@@ -89,7 +90,7 @@ theorem lRegularizedIndex_trace_linear_cutoff_eq_hamilton
   have hweight : ContinuousOn (fun s ↦ (chi s / s) ^ 2) (uIcc a b) := by
     rw [uIcc_of_le hab.le]
     exact (hchi.continuous.continuousOn.div continuousOn_id
-      (fun s hs ↦ ne_of_gt (ha.trans_le hs.1))).pow 2
+      (fun s hs ↦ by exact ne_of_gt (ha.trans_le hs.1))).pow 2
   have hHam : IntervalIntegrable
       (fun s ↦ (chi s / s) ^ 2 * lHamSq S T gamma s) volume a b :=
     hHamBase.continuousOn_mul hweight
@@ -128,4 +129,4 @@ theorem lRegularizedIndex_trace_linear_cutoff_eq_hamilton
     mul_zero]
   linear_combination -hHamEq
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

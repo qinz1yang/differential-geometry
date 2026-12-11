@@ -1,14 +1,19 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGood
+public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
+
+@[expose] public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -29,7 +34,7 @@ theorem armPt_succ_eq :
     c.d.armPt c.hkq c.ε (c.i + 1) = (-(c.σ * Real.sqrt (2 * c.ε))) • c.e₀' := by
   have hcases : ∀ j : Fin 2, j = 0 ∨ j = 1 := by decide
   unfold MorseNormalChart.armPt e₀' e₀ σ
-  rw [← ModelField.recombineL_apply, ← ModelField.recombineL_apply, ← map_smul]
+  rw [← Morse.Strip.Foundations.recombineL_apply, ← Morse.Strip.Foundations.recombineL_apply, ← map_smul]
   congr 1
   rcases hcases c.i with h | h <;> rw [h] <;> simp
 
@@ -42,20 +47,27 @@ theorem sheetNeg_zero : c.sheetNeg 0 = c.d.armPt c.hkq c.ε (c.i + 1) := by
   rw [norm_zero, zero_pow two_ne_zero, add_zero]
   have : recombine c.d.hk (0 : EuclideanSpace ℝ (Fin c.d.k))
       (0 : EuclideanSpace ℝ (Fin (n - c.d.k))) = 0 := by
-    rw [← ModelField.recombineL_apply]; exact map_zero _
+    rw [← Morse.Strip.Foundations.recombineL_apply]; exact map_zero _
   rw [this, add_zero]
 
 theorem posPart_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     posPart c.d.hk (c.sheetNeg v) = v := by
   unfold sheetNeg
-  rw [ModelField.posPart_add, ModelField.posPart_smul, c.posPart_e₀', smul_zero, zero_add,
-    ModelField.posPart_recombine]
+  rw [← Morse.Strip.Foundations.posPartL_apply (y :=
+      (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • c.e₀' + recombine c.d.hk 0 v),
+    ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+  simp only [Morse.Strip.Foundations.posPartL_apply]
+  rw [c.posPart_e₀', smul_zero, zero_add, Morse.Attachment.ModelCell.posPart_recombine]
 
 theorem negPart_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     negPart c.d.hk (c.sheetNeg v) =
       (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • negPart c.d.hk c.e₀' := by
   unfold sheetNeg
-  rw [ModelField.negPart_add, ModelField.negPart_smul, ModelField.negPart_recombine, add_zero]
+  rw [← Morse.Strip.Foundations.negPartL_apply (y :=
+      (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • c.e₀' + recombine c.d.hk 0 v),
+    ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+  simp only [Morse.Strip.Foundations.negPartL_apply]
+  rw [Morse.Attachment.ModelCell.negPart_recombine, add_zero]
 
 theorem uq_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     uq c.d.hk c.hkq (c.sheetNeg v) = -(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2)) := by
@@ -76,12 +88,12 @@ theorem continuous_sheetNeg : Continuous c.sheetNeg := by
     (continuous_const.mul ((continuous_const.add (continuous_norm.pow 2)).sqrt)).neg
   have h2 : Continuous fun v : EuclideanSpace ℝ (Fin (n - c.d.k)) =>
       recombine c.d.hk (0 : EuclideanSpace ℝ (Fin c.d.k)) v := by
-    have := (ModelField.recombineL c.d.hk).continuous.comp
+    have := (Morse.Strip.Foundations.recombineL c.d.hk).continuous.comp
       (continuous_const.prodMk continuous_id :
         Continuous fun v : EuclideanSpace ℝ (Fin (n - c.d.k)) =>
           ((0 : EuclideanSpace ℝ (Fin c.d.k)), v))
     refine this.congr fun v => ?_
-    exact ModelField.recombineL_apply c.d.hk 0 v
+    exact Morse.Strip.Foundations.recombineL_apply c.d.hk 0 v
   exact (h1.smul continuous_const).add h2
 
 theorem eq_sheetNeg {y : Fin n → ℝ} (hnf : morseNormalForm c.d.hk (f q) y = f q - c.ε)
@@ -119,7 +131,7 @@ theorem hi₁_le_of_mem_qSupportRegion (k : c.CancelConsts) {y : Fin n → ℝ}
     (hy : y ∈ qSupportRegion c.d.hk c.hkq k.δ k.τ c.σ c.uB) : c.hi₁ ≤ f (c.d.χ y) := by
   have hyR : morseNorm n y ≤ c.d.R := by
     have := (morseNorm_sq_le_of_mem_qSupportRegion c.d.hk c.hkq hy).trans k.Kq_radius_lt.le
-    exact ((Real.le_sqrt (ModelField.morseNorm_nonneg y) (by linarith [c.hε])).2 this).trans
+    exact ((Real.le_sqrt (Morse.Strip.Foundations.morseNorm_nonneg y) (by linarith [c.hε])).2 this).trans
       (by linarith [c.sqrt_three_ε_lt_rmq, (c.D.hrm q c.hq).2])
   rw [c.f_chart_q hyR]
   have := hy.1
@@ -155,7 +167,7 @@ theorem exists_T₂ (k : c.CancelConsts) (hSb : k.closedFlowTube ⊆ c.D.basin p
     rw [hfT₁] at this
     linarith [this.1, c.η₀_pos]
   obtain ⟨s₀, hlt, hs₀⟩ :=
-    ((eventually_f_flow_lt (D := c.D) c.hfs hunit).and self_mem_nhdsWithin).exists
+    ((eventually_f_flow_lt_of_dfV_eq_neg_one (D := c.D) c.hfs hunit).and self_mem_nhdsWithin).exists
   have hs₀' : (0 : ℝ) < s₀ := hs₀
   rw [flow_flow, hfT₁] at hlt
   exact ⟨T₁ + s₀, by linarith, fun s hs => havoid s hs.1, hlt⟩
@@ -232,7 +244,7 @@ theorem closedFlowTube_subset_basin_of (k : c.CancelConsts)
   intro x hx
   have hT := k.mem_orientedChartTube_of_mem_closedFlowTube hx
   obtain ⟨hv2, hHm⟩ := hH _ (k.norm_ζ_le_of_mem_closedFlowTube hx)
-  have hHσ := c.flowedSheet_ζ hT hv2
+  have hHσ := c.flowedSheet_ζ hT
   rw [← flow_mem_basin_iff (D := c.D) c.hkp (f x - c.c₁), ← hHσ]
   exact ⟨0, le_rfl, by rw [c.D.flow_zero]; exact c.pBall'_subset_pBall hHm⟩
 
@@ -292,7 +304,7 @@ theorem exists_mζ (k : c.CancelConsts) : ∃ m : ℝ, 0 < m ∧ ∀ y : Fin n �
     have hA := c.ρA_sq_eq
     have hB' := c.ρB_sq_eq
     have hl := pow_le_pow_left₀ hρA.le h1 2
-    have hu := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) h2 2
+    have hu := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) h2 2
     have := c.c₁_sub_half_lt_lo₁
     have := c.lo₂_lt_hi₁
     have := c.hi₁_mem_levels
@@ -324,7 +336,7 @@ theorem perturbationSupportRegion_antitone {k k' : c.CancelConsts} (hδ : k.δ �
     have : k.closedFlowTube = k'.closedFlowTube := by unfold CancelConsts.closedFlowTube CancelConsts.qTubeCoordinates; rw [hδ']
     rw [← this]; exact hS
 
-theorem G6_arith {ε r₀ ε₂ η δ' τ δ uB νm : ℝ} (hε : 0 < ε)
+theorem four_mul_delta_sq_lt_three_mul_epsilon_sub_weighted_sq_sum {ε r₀ ε₂ η δ' τ δ uB νm : ℝ} (hε : 0 < ε)
     (hε₂ : ε₂ = (r₀ ^ 2 / 2 + ε) / 2) (hη0 : 0 < η) (hη : η ≤ (2 * ε - r₀ ^ 2) / 8)
     (huB : uB ^ 2 = 2 * ε₂ + η / 2) (hτ : τ ^ 2 ≤ 1 / 4)
     (hν : νm ^ 2 = δ' ^ 2 * (2 * ε₂ + δ' ^ 2) / (2 * ε₂ - η))
@@ -333,21 +345,52 @@ theorem G6_arith {ε r₀ ε₂ η δ' τ δ uB νm : ℝ} (hε : 0 < ε)
     (hδ : 4 * δ ^ 2 < 21 * (2 * ε - r₀ ^ 2) / 64) :
     4 * δ ^ 2 < 3 * ε - (1 + 2 * τ ^ 2) * uB ^ 2 - 2 * νm ^ 2 := by
   have hr0 : 0 ≤ r₀ ^ 2 := sq_nonneg _
-  have hpos : 0 < 2 * ε₂ - η := by rw [hε₂]; linarith
+  have hpos : 0 < 2 * ε₂ - η := by
+    rw [hε₂]
+    linarith only [hε, hη, hr0]
   have h3 : δ' ^ 2 * (2 * ε₂ + δ' ^ 2) ≤ δ' ^ 2 * (3 * ε) :=
-    mul_le_mul_of_nonneg_left (by rw [hε₂]; linarith) (sq_nonneg _)
+    mul_le_mul_of_nonneg_left (by
+      rw [hε₂]
+      linarith only [hε, hδ'1, hη, hη0]) (sq_nonneg _)
   have h4 : δ' ^ 2 * (384 * ε) ≤ 21 * (2 * ε - r₀ ^ 2) * (2 * ε₂ - η) :=
     (le_div_iff₀ (by positivity)).1 hδ'2
   have h1 : νm ^ 2 ≤ 21 * (2 * ε - r₀ ^ 2) / 128 := by
-    rw [hν, div_le_iff₀ hpos]; nlinarith
+    rw [hν, div_le_iff₀ hpos]
+    nlinarith only [h3, h4]
   have huB0 : 0 ≤ uB ^ 2 := sq_nonneg _
-  have h2 : (1 + 2 * τ ^ 2) * uB ^ 2 ≤ (3 / 2) * uB ^ 2 := by nlinarith
+  have h2 : (1 + 2 * τ ^ 2) * uB ^ 2 ≤ (3 / 2) * uB ^ 2 :=
+    mul_le_mul_of_nonneg_right (by linarith only [hτ]) huB0
   subst hε₂
-  linarith [h1, h2, hδ, hη, huB]
+  linarith only [h1, h2, hδ, hη, huB]
+
+private theorem cone_radius_sq_lt {ρ r τ δa : ℝ} (hρ : 0 < ρ) (hr : 0 < r)
+    (hτ : 0 ≤ τ) (hδa : 0 ≤ δa) (hτr : τ ≤ r / (4 * ρ)) (hδar : δa ≤ r / 8) :
+    2 * ρ ^ 2 * τ ^ 2 + 4 * δa ^ 2 < r ^ 2 := by
+  have h3 : τ ^ 2 ≤ (r / (4 * ρ)) ^ 2 := pow_le_pow_left₀ hτ hτr 2
+  have h4 : δa ^ 2 ≤ (r / 8) ^ 2 := pow_le_pow_left₀ hδa hδar 2
+  have h5 : 2 * ρ ^ 2 * (r / (4 * ρ)) ^ 2 = r ^ 2 / 8 := by
+    field_simp [hρ.ne']; ring
+  have h6 : 2 * ρ ^ 2 * τ ^ 2 ≤ r ^ 2 / 8 := by
+    rw [← h5]
+    exact mul_le_mul_of_nonneg_left h3 (mul_nonneg (by norm_num) (sq_nonneg _))
+  nlinarith only [h4, h6, sq_pos_of_pos hr]
+
+private theorem arm_product_sq_le {ρ ν νmax δ : ℝ} (hνmax : 0 < νmax)
+    (hδ0 : 0 ≤ δ) (hδρ : δ ≤ ρ ^ 2 / (4 * νmax)) (hν2 : ν ^ 2 ≤ νmax ^ 2) :
+    16 * δ ^ 2 * ν ^ 2 ≤ ρ ^ 4 := by
+  have h1 : δ ^ 2 ≤ (ρ ^ 2 / (4 * νmax)) ^ 2 := pow_le_pow_left₀ hδ0 hδρ 2
+  have h2 : (ρ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2 = ρ ^ 4 / 16 := by
+    field_simp [hνmax.ne']; ring
+  have h3 : 16 * δ ^ 2 * ν ^ 2 ≤ 16 * ((ρ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2) := by
+    have := mul_le_mul h1 hν2 (sq_nonneg _) (sq_nonneg _)
+    linarith only [this]
+  rw [h2] at h3
+  linarith only [h3]
 
 theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hε := c.hε
   have hr₀q := c.hr₀q
+  have hgap : 0 < 2 * c.ε - c.d.r₀ ^ 2 := by linarith only [hr₀q]
   have hρ := c.ρA_pos
   have hε₂η := c.two_ε₂_sub_η_pos
   have hη0 := c.η_pos
@@ -362,23 +405,26 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hδ''δ₀ : δ'' ≤ δ₀ := (min_le_left _ _).trans (min_le_right _ _)
   have hδ''δ₀' : δ'' ≤ δ₀' := (min_le_right _ _).trans (min_le_left _ _)
   have hδ''s : δ'' ≤ Real.sqrt c.ε / 2 := (min_le_right _ _).trans (min_le_right _ _)
-  have hδ''ε : δ'' ^ 2 < c.ε := by nlinarith
+  have hδ''ε : δ'' ^ 2 < c.ε := by
+    nlinarith only [hsε, hsε2, hδ''0, hδ''s, hε]
   set cG6 := 21 * (2 * c.ε - c.d.r₀ ^ 2) * (2 * c.ε₂ - c.η) / (384 * c.ε) with hcG6def
-  have hcG6 : 0 < cG6 := by
-    have : 0 < 2 * c.ε - c.d.r₀ ^ 2 := by linarith
-    positivity
+  have hcG6 : 0 < cG6 :=
+    div_pos (mul_pos (mul_pos (by norm_num) hgap) hε₂η) (mul_pos (by norm_num) hε)
   set δ' := min (δ'' / 2) (Real.sqrt cG6 / 2) with hδ'def
   have hδ'0 : 0 < δ' := lt_min (by positivity) (by positivity)
-  have hδ'δ'' : δ' < δ'' := (min_le_left _ _).trans_lt (by linarith)
-  have hδ'ε : δ' ^ 2 < c.ε := by nlinarith
+  have hδ'δ'' : δ' < δ'' :=
+    (min_le_left _ _).trans_lt (by linarith only [hδ''0])
+  have hδ'ε : δ' ^ 2 < c.ε := by
+    nlinarith only [hδ'0, hδ'δ'', hδ''0, hδ''ε]
   have hδ'16 : δ' ^ 2 ≤ c.ε / 16 := by
-    have : δ' ≤ Real.sqrt c.ε / 4 := (min_le_left _ _).trans (by linarith)
-    nlinarith
-  have hδ'8 : 8 * δ' ^ 2 ≤ c.ε := by linarith
+    have : δ' ≤ Real.sqrt c.ε / 4 :=
+      (min_le_left _ _).trans (by linarith only [hδ''s])
+    nlinarith only [hsε, hsε2, hδ'0, this]
+  have hδ'8 : 8 * δ' ^ 2 ≤ c.ε := by linarith only [hδ'16, hε]
   have hδ'G6 : δ' ^ 2 ≤ cG6 := by
     have h1 : δ' ≤ Real.sqrt cG6 / 2 := min_le_right _ _
     have h2 := Real.sq_sqrt hcG6.le
-    nlinarith [Real.sqrt_nonneg cG6]
+    nlinarith only [h1, h2, Real.sqrt_nonneg cG6, hδ'0]
   have hδ'δ₀' : δ' < δ₀' := hδ'δ''.trans_le hδ''δ₀'
   obtain ⟨r, hr, hball⟩ := c.exists_cone_ball hδ'0
   set τ := min (1 / 2) (r / (4 * c.ρA)) with hτdef
@@ -387,19 +433,12 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hδa : 0 < δa := lt_min (by positivity) (by positivity)
   have hτ1 : τ ^ 2 ≤ 1 / 4 := by
     have : τ ≤ 1 / 2 := min_le_left _ _
-    nlinarith
+    nlinarith only [hτ, this]
   have hδaδ' : 2 * δa < δ' := by
     have : δa ≤ δ' / 3 := min_le_left _ _
-    linarith
-  have hsmall : 2 * c.ρA ^ 2 * τ ^ 2 + 4 * δa ^ 2 < r ^ 2 := by
-    have h1 : τ ≤ r / (4 * c.ρA) := min_le_right _ _
-    have h2 : δa ≤ r / 8 := min_le_right _ _
-    have h3 : τ ^ 2 ≤ (r / (4 * c.ρA)) ^ 2 := pow_le_pow_left₀ hτ.le h1 2
-    have h4 : δa ^ 2 ≤ (r / 8) ^ 2 := pow_le_pow_left₀ hδa.le h2 2
-    have h5 : 2 * c.ρA ^ 2 * (r / (4 * c.ρA)) ^ 2 = r ^ 2 / 8 := by field_simp; ring
-    have h6 : 2 * c.ρA ^ 2 * τ ^ 2 ≤ r ^ 2 / 8 := by
-      rw [← h5]; exact mul_le_mul_of_nonneg_left h3 (by positivity)
-    nlinarith
+    linarith only [this, hδ'0]
+  have hsmall : 2 * c.ρA ^ 2 * τ ^ 2 + 4 * δa ^ 2 < r ^ 2 :=
+    cone_radius_sq_lt hρ hr hτ.le hδa.le (min_le_right _ _) (min_le_right _ _)
   have hdB' : ∀ y : Fin n → ℝ, morseNorm n y ^ 2 < 3 * c.ε → c.e.χ y ∈ c.orientedChartTube →
       0 < ‖c.ζ (c.e.χ y)‖ → ‖c.ζ (c.e.χ y)‖ < δ' → axialDefectDeriv c.e₁ y (c.pTransverseField y) < 0 :=
     fun y hy hx hζ0 hζδ => hdB y hy hx hζ0 (hζδ.trans hδ'δ₀')
@@ -416,9 +455,7 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hνmax2 : νmax ^ 2 = k₁.νm ^ 2 + τ ^ 2 * c.uB ^ 2 + 2 * δa ^ 2 :=
     Real.sq_sqrt (by positivity)
   set R6 := 21 * (2 * c.ε - c.d.r₀ ^ 2) / 64 with hR6def
-  have hR6 : 0 < R6 := by
-    have : 0 < 2 * c.ε - c.d.r₀ ^ 2 := by linarith
-    positivity
+  have hR6 : 0 < R6 := div_pos (mul_pos (by norm_num) hgap) (by norm_num)
   set δ := min (min δa (mζ / 2)) (min (Real.sqrt R6 / 4) (ρ₁ ^ 2 / (4 * νmax))) with hδdef
   have hδ0 : 0 < δ := lt_min (lt_min hδa (by positivity))
     (lt_min (by positivity) (by positivity))
@@ -426,10 +463,10 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hδm : δ ≤ mζ / 2 := (min_le_left _ _).trans (min_le_right _ _)
   have hδR6 : δ ≤ Real.sqrt R6 / 4 := (min_le_right _ _).trans (min_le_left _ _)
   have hδρ : δ ≤ ρ₁ ^ 2 / (4 * νmax) := (min_le_right _ _).trans (min_le_right _ _)
-  have hδδ' : 2 * δ < δ' := by linarith
+  have hδδ' : 2 * δ < δ' := by linarith only [hδδa, hδaδ']
   have hsmall' : 2 * c.ρA ^ 2 * τ ^ 2 + 4 * δ ^ 2 < r ^ 2 := by
     have : δ ^ 2 ≤ δa ^ 2 := pow_le_pow_left₀ hδ0.le hδδa 2
-    linarith
+    linarith only [this, hsmall]
   let k : c.CancelConsts := ⟨δ, δ', τ, hδ0, hδδ', hδ'ε, hτ, hτ1, hdB',
     fun y h1 h2 h3 h4 => c.cone_of_ball hr hball hsmall' y h1 h2 h3 h4⟩
   have hKsub : k.perturbationSupportRegion ⊆ k₁.perturbationSupportRegion := c.perturbationSupportRegion_antitone (k := k) (k' := k₁) hδδa rfl rfl
@@ -441,22 +478,22 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   · intro y h1 h2 h3 hT
     by_cases hζ : ‖c.ζ (c.e.χ y)‖ ≤ δ'
     · have := hζmin₁ y h1 h2 h3 hT hζ
-      linarith
+      linarith only [this, hδm]
     · push Not at hζ
-      linarith
+      exact (hδδ'.trans hζ).le
   · change 4 * δ ^ 2 < 3 * c.ε - (1 + 2 * τ ^ 2) * c.uB ^ 2 - 2 * k.νm ^ 2
     have hδ4 : 4 * δ ^ 2 < R6 := by
       have h1 : δ ^ 2 ≤ (Real.sqrt R6 / 4) ^ 2 := pow_le_pow_left₀ hδ0.le hδR6 2
       have h2 := Real.sq_sqrt hR6.le
       have h3 : (Real.sqrt R6 / 4) ^ 2 = R6 / 16 := by rw [div_pow, h2]; ring
       linarith only [h1, h3, hR6]
-    refine G6_arith (ε := c.ε) (r₀ := c.d.r₀) (ε₂ := c.ε₂) (η := c.η) (δ' := δ') (τ := τ)
+    refine four_mul_delta_sq_lt_three_mul_epsilon_sub_weighted_sq_sum (ε := c.ε) (r₀ := c.d.r₀) (ε₂ := c.ε₂) (η := c.η) (δ' := δ') (τ := τ)
       (δ := δ) (uB := c.uB) (νm := k.νm) hε (by unfold IndexZeroCancellingPair.ε₂; ring) hη0 ?_ c.uB_sq
       hτ1 ?_ hδ'16 hδ'G6 hδ4
     · have h1 : c.η ≤ (c.ε₂ - c.d.r₀ ^ 2 / 2) / 2 := by
         unfold η; exact div_le_div_of_nonneg_right (min_le_right _ _) (by norm_num)
       have h2 : c.ε₂ - c.d.r₀ ^ 2 / 2 = (2 * c.ε - c.d.r₀ ^ 2) / 4 := by unfold ε₂; ring
-      linarith
+      linarith only [h1, h2]
     · rw [k.νm_sq]
       change δ' ^ 2 * (2 * c.ε₂ + δ' ^ 2) / (2 * c.ε₂ - c.η) = _
       rfl
@@ -468,15 +505,8 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
       rw [k.ν_sq, hνmax2]
       have : δ ^ 2 ≤ δa ^ 2 := pow_le_pow_left₀ hδ0.le hδδa 2
       change k₁.νm ^ 2 + τ ^ 2 * c.uB ^ 2 + 2 * δ ^ 2 ≤ k₁.νm ^ 2 + τ ^ 2 * c.uB ^ 2 + 2 * δa ^ 2
-      linarith
-    have h1 : δ ^ 2 ≤ (ρ₁ ^ 2 / (4 * νmax)) ^ 2 := pow_le_pow_left₀ hδ0.le hδρ 2
-    have h2 : (ρ₁ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2 = ρ₁ ^ 4 / 16 := by
-      field_simp; ring
-    have h3 : 16 * δ ^ 2 * k.ν ^ 2 ≤ 16 * ((ρ₁ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2) := by
-      have := mul_le_mul h1 hν2 (sq_nonneg _) (sq_nonneg _)
-      linarith
-    rw [h2] at h3
-    linarith
+      linarith only [this]
+    exact arm_product_sq_le hνmax hδ0.le hδρ hν2
 
 end IndexZeroCancellingPair
 

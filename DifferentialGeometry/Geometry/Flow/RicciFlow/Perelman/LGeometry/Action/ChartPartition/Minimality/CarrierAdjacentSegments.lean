@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierPairApproximation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierLocalMinimality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierLocalMinimality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierPairApproximation
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Function MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -21,17 +24,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
-
-private theorem segment_before {m : Nat} {i j : Fin m} (hij : i < j) :
-    i.succ ≤ j.castSucc := by
-  exact Fin.succ_le_castSucc_iff.mpr hij
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] [CompactSpace M] in
 theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last (m + 2)) = b)
@@ -63,17 +62,17 @@ theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
     (hvnode : (extChartAt I (p q.castSucc)).symm
         (v0.toFun (partitionIntervalLength t q.castSucc)) =
       (extChartAt I (p q.succ)).symm (v1.toFun 0)) :
-    lChartAction S T (t q.castSucc.castSucc) (p q.castSucc) (u q.castSucc) +
-        lChartAction S T (t q.succ.castSucc) (p q.succ) (u q.succ) ≤
-      lChartAction S T (t q.castSucc.castSucc) (p q.castSucc) v0 +
-        lChartAction S T (t q.succ.castSucc) (p q.succ) v1 := by
+    lChartAction S D T (t q.castSucc.castSucc) (p q.castSucc) (u q.castSucc) +
+        lChartAction S D T (t q.succ.castSucc) (p q.succ) (u q.succ) ≤
+      lChartAction S D T (t q.castSucc.castSucc) (p q.castSucc) v0 +
+        lChartAction S D T (t q.succ.castSucc) (p q.succ) v1 := by
   classical
   let i : Fin (m + 2) := q.castSucc
   let j : Fin (m + 2) := q.succ
-  change lChartAction S T (t i.castSucc) (p i) (u i) +
-      lChartAction S T (t j.castSucc) (p j) (u j) ≤
-    lChartAction S T (t i.castSucc) (p i) v0 +
-      lChartAction S T (t j.castSucc) (p j) v1
+  change lChartAction S D T (t i.castSucc) (p i) (u i) +
+      lChartAction S D T (t j.castSucc) (p j) (u j) ≤
+    lChartAction S D T (t i.castSucc) (p i) v0 +
+      lChartAction S D T (t j.castSucc) (p j) v1
   have hij : i.val + 1 = j.val := rfl
   change timeH1 E (partitionIntervalLength t i) at v0
   change timeH1 E (partitionIntervalLength t j) at v1
@@ -220,10 +219,10 @@ theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
             omega
           exact Or.inr (Fin.mk_lt_mk.mpr hjk)
       rcases hcases with hleft | hright
-      · have hle : t k.succ ≤ t i.castSucc := htmono (segment_before hleft)
+      · have hle : t k.succ ≤ t i.castSucc := htmono (Fin.succ_le_castSucc_iff.mpr hleft)
         have heq : s = t i.castSucc := le_antisymm (hs.2.trans hle) hsw.1
         simpa only [heq] using hgammaV_left
-      · have hle : t j.succ ≤ t k.castSucc := htmono (segment_before hright)
+      · have hle : t j.succ ≤ t k.castSucc := htmono (Fin.succ_le_castSucc_iff.mpr hright)
         have heq : s = t j.succ := le_antisymm hsw.2 (hle.trans hs.1)
         simpa only [heq] using hgammaV_right
     · exact hgammaV_out hsw
@@ -313,9 +312,9 @@ theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
         ((halphab n).trans hend))
     linarith
   let F : Fin (m + 2) → Real := fun k ↦
-    lChartAction S T (t k.castSucc) (p k) (u k)
+    lChartAction S D T (t k.castSucc) (p k) (u k)
   let G : Fin (m + 2) → Real := fun k ↦
-    lChartAction S T (t k.castSucc) (p k) (uv k)
+    lChartAction S D T (t k.castSucc) (p k) (uv k)
   have hsum : ∑ k, F k ≤ ∑ k, G k := by
     rw [show (∑ k, F k) = lRegularizedAction S T gamma a b from
       (lRegularizedAction_eq_sum_lChartAction_of_carrier S hMet hSc T a b t htmono ht0 htlast p gamma
@@ -347,14 +346,14 @@ theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
     have hkj : k ≠ j := (Finset.mem_erase.mp hk).1
     simp only [G, F, huv_other k hki hkj]
   rw [hFsum, hGsum, hrest] at hsum
-  have hGi : G i = lChartAction S T (t i.castSucc) (p i) v0 := by
+  have hGi : G i = lChartAction S D T (t i.castSucc) (p i) v0 := by
     simp only [G, huv_i]
-  have hGj : G j = lChartAction S T (t j.castSucc) (p j) v1 := by
+  have hGj : G j = lChartAction S D T (t j.castSucc) (p j) v1 := by
     simp only [G, huv_j]
   rw [hGi, hGj] at hsum
   dsimp only [F] at hsum
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

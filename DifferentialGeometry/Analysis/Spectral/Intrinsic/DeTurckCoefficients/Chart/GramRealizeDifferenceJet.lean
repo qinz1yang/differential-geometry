@@ -1,25 +1,61 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.MetricGramDifference
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram.IteratedJetLipschitz
-open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.MetricGramDifference
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.InverseGram.IteratedJetLipschitz
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.PerfectSpace
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Calculus
 
 noncomputable section
-
 
 open Manifold Set Filter Topology
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,16 +71,35 @@ omit [SigmaCompactSpace M] in
 theorem chartGramOnE_realize_delta_irrel
     (g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g_bg 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ')
     (α : M) (a b : Fin (Module.finrank ℝ E)) :
-    chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) α a b =
-      chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') α a b := by
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) α a b =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') α a b := by
   funext y
-  simp only [chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-    tensorSectionRealizeMetric_inner (I := I) g_bg T hδ_lt hδ,
-    tensorSectionRealizeMetric_inner (I := I) g_bg T hδ'_lt hδ']
+  rw [← sub_eq_zero]
+  have hgen := DifferentialGeometry.Geometry.Metric.chartGramOnE_sub_eq_chartGramOnE_metricDifference
+    (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ)
+    (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') α a b (Set.mem_univ y)
+  refine hgen.trans ?_
+  have hzero : DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I)
+        (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) ((extChartAt I α).symm y) -
+      DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I)
+        (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') ((extChartAt I α).symm y) = 0 := by
+    apply ContinuousMultilinearMap.ext
+    intro v
+    change DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I)
+        (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ) ((extChartAt I α).symm y) v -
+      DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (I := I)
+        (tensorSectionRealizeMetric (I := I) g_bg T hδ'_lt hδ') ((extChartAt I α).symm y) v = 0
+    rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply,
+      DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply,
+      tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner]
+    ring
+  dsimp only
+  rw [hzero]
+  rfl
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
@@ -53,14 +108,14 @@ omit [SigmaCompactSpace M] in
 theorem chartGramOnE_realize_sub_eqOn_symm_rawComponent
     (g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g_bg 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T') δ')
     (α : M) (a b : Fin (Module.finrank ℝ E)) :
     Set.EqOn
-      (fun y : E => chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ)
+      (fun y : E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ)
             α a b y -
-          chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T' hδ'_lt hδ') α a b y)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T' hδ'_lt hδ') α a b y)
       (fun y : E => (1 / 2 : ℝ) *
         (tensorChartComponentRaw (I := I) (M := M) g_bg 0 2 (T - T') α ![] ![a, b]
             ((extChartAt I α).symm y) +
@@ -101,9 +156,9 @@ lemma rawCompOnE_contDiffOn (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor
   have hmem : (toEuclidean (E := E)) Y ∈ chartTargetEuclid (I := I) (M := M) α :=
     ⟨Y, hYt, rfl⟩
   change tensorChartComponentRaw (I := I) (M := M) g 0 2 S α ![] Jdx ((extChartAt I α).symm Y) =
-    chartPushedRaw I α (tensorChartComponentRaw (I := I) (M := M) g 0 2 S α ![] Jdx)
+    Integration.Measure.Chart.chartPushedRaw I α (tensorChartComponentRaw (I := I) (M := M) g 0 2 S α ![] Jdx)
       ((toEuclidean (E := E)) Y)
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hmem,
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hmem,
     (toEuclidean (E := E)).symm_apply_apply Y]
 
 def chartComponentJetSeminormSum (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 2) (α : M)
@@ -127,11 +182,11 @@ omit [SigmaCompactSpace M] in
 theorem chartGramJetDiffSeminormSum_realize_le_chartComponentJetSeminormSum
     (g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g_bg 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ)
+    (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T') δ')
+    (hδ' : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g_bg (ccTensorBilinSymm (I := I) g_bg T') δ')
     (α : M) (N : ℕ) {y : E} (hy : y ∈ interior (extChartAt I α).target) :
-    chartGramJetDiffSeminormSum (I := I) (M := M) N
+    InverseGram.chartGramJetDiffSeminormSum (I := I) (M := M) N
         (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ)
         (tensorSectionRealizeMetric (I := I) g_bg T' hδ'_lt hδ') α
         (interior (extChartAt I α).target) y ≤
@@ -142,9 +197,9 @@ theorem chartGramJetDiffSeminormSum_realize_le_chartComponentJetSeminormSum
   have hs_open : IsOpen s := isOpen_interior
   have hpair : ∀ a b : Fin (Module.finrank ℝ E),
       iteratedFDerivSeminorm N
-        (fun z => chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ)
+        (fun z => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T hδ_lt hδ)
             α a b z -
-          chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T' hδ'_lt hδ') α a b z)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (tensorSectionRealizeMetric (I := I) g_bg T' hδ'_lt hδ') α a b z)
         s y ≤
       ∑ m ∈ Finset.range (N + 1),
         ((1 / 2 : ℝ) *
@@ -204,7 +259,7 @@ theorem chartGramJetDiffSeminormSum_realize_le_chartComponentJetSeminormSum
         (hcd_ab.contDiffWithinAt hy |>.of_le (by exact_mod_cast le_top))
         (hcd_ba.contDiffWithinAt hy |>.of_le (by exact_mod_cast le_top)) hs_open.uniqueDiffOn hy]
     exact norm_add_le _ _
-  unfold chartGramJetDiffSeminormSum
+  unfold InverseGram.chartGramJetDiffSeminormSum
   refine (Finset.sum_le_sum (fun a _ => Finset.sum_le_sum (fun b _ => hpair a b))).trans ?_
   set col : (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ := fun Jdx =>
     ∑ m ∈ Finset.range (N + 1),
@@ -278,4 +333,4 @@ theorem chartGramJetDiffSeminormSum_realize_le_chartComponentJetSeminormSum
     Finset.sum_nonneg fun Jdx _ => hcol_nn Jdx
   nlinarith [hbare_nn, hn1]
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart

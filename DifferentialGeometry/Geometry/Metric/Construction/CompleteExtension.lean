@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+public import DifferentialGeometry.Geometry.Metric.Construction.OpenCoefficients
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+
+public section
 
 noncomputable section
 
@@ -11,8 +14,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

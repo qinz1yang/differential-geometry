@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.DeckCovering
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,9 @@ theorem subsingleton_fundamentalGroup_of_standard_factor
     (F : ConnectedClosedOrientedManifold.{u} 3) (p q : F.Carrier)
     (h : Subsingleton (FundamentalGroup F.Carrier p)) :
     Subsingleton (FundamentalGroup F.Carrier q) := by
-  let : PathConnectedSpace F.Carrier := instPathConnectedSpaceCarrier F
+  let : LocallyPathConnectedSpace F.Carrier :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) F.Carrier
+  let : PathConnectedSpace F.Carrier := PathConnectedSpace.of_locallyPathConnectedSpace
   exact subsingleton_fundamentalGroup_of_joined
     (Joined.somePath (PathConnectedSpace.joined p q)) h
 
@@ -41,6 +47,11 @@ theorem exists_diffeomorph_standardThreeSphere_of_spherical_factor_presentation
     @Equiv.subsingleton (FundamentalGroup (finiteConnectedSum P.factors).Carrier (P.diffeomorph p))
       (FundamentalGroup M p) he.toEquiv.symm
       (inferInstance : Subsingleton (FundamentalGroup M p))
+  let : LocallyPathConnectedSpace (finiteConnectedSum P.factors).Carrier :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3))
+      (finiteConnectedSum P.factors).Carrier
+  let : PathConnectedSpace (finiteConnectedSum P.factors).Carrier :=
+    PathConnectedSpace.of_locallyPathConnectedSpace
   have hsumSub : Subsingleton (FundamentalGroup (finiteConnectedSum P.factors).Carrier y) :=
     subsingleton_fundamentalGroup_of_joined
       (Joined.somePath (PathConnectedSpace.joined (P.diffeomorph p) y)) hsumAt

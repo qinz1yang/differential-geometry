@@ -1,41 +1,25 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelL2BoundFromH1
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.CovL2BoundFromH1
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberToModel
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.CovariantChartSource
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.CovariantChartSource
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
 
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 section CovariantAtomsRiemannian
 
@@ -51,17 +35,11 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance covariantAtomTensorRSRiemannianNormedAddCommGroup
+local instance covariantAtomTensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma covRiem_pouTsupport_isCompact (α : M) :
-    IsCompact (tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (isClosed_tsupport _).isCompact
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma covRiem_pouTsupport_subset_chartSource (α : M) :
@@ -83,46 +61,46 @@ private lemma covRiem_mem_baseSet_of_mem_chartSource
   refine ⟨?_, ?_⟩
   all_goals
     change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
-    rw [DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     exact hb
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma covRiem_chartTensorRSCovariantDerivative_totalSpace_continuousOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensorH1 g r s) (k : Fin (Module.finrank ℝ E)) :
+    (S : Variational.SmoothCcTensorH1 g r s) (k : Fin (Module.finrank ℝ E)) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ContinuousOn
       (fun b : M =>
         (TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun y : M => TensorRSSpace r s I y) b
           (chartTensorRSCovariantDerivative (I := I) r s g α
             (fun b' => S.toCcTensor.toSection b')
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b) :
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b) :
           TotalSpace (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y)))
       (chartAt H α).source := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   have hbase_eq :
       (trivializationAt E (TangentSpace I) α).baseSet =
         (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source α
+    DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source α
   have hsmooth :=
-    tensorCovDeriv_chartBasis_contMDiffOn (I := I) (M := M) g r s
+    Variational.tensorCovDeriv_chartBasis_contMDiffOn (I := I) (M := M) g r s
       S.toCcTensor α k
   have hcont :
       ContinuousOn
         (fun b : M =>
           (TotalSpace.mk' (TensorRSModel r s ℝ E)
             (E := fun y : M => TensorRSSpace r s I y) b
-            (tensorCovDerivAt (I := I) (M := M) g r s S.toCcTensor b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b)) :
+            (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S.toCcTensor b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k b)) :
             TotalSpace (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y)))
         (trivializationAt E (TangentSpace I) α).baseSet :=
@@ -133,20 +111,20 @@ private lemma covRiem_chartTensorRSCovariantDerivative_totalSpace_continuousOn
   have hcov_eq :=
     chartTensorRSCovariantDerivative_eq_tensorCovDerivAt_at
       (I := I) (M := M) g r s α S.toCcTensor
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) hb
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) hb
   simp only [hcov_eq]
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma covRiem_chartTensorRSCovariantDerivative_pouWeightedNorm_aestronglyMeasurable
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensorH1 g r s) :
+    (S : Variational.SmoothCcTensorH1 g r s) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     AEStronglyMeasurable
       (fun b : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
@@ -154,11 +132,11 @@ private lemma covRiem_chartTensorRSCovariantDerivative_pouWeightedNorm_aestrongl
             (∑ k : Fin (Module.finrank ℝ E),
               ‖chartTensorRSCovariantDerivative (I := I) r s g α
                   (fun b' => S.toCcTensor.toSection b')
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2))
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2))
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   set ρ : M → ℝ := fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x with hρ_def
   set f : M → ℝ := fun b : M =>
@@ -167,7 +145,7 @@ private lemma covRiem_chartTensorRSCovariantDerivative_pouWeightedNorm_aestrongl
         (∑ k : Fin (Module.finrank ℝ E),
           ‖chartTensorRSCovariantDerivative (I := I) r s g α
               (fun b' => S.toCcTensor.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2) with hf_def
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2) with hf_def
   have h_indicator_eq : f = (tsupport ρ).indicator f := by
     funext b
     by_cases hb : b ∈ tsupport ρ
@@ -182,7 +160,7 @@ private lemma covRiem_chartTensorRSCovariantDerivative_pouWeightedNorm_aestrongl
     (isClosed_tsupport _).measurableSet
   rw [h_indicator_eq, aestronglyMeasurable_indicator_iff h_meas]
   refine ContinuousOn.aestronglyMeasurable_of_isCompact ?_
-    (covRiem_pouTsupport_isCompact (I := I) (M := M) α) h_meas
+    (isClosed_tsupport _).isCompact h_meas
   have hsub : tsupport ρ ⊆ (chartAt H α).source := by
     rw [hρ_def]
     exact covRiem_pouTsupport_subset_chartSource (I := I) (M := M) α
@@ -194,17 +172,17 @@ private lemma covRiem_chartTensorRSCovariantDerivative_pouWeightedNorm_aestrongl
         ∑ k : Fin (Module.finrank ℝ E),
           ‖chartTensorRSCovariantDerivative (I := I) r s g α
               (fun b' => S.toCcTensor.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2)
       (chartAt H α).source := by
     refine continuousOn_finsetSum _ (fun k _ => ?_)
     have h_inner : ContinuousOn
         (fun b : M =>
           (⟪chartTensorRSCovariantDerivative (I := I) r s g α
                 (fun b' => S.toCcTensor.toSection b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b,
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b,
             chartTensorRSCovariantDerivative (I := I) r s g α
                 (fun b' => S.toCcTensor.toSection b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b⟫_ℝ : ℝ))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b⟫_ℝ : ℝ))
         (chartAt H α).source :=
       ContinuousOn.inner_bundle
         (covRiem_chartTensorRSCovariantDerivative_totalSpace_continuousOn
@@ -220,23 +198,23 @@ private lemma covRiem_chartTensorRSCovariantDerivative_pouWeightedNorm_aestrongl
           (∑ k : Fin (Module.finrank ℝ E),
             ‖chartTensorRSCovariantDerivative (I := I) r s g α
                 (fun b' => S.toCcTensor.toSection b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2))
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2))
       (chartAt H α).source :=
     Real.continuous_sqrt.comp_continuousOn h_sumsq
   exact h_pou_on.mul (h_sqrt.mono hsub)
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
+      ∀ (S : Variational.SmoothCcTensorH1 g r s)
         (_Idx : Fin r → Fin (Module.finrank ℝ E))
         (_Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm
@@ -246,26 +224,26 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
                   (∑ k : Fin (Module.finrank ℝ E),
                     ‖chartTensorRSCovariantDerivative (I := I) r s g α
                         (fun b' => S.toCcTensor.toSection b')
-                        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2))
+                        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2))
             2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   obtain ⟨Cg2, hCg2_nn, hG2⟩ :=
-    exists_eLpNorm_sq_pou_mul_sum_triv_chart_cov_le_const_mul_h1NormSq
+    exists_eLpNorm_partitionOfUnity_mul_sum_trivialization_chart_covariant_le_const_mul_h1SobolevNorm
       (I := I) (M := M) g r s α
   have hK_compact :
       IsCompact (tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    covRiem_pouTsupport_isCompact (I := I) (M := M) α
+    (isClosed_tsupport _).isCompact
   have hK_sub :
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
         (chartAt H α).source :=
     covRiem_pouTsupport_subset_chartSource (I := I) (M := M) α
   obtain ⟨Cop, hCop_pos, hCop_bound⟩ :=
-    tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
+    UniformChartBounds.tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   have hCop_nn : 0 ≤ Cop := le_of_lt hCop_pos
   refine ⟨Cop * Cg2, mul_nonneg hCop_nn hCg2_nn, ?_⟩
@@ -276,7 +254,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
         (∑ k : Fin (Module.finrank ℝ E),
           ‖chartTensorRSCovariantDerivative (I := I) r s g α
               (fun b' => S.toCcTensor.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2)
     with hgF_def
   set gM : M → ℝ := fun b : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
@@ -286,7 +264,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             (chartTensorRSCovariantDerivative (I := I) r s g α
               (fun b' => S.toCcTensor.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)
     with hgM_def
   have h_ptwise : ∀ b : M, gF b ≤ Cop * gM b := by
     intro b
@@ -301,18 +279,18 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
       have h_per_k : ∀ k : Fin (Module.finrank ℝ E),
           ‖chartTensorRSCovariantDerivative (I := I) r s g α
               (fun b' => S.toCcTensor.toSection b')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2 ≤
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2 ≤
             Cop ^ 2 *
               ‖(trivializationAt (TensorRSModel r s ℝ E)
                   (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
                 (chartTensorRSCovariantDerivative (I := I) r s g α
                   (fun b' => S.toCcTensor.toSection b')
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2 := by
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2 := by
         intro k
         set X : TensorRSSpace r s I b :=
           chartTensorRSCovariantDerivative (I := I) r s g α
             (fun b' => S.toCcTensor.toSection b')
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b with hX_def
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b with hX_def
         set v : TensorRSModel r s ℝ E :=
           (trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b X
@@ -340,14 +318,14 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
           (∑ k : Fin (Module.finrank ℝ E),
             ‖chartTensorRSCovariantDerivative (I := I) r s g α
                 (fun b' => S.toCcTensor.toSection b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2) ≤
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2) ≤
             Cop ^ 2 *
               (∑ k : Fin (Module.finrank ℝ E),
                 ‖(trivializationAt (TensorRSModel r s ℝ E)
                     (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
                   (chartTensorRSCovariantDerivative (I := I) r s g α
                     (fun b' => S.toCcTensor.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2) := by
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2) := by
         rw [Finset.mul_sum]
         exact Finset.sum_le_sum (fun k _ => h_per_k k)
       have h_sumM_nn :
@@ -356,14 +334,14 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
                 (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
               (chartTensorRSCovariantDerivative (I := I) r s g α
                 (fun b' => S.toCcTensor.toSection b')
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2 :=
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2 :=
         Finset.sum_nonneg (fun k _ => sq_nonneg _)
       have h_sqrt_le :
           Real.sqrt
               (∑ k : Fin (Module.finrank ℝ E),
                 ‖chartTensorRSCovariantDerivative (I := I) r s g α
                     (fun b' => S.toCcTensor.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2) ≤
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2) ≤
             Cop *
               Real.sqrt
                 (∑ k : Fin (Module.finrank ℝ E),
@@ -371,7 +349,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
                       (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
                     (chartTensorRSCovariantDerivative (I := I) r s g α
                       (fun b' => S.toCcTensor.toSection b')
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2) := by
+                      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2) := by
         have h1 := Real.sqrt_le_sqrt h_sum_le
         rwa [Real.sqrt_mul (sq_nonneg Cop), Real.sqrt_sq hCop_nn] at h1
       have h_mul :=
@@ -382,7 +360,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
                 (∑ k : Fin (Module.finrank ℝ E),
                   ‖chartTensorRSCovariantDerivative (I := I) r s g α
                       (fun b' => S.toCcTensor.toSection b')
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b‖ ^ 2)
+                      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b‖ ^ 2)
             ≤ ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
                 (Cop *
                   Real.sqrt
@@ -392,7 +370,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
                             ℝ b
                         (chartTensorRSCovariantDerivative (I := I) r s g α
                           (fun b' => S.toCcTensor.toSection b')
-                          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)) := h_mul
+                          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)) := h_mul
           _ = Cop *
                 (((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
                   Real.sqrt
@@ -402,7 +380,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
                             ℝ b
                         (chartTensorRSCovariantDerivative (I := I) r s g α
                           (fun b' => S.toCcTensor.toSection b')
-                          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)) := by ring
+                          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k) b)‖ ^ 2)) := by ring
     · have hρ_zero : ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b = 0 := by
         by_contra hne
         exact hb (subset_tsupport _ hne)
@@ -425,7 +403,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
       eLpNorm (Cop • gM) 2 (riemannianVolumeMeasure (I := I) (M := M) g) =
         ENNReal.ofReal Cop *
           eLpNorm gM 2 (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [eLpNorm_const_smul Cop gM, Real.enorm_eq_ofReal hCop_nn]
+    rw [eLpNorm_const_smul Cop gM, Real.eNorm_eq_ofReal hCop_nn]
   have hG2' :
       eLpNorm gM 2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         ENNReal.ofReal Cg2 * (‖S‖₊ : ℝ≥0∞) := by
@@ -441,9 +419,9 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
 
 end CovariantAtomsRiemannian
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms
 
 end

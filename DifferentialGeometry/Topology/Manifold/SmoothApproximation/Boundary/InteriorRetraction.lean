@@ -1,21 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+module
 
-/-!
-# Smooth retraction near a compact subset of the interior of a manifold with boundary
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
 
-`exists_smooth_retraction_near_interior_compact`: let `M` be a compact Hausdorff manifold whose
-model may have boundary or corners, `e : M → F` a smooth topological embedding into a
-finite-dimensional normed space with injective differential at interior points, and `C ⊆ int M`
-compact and nonempty. Then there are an open `U ⊇ e '' C` and a map `r : F → M`, smooth on `U`
-with values in `int M`, such that `r (e x) = x` whenever `e x ∈ U`.
-
-Route: the interior `int M` with its boundaryless interior atlas
-(`DifferentialGeometry.Manifold.interiorChartedSpace`) satisfies the hypotheses of the tree's
-`exists_smooth_neighborhood_retraction_of_isCompact`; differentials are compared by
-`mfderiv_interiorAtlas` and `mfderiv_openRestriction`; finally `e '' ∂M` (compact) is removed
-from `U`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -34,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- Smooth retraction onto a manifold with boundary near a compact subset of its interior. -/
 theorem exists_smooth_retraction_near_interior_compact {e : M → F}
     (he : ContMDiff I 𝓘(ℝ, F) ∞ e) (hemb : _root_.Topology.IsEmbedding e)
     (hi : ∀ x, I.IsInteriorPoint x → Injective (mfderiv I 𝓘(ℝ, F) e x))
@@ -43,7 +30,7 @@ theorem exists_smooth_retraction_near_interior_compact {e : M → F}
       ContMDiffOn 𝓘(ℝ, F) I ∞ r U ∧ MapsTo r U (I.interior M) ∧
       ∀ x, e x ∈ U → r (e x) = x := by
   have h0 : (∞ : ℕ∞ω) ≠ 0 := by simp
-  let U₀ : TopologicalSpace.Opens M := intrinsicInterior I ∞ h0
+  let U₀ : TopologicalSpace.Opens M := Manifold.intrinsicInterior I ∞ h0
   obtain ⟨c, hc⟩ := hCne
   let c₀ : U₀ := ⟨c, hCi hc⟩
   have : Nonempty U₀ := ⟨c₀⟩
@@ -71,7 +58,7 @@ theorem exists_smooth_retraction_near_interior_compact {e : M → F}
     _root_.Topology.IsEmbedding.subtypeVal.isCompact_preimage_iff
       (by rw [Subtype.range_coe]; exact hCi) |>.mpr hC
   obtain ⟨rY, U, hU, hKU, hrY, hleft⟩ :=
-    DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction_of_isCompact
+    DifferentialGeometry.Topology.Manifold.Embedding.exists_smooth_neighborhood_retraction_of_isCompact
       heY' hembY hiY hK
   let r : F → M := fun z => (rY z : M)
   have hr : ContMDiffOn 𝓘(ℝ, F) I ∞ r U :=

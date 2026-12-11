@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
-import Mathlib.MeasureTheory.Group.Measure
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
+public import Mathlib.MeasureTheory.Group.Measure
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+
+public section
 
 noncomputable section
 

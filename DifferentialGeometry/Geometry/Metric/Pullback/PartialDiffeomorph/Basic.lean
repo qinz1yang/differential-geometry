@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,10 +17,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -25,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-theorem PartialDiffeomorph.exists_cutoff_pullback_inner
+theorem exists_cutoff_pullback_inner
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞)) {K : Set M}
     (hK : IsCompact K) (hKs : K ⊆ Φ.source) (h : SmoothRiemannianMetric I N) :
     ∃ (χ : M → ℝ) (P : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ),
@@ -54,7 +58,7 @@ theorem PartialDiffeomorph.exists_cutoff_pullback_inner
     (V₂ := fun _ : M => ℝ)
     (φ := fun x => (χ x • Q x) (Y x))
   intro W x₀
-  rw [Bundle.contMDiffAt_section]
+  rw [Bundle.contMDiffAt_section_iff]
   have hval : ∀ x : M, (χ x • Q x) (Y x) (W x)
       = χ x * (h.inner (Φ x) (mfderiv I I Φ x (Y x)) (mfderiv I I Φ x (W x))) := by
     intro x
@@ -115,7 +119,7 @@ theorem PartialDiffeomorph.exists_cutoff_pullback_inner
           (fun x => h.inner ((Φ : M → N) x)
             (mfderiv I I (Φ : M → N) x (Y x))
             (mfderiv I I (Φ : M → N) x (W x))) x₀ := by
-        rw [contMDiffAt_totalSpace] at h_total
+        rw [contMDiffAt_totalSpace_iff] at h_total
         simpa using h_total.2
       have hmul := (hχ.contMDiffAt (x := x₀)).mul h_scalar
       refine hmul.congr_of_eventuallyEq ?_
@@ -131,7 +135,7 @@ theorem PartialDiffeomorph.exists_cutoff_pullback_inner
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
-theorem PartialDiffeomorph.pullback_inner_pos
+theorem pullback_inner_pos
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞))
     {x : M} (hx : x ∈ Φ.source) (h : SmoothRiemannianMetric I N)
     (v : TangentSpace I x) (hv : v ≠ 0) :
@@ -165,17 +169,17 @@ section PullbackMetricOn
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y] [T2Space Y]
 
-noncomputable def PartialDiffeomorph.pullbackMetricOn
+noncomputable def pullbackMetricOn
     (Φ : PartialDiffeomorph I I X Y (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens X) (hU : (U : Set X) ⊆ Φ.source)
     (g : SmoothRiemannianMetric I Y) : SmoothRiemannianMetric I U := by
   let W : TopologicalSpace.Opens Y :=
     ⟨(Φ : X → Y) '' (U : Set X), image_opens_isOpen Φ hU⟩
   let F : Diffeomorph I I U W (∞ : WithTop ℕ∞) :=
-    PartialDiffeomorph.toOpensDiffeo Φ hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   exact Diffeomorph.pullbackMetric (I := I) (g.restrictOpen (I := I) W) F
 
-theorem PartialDiffeomorph.pullbackMetricOn_inner
+theorem pullbackMetricOn_inner
     (Φ : PartialDiffeomorph I I X Y (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens X) (hU : (U : Set X) ⊆ Φ.source)
     (g : SmoothRiemannianMetric I Y) (x : U) (v w : TangentSpace I x) :
@@ -186,18 +190,52 @@ theorem PartialDiffeomorph.pullbackMetricOn_inner
   let W : TopologicalSpace.Opens Y :=
     ⟨(Φ : X → Y) '' (U : Set X), image_opens_isOpen Φ hU⟩
   let F : Diffeomorph I I U W (∞ : WithTop ℕ∞) :=
-    PartialDiffeomorph.toOpensDiffeo Φ hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   rw [PartialDiffeomorph.pullbackMetricOn, Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictOpen_inner]
-  rw [PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x v,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x w]
+  rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x v,
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU x w]
   rfl
+
+omit [T2Space Y] in
+theorem Diffeomorph.pullbackMetric_eq_pullback
+    (g : SmoothRiemannianMetric I Y) (F : X ≃ₘ⟮I, I⟯ Y) :
+    Diffeomorph.pullbackMetric g F =
+      Bundle.ContMDiffRiemannianMetric.pullback g F F.contMDiff
+        (fun x => by
+          have hs : (∞ : WithTop ℕ∞) ≠ 0 := by decide
+          rw [← F.mfderivToContinuousLinearEquiv_coe hs]
+          exact (F.mfderivToContinuousLinearEquiv hs x).injective)
+        le_rfl (by rw [ENat.coe_top_add_one]) := by
+  apply _root_.DifferentialGeometry.SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [Diffeomorph.pullbackMetric_inner,
+    Bundle.ContMDiffRiemannianMetric.pullback_inner]
+
+theorem pullbackMetricOn_eq_pullback
+    (Φ : PartialDiffeomorph I I X Y (∞ : WithTop ℕ∞))
+    (U : TopologicalSpace.Opens X) (hU : (U : Set X) ⊆ Φ.source)
+    (g : SmoothRiemannianMetric I Y) :
+    let W : TopologicalSpace.Opens Y :=
+      ⟨(Φ : X → Y) '' (U : Set X), image_opens_isOpen Φ hU⟩
+    let F : Diffeomorph I I U W (∞ : WithTop ℕ∞) :=
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
+    PartialDiffeomorph.pullbackMetricOn Φ U hU g =
+      Bundle.ContMDiffRiemannianMetric.pullback (g.restrictOpen W) F F.contMDiff
+        (fun x => by
+          have hs : (∞ : WithTop ℕ∞) ≠ 0 := by decide
+          rw [← F.mfderivToContinuousLinearEquiv_coe hs]
+          exact (F.mfderivToContinuousLinearEquiv hs x).injective)
+        le_rfl (by rw [ENat.coe_top_add_one]) := by
+  dsimp only
+  rw [PartialDiffeomorph.pullbackMetricOn,
+    Diffeomorph.pullbackMetric_eq_pullback]
 
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace H Z] [IsManifold I ∞ Z] [T2Space Z]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ X] [IsManifold I ∞ Y]
     [IsManifold I ∞ Z] [T2Space X] [T2Space Y] [T2Space Z] in
-theorem PartialDiffeomorph.subset_trans_source
+theorem subset_trans_source
     (Φ : PartialDiffeomorph I I X Y (∞ : WithTop ℕ∞))
     (Θ : PartialDiffeomorph I I Y Z (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens X) (hU : (U : Set X) ⊆ Φ.source)
@@ -206,7 +244,7 @@ theorem PartialDiffeomorph.subset_trans_source
   intro x hx
   exact ⟨hU hx, hnext (Set.mem_image_of_mem _ hx)⟩
 
-noncomputable def PartialDiffeomorph.nestedPullbackMetricOn
+noncomputable def nestedPullbackMetricOn
     (Φ : PartialDiffeomorph I I X Y (∞ : WithTop ℕ∞))
     (Θ : PartialDiffeomorph I I Y Z (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens X) (hU : (U : Set X) ⊆ Φ.source)
@@ -215,11 +253,11 @@ noncomputable def PartialDiffeomorph.nestedPullbackMetricOn
   let W : TopologicalSpace.Opens Y :=
     ⟨(Φ : X → Y) '' (U : Set X), image_opens_isOpen Φ hU⟩
   let F : Diffeomorph I I U W (∞ : WithTop ℕ∞) :=
-    PartialDiffeomorph.toOpensDiffeo Φ hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   exact Diffeomorph.pullbackMetric (I := I)
     (PartialDiffeomorph.pullbackMetricOn Θ W hnext g) F
 
-theorem PartialDiffeomorph.pullbackMetricOn_trans
+theorem pullbackMetricOn_trans
     (Φ : PartialDiffeomorph I I X Y (∞ : WithTop ℕ∞))
     (Θ : PartialDiffeomorph I I Y Z (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens X) (hU : (U : Set X) ⊆ Φ.source)
@@ -234,12 +272,12 @@ theorem PartialDiffeomorph.pullbackMetricOn_trans
   let W : TopologicalSpace.Opens Y :=
     ⟨(Φ : X → Y) '' (U : Set X), image_opens_isOpen Φ hU⟩
   let F : Diffeomorph I I U W (∞ : WithTop ℕ∞) :=
-    PartialDiffeomorph.toOpensDiffeo Φ hU
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   change _ = (Diffeomorph.pullbackMetric (I := I)
     (PartialDiffeomorph.pullbackMetricOn Θ W hnext g) F).inner x v w
   rw [Diffeomorph.pullbackMetric_inner, PartialDiffeomorph.pullbackMetricOn_inner,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo]
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo]
   have hΦd : MDifferentiableAt I I (Φ : X → Y) (x : X) :=
     (Φ.contMDiffOn_toFun.contMDiffAt
       (Φ.open_source.mem_nhds (hU x.2))).mdifferentiableAt (by decide)
@@ -255,7 +293,7 @@ theorem PartialDiffeomorph.pullbackMetricOn_trans
   rw [hcomp]
   rfl
 
-theorem PartialDiffeomorph.pullbackMetricOn_congr
+theorem pullbackMetricOn_congr
     (Φ Ψ : PartialDiffeomorph I I X Y (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens X) (hΦ : (U : Set X) ⊆ Φ.source)
     (hΨ : (U : Set X) ⊆ Ψ.source)
@@ -274,4 +312,26 @@ theorem PartialDiffeomorph.pullbackMetricOn_congr
 
 end PullbackMetricOn
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
+
+namespace DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+
+theorem mem_target_of_mem_trans_target
+    (Φ : PartialDiffeomorph Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Neck.Cylinder X (((⊤ : ℕ∞) : WithTop ℕ∞)))
+    (ψ : PartialDiffeomorph Neck.CylinderModel Neck.CylinderModel Neck.Cylinder Neck.Cylinder (((⊤ : ℕ∞) : WithTop ℕ∞)))
+    {z : Neck.Cylinder} (hz : z ∈ Φ.source)
+    (hzt : Φ z ∈ (ψ.trans Φ).target) : z ∈ ψ.target := by
+  have htgt : (ψ.trans Φ).target = Φ.target ∩ Φ.symm ⁻¹' ψ.target := by
+    rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
+      PartialEquiv.trans_target]
+    rfl
+  rw [htgt] at hzt
+  have h2 : Φ.symm (Φ z) ∈ ψ.target := hzt.2
+  have h3 : Φ.symm (Φ z) = z := PartialEquiv.left_inv' _ hz
+  rwa [h3] at h2
+
+end DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph

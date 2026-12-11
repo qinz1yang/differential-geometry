@@ -1,40 +1,47 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierStarCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCarrierCollaredStarCover
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCarrierCoreCapCoverFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreDescendants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCorePuncturedFrontier
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology
+open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff ContinuousMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-namespace SmoothCutCapTransition
 
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem disjoint_range_childCap {c : ConnectedComponents Q.Carrier}
-    {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂) :
-    Disjoint (Set.range (E.childCap c b₁)) (Set.range (E.childCap c b₂)) := by
-  refine Set.disjoint_left.mpr fun x hx₁ hx₂ => ?_
-  obtain ⟨z₁, rfl⟩ := hx₁
-  obtain ⟨z₂, hz⟩ := hx₂
-  have hne' : b₁.1 ≠ b₂.1 := fun h => hne (Subtype.ext h)
-  have hpres : E.trace.presentation (E.trace.capping.cap b₂.1 z₂) =
-      E.trace.presentation (E.trace.capping.cap b₁.1 z₁) := by
-    rw [E.childCapFun_eq c b₁ z₁, E.childCapFun_eq c b₂ z₂]
-    exact congrArg Sum.inl (congrArg Subtype.val hz)
-  have hcap : E.trace.capping.cap b₂.1 z₂ = E.trace.capping.cap b₁.1 z₁ :=
-    E.trace.presentation.injective hpres
-  exact Set.disjoint_left.mp (E.trace.capping.cap_disjoint hne')
-    (Set.mem_range_self z₁) ⟨z₂, hcap⟩
+variable {P Q D N : EventData.OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem isClosed_range_childCap (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) : IsClosed (Set.range (E.childCap c b)) :=
@@ -54,7 +61,7 @@ private theorem eq_empty_or_eq_empty_of_isPreconnected_of_isClosed_disjoint
 
 theorem not_simplyConnectedSpace_of_capRange_subset_of_two_caps
     (c : ConnectedComponents Q.Carrier) {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂)
-    {W : Set (E.ChildCarrier c)}
+    {W : Set (SmoothCutCapTransition.ChildCarrier c)}
     (h₁ : Set.range (E.childCap c b₁) ⊆ W) (h₂ : Set.range (E.childCap c b₂) ⊆ W)
     (hW : W ⊆ ⋃ b : E.ChildCapBoundary c, Set.range (E.childCap c b)) :
     ¬ SimplyConnectedSpace ↥W := by
@@ -62,22 +69,22 @@ theorem not_simplyConnectedSpace_of_capRange_subset_of_two_caps
   intro hsc
   have hpre : IsPreconnected (univ : Set ↥W) :=
     (pathConnectedSpace_iff_univ.mp (inferInstance : PathConnectedSpace ↥W)).isConnected.isPreconnected
-  set t : Set ↥W := {x | (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b₁)} with ht_def
+  set t : Set ↥W := {x | (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b₁)} with ht_def
   set t' : Set ↥W := ⋃ b : E.ChildCapBoundary c,
-    {x | b ≠ b₁ ∧ (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b)} with ht'_def
+    {x | b ≠ b₁ ∧ (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b)} with ht'_def
   have ht : IsClosed t := (E.isClosed_range_childCap c b₁).preimage continuous_subtype_val
   have ht' : IsClosed t' := by
     rw [ht'_def]
     refine isClosed_iUnion_of_finite fun b => ?_
     by_cases hb : b = b₁
-    · have hset : {x : ↥W | b ≠ b₁ ∧ (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b)} =
+    · have hset : {x : ↥W | b ≠ b₁ ∧ (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b)} =
           ∅ := by
         ext x
         simp [hb]
       rw [hset]
       exact isClosed_empty
-    · have hset : {x : ↥W | b ≠ b₁ ∧ (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b)} =
-          {x : ↥W | (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b)} := by
+    · have hset : {x : ↥W | b ≠ b₁ ∧ (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b)} =
+          {x : ↥W | (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b)} := by
         ext x
         simp [hb]
       rw [hset]
@@ -96,7 +103,7 @@ theorem not_simplyConnectedSpace_of_capRange_subset_of_two_caps
     refine Set.disjoint_left.mpr fun x hxt hxt' => ?_
     rw [ht'_def] at hxt'
     obtain ⟨b, hbne, hb⟩ := Set.mem_iUnion.mp hxt'
-    have hx₁ : (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b₁) := by
+    have hx₁ : (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b₁) := by
       rw [ht_def] at hxt
       exact hxt
     exact Set.disjoint_left.mp
@@ -126,8 +133,8 @@ theorem not_simplyConnectedSpace_iUnion_range_childCap_of_two_caps
     (Set.subset_iUnion (fun b => Set.range (E.childCap c b)) b₂) (Subset.refl _)
 
 structure ChildCarrierCollaredStarCover (c : ConnectedComponents Q.Carrier) : Type u where
-  U : Set (E.ChildCarrier c)
-  V : E.ChildCapBoundary c → Set (E.ChildCarrier c)
+  U : Set (SmoothCutCapTransition.ChildCarrier c)
+  V : E.ChildCapBoundary c → Set (SmoothCutCapTransition.ChildCarrier c)
   isOpen_U : IsOpen U
   isOpen_V : ∀ b, IsOpen (V b)
   cover : U ∪ (⋃ b, V b) = univ
@@ -141,17 +148,18 @@ structure ChildCarrierCollaredStarCover (c : ConnectedComponents Q.Carrier) : Ty
   inclusion_comp_retraction_homotopic :
     ((E.childCoreInclusionRestrict c core_subset_U).comp retraction).Homotopic
       (ContinuousMap.id ↥U)
-  ball_homotopy_V : ∀ b, Nonempty (↥(V b) ≃ₕ ThreeBall)
-  sphere_homotopy_inter : ∀ b, Nonempty (↥(U ∩ V b) ≃ₕ Sphere 2)
+  ball_homotopy_V : ∀ b, Nonempty (↥(V b) ≃ₕ Topology.Manifold.ThreeBall)
+  sphere_homotopy_inter : ∀ b, Nonempty (↥(U ∩ V b) ≃ₕ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
 
 namespace ChildCarrierCollaredStarCover
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {E : SmoothCutCapTransition P Q D N} {c : ConnectedComponents Q.Carrier}
   (d : E.ChildCarrierCollaredStarCover c)
 
 theorem simplyConnectedSpace_U (hcore : SimplyConnectedSpace (E.ChildCore c)) :
     SimplyConnectedSpace ↥d.U :=
-  (homotopyEquivOfRetraction (E.childCoreInclusionRestrict c d.core_subset_U) d.retraction
+  (Topology.VanKampen.homotopyEquivOfRetraction (E.childCoreInclusionRestrict c d.core_subset_U) d.retraction
     d.retraction_comp_inclusion d.inclusion_comp_retraction_homotopic).simplyConnectedSpace_iff.mp
     hcore
 
@@ -160,7 +168,7 @@ theorem simplyConnectedSpace_V (b : E.ChildCapBoundary c) : SimplyConnectedSpace
 
 theorem simplyConnectedSpace_inter (b : E.ChildCapBoundary c) :
     SimplyConnectedSpace ↥(d.U ∩ d.V b) :=
-  @ContinuousMap.HomotopyEquiv.simplyConnectedSpace _ ↥(Sphere 2) _ _
+  @ContinuousMap.HomotopyEquiv.simplyConnectedSpace _ ↥(DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) _ _
     DifferentialGeometry.Topology.sphereTwoSimplyConnectedSpace
     (Classical.choice (d.sphere_homotopy_inter b))
 
@@ -172,22 +180,18 @@ end ChildCarrierCollaredStarCover
 
 theorem simplyConnectedSpace_childCarrier_of_collaredStarCover (c : ConnectedComponents Q.Carrier)
     (hcore : SimplyConnectedSpace (E.ChildCore c)) (d : E.ChildCarrierCollaredStarCover c) :
-    SimplyConnectedSpace (E.ChildCarrier c) :=
+    SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) :=
   @child_simplyConnected_of_starCover P Q D N E c d.U d.V d.isOpen_U d.isOpen_V d.cover
     d.disjoint_V (d.simplyConnectedSpace_U hcore) (fun b => d.simplyConnectedSpace_V b)
     (fun b => d.simplyConnectedSpace_inter b)
 
-def childCollaredStarCoverProducer : Prop :=
+def childCollaredStarCoverExists : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
       Nonempty (E.ChildCarrierCollaredStarCover c)
 
 def ChildCoreSimplyConnected : Prop :=
   ∀ c : ConnectedComponents Q.Carrier, SimplyConnectedSpace (E.ChildCore c)
-
-def ComponentwisePuncturedCoreSimplyConnected : Prop :=
-  ∀ c : ConnectedComponents Q.Carrier,
-    SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
 
 def childCoreSimplyConnectedOfParent : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
@@ -199,15 +203,8 @@ def ComponentwisePuncturedCoreOfParent : Prop :=
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
       SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
 
-theorem simplyConnectedSpace_puncturedCoreComponent_iff_childCore
-    (c : ConnectedComponents Q.Carrier) :
-    SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) ↔
-      SimplyConnectedSpace (E.ChildCore c) :=
-  E.trace.tubes.simplyConnectedSpace_puncturedCoreComponent_iff_coreComponent
-    (fun a => E.tube_smooth a) (E.childCoreComponent c)
-
 theorem componentwisePuncturedCore_iff_childCoreSimplyConnected :
-    E.ComponentwisePuncturedCoreSimplyConnected ↔ E.ChildCoreSimplyConnected :=
+    E.ComponentwisePuncturedCoreSimpleConnected ↔ E.ChildCoreSimplyConnected :=
   ⟨fun h c => (E.simplyConnectedSpace_puncturedCoreComponent_iff_childCore c).mp (h c),
     fun h c => (E.simplyConnectedSpace_puncturedCoreComponent_iff_childCore c).mpr (h c)⟩
 
@@ -220,28 +217,28 @@ theorem childCoreSimplyConnectedOfParent_of_childCoreSimplyConnected
     (h : E.ChildCoreSimplyConnected) : E.childCoreSimplyConnectedOfParent :=
   fun c _ => h c
 
-theorem child_simplyConnected_of_producers (hcover : E.childCollaredStarCoverProducer)
+theorem child_simplyConnected_of_collaredStarCoverExists_and_childCoreSimplyConnectedOfParent (hcover : E.childCollaredStarCoverExists)
     (hcore : E.childCoreSimplyConnectedOfParent) (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier] :
     SimplyConnectedSpace (Q.component c).Carrier :=
   E.simplyConnectedSpace_childCarrier_of_collaredStarCover c (hcore c inferInstance)
     (hcover c inferInstance).some
 
-theorem child_simplyConnected_of_puncturedCoreProducer
-    (hcover : E.childCollaredStarCoverProducer)
+theorem child_simplyConnected_of_collaredStarCoverExists_and_componentwisePuncturedCoreOfParent
+    (hcover : E.childCollaredStarCoverExists)
     (hpc : E.ComponentwisePuncturedCoreOfParent) (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).Carrier] :
     SimplyConnectedSpace (Q.component c).Carrier :=
-  E.child_simplyConnected_of_producers hcover
+  E.child_simplyConnected_of_collaredStarCoverExists_and_childCoreSimplyConnectedOfParent hcover
     ((E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent).mp hpc) c
 
 theorem childCoreSimplyConnectedOfParent_of_childCarrierSimplyConnected
-    (hhe : ∀ c : ConnectedComponents Q.Carrier, Nonempty (E.ChildCore c ≃ₕ E.ChildCarrier c))
+    (hhe : ∀ c : ConnectedComponents Q.Carrier, Nonempty (E.ChildCore c ≃ₕ SmoothCutCapTransition.ChildCarrier c))
     (hcar : ∀ c : ConnectedComponents Q.Carrier,
       SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-        SimplyConnectedSpace (E.ChildCarrier c)) :
+        SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c)) :
     E.childCoreSimplyConnectedOfParent :=
-  fun c h => @ContinuousMap.HomotopyEquiv.simplyConnectedSpace _ (E.ChildCarrier c) _ _
+  fun c h => @ContinuousMap.HomotopyEquiv.simplyConnectedSpace _ (SmoothCutCapTransition.ChildCarrier c) _ _
     (hcar c h) (hhe c).some
 
 theorem nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary
@@ -250,8 +247,8 @@ theorem nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary
   classical
   let Φ := E.childCoreHomeomorphOfIsEmptyChildCapBoundary c
   have hΦ : ∀ x : E.ChildCore c, Φ x = E.childCoreInclusion c x := fun _ => rfl
-  let ρ : C(↥(univ : Set (E.ChildCarrier c)), E.ChildCore c) :=
-    ⟨fun y => Φ.symm (y : E.ChildCarrier c), Φ.symm.continuous.comp continuous_subtype_val⟩
+  let ρ : C(↥(univ : Set (SmoothCutCapTransition.ChildCarrier c)), E.ChildCore c) :=
+    ⟨fun y => Φ.symm (y : SmoothCutCapTransition.ChildCarrier c), Φ.symm.continuous.comp continuous_subtype_val⟩
   have hρ : ∀ x : E.ChildCore c, ρ ⟨E.childCoreInclusion c x, mem_univ _⟩ = x := by
     intro x
     change Φ.symm (E.childCoreInclusion c x) = x
@@ -262,13 +259,13 @@ theorem nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary
     intro x
     exact hρ x
   have hir : (E.childCoreInclusionRestrict c fun _ _ => mem_univ _).comp ρ =
-      ContinuousMap.id ↥(univ : Set (E.ChildCarrier c)) := by
+      ContinuousMap.id ↥(univ : Set (SmoothCutCapTransition.ChildCarrier c)) := by
     apply ContinuousMap.ext
     intro y
     apply Subtype.ext
-    change E.childCoreInclusion c (ρ y) = (y : E.ChildCarrier c)
+    change E.childCoreInclusion c (ρ y) = (y : SmoothCutCapTransition.ChildCarrier c)
     rw [← hΦ (ρ y)]
-    change Φ (Φ.symm (y : E.ChildCarrier c)) = (y : E.ChildCarrier c)
+    change Φ (Φ.symm (y : SmoothCutCapTransition.ChildCarrier c)) = (y : SmoothCutCapTransition.ChildCarrier c)
     exact Φ.apply_symm_apply _
   exact ⟨{ U := univ
            V := fun b => (IsEmpty.false b).elim
@@ -285,6 +282,6 @@ theorem nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary
            ball_homotopy_V := fun b => (IsEmpty.false b).elim
            sphere_homotopy_inter := fun b => (IsEmpty.false b).elim }⟩
 
-end SmoothCutCapTransition
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition

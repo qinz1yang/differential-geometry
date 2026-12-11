@@ -3,10 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +18,7 @@ open scoped ContinuousMap
 
 universe u v
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open Set
 
@@ -65,13 +68,13 @@ theorem negativeCover_union_positiveCover
     h.negativeCover ∪ h.positiveCover = Set.univ := by
   apply Set.eq_univ_of_forall
   intro x
-  by_cases hx : x ∈ h.complement
+  by_cases hx : x ∈ ((Set.range e)ᶜ : Set X)
   · rw [h.complement_eq_negativeSide_union_positiveSide] at hx
     rcases hx with hxn | hxp
     · exact Or.inl (Or.inl hxn)
     · exact Or.inr (Or.inl hxp)
   · have hxZ : x ∈ Set.range e := by
-      simpa only [complement, Set.mem_compl_iff, not_not] using hx
+      simpa only [Set.mem_compl_iff, not_not] using hx
     rcases hxZ with ⟨s, rfl⟩
     apply Or.inl
     apply Or.inr
@@ -82,7 +85,7 @@ theorem time_neg_of_mem_negativeSide_range
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] [SimplyConnectedSpace X]
     (x : h.range) (hx : x.1 ∈ h.negativeSide) : h.time x < 0 := by
-  have hxU : x.1 ∈ h.complement := h.negativeSide_subset_complement hx
+  have hxU : x.1 ∈ ((Set.range e)ᶜ : Set X) := h.negativeSide_subset_complement hx
   have hne := h.time_ne_zero_of_mem_complement x hxU
   rcases lt_or_gt_of_ne hne with ht | ht
   · exact ht
@@ -100,7 +103,7 @@ theorem time_pos_of_mem_positiveSide_range
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] [SimplyConnectedSpace X]
     (x : h.range) (hx : x.1 ∈ h.positiveSide) : 0 < h.time x := by
-  have hxU : x.1 ∈ h.complement := h.positiveSide_subset_complement hx
+  have hxU : x.1 ∈ ((Set.range e)ᶜ : Set X) := h.positiveSide_subset_complement hx
   have hne := h.time_ne_zero_of_mem_complement x hxU
   rcases lt_or_gt_of_ne hne with ht | ht
   · exfalso
@@ -160,9 +163,8 @@ theorem simplyConnectedSpace_negativeCover_inter_positiveCover
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] [SimplyConnectedSpace X] [SimplyConnectedSpace S] :
     SimplyConnectedSpace ↑(h.negativeCover ∩ h.positiveCover) := by
-  let hinterval : ContractibleSpace (Set.Ioo (-1 : ℝ) 1) :=
+  let _hinterval : ContractibleSpace (Set.Ioo (-1 : ℝ) 1) :=
     (convex_Ioo (-1 : ℝ) 1).contractibleSpace ⟨0, by norm_num⟩
-  let _ := hinterval
   let Eprod : S × Set.Ioo (-1 : ℝ) 1 ≃ₕ S :=
     ((ContinuousMap.HomotopyEquiv.refl S).prodCongr
       (ContractibleSpace.hequiv_unit (Set.Ioo (-1 : ℝ) 1)).some).trans
@@ -352,4 +354,4 @@ theorem simplyConnectedSpace_closure_sides_of_retractions
     simplyConnectedSpace_of_retract h.positiveClosureInclusion r.positive
       r.positive_comp_inclusion⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
-import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+module
+
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import DifferentialGeometry.External.DeGiorgi.BallExtensionEstimates
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
+
+public section
 
 noncomputable section
 
@@ -10,16 +14,6 @@ open MeasureTheory Filter Set
 open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev
-
-private theorem eLpNorm_two_le_of_lintegral_le
-    {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F]
-    {μ : Measure α} {f : α → F} {A : ℝ≥0∞}
-    (hf : AEStronglyMeasurable f μ)
-    (hA : ∫⁻ x, (ENNReal.ofReal ‖f x‖) ^ (2 : ℝ) ∂μ ≤ A) :
-    eLpNorm f 2 μ ≤ A ^ (1 / 2 : ℝ) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
-    (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
-  simpa using ENNReal.rpow_le_rpow hA (by norm_num : (0 : ℝ) ≤ 1 / 2)
 
 theorem rellich_kondrachov_W12_seq_unitBall
     {d : ℕ} [NeZero d]
@@ -103,15 +97,23 @@ theorem rellich_kondrachov_W12_seq_unitBall
     norm_num only [ENNReal.ofReal_ofNat] at hn
     exact hn.le.trans (ENNReal.rpow_le_rpow (hgrad n) (by norm_num : (0 : ℝ) ≤ 2))
   have hUF (n : ℕ) : eLpNorm (U n) 2 volume ≤ F ^ (1 / 2 : ℝ) := by
-    apply eLpNorm_two_le_of_lintegral_le
-      (by simpa only [Measure.restrict_univ] using (hw n).memLp.aestronglyMeasurable)
-    simp only [Real.norm_eq_abs]
-    exact (hfb n).trans (mul_le_mul' le_rfl (hfunpow n))
+    have hf : AEStronglyMeasurable (U n) volume := by
+      simpa only [Measure.restrict_univ] using (hw n).memLp.aestronglyMeasurable
+    have hA : ∫⁻ x, ‖U n x‖ₑ ^ (2 : ℝ) ∂volume ≤ F := by
+      simpa only [← ofReal_norm, Real.norm_eq_abs] using
+        (hfb n).trans (mul_le_mul' le_rfl (hfunpow n))
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+      (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
+    simpa using ENNReal.rpow_le_rpow hA (by norm_num : (0 : ℝ) ≤ 1 / 2)
   have hWG (n : ℕ) : eLpNorm (hw n).weakGrad 2 volume ≤ G ^ (1 / 2 : ℝ) := by
-    apply eLpNorm_two_le_of_lintegral_le
-      (by simpa only [Measure.restrict_univ] using (hw n).weakGrad_memLp.aestronglyMeasurable)
-    exact (hgb n).trans (add_le_add (hgradpow n)
-      (mul_le_mul' le_rfl (add_le_add (hfunpow n) (hgradpow n))))
+    have hf : AEStronglyMeasurable (hw n).weakGrad volume := by
+      simpa only [Measure.restrict_univ] using (hw n).weakGrad_memLp.aestronglyMeasurable
+    have hA : ∫⁻ x, (ENNReal.ofReal ‖(hw n).weakGrad x‖) ^ (2 : ℝ) ∂volume ≤ G := by
+      exact (hgb n).trans (add_le_add (hgradpow n)
+        (mul_le_mul' le_rfl (add_le_add (hfunpow n) (hgradpow n))))
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+      (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
+    simpa using ENNReal.rpow_le_rpow hA (by norm_num : (0 : ℝ) ≤ 1 / 2)
   have hboundfun (n : ℕ) : eLpNorm (U n) 2 (volume.restrict Ω) ≤ ENNReal.ofReal S.toReal := by
     rw [ENNReal.ofReal_toReal hS]
     exact ((eLpNorm_mono_measure _ Measure.restrict_le_self).trans (hUF n)).trans
@@ -180,19 +182,32 @@ private theorem rellich_kondrachov_W12_seq_unitBall_finset
         Tendsto (fun n => eLpNorm (fun x => u i (φ n) x - v x) 2
           (volume.restrict (Metric.ball 0 1))) atTop (𝓝 0) := by
   classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨id, strictMono_id, by simp⟩
-  | @insert i s hi ih =>
-    obtain ⟨φ, hφ, hconv⟩ := ih
-    obtain ⟨ψ, v, hψ, hv, hlim⟩ := rellich_kondrachov_W12_seq_unitBall
-      (fun n => u i (φ n)) (fun n => hu i (φ n))
-      (fun n => hfun i (φ n)) (fun n => hgrad i (φ n))
-    refine ⟨φ ∘ ψ, hφ.comp hψ, ?_⟩
-    intro j hj
-    rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact ⟨v, hv, hlim⟩
-    · obtain ⟨w, hw, hwlim⟩ := hconv j hj
-      exact ⟨w, hw, hwlim.comp hψ.tendsto_atTop⟩
+  let S : {i // i ∈ s} → ℕ → Lp ℝ 2 (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)) :=
+    fun i n => (hu i.1 n).memLp.toLp (u i.1 n)
+  have hS : ∀ (t : {i // i ∈ s}) (ψ : ℕ → ℕ), StrictMono ψ →
+      ∃ (σ : ℕ → ℕ), StrictMono σ ∧
+        ∃ a : Lp ℝ 2 (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)),
+          Tendsto (fun n => S t (ψ (σ n))) atTop (𝓝 a) := by
+    intro t ψ hψ
+    obtain ⟨σ, v, hσ, hv, hlim⟩ :=
+      rellich_kondrachov_W12_seq_unitBall (fun n => u t.1 (ψ n))
+        (fun n => hu t.1 (ψ n)) (fun n => hfun t.1 (ψ n))
+        (fun n => hgrad t.1 (ψ n))
+    refine ⟨σ, hσ, hv.toLp v, ?_⟩
+    exact (Euclidean.tendsto_toLp_iff_tendsto_eLpNorm_two
+      (u := fun n => u t.1 (ψ (σ n))) (v := v)
+      (fun n => (hu t.1 (ψ (σ n))).memLp) hv).mpr hlim
+  obtain ⟨ψ, hψ, hconv⟩ :=
+    DifferentialGeometry.exists_strictMono_subseq_forall_tendsto (s := S) hS
+  refine ⟨ψ, hψ, ?_⟩
+  intro i hi
+  let t : {i // i ∈ s} := ⟨i, hi⟩
+  obtain ⟨a, ha⟩ := hconv t
+  refine ⟨a, Lp.memLp a, ?_⟩
+  exact (Euclidean.tendsto_toLp_iff_tendsto_eLpNorm_two
+    (u := fun n => u i (ψ n)) (v := a)
+    (fun n => (hu i (ψ n)).memLp) (Lp.memLp a)).mp (by
+      simpa [S, t] using ha)
 
 theorem rellich_kondrachov_W12_seq_unitBall_coordinates
     {ι : Type*} [Finite ι]
@@ -213,17 +228,6 @@ theorem rellich_kondrachov_W12_seq_unitBall_coordinates
     u hu R hfun hgrad
   choose v hv ht using fun i => h i (Finset.mem_univ i)
   exact ⟨φ, v, hφ, hv, ht⟩
-
-private theorem euclidean_norm_le_sum_norm {ι : Type*} [Fintype ι]
-    (v : EuclideanSpace ℝ ι) : ‖v‖ ≤ ∑ i, ‖v i‖ := by
-  classical
-  have hsum : (∑ i, EuclideanSpace.single i (v i)) = v := by
-    ext j
-    simp
-  calc
-    ‖v‖ = ‖∑ i, EuclideanSpace.single i (v i)‖ := by rw [hsum]
-    _ ≤ ∑ i, ‖EuclideanSpace.single i (v i)‖ := norm_sum_le _ _
-    _ = ∑ i, ‖v i‖ := by simp only [PiLp.norm_single]
 
 theorem rellich_kondrachov_W12_seq_unitBall_euclidean
     {ι : Type*} [Fintype ι]

@@ -1,24 +1,178 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.FDerivDecomp
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TrivializationDerivative
+public import DifferentialGeometry.Analysis.Estimates.ProductBounds
+
+@[expose] public section
+
+noncomputable section
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+theorem fderiv_tensorTrivProj_pullback_apply_eq_chart_pushforward_cov
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
+    (S : SmoothCcTensor g r s) (X : Π b' : M, TangentSpace I b')
+    {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E)
+    (hXb : X b = trivFromE (I := I) α b w) :
+    fderiv ℝ
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+        (extChartAt I α b) w =
+      (trivializationAt (TensorRSModel r s ℝ E)
+          (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+        ( chartTensorRSCovariantDerivative (I := I) r s g α
+            (fun b' => S.toSection b') X b
+          - (∑ k : Fin r,
+              chartTensorRSInputSlotCorrection (I := I) r s g α
+                (fun b' => S.toSection b') X b k)
+          + (∑ l : Fin s,
+              chartTensorRSOutputSlotCorrection (I := I) r s g α
+                (fun b' => S.toSection b') X b l) ) := by
+  exact fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb X w hXb
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
+theorem fderiv_tensorTrivProj_pullback_apply_eq_abstract_cov
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
+    (S : SmoothCcTensor g r s)
+    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
+    {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E)
+    (hXb : X.toFun b = trivFromE (I := I) α b w) :
+    fderiv ℝ
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+        (extChartAt I α b) w =
+      (trivializationAt (TensorRSModel r s ℝ E)
+          (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+        ( TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+            (leviCivitaConnection (I := I) g) (fun b' => S.toSection b') b (X.toFun b)
+          - (∑ k : Fin r,
+              chartTensorRSInputSlotCorrection (I := I) r s g α
+                (fun b' => S.toSection b') X.toFun b k)
+          + (∑ l : Fin s,
+              chartTensorRSOutputSlotCorrection (I := I) r s g α
+                (fun b' => S.toSection b') X.toFun b l) ) := by
+  classical
+  rw [fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb X.toFun w hXb]
+  have hcov_eq :
+      chartTensorRSCovariantDerivative (I := I) r s g α
+          (fun b' => S.toSection b') X.toFun b =
+        TensorNabla.TensorRS.tensorRSCovariantDerivative I M r s
+          (leviCivitaConnection (I := I) g) (fun b' => S.toSection b') b (X.toFun b) :=
+    chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet
+      (I := I) (M := M) g r s α S.toSection X hb
+  rw [hcov_eq]
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+theorem mfderiv_tensorTrivProj_apply_eq_triv_intrinsic
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
+    (S : SmoothCcTensor g r s) {b : M}
+    (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
+    (v : TangentSpace I b) :
+    (mfderiv I (𝓘(ℝ, TensorRSModel r s ℝ E))
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α) b) v =
+      (trivializationAt (TensorRSModel r s ℝ E)
+          (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+        (tensorRSIntrinsicChartCLM (I := I) r s α (fun b' => S.toSection b') b v) := by
+  classical
+  have hb_chart : b ∈ (chartAt H α).source :=
+    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
+  have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
+    chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
+  rw [ChartTensor.Components.mfderiv_tensorTrivProj_eq_chart_fderiv
+    (I := I) (M := M) g r s S α hb_chart hb_int v]
+  rw [fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb (fun _ => v) (trivToE (I := I) α b v)
+    ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb_base v).symm]
+  congr 1
+  exact (tensorRSIntrinsicChartCLM_apply_eq_covariantDerivative_sub_corrections
+    (I := I) r s g α (fun b' => S.toSection b') (fun _ => v) b).symm
+
+omit [CompactSpace M] in
+omit [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [T2Space M] in
+theorem mfderiv_tensorTrivProj_apply_eq_chart_pushforward_cov
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
+    (S : SmoothCcTensor g r s)
+    (X : Π b' : M, TangentSpace I b')
+    {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
+    (mfderiv I (𝓘(ℝ, TensorRSModel r s ℝ E))
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α) b) (X b) =
+      (trivializationAt (TensorRSModel r s ℝ E)
+          (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+        ( chartTensorRSCovariantDerivative (I := I) r s g α
+            (fun b' => S.toSection b') X b
+          - (∑ k : Fin r,
+              chartTensorRSInputSlotCorrection (I := I) r s g α
+                (fun b' => S.toSection b') X b k)
+          + (∑ l : Fin s,
+              chartTensorRSOutputSlotCorrection (I := I) r s g α
+                (fun b' => S.toSection b') X b l) ) := by
+  classical
+  have hb_chart : b ∈ (chartAt H α).source :=
+    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
+  have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
+    chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
+  rw [ChartTensor.Components.mfderiv_tensorTrivProj_eq_chart_fderiv
+    (I := I) (M := M) g r s S α hb_chart hb_int (X b)]
+  exact fderiv_trivialization_eq_covariantDerivative_add_correction
+    (I := I) (M := M) g r s α S hb X (trivToE (I := I) α b (X b))
+    ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb_base (X b)).symm
+
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
+
+end
+end
+
+open DifferentialGeometry.Geometry.Connection
+
+noncomputable section
+
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
+open scoped Manifold Topology ContDiff BigOperators
+
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
+
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,25 +185,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private lemma sq_add_le_two_mul_sq_add_sq (a b : ℝ) :
-    (a + b) ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2 := by
-  have h : (a + b) ^ 2 + (a - b) ^ 2 = 2 * a ^ 2 + 2 * b ^ 2 := by ring
-  have hsq : 0 ≤ (a - b) ^ 2 := sq_nonneg _
-  linarith
-
-private lemma norm_add_sq_le_two_mul_sq_add_sq
-    {F : Type*} [SeminormedAddCommGroup F] (u v : F) :
-    ‖u + v‖ ^ 2 ≤ 2 * ‖u‖ ^ 2 + 2 * ‖v‖ ^ 2 := by
-  have htri : ‖u + v‖ ≤ ‖u‖ + ‖v‖ := norm_add_le u v
-  have hsum_nn : 0 ≤ ‖u‖ + ‖v‖ := by positivity
-  have huv_nn : 0 ≤ ‖u + v‖ := norm_nonneg _
-  have hsq : ‖u + v‖ ^ 2 ≤ (‖u‖ + ‖v‖) ^ 2 := by
-    have := mul_self_le_mul_self huv_nn htri
-    have h_lhs : ‖u + v‖ * ‖u + v‖ = ‖u + v‖ ^ 2 := by rw [sq]
-    have h_rhs : (‖u‖ + ‖v‖) * (‖u‖ + ‖v‖) = (‖u‖ + ‖v‖) ^ 2 := by rw [sq]
-    linarith [this, h_lhs.symm.le, h_lhs.le, h_rhs.symm.le, h_rhs.le]
-  exact hsq.trans (sq_add_le_two_mul_sq_add_sq _ _)
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 theorem fderiv_tensorChartComponentRaw_pullback_norm_sq_le
@@ -59,29 +194,29 @@ theorem fderiv_tensorChartComponentRaw_pullback_norm_sq_le
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E) :
     (fderiv ℝ
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
           (extChartAt I α).symm)
         (extChartAt I α b) w) ^ 2 ≤
-      ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
+      ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
         ‖fderiv ℝ
-            (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
             (extChartAt I α b)‖ ^ 2 * ‖w‖ ^ 2 := by
   classical
   have hb_chart : b ∈ (chartAt H α).source :=
     chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
   have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
-  have hchain := tensorChartComponentRaw_partial_decomp
+  have hchain := ChartTensor.Components.tensorChartComponentRaw_partial_decomp
     (I := I) (M := M) g r s α S hb_chart hb_int Idx Jdx w
   set P : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s Idx Jdx with hP_def
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx with hP_def
   set F : E →L[ℝ] TensorRSModel r s ℝ E :=
     fderiv ℝ
-      (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
       (extChartAt I α b) with hF_def
   have hchain' :
       fderiv ℝ
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
             (extChartAt I α).symm)
           (extChartAt I α b) w = P (F w) := hchain
   rw [hchain']
@@ -115,20 +250,20 @@ theorem fderiv_tensorChartComponentRaw_pullback_norm_sq_le_uniform
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E) :
     (fderiv ℝ
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
           (extChartAt I α).symm)
         (extChartAt I α b) w) ^ 2 ≤
       (chartComponentProjectionUniformBound (E := E) r s) ^ 2 *
         ‖fderiv ℝ
-            (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
             (extChartAt I α b)‖ ^ 2 * ‖w‖ ^ 2 := by
   classical
   have h := fderiv_tensorChartComponentRaw_pullback_norm_sq_le
     (I := I) (M := M) g r s α S Idx Jdx hb w
-  set Pnorm : ℝ := ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖
+  set Pnorm : ℝ := ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖
   set Cproj : ℝ := chartComponentProjectionUniformBound (E := E) r s
   set Fnorm : ℝ := ‖fderiv ℝ
-      (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
       (extChartAt I α b)‖
   have hP_le : Pnorm ≤ Cproj :=
     tensorChartComponentProjection_norm_le_uniform (E := E) r s Idx Jdx
@@ -158,7 +293,7 @@ theorem fderiv_tensorTrivProj_pullback_apply_norm_sq_two_term_split
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E)
     (hXb : X b = trivFromE (I := I) α b w) :
     ‖fderiv ℝ
-        (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
         (extChartAt I α b) w‖ ^ 2 ≤
       2 * ‖(trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
@@ -197,7 +332,22 @@ theorem fderiv_tensorTrivProj_pullback_apply_norm_sq_two_term_split
   rw [h_split]
   rw [((trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b).map_add]
-  exact norm_add_sq_le_two_mul_sq_add_sq _ _
+  exact DifferentialGeometry.Analysis.norm_sq_add_le _ _
+
+private lemma sq_apply_le_two_term_of_norm_sq_le
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (P : V →L[ℝ] ℝ) (v : V) (a b : ℝ)
+    (h : ‖v‖ ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2) :
+    (P v) ^ 2 ≤ 2 * ‖P‖ ^ 2 * a ^ 2 + 2 * ‖P‖ ^ 2 * b ^ 2 := by
+  have hs : ‖P v‖ ^ 2 ≤ ‖P‖ ^ 2 * ‖v‖ ^ 2 := by
+    have hnorm := mul_self_le_mul_self (norm_nonneg (P v)) (P.le_opNorm v)
+    simpa only [← sq, mul_pow] using hnorm
+  have ht : ‖P v‖ ^ 2 ≤ ‖P‖ ^ 2 * (2 * a ^ 2 + 2 * b ^ 2) :=
+    hs.trans (mul_le_mul_of_nonneg_left h (sq_nonneg ‖P‖))
+  calc
+    (P v) ^ 2 = ‖P v‖ ^ 2 := by rw [Real.norm_eq_abs, sq_abs]
+    _ ≤ ‖P‖ ^ 2 * (2 * a ^ 2 + 2 * b ^ 2) := ht
+    _ = 2 * ‖P‖ ^ 2 * a ^ 2 + 2 * ‖P‖ ^ 2 * b ^ 2 := by ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -210,15 +360,15 @@ theorem fderiv_tensorChartComponentRaw_pullback_norm_sq_two_term_split
     {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E)
     (hXb : X b = trivFromE (I := I) α b w) :
     (fderiv ℝ
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
           (extChartAt I α).symm)
         (extChartAt I α b) w) ^ 2 ≤
-      2 * ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
+      2 * ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
           ‖(trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             (chartTensorRSCovariantDerivative (I := I) r s g α
               (fun b' => S.toSection b') X b)‖ ^ 2 +
-        2 * ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
+        2 * ‖DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx‖ ^ 2 *
           ‖(trivializationAt (TensorRSModel r s ℝ E)
               (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
             (- (∑ k : Fin r,
@@ -232,54 +382,17 @@ theorem fderiv_tensorChartComponentRaw_pullback_norm_sq_two_term_split
     chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
   have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
-  have hchain := tensorChartComponentRaw_partial_decomp
+  have hchain := ChartTensor.Components.tensorChartComponentRaw_partial_decomp
     (I := I) (M := M) g r s α S hb_chart hb_int Idx Jdx w
-  set P : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s Idx Jdx with hP_def
-  set F : TensorRSModel r s ℝ E := fderiv ℝ
-      (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
-      (extChartAt I α b) w with hF_def
-  have hchain' :
-      fderiv ℝ
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
-            (extChartAt I α).symm)
-          (extChartAt I α b) w = P F := hchain
-  rw [hchain']
-  have habs_sq : (P F) ^ 2 = ‖P F‖ ^ 2 := by
-    rw [Real.norm_eq_abs, sq_abs]
-  rw [habs_sq]
-  have hPF_le : ‖P F‖ ≤ ‖P‖ * ‖F‖ := P.le_opNorm F
-  have hP_nn : 0 ≤ ‖P‖ := norm_nonneg _
-  have hF_nn : 0 ≤ ‖F‖ := norm_nonneg _
-  have hPF_nn : 0 ≤ ‖P F‖ := norm_nonneg _
-  have hsq_PF : ‖P F‖ ^ 2 ≤ ‖P‖ ^ 2 * ‖F‖ ^ 2 := by
-    have h := mul_self_le_mul_self hPF_nn hPF_le
-    have h_lhs : ‖P F‖ * ‖P F‖ = ‖P F‖ ^ 2 := by rw [sq]
-    have h_rhs : (‖P‖ * ‖F‖) * (‖P‖ * ‖F‖) = ‖P‖ ^ 2 * ‖F‖ ^ 2 := by ring
-    linarith [h, h_lhs.symm.le, h_lhs.le, h_rhs.symm.le, h_rhs.le]
-  have hF_split := fderiv_tensorTrivProj_pullback_apply_norm_sq_two_term_split
+  have hsplit := fderiv_tensorTrivProj_pullback_apply_norm_sq_two_term_split
     (I := I) (M := M) g r s α S X hb w hXb
-  set Tcov : ℝ := ‖(trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-    (chartTensorRSCovariantDerivative (I := I) r s g α
-      (fun b' => S.toSection b') X b)‖ with hTcov_def
-  set Tchr : ℝ := ‖(trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-    (- (∑ k : Fin r,
-        chartTensorRSInputSlotCorrection (I := I) r s g α
-          (fun b' => S.toSection b') X b k)
-      + (∑ l : Fin s,
-          chartTensorRSOutputSlotCorrection (I := I) r s g α
-            (fun b' => S.toSection b') X b l))‖ with hTchr_def
-  have hF_split' : ‖F‖ ^ 2 ≤ 2 * Tcov ^ 2 + 2 * Tchr ^ 2 := hF_split
-  have hPsq_nn : 0 ≤ ‖P‖ ^ 2 := sq_nonneg _
-  have h_mul : ‖P‖ ^ 2 * ‖F‖ ^ 2 ≤ ‖P‖ ^ 2 * (2 * Tcov ^ 2 + 2 * Tchr ^ 2) :=
-    mul_le_mul_of_nonneg_left hF_split' hPsq_nn
-  have h_chain : ‖P F‖ ^ 2 ≤ ‖P‖ ^ 2 * (2 * Tcov ^ 2 + 2 * Tchr ^ 2) :=
-    hsq_PF.trans h_mul
-  have h_rhs_eq : ‖P‖ ^ 2 * (2 * Tcov ^ 2 + 2 * Tchr ^ 2) =
-      2 * ‖P‖ ^ 2 * Tcov ^ 2 + 2 * ‖P‖ ^ 2 * Tchr ^ 2 := by ring
-  linarith [h_chain, h_rhs_eq.symm.le, h_rhs_eq.le]
+  rw [hchain]
+  exact sq_apply_le_two_term_of_norm_sq_le
+    (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentProjection (E := E) r s Idx Jdx)
+    (fderiv ℝ
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+      (extChartAt I α b) w)
+    _ _ hsplit
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -291,11 +404,11 @@ theorem exists_const_fderiv_tensorChartComponentRaw_pullback_norm_sq_le
         (Jdx : Fin s → Fin (Module.finrank ℝ E))
         {b : M} (_hb : b ∈ chartLeviCivitaGoodSet (I := I) α) (w : E),
         (fderiv ℝ
-            (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx ∘
               (extChartAt I α).symm)
             (extChartAt I α b) w) ^ 2 ≤
           C * ‖fderiv ℝ
-              (tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorTrivProj (I := I) (M := M) g r s S α ∘ (extChartAt I α).symm)
               (extChartAt I α b)‖ ^ 2 * ‖w‖ ^ 2 := by
   classical
   refine ⟨(chartComponentProjectionUniformBound (E := E) r s) ^ 2,
@@ -304,9 +417,9 @@ theorem exists_const_fderiv_tensorChartComponentRaw_pullback_norm_sq_le
   exact fderiv_tensorChartComponentRaw_pullback_norm_sq_le_uniform
     (I := I) (M := M) g r s α S Idx Jdx hb w
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
 end

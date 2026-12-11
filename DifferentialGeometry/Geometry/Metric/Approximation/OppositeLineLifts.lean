@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Topology.MetricSpace.EqualRadiusEndpoints
+
+public section
 
 set_option autoImplicit false
 
 open Metric Set
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X : Type*} [MetricSpace X] {p q : X} {o δ r : ℝ}
 
@@ -55,7 +59,6 @@ theorem exists_opposite_line_lifts (f : KleinerLottApprox p o δ)
     exact abs_lt.mpr ⟨by linarith, by linarith⟩
   exact ⟨a, b, ha, hb, ha', hb', hqa, hqb, hab⟩
 
-
 theorem exists_equal_radius_line_lifts (f : KleinerLottApprox p o δ)
     (hsegments : ∀ x y : X, ∃ c : Icc (0 : ℝ) 1 → X,
       c ⟨0, by norm_num⟩ = x ∧ c ⟨1, by norm_num⟩ = y ∧
@@ -78,4 +81,4 @@ theorem exists_equal_radius_line_lifts (f : KleinerLottApprox p o δ)
   · exact (min_le_left _ _).trans_lt (by linarith)
   · linarith
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

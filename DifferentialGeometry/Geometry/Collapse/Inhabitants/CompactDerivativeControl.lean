@@ -1,16 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.CompactBounds
+module
 
-/-!
-A fixed compact smooth metric has curvature derivative control at every positive volume threshold.
-Both the global derivative bound and the radius bound for the actual volume tests are constructed
-from the same metric; the resulting control function is not asserted uniform in varying metrics.
--/
+public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -18,7 +17,7 @@ universe u
 
 theorem exists_compact_curvatureDerivativeControl (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) {w₀ : ℝ} (hw₀ : 0 < w₀) :
-    ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ curvatureDerivativesControlled g K A w₀ := by
+    ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A w₀ := by
   obtain ⟨R, _hRpos, hR⟩ := exists_radius_bound_of_volume_lower W g w₀ hw₀
   obtain ⟨B, hB, hderiv⟩ := exists_bound_curvatureDerivativeNorm_of_compactSpace g K
   let C := B * (max 1 R) ^ (K + 2) + 1
@@ -29,7 +28,7 @@ theorem exists_compact_curvatureDerivativeControl (W : CompactCarrier.{u})
     linarith
   refine ⟨fun _w => C, fun _w => hC, ?_⟩
   intro p w r hw _hwc hr _hrR hv k hk q _hq
-  have hv₀ : ENNReal.ofReal (w₀ * r ^ 3) ≤ ballVolume g p r :=
+  have hv₀ : ENNReal.ofReal (w₀ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r :=
     (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hw (pow_nonneg hr.le 3))).trans hv
   have hrR : r ≤ max 1 R := (hR p r hr hv₀).trans (le_max_right _ _)
   have hp : r ^ (k + 2) ≤ (max 1 R) ^ (K + 2) :=

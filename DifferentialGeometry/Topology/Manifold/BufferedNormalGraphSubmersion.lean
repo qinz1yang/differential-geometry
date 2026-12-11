@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphQuantitativeProjection
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.Submersion
-import Mathlib.Geometry.Manifold.ContMDiffMap
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphQuantitativeProjection
+public import DifferentialGeometry.Topology.Embedding.Lift
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.Submersion
+
+public section
 
 set_option autoImplicit false
 noncomputable section

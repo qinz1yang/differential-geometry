@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
-import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
+public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
+public import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
+
+@[expose] public section
 
 open Set Metric Schoenflies
 
@@ -210,7 +213,7 @@ theorem image_planeRect_eq_closure_inside (h : Plane ≃ₜ Plane) {a b c d : �
   have hne : (interior (planeRect a b c d)).Nonempty := by
     rw [interior_planeRect hab hcd]
     refine ⟨Plane.mk ((a + b) / 2) ((c + d) / 2), ?_, ?_, ?_, ?_⟩ <;> simp <;> linarith
-  rw [← image_inside, ← Homeomorph.image_closure, closure_inside_frontier_eq_of_isCompact
+  rw [← image_inside_homeomorph, ← Homeomorph.image_closure, closure_inside_frontier_eq_of_isCompact
     (isCompact_planeRect hab hcd) (isJordanCurve_frontier_planeRect hab hcd) hne]
 
 theorem exists_homeomorph_eqOn_strip {α β δ W η : ℝ} (hη : 0 < η) (hαβ : α + 4 * η < β)
@@ -368,7 +371,7 @@ theorem exists_homeomorph_eqOn_strip {α β δ W η : ℝ} (hη : 0 < η) (hαβ
   have hJJ : IsJordanCurve J := isJordanCurve_image E₁ hLJ
   have hsep := jordan_curve_theorem hJJ
   have hinJ : inside J = E₁ '' planeOpenRect α β (-W) δ := by
-    rw [hJdef, ← image_inside, hLin]
+    rw [hJdef, ← image_inside_homeomorph, hLin]
   have hinQ : ∀ x ∈ inside J, x ∈ planeRect α β (-W) W := by
     intro x hx
     rw [hinJ] at hx

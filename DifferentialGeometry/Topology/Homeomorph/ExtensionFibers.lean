@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Compactness.ConnectedIntersection
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Compactness.ConnectedIntersection
+
+public section
 
 section
 
@@ -17,7 +21,7 @@ private theorem denseRange_inclusion_closure
   apply (denseRange_inclusion_iff _).mpr
   rw [hclosure]
 
-theorem surjective_extension_to_closure
+private theorem surjective_extension_to_closure
     {E : Type*} [TopologicalSpace E] [T2Space E] {s K : Set E}
     (h : s ≃ₜ s) (hK : IsCompact K) (hclosure : closure s = K)
     (F : C(K, K))
@@ -38,7 +42,7 @@ theorem surjective_extension_to_closure
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {s K : Set E}
 
-theorem isPreconnected_fiber_extension_to_convex_closure
+private theorem isPreconnected_fiber_extension_to_convex_closure
     (h : s ≃ₜ s) (hs : Convex ℝ s) (hK : IsCompact K) (hclosure : closure s = K)
     (F : C(K, K))
     (hF : ∀ z : s, F (Set.inclusion (subset_closure.trans_eq hclosure) z) =
@@ -74,7 +78,7 @@ theorem isPreconnected_fiber_extension_to_convex_closure
   ext x
   simp only [mem_preimage, mem_singleton_iff, mem_ofPred_eq, f, dist_le_zero]
 
-theorem isConnected_fiber_extension_to_convex_closure
+private theorem isConnected_fiber_extension_to_convex_closure
     (h : s ≃ₜ s) (hs : Convex ℝ s) (hK : IsCompact K) (hclosure : closure s = K)
     (F : C(K, K))
     (hF : ∀ z : s, F (Set.inclusion (subset_closure.trans_eq hclosure) z) =

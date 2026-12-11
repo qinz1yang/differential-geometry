@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarCompactBand
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarCompactBand
+
+public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 
 open Set Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 theorem connectedComponentIn_compl_frontier_eq
     {M : Type*} [TopologicalSpace M] {D : Set M}
@@ -104,4 +108,4 @@ theorem bicollar_band_extends_compact_side
   rw [hDclosure]
   exact hLc
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

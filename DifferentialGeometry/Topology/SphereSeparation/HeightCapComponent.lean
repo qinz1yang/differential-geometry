@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightNormalForm
-import DifferentialGeometry.Topology.Morse.ExtremumIndex
-import DifferentialGeometry.Topology.Morse.QuadraticComponent
+module
+
+public import DifferentialGeometry.Topology.Morse.ExtremumIndex
+public import DifferentialGeometry.Topology.Morse.QuadraticComponent
+public import DifferentialGeometry.Topology.SphereSeparation.HeightNormalForm
+
+public section
 
 open Set Metric
 open Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry.Topology.Morse
-open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 

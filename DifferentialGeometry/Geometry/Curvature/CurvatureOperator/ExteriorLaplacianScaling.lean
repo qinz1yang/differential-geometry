@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointScaling
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Congruence
-import DifferentialGeometry.Geometry.Connection.PullbackScaling
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorScaling
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointScaling
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+public import DifferentialGeometry.Geometry.Connection.PullbackScaling
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorScaling
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-
 variable [∀ y, FiniteDimensional ℝ (V y)]
 
 private local instance exteriorTopology :
@@ -35,7 +37,7 @@ private local instance exteriorFiberBundle : FiberBundle (⋀[ℝ]^2 F) (fun y =
   Bundle.ExteriorPower.fiberBundle F V 2
 
 private local instance exteriorVectorBundle : VectorBundle ℝ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) :=
-  Bundle.ExteriorPower.vector_bundle F V 2
+  (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
 
 private local instance exteriorSmooth :
     ContMDiffVectorBundle ∞ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) I :=
@@ -58,6 +60,7 @@ private local instance selfAdjointFiberBundle :
       (fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiberBundle
 
+omit [BoundarylessManifold I M] in
 private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (ι κ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
@@ -69,9 +72,9 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
     let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let hκ₁ := hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-      hι₁.clm_bundle_map (LeviCivita g)
+      hι₁.clm_bundle_map (leviCivitaConnection g)
     let C := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv)
-      hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc g))
+      hκ₁.clm_bundle_map (leviCivitaConnection (scaleMetric c hc g))
     let hD := isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
     let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc g) κ hκ₁
       (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])
@@ -84,25 +87,15 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
       (c⁻¹ * c⁻¹) • rawBundleConnLap (F := Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V)).rank → ℝ)
         (V := fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y)
         g ((D.exteriorPower 2).selfAdjoint (hD.exteriorPower 2)) A x := by
-  let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
-  let hκ₁ := hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
-  let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-    hι₁.clm_bundle_map (LeviCivita g)
-  let C := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv)
-    hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc g))
-  let hD := isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
-  let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc g) κ hκ₁
-    (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])
-  dsimp only
-  intro A x
+  intro hι₁ hκ₁ D C hD hC A x
   have hDC (σ : ∀ y, V y) (y : M)
       (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y) : C σ y = D σ y := by
     apply ContinuousLinearMap.ext
     intro X
-    change pullbackFiberwiseLinearEquiv _ _ (LeviCivita (scaleMetric c hc g)) σ y X = _
-    rw [show LeviCivita (scaleMetric c hc g) = LeviCivita g from lcConn_scaleMetric c hc g]
+    change pullbackFiberwiseLinearEquiv _ _ (leviCivitaConnection (scaleMetric c hc g)) σ y X = _
+    rw [show leviCivitaConnection (scaleMetric c hc g) = leviCivitaConnection g from lcConn_scaleMetric c hc g]
     exact pullbackFiberwiseLinearEquiv_apply_eq_of_const_smul _ hι₁.clm_bundle_map
-      (LeviCivita g) ((Real.sqrt c)⁻¹) _ hκ₁.clm_bundle_map hscale hσ X
+      (leviCivitaConnection g) ((Real.sqrt c)⁻¹) _ hκ₁.clm_bundle_map hscale hσ X
   have hEC (σ : ∀ y, ⋀[ℝ]^2 (V y)) (y : M)
       (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, ⋀[ℝ]^2 F))
         (fun z => (⟨z, σ z⟩ : TotalSpace (⋀[ℝ]^2 F) (fun w => ⋀[ℝ]^2 (V w)))) y) :
@@ -110,18 +103,19 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
     apply ContinuousLinearMap.ext
     intro X
     exact exteriorPower_apply_congr C D (fun σ hσ => hDC σ y hσ) 2 σ X hσ
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hιinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
       (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι y).symm.toContinuousLinearMap) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using
       hι.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
   let : ContMDiffCovariantDerivative D ∞ :=
     ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv _ hι.clm_bundle_map
-      hιinv.clm_bundle_map (LeviCivita g)
+      hιinv.clm_bundle_map (leviCivitaConnection g)
   exact rawBundleConnLap_selfAdjoint_scaleMetric_const_smul c hc g
     (D.exteriorPower 2) (C.exteriorPower 2) (hD.exteriorPower 2) (hC.exteriorPower 2)
     (exteriorPower_contMDiff D 2) hEC c⁻¹ A x
 
+omit [BoundarylessManifold I M] in
 private theorem metric_curvature_selfAdjoint_laplacian_scaled
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (ι κ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -134,9 +128,9 @@ private theorem metric_curvature_selfAdjoint_laplacian_scaled
     let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let hκ₁ := hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-      hι₁.clm_bundle_map (LeviCivita g)
+      hι₁.clm_bundle_map (leviCivitaConnection g)
     let C := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv)
-      hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc g))
+      hκ₁.clm_bundle_map (leviCivitaConnection (scaleMetric c hc g))
     let hD := isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
     let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc g) κ hκ₁
       (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])
@@ -158,6 +152,7 @@ private theorem metric_curvature_selfAdjoint_laplacian_scaled
       (F := Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V)).rank → ℝ)
       (V := fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y)
       g ((D.exteriorPower 2).selfAdjoint (hD.exteriorPower 2)) R x := by
+  intro hι₁ hκ₁ D C hD hC R Q
   let T := fun y => (metricRm04At g y).compContinuousLinearMap
     (fun _ => (ι y).toContinuousLinearMap)
   let hT : ∀ y, IsAlgCurvForm (fun a b c d => T y ![a,b,c,d]) := fun y =>
@@ -181,11 +176,12 @@ private theorem metric_curvature_selfAdjoint_laplacian_scaled
         (κ y).toContinuousLinearMap) = c⁻¹ • A y := by
     simp only [hmap]
     exact traceNormalizedCurvatureSelfAdjoint_scaleMetric_pullback c hc g y (ι y).toContinuousLinearMap
-  dsimp only
-  simp only [hR]
+  have hQ : Q = fun y => c⁻¹ • A y := funext hR
+  rw [hQ]
   exact hscaled
 
 omit [∀ y, FiniteDimensional ℝ (V y)] in
+omit [BoundarylessManifold I M] in
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (ι κ : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -196,7 +192,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let P := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
@@ -212,9 +208,9 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric
           ext v
           exact hscale y v)
     let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-      hι₁.clm_bundle_map (LeviCivita g)
+      hι₁.clm_bundle_map (leviCivitaConnection g)
     let C := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv)
-      hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc g))
+      hκ₁.clm_bundle_map (leviCivitaConnection (scaleMetric c hc g))
     let hD := isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
     let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc g) κ hκ₁
       (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])
@@ -237,6 +233,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_laplacian_scaleMetric
       (V := fun y => P.fiber y)
       g ((D.exteriorPower 2).selfAdjoint (hD.exteriorPower 2)) R x := by
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
+  intro P hι₁ hκ₁ D C hD hC R Q
   have hκ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (κ x).toContinuousLinearMap) :=
     (hι.const_smul_section (a := (Real.sqrt c)⁻¹)).congr (fun y => by

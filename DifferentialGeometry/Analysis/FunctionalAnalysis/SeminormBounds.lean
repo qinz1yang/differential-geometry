@@ -1,7 +1,12 @@
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Topology.Compactness.Compact
+module
 
-noncomputable section
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+public section
+
+section
 
 open Filter Set
 open scoped Topology
@@ -64,3 +69,4 @@ theorem exists_le_mul_norm_of_compact [CompactSpace P]
   exact hbound.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg v))
 
 end SeminormFamily
+

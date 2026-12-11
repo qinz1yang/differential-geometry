@@ -1,13 +1,57 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+public import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+public section
+
+section
+
+noncomputable section
+
+open scoped InnerProductSpace
+
+namespace DifferentialGeometry.Analysis.InnerProductSpace
+
+theorem neg_two_inner_le_of_norm_sq_le {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (V W : E) {ε φ u v : ℝ}
+    (hε : 0 ≤ ε) (hφ : 0 ≤ φ) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (hV : ‖V‖ ^ 2 ≤ ε * φ) (hW : ‖W‖ ^ 2 ≤ 4 * u * v) :
+    -2 * inner ℝ V W ≤ φ * v + 4 * ε * u := by
+  have hcs : -2 * inner ℝ V W ≤ 2 * (‖V‖ * ‖W‖) := by
+    have h := neg_le_abs (inner ℝ V W)
+    have h' := abs_real_inner_le_norm V W
+    nlinarith
+  have hVnn : 0 ≤ ‖V‖ := norm_nonneg V
+  have hWnn : 0 ≤ ‖W‖ := norm_nonneg W
+  have hprod : ‖V‖ ^ 2 * ‖W‖ ^ 2 ≤ (ε * φ) * (4 * u * v) :=
+    mul_le_mul hV hW (sq_nonneg _) (by positivity)
+  have hsq : (2 * (‖V‖ * ‖W‖)) ^ 2 ≤ (φ * v + 4 * ε * u) ^ 2 := by
+    have h2 : 4 * ‖V‖ ^ 2 * ‖W‖ ^ 2 ≤ 4 * (ε * φ) * (4 * u * v) := by
+      nlinarith only [hprod]
+    have h3 : 4 * (ε * φ) * (4 * u * v) ≤ (φ * v + 4 * ε * u) ^ 2 := by
+      nlinarith only [sq_nonneg (φ * v - 4 * ε * u)]
+    nlinarith only [h2, h3]
+  have hnonneg : 0 ≤ 2 * (‖V‖ * ‖W‖) := by positivity
+  have htarget : 0 ≤ φ * v + 4 * ε * u := by positivity
+  have hle : 2 * (‖V‖ * ‖W‖) ≤ φ * v + 4 * ε * u := by
+    have h := sq_le_sq.mp hsq
+    simpa only [abs_of_nonneg hnonneg, abs_of_nonneg htarget] using h
+  linarith
+
+end DifferentialGeometry.Analysis.InnerProductSpace
+
+end
+end
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis
@@ -21,20 +65,39 @@ theorem cutoff_gradient_cross_le (g : SmoothRiemannianMetric I M) (x : M)
     (hε : 0 ≤ ε) (hφ : 0 ≤ φ) (hu : 0 ≤ u) (hv : 0 ≤ v)
     (hV : g.inner x V V ≤ ε * φ) (hW : g.inner x W W ≤ 4 * u * v) :
     -2 * g.inner x V W ≤ φ * v + 4 * ε * u := by
-  have hsq : (g.inner x V W) ^ 2 ≤ (φ * v) * (4 * ε * u) := by
-    calc
-      _ ≤ g.inner x V V * g.inner x W W := metric_inner_cauchy_schwarz_sq g x V W
-      _ ≤ (ε * φ) * (4 * u * v) :=
-        mul_le_mul hV hW (metric_inner_self_nonneg g x W) (mul_nonneg hε hφ)
-      _ = _ := by ring
-  have hp : 0 ≤ φ * v := mul_nonneg hφ hv
-  have hq : 0 ≤ 4 * ε * u := by positivity
-  have hb : |g.inner x V W| ≤ (φ * v + 4 * ε * u) / 2 :=
-    abs_le_of_sq_le_sq (hsq.trans (by nlinarith [sq_nonneg (φ * v - 4 * ε * u)]))
-      (by positivity)
-  linarith [(neg_le_abs (g.inner x V W)).trans hb]
+  let addV : AddCommGroup (TangentSpace I x) := inferInstance
+  let modV : Module ℝ (TangentSpace I x) := inferInstance
+  let : InnerProductSpace.Core ℝ (TangentSpace I x) :=
+    { inner := fun A B => g.inner x A B
+      conj_inner_symm := fun A B => by simpa using (g.symm x A B).symm
+      re_inner_nonneg := fun A => by simpa using DifferentialGeometry.metric_inner_self_nonneg g x A
+      add_left := fun A B C => by
+        change g.inner x (A + B) C = g.inner x A C + g.inner x B C
+        simp
+      smul_left := fun A B r => by
+        change g.inner x (r • A) B = r * g.inner x A B
+        simp
+      definite := fun A hA => by
+        by_contra hne
+        exact (ne_of_gt (g.pos x A hne)) hA }
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ addV modV inferInstance
+  let : AddCommGroup (TangentSpace I x) := addV
+  let : Module ℝ (TangentSpace I x) := modV
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ inferInstance
+  have hinner (A B : TangentSpace I x) : inner ℝ A B = g.inner x A B := rfl
+  have hV' : ‖V‖ ^ 2 ≤ ε * φ := by
+    rw [← real_inner_self_eq_norm_sq, hinner]
+    exact hV
+  have hW' : ‖W‖ ^ 2 ≤ 4 * u * v := by
+    rw [← real_inner_self_eq_norm_sq, hinner]
+    exact hW
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.neg_two_inner_le_of_norm_sq_le
+    V W hε hφ hu hv hV' hW'
+  simpa only [hinner] using h
 
-private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
+theorem gradient_product_local (g : SmoothRiemannianMetric I M)
     (f h : M → ℝ) (x : M)
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
     (hh : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y)
@@ -48,7 +111,7 @@ private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
   filter_upwards [hf, hh] with y hfy hhy
   exact congrArg (fun w => (⟨y, w⟩ : TotalSpace E (TangentSpace I))) (gradientFun_mul g hfy hhy)
 
-theorem parabolic_cutoff_pair_le (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+theorem parabolic_cutoff_pair_le (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (T ε t : ℝ) (χ : ℝ → M → ℝ) (x : M)
     (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (huniq : UniqueDiffWithinAt ℝ (Icc 0 T) t)
@@ -121,23 +184,23 @@ theorem parabolic_cutoff_pair_le (G : MetricConnectionFamily (I := I) (M := M) �
     (gradientFun (I := I) (G.metric t) (φ t) x) (gradientFun (I := I) (G.metric t) (v t) x)
     ε (φ t x) (v t x) (u t x) hε hφ.1 hv hu F.grad_sq_le hgv
   have hqP : parabolicOperatorWithDrift G T (fun _ _ => 0) q t x ≤ 2 * ε * φ t x := by
-    have hg0 := metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
+    have hg0 := DifferentialGeometry.metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
     have hp := mul_le_mul_of_nonneg_left F.parabolic_le hφ.1
-    simp only [gradientAt] at hq
+    simp only [Family.gradientAt] at hq
     dsimp only [q]
     nlinarith only [hq, hp, hg0]
   have hUP : parabolicOperatorWithDrift G T (fun _ _ => 0) U t x ≤
       (φ t x ^ 2) * (-w + a * (u t x + 1)) + 18 * ε * φ t x * u t x := by
     have hp1 := mul_le_mul_of_nonneg_left hPu (sq_nonneg (φ t x))
     have hp2 := mul_le_mul_of_nonneg_left hqP hu
-    simp only [gradientAt] at hqu
+    simp only [Family.gradientAt] at hqu
     dsimp only [U, q] at hqu ⊢
     nlinarith only [hqu, hp1, hp2, hcrossU]
   have hVP : parabolicOperatorWithDrift G T (fun _ _ => 0) V t x ≤
       -φ t x * u t x + b * φ t x + 5 * ε * v t x := by
     have hp1 := mul_le_mul_of_nonneg_left hPv hφ.1
     have hp2 := mul_le_mul_of_nonneg_left F.parabolic_le hv
-    simp only [gradientAt] at hφv
+    simp only [Family.gradientAt] at hφv
     dsimp only [V]
     nlinarith only [hφv, hp1, hp2, hcrossV]
   have hεterm : ε * φ t x * u t x ≤ φ t x * u t x := by

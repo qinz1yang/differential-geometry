@@ -3,7 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34ModelMotionTransport
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+
+public section
 
 open Function Set Topology
 
@@ -81,7 +87,7 @@ theorem exists_homeomorph_of_finite_disjoint_supported_isPLOn {ι M N : Type*} [
       rw [hcomp]
       exact h2
 
-namespace SupportedHomeomorphFamily
+
 
 variable {ι V Y : Type*} [TopologicalSpace Y] {tgt : ι → V} {K : ι → Set Y} {ψ : ι → Y ≃ₜ Y}
   {Ψ : V → Y ≃ₜ Y}
@@ -183,6 +189,6 @@ theorem image_subset_union (hfix : ∀ i, EqOn (ψ i) id (K i)ᶜ)
   · rw [apply_of_forall_notMem hΨfix fun i hi hxi => hx ⟨i, hi, hxi⟩]
     exact Or.inl hxA
 
-end SupportedHomeomorphFamily
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

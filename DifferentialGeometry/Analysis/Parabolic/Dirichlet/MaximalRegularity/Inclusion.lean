@@ -1,15 +1,21 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
+
+open DifferentialGeometry.Analysis.Sobolev
+
+public section
+
+section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev.Hs
+open DifferentialGeometry.Analysis.Sobolev
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -37,7 +43,7 @@ theorem maximalRegularitySolField_compLpL_dirichletHsInclusion
       maximalRegularitySolField a hT
         ((dirichletHsInclusion hab).compLpL 2 (timeMeasure T) f) := by
   apply timeModeCoeff_injective
-  intro i
+  intro
   rw [timeModeCoeff_compLpL_dirichletHsInclusion,
     maximalRegularitySolField_timeModeCoeff,
     maximalRegularitySolField_timeModeCoeff]
@@ -53,7 +59,7 @@ theorem maximalRegularityDuhamelSolField_compLpL_dirichletHsInclusion
         (dirichletHsInclusion (show a + 1 ≤ b + 1 by linarith) u₀)
         ((dirichletHsInclusion hab).compLpL 2 (timeMeasure T) f) := by
   apply timeModeCoeff_injective
-  intro i
+  intro
   rw [timeModeCoeff_compLpL_dirichletHsInclusion,
     maximalRegularityDuhamelSolField, maximalRegularityDuhamelSolField,
     timeModeCoeff_add, timeModeCoeff_add,
@@ -74,7 +80,7 @@ theorem maximalRegularityDuhamelSolFieldHa1_compLpL_dirichletHsInclusion
         (dirichletHsInclusion (show a + 1 ≤ b + 1 by linarith) u₀)
         ((dirichletHsInclusion hab).compLpL 2 (timeMeasure T) f) := by
   apply timeModeCoeff_injective
-  intro i
+  intro
   rw [timeModeCoeff_compLpL_dirichletHsInclusion,
     maximalRegularityDuhamelSolFieldHa1, maximalRegularityDuhamelSolFieldHa1,
     timeModeCoeff_add, timeModeCoeff_add,
@@ -95,7 +101,7 @@ theorem maximalRegularityDuhamelMap_deriv_compLpL_dirichletHsInclusion
         (dirichletHsInclusion (show a + 1 ≤ b + 1 by linarith) u₀)
         ((dirichletHsInclusion hab).compLpL 2 (timeMeasure T) f)).deriv := by
   apply timeModeCoeff_injective
-  intro i
+  intro
   rw [timeModeCoeff_compLpL_dirichletHsInclusion,
     maximalRegularityDuhamelMap_deriv, maximalRegularityDuhamelMap_deriv,
     timeModeCoeff_add, timeModeCoeff_add,
@@ -106,7 +112,6 @@ theorem maximalRegularityDuhamelMap_deriv_compLpL_dirichletHsInclusion
   unfold derivModeCoeff
   rw [timeModeCoeff_compLpL_dirichletHsInclusion]
   rfl
-
 
 theorem maximalRegularityDuhamelMap_toFun_dirichletHsInclusion
     (hab : a ≤ b) (hT : 0 < T) (u₀ : DirichletHs g (b + 1))

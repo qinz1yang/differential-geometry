@@ -1,22 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.Background
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.FirstOrder.Decomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.SecondOrderAffineRegularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.FirstOrder.Decomposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.SecondOrderAffineRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.Background
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.SecondOrderAffineRegularity
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Lifting
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin smoothCcToTensorHs)
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs)
+open DifferentialGeometry.Analysis.Spectral (ccToHsLin smoothCcToTensorHs)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -27,135 +30,135 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 structure BackgroundLiftOps (g : SmoothRiemannianMetric I M) where
-  firstOrderActionThirdToSecondOrder : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →
-    (TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
-  firstOrderActionSecondToFirstOrder : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →
-    (TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))
+  firstOrderActionThirdToSecondOrder : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →
+    (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
+      Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
+  firstOrderActionSecondToFirstOrder : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →
+    (Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) →L[ℝ]
+      Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))
 
-theorem HasLowRegularityBoundsAt.realizeCc
+theorem _root_.DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt.realizeCc
     {g gB : SmoothRiemannianMetric I M}
-    {K : LowRegularityBoundParameters}
-    (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
+    {K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters}
+    (hK : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
     (S : SmoothCcTensor g 0 2)
     (hS : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ K.realize) :
     gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g S) K.threshold := by
+      (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) K.threshold := by
   apply hK.metric_realization S
   rw [show (((1 : ℕ) : ℝ) + 1) = 2 by norm_num]
   have heq :
       ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S =
         smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) S :=
-    TensorHs.ext (funext fun _ => rfl)
+    Analysis.Spectral.Tensor.SobolevScale.TensorHs.ext (funext fun _ => rfl)
   rw [← heq]
   exact hS
 
 namespace BackgroundLiftParameters
 
-theorem realize
+theorem _root_.DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.BackgroundLiftParameters.realize
     {g gB : SmoothRiemannianMetric I M}
-    {K : LowRegularityBoundParameters} (D : BackgroundLiftParameters K)
-    (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
+    {K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters} (D : LowRegularity.Uniform.Lifting.BackgroundLiftParameters K)
+    (hK : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
     (S : SmoothCcTensor g 0 2)
     (hS : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤
       D.coeffRadius) :
     gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g S) K.threshold :=
+      (Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g S) K.threshold :=
   hK.realizeCc S (hS.trans D.coeffRadius_le_realize)
 
 end BackgroundLiftParameters
 
 structure IsBackgroundSecondOrderActionAt
     (g gB : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters)
-    (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
-    (D : BackgroundLiftParameters K) : Prop where
+    (K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters)
+    (hK : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
+    (D : LowRegularity.Uniform.Lifting.BackgroundLiftParameters K) : Prop where
   secondOrderActionFourthToSecondOrder_continuous : Continuous
-    (lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+    (Background.Time.lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
       hK.threshold_nonneg hK.threshold_le_third (D.realize hK))
   secondOrderActionThirdToFirstOrder_continuous : Continuous
-    (lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+    (Background.Time.lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
       hK.threshold_nonneg hK.threshold_le_third (D.realize hK))
-  secondOrderActionFourthToSecondOrder_norm_le : ∀ v : TensorHs (I := I) (M := M) g 0 2 (2 : ℝ),
-    ‖lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+  secondOrderActionFourthToSecondOrder_norm_le : ∀ v : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ),
+    ‖Background.Time.lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
       hK.threshold_nonneg hK.threshold_le_third (D.realize hK) v‖ ≤ D.contract
-  secondOrderActionThirdToFirstOrder_norm_le : ∀ v : TensorHs (I := I) (M := M) g 0 2 (2 : ℝ),
-    ‖lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+  secondOrderActionThirdToFirstOrder_norm_le : ∀ v : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ),
+    ‖Background.Time.lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
       hK.threshold_nonneg hK.threshold_le_third (D.realize hK) v‖ ≤ D.contract
   secondOrderActionFourthToSecondOrder_ccTensorToHs : ∀ S : SmoothCcTensor g 0 2,
-    lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+    Background.Time.lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
         hK.threshold_nonneg hK.threshold_le_third (D.realize hK)
         (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) S) =
-      (lowCoreActionCoefficientsBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+      (Background.Time.lowCoreActionCoefficientsBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
         hK.threshold_nonneg hK.threshold_le_third (D.realize hK) S).secondOrderActionFourthToSecondOrder
           (I := I) (M := M)
   secondOrderActionThirdToFirstOrder_ccTensorToHs : ∀ S : SmoothCcTensor g 0 2,
-    lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+    Background.Time.lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
         hK.threshold_nonneg hK.threshold_le_third (D.realize hK)
         (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) S) =
-      (lowCoreActionCoefficientsBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+      (Background.Time.lowCoreActionCoefficientsBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
         hK.threshold_nonneg hK.threshold_le_third (D.realize hK) S).secondOrderActionThirdToFirstOrder
           (I := I) (M := M)
-  secondOrderAction_extensions_commute : ∀ v : TensorHs (I := I) (M := M) g 0 2 (2 : ℝ),
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+  secondOrderAction_extensions_commute : ∀ v : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (2 : ℝ),
+    (Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
       (show (1 : ℝ) ≤ 2 by norm_num)).comp
-        (lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+        (Background.Time.lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
           hK.threshold_nonneg hK.threshold_le_third (D.realize hK) v) =
-      (lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+      (Background.Time.lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
         hK.threshold_nonneg hK.threshold_le_third (D.realize hK) v).comp
-          (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+          (Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
             (show (3 : ℝ) ≤ 4 by norm_num))
 
 structure IsBackgroundFirstOrderActionAt
     (g gB : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters)
-    (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
-    (D : BackgroundLiftParameters K) (F : BackgroundLiftOps (I := I) (M := M) g) : Prop where
+    (K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters)
+    (hK : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
+    (D : LowRegularity.Uniform.Lifting.BackgroundLiftParameters K) (F : BackgroundLiftOps (I := I) (M := M) g) : Prop where
   firstOrderActionThirdToSecondOrder_continuous : Continuous F.firstOrderActionThirdToSecondOrder
   firstOrderActionSecondToFirstOrder_continuous : Continuous F.firstOrderActionSecondToFirstOrder
-  firstOrderActionThirdToSecondOrder_norm_le : ∀ x : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ),
+  firstOrderActionThirdToSecondOrder_norm_le : ∀ x : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ),
     ‖F.firstOrderActionThirdToSecondOrder x‖ ≤ D.zero + D.slope * ‖x‖
-  firstOrderActionSecondToFirstOrder_norm_le : ∀ x : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ),
+  firstOrderActionSecondToFirstOrder_norm_le : ∀ x : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ),
     ‖F.firstOrderActionSecondToFirstOrder x‖ ≤ D.zero + D.slope * ‖x‖
   firstOrderActionThirdToSecondOrder_ccTensorToHs : ∀ S : SmoothCcTensor g 0 2,
     F.firstOrderActionThirdToSecondOrder (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
-      (combinedLowerScaleActionCoefficientsBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+      (FirstOrder.combinedLowerScaleActionCoefficientsBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
         hK.threshold_nonneg hK.threshold_le_third (D.realize hK) S).firstOrderActionThirdToSecondOrder
           (I := I) (M := M)
   firstOrderActionSecondToFirstOrder_ccTensorToHs : ∀ S : SmoothCcTensor g 0 2,
     F.firstOrderActionSecondToFirstOrder (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
-      (combinedLowerScaleActionCoefficientsBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
+      (FirstOrder.combinedLowerScaleActionCoefficientsBackground (I := I) (M := M) g gB D.coeffRadius_pos.le
         hK.threshold_nonneg hK.threshold_le_third (D.realize hK) S).firstOrderActionSecondToFirstOrder
           (I := I) (M := M)
-  firstOrderAction_extensions_commute : ∀ x : TensorHs (I := I) (M := M) g 0 2 (3 : ℝ),
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+  firstOrderAction_extensions_commute : ∀ x : Analysis.Spectral.Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 (3 : ℝ),
+    (Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
       (show (1 : ℝ) ≤ 2 by norm_num)).comp (F.firstOrderActionThirdToSecondOrder x) =
       (F.firstOrderActionSecondToFirstOrder x).comp
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (2 : ℝ) ≤ 3 by norm_num))
 
 structure IsBackgroundLiftAt
     (g gB : SmoothRiemannianMetric I M)
-    (K : LowRegularityBoundParameters)
-    (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
-    (D : BackgroundLiftParameters K) (F : BackgroundLiftOps (I := I) (M := M) g) : Prop extends
+    (K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters)
+    (hK : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g gB K)
+    (D : LowRegularity.Uniform.Lifting.BackgroundLiftParameters K) (F : BackgroundLiftOps (I := I) (M := M) g) : Prop extends
   IsBackgroundSecondOrderActionAt (I := I) (M := M) g gB K hK D,
   IsBackgroundFirstOrderActionAt (I := I) (M := M) g gB K hK D F
 
 theorem background_first_order_operator_of_decomposition
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M)
-    {K : LowRegularityBoundParameters}
-    (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gB K) :
+    {K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters}
+    (hK : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g gB K) :
     ∃ ρ0 : ℝ, 0 < ρ0 ∧
-      ∀ D : BackgroundLiftParameters K, D.coeffRadius ≤ ρ0 →
+      ∀ D : LowRegularity.Uniform.Lifting.BackgroundLiftParameters K, D.coeffRadius ≤ ρ0 →
         ∃ Z L : ℝ, 0 ≤ Z ∧ 0 ≤ L ∧
           (Z ≤ D.zero → L ≤ D.slope →
             ∃ F : BackgroundLiftOps (I := I) (M := M) g,
               IsBackgroundFirstOrderActionAt (I := I) (M := M) g gB K hK D F) := by
-  obtain ⟨ρ1, hρ1, hpack⟩ := exists_background_first_order_continuous_operator_extensions (I := I) (M := M) hDim g gB
-  obtain ⟨ρ2, hρ2, hdel⟩ := hasBackgroundDifferenceContinuousOperatorExtensions (I := I) (M := M) hDim g gB
+  obtain ⟨ρ1, hρ1, hpack⟩ := FirstOrder.exists_background_first_order_continuous_operator_extensions (I := I) (M := M) hDim g gB
+  obtain ⟨ρ2, hρ2, hdel⟩ := FirstOrder.hasBackgroundDifferenceContinuousOperatorExtensions (I := I) (M := M) hDim g gB
   refine ⟨min ρ1 ρ2, lt_min hρ1 hρ2, ?_⟩
   intro D hD
   obtain ⟨Z1, L1, hZ1, hL1, FHi, FLo, hFHi, hFLo, hHiCore, hLoCore,
@@ -200,14 +203,14 @@ theorem background_first_order_operator_of_decomposition
     change FHi (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) +
         GHi (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) = _
     rw [hHiCore S, hGHiCore S]
-    exact (combinedLowerScaleActionCoefficientsBackground_firstOrderActionThirdToSecondOrder_decomposition (I := I) (M := M) hDim g gB
+    exact (FirstOrder.combinedLowerScaleActionCoefficientsBackground_firstOrderActionThirdToSecondOrder_decomposition (I := I) (M := M) hDim g gB
       D.coeffRadius_pos.le hK.threshold_nonneg hK.threshold_le_third
       (D.realize hK) S).symm
   · intro S
     change FLo (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) +
         GLo (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) = _
     rw [hLoCore S, hGLoCore S]
-    exact (combinedLowerScaleActionCoefficientsBackground_firstOrderActionSecondToFirstOrder_decomposition (I := I) (M := M) hDim g gB
+    exact (FirstOrder.combinedLowerScaleActionCoefficientsBackground_firstOrderActionSecondToFirstOrder_decomposition (I := I) (M := M) hDim g gB
       D.coeffRadius_pos.le hK.threshold_nonneg hK.threshold_le_third
       (D.realize hK) S).symm
   · intro x
@@ -216,27 +219,27 @@ theorem background_first_order_operator_of_decomposition
     have h1 := DFunLike.congr_fun (hcomm x) v
     have h2 := DFunLike.congr_fun (hGcomm x) v
     simp only [ContinuousLinearMap.comp_apply] at h1 h2
-    change tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+    change Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) ≤ 2 by norm_num) ((FHi x + GHi x) v) =
       (FLo x + GLo x)
-        (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show (2 : ℝ) ≤ 3 by norm_num) v)
     simp only [add_apply, map_add, h1, h2]
 
 theorem isBackgroundSecondOrderActionAt_of_radial
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M)
-    {K : LowRegularityBoundParameters}
-    (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gB K) :
+    {K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters}
+    (hK : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g gB K) :
     ∃ ρ0 C : ℝ, 0 < ρ0 ∧ 0 ≤ C ∧
-      ∀ D : BackgroundLiftParameters K, D.coeffRadius ≤ ρ0 →
+      ∀ D : LowRegularity.Uniform.Lifting.BackgroundLiftParameters K, D.coeffRadius ≤ ρ0 →
         (C * D.coeffRadius ≤ D.contract →
           IsBackgroundSecondOrderActionAt (I := I) (M := M) g gB K hK D) := by
   obtain ⟨ρL, _CL, hρL, _hρL_le, hlip⟩ :=
-    radialSecondOrderActionBackground_lipschitz (I := I) (M := M) hDim g gB K.realize_pos
+    Background.Time.radialSecondOrderActionBackground_lipschitz (I := I) (M := M) hDim g gB K.realize_pos
       hK.threshold_nonneg hK.threshold_le_third hK.realizeCc
   obtain ⟨ρS, C, hρS, _hρS_le, hC, hsmall⟩ :=
-    lowerScaleSecondOrderActionBackground_small (I := I) (M := M) hDim g gB K.realize_pos
+    Background.Time.lowerScaleSecondOrderActionBackground_small (I := I) (M := M) hDim g gB K.realize_pos
       hK.threshold_nonneg hK.threshold_le_third hK.realizeCc
   refine ⟨min ρL ρS, C, lt_min hρL hρS, hC, ?_⟩
   intro D hD hdom
@@ -257,10 +260,10 @@ theorem isBackgroundSecondOrderActionAt_of_radial
 theorem bgLift_of_radial
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M)
-    {K : LowRegularityBoundParameters}
-    (hK : HasLowRegularityBoundsAt (I := I) (M := M) g gB K) :
+    {K : LowRegularity.Uniform.Bounds.LowRegularityBoundParameters}
+    (hK : LowRegularity.Uniform.Bounds.HasLowRegularityBoundsAt (I := I) (M := M) g gB K) :
     ∃ ρ0 C : ℝ, 0 < ρ0 ∧ 0 ≤ C ∧
-      ∀ D : BackgroundLiftParameters K, D.coeffRadius ≤ ρ0 →
+      ∀ D : LowRegularity.Uniform.Lifting.BackgroundLiftParameters K, D.coeffRadius ≤ ρ0 →
         ∃ Z L : ℝ, 0 ≤ Z ∧ 0 ≤ L ∧
           (Z ≤ D.zero → L ≤ D.slope → C * D.coeffRadius ≤ D.contract →
             ∃ F : BackgroundLiftOps (I := I) (M := M) g,
@@ -277,6 +280,6 @@ theorem bgLift_of_radial
     { toIsBackgroundSecondOrderActionAt := hA2 D (hD.trans (min_le_right _ _)) hdom
       toIsBackgroundFirstOrderActionAt := hF1 }⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Background.Lifting
 
 end

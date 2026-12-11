@@ -1,28 +1,16 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+public import DifferentialGeometry.Geometry.Metric.TruncatedRange
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 
 namespace DifferentialGeometry.Analysis
-
-private theorem exists_radial_shortening_for_graph
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {v : E} {R e : ℝ} (hR : 0 ≤ R) (he : 0 ≤ e) (hv : ‖v‖ ≤ R + e) :
-    ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ ‖t • v‖ ≤ R ∧ ‖v - t • v‖ ≤ e := by
-  by_cases hi : ‖v‖ ≤ R
-  · exact ⟨1, by norm_num, le_rfl, by simpa using hi, by simpa using he⟩
-  have hpos : 0 < ‖v‖ := by linarith [norm_nonneg v]
-  let t := R / ‖v‖
-  have ht : 0 ≤ t := div_nonneg hR hpos.le
-  have ht1 : t ≤ 1 := (div_le_one hpos).mpr (le_of_lt (lt_of_not_ge hi))
-  have hmul : t * ‖v‖ = R := div_mul_cancel₀ R hpos.ne'
-  refine ⟨t, ht, ht1, ?_, ?_⟩
-  · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht, hmul]
-  · have heq : v - t • v = (1 - t) • v := by rw [sub_smul, one_smul]
-    rw [heq, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr ht1)]
-    nlinarith
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -45,7 +33,7 @@ private theorem normal_graph_truncation_witnesses
     let t : L := L.orthogonalProjectionOnto (q - o)
     have ht : ‖t‖ ≤ s := (L.norm_orthogonalProjectionOnto_apply_le (q - o)).trans
       (by simpa only [mem_closedBall, dist_eq_norm] using hq.2)
-    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := exists_radial_shortening_for_graph
+    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := DifferentialGeometry.Geometry.Metric.exists_radial_shortening
       (by linarith : 0 ≤ s - 2 * a) (by positivity : 0 ≤ 2 * a)
       (by linarith : ‖t‖ ≤ (s - 2 * a) + 2 * a)
     let v : L := c • t
@@ -62,14 +50,14 @@ private theorem normal_graph_truncation_witnesses
       change ‖orthogonalCoordinateSum L (v, g v)‖ ≤ ‖c • t‖ + a at hsum
       linarith
     refine ⟨o + orthogonalCoordinateSum L (v, g v), ⟨hgraph v hv, hwball⟩, ?_⟩
-    have hqt : dist q (o + (t : H)) ≤ d := by
+    have : dist q (o + (t : H)) ≤ d := by
       rw [dist_eq_norm]
       change ‖q - (o + L.starProjection (q - o))‖ ≤ d
       simpa only [sub_add_eq_sub_sub] using hnormal q hq
     have htv : dist (o + (t : H)) (o + (v : H)) ≤ 2 * a := by
       rw [dist_eq_norm, add_sub_add_left_eq_sub]
       exact hmove
-    have hvg : dist (o + (v : H))
+    have : dist (o + (v : H))
         (o + orthogonalCoordinateSum L (v, g v)) ≤ a := by
       rw [dist_eq_norm]
       have heq : (o + (v : H)) - (o + orthogonalCoordinateSum L (v, g v)) =
@@ -96,13 +84,13 @@ private theorem normal_graph_truncation_witnesses
       rw [hproj] at hh
       exact hh.trans (by simpa only [mem_closedBall, dist_eq_norm] using hw.2)
     have htheight := hheight t htnorm
-    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := exists_radial_shortening_for_graph
+    obtain ⟨c, _hc0, _hc1, hshort, hmove⟩ := DifferentialGeometry.Geometry.Metric.exists_radial_shortening
       (by linarith : 0 ≤ s - 3 * d) (by positivity : 0 ≤ 3 * d)
       (by linarith : ‖t‖ ≤ (s - 3 * d) + 3 * d)
     let v : L := c • t
     have hv : ‖v‖ ≤ s := by change ‖c • t‖ ≤ s; linarith
     obtain ⟨q, hq, hqclose⟩ := hcloud v hv
-    have hvcenter : dist (o + (v : H)) o ≤ s - 3 * d := by
+    have : dist (o + (v : H)) o ≤ s - 3 * d := by
       rw [dist_eq_norm, add_sub_cancel_left]
       exact hshort
     have hqball : q ∈ ball o s := by
@@ -111,7 +99,7 @@ private theorem normal_graph_truncation_witnesses
       change dist q o < s
       linarith
     refine ⟨q, ⟨hq, hqball⟩, ?_⟩
-    have hwt : dist w (o + (t : H)) ≤ a := by
+    have : dist w (o + (t : H)) ≤ a := by
       rw [ht, dist_eq_norm]
       have heq : (o + orthogonalCoordinateSum L (t, g t)) - (o + (t : H)) =
           (g t : H) := by

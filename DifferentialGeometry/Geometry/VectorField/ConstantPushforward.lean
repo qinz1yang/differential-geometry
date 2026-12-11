@@ -1,6 +1,10 @@
-import DifferentialGeometry.Bundle.VectorField.Pushforward
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
+
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -13,36 +17,36 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem contDiff_pushforward_const
     [FiniteDimensional ℝ E]
     (f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) (c : E) :
-    ContDiff ℝ ∞ (DifferentialGeometry.Diffeomorph.pushforward f (fun _ ↦ c)) := by
+    ContDiff ℝ ∞ (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward f (fun _ ↦ c)) := by
   have hc : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).tangent) ∞
       (fun z ↦ (⟨z, c⟩ : TangentBundle 𝓘(ℝ, E) E)) :=
     contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const
   exact contMDiff_vectorSpace_iff_contDiff.mp
-    (DifferentialGeometry.Diffeomorph.pushforward_contMDiff f hc)
+    (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_contMDiff f hc)
 
 theorem pushforward_const_ne_zero
     (f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) {c : E} (hc : c ≠ 0) (x : E) :
-    DifferentialGeometry.Diffeomorph.pushforward f (fun _ ↦ c) x ≠ 0 := by
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward f (fun _ ↦ c) x ≠ 0 := by
   intro hz
-  have hi := DifferentialGeometry.Diffeomorph.pushforward_image f (fun _ ↦ c) (f.symm x)
+  have hi := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image f (fun _ ↦ c) (f.symm x)
   rw [f.apply_symm_apply] at hi
   have he : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f (f.symm x) c = 0 := hi.symm.trans hz
-  have hback := DifferentialGeometry.Diffeomorph.mfderiv_symm_self f (f.symm x) c
+  have hback := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.mfderiv_symm_self f (f.symm x) c
   rw [he, map_zero] at hback
   exact hc hback.symm
 
 private theorem pushforward_modelSpace_apply
     (f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) (c x : E) :
-    DifferentialGeometry.Diffeomorph.pushforward f (fun _ ↦ c) x =
+    DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward f (fun _ ↦ c) x =
       fderiv ℝ f (f.symm x) c := by
-  have h := DifferentialGeometry.Diffeomorph.pushforward_image f (fun _ ↦ c) (f.symm x)
+  have h := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward_image f (fun _ ↦ c) (f.symm x)
   rw [f.apply_symm_apply, mfderiv_eq_fderiv] at h
   exact h
 
 set_option backward.isDefEq.respectTransparency false in
 theorem tsupport_pushforward_const_sub_subset
     (f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) (c : E) :
-    let W : E → E := DifferentialGeometry.Diffeomorph.pushforward f (fun _ ↦ c)
+    let W : E → E := DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward f (fun _ ↦ c)
     tsupport (fun x ↦ W x - c) ⊆
       tsupport (fun x ↦ f x - x) := by
   dsimp only
@@ -65,7 +69,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem hasDerivAt_pushforward_const_orbit
     (f : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) (c x : E) (t : ℝ) :
     HasDerivAt (fun t ↦ f (f.symm x + t • c))
-      (DifferentialGeometry.Diffeomorph.pushforward f (fun _ ↦ c)
+      (DifferentialGeometry.Geometry.Bundle.VectorField.Diffeomorph.pushforward f (fun _ ↦ c)
         (f (f.symm x + t • c)) : E) t := by
   have he := pushforward_modelSpace_apply f c (f (f.symm x + t • c))
   rw [f.symm_apply_apply] at he

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.HalfBandSeparation
-import DifferentialGeometry.Geometry.Neck.HalfBandVolume
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+module
+
+public import DifferentialGeometry.Geometry.Neck.HalfBandVolume
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.HalfBandSeparation
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreBall
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function TopologicalSpace Manifold MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff ENNReal Topology
@@ -38,7 +42,7 @@ theorem retained_core_add_negative_bands_volume_le
     let : SecondCountableTopology H := I.secondCountableTopology
     let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
     let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
     let : LocallyPathConnectedSpace M :=
       DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
     riemannianVolumeMeasure I U g (range (retainedCoreDomainMap f R U hRet)) +
@@ -50,7 +54,7 @@ theorem retained_core_add_negative_bands_volume_le
   let : SecondCountableTopology H := I.secondCountableTopology
   let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let : LocallyPathConnectedSpace M :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
   dsimp only
@@ -84,7 +88,7 @@ theorem retained_core_add_negative_bands_volume_le
   change μ C + _ ≤ μ (C ∪ ⋃ i, B i)
   rw [hadd]
   apply add_le_add_right
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   intro i
   exact (d i).negative_closed_band_volume_ge (hδ i)
 

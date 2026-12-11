@@ -1,15 +1,20 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.QuadraticControl
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.QuadraticControl
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 
@@ -138,12 +143,12 @@ theorem exists_pointed_full_ambient_quadratic_control
   rw [hchain, hw] at h
   exact h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end
 
 noncomputable section
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u uE uH
@@ -163,7 +168,7 @@ private theorem tendsto_pullback_inner_self
     Tendsto (fun k => (X.obj (subseq k)).metric.inner (Φ.map k x)
       (mfderiv I I (Φ.map k) x v) (mfderiv I I (Φ.map k) x v)) atTop
         (𝓝 (L.metric.inner x v v)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hv : 0 ≤ L.metric.inner x v v := by
     by_cases h : v = 0
     · simp only [h, map_zero, le_refl]
@@ -171,7 +176,7 @@ private theorem tendsto_pullback_inner_self
   rw [Metric.tendsto_atTop]
   intro epsilon hepsilon
   obtain ⟨N, hN⟩ :=
-    PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
+    DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
       C hreference {x} isCompact_singleton (epsilon / (L.metric.inner x v v + 1))
         (div_pos hepsilon (by linarith))
   refine ⟨N, fun n hn => ?_⟩
@@ -207,11 +212,11 @@ theorem MetricConvergenceData.tendsto_pullback_inner
             (mfderiv I I (Φ.map k) x w) (mfderiv I I (Φ.map k) x w)) / 2 =
           (X.obj (subseq k)).metric.inner (Φ.map k x)
             (mfderiv I I (Φ.map k) x v) (mfderiv I I (Φ.map k) x w) := by
-      rw [map_add, metric_add_self]
+      rw [map_add, DifferentialGeometry.Geometry.Metric.Convergence.metric_add_self]
       ring
     have heqlim : (L.metric.inner x (v + w) (v + w) -
         L.metric.inner x v v - L.metric.inner x w w) / 2 = L.metric.inner x v w := by
-      rw [metric_add_self]
+      rw [DifferentialGeometry.Geometry.Metric.Convergence.metric_add_self]
       ring
     simpa only [heq, heqlim] using h
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

@@ -1,7 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 -- Modified 2026-08-20: made a regularized-energy factor rearrangement explicit
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.RegularizedWitnesses
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.RegularizedWitnesses
+
+@[expose] public section
 
 /-!
 # Moser Regularized Energy
@@ -827,7 +833,6 @@ private theorem moserExactReg_energyPrep
         Integrable (fun x => 2 * (Aρ.1.Λ * boundTerm x) + (1 / 2 : ℝ) * leftTerm x) μ := by
       convert (hbound_int.const_mul (2 * Aρ.1.Λ)).add
         (hleft_int.const_mul (1 / 2 : ℝ)) using 1
-      try rfl
       ring_nf
       funext x
       rfl

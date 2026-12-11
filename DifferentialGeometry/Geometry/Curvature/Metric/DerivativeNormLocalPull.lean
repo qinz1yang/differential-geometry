@@ -1,19 +1,19 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
 
-/-!
-# Curvature derivative norms under a (not necessarily injective) local isometry (lane BDRY-INST)
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
 
-`curvatureDerivativeNorm_of_injective_local_isometry` needs a global injectivity. A local
-diffeomorphism is injective on the source of each of its local charts; restricting the pulled
-back metric to that open source gives the same norm at every point:
-
-`curvatureDerivativeNorm (localPullMetric g f hf) k x = curvatureDerivativeNorm g k (f x)`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -35,19 +35,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
-/-- The curvature derivative norms of a locally pulled back metric are those of the target at
-the image point (any local diffeomorphism; no injectivity). -/
-theorem curvatureDerivativeNorm_localPullMetric_INST
+theorem curvatureDerivativeNorm_localPullMetric
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
     (k : ℕ) (x : M) :
     curvatureDerivativeNorm (localPullMetric g f hf) k x = curvatureDerivativeNorm g k (f x) := by
   obtain ⟨Φ, hxΦ, hfΦ⟩ := hf x
   let U : TopologicalSpace.Opens M := ⟨Φ.source, Φ.open_source⟩
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   have hfU : IsLocalDiffeomorph I J ∞ (f ∘ (Subtype.val : U → M)) :=
     isLocalDiffeomorph_comp hf (isLocalDiffeomorph_subtype_val U)
   have hinj : Function.Injective (f ∘ (Subtype.val : U → M)) := by

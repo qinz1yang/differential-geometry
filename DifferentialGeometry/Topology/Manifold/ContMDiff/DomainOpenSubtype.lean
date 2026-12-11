@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold TopologicalSpace
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Manifold
-
 
 theorem contMDiffOn_of_contMDiff_open_restrict
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

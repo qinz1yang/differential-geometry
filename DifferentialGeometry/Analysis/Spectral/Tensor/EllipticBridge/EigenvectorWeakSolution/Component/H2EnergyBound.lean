@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.QuantitativeH2Estimate
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.GradientEnergyBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.LpEnergyBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.ArbitraryOrderChartSobolev
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.LpEnergyBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.TensorNonSmoothDiffQuotQuant
+
+@[expose] public section
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -12,10 +14,10 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -23,88 +25,15 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private theorem wkpNorm_le_of_memWkp_precompact_uniform
-    {d : ℕ} [NeZero d] {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ⊤)
-    {Ω Ω' K : Set (EuclideanSpace ℝ (Fin d))}
-    (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
-    (hK_compact : IsCompact K) (hKΩ' : K ⊆ Ω')
-    (hΩ'_cl : closure Ω' ⊆ Ω) :
-    ∃ K_prom : ℝ, 0 < K_prom ∧
-      ∀ u : EuclideanSpace ℝ (Fin d) → ℝ,
-        u =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω \ K)] 0 →
-        MemWkp (d := d) k p u Ω' →
-        iteratedWeakSobolevNorm (d := d) k p u Ω ≤
-          ENNReal.ofReal K_prom * iteratedWeakSobolevNorm (d := d) k p u Ω' := by
-  classical
-  have hΩ'Ω : Ω' ⊆ Ω := subset_closure.trans hΩ'_cl
-  obtain ⟨δ, χ, hδ_pos, _hδ_sub, hχ_smooth, hχ_compact, _hχ_range,
-      hχ_one, hχ_support⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
-      (d := d) hK_compact hΩ'_open hKΩ'
-  set N : Set (EuclideanSpace ℝ (Fin d)) := Metric.cthickening δ K with hN_def
-  have hN_closed : IsClosed N := Metric.isClosed_cthickening
-  have hN_meas : MeasurableSet N := hN_closed.measurableSet
-  have hK_sub_N : K ⊆ N := Metric.self_subset_cthickening K
-  obtain ⟨Cχ, hCχ_nn, hCχ_bound⟩ :=
-    exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
-      (d := d) hχ_smooth hχ_compact k
-  obtain ⟨K_prom, hK_prom_pos, hK_prom_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le
-      (d := d) k hp hp_top hΩ'_open hχ_smooth hCχ_nn
-      (fun j hj x hx => hCχ_bound x j hj)
-  refine ⟨K_prom, hK_prom_pos, fun u hu_ae_zero hu_precompact => ?_⟩
-  set v : EuclideanSpace ℝ (Fin d) → ℝ := fun x => χ x * u x with hv_def
-  have hv_memWkp_Ω' : MemWkp (d := d) k p v Ω' :=
-    MemWkp.smul_smooth_bounded (d := d) k hp hΩ'_open hχ_smooth
-      (fun j _hj x _hx => hCχ_bound x j _hj) hu_precompact
-  have hv_tsupp : tsupport v ⊆ Ω' :=
-    (tsupport_smul_subset_left χ u).trans hχ_support
-  have hv_compact : HasCompactSupport v := hχ_compact.mul_right
-  have hv_ae_eq_u : v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict Ω] u := by
-    have h_split : Ω = (Ω ∩ N) ∪ (Ω \ N) := by rw [Set.inter_union_sdiff]
-    have h_on_inter :
-        v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω ∩ N)] u := by
-      refine (ae_restrict_iff' (hΩ_open.measurableSet.inter hN_meas)).mpr ?_
-      refine Filter.Eventually.of_forall fun x hx => ?_
-      simp only [hv_def, hχ_one x hx.2, one_mul]
-    have h_on_diff :
-        v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω \ N)] u := by
-      have h_sub : Ω \ N ⊆ Ω \ K := Set.sdiff_subset_sdiff_right hK_sub_N
-      have hu_zero_diff :
-          u =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict (Ω \ N)] 0 :=
-        hu_ae_zero.filter_mono
-          (ae_mono (Measure.restrict_mono_set volume h_sub))
-      filter_upwards [hu_zero_diff] with x hx
-      simp only [hv_def, hx, Pi.zero_apply, mul_zero]
-    have h_union :
-        v =ᵐ[(volume : Measure (EuclideanSpace ℝ (Fin d))).restrict
-            ((Ω ∩ N) ∪ (Ω \ N))] u := by
-      rw [Filter.EventuallyEq, ae_restrict_union_eq]
-      exact ⟨h_on_inter, h_on_diff⟩
-    rwa [← h_split] at h_union
-  calc
-    iteratedWeakSobolevNorm (d := d) k p u Ω
-        = iteratedWeakSobolevNorm (d := d) k p v Ω :=
-          (wkpNorm_congr_ae (d := d) hp hΩ_open hv_ae_eq_u).symm
-    _ = iteratedWeakSobolevNorm (d := d) k p v Ω' :=
-          wkpNorm_extend_zero (d := d) hp hΩ'_open hΩ_open hΩ'Ω
-            hv_memWkp_Ω' hv_tsupp hv_compact
-    _ ≤ ENNReal.ofReal K_prom * iteratedWeakSobolevNorm (d := d) k p u Ω' :=
-          hK_prom_bound hu_precompact
 
 private lemma sqrt_energy_le_of_atoms_le
     {n : ℕ} {T : ℝ} (hT : 0 ≤ T) {a : Fin n → ℝ} {a_u a_f : ℝ}
@@ -114,13 +43,13 @@ private lemma sqrt_energy_le_of_atoms_le
   classical
   have h_sq : ∀ l, (a l) ^ 2 ≤ T ^ 2 := fun l => by
     have := abs_le.mp (ha l)
-    nlinarith [this.1, this.2, hT]
+    nlinarith only [this.1, this.2, hT]
   have h_sq_u : a_u ^ 2 ≤ T ^ 2 := by
     have := abs_le.mp ha_u
-    nlinarith [this.1, this.2, hT]
+    nlinarith only [this.1, this.2, hT]
   have h_sq_f : a_f ^ 2 ≤ T ^ 2 := by
     have := abs_le.mp ha_f
-    nlinarith [this.1, this.2, hT]
+    nlinarith only [this.1, this.2, hT]
   have h_sum_le : (∑ l : Fin n, (a l) ^ 2) ≤ (n : ℝ) * T ^ 2 := by
     calc (∑ l : Fin n, (a l) ^ 2) ≤ ∑ _l : Fin n, T ^ 2 :=
           Finset.sum_le_sum (fun l _ => h_sq l)
@@ -128,11 +57,11 @@ private lemma sqrt_energy_le_of_atoms_le
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have h_energy_le :
       (∑ l : Fin n, (a l) ^ 2) + a_u ^ 2 + a_f ^ 2 ≤ ((n : ℝ) + 2) * T ^ 2 := by
-    nlinarith [h_sum_le, h_sq_u, h_sq_f]
+    nlinarith only [h_sum_le, h_sq_u, h_sq_f]
   calc Real.sqrt ((∑ l : Fin n, (a l) ^ 2) + a_u ^ 2 + a_f ^ 2)
       ≤ Real.sqrt (((n : ℝ) + 2) * T ^ 2) := Real.sqrt_le_sqrt h_energy_le
     _ = Real.sqrt ((n : ℝ) + 2) * Real.sqrt (T ^ 2) := by
-        rw [Real.sqrt_mul (by positivity)]
+        rw [Real.sqrt_mul (add_nonneg (Nat.cast_nonneg n) (by norm_num))]
     _ = Real.sqrt ((n : ℝ) + 2) * T := by rw [Real.sqrt_sq hT]
 
 private theorem chosenWeakPartial_ae_eq_of_memLp
@@ -162,10 +91,9 @@ private theorem memWkp_two_two_of_weakPartials
     (hf : ∀ i, DeGiorgi.MemW1p 2 (f i) Ω)
     (hpartial : ∀ i, DeGiorgi.HasWeakPartialDeriv i (f i) u Ω) :
     MemWkp (d := d) 2 2 u Ω := by
-  refine ⟨hu, fun i => ?_⟩
-  have hae := chosenWeakPartial_ae_eq_of_memLp hΩ hu (hf i).1 (hpartial i)
-  rw [MemWkp.one_iff_memW1p]
-  exact (MemW1p_congr_ae hΩ hae.symm).mp (hf i)
+  have h := MemWkp.of_forall_hasWeakPartialDeriv (d := d) (k := 1) (p := 2)
+    (by norm_num) hΩ hu (fun i => (MemWkp.one_iff_memW1p).mpr (hf i)) hpartial
+  simpa using h
 
 private lemma ennreal_nested_nsmul_collapse
     (n : ℕ) {T : ℝ} (hT : 0 ≤ T) :
@@ -185,17 +113,17 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
             (d := Module.finrank ℝ E) 2 2
-            (eigenvectorTensorChartBilinearData (I := I) (M := M)
+            (VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
               g r s i α P₀).uChart
             (chartTargetEuclid (I := I) (M := M) α)
           ≤ ENNReal.ofReal (C * (i.fst.val)⁻¹) *
             ENNReal.ofReal
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
+              ‖Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
   classical
@@ -210,14 +138,14 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     hK_compact.exists_cthickening_subset_open h_chart_open hK_in
   set Ω'' : Set EuclN := Metric.thickening (R_α / 2) K with hΩ''_def
   have hΩ''_open : IsOpen Ω'' := Metric.isOpen_thickening
-  have h_half_pos : 0 < R_α / 2 := by positivity
+  have h_half_pos : 0 < R_α / 2 := div_pos hR_α_pos (by norm_num)
   have hK_in_Ω'' : K ⊆ Ω'' := Metric.self_subset_thickening h_half_pos K
   have h_closureΩ''_sub : closure Ω'' ⊆ Metric.cthickening (R_α / 2) K :=
     closure_minimal (Metric.thickening_subset_cthickening _ _)
       Metric.isClosed_cthickening
   have h_cthick_half_in_chart : Metric.cthickening (R_α / 2) K ⊆
       chartTargetEuclid (I := I) (M := M) α := by
-    have hle : (R_α / 2) ≤ R_α := by linarith
+    have hle : (R_α / 2) ≤ R_α := by linarith only [hR_α_pos]
     exact (Metric.cthickening_mono hle K).trans hR_α_subset
   have h_closureΩ''_in_chart :
       closure Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -227,7 +155,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   have hΩ''_in_chart : Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α :=
     fun y hy => h_closureΩ''_in_chart (subset_closure hy)
   set R₀ : ℝ := R_α / 4 with hR₀_def
-  have hR₀_pos : 0 < R₀ := by positivity
+  have hR₀_pos : 0 < R₀ := div_pos hR_α_pos (by norm_num)
   have h_room : Metric.cthickening R₀ (closure Ω'') ⊆
       chartTargetEuclid (I := I) (M := M) α := by
     have h1 : Metric.cthickening R₀ (closure Ω'') ⊆
@@ -235,16 +163,16 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       Metric.cthickening_subset_of_subset _ h_closureΩ''_sub
     have h2 : Metric.cthickening R₀ (Metric.cthickening (R_α / 2) K) ⊆
         Metric.cthickening (R₀ + R_α / 2) K := by
-      apply Metric.cthickening_cthickening_subset
-      · positivity
-      · positivity
+      exact Metric.cthickening_cthickening_subset hR₀_pos.le h_half_pos.le K
     have h3 : Metric.cthickening (R₀ + R_α / 2) K ⊆
         Metric.cthickening R_α K := by
-      have hle : R₀ + R_α / 2 ≤ R_α := by rw [hR₀_def]; linarith
+      have hle : R₀ + R_α / 2 ≤ R_α := by
+        rw [hR₀_def]
+        linarith only [hR_α_pos]
       exact Metric.cthickening_mono hle K
     exact ((h1.trans h2).trans h3).trans hR_α_subset
   set ε : ℝ := R₀ / 16 with hε_def
-  have hε_pos : 0 < ε := by positivity
+  have hε_pos : 0 < ε := div_pos hR₀_pos (by norm_num)
   set Ω' : Set EuclN := Metric.thickening (8 * ε) (closure Ω'') with hΩ'_def
   have hΩ'_open : IsOpen Ω' := Metric.isOpen_thickening
   have h_closureΩ'_sub : closure Ω' ⊆ Metric.cthickening (8 * ε) (closure Ω'') :=
@@ -253,7 +181,9 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   have h_cthick_eight_ε_in_chart :
       Metric.cthickening (8 * ε) (closure Ω'') ⊆
         chartTargetEuclid (I := I) (M := M) α := by
-    have hle : (8 * ε) ≤ R₀ := by rw [hε_def]; linarith
+    have hle : (8 * ε) ≤ R₀ := by
+      rw [hε_def]
+      linarith only [hR₀_pos]
     exact (Metric.cthickening_mono hle (closure Ω'')).trans h_room
   have h_closureΩ'_in_chart :
       closure Ω' ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -263,7 +193,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       h_closureΩ'_sub
   have h_closureΩ''_sub_Ω' : closure Ω'' ⊆ Ω' := by
     rw [hΩ'_def]
-    exact Metric.self_subset_thickening (by positivity) (closure Ω'')
+    exact Metric.self_subset_thickening (mul_pos (by norm_num) hε_pos) (closure Ω'')
   have hΩ''_sub_closureΩ' : Ω'' ⊆ closure Ω' :=
     fun y hy => subset_closure (h_closureΩ''_sub_Ω' (subset_closure hy))
   set K_η : Set EuclN := Metric.cthickening (3 * ε) (closure Ω'') with hK_η_def
@@ -271,14 +201,16 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   set Ω_η : Set EuclN := Metric.thickening (5 * ε) (closure Ω'') with hΩ_η_def
   have hΩ_η_open : IsOpen Ω_η := Metric.isOpen_thickening
   have hK_η_in_Ω_η : K_η ⊆ Ω_η :=
-    Metric.cthickening_subset_thickening' (by positivity) (by linarith)
+    Metric.cthickening_subset_thickening'
+      (show (0 : ℝ) < 5 * ε from mul_pos (by norm_num) hε_pos)
+      (show 3 * ε < 5 * ε from by linarith only [hε_pos])
       (closure Ω'')
   obtain ⟨_δ_η, η, _hδ_η_pos, _hδ_η_sub_Ωη, hη_smooth, hη_support, hη_range,
       hη_one_on_cthick_K_η, hη_tsupp_in_Ω_η⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
       (d := Module.finrank ℝ E) hK_η_compact hΩ_η_open hK_η_in_Ω_η
   obtain ⟨N, hN_pos, h_fderiv_eta⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.exists_grad_bound_of_compactSupport_smooth
+    DifferentialGeometry.Analysis.Sobolev.Approximation.Density.exists_grad_bound_of_compactSupport_smooth
       hη_smooth hη_support
   have hN_nn : 0 ≤ N := hN_pos.le
   have hη_one_on_K_η : ∀ x ∈ K_η, η x = 1 := fun x hx =>
@@ -294,7 +226,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     intro y hy
     refine Metric.mem_thickening_iff_infEDist_lt.mpr ?_
     have h := Metric.mem_thickening_iff_infEDist_lt.mp hy
-    exact lt_of_lt_of_le h (ENNReal.ofReal_le_ofReal (by linarith))
+    exact lt_of_lt_of_le h (ENNReal.ofReal_le_ofReal (by linarith only [hε_pos]))
   have hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ ε →
       Metric.cthickening |h| (tsupport η) ⊆ Ω' := by
     intro h hh
@@ -317,21 +249,24 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       have h2 :
           Metric.cthickening |h| (Metric.cthickening (5 * ε) (closure Ω'')) ⊆
             Metric.cthickening (|h| + 5 * ε) (closure Ω'') :=
-        Metric.cthickening_cthickening_subset h_abs_pos.le (by positivity)
+        Metric.cthickening_cthickening_subset h_abs_pos.le
+          (mul_nonneg (by norm_num) hε_pos.le)
           (closure Ω'')
-      have h_le : |h| + 5 * ε < 8 * ε := by nlinarith [hε_pos]
+      have h_le : |h| + 5 * ε < 8 * ε := by linarith only [hh, hε_pos]
       have h3 : Metric.cthickening (|h| + 5 * ε) (closure Ω'') ⊆ Ω' := by
         rw [hΩ'_def]
-        exact Metric.cthickening_subset_thickening' (by linarith) h_le
+        exact Metric.cthickening_subset_thickening'
+          (show (0 : ℝ) < 8 * ε from mul_pos (by norm_num) hε_pos) h_le
           (closure Ω'')
       exact (h1.trans h2).trans h3
   have h_room_ε : Metric.cthickening ε (closure Ω'') ⊆
       chartTargetEuclid (I := I) (M := M) α :=
-    (Metric.cthickening_mono (by rw [hε_def]; linarith) (closure Ω'')).trans
+    (Metric.cthickening_mono (by rw [hε_def]; linarith only [hR₀_pos])
+      (closure Ω'')).trans
       h_room
   obtain ⟨C_geom, hC_geom_nn, hC_geom⟩ :=
     tensor_h2_chart_local_of_data_quantitative (I := I) (M := M) (g := g)
-      (α := α) (r := r) (s := s) (P₀ := P₀)
+      (α := α)
       hη_smooth hη_support hη_range hN_nn h_fderiv_eta hΩ'_open
       h_closureΩ'_in_chart hΩ'_compact_closure hη_in_Ω' hε_pos hh_support_in_Ω'
       hη_one_on_Ω'' hΩ''_open hΩ''_compact_closure h_room_ε
@@ -357,15 +292,15 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
         (Finset.mem_univ i')
     exact h_inner.trans h_outer
   choose Cwp hCwp_nn hCwp_bd using fun k : Fin (Module.finrank ℝ E) =>
-    eigenvectorChartWeakPartial_eLpNorm_le (I := I) (M := M)
+    EnergyBound.eigenvectorChartWeakPartial_eLpNorm_le (I := I) (M := M)
       g r s α P₀ k
   obtain ⟨Cf, hCf_nn, hCf_bd⟩ :=
-    eigenvectorChartRHS_eLpNorm_le_energy (I := I) (M := M)
+    RightHandSide.Chart.eigenvectorChartRHS_eLpNorm_le_energy (I := I) (M := M)
       g r s α P₀
   obtain ⟨Ccomp, hCcomp_nn, hCcomp_bd⟩ :=
-    eLpNorm_tensorL2ChartComponent_le_uniform (I := I) (M := M) g r s α P₀
+    RightHandSide.Chart.eLpNorm_tensorL2ChartComponent_le_uniform (I := I) (M := M) g r s α P₀
   obtain ⟨c_dom, _hc_dom_pos, h_dom_le⟩ :=
-    volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
+    Elliptic.Regularity.ChartBilinear.volume_restrict_compact_le_chartPulledWeightedMeasure (I := I) (M := M)
       (g := g) α hΩ'_compact_closure
       hΩ'_compact_closure.isClosed.measurableSet h_closureΩ'_in_chart
   set c_d : ℝ := ((ENNReal.ofReal c_dom) ^ ((1 / 2 : ℝ≥0∞).toReal)).toReal
@@ -392,9 +327,9 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       ← ENNReal.ofReal_toReal hc_d_enn_ne_top, ← hc_d_def] at h_mono
     exact h_mono
   obtain ⟨K_prom, hK_prom_pos, hK_prom_bd⟩ :=
-    wkpNorm_le_of_memWkp_precompact_uniform
+    wkpNorm_le_of_memWkp_precompact_of_ae_zero_off_compact_uniform
       (d := Module.finrank ℝ E) (k := 2) (p := 2)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
+      (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       h_chart_open hΩ''_open hK_compact hK_in_Ω'' h_closureΩ''_in_chart
   set Catom : ℝ :=
     Ccomp + Cf + ∑ k : Fin (Module.finrank ℝ E), Cwp k with hCatom_def
@@ -402,25 +337,26 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     rw [hCatom_def]
     have h_sum : 0 ≤ ∑ k : Fin (Module.finrank ℝ E), Cwp k :=
       Finset.sum_nonneg (fun k _ => hCwp_nn k)
-    positivity
+    exact add_nonneg (add_nonneg hCcomp_nn hCf_nn) h_sum
   have hCcomp_le : Ccomp ≤ Catom := by
     rw [hCatom_def]
     have h_sum : 0 ≤ ∑ k : Fin (Module.finrank ℝ E), Cwp k :=
       Finset.sum_nonneg (fun k _ => hCwp_nn k)
-    linarith
+    exact (le_add_of_nonneg_right hCf_nn).trans (le_add_of_nonneg_right h_sum)
   have hCf_le : Cf ≤ Catom := by
     rw [hCatom_def]
     have h_sum : 0 ≤ ∑ k : Fin (Module.finrank ℝ E), Cwp k :=
       Finset.sum_nonneg (fun k _ => hCwp_nn k)
-    linarith
+    exact (le_add_of_nonneg_left hCcomp_nn).trans (le_add_of_nonneg_right h_sum)
   have hCwp_le : ∀ k, Cwp k ≤ Catom := by
     intro k
     rw [hCatom_def]
     have h_single : Cwp k ≤ ∑ k' : Fin (Module.finrank ℝ E), Cwp k' :=
       Finset.single_le_sum (fun k' _ => hCwp_nn k') (Finset.mem_univ k)
-    linarith
+    exact h_single.trans (le_add_of_nonneg_left (add_nonneg hCcomp_nn hCf_nn))
   set Cdat : ℝ := (1 + c_d) * Catom with hCdat_def
-  have hCdat_nn : 0 ≤ Cdat := by rw [hCdat_def]; positivity
+  have hCdat_nn : 0 ≤ Cdat :=
+    mul_nonneg (add_nonneg zero_le_one hc_d_nn) hCatom_nn
   have hCatom_le_Cdat : Catom ≤ Cdat := by
     rw [hCdat_def, add_mul, one_mul]
     exact le_add_of_nonneg_right (mul_nonneg hc_d_nn hCatom_nn)
@@ -446,34 +382,34 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     rw [hC_def]
     exact add_nonneg (mul_nonneg hK_prom_pos.le hCint_nn) zero_le_one
   refine ⟨C, hC_nn, fun i => ?_⟩
-  set D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
-    eigenvectorTensorChartBilinearData (I := I) (M := M)
+  set D : VariationalIdentity.TensorChartBilinearH1ComplData (I := I) (M := M) g α :=
+    VariationalIdentity.eigenvectorTensorChartBilinearData (I := I) (M := M)
       g r s i α P₀
     with hD_def
   set vec :=
-    tensorResolventEigenbasisVec (I := I) (M := M)
+    Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i
     with hvec_def
   have hD_f_chart : D.fChart =
-      eigenvectorChartRHS (I := I) (M := M) g r s i α P₀ := rfl
+      RightHandSide.Chart.eigenvectorChartRHS (I := I) (M := M) g r s i α P₀ := rfl
   have hD_weak_partial : ∀ k, D.weakPartial k =
-      eigenvectorChartWeakPartial (I := I) (M := M)
+      ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
         g r s i α P₀ k :=
     fun _ => rfl
   have hD_u_chart : D.uChart =
-      ((tensorL2ChartComponent (I := I) (M := M) g r s vec α P₀ :
+      ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s vec α P₀ :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) := rfl
   set φnorm : ℝ := ‖vec‖ with hφnorm_def
   have hφnorm_nn : 0 ≤ φnorm := norm_nonneg _
   have hφnorm_eq_one : φnorm = 1 := by
     rw [hφnorm_def, hvec_def]
-    exact (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
+    exact (Spectrum.tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
       (g := g) (r := r) (s := s)
       (tensorResolventL2_isCompactOperator (I := I) (M := M)
         g r s)).norm_eq_one i
   have hμ_Ioc : 0 < i.fst.val ∧ i.fst.val ≤ 1 :=
-    tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec_mem (I := I) (M := M)
+    Spectrum.tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
+      (Spectrum.tensorResolventEigenbasisVec_mem (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
           g r s) i)
       (by
@@ -484,26 +420,28 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   obtain ⟨hμ_pos, hμ_le_one⟩ := hμ_Ioc
   have hμinv_pos : 0 < (i.fst.val)⁻¹ := inv_pos.mpr hμ_pos
   have h_one_le_μinv : (1 : ℝ) ≤ (i.fst.val)⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hμ_pos]; simpa using hμ_le_one
+    rw [le_inv_comm₀ (by norm_num) hμ_pos]
+    simpa only [inv_one] using hμ_le_one
   have h_sqrt_μinv_le : Real.sqrt ((i.fst.val)⁻¹) ≤ (i.fst.val)⁻¹ := by
     have h := Real.sqrt_le_sqrt
       (show (i.fst.val)⁻¹ ≤ (i.fst.val)⁻¹ * (i.fst.val)⁻¹ from by
         calc
-          (i.fst.val)⁻¹ = (i.fst.val)⁻¹ * 1 := by ring
+          (i.fst.val)⁻¹ = (i.fst.val)⁻¹ * 1 := (mul_one _).symm
           _ ≤ (i.fst.val)⁻¹ * (i.fst.val)⁻¹ :=
             mul_le_mul_of_nonneg_left h_one_le_μinv hμinv_pos.le)
     calc Real.sqrt ((i.fst.val)⁻¹)
         ≤ Real.sqrt ((i.fst.val)⁻¹ * (i.fst.val)⁻¹) := h
       _ = (i.fst.val)⁻¹ := by
           rw [show (i.fst.val)⁻¹ * (i.fst.val)⁻¹ = ((i.fst.val)⁻¹) ^ 2 from by
-            ring, Real.sqrt_sq hμinv_pos.le]
+            exact (pow_two _).symm, Real.sqrt_sq hμinv_pos.le]
   have h_restrict_mono :
       (volume : Measure EuclN).restrict (closure Ω') ≤
         (volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α) :=
     Measure.restrict_mono h_closureΩ'_in_chart (le_refl (volume : Measure EuclN))
   set T_atom : ℝ := Cdat * (i.fst.val)⁻¹ * φnorm with hT_atom_def
-  have hT_atom_nn : 0 ≤ T_atom := by rw [hT_atom_def]; positivity
+  have hT_atom_nn : 0 ≤ T_atom :=
+    mul_nonneg (mul_nonneg hCdat_nn hμinv_pos.le) hφnorm_nn
   have h_wp_toReal_le : ∀ l : Fin (Module.finrank ℝ E),
       (eLpNorm (D.weakPartial l) 2
           ((volume : Measure EuclN).restrict (closure Ω'))).toReal ≤ T_atom := by
@@ -601,7 +539,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
           exact (mul_le_mul_of_nonneg_left hCf_le hc_d_nn).trans
             (le_add_of_nonneg_left hCatom_nn)
         calc c_d * (Cf * (i.fst.val)⁻¹)
-            = (c_d * Cf) * (i.fst.val)⁻¹ := by ring
+            = (c_d * Cf) * (i.fst.val)⁻¹ := (mul_assoc _ _ _).symm
           _ ≤ Cdat * (i.fst.val)⁻¹ :=
               mul_le_mul_of_nonneg_right hcCf hμinv_pos.le
       exact mul_le_mul_of_nonneg_right hstep hφnorm_nn
@@ -633,7 +571,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
         (eLpNorm (D.weakPartial l) 2
           ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2 :=
       Finset.sum_nonneg (fun l _ => sq_nonneg _)
-    positivity
+    exact add_nonneg (add_nonneg h1 (sq_nonneg _)) (sq_nonneg _)
   have h_gik_bound : ∀ i' k' : Fin (Module.finrank ℝ E),
       ∃ g_ik : EuclN → ℝ,
         MemLp g_ik 2 ((volume : Measure EuclN).restrict Ω'') ∧
@@ -659,8 +597,8 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     refine hg_norm.trans ?_
     exact ENNReal.ofReal_le_ofReal (by rw [← hDATA_def]; exact h_real_le)
   obtain ⟨h_uChart_memW1p, h_wp_memW1p⟩ :=
-    tensorChartBilinear_chartComponent_and_weakPartials_memW1p
-      (g := g) (r := r) (s := s) (α := α) (P₀ := P₀) D
+    IteratedRegularity.tensorChartBilinear_chartComponent_and_weakPartials_memW1p
+      (g := g) (α := α) D
       hΩ''_open hΩ''_compact_closure hR₀_pos h_room
   have h_uChart_memWkp_two_Ω'' :
       MemWkp (d := Module.finrank ℝ E) 2 2 D.uChart Ω'' := by
@@ -752,7 +690,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       rw [hCbig_def]
       have h_rearrange :
           C_geom_max * (Real.sqrt ((n : ℝ) + 2) * T_atom) =
-            (C_geom_max * Real.sqrt ((n : ℝ) + 2)) * T_atom := by ring
+            (C_geom_max * Real.sqrt ((n : ℝ) + 2)) * T_atom := (mul_assoc _ _ _).symm
       rw [h_rearrange]
       exact mul_le_mul_of_nonneg_right
         (le_add_of_nonneg_right zero_le_one) hT_atom_nn
@@ -775,7 +713,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
         _ = ENNReal.ofReal (Cint * (i.fst.val)⁻¹ * φnorm) := by
           congr 1
           rw [hCint_def, hT_atom_def, ← hn_def]
-          ring
+          simp only [mul_assoc]
     rw [h_collapse]
   have h_ae_zero :
       D.uChart =ᵐ[(volume : Measure EuclN).restrict
@@ -786,7 +724,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
         y ∉ chartPouKernel (I := I) (M := M) α →
           D.uChart y = 0 := by
       rw [hD_u_chart]
-      exact tensorL2ChartComponent_ae_zero_off_chartPouKernel
+      exact EnergyBound.tensorL2ChartComponent_ae_zero_off_chartPouKernel
         (I := I) (M := M) g r s vec α P₀
     have hV_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α \
         chartPouKernel (I := I) (M := M) α) :=
@@ -817,14 +755,14 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
             (d := Module.finrank ℝ E) 2 2 D.uChart Ω'' := h_global
     _ ≤ ENNReal.ofReal K_prom *
           ENNReal.ofReal (Cint * (i.fst.val)⁻¹ * φnorm) :=
-        mul_le_mul_of_nonneg_left h_interior_bound (by positivity)
+        mul_le_mul_of_nonneg_left h_interior_bound zero_le
     _ = ENNReal.ofReal (K_prom * (Cint * (i.fst.val)⁻¹ * φnorm)) := by
         rw [← ENNReal.ofReal_mul hK_prom_pos.le]
     _ ≤ ENNReal.ofReal (C * (i.fst.val)⁻¹ * φnorm) := by
         refine ENNReal.ofReal_le_ofReal ?_
         rw [hC_def]
         have h_expand : K_prom * (Cint * (i.fst.val)⁻¹ * φnorm) =
-            (K_prom * Cint) * (i.fst.val)⁻¹ * φnorm := by ring
+            (K_prom * Cint) * (i.fst.val)⁻¹ * φnorm := by simp only [mul_assoc]
         rw [h_expand]
         have h_le : (K_prom * Cint) ≤ K_prom * Cint + 1 :=
           le_add_of_nonneg_right zero_le_one
@@ -833,9 +771,9 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     _ = ENNReal.ofReal (C * (i.fst.val)⁻¹) * ENNReal.ofReal φnorm := by
         rw [← ENNReal.ofReal_mul (mul_nonneg hC_nn hμinv_pos.le)]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component
 
 end

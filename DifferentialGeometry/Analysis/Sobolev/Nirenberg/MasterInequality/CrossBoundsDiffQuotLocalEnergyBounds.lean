@@ -1,17 +1,16 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.NirenbergSubstitution
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCoercivity
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 
 variable {d : ℕ} [NeZero d]
 
@@ -20,7 +19,7 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 omit [NeZero d] in
 private theorem lintegral_sq_diffQuot_le_local
     {v : E → ℝ} (hv : ContDiff ℝ 1 v) (k : Fin d) {h : ℝ} (hh : h ≠ 0)
-    {K : Set E} (_hK : MeasurableSet K) :
+    (K : Set E) :
     ∫⁻ x in K, (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 ∂(volume : Measure E) ≤
       ∫⁻ y in Metric.cthickening |h| K,
         (‖(fderiv ℝ v y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2
@@ -33,7 +32,7 @@ private theorem lintegral_sq_diffQuot_le_local
     hfd_cont.clm_apply continuous_const
   have hH_meas : Measurable H := by
     rw [hH_def]
-    exact h_partial_cont.measurable.enorm.pow_const 2
+    exact h_partial_cont.measurable.eNorm.pow_const 2
   have hPair_meas :
       Measurable (fun p : E × ℝ => H (p.1 + (p.2 * h) • e)) := by
     have h1 : Measurable (fun p : E × ℝ => p.1) := measurable_fst
@@ -53,7 +52,7 @@ private theorem lintegral_sq_diffQuot_le_local
     have hLHS_eq :
         (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 =
           ENNReal.ofReal ((diffQuot k h v x) ^ 2) := by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     have hgamma_cont : Continuous (fun s : ℝ => x + (s * h) • e) :=
       continuous_const.add
@@ -76,7 +75,7 @@ private theorem lintegral_sq_diffQuot_le_local
       filter_upwards with s
       change ENNReal.ofReal (((fderiv ℝ v (x + (s * h) • e)) e) ^ 2) =
         (‖(fderiv ℝ v (x + (s * h) • e)) e‖ₑ : ℝ≥0∞) ^ 2
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
+      rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     rw [hLHS_eq, ← hConvert]
     exact ENNReal.ofReal_le_ofReal hreal
@@ -154,7 +153,7 @@ private theorem lintegral_sq_diffQuot_le_local
 omit [NeZero d] in
 theorem integral_sq_diffQuot_le_local
     {v : E → ℝ} (hv : ContDiff ℝ 1 v) (k : Fin d) {h : ℝ} (hh : h ≠ 0)
-    {K : Set E} (hK : MeasurableSet K)
+    {K : Set E}
     (h_thick_int : Integrable
       (fun y : E => ((fderiv ℝ v y) (EuclideanSpace.single k 1)) ^ 2)
       ((volume : Measure E).restrict (Metric.cthickening |h| K))) :
@@ -167,19 +166,19 @@ theorem integral_sq_diffQuot_le_local
     with hfR_def
   have hLHS_nonneg : ∀ x : E, 0 ≤ fL x := fun _ => sq_nonneg _
   have hRHS_nonneg : ∀ y : E, 0 ≤ fR y := fun _ => sq_nonneg _
-  have h_lintegral := lintegral_sq_diffQuot_le_local (d := d) hv k hh hK
+  have h_lintegral := lintegral_sq_diffQuot_le_local (d := d) hv k hh K
   have h_norm_LHS : ∀ x : E,
       (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (fL x) := by
     intro x
     change (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal ((diffQuot k h v x) ^ 2)
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
   have h_norm_RHS : ∀ y : E,
       (‖(fderiv ℝ v y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2 =
         ENNReal.ofReal (fR y) := by
     intro y
     change (‖(fderiv ℝ v y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2 =
       ENNReal.ofReal (((fderiv ℝ v y) (EuclideanSpace.single k 1)) ^ 2)
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
+    rw [Real.eNorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
   have h_lintegral_real :
       ∫⁻ x in K, ENNReal.ofReal (fL x) ∂(volume : Measure E) ≤
         ∫⁻ y in Metric.cthickening |h| K, ENNReal.ofReal (fR y)
@@ -228,10 +227,10 @@ theorem integral_sq_diffQuot_le_local
     exact hfL_cont.aestronglyMeasurable
   have hL_int : Integrable fL ((volume : Measure E).restrict K) := by
     refine ⟨hL_meas, ?_⟩
-    rw [hasFiniteIntegral_iff_enorm]
+    rw [hasFiniteIntegral_iff_eNorm]
     have h_eq : ∀ x : E, (‖fL x‖ₑ : ℝ≥0∞) = ENNReal.ofReal (fL x) := by
       intro x
-      rw [Real.enorm_eq_ofReal (hLHS_nonneg x)]
+      rw [Real.eNorm_eq_ofReal (hLHS_nonneg x)]
     have heq_lin : ∫⁻ x in K, (‖fL x‖ₑ : ℝ≥0∞) ∂(volume : Measure E) =
         ∫⁻ x in K, ENNReal.ofReal (fL x) ∂(volume : Measure E) :=
       lintegral_congr (fun x => h_eq x)
@@ -252,8 +251,6 @@ private theorem integral_diffQuot_sq_on_tsupport_le
     ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) ≤
       ∫ x in Ω', ((fderiv ℝ u x) (EuclideanSpace.single k 1))^2
         ∂(volume : Measure E) := by
-  have h_tsupp_meas : MeasurableSet (tsupport η) :=
-    isClosed_tsupport η |>.measurableSet
   have hu_C1 : ContDiff ℝ 1 u := hu.of_le (by norm_cast)
   have h_deriv_cont : Continuous (fun y : E =>
       ((fderiv ℝ u y) (EuclideanSpace.single k 1))^2) := by
@@ -273,7 +270,7 @@ private theorem integral_diffQuot_sq_on_tsupport_le
     refine ContinuousOn.integrableOn_compact h_thick_compact ?_
     exact h_deriv_cont.continuousOn
   have h_local := integral_sq_diffQuot_le_local (d := d) hu_C1 k hh
-    h_tsupp_meas h_thick_int
+    h_thick_int
   have h_Ω'_meas : MeasurableSet Ω' := hΩ'.measurableSet
   have h_clΩ'_int :
       Integrable (fun y : E =>
@@ -305,41 +302,23 @@ noncomputable def absorbingIntegral
         (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) x ^ 2
     ∂(volume : Measure E)
 
-noncomputable def gradL2sqOn (Ω' : Set E) (u : E → ℝ) : ℝ :=
+noncomputable def gradientL2NormSqOn (Ω' : Set E) (u : E → ℝ) : ℝ :=
   ∫ x in Ω',
       ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1)) ^ 2
     ∂(volume : Measure E)
 
 omit [NeZero d] in
-lemma absorbingIntegral_nonneg
-    (k : Fin d) (h : ℝ) (η u : E → ℝ) :
-    0 ≤ absorbingIntegral (d := d) k h η u := by
-  unfold absorbingIntegral
-  refine integral_nonneg ?_
-  intro x
-  refine mul_nonneg (sq_nonneg _) ?_
-  exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-
-omit [NeZero d] in
-private lemma gradL2sqOn_nonneg (Ω' : Set E) (u : E → ℝ) :
-    0 ≤ gradL2sqOn (d := d) Ω' u := by
-  unfold gradL2sqOn
-  refine integral_nonneg ?_
-  intro x
-  exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-
-omit [NeZero d] in
-theorem integral_diffQuot_sq_on_tsupport_le_gradL2sqOn
+theorem integral_diffQuot_sq_on_tsupport_le_gradientL2NormSqOn
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (k : Fin d) {h : ℝ} (hh : h ≠ 0)
     (η : E → ℝ)
     {Ω' : Set E} (hΩ' : IsOpen Ω') (hΩ'_compact : IsCompact (closure Ω'))
     (hh_support_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω') :
     ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) ≤
-      gradL2sqOn (d := d) Ω' u := by
+      gradientL2NormSqOn (d := d) Ω' u := by
   have h_step1 := integral_diffQuot_sq_on_tsupport_le (d := d) hu k hh η hΩ'
     hΩ'_compact hh_support_in_Ω'
   refine h_step1.trans ?_
-  unfold gradL2sqOn
+  unfold gradientL2NormSqOn
   have hu_C1 : ContDiff ℝ 1 u := hu.of_le (by norm_cast)
   have h_fderiv_cont : Continuous (fderiv ℝ u) :=
     hu_C1.continuous_fderiv (by norm_num)
@@ -368,4 +347,4 @@ theorem integral_diffQuot_sq_on_tsupport_le_gradL2sqOn
   intro i _
   exact sq_nonneg _
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality

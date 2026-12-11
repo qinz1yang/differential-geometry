@@ -1,21 +1,21 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.EndpointPositivity
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
-import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Analysis.ODE.Stability.Tube
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.Geometry
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+module
 
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Pullback
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.PullbackDistance
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
+public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
+
+section
 set_option autoImplicit false
 
 noncomputable section
@@ -23,12 +23,12 @@ noncomputable section
 open Bundle Manifold Metric Set TopologicalSpace
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace CheegerGromovTaylor
+namespace DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback
 
-open Exponential Geodesic NormalCoordinates
+
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -37,8 +37,362 @@ variable {H : Type*} [TopologicalSpace H]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
+
+def intrinsicPullBall (R : Real) : Opens E :=
+  ⟨Metric.ball (0 : E) R, Metric.isOpen_ball⟩
+
+noncomputable def intrinsicExpOn
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (p : M) (R : Real) :
+    intrinsicPullBall (E := E) R → M :=
+  fun z => intrinsicFramedExp (I := I) g hEnorm p z
+
+theorem intrinsicExpOn_local
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (p : M) {R : Real}
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R)) :
+    IsLocalDiffeomorph 𝓘(Real, E) I ∞
+      (intrinsicExpOn (I := I) g hEnorm p R) := by
+  exact isLocalDiffeomorph_restrict_open (intrinsicPullBall (E := E) R) hloc
+
+theorem intrinsicExpOn_mfderiv
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (p : M) (R : Real) (z : intrinsicPullBall (E := E) R) (v : E) :
+    mfderiv 𝓘(Real, E) I
+        (intrinsicExpOn (I := I) g hEnorm p R) z
+          ((tangentSpaceModelContinuousLinearEquiv
+            (I := 𝓘(Real, E)) z).symm v) =
+      mfderiv 𝓘(Real, E) I
+        (intrinsicFramedExp (I := I) g hEnorm p) (z : E)
+          ((tangentSpaceModelContinuousLinearEquiv
+            (I := 𝓘(Real, E)) (z : E)).symm v) := by
+  change mfderiv 𝓘(Real, E) I
+      (fun y : intrinsicPullBall (E := E) R => intrinsicFramedExp (I := I) g hEnorm p y)
+      z _ = _
+  rw [mfderiv_restrict_open]
+  with_unfolding_all rfl
+
+noncomputable def intrinsicPullMetric
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (p : M) {R : Real}
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R)) :
+    SmoothRiemannianMetric 𝓘(Real, E) (intrinsicPullBall (E := E) R) := by
+  let _ : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+        𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+  exact localPullMetric (I := 𝓘(Real, E)) (J := I) g
+    (intrinsicExpOn (I := I) g hEnorm p R)
+    (intrinsicExpOn_local (I := I) g hEnorm p hloc)
+
+theorem intrinsicPullMetric_inner
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (p : M) {R : Real}
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R))
+    (z : intrinsicPullBall (E := E) R) (v w : E) :
+    (intrinsicPullMetric (I := I) g hEnorm p hloc).inner z
+        ((tangentSpaceModelContinuousLinearEquiv
+          (I := 𝓘(Real, E)) z).symm v)
+        ((tangentSpaceModelContinuousLinearEquiv
+          (I := 𝓘(Real, E)) z).symm w) =
+      intrinsicFrameMetric (I := I) g hEnorm p z v w := by
+  let _ : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+        𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+  rw [intrinsicPullMetric, localPullMetric_inner, Exponential.Intrinsic.Framed.intrinsicFrameMetric_apply,
+    intrinsicExpOn_mfderiv, intrinsicExpOn_mfderiv]
+  rfl
+
+theorem intrinsicPull_pathLen
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (p : M) {R : Real}
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R))
+    {γ : Real → intrinsicPullBall (E := E) R} {a b : Real}
+    (hγ : ContMDiffOn 𝓘(Real, Real) 𝓘(Real, E) 1 γ (Set.Icc a b)) :
+    letI : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+      isSigmaCompact_iff_sigmaCompactSpace.mp
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+          𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+    letI : RiemannianBundle
+        (fun y : intrinsicPullBall (E := E) R ↦
+          TangentSpace 𝓘(Real, E) y) :=
+      ⟨(intrinsicPullMetric (I := I) g hEnorm p hloc).toRiemannianMetric⟩
+    Manifold.pathELength I
+        (intrinsicExpOn (I := I) g hEnorm p R ∘ γ) a b =
+      Manifold.pathELength 𝓘(Real, E) γ a b := by
+  let _ : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+        𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+  rw [intrinsicPullMetric]
+  exact localPull_pathLen (I := 𝓘(Real, E)) (J := I) g hEnorm
+    (intrinsicExpOn (I := I) g hEnorm p R)
+    (intrinsicExpOn_local (I := I) g hEnorm p hloc) hγ
+
+theorem intrinsicPull_rm04
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (p : M) {R : Real}
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R))
+    (z : intrinsicPullBall (E := E) R) (X Y Z W : E) :
+    letI : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+      isSigmaCompact_iff_sigmaCompactSpace.mp
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+          𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+    Geometry.Curvature.metricRm04StandardAt
+        (I := 𝓘(Real, E)) (M := intrinsicPullBall (E := E) R)
+        (intrinsicPullMetric (I := I) g hEnorm p hloc) z
+          ((tangentSpaceModelContinuousLinearEquiv
+            (I := 𝓘(Real, E)) z).symm X)
+          ((tangentSpaceModelContinuousLinearEquiv
+            (I := 𝓘(Real, E)) z).symm Y)
+          ((tangentSpaceModelContinuousLinearEquiv
+            (I := 𝓘(Real, E)) z).symm Z)
+          ((tangentSpaceModelContinuousLinearEquiv
+            (I := 𝓘(Real, E)) z).symm W) =
+      Geometry.Curvature.metricRm04StandardAt (I := I) (M := M) g
+        (intrinsicFramedExp (I := I) g hEnorm p (z : E))
+        (mfderiv 𝓘(Real, E) I
+          (intrinsicFramedExp (I := I) g hEnorm p) (z : E)
+            ((tangentSpaceModelContinuousLinearEquiv
+              (I := 𝓘(Real, E)) (z : E)).symm X))
+        (mfderiv 𝓘(Real, E) I
+          (intrinsicFramedExp (I := I) g hEnorm p) (z : E)
+            ((tangentSpaceModelContinuousLinearEquiv
+              (I := 𝓘(Real, E)) (z : E)).symm Y))
+        (mfderiv 𝓘(Real, E) I
+          (intrinsicFramedExp (I := I) g hEnorm p) (z : E)
+            ((tangentSpaceModelContinuousLinearEquiv
+              (I := 𝓘(Real, E)) (z : E)).symm Z))
+        (mfderiv 𝓘(Real, E) I
+          (intrinsicFramedExp (I := I) g hEnorm p) (z : E)
+            ((tangentSpaceModelContinuousLinearEquiv
+              (I := 𝓘(Real, E)) (z : E)).symm W)) := by
+  let _ : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+        𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+  rw [intrinsicPullMetric, Geometry.Curvature.metricRm04StandardAt_localPullMetric,
+    intrinsicExpOn_mfderiv, intrinsicExpOn_mfderiv, intrinsicExpOn_mfderiv,
+    intrinsicExpOn_mfderiv]
+  rfl
+
+theorem intrinsicPull_quad_le
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (p : M) {R : Real}
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R))
+    (z : intrinsicPullBall (E := E) R) {K : Real}
+    (hRm :
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
+        (intrinsicFramedExp (I := I) g hEnorm p (z : E)) 4
+        (Geometry.Curvature.metricRm04At
+          (I := I) (M := M) g
+          (intrinsicFramedExp (I := I) g hEnorm p (z : E)))) ≤ K)
+    (J V : E) :
+    letI : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+      isSigmaCompact_iff_sigmaCompactSpace.mp
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+          𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+    let gPull := intrinsicPullMetric (I := I) g hEnorm p hloc
+    let Jz := (tangentSpaceModelContinuousLinearEquiv
+      (I := 𝓘(Real, E)) z).symm J
+    let Vz := (tangentSpaceModelContinuousLinearEquiv
+      (I := 𝓘(Real, E)) z).symm V
+    gPull.inner z
+        (Geometry.Curvature.riemannOp
+          (Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E)) gPull)
+          z Jz Vz Vz)
+        Jz ≤
+      K * gPull.inner z Jz Jz * gPull.inner z Vz Vz := by
+  simpa only [intrinsicPullMetric] using!
+    Geometry.Curvature.inner_riemannOp_localPullMetric_le (I := 𝓘(Real, E)) (J := I)
+      g (intrinsicExpOn g hEnorm p R) (intrinsicExpOn_local g hEnorm p hloc) z hRm
+      ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z).symm J)
+      ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) z).symm V)
+
+
+
+
+end DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback
+end
+end
+
+section
+set_option autoImplicit false
+
+noncomputable section
+
+open Metric Set
+open scoped ContDiff Manifold
+
+namespace DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback
+
+
+
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
+  [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
+
+def intrinsicCore (R a : Real) : Set (intrinsicPullBall (E := E) R) :=
+  {z | ‖(z : E)‖ ≤ a}
+
+omit [InnerProductSpace Real E] [FiniteDimensional Real E]
+  [NeZero (Module.finrank Real E)] in
+@[simp] theorem mem_intrCore
+    {R a : Real} {z : intrinsicPullBall (E := E) R} :
+    z ∈ intrinsicCore (E := E) R a ↔ ‖(z : E)‖ ≤ a :=
+  Iff.rfl
+
+omit [InnerProductSpace Real E] [FiniteDimensional Real E]
+  [NeZero (Module.finrank Real E)] in
+theorem intrinsicCore_mono
+    {R a b : Real} (hab : a ≤ b) :
+    intrinsicCore (E := E) R a ⊆ intrinsicCore (E := E) R b := by
+  intro z hz
+  exact hz.trans hab
+
+omit [NeZero (Module.finrank Real E)] in
+theorem intrinsicCore_compact
+    {R a : Real} (haR : a < R) :
+    IsCompact (intrinsicCore (E := E) R a) := by
+  let : ProperSpace E := FiniteDimensional.proper Real E
+  rw [Subtype.isCompact_iff]
+  have himage :
+      ((fun z : intrinsicPullBall (E := E) R => (z : E)) ''
+          intrinsicCore (E := E) R a) =
+        Metric.closedBall (0 : E) a := by
+    ext z
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      change ‖(w : E)‖ ≤ a at hw
+      rw [Metric.mem_closedBall, dist_zero_right]
+      exact hw
+    · intro hz
+      have hza : ‖z‖ ≤ a := by
+        simpa only [Metric.mem_closedBall, dist_zero_right] using hz
+      have hzR : ‖z‖ < R := hza.trans_lt haR
+      refine ⟨⟨z, ?_⟩, hza, rfl⟩
+      change z ∈ Metric.ball (0 : E) R
+      simpa only [Metric.mem_ball, dist_zero_right] using hzR
+  rw [himage]
+  exact isCompact_closedBall (0 : E) a
+
+def intrinsicZero {R : Real} (hR : 0 < R) : intrinsicPullBall (E := E) R :=
+  ⟨0, by
+    change (0 : E) ∈ Metric.ball 0 R
+    simpa only [Metric.mem_ball, dist_self] using hR⟩
+
+omit [InnerProductSpace Real E] [FiniteDimensional Real E]
+  [NeZero (Module.finrank Real E)] in
+theorem intrinsicZero_mem
+    {R a : Real} (hR : 0 < R) (ha : 0 ≤ a) :
+    intrinsicZero (E := E) hR ∈ intrinsicCore (E := E) R a := by
+  simpa only [mem_intrCore, intrinsicZero, norm_zero] using ha
+
+noncomputable def intrinsicRadial
+    {R : Real} (z : intrinsicPullBall (E := E) R) (t : Real) :
+    intrinsicPullBall (E := E) R := by
+  refine ⟨Real.smoothTransition t • (z : E), ?_⟩
+  change Real.smoothTransition t • (z : E) ∈ Metric.ball 0 R
+  have hzR : ‖(z : E)‖ < R := by
+    have hzmem : (z : E) ∈ Metric.ball (0 : E) R := z.property
+    simpa only [Metric.mem_ball, dist_zero_right] using hzmem
+  have hnonneg : 0 ≤ Real.smoothTransition t :=
+    Real.smoothTransition.nonneg t
+  have hle : Real.smoothTransition t ≤ 1 :=
+    Real.smoothTransition.le_one t
+  rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg hnonneg]
+  exact (mul_le_of_le_one_left (norm_nonneg _) hle).trans_lt hzR
+
+omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] in
+@[simp] theorem intrinsicRadial_zero
+    {R : Real} (hR : 0 < R) (z : intrinsicPullBall (E := E) R) :
+    intrinsicRadial (E := E) z 0 = intrinsicZero (E := E) hR := by
+  apply Subtype.ext
+  simp only [intrinsicRadial, intrinsicZero,
+    Real.smoothTransition.zero_of_nonpos le_rfl, zero_smul]
+
+omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] in
+@[simp] theorem intrinsicRadial_one
+    {R : Real} (z : intrinsicPullBall (E := E) R) :
+    intrinsicRadial (E := E) z 1 = z := by
+  apply Subtype.ext
+  simp only [intrinsicRadial, Real.smoothTransition.one_of_one_le le_rfl,
+    one_smul]
+
+omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] in
+theorem intrinsicRadial_smooth
+    {R : Real} (z : intrinsicPullBall (E := E) R) :
+    ContMDiff 𝓘(Real, Real) 𝓘(Real, E) ∞
+      (intrinsicRadial (E := E) z) := by
+  intro t
+  have hbase :
+      ContMDiffAt 𝓘(Real, Real) 𝓘(Real, E) ∞
+        (fun s : Real => Real.smoothTransition s • (z : E)) t := by
+    rw [contMDiffAt_iff_contDiffAt]
+    exact Real.smoothTransition.contDiff.contDiffAt.smul contDiffAt_const
+  have hmem :
+      ∀ s : Real,
+        Real.smoothTransition s • (z : E) ∈
+          intrinsicPullBall (E := E) R :=
+    fun s => (intrinsicRadial (E := E) z s).property
+  exact codRestr_contMDiffAt (V := intrinsicPullBall (E := E) R) hmem hbase
+
+section PullbackDistance
+
+open _root_.Bundle Function _root_.Manifold
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
+
+variable {H : Type*} [TopologicalSpace H]
+  {I : ModelWithCorners Real E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -47,8 +401,298 @@ variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
 noncomputable local instance {R : Real} :
     SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
       𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+
+theorem intrinsicRadial_len
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (y : M) (w : TangentSpace I y),
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
+    (p : M) {R : Real}
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R))
+    (z : intrinsicPullBall (E := E) R) :
+    letI : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+      isSigmaCompact_iff_sigmaCompactSpace.mp
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+          𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+    letI : RiemannianBundle
+        (fun y : intrinsicPullBall (E := E) R ↦
+          TangentSpace 𝓘(Real, E) y) :=
+      ⟨(intrinsicPullMetric (I := I) g hEnorm p hloc).toRiemannianMetric⟩
+    Manifold.pathELength 𝓘(Real, E)
+        (intrinsicRadial (E := E) z) 0 1 =
+      ENNReal.ofReal ‖(z : E)‖ := by
+  let : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+        𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+  let : RiemannianBundle
+      (fun y : intrinsicPullBall (E := E) R ↦
+        TangentSpace 𝓘(Real, E) y) :=
+    ⟨(intrinsicPullMetric (I := I) g hEnorm p hloc).toRiemannianMetric⟩
+  have hradC1 :
+      ContMDiffOn 𝓘(Real, Real) 𝓘(Real, E) 1
+        (intrinsicRadial (E := E) z) (Set.Icc 0 1) :=
+    ((intrinsicRadial_smooth (E := E) z).of_le (by norm_num)).contMDiffOn
+  have hlocal :=
+    intrinsicPull_pathLen (I := I) g hEnorm p hloc
+      (a := 0) (b := 1) hradC1
+  rw [← hlocal]
+  let v : TangentSpace I p := Exponential.NormalCoordinates.normalFrame (I := I) g p (z : E)
+  let γ : Real → M :=
+    fun t => intrinsicFramedExp (I := I) g hEnorm p (t • (z : E))
+  have hγ :
+      γ = intrinsicGeodesic (I := I) g hEnorm p v := by
+    funext t
+    dsimp only [γ, v]
+    calc
+      intrinsicFramedExp (I := I) g hEnorm p (t • (z : E)) =
+          expMapIntrinsic (I := I) g hEnorm p
+            (Exponential.NormalCoordinates.normalFrame (I := I) g p (t • (z : E))) :=
+        Exponential.Intrinsic.Framed.intrinsicFrame_apply (I := I) g hEnorm p (t • (z : E))
+      _ = expMapIntrinsic (I := I) g hEnorm p
+            (t • Exponential.NormalCoordinates.normalFrame (I := I) g p (z : E)) :=
+        congrArg (expMapIntrinsic (I := I) g hEnorm p)
+          ((Exponential.NormalCoordinates.normalFrame (I := I) g p).map_smul t (z : E))
+      _ = intrinsicGeodesic (I := I) g hEnorm p
+            (t • Exponential.NormalCoordinates.normalFrame (I := I) g p (z : E)) 1 := rfl
+      _ = intrinsicGeodesic (I := I) g hEnorm p
+            (Exponential.NormalCoordinates.normalFrame (I := I) g p (z : E)) t :=
+        intrinsicGeodesic_smul (I := I) g hEnorm p
+          (Exponential.NormalCoordinates.normalFrame (I := I) g p (z : E)) t
+  have hγC1 :
+      ContMDiffOn 𝓘(Real, Real) I 1 γ (Set.Icc 0 1) := by
+    rw [hγ]
+    exact
+      (intrinsicGeodesic_contMDiffOn (I := I) g hEnorm p v).mono
+        (Set.subset_univ _)
+  have hbase :
+      Manifold.pathELength I γ 0 1 = ENNReal.ofReal ‖(z : E)‖ := by
+    have hv :
+        Real.sqrt (g.inner p v v) = ‖(z : E)‖ := by
+      dsimp only [v]
+      exact Exponential.NormalCoordinates.normalFrame_sqrt (I := I) g p (z : E)
+    rw [Variation.Curve.pathELength_eq_arcLength_riemannianBundle (I := I) g zero_le_one
+      (Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
+        (I := I) g zero_le_one hγC1)
+      (fun t _ => hEnorm (γ t)
+        (mfderiv 𝓘(Real, Real) I γ t (1 : Real))),
+      hγ, HalfSquaredDistance.arcLength_radial (I := I) g hEnorm p v 0 1, hv]
+    norm_num
+  change
+    Manifold.pathELength I
+        (γ ∘ Real.smoothTransition) 0 1 =
+      ENNReal.ofReal ‖(z : E)‖
+  rw [Manifold.pathELength_comp_of_monotoneOn
+    (I := I) (γ := γ) (f := Real.smoothTransition)
+    (a := 0) (b := 1) zero_le_one
+    (Real.smoothTransition.monotone.monotoneOn (Set.Icc 0 1))
+    ((Real.smoothTransition.contDiff (n := 1)).differentiable
+      one_ne_zero).differentiableOn
+    (by
+      simpa only [Real.smoothTransition.zero_of_nonpos le_rfl,
+        Real.smoothTransition.one_of_one_le le_rfl] using
+          hγC1.mdifferentiableOn one_ne_zero)]
+  simpa only [Real.smoothTransition.zero_of_nonpos le_rfl,
+    Real.smoothTransition.one_of_one_le le_rfl] using hbase
+
+theorem intrinsicPull_dist_zero
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (y : M) (w : TangentSpace I y),
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
+    (p : M) {R : Real} (hR : 0 < R)
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R))
+    (z : intrinsicPullBall (E := E) R) :
+    riemannianEDistOf (I := 𝓘(Real, E))
+        (intrinsicPullMetric (I := I) g hEnorm p hloc)
+        (intrinsicZero (E := E) hR) z =
+      ENNReal.ofReal ‖(z : E)‖ := by
+  have hagree : Exponential.NormalCoordinates.framedExpMap (I := I) g p = intrinsicFramedExp (I := I) g hEnorm p := by
+    funext w
+    rw [Exponential.NormalCoordinates.framedExpMap_apply, Exponential.Intrinsic.Framed.intrinsicFrame_apply, Exponential.Intrinsic.expMap_eq_expMapIntrinsic g hEnorm p]
+  have hdom : MapsTo (Exponential.NormalCoordinates.normalFrame g p) (intrinsicPullBall (E := E) R) (Exponential.expDomain g p) := by
+    intro w _
+    rw [Exponential.Intrinsic.expDomain_eq_univ_of_completeSpace g hEnorm p]
+    exact mem_univ _
+  have hloc' : IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+      (Exponential.NormalCoordinates.framedExpMap g p) (intrinsicPullBall (E := E) R) := by
+    rw [hagree]
+    exact hloc
+  have h := Exponential.NormalCoordinates.riemannianEDistOf_pullback_zero g p (intrinsicPullBall (E := E) R)
+    ((convex_ball (0 : E) R).starConvex (Metric.mem_ball_self hR)) hloc' hdom z
+  have hf : intrinsicExpOn g hEnorm p R =
+      fun w : intrinsicPullBall (E := E) R => Exponential.NormalCoordinates.framedExpMap g p w := by
+    funext w
+    exact (congrFun hagree (w : E)).symm
+  change riemannianEDistOf (localPullMetric g (intrinsicExpOn g hEnorm p R)
+    (intrinsicExpOn_local g hEnorm p hloc))
+    (intrinsicZero hR) z = _
+  simp only [hf]
+  exact h
+
+theorem intrinsicPull_pair_pos
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (y : M) (w : TangentSpace I y),
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
+    (p : M) {R K L : Real}
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R))
+    (hKL : K * L ^ 2 < (Real.pi / 2) ^ 2)
+    (γ : Real → intrinsicPullBall (E := E) R)
+    (J : ∀ t : Real, TangentSpace 𝓘(Real, E) (γ t))
+    (hRm : ∀ t ∈ Set.Icc (0 : Real) 1,
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
+        (intrinsicFramedExp (I := I) g hEnorm p
+          ((γ t : intrinsicPullBall (E := E) R) : E)) 4
+        (Geometry.Curvature.metricRm04At
+          (I := I) (M := M) g
+          (intrinsicFramedExp (I := I) g hEnorm p
+            ((γ t : intrinsicPullBall (E := E) R) : E)))) ≤ K)
+    (hγ : ContMDiff 𝓘(Real, Real) 𝓘(Real, E) ∞ γ)
+    (hJdiff : ∀ t, DifferentiableAt Real
+      (chartRepAt (I := 𝓘(Real, E)) γ J t) t)
+    (hDJdiff : ∀ t, DifferentiableAt Real
+      (chartRepAt (I := 𝓘(Real, E)) γ
+        (fun s => covDerivAlong (I := 𝓘(Real, E))
+          (intrinsicPullMetric (I := I) g hEnorm p hloc) γ J s) t) t)
+    (hJacobian : ∀ t ∈ Set.Icc (0 : Real) 1,
+      Variation.Jacobi.IsJacobiAt (I := 𝓘(Real, E))
+        (intrinsicPullMetric (I := I) g hEnorm p hloc) γ J t)
+    (hJ0 : J 0 = 0) (hJ1 : J 1 ≠ 0)
+    (hspeed : ∀ t ∈ Set.Icc (0 : Real) 1,
+      (intrinsicPullMetric (I := I) g hEnorm p hloc).inner (γ t)
+          (curveVelocity (I := 𝓘(Real, E)) γ t)
+          (curveVelocity (I := 𝓘(Real, E)) γ t) =
+        L ^ 2) :
+    0 <
+      (intrinsicPullMetric (I := I) g hEnorm p hloc).inner (γ 1)
+        (covDerivAlong (I := 𝓘(Real, E))
+          (intrinsicPullMetric (I := I) g hEnorm p hloc) γ J 1)
+        (J 1) := by
+  let gPull := intrinsicPullMetric (I := I) g hEnorm p hloc
+  apply Variation.Jacobi.jacobi_pair_pos
+    (I := 𝓘(Real, E)) gPull γ J zero_le_one isOpen_univ (subset_univ _)
+    (hγ.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)).contMDiffOn
+    (fun t _ => hJdiff t) (fun t _ => hDJdiff t) hJacobian hJ0
+    (fun hz => hJ1 (hz 1 (right_mem_Icc.mpr zero_le_one)))
+    (by simpa only [sub_zero, one_pow, mul_one] using hKL)
+  intro t ht
+  have hquad :=
+    intrinsicPull_quad_le (I := I) g hEnorm p hloc (γ t)
+      (hRm t (Ioo_subset_Icc_self ht))
+      (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) (γ t) (J t))
+      (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) (γ t)
+        (curveVelocity (I := 𝓘(Real, E)) γ t))
+  dsimp only at hquad
+  simp only [ContinuousLinearEquiv.symm_apply_apply] at hquad
+  rw [hspeed t (Ioo_subset_Icc_self ht)] at hquad
+  simpa only [mul_assoc, mul_left_comm, mul_comm] using hquad
+
+theorem intrinsicCore_edist_lt
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : ∀ (y : M) (w : TangentSpace I y),
+      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner y w w)))
+    (p : M) {R a : Real} (hR : 0 < R)
+    (hloc :
+      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
+        (intrinsicFramedExp (I := I) g hEnorm p)
+        (Metric.ball (0 : E) R))
+    {x q : intrinsicPullBall (E := E) R}
+    (hx : ‖(x : E)‖ < a)
+    (hq : q ∈ intrinsicCore (E := E) R a) :
+    riemannianEDistOf (I := 𝓘(Real, E))
+        (intrinsicPullMetric (I := I) g hEnorm p hloc) x q <
+      ENNReal.ofReal (2 * a) := by
+  let : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
+        𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+  let : RiemannianBundle
+      (fun y : intrinsicPullBall (E := E) R ↦
+        TangentSpace 𝓘(Real, E) y) :=
+    ⟨(intrinsicPullMetric (I := I) g hEnorm p hloc).toRiemannianMetric⟩
+  have ha : 0 < a := (norm_nonneg (x : E)).trans_lt hx
+  have hx0 :=
+    intrinsicPull_dist_zero (I := I) g hEnorm p hR hloc x
+  have hq0 :=
+    intrinsicPull_dist_zero (I := I) g hEnorm p hR hloc q
+  change
+    Manifold.riemannianEDist 𝓘(Real, E) x q <
+      ENNReal.ofReal (2 * a)
+  change
+    Manifold.riemannianEDist 𝓘(Real, E)
+        (intrinsicZero (E := E) hR) x =
+      ENNReal.ofReal ‖(x : E)‖ at hx0
+  change
+    Manifold.riemannianEDist 𝓘(Real, E)
+        (intrinsicZero (E := E) hR) q =
+      ENNReal.ofReal ‖(q : E)‖ at hq0
+  calc
+    Manifold.riemannianEDist 𝓘(Real, E) x q
+        ≤ Manifold.riemannianEDist 𝓘(Real, E)
+            x (intrinsicZero (E := E) hR) +
+          Manifold.riemannianEDist 𝓘(Real, E)
+            (intrinsicZero (E := E) hR) q :=
+      Manifold.riemannianEDist_triangle
+    _ = ENNReal.ofReal ‖(x : E)‖ +
+          ENNReal.ofReal ‖(q : E)‖ := by
+      rw [Manifold.riemannianEDist_comm, hx0, hq0]
+    _ < ENNReal.ofReal a + ENNReal.ofReal a :=
+      ENNReal.add_lt_add_of_lt_of_le
+        ENNReal.ofReal_ne_top
+        ((ENNReal.ofReal_lt_ofReal_iff ha).2 hx)
+        (ENNReal.ofReal_le_ofReal hq)
+    _ = ENNReal.ofReal (2 * a) := by
+      rw [← ENNReal.ofReal_add ha.le ha.le]
+      congr 1
+      ring
+
+end PullbackDistance
+
+
+
+
+end DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback
+end
+end
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Metric Set TopologicalSpace
+open scoped ContDiff Manifold Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback
+
+
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
+  [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
+variable {H : Type*} [TopologicalSpace H]
+  {I : ModelWithCorners Real E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
+
+attribute [local instance] DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.instSigmaCompactSpaceSubtypeMemOpensIntrinsicPullBall
 
 noncomputable def intrinsicCut (R : Real) (hR : 0 < R) :
     ContDiffBump (0 : E) :=
@@ -100,7 +744,7 @@ omit [InnerProductSpace Real E] [FiniteDimensional Real E]
 theorem intrinsicInner_subset (R : Real) (hR : 0 < R) :
     Metric.ball (0 : E) (3 * R / 4) ⊆
       (intrinsicPullBall (E := E) R : Set E) :=
-  Metric.ball_subset_ball (by linarith)
+  _root_.Metric.ball_subset_ball (by linarith)
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in
@@ -116,7 +760,7 @@ def intrinsicAgree (R : Real) : Opens (intrinsicPullBall (E := E) R) :=
 noncomputable local instance {R : Real} :
     SigmaCompactSpace (intrinsicAgree (E := E) R) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
       𝓘(Real, E) (intrinsicAgree (E := E) R).isOpen)
 
 noncomputable def intrinsicExtMetric
@@ -164,7 +808,7 @@ theorem intrinsicExt_inner
       (intrinsicClosed_subset (E := E) R hR) z hz v w
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] in
-private theorem enorm_eq_sqrt_inner_self
+theorem enorm_eq_sqrt_inner_self
     (q : SmoothRiemannianMetric 𝓘(Real, E) E)
     (z : E) (v : TangentSpace 𝓘(Real, E) z) :
     letI : RiemannianBundle
@@ -268,7 +912,7 @@ private theorem intrinsicExt_geodesicOn_iff
   let gExt := intrinsicExtMetric g hEnorm p hR hloc
   let gPull := intrinsicPullMetric g hEnorm p hloc
   have hiff : IsGeodesicOn (gExt.restrictOpen U) γ s ↔ IsGeodesicOn gPull γ s := by
-    apply isGeodesicOn_iff_of_metric_eventuallyEq
+    apply Geodesic.Naturality.isGeodesicOn_iff_of_metric_eventuallyEq
     intro t ht
     have hmem : γ t ∈ V := by
       change (γ t : E) ∈ Metric.ball (0 : E) (3 * R / 4)
@@ -278,7 +922,7 @@ private theorem intrinsicExt_geodesicOn_iff
     exact congrArg
       (fun metric : SmoothRiemannianMetric 𝓘(Real, E) V => metric.inner ⟨z, hz⟩ v w)
       (intrinsicExt_restrict g hEnorm p hR hloc)
-  exact (geodesicOn_open_iff gExt U γ s).symm.trans hiff
+  exact (Geodesic.Naturality.geodesicOn_open_iff gExt U γ s).symm.trans hiff
 
 theorem intrinsicPull_geo_of_ext
     (g : SmoothRiemannianMetric I M)
@@ -352,7 +996,7 @@ theorem intrinsicExt_pathLen
     exact ((hγ.mdifferentiableOn one_ne_zero) t ⟨ht.1.le, ht.2.le⟩).mdifferentiableAt
       (Icc_mem_nhds ht.1 ht.2)
   · exact Filter.Eventually.of_forall
-      (fun _ => (intrinsicFrame_smooth g hEnorm p).mdifferentiableAt (by decide))
+      (fun _ => (Exponential.Intrinsic.Framed.intrinsicFrame_smooth g hEnorm p).mdifferentiableAt (by decide))
   · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioo] with t ht
     symm
     let v : TangentSpace 𝓘(Real, E) (γ t) :=
@@ -390,7 +1034,7 @@ theorem intrinsicExt_pathLen
           (mfderiv 𝓘(Real, E) I
             (intrinsicFramedExp (I := I) g hEnorm p) (γ t) v) := by
         simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using
-          intrinsicFrameMetric_apply (I := I) g hEnorm p (γ t)
+          Exponential.Intrinsic.Framed.intrinsicFrameMetric_apply (I := I) g hEnorm p (γ t)
             (tangentSpaceModelContinuousLinearEquiv
               (I := 𝓘(Real, E)) (γ t) v)
             (tangentSpaceModelContinuousLinearEquiv
@@ -590,7 +1234,7 @@ noncomputable def intrinsicExtJoin
   let hExt : ∀ (z : E) (v : TangentSpace 𝓘(Real, E) z),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) :=
     fun z v => enorm_eq_sqrt_inner_self (E := E) gExt z v
-  exact minJoin (I := 𝓘(Real, E)) gExt hExt x y
+  exact Comparison.Convexity.minJoin (I := 𝓘(Real, E)) gExt hExt x y
 
 @[simp] theorem intrinsicExtJoin_zero
     (g : SmoothRiemannianMetric I M)
@@ -619,8 +1263,8 @@ noncomputable def intrinsicExtJoin
   let hExt : ∀ (z : E) (v : TangentSpace 𝓘(Real, E) z),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) :=
     fun z v => enorm_eq_sqrt_inner_self (E := E) gExt z v
-  change minJoin (I := 𝓘(Real, E)) gExt hExt x y 0 = x
-  exact minJoin_zero (I := 𝓘(Real, E)) gExt hExt x y
+  change Comparison.Convexity.minJoin (I := 𝓘(Real, E)) gExt hExt x y 0 = x
+  exact Comparison.Convexity.minJoin_zero (I := 𝓘(Real, E)) gExt hExt x y
 
 @[simp] theorem intrinsicExtJoin_one
     (g : SmoothRiemannianMetric I M)
@@ -649,8 +1293,8 @@ noncomputable def intrinsicExtJoin
   let hExt : ∀ (z : E) (v : TangentSpace 𝓘(Real, E) z),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) :=
     fun z v => enorm_eq_sqrt_inner_self (E := E) gExt z v
-  change minJoin (I := 𝓘(Real, E)) gExt hExt x y 1 = y
-  exact minJoin_one (I := 𝓘(Real, E)) gExt hExt x y
+  change Comparison.Convexity.minJoin (I := 𝓘(Real, E)) gExt hExt x y 1 = y
+  exact Comparison.Convexity.minJoin_one (I := 𝓘(Real, E)) gExt hExt x y
 
 theorem intrinsicExtJoin_smooth
     (g : SmoothRiemannianMetric I M)
@@ -682,7 +1326,7 @@ theorem intrinsicExtJoin_smooth
     fun z v => enorm_eq_sqrt_inner_self (E := E) gExt z v
   exact intrinsicGeodesic_contMDiff
     (I := 𝓘(Real, E)) gExt hExt x
-      (minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
+      (Comparison.Convexity.minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
 
 theorem intrinsicExtJoin_geo
     (g : SmoothRiemannianMetric I M)
@@ -715,7 +1359,7 @@ theorem intrinsicExtJoin_geo
     fun z v => enorm_eq_sqrt_inner_self (E := E) gExt z v
   exact intrinsicGeodesic_isGeodesic
     (I := 𝓘(Real, E)) gExt hExt x
-      (minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
+      (Comparison.Convexity.minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
 
 private theorem intrinsicExtJoin_budget
     (g : SmoothRiemannianMetric I M)
@@ -752,15 +1396,15 @@ private theorem intrinsicExtJoin_budget
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) :=
     fun z v => enorm_eq_sqrt_inner_self (E := E) gExt z v
   let γ : Real → E :=
-    minJoin (I := 𝓘(Real, E)) gExt hExt x y
+    Comparison.Convexity.minJoin (I := 𝓘(Real, E)) gExt hExt x y
   have hγzero : γ 0 = x := by
     dsimp only [γ]
-    exact minJoin_zero (I := 𝓘(Real, E)) gExt hExt x y
+    exact Comparison.Convexity.minJoin_zero (I := 𝓘(Real, E)) gExt hExt x y
   have hγinf :
       ContMDiff 𝓘(Real, Real) 𝓘(Real, E) ∞ γ := by
     exact intrinsicGeodesic_contMDiff
       (I := 𝓘(Real, E)) gExt hExt x
-        (minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
+        (Comparison.Convexity.minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
   have hγcont : Continuous γ := hγinf.continuous
   have ha : 0 ≤ a := (norm_nonneg x).trans hx
   have haB : a < 3 * R / 4 := by linarith
@@ -778,7 +1422,7 @@ private theorem intrinsicExtJoin_budget
         ENNReal.ofReal
           ((Manifold.riemannianEDist 𝓘(Real, E) x y).toReal) := by
     simpa only [γ] using
-      (minJoin_pathLen (I := 𝓘(Real, E)) gExt hExt x y)
+      (Comparison.Convexity.minJoin_pathLen (I := 𝓘(Real, E)) gExt hExt x y)
   intro t ht
   by_contra hnot
   have hcross :
@@ -849,7 +1493,7 @@ private theorem intrinsicExtJoin_budget
     exact hη1
   let _ : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
         𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
   let gPull := intrinsicPullMetric (I := I) g hEnorm p hloc
   let _ : RiemannianBundle
@@ -890,9 +1534,8 @@ private theorem intrinsicExtJoin_budget
       (I := 𝓘(Real, E)) (γ := γ) (f := f)
       (a := 0) (b := 1) zero_le_one hmonoF hfDiff
       (hγinf.mdifferentiable (by simp)).mdifferentiableOn using 1
-    all_goals
-      simp only [f, Real.smoothTransition.zero_of_nonpos le_rfl,
-        Real.smoothTransition.one_of_one_le le_rfl, mul_zero, mul_one]
+    simp only [f, Real.smoothTransition.zero_of_nonpos le_rfl,
+      Real.smoothTransition.one_of_one_le le_rfl, mul_zero, mul_one]
   have hprefix :
       Manifold.pathELength 𝓘(Real, E) γ 0 τ ≤
         ENNReal.ofReal L := by
@@ -1065,7 +1708,7 @@ private theorem exists_join_curve
         (fun t => (γU t : E)) (Icc (0 : ℝ) 1) := by
     intro t ht
     have heq := hGermVal t ht
-    exact Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at
+    exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
       heq.eq_of_nhds heq (hγgeo t)
   have hγUfence : ∀ t ∈ Set.Icc (0 : Real) 1,
       ‖((γU t : intrinsicPullBall (E := E) R) : E)‖ < 3 * R / 4 := by
@@ -1116,6 +1759,24 @@ theorem exists_fenced_curve
   apply exists_join_curve (I := I) g hEnorm p hR hloc
   exact intrinsicExtJoin_fenced (I := I) g hEnorm p hR h4aR hloc hx hy
 
+private theorem radial_lt_add_of_edist_lt
+    {X : Type*} [PseudoEMetricSpace X]
+    (radius : X → Real) (o : X)
+    (hrad : ∀ z, edist o z = ENNReal.ofReal (radius z))
+    {x z : X} {a L : Real}
+    (hx : radius x ≤ a) (ha : 0 ≤ a) (hL : 0 < L)
+    (hd : edist x z < ENNReal.ofReal L) :
+    radius z < a + L := by
+  apply (ENNReal.ofReal_lt_ofReal_iff (add_pos_of_nonneg_of_pos ha hL)).mp
+  calc
+    ENNReal.ofReal (radius z) = edist o z := (hrad z).symm
+    _ ≤ edist o x + edist x z := edist_triangle o x z
+    _ < ENNReal.ofReal a + ENNReal.ofReal L := by
+      rw [hrad x]
+      exact ENNReal.add_lt_add_of_le_of_lt
+        ENNReal.ofReal_ne_top (ENNReal.ofReal_le_ofReal hx) hd
+    _ = ENNReal.ofReal (a + L) := (ENNReal.ofReal_add ha hL.le).symm
+
 theorem intrinsicPull_edist_eq_ext_of_budget
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
@@ -1136,6 +1797,8 @@ theorem intrinsicPull_edist_eq_ext_of_budget
         (intrinsicPullMetric (I := I) g hEnorm p hloc) x y =
       riemannianEDistOf (I := 𝓘(Real, E))
         (intrinsicExtMetric (I := I) g hEnorm p hR hloc) (x : E) (y : E) := by
+  let _ : TopologicalSpace E := inferInstance
+  let _ : TopologicalSpace (intrinsicPullBall (E := E) R) := inferInstance
   let gExt := intrinsicExtMetric (I := I) g hEnorm p hR hloc
   let gPull := intrinsicPullMetric (I := I) g hEnorm p hloc
   let _ : RiemannianBundle
@@ -1155,7 +1818,7 @@ theorem intrinsicPull_edist_eq_ext_of_budget
     fun z v => enorm_eq_sqrt_inner_self (E := E) gExt z v
   let _ : SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen
         𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
   let _ : RiemannianBundle
       (fun z : intrinsicPullBall (E := E) R ↦
@@ -1187,7 +1850,7 @@ theorem intrinsicPull_edist_eq_ext_of_budget
   have hExtLt :
       Manifold.riemannianEDist 𝓘(Real, E) (x : E) (y : E) <
         ENNReal.ofReal L := by
-    simpa only [gExt, riemannianEDistOf] using hd
+    exact hd
   have hLPos : 0 < L :=
     ENNReal.ofReal_pos.mp (lt_of_le_of_lt bot_le hExtLt)
   have hExtBound :
@@ -1221,17 +1884,12 @@ theorem intrinsicPull_edist_eq_ext_of_budget
         Manifold.pathELength 𝓘(Real, E) γ s t =
           Manifold.pathELength I
             ((intrinsicFramedExp (I := I) g hEnorm p) ∘ η) s t := by
-      rw [show
-        (intrinsicFramedExp (I := I) g hEnorm p) ∘ η =
-          intrinsicExpOn (I := I) g hEnorm p R ∘ γ by
-        funext u
-        rfl]
       exact (intrinsicPull_pathLen (I := I) g hEnorm p hloc hγ).symm
     have hext :
         Manifold.pathELength 𝓘(Real, E) η s t =
           Manifold.pathELength I
             ((intrinsicFramedExp (I := I) g hEnorm p) ∘ η) s t := by
-      simpa only [gExt] using
+      exact
         (intrinsicExt_pathLen (I := I) g hEnorm p hR hloc hη
           (fun u hu => by
             rw [Metric.mem_closedBall, dist_zero_right]
@@ -1267,8 +1925,8 @@ theorem intrinsicPull_edist_eq_ext_of_budget
             ENNReal.ofReal
               ((Manifold.riemannianEDist 𝓘(Real, E)
                 (x : E) (y : E)).toReal) := by
-          simpa only [intrinsicExtJoin, gExt] using
-            (minJoin_pathLen (I := 𝓘(Real, E)) gExt hExt (x : E) (y : E))
+          exact
+            (Comparison.Convexity.minJoin_pathLen (I := 𝓘(Real, E)) gExt hExt (x : E) (y : E))
         _ = Manifold.riemannianEDist 𝓘(Real, E) (x : E) (y : E) :=
           ENNReal.ofReal_toReal hExtTop
     calc
@@ -1312,43 +1970,13 @@ theorem intrinsicPull_edist_eq_ext_of_budget
           _ < Manifold.riemannianEDist 𝓘(Real, E) (x : E) (y : E) :=
             hγlen
           _ ≤ ENNReal.ofReal L := hExtBound
-      have hx0 := intrinsicPull_dist_zero (I := I) g hEnorm p hR hloc x
-      have hz0 := intrinsicPull_dist_zero (I := I) g hEnorm p hR hloc (γ t)
-      have hnormE :
-          ENNReal.ofReal ‖((γ t : intrinsicPullBall (E := E) R) : E)‖ <
-            ENNReal.ofReal (a + L) := by
-        calc
-          ENNReal.ofReal ‖((γ t : intrinsicPullBall (E := E) R) : E)‖ =
-              Manifold.riemannianEDist 𝓘(Real, E)
-                (intrinsicZero (E := E) hR) (γ t) := by
-            change
-              ENNReal.ofReal ‖((γ t : intrinsicPullBall (E := E) R) : E)‖ =
-                riemannianEDistOf (I := 𝓘(Real, E)) gPull
-                  (intrinsicZero (E := E) hR) (γ t)
-            exact hz0.symm
-          _ ≤ Manifold.riemannianEDist 𝓘(Real, E)
-                (intrinsicZero (E := E) hR) x +
-              Manifold.riemannianEDist 𝓘(Real, E) x (γ t) :=
-            Manifold.riemannianEDist_triangle
-          _ < ENNReal.ofReal a + ENNReal.ofReal L := by
-            have hx0' :
-                Manifold.riemannianEDist 𝓘(Real, E)
-                    (intrinsicZero (E := E) hR) x =
-                  ENNReal.ofReal ‖(x : E)‖ := by
-              change
-                riemannianEDistOf (I := 𝓘(Real, E)) gPull
-                    (intrinsicZero (E := E) hR) x =
-                  ENNReal.ofReal ‖(x : E)‖
-              exact hx0
-            rw [hx0']
-            exact ENNReal.add_lt_add_of_le_of_lt
-              ENNReal.ofReal_ne_top (ENNReal.ofReal_le_ofReal hx) hdist_lt
-          _ = ENNReal.ofReal (a + L) := by
-            rw [← ENNReal.ofReal_add ha hLPos.le]
       have hnorm :
           ‖((γ t : intrinsicPullBall (E := E) R) : E)‖ < a + L :=
-        (ENNReal.ofReal_lt_ofReal_iff (add_pos_of_nonneg_of_pos ha hLPos)).mp
-          hnormE
+        radial_lt_add_of_edist_lt
+          (fun z : intrinsicPullBall (E := E) R => ‖(z : E)‖)
+          (intrinsicZero (E := E) hR)
+          (fun z => intrinsicPull_dist_zero (I := I) g hEnorm p hR hloc z)
+          hx ha hLPos hdist_lt
       exact (hnorm.trans hbudget).le
     let η : Real → E :=
       fun t => ((γ t : intrinsicPullBall (E := E) R) : E)
@@ -1374,7 +2002,7 @@ theorem intrinsicPull_edist_eq_ext_of_budget
     have hlen :
         Manifold.pathELength 𝓘(Real, E) γ 0 1 =
           Manifold.pathELength 𝓘(Real, E) η 0 1 := by
-      simpa only [η] using hlen_of_stay hγC1 hstay
+      exact hlen_of_stay hγC1 hstay
     exact (not_lt_of_ge (hExtPath.trans_eq hlen.symm)) hγlen
 
 theorem intrinsicCore_edist_eq
@@ -1525,7 +2153,7 @@ theorem intrinsicExt_shortLaunch_fenced
       Manifold.riemannianEDist 𝓘(Real, E) x (γ τ) ≤
         ENNReal.ofReal (Real.sqrt (gExt.inner x v v) * τ) := by
     have h :=
-      intrinsicGeodesic_riemannianEDist_le
+      Exponential.intrinsicGeodesic_riemannianEDist_le
         (I := 𝓘(Real, E)) gExt hExt x v
         (s := 0) (t := τ) hτ.1
     change Manifold.riemannianEDist 𝓘(Real, E) (γ 0) (γ τ) ≤
@@ -1740,7 +2368,7 @@ theorem intrinsicExt_scale_bound
       riemannianEDistOf (I := 𝓘(Real, E)) gExt x (γ t) ≤
         ENNReal.ofReal (ell * t) := by
     have h :=
-      intrinsicGeodesic_riemannianEDist_le
+      Exponential.intrinsicGeodesic_riemannianEDist_le
         (I := 𝓘(Real, E)) gExt hExt x v
         (s := 0) (t := t) ht.1
     change Manifold.riemannianEDist 𝓘(Real, E) (γ 0) (γ t) ≤
@@ -1751,7 +2379,7 @@ theorem intrinsicExt_scale_bound
       riemannianEDistOf (I := 𝓘(Real, E)) gExt y (γ t) ≤
         ENNReal.ofReal (ell * (1 - t)) := by
     have h :=
-      intrinsicGeodesic_riemannianEDist_le
+      Exponential.intrinsicGeodesic_riemannianEDist_le
         (I := 𝓘(Real, E)) gExt hExt x v
         (s := t) (t := 1) ht.2
     change
@@ -1821,7 +2449,7 @@ theorem intrinsicExtMetric_riemannOp_inner_le
         (Metric.ball (0 : E) R))
     {z : E} (hz : ‖z‖ < 3 * R / 4)
     (hRm :
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
         (intrinsicFramedExp (I := I) g hEnorm p z) 4
         (Geometry.Curvature.metricRm04At
           (I := I) (M := M) g
@@ -1830,7 +2458,7 @@ theorem intrinsicExtMetric_riemannOp_inner_le
     let gExt := intrinsicExtMetric (I := I) g hEnorm p hR hloc
     gExt.inner z
         (Geometry.Curvature.riemannOp
-          (Geometry.Connection.LeviCivita (I := 𝓘(Real, E)) gExt)
+          (Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E)) gExt)
           z J V V)
         J ≤
       K * gExt.inner z J J * gExt.inner z V V := by
@@ -1868,19 +2496,19 @@ theorem intrinsicExtMetric_riemannOp_inner_le
       simpa only [tangentSpaceModelContinuousLinearEquiv_symm_apply] using hrest
     exact hrest'.symm.trans hcurv'
   have hquad : gPull.inner zU
-      (Geometry.Curvature.riemannOp (Geometry.Connection.LeviCivita gPull) zU J V V) J ≤
+      (Geometry.Curvature.riemannOp (Geometry.Connection.leviCivitaConnection gPull) zU J V V) J ≤
       K * gPull.inner zU J J * gPull.inner zU V V := by
     simpa only [tangentSpaceModelContinuousLinearEquiv_symm_apply] using!
       intrinsicPull_quad_le g hEnorm p hloc zU hRm J V
   have hinner : gExt.inner z
       (Geometry.Curvature.riemannOp
-        (Geometry.Connection.LeviCivita gExt) z J V V) J =
+        (Geometry.Connection.leviCivitaConnection gExt) z J V V) J =
       gPull.inner zU
         (Geometry.Curvature.riemannOp
-          (Geometry.Connection.LeviCivita gPull) zU J V V) J := by
+          (Geometry.Connection.leviCivitaConnection gPull) zU J V V) J := by
     exact (gExt.symm z _ _).trans
-      ((Geometry.Curvature.rm04_eq_inner gExt z J V J).symm.trans
-        (hcurvEq.trans ((Geometry.Curvature.rm04_eq_inner gPull zU J V J).trans
+      ((Geometry.Curvature.eq_inner gExt z J V J).symm.trans
+        (hcurvEq.trans ((Geometry.Curvature.eq_inner gPull zU J V J).trans
           (gPull.symm zU _ _))))
   change gExt.inner z _ J ≤ _
   rw [hinner]
@@ -1909,7 +2537,7 @@ theorem intrinsicExt_not_conj_of_shortLaunch
     (hK : 0 ≤ K)
     (hRm :
       ∀ z : E, ‖z‖ < 3 * R / 4 →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (intrinsicFramedExp (I := I) g hEnorm p z) 4
           (Geometry.Curvature.metricRm04At
             (I := I) (M := M) g
@@ -1931,7 +2559,7 @@ theorem intrinsicExt_not_conj_of_shortLaunch
     let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
         ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
       fun z w => enorm_eq_sqrt_inner_self (E := E) gExt z w
-    ¬ IsConjVec (I := 𝓘(Real, E)) gExt hExt x (v : E) := by
+    ¬ ConjugatePoint.IsConjVec (I := 𝓘(Real, E)) gExt hExt x (v : E) := by
   classical
   let eNormedAddCommGroup : NormedAddCommGroup E := inferInstance
   let eNormedSpace : NormedSpace Real E := inferInstance
@@ -1966,10 +2594,10 @@ theorem intrinsicExt_not_conj_of_shortLaunch
       (I := 𝓘(Real, E)) x).injective
     simp only [vModel, tangentSpaceModelContinuousLinearEquiv_apply]
     rfl
-  change ¬ IsConjVec (I := 𝓘(Real, E)) gExt hExt x vModel
+  change ¬ ConjugatePoint.IsConjVec (I := 𝓘(Real, E)) gExt hExt x vModel
   let γ : ℝ → E := intrinsicGeodesic (I := 𝓘(ℝ, E)) gExt hExt x v
-  have hradial : VolumeComparison.radialCurve (I := 𝓘(ℝ, E)) gExt x vModel = γ := by
-    have h := radialCurve_eq_intrinsicGeodesic (I := 𝓘(ℝ, E)) gExt hExt x vModel
+  have hradial : Exponential.radialCurve (I := 𝓘(ℝ, E)) gExt x vModel = γ := by
+    have h := Exponential.Intrinsic.radialCurve_eq_intrinsicGeodesic (I := 𝓘(ℝ, E)) gExt hExt x vModel
     rw [hvModelT] at h
     exact h
   have hvnn : 0 ≤ gExt.inner x v v := metric_inner_self_nonneg gExt x v
@@ -1977,49 +2605,53 @@ theorem intrinsicExt_not_conj_of_shortLaunch
     have hv' : Real.sqrt (gExt.inner x v v) ≤ L := hv
     have hsqrt0 := Real.sqrt_nonneg (gExt.inner x v v)
     have hL0 : 0 ≤ L := hsqrt0.trans hv'
-    nlinarith [Real.sq_sqrt hvnn]
+    calc
+      gExt.inner x v v = Real.sqrt (gExt.inner x v v) ^ 2 :=
+        (Real.sq_sqrt hvnn).symm
+      _ ≤ L ^ 2 := by
+        simpa only [pow_two] using mul_le_mul hv' hv' hsqrt0 hL0
   have hcurv : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ W : TangentSpace 𝓘(ℝ, E) (γ t),
       gExt.inner (γ t)
         (Geometry.Curvature.riemannOp
-          (Geometry.Connection.LeviCivita (I := 𝓘(ℝ, E)) gExt) (γ t) W
-          (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t)
-          (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t)) W ≤
+          (Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, E)) gExt) (γ t) W
+          (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) γ t)
+          (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) γ t)) W ≤
         (K * L ^ 2) * gExt.inner (γ t) W W := by
     intro t ht W
     have hz : ‖γ t‖ < 3 * R / 4 := by
       simpa only [γ, gExt, hExt, intrinsicExtLaunch] using hfence t (Ioo_subset_Icc_self ht)
     have hquad := intrinsicExtMetric_riemannOp_inner_le (I := I) g hEnorm p hR hloc hz
-      (hRm (γ t) hz) W (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t)
+      (hRm (γ t) hz) W (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) γ t)
     have hspeed : gExt.inner (γ t)
-        (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t)
-        (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t) = gExt.inner x v v := by
-      simpa only [γ, Variation.curveVelocity] using!
-        intrinsicGeodesic_speedSq_eq (I := 𝓘(ℝ, E)) gExt hExt x v t
+        (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) γ t)
+        (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) γ t) = gExt.inner x v v := by
+      simpa only [γ, Connection.ParallelTransport.curveVelocity] using!
+        Exponential.intrinsicGeodesic_speedSq_eq (I := 𝓘(ℝ, E)) gExt hExt x v t
     have hWn : 0 ≤ gExt.inner (γ t) W W := metric_inner_self_nonneg gExt (γ t) W
     calc
       _ ≤ K * gExt.inner (γ t) W W * gExt.inner (γ t)
-          (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t)
-          (Variation.curveVelocity (I := 𝓘(ℝ, E)) γ t) := hquad
+          (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) γ t)
+          (Connection.ParallelTransport.curveVelocity (I := 𝓘(ℝ, E)) γ t) := hquad
       _ = K * gExt.inner (γ t) W W * gExt.inner x v v := by rw [hspeed]
       _ ≤ K * gExt.inner (γ t) W W * L ^ 2 :=
         mul_le_mul_of_nonneg_left hvL (mul_nonneg hK hWn)
-      _ = (K * L ^ 2) * gExt.inner (γ t) W W := by ring
+      _ = (K * L ^ 2) * gExt.inner (γ t) W W := mul_right_comm K _ _
   have hxdom : (show TangentSpace 𝓘(ℝ, E) x from vModel) ∈
-      expDomain (I := 𝓘(ℝ, E)) gExt x := by
-    rw [expDomain_eq_univ_of_completeSpace (I := 𝓘(ℝ, E)) gExt hExt x]
+      Exponential.expDomain (I := 𝓘(ℝ, E)) gExt x := by
+    rw [Exponential.Intrinsic.expDomain_eq_univ_of_completeSpace (I := 𝓘(ℝ, E)) gExt hExt x]
     exact mem_univ _
-  have hinj := injective_mfderiv_expMap_of_curvature_upper_bound
+  have hinj := Exponential.ConjugatePoint.injective_mfderiv_expMap_of_curvature_upper_bound
     (I := 𝓘(ℝ, E)) gExt x vModel hxdom hsmall (by
       rw [hradial]
       exact hcurv)
   have heq : (fun b : E => expMapIntrinsic (I := 𝓘(ℝ, E)) gExt hExt x
       ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm b)) =
-      (fun b : E => expMap (I := 𝓘(ℝ, E)) gExt x
+      (fun b : E => Exponential.expMap (I := 𝓘(ℝ, E)) gExt x
         (show TangentSpace 𝓘(ℝ, E) x from b)) := by
     funext b
     rw [tangentSpaceModelContinuousLinearEquiv_symm_apply,
-      expMap_eq_expMapIntrinsic (I := 𝓘(ℝ, E)) gExt hExt x]
-  unfold IsConjVec
+      Exponential.Intrinsic.expMap_eq_expMapIntrinsic (I := 𝓘(ℝ, E)) gExt hExt x]
+  unfold ConjugatePoint.IsConjVec
   rw [not_not, heq]
   exact hinj.comp (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) vModel).symm.injective
 
@@ -2045,7 +2677,7 @@ theorem intrinsicExt_pair_pos
     (hK : 0 ≤ K)
     (hRm :
       ∀ z : E, ‖z‖ < 3 * R / 4 →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (intrinsicFramedExp (I := I) g hEnorm p z) 4
           (Geometry.Curvature.metricRm04At
             (I := I) (M := M) g
@@ -2070,9 +2702,9 @@ theorem intrinsicExt_pair_pos
     let γ : Real → E :=
       intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x u
     let J : Real → E :=
-      intrinsicJacobi (I := 𝓘(Real, E)) gExt hExt x u w
+      Exponential.Variation.intrinsicJacobi (I := 𝓘(Real, E)) gExt hExt x u w
     0 < gExt.inner (γ 1)
-      (CovariantDerivativeAlong.covDerivAlong
+      (Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
         (I := 𝓘(Real, E)) gExt γ J 1) (J 1) := by
   classical
   let eNormedAddCommGroup : NormedAddCommGroup E := inferInstance
@@ -2103,23 +2735,23 @@ theorem intrinsicExt_pair_pos
   let γ : Real → E :=
     intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x u
   let J : Real → E :=
-    intrinsicJacobi (I := 𝓘(Real, E)) gExt hExt x u w
+    Exponential.Variation.intrinsicJacobi (I := 𝓘(Real, E)) gExt hExt x u w
   have hnot :
-      ¬ IsConjVec (I := 𝓘(Real, E)) gExt hExt x (u : E) := by
+      ¬ ConjugatePoint.IsConjVec (I := 𝓘(Real, E)) gExt hExt x (u : E) := by
     simpa only [gExt, hExt] using
       intrinsicExt_not_conj_of_shortLaunch
         (I := I) g hEnorm p hR hloc u hfence hu hK hRm hsmall
   have hJ1 : J 1 ≠ 0 := by
     intro hzero
     apply hnot
-    apply (isConjVec_iff_jacobi
+    apply (ConjugatePoint.isConjVec_iff_jacobi
       (I := 𝓘(Real, E)) gExt hExt x (u : E)).mpr
     refine ⟨w, hwne, ?_⟩
     have hzeroT :
-        intrinsicJacobi (I := 𝓘(Real, E)) gExt hExt x u w 1 = 0 := by
+        Exponential.Variation.intrinsicJacobi (I := 𝓘(Real, E)) gExt hExt x u w 1 = 0 := by
       apply tangent_eq_zero_of_model_self (E := E)
       convert hzero using 1; rfl
-    change intrinsicJacobi
+    change Exponential.Variation.intrinsicJacobi
       (I := 𝓘(Real, E)) gExt hExt x u w 1 = 0
     exact hzeroT
   have hγ :
@@ -2129,28 +2761,28 @@ theorem intrinsicExt_pair_pos
         (I := 𝓘(Real, E)) gExt hExt x u
   have hJdiff (t : Real) :
       DifferentiableAt Real
-        (CovariantDerivativeAlong.chartRepAt
+        (Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt
           (I := 𝓘(Real, E)) γ J t) t := by
     simpa only [γ, J] using
-      (intrinsicJacobi_diff
+      (Exponential.Variation.intrinsicJacobi_diff
         (I := 𝓘(Real, E)) gExt hExt x u w t).1
   have hDJdiff (t : Real) :
       DifferentiableAt Real
-        (CovariantDerivativeAlong.chartRepAt
+        (Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.chartRepAt
           (I := 𝓘(Real, E)) γ
-          (fun s => CovariantDerivativeAlong.covDerivAlong
+          (fun s => Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
             (I := 𝓘(Real, E)) gExt γ J s) t) t := by
     simpa only [γ, J] using
-      (intrinsicJacobi_diff
+      (Exponential.Variation.intrinsicJacobi_diff
         (I := 𝓘(Real, E)) gExt hExt x u w t).2
   have hJacobian :
-      Variation.IsJacobiAlong (I := 𝓘(Real, E)) gExt γ J := by
-    exact intrinsic_jacobi
+      Variation.Jacobi.IsJacobiAlong (I := 𝓘(Real, E)) gExt γ J := by
+    exact Exponential.Variation.intrinsic_jacobi
       (I := 𝓘(Real, E)) gExt hExt x (u : E) (w : E)
   have hJ0 : J 0 = 0 := by
     simpa only [J, tangentSpaceModelContinuousLinearEquiv_apply] using
       tangent_eq_zero_model_self (E := E)
-        (intrinsicJacobi_zero
+        (Exponential.Variation.intrinsicJacobi_zero
           (I := 𝓘(Real, E)) gExt hExt x u w)
   let ell : Real := Real.sqrt (gExt.inner x u u)
   have hell0 : 0 ≤ ell := Real.sqrt_nonneg _
@@ -2159,8 +2791,7 @@ theorem intrinsicExt_pair_pos
   have hvnn : 0 ≤ gExt.inner x u u :=
     metric_inner_self_nonneg gExt x u
   have hsqLe : ell ^ 2 ≤ L ^ 2 := by
-    have hL0 : 0 ≤ L := hell0.trans hellL
-    nlinarith
+    simpa only [pow_two] using mul_le_mul hellL hellL hell0 (hell0.trans hellL)
   have hellSq : gExt.inner x u u = ell ^ 2 := by
     dsimp only [ell]
     exact (Real.sq_sqrt hvnn).symm
@@ -2171,11 +2802,11 @@ theorem intrinsicExt_pair_pos
       ∀ t ∈ Set.Icc (0 : Real) 1,
         gExt.inner (γ t)
             (Geometry.Curvature.riemannOp
-              (Geometry.Connection.LeviCivita
+              (Geometry.Connection.leviCivitaConnection
                 (I := 𝓘(Real, E)) gExt)
               (γ t) (J t)
-              (Variation.curveVelocity (I := 𝓘(Real, E)) γ t)
-              (Variation.curveVelocity (I := 𝓘(Real, E)) γ t))
+              (Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E)) γ t)
+              (Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E)) γ t))
             (J t) ≤
           κ * gExt.inner (γ t) (J t) (J t) := by
     intro t ht
@@ -2184,11 +2815,11 @@ theorem intrinsicExt_pair_pos
     have hquad :=
       intrinsicExtMetric_riemannOp_inner_le
         (I := I) g hEnorm p hR hloc hz (hRm (γ t) hz)
-          (J t) (Variation.curveVelocity (I := 𝓘(Real, E)) γ t)
+          (J t) (Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E)) γ t)
     have hspeedEq :
         gExt.inner (γ t)
-            (Variation.curveVelocity (I := 𝓘(Real, E)) γ t)
-            (Variation.curveVelocity (I := 𝓘(Real, E)) γ t) =
+            (Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E)) γ t)
+            (Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E)) γ t) =
           gExt.inner x u u := by
       change gExt.inner
           (intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x u t)
@@ -2197,19 +2828,19 @@ theorem intrinsicExt_pair_pos
           (mfderiv 𝓘(Real, Real) 𝓘(Real, E)
             (intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x u) t 1) =
         gExt.inner x u u
-      convert intrinsicGeodesic_speedSq_eq
+      convert Exponential.intrinsicGeodesic_speedSq_eq
         (I := 𝓘(Real, E)) gExt hExt x u t using 1
     calc
       _ ≤ K * gExt.inner (γ t) (J t) (J t) *
           gExt.inner (γ t)
-            (Variation.curveVelocity (I := 𝓘(Real, E)) γ t)
-            (Variation.curveVelocity (I := 𝓘(Real, E)) γ t) := by
+            (Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E)) γ t)
+            (Connection.ParallelTransport.curveVelocity (I := 𝓘(Real, E)) γ t) := by
         simpa only [gExt] using hquad
       _ = κ * gExt.inner (γ t) (J t) (J t) := by
         rw [hspeedEq, hellSq]
         dsimp only [κ]
-        ring
-  exact Variation.jacobi_pair_pos
+        exact mul_right_comm K _ _
+  exact Variation.Jacobi.jacobi_pair_pos
     (I := 𝓘(Real, E)) gExt γ J zero_le_one isOpen_univ (subset_univ _)
     (hγ.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)).contMDiffOn
     (fun t _ => hJdiff t) (fun t _ => hDJdiff t) (fun t _ => hJacobian t) hJ0
@@ -2233,7 +2864,7 @@ theorem exists_fenced_ext
         (intrinsicExtMetric (I := I) g hEnorm p hR hloc) γ ∧
       γ 0 = x ∧ γ 1 = y ∧
       (∀ t ∈ Set.Icc (0 : Real) 1, ‖γ t‖ < 3 * R / 4) ∧
-      Variation.arcLength (I := 𝓘(Real, E))
+      Variation.Curve.arcLength (I := 𝓘(Real, E))
           (intrinsicExtMetric (I := I) g hEnorm p hR hloc) γ 0 1 =
         (riemannianEDistOf (I := 𝓘(Real, E))
           (intrinsicExtMetric (I := I) g hEnorm p hR hloc) x y).toReal := by
@@ -2254,20 +2885,20 @@ theorem exists_fenced_ext
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) :=
     fun z v => enorm_eq_sqrt_inner_self (E := E) gExt z v
   let γ : Real → E :=
-    minJoin (I := 𝓘(Real, E)) gExt hExt x y
+    Comparison.Convexity.minJoin (I := 𝓘(Real, E)) gExt hExt x y
   refine ⟨γ, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact intrinsicGeodesic_contMDiff
       (I := 𝓘(Real, E)) gExt hExt x
-        (minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
+        (Comparison.Convexity.minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
   · exact intrinsicGeodesic_isGeodesic
       (I := 𝓘(Real, E)) gExt hExt x
-        (minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
-  · exact minJoin_zero (I := 𝓘(Real, E)) gExt hExt x y
-  · exact minJoin_one (I := 𝓘(Real, E)) gExt hExt x y
+        (Comparison.Convexity.minimizingVec (I := 𝓘(Real, E)) gExt hExt x y)
+  · exact Comparison.Convexity.minJoin_zero (I := 𝓘(Real, E)) gExt hExt x y
+  · exact Comparison.Convexity.minJoin_one (I := 𝓘(Real, E)) gExt hExt x y
   · simpa only [γ, gExt, intrinsicExtJoin] using
       intrinsicExtJoin_fenced (I := I) g hEnorm p hR h4aR hloc hx hy
   · simpa only [γ, gExt, riemannianEDistOf] using
-      minJoin_arcLength (I := 𝓘(Real, E)) gExt hExt x y
+      Comparison.Convexity.minJoin_arcLength (I := 𝓘(Real, E)) gExt hExt x y
 
 theorem exists_fenced_min
     (g : SmoothRiemannianMetric I M)
@@ -2319,7 +2950,7 @@ theorem exists_fenced_min
   simpa only [join, dite_eq_left hx, dite_eq_left hy] using hspec
 
 open DifferentialGeometry.Geometry.Operator (hessFun) in
-open DifferentialGeometry.Geometry.Riemannian.Variation (curveVelocity) in
+open DifferentialGeometry.Geometry.Connection.ParallelTransport (curveVelocity) in
 theorem intrinsicBranch_hess_pos
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
@@ -2332,7 +2963,7 @@ theorem intrinsicBranch_hess_pos
     (hK : 0 ≤ K)
     (hRm :
       ∀ z : E, ‖z‖ < 3 * R / 4 →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
           (intrinsicFramedExp (I := I) g hEnorm p z) 4
           (Geometry.Curvature.metricRm04At
             (I := I) (M := M) g
@@ -2363,13 +2994,13 @@ theorem intrinsicBranch_hess_pos
     let hExt : ∀ (z : E) (v : TangentSpace 𝓘(Real, E) z),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) :=
       fun z v =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z v
-    ∀ (B : ExponentialInverseBranch (I := 𝓘(Real, E)) gExt hExt x),
+    ∀ (B : Exponential.Inverse.Branch.ExponentialInverseBranch (I := 𝓘(Real, E)) gExt hExt x),
       (u : E) ∈ B.hom.source →
       ∀ {Y : E}, Y ≠ 0 →
         0 < hessFun (I := 𝓘(Real, E)) gExt
-          (branchEnergy (I := 𝓘(Real, E)) gExt B)
+          (Exponential.Inverse.branchEnergy (I := 𝓘(Real, E)) gExt B)
           (expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x u) Y Y := by
   classical
   let gExt := intrinsicExtMetric (I := I) g hEnorm p hR hloc
@@ -2388,14 +3019,14 @@ theorem intrinsicBranch_hess_pos
   let hExt : ∀ (z : E) (v : TangentSpace 𝓘(Real, E) z),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) :=
     fun z v =>
-        tensor0SBundle_enorm_eq_riemannianBundle_enorm
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := 𝓘(Real, E)) gExt z v
   change
-    ∀ (B : ExponentialInverseBranch (I := 𝓘(Real, E)) gExt hExt x),
+    ∀ (B : Exponential.Inverse.Branch.ExponentialInverseBranch (I := 𝓘(Real, E)) gExt hExt x),
       u ∈ B.hom.source →
       ∀ {Y : E}, Y ≠ 0 →
         0 < hessFun (I := 𝓘(Real, E)) gExt
-          (branchEnergy (I := 𝓘(Real, E)) gExt B)
+          (Exponential.Inverse.branchEnergy (I := 𝓘(Real, E)) gExt B)
           (expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt x u) Y Y
   intro B huB Y hY
   let γ := intrinsicGeodesic (I := 𝓘(Real, E)) gExt hExt x u
@@ -2403,13 +3034,14 @@ theorem intrinsicBranch_hess_pos
   have hell0 : 0 ≤ ell := Real.sqrt_nonneg _
   have hellL : ell ≤ L := huL
   have hL0 : 0 ≤ L := hell0.trans hellL
-  have hsqLe : ell ^ 2 ≤ L ^ 2 := by nlinarith
+  have hsqLe : ell ^ 2 ≤ L ^ 2 := by
+    simpa only [pow_two] using mul_le_mul hellL hellL hell0 hL0
   have hvnn : 0 ≤ gExt.inner x u u := metric_inner_self_nonneg gExt x u
   have hellSq : gExt.inner x u u = ell ^ 2 := (Real.sq_sqrt hvnn).symm
   let κ : Real := K * ell ^ 2
   have hκ : κ < (Real.pi / 2) ^ 2 :=
     (mul_le_mul_of_nonneg_left hsqLe hK).trans_lt hsmall
-  apply branchEnergy_hess_pos (I := 𝓘(Real, E)) B huB hκ ?_ Y hY
+  apply Exponential.Variation.branchEnergy_hess_pos (I := 𝓘(Real, E)) B huB hκ ?_ Y hY
   dsimp only
   intro t ht v
   have hz : ‖γ t‖ < 3 * R / 4 := by
@@ -2420,7 +3052,7 @@ theorem intrinsicBranch_hess_pos
       (curveVelocity (I := 𝓘(Real, E)) γ t)
       (curveVelocity (I := 𝓘(Real, E)) γ t) = gExt.inner x u u := by
     simpa only [γ, curveVelocity] using!
-      intrinsicGeodesic_speedSq_eq (I := 𝓘(Real, E)) gExt hExt x u t
+      Exponential.intrinsicGeodesic_speedSq_eq (I := 𝓘(Real, E)) gExt hExt x u t
   calc
     _ ≤ K * gExt.inner (γ t) v v * gExt.inner (γ t)
         (curveVelocity (I := 𝓘(Real, E)) γ t)
@@ -2428,11 +3060,11 @@ theorem intrinsicBranch_hess_pos
     _ = κ * gExt.inner (γ t) v v := by
       rw [hspeed, hellSq]
       dsimp only [κ]
-      ring
+      exact mul_right_comm K _ _
 
-end CheegerGromovTaylor
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback
 
 end

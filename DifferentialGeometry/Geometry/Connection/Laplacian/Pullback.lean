@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.Pullback
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.Pullback
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle CovariantDerivative
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -76,7 +79,7 @@ theorem map_rawBundleConnLap_pullbackFiberwiseLinearEquiv
   apply Finset.sum_congr rfl
   intro i _
   exact map_secondCovDeriv_pullbackFiberwiseLinearEquiv
-    φ hφ (LeviCivita g) cov s (smoothOrthoFrame g x i) x (smoothOrthoFrame g x i x)
+    φ hφ (leviCivitaConnection g) cov s (smoothOrthoFrame g x i) x (smoothOrthoFrame g x i x)
 
 theorem rawBundleConnLap_pullbackFiberwiseLinearEquiv
     (φ : ∀ x, V₁ x ≃ₗ[ℝ] V₂ x)

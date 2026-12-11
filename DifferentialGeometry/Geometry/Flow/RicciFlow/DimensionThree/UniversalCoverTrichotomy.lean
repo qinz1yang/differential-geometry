@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Rank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Rank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Topology.Covering.UniversalCover
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped _root_.Manifold ContDiff
 
 variable {H : Type} [TopologicalSpace H]
@@ -22,19 +24,18 @@ variable {H : Type} [TopologicalSpace H]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-
 theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hreg : Ioo a b ⊆ D.regular)
     (hR : ∀ t ∈ Ioo a b, ∀ x,
-      (⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ :
+      (⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
             algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
-    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.family.metric t))
+    (hcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (S.metric t))
     (hbound : ∀ u v, a < u → u < v → v < b →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : M,
-        normSq0S (S.family.metric t) x 4 (metricRm04At (S.family.metric t) x) ≤ C)
+        normSq0S (S.metric t) x 4 (metricRm04At (S.metric t) x) ≤ C)
     (hexists : ∀ s ∈ Ioo a b, ∀ (N : Type)
         [TopologicalSpace N]
         [ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N]
@@ -46,39 +47,35 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       ∃ (d : ℝ) (hsd : s < d),
         ∃ Q : CompleteBoundedCurvatureSolutionOn
           (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (M := N)
-          (D := RealTimeInterval.closedOpen s d hsd),
-          Q.solution.base.metric s = h₀ ∧
+          (D := Analysis.TimeInterval.RealTimeInterval.closedOpen s d hsd),
+          Q.solution.metric s = h₀ ∧
           ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico s d, ∀ y : N,
-            normSq0S (Q.solution.base.metric t) y 4
-              (metricRm04At (Q.solution.base.metric t) y) ≤ C)
+            normSq0S (Q.solution.metric t) y 4
+              (metricRm04At (Q.solution.metric t) y) ≤ C)
     (hclosedUnique :
       let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
       let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
       ∀ u v, a < u → (huv : u < v) → v < b →
       ∀ S₁ S₂ : CompleteBoundedCurvatureSolutionOn
         (I := I) (M := UniversalCover M)
-        (D := RealTimeInterval.closed u v huv.le),
+        (D := Analysis.TimeInterval.RealTimeInterval.closed u v huv.le),
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : UniversalCover M,
-        normSq0S (S₁.solution.base.metric t) x 4
-          (metricRm04At (S₁.solution.base.metric t) x) ≤ C) →
+        normSq0S (S₁.solution.metric t) x 4
+          (metricRm04At (S₁.solution.metric t) x) ≤ C) →
       (∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : UniversalCover M,
-        normSq0S (S₂.solution.base.metric t) x 4
-          (metricRm04At (S₂.solution.base.metric t) x) ≤ C) →
-      S₁.solution.base.metric u = S₂.solution.base.metric u →
-      ∀ t ∈ Icc u v, S₁.solution.base.metric t = S₂.solution.base.metric t) :
-    let flat := ((∀ s ∈ Ioo a b, ∀ t ∈ Ioo a b, S.family.metric s = S.family.metric t) ∧
+        normSq0S (S₂.solution.metric t) x 4
+          (metricRm04At (S₂.solution.metric t) x) ≤ C) →
+      S₁.solution.metric u = S₂.solution.metric u →
+      ∀ t ∈ Icc u v, S₁.solution.metric t = S₂.solution.metric t) :
+    let flat := ((∀ s ∈ Ioo a b, ∀ t ∈ Ioo a b, S.metric s = S.metric t) ∧
       ∀ t ∈ Ioo a b, ∀ x u v w,
-        riemannOp (Geometry.Connection.LeviCivita (S.family.metric t))
+        riemannOp (Geometry.Connection.leviCivitaConnection (S.metric t))
           x u v w = 0)
     let product := (∃ (N : Type) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+      (_ : ChartedSpace (DifferentialGeometry.Topology.Morse.MorseModel 2) N),
+      ∃ _ : IsManifold 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) ∞ N,
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ (h : ℝ → SmoothRiemannianMetric
                 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N)
               (F : Diffeomorph
@@ -86,54 +83,49 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
                   𝓘(ℝ, ℝ)) I (N × ℝ) (UniversalCover M) ∞),
               ConnectedSpace N ∧ SimplyConnectedSpace N ∧
               (∀ t ∈ Ioo a b, RiemannianMetricComplete (h t)) ∧
-              (∀ (s : ℝ) (hs : s ∈ Ioo a b), IsSolutionOn ({ base := { metric := h } } :
-                SolutionOn (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
-                  (M := N) (RealTimeInterval.openInterval a b s hs))) ∧
-              (∀ t ∈ Ioo a b, Diffeomorph.pullbackMetricCross
-                (liftedMetric (S.family.metric t)) F =
+              (∀ (s : ℝ) (hs : s ∈ Ioo a b), IsSolutionOn ({ metric := h } :
+                DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2))
+                  (M := N)) (Analysis.TimeInterval.RealTimeInterval.openInterval a b s hs)) ∧
+              (∀ t ∈ Ioo a b, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+                (liftedMetric (S.metric t)) F =
                 (h t).prod (euclideanMetric (E := ℝ))) ∧
               (∀ t ∈ Ioo a b, ∀ y : N, 0 < metricScalarAt (h t) y) ∧
               ∀ t ∈ Ioo a b, ∀ y u v,
                 LinearIndependent ℝ ![u, v] →
-                  0 < Geometry.Riemannian.sectionalCurvature (h t) y u v)
+                  0 < Riemann.SectionalCurvature.sectionalCurvature (h t) y u v)
     let positive := ∀ t ∈ Ioo a b, ∀ x : M, ∀ beta : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
-        beta ≠ 0 → 0 < (twoFormMetricData (S.family.metric t) x).inner
-          (curvatureOperatorEndomorphismAt (S.family.metric t) x
-            ⟨metricRm04At (S.family.metric t) x,
-              metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ beta) beta
+        beta ≠ 0 → 0 < (twoFormMetricData (S.metric t) x).inner
+          (curvatureOperatorEndomorphismAt (S.metric t) x
+            ⟨metricRm04At (S.metric t) x,
+              metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ beta) beta
     (flat ∨ product ∨ positive) ∧
       ¬(flat ∧ product) ∧ ¬(flat ∧ positive) ∧ ¬(product ∧ positive) := by
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
   intro flat product positive
-  let q := fun t (x : M) => Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩)
+  let q := fun t (x : M) => Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩)
   have hflatRank (hf : flat) : ∀ t ∈ Ioo a b, ∀ x, q t x = 0 := by
     intro t ht
     exact curvatureOperatorImageAt_finrank_eq_zero_of_riemannOp_eq_zero
-      (S.family.metric t) (hf.2 t ht)
+      (S.metric t) (hf.2 t ht)
   have hproductRank (hp : product) : ∀ t ∈ Ioo a b, ∀ x, q t x = 1 := by
     obtain ⟨N, htop, hcs, hman, ht2, hσ, h, F, -, -, -, -, hprod, hscalar, -⟩ := hp
-    let _ := htop
-    let _ := hcs
-    let _ := hman
-    let _ := ht2
-    let _ := hσ
     intro t ht x
     let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
     let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
-    have hprod' := Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (hprod t ht)
+    have hprod' := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp (hprod t ht)
     have hr := Geometry.Curvature.DimensionThree.curvatureOperatorImageAt_finrank_pullback_prod_real_eq_one_of_scalar_ne_zero
       (h t) F.symm (by simp [Topology.Morse.MorseModel]) x' (ne_of_gt (hscalar t ht _))
     rw [hprod'] at hr
-    exact (curvatureOperatorImageAt_finrank_liftedMetric (S.family.metric t) x'
+    exact (curvatureOperatorImageAt_finrank_liftedMetric (S.metric t) x'
       (by simp [Topology.Morse.MorseModel])).symm.trans hr
   have hpositiveRank (hp : positive) : ∀ t ∈ Ioo a b, ∀ x, q t x = 3 := by
     intro t ht x
-    have hr := curvatureOperatorImageAt_finrank_eq_of_pos (S.family.metric t) x
-      ⟨metricRm04At (S.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ (hp t ht x)
+    have hr := curvatureOperatorImageAt_finrank_eq_of_pos (S.metric t) x
+      ⟨metricRm04At (S.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ (hp t ht x)
     simpa [q, Topology.Morse.MorseModel] using hr
   have hexclusive : ¬(flat ∧ product) ∧ ¬(flat ∧ positive) ∧ ¬(product ∧ positive) := by
     obtain ⟨s, hs⟩ := exists_between hab
@@ -151,29 +143,29 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       have h3 := hpositiveRank hp s hs default
       omega
   refine ⟨?_, hexclusive⟩
-  let U : SolutionOn (I := I) (M := UniversalCover M) D := S.universalCover
-  have hU : IsSolutionOn U := hS.universalCover S
+  let U : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := UniversalCover M) := S.universalCover
+  have hU : IsSolutionOn U D := hS.universalCover S
   have hUreg : Ioo a b ⊆ D.regular := hreg
   have hUR : ∀ t ∈ Ioo a b, ∀ x : UniversalCover M,
-      (⟨metricRm04At (U.family.metric t) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (U.family.metric t) x⟩ :
+      (⟨metricRm04At (U.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (U.metric t) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := UniversalCover M) x) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := UniversalCover M) := by
     intro t ht x
-    change metricAlgebraicCurvatureTensorAt (I := I) (liftedMetric (S.family.metric t)) x ∈ _
+    change metricAlgebraicCurvatureTensorAt (I := I) (liftedMetric (S.metric t)) x ∈ _
     exact (metricAlgebraicCurvatureTensorAt_lifted_mem_curvatureOperatorNonnegativeCone_iff
-      (S.family.metric t) x).2 (hR t ht (proj x))
-  have hUcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (U.family.metric t) := by
+      (S.metric t) x).2 (hR t ht (proj x))
+  have hUcomplete : ∀ t ∈ Ioo a b, RiemannianMetricComplete (U.metric t) := by
     intro t ht
     exact S.universalCover_complete t (hcomplete t ht)
   have hUbound : ∀ u v, a < u → u < v → v < b →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc u v, ∀ x : UniversalCover M,
-        normSq0S (U.family.metric t) x 4 (metricRm04At (U.family.metric t) x) ≤ C := by
+        normSq0S (U.metric t) x 4 (metricRm04At (U.metric t) x) ≤ C := by
     intro u v hau huv hvb
     obtain ⟨C, hC, hB⟩ := hbound u v hau huv hvb
     exact ⟨C, hC, fun t ht x => by
-      change normSq0S (liftedMetric (S.family.metric t)) x 4
-        (metricRm04At (liftedMetric (S.family.metric t)) x) ≤ C
+      change normSq0S (liftedMetric (S.metric t)) x 4
+        (metricRm04At (liftedMetric (S.metric t)) x) ≤ C
       rw [normSq0S_metricRm04At_liftedMetric]
       exact hB t ht (proj x)⟩
   have hrank := exists_curvatureOperatorImageAt_finrank_eq_on_interval_of_complete_existence_and_uniqueness
@@ -184,14 +176,14 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
     let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
     let x' : UniversalCover M := ⟨x, ⟦PathConnectedSpace.somePath default x⟧⟩
     exact (curvatureOperatorImageAt_finrank_liftedMetric
-      (S.family.metric t) x' (by simp [DifferentialGeometry.Topology.Morse.MorseModel])).symm.trans
+      (S.metric t) x' (by simp [DifferentialGeometry.Topology.Morse.MorseModel])).symm.trans
         (hrank t ht x')
   rcases (by simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using hrset) with rfl | rfl | rfl
   · left
     exact ⟨fun s hs t ht => metric_eq_on_of_curvatureOperatorImageAt_finrank_eq_zero
       S hS hreg hbaseRank hs ht,
       fun t ht => Geometry.Curvature.riemannOp_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero
-        (S.family.metric t) (hbaseRank t ht)⟩
+        (S.metric t) (hbaseRank t ht)⟩
   · obtain ⟨N, htop, hcs, hman, ht2, hσ, h, F, hconn, hsimply, hcomp, hprod,
       -, hsol, hscalar, hsectional⟩ := exists_positive_surface_global_product_on_interval_of_curvatureOperatorImage_rank_eq_one
       U hU hUreg Set.ordConnected_Ioo (Subset.rfl)
@@ -207,15 +199,15 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
     rcases DimensionThree.flow_time_slice_global_trichotomy_at_later_time
       S hS hut (hsub.trans hreg) (fun v hv => hR v (hsub hv)) (hcomplete t ht) with
       ⟨hz, -⟩ | ⟨ho, -⟩ | ⟨-, hp⟩
-    · have hzero : curvatureOperatorEndomorphismAt (S.family.metric t) x
-          ⟨metricRm04At (S.family.metric t) x,
-            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ = 0 := hz x
+    · have hzero : curvatureOperatorEndomorphismAt (S.metric t) x
+          ⟨metricRm04At (S.metric t) x,
+            metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ = 0 := hz x
       have hz' : q t x = 0 := by
-        change Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x _) = 0
-        have hb : curvatureOperatorImageAt (S.family.metric t) x
-            ⟨metricRm04At (S.family.metric t) x,
-              metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ = ⊥ := by
-          change (curvatureOperatorEndomorphismAt (S.family.metric t) x _).range = ⊥
+        change Module.finrank ℝ (curvatureOperatorImageAt (S.metric t) x _) = 0
+        have hb : curvatureOperatorImageAt (S.metric t) x
+            ⟨metricRm04At (S.metric t) x,
+              metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric t) x⟩ = ⊥ := by
+          change (curvatureOperatorEndomorphismAt (S.metric t) x _).range = ⊥
           rw [hzero]
           exact LinearMap.range_zero
         rw [hb]
@@ -227,4 +219,4 @@ theorem whole_flow_trichotomy_exclusive_of_complete_existence_and_uniqueness
       omega
     · exact hp x beta hbeta
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

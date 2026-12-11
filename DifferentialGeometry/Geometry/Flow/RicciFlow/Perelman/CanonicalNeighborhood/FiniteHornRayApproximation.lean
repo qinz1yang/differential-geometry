@@ -1,33 +1,38 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornApproximatePair
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RayClampedParameter
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornApproximatePair
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+public import DifferentialGeometry.Geometry.Geodesic.Completion
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem exists_finiteHorn_ray_approximation_in_subend_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_finiteHorn_ray_approximation_in_subend_depth :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g),
+      H₀ ≤ H.collarDepth → ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          ∃ A : RayApproximation H a b lo hi, A.connectorIndex = outer := by
+          ∃ A : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = outer := by
   classical
-  obtain ⟨H₀, hH₀, hpairs⟩ := exists_finiteHorn_approximate_pair_depth (W := W)
+  obtain ⟨H₀, hH₀, hpairs⟩ := DifferentialGeometry.Geometry.Comparison.Ends.exists_finiteHorn_approximate_pair_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth outer
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ := hpairs g H hdepth outer
   refine ⟨D / 4, by positivity, ?_⟩
   intro a b lo hi hlo _hlohi hia hib hid
-  let ray : Fin 2 → EndRay H.endpoint := ![a, b]
+  let ray : Fin 2 → Geometry.EndRay H.endpoint := ![a, b]
   have hilength (k : Fin 2) : hi k ≤ (ray k).length := by
     fin_cases k
     · exact hia
@@ -74,7 +79,7 @@ theorem exists_finiteHorn_ray_approximation_in_subend_depth :
       hepsT.add ((tendsto_const_nhds (x := R k)).sub (hrhoT k))
   have hparameterError (k : Fin 2) (n : ℕ) (s : ℝ) (hs : s ∈ Icc (lo k) (hi k)) :
       |parameter k n s - s| < error k n :=
-    (clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
+    (Geometry.EndRay.clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
       ⟨((hlo k).trans_le hs.1).le, hs.2.trans (hiR k)⟩).trans_lt
         (by
           simpa only [error, add_comm] using
@@ -102,8 +107,8 @@ theorem exists_finiteHorn_ray_approximation_in_subend_depth :
     parameter_mono := fun k n => by
       change MonotoneOn
         (fun s : ℝ => length n k * (min s (rho k n) / rho k n)) (Icc (lo k) (hi k))
-      exact (clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
-    parameter_mem := fun k n s hs => clamped_ray_parameter_mem (hlength n k).le (hrho k n)
+      exact (Geometry.EndRay.clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
+    parameter_mem := fun k n s hs => Geometry.EndRay.clamped_ray_parameter_mem (hlength n k).le (hrho k n)
       ((hlo k).trans_le hs.1).le
     connectors := fun n s hs t ht => by
       obtain ⟨c, hc0, hc1, hcSmooth, hcMem, hcDist⟩ := hconnect n s hs t ht
@@ -137,13 +142,13 @@ theorem exists_finiteHorn_ray_approximation_in_subend_depth :
       constructor <;> linarith
   }, rfl⟩
 
-theorem exists_finiteHorn_ray_approximation_depth :
-    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g),
-      H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_finiteHorn_ray_approximation_depth :
+    ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g),
+      H₀ ≤ H.collarDepth → ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) → (∀ k, lo k ≤ hi k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          Nonempty (RayApproximation H a b lo hi) := by
-  obtain ⟨H₀, hH₀, happ⟩ := exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
+          Nonempty (DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.RayApproximation H a b lo hi) := by
+  obtain ⟨H₀, hH₀, happ⟩ := DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_finiteHorn_ray_approximation_in_subend_depth (W := W)
   refine ⟨H₀, hH₀, ?_⟩
   intro g H hdepth
   obtain ⟨d, hd, hlocal⟩ := happ g H hdepth 0
@@ -152,23 +157,22 @@ theorem exists_finiteHorn_ray_approximation_depth :
   obtain ⟨A, _hA⟩ := hlocal a b lo hi hlo hlohi hia hib hid
   exact ⟨A⟩
 
-
 omit [SigmaCompactSpace W] in
-theorem finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
-    (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (hsave : ∀ a b : EndRay H.endpoint,
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
+    (hsave : ∀ a b : Geometry.EndRay H.endpoint,
       dist (a.point a.length) (b.point b.length) < a.length + b.length) :
-    ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : EndRay H.endpoint,
+    ∀ outer : ℕ, ∃ d : ℝ, 0 < d ∧ ∀ a b : Geometry.EndRay H.endpoint,
         ∀ lo hi : Fin 2 → ℝ, (∀ k, 0 < lo k) →
           hi 0 ≤ a.length → hi 1 ≤ b.length → (∀ k, hi k ≤ d) →
-          ∃ A : RayApproximation H a b lo hi, A.connectorIndex = outer := by
+          ∃ A : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.RayApproximation H a b lo hi, A.connectorIndex = outer := by
   classical
   intro outer
   obtain ⟨target, middle, D, hD, htarget, hmiddle, hcapture, hpair⟩ :=
-    finiteHorn_approximate_pair_of_endRay_dist_lt_sum g H hsave outer
+    DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.approximate_pair_of_endRay_dist_lt_sum g H hsave outer
   refine ⟨D / 4, by positivity, ?_⟩
   intro a b lo hi hlo hia hib hid
-  let ray : Fin 2 → EndRay H.endpoint := ![a, b]
+  let ray : Fin 2 → Geometry.EndRay H.endpoint := ![a, b]
   have hilength (k : Fin 2) : hi k ≤ (ray k).length := by
     fin_cases k
     · exact hia
@@ -215,7 +219,7 @@ theorem finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
       hepsT.add ((tendsto_const_nhds (x := R k)).sub (hrhoT k))
   have hparameterError (k : Fin 2) (n : ℕ) (s : ℝ) (hs : s ∈ Icc (lo k) (hi k)) :
       |parameter k n s - s| < error k n :=
-    (clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
+    (Geometry.EndRay.clamped_ray_parameter_error (hrho k n) (hrhoR k n).le
       ⟨((hlo k).trans_le hs.1).le, hs.2.trans (hiR k)⟩).trans_lt
         (by
           simpa only [error, add_comm] using
@@ -243,8 +247,8 @@ theorem finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
     parameter_mono := fun k n => by
       change MonotoneOn
         (fun s : ℝ => length n k * (min s (rho k n) / rho k n)) (Icc (lo k) (hi k))
-      exact (clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
-    parameter_mem := fun k n s hs => clamped_ray_parameter_mem (hlength n k).le (hrho k n)
+      exact (Geometry.EndRay.clamped_ray_parameter_monotone (hlength n k).le (hrho k n)).monotoneOn _
+    parameter_mem := fun k n s hs => Geometry.EndRay.clamped_ray_parameter_mem (hlength n k).le (hrho k n)
       ((hlo k).trans_le hs.1).le
     connectors := fun n s hs t ht => by
       obtain ⟨c, hc0, hc1, hcSmooth, hcMem, hcDist⟩ := hconnect n s hs t ht
@@ -278,5 +282,4 @@ theorem finiteHorn_ray_approximation_in_subend_of_endRay_dist_lt_sum
       constructor <;> linarith
   }, rfl⟩
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

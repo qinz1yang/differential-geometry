@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.Face
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.FaceCompatibility
+module
+
+public import DifferentialGeometry.Topology.Simplex.FaceCompatibility
+
+@[expose] public section
 
 noncomputable section
 

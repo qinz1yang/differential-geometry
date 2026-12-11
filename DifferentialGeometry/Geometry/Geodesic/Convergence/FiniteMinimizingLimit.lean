@@ -1,31 +1,16 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteCurveFlow
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+module
 
-/-!
-# LC50′: minimizing directions converge to a minimizing direction of a finite-order limit
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 
-Finite-order twin of X84's LC50 (`exists_subseq_inward_direction_limit`,
-BufferedMinimizingLimit.lean), for LFR14-shaped data: a `C^{r+1}` metric `G` (`1 ≤ r`) on a proper
-manifold `N` carrying its distance, complete smooth `(M i, g i)` carrying their distances, partial
-diffeomorphisms `j i : N → M i` of order `K ≥ 2` with exhausting sources, `C¹` convergence of the
-pulled-back chart coefficients in every extended chart, distance distortion tending to zero on
-balls around `q`, and coverage of the balls around `j i q`.
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
+open DifferentialGeometry.Geometry.Comparison
 
-Route (chart by chart, sheet-LC50P.md): the inverse images of the unit minimizing directions are
-bounded in one tangent chart at a limit base point (`exists_subseq_tendsto_inverse_unit_finite`);
-the lifted geodesics solve the chart equations of the actual pulled-back coefficients
-(`hasDerivAt_chart_inverseLift`), whose sprays converge (`tendstoUniformlyOn_metricSpray_pullback`),
-so they converge to the `G`-geodesic (`finite_curve_tendsto_on_Icc`); the endpoint is identified by
-the distortion clause (`finite_inverseLift_endpoint`), and the limit is a segment by the triangle
-inequality (`dist_expMap_smul_eq_of_endpoint`).
+@[expose] public section
 
-* `exists_subseq_minimizing_direction_limit_finite` (**LC50′, moving endpoints**).
-* `exists_subseq_inward_direction_limit_finite` (fixed endpoint, X84's shape).
-* `exists_subseq_minimizing_direction_limit_finite_of_isCompact` (endpoints in a compact set).
--/
+section FinitePullbackSpray
 
 set_option autoImplicit false
 
@@ -34,14 +19,311 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+  {M : ℕ → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
+  [∀ i, IsManifold I ∞ (M i)]
+
+local instance pullbackSprayDual : DifferentialGeometry.ContinuousDualEquiv E :=
+  IsCoercive.continuousDualEquivOfFiniteDimensional
+
+theorem contDiffOn_metricSpray_chartCoeff {r : ℕ∞} (hr : 1 ≤ r)
+    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _)) (x₀ : N) :
+    ContDiffOn ℝ 1 (metricSpray (chartCoeff G x₀)) ((extChartAt I x₀).target ×ˢ univ) :=
+  Equation.metricSpray_contDiffOn_succ (n := 1) (isOpen_extChartAt_target x₀)
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).of_le (by norm_num))
+    (fun _ hy => ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
+      chartCoeff_pos G x₀ hy hv)
+
+theorem tendstoUniformlyOn_metricSpray_pullback {r : ℕ∞} (hr : 1 ≤ r)
+    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
+    (g : ∀ i, SmoothRiemannianMetric I (M i)) {K : ℕ} (hK : 2 ≤ K)
+    (j : ∀ i, PartialDiffeomorph I I N (M i) K)
+    (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
+    (hconv : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt I x).target →
+      MapCPConvergenceOn L 1
+        (fun i => pullbackMetricCoefficients (g i) ((j i : N → M i) ∘ (extChartAt I x).symm))
+        (chartCoeff G x))
+    (x₀ : N) {C : Set (E × E)} (hC : IsCompact C)
+    (hCt : C ⊆ (extChartAt I x₀).target ×ˢ univ) :
+    TendstoUniformlyOn
+      (fun i => metricSpray
+        (pullbackMetricCoefficients (g i) ((j i : N → M i) ∘ (extChartAt I x₀).symm)))
+      (metricSpray (chartCoeff G x₀)) atTop C := by
+  have hKle : ((K : ℕ) : ℕ∞ω) ≤ (∞ : ℕ∞ω) := by exact_mod_cast le_top
+  set φ := extChartAt I x₀ with hφ
+  have hU : IsOpen φ.target := isOpen_extChartAt_target x₀
+  have hK₀ : IsCompact (Prod.fst '' C) := hC.image continuous_fst
+  have hK₀U : Prod.fst '' C ⊆ φ.target := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact (hCt hz).1
+  obtain ⟨V, hVo, hK₀V, hVU, hVc⟩ := exists_open_between_and_isCompact_closure hK₀ hU hK₀U
+  have hW : IsCompact (φ.symm '' closure V) :=
+    hVc.image_of_continuousOn ((continuousOn_extChartAt_symm x₀).mono hVU)
+  obtain ⟨i₁, hi₁⟩ := eventually_atTop.1 (hexh _ hW)
+  have hshift : StrictMono (fun i : ℕ => i + i₁) := fun a b hab => Nat.add_lt_add_right hab i₁
+  let b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ := fun i =>
+    pullbackMetricCoefficients (g (i + i₁)) ((j (i + i₁) : N → M (i + i₁)) ∘ φ.symm)
+  have hb : ∀ i, ContDiffOn ℝ 1 (b i) V := by
+    intro i
+    have hF : ContMDiffOn 𝓘(ℝ, E) I K ((j (i + i₁) : N → M (i + i₁)) ∘ φ.symm) V :=
+      (j (i + i₁)).contMDiffOn.comp
+        (((contMDiffOn_extChartAt_symm x₀).of_le hKle).mono (subset_closure.trans hVU))
+        (fun y hy => hi₁ (i + i₁) (Nat.le_add_left i₁ i) ⟨y, subset_closure hy, rfl⟩)
+    exact Bundle.ContMDiffRiemannianMetric.contDiffOn_pullback_inner (g (i + i₁)) (r := 1) (s := (K : ℕ∞ω)) (by exact_mod_cast le_top)
+      (by exact_mod_cast hK) hVo hF
+  have hbInf : ContDiffOn ℝ 1 (chartCoeff G x₀) V :=
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).of_le (by norm_num)).mono
+      (subset_closure.trans hVU)
+  have hco : ∀ y ∈ V, IsCoercive (chartCoeff G x₀ y) := fun y hy =>
+    ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
+      chartCoeff_pos G x₀ (hVU (subset_closure hy)) hv
+  have hconvV : ∀ L : Set E, IsCompact L → L ⊆ V → MapCPConvergenceOn L 1 b (chartCoeff G x₀) :=
+    fun L hL hLV => (hconv x₀ L hL (hLV.trans (subset_closure.trans hVU))).comp_subseq hshift
+  have hmain := tendstoUniformlyOn_metricSpray_of_mapCPConvergenceOn hVo b (chartCoeff G x₀)
+    hb hbInf hco hconvV hC (fun z hz => ⟨hK₀V ⟨z, hz, rfl⟩, trivial⟩)
+  rw [Metric.tendstoUniformlyOn_iff] at hmain ⊢
+  intro ε hε
+  obtain ⟨a, ha⟩ := eventually_atTop.1 (hmain ε hε)
+  refine eventually_atTop.2 ⟨a + i₁, fun i hi z hz => ?_⟩
+  obtain ⟨k, rfl⟩ : ∃ k, i = k + i₁ := ⟨i - i₁, by omega⟩
+  exact ha k (by omega) z hz
+
+end DifferentialGeometry.Geometry.Geodesic.Convergence
+
+end
+
+end FinitePullbackSpray
+
+section FiniteCurveFlow
+
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Bundle Metric
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
+
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
+
+local instance curveFlowDual : DifferentialGeometry.ContinuousDualEquiv E :=
+  IsCoercive.continuousDualEquivOfFiniteDimensional
+
+theorem finite_curve_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
+    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
+    (v : N → ℕ → E × E → E × E)
+    (hvconv : ∀ (x : N) (C : Set (E × E)), IsCompact C →
+      C ⊆ (extChartAt I x).target ×ˢ univ →
+      TendstoUniformlyOn (v x) (metricSpray (chartCoeff G x)) atTop C)
+    (q : TangentBundle I N) (Γ : ℕ → ℝ → TangentBundle I N) (pInf : TangentBundle I N)
+    {a b : ℝ} (hab : a ≤ b) (hcont : ∀ i, ContinuousOn (Γ i) (Icc a b))
+    (hderiv : ∀ i, ∀ t ∈ Icc a b, (Γ i t).proj ∈ (chartAt H q.proj).source →
+      HasDerivWithinAt (fun s => extChartAt I.tangent q (Γ i s))
+        (v q.proj i (extChartAt I.tangent q (Γ i t))) (Icc a b) t)
+    (hdomInf : ∀ t ∈ Icc a b, (pInf, t) ∈ G.geodesicFlowDomain)
+    (hchartInf : ∀ t ∈ Icc a b, (G.geodesicFlow pInf t).proj ∈ (chartAt H q.proj).source)
+    (hinit : Tendsto (fun i => Γ i a) atTop (𝓝 (G.geodesicFlow pInf a))) :
+    (∀ᶠ i in atTop, ∀ t ∈ Icc a b, (Γ i t).proj ∈ (chartAt H q.proj).source) ∧
+    TendstoUniformlyOn (fun i t => extChartAt I.tangent q (Γ i t))
+      (fun t => extChartAt I.tangent q (G.geodesicFlow pInf t)) atTop (Icc a b) := by
+  let e :=
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+  have heTarget : e.target ⊆ (extChartAt I q.proj).target ×ˢ univ := by
+    change (extChartAt I.tangent q).target ⊆ _
+    rw [FiberBundle.extChartAt_target]
+    exact fun x hx => ⟨hx.1.1, hx.2⟩
+  have heSource (x : TangentBundle I N) : x ∈ e.source ↔
+      x.proj ∈ (chartAt H q.proj).source := by
+    change x ∈ (extChartAt I.tangent q).source ↔ _
+    rw [extChartAt_source, TangentBundle.mem_chart_source_iff]
+  let gammaInf := G.geodesicFlow pInf
+  have hsourceInf : MapsTo gammaInf (Icc a b) e.source :=
+    fun t ht => (heSource _).mpr (hchartInf t ht)
+  have hlimitODE : ∀ t ∈ Icc a b, HasDerivWithinAt (e ∘ gammaInf)
+      (metricSpray (chartCoeff G q.proj) (e (gammaInf t))) (Icc a b) t := fun t ht =>
+    (G.hasDerivAt_geodesicFlow_chart hr (hdomInf t ht) q (hchartInf t ht)).hasDerivWithinAt
+  have hfield : ContDiffOn ℝ 1 (metricSpray (chartCoeff G q.proj)) e.target :=
+    (contDiffOn_metricSpray_chartCoeff hr G q.proj).mono heTarget
+  have hfieldConv : ∀ C : Set (E × E), IsCompact C → C ⊆ e.target →
+      TendstoUniformlyOn (v q.proj) (metricSpray (chartCoeff G q.proj)) atTop C :=
+    fun C hC hCe => hvconv q.proj C hC (hCe.trans heTarget)
+  have hstageODE : ∀ i, ∀ t ∈ Icc a b, Γ i t ∈ e.source →
+      HasDerivWithinAt (e ∘ Γ i) (v q.proj i (e (Γ i t))) (Icc a b) t :=
+    fun i t ht hs => hderiv i t ht ((heSource _).mp hs)
+  have hstay := eventually_mapsTo_chart_of_coordinate_integralCurve e hab Γ gammaInf (v q.proj)
+    (metricSpray (chartCoeff G q.proj)) hcont hsourceInf hstageODE hlimitODE hfield hfieldConv
+    hinit
+  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_integralCurve e hab Γ gammaInf (v q.proj)
+    (metricSpray (chartCoeff G q.proj)) hcont hsourceInf hstageODE hlimitODE hfield hfieldConv
+    hinit⟩
+  filter_upwards [hstay] with i hi t ht
+  exact (heSource _).mp (hi ht)
+
+private theorem continuousOn_geodesicFlow_Icc {r : ℕ∞} (hr : 1 ≤ r)
+    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
+    (pInf : TangentBundle I N) {a b : ℝ}
+    (hdomInf : ∀ t ∈ Icc a b, (pInf, t) ∈ G.geodesicFlowDomain) :
+    ContinuousOn (G.geodesicFlow pInf) (Icc a b) := fun t ht =>
+  (G.isMIntegralCurveOn_geodesicFlow hr pInf t (hdomInf t ht)).1.mono
+    (fun s hs => hdomInf s hs)
+
+private theorem finite_curve_converges_on_chart_interval {r : ℕ∞} (hr : 1 ≤ r)
+    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
+    (v : N → ℕ → E × E → E × E)
+    (hvconv : ∀ (x : N) (C : Set (E × E)), IsCompact C →
+      C ⊆ (extChartAt I x).target ×ˢ univ →
+      TendstoUniformlyOn (v x) (metricSpray (chartCoeff G x)) atTop C)
+    (q : TangentBundle I N) (Γ : ℕ → ℝ → TangentBundle I N) (pInf : TangentBundle I N)
+    {a b : ℝ} (hab : a ≤ b) (hcont : ∀ i, ContinuousOn (Γ i) (Icc a b))
+    (hderiv : ∀ i, ∀ t ∈ Icc a b, (Γ i t).proj ∈ (chartAt H q.proj).source →
+      HasDerivWithinAt (fun s => extChartAt I.tangent q (Γ i s))
+        (v q.proj i (extChartAt I.tangent q (Γ i t))) (Icc a b) t)
+    (hdomInf : ∀ t ∈ Icc a b, (pInf, t) ∈ G.geodesicFlowDomain)
+    (hchartInf : ∀ t ∈ Icc a b, (G.geodesicFlow pInf t).proj ∈ (chartAt H q.proj).source)
+    (hinit : Tendsto (fun i => Γ i a) atTop (𝓝 (G.geodesicFlow pInf a))) :
+    ∀ t ∈ Icc a b, Tendsto (fun i => Γ i t) atTop (𝓝 (G.geodesicFlow pInf t)) := by
+  obtain ⟨hstay, huniform⟩ := finite_curve_chart_confinement hr G v hvconv q Γ pInf hab hcont
+    hderiv hdomInf hchartInf hinit
+  let e :=
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+  have heSource (x : TangentBundle I N) : x ∈ e.source ↔
+      x.proj ∈ (chartAt H q.proj).source := by
+    change x ∈ (extChartAt I.tangent q).source ↔ _
+    rw [extChartAt_source, TangentBundle.mem_chart_source_iff]
+  intro t ht
+  have hlimsource := (heSource _).mpr (hchartInf t ht)
+  have hchart := huniform.tendsto_at ht
+  have hnative := (e.symm.continuousAt (e.map_source hlimsource)).tendsto.comp hchart
+  rw [e.left_inv hlimsource] at hnative
+  apply hnative.congr'
+  filter_upwards [hstay] with i hi
+  exact e.left_inv ((heSource _).mpr (hi t ht))
+
+theorem finite_curve_tendsto_on_Icc {r : ℕ∞} (hr : 1 ≤ r)
+    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
+    (v : N → ℕ → E × E → E × E)
+    (hvconv : ∀ (x : N) (C : Set (E × E)), IsCompact C →
+      C ⊆ (extChartAt I x).target ×ˢ univ →
+      TendstoUniformlyOn (v x) (metricSpray (chartCoeff G x)) atTop C)
+    (Γ : ℕ → ℝ → TangentBundle I N) (pInf : TangentBundle I N)
+    {a b : ℝ} (hab : a ≤ b) (hcont : ∀ i, ContinuousOn (Γ i) (Icc a b))
+    (hderiv : ∀ (q : TangentBundle I N) (i : ℕ), ∀ t ∈ Icc a b,
+      (Γ i t).proj ∈ (chartAt H q.proj).source →
+      HasDerivWithinAt (fun s => extChartAt I.tangent q (Γ i s))
+        (v q.proj i (extChartAt I.tangent q (Γ i t))) (Icc a b) t)
+    (hdomInf : ∀ t ∈ Icc a b, (pInf, t) ∈ G.geodesicFlowDomain)
+    (hinit : Tendsto (fun i => Γ i a) atTop (𝓝 (G.geodesicFlow pInf a))) :
+    ∀ t ∈ Icc a b, Tendsto (fun i => Γ i t) atTop (𝓝 (G.geodesicFlow pInf t)) := by
+  let good (t : ℝ) := Tendsto (fun i => Γ i t) atTop (𝓝 (G.geodesicFlow pInf t))
+  let A : Set ℝ := {t ∈ Icc a b | ∀ s ∈ Icc a t, good s}
+  have hcontinuous := continuousOn_geodesicFlow_Icc hr G pInf hdomInf
+  have hlocal (t : ℝ) (ht : t ∈ Icc a b) : ∃ δ > 0, ∀ s ∈ ball t δ ∩ Icc a b,
+      (G.geodesicFlow pInf s).proj ∈ (chartAt H (G.geodesicFlow pInf t).proj).source := by
+    let q := G.geodesicFlow pInf t
+    have hnh : (G.geodesicFlow pInf) ⁻¹' (extChartAt I.tangent q).source ∈ 𝓝[Icc a b] t :=
+      (hcontinuous t ht).preimage_mem_nhdsWithin
+        ((isOpen_extChartAt_source (I := I.tangent) q).mem_nhds
+          (mem_extChartAt_source (I := I.tangent) q))
+    obtain ⟨δ, hδ, hsubset⟩ := Metric.mem_nhdsWithin_iff.mp hnh
+    refine ⟨δ, hδ, fun s hs => ?_⟩
+    have hh := hsubset hs
+    change G.geodesicFlow pInf s ∈ (extChartAt I.tangent q).source at hh
+    rw [extChartAt_source, TangentBundle.mem_chart_source_iff] at hh
+    exact hh
+  have hpropagate (q : TangentBundle I N) {u w : ℝ} (hu : a ≤ u) (hw : w ≤ b) (huw : u ≤ w)
+      (hchart : ∀ s ∈ Icc u w, (G.geodesicFlow pInf s).proj ∈ (chartAt H q.proj).source)
+      (hgood : good u) : ∀ s ∈ Icc u w, good s :=
+    finite_curve_converges_on_chart_interval hr G v hvconv q Γ pInf huw
+      (fun i => (hcont i).mono (Icc_subset_Icc hu hw))
+      (fun i s hs hsc => (hderiv q i s (Icc_subset_Icc hu hw hs) hsc).mono
+        (Icc_subset_Icc hu hw))
+      (fun s hs => hdomInf s (Icc_subset_Icc hu hw hs)) hchart hgood
+  have ha : a ∈ A := ⟨left_mem_Icc.mpr hab, fun s hs => by
+    have heq : s = a := le_antisymm hs.2 hs.1
+    simpa only [heq, good] using hinit⟩
+  have hne : A.Nonempty := ⟨a, ha⟩
+  have hbounded : BddAbove A := ⟨b, fun t ht => ht.1.2⟩
+  let T := sSup A
+  have hT : T ∈ Icc a b := ⟨le_csSup hbounded ha, csSup_le hne (fun t ht => ht.1.2)⟩
+  have hbefore : ∀ s ∈ Ico a T, good s := by
+    intro s hs
+    obtain ⟨u, hu, hsu⟩ := (lt_csSup_iff hbounded hne).mp hs.2
+    exact hu.2 s ⟨hs.1, hsu.le⟩
+  have hgoodT : good T := by
+    rcases hT.1.eq_or_lt with hTa | hTa
+    · simpa only [← hTa, good] using hinit
+    obtain ⟨δ, hδ, hchart⟩ := hlocal T hT
+    have hmax : max a (T - δ / 2) < T := max_lt hTa (by linarith)
+    obtain ⟨u, hu, hmaxu⟩ := (lt_csSup_iff hbounded hne).mp hmax
+    have huT : u ≤ T := le_csSup hbounded hu
+    apply hpropagate (G.geodesicFlow pInf T) hu.1.1 hT.2 huT
+      (fun s hs => hchart s ⟨?_, Icc_subset_Icc hu.1.1 hT.2 hs⟩) (hu.2 u ⟨hu.1.1, le_rfl⟩)
+      T ⟨huT, le_rfl⟩
+    rw [mem_ball, Real.dist_eq, abs_lt]
+    have huLower := (le_max_right a (T - δ / 2)).trans_lt hmaxu
+    constructor <;> linarith [hs.1, hs.2]
+  have hTA : T ∈ A := ⟨hT, fun s hs => by
+    rcases hs.2.lt_or_eq with hlt | heq
+    · exact hbefore s ⟨hs.1, hlt⟩
+    · exact heq ▸ hgoodT⟩
+  have hTb : T = b := by
+    apply le_antisymm hT.2
+    by_contra hnot
+    have hlt : T < b := lt_of_not_ge hnot
+    obtain ⟨δ, hδ, hchart⟩ := hlocal T hT
+    let c := min b (T + δ / 2)
+    have hTc : T < c := lt_min hlt (by linarith)
+    have hcb : c ≤ b := min_le_left _ _
+    have hlocals : ∀ s ∈ Icc T c, good s :=
+      hpropagate (G.geodesicFlow pInf T) hT.1 hcb hTc.le
+        (fun s hs => hchart s ⟨?_, Icc_subset_Icc hT.1 hcb hs⟩) hgoodT
+    · have hcA : c ∈ A := ⟨⟨hT.1.trans hTc.le, hcb⟩, fun s hs => by
+        rcases le_or_gt s T with hle | hgt
+        · exact hTA.2 s ⟨hs.1, hle⟩
+        · exact hlocals s ⟨hgt.le, hs.2⟩⟩
+      exact (not_le_of_gt hTc) (le_csSup hbounded hcA)
+    · rw [mem_ball, Real.dist_eq, abs_lt]
+      have hcUpper : c ≤ T + δ / 2 := min_le_right _ _
+      constructor <;> linarith [hs.1, hs.2]
+  simpa only [hTb] using hTA.2
+
+end DifferentialGeometry.Geometry.Geodesic.Convergence
+
+end
+
+end FiniteCurveFlow
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Bundle Metric
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
+
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -52,15 +334,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance minimizingLimitDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-private local instance minimizingLimitBilinNormedGroup :
+local instance minimizingLimitBilinNormedGroup :
     NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
-
-omit [FiniteDimensional ℝ E] in
-private theorem minimizingLimit_two_le {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
-  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
-  calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
-    _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
 
 omit [FiniteDimensional ℝ E] in
 private theorem tendsto_bilin_apply_self {X : Type*} {l : Filter X}
@@ -69,16 +345,14 @@ private theorem tendsto_bilin_apply_self {X : Type*} {l : Filter X}
     Tendsto (fun i => B i (u i) (u i)) l (𝓝 (B₀ u₀ u₀)) := by
   have h1 : Tendsto (fun i => B i (u i)) l (𝓝 (B₀ u₀)) :=
     ((isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E) (F := E →L[ℝ] ℝ)).continuous.tendsto
-      (B₀, u₀)).comp (hB.prodMk_nhds hu)
+      _).comp (hB.prodMk_nhds hu)
   exact ((isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E) (F := ℝ)).continuous.tendsto
-    (B₀ u₀, u₀)).comp (h1.prodMk_nhds hu)
+    _).comp (h1.prodMk_nhds hu)
 
 section Approximants
 
 variable {M' : Type*} [MetricSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
-/-- Lipschitz bound for the radial geodesics of a smooth metric on a complete manifold carrying
-its Riemannian distance (`hmetric`, the convention of T0's approximants: no bundle instances). -/
 theorem dist_expMap_smul_le_of_riemannianEDistOf [CompleteSpace M']
     (g : SmoothRiemannianMetric I M')
     (hmetric : ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
@@ -90,10 +364,9 @@ theorem dist_expMap_smul_le_of_riemannianEDistOf [CompleteSpace M']
     change edist a b = riemannianEDistOf g a b
     rw [edist_dist, hmetric]⟩
   exact @Bundle.ContMDiffRiemannianMetric.dist_expMap_smul_le_of_completeSpace _ _ _ _ _ _ _ _ _ _
-    _ _ ⊤ g hRB hRM _ le_top (isMetricNorm_of_riemannianBundle g) _ v s t
+    _ _ ⊤ g hRB hRM _ le_top (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle g) _ v s t
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [IsManifold I ∞ M'] in
-/-- `d j (d j⁻¹ w) = w` at a point of the source. -/
 theorem mfderiv_apply_mfderiv_symm_of_mem_source {K : ℕ} (hK : 1 ≤ K)
     (j : PartialDiffeomorph I I N M' K) {y : N} (hy : y ∈ j.source) (w : TangentSpace I (j y)) :
     mfderiv I I (j : N → M') y (mfderiv I I (j.symm : M' → N) (j y) w) = w := by
@@ -114,8 +387,6 @@ theorem mfderiv_apply_mfderiv_symm_of_mem_source {K : ℕ} (hK : 1 ≤ K)
   exact h1
 
 omit [FiniteDimensional ℝ E] in
-/-- The chart reading of the inverse image of a vector, measured by the pulled-back coefficients
-of `j` in the chart at `x₀`, is the length of the vector. -/
 theorem pullbackMetricCoefficients_extChartAt_inverse (g : SmoothRiemannianMetric I M')
     {K : ℕ} (hK : 1 ≤ K) (j : PartialDiffeomorph I I N M' K) (x₀ : N) {y : N}
     (hy : y ∈ (extChartAt I x₀).source) (hyj : y ∈ j.source) (w : TangentSpace I (j y)) :
@@ -143,9 +414,6 @@ theorem pullbackMetricCoefficients_extChartAt_inverse (g : SmoothRiemannianMetri
 
 end Approximants
 
-/-- **Unit compactness in one tangent chart.** The inverse images `d(j i)⁻¹ (w i)` of
-`g i`-unit vectors over a compact set of base points have, after extraction, a limit in `TN`,
-and it is `G`-unit. Only the `C⁰` part of the coefficient convergence is used. -/
 theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (g : ∀ i, SmoothRiemannianMetric I (M i)) {K : ℕ} (hK : 1 ≤ K)
@@ -177,7 +445,6 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
   obtain ⟨ρ, hρ, hρsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp htgt
   have hL : IsCompact (closedBall z₀ ρ) := isCompact_closedBall z₀ ρ
   have hconvL := hconv xInf (closedBall z₀ ρ) hL hρsub
-  -- eventual facts along `σ₁`
   have hxsrc : ∀ᶠ i in atTop, x (σ₁ i) ∈ ψ.source :=
     hx₁ ((isOpen_extChartAt_source xInf).mem_nhds (mem_extChartAt_source xInf))
   have hzlim : Tendsto (fun i => ψ (x (σ₁ i))) atTop (𝓝 z₀) :=
@@ -187,9 +454,8 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
   have hjsrc : ∀ᶠ i in atTop, x (σ₁ i) ∈ (j (σ₁ i)).source := by
     filter_upwards [hσ₁.tendsto_atTop.eventually (hexh C hC)] with i hi
     exact hi (hx (σ₁ i))
-  -- the coefficients at the moving point converge to the limit coefficients at `z₀`
   have hccont : ContinuousAt c z₀ :=
-    ((contDiffOn_chartCoeff G (minimizingLimit_two_le hr) xInf).continuousOn).continuousAt htgt
+    ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) xInf).continuousOn).continuousAt htgt
   have hBlim : Tendsto (fun i => b (σ₁ i) (ψ (x (σ₁ i)))) atTop (𝓝 (c z₀)) := by
     refine (hccont.tendsto.comp hzlim).congr_dist ?_
     rw [Metric.tendsto_nhds]
@@ -200,14 +466,13 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     rw [mapDerivNorm, norm_iteratedFDeriv_zero] at h0
     rw [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg, dist_eq_norm, norm_sub_rev]
     exact h0.trans_lt (half_lt_self hε)
-  -- unit identity and the bound on the chart readings
   have hunitζ : ∀ᶠ i in atTop, b (σ₁ i) (ψ (x (σ₁ i))) (ζ (σ₁ i)) (ζ (σ₁ i)) = 1 := by
     filter_upwards [hxsrc, hjsrc] with i hi hij
     rw [← hunit (σ₁ i)]
     exact pullbackMetricCoefficients_extChartAt_inverse (g (σ₁ i)) hK (j (σ₁ i)) xInf hi hij
       (w (σ₁ i))
   have hco : IsCoercive (c z₀) :=
-    DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun _ hv =>
+    ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
       chartCoeff_pos G xInf hz₀t hv
   obtain ⟨κ, hκ, hκu⟩ := hco
   have hnear : ∀ᶠ i in atTop, ‖b (σ₁ i) (ψ (x (σ₁ i))) - c z₀‖ < κ / 2 := by
@@ -223,17 +488,15 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
       simp only [sub_apply]; ring
     have h1 := hκu u
     have hu0 := norm_nonneg u
-    have h2 : ‖B - c z₀‖ * ‖u‖ * ‖u‖ ≤ κ / 2 * ‖u‖ * ‖u‖ := by
-      have := mul_nonneg hu0 hu0
-      nlinarith
+    have h2 : ‖B - c z₀‖ * ‖u‖ * ‖u‖ ≤ κ / 2 * ‖u‖ * ‖u‖ :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hn.le hu0) hu0
     have hsq : κ / 2 * (‖u‖ * ‖u‖) ≤ 1 := by
-      nlinarith [abs_le.mp hle]
+      nlinarith only [h1, h2, hsplit, hi, abs_le.mp hle]
     have hsq' : ‖u‖ * ‖u‖ ≤ 2 / κ := by
-      rw [le_div_iff₀ hκ]; nlinarith
-    nlinarith [sq_nonneg (‖u‖ - 1 / 2)]
-  -- the tangent-chart readings and their extraction
+      rw [le_div_iff₀ hκ]; linarith only [hsq]
+    nlinarith only [hsq', sq_nonneg (‖u‖ - 1 / 2)]
   set v₀ : TangentBundle I N := ⟨xInf, 0⟩ with hv₀
-  let e := (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ v₀).toOpenPartialHomeomorph
+  let e := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ v₀).toOpenPartialHomeomorph
   have heSource (p : TangentBundle I N) : p ∈ e.source ↔ p.proj ∈ (chartAt H xInf).source := by
     change p ∈ (extChartAt I.tangent v₀).source ↔ _
     rw [extChartAt_source, TangentBundle.mem_chart_source_iff]
@@ -281,7 +544,6 @@ theorem exists_subseq_tendsto_inverse_unit_finite {r : ℕ∞} (hr : 1 ≤ r)
     have h1 := ((FiberBundle.continuous_proj E (TangentSpace I)).tendsto v).comp hvlim
     exact tendsto_nhds_unique h1 (hx₁.comp hσ₂t)
   refine ⟨v, hvproj ▸ hxInfC, ?_, σ₁ ∘ σ₂, hσ₁.comp hσ₂, hvlim⟩
-  -- the limit is `G`-unit
   have hve : e v = θ := e.right_inv hθt
   have hvsrc : v ∈ e.source := e.map_target hθt
   have hvchart : v.proj ∈ (chartAt H xInf).source := (heSource v).mp hvsrc
@@ -309,9 +571,6 @@ variable [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)]
   [IsRiemannianManifold I N]
 
 omit [ProperSpace N] in
-/-- **Segments by the triangle inequality.** For a complete `C^{r+1}` metric (`1 ≤ r`) carrying the
-distance and a `G`-unit `u` with `d(x, exp_x(ℓ u)) = ℓ`, the radial geodesic is a segment on
-`[0, ℓ]`. -/
 theorem dist_expMap_smul_eq_of_endpoint [CompleteSpace N] {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -340,16 +599,35 @@ theorem dist_expMap_smul_eq_of_endpoint [CompleteSpace N] {r : ℕ∞} (hr : 1 �
     have htri := dist_triangle4 x (G.expMap (⟨x, a • u⟩ : TangentBundle I N))
       (G.expMap (⟨x, b • u⟩ : TangentBundle I N)) (G.expMap (⟨x, ℓ • u⟩ : TangentBundle I N))
     rw [hℓ] at htri
-    linarith
+    linarith only [h1, h2, h3, htri]
   rcases le_total s t with hst | hst
   · rw [key s t hs ht hst, abs_of_nonpos (sub_nonpos.mpr hst)]; ring
   · rw [dist_comm, key t s ht hs hst, abs_of_nonneg (sub_nonneg.mpr hst)]
 
-/-- **Endpoint identification.** Along a sequence, the inverse lifts `d(j i)⁻¹ (w i)` of minimizing
-unit directions from `j i (x i)` to `j i (y i)` converge to `v`, and `y i → yInf`. Then the
-`G`-geodesic of `v` reaches `yInf` at time `d(v.proj, yInf)`. The lifted geodesics are confined by
-the coverage clause, converge to the `G`-geodesic chart by chart, and the distortion clause moves
-the endpoint from the time `d(j i (x i), j i (y i))` to the limit time. -/
+omit [FiniteDimensional ℝ E] [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N] in
+private theorem minimizingLimit_continuousAt_of_chart
+    (c : ℝ → TangentBundle I N) (t : ℝ)
+    (hproj : ContinuousAt (fun s => (c s).proj) t)
+    (hchart : ContinuousAt (fun s => extChartAt I.tangent (c t) (c s)) t) :
+    ContinuousAt c t := by
+  let e :=
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ (c t)).toOpenPartialHomeomorph
+  have heSource (p : TangentBundle I N) : p ∈ e.source ↔
+      p.proj ∈ (chartAt H (c t).proj).source := by
+    change p ∈ (extChartAt I.tangent (c t)).source ↔ _
+    rw [extChartAt_source, TangentBundle.mem_chart_source_iff]
+  have hev : ∀ᶠ s in 𝓝 t, c s ∈ e.source := by
+    filter_upwards [hproj.preimage_mem_nhds
+      ((chartAt H (c t).proj).open_source.mem_nhds (mem_chart_source H (c t).proj))] with s hs
+    exact (heSource _).mpr hs
+  have hsymm : ContinuousAt (fun s => e.symm (e (c s))) t :=
+    ContinuousAt.comp_of_eq
+      (e.continuousAt_symm (e.map_source ((heSource _).mpr (mem_chart_source H (c t).proj))))
+      hchart rfl
+  refine hsymm.congr ?_
+  filter_upwards [hev] with s hs
+  exact e.left_inv hs
+
 theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
     (hGnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
@@ -380,10 +658,17 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
   set R₀ := dist q v.proj + dist q yInf + 2 with hR₀
   set bR := R₀ + T + 3 with hbR
   have hℓ0 : 0 ≤ ℓ := dist_nonneg
-  have hR₀pos : 0 < R₀ := by positivity
-  -- the geodesics of the approximants
+  have hR₀pos : 0 < R₀ := by
+    linarith only [hR₀, dist_nonneg (x := q) (y := v.proj), dist_nonneg (x := q) (y := yInf)]
+  have hTnonneg : 0 ≤ T := by
+    dsimp only [T]
+    exact add_nonneg hℓ0 zero_le_one
+  have hR₀bR : R₀ ≤ bR := by
+    dsimp only [bR]
+    linarith only [hTnonneg]
+  have hbRpos : 0 < bR := hR₀pos.trans_le hR₀bR
   have hdomM : ∀ i, (g i).geodesicFlowDomain = univ := fun i =>
-    geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g i) (hmetric i)
+    Naturality.geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g i) (hmetric i)
   have hmemM : ∀ i (p : TangentBundle I (M i)) (t : ℝ), (p, t) ∈ (g i).geodesicFlowDomain :=
     fun i p t => Set.eq_univ_iff_forall.mp (hdomM i) (p, t)
   set V : ∀ i, ℝ → TangentBundle I (M i) := fun i =>
@@ -405,37 +690,39 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     have h := (hw i).2
     rw [Metric.infDist_singleton] at h
     exact h
-  -- eventual facts
   have hxball : ∀ᶠ i in atTop, x i ∈ ball q R₀ := hxlim (isOpen_ball.mem_nhds (by
-    rw [mem_ball, dist_comm]; linarith [dist_nonneg (x := q) (y := yInf)]))
+    rw [mem_ball, dist_comm]
+    linarith only [hR₀, dist_nonneg (x := q) (y := yInf)]))
   have hyball : ∀ᶠ i in atTop, y i ∈ ball q R₀ := hy (isOpen_ball.mem_nhds (by
-    rw [mem_ball, dist_comm]; linarith [dist_nonneg (x := q) (y := v.proj)]))
+    rw [mem_ball, dist_comm]
+    linarith only [hR₀, dist_nonneg (x := q) (y := v.proj)]))
   obtain ⟨i₀, hi₀⟩ := eventually_atTop.1 (hxball.and (hyball.and
     ((hexh _ (isCompact_closedBall q bR)).and ((hdist bR 1 one_pos).and
-      (hcover (R₀ + T + 2) bR (by positivity) (by linarith))))))
-  -- confinement of the approximant geodesics
+      (hcover (R₀ + T + 2) bR (by linarith only [hR₀pos, hTnonneg]) (by
+        dsimp only [bR]
+        linarith only))))))
+  have hshift_le (i : ℕ) : i₀ ≤ i + i₀ := Nat.le_add_left i₀ i
   have hin : ∀ i, i₀ ≤ i → ∀ t ∈ Icc 0 T,
       (V i t).proj ∈ (j i).target ∧ (j i).symm (V i t).proj ∈ ball q bR := by
     intro i hi t ht
     obtain ⟨hxi, -, hsi, hdi, hci⟩ := hi₀ i hi
-    have hqb : q ∈ ball q bR := mem_ball_self (by positivity)
-    have hxb : x i ∈ ball q bR := ball_subset_ball (by linarith) hxi
+    have hqb : q ∈ ball q bR := mem_ball_self hbRpos
+    have hxb : x i ∈ ball q bR := _root_.Metric.ball_subset_ball hR₀bR hxi
     have h1 : dist (j i q) (j i (x i)) < R₀ + 1 := by
       have h := hdi q hqb (x i) hxb
       have hqx : dist q (x i) < R₀ := by rw [dist_comm]; exact hxi
-      linarith [(abs_lt.mp h).2]
+      linarith only [hqx, (abs_lt.mp h).2]
     have h2 : dist (j i (x i)) (V i t).proj ≤ t := by
       have h := hLip i 0 t
       rwa [hV0, sub_zero, abs_of_nonneg ht.1] at h
     have h3 : (V i t).proj ∈ ball (j i q) (R₀ + T + 2) := by
       rw [mem_ball, dist_comm]
-      linarith [dist_triangle (j i q) (j i (x i)) (V i t).proj, ht.2]
+      linarith only [h1, h2, dist_triangle (j i q) (j i (x i)) (V i t).proj, ht.2]
     obtain ⟨z, hz, hzeq⟩ := hci h3
     have hzs : z ∈ (j i).source := hsi (ball_subset_closedBall hz)
     refine ⟨hzeq ▸ (j i).map_source hzs, ?_⟩
     rw [← hzeq]
     exact (congrArg (· ∈ ball q bR) ((j i).left_inv hzs)).mpr hz
-  -- the shifted inverse lifts
   set Γ : ℕ → ℝ → TangentBundle I N := fun i t =>
     ⟨(j (i + i₀)).symm (V (i + i₀) t).proj, mfderiv I I ((j (i + i₀)).symm : M (i + i₀) → N)
       (V (i + i₀) t).proj (V (i + i₀) t).snd⟩ with hΓ
@@ -449,14 +736,15 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     rw [Metric.tendstoUniformlyOn_iff] at h ⊢
     intro ε hε
     obtain ⟨a, ha⟩ := eventually_atTop.1 (h ε hε)
-    exact eventually_atTop.2 ⟨a, fun k hk u hu => ha (k + i₀) (by omega) u hu⟩
+    exact eventually_atTop.2 ⟨a, fun k hk u hu =>
+      ha (k + i₀) (Nat.le_add_right_of_le hk) u hu⟩
   have hderivΓ : ∀ (qq : TangentBundle I N) (i : ℕ), ∀ t ∈ Icc 0 T,
       (Γ i t).proj ∈ (chartAt H qq.proj).source →
       HasDerivAt (fun s => extChartAt I.tangent qq (Γ i s))
         (F qq.proj i (extChartAt I.tangent qq (Γ i t))) t := by
     intro qq i t ht hq
     exact hasDerivAt_chart_inverseLift (g (i + i₀)) hK (j (i + i₀))
-      (hmemM (i + i₀) _ t) (hin (i + i₀) (by omega) t ht).1 qq hq
+      (hmemM (i + i₀) _ t) (hin (i + i₀) (hshift_le i) t ht).1 qq hq
   have hcontΓ : ∀ i, ContinuousOn (Γ i) (Icc 0 T) := by
     intro i t ht
     refine ContinuousAt.continuousWithinAt ?_
@@ -469,31 +757,13 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt.comp hVc
     have hjsc : ContinuousAt ((j (i + i₀)).symm : M (i + i₀) → N) (V (i + i₀) t).proj :=
       (j (i + i₀)).symm.contMDiffOn.continuousOn.continuousAt
-        ((j (i + i₀)).open_target.mem_nhds (hin (i + i₀) (by omega) t ht).1)
+        ((j (i + i₀)).open_target.mem_nhds (hin (i + i₀) (hshift_le i) t ht).1)
     have hproj : ContinuousAt (fun s => (Γ i s).proj) t := by
       have h := ContinuousAt.comp_of_eq (g := ((j (i + i₀)).symm : M (i + i₀) → N))
         (f := fun s => (V (i + i₀) s).proj) hjsc hVproj rfl
       exact h
-    set qq := Γ i t with hqq
-    let e :=
-      (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ qq).toOpenPartialHomeomorph
-    have heSource (p : TangentBundle I N) : p ∈ e.source ↔
-        p.proj ∈ (chartAt H qq.proj).source := by
-      change p ∈ (extChartAt I.tangent qq).source ↔ _
-      rw [extChartAt_source, TangentBundle.mem_chart_source_iff]
-    have hd := hderivΓ qq i t ht (mem_chart_source H qq.proj)
-    have hec : ContinuousAt (fun s => e (Γ i s)) t := hd.continuousAt
-    have hev : ∀ᶠ s in 𝓝 t, Γ i s ∈ e.source := by
-      filter_upwards [hproj.preimage_mem_nhds
-        ((chartAt H qq.proj).open_source.mem_nhds (mem_chart_source H qq.proj))] with s hs
-      exact (heSource _).mpr hs
-    have hsymm : ContinuousAt (fun s => e.symm (e (Γ i s))) t :=
-      ContinuousAt.comp_of_eq
-        (e.continuousAt_symm (e.map_source ((heSource _).mpr (mem_chart_source H qq.proj)))) hec
-        rfl
-    refine hsymm.congr ?_
-    filter_upwards [hev] with s hs
-    exact e.left_inv hs
+    exact minimizingLimit_continuousAt_of_chart (Γ i) t hproj
+      (hderivΓ (Γ i t) i t ht (mem_chart_source H (Γ i t).proj)).continuousAt
   have hdomG : G.geodesicFlowDomain = univ := G.geodesicFlowDomain_eq_univ_of_one_le hr hGnorm
   have hshift : Tendsto (fun i : ℕ => i + i₀) atTop atTop := tendsto_add_atTop_nat i₀
   have hinitΓ : Tendsto (fun i => Γ i 0) atTop (𝓝 (G.geodesicFlow v 0)) := by
@@ -502,22 +772,23 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     have h0 : V (i + i₀) 0 = ⟨j (i + i₀) (x (i + i₀)), w (i + i₀)⟩ :=
       (g (i + i₀)).geodesicFlow_zero (r := ⊤) le_top _
     have hxs : x (i + i₀) ∈ (j (i + i₀)).source :=
-      (hi₀ (i + i₀) (by omega)).2.2.1 (ball_subset_closedBall
-        (ball_subset_ball (by linarith) (hi₀ (i + i₀) (by omega)).1))
+      (hi₀ (i + i₀) (hshift_le i)).2.2.1 (ball_subset_closedBall
+        (_root_.Metric.ball_subset_ball hR₀bR (hi₀ (i + i₀) (hshift_le i)).1))
     change (⟨x (i + i₀), _⟩ : TangentBundle I N) =
       ⟨(j (i + i₀)).symm (V (i + i₀) 0).proj, _⟩
     rw [h0]
     exact TotalSpace.ext ((j (i + i₀)).left_inv hxs).symm HEq.rfl
-  have hflow := finite_curve_tendsto_on_Icc hr G F hFconv Γ v (by linarith : (0 : ℝ) ≤ T) hcontΓ
+  have hflow := finite_curve_tendsto_on_Icc hr G F hFconv Γ v hTnonneg hcontΓ
     (fun qq i t ht hq => (hderivΓ qq i t ht hq).hasDerivWithinAt)
     (fun t _ => Set.eq_univ_iff_forall.mp hdomG (v, t)) hinitΓ
-  have hℓT : ℓ ∈ Icc 0 T := ⟨hℓ0, by linarith⟩
+  have hℓT : ℓ ∈ Icc 0 T := ⟨hℓ0, by
+    dsimp only [T]
+    exact le_add_of_nonneg_right zero_le_one⟩
   have hbase : Tendsto (fun i => (Γ i ℓ).proj) atTop (𝓝 (G.geodesicFlow v ℓ).proj) :=
     ((FiberBundle.continuous_proj E (TangentSpace I)).tendsto _).comp (hflow ℓ hℓT)
   have hexpG : G.expMap (⟨v.proj, ℓ • v.snd⟩ : TangentBundle I N) = (G.geodesicFlow v ℓ).proj :=
     G.expMap_smul_eq_proj_geodesicFlow hr v.proj v.snd ℓ
     (Set.eq_univ_iff_forall.mp hdomG (v, ℓ))
-  -- the approximant endpoint times converge to the limit time
   have hℓlim : Tendsto ℓs atTop (𝓝 ℓ) := by
     have hd0 : Tendsto (fun i => ℓs i - dist (x i) (y i)) atTop (𝓝 0) := by
       rw [Metric.tendsto_nhds]
@@ -527,7 +798,6 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       exact hi (x i) hxi (y i) hyi
     have h := hd0.add (hxlim.dist hy)
     simpa only [sub_add_cancel, zero_add] using h
-  -- the lifted points at the limit time converge to `yInf`
   have hgoal : Tendsto (fun i => (Γ i ℓ).proj) atTop (𝓝 yInf) := by
     refine (hy.comp hshift).congr_dist ?_
     set err : ℕ → ℝ := fun i => |dist (j (i + i₀) (Γ i ℓ).proj) (j (i + i₀) (y (i + i₀))) -
@@ -538,15 +808,15 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       filter_upwards [hshift.eventually (hdist bR ε hε)] with i hi
       rw [Real.dist_eq, sub_zero, abs_abs]
       have hyb : y (i + i₀) ∈ ball q bR :=
-        ball_subset_ball (by linarith) (hi₀ (i + i₀) (by omega)).2.1
-      exact hi _ (hin (i + i₀) (by omega) ℓ hℓT).2 _ hyb
+        _root_.Metric.ball_subset_ball hR₀bR (hi₀ (i + i₀) (hshift_le i)).2.1
+      exact hi _ (hin (i + i₀) (hshift_le i) ℓ hℓT).2 _ hyb
     have hℓerr : Tendsto (fun i => |ℓs (i + i₀) - ℓ|) atTop (𝓝 0) := by
       have h := ((hℓlim.comp hshift).sub_const ℓ).abs
       simpa only [Function.comp_apply, sub_self, abs_zero] using h
     have hsum := hℓerr.add herr0
     rw [add_zero] at hsum
     refine squeeze_zero (fun i => dist_nonneg) (fun i => ?_) hsum
-    have hinℓ := hin (i + i₀) (by omega) ℓ hℓT
+    have hinℓ := hin (i + i₀) (hshift_le i) ℓ hℓT
     have hja : j (i + i₀) (Γ i ℓ).proj = (V (i + i₀) ℓ).proj :=
       (j (i + i₀)).right_inv hinℓ.1
     have hjy : j (i + i₀) (y (i + i₀)) = (V (i + i₀) (ℓs (i + i₀))).proj := (hVend _).symm
@@ -556,20 +826,15 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       have := le_abs_self (dist (Γ i ℓ).proj (y (i + i₀)) -
         dist (j (i + i₀) (Γ i ℓ).proj) (j (i + i₀) (y (i + i₀))))
       rw [abs_sub_comm] at this
-      simp only [herr]
-      linarith
+      dsimp only [err]
+      linarith only [this]
     rw [hja, hjy] at hle
     rw [dist_comm]
     simp only [Function.comp_apply]
-    linarith
+    exact hle.trans (add_le_add hL le_rfl)
   rw [hexpG]
   exact tendsto_nhds_unique hbase hgoal
 
-/-- **LC50′ (moving endpoints), finite-order limit.** LFR14-shaped data (`G` of class `C^{r+1}`,
-`1 ≤ r`; `j i` of order `K ≥ 2`; `C¹` chart convergence). For base points `x i` in a compact `C`,
-endpoints `y i → yInf`, and minimizing `g i`-unit directions `w i` from `j i (x i)` to
-`j i (y i)`, a subsequence of the inverse lifts `d(j i)⁻¹ (w i)` converges in `TN` to a minimizing
-`G`-direction `v` from `v.proj ∈ C` to `yInf`, whose radial geodesic is a segment. -/
 theorem exists_subseq_minimizing_direction_limit_finite [∀ i, CompleteSpace (M i)] {r : ℕ∞}
     (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -616,7 +881,6 @@ theorem exists_subseq_minimizing_direction_limit_finite [∀ i, CompleteSpace (M
   · intro s hs t ht
     exact dist_expMap_smul_eq_of_endpoint hr G hGnorm hvunit (by rw [hend]) hs ht
 
-/-- **LC50′, fixed endpoint** (X84's shape; `n = q` gives the base point `p_i = j_i q` of LFR49). -/
 theorem exists_subseq_inward_direction_limit_finite [∀ i, CompleteSpace (M i)] {r : ℕ∞}
     (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -648,9 +912,6 @@ theorem exists_subseq_inward_direction_limit_finite [∀ i, CompleteSpace (M i)]
   exists_subseq_minimizing_direction_limit_finite hr G hGnorm g hmetric hK q j hexh hconv hdist
     hcover hC x hx (fun _ => n) tendsto_const_nhds w hw
 
-/-- **LC50′ with endpoints in a compact set** (the LFR18/LFR26 convenience form): after
-extraction the endpoints converge to some `yInf ∈ D` and the inverse lifts to a minimizing
-`G`-direction towards `yInf`. -/
 theorem exists_subseq_minimizing_direction_limit_finite_of_isCompact [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 1 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -697,4 +958,4 @@ theorem exists_subseq_minimizing_direction_limit_finite_of_isCompact [∀ i, Com
 
 end Limit
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

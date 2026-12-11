@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.ChartSobolevDensity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+
+public section
 
 noncomputable section
 

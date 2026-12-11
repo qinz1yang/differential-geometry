@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ClosedNoncompactLimit
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Component
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ClosedNoncompactLimit
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Component
+
+public section
 
 noncomputable section
 
@@ -20,7 +24,7 @@ theorem exists_disk_energy_minimizer_of_homogeneously_regular
     (γ : freeLoop M) (hγ : IsSmoothEmbeddedLoop (E := E) γ)
     (hfinite : (spanningDiskCompetitors g γ).Nonempty) :
     ∃ (q : C(closedDisk, M)) (τ : C(loopCircle, loopCircle)),
-      IsWeaklyMonotoneOnce τ ∧ τ 0 = 0 ∧
+      DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ ∧ τ 0 = 0 ∧
       τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
       τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle) ∧
       diskTrace q = γ.comp τ ∧ DiskSmoothInterior (E := E) q ∧
@@ -65,7 +69,7 @@ theorem exists_disk_energy_minimizer_of_homogeneously_regular
     rw [disk_energy_inf_eq_component g γ, riemannianDiskEnergy_restrictOpen g C q]
     exact hle
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hgeC⟩ :=
-    exists_weakly_monotone_disks_tendsto_energy_of_contMDiffOn gC γC hγC q
+    DifferentialGeometry.Geometry.exists_weakly_monotone_disk_approximation gC γC hγC q
       (hq.of_le (by simp)) hEC τ hτ hτ0 hτ1 hτ2 htrace
   have heqC := le_antisymm hleC hgeC
   have hconfC := diskMapConformalAt_of_harmonic_energy_minimizer

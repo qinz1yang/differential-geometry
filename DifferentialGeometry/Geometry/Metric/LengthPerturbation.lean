@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -15,7 +19,7 @@ theorem sqrt_inner_comparison_of_metric_difference
     (hmetric : metricDerivNorm 0 g gRef gRef x ≤ δ) (v : TangentSpace I x) :
     Real.sqrt (1 - δ) * Real.sqrt (gRef.inner x v v) ≤ Real.sqrt (g.inner x v v) ∧
       Real.sqrt (g.inner x v v) ≤ Real.sqrt (1 + δ) * Real.sqrt (gRef.inner x v v) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hδ0 : 0 ≤ δ := (Real.sqrt_nonneg _).trans hmetric
   have hv0 := metric_inner_self_nonneg gRef x v
   have h := metricDifference_abs_le g gRef gRef x v v

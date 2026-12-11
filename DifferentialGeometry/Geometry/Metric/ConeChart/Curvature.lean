@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.ConeChart.Connection
-import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentField
+public import DifferentialGeometry.Geometry.Metric.ConeChart.Connection
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.Multilinear
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -57,4 +60,4 @@ theorem metricRm04_coneRadial_eq_zero
   rw [hmul] at hz
   exact (mul_eq_zero.mp hz).resolve_left hr
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart

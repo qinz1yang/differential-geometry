@@ -1,33 +1,26 @@
-import DifferentialGeometry.Geometry.Exponential.Cartan.Local
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
+module
 
-/-!
-# Constant curvature and the three isotropic Thurston models
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Exponential.Cartan.Local
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Thurston.Homogeneous
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
+public import DifferentialGeometry.Geometry.Hyperbolic.ModelChart
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-Chapter 7, survey packet P4. A complete metric on a manifold modeled on `ℝ³` has constant
-sectional curvature `κ ∈ {1, 0, -1}` (`HasConstantSectionalCurvature`, stated with
-`Riemannian.sectionalCurvature` on linearly independent pairs) iff it has a Thurston atlas of
-`constantCurvatureModel κ` (round `S³`, `E³`, coordinate `H³`):
-`hasThurstonAtlas_iff_hasConstantSectionalCurvature`. The converse direction
-`hasConstantSectionalCurvature_of_hasThurstonAtlas` needs no completeness.
-
-The forward direction is the Cartan theorem `modelAtlas_of_riemannOp_eq_smul`, the
-`R(X, Y) Z = κ (⟨Y, Z⟩ X - ⟨X, Z⟩ Y)` version of the library's `κ = 1` Jacobi transfer
-(`expDiff_sq_xfer_smul`, `cartanPartialDiffeomorph_inner_smul`); completeness is used because
-the library's exponential maps are global. The coordinate hyperbolic metric has curvature `-1`
-(`coordinateModelMetric_hyperbolic_hasConstantSectionalCurvature`) as the pullback of the warped
-product `dt² + e^{-2t} g_{ℝ²}` over the whole line, a line version of
-`Curvature/WarpedProduct/Exponential.lean`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -35,14 +28,12 @@ noncomputable section
 
 open Set Function Manifold Bundle
 open scoped Topology Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Cartan
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+open scoped EuclideanSpace
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 section Cartan
 
@@ -60,8 +51,8 @@ variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E H'}
 variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I' ∞ M'] [T2Space M'] [SigmaCompactSpace M']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -71,587 +62,6 @@ variable
   [RiemannianBundle (fun x : M' ↦ TangentSpace I' x)]
   [PseudoEMetricSpace M'] [IsRiemannianManifold I' M'] [CompleteSpace M']
   [IsContinuousRiemannianBundle E (fun x : M' ↦ TangentSpace I' x)]
-
-theorem expDiff_sq_xfer_smul (κ : ℝ)
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (g' : SmoothRiemannianMetric I' M')
-    (hEnorm' : ∀ (x : M') (v : TangentSpace I' x),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x v v)))
-    (p : M) (p' : M') (u w : E)
-    (i : E ≃L[ℝ] E)
-    (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
-    (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
-        X Y Z =
-          κ • (g.inner x Y Z • X - g.inner x X Z • Y))
-    (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
-        X Y Z =
-          κ • (g'.inner x Y Z • X - g'.inner x X Z • Y)) :
-    g'.inner
-        (expMapIntrinsic (I := I') g' hEnorm' p'
-          (show TangentSpace I' p' from i u))
-        (mfderiv 𝓘(ℝ, E) I'
-          (fun v : E => expMapIntrinsic (I := I') g' hEnorm' p'
-            (show TangentSpace I' p' from v))
-          (i u) (i w))
-        (mfderiv 𝓘(ℝ, E) I'
-          (fun v : E => expMapIntrinsic (I := I') g' hEnorm' p'
-            (show TangentSpace I' p' from v))
-          (i u) (i w))
-      =
-    g.inner
-        (expMapIntrinsic (I := I) g hEnorm p
-          (show TangentSpace I p from u))
-        (mfderiv 𝓘(ℝ, E) I
-          (fun v : E => expMapIntrinsic (I := I) g hEnorm p
-            (show TangentSpace I p from v))
-          u w)
-        (mfderiv 𝓘(ℝ, E) I
-          (fun v : E => expMapIntrinsic (I := I) g hEnorm p
-            (show TangentSpace I p from v))
-          u w) := by
-  classical
-  let _ : Nonempty (Fin (Module.finrank ℝ (TangentSpace I p))) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  let Fvar : ℝ → ℝ → M := fun s =>
-    intrinsicGeodesic (I := I) g hEnorm p
-      (show TangentSpace I p from u + s • w)
-  let Fvar' : ℝ → ℝ → M' := fun s =>
-    intrinsicGeodesic (I := I') g' hEnorm' p'
-      (show TangentSpace I' p' from i u + s • i w)
-  let γ : ℝ → M :=
-    intrinsicGeodesic (I := I) g hEnorm p
-      (show TangentSpace I p from u)
-  let γ' : ℝ → M' :=
-    intrinsicGeodesic (I := I') g' hEnorm' p'
-      (show TangentSpace I' p' from i u)
-  let Y : ∀ t : ℝ, TangentSpace I (γ t) := fun t =>
-    mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => Fvar s t) 0 (1 : ℝ)
-  let Y' : ∀ t : ℝ, TangentSpace I' (γ' t) := fun t =>
-    mfderiv 𝓘(ℝ, ℝ) I' (fun s : ℝ => Fvar' s t) 0 (1 : ℝ)
-  let V : ∀ t : ℝ, TangentSpace I (γ t) := fun t =>
-    mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)
-  let V' : ∀ t : ℝ, TangentSpace I' (γ' t) := fun t =>
-    mfderiv 𝓘(ℝ, ℝ) I' γ' t (1 : ℝ)
-  have hFvar : IsSmoothVariation (I := I) Fvar := by
-    change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (8 : ℕ)
-      (fun q : ℝ × ℝ => Fvar q.1 q.2)
-    exact (intrinsicVar_smooth (I := I) g hEnorm p u w).of_le
-      ENat.LEInfty.out
-  have hFvar' : IsSmoothVariation (I := I') Fvar' := by
-    change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I' (8 : ℕ)
-      (fun q : ℝ × ℝ => Fvar' q.1 q.2)
-    exact (intrinsicVar_smooth (I := I') g' hEnorm' p' (i u) (i w)).of_le
-      ENat.LEInfty.out
-  have hcentral : Fvar 0 = γ := by
-    funext t
-    simp only [Fvar, γ, zero_smul, add_zero]
-  have hcentral' : Fvar' 0 = γ' := by
-    funext t
-    simp only [Fvar', γ', zero_smul, add_zero]
-  have hγ : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) γ := by
-    have hincl : ContMDiff 𝓘(ℝ, ℝ)
-        (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
-        (fun t : ℝ => ((0 : ℝ), t)) :=
-      contMDiff_const.prodMk contMDiff_id
-    have hs := (hFvar : ContMDiff _ _ _ _).comp hincl
-    change ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (Fvar 0) at hs
-    rw [hcentral] at hs
-    exact hs
-  have hγ' : ContMDiff 𝓘(ℝ, ℝ) I' (8 : ℕ) γ' := by
-    have hincl : ContMDiff 𝓘(ℝ, ℝ)
-        (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
-        (fun t : ℝ => ((0 : ℝ), t)) :=
-      contMDiff_const.prodMk contMDiff_id
-    have hs := (hFvar' : ContMDiff _ _ _ _).comp hincl
-    change ContMDiff 𝓘(ℝ, ℝ) I' (8 : ℕ) (Fvar' 0) at hs
-    rw [hcentral'] at hs
-    exact hs
-  have hγ0 : γ 0 = p := by
-    simpa only [γ] using
-      intrinsicGeodesic_zero (I := I) g hEnorm p
-        (show TangentSpace I p from u)
-  have hγ0' : γ' 0 = p' := by
-    simpa only [γ'] using
-      intrinsicGeodesic_zero (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u)
-  obtain ⟨basis, hbasis⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-      (I := I) g p
-  have hseed : ∀ a b,
-      g.inner (γ 0) (basis a) (basis b) =
-        if a = b then (1 : ℝ) else 0 := by
-    intro a b
-    rw [hγ0]
-    exact hbasis a b
-  have hseed' : ∀ a b,
-      g'.inner (γ' 0) (i (basis a)) (i (basis b)) =
-        if a = b then (1 : ℝ) else 0 := by
-    intro a b
-    rw [hγ0']
-    with_unfolding_all
-      exact (hi (basis a) (basis b)).trans (hbasis a b)
-  have hγ2 : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ :=
-    hγ.of_le (by norm_num)
-  have hγ2' : ContMDiff 𝓘(ℝ, ℝ) I' (2 : ℕ∞) γ' :=
-    hγ'.of_le (by norm_num)
-  obtain ⟨frame, hframe0, hframeDiff, hframePar, hframeON⟩ :=
-    exists_parallel_frame (I := I) g γ (N := 2) (by norm_num) hγ2
-      (by norm_num : (0 : ℝ) < 1) basis hseed
-  obtain ⟨frame', hframe0', hframeDiff', hframePar', hframeON'⟩ :=
-    exists_parallel_frame (I := I') g' γ' (N := 2) (by norm_num) hγ2'
-      (by norm_num : (0 : ℝ) < 1) (fun a => i (basis a)) hseed'
-  have hVdiff : ∀ t ∈ Icc (0 : ℝ) 1,
-      DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t := by
-    intro t _
-    have h :=
-      velocityField_chartRep_differentiableAt (I := I) Fvar hFvar t
-    rw [hcentral] at h
-    simpa only [V] using h
-  have hVdiff' : ∀ t ∈ Icc (0 : ℝ) 1,
-      DifferentiableAt ℝ (chartRepAt (I := I') γ' V' t) t := by
-    intro t _
-    have h :=
-      velocityField_chartRep_differentiableAt (I := I') Fvar' hFvar' t
-    rw [hcentral'] at h
-    simpa only [V'] using h
-  have hVpar : ∀ t ∈ Icc (0 : ℝ) 1,
-      covDerivAlong (I := I) g γ V t = 0 := by
-    intro t _
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
-      (I := I) g γ t
-      (hγ.contMDiffAt.of_le (by norm_num))
-    simpa only [γ] using
-      intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
-        (show TangentSpace I p from u) t
-  have hVpar' : ∀ t ∈ Icc (0 : ℝ) 1,
-      covDerivAlong (I := I') g' γ' V' t = 0 := by
-    intro t _
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
-      (I := I') g' γ' t
-      (hγ'.contMDiffAt.of_le (by norm_num))
-    simpa only [γ'] using
-      intrinsicGeodesic_isGeodesic (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u) t
-  have hV0 : (V 0 : E) = u := by
-    simpa only [V, γ] using
-      intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p
-        (show TangentSpace I p from u)
-  have hV0' : (V' 0 : E) = i u := by
-    simpa only [V', γ'] using
-      intrinsicGeodesic_mfderiv_zero (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u)
-  have hvelCoord : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a,
-      g.inner (γ t) (frame a t) (V t) = g.inner p (basis a) u := by
-    intro t ht a
-    have hconst :=
-      parallel_transport_preserves_inner_product (I := I) g γ
-        (N := 2) (by norm_num) hγ2
-        (frame a) V (hframeDiff a) hVdiff (hframePar a) hVpar t ht
-    rw [hframe0 a, hγ0] at hconst
-    simpa only [hV0] using hconst
-  have hvelCoord' : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a,
-      g'.inner (γ' t) (frame' a t) (V' t) =
-        g.inner p (basis a) u := by
-    intro t ht a
-    have hconst :=
-      parallel_transport_preserves_inner_product (I := I') g' γ'
-        (N := 2) (by norm_num) hγ2'
-        (frame' a) V' (hframeDiff' a) hVdiff' (hframePar' a) hVpar' t ht
-    rw [hframe0' a, hγ0'] at hconst
-    rw [show V' 0 = i u from hV0'] at hconst
-    exact hconst.trans (hi (basis a) u)
-  have hspeed : ∀ t : ℝ,
-      g.inner (γ t) (V t) (V t) = g.inner p u u := by
-    intro t
-    change g.inner
-        (intrinsicGeodesic (I := I) g hEnorm p
-          (show TangentSpace I p from u) t)
-        (mfderiv 𝓘(ℝ, ℝ) I
-          (intrinsicGeodesic (I := I) g hEnorm p
-            (show TangentSpace I p from u)) t (1 : ℝ))
-        (mfderiv 𝓘(ℝ, ℝ) I
-          (intrinsicGeodesic (I := I) g hEnorm p
-            (show TangentSpace I p from u)) t (1 : ℝ)) =
-      g.inner p (show TangentSpace I p from u)
-        (show TangentSpace I p from u)
-    exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p
-      (show TangentSpace I p from u) t
-  have hspeed' : ∀ t : ℝ,
-      g'.inner (γ' t) (V' t) (V' t) = g.inner p u u := by
-    intro t
-    have hs :=
-      intrinsicGeodesic_speedSq_eq (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u) t
-    change g'.inner
-        (intrinsicGeodesic (I := I') g' hEnorm' p'
-          (show TangentSpace I' p' from i u) t)
-        (mfderiv 𝓘(ℝ, ℝ) I'
-          (intrinsicGeodesic (I := I') g' hEnorm' p'
-            (show TangentSpace I' p' from i u)) t (1 : ℝ))
-        (mfderiv 𝓘(ℝ, ℝ) I'
-          (intrinsicGeodesic (I := I') g' hEnorm' p'
-            (show TangentSpace I' p' from i u)) t (1 : ℝ)) =
-      g.inner p (show TangentSpace I p from u)
-        (show TangentSpace I p from u)
-    exact hs.trans (hi u u)
-  let a0 : Fin (Module.finrank ℝ (TangentSpace I p)) →
-      Fin (Module.finrank ℝ (TangentSpace I p)) → ℝ := fun a b =>
-    κ * (g.inner p u u * (if a = b then 1 else 0) -
-      g.inner p (basis b) u * g.inner p (basis a) u)
-  have hcoef : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
-      g.inner (γ t) (frame a t)
-          ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-              (γ t))
-            (frame b t) (V t) (V t))
-        = a0 a b := by
-    intro t ht a b
-    rw [hR]
-    simp only [map_sub, map_smul, smul_eq_mul]
-    rw [hspeed t, hframeON t ht a b, hvelCoord t ht b, hvelCoord t ht a]
-  have hcoef' : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
-      g'.inner (γ' t) (frame' a t)
-          ((DifferentialGeometry.Geometry.Curvature.riemannOp
-              (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g')
-              (γ' t))
-            (frame' b t) (V' t) (V' t))
-        = a0 a b := by
-    intro t ht a b
-    rw [hR']
-    simp only [map_sub, map_smul, smul_eq_mul]
-    rw [hspeed' t, hframeON' t ht a b, hvelCoord' t ht b, hvelCoord' t ht a]
-  let C : ℝ := ∑ a, ∑ b, |a0 a b|
-  have hC : 0 ≤ C :=
-    Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => abs_nonneg _
-  have hCbound : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a b,
-      |g.inner (γ t) (frame a t)
-        ((DifferentialGeometry.Geometry.Curvature.riemannOp
-            (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
-            (γ t))
-          (frame b t) (V t) (V t))| ≤ C := by
-    intro t ht a b
-    rw [hcoef t ht a b]
-    calc
-      |a0 a b| ≤ ∑ b', |a0 a b'| :=
-        Finset.single_le_sum
-          (s := Finset.univ)
-          (f := fun b' => |a0 a b'|)
-          (fun b' _ => abs_nonneg (a0 a b'))
-          (Finset.mem_univ b)
-      _ ≤ ∑ a', ∑ b', |a0 a' b'| :=
-        Finset.single_le_sum
-          (s := Finset.univ)
-          (f := fun a' => ∑ b', |a0 a' b'|)
-          (fun a' _ => Finset.sum_nonneg fun b' _ => abs_nonneg (a0 a' b'))
-          (Finset.mem_univ a)
-      _ = C := rfl
-  have hYdiff : ∀ t ∈ Icc (0 : ℝ) 1,
-      DifferentiableAt ℝ (chartRepAt (I := I) γ Y t) t := by
-    intro t _
-    have h :=
-      variationField_chartRep_differentiableAt (I := I) Fvar hFvar t
-    rw [hcentral] at h
-    change DifferentiableAt ℝ (chartRepAt (I := I) γ Y t) t at h
-    exact h
-  have hYdiff' : ∀ t ∈ Icc (0 : ℝ) 1,
-      DifferentiableAt ℝ (chartRepAt (I := I') γ' Y' t) t := by
-    intro t _
-    have h :=
-      variationField_chartRep_differentiableAt (I := I') Fvar' hFvar' t
-    rw [hcentral'] at h
-    change DifferentiableAt ℝ (chartRepAt (I := I') γ' Y' t) t at h
-    exact h
-  have hDYdiff : ∀ t ∈ Icc (0 : ℝ) 1,
-      DifferentiableAt ℝ (chartRepAt (I := I) γ
-        (fun s => covDerivAlong (I := I) g γ Y s) t) t := by
-    intro t _
-    have h := variationField_covDeriv_chartRep_differentiableAt
-      (I := I) g Fvar hFvar t
-    rw [hcentral] at h
-    change DifferentiableAt ℝ (chartRepAt (I := I) γ
-      (fun s => covDerivAlong (I := I) g γ Y s) t) t at h
-    exact h
-  have hDYdiff' : ∀ t ∈ Icc (0 : ℝ) 1,
-      DifferentiableAt ℝ (chartRepAt (I := I') γ'
-        (fun s => covDerivAlong (I := I') g' γ' Y' s) t) t := by
-    intro t _
-    have h := variationField_covDeriv_chartRep_differentiableAt
-      (I := I') g' Fvar' hFvar' t
-    rw [hcentral'] at h
-    change DifferentiableAt ℝ (chartRepAt (I := I') γ'
-      (fun s => covDerivAlong (I := I') g' γ' Y' s) t) t at h
-    exact h
-  have hJ : ∀ t ∈ Icc (0 : ℝ) 1, IsJacobiAt (I := I) g γ Y t := by
-    intro t _
-    simpa only [γ, Y, Fvar, zero_smul, add_zero] using
-      intrinsic_jacobi (I := I) g hEnorm p u w t
-  have hJ' : ∀ t ∈ Icc (0 : ℝ) 1, IsJacobiAt (I := I') g' γ' Y' t := by
-    intro t _
-    simpa only [γ', Y', Fvar', zero_smul, add_zero] using
-      intrinsic_jacobi (I := I') g' hEnorm' p' (i u) (i w) t
-  have hY0 : Y 0 = 0 := by
-    have hconst : (fun s : ℝ => Fvar s 0) = fun _ : ℝ => p := by
-      funext s
-      exact intrinsicGeodesic_zero (I := I) g hEnorm p
-        (show TangentSpace I p from u + s • w)
-    simp only [Y]
-    rw [hconst, mfderiv_const]
-    rfl
-  have hY0' : Y' 0 = 0 := by
-    have hconst : (fun s : ℝ => Fvar' s 0) = fun _ : ℝ => p' := by
-      funext s
-      exact intrinsicGeodesic_zero (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u + s • i w)
-    simp only [Y']
-    rw [hconst, mfderiv_const]
-    rfl
-  have hD0 : (covDerivAlong (I := I) g γ Y 0 : E) = w := by
-    simpa only [γ, Y, Fvar, zero_smul, add_zero] using
-      intrinsic_jacobi_d0 (I := I) g hEnorm p u w
-  have hD0' : (covDerivAlong (I := I') g' γ' Y' 0 : E) = i w := by
-    simpa only [γ', Y', Fvar', zero_smul, add_zero] using
-      intrinsic_jacobi_d0 (I := I') g' hEnorm' p' (i u) (i w)
-  have hcoord : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a,
-      g.inner (γ t) (frame a t) (Y t) =
-        g'.inner (γ' t) (frame' a t) (Y' t) := by
-    apply jacobi_coord_xfer (I := I) (I' := I') (n := (8 : ℕ))
-      (by norm_num) g γ g' γ' frame frame' Y Y' hC
-      (fun t _ => hγ.contMDiffAt) (fun t _ => hγ'.contMDiffAt)
-      hframeDiff hframeDiff' hframePar hframePar' hframeON hframeON'
-      (fun _ _ => by rw [Fintype.card_fin]; rfl)
-      (fun _ _ => by rw [Fintype.card_fin]; rfl)
-      hYdiff hYdiff' hDYdiff hDYdiff' hJ hJ'
-      (fun t ht a b => (hcoef t ht a b).trans (hcoef' t ht a b).symm)
-      hCbound
-    · intro a
-      rw [hY0, hY0']
-      simp
-    · intro a
-      rw [show covDerivAlong (I := I) g γ Y 0 = w from hD0,
-        show covDerivAlong (I := I') g' γ' Y' 0 = i w from hD0',
-        hframe0 a, hframe0' a, hγ0, hγ0']
-      with_unfolding_all
-        exact (hi (basis a) w).symm
-  have hnormY :
-      g'.inner (γ' 1) (Y' 1) (Y' 1) =
-        g.inner (γ 1) (Y 1) (Y 1) := by
-    rw [inner_self_eq_sum_sq (I := I') g' (γ' 1)
-        (by rw [Fintype.card_fin]; rfl)
-        (fun a => frame' a 1) (hframeON' 1 (by norm_num)),
-      inner_self_eq_sum_sq (I := I) g (γ 1)
-        (by rw [Fintype.card_fin]; rfl)
-        (fun a => frame a 1) (hframeON 1 (by norm_num))]
-    exact Finset.sum_congr rfl fun a _ => by
-      rw [hcoord 1 (by norm_num) a]
-  have hYone := intrinsic_jacobi_one (I := I) g hEnorm p u w
-  have hYone' :=
-    intrinsic_jacobi_one (I := I') g' hEnorm' p' (i u) (i w)
-  dsimp only [Y, Y', Fvar, Fvar'] at hnormY
-  rw [hYone, hYone'] at hnormY
-  dsimp only [γ, γ', expMapIntrinsic] at hnormY
-  exact hnormY
-
-theorem cartanMap_sq_smul (κ : ℝ)
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (g' : SmoothRiemannianMetric I' M')
-    (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
-    (p' : M') (i : E ≃L[ℝ] E)
-    (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
-    (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
-        X Y Z =
-          κ • (g.inner x Y Z • X - g.inner x X Z • Y))
-    (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
-        X Y Z =
-          κ • (g'.inner x Y Z • X - g'.inner x X Z • Y))
-    {x : M} (hx : (p, x) ∈ B.dom) (Y : TangentSpace I x) :
-    g'.inner (cartanMap B p g' hEnorm' p' i x)
-        (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y)
-        (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y) =
-      g.inner x Y Y := by
-  let invf : M → E := fun z => ((B.inv (p, z)).snd : E)
-  let midf : M → E := (fun z : E => i z) ∘ invf
-  let expf : E → M := fun u =>
-    expMapIntrinsic (I := I) g hEnorm p
-      (show TangentSpace I p from u)
-  let expf' : E → M' := fun u =>
-    expMapIntrinsic (I := I') g' hEnorm' p'
-      (show TangentSpace I' p' from u)
-  let u : E := invf x
-  let w : E := mfderiv I 𝓘(ℝ, E) invf x Y
-  let U : Set M := (fun z : M => (p, z)) ⁻¹' B.dom
-  have hUopen : IsOpen U := by
-    exact B.hom.open_target.preimage (continuous_const.prodMk continuous_id)
-  have hxU : x ∈ U := hx
-  have hinvOn : ContMDiffOn I 𝓘(ℝ, E) ∞ invf U := by
-    simpa only [invf, U] using
-      B.inv_fiberCoordinates_contMDiffOn_at_fixed_base (S := U) (fun z hz => hz)
-  have hinv : MDifferentiableAt I 𝓘(ℝ, E) invf x :=
-    (hinvOn.contMDiffAt (hUopen.mem_nhds hxU)).mdifferentiableAt
-      (by simp)
-  have hiDiff : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E)
-      (fun z : E => i z) (invf x) :=
-    i.mdifferentiableAt
-  have hmid : MDifferentiableAt I 𝓘(ℝ, E) midf x := by
-    exact hiDiff.comp x hinv
-  have hexpInf : ContMDiffAt 𝓘(ℝ, E) I' ∞ expf' (midf x) :=
-    (intrinsicFiber_smooth (I := I') g' hEnorm' p').contMDiffAt
-  have hexp' : MDifferentiableAt 𝓘(ℝ, E) I' expf' (midf x) :=
-    hexpInf.mdifferentiableAt (by simp)
-  have hmidDeriv :
-      mfderiv I 𝓘(ℝ, E) midf x Y = i w := by
-    have hchain :=
-      mfderiv_comp_apply
-        (I := I) (I' := 𝓘(ℝ, E)) (I'' := 𝓘(ℝ, E))
-        (g := fun z : E => i z) (f := invf) (x := x)
-        hiDiff hinv Y
-    rw [ContinuousLinearEquiv.mfderiv_eq] at hchain
-    change mfderiv I 𝓘(ℝ, E) ((fun z : E => i z) ∘ invf) x Y =
-      i.toContinuousLinearMap (mfderiv I 𝓘(ℝ, E) invf x Y)
-    exact hchain
-  have hmapDeriv :
-      mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y =
-        mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w) := by
-    have hchain :=
-      mfderiv_comp_apply
-        (I := I) (I' := 𝓘(ℝ, E)) (I'' := I')
-        (g := expf') (f := midf) (x := x)
-        hexp' hmid Y
-    rw [hmidDeriv] at hchain
-    have hfun : cartanMap B p g' hEnorm' p' i = expf' ∘ midf := by
-      funext z
-      rfl
-    rw [hfun]
-    have hmidU : midf x = i u := by
-      rfl
-    rw [hmidU] at hchain
-    exact hchain
-  have htransfer :=
-    expDiff_sq_xfer_smul (I := I) (I' := I') κ
-      g hEnorm g' hEnorm' p p' u w i hi hR hR'
-  have hbase : expf u = x := by
-    simpa only [expf, invf, u] using B.exp_eq hx
-  have hright :
-      mfderiv 𝓘(ℝ, E) I expf u w = Y := by
-    have hx' : x ∈ (B.fixed p).dom := by
-      simpa only [DiagonalInverseBranch.fixed_target] using hx
-    have h := exp_inv_mfderiv (I := I) (B.fixed p) hx' Y
-    have hinvFun : (B.fixed p).inv = invf := by
-      rfl
-    rw [hinvFun] at h
-    have hexp :
-        (fun z : E =>
-          expMapIntrinsic (I := I) g hEnorm p
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm z)) =
-          expf := by
-      funext z
-      simp only [expf, tangentSpaceModelContinuousLinearEquiv_symm_apply]
-    dsimp only at h
-    rw [hexp] at h
-    simp only [ContinuousLinearEquiv.symm_apply_apply] at h
-    change
-      tangentSpaceModelContinuousLinearEquiv (I := I) (expf u)
-          (mfderiv 𝓘(ℝ, E) I expf u w) =
-        tangentSpaceModelContinuousLinearEquiv (I := I) x Y at h
-    rw [hbase] at h
-    apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
-    exact h
-  have htransfer' :
-      g'.inner (expf' (i u))
-          (mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w))
-          (mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w)) =
-        g.inner (expf u)
-          (mfderiv 𝓘(ℝ, E) I expf u w)
-          (mfderiv 𝓘(ℝ, E) I expf u w) := by
-    simpa only [expf, expf'] using htransfer
-  have hsource :
-      g.inner (expf u)
-          (mfderiv 𝓘(ℝ, E) I expf u w)
-          (mfderiv 𝓘(ℝ, E) I expf u w) =
-        g.inner x Y Y := by
-    rw [hbase] at hright ⊢
-    rw [hright]
-  rw [hmapDeriv]
-  change
-    g'.inner (expf' (i u))
-        (mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w))
-        (mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w)) =
-      g.inner x Y Y
-  exact htransfer'.trans hsource
-
-theorem cartanMap_inner_smul (κ : ℝ)
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (g' : SmoothRiemannianMetric I' M')
-    (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {c : M} (B : DiagonalInverseBranch (I := I) g hEnorm c) (p : M)
-    (p' : M') (i : E ≃L[ℝ] E)
-    (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
-    (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
-        X Y Z =
-          κ • (g.inner x Y Z • X - g.inner x X Z • Y))
-    (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
-        X Y Z =
-          κ • (g'.inner x Y Z • X - g'.inner x X Z • Y))
-    {x : M} (hx : (p, x) ∈ B.dom)
-    (Y Z : TangentSpace I x) :
-    g'.inner (cartanMap B p g' hEnorm' p' i x)
-        (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y)
-        (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Z) =
-      g.inner x Y Z := by
-  exact inner_eq_of_diag g g' x (cartanMap B p g' hEnorm' p' i x)
-    (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x)
-    (cartanMap_sq_smul κ g hEnorm g' hEnorm' B p p' i hi hR hR' hx) Y Z
-
-theorem cartanPartialDiffeomorph_inner_smul (κ : ℝ)
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (g' : SmoothRiemannianMetric I' M')
-    (hEnorm' : ∀ (x : M') (w : TangentSpace I' x),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g'.inner x w w)))
-    {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p)
-    {p' : M'} (B' : DiagonalInverseBranch (I := I') g' hEnorm' p')
-    (i : E ≃L[ℝ] E)
-    (hi : ∀ a b : E, g'.inner p' (i a) (i b) = g.inner p a b)
-    (hR : ∀ (x : M) (X Y Z : TangentSpace I x),
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) x)
-        X Y Z =
-          κ • (g.inner x Y Z • X - g.inner x X Z • Y))
-    (hR' : ∀ (x : M') (X Y Z : TangentSpace I' x),
-      (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I') g') x)
-        X Y Z =
-          κ • (g'.inner x Y Z • X - g'.inner x X Z • Y))
-    {x : M} (hx : x ∈ (cartanPartialDiffeomorph B B' i).source)
-    (Y Z : TangentSpace I x) :
-    g'.inner (cartanPartialDiffeomorph B B' i x)
-        (mfderiv I I' (cartanPartialDiffeomorph B B' i) x Y)
-        (mfderiv I I' (cartanPartialDiffeomorph B B' i) x Z) =
-      g.inner x Y Z := by
-  have hdom : (p, x) ∈ B.dom := by
-    have hx' := hx.1.1
-    change (p, x) ∈ B.dom at hx'
-    exact hx'
-  rw [cartanPartialDiffeomorph_coe B B' i]
-  exact cartanMap_inner_smul κ g hEnorm g' hEnorm' B p p' i hi hR hR'
-    hdom Y Z
 
 end Cartan
 
@@ -666,26 +76,28 @@ variable {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'} [J.B
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem modelAtlas_of_riemannOp_eq_smul [Nonempty N] (κ : ℝ)
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (hg : RiemannianMetricComplete g) (hh : RiemannianMetricComplete h)
     (hRg : ∀ (x : M) (X Y Z : TangentSpace I x),
-      riemannOp (LeviCivita (I := I) g) x X Y Z =
+      riemannOp (leviCivitaConnection (I := I) g)
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x X Y Z =
         κ • (g.inner x Y Z • X - g.inner x X Z • Y))
     (hRh : ∀ (y : N) (X Y Z : TangentSpace J y),
-      riemannOp (LeviCivita (I := J) h) y X Y Z =
+      riemannOp (leviCivitaConnection (I := J) h)
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := J) h) y X Y Z =
         κ • (h.inner y Y Z • X - h.inner y X Z • Y)) :
     ModelAtlas g h := by
   intro x
   let q : N := Classical.arbitrary N
-  obtain ⟨e, he⟩ := Tensor0SBundle.MetricFiberData.exists_metric_linearEquiv
-    (Tensor0SBundle.tangentMetricData (I := J) h q).metric
-    (Tensor0SBundle.tangentMetricData (I := I) g x).metric rfl
+  obtain ⟨e, he⟩ := DifferentialGeometry.Geometry.Metric.MetricFiberData.exists_metric_linearEquiv
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := J) h q).metric
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric rfl
   let i : E ≃L[ℝ] E := LinearEquiv.toContinuousLinearEquiv (e : E ≃ₗ[ℝ] E)
   have hi : ∀ a b : E, g.inner x (i a) (i b) = h.inner q a b := fun a b => he a b
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (by decide)
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -708,18 +120,18 @@ theorem modelAtlas_of_riemannOp_eq_smul [Nonempty N] (κ : ℝ)
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g z v
   have hEh : IsMetricNorm (I := J) (M := N) h := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := J) h z v
-  let B := standardDiagonalInverseBranch (I := J) h hEh q
-  let B' := standardDiagonalInverseBranch (I := I) g hEg x
+  let B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := J) h hEh q
+  let B' := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEg x
   refine ⟨cartanPartialDiffeomorph B B' i, ?_, ?_⟩
   · have hq := cartanPartialDiffeomorph_center_mem_source B B' i
     have hcenter : cartanPartialDiffeomorph B B' i q = x := by
       have hc : cartanPartialDiffeomorph B B' i q = cartanMap B q g hEg x i q :=
         congrFun (cartanPartialDiffeomorph_coe B B' i) q
       rw [hc]
-      change expMapIntrinsic (I := I) g hEg x
+      change Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEg x
         (show TangentSpace I x from i (B.fixedBasePartialDiffeomorph.symm q)) = x
       rw [B.fixedBasePartialDiffeomorph_symm_center, map_zero]
-      exact expMapIntrinsic_zero (I := I) g hEg x
+      exact Exponential.expMapIntrinsic_zero (I := I) g hEg x
     have hmem := (cartanPartialDiffeomorph B B' i).map_source hq
     rwa [hcenter] at hmem
   · intro y hy v w
@@ -735,7 +147,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 def HasConstantSectionalCurvature (g : SmoothRiemannianMetric I M) (κ : ℝ) : Prop :=
   ∀ (p : M) (v w : TangentSpace I p),
-    LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g p v w = κ
+    LinearIndependent ℝ ![v, w] → Riemann.SectionalCurvature.sectionalCurvature g p v w = κ
 
 omit [FiniteDimensional ℝ E] in
 private theorem denominator_eq_zero_of_not_linearIndependent
@@ -743,13 +155,13 @@ private theorem denominator_eq_zero_of_not_linearIndependent
     (v w : TangentSpace I x) (hdep : ¬ LinearIndependent ℝ ![v, w]) :
     g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 = 0 := by
   have hnonneg : 0 ≤ g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-    simpa only [Riemannian.sectionalCurvatureDenominator_def]
-      using Riemannian.sectionalCurvatureDenominator_nonneg g x v w
+    simpa only [Riemann.sectionalCurvatureDenominator_def]
+      using Riemann.sectionalCurvatureDenominator_nonneg g x v w
   have hnotpos : ¬ 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
     intro hpos
-    exact hdep (Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    exact hdep (Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       g x v w (by
-        simpa only [Riemannian.sectionalCurvatureDenominator_def] using hpos))
+        simpa only [Riemann.sectionalCurvatureDenominator_def] using hpos))
   exact le_antisymm (le_of_not_gt hnotpos) hnonneg
 
 theorem hasConstantSectionalCurvature_iff [I.Boundaryless] [T2Space M]
@@ -758,15 +170,15 @@ theorem hasConstantSectionalCurvature_iff [I.Boundaryless] [T2Space M]
       ∀ (x : M) (X Y : TangentSpace I x),
         metricRm04StandardAt g x X Y Y X =
           κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   constructor
   · intro hsec x v w
     by_cases hLI : LinearIndependent ℝ ![v, w]
     · have hden : 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-        simpa only [Riemannian.sectionalCurvatureDenominator_def]
-          using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
+        simpa only [Riemann.sectionalCurvatureDenominator_def]
+          using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
       have hcurv := hsec x v w hLI
-      rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div] at hcurv
+      rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hcurv
       field_simp [ne_of_gt hden] at hcurv
       linarith
     · rw [metricRm04StandardAt_eq_zero_of_not_linearIndependent g x v w hLI]
@@ -777,17 +189,18 @@ theorem hasConstantSectionalCurvature_iff [I.Boundaryless] [T2Space M]
       rw [hden', mul_zero]
   · intro hsec x v w hLI
     have hden : 0 < g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 := by
-      simpa only [Riemannian.sectionalCurvatureDenominator_def]
-        using Riemannian.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
-    rw [Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div, hsec x v w]
+      simpa only [Riemann.sectionalCurvatureDenominator_def]
+        using Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent g x v w hLI
+    rw [Riemann.sectionalCurvature_eq_metricRm04StandardAt_div, hsec x v w]
     field_simp [ne_of_gt hden]
 
 theorem riemannOp_eq_smul_of_hasConstantSectionalCurvature [I.Boundaryless] [T2Space M]
     {g : SmoothRiemannianMetric I M} {κ : ℝ} (hg : HasConstantSectionalCurvature g κ)
     (x : M) (X Y Z : TangentSpace I x) :
-    riemannOp (LeviCivita (I := I) g) x X Y Z =
+    riemannOp (leviCivitaConnection (I := I) g)
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g) x X Y Z =
       κ • (g.inner x Y Z • X - g.inner x X Z • Y) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
@@ -838,13 +251,13 @@ private def lineUnit : Cₛ^∞⟮𝓡 1; EuclideanSpace ℝ (Fin 1),
   toFun _ := WithLp.toLp 2 (fun _ => (1 : ℝ))
   contMDiff_toFun := by
     intro x
-    erw [contMDiffAt_section]
+    erw [contMDiffAt_section_iff]
     simp only [trivializationAt_model_space_apply]
     exact contMDiffAt_const
 
 private theorem lineUnit_parallel (p : EuclideanSpace ℝ (Fin 1))
-    (v : TangentSpace (𝓡 1) p) : (LeviCivita lineMetric) lineUnit p v = 0 := by
-  have h := (leviCivitaConnectionOfMetric_isMetricCompatible lineMetric).mvfderiv_inner v
+    (v : TangentSpace (𝓡 1) p) : (leviCivitaConnection lineMetric) lineUnit p v = 0 := by
+  have h := (leviCivitaConnection_isMetricCompatible lineMetric).mvfderiv_inner v
     lineUnit.mdifferentiableAt lineUnit.mdifferentiableAt
   have he : (fun x => lineMetric.inner x (lineUnit x) (lineUnit x)) =
       fun _ => (1 : ℝ) := by
@@ -854,7 +267,7 @@ private theorem lineUnit_parallel (p : EuclideanSpace ℝ (Fin 1))
     exact mul_one 1
   rw [he, mvfderiv_const] at h
   erw [lineMetric_inner, lineMetric_inner] at h
-  let a : EuclideanSpace ℝ (Fin 1) := (LeviCivita lineMetric) lineUnit p v
+  let a : EuclideanSpace ℝ (Fin 1) := (leviCivitaConnection lineMetric) lineUnit p v
   change (0 : ℝ) = a 0 * 1 + 1 * a 0 at h
   have hz : a 0 = 0 := by linarith
   change a = 0
@@ -913,7 +326,7 @@ private theorem lineExp_deriv (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1))
 private theorem lineExp_grad (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1)) :
     gradFun lineMetric (lineExp κ) p =
       (-κ * lineExp κ p) • lineUnit p := by
-  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq
+  apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq
     lineMetric
   intro w
   rw [gradFun_metricDual_mvfderiv]
@@ -939,14 +352,14 @@ private theorem lineExp_coefficient_deriv (κ : ℝ) (p : EuclideanSpace ℝ (Fi
 
 private theorem lineExp_cov_grad (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1))
     (v : EuclideanSpace ℝ (Fin 1)) :
-    (LeviCivita lineMetric) (gradFun lineMetric (lineExp κ)) p v =
+    (leviCivitaConnection lineMetric) (gradFun lineMetric (lineExp κ)) p v =
       (κ ^ 2 * Real.exp (-κ * p 0) * v 0) • lineUnit p := by
   let a : EuclideanSpace ℝ (Fin 1) → ℝ := fun q => -κ * lineExp κ q
   let σ : (q : EuclideanSpace ℝ (Fin 1)) → TangentSpace (𝓡 1) q :=
     fun q => lineUnit q
   let C : CovariantDerivative (𝓡 1) (EuclideanSpace ℝ (Fin 1))
       (TangentSpace (𝓡 1) : EuclideanSpace ℝ (Fin 1) → Type _) :=
-    LeviCivita lineMetric
+    leviCivitaConnection lineMetric
   let v₀ : TangentSpace (𝓡 1) p := v
   let b : ℝ := κ ^ 2 * lineExp κ p * v 0
   have hg : gradFun lineMetric (lineExp κ) = a • σ :=
@@ -1011,50 +424,6 @@ private theorem lineExp_mixed_curvature
   rw [← he]
   ring
 
-private theorem sectional_split {S : Type*} [AddCommGroup S] [Module ℝ S]
-    {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R)
-    (e U V : S) (a b : ℝ)
-    (hUVU : R U V U e = 0) (hUVV : R U V V e = 0) :
-    R (a • e + U) (b • e + V) (b • e + V) (a • e + U) =
-      a ^ 2 * R e V V e - 2 * a * b * R e U V e +
-        b ^ 2 * R e U U e + R U V V U := by
-  have hs₂ (c : ℝ) (x y z w : S) : R x (c • y) z w = c * R x y z w := by
-    rw [hR.anti_first, hR.smul_left, hR.anti_first y x]
-    ring
-  have hs₃ (c : ℝ) (x y z w : S) : R x y (c • z) w = c * R x y z w := by
-    rw [hR.pair_swap, hR.smul_left, hR.pair_swap z w]
-  have hs₄ (c : ℝ) (x y z w : S) : R x y z (c • w) = c * R x y z w := by
-    rw [hR.anti_last, hs₃, hR.anti_last x y w]
-    ring
-  have hfirst (x y z : S) : R x x y z = 0 := by
-    have hh := hR.anti_first x x y z
-    linarith
-  have hlast (x y z : S) : R x y z z = 0 := by
-    have hh := hR.anti_last x y z z
-    linarith
-  have hmix : R e V U e = R e U V e := by
-    have hh := hR.bianchi e V U e
-    have hh' := hR.anti_first U e V e
-    rw [hlast] at hh
-    linarith
-  have h₁ : R e V V U = 0 := by rw [hR.pair_swap, hR.anti_first, hR.anti_last, hUVV]; ring
-  have h₂ : R U e V U = 0 := by rw [hR.pair_swap, hR.anti_first, hUVU]; ring
-  have h₃ : R U V e U = 0 := by rw [hR.anti_last, hUVU]; ring
-  have h₄ : R e V e U = -R e U V e := by rw [hR.anti_last, hmix]
-  have h₅ : R U e V e = -R e U V e := hR.anti_first _ _ _ _
-  have h₆ : R U e e U = R e U U e := by rw [hR.anti_first, hR.anti_last e U]; ring
-  simp only [hR.add_left, hR.add_two, hR.add_three, hR.add_four,
-    hR.smul_left, hs₂, hs₃, hs₄, hfirst, hlast,
-    hUVV, h₁, h₂, h₃, h₄, h₅, h₆]
-  ring
-
-private theorem sectional_zero_four {S : Type*} [AddCommGroup S] [Module ℝ S]
-    {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R) (a b c : S) :
-    R a b c 0 = 0 := by
-  have hz : R 0 c a b = 0 := by
-    simpa only [zero_smul, zero_mul] using hR.smul_left 0 c c a b
-  rw [hR.pair_swap, hR.anti_first, hz, neg_zero]
-
 private theorem lineExp_square (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1)) :
     lineExp κ p ^ 2 = Real.exp (-2 * κ * p 0) := by
   change Real.exp (-κ * p 0) ^ 2 = Real.exp (-2 * κ * p 0)
@@ -1071,13 +440,6 @@ private theorem lineExp_grad_norm (κ : ℝ) (p : EuclideanSpace ℝ (Fin 1)) :
   rw [← lineExp_square κ p]
   ring
 
-private theorem exponential_sectional_scalar (κ t a b A B C Q : ℝ) :
-    a ^ 2 * (-κ ^ 2 * t * B) - 2 * a * b * (-κ ^ 2 * t * C) +
-      b ^ 2 * (-κ ^ 2 * t * A) + t * (Q - κ ^ 2 * t * (A * B - C ^ 2)) =
-      t * Q - κ ^ 2 * ((a * a + t * A) * (b * b + t * B) -
-        (a * b + t * C) ^ 2) := by ring
-
-
 variable {F K N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N]
@@ -1090,7 +452,7 @@ private theorem lineWarped_triple (h : SmoothRiemannianMetric J N) (κ : ℝ)
     (p : EuclideanSpace ℝ (Fin 1) × N) (a b c : F) :
     metricRm04StandardAt (lineWarped h κ) p
       (0, a) (0, b) (0, c) (lineUnit p.1, 0) = 0 := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let Rf : F → F → F → F → ℝ := metricRm04StandardAt h p.2
   have hRf : IsAlgCurvForm Rf :=
     mem_algebraicCurvatureTensorSubmodule.mp
@@ -1100,7 +462,7 @@ private theorem lineWarped_triple (h : SmoothRiemannianMetric J N) (κ : ℝ)
     (fun q => Real.exp_pos (-κ * lineDepth q)) p a b c 0 (lineUnit p.1)
   have ha : h.inner p.2 0 a = 0 := by rw [map_zero]; rfl
   have hb : h.inner p.2 0 b = 0 := by rw [map_zero]; rfl
-  have hz : metricRm04StandardAt h p.2 a b c 0 = 0 := sectional_zero_four hRf a b c
+  have hz : metricRm04StandardAt h p.2 a b c 0 = 0 := IsAlgCurvForm.apply_eq_zero_of_last_eq_zero hRf a b c
   erw [hz, ha, hb] at hh
   erw [hh]
   ring
@@ -1157,14 +519,14 @@ private theorem lineWarped_sectional_expansion
       Real.exp (-2 * κ * p.1 0) * (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2 -
         κ ^ 2 * Real.exp (-2 * κ * p.1 0) *
           (h.inner p.2 v.2 v.2 * h.inner p.2 w.2 w.2 - h.inner p.2 v.2 w.2 ^ 2)) := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let R : (EuclideanSpace ℝ (Fin 1) × F) → (EuclideanSpace ℝ (Fin 1) × F) →
       (EuclideanSpace ℝ (Fin 1) × F) → (EuclideanSpace ℝ (Fin 1) × F) → ℝ :=
     metricRm04StandardAt (lineWarped h κ) p
   have hR : IsAlgCurvForm R :=
     mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule (lineWarped h κ) p)
-  have hs := sectional_split hR (lineUnit p.1, (0 : F)) (0, v.2) (0, w.2)
+  have hs := IsAlgCurvForm.sectional_expansion hR (lineUnit p.1, (0 : F)) (0, v.2) (0, w.2)
     (v.1 0) (w.1 0) (lineWarped_triple h κ p v.2 w.2 v.2)
     (lineWarped_triple h κ p v.2 w.2 w.2)
   erw [line_vector_split p.1 v, line_vector_split p.1 w] at hs
@@ -1193,7 +555,7 @@ private theorem lineExp_sectional
     κ ^ 2 * ((lineWarped h κ).inner p v v * (lineWarped h κ).inner p w w -
       (lineWarped h κ).inner p v w ^ 2)
   rw [lineWarped_pair, lineWarped_pair, lineWarped_pair]
-  exact exponential_sectional_scalar κ (Real.exp (-2 * κ * p.1 0))
+  exact exponentialWarpedEnd_sectionalCurvatureNumerator_identity κ (Real.exp (-2 * κ * p.1 0))
     (v.1 0) (w.1 0) (h.inner p.2 v.2 v.2) (h.inner p.2 w.2 w.2)
     (h.inner p.2 v.2 w.2) (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2)
 
@@ -1262,10 +624,10 @@ private abbrev hypWarped :=
 
 private theorem coordinateModelMetric_hyperbolic_eq :
     coordinateModelMetric .hyperbolic =
-      Diffeomorph.pullbackMetricCross hypWarped hypSplit := by
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross hypWarped hypSplit := by
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
-  rw [Diffeomorph.pullbackMetricCross_inner, hypSplit_mfderiv, hypSplit_mfderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hypSplit_mfderiv, hypSplit_mfderiv]
   erw [coordinateModelMetric_inner, lineWarped_pair]
   exact hyp_inner_eq p v w
 
@@ -1273,8 +635,8 @@ theorem coordinateModelMetric_hyperbolic_hasConstantSectionalCurvature :
     HasConstantSectionalCurvature (coordinateModelMetric .hyperbolic) (-1) := by
   rw [hasConstantSectionalCurvature_iff, coordinateModelMetric_hyperbolic_eq]
   intro p X Y
-  rw [metricRm04Standard_pullbackCross, Diffeomorph.pullbackMetricCross_inner,
-    Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner,
+  rw [metricRm04Standard_pullbackCross, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     hypSplit_mfderiv, hypSplit_mfderiv]
   have hs := lineExp_sectional (euclideanMetric (E := EuclideanSpace ℝ (Fin 2))) 1
     (hypSplit p) (hypBase X, hypFiber X) (hypBase Y, hypFiber Y)
@@ -1291,11 +653,134 @@ theorem coordinateModelMetric_hyperbolic_hasConstantSectionalCurvature :
 
 end HyperbolicModel
 
+section HyperbolicCurvatureNegOne
+
+local notation "E₃" => EuclideanSpace ℝ (Fin 3)
+
+variable {H : Type*} [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
+    [T2Space M]
+    (g g' : SmoothRiemannianMetric I M) {W : Set M} (hW : IsOpen W)
+    (heq : ∀ q ∈ W, g'.inner q = g.inner q) (κ : ℝ)
+    (hsec : ∀ q ∈ W, ∀ v w : TangentSpace I q,
+      LinearIndependent ℝ ![v, w] → Riemann.SectionalCurvature.sectionalCurvature g q v w = κ)
+    {q : M} (hq : q ∈ W) (X Y Z : TangentSpace I q) :
+    Curvature.riemannOp (Connection.leviCivitaConnection g')
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g') q X Y Z =
+      κ • (g'.inner q Y Z • X - g'.inner q X Z • Y) := by
+  let _ : CompleteSpace E₃ := FiniteDimensional.completeSpace ℝ E₃
+  let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+  let _ : IsManifold I 2 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+  let _ : IsManifold I 3 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+  apply Curvature.riemannOp_of_rm g' q κ _ X Y Z
+  apply Curvature.metricRm_of_sec g' q κ
+  intro v w
+  rw [DifferentialGeometry.metricRm04StandardAt_congr_metric g g' hW heq hq,
+    heq q hq]
+  exact Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq g κ q (hsec q hq) v w
+
+private theorem modelAtlas_of_curvature_neg_one_sigmaCompact
+    [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M)
+    (hsec : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
+      Riemann.SectionalCurvature.sectionalCurvature g q v w = -1) :
+    ModelAtlas g (DifferentialGeometry.Hyperboloid.riemannianMetric (E := E₃)) := by
+  intro p
+  obtain ⟨g', W, hg', hW, hpW, heq, _⟩ :=
+    exists_riemannianMetricComplete_eqOn_of_isCompact g (isCompact_singleton (x := p))
+  have hR (q : M) (hq : q ∈ W) (X Y Z : TangentSpace I q) :
+      Curvature.riemannOp (Connection.leviCivitaConnection g')
+      (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g') q X Y Z =
+        (-1 : ℝ) • (g'.inner q Y Z • X - g'.inner q X Z • Y) :=
+    riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq g g' hW heq (-1)
+      (fun z _ => hsec z) hq X Y Z
+  obtain ⟨Φ, hpΦ, hΦW, hΦ⟩ :=
+    DifferentialGeometry.Geometry.Hyperbolic.exists_local_isometry_to_hyperboloid_of_curvature_neg_one
+      g' hg' hW p (hpW (Set.mem_singleton p)) hR
+  refine ⟨Φ, hpΦ, ?_⟩
+  intro y hy v w
+  have h := hΦ y hy v w
+  rw [heq _ (hΦW y hy)] at h
+  exact h
+
+private theorem hasThurstonAtlas_hyperbolic_of_curvature_neg_one_sigmaCompact
+    [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M)
+    (hsec : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
+      Riemann.SectionalCurvature.sectionalCurvature g q v w = -1) :
+    HasThurstonAtlas g .hyperbolic := by
+  intro x
+  obtain ⟨φ, hx, hφ⟩ := modelAtlas_of_curvature_neg_one_sigmaCompact g hsec x
+  obtain ⟨e, he, hmetric⟩ := DifferentialGeometry.Hyperboloid.hasThurstonAtlas_riemannianMetric (φ.symm x)
+  refine ⟨e.trans φ, ⟨hx, he⟩, ?_⟩
+  intro p hp v w
+  have hed := e.mdifferentiableAt (by decide) hp.1
+  have hep : e p ∈ φ.source := hp.2
+  have hφd : MDifferentiableAt (𝓡 3) I φ (e p) := φ.mdifferentiableAt (by decide) hep
+  change g.inner (φ (e p))
+    (mfderiv (𝓡 3) I (φ ∘ e) p v) (mfderiv (𝓡 3) I (φ ∘ e) p w) =
+    coordinateInner .hyperbolic p
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) p v) (NormedSpace.fromTangentSpace (𝕜 := ℝ) p w)
+  rw [mfderiv_comp_apply p hφd hed, mfderiv_comp_apply p hφd hed,
+    hφ (e p) hep]
+  exact hmetric p hp.1 v w
+
+theorem hasThurstonAtlas_hyperbolic_of_curvature_neg_one
+    (g : SmoothRiemannianMetric I M)
+    (hcurvature : HasConstantSectionalCurvature g (-1)) :
+    HasThurstonAtlas g .hyperbolic := by
+  intro x
+  let hH : H ≃ₜ E₃ := I.toHomeomorph
+  let _ : T2Space H := hH.symm.t2Space
+  let _ : SecondCountableTopology H := hH.secondCountableTopology
+  let _ : LocallyCompactSpace H := hH.locallyCompactSpace_iff.mpr inferInstance
+  let _ : ChartedSpace H ModelCoordinates := hH.chartedSpace
+  let U : TopologicalSpace.Opens M := ⟨(chartAt H x).source, (chartAt H x).open_source⟩
+  let xU : U := ⟨x, mem_chart_source H x⟩
+  let A : U ≃ₜ (chartAt H x).target := (chartAt H x).toHomeomorphSourceTarget
+  let _ : T2Space U := A.symm.t2Space
+  let _ : SecondCountableTopology U := A.secondCountableTopology
+  let _ : LocallyCompactSpace U := ChartedSpace.locallyCompactSpace H U
+  let _ : SigmaCompactSpace U := inferInstance
+  let gU := g.restrictOpen U
+  have hsecU : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
+      Riemann.SectionalCurvature.sectionalCurvature gU q v w = -1 := by
+    intro q v w hvw
+    change Riemann.SectionalCurvature.sectionalCurvature (g.restrictOpen U) q v w = -1
+    rw [Riemann.sectionalCurvature_restrictOpen]
+    exact hcurvature (q : M) v w hvw
+  obtain ⟨e, hx, he⟩ := hasThurstonAtlas_hyperbolic_of_curvature_neg_one_sigmaCompact gU hsecU xU
+  let j := Topology.PartialDiffeomorph.subtypeVal (I := I) U ⟨xU⟩
+  have hj : j.source = Set.univ := U.openPartialHomeomorphSubtypeCoe_source _
+  have hsource : e.symm xU ∈ (e.trans j).source := by
+    refine ⟨e.map_target hx, ?_⟩
+    change e (e.symm xU) ∈ j.source
+    rw [hj]
+    exact Set.mem_univ _
+  have hbase : (e.trans j) (e.symm xU) = x := congrArg Subtype.val (e.right_inv hx)
+  refine ⟨e.trans j, ?_, ?_⟩
+  · rw [← hbase]
+    exact (e.trans j).map_source hsource
+  · intro p hp v w
+    have heD := e.mdifferentiableAt (by decide) hp.1
+    have hjD : MDifferentiableAt I I (Subtype.val : U → M) (e p) :=
+      (contMDiff_subtype_val (I := I) (U := U) (n := ∞)).mdifferentiableAt (by decide)
+    have hcomp : (e.trans j : ModelCoordinates → M) = Subtype.val ∘ e := by
+      funext z
+      rw [PartialDiffeomorph.trans_apply]
+      rfl
+    rw [hcomp]
+    dsimp only [Function.comp_apply]
+    rw [mfderiv_comp_apply p hjD heD, mfderiv_comp_apply p hjD heD,
+      mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
+    exact he p hp.1 v w
+
+end HyperbolicCurvatureNegOne
+
 section Thurston
-
-local instance factFinrankEuclideanFourConstantCurvature : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
-
-private instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
 
 theorem sphericalModelMetric_hasConstantSectionalCurvature :
     HasConstantSectionalCurvature sphericalModelMetric 1 :=
@@ -1343,17 +828,6 @@ theorem hasThurstonAtlas_euclidean_of_hasConstantSectionalCurvature [SigmaCompac
     (riemannOp_eq_smul_of_hasConstantSectionalCurvature
       euclideanModelMetric_hasConstantSectionalCurvature)
 
-theorem hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
-    (hg : HasConstantSectionalCurvature g (-1)) : HasThurstonAtlas g .hyperbolic := by
-  change CoordinateModelAtlas g .hyperbolic
-  rw [coordinateModelAtlas_iff_actualModelAtlas]
-  exact modelAtlas_of_riemannOp_eq_smul (-1) g (coordinateModelMetric .hyperbolic) hcomplete
-    (coordinateModelMetric_complete .hyperbolic)
-    (riemannOp_eq_smul_of_hasConstantSectionalCurvature hg)
-    (riemannOp_eq_smul_of_hasConstantSectionalCurvature
-      coordinateModelMetric_hyperbolic_hasConstantSectionalCurvature)
-
 theorem hasThurstonAtlas_of_constantCurvature [SigmaCompactSpace M] {κ : ℝ}
     (hκ : κ = 1 ∨ κ = 0 ∨ κ = -1)
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
@@ -1365,7 +839,7 @@ theorem hasThurstonAtlas_of_constantCurvature [SigmaCompactSpace M] {κ : ℝ}
   · rw [constantCurvatureModel_zero]
     exact hasThurstonAtlas_euclidean_of_hasConstantSectionalCurvature g hcomplete hg
   · rw [constantCurvatureModel_neg_one]
-    exact hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature g hcomplete hg
+    exact hasThurstonAtlas_hyperbolic_of_curvature_neg_one g hg
 
 theorem hasConstantSectionalCurvature_of_hasThurstonAtlas_spherical
     {g : SmoothRiemannianMetric I M} (hA : HasThurstonAtlas g .spherical) :
@@ -1407,4 +881,4 @@ theorem hasThurstonAtlas_iff_hasConstantSectionalCurvature [SigmaCompactSpace M]
 
 end Thurston
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.AffinePieces
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Homology.Subdivision.AffinePieces
+
+public section
 
 set_option autoImplicit false
 
@@ -16,8 +20,7 @@ namespace DifferentialGeometry.Homology
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
-theorem dist_vertexBarycenter_le (n : ℕ) (v : Fin (n + 1) → E) (j : Fin (n + 1)) {D : ℝ}
+private theorem dist_vertexBarycenter_le (n : ℕ) (v : Fin (n + 1) → E) (j : Fin (n + 1)) {D : ℝ}
     (hv : ∀ i j, dist (v i) (v j) ≤ D) :
     dist (Finset.univ.centerMass (fun _ ↦ (1 : ℝ)) v) (v j) ≤
       (n : ℝ) / (n + 1) * D := by
@@ -49,7 +52,6 @@ theorem dist_vertexBarycenter_le (n : ℕ) (v : Fin (n + 1) → E) (j : Fin (n +
       mul_le_mul_of_nonneg_left hs (by positivity)
     _ = _ := by ring
 
-
 theorem dist_affineSimplex_le {n : ℕ} (v : Fin (n + 1) → E) {D : ℝ}
     (hv : ∀ i j, dist (v i) (v j) ≤ D)
     (x y : Convexity.StdSimplex ℝ (Fin (n + 1))) :
@@ -59,7 +61,6 @@ theorem dist_affineSimplex_le {n : ℕ} (v : Fin (n + 1) → E) {D : ℝ}
       (fun j ↦ hv j i) ⟨y, rfl⟩
   exact range_affineSimplex_subset v (convex_closedBall (affineSimplex v y) D)
     (fun i ↦ by simpa only [Metric.mem_closedBall, dist_comm] using hy i) ⟨x, rfl⟩
-
 
 theorem dist_barycentricPieceVertices_le (n : ℕ) (v : Fin (n + 1) → E)
     (p : BarycentricFlag n) {D : ℝ} (hv : ∀ i j, dist (v i) (v j) ≤ D)
@@ -101,7 +102,6 @@ theorem dist_barycentricPieceVertices_le (n : ℕ) (v : Fin (n + 1) → E)
         push_cast
         apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
         nlinarith
-
 
 theorem dist_affineBarycentricPiece_le (n : ℕ) (v : Fin (n + 1) → E)
     (p : BarycentricFlag n) {D : ℝ} (hv : ∀ i j, dist (v i) (v j) ≤ D)

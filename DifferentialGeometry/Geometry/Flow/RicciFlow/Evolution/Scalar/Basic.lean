@@ -1,32 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Covariant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelAlgebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Bianchi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Commutator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateIdentities
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lichnerowicz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
-import Mathlib.Algebra.Order.Chebyshev
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -36,9 +24,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 def ScalarPreBianchiEvolutionEquationOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (scalar scalarLap contractedRicciHessian ricciNormSq : Real -> M -> Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     HasDerivWithinAt
       (fun s : Real => scalar s x)
       (2 * scalarLap (t : Real) x -
@@ -48,23 +36,23 @@ def ScalarPreBianchiEvolutionEquationOn
       (t : Real)
 
 def ScalarContractedBianchiReductionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (scalarLap contractedRicciHessian : Real -> M -> Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     2 * scalarLap (t : Real) x -
         2 * contractedRicciHessian (t : Real) x =
       scalarLap (t : Real) x
 
 def ScalarSecondDerivativeContractedBianchiOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (scalarLap contractedRicciHessian : Real -> M -> Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
+  ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M),
     contractedRicciHessian (t : Real) x =
       (1 / 2 : Real) * scalarLap (t : Real) x
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem scalarContractedBianchiReductionOn_of_secondDerivativeContractedBianchi
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (scalarLap contractedRicciHessian : Real -> M -> Real)
     (hbianchi : ScalarSecondDerivativeContractedBianchiOn (D := D)
       scalarLap contractedRicciHessian) :
@@ -76,7 +64,7 @@ theorem scalarContractedBianchiReductionOn_of_secondDerivativeContractedBianchi
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem scalarEvolutionEquationOn_of_contractedBianchi
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (scalar scalarLap contractedRicciHessian ricciNormSq : Real -> M -> Real)
     (hpre : ScalarPreBianchiEvolutionEquationOn (D := D)
       scalar scalarLap contractedRicciHessian ricciNormSq)
@@ -89,59 +77,59 @@ theorem scalarEvolutionEquationOn_of_contractedBianchi
 
 omit [SigmaCompactSpace M] in
 theorem scalar_evolution_of_smooth_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    (hmetric : ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-      G.metric (t : Real) = S.family.metric (t : Real))
-    (hconnection : ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D,
-      G.connection (t : Real) = S.family.connection (t : Real)) :
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSmoothSolutionOn (I := I) (M := M) S D)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
+    (hmetric : ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
+      G.metric (t : Real) = S.metric (t : Real))
+    (hconnection : ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D,
+      G.connection (t : Real) = S.connection (t : Real)) :
     ScalarEvolutionEquationOn (D := D)
       S.scalar
-      (fun t x => DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (S.scalar t) x)
+      (fun t x => DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (S.scalar t) x)
       (fun t x =>
-        normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)) := by
+        normSq0S (I := I) (S.metric t) x 2 (S.ricci t x)) := by
   intro t x
   exact hS.scalarEvolution G hmetric hconnection t x
 
 def ScalarLaplacianRealizesHeatOperatorOn
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (scalar scalarLap : Real -> M -> Real) : Prop :=
   forall t : Real, t ∈ Set.Icc 0 T -> forall x : M,
     scalarLap t x =
-      DifferentialGeometry.Geometry.Curvature.heatOperator (I := I) G t (scalar t) x
+      DifferentialGeometry.Geometry.Operator.Family.heatOperator (I := I) G t (scalar t) x
 
 namespace ScalarLaplacianRealizesHeatOperatorOn
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem zero_drift
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T : Real} {scalar scalarLap : Real -> M -> Real}
     (h : ScalarLaplacianRealizesHeatOperatorOn (I := I) G T scalar scalarLap) :
     forall t : Real, t ∈ Set.Icc 0 T -> forall x : M,
       scalarLap t x =
-        DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+        DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
           (fun y : M => (0 : TangentSpace I y)) (scalar t) x := by
   intro t ht x
   calc
-    scalarLap t x = DifferentialGeometry.Geometry.Curvature.heatOperator (I := I) G t (scalar t) x
+    scalarLap t x = DifferentialGeometry.Geometry.Operator.Family.heatOperator (I := I) G t (scalar t) x
       := h t ht x
-    _ = DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift (I := I) G t
+    _ = DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift (I := I) G t
           (fun y : M => (0 : TangentSpace I y)) (scalar t) x := by
-        rw [DifferentialGeometry.Geometry.Curvature.heatOperatorWithDrift_zero_drift]
+        rw [DifferentialGeometry.Geometry.Operator.Family.heatOperatorWithDrift_zero_drift]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem of_laplacianAt
-    {G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {T : Real} {scalar scalarLap : Real -> M -> Real}
     (h : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M,
-      scalarLap t x = DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t (scalar t)
+      scalarLap t x = DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (scalar t)
         x) :
     ScalarLaplacianRealizesHeatOperatorOn (I := I) G T scalar scalarLap := by
   intro t ht x
-  simpa [DifferentialGeometry.Geometry.Curvature.heatOperator] using h t ht x
+  simpa [DifferentialGeometry.Geometry.Operator.Family.heatOperator] using h t ht x
 
 end ScalarLaplacianRealizesHeatOperatorOn
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

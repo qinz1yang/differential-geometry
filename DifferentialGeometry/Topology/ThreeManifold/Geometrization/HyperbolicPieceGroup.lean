@@ -1,35 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeGraph
+module
 
-/-!
-# Groups of torus-presentation pieces: interior comparison and peripheral tori
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeGraph
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
 
-Tier T1 of lane BHD (`handoffs/20261004-design-bhd-relative-hyperbolic-pieces.md`, §1).
-
-* A collar point of positive height is an interior point when the collars exhaust the boundary
-  (`BoundaryTori.isInteriorPoint_collar`).
-* For a piece of a torus presentation, freely indecomposable π₁ of the piece interior at one point
-  gives freely indecomposable π₁ of the piece at every point: P4's collar push makes the inclusion
-  of the interior π₁-bijective (`bijective_pieceInteriorToPiece`), and the piece is path connected
-  (`freelyIndecomposable_piece_of_interior`).
-* A π₁-injective port makes π₁ of the piece non-cyclic at every point, since `ℤ × ℤ` is not cyclic
-  (`not_isCyclic_piece_of_port`). Hence `indecomposableNoncyclic_piece_of_interior`.
-* The collar torus at height `s ∈ (0, 1)` lies in the piece interior
-  (`interiorCollarTorus`), and it is π₁-injective there when the port is: composed with the
-  inclusion it is homotopic to the boundary torus by lowering the height
-  (`injective_interiorCollarTorus`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Set Topology
 open scoped ContinuousMap unitInterval Manifold
 
 universe u
 
-namespace GC.GraphManifold.BoundaryTori
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
 variable {C : CompactCarrier.{u}} {n : ℕ} (B : BoundaryTori C n)
 
@@ -58,28 +44,20 @@ theorem isInteriorPoint_collar (hb : C.model.boundary C.Carrier = B.image) (m : 
     rfl
   linarith
 
-end GC.GraphManifold.BoundaryTori
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.BoundaryTori
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (i : Fin G.components.count)
 
-theorem pathConnectedSpace_piece' : PathConnectedSpace (G.components.piece i) := by
-  have := Manifold.locallyPathConnectedSpace_of_modelWithCorners (M := G.cutCarrier.Carrier)
-    G.cutCarrier.model
-  have hc : IsConnected (G.components.piece i : Set G.cutCarrier.Carrier) :=
-    isConnected_iff_connectedSpace.mpr (G.components.connected i)
-  exact isPathConnected_iff_pathConnectedSpace.mp
-    ((G.components.piece i).isOpen.isConnected_iff_isPathConnected.mp hc)
-
 theorem freelyIndecomposable_piece_of_interior
     (y : G.cutCarrier.pieceInterior (G.components.piece i))
-    (h : GC.Group.FreelyIndecomposable
+    (h : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable
       (FundamentalGroup (G.cutCarrier.pieceInterior (G.components.piece i)) y))
     (x : G.components.piece i) :
-    GC.Group.FreelyIndecomposable (FundamentalGroup (G.components.piece i) x) := by
-  have := G.pathConnectedSpace_piece' i
-  have hy : GC.Group.FreelyIndecomposable
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable (FundamentalGroup (G.components.piece i) x) := by
+  have := G.pathConnectedSpace_piece i
+  have hy : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable
       (FundamentalGroup (G.components.piece i) (G.pieceInteriorToPiece i y)) :=
     h.of_mulEquiv (MulEquiv.ofBijective _ (G.bijective_pieceInteriorToPiece i y))
   exact hy.of_mulEquiv (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected _ x)
@@ -87,11 +65,11 @@ theorem freelyIndecomposable_piece_of_interior
 theorem not_isCyclic_piece_of_port (hports : (G.pieceBoundaryTori i).incompressible)
     (m : Fin (Fintype.card (G.OwnedSide i))) (x : G.components.piece i) :
     ¬ IsCyclic (FundamentalGroup (G.components.piece i) x) := by
-  have := G.pathConnectedSpace_piece' i
+  have := G.pathConnectedSpace_piece i
   let t : Torus := (1, 1)
   have hnc : ¬ IsCyclic (FundamentalGroup (G.components.piece i)
       ((G.pieceBoundaryTori i).boundaryMap m t)) :=
-    not_isCyclic_of_injective _ (hports m t) (indecomposableNoncyclic_torus t).2
+    DifferentialGeometry.Topology.Group.not_isCyclic_of_injective _ (hports m t) (indecomposableNoncyclic_torus t).2
   intro hc
   exact hnc ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected x _).isCyclic.mp hc)
 
@@ -99,7 +77,7 @@ theorem indecomposableNoncyclic_piece_of_interior
     (hports : (G.pieceBoundaryTori i).incompressible)
     (hn : 0 < Fintype.card (G.OwnedSide i))
     (y : G.cutCarrier.pieceInterior (G.components.piece i))
-    (h : GC.Group.FreelyIndecomposable
+    (h : DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreelyIndecomposable
       (FundamentalGroup (G.cutCarrier.pieceInterior (G.components.piece i)) y))
     (x : G.components.piece i) :
     IndecomposableNoncyclic (FundamentalGroup (G.components.piece i) x) :=
@@ -201,7 +179,7 @@ def collarLowering (m : Fin (Fintype.card (G.OwnedSide i))) :
 theorem injective_interiorCollarTorus (hports : (G.pieceBoundaryTori i).incompressible)
     (m : Fin (Fintype.card (G.OwnedSide i))) (t : Torus) :
     Function.Injective (FundamentalGroup.map (G.interiorCollarTorus i hs0 hs1 m) t) :=
-  GC.Topology.injective_inner_of_composite _ (G.pieceInteriorToPiece i) t
-    (injective_fundamentalGroup_map_of_homotopy (G.collarLowering i hs0 hs1 m) t (hports m t))
+  DifferentialGeometry.Topology.injective_inner_of_composite _ (G.pieceInteriorToPiece i) t
+    ((homotopic_injective_iff _ _ (G.collarLowering i hs0 hs1 m) t).mpr (hports m t))
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

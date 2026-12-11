@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
-import DifferentialGeometry.Topology.Embedding.RelativeParametricVelocity
-import DifferentialGeometry.Topology.Embedding.IntervalExtension
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+public import DifferentialGeometry.Topology.Embedding.IntervalExtension
+public import DifferentialGeometry.Topology.Embedding.RelativeParametricVelocity
+
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
@@ -61,7 +65,7 @@ private theorem exists_contDiff_compact_ambient_isotopy_eqOn_integralCurve_of_ve
   · rintro _ ⟨q, hq, rfl⟩
     exact (hXO hq).2
 
-theorem exists_contDiff_compact_ambient_isotopy_eqOn_integralCurve
+private theorem exists_contDiff_compact_ambient_isotopy_eqOn_integralCurve
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
@@ -191,7 +195,6 @@ theorem exists_contDiff_compact_ambient_isotopy_halfspace_eqOn_integralCurve
   exact exists_contDiff_compact_ambient_isotopy_eqOn_integralCurve_of_velocity
     (fun x => (he.comp (contMDiff_id.prodMk contMDiff_const)).contDiff)
     X hX hXc hXO hXe (fun _ hz => hXW.self_of_nhdsSet hz) hγ hγ' hγC
-
 
 theorem exists_contDiff_compact_ambient_isotopy_Icc_eqOn_integralCurve_family
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -500,6 +503,5 @@ theorem exists_contDiff_compact_ambient_isotopy_halfspace_parametric_eqOn_integr
       (fun t _ p _ x => by simp only [one_smul]; rfl) hO heO hU hC hCU hW hWe hγ
       (fun q t ht => by simpa only [one_smul] using hγ' q t ht) hγC
   exact ⟨Φ, hΦ, hΦi, hΦa, hΦp, hΦe, hΦγ, hsupport⟩
-
 
 end Manifold

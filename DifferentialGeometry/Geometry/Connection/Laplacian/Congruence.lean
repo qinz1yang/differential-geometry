@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+
+public section
 
 noncomputable section
 
 open Bundle CovariantDerivative
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -39,7 +42,7 @@ theorem rawBundleConnLap_congr
   have hfirst : (fun y => D σ y (Z y)) = (fun y => C σ y (Z y)) := by
     funext y
     rw [hDC σ y]
-  change D τ x (Z x) - D σ x (LeviCivita g Z x (Z x)) = _
+  change D τ x (Z x) - D σ x (leviCivitaConnection g Z x (Z x)) = _
   rw [hDC τ x, hDC σ x]
   congr 1
   exact congrArg (fun s => C s x (Z x)) hfirst

@@ -1,17 +1,20 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
+module
 
-open DifferentialGeometry.TensorMetric (tensorPointwiseNorm)
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorPointwiseNorm)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,13 +59,13 @@ theorem tensorPointwiseNorm_intervalIntegral_sq_le_of_affine_bound
         (((hasDerivAt_const t ((u - v) / 2)).mul ((hasDerivAt_id t).pow 2)).add
           ((hasDerivAt_const t v).mul (hasDerivAt_id t))) using 1
       all_goals (try rfl)
-      all_goals simp only [id_eq]
-      all_goals ring
+      simp only [id_eq]
+      ring
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hderiv t) hint2]
     ring
   have hnorm_nonneg : (0 : ℝ) ≤ tensorPointwiseNorm (I := I) (M := M) g r s x
       (∫ t in (0 : ℝ)..1, F t) :=
-    tensorPointwiseNorm_nonneg (I := I) (M := M) g r s x _
+    (Real.sqrt_nonneg _ : 0 ≤ tensorPointwiseNorm (I := I) (M := M) g r s x (∫ t in (0 : ℝ)..1, F t))
   have hfinal : tensorPointwiseNorm (I := I) (M := M) g r s x
       (∫ t in (0 : ℝ)..1, F t) ≤ c * ((u + v) / 2) := by
     refine le_trans hint_le ?_
@@ -70,6 +73,6 @@ theorem tensorPointwiseNorm_intervalIntegral_sq_le_of_affine_bound
     exact hmono
   exact pow_le_pow_left₀ hnorm_nonneg hfinal 2
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric

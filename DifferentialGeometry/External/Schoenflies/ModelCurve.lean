@@ -6,11 +6,15 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Concatenate
-import DifferentialGeometry.External.Schoenflies.Polygonal
-import DifferentialGeometry.External.Schoenflies.Bounded
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Maps.Basic
+module
+
+public import DifferentialGeometry.External.Schoenflies.Concatenate
+public import DifferentialGeometry.External.Schoenflies.Polygonal
+public import DifferentialGeometry.External.Schoenflies.Bounded
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Maps.Basic
+
+@[expose] public section
 
 /-!
 # The model curve, and the parametrization of a Jordan curve by it

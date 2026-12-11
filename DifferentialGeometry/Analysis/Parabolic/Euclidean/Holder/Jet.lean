@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Path
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UniformSpace.Pi
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Pi
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Topology.MetricSpace.HolderNorm
+
+@[expose] public section
+
 noncomputable section
 
 open Set Filter
@@ -15,13 +21,10 @@ variable {V F : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-abbrev JetValue (j : ℕ) :=
-  ContinuousMultilinearMap ℝ (fun _ : Fin j => V) F
-
 abbrev ParHolderJet (τ : ℝ) :=
-  ((Set.Icc (0 : ℝ) τ × V) →ᵇ (JetValue (V := V) (F := F) 0)) ×
-    (((Set.Icc (0 : ℝ) τ × V) →ᵇ (JetValue (V := V) (F := F) 1)) ×
-      ((Set.Icc (0 : ℝ) τ × V) →ᵇ (JetValue (V := V) (F := F) 2)))
+  ((Set.Icc (0 : ℝ) τ × V) →ᵇ ((ContinuousMultilinearMap ℝ (fun _ : Fin 0 => V) F))) ×
+    (((Set.Icc (0 : ℝ) τ × V) →ᵇ ((ContinuousMultilinearMap ℝ (fun _ : Fin 1 => V) F))) ×
+      ((Set.Icc (0 : ℝ) τ × V) →ᵇ ((ContinuousMultilinearMap ℝ (fun _ : Fin 2 => V) F))))
 abbrev FinHolderJet (ι : Type*) (τ : ℝ) :=
   ι → ParHolderJet (V := V) (F := F) τ
 

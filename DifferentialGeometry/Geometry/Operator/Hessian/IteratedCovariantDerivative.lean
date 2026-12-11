@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff BigOperators
 
 universe u uE uH
@@ -31,8 +34,8 @@ theorem iterCov_zeroTensor_one_eq_duSec
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞) f)
     (hA : ∀ y, A y Fin.elim0 = f y) :
     iterCov (I := I) g 0 A 1 = duSec (I := I) f hf := by
-  apply Tensor0SBundle.totalNabla0SRealizes_unique (iterCov_realizes (I := I) g A 0)
-  change TotalNabla0SRealizes (I := I) 0 (leviCivitaConnectionOfMetric (I := I) g)
+  apply TensorNabla.Naturality.totalNabla0SRealizes_unique (Metric.Convergence.iterCov_realizes (I := I) g A 0)
+  change TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 0 (leviCivitaConnection (I := I) g)
     A (duSec (I := I) f hf)
   intro X x slots
   have hslots : slots = Fin.elim0 := funext fun i => Fin.elim0 i
@@ -50,8 +53,8 @@ theorem iterCov_zeroTensor_one_eq_duSec
     exact (congrArg (A p) (Subsingleton.elim _ _)).trans (hA p)
   have hempty : (fun a => V a x) = (Fin.elim0 : Fin 0 → TangentSpace I x) :=
     Subsingleton.elim _ _
-  have hnabla := nabla0SFun_eval_smooth_slots (I := I)
-    (leviCivitaConnectionOfMetric (I := I) g) X V A x
+  have hnabla := TensorNabla.Regularity.nabla0SFun_eval_smooth_slots (I := I)
+    (leviCivitaConnection (I := I) g) X V A x
   simpa only [hempty, heval, Finset.univ_eq_empty, Finset.sum_empty, sub_zero] using
     hnabla.symm
 
@@ -62,9 +65,9 @@ theorem iterCov_zeroTensor_two_eq_hessianSec
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞) f)
     (hA : ∀ y, A y Fin.elim0 = f y) :
     iterCov (I := I) g 0 A 2 =
-      hessianSec (I := I) (leviCivitaConnectionOfMetric (I := I) g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g) f hf := by
+      hessianSec (I := I) (leviCivitaConnection (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) f hf := by
   rw [iterCov_succ, iterCov_zeroTensor_one_eq_duSec (I := I) g A f hf hA]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.Geometry.Operator

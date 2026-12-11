@@ -1,14 +1,30 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
+module
 
-/-!
-# Consumers of the LFR18 → LFR20 / LFR28 bridge
+public import DifferentialGeometry.Geometry.Metric.Approximation.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.TangentialGradientPinning
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDistanceDerivative
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-* `eventually_three_quarters_lt_mvfderiv_vertical`: (LFR20.1) `∂_t f_i > 3/4` eventually on `C`, for
-  `σ ≤ 1/100` (LFR20's quality range).
-* `eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth`: (LFR28.3)
-  `‖d(f_i j_i) − dt‖ ≤ 10⁻³` (so `‖d(f_i j_i) − dt‖² ≤ 10⁻⁶`) eventually on `C`, for
-  `σ ≤ 10⁻¹⁰` (LFR28's `σ₀`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -17,13 +33,14 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Collapse.FiniteSurface
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -32,7 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ i, IsManifold I ∞ (M i)]
   [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
-/-- **(LFR20.1).** For `σ ≤ 1/100`: `D f_i(V) > 3/4` eventually, uniformly on `C`. -/
 theorem eventually_three_quarters_lt_mvfderiv_vertical [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -71,8 +87,6 @@ theorem eventually_three_quarters_lt_mvfderiv_vertical [∀ i, CompleteSpace (M 
     with i hi x hx
   linarith [hi x hx]
 
-/-- **(LFR28.3), numerical form.** For `σ ≤ 10⁻¹⁰`: `|d f_i(X) − G(V, X)| ≤ 10⁻³ |X|_G` eventually,
-uniformly on `C`. -/
 theorem eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth [∀ i, CompleteSpace (M i)]
     {r : ℕ∞} (hr : 2 ≤ r)
     (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
@@ -118,4 +132,4 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le_thousandth [∀ i, Complet
     nlinarith
   linarith
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Collapse.FiniteSurface

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LocalInequality
-import Mathlib.Order.Filter.Finite
+module
 
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.PartitionOfUnity
 
-noncomputable section
+public section
+
+section
 
 namespace DifferentialGeometry.Analysis
 
 open Filter Set MeasureTheory
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [FiniteDimensional ℝ X] [MeasurableSpace X]

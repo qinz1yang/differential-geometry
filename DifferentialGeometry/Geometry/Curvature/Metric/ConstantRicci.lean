@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+public import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
+
+public section
+
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -26,7 +29,7 @@ omit [SigmaCompactSpace M] in
 theorem ricci_of_op
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)
     (hOp : ∀ X Y Z : TangentSpace I x,
-      riemannOp (LeviCivita (I := I) g) x X Y Z =
+      riemannOp (leviCivitaConnection (I := I) g) x X Y Z =
         c • (g.inner x Y Z • X - g.inner x X Z • Y))
     (v w : TangentSpace I x) :
     ricciTensor (I := I) g x v w =
@@ -46,7 +49,7 @@ theorem ricci_of_op
     g_inner_eq_orthonormal_parseval_sum (I := I) g x v w B hB
   have hterm (i : Fin (Module.finrank ℝ E)) :
       g.inner x
-          (riemannOp (LeviCivita (I := I) g) x (B i) v w)
+          (riemannOp (leviCivitaConnection (I := I) g) x (B i) v w)
           (B i) =
         c * g.inner x v w -
           c * (g.inner x v (B i) * g.inner x (B i) w) := by
@@ -96,7 +99,7 @@ theorem ricciBound_of_sec
       metricRm04StandardAt (I := I) (M := M) g x X Y Y X =
         c * (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y)) :
-    DifferentialGeometry.Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
       (I := I) g (((Module.finrank ℝ E : ℝ) - 1) * c) := by
   intro x v
   rw [ricci_of_sec (I := I) g c hsec x v v]

@@ -1,7 +1,12 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CohomologyContractibleCover
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CohomologyContractibleCover
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapCohomologyConnecting
+
+@[expose] public section
 
 noncomputable section
 

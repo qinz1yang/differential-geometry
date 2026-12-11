@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,7 @@ theorem ContMDiffWithinAt.of_clm_apply_of_injective
     (hAf : ContMDiffWithinAt I 𝓘(𝕜, G) n (fun q => A q (f q)) u x)
     (hinj : Function.Injective (A x)) : ContMDiffWithinAt I 𝓘(𝕜, F) n f u x := by
   let _ : FiniteDimensional 𝕜 F := FiniteDimensional.of_injective (A x).toLinearMap hinj
-  let _ : CompleteSpace F := FiniteDimensional.complete 𝕜 F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace 𝕜 F
   obtain ⟨L, hL⟩ := LinearMap.exists_leftInverse_of_injective (A x).toLinearMap
     (LinearMap.ker_eq_bot_of_injective hinj)
   let B := L.toContinuousLinearMap

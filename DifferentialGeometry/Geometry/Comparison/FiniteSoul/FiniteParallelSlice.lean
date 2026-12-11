@@ -1,18 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransport
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
+module
 
-/-!
-# Parallel fields stay tangent to totally geodesic slices: S3-PT.b (lane CMS3-PT, group G3)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransport
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 
-In a slice chart `c` of order `k ≥ 2` (carrying `Z` onto an affine subspace `A`), the metric has
-coefficients `sliceCoeffFinite g c` of class `C¹` and Christoffel operator `sliceChristoffelFinite g c`.
-* the parallel ODE transfers from an extended chart to the slice chart (`hasDerivWithinAt_sliceRep`);
-* total geodesy gives `Q Γ(u, w) = 0` for `u, w ∈ A.direction`, `Q` a projection with kernel
-  `A.direction` (`projection_sliceChristoffelFinite_eq_zero`; diagonal from `x_⊥'' = 0`, then polarization);
-* the `Q`-part of a parallel field solves a homogeneous linear ODE, so it vanishes identically once it
-  vanishes once (Grönwall), and connectedness gives the frozen S3-PT.b
-  `isParallel_mem_sliceTangent_of_totallyGeodesic`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,9 +12,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
 
 section SliceChart
 
@@ -41,22 +32,20 @@ local instance bilinNormedSpacePTs : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] �
   ContinuousLinearMap.toNormedSpace
 
 omit [I.Boundaryless] in
-/-- Coefficients of `g` in a partial diffeomorphism `c : M → E` (pullback along `c⁻¹`). -/
 def sliceCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (z : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner (c.symm z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E)
-    (mfderiv 𝓘(ℝ, E) I c.symm z : E →L[ℝ] E) (mfderiv 𝓘(ℝ, E) I c.symm z : E →L[ℝ] E)
+  (by exact g.inner (c.symm z) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E) (E'' := E)
+    (F'' := E) (by exact mfderiv 𝓘(ℝ, E) I c.symm z : E →L[ℝ] E)
+    (by exact mfderiv 𝓘(ℝ, E) I c.symm z : E →L[ℝ] E)
 
 omit [I.Boundaryless] in
-/-- Christoffel operator of `g` in the partial diffeomorphism `c`. -/
 def sliceChristoffelFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (c : PartialDiffeomorph I 𝓘(ℝ, E) M E k) (z : E) : E →L[ℝ] E →L[ℝ] E :=
   raisedKoszulOp (sliceCoeffFinite g c z) (fderiv ℝ (sliceCoeffFinite g c) z)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- `dc ∘ d(c⁻¹) = id` on the target of a partial diffeomorphism of order `k ≠ 0`. -/
 theorem mfderiv_apply_mfderiv_symm_ofOrder (hk : k ≠ 0)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {z : E} (hz : z ∈ c.target) (w : E) :
     (mfderiv I 𝓘(ℝ, E) c (c.symm z) (mfderiv 𝓘(ℝ, E) I c.symm z w) : E) = w := by
@@ -73,7 +62,6 @@ theorem mfderiv_apply_mfderiv_symm_ofOrder (hk : k ≠ 0)
   exact congrArg (fun L : E →L[ℝ] E => L w) hcomp.symm
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- `dc_x ∘ d(c⁻¹)_{c x} = id` at a point of the source. -/
 theorem mfderiv_apply_mfderiv_symm_of_mem_source_ofOrder (hk : k ≠ 0)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {x : M} (hx : x ∈ c.source) (w : E) :
     (mfderiv I 𝓘(ℝ, E) c x (mfderiv 𝓘(ℝ, E) I c.symm (c x) w) : E) = w := by
@@ -84,7 +72,6 @@ theorem mfderiv_apply_mfderiv_symm_of_mem_source_ofOrder (hk : k ≠ 0)
   exact (congrArg (fun L : E →L[ℝ] E => L (mfderiv 𝓘(ℝ, E) I c.symm (c x) w)) hL).symm.trans h
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The metric read in the partial diffeomorphism `c`. -/
 theorem inner_eq_sliceCoeffFinite (hk : k ≠ 0) {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {x : M} (hx : x ∈ c.source) (v w : E) :
@@ -151,7 +138,7 @@ theorem fderiv_sliceTransition_apply (hk : k ≠ 0) {q : M}
         (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm z w) : E) := by
   have hcd : MDifferentiableAt I 𝓘(ℝ, E) c ((extChartAt I q).symm z) := c.mdifferentiableAt hk hz.2
   have hsd : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I q).symm z :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I ∞ q).symm.mdifferentiableAt (by simp)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ∞ q).symm.mdifferentiableAt (by simp)
       hz.1
   have hcomp := mfderiv_comp z hcd hsd
   rw [mfderiv_eq_fderiv] at hcomp
@@ -200,16 +187,15 @@ theorem chartCoeffFinite_sliceTransition (hk : k ≠ 0) {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M}
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {z : E}
     (hz : z ∈ (extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' c.source) (u v : E) :
-    chartCoeffFinite g q z u v = sliceCoeffFinite g c ((c ∘ (extChartAt I q).symm) z)
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q z u v = sliceCoeffFinite g c ((c ∘ (extChartAt I q).symm) z)
       (fderiv ℝ (c ∘ (extChartAt I q).symm) z u) (fderiv ℝ (c ∘ (extChartAt I q).symm) z v) := by
   rw [fderiv_sliceTransition_apply hk hz, fderiv_sliceTransition_apply hk hz]
-  calc chartCoeffFinite g q z u v
+  calc DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q z u v
       = g.inner ((extChartAt I q).symm z) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm z u)
           (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm z v) := rfl
     _ = _ := inner_eq_sliceCoeffFinite hk g hz.2 _ _
 
 end SliceChart
-
 
 section SliceGeodesic
 
@@ -227,9 +213,6 @@ local instance bilinNormedGroupPTsg : NormedAddCommGroup (E →L[ℝ] E →L[ℝ
 local instance bilinNormedSpacePTsg : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **Transfer of the parallel ODE to a slice chart** (order `k ≥ 2`): if the chart representative in
-the extended chart at `q` solves the parallel ODE at `t`, the slice-chart representative
-`τ ↦ dc (V τ)` solves `Y' = −Γ_c(c(γ t))(dc γ'(t), Y)`. -/
 theorem hasDerivWithinAt_sliceRep (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hk : 2 ≤ k) {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain)
@@ -268,7 +251,7 @@ theorem hasDerivWithinAt_sliceRep (hr : 1 ≤ r)
   have hmaps : MapsTo Φ ((extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' c.source) c.target :=
     fun z hz => c.toPartialEquiv.map_source hz.2
   have key := hasDerivWithinAt_fderiv_apply_of_pullback (isOpen_sliceTransition_source q c)
-    c.open_target (b := chartCoeffFinite g q) (c := sliceCoeffFinite g c) (Φ := Φ)
+    c.open_target (b := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (c := sliceCoeffFinite g c) (Φ := Φ)
     (contDiffOn_sliceCoeffFinite g (m := 1) (by exact_mod_cast le_add_self)
       (by rw [one_add_one_eq_two]; exact hk) c)
     (fun z _ u v => sliceCoeffFinite_symm g c z u v)
@@ -290,7 +273,6 @@ theorem hasDerivWithinAt_sliceRep (hr : 1 ≤ r)
   filter_upwards [nhdsWithin_le_nhds hev] with τ hτ
   exact hY τ hτ.1 hτ.2
 
-/-- The geodesic read in a slice chart has derivative its slice-chart velocity. -/
 theorem hasDerivAt_slice_geodesicFlow_proj (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hk : 2 ≤ k) {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {t : ℝ}
@@ -322,7 +304,6 @@ theorem hasDerivAt_slice_geodesicFlow_proj (hr : 1 ≤ r)
   filter_upwards [hcont.continuousAt.eventually ((chartAt H q).open_source.mem_nhds hq)] with τ hτ
   exact congrArg c ((extChartAt I q).left_inv (by rwa [extChartAt_source])).symm
 
-/-- The slice-chart velocity of a geodesic solves the geodesic equation of the slice chart. -/
 theorem hasDerivAt_slice_geodesicFlow_vel (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hk : 2 ≤ k) {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {t : ℝ}
@@ -338,7 +319,6 @@ theorem hasDerivAt_slice_geodesicFlow_vel (hr : 1 ≤ r)
     (V := fun σ => ((g.geodesicFlow p σ).snd : E)) (s := univ) hq hc
     (hasDerivAt_extChartAt_tangent_geodesicFlow hr g (hdom t) hq).hasDerivWithinAt)
 
-/-- Continuity of the slice-chart representative of a field continuous along the geodesic. -/
 theorem continuousWithinAt_sliceRep (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hk : 2 ≤ k) {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain)
@@ -386,7 +366,6 @@ theorem continuousWithinAt_sliceRep (hr : 1 ≤ r)
 
 end SliceGeodesic
 
-
 section Tangency
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -394,14 +373,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 local instance continuousDualEquivPTse : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-/-- The Koszul operator is symmetric when `D` is symmetric in its last two slots. -/
 theorem raisedKoszulOp_comm (B : E →L[ℝ] E →L[ℝ] ℝ) {D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ}
     (hDsymm : ∀ a u v : E, D a u v = D a v u) (u w : E) :
     raisedKoszulOp B D u w = raisedKoszulOp B D w u := by
-  rw [MetricKoszul.raisedKoszulOp_apply, MetricKoszul.raisedKoszulOp_apply]
+  rw [Geodesic.Equation.raisedKoszulOp_apply, Geodesic.Equation.raisedKoszulOp_apply]
   congr 2
   ext z
-  rw [MetricKoszul.koszul_cov_apply, MetricKoszul.koszul_cov_apply, hDsymm z u w]
+  rw [Geodesic.Equation.koszul_cov_apply, Geodesic.Equation.koszul_cov_apply, hDsymm z u w]
   ring
 
 end Tangency
@@ -422,10 +400,6 @@ local instance bilinNormedGroupPTst : NormedAddCommGroup (E →L[ℝ] E →L[ℝ
 local instance bilinNormedSpacePTst : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **Normal Christoffel components vanish on tangent pairs.** For a totally geodesic `Z` read in a
-slice chart `c` (onto `A`), and `Q` killing `A.direction`: `Q Γ_c(c x)(u, w) = 0` for
-`u, w ∈ A.direction`. Diagonal: the geodesic with initial velocity `dc⁻¹ u` stays in `Z`, so its
-`Q`-coordinate is locally constant and `Q x'' = −Q Γ(u, u) = 0`; then polarization. -/
 theorem projection_sliceChristoffelFinite_eq_zero (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hk : 2 ≤ k) (hD : g.geodesicFlowDomain = univ) {Z : Set M} (htg : IsTotallyGeodesicFinite g Z)
@@ -496,7 +470,6 @@ theorem projection_sliceChristoffelFinite_eq_zero (hr : 1 ≤ r)
     rw [two_smul]; exact h1
   exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
 
-/-- The velocity of a geodesic arc inside `Z` is tangent to `Z` along the arc. -/
 theorem geodesicFlow_snd_mem_sliceTangent (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {Z : Set M}
@@ -542,14 +515,12 @@ theorem geodesicFlow_snd_mem_sliceTangent (hr : 1 ≤ r)
 
 end SliceTangency
 
-
-/-- The parallel ODE in every chart, on a set `s` of times (velocity form); `H` is the model space. -/
 local macro "PVF[" H:term ", " g:term ", " p:term ", " V:term ", " s:term "]" : term =>
   `(∀ t ∈ $s, ∀ q, (Bundle.ContMDiffRiemannianMetric.geodesicFlow $g $p t).proj ∈
     (chartAt $H q).source →
-    HasDerivWithinAt (DifferentialGeometry.Geometry.FiniteSoul.chartRepFinite $g $p q $V)
-      (DifferentialGeometry.Geometry.FiniteSoul.parallelCoeffFinite $g $p q t
-        (DifferentialGeometry.Geometry.FiniteSoul.chartRepFinite $g $p q $V t)) $s t)
+    HasDerivWithinAt (DifferentialGeometry.Geometry.Comparison.FiniteSoul.chartRepFinite $g $p q $V)
+      (_root_.DifferentialGeometry.Geometry.Comparison.FiniteSoul.parallelCoeffFinite $g $p q t
+        (_root_.DifferentialGeometry.Geometry.Comparison.FiniteSoul.chartRepFinite $g $p q $V t)) $s t)
 
 section Frozen
 
@@ -559,8 +530,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -573,10 +544,12 @@ local instance bilinNormedGroupPTsf : NormedAddCommGroup (E →L[ℝ] E →L[ℝ
 local instance bilinNormedSpacePTsf : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- **S3-PT.b** (`2 ≤ r`, slice of order `k ≥ 3`). Along a geodesic arc inside a totally geodesic `C^k`
-slice `Z`, a continuous parallel field tangent to `Z` at time `0` stays tangent to `Z`. Route: in an adapted
-slice chart, total geodesy gives `Γ^⊥(TZ, TZ) = 0` on `Z` (polarization of `x_⊥'' = 0` along tangent
-geodesics); the normal components of `V` solve a homogeneous linear ODE with zero initial value. -/
+omit [FiniteDimensional ℝ E] in
+private theorem projection_neg_eq_of_sub_mem_kernel (Q L : E →L[ℝ] E) (v : E)
+    (h : Q (L (v - Q v)) = 0) : Q (-(L v)) = -(Q.comp L) (Q v) := by
+  rw [map_sub, map_sub, sub_eq_zero] at h
+  simpa only [map_neg, neg_apply, ContinuousLinearMap.comp_apply] using congrArg Neg.neg h
+
 theorem isParallel_mem_sliceTangent_of_totallyGeodesic
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -605,7 +578,7 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
   intro t ht
   rcases lt_or_ge a b with hab | hab
   swap
-  · have ht0 : t = 0 := by linarith [ht.1, ht.2]
+  · have ht0 : t = 0 := by linarith only [ha, hb, hab, ht.1, ht.2]
     rw [ht0]; exact h0'
   have hVP : PVF[H, g, p, V, Icc a b] :=
     (isParallelAlongFinite_geodesicFlow_iff hr1 (fun t _ => hdom t)
@@ -623,7 +596,9 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hopen x ⟨hq, hxs⟩
     have hsub : ∀ σ ∈ Icc (x - ε / 2) (x + ε / 2),
         (g.geodesicFlow p σ).proj ∈ (chartAt H q).source ∧ (g.geodesicFlow p σ).proj ∈ cZ.source :=
-      fun σ hσ => hball (by rw [Real.ball_eq_Ioo]; constructor <;> linarith [hσ.1, hσ.2])
+      fun σ hσ => hball (by
+        rw [Real.ball_eq_Ioo]
+        constructor <;> linarith only [hσ.1, hσ.2, hε])
     obtain ⟨N, hN⟩ := Submodule.exists_isCompl A.direction
     set Q : E →L[ℝ] E := LinearMap.toContinuousLinearMap (N.projection A.direction hN.symm) with hQdef
     have hQ0 : ∀ w, Q w = 0 ↔ w ∈ A.direction := fun w =>
@@ -633,7 +608,7 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
       (cZ (g.geodesicFlow p τ).proj)
       (mfderiv I 𝓘(ℝ, E) cZ (g.geodesicFlow p τ).proj (g.geodesicFlow p τ).snd))) with hBdef
     have hΓ : ContinuousOn (sliceChristoffelFinite g cZ) cZ.target :=
-      (MetricKoszul.raisedOp_contDiffOn_succ (n := 0) cZ.open_target
+      (Geodesic.Equation.raisedOp_contDiffOn_succ (n := 0) cZ.open_target
         (contDiffOn_sliceCoeffFinite g (m := 0 + 1) (by exact_mod_cast le_add_self)
           (by rw [zero_add, one_add_one_eq_two]; exact hk2) cZ)
         (fun z hz => isCoercive_sliceCoeffFinite hk0 g hz)).continuousOn
@@ -667,18 +642,11 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
           (geodesicFlow_snd_mem_sliceTangent hr1 g hdom hab hγ (hJ₁ hτ))
       have htan := projection_sliceChristoffelFinite_eq_zero hr1 g hk2 hD htg hA himage hτZ hτc Q
         (fun w hw => (hQ0 w).2 hw) hvelA (hQsub (Y τ))
-      have hsplit : sliceChristoffelFinite g cZ (cZ (g.geodesicFlow p τ).proj)
-          (mfderiv I 𝓘(ℝ, E) cZ (g.geodesicFlow p τ).proj (g.geodesicFlow p τ).snd) (Y τ) =
-          sliceChristoffelFinite g cZ (cZ (g.geodesicFlow p τ).proj)
-            (mfderiv I 𝓘(ℝ, E) cZ (g.geodesicFlow p τ).proj (g.geodesicFlow p τ).snd) (Y τ - Q (Y τ)) +
-          sliceChristoffelFinite g cZ (cZ (g.geodesicFlow p τ).proj)
-            (mfderiv I 𝓘(ℝ, E) cZ (g.geodesicFlow p τ).proj (g.geodesicFlow p τ).snd) (Q (Y τ)) := by
-        rw [← map_add, sub_add_cancel]
-      simp only [hBdef, neg_apply, ContinuousLinearMap.comp_apply, map_neg]
-      rw [hsplit, map_add, htan, zero_add]
+      exact projection_neg_eq_of_sub_mem_kernel Q _ (Y τ) htan
     refine ⟨J, ?_, fun y hy z hz hyT => ?_⟩
     · rw [← hJ]
-      exact inter_mem_nhdsWithin _ (Icc_mem_nhds (by linarith) (by linarith))
+      exact inter_mem_nhdsWithin _
+        (Icc_mem_nhds (by linarith only [hε]) (by linarith only [hε]))
     · have hYy : Q (Y y) = 0 := (hQ0 _).2
         ((mem_sliceTangent_chart_iff_ofOrder hk0 (hγ y (hJ₁ hy)) hA (hsub y (hJ₂ hy)).2 himage).1 hyT)
       have heq := eqOn_Icc_of_hasDerivWithinAt_linear (K := C.toNNReal)
@@ -687,7 +655,7 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
         (fun σ hσ => Q.continuous.continuousAt.comp_continuousWithinAt
           ((continuousWithinAt_sliceRep hr1 g hk2 hdom (hsub σ (hJ₂ hσ)).1 (hsub σ (hJ₂ hσ)).2
             (hVc σ (hJ₁ hσ))).mono hJ₁)) continuousOn_const hQY
-        (fun σ _ => by simpa using hasDerivWithinAt_const σ J (0 : E)) hy hYy
+        (fun σ _ => by simpa only [map_zero] using hasDerivWithinAt_const σ J (0 : E)) hy hYy
       exact (mem_sliceTangent_chart_iff_ofOrder hk0 (hγ z (hJ₁ hz)) hA (hsub z (hJ₂ hz)).2
         himage).2 ((hQ0 _).1 (heq hz))
   refine isPreconnected_Icc.induction₂' (fun x y => V x ∈ sliceTangent I Z (g.geodesicFlow p x).proj →
@@ -702,4 +670,4 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
 
 end Frozen
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

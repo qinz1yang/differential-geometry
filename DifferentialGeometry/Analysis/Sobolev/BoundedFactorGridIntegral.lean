@@ -1,27 +1,26 @@
-import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
+
+public section
 
 noncomputable section
 
 open MeasureTheory
 open scoped BigOperators
 
-namespace DifferentialGeometry
-namespace Combinatorics
+namespace DifferentialGeometry.Analysis.Sobolev
+
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
   [CompactSpace X] {μ : Measure X} [IsFiniteMeasure μ]
 
-omit [OpensMeasurableSpace X] [CompactSpace X] in
-private theorem finOnCpt (μ : Measure X) [IsFiniteMeasure μ] :
-    IsFiniteMeasureOnCompacts μ :=
-  ⟨fun K _ => MeasureTheory.measure_lt_top μ K⟩
-
 theorem boundedFactorCell_integrable (b : X → ℕ → ℝ) (hcont : ∀ l : ℕ, Continuous fun x => b x l)
     (n : ℕ) (e : Fin n → ℕ) :
     Integrable (fun x => ∏ m : Fin n, b x (e m)) μ := by
-  have := finOnCpt (X := X) μ
+  have : IsFiniteMeasureOnCompacts μ := ⟨fun K _ => MeasureTheory.measure_lt_top μ K⟩
   exact (continuous_finsetProd _ (fun m _ => hcont (e m))).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
@@ -37,7 +36,7 @@ theorem boundedFactorGrid_continuous (b : X → ℕ → ℝ) (hcont : ∀ l : �
 theorem boundedFactorGrid_integrable (b : X → ℕ → ℝ) (hcont : ∀ l : ℕ, Continuous fun x => b x l)
     (K k : ℕ) :
     Integrable (fun x => boundedFactorGrid (b x) K k) μ := by
-  have := finOnCpt (X := X) μ
+  have : IsFiniteMeasureOnCompacts μ := ⟨fun K _ => MeasureTheory.measure_lt_top μ K⟩
   exact (boundedFactorGrid_continuous b hcont K k).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
@@ -60,7 +59,7 @@ theorem integral_boundedFactorGrid (b : X → ℕ → ℝ) (hcont : ∀ l : ℕ,
     apply MeasureTheory.integrable_finsetSum
     intro e _; exact boundedFactorCell_integrable b hcont n e
 
-end Combinatorics
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Sobolev
 
 end

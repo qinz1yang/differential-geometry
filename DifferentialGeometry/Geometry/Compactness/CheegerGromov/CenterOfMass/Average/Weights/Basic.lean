@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Basic
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Basic
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -9,8 +11,8 @@ noncomputable section
 
 universe uX uι
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights
+
 
 open scoped BigOperators
 
@@ -209,5 +211,5 @@ theorem cutWeights_weightDataOn {X : Type uX} {ι : Type} [Fintype ι] [Decidabl
   · intro x hx i hi
     exact hactive x hx i (num_ne_of_cut_ne hi)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights

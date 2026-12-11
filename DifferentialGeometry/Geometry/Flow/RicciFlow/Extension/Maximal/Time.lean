@@ -1,16 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.CurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -18,10 +15,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped _root_.Manifold ContDiff
-
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,91 +29,79 @@ variable [CompleteSpace E] [T2Space M]
 variable [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
 
 def SolutionAgreesOn
-    {D Dhat : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (Shat : SolutionOn (I := I) (M := M) Dhat)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (Shat : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (U : Set Real) : Prop :=
   forall t : Real, t ∈ U ->
-    S.family.metric t = Shat.family.metric t ∧
-      S.family.connection t = Shat.family.connection t ∧
+    S.metric t = Shat.metric t ∧
+      S.connection t = Shat.connection t ∧
         S.ricci t = Shat.ricci t
 
-def ExtendsPastEndpoint
-    {alpha omega : Real} (hαω : alpha < omega)
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)) :
+def extendsPastTerminalTime
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (alpha omega : Real) :
         Prop :=
   ∃ eps : Real, 0 < eps ∧
     ∃ hwide : alpha < omega + eps,
-      ∃ Shat : SolutionOn (I := I) (M := M)
-        (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha (omega + eps)
-          hwide),
-        IsSolutionOn (I := I) Shat ∧
+      ∃ Shat : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M),
+        IsSolutionOn (I := I) Shat (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha (omega + eps)
+          hwide) ∧
           SolutionAgreesOn (I := I) S Shat (Set.Ico alpha omega)
 
-def IsMaximalAtEndpoint
-    {alpha omega : Real} (hαω : alpha < omega)
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)) :
+def isMaximalAtTerminalTime
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (alpha omega : Real) :
         Prop :=
-  ¬ ExtendsPastEndpoint (I := I) hαω S
+  ¬ extendsPastTerminalTime (I := I) S alpha omega
 
 def Rm04RealizesSolutionConnectionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M)) :
       Prop :=
-  forall t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D,
+  forall t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D,
     DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I)
-      (S.family.metric (t : Real)) (S.family.connection (t : Real))
+      (S.metric (t : Real)) (S.connection (t : Real))
       (Rm04 (t : Real))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] in
 theorem rm04Realizes_metric
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) :
-    Rm04RealizesSolutionConnectionOn (I := I) S S.base.rm04 := by
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
+    Rm04RealizesSolutionConnectionOn (I := I) S D S.rm04 := by
   intro t
-  simpa [SolutionOn.family, SolutionFamily.rm04, SolutionFamily.connection,
+  simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection,
     metricCov, metricRm04] using
     (DifferentialGeometry.Geometry.Curvature.rm04Section_realizes (I := I) (M := M)
-      (S.base.metric (t : Real))
-      (metricCov (I := I) (M := M) (S.base.metric (t : Real)))
-      (metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real))))
+      (S.metric (t : Real))
+      (metricCov (I := I) (M := M) (S.metric (t : Real)))
+      (metricCov_smooth (I := I) (M := M) (S.metric (t : Real))))
 
 def curvatureNormSq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M)) :
     Real -> M -> Real :=
   fun t x =>
-    Tensor0SBundle.normSq0S (I := I) (S.family.metric t) x 4 ((Rm04 t) x)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 ((Rm04 t) x)
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] in
+omit [CompleteSpace E] [IsManifold I 1 M] in
 @[simp] theorem curvatureNormSq_apply
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (t : Real) (x : M) :
     curvatureNormSq (I := I) S Rm04 t x =
-      Tensor0SBundle.normSq0S (I := I) (S.family.metric t) x 4 ((Rm04 t) x) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 ((Rm04 t) x) := by
   rfl
 
 def Rm04NormSqUnboundedAt
-    {alpha omega : Real} {hαω : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (alpha omega : Real)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M)) :
       Prop :=
   forall K : Real, ∃ t : Real, ∃ x : M,
     alpha <= t ∧ t < omega ∧ K < curvatureNormSq (I := I) S Rm04 t x
 
 def Rm04NormSqBoundedAt
-    {alpha omega : Real} {hαω : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (alpha omega : Real)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M)) :
       Prop :=
   ∃ K : Real, forall t : Real, forall x : M,
@@ -126,13 +110,13 @@ def Rm04NormSqBoundedAt
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] in
+omit [CompleteSpace E] [IsManifold I 1 M] in
 theorem rmBounded_of_not_unbounded
-    {alpha omega : Real} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)}
+    {alpha omega : Real}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M)}
-    (hnot : ¬ Rm04NormSqUnboundedAt (I := I) S Rm04) :
-    Rm04NormSqBoundedAt (I := I) S Rm04 := by
+    (hnot : ¬ Rm04NormSqUnboundedAt (I := I) S alpha omega Rm04) :
+    Rm04NormSqBoundedAt (I := I) S alpha omega Rm04 := by
   classical
   unfold Rm04NormSqUnboundedAt at hnot
   simp only [not_forall, not_exists, not_and, not_lt] at hnot
@@ -143,30 +127,29 @@ theorem rmBounded_of_not_unbounded
 
 theorem extends_of_rmBounded
     {alpha omega : Real} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank ℝ E = 3)
-    (_hS : IsSolutionOn (I := I) S)
-    (_hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
-    (_hbound : Rm04NormSqBoundedAt (I := I) S Rm04) :
-    ExtendsPastEndpoint (I := I) hαω S := by
-  let g_fam := S.base.metric
+    (_hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
+    (_hRm : Rm04RealizesSolutionConnectionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω) Rm04)
+    (_hbound : Rm04NormSqBoundedAt (I := I) S alpha omega Rm04) :
+    extendsPastTerminalTime (I := I) S alpha omega := by
+  let g_fam := S.metric
   have hleft := ricciFlowPDE_Ici_of_solution (I := I) _hS
   obtain ⟨K', hK'bound⟩ := _hbound
   have hbound_raw : ∀ t : ℝ, ∀ x : M, alpha ≤ t → t < omega →
-      Tensor0SBundle.normSq0S (I := I) (S.base.metric t) x 4 ((Rm04 t) x) ≤ K' := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 ((Rm04 t) x) ≤ K' := by
     intro t x ht1 ht2
     have h := hK'bound t x ht1 ht2
-    simpa [curvatureNormSq, SolutionOn.family] using h
+    simpa [curvatureNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using h
   have hRmRaw : ∀ t ∈ Set.Ico alpha omega,
-      rm04RealizesConnection (I := I) (S.base.metric t)
-        (metricCov (I := I) (M := M) (S.base.metric t)) (Rm04 t) := by
+      rm04RealizesConnection (I := I) (S.metric t)
+        (metricCov (I := I) (M := M) (S.metric t)) (Rm04 t) := by
     intro t ht
     have h := _hRm ⟨t, ht⟩
-    simpa [SolutionOn.family, SolutionFamily.connection, metricCov] using h
-  have hric := ric_quad_le_of_solution (I := I) hRmRaw hbound_raw
-  have hbound_can := canonical_curvature_norm_sq_bounded_of_realization
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, metricCov] using h
+  have hric := DifferentialGeometry.Geometry.Metric.Family.ric_quad_le_of_solution (I := I) hRmRaw hbound_raw
+  have hbound_can := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.canonical_curvature_norm_sq_bounded_of_realization
     (I := I) Rm04 hRmRaw ⟨K', hbound_raw⟩
   obtain ⟨hell, hcov⟩ := exists_metric_equivalence_and_covariant_derivative_bounds_of_solution (I := I) hdim _hS
     (K := (Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K') (by positivity) hric hbound_can
@@ -185,7 +168,7 @@ theorem extends_of_rmBounded
   have h2smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (rr (p.1 - t_star)) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr (p.1 - t_star)) x₀ p.2 i j)
         (Set.Ico t_star omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     have hmaps : Set.MapsTo (fun q : ℝ × M => ((q.1 - t_star, q.2) : ℝ × M))
@@ -219,7 +202,7 @@ theorem extends_of_rmBounded
   have h1smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
         (Set.Ico t_star omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     fun x₀ i j => (hsmooth_left x₀ i j).mono
       (Set.prod_mono (fun s hs => ⟨lt_of_lt_of_le ht0 hs.1, hs.2⟩) (le_refl _))
@@ -236,83 +219,64 @@ theorem extends_of_rmBounded
         (Set.prod_mono Set.Ioo_subset_Ico_self (le_refl _)))
       hrr_cont hrr_pde hagree_overlap
   have hwide : alpha < omega + ε := by linarith
-  let Shat : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha (omega + ε)
-        hwide) :=
-    { base := { metric := g_ext } }
+  let Shat : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
+    { metric := g_ext }
   refine ⟨ε, hε, hwide, Shat, ?_, ?_⟩
-  · exact DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_metric_extension
+  · exact DifferentialGeometry.RicciFlow.isSolutionOn_of_metric_extension
       hwide hαω g_ext S _hS hagree _hsmooth _hcont hpde
   · intro t ht
     have htlt : t < omega := ht.2
     have hteq : g_ext t = g_fam t := hagree t htlt
     refine ⟨?_, ?_, ?_⟩
-    · show S.family.metric t = Shat.family.metric t
-      change S.base.metric t = g_ext t
+    · show S.metric t = Shat.metric t
+      change S.metric t = g_ext t
       exact hteq.symm
-    · change S.family.connection t = Shat.family.connection t
-      change S.base.connection t = (SolutionFamily.connection { metric := g_ext }) t
-      simp only [SolutionFamily.connection]
+    · change S.connection t = Shat.connection t
+      change S.connection t = (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection { metric := g_ext }) t
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection]
       congr 1; exact hteq.symm
     · show S.ricci t = Shat.ricci t
-      change S.base.ricci t = SolutionFamily.ricci { metric := g_ext } t
-      simp only [SolutionFamily.ricci]
+      change S.ricci t = DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci { metric := g_ext } t
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricci]
       congr 1; exact hteq.symm
 
 theorem rmUnbounded_of_maximal
     {alpha omega : Real} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank ℝ E = 3)
-    (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) hαω S)
-    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04) :
-    Rm04NormSqUnboundedAt (I := I) S Rm04 := by
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
+    (hmax : isMaximalAtTerminalTime (I := I) S alpha omega)
+    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω) Rm04) :
+    Rm04NormSqUnboundedAt (I := I) S alpha omega Rm04 := by
   by_contra hnot
   exact hmax (extends_of_rmBounded (I := I) hdim hS hRm
     (rmBounded_of_not_unbounded (I := I) hnot))
 
 def FormsSingularityAt
-    {alpha omega : Real} {hαω : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {alpha omega : Real} (hαω : alpha < omega) :
         Prop :=
   ∃ Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M),
-    Rm04RealizesSolutionConnectionOn (I := I) S Rm04 ∧
-      Rm04NormSqUnboundedAt (I := I) S Rm04
+    Rm04RealizesSolutionConnectionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω) Rm04 ∧
+      Rm04NormSqUnboundedAt (I := I) S alpha omega Rm04
 
 theorem formsSing_of_maximal
     {alpha omega : Real} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     (hdim : Module.finrank ℝ E = 3)
-    (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) hαω S)
+    (hS : IsSolutionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω))
+    (hmax : isMaximalAtTerminalTime (I := I) S alpha omega)
     (hRmEx :
       ∃ Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M),
-        Rm04RealizesSolutionConnectionOn (I := I) S Rm04) :
-    FormsSingularityAt (I := I) S := by
+        Rm04RealizesSolutionConnectionOn (I := I) S (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega hαω) Rm04) :
+    FormsSingularityAt (I := I) S hαω := by
   rcases hRmEx with ⟨Rm04, hRm⟩
   exact ⟨Rm04, hRm, rmUnbounded_of_maximal (I := I) hdim hS hmax hRm⟩
 
-theorem formsSing_of_maximal_metric
-    {alpha omega : Real} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)}
-    (hdim : Module.finrank ℝ E = 3)
-    (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) hαω S) :
-    FormsSingularityAt (I := I) S := by
-  exact formsSing_of_maximal (I := I) hdim hS hmax
-    ⟨S.base.rm04, rm04Realizes_metric (I := I) S⟩
-
-def SingularIffMaximalAtEndpoint
-    {alpha omega : Real} {hαω : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)) :
+def singularIffMaximalAtTerminalTime
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) {alpha omega : Real} (hαω : alpha < omega) :
         Prop :=
-  FormsSingularityAt (I := I) S ↔
-    IsMaximalAtEndpoint (I := I) hαω S
+  FormsSingularityAt (I := I) S hαω ↔
+    isMaximalAtTerminalTime (I := I) S alpha omega
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

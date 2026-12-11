@@ -1,0 +1,125 @@
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Curvature.Bounds.PersistGeom
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open Bundle Manifold MeasureTheory Set Filter
+open scoped Manifold ContDiff ENNReal Topology
+
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureRadius
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [SigmaCompactSpace M] [BoundarylessManifold I M]
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+theorem sb_mono (g : SmoothRiemannianMetric I M) (x : M) {K1 K2 : ℝ} (h : K1 ≤ K2)
+    (hs : SectionalBoundedBelowAt g x K2) : SectionalBoundedBelowAt g x K1 := by
+  intro v w
+  have hg : 0 ≤ g.inner x v v * g.inner x w w - g.inner x v w ^ 2 := by
+    by_cases hlin : LinearIndependent ℝ ![v, w]
+    · exact (gram_determinant_pos g x v w hlin).le
+    · exact (gram_eq_zero_of_not_li g x v w hlin).ge
+  nlinarith [hs v w, mul_le_mul_of_nonneg_right h hg]
+
+omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+theorem cr_upper (g : SmoothRiemannianMetric I M) (p : M) {B : ℝ}
+    (h : ∀ R : ℝ, 0 < R → (∀ q ∈ riemannianBallOf (I := I) g p R,
+      SectionalBoundedBelowAt g q (-(R ^ 2)⁻¹)) → R ≤ B) :
+    curvatureRadius g p ≤ ENNReal.ofReal B :=
+  iSup_le fun R => iSup_le fun hR => iSup_le fun hp => ENNReal.ofReal_le_ofReal (h R hR hp)
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+theorem cr_prop_of_lt (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
+    (hcr : curvatureRadius g p = ENNReal.ofReal r) {r1 : ℝ} (hr1 : 0 < r1) (h : r1 < r) :
+    ∀ q ∈ riemannianBallOf (I := I) g p r1, SectionalBoundedBelowAt g q (-(r1 ^ 2)⁻¹) := by
+  have hlt : ENNReal.ofReal r1 < curvatureRadius g p :=
+    hcr ▸ (ENNReal.ofReal_lt_ofReal_iff (hr1.trans h)).2 h
+  unfold curvatureRadius at hlt
+  obtain ⟨R', hlt⟩ := lt_iSup_iff.mp hlt
+  obtain ⟨hR', hlt⟩ := lt_iSup_iff.mp hlt
+  obtain ⟨hprop, hlt⟩ := lt_iSup_iff.mp hlt
+  have h1 : r1 < R' := (ENNReal.ofReal_lt_ofReal_iff hR').1 hlt
+  intro q hq
+  refine sb_mono g q ?_ (hprop q (riemannianBallOf_mono g p h1.le hq))
+  exact neg_le_neg (inv_anti₀ (pow_pos hr1 2) (pow_le_pow_left₀ hr1.le h1.le 2))
+
+omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+theorem cr_not_prop (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r)
+    (hcr : curvatureRadius g p = ENNReal.ofReal r) {r2 : ℝ} (h : r < r2) :
+    ∃ q ∈ riemannianBallOf (I := I) g p r2, ¬ SectionalBoundedBelowAt g q (-(r2 ^ 2)⁻¹) := by
+  by_contra hne
+  push Not at hne
+  have := ofReal_le_curvatureRadius g (hr.trans h) hne
+  rw [hcr, ENNReal.ofReal_le_ofReal_iff hr.le] at this
+  linarith
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+theorem exists_ball_measure [MeasurableSpace M] (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r)
+    (μ : Measure M) {m : ℝ≥0∞} (hm : m < μ (riemannianBallOf (I := I) g p r)) :
+    ∃ l : ℝ, 0 < l ∧ l < 1 ∧ m < μ (riemannianBallOf (I := I) g p (l * r)) := by
+  let s : ℕ → Set M := fun n => riemannianBallOf (I := I) g p ((1 - 1 / ((n : ℝ) + 2)) * r)
+  have hmono : Monotone s := fun n n' hnn' => by
+    refine riemannianBallOf_mono g p ?_
+    have : (1 : ℝ) / ((n' : ℝ) + 2) ≤ 1 / ((n : ℝ) + 2) :=
+      one_div_le_one_div_of_le (by positivity) (by simpa using hnn')
+    nlinarith
+  have hU : ⋃ n, s n = riemannianBallOf (I := I) g p r := by
+    apply Subset.antisymm
+    · refine iUnion_subset fun n => riemannianBallOf_mono g p ?_
+      have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
+      nlinarith
+    · intro y hy
+      change riemannianEDistOf (I := I) g p y < ENNReal.ofReal r at hy
+      have hne : riemannianEDistOf (I := I) g p y ≠ ⊤ := hy.ne_top
+      have hd : (riemannianEDistOf (I := I) g p y).toReal < r :=
+        (ENNReal.toReal_lt_of_lt_ofReal hy)
+      obtain ⟨n, hn⟩ := exists_nat_one_div_lt (show 0 < (r - (riemannianEDistOf (I := I) g p y).toReal) / r
+        from div_pos (by linarith) hr)
+      refine mem_iUnion.mpr ⟨n, ?_⟩
+      change riemannianEDistOf (I := I) g p y < ENNReal.ofReal ((1 - 1 / ((n : ℝ) + 2)) * r)
+      rw [← ENNReal.ofReal_toReal hne]
+      rw [ENNReal.ofReal_lt_ofReal_iff_of_nonneg ENNReal.toReal_nonneg]
+      have h2 : (1 : ℝ) / ((n : ℝ) + 2) ≤ 1 / ((n : ℝ) + 1) :=
+        one_div_le_one_div_of_le (by positivity) (by linarith)
+      rw [lt_div_iff₀ hr] at hn
+      nlinarith
+  rw [← hU, hmono.measure_iUnion] at hm
+  obtain ⟨n, hn⟩ := lt_iSup_iff.mp hm
+  refine ⟨1 - 1 / ((n : ℝ) + 2), ?_, ?_, hn⟩
+  · have : 1 / ((n : ℝ) + 2) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
+    linarith
+  · have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
+    linarith
+
+omit [SigmaCompactSpace M] in
+theorem exists_riemann_bound [CompactSpace M] (g : SmoothRiemannianMetric I M) (x₀ : M) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (x : M) (u v w : TangentSpace I x),
+      Real.sqrt (g.inner x (riemannOp (leviCivitaConnection g) x u v w) (riemannOp (leviCivitaConnection g) x u v w)) ≤
+        K * Real.sqrt (g.inner x u u) * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
+  obtain ⟨K, -, hKbound⟩ :=
+    exists_bound_curvatureDerivativeNorm_of_compactSpace (I := I) g 0
+  have hK : 0 ≤ K :=
+    (curvatureDerivativeNorm_nonneg g 0 x₀).trans (hKbound 0 le_rfl x₀)
+  refine ⟨K, hK, fun x u v w => ?_⟩
+  have hrm : Real.sqrt (normSq0S (I := I) g x 4 (metricRm04At g x)) ≤ K := by
+    have h := hKbound 0 (le_rfl : 0 ≤ 0) x
+    simpa only [curvatureDerivativeNorm_zero, tensor04FiberNorm, tensor0SFiberNorm] using h
+  refine (sqrt_inner_riemannOp_le g x u v w).trans ?_
+  gcongr
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureRadius

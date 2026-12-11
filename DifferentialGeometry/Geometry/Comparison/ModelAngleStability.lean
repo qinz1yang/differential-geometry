@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
+
+public section
 
 set_option autoImplicit false
 
-open Set Filter Real Metric Topology
+open Set Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparisonAngleNegCurvature_uniform_stability_on_side_window
     {κ Lmin Lmax η : ℝ} (hκ : 0 ≤ κ) (hmin : 0 < Lmin) (hη : 0 < η) :
@@ -17,7 +21,7 @@ theorem comparisonAngleNegCurvature_uniform_stability_on_side_window
   by_cases hk : κ = 0
   · subst κ
     simpa only [comparisonAngleNegCurvature_zero] using
-      comparisonAngle_uniform_stability_on_side_window (Lmax := Lmax) hmin hη
+      Toponogov.comparisonAngle_uniform_stability_on_side_window (Lmax := Lmax) hmin hη
   have hkpos : 0 < κ := lt_of_le_of_ne hκ (Ne.symm hk)
   let K : Set (ℝ × ℝ × ℝ) := Icc Lmin Lmax ×ˢ (Icc Lmin Lmax ×ˢ Icc 0 (2 * Lmax))
   let f : ℝ × ℝ × ℝ → ℝ := fun z => comparisonAngleNegCurvature κ z.1 z.2.1 z.2.2
@@ -76,4 +80,4 @@ theorem tendsto_comparisonAngleNegCurvature_pi_of_deficit
   apply hd (a i) (b i) (c i) hi.1 hi.2.1 hi.2.2.1 hi.2.2.2
   exact (le_abs_self _).trans_lt (by simpa only [Real.dist_eq, sub_zero] using hdiff)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

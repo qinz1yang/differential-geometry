@@ -1,17 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Geometry.Curvature.Bounds.QuadraticForm
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.Convergence.Window.Bounds
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+
+public section
+
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 
 set_option autoImplicit false
 
@@ -19,10 +18,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open scoped Manifold ContDiff Topology
+
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -33,51 +32,51 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 private theorem mtf_eq_mt0S (g : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SBundle.metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
+    Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g x = metricTensor0S (I := I) g x := by
   ext v
-  rw [Tensor0SBundle.metricTensorField_apply, metricTensor0S_apply]
+  rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply, metricTensor0S_apply]
 
 omit [SigmaCompactSpace M] in
 theorem covNorm0_le [IsManifold I 1 M]
     (h gRef : SmoothRiemannianMetric I M) (x : M) {C : Real} (hC1 : 1 <= C)
     (hpair : forall v : TangentSpace I x,
       C⁻¹ * h.inner x v v <= gRef.inner x v v /\ gRef.inner x v v <= C * h.inner x v v) :
-    metricCovDerivNorm (I := I) 0 h gRef x <=
+    Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 h gRef x <=
       C * Real.sqrt (Module.finrank Real E : Real) := by
   classical
   have hcomp := sqrt_normSq0S_le_of_metric_equiv
     (I := I) (g := h) (h := gRef) x 2 hC1 hpair (metricTensor0S (I := I) h x)
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) h x
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) h x basis
-      (Tensor0SBundle.identityInvMetric
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) h x
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) h x basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) h basis hON
+    have h' := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) h basis hON
     intro a b
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h' a b
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h' a b
   have hself :
-      Tensor0SBundle.normSq0S (I := I) h x 2 (metricTensor0S (I := I) h x)
+      TensorInner.FiberMetric.normSq0S (I := I) h x 2 (metricTensor0S (I := I) h x)
         = (Module.finrank Real E : Real) := by
     have hcard := normSq0S_metricTensor0S_eq_card (I := I) h basis
-      (Tensor0SBundle.identityInvMetric
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv
     rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl] at hcard
     simpa only [Fintype.card_fin] using hcard
   have hcov :
-      metricCovDerivNorm (I := I) 0 h gRef x =
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x 2
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 h gRef x =
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x 2
           (metricTensor0S (I := I) h x)) := by
-    simp only [metricCovDerivNorm, metricCovDeriv_eq_covDerivOfField]
-    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x 2
-        (Tensor0SBundle.metricTensorField (I := I) h x)) =
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x 2
+    simp only [Convergence.CovariantDerivative.Bounds.metricCovDerivNorm, Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField]
+    change Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x 2
+        (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) h x)) =
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x 2
         (metricTensor0S (I := I) h x))
     rw [mtf_eq_mt0S]
   have hC0 : (0 : Real) <= C := le_trans zero_le_one hC1
   have hsq : Real.sqrt (C ^ 2) = C := by
     rw [Real.sqrt_sq hC0]
   rw [hcov]
-  calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x 2 (metricTensor0S (I := I) h x))
-      <= Real.sqrt (C ^ 2) * Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 2
+  calc Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gRef x 2 (metricTensor0S (I := I) h x))
+      <= Real.sqrt (C ^ 2) * Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) h x 2
           (metricTensor0S (I := I) h x)) := hcomp
     _ = C * Real.sqrt (Module.finrank Real E : Real) := by rw [hsq, hself]
 
@@ -87,14 +86,14 @@ theorem twoTensorQuadBound_of_unit_bound
     (K : Set M) (β ψ A : Real)
     (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
     (T : forall _i : Nat, Real -> forall x : M,
-      Tensor0SBundle.Tensor0SSpace
+      TensorField.Tensor0SSpace
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hA : 0 <= A)
     (hunit :
       forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ -> forall x : M, x ∈ K ->
         forall u : TangentSpace I x, (gSeq i t).inner x u u = 1 ->
           |T i t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) u u)| <= A) :
-    TwoTensorQuadBoundOnWindow (I := I) K β ψ gSeq T A :=
+    Window.TwoTensorQuadBoundOnWindow (I := I) K β ψ gSeq T A :=
   ⟨hA, fun i t ht x hx v =>
     DifferentialGeometry.Geometry.Curvature.tensor02_quadForm_abs_le_of_unit_bound
       (gSeq i t) (T i t x) (fun u hu => hunit i t ht x hx u hu) v⟩
@@ -105,7 +104,7 @@ theorem metricUniformEquivalentOn_of_quadFormDiff
     (hδ0 : 0 <= δ) (hδ1 : δ < 1)
     (hdiff : forall x : M, x ∈ K -> forall v : TangentSpace I x,
       |h.inner x v v - g.inner x v v| <= δ * g.inner x v v) :
-    MetricUniformEquivalentOn (I := I) K g h (1 - δ)⁻¹ := by
+    Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K g h (1 - δ)⁻¹ := by
   have h1δ : (0 : Real) < 1 - δ := by linarith
   refine ⟨?_, ?_⟩
   · rw [le_inv_comm₀ (by norm_num) h1δ]; linarith
@@ -138,31 +137,31 @@ theorem metricQuadFormDiff_le_metricDerivNorm
       metricDiffCovDerivAt (I := I) 0 gk gInf gRef x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)
         = gk.inner x v v - gInf.inner x v v := by
-    change (metricCovDeriv (I := I) gk gRef 0 x - metricCovDeriv (I := I) gInf gRef 0 x)
+    change (Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef 0 x - Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef 0 x)
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) = _
-    have hk : metricCovDeriv (I := I) gk gRef 0 x
+    have hk : Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef 0 x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) = gk.inner x v v := by
-      change Tensor0SBundle.metricTensorField (I := I) gk x
+      change Connection.MetricCompatibility.Tensor.metricTensorField (I := I) gk x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) = gk.inner x v v
-      rw [Tensor0SBundle.metricTensorField_apply]
+      rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
       simp [DifferentialGeometry.Geometry.Curvature.vec2]
-    have hI : metricCovDeriv (I := I) gInf gRef 0 x
+    have hI : Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef 0 x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) = gInf.inner x v v := by
-      change Tensor0SBundle.metricTensorField (I := I) gInf x
+      change Connection.MetricCompatibility.Tensor.metricTensorField (I := I) gInf x
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) = gInf.inner x v v
-      rw [Tensor0SBundle.metricTensorField_apply]
+      rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
       simp [DifferentialGeometry.Geometry.Curvature.vec2]
     calc
-      (metricCovDeriv (I := I) gk gRef 0 x - metricCovDeriv (I := I) gInf gRef 0 x)
+      (Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef 0 x - Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef 0 x)
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) =
-          metricCovDeriv (I := I) gk gRef 0 x
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef 0 x
               (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) -
-            metricCovDeriv (I := I) gInf gRef 0 x
+            Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef 0 x
               (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v) :=
-        Tensor0SBundle.Tensor0SSpace.sub_apply 2 x _ _ _
+        TensorField.Tensor0SSpace.sub_apply 2 x _ _ _
       _ = gk.inner x v v - gInf.inner x v v := by rw [hk, hI]
   have hbound :=
-    DifferentialGeometry.Geometry.Curvature.tensor02_quadForm_abs_le_normSq0S
+    DifferentialGeometry.Geometry.Curvature.tensor02_quadForm_abs_le_normSq
       (I := I) gRef (metricDiffCovDerivAt (I := I) 0 gk gInf gRef x) v
   rw [heval] at hbound
   rw [metricDerivNorm]
@@ -192,28 +191,28 @@ theorem metricDiffCovDerivAt_zero_apply
     IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
     change IsManifold I ∞ M; infer_instance
-  change (metricCovDeriv (I := I) gk gRef 0 x - metricCovDeriv (I := I) gInf gRef 0 x)
+  change (Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef 0 x - Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef 0 x)
       (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) a b) = _
-  have hk : metricCovDeriv (I := I) gk gRef 0 x
+  have hk : Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef 0 x
       (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) a b) = gk.inner x a b := by
-    change Tensor0SBundle.metricTensorField (I := I) gk x
+    change Connection.MetricCompatibility.Tensor.metricTensorField (I := I) gk x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) a b) = gk.inner x a b
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
     simp [DifferentialGeometry.Geometry.Curvature.vec2]
-  have hI : metricCovDeriv (I := I) gInf gRef 0 x
+  have hI : Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef 0 x
       (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) a b) = gInf.inner x a b := by
-    change Tensor0SBundle.metricTensorField (I := I) gInf x
+    change Connection.MetricCompatibility.Tensor.metricTensorField (I := I) gInf x
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) a b) = gInf.inner x a b
-    rw [Tensor0SBundle.metricTensorField_apply]
+    rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
     simp [DifferentialGeometry.Geometry.Curvature.vec2]
   calc
-    (metricCovDeriv (I := I) gk gRef 0 x - metricCovDeriv (I := I) gInf gRef 0 x)
+    (Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef 0 x - Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef 0 x)
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) a b) =
-        metricCovDeriv (I := I) gk gRef 0 x
+        Convergence.CovariantDerivative.metricCovDeriv (I := I) gk gRef 0 x
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) a b) -
-          metricCovDeriv (I := I) gInf gRef 0 x
+          Convergence.CovariantDerivative.metricCovDeriv (I := I) gInf gRef 0 x
             (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) a b) :=
-      Tensor0SBundle.Tensor0SSpace.sub_apply 2 x _ _ _
+      TensorField.Tensor0SSpace.sub_apply 2 x _ _ _
     _ = gk.inner x a b - gInf.inner x a b := by rw [hk, hI]
 
 omit [SigmaCompactSpace M] in
@@ -224,9 +223,9 @@ theorem metricDifference_abs_le
       metricDerivNorm (I := I) 0 gk gInf gRef x *
         Real.sqrt (gRef.inner x v v) * Real.sqrt (gRef.inner x w w) := by
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := I) gRef x
-  have hbound := Tensor0SBundle.abs_apply_le_sqrt_normSq0S
+  have hbound := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S
     (I := I) (g := gRef) (x := x) (s := 2) basis hON
     (metricDiffCovDerivAt (I := I) 0 gk gInf gRef x)
     (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v w)
@@ -290,14 +289,14 @@ theorem metricDerivNorm_le_of_equiv
   classical
   set nE : ℕ := Module.finrank Real (TangentSpace I y) with hnE
   obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gInf y
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gInf y basis
-      (Tensor0SBundle.identityInvMetric
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) gInf y
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) gInf y basis
+      (TensorInner.Tensor0S.Coordinates.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I y)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal
       (I := I) gInf basis hON
     intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i j
+    simpa [TensorInner.Tensor0S.Coordinates.identityInvMetric, TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hCpos : 0 < C := lt_of_lt_of_le zero_lt_one hCge
   have hq : ∀ v : TangentSpace I y,
       |gk.inner y v v - gInf.inner y v v| <= (C - 1) * gInf.inner y v v := by
@@ -313,20 +312,20 @@ theorem metricDerivNorm_le_of_equiv
     rw [abs_le]
     constructor <;> nlinarith [hlow, hhigh, hgnn, hCC, hinvnn, hCge, mul_nonneg hgnn hgnn]
   have hcomp := metricDifference_comp_le gk gInf hCge y basis hON hq
-  have hnsq : Tensor0SBundle.normSq0S (I := I) gInf y 2
+  have hnsq : TensorInner.FiberMetric.normSq0S (I := I) gInf y 2
         (metricDiffCovDerivAt (I := I) 0 gk gInf gInf y)
       ≤ (nE : Real) ^ 2 * (4 * (C - 1)) ^ 2 := by
-    rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) gInf y 2 basis hinv _]
+    rw [TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) gInf y 2 basis hinv _]
     have hterm : ∀ slots : Fin 2 → Fin nE,
-        (Tensor0SBundle.component0S (I := I) basis
+        (TensorField.Coordinates.component0S (I := I) basis
           (metricDiffCovDerivAt (I := I) 0 gk gInf gInf y) slots) ^ 2
           ≤ (4 * (C - 1)) ^ 2 := by
       intro slots
-      have heq : Tensor0SBundle.component0S (I := I) basis
+      have heq : TensorField.Coordinates.component0S (I := I) basis
             (metricDiffCovDerivAt (I := I) 0 gk gInf gInf y) slots
           = gk.inner y (basis (slots 0)) (basis (slots 1))
             - gInf.inner y (basis (slots 0)) (basis (slots 1)) := by
-        rw [Tensor0SBundle.component0S_apply]
+        rw [TensorField.Coordinates.component0S_apply]
         rw [show (fun a => basis (slots a))
             = DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
                 (basis (slots 0)) (basis (slots 1)) from by
@@ -335,7 +334,7 @@ theorem metricDerivNorm_le_of_equiv
       rw [heq, ← sq_abs]
       exact pow_le_pow_left₀ (abs_nonneg _) (hcomp (slots 0) (slots 1)) 2
     calc ∑ slots : Fin 2 → Fin nE,
-            (Tensor0SBundle.component0S (I := I) basis
+            (TensorField.Coordinates.component0S (I := I) basis
               (metricDiffCovDerivAt (I := I) 0 gk gInf gInf y) slots) ^ 2
         ≤ ∑ _slots : Fin 2 → Fin nE, (4 * (C - 1)) ^ 2 :=
           Finset.sum_le_sum (fun slots _ => hterm slots)
@@ -346,7 +345,7 @@ theorem metricDerivNorm_le_of_equiv
   have hCnn : 0 <= C - 1 := by linarith
   rw [metricDerivNorm]
   have hbnn : 0 <= 4 * (nE : Real) * (C - 1) := by positivity
-  calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) gInf y 2
+  calc Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) gInf y 2
           (metricDiffCovDerivAt (I := I) 0 gk gInf gInf y))
       ≤ Real.sqrt ((nE : Real) ^ 2 * (4 * (C - 1)) ^ 2) := Real.sqrt_le_sqrt hnsq
     _ = 4 * (nE : Real) * (C - 1) := by
@@ -360,7 +359,7 @@ theorem metricUniformEquivalentOn_of_metricDerivNorm
     (hsmall : forall x : M, x ∈ K ->
       (Module.finrank Real (TangentSpace I x) : Real)
         * metricDerivNorm (I := I) 0 gk gInf gInf x <= δ) :
-    MetricUniformEquivalentOn (I := I) K gInf gk (1 - δ)⁻¹ := by
+    Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gInf gk (1 - δ)⁻¹ := by
   refine metricUniformEquivalentOn_of_quadFormDiff hδ0 hδ1 ?_
   intro x hx v
   have hgnn : 0 <= gInf.inner x v v := by
@@ -378,7 +377,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem equivOn_compact
     {K : Set M} (hK : IsCompact K)
     (gRef h : SmoothRiemannianMetric I M) :
-    ∃ C : Real, MetricUniformEquivalentOn (I := I) K gRef h C := by
+    ∃ C : Real, Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef h C := by
   obtain ⟨c, hc, hlow⟩ :=
     DifferentialGeometry.metric_lower_on (I := I) hK h gRef
   obtain ⟨c', hc', hup⟩ :=
@@ -413,7 +412,7 @@ theorem equivOn_compact
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem metricUniformEquivalentOn_of_compact [CompactSpace M]
     (gRef h : SmoothRiemannianMetric I M) :
-    ∃ C : Real, MetricUniformEquivalentOn (I := I) Set.univ gRef h C := by
+    ∃ C : Real, Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ gRef h C := by
   simpa using equivOn_compact (I := I) isCompact_univ gRef h
 
 omit [SigmaCompactSpace M] in
@@ -438,7 +437,7 @@ theorem exists_uniform_equiv_of_metricCPConvergence [CompactSpace M]
     (gSeq : Nat -> SmoothRiemannianMetric I M) (gInf : SmoothRiemannianMetric I M)
     (hconv : MetricCPConvergenceOn (I := I) Set.univ 0 gSeq gInf gInf) :
     ∃ C : Real, forall k : Nat,
-      MetricUniformEquivalentOn (I := I) Set.univ gInf (gSeq k) C := by
+      Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ gInf (gSeq k) C := by
   classical
   set n : Real := (Module.finrank Real E : Real) with hn
   have hn0 : 0 <= n := by rw [hn]; positivity
@@ -446,7 +445,7 @@ theorem exists_uniform_equiv_of_metricCPConvergence [CompactSpace M]
   have hε0_pos : 0 < ε0 := by rw [hε0def]; positivity
   obtain ⟨k0, hk0⟩ := hconv ε0 hε0_pos
   have htail : forall k : Nat, k0 <= k ->
-      MetricUniformEquivalentOn (I := I) Set.univ gInf (gSeq k) 2 := by
+      Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ gInf (gSeq k) 2 := by
     intro k hk
     have hsup := hk0 k hk
     have h2eq : (2 : Real) = (1 - (1 / 2 : Real))⁻¹ := by norm_num
@@ -462,19 +461,19 @@ theorem exists_uniform_equiv_of_metricCPConvergence [CompactSpace M]
         <= n * ε0 := mul_le_mul_of_nonneg_left hmd hn0
       _ <= 1 / 2 := by rw [hε0def]; rw [mul_one_div, div_le_iff₀ (by positivity)]; nlinarith
   have hA : forall k : Nat, ∃ Ck : Real,
-      MetricUniformEquivalentOn (I := I) Set.univ gInf (gSeq k) Ck := fun k =>
+      Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ gInf (gSeq k) Ck := fun k =>
     metricUniformEquivalentOn_of_compact gInf (gSeq k)
   choose Cfun hCfun using hA
   have hCfun_nonneg : forall k : Nat, 0 <= Cfun k := fun k =>
     le_trans zero_le_one (hCfun k).1
   refine ⟨2 + ∑ k ∈ Finset.range k0, Cfun k, fun k => ?_⟩
   by_cases hk : k0 <= k
-  · refine metricUniformEquivalentOn_of_le (htail k hk) ?_
+  · refine Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le (htail k hk) ?_
     have : (0 : Real) <= ∑ k ∈ Finset.range k0, Cfun k :=
       Finset.sum_nonneg (fun j _ => hCfun_nonneg j)
     linarith
   · rw [not_le] at hk
-    refine metricUniformEquivalentOn_of_le (hCfun k) ?_
+    refine Convergence.CovariantDerivative.metricUniformEquivalentOn_of_le (hCfun k) ?_
     have hsum : Cfun k <= ∑ j ∈ Finset.range k0, Cfun j :=
       Finset.single_le_sum (fun j _ => hCfun_nonneg j) (Finset.mem_range.mpr hk)
     linarith
@@ -488,14 +487,14 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N
 omit [CompleteSpace E] in
 theorem metricUniformEquivalentOn_pullback
     (K : Set N) (gRef h : SmoothRiemannianMetric I N) (C : ℝ)
-    (hequiv : MetricUniformEquivalentOn (I := I) K gRef h C)
+    (hequiv : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef h C)
     (Φ : M ≃ₘ⟮I, I⟯ N) {V : Set M} (hV : ∀ x ∈ V, (Φ : M → N) x ∈ K) :
-    MetricUniformEquivalentOn (I := I) V
-      (Diffeomorph.pullbackMetric (I := I) gRef Φ)
-      (Diffeomorph.pullbackMetric (I := I) h Φ) C := by
+    Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) V
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gRef Φ)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) h Φ) C := by
   obtain ⟨hC, hbound⟩ := hequiv
   refine ⟨hC, fun x hx v => ?_⟩
-  rw [Diffeomorph.pullbackMetric_inner, Diffeomorph.pullbackMetric_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
   exact hbound (Φ x) (hV x hx) (mfderiv I I (Φ : M → N) x v)
 
 theorem edistOf_le_of_quad_of_metricDerivNorm
@@ -521,5 +520,52 @@ theorem edistOf_le_of_quad_of_metricDerivNorm
 
 end
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+theorem metricUniformEquivalentOn_restrictOpen
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (K : Set M) (gRef h : SmoothRiemannianMetric I M) (C : Real)
+    (hEq : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) K gRef h C)
+    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] [T2Space U]
+    {V : Set U} (hV : ∀ x ∈ V, (x : M) ∈ K) :
+    Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) V
+      (gRef.restrictOpen (I := I) U) (h.restrictOpen (I := I) U) C := by
+  let _ := (inferInstance : (SigmaCompactSpace ↥U))
+  refine ⟨hEq.1, fun x hx v => ?_⟩
+  simp only [SmoothRiemannianMetric.restrictOpen_inner]
+  exact hEq.2 (x : M) (hV x hx) v
+
+theorem metricUniformEquivalentOnWindow_restrictOpen
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (K : Set M) (β ψ : Real) (gRef : SmoothRiemannianMetric I M)
+    (gSeq : Nat -> Real -> SmoothRiemannianMetric I M) (B : Real -> Real)
+    (hEq : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B)
+    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] [T2Space U]
+    {V : Set U} (hV : ∀ x ∈ V, (x : M) ∈ K) :
+    Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) V β ψ
+      (gRef.restrictOpen (I := I) U)
+      (fun i t => (gSeq i t).restrictOpen (I := I) U) B := by
+  intro i t ht
+  exact metricUniformEquivalentOn_restrictOpen (I := I) K gRef (gSeq i t) (B t)
+    (hEq i t ht) U hV
+
+theorem metricUniformEquivalentOnWindow_pullback
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+    (K : Set N) (β ψ : ℝ) (gRef : SmoothRiemannianMetric I N)
+    (gSeq : ℕ → ℝ → SmoothRiemannianMetric I N) (B : ℝ → ℝ)
+    (hequiv : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq B)
+    (Φ : M ≃ₘ⟮I, I⟯ N) {V : Set M} (hV : ∀ x ∈ V, (Φ : M → N) x ∈ K) :
+    Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOnWindow (I := I) V β ψ
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gRef Φ)
+      (fun i t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (gSeq i t) Φ) B := by
+  intro i t ht
+  exact metricUniformEquivalentOn_pullback (I := I) K gRef (gSeq i t) (B t)
+    (hequiv i t ht) Φ hV
+
+
+end DifferentialGeometry.Geometry.Metric.Convergence

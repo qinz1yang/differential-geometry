@@ -3,11 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise
@@ -65,7 +67,7 @@ private theorem exists_isPLBall_disjoint_of_isPLSphere_two
     cases b with
     | false => rfl
     | true =>
-        exact (hstarU (mem_closedStar_self R hxR) (by simp)).elim
+        exact (hstarU (mem_closedStar_of_singleton_mem R hxR) (by simp)).elim
   have hstarJ : closedStar R x ⊆ Jᶜ := by
     rw [hbfalse] at hstarU
     change closedStar R x ⊆ Jᶜ at hstarU
@@ -78,47 +80,6 @@ private theorem exists_isPLBall_disjoint_of_isPLSphere_two
     rw [hR.space_eq, hK₀.space_eq, hKB] at hyR
     exact hyR
   · exact Set.disjoint_left.mpr fun y hyH hyJ => hstarJ hyH hyJ
-
-open Classical in
-private theorem closure_sdiff_closure_sdiff_eq_of_isPLBall
-    {S D : Set E} (hS : IsPLSphere 2 S) {q : (Fin 3 → ℝ) → E}
-    (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D) (hDS : D ⊆ S) :
-    closure (S \ closure (S \ D)) = D := by
-  classical
-  let R := closure (S \ D)
-  have hcommon : D ∩ R = q '' stdSimplexBoundary 2 :=
-    hS.inter_closure_sdiff_eq_image_stdSimplexBoundary hq hDS
-  have hD : IsPLBall 2 D := ⟨q, hq⟩
-  have hupper : closure (S \ R) ⊆ D := by
-    apply closure_minimal
-    · intro x hx
-      by_contra hxD
-      exact hx.2 (subset_closure ⟨hx.1, hxD⟩)
-    · exact hD.isPolyhedron.isClosed
-  have hopen : openSimplex (stdVertices 1) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin 3) :=
-    openSimplex_stdVertices_subset_stdSimplex
-  have hopenclosure : closure (openSimplex (stdVertices 1)) = Convexity.StdSimplex.coordinateSet ℝ (Fin 3) := by
-    apply Set.Subset.antisymm
-    · exact closure_minimal hopen (Convexity.StdSimplex.isCompact_coordinateSet ℝ (Fin 3)).isClosed
-    · rw [← convexHull_stdVertices]
-      exact convexHull_subset_closure_openSimplex (by simp [stdVertices])
-  have himageclosure : closure (q '' openSimplex (stdVertices 1)) = D := by
-    have h := hq.image_closure (Convexity.StdSimplex.isCompact_coordinateSet ℝ (Fin 3)) hopen
-    rw [hopenclosure, hq.image_eq] at h
-    exact h.symm
-  apply Set.Subset.antisymm hupper
-  rw [← himageclosure]
-  apply closure_mono
-  rintro y ⟨x, hxopen, rfl⟩
-  refine ⟨hDS (hq.bijOn.mapsTo (hopen hxopen)), ?_⟩
-  intro hxR
-  have hxcommon : q x ∈ D ∩ R := ⟨hq.bijOn.mapsTo (hopen hxopen), hxR⟩
-  have hxboundary : q x ∈ q '' stdSimplexBoundary 2 := hcommon ▸ hxcommon
-  obtain ⟨z, hzboundary, hzx⟩ := hxboundary
-  have hxz : x = z := hq.bijOn.injOn (hopen hxopen) hzboundary.1 hzx.symm
-  obtain ⟨i, hzi⟩ := hzboundary.2
-  have hxi := (mem_openSimplex_stdVertices_iff 1).mp hxopen |>.1 i
-  exact (ne_of_gt hxi) (hxz ▸ hzi)
 
 open Classical in
 private theorem image_stdSimplexBoundary_eq_frontier
@@ -182,7 +143,7 @@ theorem exists_isPLBall_pair_of_isPLSphere_two
   have hRB : R ⊆ B := closure_minimal sdiff_subset hB.isPolyhedron.isClosed
   obtain ⟨qR, hqR⟩ := hR
   have hHR : closure (B \ R) = H :=
-    closure_sdiff_closure_sdiff_eq_of_isPLBall hB hqH hHB
+    IsPLSphere.closure_sdiff_closure_sdiff_eq_of_isPLBall (n := 2) (by norm_num) hB ⟨qH, hqH⟩ hHB
   have hRboundary : R ∩ H = qR '' stdSimplexBoundary 2 := by
     have h := hB.inter_closure_sdiff_eq_image_stdSimplexBoundary hqR hRB
     rwa [hHR] at h
@@ -279,7 +240,7 @@ theorem exists_isPLBall_pair_of_isPLSphere_two
     change D₀ ∩ closure (B \ D₀) = J
     rw [hB.inter_closure_sdiff_eq_image_stdSimplexBoundary hq₀ hD₀B, hq₀boundary]
   have hD₀back : closure (B \ D₁) = D₀ :=
-    closure_sdiff_closure_sdiff_eq_of_isPLBall hB hq₀ hD₀B
+    IsPLSphere.closure_sdiff_closure_sdiff_eq_of_isPLBall (n := 2) (by norm_num) hB ⟨q₀, hq₀⟩ hD₀B
   have hq₁boundary : q₁ '' stdSimplexBoundary 2 = J := by
     have h := hB.inter_closure_sdiff_eq_image_stdSimplexBoundary hq₁ hD₁B
     rw [hD₀back] at h

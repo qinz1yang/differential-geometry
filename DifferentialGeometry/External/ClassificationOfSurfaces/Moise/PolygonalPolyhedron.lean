@@ -3,8 +3,15 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalJordan
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalJordan
+public import Mathlib.Analysis.Convex.StrictConvexBetween
+
+@[expose] public section
 
 /-!
 # Polygonal Jordan regions as finite plane complexes
@@ -198,7 +205,7 @@ theorem closedRegion_subset_arrangementMesh_support :
   exact J.closedRegion_subset_enclosingMesh_support
 
 /-- Carrier of one maximal triangle in the supporting-line arrangement. -/
-def arrangementTriangleCarrier (t : Finset J.arrangementMesh.Vertex) : Set Plane :=
+noncomputable def arrangementTriangleCarrier (t : Finset J.arrangementMesh.Vertex) : Set Plane :=
   convexHull ℝ (J.arrangementMesh.position '' (t : Set _))
 
 theorem convex_arrangementTriangleCarrier (t : Finset J.arrangementMesh.Vertex) :

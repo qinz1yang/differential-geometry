@@ -1,21 +1,27 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
-import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
+public import DifferentialGeometry.Geometry.Metric.Family.RicciTowerTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Estimates
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open scoped _root_.Manifold ContDiff BigOperators
 
 universe u uE uH
 
@@ -28,12 +34,12 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [NeZero (Module.finrank ℝ E)]
 
 theorem abs_laplacian_scalar_le_second_curvature
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) :
-    |laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x| ≤
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : ℝ) (x : M) :
+    |Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x| ≤
       (Module.finrank ℝ E : ℝ) ^ 6 *
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 2 t x) := by
   classical
-  let g := S.base.metric t
+  let g := S.metric t
   let Ric := metricRicci (I := I) g
   let A := metricTraceFirstTwoField (I := I) g Ric
   let f := metricScalarAt (I := I) g
@@ -50,34 +56,34 @@ theorem abs_laplacian_scalar_le_second_curvature
       exact (congrArg (A p) (Subsingleton.elim _ _)).trans (hA p)
     intro y
     rw [← heval]
-    exact tensor0SField_eval_smooth_slots_contMDiffAt (I := I) A V y
-  let Hess := hessianSec (I := I) (leviCivitaConnectionOfMetric (I := I) g)
-    (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g) f hf
+    exact TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (I := I) A V y
+  let Hess := hessianSec (I := I) (leviCivitaConnection (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) f hf
   have hHess : iterCov (I := I) g 0 A 2 = Hess :=
     iterCov_zeroTensor_two_eq_hessianSec (I := I) g A f hf hA
-  have htrace : laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x =
+  have htrace : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x =
       metricTracePair0SAt (I := I) g (Hess x) := by
-    change laplacian (I := I) (leviCivitaConnectionOfMetric (I := I) g) g f x =
+    change laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       metricTracePair0SAt (I := I) g (Hess x)
-    have h := scalarLap_smooth (I := I) (leviCivitaConnectionOfMetric (I := I) g)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g)
-      g (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) f hf (x := x)
+    have h := scalarLap_smooth (I := I) (leviCivitaConnection (I := I) g)
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
+      g (leviCivitaConnection_isMetricCompatible (I := I) g) f hf (x := x)
     simpa only [ScalarLaplacianRealizesTraceAt, traceFirstTwo_elim0] using h
   have hscalarBound := iterCov_metricTrace_normSq_le (I := I) g Ric 2 x
   change normSq0S (I := I) g x 2 (iterCov (I := I) g 0 A 2 x) ≤
     (Module.finrank ℝ E : ℝ) ^ 4 *
       normSq0S (I := I) g x 4 (iterCov (I := I) g 2 Ric 2 x) at hscalarBound
   rw [hHess] at hscalarBound
-  have hricBound := ricTower_normSq_le (I := I) S t 2 x
+  have hricBound := DifferentialGeometry.Geometry.Metric.Family.ricTower_normSq_le (I := I) S t 2 x
   change normSq0S (I := I) g x 4 (iterCov (I := I) g 2 Ric 2 x) ≤
     (Module.finrank ℝ E : ℝ) ^ 6 *
       nablaKRm04NormSqIntrinsic (I := I) S 2 t x at hricBound
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
+    have h := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
+    simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric] using h i j
   have hlap := metricTracePair0SAt_sq_le_card_mul_normSq0S (I := I)
     g basis _ hinv (Hess x)
   have hrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
@@ -87,7 +93,7 @@ theorem abs_laplacian_scalar_le_second_curvature
   have hn2 : (Module.finrank ℝ E : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by
     nlinarith
   have hHessnonneg := normSq0S_nonneg (I := I) g x 2 (Hess x)
-  have hsquared : laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x ^ 2 ≤
+  have hsquared : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x ^ 2 ≤
       (Module.finrank ℝ E : ℝ) ^ 12 * nablaKRm04NormSqIntrinsic (I := I) S 2 t x := by
     calc
       _ ≤ (Module.finrank ℝ E : ℝ) * normSq0S (I := I) g x 2 (Hess x) := hlap
@@ -104,7 +110,7 @@ theorem abs_laplacian_scalar_le_second_curvature
           (mul_le_mul_of_nonneg_left hricBound (by positivity)) (sq_nonneg _)
       _ = _ := by ring
   calc
-    _ = Real.sqrt (laplacianAt (I := I) (flowG (I := I) S) t (S.scalar t) x ^ 2) :=
+    _ = Real.sqrt (Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (S.scalar t) x ^ 2) :=
       (Real.sqrt_sq_eq_abs _).symm
     _ ≤ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 12 *
         nablaKRm04NormSqIntrinsic (I := I) S 2 t x) := Real.sqrt_le_sqrt hsquared
@@ -113,5 +119,4 @@ theorem abs_laplacian_scalar_le_second_curvature
         by ring
       rw [hpow, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Estimates

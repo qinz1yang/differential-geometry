@@ -1,21 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
+module
 
-/-!
-# Leibniz evaluation of the metric covariant derivative of an arbitrary section
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-`metricCovariantDerivative` is defined for every section, not only smooth ones. When the chart
-representative at the base point is differentiable there, its evaluation on smooth vector fields
-is the usual Leibniz expression; only the chart at the base point enters.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter DifferentialGeometry.TensorLieDeriv DifferentialGeometry.Tensor0SBundle
+open Bundle Set Filter DifferentialGeometry.Geometry.Connection.TensorNabla DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -25,6 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+omit [CompleteSpace E] in
 private theorem finiteJet_apply_tangentConstInChart (G : SmoothRiemannianMetric I M) (s : ℕ)
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M) (X : E) (slots : Fin s → E) :
     metricCovariantDerivative G s T x₀
@@ -35,7 +30,7 @@ private theorem finiteJet_apply_tangentConstInChart (G : SmoothRiemannianMetric 
           (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x₀ T)
           (Set.range I) (extChartAt I x₀ x₀) X)
         (connectionEndomorphismInChartL (𝕜 := ℝ) (I := I)
-          (leviCivitaConnectionOfMetric G) x₀ (extChartAt I x₀ x₀) X)
+          (leviCivitaConnection G) x₀ (extChartAt I x₀ x₀) X)
         (tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x₀ x₀ (T x₀))
         slots := by
   simp only [tangentConstInChart_apply]
@@ -50,23 +45,11 @@ private theorem finiteJet_apply_tangentConstInChart (G : SmoothRiemannianMetric 
     funext a
     cases a using Fin.cases <;> simp
   rw [hslots]
-  rw [← tensor0SModelAt_apply (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  rw [← FixedChart.tensor0SModelAt_apply (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
     (s + 1) x₀ x₀ (metricCovariantDerivative G s T x₀) (Fin.cons X slots)]
   unfold metricCovariantDerivative
   rw [tensor0SModelAt_trivializationAt_symm]
-  rw [totalCovDeriv_tensor0SModelAt_apply_cons]
-
-omit [CompleteSpace E] [FiniteDimensional ℝ E] in
-private theorem finiteJet_center_symmL (V : (x : M) → TangentSpace I x) (x₀ : M) :
-    (trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x₀
-        (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ V (extChartAt I x₀ x₀)) = V x₀ := by
-  let e := trivializationAt E (TangentSpace I : M → Type _) x₀
-  unfold tangentFieldModelInChart
-  change e.symmL ℝ x₀
-      (e.continuousLinearMapAt ℝ ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
-        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
-  rw [extChartAt_to_inv]
-  exact e.symmL_continuousLinearMapAt (R := ℝ) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
+  rw [Iterated.totalCovDeriv_tensor0SModelAt_apply_cons]
 
 omit [CompleteSpace E] in
 private theorem finiteJet_update_center {s : ℕ} (A : (x : M) → Tensor0SSpace s I x)
@@ -79,15 +62,26 @@ private theorem finiteJet_update_center {s : ℕ} (A : (x : M) → Tensor0SSpace
             (extChartAt I x₀ x₀))
           a (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ W (extChartAt I x₀ x₀))) =
       A x₀ (Function.update (fun b : Fin s => V b x₀) a (W x₀)) := by
-  rw [tensor0SModelInChart_apply, extChartAt_to_inv]
+  have hcenter : ∀ V : (x : M) → TangentSpace I x,
+      (trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x₀
+        (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ V (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M → Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL ℝ x₀
+        (e.continuousLinearMapAt ℝ ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+          (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt (R := ℝ) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
+  rw [FixedChart.tensor0SModelInChart_apply, extChartAt_to_inv]
   congr
   funext b
   by_cases hb : b = a
   · subst hb
     simp only [Function.update_self]
-    exact finiteJet_center_symmL W x₀
+    exact hcenter W
   · simp only [Function.update_of_ne hb]
-    exact finiteJet_center_symmL (V b) x₀
+    exact hcenter (V b)
 
 omit [CompleteSpace E] in
 private theorem finiteJet_eval_center_eq_mvfderiv {s : ℕ}
@@ -116,7 +110,7 @@ private theorem finiteJet_eval_center_eq_mvfderiv {s : ℕ}
         (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet := by
       simpa [TangentBundle.trivializationAt_baseSet, extChartAt_source] using hleft
     simp only [φ, f, writtenInExtChartAt, Function.comp_apply, ext_chart_model_space_apply]
-    rw [tensor0SModelInChart_apply]
+    rw [FixedChart.tensor0SModelInChart_apply]
     congr
     funext a
     unfold tangentFieldModelInChart
@@ -133,9 +127,7 @@ private theorem finiteJet_eval_center_eq_mvfderiv {s : ℕ}
   rw [hpair.mfderiv]
   rfl
 
-/-- **Leibniz evaluation (G1.a).** For an arbitrary section `T` whose chart representative at
-`x₀` is differentiable there, `∇T(x₀)` evaluated on smooth vector fields is the derivative of the
-contraction minus the connection terms. -/
+omit [CompleteSpace E] in
 theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric I M) {s : ℕ}
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (hT : DifferentiableWithinAt ℝ
@@ -147,9 +139,20 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
     metricCovariantDerivative G s T x₀ (Fin.cons (X x₀) (fun a : Fin s => V a x₀)) =
       mvfderiv I (fun p : M => T p (fun a : Fin s => V a p)) x₀ (X x₀) -
         ∑ a : Fin s, T x₀ (Function.update (fun b : Fin s => V b x₀) a
-          ((leviCivitaConnectionOfMetric G (fun p : M => V a p) x₀) (X x₀))) := by
+          ((leviCivitaConnection G (fun p : M => V a p) x₀) (X x₀))) := by
   classical
-  let cov := leviCivitaConnectionOfMetric G
+  have hcenter : ∀ V : (x : M) → TangentSpace I x,
+      (trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x₀
+        (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ V (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M → Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL ℝ x₀
+        (e.continuousLinearMapAt ℝ ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+          (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt (R := ℝ) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
+  let cov := leviCivitaConnection G
   let e := trivializationAt E (TangentSpace I : M → Type _) x₀
   let y₀ : E := extChartAt I x₀ x₀
   let Xc : E := e.continuousLinearMapAt ℝ x₀ (X x₀)
@@ -161,7 +164,7 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
       (fun y : M => (⟨y, V a y⟩ : TotalSpace E (TangentSpace I : M → Type _))) x₀ :=
     fun a => (V a).contMDiff.contMDiffAt
   have hVmodel : ∀ a : Fin s, DifferentiableWithinAt ℝ (Vm a) (Set.range I) y₀ := fun a =>
-    tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
+    Regularity.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
       (I := I) (fun p : M => V a p) x₀ (hV_at a)
   have hcoord : ∀ a : Fin s, ∀ i : Fin (Module.finrank ℝ E),
       MDifferentiableAt I 𝓘(ℝ, ℝ)
@@ -206,7 +209,7 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
           connectionEndomorphismInChart (𝕜 := ℝ) (I := I) cov (fun x => X x) x₀ y₀
             (slots a) := by
     intro a
-    have h := covariantDerivative_modelInChart_center_eq_fderiv_plus_connection
+    have h := Regularity.covariantDerivative_modelInChart_center_eq_fderiv_plus_connection
       (I := I) cov X (fun p : M => V a p) x₀ ((hV_at a).mdifferentiableAt (by simp))
       (hVmodel a) (hcoord a)
     rw [h]
@@ -215,13 +218,13 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
       fun a : Fin s => V a x₀ := by
     funext a
     rw [tangentConstInChart_apply]
-    exact finiteJet_center_symmL (fun p : M => V a p) x₀
+    exact hcenter (fun p : M => V a p)
   have hXslot : tangentConstInChart (𝕜 := ℝ) (I := I) x₀ Xc x₀ = X x₀ :=
     tangentConstInChart_self_continuousLinearMapAt (I := I) x₀ (X x₀)
   have hΓ (v : E) : connectionEndomorphismInChartL (𝕜 := ℝ) (I := I) cov x₀ y₀ Xc v =
       connectionEndomorphismInChart (𝕜 := ℝ) (I := I) cov (fun x => X x) x₀ y₀ v :=
     connectionEndomorphismInChartL_apply_center_modelVector (I := I) cov (fun x => X x) x₀ v
-  have hprod := fderivWithin_tensor0SModel_eval_slots (𝕜 := ℝ) (E := E) (s := s) αm Vm
+  have hprod := TensorNabla.Model.fderivWithin_tensor0SModel_eval_slots (𝕜 := ℝ) (E := E) (s := s) αm Vm
     (Set.range I) y₀ Xc hT hVmodel
     (I.uniqueDiffOn y₀ (extChartAt_target_subset_range x₀ (mem_extChartAt_target (I := I) x₀)))
   have hpair_deriv := finiteJet_eval_center_eq_mvfderiv (fun p : M => X p) T
@@ -231,7 +234,7 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
           connectionEndomorphismInChart (𝕜 := ℝ) (I := I) cov (fun x => X x) x₀ y₀
             (slots a))) =
         T x₀ (Function.update (fun b : Fin s => V b x₀) a
-          ((leviCivitaConnectionOfMetric G (fun p : M => V a p) x₀) (X x₀))) := by
+          ((leviCivitaConnection G (fun p : M => V a p) x₀) (X x₀))) := by
     intro a
     rw [← hcov_model a]
     exact finiteJet_update_center T (fun b p => V b p)
@@ -239,8 +242,8 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
   have hpd : fderivWithin ℝ (fun y : E => αm y (fun a : Fin s => Vm a y)) (Set.range I) y₀ Xc =
       mvfderiv I (fun p : M => T p (fun a : Fin s => V a p)) x₀ (X x₀) := hpair_deriv
   have key := finiteJet_apply_tangentConstInChart G s T x₀ Xc slots
-  rw [hslot, hXslot, covariantDeriv_tensor0SModelAt_apply_slots,
-    ← tensor0SModelInChart_center_eq_tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I)
+  rw [hslot, hXslot, TensorNabla.Model.covariantDeriv_tensor0SModelAt_apply_slots,
+    ← FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt (𝕜 := ℝ) (E := E) (H := H) (I := I)
       (M := M) s x₀ T] at key
   rw [key]
   change fderivWithin ℝ αm (Set.range I) y₀ Xc slots -

@@ -1,13 +1,16 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Function
-open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 private theorem surjective_and_connected_fibers_of_monotone_lift
     {σ : C(loopCircle, loopCircle)} (ψ : ℝ → ℝ) (hψ : Continuous ψ)
@@ -57,7 +60,7 @@ private theorem surjective_and_connected_fibers_of_monotone_lift
     exact hreal.image (fun t : ℝ => (t : loopCircle))
       (AddCircle.continuous_mk' (1 : ℝ)).continuousOn
 
-private theorem IsWeaklyMonotoneOnce.surjective_and_connected_fibers
+private theorem _root_.DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.surjective_and_connected_fibers
     {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ) :
     Surjective σ ∧ ∀ θ : loopCircle, IsConnected (σ ⁻¹' {θ}) := by
   obtain ⟨ψ, hψ, hlift, hsign⟩ := hσ
@@ -84,16 +87,13 @@ private theorem IsWeaklyMonotoneOnce.surjective_and_connected_fibers
       rw [← heq]
       exact hconnected (-θ)
 
-/-- A weakly monotone circle phase of either signed degree one is surjective. -/
-theorem IsWeaklyMonotoneOnce.surjective
+theorem _root_.DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.surjective
     {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ) : Surjective σ :=
   hσ.surjective_and_connected_fibers.1
 
-/-- Every fiber of the same weakly monotone phase is connected, including plateau
-fibers and either signed orientation. -/
-theorem IsWeaklyMonotoneOnce.isConnected_fiber
+theorem _root_.DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.isConnected_fiber
     {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ) (θ : loopCircle) :
     IsConnected (σ ⁻¹' {θ}) :=
   hσ.surjective_and_connected_fibers.2 θ
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone

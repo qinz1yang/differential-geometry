@@ -3,7 +3,13 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.ElementaryMove
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.ElementaryMove
+
+@[expose] public section
 
 /-!
 # Transporting the elementary move to a thin kite
@@ -314,7 +320,7 @@ theorem exists_leftBase_openSegment_mem_kiteTriangle {q : Plane}
       fin_cases i <;>
         simp [w, p, kiteTrianglePosition, AffineMap.lineMap_apply_module,
           planePoint, dx, dy]
-      all_goals ring
+      ring
   exact ⟨p, ⟨hpSegment, by simpa using hpNe⟩, hpTriangle⟩
 
 /-- A ray from the right base vertex whose direction lies in the original triangle cone enters
@@ -365,7 +371,7 @@ theorem exists_rightBase_openSegment_mem_kiteTriangle {q : Plane}
       fin_cases i <;>
         simp [w, p, kiteTrianglePosition, AffineMap.lineMap_apply_module,
           planePoint, dx, dy]
-      all_goals ring
+      ring
   exact ⟨p, ⟨hpSegment, by simpa using hpNe⟩, hpTriangle⟩
 
 /-- If a segment leaves the left base vertex without entering the triangle, its direction is
@@ -682,7 +688,7 @@ theorem thinKiteMap_zero_mem_triangle {q : Plane} (hq : q ∈ diamondPatch) :
     ring
   · ext i
     fin_cases i <;> simp [w, r, kiteTrianglePosition, thinKiteMap, planePoint]
-    all_goals ring
+    ring
 
 /-- Every open neighborhood of the limiting triangle contains all sufficiently thin normalized
 kites. -/

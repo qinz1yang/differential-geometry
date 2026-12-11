@@ -1,11 +1,15 @@
-import DifferentialGeometry.Tensor.BilinearForm.HalfSpaceExtension
-import DifferentialGeometry.Tensor.BilinearForm.Smoothness
-import DifferentialGeometry.Geometry.Metric.LocalRealization
+module
+
+public import DifferentialGeometry.Geometry.Metric.LocalRealization
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.HalfSpaceExtension
+public import DifferentialGeometry.Geometry.TensorField.BilinearForm.Smoothness
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Bundle DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Tensor
+open DifferentialGeometry.Geometry.TensorField.BilinearForm
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Metric
 

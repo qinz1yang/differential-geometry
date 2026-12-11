@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkHalfSpace
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexComplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkHalfSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
+
+@[expose] public section
 
 open Set
 
@@ -12,7 +17,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem nonempty_of_mem_openSimplex {s : Finset E} {p : E} (hp : p ∈ openSimplex s) :
+theorem nonempty_of_mem_openSimplex {s : Finset E} {p : E} (hp : p ∈ Analysis.Convex.openSimplex s) :
     s.Nonempty := by
   by_contra h
   rw [Finset.not_nonempty_iff_eq_empty] at h
@@ -72,16 +77,16 @@ variable {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
 include hT
 
 theorem weights_pos_of_mem_openSimplex_of_subset {σ₀ : Finset E} (hσ₀T : σ₀ ⊆ T) {p : E}
-    (hp : p ∈ openSimplex σ₀) {v : E} (hv : v ∈ σ₀) : 0 < weights T p v := by
-  have hpσ : p ∈ convexHull ℝ (σ₀ : Set E) := openSimplex_subset_convexHull _ hp
+    (hp : p ∈ Analysis.Convex.openSimplex σ₀) {v : E} (hv : v ∈ σ₀) : 0 < weights T p v := by
+  have hpσ : p ∈ convexHull ℝ (σ₀ : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp
   have hpos := (mem_openSimplex_self_iff (affineIndependent_of_subset hT hσ₀T) hpσ).mp hp v hv
   rwa [← weights_eq_of_subset_of_mem hT hσ₀T hpσ hv] at hpos
 
 theorem exists_mem_convexHull_insert_erase_of_mem_openSimplex [DecidableEq E] {σ₀ : Finset E}
     (hσ₀T : σ₀ ⊆ T)
-    {p : E} (hp : p ∈ openSimplex σ₀) {x : E} (hx : x ∈ convexHull ℝ (T : Set E)) :
+    {p : E} (hp : p ∈ Analysis.Convex.openSimplex σ₀) {x : E} (hx : x ∈ convexHull ℝ (T : Set E)) :
     ∃ v ∈ σ₀, x ∈ convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) := by
-  have hpσ : p ∈ convexHull ℝ (σ₀ : Set E) := openSimplex_subset_convexHull _ hp
+  have hpσ : p ∈ convexHull ℝ (σ₀ : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp
   have hpT : p ∈ convexHull ℝ (T : Set E) := convexHull_mono (Finset.coe_subset.mpr hσ₀T) hpσ
   have hpos : ∀ v ∈ σ₀, 0 < weights T p v := fun v hv =>
     weights_pos_of_mem_openSimplex_of_subset hT hσ₀T hp hv
@@ -142,11 +147,11 @@ theorem exists_mem_convexHull_insert_erase_of_mem_openSimplex [DecidableEq E] {�
 
 theorem affineIndependent_insert_of_not_subset [DecidableEq E] {σ₀ : Finset E} (hσ₀T : σ₀ ⊆ T)
     {p : E}
-    (hp : p ∈ openSimplex σ₀) {s : Finset E} (hsT : s ⊆ T) (hs : ¬ σ₀ ⊆ s) :
+    (hp : p ∈ Analysis.Convex.openSimplex σ₀) {s : Finset E} (hsT : s ⊆ T) (hs : ¬ σ₀ ⊆ s) :
     AffineIndependent ℝ ((↑) : {x // x ∈ (insert p s : Finset E)} → E) := by
   obtain ⟨v, hvσ, hvs⟩ := Finset.not_subset.mp hs
   have hpT : p ∈ convexHull ℝ (T : Set E) :=
-    convexHull_mono (Finset.coe_subset.mpr hσ₀T) (openSimplex_subset_convexHull _ hp)
+    convexHull_mono (Finset.coe_subset.mpr hσ₀T) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp)
   have hpos : 0 < weights T p v := weights_pos_of_mem_openSimplex_of_subset hT hσ₀T hp hvσ
   have hps : p ∉ s := by
     intro hps
@@ -166,7 +171,7 @@ theorem affineIndependent_insert_of_not_subset [DecidableEq E] {σ₀ : Finset E
   exact hpos.ne' h
 
 variable {A : Finset (Finset E)} {σ₀ : Finset E} (hσ₀ : σ₀ ∈ A) (hσ₀T : σ₀ ⊆ T) {p : E}
-  (hp : p ∈ openSimplex σ₀)
+  (hp : p ∈ Analysis.Convex.openSimplex σ₀)
 
 include hσ₀ hσ₀T
 
@@ -189,7 +194,7 @@ theorem not_radial_lt_one_simplexAvoiding {x y : E} (hx : x ∈ (simplexAvoiding
   obtain ⟨v, hv, hyv0⟩ := exists_weights_eq_zero_of_mem_simplexAvoiding_space hT hσ₀ hσ₀T hy
   have hxT : x ∈ convexHull ℝ (T : Set E) := simplexAvoiding_space_subset T hT A hx
   have hpT : p ∈ convexHull ℝ (T : Set E) :=
-    convexHull_mono (Finset.coe_subset.mpr hσ₀T) (openSimplex_subset_convexHull _ hp)
+    convexHull_mono (Finset.coe_subset.mpr hσ₀T) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp)
   have hpv : 0 < weights T p v := weights_pos_of_mem_openSimplex_of_subset hT hσ₀T hp hv
   have hxv : 0 ≤ weights T x v := weights_nonneg hxT (hσ₀T hv)
   have hcombo := weights_combo hT hpT hxT (by linarith : (0 : ℝ) ≤ 1 - t) ht0.le (by ring) v

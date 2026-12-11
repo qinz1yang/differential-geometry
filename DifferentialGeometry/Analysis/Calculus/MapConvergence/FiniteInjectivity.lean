@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Topology
 open scoped NNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -19,8 +23,8 @@ theorem MapCPConvergenceOn.eventually_injOn
     ∀ᶠ n in atTop, InjOn (F n) K := by
   obtain ⟨N, hN⟩ := hF (1 / 2) (by norm_num)
   filter_upwards [eventually_ge_atTop N, hdiff] with n hn hdn
-  exact Coordinates.injOn_of_fderiv_near_id hconvex (by norm_num) hdn
-    (fun z hz => neumannOfDerivNorm (hdn z hz) (hN n hn 1 le_rfl z hz))
+  exact DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.injOn_of_fderiv_near_id hconvex (by norm_num) hdn
+    (fun z hz => Inverse.neumannOfDerivNorm (hdn z hz) (hN n hn 1 le_rfl z hz))
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -145,4 +149,4 @@ theorem eventually_injOn_of_mapCPConvergenceOn_compacts_of_differentiableOn
   eventually_injOn_of_mapCPConvergenceOn_compacts hU hK hKU hconv
     (eventually_differentiableAt_on_compacts hU hf)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedModelHeight
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedModelHeight
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
+
+public section
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem nearby_of_model_border_lifts {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p z : X} {o o₀ : Y} {e Δ : ℝ} {Λ : NNReal} {ρ : X → ℝ} {P : X → Prop}
-    (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
+    (H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
     (hρ : LipschitzWith Λ ρ) (hρp : ρ p = 1) (hΔ : 1 ≤ Δ)
     (hscale : (Λ : ℝ) < 1 / (1000000 * Δ))
     (he : e < 1 / 100000000) (heΔ : e ≤ 1 / (1000 * Δ))
@@ -56,9 +60,9 @@ variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
 variable {p z : X} {q : Y} {Δ β βE s η e θ b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
 
 theorem exists_strong_edge_near_weak_interval_model {C : ℝ} {o : Icc (0 : ℝ) C}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q o η)
-    (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
+    (G : KleinerLottApproximation.KleinerLottApprox q o η)
+    (H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
     (hΔ : 1 ≤ Δ) (hC : 500 * Δ < C) (hβE : βE < 1 / 100)
     (hβsmall : β < βE / 100) (hβdomain : β < 1 / (100 * Δ + 100 / βE))
@@ -88,9 +92,9 @@ theorem exists_strong_edge_near_weak_interval_model {C : ℝ} {o : Icc (0 : ℝ)
   linarith only [hrad, ht, ho, heprec, hΔ]
 
 theorem exists_strong_edge_near_weak_ray_model {o : Ici (0 : ℝ)}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q o η)
-    (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
+    (G : KleinerLottApproximation.KleinerLottApprox q o η)
+    (H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
     (hΔ : 1 ≤ Δ) (hβE : βE < 1 / 100)
     (hβsmall : β < βE / 100) (hβdomain : β < 1 / (100 * Δ + 100 / βE))
@@ -119,4 +123,4 @@ theorem exists_strong_edge_near_weak_ray_model {o : Ici (0 : ℝ)}
   refine ⟨a, ?_, hed, hclose⟩
   linarith only [hrad, ht, ho, heprec, hΔ]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

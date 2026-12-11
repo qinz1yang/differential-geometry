@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
-import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
-import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
-import DifferentialGeometry.Geometry.Comparison.EightChartCovering
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
+public import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
+public import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
+
+public section
 
 set_option autoImplicit false
 
-
 open Set Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem exists_closedBall_net_of_local_eight_comparison_and_dimH
     {X : Type*} [MetricSpace X] [CompleteSpace X]
@@ -70,4 +73,4 @@ theorem exists_closedBall_net_of_intrinsic_local_eight_comparison_and_dimH
   exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves o
     (by positivity : 0 < 8 * R) ⟨p, hp⟩).mp (hlocal ⟨p, hp⟩)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

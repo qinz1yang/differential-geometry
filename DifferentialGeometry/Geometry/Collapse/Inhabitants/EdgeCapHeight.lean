@@ -1,18 +1,20 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
-/-! Actual smooth capped height, internal scale and complete slab bounds. -/
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
-open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
-open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
+open DifferentialGeometry DifferentialGeometry.Geometry
+open Bundle
 open DifferentialGeometry.Analysis
 open scoped Manifold ContDiff
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
+namespace DifferentialGeometry.Geometry.Collapse.Inhabitants
 
 def capRadialProfile (r : ℝ) : ℝ := r * (1 - edgeHeightProfile r)
 theorem capRadialProfile_smooth : ContDiff ℝ ∞ capRadialProfile :=
@@ -64,7 +66,7 @@ theorem capCollarHeight_sublevel {ε : ℝ} (hε : 0 < ε) {R : ℝ} (hR : 9 * �
         mul_nonneg (mul_nonneg hε.le (norm_nonneg x)) hp.1]
     exact ⟨fun _ => hd, fun _ => hu.trans hd⟩
 
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
+open DifferentialGeometry.Geometry.Neck
 
 def capExampleDelta : ℝ := 100000000 + 10000 * capExampleEpsilon * (transitionEnd + 1)
 theorem capExampleDelta_large : 100000000 ≤ capExampleDelta := by
@@ -81,12 +83,6 @@ theorem capExampleDelta_height_error : 9 * capExampleEpsilon < capExampleDelta /
   have hm := mul_pos h he
   nlinarith
 
-theorem capCollarHeight_nonneg (ε : ℝ) (hε : 0 ≤ ε) (x : E2) :
-    0 ≤ capCollarHeight ε x := by
-  have hp := (edgeProfiles_mem_Icc ‖x‖).2.1
-  unfold capCollarHeight capRadialProfile
-  exact mul_nonneg hε (mul_nonneg (norm_nonneg x) (sub_nonneg.mpr hp.2))
-
 theorem capCollarHeight_le_radius (ε : ℝ) (hε : 0 ≤ ε) (x : E2) :
     capCollarHeight ε x ≤ ε * ‖x‖ := by
   have hp := (edgeProfiles_mem_Icc ‖x‖).2.1
@@ -95,7 +91,8 @@ theorem capCollarHeight_le_radius (ε : ℝ) (hε : 0 ≤ ε) (x : E2) :
 
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
-  capExampleRiemannian capExampleContinuous capExampleComplete capExampleProper capExampleDimension
+  capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.Inhabitants.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
 def capExampleF (x : E3) : ℝ :=
   capCollarHeight capExampleEpsilon (capProductCoordinates.symm x).2
@@ -141,4 +138,4 @@ theorem capExample_open_slab_bound (x : E3)
   have ht := capExample_distance_axis_zero x
   linarith
 
-end DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
+end DifferentialGeometry.Geometry.Collapse.Inhabitants

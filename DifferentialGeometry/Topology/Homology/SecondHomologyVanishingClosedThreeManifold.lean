@@ -1,8 +1,13 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleHomology
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+module
+
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.Homology.Product
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+
+public section
 
 noncomputable section
 
@@ -78,11 +83,6 @@ theorem
         x h,
     fun h => noncompactPoincareDualityTwoOne_of_subsingleton⟩
 
-theorem subsingleton_integralSingularHomology_two_sphereThree_of_noncompactPoincareDuality :
-    Subsingleton (integralSingularHomology 2 SphereThree) :=
-  subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_punctured
-    (Classical.choice (inferInstance : Nonempty SphereThree))
-    (noncompactPoincareDualityTwoOne_sphereThree_compl_singleton _)
 
 theorem not_subsingleton_integralSingularHomology_two_sphereTwoTimesCircleModelCopy :
     ¬ Subsingleton (integralSingularHomology 2 sphereTwoTimesCircleModelCopy.Q) := by

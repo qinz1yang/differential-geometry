@@ -1,24 +1,25 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
 
 noncomputable section
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -225,7 +226,6 @@ theorem metricFlatModelInChart_center_isInvertible
   rw [metricFlatModelInChart_center_eq (I := I) g x₀]
   exact ContinuousLinearMap.isInvertible_equiv
 
-
 omit [FiniteDimensional ℝ E] in
 theorem metricFlatModelInChart_contDiffWithinAt
     (g : SmoothRiemannianMetric I M) (x₀ : M) :
@@ -248,7 +248,7 @@ theorem metricFlatModelInChart_contDiffWithinAt
       ContMDiffAt I 𝓘(Real, E →L[Real] E →L[Real] Real) ∞
         (fun p : M => (e ⟨p, g.inner p⟩).2) x₀ :=
     by
-      rw [contMDiffAt_totalSpace] at hg
+      rw [contMDiffAt_totalSpace_iff] at hg
       simpa [e] using hg.2
   have hsymm :
       ContMDiffWithinAt 𝓘(Real, E) I ∞ (extChartAt I x₀).symm
@@ -272,7 +272,6 @@ theorem metricFlatModelInChart_contDiffWithinAt
       (x := extChartAt I x₀ x₀) hsymm
   exact hcomp.contDiffWithinAt
 
-
 theorem inverseMetricFlatModelInChart_contDiffWithinAt
     [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (x₀ : M) :
@@ -294,7 +293,6 @@ noncomputable def inverseMetricFlatModelInChartComponent
     ((ContinuousLinearMap.inverse
         (metricFlatModelInChart (I := I) g x₀ y))
       (LinearMap.toContinuousLinearMap ((Module.finBasis Real E).coord l)))
-
 
 theorem inverseMetricFlatModelInChart_component_contDiffWithinAt
     [CompleteSpace E]
@@ -325,7 +323,7 @@ theorem gInvComp_contMDiffAt
       (fun y : M =>
         inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
           (extChartAt I x₀ y)) x₀ := by
-  have : CompleteSpace E := FiniteDimensional.complete Real E
+  have : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let f : E -> Real :=
     inverseMetricFlatModelInChartComponent (I := I) g x₀ k l
   have hf :
@@ -689,7 +687,6 @@ theorem inverseMetricFlatModelInChart_metricInverseInBasis_center
               simp [hij, hji]
   · exact hsecond i j
 
-
 def metricCompForMetricInFrame
     (g : SmoothRiemannianMetric I M)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -713,4 +710,4 @@ theorem gInvBasisNhds
 end Components
 
 end
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.MetricCompatibility

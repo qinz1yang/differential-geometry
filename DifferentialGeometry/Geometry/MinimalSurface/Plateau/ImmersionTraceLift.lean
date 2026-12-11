@@ -1,13 +1,52 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ImmersionLiftRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
 
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ImmersionLiftRegularity
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
 
+public section
 
 noncomputable section
 
 open Set Filter Function Manifold ContinuousMap
-open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry

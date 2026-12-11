@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleInnerObstacle
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerPreparation
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerPreparation
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstacleInnerObstacle
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -8,8 +12,6 @@ open Set Metric _root_.Geometry _root_.Topology
 open scoped ContinuousMap
 
 noncomputable section
-
-set_option linter.unusedSectionVars false
 
 variable {E M : Type*} [DecidableEq E]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,12 +25,13 @@ variable (S : LocalObstacleChartSetup K L g b Z d ε)
   (m : ObstaclePullbackModel S.approximation)
   (Y : SimplicialComplex ℝ E) (hYK : Y.faces ⊆ m.source.faces) (hYspace : Y.space = Z)
 
+omit [FiniteDimensional ℝ E] in
 def innerGeometry
     (havoid : ∀ x : K.space, x.val ∈ Z → x.val ∈ L.space → g x ∉ X) :
     NewmanInnerGeometry m.source (S.pullbackFixed m) (S.pullbackMap m) X
       S.approximation.totalRawMap Y.space p := by
   have hZ : Z ⊆ m.source.space :=
-    hYspace.symm.subset.trans (subcomplex_space_subset m.source Y hYK)
+    hYspace.symm.subset.trans (DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := m.source) (L := Y) hYK)
   have hraw : S.approximation.totalRawMap '' Y.space ⊆
       closedBall b.center (S.radius + 2 * S.gap) := by
     rw [hYspace]
@@ -66,7 +69,7 @@ def innerGeometry
       rw [subcomplex_inf_space S.source S.region S.fixed S.region_faces S.fixed_faces] at hx
       exact S.fixed_space.subset hx.2))
   exact {
-    gp := m.toFiniteGPFaceModel
+    gp := m.toFiniteGeneralPositionFaceModel
     affine := S.total_affine m
     injective := S.total_injective m
     chart := S.correctedChart
@@ -82,6 +85,7 @@ def innerGeometry
     shared_avoids := hshared
   }
 
+omit [FiniteDimensional ℝ E] in
 @[simp] theorem innerGeometry_chart
     (havoid : ∀ x : K.space, x.val ∈ Z → x.val ∈ L.space → g x ∉ X) :
     (S.innerGeometry m Y hYK hYspace havoid).chart = S.correctedChart := rfl

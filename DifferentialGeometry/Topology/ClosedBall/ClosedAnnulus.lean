@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.RCLike.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+public import Mathlib.Tactic.Linarith
+
+public section
 
 noncomputable section
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.ClosedBall
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -80,4 +84,4 @@ theorem isConnected_norm_band (hrank : 1 < Module.rank ℝ E)
     IsConnected {x : E | ‖x‖ ∈ Icc a b} := by
   exact isConnected_preimage_norm hrank (isConnected_Icc hab) (fun _ hx => ha.le.trans hx.1)
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.ClosedBall

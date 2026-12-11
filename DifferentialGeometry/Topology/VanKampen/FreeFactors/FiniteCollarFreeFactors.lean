@@ -1,37 +1,40 @@
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.SeparatedCollarGroups
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+module
+
+public import DifferentialGeometry.Topology.VanKampen.FreeFactors.SeparatedCollarGroups
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+import all DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+
+public section
+
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped ContinuousMap
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
-open private zeroSlices_compl_insert
-  connectedComponentIn_compl_zeroSlices_insert_of_disjoint from
-  DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+open DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
+open DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (zeroSlices_compl_insert connectedComponentIn_compl_zeroSlices_insert_of_disjoint)
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v w
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
   [CompactSpace S] [SimplyConnectedSpace S] [T2Space X]
   [ConnectedSpace X] [LocallyPathConnectedSpace X]
 
-theorem isFreeFactor_collar_componentIn {e : S → X} (c : TwoSidedCollar e)
-    {x : X} (hx : x ∈ c.complement) :
-    GC.Group.IsFreeFactor
-      (FundamentalGroup ↥(connectedComponentIn c.complement x) ⟨x, mem_connectedComponentIn hx⟩)
+theorem isFreeFactor_collar_componentIn {e : S → X} (c : VanKampen.TwoSidedCollarSeparation.TwoSidedCollar e)
+    {x : X} (hx : x ∈ ((Set.range e)ᶜ : Set X)) :
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor
+      (FundamentalGroup ↥(connectedComponentIn ((Set.range e)ᶜ : Set X) x) ⟨x, mem_connectedComponentIn hx⟩)
       (FundamentalGroup X x) := by
   let E := connectedComponentHomeomorphConnectedComponentIn hx
-  let z : ↥(connectedComponent (⟨x, hx⟩ : c.complement)) := ⟨⟨x, hx⟩, mem_connectedComponent⟩
+  let z : ↥(connectedComponent (⟨x, hx⟩ : ((Set.range e)ᶜ : Set X))) := ⟨⟨x, hx⟩, mem_connectedComponent⟩
   let e := fundamentalGroupMulEquivOfHomotopyEquiv E.toHomotopyEquiv z (E z) rfl
   exact (isFreeFactor_collar_component c ⟨x, hx⟩).congr e (MulEquiv.refl _)
 
 theorem isFreeFactor_compl_zeroSlices_finset {ι : Type w} {e : ι → S → X}
-    (c : ∀ i, TwoSidedCollar (e i))
+    (c : ∀ i, VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (e i))
     (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range)
     (J : Finset ι) {x : X} (hx : x ∈ (⋃ j ∈ (↑J : Set ι), Set.range (e j))ᶜ) :
-    GC.Group.IsFreeFactor
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor
       (FundamentalGroup ↥(connectedComponentIn
         (⋃ j ∈ (↑J : Set ι), Set.range (e j))ᶜ x) ⟨x, mem_connectedComponentIn hx⟩)
       (FundamentalGroup X x) := by
@@ -45,7 +48,7 @@ theorem isFreeFactor_compl_zeroSlices_finset {ι : Type w} {e : ι → S → X}
     let z : ↥(connectedComponentIn (⋃ j ∈ (↑(∅ : Finset ι) : Set ι), Set.range (e j))ᶜ x) :=
       ⟨x, mem_connectedComponentIn hx⟩
     let f := fundamentalGroupMulEquivOfHomotopyEquiv E.toHomotopyEquiv z (E z) rfl
-    exact (GC.Group.IsFreeFactor.refl (FundamentalGroup X x)).congr f.symm (MulEquiv.refl _)
+    exact (DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor.refl (FundamentalGroup X x)).congr f.symm (MulEquiv.refl _)
   | @insert i J hi ih =>
     let A : Set X := (⋃ j ∈ (↑J : Set ι), Set.range (e j))ᶜ
     let B : Set X := (⋃ j ∈ (↑(insert i J) : Set ι), Set.range (e j))ᶜ
@@ -70,8 +73,7 @@ theorem isFreeFactor_compl_zeroSlices_finset {ι : Type w} {e : ι → S → X}
         rw [← connectedComponentIn_eq hzC] at hsub
         exact hsub
       let d := (c i).codRestrict C hrC
-      have hd : d.complement = (Subtype.val ⁻¹' B : Set C) := by
-        dsimp [d]
+      have hd : ((Set.range (C.codRestrict (e i) (fun s => hrC ⟨(s, 0), (c i).zero_eq s⟩)))ᶜ : Set C) = (Subtype.val ⁻¹' B : Set C) := by
         rw [(c i).codRestrict_complement C hrC]
         ext y
         change y.1 ∉ Set.range (e i) ↔ y.1 ∈ B
@@ -80,16 +82,16 @@ theorem isFreeFactor_compl_zeroSlices_finset {ι : Type w} {e : ι → S → X}
         rw [zeroSlices_compl_insert]
         exact ⟨fun hy => ⟨connectedComponentIn_subset A x y.2, hy⟩, fun hy => hy.2⟩
       let y : C := ⟨x, hxC⟩
-      have hy : y ∈ d.complement := by rw [hd]; exact hx
+      have hy : y ∈ ((Set.range (C.codRestrict (e i) (fun s => hrC ⟨(s, 0), (c i).zero_eq s⟩)))ᶜ : Set C) := by rw [hd]; exact hx
       have hfactor := isFreeFactor_collar_componentIn d hy
       have heq := image_connectedComponentIn_preimage_connectedComponentIn hBA hx
       change Subtype.val '' connectedComponentIn (Subtype.val ⁻¹' B : Set C) y =
         connectedComponentIn B x at heq
-      let E : ↥(connectedComponentIn d.complement y) ≃ₜ ↥(connectedComponentIn B x) :=
+      let E : ↥(connectedComponentIn ((Set.range (C.codRestrict (e i) (fun s => hrC ⟨(s, 0), (c i).zero_eq s⟩)))ᶜ : Set C) y) ≃ₜ ↥(connectedComponentIn B x) :=
         (Homeomorph.setCongr (congrArg (fun D => connectedComponentIn D y) hd)).trans
           ((_root_.Topology.IsEmbedding.subtypeVal.homeomorphImage
             (connectedComponentIn (Subtype.val ⁻¹' B : Set C) y)).trans (Homeomorph.setCongr heq))
-      let p : ↥(connectedComponentIn d.complement y) := ⟨y, mem_connectedComponentIn hy⟩
+      let p : ↥(connectedComponentIn ((Set.range (C.codRestrict (e i) (fun s => hrC ⟨(s, 0), (c i).zero_eq s⟩)))ᶜ : Set C) y) := ⟨y, mem_connectedComponentIn hy⟩
       let f := fundamentalGroupMulEquivOfHomotopyEquiv E.toHomotopyEquiv p (E p) rfl
       exact (hfactor.congr f (MulEquiv.refl _)).trans (ih hxA)
     · have he := connectedComponentIn_compl_zeroSlices_insert_of_disjoint c J i hxA
@@ -100,10 +102,10 @@ theorem isFreeFactor_compl_zeroSlices_finset {ι : Type w} {e : ι → S → X}
       exact (ih hxA).congr f.symm (MulEquiv.refl _)
 
 theorem isFreeFactor_compl_iUnion {ι : Type w} [Finite ι] {e : ι → S → X}
-    (c : ∀ i, TwoSidedCollar (e i))
+    (c : ∀ i, VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (e i))
     (hdisj : Pairwise fun i j => Disjoint (c i).range (c j).range)
     {x : X} (hx : x ∈ (⋃ i, Set.range (e i))ᶜ) :
-    GC.Group.IsFreeFactor
+    DifferentialGeometry.Topology.Algebra.Group.FreeProduct.IsFreeFactor
       (FundamentalGroup ↥(connectedComponentIn (⋃ i, Set.range (e i))ᶜ x)
         ⟨x, mem_connectedComponentIn hx⟩) (FundamentalGroup X x) := by
   classical
@@ -118,4 +120,4 @@ theorem isFreeFactor_compl_iUnion {ι : Type w} [Finite ι] {e : ι → S → X}
   let f := fundamentalGroupMulEquivOfHomotopyEquiv E.toHomotopyEquiv z (E z) rfl
   exact h.congr f (MulEquiv.refl _)
 
-end GC.Topology
+end DifferentialGeometry.Topology

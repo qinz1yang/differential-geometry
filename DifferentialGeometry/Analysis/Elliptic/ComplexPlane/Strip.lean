@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+module
 
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
+@[expose] public section
 
 noncomputable section
 
@@ -11,18 +13,12 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis
 
-
 def unitStrip : Set ℂ := {z | z.re ∈ Icc (0 : ℝ) 1}
-
 
 def unitSquare : Set ℂ := {z | z.re ∈ Icc (0 : ℝ) 1 ∧ z.im ∈ Icc (0 : ℝ) 1}
 
-
 def stripClamp (z : ℂ) : ℂ :=
   Complex.equivRealProdCLM.symm (projIcc 0 1 zero_le_one z.re, z.im)
-
-theorem stripClamp_mem (z : ℂ) : stripClamp z ∈ unitStrip := by
-  exact (projIcc 0 1 zero_le_one z.re).property
 
 theorem stripClamp_eq_self {z : ℂ} (hz : z ∈ unitStrip) : stripClamp z = z := by
   change Complex.equivRealProdCLM.symm ((projIcc 0 1 zero_le_one z.re : ℝ), z.im) = z

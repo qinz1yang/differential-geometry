@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+
+public section
 
 section
 
 noncomputable section
 open Set Filter Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 variable {E Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyCompactSpace E] [TopologicalSpace Q]
@@ -74,7 +78,7 @@ theorem tendsto_source_chart_inverse_of_chart_convergence
   have ht := htn (e.symm (q n)) hkn
   rwa [e.right_inv hn] at ht
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 end
 

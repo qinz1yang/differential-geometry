@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private def warpedInner
+def warpedInner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N) (f : M → ℝ)
     (x : M × N) : TangentSpace (I.prod J) x →L[ℝ]
       TangentSpace (I.prod J) x →L[ℝ] ℝ :=
@@ -89,5 +92,30 @@ theorem SmoothRiemannianMetric.warpedProduct_one
   intro x v w
   simp only [SmoothRiemannianMetric.warpedProduct_inner,
     SmoothRiemannianMetric.prod_inner, one_pow, one_mul]
+
+
+section AffineReparametrization
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+
+theorem SmoothRiemannianMetric.warpedProduct_affineReparametrization
+    (g : SmoothRiemannianMetric 𝓘(ℝ, V) V) (h : SmoothRiemannianMetric J N)
+    (f : V → ℝ) (hf : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
+    (a : ℝ) (b : V) (p : V × N)
+    (v₁ : TangentSpace 𝓘(ℝ, V) (a • p.1 + b)) (v₂ : TangentSpace J p.2)
+    (w₁ : TangentSpace 𝓘(ℝ, V) (a • p.1 + b)) (w₂ : TangentSpace J p.2) :
+    (g.warpedProduct h f hf hpos).inner
+      (a • p.1 + b, p.2) (a • v₁, v₂) (a • w₁, w₂) =
+      a ^ 2 * g.inner (a • p.1 + b) v₁ w₁ +
+        f (a • p.1 + b) ^ 2 * h.inner p.2 v₂ w₂ := by
+  refine (SmoothRiemannianMetric.warpedProduct_inner g h f hf hpos
+    (a • p.1 + b, p.2) (a • v₁, v₂) (a • w₁, w₂)).trans ?_
+  dsimp only
+  rw [ContinuousLinearMap.map_smul, ContinuousLinearMap.map_smul]
+  simp only [smul_apply, smul_eq_mul]
+  ring
+
+
+end AffineReparametrization
 
 end DifferentialGeometry

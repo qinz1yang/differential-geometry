@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.SingularSubcomplex
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Homology.ConcreteCategory
-import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
+public import DifferentialGeometry.Topology.Homology.SingularSubcomplex
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex Simplicial
 
@@ -9,7 +13,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology
 
 lemma exists_finset_sum_ι {ι : Type u} (Z : ι → ModuleCat.{u} ℤ)
     (x : (∐ Z : ModuleCat.{u} ℤ)) :
@@ -91,7 +95,10 @@ theorem exists_isCompact_mem_range_inclMap (k : ℕ) (c : singularHomology R X k
   obtain ⟨z, hz⟩ := (ModuleCat.epi_iff_surjective ((singularChains R X).homologyπ k)).1 inferInstance c
   obtain ⟨K, hK, w, hw⟩ :=
     exists_isCompact_singSubChainMap_f_eq R X k ((singularChains R X).iCycles k z)
-  obtain ⟨a, ha⟩ := homologyπ_mem_range_homologyMap (singSubChainMap R X K) k z w hw
+  have hmono : ∀ j, Mono ((singSubChainMap R X K).f j) :=
+    fun j => inferInstanceAs (Mono ((SSet.chainComplexMap (singSub X K).pair.hom R).f j))
+  obtain ⟨a, ha⟩ :=
+    @homologyπ_mem_range_homologyMap _ _ (singSubChainMap R X K) hmono k z w hw
   refine ⟨K, hK, (singularSubcomplexHomologyIso X R K k).hom a, ?_⟩
   rw [← ModuleCat.comp_apply, singularSubcomplexHomologyIso_hom_inclMap]
   exact ha.trans hz
@@ -150,4 +157,4 @@ theorem isZero_relativeHomology_univ (k : ℕ) : IsZero (relativeHomology R X Se
   (HomologicalComplex.homologyFunctor (ModuleCat.{u} ℤ) (ComplexShape.down ℕ) k).map_isZero
     (SSetPair.isZero_chainComplex (pair X Set.univ) R)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology

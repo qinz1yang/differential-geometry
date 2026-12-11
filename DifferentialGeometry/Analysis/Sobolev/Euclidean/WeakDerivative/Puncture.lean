@@ -1,9 +1,16 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Calculus.Trace
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
-import Mathlib.MeasureTheory.Group.Integral
+module
+
+public import Mathlib.MeasureTheory.Group.Integral
+public import DifferentialGeometry.Analysis.Calculus.Trace
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,12 +30,6 @@ private theorem punctureReflection_apply (p : ℝ × ℝ) :
 
 private theorem punctureReflection_symm_apply (p : ℝ × ℝ) :
     punctureReflection.symm p = (p.1, -p.2) := rfl
-
-private theorem punctureReflection_measurePreserving :
-    MeasurePreserving punctureReflection volume volume := by
-  rw [Measure.volume_eq_prod ℝ ℝ]
-  exact (MeasurePreserving.id volume).prod (Measure.measurePreserving_neg volume)
-
 
 private theorem puncture_integral_eq_zero_prod
     {β : ℝ × ℝ → ℝ × ℝ} {D : ℝ × ℝ → ℝ}
@@ -73,7 +74,10 @@ private theorem puncture_integral_eq_zero_prod
     ext p
     simp [r, L, U, punctureReflection_apply]
   have hchange : (∫ p in U, D (r.symm p)) = ∫ p in L, D p := by
-    have he := punctureReflection_measurePreserving.setIntegral_preimage_emb
+    have hmp : MeasurePreserving punctureReflection volume volume := by
+      rw [Measure.volume_eq_prod ℝ ℝ]
+      exact (MeasurePreserving.id volume).prod (Measure.measurePreserving_neg volume)
+    have he := hmp.setIntegral_preimage_emb
       r.toHomeomorph.toMeasurableEquiv.measurableEmbedding D L
     rw [hpre] at he
     exact he
@@ -90,7 +94,6 @@ private theorem puncture_integral_eq_zero_prod
     exact Filter.Eventually.of_forall fun _ => Measure.ae_ne volume 0
   have hcomplement : Uᶜ =ᵐ[volume] L := by
     filter_upwards [haxis] with p hp
-    apply propext
     simp only [U, L, mem_compl_iff, mem_prod, mem_univ, true_and, mem_Ioi,
       mem_Iio, not_lt]
     exact le_iff_lt_or_eq.trans (or_iff_left hp)
@@ -98,7 +101,6 @@ private theorem puncture_integral_eq_zero_prod
   rw [setIntegral_congr_set hcomplement] at hsum
   rw [hupper, hlower'] at hsum
   linarith
-
 
 private theorem puncture_integral_eq_zero_euclidean
     {a : EuclideanSpace ℝ (Fin 2)}
@@ -158,8 +160,6 @@ namespace DeGiorgi
 
 open DifferentialGeometry.Analysis
 
-/-- A continuous planar flux with continuous classical divergence off one point has that
-same weak divergence across the point. No derivative at the removed point is required. -/
 theorem hasWeakDiv_of_continuous_divergence_off_point
     {Ω : Set (EuclideanSpace ℝ (Fin 2))} {a : EuclideanSpace ℝ (Fin 2)}
     {f : EuclideanSpace ℝ (Fin 2) → ℝ}
@@ -241,7 +241,6 @@ theorem hasWeakDiv_of_continuous_divergence_off_point
   rw [hright]
   linarith
 
-/-- Filling one point preserves the actual weak divergence of a continuous planar flux. -/
 theorem HasWeakDiv.of_remove_singleton
     {Ω : Set (EuclideanSpace ℝ (Fin 2))} {a : EuclideanSpace ℝ (Fin 2)}
     {f : EuclideanSpace ℝ (Fin 2) → ℝ}
@@ -254,9 +253,6 @@ theorem HasWeakDiv.of_remove_singleton
   exact (h.eqOn_sum_fderiv (hΩ.sdiff isClosed_singleton) (hf.mono sdiff_subset)
     (fun i => (contDiff_piLp_apply (p := 2) (i := i)).comp_contDiffOn hFD) ⟨hx, hxa⟩).symm
 
-/-- The standard complex coordinates preserve the actual two flux components when filling a
-puncture. The divergence hypothesis is the literal `1`, `I` derivative sum, so no measure or
-normalization factor enters the Euclidean weak equation. -/
 theorem hasWeakDiv_of_complex_divergence_off_point
     {Ω : Set ℂ} {a : ℂ} {f : ℂ → ℝ} {P : ℂ → EuclideanSpace ℝ (Fin 2)}
     (hΩ : IsOpen Ω) (hf : ContinuousOn f Ω) (hP : ContinuousOn P Ω)

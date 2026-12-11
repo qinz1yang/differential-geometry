@@ -3,7 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedChart
+public import Mathlib.Analysis.Convolution
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductTube
+
+@[expose] public section
 
 open Set Topology
 
@@ -70,17 +76,10 @@ theorem twistedTubeChart_vertical (v t : ℝ) :
   refine ⟨1, ?_⟩
   ext <;> simp [halfTurnTranslation, twistedTubeLift] <;> ring
 
-private theorem mem_crossingFigure_iff {p : (ℝ × ℝ) × ℝ} :
-    p ∈ crossingFigure ↔ p ∈ spliceCylinder ∧ (p.1.1 = 0 ∨ p.1.2 = 0) := by
-  change ((p.1 ∈ spliceSquare ∧ p.1.1 = 0) ∨
-    (p.1 ∈ spliceSquare ∧ p.1.2 = 0)) ∧ p.2 ∈ Icc (0 : ℝ) 1 ↔
-      (p.1 ∈ spliceSquare ∧ p.2 ∈ Icc (0 : ℝ) 1) ∧ (p.1.1 = 0 ∨ p.1.2 = 0)
-  tauto
-
 theorem twistedTubeChart_mem_image_iff {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) :
     twistedTubeChart p ∈ ⇑twistedStripCell '' twistedStripCell.domain ↔
       p ∈ crossingFigure := by
-  rw [mem_crossingFigure_iff, and_iff_right hp]
+  rw [crossingFigure_mem_iff, and_iff_right hp]
   constructor
   · rintro ⟨z, hz, hzv⟩
     let s := seamWitnessPlane.symm z
@@ -130,7 +129,7 @@ theorem twistedTubeChart_image_crossingFigure :
       ⇑twistedStripCell '' twistedStripCell.domain ∩ twistedTubeChart '' spliceCylinder := by
   apply Subset.antisymm
   · rintro _ ⟨p, hp, rfl⟩
-    have hcyl := (mem_crossingFigure_iff.mp hp).1
+    have hcyl := (crossingFigure_mem_iff.mp hp).1
     exact ⟨(twistedTubeChart_mem_image_iff hcyl).mpr hp, mem_image_of_mem _ hcyl⟩
   · rintro y ⟨hD, p, hp, rfl⟩
     exact mem_image_of_mem _ ((twistedTubeChart_mem_image_iff hp).mp hD)

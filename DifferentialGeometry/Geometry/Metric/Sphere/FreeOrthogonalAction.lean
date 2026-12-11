@@ -1,5 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
+
+public section
 
 set_option autoImplicit false
 
@@ -82,8 +92,8 @@ variable [Fact (finrank ℝ E = 3)]
 
 theorem sphereDiffeo_exists_fixed_or_antipodal_point
     (e : E ≃ₗᵢ[ℝ] E) :
-    (∃ x : sphere (0 : E) 1, sphereDiffeo (n := 2) e x = x) ∨
-      ∃ x : sphere (0 : E) 1, sphereDiffeo (n := 2) e x = -x := by
+    (∃ x : sphere (0 : E) 1, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e x = x) ∨
+      ∃ x : sphere (0 : E) 1, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) e x = -x := by
   obtain ⟨v, hv_ne, hv⟩ :=
     linearIsometryEquiv_exists_eigenvector_one_or_neg_one e Fact.out
   let x : sphere (0 : E) 1 :=
@@ -106,7 +116,7 @@ variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
 theorem sphereDiffeo_eq_neg_of_sq_eq_one_of_fixed_point_free
     (e : E ≃ₗᵢ[ℝ] E) (hsq : e * e = 1)
-    (hfree : ∀ x : sphere (0 : E) 1, sphereDiffeo (n := n) e x ≠ x) :
+    (hfree : ∀ x : sphere (0 : E) 1, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e x ≠ x) :
     e = LinearIsometryEquiv.neg ℝ := by
   apply LinearIsometryEquiv.ext
   intro v
@@ -134,7 +144,7 @@ variable {Γ : Type*} [Group Γ]
 theorem orth_rep_injective_of_free_sphere_action
     (ρ : Γ →* (E ≃ₗᵢ[ℝ] E))
     (hfree : ∀ (γ : Γ) (x : sphere (0 : E) 1),
-      sphereDiffeo (n := n) (ρ γ) x = x → γ = 1) :
+      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (ρ γ) x = x → γ = 1) :
     Function.Injective ρ := by
   rw [injective_iff_map_eq_one]
   intro γ hγ
@@ -157,7 +167,7 @@ variable [Fact (finrank ℝ E = 3)]
 theorem orth_rep_apply_eq_one_or_neg_of_free_sphere_action
     (ρ : Γ →* (E ≃ₗᵢ[ℝ] E))
     (hfree : ∀ (γ : Γ) (x : sphere (0 : E) 1),
-      sphereDiffeo (n := 2) (ρ γ) x = x → γ = 1)
+      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (ρ γ) x = x → γ = 1)
     (γ : Γ) :
     ρ γ = 1 ∨ ρ γ = LinearIsometryEquiv.neg ℝ := by
   by_cases hγ : γ = 1
@@ -165,7 +175,7 @@ theorem orth_rep_apply_eq_one_or_neg_of_free_sphere_action
     subst γ
     exact ρ.map_one
   have hfixedPointFree : ∀ x : sphere (0 : E) 1,
-      sphereDiffeo (n := 2) (ρ γ) x ≠ x := by
+      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (ρ γ) x ≠ x := by
     intro x hx
     exact hγ (hfree γ x hx)
   rcases sphereDiffeo_exists_fixed_or_antipodal_point (ρ γ) with
@@ -174,7 +184,7 @@ theorem orth_rep_apply_eq_one_or_neg_of_free_sphere_action
   right
   have hambient : ρ γ (x : E) = -(x : E) := by
     simpa using congrArg Subtype.val hantipodal
-  have hsquareFixed : sphereDiffeo (n := 2) (ρ (γ * γ)) x = x := by
+  have hsquareFixed : DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (ρ (γ * γ)) x = x := by
     apply Subtype.ext
     change ρ (γ * γ) (x : E) = (x : E)
     rw [ρ.map_mul]

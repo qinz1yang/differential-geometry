@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcStep
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskLevelSet
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcStep
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskLevelSet
+
+public section
 
 open Set Topology
 
@@ -70,7 +74,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {XK : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {AK : EuclideanSpace ℝ (Fin 3) → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-theorem section33_not_isLoopTheoremDisk
+theorem not_isLoopTheoremDisk
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (h2 : IsPolyhedralTubeNeighborhood K h N' Ec Eint Ebd XK)
     (h34 : HasSinglePolygonTraces K h Ec XK.space)

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,21 +10,16 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartMeasureEquiv
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -31,7 +29,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma weightedInvGramOnEuclid_bounded_on_compact
+lemma weightedInvGramOnEuclid_bounded_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
     {K : Set EuclN} (hK : IsCompact K)
@@ -58,7 +56,7 @@ private lemma weightedInvGramOnEuclid_bounded_on_compact
   exact h_max_eq hy
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma densityOnEuclid_bounded_above_on_compact
+lemma densityOnEuclid_bounded_above_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -111,7 +109,7 @@ private lemma tendsto_setIntegral_mul_of_eLpNorm_tendsto_zero_l2
       rw [← Real.norm_eq_abs]
       have hint : ‖∫ x, Y x * (ψ_n n x - ψ x) ∂μ‖ₑ ≤
           ∫⁻ x, ‖Y x * (ψ_n n x - ψ x)‖ₑ ∂μ :=
-        enorm_integral_le_lintegral_enorm _
+        eNorm_integral_le_lintegral_eNorm _
       have hofreal :
           ENNReal.ofReal ‖∫ x, Y x * (ψ_n n x - ψ x) ∂μ‖ =
             ‖∫ x, Y x * (ψ_n n x - ψ x) ∂μ‖ₑ :=
@@ -121,10 +119,10 @@ private lemma tendsto_setIntegral_mul_of_eLpNorm_tendsto_zero_l2
     have h_lintegral_eq :
         ∫⁻ x, ‖Y x * (ψ_n n x - ψ x)‖ₑ ∂μ =
           eLpNorm (fun x => (ψ_n n x - ψ x) * Y x) 1 μ := by
-      rw [eLpNorm_one_eq_lintegral_enorm (f := fun x => (ψ_n n x - ψ x) * Y x)
+      rw [eLpNorm_one_eq_lintegral_eNorm (f := fun x => (ψ_n n x - ψ x) * Y x)
         (by exact (h_diff_lp n).aestronglyMeasurable.mul hY.aestronglyMeasurable)]
       refine lintegral_congr (fun x => ?_)
-      simp [enorm_mul, mul_comm]
+      simp [eNorm_mul, mul_comm]
     have h_smul_bound :
         eLpNorm (fun x => (ψ_n n x - ψ x) * Y x) 1 μ ≤
           eLpNorm (fun x => ψ_n n x - ψ x) 2 μ * eLpNorm Y 2 μ := by
@@ -213,9 +211,9 @@ private lemma tendsto_setIntegral_mul_of_eLpNorm_tendsto_zero_l2
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma uChart_memLp_volume_restrict_compact
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -225,9 +223,9 @@ private lemma uChart_memLp_volume_restrict_compact
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma fChart_memLp_volume_restrict_compact
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -236,10 +234,124 @@ private lemma fChart_memLp_volume_restrict_compact
     (D.f_chart_memLp_weighted) hK_compact hK_meas hK_in
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chart_bilinear_identity_h1_0
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+private lemma chart_bilinear_identity_h1Compl_restrict_of_tsupport_subset
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
+    {K_0 : Set EuclN}
+    (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (ψ : EuclN → ℝ)
+    (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
+    (hψ_cs : HasCompactSupport ψ)
+    (hψ_support : tsupport ψ ⊆ K_0) :
+    (∫ y in K_0,
+      (∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          weightedInvGramOnEuclid (I := I) g α i j y *
+            D.weakPartial i y *
+            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
+      ∂(volume : Measure EuclN)) +
+    (∫ y in K_0,
+      densityOnEuclid (I := I) g α y * D.uChart y * ψ y
+      ∂(volume : Measure EuclN)) =
+    ∫ y in K_0,
+      densityOnEuclid (I := I) g α y * D.fChart y * ψ y
+      ∂(volume : Measure EuclN) := by
+  classical
+  have hψ_support_chart : tsupport ψ ⊆
+      chartTargetEuclid (I := I) (M := M) α :=
+    hψ_support.trans hK_0_in
+  have h_id_chart :=
+    D.variational_identity ψ hψ_smooth hψ_cs hψ_support_chart
+  have hChart_meas : MeasurableSet
+      (chartTargetEuclid (I := I) (M := M) α) :=
+    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
+  have h_int_lhs1_chart_to_K0 :
+      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+        (∑ i : Fin (Module.finrank ℝ E),
+          ∑ j : Fin (Module.finrank ℝ E),
+            weightedInvGramOnEuclid (I := I) g α i j y *
+              D.weakPartial i y *
+              (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
+        ∂(volume : Measure EuclN) =
+      ∫ y in K_0,
+        (∑ i : Fin (Module.finrank ℝ E),
+          ∑ j : Fin (Module.finrank ℝ E),
+            weightedInvGramOnEuclid (I := I) g α i j y *
+              D.weakPartial i y *
+              (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
+        ∂(volume : Measure EuclN) := by
+    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hChart_meas
+      (hK_0_in.trans (subset_refl _))
+    intro y hy
+    have hy_notin_support : y ∉ tsupport ψ := fun hin =>
+      hy.2 (hψ_support hin)
+    have h_fderiv_zero :
+        ∀ v : EuclN, (fderiv ℝ ψ y) v = 0 := by
+      have h_fderiv_eq_zero : fderiv ℝ ψ y = 0 := by
+        have h_open_compl : IsOpen (tsupport ψ)ᶜ :=
+          (isClosed_tsupport ψ).isOpen_compl
+        have hpsi_eq_zero : ψ =ᶠ[𝓝 y] (0 : EuclN → ℝ) := by
+          refine (h_open_compl.eventually_mem hy_notin_support).mono ?_
+          intro z hz
+          exact image_eq_zero_of_notMem_tsupport hz
+        have hf_eq : fderiv ℝ ψ y = fderiv ℝ (0 : EuclN → ℝ) y :=
+          hpsi_eq_zero.fderiv_eq
+        rw [hf_eq, fderiv_zero]
+        rfl
+      intro v
+      rw [h_fderiv_eq_zero]; rfl
+    have hsum_zero : (∑ i : Fin (Module.finrank ℝ E),
+          ∑ j : Fin (Module.finrank ℝ E),
+            weightedInvGramOnEuclid (I := I) g α i j y *
+              D.weakPartial i y *
+              (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i _
+      apply Finset.sum_eq_zero
+      intro j _
+      rw [h_fderiv_zero (EuclideanSpace.single j 1)]
+      ring
+    exact hsum_zero
+  have h_int_lhs2_chart_to_K0 :
+      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+        densityOnEuclid (I := I) g α y * D.uChart y * ψ y
+        ∂(volume : Measure EuclN) =
+      ∫ y in K_0,
+        densityOnEuclid (I := I) g α y * D.uChart y * ψ y
+        ∂(volume : Measure EuclN) := by
+    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hChart_meas
+      (hK_0_in.trans (subset_refl _))
+    intro y hy
+    have hy_notin_support : y ∉ tsupport ψ := fun hin =>
+      hy.2 (hψ_support hin)
+    have hpsi_y : ψ y = 0 :=
+      image_eq_zero_of_notMem_tsupport hy_notin_support
+    rw [hpsi_y]; ring
+  have h_int_rhs_chart_to_K0 :
+      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+        densityOnEuclid (I := I) g α y * D.fChart y * ψ y
+        ∂(volume : Measure EuclN) =
+      ∫ y in K_0,
+        densityOnEuclid (I := I) g α y * D.fChart y * ψ y
+        ∂(volume : Measure EuclN) := by
+    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hChart_meas
+      (hK_0_in.trans (subset_refl _))
+    intro y hy
+    have hy_notin_support : y ∉ tsupport ψ := fun hin =>
+      hy.2 (hψ_support hin)
+    have hpsi_y : ψ y = 0 :=
+      image_eq_zero_of_notMem_tsupport hy_notin_support
+    rw [hpsi_y]; ring
+  rw [← h_int_lhs1_chart_to_K0, ← h_int_lhs2_chart_to_K0,
+    ← h_int_rhs_chart_to_K0]
+  exact h_id_chart
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem chart_bilinear_identity_of_weak_partial
+    [I.Boundaryless]
+    {g : SmoothRiemannianMetric I M} {α : M}
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α)
     (ψ : EuclN → ℝ)
@@ -408,95 +520,9 @@ theorem chart_bilinear_identity_h1_0
               densityOnEuclid (I := I) g α y * D.fChart y * ψ_seq n y
               ∂(volume : Measure EuclN) := by
     intro n
-    have hψ_seq_support_chart : tsupport (ψ_seq n) ⊆
-        chartTargetEuclid (I := I) (M := M) α :=
-      (hψ_seq_support n).trans hK_0_in
-    have h_id_chart :=
-      chart_bilinear_identity_h1Compl (I := I) (M := M) D
-        (hψ_seq_smooth n) (hψ_seq_cs n) hψ_seq_support_chart
-    have hChart_meas : MeasurableSet
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-    have h_int_lhs1_chart_to_K0 :
-        ∫ y in chartTargetEuclid (I := I) (M := M) α,
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i j y *
-                D.weakPartial i y *
-                (fderiv ℝ (ψ_seq n) y) (EuclideanSpace.single j 1))
-          ∂(volume : Measure EuclN) =
-        ∫ y in K_0,
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i j y *
-                D.weakPartial i y *
-                (fderiv ℝ (ψ_seq n) y) (EuclideanSpace.single j 1))
-          ∂(volume : Measure EuclN) := by
-      apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hChart_meas
-        (hK_0_in.trans (subset_refl _))
-      intro y hy
-      have hy_notin_support : y ∉ tsupport (ψ_seq n) := fun hin =>
-        hy.2 ((hψ_seq_support n) hin)
-      have h_fderiv_zero :
-          ∀ v : EuclN, (fderiv ℝ (ψ_seq n) y) v = 0 := by
-        have h_fderiv_eq_zero : fderiv ℝ (ψ_seq n) y = 0 := by
-          have h_open_compl : IsOpen (tsupport (ψ_seq n))ᶜ :=
-            (isClosed_tsupport (ψ_seq n)).isOpen_compl
-          have hpsi_eq_zero : ψ_seq n =ᶠ[𝓝 y] (0 : EuclN → ℝ) := by
-            refine (h_open_compl.eventually_mem hy_notin_support).mono ?_
-            intro z hz
-            exact image_eq_zero_of_notMem_tsupport hz
-          have hf_eq : fderiv ℝ (ψ_seq n) y = fderiv ℝ (0 : EuclN → ℝ) y :=
-            hpsi_eq_zero.fderiv_eq
-          rw [hf_eq, fderiv_zero]
-          rfl
-        intro v
-        rw [h_fderiv_eq_zero]; rfl
-      have hsum_zero : (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i j y *
-                D.weakPartial i y *
-                (fderiv ℝ (ψ_seq n) y) (EuclideanSpace.single j 1)) = 0 := by
-        apply Finset.sum_eq_zero
-        intro i _
-        apply Finset.sum_eq_zero
-        intro j _
-        rw [h_fderiv_zero (EuclideanSpace.single j 1)]
-        ring
-      exact hsum_zero
-    have h_int_lhs2_chart_to_K0 :
-        ∫ y in chartTargetEuclid (I := I) (M := M) α,
-          densityOnEuclid (I := I) g α y * D.uChart y * ψ_seq n y
-          ∂(volume : Measure EuclN) =
-        ∫ y in K_0,
-          densityOnEuclid (I := I) g α y * D.uChart y * ψ_seq n y
-          ∂(volume : Measure EuclN) := by
-      apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hChart_meas
-        (hK_0_in.trans (subset_refl _))
-      intro y hy
-      have hy_notin_support : y ∉ tsupport (ψ_seq n) := fun hin =>
-        hy.2 ((hψ_seq_support n) hin)
-      have hpsi_y : ψ_seq n y = 0 :=
-        image_eq_zero_of_notMem_tsupport hy_notin_support
-      rw [hpsi_y]; ring
-    have h_int_rhs_chart_to_K0 :
-        ∫ y in chartTargetEuclid (I := I) (M := M) α,
-          densityOnEuclid (I := I) g α y * D.fChart y * ψ_seq n y
-          ∂(volume : Measure EuclN) =
-        ∫ y in K_0,
-          densityOnEuclid (I := I) g α y * D.fChart y * ψ_seq n y
-          ∂(volume : Measure EuclN) := by
-      apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hChart_meas
-        (hK_0_in.trans (subset_refl _))
-      intro y hy
-      have hy_notin_support : y ∉ tsupport (ψ_seq n) := fun hin =>
-        hy.2 ((hψ_seq_support n) hin)
-      have hpsi_y : ψ_seq n y = 0 :=
-        image_eq_zero_of_notMem_tsupport hy_notin_support
-      rw [hpsi_y]; ring
-    rw [← h_int_lhs1_chart_to_K0, ← h_int_lhs2_chart_to_K0,
-      ← h_int_rhs_chart_to_K0]
-    exact h_id_chart
+    exact chart_bilinear_identity_h1Compl_restrict_of_tsupport_subset
+      (I := I) (M := M) D hK_0_in (ψ_seq n)
+      (hψ_seq_smooth n) (hψ_seq_cs n) (hψ_seq_support n)
   have h_lhs_principal_n_converges : ∀ i j,
       Tendsto
         (fun n => ∫ y in K_0,
@@ -831,7 +857,7 @@ theorem chart_bilinear_identity_h1_0
   rw [h_lhs_eq_rhs_n] at h_lhs_converges
   exact tendsto_nhds_unique h_lhs_converges h_rhs_converges
 
-end ChartBilinearH1Compl
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear

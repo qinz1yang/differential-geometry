@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
-import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
-import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
-import DifferentialGeometry.Topology.Homeomorph.PlanarSphereExtension
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
+public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
+public import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
+public import DifferentialGeometry.Topology.Homeomorph.PlanarSphereExtension
+
+public section
 
 open Set Metric Filter Topology Schoenflies
 open DifferentialGeometry.Topology
@@ -26,7 +30,7 @@ private theorem image_closedBall_zero_of_norm
     rw [g.apply_symm_apply] at h
     simpa only [mem_closedBall, dist_zero_right, ← h] using hy
 
-theorem exists_supported_eqOn_closedBall_or_reflection (f : Plane ≃ₜ Plane) :
+private theorem exists_supported_eqOn_closedBall_or_reflection (f : Plane ≃ₜ Plane) :
     ∃ L : Plane ≃ₗᵢ[ℝ] Plane,
       (L = LinearIsometryEquiv.refl ℝ _ ∨ L = planarReflection) ∧
       ∃ g : Plane ≃ₜ Plane, ∃ R > 0,
@@ -51,7 +55,7 @@ theorem exists_supported_eqOn_closedBall_or_reflection (f : Plane ≃ₜ Plane) 
   have hKR : K ⊆ ball 0 R := fun x hx => hR (Or.inl hx)
   have hfKR : f '' K ⊆ ball 0 R := fun x hx => hR (Or.inr hx)
   have hfr : closure (inside (f '' J)) = f '' K := by
-    rw [← image_inside, ← f.image_closure, hregion]
+    rw [← image_inside_homeomorph, ← f.image_closure, hregion]
   obtain ⟨h, hhK, hhfix⟩ := exists_image_closed_region_eqOn_compl hJ
     (isJordanCurve_image f hJ) isOpen_ball (convex_ball (0 : Plane) R).isPreconnected
     (hregion ▸ hKR) (hfr ▸ hfKR)

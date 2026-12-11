@@ -1,34 +1,29 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+
+@[expose] public section
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Metric.VectorField
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 def chartConstVecFiber (x₀ : M) (c : E) (x : M) : TangentSpace I x :=
   (trivializationAt E (TangentSpace I) x₀).symm x c
-
-
-omit [FiniteDimensional ℝ E] in
-lemma chartConstVecFiber_self (q : M) (v : TangentSpace I q) :
-    chartConstVecFiber (I := I) q
-      ((trivializationAt E (TangentSpace I) q ⟨q, v⟩).2) q = v := by
-  have hq : q ∈ (trivializationAt E (TangentSpace I) q).baseSet :=
-    mem_baseSet_trivializationAt E (TangentSpace I) q
-  simp only [chartConstVecFiber]
-  exact (trivializationAt E (TangentSpace I) q).symm_apply_apply_mk hq v
-
 
 omit [FiniteDimensional ℝ E] in
 lemma chartConstVec_contMDiffOn (x₀ : M) (c : E) :
@@ -45,8 +40,8 @@ lemma chartConstVec_contMDiffOn (x₀ : M) (c : E) :
   have h := (trivializationAt E (TangentSpace I) x₀).apply_mk_symm hx c
   simpa [chartConstVecFiber] using congrArg Prod.snd h
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.VectorField
 
 end

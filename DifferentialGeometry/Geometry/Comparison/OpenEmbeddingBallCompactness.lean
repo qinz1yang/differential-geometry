@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold Function
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -34,11 +38,11 @@ theorem isCompact_riemannianClosedBallOf_of_metric_lower_on_opens
       (by simpa only [Subtype.range_coe_subtype, Set.ofPred_mem_eq] using hsource)
   have himage := hpre.image hf.contMDiff.continuous
   have hclosed : IsClosed (riemannianClosedBallOf g (f p) r) :=
-    isClosed_le (Riemannian.continuous_riemannianEDist g (f p)) continuous_const
+    isClosed_le (Distance.continuous_riemannianEDist g (f p)) continuous_const
   apply himage.of_isClosed_subset hclosed
   intro y hy
   apply ball_subset_image_of_metric_lower_on_opens g h U f hf hinj p
     hR hL hcompact hsource hlower
   exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (div_pos hR hL)).mpr hr)
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry.Geometry.Comparison

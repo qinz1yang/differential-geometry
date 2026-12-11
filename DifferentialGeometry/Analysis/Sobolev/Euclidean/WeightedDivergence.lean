@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeWeight
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped ENNReal
@@ -52,8 +56,8 @@ theorem exists_lp_weak_deriv_of_weighted_divergence
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ W ×ˢ Ω) :
       (∫ q, ρ q * U q * fderiv ℝ φ q (v, 0) ∂μ.prod (volume.restrict Ω)) =
         -∫ q, (F q + S q) * φ q ∂μ.prod (volume.restrict Ω) := by
-    have hf := hFweak φ hφ hφc (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
-    have hw := hweak φ hφ hφc hφs
+    have := hFweak φ hφ hφc (hφs.trans (prod_mono (subset_univ _) Subset.rfl))
+    have := hweak φ hφ hφc hφs
     have hFI : Integrable (fun q => F q * φ q) (μ.prod (volume.restrict Ω)) := ((Lp.memLp F).locallyIntegrable hp).integrable_smul_right_of_hasCompactSupport
       hφ.continuous hφc
     have hSI : Integrable (fun q => S q * φ q) (μ.prod (volume.restrict Ω)) := (hS.locallyIntegrable hp).integrable_smul_right_of_hasCompactSupport

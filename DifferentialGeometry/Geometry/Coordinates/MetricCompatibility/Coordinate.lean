@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+public section
+
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
 
 noncomputable section
 
-open Bundle
+open _root_.Bundle
 
-open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -63,7 +67,7 @@ theorem invCovZeroLocal
   let DU : Idx -> Idx -> Real := fun a b =>
     mvfderiv (I := I) (fun y : M => gInv y a b) x (X x)
   let Γ : Idx -> Idx -> Real := fun a b =>
-    christoffelAlongInFrame cov frame hframe x (X x) a b
+    Connection.christoffelAlongInFrame cov frame hframe x (X x) a b
   have hsymmX : forall i j : Idx, gInv x i j = gInv x j i := by
     intro i j
     let A : Matrix Idx Idx Real := fun i j => gInv x i j
@@ -119,14 +123,14 @@ theorem invCovZeroLocal
     have hsum :
         mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (X x) =
           ∑ a : Idx, mvfderiv (I := I) (F a) x (X x) := by
-      simpa using mvfderiv_finset_sum_real
+      simpa using DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.mvfderiv_finset_sum_real
         (I := I) (t := (Finset.univ : Finset Idx)) F (X x) hF_mdiff
     have hprod : ∀ a : Idx,
         mvfderiv (I := I) (F a) x (X x) =
           gInv x k a * DG a m + DU k a * G a m := by
       intro a
       simpa [F, DG, DU, G, mul_comm, mul_left_comm, mul_assoc] using
-        mvfderiv_mul_real (I := I) (x := x) (X x)
+        Geometry.Operator.mvfderiv_mul (I := I) (x := x) (X x)
           (hginv_mdiff k a) (hmetric_mdiff a m)
     have hzero_raw :
         mvfderiv (I := I)
@@ -162,7 +166,7 @@ theorem invCovZeroLocal
               rw [hprod a]
       _ = mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (X x) := hsum.symm
       _ = 0 := hzero
-  have hsolve := inverseMetric_derivative_solve
+  have hsolve := DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetric_derivative_solve
     (metric := G)
     (ric := fun a b : Idx => (-1 / 2 : Real) * DG a b)
     (gInv := U)
@@ -413,8 +417,7 @@ theorem gInvCovZeroAt
       (coordinateFrameAt_mem (I := I) x₀)
       hginv_mdiff hmetric_mdiff k l
 
-
 end Components
 
 end
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.MetricCompatibility

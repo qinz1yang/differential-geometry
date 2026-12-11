@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
+
+public section
 
 open Set
 
@@ -88,7 +92,7 @@ theorem IsGlueIso.image_right (h : IsGlueIso A B φ φ') :
 theorem IsGlueIso.injOn_right (h : IsGlueIso A B φ φ') : InjOn (simplicialMap B φ') B.space :=
   h.bijOn_right.injOn
 
-theorem IsGlueIso.trans {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [DecidableEq G]
+protected theorem IsGlueIso.trans {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [DecidableEq G]
     {C : Geometry.SimplicialComplex ℝ G} {ψ : F → G} {ψ' : G → F}
     (h : IsGlueIso A B φ φ') (h' : IsGlueIso B C ψ ψ') :
     IsGlueIso A C (ψ ∘ φ) (φ' ∘ ψ') := by

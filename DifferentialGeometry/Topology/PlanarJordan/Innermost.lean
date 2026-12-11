@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.Topology.Connected.Loop
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Topology.Perfect
+module
+
+public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Topology.Perfect
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.Topology.Connected.Loop
+
+public section
 
 open Set
 

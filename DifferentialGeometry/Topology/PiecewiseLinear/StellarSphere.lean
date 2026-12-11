@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+
+@[expose] public section
 
 open Set
 
@@ -85,7 +88,7 @@ section Stellar
 
 variable [DecidableEq E] {T σ₀ : Finset E} {a c : E} (hT : AffineIndependent ℝ ((↑) : T → E))
   (hT' : AffineIndependent ℝ ((↑) : T.erase a → E)) (hσ₀T : σ₀ ⊆ T) (ha : a ∈ σ₀)
-  (hc : c ∈ openSimplex (T \ σ₀))
+  (hc : c ∈ Analysis.Convex.openSimplex (T \ σ₀))
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 include ha in
@@ -178,7 +181,7 @@ theorem stellarComplex_space (hσ' : (σ₀.erase a).Nonempty) :
     · rcases (mem_coneComplex_space_iff _).mp hx with rfl | ⟨z, hz, r, hr0, hr1, rfl⟩
       · refine (simplexBoundary _ hT').convexHull_subset_space
           (mem_simplexBoundary_faces_iff.mpr ⟨hτ₀T', hτ₀ne, fun h => ?_⟩)
-          (openSimplex_subset_convexHull _ hc)
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hc)
         obtain ⟨v, hv⟩ := hσ'
         exact hdisj v hv (h ▸ hσ'T' hv)
       · obtain ⟨σ, ⟨hσne, hσT, hA⟩, hzσ⟩ := (simplexAvoiding _ hT' _).mem_space_iff.mp hz
@@ -196,7 +199,7 @@ theorem stellarComplex_space (hσ' : (σ₀.erase a).Nonempty) :
         · rw [add_smul_sub_eq_combo]
           exact (convex_convexHull ℝ _)
             (convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left)
-              (openSimplex_subset_convexHull _ hc))
+              (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hc))
             (convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right) hzσ)
             (by linarith) hr0.le (by ring)
   · intro x hx
@@ -396,7 +399,7 @@ theorem isPLSphere_simplexAvoiding_pair [FiniteDimensional ℝ E] [DecidableEq E
           fun h => hsT' (Finset.Subset.antisymm hsT h)⟩
     rw [heq, simplexBoundary_space _ hT' (by omega)]
     exact isPLSphere_biUnion_erase _ hT' hcard'
-  · have hc : (T \ σ₀).centroid ℝ id ∈ openSimplex (T \ σ₀) := centroid_mem_openSimplex hτ₀ne
+  · have hc : (T \ σ₀).centroid ℝ id ∈ Analysis.Convex.openSimplex (T \ σ₀) := centroid_mem_openSimplex hτ₀ne
     have hiso := isGlueIso_stellar hT hT' hσ₀T ha hc hσ'
     have hfinJ := (simplexAvoiding_faces_finite T hT {σ₀, T \ σ₀}).to_subtype
     have hfinS := (stellarComplex_faces_finite hT' ha hc).to_subtype

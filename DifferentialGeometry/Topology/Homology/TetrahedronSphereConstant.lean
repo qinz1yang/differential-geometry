@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.TetrahedronSphereRelation
+module
+
+public import DifferentialGeometry.Topology.Homology.TetrahedronSphereRelation
+
+public section
 
 noncomputable section
 

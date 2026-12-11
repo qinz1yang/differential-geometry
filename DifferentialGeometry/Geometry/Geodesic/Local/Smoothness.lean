@@ -1,24 +1,26 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import Mathlib.Analysis.ODE.PicardLindelof
+module
+
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter Function
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic
+
+
+namespace Local
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 section LiftContinuity
 
@@ -48,9 +50,9 @@ lemma continuous_tangentBundle_proj :
   FiberBundle.continuous_proj E (TangentSpace I)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem IsGeodesicAt.continuousAt
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicAt.continuousAt
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {t₀ : ℝ}
-    (hγ : IsGeodesicAt (I := I) g γ t₀) :
+    (hγ : Equation.IsGeodesicAt (I := I) g γ t₀) :
     ContinuousAt γ t₀ := by
   obtain ⟨α, f, hproj, _hα_source, hf⟩ := hγ
   have hf_cont : ContinuousAt f t₀ := hf.continuousAt
@@ -78,7 +80,7 @@ omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 def chartPushVF (g : SmoothRiemannianMetric I M) (α : M)
     (f : ℝ → TangentBundle I M) (t₀ t : ℝ) : E × E :=
   tangentCoordChange I.tangent (f t) (f t₀) (f t)
-    (geodesicVectorFieldChart (I := I) g α (f t))
+    (Equation.geodesicVectorFieldChart (I := I) g α (f t))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 @[simp] lemma chartPushVF_apply
@@ -86,13 +88,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
     (f : ℝ → TangentBundle I M) (t₀ t : ℝ) :
     chartPushVF (I := I) g α f t₀ t =
       tangentCoordChange I.tangent (f t) (f t₀) (f t)
-        (geodesicVectorFieldChart (I := I) g α (f t)) := rfl
+        (Equation.geodesicVectorFieldChart (I := I) g α (f t)) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem chartPushLift_eventually_hasDerivAt
     {g : SmoothRiemannianMetric I M} {α : M} {t₀ : ℝ}
     {f : ℝ → TangentBundle I M}
-    (hf : IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g α) t₀) :
+    (hf : IsMIntegralCurveAt f (Equation.geodesicVectorFieldChart (I := I) g α) t₀) :
     ∀ᶠ t in 𝓝 t₀, HasDerivAt (chartPushLift (I := I) f t₀)
       (chartPushVF (I := I) g α f t₀ t) t := by
   have h := hf.eventually_hasDerivAt
@@ -103,7 +105,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma chartPushLift_eventually_differentiableAt
     {g : SmoothRiemannianMetric I M} {α : M} {t₀ : ℝ}
     {f : ℝ → TangentBundle I M}
-    (hf : IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g α) t₀) :
+    (hf : IsMIntegralCurveAt f (Equation.geodesicVectorFieldChart (I := I) g α) t₀) :
     ∀ᶠ t in 𝓝 t₀, DifferentiableAt ℝ (chartPushLift (I := I) f t₀) t := by
   filter_upwards [chartPushLift_eventually_hasDerivAt (I := I)
     (g := g) (α := α) (t₀ := t₀) hf] with t ht
@@ -131,12 +133,12 @@ variable [I.Boundaryless] [CompleteSpace E]
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem IsGeodesicAt.exists_chartPushLift_hasDerivAt
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicAt.exists_chartPushLift_hasDerivAt
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M} {t₀ : ℝ}
-    (hγ : IsGeodesicAt (I := I) g γ t₀) :
+    (hγ : Equation.IsGeodesicAt (I := I) g γ t₀) :
     ∃ (α : M) (f : ℝ → TangentBundle I M),
       (∀ t, (f t).proj = γ t) ∧
-      IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g α) t₀ ∧
+      IsMIntegralCurveAt f (Equation.geodesicVectorFieldChart (I := I) g α) t₀ ∧
       ∀ᶠ t in 𝓝 t₀, HasDerivAt (chartPushLift (I := I) f t₀)
         (chartPushVF (I := I) g α f t₀ t) t := by
   obtain ⟨α, f, hproj, _hα_source, hf⟩ := hγ
@@ -146,9 +148,9 @@ theorem IsGeodesicAt.exists_chartPushLift_hasDerivAt
 
 end IsGeodesicAtChartPush
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+end Local
+
+
+end DifferentialGeometry.Geometry.Geodesic
 
 end

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FixedTargetTransfer
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FixedTargetTransfer
+
+public section
 
 set_option autoImplicit false
 open Set Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w z
 
@@ -18,18 +22,18 @@ theorem exists_uniform_bounded_rescaling
         PointedGHConverges (fun j => p (a (k j)) (z (k j))) (q b))
     (hlimit : ∀ b : ι, ∀ ε : ℝ, 0 < ε → ε < 1 →
       ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-        Nonempty (@KleinerLottApprox (Y b) (C b)
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (Y b) (C b)
           ((mY b).rescale R⁻¹ (inv_pos.mpr hR)) (mC b) (q b) (o b) ε))
     {δ T : ℝ} (hδ : 0 < δ) (hδone : δ < 1) (hT : 0 < T) :
     ∃ V : ℝ, T ≤ V ∧ ∃ N : ℕ, ∀ i ≥ N, ∀ a : P i,
       ∃ s : ℝ, ∃ hs : 0 < s, T ≤ s ∧ s ≤ V ∧ ∃ b : ι,
-        Nonempty (@KleinerLottApprox (X i a) (C b)
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox (X i a) (C b)
           ((mX i a).rescale s⁻¹ (inv_pos.mpr hs)) (mC b) (p i a) (o b) δ) := by
   classical
   by_contra! h
   have hbad (j : ℕ) : ∃ i ≥ j, ∃ a : P i,
       ∀ s : ℝ, ∀ hs : 0 < s, T ≤ s → s ≤ T + j → ∀ b : ι,
-        ¬ Nonempty (@KleinerLottApprox (X i a) (C b)
+        ¬ Nonempty (@KleinerLottApproximation.KleinerLottApprox (X i a) (C b)
           ((mX i a).rescale s⁻¹ (inv_pos.mpr hs)) (mC b) (p i a) (o b) δ) := by
     obtain ⟨i, hi, a, ha⟩ := h (T + j) (by linarith [Nat.cast_nonneg (α := ℝ) j]) j
     exact ⟨i, hi, a, fun s hs hTs hsj b =>
@@ -53,4 +57,4 @@ theorem exists_uniform_bounded_rescaling
   obtain ⟨j, hj, hjbound⟩ := (hmaps.and hbound).exists
   exact hz (k j) R hR (le_max_left _ _) hjbound b hj
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

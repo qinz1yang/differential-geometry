@@ -6,12 +6,18 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.PolygonalJordan
-import DifferentialGeometry.External.Schoenflies.ModelCurve
-import DifferentialGeometry.External.Schoenflies.SimpleArc
-import DifferentialGeometry.External.Schoenflies.SquareMover
-import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
-import DifferentialGeometry.External.Schoenflies.UniformBound
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.PolygonalJordan
+public import DifferentialGeometry.External.Schoenflies.ModelCurve
+public import DifferentialGeometry.External.Schoenflies.SimpleArc
+public import DifferentialGeometry.External.Schoenflies.SquareMover
+public import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
+public import DifferentialGeometry.External.Schoenflies.UniformBound
+
+@[expose] public section
 
 /-!
 # Scaffolding for the arc-complement theorem
@@ -1003,7 +1009,7 @@ theorem exists_mesh {α : ℝ → Plane} (hα : ContinuousOn α I) {ε : ℝ} (h
 /-! ## Part 4: nonadjacent subarcs are at positive distance -/
 
 /-- The `i`-th subarc of the even partition of an arc into `n` pieces. -/
-def subarcCell (α : ℝ → Plane) (n i : ℕ) : Set Plane :=
+noncomputable def subarcCell (α : ℝ → Plane) (n i : ℕ) : Set Plane :=
   α '' Icc (sample n i) (sample n (i + 1))
 
 theorem isCompact_subarcCell {α : ℝ → Plane} (hα : ContinuousOn α I) {n i : ℕ}

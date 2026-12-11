@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundleMaps
-import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
+
+public section
 
 noncomputable section
 
@@ -20,12 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V₂ x)] [∀ x, InnerProductSpace ℝ (V₂ x)]
   [FiberBundle F₂ V₂] [VectorBundle ℝ F₂ V₂] [ContMDiffVectorBundle ∞ F₂ V₂ I]
 
-private instance alternatingFiniteDimensional
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] (k : ℕ) :
-    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
-
 theorem exteriorPower_map
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) 1
@@ -37,10 +34,10 @@ theorem exteriorPower_map
     letI : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
     letI := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
     letI := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-    letI := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
     letI := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
     letI := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-    letI := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     MDifferentiableAt I (I.prod 𝓘(ℝ, ⋀[ℝ]^k F₁))
       (fun y => (⟨y, u y⟩ : Bundle.TotalSpace (⋀[ℝ]^k F₁) (fun z => ⋀[ℝ]^k (V₁ z)))) x →
       cov.exteriorPower k
@@ -52,10 +49,10 @@ theorem exteriorPower_map
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
   let := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
   let := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-  let := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
   let := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
   let := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-  let := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
   intro hu
   let D := pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov
   let W := fun y => _root_.exteriorPower.map k (φ y).toLinearEquiv.toLinearMap (u y)
@@ -67,7 +64,7 @@ theorem exteriorPower_map
   intro a
   obtain ⟨A, hA⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := F₂ [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V₂ (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   let B := fun y => (A y).compContinuousLinearMap (φ y).toContinuousLinearMap
   have hB := A.mdifferentiableAt.alternating_bundle_comp ((hφ x).mdifferentiableAt one_ne_zero)
@@ -101,10 +98,10 @@ theorem exteriorPower_pullback_eq_pullback_map
     letI : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
     letI := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
     letI := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-    letI := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
     letI := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
     letI := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-    letI := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     MDifferentiableAt I (I.prod 𝓘(ℝ, ⋀[ℝ]^k F₁))
       (fun y => (⟨y, u y⟩ : Bundle.TotalSpace (⋀[ℝ]^k F₁) (fun z => ⋀[ℝ]^k (V₁ z)))) x →
       (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv)
@@ -118,10 +115,10 @@ theorem exteriorPower_pullback_eq_pullback_map
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
   let := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
   let := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-  let := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
   let := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
   let := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-  let := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
   intro hu
   apply (_root_.exteriorPower.mapContinuousLinearEquiv k (φ x)).injective
   exact (exteriorPower_map φ hφ cov k u x X hu).symm.trans

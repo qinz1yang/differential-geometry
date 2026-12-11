@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
+
+@[expose] public section
 
 open Set Topology
 
@@ -55,16 +57,6 @@ def LocallyFinitePLPieceIn.restrict {Y : Set X} (T : LocallyFinitePLPieceIn E n 
     have hY := (image_mono hsub).trans T.bijOn.mapsTo.image_subset hy.2
     exact T.bijOn.injOn (hsub hmem) (T.bijOn.surjOn.mapsTo_invFunOn hY)
       ((hbij.invOn_invFunOn.2 hy.2).trans (T.bijOn.invOn_invFunOn.2 hY).symm)
-
-theorem LocallyFinitePLPieceIn.restrict_complex {Y : Set X}
-    (T : LocallyFinitePLPieceIn E n X Y) (L : Geometry.SimplicialComplex ℝ E)
-    (hfin : L.faces.Finite) (hsub : L.space ⊆ T.complex.space) :
-    (T.restrict L hfin hsub).complex = L := rfl
-
-theorem LocallyFinitePLPieceIn.restrict_map {Y : Set X}
-    (T : LocallyFinitePLPieceIn E n X Y) (L : Geometry.SimplicialComplex ℝ E)
-    (hfin : L.faces.Finite) (hsub : L.space ⊆ T.complex.space) :
-    (T.restrict L hfin hsub).map = T.map := rfl
 
 theorem PLPieceIn.isPLHomeomorphInto {Y : Set X}
     (T : PLPieceIn (EuclideanSpace ℝ (Fin n)) n X Y) :

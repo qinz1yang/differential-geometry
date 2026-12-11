@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -170,7 +173,7 @@ theorem levelSetOutwardNormal_contMDiffAt
     (E₂ := fun y : M => TangentSpace I y)
     (E₃ := fun _ : M => Real) (g.contMDiff x) hgrad hgrad
   have hnorm : ContMDiffAt I 𝓘(Real, Real) ∞ (normGradSqFun (I := I) g f) x := by
-    rw [Bundle.contMDiffAt_totalSpace] at htotal
+    rw [Bundle.contMDiffAt_totalSpace_iff] at htotal
     exact htotal.2
   have hpos : 0 < normGradSqFun (I := I) g f x :=
     lt_of_le_of_ne (normGradSqFun_nonneg g f x)

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.LocalIsometry.PathLifting
-import Mathlib.Analysis.Convex.Star
-import Mathlib.Topology.Homotopy.Lifting
+module
+
+public import Mathlib.Analysis.Convex.Star
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry.PathLifting
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.LocalIsometry
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -18,8 +22,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] [SigmaCompactSpace M] [T2Space N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_openEmbedding_section_of_complete_of_starConvex
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
@@ -95,4 +99,4 @@ theorem exists_openEmbedding_section_of_complete_of_starConvex
   rw [hcomp]
   exact φ.open_target.isOpenEmbedding_subtypeVal
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.LocalIsometry

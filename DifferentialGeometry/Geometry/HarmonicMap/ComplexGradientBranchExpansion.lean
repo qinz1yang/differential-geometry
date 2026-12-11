@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -24,9 +27,6 @@ private theorem hasDerivAt_normalized_branch_power (a z : ℂ) (m : ℕ) :
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The original chart map, projected using its original metric leading
-plane, has its normalized power as first nonzero term. The remainder bound
-comes from the actual derivative and the existing convex mean-value theorem. -/
 theorem chartComplexGradient_leading_projection_expansion
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)

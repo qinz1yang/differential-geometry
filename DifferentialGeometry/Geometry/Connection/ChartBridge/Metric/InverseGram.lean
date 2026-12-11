@@ -1,6 +1,19 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+
+public section
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -10,7 +23,7 @@ open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,16 +35,16 @@ theorem chartInvGram_inverse
     (g : SmoothRiemannianMetric I M) (alpha : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) alpha).baseSet) :
     MetricInverseInBasis (I := I) g x
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) alpha hx)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) alpha hx)
       (fun i j => chartInvGramMatrix (I := I) g alpha x i j) := by
   classical
   have hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      g.inner x (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) alpha hx i)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) alpha hx j) =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g alpha x i j := by
+      g.inner x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) alpha hx i)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) alpha hx j) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g alpha x i j := by
     intro i j
-    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply (I := I) g alpha x i j).symm
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply (I := I) g alpha x i j).symm
   intro i j
   refine ⟨?_, ?_⟩
   · simp only [hgram]

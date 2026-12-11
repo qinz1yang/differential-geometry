@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
 
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+
+public section
 
 noncomputable section
 
@@ -13,23 +12,21 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
+namespace Geometry.Operator.Hessian.Trace
+
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem fin_two_sum_rewrite
+theorem _root_.DifferentialGeometry.sum_fin_two_eq_sum_sum
     {Idx : Type*} [Fintype Idx]
     (G : (Fin 2 → Idx) → ℝ) :
     (∑ I0 : Fin 2 → Idx, G I0) =
@@ -73,7 +70,7 @@ private theorem hessianTrace_parseval_of_orthonormal
   classical
   rw [normSq0S_eq_coord (I := I) g x 2 basis
     (fun i j => if i = j then (1 : ℝ) else 0)
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON)
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON)
     (hessTensorAt (I := I) g f x)]
   unfold coordInner0S
   simp only [tensor0SComponent_apply]
@@ -149,10 +146,10 @@ private theorem hessianTrace_parseval_of_orthonormal
         = ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
             (hessFun (I := I) g f x (basis i) (basis j))^2 := by
-          rw [fin_two_sum_rewrite]
+          rw [sum_fin_two_eq_sum_sum]
           refine Finset.sum_congr rfl (fun i _ => ?_)
           refine Finset.sum_congr rfl (fun j _ => ?_)
-          rw [fin_two_sum_rewrite]
+          rw [sum_fin_two_eq_sum_sum]
           exact hinner i j
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -166,25 +163,25 @@ private theorem hessianTrace_chart_norm_of_boundaryless
   let hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I) x
   let cbasis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) x hbase
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) x hbase
   let cgInv : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j => chartInvGramMatrix (I := I) g x x i j
-  have hcinv : MetricInverseInBasis (I := I) g x cbasis cgInv := by
+  have hcinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x cbasis cgInv := by
     intro i j
     constructor
     · have hmatrix := congrArg (fun A => A i j)
         (chartInvGramMatrix_mul_chartGramMatrix (I := I) g x hbase)
       simpa [Matrix.mul_apply, Matrix.one_apply, cbasis, cgInv,
-        DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply] using hmatrix
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply] using hmatrix
     · have hmatrix := congrArg (fun A => A i j)
         (chartGramMatrix_mul_chartInvGramMatrix (I := I) g x hbase)
       simpa [Matrix.mul_apply, Matrix.one_apply, cbasis, cgInv,
-        DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply] using hmatrix
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply] using hmatrix
   have hcb : ∀ i : Fin (Module.finrank ℝ E),
-      cbasis i = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i := by
+      cbasis i = (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i := by
     intro i
-    rw [show cbasis i = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x by
-      exact DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) x hbase i]
+    rw [show cbasis i = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i x by
+      exact DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) x hbase i]
     exact chartBasisVecFiber_self (I := I) x i
   have hvecb : ∀ (i j : Fin (Module.finrank ℝ E)),
       (fun a : Fin 2 => cbasis (if a = 0 then i else j)) = vec2 (cbasis i) (cbasis j) := by
@@ -198,18 +195,18 @@ private theorem hessianTrace_chart_norm_of_boundaryless
     rw [hessTensorAt_apply]
     rw [hcb i, hcb j]
     rw [hessFun_eq_cov_grad (I := I) g hf x
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)]
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x j)]
     rw [← chartHessianTensor_eq_inner_cov_gradFun_basis_of_matrix_identity
       (I := I) g hf x (chartHessianMatrixIdentity_holds (I := I) g hf x) i j]
   rw [normSq0S_eq_coord (I := I) g x 2 cbasis cgInv hcinv (hessTensorAt (I := I) g f x)]
   unfold coordInner0S
   simp only [tensor0SComponent_apply]
   rw [chartHessFrobeniusSq_def]
-  rw [fin_two_sum_rewrite]
+  rw [sum_fin_two_eq_sum_sum]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [fin_two_sum_rewrite (fun J0 : Fin 2 → Fin (Module.finrank ℝ E) =>
+  rw [sum_fin_two_eq_sum_sum (fun J0 : Fin 2 → Fin (Module.finrank ℝ E) =>
     (∏ a : Fin 2, cgInv ((fun a' : Fin 2 => if a' = 0 then i else j) a) (J0 a)) *
       hessTensorAt (I := I) g f x
         (fun a' : Fin 2 => cbasis (if a' = 0 then i else j)) *
@@ -256,7 +253,7 @@ theorem laplacian_sq_le_dim_mul_hessianFrobeniusSq_of_boundaryless
     (ΔG (I := I) g ⟨f, hf⟩ x)^2 ≤
       (Module.finrank ℝ E : ℝ) * chartHessFrobeniusSq (I := I) g f x := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
+  obtain ⟨basis, hON⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
   have hfinrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := by
     have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
       rw [TangentBundle.trivializationAt_baseSet]
@@ -268,7 +265,7 @@ theorem laplacian_sq_le_dim_mul_hessianFrobeniusSq_of_boundaryless
   have htr : ΔG (I := I) g ⟨f, hf⟩ x =
       ∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
         hessFun (I := I) g f x (basis i) (basis i) := by
-    have hlap : laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    have hlap : laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
         metricTracePair0SAt (I := I) g (hessTensorAt (I := I) g f x) :=
       lap_eq_hess_on (I := I) g isOpen_univ hf.contMDiffOn (Set.mem_univ x)
     have htrace : metricTracePair0SAt (I := I) g (hessTensorAt (I := I) g f x) =
@@ -276,7 +273,7 @@ theorem laplacian_sq_le_dim_mul_hessianFrobeniusSq_of_boundaryless
           hessFun (I := I) g f x (basis i) (basis i) := by
       rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
         (fun i j => if i = j then (1 : ℝ) else 0)
-        (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON)
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON)
         (hessTensorAt (I := I) g f x)]
       simp only [hessTensorAt_apply]
       refine Finset.sum_congr rfl ?_
@@ -325,8 +322,8 @@ theorem laplacian_sq_le_dim_mul_hessianFrobeniusSq_of_boundaryless
   rw [← hfr]
   exact htr'
 
-end DivergenceTheorem
-end Integral
+
+end Geometry.Operator.Hessian.Trace
 end DifferentialGeometry
 
 end

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialSet.MaximalCell
-import Mathlib.Order.Preorder.Finite
+module
+
+public import Mathlib.Order.Preorder.Finite
+public import DifferentialGeometry.Topology.SimplicialSet.MaximalCell
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,8 +13,7 @@ open CategoryTheory CategoryTheory.Limits Simplicial
 
 universe u
 
-namespace DifferentialGeometry.SSet
-
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 def isInitialOfIsEmptyNondegenerate (X : _root_.SSet.{u}) [IsEmpty X.N] : IsInitial X := by
   have hbot : (⊥ : X.Subcomplex) = ⊤ := by
@@ -37,11 +40,11 @@ theorem finite_cell_induction (P : _root_.SSet.{u} → Prop)
     exact this d X inferInstance hd
   intro d
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     intro Y hY hd
     generalize hn : Nat.card Y.N = n
     induction n using Nat.strong_induction_on generalizing Y with
-    | h n ihn =>
+    | ind n ihn =>
       cases isEmpty_or_nonempty Y.N with
       | inl he =>
         have : IsEmpty Y.N := he
@@ -59,4 +62,4 @@ theorem finite_cell_induction (P : _root_.SSet.{u} → Prop)
             (by rw [← hn]; exact card_costar_nondegenerate_lt s) (costar s)
             inferInstance inferInstance rfl
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

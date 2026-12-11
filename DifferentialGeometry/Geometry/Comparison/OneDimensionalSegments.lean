@@ -1,13 +1,37 @@
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalRank
-import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
-import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
+public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
+public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Real
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
+
+section
+variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
+
+theorem not_pairedAngleComparison_of_dimH_le_one
+    (hcurves : ∀ x y : X, ∀ η : ℝ, 0 < η →
+      ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
+        eVariationOn c univ < ENNReal.ofReal (dist x y + η))
+    (hcomp : fourPointComparison 0 (univ : Set X))
+    (hcomplete : ∀ z : X, ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall z R))
+    (hdim : dimH (univ : Set X) ≤ 1) (hcard : Fintype.card ι = 2)
+    (q : X) (a b : ι → X) : ¬ PairedAngleComparison (1/1000) {q} a b := by
+  intro hp
+  have h := hp.card_le_dimH hcurves (hcomp.of_zero (by norm_num))
+    Filter.univ_mem (subset_univ _) (by norm_num) (by norm_num [hcard]) (fun z _ => hcomplete z)
+  have h' := h.trans hdim
+  norm_num [hcard] at h'
+
+end
 
 variable {X : Type*} [MetricSpace X]
 
@@ -44,7 +68,7 @@ theorem exists_injOn_dist_ball_at_segment_interior_of_dimH_le_one
     rw [hab]
     exact comparisonAngleNegCurvature_add (by norm_num)
       (by rw [hpa]; linarith) (by rw [hpb]; linarith)
-  have hp : PairedComparisonPacket (δ/2) {σ p} a b := by
+  have hp : PairedAngleComparison (δ/2) {σ p} a b := by
     constructor
     · intro z hz i
       have hz' : z = σ p := mem_singleton_iff.mp hz
@@ -79,7 +103,7 @@ theorem exists_injOn_dist_ball_at_segment_interior_of_dimH_le_one
     hcurves (hcomp.of_zero (by norm_num)) (subset_univ _) (subset_univ _)
     ha₀ (β := β) (q := σ p) (r := r) (by norm_num [β]) (by norm_num [β])
     hδ (by norm_num [δ, β]) hbounds (fun z _ => hcomplete z)
-    (fun z _ c d _ => not_pairedComparisonPacket_of_dimH_le_one hcurves hcomp hcomplete
+    (fun z _ c d _ => not_pairedAngleComparison_of_dimH_le_one hcurves hcomp hcomplete
       hdim (by norm_num) z c d)
     hr ((ball_subset_ball (show 3*r ≤ R by linarith)).trans hRV)
     (by linarith) (by linarith) hrK
@@ -116,4 +140,4 @@ theorem isOpen_segment_image_of_dimH_le_one
     rw [hempty, image_empty]
     exact isOpen_empty
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

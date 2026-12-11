@@ -1,15 +1,20 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.PolyhedralQuotient
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.GeometricRealization
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricCoverage
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Order.Interval.Finset.Nat
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
+public import DifferentialGeometry.Topology.SimplicialComplex.Realization.StandardRealizationCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricCoverage
+public import DifferentialGeometry.Topology.SimplicialComplex.Realization.GeometricRealization
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Realization
 
 open Set _root_.Geometry _root_.Topology
 open scoped BigOperators
 
 noncomputable section
-
-set_option linter.unusedSectionVars false
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
@@ -44,10 +49,10 @@ theorem standardFaceCentroid_injective [Finite ι] : Function.Injective (standar
     simp only [standardFaceCentroid, ite_eq_left hi, ite_eq_right his] at he
     exact (inv_ne_zero (by exact_mod_cast (Finset.card_pos.mpr ⟨i, hi⟩).ne')) he.symm
 
-theorem image_standardFaceCentroid_eq {C : Finset (Finset ι)} (hC : isFaceChain C) :
-    C.image standardFaceCentroid = chainCentroids (fun i => Pi.single i (1 : ℝ)) C := by
+theorem image_standardFaceCentroid_eq {C : Finset (Finset ι)} (hC : Barycentric.Coordinates.isFaceChain C) :
+    C.image standardFaceCentroid = Barycentric.Subdivision.chainCentroids (fun i => Pi.single i (1 : ℝ)) C := by
   classical
-  unfold chainCentroids
+  unfold Barycentric.Subdivision.chainCentroids
   ext z
   simp only [Finset.mem_image]
   apply exists_congr
@@ -67,8 +72,8 @@ private theorem affineIndependent_standardVertices [Finite ι] :
 
 def barycentricGeometricRealization (P : PreAbstractSimplicialComplex ι) :
     SimplicialComplex ℝ (ι → ℝ) where
-  faces := ((abstractBarycentric P).map standardFaceCentroid).faces
-  isRelLowerSet_faces := ((abstractBarycentric P).map standardFaceCentroid).isRelLowerSet_faces
+  faces := ((PiecewiseLinear.abstractBarycentric P).map standardFaceCentroid).faces
+  isRelLowerSet_faces := ((PiecewiseLinear.abstractBarycentric P).map standardFaceCentroid).isRelLowerSet_faces
   indep := by
     rintro s ⟨C, hC, rfl⟩
     change AffineIndependent ℝ (Subtype.val : C.image standardFaceCentroid → (ι → ℝ))
@@ -81,9 +86,9 @@ def barycentricGeometricRealization (P : PreAbstractSimplicialComplex ι) :
       hC.2.1.convexHull_chainCentroids_inter affineIndependent_standardVertices hD.2.1]
     apply convexHull_mono
     intro z hz
-    obtain ⟨s, hs, rfl⟩ := mem_chainCentroids.mp hz
-    exact ⟨mem_chainCentroids.mpr ⟨s, (Finset.mem_inter.mp hs).1, rfl⟩,
-      mem_chainCentroids.mpr ⟨s, (Finset.mem_inter.mp hs).2, rfl⟩⟩
+    obtain ⟨s, hs, rfl⟩ := Barycentric.Subdivision.mem_chainCentroids.mp hz
+    exact ⟨Barycentric.Subdivision.mem_chainCentroids.mpr ⟨s, (Finset.mem_inter.mp hs).1, rfl⟩,
+      Barycentric.Subdivision.mem_chainCentroids.mpr ⟨s, (Finset.mem_inter.mp hs).2, rfl⟩⟩
 
 theorem barycentricGeometricRealization_space (P : PreAbstractSimplicialComplex ι) :
     (barycentricGeometricRealization P).space = (standardRealization P).space := by
@@ -113,7 +118,7 @@ theorem barycentricGeometricRealization_space (P : PreAbstractSimplicialComplex 
     have hsum : ∑ i ∈ s, x i = 1 := by
       rw [← hcoords.1.2]
       exact Finset.sum_subset (Finset.subset_univ _) (fun i _ hi => hcoords.2 i hi)
-    obtain ⟨C, hCne, hC, hCs, hCx⟩ := exists_faceChain_of_weights
+    obtain ⟨C, hCne, hC, hCs, hCx⟩ := Barycentric.Subdivision.exists_faceChain_of_weights
       (fun i => Pi.single i (1 : ℝ)) s x (fun i _ => hcoords.1.1 i) hsum
     have he : (∑ i ∈ s, x i • Pi.single i (1 : ℝ)) = x := by
       rw [Finset.sum_subset (Finset.subset_univ s)
@@ -127,32 +132,32 @@ theorem barycentricGeometricRealization_space (P : PreAbstractSimplicialComplex 
     rwa [image_standardFaceCentroid_eq hC]
 
 def barycentricRealizationHomeomorph (P : PreAbstractSimplicialComplex ι) :
-    (standardRealization (abstractBarycentric P)).space ≃ₜ (standardRealization P).space :=
-  (geometricRealizationHomeomorph (abstractBarycentric P) standardFaceCentroid
+    (standardRealization (PiecewiseLinear.abstractBarycentric P)).space ≃ₜ (standardRealization P).space :=
+  (geometricRealizationHomeomorph (PiecewiseLinear.abstractBarycentric P) standardFaceCentroid
     standardFaceCentroid_injective (barycentricGeometricRealization P) rfl).trans
       (Homeomorph.setCongr (barycentricGeometricRealization_space P))
 
 @[simp] theorem barycentricRealizationHomeomorph_apply
     (P : PreAbstractSimplicialComplex ι)
-    (x : (standardRealization (abstractBarycentric P)).space) :
+    (x : (standardRealization (PiecewiseLinear.abstractBarycentric P)).space) :
     (barycentricRealizationHomeomorph P x).val = vertexEvaluation standardFaceCentroid x.val := rfl
 
 theorem barycentricEvaluation_image_space (P : PreAbstractSimplicialComplex ι) :
-    vertexEvaluation standardFaceCentroid '' (standardRealization (abstractBarycentric P)).space =
+    vertexEvaluation standardFaceCentroid '' (standardRealization (PiecewiseLinear.abstractBarycentric P)).space =
       (standardRealization P).space :=
-  (vertexEvaluation_image_space (abstractBarycentric P) standardFaceCentroid
+  (vertexEvaluation_image_space (PiecewiseLinear.abstractBarycentric P) standardFaceCentroid
     (barycentricGeometricRealization P) rfl).trans (barycentricGeometricRealization_space P)
 
 theorem barycentricRealizationHomeomorph_mem_subcomplex_iff
     (P D : PreAbstractSimplicialComplex ι) (hDP : D ≤ P)
-    (x : (standardRealization (abstractBarycentric P)).space) :
+    (x : (standardRealization (PiecewiseLinear.abstractBarycentric P)).space) :
     (barycentricRealizationHomeomorph P x).val ∈ (standardRealization D).space ↔
-      x.val ∈ (standardRealization (abstractBarycentric D)).space := by
+      x.val ∈ (standardRealization (PiecewiseLinear.abstractBarycentric D)).space := by
   constructor
   · intro hx
     obtain ⟨y, hy, hyx⟩ := (barycentricEvaluation_image_space D).symm.subset hx
-    have hyP := standardRealization_mono (abstractBarycentric_mono hDP) hy
-    have he : y = x.val := vertexEvaluation_injOn_space (abstractBarycentric P)
+    have hyP := standardRealization_mono (PiecewiseLinear.abstractBarycentric_mono hDP) hy
+    have he : y = x.val := vertexEvaluation_injOn_space (PiecewiseLinear.abstractBarycentric P)
       standardFaceCentroid standardFaceCentroid_injective (barycentricGeometricRealization P)
         rfl hyP x.property hyx
     exact he ▸ hy
@@ -191,7 +196,7 @@ theorem vertexEvaluation_vertexPushforward {E : Type*} [NormedAddCommGroup E] [N
 
 theorem barycentricEvaluation_natural (P : PreAbstractSimplicialComplex ι) (q : ι → κ)
     (hq : ∀ s ∈ P.faces, (s : Set ι).InjOn q)
-    {x : Finset ι → ℝ} (hx : x ∈ (standardRealization (abstractBarycentric P)).space) :
+    {x : Finset ι → ℝ} (hx : x ∈ (standardRealization (PiecewiseLinear.abstractBarycentric P)).space) :
     vertexPushforward q (vertexEvaluation standardFaceCentroid x) =
       vertexEvaluation standardFaceCentroid (vertexPushforward (fun s : Finset ι => s.image q) x) := by
   rw [vertexEvaluation_vertexPushforward]
@@ -213,68 +218,68 @@ def doubleBarycentricEvaluation : (Finset (Finset ι) → ℝ) →ₗ[ℝ] (ι �
     (vertexEvaluation standardFaceCentroid)
 
 def doubleBarycentricRealizationHomeomorph (P : PreAbstractSimplicialComplex ι) :
-    (standardRealization (abstractBarycentric (abstractBarycentric P))).space ≃ₜ
+    (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric P))).space ≃ₜ
       (standardRealization P).space :=
-  (barycentricRealizationHomeomorph (abstractBarycentric P)).trans
+  (barycentricRealizationHomeomorph (PiecewiseLinear.abstractBarycentric P)).trans
     (barycentricRealizationHomeomorph P)
 
 @[simp] theorem doubleBarycentricRealizationHomeomorph_apply
     (P : PreAbstractSimplicialComplex ι)
-    (x : (standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
+    (x : (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric P))).space) :
     (doubleBarycentricRealizationHomeomorph P x).val = doubleBarycentricEvaluation x.val := rfl
 
 theorem doubleBarycentricRealizationHomeomorph_mem_subcomplex_iff
     (P D : PreAbstractSimplicialComplex ι) (hDP : D ≤ P)
-    (x : (standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
+    (x : (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric P))).space) :
     (doubleBarycentricRealizationHomeomorph P x).val ∈ (standardRealization D).space ↔
-      x.val ∈ (standardRealization (abstractBarycentric (abstractBarycentric D))).space := by
+      x.val ∈ (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric D))).space := by
   change (barycentricRealizationHomeomorph P
-    (barycentricRealizationHomeomorph (abstractBarycentric P) x)).val ∈ _ ↔ _
+    (barycentricRealizationHomeomorph (PiecewiseLinear.abstractBarycentric P) x)).val ∈ _ ↔ _
   rw [barycentricRealizationHomeomorph_mem_subcomplex_iff P D hDP,
-    barycentricRealizationHomeomorph_mem_subcomplex_iff _ _ (abstractBarycentric_mono hDP)]
+    barycentricRealizationHomeomorph_mem_subcomplex_iff _ _ (PiecewiseLinear.abstractBarycentric_mono hDP)]
 
 omit [DecidableEq ι] [Fintype ι] [Fintype κ] in
 theorem faceImage_injOn_barycentric [Finite ι] [Finite κ] (P : PreAbstractSimplicialComplex ι) (q : ι → κ)
     (hq : ∀ s ∈ P.faces, (s : Set ι).InjOn q) :
-    ∀ C ∈ (abstractBarycentric P).faces,
+    ∀ C ∈ (PiecewiseLinear.abstractBarycentric P).faces,
       (C : Set (Finset ι)).InjOn (fun s : Finset ι => s.image q) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι
   let : Fintype κ := Fintype.ofFinite κ
   intro C hC s hs t ht heq
-  exact faceImage_injOn_barycentric_subcomplex P P q hq C hC
+  exact PiecewiseLinear.faceImage_injOn_barycentric_subcomplex P P q hq C hC
     ⟨hs, hC.2.2 s hs⟩ ⟨ht, hC.2.2 t ht⟩ heq
 
 theorem doubleBarycentricEvaluation_natural (P : PreAbstractSimplicialComplex ι) (q : ι → κ)
     (hq : ∀ s ∈ P.faces, (s : Set ι).InjOn q)
     {x : Finset (Finset ι) → ℝ}
-    (hx : x ∈ (standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
+    (hx : x ∈ (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric P))).space) :
     vertexPushforward q (doubleBarycentricEvaluation x) =
       doubleBarycentricEvaluation
         (vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) x) := by
-  have hx' := (barycentricEvaluation_image_space (abstractBarycentric P)).subset
+  have hx' := (barycentricEvaluation_image_space (PiecewiseLinear.abstractBarycentric P)).subset
     (mem_image_of_mem (vertexEvaluation standardFaceCentroid) hx)
   change vertexPushforward q (vertexEvaluation standardFaceCentroid
     (vertexEvaluation standardFaceCentroid x)) =
     vertexEvaluation standardFaceCentroid (vertexEvaluation standardFaceCentroid
       (vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) x))
   rw [barycentricEvaluation_natural P q hq hx',
-    barycentricEvaluation_natural (abstractBarycentric P) _ (faceImage_injOn_barycentric P q hq) hx]
+    barycentricEvaluation_natural (PiecewiseLinear.abstractBarycentric P) _ (faceImage_injOn_barycentric P q hq) hx]
 
 theorem doubleFaceImage_mem_space (P : PreAbstractSimplicialComplex ι) (q : ι → κ)
     {x : Finset (Finset ι) → ℝ}
-    (hx : x ∈ (standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
+    (hx : x ∈ (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric P))).space) :
     vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) x ∈
-      (standardRealization (abstractBarycentric (abstractBarycentric (P.map q)))).space := by
-  rw [abstractBarycentric_map, abstractBarycentric_map]
+      (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric (P.map q)))).space := by
+  rw [PiecewiseLinear.abstractBarycentric_map, PiecewiseLinear.abstractBarycentric_map]
   exact (vertexPushforward_image_space _ _).subset (mem_image_of_mem _ hx)
 
 omit [Fintype κ] in
 theorem doubleFaceImage_eq_iff [Finite κ] (P : PreAbstractSimplicialComplex ι) (q : ι → κ)
     (hq : ∀ s ∈ P.faces, (s : Set ι).InjOn q)
     {x y : Finset (Finset ι) → ℝ}
-    (hx : x ∈ (standardRealization (abstractBarycentric (abstractBarycentric P))).space)
-    (hy : y ∈ (standardRealization (abstractBarycentric (abstractBarycentric P))).space) :
+    (hx : x ∈ (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric P))).space)
+    (hy : y ∈ (standardRealization (PiecewiseLinear.abstractBarycentric (PiecewiseLinear.abstractBarycentric P))).space) :
     vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) x =
         vertexPushforward (fun C : Finset (Finset ι) => C.image (fun s => s.image q)) y ↔
       vertexPushforward q (doubleBarycentricEvaluation x) =
@@ -294,4 +299,4 @@ theorem doubleFaceImage_eq_iff [Finite κ] (P : PreAbstractSimplicialComplex ι)
 
 end
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Realization

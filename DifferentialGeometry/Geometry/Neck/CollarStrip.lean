@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.OverlapBand
-import DifferentialGeometry.Geometry.Neck.CrossSectionStrip
+module
+
+public import DifferentialGeometry.Geometry.Neck.CrossSectionStrip
+public import DifferentialGeometry.Geometry.Neck.OverlapBand
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

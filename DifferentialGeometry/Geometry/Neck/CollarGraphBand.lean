@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.OverlapBand
+module
+
+public import DifferentialGeometry.Geometry.Neck.OverlapBand
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev S := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private theorem raw_between_iff_signed (σ u v z : ℝ) (hσ : σ = 1 ∨ σ = -1)
+theorem min_max_between_iff_signed (σ u v z : ℝ) (hσ : σ = 1 ∨ σ = -1)
     (horder : σ * u < σ * v) :
     min u v ≤ z ∧ z ≤ max u v ↔ σ * u ≤ σ * z ∧ σ * z ≤ σ * v := by
   rcases hσ with rfl | rfl
@@ -100,7 +104,7 @@ theorem cylindricalChart.exists_raw_graph_band_of_gradient_close
   have hbetween (p : S) (z : ℝ) :
       min (u p) (v p) ≤ z ∧ z ≤ max (u p) (v p) ↔
         G (p, lo) ≤ aligned z ∧ aligned z ≤ G (p, hi) := by
-    rw [raw_between_iff_signed σ (u p) (v p) z hσ (horder p)]
+    rw [min_max_between_iff_signed σ (u p) (v p) z hσ (horder p)]
     have hu' := hau p
     have hv' := hav p
     dsimp [aligned] at hu' hv' ⊢

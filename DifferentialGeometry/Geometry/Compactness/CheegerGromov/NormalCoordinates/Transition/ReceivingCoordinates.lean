@@ -1,14 +1,17 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingInputs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingInputs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
+
+public section
 
 noncomputable section
 open Bundle Set Filter
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 variable {E P H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -17,15 +20,15 @@ variable {E P H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   [∀ k, IsManifold I ∞ (M k)] [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [∀ k, PseudoEMetricSpace (M k)]
   [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
 
-theorem IntrinsicBallChart.eventually_mem_target_and_dist_inv_lt
+theorem eventually_mem_target_and_dist_inv_lt
     (g : ∀ k, SmoothRiemannianMetric I (M k))
     (hEnorm : ∀ k (x : M k) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g k).inner x v v)))
@@ -34,13 +37,13 @@ theorem IntrinsicBallChart.eventually_mem_target_and_dist_inv_lt
     (d : ∀ k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (q k) rho)
     (hnear : ∀ᶠ k in atTop, edist (p k) (q k) < ENNReal.ofReal (rho / 4))
     {J : E → E}
-    (hJ : CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    (hJ : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball (0 : E) (rho / 2))
       (fun k => ((c k).toNormalBallChart (g k) (hEnorm k) (p k) hrho).transition
         ((d k).toNormalBallChart (g k) (hEnorm k) (q k) hrho)) J)
     (hJc : ContinuousOn J (Metric.ball (0 : E) (rho / 2)))
     {U K : Set P} {Phi : ℕ → P → E} {PhiInf : P → E}
-    (hPhi : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U Phi PhiInf)
+    (hPhi : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U Phi PhiInf)
     (hK : IsCompact K) (hKU : K ⊆ U) (hPhiInf : ContinuousOn PhiInf K)
     (hmap : MapsTo PhiInf K (Metric.ball 0 s)) {eps : ℝ} (heps : 0 < eps) :
     ∀ᶠ k in atTop, ∀ z ∈ K,
@@ -68,14 +71,14 @@ theorem IntrinsicBallChart.eventually_mem_target_and_dist_inv_lt
         _ ≤ ENNReal.ofReal rho := ENNReal.ofReal_le_ofReal (by linarith))
   exact (hov (Phi k z) (hLV (Metric.ball_subset_closedBall (hmk hz)))).2
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end
 
 noncomputable section
 open Bundle Set Filter
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 variable {E P H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -84,15 +87,15 @@ variable {E P H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : ℕ → Type*} [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)]
   [∀ k, IsManifold I ∞ (M k)] [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [∀ k, PseudoEMetricSpace (M k)]
   [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
 
-private theorem IntrinsicBallChart.tendstoUniformlyOn_recenter_inv_comp
+private theorem tendstoUniformlyOn_recenter_inv_comp
     (g : ∀ k, SmoothRiemannianMetric I (M k))
     (hEnorm : ∀ k (x : M k) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g k).inner x v v)))
@@ -101,13 +104,13 @@ private theorem IntrinsicBallChart.tendstoUniformlyOn_recenter_inv_comp
     (d : ∀ k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (q k) rho)
     (hnear : ∀ᶠ k in atTop, edist (p k) (q k) < ENNReal.ofReal (rho / 4))
     {J : E → E}
-    (hJ : CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    (hJ : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball (0 : E) (rho / 2))
       (fun k => ((c k).toNormalBallChart (g k) (hEnorm k) (p k) hrho).transition
         ((d k).toNormalBallChart (g k) (hEnorm k) (q k) hrho)) J)
     (hJc : ContinuousOn J (Metric.ball (0 : E) (rho / 2)))
     {U K : Set P} {Phi : ℕ → P → E} {PhiInf : P → E}
-    (hPhi : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U Phi PhiInf)
+    (hPhi : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U Phi PhiInf)
     (hK : IsCompact K) (hKU : K ⊆ U) (hPhiInf : ContinuousOn PhiInf K)
     (hmap : MapsTo PhiInf K (Metric.ball 0 s))
     (a : E) {r : ℝ} (hr : 0 < r)
@@ -125,7 +128,7 @@ private theorem IntrinsicBallChart.tendstoUniformlyOn_recenter_inv_comp
   rw [add_comm (-a), ← sub_eq_add_neg, dist_sub_right, dist_comm]
   exact (hk z hz).2
 
-theorem IntrinsicBallChart.eventually_recenter_inv_pairs_mem_ball
+theorem eventually_recenter_inv_pairs_mem_ball
     (g : ∀ k, SmoothRiemannianMetric I (M k))
     (hEnorm : ∀ k (x : M k) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g k).inner x v v)))
@@ -134,13 +137,13 @@ theorem IntrinsicBallChart.eventually_recenter_inv_pairs_mem_ball
     (d : ∀ k, IntrinsicBallChart (I := I) (g k) (hEnorm k) (q k) rho)
     (hnear : ∀ᶠ k in atTop, edist (p k) (q k) < ENNReal.ofReal (rho / 4))
     {J : E → E}
-    (hJ : CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    (hJ : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball (0 : E) (rho / 2))
       (fun k => ((c k).toNormalBallChart (g k) (hEnorm k) (p k) hrho).transition
         ((d k).toNormalBallChart (g k) (hEnorm k) (q k) hrho)) J)
     (hJc : ContinuousOn J (Metric.ball (0 : E) (rho / 2)))
     {U K : Set P} {Phi : ℕ → P → E} {PhiInf : P → E}
-    (hPhi : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U Phi PhiInf)
+    (hPhi : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U Phi PhiInf)
     (hK : IsCompact K) (hKU : K ⊆ U) (hPhiInf : ContinuousOn PhiInf K)
     (hmap : MapsTo PhiInf K (Metric.ball 0 s))
     (a : E) {r : ℝ} (hr : 0 < r)
@@ -148,7 +151,7 @@ theorem IntrinsicBallChart.eventually_recenter_inv_pairs_mem_ball
       ((d k).toNormalBallChart (g k) (hEnorm k) (q k) hrho).radius)
     {ι : Type*} [Fintype ι] {V : Set E}
     (weights : E → ι → ℝ) (xi : ℕ → E → ι → E)
-    (hconfiguration : CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hconfiguration : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k z => (weights z, xi k z)) (fun z => (weights z, fun _ => z - a)))
     (B : P → E) (hB : EqOn (fun z => J (PhiInf z)) B K)
     (hBV : MapsTo B K V) {eps : ℝ}
@@ -160,14 +163,14 @@ theorem IntrinsicBallChart.eventually_recenter_inv_pairs_mem_ball
         a hr (hball k)).inv ((c k).hom (Phi k z)), xi k (B z) i) ∈
         Metric.ball (0 : E × E) eps := by
   have hPhiV : MapsTo PhiInf K (Metric.ball 0 (rho / 2)) :=
-    hmap.mono_right (Metric.ball_subset_ball hs.le)
+    hmap.mono_right (_root_.Metric.ball_subset_ball hs.le)
   have hBc : ContinuousOn B K := (hJc.comp hPhiInf hPhiV).congr hB.symm
   have hX := (IntrinsicBallChart.tendstoUniformlyOn_recenter_inv_comp
     g hEnorm p q hrho hs c d hnear hJ hJc hPhi hK hKU hPhiInf hmap a hr hball).congr_right
       (show EqOn (fun z => J (PhiInf z) - a) (fun z => B z - a) K from
         fun z hz => congrArg (fun y => y - a) (hB hz))
   have hL := hK.image_of_continuousOn hBc
-  have htu := CheegerGromovCompactness.tendstoUniformlyOn_of_cPConvergence
+  have htu := Analysis.Calculus.MapConvergence.tendstoUniformlyOn_of_cPConvergence
     (hconfiguration.cPConvergenceOn hL (image_subset_iff.mpr hBV) 0)
   have hsnd := uniformContinuous_snd.comp_tendstoUniformlyOn htu
   have hxi : TendstoUniformlyOn (fun k z => xi k (B z))
@@ -180,5 +183,5 @@ theorem IntrinsicBallChart.eventually_recenter_inv_pairs_mem_ball
   filter_upwards [hpairs, htarget] with k hk htk z hz
   exact ⟨(htk z hz).1, hk z hz⟩
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end

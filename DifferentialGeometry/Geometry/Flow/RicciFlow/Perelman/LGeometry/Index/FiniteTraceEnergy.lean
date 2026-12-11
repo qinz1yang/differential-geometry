@@ -1,38 +1,62 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegralGeodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedCutoffTrace
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegralGeodesic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedCutoffTrace
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Set Bundle Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open Set _root_.Bundle Filter MeasureTheory
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
 
-/-- The trace of the linear-cutoff index form along finitely many regularized
-geodesic pieces. Matching scalar curvature and Lagrangian values cancel the
-interior boundary terms; the final velocity is retained. -/
+private theorem sum_sub_of_fin_matching {n : ℕ} (f g : Fin (n + 1) → ℝ)
+    (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
+    (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
+  let L : ℕ → ℝ := fun k => if h : k < n + 1 then g ⟨k, h⟩ else 0
+  have hL0 : L 0 = g 0 := by
+    dsimp only [L]
+    rw [dite_eq_left (Nat.succ_pos n)]
+    rfl
+  have hLn : L n = g (Fin.last n) := by
+    dsimp only [L]
+    rw [dite_eq_left (Nat.lt_succ_self n)]
+    rfl
+  have hmid : (∑ i : Fin n, (f i.castSucc - g i.castSucc)) =
+      ∑ i : Fin n, (L ((i : ℕ) + 1) - L (i : ℕ)) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp only [L]
+    rw [dite_eq_left (Nat.lt_succ_of_lt i.isLt), dite_eq_left (Nat.succ_lt_succ i.isLt), hmatch i]
+    rfl
+  rw [Fin.sum_univ_castSucc, hmid,
+    Fin.sum_univ_eq_sum_range (fun k => L (k + 1) - L k) n,
+    Finset.sum_range_sub L n, hLn, hL0]
+  ring
+
 theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (s : Fin (n + 2) → ℝ) (hs : Monotone s) (ha : 0 < s 0)
     (hav : s 0 < s (Fin.last (n + 1)))
     (P : (i : Fin (n + 1)) → Fin (Module.finrank ℝ E) →
       ∀ t, TangentSpace I (alpha i t))
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (alpha i)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (alpha i)
       (Ioo (s i.castSucc) (s i.succ)))
     (hLag : ∀ i, ContinuousOn (lRegularizedLagrangian (S i) T (alpha i))
       (Icc (s i.castSucc) (s i.succ)))
@@ -46,7 +70,7 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
     (hDP : ∀ i k, IsLAdapted (S i) T (alpha i) (P i k)
       (Icc (s i.castSucc) (s i.succ)))
     (hON : ∀ i k l,
-      ((S i).base.metric (T - (s i.succ) ^ 2)).inner (alpha i (s i.succ))
+      ((S i).metric (T - (s i.succ) ^ 2)).inner (alpha i (s i.succ))
         (P i k (s i.succ)) (P i l (s i.succ)) = if k = l then 1 else 0)
     (hindexInt : ∀ i k, IntervalIntegrable
       (lRegularizedIndexIntegrand (S i) T (alpha i)
@@ -73,10 +97,12 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
         (∑ i : Fin (n + 1), ∫ t in (s i.castSucc)..(s i.succ),
           (1 - a ^ 2 / t ^ 2) * lRegularizedLagrangian (S i) T (alpha i) t) /
             (2 * (v - a) ^ 2) +
-        ((S (Fin.last n)).base.metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
-          (lVelocity (I := I) (alpha (Fin.last n)) v)
-          (lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
+        ((S (Fin.last n)).metric (T - v ^ 2)).inner (alpha (Fin.last n) v)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
   classical
+  have : ∀ i, IsManifold I 1 (M i) :=
+    fun i => IsManifold.of_le (n := ∞) (by decide)
   let a := s 0
   let v := s (Fin.last (n + 1))
   let delta := v - a
@@ -142,15 +168,11 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
     change 4 * (∫ t in (s i.castSucc)..(s i.succ),
       ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) =
         A i - (F i (s i.succ) - F i (s i.castSucc)) at he
-    linarith
+    linarith only [ht, he]
   have telescope (f g : Fin (n + 1) → ℝ)
       (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
       (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
-    rw [Finset.sum_sub_distrib, Fin.sum_univ_castSucc f, Fin.sum_univ_succ g]
-    have hmid : (∑ i : Fin n, f i.castSucc) = ∑ i : Fin n, g i.succ :=
-      Finset.sum_congr rfl (fun i _ => hmatch i)
-    rw [hmid]
-    ring
+    exact sum_sub_of_fin_matching f g hmatch
   have ht : (∑ i : Fin (n + 1), (s i.succ - s i.castSucc)) = delta := by
     exact telescope (fun i => s i.succ) (fun i => s i.castSucc) (fun _ => rfl)
   have hQ : (∑ i : Fin (n + 1), (Q i (s i.succ) - Q i (s i.castSucc))) =
@@ -169,9 +191,9 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at hsum
   simp only [Finset.sum_sub_distrib] at ht hQ hF
   rw [ht, hQ, hF] at hsum
-  let speedSq := ((S (Fin.last n)).base.metric (T - v ^ 2)).inner
-    (alpha (Fin.last n) v) (lVelocity (I := I) (alpha (Fin.last n)) v)
-      (lVelocity (I := I) (alpha (Fin.last n)) v)
+  let speedSq := ((S (Fin.last n)).metric (T - v ^ 2)).inner
+    (alpha (Fin.last n) v) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) v)
   have hLv : L (Fin.last n) v =
       (1 / 2 : ℝ) * speedSq + 2 * v ^ 2 * R (Fin.last n) v := by
     rfl
@@ -193,7 +215,6 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
         (2 * (∑ i : Fin (n + 1), J i)) * (2 * delta ^ 2) =
             4 * delta ^ 2 * (∑ i : Fin (n + 1), J i) := by ring
         _ = _ := hsum
-    _ = _ := by
-      field_simp [hd.ne', hv.ne'] <;> ring
+    _ = _ := by field_simp [hd.ne', hv.ne']; ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

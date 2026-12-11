@@ -1,12 +1,15 @@
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLipschitz
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
 
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff.ChartLipschitz
+public import DifferentialGeometry.Topology.MetricSpace.LocallyLipschitzOperations
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 open scoped ContDiff
 
@@ -27,6 +30,6 @@ theorem locallyLipschitzOn_mul_radialDistanceCutoff_comp_extChartAt_symm
     (hη.prod_map (locallyLipschitzOn_radialDistanceCutoff_comp_extChartAt_symm g p α hR))
     (Set.mapsTo_univ _ _)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
 
 end

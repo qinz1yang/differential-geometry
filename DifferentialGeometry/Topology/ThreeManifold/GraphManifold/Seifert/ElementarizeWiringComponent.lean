@@ -1,97 +1,30 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSystem
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiring
+module
 
-/-!
-# The piece system of one old piece with an orientable base
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiring
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringTopology
+public import DifferentialGeometry.Analysis.Real.FiniteMin
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane P1W (P1 wiring), tier T2.
-
-Let `T` be a torus presentation, `i` a component carrying a circle fibration `F` whose base has
-Morse data `D` with a planar core `P` (for an orientable base, `exists_planarCore_of_orientable`).
-The pieces of the component are
-
-* the synchronised planar pieces `Φ_j` over the pieces of `P` (`exists_planarPieceMap`), with
-  base `(P.base j).shrink δ`;
-* one collar piece for every owned side `s`: MD5's `exists_oldPortCollarPiece` gives
-  `K_s : T² × [0, ℓ] → U` onto the component of `{u ≤ ℓ}` through the side torus, equal to the old
-  collar for small `s` and following the lifted flow of the level bicollar near `T² × ℓ`; the
-  level bicollar is the one of the bottom side `β s` over the level circle of a point of height `ℓ`
-  of that component. The collar piece is `collarPieceMap ℓ K_s` with base
-  `(planarBase 2).shrink (10 δ / ℓ)`, so that both its ports read `K_s` at depth `δ s`.
-
-The seams are the cuts of `P` and, for every owned side, the torus `K_s (T² × ℓ)` where the collar
-piece meets the planar piece of `β s`; all of them are synchronised at rate `δ`. The external
-sides are the ports `0` of the collar pieces, and they agree with the old side collars of
-`(T.reparam id).shrink δ` on the whole collar. Topology (`ElementarizeWiringTopology`): every
-point of height `≤ ℓ` lies in the component of a side torus, distinct sides have distinct
-components, and the points of height `ℓ` of a component are its top torus, which is the preimage
-of one level circle; so `β` is a bijection from the owned sides onto the bottom sides.
-`exists_componentRefinement` assembles the `SyncedData` and returns, for every small `δ`, a
-`ComponentRefinement` of `(T.reparam id).shrink δ` at `i`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
-
-theorem exists_pos_le_of_finite {ι : Type*} [Finite ι] (f : ι → ℝ) (hf : ∀ x, 0 < f x) :
-    ∃ m > 0, ∀ x, m ≤ f x := by
-  rcases isEmpty_or_nonempty ι with hι | hι
-  · exact ⟨1, one_pos, fun x => isEmptyElim x⟩
-  · obtain ⟨x₀, hx₀⟩ := Finite.exists_min f
-    exact ⟨f x₀, hf x₀, hx₀⟩
-
-section LocalDiffeo
-
-variable {E E' E'' H H' H'' X M N : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
-  [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-  [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
-  [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace M] [ChartedSpace H' M]
-  [TopologicalSpace N] [ChartedSpace H'' N]
-
-theorem isLocalDiffeomorphAt_of_comp_eq (map : M → N) (A : PartialDiffeomorph I J X M ∞)
-    (c : PartialDiffeomorph I K X N ∞) {p : X} (hpA : p ∈ A.source) (hpc : p ∈ c.source)
-    (heq : ∀ q ∈ A.source ∩ c.source, map (A q) = c q) :
-    IsLocalDiffeomorphAt J K ∞ map (A p) := by
-  have e : (A.symm.toPartialEquiv : M → X) (A.toPartialEquiv p) = p := A.left_inv hpA
-  have h1 : IsLocalDiffeomorphAt J I ∞ A.symm (A p) :=
-    A.symm.isLocalDiffeomorphAt _ _ _ (A.map_source hpA)
-  have h2 : IsLocalDiffeomorphAt I K ∞ c (A.symm (A p)) := by
-    rw [e]
-    exact c.isLocalDiffeomorphAt _ _ _ hpc
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (h1.comp _ _ h2)
-  have hopen : IsOpen (A.target ∩ A.symm ⁻¹' c.source) :=
-    A.toOpenPartialHomeomorph.isOpen_inter_preimage_symm c.open_source
-  have hmem : A p ∈ A.target ∩ A.symm ⁻¹' c.source := by
-    refine ⟨A.map_source hpA, ?_⟩
-    change (A.symm.toPartialEquiv : M → X) (A.toPartialEquiv p) ∈ c.source
-    rw [e]
-    exact hpc
-  filter_upwards [hopen.mem_nhds hmem] with y hy
-  have e' : (A.toPartialEquiv : X → M) (A.symm.toPartialEquiv y) = y := A.right_inv hy.1
-  have h := heq (A.symm y) ⟨A.map_target hy.1, hy.2⟩
-  change map ((A.toPartialEquiv : X → M) (A.symm.toPartialEquiv y)) = _ at h
-  rw [e'] at h
-  exact h
-
-end LocalDiffeo
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Sweep
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
 
 theorem injOn_liftSweep {cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-      (SurfaceModel.model F.base.kind) (Circle × ℝ) F.base.Carrier ∞}
+      (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ) F.base.Carrier ∞}
     (hc : cB.source = {p | -1 < p.2 ∧ p.2 < 1}) (L : LiftedBicollar F cB) {y : Torus → U}
     (hy : Injective y) (hyc : ∀ t, ∃ θ, F.projection (y t) = cB (θ, 0)) {d : ℝ} (hd : 0 < d)
     (hdw : d ≤ L.width) :
@@ -130,7 +63,7 @@ variable (L : ℝ) [Fact (0 < L)] {X : Type*}
 theorem collarPieceMap_shrink_zero (Kp : Torus × Icc (0 : ℝ) L → X) {η : ℝ} (hη : 0 < η)
     (hη1 : η ≤ 1) (t v : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 0
-      (t, halfPoint s hs), v) =
+      (t, halfSpacePoint s hs), v) =
       Kp ((t, v), Set.projIcc 0 L (Fact.out : (0 : ℝ) < L).le (L * (η * s) / 10)) := by
   rw [shrink_collar_halfPoint]
   exact collarPieceMap_collar_zero L Kp t v _ (by nlinarith)
@@ -138,7 +71,7 @@ theorem collarPieceMap_shrink_zero (Kp : Torus × Icc (0 : ℝ) L → X) {η : �
 theorem collarPieceMap_shrink_one (Kp : Torus × Icc (0 : ℝ) L → X) {η : ℝ} (hη : 0 < η)
     (hη1 : η ≤ 1) (t v : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
     collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 1
-      (t, halfPoint s hs), v) =
+      (t, halfSpacePoint s hs), v) =
       Kp ((t⁻¹, v), Set.projIcc 0 L (Fact.out : (0 : ℝ) < L).le (L - L * (η * s) / 10)) := by
   rw [shrink_collar_halfPoint]
   exact collarPieceMap_collar_one L Kp t v _ (by nlinarith)
@@ -149,7 +82,7 @@ theorem sideTorus_collarPiece (Kp : Torus × Icc (0 : ℝ) L → X) {η : ℝ} (
       Kp ((t.1⁻¹, t.2), ⟨L, (Fact.out : (0 : ℝ) < L).le, le_rfl⟩) := by
   rw [sideTorus_shrink]
   change collarPieceMap L Kp ((planarBase.{u} 2 (Or.inl rfl)).collar 1
-    (t.1, halfPoint 0 le_rfl), t.2) = _
+    (t.1, halfSpacePoint 0 le_rfl), t.2) = _
   rw [collarPieceMap_collar_one L Kp t.1 t.2 le_rfl one_pos]
   congr 2
   rw [Set.projIcc_of_mem _ ⟨by linarith [(Fact.out : (0 : ℝ) < L)], by linarith⟩]
@@ -168,14 +101,14 @@ theorem collarPiece_sync_one (Kp : Torus × Icc (0 : ℝ) L → X) (φ : ℝ →
     (hη : 0 < 10 * δ / L) (hη1 : 10 * δ / L ≤ 1) (t v : Circle) {r : ℝ} (hr : 0 ≤ r)
     (hr1 : r < 1) :
     collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 1
-      (t, halfPoint r hr), v) =
+      (t, halfSpacePoint r hr), v) =
       φ (-(δ * r)) (collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 1
         (t, halfZero), v)) := by
   have hL : 0 < L := Fact.out
   have e : L * (10 * δ / L * r) / 10 = δ * r := by
     field_simp
   rw [collarPieceMap_shrink_one L Kp hη hη1 t v hr hr1, e,
-    show halfZero = halfPoint 0 le_rfl from rfl,
+    show halfZero = halfSpacePoint 0 le_rfl from rfl,
     collarPieceMap_shrink_one L Kp hη hη1 t v le_rfl one_pos, mul_zero, mul_zero, zero_div,
     sub_zero]
   have hm : L - δ * r ∈ Icc (0 : ℝ) L := ⟨by nlinarith, by nlinarith⟩
@@ -189,7 +122,7 @@ theorem collarPiece_port_zero (Kp : Torus × Icc (0 : ℝ) L → X) {δ : ℝ} (
     (hδL : δ ≤ L / 10) (hη : 0 < 10 * δ / L) (hη1 : 10 * δ / L ≤ 1) (t v : Circle) {r : ℝ}
     (hr : 0 ≤ r) (hr1 : r < 1) :
     collarPieceMap L Kp (((planarBase.{u} 2 (Or.inl rfl)).shrink hη hη1).collar 0
-      (t, halfPoint r hr), v) =
+      (t, halfSpacePoint r hr), v) =
       Kp ((t, v), ⟨δ * r, mul_nonneg hδ.le hr, by nlinarith [(Fact.out : (0 : ℝ) < L)]⟩) := by
   have hL : 0 < L := Fact.out
   have e : L * (10 * δ / L * r) / 10 = δ * r := by
@@ -201,7 +134,7 @@ end CollarPiece
 
 section ZeroSec
 
-variable {B : CompactSurface.{u}} {D : BaseMorseData B} (P : PlanarCore D)
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} {D : BaseMorseData B} (P : PlanarCore D)
 
 def zeroSec (w : Σ j, Fin (P.kind j)) : Set B.Carrier :=
   range fun t => P.ι w.1 ((P.base w.1).collar w.2 (t, halfZero))
@@ -219,7 +152,7 @@ end ZeroSec
 
 section Assembly
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   {D : BaseMorseData F.base} (P : PlanarCore D)
 
 theorem projection_preimage_zeroSec {j : Fin P.pieceCount} {l : Fin (P.kind j)}
@@ -240,7 +173,7 @@ def wiringSide {n m : ℕ} (kindP : Fin n → ℕ) (cutSide : Fin m → Bool →
   | .inr s, true => ⟨Sum.inr s, (1 : Fin 2)⟩
   | .inr s, false => ⟨Sum.inl (βs s).1, (βs s).2⟩
 
-theorem inl_sigma_injective {n : ℕ} (kindP : Fin n → ℕ) {ε : Type*} {w w' : Σ j, Fin (kindP j)}
+private theorem inl_sigma_injective {n : ℕ} (kindP : Fin n → ℕ) {ε : Type*} {w w' : Σ j, Fin (kindP j)}
     (h : (⟨Sum.inl w.1, w.2⟩ : Σ x : Fin n ⊕ ε, Fin (Sum.elim kindP (fun _ => 2) x)) =
       ⟨Sum.inl w'.1, w'.2⟩) : w = w' := by
   obtain ⟨j, l⟩ := w
@@ -315,14 +248,14 @@ end Sides
 section Main
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W) (i : Fin T.components.count)
-  (F : CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
+  (F : Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
   (P : PlanarCore D)
 
 structure WiringData [Fact (0 < D.level 0)] where
   Φ : ∀ j, (P.base j).surface.Carrier × Circle → T.components.piece i
-  smoothΦ : ∀ j, ContMDiff ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+  smoothΦ : ∀ j, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
     T.cutCarrier.model ∞ (Φ j)
-  bijΦ : ∀ j q, Bijective (mfderiv ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+  bijΦ : ∀ j q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
     T.cutCarrier.model (Φ j) q)
   injΦ : ∀ j, Injective (Φ j)
   projΦ : ∀ j q, F.projection (Φ j q) = P.ι j q.1
@@ -333,11 +266,11 @@ structure WiringData [Fact (0 < D.level 0)] where
   δ₀_le_width : δ₀ ≤ 1 / 16
   δ₀_le_level : δ₀ ≤ D.level 0 / 10
   cutSync : ∀ j l c b, P.cutSide c b = ⟨j, l⟩ → ∀ t v s (hs : 0 ≤ s), s < δ₀ →
-    Φ j ((P.base j).collar l (t, halfPoint s hs), v) =
+    Φ j ((P.base j).collar l (t, halfSpacePoint s hs), v) =
       (PlanarCore.cutLift F P c).flow (if b then s else -s)
         (Φ j ((P.base j).collar l (t, halfZero), v))
   bottomSync : ∀ j l (h : P.IsBottom j l) t v s (hs : 0 ≤ s), s < δ₀ →
-    Φ j ((P.base j).collar l (t, halfPoint s hs), v) =
+    Φ j ((P.base j).collar l (t, halfSpacePoint s hs), v) =
       (PlanarCore.bottomLift F P j l h).flow s (Φ j ((P.base j).collar l (t, halfZero), v))
   βj : T.OwnedSide i → Fin P.pieceCount
   βl : ∀ s, Fin (P.kind (βj s))
@@ -349,7 +282,7 @@ structure WiringData [Fact (0 < D.level 0)] where
   bijK : ∀ s q, Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) T.cutCarrier.model (K s) q)
   injK : ∀ s, Injective (K s)
   lowK : ∀ s p (r : Icc (0 : ℝ) (D.level 0)), r.1 < δ₀ →
-    (K s (p, r)).val = T.sideCollar s.val (p, halfPoint r.1 r.2.1)
+    (K s (p, r)).val = T.sideCollar s.val (p, halfSpacePoint r.1 r.2.1)
   topK : ∀ s p (r : Icc (0 : ℝ) (D.level 0)), D.level 0 - δ₀ < r.1 →
     K s (p, r) = (PlanarCore.bottomLift F P (βj s) (βl s) (βh s)).flow (r.1 - D.level 0)
       (K s (p, topPoint D))
@@ -403,7 +336,7 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
       portHeight F D (K s (p, r)) ≠ D.level 0 := by
     intro s p r hr hu
     have h1 := hKlow s p r (by rw [hr]; exact hδK s)
-    have e : halfPoint r.1 r.2.1 = halfZero := by
+    have e : halfSpacePoint r.1 r.2.1 = halfZero := by
       unfold halfZero
       congr 1
     rw [e] at h1
@@ -428,7 +361,7 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
   have hZpre : ∀ s, F.projection ⁻¹' zeroSec P ⟨βj s, βl s⟩ =
       range (sideTorus (P.base (βj s)) (βl s) (Φ (βj s))) := fun s =>
     projection_preimage_zeroSec F P (βh s) (hΦπ _) (hΦr _)
-  have hΦU : ∀ j, ContMDiff ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+  have hΦU : ∀ j, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
       T.cutCarrier.model ∞ (Φ j) := fun j => (ContMDiff.subtypeVal_comp_iff _ _).mp (hΦs j)
   have hZconn : ∀ s, IsPreconnected (F.projection ⁻¹' zeroSec P ⟨βj s, βl s⟩) := fun s => by
     rw [hZpre s]
@@ -549,7 +482,7 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
       exact hb.le
     obtain ⟨j, -⟩ := mem_iUnion.mp hb'
     exact ⟨j⟩
-  have hΦbU : ∀ j q, Bijective (mfderiv ((SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
+  have hΦbU : ∀ j q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (P.base j).surface.kind).prod (𝓡 1))
       T.cutCarrier.model (Φ j) q) := fun j q => by
     have h := hΦb j q
     rwa [DifferentialGeometry.mfderiv_subtypeVal_comp (Φ j) q] at h
@@ -559,8 +492,8 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
     fun s q => by
       have h := hKb s q
       rwa [DifferentialGeometry.mfderiv_subtypeVal_comp (K s) q] at h
-  obtain ⟨mP, hmP, hmPle⟩ := exists_pos_le_of_finite δP hδP
-  obtain ⟨mK, hmK, hmKle⟩ := exists_pos_le_of_finite δK hδK
+  obtain ⟨mP, hmP, hmPle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δP hδP
+  obtain ⟨mK, hmK, hmKle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δK hδK
   set δ₀ := min (min (1 / 16) (D.level 0 / 10)) (min mP mK) with hδ₀
   have hδP' : ∀ j, δ₀ ≤ δP j := fun j =>
     ((min_le_right _ _).trans (min_le_left _ _)).trans (hmPle j)
@@ -600,4 +533,4 @@ theorem nonempty_wiringData [Fact (0 < D.level 0)] : Nonempty (WiringData T i F 
 
 end Main
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

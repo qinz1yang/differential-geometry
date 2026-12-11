@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
-import DifferentialGeometry.Topology.Embedding.Extension
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Diffeomorph.Perturbation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
+public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Embedding.Extension
+
+public section
 
 open scoped Manifold Topology NNReal
 
@@ -63,7 +67,7 @@ private theorem eventually_exists_lipschitz_perturbation
     he hK isOpen_univ (subset_univ _)
   exact eventually_exists_lipschitz_perturbation_of_compact_extension hn hG hGc hGe
 
-theorem eventually_exists_diffeomorph_comp_eq
+private theorem eventually_exists_diffeomorph_comp_eq
     {n : ℕ∞} {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [FiniteDimensional ℝ P] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

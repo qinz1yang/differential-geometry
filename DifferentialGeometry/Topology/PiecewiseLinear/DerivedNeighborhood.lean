@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
+module
+
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
+
+@[expose] public section
 
 open Set Topology
 
@@ -15,6 +20,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem IsFlag.of_le {K L : Geometry.SimplicialComplex ℝ E} (hL : L.faces ⊆ K.faces)
     {d : Finset (Finset E)} (hd : IsFlag L d) : IsFlag K d :=
   ⟨fun s hs => hL (hd.1 s hs), hd.2⟩
+
+open Classical in
+theorem IsFlag.eq_of_image_centroid_eq {K : Geometry.SimplicialComplex ℝ E}
+    {d d' : Finset (Finset E)} (hd : IsFlag K d) (hd' : IsFlag K d')
+    (h : (d.image fun s => s.centroid ℝ id) = d'.image fun s => s.centroid ℝ id) : d = d' := by
+  classical
+  apply Finset.Subset.antisymm
+  · intro s hs
+    have hcs : s.centroid ℝ id ∈ d'.image (fun s => s.centroid ℝ id) :=
+      h ▸ Finset.mem_image_of_mem _ hs
+    obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hcs
+    have heq := injOn_faces_of_mem_openSimplex K (centroid_mem_openSimplex_of_mem_faces K)
+      (hd'.mem_faces ht) (hd.mem_faces hs) hts
+    exact heq ▸ ht
+  · intro s hs
+    have hcs : s.centroid ℝ id ∈ d.image (fun s => s.centroid ℝ id) :=
+      h.symm ▸ Finset.mem_image_of_mem _ hs
+    obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hcs
+    have heq := injOn_faces_of_mem_openSimplex K (centroid_mem_openSimplex_of_mem_faces K)
+      (hd.mem_faces ht) (hd'.mem_faces hs) hts
+    exact heq ▸ ht
 
 section Derived
 
@@ -72,6 +98,25 @@ theorem mem_derivedNeighborhood_faces_iff {u : Finset E} :
       IsFlag (barycentricSubdivision K) D ∧ D.Nonempty ∧
         (∀ e ∈ D, ∃ σ ∈ L.faces, σ.centroid ℝ id ∈ e) ∧
         u = D.image fun e => e.centroid ℝ id := Iff.rfl
+
+end Neighborhood
+
+open Classical in
+theorem mem_derivedNeighborhood_faces_iff_of_flag
+    {K L : Geometry.SimplicialComplex ℝ E} {d : Finset (Finset E)}
+    (hd : IsFlag (barycentricSubdivision K) d) (hne : d.Nonempty) :
+    (d.image fun s => s.centroid ℝ id) ∈ (derivedNeighborhood K L).faces ↔
+      ∀ e ∈ d, ∃ s ∈ L.faces, s.centroid ℝ id ∈ e := by
+  constructor
+  · intro hu
+    obtain ⟨d', hd', _, hsub, himage⟩ := (mem_derivedNeighborhood_faces_iff K L).mp hu
+    exact hd.eq_of_image_centroid_eq hd' himage ▸ hsub
+  · intro hsub
+    exact (mem_derivedNeighborhood_faces_iff K L).mpr ⟨d, hd, hne, hsub, rfl⟩
+
+section Neighborhood
+
+variable [DecidableEq E] (K L : Geometry.SimplicialComplex ℝ E)
 
 theorem derivedNeighborhood_faces_subset :
     (derivedNeighborhood K L).faces ⊆ (secondDerived K).faces :=
@@ -131,6 +176,30 @@ theorem subset_of_image_centroid_subset {D D' : Finset (Finset E)}
   exact this ▸ he
 
 end Neighborhood
+
+open Classical in
+theorem mem_derivedNeighborhood_faces_iff_of_mem_secondDerived_subcomplex
+    (K A B : Geometry.SimplicialComplex ℝ E) (hBK : B.faces ⊆ K.faces)
+    {u : Finset E} (hu : u ∈ (secondDerived B).faces) :
+    u ∈ (derivedNeighborhood K A).faces ↔ u ∈ (derivedNeighborhood B A).faces := by
+  classical
+  obtain ⟨D, hD, hDne, rfl⟩ := hu
+  have hDBK : IsFlag (barycentricSubdivision K) D :=
+    hD.of_le (barycentricSubdivision_faces_subset hBK)
+  constructor
+  · intro hu
+    apply (mem_derivedNeighborhood_faces_iff B A).mpr
+    refine ⟨D, hD, hDne, ?_, rfl⟩
+    intro e he
+    have heK : e ∈ (barycentricSubdivision K).faces := hDBK.mem_faces he
+    have hvK : {e.centroid ℝ id} ∈ (derivedNeighborhood K A).faces :=
+      (derivedNeighborhood K A).down_closed hu
+        (Finset.singleton_subset_iff.mpr (Finset.mem_image_of_mem _ he))
+        (Finset.singleton_nonempty _)
+    exact (singleton_centroid_mem_derivedNeighborhood_iff K A heK).mp hvK
+  · rintro ⟨D', hD', hD'ne, hD'A, hD'u⟩
+    exact ⟨D', hD'.of_le (barycentricSubdivision_faces_subset hBK), hD'ne,
+      hD'A, hD'u⟩
 
 section Nhds
 

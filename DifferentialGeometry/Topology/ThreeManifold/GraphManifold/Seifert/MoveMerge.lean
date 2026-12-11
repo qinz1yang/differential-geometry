@@ -1,86 +1,81 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+module
 
-/-!
-# The merge move M1 of the (S⁺) normalization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.Fintype.Sigma
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Matrix.Notation
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
 
-Lane N1, for `MoveMerge` of `Seifert/Normalize.lean`: a solid torus `V = seamPiece j b` on a
-seam `j` whose host `H = hostPiece j b` has kind `k ≥ 2`, at filling distance `1`.
-
-Tier 1 (slopes and model). The host coordinates of the meridian of `V` form a section slope
-`(1, q)` exactly when the distance is `1` (`Merge.exists_eq_sectionSlope`,
-`IsMergeSeam.exists_mergeSlope_eq`). The fibre shear `fibreShear m = !![1, 0; m, 1]` fixes the
-fibre, moves `(1, q)` to `(1, q + m)` and is the matrix of the fibre-preserving torus twist
-`fibreTwist m (u, v) = (u, u ^ m v)`; the host fibre is a longitude of `V`
-(`IsMergeSeam.delta_solidFibreSlope`). The model is K06c at `p = 1`, `a = 0`
-(`sectionFilling q`): `mergeModel q` is an elementary presentation (pants and solid torus) with
-a merge seam, its filled carrier is the product of the filled base with the circle
-(`filledSet_sectionFilling`: the cone point does not depend on the fibre), and the pants enters
-this product by `(ζ, λ) ↦ (ζ, unitOf (ζ - 3/2) ^ q λ)` (`modelProduct_coneLift`). So the
-remaining ports keep their tori and fibres, but their sections change by fibre twists of total
-degree `q` (the relative Euler number): the port data are unchanged only up to reparametrizing
-the ports, which is why tier 3 retwists.
-
-Tier 2 (surgery). If the host has no self-seam (`HostSelfSeamFree`), `j` is the only seam
-inside `seamPair j` (`IsMergeSeam.eq_of_internal`), and P2a's `contract` along it, with the side
-conditions of `Seifert/MoveAbsorb.lean`, is `mergeContraction`: one seam fewer
-(`mergeContraction_pairing_count`), one piece fewer, the seams other than `j` with the same
-charts and matchings (`mergeSeamEquiv`, `mergeContraction_seam`, `mergeContraction_matching`),
-and a merged piece `mergeLast` owning `k - 1` sides (`mergeContraction_card_ownedSide_last`).
-
-Tier 3. `TorusPresentation.retwist σL σR` reparametrizes the seam sides by torus
-diffeomorphisms: parameters and collars are precomposed, matchings conjugated, seam charts
-precomposed on the left side, and the boundary reversal is transported by
-`Merge.reverses_twist`. A `TwistedProductPiece` is a `ProductFibredPiece` up to such a
-reparametrization of its ports and becomes one after retwisting (`toProduct`). The product
-pieces off the merged piece survive the contraction (`ProductFibredPiece.contractTransport`,
-through `contractPieceDiffeomorph` and `contractOwnedSideEquiv`) and the retwist
-(`retwistOther`). So a twisted product structure over `Pₖ₋₁` on the merged piece gives an
-elementary presentation with one seam fewer (`exists_of_twistedProductPiece`). If the host has
-a self-seam, `V ∪ H` meets no crossing seam, so it is the whole closed carrier: two pieces,
-`k = 3` and two seams (`components_count_of_selfSeam`, `complexity_of_selfSeam`).
-
-Two local lemmas are left as `sorry`. `exists_twistedProductPiece_merge`: filling `Pₖ × S¹`
-along a section slope gives a product over `Pₖ₋₁` keeping the other collars up to torus
-reparametrization; its proof uses that torus diffeomorphisms are isotopic to linear ones (the
-input `TorusMappingClassLinear` of K08) and collar uniqueness. `exists_complexity_one_of_selfSeam`:
-the two-piece self-seam configuration is a torus bundle, an annulus piece glued to itself.
-`moveMerge` derives `MoveMerge` from them.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace Merge
 
-theorem isPrimitive_one_left (q : ℤ) : IsPrimitive (1, q) := Int.gcd_one_left q
 
-def sectionSlope (q : ℤ) : PrimitiveSlope := PrimitiveSlope.mk (1, q) (isPrimitive_one_left q)
+def sectionSlope (q : ℤ) : DehnFilling.PrimitiveSlope := DehnFilling.PrimitiveSlope.mk (1, q) (isPrimitive_one_left q)
 
 theorem sectionSlope_zero : sectionSlope 0 = meridianSlope := rfl
 
 theorem delta_sectionSlope_fiberSlope (q : ℤ) :
-    PrimitiveSlope.delta (sectionSlope q) fiberSlope = 1 := by
-  rw [sectionSlope, fiberSlope, PrimitiveSlope.delta_mk]
-  simp [slopeDet]
+    DehnFilling.PrimitiveSlope.delta (sectionSlope q) fiberSlope = 1 := by
+  rw [sectionSlope, fiberSlope, DehnFilling.PrimitiveSlope.delta_mk]
+  simp [DifferentialGeometry.Topology.FundamentalGroup.slopeDet]
 
-theorem exists_eq_sectionSlope {a : PrimitiveSlope} (h : PrimitiveSlope.delta a fiberSlope = 1) :
+theorem exists_eq_sectionSlope {a : DehnFilling.PrimitiveSlope} (h : DehnFilling.PrimitiveSlope.delta a fiberSlope = 1) :
     ∃ q, a = sectionSlope q := by
-  induction a using PrimitiveSlope.ind with
+  induction a using DehnFilling.PrimitiveSlope.ind with
   | h v hv =>
-    rw [fiberSlope, PrimitiveSlope.delta_mk] at h
-    simp only [slopeDet, mul_one, mul_zero, sub_zero] at h
+    rw [fiberSlope, DehnFilling.PrimitiveSlope.delta_mk] at h
+    simp only [DifferentialGeometry.Topology.FundamentalGroup.slopeDet, mul_one, mul_zero, sub_zero] at h
     rcases Int.natAbs_eq_iff.mp h with h1 | h1
-    · refine ⟨v.2, (PrimitiveSlope.mk_eq_mk_iff _ _).2 (Or.inl ?_)⟩
+    · refine ⟨v.2, (DehnFilling.PrimitiveSlope.mk_eq_mk_iff _ _).2 (Or.inl ?_)⟩
       exact Prod.ext h1.symm rfl
-    · refine ⟨-v.2, (PrimitiveSlope.mk_eq_mk_iff _ _).2 (Or.inr ?_)⟩
+    · refine ⟨-v.2, (DehnFilling.PrimitiveSlope.mk_eq_mk_iff _ _).2 (Or.inr ?_)⟩
       exact Prod.ext (by simp [h1]) (by simp)
 
 def fibreShearMatrix (m : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; m, 1]
@@ -89,22 +84,22 @@ theorem det_fibreShearMatrix (m : ℤ) : (fibreShearMatrix m).det = 1 := by
   simp [fibreShearMatrix, Matrix.det_fin_two_of]
 
 def fibreShear (m : ℤ) : GL (Fin 2) ℤ :=
-  PrimitiveSlope.unitOfDet (fibreShearMatrix m) (Or.inl (det_fibreShearMatrix m))
+  DehnFilling.PrimitiveSlope.unitOfDet (fibreShearMatrix m) (Or.inl (det_fibreShearMatrix m))
 
 theorem fibreShear_smul_fiberSlope (m : ℤ) : fibreShear m • fiberSlope = fiberSlope := by
-  rw [fiberSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff]
+  rw [fiberSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.mk_eq_mk_iff]
   left
-  simp [smulVec, fibreShear, PrimitiveSlope.val_unitOfDet, fibreShearMatrix]
+  simp [DehnFilling.smulVec, fibreShear, DehnFilling.PrimitiveSlope.val_unitOfDet, fibreShearMatrix]
 
 theorem fibreShear_smul_sectionSlope (m q : ℤ) :
     fibreShear m • sectionSlope q = sectionSlope (q + m) := by
-  rw [sectionSlope, sectionSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff]
+  rw [sectionSlope, sectionSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.mk_eq_mk_iff]
   left
-  simp [smulVec, fibreShear, PrimitiveSlope.val_unitOfDet, fibreShearMatrix, add_comm]
+  simp [DehnFilling.smulVec, fibreShear, DehnFilling.PrimitiveSlope.val_unitOfDet, fibreShearMatrix, add_comm]
 
-theorem delta_fibreShear_smul (m : ℤ) (a : PrimitiveSlope) :
-    PrimitiveSlope.delta (fibreShear m • a) fiberSlope = PrimitiveSlope.delta a fiberSlope := by
-  rw [← fibreShear_smul_fiberSlope m, PrimitiveSlope.delta_smul, fibreShear_smul_fiberSlope]
+theorem delta_fibreShear_smul (m : ℤ) (a : DehnFilling.PrimitiveSlope) :
+    DehnFilling.PrimitiveSlope.delta (fibreShear m • a) fiberSlope = DehnFilling.PrimitiveSlope.delta a fiberSlope := by
+  rw [← fibreShear_smul_fiberSlope m, DehnFilling.PrimitiveSlope.delta_smul, fibreShear_smul_fiberSlope]
 
 def fibreTwist (m : ℤ) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
   linearTorusDiffeomorph (fibreShear m)
@@ -119,42 +114,42 @@ theorem fibreTwist_fst (m : ℤ) (x : Torus) : (fibreTwist m x).1 = x.1 := by
 theorem torusUnit_fibreTwist (m : ℤ) : torusUnit (fibreTwist m) = fibreShear m :=
   Units.ext (torusMatrix_linearTorusDiffeomorph (fibreShear m))
 
-end Merge
+
 
 namespace ElementaryPresentation
 
 variable {W : CompactCarrier.{u}}
 
 def mergeSlope (E : ElementaryPresentation W) (j : Fin E.toTorus.pairing.count) :
-    Bool → PrimitiveSlope
+    Bool → DehnFilling.PrimitiveSlope
   | true => torusUnit (E.toTorus.pairing.matching j) • meridianSlope
   | false => (torusUnit (E.toTorus.pairing.matching j))⁻¹ • meridianSlope
 
 def solidFibreSlope (E : ElementaryPresentation W) (j : Fin E.toTorus.pairing.count) :
-    Bool → PrimitiveSlope
+    Bool → DehnFilling.PrimitiveSlope
   | true => (torusUnit (E.toTorus.pairing.matching j))⁻¹ • fiberSlope
   | false => torusUnit (E.toTorus.pairing.matching j) • fiberSlope
 
 theorem fillingDistance_eq_delta_mergeSlope (E : ElementaryPresentation W)
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
-    E.fillingDistance j b = PrimitiveSlope.delta (E.mergeSlope j b) fiberSlope := by
+    E.fillingDistance j b = DehnFilling.PrimitiveSlope.delta (E.mergeSlope j b) fiberSlope := by
   cases b
   · exact E.fillingDistance_false j
   · rfl
 
 theorem delta_solidFibreSlope_meridianSlope (E : ElementaryPresentation W)
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
-    PrimitiveSlope.delta (E.solidFibreSlope j b) meridianSlope = E.fillingDistance j b := by
+    DehnFilling.PrimitiveSlope.delta (E.solidFibreSlope j b) meridianSlope = E.fillingDistance j b := by
   rw [E.fillingDistance_eq_delta_mergeSlope]
   cases b
-  · change PrimitiveSlope.delta (torusUnit _ • fiberSlope) meridianSlope =
-      PrimitiveSlope.delta ((torusUnit _)⁻¹ • meridianSlope) fiberSlope
-    rw [← PrimitiveSlope.delta_smul (torusUnit (E.toTorus.pairing.matching j))⁻¹, inv_smul_smul,
-      PrimitiveSlope.delta_comm]
-  · change PrimitiveSlope.delta ((torusUnit _)⁻¹ • fiberSlope) meridianSlope =
-      PrimitiveSlope.delta (torusUnit _ • meridianSlope) fiberSlope
-    rw [← PrimitiveSlope.delta_smul (torusUnit (E.toTorus.pairing.matching j)), smul_inv_smul,
-      PrimitiveSlope.delta_comm]
+  · change DehnFilling.PrimitiveSlope.delta (torusUnit _ • fiberSlope) meridianSlope =
+      DehnFilling.PrimitiveSlope.delta ((torusUnit _)⁻¹ • meridianSlope) fiberSlope
+    rw [← DehnFilling.PrimitiveSlope.delta_smul (torusUnit (E.toTorus.pairing.matching j))⁻¹, inv_smul_smul,
+      DehnFilling.PrimitiveSlope.delta_comm]
+  · change DehnFilling.PrimitiveSlope.delta ((torusUnit _)⁻¹ • fiberSlope) meridianSlope =
+      DehnFilling.PrimitiveSlope.delta (torusUnit _ • meridianSlope) fiberSlope
+    rw [← DehnFilling.PrimitiveSlope.delta_smul (torusUnit (E.toTorus.pairing.matching j)), smul_inv_smul,
+      DehnFilling.PrimitiveSlope.delta_comm]
 
 namespace IsMergeSeam
 
@@ -172,16 +167,16 @@ theorem seamPiece_ne_hostPiece (h : E.IsMergeSeam j b) : E.seamPiece j b ≠ E.h
   omega
 
 theorem exists_mergeSlope_eq (h : E.IsMergeSeam j b) :
-    ∃ q, E.mergeSlope j b = Merge.sectionSlope q :=
-  Merge.exists_eq_sectionSlope ((E.fillingDistance_eq_delta_mergeSlope j b).symm.trans h.2.2)
+    ∃ q, E.mergeSlope j b = Seifert.sectionSlope q :=
+  Seifert.exists_eq_sectionSlope ((E.fillingDistance_eq_delta_mergeSlope j b).symm.trans h.2.2)
 
 theorem exists_fibreShear_smul_mergeSlope (h : E.IsMergeSeam j b) :
-    ∃ m, Merge.fibreShear m • E.mergeSlope j b = meridianSlope := by
+    ∃ m, Seifert.fibreShear m • E.mergeSlope j b = meridianSlope := by
   obtain ⟨q, hq⟩ := h.exists_mergeSlope_eq
-  exact ⟨-q, by rw [hq, Merge.fibreShear_smul_sectionSlope, add_neg_cancel]; rfl⟩
+  exact ⟨-q, by rw [hq, Seifert.fibreShear_smul_sectionSlope, add_neg_cancel]; rfl⟩
 
 theorem delta_solidFibreSlope (h : E.IsMergeSeam j b) :
-    PrimitiveSlope.delta (E.solidFibreSlope j b) meridianSlope = 1 :=
+    DehnFilling.PrimitiveSlope.delta (E.solidFibreSlope j b) meridianSlope = 1 :=
   (E.delta_solidFibreSlope_meridianSlope j b).trans h.2.2
 
 end IsMergeSeam
@@ -243,7 +238,8 @@ theorem isConnected_region (h : E.IsMergeSeam j b) (hf : E.HostSelfSeamFree j b)
     (hext : ∀ i, E.toTorus.externalPiece i ∉ E.toTorus.seamPair j) :
     IsConnected (Set.range (E.toTorus.restrictMap (E.toTorus.seamPair j)) \
       E.toTorus.crossingSurface (E.toTorus.seamPair j)) :=
-  E.toTorus.isConnected_region_seamPair j (fun _ hl hr => h.eq_of_internal hf hl hr) hext
+  DifferentialGeometry.Topology.ThreeManifold.isConnected_region_seamPair E.toTorus j
+    (fun _ hl hr => h.eq_of_internal hf hl hr) hext
 
 end IsMergeSeam
 
@@ -310,7 +306,7 @@ end Merge
 
 end ElementaryPresentation
 
-namespace Merge
+
 
 def sectionFilling (q : ℤ) : ConeFilling where
   p := 1
@@ -368,57 +364,42 @@ def mergeModel (q : ℤ) : ElementaryPresentation (sectionFilling q).filledCarri
 theorem mergeModel_mergeSlope (q : ℤ) :
     (mergeModel.{u} q).mergeSlope (0 : Fin 1) true = sectionSlope q := by
   change torusUnit (sectionFilling q).matching • meridianSlope = sectionSlope q
-  rw [meridianSlope, PrimitiveSlope.smul_mk, sectionSlope, PrimitiveSlope.mk_eq_mk_iff]
+  rw [meridianSlope, DehnFilling.PrimitiveSlope.smul_mk, sectionSlope, DehnFilling.PrimitiveSlope.mk_eq_mk_iff]
   right
-  simp [smulVec, val_torusUnit, ConeFilling.torusMatrix_matching, ConeFilling.matchingMatrix,
-    ConeFilling.reflectMatrix, ConeFilling.chartMatrix, sectionFilling, Matrix.mul_apply,
-    Fin.sum_univ_two]
+  simp [DehnFilling.smulVec, torusUnit, Units.val_mk, ConeFilling.torusMatrix_matching,
+    ConeFilling.matchingMatrix, ConeFilling.reflectMatrix, ConeFilling.chartMatrix,
+    sectionFilling]
 
 theorem mergeModel_isMergeSeam (q : ℤ) : (mergeModel.{u} q).IsMergeSeam (0 : Fin 1) true :=
   ⟨rfl, (by norm_num : 2 ≤ 3),
     ((mergeModel.{u} q).fillingDistance_eq_delta_mergeSlope (0 : Fin 1) true).trans
-      ((congrArg (fun a => PrimitiveSlope.delta a fiberSlope) (mergeModel_mergeSlope q)).trans
+      ((congrArg (fun a => DehnFilling.PrimitiveSlope.delta a fiberSlope) (mergeModel_mergeSlope q)).trans
         (delta_sectionSlope_fiberSlope q))⟩
 
-end Merge
 
-namespace Merge
 
-def twistCollar (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
-      (Torus × EuclideanHalfSpace 1) :=
-  σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
 
-def twistSigned (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    (Torus × ℝ) ≃ₘ⟮signedCollarModel, signedCollarModel⟯ (Torus × ℝ) :=
-  σ.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
 
 def twistPD {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞ :=
-  (twistCollar σ).toPartialDiffeomorph.trans c
+  ((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))).toPartialDiffeomorph.trans c
 
 theorem twistPD_apply {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (p : Torus × EuclideanHalfSpace 1) :
-    twistPD c σ p = c (σ p.1, p.2) := rfl
+    twistPD c σ p = c (σ p.1, p.2) := by
+  rw [twistPD, Diffeomorph.toPartialDiffeomorph.eq_1]
+  rfl
 
 theorem twistPD_source {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (hc : c.source = halfCollarSource) :
     (twistPD c σ).source = halfCollarSource := by
-  change Set.univ ∩ (twistCollar σ) ⁻¹' c.source = _
+  change Set.univ ∩ ((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))) ⁻¹' c.source = _
   rw [hc, Set.univ_inter]
   rfl
-
-theorem orientation_map_trans_symm {A B D : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup D] [Module ℝ D] {m : ℕ} (e : A ≃ₗ[ℝ] B)
-    (f : B ≃ₗ[ℝ] D) (o : Orientation ℝ D (Fin m)) :
-    Orientation.map (Fin m) (e.trans f).symm o =
-      Orientation.map (Fin m) e.symm (Orientation.map (Fin m) f.symm o) := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
 
 theorem reverses_twist {C : CompactCarrier.{u}} {l r : Torus × EuclideanHalfSpace 1 → C.Carrier}
     (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
@@ -428,18 +409,18 @@ theorem reverses_twist {C : CompactCarrier.{u}} {l r : Torus × EuclideanHalfSpa
     ReversesBoundaryOrientation C (fun p => l (σ p.1, p.2)) (fun p => r (σ p.1, p.2)) := by
   intro t
   obtain ⟨L, R, hL, hR, ho⟩ := h (σ t)
-  let D := ((twistCollar σ).mfderivToContinuousLinearEquiv (by simp) (t, halfZero)).toLinearEquiv
-  have hG : MDifferentiableAt halfCollarModel halfCollarModel (twistCollar σ) (t, halfZero) :=
-    (twistCollar σ).contMDiff.mdifferentiableAt (by simp)
+  let D := (((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))).mfderivToContinuousLinearEquiv (by simp) (t, halfZero)).toLinearEquiv
+  have hG : MDifferentiableAt halfCollarModel halfCollarModel ((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))) (t, halfZero) :=
+    ((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))).contMDiff.mdifferentiableAt (by simp)
   refine ⟨D.trans L, D.trans R, fun v => ?_, fun v => ?_, ?_⟩
-  · change L (D v) = mfderiv halfCollarModel C.model (l ∘ twistCollar σ) (t, halfZero) v
+  · change L (D v) = mfderiv halfCollarModel C.model (l ∘ (σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))) (t, halfZero) v
     rw [mfderiv_comp (t, halfZero) (hl (σ t)) hG]
     exact hL (D v)
-  · change R (D v) = mfderiv halfCollarModel C.model (r ∘ twistCollar σ) (t, halfZero) v
+  · change R (D v) = mfderiv halfCollarModel C.model (r ∘ (σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))) (t, halfZero) v
     rw [mfderiv_comp (t, halfZero) (hr (σ t)) hG]
     exact hR (D v)
-  · refine (orientation_map_trans_symm D L _).trans ?_
-    refine Eq.trans ?_ (congrArg Neg.neg (orientation_map_trans_symm D R _).symm)
+  · refine (DifferentialGeometry.Topology.Manifold.orientation_map_trans_symm D L _).trans ?_
+    refine Eq.trans ?_ (congrArg Neg.neg (DifferentialGeometry.Topology.Manifold.orientation_map_trans_symm D R _).symm)
     refine (congrArg (Orientation.map (Fin 3) D.symm) ho).trans ?_
     exact Orientation.map_neg _ _
 
@@ -456,14 +437,14 @@ theorem mdifferentiableAt_comp_collar {C : CompactCarrier.{u}}
     ((hg.comp contMDiff_fst).prodMk contMDiff_snd).mdifferentiableAt (by simp)
   exact hφd.comp (t, halfZero) hgd
 
-end Merge
+
 
 namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (σL σR : Fin T.pairing.count → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
 
-def retwistPairing : TorusPairing T.cutCarrier where
+def retwistPairing : Geometrization.GraphPresentation.TorusPairing T.cutCarrier where
   count := T.pairing.count
   gluing := T.pairing.gluing
   leftParam k := (σL k).toHomeomorph.trans (T.pairing.leftParam k)
@@ -475,21 +456,25 @@ def retwistPairing : TorusPairing T.cutCarrier where
       T.pairing.rightParam k (σR k ((σR k).symm (T.pairing.matching k (σL k t))))
     rw [Diffeomorph.apply_symm_apply]
     exact h
-  leftCollar k := Merge.twistPD (T.pairing.leftCollar k) (σL k)
-  rightCollar k := Merge.twistPD (T.pairing.rightCollar k) (σR k)
-  left_source k := Merge.twistPD_source _ _ (T.pairing.left_source k)
-  right_source k := Merge.twistPD_source _ _ (T.pairing.right_source k)
-  left_zero k t := T.pairing.left_zero k (σL k t)
-  right_zero k t := T.pairing.right_zero k (σR k t)
+  leftCollar k := Seifert.twistPD (T.pairing.leftCollar k) (σL k)
+  rightCollar k := Seifert.twistPD (T.pairing.rightCollar k) (σR k)
+  left_source k := Seifert.twistPD_source _ _ (T.pairing.left_source k)
+  right_source k := Seifert.twistPD_source _ _ (T.pairing.right_source k)
+  left_zero k t := by
+    rw [Seifert.twistPD_apply]
+    exact T.pairing.left_zero k (σL k t)
+  right_zero k t := by
+    rw [Seifert.twistPD_apply]
+    exact T.pairing.right_zero k (σR k t)
   reversing k := by
-    have h := Merge.reverses_twist (σL k)
-      (fun t => Merge.mdifferentiableAt_comp_collar (T.pairing.leftCollar k)
+    have h := Seifert.reverses_twist (σL k)
+      (fun t => Seifert.mdifferentiableAt_comp_collar (T.pairing.leftCollar k)
         (T.pairing.left_source k) id contMDiff_id t)
-      (fun t => Merge.mdifferentiableAt_comp_collar (T.pairing.rightCollar k)
+      (fun t => Seifert.mdifferentiableAt_comp_collar (T.pairing.rightCollar k)
         (T.pairing.right_source k) (T.pairing.matching k) (T.pairing.matching k).contMDiff t)
       (T.pairing.reversing k)
     have he : (fun p : Torus × EuclideanHalfSpace 1 =>
-        Merge.twistPD (T.pairing.rightCollar k) (σR k)
+        Seifert.twistPD (T.pairing.rightCollar k) (σR k)
           ((((σL k).trans (T.pairing.matching k)).trans (σR k).symm) p.1, p.2)) =
         fun p => T.pairing.rightCollar k (T.pairing.matching k (σL k p.1), p.2) := by
       funext p
@@ -517,22 +502,29 @@ def retwist : TorusPresentation W where
   interiorImage := T.interiorImage
   interiorDiffeomorph := T.interiorDiffeomorph
   interior_map := T.interior_map
-  seam k := (Merge.twistSigned (σL k)).toPartialDiffeomorph.trans (T.seam k)
+  seam k := (((σL k).prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞))).toPartialDiffeomorph.trans (T.seam k)
   seam_source k := by
     ext p
-    change p ∈ Set.univ ∩ (Merge.twistSigned (σL k)) ⁻¹' (T.seam k).source ↔
+    change p ∈ Set.univ ∩ (((σL k).prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞))) ⁻¹' (T.seam k).source ↔
       p ∈ signedCollarSource
     rw [T.seam_source k]
     exact ⟨fun h => h.2, fun h => ⟨trivial, h⟩⟩
-  seam_zero k t := T.seam_zero k (σL k t)
+  seam_zero k t := by
+    rw [PartialDiffeomorph.trans_apply, Diffeomorph.toPartialDiffeomorph.eq_1]
+    exact T.seam_zero k (σL k t)
   seam_positive k t s hs hs1 := by
     have h := T.seam_positive k (σL k t) s hs hs1
     change T.seam k (σL k t, s) = T.reconstruction (T.pairing.quotientMap
       (T.pairing.rightCollar k (σR k ((σR k).symm (T.pairing.matching k (σL k t))),
-        halfPoint s hs)))
+        halfSpacePoint s hs)))
     rw [Diffeomorph.apply_symm_apply]
     exact h
-  seam_negative k t s hs hs1 := T.seam_negative k (σL k t) s hs hs1
+  seam_negative k t s hs hs1 := by
+    have h := T.seam_negative k (σL k t) s hs hs1
+    rw [PartialDiffeomorph.trans_apply, Diffeomorph.toPartialDiffeomorph.eq_1]
+    change T.seam k (σL k t, s) = T.reconstruction (T.pairing.quotientMap
+      (T.pairing.leftCollar k (σL k t, halfSpacePoint (-s) (neg_nonneg.mpr hs))))
+    exact h
   seam_interior k := fun _ hy => T.seam_interior k hy.1
   seam_disjoint i j hij := (T.seam_disjoint hij).mono (fun _ hy => hy.1) (fun _ hy => hy.1)
   marked_collar := T.marked_collar
@@ -577,7 +569,7 @@ structure TwistedProductPiece {W : CompactCarrier.{u}} (T : TorusPresentation.{u
   base : PlanarBase.{u} k
   port : Fin k ≃ T.OwnedSide i
   trivialization : (base.surface.Carrier × Circle) ≃ₘ⟮
-    (SurfaceModel.model base.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i
+    (Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯ T.components.piece i
   twist : Fin k → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   collar_eq : ∀ j p, p ∈ halfCollarSource →
     T.pieceCollar i (port j) (twist j p.1, p.2) =
@@ -1034,7 +1026,7 @@ end IsMergeSeam
 
 namespace IsMergeSeam
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation (NoCuts.carrier Q)}
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation (Geometrization.carrier Q)}
   {j : Fin E.toTorus.pairing.count} {b : Bool}
 
 theorem mem_seamPair_of_selfSeam (h : E.IsMergeSeam j b) {k : Fin E.toTorus.pairing.count}
@@ -1111,4 +1103,4 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

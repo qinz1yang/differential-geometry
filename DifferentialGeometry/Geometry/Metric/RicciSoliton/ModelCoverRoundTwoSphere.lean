@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
+public import DifferentialGeometry.Topology.ProjectiveSpace.Real
+
+public section
 
 set_option autoImplicit false
 
@@ -10,6 +14,7 @@ noncomputable section
 
 open Bundle Manifold Metric Module Set
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -19,10 +24,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-
-private instance euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) :=
-  ⟨by simp⟩
 
 theorem solitonModelCovering_roundTwoSphere_deck_eq_one_or_antipodal
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
@@ -37,7 +38,7 @@ theorem solitonModelCovering_roundTwoSphere_deck_eq_one_or_antipodal
     coveringDeckGroupDiffeomorph
       (solitonModelCovering_isLocalDiffeomorph hπ) delta
   have hphiMetric (delta : coveringDeckGroup cover) :
-      Diffeomorph.pullbackMetricCross roundTwoSphereShrinkerMetric (phi delta) =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross roundTwoSphereShrinkerMetric (phi delta) =
         roundTwoSphereShrinkerMetric :=
     (solitonModelCovering_deckGroup_preserves hπ delta).1
   have hphiOne (x : sphere (0 : EuclideanSpace Real (Fin 3)) 1) :
@@ -55,7 +56,7 @@ theorem solitonModelCovering_roundTwoSphere_deck_eq_one_or_antipodal
           (phi delta x)
           (mfderiv (𝓡 2) (𝓡 2) (phi delta) x v)
           (mfderiv (𝓡 2) (𝓡 2) (phi delta) x w) := by
-    have h := Diffeomorph.pullbackMetricCross_inner
+    have h := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       roundTwoSphereShrinkerMetric (phi delta) x v w
     rw [hphiMetric delta] at h
     have hscaled := h
@@ -81,7 +82,7 @@ theorem solitonModelCovering_roundTwoSphere_deck_eq_one_or_antipodal
     phi (by norm_num) hphiOne hphiMul hphiIso
   have hfree : ∀ (delta : coveringDeckGroup cover)
       (x : sphere (0 : EuclideanSpace Real (Fin 3)) 1),
-      sphereDiffeo (n := 2) (rho delta) x = x → delta = 1 := by
+      DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (rho delta) x = x → delta = 1 := by
     intro delta x hx
     apply hphiFree delta x
     rw [← hrho delta]

@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
-import Mathlib.Algebra.Homology.ShortComplex.Exact
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
+public import Mathlib.Algebra.Homology.ShortComplex.Exact
+
+@[expose] public section
 
 noncomputable section
 

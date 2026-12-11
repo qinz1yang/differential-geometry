@@ -1,16 +1,18 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph
 
-open Bundle Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff Topology ENNReal
+open _root_.Bundle Filter MeasureTheory Set
+open DifferentialGeometry.Geometry.Comparison.Distance
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
 variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -20,8 +22,8 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem ball_subset_image_closedBall_of_metric_lower
     (h : SmoothRiemannianMetric J N) (g : SmoothRiemannianMetric I M)
     (F : PartialDiffeomorph J I N M ∞) (p : N)
@@ -198,7 +200,7 @@ theorem symm_mem_riemannianClosedBall_of_metric_lower
       y ∈ F.target ∧ F.symm y ∈ riemannianClosedBallOf h p S := by
     have hmono := riemannianClosedBallOf_mono h p hSR
     have hclosed : IsClosed (riemannianClosedBallOf h p S) :=
-      isClosed_le (Geometry.Riemannian.continuous_riemannianEDist h p) continuous_const
+      isClosed_le (Comparison.Distance.continuous_riemannianEDist h p) continuous_const
     have hcompact := hcpt.of_isClosed_subset hclosed hmono
     have hrS : r < S / L := (lt_div_iff₀ hL).2 (by simpa only [mul_comm] using hLS)
     obtain ⟨x, hx, rfl⟩ :=
@@ -229,6 +231,6 @@ theorem symm_mem_riemannianClosedBall_of_metric_lower
       rw [ENNReal.ofReal_add hLr epsilon.coe_nonneg]
       simp
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph
 
 end

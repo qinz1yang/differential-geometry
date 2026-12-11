@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+module
 
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,13 +35,6 @@ private theorem holderConjugate_conj (p : ℝ≥0∞) (hp : 1 ≤ p) :
     exact conj_inv_add_inv_eq_one hp
 
 omit [NeZero d] in
-private lemma memLp_of_contDiff_hasCompactSupport
-    {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφ_support : HasCompactSupport φ)
-    (Ω : Set E) (q : ℝ≥0∞) :
-    MemLp φ q (volume.restrict Ω) :=
-  (hφ.continuous.memLp_of_hasCompactSupport hφ_support).restrict _
-
-omit [NeZero d] in
 private lemma fderiv_apply_memLp
     {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφ_support : HasCompactSupport φ)
     (v : E) (Ω : Set E) (q : ℝ≥0∞) :
@@ -60,16 +56,16 @@ private lemma abs_integral_mul_le_eLpNorm_mul_eLpNorm
       ENNReal.ofReal |∫ x, f x * g x ∂μ| ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ := by
     rw [← Real.norm_eq_abs]
     have hint : ‖∫ x, f x * g x ∂μ‖ₑ ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ :=
-      enorm_integral_le_lintegral_enorm _
+      eNorm_integral_le_lintegral_eNorm _
     have hofreal : ENNReal.ofReal ‖∫ x, f x * g x ∂μ‖ = ‖∫ x, f x * g x ∂μ‖ₑ :=
       ofReal_norm _
     rw [hofreal]
     exact hint
   have h_lintegral_eq :
       ∫⁻ x, ‖f x * g x‖ₑ ∂μ = eLpNorm (fun x => g x * f x) 1 μ := by
-    rw [eLpNorm_one_eq_lintegral_enorm (hg.aestronglyMeasurable.fun_mul hf.aestronglyMeasurable)]
+    rw [eLpNorm_one_eq_lintegral_eNorm (hg.aestronglyMeasurable.fun_mul hf.aestronglyMeasurable)]
     refine lintegral_congr (fun x => ?_)
-    simp [enorm_mul, mul_comm]
+    simp [eNorm_mul, mul_comm]
   have h_smul_bound :
       eLpNorm (fun x => g x * f x) 1 μ ≤ eLpNorm g q μ * eLpNorm f p μ := by
     have h_mul_eq :
@@ -162,7 +158,7 @@ theorem hasWeakPartialDeriv_of_tendsto_eLpNorm
   have hdφ_memLp : MemLp dφ q μ :=
     fderiv_apply_memLp hφ hφ_support (EuclideanSpace.single i 1) Ω q
   have hφ_memLp : MemLp φ q μ :=
-    memLp_of_contDiff_hasCompactSupport hφ hφ_support Ω q
+    (hφ.continuous.memLp_of_hasCompactSupport hφ_support).restrict _
   have h_u_diff_memLp : ∀ n, MemLp (fun x => u_n n x - u x) p μ := fun n =>
     (hu_n_lp n).sub hu_lp
   have h_g_diff_memLp : ∀ n, MemLp (fun x => g_n n x - g x) p μ := fun n =>
@@ -243,6 +239,39 @@ theorem hasWeakPartialDeriv_of_tendsto_eLpNorm
   change ∫ x in Ω, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) =
     -∫ x in Ω, g x * φ x
   simpa [dφ] using h_unique
+
+omit [NeZero d] in
+theorem hasWeakPartialDeriv_of_tendsto_eLpNorm_of_measure_le
+    {Ω : Set E} {μ : Measure E} {C : ℝ}
+    (hC : ∀ f : E → ℝ,
+      eLpNorm f 2 (volume.restrict Ω) ≤ ENNReal.ofReal C * eLpNorm f 2 μ)
+    (i : Fin d)
+    {u_n g_n : ℕ → E → ℝ}
+    {u g : E → ℝ}
+    (hu_n : ∀ n, MemLp (u_n n) 2 μ) (hg_n : ∀ n, MemLp (g_n n) 2 μ)
+    (hu : MemLp u 2 μ) (hg : MemLp g 2 μ)
+    (hweak : ∀ n, DeGiorgi.HasWeakPartialDeriv i (g_n n) (u_n n) Ω)
+    (hu_lim : Tendsto (fun n => eLpNorm (fun y => u_n n y - u y) 2 μ)
+      atTop (𝓝 0))
+    (hg_lim : Tendsto (fun n => eLpNorm (fun y => g_n n y - g y) 2 μ)
+      atTop (𝓝 0)) :
+    DeGiorgi.HasWeakPartialDeriv i g u Ω := by
+  have hmem : ∀ {f : E → ℝ}, MemLp f 2 μ → MemLp f 2 (volume.restrict Ω) :=
+    fun {f} hf =>
+      lt_of_le_of_lt (hC f) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf)
+  have hlim : ∀ (f : ℕ → E → ℝ),
+      Tendsto (fun n => eLpNorm (f n) 2 μ) atTop (𝓝 0) →
+      Tendsto (fun n => eLpNorm (f n) 2 (volume.restrict Ω)) atTop (𝓝 0) := by
+    intro f hf
+    have hscaled := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal C)
+      (b := 0) hf (Or.inr ENNReal.ofReal_ne_top)
+    rw [mul_zero] at hscaled
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
+      tendsto_const_nhds hscaled (fun _ => zero_le) (fun n => hC (f n))
+  exact hasWeakPartialDeriv_of_tendsto_eLpNorm
+    (d := d) (p := 2) (by norm_num) i
+    (fun n => hmem (hu_n n)) (fun n => hmem (hg_n n)) (hmem hu) (hmem hg)
+    hweak (hlim _ hu_lim) (hlim _ hg_lim)
 
 omit [NeZero d] in
 private theorem memW1p_and_chosenWeakPartial_ae_of_tendsto

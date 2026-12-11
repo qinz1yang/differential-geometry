@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutiveHolonomy
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
 
-/-!
-Zero trace of an actual finite orthogonal matrix average forces the average to be zero by
-its Gram identity. An actual faithful positive four-element involutive SO3 group supplies
-that zero trace internally and has zero vector average, without a trace relation premise.
--/
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.MatrixAverage
+
+public section
 
 set_option autoImplicit false
 
@@ -14,33 +15,16 @@ noncomputable section
 open Module
 open scoped ComplexOrder
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem finite_orthogonal_sum_eq_zero (K : Type*) [instG : Group K] [instF : Fintype K]
     (rho : K →* Matrix (Fin 3) (Fin 3) ℝ)
     (ho : ∀ g, (rho g).transpose * rho g = 1)
-    (ht : (∑ g : K, (rho g).trace) = 0) : (∑ g : K, rho g) = 0 := by
-  let S : Matrix (Fin 3) (Fin 3) ℝ := ∑ g : K, rho g
-  have hleft (g : K) : (rho g).transpose * S = S := by
-    have hi : (rho g).transpose = rho g⁻¹ :=
-      Matrix.left_inv_eq_left_inv (ho g) (by rw [← map_mul, inv_mul_cancel, map_one])
-    rw [hi]
-    change rho g⁻¹ * (∑ h : K, rho h) = _
-    rw [Finset.mul_sum]
-    simp_rw [← map_mul]
-    exact Fintype.sum_equiv (Equiv.mulLeft g⁻¹) _ _ (by intro h; rfl)
-  have hS : S.transpose * S = (Fintype.card K : ℝ) • S := by
-    change (∑ g : K, rho g).transpose * S = _
-    rw [Matrix.transpose_sum, Finset.sum_mul]
-    simp_rw [hleft]
-    simp only [Finset.sum_const, Finset.card_univ, Nat.cast_smul_eq_nsmul]
-  have htr : S.trace = 0 := by rw [Matrix.trace_sum]; exact ht
-  have hg : (S.conjTranspose * S).trace = 0 := by
-    rw [Matrix.conjTranspose_eq_transpose_of_trivial, hS, Matrix.trace_smul, htr, smul_zero]
-  change S = 0
-  exact Matrix.trace_conjTranspose_mul_self_eq_zero_iff.mp hg
+    (ht : (∑ g : K, (rho g).trace) = 0) : (∑ g : K, rho g) = 0 :=
+  DifferentialGeometry.Geometry.Affine.Crystallographic.sum_eq_zero_of_orthogonal_of_trace_sum_eq_zero
+    K rho ho ht
 
 theorem positive_involutive_four_sum_zero (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
     [instH : Fintype H] (hc : Fintype.card H = 4)
@@ -100,7 +84,9 @@ theorem positive_involutive_four_sum_zero (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
     rw [hrest, hi] at he
     norm_num at he
     exact he.symm
-  have hsum := finite_orthogonal_sum_eq_zero H rho ho ht
+  have hsum :=
+    DifferentialGeometry.Geometry.Affine.Crystallographic.sum_eq_zero_of_orthogonal_of_trace_sum_eq_zero
+      H rho ho ht
   have hlin : (∑ a : H, a.val.toLinearMap) = 0 := by
     apply (LinearMap.toMatrix e.toBasis e.toBasis).injective
     rw [map_sum, map_zero]
@@ -110,4 +96,4 @@ theorem positive_involutive_four_sum_zero (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3))
   have he := congrArg (fun f : E3 →ₗ[ℝ] E3 => f u) hlin
   simpa only [LinearMap.sum_apply, LinearMap.zero_apply] using he
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

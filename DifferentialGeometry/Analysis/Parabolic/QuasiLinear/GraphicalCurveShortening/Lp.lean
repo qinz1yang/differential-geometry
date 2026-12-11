@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter
@@ -14,7 +18,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 variable {α E F : Type*} [MeasurableSpace α] [NormedAddCommGroup E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure α}
 
-private theorem graph_remainder_lipschitz :
+theorem graph_remainder_lipschitz :
     LipschitzWith 1 (fun p : E => graphDiffusionCoefficient p - 1) := by
   apply LipschitzWith.of_dist_le_mul
   intro p q
@@ -116,6 +120,14 @@ theorem graphDiffusionRemainderAction_sub_norm_le
   · exact (Lp.norm_smul_le _ _).trans
       (mul_le_mul_of_nonneg_right (graphDiffusionRemainderLp_sub_norm_le p q) (norm_nonneg _))
 
+theorem graphRemainderAction_circle_tame
+    {n : ℕ} {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    (p q : Lp (EuclideanSpace ℝ (Fin n)) ∞ μ)
+    (f h : Lp ℝ 2 μ) :
+    ‖graphDiffusionRemainderAction p f - graphDiffusionRemainderAction q h‖ ≤
+      ‖p‖ ^ 2 * ‖f - h‖ + (‖p‖ + ‖q‖) * ‖p - q‖ * ‖h‖ := by
+  exact graphDiffusionRemainderAction_sub_norm_le p q f h
+
 end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -204,7 +216,7 @@ theorem eLpNorm_graphDiffusionCoefficient_derivative_sub_le
       eLpNorm_add_le hl
     _ ≤ _ := by
       rw [eLpNorm_const_smul, eLpNorm_const_smul,
-        Real.enorm_eq_ofReal hA, Real.enorm_eq_ofReal hB]
+        Real.eNorm_eq_ofReal hA, Real.eNorm_eq_ofReal hB]
       exact add_le_add (mul_le_mul_right (hnorm _) _) (mul_le_mul_right (hnorm _) _)
 
 theorem eLpNorm_deriv_graphDiffusionCoefficient_sub_le

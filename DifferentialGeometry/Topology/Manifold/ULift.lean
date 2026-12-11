@@ -1,5 +1,18 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 
@@ -191,6 +204,7 @@ theorem mfderivToContinuousLinearEquiv_ulift (y : ULift.{v} M) :
   rw [mfderiv_ulift_up I M y.down]
   rfl
 
+omit [FiniteDimensional ℝ E] in
 @[simp]
 theorem uliftTangentOrientation_apply (o : ManifoldOrientation I M n) (x : M) :
     uliftTangentOrientation I M o (ULift.up x) = o.orientation x := by
@@ -201,6 +215,7 @@ theorem uliftTangentOrientation_apply (o : ManifoldOrientation I M n) (x : M) :
   rw [Orientation.map_refl]
   rfl
 
+omit [FiniteDimensional ℝ E] in
 theorem uliftTangentOrientation_locally_constant (o : ManifoldOrientation I M n) :
     ∀ p x : ULift.{v} M,
     ∀ hx : x ∈ (trivializationAt E (TangentSpace I) p).baseSet,
@@ -231,6 +246,7 @@ def uliftOrientation (o : ManifoldOrientation I M n) : ManifoldOrientation I (UL
   orientation := uliftTangentOrientation I M o
   locally_constant := uliftTangentOrientation_locally_constant I M o
 
+omit [FiniteDimensional ℝ E] in
 theorem uliftDiffeomorph_preservesOrientation (o : ManifoldOrientation I M n) :
     (uliftDiffeomorph I M).preservesOrientation o (uliftOrientation I M o) := by
   intro x

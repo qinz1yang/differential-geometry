@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.LoopSpace.Regular
+module
 
+public import DifferentialGeometry.Topology.LoopSpace.Regular
 
+@[expose] public section
 
 noncomputable section
 
@@ -9,8 +11,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Topology
 
-
-
 abbrev finiteRegularLoop (r : ℕ) (E M : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] :=
   {γ : freeLoop M // ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) r (fun t : ℝ => γ (t : loopCircle))}
@@ -18,7 +18,6 @@ abbrev finiteRegularLoop (r : ℕ) (E M : Type*) [NormedAddCommGroup E] [NormedS
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
 
 def finiteLoopJet (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
     (r : ℕ) (γ : finiteRegularLoop r E M) (i : Fin (r + 1)) : freeLoop F :=
@@ -36,16 +35,12 @@ def finiteLoopJet (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
     finiteLoopJet e he r γ i (t : loopCircle) =
       iteratedDeriv i.val (fun s : ℝ => e (γ.val (s : loopCircle))) t := rfl
 
-
-
 @[instance_reducible] def finiteRegularLoopTopology (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e) (r : ℕ) :
     TopologicalSpace (finiteRegularLoop r E M) :=
   TopologicalSpace.induced (finiteLoopJet e he r) inferInstance
 
 variable {K : Type*} [TopologicalSpace K]
-
-
 
 theorem continuous_finiteRegularLoop_iff (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e) (r : ℕ) (Γ : K → finiteRegularLoop r E M) :

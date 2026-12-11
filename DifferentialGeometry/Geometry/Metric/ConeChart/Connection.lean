@@ -1,36 +1,27 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import Mathlib.Analysis.Calculus.FDeriv.Pow
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+
+@[expose] public section
+
 
 noncomputable section
 
 open Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-local instance angularOneNormedAddCommGroup : NormedAddCommGroup (V →L[ℝ] ℝ) := inferInstance
-local instance angularOneNormedSpace : NormedSpace ℝ (V →L[ℝ] ℝ) := inferInstance
-local instance angularTwoNormedAddCommGroup : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
-  inferInstance
-local instance angularTwoNormedSpace : NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
-local instance productOneNormedAddCommGroup : NormedAddCommGroup ((ℝ × V) →L[ℝ] ℝ) :=
-  inferInstance
-local instance productOneNormedSpace : NormedSpace ℝ ((ℝ × V) →L[ℝ] ℝ) := inferInstance
-local instance productTwoNormedAddCommGroup :
-    NormedAddCommGroup ((ℝ × V) →L[ℝ] (ℝ × V) →L[ℝ] ℝ) := inferInstance
-local instance productTwoNormedSpace :
-    NormedSpace ℝ ((ℝ × V) →L[ℝ] (ℝ × V) →L[ℝ] ℝ) := inferInstance
 
 def coneAngularForm (B : V →L[ℝ] V →L[ℝ] ℝ) :
     (ℝ × V) →L[ℝ] (ℝ × V) →L[ℝ] ℝ :=
@@ -87,9 +78,9 @@ theorem fderiv_coneForm_apply
 theorem koszulCov_coneForm_radial
     {h : V → V →L[ℝ] V →L[ℝ] ℝ} {z : ℝ × V}
     (hh : DifferentiableAt ℝ h z.2) (v u : ℝ × V) :
-    MetricKoszul.koszulCov (fderiv ℝ (coneForm h) z) v (1, 0) u =
+    Geodesic.Equation.koszulCov (fderiv ℝ (coneForm h) z) v (1, 0) u =
       z.1 * h z.2 v.2 u.2 := by
-  rw [MetricKoszul.koszul_cov_apply]
+  rw [Geodesic.Equation.koszul_cov_apply]
   simp only [fderiv_coneForm_apply hh, map_zero,
     zero_apply, mul_zero, zero_add, add_zero, mul_one, sub_zero]
   ring
@@ -97,7 +88,7 @@ theorem koszulCov_coneForm_radial
 theorem koszulCov_coneForm_radial_eq
     {h : V → V →L[ℝ] V →L[ℝ] ℝ} {z : ℝ × V}
     (hh : DifferentiableAt ℝ h z.2) (hr : z.1 ≠ 0) (v : ℝ × V) :
-    MetricKoszul.koszulCov (fderiv ℝ (coneForm h) z) v (1, 0) =
+    Geodesic.Equation.koszulCov (fderiv ℝ (coneForm h) z) v (1, 0) =
       coneForm h z (0, z.1⁻¹ • v.2) := by
   apply ContinuousLinearMap.ext
   intro u
@@ -114,12 +105,12 @@ theorem leviCivita_radial_of_coneForm
       coneForm h)
     (hh : DifferentiableAt ℝ h z.2) (hr : z.1 ≠ 0) (v : ℝ × V) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ × V)) z
-      ((leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g
+      ((leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g
         (constantModelVectorField (1, 0)) z)
           ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ × V)) z).symm v)) =
       (0, z.1⁻¹ • v.2) := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ × V)) z
-  let a := (leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g
+  let a := (leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g
     (constantModelVectorField (1, 0)) z) (e.symm v)
   have hflat := const_flat_eq_nhds g (coneForm h) hmetric
     (coneForm_differentiableAt hh) v (1, 0)
@@ -153,7 +144,7 @@ theorem leviCivita_coneEuler_of_coneForm
       coneForm h)
     (hh : DifferentiableAt ℝ h z.2) (hr : z.1 ≠ 0)
     (v : TangentSpace 𝓘(ℝ, ℝ × V) z) :
-    (leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g
+    (leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g
       (coneEulerField (V := V)) z) v = v := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ × V)) z
   let vModel : ℝ × V := e v
@@ -161,11 +152,11 @@ theorem leviCivita_coneEuler_of_coneForm
       (T% (constantModelVectorField (𝕜 := ℝ) ((1 : ℝ), (0 : V)))) :=
     contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const
   have hleib :=
-    (leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g).isCovariantDerivativeOnUniv.leibniz
+    (leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g).isCovariantDerivativeOnUniv.leibniz
       (x := z) (g := fun y : ℝ × V => y.1)
       (hrad.contMDiffAt.mdifferentiableAt (by simp))
       (differentiableAt_fst.mdifferentiableAt)
-  have hradial : (leviCivitaConnectionOfMetric (I := 𝓘(ℝ, ℝ × V)) g
+  have hradial : (leviCivitaConnection (I := 𝓘(ℝ, ℝ × V)) g
       (constantModelVectorField (1, 0)) z) v = e.symm (0, z.1⁻¹ • vModel.2) := by
     apply e.injective
     simpa only [vModel, e, ContinuousLinearEquiv.symm_apply_apply,
@@ -185,4 +176,4 @@ theorem leviCivita_coneEuler_of_coneForm
   change z.1 • (0, z.1⁻¹ • vModel.2) + vModel.1 • (1, (0 : V)) = vModel
   ext <;> simp [smul_smul, hr]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart

@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Partition
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.IntrinsicConvergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.RootExistence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.RecenterConvergence
-import DifferentialGeometry.Topology.Manifold.Gluing.Convergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Overlap
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.SourceRootCompatibility
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceAtoms
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.RootExistence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.IntrinsicConvergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.RecenterConvergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Overlap
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Partition
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceAtoms
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.SourceRootCompatibility
+public import DifferentialGeometry.Topology.Manifold.Gluing.Convergence
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -21,7 +25,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Nat → Type u}
   [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)] [∀ k, IsManifold I ∞ (M k)]
   [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup TensorField.tangentSpaceNormedSpace
 variable [∀ k, PseudoEMetricSpace (M k)] [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
@@ -37,21 +41,19 @@ variable
       (near i j = false → ENNReal.ofReal (ρ / 4) ≤ edist (x i k) (x j k)))
     (J : {a : ι × ι // near a.1 a.2 = true} → E → E)
     (hcont : ∀ a, ContinuousOn (J a) (Metric.ball (0 : E) (ρ / 2)))
-    (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
+    (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-
-
-theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
+theorem exists_chart_source_invVelocity_roots [Fintype ι]
     (hJsmooth : ∀ b, ContDiffOn ℝ ∞ (J b) (Metric.ball (0 : E) (ρ / 2)))
     (B : ι → E → E →L[ℝ] E →L[ℝ] ℝ)
     (hBsmooth : ∀ i, ContDiffOn ℝ ∞ (B i) (Metric.ball 0 ρ))
-    (hBconv : ∀ i, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball 0 ρ)
-      (fun k => intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k)) (B i))
+    (hBconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 ρ)
+      (fun k => Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k)) (B i))
     (hell : ∀ i k, ∀ z ∈ Metric.ball (0 : E) ρ, ∀ v : E,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k) z v v ∧
-      intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k) z v v ≤ 2 * ‖v‖ ^ 2) :
+      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k) z v v ∧
+      Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k) z v v ≤ 2 * ‖v‖ ^ 2) :
     let D := IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv
     let U : TopologicalSpace.Opens E := ⟨Metric.ball (0 : E) (ρ / 8), Metric.isOpen_ball⟩
     ∀ C : ChartedSpace E D.toGlueData.glued, letI := C
@@ -76,7 +78,7 @@ theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
               (W : Set E) (N : Nat) (F : ∀ k, E → M k) (Phi : Nat → E → E),
             0 < q ∧ 0 < qInner ∧ qInner < q ∧ 0 < ε ∧ 0 < r ∧
             (∀ k, ContDiffOn ℝ ∞ (fun z => (weights z, xi k z)) U) ∧
-            CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+            Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
               (fun k z => (weights z, xi k z)) (fun z => (weights z, fun _ => z - a)) ∧
             (∀ z : U, ∀ i, weights z i ≠ 0 →
               ∃ h : near j i = true, J ⟨(j, i), h⟩ z ∈ U) ∧
@@ -86,7 +88,7 @@ theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
               ContDiffOn ℝ ∞ (e k : E × E → E × E) (e k).source ∧
               ContDiffOn ℝ ∞ ((e k).symm : E × E → E × E) (e k).target ∧
               (∀ z ∈ Metric.closedBall (0 : E × E) q,
-                (cc k).pair (e k z) = Geometry.Riemannian.Exponential.diagExp (g k) (hEnorm k)
+                (cc k).pair (e k z) = Exponential.Variation.Smoothness.diagExp (g k) (hEnorm k)
                   ((cc k).tangent z)) ∧
               ∀ z ∈ Metric.closedBall (0 : E × E) q,
                 z.1 ∈ Metric.ball (0 : E) (cc k).radius ∧
@@ -99,8 +101,8 @@ theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
             (∀ z ∈ closure W, z - a ∈ Metric.ball (0 : E) qInner ∧
               z - a ∈ Metric.ball (0 : E) ε) ∧
             (∀ k z, F k z = (cc k).hom (Phi k z)) ∧
-            CheegerGromovCompactness.MapCInfConvergenceOnCompacts W Phi (fun z => z - a) ∧
-            CheegerGromovCompactness.MapCInfConvergenceOnCompacts W
+            Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W Phi (fun z => z - a) ∧
+            Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W
               (fun k z => (c j k).hom.symm (F k z)) id ∧
             (∀ k, ContDiffOn ℝ ∞ (Phi k) W) ∧
             (∀ k ≥ N, ContMDiffOn (modelWithCornersSelf ℝ E) I ∞ (F k) W) ∧
@@ -109,10 +111,10 @@ theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
               F k z ∈ (cc k).restrictBall.target ∧ F k z ∈ (c j k).hom.target ∧
               (c j k).hom.symm (F k z) = a + Phi k z ∧
               dist (Phi k z) (z - a) < r / 2 ∧
-              CheegerGromovCompactness.invVelocitySum (e k) (weights z) (xi k z) (Phi k z) = 0 ∧
+              Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.invVelocitySum (e k) (weights z) (xi k z) (Phi k z) = 0 ∧
               ∀ i, (Phi k z, xi k z i) ∈ Metric.ball (0 : E × E) ε) ∧
             (∀ k ≥ N, ∀ z ∈ closure W, ∀ y, dist y (z - a) < r →
-              (CheegerGromovCompactness.invVelocitySum (e k) (weights z) (xi k z) y = 0 ↔
+              (Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.invVelocitySum (e k) (weights z) (xi k z) y = 0 ↔
                 y = Phi k z)) ∧
             ∀ k ≥ N, ∀ z ∈ closure W,
               (∀ i, weights z i ≠ 0 → xi k z i = z - a) →
@@ -129,27 +131,27 @@ theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
       g hEnorm hρ (c j) ha (hell j) (hBsmooth j) (hBconv j)
   have htarget : ∀ k, Metric.closedBall (0 : E × E) ε ⊆ (e k).target := by
     intro k
-    exact (Metric.closedBall_subset_closedBall (le_of_lt (lt_of_lt_of_le hεlt (min_le_left _ _)))).trans
+    exact (_root_.Metric.closedBall_subset_closedBall (le_of_lt (lt_of_lt_of_le hεlt (min_le_left _ _)))).trans
       (hstage k).2.2.2.1
   have htargetInf' : Metric.ball (0 : E × E) ε ⊆ eInf.target :=
     (Metric.ball_subset_closedBall.trans
-      (Metric.closedBall_subset_closedBall (le_of_lt (lt_of_lt_of_le hεlt (min_le_right _ _))))).trans
+      (_root_.Metric.closedBall_subset_closedBall (le_of_lt (lt_of_lt_of_le hεlt (min_le_right _ _))))).trans
         htargetInf
   have hinvC : ∀ᶠ k in atTop, ContDiffOn ℝ ∞ ((e k).symm : E × E → E × E)
       (Metric.ball (0 : E × E) ε) := Eventually.of_forall fun k =>
     (hstage k).2.2.2.2.2.1.mono (Metric.ball_subset_closedBall.trans (htarget k))
   obtain ⟨W, r, N, F, Phi, hW, haW, hWcompact, hWU, hcenter, hr, hF, hPhi, hcoords,
       hPhiC, hFC, hspec, huniq, hanchor⟩ :=
-    CheegerGromovCompactness.NormalBranchHessian.exists_source_invVelocity_root_near cc
+    Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.exists_source_invVelocity_root_near cc
       U.isOpen ha weights xi
       (mu.contDiffOn_coordinateWeights U (fun z : U => D.toGlueData.ι j z) (hinc j))
       hxiC hxi (hwpos ⟨a, ha⟩) (hwsum ⟨a, ha⟩ (Set.mem_univ _)) e eInf
       (show (0 : ℝ) < qInner from hqInner) hε hr8 (fun _ => le_rfl)
       hinvConv hinvC hinvInfC htargetInf' (fun z hz => (hdiagInf z hz).2)
       happroxInf (hηInf.trans (by norm_num))
-  have hcoordsOriginal : CheegerGromovCompactness.MapCInfConvergenceOnCompacts W
+  have hcoordsOriginal : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W
       (fun k z => (c j k).hom.symm (F k z)) id :=
-    NormalBallChart.mapCInfConvergence_inv_id_of_recenter nc a hr8 hball hcoords
+    NormalBall.NormalBallChart.mapCInfConvergence_inv_id_of_recenter nc a hr8 hball hcoords
   refine ⟨xi, q, qInner, ε, r, e, W, N, F, Phi, hq, hqInner, hqInnerLt, hε, hr,
     hxiC, hxi, hactive, ?_, hstageMap, hxiEq, hW, haW, hWcompact, hWU, (fun z hz => ⟨(hcenter z hz).1, (hcenter z hz).2.1⟩), hF, hPhi, hcoordsOriginal,
     hPhiC, hFC, ?_, huniq, hanchor⟩
@@ -167,14 +169,14 @@ theorem IntrinsicBallChart.exists_chart_source_invVelocity_roots [Fintype ι]
       rw [(nc k).inv_eq_add_recenter_inv a hr8 (hball k)]
       exact congrArg (a + ·) hcoord
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -183,7 +185,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Nat → Type u}
   [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)] [∀ k, IsManifold I ∞ (M k)]
   [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup TensorField.tangentSpaceNormedSpace
 variable [∀ k, PseudoEMetricSpace (M k)] [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
@@ -199,21 +201,19 @@ variable
       (near i j = false → ENNReal.ofReal (ρ / 4) ≤ edist (x i k) (x j k)))
     (J : {a : ι × ι // near a.1 a.2 = true} → E → E)
     (hcont : ∀ a, ContinuousOn (J a) (Metric.ball (0 : E) (ρ / 2)))
-    (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
+    (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-
-
-theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
+theorem exists_local_source_maps_on_compact [Finite ι]
     (hJsmooth : ∀ a, ContDiffOn ℝ ∞ (J a) (Metric.ball (0 : E) (ρ / 2)))
     (B : ι → E → E →L[ℝ] E →L[ℝ] ℝ)
     (hBsmooth : ∀ i, ContDiffOn ℝ ∞ (B i) (Metric.ball 0 ρ))
-    (hBconv : ∀ i, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball 0 ρ)
-      (fun k => intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k)) (B i))
+    (hBconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 ρ)
+      (fun k => Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k)) (B i))
     (hell : ∀ i k, ∀ z ∈ Metric.ball (0 : E) ρ, ∀ v : E,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k) z v v ∧
-      intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k) z v v ≤ 2 * ‖v‖ ^ 2)
+      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k) z v v ∧
+      Coordinates.intrinsicFrameMetric (I := I) (g k) (hEnorm k) (x i k) z v v ≤ 2 * ‖v‖ ^ 2)
     (i₀ : ι) :
     let D := IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv
     let U : TopologicalSpace.Opens E := ⟨Metric.ball (0 : E) (ρ / 8), Metric.isOpen_ball⟩
@@ -231,7 +231,7 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
       ∃ F : ∀ k, D.toGlueData.glued → M k,
         (∀ k, ContMDiffOn (modelWithCornersSelf ℝ E) I ∞ (F k) V) ∧
         (∀ᶠ k in atTop, F k (D.toGlueData.ι i₀ ⟨0, Metric.mem_ball_self (by positivity)⟩) = x i₀ k) ∧
-        (∀ i, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (chartDomain V i)
+        (∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (chartDomain V i)
           (fun k => coords F i k) id) ∧
         ∀ i (L : Set E), IsCompact L → L ⊆ chartDomain V i →
           ∀ᶠ k in atTop, ∀ (z : E) (hz : z ∈ U), z ∈ L →
@@ -287,7 +287,7 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
       Metric.closedBall (0 : E × E) (epsilon a) ⊆ (e a k).target ∧
       ContDiffOn ℝ ∞ ((e a k).symm : E × E → E × E) (e a k).target ∧
       (∀ z ∈ (e a k).source,
-        (cc a k).pair (e a k z) = Geometry.Riemannian.Exponential.diagExp (g k) (hEnorm k)
+        (cc a k).pair (e a k z) = Exponential.Variation.Smoothness.diagExp (g k) (hEnorm k)
           ((cc a k).tangent z)) ∧
       ∀ z ∈ (e a k).source,
         z.1 ∈ Metric.ball (0 : E) (cc a k).radius ∧
@@ -309,7 +309,7 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
     have hTK : IsCompact (T '' K) := hK.image_of_continuousOn
       ((hcont ⟨(b.1, a.1), hba⟩).mono (hKU.trans (by
         intro z hz
-        exact Metric.ball_subset_ball (by linarith) hz)))
+        exact _root_.Metric.ball_subset_ball (by linarith) hz)))
     have himageU : T '' K ⊆ U := image_subset_iff.mpr hTU
     have hrep (z : U) (hz : (z : E) ∈ K) :
         D.toGlueData.ι b.1 z = D.toGlueData.ι a.1 ⟨T z, hTU hz⟩ :=
@@ -320,8 +320,18 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
       funext i
       change mu.coordinateWeights U (fun w : U => D.toGlueData.ι a.1 w) (T z) i =
         mu.coordinateWeights U (fun w : U => D.toGlueData.ι b.1 w) z i
-      rw [mu.coordinateWeights_apply U _ ⟨T z, hTU hz⟩,
-        mu.coordinateWeights_apply U _ ⟨z, hKU hz⟩]
+      rw [show mu.coordinateWeights U (fun w : U => D.toGlueData.ι a.1 w) (T z) i =
+            mu i (D.toGlueData.ι a.1 ⟨T z, hTU hz⟩) from by
+          change Function.extend Subtype.val
+            (fun w : U => fun i => mu i (D.toGlueData.ι a.1 w)) (fun _ => 0)
+            (Subtype.val ⟨T z, hTU hz⟩) i = _
+          rw [Subtype.val_injective.extend_apply],
+        show mu.coordinateWeights U (fun w : U => D.toGlueData.ι b.1 w) z i =
+            mu i (D.toGlueData.ι b.1 ⟨z, hKU hz⟩) from by
+          change Function.extend Subtype.val
+            (fun w : U => fun i => mu i (D.toGlueData.ι b.1 w)) (fun _ => 0)
+            (Subtype.val ⟨z, hKU hz⟩) i = _
+          rw [Subtype.val_injective.extend_apply]]
       exact congrArg (mu i) (hrep ⟨z, hKU hz⟩ hz).symm
     have hatomsA := IntrinsicBallChart.eventually_chart_active_atoms
       g hEnorm x hρ c near hclass J hcont hconv a.1 a.2 hr8 (hball a)
@@ -352,11 +362,11 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
         ((congrArg (D.chartMap i (fun w : U => (c i k).hom w))
           (hrep ⟨z, hKU hz⟩ hz).symm).trans hp.symm)
     have hroot : ∀ᶠ k in atTop, ∀ z ∈ W b,
-        CheegerGromovCompactness.invVelocitySum (e b k) (weights b z) (xi b k z) (Phi b k z) = 0 := by
+        Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.invVelocitySum (e b k) (weights b z) (xi b k z) (Phi b k z) = 0 := by
       filter_upwards [eventually_ge_atTop (N b)] with k hk z hz
       exact (hspec b k hk z (subset_closure hz)).2.2.2.2.2.1
     have hunique : ∀ᶠ k in atTop, ∀ z ∈ W a, ∀ y, dist y (z - (a.2 : E)) < rTube a →
-        CheegerGromovCompactness.invVelocitySum (e a k) (weights a z) (xi a k z) y = 0 →
+        Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.invVelocitySum (e a k) (weights a z) (xi a k z) y = 0 →
         y = Phi a k z := by
       filter_upwards [eventually_ge_atTop (N a)] with k hk z hz y hy hrootY
       exact (huniq a k hk z (subset_closure hz) y hy).mp hrootY
@@ -369,7 +379,7 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
       (weights a) (weights b) (xi a) (xi b) (Phi a) (Phi b) points (W a) (W b) K
       (hxi a) (hxi b) (hPhi b) (hWsub b) hK hKW hJK (hWsub a)
       (fun z hz => (hcenter a z (subset_closure hz)).2)
-      (fun z hz => ⟨Metric.ball_subset_ball (le_of_lt (hqInnerLt b))
+      (fun z hz => ⟨_root_.Metric.ball_subset_ball (le_of_lt (hqInnerLt b))
         (hcenter b z (subset_closure hz)).1, (hcenter b z (subset_closure hz)).2⟩)
       hweights hatoms hroot hunique
     filter_upwards [heq] with k hk z hz
@@ -379,8 +389,11 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
     (IntrinsicBallChart.bufferedTransitionGlueData_ι_eq_iff_graph
       g hEnorm x hρ c near hclass J hcont hconv i₀ i₀ a₀.2 a₀.2).mp rfl
   have hweights0 (i : ι) : weights a₀ 0 i = if i = i₀ then 1 else 0 := by
-    exact (mu.coordinateWeights_apply U (fun z : U => D.toGlueData.ι i₀ z) a₀.2 i).trans
-      (hone _ hbaseW i)
+    refine (show mu.coordinateWeights U (fun z : U => D.toGlueData.ι i₀ z) a₀.2 i =
+        mu i (D.toGlueData.ι i₀ a₀.2) from by
+      change Function.extend Subtype.val (fun z : U => fun i => mu i (D.toGlueData.ι i₀ z))
+        (fun _ => 0) (Subtype.val a₀.2) i = _
+      rw [Subtype.val_injective.extend_apply]).trans (hone _ hbaseW i)
   have hfbase : ∀ᶠ k in atTop, f a₀ k a₀.2 = x i₀ k := by
     filter_upwards [hxiEq a₀, eventually_ge_atTop (N a₀)] with k hk hkN
     have hzero : (0 : E × E) ∈ (e a₀ k).source := by
@@ -420,11 +433,11 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
   have hcompat := IntrinsicBallChart.eventually_eqOn_extend_of_transition_eqOn_compact
     g hEnorm x hρ c near hclass J hcont hconv atTop W f (x i₀) hcoordCompat
   obtain ⟨F, hFsmooth, hFbase, hFconv, hFtarget, _⟩ :=
-    CheegerGromovCompactness.exists_contMDiffOn_mapCInfConvergenceOnCompacts_of_open_coordinate_cover
+    DifferentialGeometry.Topology.Manifold.Gluing.exists_contMDiffOn_mapCInfConvergenceOnCompacts_of_open_coordinate_cover
       U (fun i z => D.toGlueData.ι i z) (fun i => (D.ι_isOpenEmbedding i).injective)
       hchart V hV hcover W hW haW f (x i₀) (fun i k => (c i k).hom.symm)
       (fun i k => (c i k).hom.target) hfsmooth hcoords hmem hcompat a₀ ha₀ hfbase
   exact ⟨F, hFsmooth, hFbase, hFconv, hFtarget⟩
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 end

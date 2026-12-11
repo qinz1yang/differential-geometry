@@ -1,6 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Haar.Unique
+module
+
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,9 +17,6 @@ namespace MeasureTheory
 noncomputable def euclideanHausdorffFactor (n : ℕ) : ℝ≥0 :=
   Measure.addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin n)))
     μH[Module.finrank ℝ (EuclideanSpace ℝ (Fin n))]
-
-theorem euclideanHausdorffFactor_pos (n : ℕ) : 0 < euclideanHausdorffFactor n :=
-  Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure _ _
 
 noncomputable def normalizedHausdorffMeasure (n : ℕ) {X : Type*}
     [EMetricSpace X] [MeasurableSpace X] [BorelSpace X] : Measure X :=
@@ -35,7 +37,7 @@ theorem normalizedHausdorffMeasure_image_le
     normalizedHausdorffMeasure n (f '' s) ≤ (K : ℝ≥0∞) ^ n * normalizedHausdorffMeasure n s := by
   have h := hf.hausdorffMeasure_image_le (show (0 : ℝ) ≤ n by positivity)
   simp only [ENNReal.rpow_natCast] at h
-  simp only [normalizedHausdorffMeasure, Measure.smul_apply]
+  simp only [normalizedHausdorffMeasure, smul_apply]
   exact (mul_le_mul_right h _).trans_eq (mul_left_comm _ _ _)
 
 theorem volume_euclidean_coordinate_cube (n : ℕ) (v : EuclideanSpace ℝ (Fin n)) (r : ℝ) :

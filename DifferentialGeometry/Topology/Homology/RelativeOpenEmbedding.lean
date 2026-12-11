@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import Mathlib.Topology.Sets.Compacts
+module
+
+public import Mathlib.Topology.Sets.Compacts
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+
+public section
 
 noncomputable section
 

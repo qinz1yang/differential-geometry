@@ -1,25 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTraceConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckShi
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckShi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTraceConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+
+public section
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : RicciFlow.EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem NormalizedNeck.exists_backwardPointTrace_of_mem_chart_image
+theorem exists_backwardPointTrace_of_mem_chart_image
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
     (hk : 2 ≤ k) (hsmall : δ ≤ 1 / 8646) (F : Set (neckBuffer δ))
     (hF : F ⊆ neckClosedTest δ)
@@ -34,13 +37,13 @@ theorem NormalizedNeck.exists_backwardPointTrace_of_mem_chart_image
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
           2 * N.scale ≤ metricScalarAt (H.event j).outputMetric y)
     (x : (H.event i).incoming.terminalRegularOpen) (hx : x ∈ N.chart '' F) :
-    ∃ A : BackwardPointTrace H first i.castSucc hle x.val,
+    ∃ A : RicciFlow.Surgery.Topology.BackwardPointTrace H first i.castSucc hle x.val,
       ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.castSucc ≤ i.castSucc),
         ∀ t ∈ Ico (H.time j.castSucc) (H.time j.succ),
           (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ≤ 2 * N.scale := by
@@ -53,7 +56,7 @@ theorem NormalizedNeck.exists_backwardPointTrace_of_mem_chart_image
   exact H.exists_backwardPointTrace_to_terminal_of_scalar_le_three_halves i first hle x
     hq hqQ hs htime hderiv hOld hcap
 
-theorem NormalizedNeck.chart_image_subset_backwardSurvivorTerminalFaceMap_range
+theorem chart_image_subset_backwardSurvivorTerminalFaceMap_range
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
     (hk : 2 ≤ k) (hsmall : δ ≤ 1 / 8646) (F : Set (neckBuffer δ))
     (hF : F ⊆ neckClosedTest δ)
@@ -68,7 +71,7 @@ theorem NormalizedNeck.chart_image_subset_backwardSurvivorTerminalFaceMap_range
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -79,7 +82,7 @@ theorem NormalizedNeck.chart_image_subset_backwardSurvivorTerminalFaceMap_range
     first hle hq hqQ htime hderiv hOld hcap x hx
   exact (H.mem_range_backwardSurvivorTerminalFaceMap_iff first i hle x).mpr ⟨A⟩
 
-theorem NormalizedNeck.exists_backwardPointTrace_of_mem_footprint
+theorem exists_backwardPointTrace_of_mem_footprint
     {δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
     (hprecision : δ ≤ eps) (hsmall : eps ≤ 1 / 8646) (hk : ⌈eps⁻¹⌉₊ ≤ k)
     (a : ℝ) (hfit : 3 * a ≤ eps⁻¹)
@@ -94,14 +97,14 @@ theorem NormalizedNeck.exists_backwardPointTrace_of_mem_footprint
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
           2 * N.scale ≤ metricScalarAt (H.event j).outputMetric y)
     (x : (H.event i).incoming.terminalRegularOpen)
     (hx : x ∈ N.chart '' {z : neckBuffer δ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}) :
-    ∃ A : BackwardPointTrace H first i.castSucc hle x.val,
+    ∃ A : RicciFlow.Surgery.Topology.BackwardPointTrace H first i.castSucc hle x.val,
       ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.castSucc ≤ i.castSucc),
         ∀ t ∈ Ico (H.time j.castSucc) (H.time j.succ),
           (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ≤ 2 * N.scale := by
@@ -120,43 +123,44 @@ theorem NormalizedNeck.exists_backwardPointTrace_of_mem_footprint
   have hi := inv_anti₀ N.delta_pos hprecision
   constructor <;> linarith [hz.1, hz.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
 end
 
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : RicciFlow.EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_of_cap_scalar_lower_bound
+theorem exists_historical_curvature_derivative_bounds_of_cap_scalar_lower_bound
     {δ₀ δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ₀ k)
     (hδ : δ₀ ≤ δ) (hδ1 : δ < 1) (hprecision : δ₀ ≤ eps)
     (hsmall : eps ≤ 1 / 8646) (hk : ⌈eps⁻¹⌉₊ ≤ k)
     (a : ℝ) (ha : 24 < a) (hpublic : δ⁻¹ + 1 ≤ a) (hfit : 4 * a < eps⁻¹)
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ N.scale)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
       ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t x →
       |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
         C * (H.event j).incoming.flow.scalar t x ^ 2)
     (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
-      Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
+      RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
     (hOld : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -166,7 +170,7 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_of_cap_scal
     let K := N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
     let B := 4 * Real.sqrt 3 * (N.scale + Phi (4*N.scale) + Phi 0)
     ∃ (p : H.backwardSurvivorFootprintInterior first i hle K)
-      (G : ℝ → SmoothRiemannianMetric ThreeModel
+      (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorFootprintInterior first i hle K)),
       H.backwardSurvivorFootprintMap first i hle K p = N.center ∧
       (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
@@ -180,9 +184,8 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_of_cap_scal
       G (H.time i.succ) = localPullMetric (H.event i).terminal.metric
         (H.backwardSurvivorFootprintMap first i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle K) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)
-          (RealTimeInterval.closed c (H.time i.succ) hcs.le)) ∧
+      RicciFlow.IsSolutionOn ({ metric := G } :
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := H.backwardSurvivorFootprintInterior first i hle K)) (Analysis.TimeInterval.RealTimeInterval.closed c (H.time i.succ) hcs.le) ∧
       (∀ t ∈ Icc c (H.time i.succ), ∀ x : H.backwardSurvivorFootprintInterior first i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ B ^ 2) ∧
       IsCompact (riemannianClosedBallOf (G (H.time i.succ)) p
@@ -191,13 +194,13 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_of_cap_scal
         ∀ x ∈ riemannianClosedBallOf (G (H.time i.succ)) p
             ((2*a / Real.sqrt N.scale) / 4),
           curvDerivNorm m (G t) x ≤
-            shiLocalUniformBound 3 m (B * ((H.time i.succ - c) / 4))
+            RicciFlow.shiLocalUniformBound 3 m (B * ((H.time i.succ - c) / 4))
               (((2*a / Real.sqrt N.scale) /
                 (4 * Real.exp (9 * B * (H.time i.succ - c)))) * Real.sqrt B /
                   (4 * Real.exp (9 * B * ((H.time i.succ - c) / 4)))) *
               B / Real.sqrt ((H.time i.succ - c) / 4) ^ m := by
   have htrace : ∀ x ∈ N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
-      Nonempty (BackwardPointTrace H first i.castSucc hle x.val) := by
+      Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace H first i.castSucc hle x.val) := by
     intro x hx
     obtain ⟨A, _⟩ := N.exists_backwardPointTrace_of_mem_footprint hprecision hsmall hk
       a (by linarith) first hle hq hqQ htime hbound hOld hcap x hx
@@ -209,7 +212,7 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_of_cap_scal
   exact N.exists_historical_footprint_curvature_derivative_bounds hδ hδ1 hprecision hsmall hk
     a ha hpublic hfit hq hqQ hPhi hbound hpinch htrace hc hcs htime'
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
 end
 
@@ -217,19 +220,18 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : RicciFlow.EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
 
-private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.event i).incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_chart_image
+theorem exists_backwardPointTrace_on_time_window_of_mem_chart_image
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
     (hk : 2 ≤ k) (hsmall : δ ≤ 1 / 8646) (F : Set (neckBuffer δ))
     (hF : F ⊆ neckClosedTest δ)
@@ -245,13 +247,13 @@ theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_chart_ima
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
           2 * N.scale ≤ metricScalarAt (H.event j).outputMetric y)
     (x : (H.event i).incoming.terminalRegularOpen) (hx : x ∈ N.chart '' F) :
-    ∃ A : BackwardPointTrace H first.castSucc i.castSucc hle x.val,
+    ∃ A : RicciFlow.Surgery.Topology.BackwardPointTrace H first.castSucc i.castSucc hle x.val,
       ∀ (j : Fin H.eventCount) (hf : first.castSucc ≤ j.castSucc) (hl : j.castSucc ≤ i.castSucc),
         ∀ t ∈ Ico (H.time j.castSucc) (H.time j.succ), c ≤ t →
           (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ≤ 2 * N.scale := by
@@ -264,7 +266,7 @@ theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_chart_ima
   exact H.exists_backwardPointTrace_on_window_of_scalar_le_three_halves i first hle x
     hq hqQ hs hc htime hderiv hOld hcap
 
-theorem NormalizedNeck.chart_image_subset_backwardSurvivorTerminalFaceMap_range_on_time_window
+theorem chart_image_subset_backwardSurvivorTerminalFaceMap_range_on_time_window
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
     (hk : 2 ≤ k) (hsmall : δ ≤ 1 / 8646) (F : Set (neckBuffer δ))
     (hF : F ⊆ neckClosedTest δ)
@@ -280,7 +282,7 @@ theorem NormalizedNeck.chart_image_subset_backwardSurvivorTerminalFaceMap_range_
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -291,7 +293,7 @@ theorem NormalizedNeck.chart_image_subset_backwardSurvivorTerminalFaceMap_range_
     first hle hq hqQ hc htime hderiv hOld hcap x hx
   exact (H.mem_range_backwardSurvivorTerminalFaceMap_iff first.castSucc i hle x).mpr ⟨A⟩
 
-theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_footprint
+theorem exists_backwardPointTrace_on_time_window_of_mem_footprint
     {δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
     (hprecision : δ ≤ eps) (hsmall : eps ≤ 1 / 8646) (hk : ⌈eps⁻¹⌉₊ ≤ k)
     (a : ℝ) (hfit : 3 * a ≤ eps⁻¹)
@@ -307,14 +309,14 @@ theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_footprint
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
           2 * N.scale ≤ metricScalarAt (H.event j).outputMetric y)
     (x : (H.event i).incoming.terminalRegularOpen)
     (hx : x ∈ N.chart '' {z : neckBuffer δ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}) :
-    ∃ A : BackwardPointTrace H first.castSucc i.castSucc hle x.val,
+    ∃ A : RicciFlow.Surgery.Topology.BackwardPointTrace H first.castSucc i.castSucc hle x.val,
       ∀ (j : Fin H.eventCount) (hf : first.castSucc ≤ j.castSucc) (hl : j.castSucc ≤ i.castSucc),
         ∀ t ∈ Ico (H.time j.castSucc) (H.time j.succ), c ≤ t →
           (H.event j).incoming.flow.scalar t (A.point j.castSucc hf hl) ≤ 2 * N.scale := by
@@ -333,43 +335,44 @@ theorem NormalizedNeck.exists_backwardPointTrace_on_time_window_of_mem_footprint
   have hi := inv_anti₀ N.delta_pos hprecision
   constructor <;> linarith [hz.1, hz.2]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
 end
 
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : RicciFlow.EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin H.eventCount} {hle : first.castSucc ≤ i.castSucc}
 
-theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_window
+theorem exists_historical_curvature_derivative_bounds_on_time_window
     {δ₀ δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ₀ k)
     (hδ : δ₀ ≤ δ) (hδ1 : δ < 1) (hprecision : δ₀ ≤ eps)
     (hsmall : eps ≤ 1 / 8646) (hk : ⌈eps⁻¹⌉₊ ≤ k)
     (a : ℝ) (ha : 24 < a) (hpublic : δ⁻¹ + 1 ≤ a) (hfit : 4 * a < eps⁻¹)
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ N.scale)
-    {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hbound : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.castSucc ≤ i.castSucc →
       ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
       q < (H.event j).incoming.flow.scalar t x →
       |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
         C * (H.event j).incoming.flow.scalar t x ^ 2)
     (hpinch : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.castSucc ≤ i.castSucc →
-      Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
+      RicciFlow.Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
         (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
     (hOld : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
     (hcap : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.succ ≤ i.castSucc →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall)
+      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall)
         (y : (H.stage j.succ).Carrier),
         (H.event j).transition.trace.presentation
           ((H.event j).transition.trace.capping.cap b.val z) = Sum.inl y →
@@ -379,7 +382,7 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_win
     let K := N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a}
     let B := 4 * Real.sqrt 3 * (N.scale + Phi (4*N.scale) + Phi 0)
     ∃ (p : H.backwardSurvivorFootprintInterior first.castSucc i hle K)
-      (G : ℝ → SmoothRiemannianMetric ThreeModel
+      (G : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorFootprintInterior first.castSucc i hle K)),
       H.backwardSurvivorFootprintMap first.castSucc i hle K p = N.center ∧
       (∀ (j : Fin H.eventCount) (hf : first.castSucc ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
@@ -393,11 +396,10 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_win
       G (H.time i.succ) = localPullMetric (H.event i).terminal.metric
         (H.backwardSurvivorFootprintMap first.castSucc i hle K)
         (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first.castSucc i hle K) ∧
-      IsSolutionOn ({ base := { metric := G } } :
-        SolutionOn (I := ThreeModel)
-          (M := H.backwardSurvivorFootprintInterior first.castSucc i hle K)
-          (RealTimeInterval.closed c (H.time i.succ)
-            (hc.2.le.trans (H.time_strictMono.monotone (Fin.succ_le_succ_iff.mpr hle))))) ∧
+      RicciFlow.IsSolutionOn ({ metric := G } :
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+          (M := H.backwardSurvivorFootprintInterior first.castSucc i hle K)) (Analysis.TimeInterval.RealTimeInterval.closed c (H.time i.succ)
+            (hc.2.le.trans (H.time_strictMono.monotone (Fin.succ_le_succ_iff.mpr hle)))) ∧
       (∀ t ∈ Icc c (H.time i.succ),
         ∀ x : H.backwardSurvivorFootprintInterior first.castSucc i hle K,
         normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ B ^ 2) ∧
@@ -407,7 +409,7 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_win
         ∀ x ∈ riemannianClosedBallOf (G (H.time i.succ)) p
             ((2*a / Real.sqrt N.scale) / 4),
           curvDerivNorm m (G t) x ≤
-            shiLocalUniformBound 3 m (B * ((H.time i.succ - c) / 4))
+            RicciFlow.shiLocalUniformBound 3 m (B * ((H.time i.succ - c) / 4))
               (((2*a / Real.sqrt N.scale) /
                 (4 * Real.exp (9 * B * (H.time i.succ - c)))) * Real.sqrt B /
                   (4 * Real.exp (9 * B * ((H.time i.succ - c) / 4)))) *
@@ -415,7 +417,7 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_win
   have hcs : c < H.time i.succ := hc.2.trans_le
     (H.time_strictMono.monotone (by change first.val + 1 ≤ i.val + 1; exact Nat.succ_le_succ hle))
   have htrace : ∀ x ∈ N.chart '' {z : neckBuffer δ₀ | -(3*a) ≤ z.val.2 ∧ z.val.2 ≤ 3*a},
-      Nonempty (BackwardPointTrace H first.castSucc i.castSucc hle x.val) := by
+      Nonempty (RicciFlow.Surgery.Topology.BackwardPointTrace H first.castSucc i.castSucc hle x.val) := by
     intro x hx
     obtain ⟨A, _⟩ := N.exists_backwardPointTrace_on_time_window_of_mem_footprint
       hprecision hsmall hk a (by linarith) first hle hq hqQ hc htime hbound hOld hcap x hx
@@ -423,6 +425,6 @@ theorem NormalizedNeck.exists_historical_curvature_derivative_bounds_on_time_win
   exact N.exists_historical_footprint_curvature_derivative_bounds hδ hδ1 hprecision hsmall hk
     a ha hpublic hfit hq hqQ hPhi hbound hpinch htrace hc.1 hcs htime
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck
 
 end

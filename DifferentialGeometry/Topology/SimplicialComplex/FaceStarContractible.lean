@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.FaceStar
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Homology.EulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceStar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,6 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
   (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (s : Finset E) (hs : s ∈ K.faces)
 
 include hs
-
 
 theorem starConvex_faceOpenStar : StarConvex ℝ (s.centroid ℝ id) (faceOpenStar K s) := by
   intro x hx a b ha hb hab
@@ -43,7 +46,6 @@ theorem starConvex_faceOpenStar : StarConvex ℝ (s.centroid ℝ id) (faceOpenSt
   · exact add_pos_of_nonneg_of_pos (mul_nonneg ha hbpos.le)
       (mul_pos (lt_of_le_of_ne hb (Ne.symm hb0)) hxpos)
 
-
 def faceOpenStarContraction :
     ContinuousMap.Homotopy (ContinuousMap.id (faceOpenStar K s))
       (ContinuousMap.const (faceOpenStar K s)
@@ -62,23 +64,19 @@ def faceOpenStarContraction :
     apply Subtype.ext
     simp
 
-
 @[simp]
 theorem faceOpenStarContraction_apply (a : unitInterval) (x : faceOpenStar K s) :
     (faceOpenStarContraction K s hs (a, x)).val =
       a.val • s.centroid ℝ id + (1 - a.val) • x.val := rfl
 
-
 theorem contractibleSpace_faceOpenStar : ContractibleSpace (faceOpenStar K s) :=
   (starConvex_faceOpenStar K s hs).contractibleSpace
     ⟨s.centroid ℝ id, geometricFaceBarycenter_mem_faceOpenStar K s hs⟩
-
 
 theorem finiteHomologyType_faceOpenStar (k : Type u) [Field k] :
     DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of (faceOpenStar K s)) := by
   let := contractibleSpace_faceOpenStar K s hs
   exact DifferentialGeometry.Homology.finiteHomologyType_of_contractible k
-
 
 theorem eulerChar_faceOpenStar (k : Type u) [Field k] :
     DifferentialGeometry.Homology.eulerChar k (TopCat.of (faceOpenStar K s)) = 1 := by

@@ -1,12 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassInputReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassMinimalHypotheses
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassRealizationCriterion
-import DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
-import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
-import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
+public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+public section
 
 noncomputable section
 
@@ -25,6 +24,7 @@ theorem nonempty_linearEquiv_compactSupportZeroCocycles_int (X : Type u) [Topolo
       (Function.const X c : X → ℤ) ∈ integralCompactSupportZeroCocycles X :=
     fun c => ⟨IsLocallyConstant.const c,
       ⟨Set.univ, isCompact_univ, fun x hx => absurd (Set.mem_univ x) hx⟩⟩
+  have hpc : IsPreconnected (Set.univ : Set X) := isPreconnected_univ
   refine ⟨LinearEquiv.ofBijective
     { toFun := fun f => f.1 x₀
       map_add' := fun f g => by simp [Pi.add_apply]
@@ -33,10 +33,10 @@ theorem nonempty_linearEquiv_compactSupportZeroCocycles_int (X : Type u) [Topolo
     refine Subtype.ext (funext fun x => ?_)
     change f.1 x₀ = g.1 x₀ at hfg
     have hf : f.1 x = f.1 x₀ :=
-      f.2.1.apply_eq_of_isPreconnected isPreconnected_univ (Set.mem_univ x) (Set.mem_univ x₀)
+      f.2.1.apply_eq_of_isPreconnected hpc (Set.mem_univ x) (Set.mem_univ x₀)
     have hg : g.1 x = g.1 x₀ :=
-      g.2.1.apply_eq_of_isPreconnected isPreconnected_univ (Set.mem_univ x) (Set.mem_univ x₀)
-    rw [hf, hfg, hg]
+      g.2.1.apply_eq_of_isPreconnected hpc (Set.mem_univ x) (Set.mem_univ x₀)
+    exact hf.trans (hfg.trans hg.symm)
   · intro c
     exact ⟨⟨Function.const X c, hconst c⟩, rfl⟩
 
@@ -73,11 +73,11 @@ theorem not_forall_nonempty_linearEquiv_compactSupportZeroCocycles_int_of_compac
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold.Background
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
   [IsManifold ThreeModel ∞ M]
 
 omit [IsManifold ThreeModel ∞ M] in
@@ -88,14 +88,14 @@ theorem surjective_singularHomologyMap_two_compl_singleton (x : M) :
     subsingleton_integralRelativeHomology_two_compl_singleton x
   have hzero : integralAbsoluteToRelative 2 ({x}ᶜ : Set M) = 0 :=
     LinearMap.ext fun a => hsub.allEq (integralAbsoluteToRelative 2 ({x}ᶜ : Set M) a) 0
-  rw [← LinearMap.range_eq_top]
-  rw [← LinearMap.exact_iff.mp (integralRelative_exact_absolute 2 ({x}ᶜ : Set M))]
-  rw [hzero, LinearMap.ker_zero]
+  rw [← LinearMap.range_eq_top,
+    ← LinearMap.exact_iff.mp (integralRelative_exact_absolute 2 ({x}ᶜ : Set M)),
+    hzero, LinearMap.ker_zero]
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
+omit [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
     (x : M) :
-    Function.Surjective (absoluteToRelative M ({x}ᶜ) 3) ↔
+    Function.Surjective (ThreeManifold.absoluteToRelative M ({x}ᶜ) 3) ↔
       Function.Injective
         (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) := by
   rw [absoluteToRelative_surjective_iff_integralRelativeConnecting_eq_zero x]
@@ -112,7 +112,7 @@ theorem absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_comp
 omit [IsManifold ThreeModel ∞ M] in
 theorem absoluteToRelative_surjective_iff_bijective_singularHomologyMap_two_compl_singleton
     (x : M) :
-    Function.Surjective (absoluteToRelative M ({x}ᶜ) 3) ↔
+    Function.Surjective (ThreeManifold.absoluteToRelative M ({x}ᶜ) 3) ↔
       Function.Bijective
         (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) :=
   (absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton x).trans
@@ -121,20 +121,16 @@ theorem absoluteToRelative_surjective_iff_bijective_singularHomologyMap_two_comp
 omit [IsManifold ThreeModel ∞ M] in
 theorem absoluteToRelative_bijective_iff_subsingleton_punctured_and_injective_homologyMap_two
     (x : M) :
-    Function.Bijective (absoluteToRelative M ({x}ᶜ) 3) ↔
+    Function.Bijective (ThreeManifold.absoluteToRelative M ({x}ᶜ) 3) ↔
       Subsingleton (IntegralHomology ({x}ᶜ : Set M) 3) ∧
         Function.Injective
           (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x}ᶜ : Set M))) :=
-  ⟨fun h => ⟨
-      (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-        x).mpr h.1,
-      (absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
-        x).mp h.2⟩,
-    fun h => ⟨
-      (subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-        x).mp h.1,
-      (absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
-        x).mpr h.2⟩⟩
+  have h₃ :=
+    subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative x
+  have h₂ :=
+    absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton x
+  ⟨fun h => ⟨h₃.mpr h.1, h₂.mp h.2⟩,
+    fun h => ⟨h₃.mp h.1, h₂.mpr h.2⟩⟩
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem nonempty_linearEquiv_int_of_subsingleton_punctured_of_injective_singularHomologyMap_two
@@ -142,20 +138,20 @@ theorem nonempty_linearEquiv_int_of_subsingleton_punctured_of_injective_singular
     (hinj : Function.Injective
       (integralSingularHomologyMap 2 (singularSubspaceInclusion ({x₀}ᶜ : Set M)))) :
     Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) :=
-  ⟨(LinearEquiv.ofBijective ((absoluteToRelative M ({x₀}ᶜ) 3).hom)
-      ⟨absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃,
+  ⟨(LinearEquiv.ofBijective ((ThreeManifold.absoluteToRelative M ({x₀}ᶜ) 3).hom)
+      ⟨ThreeManifold.absoluteToRelative_compl_singleton_injective_of_subsingleton x₀ h₃,
         (absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
           x₀).mpr hinj⟩).trans
-    (localIntegralHomologyEquivInt (M := M) x₀)⟩
+    (ThreeManifold.localIntegralHomologyEquivInt (M := M) x₀)⟩
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem subsingleton_integralHomology_compl_singleton_three_iff_noncompactPoincareDualityThreeZero
     [T2Space M] [ConnectedSpace M] (x₀ : M) :
     Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3) ↔
       noncompactPoincareDualityThreeZero ({x₀}ᶜ : Set M) := by
-  have hconn : ConnectedSpace ↥({x₀}ᶜ : Set M) := connectedSpace_compl_singleton (M := M) x₀
+  have hconn : ConnectedSpace ↥({x₀}ᶜ : Set M) := ThreeManifold.connectedSpace_compl_singleton (M := M) x₀
   have hnonc : NoncompactSpace ↥({x₀}ᶜ : Set M) :=
-    noncompactSpace_compl_singleton (M := M) x₀
+    ThreeManifold.noncompactSpace_compl_singleton (M := M) x₀
   exact ⟨fun h₃ => @noncompactPoincareDualityThreeZero_of_subsingleton
       ↥({x₀}ᶜ : Set M) _ h₃
       (@subsingleton_integralCompactSupportZeroCocycles ↥({x₀}ᶜ : Set M) _ hconn hnonc),
@@ -164,28 +160,28 @@ theorem subsingleton_integralHomology_compl_singleton_three_iff_noncompactPoinca
 theorem noncompactPoincareDualityThreeZero_compl_singleton_sphereThree (v : SphereThree) :
     noncompactPoincareDualityThreeZero ({v}ᶜ : Set SphereThree) :=
   @noncompactPoincareDualityThreeZero_of_subsingleton ↥({v}ᶜ : Set SphereThree) _
-    (subsingleton_integralHomology_three_compl_singleton_sphereThree v)
+    (ThreeManifold.subsingleton_integralHomology_three_compl_singleton_sphereThree v)
     (@subsingleton_integralCompactSupportZeroCocycles ↥({v}ᶜ : Set SphereThree) _
-      (connectedSpace_compl_singleton (M := SphereThree) v)
-      (noncompactSpace_compl_singleton (M := SphereThree) v))
+      (ThreeManifold.connectedSpace_compl_singleton (M := SphereThree) v)
+      (ThreeManifold.noncompactSpace_compl_singleton (M := SphereThree) v))
 
 theorem injective_singularHomologyMap_two_compl_singleton_sphereThree (v : SphereThree) :
     Function.Injective
       (integralSingularHomologyMap 2 (singularSubspaceInclusion ({v}ᶜ : Set SphereThree))) :=
-  fun a b _ => (subsingleton_integralHomology_two_compl_singleton_sphereThree v).allEq a b
+  fun a b _ => (ThreeManifold.subsingleton_integralHomology_two_compl_singleton_sphereThree v).allEq a b
 
 theorem not_injective_singularHomologyMap_two_compl_origin_threeSpace :
     ¬ Function.Injective
-      (integralSingularHomologyMap 2 (singularSubspaceInclusion ({0}ᶜ : Set ThreeSpace))) :=
+      (integralSingularHomologyMap 2 (singularSubspaceInclusion ({0}ᶜ : Set DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace))) :=
   fun hinj => not_surjective_absoluteToRelative_threeSpace_compl_origin
     ((absoluteToRelative_surjective_iff_injective_singularHomologyMap_two_compl_singleton
-      (M := ThreeSpace) 0).mpr hinj)
+      (M := DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) 0).mpr hinj)
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem closedThreeManifoldPuncturedVanishing_iff_noncompactPoincareDuality
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [Subsingleton (integralSingularCohomology 1 M)] (x₀ : M) :
-    ClosedThreeManifoldPuncturedVanishing M x₀ ↔
+    ThreeManifold.ClosedThreeManifoldPuncturedVanishing M x₀ ↔
       noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M) ∧
         noncompactPoincareDualityThreeZero ({x₀}ᶜ : Set M) := by
   have h₂ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 2) ↔
@@ -214,18 +210,18 @@ theorem
 
 theorem exists_unique_fundamentalClass_of_punctured_noncompactPoincareDuality
     (o : TangentOrientationSection M) [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [SimplyConnectedSpace M] (htransport : localClassTransport o) (x₀ : M)
+    [SimplyConnectedSpace M] (htransport : ThreeManifold.localClassTransport o) (x₀ : M)
     (hpd₂ : noncompactPoincareDualityTwoOne ({x₀}ᶜ : Set M))
     (hpd₃ : noncompactPoincareDualityThreeZero ({x₀}ᶜ : Set M)) :
     ∃! z : IntegralHomology M 3, ∀ x : M,
-      absoluteToRelative M ({x}ᶜ) 3 z = localOrientationClass o x := by
+      ThreeManifold.absoluteToRelative M ({x}ᶜ) 3 z = ThreeManifold.localOrientationClass o x := by
   have h₁ : Subsingleton (integralSingularCohomology 1 M) :=
     integralSingularCohomology_one_subsingleton (X := M)
-  exact exists_unique_fundamentalClass_of_puncturedVanishing_through_connecting
+  exact ThreeManifold.exists_unique_fundamentalClass_of_puncturedVanishing_through_connecting
     ((closedThreeManifoldPuncturedVanishing_iff_noncompactPoincareDuality x₀).mpr
       ⟨hpd₂, hpd₃⟩) htransport
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology
 
 open Lean in
 run_cmd do
@@ -250,7 +246,7 @@ run_cmd do
       "nonempty_linearEquiv_int_of_noncompactPoincareDualityThreeZero_of_injective_homologyMap",
       "exists_unique_fundamentalClass_of_punctured_noncompactPoincareDuality"]
   for p in [(`DifferentialGeometry.Topology, topologyDecls),
-      (`DifferentialGeometry.PDE.RicciFlow.Surgery.Topology, surgeryDecls)] do
+      (`DifferentialGeometry.Topology, surgeryDecls)] do
     for s in p.2 do
       let n := p.1.str s
       let axs ← Lean.collectAxioms n

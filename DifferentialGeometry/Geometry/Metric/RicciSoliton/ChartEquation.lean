@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartRegularity
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.LinearAlgebra.Basis.Bilinear
+module
 
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.LinearAlgebra.Basis.Bilinear
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartRegularity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
+
+public section
 
 noncomputable section
 
@@ -12,7 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
 open Curvature Connection Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 universe u uE uH
 
@@ -27,7 +30,7 @@ theorem gradientRicciSoliton_of_chart_second_derivative
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (sigma : ℝ)
     (hcoord : ∀ x : M, ∀ i j : Fin (Module.finrank ℝ E),
       fderiv ℝ (fderiv ℝ (scalarOnE (I := I) x f)) (extChartAt I x x)
-          (chartModelBasis E i) (chartModelBasis E j) =
+          (Analysis.Multilinear.Coordinates.chartModelBasis E i) (Analysis.Multilinear.Coordinates.chartModelBasis E j) =
         (sigma / 2) * g.inner x
             (centeredChartTangentBasis (I := I) x i)
             (centeredChartTangentBasis (I := I) x j) -
@@ -35,9 +38,9 @@ theorem gradientRicciSoliton_of_chart_second_derivative
             (centeredChartTangentBasis (I := I) x i)
             (centeredChartTangentBasis (I := I) x j) +
           ∑ k : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g x i j k (extChartAt I x x) *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) *
               fderiv ℝ (scalarOnE (I := I) x f) (extChartAt I x x)
-                (chartModelBasis E k)) :
+                (Analysis.Multilinear.Coordinates.chartModelBasis E k)) :
     gradientRicciSoliton (I := I) g f sigma := by
   intro x v w
   have hu : ContDiffAt ℝ ∞ (scalarOnE (I := I) x f) (extChartAt I x x) :=
@@ -49,8 +52,8 @@ theorem gradientRicciSoliton_of_chart_second_derivative
   have hsecond (i j : Fin (Module.finrank ℝ E)) :
       chartIteratedPartialDeriv (I := I) x f i j (extChartAt I x x) =
         fderiv ℝ (fderiv ℝ (scalarOnE (I := I) x f)) (extChartAt I x x)
-          (chartModelBasis E i) (chartModelBasis E j) := by
-    unfold chartIteratedPartialDeriv partialDeriv
+          (Analysis.Multilinear.Coordinates.chartModelBasis E i) (Analysis.Multilinear.Coordinates.chartModelBasis E j) := by
+    unfold chartIteratedPartialDeriv Analysis.Multilinear.Coordinates.partialDeriv
     rw [fderiv_clm_apply hdu (differentiableAt_const _)]
     simp [ContinuousLinearMap.flip_apply]
   let B : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
@@ -70,7 +73,7 @@ theorem gradientRicciSoliton_of_chart_second_derivative
         (centeredChartTangentBasis (I := I) x i)
         (centeredChartTangentBasis (I := I) x j)
     rw [hessFun_basis_apply, chartHessianTensor_def, hsecond, hcoord]
-    unfold partialDeriv
+    unfold Analysis.Multilinear.Coordinates.partialDeriv
     ring
   have hvw := congrArg
     (fun q : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ => q v w) hbilin
@@ -83,7 +86,7 @@ theorem exists_gradientRicciSoliton_of_local_chart_second_derivative
       ContDiffOn ℝ ∞ (scalarOnE (I := I) x f) V)
     (hcoord : ∀ x : M, ∀ i j : Fin (Module.finrank ℝ E),
       fderiv ℝ (fderiv ℝ (scalarOnE (I := I) x f)) (extChartAt I x x)
-          (chartModelBasis E i) (chartModelBasis E j) =
+          (Analysis.Multilinear.Coordinates.chartModelBasis E i) (Analysis.Multilinear.Coordinates.chartModelBasis E j) =
         (sigma / 2) * g.inner x
             (centeredChartTangentBasis (I := I) x i)
             (centeredChartTangentBasis (I := I) x j) -
@@ -91,9 +94,9 @@ theorem exists_gradientRicciSoliton_of_local_chart_second_derivative
             (centeredChartTangentBasis (I := I) x i)
             (centeredChartTangentBasis (I := I) x j) +
           ∑ k : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g x i j k (extChartAt I x x) *
+            ChartBridge.Christoffel.chartChristoffel (I := I) g x i j k (extChartAt I x x) *
               fderiv ℝ (scalarOnE (I := I) x f) (extChartAt I x x)
-                (chartModelBasis E k)) :
+                (Analysis.Multilinear.Coordinates.chartModelBasis E k)) :
     ∃ hf : ContMDiff I 𝓘(ℝ) ∞ f,
       gradientRicciSoliton (I := I) g ⟨f, hf⟩ sigma := by
   have hf : ContMDiff I 𝓘(ℝ) ∞ f := by
@@ -111,11 +114,11 @@ theorem exists_gradientRicciSoliton_of_local_chart_equation
       DifferentiableOn ℝ (fderiv ℝ (scalarOnE (I := I) α f)) U ∧
       ∀ y ∈ U, ∀ i j : Fin (Module.finrank ℝ E),
         fderiv ℝ (fderiv ℝ (scalarOnE (I := I) α f)) y
-            (chartModelBasis E i) (chartModelBasis E j) =
-          (sigma / 2) * chartGramOnE g α i j y - chartRicciTensor g α i j y +
+            (Analysis.Multilinear.Coordinates.chartModelBasis E i) (Analysis.Multilinear.Coordinates.chartModelBasis E j) =
+          (sigma / 2) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g α i j y - chartRicciTensor g α i j y +
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel g α i j k y *
-                fderiv ℝ (scalarOnE (I := I) α f) y (chartModelBasis E k)) :
+              ChartBridge.Christoffel.chartChristoffel g α i j k y *
+                fderiv ℝ (scalarOnE (I := I) α f) y (Analysis.Multilinear.Coordinates.chartModelBasis E k)) :
     ∃ hf : ContMDiff I 𝓘(ℝ) ∞ f,
       gradientRicciSoliton (I := I) g ⟨f, hf⟩ sigma := by
   have hlocalSmooth : ∀ α : M, ∃ U : Set E,
@@ -139,10 +142,10 @@ theorem exists_gradientRicciSoliton_of_local_chart_equation
         chartRicciTensor g x i j (extChartAt I x x) := by
     simpa only [chartBasisVecFiber_self] using
       (ricciTensor_chartBasisVec_alpha_eq g x i j hgood)
-  have hgram : chartGramOnE g x i j (extChartAt I x x) =
+  have hgram : DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g x i j (extChartAt I x x) =
       g.inner x (centeredChartTangentBasis (I := I) x i)
         (centeredChartTangentBasis (I := I) x j) := by
-    rw [chartGramOnE_def, extChartAt_to_inv, chartGramMatrix_apply,
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, extChartAt_to_inv, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
       chartBasisVecFiber_self, chartBasisVecFiber_self]
   have h := heq (extChartAt I x x) hcenter i j
   rw [hgram, ← hric] at h

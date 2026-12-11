@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Diffeomorph.Perturbation
-import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
+public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
+
+public section
 
 open Set
 open scoped ContDiff Manifold NNReal Topology
@@ -22,7 +26,7 @@ theorem exists_isotopy_translation_of_isBounded {E : Type*}
       (∀ t : ℝ, ∀ x ∈ K, H t x = x + Real.smoothTransition t • v) ∧
       ∃ J : Set E, IsCompact J ∧ ∀ t : ℝ,
         Set.EqOn (H t) id Jᶜ ∧ Set.EqOn (H t).symm id Jᶜ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let b : ContDiffBump (0 : E) := ⟨1, 2, by norm_num, by norm_num⟩
   obtain ⟨B, hB⟩ := ContDiff.lipschitzWith_of_hasCompactSupport b.hasCompactSupport
     b.contDiff (show (∞ : ℕ∞ω) ≠ 0 by simp)
@@ -52,7 +56,7 @@ theorem exists_isotopy_translation_of_isBounded {E : Type*}
       ‖b (R⁻¹ • x) - b (R⁻¹ • y)‖ * ‖v‖ ≤
           ((B : ℝ) * (‖R⁻¹‖ * ‖x - y‖)) * ‖v‖ :=
         mul_le_mul_of_nonneg_right hbxy (norm_nonneg _)
-      _ = (C : ℝ) * dist x y := by simp only [C, NNReal.coe_mul, coe_nnnorm, dist_eq_norm]; ring
+      _ = (C : ℝ) * dist x y := by simp only [C, NNReal.coe_mul, coe_nnNorm, dist_eq_norm]; ring
   have hs : HasCompactSupport f :=
     (b.hasCompactSupport.comp_smul (inv_ne_zero hR.ne')).smul_right
   have heq : ∀ x ∈ K, f x = v := by

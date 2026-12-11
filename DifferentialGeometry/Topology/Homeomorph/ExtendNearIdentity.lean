@@ -1,14 +1,9 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.Homeomorph.Defs
-/-!
-# Extending near-identity homeomorphisms by the identity
+module
 
-A self-homeomorphism `g` of a subset `V` of a metric space that moves every point `x` by less than
-`infDist x Vᶜ` extends by the identity off `V` to a continuous self-map of the whole space
-(`exists_homeomorph_extend_of_dist_lt_infDist`). If `g` moves `x` by less than half of
-`infDist x Vᶜ`, then `g⁻¹` satisfies the previous bound, so both extensions are continuous and
-together form a homeomorphism of the space (`exists_homeomorph_extend_of_dist_lt`).
--/
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Homeomorph.Defs
+
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +13,7 @@ universe u
 
 open Set Metric
 
-theorem exists_homeomorph_extend_of_dist_lt_infDist {X : Type u} [MetricSpace X] {V : Set X}
+private theorem exists_homeomorph_extend_of_dist_lt_infDist {X : Type u} [MetricSpace X] {V : Set X}
     (g : V ≃ₜ V) (hg : ∀ x : V, dist (g x : X) x < Metric.infDist (x : X) Vᶜ) :
     ∃ G : X → X, Continuous G ∧ (∀ x : V, G x = g x) ∧ Set.EqOn G id Vᶜ := by
   classical

@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+public section
 
 section
 
@@ -8,7 +12,7 @@ noncomputable section
 
 open Set Metric
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.LoopSpace
 
 theorem exists_circle_parameter_eq_of_mem_sphere {R : ℝ} (hR : 0 < R) {z : ℂ}
     (hz : z ∈ sphere (0 : ℂ) R) :
@@ -26,7 +30,7 @@ theorem exists_circle_parameter_eq_of_mem_sphere {R : ℝ} (hR : 0 < R) {z : ℂ
       ring
     rwa [heq]
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.LoopSpace
 
 end
 

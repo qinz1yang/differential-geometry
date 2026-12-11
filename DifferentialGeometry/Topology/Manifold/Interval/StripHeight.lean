@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Topology.Manifold.Interval.Tangent
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,6 @@ variable {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace B] [ChartedSpace H B]
   {J : ModelWithCorners ℝ E H}
   {a b : ℝ} [Fact (a < b)] (S : TopologicalSpace.Opens (B × Icc a b))
-
 
 theorem mfderiv_stripHeight (q : S) (v : TangentSpace (J.prod (𝓡∂ 1)) q) :
     mfderiv (J.prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) (fun p : S => p.val.2.val) q v =
@@ -25,7 +28,6 @@ theorem mfderiv_stripHeight (q : S) (v : TangentSpace (J.prod (𝓡∂ 1)) q) :
   rw [DifferentialGeometry.mfderiv_subtype_val, mfderiv_snd] at hp
   rw [hp] at hh
   exact congrArg (fun A => A v) hh
-
 
 theorem mfderiv_stripHeight_ne_zero (q : S) :
     mfderiv (J.prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) (fun p : S => p.val.2.val) q ≠ 0 := by

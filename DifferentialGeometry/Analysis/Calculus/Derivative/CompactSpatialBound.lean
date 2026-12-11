@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
-import Mathlib.Topology.Compactness.Compact
+module
 
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 
-noncomputable section
+public section
+
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 
@@ -71,7 +74,7 @@ theorem exists_norm_fderiv_comp_inl_le_of_edist_bound
   refine ⟨∑ z ∈ s, (L z : ℝ), Finset.sum_nonneg (fun z _ => (L z).coe_nonneg), ?_⟩
   intro i x hx t ht
   obtain ⟨z, hz, hxz⟩ := mem_iUnion₂.mp (hs hx)
-  exact (norm_fderiv_comp_inl_le_of_lipschitzOn
+  exact (Integration.Lp.norm_fderiv_comp_inl_le_of_lipschitzOn
     (fun z : E × F => f i (ψ z.1, z.2)) (x, t)
     ((hVopen z).mem_nhds hxz) (hLV z i t ht)).trans
       (Finset.single_le_sum (fun z _ => (L z).coe_nonneg) hz)

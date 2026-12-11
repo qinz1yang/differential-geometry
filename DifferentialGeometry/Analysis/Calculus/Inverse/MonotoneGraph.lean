@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.Order.IntermediateValue
+
+public section
 
 open Set Filter
 open scoped ContDiff Topology
@@ -81,7 +85,6 @@ theorem exists_contDiffOn_implicit_graph_of_deriv_neg
     · rw [← (hspec x hx).2]
       exact (hanti x hx).lt_iff_gt hg ht
 
-
 theorem exists_isOpen_contDiffOn_implicit_graph_of_injOn
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {n : ℕ∞ω} (hn : n ≠ 0) {W : Set (E × ℝ)} (hW : IsOpen W)
@@ -140,6 +143,5 @@ theorem exists_isOpen_contDiffOn_implicit_graph_of_injOn
       have h := hspec p.1 hp
       change p ∈ W ∧ F p = 0
       simpa only [← heq, Prod.mk.eta] using h
-
 
 end DifferentialGeometry.Analysis

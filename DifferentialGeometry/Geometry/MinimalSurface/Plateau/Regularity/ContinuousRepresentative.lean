@@ -1,13 +1,15 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
+public import DifferentialGeometry.Topology.MetricSpace.HolderContinuity
+
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -107,7 +109,6 @@ end
 noncomputable section
 open Manifold Set Filter MeasureTheory
 open DifferentialGeometry.Topology
-open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
@@ -169,9 +170,9 @@ theorem exists_continuous_weak_representative_of_disk_energy_minimizing_sequence
     have hx' : ‖x‖ < 1 := by simpa only [Metric.mem_ball, dist_zero_right] using hx
     obtain ⟨a, C, f, ha, hC, hball, hfw, hholder⟩ := hlocal x hx'
     have hhalf : Metric.ball x (a / 2) ⊆ Metric.ball x a :=
-      Metric.ball_subset_ball (by linarith)
+      _root_.Metric.ball_subset_ball (by linarith)
     exact ⟨Metric.ball x (a / 2), f, Metric.isOpen_ball, Metric.mem_ball_self (by positivity),
-      hhalf.trans hball, continuousOn_of_norm_sub_le_rpow hC hα hholder,
+      hhalf.trans hball, DifferentialGeometry.Topology.MetricSpace.continuousOn_of_norm_sub_le_rpow hC hα hholder,
       ae_restrict_of_ae_restrict_of_subset hhalf hfw⟩
   obtain ⟨v, hvc, hvw⟩ := exists_continuousOn_ae_eq_of_locally_continuousOn_ae_eq volume hloc
   have hK : IsCompact (range Φ) := isCompact_range hΦ.continuous
@@ -189,11 +190,11 @@ theorem exists_continuous_weak_representative_of_disk_energy_minimizing_sequence
   intro x₀ hx₀
   obtain ⟨a, C, f, ha, hC, hball, hfw, hholder⟩ := hlocal x₀ hx₀
   have hhalf : Metric.ball x₀ (a / 2) ⊆ Metric.ball x₀ a :=
-    Metric.ball_subset_ball (by linarith)
+    _root_.Metric.ball_subset_ball (by linarith)
   have hsub : Metric.ball x₀ (a / 2) ⊆ Metric.ball (0 : V) 1 := hhalf.trans hball
   have hvc' : ContinuousOn v (Metric.ball x₀ (a / 2)) := hvc.mono hsub
   have hfc : ContinuousOn f (Metric.ball x₀ (a / 2)) :=
-    continuousOn_of_norm_sub_le_rpow hC hα hholder
+    DifferentialGeometry.Topology.MetricSpace.continuousOn_of_norm_sub_le_rpow hC hα hholder
   have hvwa : v =ᵐ[volume.restrict (Metric.ball x₀ (a / 2))] w :=
     ae_restrict_of_ae_restrict_of_subset hsub hvw
   have hfwa : f =ᵐ[volume.restrict (Metric.ball x₀ (a / 2))] w :=

@@ -1,35 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
+module
 
-/-!
-# The fibre phase of a closed triangle block with abstract local gauges
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 
-Lane B3c (design `docs/geometrization/handoffs/20261004-design-b3c-hyperbolic-rows.md`, §3–4, with
-review 33 §4.1 and §5.4: the phase algebra is reused, but curvature-free, with the local gauges
-as data). A `HypPhase` collects the twists `kⱼ`, a nonzero signed fibre step `ℓ` and two local
-gauges `ψ₁ ψ₂ : ℂ → ℝ`; its phase is B3's phase with connection curvature `0` (`base`) plus the
-blended gauge term `(2π/ℓ)(χ₁(u) ψ₁ z + χ₂(u) ψ₂ z)`. The wall rules become
-`theta_wallOne` (if `ψ₁ z' = -ψ₁ z`), `theta_wallZero` (if `ψ₂ z' = -ψ₂ z`) and `theta_wallTwo`:
-on the wall-2 region (`χ = 0`, `η = 1`) the sum of the phases at `z` and `z'` is
-`2πk₁ + (2π/ℓ)(ψ₂ z + ψ₂ z') + (2π/ℓ) step(u) E`, `E = (ψ₁ - ψ₂)(z) + (ψ₁ - ψ₂)(z') - ℓ e`
-(`theta_wallTwo_error`, the error formula of review 33 §5.4), which is `2πk₁ + (2π/ℓ)(ψ₂ z + ψ₂ z')`
-exactly when the real period identity `E = 0` holds (`theta_wallTwo`). Near the vertices the
-gauge of the vertex enters with weight one (`theta_vertexOne`, `theta_vertexTwo`), at the outer
-cone not at all (`theta_outer`), and the phase is smooth where the gauges are (`contDiffAt_theta`).
-For `ψ₁ = ψ₂ = 0` this is the `H² × ℝ` phase; for `SL₂~` the gauges are the recentring gauges.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Complex GC.Geometry
+open Complex DifferentialGeometry.Geometry
 open scoped ComplexConjugate ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace ClosedTriangle
 
-namespace Hyp
+
+
 
 open PhaseData
 
@@ -49,7 +35,7 @@ def base : PhaseData := ⟨H.k₁, H.k₂, H.k₃, 0, H.ℓ, 0, 0⟩
 
 def e : ℝ := -(H.k₁ + H.k₂ + H.k₃)
 
-def gauge (z u : ℂ) : ℝ := chiOne u * H.ψ₁ z + chiTwo u * H.ψ₂ z
+protected def gauge (z u : ℂ) : ℝ := chiOne u * H.ψ₁ z + chiTwo u * H.ψ₂ z
 
 def theta (z u : ℂ) : ℝ := H.base.theta z u + 2 * Real.pi / H.ℓ * H.gauge z u
 
@@ -63,7 +49,7 @@ theorem theta_wallOne {z z' u : ℂ} (h : 3 / 2 < u.re) (hψ : H.ψ₁ z' = -H.�
   have hb := H.base.theta_wallOne (z := z) (z' := z') h (by rw [base_psi, base_psi, neg_zero])
   have hs : step u = 1 := step_eq_one (by linarith)
   have h2 : chiTwo u = 0 := by simp [chiTwo, hs]
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [chiOne_conj, chiTwo_conj, h2, hψ]
   rw [base_e] at hb
   linear_combination hb
@@ -73,7 +59,7 @@ theorem theta_wallZero {z z' u : ℂ} (h : u.re < -(3 / 2)) (hψ : H.ψ₂ z' = 
   have hb := H.base.theta_wallZero (z := z) (z' := z') h (by rw [base_psi, base_psi, neg_zero])
   have hs : step u = 0 := step_eq_zero (by linarith)
   have h1 : chiOne u = 0 := by simp [chiOne, hs]
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [chiOne_conj, chiTwo_conj, h1, hψ]
   rw [show H.base.k₁ = H.k₁ from rfl, show H.base.k₂ = H.k₂ from rfl] at hb
   linear_combination hb
@@ -89,7 +75,7 @@ theorem theta_wallTwo_error {z z' u : ℂ} (h1 : -(3 / 2) < u.re) (h2 : u.re < 3
   have hl : lam u = -Real.pi * step u := by simp [lam, hc]
   have hc1 : chiOne u = step u := by simp [chiOne, he]
   have hc2 : chiTwo u = 1 - step u := by simp [chiTwo, he]
-  unfold theta gauge PhaseData.theta
+  unfold theta HypPhase.gauge PhaseData.theta
   rw [chi_conj, chiOne_conj, chiTwo_conj, lam_conj, hc, hl, hc1, hc2,
     phaseArg_conj_of_gt (show u.re < ((3 / 2 : ℝ) : ℝ) by linarith),
     phaseArg_conj_of_lt (show (-(3 / 2) : ℝ) < u.re by linarith)]
@@ -153,7 +139,7 @@ theorem theta_vertexOne {z u w : ℂ} {p : ℕ} (hu : u = 3 / 2 + w ^ p / 2) (hw
       H.k₂ * phaseArg (-(3 / 2)) u - Real.pi * H.e := by
   have hb := H.base.theta_vertexOne (z := z) hu hw hwn h1 h2
   obtain ⟨c1, c2⟩ := chi_vertexOne hu hwn
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [hb, c1, c2, base_psi, base_e]
   simp only [base]
   ring
@@ -164,7 +150,7 @@ theorem theta_vertexTwo {z u w : ℂ} {p : ℕ} (hu : u = -(3 / 2) + w ^ p / 2) 
       H.k₁ * phaseArg (3 / 2) u := by
   have hb := H.base.theta_vertexTwo (z := z) hu hw hwn h1 h2
   obtain ⟨c1, c2⟩ := chi_vertexTwo hu hwn
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [hb, c1, c2, base_psi]
   simp only [base]
   ring
@@ -174,7 +160,7 @@ theorem theta_outer {z u : ℂ} (h : 9 ≤ normSq u) :
   have hb := H.base.theta_outer (z := z) h
   have he : PhaseData.eta u = 0 := eta_eq_zero (by linarith)
   rw [show H.base.k₃ = H.k₃ from rfl, base_e] at hb
-  unfold theta gauge
+  unfold theta HypPhase.gauge
   rw [hb]
   simp [chiOne, chiTwo, he]
 
@@ -191,7 +177,7 @@ theorem contDiffAt_theta {z₀ u₀ : ℂ} (h1 : u₀ ∈ phaseDomain (3 / 2))
       H.base.theta x.1 x.2 + 2 * Real.pi / H.ℓ * (PhaseData.eta x.2 * step x.2 * H.ψ₁ x.1 +
         PhaseData.eta x.2 * (1 - step x.2) * H.ψ₂ x.1) := by
     funext x
-    simp only [theta, gauge, chiOne, chiTwo]
+    simp only [theta, HypPhase.gauge, chiOne, chiTwo]
   rw [key]
   have hs' : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => step x.2) (z₀, u₀) := hs
   have he' : ContDiffAt ℝ ∞ (fun x : ℂ × ℂ => PhaseData.eta x.2) (z₀, u₀) := he
@@ -200,8 +186,8 @@ theorem contDiffAt_theta {z₀ u₀ : ℂ} (h1 : u₀ ∈ phaseDomain (3 / 2))
 
 end HypPhase
 
-end Hyp
 
-end ClosedTriangle
 
-end GC.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingSmooth
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -61,11 +64,11 @@ theorem commHomeomorph_interiorRight [T2Space N]
   rw [interiorLeft, Function.comp_apply]
   rfl
 
-private theorem collarNeg_mem (t : collarInterval) : (-(t : ℝ)) ∈ collarInterval := by
+theorem collarNeg_mem (t : collarInterval) : (-(t : ℝ)) ∈ collarInterval := by
   change (-(t : ℝ)) ∈ Set.Ioo (-(1 / 2 : ℝ)) (1 / 2)
   exact ⟨by linarith [t.2.1, t.2.2], by linarith [t.2.1, t.2.2]⟩
 
-private theorem contMDiff_collarNeg : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
+theorem contMDiff_collarNeg : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
     (fun t : collarInterval => (⟨-(t : ℝ), collarNeg_mem t⟩ : collarInterval)) := by
   have h : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : collarInterval => -(t : ℝ)) := by
     intro t
@@ -73,7 +76,7 @@ private theorem contMDiff_collarNeg : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) �
       (f := fun s : ℝ => -s)).mpr (contMDiff_neg 𝓘(ℝ, ℝ) ∞).contMDiffAt
   exact (ContMDiff.subtypeVal_comp_iff collarInterval _).mp h
 
-private def collarNeg :
+def collarNeg :
     Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) collarInterval collarInterval ∞ where
   toEquiv :=
     { toFun := fun t => ⟨-(t : ℝ), collarNeg_mem t⟩
@@ -102,7 +105,7 @@ private theorem collarMap_zero (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (�
       (by rw [collarZero_val]; norm_num) (by norm_num)).trans
     (BallChart.radialMap_one c z (by norm_num))
 
-private def collarReflect : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ))
+def collarReflect : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ))
     ((𝓡 2).prod 𝓘(ℝ, ℝ)) CollarDomain CollarDomain ∞ :=
   boundaryAttachment.1.prodCongr collarNeg
 
@@ -350,14 +353,14 @@ theorem nonempty_diffeomorph_connectedSum_comm (M : ConnectedClosedOrientedManif
   ⟨connectedSumCommDiffeomorph M N⟩
 
 theorem nonempty_diffeomorph_connectedSum_sphere_left
-    (X : ConnectedClosedOrientedManifold.{u} 3) (P : SphereUnitFilling.S3)
+    (X : ConnectedClosedOrientedManifold.{u} 3) (P : ThreeManifold.ConnectedSum.SphereUnitFilling.S3)
     (h : ∃ d : OrientedBallChart standardThreeSphereLift.{u}.toClosedOrientedManifold,
       ∀ u : csE3, ULift.down (d.toBallChart.chart u)
-        = (SphereUnitFilling.sphereBallChart P).chart u) :
+        = (ThreeManifold.ConnectedSum.SphereUnitFilling.sphereBallChart P).chart u) :
     Nonempty ((connectedSum standardThreeSphereLift.{u} X).toClosedOrientedManifold.Carrier
       ≃ₘ⟮𝓡 3, 𝓡 3⟯ X.toClosedOrientedManifold.Carrier) := by
   obtain ⟨e₁⟩ := nonempty_diffeomorph_connectedSum_comm standardThreeSphereLift.{u} X
-  obtain ⟨e₂⟩ := ConnectedSumUnit.nonempty_diffeomorph_connectedSum_sphere_right X P h
+  obtain ⟨e₂⟩ := ThreeManifold.ConnectedSum.nonempty_diffeomorph_connectedSum_sphere_right X P h
   exact ⟨e₁.trans e₂⟩
 
 end DifferentialGeometry.Topology

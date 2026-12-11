@@ -1,19 +1,172 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
-import Mathlib.Topology.Order.Monotone
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventReducedDensity
-import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+module
+
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
+public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+section EventReducedDensity
+
+noncomputable section
+open Set MeasureTheory
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Perelman
+open scoped ENNReal
+
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
+  (G : Q.IncomingSlab s b)
+
+local instance instMeasurableSpaceEventReducedDensity : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance : BorelSpace P.Carrier := ⟨rfl⟩
+
+def eventRegularizedC1Density (T d v : ℝ) (p : Q.Carrier) (q : P.Carrier) : ℝ≥0∞ :=
+  ⨆ A ∈ E.eventRegularizedC1ActionValues G T d v p q,
+    ENNReal.ofReal (Real.exp (-A / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+      (3 / 2 : ℝ) * Real.log (4 * Real.pi)))
+
+theorem eventRegularizedC1Density_eq_zero_of_no_competitor
+    (T d v : ℝ) (p : Q.Carrier) (q : P.Carrier)
+    (h : E.eventRegularizedC1ActionValues G T d v p q = ∅) :
+    E.eventRegularizedC1Density G T d v p q = 0 := by
+  simp [eventRegularizedC1Density, h]
+
+theorem le_eventRegularizedC1Density_of_action_le
+    (T d : ℝ) {v L A : ℝ} (hv : 0 < v) (p : Q.Carrier) (q : P.Carrier)
+    (hA : A ∈ E.eventRegularizedC1ActionValues G T d v p q) (hAL : A ≤ L) :
+    ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+      (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤ E.eventRegularizedC1Density G T d v p q := by
+  apply le_trans _ (le_iSup_of_le A (le_iSup_of_le hA le_rfl))
+  apply ENNReal.ofReal_le_ofReal
+  apply Real.exp_le_exp.mpr
+  have hh := div_le_div_of_nonneg_right (neg_le_neg hAL) (by positivity : 0 ≤ 2 * v)
+  linarith
+
+theorem eventRegularizedC1Density_eq_of_minimum
+    (T d : ℝ) {v A : ℝ} (hv : 0 < v) (p : Q.Carrier) (q : P.Carrier)
+    (hA : A ∈ E.eventRegularizedC1ActionValues G T d v p q)
+    (hmin : ∀ L ∈ E.eventRegularizedC1ActionValues G T d v p q, A ≤ L) :
+    E.eventRegularizedC1Density G T d v p q =
+      ENNReal.ofReal (Real.exp (-A / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+        (3 / 2 : ℝ) * Real.log (4 * Real.pi))) := by
+  apply le_antisymm
+  · apply iSup_le
+    intro L
+    apply iSup_le
+    intro hL
+    apply ENNReal.ofReal_le_ofReal
+    apply Real.exp_le_exp.mpr
+    have hh := div_le_div_of_nonneg_right (neg_le_neg (hmin L hL)) (by positivity : 0 ≤ 2 * v)
+    linarith
+  · exact E.le_eventRegularizedC1Density_of_action_le G T d hv p q hA le_rfl
+
+theorem volume_mul_exp_le_lintegral_eventRegularizedC1Density
+    (T d : ℝ) {v L : ℝ} (hv : 0 < v) (p : Q.Carrier) {U : Set P.Carrier}
+    (hU : MeasurableSet U)
+    (haccess : ∀ q ∈ U, ∃ A ∈ E.eventRegularizedC1ActionValues G T d v p q, A ≤ L) :
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) U *
+      ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+        (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤
+      ∫⁻ q in U, E.eventRegularizedC1Density G T d v p q
+        ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) := by
+  let μ := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2))
+  let c := ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+    (3 / 2 : ℝ) * Real.log (4 * Real.pi)))
+  have hh : (∫⁻ _q in U, c ∂μ) ≤ ∫⁻ q in U, E.eventRegularizedC1Density G T d v p q ∂μ := by
+    apply lintegral_mono_ae
+    filter_upwards [ae_restrict_mem hU] with q hq
+    obtain ⟨A, hA, hAL⟩ := haccess q hq
+    exact E.le_eventRegularizedC1Density_of_action_le G T d hv p q hA hAL
+  simpa only [lintegral_const, Measure.restrict_apply_univ, mul_comm, μ, c] using hh
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+
+end
+
+noncomputable section
+open Set Manifold TopologicalSpace MeasureTheory
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Perelman
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
+  (G : Q.IncomingSlab s b)
+  {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+  (f : X → P.Carrier) (g : X → Q.Carrier)
+  (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f)
+  (hg : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ g)
+  (hcross : ∀ z : X, E.RegularCrossing (f z) (g z))
+
+private local instance : MeasurableSpace P.Carrier := borel P.Carrier
+private local instance : BorelSpace P.Carrier := ⟨rfl⟩
+
+include hcross in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem exists_open_pos_eventRegularizedC1Density_mass_of_survivor_seed
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X))
+    (hS : IsSolutionOn S D) (T : ℝ) {d v L : ℝ} (hd : 0 < d) (hdv : d < v)
+    (hclock : T - d ^ 2 = s)
+    (hcarrier : ∀ r ∈ Icc 0 v, T - r ^ 2 ∈ D.carrier)
+    (htimePlus : ∀ r ∈ Icc 0 d, T - r ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen s b G.lt).carrier)
+    (htimeMinus : ∀ r ∈ Ioc d v, T - r ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s E.incoming.lt).carrier)
+    (hbefore : ∀ r ∈ Ioo d v, S.metric (T - r ^ 2) =
+      localPullMetric (E.incoming.flow.metric (T - r ^ 2)) f hf)
+    (hafter : ∀ r ∈ Ioo 0 d, S.metric (T - r ^ 2) =
+      localPullMetric (G.flow.metric (T - r ^ 2)) g hg)
+    (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η)
+    (hseed : lRegularizedAction S T η 0 v < L) :
+    ∃ U : Set P.Carrier, IsOpen U ∧ f (η v) ∈ U ∧ U ⊆ range f ∧
+      0 < riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) U ∧
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) U *
+        ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+          (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤
+        ∫⁻ q in U, E.eventRegularizedC1Density G T d v (g (η 0)) q
+          ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (E.incoming.flow.metric (T - v ^ 2)) := by
+  obtain ⟨V, hV, hηV, α, hα, hstart, hend, _, hact⟩ :=
+    exists_open_endpoint_family_of_lRegularizedAction_lt S hS T (hd.trans hdv) hcarrier η hη hseed
+  have hopen : IsOpen (f '' V) := hf.isOpenMap V hV
+  refine ⟨f '' V, hopen, ⟨η v, hηV, rfl⟩, image_subset_range _ _, ?_, ?_⟩
+  · let _ : (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier
+        (E.incoming.flow.metric (T - v ^ 2))).IsOpenPosMeasure :=
+      riemannianVolumeMeasure_isOpenPosMeasure _
+    exact hopen.measure_pos _ ⟨_, ⟨η v, hηV, rfl⟩⟩
+  · apply E.volume_mul_exp_le_lintegral_eventRegularizedC1Density G T d (hd.trans hdv)
+      (g (η 0)) hopen.measurableSet
+    rintro y ⟨z, hz, rfl⟩
+    refine ⟨lRegularizedAction S T (α z) 0 v, ?_, (hact z hz).le⟩
+    have hmem := E.action_mem_eventRegularizedC1ActionValues_of_survivor_curve G f g hf hg hcross
+      S hS T hd hdv hclock hcarrier htimePlus htimeMinus
+      hbefore hafter (α z) (hα z hz)
+    simpa only [hstart z hz, hend z hz] using hmem
+
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+
+end
+end EventReducedDensity
 
 noncomputable section
 
 open Set MeasureTheory
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -65,7 +218,7 @@ theorem regularizedC1Density_eq_of_minimum
     linarith
   · exact H.le_regularizedC1Density_of_action_le first last hle T hv p q hA le_rfl
 
-private local instance (j : Fin (H.eventCount + 1)) :
+local instance (j : Fin (H.eventCount + 1)) :
     MeasurableSpace (H.stage j).Carrier := borel (H.stage j).Carrier
 private local instance (j : Fin (H.eventCount + 1)) :
     BorelSpace (H.stage j).Carrier := ⟨rfl⟩
@@ -76,32 +229,32 @@ theorem volume_mul_exp_le_lintegral_regularizedC1Density
     {U : Set (H.stage first).Carrier} (hU : MeasurableSet U)
     (haccess : ∀ q ∈ U,
       ∃ A ∈ H.regularizedC1ActionValues first last hle T 0 v p q, A ≤ L) :
-    riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
         (H.stageMetric first (T - v ^ 2)) U *
       ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
         (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤
       ∫⁻ q in U, H.regularizedC1Density first last hle T v p q
-        ∂riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+        ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
           (H.stageMetric first (T - v ^ 2)) := by
-  let μ := riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+  let μ := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
     (H.stageMetric first (T - v ^ 2))
   let c := ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
     (3 / 2 : ℝ) * Real.log (4 * Real.pi)))
-  have hh : (∫⁻ _q in U, c ∂μ) ≤
-      ∫⁻ q in U, H.regularizedC1Density first last hle T v p q ∂μ := by
-    apply lintegral_mono_ae
-    filter_upwards [ae_restrict_mem hU] with q hq
+  have hpoint : ∀ q ∈ U, c ≤ H.regularizedC1Density first last hle T v p q := by
+    intro q hq
     obtain ⟨A, hA, hAL⟩ := haccess q hq
     exact H.le_regularizedC1Density_of_action_le first last hle T hv p q hA hAL
-  simpa only [lintegral_const, Measure.restrict_apply_univ, mul_comm, μ, c] using hh
+  have h := DifferentialGeometry.Analysis.Integration.Measure.mul_measure_le_setLIntegral_of_forall_le
+    μ hU hpoint
+  simpa only [μ, c, mul_comm] using h
 
 theorem regularizedC1Density_eq_eventRegularizedC1Density
     (i : Fin H.eventCount) {b : ℝ} (G : (H.stage i.succ).IncomingSlab (H.time i.succ) b)
     {T d v : ℝ} (hd : 0 ≤ d) (hdv : d ≤ v) (hclock : T - d ^ 2 = H.time i.succ)
     (hT : T ∈ H.stageDomain i.succ) (hpast : T - v ^ 2 ∈ H.stageDomain i.castSucc)
     (htimePlus : ∀ t ∈ Icc 0 d,
-      T - t ^ 2 ∈ (RealTimeInterval.closedOpen (H.time i.succ) b G.lt).carrier)
-    (hmetric : ∀ t ∈ Ioo 0 d, H.stageMetric i.succ (T - t ^ 2) = G.flow.base.metric (T - t ^ 2))
+      T - t ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time i.succ) b G.lt).carrier)
+    (hmetric : ∀ t ∈ Ioo 0 d, H.stageMetric i.succ (T - t ^ 2) = G.flow.metric (T - t ^ 2))
     (p : (H.stage i.succ).Carrier) (q : (H.stage i.castSucc).Carrier) :
     H.regularizedC1Density i.castSucc i.succ i.castSucc_le_succ T v p q =
       (H.event i).eventRegularizedC1Density G T d v p q := by
@@ -109,45 +262,45 @@ theorem regularizedC1Density_eq_eventRegularizedC1Density
   rw [H.regularizedC1ActionValues_eq_eventRegularizedC1ActionValues
     i G hd hdv hclock hT hpast htimePlus hmetric p q]
 
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-  [IsManifold ThreeModel ∞ X] [T2Space X]
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_open_pos_regularizedC1Density_mass_of_survivor_seed
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (f : (j : H.StageInterval first last) → X → (H.stage j.val).Carrier)
-    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hf : ∀ j, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j))
     (hcross : ∀ (i : Fin H.eventCount) (hi : first ≤ i.castSucc) (hl : i.succ ≤ last), ∀ z : X,
       (H.event i).RegularCrossing
         (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ z)
         (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ z))
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X)) (hS : IsSolutionOn S D)
     (T : ℝ) {v L : ℝ} (hv : 0 < v)
     (hupper : T ∈ Icc (H.time last) (H.stageEndTime last))
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (hcarrier : ∀ t ∈ Icc 0 v, T - t ^ 2 ∈ D.carrier)
     (hmetric : ∀ j : H.StageInterval first last,
       ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
-      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
-    (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 η)
+      S.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+    (η : ℝ → X) (hη : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 η)
     (hseed : lRegularizedAction S T η 0 v < L) :
     ∃ U : Set (H.stage first).Carrier, IsOpen U ∧ f ⟨first, le_rfl, hle⟩ (η v) ∈ U ∧
       U ⊆ range (f ⟨first, le_rfl, hle⟩) ∧
-      0 < riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+      0 < riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
         (H.stageMetric first (T - v ^ 2)) U ∧
-      riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
           (H.stageMetric first (T - v ^ 2)) U *
         ENNReal.ofReal (Real.exp (-L / (2 * v) - (3 / 2 : ℝ) * Real.log (v ^ 2) -
           (3 / 2 : ℝ) * Real.log (4 * Real.pi))) ≤
         ∫⁻ q in U, H.regularizedC1Density first last hle T v (f ⟨last, hle, le_rfl⟩ (η 0)) q
-          ∂riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+          ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
             (H.stageMetric first (T - v ^ 2)) := by
   obtain ⟨V, hV, hηV, α, hα, hstart, hend, _, hact⟩ :=
     exists_open_endpoint_family_of_lRegularizedAction_lt S hS T hv hcarrier η hη hseed
   have hopen : IsOpen (f ⟨first, le_rfl, hle⟩ '' V) := (hf _).isOpenMap V hV
   refine ⟨f ⟨first, le_rfl, hle⟩ '' V, hopen, ⟨η v, hηV, rfl⟩, image_subset_range _ _, ?_, ?_⟩
-  · let _ : (riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+  · let _ : (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
         (H.stageMetric first (T - v ^ 2))).IsOpenPosMeasure :=
       riemannianVolumeMeasure_isOpenPosMeasure _
     exact hopen.measure_pos _ ⟨_, ⟨η v, hηV, rfl⟩⟩
@@ -160,9 +313,10 @@ theorem exists_open_pos_regularizedC1Density_mass_of_survivor_seed
       hlower hcarrier hmetric (α z) (hα z hz)
     simpa only [hstart z hz, hend z hz] using hmem
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable (H : ObservedHistory.{u})
@@ -177,7 +331,7 @@ theorem lintegral_regularizedC1Density_pos_of_backwardSurvivor
     (p : H.backwardSurvivorDomain first last hlt.le) :
     0 < ∫⁻ q, H.regularizedC1Density first last hlt.le (H.time last)
         (Real.sqrt (H.time last - H.time first)) p.val q
-      ∂riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+      ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
         (H.stageMetric first (H.time first)) := by
   obtain ⟨S, hS, _, _, hmem⟩ :=
     H.exists_backwardSurvivor_isSolutionOn_action_mem_history first last hlt
@@ -187,7 +341,7 @@ theorem lintegral_regularizedC1Density_pos_of_backwardSurvivor
     Real.sq_sqrt (sub_nonneg.mpr (H.time_strictMono hlt).le)
   have ht : H.time last - v ^ 2 = H.time first := by rw [hv2, sub_sub_cancel]
   have hcarrier : ∀ t ∈ Icc 0 v, H.time last - t ^ 2 ∈
-      (RealTimeInterval.closed (H.time first) (H.time last) (H.time_strictMono hlt).le).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closed (H.time first) (H.time last) (H.time_strictMono hlt).le).carrier := by
     intro t ht
     change H.time first ≤ H.time last - t ^ 2 ∧ H.time last - t ^ 2 ≤ H.time last
     have hsq := (sq_le_sq₀ ht.1 hv.le).mpr ht.2
@@ -211,7 +365,7 @@ theorem lintegral_regularizedC1Density_pos_of_backwardSurvivor
         H.regularizedC1ActionValues first last hlt.le (H.time last) 0 v (α z 0).val (f (α z v)) at hm
       simpa only [hstart z hz, hend z hz] using hm)
   rw [ht] at hmass
-  let μ := riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+  let μ := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
     (H.stageMetric first (H.time first))
   have hvol : 0 < μ (f '' V) := by
     let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure _
@@ -221,9 +375,10 @@ theorem lintegral_regularizedC1Density_pos_of_backwardSurvivor
       (3 / 2 : ℝ) * Real.log (4 * Real.pi)))⟩
   exact (hpos.trans_le hmass).trans_le (MeasureTheory.setLIntegral_le_lintegral _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable (H : ObservedHistory.{u})
 
@@ -305,25 +460,26 @@ theorem lintegral_regularizedC1Density_lt_top_of_scalar_lower
       ∀ x : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) x)
     (p : (H.stage last).Carrier) :
     (∫⁻ q, H.regularizedC1Density first last hle T v p q
-      ∂riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+      ∂riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
         (H.stageMetric first (T - v ^ 2))) < ⊤ := by
-  let μ := riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
+  let μ := riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier
     (H.stageMetric first (T - v ^ 2))
   let _ : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
   have hbound := lintegral_mono (μ := μ)
     (H.regularizedC1Density_le_exp_of_scalar_lower first last hle T B hv hscalar p)
   exact hbound.trans_lt (by simp only [lintegral_const]; finiteness)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable (H : ObservedHistory.{u})
 
@@ -423,7 +579,7 @@ theorem regularizedDensity_eq_exp_of_cost_eq
     (by simpa using hupper) hscalar p q]
   exact hcost
 
-private local instance (j : Fin (H.eventCount + 1)) :
+local instance instMeasurableSpaceCarrierStageBorel (j : Fin (H.eventCount + 1)) :
     MeasurableSpace (H.stage j).Carrier := borel (H.stage j).Carrier
 private local instance (j : Fin (H.eventCount + 1)) :
     BorelSpace (H.stage j).Carrier := ⟨rfl⟩
@@ -464,6 +620,6 @@ theorem measurable_regularizedDensity
   rw [heq]
   exact hf.comp hmeas
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

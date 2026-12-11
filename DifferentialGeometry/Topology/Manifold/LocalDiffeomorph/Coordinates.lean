@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+
+public section
 
 section
 
@@ -182,11 +186,10 @@ theorem of_comp_left {f : M → N} {e : N → P} {x : M}
     (hef : IsLocalDiffeomorphAt I K n (e ∘ f) x)
     (hf : ContinuousAt f x) :
     IsLocalDiffeomorphAt I J n f x := by
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
     (hg := IsLocalDiffeomorphAt.comp (I := I) (J := K) (P := N) J hef he.localInverse_isLocalDiffeomorphAt)
   filter_upwards [hf.tendsto.eventually he.localInverse_eventuallyEq_left] with z hz
   exact hz.symm
-
 
 theorem of_coordinate_map
     {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -244,7 +247,7 @@ theorem of_open_coordinate_map
     IsLocalDiffeomorphAt.comp (modelWithCornersSelf ℝ E) (P := E) hval hC
   exact IsLocalDiffeomorphAt.of_coordinate_map he d hd
     (hf.comp he.contMDiffAt.continuousAt)
-    (DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq heq.symm hrestrict)
+    (DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq heq.symm hrestrict)
 
 end IsLocalDiffeomorphAt
 

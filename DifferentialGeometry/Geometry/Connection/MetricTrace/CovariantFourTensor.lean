@@ -1,18 +1,41 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.RSTensor
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RSTensor
+namespace DifferentialGeometry.Geometry.Connection.MetricTrace
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Filter
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField Filter
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -21,18 +44,18 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem metricTrace_metricField_eq0S
+theorem metricTensorField_eq_metricTensor0S
     [IsManifold I 1 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SBundle.metricTensorField (I := I) g x =
+    MetricCompatibility.Tensor.metricTensorField (I := I) g x =
       metricTensor0S (I := I) g x := by
   classical
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply Tensor0SBundle.ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
-  simp [Tensor0SBundle.component0S_apply]
+  simp [Coordinates.component0S_apply]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem metricTrace_finCons_vec2_eq_vec3 {x : M}
@@ -56,18 +79,7 @@ def covariantFourTracePerm : Equiv.Perm (Fin 4) where
   right_inv q := by
     fin_cases q <;> simp
 
-omit [FiniteDimensional ℝ E] in
-theorem metricTrace_tensor0S_curry_apply_cons
-    {x : M} (s : ℕ)
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (s + 1) x)
-    (X : TangentSpace I x) (tail : Fin s -> TangentSpace I x) :
-    (tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A X) tail =
-      A (Fin.cons X tail) := by
-  exact Tensor0SBundle.tensor0S_curry_apply_cons
-    (I := I) (M := M) s A X tail
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem metricTrace_tensor0S_update_zero {s : ℕ} {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (slots : Fin s -> TangentSpace I x) (a : Fin s) :
@@ -125,7 +137,7 @@ private theorem trace04Slots_apply {x₀ y : M}
 
 private theorem covariantFourTrace_eventually
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x₀ : M) (tail : Fin 2 -> CoordinateIdx (𝕜 := Real) E) :
     (fun y : M =>
@@ -136,7 +148,7 @@ private theorem covariantFourTrace_eventually
       fun y : M =>
         ∑ i : CoordinateIdx (𝕜 := Real) E,
           ∑ j : CoordinateIdx (𝕜 := Real) E,
-            inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
+            MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
                 (extChartAt I x₀ y) *
               A y
                 (fun q : Fin 4 =>
@@ -148,7 +160,7 @@ private theorem covariantFourTrace_eventually
   let basis := coordinateFrameAtBasis (I := I) x₀ hy
   let gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
     fun i j =>
-      inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
+      MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
         (extChartAt I x₀ y)
   have htrace :=
     metricTraceFirstTwo0STensor_apply (I := I) g
@@ -156,7 +168,7 @@ private theorem covariantFourTrace_eventually
       (fun q : Fin 2 => coordinateFrameAt (I := I) x₀ (tail q) y)
   have hsum :=
     metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis gInv
-      (gInvBasisAt (I := I) g x₀ hy)
+      (MetricCompatibility.gInvBasisAt (I := I) g x₀ hy)
       ((A y).domDomCongr covariantFourTracePerm)
       (fun q : Fin 2 => coordinateFrameAt (I := I) x₀ (tail q) y)
   calc
@@ -180,7 +192,7 @@ private theorem covariantFourTrace_eventually
     _ =
       ∑ i : CoordinateIdx (𝕜 := Real) E,
         ∑ j : CoordinateIdx (𝕜 := Real) E,
-          inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
+          MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
               (extChartAt I x₀ y) *
             A y
               (fun q : Fin 4 =>
@@ -193,9 +205,9 @@ private theorem covariantFourTrace_eventually
           congrArg (fun slots => A y slots)
             (trace04Slots_apply (I := I) (x₀ := x₀) (y := y) i j tail)
 
-private theorem metricTraceCovariantFour_coeff
+theorem metricTraceCovariantFour_coeff
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x₀ : M) (tail : Fin 2 -> CoordinateIdx (𝕜 := Real) E) :
     ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
@@ -210,7 +222,7 @@ private theorem metricTraceCovariantFour_coeff
         (fun y : M =>
           ∑ i : CoordinateIdx (𝕜 := Real) E,
             ∑ j : CoordinateIdx (𝕜 := Real) E,
-              inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
+              MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
                   (extChartAt I x₀ y) *
                 A y
                   (fun q : Fin 4 =>
@@ -220,8 +232,8 @@ private theorem metricTraceCovariantFour_coeff
     let _ : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    exact (gInvComp_contMDiffAt (I := I) g x₀ i j).mul
-      (DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
+    exact (MetricCompatibility.gInvComp_contMDiffAt (I := I) g x₀ i j).mul
+      (DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_eval_coordinateFrame_contMDiffAt
         (𝕜 := Real) (I := I) (M := M) A x₀
         (covariantFourTraceSlots i j tail))
   exact hRhs.congr_of_eventuallyEq
@@ -229,9 +241,9 @@ private theorem metricTraceCovariantFour_coeff
 
 def metricTraceCovariantFourField
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 := by
   letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 2
@@ -291,7 +303,7 @@ def metricTraceCovariantFourField
 
 @[simp] theorem trace04Field_apply
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (A : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
     (x : M) :
     metricTraceCovariantFourField (I := I) (M := M) g A x =
@@ -301,4 +313,4 @@ def metricTraceCovariantFourField
 
 end
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.Connection.MetricTrace

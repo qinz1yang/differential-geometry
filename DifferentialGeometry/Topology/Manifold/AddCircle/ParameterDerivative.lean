@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.AddCircle
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+
+@[expose] public section
 
 section
 
@@ -66,7 +70,6 @@ theorem parameterTangent_ne_zero (z : AddCircle (1 : ℝ)) : parameterTangent z 
   rw [parameterTangent_coe]
   exact fun hz => (one_ne_zero : (1 : ℝ) ≠ 0) ((bijective_mfderiv_coe x).1 (hz.trans (map_zero _).symm))
 
-
 set_option backward.isDefEq.respectTransparency false in
 theorem contMDiff_parameterTangent :
     ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
@@ -75,7 +78,7 @@ theorem contMDiff_parameterTangent :
   have hs : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
       (fun t : ℝ => (⟨t, (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro t
-    rw [Bundle.contMDiffAt_section]
+    rw [Bundle.contMDiffAt_section_iff]
     convert (contMDiffAt_const (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ))
       (c := (1 : ℝ)) (x := t)) using 1
     funext s
@@ -113,7 +116,6 @@ theorem deriv_comp_coe {f : AddCircle (1 : ℝ) → F} {x : ℝ}
   rw [mfderiv_eq_fderiv] at hh
   exact congrArg (fun L : ℝ →L[ℝ] F => L (1 : ℝ)) hh
 
-
 theorem contMDiffAt_mfderiv_parameterTangent {f : AddCircle (1 : ℝ) → F}
     {m n : ℕ∞ω} {z : AddCircle (1 : ℝ)}
     (hf : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, F) n f z) (hmn : m + 1 ≤ n) (hm : m ≤ ∞) :
@@ -123,7 +125,7 @@ theorem contMDiffAt_mfderiv_parameterTangent {f : AddCircle (1 : ℝ) → F}
   have hdf := hf.mfderiv_const hmn
   have hX : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) m
       (fun y => (e ⟨y, parameterTangent y⟩).2) z :=
-    (Bundle.contMDiffAt_section (n := m) z).mp
+    (Bundle.contMDiffAt_section_iff (n := m) z).mp
       ((contMDiff_parameterTangent.of_le hm).contMDiffAt)
   refine (hdf.clm_apply hX).congr_of_eventuallyEq ?_
   filter_upwards
@@ -188,7 +190,6 @@ theorem exists_smul_parameterTangent (z : AddCircle (1 : ℝ))
     (fun t : ℝ => (t : AddCircle (1 : ℝ))) x (aR * 1) = v
   simpa only [mul_one] using ha
 
-
 section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -204,7 +205,6 @@ theorem mfderiv_comp_coe {f : AddCircle (1 : ℝ) → M} {x : ℝ}
   exact congrArg (fun L => L (1 : ℝ)) (mfderiv_comp (I := 𝓘(ℝ, ℝ))
     (I' := 𝓘(ℝ, ℝ)) (I'' := I) (f := fun y : ℝ => (y : AddCircle (1 : ℝ)))
     (g := f) x hf (contMDiff_coe.mdifferentiableAt (by simp)))
-
 
 end
 

@@ -1,4 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapChildGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,33 +24,32 @@ noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace StaticCapWitness
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M]
-  {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
-  {neck : NormalizedNeck h δ k} {fixed : StaticCapScaffold}
-  {D : ℝ} {m : ℕ} {ε : ℝ} (w : StaticCapWitness neck fixed D m ε)
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+  {h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {δ : ℝ} {k : ℕ}
+  {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck h δ k} {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold}
+  {D : ℝ} {m : ℕ} {ε : ℝ} (w : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness neck fixed D m ε)
 
-theorem tipCoordinate_neg : w.tipCoordinate < 0 := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.tipCoordinate_neg : w.tipCoordinate < 0 := by
   have htip := w.tipCoordinate_upper
   have hcollar := fixed.collar_pos
-  have hL := standardCapL_pos
+  have hL := DifferentialGeometry.Geometry.Neck.standardCapL_pos
   linarith
 
-/-- The closed parameter band of the supplied collapse, including its tip and seam. -/
-abbrev CollapseBandDomain := Sphere 2 × Icc w.tipCoordinate 0
+abbrev _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.CollapseBandDomain := DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × Icc w.tipCoordinate 0
 
-private theorem collapseBandParameter_mem (x : w.CollapseBandDomain) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.collapseBandParameter_mem (x : w.CollapseBandDomain) :
     -δ⁻¹ < (x.2 : ℝ) ∧ (x.2 : ℝ) < δ⁻¹ :=
   ⟨lt_of_lt_of_le w.tipCoordinate_lower x.2.2.1,
     lt_of_le_of_lt x.2.2.2 (inv_pos.mpr neck.delta_pos)⟩
 
-def collapseBandParameter : C(w.CollapseBandDomain, neckCentralDomain δ) where
+def _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.collapseBandParameter : C(w.CollapseBandDomain, DifferentialGeometry.Geometry.Neck.StaticCap.neckCentralDomain δ) where
   toFun x := ⟨⟨(x.1, x.2.1), by
     obtain ⟨hl, hr⟩ := w.collapseBandParameter_mem x
     exact ⟨by linarith, by linarith⟩⟩, w.collapseBandParameter_mem x⟩
@@ -42,31 +58,29 @@ def collapseBandParameter : C(w.CollapseBandDomain, neckCentralDomain δ) where
     apply Continuous.subtype_mk
     exact continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
 
-@[simp] theorem collapseBandParameter_coe (x : w.CollapseBandDomain) :
+@[simp] theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.collapseBandParameter_coe (x : w.CollapseBandDomain) :
     (w.collapseBandParameter x).1.1 = (x.1, x.2.1) := rfl
 
-def collapseBandSource : C(w.CollapseBandDomain, M) :=
+def _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.collapseBandSource : C(w.CollapseBandDomain, M) :=
   neck.chart.comp ⟨fun x => (w.collapseBandParameter x).1,
     continuous_subtype_val.comp w.collapseBandParameter.continuous⟩
 
-/-- The attaching seam is omitted from the source pieces used in volume sums. -/
-def negativeBandParameters : Set w.CollapseBandDomain := {x | (x.2 : ℝ) < 0}
+def _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.negativeBandParameters : Set w.CollapseBandDomain := {x | (x.2 : ℝ) < 0}
 
-def negativeCollapseBand : Set M := w.collapseBandSource '' w.negativeBandParameters
+def _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.negativeCollapseBand : Set M := w.collapseBandSource '' w.negativeBandParameters
 
-/-- Compact parameter pieces; early pieces may be empty. -/
-def compactBandParameters (n : ℕ) : Set w.CollapseBandDomain :=
+def _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.compactBandParameters (n : ℕ) : Set w.CollapseBandDomain :=
   {x | (x.2 : ℝ) ≤ -(1 / ((n : ℝ) + 1))}
 
-theorem isCompact_compactBandParameters (n : ℕ) : IsCompact (w.compactBandParameters n) :=
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.isCompact_compactBandParameters (n : ℕ) : IsCompact (w.compactBandParameters n) :=
   (isClosed_le (continuous_subtype_val.comp continuous_snd) continuous_const).isCompact
 
-theorem compactBandParameters_mono : Monotone w.compactBandParameters := by
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.compactBandParameters_mono : Monotone w.compactBandParameters := by
   intro n j hnj x hx
   have hden : (n : ℝ) + 1 ≤ (j : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right hnj 1
   exact hx.trans (neg_le_neg (one_div_le_one_div_of_le (by positivity) hden))
 
-theorem iUnion_compactBandParameters :
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.iUnion_compactBandParameters :
     (⋃ n : ℕ, w.compactBandParameters n) = w.negativeBandParameters := by
   ext x
   constructor
@@ -82,38 +96,34 @@ theorem iUnion_compactBandParameters :
       (show (0 : ℝ) < -(x.2 : ℝ) from neg_pos.mpr hx)
     exact mem_iUnion.mpr ⟨n, by change (x.2 : ℝ) ≤ -(1 / ((n : ℝ) + 1)); linarith⟩
 
-theorem isCompact_collapseBandSource_range : IsCompact (range w.collapseBandSource) :=
-  isCompact_range w.collapseBandSource.continuous
-
-theorem isCompact_collapseBandSource_piece (n : ℕ) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.isCompact_collapseBandSource_piece (n : ℕ) :
     IsCompact (w.collapseBandSource '' w.compactBandParameters n) :=
   (w.isCompact_compactBandParameters n).image w.collapseBandSource.continuous
 
-theorem negativeCollapseBand_eq_iUnion :
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.negativeCollapseBand_eq_iUnion :
     w.negativeCollapseBand = ⋃ n : ℕ, w.collapseBandSource '' w.compactBandParameters n := by
-  rw [negativeCollapseBand, ← w.iUnion_compactBandParameters, image_iUnion]
+  rw [DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.negativeCollapseBand, ← w.iUnion_compactBandParameters, image_iUnion]
 
-/-- Radial surjectivity uses only the actual static witness, without a comparison support. -/
-theorem exists_collapseBandParameter_collapse_eq_cap (x : ThreeBall) :
+theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness.exists_collapseBandParameter_collapse_eq_cap (x : Topology.Manifold.ThreeBall) :
     ∃ y : w.CollapseBandDomain, w.collapse (w.collapseBandParameter y) = w.cap x := by
   have hmem : w.cap x ∈ range w.capChart := by
     rw [w.capChart_range]
     exact mem_range_self x
   obtain ⟨x₀, hx₀⟩ := hmem
-  have hnorm : ‖x₀.1‖ ≤ standardCapL := by
-    simpa [standardCapClosedCore, Metric.mem_closedBall, dist_eq_norm] using x₀.2
+  have hnorm : ‖x₀.1‖ ≤ DifferentialGeometry.Geometry.Neck.standardCapL := by
+    simpa [DifferentialGeometry.Geometry.Neck.StaticCap.standardCapClosedCore, Metric.mem_closedBall, dist_eq_norm] using x₀.2
   by_cases hzero : x₀.1 = 0
   · refine ⟨(neck.sphereMark, ⟨w.tipCoordinate, le_rfl, w.tipCoordinate_neg.le⟩), ?_⟩
     have hcap : w.cap x = w.tip := by
       rw [← hx₀]
-      have heq : x₀ = (⟨0, by simpa [hzero] using x₀.2⟩ : standardCapClosedCore) :=
+      have heq : x₀ = (⟨0, by simpa [hzero] using x₀.2⟩ : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapClosedCore) :=
         Subtype.ext hzero
       rw [heq]
       exact w.capChart_tip _
     rw [hcap]
     exact w.collapse_tip _ le_rfl
   · have hpos : 0 < ‖x₀.1‖ := norm_pos_iff.mpr hzero
-    let y : Sphere 2 := ⟨(‖x₀.1‖⁻¹ : ℝ) • x₀.1, by
+    let y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := ⟨(‖x₀.1‖⁻¹ : ℝ) • x₀.1, by
       rw [Metric.mem_sphere, dist_zero_right, norm_smul,
         Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg x₀.1))]
       exact inv_mul_cancel₀ (ne_of_gt hpos)⟩
@@ -129,7 +139,7 @@ theorem exists_collapseBandParameter_collapse_eq_cap (x : ThreeBall) :
     have hsmul : w.radial z • y.1 = x₀.1 := by
       rw [hrad]
       exact smul_inv_smul₀ (ne_of_gt hpos) x₀.1
-    have hcore : w.radial z • y.1 ∈ standardCapClosedCore := by
+    have hcore : w.radial z • y.1 ∈ DifferentialGeometry.Geometry.Neck.StaticCap.standardCapClosedCore := by
       rw [hsmul]
       exact x₀.2
     refine ⟨(y, ⟨z, hz⟩), ?_⟩
@@ -143,10 +153,9 @@ end StaticCapWitness
 
 namespace GeometricCutoffRecord
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
-/-- The collapse into the original event output, with its original static inclusion. -/
 def collapseBandOutput (b : (H.event i).RetainedBoundaryIndex) :
     C((G.static b).witness.CollapseBandDomain, (H.stage i.succ).Carrier) :=
   (G.static b).inclusion.comp
@@ -168,14 +177,14 @@ theorem negativeCollapseImage_eq_iUnion (b : (H.event i).RetainedBoundaryIndex) 
 
 theorem cap_range_subset_oldOutput_union_negativeCollapseImage
     (b : (H.event i).RetainedBoundaryIndex) :
-    range (fun x : ThreeBall => (G.static b).inclusion ((G.static b).witness.cap x)) ⊆
+    range (fun x : Topology.Manifold.ThreeBall => (G.static b).inclusion ((G.static b).witness.cap x)) ⊆
       range (H.event i).oldOutput ∪ G.negativeCollapseImage b := by
   rintro _ ⟨x, rfl⟩
   obtain ⟨y, hy⟩ := (G.static b).witness.exists_collapseBandParameter_collapse_eq_cap x
   by_cases hneg : (y.2 : ℝ) < 0
   · exact Or.inr ⟨y, hneg, congrArg (G.static b).inclusion hy⟩
   · have hnonneg : 0 ≤ (y.2 : ℝ) := le_of_not_gt hneg
-    let r : neckRetainedCollar (G.static b).delta :=
+    let r : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (G.static b).delta :=
       ⟨(y.1, y.2.1), hnonneg,
         lt_of_le_of_lt y.2.2.2 (inv_pos.mpr (G.static b).neck.delta_pos)⟩
     let a : (H.event i).old := ⟨(G.static b).retainedPoint r,
@@ -228,7 +237,6 @@ theorem pairwise_disjoint_negativeCollapseBand :
   rw [hy] at hd
   exact disjoint_left.mp (G.buffer_disjoint hidx) hb hd
 
-/-- A compact subset of the actual terminal regular region containing every source piece. -/
 def collapseBandHull : Set (H.event i).incoming.terminalRegularOpen :=
   range (H.event i).oldTerminal ∪
     ⋃ b : (H.event i).RetainedBoundaryIndex, range (G.static b).witness.collapseBandSource
@@ -236,7 +244,7 @@ def collapseBandHull : Set (H.event i).incoming.terminalRegularOpen :=
 theorem isCompact_collapseBandHull : IsCompact G.collapseBandHull := by
   let : CompactSpace (H.event i).old := isCompact_iff_compactSpace.mp (H.event i).old_compact
   exact (isCompact_range (H.event i).oldTerminal.continuous).union
-    (isCompact_iUnion fun b => (G.static b).witness.isCompact_collapseBandSource_range)
+    (isCompact_iUnion fun b => isCompact_range (G.static b).witness.collapseBandSource.continuous)
 
 theorem oldTerminal_subset_collapseBandHull : range (H.event i).oldTerminal ⊆ G.collapseBandHull :=
   subset_union_left
@@ -248,4 +256,4 @@ theorem negativeCollapseBand_subset_collapseBandHull (b : (H.event i).RetainedBo
 
 end GeometricCutoffRecord
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,5 +1,36 @@
-import DifferentialGeometry.Topology.VectorField.CollarPatch
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
+public import DifferentialGeometry.Topology.VectorField.CollarPatch
+public import DifferentialGeometry.Topology.VectorField.InwardCollarOutwardization
+public import DifferentialGeometry.Topology.VectorField.InwardCollarZeros
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -48,7 +79,7 @@ theorem exists_outward_replacement_in_collar
   intro I S Y hY e hi V hV W hn z T b
   have hW : ContMDiff (J.prod (𝓡∂ 1)) (J.prod (𝓡∂ 1)).tangent ∞
       (fun q => (⟨q, W q⟩ : TangentBundle (J.prod (𝓡∂ 1)) S)) := by
-    have hVr := contMDiff_tangentSection_restrict_opens Y hV.contMDiffOn
+    have hVr := contMDiff_restrict Y hV.contMDiffOn
     intro q
     exact contMDiffAt_mpullback_partialDiffeomorph e.toPartialDiffeomorph (by simp)
       (by trivial) (hVr (e q))

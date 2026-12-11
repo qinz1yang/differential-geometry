@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Topology.Bases
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Topology.Bases
+
+public section
 
 open Set TopologicalSpace
 
@@ -12,7 +16,7 @@ theorem exists_isTopologicalBasis_homeomorph_open
       ∀ U ∈ B, ∃ S : Set H, IsOpen S ∧ Nonempty (U ≃ₜ S) := by
   let B : Set (Set M) := {U | IsOpen U ∧ ∃ p : M, U ⊆ (chartAt H p).source}
   refine ⟨B, ?_, ?_, ?_⟩
-  · apply isTopologicalBasis_of_isOpen_of_nhds (fun _ h => h.1)
+  · apply isTopologicalBasis_of_isOpen_of_nhds (fun _ h => by exact h.1)
     intro x U hx hU
     exact ⟨U ∩ (chartAt H x).source,
       ⟨hU.inter (chartAt H x).open_source, x, inter_subset_right⟩,

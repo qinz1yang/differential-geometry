@@ -1,10 +1,14 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -60,4 +64,4 @@ theorem enlarged_core_ball_subset_of_supports_meeting {ρ : X → ℝ} {Λ : NNR
   have h2 := mul_le_mul_of_nonneg_left hlow (show 0 ≤ 2 * (R + 2 * C + a) by positivity)
   nlinarith [hbz.2, hbw.2]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

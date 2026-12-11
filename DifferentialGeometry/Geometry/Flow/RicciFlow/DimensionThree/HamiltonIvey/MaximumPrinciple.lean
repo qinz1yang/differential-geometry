@@ -1,31 +1,40 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Bundle
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.RegionTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.CurvatureEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.FixedFrameEvolution
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.TensorExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Bundle
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.TensorExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.CurvatureEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.FixedFrameEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.RegionTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Derivative
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBasis
+public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
+public import DifferentialGeometry.Geometry.TensorField.Smoothness
+
+open DifferentialGeometry.Geometry.Metric.SolutionBasic
+open DifferentialGeometry.Analysis.TimeInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 open scoped Matrix.Norms.Frobenius
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -35,6 +44,8 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
 variable [SigmaCompactSpace M] [T2Space M]
+
+attribute [local instance] tensor04At_finiteDimensional
 
 section IntrinsicRegionData
 
@@ -125,12 +136,12 @@ private theorem inner0S_eq_four_mul_inner_regionProjMatrix
     inner0S (I := I) g x 4 q ν
         = inner0S (I := I) g x 4 q (pν : Tensor04At (I := I) (M := M) x) := by
           rw [inner0S, inner0S]
-          rw [MetricFiberData.inner_comm (tensor0SMetricData (I := I) g x 4) q ν]
-          rw [MetricFiberData.inner_comm (tensor0SMetricData (I := I) g x 4) q (pν : Tensor04At (I := I) (M := M) x)]
+          rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_comm (tensor0SMetricData (I := I) g x 4) q ν]
+          rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_comm (tensor0SMetricData (I := I) g x 4) q (pν : Tensor04At (I := I) (M := M) x)]
           simpa [pν, inner0S] using hpq.symm
     _ = inner0S (I := I) g x 4 (pν : Tensor04At (I := I) (M := M) x) q := by
           rw [inner0S, inner0S]
-          exact MetricFiberData.inner_comm (tensor0SMetricData (I := I) g x 4) q (pν : Tensor04At (I := I) (M := M) x)
+          exact DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_comm (tensor0SMetricData (I := I) g x 4) q (pν : Tensor04At (I := I) (M := M) x)
     _ = 4 * inner ℝ (matrixToEuclidean (regionProjMatrix (I := I) g basis ν))
         (matrixToEuclidean (curvatureOperatorMatrixAt (I := I) x basis ⟨q, hq⟩)) := by
           simpa [pν, regionProjMatrix] using h4
@@ -152,6 +163,7 @@ private theorem regionSupport_eq_of_mem_algebraic
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem fiberHamiltonIveySupport_eq_of_mem_algebraic
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (K τ : ℝ) (x : M) {ν : Tensor04At (I := I) (M := M) x}
@@ -556,8 +568,7 @@ private noncomputable def regionSupportVector
   matrixToEuclidean (regionProjMatrix (I := I) g (basisAt x) ν)
 
 private noncomputable def pulledRmComp
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) : FourComp M (Fin 3) :=
   fun t x a b c d => tensor04StandardAt (uhlenbeckPulledRm04At S basisAt iota t x)
@@ -571,8 +582,7 @@ private noncomputable def uhlenbeckPullbackTensorAt
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 private theorem pulledMatrix_eq_curvatureOperatorMatrixAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (t : ℝ) (x : M)
     (hAlg : uhlenbeckPulledRm04At S basisAt iota t x ∈
@@ -593,8 +603,7 @@ private theorem pulledMatrix_eq_curvatureOperatorMatrixAt
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 private theorem pulledScalarization_eq
     (g : SmoothRiemannianMetric I M)
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (t : ℝ) (x : M)
     (horth : OrthonormalBasisAt (I := I) g x (basisAt x))
@@ -612,8 +621,7 @@ private theorem pulledScalarization_eq
 omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 private theorem regionSource_at_pulled_eq
     (g : SmoothRiemannianMetric I M)
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (t : ℝ) (x : M)
     (hAlg : uhlenbeckPulledRm04At S basisAt iota t x ∈
@@ -662,7 +670,7 @@ private theorem regionSupportVector_norm_le
   have hsqrt : ‖regionSupportVector g basisAt x ν‖ =
       Real.sqrt (inner0S (I := I) g x 4 (pν : Tensor04At (I := I) (M := M) x) (pν : Tensor04At (I := I) (M := M) x)) / 2 := by
     have hnn : 0 ≤ inner0S (I := I) g x 4 (pν : Tensor04At (I := I) (M := M) x) (pν : Tensor04At (I := I) (M := M) x) :=
-      MetricFiberData.inner_nonneg (tensor0SMetricData (I := I) g x 4) (pν : Tensor04At (I := I) (M := M) x)
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_nonneg (tensor0SMetricData (I := I) g x 4) (pν : Tensor04At (I := I) (M := M) x)
     have hsq : ‖regionSupportVector g basisAt x ν‖ ^ 2 =
         inner0S (I := I) g x 4 (pν : Tensor04At (I := I) (M := M) x) (pν : Tensor04At (I := I) (M := M) x) / 4 := by
       linarith [h4]
@@ -701,10 +709,10 @@ private theorem regionSupportVector_sub
   rw [hsub']
   ext ij
   simp only [matrixToEuclidean, curvatureOperatorMatrixAt]
-  exact Tensor0SSpace.sub_apply 4 x (algebraicCurvatureTensorProjection (I := I) g x ν₁ : Tensor04At (I := I) (M := M) x)
+  exact DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply 4 x (algebraicCurvatureTensorProjection (I := I) g x ν₁ : Tensor04At (I := I) (M := M) x)
     (algebraicCurvatureTensorProjection (I := I) g x ν₂ : Tensor04At (I := I) (M := M) x)
-    (vec4 (basisAt x (bivectorIndex3 ij.1).1) (basisAt x (bivectorIndex3 ij.1).2)
-      (basisAt x (bivectorIndex3 ij.2).2) (basisAt x (bivectorIndex3 ij.2).1))
+    (vec4 (basisAt x (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1) (basisAt x (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2)
+      (basisAt x (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2) (basisAt x (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1))
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -875,8 +883,8 @@ private theorem fiberRegion_mem_iff_forall_normalDirections
       ext i j
       change tensor04StandardAt (I := I) (M := M)
         ((0 : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) : Tensor04At (I := I) (M := M) x)
-        (basisAt x (bivectorIndex3 i).1) (basisAt x (bivectorIndex3 i).2)
-        (basisAt x (bivectorIndex3 j).2) (basisAt x (bivectorIndex3 j).1) = 0
+        (basisAt x (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basisAt x (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (basisAt x (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basisAt x (Analysis.LinearAlgebra.bivectorIndex3 j).1) = 0
       have hz : ((0 : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) : Tensor04At (I := I) (M := M) x) = 0 := by
         rfl
       rw [hz]
@@ -924,7 +932,7 @@ private theorem fiberRegion_mem_iff_forall_normalDirections
       rwa [hqp] at hle'
     have hqzero : q = 0 := by
       have hnonneg : 0 ≤ inner0S (I := I) g x 4 q q :=
-        MetricFiberData.inner_nonneg (tensor0SMetricData (I := I) g x 4) q
+        DifferentialGeometry.Geometry.Metric.MetricFiberData.inner_nonneg (tensor0SMetricData (I := I) g x 4) q
       have hz : inner0S (I := I) g x 4 q q = 0 := le_antisymm hqq hnonneg
       exact ((tensor0SMetricData (I := I) g x 4).inner_self_eq_zero_iff q).mp hz
     have hpW : p ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x := by
@@ -941,27 +949,26 @@ end PulledScalarization
 section FiberRegionFlatPredicate
 
 private noncomputable def fiberRegionFlat
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (t : ℝ) (x₀ : M) (ν : (x : M) → Tensor04At (I := I) (M := M) x) : Prop :=
-  ∃ (η : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  ∃ (η : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
-    (nablaη : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (nablaη : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 5)
-    (nabla2η : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (nabla2η : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 6)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x₀)),
-    OrthonormalBasisAt (I := I) (S.base.metric t) x₀ basis ∧
+    OrthonormalBasisAt (I := I) (S.metric t) x₀ basis ∧
     (∀ᶠ y in 𝓝 x₀, ν y = uhlenbeckPullbackTensorAt (I := I) basisAt iota t y (η y)) ∧
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
-      (S.base.connection t) η nablaη ∧
-    TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5
-      (S.base.connection t) nablaη nabla2η ∧
+    DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
+      (S.connection t) η nablaη ∧
+    DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5
+      (S.connection t) nablaη nabla2η ∧
     nablaη x₀ = 0 ∧
     metricTrace0S2TensorInBasis (I := I) (basis := basis)
-      (identityInvMetric (Idx := Fin 3)) (nabla2η x₀) = 0
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) (nabla2η x₀) = 0
 
 end FiberRegionFlatPredicate
 
@@ -970,11 +977,11 @@ section FiberMaximumPrinciple
 open DifferentialGeometry.Analysis.Parabolic
 
 variable {T : ℝ} (hT : 0 < T) [I.Boundaryless]
-variable (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-variable (hS : IsSolutionOn (I := I) S)
+variable (S : SolutionFamily (I := I) (M := M))
+variable (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
 variable (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
 variable (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-variable (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+variable (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
 variable (iota : MatrixComp M (Fin 3))
 variable (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
 variable (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
@@ -982,8 +989,8 @@ variable (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
   movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
 
 private noncomputable def intrinsicUhlenbeckIota
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x)) :
     MatrixComp M (Fin 3) :=
   Classical.choose (uhlenbeckIotaOfSolution (I := I) (M := M) hT S
@@ -1051,7 +1058,7 @@ private theorem intrinsicUhlenbeckIota_spec :
         (metricCompInFrame (I := I) S (fun a x => basisAt x a))
         (ricciCompInFrame (I := I) S (fun a x => basisAt x a)) := by
       intro τ x i j
-      exact metricCompInFrame_timeDeriv (I := I) S hS (fun a x => basisAt x a) τ x i j
+      exact metricCompInFrame_hasDerivWithinAt (I := I) S hS (fun a x => basisAt x a) τ x i j
     have hgram_cont : ∀ x : M, ∀ a b : Fin 3,
         ContinuousOn (fun s : ℝ =>
           movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota s x a b)
@@ -1086,32 +1093,32 @@ private def fiberRegionSet
   fiberHamiltonIveyRegion basisAt K (max t 0) x
 
 private def fiberRegionSupport
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (K t : ℝ) (x : M) (ν : Tensor04At (I := I) (M := M) x) : ℝ :=
-  regionSupport (I := I) (S.base.metric 0) basisAt K (max t 0) x ν
+  regionSupport (I := I) (S.metric 0) basisAt K (max t 0) x ν
 
 private def fiberRegionSupportDeriv
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     {K : ℝ} (hK : 0 < K) (t : ℝ) (x : M)
     (ν : Tensor04At (I := I) (M := M) x) : ℝ :=
-  regionSupportDeriv (I := I) (S.base.metric 0) basisAt hK t x ν
+  regionSupportDeriv (I := I) (S.metric 0) basisAt hK t x ν
 
 private def fiberRegionSource
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (x : M) (p ν : Tensor04At (I := I) (M := M) x) : ℝ :=
-  regionSource (I := I) (S.base.metric 0) basisAt x p ν
+  regionSource (I := I) (S.metric 0) basisAt x p ν
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem fiberRegionPropagationOn_of_flatSupport
     {T : ℝ} (hT : 0 < T) [I.Boundaryless] [CompactSpace M] [NeZero (Module.finrank ℝ E)]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
@@ -1123,54 +1130,54 @@ private theorem fiberRegionPropagationOn_of_flatSupport
     (hsol : by
       letI : ∀ x : M, NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
         fun x => @InnerProductSpace.Core.toNormedAddCommGroup ℝ (Tensor04At (I := I) (M := M) x)
-          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
+          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore
       letI : ∀ x : M, InnerProductSpace ℝ (Tensor04At (I := I) (M := M) x) :=
         fun x => @InnerProductSpace.ofCore ℝ (Tensor04At (I := I) (M := M) x)
-          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
+          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore.toCore
       letI : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
         fun x => inferInstance
       exact IsBundleHeatReactionOn
         (V := fun x : M => Tensor04At (I := I) (M := M) x)
         (fiberRegionFlat (I := I) (M := M) S basisAt iota)
-        (RealTimeInterval.closed 0 T hT.le) (flowG (I := I) S)
-        (fun _ => fiberRegionSource hT (I := I) (M := M) S basisAt)
+        (RealTimeInterval.closed 0 T hT.le) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
+        (fun _ => fiberRegionSource (I := I) (M := M) S basisAt)
         (uhlenbeckPulledRm04At S basisAt iota))
     (hflat : by
       letI : ∀ x : M, NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
         fun x => @InnerProductSpace.Core.toNormedAddCommGroup ℝ (Tensor04At (I := I) (M := M) x)
-          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
+          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore
       letI : ∀ x : M, InnerProductSpace ℝ (Tensor04At (I := I) (M := M) x) :=
         fun x => @InnerProductSpace.ofCore ℝ (Tensor04At (I := I) (M := M) x)
-          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
+          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore.toCore
       letI : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
         fun x => inferInstance
-      exact HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T)
+      exact HasFlatSupportSectionsOn (Set.Icc 0 T)
         (V := fun x : M => Tensor04At (I := I) (M := M) x)
         (fiberRegionFlat (I := I) (M := M) S basisAt iota)
-        (regionNormalDirections (I := I) (S.base.metric 0) basisAt)
-        (fiberRegionSupport hT (I := I) (M := M) S basisAt K)) :
+        (regionNormalDirections (I := I) (S.metric 0) basisAt)
+        (fiberRegionSupport (I := I) (M := M) S basisAt K)) :
     ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M,
       uhlenbeckPulledRm04At S basisAt iota t x ∈ fiberHamiltonIveyRegion basisAt K t x := by
   classical
   let : ∀ x : M, NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
     fun x => @InnerProductSpace.Core.toNormedAddCommGroup ℝ (Tensor04At (I := I) (M := M) x)
-      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
+      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore
   let : ∀ x : M, InnerProductSpace ℝ (Tensor04At (I := I) (M := M) x) :=
     fun x => @InnerProductSpace.ofCore ℝ (Tensor04At (I := I) (M := M) x)
-      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
+      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore.toCore
   let : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
     fun x => inferInstance
-  rcases exists_pulledRm_norm_bound (I := I) (M := M) hT S hS hdim basisAt iota hiota0 hgram horth0 with
+  rcases exists_pulledRm_norm_bound (I := I) (M := M) hT S hS hdim basisAt iota hiota0 hgram with
     ⟨R, hRge, hbound⟩
-  rcases regionSource_lipschitzOn_closedBall_uniform (I := I) (S.base.metric 0) basisAt horth0 hRge with
+  rcases regionSource_lipschitzOn_closedBall_uniform (I := I) (S.metric 0) basisAt horth0 hRge with
     ⟨L, hL⟩
   let hCclosed : ∀ t x, @IsClosed (Tensor04At (I := I) (M := M) x)
       (@InnerProductSpace.Core.toNormedAddCommGroup ℝ
         (Tensor04At (I := I) (M := M) x) _ _ _
-          (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+          (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
       (fiberRegionSet (I := I) (M := M) basisAt K t x) := by
     intro t x
-    exact isClosed_fiberHamiltonIveyRegion (I := I) (S.base.metric 0)
+    exact isClosed_fiberHamiltonIveyRegion (I := I) (S.metric 0)
       basisAt (τ := max t 0) hK x
   let hCconvex : ∀ t x, Convex ℝ (fiberRegionSet (I := I) (M := M) basisAt K t x) := by
     intro t x
@@ -1183,41 +1190,41 @@ private theorem fiberRegionPropagationOn_of_flatSupport
     exact zero_mem_fiberHamiltonIveyRegion (I := I) basisAt hK (le_max_right t 0) x
   let hsupp : ∀ t x p, p ∈ fiberRegionSet (I := I) (M := M) basisAt K t x ↔
       ∀ ν : Tensor04At (I := I) (M := M) x,
-        ν ∈ regionNormalDirections (I := I) (S.base.metric 0) basisAt x →
-          inner ℝ ν p ≤ fiberRegionSupport hT (I := I) (M := M) S basisAt K t x ν := by
+        ν ∈ regionNormalDirections (I := I) (S.metric 0) basisAt x →
+          inner ℝ ν p ≤ fiberRegionSupport (I := I) (M := M) S basisAt K t x ν := by
     intro t x p
     have hτ : 0 ≤ max t 0 := le_max_right t 0
-    have hmain := fiberRegion_mem_iff_forall_normalDirections (I := I) (S.base.metric 0)
+    have hmain := fiberRegion_mem_iff_forall_normalDirections (I := I) (S.metric 0)
       basisAt horth0 hK hτ x p
     constructor
     · intro hp ν hν
       have hle := (hmain.mp hp) ν hν
-      have hin : inner ℝ ν p = inner0S (I := I) (S.base.metric 0) x 4 ν p :=
-        tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x ν p
+      have hin : inner ℝ ν p = inner0S (I := I) (S.metric 0) x 4 ν p :=
+        tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x ν p
       rw [fiberRegionSupport, hin]
       exact hle
     · intro hle
       apply hmain.mpr
       intro ν hν
       have hle' := hle ν hν
-      have hin : inner0S (I := I) (S.base.metric 0) x 4 ν p = inner ℝ ν p :=
-        (tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x ν p).symm
+      have hin : inner0S (I := I) (S.metric 0) x 4 ν p = inner ℝ ν p :=
+        (tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x ν p).symm
       dsimp [fiberRegionSupport] at hle'
       rwa [← hin] at hle'
   let hsupport_sup : ∀ t x ν,
-      ν ∈ regionNormalDirections (I := I) (S.base.metric 0) basisAt x →
-      fiberRegionSupport hT (I := I) (M := M) S basisAt K t x ν =
+      ν ∈ regionNormalDirections (I := I) (S.metric 0) basisAt x →
+      fiberRegionSupport (I := I) (M := M) S basisAt K t x ν =
         sSup {r : ℝ | ∃ q : Tensor04At (I := I) (M := M) x,
           q ∈ fiberRegionSet (I := I) (M := M) basisAt K t x ∧ r = inner ℝ q ν} := by
     intro t x ν hν
     have hτ : 0 ≤ max t 0 := le_max_right t 0
-    have hmain := regionSupport_eq_sSup (I := I) (S.base.metric 0) basisAt horth0 hK hτ x hν
+    have hmain := regionSupport_eq_sSup (I := I) (S.metric 0) basisAt horth0 hK hτ x hν
     rw [fiberRegionSupport]
     calc
-      regionSupport (I := I) (S.base.metric 0) basisAt K (max t 0) x ν
+      regionSupport (I := I) (S.metric 0) basisAt K (max t 0) x ν
           = sSup {r : ℝ | ∃ q : Tensor04At (I := I) (M := M) x,
               q ∈ fiberHamiltonIveyRegion basisAt K (max t 0) x ∧
-                r = inner0S (I := I) (S.base.metric 0) x 4 q ν} := hmain
+                r = inner0S (I := I) (S.metric 0) x 4 q ν} := hmain
       _ = sSup {r : ℝ | ∃ q : Tensor04At (I := I) (M := M) x,
               q ∈ fiberRegionSet (I := I) (M := M) basisAt K t x ∧ r = inner ℝ q ν} := by
             apply congrArg sSup
@@ -1225,29 +1232,29 @@ private theorem fiberRegionPropagationOn_of_flatSupport
             constructor
             · rintro ⟨q, hq, rfl⟩
               refine ⟨q, by simpa [fiberRegionSet] using hq, ?_⟩
-              exact tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x q ν
+              exact tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x q ν
             · rintro ⟨q, hq, rfl⟩
               refine ⟨q, by simpa [fiberRegionSet] using hq, ?_⟩
-              exact (tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x q ν).symm
+              exact (tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x q ν).symm
   let hNnormal : ∀ t x, ∀ p : Tensor04At (I := I) (M := M) x,
       p ∈ fiberRegionSet (I := I) (M := M) basisAt K t x → ∀ ν : Tensor04At (I := I) (M := M) x,
       (∀ q : Tensor04At (I := I) (M := M) x, q ∈ fiberRegionSet (I := I) (M := M) basisAt K t x →
-        inner ℝ ν (q - p) ≤ 0) → ν ∈ regionNormalDirections (I := I) (S.base.metric 0) basisAt x := by
+        inner ℝ ν (q - p) ≤ 0) → ν ∈ regionNormalDirections (I := I) (S.metric 0) basisAt x := by
     intro t x p hp ν hnormal
     have hτ : 0 ≤ max t 0 := le_max_right t 0
     have hp' : p ∈ fiberHamiltonIveyRegion basisAt K (max t 0) x := by
       simpa [fiberRegionSet] using hp
     have hnormal' : ∀ q : Tensor04At (I := I) (M := M) x,
         q ∈ fiberHamiltonIveyRegion basisAt K (max t 0) x →
-          inner0S (I := I) (S.base.metric 0) x 4 ν (q - p) ≤ 0 := by
+          inner0S (I := I) (S.metric 0) x 4 ν (q - p) ≤ 0 := by
       intro q hq
       have hq' : q ∈ fiberRegionSet (I := I) (M := M) basisAt K t x := by
         simpa [fiberRegionSet] using hq
       have hle := hnormal q hq'
-      have hin : inner0S (I := I) (S.base.metric 0) x 4 ν (q - p) = inner ℝ ν (q - p) :=
-        (tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x ν (q - p)).symm
+      have hin : inner0S (I := I) (S.metric 0) x 4 ν (q - p) = inner ℝ ν (q - p) :=
+        (tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x ν (q - p)).symm
       rwa [← hin] at hle
-    exact regionNormalDirections_of_normal (I := I) (S.base.metric 0) basisAt horth0 hK hτ x hp' hnormal'
+    exact regionNormalDirections_of_normal (I := I) (S.metric 0) basisAt horth0 hK hτ x hp' hnormal'
   let hCdist_cont : ContinuousOn
       (fun q : ℝ × M => Metric.infDist (uhlenbeckPulledRm04At S basisAt iota q.1 q.2)
         (fiberRegionSet (I := I) (M := M) basisAt K q.1 q.2))
@@ -1261,65 +1268,65 @@ private theorem fiberRegionPropagationOn_of_flatSupport
       dsimp [fiberRegionSet]
       rw [max_eq_left (show (0 : ℝ) ≤ q.1 from hq.1.1)])
   let hsupport_cont : ∀ ν : (x : M) → Tensor04At (I := I) (M := M) x, ∀ x : M,
-      ContinuousOn (fun t : ℝ => fiberRegionSupport hT (I := I) (M := M) S basisAt K t x (ν x))
+      ContinuousOn (fun t : ℝ => fiberRegionSupport (I := I) (M := M) S basisAt K t x (ν x))
         (Set.Icc 0 T) := by
     intro ν x
-    have h := regionSupport_continuousOn_time (I := I) (S.base.metric 0) basisAt (T := T) hK x (ν x)
+    have h := regionSupport_continuousOn_time (I := I) (S.metric 0) basisAt (T := T) hK x (ν x)
     refine h.congr ?_
     intro t ht
     dsimp [fiberRegionSupport]
     rw [max_eq_left ht.1]
   let hsupport_time : ∀ ν : (x : M) → Tensor04At (I := I) (M := M) x,
       ∀ t : ℝ, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M,
-      HasDerivAt (fun s : ℝ => fiberRegionSupport hT (I := I) (M := M) S basisAt K s x (ν x))
-        (fiberRegionSupportDeriv hT (I := I) (M := M) S basisAt hK t x (ν x)) t := by
+      HasDerivAt (fun s : ℝ => fiberRegionSupport (I := I) (M := M) S basisAt K s x (ν x))
+        (fiberRegionSupportDeriv (I := I) (M := M) S basisAt hK t x (ν x)) t := by
     intro ν t ht htpos x
-    have hmain := regionSupport_hasDerivAt_time (I := I) (S.base.metric 0) basisAt hK htpos x (ν x)
-    have heq : (fun s : ℝ => fiberRegionSupport hT (I := I) (M := M) S basisAt K s x (ν x)) =ᶠ[𝓝 t]
-        fun τ : ℝ => regionSupport (I := I) (S.base.metric 0) basisAt K τ x (ν x) := by
+    have hmain := regionSupport_hasDerivAt_time (I := I) (S.metric 0) basisAt hK htpos x (ν x)
+    have heq : (fun s : ℝ => fiberRegionSupport (I := I) (M := M) S basisAt K s x (ν x)) =ᶠ[𝓝 t]
+        fun τ : ℝ => regionSupport (I := I) (S.metric 0) basisAt K τ x (ν x) := by
       have hpos : Set.Ioi (t / 2) ∈ 𝓝 t := Ioi_mem_nhds (half_lt_self htpos)
       filter_upwards [hpos] with s hs
       dsimp [fiberRegionSupport]
       have hmax : max s 0 = s := max_eq_left (le_of_lt (lt_trans (by positivity : (0 : ℝ) < t / 2) hs))
       rw [hmax]
-    have hmain' : HasDerivAt (fun s : ℝ => fiberRegionSupport hT (I := I) (M := M) S basisAt K s x (ν x))
-        (regionSupportDeriv (I := I) (S.base.metric 0) basisAt hK t x (ν x)) t :=
+    have hmain' : HasDerivAt (fun s : ℝ => fiberRegionSupport (I := I) (M := M) S basisAt K s x (ν x))
+        (regionSupportDeriv (I := I) (S.metric 0) basisAt hK t x (ν x)) t :=
       hmain.congr_of_eventuallyEq heq
     simpa [fiberRegionSupportDeriv] using hmain'
   let htangent : ∀ t : ℝ, t ∈ Set.Icc 0 T → 0 < t → ∀ x : M, ∀ p : Tensor04At (I := I) (M := M) x,
       p ∈ fiberRegionSet (I := I) (M := M) basisAt K t x →
       ∀ ν : Tensor04At (I := I) (M := M) x,
-        ν ∈ regionNormalDirections (I := I) (S.base.metric 0) basisAt x →
-        fiberRegionSupport hT (I := I) (M := M) S basisAt K t x ν = inner ℝ ν p →
-        fiberRegionSource hT (I := I) (M := M) S basisAt x p ν ≤
-          fiberRegionSupportDeriv hT (I := I) (M := M) S basisAt hK t x ν := by
+        ν ∈ regionNormalDirections (I := I) (S.metric 0) basisAt x →
+        fiberRegionSupport (I := I) (M := M) S basisAt K t x ν = inner ℝ ν p →
+        fiberRegionSource (I := I) (M := M) S basisAt x p ν ≤
+          fiberRegionSupportDeriv (I := I) (M := M) S basisAt hK t x ν := by
     intro t ht htpos x p hp ν hν htangent
     have hmax : max t 0 = t := max_eq_left ht.1
     have hp' : p ∈ fiberHamiltonIveyRegion basisAt K t x := by
       dsimp [fiberRegionSet] at hp
       rwa [hmax] at hp
-    have hin : inner ℝ ν p = inner0S (I := I) (S.base.metric 0) x 4 ν p :=
-      tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x ν p
-    have hsup' : regionSupport (I := I) (S.base.metric 0) basisAt K t x ν =
-        inner0S (I := I) (S.base.metric 0) x 4 ν p := by
+    have hin : inner ℝ ν p = inner0S (I := I) (S.metric 0) x 4 ν p :=
+      tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x ν p
+    have hsup' : regionSupport (I := I) (S.metric 0) basisAt K t x ν =
+        inner0S (I := I) (S.metric 0) x 4 ν p := by
       dsimp [fiberRegionSupport] at htangent
       rw [hmax] at htangent
       rw [hin] at htangent
       exact htangent
-    exact regionSource_le_regionSupportDeriv_of_tangent (I := I) (S.base.metric 0) basisAt horth0 hK
+    exact regionSource_le_regionSupportDeriv_of_tangent (I := I) (S.metric 0) basisAt horth0 hK
       htpos x hp' hν hsup'
   have hres : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M,
       uhlenbeckPulledRm04At S basisAt iota t x ∈ fiberRegionSet (I := I) (M := M) basisAt K t x :=
     bundle_closed_convex_time_dependent_heat_reaction_mem_of_support_tangent
       (V := fun x : M => Tensor04At (I := I) (M := M) x)
-      (flowG (I := I) S) hT
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) hT
       (fiberRegionFlat (I := I) (M := M) S basisAt iota)
       (fun t x => fiberRegionSet (I := I) (M := M) basisAt K t x)
-      (regionNormalDirections (I := I) (S.base.metric 0) basisAt)
-      (fiberRegionSupport hT (I := I) (M := M) S basisAt K)
-      (fiberRegionSupportDeriv hT (I := I) (M := M) S basisAt hK)
+      (regionNormalDirections (I := I) (S.metric 0) basisAt)
+      (fiberRegionSupport (I := I) (M := M) S basisAt K)
+      (fiberRegionSupportDeriv (I := I) (M := M) S basisAt hK)
       hCclosed hCconvex hCne hsupp hsupport_sup hNnormal
-      (fun _ => fiberRegionSource hT (I := I) (M := M) S basisAt)
+      (fun _ => fiberRegionSource (I := I) (M := M) S basisAt)
       (uhlenbeckPulledRm04At S basisAt iota)
       hsol R hbound 0 (fun t _ x => by
         rw [Metric.infDist_zero_of_mem (hCzero t x)]) L
@@ -1336,7 +1343,7 @@ section FiberHeatReactionSolution
 
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 
 omit [CompleteSpace E] [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M]
   [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
@@ -1372,15 +1379,15 @@ private theorem sum_fin4_eq_sum_i_j_k_l (F : (Fin 4 → Fin 3) → ℝ) :
     rfl
 
 variable {T : ℝ} (hT : 0 < T) [I.Boundaryless]
-variable (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-variable (hS : IsSolutionOn (I := I) S)
+variable (S : SolutionFamily (I := I) (M := M))
+variable (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
 variable (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
 variable (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-variable (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+variable (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
 
 omit [CompleteSpace E] [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [IsManifold I ∞ M] in
 private theorem compUhlenbeck_mem_algebraicCurvatureTensorSubmodule
     {x : M}
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -1419,9 +1426,10 @@ private theorem compUhlenbeck_mem_algebraicCurvatureTensorSubmodule
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M]
   [I.Boundaryless] in
+omit [CompleteSpace E] [IsManifold I 1 M] in
 private theorem curvatureOperatorMatrixAt_compU_eq_moving
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
@@ -1435,10 +1443,10 @@ private theorem curvatureOperatorMatrixAt_compU_eq_moving
           (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t),
           compUhlenbeck_mem_algebraicCurvatureTensorSubmodule basisAt iota t A⟩ =
       curvatureOperatorMatrixAt (I := I) x
-        (uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x) A := by
+        (uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x) A := by
   classical
   let moving : Module.Basis (Fin 3) Real (TangentSpace I x) :=
-    uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x
+    uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x
   ext p q
   unfold curvatureOperatorMatrixAt
   rw [tensor04StandardAt_compContinuousLinearMap (A : Tensor04At (I := I) (M := M) x)
@@ -1478,7 +1486,7 @@ end FiberHeatReactionSolution
 
 section FiberHeatReactionSolutionProof
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm
 
 omit [CompleteSpace E] [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M]
   [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
@@ -1638,13 +1646,13 @@ private theorem mdiffAt_const_mul {f : M → ℝ} {x : M} (c : ℝ)
   exact hf.mul (mdifferentiableAt_const (I := I) (I' := 𝓘(Real, Real)) (c := c) (x := x))
 
 omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem TotalNabla0SRealizes.deriv_linear_combination {s : ℕ}
+private theorem DimensionThree.HamiltonIvey.deriv_linear_combination {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
-    {α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {α : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s}
-    {nablaAlpha : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    {nablaAlpha : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1)}
-    (h : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (h : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov α nablaAlpha)
     {ι : Type*} [Fintype ι]
     (perms : ι → Equiv.Perm (Fin s)) (c : ι → ℝ)
@@ -1661,11 +1669,11 @@ private theorem TotalNabla0SRealizes.deriv_linear_combination {s : ℕ}
           ∑ a : Fin s, α x (Function.update (fun b : Fin s => V (perms k b) x) a
             ((cov (fun p : M => V (perms k a) p) x) (X x))) := by
     intro k
-    exact TotalNabla0SRealizes.eval_smooth_slots (I := I) h X (fun a : Fin s => V (perms k a)) x
+    exact DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes.eval_smooth_slots (I := I) h X (fun a : Fin s => V (perms k a)) x
   have hgdiff : ∀ k : ι, MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => α p (fun a : Fin s => V (perms k a) p)) x := by
     intro k
-    exact (tensor0SField_eval_smooth_slots_contMDiffAt (I := I) α
+    exact (DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt (I := I) α
       (fun a : Fin s => V (perms k a)) x).mdifferentiableAt (by simp)
   have hgzero : (fun p : M => ∑ k : ι, c k * α p (fun a : Fin s => V (perms k a) p)) =ᶠ[𝓝 x]
       fun _ : M => (0 : Real) := by
@@ -1688,13 +1696,13 @@ private theorem TotalNabla0SRealizes.deriv_linear_combination {s : ℕ}
             funext p
             simp [Finset.sum_apply]
           rw [hfun]
-          rw [mvfderiv_finset_sum (I := I) (t := Finset.univ)
+          rw [oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
             (f := fun k : ι => fun p : M => c k * α p (fun a : Fin s => V (perms k a) p))
             (x := x) (v := X x) (by
               intro k _
               exact mdiffAt_const_mul (c k) (hgdiff k))]
       _ = 0 := by
-          rw [mvfderiv_congr_eventually (I := I) (v := X x) hgzero]
+          rw [oneForm_mvfderiv_congr_eventually (I := I) (v := X x) hgzero]
           exact mvfderiv_zero_at (I := I) (X x)
   have hreindex : ∀ k : ι,
       (∑ a : Fin s, α x (Function.update (fun b : Fin s => V (perms k b) x) a
@@ -1808,153 +1816,49 @@ variable {D : RealTimeInterval}
 
 omit [SigmaCompactSpace M] in
 private theorem nablaKRm04Field_one_anti12_cond
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (u : TangentSpace I x) (slots : Fin 4 → TangentSpace I x) :
-    (nablaKRm04Field (I := I) S t 1 x)
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x)
         (Fin.cons u (slots ∘ Equiv.swap (0 : Fin 4) (1 : Fin 4))) +
-      (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u slots) = 0 := by
-  classical
-  let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-      (n := (⊤ : ℕ∞)) x u).choose
-  have hX : X x = u :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-      (n := (⊤ : ℕ∞)) x u).choose_spec
-  let V : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    fun a => (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-      (n := (⊤ : ℕ∞)) x (slots a)).choose
-  have hV : ∀ a : Fin 4, V a x = slots a := fun a =>
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-      (n := (⊤ : ℕ∞)) x (slots a)).choose_spec
-  let perms : Bool → Equiv.Perm (Fin 4) :=
-    fun k => if k then Equiv.swap (0 : Fin 4) (1 : Fin 4) else 1
-  let c : Bool → ℝ := fun _ => 1
-  have hhid : ∀ p : M, ∀ s : Fin 4 → TangentSpace I p,
-      (∑ k : Bool, c k * (S.base.rm04 t p) (fun a : Fin 4 => s (perms k a))) = 0 := by
-    intro p s
-    have hA : (S.base.rm04 t p) = metricRm04At (I := I) (M := M) (S.base.metric t) p := by
-      rfl
-    have hform := (mem_algebraicCurvatureTensorSubmodule_iff_symmetries (I := I) (M := M)).1
-      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric t) p)
-    have h1 := hform.1 (s 0) (s 1) (s 2) (s 3)
-    rw [Fintype.sum_bool]
-    change (1 : ℝ) * (S.base.rm04 t p)
-          (fun a : Fin 4 => s (Equiv.swap (0 : Fin 4) (1 : Fin 4) a)) +
-      (1 : ℝ) * (S.base.rm04 t p) (fun a : Fin 4 => s a) = 0
-    simp only [one_mul]
-    rw [vec4_comp_swap01 s, vec4_self s, hA]
-    change tensor04StandardAt (I := I) (M := M) (metricRm04At (I := I) (M := M) (S.base.metric t) p)
-        (s 1) (s 0) (s 2) (s 3) +
-      tensor04StandardAt (I := I) (M := M) (metricRm04At (I := I) (M := M) (S.base.metric t) p)
-        (s 0) (s 1) (s 2) (s 3) = 0
-    rw [h1]
-    ring
-  have hmain := TotalNabla0SRealizes.deriv_linear_combination
-    (I := I) (s := 4) (cov := S.family.connection t)
-    (α := S.base.rm04 t) (nablaAlpha := nablaKRm04Field (I := I) S t 1)
-    (h := nablaKRm04Field_realizes (I := I) S t 0)
-    (perms := perms) (c := c)
-    (hid := hhid) X V x
-  have hsum' : (nablaKRm04Field (I := I) S t 1 x)
-        (Fin.cons u (fun a : Fin 4 => V (Equiv.swap (0 : Fin 4) (1 : Fin 4) a) x)) +
-      (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u (fun a : Fin 4 => V a x)) = 0 := by
-    rw [Fintype.sum_bool] at hmain
-    rw [hX] at hmain
-    change (1 : ℝ) * (nablaKRm04Field (I := I) S t 1 x)
-        (Fin.cons u (fun a : Fin 4 => V (Equiv.swap (0 : Fin 4) (1 : Fin 4) a) x)) +
-      (1 : ℝ) * (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u (fun a : Fin 4 => V a x)) = 0 at hmain
-    simpa using hmain
-  have hVat : (fun a : Fin 4 => V a x) = slots := by
-    funext a
-    exact hV a
-  have hswapV : (fun a : Fin 4 => V (Equiv.swap (0 : Fin 4) (1 : Fin 4) a) x) =
-      slots ∘ Equiv.swap (0 : Fin 4) (1 : Fin 4) := by
-    funext a
-    exact hV (Equiv.swap (0 : Fin 4) (1 : Fin 4) a)
-  calc
-    (nablaKRm04Field (I := I) S t 1 x)
-        (Fin.cons u (slots ∘ Equiv.swap (0 : Fin 4) (1 : Fin 4))) +
-      (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u slots)
-        = (nablaKRm04Field (I := I) S t 1 x)
-            (Fin.cons u (fun a : Fin 4 => V (Equiv.swap (0 : Fin 4) (1 : Fin 4) a) x)) +
-          (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u (fun a : Fin 4 => V a x)) := by
-          rw [← hswapV, ← hVat]
-    _ = 0 := hsum'
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x) (Fin.cons u slots) = 0 := by
+  have hA := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t 0
+  have hAlg : ∀ y : M, IsAlgCurvForm
+      (fun X Y Z W : TangentSpace I y =>
+        tensor04StandardAt (I := I) (M := M) (S.rm04 t y) X Y Z W) := by
+    intro y
+    exact mem_algebraicCurvatureTensorSubmodule.mp
+      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric t) y)
+  have h := (isAlgCurvForm_nabla (I := I) (cov := S.connection t)
+    (α := S.rm04 t) (nablaα := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1)
+    hA hAlg x u (slots 0) (slots 1) (slots 2) (slots 3)).1
+  change (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x)
+      (Fin.cons u (fun a : Fin 4 => slots (Equiv.swap (0 : Fin 4) (1 : Fin 4) a))) +
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x) (Fin.cons u (fun a : Fin 4 => slots a)) = 0
+  rw [vec4_self slots, vec4_comp_swap01 slots]
+  linarith
 
 omit [SigmaCompactSpace M] in
 private theorem nablaKRm04Field_one_anti34_cond
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (x : M)
     (u : TangentSpace I x) (slots : Fin 4 → TangentSpace I x) :
-    (nablaKRm04Field (I := I) S t 1 x)
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x)
         (Fin.cons u (slots ∘ Equiv.swap (2 : Fin 4) (3 : Fin 4))) +
-      (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u slots) = 0 := by
-  classical
-  let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-      (n := (⊤ : ℕ∞)) x u).choose
-  have hX : X x = u :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-      (n := (⊤ : ℕ∞)) x u).choose_spec
-  let V : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    fun a => (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-      (n := (⊤ : ℕ∞)) x (slots a)).choose
-  have hV : ∀ a : Fin 4, V a x = slots a := fun a =>
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
-      (n := (⊤ : ℕ∞)) x (slots a)).choose_spec
-  let perms : Bool → Equiv.Perm (Fin 4) :=
-    fun k => if k then Equiv.swap (2 : Fin 4) (3 : Fin 4) else 1
-  let c : Bool → ℝ := fun _ => 1
-  have hhid : ∀ p : M, ∀ s : Fin 4 → TangentSpace I p,
-      (∑ k : Bool, c k * (S.base.rm04 t p) (fun a : Fin 4 => s (perms k a))) = 0 := by
-    intro p s
-    have hA : (S.base.rm04 t p) = metricRm04At (I := I) (M := M) (S.base.metric t) p := by
-      rfl
-    have hform := (mem_algebraicCurvatureTensorSubmodule_iff_symmetries (I := I) (M := M)).1
-      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric t) p)
-    have h1 := hform.2.1 (s 0) (s 1) (s 2) (s 3)
-    rw [Fintype.sum_bool]
-    change (1 : ℝ) * (S.base.rm04 t p)
-          (fun a : Fin 4 => s (Equiv.swap (2 : Fin 4) (3 : Fin 4) a)) +
-      (1 : ℝ) * (S.base.rm04 t p) (fun a : Fin 4 => s a) = 0
-    simp only [one_mul]
-    rw [vec4_comp_swap23 s, vec4_self s, hA]
-    change tensor04StandardAt (I := I) (M := M) (metricRm04At (I := I) (M := M) (S.base.metric t) p)
-        (s 0) (s 1) (s 3) (s 2) +
-      tensor04StandardAt (I := I) (M := M) (metricRm04At (I := I) (M := M) (S.base.metric t) p)
-        (s 0) (s 1) (s 2) (s 3) = 0
-    rw [h1]
-    ring
-  have hmain := TotalNabla0SRealizes.deriv_linear_combination
-    (I := I) (s := 4) (cov := S.family.connection t)
-    (α := S.base.rm04 t) (nablaAlpha := nablaKRm04Field (I := I) S t 1)
-    (h := nablaKRm04Field_realizes (I := I) S t 0)
-    (perms := perms) (c := c)
-    (hid := hhid) X V x
-  have hsum' : (nablaKRm04Field (I := I) S t 1 x)
-        (Fin.cons u (fun a : Fin 4 => V (Equiv.swap (2 : Fin 4) (3 : Fin 4) a) x)) +
-      (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u (fun a : Fin 4 => V a x)) = 0 := by
-    rw [Fintype.sum_bool] at hmain
-    rw [hX] at hmain
-    change (1 : ℝ) * (nablaKRm04Field (I := I) S t 1 x)
-        (Fin.cons u (fun a : Fin 4 => V (Equiv.swap (2 : Fin 4) (3 : Fin 4) a) x)) +
-      (1 : ℝ) * (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u (fun a : Fin 4 => V a x)) = 0 at hmain
-    simpa using hmain
-  have hVat : (fun a : Fin 4 => V a x) = slots := by
-    funext a
-    exact hV a
-  have hswapV : (fun a : Fin 4 => V (Equiv.swap (2 : Fin 4) (3 : Fin 4) a) x) =
-      slots ∘ Equiv.swap (2 : Fin 4) (3 : Fin 4) := by
-    funext a
-    exact hV (Equiv.swap (2 : Fin 4) (3 : Fin 4) a)
-  calc
-    (nablaKRm04Field (I := I) S t 1 x)
-        (Fin.cons u (slots ∘ Equiv.swap (2 : Fin 4) (3 : Fin 4))) +
-      (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u slots)
-        = (nablaKRm04Field (I := I) S t 1 x)
-            (Fin.cons u (fun a : Fin 4 => V (Equiv.swap (2 : Fin 4) (3 : Fin 4) a) x)) +
-          (nablaKRm04Field (I := I) S t 1 x) (Fin.cons u (fun a : Fin 4 => V a x)) := by
-          rw [← hswapV, ← hVat]
-    _ = 0 := hsum'
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x) (Fin.cons u slots) = 0 := by
+  have hA := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t 0
+  have hAlg : ∀ y : M, IsAlgCurvForm
+      (fun X Y Z W : TangentSpace I y =>
+        tensor04StandardAt (I := I) (M := M) (S.rm04 t y) X Y Z W) := by
+    intro y
+    exact mem_algebraicCurvatureTensorSubmodule.mp
+      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric t) y)
+  have h := (isAlgCurvForm_nabla (I := I) (cov := S.connection t)
+    (α := S.rm04 t) (nablaα := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1)
+    hA hAlg x u (slots 0) (slots 1) (slots 2) (slots 3)).2.1
+  change (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x)
+      (Fin.cons u (fun a : Fin 4 => slots (Equiv.swap (2 : Fin 4) (3 : Fin 4) a))) +
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1 x) (Fin.cons u (fun a : Fin 4 => slots a)) = 0
+  rw [vec4_self slots, vec4_comp_swap23 slots]
+  linarith
 
 omit [CompleteSpace E] [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M]
   [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
@@ -1976,38 +1880,38 @@ private theorem vec4_self_refl {x : M} (s : Fin 4 → TangentSpace I x) :
 
 omit [SigmaCompactSpace M] in
 private theorem rm04BianchiCond'
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (p : M)
     (s : Fin 4 → TangentSpace I p) :
-    tensor04StandardAt (I := I) (M := M) (S.base.rm04 t p) (s 0) (s 1) (s 2) (s 3) +
-      tensor04StandardAt (I := I) (M := M) (S.base.rm04 t p) (s 1) (s 2) (s 0) (s 3) +
-        tensor04StandardAt (I := I) (M := M) (S.base.rm04 t p) (s 2) (s 0) (s 1) (s 3) = 0 := by
-  have hmem : (S.base.rm04 t p) ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) p :=
-    metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric t) p
+    tensor04StandardAt (I := I) (M := M) (S.rm04 t p) (s 0) (s 1) (s 2) (s 3) +
+      tensor04StandardAt (I := I) (M := M) (S.rm04 t p) (s 1) (s 2) (s 0) (s 3) +
+        tensor04StandardAt (I := I) (M := M) (S.rm04 t p) (s 2) (s 0) (s 1) (s 3) = 0 := by
+  have hmem : (S.rm04 t p) ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) p :=
+    metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric t) p
   have hform := (mem_algebraicCurvatureTensorSubmodule_iff_symmetries (I := I) (M := M)).1 hmem
   exact hform.2.2 (s 0) (s 1) (s 2) (s 3)
 
 omit [SigmaCompactSpace M] in
 private theorem rm04BianchiCond
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (p : M)
+    (S : SolutionFamily (I := I) (M := M)) (t : Real) (p : M)
     (s : Fin 4 → TangentSpace I p) :
-    (S.base.rm04 t p) (fun a : Fin 4 => s ((Equiv.refl (Fin 4)) a)) +
-      (S.base.rm04 t p) (fun a : Fin 4 => s (finCycle012 a)) +
-        (S.base.rm04 t p) (fun a : Fin 4 => s ((finCycle012.trans finCycle012) a)) = 0 := by
+    (S.rm04 t p) (fun a : Fin 4 => s ((Equiv.refl (Fin 4)) a)) +
+      (S.rm04 t p) (fun a : Fin 4 => s (finCycle012 a)) +
+        (S.rm04 t p) (fun a : Fin 4 => s ((finCycle012.trans finCycle012) a)) = 0 := by
   rw [vec4_self_refl s]
   rw [vec4_comp_cycle012 s, vec4_comp_cycle012_sq s]
   have h1 := rm04BianchiCond' S t p s
-  rw [show tensor04StandardAt (I := I) (M := M) (S.base.rm04 t p) (s 0) (s 1) (s 2) (s 3) =
-      (S.base.rm04 t p) (vec4 (I := I) (s 0) (s 1) (s 2) (s 3)) by rfl,
-    show tensor04StandardAt (I := I) (M := M) (S.base.rm04 t p) (s 1) (s 2) (s 0) (s 3) =
-      (S.base.rm04 t p) (vec4 (I := I) (s 1) (s 2) (s 0) (s 3)) by rfl,
-    show tensor04StandardAt (I := I) (M := M) (S.base.rm04 t p) (s 2) (s 0) (s 1) (s 3) =
-      (S.base.rm04 t p) (vec4 (I := I) (s 2) (s 0) (s 1) (s 3)) by rfl] at h1
+  rw [show tensor04StandardAt (I := I) (M := M) (S.rm04 t p) (s 0) (s 1) (s 2) (s 3) =
+      (S.rm04 t p) (vec4 (I := I) (s 0) (s 1) (s 2) (s 3)) by rfl,
+    show tensor04StandardAt (I := I) (M := M) (S.rm04 t p) (s 1) (s 2) (s 0) (s 3) =
+      (S.rm04 t p) (vec4 (I := I) (s 1) (s 2) (s 0) (s 3)) by rfl,
+    show tensor04StandardAt (I := I) (M := M) (S.rm04 t p) (s 2) (s 0) (s 1) (s 3) =
+      (S.rm04 t p) (vec4 (I := I) (s 2) (s 0) (s 1) (s 3)) by rfl] at h1
   nlinarith
 
 end RoughLapAlgebraic
 
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Dim3Reaction
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -2017,168 +1921,74 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
 variable [SigmaCompactSpace M] [T2Space M]
 variable {T : ℝ} (hT : 0 < T) [I.Boundaryless]
-variable (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-variable (hS : IsSolutionOn (I := I) S)
+variable (S : SolutionFamily (I := I) (M := M))
+variable (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
 variable (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
 variable (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-variable (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+variable (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
 variable (iota : MatrixComp M (Fin 3))
 variable (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
 variable (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
   movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
   movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
 
-
 section Helpers
 
-omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [CompleteSpace E] [IsManifold I 1 M] in
 private theorem fiberInner_compUhlenbeck_isometry_tensor
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M)
     (X Y : Tensor04At (I := I) (M := M) x) :
-    inner0S (I := I) (S.base.metric 0) x 4
+    inner0S (I := I) (S.metric 0) x 4
         (X.compContinuousLinearMap (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t))
         (Y.compContinuousLinearMap (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t)) =
-      inner0S (I := I) (S.base.metric t) x 4 X Y := by
-  classical
-  let moving : Module.Basis (Fin 3) Real (TangentSpace I x) :=
-    uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x
-  have hmovingOrth : ∀ i j : Fin 3,
-      (S.base.metric t).inner x (moving i) (moving j) = delta3 i j := by
-    intro i j
-    dsimp [moving]
-    exact uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M) hT S basisAt iota hiota0 hgram x
-      (horth0 x) ht i j
-  have hinv0 : MetricInverseInBasis (I := I) (S.base.metric 0) x (basisAt x)
-      (identityInvMetric (Idx := Fin 3)) := by
-    have h := Tensor0SBundle.metricInverseInBasis_identity_of_orthonormal (I := I)
-      (S.base.metric 0) (basisAt x) (by
-        intro i j
-        simpa [delta3] using horth0 x i j)
-    exact h
-  have hinvT : MetricInverseInBasis (I := I) (S.base.metric t) x moving
-      (identityInvMetric (Idx := Fin 3)) := by
-    have h := Tensor0SBundle.metricInverseInBasis_identity_of_orthonormal (I := I)
-      (S.base.metric t) moving hmovingOrth
-    exact h
-  have hU : ∀ a : Fin 3,
-      uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x a) = moving a := by
-    intro a
-    exact (uhlenbeckMovingBasis_apply (I := I) (M := M) hT S basisAt iota hiota0 hgram t ht x a).symm
-  let Xc : Tensor04At (I := I) (M := M) x :=
-    X.compContinuousLinearMap (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t)
-  let Yc : Tensor04At (I := I) (M := M) x :=
-    Y.compContinuousLinearMap (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t)
-  have hleft : inner0S (I := I) (S.base.metric 0) x 4 Xc Yc =
-      coordInner0S (I := I) (x := x) 4 (identityInvMetric (Idx := Fin 3)) Xc Yc (basisAt x) := by
-    exact inner0S_eq_coord (I := I) (S.base.metric 0) x 4 (basisAt x)
-      (identityInvMetric (Idx := Fin 3)) hinv0 Xc Yc
-  have hright : inner0S (I := I) (S.base.metric t) x 4 X Y =
-      coordInner0S (I := I) (x := x) 4 (identityInvMetric (Idx := Fin 3)) X Y moving := by
-    exact inner0S_eq_coord (I := I) (S.base.metric t) x 4 moving
-      (identityInvMetric (Idx := Fin 3)) hinvT X Y
-  have hXcomp : ∀ I0 : Fin 4 → Fin 3,
-      tensor0SComponent (I := I) Xc (fun i : Fin 3 => basisAt x i) I0 =
-        tensor0SComponent (I := I) X (fun i : Fin 3 => moving i) I0 := by
-    intro I0
-    change (X : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ)
-        (fun a : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x (I0 a))) =
-      (X : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ)
-        (fun a : Fin 4 => moving (I0 a))
-    have harg : (fun a : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x (I0 a))) =
-        fun a : Fin 4 => moving (I0 a) := by
-      funext a
-      exact hU (I0 a)
-    rw [harg]
-  have hYcomp : ∀ J0 : Fin 4 → Fin 3,
-      tensor0SComponent (I := I) Yc (fun i : Fin 3 => basisAt x i) J0 =
-        tensor0SComponent (I := I) Y (fun i : Fin 3 => moving i) J0 := by
-    intro J0
-    change (Y : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ)
-        (fun a : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x (J0 a))) =
-      (Y : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => TangentSpace I x) ℝ)
-        (fun a : Fin 4 => moving (J0 a))
-    have harg : (fun a : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t (basisAt x (J0 a))) =
-        fun a : Fin 4 => moving (J0 a) := by
-      funext a
-      exact hU (J0 a)
-    rw [harg]
-  calc
-    inner0S (I := I) (S.base.metric 0) x 4 Xc Yc
-        = coordInner0S (I := I) (x := x) 4 (identityInvMetric (Idx := Fin 3)) Xc Yc (basisAt x) := hleft
-    _ = coordInner0S (I := I) (x := x) 4 (identityInvMetric (Idx := Fin 3)) X Y moving := by
-          unfold coordInner0S
-          apply Finset.sum_congr rfl
-          intro I0 _
-          apply Finset.sum_congr rfl
-          intro J0 _
-          rw [hXcomp I0, hYcomp J0]
-    _ = inner0S (I := I) (S.base.metric t) x 4 X Y := hright.symm
+      inner0S (I := I) (S.metric t) x 4 X Y := by
+  let e : TangentSpace I x ≃L[Real] TangentSpace I x :=
+    (uhlenbeckEndomorphismLinearEquivAt S basisAt iota hiota0 hgram ht x).toContinuousLinearEquiv
+  have he : ∀ v w : TangentSpace I x,
+      (S.metric t).inner x (e v) (e w) =
+        (S.metric 0).inner x v w := by
+    intro v w
+    have hv : e v = uhlenbeckEndomorphismAt (basisAt x) iota t v := rfl
+    have hw : e w = uhlenbeckEndomorphismAt (basisAt x) iota t w := rfl
+    rw [hv, hw]
+    exact uhlenbeckEndomorphism_isometry (I := I) (M := M)
+      S basisAt iota hiota0 hgram ht x v w
+  have hU : (fun _ : Fin 4 => e.toContinuousLinearMap) =
+      (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) := by
+    funext i
+    ext v
+    rfl
+  simpa only [e, hU] using DifferentialGeometry.Geometry.Metric.TensorInner.inner0S_comp_of_isometry (I := I) (M := M)
+    (g0 := S.metric 0) (g1 := S.metric t) (p := x) (y := x)
+    e he 4 X Y
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [IsManifold I 1 M] in
 private lemma fiberRegion_tensor_sum_antiPair
     {n : ℕ} {x : M}
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) n x)
+    (β : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) n x)
     (s d : Fin n → TangentSpace I x)
     (σ : Fin n → Fin n)
     (hσinv : ∀ a : Fin n, σ (σ a) = a)
     (hβ : ∀ u : Fin n → TangentSpace I x, β u + β (u ∘ σ) = 0) :
     (∑ a : Fin n, β (Function.update s a (d a))) +
         (∑ a : Fin n, β (Function.update (s ∘ σ) a (d (σ a)))) = 0 := by
-  classical
-  have hupdate : ∀ a : Fin n,
-      Function.update (s ∘ σ) (σ a) (d a) = (Function.update s a (d a)) ∘ σ := by
-    intro a
-    funext b
-    by_cases h : b = σ a
-    · have hb : σ b = a := by
-        rw [h]
-        exact hσinv a
-      simp [Function.update, h, hσinv a]
-    · have hb : σ b ≠ a := by
-        intro hb
-        apply h
-        have hσb : σ (σ b) = σ a := congrArg σ hb
-        rwa [hσinv b] at hσb
-      simp [Function.update, h, hb]
-  have hreindex : (∑ a : Fin n, β (Function.update (s ∘ σ) a (d (σ a)))) =
-      ∑ a : Fin n, β (Function.update (s ∘ σ) (σ a) (d a)) := by
-    refine Finset.sum_bij (fun a _ => σ a) ?_ ?_ ?_ ?_
-    · intro a ha
-      simp
-    · intro a₁ ha₁ a₂ ha₂ h
-      have h' := congrArg σ h
-      rwa [hσinv a₁, hσinv a₂] at h'
-    · intro b hb
-      refine ⟨σ b, by simp, ?_⟩
-      exact hσinv b
-    · intro a ha
-      rw [hσinv a]
-  calc
-    (∑ a : Fin n, β (Function.update s a (d a))) +
-        (∑ a : Fin n, β (Function.update (s ∘ σ) a (d (σ a))))
-        = (∑ a : Fin n, β (Function.update s a (d a))) +
-            (∑ a : Fin n, β (Function.update (s ∘ σ) (σ a) (d a))) := by
-          rw [hreindex]
-    _ = (∑ a : Fin n, (β (Function.update s a (d a)) +
-          β (Function.update (s ∘ σ) (σ a) (d a)))) := by
-          simp [Finset.sum_add_distrib]
-    _ = 0 := by
-          simp [hupdate, hβ]
+  exact DifferentialGeometry.Analysis.Multilinear.sum_update_add_sum_update_comp_of_antisymm β s d σ hσinv hβ
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [IsManifold I 1 M] in
 private lemma fiberRegion_tensor_sum_cyclePair
     {n : ℕ} {x : M}
-    (β : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) n x)
+    (β : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) n x)
     (s d : Fin n → TangentSpace I x)
     (τ : Fin n → Fin n)
     (hτ3id : ∀ a : Fin n, τ (τ (τ a)) = a)
@@ -2186,84 +1996,14 @@ private lemma fiberRegion_tensor_sum_cyclePair
     (∑ a : Fin n, β (Function.update s a (d a))) +
         (∑ a : Fin n, β (Function.update (s ∘ τ) a (d (τ a)))) +
         (∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) a (d (τ (τ a))))) = 0 := by
-  classical
-  have hupdate1 : ∀ a : Fin n,
-      Function.update (s ∘ τ) (τ (τ a)) (d a) = (Function.update s a (d a)) ∘ τ := by
-    intro a
-    funext b
-    by_cases h : b = τ (τ a)
-    · have hb : τ b = a := by
-        rw [h]
-        exact hτ3id a
-      simp [Function.update, h, hτ3id a]
-    · have hb : τ b ≠ a := by
-        intro hb
-        apply h
-        have hτb : τ (τ (τ b)) = τ (τ a) := congrArg τ (congrArg τ hb)
-        rwa [hτ3id b] at hτb
-      simp [Function.update, h, hb]
-  have hupdate2 : ∀ a : Fin n,
-      Function.update (s ∘ τ ∘ τ) (τ a) (d a) = (Function.update s a (d a)) ∘ τ ∘ τ := by
-    intro a
-    funext b
-    by_cases h : b = τ a
-    · have hb : τ (τ b) = a := by
-        rw [h]
-        exact hτ3id a
-      simp [Function.update, h, hτ3id a]
-    · have hb : τ (τ b) ≠ a := by
-        intro hb
-        apply h
-        have hτb : τ (τ (τ b)) = τ a := congrArg τ hb
-        rwa [hτ3id b] at hτb
-      simp [Function.update, h, hb]
-  have hreindex1 : (∑ a : Fin n, β (Function.update (s ∘ τ) a (d (τ a)))) =
-      ∑ a : Fin n, β (Function.update (s ∘ τ) (τ (τ a)) (d a)) := by
-    refine Finset.sum_bij (fun a _ => τ a) ?_ ?_ ?_ ?_
-    · intro a ha
-      simp
-    · intro a₁ ha₁ a₂ ha₂ h
-      have h' := congrArg τ (congrArg τ h)
-      rwa [hτ3id a₁, hτ3id a₂] at h'
-    · intro b hb
-      refine ⟨τ (τ b), by simp, ?_⟩
-      exact hτ3id b
-    · intro a ha
-      rw [hτ3id a]
-  have hreindex2 : (∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) a (d (τ (τ a))))) =
-      ∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) (τ a) (d a)) := by
-    refine Finset.sum_bij (fun a _ => τ (τ a)) ?_ ?_ ?_ ?_
-    · intro a ha
-      simp
-    · intro a₁ ha₁ a₂ ha₂ h
-      have h' := congrArg τ h
-      rwa [hτ3id a₁, hτ3id a₂] at h'
-    · intro b hb
-      refine ⟨τ b, by simp, ?_⟩
-      exact hτ3id b
-    · intro a ha
-      rw [hτ3id a]
-  calc
-    (∑ a : Fin n, β (Function.update s a (d a))) +
-        (∑ a : Fin n, β (Function.update (s ∘ τ) a (d (τ a)))) +
-        (∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) a (d (τ (τ a)))))
-        = (∑ a : Fin n, β (Function.update s a (d a))) +
-            (∑ a : Fin n, β (Function.update (s ∘ τ) (τ (τ a)) (d a))) +
-            (∑ a : Fin n, β (Function.update (s ∘ τ ∘ τ) (τ a) (d a))) := by
-          rw [hreindex1, hreindex2]
-    _ = (∑ a : Fin n, (β (Function.update s a (d a)) +
-          β (Function.update (s ∘ τ) (τ (τ a)) (d a)) +
-          β (Function.update (s ∘ τ ∘ τ) (τ a) (d a)))) := by
-          simp [Finset.sum_add_distrib]
-    _ = 0 := by
-          simp [hupdate1, hupdate2, hβ]
+  exact DifferentialGeometry.Analysis.Multilinear.sum_update_add_sum_update_comp_of_antisymm_three_cycle β s d τ hτ3id hβ
 
 omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma fiberRegion_nabla_of_algCurvForm
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
-    (nablaα : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 cov α nablaα)
+    (α : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
+    (nablaα : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
+    (hA : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 cov α nablaα)
     (hAlg : ∀ y : M, IsAlgCurvForm
       (fun X Y Z W : TangentSpace I y => tensor04StandardAt (I := I) (M := M) (α y) X Y Z W))
     (x : M) :
@@ -2272,331 +2012,7 @@ private lemma fiberRegion_nabla_of_algCurvForm
       nablaα x (Fin.cons u (vec4 X Y Z W)) = -nablaα x (Fin.cons u (vec4 X Y W Z)) ∧
       nablaα x (Fin.cons u (vec4 X Y Z W)) + nablaα x (Fin.cons u (vec4 Y Z X W)) +
         nablaα x (Fin.cons u (vec4 Z X Y W)) = 0 := by
-  classical
-  intro u X Y Z W
-  let U : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x u).choose
-  have hU : U x = u :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x u).choose_spec
-  let V : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    fun a => (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x
-      (vec4 X Y Z W a)).choose
-  have hV : ∀ a : Fin 4, V a x = vec4 X Y Z W a := fun a =>
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x
-      (vec4 X Y Z W a)).choose_spec
-  let s : Fin 4 → TangentSpace I x := fun b => V b x
-  let d : Fin 4 → TangentSpace I x := fun a => (cov (fun p : M => V a p) x) (U x)
-  let f : M → ℝ := fun p => α p (fun a : Fin 4 => V a p)
-  have hslots : (fun a : Fin 4 => V a x) = vec4 X Y Z W := by
-    funext a
-    exact hV a
-  have hderiv : nablaα x (Fin.cons u (vec4 X Y Z W)) =
-      mvfderiv (I := I) f x (U x) - ∑ a : Fin 4, α x (Function.update s a (d a)) := by
-    have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) hA U V x
-    simpa [hU, s, d, f, hslots] using h
-  have hmdiff_f : MDifferentiableAt I 𝓘(Real, Real) f x :=
-    ContMDiffAt.mdifferentiableAt
-      (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V x)
-      (by simp)
-  have hderiv_perm : ∀ (Wp : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-      (hW : (fun a : Fin 4 => Wp a x) = vec4 Y X Z W),
-      nablaα x (Fin.cons u (vec4 Y X Z W)) =
-        mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => Wp a p)) x (U x) -
-          ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => Wp b x) a
-            ((cov (fun p : M => Wp a p) x) (U x))) := by
-    intro Wp hW
-    have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) hA U Wp x
-    simpa [hU, hW] using h
-  have hanti1 : nablaα x (Fin.cons u (vec4 X Y Z W)) = -nablaα x (Fin.cons u (vec4 Y X Z W)) := by
-    let σ01 : Fin 4 → Fin 4 := fun a => if a = 0 then 1 else if a = 1 then 0 else a
-    let V01 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (σ01 a)
-    have hV01 : (fun a : Fin 4 => V01 a x) = vec4 Y X Z W := by
-      funext a
-      fin_cases a <;> simp [V01, σ01, hV, vec4]
-    have hderiv01 : nablaα x (Fin.cons u (vec4 Y X Z W)) =
-        mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V01 a p)) x (U x) -
-          ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V01 b x) a
-            ((cov (fun p : M => V01 a p) x) (U x))) := hderiv_perm V01 hV01
-    have hfun01 : (fun p : M => α p (fun a : Fin 4 => V01 a p)) =
-        fun p : M => -α p (fun a : Fin 4 => V a p) := by
-      funext p
-      have hrec1 : (fun a : Fin 4 => V01 a p) = vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p) := by
-        funext a
-        fin_cases a <;> simp [V01, σ01, vec4]
-      have hrec2 : (fun a : Fin 4 => V a p) = vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p) := by
-        funext a
-        fin_cases a <;> simp [vec4]
-      calc
-        α p (fun a : Fin 4 => V01 a p)
-            = tensor04StandardAt (I := I) (M := M) (α p) (V 1 p) (V 0 p) (V 2 p) (V 3 p) := by
-              rw [hrec1]
-              rfl
-        _ = -tensor04StandardAt (I := I) (M := M) (α p) (V 0 p) (V 1 p) (V 2 p) (V 3 p) := by
-              exact (hAlg p).anti_first (V 1 p) (V 0 p) (V 2 p) (V 3 p)
-        _ = -α p (fun a : Fin 4 => V a p) := by
-              rw [hrec2]
-              rfl
-    have hext01 : mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V01 a p)) x (U x) =
-        -mvfderiv (I := I) f x (U x) := by
-      have hneg : mvfderiv (I := I) (fun p : M => -α p (fun a : Fin 4 => V a p)) x (U x) =
-          -mvfderiv (I := I) f x (U x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x) hmdiff_f
-      rw [← hfun01] at hneg
-      simpa [f] using hneg
-    have hβ : ∀ v : Fin 4 → TangentSpace I x, α x v + α x (v ∘ σ01) = 0 := by
-      intro v
-      have h1 : α x v = tensor04StandardAt (I := I) (M := M) (α x) (v 0) (v 1) (v 2) (v 3) := by
-        congr 1
-        funext b
-        fin_cases b <;> simp [vec4]
-      have h2 : α x (v ∘ σ01) = tensor04StandardAt (I := I) (M := M) (α x) (v 1) (v 0) (v 2) (v 3) := by
-        congr 1
-        funext b
-        fin_cases b <;> simp [σ01, vec4]
-      have hanti := (hAlg x).anti_first (v 0) (v 1) (v 2) (v 3)
-      rw [h1, h2, hanti]
-      ring
-    have hsum01 : (∑ a : Fin 4, α x (Function.update s a (d a))) =
-        -(∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V01 b x) a
-          ((cov (fun p : M => V01 a p) x) (U x)))) := by
-      have hpair := fiberRegion_tensor_sum_antiPair (α x) s d σ01
-        (by intro a; fin_cases a <;> simp [σ01]) hβ
-      have hsimpa : (∑ a : Fin 4, α x (Function.update (s ∘ σ01) a (d (σ01 a)))) =
-          ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V01 b x) a
-            ((cov (fun p : M => V01 a p) x) (U x))) := by
-        apply Finset.sum_congr rfl
-        intro a _
-        congr 1
-      linarith [hpair, hsimpa]
-    calc
-      nablaα x (Fin.cons u (vec4 X Y Z W))
-          = mvfderiv (I := I) f x (U x) - ∑ a : Fin 4, α x (Function.update s a (d a)) := hderiv
-      _ = -nablaα x (Fin.cons u (vec4 Y X Z W)) := by
-            rw [hderiv01]
-            rw [hext01, hsum01]
-            ring
-  have hanti2 : nablaα x (Fin.cons u (vec4 X Y Z W)) = -nablaα x (Fin.cons u (vec4 X Y W Z)) := by
-    let σ23 : Fin 4 → Fin 4 := fun a => if a = 2 then 3 else if a = 3 then 2 else a
-    let V23 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (σ23 a)
-    have hV23 : (fun a : Fin 4 => V23 a x) = vec4 X Y W Z := by
-      funext a
-      fin_cases a <;> simp [V23, σ23, hV, vec4]
-    have hderiv23 : nablaα x (Fin.cons u (vec4 X Y W Z)) =
-        mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V23 a p)) x (U x) -
-          ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V23 b x) a
-            ((cov (fun p : M => V23 a p) x) (U x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) hA U V23 x
-      simpa [hU, hV23] using h
-    have hfun23 : (fun p : M => α p (fun a : Fin 4 => V23 a p)) =
-        fun p : M => -α p (fun a : Fin 4 => V a p) := by
-      funext p
-      have hrec1 : (fun a : Fin 4 => V23 a p) = vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p) := by
-        funext a
-        fin_cases a <;> simp [V23, σ23, vec4]
-      have hrec2 : (fun a : Fin 4 => V a p) = vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p) := by
-        funext a
-        fin_cases a <;> simp [vec4]
-      calc
-        α p (fun a : Fin 4 => V23 a p)
-            = tensor04StandardAt (I := I) (M := M) (α p) (V 0 p) (V 1 p) (V 3 p) (V 2 p) := by
-              rw [hrec1]
-              rfl
-        _ = -tensor04StandardAt (I := I) (M := M) (α p) (V 0 p) (V 1 p) (V 2 p) (V 3 p) := by
-              exact (hAlg p).anti_last (V 0 p) (V 1 p) (V 3 p) (V 2 p)
-        _ = -α p (fun a : Fin 4 => V a p) := by
-              rw [hrec2]
-              rfl
-    have hext23 : mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V23 a p)) x (U x) =
-        -mvfderiv (I := I) f x (U x) := by
-      have hneg : mvfderiv (I := I) (fun p : M => -α p (fun a : Fin 4 => V a p)) x (U x) =
-          -mvfderiv (I := I) f x (U x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U x) hmdiff_f
-      rw [← hfun23] at hneg
-      simpa [f] using hneg
-    have hβ : ∀ v : Fin 4 → TangentSpace I x, α x v + α x (v ∘ σ23) = 0 := by
-      intro v
-      have h1 : α x v = tensor04StandardAt (I := I) (M := M) (α x) (v 0) (v 1) (v 2) (v 3) := by
-        congr 1
-        funext b
-        fin_cases b <;> simp [vec4]
-      have h2 : α x (v ∘ σ23) = tensor04StandardAt (I := I) (M := M) (α x) (v 0) (v 1) (v 3) (v 2) := by
-        congr 1
-        funext b
-        fin_cases b <;> simp [σ23, vec4]
-      have hanti := (hAlg x).anti_last (v 0) (v 1) (v 2) (v 3)
-      rw [h1, h2, hanti]
-      ring
-    have hsum23 : (∑ a : Fin 4, α x (Function.update s a (d a))) =
-        -(∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V23 b x) a
-          ((cov (fun p : M => V23 a p) x) (U x)))) := by
-      have hpair := fiberRegion_tensor_sum_antiPair (α x) s d σ23
-        (by intro a; fin_cases a <;> simp [σ23]) hβ
-      have hsimpa : (∑ a : Fin 4, α x (Function.update (s ∘ σ23) a (d (σ23 a)))) =
-          ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V23 b x) a
-            ((cov (fun p : M => V23 a p) x) (U x))) := by
-        apply Finset.sum_congr rfl
-        intro a _
-        congr 1
-      linarith [hpair, hsimpa]
-    calc
-      nablaα x (Fin.cons u (vec4 X Y Z W))
-          = mvfderiv (I := I) f x (U x) - ∑ a : Fin 4, α x (Function.update s a (d a)) := hderiv
-      _ = -nablaα x (Fin.cons u (vec4 X Y W Z)) := by
-            rw [hderiv23]
-            rw [hext23, hsum23]
-            ring
-  have hbianchi : nablaα x (Fin.cons u (vec4 X Y Z W)) + nablaα x (Fin.cons u (vec4 Y Z X W)) +
-      nablaα x (Fin.cons u (vec4 Z X Y W)) = 0 := by
-    let τ : Fin 4 → Fin 4 := fun a => if a = 0 then 1 else if a = 1 then 2 else if a = 2 then 0 else a
-    let V2 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (τ a)
-    let V3 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (τ (τ a))
-    have hV2 : (fun a : Fin 4 => V2 a x) = vec4 Y Z X W := by
-      funext a
-      fin_cases a <;> simp [V2, τ, hV, vec4]
-    have hV3 : (fun a : Fin 4 => V3 a x) = vec4 Z X Y W := by
-      funext a
-      fin_cases a <;> simp [V3, τ, hV, vec4]
-    have hderiv2 : nablaα x (Fin.cons u (vec4 Y Z X W)) =
-        mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V2 a p)) x (U x) -
-          ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V2 b x) a
-            ((cov (fun p : M => V2 a p) x) (U x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) hA U V2 x
-      simpa [hU, hV2] using h
-    have hderiv3 : nablaα x (Fin.cons u (vec4 Z X Y W)) =
-        mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V3 a p)) x (U x) -
-          ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V3 b x) a
-            ((cov (fun p : M => V3 a p) x) (U x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) hA U V3 x
-      simpa [hU, hV3] using h
-    have hfun2 : (fun p : M => α p (fun a : Fin 4 => V2 a p)) =
-        fun p : M => α p (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) := by
-      funext p
-      congr 1
-      funext a
-      fin_cases a <;> simp [V2, τ, vec4]
-    have hfun3 : (fun p : M => α p (fun a : Fin 4 => V3 a p)) =
-        fun p : M => α p (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) := by
-      funext p
-      congr 1
-      funext a
-      fin_cases a <;> simp [V3, τ, vec4]
-    have hfun : (fun p : M => α p (fun a : Fin 4 => V a p)) +
-        (fun p : M => α p (fun a : Fin 4 => V2 a p)) +
-        (fun p : M => α p (fun a : Fin 4 => V3 a p)) = 0 := by
-      funext p
-      have hrec1 : (fun a : Fin 4 => V a p) = vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p) := by
-        funext a
-        fin_cases a <;> simp [vec4]
-      have hb := (hAlg p).bianchi (V 0 p) (V 1 p) (V 2 p) (V 3 p)
-      have h2p : α p (fun a : Fin 4 => V2 a p) = α p (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) := by
-        congr 1
-        funext a
-        fin_cases a <;> simp [V2, τ, vec4]
-      have h3p : α p (fun a : Fin 4 => V3 a p) = α p (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) := by
-        congr 1
-        funext a
-        fin_cases a <;> simp [V3, τ, vec4]
-      calc
-        α p (fun a : Fin 4 => V a p) + α p (fun a : Fin 4 => V2 a p) + α p (fun a : Fin 4 => V3 a p)
-            = α p (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) +
-                α p (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) +
-                α p (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) := by
-              rw [hrec1, h2p, h3p]
-        _ = 0 := hb
-    have hext2 : mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V2 a p)) x (U x) =
-        -mvfderiv (I := I) f x (U x) - mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V3 a p)) x (U x) := by
-      let f2 : M → ℝ := fun p => α p (fun a : Fin 4 => V2 a p)
-      let f3 : M → ℝ := fun p => α p (fun a : Fin 4 => V3 a p)
-      have h1 : mvfderiv (I := I) (f + f2 + f3) x (U x) = 0 := by
-        have hzero : f + f2 + f3 = 0 := hfun
-        simp [hzero]
-      have hmd1 : MDifferentiableAt I 𝓘(Real, Real) f x := hmdiff_f
-      have hmd2 : MDifferentiableAt I 𝓘(Real, Real) f2 x :=
-        ContMDiffAt.mdifferentiableAt
-          (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V2 x)
-          (by simp)
-      have hmd3 : MDifferentiableAt I 𝓘(Real, Real) f3 x :=
-        ContMDiffAt.mdifferentiableAt
-          (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) α V3 x)
-          (by simp)
-      have h12 := mvfderiv_add (I := I) (g := f) (g' := f2) (x := x) hmd1 hmd2
-      have h123 := mvfderiv_add (I := I) (g := f + f2) (g' := f3) (x := x) (hmd1.add hmd2) hmd3
-      have hsum_deriv : mvfderiv (I := I) (f + f2 + f3) x (U x) =
-          mvfderiv (I := I) f x (U x) + mvfderiv (I := I) f2 x (U x) +
-            mvfderiv (I := I) f3 x (U x) := by
-        calc
-          mvfderiv (I := I) (f + f2 + f3) x (U x)
-              = mvfderiv (I := I) (f + f2) x (U x) + mvfderiv (I := I) f3 x (U x) := by
-                simpa [add_apply] using congr(($(h123) : _) (U x))
-          _ = (mvfderiv (I := I) f x (U x) + mvfderiv (I := I) f2 x (U x)) +
-                mvfderiv (I := I) f3 x (U x) := by
-                have happ : mvfderiv (I := I) (f + f2) x (U x) =
-                    mvfderiv (I := I) f x (U x) + mvfderiv (I := I) f2 x (U x) := by
-                  simpa [add_apply] using congr(($(h12) : _) (U x))
-                rw [happ]
-          _ = mvfderiv (I := I) f x (U x) + mvfderiv (I := I) f2 x (U x) +
-                mvfderiv (I := I) f3 x (U x) := by
-                simp [add_assoc]
-      have htotal : mvfderiv (I := I) f x (U x) + mvfderiv (I := I) f2 x (U x) +
-            mvfderiv (I := I) f3 x (U x) = 0 := by
-        rwa [hsum_deriv] at h1
-      linarith
-    have hβ : ∀ v : Fin 4 → TangentSpace I x, α x v + α x (v ∘ τ) + α x (v ∘ τ ∘ τ) = 0 := by
-      intro v
-      have h1 : α x v = tensor04StandardAt (I := I) (M := M) (α x) (v 0) (v 1) (v 2) (v 3) := by
-        congr 1
-        funext b
-        fin_cases b <;> simp [vec4]
-      have h2 : α x (v ∘ τ) = tensor04StandardAt (I := I) (M := M) (α x) (v 1) (v 2) (v 0) (v 3) := by
-        congr 1
-        funext b
-        fin_cases b <;> simp [τ, vec4]
-      have h3 : α x (v ∘ τ ∘ τ) = tensor04StandardAt (I := I) (M := M) (α x) (v 2) (v 0) (v 1) (v 3) := by
-        congr 1
-        funext b
-        fin_cases b <;> simp [τ, vec4]
-      have hb := (hAlg x).bianchi (v 0) (v 1) (v 2) (v 3)
-      rw [h1, h2, h3]
-      exact hb
-    have hsum2 : (∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V2 b x) a
-          ((cov (fun p : M => V2 a p) x) (U x)))) =
-        ∑ a : Fin 4, α x (Function.update (s ∘ τ) a (d (τ a))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      congr 1
-    have hsum3 : (∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V3 b x) a
-          ((cov (fun p : M => V3 a p) x) (U x)))) =
-        ∑ a : Fin 4, α x (Function.update (s ∘ τ ∘ τ) a (d (τ (τ a)))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      congr 1
-    have hpair := fiberRegion_tensor_sum_cyclePair (α x) s d τ
-      (by intro a; fin_cases a <;> simp [τ]) hβ
-    have hS : (∑ a : Fin 4, α x (Function.update s a (d a))) +
-        (∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V2 b x) a
-          ((cov (fun p : M => V2 a p) x) (U x)))) +
-        (∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V3 b x) a
-          ((cov (fun p : M => V3 a p) x) (U x)))) = 0 := by
-      simpa [hsum2, hsum3] using hpair
-    calc
-      nablaα x (Fin.cons u (vec4 X Y Z W)) + nablaα x (Fin.cons u (vec4 Y Z X W)) +
-          nablaα x (Fin.cons u (vec4 Z X Y W))
-          = (mvfderiv (I := I) f x (U x) - ∑ a : Fin 4, α x (Function.update s a (d a))) +
-              (mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V2 a p)) x (U x) -
-                ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V2 b x) a
-                  ((cov (fun p : M => V2 a p) x) (U x)))) +
-              (mvfderiv (I := I) (fun p : M => α p (fun a : Fin 4 => V3 a p)) x (U x) -
-                ∑ a : Fin 4, α x (Function.update (fun b : Fin 4 => V3 b x) a
-                  ((cov (fun p : M => V3 a p) x) (U x)))) := by
-            rw [hderiv, hderiv2, hderiv3]
-      _ = 0 := by
-            rw [hext2]
-            linarith [hS]
-  exact ⟨hanti1, hanti2, hbianchi⟩
+  exact isAlgCurvForm_nabla (I := I) cov α nablaα hA hAlg x
 
 private def fiberRegion_fin5_cons {α : Type*} (a0 : α) (f : Fin 4 → α) : Fin 5 → α :=
   fun a => Fin.cases (motive := fun _ : Fin 5 => α) a0 f a
@@ -2634,11 +2050,11 @@ private lemma fiberRegion_fin5_cons_eq_cons {α : Type*} (a0 : α) (f : Fin 4 �
 omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma fiberRegion_nabla2_of_algCurvForm
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
-    (nablaα : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
-    (nabla2α : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 6)
-    (hA : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 cov α nablaα)
-    (h2A : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 cov nablaα nabla2α)
+    (α : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4)
+    (nablaα : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5)
+    (nabla2α : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 6)
+    (hA : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 cov α nablaα)
+    (h2A : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 cov nablaα nabla2α)
     (hAlg : ∀ y : M, IsAlgCurvForm
       (fun X Y Z W : TangentSpace I y => tensor04StandardAt (I := I) (M := M) (α y) X Y Z W))
     (x : M) :
@@ -2650,517 +2066,47 @@ private lemma fiberRegion_nabla2_of_algCurvForm
       nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) +
           nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y Z X W))) +
           nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Z X Y W))) = 0 := by
-  classical
-  have hSym5 : ∀ y : M, ∀ u X Y Z W : TangentSpace I y,
-      nablaα y (Fin.cons u (vec4 X Y Z W)) = -nablaα y (Fin.cons u (vec4 Y X Z W)) ∧
-      nablaα y (Fin.cons u (vec4 X Y Z W)) = -nablaα y (Fin.cons u (vec4 X Y W Z)) ∧
-      nablaα y (Fin.cons u (vec4 X Y Z W)) + nablaα y (Fin.cons u (vec4 Y Z X W)) +
-        nablaα y (Fin.cons u (vec4 Z X Y W)) = 0 :=
-    fun y => fiberRegion_nabla_of_algCurvForm (I := I) cov α nablaα hA hAlg y
   intro u1 u2 X Y Z W
-  let U1 : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x u1).choose
-  have hU1 : U1 x = u1 :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x u1).choose_spec
-  let U2 : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x u2).choose
-  have hU2 : U2 x = u2 :=
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x u2).choose_spec
-  let V : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    fun a => (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x
-      (vec4 X Y Z W a)).choose
-  have hV : ∀ a : Fin 4, V a x = vec4 X Y Z W a := fun a =>
-    (ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x
-      (vec4 X Y Z W a)).choose_spec
-  let W2 : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-    fiberRegion_fin5_cons U2 V
-  let s5 : Fin 5 → TangentSpace I x := fun b => W2 b x
-  let d5 : Fin 5 → TangentSpace I x := fun a => (cov (fun p : M => W2 a p) x) (U1 x)
-  let f : M → ℝ := fun p => nablaα p (fun a : Fin 5 => W2 a p)
-  have hslots : (fun a : Fin 5 => W2 a x) = fiberRegion_fin5_cons u2 (vec4 X Y Z W) := by
-    funext a
-    fin_cases a <;> simp [W2, hU2, hV, vec4]
-  have hderiv : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) =
-      mvfderiv (I := I) f x (U1 x) - ∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a)) := by
-    have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2 x
-    simpa [hU1, s5, d5, f, hslots] using h
-  have hmdiff_f : MDifferentiableAt I 𝓘(Real, Real) f x :=
-    ContMDiffAt.mdifferentiableAt
-      (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) nablaα W2 x)
-      (by simp)
-  have hrec5 : ∀ v : Fin 5 → TangentSpace I x,
-      v = fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4)) := by
-    intro v
-    funext b
-    fin_cases b <;> simp [vec4]
-  have hanti1 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) =
-      -nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y X Z W))) := by
-    let σ12 : Fin 5 → Fin 5 := fun a => if a = 1 then 2 else if a = 2 then 1 else a
-    let V01 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (if a = 0 then 1 else if a = 1 then 0 else a)
-    have hV01 : ∀ a : Fin 4, V01 a x = vec4 Y X Z W a := by
-      intro a
-      fin_cases a <;> simp [V01, hV, vec4]
-    let W2' : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fiberRegion_fin5_cons U2 V01
-    have hslots01 : (fun a : Fin 5 => W2' a x) = fiberRegion_fin5_cons u2 (vec4 Y X Z W) := by
-      funext a
-      fin_cases a <;> simp [W2', hU2, hV01, vec4]
-    have hderiv01 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y X Z W))) =
-        mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2' a p)) x (U1 x) -
-          ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2' b x) a
-            ((cov (fun p : M => W2' a p) x) (U1 x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2' x
-      simpa [hU1, hslots01] using h
-    have hfun01 : (fun p : M => nablaα p (fun a : Fin 5 => W2' a p)) =
-        fun p : M => -nablaα p (fun a : Fin 5 => W2 a p) := by
-      funext p
-      have hrec1 : (fun a : Fin 5 => W2' a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2' a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2']
-        · intro i
-          change V01 i p = (vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p)) i
-          fin_cases i <;> simp [V01, vec4]
-      have hrec2 : (fun a : Fin 5 => W2 a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2 a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2]
-        · intro i
-          change V i p = (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) i
-          fin_cases i <;> simp [vec4]
-      have hsym := (hSym5 p (U2 p) (V 1 p) (V 0 p) (V 2 p) (V 3 p)).1
-      calc
-        nablaα p (fun a : Fin 5 => W2' a p)
-            = nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p))) := by
-              rw [hrec1]
-        _ = -nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p))) := hsym
-        _ = -nablaα p (fun a : Fin 5 => W2 a p) := by
-              rw [hrec2]
-    have hext01 : mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2' a p)) x (U1 x) =
-        -mvfderiv (I := I) f x (U1 x) := by
-      have hneg : mvfderiv (I := I) (fun p : M => -nablaα p (fun a : Fin 5 => W2 a p)) x (U1 x) =
-          -mvfderiv (I := I) f x (U1 x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U1 x) hmdiff_f
-      rw [← hfun01] at hneg
-      simpa [f] using hneg
-    have hβ : ∀ v : Fin 5 → TangentSpace I x, nablaα x v + nablaα x (v ∘ σ12) = 0 := by
-      intro v
-      have h1 : nablaα x v = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) := by
-        rw [← hrec5 v]
-      have h2 : nablaα x (v ∘ σ12) = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 1) (v 3) (v 4))) := by
-        congr 1
-        funext b
-        refine Fin.cases (motive := fun b => (v ∘ σ12) b =
-            (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 1) (v 3) (v 4)) : Fin 5 → TangentSpace I x) b) ?_ ?_ b
-        · simp [σ12]
-        · intro i
-          change v (σ12 i.succ) = (vec4 (v 2) (v 1) (v 3) (v 4)) i
-          fin_cases i <;> simp [σ12, vec4]
-      have hsym := (hSym5 x (v 0) (v 1) (v 2) (v 3) (v 4)).1
-      calc
-        nablaα x v + nablaα x (v ∘ σ12)
-            = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) +
-                nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 1) (v 3) (v 4))) := by
-              rw [h1, h2]
-        _ = 0 := by
-              rw [fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4)),
-                fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 2) (v 1) (v 3) (v 4))]
-              rw [hsym]
-              ring
-    have hpair : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) +
-        (∑ a : Fin 5, nablaα x (Function.update (s5 ∘ σ12) a (d5 (σ12 a)))) = 0 :=
-      fiberRegion_tensor_sum_antiPair (nablaα x) s5 d5 σ12
-        (by intro a; fin_cases a <;> simp [σ12]) hβ
-    have hW2' : ∀ a : Fin 5, (fun p : M => W2' a p) = fun p : M => W2 (σ12 a) p := by
-      intro a
-      funext p
-      fin_cases a <;> simp [W2, W2', V01, σ12]
-    have hsimpa : (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2' b x) a
-          ((cov (fun p : M => W2' a p) x) (U1 x)))) =
-        ∑ a : Fin 5, nablaα x (Function.update (s5 ∘ σ12) a (d5 (σ12 a))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      congr 1
-      simp only [s5, d5]
-      rw [hW2' a]
-      congr 1
-      funext b
-      change W2' b x = W2 (σ12 b) x
-      exact congrFun (hW2' b) x
-    have hsum01 : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) =
-        -(∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2' b x) a
-          ((cov (fun p : M => W2' a p) x) (U1 x)))) := by
-      rw [hsimpa]
-      linarith [hpair]
-    calc
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W)))
-          = mvfderiv (I := I) f x (U1 x) - ∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a)) := hderiv
-      _ = -nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y X Z W))) := by
-            rw [hderiv01]
-            rw [hext01, hsum01]
-            ring
-  have hanti2 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) =
-      -nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y W Z))) := by
-    let σ34 : Fin 5 → Fin 5 := fun a => if a = 3 then 4 else if a = 4 then 3 else a
-    let V02 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (if a = 2 then 3 else if a = 3 then 2 else a)
-    have hV02 : ∀ a : Fin 4, V02 a x = vec4 X Y W Z a := by
-      intro a
-      fin_cases a <;> simp [V02, hV, vec4]
-    let W2'' : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fiberRegion_fin5_cons U2 V02
-    have hslots02 : (fun a : Fin 5 => W2'' a x) = fiberRegion_fin5_cons u2 (vec4 X Y W Z) := by
-      funext a
-      fin_cases a <;> simp [W2'', hU2, hV02, vec4]
-    have hderiv02 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y W Z))) =
-        mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2'' a p)) x (U1 x) -
-          ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2'' b x) a
-            ((cov (fun p : M => W2'' a p) x) (U1 x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2'' x
-      simpa [hU1, hslots02] using h
-    have hfun02 : (fun p : M => nablaα p (fun a : Fin 5 => W2'' a p)) =
-        fun p : M => -nablaα p (fun a : Fin 5 => W2 a p) := by
-      funext p
-      have hrec1 : (fun a : Fin 5 => W2'' a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2'' a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2'']
-        · intro i
-          change V02 i p = (vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p)) i
-          fin_cases i <;> simp [V02, vec4]
-      have hrec2 : (fun a : Fin 5 => W2 a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2 a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2]
-        · intro i
-          change V i p = (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) i
-          fin_cases i <;> simp [vec4]
-      have hsym := (hSym5 p (U2 p) (V 0 p) (V 1 p) (V 3 p) (V 2 p)).2.1
-      calc
-        nablaα p (fun a : Fin 5 => W2'' a p)
-            = nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p))) := by
-              rw [hrec1]
-        _ = -nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p))) := hsym
-        _ = -nablaα p (fun a : Fin 5 => W2 a p) := by
-              rw [hrec2]
-    have hext02 : mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2'' a p)) x (U1 x) =
-        -mvfderiv (I := I) f x (U1 x) := by
-      have hneg : mvfderiv (I := I) (fun p : M => -nablaα p (fun a : Fin 5 => W2 a p)) x (U1 x) =
-          -mvfderiv (I := I) f x (U1 x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U1 x) hmdiff_f
-      rw [← hfun02] at hneg
-      simpa [f] using hneg
-    have hβ : ∀ v : Fin 5 → TangentSpace I x, nablaα x v + nablaα x (v ∘ σ34) = 0 := by
-      intro v
-      have h1 : nablaα x v = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) := by
-        rw [← hrec5 v]
-      have h2 : nablaα x (v ∘ σ34) = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 4) (v 3))) := by
-        congr 1
-        funext b
-        refine Fin.cases (motive := fun b => (v ∘ σ34) b =
-            (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 4) (v 3)) : Fin 5 → TangentSpace I x) b) ?_ ?_ b
-        · simp [σ34]
-        · intro i
-          change v (σ34 i.succ) = (vec4 (v 1) (v 2) (v 4) (v 3)) i
-          fin_cases i <;> simp [σ34, vec4]
-      have hsym := (hSym5 x (v 0) (v 1) (v 2) (v 3) (v 4)).2.1
-      calc
-        nablaα x v + nablaα x (v ∘ σ34)
-            = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) +
-                nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 4) (v 3))) := by
-              rw [h1, h2]
-        _ = 0 := by
-              rw [fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4)),
-                fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 1) (v 2) (v 4) (v 3))]
-              rw [hsym]
-              ring
-    have hpair : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) +
-        (∑ a : Fin 5, nablaα x (Function.update (s5 ∘ σ34) a (d5 (σ34 a)))) = 0 :=
-      fiberRegion_tensor_sum_antiPair (nablaα x) s5 d5 σ34
-        (by intro a; fin_cases a <;> simp [σ34]) hβ
-    have hW2'' : ∀ a : Fin 5, (fun p : M => W2'' a p) = fun p : M => W2 (σ34 a) p := by
-      intro a
-      funext p
-      fin_cases a <;> simp [W2, W2'', V02, σ34]
-    have hsimpa : (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2'' b x) a
-          ((cov (fun p : M => W2'' a p) x) (U1 x)))) =
-        ∑ a : Fin 5, nablaα x (Function.update (s5 ∘ σ34) a (d5 (σ34 a))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      congr 1
-      simp only [s5, d5]
-      rw [hW2'' a]
-      congr 1
-      funext b
-      change W2'' b x = W2 (σ34 b) x
-      exact congrFun (hW2'' b) x
-    have hsum02 : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) =
-        -(∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2'' b x) a
-          ((cov (fun p : M => W2'' a p) x) (U1 x)))) := by
-      rw [hsimpa]
-      linarith [hpair]
-    calc
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W)))
-          = mvfderiv (I := I) f x (U1 x) - ∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a)) := hderiv
-      _ = -nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y W Z))) := by
-            rw [hderiv02]
-            rw [hext02, hsum02]
-            ring
-  have hbianchi : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) +
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y Z X W))) +
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Z X Y W))) = 0 := by
-    let τ : Fin 5 → Fin 5 := fun a => if a = 1 then 2 else if a = 2 then 3 else if a = 3 then 1 else a
-    let V2 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (if a = 0 then 1 else if a = 1 then 2 else if a = 2 then 0 else a)
-    let V3 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (if a = 0 then 2 else if a = 1 then 0 else if a = 2 then 1 else a)
-    have hV2 : ∀ a : Fin 4, V2 a x = vec4 Y Z X W a := by
-      intro a
-      fin_cases a <;> simp [V2, hV, vec4]
-    have hV3 : ∀ a : Fin 4, V3 a x = vec4 Z X Y W a := by
-      intro a
-      fin_cases a <;> simp [V3, hV, vec4]
-    let W2b : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fiberRegion_fin5_cons U2 V2
-    let W2c : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fiberRegion_fin5_cons U2 V3
-    have hslots2 : (fun a : Fin 5 => W2b a x) = fiberRegion_fin5_cons u2 (vec4 Y Z X W) := by
-      funext a
-      fin_cases a <;> simp [W2b, hU2, hV2, vec4]
-    have hslots3 : (fun a : Fin 5 => W2c a x) = fiberRegion_fin5_cons u2 (vec4 Z X Y W) := by
-      funext a
-      fin_cases a <;> simp [W2c, hU2, hV3, vec4]
-    have hderiv2 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y Z X W))) =
-        mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2b a p)) x (U1 x) -
-          ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2b b x) a
-            ((cov (fun p : M => W2b a p) x) (U1 x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2b x
-      simpa [hU1, hslots2] using h
-    have hderiv3 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Z X Y W))) =
-        mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2c a p)) x (U1 x) -
-          ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2c b x) a
-            ((cov (fun p : M => W2c a p) x) (U1 x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2c x
-      simpa [hU1, hslots3] using h
-    let f2 : M → ℝ := fun p => nablaα p (fun a : Fin 5 => W2b a p)
-    let f3 : M → ℝ := fun p => nablaα p (fun a : Fin 5 => W2c a p)
-    have hfun : f + f2 + f3 = 0 := by
-      funext p
-      have hrec1 : (fun a : Fin 5 => W2 a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2 a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2]
-        · intro i
-          change V i p = (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) i
-          fin_cases i <;> simp [vec4]
-      have hrec2 : (fun a : Fin 5 => W2b a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2b a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2b]
-        · intro i
-          change V2 i p = (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) i
-          fin_cases i <;> simp [V2, vec4]
-      have hrec3 : (fun a : Fin 5 => W2c a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2c a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2c]
-        · intro i
-          change V3 i p = (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) i
-          fin_cases i <;> simp [V3, vec4]
-      have hsym := (hSym5 p (U2 p) (V 0 p) (V 1 p) (V 2 p) (V 3 p)).2.2
-      calc
-        nablaα p (fun a : Fin 5 => W2 a p) + nablaα p (fun a : Fin 5 => W2b a p) +
-            nablaα p (fun a : Fin 5 => W2c a p)
-            = nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p))) +
-                nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p))) +
-                nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p))) := by
-              rw [hrec1, hrec2, hrec3]
-        _ = 0 := hsym
-    have hext2 : mvfderiv (I := I) f2 x (U1 x) =
-        -mvfderiv (I := I) f x (U1 x) - mvfderiv (I := I) f3 x (U1 x) := by
-      have h1 : mvfderiv (I := I) (f + f2 + f3) x (U1 x) = 0 := by
-        have hzero : f + f2 + f3 = 0 := hfun
-        simp [hzero]
-      have hmd1 : MDifferentiableAt I 𝓘(Real, Real) f x := hmdiff_f
-      have hmd2 : MDifferentiableAt I 𝓘(Real, Real) f2 x :=
-        ContMDiffAt.mdifferentiableAt
-          (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) nablaα W2b x)
-          (by simp)
-      have hmd3 : MDifferentiableAt I 𝓘(Real, Real) f3 x :=
-        ContMDiffAt.mdifferentiableAt
-          (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) nablaα W2c x)
-          (by simp)
-      have h12 := mvfderiv_add (I := I) (g := f) (g' := f2) (x := x) hmd1 hmd2
-      have h123 := mvfderiv_add (I := I) (g := f + f2) (g' := f3) (x := x) (hmd1.add hmd2) hmd3
-      have hsum_deriv : mvfderiv (I := I) (f + f2 + f3) x (U1 x) =
-          mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x) +
-            mvfderiv (I := I) f3 x (U1 x) := by
-        calc
-          mvfderiv (I := I) (f + f2 + f3) x (U1 x)
-              = mvfderiv (I := I) (f + f2) x (U1 x) + mvfderiv (I := I) f3 x (U1 x) := by
-                simpa [add_apply] using congr(($(h123) : _) (U1 x))
-          _ = (mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x)) +
-                mvfderiv (I := I) f3 x (U1 x) := by
-                have happ : mvfderiv (I := I) (f + f2) x (U1 x) =
-                    mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x) := by
-                  simpa [add_apply] using congr(($(h12) : _) (U1 x))
-                rw [happ]
-          _ = mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x) +
-                mvfderiv (I := I) f3 x (U1 x) := by
-                simp [add_assoc]
-      have htotal : mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x) +
-            mvfderiv (I := I) f3 x (U1 x) = 0 := by
-        rwa [hsum_deriv] at h1
-      linarith
-    have hβ : ∀ v : Fin 5 → TangentSpace I x,
-        nablaα x v + nablaα x (v ∘ τ) + nablaα x (v ∘ τ ∘ τ) = 0 := by
-      intro v
-      have h1 : nablaα x v = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) := by
-        rw [← hrec5 v]
-      have h2 : nablaα x (v ∘ τ) = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 3) (v 1) (v 4))) := by
-        congr 1
-        funext b
-        refine Fin.cases (motive := fun b => (v ∘ τ) b =
-            (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 3) (v 1) (v 4)) : Fin 5 → TangentSpace I x) b) ?_ ?_ b
-        · simp [τ]
-        · intro i
-          change v (τ i.succ) = (vec4 (v 2) (v 3) (v 1) (v 4)) i
-          fin_cases i <;> simp [τ, vec4]
-      have h3 : nablaα x (v ∘ τ ∘ τ) = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 3) (v 1) (v 2) (v 4))) := by
-        congr 1
-        funext b
-        refine Fin.cases (motive := fun b => (v ∘ τ ∘ τ) b =
-            (fiberRegion_fin5_cons (v 0) (vec4 (v 3) (v 1) (v 2) (v 4)) : Fin 5 → TangentSpace I x) b) ?_ ?_ b
-        · simp [τ]
-        · intro i
-          change v (τ (τ i.succ)) = (vec4 (v 3) (v 1) (v 2) (v 4)) i
-          fin_cases i <;> simp [τ, vec4]
-      have hsym := (hSym5 x (v 0) (v 1) (v 2) (v 3) (v 4)).2.2
-      calc
-        nablaα x v + nablaα x (v ∘ τ) + nablaα x (v ∘ τ ∘ τ)
-            = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) +
-                nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 3) (v 1) (v 4))) +
-                nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 3) (v 1) (v 2) (v 4))) := by
-              rw [h1, h2, h3]
-        _ = 0 := by
-              rw [fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4)),
-                fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 2) (v 3) (v 1) (v 4)),
-                fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 3) (v 1) (v 2) (v 4))]
-              exact hsym
-    have hW2b : ∀ a : Fin 5, (fun p : M => W2b a p) = fun p : M => W2 (τ a) p := by
-      intro a
-      funext p
-      fin_cases a <;> simp [W2b, W2, V2, τ]
-    have hW2c : ∀ a : Fin 5, (fun p : M => W2c a p) = fun p : M => W2 (τ (τ a)) p := by
-      intro a
-      funext p
-      fin_cases a <;> simp [W2c, W2, V3, τ]
-    have hupd2 : ∀ a : Fin 5,
-        Function.update (fun b : Fin 5 => W2b b x) a ((cov (fun p : M => W2b a p) x) (U1 x)) =
-          Function.update (s5 ∘ τ) a (d5 (τ a)) := by
-      intro a
-      apply funext
-      intro b
-      rcases eq_or_ne b a with rfl | hb
-      · rw [hW2b b]
-        simp [Function.update, d5]
-      · have hf : W2b b x = (s5 ∘ τ) b := by
-          fin_cases b <;> simp [s5, W2, W2b, V2, τ, hV, vec4]
-        simp [Function.update, hb, hf]
-    have hupd3 : ∀ a : Fin 5,
-        Function.update (fun b : Fin 5 => W2c b x) a ((cov (fun p : M => W2c a p) x) (U1 x)) =
-          Function.update (s5 ∘ τ ∘ τ) a (d5 (τ (τ a))) := by
-      intro a
-      apply funext
-      intro b
-      rcases eq_or_ne b a with rfl | hb
-      · rw [hW2c b]
-        simp [Function.update, d5]
-      · have hf : W2c b x = (s5 ∘ τ ∘ τ) b := by
-          fin_cases b <;> simp [s5, W2, W2c, V3, τ, hV, vec4]
-        simp [Function.update, hb, hf]
-    have hsum2 : (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2b b x) a
-          ((cov (fun p : M => W2b a p) x) (U1 x)))) =
-        ∑ a : Fin 5, nablaα x (Function.update (s5 ∘ τ) a (d5 (τ a))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      rw [hupd2 a]
-    have hsum3 : (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2c b x) a
-          ((cov (fun p : M => W2c a p) x) (U1 x)))) =
-        ∑ a : Fin 5, nablaα x (Function.update (s5 ∘ τ ∘ τ) a (d5 (τ (τ a)))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      rw [hupd3 a]
-    have hpair := fiberRegion_tensor_sum_cyclePair (nablaα x) s5 d5 τ
-      (by intro a; fin_cases a <;> simp [τ]) hβ
-    have hS : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) +
-        (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2b b x) a
-          ((cov (fun p : M => W2b a p) x) (U1 x)))) +
-        (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2c b x) a
-          ((cov (fun p : M => W2c a p) x) (U1 x)))) = 0 := by
-      simpa [hsum2, hsum3] using hpair
-    calc
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) +
-          nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y Z X W))) +
-          nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Z X Y W)))
-          = (mvfderiv (I := I) f x (U1 x) - ∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) +
-              (mvfderiv (I := I) f2 x (U1 x) -
-                ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2b b x) a
-                  ((cov (fun p : M => W2b a p) x) (U1 x)))) +
-              (mvfderiv (I := I) f3 x (U1 x) -
-                ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2c b x) a
-                  ((cov (fun p : M => W2c a p) x) (U1 x)))) := by
-            rw [hderiv, hderiv2, hderiv3]
-      _ = 0 := by
-            rw [hext2]
-            linarith [hS]
-  exact ⟨hanti1, hanti2, hbianchi⟩
+  simpa only [fiberRegion_fin5_cons_eq_cons] using
+    isAlgCurvForm_nabla2 (I := I) cov α nablaα nabla2α hA h2A hAlg x u1 u2 X Y Z W
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (S : SolutionFamily (I := I) (M := M))
     (t : ℝ) (x : M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) :
-    metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
-        (nablaKRm04Field (I := I) S t 2 x) ∈
+    metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x) ∈
       algebraicCurvatureTensorSubmodule (I := I) (M := M) x := by
   classical
-  have hA1 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
-      (S.base.connection t) (S.base.rm04 t) (nablaKRm04Field (I := I) S t 1) := by
-    simpa [nablaKRm04Field_zero] using (nablaKRm04Field_realizes (I := I) S t 0)
-  have hA2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5
-      (S.base.connection t) (nablaKRm04Field (I := I) S t 1) (nablaKRm04Field (I := I) S t 2) := by
-    simpa using (nablaKRm04Field_realizes (I := I) S t 1)
+  have hA1 : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
+      (S.connection t) (S.rm04 t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1) := by
+    simpa [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero] using (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t 0)
+  have hA2 : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5
+      (S.connection t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2) := by
+    simpa using (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t 1)
   have hAlg : ∀ y : M, IsAlgCurvForm
-      (fun X Y Z W : TangentSpace I y => tensor04StandardAt (I := I) (M := M) (S.base.rm04 t y) X Y Z W) := by
+      (fun X Y Z W : TangentSpace I y => tensor04StandardAt (I := I) (M := M) (S.rm04 t y) X Y Z W) := by
     intro y
     exact mem_algebraicCurvatureTensorSubmodule.mp
-      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.base.metric t) y)
+      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (S.metric t) y)
   have hSym6 : ∀ u1 u2 X Y Z W : TangentSpace I x,
-      nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) =
-          -nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 Y X Z W))) ∧
-      nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) =
-          -nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 X Y W Z))) ∧
-      nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) +
-          nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 Y Z X W))) +
-          nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 Z X Y W))) = 0 :=
-    fiberRegion_nabla2_of_algCurvForm (I := I) (S.base.connection t) (S.base.rm04 t)
-      (nablaKRm04Field (I := I) S t 1) (nablaKRm04Field (I := I) S t 2) hA1 hA2 hAlg x
-  let T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 6 x :=
-    nablaKRm04Field (I := I) S t 2 x
-  let R : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
-    metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3)) T
+      DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) =
+          -DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 Y X Z W))) ∧
+      DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) =
+          -DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 X Y W Z))) ∧
+      DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) +
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 Y Z X W))) +
+          DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x (Fin.cons u1 (Fin.cons u2 (vec4 Z X Y W))) = 0 :=
+    fiberRegion_nabla2_of_algCurvForm (I := I) (S.connection t) (S.rm04 t)
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2) hA1 hA2 hAlg x
+  let T : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 6 x :=
+    DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x
+  let R : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+    metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) T
   have hRapply : ∀ tail : Fin 4 → TangentSpace I x,
       R tail = ∑ i : Fin 3, ∑ j : Fin 3,
-        identityInvMetric (Idx := Fin 3) i j * T (metricTraceInput (I := I) (basis i) (basis j) tail) := by
+        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j * T (metricTraceInput (I := I) (basis i) (basis j) tail) := by
     intro tail
     rw [metricTrace0S2TensorInBasis_apply]
     rfl
@@ -3180,11 +2126,11 @@ private theorem fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule
     calc
       tensor04StandardAt (I := I) (M := M) R X Y Z W
           = ∑ i : Fin 3, ∑ j : Fin 3,
-              identityInvMetric (Idx := Fin 3) i j *
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                 T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W)) := by
             simpa [R] using hRapply (vec4 X Y Z W)
       _ = -∑ i : Fin 3, ∑ j : Fin 3,
-              identityInvMetric (Idx := Fin 3) i j *
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                 T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Y X Z W)) := by
             simp_rw [hsym_per]
             simp [Finset.sum_neg_distrib, mul_neg]
@@ -3201,11 +2147,11 @@ private theorem fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule
     calc
       tensor04StandardAt (I := I) (M := M) R X Y Z W
           = ∑ i : Fin 3, ∑ j : Fin 3,
-              identityInvMetric (Idx := Fin 3) i j *
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                 T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W)) := by
             simpa [R] using hRapply (vec4 X Y Z W)
       _ = -∑ i : Fin 3, ∑ j : Fin 3,
-              identityInvMetric (Idx := Fin 3) i j *
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                 T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y W Z)) := by
             simp_rw [hsym_per]
             simp [Finset.sum_neg_distrib, mul_neg]
@@ -3225,44 +2171,44 @@ private theorem fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule
           tensor04StandardAt (I := I) (M := M) R Y Z X W +
           tensor04StandardAt (I := I) (M := M) R Z X Y W
           = (∑ i : Fin 3, ∑ j : Fin 3,
-              identityInvMetric (Idx := Fin 3) i j *
+              DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                 T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W))) +
               (∑ i : Fin 3, ∑ j : Fin 3,
-                identityInvMetric (Idx := Fin 3) i j *
+                DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                   T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Y Z X W))) +
               (∑ i : Fin 3, ∑ j : Fin 3,
-                identityInvMetric (Idx := Fin 3) i j *
+                DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                   T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Z X Y W))) := by
             rw [show tensor04StandardAt (I := I) (M := M) R X Y Z W =
-                ∑ i : Fin 3, ∑ j : Fin 3, identityInvMetric (Idx := Fin 3) i j *
+                ∑ i : Fin 3, ∑ j : Fin 3, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                   T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W)) from by
               simpa [R] using hRapply (vec4 X Y Z W)]
             rw [show tensor04StandardAt (I := I) (M := M) R Y Z X W =
-                ∑ i : Fin 3, ∑ j : Fin 3, identityInvMetric (Idx := Fin 3) i j *
+                ∑ i : Fin 3, ∑ j : Fin 3, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                   T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Y Z X W)) from by
               simpa [R] using hRapply (vec4 Y Z X W)]
             rw [show tensor04StandardAt (I := I) (M := M) R Z X Y W =
-                ∑ i : Fin 3, ∑ j : Fin 3, identityInvMetric (Idx := Fin 3) i j *
+                ∑ i : Fin 3, ∑ j : Fin 3, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                   T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Z X Y W)) from by
               simpa [R] using hRapply (vec4 Z X Y W)]
       _ = 0 := by
             have hper2 : ∀ i j : Fin 3,
-                identityInvMetric (Idx := Fin 3) i j *
+                DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                     T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W)) +
-                  identityInvMetric (Idx := Fin 3) i j *
+                  DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                     T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Y Z X W)) +
-                  identityInvMetric (Idx := Fin 3) i j *
+                  DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                     T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Z X Y W)) = 0 := by
               intro i j
               have h := hsym_per i j
               calc
-                identityInvMetric (Idx := Fin 3) i j *
+                DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                       T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W)) +
-                    identityInvMetric (Idx := Fin 3) i j *
+                    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                       T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Y Z X W)) +
-                    identityInvMetric (Idx := Fin 3) i j *
+                    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                       T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Z X Y W))
-                    = identityInvMetric (Idx := Fin 3) i j *
+                    = DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                         (T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W)) +
                           T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Y Z X W)) +
                           T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Z X Y W))) := by
@@ -3272,20 +2218,20 @@ private theorem fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule
                       ring
             calc
               (∑ i : Fin 3, ∑ j : Fin 3,
-                    identityInvMetric (Idx := Fin 3) i j *
+                    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                       T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W))) +
                   (∑ i : Fin 3, ∑ j : Fin 3,
-                    identityInvMetric (Idx := Fin 3) i j *
+                    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                       T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Y Z X W))) +
                   (∑ i : Fin 3, ∑ j : Fin 3,
-                    identityInvMetric (Idx := Fin 3) i j *
+                    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                       T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Z X Y W)))
                   = ∑ i : Fin 3, ∑ j : Fin 3,
-                      (identityInvMetric (Idx := Fin 3) i j *
+                      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                           T (metricTraceInput (I := I) (basis i) (basis j) (vec4 X Y Z W)) +
-                        identityInvMetric (Idx := Fin 3) i j *
+                        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                           T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Y Z X W)) +
-                        identityInvMetric (Idx := Fin 3) i j *
+                        DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3) i j *
                           T (metricTraceInput (I := I) (basis i) (basis j) (vec4 Z X Y W))) := by
                     rw [← Finset.sum_add_distrib]
                     rw [← Finset.sum_add_distrib]
@@ -3302,50 +2248,50 @@ private theorem fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule
 
 omit [IsManifold I 3 M] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem fiberRegion_roughLapRm04_component_eq
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     {t : ℝ} (x : M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (hOrth : OrthonormalBasisAt (I := I) (S.base.metric t) x basis)
+    (hOrth : OrthonormalBasisAt (I := I) (S.metric t) x basis)
     (a b c d : Fin 3) :
-    metricTraceFirstTwo0SAt (I := I) (S.base.metric t) (nablaKRm04Field (I := I) S t 2 x)
+    metricTraceFirstTwo0SAt (I := I) (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)
         (vec4 (I := I) (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d)) =
       tensor04StandardAt (I := I) (M := M)
-        (metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
-          (nablaKRm04Field (I := I) S t 2 x))
+        (metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x))
         (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d) := by
-  have hinv : MetricInverseInBasis (I := I) (S.base.metric t) x basis
-      (identityInvMetric (Idx := Fin 3)) := by
-    exact Tensor0SBundle.metricInverseInBasis_identity_of_orthonormal (I := I)
-      (S.base.metric t) basis (by
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) := by
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I)
+      (S.metric t) basis (by
         intro i j
         simpa [delta3] using hOrth i j)
-  rw [← metricTrace0S2InBasis_eq_metricTrace (I := I) (S.base.metric t) basis
-    (identityInvMetric (Idx := Fin 3)) hinv (nablaKRm04Field (I := I) S t 2 x)
+  rw [← metricTrace0S2InBasis_eq_metricTrace (I := I) (S.metric t) basis
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) hinv (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)
     (vec4 (I := I) (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d))]
   rw [← metricTrace0S2TensorInBasis_apply]
   rfl
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem pulledRmComp_pullback
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) :
     UhlenbeckPullbackRmComponents iota
-      (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+      (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a))
       (pulledRmComp S basisAt iota) := by
   intro t x a b c d
   change tensor04StandardAt (I := I) (M := M) (uhlenbeckPulledRm04At S basisAt iota t x)
       (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d) =
     uhlenbeckPullbackRmInFrame iota
-      (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)) t x a b c d
+      (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)) t x a b c d
   convert uhlenbeckPulledRm04At_apply_basis
     (I := I) (M := M) S basisAt iota t x a b c d using 1 ; rfl
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma fiberRegion_pulledComponent_continuousOn_time
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiotaCont : ∀ x : M, ContinuousOn (fun t : ℝ => iota t x) (Set.Icc 0 T))
@@ -3360,17 +2306,17 @@ private lemma fiberRegion_pulledComponent_continuousOn_time
     have h1 : ContinuousOn (fun s : ℝ => iota s x a) (Set.Icc 0 T) := (continuousOn_pi.mp (hiotaCont x)) a
     exact (continuousOn_pi.mp h1) k
   have hrm04_comp : ∀ v w y z : TangentSpace I x,
-      ContinuousOn (fun s : ℝ => tensor04StandardAt (I := I) (M := M) (S.base.rm04 s x) v w y z)
+      ContinuousOn (fun s : ℝ => tensor04StandardAt (I := I) (M := M) (S.rm04 s x) v w y z)
         (Set.Icc 0 T) := by
     intro v w y z
     rw [continuousOn_iff_continuous_domRestrict]
     let P : Set ℝ := Set.Icc 0 T
-    have hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 P
-        (fun t x => S.base.rm04 t x) := by
-      exact tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+    have hA : DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 P
+        (fun t x => S.rm04 t x) := by
+      exact DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
         hS.rm04Cont (by intro s hs; exact hs)
-    have heval := tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 4)
-      (K := P) (A := fun t x => S.base.rm04 t x) hA
+    have heval := DifferentialGeometry.Geometry.Metric.Family.tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 4)
+      (K := P) (A := fun t x => S.rm04 t x) hA
       (P := {q : ℝ // q ∈ P}) (τ := fun p : {q : ℝ // q ∈ P} => p.1)
       (b := fun p : {q : ℝ // q ∈ P} => x)
       continuous_subtype_val (fun p : {q : ℝ // q ∈ P} => p.2) continuous_const
@@ -3384,18 +2330,18 @@ private lemma fiberRegion_pulledComponent_continuousOn_time
         · exact continuous_const
         · exact continuous_const)
     have hmain : Continuous (fun p : {q : ℝ // q ∈ P} =>
-        tensor04StandardAt (I := I) (M := M) (S.base.rm04 p.1 x) v w y z) := by
+        tensor04StandardAt (I := I) (M := M) (S.rm04 p.1 x) v w y z) := by
       refine heval.congr (fun p => ?_)
       rfl
     change Continuous (fun p : {q : ℝ // q ∈ Set.Icc 0 T} =>
-      tensor04StandardAt (I := I) (M := M) (S.base.rm04 p.1 x) v w y z)
+      tensor04StandardAt (I := I) (M := M) (S.rm04 p.1 x) v w y z)
     simpa only [P] using hmain
   have hpoly : ∀ s : ℝ,
       tensor04StandardAt (I := I) (M := M) (uhlenbeckPulledRm04At S basisAt iota s x)
           (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d) =
         ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
           iota s x a i * iota s x b j * iota s x c k * iota s x d l *
-            tensor04StandardAt (I := I) (M := M) (S.base.rm04 s x)
+            tensor04StandardAt (I := I) (M := M) (S.rm04 s x)
               (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l) := by
     intro s
     have h := uhlenbeckPulledRm04At_apply_basis (I := I) (M := M) S basisAt iota s x a b c d
@@ -3413,15 +2359,16 @@ private lemma fiberRegion_pulledComponent_continuousOn_time
     ((((hiota_comp a i).mul (hiota_comp b j)).mul (hiota_comp c k)).mul (hiota_comp d l)).mul
       (hrm04_comp (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l))
   rw [show (fun s ↦ iota s x a i * iota s x b j * iota s x c k * iota s x d l *
-      tensor04StandardAt (I := I) (M := M) (S.base.rm04 s x)
+      tensor04StandardAt (I := I) (M := M) (S.rm04 s x)
         (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l)) =
     (fun s ↦ (((iota s x a i * iota s x b j) * iota s x c k) * iota s x d l) *
-      tensor04StandardAt (I := I) (M := M) (S.base.rm04 s x)
+      tensor04StandardAt (I := I) (M := M) (S.rm04 s x)
         (basisAt x i) (basisAt x j) (basisAt x k) (basisAt x l)) by rfl]
   exact hmul
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I 1 M]
   [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem fiberRegion_pullbackTensorAt_apply
     (iota : MatrixComp M (Fin 3)) (t : ℝ) (x : M)
     (A : Tensor04At (I := I) (M := M) x) (X Y Z W : TangentSpace I x) :
@@ -3442,7 +2389,6 @@ private theorem fiberRegion_pullbackTensorAt_apply
   congr 1
   funext i
   fin_cases i <;> simp [vec4]
-
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -3501,6 +2447,7 @@ private theorem fiberRegion_sum5_swap
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I 1 M]
   [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem fiberRegion_compU_mem_algebraicCurvatureTensorSubmodule
     (iota : MatrixComp M (Fin 3)) (t : ℝ) (x : M)
     (A : Tensor04At (I := I) (M := M) x)
@@ -3582,31 +2529,31 @@ private theorem fiberRegion_pulledTensor_scalarization_eq
 omit [I.Boundaryless] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 private theorem fiberRegion_pulledRmComp_eq_rm
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M) :
     ∀ a b c d : Fin 3,
       pulledRmComp S basisAt iota t x a b c d =
         rm (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I)
-          (uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x i)
-          (uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x j))) a b c d := by
+          (uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x i)
+          (uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x j))) a b c d := by
   intro a b c d
   let moving : Module.Basis (Fin 3) Real (TangentSpace I x) :=
-    uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x
-  have hmovingOrth : ∀ i j : Fin 3, (S.base.metric t).inner x (moving i) (moving j) = kd i j := by
+    uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x
+  have hmovingOrth : ∀ i j : Fin 3, (S.metric t).inner x (moving i) (moving j) = kd i j := by
     intro i j
     dsimp [moving]
-    exact uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M) hT S basisAt iota hiota0 hgram x
+    exact uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M) S basisAt iota hiota0 hgram x
       (horth0 x) ht i j
   calc
     pulledRmComp S basisAt iota t x a b c d
         = tensor04StandardAt (uhlenbeckPulledRm04At S basisAt iota t x)
             (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d) := rfl
-    _ = tensor04StandardAt (S.base.rm04 t x) (moving a) (moving b) (moving c) (moving d) := by
+    _ = tensor04StandardAt (S.rm04 t x) (moving a) (moving b) (moving c) (moving d) := by
           rw [uhlenbeckPulledRm04At_apply]
           simp [moving, uhlenbeckMovingBasis_apply]
-    _ = S.base.rm04 t x (vec4 (I := I) (moving a) (moving b) (moving c) (moving d)) := rfl
+    _ = S.rm04 t x (vec4 (I := I) (moving a) (moving b) (moving c) (moving d)) := rfl
     _ = rm (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I) (moving i) (moving j))) a b c d := by
-          have h := rm04Comp_ortho_eq_rm (I := I) S t (hdim x) moving hmovingOrth (slots4 a b c d)
+          have h := DifferentialGeometry.Geometry.Metric.Family.rm04_ortho_basis_eq_dim3_rm (I := I) S t (hdim x) moving hmovingOrth (slots4 a b c d)
           have hslots : (fun p : Fin 4 =>
               moving (if p = 0 then a else if p = 1 then b else if p = 2 then c else d)) =
               vec4 (I := I) (moving a) (moving b) (moving c) (moving d) := by
@@ -3622,28 +2569,28 @@ private theorem fiberRegion_pulledBTensor_eq_bTensorDown
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M) (a b c d : Fin 3) :
     uhlenbeckPullbackRmInFrame iota
         (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
+          (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)))
         t x a b c d =
       bTensorDown (fun a' b' c' d' => pulledRmComp S basisAt iota t x a' b' c' d') a b c d := by
   let moving : Module.Basis (Fin 3) Real (TangentSpace I x) :=
-    uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x
+    uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x
   let e : Fin 3 → TangentSpace I x := fun a => basisAt x a
   let P : Fin 3 → Fin 3 → ℝ := fun j i => moving.repr (basisAt x i) j
   have hP : ∀ i j : Fin 3, P j i = moving.repr (basisAt x i) j := by
     intro i j
     rfl
-  have hmovingOrth : ∀ i j : Fin 3, (S.base.metric t).inner x (moving i) (moving j) = kd i j := by
+  have hmovingOrth : ∀ i j : Fin 3, (S.metric t).inner x (moving i) (moving j) = kd i j := by
     intro i j
     dsimp [moving]
-    exact uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M) hT S basisAt iota hiota0 hgram x
+    exact uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M) S basisAt iota hiota0 hgram x
       (horth0 x) ht i j
   have hginv : ∀ i j : Fin 3,
       (∑ k : Fin 3, solutionInverseMetricComponents S basisAt t x i k *
-        (S.base.metric t).inner x (basisAt x k) (basisAt x j)) = kd i j := by
+        (S.metric t).inner x (basisAt x k) (basisAt x j)) = kd i j := by
     intro i j
     have h := solutionInverseMetricComponents_mul_metric (I := I) (M := M) S basisAt t x i j
     simpa [metricCompInFrame, kd] using h
@@ -3663,18 +2610,18 @@ private theorem fiberRegion_pulledBTensor_eq_bTensorDown
   let Rf : Fin 3 → Fin 3 → ℝ := fun i j => S.ricciAt t x (vec2 (I := I) (moving i) (moving j))
   have hBpull : uhlenbeckPullbackRmInFrame iota
         (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
+          (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)))
         t x a b c d =
       Bt Rf a b c d := by
     calc
       uhlenbeckPullbackRmInFrame iota
           (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
+            (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)))
           t x a b c d
           = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
               iota t x a i * iota t x b j * iota t x c k * iota t x d l *
                 uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-                  (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+                  (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a))
                   t x i j k l := rfl
       _ = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
               iota t x a i * iota t x b j * iota t x c k * iota t x d l *
@@ -3686,16 +2633,16 @@ private theorem fiberRegion_pulledBTensor_eq_bTensorDown
               (fun a => basisAt x a) moving P (solutionInverseMetricComponents S basisAt)
               hP hmovingOrth hginv i j k l
             have hval : uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-                  (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+                  (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a))
                   t x i j k l =
                 (∑ I0 : Fin 4 → Fin 3,
                   (∏ p : Fin 4, P (I0 p) (slots4 i j k l p)) * Bt Rf (I0 0) (I0 1) (I0 2) (I0 3)) := by
               calc
                 uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-                    (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+                    (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a))
                     t x i j k l
                     = uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-                        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a _ => e a))
+                        (solutionRm04CompInFrame (I := I) S.rm04 (fun a _ => e a))
                         t x i j k l := by
                       unfold uhlenbeckBTensorInFrame
                       refine Finset.sum_congr rfl fun e0 _ => Finset.sum_congr rfl fun g0 _ =>
@@ -3821,7 +2768,7 @@ private theorem fiberRegion_pulledBTensor_eq_bTensorDown
   calc
     uhlenbeckPullbackRmInFrame iota
         (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-          (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
+          (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)))
         t x a b c d
         = Bt Rf a b c d := hBpull
     _ = bTensorDown (fun a' b' c' d' => pulledRmComp S basisAt iota t x a' b' c' d') a b c d := by
@@ -3829,7 +2776,7 @@ private theorem fiberRegion_pulledBTensor_eq_bTensorDown
               pulledRmComp S basisAt iota t x u v w z =
                 rm Rf u v w z := by
             intro u v w z
-            have h := fiberRegion_pulledRmComp_eq_rm (I := I) (M := M) hT S basisAt iota hiota0 hgram
+            have h := fiberRegion_pulledRmComp_eq_rm (I := I) (M := M) S basisAt iota hiota0 hgram
               hdim horth0 ht x u v w z
             simpa [Rf, moving] using h
           unfold Bt bTensorDown
@@ -3845,42 +2792,42 @@ private theorem fiberRegion_reaction_eq_reactionState
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M) :
     uhlenbeckCurvatureOperatorReaction
         (fun t' x' a b c d => uhlenbeckPullbackRmInFrame iota
           (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
+            (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)))
           t' x' a b c d)
         t x =
       hamiltonIveyMatrixReactionEuclidean
         (uhlenbeckCurvatureOperatorMatrix (pulledRmComp S basisAt iota) t x) := by
   let moving : Module.Basis (Fin 3) Real (TangentSpace I x) :=
-    uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x
+    uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x
   let Rf : Fin 3 → Fin 3 → ℝ := fun i j => S.ricciAt t x (vec2 (I := I) (moving i) (moving j))
   have hR : ∀ i j : Fin 3, Rf i j = Rf j i := by
     intro i j
     unfold Rf
-    exact ricciAt_symm (I := I) (M := M) S t x (moving i) (moving j)
+    exact S.ricciAt_symm t x (moving i) (moving j)
   have hrm : ∀ a b c d : Fin 3,
       pulledRmComp S basisAt iota t x a b c d = rm Rf a b c d := by
     intro a b c d
-    have h := fiberRegion_pulledRmComp_eq_rm (I := I) (M := M) hT S basisAt iota hiota0 hgram
+    have h := fiberRegion_pulledRmComp_eq_rm (I := I) (M := M) S basisAt iota hiota0 hgram
       hdim horth0 ht x a b c d
     simpa [Rf, moving] using h
   have hB : ∀ a b c d : Fin 3,
       uhlenbeckPullbackRmInFrame iota
           (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-            (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
+            (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)))
           t x a b c d =
         bTensorDown (fun a' b' c' d' => pulledRmComp S basisAt iota t x a' b' c' d') a b c d := by
     intro a b c d
-    exact fiberRegion_pulledBTensor_eq_bTensorDown (I := I) (M := M) hT S basisAt iota hiota0 hgram
+    exact fiberRegion_pulledBTensor_eq_bTensorDown (I := I) (M := M) S basisAt iota hiota0 hgram
       hdim horth0 ht x a b c d
   exact uhlenbeckReaction_eq_reactionState_at (pulledRm := pulledRmComp S basisAt iota)
     (B := fun t' x' a b c d => uhlenbeckPullbackRmInFrame iota
       (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-        (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a)))
+        (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a)))
       t' x' a b c d)
     t x Rf hR hrm hB
 
@@ -3914,6 +2861,7 @@ private lemma fiberRegion_continuousMultilinearMap_update_sum
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [IsManifold I ∞ M] in
 private lemma fiberRegion_pulledTensor_apply_basis
     {x : M} (Q : Tensor04At (I := I) (M := M) x)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -4084,11 +3032,11 @@ private lemma fiberRegion_pulledTensor_apply_basis
 omit [SigmaCompactSpace M] in
 private theorem fiber_region_heat_reaction_on
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
@@ -4101,25 +3049,25 @@ private theorem fiber_region_heat_reaction_on
     (by
       letI : ∀ x : M, NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
         fun x => @InnerProductSpace.Core.toNormedAddCommGroup ℝ (Tensor04At (I := I) (M := M) x)
-          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
+          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore
       letI : ∀ x : M, InnerProductSpace ℝ (Tensor04At (I := I) (M := M) x) :=
         fun x => @InnerProductSpace.ofCore ℝ (Tensor04At (I := I) (M := M) x)
-          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
+          inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore.toCore
       letI : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
         fun x => inferInstance
       exact IsBundleHeatReactionOn
         (V := fun x : M => Tensor04At (I := I) (M := M) x)
         (fiberRegionFlat (I := I) (M := M) S basisAt iota)
-        (RealTimeInterval.closed 0 T hT.le) (flowG (I := I) S)
-        (fun _ => fiberRegionSource hT (I := I) (M := M) S basisAt)
+        (RealTimeInterval.closed 0 T hT.le) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
+        (fun _ => fiberRegionSource (I := I) (M := M) S basisAt)
         (uhlenbeckPulledRm04At S basisAt iota)) := by
   classical
   let : ∀ x : M, NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
     fun x => @InnerProductSpace.Core.toNormedAddCommGroup ℝ (Tensor04At (I := I) (M := M) x)
-      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
+      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore
   let : ∀ x : M, InnerProductSpace ℝ (Tensor04At (I := I) (M := M) x) :=
     fun x => @InnerProductSpace.ofCore ℝ (Tensor04At (I := I) (M := M) x)
-      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
+      inferInstance inferInstance inferInstance (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore.toCore
   let : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
     fun x => inferInstance
   classical
@@ -4128,23 +3076,23 @@ private theorem fiber_region_heat_reaction_on
   let A : Real → M → EuclideanSpace ℝ (Fin 3 × Fin 3) :=
     fun t x => uhlenbeckCurvatureOperatorMatrix (pulledRmComp S basisAt iota) t x
   let w (x : M) (ν : Tensor04At (I := I) (M := M) x) : EuclideanSpace ℝ (Fin 3 × Fin 3) :=
-    regionSupportVector (I := I) (S.base.metric 0) basisAt x ν
+    regionSupportVector (I := I) (S.metric 0) basisAt x ν
   have hAlg : ∀ (t : ℝ) (x : M), u t x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x := by
     intro t x
     exact uhlenbeckPulledRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) S basisAt iota t x
   have hscalar_eq : ∀ (s : ℝ) (x : M) (ν : Tensor04At (I := I) (M := M) x),
       inner ℝ (u s x) ν = 4 * inner ℝ (A s x) (w x ν) := by
     intro s x ν
-    rw [tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x (u s x) ν]
-    have hmain := pulledScalarization_eq (I := I) (S.base.metric 0) S basisAt iota s x (horth0 x)
+    rw [tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x (u s x) ν]
+    have hmain := pulledScalarization_eq (I := I) (S.metric 0) S basisAt iota s x (horth0 x)
       (hAlg s x) ν
     simpa [A, w, u] using hmain
   let roughLapRm04 : FourComp M (Fin 3) := fun t x a b c d =>
-    metricTraceFirstTwo0SAt (I := I) (S.base.metric t) (nablaKRm04Field (I := I) S t 2 x)
+    metricTraceFirstTwo0SAt (I := I) (S.metric t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)
       (vec4 (I := I) (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d))
   let Borig : FourComp M (Fin 3) :=
     uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
-      (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+      (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a))
   have hrm := solutionRm04CompInFrame_fixed_frame_evolution T hT S hS hdim basisAt
   let roughLapD : FourComp M (Fin 3) := fun t x a b c d =>
     ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
@@ -4161,11 +3109,11 @@ private theorem fiber_region_heat_reaction_on
   have hU : UhlenbeckCurvatureEvolutionInFrameOn (D := D)
       (pulledRmComp S basisAt iota) roughLapD Bpull := by
     exact uhlenbeckCurvatureEvolutionInFrameOn_of_ricciFlow (D := D) iota
-      (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
+      (solutionRm04CompInFrame (I := I) S.rm04 (fun a x => basisAt x a))
       (pulledRmComp S basisAt iota) roughLapRm04 roughLapD Borig Bpull
       (solutionRicciOneUpInFrame (I := I) S (solutionInverseMetricComponents S basisAt)
         (fun a x => basisAt x a))
-      hiotaODE (pulledRmComp_pullback (I := I) (M := M) hT S basisAt iota) hlap hB hrm
+      hiotaODE (pulledRmComp_pullback (I := I) (M := M) S basisAt iota) hlap hB hrm
   have hU_deriv : ∀ (t : ℝ) (ht : t ∈ D.regular) (x : M) (a b c d : Fin 3),
       HasDerivAt (fun s : ℝ => pulledRmComp S basisAt iota s x a b c d)
         (uhlenbeckCurvatureEvolutionRHSInFrame roughLapD Bpull t x a b c d) t := by
@@ -4178,11 +3126,11 @@ private theorem fiber_region_heat_reaction_on
         ContinuousOn (fun s : ℝ => (A s x).ofLp ij) (Set.Icc 0 T) := by
       intro ij
       have h := fiberRegion_pulledComponent_continuousOn_time (I := I) (M := M) hT S hS basisAt iota
-        hiotaCont x (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2 (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1
+        hiotaCont x (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1
       change ContinuousOn
         (fun s : ℝ ↦ pulledRmComp S basisAt iota s x
-          (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2
-          (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1) (Set.Icc 0 T)
+          (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2
+          (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1) (Set.Icc 0 T)
       exact h
     have hsum : ContinuousOn (fun s : ℝ => ∑ ij : Fin 3 × Fin 3,
         (A s x).ofLp ij * (w x (ν x)).ofLp ij) (Set.Icc 0 T) := by
@@ -4210,19 +3158,19 @@ private theorem fiber_region_heat_reaction_on
   · intro ν t ht x hflat
     rcases hflat with ⟨η, nablaη, nabla2η, basis, hOrth, heqν, hη, h2η, hflat1, hflat2⟩
     have hlocal : (fun y : M => bundleInnerScalarization u ν t y) =ᶠ[𝓝 x]
-        fun y : M => inner0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) (η y) := by
+        fun y : M => inner0S (I := I) (S.metric t) y 4 (S.rm04 t y) (η y) := by
       filter_upwards [heqν] with y hy
       unfold bundleInnerScalarization
-      rw [tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) y (u t y) (ν y)]
-      have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) hT S basisAt iota hiota0 hgram
-        horth0 ht y (S.base.rm04 t y) (η y)
-      have hu : u t y = (S.base.rm04 t y).compContinuousLinearMap
+      rw [tensor0S_inner_eq_inner0S (I := I) (S.metric 0) y (u t y) (ν y)]
+      have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) S basisAt iota hiota0 hgram
+        ht y (S.rm04 t y) (η y)
+      have hu : u t y = (S.rm04 t y).compContinuousLinearMap
           (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt y) iota t) := rfl
       rw [hu, hy]
       simpa [uhlenbeckPullbackTensorAt] using hiso
     have hsm : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-        (fun y : M => inner0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) (η y)) x :=
-      (inner0S_contMDiff (I := I) (S.base.metric t) (S.base.rm04 t) η).contMDiffAt
+        (fun y : M => inner0S (I := I) (S.metric t) y 4 (S.rm04 t y) (η y)) x :=
+      (DifferentialGeometry.Geometry.TensorField.contMDiff_inner0S (I := I) (S.metric t) (S.rm04 t) η).contMDiffAt
     exact hsm.congr_of_eventuallyEq hlocal
   · intro ν t ht x hflat
     rcases hflat with ⟨η, nablaη, nabla2η, basis, hOrth, heqν, hη, h2η, hflat1, hflat2⟩
@@ -4231,8 +3179,8 @@ private theorem fiber_region_heat_reaction_on
         fun s : ℝ => 4 * inner ℝ (A s x) wv := by
       funext s
       unfold bundleInnerScalarization
-      rw [tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x (u s x) (ν x)]
-      have hmain := pulledScalarization_eq (I := I) (S.base.metric 0) S basisAt iota s x (horth0 x)
+      rw [tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x (u s x) (ν x)]
+      have hmain := pulledScalarization_eq (I := I) (S.metric 0) S basisAt iota s x (horth0 x)
         (hAlg s x) (ν x)
       simpa [A, w, wv, u] using hmain
     have hAderiv_comp : ∀ ij : Fin 3 × Fin 3,
@@ -4240,10 +3188,10 @@ private theorem fiber_region_heat_reaction_on
           ((uhlenbeckCurvatureOperatorMatrix roughLapD t x).ofLp ij +
             (uhlenbeckCurvatureOperatorReaction Bpull t x).ofLp ij) t := by
       intro ij
-      let a : Fin 3 := (bivectorIndex3 ij.1).1
-      let b : Fin 3 := (bivectorIndex3 ij.1).2
-      let c : Fin 3 := (bivectorIndex3 ij.2).2
-      let d : Fin 3 := (bivectorIndex3 ij.2).1
+      let a : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1
+      let b : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2
+      let c : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2
+      let d : Fin 3 := (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1
       have hd := hU_deriv t ht x a b c d
       have hA : (fun s : ℝ => (A s x).ofLp ij) = fun s : ℝ => pulledRmComp S basisAt iota s x a b c d := by
         funext s
@@ -4287,59 +3235,59 @@ private theorem fiber_region_heat_reaction_on
           simp [inner, mul_comm]
         simpa [hinner_eq, hderiv_eq] using hsum
       simpa [mul_add] using hinner.const_mul 4
-    have hlapAt : laplacianAt (I := I) (flowG (I := I) S) t
+    have hlapAt : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
           (bundleInnerScalarization u ν t) x =
         4 * inner ℝ (uhlenbeckCurvatureOperatorMatrix roughLapD t x) wv := by
       have hlocal : (fun y : M => bundleInnerScalarization u ν t y) =ᶠ[𝓝 x]
-          fun y : M => inner0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) (η y) := by
+          fun y : M => inner0S (I := I) (S.metric t) y 4 (S.rm04 t y) (η y) := by
         filter_upwards [heqν] with y hy
         unfold bundleInnerScalarization
-        rw [tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) y (u t y) (ν y)]
-        have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) hT S basisAt iota hiota0 hgram
-          horth0 (D.regular_subset ht) y (S.base.rm04 t y) (η y)
-        have hu : u t y = (S.base.rm04 t y).compContinuousLinearMap
+        rw [tensor0S_inner_eq_inner0S (I := I) (S.metric 0) y (u t y) (ν y)]
+        have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) S basisAt iota hiota0 hgram
+          (D.regular_subset ht) y (S.rm04 t y) (η y)
+        have hu : u t y = (S.rm04 t y).compContinuousLinearMap
             (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt y) iota t) := rfl
         rw [hu, hy]
         simpa [uhlenbeckPullbackTensorAt] using hiso
       have hsm : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-          (fun y : M => inner0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) (η y)) x :=
-        (inner0S_contMDiff (I := I) (S.base.metric t) (S.base.rm04 t) η).contMDiffAt
+          (fun y : M => inner0S (I := I) (S.metric t) y 4 (S.rm04 t y) (η y)) x :=
+        (DifferentialGeometry.Geometry.TensorField.contMDiff_inner0S (I := I) (S.metric t) (S.rm04 t) η).contMDiffAt
       have hsm' : ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
           (bundleInnerScalarization u ν t) x := hsm.congr_of_eventuallyEq hlocal
-      have hlap0 : laplacian (I := I) ((flowG (I := I) S).connection t) ((flowG (I := I) S).metric t)
-            (fun y : M => inner0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) (η y)) x =
-          inner0S (I := I) (S.base.metric t) x 4
-            (metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S t 2 x)) (η x) := by
-        have hA1 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
-            (S.base.connection t) (S.base.rm04 t) (nablaKRm04Field (I := I) S t 1) := by
-          simpa [nablaKRm04Field_zero] using (nablaKRm04Field_realizes (I := I) S t 0)
-        have hA2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5
-            (S.base.connection t) (nablaKRm04Field (I := I) S t 1) (nablaKRm04Field (I := I) S t 2) := by
-          simpa using (nablaKRm04Field_realizes (I := I) S t 1)
-        have hinv : MetricInverseInBasis (I := I) (S.base.metric t) x basis
-            (identityInvMetric (Idx := Fin 3)) := by
-          exact Tensor0SBundle.metricInverseInBasis_identity_of_orthonormal (I := I)
-            (S.base.metric t) basis (by
+      have hlap0 : laplacian (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection t) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t)
+            (fun y : M => inner0S (I := I) (S.metric t) y 4 (S.rm04 t y) (η y)) x =
+          inner0S (I := I) (S.metric t) x 4
+            (metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)) (η x) := by
+        have hA1 : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4
+            (S.connection t) (S.rm04 t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1) := by
+          simpa [DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_zero] using (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t 0)
+        have hA2 : DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5
+            (S.connection t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2) := by
+          simpa using (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t 1)
+        have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x basis
+            (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) := by
+          exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I)
+            (S.metric t) basis (by
               intro i j
               simpa [delta3] using hOrth i j)
-        have hlap1 := laplacianAt_inner0S_eq_inner_roughLap_flowG_of_flat (I := I) (M := M) S
-          (S.base.rm04 t) (nablaKRm04Field (I := I) S t 1) (nablaKRm04Field (I := I) S t 2)
-          η nablaη nabla2η hA1 hA2 hη h2η basis (identityInvMetric (Idx := Fin 3)) hinv
+        have hlap1 := DifferentialGeometry.Geometry.Metric.Family.laplacianAt_inner0S_eq_inner_roughLap_flowG_of_flat (I := I) (M := M) S
+          (S.rm04 t) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 1) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2)
+          η nablaη nabla2η hA1 hA2 hη h2η basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) hinv
           hflat1 hflat2
-        simpa [laplacianAt] using hlap1
-      have hlap1 : laplacian (I := I) ((flowG (I := I) S).connection t) ((flowG (I := I) S).metric t)
+        simpa [Family.laplacianAt] using hlap1
+      have hlap1 : laplacian (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection t) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t)
           (bundleInnerScalarization u ν t) x =
-          inner0S (I := I) (S.base.metric t) x 4
-            (metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
-              (nablaKRm04Field (I := I) S t 2 x)) (η x) := by
-        exact laplacian_congr_of_eventuallyEq (I := I) ((flowG (I := I) S).connection t)
-          ((flowG (I := I) S).metric t) hsm' hsm hlocal |>.trans hlap0
+          inner0S (I := I) (S.metric t) x 4
+            (metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)) (η x) := by
+        exact laplacian_congr_of_eventuallyEq (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).connection t)
+          ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric t) hsm' hsm hlocal |>.trans hlap0
       let R : Tensor04At (I := I) (M := M) x :=
-        metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
-          (nablaKRm04Field (I := I) S t 2 x)
+        metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t 2 x)
       have hR : R ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-        fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) hT S t x basis
+        fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) S t x basis
       have hcomp : ∀ a b c d : Fin 3,
           roughLapD t x a b c d = tensor04StandardAt (I := I) (M := M)
             (uhlenbeckPullbackTensorAt basisAt iota t x R)
@@ -4350,14 +3298,14 @@ private theorem fiber_region_heat_reaction_on
               = uhlenbeckPullbackRmInFrame iota roughLapRm04 t x a b c d := rfl
           _ = uhlenbeckPullbackRmInFrame iota
                 (fun s y a' b' c' d' =>
-                  metricTraceFirstTwo0SAt (I := I) (S.base.metric s) (nablaKRm04Field (I := I) S s 2 y)
+                  metricTraceFirstTwo0SAt (I := I) (S.metric s) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 2 y)
                     (vec4 (I := I) (basisAt y a') (basisAt y b') (basisAt y c') (basisAt y d')))
                 t x a b c d := rfl
           _ = uhlenbeckPullbackRmInFrame iota
                 (fun s y a' b' c' d' =>
                   tensor04StandardAt (I := I) (M := M)
-                    (metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
-                      (nablaKRm04Field (I := I) S s 2 y))
+                    (metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+                      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 2 y))
                     (basisAt y a') (basisAt y b') (basisAt y c') (basisAt y d'))
                 t x a b c d := by
                 apply Finset.sum_congr rfl; intro i _
@@ -4365,14 +3313,14 @@ private theorem fiber_region_heat_reaction_on
                 apply Finset.sum_congr rfl; intro k _
                 apply Finset.sum_congr rfl; intro l _
                 simpa using (congrArg (fun z : ℝ => iota t x a i * iota t x b j * iota t x c k * iota t x d l * z)
-                  (fiberRegion_roughLapRm04_component_eq (I := I) (M := M) hT S basisAt x basis hOrth i j k l))
+                  (fiberRegion_roughLapRm04_component_eq (I := I) (M := M) S basisAt x basis hOrth i j k l))
           _ = tensor04StandardAt (I := I) (M := M) (uhlenbeckPullbackTensorAt basisAt iota t x R)
                 (basisAt x a) (basisAt x b) (basisAt x c) (basisAt x d) := by
                 rw [show uhlenbeckPullbackRmInFrame iota
                       (fun s y a' b' c' d' =>
                         tensor04StandardAt (I := I) (M := M)
-                          (metricTrace0S2TensorInBasis (I := I) basis (identityInvMetric (Idx := Fin 3))
-                            (nablaKRm04Field (I := I) S s 2 y))
+                          (metricTrace0S2TensorInBasis (I := I) basis (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+                            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S s 2 y))
                           (basisAt y a') (basisAt y b') (basisAt y c') (basisAt y d'))
                       t x a b c d =
                     uhlenbeckPullbackRmInFrame iota
@@ -4388,12 +3336,12 @@ private theorem fiber_region_heat_reaction_on
       have hRalg : uhlenbeckPullbackTensorAt basisAt iota t x R ∈
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
         fiberRegion_compU_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) basisAt iota t x R hR
-      have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) hT S basisAt iota hiota0 hgram
-        horth0 (D.regular_subset ht) x R (η x)
+      have hiso := fiberInner_compUhlenbeck_isometry_tensor (I := I) (M := M) S basisAt iota hiota0 hgram
+        (D.regular_subset ht) x R (η x)
       have hνx : ν x = uhlenbeckPullbackTensorAt basisAt iota t x (η x) := by
         exact heqν.self_of_nhds
       have hscal := fiberRegion_pulledTensor_scalarization_eq (I := I) (M := M)
-        basisAt (S.base.metric 0) iota t x (horth0 x) R hRalg (ν x)
+        basisAt (S.metric 0) iota t x (horth0 x) R hRalg (ν x)
       have hmat : uhlenbeckCurvatureOperatorMatrix
             (fun t' x' a b c d => tensor04StandardAt (I := I) (M := M)
               (uhlenbeckPullbackTensorAt basisAt iota t' x' R)
@@ -4402,40 +3350,40 @@ private theorem fiber_region_heat_reaction_on
         unfold uhlenbeckCurvatureOperatorMatrix
         apply congrArg
         funext ij
-        exact (hcomp (bivectorIndex3 ij.1).1 (bivectorIndex3 ij.1).2 (bivectorIndex3 ij.2).2 (bivectorIndex3 ij.2).1).symm
+        exact (hcomp (Analysis.LinearAlgebra.bivectorIndex3 ij.1).1 (Analysis.LinearAlgebra.bivectorIndex3 ij.1).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).2 (Analysis.LinearAlgebra.bivectorIndex3 ij.2).1).symm
       calc
-        laplacianAt (I := I) (flowG (I := I) S) t (bundleInnerScalarization u ν t) x
-            = inner0S (I := I) (S.base.metric t) x 4 R (η x) := hlap1
-        _ = inner0S (I := I) (S.base.metric 0) x 4 (uhlenbeckPullbackTensorAt basisAt iota t x R) (ν x) := by
+        Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (bundleInnerScalarization u ν t) x
+            = inner0S (I := I) (S.metric t) x 4 R (η x) := hlap1
+        _ = inner0S (I := I) (S.metric 0) x 4 (uhlenbeckPullbackTensorAt basisAt iota t x R) (ν x) := by
               calc
-                inner0S (I := I) (S.base.metric t) x 4 R (η x)
-                    = inner0S (I := I) (S.base.metric 0) x 4
+                inner0S (I := I) (S.metric t) x 4 R (η x)
+                    = inner0S (I := I) (S.metric 0) x 4
                         (uhlenbeckPullbackTensorAt basisAt iota t x R)
                         (uhlenbeckPullbackTensorAt basisAt iota t x (η x)) := by
                           simpa [uhlenbeckPullbackTensorAt] using hiso.symm
-                _ = inner0S (I := I) (S.base.metric 0) x 4
+                _ = inner0S (I := I) (S.metric 0) x 4
                       (uhlenbeckPullbackTensorAt basisAt iota t x R) (ν x) := by
                       rw [hνx]
         _ = 4 * inner ℝ (uhlenbeckCurvatureOperatorMatrix
               (fun t' x' a b c d => tensor04StandardAt (I := I) (M := M)
                 (uhlenbeckPullbackTensorAt basisAt iota t' x' R)
                 (basisAt x' a) (basisAt x' b) (basisAt x' c) (basisAt x' d)) t x)
-              (regionSupportVector (I := I) (S.base.metric 0) basisAt x (ν x)) := hscal
+              (regionSupportVector (I := I) (S.metric 0) basisAt x (ν x)) := hscal
         _ = 4 * inner ℝ (uhlenbeckCurvatureOperatorMatrix roughLapD t x) wv := by
               rw [hmat]
-    have hsource : fiberRegionSource hT (I := I) (M := M) S basisAt x (u t x) (ν x) =
+    have hsource : fiberRegionSource (I := I) (M := M) S basisAt x (u t x) (ν x) =
         4 * inner ℝ (hamiltonIveyMatrixReactionEuclidean (A t x)) wv := by
       unfold fiberRegionSource
-      have hmain := regionSource_at_pulled_eq (I := I) (S.base.metric 0) S basisAt iota t x
+      have hmain := regionSource_at_pulled_eq (I := I) (S.metric 0) S basisAt iota t x
         (hAlg t x) (ν x)
       simpa [A, w, wv, u] using hmain
     have hreaction : uhlenbeckCurvatureOperatorReaction Bpull t x =
         hamiltonIveyMatrixReactionEuclidean (A t x) := by
       simpa [A, Bpull, Borig, uhlenbeckPullbackRmInFrame] using
-        (fiberRegion_reaction_eq_reactionState (I := I) (M := M) hT S basisAt iota
+        (fiberRegion_reaction_eq_reactionState (I := I) (M := M) S basisAt iota
           hiota0 hgram hdim horth0 (D.regular_subset ht) x)
-    have htarget : laplacianAt (I := I) (flowG (I := I) S) t (bundleInnerScalarization u ν t) x +
-          fiberRegionSource hT (I := I) (M := M) S basisAt x (u t x) (ν x) =
+    have htarget : Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t (bundleInnerScalarization u ν t) x +
+          fiberRegionSource (I := I) (M := M) S basisAt x (u t x) (ν x) =
         4 * inner ℝ (uhlenbeckCurvatureOperatorMatrix roughLapD t x +
           hamiltonIveyMatrixReactionEuclidean (A t x)) wv := by
       rw [hlapAt, hsource]
@@ -4454,9 +3402,6 @@ end Helpers
 
 section FlatSectionHelpers
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
 omit [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
@@ -4532,167 +3477,68 @@ section FlatSectionProjection
 
 omit [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [CompleteSpace E] [IsManifold I 1 M] in
 private theorem algebraicCurvatureTensorProjection_compUhlenbeck_commute
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M)
     (A : Tensor04At (I := I) (M := M) x) :
-    (algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) x
+    (algebraicCurvatureTensorProjection (I := I) (S.metric 0) x
         (A.compContinuousLinearMap (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t))
       : Tensor04At (I := I) (M := M) x) =
       ContinuousMultilinearMap.compContinuousLinearMap
-        (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A : Tensor04At (I := I) (M := M) x)
+        (algebraicCurvatureTensorProjection (I := I) (S.metric t) x A : Tensor04At (I := I) (M := M) x)
         (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) := by
-  classical
-  let U : TangentSpace I x →L[ℝ] TangentSpace I x := uhlenbeckEndomorphismAt (basisAt x) iota t
-  let compU : Tensor04At (I := I) (M := M) x → Tensor04At (I := I) (M := M) x :=
-    fun B => (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x).symm
-      ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x B).compContinuousLinearMap
-        (fun _ : Fin 4 => U))
-  let e : TangentSpace I x ≃ₗ[ℝ] TangentSpace I x :=
-    LinearEquiv.ofBijective U.toLinearMap (uhlenbeckEndomorphism_invertible hT S basisAt iota hiota0 hgram ht x)
-  let Uinv : TangentSpace I x →L[ℝ] TangentSpace I x := e.symm.toContinuousLinearMap
-  let compUinv : Tensor04At (I := I) (M := M) x → Tensor04At (I := I) (M := M) x :=
-    fun B => (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x).symm
-      ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 x B).compContinuousLinearMap
-        (fun _ : Fin 4 => Uinv))
-  have hUinvU : ∀ v : TangentSpace I x, Uinv (U v) = v := by
-    intro v
-    change e.symm (e v) = v
-    exact e.symm_apply_apply v
-  have hcompUinv : ∀ B : Tensor04At (I := I) (M := M) x, compU (compUinv B) = B := by
-    intro B
-    apply tensor0SSpace_ext 4 x
-    intro v
-    change Tensor0SSpace.eval (compU (compUinv B)) v = Tensor0SSpace.eval B v
-    dsimp [compU, compUinv]
-    rw [Tensor0SSpace.eval_fiber_equiv_symm,
-      ContinuousLinearEquiv.apply_symm_apply,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply]
-    congr 1
+  let e : TangentSpace I x ≃L[Real] TangentSpace I x :=
+    (uhlenbeckEndomorphismLinearEquivAt S basisAt iota hiota0 hgram ht x).toContinuousLinearEquiv
+  have he : ∀ v w : TangentSpace I x,
+      (S.metric t).inner x (e v) (e w) =
+        (S.metric 0).inner x v w := by
+    intro v w
+    have hv : e v = uhlenbeckEndomorphismAt (basisAt x) iota t v := rfl
+    have hw : e w = uhlenbeckEndomorphismAt (basisAt x) iota t w := rfl
+    rw [hv, hw]
+    exact uhlenbeckEndomorphism_isometry (I := I) (M := M)
+      S basisAt iota hiota0 hgram ht x v w
+  have hU : (fun _ : Fin 4 => e.toContinuousLinearMap) =
+      (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) := by
     funext i
-    exact hUinvU (v i)
-  have hchar : ∀ q : algebraicCurvatureTensorSubmodule (I := I) (M := M) x,
-      inner0S (I := I) (S.base.metric 0) x 4
-        (algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) x
-          (A.compContinuousLinearMap (fun _ : Fin 4 => U))) q =
-      inner0S (I := I) (S.base.metric 0) x 4
-        (ContinuousMultilinearMap.compContinuousLinearMap
-          (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A : Tensor04At (I := I) (M := M) x)
-          (fun _ : Fin 4 => U)) q := by
-    intro q
-    let q' : Tensor04At (I := I) (M := M) x :=
-      ContinuousMultilinearMap.compContinuousLinearMap
-        (q : Tensor04At (I := I) (M := M) x) (fun _ : Fin 4 => Uinv)
-    have hq' : q' ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x := by
-      exact compContinuousLinearMap_mem_algebraicCurvatureTensorSubmodule (I := I) Uinv
-        ⟨q, q.2⟩
-    have hqU : q'.compContinuousLinearMap (fun _ : Fin 4 => U) = (q : Tensor04At (I := I) (M := M) x) := by
-      dsimp [q']
-      exact hcompUinv (q : Tensor04At (I := I) (M := M) x)
-    have hiso := fiberInner_compUhlenbeck_isometry_tensor hT S basisAt iota hiota0 hgram horth0 ht x A q'
-    calc
-      inner0S (I := I) (S.base.metric 0) x 4
-          (algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) x
-            (A.compContinuousLinearMap (fun _ : Fin 4 => U))) q
-          = inner0S (I := I) (S.base.metric 0) x 4
-              (A.compContinuousLinearMap (fun _ : Fin 4 => U)) q := by
-              exact algebraicCurvatureTensorProjection_inner (I := I) (S.base.metric 0) x
-                (A.compContinuousLinearMap (fun _ : Fin 4 => U)) q
-      _ = inner0S (I := I) (S.base.metric 0) x 4
-              (A.compContinuousLinearMap (fun _ : Fin 4 => U))
-              (q'.compContinuousLinearMap (fun _ : Fin 4 => U)) := by
-              rw [hqU]
-      _ = inner0S (I := I) (S.base.metric t) x 4 A q' := by
-              exact hiso
-      _ = inner0S (I := I) (S.base.metric t) x 4
-              (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A) q' := by
-              rw [algebraicCurvatureTensorProjection_inner (I := I) (S.base.metric t) x A ⟨q', hq'⟩]
-      _ = inner0S (I := I) (S.base.metric 0) x 4
-              (ContinuousMultilinearMap.compContinuousLinearMap
-                (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A : Tensor04At (I := I) (M := M) x)
-                (fun _ : Fin 4 => U)) q := by
-              have hiso' := fiberInner_compUhlenbeck_isometry_tensor hT S basisAt iota hiota0 hgram horth0 ht x
-                (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A : Tensor04At (I := I) (M := M) x) q'
-              rw [← hqU]
-              exact hiso'.symm
-  let p : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) x
-      (A.compContinuousLinearMap (fun _ : Fin 4 => U))
-  let u : algebraicCurvatureTensorSubmodule (I := I) (M := M) x := ⟨
-    ContinuousMultilinearMap.compContinuousLinearMap
-      (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A : Tensor04At (I := I) (M := M) x)
-      (fun _ : Fin 4 => U),
-    compContinuousLinearMap_mem_algebraicCurvatureTensorSubmodule (I := I) U
-      (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A)⟩
-  have hdiff : ∀ q : algebraicCurvatureTensorSubmodule (I := I) (M := M) x,
-      inner0S (I := I) (S.base.metric 0) x 4 ((p - u) : Tensor04At (I := I) (M := M) x) q = 0 := by
-    intro q
-    have h1 := hchar q
-    have h2 : inner0S (I := I) (S.base.metric 0) x 4 u q =
-        inner0S (I := I) (S.base.metric 0) x 4
-          (ContinuousMultilinearMap.compContinuousLinearMap
-            (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A : Tensor04At (I := I) (M := M) x)
-            (fun _ : Fin 4 => U)) q := by
-      rfl
-    have hsub : inner0S (I := I) (S.base.metric 0) x 4 ((p - u) : Tensor04At (I := I) (M := M) x) q =
-        inner0S (I := I) (S.base.metric 0) x 4 (p : Tensor04At (I := I) (M := M) x) q -
-          inner0S (I := I) (S.base.metric 0) x 4 (u : Tensor04At (I := I) (M := M) x) q := by
-      change (tensor0SMetricData (I := I) (S.base.metric 0) x 4).flat
-          ((p : Tensor04At (I := I) (M := M) x) - u) (q : Tensor04At (I := I) (M := M) x) =
-        (tensor0SMetricData (I := I) (S.base.metric 0) x 4).flat
-          (p : Tensor04At (I := I) (M := M) x) (q : Tensor04At (I := I) (M := M) x) -
-        (tensor0SMetricData (I := I) (S.base.metric 0) x 4).flat
-          (u : Tensor04At (I := I) (M := M) x) (q : Tensor04At (I := I) (M := M) x)
-      simp [map_sub]
-    rw [hsub]
-    rw [h2] at h1
-    linarith
-  have hself : inner0S (I := I) (S.base.metric 0) x 4
-      ((p - u) : Tensor04At (I := I) (M := M) x) (p - u) = 0 := by
-    simpa using hdiff ⟨(p - u : Tensor04At (I := I) (M := M) x), by
-      exact Submodule.sub_mem (algebraicCurvatureTensorSubmodule (I := I) (M := M) x) p.2 u.2⟩
-  have hzero : (p - u : Tensor04At (I := I) (M := M) x) = 0 := by
-    change (tensor0SMetricData (I := I) (S.base.metric 0) x 4).inner
-        ((p - u : Tensor04At (I := I) (M := M) x)) (p - u) = 0 at hself
-    exact ((tensor0SMetricData (I := I) (S.base.metric 0) x 4).inner_self_eq_zero_iff
-      (p - u : Tensor04At (I := I) (M := M) x)).mp hself
-  have hpeq : p = u := by
-    apply Subtype.ext
-    exact sub_eq_zero.mp hzero
-  simpa [p, u] using congrArg Subtype.val hpeq
+    ext v
+    rfl
+  simpa only [e, hU] using
+    algebraicCurvatureTensorProjection_comp_of_isometry (I := I) (M := M)
+      (g0 := S.metric 0) (g1 := S.metric t) (p := x) (y := x)
+      e he A
 
 omit [IsManifold I 2 M] [IsManifold I 3 M]
   [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
+omit [CompleteSpace E] [IsManifold I 1 M] in
 private theorem regionProjMatrix_uhlenbeckPullback_eq_moving
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
         movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M)
     (A : Tensor04At (I := I) (M := M) x) :
-    regionProjMatrix (I := I) (S.base.metric 0) (basisAt x)
+    regionProjMatrix (I := I) (S.metric 0) (basisAt x)
         (uhlenbeckPullbackTensorAt (I := I) basisAt iota t x A) =
-      regionProjMatrix (I := I) (S.base.metric t)
-        (uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x) A := by
+      regionProjMatrix (I := I) (S.metric t)
+        (uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x) A := by
   unfold regionProjMatrix
   let pt : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A
+    algebraicCurvatureTensorProjection (I := I) (S.metric t) x A
   let p0 : algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) x
+    algebraicCurvatureTensorProjection (I := I) (S.metric 0) x
       (uhlenbeckPullbackTensorAt (I := I) basisAt iota t x A)
   let u : algebraicCurvatureTensorSubmodule (I := I) (M := M) x := ⟨
     ContinuousMultilinearMap.compContinuousLinearMap
@@ -4700,30 +3546,21 @@ private theorem regionProjMatrix_uhlenbeckPullback_eq_moving
       (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t),
     compUhlenbeck_mem_algebraicCurvatureTensorSubmodule basisAt iota t pt⟩
   have hproj := algebraicCurvatureTensorProjection_compUhlenbeck_commute
-    (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x A
+    (I := I) (M := M) S basisAt iota hiota0 hgram ht x A
   have hpu : p0 = u := by
     apply Subtype.ext
     simpa [p0, u, pt, uhlenbeckPullbackTensorAt] using hproj
   change curvatureOperatorMatrixAt (I := I) x (basisAt x) p0 = _
   rw [hpu]
   simpa [u, pt] using curvatureOperatorMatrixAt_compU_eq_moving
-    (I := I) (M := M) hT S basisAt iota hiota0 hgram ht x
-      (algebraicCurvatureTensorProjection (I := I) (S.base.metric t) x A)
+    (I := I) (M := M) S basisAt iota hiota0 hgram ht x
+      (algebraicCurvatureTensorProjection (I := I) (S.metric t) x A)
 
 end FlatSectionProjection
 
 section RadialTransportLinear
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial
 open DifferentialGeometry.Geometry.Connection
 
 variable [NeZero (Module.finrank ℝ E)]
@@ -4792,7 +3629,7 @@ private theorem radialTransportTensorExtension_regionProjMatrix_eq_conj
       radialTransportSectionTensor g p
         (A₀ : Tensor04At (I := I) (M := M) p) y := by
     exact algebraicCurvatureTensorProjection_radialTransport_commute (I := I) g p
-      (Module.finrank_eq_card_basis basis) η₀ y hy
+      η₀ y hy
   have hmatrixY : curvatureOperatorMatrixAt (I := I) y basisY AY =
       curvatureOperatorMatrixAt (I := I) p basis A₀ := by
     ext i j
@@ -4804,11 +3641,11 @@ private theorem radialTransportTensorExtension_regionProjMatrix_eq_conj
     rw [radialTransportSectionTensor, dite_eq_left hy]
     change (A₀ : Tensor04At (I := I) (M := M) p)
         (fun a ↦ radialTransportInverseAt g p y hy
-          (vec4 (basisY (bivectorIndex3 i).1) (basisY (bivectorIndex3 i).2)
-            (basisY (bivectorIndex3 j).2) (basisY (bivectorIndex3 j).1) a)) =
+          (vec4 (basisY (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basisY (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+            (basisY (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basisY (Analysis.LinearAlgebra.bivectorIndex3 j).1) a)) =
       (A₀ : Tensor04At (I := I) (M := M) p)
-        (vec4 (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1))
+        (vec4 (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+          (basis (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basis (Analysis.LinearAlgebra.bivectorIndex3 j).1))
     congr 1
     funext a
     fin_cases a <;>
@@ -4838,16 +3675,15 @@ private theorem radialTransportTensorExtension_regionProjMatrix_eq_conj
   rw [hconj, hmatrixY]
   rfl
 
-
 omit [IsManifold I 3 M] [SigmaCompactSpace M] [NeZero (Module.finrank Real E)]
   [T2Space (TangentBundle I M)] [I.Boundaryless] in
+omit [CompleteSpace E] in
 private theorem fiberRegion_hasFlatSupportSectionsOn
-    {T : Real} (hT : 0 < T) [I.Boundaryless]
+    {T : Real} [I.Boundaryless]
     [T2Space (TangentBundle I M)]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
+    (S : SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
@@ -4858,27 +3694,27 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
       letI : ∀ x : M, NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
         fun x ↦ @InnerProductSpace.Core.toNormedAddCommGroup Real
           (Tensor04At (I := I) (M := M) x) inferInstance inferInstance inferInstance
-          (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
+          (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore
       letI : ∀ x : M, InnerProductSpace Real (Tensor04At (I := I) (M := M) x) :=
         fun x ↦ @InnerProductSpace.ofCore Real (Tensor04At (I := I) (M := M) x)
           inferInstance inferInstance inferInstance
-          (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
+          (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore.toCore
       letI : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
         fun _ ↦ inferInstance
-      exact HasFlatSupportSectionsOn (I := I) (Set.Icc 0 T)
+      exact HasFlatSupportSectionsOn (Set.Icc 0 T)
         (V := fun x : M ↦ Tensor04At (I := I) (M := M) x)
         (fiberRegionFlat (I := I) (M := M) S basisAt iota)
-        (regionNormalDirections (I := I) (S.base.metric 0) basisAt)
-        (fiberRegionSupport hT (I := I) (M := M) S basisAt K)) := by
+        (regionNormalDirections (I := I) (S.metric 0) basisAt)
+        (fiberRegionSupport (I := I) (M := M) S basisAt K)) := by
   classical
   let : ∀ x : M, NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
     fun x ↦ @InnerProductSpace.Core.toNormedAddCommGroup Real
       (Tensor04At (I := I) (M := M) x) inferInstance inferInstance inferInstance
-      (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
+      (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore
   let : ∀ x : M, InnerProductSpace Real (Tensor04At (I := I) (M := M) x) :=
     fun x ↦ @InnerProductSpace.ofCore Real (Tensor04At (I := I) (M := M) x)
       inferInstance inferInstance inferInstance
-      (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
+      (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore.toCore
   let : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
     fun _ ↦ inferInstance
   refine ⟨?_⟩
@@ -4887,7 +3723,7 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
     uhlenbeckEndomorphismAt (basisAt x₀) iota t
   let e : TangentSpace I x₀ ≃ₗ[Real] TangentSpace I x₀ :=
     LinearEquiv.ofBijective U.toLinearMap
-      (uhlenbeckEndomorphism_invertible hT S basisAt iota hiota0 hgram ht x₀)
+      (uhlenbeckEndomorphism_invertible S basisAt iota hiota0 hgram ht x₀)
   let Uinv : TangentSpace I x₀ →L[Real] TangentSpace I x₀ :=
     e.symm.toContinuousLinearEquiv.toContinuousLinearMap
   have hUinvU : ∀ v : TangentSpace I x₀, Uinv (U v) = v := by
@@ -4897,65 +3733,65 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
   let η₀ : Tensor04At (I := I) (M := M) x₀ :=
     ν'.compContinuousLinearMap (fun _ : Fin 4 ↦ Uinv)
   have hpull : uhlenbeckPullbackTensorAt (I := I) basisAt iota t x₀ η₀ = ν' := by
-    apply tensor0SSpace_ext 4 x₀
+    apply DifferentialGeometry.Geometry.TensorField.tensor0SSpace_ext 4 x₀
     intro v
     change ν' (fun a ↦ Uinv (U (v a))) = ν' v
     congr 1
     funext a
     exact hUinvU (v a)
   let basis : Module.Basis (Fin 3) Real (TangentSpace I x₀) :=
-    uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x₀
-  have horth : OrthonormalBasisAt (I := I) (S.base.metric t) x₀ basis :=
+    uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht x₀
+  have horth : OrthonormalBasisAt (I := I) (S.metric t) x₀ basis :=
     uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M)
-      hT S basisAt iota hiota0 hgram x₀ (horth0 x₀) ht
+      S basisAt iota hiota0 hgram x₀ (horth0 x₀) ht
   obtain ⟨χ, W, hsupport, hW, _⟩ :=
-    exists_localized_radial_transport_sections (I := I) (S.base.metric t) x₀
+    exists_localized_radial_transport_sections (I := I) (S.metric t) x₀
       (fun i ↦ basis i)
-  let η : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  let η : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
-    radialTransportTensorExtension (S.base.metric t) x₀ basis η₀ W
+    radialTransportTensorExtension (S.metric t) x₀ basis η₀ W
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (S.base.connection t) (∞ : WithTop ℕ∞) := by
+      (S.connection t) (∞ : WithTop ℕ∞) := by
     simpa [SolutionFamily.connection, metricCov] using
-      metricCov_smooth (I := I) (M := M) (S.base.metric t)
-  let d : CanonicalSpatialDerivs0S (I := I) (M := M) (S.base.connection t) η :=
-    CanonicalSpatialDerivs0S.ofSmoothConnection
-      (E := E) (H := H) (I := I) (M := M) (S.base.connection t) hcov η
+      metricCov_smooth (I := I) (M := M) (S.metric t)
+  let d : TensorNabla.Iterated.CanonicalSpatialDerivs0S (I := I) (M := M) (S.connection t) η :=
+    TensorNabla.Iterated.CanonicalSpatialDerivs0S.ofSmoothConnection
+      (E := E) (H := H) (I := I) (M := M) (S.connection t) hcov η
   let ν : (x : M) → Tensor04At (I := I) (M := M) x := fun y ↦
     uhlenbeckPullbackTensorAt (I := I) basisAt iota t y (η y)
   refine ⟨ν, ?_, ?_, ?_, ?_, ?_⟩
   · refine ⟨η, d.nablaA, d.nabla2A, basis, horth, ?_, d.first, d.second, ?_, ?_⟩
     · exact Filter.Eventually.of_forall (fun _ ↦ rfl)
     · exact radialTransportTensorExtension_nabla_center_zero
-        (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW d
+        (I := I) (S.metric t) x₀ basis horth η₀ χ W hsupport hW d
     · exact radialTransportTensorExtension_metricTrace_center_zero
-        (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW d
+        (I := I) (S.metric t) x₀ basis horth η₀ χ W hsupport hW d
   · dsimp [ν, η]
     rw [radialTransportTensorExtension_initial
-      (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW]
+      (I := I) (S.metric t) x₀ basis horth η₀ χ W hsupport hW]
     exact hpull
   · intro y
     by_cases hχ : χ y = 0
     · have hηy : η y = 0 := by
         dsimp [η]
         rw [radialTransportTensorExtension_eq_smul
-          (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW y]
+          (I := I) (S.metric t) x₀ basis horth η₀ χ W hsupport hW y]
         simp [hχ]
       have hνy : ν y = 0 := by
         dsimp [ν]
         rw [hηy]
-        apply tensor0SSpace_ext 4 y
+        apply DifferentialGeometry.Geometry.TensorField.tensor0SSpace_ext 4 y
         intro v
         rfl
       rw [hνy, regionNormalDirections]
       right
-      have hproj0 : (algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) y
+      have hproj0 : (algebraicCurvatureTensorProjection (I := I) (S.metric 0) y
           (0 : Tensor04At (I := I) (M := M) y) :
           Tensor04At (I := I) (M := M) y) = 0 := by
         exact congrArg Subtype.val
-          ((algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) y).map_zero)
+          ((algebraicCurvatureTensorProjection (I := I) (S.metric 0) y).map_zero)
       unfold regionProjMatrix
-      rw [show algebraicCurvatureTensorProjection (I := I) (S.base.metric 0) y
+      rw [show algebraicCurvatureTensorProjection (I := I) (S.metric 0) y
           (0 : Tensor04At (I := I) (M := M) y) = 0 by
         apply Subtype.ext
         exact hproj0]
@@ -4966,105 +3802,105 @@ private theorem fiberRegion_hasFlatSupportSectionsOn
       rw [hmatrix0]
       ext i j
       simp [euclideanMatrixSymmetrization, matrixToEuclidean, euclideanToMatrix]
-    · have hy : y ∈ radialTransportSectionDomain (I := I) (S.base.metric t) x₀ :=
+    · have hy : y ∈ radialTransportSectionDomain (I := I) (S.metric t) x₀ :=
         hsupport (subset_closure (show y ∈ Function.support (χ : M → Real) from hχ))
       let basisY : Module.Basis (Fin 3) Real (TangentSpace I y) :=
-        uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht y
-      have horthY : OrthonormalBasisAt (I := I) (S.base.metric t) y basisY :=
+        uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht y
+      have horthY : OrthonormalBasisAt (I := I) (S.metric t) y basisY :=
         uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M)
-          hT S basisAt iota hiota0 hgram y (horth0 y) ht
+          S basisAt iota hiota0 hgram y (horth0 y) ht
       obtain ⟨O, hO, hmatrix⟩ :=
         radialTransportTensorExtension_regionProjMatrix_eq_conj
-          (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW y hy basisY horthY
+          (I := I) (S.metric t) x₀ basis horth η₀ χ W hsupport hW y hy basisY horthY
       have hpullY := regionProjMatrix_uhlenbeckPullback_eq_moving
-        (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht y (η y)
+        (I := I) (M := M) S basisAt iota hiota0 hgram ht y (η y)
       have hcenter := regionProjMatrix_uhlenbeckPullback_eq_moving
-        (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x₀ η₀
-      have hcenterEq : regionProjMatrix (I := I) (S.base.metric t) basis η₀ =
-          regionProjMatrix (I := I) (S.base.metric 0) (basisAt x₀) ν' := by
+        (I := I) (M := M) S basisAt iota hiota0 hgram ht x₀ η₀
+      have hcenterEq : regionProjMatrix (I := I) (S.metric t) basis η₀ =
+          regionProjMatrix (I := I) (S.metric 0) (basisAt x₀) ν' := by
         rw [← hpull]
         simpa [basis] using hcenter.symm
       have hmatrixTotal :
-          regionProjMatrix (I := I) (S.base.metric 0) (basisAt y) (ν y) =
+          regionProjMatrix (I := I) (S.metric 0) (basisAt y) (ν y) =
             (χ y) ^ 4 •
               (O.transpose *
-                regionProjMatrix (I := I) (S.base.metric 0) (basisAt x₀) ν' * O) := by
+                regionProjMatrix (I := I) (S.metric 0) (basisAt x₀) ν' * O) := by
         calc
-          regionProjMatrix (I := I) (S.base.metric 0) (basisAt y) (ν y) =
-              regionProjMatrix (I := I) (S.base.metric t) basisY (η y) := by
+          regionProjMatrix (I := I) (S.metric 0) (basisAt y) (ν y) =
+              regionProjMatrix (I := I) (S.metric t) basisY (η y) := by
                 simpa [ν, basisY] using hpullY
           _ = (χ y) ^ 4 •
-                (O.transpose * regionProjMatrix (I := I) (S.base.metric t) basis η₀ * O) :=
+                (O.transpose * regionProjMatrix (I := I) (S.metric t) basis η₀ * O) :=
               hmatrix
           _ = (χ y) ^ 4 •
                 (O.transpose *
-                  regionProjMatrix (I := I) (S.base.metric 0) (basisAt x₀) ν' * O) := by
+                  regionProjMatrix (I := I) (S.metric 0) (basisAt x₀) ν' * O) := by
               rw [hcenterEq]
       rw [regionNormalDirections] at hν' ⊢
       simp only [Set.mem_ofPred_eq] at hν' ⊢
       have hρ : 0 ≤ (χ y) ^ 4 := pow_nonneg (χ.nonneg : 0 ≤ χ y) 4
       have hmain := regionNormalDirections_conj_scale_condition
-        (M := regionProjMatrix (I := I) (S.base.metric 0) (basisAt x₀) ν')
+        (M := regionProjMatrix (I := I) (S.metric 0) (basisAt x₀) ν')
         (O := O) (ρ := (χ y) ^ 4) hρ hO hν'
       simpa only [hmatrixTotal] using hmain
   · intro y
     have hisoY := fiberInner_compUhlenbeck_isometry_tensor
-      (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht y (η y) (η y)
+      (I := I) (M := M) S basisAt iota hiota0 hgram ht y (η y) (η y)
     have hrad := radialTransportTensorExtension_inner_self_le
-      (I := I) (S.base.metric t) x₀ (hdim x₀) basis horth η₀ χ W hsupport hW y
+      (I := I) (S.metric t) x₀ basis horth η₀ χ W hsupport hW y
     have hiso0 := fiberInner_compUhlenbeck_isometry_tensor
-      (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x₀ η₀ η₀
+      (I := I) (M := M) S basisAt iota hiota0 hgram ht x₀ η₀ η₀
     have hinner : inner Real (ν y) (ν y) ≤ inner Real ν' ν' := by
-      rw [tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) y (ν y) (ν y)]
-      rw [show inner0S (I := I) (S.base.metric 0) y 4 (ν y) (ν y) =
-          inner0S (I := I) (S.base.metric t) y 4 (η y) (η y) by
+      rw [tensor0S_inner_eq_inner0S (I := I) (S.metric 0) y (ν y) (ν y)]
+      rw [show inner0S (I := I) (S.metric 0) y 4 (ν y) (ν y) =
+          inner0S (I := I) (S.metric t) y 4 (η y) (η y) by
         simpa [ν, uhlenbeckPullbackTensorAt] using hisoY]
       apply hrad.trans_eq
       calc
-        inner0S (I := I) (S.base.metric t) x₀ 4 η₀ η₀ =
-            inner0S (I := I) (S.base.metric 0) x₀ 4
+        inner0S (I := I) (S.metric t) x₀ 4 η₀ η₀ =
+            inner0S (I := I) (S.metric 0) x₀ 4
               (uhlenbeckPullbackTensorAt (I := I) basisAt iota t x₀ η₀)
               (uhlenbeckPullbackTensorAt (I := I) basisAt iota t x₀ η₀) := by
                 simpa [uhlenbeckPullbackTensorAt] using hiso0.symm
-        _ = inner0S (I := I) (S.base.metric 0) x₀ 4 ν' ν' := by rw [hpull]
+        _ = inner0S (I := I) (S.metric 0) x₀ 4 ν' ν' := by rw [hpull]
         _ = inner Real ν' ν' :=
-          (tensor0S_inner_eq_inner0S (I := I) (S.base.metric 0) x₀ ν' ν').symm
+          (tensor0S_inner_eq_inner0S (I := I) (S.metric 0) x₀ ν' ν').symm
     rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at hinner
     nlinarith [norm_nonneg (ν y), norm_nonneg ν']
   · have hevent : ∀ᶠ y in nhds x₀,
-        fiberRegionSupport hT (I := I) (M := M) S basisAt K t y (ν y) =
-          fiberRegionSupport hT (I := I) (M := M) S basisAt K t x₀ ν' := by
-      have hdomain : radialTransportSectionDomain (I := I) (S.base.metric t) x₀ ∈ nhds x₀ :=
-        (radialTransportSectionDomain_isOpen (I := I) (S.base.metric t) x₀).mem_nhds
-          (mem_radialTransportSectionDomain_self (I := I) (S.base.metric t) x₀)
+        fiberRegionSupport (I := I) (M := M) S basisAt K t y (ν y) =
+          fiberRegionSupport (I := I) (M := M) S basisAt K t x₀ ν' := by
+      have hdomain : radialTransportSectionDomain (I := I) (S.metric t) x₀ ∈ nhds x₀ :=
+        (radialTransportSectionDomain_isOpen (I := I) (S.metric t) x₀).mem_nhds
+          (mem_radialTransportSectionDomain_self (I := I) (S.metric t) x₀)
       filter_upwards [χ.eventuallyEq_one, hdomain] with y hχ hy
       simp only [Pi.one_apply] at hχ
       let basisY : Module.Basis (Fin 3) Real (TangentSpace I y) :=
-        uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht y
-      have horthY : OrthonormalBasisAt (I := I) (S.base.metric t) y basisY :=
+        uhlenbeckMovingBasis S basisAt iota hiota0 hgram t ht y
+      have horthY : OrthonormalBasisAt (I := I) (S.metric t) y basisY :=
         uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M)
-          hT S basisAt iota hiota0 hgram y (horth0 y) ht
+          S basisAt iota hiota0 hgram y (horth0 y) ht
       obtain ⟨O, hO, hmatrix⟩ :=
         radialTransportTensorExtension_regionProjMatrix_eq_conj
-          (I := I) (S.base.metric t) x₀ basis horth η₀ χ W hsupport hW y hy basisY horthY
+          (I := I) (S.metric t) x₀ basis horth η₀ χ W hsupport hW y hy basisY horthY
       have hpullY := regionProjMatrix_uhlenbeckPullback_eq_moving
-        (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht y (η y)
+        (I := I) (M := M) S basisAt iota hiota0 hgram ht y (η y)
       have hcenter := regionProjMatrix_uhlenbeckPullback_eq_moving
-        (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x₀ η₀
+        (I := I) (M := M) S basisAt iota hiota0 hgram ht x₀ η₀
       unfold fiberRegionSupport regionSupport
-      rw [show regionProjMatrix (I := I) (S.base.metric 0) (basisAt y) (ν y) =
-          regionProjMatrix (I := I) (S.base.metric t) basisY (η y) by
+      rw [show regionProjMatrix (I := I) (S.metric 0) (basisAt y) (ν y) =
+          regionProjMatrix (I := I) (S.metric t) basisY (η y) by
         simpa [ν, basisY] using hpullY]
       rw [hmatrix, hχ, one_pow, one_smul]
-      rw [show regionProjMatrix (I := I) (S.base.metric t) basis η₀ =
-          regionProjMatrix (I := I) (S.base.metric 0) (basisAt x₀) ν' by
+      rw [show regionProjMatrix (I := I) (S.metric t) basis η₀ =
+          regionProjMatrix (I := I) (S.metric 0) (basisAt x₀) ν' by
         rw [← hpull]
         simpa [basis] using hcenter.symm]
       rw [hamiltonIveyConvexMatrixRegionSupportEuclidean_conj K (max t 0)
-        (regionProjMatrix (I := I) (S.base.metric 0) (basisAt x₀) ν') O hO]
+        (regionProjMatrix (I := I) (S.metric 0) (basisAt x₀) ν') O hO]
     have hset : {y : M |
-        fiberRegionSupport hT (I := I) (M := M) S basisAt K t y (ν y) =
-          fiberRegionSupport hT (I := I) (M := M) S basisAt K t x₀ ν'} ∈ nhds x₀ :=
+        fiberRegionSupport (I := I) (M := M) S basisAt K t y (ν y) =
+          fiberRegionSupport (I := I) (M := M) S basisAt K t x₀ ν'} ∈ nhds x₀ :=
       hevent
     obtain ⟨V, hVsub, hVopen, hx₀V⟩ := mem_nhds_iff.mp hset
     exact ⟨V, hVopen, hx₀V, fun y hy ↦ hVsub hy⟩
@@ -5074,11 +3910,11 @@ omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)] [I.Boundaryl
 private theorem fiberRegionPropagationOn_of_bundleMaximumPrinciple
     {T : Real} (hT : 0 < T) [I.Boundaryless] [CompactSpace M]
     [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
@@ -5091,28 +3927,27 @@ private theorem fiberRegionPropagationOn_of_bundleMaximumPrinciple
       letI : ∀ x : M, NormedAddCommGroup (Tensor04At (I := I) (M := M) x) :=
         fun x ↦ @InnerProductSpace.Core.toNormedAddCommGroup Real
           (Tensor04At (I := I) (M := M) x) inferInstance inferInstance inferInstance
-          (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore
+          (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore
       letI : ∀ x : M, InnerProductSpace Real (Tensor04At (I := I) (M := M) x) :=
         fun x ↦ @InnerProductSpace.ofCore Real (Tensor04At (I := I) (M := M) x)
           inferInstance inferInstance inferInstance
-          (tensor0SMetricData (I := I) (S.base.metric 0) x 4).toCore.toCore
+          (tensor0SMetricData (I := I) (S.metric 0) x 4).toCore.toCore
       letI : ∀ x : M, CompleteSpace (Tensor04At (I := I) (M := M) x) :=
         fun _ ↦ inferInstance
       exact IsBundleHeatReactionOn
         (V := fun x : M ↦ Tensor04At (I := I) (M := M) x)
         (fiberRegionFlat (I := I) (M := M) S basisAt iota)
-        (RealTimeInterval.closed 0 T hT.le) (flowG (I := I) S)
-        (fun _ => fiberRegionSource hT (I := I) (M := M) S basisAt)
+        (RealTimeInterval.closed 0 T hT.le) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
+        (fun _ => fiberRegionSource (I := I) (M := M) S basisAt)
         (uhlenbeckPulledRm04At S basisAt iota)) :
     ∀ t : Real, t ∈ Set.Icc 0 T → ∀ x : M,
       uhlenbeckPulledRm04At S basisAt iota t x ∈ fiberHamiltonIveyRegion basisAt K t x := by
   apply fiberRegionPropagationOn_of_flatSupport
     (I := I) (M := M) hT S hS hdim basisAt horth0 iota hiota0 hgram hK hinit hsol
   exact fiberRegion_hasFlatSupportSectionsOn
-    (I := I) (M := M) hT S hdim basisAt horth0 iota hiota0 hgram K
+    (I := I) (M := M) S basisAt horth0 iota hiota0 hgram K
 
 end TensorTransport
-
 
 end RadialTransportLinear
 
@@ -5120,15 +3955,15 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 private theorem curvatureOperatorRegionPropagationOn_zero_of_initial_region
     {T : Real} (hT : 0 < T) [I.Boundaryless] [CompactSpace M] [Nonempty M]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
     {K : Real} (hK : 0 < K)
     (hinit : ∀ (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      OrthonormalBasisAt (I := I) (S.base.metric 0) x basis →
+      OrthonormalBasisAt (I := I) (S.metric 0) x basis →
         curvatureOperatorMatrixAt x basis
-          ⟨S.base.rm04 0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric 0) x⟩ ∈ hamiltonIveyConvexMatrixRegion K 0) :
+          ⟨S.rm04 0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric 0) x⟩ ∈ hamiltonIveyConvexMatrixRegion K 0) :
     curvatureOperatorRegionPropagationOn (I := I) (M := M) S K 0 T := by
   classical
   let : NeZero (Module.finrank Real E) := ⟨by
@@ -5139,12 +3974,12 @@ private theorem curvatureOperatorRegionPropagationOn_zero_of_initial_region
     omega⟩
   let basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x) :=
     fun x ↦ Classical.choose
-      (exists_orthonormalBasisAt (I := I) (S.base.metric 0) x (hdim x))
+      (exists_orthonormalBasisAt (I := I) (S.metric 0) x (hdim x))
   have horth0 : ∀ x : M,
-      OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x) := by
+      OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x) := by
     intro x
     exact Classical.choose_spec
-      (exists_orthonormalBasisAt (I := I) (S.base.metric 0) x (hdim x))
+      (exists_orthonormalBasisAt (I := I) (S.metric 0) x (hdim x))
   let iota : MatrixComp M (Fin 3) := intrinsicUhlenbeckIota hT S hS basisAt
   have hspec := intrinsicUhlenbeckIota_spec (I := I) (M := M) hT S hS basisAt
   have hiota0 : ∀ x : M, ∀ a k : Fin 3,
@@ -5177,12 +4012,12 @@ private theorem curvatureOperatorRegionPropagationOn_zero_of_initial_region
         fiberHamiltonIveyRegion basisAt K 0 x := by
     intro x
     rw [uhlenbeckPulledRm04At_zero_eq_rm04 S basisAt iota hiota0 x]
-    exact ⟨metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric 0) x,
+    exact ⟨metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric 0) x,
       hinit x (basisAt x) (horth0 x)⟩
   have hfiber := fiberRegionPropagationOn_of_bundleMaximumPrinciple
     (I := I) (M := M) hT S hS hdim basisAt horth0 iota hiota0 hgram hK hinitFiber hsol
   have hprop := curvatureOperatorRegionPropagationOn_of_fiberRegion_mem
-    (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 hfiber
+    (I := I) (M := M) S basisAt iota hiota0 hgram horth0 hfiber
   simpa [curvatureOperatorRegionPropagationOn] using hprop
 
 omit [I.Boundaryless] in
@@ -5190,17 +4025,17 @@ omit [SigmaCompactSpace M] in
 private theorem curvatureOperatorRegionPropagationOn_of_initial_region_aux
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T K : Real} (hT : 0 < T) (hK : 0 < K)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      OrthonormalBasisAt (I := I) (S.base.metric t0) x basis →
+      OrthonormalBasisAt (I := I) (S.metric t0) x basis →
         curvatureOperatorMatrixAt x basis
-          ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t0) x⟩ ∈ hamiltonIveyConvexMatrixRegion K 0) :
+          ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric t0) x⟩ ∈ hamiltonIveyConvexMatrixRegion K 0) :
     curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T := by
   classical
   cases isEmpty_or_nonempty M with
@@ -5214,12 +4049,12 @@ private theorem curvatureOperatorRegionPropagationOn_of_initial_region_aux
         intro x
         rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl]
         exact hdim
-      let Sshift : SolutionOn (I := I) (M := M) (D.timeShift t0) := S.timeShift t0
+      let Sshift : SolutionFamily (I := I) (M := M) := S.timeShift t0
       let D0 : RealTimeInterval := RealTimeInterval.closed 0 T hT.le
-      let S0 : SolutionOn (I := I) (M := M) D0 := Sshift.timeRestrict D0
-      have hSshift : IsSolutionOn (I := I) Sshift := by
+      let S0 : SolutionFamily (I := I) (M := M) := Sshift
+      have hSshift : IsSolutionOn (I := I) Sshift (D.timeShift t0) := by
         exact isSolutionOn_timeShift (I := I) hS t0
-      have hS0 : IsSolutionOn (I := I) S0 := by
+      have hS0 : IsSolutionOn (I := I) S0 D0 := by
         apply isSolutionOn_timeRestrict (I := I) hSshift
         · intro t ht
           change t + t0 ∈ D.carrier
@@ -5228,16 +4063,14 @@ private theorem curvatureOperatorRegionPropagationOn_of_initial_region_aux
           change t + t0 ∈ D.regular
           exact hreg ⟨by linarith [ht.1], by linarith [ht.2]⟩
       have hinit0 : ∀ (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-          OrthonormalBasisAt (I := I) (S0.base.metric 0) x basis →
+          OrthonormalBasisAt (I := I) (S0.metric 0) x basis →
             curvatureOperatorMatrixAt x basis
-              ⟨S0.base.rm04 0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (S0.base.metric 0) x⟩ ∈ hamiltonIveyConvexMatrixRegion K 0 := by
+              ⟨S0.rm04 0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+                (I := I) (S0.metric 0) x⟩ ∈ hamiltonIveyConvexMatrixRegion K 0 := by
         intro x basis horth
-        have horth' : OrthonormalBasisAt (I := I) (S.base.metric t0) x basis := by
-          simpa [S0, Sshift, SolutionOn.timeRestrict, SolutionOn.timeShift,
-            SolutionFamily.timeShift] using horth
-        simpa [S0, Sshift, SolutionOn.timeRestrict, SolutionOn.timeShift,
-          SolutionFamily.timeShift, SolutionFamily.rm04] using hinit x basis horth'
+        have horth' : OrthonormalBasisAt (I := I) (S.metric t0) x basis := by
+          simpa [S0, Sshift, SolutionFamily.timeShift] using horth
+        simpa [S0, Sshift, SolutionFamily.timeShift, SolutionFamily.rm04] using hinit x basis horth'
       have hprop0 := curvatureOperatorRegionPropagationOn_zero_of_initial_region
         (I := I) (M := M) hT S0 hS0 hdimT hK hinit0
       have hpropShift : curvatureOperatorRegionPropagationOn
@@ -5247,18 +4080,17 @@ private theorem curvatureOperatorRegionPropagationOn_of_initial_region_aux
       exact curvatureOperatorRegionPropagationOn_timeShift
         (I := I) (M := M) S hpropShift
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end
 
-
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -5270,24 +4102,24 @@ variable [IsManifold I ∞ M] [T2Space M]
 theorem curvatureOperatorRegionPropagationOn_of_initial_region
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T K : Real} (hT : 0 ≤ T) (hK : 0 < K)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      OrthonormalBasisAt (I := I) (S.base.metric t0) x basis →
+      OrthonormalBasisAt (I := I) (S.metric t0) x basis →
         curvatureOperatorMatrixAt x basis
-          ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t0) x⟩ ∈ hamiltonIveyConvexMatrixRegion K 0) :
+          ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric t0) x⟩ ∈ hamiltonIveyConvexMatrixRegion K 0) :
     curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T := by
   rcases hT.eq_or_lt with hTzero | hTpos
   · subst T
     intro t ht x
     have htt : t = t0 := le_antisymm (by simpa only [add_zero] using ht.2) ht.1
     subst t
-    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (S.base.metric t0) x hdim
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (S.metric t0) x hdim
     exact ⟨basis, horth, by simpa only [sub_self] using hinit x basis horth⟩
   · let : IsManifold I 1 M :=
       IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
@@ -5305,80 +4137,80 @@ theorem curvatureOperatorRegionPropagationOn_of_initial_region
 theorem curvatureOperatorRegionPropagationOn_of_initial_lower_bound
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T K : Real} (hT : 0 ≤ T) (hK : 0 < K)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M,
-      curvatureOperatorLowerBoundAt (I := I) (S.base.metric t0) x
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩ K) :
+      curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩ K) :
     curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T := by
   apply curvatureOperatorRegionPropagationOn_of_initial_region S hS hT hK hslab hreg hdim
   intro x basis horth
-  exact curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
+  exact DifferentialGeometry.Geometry.Metric.Family.curvatureOperatorMatrixAt_mem_hamiltonIveyConvexMatrixRegion_of_lowerBound
     S hK basis horth (hinit x)
 
 theorem hamilton_ivey_pinching
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T K : Real} (hT : 0 ≤ T) (hK : 0 < K)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M,
-      curvatureOperatorLowerBoundAt (I := I) (S.base.metric t0) x
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩ K) :
+      curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩ K) :
     (∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
       -6 * K / (1 + 4 * K * (t - t0)) ≤ S.scalar t x) ∧
     (∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
-      leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ < 0 →
+      leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+          ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric t) x⟩ < 0 →
         S.scalar t x ≥
-          2 * (-leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-            ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (S.base.metric t) x⟩) *
-            (Real.log ((-leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-              ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (S.base.metric t) x⟩) / K) +
+          2 * (-leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+            ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+              (I := I) (S.metric t) x⟩) *
+            (Real.log ((-leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+              ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+                (I := I) (S.metric t) x⟩) / K) +
             Real.log (1 + 2 * K * (t - t0)) - 3)) := by
   have hprop := curvatureOperatorRegionPropagationOn_of_initial_lower_bound
     (I := I) (M := M) S hS hT hK hslab hreg hdim hinit
-  exact hamilton_ivey_pinching_of_curvatureOperatorRegionPropagationOn
+  exact scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPropagationOn
     (I := I) (M := M) S hprop
 
 theorem hamilton_ivey_pinching_k_one
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T : Real} (hT : 0 ≤ T)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M,
-      curvatureOperatorLowerBoundAt (I := I) (S.base.metric t0) x
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩ 1) :
+      curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩ 1) :
     (∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
       -6 / (1 + 4 * (t - t0)) ≤ S.scalar t x) ∧
     (∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
-      leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ < 0 →
+      leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+          ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric t) x⟩ < 0 →
         S.scalar t x ≥
-          2 * (-leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-            ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (S.base.metric t) x⟩) *
-            (Real.log (-leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-              ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (S.base.metric t) x⟩) +
+          2 * (-leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+            ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+              (I := I) (S.metric t) x⟩) *
+            (Real.log (-leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+              ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+                (I := I) (S.metric t) x⟩) +
             Real.log (1 + 2 * (t - t0)) - 3)) := by
   have hmain := hamilton_ivey_pinching (I := I) (M := M) S hS hT
     (by norm_num : 0 < (1 : Real)) hslab hreg hdim hinit
@@ -5395,20 +4227,20 @@ theorem hamilton_ivey_pinching_k_one
 theorem hamilton_ivey_asymptotic_pinching
     [I.Boundaryless] [CompactSpace M]
     {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     {t0 T K delta : Real} (hT : 0 ≤ T) (hK : 0 < K) (hdelta : 0 < delta)
     (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
     (hreg : Set.Ioo t0 (t0 + T) ⊆ D.regular)
     (hdim : Module.finrank Real E = 3)
     (hinit : ∀ x : M,
-      curvatureOperatorLowerBoundAt (I := I) (S.base.metric t0) x
-        ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-          (I := I) (S.base.metric t0) x⟩ K) :
+      curvatureOperatorLowerBoundAt (I := I) (S.metric t0) x
+        ⟨S.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (S.metric t0) x⟩ K) :
     ∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
-      pinchHeight3 (leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩) ≤
+      pinchHeight3 (leastCurvatureOperatorEigenvalueAt (I := I) (S.metric t) x
+          ⟨S.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
+            (I := I) (S.metric t) x⟩) ≤
         delta * S.scalar t x +
           2 * delta * K * Real.exp (2 + (2 * delta)⁻¹) /
             (1 + 2 * K * (t - t0)) := by
@@ -5417,6 +4249,6 @@ theorem hamilton_ivey_asymptotic_pinching
   exact hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationOn
     (I := I) (M := M) S hK hdelta hprop
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

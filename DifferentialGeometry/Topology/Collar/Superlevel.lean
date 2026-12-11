@@ -1,12 +1,15 @@
-import DifferentialGeometry.Topology.Collar.Rescaling
-import DifferentialGeometry.Topology.Order.IntervalPush
+module
+
+public import DifferentialGeometry.Topology.Collar.Rescaling
+public import DifferentialGeometry.Topology.Order.IntervalPush
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Topology
 namespace DifferentialGeometry.Topology.Collar
 variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X] {ε a : ℝ}
-
 
 theorem range_rescale_intervalPush_eq_superlevel
     (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c) (haε : 2 * a ≤ ε)
@@ -29,7 +32,6 @@ theorem range_rescale_intervalPush_eq_superlevel
     · exact Or.inl hxc
 
 variable [CompactSpace B] [T2Space X]
-
 
 theorem exists_homeomorph_superlevel_of_collar
     (c : B × Icc (0 : ℝ) ε → X) (hc : IsEmbedding c) {δ : ℝ}

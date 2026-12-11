@@ -3,10 +3,14 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Covering.BoolCocycle
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.CodimensionOneImmersion
-import DifferentialGeometry.Topology.Manifold.NormalOrientation
+module
+
+public import DifferentialGeometry.Topology.Covering.BoolCocycle
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Manifold.CodimensionOneImmersion
+public import DifferentialGeometry.Topology.Manifold.NormalOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -295,18 +299,6 @@ noncomputable def normalOrientationBoolCocycle
     BoolCocycle M M :=
   (embeddingRealNormalAtlasOfIsImmersionOfComplement hf h).toBoolCocycle
 
-theorem isCoveringMap_normalOrientation
-    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    {M : Type w} [TopologicalSpace M] [ChartedSpace E M]
-    {N : Type x} [TopologicalSpace N] [ChartedSpace E' N]
-    {n : ℕ∞ω} {f : M → N}
-    (hf : IsEmbedding f)
-    (h : IsImmersionOfComplement ℝ
-      (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E') n f) :
-    IsCoveringMap (normalOrientationBoolCocycle hf h).toFiberBundleCore.proj :=
-  (normalOrientationBoolCocycle hf h).isCoveringMap_proj
-
 theorem exists_continuous_section_normalOrientation
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -332,16 +324,6 @@ noncomputable def smoothSphereNormalOrientationBoolCocycle
     BoolCocycle SphereTwo SphereTwo :=
   normalOrientationBoolCocycle he.isEmbedding
     (isImmersionOfComplement_real_of_isSmoothEmbedding_sphereTwo he)
-
-theorem isCoveringMap_smoothSphereNormalOrientation
-    {N : Type u} [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
-    {n : ℕ∞ω} {e : SphereTwo → N}
-    (he : IsSmoothEmbedding
-      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))
-      (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3))) n e) :
-    IsCoveringMap (smoothSphereNormalOrientationBoolCocycle he).toFiberBundleCore.proj :=
-  (smoothSphereNormalOrientationBoolCocycle he).isCoveringMap_proj
 
 theorem exists_continuous_section_smoothSphereNormalOrientation
     {N : Type u} [TopologicalSpace N]

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Geodesic.Chart.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeModel
+
+public section
 
 noncomputable section
 
 open Bundle Set
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F]
@@ -31,7 +35,7 @@ private theorem localFrame_opens_model (U : TopologicalSpace.Opens F) (a z : U)
   exact (Trivialization.symmL_apply (R := ℝ) _ hz _).symm.trans h
 
 theorem inner_opens_continuousAt
-    {U : TopologicalSpace.Opens F} {D : RealTimeInterval}
+    {U : TopologicalSpace.Opens F} {D : Analysis.TimeInterval.RealTimeInterval}
     {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
     (hG : MetricFamilySmoothOn D G) {q : ℝ × U} (hq : q.1 ∈ D.regular) :
     ContinuousAt (show ℝ × U → F →L[ℝ] F →L[ℝ] ℝ from fun p => (G p.1).inner p.2) q := by
@@ -73,19 +77,10 @@ theorem inner_opens_continuousAt
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       ring
 
-theorem inner_opens_continuousOn
-    {U : TopologicalSpace.Opens F} {D : RealTimeInterval}
-    {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
-    (hG : MetricFamilySmoothOn D G) :
-    ContinuousOn (show ℝ × U → F →L[ℝ] F →L[ℝ] ℝ from fun p => (G p.1).inner p.2)
-      (D.regular ×ˢ Set.univ) :=
-  fun _ hp => (inner_opens_continuousAt hG hp.1).continuousWithinAt
-
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 theorem chartChristoffelContraction_opens_continuousAt
-    {U : TopologicalSpace.Opens F} {D : RealTimeInterval}
+    {U : TopologicalSpace.Opens F} {D : Analysis.TimeInterval.RealTimeInterval}
     {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
     (hG : MetricFamilySmoothOn D G) {q : ℝ × U × F} (hq : q.1 ∈ D.regular) :
     ContinuousAt (fun p : ℝ × U × F =>
@@ -95,22 +90,22 @@ theorem chartChristoffelContraction_opens_continuousAt
   have hbase : Continuous (fun p : ℝ × U × F => (p.1, (p.2.1 : F))) :=
     continuous_fst.prodMk (continuous_subtype_val.comp (continuous_fst.comp continuous_snd))
   have hc (i j k : Fin (Module.finrank ℝ F)) :
-      ContinuousAt (fun p : ℝ × U × F => chartChristoffel (G p.1) a i j k (p.2.1 : F)) q := by
+      ContinuousAt (fun p : ℝ × U × F => Connection.ChartBridge.Christoffel.chartChristoffel (G p.1) a i j k (p.2.1 : F)) q := by
     have h : ContinuousOn
-        (fun p : ℝ × F => chartChristoffel (G p.1) a i j k p.2)
+        (fun p : ℝ × F => Connection.ChartBridge.Christoffel.chartChristoffel (G p.1) a i j k p.2)
         (D.regular ×ˢ interior (extChartAt 𝓘(ℝ, F) a).target) :=
       MetricFamilySmoothOn.chartChristoffelOnE_continuousOn
         (I := 𝓘(ℝ, F)) (M := U) (g_fam := G) hG (J := D.regular)
         (fun _ h => h) D.regular_isOpen.uniqueDiffOn a i j k
     have hat : ContinuousAt
-        (fun p : ℝ × F => chartChristoffel (G p.1) a i j k p.2) (q.1, (q.2.1 : F)) :=
+        (fun p : ℝ × F => Connection.ChartBridge.Christoffel.chartChristoffel (G p.1) a i j k p.2) (q.1, (q.2.1 : F)) :=
       h.continuousAt ((D.regular_isOpen.prod isOpen_interior).mem_nhds
         ⟨hq, DifferentialGeometry.mem_interior_extChartAt_opens_target U a q.2.1⟩)
     exact ContinuousAt.comp (f := fun p : ℝ × U × F => (p.1, (p.2.1 : F)))
       (x := q) hat hbase.continuousAt
   have hp (i : Fin (Module.finrank ℝ F)) :
       ContinuousAt (fun p : ℝ × U × F => chartCoord (E := F) i p.2.2) q :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis F).coord i).toContinuousLinearMap.continuous.continuousAt.comp
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F).coord i).toContinuousLinearMap.continuous.continuousAt.comp
       (continuous_snd.comp continuous_snd).continuousAt
   change ContinuousAt (fun p : ℝ × U × F =>
     chartChristoffelContraction (G p.1) a p.2.2 p.2.2 (p.2.1 : F)) q
@@ -120,15 +115,6 @@ theorem chartChristoffelContraction_opens_continuousAt
       tendsto_finsetSum Finset.univ fun j _ => ((hc i j k).mul (hp i)).mul (hp j)).smul
         (continuousAt_const)
 
-theorem chartChristoffelContraction_opens_continuousOn
-    {U : TopologicalSpace.Opens F} {D : RealTimeInterval}
-    {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
-    (hG : MetricFamilySmoothOn D G) :
-    ContinuousOn (fun p : ℝ × U × F =>
-      chartChristoffelContraction (G p.1) p.2.1 p.2.2 p.2.2 (p.2.1 : F))
-      (D.regular ×ˢ Set.univ) :=
-  fun _ hp => (chartChristoffelContraction_opens_continuousAt hG hp.1).continuousWithinAt
-
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 end

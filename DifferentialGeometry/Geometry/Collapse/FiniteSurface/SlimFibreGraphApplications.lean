@@ -1,13 +1,30 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraph
+module
 
-/-!
-# Consumer: (LFR20.1) along the vertical field gives monotone coordinate lines
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneRoot
+public import DifferentialGeometry.Analysis.Real.InterpolationBounds
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Metric.Splitting.Distance
+public import DifferentialGeometry.Geometry.Metric.Splitting.LineVelocity
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Tactic
 
-`strictMonoOn_comp_splitting_line`: if `f` is differentiable along the coordinate line
-`s ↦ Φ⁻¹(s, w)` and `df(V) > 0` there for `s ∈ [-b, b]`, then `s ↦ f(Φ⁻¹(s, w))` is strictly
-increasing on `[-b, b]` — the input `hmono` of `nonempty_homeomorph_zeroLevel_of_graph`, from the
-derivative bound (LFR20.1) of `eventually_three_quarters_lt_mvfderiv_vertical`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -18,8 +35,9 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -28,28 +46,33 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
   [CompleteSpace N] {r : ℕ∞} {W : Type*} [MetricSpace W]
 
-/-- **Monotone coordinate lines.** A positive derivative along `V` on the line makes the
-restriction of `f` to the line strictly increasing. -/
-theorem strictMonoOn_comp_splitting_line
-    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : N) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x w w)))
-    (Φ : N ≃ᵢ WithLp 2 (ℝ × W)) {ℓ : ℝ} (hℓ : 0 < ℓ) (V : ∀ x : N, TangentSpace I x)
-    (hVdir : ∀ x, G.finiteMinimizingDirectionsTo
-      {Φ.symm (toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x = {V x})
-    {f : N → ℝ} (w₀ : W) {b : ℝ}
-    (hf : ∀ s ∈ Icc (-b) b, MDifferentiableAt I 𝓘(ℝ, ℝ) f (Φ.symm (toLp 2 (s, w₀))))
-    (hpos : ∀ s ∈ Icc (-b) b,
-      0 < mvfderiv I f (Φ.symm (toLp 2 (s, w₀))) (V (Φ.symm (toLp 2 (s, w₀))))) :
-    StrictMonoOn (fun s => f (Φ.symm (toLp 2 (s, w₀)))) (Icc (-b) b) := by
-  have hder : ∀ s ∈ Icc (-b) b, HasDerivAt (fun s => f (Φ.symm (toLp 2 (s, w₀))))
-      (mvfderiv I f (Φ.symm (toLp 2 (s, w₀))) (V (Φ.symm (toLp 2 (s, w₀))))) s :=
-    fun s hs => hasDerivAt_comp_splitting_line G hr hnorm Φ hℓ V hVdir w₀ s (hf s hs)
-  apply strictMonoOn_of_deriv_pos (convex_Icc _ _)
-  · exact fun s hs => (hder s hs).continuousAt.continuousWithinAt
-  · intro s hs
-    rw [interior_Icc] at hs
-    rw [(hder s (Ioo_subset_Icc_self hs)).deriv]
-    exact hpos s (Ioo_subset_Icc_self hs)
+theorem slimChart_constants {Δ σ β : ℝ} (hΔ : 1 ≤ Δ) (hσ₀ : 0 < σ) (hσ : σ ≤ 1 / 100)
+    (hβ : β ≤ 1) :
+    Real.sqrt ((19 * (10 ^ 6 * Δ) / 20) ^ 2 + (10 ^ 3 * Δ) ^ 2) < 96 / 100 * (10 ^ 6 * Δ) ∧
+    Real.sqrt ((19 * (10 ^ 6 * Δ) / 20 + 2 * (10 ^ 6 * Δ)) ^ 2 + (10 ^ 3 * Δ) ^ 2) <
+      3 * (10 ^ 6 * Δ) ∧
+    Real.sqrt ((9 * (10 ^ 6 * Δ) / 10 + Δ / 100) ^ 2 + (10 ^ 3 * Δ) ^ 2) + β <
+      91 / 100 * (10 ^ 6 * Δ) ∧
+    2 * (Δ / 100) < 19 * (10 ^ 6 * Δ) / 20 - 9 * (10 ^ 6 * Δ) / 10 ∧
+    9 * (10 ^ 6 * Δ) / 10 + 3 * (Δ / 100) < 19 * (10 ^ 6 * Δ) / 20 ∧
+    4 * (10 ^ 6 * Δ) < 10 ^ 6 * Δ / σ := by
+  have hΔ0 : 0 < Δ := by linarith
+  have hΔsq : 0 < Δ ^ 2 := by positivity
+  refine ⟨?_, ?_, ?_, by linarith, by linarith, ?_⟩
+  · rw [Real.sqrt_lt' (by positivity)]
+    nlinarith
+  · rw [Real.sqrt_lt' (by positivity)]
+    nlinarith
+  · have hpos : 0 < 91 / 100 * (10 ^ 6 * Δ) - β := by linarith
+    have hlow : 909999 * Δ ≤ 91 / 100 * (10 ^ 6 * Δ) - β := by linarith
+    have hsq : (909999 * Δ) ^ 2 ≤ (91 / 100 * (10 ^ 6 * Δ) - β) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) hlow 2
+    have : Real.sqrt ((9 * (10 ^ 6 * Δ) / 10 + Δ / 100) ^ 2 + (10 ^ 3 * Δ) ^ 2) <
+        91 / 100 * (10 ^ 6 * Δ) - β := by
+      rw [Real.sqrt_lt' hpos]
+      nlinarith
+    linarith
+  · rw [lt_div_iff₀ hσ₀]
+    nlinarith
 
 end DifferentialGeometry.Geometry.Collapse

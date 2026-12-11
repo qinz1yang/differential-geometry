@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
+module
 
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+
+@[expose] public section
+
 
 open DifferentialGeometry.Geometry.Connection
 
-set_option autoImplicit false
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -24,20 +26,6 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 private lemma infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by
   decide
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-theorem SmoothRiemannianMetric.eq_of_inner_eq_gen
-    (g : SmoothRiemannianMetric I M) {x : M} {v w : TangentSpace I x}
-    (h : ∀ ζ : TangentSpace I x, g.inner x v ζ = g.inner x w ζ) : v = w := by
-  have hpair : ∀ ζ : TangentSpace I x, g.inner x (v - w) ζ = 0 := by
-    intro ζ
-    have hsub : g.inner x (v - w) ζ = g.inner x v ζ - g.inner x w ζ := by
-      simp [map_sub, sub_apply]
-    rw [hsub, h ζ, sub_self]
-  have hself : g.inner x (v - w) (v - w) = 0 := hpair (v - w)
-  by_contra hne
-  have hne' : v - w ≠ 0 := sub_ne_zero.mpr hne
-  exact (lt_irrefl (0 : Real)) (hself ▸ g.pos x _ hne')
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] in
@@ -177,14 +165,10 @@ theorem directionalDeriv_restrictOpen_inner
     (U : TopologicalSpace.Opens M) [T2Space U]
     (X Y Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
     (x : U) :
-    directionalDerivAlong (I := I)
-        (restrictOpenTangentField (I := I) U (fun y : M => X y))
-        (fun y : U => (g.restrictOpen (I := I) U).inner y
+    mvfderiv (I := I) ((fun y : U => (g.restrictOpen (I := I) U).inner y
           (restrictOpenTangentField (I := I) U (fun z : M => Y z) y)
-          (restrictOpenTangentField (I := I) U (fun z : M => Z z) y)) x =
-      directionalDerivAlong (I := I)
-        (fun y : M => X y)
-        (fun y : M => g.inner y (Y y) (Z y)) (x : M) := by
+          (restrictOpenTangentField (I := I) U (fun z : M => Z z) y))) (x) (((restrictOpenTangentField (I := I) U (fun y : M => X y))) (x)) =
+      mvfderiv (I := I) ((fun y : M => g.inner y (Y y) (Z y))) ((x : M)) (((fun y : M => X y)) ((x : M))) := by
   have hf :
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M => g.inner y (Y y) (Z y)) (x : M) :=
@@ -200,8 +184,7 @@ theorem directionalDeriv_restrictOpen_inner
     funext y
     rw [SmoothRiemannianMetric.restrictOpen_inner,
       restrictOpenTangentField_apply, restrictOpenTangentField_apply]
-  unfold directionalDerivAlong
-  rw [restrictOpenTangentField_apply, hfun]
+  rw [hfun, restrictOpenTangentField_apply]
   exact mvfderiv_restrictOpen (I := I) U
     (fun y : M => g.inner y (Y y) (Z y)) x (X (x : M)) hf
 
@@ -237,7 +220,7 @@ theorem metricCov_restrictOpen_apply_section
         (restrictOpenTangentField (I := I) U (fun y : M => Y y)) x)
         (restrictOpenTangentField (I := I) U (fun y : M => X y) x) =
       (metricCov (I := I) (M := M) g (fun y : M => Y y) (x : M)) (X (x : M)) := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq_gen (g.restrictOpen (I := I) U)
+  apply LeviCivita.Koszul.eq_of_inner_eq (g.restrictOpen (I := I) U)
   intro ζ
   let ζM : TangentSpace I (x : M) := ζ
   obtain ⟨Z, hZx⟩ :=
@@ -258,7 +241,7 @@ theorem metricCov_restrictOpen_apply_section
             (restrictOpenTangentField (I := I) U (fun y : M => Y y))
             (restrictOpenTangentField (I := I) U (fun y : M => Z y)) x := by
     rw [← hZrestrict]
-    exact leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+    exact leviCivitaConnection_inner_eq_koszulScalar
       (I := I) (g.restrictOpen (I := I) U)
       (restrictOpenTangentField (I := I) U (fun y : M => X y))
       (restrictOpenTangentField (I := I) U (fun y : M => Y y))
@@ -277,7 +260,7 @@ theorem metricCov_restrictOpen_apply_section
       ((metricCov (I := I) (M := M) g (fun y : M => Y y) (x : M)) (X (x : M)))
       ζM = _
     rw [← hZx]
-    exact leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+    exact leviCivitaConnection_inner_eq_koszulScalar
       (I := I) g (fun y : M => X y) (fun y : M => Y y) (fun y : M => Z y) (x : M)
       (X.contMDiff.contMDiffAt.mdifferentiableAt infty_ne_zero)
       (Y.contMDiff.contMDiffAt.mdifferentiableAt infty_ne_zero)

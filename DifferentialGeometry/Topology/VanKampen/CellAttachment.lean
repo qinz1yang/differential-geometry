@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Homotopy.ClosedCell
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+module
+
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Homotopy.ClosedCell
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,9 +17,8 @@ open Set
 open scoped ContinuousMap
 open unitInterval
 
-namespace DifferentialGeometry.Topology.CellAttachment
+namespace DifferentialGeometry.Topology.VanKampen
 
-open DifferentialGeometry.Topology
 
 universe u
 
@@ -350,10 +353,9 @@ noncomputable def innerDomainHomeomorphBall {X : Type u} [TopologicalSpace X] (n
 
 theorem contractibleSpace_inner {X : Type u} [TopologicalSpace X] (n : ℕ)
     (φ : CellBoundary n → X) : ContractibleSpace (inner n φ) := by
-  let hball : ContractibleSpace (Metric.ball
+  let _hball : ContractibleSpace (Metric.ball
       (0 : EuclideanSpace ℝ (Fin n)) (2 / 3 : ℝ)) :=
     Metric.contractibleSpace_ball (by norm_num)
-  let _ := hball
   let _ : ContractibleSpace (cellInteriorMap n φ ⁻¹' inner n φ) :=
     (innerDomainHomeomorphBall n φ).contractibleSpace
   exact (innerHomeomorphDomain n φ).symm.contractibleSpace
@@ -362,7 +364,7 @@ def overlapDomain {X : Type u} (n : ℕ)
     (φ : CellBoundary n → X) : Set (CellInterior n) :=
   cellInteriorMap n φ ⁻¹' (outer n φ ∩ inner n φ)
 
-abbrev shellInterval := Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)
+noncomputable abbrev shellInterval := Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)
 
 theorem overlapDomain_norm_lower {X : Type u} (n : ℕ)
     (φ : CellBoundary n → X) (d : overlapDomain n φ) :
@@ -499,10 +501,9 @@ theorem simplyConnectedSpace_cellBoundaryThree :
 theorem simplyConnectedSpace_overlapThree {X : Type u} [TopologicalSpace X]
     (φ : CellBoundary 3 → X) :
     SimplyConnectedSpace ↑(outer 3 φ ∩ inner 3 φ) := by
-  let hinterval : ContractibleSpace shellInterval :=
+  let _hinterval : ContractibleSpace shellInterval :=
     (convex_Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)).contractibleSpace
       ⟨(1 / 2 : ℝ), by norm_num⟩
-  let _ := hinterval
   let e : ↑(outer 3 φ ∩ inner 3 φ) ≃ₕ SphereTwo :=
     (overlapHomeomorphDomain 3 φ).symm.toHomotopyEquiv |>.trans
       (overlapDomainHomeomorphBoundaryInterval 3 φ).toHomotopyEquiv |>.trans
@@ -929,9 +930,10 @@ theorem outerRawRetraction_factorsThrough
     Function.FactorsThrough (outerRawRetraction n φ) (outerAdjunctionMk n φ) := by
   intro z w hzw
   apply adjunctionLower_injective n φ
-  rw [← outerPush_one_eq_lower_outerRawRetraction n φ z,
-    ← outerPush_one_eq_lower_outerRawRetraction n φ w]
-  exact congrArg (fun q : outer n φ => outerPush n φ (1, (q : CellAdjunctionSpace n φ))) hzw
+  exact (outerPush_one_eq_lower_outerRawRetraction n φ z).symm.trans
+    ((congrArg (fun q : outer n φ =>
+      outerPush n φ (1, (q : CellAdjunctionSpace n φ))) hzw).trans
+        (outerPush_one_eq_lower_outerRawRetraction n φ w))
 
 noncomputable def outerAdjunctionMkContinuousMap
     {X : Type u} [TopologicalSpace X] (n : ℕ) (φ : CellBoundary n → X) :
@@ -984,29 +986,25 @@ noncomputable def outerLower {X : Type u} [TopologicalSpace X] (n : ℕ)
   let z : rawOuter n φ := ⟨Sum.inr x, by
     change (1 / 3 : ℝ) < 1
     norm_num⟩
-  have hcomp := ContinuousMap.congr_fun
-    (outerRetraction_comp_outerAdjunctionMk n φ hφ)
-    z
-  change outerRetraction n φ hφ (outerAdjunctionMk n φ z) =
-    outerRawRetraction n φ z at hcomp
-  have hlower : outerLower n φ x = outerAdjunctionMk n φ z := by
-    apply Subtype.ext
-    rfl
-  rw [hlower, hcomp]
-  exact outerRawRetraction_inr n φ x z.2
+  have hcomp : outerRetraction n φ hφ (outerAdjunctionMk n φ z) =
+      outerRawRetraction n φ z :=
+    ContinuousMap.congr_fun (outerRetraction_comp_outerAdjunctionMk n φ hφ) z
+  exact hcomp.trans (outerRawRetraction_inr n φ x z.2)
 
 theorem outerPush_one_eq_lower_outerRetraction
     {X : Type u} [TopologicalSpace X] (n : ℕ) (φ : CellBoundary n → X)
     (hφ : Continuous φ) (q : outer n φ) :
     outerPush n φ (1, (q : CellAdjunctionSpace n φ)) =
       adjunctionLower φ (outerRetraction n φ hφ q) := by
-  obtain ⟨z, rfl⟩ := (isQuotientMap_outerAdjunctionMk n φ).surjective q
-  have hcomp := ContinuousMap.congr_fun
-    (outerRetraction_comp_outerAdjunctionMk n φ hφ) z
-  change outerRetraction n φ hφ (outerAdjunctionMk n φ z) =
-    outerRawRetraction n φ z at hcomp
-  rw [hcomp]
-  exact outerPush_one_eq_lower_outerRawRetraction n φ z
+  obtain ⟨z, hz⟩ := (isQuotientMap_outerAdjunctionMk n φ).surjective q
+  have hcomp : outerRetraction n φ hφ (outerAdjunctionMk n φ z) =
+      outerRawRetraction n φ z :=
+    ContinuousMap.congr_fun (outerRetraction_comp_outerAdjunctionMk n φ hφ) z
+  exact (congrArg (fun p : outer n φ =>
+    outerPush n φ (1, (p : CellAdjunctionSpace n φ))) hz).symm.trans
+      ((outerPush_one_eq_lower_outerRawRetraction n φ z).trans
+        (congrArg (adjunctionLower φ)
+          (hcomp.symm.trans (congrArg (outerRetraction n φ hφ) hz))))
 
 noncomputable def outerHomotopyEquiv
     {X : Type u} [TopologicalSpace X] (n : ℕ) (φ : CellBoundary n → X)
@@ -1030,4 +1028,4 @@ noncomputable def outerHomotopyEquiv
     }
     exact ⟨H.symm⟩
 
-end DifferentialGeometry.Topology.CellAttachment
+end DifferentialGeometry.Topology.VanKampen

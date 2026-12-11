@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallCyclePair
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallCyclePair
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
+
+public section
 
 open Set Topology
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem inter_subset_frontier_of_regularClosed_of_interior_inter_eq_empty
+theorem inter_subset_frontier_of_regularClosed_of_interior_inter_eq_empty
     {A B : Set E3} (hB : closure (interior B) = B) (hAB : interior (A ∩ B) = ∅) :
     A ∩ B ⊆ frontier A := by
   have hdis : interior A ∩ interior B = ∅ := by rwa [interior_inter] at hAB
@@ -22,7 +26,7 @@ private theorem inter_subset_frontier_of_regularClosed_of_interior_inter_eq_empt
     isOpen_interior.inter_closure ⟨hxA, hB.symm ▸ hx.2⟩
   simp only [hdis, closure_empty, mem_empty_iff_false] at hxcl
 
-private theorem inter_subset_frontier_of_inter_eq_disks
+theorem inter_subset_frontier_of_inter_eq_disks
     {A B D₀ D₁ : Set E3} (hB : IsPLBall 3 B)
     (hD₀ : IsPLBall 2 D₀) (hD₁ : IsPLBall 2 D₁) (hinter : A ∩ B = D₀ ∪ D₁) :
     A ∩ B ⊆ frontier A := by
@@ -32,7 +36,7 @@ private theorem inter_subset_frontier_of_inter_eq_disks
     exact hD₀.interior_eq_empty_of_lt_finrank (by simp)
   exact inter_subset_frontier_of_regularClosed_of_interior_inter_eq_empty hB.closure_interior hI
 
-private theorem disk_union_subset_boundaryComplex [DecidableEq E3]
+theorem disk_union_subset_boundaryComplex [DecidableEq E3]
     (K : Geometry.SimplicialComplex ℝ E3) [Finite K.faces] (hK : IsPLBall 3 K.space)
     {B D₀ D₁ : Set E3} (hB : IsPLBall 3 B) (hD₀ : IsPLBall 2 D₀) (hD₁ : IsPLBall 2 D₁)
     (hinter : K.space ∩ B = D₀ ∪ D₁) : D₀ ∪ D₁ ⊆ (boundaryComplex 3 K).space := by
@@ -74,7 +78,7 @@ theorem isCombinatorialSolidTorus_union_of_inter_eq_disjoint_disks
   obtain ⟨f, hf⟩ := exists_cylindricalDiagram_of_inter_eq_disjoint_disks hA hB hD₀ hD₁ hdis hinter
   exact hf.isCombinatorialSolidTorus (isPLBall_stdSimplex 2) (by simp)
 
-private theorem finite_cover_mem_nhdsWithin {ι : Type*} [Finite ι]
+theorem biUnion_mem_nhdsWithin_iUnion_of_mem {ι : Type*} [Finite ι]
     (C : ι → Set E3) (hC : ∀ i, IsClosed (C i)) {p : E3} (J : Set ι)
     (hp : ∀ i, p ∈ C i → i ∈ J) : (⋃ i ∈ J, C i) ∈ 𝓝[⋃ i, C i] p := by
   classical
@@ -91,7 +95,7 @@ private theorem finite_cover_mem_nhdsWithin {ι : Type*} [Finite ι]
       exact hy (mem_iUnion₂.mpr ⟨i, hiJ, hi⟩)
     exact mem_iUnion₂.mpr ⟨i, hiJ, hi⟩
 
-private theorem isCombinatorialManifoldWithBoundary_iUnion_of_cycle
+theorem isCombinatorialManifoldWithBoundary_iUnion_of_cycle
     {n : ℕ} (C : Fin (n + 3) → Set E3) (hC : ∀ i, IsPLBall 3 (C i))
     (hnext : ∀ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j → IsPLBall 2 (C i ∩ C j))
     (hdis : ∀ i j, i ≠ j → ¬(SimpleGraph.cycleGraph (n + 3)).Adj i j →
@@ -116,7 +120,7 @@ private theorem isCombinatorialManifoldWithBoundary_iUnion_of_cycle
       exact (hC i).inter_subset_frontier_of_isPLBall (inter_comm _ _ ▸ hD) (by norm_num)
     have hball := isPLBall_union_of_inter_isPLBall_two (hC i) (hC j) hD hDleft hDright
     refine ⟨C i ∪ C j, hball, union_subset (subset_iUnion C i) (subset_iUnion C j), ?_⟩
-    have hnear := finite_cover_mem_nhdsWithin C (fun k => (hC k).isPolyhedron.isClosed)
+    have hnear := biUnion_mem_nhdsWithin_iUnion_of_mem C (fun k => (hC k).isPolyhedron.isClosed)
       ({i, j} : Set (Fin (n + 3))) (p := p) fun k hk => by
         by_cases hki : k = i
         · exact Or.inl hki
@@ -127,7 +131,7 @@ private theorem isCombinatorialManifoldWithBoundary_iUnion_of_cycle
             exact hbad.elim
     simpa using hnear
   · refine ⟨C i, hC i, subset_iUnion C i, ?_⟩
-    have hnear := finite_cover_mem_nhdsWithin C (fun k => (hC k).isPolyhedron.isClosed)
+    have hnear := biUnion_mem_nhdsWithin_iUnion_of_mem C (fun k => (hC k).isPolyhedron.isClosed)
       ({i} : Set (Fin (n + 3))) (p := p) fun k hk => by
         by_contra hki
         exact hother ⟨k, hki, hk⟩

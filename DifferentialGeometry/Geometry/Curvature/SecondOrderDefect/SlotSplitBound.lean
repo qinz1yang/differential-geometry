@@ -1,28 +1,24 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TraceDiscrepancy
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
+module
 
-open DifferentialGeometry.TensorMetric
-  (riemannianFiberNormSq
-    riemannianFiberNormSq_nonneg
-    riemannianFiberNormSq_succ_eq_sum_slot0Curry
-    slot0Curry)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (riemannianFiberNormSq_succ_eq_sum_slot0Curry slot0Curry)
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
+open Bundle Manifold Set Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Module.Finite ℝ E]
@@ -32,15 +28,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem riemannianFiberNormSq_three_eq_sum_slot0Curry
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     ∃ (n : ℕ) (e : Fin n → TangentSpace I x) (K₀ : Fin 0 → Fin n),
@@ -54,8 +50,8 @@ theorem riemannianFiberNormSq_three_eq_sum_slot0Curry
   exact riemannianFiberNormSq_succ_eq_sum_slot0Curry (I := I) (M := M) g 2 x
     ((covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x)
 
-
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem riemannianFiberNormSq_three_le_of_slot0_bound
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (K₀ : Fin 0 → Fin n)
@@ -83,7 +79,7 @@ theorem riemannianFiberNormSq_three_le_of_slot0_bound
     _ = (n : ℝ) * B := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
 
-private noncomputable def secondCovGradEnergyBudget
+noncomputable def secondCovGradEnergyBudget
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) : ℝ :=
   riemannianFiberNormSq (I := I) (M := M) g 0 2 x (T₀.toSection x) +
     riemannianFiberNormSq (I := I) (M := M) g 0 3 x
@@ -94,6 +90,7 @@ private noncomputable def secondCovGradEnergyBudget
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 private lemma riemannianFiberNormSqBudget_nonneg
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     0 ≤ secondCovGradEnergyBudget (I := I) (M := M) g T₀ x := by
@@ -105,8 +102,8 @@ private lemma riemannianFiberNormSqBudget_nonneg
     ((covGrad (I := I) (M := M) g 0 3 (covGrad (I := I) (M := M) g 0 2 T₀)).toSection x)
   linarith
 
-
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGradRoughLapCurv_hpt_of_slot0_budget
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     (D₀ : ℝ)

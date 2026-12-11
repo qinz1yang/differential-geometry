@@ -1,35 +1,112 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
-import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
+public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+public import DifferentialGeometry.Geometry.Metric.VolumeGrowth
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold GC.Endpoint
+open Set Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
 universe u
 
+noncomputable def hyperbolicCuspEnd {H : FiniteVolumeHyperbolicModel.{u}}
+    (Tr : HyperbolicTruncation H) (i : Fin Tr.count) :
+    DifferentialGeometry.Geometry.Metric.ExponentialCylindricalEnd.{0, 0, u, 0, 0, 0}
+      H.metric := by
+  letI : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1))
+      (EuclideanSpace ℝ (Fin 1))) Topology.Torus := inferInstance
+  letI : IsManifold torusModel ∞ Topology.Torus := inferInstance
+  exact {
+  F := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
+  normedF := inferInstanceAs (NormedAddCommGroup
+    (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)))
+  spaceF := inferInstanceAs (NormedSpace ℝ
+    (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)))
+  finiteF := inferInstanceAs (FiniteDimensional ℝ
+    (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)))
+  G := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
+  topG := inferInstance
+  J := torusModel
+  C := Topology.Torus
+  topC := inferInstance
+  chartedC := inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) Topology.Torus)
+  smoothC := inferInstance
+  compactC := inferInstance
+  t2C := inferInstance
+  h := (Tr.cusp i).torusMetric
+  κ := 1 / 2
+  κ_pos := by norm_num
+  rate := 1
+  rate_pos := one_pos
+  rate_ge_one := le_rfl
+  toFun := Tr.cuspMap i
+  embedding := Tr.cuspEmbedding i
+  isometry := by
+    intro p v w
+    simpa only [HyperbolicCusp.metric_eq_exponentialWarpedEnd] using Tr.cuspIsometry i p v w
+  }
+
+
 private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count) {a : ℝ} (ha : 0 ≤ a) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (Tr.cuspMap i '' {p : CuspHalfSpace | a < p.2.val 0}) =
-      Integral.Measure.riemannianVolumeMeasure halfCollarModel CuspHalfSpace
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure halfCollarModel CuspHalfSpace
         (Tr.cusp i).metric {p | a < p.2.val 0} := by
   classical
   let Φ₀ : PartialDiffeomorph signedCollarModel halfCollarModel
-      (Torus × ℝ) CuspHalfSpace ∞ :=
-    Topology.PartialDiffeomorph.prod (Diffeomorph.refl torusModel Torus ∞).toPartialDiffeomorph
+      (Topology.Torus × ℝ) CuspHalfSpace ∞ :=
+    Topology.PartialDiffeomorph.prod (Diffeomorph.refl torusModel Topology.Torus ∞).toPartialDiffeomorph
       Topology.Manifold.halfSpaceOneInteriorDiffeomorph
-  let U : TopologicalSpace.Opens (Torus × ℝ) := ⟨Φ₀.source, Φ₀.open_source⟩
+  let U : TopologicalSpace.Opens (Topology.Torus × ℝ) := ⟨Φ₀.source, Φ₀.open_source⟩
   let _ : LocallyCompactSpace U :=
     Manifold.locallyCompact_of_finiteDimensional signedCollarModel
   let f : U → CuspHalfSpace := fun x => Φ₀ x.val
@@ -39,7 +116,7 @@ private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicM
     intro x y hxy
     exact Subtype.ext (Φ₀.toPartialEquiv.injOn x.property y.property hxy)
   let _ : Nonempty U := ⟨⟨((1, 1), 1), by
-    change ((1, 1) : Torus) ∈ (univ : Set Torus) ∧ (1 : ℝ) ∈ Ioi 0
+    change ((1, 1) : Topology.Torus) ∈ (univ : Set Topology.Torus) ∧ (1 : ℝ) ∈ Ioi 0
     exact ⟨mem_univ _, by norm_num⟩⟩⟩
   let g : SmoothRiemannianMetric signedCollarModel U :=
     localPullMetric (Tr.cusp i).metric f hf
@@ -62,11 +139,11 @@ private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicM
       ((hf x).mfderivToContinuousLinearEquiv (by simp)).injective
   have hkinj : Function.Injective k := (Tr.cuspEmbedding i).isEmbedding.injective.comp hfinj
   obtain ⟨Φ, hΦs, _, hΦf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hf.isLocalDiffeomorphOn univ)
       isOpen_univ (Set.univ_nonempty) hfinj.injOn
   obtain ⟨Ψ, hΨs, _, hΨf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hk_local.isLocalDiffeomorphOn univ)
       isOpen_univ (Set.univ_nonempty) hkinj.injOn
   let Φ₁ : PartialDiffeomorph signedCollarModel halfCollarModel U CuspHalfSpace 1 :=
@@ -105,13 +182,13 @@ private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicM
     apply image_preimage_eq_of_subset
     intro p hp
     have hpT : p ∈ Φ₀.target := by
-      change p.1 ∈ (univ : Set Torus) ∧ 0 < p.2.val 0
+      change p.1 ∈ (univ : Set Topology.Torus) ∧ 0 < p.2.val 0
       exact ⟨mem_univ _, lt_of_le_of_lt ha hp⟩
     exact ⟨⟨Φ₀.symm p, Φ₀.map_target hpT⟩, Φ₀.right_inv' hpT⟩
-  have hvolΦ := Integral.Measure.riemannianVolumeMeasure_image_of_partialIsometry
+  have hvolΦ := Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry
     g (Tr.cusp i).metric Φ₁ hmetricΦ hA (by simpa only [show Φ₁.source = univ from hΦs]
       using (subset_univ A))
-  have hvolΨ := Integral.Measure.riemannianVolumeMeasure_image_of_partialIsometry
+  have hvolΨ := Analysis.Integration.Measure.riemannianVolumeMeasure_image_of_partialIsometry
     g H.metric Ψ₁ hmetricΨ hA (by simpa only [show Ψ₁.source = univ from hΨs]
       using (subset_univ A))
   rw [hΦcoe, hfA] at hvolΦ
@@ -120,18 +197,17 @@ private theorem volume_image_cusp_tail_eq_intrinsic {H : FiniteVolumeHyperbolicM
 
 theorem volume_image_cusp_tail {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (i : Fin Tr.count) {a : ℝ} (ha : 0 ≤ a) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (Tr.cuspMap i '' {p : CuspHalfSpace | a < p.2.val 0}) =
-      Integral.Measure.riemannianVolumeMeasure torusModel Torus
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ * ENNReal.ofReal (Real.exp (-a)) :=
   (volume_image_cusp_tail_eq_intrinsic Tr i ha).trans ((Tr.cusp i).volume_tail ha)
 
-
 theorem volume_iUnion_cusp_tail {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (a : Fin Tr.count → ℝ) (ha : ∀ i, 0 ≤ a i) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (⋃ i, Tr.cuspMap i '' {p : CuspHalfSpace | a i < p.2.val 0}) =
-      ∑ i, Integral.Measure.riemannianVolumeMeasure torusModel Torus
+      ∑ i, Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ * ENNReal.ofReal (Real.exp (-a i)) := by
   classical
   let _ : MeasurableSpace H.Carrier := borel H.Carrier
@@ -154,9 +230,9 @@ theorem volume_iUnion_cusp_tail {H : FiniteVolumeHyperbolicModel.{u}}
 
 theorem volume_compl_range_inclusion {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) :
-    Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
         (range Tr.inclusion)ᶜ =
-      ∑ i, Integral.Measure.riemannianVolumeMeasure torusModel Torus
+      ∑ i, Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure torusModel Topology.Torus
         (Tr.cusp i).torusMetric univ := by
   have hcomplement : (range Tr.inclusion)ᶜ =
       ⋃ i, Tr.cuspMap i '' {p : CuspHalfSpace | 0 < p.2.val 0} := by

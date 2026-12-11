@@ -1,26 +1,58 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoorientedExtension
-import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoorientedExtension
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 theorem exists_signed_supported_collar_matching_of_sphere
     (φ : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     (F₀ : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder)
-    (η : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (hη : sphereDiffeomorphDegree η = 1)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (hη : sphereDiffeomorphDegree η = 1)
     {r R ρ a : ℝ} (hr : 0 < r) (hrR : r < R) (hρa : ρ + R < a)
     (hsource : univ ×ˢ Icc (-R) R ⊆ φ.source)
-    (hzero : ∀ p : S2, F₀ (η p,a) = φ (p,0))
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F₀ (η p,a) = φ (p,0))
     (hdepth : ∀ q ∈ univ ×ˢ Icc (-R) R, ρ < (φ q).2)
     (K₀ : Set SphereCylinder) (hK₀ : IsCompact K₀) (hK₀ρ : K₀ ⊆ univ ×ˢ Ioi ρ)
     (hfix₀ : EqOn F₀ id K₀ᶜ) :
@@ -38,7 +70,7 @@ theorem exists_signed_supported_collar_matching_of_sphere
   have hAq (q : SphereCylinder) : A q = ((F₀.symm (φ q)).1,(F₀.symm (φ q)).2-a) := by
     change ((F₀.symm (φ q)).1,((F₀.symm (φ q)).2-a) / 1) = _
     rw [div_one]
-  have hA0 (p : S2) : A (p,0) = (η p,0) := by
+  have hA0 (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : A (p,0) = (η p,0) := by
     rw [hAq,← hzero,F₀.symm_apply_apply,sub_self]
   have hlow (q : SphereCylinder) (hq : q ∈ univ ×ˢ Icc (-R) R) : ρ-a < (A q).2 := by
     have hFi : ρ < (F₀.symm (φ q)).2 := by
@@ -87,7 +119,6 @@ theorem exists_signed_supported_collar_matching_of_sphere
   intro q hq
   exact (F.toEquiv.symm_apply_eq).2 (hFfix q hq).symm
 
-
 private theorem exists_partialDiffeomorph_of_open_cylinder_embedding
     (U : TopologicalSpace.Opens SphereCylinder) (x₀ : U)
     (f : U → SphereCylinder) (hf : IsSmoothEmbedding SphereCylinderModel SphereCylinderModel ∞ f) :
@@ -120,30 +151,29 @@ private theorem exists_partialDiffeomorph_of_open_cylinder_embedding
     rw [hq]
     rfl
 
-
 theorem exists_reflected_supported_collar_matching_of_sphere
     (φ : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     (F₀ : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder)
-    (η : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     {r R ρ a : ℝ} (hr : 0 < r) (hrR : r < R) (hρa : ρ + R < a)
     (hsource : univ ×ˢ Icc (-R) R ⊆ φ.source)
-    (hzero : ∀ p : S2, F₀ (η p,a) = φ (p,0))
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F₀ (η p,a) = φ (p,0))
     (hdepth : ∀ q ∈ univ ×ˢ Icc (-R) R, ρ < (φ q).2)
     (K₀ : Set SphereCylinder) (hK₀ : IsCompact K₀) (hK₀ρ : K₀ ⊆ univ ×ˢ Ioi ρ)
     (hfix₀ : EqOn F₀ id K₀ᶜ) :
-    ∃ (β : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (σ : ℝ),
-      (β = Diffeomorph.refl (𝓡 2) S2 ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
+    ∃ (β : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (σ : ℝ),
+      (β = Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
       (σ = 1 ∨ σ = -1) ∧
       ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
         (∀ q : SphereCylinder, |q.2| ≤ r → F (q.1,a + q.2) = φ (β q.1,σ * q.2)) ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioi ρ ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
-  have hβ : ∃ β : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2,
-      (β = Diffeomorph.refl (𝓡 2) S2 ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
+  have hβ : ∃ β : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
+      (β = Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
       sphereDiffeomorphDegree (β.trans η) = 1 := by
     rcases sphereDiffeomorphDegree_eq_one_or_neg_one η with h | h
-    · refine ⟨Diffeomorph.refl (𝓡 2) S2 ∞,Or.inl rfl,?_⟩
-      have heq : (Diffeomorph.refl (𝓡 2) S2 ∞).trans η = η := by ext p; rfl
+    · refine ⟨Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞,Or.inl rfl,?_⟩
+      have heq : (Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).trans η = η := by ext p; rfl
       rw [heq]
       exact h
     · exact ⟨sphereAntipodalDiffeomorph (n := 2),Or.inr rfl,
@@ -153,7 +183,7 @@ theorem exists_reflected_supported_collar_matching_of_sphere
   let ψ := D.toPartialDiffeomorph.trans φ
   have hs : univ ×ˢ Icc (-R) R ⊆ ψ.source :=
     fun q hq => ⟨mem_univ _,hsource ⟨mem_univ _,hq.2⟩⟩
-  have hz (p : S2) : F₀ ((β.trans η) p,a) = ψ (p,0) := hzero (β p)
+  have hz (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : F₀ ((β.trans η) p,a) = ψ (p,0) := hzero (β p)
   have hd : ∀ q ∈ univ ×ˢ Icc (-R) R, ρ < (ψ q).2 :=
     fun q hq => hdepth (β q.1,q.2) ⟨mem_univ _,hq.2⟩
   obtain ⟨σ,hσ,F,hF,K,hK,hKρ,hfix,hfixi⟩ :=
@@ -161,31 +191,30 @@ theorem exists_reflected_supported_collar_matching_of_sphere
       hs hz hd K₀ hK₀ hK₀ρ hfix₀
   exact ⟨β,σ,hβ,hσ,F,hF,K,hK,hKρ,hfix,hfixi⟩
 
-
 theorem exists_reflected_supported_collar_matching_of_embedding
     (U : TopologicalSpace.Opens SphereCylinder)
     (f : U → SphereCylinder) (hf : IsSmoothEmbedding SphereCylinderModel SphereCylinderModel ∞ f)
     (F₀ : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder)
-    (η : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     {r R ρ a : ℝ} (hr : 0 < r) (hrR : r < R) (hρa : ρ + R < a)
     (hsource : univ ×ˢ Icc (-R) R ⊆ (U : Set SphereCylinder))
-    (hz : ∀ p : S2, (p,(0 : ℝ)) ∈ (U : Set SphereCylinder))
-    (hzero : ∀ p : S2, F₀ (η p,a) = f ⟨(p,0),hz p⟩)
+    (hz : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (p,(0 : ℝ)) ∈ (U : Set SphereCylinder))
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F₀ (η p,a) = f ⟨(p,0),hz p⟩)
     (hdepth : ∀ q : U, q.val ∈ univ ×ˢ Icc (-R) R → ρ < (f q).2)
     (K₀ : Set SphereCylinder) (hK₀ : IsCompact K₀) (hK₀ρ : K₀ ⊆ univ ×ˢ Ioi ρ)
     (hfix₀ : EqOn F₀ id K₀ᶜ) :
-    ∃ (β : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (σ : ℝ),
-      (β = Diffeomorph.refl (𝓡 2) S2 ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
+    ∃ (β : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (σ : ℝ),
+      (β = Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
       (σ = 1 ∨ σ = -1) ∧
       ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
         (∀ q : SphereCylinder, |q.2| ≤ r →
           ∃ hq : (β q.1,σ*q.2) ∈ U, F (q.1,a+q.2) = f ⟨(β q.1,σ*q.2),hq⟩) ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioi ρ ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
-  let v : S2 := ⟨EuclideanSpace.single 0 1,by simp⟩
+  let v : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := ⟨EuclideanSpace.single 0 1,by simp⟩
   obtain ⟨φ,hφs,hφt,hφ⟩ := exists_partialDiffeomorph_of_open_cylinder_embedding U ⟨(v,0),hz v⟩ f hf
   have hs : univ ×ˢ Icc (-R) R ⊆ φ.source := hφs.symm ▸ hsource
-  have hzero' (p : S2) : F₀ (η p,a) = φ (p,0) := (hzero p).trans (hφ ⟨(p,0),hz p⟩).symm
+  have hzero' (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : F₀ (η p,a) = φ (p,0) := (hzero p).trans (hφ ⟨(p,0),hz p⟩).symm
   have hdepth' : ∀ q ∈ univ ×ˢ Icc (-R) R, ρ < (φ q).2 := by
     intro q hq
     rw [hφ ⟨q,hsource hq⟩]
@@ -198,6 +227,5 @@ theorem exists_reflected_supported_collar_matching_of_embedding
   have hqR : (β q.1,σ*q.2) ∈ univ ×ˢ Icc (-R) R :=
     ⟨mem_univ _,abs_le.mp (hσabs ▸ hq.trans hrR.le)⟩
   exact ⟨hsource hqR,(hF q hq).trans (hφ ⟨_,hsource hqR⟩)⟩
-
 
 end DifferentialGeometry.Topology.Manifold

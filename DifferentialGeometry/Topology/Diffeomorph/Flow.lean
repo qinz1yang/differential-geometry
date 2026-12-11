@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Diffeomorph.AdditiveAction
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 
@@ -18,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsupp : IsCompact (tsupport v))
 
 noncomputable def compactSupportFlow (t : ℝ) : Diffeomorph I I M M ∞ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let hc := exists_globalIntegralCurve_of_compactSupport v hv hsupp
   have hv1 : CMDiff 1 (fun x : M => (⟨x, v x⟩ : TangentBundle I M)) := hv.of_le (by simp)
   have hj := contMDiff_globalFlow_joint_of_compactSupport v hv hsupp
@@ -40,12 +45,12 @@ noncomputable def compactSupportFlow (t : ℝ) : Diffeomorph I I M M ∞ := by
 theorem compactSupportFlow_apply (t : ℝ) (x : M) :
     compactSupportFlow v hv hsupp t x =
       curveAt v (by
-        let : CompleteSpace E := FiniteDimensional.complete ℝ E
+        let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
         exact exists_globalIntegralCurve_of_compactSupport v hv hsupp) x t := rfl
 
 theorem isMIntegralCurve_compactSupportFlow (x : M) :
     IsMIntegralCurve (fun t => compactSupportFlow v hv hsupp t x) v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact curveAt_integralCurve v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) x
 
 @[simp] theorem compactSupportFlow_zero :
@@ -70,7 +75,7 @@ theorem compactSupportFlow_add (s t : ℝ) :
 theorem contMDiff_compactSupportFlow :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞
       (fun p : ℝ × M => compactSupportFlow v hv hsupp p.1 p.2) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact contMDiff_globalFlow_joint_of_compactSupport v hv hsupp
 
 theorem contMDiff_compactSupportFlow_symm :
@@ -171,5 +176,12 @@ theorem exists_pos_compactSupportFlow_height
       (by rw [hzero]; exact (add_zero (g x)).symm)
   exact heq ht
 
+
+theorem flow_neg_apply {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanHalfSpace 3) M]
+    {Φ : ℝ → (M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ M)}
+    (hΦadd : ∀ s t q, Φ (s + t) q = Φ s (Φ t q)) (t : ℝ) (q : M) :
+    Φ (-t) (Φ t q) = q := by
+  rw [← hΦadd, neg_add_cancel, DifferentialGeometry.Topology.Diffeomorph.flow_zero hΦadd]
 
 end Diffeomorph

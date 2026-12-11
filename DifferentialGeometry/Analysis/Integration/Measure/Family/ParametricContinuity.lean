@@ -1,11 +1,16 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Matrix Filter
 open scoped Manifold Topology ContDiff ENNReal Matrix BigOperators
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -23,24 +28,24 @@ private lemma density_cont_param
     {g : P → SmoothRiemannianMetric I M} {K : Set P}
     (hg : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun p : P × M ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : P × M ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (x₀ : M) :
     ContinuousOn
-      (fun p : P × M ↦ chartDensity (I := I) (g p.1) x₀ p.2)
+      (fun p : P × M ↦ Chart.chartDensity (I := I) (g p.1) x₀ p.2)
       (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   classical
   let n := Fin (Module.finrank ℝ E)
   have hdet : ContinuousOn
       (fun p : P × M ↦
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det)
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det)
       (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     have hexp :
         (fun p : P × M ↦
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det) =
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det) =
         fun p : P × M ↦
           ∑ σ : Equiv.Perm n, ((Equiv.Perm.sign σ : Int) : ℝ) *
-            ∏ i, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 (σ i) i := by
+            ∏ i, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 (σ i) i := by
       funext p
       rw [Matrix.det_apply]
       simp [Units.smul_def]
@@ -56,12 +61,12 @@ private lemma density_extChart_cont_param
     {g : P → SmoothRiemannianMetric I M} {K : Set P}
     (hg : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun p : P × M ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : P × M ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (α : M) :
     ContinuousOn
       (fun p : P × E ↦
-        chartDensity (I := I) (g p.1) α ((extChartAt I α).symm p.2))
+        Chart.chartDensity (I := I) (g p.1) α ((extChartAt I α).symm p.2))
       (K ×ˢ (extChartAt I α).target) := by
   have hsymm_cont :
       ContinuousOn (extChartAt I α).symm (extChartAt I α).target :=
@@ -74,7 +79,7 @@ private lemma density_extChart_cont_param
   have hdensity := density_cont_param (I := I) (g := g) (K := K) hg α
   have hcomp := hdensity.comp hpair (fun p hp ↦ ⟨hp.1, by
       have hs := (extChartAt I α).map_target hp.2
-      rw [extChartAt_source_eq_chartAt_source (I := I)] at hs
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)] at hs
       exact hs⟩)
   exact hcomp.congr fun _ _ => rfl
 
@@ -84,7 +89,7 @@ private lemma chart_integrand_cont_param
     {f : P → M → ℝ} {K : Set P}
     (hg : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun p : P × M ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : P × M ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hf : ContinuousOn (fun p : P × M ↦ f p.1 p.2)
       (K ×ˢ (Set.univ : Set M)))
@@ -92,8 +97,8 @@ private lemma chart_integrand_cont_param
     ContinuousOn
       (fun p : P × E ↦
         f p.1 ((extChartAt I α).symm p.2) *
-          (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm p.2) *
-          chartDensity (I := I) (g p.1) α ((extChartAt I α).symm p.2))
+          (Riemannian.chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm p.2) *
+          Chart.chartDensity (I := I) (g p.1) α ((extChartAt I α).symm p.2))
       (K ×ˢ (extChartAt I α).target) := by
   have hsymm_cont :
       ContinuousOn (extChartAt I α).symm (extChartAt I α).target :=
@@ -109,9 +114,9 @@ private lemma chart_integrand_cont_param
     hf.comp hpair (fun p hp ↦ ⟨hp.1, Set.mem_univ _⟩)
   have hρc : ContinuousOn
       (fun p : P × E ↦
-        (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm p.2))
+        (Riemannian.chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm p.2))
       (K ×ˢ (extChartAt I α).target) := by
-    exact (chartAtlasPOU I M α).contMDiff.continuous.continuousOn.comp
+    exact (Riemannian.chartAtlasPOU I M α).contMDiff.continuous.continuousOn.comp
       (hsymm_cont.comp continuousOn_snd (fun p hp ↦ hp.2))
       (fun _ _ ↦ Set.mem_univ _)
   exact (hfc.mul hρc).mul (density_extChart_cont_param (I := I) hg α)
@@ -124,7 +129,7 @@ private theorem chart_int_cont_param
     (hK : IsCompact K)
     (hg : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun p : P × M ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : P × M ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hf : ContinuousOn (fun p : P × M ↦ f p.1 p.2)
       (K ×ˢ (Set.univ : Set M)))
@@ -133,28 +138,28 @@ private theorem chart_int_cont_param
       (fun t : P ↦
         ∫ y in (extChartAt I α).target,
           f t ((extChartAt I α).symm y) *
-            (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm y) *
-            chartDensity (I := I) (g t) α ((extChartAt I α).symm y)
-          ∂(modelHaar (E := E))) K := by
+            (Riemannian.chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm y) *
+            Chart.chartDensity (I := I) (g t) α ((extChartAt I α).symm y)
+          ∂(Chart.modelHaar (E := E))) K := by
   classical
-  let ρ : M → ℝ := fun x ↦ (chartAtlasPOU I M α : M → ℝ) x
+  let ρ : M → ℝ := fun x ↦ (Riemannian.chartAtlasPOU I M α : M → ℝ) x
   let T : Set M := tsupport ρ
   let target : Set E := (extChartAt I α).target
   let symm : E → M := (extChartAt I α).symm
   let F : P → E → ℝ := fun t y ↦
     f t (symm y) * ρ (symm y) *
-      chartDensity (I := I) (g t) α (symm y)
+      Chart.chartDensity (I := I) (g t) α (symm y)
   let T' : Set E := (extChartAt I α) '' T
-  let μ : Measure E := (modelHaar (E := E)).restrict target
+  let μ : Measure E := (Chart.modelHaar (E := E)).restrict target
   have htarget_meas : MeasurableSet target := by
-    simpa only [target] using measurableSet_extChartAt_target (I := I) α
+    simpa only [target] using Riemannian.measurableSet_extChartAt_target (I := I) α
   have hρ_cont : Continuous ρ := by
-    simpa only [ρ] using (chartAtlasPOU I M α).contMDiff.continuous
+    simpa only [ρ] using (Riemannian.chartAtlasPOU I M α).contMDiff.continuous
   have hT_compact : IsCompact T := (isClosed_tsupport ρ).isCompact
   have hT_source : T ⊆ (extChartAt I α).source := by
     intro x hx
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact (chartAtlasPOU_isSubordinate I M α) hx
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
+    exact (Riemannian.chartAtlasPOU_isSubordinate I M α) hx
   have hT'_compact : IsCompact T' := by
     exact hT_compact.image_of_continuousOn
       ((continuousOn_extChartAt (I := I) α).mono hT_source)
@@ -189,7 +194,7 @@ private theorem chart_int_cont_param
   have hb_int : Integrable b μ := by
     have hT'_meas : MeasurableSet T' := hT'_compact.measurableSet
     have hind : Integrable (T'.indicator (fun _ : E ↦ (1 : ℝ)))
-        (modelHaar (E := E)) := by
+        (Chart.modelHaar (E := E)) := by
       rw [integrable_indicator_iff hT'_meas]
       exact integrableOn_const hT'_compact.measure_ne_top
     have := (hind.restrict (s := target)).const_mul C₀
@@ -235,7 +240,7 @@ theorem integral_family_cont_param
     (hK : IsCompact K)
     (hg : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun p : P × M ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+        (fun p : P × M ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hf : ContinuousOn (fun p : P × M ↦ f p.1 p.2)
       (K ×ˢ (Set.univ : Set M))) :
@@ -251,9 +256,9 @@ theorem integral_family_cont_param
   let J : M → P → ℝ := fun α t ↦
     ∫ y in (extChartAt I α).target,
       f t ((extChartAt I α).symm y) *
-        (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm y) *
-        chartDensity (I := I) (g t) α ((extChartAt I α).symm y)
-      ∂(modelHaar (E := E))
+        (Riemannian.chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm y) *
+        Chart.chartDensity (I := I) (g t) α ((extChartAt I α).symm y)
+      ∂(Chart.modelHaar (E := E))
   have hJ (α : M) : ContinuousOn (J α) K := by
     simpa only [J] using
       chart_int_cont_param (I := I) (M := M) (g := g) (f := f) (K := K)
@@ -268,14 +273,14 @@ theorem integral_family_cont_param
     (I := I) (M := M) g f t (hf_slice t ht)]
   apply Finset.sum_congr rfl
   intro α hα
-  let ρ : M → ℝ := fun x ↦ (chartAtlasPOU I M α : M → ℝ) x
+  let ρ : M → ℝ := fun x ↦ (Riemannian.chartAtlasPOU I M α : M → ℝ) x
   have hρ_cont : Continuous ρ := by
-    simpa only [ρ] using (chartAtlasPOU I M α).contMDiff.continuous
-  have hρ_nonneg : ∀ x, 0 ≤ ρ x := fun x ↦ (chartAtlasPOU I M).nonneg α x
+    simpa only [ρ] using (Riemannian.chartAtlasPOU I M α).contMDiff.continuous
+  have hρ_nonneg : ∀ x, 0 ≤ ρ x := fun x ↦ (Riemannian.chartAtlasPOU I M).nonneg α x
   have hρ_meas : AEMeasurable (fun x : M ↦ ENNReal.ofReal (ρ x))
-      (chartLocalMeasure (I := I) (g t) α) :=
+      (Chart.chartLocalMeasure (I := I) (g t) α) :=
     (ENNReal.measurable_ofReal.comp hρ_cont.measurable).aemeasurable
-  have hρ_top : ∀ᵐ x ∂(chartLocalMeasure (I := I) (g t) α),
+  have hρ_top : ∀ᵐ x ∂(Chart.chartLocalMeasure (I := I) (g t) α),
       ENNReal.ofReal (ρ x) < ⊤ := Filter.Eventually.of_forall (fun _ ↦ by simp)
   rw [integral_withDensity_eq_integral_toReal_smul₀
     (f := fun x : M ↦ ENNReal.ofReal (ρ x)) hρ_meas hρ_top]
@@ -286,11 +291,11 @@ theorem integral_family_cont_param
   rw [hsmul, integral_chartLocalMeasure (I := I) (M := M) (g t) α]
   · change _ = J α t
     simp only [J, ρ]
-    apply setIntegral_congr_fun (measurableSet_extChartAt_target (I := I) α)
+    apply setIntegral_congr_fun (Riemannian.measurableSet_extChartAt_target (I := I) α)
     intro y _
     ring
   · exact ((hf_slice t ht).mul hρ_cont).measurable
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Family
 
 end

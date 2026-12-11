@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicciField
-import DifferentialGeometry.Geometry.Curvature.LeastRicciTransport
-import DifferentialGeometry.Geometry.Curvature.LeastRicciScaling
-import DifferentialGeometry.Geometry.Gradient.ScaledChart
-import DifferentialGeometry.Geometry.Metric.RestrictedCylinderHeight
+module
+
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciScaling
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciTransport
+public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicciField
+public import DifferentialGeometry.Geometry.Operator.Gradient.ScaledChart
+public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderHeight
+
+public section
 
 noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Gradient
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator.Gradient
 open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -27,7 +30,7 @@ theorem exists_smooth_least_ricci_field_close_to_gradient_from_neck_chart
     (Q : ℝ) (hQ : 0 < Q) {U : Set O} (hU : IsOpen U)
     (ε : ℝ) (hε : ε < 1 / 200000)
     (hsmall : ∀ x ∈ U, ∀ k : ℕ, k ≤ 2 →
-      metricDerivNorm k (Diffeomorph.pullbackMetricCross (scaleMetric Q hQ g) Φ)
+      metricDerivNorm k (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric Q hQ g) Φ)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen O)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen O) x ≤ ε) :
     let u : N → ℝ := fun y ↦ (Real.sqrt Q)⁻¹ * (Φ.symm y : Metric.sphere (0 : E) 1 × ℝ).2
@@ -41,9 +44,9 @@ theorem exists_smooth_least_ricci_field_close_to_gradient_from_neck_chart
         Module.End.eigenspace (ricciSharp g y).toLinearMap (ν y) = Submodule.span ℝ {Y y} ∧
         0 < mvfderiv J u y (Y y) ∧ |mvfderiv J u y (Y y) - 1| ≤ 92354 * ε ∧
         Real.sqrt (g.inner y (Y y - gradFun g u y) (Y y - gradFun g u y)) ≤ 184712 * ε := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let IC := (𝓡 2).prod 𝓘(ℝ)
-  let gC := Diffeomorph.pullbackMetricCross (scaleMetric Q hQ g) Φ
+  let gC := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric Q hQ g) Φ
   obtain ⟨μ, w, hμ, hw, hprop⟩ :=
     exists_smooth_least_ricci_field_close_to_gradient_on_restricted_roundCylinder
       O gC hU ε hε hsmall
@@ -114,7 +117,7 @@ theorem exists_smooth_least_ricci_field_from_neck_chart
     (Q : ℝ) (hQ : 0 < Q) {U : Set O} (hU : IsOpen U)
     (ε : ℝ) (hε : ε < 1 / 200000)
     (hsmall : ∀ x ∈ U, ∀ k : ℕ, k ≤ 2 →
-      metricDerivNorm k (Diffeomorph.pullbackMetricCross (scaleMetric Q hQ g) Φ)
+      metricDerivNorm k (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (scaleMetric Q hQ g) Φ)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen O)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen O) x ≤ ε) :
     let u : N → ℝ := fun y ↦ (Real.sqrt Q)⁻¹ * (Φ.symm y : Metric.sphere (0 : E) 1 × ℝ).2

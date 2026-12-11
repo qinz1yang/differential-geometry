@@ -1,35 +1,193 @@
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphTagsScalar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyEdgeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortPacketsResidualApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupportPacket
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPackets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTags
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
+module
 
-/-!
-# Boundary port (lane B-PORT-A): ActualFirstGraphTagsScalar (circle-stage closure)
+public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMap
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstGraphTags
+public import DifferentialGeometry.Geometry.Collapse.Fibration.FirstGraphTagsScalar
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds
 
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualFirstGraphTagsScalar.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
+public section
+
+section
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Filter
+open scoped ContDiff Manifold Topology
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+section Profiles
+
+end Profiles
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+  {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
+
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
+
+theorem norm_mvfderiv_coord_le
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        U₁ U₂ Ue₁ Ue₂)
+    {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (200 * ρ i))
+    (w : TangentSpace 𝓘(ℝ, E3) x) :
+    ‖mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w‖ ≤
+      2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
+  have hri := hρ i
+  have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (circleCoord P i hi) x :=
+    ((circleCoord_contMDiffOn P hi).contMDiffAt
+      (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
+  have h := DifferentialGeometry.Geometry.Comparison.norm_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+    g hmetric isOpen_ball hx hd (by positivity)
+    (circleCoord_lipschitz P hi) w
+  have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) = (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by
+    rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
+  rw [hsq]
+  calc _ ≤ 2 / ρ i * Real.sqrt (g.inner x w w) := h
+    _ = 2 * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
+
+theorem globalBlockMap_circleBlock_eq
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        U₁ U₂ Ue₁ Ue₂)
+    (j : P.circle.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) {y : X}
+    (hy : P.circle.cutoff j.1 y = circleCutoffBump
+      (circleCoord P j.1 ((Set.Finite.mem_toFinset _).mp j.2) y)) :
+    globalBlockMap P P.zero y (.inl j) =
+      R • scaledCutoffBlock (ρ j.1 / R) (circleCutoffBump : ℝ² → ℝ)
+        ((ρ j.1 / R) • circleCoord P j.1
+          ((Set.Finite.mem_toFinset _).mp j.2) y) := by
+  have hrj := hρ j.1
+  set η := circleCoord P j.1 ((Set.Finite.mem_toFinset _).mp j.2) y
+    with hη
+  have hs : ρ j.1 / R ≠ 0 := (div_pos hrj hR).ne'
+  change WithLp.toLp 2 ((ρ j.1 * P.circle.cutoff j.1 y) • η, ρ j.1 * P.circle.cutoff j.1 y) = _
+  have hinv : (ρ j.1 / R)⁻¹ • (ρ j.1 / R) • η = η := by
+    rw [smul_smul, inv_mul_cancel₀ hs, one_smul]
+  have hR0 : R ≠ 0 := hR.ne'
+  have e1 : R * circleCutoffBump η * (ρ j.1 / R) = ρ j.1 * circleCutoffBump η := by
+    field_simp
+  have e2 : R * (ρ j.1 / R * circleCutoffBump η) = ρ j.1 * circleCutoffBump η := by
+    field_simp
+  have hsm : ∀ (c : ℝ) (u : ℝ²) (t : ℝ),
+      c • (WithLp.toLp 2 (u, t) : WithLp 2 (ℝ² × ℝ)) = WithLp.toLp 2 (c • u, c * t) :=
+    fun c u t => rfl
+  rw [hy, scaledCutoffBlock, hinv, hsm, smul_smul, smul_smul, e1, e2]
+
+theorem globalBlockMap_circleBlock_close_scaledCutoffBlock
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        U₁ U₂ Ue₁ Ue₂)
+    {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) {x : X}
+    (hxj : x ∈ ball j.1 (200 * ρ j.1)) (hxi : x ∈ ball i (200 * ρ i))
+    (hs : ρ j.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2) (A : ℝ² →L[ℝ] ℝ²) (hA : ‖A‖ ≤ 1) (c : ℝ²) {ε₀ : ℝ}
+    (hval : ‖(ρ j.1 / ρ i) • circleCoord P j.1
+        ((Set.Finite.mem_toFinset _).mp j.2) x - A (circleCoord P i hi x) -
+        c‖ ≤ ε₀)
+    (hder : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+      ‖(ρ j.1 / ρ i) • mvfderiv 𝓘(ℝ, E3) (circleCoord P j.1
+          ((Set.Finite.mem_toFinset _).mp j.2)) x w -
+        A (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
+        ε₀ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :
+    ‖(ρ i)⁻¹ • globalBlockMap P P.zero x (.inl j) -
+        scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
+          (A (circleCoord P i hi x) + c)‖ ≤
+        50 * (tcpProfileBound + 1) * ε₀ ∧
+      ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+        ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+            (fun y => globalBlockMap P P.zero y (.inl j)) x w -
+          fderiv ℝ (fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
+            (A a + c)) (circleCoord P i hi x)
+            (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
+          (50 * (tcpProfileBound + 1) + 50 * (tcpProfileBound + 1) * 2) * ε₀ *
+            Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
+  have hri := hρ i
+  have hj := (Set.Finite.mem_toFinset _).mp j.2
+  set sj := ρ j.1 / ρ i with hsj
+  set ηj := circleCoord P j.1 hj with hηj
+  set ηi := circleCoord P i hi with hηi
+  have hf : (fun y => globalBlockMap P P.zero y (.inl j)) =ᶠ[𝓝 x]
+      fun y => ρ i • scaledCutoffBlock sj (circleCutoffBump : ℝ² → ℝ) (sj • ηj y) := by
+    filter_upwards [circleFamilyOn_cutoff_eventuallyEq P hj
+      hxj] with y hy
+    exact globalBlockMap_circleBlock_eq P j hri hy
+  have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ηj x :=
+    ((circleCoord_contMDiffOn P hj).contMDiffAt
+      (isOpen_ball.mem_nhds hxj)).mdifferentiableAt (by simp)
+  have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => sj • ηj y) x := hηd.const_smul sj
+  have hdV : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+      mvfderiv 𝓘(ℝ, E3) (fun y => sj • ηj y) x w = sj • mvfderiv 𝓘(ℝ, E3) ηj x w := fun w =>
+    DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd (sj • ContinuousLinearMap.id ℝ ℝ²).hasFDerivAt w
+  have hb := circle_scaledBlock_bounds hs
+  refine manifold_comp_c1_scaled_le (I := 𝓘(ℝ, E3))
+    (contDiff_scaledCutoffBlock circleCutoffBump.contDiff sj) (fun y => (hb y).1)
+    (fun y => (hb y).2) hri.ne' hf hV ηi A c (fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w))
+    ?_ (fun w => ?_) (fun w => ?_)
+  · rw [← sub_sub]
+    exact hval
+  · rw [hdV]
+    exact hder w
+  · refine (A.le_opNorm _).trans ?_
+    have h2 := norm_mvfderiv_coord_le P hi hxi w
+    calc ‖A‖ * ‖mvfderiv 𝓘(ℝ, E3) ηi x w‖ ≤ 1 * (2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :=
+          mul_le_mul hA h2 (norm_nonneg _) zero_le_one
+      _ = 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := one_mul _
+
+theorem globalBlockMap_slimBlock_eq
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        U₁ U₂ Ue₁ Ue₂)
+    (j : P.slim.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) (hΔ : 0 < Δ) {y : X}
+    (hy : P.slim.cutoff j.1 y = slimCutoffProfile
+      ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord y / (10 ^ 5 * Δ))) :
+    globalBlockMap P P.zero y (.inr (.inl j)) =
+      R • blockLift (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / R)
+        (ρ j.1 / R * (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord y)) := by
+  have hrj := hρ j.1
+  set η := (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord y with hη
+  have hs : ρ j.1 / R ≠ 0 := (div_pos hrj hR).ne'
+  change WithLp.toLp 2 ((ρ j.1 * P.slim.cutoff j.1 y) • planeAxis η,
+    ρ j.1 * P.slim.cutoff j.1 y) = _
+  have hq : ρ j.1 / R * η / (ρ j.1 / R * (10 ^ 5 * Δ)) = η / (10 ^ 5 * Δ) := by
+    field_simp
+  rw [hy, sgpModelBlock_apply, hq, scalar_block_eq R _ _ η hR.ne']
+
+theorem globalBlockMap_zeroBlock_eq
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        U₁ U₂ Ue₁ Ue₂)
+    (k : P.zero.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) (y : X) :
+    globalBlockMap P P.zero y (.inr (.inr (.inr (.inl k)))) =
+      R • blockLift (zeroModelBlock
+        ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / R)
+        ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / R *
+          (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y)) := by
+  set Zb := P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2) with hZb
+  have hr := Zb.radius_pos
+  set η := Zb.radial y with hη
+  have hs : Zb.radius / R ≠ 0 := (div_pos hr hR).ne'
+  change WithLp.toLp 2 ((Zb.radius * annularCutoff cutoffProfile η) • planeAxis η,
+    Zb.radius * annularCutoff cutoffProfile η) = _
+  have hq : (Zb.radius / R)⁻¹ * (Zb.radius / R * η) = η := by
+    field_simp
+  rw [zeroModelBlock_apply, hq, scalar_block_eq R _ _ η hR.ne']
+
+end DifferentialGeometry.Geometry.Collapse
+end
+end
 
 set_option autoImplicit false
 
@@ -40,21 +198,13 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus GC.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
-/-- The scalar action on a block `ℓ²(ℝ² × ℝ)` is continuous (given directly: the instance search
-for it times out). -/
-local instance instContinuousSMulPlaneBlock_KA7S_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
-  IsBoundedSMul.continuousSMul
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Plateau
 
@@ -71,42 +221,36 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **An unlisted block**: if `x` is outside the closed support of the cutoff of the tag `t`, the
-block of `𝓔⁰` vanishes at `x` and has zero derivative there. -/
-theorem tg_unlisted_tag_KA7_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem block_eq_zero_of_notMem_tsupport
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {t : CGPTag_BAUGP L Z} {x :
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) {t : BlockTag L Z} {x :
         X}
-    (hx : x ∉ tsupport (cgpCutoff_BAUGP L Z t)) :
-    cgpGlobalMap_BAUGP L Z x t = 0 ∧
-      ∀ w : TangentSpace 𝓘(ℝ, E3) x, mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap_BAUGP L Z y t) x w =
+    (hx : x ∉ tsupport (blockCutoff L Z t)) :
+    globalBlockMap L Z x t = 0 ∧
+      ∀ w : TangentSpace 𝓘(ℝ, E3) x, mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y t) x w =
           0 := by
-  refine ⟨?_, fun w => mvfderiv_block_eq_zero_of_notMem_tsupport hx w⟩
-  change blockMap (cgpRadius_BAUGP L Z) (cgpCutoff_BAUGP L Z) (cgpCoord_BAUGP L Z) x t = 0
-  rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
+  refine ⟨?_, fun w => DifferentialGeometry.Geometry.Metric.mvfderiv_blockMap_apply_eq_zero_of_notMem_tsupport hx w⟩
+  change DifferentialGeometry.Geometry.Metric.blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z) x t = 0
+  rw [DifferentialGeometry.Geometry.Metric.blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
 
-/-- The scale block of `𝓔⁰` is `(0, ρ)`. -/
-theorem cgpGlobalMap_scale_eq_KA7_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem globalBlockMap_scaleBlock_eq
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (y : X) :
-    cgpGlobalMap_BAUGP L Z y (cgpScaleTag_BAUGP L Z) = WithLp.toLp 2 (0, ρ y) := by
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (y : X) :
+    globalBlockMap L Z y (scaleBlockTag L Z) = WithLp.toLp 2 (0, ρ y) := by
   change WithLp.toLp 2 ((ρ y * 1) • (0 : ℝ²), ρ y * 1) = _
   rw [smul_zero, mul_one]
 
-/-- **The scale block at a point of `D_i`** (`ρ` smooth and `Λ`-Lipschitz): value error
-`|ρ(x)/R − 1| ≤ 10Λ` against the constant `(0, 1)`, and derivative `R⁻¹|dρ(w)| ≤ Λ|w|` (`|w|` of
-`R⁻²g`, `R = ρ(i)`). -/
-theorem tg_scale_tag_KA7_BAUGP
-    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem norm_scale_block_sub_le
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) {i x : X}
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (hΛ : 0 ≤ Λ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i)) :
-    ‖(ρ i)⁻¹ • cgpGlobalMap_BAUGP L Z x (cgpScaleTag_BAUGP L Z) - WithLp.toLp 2 (0, 1)‖ ≤ 10 * Λ ∧
+    ‖(ρ i)⁻¹ • globalBlockMap L Z x (scaleBlockTag L Z) - WithLp.toLp 2 (0, 1)‖ ≤ 10 * Λ ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-        ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => cgpGlobalMap_BAUGP L Z y (cgpScaleTag_BAUGP L Z)) x
+        ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y (scaleBlockTag L Z)) x
             w‖ ≤
           Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
@@ -123,7 +267,7 @@ theorem tg_scale_tag_KA7_BAUGP
     ⟨(WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm.toContinuousLinearMap.comp
       (ContinuousLinearMap.inr ℝ ℝ² ℝ), fun t => rfl⟩
   refine ⟨?_, fun w => ?_⟩
-  · rw [cgpGlobalMap_scale_eq_KA7_BAUGP, hsm]
+  · rw [globalBlockMap_scaleBlock_eq, hsm]
     have he : (WithLp.toLp 2 ((0 : ℝ²), (ρ i)⁻¹ * ρ x) : WithLp 2 (ℝ² × ℝ)) -
         WithLp.toLp 2 (0, 1) = WithLp.toLp 2 (0, (ρ i)⁻¹ * ρ x - 1) := by
       rw [← WithLp.toLp_sub]
@@ -136,14 +280,14 @@ theorem tg_scale_tag_KA7_BAUGP
     nlinarith
   · have hρd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ρ x :=
       L.contMDiff_scale.mdifferentiableAt (by simp)
-    have hfun : (fun y => cgpGlobalMap_BAUGP L Z y (cgpScaleTag_BAUGP L Z)) = fun y => J (ρ y) := by
+    have hfun : (fun y => globalBlockMap L Z y (scaleBlockTag L Z)) = fun y => J (ρ y) := by
       funext y
-      rw [cgpGlobalMap_scale_eq_KA7_BAUGP, hJ]
+      rw [globalBlockMap_scaleBlock_eq, hJ]
     have hd : mvfderiv 𝓘(ℝ, E3) (fun y => J (ρ y)) x w = J (mvfderiv 𝓘(ℝ, E3) ρ x w) :=
-      mvfderiv_comp_hasFDerivAt hρd J.hasFDerivAt w
+      DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hρd J.hasFDerivAt w
     rw [hfun, hd, hJ, hsm, WithLp.norm_toLp_snd, Real.norm_eq_abs, abs_mul,
       abs_of_pos (inv_pos.mpr hri)]
-    have hb := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hρd
+    have hb := Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric isOpen_univ (mem_univ x) hρd
       (fun y _ z _ => hlip y z) w
     have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) = (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
@@ -163,72 +307,50 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- The model metrics of `LocalChartPackets`, as a named local instance. -/
-local instance instMetricN_TCP05_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
 
-/-- The model charts of `LocalChartPackets`, as a named local instance. -/
-local instance instChartedN_TCP05_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-/-- The cone metrics of `LocalChartPackets`, as a named local instance. -/
-local instance instMetricC_TCP05_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
-
-/-- **The own block** at a point `x ∈ B(i, 200R)` with `|η_i(x)| ≤ 8`: `R⁻¹𝓔⁰(x)` has own block
-exactly `(η_i(x), 1)`, and its derivative along `w` is the derivative of `a ↦ (a, 1)` along
-`dη_i(w)` (no error). -/
-theorem tg_own_tag_KA7_BAUGP
-    (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+theorem globalBlockMap_ownCircle_eq
+    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
     {x : X} (hxi : x ∈ ball i (200 * ρ i))
-    (h8 : ‖cgpCircleCoord_BAUGP P i hi x‖ ≤ 8) :
-    (ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero x (.inl j) =
-        WithLp.toLp 2 (cgpCircleCoord_BAUGP P i hi x, 1) ∧
+    (h8 : ‖circleCoord P i hi x‖ ≤ 8) :
+    (ρ i)⁻¹ • globalBlockMap P P.zero x (.inl j) =
+        WithLp.toLp 2 (circleCoord P i hi x, 1) ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (fun y => cgpGlobalMap_BAUGP P P.zero y (.inl j)) x w =
+            (fun y => globalBlockMap P P.zero y (.inl j)) x w =
           fderiv ℝ (fun a : ℝ² => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ)))
-            (cgpCircleCoord_BAUGP P i hi x)
-            (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w) := by
+            (circleCoord P i hi x)
+            (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w) := by
   obtain ⟨j, hjmem⟩ := j
   change j = i at hji
   subst hji
   have hri := hρ j
-  set η := cgpCircleCoord_BAUGP P j hi with hη
-  set G := scaledCutoffBlock 1 (circleCutoffBump_LC87 : ℝ² → ℝ) with hG
-  have hf : (fun y => cgpGlobalMap_BAUGP P P.zero y (.inl ⟨j, hjmem⟩)) =ᶠ[𝓝 x]
+  set η := circleCoord P j hi with hη
+  set G := scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ) with hG
+  have hf : (fun y => globalBlockMap P P.zero y (.inl ⟨j, hjmem⟩)) =ᶠ[𝓝 x]
       fun y => ρ j • G (η y) := by
-    filter_upwards [circle_cutoff_eventuallyEq_KA2_BAUGP P hi
+    filter_upwards [circleFamilyOn_cutoff_eventuallyEq P hi
       hxi] with y hy
-    have h := cgpGlobalMap_circle_eq_KA6_BAUGP P ⟨j, hjmem⟩ hri hy
+    have h := globalBlockMap_circleBlock_eq P ⟨j, hjmem⟩ hri hy
     rw [h, div_self hri.ne', one_smul]
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) η x :=
-    ((cgpCircleCoord_contMDiffOn_BAUGP P hi).contMDiffAt
+    ((circleCoord_contMDiffOn P hi).contMDiffAt
       (isOpen_ball.mem_nhds hxi)).mdifferentiableAt (by simp)
   have hGd : Differentiable ℝ G :=
-    (contDiff_scaledCutoffBlock (n := 1) circleCutoffBump_LC87.contDiff 1).differentiable
+    (contDiff_scaledCutoffBlock (n := 1) circleCutoffBump.contDiff 1).differentiable
       one_ne_zero
   have hφ : HasFDerivAt (fun z => ρ j • G z) (ρ j • fderiv ℝ G (η x)) (η x) :=
     (hGd (η x)).hasFDerivAt.const_smul (ρ j)
   refine ⟨?_, fun w => ?_⟩
   · rw [hf.eq_of_nhds, smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG]
-    exact scaledCutoffBlock_one_eq_KA7 h8
-  · rw [mvfderiv_apply_congr_KA2 hf w, mvfderiv_comp_hasFDerivAt hηd hφ w]
+    exact scaledCutoffBlock_one_eq h8
+  · rw [mvfderiv_congr hf w, DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηd hφ w]
     change (ρ j)⁻¹ • (ρ j • fderiv ℝ G (η x) (mvfderiv 𝓘(ℝ, E3) η x w)) = _
-    rw [smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG, fderiv_scaledCutoffBlock_one_eq_KA7 h8]
+    rw [smul_smul, inv_mul_cancel₀ hri.ne', one_smul, hG, fderiv_scaledCutoffBlock_one_eq h8]
 
 end Own
-
 
 end DifferentialGeometry.Geometry.Collapse

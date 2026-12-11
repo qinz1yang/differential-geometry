@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.FirstExit
-import DifferentialGeometry.Topology.Compactness.ConvergentFamily
-import DifferentialGeometry.Topology.Embedding.Frontier
+module
+
+public import DifferentialGeometry.Topology.Compactness.ConvergentFamily
+public import DifferentialGeometry.Topology.Embedding.Frontier
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
+
+public section
 
 set_option autoImplicit false
 open Set Filter

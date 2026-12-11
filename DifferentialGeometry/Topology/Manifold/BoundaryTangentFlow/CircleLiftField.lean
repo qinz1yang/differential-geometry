@@ -1,25 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
-import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
 
-/-!
-# Lifting the rotation of the circle along a boundary submersion
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.Tangency
 
-For a smooth submersion `p : M → S¹` of a manifold with boundary (model `𝓡∂ (n + 1)`) whose restriction
-to the boundary is still a submersion (curve form), there is a smooth vector field `X` on `M`,
-tangent to `∂M` (curve form), with `dp (X q)` equal to the velocity of the rotation `t ↦ e^{it} p q`
-at `t = 0` (`exists_circleLiftField`).
-
-Route: a local angle `θ` with `Circle.exp ∘ θ = p` (`exists_local_angle`, from
-`Ehresmann/CircleFibreTransport.lean:94`); near each point a field `X = (dθ s)⁻¹ s` for a section
-`s` that is constant in the tangent-bundle trivialization at the point, chosen tangent to the boundary
-hyperplane at boundary points (`exists_local_circleLiftField`); the conditions `dp X = rotation` and
-"normal coordinate `0` at boundary points" are affine, so the local fields glue by Mathlib's
-`exists_contMDiffSection_forall_mem_convex_of_local`; the curve form of tangency comes from
-`BoundaryTangentFlow/Tangency.lean`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -31,15 +18,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Manifold.BoundaryTangentFlow
 
 open DifferentialGeometry.Manifold.BoundaryCollar
-open DifferentialGeometry.Topology.Ehresmann.CircleFibre
-
-/-- The circle diffeomorphism `AddCircle 1 ≃ S¹` on a real number. -/
-theorem diffeomorphCircle_coe_eq_circleExp (t : ℝ) :
-    AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * t) := by
-  change AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ)) = _
-  rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
-  congr 1
-  ring
+open DifferentialGeometry.Topology.Ehresmann
 
 section Angle
 
@@ -47,8 +26,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-/-- **Local angle.** A smooth map `p : M → S¹` has, near any point, a smooth real lift through
-`Circle.exp`; the lift is globally smooth (cut off away from the point). -/
 theorem exists_local_angle (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p) (q₀ : M) :
     ∃ θ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ θ ∧ ∀ᶠ q in 𝓝 q₀, Circle.exp (θ q) = p q := by
   let d := AddCircle.diffeomorphCircle
@@ -72,7 +49,7 @@ theorem exists_local_angle (p : M → Circle) (hp : ContMDiff I (𝓡 1) ∞ p) 
   have hexp : ∀ q, Circle.exp (θ₀ q) = p q := by
     intro q
     change Circle.exp (2 * Real.pi * angleLift α (d.symm (p q))) = p q
-    rw [← diffeomorphCircle_coe_eq_circleExp, coe_angleLift]
+    rw [← AddCircle.diffeomorphCircle_apply_coe, coe_angleLift]
     exact d.apply_symm_apply (p q)
   obtain ⟨f, -, hf⟩ :=
     (SmoothBumpFunction.nhds_basis_tsupport (I := I) q₀).mem_iff.mp (hN.mem_nhds hq₀N)
@@ -92,7 +69,6 @@ section CircleDerivative
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The rotation velocity at `Circle.exp c` is the derivative of `Circle.exp` at `c`. -/
 theorem mfderiv_rotation_circleExp_apply_one (c : ℝ) :
     (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (fun t : ℝ => Circle.exp t * Circle.exp c) 0 1 :
         EuclideanSpace ℝ (Fin 1)) =
@@ -111,7 +87,6 @@ theorem mfderiv_rotation_circleExp_apply_one (c : ℝ) :
   have hcomp := hexp.comp (0 : ℝ) hadd
   exact congrArg (fun L => L 1) hcomp.mfderiv
 
-/-- Through a local angle `θ` (`p = Circle.exp ∘ θ` near `y`), `dp = d(Circle.exp) ∘ dθ`. -/
 theorem mfderiv_apply_eq_of_local_angle {p : M → Circle} {θ : M → ℝ} {y : M}
     (hθ : MDifferentiableAt I 𝓘(ℝ, ℝ) θ y) (hpθ : p =ᶠ[𝓝 y] fun q => Circle.exp (θ q))
     (v : TangentSpace I y) :
@@ -123,7 +98,6 @@ theorem mfderiv_apply_eq_of_local_angle {p : M → Circle} {θ : M → ℝ} {y :
   rw [h1, mfderiv_comp y hexp hθ]
   rfl
 
-/-- The rotation velocity at `z = Circle.exp c` is `d(Circle.exp)` at `c` on `1`. -/
 theorem mfderiv_rotation_apply_one_of_eq {z : Circle} {c : ℝ} (hz : z = Circle.exp c) :
     (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (fun t : ℝ => Circle.exp t * z) 0 1 :
         EuclideanSpace ℝ (Fin 1)) =
@@ -133,7 +107,6 @@ theorem mfderiv_rotation_apply_one_of_eq {z : Circle} {c : ℝ} (hz : z = Circle
 
 end CircleDerivative
 
-/-- An affine condition together with a conditional linear one cuts out a convex set. -/
 theorem convex_setOf_eq_and_imp_eq_zero {V W : Type*} [AddCommGroup V] [Module ℝ V]
     [AddCommGroup W] [Module ℝ W] (L : V →ₗ[ℝ] W) (r : W) (ℓ : V →ₗ[ℝ] ℝ) (P : Prop) :
     Convex ℝ {v | L v = r ∧ (P → ℓ v = 0)} := by
@@ -147,8 +120,6 @@ section Local
 variable {n : ℕ} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M]
 
-/-- **Local lift field.** Near every point there is a smooth local field `X` with
-`dp (X q)` = the rotation velocity at `p q`, whose normal coordinate vanishes at boundary points. -/
 theorem exists_local_circleLiftField (p : M → Circle) (hp : ContMDiff (𝓡∂ (n + 1)) (𝓡 1) ∞ p)
     (hsub : ∀ q, Surjective (mfderiv (𝓡∂ (n + 1)) (𝓡 1) p q))
     (hbd : ∀ q, (𝓡∂ (n + 1)).IsBoundaryPoint q → ∃ γ : ℝ → M,
@@ -178,7 +149,6 @@ theorem exists_local_circleLiftField (p : M → Circle) (hp : ContMDiff (𝓡∂
       (mfderiv I (𝓡 1) p y v : EuclideanSpace ℝ (Fin 1)) =
         mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Circle.exp (θ y) (mfderiv I 𝓘(ℝ, ℝ) θ y v) := fun y hy v =>
     mfderiv_apply_eq_of_local_angle ((hθ y).mdifferentiableAt (by simp)) (hpθ y hy) v
-  -- the seed vector at `q₀`
   obtain ⟨w, hw, hwb⟩ : ∃ w : TangentSpace I q₀, mfderiv I 𝓘(ℝ, ℝ) θ q₀ w ≠ 0 ∧
       (I.IsBoundaryPoint q₀ → EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin (n + 1)) w = 0) := by
     by_cases hb : I.IsBoundaryPoint q₀
@@ -204,7 +174,6 @@ theorem exists_local_circleLiftField (p : M → Circle) (hp : ContMDiff (𝓡∂
           congrArg (fun z : EuclideanSpace ℝ (Fin 1) => z 0) (hu.symm.trans h)
         simp at h0
       exact ⟨w, hw, fun h => absurd h hb⟩
-  -- a section that is constant in the trivialization at `q₀`
   let e := trivializationAt F (TangentSpace I : M → Type _) q₀
   have hq₀base : q₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' q₀
   obtain ⟨v, hvdef⟩ : ∃ v : F, v = (e (⟨q₀, w⟩ : TangentBundle I M)).2 := ⟨_, rfl⟩
@@ -244,7 +213,6 @@ theorem exists_local_circleLiftField (p : M → Circle) (hp : ContMDiff (𝓡∂
     change mfderiv I 𝓘(ℝ, ℝ) θ q₀ (s q₀) ≠ 0
     rw [hsq₀]
     exact hw
-  -- away from the boundary when `q₀` is interior
   obtain ⟨Z, hZ, hq₀Z, hZb⟩ : ∃ Z : Set M, IsOpen Z ∧ q₀ ∈ Z ∧
       ∀ y ∈ Z, I.IsBoundaryPoint y → I.IsBoundaryPoint q₀ := by
     by_cases hb : I.IsBoundaryPoint q₀
@@ -256,7 +224,7 @@ theorem exists_local_circleLiftField (p : M → Circle) (hp : ContMDiff (𝓡∂
         ⟨mem_chart_source _ q₀, ?_⟩, ?_⟩
       · have hne : chartHeight (n := n + 1) q₀ q₀ ≠ 0 := fun h =>
           hb ((chartHeight_eq_zero_iff (n := n + 1) q₀ (mem_chart_source _ q₀)).mp h)
-        exact lt_of_le_of_ne (chartHeight_nonneg (n := n + 1) q₀ q₀) hne.symm
+        exact lt_of_le_of_ne (chartAt (EuclideanHalfSpace (n + 1)) q₀ q₀).property hne.symm
       · intro y hy hyb
         have h0 := (chartHeight_eq_zero_iff (n := n + 1) q₀ hy.1).mpr hyb
         have hpos : 0 < chartHeight (n := n + 1) q₀ y := hy.2
@@ -296,9 +264,6 @@ theorem exists_local_circleLiftField (p : M → Circle) (hp : ContMDiff (𝓡∂
       rw [hs0, smul_zero] at h
       exact h
 
-/-- **Lift field (general dimension).** A smooth submersion `p : M → S¹` of a σ-compact manifold with
-boundary which is still a submersion on the boundary (curve form) has a smooth lift field of the
-rotation, tangent to the boundary (curve form). -/
 theorem exists_circleLiftField [SigmaCompactSpace M] (p : M → Circle)
     (hp : ContMDiff (𝓡∂ (n + 1)) (𝓡 1) ∞ p)
     (hsub : ∀ q, Surjective (mfderiv (𝓡∂ (n + 1)) (𝓡 1) p q))
@@ -334,5 +299,21 @@ theorem exists_circleLiftField [SigmaCompactSpace M] (p : M → Circle)
   exact exists_boundary_curve_of_proj_zero hq (X q) ((hX q).2 hq)
 
 end Local
+
+theorem exists_circleLiftField_of_boundary_submersion {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [CompactSpace M] [T2Space M]
+    (p : M → Circle) (hp : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ p)
+    (hsub : ∀ q, Surjective (mfderiv (𝓡∂ 3) (𝓡 1) p q))
+    (hbd : ∀ q, (𝓡∂ 3).IsBoundaryPoint q → ∃ γ : ℝ → M,
+      ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 3) ∞ γ ∧ γ 0 = q ∧ (∀ t, (𝓡∂ 3).IsBoundaryPoint (γ t)) ∧
+        mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (p ∘ γ) 0 ≠ 0) :
+    ∃ X : (q : M) → TangentSpace (𝓡∂ 3) q,
+      ContMDiff (𝓡∂ 3) (𝓡∂ 3).tangent ∞ (fun q => (⟨q, X q⟩ : TangentBundle (𝓡∂ 3) M)) ∧
+      (∀ q, (𝓡∂ 3).IsBoundaryPoint q → ∃ γ : ℝ → M,
+        ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 3) ∞ γ ∧ γ 0 = q ∧ (∀ t, (𝓡∂ 3).IsBoundaryPoint (γ t)) ∧
+          mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 3) γ 0 1 = X q) ∧
+      ∀ q, mfderiv (𝓡∂ 3) (𝓡 1) p q (X q) =
+        mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (fun t : ℝ => Circle.exp t * p q) 0 1 :=
+  exists_circleLiftField (n := 2) p hp hsub hbd
 
 end DifferentialGeometry.Manifold.BoundaryTangentFlow

@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinates
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.HorosphereProjection
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicAction (poMulAction)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open MobiusBoundary (ptInfty)
-open BusemannCocycle (poConfFactor)
-open Horospherical (Horizontal ofCoords horizontal)
-open TranslationLattices (latticeGroup translation translation_smul_ofCoords)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations (ptInfty)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann (poConfFactor)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (Horizontal ofCoords horizontal)
+open DifferentialGeometry.TranslationLattices (latticeGroup translation translation_smul_ofCoords)
 
 variable {m : ℕ} (P : Subgroup (PO (m + 1) 1))
 
@@ -22,7 +26,7 @@ private local instance : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
   poMulAction (Nat.le_add_left 1 m)
 
 private local instance : MulAction P (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) P
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) P
 
 theorem quotientHorosphereCoordinates_eq_iff_sub_mem
     (ξ : BoundaryH (m + 1)) (c : ℝ) (a : PO (m + 1) 1)
@@ -51,7 +55,7 @@ theorem quotientHorosphereCoordinates_eq_iff_sub_mem
       rw [hu, mul_smul, mul_smul, hγ, smul_inv_smul]
     have hxy : y + (u.toAdd : Horizontal m) = x := by
       have hz := congrArg horizontal hc
-      simpa only [translation_smul_ofCoords, Horospherical.horizontal_ofCoords] using hz
+      simpa only [translation_smul_ofCoords, Horosphere.horizontal_ofCoords] using hz
     have hs : x - y = (u.toAdd : Horizontal m) := by
       rw [← hxy]
       abel
@@ -77,4 +81,4 @@ theorem quotientHorosphereCoordinates_eq_iff_sub_mem
     have hz := congrArg (fun p : HUpper (m + 1) => a⁻¹ • p) hc
     simpa only [inv_smul_smul] using hz
 
-end DifferentialGeometry.HorosphereProjection
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

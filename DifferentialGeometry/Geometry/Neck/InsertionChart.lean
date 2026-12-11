@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.InsertionInput
+module
+
+public import DifferentialGeometry.Geometry.Neck.InsertionInput
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +14,7 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private abbrev InsertionChart.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -22,7 +26,7 @@ namespace normalizedDatum
 variable {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
 theorem controlledMap_isLocalDiffeomorph (d : normalizedDatum g x₀ δ k) :
-    IsLocalDiffeomorph IC I ∞ d.controlledMap := by
+    IsLocalDiffeomorph DifferentialGeometry.Geometry.Neck.CylinderModel I ∞ d.controlledMap := by
   apply isLocalDiffeomorph_of_injective_mfderiv d.controlledMap d.controlledMap_smooth
   · intro q v w hvw
     rw [controlledMap_mfderiv, controlledMap_mfderiv] at hvw
@@ -51,7 +55,7 @@ theorem center_mem_controlledImage (d : normalizedDatum g x₀ δ k) :
   exact d.center_eq
 
 def controlledChart (d : normalizedDatum g x₀ δ k) :
-    openCylinder δ⁻¹ ≃ₘ⟮IC, I⟯ d.controlledImage :=
+    openCylinder δ⁻¹ ≃ₘ⟮DifferentialGeometry.Geometry.Neck.CylinderModel, I⟯ d.controlledImage :=
   diffeomorphOntoImage d.controlledMap d.controlledMap_isLocalDiffeomorph
     d.controlledMap_isOpenEmbedding.injective
 
@@ -61,8 +65,7 @@ theorem controlledChart_apply (d : normalizedDatum g x₀ δ k) (q : openCylinde
 theorem controlledChart_symm_apply (d : normalizedDatum g x₀ δ k)
     (p : d.controlledImage) :
     d.controlledMap (d.controlledChart.symm p) = p.val :=
-  diffeomorphOntoImage_symm_apply d.controlledMap d.controlledMap_isLocalDiffeomorph
-    d.controlledMap_isOpenEmbedding.injective p
+  Equiv.apply_ofInjective_symm d.controlledMap_isOpenEmbedding.injective p
 
 theorem controlledChart_symm_controlledMap (d : normalizedDatum g x₀ δ k)
     (q : openCylinder δ⁻¹) :
@@ -70,8 +73,8 @@ theorem controlledChart_symm_controlledMap (d : normalizedDatum g x₀ δ k)
   d.controlledChart.symm_apply_apply q
 
 theorem controlledChart_mfderiv (d : normalizedDatum g x₀ δ k) (q : openCylinder δ⁻¹)
-    (v : TangentSpace IC q) :
-    mfderiv IC I d.controlledChart q v = mfderiv IC I d.controlledMap q v := by
+    (v : TangentSpace DifferentialGeometry.Geometry.Neck.CylinderModel q) :
+    mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.controlledChart q v = mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.controlledMap q v := by
   have he : (Subtype.val : d.controlledImage → M) ∘ d.controlledChart = d.controlledMap := rfl
   rw [← he, mfderiv_comp q
     (contMDiff_subtype_val.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
@@ -79,7 +82,7 @@ theorem controlledChart_mfderiv (d : normalizedDatum g x₀ δ k) (q : openCylin
   rfl
 
 theorem controlledMetric_eq_pullback_controlledChart (d : normalizedDatum g x₀ δ k) :
-    d.controlledMetric = Diffeomorph.pullbackMetricCross
+    d.controlledMetric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (scaleMetric (metricScalarAt g x₀) d.scalar_pos (g.restrictOpen d.controlledImage))
       d.controlledChart := by
   have he : d.controlledMetric = pullbackMetricOfInjectiveLocalDiffeomorph
@@ -93,10 +96,18 @@ theorem controlledMetric_eq_pullback_controlledChart (d : normalizedDatum g x₀
     g d.controlledMap d.controlledMap_isLocalDiffeomorph d.controlledMap_isOpenEmbedding.injective
     (metricScalarAt g x₀) d.scalar_pos d.controlledImage d.controlledChart d.controlledChart_apply)
 
+theorem controlledChart_symm_edist (d : normalizedDatum g x₀ δ k)
+    (p q : d.controlledImage) :
+    riemannianEDistOf d.controlledMetric (d.controlledChart.symm p) (d.controlledChart.symm q) =
+      ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) *
+        riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
+  rw [controlledMetric_eq_pullback_controlledChart, edistOf_pullbackMetricCross,
+    d.controlledChart.apply_symm_apply, d.controlledChart.apply_symm_apply, edistOf_scale]
+
 private theorem controlledChart_mfderiv_symm (d : normalizedDatum g x₀ δ k)
     (p : d.controlledImage) (v : TangentSpace I p) :
-    mfderiv IC I d.controlledChart (d.controlledChart.symm p)
-      (mfderiv I IC d.controlledChart.symm p v) = v := by
+    mfderiv DifferentialGeometry.Geometry.Neck.CylinderModel I d.controlledChart (d.controlledChart.symm p)
+      (mfderiv I DifferentialGeometry.Geometry.Neck.CylinderModel d.controlledChart.symm p v) = v := by
   have hc := mfderiv_comp p
     (d.controlledChart.contMDiff.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0))
     (d.controlledChart.symm.contMDiff.mdifferentiableAt (by decide))
@@ -106,12 +117,12 @@ private theorem controlledChart_mfderiv_symm (d : normalizedDatum g x₀ δ k)
   exact (congrArg (fun f => f v) hc).symm
 
 theorem pullback_controlledMetric_controlledChart_symm (d : normalizedDatum g x₀ δ k) :
-    Diffeomorph.pullbackMetricCross d.controlledMetric d.controlledChart.symm =
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross d.controlledMetric d.controlledChart.symm =
       scaleMetric (metricScalarAt g x₀) d.scalar_pos (g.restrictOpen d.controlledImage) := by
   rw [controlledMetric_eq_pullback_controlledChart]
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
-  rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner,
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     controlledChart_mfderiv_symm, controlledChart_mfderiv_symm,
     d.controlledChart.apply_symm_apply]
 

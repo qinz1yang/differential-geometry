@@ -1,0 +1,176 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresBranchPersist
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileK
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfPatch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDrift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfScaledThickness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFlowFamilyWithEinsteinDefectFromEarlierTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicPresentationFromWeakNoncollapsing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicStabilityFromShi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromNoCapWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hfam
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HnegDefect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hone
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HvolW
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHyperbolicOnFixedBalls
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickVolumeNoncollapsingFamily
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter TopologicalSpace Manifold
+open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.LongTime
+open DifferentialGeometry.Geometry.Hyperbolic
+open scoped Manifold ContDiff Topology ENNReal NNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+universe u
+
+theorem exists_lateCutFamily_of_supplies {P : ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
+    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (slices : ℕ → RegularSlice F.observation)
+    (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
+    (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
+    (Hp : AnalyticSurgeryProfile F δ)
+    (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
+    (hP6 : hasLateCanonicalNeighbourhoods Hp) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
+    (hcompat : compatibleUpgradedCapRecords Hp)
+    (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
+      ∀ x : s.stage.Carrier,
+      ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness s.metric Hp.epsilon Hp.C1 Hp.C2 x,
+        W.capTubeHasNeckChart Hp.epsilon ∧
+        ∀ nk, W.alternative = DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalAlternative.neck nk →
+          ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
+            (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U)),
+            IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) ∧ S.metric s.time = s.metric.restrictOpen U ∧
+            Nonempty (StrongNeck S (Analysis.TimeInterval.RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
+                (sub_le_self _ (inv_nonneg.mpr
+                  (lt_of_le_of_lt (inv_nonneg.mpr (sq_nonneg _)) hR).le))) Hp.epsilon ⟨x, hxU⟩ s.time))
+    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
+      2 ≤ Hp.parameters.modelOrder ∧ DifferentialGeometry.Geometry.Neck.transitionEnd + 1 ≤ Hp.parameters.modelRadius)
+    (heps : 13000 * (13000 * Hp.epsilon) ≤
+      min (Geometry.Neck.neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64))
+    (hRFCa : ∀ (s : RegularSlice F.observation) (pp : CutoffParameters),
+      pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
+      pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
+      DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < pp.modelRadius → pp.modelAccuracy ≤ 3 / 4 →
+      4 ≤ pp.modelOrder →
+      ∀ (i : Fin (sliceHistory F s).eventCount)
+        (R : GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
+        (∀ b, LongTime.linkedCanonicalWindow (R.static b)) →
+        ∀ y ∈ frontier (range ((sliceHistory F s).toHistory.event i).oldOutput),
+          ∃ (b : ((sliceHistory F s).toHistory.event i).RetainedBoundaryIndex)
+            (c : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
+              (R.static b).inclusion ((R.static b).witness.retained c) = y)
+    (hCapWin : ∀ (θ Dcap : ℝ), DifferentialGeometry.Geometry.Neck.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
+      ∀ s : RegularSlice F.observation, Tc ≤ s.time → ∀ T₀ : ℝ, Tc ≤ T₀ → T₀ ≤ s.time →
+      ∀ (pp : CutoffParameters)
+        (records : ∀ i : Fin (sliceHistory F s).eventCount,
+          T₀ - θ ≤ (sliceHistory F s).time i.succ →
+          GeometricCutoffRecord (sliceHistory F s).toHistory i pp),
+        pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
+        pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
+        32 * (Dcap + 1) + 2 ≤ pp.modelRadius →
+        pp.modelAccuracy ≤ εc → 4 ≤ pp.modelOrder →
+        (∀ i hi b, LongTime.linkedCanonicalWindow ((records i hi).static b)) →
+      ∀ (j : Fin (sliceHistory F s).eventCount)
+        (hj : T₀ - θ ≤ (sliceHistory F s).time j.succ)
+        (b : ((sliceHistory F s).toHistory.event j).RetainedBoundaryIndex) (z : Manifold.ThreeBall),
+        ∃ x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow pp.modelRadius, ‖x.val‖ < Dcap - 1 + 1 ∧
+          ((records j hj).static b).window x =
+            ((records j hj).static b).inclusion (((records j hj).static b).witness.cap z))
+    (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
+      ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
+        ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
+          (Tr' : HyperbolicTruncation H'), Tr.count ≤ Tr'.count →
+        ∀ (U : TopologicalSpace.Opens H.Carrier) (f : H.Carrier → H'.Carrier),
+          riemannianClosedBallOf H.metric o ξ⁻¹ ⊆ U →
+          ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U →
+          IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x) →
+          (∀ k : ℕ, k ≤ n + 1 → ∀ p ∈ riemannianClosedBallOf H.metric o ξ⁻¹,
+            Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3) →
+          ∃ e : H.Carrier ≃ H'.Carrier, ContMDiff (𝓡 3) (𝓡 3) ∞ e ∧
+            ContMDiff (𝓡 3) (𝓡 3) ∞ e.symm ∧
+            (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
+            ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
+              riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η)
+    (hMGL : ∃ a c : ℝ, 0 < a ∧ 0 < c ∧ ∀ H : FiniteVolumeHyperbolicModel.{u}, ∃ x : H.Carrier,
+      ∀ y ∈ riemannianBallOf H.metric x a, ENNReal.ofReal c ≤ DifferentialGeometry.Geometry.Measure.ballVolume H.metric y 2)
+    : Nonempty (LateCutFamily F K slices) := by
+  classical
+  obtain ⟨Kth, hKth, hthickW'F⟩ := thick_volume_noncollapsing_family F
+  have hscale := (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose_spec.2 Hp hprof
+  have hKL82 := quarter_ball_scalar_and_volume_bound.{u}
+  have hG2c := exists_tracedRegion_of_regularSlice Hp hdec hP2 hprof
+  have hFront := LongTime.hFront Hp hRFCa
+  have hZT := LongTime.isTracedRegion_of_no_cap_window_at_high_scalar Hp Ctime hP2 hFront hCapWin
+  have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hKL82 (hpinchS Hp) (exists_uniform_traced_regions_without_scale_constraint Hp hG2c)
+  have hKcap := LongTime.hKcap Hp hdec hP3 hcompat Ctime hP2
+  have hKL70 := no_normalized_scalar_blowup_of_not_cap_point Hp hKcap Ctime hP2 hP5 heps
+  have hcore := exists_metricScalarAt_bound_of_recentred_witness Hp (capPtU Hp hKcap) hStrong hKL70
+  have hcap := hcap_U Hp hKcap
+  have hKcan := hKcan_of_branchesA Hp (capPtU Hp hKcap) hcore hcap
+  have hZ0 := micro_zero_order_doubled Hp (micro_low_scalar_point Hp) hKcan
+  have hpt := pointwise_curvature_derivative_bound_of_cap_or_trace Hp hP5 Ctime hP2 hZ0
+    (fun Ctime' hP2' => by
+      obtain ⟨θ, hθ, h⟩ := pointwise_curvature_derivative_bound_of_capWindow_scalar_bound Hp hdec hP3 hcompat Ctime' hP2'
+      refine ⟨θ, hθ, fun Dcap C0 hD hC0 K' => ?_⟩
+      obtain ⟨B, T, hBT⟩ := h Dcap C0 hD hC0 K'
+      exact ⟨B, T, fun s hs T₀ h1 h2 pp rec h3 h4 h5 h6 h7 h8 y ρ hρ hZ0' hcap k hk =>
+        hBT s hs T₀ h1 h2 pp rec ⟨h3, h4, h5, h6, h7, h8⟩ y ρ hρ hZ0' hcap k hk⟩) hZT
+  obtain ⟨b, T, A, hb, hphys⟩ :=
+    hW1_of_enhanced_K F K δ Hp hdec hP1 Ctime hP2 hP3 hP4
+      (macro_whole_ball_of_g2 Hp hdec hG2) (fun _ _ _ => microWholeBallK_of_pointwise Hp hpt K)
+  have hW1 := exists_normalized_bound_of_physical F K b T A hb hphys
+  have hW2 := w2_of_g2 Hp hdec hG2
+  have hextract : ∀ hneg : EventuallyNegativeScalar F, ∀ w : ℝ,
+      ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w :=
+    fun hneg w => thickSequenceHasHyperbolicSubsequence_of_curvatureBounds Hp hdec hneg
+      (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 K hW1 w
+  have hW1' := hW1
+  obtain ⟨b1, T1, C1, h1, h2, h3⟩ := hW1'
+  obtain ⟨B, ⟨base⟩⟩ := exists_bufferedCores F (K + 4) hHG03
+    (fun hn => no_thick_slice_points_of_not_negative Hp K hW1 hn)
+    (model_family_cover F (K + 4) Kth hKth Hp hdec hHG03
+      (fun hneg => thick_limit_model F (K + 4) Kth hKth
+        (exists_smooth_flow_family_with_einsteinDefect_from_earlier_time (exists_local_hyperbolic_presentation_of_weak_noncollapsing Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hprof) eventually_seed_trace_edist_le_add_drift)
+        Hp hscale hdec (LongTime.hneg F)
+        (fun wstar hw old Hold sold mold _ H S Φ C hcan => hEndSfam_v5slack F Kth hHG03 hHG06 hthickW'F (fun w => hextract hneg w) wstar hw old Hold sold mold H S Φ C hcan))
+      (fun wstar _hw count model start α Ω map hb Rold H S _hW Φ L hL =>
+        smoothedPhysicalMap_mem_image_ball_of_patch F wstar 1 count model start map Rold H S Φ
+          (fun i' => ⟨K + 4, α i', Ω i', hb.1 i', fun t ht => hb.2.1 i' t ht, hb.2.2.1 i',
+            fun ε hε => hb.2.2.2.1 i' ε hε, fun t ht => hb.2.2.2.2.1 i' t ht,
+            fun t ht => hb.2.2.2.2.2.1 i' t ht, fun t ht => hb.2.2.2.2.2.2.1 i' t ht,
+            fun t ht k hk p hp => hb.2.2.2.2.2.2.2.1 i' t ht k hk p hp,
+            fun t ht x hx => hb.2.2.2.2.2.2.2.2 i' t ht x hx⟩)
+          (hdrift F count model start map Rold) L hL)
+      hextract (exists_uniform_ballVolume_lower_of_hyperbolic_model_embedding F (K + 4))
+      (hvolw F (K + 4) Hp (normalizedVolumeBounded Hp) hMGL))
+  exact exists_lateCutFamily_of_bufferedCores F K slices htimes B base
+
+end DifferentialGeometry.RicciFlow.LongTime

@@ -1,21 +1,24 @@
-import DifferentialGeometry.Geometry.Neck.SpatialBandReturn
-import DifferentialGeometry.Geometry.Neck.SpatialChart
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialBandReturn
+
+public section
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
 
 theorem not_exists_monotone_fresh_neck_quarter_bands_in_compact
-    (g : SmoothRiemannianMetric I3 M) {K : Set M} (hcompact : IsCompact K)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {K : Set M} (hcompact : IsCompact K)
     {eps : ℝ} (heps : eps ≤ 1 / 156000)
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))
     (hquarter : ∀ n, (neck n).map ((neck n).center, 1 / 4) ∈ K)
@@ -27,7 +30,7 @@ theorem not_exists_monotone_fresh_neck_quarter_bands_in_compact
   exact hfresh j (hW (by omega) (hband i hreturn))
 
 theorem not_exists_monotone_fresh_neck_quarter_bands_on_scalar_sublevels
-    (g : SmoothRiemannianMetric I3 M) (hcompact : ∀ L : ℝ,
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (hcompact : ∀ L : ℝ,
       IsCompact {x : M | metricScalarAt g x ≤ L})
     {eps Q : ℝ} (heps : eps ≤ 1 / 156000)
     (p : ℕ → M) (neck : ∀ n, SpatialNeck g eps (p n))
@@ -45,4 +48,4 @@ theorem not_exists_monotone_fresh_neck_quarter_bands_on_scalar_sublevels
   exact not_exists_monotone_fresh_neck_quarter_bands_in_compact g
     (hcompact ((1 + 4323 * eps) * Q)) heps p neck hquarter W hW hband hfresh
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

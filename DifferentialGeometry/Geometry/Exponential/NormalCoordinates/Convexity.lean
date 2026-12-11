@@ -1,54 +1,22 @@
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.MetricExtension
-import DifferentialGeometry.Geometry.Exponential.MinimizingVector
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Exponential.Injectivity
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.ClosedGeodesic
+public import DifferentialGeometry.Geometry.Exponential.MinimizingVector
+public import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
-open Exponential Geodesic
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-section Radial
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [T2Space M]
-
-private theorem extension_inner_zero
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (gExt : SmoothRiemannianMetric 𝓘(ℝ, E) E) {B : ℝ} (hB : 0 ≤ B)
-    (hmetric : ∀ z : E, ‖z‖ ≤ B → ∀ v w : E,
-      gExt.inner z v w = g.inner (framedExpMap g p z)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z v)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z w))
-    (v w : E) : gExt.inner (0 : E) v w = inner ℝ v w := by
-  rw [hmetric 0 (by simpa only [norm_zero] using hB)]
-  have h0 : normalFrame g p (0 : E) ∈ expDomain g p := by
-    simpa only [map_zero] using zero_mem_expDomain g p
-  have hF0 : framedExpMap g p (0 : E) = p := by
-    rw [framedExpMap_apply, map_zero, expMap_zero]
-  have hD0 : mfderiv 𝓘(ℝ, E) I (framedExpMap g p) (0 : E) =
-      (normalFrame g p).toContinuousLinearMap := by
-    rw [mfderiv_framedExpMap g p h0, map_zero]
-    have hraw := mfderiv_expMap_at_zero g p
-    have hcomp := congrArg
-      (fun D : E →L[ℝ] E => D.comp (normalFrame g p).toContinuousLinearMap) hraw
-    simpa only [ContinuousLinearMap.id_comp] using! hcomp
-  rw [hF0, hD0]
-  exact normalFrame_inner g p v w
-
-end Radial
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Hessian
 
@@ -57,121 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-
-theorem hess_half_norm_sq_pos_of_pullback_extension
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (gExt : SmoothRiemannianMetric 𝓘(ℝ, E) E)
-    (hcomplete : RiemannianMetricComplete gExt) {B K : ℝ}
-    (hdom : MapsTo (normalFrame g p) (Metric.closedBall (0 : E) B) (expDomain g p))
-    (hmetric : ∀ z : E, ‖z‖ ≤ B → ∀ v w : E,
-      gExt.inner z v w = g.inner (framedExpMap g p z)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z v)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z w))
-    (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
-      gExt.inner z
-        ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
-        K * gExt.inner z v v * gExt.inner z w w)
-    {z : E} (hz : ‖z‖ < B) (hsmall : K * ‖z‖ ^ 2 < (Real.pi / 2) ^ 2)
-    (v : E) (hv : v ≠ 0) :
-    0 < hessFun gExt (fun y : E => (1 / 2 : ℝ) * ‖y‖ ^ 2) z v v := by
-  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let (x : E) : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) x) := inferInstance
-  let (x : E) : NormedSpace ℝ (TangentSpace 𝓘(ℝ, E) x) := inferInstance
-  let : ∀ x : E, ENormSMulClass ℝ (TangentSpace 𝓘(ℝ, E) x) :=
-    fun _ => inferInstance
-  let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro x v w; rfl⟩
-  let : EMetricSpace E := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) E
-  let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
-  let hom : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ :=
-    { toPartialEquiv := PartialEquiv.ofSet (Metric.ball (0 : E) B)
-      open_source := Metric.isOpen_ball
-      open_target := Metric.isOpen_ball
-      contMDiffOn_toFun := contMDiff_id.contMDiffOn
-      contMDiffOn_invFun := contMDiff_id.contMDiffOn }
-  let β : ExponentialInverseBranch gExt hExt (0 : E) :=
-    { hom := hom
-      hom_eq := by
-        intro y hy
-        have hy' : ‖y‖ < B := by
-          simpa only [hom, PartialEquiv.ofSet_source, Metric.mem_ball, dist_zero_right] using hy
-        change intrinsicGeodesic gExt hExt (0 : E) y 1 = y
-        simpa only [one_smul] using!
-          intrinsicGeodesic_zero_eq_smul_of_pullback_extension g p gExt hcomplete hdom hmetric
-            (z := y) (t := 1) (by simpa only [one_smul] using hy') }
-  have henergy : branchEnergy gExt β = fun y : E => (1 / 2 : ℝ) * ‖y‖ ^ 2 := by
-    funext y
-    change (1 / 2 : ℝ) * gExt.inner (0 : E) y y = (1 / 2 : ℝ) * ‖y‖ ^ 2
-    rw [extension_inner_zero g p gExt ((norm_nonneg z).trans hz.le) hmetric,
-      real_inner_self_eq_norm_sq]
-  have hlaunch : expMapIntrinsic gExt hExt (0 : E) z = z := by
-    change intrinsicGeodesic gExt hExt (0 : E) z 1 = z
-    simpa only [one_smul] using!
-      intrinsicGeodesic_zero_eq_smul_of_pullback_extension g p gExt hcomplete hdom hmetric
-        (z := z) (t := 1) (by simpa only [one_smul] using hz)
-  have hsrc : tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) (0 : E) z ∈
-      β.hom.source := by
-    change z ∈ Metric.ball (0 : E) B
-    simpa only [Metric.mem_ball, dist_zero_right] using hz
-  have hpos := branchEnergy_hess_pos β hsrc hsmall (fun t ht w => ?_) v hv
-  · rw [henergy, hlaunch] at hpos
-    exact hpos
-  let γ := intrinsicGeodesic gExt hExt (0 : E) z
-  have hγt : γ t = t • z :=
-    intrinsicGeodesic_zero_eq_smul_of_pullback_extension g p gExt hcomplete hdom hmetric
-      (by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht.1]
-        exact (mul_le_of_le_one_left (norm_nonneg z) ht.2.le).trans_lt hz)
-  have hfence : ‖γ t‖ < B := by
-    rw [hγt, norm_smul, Real.norm_eq_abs, abs_of_pos ht.1]
-    exact (mul_le_of_le_one_left (norm_nonneg z) ht.2.le).trans_lt hz
-  have hspeed : gExt.inner (γ t)
-      (Variation.curveVelocity γ t) (Variation.curveVelocity γ t) = ‖z‖ ^ 2 := by
-    rw [show gExt.inner (γ t) (Variation.curveVelocity γ t)
-        (Variation.curveVelocity γ t) = gExt.inner (0 : E) z z from by
-      simpa only [γ, Variation.curveVelocity] using!
-        intrinsicGeodesic_speedSq_eq gExt hExt (0 : E) z t]
-    rw [extension_inner_zero g p gExt ((norm_nonneg z).trans hz.le) hmetric,
-      real_inner_self_eq_norm_sq]
-  calc
-    _ ≤ K * gExt.inner (γ t) w w *
-        gExt.inner (γ t) (Variation.curveVelocity γ t) (Variation.curveVelocity γ t) :=
-      hcurv (γ t) hfence w (Variation.curveVelocity γ t)
-    _ = (K * ‖z‖ ^ 2) * gExt.inner (γ t) w w := by rw [hspeed]; ring
-
-theorem strictConvexOn_half_norm_sq_of_pullback_extension
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (gExt : SmoothRiemannianMetric 𝓘(ℝ, E) E)
-    (hcomplete : RiemannianMetricComplete gExt) {B K : ℝ}
-    (hdom : MapsTo (normalFrame g p) (Metric.closedBall (0 : E) B) (expDomain g p))
-    (hmetric : ∀ z : E, ‖z‖ ≤ B → ∀ v w : E,
-      gExt.inner z v w = g.inner (framedExpMap g p z)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z v)
-        (mfderiv 𝓘(ℝ, E) I (framedExpMap g p) z w))
-    (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
-      gExt.inner z
-        ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
-        K * gExt.inner z v v * gExt.inner z w w)
-    {γ : ℝ → E} (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ) {D : Set ℝ}
-    (hgeo : IsGeodesicOn gExt γ (interior D)) (hD : Convex ℝ D)
-    (hfence : ∀ t ∈ interior D, ‖γ t‖ < B)
-    (hsmall : ∀ t ∈ interior D, K * ‖γ t‖ ^ 2 < (Real.pi / 2) ^ 2)
-    (hvel : ∀ t ∈ interior D, (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t (1 : ℝ) : E) ≠ 0) :
-    StrictConvexOn ℝ D ((fun y : E => (1 / 2 : ℝ) * ‖y‖ ^ 2) ∘ γ) := by
-  have hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞
-      (fun y : E => (1 / 2 : ℝ) * ‖y‖ ^ 2) :=
-    (contDiff_const.mul (contDiff_norm_sq ℝ)).contMDiff
-  exact strictConvex_geo_on gExt isOpen_univ hf.contMDiffOn hγ hgeo hD
-    (hf.continuous.comp hγ.continuous).continuousOn (fun _ _ => mem_univ _)
-    (fun t ht => hess_half_norm_sq_pos_of_pullback_extension
-      g p gExt hcomplete hdom hmetric hcurv (hfence t ht) (hsmall t ht) _ (hvel t ht))
 
 end Hessian
 
@@ -206,7 +59,7 @@ private theorem extension_norm_sub_le_of_speed
     let w : E := deriv γ u
     change inner ℝ (γ u) w ≤ ‖γ u‖ * Real.sqrt (gExt.inner (γ u) w w)
     rw [hmetric (γ u) (hfence u hu).le w w]
-    exact (le_abs_self _).trans (framedExpMap_radial_lower_bound g p w
+    exact (le_abs_self _).trans (GaussLemma.framedExpMap_radial_lower_bound g p w
       (hdom (by simpa only [Metric.mem_closedBall, dist_zero_right] using (hfence u hu).le)))
   exact hrad.trans (mul_le_mul_of_nonneg_left (hspeed u hu) (norm_nonneg _))
 
@@ -235,8 +88,8 @@ private theorem extension_launch_fenced
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   MapsTo (intrinsicGeodesic gExt hExt x v) (Icc (0 : ℝ) 1) (Metric.ball (0 : E) B) := by
   dsimp only
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
@@ -251,8 +104,8 @@ private theorem extension_launch_fenced
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   let γ := intrinsicGeodesic gExt hExt x v
   have hγ : ContDiffOn ℝ 1 γ (Icc (0 : ℝ) 1) :=
     ((contMDiff_iff_contDiff.mp
@@ -296,8 +149,8 @@ private theorem extension_launch_norm_bound
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   let γ := intrinsicGeodesic gExt hExt x v
   (∀ s ∈ Icc (0 : ℝ) 1, ‖γ s‖ < B) →
   ∀ t ∈ Icc (0 : ℝ) 1,
@@ -316,8 +169,8 @@ private theorem extension_launch_norm_bound
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   let γ := intrinsicGeodesic gExt hExt x v
   intro hfence t ht
   have hγ : ContDiff ℝ 1 γ :=
@@ -376,7 +229,7 @@ theorem norm_intrinsicGeodesic_le_of_pullback_extension
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (hbudget : a + L < B)
     (hsmall : K * (a + L / 2) ^ 2 < (Real.pi / 2) ^ 2)
@@ -395,8 +248,8 @@ theorem norm_intrinsicGeodesic_le_of_pullback_extension
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   intrinsicGeodesic gExt hExt x v 1 = y →
   ∀ t ∈ Icc (0 : ℝ) 1, ‖intrinsicGeodesic gExt hExt x v t‖ ≤ a := by
   dsimp only
@@ -412,8 +265,8 @@ theorem norm_intrinsicGeodesic_le_of_pullback_extension
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   let γ := intrinsicGeodesic gExt hExt x v
   intro hend t ht
   have hγ0 : γ 0 = x := intrinsicGeodesic_zero gExt hExt x v
@@ -443,7 +296,7 @@ theorem norm_intrinsicGeodesic_le_of_pullback_extension
     nlinarith
   have hstrict : StrictConvexOn ℝ (Icc (0 : ℝ) 1)
       ((fun z : E => (1 / 2 : ℝ) * ‖z‖ ^ 2) ∘ γ) :=
-    strictConvexOn_half_norm_sq_of_pullback_extension g p gExt hcomplete hdom hmetric hcurv
+    Comparison.Hessian.strictConvexOn_half_norm_sq_of_curvature_le g p gExt hcomplete hdom hmetric hcurv
       (intrinsicGeodesic_contMDiff gExt hExt x v)
       (by simpa only [interior_Icc] using
         (intrinsicGeodesic_isGeodesic gExt hExt x v).isGeodesicOn (Ioo (0 : ℝ) 1))
@@ -485,7 +338,7 @@ private theorem extension_launch_derivative_injective
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (x u : E) (hsmall : K * gExt.inner x u u < (Real.pi / 2) ^ 2) :
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
@@ -500,8 +353,8 @@ private theorem extension_launch_derivative_injective
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   (∀ t ∈ Icc (0 : ℝ) 1, ‖intrinsicGeodesic gExt hExt x u t‖ < B) →
   Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E)
     (fun b : E => expMap gExt x (show TangentSpace 𝓘(ℝ, E) x from b)) u) := by
@@ -518,25 +371,25 @@ private theorem extension_launch_derivative_injective
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   intro hfence
   let γ := intrinsicGeodesic gExt hExt x u
-  have hradial : VolumeComparison.radialCurve gExt x u = γ :=
-    radialCurve_eq_intrinsicGeodesic gExt hExt x u
+  have hradial : Exponential.radialCurve gExt x u = γ :=
+    Intrinsic.radialCurve_eq_intrinsicGeodesic gExt hExt x u
   have hxdom : (show TangentSpace 𝓘(ℝ, E) x from u) ∈ expDomain gExt x := by
-    rw [expDomain_eq_univ_of_completeSpace gExt hExt x]
+    rw [Intrinsic.expDomain_eq_univ_of_completeSpace gExt hExt x]
     exact mem_univ _
-  have hinj := injective_mfderiv_expMap_of_curvature_upper_bound gExt x u hxdom hsmall (by
+  have hinj := ConjugatePoint.injective_mfderiv_expMap_of_curvature_upper_bound gExt x u hxdom hsmall (by
     rw [hradial]
     intro t ht v
-    have hspeed : gExt.inner (γ t) (Variation.curveVelocity γ t)
-        (Variation.curveVelocity γ t) = gExt.inner x u u := by
-      simpa only [γ, Variation.curveVelocity] using! intrinsicGeodesic_speedSq_eq gExt hExt x u t
+    have hspeed : gExt.inner (γ t) (Connection.ParallelTransport.curveVelocity γ t)
+        (Connection.ParallelTransport.curveVelocity γ t) = gExt.inner x u u := by
+      simpa only [γ, Connection.ParallelTransport.curveVelocity] using! intrinsicGeodesic_speedSq_eq gExt hExt x u t
     calc
       _ ≤ K * gExt.inner (γ t) v v *
-          gExt.inner (γ t) (Variation.curveVelocity γ t) (Variation.curveVelocity γ t) :=
-        hcurv (γ t) (hfence t (Ioo_subset_Icc_self ht)) v (Variation.curveVelocity γ t)
+          gExt.inner (γ t) (Connection.ParallelTransport.curveVelocity γ t) (Connection.ParallelTransport.curveVelocity γ t) :=
+        hcurv (γ t) (hfence t (Ioo_subset_Icc_self ht)) v (Connection.ParallelTransport.curveVelocity γ t)
       _ = (K * gExt.inner x u u) * gExt.inner (γ t) v v := by rw [hspeed]; ring)
   exact hinj
 
@@ -546,7 +399,7 @@ private theorem extension_launch_not_conj
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (x u : E) (hsmall : K * gExt.inner x u u < (Real.pi / 2) ^ 2) :
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
@@ -561,10 +414,10 @@ private theorem extension_launch_not_conj
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   (∀ t ∈ Icc (0 : ℝ) 1, ‖intrinsicGeodesic gExt hExt x u t‖ < B) →
-  ¬ IsConjVec gExt hExt x u := by
+  ¬ ConjugatePoint.IsConjVec gExt hExt x u := by
   dsimp only
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
     ⟨gExt.toRiemannianMetric⟩
@@ -578,15 +431,15 @@ private theorem extension_launch_not_conj
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   intro hfence
   have hinj := extension_launch_derivative_injective gExt hcomplete hcurv x u hsmall hfence
   have heq : (fun b : E => expMapIntrinsic gExt hExt x
       ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm b)) =
       (fun b : E => expMap gExt x (show TangentSpace 𝓘(ℝ, E) x from b)) := by
     funext b
-    rw [tangentSpaceModelContinuousLinearEquiv_symm_apply, expMap_eq_expMapIntrinsic gExt hExt x]
+    rw [tangentSpaceModelContinuousLinearEquiv_symm_apply, Intrinsic.expMap_eq_expMapIntrinsic gExt hExt x]
   have hinj' : Function.Injective
       (fderiv ℝ (fun b : E => expMap gExt x (show TangentSpace 𝓘(ℝ, E) x from b)) u) := by
     simpa only [mfderiv_eq_fderiv] using! hinj
@@ -615,7 +468,7 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (hbudget : a + L < B) (h2aL : 2 * a < L)
     (hsmall : K * L ^ 2 < (Real.pi / 2) ^ 2) :
@@ -631,8 +484,8 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   ∀ x y u v : E, ‖x‖ ≤ a → ‖y‖ ≤ a →
     Real.sqrt (gExt.inner x u u) < L → Real.sqrt (gExt.inner x v v) < L →
     intrinsicGeodesic gExt hExt x u 1 = y →
@@ -650,8 +503,8 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   intro x y u v hx hy huL hvL huEnd hvEnd
   have ha : 0 ≤ a := (norm_nonneg x).trans hx
   have hLpos : 0 < L := (Real.sqrt_nonneg _).trans_lt huL
@@ -669,9 +522,9 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
       hbudget (hsmaller (sq_nonneg _) ((sq_le_sq₀ (by positivity) hLpos.le).mpr (by linarith)))
       hx₀ hy₀ q hq hend
   have hnot : ∀ x₀ q : E, ‖x₀‖ ≤ a → Real.sqrt (gExt.inner x₀ q q) ≤ L →
-      ¬ IsConjVec gExt hExt x₀ q := by
+      ¬ ConjugatePoint.IsConjVec gExt hExt x₀ q := by
     intro x₀ q hx₀ hq
-    have hqnn := metric_inner_self_nonneg gExt x₀ q
+    have hqnn := DifferentialGeometry.metric_inner_self_nonneg gExt x₀ q
     have hqSq : gExt.inner x₀ q q ≤ L ^ 2 := by
       nlinarith [Real.sq_sqrt hqnn, Real.sqrt_nonneg (gExt.inner x₀ q q)]
     apply extension_launch_not_conj gExt hcomplete hcurv x₀ q (hsmaller hqnn hqSq)
@@ -679,12 +532,12 @@ theorem intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
     simpa only [MapsTo, Metric.mem_ball, dist_zero_right] using! hf
   by_contra huv
   obtain ⟨x₁, u₁, _, hu₁, _, T, hT, hperiod, hstay⟩ :=
-    exists_periodic_geodesic_of_expMapIntrinsic_eq gExt hcomplete hcore hnot x y u v
+    Geodesic.exists_periodic_geodesic_of_two_short_geodesics gExt hcomplete hcore hnot x y u v
       hx hy huL hvL huEnd hvEnd huv
   let γ := intrinsicGeodesic gExt hExt x₁ u₁
   have hstrict : StrictConvexOn ℝ (Icc (0 : ℝ) (2 * T))
       ((fun z : E => (1 / 2 : ℝ) * ‖z‖ ^ 2) ∘ γ) :=
-    strictConvexOn_half_norm_sq_of_pullback_extension g p gExt hcomplete hdom hmetric hcurv
+    Comparison.Hessian.strictConvexOn_half_norm_sq_of_curvature_le g p gExt hcomplete hdom hmetric hcurv
       (intrinsicGeodesic_contMDiff gExt hExt x₁ u₁)
       (by simpa only [interior_Icc] using
         (intrinsicGeodesic_isGeodesic gExt hExt x₁ u₁).isGeodesicOn (Ioo (0 : ℝ) (2 * T)))
@@ -731,7 +584,7 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
     (hcurv : ∀ z : E, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       gExt.inner z
         ((DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita gExt) z) v w w) v ≤
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection gExt) z) v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w)
     (hbudget : a + L < B) (h2aL : 2 * a < L)
     (hsmall : K * L ^ 2 < (Real.pi / 2) ^ 2)
@@ -748,52 +601,36 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
     (isLocalDiffeomorph_restrict_open U hloc)
-  let u := minimizingVec gExt hExt (pt : E) (q : E)
-  ∃ β : ExponentialInverseBranch gExt hExt (pt : E),
+  let u := Comparison.Convexity.minimizingVec gExt hExt (pt : E) (q : E)
+  ∃ β : Inverse.Branch.ExponentialInverseBranch gExt hExt (pt : E),
     (u : E) ∈ β.hom.source ∧
-    (fun z : U => branchEnergy gExt β (z : E)) =ᶠ[𝓝 q]
+    (fun z : U => Inverse.branchEnergy gExt β (z : E)) =ᶠ[𝓝 q]
       (fun z : U => (1 / 2 : ℝ) * (riemannianEDistOf gPull pt z).toReal ^ 2) := by
-  dsimp only
-  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let (x : E) : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) x) := inferInstance
-  let (x : E) : NormedSpace ℝ (TangentSpace 𝓘(ℝ, E) x) := inferInstance
-  let : ∀ x : E, ENormSMulClass ℝ (TangentSpace 𝓘(ℝ, E) x) :=
-    fun _ => inferInstance
-  let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro x v w; rfl⟩
-  let : EMetricSpace E := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) E
-  let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
-  let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
-    (isLocalDiffeomorph_restrict_open U hloc)
-  let u := minimizingVec gExt hExt (pt : E) (q : E)
+  intro instRiemannianBundle instTangentNorm instTangentSpace instTangentSMul
+    instContinuousBundle instEMetric instRiemannianManifold instUniform instComplete hExt gPull u
   have ha : 0 ≤ a := (norm_nonneg (pt : E)).trans hpt
-  have hLpos : 0 < L := by linarith
-  have haB : a < B := by linarith
+  have hLpos : 0 < L := (mul_nonneg zero_le_two ha).trans_lt h2aL
+  have haB : a < B := (le_add_of_nonneg_right hLpos.le).trans_lt hbudget
   have hdist : riemannianEDistOf gExt (pt : E) (q : E) ≤ ENNReal.ofReal (2 * a) :=
     (riemannianEDistOf_le_norm_add_norm_of_pullback_extension
       g p gExt hdom hmetric (hpt.trans haB.le) (hq.trans haB.le)).trans
-        (ENNReal.ofReal_le_ofReal (by linarith))
+        (ENNReal.ofReal_le_ofReal (by simpa only [two_mul] using add_le_add hpt hq))
   have hdistReal : (riemannianEDistOf gExt (pt : E) (q : E)).toReal ≤ 2 * a :=
     ENNReal.toReal_le_of_le_ofReal (by positivity) hdist
   have huLen : Real.sqrt (gExt.inner (pt : E) u u) =
       (riemannianEDistOf gExt (pt : E) (q : E)).toReal :=
-    minimizingVec_len gExt hExt (pt : E) (q : E)
-  have huL : Real.sqrt (gExt.inner (pt : E) u u) < L := by
-    rw [huLen]
-    exact hdistReal.trans_lt h2aL
-  have hnot : ¬ IsConjVec gExt hExt (pt : E) (u : E) := by
-    have hunn := metric_inner_self_nonneg gExt (pt : E) u
-    have huSq : gExt.inner (pt : E) u u ≤ L ^ 2 := by
-      nlinarith [Real.sq_sqrt hunn, Real.sqrt_nonneg (gExt.inner (pt : E) u u)]
+    Comparison.Convexity.minimizingVec_len gExt hExt (pt : E) (q : E)
+  have huL : Real.sqrt (gExt.inner (pt : E) u u) < L :=
+    huLen.trans_lt (hdistReal.trans_lt h2aL)
+  have hnot : ¬ ConjugatePoint.IsConjVec gExt hExt (pt : E) (u : E) := by
+    have hunn := DifferentialGeometry.metric_inner_self_nonneg gExt (pt : E) u
+    have huSq : gExt.inner (pt : E) u u ≤ L ^ 2 :=
+      (Real.sq_sqrt hunn).symm.trans_le
+        ((sq_le_sq₀ (Real.sqrt_nonneg _) hLpos.le).mpr huL.le)
     have hsmallu : K * gExt.inner (pt : E) u u < (Real.pi / 2) ^ 2 := by
       by_cases hK : 0 ≤ K
       · exact (mul_le_mul_of_nonneg_left huSq hK).trans_lt hsmall
@@ -801,35 +638,35 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
           (sq_pos_of_pos (div_pos Real.pi_pos (by norm_num)))
     apply extension_launch_not_conj gExt hcomplete hcurv (pt : E) (u : E) hsmallu
     have hfence := extension_launch_fenced g p gExt hcomplete hdom hmetric (pt : E) u
-      (by linarith : ‖(pt : E)‖ + Real.sqrt (gExt.inner (pt : E) u u) < B)
+      ((add_le_add hpt huL.le).trans_lt hbudget)
     simpa only [MapsTo, Metric.mem_ball, dist_zero_right] using! hfence
-  have hbranch : ∃ β : ExponentialInverseBranch gExt hExt (pt : E), (u : E) ∈ β.hom.source := by
+  have hbranch : ∃ β : Inverse.Branch.ExponentialInverseBranch gExt hExt (pt : E), (u : E) ∈ β.hom.source := by
     with_unfolding_all
-      exact branch_of_not_conj gExt hExt (p := (pt : E)) (u := (u : E)) hnot
+      exact Inverse.branch_of_not_conj gExt hExt (p := (pt : E)) (u := (u : E)) hnot
   obtain ⟨β, huβ⟩ := hbranch
   have huniq : ∀ v : TangentSpace 𝓘(ℝ, E) (pt : E),
       expMapIntrinsic gExt hExt (pt : E) v = (q : E) →
       Real.sqrt (gExt.inner (pt : E) v v) =
         (riemannianEDist 𝓘(ℝ, E) (pt : E) (q : E)).toReal → v = u := by
     intro v hv hlen
-    have hvL : Real.sqrt (gExt.inner (pt : E) v v) < L := by
-      rw [hlen]
-      exact hdistReal.trans_lt h2aL
+    have hvL : Real.sqrt (gExt.inner (pt : E) v v) < L :=
+      hlen.trans_lt (hdistReal.trans_lt h2aL)
     exact intrinsicGeodesic_initial_velocity_eq_of_pullback_extension
       g p gExt hcomplete hdom hmetric hcurv hbudget h2aL hsmall
       (pt : E) (q : E) (v : E) (u : E) hpt hq hvL huL hv
-      (minimizingVec_exp gExt hExt (pt : E) (q : E))
-  have hmem : ∀ᶠ z in 𝓝 (q : E), (minimizingVec gExt hExt (pt : E) z : E) ∈ β.hom.source :=
+      (Comparison.Convexity.minimizingVec_exp gExt hExt (pt : E) (q : E))
+  have hmem : ∀ᶠ z in 𝓝 (q : E), (Comparison.Convexity.minimizingVec gExt hExt (pt : E) z : E) ∈ β.hom.source :=
     tendsto_minimizingVec_of_unique gExt hExt huniq (β.hom.open_source.mem_nhds huβ)
   have hgerm := Exponential.branchEnergy_min_germ gExt hExt β hmem
-  have hgermSub : (fun z : U => branchEnergy gExt β (z : E)) =ᶠ[𝓝 q]
+  have hgermSub : (fun z : U => Inverse.branchEnergy gExt β (z : E)) =ᶠ[𝓝 q]
       (fun z : U => (1 / 2 : ℝ) * (riemannianEDistOf gExt (pt : E) (z : E)).toReal ^ 2) := by
     exact hgerm.comp_tendsto (continuous_subtype_val.tendsto q)
   have hbudget0 : ENNReal.ofReal ‖(pt : E)‖ + riemannianEDistOf gExt (pt : E) (q : E) <
       ENNReal.ofReal B := by
     apply (add_le_add (ENNReal.ofReal_le_ofReal hpt) hdist).trans_lt
     rw [← ENNReal.ofReal_add ha (by positivity)]
-    exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
+    exact (ENNReal.ofReal_lt_ofReal_iff ((add_nonneg ha hLpos.le).trans_lt hbudget)).mpr
+      ((add_lt_add_of_le_of_lt (le_refl a) h2aL).trans hbudget)
   have hed : Continuous (fun z : E => riemannianEDistOf gExt (pt : E) z) := by
     exact (continuous_riemannianEDist_to (I := 𝓘(ℝ, E)) (pt : E)).congr
       (fun _ => Manifold.riemannianEDist_comm)
@@ -841,10 +678,12 @@ theorem exists_branchEnergy_riemannianEDistOf_germ_of_pullback_extension
         ENNReal.ofReal B := hc.continuousAt (Iio_mem_nhds hbudget0)
   refine ⟨β, huβ, ?_⟩
   filter_upwards [hgermSub, hnear] with z hz hbudgetz
-  rw [riemannianEDistOf_eq_of_pullback_extension g p U hloc gExt hball hdom
-    (fun z hz => hmetric z hz) pt z hbudgetz]
-  exact hz
+  have hdistEq : riemannianEDistOf gPull pt z =
+      riemannianEDistOf gExt (pt : E) (z : E) :=
+    riemannianEDistOf_eq_of_pullback_extension g p U hloc gExt hball hdom
+      (fun z hz => hmetric z hz) pt z hbudgetz
+  exact hz.trans (congrArg (fun d : ℝ≥0∞ => (1 / 2 : ℝ) * d.toReal ^ 2) hdistEq.symm)
 
 end Germ
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

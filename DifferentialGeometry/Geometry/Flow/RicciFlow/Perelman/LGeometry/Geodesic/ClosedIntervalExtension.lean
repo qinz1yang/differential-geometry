@@ -1,18 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.TailVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
-import DifferentialGeometry.Analysis.ODE.Regularity.FirstOrderSmoothness
+module
+
+public import DifferentialGeometry.Analysis.ODE.Regularity.FirstOrderSmoothness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.TailVariation
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped ContDiff Manifold _root_.Topology
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -22,14 +24,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem IsLRegularizedGeodesicOn.contMDiffOn
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)} (hS : IsSolutionOn (I := I) S D)
     {T : ℝ} {alpha : ℝ → M} {J : Set ℝ}
-    (halpha : IsLRegularizedGeodesicOn S T alpha J) (hJ : IsOpen J) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha J) (hJ : IsOpen J) :
     ContMDiffOn 𝓘(ℝ, ℝ) I ∞ alpha J := by
   have hcont : ContinuousOn alpha J := fun r hr =>
     (halpha r hr).2.1.continuousAt.continuousWithinAt
@@ -40,7 +42,7 @@ theorem IsLRegularizedGeodesicOn.contMDiffOn
   have hrU : r ∈ U := ⟨hr, mem_chart_source H (alpha r)⟩
   let z : ℝ → E × E := fun t =>
     (chartCurve (I := I) x alpha t,
-      chartRepAtBase (I := I) x alpha (fun s => lVelocity (I := I) alpha s) t)
+      chartRepAtBase (I := I) x alpha (fun s => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) t)
   have hz : ∀ t ∈ U, HasDerivAt z (lPhaseField S T x t (z t)) t := by
     intro t ht
     have htgeo := halpha t ht.1
@@ -53,7 +55,7 @@ theorem IsLRegularizedGeodesicOn.contMDiffOn
     apply mem_interior_iff_mem_nhds.mpr
     apply extChartAt_target_mem_nhds'
     apply (extChartAt I x).map_source
-    rw [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source]
     exact ht.2
   have hsmooth := DifferentialGeometry.Analysis.ODE.contDiffOn_infty_of_hasDerivAt hU hv hz
   have hchart : ContDiffAt ℝ ∞ (chartCurve (I := I) (alpha r) alpha) r :=
@@ -62,16 +64,16 @@ theorem IsLRegularizedGeodesicOn.contMDiffOn
   apply contMDiffAt_iff_target.mpr
   exact ⟨(halpha r hr).2.1.continuousAt, hchart.contMDiffAt⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_global_lRegularizedGeodesic_smooth_extension_on_Icc
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) {alpha : ℝ → M} {c b : ℝ} (hc : 0 < c) (hcb : c < b)
-    (halpha : IsLRegularizedGeodesicOn S T alpha (Ioc 0 b)) :
+    (halpha : IsLRegularizedGeodesicOn S D T alpha (Ioc 0 b)) :
     ∃ gamma : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma ∧
-      IsLRegularizedGeodesicOn S T gamma (Icc c b) ∧ EqOn gamma alpha (Icc c b) ∧
+      IsLRegularizedGeodesicOn S D T gamma (Icc c b) ∧ EqOn gamma alpha (Icc c b) ∧
       (∀ r ∈ Ico c b, gamma =ᶠ[𝓝 r] alpha) ∧
-      lVelocity (I := I) gamma b = lVelocity (I := I) alpha b := by
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b := by
   classical
   obtain ⟨a, ha, V, hV, hsub, eta, heta, hegeo, heq, hvel⟩ :=
     exists_lRegularizedGeodesic_smooth_tail S hS T (hc.trans hcb) halpha
@@ -121,10 +123,10 @@ theorem exists_global_lRegularizedGeodesic_smooth_extension_on_Icc
         · exact hr.1
       exact (heta.contMDiffAt (hV.mem_nhds hrV)).congr_of_eventuallyEq
         (hlocalEta hdr)
-  have hbetaGeo : IsLRegularizedGeodesicOn S T beta (Icc c b) := by
+  have hbetaGeo : IsLRegularizedGeodesicOn S D T beta (Icc c b) := by
     intro r hr
     by_cases hrd : r < d
-    · have hsingle : IsLRegularizedGeodesicOn S T alpha {r} := by
+    · have hsingle : IsLRegularizedGeodesicOn S D T alpha {r} := by
         intro s hs
         have hsr : s = r := hs
         subst s
@@ -134,7 +136,7 @@ theorem exists_global_lRegularizedGeodesic_smooth_extension_on_Icc
         subst s
         exact hlocalAlpha hrd)) r rfl
     · have hdr := le_of_not_gt hrd
-      have hsingle : IsLRegularizedGeodesicOn S T eta {r} := by
+      have hsingle : IsLRegularizedGeodesicOn S D T eta {r} := by
         intro s hs
         have hsr : s = r := hs
         subst s
@@ -171,10 +173,10 @@ theorem exists_global_lRegularizedGeodesic_smooth_extension_on_Icc
       exact (hlocalEta hdr).trans
         (heq.eventuallyEq_of_mem (Icc_mem_nhds (had.trans_le hdr) hr.2))
   · have hlocalb := (hlocal b ⟨hcb.le, le_rfl⟩).trans (hlocalEta hdb.le)
-    unfold lVelocity at hvel ⊢
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity at hvel ⊢
     rw [hlocalb.mfderiv_eq]
     exact hvel
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

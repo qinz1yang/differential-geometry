@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
-import DifferentialGeometry.Topology.Ends.CylindricalCoreHomotopy
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
+public import DifferentialGeometry.Topology.Ends.CylindricalCoreHomotopy
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
 
 variable {n : ℕ} {hn : 1 ≤ n} {Γ : Subgroup (PO n 1)} {r : ℝ}
   (D : FiniteCuspTruncation hn Γ r) (hΓ : IsDiscrete (SetLike.coe Γ))
 
 local notation "πΓ" => Quotient.mk
-  (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMap.subAction hn Γ))
+  (@MulAction.orbitRel Γ (HUpper n) _ (EquivariantMaps.subAction hn Γ))
 local notation "QΓ" => @MulAction.orbitRel.Quotient Γ (HUpper n) _
-  (EquivariantMap.subAction hn Γ)
+  (EquivariantMaps.subAction hn Γ)
 
 theorem exists_deformation_retraction_cylindricalCore
     (R : D.centers → ℝ) (hR : ∀ ξ, 0 ≤ R ξ) :
@@ -46,4 +50,4 @@ theorem exists_homotopyEquiv_quotient_truncatedSet :
   rw [← D.cylindricalCore_zero hΓ]
   exact D.exists_homotopyEquiv_cylindricalCore hΓ (fun _ ↦ 0) (fun _ ↦ le_rfl)
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
+
+public section
 
 noncomputable section
 
 open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -14,17 +18,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 theorem branchEnergy_pos_of_ne
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) {q : M} (hq : q ∈ B.dom) (hne : q ≠ p) :
-    0 < branchEnergy g B q := by
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Inverse.Branch.ExponentialInverseBranch g hEnorm p) {q : M} (hq : q ∈ B.dom) (hne : q ≠ p) :
+    0 < Inverse.branchEnergy g B q := by
   change 0 < (1 / 2 : ℝ) * g.inner p
     ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (B.inv q))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (B.inv q))
@@ -35,11 +39,11 @@ theorem branchEnergy_pos_of_ne
   exact hne he.symm
 
 theorem exists_pos_le_branchEnergy_of_isCompact
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
-    (B : ExponentialInverseBranch g hEnorm p) {K : Set M} (hK : IsCompact K)
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {p : M}
+    (B : Inverse.Branch.ExponentialInverseBranch g hEnorm p) {K : Set M} (hK : IsCompact K)
     (hKB : K ⊆ B.dom) (hp : p ∉ K) :
-    ∃ c : ℝ, 0 < c ∧ ∀ q ∈ K, c ≤ branchEnergy g B q := by
-  apply hK.exists_forall_le' ((contMDiffOn_branchEnergy B).continuousOn.mono hKB)
+    ∃ c : ℝ, 0 < c ∧ ∀ q ∈ K, c ≤ Inverse.branchEnergy g B q := by
+  apply hK.exists_forall_le' ((Comparison.Volume.contMDiffOn_branchEnergy B).continuousOn.mono hKB)
   intro q hq
   apply branchEnergy_pos_of_ne B (hKB hq)
   intro hqp
@@ -67,15 +71,15 @@ private theorem contMDiff_tangentEnergy (g : SmoothRiemannianMetric I M) :
       (fun v : TangentBundle I M => g.inner v.proj v.snd v.snd) := by
     intro v
     have h := hi v
-    rw [Bundle.contMDiffAt_totalSpace] at h
+    rw [Bundle.contMDiffAt_totalSpace_iff] at h
     exact h.2
   exact contMDiff_const.mul hs
 
-theorem DiagonalInverseBranch.contMDiffOn_branchEnergy_fixed
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+theorem DiagonalExponential.DiagonalInverseBranch.contMDiffOn_branchEnergy_fixed
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) :
     ContMDiffOn (I.prod I) 𝓘(ℝ, ℝ) ∞
-      (fun z : M × M => branchEnergy g (B.fixed z.1) z.2) B.dom := by
+      (fun z : M × M => Inverse.branchEnergy g (B.fixed z.1) z.2) B.dom := by
   have he := (contMDiff_tangentEnergy g).comp_contMDiffOn B.inv_contMDiffOn
   apply he.congr
   intro z hz
@@ -86,13 +90,13 @@ theorem DiagonalInverseBranch.contMDiffOn_branchEnergy_fixed
   rw [B.proj_eq hz]
   rfl
 
-theorem DiagonalInverseBranch.exists_pos_le_branchEnergy_fixed_of_isCompact
-    {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {c : M}
+theorem DiagonalExponential.DiagonalInverseBranch.exists_pos_le_branchEnergy_fixed_of_isCompact
+    {g : SmoothRiemannianMetric I M} {hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g} {c : M}
     (B : DiagonalInverseBranch g hEnorm c) {K : Set (M × M)} (hK : IsCompact K)
     (hKB : K ⊆ B.dom) (hne : ∀ z ∈ K, z.1 ≠ z.2) :
-    ∃ b : ℝ, 0 < b ∧ ∀ z ∈ K, b ≤ branchEnergy g (B.fixed z.1) z.2 := by
+    ∃ b : ℝ, 0 < b ∧ ∀ z ∈ K, b ≤ Inverse.branchEnergy g (B.fixed z.1) z.2 := by
   apply hK.exists_forall_le' (B.contMDiffOn_branchEnergy_fixed.continuousOn.mono hKB)
   intro z hz
   exact branchEnergy_pos_of_ne (B.fixed z.1) (hKB hz) (hne z hz).symm
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

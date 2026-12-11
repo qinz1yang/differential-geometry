@@ -1,7 +1,22 @@
-import DifferentialGeometry.Topology.Homology.Reduced
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
+public import DifferentialGeometry.Topology.Homology.Reduced
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Logic.Small.Basic
+import all Mathlib.Tactic.CategoryTheory.Reassoc
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 open scoped Simplicial
@@ -15,12 +30,12 @@ namespace DifferentialGeometry.Homology
 variable {k l : Type u} [Ring k] [Ring l] (φ : k →+* l)
   (A : ModuleCat.{u} l) (X : TopCat.{u})
 
-private instance restrictScalarsPreservesHomology :
+instance restrictScalarsPreservesHomology :
     (ModuleCat.restrictScalars φ).PreservesHomology where
   preservesKernels _ := inferInstance
   preservesCokernels _ := inferInstance
 
-private def singularChainRestrictScalarsXIso (n : ℕ) :
+def singularChainRestrictScalarsXIso (n : ℕ) :
     ((TopCat.toSSet.obj X).chainComplex ((ModuleCat.restrictScalars φ).obj A)).X n ≅
       (ModuleCat.restrictScalars φ).obj (((TopCat.toSSet.obj X).chainComplex A).X n) :=
   (PreservesCoproduct.iso (ModuleCat.restrictScalars φ)
@@ -54,7 +69,7 @@ private theorem singularAugmentation_restrictScalars :
   rw [ι_singularAugmentation, ι_singularChainRestrictScalarsXIso_hom_assoc,
     ← Functor.map_comp, ι_singularAugmentation, CategoryTheory.Functor.map_id]
 
-private def augmentedSingularChainRestrictScalarsXIso (n : ℕ) :
+def augmentedSingularChainRestrictScalarsXIso (n : ℕ) :
     (augmentedSingularChainComplex ((ModuleCat.restrictScalars φ).obj A) X).X n ≅
       (ModuleCat.restrictScalars φ).obj ((augmentedSingularChainComplex A X).X n) := by
   cases n with
@@ -96,8 +111,7 @@ theorem ι_augmentedSingularChainRestrictScalarsIso_hom_f_succ {n : ℕ}
 
 variable {X} {Y : TopCat.{u}}
 
-@[reassoc]
-theorem augmentedSingularChainRestrictScalarsIso_naturality (f : X ⟶ Y) :
+private theorem augmentedSingularChainRestrictScalarsIso_naturality_aux (f : X ⟶ Y) :
     augmentedSingularChainMap ((ModuleCat.restrictScalars φ).obj A) f ≫
         (augmentedSingularChainRestrictScalarsIso φ A Y).hom =
       (augmentedSingularChainRestrictScalarsIso φ A X).hom ≫
@@ -125,6 +139,15 @@ theorem augmentedSingularChainRestrictScalarsIso_naturality (f : X ⟶ Y) :
       ι_singularChainRestrictScalarsXIso_hom_assoc,
       ← Functor.map_comp, SSet.ι_chainComplexMap_f]
 
+@[reassoc]
+theorem augmentedSingularChainRestrictScalarsIso_naturality (f : X ⟶ Y) :
+    augmentedSingularChainMap ((ModuleCat.restrictScalars φ).obj A) f ≫
+        (augmentedSingularChainRestrictScalarsIso φ A Y).hom =
+      (augmentedSingularChainRestrictScalarsIso φ A X).hom ≫
+        ((ModuleCat.restrictScalars φ).mapHomologicalComplex (ComplexShape.down ℕ)).map
+          (augmentedSingularChainMap A f) :=
+  augmentedSingularChainRestrictScalarsIso_naturality_aux φ A f
+
 variable (X)
 
 def reducedSingularHomologyRestrictScalarsIso (n : ℕ) :
@@ -137,8 +160,7 @@ def reducedSingularHomologyRestrictScalarsIso (n : ℕ) :
 
 variable {X}
 
-@[reassoc]
-theorem reducedSingularHomologyRestrictScalarsIso_naturality (f : X ⟶ Y) (n : ℕ) :
+private theorem reducedSingularHomologyRestrictScalarsIso_naturality_aux (f : X ⟶ Y) (n : ℕ) :
     reducedSingularHomologyMap ((ModuleCat.restrictScalars φ).obj A) f n ≫
         (reducedSingularHomologyRestrictScalarsIso φ A Y n).hom =
       (reducedSingularHomologyRestrictScalarsIso φ A X n).hom ≫
@@ -156,5 +178,13 @@ theorem reducedSingularHomologyRestrictScalarsIso_naturality (f : X ⟶ Y) (n : 
     (augmentedSingularChainRestrictScalarsIso φ A X).hom (n + 1) ≫ f) hrestrict
   exact ((Category.assoc _ _ _).symm.trans hleft).trans
     ((Category.assoc _ _ _).trans (hright.trans (Category.assoc _ _ _).symm))
+
+@[reassoc]
+theorem reducedSingularHomologyRestrictScalarsIso_naturality (f : X ⟶ Y) (n : ℕ) :
+    reducedSingularHomologyMap ((ModuleCat.restrictScalars φ).obj A) f n ≫
+        (reducedSingularHomologyRestrictScalarsIso φ A Y n).hom =
+      (reducedSingularHomologyRestrictScalarsIso φ A X n).hom ≫
+        (ModuleCat.restrictScalars φ).map (reducedSingularHomologyMap A f n) :=
+  reducedSingularHomologyRestrictScalarsIso_naturality_aux φ A f n
 
 end DifferentialGeometry.Homology

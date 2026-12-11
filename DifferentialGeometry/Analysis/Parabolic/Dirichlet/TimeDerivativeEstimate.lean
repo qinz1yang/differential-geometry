@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorEstimate
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeDerivativeUniqueness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorEstimate
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
+
+public section
 
 noncomputable section
 
@@ -9,12 +12,9 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -26,17 +26,11 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private theorem lpNorm_coe_le_norm_of_measure_le
-    {P : Type*} [MeasurableSpace P] {μ ν : Measure P}
-    (hν : ν ≤ μ) (f : Lp ℝ 2 μ) : lpNorm f 2 ν ≤ ‖f‖ := by
-  rw [← toReal_eLpNorm, Lp.norm_def]
-  exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ hν)
-
 private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -63,7 +57,7 @@ private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
     (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω')
     (φ : C^∞⟮I_hs, M; ℝ⟯)
-    (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
+    (hφ : ∀ z ∈ Ω, Integration.Measure.Chart.chartDensity (I := I_hs) q α
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) *
         φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuclideanSpace ℝ (Fin n))).symm z)) = 1)
     (hXsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) ((I_hs).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞
@@ -74,13 +68,13 @@ private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
     (hcoer : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω,
       ∀ ξ : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) → ℝ,
       lam * ∑ i, (ξ i) ^ 2 ≤ ∑ i, ∑ j,
-        DifferentialGeometry.Analysis.Laplacian.MetricExtension.invGramOnEuclid (I := I_hs)
+        DifferentialGeometry.Analysis.Elliptic.invGramOnEuclid (I := I_hs)
           (G.metric t) α i j y * ξ i * ξ j)
     {t₀ t₁ : ℝ} (ht₀ : 0 < t₀) (ht₁ : t₁ < T)
     {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ₀ : IsOpen Ω₀) (hηone : ∀ z ∈ Ω₀, η z = 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+      (f₀ : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
       (u : timeL2 (H1ComplDirichlet q) T),
       IsWeakEvolutionSolution hG hT hreg X a Bx Bv
         (fun t ht => hX t ⟨ht.1, ht.2.le⟩) htrace f₀ u →
@@ -102,11 +96,11 @@ private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
     hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer ht₀ ht₁ hΩ₀ hηone
   let μ := (timeMeasure T).restrict (Icc t₀ t₁)
   let ν := μ.prod (volume.restrict Ω₀)
-  let ρ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
+  let ρ := fun (p : ℝ × EuStd) => Elliptic.densityOnEuclid (I := I_hs) (G.metric p.1) α p.2
   let A := fun i j (p : ℝ × EuStd) =>
-    MetricExtension.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
+    Elliptic.weightedInvGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2
   let B := fun i (p : ℝ × EuStd) =>
-    DifferentialGeometry.Integral.DivergenceTheorem.chartCoeffOnE (I := I_hs) α (X p.1) i
+    DifferentialGeometry.Geometry.Coordinates.Fields.Vector.chartCoeffOnE (I := I_hs) α (X p.1) i
       ((toEuclidean (E := EuN)).symm p.2)
   let τ := fun (p : ℝ × EuStd) => traceTimeDerivMetric (I := I_hs) G.metric p.1
     ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm p.2))
@@ -161,13 +155,17 @@ private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
     rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_mul hE, Real.sqrt_sq (norm_nonneg _)] at hs
   have hUnorm : lpNorm (UL u) 2 ν ≤ P * ‖f₀‖ := by
     calc
-      lpNorm (UL u) 2 ν ≤ ‖UL u‖ := lpNorm_coe_le_norm_of_measure_le hmeasure _
+      lpNorm (UL u) 2 ν ≤ ‖UL u‖ := by
+        rw [← toReal_eLpNorm, Lp.norm_def]
+        exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ hmeasure)
       _ ≤ ‖UL‖ * ‖u‖ := UL.le_opNorm u
       _ ≤ ‖UL‖ * (Real.sqrt E * ‖f₀‖) := mul_le_mul_of_nonneg_left huenergy (norm_nonneg _)
       _ = P * ‖f₀‖ := (mul_assoc _ _ _).symm
   have hVnorm (i) : lpNorm (VL i u) 2 ν ≤ Q i * ‖f₀‖ := by
     calc
-      lpNorm (VL i u) 2 ν ≤ ‖VL i u‖ := lpNorm_coe_le_norm_of_measure_le hmeasure _
+      lpNorm (VL i u) 2 ν ≤ ‖VL i u‖ := by
+        rw [← toReal_eLpNorm, Lp.norm_def]
+        exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ hmeasure)
       _ ≤ ‖VL i‖ * ‖u‖ := (VL i).le_opNorm u
       _ ≤ ‖VL i‖ * (Real.sqrt E * ‖f₀‖) := mul_le_mul_of_nonneg_left huenergy (norm_nonneg _)
       _ = Q i * ‖f₀‖ := (mul_assoc _ _ _).symm
@@ -184,22 +182,38 @@ private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
         (∑ i, ∑ j, lpNorm (fun p => (ρ p)⁻¹ * DA i j p) ∞ ν * (Q i * ‖f₀‖)) +
         (∑ i, lpNorm (fun p => (ρ p)⁻¹ * C i p) ∞ ν * (Q i * ‖f₀‖)) +
         lpNorm (fun p => (ρ p)⁻¹ * (C₀ p - fderiv ℝ ρ p (1, 0))) ∞ ν * (P * ‖f₀‖) := by
-      gcongr
-      · exact lpNorm_nonneg
-      · exact hHnorm _ _
-      · exact lpNorm_nonneg
-      · exact hVnorm _
-      · exact lpNorm_nonneg
-      · exact hVnorm _
-      · exact lpNorm_nonneg
+      exact add_le_add
+        (add_le_add
+          (add_le_add
+            (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+              mul_le_mul_of_nonneg_left (hHnorm i j) lpNorm_nonneg)
+            (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+              mul_le_mul_of_nonneg_left (hVnorm i) lpNorm_nonneg))
+          (Finset.sum_le_sum fun i _ =>
+            mul_le_mul_of_nonneg_left (hVnorm i) lpNorm_nonneg))
+        (mul_le_mul_of_nonneg_left hUnorm lpNorm_nonneg)
     _ = K * ‖f₀‖ := by
-      simp only [K, add_mul, ← mul_assoc, Finset.sum_mul]
+      have hfactor {ι : Type} [Fintype ι]
+          (a b : ι → ι → ℝ) (c : ι → ℝ) (d s p r : ℝ) (q : ι → ℝ) :
+          (∑ i, ∑ j, a i j * (s * r)) +
+            (∑ i, ∑ j, b i j * (q i * r)) +
+            (∑ i, c i * (q i * r)) + d * (p * r) =
+          ((∑ i, ∑ j, a i j * s) +
+            (∑ i, ∑ j, b i j * q i) +
+            (∑ i, c i * q i) + d * p) * r := by
+        simp only [add_mul, ← mul_assoc, Finset.sum_mul]
+      exact hfactor
+        (fun i j => lpNorm (fun p => (ρ p)⁻¹ * A i j p) ∞ ν)
+        (fun i j => lpNorm (fun p => (ρ p)⁻¹ * DA i j p) ∞ ν)
+        (fun i => lpNorm (fun p => (ρ p)⁻¹ * C i p) ∞ ν)
+        (lpNorm (fun p => (ρ p)⁻¹ * (C₀ p - fderiv ℝ ρ p (1, 0))) ∞ ν)
+        Hc P ‖f₀‖ Q
 
 theorem exists_uniform_lp_weak_time_deriv_norm_le_initial
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -225,7 +239,7 @@ theorem exists_uniform_lp_weak_time_deriv_norm_le_initial
     {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+      (f₀ : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
       (u : timeL2 (H1ComplDirichlet q) T),
       IsWeakEvolutionSolution hG hT hreg X a Bx Bv
         (fun t ht => hX t ⟨ht.1, ht.2.le⟩) htrace f₀ u →
@@ -257,12 +271,12 @@ theorem exists_uniform_lp_weak_time_deriv_norm_le_initial
     DifferentialGeometry.Analysis.Sobolev.Chart.exists_smoothMap_mul_chartDensity_eq_one
       q α hU (Subset.rfl : U ⊆ U) hΩc hΩs
   obtain ⟨lam, hlam, hcoer⟩ :=
-    DifferentialGeometry.Analysis.Laplacian.MetricExtension.exists_uniform_inv_gram_quadratic_lower_bound
+    DifferentialGeometry.Analysis.Parabolic.Dirichlet.exists_uniform_inv_gram_quadratic_lower_bound
       hG isCompact_Icc hreg α hΩc (hΩs.trans (image_mono interior_subset))
   have hcoer' : ∀ t ∈ Icc (0 : ℝ) T, ∀ y ∈ Ω,
       ∀ ξ : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) → ℝ,
       lam * ∑ i, (ξ i)^2 ≤ ∑ i, ∑ j,
-        DifferentialGeometry.Analysis.Laplacian.MetricExtension.invGramOnEuclid (I := I_hs)
+        DifferentialGeometry.Analysis.Elliptic.invGramOnEuclid (I := I_hs)
           (G.metric t) α i j y * ξ i * ξ j := by
     intro t ht y hy ξ
     have hb := hcoer t ht y (subset_closure hy) (WithLp.toLp 2 ξ)
@@ -284,9 +298,9 @@ theorem exists_uniform_lp_weak_time_deriv_norm_le_initial
 
 theorem exists_uniform_local_weak_time_derivative_norm_le_initial
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -312,7 +326,7 @@ theorem exists_uniform_local_weak_time_derivative_norm_le_initial
     {Ω₀ : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))}
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+      (f₀ : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
       (u : timeL2 (H1ComplDirichlet q) T),
       IsWeakEvolutionSolution hG hT hreg X a Bx Bv
         (fun t ht => hX t ⟨ht.1, ht.2.le⟩) htrace f₀ u →

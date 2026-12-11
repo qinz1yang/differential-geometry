@@ -1,31 +1,29 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciTopOrderBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.DeviationSecondOrderBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciTopOrderBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.DeviationSecondOrderBounds
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter Topology DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open Bundle Manifold Set Filter Topology ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le)
-open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le)
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -34,8 +32,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem secondOrderCoefficient_fibre_bound_uniform
     (hDim : Module.finrank ℝ E = 3)
@@ -52,48 +48,48 @@ theorem secondOrderCoefficient_fibre_bound_uniform
           (hT : ∀ (x : M) (u v : TangentSpace I x),
             ccTensorBilin (I := I) g T x u v =
               ccTensorBilin (I := I) g T x v u)
-          (hδ : gFibreOpBound (I := I) (M := M) g
+          (hδ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g T) δ)
-            (hδZ : gFibreOpBound (I := I) (M := M) g
+            (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g
                 (0 : SmoothCcTensor g 0 2)) δ),
-            ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
+            ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
           ∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g 4 2 x
-                ((lowerScaleActionCoefficients (I := I) (M := M) g gBase T
+                ((DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.lowerScaleActionCoefficients (I := I) (M := M) g gBase T
                   (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ).secondOrderCoefficient.toSection x) ≤
               (K * (δ / (1 - δ) ^ 2 + R)) ^ 2 := by
   classical
   obtain ⟨Ktop, hKtop, htop⟩ :=
-    RicciDeTurckLowOrder.exists_topOrderKernel_path_riemannianFiberNormSq_le (I := I) (M := M)
+    Coefficients.exists_topOrderKernel_path_riemannianFiberNormSq_le (I := I) (M := M)
   obtain ⟨ρ, Cdev, hρ, hCdev, hdev⟩ :=
-    phi_dev_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    Coefficients.phi_dev_h2_uniform (I := I) (M := M) hDim gBase hΛ
   let K : ℝ := 2 * (Ktop + Cdev)
   have hK : 0 ≤ K := by dsimp only [K]; positivity
   refine ⟨ρ, K, hρ, hK, ?_⟩
   intro δ hδ_le hδ0 R hR0 hRρ g hEq hjet T hT hδ hδZ hT2 x
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
-  let Φ := rhsDecompositionTop (I := I) (M := M) g T hδ hδZ
-  let Ψ := RicciDeTurckLowOrder.ricciDeTurckSelfTopOrderCoefficient (I := I) (M := M) g T hδ hδZ
+  let Φ := Intrinsic.DeTurck.RHS.Decomposition.rhsDecompositionTop (I := I) (M := M) g T hδ hδZ
+  let Ψ := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciDeTurckSelfTopOrderCoefficient (I := I) (M := M) g T hδ hδZ
   let C := deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
       metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
-  have hΦ := rhsDecompositionTop_joint (I := I) (M := M) g T hδ_lt hδ hδZ
-  have hΨ := RicciDeTurckLowOrder.selfTop_joint (I := I) (M := M) g T hδ hδZ
+  have hΦ := Intrinsic.DeTurck.RHS.Decomposition.rhsDecompositionTop_joint (I := I) (M := M) g T hδ_lt hδ hδZ
+  have hΨ := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.selfTop_joint (I := I) (M := M) g T hδ hδZ
   have hC := covariantJetJoint_const (I := I) (M := M) g (δ := δ) (δ' := δ) C
   have hKern := covariantJetJoint_sub (I := I) (M := M) g _ _
     (covariantJetJoint_add (I := I) (M := M) g _ _ hΦ hΨ) hC
-  rw [RicciDeTurckLowOrder.secondOrderCoefficient_eq (I := I) (M := M) g gBase T hδ_lt hδ hδZ]
+  rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.secondOrderCoefficient_eq (I := I) (M := M) g gBase T hδ_lt hδ hδZ]
   apply path_add_sub_cap (I := I) (M := M) g 4 hSI Φ Ψ C
     hΦ hΨ hKern x (K * (δ / (1 - δ) ^ 2 + R))
     (mul_nonneg hK (add_nonneg (div_nonneg hδ0 (sq_nonneg _)) hR0))
   intro s hs
   let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
   let Dtop : SmoothCcTensor g 4 2 :=
-    lieDecomposition2 (I := I) (M := M) g T hδ hδZ s +
-      (-2 * s : ℝ) • RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T
+    Intrinsic.DeTurck.RHS.Decomposition.lieDecomposition2 (I := I) (M := M) g T hδ hδZ s +
+      (-2 * s : ℝ) • DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T
   let Ddev : SmoothCcTensor g 4 2 :=
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g gm -
       deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
@@ -109,11 +105,11 @@ theorem secondOrderCoefficient_fibre_bound_uniform
       (Dtop.toSection x) ≤ A ^ 2 := by
     simpa only [Dtop, gm, A, r] using
       htop g T hT hδ_le hδ0 hδ hδZ hs x
-  have hzero : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
+  have hzero : ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
       (0 : SmoothCcTensor g 0 2)‖ ≤ R := by
     rw [show (0 : SmoothCcTensor g 0 2) =
         (0 : ℝ) • (0 : SmoothCcTensor g 0 2) by simp,
-      ccTensorToHs_smul, zero_smul, norm_zero]
+      TensorHilbert.CovariantJet.ccTensorToHs_smul, zero_smul, norm_zero]
     exact hR0
   have hdevS : riemannianFiberNormSq (I := I) (M := M) g 4 2 x
       (Ddev.toSection x) ≤ B ^ 2 := by
@@ -123,7 +119,7 @@ theorem secondOrderCoefficient_fibre_bound_uniform
   have hadd := riemannianFiberNormSq_add_le (I := I) (M := M) g 4 2 x
     (Dtop.toSection x) (Ddev.toSection x)
   have hsplit : Φ s + Ψ s - C = Dtop + Ddev := by
-    rw [RicciDeTurckLowOrder.topKernel_eq (I := I) (M := M) g T hδ hδZ s]
+    rw [DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.topKernel_eq (I := I) (M := M) g T hδ hδZ s]
     dsimp only [Dtop, Ddev, gm]
     module
   rw [hsplit]
@@ -146,6 +142,6 @@ theorem secondOrderCoefficient_fibre_bound_uniform
       simp only [K, S, r]
       ring
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting
 
 end

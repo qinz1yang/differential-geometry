@@ -1,5 +1,9 @@
-import Mathlib.Topology.PartitionOfUnity
-import Mathlib.Algebra.Module.BigOperators
+module
+
+public import Mathlib.Topology.PartitionOfUnity
+public import Mathlib.Algebra.Module.BigOperators
+
+@[expose] public section
 
 noncomputable section
 

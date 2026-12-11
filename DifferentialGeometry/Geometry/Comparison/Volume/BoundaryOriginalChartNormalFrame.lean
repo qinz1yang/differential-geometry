@@ -1,21 +1,21 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelAlign
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelAlign
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open Bundle Set TopologicalSpace
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 open DifferentialGeometry.VectorField
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -23,15 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
   {ι : Type*} [DecidableEq ι]
-
-private theorem x124_normal_frame_tangent_cast
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {K : Type*} [TopologicalSpace K] {L : ModelWithCorners ℝ F K}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace K N]
-    {x y : N} (hxy : x = y) (w : TangentSpace L y) :
-    (hxy.symm ▸ w : TangentSpace L x) = w := by
-  cases hxy
-  rfl
 
 private theorem x124_normal_frame_inner_cast
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -43,10 +34,6 @@ private theorem x124_normal_frame_inner_cast
   cases hxy
   rfl
 
-private theorem x124_normal_frame_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
-/-- A normal parallel orthonormal frame in a pole-chart extension pulls back to a genuine
-parallel normal frame for the original metric on its true interior. -/
 theorem originalCorner_extension_normal_frame
     (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (O : Opens E)
@@ -54,7 +41,7 @@ theorem originalCorner_extension_normal_frame
       G.inner y v w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y v w)
     (ρ : ℝ → DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      x124_normal_frame_infty_ne_zero (M := M))
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M))
     (δ : ℝ → E) (J : Set ℝ)
     (hρchart : ∀ s ∈ J, (ρ s : M) ∈
       (DifferentialGeometry.Manifold.interiorChart I ∞ p).source)
@@ -73,15 +60,15 @@ theorem originalCorner_extension_normal_frame
       G.inner (δ s) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1) = 1)
     (x₀ : DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      x124_normal_frame_infty_ne_zero (M := M))
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M))
     (hx₀chart : (x₀ : M) ∈
       (DifferentialGeometry.Manifold.interiorChart I ∞ p).source)
     (hx₀coord : extChartAt I p (x₀ : M) = δ 0)
     (hx₀O : δ 0 ∈ O) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      x124_normal_frame_infty_ne_zero (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     let F := fun z : U => extChartAt I p (z : M)
     let S := {z : U | (z : M) ∈
@@ -111,9 +98,9 @@ theorem originalCorner_extension_normal_frame
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s)
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s) = 1) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    x124_normal_frame_infty_ne_zero (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   let F := fun z : U => extChartAt I p (z : M)
   let S := {z : U | (z : M) ∈
@@ -185,8 +172,9 @@ theorem originalCorner_extension_normal_frame
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (Φ.symm (δ s))
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U) (δ s) (W i s)) =
           (hpointInv s hs).symm ▸ W i s := by
-    have hcast := x124_normal_frame_tangent_cast (L := 𝓘(ℝ, E))
-      (hpointInv s hs) (W i s)
+    have hcast : ((hpointInv s hs).symm ▸ W i s :
+        TangentSpace (𝓘(ℝ, E)) (Φ (Φ.symm (δ s)))) = W i s :=
+      eq_rec_constant (W i s) (hpointInv s hs).symm
     exact (hforward i s hs).trans hcast.symm
   have hcurve (s : ℝ) (hs : s ∈ J) :
       (fun r => Φ (Φ.symm (δ r))) =ᶠ[𝓝 s] δ := by
@@ -214,8 +202,10 @@ theorem originalCorner_extension_normal_frame
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (Φ.symm (δ s))
         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s) =
           (hpointInv s hs).symm ▸ mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1 := by
-    have hcast := x124_normal_frame_tangent_cast (L := 𝓘(ℝ, E))
-      (hpointInv s hs) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1)
+    have hcast : ((hpointInv s hs).symm ▸ mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1 :
+        TangentSpace (𝓘(ℝ, E)) (Φ (Φ.symm (δ s)))) =
+          mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1 :=
+      eq_rec_constant (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1) (hpointInv s hs).symm
     exact (hvel s hs).symm.trans hcast.symm
   have hinnerCast (s : ℝ) (hs : s ∈ J)
       (v w : TangentSpace (𝓘(ℝ, E)) (δ s)) :
@@ -286,6 +276,6 @@ theorem originalCorner_extension_normal_frame
   exact ⟨Φ, hsource, hmap, hmetric, hinv, hfieldParallel, hframeON,
     hframePerp, hframeUnit⟩
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
 
 end

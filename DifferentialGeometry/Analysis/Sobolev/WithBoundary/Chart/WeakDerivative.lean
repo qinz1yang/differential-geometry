@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Analysis.Normed.Module.Completion
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.Analysis.Normed.Module.Completion
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,13 +23,13 @@ variable {M : Type*} [TopologicalSpace M]
 
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {k j : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 local notation "hp" => (Fact.out : 1 ≤ p)
 
-private noncomputable def chartIterWeakPartialLpLinear
+noncomputable def chartIterWeakPartialLpLinear
     (hj : j ≤ k) (α : M) (β : Fin j → Fin n) :
     WkpChart (n := n) (M := M) k p hp →ₗ[ℝ]
       Lp ℝ p (volume.restrict (Euclidean.interiorHalfSpace
@@ -80,7 +85,7 @@ private theorem norm_chartIterWeakPartialLpLinear_le
   exact (Euclidean.eLpNorm_iterWeakPartial_le_wkpNorm p
     (chartPushed (chartAtlasPOU I_hs M) α (wkpChartFun u))
     (Euclidean.interiorHalfSpace (chartTargetEuclid α)) j hj β).trans
-      (ENNReal.le_tsum (f := fun γ : M =>
+      (le_tsum (f := fun γ : M =>
         Euclidean.iteratedWeakSobolevNorm k p
           (chartPushed (chartAtlasPOU I_hs M) γ (wkpChartFun u))
           (Euclidean.interiorHalfSpace (chartTargetEuclid γ))) α)
@@ -108,13 +113,6 @@ theorem norm_chartIterWeakPartialLp_apply_le
     (u : WkpChart (n := n) (M := M) k p hp) :
     ‖chartIterWeakPartialLp hj α β u‖ ≤ ‖u‖ :=
   norm_chartIterWeakPartialLpLinear_le hj α β u
-
-theorem norm_chartIterWeakPartialLp_le
-    (hj : j ≤ k) (α : M) (β : Fin j → Fin n) :
-    ‖chartIterWeakPartialLp (n := n) (M := M) (p := p) hj α β‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro u
-  simpa only [one_mul] using norm_chartIterWeakPartialLp_apply_le hj α β u
 
 noncomputable def chartIterWeakPartialComplLp
     (hj : j ≤ k) (α : M) (β : Fin j → Fin n) :
@@ -146,12 +144,5 @@ theorem norm_chartIterWeakPartialComplLp_apply_le
   have hv := chartIterWeakPartialComplLp_coe hj α β v
   rw [hv, UniformSpace.Completion.norm_coe]
   exact norm_chartIterWeakPartialLp_apply_le hj α β v
-
-theorem norm_chartIterWeakPartialComplLp_le
-    (hj : j ≤ k) (α : M) (β : Fin j → Fin n) :
-    ‖chartIterWeakPartialComplLp (n := n) (M := M) (p := p) hj α β‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro u
-  simpa only [one_mul] using norm_chartIterWeakPartialComplLp_apply_le hj α β u
 
 end DifferentialGeometry.Analysis.Sobolev.WithBoundary

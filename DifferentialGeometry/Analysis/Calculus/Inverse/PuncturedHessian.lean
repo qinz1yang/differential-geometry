@@ -1,10 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
+
+public section
+
+section
 
 set_option autoImplicit false
 
@@ -15,52 +21,55 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-private theorem norm_second_fderiv_symm_le
-    (e : OpenPartialHomeomorph ℂ ℂ)
-    (he : ContDiffOn ℝ 1 (e : ℂ → ℂ) e.source)
-    (hi : ContDiffOn ℝ 1 (e.symm : ℂ → ℂ) e.target)
-    {y : ℂ} (hy : y ∈ e.target)
-    (he2 : ContDiffAt ℝ 2 (e : ℂ → ℂ) (e.symm y))
-    (hi2 : ContDiffAt ℝ 2 (e.symm : ℂ → ℂ) y) :
-    ‖fderiv ℝ (fderiv ℝ (e.symm : ℂ → ℂ)) y‖ ≤
-      ‖fderiv ℝ (fderiv ℝ (e : ℂ → ℂ)) (e.symm y)‖ *
-        ‖fderiv ℝ (e.symm : ℂ → ℂ) y‖ ^ 3 := by
-  have hed := (he.contDiffAt (e.open_source.mem_nhds (e.map_target hy))).differentiableAt_one
-  have hid := (hi.contDiffAt (e.open_target.mem_nhds hy)).differentiableAt_one
+theorem norm_second_fderiv_inverse_le {E F : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (e : OpenPartialHomeomorph E F) {y : F} (hy : y ∈ e.target)
+    (he2 : ContDiffAt ℝ 2 (e : E → F) (e.symm y))
+    (hi2 : ContDiffAt ℝ 2 (e.symm : F → E) y) :
+    ‖fderiv ℝ (fderiv ℝ (e.symm : F → E)) y‖ ≤
+      ‖fderiv ℝ (fderiv ℝ (e : E → F)) (e.symm y)‖ *
+        ‖fderiv ℝ (e.symm : F → E) y‖ ^ 3 := by
+  have hed : DifferentiableAt ℝ (e : E → F) (e.symm y) :=
+    he2.differentiableAt two_ne_zero
+  have hid : DifferentiableAt ℝ (e.symm : F → E) y :=
+    hi2.differentiableAt two_ne_zero
   have hDe := ((he2.fderiv_right (m := 1) (by norm_num)).differentiableAt_one.hasFDerivAt).comp
     y hid.hasFDerivAt
   have hDi := (hi2.fderiv_right (m := 1) (by norm_num)).differentiableAt_one.hasFDerivAt
   have hprod := hDe.clm_comp hDi
-  have heq : (fun q : ℂ => (fderiv ℝ (e : ℂ → ℂ) (e.symm q)).comp
-      (fderiv ℝ (e.symm : ℂ → ℂ) q)) =ᶠ[𝓝 y]
-        fun _ => ContinuousLinearMap.id ℝ ℂ := by
-    filter_upwards [e.open_target.mem_nhds hy] with q hq
-    exact e.fderiv_comp_symm_eq_id hq
-      ((he.contDiffAt (e.open_source.mem_nhds (e.map_target hq))).differentiableAt_one)
-      ((hi.contDiffAt (e.open_target.mem_nhds hq)).differentiableAt_one)
+  have heq : (fun q : F => (fderiv ℝ (e : E → F) (e.symm q)).comp
+      (fderiv ℝ (e.symm : F → E) q)) =ᶠ[𝓝 y]
+        fun _ => ContinuousLinearMap.id ℝ F := by
+    have hnear_e : ∀ᶠ q in 𝓝 y, ContDiffAt ℝ 2 (e : E → F) (e.symm q) :=
+      hi2.continuousAt.tendsto.eventually (he2.eventually (by norm_num))
+    have hnear_i : ∀ᶠ q in 𝓝 y, ContDiffAt ℝ 2 (e.symm : F → E) q :=
+      hi2.eventually (by norm_num)
+    filter_upwards [e.open_target.mem_nhds hy, hnear_e, hnear_i] with q hq heq2 hiq2
+    exact e.fderiv_comp_symm_eq_id hq (heq2.differentiableAt two_ne_zero)
+      (hiq2.differentiableAt two_ne_zero)
   have hzero := (hprod.congr_of_eventuallyEq heq.symm).unique
-    (hasFDerivAt_const (ContinuousLinearMap.id ℝ ℂ) y)
-  have hleft : (fderiv ℝ (e.symm : ℂ → ℂ) y).comp
-      (fderiv ℝ (e : ℂ → ℂ) (e.symm y)) = ContinuousLinearMap.id ℝ ℂ := by
+    (hasFDerivAt_const (ContinuousLinearMap.id ℝ F) y)
+  have hleft : (fderiv ℝ (e.symm : F → E) y).comp
+      (fderiv ℝ (e : E → F) (e.symm y)) = ContinuousLinearMap.id ℝ E := by
     have hh := e.symm.fderiv_comp_symm_eq_id (e.map_target hy)
-      (show DifferentiableAt ℝ (e.symm : ℂ → ℂ) (e (e.symm y)) by
+      (show DifferentiableAt ℝ (e.symm : F → E) (e (e.symm y)) by
         rw [e.right_inv hy]
         exact hid) hed
     simpa only [e.symm_symm, e.right_inv hy] using hh
-  have hcancel (v w : ℂ) :
-      fderiv ℝ (fderiv ℝ (e.symm : ℂ → ℂ)) y v w =
-        -(fderiv ℝ (e.symm : ℂ → ℂ) y)
-          (fderiv ℝ (fderiv ℝ (e : ℂ → ℂ)) (e.symm y)
-            (fderiv ℝ (e.symm : ℂ → ℂ) y v)
-            (fderiv ℝ (e.symm : ℂ → ℂ) y w)) := by
-    have hsum := congrArg (fun L : ℂ →L[ℝ] ℂ →L[ℝ] ℂ => L v w) hzero
+  have hcancel (v w : F) :
+      fderiv ℝ (fderiv ℝ (e.symm : F → E)) y v w =
+        -(fderiv ℝ (e.symm : F → E) y)
+          (fderiv ℝ (fderiv ℝ (e : E → F)) (e.symm y)
+            (fderiv ℝ (e.symm : F → E) y v)
+            (fderiv ℝ (e.symm : F → E) y w)) := by
+    have hsum := congrArg (fun L : F →L[ℝ] F →L[ℝ] F => L v w) hzero
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
       ContinuousLinearMap.flip_apply, add_apply, zero_apply] at hsum
-    have hh := congrArg (fderiv ℝ (e.symm : ℂ → ℂ) y) hsum
-    have hleft_apply (z : ℂ) :
-        fderiv ℝ (e.symm : ℂ → ℂ) y
-          (fderiv ℝ (e : ℂ → ℂ) (e.symm y) z) = z :=
-      congrArg (fun L : ℂ →L[ℝ] ℂ => L z) hleft
+    have hh := congrArg (fderiv ℝ (e.symm : F → E) y) hsum
+    have hleft_apply (z : E) :
+        fderiv ℝ (e.symm : F → E) y
+          (fderiv ℝ (e : E → F) (e.symm y) z) = z :=
+      congrArg (fun L : E →L[ℝ] E => L z) hleft
     simp only [Function.comp_apply, map_add, map_zero, hleft_apply] at hh
     exact eq_neg_of_add_eq_zero_left hh
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
@@ -68,8 +77,8 @@ private theorem norm_second_fderiv_symm_le
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
   intro w
   rw [hcancel, norm_neg]
-  let D := fderiv ℝ (e.symm : ℂ → ℂ) y
-  let B := fderiv ℝ (fderiv ℝ (e : ℂ → ℂ)) (e.symm y)
+  let D := fderiv ℝ (e.symm : F → E) y
+  let B := fderiv ℝ (fderiv ℝ (e : E → F)) (e.symm y)
   change ‖D (B (D v) (D w))‖ ≤ (‖B‖ * ‖D‖ ^ 3 * ‖v‖) * ‖w‖
   calc
     _ ≤ ‖D‖ * ‖B (D v) (D w)‖ := D.le_opNorm _
@@ -82,13 +91,24 @@ private theorem norm_second_fderiv_symm_le
         (D.le_opNorm w) (norm_nonneg _) (by positivity)
     _ = _ := by ring
 
-/-- For the supplied coordinate homeomorphism, a bounded punctured forward
-Hessian gives a bounded punctured inverse Hessian. The inverse is unchanged,
-and no second derivative at the center is assumed in either direction. -/
+end DifferentialGeometry.Analysis
+
+end
+
+end
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter
+open scoped Topology ContDiff
+
+namespace DifferentialGeometry.Analysis
+
 theorem exists_eventually_norm_second_fderiv_symm_le
     (e : OpenPartialHomeomorph ℂ ℂ) {a : ℂ}
     (ha : a ∈ e.source) (hea : e a = 0)
-    (he : ContDiffOn ℝ 1 (e : ℂ → ℂ) e.source)
     (hi : ContDiffOn ℝ 1 (e.symm : ℂ → ℂ) e.target)
     (he2 : ContDiffOn ℝ 2 (e : ℂ → ℂ) (e.source \ {a}))
     (hi2 : ContDiffOn ℝ 2 (e.symm : ℂ → ℂ) (e.target \ {0}))
@@ -129,7 +149,7 @@ theorem exists_eventually_norm_second_fderiv_symm_le
       ⟨e.map_target hw, hneq hw hw0⟩)
   have hwi : ContDiffAt ℝ 2 (e.symm : ℂ → ℂ) w :=
     hi2.contDiffAt ((e.open_target.sdiff isClosed_singleton).mem_nhds ⟨hw, hw0⟩)
-  exact (norm_second_fderiv_symm_le e he hi hw hwe hwi).trans
+  exact (norm_second_fderiv_inverse_le e hw hwe hwi).trans
     (mul_le_mul hwC (pow_le_pow_left₀ (norm_nonneg _) hwD 3)
       (pow_nonneg (norm_nonneg _) 3) hC.le)
 

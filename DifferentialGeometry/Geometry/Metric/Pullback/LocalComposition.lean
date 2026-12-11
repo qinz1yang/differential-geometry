@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
+
+public section
 
 section
 set_option autoImplicit false

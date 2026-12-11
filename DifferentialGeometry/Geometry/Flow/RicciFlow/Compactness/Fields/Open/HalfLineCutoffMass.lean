@@ -1,26 +1,31 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGramContinuity
-import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGramContinuity
+public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.Distance
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
   {phi : ℕ → ℕ}
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 private local instance : MeasurableSpace P.M := borel P.M
 private local instance : BorelSpace P.M := ⟨rfl⟩
@@ -29,9 +34,9 @@ namespace HalfLineMetricConvergenceData
 
 theorem aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp
     [PreconnectedSpace P.M]
-    (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (Phi : Foundations.PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
+    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} (htgt : TargetIsSigmaCompact Phi)
+    (co : HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : Iic (0 : ℝ) ⊆ X.D.carrier)
     {a c : ℝ} (ha : 1 ≤ a) (μ : Measure (Ioo a c))
     (ell : C(P.M × Ici (1 : ℝ), ℝ)) (p : P.M) {r : ℝ} (hr : 0 < r) :
@@ -41,7 +46,7 @@ theorem aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log (s : ℝ) -
           ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
         ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf (1 - (s : ℝ)))) μ := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let _ : SecondCountableTopology H := I.secondCountableTopology
   let _ : SecondCountableTopology P.M := ChartedSpace.secondCountable_of_sigmaCompact H P.M
@@ -67,7 +72,7 @@ theorem aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp
     (hcutoff.comp continuous_snd).mul hw
   have hgram : ∀ (alpha : P.M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn (fun v : Ioo a c × P.M =>
-        Tensor.Coordinates.chartGramMatrix (G v.1) alpha v.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (G v.1) alpha v.2 i j)
         (univ ×ˢ (trivializationAt E (TangentSpace I) alpha).baseSet) := by
     intro alpha i j
     have hc := continuousOn_chartGramMatrix
@@ -82,7 +87,7 @@ theorem aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp
       exact ⟨sub_nonpos.mpr (ha.trans v.1.property.1.le), hv.2⟩
     have hcomp := ContinuousOn.comp'
       (g := fun q : ℝ × P.M =>
-        Tensor.Coordinates.chartGramMatrix (co.gInf q.1) alpha q.2 i j)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (co.gInf q.1) alpha q.2 i j)
       (f := fun v : Ioo a c × P.M => (1 - (v.1 : ℝ), v.2))
       (s := univ ×ˢ (chartAt H alpha).source)
       (t := Iic (0 : ℝ) ×ˢ (chartAt H alpha).source)
@@ -95,4 +100,4 @@ theorem aestronglyMeasurable_integral_radialDistanceCutoff_mul_exp
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open

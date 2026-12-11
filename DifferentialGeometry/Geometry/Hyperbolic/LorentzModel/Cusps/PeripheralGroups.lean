@@ -2,18 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.AxialGroups
-import Mathlib.Algebra.Module.ZLattice.Basic
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.AxialGroups
+
+public section
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.PeripheralGroups
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary Horospherical
-open BusemannCocycle AxialGroups
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann AxialGroups
 
 section Rank
 
@@ -65,7 +69,7 @@ theorem parabolic_of_translation_lattice_iso {m n : ℕ} (hm : 2 ≤ m) (hn : 1 
       ∀ γ : Γ, γ ≠ 1 →
         ∀ η : BoundaryH n, (poBoundaryMulAction hn).smul (γ : PO n 1) η = η → η = ξ := by
   let : AddGroup.FG D := Module.Finite.iff_addGroup_fg.mp inferInstance
-  let : IsAddTorsionFree D := .of_isTorsionFree ℤ D
+  let : HasUniqueDiv D := .of_isTorsionFree ℤ D
   let : Group.FG Γ := Group.fg_of_surjective (f := f.toMonoidHom) f.surjective
   let : Group.IsNilpotent Γ := (Group.isNilpotent_congr f).mp inferInstance
   have hnot : ¬∃ a : Γ, (Subgroup.zpowers a).FiniteIndex := by

@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+module
 
-open DifferentialGeometry.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.Laplacian
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -18,11 +21,8 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -31,8 +31,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -49,6 +47,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M]
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGradRoughLapCurv_toSection_eq_sub
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x =
@@ -61,6 +60,8 @@ theorem covGradRoughLapCurv_toSection_eq_sub
   rfl
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (rawTensorConnLapSmooth (I := I) g 0 3
@@ -74,6 +75,7 @@ theorem rawTensorConnLap_gradTensor_toSection_eq_frame_trace
     (fun y : M => (covGrad (I := I) (M := M) g 0 2 T₀).toSection y) x
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem secondCovDeriv_gradTensor_antisymm_eq_riemannOp
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2)
     {X Y : Π b : M, TangentSpace I b} {x : M}
@@ -92,6 +94,7 @@ theorem secondCovDeriv_gradTensor_antisymm_eq_riemannOp
 end DifferentialIdentities
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem riemannOp_gradTensor_offDiag_fiberNormSq_le
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     ∃ Cx : ℝ, 0 ≤ Cx ∧
@@ -103,11 +106,12 @@ theorem riemannOp_gradTensor_offDiag_fiberNormSq_le
             riemannianFiberNormSq (I := I) (M := M) g 0 3 x
               ((covGrad (I := I) (M := M) g 0 2 T₀).toSection x) := by
   obtain ⟨Cx, hCx_nonneg, hbound⟩ :=
-    exists_Cx_riemannianFiberNormSq_riemannOp_tensorCovS_le (I := I) (M := M) g 3 x
+    CurvatureOperator.Bounds.Tensor.exists_Cx_riemannianFiberNormSq_riemannOp_tensorCovS_le (I := I) (M := M) g 3 x
   refine ⟨Cx, hCx_nonneg, fun v w => ?_⟩
   exact hbound v w ((covGrad (I := I) (M := M) g 0 2 T₀).toSection x)
 
 omit [CompactSpace M] in
+omit [I.Boundaryless] in
 theorem riemannOp_gradTensor_offDiag_frame_fiberNormSq_le
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     ∃ Cx : ℝ, 0 ≤ Cx ∧

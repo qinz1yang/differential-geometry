@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.RadialConeLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
+public import DifferentialGeometry.Geometry.Metric.Approximation.RadialConeLimit
+
+public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Metric Real Filter
-open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open Set _root_.Metric Real Filter
+open scoped _root_.Topology
 
 universe u
 variable {X : ℕ → Type u} [∀ i, MetricSpace (X i)] [∀ i, CompleteSpace (X i)]
@@ -18,13 +21,13 @@ theorem exists_pointed_cone_limit_of_nonnegative_geometry
       ∃ c : unitInterval → X i, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
         eVariationOn c univ < ENNReal.ofReal (dist a b + η))
     (hdim : ∀ i, dimH (univ : Set (X i)) ≤ n)
-    (hcomp : ∀ i, fourPointComparison 0 (univ : Set (X i)))
+    (hcomp : ∀ i, Comparison.fourPointComparison 0 (univ : Set (X i)))
     (H : ∀ i, RadialConeData (p i)) :
     ∃ (Y : Type) (m : MetricSpace Y),
       letI := m
       ∃ (q : Y) (φ : ℕ → ℕ), StrictMono φ ∧ CompleteSpace Y ∧ ProperSpace Y ∧
         PointedGHConverges (fun i => p (φ i)) q ∧ Nonempty (RadialConeData q) ∧
-        dimH (univ : Set Y) ≤ n ∧ fourPointComparison 0 (univ : Set Y) ∧
+        dimH (univ : Set Y) ≤ n ∧ Comparison.fourPointComparison 0 (univ : Set Y) ∧
         (∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
           f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -34,7 +37,7 @@ theorem exists_pointed_cone_limit_of_nonnegative_geometry
             t * (1 - t) * dist a b ^ 2 ≤ dist v z ^ 2) ∧
         ∀ R : ℝ, 0 < R → ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∃ T : Finset Y,
           (T.card : ℝ) ≤
-            (2 + 16 * (pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * (R + 1))) ^ n *
+            (2 + 16 * (Comparison.pairedChartDistortion n) ^ 2 * sqrt n * sinh (2 * (R + 1))) ^ n *
               δ ^ (-(n : ℝ)) ∧
           (∀ y ∈ T, dist y q ≤ R) ∧
           ∀ y : Y, dist y q ≤ R → ∃ z ∈ T, dist y z < δ := by
@@ -51,4 +54,4 @@ theorem exists_pointed_cone_limit_of_nonnegative_geometry
     hconv.nonempty_radialConeData (fun i => H (φ i)),
     hdimY, hcompY, hsegments, hside, hnets⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

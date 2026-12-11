@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskAttachmentComponentEuler
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceSplit
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceSplit
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskAttachmentComponentEuler
+
+public section
 
 open Set
 
@@ -54,7 +58,6 @@ theorem mem_traceCircles_iff_subset {L P T G : Set E3}
     · rw [hEq]
       exact connectedComponentIn_mono x (fun y hy => ⟨hPL hy.1, hy.2⟩)
 
-open Classical in
 theorem IsCircleCapping.exists_component_capping
     (K Q : Geometry.SimplicialComplex ℝ E3) [Finite K.faces] [Finite Q.faces] {T B : Set E3}
     (hcap : IsCircleCapping K.space Q.space T B) :

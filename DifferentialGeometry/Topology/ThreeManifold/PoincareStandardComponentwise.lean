@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -56,7 +61,7 @@ theorem componentInclusionDiffeomorph_preservesOrientation [PreconnectedSpace D.
     ext v
     rfl
   rw [htangent]
-  exact D.componentInclusion_preservesOrientation C x
+  exact (Orientation.map (Fin 3) (D.componentInclusionTangentEquiv C x)).apply_symm_apply _
 
 noncomputable def componentOrientedDiffeomorph [PreconnectedSpace D.Carrier]
     (C : ConnectedComponents D.Carrier) :

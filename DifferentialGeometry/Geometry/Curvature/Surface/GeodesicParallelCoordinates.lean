@@ -1,20 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+module
 
-/-!
-# Curvature of a coefficient field of the form `G dt² + dh²` (local, dimension two)
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
 
-Let `b` be a `C²` positive symmetric coefficient field on an open set `U` of a two-dimensional inner
-product space, and `(v₁, v₂)` a basis with `b(v₁, v₂) ≡ 0` and `b(v₂, v₂) ≡ 1` on `U` (geodesic
-parallel coordinates: the `v₂`-lines are unit-speed and orthogonal to the `v₁`-direction). Then along
-the `v₂`-line through `y ∈ U` the function `φ(s) = √(b(y + s v₂)(v₁, v₁))` satisfies the scalar Jacobi
-equation `φ'' = -K φ` at `s = 0`, with `K = coefficientSectional b y v₁ v₂`
-(`hasDerivAt_deriv_sqrt_of_geodesicParallel`).
-
-Proof: cut `b` off with a smooth bump to a globally `C²` positive field `b'` equal to `b` near `y`,
-apply SF-B's divergence identity `K √D = ∂₂ P − ∂₁ Q` (`coefficientSectional_mul_sqrt_eq_fderiv_sub`),
-and read the potentials near `y`: `Q = 0` and `P = −∂₂ √G`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +12,7 @@ noncomputable section
 open Set Filter Metric
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -33,17 +22,14 @@ local instance parallelBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L
 local instance parallelBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- Coefficient sectional curvature only depends on the germ of the field. -/
 theorem coefficientSectional_congr_of_eventuallyEq'
     {b c : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (h : b =ᶠ[𝓝 x] c) (v w : E) :
-    coefficientSectional b x v w = coefficientSectional c x v w := by
-  have hG : coefficientGram b =ᶠ[𝓝 x] coefficientGram c :=
-    h.mono fun y hy => congrArg (coefficientGramCLM E) hy
-  unfold coefficientSectional coefficientRm04
-  rw [jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
+    Coordinates.MetricJet.coefficientSectional b x v w = Coordinates.MetricJet.coefficientSectional c x v w := by
+  have hG : DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram b =ᶠ[𝓝 x] DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGram c :=
+    h.mono fun y hy => congrArg (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientGramCLM E) hy
+  unfold Coordinates.MetricJet.coefficientSectional DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.jet2_congr_of_eventuallyEq hG, h.eq_of_nhds]
 
-/-- **Bump cut-off.** A coefficient field which is `C²`, symmetric and positive on an open set `U`
-agrees near any `y ∈ U` with a globally `C²`, symmetric, positive field. -/
 theorem exists_global_coefficient_eventuallyEq {b : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E}
     (hU : IsOpen U) (hb : ContDiffOn ℝ 2 b U) (hsymm : ∀ y ∈ U, ∀ u v, b y u v = b y v u)
     (hpos : ∀ y ∈ U, ∀ v, v ≠ 0 → 0 < b y v v) {y : E} (hy : y ∈ U) :
@@ -100,10 +86,6 @@ theorem exists_global_coefficient_eventuallyEq {b : E → E →L[ℝ] E →L[ℝ
     have h1 : χ z = 1 := χ.one_of_mem_closedBall (ball_subset_closedBall hz)
     simp only [hb', h1, one_smul, sub_self, zero_smul, add_zero]
 
-/-- **The scalar Jacobi equation in geodesic parallel coordinates.** For a `C²` positive symmetric
-coefficient field `b` on an open set `U` of a two-dimensional space, and a basis `(v₁, v₂)` with
-`b(v₁, v₂) ≡ 0`, `b(v₂, v₂) ≡ 1` on `U`, the function `φ(s) = √(b(y + s v₂)(v₁, v₁))` is differentiable
-near `0` and `φ''(0) = -K φ(0)` with `K = coefficientSectional b y v₁ v₂`. -/
 theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2)
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} (hU : IsOpen U) (hb : ContDiffOn ℝ 2 b U)
     (hsymm : ∀ y ∈ U, ∀ u v, b y u v = b y v u) (hpos : ∀ y ∈ U, ∀ v, v ≠ 0 → 0 < b y v v)
@@ -112,7 +94,7 @@ theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2
     (∀ᶠ s in 𝓝 (0 : ℝ), HasDerivAt (fun s : ℝ => Real.sqrt (b (y + s • v₂) v₁ v₁))
         (deriv (fun s : ℝ => Real.sqrt (b (y + s • v₂) v₁ v₁)) s) s) ∧
       HasDerivAt (deriv (fun s : ℝ => Real.sqrt (b (y + s • v₂) v₁ v₁)))
-        (-(coefficientSectional b y v₁ v₂ * Real.sqrt (b y v₁ v₁))) 0 := by
+        (-(Coordinates.MetricJet.coefficientSectional b y v₁ v₂ * Real.sqrt (b y v₁ v₁))) 0 := by
   obtain ⟨b', hb'c, hb's, hb'p, ε, hε, hballU, hb'eq⟩ :=
     exists_global_coefficient_eventuallyEq hU hb hsymm hpos hy
   set W := ball y ε with hW
@@ -122,7 +104,6 @@ theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2
   set e : E → ℝ := fun z => b' z v₁ v₁ with he
   have hed : Differentiable ℝ e := fun z =>
     ((hb'd z).clm_apply (differentiableAt_const v₁)).clm_apply (differentiableAt_const v₁)
-  -- the field on `W`
   have h12' : ∀ z ∈ W, b' z v₁ v₂ = 0 := fun z hz => by
     rw [hb'eq z hz]; exact h12 z (hballU hz)
   have h22' : ∀ z ∈ W, b' z v₂ v₂ = 1 := fun z hz => by
@@ -144,7 +125,6 @@ theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2
     intro z hz
     rw [surfaceGramDet_def, h12' z hz, h22' z hz]
     simp [he]
-  -- the potentials on `W`
   have hP : ∀ z ∈ W, surfaceConnectionP b' v₁ v₂ z =
       -(fderiv ℝ e z v₂ / (2 * Real.sqrt (e z))) := by
     intro z hz
@@ -160,20 +140,18 @@ theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2
     intro z hz
     rw [surfaceConnectionQ_def, hd22 z hz, h12' z hz]
     simp
-  -- the divergence identity at `y`
   have hdiv := coefficientSectional_mul_sqrt_eq_fderiv_sub hE hb'c hb's hb'p hli y
   have hQy : fderiv ℝ (surfaceConnectionQ b' v₁ v₂) y = 0 := by
     have hev : surfaceConnectionQ b' v₁ v₂ =ᶠ[𝓝 y] fun _ => (0 : ℝ) :=
       eventually_of_mem (hWo.mem_nhds hyW) hQ
     rw [hev.fderiv_eq]
     simp
-  have hK : coefficientSectional b' y v₁ v₂ = coefficientSectional b y v₁ v₂ :=
+  have hK : Coordinates.MetricJet.coefficientSectional b' y v₁ v₂ = Coordinates.MetricJet.coefficientSectional b y v₁ v₂ :=
     coefficientSectional_congr_of_eventuallyEq'
       (eventually_of_mem (hWo.mem_nhds hyW) hb'eq) v₁ v₂
   rw [hQy, zero_apply, sub_zero, hD y hyW, hK] at hdiv
   have hPd : DifferentiableAt ℝ (surfaceConnectionP b' v₁ v₂) y :=
     (contDiff_surfaceConnectionP hb'c hb's hb'p hli).differentiable (by norm_num) y
-  -- the line through `y`
   set ℓ : ℝ → E := fun s => y + s • v₂ with hℓ
   have hℓd : ∀ s, HasDerivAt ℓ v₂ s := fun s => by
     have h := ((hasDerivAt_id s).smul_const v₂).const_add y
@@ -219,4 +197,4 @@ theorem hasDerivAt_deriv_sqrt_of_geodesicParallel (hE : Module.finrank ℝ E = 2
     rw [hy', hdiv]
     exact hPl.congr_of_eventuallyEq hderiv_eq
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Surface

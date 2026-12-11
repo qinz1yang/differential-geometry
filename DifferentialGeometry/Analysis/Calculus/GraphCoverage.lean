@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
-import DifferentialGeometry.Geometry.Metric.TruncatedRange
-import Mathlib.Analysis.Calculus.FDeriv.Comp
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
+public import DifferentialGeometry.Geometry.Metric.TruncatedRange
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Analysis.Calculus
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -52,7 +56,7 @@ theorem hausdorffDist_graph_tangent_closedBall_le (Φ : E → H) (P : H →L[ℝ
     rw [dist_add_right] at h2
     have hb : dist (Φ u₀) x ≤ e := by simpa only [dist_comm] using hbase
     linarith [htaylor hu]
-  apply hausdorffDist_truncated_range_le T hT X x hx hR (by positivity)
+  apply DifferentialGeometry.Geometry.Metric.hausdorffDist_truncated_range_le T hT X x hx hR (by positivity)
   · intro y hy
     have hu : P y ∈ closedBall u₀ R := by
       have hh := hP (y - x)
@@ -88,4 +92,4 @@ theorem graph_coverage_relative_error_le {σ Γ r B e : ℝ}
   apply (div_le_iff₀ hΓ2).mpr
   nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Analysis.Calculus

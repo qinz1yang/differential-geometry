@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalClosedComponentDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalWindowComponentClassification
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalClosedComponentDeletion
+
+@[expose] public section
 
 open Set Topology
 
@@ -68,7 +71,7 @@ theorem IsCanonicalSurface.exists_window_closed_reduction [d : DecidableEq E3]
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   induction hn : windowComponentRank X rows using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hdone : ∀ i ∈ rows, ∀ c : ConnectedComponents (X i).space,
         (boundaryComplex 2 (connectedComponentComplex (X i) c)).space ≠ ∅
     · exact ⟨X,

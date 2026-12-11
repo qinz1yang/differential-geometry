@@ -2,14 +2,20 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Batteries.Data.BitVec.Lemmas
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.Tactic.Ext
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import Batteries.Data.BitVec.Lemmas
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Tactic.Ext
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Topology.Algebra.Star.Real
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
+
+@[expose] public section
+
 
 namespace DifferentialGeometry.Hyperbolic
 
@@ -56,8 +62,6 @@ theorem sdot_smul_right (c : ℝ) (x y : LorVec n) : sdot x (c • y) = c * sdot
 
 theorem tc_add (x y : LorVec n) : tc (x + y) = tc x + tc y := rfl
 
-theorem tc_smul (c : ℝ) (x : LorVec n) : tc (c • x) = c * tc x := rfl
-
 theorem tc_neg (x : LorVec n) : tc (-x) = -tc x := rfl
 
 theorem lorB_comm (x y : LorVec n) : lorB x y = lorB y x := by
@@ -67,7 +71,7 @@ theorem lorB_add_left (x y z : LorVec n) : lorB (x + y) z = lorB x z + lorB y z 
   simp [lorB, sdot_add_left, tc_add]; ring
 
 theorem lorB_smul_left (c : ℝ) (x y : LorVec n) : lorB (c • x) y = c * lorB x y := by
-  simp [lorB, sdot_smul_left, tc_smul]; ring
+  simp [lorB, sdot_smul_left, tc, Pi.smul_apply, smul_eq_mul]; ring
 
 theorem lorB_add_right (x y z : LorVec n) : lorB x (y + z) = lorB x y + lorB x z := by
   rw [lorB_comm, lorB_add_left, lorB_comm y x, lorB_comm z x]

@@ -3,27 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
+
+public section
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
-
-theorem IsPLCirclePositive.conj_of_leftInvOn
-    {S : Set E} {T : Set F} {u : E → E} {h : E → F} {i : F → E}
-    (hu : IsPLCirclePositive S u) (hmu : MapsTo u S S)
-    (hh : ContinuousOn h S) (hbij : BijOn h S T) (hi : LeftInvOn i h S) :
-    IsPLCirclePositive T (h ∘ u ∘ i) := by
-  have hpos := hu.conj hmu hh hbij
-  apply hpos.of_eqOn
-  intro y hy
-  have hiy : i y = Function.invFunOn h S y := by
-    calc
-      i y = i (h (Function.invFunOn h S y)) := congrArg i (hbij.invOn_invFunOn.2 hy).symm
-      _ = Function.invFunOn h S y := hi (hbij.surjOn.mapsTo_invFunOn hy)
-  simp only [Function.comp_apply, hiy]
 
 theorem isPLCirclePositive_conj_iff_of_leftInvOn
     {S : Set E} {T : Set F} {u : E → E} {h : E → F} {i : F → E}

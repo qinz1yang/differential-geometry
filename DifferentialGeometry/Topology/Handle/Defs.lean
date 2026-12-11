@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.Defs
+module
+
+public import DifferentialGeometry.Topology.Attachment.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 
@@ -66,19 +70,19 @@ def attachingSphere (k l : ℕ) : Set (StandardHandle k l) :=
 def beltSphere (k l : ℕ) : Set (StandardHandle k l) :=
   {p | p.1 = closedCellCenter k ∧ ‖(p.2 : EuclideanSpace ℝ (Fin l))‖ = 1}
 
-def handleSet (k l : ℕ) : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)) :=
+noncomputable def handleSet (k l : ℕ) : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)) :=
   Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ×ˢ
     Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1
 
-def attachingSet (k l : ℕ) : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)) :=
+noncomputable def attachingSet (k l : ℕ) : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)) :=
   Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 ×ˢ
     Metric.closedBall (0 : EuclideanSpace ℝ (Fin l)) 1
 
-def beltSet (k l : ℕ) : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)) :=
+noncomputable def beltSet (k l : ℕ) : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)) :=
   Metric.closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 ×ˢ
     Metric.sphere (0 : EuclideanSpace ℝ (Fin l)) 1
 
-def cornerSet (k l : ℕ) : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)) :=
+noncomputable def cornerSet (k l : ℕ) : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)) :=
   Metric.sphere (0 : EuclideanSpace ℝ (Fin k)) 1 ×ˢ
     Metric.sphere (0 : EuclideanSpace ℝ (Fin l)) 1
 

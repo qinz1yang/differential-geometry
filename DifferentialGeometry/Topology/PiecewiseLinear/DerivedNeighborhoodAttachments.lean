@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
+
+public section
 
 open Set
 
@@ -30,7 +34,7 @@ theorem iInter_derivedNeighborhoodCell_space (K : Geometry.SimplicialComplex ℝ
         huK hxu (mem_iInter₂.mp hx t ht)
     obtain ⟨D, hD, hDne, rfl⟩ := huK
     refine (dualCell (barycentricSubdivision K) _ _).convexHull_subset_space ?_
-      (openSimplex_subset_convexHull _ hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
     apply (mem_dualCell_faces_iff_of_flag _ hD hDne).mpr
     intro e he y hy
     obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hy

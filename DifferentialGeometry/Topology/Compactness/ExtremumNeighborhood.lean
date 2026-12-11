@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Linarith
+
+public section
 
 open Set
 
@@ -24,7 +28,7 @@ theorem IsCompact.exists_pos_sublevel_subset {M : Type*} [TopologicalSpace M]
     by_contra hxU
     exact hne ⟨x, hx, hxU⟩
 
-theorem IsCompact.exists_pos_superlevel_subset {M : Type*} [TopologicalSpace M]
+private theorem IsCompact.exists_pos_superlevel_subset {M : Type*} [TopologicalSpace M]
     {K U : Set M} (hK : IsCompact K) {f : M → ℝ} (hf : ContinuousOn f K)
     (hU : IsOpen U) {a : ℝ} (hsub : K ∩ f ⁻¹' Ici a ⊆ U) :
     ∃ ε : ℝ, 0 < ε ∧ K ∩ f ⁻¹' Ici (a - ε) ⊆ U := by
@@ -89,7 +93,7 @@ theorem Continuous.exists_pos_sublevel_subset_of_unique_zero
 end
 
 open scoped ENNReal in
-theorem IsCompact.exists_lt_lt_sublevel_subset
+private theorem IsCompact.exists_lt_lt_sublevel_subset
     {X L : Type*} [TopologicalSpace X] [LinearOrder L] [DenselyOrdered L]
     [TopologicalSpace L] [ClosedIicTopology L] {f : X → L} {r R : L} {U : Set X}
     (hK : IsCompact {x | f x ≤ R}) (hf : ContinuousOn f {x | f x ≤ R})
@@ -109,7 +113,6 @@ theorem IsCompact.exists_lt_lt_sublevel_subset
     intro x hx
     by_contra hxU
     exact hne ⟨x, hx.trans hsR.le, hxU⟩
-
 
 open scoped ENNReal in
 theorem IsCompact.exists_lt_lt_ofReal_sublevel_subset
@@ -131,3 +134,35 @@ theorem IsCompact.exists_lt_lt_ofReal_sublevel_subset
     have hsnonpos : s ≤ 0 := (hs.trans_le (min_le_right _ _)).le
     simpa only [ENNReal.ofReal_of_nonpos hsnonpos, ENNReal.ofReal_of_nonpos hrzero.le]
       using hsub
+
+namespace DifferentialGeometry.Topology
+
+theorem exists_collar_of_isCompact_subset_Ioo
+    {X : Type*} [TopologicalSpace X] {C : Set X} (hC : IsCompact C)
+    {f : X → ℝ} (hf : Continuous f) {a b : ℝ} (hab : a < b)
+    (hsub : C ⊆ f ⁻¹' Ioo a b) :
+    ∃ η : ℝ, 0 < η ∧ 2 * η < b - a ∧ C ⊆ f ⁻¹' Ioo (a + η) (b - η) := by
+  set g : X → ℝ := fun x => min (f x - a) (b - f x) with hg
+  have hgc : Continuous g := by fun_prop
+  have hgpos : ∀ x ∈ C, 0 < g x := by
+    intro x hx
+    obtain ⟨h1, h2⟩ := hsub hx
+    exact lt_min (by linarith) (by linarith)
+  rcases C.eq_empty_or_nonempty with hCe | hCne
+  · refine ⟨(b - a) / 4, by linarith, by linarith, ?_⟩
+    rw [hCe]
+    exact empty_subset _
+  · obtain ⟨x₀, hx₀, hmin⟩ := hC.exists_isMinOn hCne hgc.continuousOn
+    have hx₀pos : 0 < g x₀ := hgpos x₀ hx₀
+    refine ⟨min (g x₀ / 2) ((b - a) / 4), lt_min (by positivity) (by linarith), ?_, ?_⟩
+    · have h1 : min (g x₀ / 2) ((b - a) / 4) ≤ (b - a) / 4 := min_le_right _ _
+      linarith
+    · intro x hx
+      have hle : g x₀ ≤ g x := isMinOn_iff.1 hmin x hx
+      have hη1 : min (g x₀ / 2) ((b - a) / 4) ≤ g x₀ / 2 := min_le_left _ _
+      have h2 : 2 * min (g x₀ / 2) ((b - a) / 4) ≤ g x := by linarith
+      have h3 : g x ≤ f x - a := min_le_left _ _
+      have h4 : g x ≤ b - f x := min_le_right _ _
+      refine ⟨?_, ?_⟩ <;> linarith
+
+end DifferentialGeometry.Topology

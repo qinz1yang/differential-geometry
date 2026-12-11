@@ -1,17 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
-import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
+module
 
-/-!
-# CFS04 complete: (SE), (DE) and the span clause for the same selection
+public import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
+public import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
 
-Blueprint `master207B.tex`, CFS04 (`lem:fibration-cloud-neighborhood-spectral`, lines 1922–1965).
-`cfs04_row` is the existing kernel `exists_uniform_cloud_displacement_jets` (weights, spectral
-projector `Q`, displacement `η = Q(z)(z − μ(z))` with their (SE) and (DE) jet bounds on every CFS02
-neighbourhood `B(v, λ r₀)`) together with the last display of the row for the SAME selection,
-weights and projector: with `V = span{x_i − x₀, L_{x_i} : i ∈ J}`, `Q|_{V⊥} = I` and
-`proj_{V⊥} η(z) = proj_{V⊥}(z − x₀)` (`cfs04_orthogonal_span_clause`). The bound
-`dim V ≤ N(k + 1)` of the row is not restated (it is the count `|J| ≤ N` of CFS02 times `k + 1`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -20,12 +12,11 @@ noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
-/-- CFS04 (`lem:fibration-cloud-neighborhood-spectral`), all clauses for one selection. -/
-theorem cfs04_row
+theorem exists_spectral_selection_of_nearest_plane_approximation
     (k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
     ∃ B E : ℕ → ℝ≥0,
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -96,8 +87,8 @@ theorem cfs04_row
   refine ⟨h1, h2, h3, fun x₀ hx₀ v hv => ⟨(h4 x₀ hx₀ v hv).1, (h4 x₀ hx₀ v hv).2.1,
     (h4 x₀ hx₀ v hv).2.2, ?_⟩⟩
   have hℓ : (0 : ℝ) < ℓ := by positivity
-  exact cfs04_orthogonal_span_clause hI.toFinset r
+  exact orthogonal_span_clause hI.toFinset r
     (fun i hi => hrmin.trans_le (hlower i (hIS (hI.mem_toFinset.mp hi)))) P hℓ
     (hI.mem_toFinset.mpr hx₀) hv
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

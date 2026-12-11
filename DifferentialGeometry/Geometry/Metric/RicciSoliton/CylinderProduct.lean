@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialSplitting
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialSplitting
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
+
+public section
 
 set_option autoImplicit false
 
@@ -32,7 +36,7 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_prod_real_line_of_finr
       solitonModelCovering roundThreeCylinderShrinkerMetric
         roundThreeCylinderShrinkerPotential
         (g.prod (euclideanMetric (E := Real))) u Phi := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨s0, psi, hsplit, hpsi⟩ :=
     normalizedGradientRicciSoliton_prod_real_line_potential_splitting h
   obtain ⟨e, b, hemetric, hepotential⟩ :=
@@ -54,7 +58,7 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_prod_real_line_of_finr
     rw [hpsiConst, normGradSqFun_def, gradFun_const] at hnormal
     simp only [map_zero, hscalar, add_zero] at hnormal
     exact (hepotential x).trans hnormal.symm
-  have hemetric' : Diffeomorph.pullbackMetricCross roundTwoSphereShrinkerMetric e = g := by
+  have hemetric' : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross roundTwoSphereShrinkerMetric e = g := by
     convert hemetric using 1
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
@@ -62,8 +66,8 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_prod_real_line_of_finr
     simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
       roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2)]
     norm_num
-  have hinverse : Diffeomorph.pullbackMetricCross g e.symm = roundTwoSphereShrinkerMetric :=
-    Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hemetric'
+  have hinverse : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g e.symm = roundTwoSphereShrinkerMetric :=
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hemetric'
   let T : Real ≃ₘ⟮𝓘(Real, Real), 𝓘(Real, Real)⟯ Real :=
     { toEquiv := Equiv.addRight s0
       contMDiff_toFun := (contDiff_id.add contDiff_const).contMDiff
@@ -90,7 +94,7 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_prod_real_line_of_finr
     have hsurf := congrArg
       (fun k : SmoothRiemannianMetric (𝓡 2)
         (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) => k.inner x.1 v.1 w.1) hinverse
-    erw [Diffeomorph.pullbackMetricCross_inner] at hsurf
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at hsurf
     rw [roundThreeCylinderShrinkerMetric, SmoothRiemannianMetric.prod_inner,
       SmoothRiemannianMetric.prod_inner, hdi]
     simp only [ContinuousLinearMap.prodMap]

@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
-import DifferentialGeometry.Analysis.Parabolic.Moser.BombieriGiusti.Basic
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.BombieriGiusti.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.PolynomialCost
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,10 +16,9 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -195,20 +199,6 @@ theorem canonicalLateBombieriGiustiStepConstant_le_polynomial
   exact hraw.trans (mul_le_mul_of_nonneg_right hcoefficient
     (pow_nonneg hm_nonneg 4))
 
-theorem one_le_canonicalLateBombieriGiustiReverseCost
-    (g : SmoothRiemannianMetric I M)
-    (hdim : 2 < (Module.finrank ℝ E : ℝ))
-    (rho : SmoothScalar g)
-    (τ c d D lower upper : ℝ) (k : ℕ) :
-    1 ≤ canonicalLateBombieriGiustiReverseCost (I := I) (M := M)
-      g hdim rho τ c d D lower upper k := by
-  unfold canonicalLateBombieriGiustiReverseCost
-  exact Real.one_le_rpow
-    (one_le_moserLocalBoundFactor g hdim
-      (bombieriGiustiReciprocalLocalizer rho lower upper k)
-      (by norm_num) _ _ _)
-    (by norm_num)
-
 theorem exists_polynomial_bound_canonicalLateBombieriGiustiReverseCost
     (g : SmoothRiemannianMetric I M)
     (hdim : 2 < (Module.finrank ℝ E : ℝ))
@@ -224,107 +214,58 @@ theorem exists_polynomial_bound_canonicalLateBombieriGiustiReverseCost
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
     exact_mod_cast (by linarith : 0 < (n : ℝ))
-  let theta := parabolicMoserDecay n
   let S := max 1 (localizedSobolevConstant (I := I) (M := M) g hdim)
-  let Abar := canonicalLateBombieriGiustiStepPolynomialCoefficient
+  let A0 := canonicalLateBombieriGiustiStepPolynomialCoefficient
     (I := I) rho τ c D lower upper
-  let base := (theta * Real.log S + Real.log Abar) / (1 - theta) +
-    Real.log 16 * (theta / (1 - theta) ^ 2)
-  let C := Real.exp base
-  have htheta : 0 ≤ theta := (parabolicMoserDecay_pos n).le
-  have hdenom : 0 < 1 - theta := sub_pos.mpr (parabolicMoserDecay_lt_one n)
-  have hS : 1 ≤ S := le_max_left _ _
-  have hAbar : 1 ≤ Abar := by
+  let step : ℕ → ℝ := fun k => max 1 (moserStepConstant (I := I)
+    (bombieriGiustiReciprocalLocalizer rho lower upper k)
+    (bombieriGiustiDescendingLevel τ c (k + 1))
+    (bombieriGiustiLatePivot τ c k)
+    (bombieriGiustiIncreasingLevel d D (k + 1)))
+  have hS : 1 ≤ S := by
+    dsimp only [S]
     exact le_max_left _ _
-  have hbase : 0 ≤ base := by
-    dsimp only [base]
-    exact add_nonneg
-      (div_nonneg
-        (add_nonneg (mul_nonneg htheta (Real.log_nonneg hS))
-          (Real.log_nonneg hAbar)) hdenom.le)
-      (mul_nonneg (Real.log_nonneg (by norm_num))
-        (div_nonneg htheta (sq_nonneg _)))
-  refine ⟨C, ?_, ?_⟩
-  · exact (Real.one_le_exp_iff).2 hbase
-  · intro k
-    let m : ℝ := k + 1
-    let Ak := max 1 (moserStepConstant (I := I)
-      (bombieriGiustiReciprocalLocalizer rho lower upper k)
-      (bombieriGiustiDescendingLevel τ c (k + 1))
-      (bombieriGiustiLatePivot τ c k)
-      (bombieriGiustiIncreasingLevel d D (k + 1)))
-    have hm : 0 < m := by positivity
-    have hAk : 1 ≤ Ak := le_max_left _ _
-    have hAk_bound : Ak ≤ Abar * m ^ 4 := by
+  have hA0 : 1 ≤ A0 := by
+    dsimp only [A0, canonicalLateBombieriGiustiStepPolynomialCoefficient]
+    exact le_max_left _ _
+  have hstep : ∀ k, 1 ≤ step k ∧ step k ≤ A0 * (k + 1 : ℝ) ^ 4 := by
+    intro k
+    refine ⟨?_, ?_⟩
+    · dsimp only [step]
+      exact le_max_left _ _
+    · have hm : (0 : ℝ) < (k + 1 : ℝ) := by
+        exact_mod_cast Nat.succ_pos k
       apply max_le
       · calc
-          1 ≤ m ^ 4 := one_le_pow₀ (by norm_num [m])
-          _ ≤ Abar * m ^ 4 := by
-            exact le_mul_of_one_le_left (pow_nonneg hm.le 4) hAbar
-      · simpa only [Abar, m] using
+          1 ≤ (k + 1 : ℝ) ^ 4 :=
+            one_le_pow₀ (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le k))
+          _ ≤ A0 * (k + 1 : ℝ) ^ 4 :=
+            le_mul_of_one_le_left (pow_nonneg hm.le 4) hA0
+      · simpa only [step, A0] using
           canonicalLateBombieriGiustiStepConstant_le_polynomial
             g rho hτc hcd hdD hlowerUpper k
-    have hlog : Real.log Ak ≤ Real.log Abar + 4 * Real.log m := by
-      have hmono := Real.log_le_log (zero_lt_one.trans_le hAk) hAk_bound
-      rw [Real.log_mul (zero_lt_one.trans_le hAbar).ne'
-          (pow_pos hm 4).ne', Real.log_pow] at hmono
-      norm_num at hmono ⊢
-      exact hmono
-    have hdegree : (((2 * (n + 2) : ℕ) : ℝ)) =
-        4 * (1 - theta)⁻¹ := by
-      calc
-        (((2 * (n + 2) : ℕ) : ℝ)) = 2 * ((n : ℝ) + 2) := by
-          push_cast
-          ring
-        _ = 4 * (1 - parabolicMoserDecay n)⁻¹ := by
-          rw [← two_mul_inv_one_sub_parabolicMoserDecay]
-          ring
-        _ = 4 * (1 - theta)⁻¹ := by rfl
-    have hscaled : Real.log Ak * (1 - theta)⁻¹ ≤
-        (Real.log Abar + 4 * Real.log m) * (1 - theta)⁻¹ :=
-      mul_le_mul_of_nonneg_right hlog (inv_nonneg.mpr hdenom.le)
-    have hexponent :
-        (((theta * Real.log S + Real.log Ak) / 2) / (1 - theta) +
-            (Real.log 16 / 2) *
-              (theta / (1 - theta) ^ 2)) +
-          (((theta * Real.log S + Real.log Ak) / 2) / (1 - theta) +
-            (Real.log 16 / 2) *
-              (theta / (1 - theta) ^ 2)) ≤
-          base + (((2 * (n + 2) : ℕ) : ℝ) * Real.log m) := by
-      rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv]
-      calc
-        _ = theta * Real.log S * (1 - theta)⁻¹ +
-              Real.log Ak * (1 - theta)⁻¹ +
-              Real.log 16 * theta * ((1 - theta) ^ 2)⁻¹ := by ring
-        _ ≤ theta * Real.log S * (1 - theta)⁻¹ +
-              (Real.log Abar + 4 * Real.log m) * (1 - theta)⁻¹ +
-              Real.log 16 * theta * ((1 - theta) ^ 2)⁻¹ := by
-          gcongr
-        _ = base + (4 * (1 - theta)⁻¹) * Real.log m := by
-          dsimp only [base]
-          rw [div_eq_mul_inv, div_eq_mul_inv]
-          ring
-        _ = base + (((2 * (n + 2) : ℕ) : ℝ) * Real.log m) := by
-          rw [hdegree]
-    unfold canonicalLateBombieriGiustiReverseCost
-    rw [moserLocalBoundFactor_eq_exp, Real.rpow_two, pow_two,
-      ← Real.exp_add]
-    calc
-      Real.exp
-          ((((theta * Real.log S + Real.log Ak) / 2) / (1 - theta) +
-              (Real.log 16 / 2) *
-                (theta / (1 - theta) ^ 2)) +
-            (((theta * Real.log S + Real.log Ak) / 2) / (1 - theta) +
-              (Real.log 16 / 2) *
-                (theta / (1 - theta) ^ 2))) ≤
-          Real.exp
-            (base + (((2 * (n + 2) : ℕ) : ℝ) * Real.log m)) := by
-        exact Real.exp_le_exp.mpr hexponent
-      _ = Real.exp base * Real.exp
-          (((2 * (n + 2) : ℕ) : ℝ) * Real.log m) := Real.exp_add _ _
-      _ = C * m ^ (2 * (n + 2)) := by
-        rw [Real.exp_nat_mul (Real.log m) (2 * (n + 2)), Real.exp_log hm]
-      _ = C * (k + 1 : ℝ) ^ (2 * (Module.finrank ℝ E + 2)) := by rfl
+  have hexp : 4 * ((1 - parabolicMoserDecay n)⁻¹) ^ (0 + 1) ≤
+      ((2 * (n + 2) : ℕ) : ℝ) := by
+    rw [Nat.zero_add, pow_one]
+    have h := two_mul_inv_one_sub_parabolicMoserDecay (n := n)
+    push_cast
+    linarith
+  obtain ⟨C, hC, hbound⟩ :=
+    exists_polynomial_bound_reverse_cost_of_step_envelope_le
+      (n := n) (A := A0) (S := S) (e := 2 * (n + 2))
+      hA0 hS 0 hexp step hstep
+  refine ⟨C, hC, fun k => ?_⟩
+  have hcost : canonicalLateBombieriGiustiReverseCost
+        (I := I) (M := M) g hdim rho τ c d D lower upper k =
+      moserStepEnvelopeReverseCost n 0 S step k := by
+    dsimp only [canonicalLateBombieriGiustiReverseCost,
+      moserStepEnvelopeReverseCost, S, step, n]
+    rw [moserLocalBoundFactor_eq_exp, Real.rpow_two, pow_two, ← Real.exp_add]
+    rw [pow_zero, mul_one]
+    congr 1
+    ring
+  rw [hcost]
+  simpa only [n] using hbound k
 
 theorem summable_canonicalLateBombieriGiustiThreshold
     (g : SmoothRiemannianMetric I M)
@@ -342,8 +283,13 @@ theorem summable_canonicalLateBombieriGiustiThreshold
       g hdim rho hτc hcd hdD hlowerUpper with ⟨C, hC, hbound⟩
   exact summable_geometric_mul_bombieriGiustiThreshold_of_polynomial_le
     (2 * (Module.finrank ℝ E + 2)) hp₀ hc₀ hC
-    (fun k => one_le_canonicalLateBombieriGiustiReverseCost
-      g hdim rho τ c d D lower upper k)
+    (fun k => by
+      rw [canonicalLateBombieriGiustiReverseCost]
+      exact Real.one_le_rpow
+        (one_le_moserLocalBoundFactor g hdim
+          (bombieriGiustiReciprocalLocalizer rho lower upper k)
+          (by norm_num) _ _ _)
+        (by norm_num))
     hbound
 
 theorem localizedSpacetimeRpowNorm_inv_le_canonicalLateBombieriGiustiReverseCost_of_supersolution
@@ -440,7 +386,7 @@ theorem localizedSpacetimeRpowNorm_inv_le_canonicalLateBombieriGiustiReverseCost
         (I := I) (M := M) g hdim localizer
           (bombieriGiustiSpatialCutoff rho lower upper k) u hu hpos
           hp hpp₀.le haOuterPivot hpivotbOuter haOuterInner.le hpivotInner
-          haInnerbInner hbInnerOuter
+          hbInnerOuter
           (one_lt_bombieriGiustiReciprocalLocalizer_of_ne_zero
             rho hlowerUpper k)
           (bombieriGiustiSpatialCutoff_le_reciprocalLocalizer
@@ -457,8 +403,13 @@ theorem localizedSpacetimeRpowNorm_inv_le_canonicalLateBombieriGiustiReverseCost
         rho hlowerUpper k)
   have hcost : 0 ≤ canonicalLateBombieriGiustiReverseCost (I := I) (M := M)
       g hdim rho τ c d D lower upper k :=
-    zero_le_one.trans (one_le_canonicalLateBombieriGiustiReverseCost
-      g hdim rho τ c d D lower upper k)
+    zero_le_one.trans (by
+      rw [canonicalLateBombieriGiustiReverseCost]
+      exact Real.one_le_rpow
+        (one_le_moserLocalBoundFactor g hdim
+          (bombieriGiustiReciprocalLocalizer rho lower upper k)
+          (by norm_num) _ _ _)
+        (by norm_num))
   change localizedSpacetimeRpowNorm (I := I) (M := M)
       (bombieriGiustiSpatialCutoff rho lower upper k) inv p₀ aInner bInner ≤
     canonicalLateBombieriGiustiReverseCost (I := I) (M := M)
@@ -551,8 +502,13 @@ theorem fixed_bombieri_giusti_late_reciprocal_bound_of_summable
       (bombieriGiustiDescendingLevel τ c)
       (bombieriGiustiIncreasingLevel d D)
       C hC hP u hu hpos (τ := τ) (D := D) hp₀
-      (fun k => one_le_canonicalLateBombieriGiustiReverseCost
-        g hdim rho τ c d D lower upper k)
+      (fun k => by
+        rw [canonicalLateBombieriGiustiReverseCost]
+        exact Real.one_le_rpow
+          (one_le_moserLocalBoundFactor g hdim
+            (bombieriGiustiReciprocalLocalizer rho lower upper k)
+            (by norm_num) _ _ _)
+          (by norm_num))
       hmeasure hmeasure_le_one
       (fun k => (bombieriGiustiDescendingLevel_strictAnti hτc
         (Nat.lt_succ_self k)).le)

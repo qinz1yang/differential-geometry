@@ -1,15 +1,18 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Globalization
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 noncomputable section
 
-open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 
@@ -68,9 +71,9 @@ theorem compactLimit_eventually_globalizes
     rw [hsource]
     exact isCompact_univ
   have htarget : (Φ.partialDiffeomorph k).target = Set.univ :=
-    partialDiffeomorph_target_eq_univ_of_compact_source (Φ.partialDiffeomorph k)
+    Topology.Manifold.partialDiffeomorph_target_eq_univ_of_compact_source (Φ.partialDiffeomorph k)
       hsourceCompact ⟨L.basepoint, Φ.base_mem k⟩
-  let e := globalDiffeomorphOfUniv (Φ.partialDiffeomorph k) hsource htarget
+  let e := Topology.Manifold.globalDiffeomorphOfUniv (Φ.partialDiffeomorph k) hsource htarget
   refine ⟨hsource, htarget, e, ?_, ?_, ?_, e.toHomeomorph.compactSpace⟩
   · intro x
     rfl
@@ -80,4 +83,4 @@ theorem compactLimit_eventually_globalizes
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

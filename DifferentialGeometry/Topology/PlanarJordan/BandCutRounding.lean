@@ -1,15 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalDefining
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
-import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.Topology.PlanarJordan.BandCutCorners
-import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
-import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.DisjointUnion
+module
+
+public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalDefining
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.DisjointUnion
+public import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
+public import DifferentialGeometry.Topology.PlanarJordan.BandCutCorners
+public import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -99,9 +98,10 @@ theorem exists_band_corner_chart
     exact (by decide : (0 : Fin 2) ≠ 1) (h₀.symm.trans h₁)
   let e := e₀.disjointUnion e₁ hs ht
   have hEi₀ (z : ℝ × ℝ) (hz : z ∈ U) : e.symm (0, z) = B (-1 * (1 - z.1), b * z.2) :=
-    e₀.disjointUnion_symm_apply_of_mem_left e₁ hs ht ⟨rfl, hz⟩
+    ite_eq_left (show (0, z) ∈ e₀.target from ⟨rfl, hz⟩)
   have hEi₁ (z : ℝ × ℝ) (hz : z ∈ U) : e.symm (1, z) = B (1 - z.1, b * z.2) := by
-    have h := e₀.disjointUnion_symm_apply_of_mem_right e₁ hs ht (x := (1, z)) ⟨rfl, hz⟩
+    have h : e.symm (1, z) = e₁.symm (1, z) :=
+      ite_eq_right (show (1, z) ∉ e₀.target from fun he => disjoint_left.mp ht he (show (1, z) ∈ e₁.target from ⟨rfl, hz⟩))
     change e.symm (1, z) = B (1 * (1 - z.1), b * z.2) at h
     simpa only [one_mul] using h
   have hby (y : ℝ) : b * y ∈ Ioo (-k) k ↔ y ∈ Ioo (-k) k := by

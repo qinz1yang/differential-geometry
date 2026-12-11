@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.LoopSpace.JoinedLoop
-import Mathlib.Analysis.Calculus.Deriv.CompMul
-import DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
-import DifferentialGeometry.Topology.LoopSpace.InverseLipschitz
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.CompMul
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.TraceCompactness
+public import DifferentialGeometry.Topology.LoopSpace.InverseLipschitz
+public import DifferentialGeometry.Topology.LoopSpace.JoinedLoop
+
+public section
 
 noncomputable section
 
@@ -170,7 +174,7 @@ theorem joinedLoop_affine_arc_energy_and_norm_bound
   have hb₁ : b 1 = a 0 := by simpa [b] using ha₀.symm
   have haosc (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : ‖a t - a 0‖ ≤ Real.sqrt E := by
     apply Real.le_sqrt_of_sq_le
-    have h := Sobolev.norm_sub_sq_le_mul_dist_of_integral_deriv_sq_le ha (le_refl E)
+    have h := Calculus.Compactness.Interval.norm_sub_sq_le_mul_dist_of_integral_deriv_sq_le ha (le_refl E)
       ht (show (0 : ℝ) ∈ Icc 0 1 by norm_num)
     have ht1 : |t - 0| ≤ 1 := by rw [sub_zero, abs_of_nonneg ht.1]; exact ht.2
     exact h.trans ((mul_le_mul_of_nonneg_left ht1 hE).trans_eq (mul_one E))
@@ -192,7 +196,7 @@ theorem joinedLoop_affine_arc_energy_and_norm_bound
     simp only [mul_pow, hsqrt]
     ring
   let C : ℝ := 1 + 2 * (KΓ : ℝ) * (J : ℝ)
-  have hC : 1 ≤ C := le_add_of_nonneg_right (by positivity)
+  have : 1 ≤ C := le_add_of_nonneg_right (by positivity)
   have haBall : MapsTo a (Icc (0 : ℝ) 1) (Metric.closedBall (a 0) (C * Real.sqrt E)) := by
     intro t ht
     rw [Metric.mem_closedBall, dist_eq_norm]

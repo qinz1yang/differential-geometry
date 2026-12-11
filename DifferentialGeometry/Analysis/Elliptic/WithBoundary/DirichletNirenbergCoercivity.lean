@@ -1,17 +1,18 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergForm
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergForm
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
+open DifferentialGeometry.Analysis.Integration.Measure
 open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
@@ -26,9 +27,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 theorem dirichletWeakFormCompl_volumeDensity_nirenberg_lower_bound
     {q : SmoothRiemannianMetric I_hs M}
     (h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -40,8 +38,8 @@ theorem dirichletWeakFormCompl_volumeDensity_nirenberg_lower_bound
     (hequiv : ∀ x : M, ∀ w : TangentSpace I_hs x,
       Cg⁻¹ * q.inner x w w ≤ h.inner x w w ∧ h.inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_hs) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+    (hvol : Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h ≤
+      Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (φ : C^∞⟮I_hs, M; ℝ⟯)
     (hφ : ∀ z ∈ Ω, densityOnEuclid q α z *
       φ ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) = 1)
@@ -50,7 +48,7 @@ theorem dirichletWeakFormCompl_volumeDensity_nirenberg_lower_bound
     (hηs : Metric.cthickening |s| (tsupport η) ⊆ Ω) (u : H1ComplDirichlet q)
     (hηb : ∀ z, |η z| ≤ 1) {lam L : ℝ} (hlam : 0 < lam) :
     let e := toEuclidean (E := EuN)
-    let ρ := fun (z : EuStd) => chartDensityOnE (I := I_hs) h α (e.symm z)
+    let ρ := fun (z : EuStd) => Chart.chartDensityOnE (I := I_hs) h α (e.symm z)
     let A := fun (i j : Fin (Module.finrank ℝ EuN)) (z : EuStd) => chartInvGramOnE (I := I_hs) h α i j (e.symm z)
     let B := fun (i : Fin (Module.finrank ℝ EuN)) (z : EuStd) => chartCoeffOnE (I := I_hs) α X i (e.symm z)
     let U := fun (z : EuStd) => H1ComplDirichletToLp q u ((extChartAt I_hs α).symm (e.symm z))
@@ -80,7 +78,7 @@ theorem dirichletWeakFormCompl_volumeDensity_nirenberg_lower_bound
   intro e ρ A B U P D R hcoer hAL hRL hBL hηd d ε Cg Cw C
   have htarget : closure Ω ⊆ chartTargetEuclid (I := I_hs) α := hΩs.trans (image_mono interior_subset)
   have hU : MemLp U 2 (volume.restrict Ω) :=
-    (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
+    (memWkp_chartInverse q α hΩ hΩc hΩs u).memLp
   have hAcont (i j) : ContinuousOn (A i j) Ω :=
     (invGramOnEuclid_contDiffOn h α i j).continuousOn.mono (subset_closure.trans htarget)
   have hRcont (i j) : ContinuousOn (R i j) Ω :=
@@ -96,4 +94,4 @@ theorem dirichletWeakFormCompl_volumeDensity_nirenberg_lower_bound
   exact hflux.2.trans_eq (congrArg (fun t : ℝ => t +
     C * ((∑ i, ∫ z in tsupport η, (D i u z)^2) + ∫ z in tsupport η, (Sobolev.diffQuot k s U z)^2)) heq).symm
 
-end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

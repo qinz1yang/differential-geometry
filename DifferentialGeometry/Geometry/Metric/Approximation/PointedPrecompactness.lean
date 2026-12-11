@@ -1,23 +1,17 @@
-import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
-import DifferentialGeometry.Topology.MetricSpace.CountableNetLabels
-import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Topology.MetricSpace.CountableNetLabels
+public import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
+
+public section
 
 set_option autoImplicit false
 open Filter Set
 open scoped Topology
 
-namespace GC.MetricGeometry
-
-private theorem exists_level (R η : ℝ) (hη : 0 < η) :
-    ∃ m : ℕ, R < (m : ℝ) + 1 ∧ ((m : ℝ) + 1)⁻¹ < η := by
-  obtain ⟨m, hm⟩ := exists_nat_gt (max R η⁻¹)
-  refine ⟨m, by linarith [le_max_left R η⁻¹], ?_⟩
-  have hmη : η⁻¹ < (m : ℝ) := lt_of_le_of_lt (le_max_right R η⁻¹) hm
-  rw [← one_div]
-  apply (one_div_lt (by positivity : (0 : ℝ) < (m : ℝ) + 1) hη).mpr
-  rw [one_div]
-  linarith
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v
 variable {L : Type u} [Countable L]
@@ -61,13 +55,28 @@ theorem exists_pointedGHConverges_of_countable_nets
   have hproper : ProperSpace Y := by
     apply Metric.properSpace_of_finite_nets_at_basepoint z (z o)
     intro R hR η hη
-    obtain ⟨m, hmR, hmη⟩ := exists_level R η hη
+    obtain ⟨m, hmR, hmη⟩ : ∃ m : ℕ, R < (m : ℝ) + 1 ∧ ((m : ℝ) + 1)⁻¹ < η := by
+      obtain ⟨m, hm⟩ := exists_nat_gt (max R η⁻¹)
+      refine ⟨m, by linarith [le_max_left R η⁻¹], ?_⟩
+      have hmη : η⁻¹ < (m : ℝ) := lt_of_le_of_lt (le_max_right R η⁻¹) hm
+      rw [← one_div]
+      apply (one_div_lt (by positivity : (0 : ℝ) < (m : ℝ) + 1) hη).mpr
+      rw [one_div]
+      linarith
     refine ⟨F m, fun y hy => ?_⟩
     obtain ⟨a, ha, hya⟩ := htarget m y (hy.trans hmR)
     exact ⟨a, ha, hya.trans hmη.le⟩
   refine ⟨hproper, inferInstance, ?_⟩
   intro R ε hε hεR
-  obtain ⟨m, hmR, hmη⟩ := exists_level R (ε / 4) (by linarith)
+  obtain ⟨m, hmR, hmη⟩ : ∃ m : ℕ, R < (m : ℝ) + 1 ∧ ((m : ℝ) + 1)⁻¹ < ε / 4 := by
+      obtain ⟨m, hm⟩ := exists_nat_gt (max R (ε / 4)⁻¹)
+      refine ⟨m, by linarith [le_max_left R (ε / 4)⁻¹], ?_⟩
+      have hmη : (ε / 4)⁻¹ < (m : ℝ) :=
+        lt_of_le_of_lt (le_max_right R (ε / 4)⁻¹) hm
+      rw [← one_div]
+      apply (one_div_lt (by positivity : (0 : ℝ) < (m : ℝ) + 1) (by linarith : 0 < ε / 4)).mpr
+      rw [one_div]
+      linarith
   let η : ℝ := ((m : ℝ) + 1)⁻¹
   have hη : 0 < η := by dsimp [η]; positivity
   have hηε : 3 * η < ε := by dsimp [η]; linarith
@@ -126,4 +135,4 @@ theorem exists_pointedGHConverges_of_uniform_finite_nets (p : ∀ n, X n)
   obtain ⟨N, hN⟩ := hnets R hR η hη
   exact ⟨N, 0, fun n _ => hN n⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

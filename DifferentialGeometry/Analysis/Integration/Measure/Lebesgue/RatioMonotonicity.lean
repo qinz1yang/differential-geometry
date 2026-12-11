@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.Order.Interval.Set.Disjoint
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.Order.Interval.Set.Disjoint
+
+public section
 
 open Set
 open scoped ENNReal
@@ -61,21 +65,5 @@ theorem setLIntegral_Iic_mul_setLIntegral_Iic_le
     measurableSet_Iic (Iic_subset_Iic.mpr hsR) hf hg
   intro a ha b hb
   exact hcross (ha.trans (lt_of_not_ge hb.2).le) hb.1
-
-theorem setLIntegral_Ioc_mul_setLIntegral_Ioc_le
-    {α : Type*} [LinearOrder α] [TopologicalSpace α]
-    [MeasurableSpace α] [OpensMeasurableSpace α] [ClosedIicTopology α]
-    {μ : Measure α} {f g : α → ℝ≥0∞} {l s R : α}
-    (hf : AEMeasurable f (μ.restrict (Ioc l R)))
-    (hg : AEMeasurable g (μ.restrict (Ioc l R)))
-    (hcross : ∀ ⦃a b : α⦄, l < a → a ≤ b → b ≤ R → f b * g a ≤ f a * g b)
-    (hsR : s ≤ R) :
-    (∫⁻ x in Ioc l R, f x ∂μ) * (∫⁻ x in Ioc l s, g x ∂μ) ≤
-      (∫⁻ x in Ioc l s, f x ∂μ) * ∫⁻ x in Ioc l R, g x ∂μ := by
-  apply setLIntegral_mul_setLIntegral_le_of_forall_mul_le measurableSet_Ioc
-    measurableSet_Ioc (Ioc_subset_Ioc le_rfl hsR) hf hg
-  intro a ha b hb
-  have hsb : s < b := lt_of_not_ge (fun hbs => hb.2 ⟨hb.1.1, hbs⟩)
-  exact hcross ha.1 (ha.2.trans hsb.le) hb.1.2
 
 end MeasureTheory

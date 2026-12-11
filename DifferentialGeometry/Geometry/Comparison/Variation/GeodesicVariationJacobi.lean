@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
+
+public section
 
 set_option autoImplicit false
 
@@ -7,10 +11,11 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -19,9 +24,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -29,16 +33,16 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless]
   [T2Space M] in
 theorem covDerivAlong_varFst_eq_covDerivAlong_varSnd
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (s t : ℝ) :
-    covSnd (I := I) g f (fun r v => varFst (I := I) f r v) s t =
-      covFst (I := I) g f (fun r v => varSnd (I := I) f r v) s t := by
-  have h := congrFun (commute_ds_dt_intrinsic_shifted (I := I) g f hf t) s
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (s t : ℝ) :
+    Variation.Covariant.TwoParameterFields.covSnd (I := I) g f (fun r v => Variation.Covariant.TwoParameterFields.varFst (I := I) f r v) s t =
+      Variation.Covariant.TwoParameterFields.covFst (I := I) g f (fun r v => Variation.Covariant.TwoParameterFields.varSnd (I := I) f r v) s t := by
+  have h := congrFun (Variation.Covariant.commute_ds_dt_intrinsic_shifted (I := I) g f hf t) s
   exact h.symm
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [FiniteDimensional ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
 private theorem slice_contMDiff (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (s : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (s : ℝ) :
     ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) (fun v : ℝ => f s v) := by
   have hincl : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
       (fun v : ℝ => (s, v)) := contMDiff_const.prodMk contMDiff_id
@@ -47,10 +51,10 @@ private theorem slice_contMDiff (f : ℝ → ℝ → M)
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem isJacobiAlong_varFst_of_isGeodesic
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f)
+    (hf : Coordinates.IsSmoothVariation (I := I) f)
     (hgeo : ∀ s : ℝ, IsGeodesic (I := I) g (fun v : ℝ => f s v)) :
-    IsJacobiAlong (I := I) g (fun v : ℝ => f 0 v)
-      (fun v : ℝ => varFst (I := I) f 0 v) := by
+    Variation.Jacobi.IsJacobiAlong (I := I) g (fun v : ℝ => f 0 v)
+      (fun v : ℝ => Variation.Covariant.TwoParameterFields.varFst (I := I) f 0 v) := by
   classical
   intro t₀
   have hslice_acc : ∀ s : ℝ,
@@ -59,7 +63,7 @@ theorem isJacobiAlong_varFst_of_isGeodesic
     intro s
     have hsliceC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun v : ℝ => f s v) t₀ :=
       (slice_contMDiff (I := I) f hf s).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    exact ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g _ t₀ hsliceC2 ((hgeo s).hasGeodesicEquationAt t₀)
   have houterL : DifferentiableAt ℝ
       (chartRepAt (I := I) (fun s : ℝ => f s t₀)
@@ -77,14 +81,14 @@ theorem isJacobiAlong_varFst_of_isGeodesic
       (fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u' : ℝ => f u u') v (1 : ℝ)) 0)
       = (fun v : ℝ => covDerivAlong (I := I) g (fun v' : ℝ => f 0 v')
         (fun v' : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f u v') 0 (1 : ℝ)) v) :=
-    funext fun v => commute_ds_dt_intrinsic (I := I) g f hf v
+    funext fun v => FirstVariation.commute_ds_dt_intrinsic (I := I) g f hf v
   have houterR : DifferentiableAt ℝ
       (chartRepAt (I := I) (fun v : ℝ => f 0 v)
         (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => f u v)
           (fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u' : ℝ => f u u') v (1 : ℝ)) 0) t₀) t₀ := by
     rw [hfields]
-    exact variationField_covDeriv_chartRep_differentiableAt (I := I) g f hf t₀
-  have hcomm := commute_ds_dt_curvature (I := I) g f hf t₀ houterL houterR
+    exact FirstVariation.variationField_covDeriv_chartRep_differentiableAt (I := I) g f hf t₀
+  have hcomm := Variation.Covariant.commute_ds_dt_curvature (I := I) g f hf t₀ houterL houterR
   have hT1 : covDerivAlong (I := I) g (fun s : ℝ => f s t₀)
       (fun s : ℝ => covDerivAlong (I := I) g (fun v : ℝ => f s v)
         (fun v : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f s u) v (1 : ℝ)) t₀) 0 = 0 := by
@@ -93,12 +97,12 @@ theorem isJacobiAlong_varFst_of_isGeodesic
         = (fun s : ℝ => (0 : TangentSpace I ((fun s' : ℝ => f s' t₀) s))) :=
       funext hslice_acc
     rw [hfun]
-    exact covDerivAlong_zero (I := I) g (fun s' : ℝ => f s' t₀) 0
+    exact ParallelTransport.Derivative.covDerivAlong_zero (I := I) g (fun s' : ℝ => f s' t₀) 0
   rw [hT1, hfields, zero_sub, neg_eq_iff_eq_neg] at hcomm
   change covDerivAlong (I := I) g (fun v : ℝ => f 0 v)
       (fun v : ℝ => covDerivAlong (I := I) g (fun v' : ℝ => f 0 v')
         (fun v' : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f u v') 0 (1 : ℝ)) v) t₀
-    + (riemannOp (LeviCivita (I := I) g) (f 0 t₀))
+    + (riemannOp (leviCivitaConnection (I := I) g) (f 0 t₀))
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f u t₀) 0 (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f 0 u) t₀ (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => f 0 u) t₀ (1 : ℝ)) = 0
@@ -107,13 +111,13 @@ theorem isJacobiAlong_varFst_of_isGeodesic
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem isJacobiAlong_varFst_of_isGeodesic_at
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f)
+    (hf : Coordinates.IsSmoothVariation (I := I) f)
     (hgeo : ∀ s : ℝ, IsGeodesic (I := I) g (fun v : ℝ => f s v)) (s₀ : ℝ) :
-    IsJacobiAlong (I := I) g (fun v : ℝ => f s₀ v)
-      (fun v : ℝ => varFst (I := I) f s₀ v) := by
+    Variation.Jacobi.IsJacobiAlong (I := I) g (fun v : ℝ => f s₀ v)
+      (fun v : ℝ => Variation.Covariant.TwoParameterFields.varFst (I := I) f s₀ v) := by
   classical
   set fsh : ℝ → ℝ → M := fun a v => f (s₀ + a) v with hfsh
-  have hfsh_smooth : IsSmoothVariation (I := I) fsh := by
+  have hfsh_smooth : Coordinates.IsSmoothVariation (I := I) fsh := by
     have hshift : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
         (fun q : ℝ × ℝ => (s₀ + q.1, q.2)) :=
       (contMDiff_const.add contMDiff_fst).prodMk contMDiff_snd
@@ -125,19 +129,19 @@ theorem isJacobiAlong_varFst_of_isGeodesic_at
     funext v
     change f (s₀ + 0) v = f s₀ v
     rw [add_zero]
-  have hfield : ∀ v : ℝ, varFst (I := I) fsh 0 v = varFst (I := I) f s₀ v :=
-    fun v => varFst_shift (I := I) f hf s₀ v
+  have hfield : ∀ v : ℝ, Variation.Covariant.TwoParameterFields.varFst (I := I) fsh 0 v = Variation.Covariant.TwoParameterFields.varFst (I := I) f s₀ v :=
+    fun v => Variation.Covariant.varFst_shift (I := I) f hf s₀ v
   intro t
   have ht := hbase t
   rw [hcurve] at ht
-  have hfieldfun : (fun v : ℝ => varFst (I := I) fsh 0 v)
-      = fun v : ℝ => varFst (I := I) f s₀ v := funext hfield
+  have hfieldfun : (fun v : ℝ => Variation.Covariant.TwoParameterFields.varFst (I := I) fsh 0 v)
+      = fun v : ℝ => Variation.Covariant.TwoParameterFields.varFst (I := I) f s₀ v := funext hfield
   rw [hfieldfun] at ht
   exact ht
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end

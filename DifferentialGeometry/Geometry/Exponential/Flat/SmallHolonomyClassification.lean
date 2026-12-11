@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.SixElementHolonomy
-import DifferentialGeometry.Geometry.Exponential.Flat.HolonomyCardinality
-import Mathlib.GroupTheory.SpecificGroups.KleinFour
+module
 
-/-!
-A four-element group is cyclic or actually Klein four. Combined with the internally proved
-six-element free affine case and actual holonomy cardinal cases, this dispatches the actual
-cardinal-at-most-six branch without a cyclic or Klein classification premise.
--/
+public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+public import DifferentialGeometry.Geometry.Exponential.Flat.HolonomyCardinality
+public import DifferentialGeometry.Geometry.Exponential.Flat.SixElementHolonomy
+
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -68,4 +66,4 @@ theorem affineFree_small_holonomy_classification (G : Subgroup (E3 ≃ᵃⁱ[ℝ
   · omega
   · omega
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

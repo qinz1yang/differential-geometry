@@ -1,5 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import Mathlib
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Probability.Density
+
+@[expose] public section
 
 /-!
 # Common Prelude

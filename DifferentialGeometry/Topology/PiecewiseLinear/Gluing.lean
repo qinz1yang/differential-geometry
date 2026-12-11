@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 open Set Topology
 
@@ -312,7 +317,7 @@ structure IsGlueIso : Prop where
 
 variable {A₁ A₂ ψ ψ'}
 
-theorem IsGlueIso.symm (h : IsGlueIso A₁ A₂ ψ ψ') : IsGlueIso A₂ A₁ ψ' ψ :=
+protected theorem IsGlueIso.symm (h : IsGlueIso A₁ A₂ ψ ψ') : IsGlueIso A₂ A₁ ψ' ψ :=
   ⟨h.image₂, h.image₁, h.right, h.left⟩
 
 theorem IsGlueIso.singleton_mem (h : IsGlueIso A₁ A₂ ψ ψ') {v : E} (hv : {v} ∈ A₁.faces) :
@@ -797,7 +802,7 @@ end GlueMap
 theorem mem_faces_of_mem_relDerived_of_forall_singleton_mem {K L L' : Geometry.SimplicialComplex ℝ
     E}
     {c : Finset E → E} (hL : L.faces ⊆ K.faces) (hL' : IsSubdivision L' L)
-    (hc : ∀ s ∈ K.faces, c s ∈ openSimplex s) [DecidableEq E] {f : Finset E}
+    (hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s) [DecidableEq E] {f : Finset E}
     (hf : f ∈ (relDerived hL hL' hc).faces) (hv : ∀ v ∈ f, {v} ∈ L'.faces) : f ∈ L'.faces := by
   obtain ⟨τ, d, hrel, rfl⟩ := (mem_relDerived_faces_iff hL hL' hc).mp hf
   have hd : d = ∅ := by

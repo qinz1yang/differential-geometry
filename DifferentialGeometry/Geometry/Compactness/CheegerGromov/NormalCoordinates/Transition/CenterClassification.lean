@@ -1,5 +1,9 @@
-import Mathlib.Topology.EMetricSpace.Defs
-import Mathlib.Order.Filter.Basic
+module
+
+public import Mathlib.Topology.EMetricSpace.Defs
+public import Mathlib.Order.Filter.Basic
+
+public section
 
 section
 
@@ -44,6 +48,5 @@ theorem eq_swap_of_eventually_edist_lt_or_ge
   · rfl
 
 end EMetric
-
 
 end

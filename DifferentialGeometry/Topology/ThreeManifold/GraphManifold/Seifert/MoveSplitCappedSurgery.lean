@@ -1,38 +1,49 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+module
 
-/-!
-# Sphere surgery along the split sphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
 
-Lane N2c, tier 2 (first step). The cut-cap constructor `sphereSystemCapping` applied to the
-explicit split tube `splitSeamTube` gives a spherical cut-cap transition of `Q` whose tube system
-is that tube on the nose, with middle sphere `splitSeamSphere`, and the dichotomy of
-`singleSphereSurgery`: `Q ≅ A # B` for the two capped sides when they lie in different
-components, `Q ≅ A # S² × S¹` otherwise (`exists_splitSeamSurgery`). Unlike
-`exists_sphereSurgery`, the tube is the explicit one, so the cores and caps of the transition
-are related to the presentation through `SplitTube.SplitCharts`.
-
-The tube avoids every piece other than the solid torus and the host (`tubeMap_ne_cutMap`): its
-points are reconstruction images of interior points of the two pieces or of points of the seam
-torus `j`.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-namespace ElementaryPresentation
+
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem exists_splitSeamSurgery (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem exists_splitSeamSurgery (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsSplitSeam j b)
     (hlin : E.IsLinearSeam j) :
     ∃ (P : ClosedOrientedManifold.{u} 3)
@@ -61,7 +72,7 @@ theorem exists_splitSeamSurgery (E : ElementaryPresentation (NoCuts.carrier Q))
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-theorem seamMap_zero_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem seamMap_zero_ne_cutMap (E : ElementaryPresentation (Geometrization.carrier Q))
     {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b) (t : Torus)
     {k : Fin E.toTorus.components.count} (hkV : k ≠ E.seamPiece j b)
     (hkH : k ≠ E.hostPiece j b) {y : E.toTorus.cutCarrier.Carrier}
@@ -72,31 +83,31 @@ theorem seamMap_zero_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
   rw [E.sidePiece_seamSide] at hy0
   rcases E.toTorus.cutMap_eq_cases he with he' | ⟨k', ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
   · rw [he'] at hy0
-    exact hkV (TorusPresentation.eq_of_mem_piece' _ hy hy0)
+    exact hkV (TorusPresentation.eq_of_mem_piece _ hy hy0)
   · have hV : E.seamPiece k' true = E.seamPiece j b :=
-      TorusPresentation.eq_of_mem_piece' _ (E.toTorus.left_owned k' h1) hy0
+      TorusPresentation.eq_of_mem_piece _ (E.toTorus.left_owned k' h1) hy0
     obtain ⟨rfl, rfl⟩ := E.eq_of_seamPiece_eq_of_isSplitSeam h hV
-    exact hkH (TorusPresentation.eq_of_mem_piece' _ hy (E.toTorus.right_owned _ h2))
+    exact hkH (TorusPresentation.eq_of_mem_piece _ hy (E.toTorus.right_owned _ h2))
   · have hV : E.seamPiece k' false = E.seamPiece j b :=
-      TorusPresentation.eq_of_mem_piece' _ (E.toTorus.right_owned k' h1) hy0
+      TorusPresentation.eq_of_mem_piece _ (E.toTorus.right_owned k' h1) hy0
     obtain ⟨rfl, rfl⟩ := E.eq_of_seamPiece_eq_of_isSplitSeam h hV
-    exact hkH (TorusPresentation.eq_of_mem_piece' _ hy (E.toTorus.left_owned _ h2))
+    exact hkH (TorusPresentation.eq_of_mem_piece _ hy (E.toTorus.left_owned _ h2))
 
 theorem pieceChart_ne_cutMap {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (i : Fin T.components.count) {k₀ : ℕ} (B : PlanarBase.{u} k₀)
-    (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+    (Θ : (B.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
       T.cutCarrier.model⟯ T.components.piece i) (g : ℂ → B.surface.Carrier) {q : ℂ × Circle}
-    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (SurfaceModel.model B.surface.kind) ∞ g q.1)
+    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind) ∞ g q.1)
     {k : Fin T.components.count} (hk : k ≠ i) {y : T.cutCarrier.Carrier}
     (hy : y ∈ T.components.piece k) : T.pieceChart i B Θ g q ≠ T.cutMap y := by
   intro he
   obtain ⟨hint, -⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
-  have e := T.cutMap_eq_of_isInteriorPoint hint he
+  have e := T.eq_of_cutMap_eq_of_interior hint he
   have h1 := (Θ (g q.1, q.2)).property
   rw [e] at h1
-  exact hk (TorusPresentation.eq_of_mem_piece' _ hy h1)
+  exact hk (TorusPresentation.eq_of_mem_piece _ hy h1)
 
-theorem tubeMap_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem tubeMap_ne_cutMap (E : ElementaryPresentation (Geometrization.carrier Q))
     {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
     (hlin : E.IsLinearSeam j) {q : S2 × ℝ} (hq : |q.2| < 3)
     {k : Fin E.toTorus.components.count} (hkV : k ≠ E.seamPiece j b)
@@ -104,20 +115,20 @@ theorem tubeMap_ne_cutMap (E : ElementaryPresentation (NoCuts.carrier Q))
     (hy : y ∈ E.toTorus.components.piece k) :
     (E.splitCharts h hlin).tubeMap q ≠ E.toTorus.cutMap y := by
   set C := E.splitCharts h hlin
-  rcases lt_trichotomy (SplitTube.seamHeight (SplitTube.heightOf q.1)) 0 with h1 | h1 | h1
+  rcases lt_trichotomy (MoveSplitCappedProfile.seamHeight (MoveSplitCappedCharts.heightOf q.1)) 0 with h1 | h1 | h1
   · rw [C.tubeMap_of_neg h1]
-    have hn : ‖(SplitTube.capModel C.e₀ (SplitTube.SplitCharts.side q) q).1‖ < 3 := by
-      simp only [SplitTube.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
-      have := (SplitTube.seamHeight_neg_iff q.1).mp h1
+    have hn : ‖(MoveSplitCappedModel.capModel C.e₀ (Seifert.SplitCharts.side q) q).1‖ < 3 := by
+      simp only [MoveSplitCappedModel.capModel, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
+      have := (Seifert.seamHeight_neg_iff q.1).mp h1
       linarith
     exact pieceChart_ne_cutMap _ _ _ _ _ (isLocalDiffeomorphAt_clampDisc hn) hkV hy
-  · rw [C.tubeMap_of_zero h1, SplitTube.SplitCharts.seamModel_of_zero h1]
+  · rw [C.tubeMap_of_zero h1, Seifert.SplitCharts.seamModel_of_zero h1]
     exact E.seamMap_zero_ne_cutMap h _ hkV hkH hy
   · rw [C.tubeMap_of_pos h1]
-    have hmem := (SplitTube.hostChart_strip_mem C.host
-      (SplitTube.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
+    have hmem := (Seifert.hostChart_strip_mem C.host
+      (Seifert.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
     exact pieceChart_ne_cutMap _ _ _ _ _ (isLocalDiffeomorphAt_clampPants hmem) hkH hy
 
-end ElementaryPresentation
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

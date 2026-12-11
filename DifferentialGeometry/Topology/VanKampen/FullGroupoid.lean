@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-import DifferentialGeometry.Topology.VanKampen.HomotopyInvariance
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import DifferentialGeometry.Topology.VanKampen.HomotopyInvariance
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,6 +17,25 @@ open CategoryTheory CategoryTheory.Limits Set
 universe u v
 
 namespace DifferentialGeometry.Topology.VanKampen
+
+section Anchored
+variable {C : Type u} [Groupoid.{u} C] {H : Type u} [Group H]
+
+theorem map_comp_end {c₀ : C} (h : End c₀ →* H) (x y : c₀ ⟶ c₀) :
+    h (End.of (x ≫ y)) = h (End.of y) * h (End.of x) :=
+  h.map_mul (End.of y) (End.of x)
+
+end Anchored
+
+section GroupoidLemmas
+variable {C : Type*} [Groupoid C]
+
+theorem map_conj_three {D : Type*} [Groupoid D] (F : C ⥤ D) {a b c d : C} (f : a ⟶ b)
+    (g : b ⟶ c) (h : d ⟶ c) :
+    F.map (f ≫ g ≫ Groupoid.inv h) = F.map f ≫ F.map g ≫ Groupoid.inv (F.map h) := by
+  simp
+
+end GroupoidLemmas
 
 def subsetToAmbient {X : Type u} [TopologicalSpace X] (A : Set X) : C(A, X) where
   toFun x := x.1
@@ -118,7 +141,7 @@ theorem extension_comp_right (hU : IsOpen U) (hV : IsOpen V)
         exact (normalizeHom_heq _ _ _).trans (heq_of_eq (congrArg F.right.map
           (congrArg Path.Homotopic.Quotient.mk (pathIn_map_subsetToAmbient p hp))))
 
-theorem alternate_obj_eq (_hU : IsOpen U) (_hV : IsOpen V)
+theorem alternate_obj_eq
     (hcover : U ∪ V = univ) (L : FundamentalGroupoid X ⥤ G)
     (hleft : FundamentalGroupoid.map (subsetToAmbient U) ⋙ L = F.left)
     (hright : FundamentalGroupoid.map (subsetToAmbient V) ⋙ L = F.right)
@@ -153,7 +176,7 @@ theorem alternate_obj_eq (_hU : IsOpen U) (_hV : IsOpen V)
         symm
         exact F.gluedObj_eq_right hcover hzV
 
-theorem alternate_map_mk_heq_sidePathMap (_hU : IsOpen U) (_hV : IsOpen V)
+theorem alternate_map_mk_heq_sidePathMap
     (hcover : U ∪ V = univ) (L : FundamentalGroupoid X ⥤ G)
     (hleft : FundamentalGroupoid.map (subsetToAmbient U) ⋙ L = F.left)
     (hright : FundamentalGroupoid.map (subsetToAmbient V) ⋙ L = F.right)
@@ -217,7 +240,7 @@ theorem mappedStandardPathChain_hom_heq (L : FundamentalGroupoid X ⥤ G)
   rw [hraw, L.map_comp, L.map_comp]
   simp only [CategoryTheory.eqToHom_map]
 
-noncomputable def alternateNormalizedChain (hU : IsOpen U) (hV : IsOpen V)
+noncomputable def alternateNormalizedChain
     (hcover : U ∪ V = univ) (L : FundamentalGroupoid X ⥤ G)
     (hleft : FundamentalGroupoid.map (subsetToAmbient U) ⋙ L = F.left)
     (hright : FundamentalGroupoid.map (subsetToAmbient V) ⋙ L = F.right)
@@ -225,43 +248,43 @@ noncomputable def alternateNormalizedChain (hU : IsOpen U) (hV : IsOpen V)
   normalizedChainOf
     (fun i ↦ F.gluedObj hcover (p (standardTime n i)))
     ((L.mapComposableArrows n).obj (standardPathChain p n))
-    (fun i ↦ (F.alternate_obj_eq hU hV hcover L hleft hright
+    (fun i ↦ (F.alternate_obj_eq hcover L hleft hright
       ⟨p (standardTime n i)⟩).symm)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem alternateNormalizedChain_eq_assignedChain
-    (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
+    (hcover : U ∪ V = univ)
     (L : FundamentalGroupoid X ⥤ G)
     (hleft : FundamentalGroupoid.map (subsetToAmbient U) ⋙ L = F.left)
     (hright : FundamentalGroupoid.map (subsetToAmbient V) ⋙ L = F.right)
     {x y : X} (p : _root_.Path x y) {n : ℕ} (sigma : CoverAssignment p U V n) :
-    F.alternateNormalizedChain hU hV hcover L hleft hright p n =
+    F.alternateNormalizedChain hcover L hleft hright p n =
       F.assignedChain hcover p sigma := by
   unfold alternateNormalizedChain normalizedChainOf assignedChain
   congr 1
   funext i
-  change normalizeHom
-      ((F.alternate_obj_eq hU hV hcover L hleft hright
+  change LocalFunctorData.normalizeHom
+      ((F.alternate_obj_eq hcover L hleft hright
         ⟨p (standardTime n i.castSucc)⟩).symm)
-      ((F.alternate_obj_eq hU hV hcover L hleft hright
+      ((F.alternate_obj_eq hcover L hleft hright
         ⟨p (standardTime n i.succ)⟩).symm)
       (L.map (Path.Homotopic.Quotient.mk (standardSubpath p i))) =
         F.sidePathMap hcover (standardSubpath p i) (sigma.side i) (sigma.range_subset i)
   calc
-    normalizeHom
-        ((F.alternate_obj_eq hU hV hcover L hleft hright
+    LocalFunctorData.normalizeHom
+        ((F.alternate_obj_eq hcover L hleft hright
           ⟨p (standardTime n i.castSucc)⟩).symm)
-        ((F.alternate_obj_eq hU hV hcover L hleft hright
+        ((F.alternate_obj_eq hcover L hleft hright
           ⟨p (standardTime n i.succ)⟩).symm)
         (L.map (Path.Homotopic.Quotient.mk (standardSubpath p i))) =
-      normalizeHom rfl rfl
+      LocalFunctorData.normalizeHom rfl rfl
         (F.sidePathMap hcover (standardSubpath p i) (sigma.side i)
           (sigma.range_subset i)) := by
         apply normalizeHom_eq_of_heq
-        exact F.alternate_map_mk_heq_sidePathMap hU hV hcover L hleft hright
+        exact F.alternate_map_mk_heq_sidePathMap hcover L hleft hright
           (standardSubpath p i) (sigma.side i) (sigma.range_subset i)
     _ = F.sidePathMap hcover (standardSubpath p i) (sigma.side i)
-        (sigma.range_subset i) := by simp [normalizeHom]
+        (sigma.range_subset i) := by simp [LocalFunctorData.normalizeHom]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem alternate_map_mk_heq_rawEvaluation
@@ -274,7 +297,7 @@ theorem alternate_map_mk_heq_rawEvaluation
   obtain ⟨n, hn, hp⟩ := Path.exists_isCovered p hU hV hcover
   let sigma := CoverAssignment.ofIsCovered hp
   let mappedChain := (L.mapComposableArrows n).obj (standardPathChain p n)
-  let normalizedChain := F.alternateNormalizedChain hU hV hcover L hleft hright p n
+  let normalizedChain := F.alternateNormalizedChain hcover L hleft hright p n
   have hmapped : mappedChain.hom ≍ L.map (Path.Homotopic.Quotient.mk p) := by
     exact mappedStandardPathChain_hom_heq L p hn
   have hnormalized : normalizedChain.hom ≍ mappedChain.hom := by
@@ -283,7 +306,7 @@ theorem alternate_map_mk_heq_rawEvaluation
     apply normalizeHom_heq
   have hassigned : normalizedChain.hom ≍ (F.assignedChain hcover p sigma).hom := by
     apply Functor.hcongr_hom
-    exact F.alternateNormalizedChain_eq_assignedChain hU hV hcover L hleft hright p sigma
+    exact F.alternateNormalizedChain_eq_assignedChain hcover L hleft hright p sigma
   have hcovered : (F.assignedChain hcover p sigma).hom ≍
       F.coveredEvaluation hcover p hn hp := by
     unfold sigma coveredEvaluation assignedEvaluation
@@ -301,7 +324,7 @@ theorem extension_unique (hU : IsOpen U) (hV : IsOpen V)
     L = F.extension hU hV hcover := by
   apply CategoryTheory.Functor.hext
   · intro z
-    exact F.alternate_obj_eq hU hV hcover L hleft hright z
+    exact F.alternate_obj_eq hcover L hleft hright z
   · intro a b gamma
     induction gamma using Path.Homotopic.Quotient.ind with
     | mk p =>
@@ -338,5 +361,57 @@ theorem seifertVanKampen {X : Type u} [TopologicalSpace X] (U V : Set X)
   · exact F.extension_comp_right hU hV hcover
   · intro L hleft hright
     exact F.extension_unique hU hV hcover L hleft hright
+
+
+section MovedGroupoid
+
+variable {X : Type u} [TopologicalSpace X] {U V : Set X}
+
+theorem ambient_left_map {a b : ↑(U ∩ V)}
+    (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
+    (FundamentalGroupoid.map (subsetToAmbient U)).map
+        ((FundamentalGroupoid.map (interToLeft U V)).map p) =
+      (FundamentalGroupoid.map (subsetToAmbient (U ∩ V))).map p :=
+  (Path.Homotopic.Quotient.map_comp (p := p)).symm
+
+theorem ambient_right_map {a b : ↑(U ∩ V)}
+    (p : FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b) :
+    (FundamentalGroupoid.map (subsetToAmbient V)).map
+        ((FundamentalGroupoid.map (interToRight U V)).map p) =
+      (FundamentalGroupoid.map (subsetToAmbient (U ∩ V))).map p :=
+  (Path.Homotopic.Quotient.map_comp (p := p)).symm
+
+end MovedGroupoid
+
+theorem joined_of_hom {Y : Type u} [TopologicalSpace Y] {a b : FundamentalGroupoid Y}
+    (p : a ⟶ b) : Joined a.as b.as :=
+  Path.Homotopic.Quotient.ind (motive := fun _ => Joined a.as b.as) (fun q => ⟨q⟩) p
+
+section MovedCategory
+
+variable {C : Type*} [Groupoid C]
+
+theorem groupoidInv_comp_cancel {a b c : C} (f : a ⟶ b) (g : b ⟶ c) :
+    Groupoid.inv f ≫ f ≫ g = g := by
+  rw [← Category.assoc, Groupoid.inv_comp, Category.id_comp]
+
+theorem comp_groupoidInv_comp_cancel {a b c d : C} (m : a ⟶ b) (γ : c ⟶ b) (k : b ⟶ d) :
+    (m ≫ Groupoid.inv γ) ≫ γ ≫ k = m ≫ k := by
+  rw [Category.assoc, groupoidInv_comp_cancel]
+
+theorem id_conj {x : C} (g : x ⟶ x) : 𝟙 x ≫ g ≫ Groupoid.inv (𝟙 x) = g := by
+  simp
+
+theorem id_comp_comp_groupoidInv {x y : C} (δ : x ⟶ y) : 𝟙 x ≫ δ ≫ Groupoid.inv δ = 𝟙 x := by
+  simp
+
+theorem groupoidInv_id_comp {x y : C} (f : x ⟶ y) : Groupoid.inv (𝟙 x) ≫ f = f := by
+  simp
+
+theorem groupoidInv_comp_groupoidInv_cancel {a b c d : C} (γ : a ⟶ b) (δ : c ⟶ b)
+    (k : b ⟶ d) : Groupoid.inv (γ ≫ Groupoid.inv δ) ≫ γ ≫ k = δ ≫ k := by
+  simp
+
+end MovedCategory
 
 end DifferentialGeometry.Topology.VanKampen

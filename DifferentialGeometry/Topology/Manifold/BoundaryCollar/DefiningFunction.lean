@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
+
+public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -44,7 +48,7 @@ theorem exists_smooth_boundary_definingFunction (hK : IsCompact ((𝓡∂ n).bou
   let f : M → ℝ := fun y => ∑ i, g i y
   have hf : ContMDiff (𝓡∂ n) 𝓘(ℝ, ℝ) ∞ f := ContMDiff.sum (fun i _ => hg i)
   have hgn (i : Fin a.card) (y : M) : 0 ≤ g i y :=
-    mul_nonneg (ρ.nonneg _ _) (chartHeight_nonneg (n := n) _ _)
+    mul_nonneg (ρ.nonneg _ _) (chartAt (EuclideanHalfSpace n) (p i) y).property
   have hfn (y : M) : 0 ≤ f y := Finset.sum_nonneg (fun i _ => hgn i y)
   let U : TopologicalSpace.Opens M :=
     ⟨{y | 0 < ∑ i : Fin a.card, ρ i y}, isOpen_lt continuous_const

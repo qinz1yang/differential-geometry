@@ -1,9 +1,16 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 open Set
 open scoped _root_.Manifold ContDiff
@@ -23,20 +30,20 @@ theorem curvDerivNorm_eq_of_partialDiffeomorph_restriction
     curvDerivNorm q g x = curvDerivNorm q h (Phi x) := by
   let V : TopologicalSpace.Opens N :=
     ⟨(Phi : M → N) '' (U : Set M), image_opens_isOpen Phi hU⟩
-  let e : U ≃ₘ⟮I, I⟯ V := PartialDiffeomorph.toOpensDiffeo Phi hU
-  have heq : g = Diffeomorph.pullbackMetricCross (h.restrictOpen V) e := by
+  let e : U ≃ₘ⟮I, I⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Phi hU
+  have heq : g = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen V) e := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
     exact (hmet y v w).trans
       (congrArg₂ (fun v' w' => h.inner (Phi (y : M)) v' w')
-        (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y v)
-        (PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y w)).symm
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y v)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU y w)).symm
   rw [heq,
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.curvDerivNorm_pullbackMetricCross,
+    DifferentialGeometry.Geometry.Curvature.curvatureDerivativeNorm_pullbackMetricCross,
     curvDerivNorm_restrictOpen]
   rfl
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 end

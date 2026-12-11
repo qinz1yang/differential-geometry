@@ -1,0 +1,55 @@
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+
+public section
+
+set_option autoImplicit false
+
+open Filter
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+theorem thNumericWitness :
+    ∃ (c Tn Tno aS R Q σ L : ℕ → ℝ),
+      (∀ n, 0 < c n) ∧ (∀ n, Tno n = c n * Tn n) ∧ (∀ n, 0 ≤ Tno n) ∧
+      (∀ n, 2 * c n < Tno n) ∧ (∀ n, aS n = Tn n - 1 ^ 2) ∧ (∀ n, 1 ≤ aS n) ∧
+      (∀ n, 0 ≤ c n * aS n) ∧
+      (∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) ∧ (∀ n : ℕ, (n : ℝ) + 1 ≤ R n) ∧
+      (∀ n, R n ≤ c n * Q n) ∧
+      (∀ n : ℕ, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (c n * Q n) ≤
+        ((n : ℝ) + 1) * ((n : ℝ) + 3)) ∧
+      ¬ (∀ n : ℕ, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (c n * Q n) ≤ 0) := by
+  refine ⟨fun _ => 1, fun n => (n : ℝ) + 3, fun n => (n : ℝ) + 3, fun n => (n : ℝ) + 2,
+    fun n => (n : ℝ) + 1, fun n => (n : ℝ) + 3, fun n => (n : ℝ) + 3, fun _ => 1 / 2,
+    fun _ => one_pos, fun n => by simp, fun n => by positivity, fun n => ?_, fun n => by ring,
+    fun n => ?_, fun n => ?_, fun n => ?_, fun n => le_rfl, fun n => ?_, fun n => ?_, ?_⟩
+  · have := Nat.cast_nonneg (α := ℝ) n
+    linarith
+  · have := Nat.cast_nonneg (α := ℝ) n
+    linarith
+  · have := Nat.cast_nonneg (α := ℝ) n
+    linarith
+  · have h0 := Nat.cast_nonneg (α := ℝ) n
+    have h1 : 0 < (n : ℝ) + 1 := by positivity
+    have : (1 / 2 : ℝ) ^ 2 / ((n : ℝ) + 1) ≤ 1 / 2 ^ 2 * 1 := by
+      rw [div_le_iff₀ h1]
+      nlinarith
+    nlinarith
+  · have := Nat.cast_nonneg (α := ℝ) n
+    linarith
+  · have h0 := Nat.cast_nonneg (α := ℝ) n
+    change ((n : ℝ) + 1) * max ((n : ℝ) + 1) (1 * ((n : ℝ) + 3)) ≤
+      ((n : ℝ) + 1) * ((n : ℝ) + 3)
+    have hm : max ((n : ℝ) + 1) (1 * ((n : ℝ) + 3)) = 1 * ((n : ℝ) + 3) :=
+      max_eq_right (by linarith)
+    rw [hm]
+    exact le_of_eq (by ring)
+  · intro h
+    have := h 0
+    have h2 : (0 : ℝ) < ((0 : ℕ) : ℝ) + 1 := by positivity
+    have h3 : (0 : ℝ) < max (((0 : ℕ) : ℝ) + 1) (1 * (((0 : ℕ) : ℝ) + 3)) :=
+      lt_of_lt_of_le h2 (le_max_left _ _)
+    nlinarith
+
+end DifferentialGeometry.Analysis.Calculus

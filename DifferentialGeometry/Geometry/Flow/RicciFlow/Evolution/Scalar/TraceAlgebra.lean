@@ -1,16 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
+public import DifferentialGeometry.Analysis.Matrix.TraceInequalities
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -24,8 +29,7 @@ section TraceRoute
 variable {Idx : Type*} [Fintype Idx]
 
 def scalarTraceInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x) :
     Real -> M -> Real :=
@@ -35,8 +39,7 @@ def scalarTraceInFrame
 
 omit [SigmaCompactSpace M] [T2Space M] in
 @[simp] theorem scalarTraceInFrame_apply
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (t : Real) (x : M) :
@@ -45,45 +48,8 @@ omit [SigmaCompactSpace M] [T2Space M] in
         gInv t x i j * ricciCompInFrame (I := I) S frame t x i j := by
   rfl
 
-theorem trace_sq_le_card_mul_sum_sq_two
-    (A : Idx -> Idx -> Real) :
-    (∑ i : Idx, A i i) ^ 2 <=
-      (Fintype.card Idx : Real) * (∑ i : Idx, ∑ j : Idx, A i j ^ 2) := by
-  classical
-  have hcs :
-      (∑ i : Idx, A i i) ^ 2 <=
-        (Fintype.card Idx : Real) * (∑ i : Idx, A i i ^ 2) := by
-    simpa using
-      (sq_sum_le_card_mul_sum_sq
-        (s := (Finset.univ : Finset Idx)) (f := fun i => A i i))
-  have hdiag :
-      (∑ i : Idx, A i i ^ 2) <=
-        (∑ i : Idx, ∑ j : Idx, A i j ^ 2) := by
-    refine Finset.sum_le_sum ?_
-    intro i _hi
-    exact Finset.single_le_sum
-      (fun j _hj => sq_nonneg (A i j)) (Finset.mem_univ i)
-  exact hcs.trans (mul_le_mul_of_nonneg_left hdiag (Nat.cast_nonneg _))
-
-theorem trace_sq_div_rank_le_sum_sq_two
-    [Nonempty Idx] (A : Idx -> Idx -> Real) :
-    (1 / (Fintype.card Idx : Real)) * (∑ i : Idx, A i i) ^ 2 <=
-      ∑ i : Idx, ∑ j : Idx, A i j ^ 2 := by
-  classical
-  have hcard : 0 < (Fintype.card Idx : Real) := by
-    exact Nat.cast_pos.mpr Fintype.card_pos
-  have h :=
-    trace_sq_le_card_mul_sum_sq_two (Idx := Idx) A
-  have hdiv :
-      (∑ i : Idx, A i i) ^ 2 / (Fintype.card Idx : Real) <=
-        ∑ i : Idx, ∑ j : Idx, A i j ^ 2 := by
-    rw [div_le_iff₀ hcard]
-    simpa [mul_comm, mul_left_comm, mul_assoc] using h
-  simpa [div_eq_mul_inv, one_div, mul_comm, mul_left_comm, mul_assoc] using hdiv
-
 def scalarTraceDerivRHSInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -110,15 +76,6 @@ def scalarLaplacianTraceInFrame
   fun t x => ∑ i : Idx, ∑ j : Idx, gInv t x i j * roughLapRic t x i j
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem scalarLaplacianTraceInFrame_apply
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (roughLapRic : Real -> M -> Idx -> Idx -> Real)
-    (t : Real) (x : M) :
-    scalarLaplacianTraceInFrame (M := M) gInv roughLapRic t x =
-      ∑ i : Idx, ∑ j : Idx, gInv t x i j * roughLapRic t x i j := by
-  rfl
-
-omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem scalarLaplacianTraceInFrame_realizes
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real) :
@@ -129,16 +86,15 @@ theorem scalarLaplacianTraceInFrame_realizes
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarLaplacianTraceInFrame_realizes_heatOperator_of_laplacianAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
     (h : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M,
       scalarLaplacianTraceInFrame (M := M) gInv roughLapRic t x =
-        DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t
           (scalarTraceInFrame (I := I) S gInv frame t) x) :
     ScalarLaplacianRealizesHeatOperatorOn (I := I) G T
       (scalarTraceInFrame (I := I) S gInv frame)
@@ -150,10 +106,9 @@ theorem scalarLaplacianTraceInFrame_realizes_heatOperator_of_laplacianAt
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarLaplacianTraceInFrame_realizes_heatOperator_of_hessianTrace
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real)
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -161,7 +116,7 @@ theorem scalarLaplacianTraceInFrame_realizes_heatOperator_of_hessianTrace
     (hcover : forall x : M, x ∈ u)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
     (scalarHess : Real -> (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (htrace : forall t : Real, t ∈ Set.Icc 0 T -> forall x : M,
       DifferentialGeometry.Geometry.Operator.ScalarLaplacianRealizesTraceAtInBasis (I := I)
         (G.connection t) (G.metric t)
@@ -211,14 +166,13 @@ theorem scalarLaplacianTraceInFrame_realizes_heatOperator_of_hessianTrace
     scalarLaplacianTraceInFrame (M := M) gInv roughLapRic t x =
         DifferentialGeometry.Geometry.Operator.metricTrace0S2InBasis (I := I) basis (gInv t x)
           (scalarHess t x) Fin.elim0 := hmetric.symm
-    _ = DifferentialGeometry.Geometry.Curvature.laplacianAt (I := I) G t
+    _ = DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t
           (scalarTraceInFrame (I := I) S gInv frame t) x := by
-        unfold DifferentialGeometry.Geometry.Curvature.laplacianAt
+        unfold DifferentialGeometry.Geometry.Operator.Family.laplacianAt
         exact htrace_tx.symm
 
 def RicciTraceNormCauchySchwarzInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (n : Real) : Prop :=
@@ -226,19 +180,18 @@ def RicciTraceNormCauchySchwarzInFrame
     (1 / n) * (scalarTraceInFrame (I := I) S gInv frame t x) ^ 2 <=
       ricciNormSqInFrame (I := I) S gInv frame t x
 
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [FiniteDimensional ℝ E] in
 theorem scalar_metricInverseInBasis_of_solution_frame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
     [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (hinv : InvMetricLocal (I := I) S gInv frame u)
     (t : Real) {x : M} (hx : x ∈ u) :
     MetricInverseInBasis
-      (I := I) (M := M) (S.family.metric t) x
+      (I := I) (M := M) (S.metric t) x
       (hframe.toBasisAt hx) (fun i j : Idx => gInv t x i j) := by
   intro i j
   constructor
@@ -249,48 +202,46 @@ theorem scalar_metricInverseInBasis_of_solution_frame
 
 omit [SigmaCompactSpace M] in
 theorem scalarTraceInFrame_eq_metricTracePair
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
     [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (hinv : InvMetricLocal (I := I) S gInv frame u)
     (t : Real) {x : M} (hx : x ∈ u) :
     scalarTraceInFrame (I := I) S gInv frame t x =
-      DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (S.family.metric t)
+      DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) (S.metric t)
         (S.ricci t x) := by
   classical
   let basis := hframe.toBasisAt hx
   have hinvAt :
       MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x
+        (I := I) (M := M) (S.metric t) x
         basis (fun i j : Idx => gInv t x i j) :=
     scalar_metricInverseInBasis_of_solution_frame
       (I := I) S gInv frame hframe hinv t hx
   rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
-    (I := I) (S.family.metric t) basis (fun i j : Idx => gInv t x i j) hinvAt]
+    (I := I) (S.metric t) basis (fun i j : Idx => gInv t x i j) hinvAt]
   simp [scalarTraceInFrame, ricciCompInFrame, basis, IsLocalFrameOn.toBasisAt_coe]
 
 omit [SigmaCompactSpace M] in
 theorem ricciNormSqInFrame_eq_normSq0S
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
     [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (hinv : InvMetricLocal (I := I) S gInv frame u)
     (t : Real) {x : M} (hx : x ∈ u) :
     ricciNormSqInFrame (I := I) S gInv frame t x =
-      normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 2 (S.ricci t x) := by
   classical
   let basis := hframe.toBasisAt hx
   have hinvAt :
       MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x
+        (I := I) (M := M) (S.metric t) x
         basis (fun i j : Idx => gInv t x i j) :=
     scalar_metricInverseInBasis_of_solution_frame
       (I := I) S gInv frame hframe hinv t hx
@@ -299,9 +250,8 @@ theorem ricciNormSqInFrame_eq_normSq0S
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem raisedRicciCompInFrame_eq_of_orthonormal_inv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hInvDelta : forall t x i j,
@@ -317,9 +267,8 @@ theorem raisedRicciCompInFrame_eq_of_orthonormal_inv
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTraceInFrame_eq_trace_of_orthonormal_inv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hInvDelta : forall t x i j,
@@ -333,9 +282,8 @@ theorem scalarTraceInFrame_eq_trace_of_orthonormal_inv
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormSqInFrame_eq_sum_sq_of_orthonormal_inv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [DecidableEq Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hInvDelta : forall t x i j,
@@ -359,9 +307,8 @@ theorem ricciNormSqInFrame_eq_sum_sq_of_orthonormal_inv
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormSqInFrame_ge_scalarTrace_sq_div_rank_of_orthonormal_inv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [DecidableEq Idx] [Nonempty Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hInvDelta : forall t x i j,
@@ -375,16 +322,15 @@ theorem ricciNormSqInFrame_ge_scalarTrace_sq_div_rank_of_orthonormal_inv
       (I := I) S gInv frame hInvDelta t x,
     ricciNormSqInFrame_eq_sum_sq_of_orthonormal_inv
       (I := I) S gInv frame hInvDelta t x]
-  exact trace_sq_div_rank_le_sum_sq_two
+  exact DifferentialGeometry.Analysis.trace_sq_div_rank_le_sum_sq_two
     (Idx := Idx) (fun i j => ricciCompInFrame (I := I) S frame t x i j)
 
 namespace RicciTraceNormCauchySchwarzInFrame
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem of_orthonormal_inv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [DecidableEq Idx] [Nonempty Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (n : Real)
@@ -399,10 +345,9 @@ theorem of_orthonormal_inv
 
 omit [SigmaCompactSpace M] in
 theorem of_metric_inverse_frame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
     [DecidableEq Idx] [Nonempty Idx]
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -417,7 +362,7 @@ theorem of_metric_inverse_frame
   let basis := hframe.toBasisAt hx
   have hinvAt :
       MetricInverseInBasis
-        (I := I) (M := M) (S.family.metric t) x
+        (I := I) (M := M) (S.metric t) x
         basis (fun i j : Idx => gInv t x i j) :=
     scalar_metricInverseInBasis_of_solution_frame
       (I := I) S gInv frame hframe hinv t hx
@@ -425,12 +370,12 @@ theorem of_metric_inverse_frame
       (I := I) S gInv frame hframe hinv t hx,
     ricciNormSqInFrame_eq_normSq0S
       (I := I) S gInv frame hframe hinv t hx]
-  exact DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_sq_div_rank_le_normSq0S
-    (I := I) (S.family.metric t) basis (fun i j : Idx => gInv t x i j)
+  exact DifferentialGeometry.Geometry.Operator.metricTracePair_sq_div_finrank_le_normSq
+    (I := I) (S.metric t) basis (fun i j : Idx => gInv t x i j)
     hinvAt (S.ricci t x)
 
 end RicciTraceNormCauchySchwarzInFrame
 
 end TraceRoute
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

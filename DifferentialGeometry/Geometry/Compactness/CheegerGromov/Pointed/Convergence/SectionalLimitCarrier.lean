@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SectionalLimitReturn
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Comparison
 open Filter
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
 
@@ -23,8 +27,8 @@ theorem CompactCarrier.exists_smooth_sectional_nonneg_of_interior_limit
     ∀ (p : W.Carrier)
       (gSeq : ℕ → SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) W.Carrier),
       SeqMetricComplete (pointedMetricSeq p gSeq) →
-      SeqBoundedGeometry (pointedMetricSeq p gSeq) →
-      BaseInjBound (pointedMetricSeq p gSeq) →
+      Bounds.SeqBoundedGeometry (pointedMetricSeq p gSeq) →
+      Bounds.BaseInjBound (pointedMetricSeq p gSeq) →
       ∀ D : ℝ, (∀ n (x y : W.Carrier), riemannianEDistOf (gSeq n) x y ≤ ENNReal.ofReal D) →
       ∀ ε : ℕ → ℝ, Tendsto ε atTop (𝓝 0) →
       (∀ n, SectionalBoundedBelow (gSeq n) (-ε n)) →
@@ -33,10 +37,10 @@ theorem CompactCarrier.exists_smooth_sectional_nonneg_of_interior_limit
   let := Manifold.interiorChartedSpace W.model ∞ (M := W.Carrier)
   let := Manifold.interiorIsManifold W.model ∞ (M := W.Carrier)
   intro p gSeq hcomplete hgeom hinj D hdiam ε hεlim hsec
-  exact exists_sectional_nonneg_of_bounded_geometry_limit_of_diffeomorph
+  exact Convergence.exists_sectional_nonneg_of_bounded_geometry_limit_of_diffeomorph
     (Manifold.interiorAtlasDiffeomorph W.model ∞ (M := W.Carrier)) p gSeq hcomplete hgeom hinj
     D hdiam ε hεlim hsec
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold
 
 end

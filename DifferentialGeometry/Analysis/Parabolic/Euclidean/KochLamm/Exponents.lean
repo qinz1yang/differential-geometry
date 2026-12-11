@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
+
+@[expose] public section
 
 noncomputable section
 

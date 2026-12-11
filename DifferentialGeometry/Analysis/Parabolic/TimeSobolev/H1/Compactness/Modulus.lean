@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+
+public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -32,7 +37,7 @@ theorem integral_norm_Icc_le (f : timeL2 X T) {t : ℝ} (ht : t ∈ Set.Icc (0 :
   have hint : ∫ s in Set.Icc (0 : ℝ) t, ‖f s‖
       = (eLpNorm (fun s => f s) 1 (timeMeasure t)).toReal := by
     rw [show (∫ s in Set.Icc (0 : ℝ) t, ‖f s‖) = ∫ s, ‖f s‖ ∂(timeMeasure t) from rfl,
-      integral_norm_eq_lintegral_enorm haem, eLpNorm_one_eq_lintegral_enorm haem]
+      integral_norm_eq_lintegral_eNorm haem, eLpNorm_one_eq_lintegral_eNorm haem]
   have hholder := eLpNorm_le_eLpNorm_mul_rpow_measure_univ
     (μ := timeMeasure t) (p := 1) (q := 2) (by norm_num) haem
   have hfin : eLpNorm (fun s => f s) 2 (timeMeasure t)
@@ -64,7 +69,7 @@ theorem norm_toFun_sub_initial_le (u : timeH1 X T) {t : ℝ} (ht : t ∈ Set.Icc
     ((TimeSobolev.integrableOn u.deriv).mono_set (Icc_subset_Icc le_rfl ht.2)).norm
   refine setIntegral_mono_set hintt ?_ ?_
   · filter_upwards with s using norm_nonneg _
-  · exact LE.le.eventuallyLE Ioc_subset_Icc_self
+  · exact LE.le.eventuallySubset Ioc_subset_Icc_self
 
 omit [CompleteSpace X] in
 theorem state_le_of_sqrt_floor (u : timeH1 X T) (hinit : u.initial = 0) {B : ℝ}
@@ -77,22 +82,6 @@ theorem state_le_of_sqrt_floor (u : timeH1 X T) (hinit : u.initial = 0) {B : ℝ
     _ ≤ Real.sqrt T * ‖u.deriv‖ :=
         mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt ht.2) (norm_nonneg _)
     _ ≤ B := hfloor
-
-omit [CompleteSpace X] in
-theorem norm_le_of_ae_le (u : timeH1 X T) (hT : 0 < T) {R : ℝ}
-    (hae : ∀ᵐ t ∂timeMeasure T, ‖u.toFun t‖ ≤ R) :
-    ∀ t ∈ Set.Icc (0 : ℝ) T, ‖u.toFun t‖ ≤ R := by
-  intro t ht
-  have hnorm_cont : ContinuousOn (fun s => ‖u.toFun s‖) (Set.Icc (0 : ℝ) T) :=
-    continuous_norm.comp_continuousOn u.continuousOn_toFun
-  have hmin_cont : ContinuousOn (fun s => min ‖u.toFun s‖ R) (Set.Icc (0 : ℝ) T) :=
-    hnorm_cont.inf continuousOn_const
-  have hmin : (fun s => min ‖u.toFun s‖ R)
-      =ᵐ[(volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) T)] fun s => ‖u.toFun s‖ := by
-    filter_upwards [hae] with s hs using min_eq_left hs
-  exact min_eq_left_iff.mp
-    (MeasureTheory.Measure.eqOn_Icc_of_ae_eq (μ := (volume : Measure ℝ)) hT.ne hmin
-      hmin_cont hnorm_cont ht)
 
 end timeH1
 

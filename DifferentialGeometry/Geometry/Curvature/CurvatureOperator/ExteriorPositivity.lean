@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import Mathlib.Analysis.InnerProductSpace.Positive
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+
+public section
 
 set_option autoImplicit false
 
@@ -86,8 +90,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-omit [FiniteDimensional ℝ E] in
-private theorem tensor04StdAt_eq_apply {x : M}
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem tensor04StdAt_eq_apply {x : M}
     (A : Tensor04At (I := I) (M := M) x) (a b c d : TangentSpace I x) :
     tensor04StandardAt A a b c d = A ![a, b, c, d] := by
   unfold tensor04StandardAt
@@ -167,7 +171,6 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_isPositive_iff_mem_nonnega
   · intro h
     exact traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
       A h ι.toContinuousLinearMap
-
 
 theorem traceNormalizedCurvatureEndomorphism_metric_pullback_isPositive
     [T2Space M] (g : SmoothRiemannianMetric I M) (x : M)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
-import Mathlib.Topology.MetricSpace.HausdorffDimension
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
+
+public section
 
 set_option autoImplicit false
 

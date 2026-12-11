@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationMorse
-import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
+module
+
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationMorse
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,6 @@ namespace DifferentialGeometry.Morse
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H M : Type} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M]
-
 
 theorem exists_open_isolated_criticalPoint {f : M → ℝ} {x : M}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hx : I.IsInteriorPoint x)
@@ -33,7 +36,7 @@ theorem exists_open_isolated_criticalPoint {f : M → ℝ} {x : M}
   let e : E ≃L[ℝ] (E →L[ℝ] ℝ) :=
     (LinearEquiv.ofBijective (fderiv ℝ (fderiv ℝ g) (c x)).toLinearMap hbij).toContinuousLinearEquiv
   have hd : HasStrictFDerivAt (fderiv ℝ g) (e : E →L[ℝ] (E →L[ℝ] ℝ)) (c x) :=
-    (hg.fderiv_right (m := 1) (by norm_num)).hasStrictFDerivAt one_ne_zero
+    (hg.fderiv_right (m := 1) (by norm_num)).hasStrictFDerivAt_fderiv one_ne_zero
   let d := hd.toOpenPartialHomeomorph (fderiv ℝ g)
   have hxd : c x ∈ d.source := hd.mem_toOpenPartialHomeomorph_source
   refine ⟨c.source ∩ c ⁻¹' d.source,
@@ -48,7 +51,6 @@ theorem exists_open_isolated_criticalPoint {f : M → ℝ} {x : M}
   apply c.toOpenPartialHomeomorph.injOn hy.1 hxc
   apply d.injOn hy.2 hxd
   exact (hzero y hy.1 hcy).trans (hzero x hxc hnd.1).symm
-
 
 theorem exists_open_noncriticalPoint {f : M → ℝ} {x : M}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hx : I.IsInteriorPoint x)
@@ -68,7 +70,6 @@ theorem exists_open_noncriticalPoint {f : M → ℝ} {x : M}
     exact (congrArg D (finitePerturbation_zero f φ)).trans hc
   obtain ⟨V,hV,hopen,hxV⟩ := mem_nhds_iff.mp hnear
   exact ⟨V,hopen,hxV,hV⟩
-
 
 theorem finite_criticalPoints_of_isCompact {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {C : Set M} (hC : IsCompact C)

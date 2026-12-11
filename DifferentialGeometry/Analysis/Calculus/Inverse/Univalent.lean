@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.LocalHomeomorph.Univalent
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.Comp
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+public import DifferentialGeometry.Topology.LocalHomeomorph.Univalent
+
+public section
 
 section
 
-noncomputable section
+section
 open Set Topology
 open scoped ContDiff
 

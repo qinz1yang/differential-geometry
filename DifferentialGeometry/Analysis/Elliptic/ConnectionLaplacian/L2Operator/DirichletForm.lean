@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Operator.UnboundedOperator
-open DifferentialGeometry.Analysis.Elliptic
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.L2Operator.UnboundedOperator
+
+@[expose] public section
+
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
@@ -13,8 +17,7 @@ namespace Analysis
 namespace Elliptic
 namespace ConnectionLaplacian
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,7 +38,7 @@ def dirichletForm (g : SmoothRiemannianMetric I M) (r s : ℕ) :
           toL2_mem_connLaplacianL2_domain (I := I) g r s T⟩)
       (SmoothCcTensor.toL2 (g := g) (r := r) (s := s) S))
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] in
 theorem dirichletForm_eq_neg_inner_laplacian
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T S : SmoothCcTensor g r s)

@@ -1,12 +1,14 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
+module
 
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+@[expose] public section
 
 noncomputable section
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
@@ -19,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 def ΔG [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) : M → ℝ :=
@@ -33,7 +34,7 @@ def ΔG [I.Boundaryless]
 theorem Δ_g_contMDiff [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (ΔG (I := I) g f) :=
-  divergence_g_contMDiff (I := I) g (gradG (I := I) g f)
+  Analysis.Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g (gradG (I := I) g f)
 
 lemma gradFun_add
     (g : SmoothRiemannianMetric I M)
@@ -42,7 +43,7 @@ lemma gradFun_add
     (hh : MDifferentiableAt I 𝓘(ℝ, ℝ) h x) :
     gradFun (I := I) g (f + h) x =
       gradFun (I := I) g f x + gradFun (I := I) g h x := by
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext v
   change g.inner x (gradFun (I := I) g (f + h) x) v =
     g.inner x (gradFun (I := I) g f x + gradFun (I := I) g h x) v
@@ -117,7 +118,7 @@ theorem Δ_g_add [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     exact grad_g_add_apply (I := I) g f h y
   rw [Δ_g_def, Δ_g_def, Δ_g_def]
   rw [hsection_eq]
-  exact divergence_g_add (I := I) g _ _ x
+  exact Analysis.Integration.DivergenceTheorem.Global.divergence_g_add (I := I) g _ _ x
 
 lemma gradFun_const
     (g : SmoothRiemannianMetric I M) (c : ℝ) (x : M) :
@@ -138,7 +139,7 @@ theorem Δ_g_const [I.Boundaryless] (g : SmoothRiemannianMetric I M) (c : ℝ) (
     change gradFun (I := I) g (fun _ : M => c) y = (0 : TangentSpace I y)
     exact gradFun_const (I := I) g c y
   rw [Δ_g_def, hsection_eq]
-  exact divergence_g_zero (I := I) g x
+  exact Analysis.Integration.DivergenceTheorem.Global.divergence_g_zero (I := I) g x
 
 end Operator
 end Geometry

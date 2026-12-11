@@ -1,17 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Integrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -21,25 +23,25 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem redLength_lExp_le_of_scalar_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) {s tau : Real}
-    (hmin : (Z, tau) ∈ lMinDomain S T x) (hs : 0 < s) (hst : s ≤ tau)
+    (hmin : (Z, tau) ∈ lMinDomain S D T x) (hs : 0 < s) (hst : s ≤ tau)
     (hscalar : ∀ᵐ r ∂volume.restrict (Icc (Real.sqrt s) (Real.sqrt tau)),
-      0 ≤ S.scalar (T - r ^ 2) (lRegularizedCurve S T x Z r)) :
-    redLength S T x (lExp S T x Z s) s ≤
+      0 ≤ S.scalar (T - r ^ 2) (lRegularizedCurve S D T x Z r)) :
+    redLength S T x (lExp S D T x Z s) s ≤
       (Real.sqrt tau / Real.sqrt s) *
-        redLength S T x (lExp S T x Z tau) tau := by
-  let alpha : Real → M := lRegularizedCurve S T x Z
+        redLength S T x (lExp S D T x Z tau) tau := by
+  let alpha : Real → M := lRegularizedCurve S D T x Z
   have htau : 0 < tau := lMinDomain_pos S T x Z tau hmin
   have hsqrt : 0 < Real.sqrt s := Real.sqrt_pos.2 hs
   have htauSqrt : 0 < Real.sqrt tau := Real.sqrt_pos.2 htau
   have hsqrtLe : Real.sqrt s ≤ Real.sqrt tau := Real.sqrt_le_sqrt hst
-  have hminS : (Z, s) ∈ lMinDomain S T x :=
+  have hminS : (Z, s) ∈ lMinDomain S D T x :=
     lMinDomain_down S hS T x Z hmin hs hst
-  have hdomTau : (Z, tau) ∈ lExpPosDom S T x :=
+  have hdomTau : (Z, tau) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z tau).1 hmin).1
   rcases (mem_lExpPosDom S T x Z tau).1 hdomTau with
     ⟨_htau, _htauNonneg, hdomTau⟩
@@ -83,42 +85,42 @@ theorem redLength_lExp_le_of_scalar_nonneg
       hheadInt htailInt
     linarith
   have hactS : lRegularizedAction S T alpha 0 (Real.sqrt s) =
-      lCost S T x (lExp S T x Z s) s := by
+      lCost S T x (lExp S D T x Z s) s := by
     calc
       lRegularizedAction S T alpha 0 (Real.sqrt s) =
-          lLength S T (fun r : Real ↦ lExp S T x Z r) 0 s := by
+          lLength S T (fun r : Real ↦ lExp S D T x Z r) 0 s := by
         change lRegularizedAction S T alpha 0 (Real.sqrt s) =
           lLength S T (squareRootReparametrization alpha) 0 s
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction S T alpha s hs.le).symm
-      _ = lCost S T x (lExp S T x Z s) s :=
+      _ = lCost S T x (lExp S D T x Z s) s :=
         ((mem_lMinDomain S T x Z s).1 hminS).2
   have hactTau : lRegularizedAction S T alpha 0 (Real.sqrt tau) =
-      lCost S T x (lExp S T x Z tau) tau := by
+      lCost S T x (lExp S D T x Z tau) tau := by
     calc
       lRegularizedAction S T alpha 0 (Real.sqrt tau) =
-          lLength S T (fun r : Real ↦ lExp S T x Z r) 0 tau := by
+          lLength S T (fun r : Real ↦ lExp S D T x Z r) 0 tau := by
         change lRegularizedAction S T alpha 0 (Real.sqrt tau) =
           lLength S T (squareRootReparametrization alpha) 0 tau
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction S T alpha tau htau.le).symm
-      _ = lCost S T x (lExp S T x Z tau) tau :=
+      _ = lCost S T x (lExp S D T x Z tau) tau :=
         ((mem_lMinDomain S T x Z tau).1 hmin).2
-  have hcost : lCost S T x (lExp S T x Z s) s ≤
-      lCost S T x (lExp S T x Z tau) tau := by
+  have hcost : lCost S T x (lExp S D T x Z s) s ≤
+      lCost S T x (lExp S D T x Z tau) tau := by
     calc
-      lCost S T x (lExp S T x Z s) s =
+      lCost S T x (lExp S D T x Z s) s =
           lRegularizedAction S T alpha 0 (Real.sqrt s) := hactS.symm
       _ ≤ lRegularizedAction S T alpha 0 (Real.sqrt tau) := hact
-      _ = lCost S T x (lExp S T x Z tau) tau := hactTau
+      _ = lCost S T x (lExp S D T x Z tau) tau := hactTau
   calc
-    redLength S T x (lExp S T x Z s) s =
-        lCost S T x (lExp S T x Z s) s / (2 * Real.sqrt s) := rfl
-    _ ≤ lCost S T x (lExp S T x Z tau) tau / (2 * Real.sqrt s) :=
+    redLength S T x (lExp S D T x Z s) s =
+        lCost S T x (lExp S D T x Z s) s / (2 * Real.sqrt s) := rfl
+    _ ≤ lCost S T x (lExp S D T x Z tau) tau / (2 * Real.sqrt s) :=
       (div_le_div_iff_of_pos_right (mul_pos (by norm_num) hsqrt)).2 hcost
     _ = (Real.sqrt tau / Real.sqrt s) *
-        redLength S T x (lExp S T x Z tau) tau := by
+        redLength S T x (lExp S D T x Z tau) tau := by
       dsimp only [redLength]
       field_simp [hsqrt.ne', htauSqrt.ne']
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

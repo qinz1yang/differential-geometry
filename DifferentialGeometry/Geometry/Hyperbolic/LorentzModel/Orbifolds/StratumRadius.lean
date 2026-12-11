@@ -2,18 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Strata
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Strata
+public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.FixedPoint
+
+public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.FiniteStratumRadius
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicTransitive
-open OrbifoldStrata
+open DifferentialGeometry.Hyperbolic
 
 section FiniteGroup
 
@@ -123,41 +127,10 @@ theorem exists_fixed_point_dist_le (hn : 1 ≤ n) (D : Subgroup (PO n 1))
     [Finite D] (x : HUpper n) {R : ℝ}
     (hR : ∀ γ : D, dist ((poMulAction hn).smul (γ : PO n 1) x) x ≤ R) :
     ∃ q ∈ fixedLocus hn D, dist x q ≤ R := by
-  classical
-  let := poMulAction hn
-  obtain ⟨g, hg⟩ := exists_po_smul_basepoint hn x
-  change g • basepointH = x at hg
-  let E := D.map (MulAut.conj g⁻¹).toMonoidHom
-  let : Finite E := EquivariantMap.finite_subgroupMap _ D
-  let : Fintype E := Fintype.ofFinite E
-  have hbound : EquivariantMap.orbitRadius hn E ≤ R := by
-    apply Finset.sup'_le
-    intro a _
-    obtain ⟨b, hb, he⟩ := a.property
-    change g⁻¹ * b * (g⁻¹)⁻¹ = (a : PO n 1) at he
-    rw [inv_inv] at he
-    change dist basepointH ((a : PO n 1) • basepointH) ≤ R
-    rw [← he]
-    calc
-      dist basepointH ((g⁻¹ * b * g) • basepointH) =
-          dist (g • basepointH) (g • ((g⁻¹ * b * g) • basepointH)) :=
-        (po_dist_smul hn g _ _).symm
-      _ = dist x (b • x) := by simp only [mul_smul, smul_inv_smul, hg]
-      _ ≤ R := by rw [dist_comm]; exact hR ⟨b, hb⟩
-  obtain ⟨q, hq, hdist⟩ := EquivariantMap.exists_fixed_point_of_finite_subgroup hn E
-  refine ⟨g • q, ?_, ?_⟩
-  · intro γ
-    have hm : g⁻¹ * (γ : PO n 1) * g ∈ E := ⟨γ, γ.property, by simp⟩
-    have he := hq _ hm
-    change (γ : PO n 1) • (g • q) = g • q
-    calc
-      (γ : PO n 1) • (g • q) = g • ((g⁻¹ * (γ : PO n 1) * g) • q) := by
-        simp only [mul_smul, smul_inv_smul]
-      _ = g • q := by rw [he]
-  · have hd : dist q basepointH ≤ EquivariantMap.orbitRadius hn E := by
-      simpa only [Subgroup.coe_one, one_smul] using hdist 1
-    rw [← hg, po_dist_smul hn, dist_comm]
-    exact hd.trans hbound
+  obtain ⟨q, hq, hd⟩ :=
+    DifferentialGeometry.Geometry.Hyperbolic.exists_fixed_point_dist_le_of_forall_dist_le
+      hn D x hR
+  exact ⟨q, hq, hd⟩
 
 theorem displacement_closedSmallSubgroup_le (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     {ε : ℝ} (hε : 0 ≤ ε) (x : HUpper n)
@@ -198,9 +171,9 @@ theorem exists_radius_fixedStratum (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     ∃ R : ℝ, 0 ≤ R ∧ ∀ x ∈ fixedStratum hn Γ ε σ,
       ∃ q ∈ σ, dist x q ≤ R := by
   obtain ⟨p, hp⟩ := hσ
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let G := MulAction.stabilizer Γ p
-  let : Finite G := EquivariantMap.finite_stabilizer hn Γ hΓ p
+  let : Finite G := EquivariantMaps.finite_stabilizer hn Γ hΓ p
   refine ⟨(Nat.card G : ℝ) * ε, mul_nonneg (Nat.cast_nonneg _) hε, ?_⟩
   intro x hx
   let D := closedSmallSubgroup hn Γ ε x
@@ -242,4 +215,4 @@ theorem exists_radius_closure_fixedStratum (hn : 1 ≤ n) (Γ : Subgroup (PO n 1
   obtain ⟨q, hq, he⟩ := hclosed.exists_infDist_eq_dist hσ x
   exact ⟨q, hq, he ▸ hb hx⟩
 
-end DifferentialGeometry.FiniteStratumRadius
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

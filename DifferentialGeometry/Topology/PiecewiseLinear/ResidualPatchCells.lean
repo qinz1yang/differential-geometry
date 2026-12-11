@@ -1,0 +1,168 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PatchEnumeration
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualPatch
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+universe u
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
+  [MetricSpace M₂] [ChartedSpace E3 M₂]
+  {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
+
+theorem NormalPlus.isPLCellOn_residualPatch_boundary
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
+      fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    {t : SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
+    (hDR : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+      tgtD s ⊆ frontier R)
+    (hfr : frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
+        vertexBallImage src f₁ w) ∪
+      ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
+    (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
+      (_ : Incident w.1 t.1), vertexBallImage src f₁ w))
+    (hio : ∀ a : ArcIndex 𝒦 𝒦', Incident a.1.1.1 t.1 → ∀ y ∈ tgtA a,
+      (∀ e : EdgeIndex 𝒦 𝒦', y ∉ splitDiskImage src f₁ e) →
+      ∀ U ∈ 𝓝 y,
+        (∃ z ∈ U, z ∈ frontier (vertexBallImage src f₁ a.1.2) ∧ z ∈ R ∧
+          z ∉ tgtD a.1.1) ∧
+        ∃ z ∈ U, z ∈ frontier (vertexBallImage src f₁ a.1.2) ∧ z ∉ R)
+    (h7 : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
+      R ∩ vertexBallImage src f₁ w = ∅)
+    {w : VertexIndex 𝒦 𝒦'} (hw : Incident w.1 t.1) :
+    IsPLCellOn 2 (R ∩ vertexBallImage src f₁ w)
+      ((⋃ (a : ArcIndex 𝒦 𝒦')
+          (_ : a.1.2 = w ∧ Incident a.1.1.1 t.1), tgtA a) ∪
+        ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = t ∧ w.1 ⊆ i.1.2.1),
+          R ∩ splitDiskImage src f₁ i.1.2) := by
+  have hcut := hdata.1
+  obtain ⟨m, sK, eK, hsK, hwsK, hweK, hsinj, heinj, hinc, hscomp, hecomp⟩ :=
+    hcut.exists_patchEnum t hw
+  obtain ⟨hcell, -⟩ := hdata.isPLCellOn_residualPatch hdisk hR hDR hfr hint hio h7 hsK hwsK
+    hweK hsinj heinj hinc hscomp hecomp
+  have heKt : ∀ k, Incident (eK k).1 t.1 := fun k z hz =>
+    convexHull_min (hsK k) (convex_convexHull ℝ _) (((hinc k k).mpr (Or.inl rfl)) hz)
+  convert hcell using 1
+  congr 1
+  · symm
+    ext y
+    simp only [mem_iUnion, exists_prop]
+    constructor
+    · rintro ⟨k, hy⟩
+      exact ⟨⟨(sK k, w), hwsK k⟩, ⟨rfl, hsK k⟩, hy⟩
+    · rintro ⟨a, ⟨haw, hat⟩, hy⟩
+      have hwa : Incident w.1 a.1.1.1 := by
+        rw [← haw]
+        exact a.2
+      obtain ⟨k, hk⟩ := hscomp a.1.1 hat hwa
+      have ha : a = ⟨(sK k, w), hwsK k⟩ := Subtype.ext (Prod.ext hk haw)
+      rw [ha] at hy
+      exact ⟨k, hy⟩
+  · symm
+    ext y
+    simp only [mem_iUnion, exists_prop]
+    constructor
+    · rintro ⟨k, hy⟩
+      exact ⟨⟨(t, eK k), heKt k⟩, ⟨rfl, hweK k⟩, hy⟩
+    · rintro ⟨i, ⟨hit, hwi⟩, hy⟩
+      have hie : Incident i.1.2.1 t.1 := by
+        rw [← hit]
+        exact i.2
+      obtain ⟨k, hk⟩ := hecomp i.1.2 hie hwi
+      rw [hk] at hy
+      exact ⟨k, hy⟩
+
+theorem NormalPlus.isPLCellOn_residualEdgeArc
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
+      fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    {t : SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
+    (hDR : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+      tgtD s ⊆ frontier R)
+    (hfr : frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
+        vertexBallImage src f₁ w) ∪
+      ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
+    (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
+      (_ : Incident w.1 t.1), vertexBallImage src f₁ w))
+    (hio : ∀ a : ArcIndex 𝒦 𝒦', Incident a.1.1.1 t.1 → ∀ y ∈ tgtA a,
+      (∀ e : EdgeIndex 𝒦 𝒦', y ∉ splitDiskImage src f₁ e) →
+      ∀ U ∈ 𝓝 y,
+        (∃ z ∈ U, z ∈ frontier (vertexBallImage src f₁ a.1.2) ∧ z ∈ R ∧
+          z ∉ tgtD a.1.1) ∧
+        ∃ z ∈ U, z ∈ frontier (vertexBallImage src f₁ a.1.2) ∧ z ∉ R)
+    (h7 : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
+      R ∩ vertexBallImage src f₁ w = ∅)
+    {e : EdgeIndex 𝒦 𝒦'} (he : Incident e.1 t.1) :
+    IsPLCellOn 1 (R ∩ splitDiskImage src f₁ e)
+      (⋃ (p : MarkIndex 𝒦 𝒦')
+        (_ : p.1.2 = e ∧ Incident p.1.1.1 t.1), tgtP p) := by
+  have hcut := hdata.1
+  have hf₁ := hdata.2.2.1.2.2.1
+  obtain ⟨w, w', -, hew, -⟩ := hcut.splitDiskImage_eq_inter hf₁.injOn e
+  have hwe : w.1 ⊆ e.1 := by
+    have h : (w.1 : Set Ea) ⊆ e.1 := by
+      rw [hew]
+      exact subset_union_left
+    exact Finset.coe_subset.mp h
+  have hw : Incident w.1 t.1 := fun z hz => he (hwe hz)
+  obtain ⟨m, sK, eK, hsK, hwsK, hweK, hsinj, heinj, hinc, hscomp, hecomp⟩ :=
+    hcut.exists_patchEnum t hw
+  obtain ⟨-, hI⟩ := hdata.isPLCellOn_residualPatch hdisk hR hDR hfr hint hio h7 hsK hwsK
+    hweK hsinj heinj hinc hscomp hecomp
+  obtain ⟨k, rfl⟩ := hecomp e he hwe
+  have hmark := hdisk.faceDisk_inter_splitDisk_eq hdata
+  have hbd : (tgtD (sK k) ∩ splitDiskImage src f₁ (eK k)) ∪
+      tgtD (sK (k + 1)) ∩ splitDiskImage src f₁ (eK k) =
+      ⋃ (p : MarkIndex 𝒦 𝒦')
+        (_ : p.1.2 = eK k ∧ Incident p.1.1.1 t.1), tgtP p := by
+    apply Subset.antisymm
+    · rintro y (hy | hy)
+      · exact mem_iUnion₂.mpr
+          ⟨⟨(sK k, eK k), (hinc k k).mpr (Or.inl rfl)⟩, ⟨rfl, hsK k⟩, (hmark _).subset hy⟩
+      · exact mem_iUnion₂.mpr
+          ⟨⟨(sK (k + 1), eK k), (hinc (k + 1) k).mpr (Or.inr rfl)⟩,
+            ⟨rfl, hsK (k + 1)⟩, (hmark _).subset hy⟩
+    · intro y hy
+      obtain ⟨p, ⟨hpe, hpt⟩, hy⟩ := mem_iUnion₂.mp hy
+      rw [← hmark] at hy
+      have hps : Incident (eK k).1 p.1.1.1 := by
+        rw [← hpe]
+        exact p.2
+      have hwp : Incident w.1 p.1.1.1 := fun z hz => hps (hweK k hz)
+      obtain ⟨j, hj⟩ := hscomp p.1.1 hpt hwp
+      rw [hj] at hps hy
+      rw [hpe] at hy
+      rcases (hinc j k).mp hps with h | h
+      · rw [← h] at hy
+        exact Or.inl hy
+      · rw [← h] at hy
+        exact Or.inr hy
+  exact hbd ▸ hI k
+
+end DifferentialGeometry.Topology.PiecewiseLinear

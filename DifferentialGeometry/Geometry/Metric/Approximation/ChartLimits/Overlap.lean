@@ -1,20 +1,24 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Data.Set.Lattice.Indexed
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Bases
-import Mathlib.Topology.MetricSpace.Antilipschitz
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Separation.Basic
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology Manifold Metric
 open scoped ContDiff NNReal
-open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn mapDerivNorm)
-namespace GC.MetricGeometry
+open DifferentialGeometry.Analysis.Calculus.MapConvergence (MapCPConvergenceOn mapDerivNorm)
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 theorem exists_countable_open_cover_with_property
     {E : Type*} [TopologicalSpace E] [SecondCountableTopology E]
@@ -85,4 +89,4 @@ theorem pullbackMetricCoefficients_eq_bilinearComp_transition
   exact (DifferentialGeometry.Geometry.pullbackMetricCoefficients_fderiv_symm g b
     (a.mdifferentiableAt (by simp) hu.1) hu.2 v w).symm
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

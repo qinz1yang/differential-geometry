@@ -1,12 +1,29 @@
-import DifferentialGeometry.Geometry.Thurston.Models
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ElementaryModels
+public import DifferentialGeometry.Geometry.Thurston.Models
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -46,7 +63,6 @@ theorem HomogeneousMetric.locallyHomogeneous {g : SmoothRiemannianMetric I M}
   exact ⟨e.toPartialDiffeomorph, Set.mem_univ x, he, fun p _ v w => hg p v w⟩
 
 omit [FiniteDimensional ℝ E] in
-
 theorem coordinateModelAtlas_iff_modelAtlas (g : SmoothRiemannianMetric I M)
     (k : CoordinateModel) (h : SmoothRiemannianMetric (𝓡 3) ModelCoordinates)
     (hh : ∀ p v w, h.inner p v w = coordinateInner k p v w) :
@@ -61,6 +77,6 @@ structure GeometricStructure (I : ModelWithCorners ℝ E H) (M : Type*)
   complete : RiemannianMetricComplete metric
   atlas : HasThurstonAtlas metric model
   hyperbolic_finite_volume : model = .hyperbolic →
-    Integral.Measure.riemannianVolumeMeasure I M metric Set.univ < ⊤
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M metric Set.univ < ⊤
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

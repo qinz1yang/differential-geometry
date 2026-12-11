@@ -1,14 +1,44 @@
-import DifferentialGeometry.Topology.Manifold.Submersion
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+module
 
-/-! Honest compact-disc local product restrictions of the original smooth submersion. -/
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.Submersion
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Submersion
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric Topology
 open scoped ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Topology.Manifold
 universe u v
 
 structure LocalCompactProductRestriction {M : Type u} {N : Type v}
@@ -155,4 +185,4 @@ theorem exists_localCompactProductRestriction_of_isSubmersionAt
   exact ⟨F, instNorm, instSpace, inferInstance,
     exists_localCompactProductRestriction_of_localProjection p z e hz he⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Topology.Manifold

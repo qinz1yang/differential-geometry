@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +29,7 @@ def flatExtend {X : Type*} (f : ℝ → X) (a b : ℝ) : ℝ → X :=
 theorem flatExtend_of_mem {X : Type*} (f : ℝ → X) {a b s : ℝ}
     (hs : s ∈ Icc a b) : flatExtend f a b s = f s := by
   by_cases hsa : s ≤ a
-  · have hsa' : s = a := le_antisymm hsa hs.1
+  · have : s = a := le_antisymm hsa hs.1
     subst s
     simp only [flatExtend, Set.piecewise_eq_of_mem, mem_Iic, le_rfl]
   · rw [flatExtend, (Iic a).piecewise_eq_of_notMem _ _ hsa,
@@ -38,7 +47,7 @@ theorem flatExtend_self {X : Type*} (f : ℝ → X) (a : ℝ) :
 theorem flatExtend_mapsTo {X : Type*} (f : ℝ → X) {a b : ℝ}
     (hab : a ≤ b) {U : Set X} (hf : MapsTo f (Icc a b) U) :
     MapsTo (flatExtend f a b) univ U := by
-  intro s _hs
+  intro s _
   by_cases hsa : s ≤ a
   · rw [flatExtend, (Iic a).piecewise_eq_of_mem _ _ hsa]
     exact hf ⟨le_rfl, hab⟩
@@ -233,7 +242,6 @@ end Analysis
 end DifferentialGeometry
 
 end
-
 
 open Filter Set
 open scoped Topology

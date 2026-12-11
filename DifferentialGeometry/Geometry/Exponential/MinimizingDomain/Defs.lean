@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Exponential.Defs
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Exponential.Defs
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.MinimizingDomain
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -15,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-private local instance tangentSpaceNormedAddCommGroup
+local instance Defs.tangentSpaceNormedAddCommGroup
     (x : M) : NormedAddCommGroup (TangentSpace I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TangentSpace I y) x
@@ -37,4 +41,4 @@ def minimizingDomain (g : SmoothRiemannianMetric I M) (p : M) : Set E :=
 def extendibleMinimizingDomain (g : SmoothRiemannianMetric I M) (p : M) : Set E :=
   {v | ∃ c : ℝ, 1 < c ∧ c • v ∈ minimizingDomain (I := I) g p}
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.MinimizingDomain

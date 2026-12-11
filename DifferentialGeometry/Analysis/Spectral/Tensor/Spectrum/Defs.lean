@@ -1,10 +1,15 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum.Defs
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -12,10 +17,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,8 +28,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -248,23 +252,23 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma denseRange_TensorH1ComplToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    DenseRange (TensorH1ComplToTensorL2 (I := I) (M := M) g r s) := by
+    DenseRange (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s) := by
   have h_dense_toL2 :
-      DenseRange (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2
+      DenseRange (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2
         (g := g) (r := r) (s := s)) :=
-    DifferentialGeometry.Integral.L2.SmoothCcTensor.denseRange_toL2
+    DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.denseRange_toL2
       (g := g) (r := r) (s := s)
   have h_subset :
-      Set.range (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2
+      Set.range (DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2
         (g := g) (r := r) (s := s)) ⊆
-        Set.range (TensorH1ComplToTensorL2 (I := I) (M := M) g r s) := by
+        Set.range (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s) := by
     rintro y ⟨S, hS⟩
-    have h_toL2 : DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2
+    have h_toL2 : DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2
         (g := g) (r := r) (s := s) S = (S : TensorL2 r s g) := by
-      exact DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2_apply
+      exact DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SmoothCcTensor.toL2_apply
         (g := g) (r := r) (s := s) S
-    refine ⟨smoothToTensorH1Compl (I := I) (M := M) g r s ⟨S⟩, ?_⟩
-    have h_coe := TensorH1ComplToTensorL2_smoothToTensorH1Compl_eq_coe
+    refine ⟨Variational.H1Compl.smoothToTensorH1Compl (I := I) (M := M) g r s ⟨S⟩, ?_⟩
+    have h_coe := Variational.TensorH1ComplToTensorL2_smoothToTensorH1Compl_eq_coe
       (I := I) (M := M) g r s ⟨S⟩
     rw [h_coe]
     change (S : TensorL2 r s g) = y
@@ -274,27 +278,27 @@ private lemma denseRange_TensorH1ComplToTensorL2
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolvent_injective
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    Function.Injective (tensorResolvent (I := I) (M := M) g r s) := by
+    Function.Injective (Variational.tensorResolvent (I := I) (M := M) g r s) := by
   rw [injective_iff_map_eq_zero]
   intro u hu
-  have h_orth : ∀ v : TensorH1Compl g r s,
-      ⟪TensorH1ComplToTensorL2 (I := I) (M := M) g r s v, u⟫_ℝ = 0 := by
+  have h_orth : ∀ v : Variational.H1Compl.TensorH1Compl g r s,
+      ⟪Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s v, u⟫_ℝ = 0 := by
     intro v
-    have h := tensorResolvent_inner_eq_lpFunctional
+    have h := Variational.tensorResolvent_inner_eq_lpFunctional
       (I := I) (M := M) g r s u v
     rw [hu] at h
     rw [inner_zero_left] at h
     linarith
-  have h_dense : DenseRange (TensorH1ComplToTensorL2 (I := I) (M := M) g r s) :=
+  have h_dense : DenseRange (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s) :=
     denseRange_TensorH1ComplToTensorL2 (I := I) (M := M) g r s
   have h_inner_zero : ∀ w : TensorL2 r s g, (innerSL ℝ u) w = 0 := by
     intro w
     have h_eq_on_range :
         (fun y : TensorL2 r s g => (innerSL ℝ u) y) ∘
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s) =
-        (fun _ : TensorH1Compl g r s => (0 : ℝ)) := by
+          (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s) =
+        (fun _ : Variational.H1Compl.TensorH1Compl g r s => (0 : ℝ)) := by
       funext v
-      change ⟪u, TensorH1ComplToTensorL2 (I := I) (M := M) g r s v⟫_ℝ = 0
+      change ⟪u, Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s v⟫_ℝ = 0
       rw [real_inner_comm]
       exact h_orth v
     have h_func_eq :
@@ -318,26 +322,26 @@ theorem tensorResolventL2_injective
     Function.Injective (tensorResolventL2 (I := I) (M := M) g r s) := by
   rw [injective_iff_map_eq_zero]
   intro u hRu
-  have h_var := tensorResolvent_inner_eq_lpFunctional
-    (I := I) (M := M) g r s u (tensorResolvent (I := I) (M := M) g r s u)
-  have h_self_norm : ⟪tensorResolvent (I := I) (M := M) g r s u,
-        tensorResolvent (I := I) (M := M) g r s u⟫_ℝ =
-      ‖tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 :=
+  have h_var := Variational.tensorResolvent_inner_eq_lpFunctional
+    (I := I) (M := M) g r s u (Variational.tensorResolvent (I := I) (M := M) g r s u)
+  have h_self_norm : ⟪Variational.tensorResolvent (I := I) (M := M) g r s u,
+        Variational.tensorResolvent (I := I) (M := M) g r s u⟫_ℝ =
+      ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 :=
     real_inner_self_eq_norm_sq _
-  have h_replace : TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (tensorResolvent (I := I) (M := M) g r s u) =
+  have h_replace : Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+        (Variational.tensorResolvent (I := I) (M := M) g r s u) =
       tensorResolventL2 (I := I) (M := M) g r s u := by
     rw [tensorResolventL2_apply]
   rw [h_self_norm] at h_var
   rw [h_replace, hRu, inner_zero_left] at h_var
-  have h_resolvent_zero : tensorResolvent (I := I) (M := M) g r s u = 0 := by
-    have h_norm_sq_zero : ‖tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 = 0 :=
+  have h_resolvent_zero : Variational.tensorResolvent (I := I) (M := M) g r s u = 0 := by
+    have h_norm_sq_zero : ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 = 0 :=
       h_var
-    have h_norm_zero : ‖tensorResolvent (I := I) (M := M) g r s u‖ = 0 :=
+    have h_norm_zero : ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ = 0 :=
       pow_eq_zero_iff (two_ne_zero) |>.mp h_norm_sq_zero
     exact norm_eq_zero.mp h_norm_zero
   apply tensorResolvent_injective (I := I) (M := M) g r s
-  rw [(tensorResolvent (I := I) (M := M) g r s).map_zero]
+  rw [(Variational.tensorResolvent (I := I) (M := M) g r s).map_zero]
   exact h_resolvent_zero
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -355,22 +359,22 @@ private lemma mul_norm_sq_eq_h1Norm_tensorResolvent_sq
     {u : TensorL2 r s g}
     (hu : u ∈ tensorResolventEigenspace (I := I) (M := M) g r s μ) :
     μ * (‖u‖ ^ 2) =
-      ‖tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 := by
+      ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 := by
   have hRu : tensorResolventL2 (I := I) (M := M) g r s u = μ • u :=
     (mem_tensorResolventEigenspace_iff
       (I := I) (M := M) g r s μ u).mp hu
-  have h_h1 : ⟪tensorResolvent (I := I) (M := M) g r s u,
-        tensorResolvent (I := I) (M := M) g r s u⟫_ℝ =
-      ⟪TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (tensorResolvent (I := I) (M := M) g r s u), u⟫_ℝ :=
-    tensorResolvent_inner_eq_lpFunctional (I := I) (M := M) g r s u
-      (tensorResolvent (I := I) (M := M) g r s u)
-  have h_lhs_to_norm : ⟪tensorResolvent (I := I) (M := M) g r s u,
-        tensorResolvent (I := I) (M := M) g r s u⟫_ℝ =
-      ‖tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 :=
+  have h_h1 : ⟪Variational.tensorResolvent (I := I) (M := M) g r s u,
+        Variational.tensorResolvent (I := I) (M := M) g r s u⟫_ℝ =
+      ⟪Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+          (Variational.tensorResolvent (I := I) (M := M) g r s u), u⟫_ℝ :=
+    Variational.tensorResolvent_inner_eq_lpFunctional (I := I) (M := M) g r s u
+      (Variational.tensorResolvent (I := I) (M := M) g r s u)
+  have h_lhs_to_norm : ⟪Variational.tensorResolvent (I := I) (M := M) g r s u,
+        Variational.tensorResolvent (I := I) (M := M) g r s u⟫_ℝ =
+      ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 :=
     real_inner_self_eq_norm_sq _
-  have h_replace : TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (tensorResolvent (I := I) (M := M) g r s u) =
+  have h_replace : Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+        (Variational.tensorResolvent (I := I) (M := M) g r s u) =
       tensorResolventL2 (I := I) (M := M) g r s u := by
     rw [tensorResolventL2_apply]
   rw [h_lhs_to_norm] at h_h1
@@ -391,7 +395,7 @@ private lemma tensorResolvent_eigenvalue_nonneg
   have hu_pos : 0 < ‖u‖ ^ 2 := by
     have : 0 < ‖u‖ := norm_pos_iff.mpr hu_ne
     positivity
-  have h_rhs_nn : 0 ≤ ‖tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 :=
+  have h_rhs_nn : 0 ≤ ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 :=
     sq_nonneg _
   have h_prod_nn : 0 ≤ μ * (‖u‖ ^ 2) := h.symm ▸ h_rhs_nn
   exact (mul_nonneg_iff_of_pos_right hu_pos).mp h_prod_nn
@@ -406,29 +410,29 @@ private lemma tensorResolvent_eigenvalue_le_one
   have h_var := mul_norm_sq_eq_h1Norm_tensorResolvent_sq
     (I := I) (M := M) g r s hu
   have h_norm_bound :
-      ‖TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (tensorResolvent (I := I) (M := M) g r s u)‖ ≤
-        ‖tensorResolvent (I := I) (M := M) g r s u‖ :=
+      ‖Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+          (Variational.tensorResolvent (I := I) (M := M) g r s u)‖ ≤
+        ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ :=
     norm_TensorH1ComplToTensorL2_apply_le
       (I := I) (M := M) g r s
-      (tensorResolvent (I := I) (M := M) g r s u)
-  have hRu_eq_smul : TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (tensorResolvent (I := I) (M := M) g r s u) = μ • u := by
-    rw [show TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (tensorResolvent (I := I) (M := M) g r s u) =
+      (Variational.tensorResolvent (I := I) (M := M) g r s u)
+  have hRu_eq_smul : Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+        (Variational.tensorResolvent (I := I) (M := M) g r s u) = μ • u := by
+    rw [show Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+          (Variational.tensorResolvent (I := I) (M := M) g r s u) =
         tensorResolventL2 (I := I) (M := M) g r s u from by
       rw [tensorResolventL2_apply]]
     exact (mem_tensorResolventEigenspace_iff
       (I := I) (M := M) g r s μ u).mp hu
-  have h_norm_smul : ‖TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (tensorResolvent (I := I) (M := M) g r s u)‖ = |μ| * ‖u‖ := by
+  have h_norm_smul : ‖Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+        (Variational.tensorResolvent (I := I) (M := M) g r s u)‖ = |μ| * ‖u‖ := by
     rw [hRu_eq_smul, norm_smul]
     rfl
   have h_abs_le_norm : |μ| * ‖u‖ ≤
-      ‖tensorResolvent (I := I) (M := M) g r s u‖ :=
+      ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ :=
     h_norm_smul ▸ h_norm_bound
   have h_sq_bound : (|μ| * ‖u‖) ^ 2 ≤
-      ‖tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 := by
+      ‖Variational.tensorResolvent (I := I) (M := M) g r s u‖ ^ 2 := by
     have h_lhs_nn : 0 ≤ |μ| * ‖u‖ := by positivity
     nlinarith [h_abs_le_norm, h_lhs_nn]
   have h_chain : (|μ| * ‖u‖) ^ 2 ≤ μ * ‖u‖ ^ 2 := h_var ▸ h_sq_bound
@@ -484,19 +488,17 @@ theorem tensorResolvent_eigenvalue_mem_unit_interval
   ⟨tensorResolvent_eigenvalue_pos (I := I) (M := M) g r s hu hu_ne,
     tensorResolvent_eigenvalue_le_one (I := I) (M := M) g r s hu hu_ne⟩
 
-def tensorLaplacianEigenvalueOf (μ : ℝ) : ℝ := (1 - μ) / μ
-
 theorem tensorLaplacianEigenvalueOf_nonneg_of_resolventEigenvalue
     {μ : ℝ} (hμ : μ ∈ Set.Ioc (0 : ℝ) 1) :
-    0 ≤ tensorLaplacianEigenvalueOf μ := by
-  unfold tensorLaplacianEigenvalueOf
+    0 ≤ Scalar.Spectrum.laplacianEigenvalueOf μ := by
+  unfold Scalar.Spectrum.laplacianEigenvalueOf
   obtain ⟨hμ_pos, hμ_le_one⟩ := hμ
   have h_num_nn : 0 ≤ 1 - μ := by linarith
   exact div_nonneg h_num_nn hμ_pos.le
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 
 end

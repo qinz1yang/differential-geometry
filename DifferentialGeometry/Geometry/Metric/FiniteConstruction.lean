@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CompactExistence
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Function Metric ContinuousLinearMap
@@ -10,18 +14,6 @@ namespace DifferentialGeometry.Geometry
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] in
-theorem localFiber_apply_mfderiv {c x : M} (hx : x ∈ (chartAt H c).source)
-    (v w : TangentSpace I x) :
-    localFiber (I := I) c x v w = @inner ℝ E _
-      ((mfderiv I 𝓘(ℝ, E) (extChartAt I c) x : E →L[ℝ] E) v)
-      ((mfderiv I 𝓘(ℝ, E) (extChartAt I c) x : E →L[ℝ] E) w) := by
-  change @inner ℝ E _
-    (((trivializationAt E (TangentSpace I) c).continuousLinearMapAt ℝ x : E →L[ℝ] E) v)
-    (((trivializationAt E (TangentSpace I) c).continuousLinearMapAt ℝ x : E →L[ℝ] E) w) = _
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt hx]
-  rfl
 
 variable [T2Space M]
 
@@ -55,7 +47,7 @@ theorem exists_finite_bump_cover [CompactSpace M] :
     intro x _
     exact mem_iUnion.mpr ⟨x, mem_chart_source H x, by
       change dist (extChartAt I x x) (extChartAt I x x) < (f x).rIn
-      simpa using (f x).rIn_pos⟩
+      simpa only [dist_self] using (f x).rIn_pos⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover U hopen hcover
   refine ⟨f, s, fun x => ?_⟩
   obtain ⟨c, hc⟩ := mem_iUnion.mp (hs (mem_univ x))
@@ -67,6 +59,8 @@ def finiteBumpMetric (f : ∀ c : M, SmoothBumpFunction I c) (s : Finset M)
       dist (extChartAt I c x) (extChartAt I c c) < (f c).rIn) :
     ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _) := by
   classical
+  let : ∀ x : M, ContinuousAdd (TangentSpace I x →L[ℝ] ℝ) :=
+    fun _ => inferInstanceAs (ContinuousAdd (E →L[ℝ] ℝ))
   let S : M → ℝ := fun x => ∑ c ∈ s, f c x
   have hS (x : M) : 0 < S x := by
     obtain ⟨c, hc, hxc, hdist⟩ := hcover x
@@ -80,10 +74,9 @@ def finiteBumpMetric (f : ∀ c : M, SmoothBumpFunction I c) (s : Finset M)
     simp only [sum_apply, smul_apply, smul_eq_mul]
     apply Finset.sum_pos'
     · intro c _
-      apply mul_nonneg (f c).nonneg
-      change 0 ≤ inner ℝ
-        (((trivializationAt E (TangentSpace I) c).continuousLinearMapAt ℝ x : E →L[ℝ] E) v) _
-      exact real_inner_self_nonneg
+      exact mul_nonneg (f c).nonneg (by
+        rw [DifferentialGeometry.Geometry.localFiber_apply]
+        exact real_inner_self_nonneg)
     · obtain ⟨c, hc, hxc, hdist⟩ := hcover x
       refine ⟨c, hc, mul_pos ?_ ?_⟩
       · rw [(f c).one_of_dist_le hxc hdist.le]; exact zero_lt_one
@@ -100,10 +93,8 @@ def finiteBumpMetric (f : ∀ c : M, SmoothBumpFunction I c) (s : Finset M)
       (S x)⁻¹ * (∑ c ∈ s, f c x • localFiber (I := I) c x) w v
     simp only [sum_apply, smul_apply, smul_eq_mul]
     congr 1
-    apply Finset.sum_congr rfl
-    intro c _
-    congr 1
-    exact DifferentialGeometry.Geometry.localFiber_symm c x v w
+    exact Finset.sum_congr rfl (fun c _ => by
+      rw [DifferentialGeometry.Geometry.localFiber_symm])
   · have hSsmooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ S :=
       ContMDiff.sum (fun c _ => (f c).contMDiff)
     exact (hSsmooth.inv₀ (fun x => (hS x).ne')).smul_section

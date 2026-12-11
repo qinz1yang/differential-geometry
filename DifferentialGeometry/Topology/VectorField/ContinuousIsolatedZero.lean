@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
-import DifferentialGeometry.Topology.VectorField.Transport
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
+public import DifferentialGeometry.Topology.VectorField.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set
@@ -16,7 +20,6 @@ structure HasContinuousIsolatedZero (V : ∀ x : M, TangentSpace I x) (x : M) : 
   continuous : ∃ s ∈ 𝓝 x,
     ContinuousOn (fun y => (⟨y, V y⟩ : TangentBundle I M)) s
   isolated : ∀ᶠ y in 𝓝 x, V y = 0 → y = x
-
 
 theorem HasContinuousIsolatedZero.neg {V : ∀ x : M, TangentSpace I x} {x : M}
     (hV : HasContinuousIsolatedZero I V x) : HasContinuousIsolatedZero I (-V) x where

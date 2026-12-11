@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.NewmanExceptionalColumns
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.NewmanExceptionalColumns
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

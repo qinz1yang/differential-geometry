@@ -1,35 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+module
 
-/-!
-# The metric space induced by a smooth Riemannian metric
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Topology.MetricSpace.BallTube
 
-For a smooth Riemannian metric `g` on a manifold `M` (with its given topology) we build the
-extended metric space and, on a connected manifold, the metric space whose distance is the
-`g`-length distance `riemannianEDistOf g`. The constructions are `@[reducible]` definitions, never
-global instances: they are installed with `letI` exactly where a metric-space kernel is applied
-to an actual manifold, so they cannot form diamonds with an existing `MetricSpace` instance.
-
-Their topology is definitionally the given topology of `M` (mathlib's
-`EMetricSpace.ofRiemannianMetric`), so a `ChartedSpace H M` instance for the original topology is
-also one for the metric topology. Together with the bundle `⟨g.toRiemannianMetric⟩` they supply
-the full instance block of the Riemannian metric-space kernels (for instance
-`exists_finite_scale_cover_of_ricci_bound`): `IsRiemannianManifold`, the compatibility
-`IsMetricNorm g`, `IsContinuousRiemannianBundle` and, on compact manifolds, completeness.
-
-## Main declarations
-
-* `inducedEMetricSpace g`, `inducedMetricSpace g`: the structures.
-* `inducedEMetricSpace_edist`, `inducedMetricSpace_hmetric`, `inducedMetricSpace_dist`:
-  the distance is `riemannianEDistOf g`.
-* `inducedMetricSpace_ball`, `inducedMetricSpace_closedBall`: metric balls are the
-  `g`-balls `riemannianBallOf` / `riemannianClosedBallOf`.
-* `inducedMetricSpace_completeSpace`: completeness on a compact manifold.
-* `inducedMetricSpace_riemannian`: `IsRiemannianManifold`, `IsMetricNorm g` and
-  `IsContinuousRiemannianBundle` for the bundle `⟨g.toRiemannianMetric⟩`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -44,16 +20,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/- The tangent-space norm instances of `Tensor0SBundle` compete with the fiber norm of the bundle
-`⟨g.toRiemannianMetric⟩`; they are disabled in this file, as in
-`Geometry/Metric/TensorInner/Tangent/NormDiamond.lean`. -/
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-/-! ### Tier 1: the extended metric space -/
-
-/-- The extended metric space structure on `M` whose extended distance is the `g`-length
-distance. Its topology is definitionally the given topology of `M`. Not an instance. -/
 @[reducible] noncomputable def inducedEMetricSpace [T3Space M]
     (g : SmoothRiemannianMetric I M) : EMetricSpace M :=
   letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
@@ -70,11 +39,6 @@ theorem inducedEMetricSpace_toTopologicalSpace [T3Space M] (g : SmoothRiemannian
     (inducedEMetricSpace g).toUniformSpace.toTopologicalSpace = ‹TopologicalSpace M› :=
   rfl
 
-/-! ### Tier 2: the metric space on a connected manifold -/
-
-/-- The metric space structure on a connected manifold whose distance is the real form of the
-`g`-length distance. Its topology is definitionally the given topology of `M`, and its extended
-distance is definitionally `riemannianEDistOf g`. Not an instance. -/
 @[reducible] noncomputable def inducedMetricSpace [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) : MetricSpace M :=
   letI := inducedEMetricSpace g
@@ -100,22 +64,61 @@ theorem inducedMetricSpace_hmetric [T3Space M] [ConnectedSpace M]
   intro a b
   exact edist_dist a b
 
+section RiemannianCompleteness
+
+variable [FiniteDimensional ℝ E]
+
+theorem riemannianMetricComplete_iff_inducedEMetricSpace
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T3Space M] [SigmaCompactSpace M] {g : SmoothRiemannianMetric I M} :
+    RiemannianMetricComplete (I := I) g ↔
+      letI := inducedEMetricSpace g
+      CompleteSpace M :=
+  ⟨fun h => h.complete, fun h => ⟨h⟩⟩
+
+theorem riemannianMetricComplete_iff_completeSpace_of_edist
+    {M : Type*} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric I M}
+    (hedist : ∀ a b : M, edist a b = riemannianEDistOf (I := I) g a b) :
+    RiemannianMetricComplete (I := I) g ↔ CompleteSpace M := by
+  have heq : (inducedEMetricSpace g).toPseudoEMetricSpace =
+      (‹EMetricSpace M›).toPseudoEMetricSpace := by
+    apply PseudoEMetricSpace.ext
+    ext a b
+    exact (hedist a b).symm
+  rw [riemannianMetricComplete_iff_inducedEMetricSpace]
+  exact (congrArg (@CompleteSpace M)
+    (congrArg (fun m : PseudoEMetricSpace M => m.toUniformSpace) heq)).to_iff
+
+theorem riemannianMetricComplete_iff_completeSpace
+    {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric I M}
+    (hmetric : ∀ a b : M, riemannianEDistOf (I := I) g a b = ENNReal.ofReal (dist a b)) :
+    RiemannianMetricComplete (I := I) g ↔ CompleteSpace M :=
+  riemannianMetricComplete_iff_completeSpace_of_edist fun a b => by
+    rw [hmetric, edist_dist]
+
+theorem riemannianMetricComplete_iff_inducedMetricSpace
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M] {g : SmoothRiemannianMetric I M} :
+    RiemannianMetricComplete (I := I) g ↔
+      letI := inducedMetricSpace g
+      CompleteSpace M :=
+  letI := inducedMetricSpace g
+  riemannianMetricComplete_iff_completeSpace (inducedMetricSpace_hmetric g)
+
+end RiemannianCompleteness
+
 theorem inducedMetricSpace_toTopologicalSpace [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
     (inducedMetricSpace g).toUniformSpace.toTopologicalSpace = ‹TopologicalSpace M› :=
   rfl
 
-/-- On a connected manifold the induced metric refines the existing pseudometric
-`SmoothRiemannianMetric.toPseudoMetricSpace` (`Geometry/Metric/Distance/Topology.lean`). -/
 theorem inducedMetricSpace_toPseudoMetricSpace [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
     (inducedMetricSpace g).toPseudoMetricSpace = g.toPseudoMetricSpace :=
   rfl
 
-/-! ### Tier 3: balls and Lipschitz functions -/
-
-/-- Metric balls of the induced metric are the `g`-balls, for every radius (both sides are empty
-when `r ≤ 0`, so no positivity hypothesis is needed). -/
 theorem inducedMetricSpace_ball [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
     letI := inducedMetricSpace g
@@ -125,8 +128,6 @@ theorem inducedMetricSpace_ball [T3Space M] [ConnectedSpace M]
   rw [Metric.mem_ball, dist_comm, ← edist_lt_ofReal]
   rfl
 
-/-- Closed metric balls of the induced metric are the closed `g`-balls for `r ≥ 0` (for `r < 0`
-the metric ball is empty while `riemannianClosedBallOf g p r = {p}`). -/
 theorem inducedMetricSpace_closedBall [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 ≤ r) :
     letI := inducedMetricSpace g
@@ -136,7 +137,6 @@ theorem inducedMetricSpace_closedBall [T3Space M] [ConnectedSpace M]
   rw [Metric.mem_closedBall, dist_comm, ← edist_le_ofReal hr]
   rfl
 
-/-- Lipschitz functions for the induced metric, in terms of the `g`-distance only. -/
 theorem inducedMetricSpace_lipschitzWith_iff [T3Space M] [ConnectedSpace M]
     {g : SmoothRiemannianMetric I M} {ρ : M → ℝ} {Λ : ℝ≥0} :
     letI := inducedMetricSpace g
@@ -145,39 +145,6 @@ theorem inducedMetricSpace_lipschitzWith_iff [T3Space M] [ConnectedSpace M]
   let := inducedMetricSpace g
   rw [lipschitzWith_iff_dist_le_mul]
   rfl
-
-/-! ### Tier 4: completeness on a compact manifold -/
-
-theorem inducedEMetricSpace_completeSpace [T3Space M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) :
-    letI := inducedEMetricSpace g
-    CompleteSpace M := by
-  let := inducedEMetricSpace g
-  exact complete_of_compact
-
-theorem inducedMetricSpace_completeSpace [T3Space M] [ConnectedSpace M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) :
-    letI := inducedMetricSpace g
-    CompleteSpace M := by
-  let := inducedMetricSpace g
-  exact complete_of_compact
-
-theorem inducedMetricSpace_properSpace [T3Space M] [ConnectedSpace M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) :
-    letI := inducedMetricSpace g
-    ProperSpace M := by
-  let := inducedMetricSpace g
-  exact proper_of_compact
-
-/-! ### Tier 5: the Riemannian instance package -/
-
-theorem inducedEMetricSpace_isRiemannianManifold [T3Space M] (g : SmoothRiemannianMetric I M) :
-    letI := inducedEMetricSpace g
-    letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    IsRiemannianManifold I M := by
-  let := inducedEMetricSpace g
-  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  exact ⟨fun _ _ => rfl⟩
 
 theorem inducedMetricSpace_isRiemannianManifold [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
@@ -188,30 +155,56 @@ theorem inducedMetricSpace_isRiemannianManifold [T3Space M] [ConnectedSpace M]
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   exact ⟨fun _ _ => rfl⟩
 
-/-- The bundle `⟨g.toRiemannianMetric⟩` is continuous (no metric structure involved). -/
-theorem isContinuousRiemannianBundle_of_smoothRiemannianMetric (g : SmoothRiemannianMetric I M) :
-    letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := by
-  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  exact ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-
-/-- The fiber norm of the bundle `⟨g.toRiemannianMetric⟩` is the `g`-norm. -/
 theorem isMetricNorm_of_smoothRiemannianMetric (g : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g :=
-  DifferentialGeometry.Geometry.Riemannian.isMetricNorm_of_riemannianBundle (I := I) g
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g :=
+  DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle (I := I) g
 
-/-- The instance package of the Riemannian metric-space kernels, for the metric induced by `g`
-and the bundle `⟨g.toRiemannianMetric⟩`. -/
 theorem inducedMetricSpace_riemannian [T3Space M] [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) :
     letI := inducedMetricSpace g
     letI : Bundle.RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     IsRiemannianManifold I M ∧
-      DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g ∧
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g ∧
       IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
   ⟨inducedMetricSpace_isRiemannianManifold g, isMetricNorm_of_smoothRiemannianMetric g,
-    isContinuousRiemannianBundle_of_smoothRiemannianMetric g⟩
+    Bundle.instIsContinuousRiemannianBundle (g.toContinuousRiemannianMetric)⟩
+
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
+
+theorem isRiemannianManifold_of_aligned {Y : Type} [MetricSpace Y] [ChartedSpace E3 Y]
+    [IsManifold I3 ∞ Y] (g : SmoothRiemannianMetric I3 Y)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
+    letI : RiemannianBundle (fun x : Y => TangentSpace I3 x) := ⟨g.toRiemannianMetric⟩
+    IsRiemannianManifold I3 Y := by
+  let instRB_LFR49FIN : RiemannianBundle (fun x : Y => TangentSpace I3 x) :=
+    ⟨g.toRiemannianMetric⟩
+  constructor
+  intro a b
+  change edist a b = riemannianEDistOf g a b
+  rw [edist_dist, hmetric]
+
+theorem exists_gt_riemannianBallOf_subset_of_riemannianClosedBallOf_subset
+    [T3Space M] [CompactSpace M] (g : SmoothRiemannianMetric I M) (p : M) {ρ : ℝ} (hρ : 0 < ρ)
+    {U : Set M} (hU : IsOpen U) (hsub : riemannianClosedBallOf g p ρ ⊆ U) :
+    ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf g p r' ⊆ U :=
+  letI : EMetricSpace M := inducedEMetricSpace g
+  show ∃ r' : ℝ, ρ < r' ∧ riemannianBallOf g p r' ⊆ U from by
+    have hsub' : Metric.closedEBall p (ENNReal.ofReal ρ) ⊆ U := by
+      intro x hx
+      apply hsub
+      rw [Metric.mem_closedEBall] at hx
+      rw [edist_comm] at hx
+      exact hx
+    obtain ⟨r', hr', hball⟩ :=
+      DifferentialGeometry.Topology.exists_eball_subset_of_closedEBall_subset p hρ hU hsub'
+    refine ⟨r', hr', ?_⟩
+    intro x hx
+    apply hball
+    rw [Metric.mem_eball, edist_comm]
+    exact hx
 
 end DifferentialGeometry
 

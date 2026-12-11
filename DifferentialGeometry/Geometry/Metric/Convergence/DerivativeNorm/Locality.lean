@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -38,9 +41,9 @@ theorem metricDerivNorm_eq_of_metric_eventuallyEq
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     exact hsg y.property.1 v w
-  have hleft := metricDerivNorm_restrictOpen (I := I) A gInf gRef U a xu
-  have hright := metricDerivNorm_restrictOpen (I := I) B gInf gRef U a xu
+  have hleft := DerivativeNorm.Restriction.metricDerivNorm_restrictOpen (I := I) A gInf gRef U a xu
+  have hright := DerivativeNorm.Restriction.metricDerivNorm_restrictOpen (I := I) B gInf gRef U a xu
   rw [hA] at hleft
   exact hleft.symm.trans hright
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm

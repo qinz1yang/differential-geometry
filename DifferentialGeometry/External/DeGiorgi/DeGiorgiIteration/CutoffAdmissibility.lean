@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.External.DeGiorgi.BallExtension
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation
+module
+
+public import DifferentialGeometry.External.DeGiorgi.PositivePart
+public import DifferentialGeometry.External.DeGiorgi.BallExtension
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation
+
+@[expose] public section
 
 /-!
 # De Giorgi Iteration: Cutoff Admissibility
@@ -84,7 +88,7 @@ lemma deGiorgiCutoffTestGeneral_tsupport_subset
     (tsupport_smul_subset_left η (fun x => η x * positivePartSub u k x)).trans hη_sub
   exact h
 
-private noncomputable def positivePartSub_memW1pWitness
+noncomputable def positivePartSub_memW1pWitness
     {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
     (hΩ : IsOpen Ω) {u : E → ℝ}
     (hw : MemW1pWitness 2 u Ω) (k : ℝ)

@@ -1,28 +1,32 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProducts
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
 
-/-!
-# Protected cut-cap presentation data with independent profiles and support
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProducts
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-Every actual capped component receives a presentation. Protected seams have complete source
-ledgers, while the full surviving enumeration includes unprotected seams. All passive pieces
-have actual positive compact maps; new pieces have strict planar product certificates.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function GC.Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set Function DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure RelativeCapNativeProduct {W : CompactCarrier.{u}} {kind : CarrierModel}
     (S : EmbeddedCutSystem W kind) (i : Fin S.count) (k : ℕ) where
   base : PlanarBase.{u} k
   map :
-    (base.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model base.surface.kind).prod (𝓡 1),
+    (base.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1),
       kind.model⟯ S.Piece i
   port : Fin k ≃ Fin (S.torusCount i)
   collar : ∀ l p, p ∈ halfCollarSource →
@@ -47,13 +51,13 @@ def relativeCapNativeProductTransport {C W : CompactCarrier.{u}} {kind : Carrier
   collar := hcollar
 
 structure ControlledCapPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
-    {Q : ClosedOrientedManifold.{u} 3} (T : TorusPresentation (NoCuts.carrier M))
+    {Q : ClosedOrientedManifold.{u} 3} (T : TorusPresentation (Geometrization.carrier M))
     (X : SphericalCutCapTransition M.toClosedOrientedManifold Q)
     (j : Fin T.pairing.count) (prot : Finset (Fin T.pairing.count))
     (support frozen : Finset (Fin T.components.count))
     (oldKind : Fin T.components.count → ℕ) where
   presentation : ∀ c : ConnectedComponents X.capped.Carrier,
-    TorusPresentation (NoCuts.carrier (X.capped.component c))
+    TorusPresentation (Geometrization.carrier (X.capped.component c))
   seamEquiv : (Σ c, Fin (presentation c).pairing.count) ≃
     {r : Fin T.pairing.count // r ≠ j}
   marked : {r : Fin T.pairing.count // r ∈ prot} →
@@ -84,7 +88,7 @@ structure ControlledCapPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
       ((presentation (uncut i).1).cutMap (uncutDiffeomorph i z).val).val
   uncut_kind_mem : ∀ i : {i : Fin T.components.count // i ∉ support}, i.val ∉ frozen →
     oldKind i.val ∈ ({1, 2, 3} : Finset ℕ)
-  uncut_product : ∀ i, i.val ∉ frozen →
+  uncutProduct : ∀ i, i.val ∉ frozen →
     ProductFibredPiece (presentation (uncut i).1) (uncut i).2 (oldKind i.val)
   uncut_hyperbolic : ∀ i, i.val ∈ frozen →
     ∃ g : (presentation (uncut i).1).cutCarrier.InteriorGeometry
@@ -100,11 +104,11 @@ structure ControlledCapPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
   newPiece_injective : Injective newPiece
   newPiece_ne_uncut : ∀ b i, newPiece b ≠ uncut i
   piece_exhausted : ∀ z, (∃ i, uncut i = z) ∨ ∃ b, newPiece b = z
-  new_product : ∀ b, ProductFibredPiece (presentation (newPiece b).1) (newPiece b).2 1
+  newProduct : ∀ b, ProductFibredPiece (presentation (newPiece b).1) (newPiece b).2 1
   origin : ∀ c, Fin (presentation c).components.count → Fin T.components.count
   uncut_origin : ∀ i, origin (uncut i).1 (uncut i).2 = i.val
   retained_origin : ∀ c i (z : (presentation c).components.piece i) (x : X.tubes.core),
     ((presentation c).cutMap z).val = X.capping.coreInclusion x →
       x.val ∈ T.cutMap '' (T.components.piece (origin c i) : Set T.cutCarrier.Carrier)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,12 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Scaling
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -23,7 +31,7 @@ theorem curvDerivNormSq_localPullMetric
   have heq := congrArg (fun t : ℝ => t ^ 2)
     (curvDerivNorm_localPullMetric g f hf j z)
   simpa only [curvDerivNorm, curvDerivNormSq,
-    Real.sq_sqrt (Tensor0SBundle.normSq0S_nonneg _ _ _ _)] using heq
+    Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg _ _ _ _)] using heq
 
 theorem curvDerivNormSq_localPullMetric_scaleMetric
     (h : SmoothRiemannianMetric J N) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
@@ -60,12 +68,11 @@ theorem curvDerivNormSq_le_of_scaled_local_isometry
   rw [← hpoint, curvDerivNormSq_eq_of_scaled_local_isometry g h f hf hq hmetric]
   exact mul_le_mul_of_nonneg_left hbound (pow_nonneg hq.le _)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -83,3 +90,34 @@ theorem metricScalarAt_localPullMetric_scaleMetric [I.Boundaryless] [J.Boundaryl
   rw [metricScalarAt_localPull, metricScalarAt_scaleMetric]
 
 end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+
+open Filter
+open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
+
+variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+theorem exists_curvDerivNorm_bound_on_riemannianBallOf {M : Type*} [MetricSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
+    (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (p : M) (j : ℕ)
+    (R : ℝ) : ∃ C : ℝ, ∀ y ∈ riemannianBallOf g p R, curvDerivNorm j g y ≤ C := by
+  have hg : RiemannianMetricComplete (I := I) g :=
+    (riemannianMetricComplete_iff_completeSpace hmetric).mpr inferInstance
+  have hfun : (fun y => curvDerivNorm j g y) = curvatureDerivativeNorm g j :=
+    funext fun y => (curvatureDerivativeNorm_eq_curvDerivNorm g j y).symm
+  have hcont : Continuous (fun y => curvDerivNorm j g y) := by
+    rw [hfun]
+    exact continuous_curvatureDerivativeNorm g j
+  obtain ⟨C, hC⟩ := (hg.closedEBall_isCompact p R).exists_bound_of_continuousOn
+    hcont.continuousOn
+  refine ⟨C, fun y hy => ?_⟩
+  have hy' : y ∈ riemannianClosedBallOf g p R := by
+    change riemannianEDistOf g p y < ENNReal.ofReal R at hy
+    exact le_of_lt hy
+  exact (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hC y hy')
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives

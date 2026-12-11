@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
+public import DifferentialGeometry.Geometry.Operator.HessianScaling
+
+public section
 
 set_option autoImplicit false
 
@@ -8,9 +12,7 @@ noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff Matrix
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 namespace DifferentialGeometry.Geometry.Operator
 
@@ -76,66 +78,29 @@ private theorem partialDeriv_const_mul
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless] in
-private theorem chartGramMatrix_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ x : M) :
-    chartGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x =
-      c • chartGramMatrix (I := I) g x₀ x := by
-  ext i j
-  simp [chartGramMatrix_apply, scaleMetric_inner]
-
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
-    [I.Boundaryless] in
-private theorem chartInvGramMatrix_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ x : M) :
-    chartInvGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x =
-      c⁻¹ • chartInvGramMatrix (I := I) g x₀ x := by
-  unfold chartInvGramMatrix
-  rw [chartGramMatrix_scaleMetric (I := I) c hc g x₀ x]
-  exact matrix_inv_smul_of_ne_zero (ne_of_gt hc) _
-
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
-    [I.Boundaryless] in
-private theorem chartGramOnE_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ : M)
-    (i j : Fin (Module.finrank Real E)) :
-    chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ i j =
-      fun y => c * chartGramOnE (I := I) g x₀ i j y := by
-  funext y
-  simp [chartGramOnE, chartGramMatrix_apply, scaleMetric_inner]
-
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
-    [I.Boundaryless] in
 private theorem chartChristoffel_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j k : Fin (Module.finrank Real E)) (y : E) :
-    chartChristoffel (I := I) (scaleMetric (I := I) c hc g) x₀ i j k y =
-      chartChristoffel (I := I) g x₀ i j k y := by
+    Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (scaleMetric (I := I) c hc g) x₀ i j k y =
+      Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g x₀ i j k y := by
   classical
   have hpd : ∀ a b m : Fin (Module.finrank Real E),
       partialDeriv (E := E) m
-          (chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ a b) y =
-        c * partialDeriv (E := E) m (chartGramOnE (I := I) g x₀ a b) y := by
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ a b) y =
+        c * partialDeriv (E := E) m (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x₀ a b) y := by
     intro a b m
-    rw [chartGramOnE_scaleMetric (I := I) c hc g x₀ a b,
-      partialDeriv_const_mul (E := E) m c (chartGramOnE (I := I) g x₀ a b) y]
-  rw [chartChristoffel_def, chartChristoffel_def]
+    rw [Connection.ParallelTransport.Derivative.chartGramOnE_scaleMetric (I := I) c hc g x₀ a b,
+      partialDeriv_const_mul (E := E) m c (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g x₀ a b) y]
+  rw [Connection.ChartBridge.chartChristoffel_def, Connection.ChartBridge.chartChristoffel_def]
   congr 1
   refine Finset.sum_congr rfl ?_
   intro l _
-  have hginv := congrFun₂ (chartInvGramMatrix_scaleMetric (I := I) c hc g x₀
+  have hginv := congrFun₂ (Connection.ParallelTransport.Derivative.chartInvGramMatrix_scaleMetric (I := I) c hc g x₀
     ((extChartAt I x₀).symm y)) k l
   rw [Matrix.smul_apply, smul_eq_mul] at hginv
   rw [hginv, hpd l j i, hpd l i j, hpd i j l]
   field_simp
 
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
-    [I.Boundaryless] in
-private theorem chartHessianTensor_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ : M)
-    (f : M → Real) (i j : Fin (Module.finrank Real E)) (x : M) :
-    chartHessianTensor (I := I) (scaleMetric (I := I) c hc g) x₀ f i j x =
-      chartHessianTensor (I := I) g x₀ f i j x := by
-  simp only [chartHessianTensor_def, chartChristoffel_scaleMetric (I := I) c hc g]
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless] in
@@ -144,7 +109,11 @@ theorem hessFun_scaleMetric
     (f : M → Real) (x : M) :
     hessFun (I := I) (scaleMetric (I := I) c hc g) f x =
       hessFun (I := I) g f x := by
-  ext v w
-  simp only [hessFun_apply, chartHessianTensor_scaleMetric (I := I) c hc g]
+  exact congrFun (hessFun_congr_of_chartChristoffel_eq
+    (I := I) (scaleMetric (I := I) c hc g) g
+    (fun α i j k y => chartChristoffel_scaleMetric (I := I) c hc g α i j k y)
+    f) x
+
+
 
 end DifferentialGeometry.Geometry.Operator

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.Family
-import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticField
-import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurveManifold
+module
+
+public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurveManifold
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Family
+public import DifferentialGeometry.Topology.Morse.RegularLevel.QuadraticField
+
+public section
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology
@@ -102,6 +106,5 @@ theorem exists_diffeomorph_family_level_transport_radial
   intro x hx t ht
   have h := hradial Unit.unit x hx a t ⟨by linarith [ht.2], by linarith [ht.1]⟩
   simpa only [hΦa, Diffeomorph.symm_refl, Diffeomorph.coe_refl, id_eq] using h
-
 
 end DifferentialGeometry.Topology.Morse

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ModelImmersion
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ModelImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,8 +15,6 @@ variable {𝕜 E F H K : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [TopologicalSpace H] [TopologicalSpace K]
-
-
 
 def modelLinearHomeomorphDiffeomorph
     (I : ModelWithCorners 𝕜 E H) (J : ModelWithCorners 𝕜 F K)

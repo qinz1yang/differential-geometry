@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.HomogeneousChart
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.HomogeneousChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+public section
 
 section
 
@@ -106,8 +109,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_disk_filling_in_chart_of_boundary_norm_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ψ : OpenPartialHomeomorph plateauCoordinateSpace M)
@@ -227,8 +230,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_disk_filling_in_chart_of_intrinsic_boundary_energy_lt
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ψ : OpenPartialHomeomorph plateauCoordinateSpace M)
@@ -270,11 +273,14 @@ theorem exists_disk_filling_in_chart_of_intrinsic_boundary_energy_lt
       have ht : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
         simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
       exact (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)).scomp t ht
-    apply lipschitzWith_of_nnnorm_deriv_le (fun t => (hd t).differentiableAt)
+    apply lipschitzWith_of_nnNorm_deriv_le (fun t => (hd t).differentiableAt)
     intro t
     change ‖deriv c t‖ ≤ 2 * Real.pi
     rw [(hd t).deriv]
-    simp [abs_of_pos Real.pi_pos]
+    simpa only [norm_smul, Real.norm_eq_abs, norm_mul, norm_circleMap_zero,
+      abs_one, Complex.norm_I, mul_one,
+      abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_pos Real.pi_pos]
+      using (le_rfl : 2 * Real.pi ≤ 2 * Real.pi)
   have hγ : ∀ s t, riemannianEDistOf g (γ s) (γ t) ≤
       ((K * P : ℝ≥0) : ℝ≥0∞) * edist s t := by
     intro s t
@@ -295,11 +301,13 @@ theorem exists_disk_filling_in_chart_of_intrinsic_boundary_energy_lt
     rw [← (periodic_circleMap 0 1).image_Ioc Real.two_pi_pos (-Real.pi)] at hmem
     obtain ⟨θ, hθ, hθz⟩ := hmem
     refine ⟨(θ + Real.pi) / (2 * Real.pi), ⟨?_, ?_⟩, ?_⟩
-    · exact div_nonneg (by linarith [hθ.1]) (by positivity)
-    · exact (div_le_one (by positivity : 0 < 2 * Real.pi)).mpr (by linarith [hθ.2])
+    · exact div_nonneg (by linarith only [hθ.1]) (by positivity)
+    · exact (div_le_one (by positivity : 0 < 2 * Real.pi)).mpr
+        (by linarith only [hθ.2])
     · have heq : 2 * Real.pi * ((θ + Real.pi) / (2 * Real.pi)) - Real.pi = θ := by
-        field_simp
-        ring
+        rw [mul_comm (2 * Real.pi) ((θ + Real.pi) / (2 * Real.pi)),
+          div_mul_cancel₀ _ (ne_of_gt (mul_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos)),
+          add_sub_cancel_right]
       simpa only [c, heq] using hθz
   have hboundary : MapsTo u (sphere (0 : ℂ) 1) ψ.target := by
     intro z hz
@@ -308,7 +316,7 @@ theorem exists_disk_filling_in_chart_of_intrinsic_boundary_energy_lt
     have hs : y ∈ ψ.source := hsource (fun i => by
       have hi : |y i| ≤ ‖y‖ := by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le y i
       have hn : ‖y‖ < (1 / 2 : ℝ) := by simpa only [mem_ball, dist_zero_right] using hy
-      exact hi.trans (by linarith))
+      exact hi.trans (hn.le.trans (by norm_num : (1 / 2 : ℝ) ≤ 1)))
     have htarg : γ t ∈ ψ.target := hyt ▸ ψ.map_source hs
     simpa only [γ, Function.comp_apply, htz] using htarg
   obtain ⟨L, hL⟩ := exists_lipschitzOnWith_comp_of_contMDiffOn_of_isCompact
@@ -325,11 +333,12 @@ theorem exists_disk_filling_in_chart_of_intrinsic_boundary_energy_lt
   have hvsmall : (∫ t in Icc (0 : ℝ) 1, ‖deriv (fun s => v (c s)) t‖ ^ 2) < 1 / 4 := by
     rw [hvc]
     have hlt := hcoordenergy.trans_lt hsmall
-    nlinarith
+    apply (mul_lt_mul_iff_right₀ hm).mp
+    simpa only [div_eq_mul_inv, one_mul, mul_comm] using hlt
   have hvnorm (z : ℂ) (hz : ‖z‖ = 1) : ‖v z‖ ≤ 1 / 2 := by
     have h := Analysis.norm_sq_le_boundary_energy_of_circle_anchor hv 0 hvanchor hz
     simp only [sub_zero] at h
-    nlinarith [norm_nonneg (v z)]
+    nlinarith only [h, hvsmall, norm_nonneg (v z)]
   obtain ⟨w, hwLip, hwtrace, hwinner, hwcompact, hwtarget, hwenergy⟩ :=
     exists_disk_filling_in_chart_of_boundary_norm_le g ψ hsource hψ hA hupper hv hvnorm
   refine ⟨w, hwLip, ?_, hwinner, hwcompact, hwtarget, ?_⟩

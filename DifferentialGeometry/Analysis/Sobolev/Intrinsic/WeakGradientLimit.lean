@@ -1,7 +1,15 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,15 +18,15 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace M := borel M
+local instance WeakGradientLimit.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private lemma norm_le_mul_sqrt_inner (g : SmoothRiemannianMetric I M) (x : M) :
@@ -35,7 +43,6 @@ private lemma norm_le_mul_sqrt_inner (g : SmoothRiemannianMetric I M) (x : M) :
     ‖v‖ ≤ Real.sqrt (g.inner x v v) / Real.sqrt c :=
       (le_div_iff₀ hsqrt).2 (by simpa only [mul_comm] using h)
     _ = (Real.sqrt c)⁻¹ * Real.sqrt (g.inner x v v) := by ring
-
 
 theorem exists_ae_tendsto_of_summable_metric_steps [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (V : ℕ → ∀ x : M, TangentSpace I x)
@@ -64,35 +71,6 @@ theorem exists_ae_tendsto_of_summable_metric_steps [CompactSpace M] [T2Space M]
   filter_upwards [hpoint] with x hx
   simpa only [G, dite_eq_left hx] using hx.choose_spec
 
-
-theorem eLpNorm_metric_sub_limit_le [CompactSpace M] [T2Space M]
-    (g : SmoothRiemannianMetric I M) {V : ℕ → ∀ x : M, TangentSpace I x}
-    {G W : ∀ x : M, TangentSpace I x}
-    (hV : ∀ n, AEStronglyMeasurable (fun x => Real.sqrt
-      (g.inner x (W x - V n x) (W x - V n x))) (riemannianVolumeMeasure I M g))
-    (hlim : ∀ᵐ x ∂riemannianVolumeMeasure I M g,
-      Tendsto (fun n => V n x) atTop (𝓝 (G x)))
-    {C : ℝ≥0∞} (hbound : ∀ᶠ n in atTop, eLpNorm (fun x => Real.sqrt
-      (g.inner x (W x - V n x) (W x - V n x))) 2 (riemannianVolumeMeasure I M g) ≤ C) :
-    eLpNorm (fun x => Real.sqrt (g.inner x (W x - G x) (W x - G x))) 2
-      (riemannianVolumeMeasure I M g) ≤ C := by
-  have h_tendsto : ∀ᵐ x ∂riemannianVolumeMeasure I M g,
-      Tendsto (fun n => Real.sqrt (g.inner x (W x - V n x) (W x - V n x))) atTop
-        (𝓝 (Real.sqrt (g.inner x (W x - G x) (W x - G x)))) := by
-    filter_upwards [hlim] with x hx
-    have hcont : Continuous (fun v : TangentSpace I x =>
-        Real.sqrt (g.inner x (W x - v) (W x - v))) :=
-      Real.continuous_sqrt.comp
-        (((g.inner x).continuous.comp (continuous_const.sub continuous_id)).clm_apply
-          (continuous_const.sub continuous_id))
-    exact (hcont.tendsto _).comp hx
-  have hG : AEStronglyMeasurable
-      (fun x => Real.sqrt (g.inner x (W x - G x) (W x - G x)))
-      (riemannianVolumeMeasure I M g) :=
-    aestronglyMeasurable_of_tendsto_ae atTop hV h_tendsto
-  exact Lp.eLpNorm_le_of_ae_tendsto hbound hV hG h_tendsto
-
-
 theorem exists_metricL2_limit_of_summable_steps [CompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (V : ℕ → ∀ x : M, TangentSpace I x)
     (hV : ∀ n m, AEStronglyMeasurable (fun x => Real.sqrt
@@ -113,6 +91,20 @@ theorem exists_metricL2_limit_of_summable_steps [CompactSpace M] [T2Space M]
   refine ⟨G, hlim, ?_⟩
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hr (fun _ => bot_le)
   intro n
-  exact eLpNorm_metric_sub_limit_le g (hV n) hlim (hbound n)
+  have h_tendsto : ∀ᵐ x ∂riemannianVolumeMeasure I M g,
+      Tendsto (fun k => Real.sqrt (g.inner x (V n x - V k x) (V n x - V k x))) atTop
+        (𝓝 (Real.sqrt (g.inner x (V n x - G x) (V n x - G x)))) := by
+    filter_upwards [hlim] with x hx
+    have hcont : Continuous (fun v : TangentSpace I x =>
+        Real.sqrt (g.inner x (V n x - v) (V n x - v))) :=
+      Real.continuous_sqrt.comp
+        (((g.inner x).continuous.comp (continuous_const.sub continuous_id)).clm_apply
+          (continuous_const.sub continuous_id))
+    exact (hcont.tendsto _).comp hx
+  have hG : AEStronglyMeasurable
+      (fun x => Real.sqrt (g.inner x (V n x - G x) (V n x - G x)))
+      (riemannianVolumeMeasure I M g) :=
+    aestronglyMeasurable_of_tendsto_ae atTop (hV n) h_tendsto
+  exact Lp.eLpNorm_le_of_ae_tendsto (hbound n) (hV n) hG h_tendsto
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

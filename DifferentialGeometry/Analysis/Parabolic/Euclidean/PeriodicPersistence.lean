@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Compactness.TimeInterval
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.Deriv.Comp
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
+public import DifferentialGeometry.Topology.Compactness.TimeInterval
+
+public section
 
 open Set
 
@@ -123,8 +127,14 @@ theorem exists_isCompact_firstJet_image_subset_of_periodic
       (fun x hx => (hQinit x hx).symm ▸ hinit x hx)
   have hsub : Icc s (s + τ) ⊆ Icc s T :=
     Icc_subset_Icc le_rfl (by linarith)
-  refine ⟨τ, hτ, hτT, isCompact_image_firstJet_of_periodic hper
-    (hu.mono (prod_mono Subset.rfl hsub)) (hDu.mono (prod_mono Subset.rfl hsub)), ?_⟩
+  refine ⟨τ, hτ, hτT, DifferentialGeometry.Topology.isCompact_image_of_periodic
+    (Φ := fun x t => (t, u x t, deriv (fun y => u y t) x))
+    (fun x t => by
+      rw [hper,
+        (show Function.Periodic (fun z => u z t) 1 from fun z => hper z t).deriv x])
+    (continuousOn_snd.prodMk
+      ((hu.mono (prod_mono Subset.rfl hsub)).prodMk
+        (hDu.mono (prod_mono Subset.rfl hsub)))), ?_⟩
   rintro _ ⟨⟨x, t⟩, hxt, rfl⟩
   exact hτmem x t hxt.2
 

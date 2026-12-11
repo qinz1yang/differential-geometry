@@ -1,17 +1,20 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+module
 
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -20,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Basic.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable (I M) in
@@ -37,7 +40,7 @@ def riemannianMeasure
     (g : SmoothRiemannianMetric I M)
     (ρ : SmoothPartitionOfUnity M I M univ) : MeasureTheory.Measure M :=
   MeasureTheory.Measure.sum fun α : M =>
-    (chartLocalMeasure (I := I) g α).withDensity
+    (Chart.chartLocalMeasure (I := I) g α).withDensity
       (fun x : M => ENNReal.ofReal (ρ α x))
 
 lemma riemannianMeasure_def
@@ -45,7 +48,7 @@ lemma riemannianMeasure_def
     (ρ : SmoothPartitionOfUnity M I M univ) :
     riemannianMeasure (I := I) g ρ =
       MeasureTheory.Measure.sum (fun α : M =>
-        (chartLocalMeasure (I := I) g α).withDensity
+        (Chart.chartLocalMeasure (I := I) g α).withDensity
           (fun x : M => ENNReal.ofReal (ρ α x))) := rfl
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
@@ -62,7 +65,7 @@ theorem riemannianMeasure_lintegral_eq
     {f : M → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ x, f x ∂(riemannianMeasure (I := I) g ρ) =
       ∑' α : M, ∫⁻ x, ENNReal.ofReal (ρ α x) * f x
-          ∂(chartLocalMeasure (I := I) g α) := by
+          ∂(Chart.chartLocalMeasure (I := I) g α) := by
   classical
   rw [riemannianMeasure_def, lintegral_sum_measure]
   refine tsum_congr (fun α => ?_)
@@ -70,7 +73,7 @@ theorem riemannianMeasure_lintegral_eq
     have hcont : Continuous (fun x : M => ρ α x) := (ρ α).contMDiff.continuous
     exact ENNReal.measurable_ofReal.comp hcont.measurable
   have h :=
-    lintegral_withDensity_eq_lintegral_mul (μ := chartLocalMeasure (I := I) g α)
+    lintegral_withDensity_eq_lintegral_mul (μ := Chart.chartLocalMeasure (I := I) g α)
       (f := fun x : M => ENNReal.ofReal (ρ α x)) hρ (g := f) hf
   simpa [Pi.mul_apply] using h
 
@@ -79,22 +82,22 @@ theorem riemannianMeasure_lintegral_finset_le
     (ρ : SmoothPartitionOfUnity M I M univ)
     {f : M → ℝ≥0∞} (hf : Measurable f) (s : Finset M) :
     ∑ α ∈ s, ∫⁻ x, ENNReal.ofReal (ρ α x) * f x
-        ∂(chartLocalMeasure (I := I) g α)
+        ∂(Chart.chartLocalMeasure (I := I) g α)
       ≤ ∫⁻ x, f x ∂(riemannianMeasure (I := I) g ρ) := by
   rw [riemannianMeasure_lintegral_eq (I := I) g ρ hf]
-  exact ENNReal.sum_le_tsum s
+  exact sum_le_tsum s
 
 theorem chartLocalMeasure_withDensity_le_riemannianMeasure
     (g : SmoothRiemannianMetric I M)
     (ρ : SmoothPartitionOfUnity M I M univ) (α : M) :
-    (chartLocalMeasure (I := I) g α).withDensity
+    (Chart.chartLocalMeasure (I := I) g α).withDensity
         (fun x : M => ENNReal.ofReal (ρ α x))
       ≤ riemannianMeasure (I := I) g ρ := by
   rw [riemannianMeasure_def]
   exact MeasureTheory.Measure.le_sum
-    (fun β : M => (chartLocalMeasure (I := I) g β).withDensity
+    (fun β : M => (Chart.chartLocalMeasure (I := I) g β).withDensity
       (fun x : M => ENNReal.ofReal (ρ β x))) α
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

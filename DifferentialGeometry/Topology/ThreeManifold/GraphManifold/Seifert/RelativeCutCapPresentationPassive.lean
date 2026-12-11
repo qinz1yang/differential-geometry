@@ -1,24 +1,25 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProfiles
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
+module
 
-/-!
-# Passive hyperbolic profiles and complete seam counts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationProfiles
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.Fintype.Sigma
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
 
-The old hyperbolic geometry is transported from its actual piece interior to the compact
-component carrier. The surviving-seam equivalence counts all capped components together and
-keeps the deleted seam separate from the protected subset.
--/
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function GC.Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open Set Function DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem relativeCapComponentHyperbolicProfile {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (i : Fin T.components.count)
@@ -41,7 +42,7 @@ theorem relativeCapComponentHyperbolicProfile {W : CompactCarrier.{u}}
 
 theorem controlledCapPresentation_surviving_count
     {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
-    {T : TorusPresentation (NoCuts.carrier M)}
+    {T : TorusPresentation (Geometrization.carrier M)}
     {X : SphericalCutCapTransition M.toClosedOrientedManifold Q}
     {j : Fin T.pairing.count} {prot : Finset (Fin T.pairing.count)}
     {support frozen : Finset (Fin T.components.count)}
@@ -55,7 +56,7 @@ theorem controlledCapPresentation_surviving_count
 
 theorem controlledCapPresentation_protected_ne_removed
     {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
-    {T : TorusPresentation (NoCuts.carrier M)}
+    {T : TorusPresentation (Geometrization.carrier M)}
     {X : SphericalCutCapTransition M.toClosedOrientedManifold Q}
     {j : Fin T.pairing.count} {prot : Finset (Fin T.pairing.count)}
     {support frozen : Finset (Fin T.components.count)}
@@ -68,7 +69,7 @@ theorem controlledCapPresentation_protected_ne_removed
 section SingleTube
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {Q : ClosedOrientedManifold.{u} 3}
-  {T : TorusPresentation (NoCuts.carrier M)}
+  {T : TorusPresentation (Geometrization.carrier M)}
   {X : SphericalCutCapTransition M.toClosedOrientedManifold Q}
   {j : Fin T.pairing.count} {prot : Finset (Fin T.pairing.count)}
   {support frozen : Finset (Fin T.components.count)}
@@ -124,4 +125,4 @@ theorem controlledCapPresentation_nonseparating_count
 
 end SingleTube
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,9 +1,18 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+
+public section
 
 open Set MeasureTheory
+open scoped ContDiff Topology
 
 namespace Function.Periodic
 
@@ -17,9 +26,9 @@ theorem intervalIntegral_le_period {f : ℝ → ℝ} {T a p q : ℝ}
     rw [intervalIntegral.integral_symm]
     exact neg_nonpos.mpr (intervalIntegral.integral_nonneg hqp (fun x _ => hnn x))
   · have hall := hper.intervalIntegrable hT hint
-    have hsplit := intervalIntegral.integral_add_adjacent_intervals (hall p q) (hall q (p + T))
-    have hshift := hper.intervalIntegral_add_eq p a
-    have hnonneg : 0 ≤ ∫ x in q..(p + T), f x :=
+    have := intervalIntegral.integral_add_adjacent_intervals (hall p q) (hall q (p + T))
+    have := hper.intervalIntegral_add_eq p a
+    have : 0 ≤ ∫ x in q..(p + T), f x :=
       intervalIntegral.integral_nonneg hqp (fun x _ => hnn x)
     linarith
 
@@ -63,3 +72,38 @@ theorem exists_centered_intervalIntegral_eq {f : ℝ → ℝ} {T a r : ℝ}
   linarith
 
 end Function.Periodic
+
+
+namespace DifferentialGeometry.Analysis
+
+theorem intervalIntegral_ds_ds_mul_speed_eq_zero {F σ : ℝ → ℝ}
+    (hF : ContDiff ℝ ∞ F) (hFper : Function.Periodic F 1)
+    (hσ : ContDiff ℝ ∞ σ) (hσpos : ∀ x, 0 < σ x) (hσper : Function.Periodic σ 1) :
+    (∫ x in (0 : ℝ)..1, (σ x)⁻¹ * deriv (fun y => (σ y)⁻¹ * deriv F y) x * σ x) = 0 := by
+  set ψ : ℝ → ℝ := fun x => (σ x)⁻¹ * deriv F x with hψ
+  have hderivper : Function.Periodic (deriv F) 1 := by
+    intro x
+    have hfun : (fun y : ℝ => F (y + 1)) = F := funext hFper
+    calc deriv F (x + 1) = deriv (fun y : ℝ => F (y + 1)) x := by
+          rw [deriv_comp_add_const]
+      _ = deriv F x := by rw [hfun]
+  have hψper : Function.Periodic ψ 1 := by
+    intro x
+    simp only [hψ, hσper x, hderivper x]
+  have hσne : ∀ x, σ x ≠ 0 := fun x => ne_of_gt (hσpos x)
+  have hψsmooth : ContDiff ℝ ∞ ψ := by
+    exact (hσ.inv hσne).mul (hF.iterate_deriv 1)
+  have hcongr : ∀ x ∈ uIcc (0 : ℝ) 1,
+      (σ x)⁻¹ * deriv (fun y => (σ y)⁻¹ * deriv F y) x * σ x = deriv ψ x := by
+    intro x _
+    simp only [hψ]
+    field_simp [hσne x]
+  have hderiveq : (∫ x in (0 : ℝ)..1, deriv ψ x) = ψ 1 - ψ 0 :=
+    intervalIntegral.integral_deriv_eq_sub
+      (fun x _ => hψsmooth.differentiable (by simp) x)
+      ((hψsmooth.continuous_deriv (by simp)).continuousOn.intervalIntegrable)
+  rw [intervalIntegral.integral_congr hcongr, hderiveq]
+  have h10 : ψ 1 = ψ 0 := by simpa using hψper 0
+  rw [h10, sub_self]
+
+end DifferentialGeometry.Analysis

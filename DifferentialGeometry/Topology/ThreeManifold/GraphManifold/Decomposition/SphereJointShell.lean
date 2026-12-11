@@ -1,0 +1,339 @@
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleFaces
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Geometry.Coordinates.StereographicHeight
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornerFunctions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimLabels
+public import DifferentialGeometry.Analysis.Normed.Smul
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Filter
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold Manifold
+open scoped Manifold ContDiff Topology InnerProductSpace
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+local notation "E2" => EuclideanSpace ℝ (Fin 2)
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+local instance diskChartsShell : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
+
+theorem ambient_symm_ambient (y : E3) :
+    (cycleBallAmbient false).symm (cycleBallAmbient false y) = y :=
+  (cycleBallAmbient false).left_inv (by rw [cycleBallAmbient_source]; exact mem_univ _)
+
+theorem ambient_injective : Injective (cycleBallAmbient false) := fun y y' h => by
+  rw [← ambient_symm_ambient y, h, ambient_symm_ambient]
+
+theorem stereo_stereo_symm (w : E2) :
+    Handle.stereoChart northPole ((Handle.stereoChart northPole).symm w) = w :=
+  (Handle.stereoChart northPole).right_inv (by rw [Handle.stereoChart_target]; exact mem_univ _)
+
+theorem stereo_symm_stereo {θ : sphere (0 : E3) 1} (hθ : θ ≠ northPole) :
+    (Handle.stereoChart northPole).symm (Handle.stereoChart northPole θ) = θ :=
+  (Handle.stereoChart northPole).left_inv (by rw [Handle.stereoChart_source]; exact hθ)
+
+theorem stereo_symm_ne (w : E2) : (Handle.stereoChart northPole).symm w ≠ northPole := by
+  have h := (Handle.stereoChart northPole).map_target
+    (show w ∈ (Handle.stereoChart northPole).target by
+      rw [Handle.stereoChart_target]; exact mem_univ _)
+  rw [Handle.stereoChart_source] at h
+  simpa using h
+
+theorem stereo_symm_zero :
+    ((Handle.stereoChart northPole).symm 0 : E3) = -(northPole : E3) := by
+  have hi0 := Handle.inner_stereoChart_symm northPole 0
+  rw [norm_zero] at hi0
+  norm_num at hi0
+  have hi : ⟪((Handle.stereoChart northPole).symm 0 : E3), (northPole : E3)⟫_ℝ = -1 := hi0
+  have hu : ‖((Handle.stereoChart northPole).symm 0 : E3)‖ = 1 := norm_eq_of_mem_sphere _
+  have hN : ‖(northPole : E3)‖ = 1 := norm_eq_of_mem_sphere _
+  have h : ‖((Handle.stereoChart northPole).symm 0 : E3) + (northPole : E3)‖ ^ 2 = 0 := by
+    rw [norm_add_sq_real, hu, hN, hi]
+    norm_num
+  have h0 := (pow_eq_zero_iff two_ne_zero).1 h
+  rw [norm_eq_zero] at h0
+  exact eq_neg_of_add_eq_zero_left h0
+
+theorem cycleHandleChart_false_shell (w : E2) (t : ℝ) :
+    cycleHandleChart false (w, t) =
+      cycleBallAmbient false (cycleHandleRadius t • ((Handle.stereoChart northPole).symm w : E3)) := by
+  rw [cycleHandleChart_eq]
+  rfl
+
+theorem cycleHandleChart_true_shell (w : E2) (t : ℝ) :
+    cycleHandleChart true (w, t) = cycleBallAmbient false
+      (cycleHandleRadius (1 - t) • -((Handle.stereoChart northPole).symm w : E3)) := by
+  rw [cycleHandleChart_eq]
+  rfl
+
+theorem sphereCircleEquiv_proj_of_eq {x : sphereCircleDomain} {r : ℝ} (hr : 0 < r)
+    {θ : sphere (0 : E3) 1} (hx : x.val = cycleBallAmbient false (r • (θ : E3))) :
+    sphereCircleEquiv (sphereCircleProj x : E2) = (‖Handle.stereoChart northPole θ‖, r) := by
+  rw [sphereCircleEquiv_proj, hx, ambient_symm_ambient, sphereDirection_pos_smul _ θ hr,
+    norm_smul, Real.norm_of_nonneg hr.le, norm_eq_of_mem_sphere θ, mul_one]
+
+theorem ambient_north_not_mem_domain {r : ℝ} (hr : 0 < r) :
+    cycleBallAmbient false (r • (northPole : E3)) ∉ sphereCircleDomain := by
+  intro hx
+  obtain ⟨p, hp, hpx⟩ :=
+    (show _ ∈ sphereCircleChart '' sphereCircleChart.source from hx)
+  rw [sphereCircleChart_apply] at hpx
+  have h := ambient_injective hpx
+  rw [sphereCircleChart_source] at hp
+  have hr' : 0 < (sphereCircleEquiv p.1).2 := sphereCircleWide_pos hp.1.2
+  set θ := (Handle.stereoChart northPole).symm ((sphereCircleEquiv p.1).1 • planeOfCircle p.2)
+  have hn := congrArg norm h
+  rw [norm_smul, norm_smul, norm_eq_of_mem_sphere θ, norm_eq_of_mem_sphere northPole,
+    Real.norm_of_nonneg hr'.le, Real.norm_of_nonneg hr.le, mul_one, mul_one] at hn
+  rw [hn] at h
+  have hθ : (θ : E3) = (northPole : E3) := smul_right_injective E3 hr.ne' h
+  exact stereo_symm_ne _ (Subtype.ext hθ)
+
+theorem ambient_eq_sphereCircleChart (r : ℝ) {θ : sphere (0 : E3) 1} (hθ : θ ≠ northPole) :
+    cycleBallAmbient false (r • (θ : E3)) = sphereCircleChart
+      (sphereCircleEquiv.symm (‖Handle.stereoChart northPole θ‖, r),
+        unitOf (Complex.orthonormalBasisOneI.repr.symm (Handle.stereoChart northPole θ))) := by
+  rw [sphereCircleChart_equiv_symm, planeOfCircle_unitOf, stereo_symm_stereo hθ]
+
+theorem sphereHeight_sphereCircleChart (p : E2 × Circle) :
+    sphereHeight (sphereCircleChart p) = circHeight (sphereCircleEquiv p.1).2 := by
+  rw [sphereCircleChart_apply, sphereHeight_ambient_false, norm_smul, norm_eq_of_mem_sphere,
+    mul_one, Real.norm_eq_abs, sq_abs]
+  rfl
+
+theorem circHeight_mem_band {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 4) :
+    -3 / 5 ≤ circHeight r ∧ circHeight r ≤ 3 / 5 := by
+  have h0 : 0 < r := by linarith [hr.1]
+  have h1 : 0 ≤ circSlack true false r := (circSlack_false_nonneg_iff true h0).2 hr.1
+  have h2 : 0 ≤ circSlack true true r := (circSlack_true_nonneg_iff true h0).2 hr.2
+  change 0 ≤ circHeight r + 3 / 5 at h1
+  change 0 ≤ 3 / 5 - circHeight r at h2
+  constructor <;> linarith
+
+theorem sphereCircleRegion_subset_band :
+    sphereCircleBundle.region ⊆ {x | -3 / 5 ≤ sphereHeight x ∧ sphereHeight x ≤ 3 / 5} := by
+  rw [sphereCircleBundle_region]
+  rintro _ ⟨p, ⟨hp, -⟩, rfl⟩
+  change -3 / 5 ≤ sphereHeight (sphereCircleChart p) ∧ sphereHeight (sphereCircleChart p) ≤ 3 / 5
+  rw [sphereHeight_sphereCircleChart]
+  exact circHeight_mem_band hp.2
+
+theorem isCompact_sphereCircleRegion : IsCompact sphereCircleBundle.region := by
+  rw [sphereCircleBundle_region]
+  have hK : IsCompact (sphereCircleCbaseSet ×ˢ (univ : Set Circle)) :=
+    (sphereCircleEquiv.toHomeomorph.isCompact_preimage.2
+      (isCompact_Icc.prod isCompact_Icc)).prod isCompact_univ
+  refine hK.image_of_continuousOn
+    (sphereCircleChart.contMDiffOn_toFun.continuousOn.mono ?_)
+  rw [sphereCircleChart_source]
+  exact prod_mono sphereCircleCbaseSet_subset subset_rfl
+
+theorem band_subset_edge_union_region {x : sphereW.Carrier} (h1 : -3 / 5 ≤ sphereHeight x)
+    (h2 : sphereHeight x ≤ 3 / 5) :
+    x ∈ sphereEdgeBundle.edgePiece ∪ sphereCircleBundle.region := by
+  obtain ⟨y, rfl, hy⟩ := exists_ambient_of_height_lt (by linarith : sphereHeight x < 1)
+  rw [hy] at h1 h2
+  have hr := DifferentialGeometry.Analysis.Real.stereoHeight_mem_Icc h1 h2
+  have hy0 : y ≠ 0 := by
+    intro h
+    rw [h, norm_zero] at hr
+    norm_num at hr
+  obtain ⟨⟨t, ht⟩, htr, -⟩ := cycleHandleRadius_inverse hr
+  set θ := sphereDirection southPole y with hθdef
+  have hyθ : cycleBallAmbient false y =
+      cycleBallAmbient false (cycleHandleRadius t • (θ : E3)) := by
+    rw [htr, hθdef, norm_smul_sphereDirection southPole hy0]
+  rw [hyθ, sphere_edgePiece_eq]
+  have ht1 : 1 - t ∈ Icc (0 : ℝ) 1 := ⟨by linarith [ht.2], by linarith [ht.1]⟩
+  by_cases hN : θ = northPole
+  · left
+    refine mem_iUnion.2 ⟨true, ⟨(⟨0, by simp⟩, ⟨1 - t, ht1⟩), ?_⟩⟩
+    rw [cycleS3Handle_map]
+    dsimp only
+    rw [cycleHandleChart_true_shell, stereo_symm_zero, neg_neg, hN, sub_sub_cancel]
+  · set w := Handle.stereoChart northPole θ with hwdef
+    have hθw : ((Handle.stereoChart northPole).symm w : E3) = (θ : E3) := by
+      rw [hwdef, stereo_symm_stereo hN]
+    rcases le_or_gt ‖w‖ 1 with hw1 | hw1
+    · left
+      refine mem_iUnion.2 ⟨false, ⟨(⟨w, hw1⟩, ⟨t, ht⟩), ?_⟩⟩
+      rw [cycleS3Handle_map]
+      dsimp only
+      rw [cycleHandleChart_false_shell, hθw]
+    rcases le_or_gt 4 ‖w‖ with hw4 | hw4
+    · left
+      have hw0 : w ≠ 0 := by
+        intro h
+        rw [h, norm_zero] at hw4
+        norm_num at hw4
+      have hn' : ‖-(4 / ‖w‖ ^ 2) • w‖ ≤ 1 := by
+        rw [DifferentialGeometry.Analysis.norm_neg_div_norm_sq_smul hw0, div_le_one (by positivity)]
+        exact hw4
+      refine mem_iUnion.2 ⟨true, ⟨(⟨_, hn'⟩, ⟨1 - t, ht1⟩), ?_⟩⟩
+      rw [cycleS3Handle_map]
+      dsimp only
+      rw [cycleHandleChart_true_shell, stereoChart_symm_neg northPole
+        (DifferentialGeometry.Analysis.neg_div_norm_sq_smul_ne_zero hw0), DifferentialGeometry.Analysis.neg_div_norm_sq_smul_involutive hw0, hθw, sub_sub_cancel]
+    · right
+      rw [sphereCircleBundle_region]
+      refine ⟨(sphereCircleEquiv.symm (‖w‖, cycleHandleRadius t),
+        unitOf (Complex.orthonormalBasisOneI.repr.symm w)), ⟨?_, mem_univ _⟩, ?_⟩
+      · change sphereCircleEquiv (sphereCircleEquiv.symm (‖w‖, cycleHandleRadius t)) ∈
+          Icc (1 : ℝ) 4 ×ˢ Icc (1 : ℝ) 4
+        rw [ContinuousLinearEquiv.apply_symm_apply, htr]
+        exact ⟨⟨hw1.le, hw4.le⟩, hr⟩
+      · rw [sphereCircleChart_equiv_symm, planeOfCircle_unitOf, hθw]
+
+theorem edge_mem_domain_psi {x : sphereCircleDomain} (hx : x.val ∈ sphereEdgeBundle.edgePiece) :
+    ∃ (w : ClosedCell 2) (t : Icc (0 : ℝ) 1),
+      (x.val = (cycleS3Handle false).map (w, t) ∧
+        (sphereCircleEquiv (sphereCircleProj x : E2)).1 = ‖w.val‖) ∨
+      (x.val = (cycleS3Handle true).map (w, t) ∧ w.val ≠ 0 ∧
+        (sphereCircleEquiv (sphereCircleProj x : E2)).1 = 4 / ‖w.val‖) := by
+  rw [sphere_edgePiece_eq] at hx
+  obtain ⟨b, ⟨w, t⟩, hwt⟩ := mem_iUnion.1 hx
+  refine ⟨w, t, ?_⟩
+  have ht := mem_Ioo_of_Icc t
+  cases b
+  · left
+    have hpos := cycleHandleRadius_pos ht
+    have h := sphereCircleEquiv_proj_of_eq hpos (x := x)
+      (θ := (Handle.stereoChart northPole).symm w.val)
+      (by rw [← hwt, cycleS3Handle_map, cycleHandleChart_false_shell])
+    rw [h, stereo_stereo_symm]
+    exact ⟨hwt.symm, rfl⟩
+  · right
+    have hpos := cycleHandleRadius_pos (t := 1 - t.val)
+      ⟨by linarith [t.2.2], by linarith [t.2.1]⟩
+    by_cases hw : w.val = 0
+    · exfalso
+      have hxv : x.val =
+          cycleBallAmbient false (cycleHandleRadius (1 - t.val) • (northPole : E3)) := by
+        rw [← hwt, cycleS3Handle_map, cycleHandleChart_true_shell, hw, stereo_symm_zero,
+          neg_neg]
+      have hx2 := x.2
+      rw [hxv] at hx2
+      exact ambient_north_not_mem_domain hpos hx2
+    · have h := sphereCircleEquiv_proj_of_eq hpos (x := x)
+        (θ := (Handle.stereoChart northPole).symm (-(4 / ‖w.val‖ ^ 2) • w.val))
+        (by rw [← hwt, cycleS3Handle_map, cycleHandleChart_true_shell,
+          stereoChart_symm_neg northPole hw])
+      rw [h, stereo_stereo_symm, DifferentialGeometry.Analysis.norm_neg_div_norm_sq_smul hw]
+      exact ⟨hwt.symm, hw, rfl⟩
+
+theorem edge_mem_domain_psi_le {x : sphereCircleDomain}
+    (hx : x.val ∈ sphereEdgeBundle.edgePiece) :
+    (sphereCircleEquiv (sphereCircleProj x : E2)).1 ≤ 1 ∨
+      4 ≤ (sphereCircleEquiv (sphereCircleProj x : E2)).1 := by
+  obtain ⟨w, t, ⟨-, h⟩ | ⟨-, hw, h⟩⟩ := edge_mem_domain_psi hx
+  · left
+    rw [h]
+    exact w.2
+  · right
+    rw [h, le_div_iff₀ (norm_pos_iff.2 hw)]
+    nlinarith [w.2]
+
+theorem handle_mem_vertical (b : Bool) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1)
+    (hw : ‖w.val‖ = 1) : (cycleS3Handle b).map (w, t) ∈ sphereEdgeBundle.vertical := by
+  obtain ⟨hs, hp⟩ := cycleS3Handle_proj b w t
+  refine ⟨⟨_, hs⟩, ⟨?_, ?_⟩, rfl⟩
+  · change edgeProj ⟨_, hs⟩ ∈ edgeCbase
+    rw [hp]
+    exact range_edgeInterval_subset b ⟨t, rfl⟩
+  · change edgeHeightR ((cycleS3Handle b).map (w, t)) = 1
+    rw [cycleS3Handle_map, edgeHeightR_chart (handle_box w t), hw, one_pow]
+
+theorem edge_mem_domain_vertical {x : sphereCircleDomain}
+    (hx : x.val ∈ sphereEdgeBundle.edgePiece)
+    (hψ : (sphereCircleEquiv (sphereCircleProj x : E2)).1 ∈ Icc (1 : ℝ) 4) :
+    x.val ∈ sphereEdgeBundle.vertical := by
+  obtain ⟨w, t, ⟨hxw, h⟩ | ⟨hxw, hw, h⟩⟩ := edge_mem_domain_psi hx
+  · rw [h] at hψ
+    rw [hxw]
+    exact handle_mem_vertical false w t (le_antisymm w.2 hψ.1)
+  · rw [h] at hψ
+    rw [hxw]
+    have hn := norm_pos_iff.2 hw
+    have h4 := hψ.2
+    rw [div_le_iff₀ hn] at h4
+    exact handle_mem_vertical true w t (le_antisymm w.2 (by linarith))
+
+theorem sphere_edge_region :
+    sphereEdgeBundle.edgePiece ∩ sphereCircleBundle.region = sphereEdgeBundle.vertical := by
+  apply Subset.antisymm
+  · rintro x ⟨hxe, ⟨y, hy, rfl⟩⟩
+    have hy' : sphereCircleEquiv (sphereCircleProj y : E2) ∈ Icc (1 : ℝ) 4 ×ˢ Icc (1 : ℝ) 4 :=
+      hy
+    exact edge_mem_domain_vertical hxe hy'.1
+  · intro x hx
+    refine ⟨?_, sphereEdgeBundle_vertical_subset_region hx⟩
+    obtain ⟨y, ⟨h1, h2⟩, rfl⟩ := hx
+    exact ⟨y, ⟨h1, h2.le⟩, rfl⟩
+
+theorem vertical_mem_closure {x : sphereW.Carrier} (hx : x ∈ sphereEdgeBundle.vertical) :
+    x ∈ closure {z | sphereHeight z = sphereHeight x ∧ z ∉ sphereEdgeBundle.edgePiece} := by
+  rw [sphereEdgeBundle_vertical_eq] at hx
+  obtain ⟨⟨c, s⟩, ⟨hc, -⟩, rfl⟩ := hx
+  have hc1 : (sphereCircleEquiv c).1 ∈ ({1, 4} : Set ℝ) := hc.1
+  have hc2 : (sphereCircleEquiv c).2 ∈ Icc (1 : ℝ) 4 := hc.2
+  set ψ₀ := (sphereCircleEquiv c).1 with hψ₀def
+  set r := (sphereCircleEquiv c).2 with hrdef
+  have hcψ : c = sphereCircleEquiv.symm (ψ₀, r) := (sphereCircleEquiv.symm_apply_apply c).symm
+  have hψ₀ : ψ₀ ∈ Icc (1 : ℝ) 4 := by
+    rcases hc1 with h | h <;> rw [h] <;> norm_num
+  have hr : r ∈ sphereCircleWide := ⟨by linarith [hc2.1], by linarith [hc2.2]⟩
+  have hwide : ∀ ψ ∈ Icc (1 : ℝ) 4, ψ ∈ sphereCircleWide := fun ψ hψ =>
+    ⟨by linarith [hψ.1], by linarith [hψ.2]⟩
+  have hsrc : ∀ ψ ∈ Icc (1 : ℝ) 4,
+      (sphereCircleEquiv.symm (ψ, r), s) ∈ sphereCircleChart.source := by
+    intro ψ hψ
+    rw [sphereCircleChart_source]
+    exact ⟨sphereCircleEquiv_symm_mem (hwide ψ hψ) hr, mem_univ _⟩
+  let f : ℝ → sphereW.Carrier := fun ψ => sphereCircleChart (sphereCircleEquiv.symm (ψ, r), s)
+  have hfc : ContinuousAt f ψ₀ := by
+    have hJ : ContinuousAt sphereCircleChart (sphereCircleEquiv.symm (ψ₀, r), s) :=
+      sphereCircleChart.contMDiffOn_toFun.continuousOn.continuousAt
+        (sphereCircleChart.open_source.mem_nhds (hsrc ψ₀ hψ₀))
+    have hg : Continuous fun ψ : ℝ => (sphereCircleEquiv.symm (ψ, r), s) :=
+      (sphereCircleEquiv.symm.continuous.comp (continuous_id.prodMk continuous_const)).prodMk
+        continuous_const
+    exact ContinuousAt.comp (f := fun ψ : ℝ => (sphereCircleEquiv.symm (ψ, r), s)) (x := ψ₀) hJ
+      hg.continuousAt
+  have hf₀ : f ψ₀ = sphereCircleChart (c, s) := by
+    change sphereCircleChart (sphereCircleEquiv.symm (ψ₀, r), s) = _
+    rw [← hcψ]
+  rw [← hf₀]
+  have hne : (𝓝[Ioo (1 : ℝ) 4] ψ₀).NeBot := by
+    rw [← mem_closure_iff_nhdsWithin_neBot, closure_Ioo (by norm_num)]
+    exact hψ₀
+  refine mem_closure_of_tendsto (f := f) (b := 𝓝[Ioo (1 : ℝ) 4] ψ₀)
+    (hfc.tendsto.mono_left nhdsWithin_le_nhds) ?_
+  refine eventually_nhdsWithin_of_forall fun ψ hψ => ⟨?_, ?_⟩
+  · change sphereHeight (sphereCircleChart (sphereCircleEquiv.symm (ψ, r), s)) =
+      sphereHeight (sphereCircleChart (sphereCircleEquiv.symm (ψ₀, r), s))
+    rw [sphereHeight_sphereCircleChart, sphereHeight_sphereCircleChart,
+      ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply]
+  · intro he
+    have hψI : ψ ∈ Icc (1 : ℝ) 4 := Ioo_subset_Icc_self hψ
+    have hdom : f ψ ∈ sphereCircleDomain := sphereCircleChart_mem_domain (hsrc ψ hψI)
+    have h := edge_mem_domain_psi_le (x := ⟨f ψ, hdom⟩) he
+    rw [sphereCircleEquiv_proj_chart (hwide ψ hψI) hr s hdom] at h
+    rcases h with h | h
+    · exact absurd h (not_le.2 hψ.1)
+    · exact absurd h (not_le.2 hψ.2)
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

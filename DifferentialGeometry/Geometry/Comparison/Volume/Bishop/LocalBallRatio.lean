@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+
+public section
 
 set_option autoImplicit false
 
@@ -10,10 +12,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -21,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem riemannianBallOf_bishop_gromov_of_ricci_lower
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (p : M) {q r R : ℝ} (hq : 0 ≤ q) (hr : 0 < r) (hrR : r ≤ R)
@@ -40,8 +42,8 @@ private theorem riemannianBallOf_bishop_gromov_of_ricci_lower
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let _ : IsRiemannianManifold I M := ⟨fun _ _ => rfl⟩
-  have hEnorm : IsMetricNorm (I := I) g :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+  have hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have hcpt : IsCompact (Metric.closedEBall p (ENNReal.ofReal R)) := by
     have hset : Metric.closedEBall p (ENNReal.ofReal R) =
         {x : M | riemannianEDistOf (I := I) g p x ≤ ENNReal.ofReal R} := by
@@ -70,8 +72,8 @@ theorem riemannianBallOf_volume_ratio_ge_of_ricci_lower
   have hR : 0 < R := hr.trans_le hrR
   have hrel := riemannianBallOf_bishop_gromov_of_ricci_lower g hcomplete p hq hr hrR hRic
   set Vr := hyperbolicRadialVolume q d r with hVr
-  have hVr_pos : 0 < Vr := (pow_pos (half_pos hr) _).trans_le (hyperbolicRadialVolume_ge d hq hr)
-  have hratio := hyperbolicRadialVolume_ratio_le d hq hr hrR
+  have hVr_pos : 0 < Vr := (pow_pos (half_pos hr) _).trans_le (Segment.hyperbolicRadialVolume_ge d hq hr)
+  have hratio := Segment.hyperbolicRadialVolume_ratio_le d hq hr hrR
   rw [hn] at hratio
   set c : ℝ := Real.exp (-(q * (d : ℝ) * R)) * (r / (2 * R)) ^ n with hc
   have hc0 : 0 ≤ c := by positivity
@@ -154,4 +156,67 @@ theorem riemannianBallOf_volume_ratio_ge_of_ricci_nonneg
         rw [← mul_pow, mul_div_cancel₀ r hR.ne']
     _ ≤ ENNReal.ofReal (R ^ n) * riemannianVolumeMeasure I M g (riemannianBallOf g p r) := hcross
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
+  [SigmaCompactSpace M]
+
+theorem sectional_and_volume_lower_of_tested_ball
+    (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
+    (hdim : Module.finrank ℝ E = 3) (p : M) {b r w : ℝ}
+    (hb : 0 < b) (hbr : b ≤ r)
+    (hsec : ∀ x ∈ riemannianBallOf g p r,
+      SectionalBoundedBelowAt g x (-(r ^ 2)⁻¹))
+    (hvol : ENNReal.ofReal (w * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p r) :
+    (∀ x ∈ riemannianBallOf g p b,
+      SectionalBoundedBelowAt g x (-(b ^ 2)⁻¹)) ∧
+      ENNReal.ofReal ((Real.exp (-2) / 8 * w) * b ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume g p b := by
+  let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
+  have hr : 0 < r := hb.trans_le hbr
+  constructor
+  · intro x hx
+    apply (hsec x (riemannianBallOf_mono g p hbr hx)).mono
+    exact neg_le_neg ((inv_le_inv₀ (pow_pos hr 2) (pow_pos hb 2)).mpr
+      (pow_le_pow_left₀ hb.le hbr 2))
+  · have hRic : ∀ x ∈ riemannianBallOf g p r, ∀ v : TangentSpace I x,
+        -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (r⁻¹) ^ 2) * g.inner x v v ≤
+          ricciTensor g x v v := by
+      intro x hx v
+      simpa only [inv_pow, mul_neg] using
+        ricci_lower_of_sectionalBoundedBelowAt g x (hsec x hx) v
+    have hratio := riemannianBallOf_volume_ratio_ge_of_ricci_lower g hg p
+      (q := r⁻¹) (inv_nonneg.mpr hr.le) hb hbr hRic
+    norm_num [hdim] at hratio
+    have hc : 0 ≤ Real.exp (-(r⁻¹ * 2 * r)) * (b / (2 * r)) ^ 3 := by positivity
+    have hbound := (mul_le_mul' (le_refl
+      (ENNReal.ofReal (Real.exp (-(r⁻¹ * 2 * r)) * (b / (2 * r)) ^ 3)))
+      hvol).trans hratio
+    rw [← ENNReal.ofReal_mul hc] at hbound
+    have he : r⁻¹ * (2 : ℝ) * r = 2 := by field_simp [hr.ne']
+    have hcoeff : (Real.exp (-(r⁻¹ * 2 * r)) * (b / (2 * r)) ^ 3) *
+        (w * r ^ 3) = (Real.exp (-2) / 8 * w) * b ^ 3 := by
+      rw [he]
+      field_simp [hr.ne']
+      ring
+    rwa [hcoeff] at hbound
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+
+end
+
+end

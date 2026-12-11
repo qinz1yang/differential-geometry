@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
-import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.ClosedBallDensity
+public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+
+public section
 
 set_option autoImplicit false
 

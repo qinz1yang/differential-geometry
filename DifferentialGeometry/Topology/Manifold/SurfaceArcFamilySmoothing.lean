@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.SurfaceArcSmoothing
+module
+
+public import DifferentialGeometry.Topology.Manifold.SurfaceArcSmoothing
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -115,8 +119,24 @@ theorem exists_smooth_finite_disjoint_arcs_in_charts [Finite ι] (h : M ≃ₜ N
         · intro x hx hlocalx
           exact hgpreserve' x (fun hxi => hx (hnew hxi))
             (hgpreserve x (fun hxs => hx (hsub hxs)) hlocalx)
+  have huniv : (⋃ i ∈ (Finset.univ : Finset ι), K i) =
+      ⋃ i, a i '' planeRect (τa i - 3 * ρ i) (τb i + 3 * ρ i) (-W i) (W i) := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i, hxi⟩ := mem_iUnion.mp hx
+      obtain ⟨-, hxi⟩ := mem_iUnion.mp hxi
+      exact mem_iUnion.mpr ⟨i, hxi⟩
+    · intro hx
+      obtain ⟨i, hxi⟩ := mem_iUnion.mp hx
+      exact mem_iUnion.mpr ⟨i, mem_iUnion.mpr ⟨Finset.mem_univ i, hxi⟩⟩
   obtain ⟨g, hgeq, hgimage, hgsmooth, hgpreserve⟩ := step Finset.univ
-  exact ⟨g, by simpa using hgeq, hgimage,
-    fun i => hgsmooth i (Finset.mem_univ i), by simpa [K, R] using hgpreserve⟩
+  refine ⟨g, ?_, hgimage, fun i => hgsmooth i (Finset.mem_univ i), ?_⟩
+  · intro x hx
+    rw [← huniv] at hx
+    exact hgeq hx
+  · intro x hx hlocalx
+    rw [← huniv] at hx
+    exact hgpreserve x hx hlocalx
 
 end Homeomorph

@@ -1,27 +1,31 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
-import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
+
+public section
 
 noncomputable section
 
 open MeasureTheory Set Metric
 open scoped ENNReal ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth
 
 variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem memLp_cutoff_mul
+theorem memLp_cutoff_mul
     {Ω : Set E} (hΩ : IsOpen Ω) {u χ : E → ℝ}
     (hu : MemLp u 2 (volume.restrict Ω))
     (hχ : Continuous χ) (hχc : HasCompactSupport χ) (hχs : tsupport χ ⊆ Ω) :
     MemLp (fun x => χ x * u x) 2 volume := by
   have hm : MemLp (fun x => χ x * u x) 2 (volume.restrict Ω) := ((hχ.memLp_of_hasCompactSupport hχc : MemLp χ ∞ volume).restrict Ω).fun_mul hu
-  have hi := (memLp_indicator_iff_restrict hΩ.measurableSet).mpr hm
+  have hi := (memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hm
   have heq : Ω.indicator (fun x => χ x * u x) = fun x => χ x * u x := by
     funext x
     by_cases hx : x ∈ Ω
@@ -134,4 +138,4 @@ theorem memLp_nirenbergTestFunction_partial_local
       2 volume := hηD.fun_mul (memLp_diffQuot_two k h hv)
   exact memLp_diffQuot_two k (-h) (hfirst.add hsecond)
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction

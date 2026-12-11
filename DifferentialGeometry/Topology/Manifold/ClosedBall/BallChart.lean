@@ -1,7 +1,51 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Coordinates
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +57,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {m : ℕ}
 local notation "EuN" => EuclideanSpace ℝ (Fin (m + 1))
-private local instance closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
+local instance ClosedBall.BallChart.closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   Handle.closedCellChartedSpaceSucc m
 private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
@@ -21,14 +65,11 @@ private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (Clos
 private def closedCellInsertion (x : EuN) : ClosedCell (m + 1) :=
   if hx : ‖x‖ ≤ 1 then ⟨x, hx⟩ else ⟨0, by simp⟩
 
-private theorem closedCellInsertion_val {x : EuN} (hx : ‖x‖ < 1) :
-    (closedCellInsertion x).val = x := by
-  rw [closedCellInsertion, dite_eq_left hx.le]
-
 private theorem closedCellInsertion_eventually {x : EuN} (hx : ‖x‖ < 1) :
     (Subtype.val : ClosedCell (m + 1) → EuN) ∘ closedCellInsertion =ᶠ[𝓝 x] id := by
   filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hx] with y hy
-  exact closedCellInsertion_val hy
+  change (closedCellInsertion y).val = y
+  rw [closedCellInsertion, dite_eq_left hy.le]
 
 private theorem closedCellInsertion_contMDiffAt {x : EuN} (hx : ‖x‖ < 1) :
     ContMDiffAt (𝓡 (m + 1)) (𝓡∂ (m + 1)) ∞ closedCellInsertion x := by
@@ -37,7 +78,8 @@ private theorem closedCellInsertion_contMDiffAt {x : EuN} (hx : ‖x‖ < 1) :
     ((isSmoothEmbedding_closedCell_inclusion m).isImmersion.isImmersionAt
       (closedCellInsertion x))).mpr
   refine ⟨?_, hi.contMDiffAt_iff.mpr contMDiffAt_id⟩
-  exact _root_.Topology.IsInducing.subtypeVal.continuousAt_iff.mpr (continuousAt_id.congr hi.symm)
+  exact _root_.Topology.IsEmbedding.subtypeVal.isInducing.continuousAt_iff.mpr
+    (continuousAt_id.congr hi.symm)
 
 private theorem closedCellInsertion_injective_mfderiv {x : EuN} (hx : ‖x‖ < 1) :
     Function.Injective (mfderiv (𝓡 (m + 1)) (𝓡∂ (m + 1)) closedCellInsertion x) := by
@@ -92,7 +134,11 @@ theorem exists_partialDiffeomorph_of_closedCell_embedding
     have hx' : ‖x‖ < 1 := by simpa [Metric.mem_ball, dist_zero_right] using hx
     have hy' : ‖y‖ < 1 := by simpa [Metric.mem_ball, dist_zero_right] using hy
     have h' := congrArg Subtype.val (hf.isEmbedding.injective h)
-    simpa only [closedCellInsertion_val hx', closedCellInsertion_val hy'] using h'
+    have hxval : (closedCellInsertion x).val = x := by
+      rw [closedCellInsertion, dite_eq_left hx'.le]
+    have hyval : (closedCellInsertion y).val = y := by
+      rw [closedCellInsertion, dite_eq_left hy'.le]
+    simpa only [hxval, hyval] using h'
   obtain ⟨φ, hsource, htarget, hφ⟩ := exists_partialDiffeomorph_of_injOn
     Metric.isOpen_ball hlocal hinj
   refine ⟨φ, hsource, ?_, ?_⟩
@@ -103,17 +149,18 @@ theorem exists_partialDiffeomorph_of_closedCell_embedding
       have hx' : ‖x‖ < 1 := by simpa [Metric.mem_ball, dist_zero_right] using hx
       exact ⟨closedCellInsertion x, by
         change ‖(closedCellInsertion x).val‖ < 1
-        rwa [closedCellInsertion_val hx'], rfl⟩
+        rwa [show (closedCellInsertion x).val = x from by
+          rw [closedCellInsertion, dite_eq_left hx'.le]], rfl⟩
     · rintro ⟨x, hx, rfl⟩
       refine ⟨x.val, by simpa [Metric.mem_ball, dist_zero_right] using hx, ?_⟩
       change f (closedCellInsertion x.val) = f x
       congr 1
-      exact Subtype.ext (closedCellInsertion_val hx)
+      exact Subtype.ext (by rw [closedCellInsertion, dite_eq_left hx.le])
   · intro x hx
     rw [hφ]
     change f (closedCellInsertion x) = f ⟨x, hx.le⟩
     congr 1
-    exact Subtype.ext (closedCellInsertion_val hx)
+    exact Subtype.ext (by rw [closedCellInsertion, dite_eq_left hx.le])
 
 theorem exists_partialDiffeomorph_smul_of_closedCell_embedding
     (f : ClosedCell (m + 1) → N)
@@ -177,7 +224,8 @@ private theorem mfderiv_closedCellInsertion {x : EuN} (hx : ‖x‖ < 1) :
     ((isSmoothEmbedding_closedCell_inclusion m).contMDiff.mdifferentiableAt (by simp))
     ((closedCellInsertion_contMDiffAt hx).mdifferentiableAt (by simp))
   have hxi : ‖(closedCellInsertion x).val‖ < 1 := by
-    rwa [closedCellInsertion_val hx]
+    rwa [show (closedCellInsertion x).val = x from by
+      rw [closedCellInsertion, dite_eq_left hx.le]]
   rw [(closedCellInsertion_eventually hx).mfderiv_eq, mfderiv_id,
     mfderiv_closedCell_inclusion_of_norm_lt_one hxi] at hc
   ext v
@@ -196,7 +244,7 @@ theorem mfderiv_eq_of_eq_closedCell_smul
     mfderiv (𝓡 (m + 1)) I F x v =
       mfderiv (𝓡∂ (m + 1)) I f ⟨r • x, hx.le⟩ (r • v) := by
   have hins : closedCellInsertion (r • x) = (⟨r • x, hx.le⟩ : ClosedCell (m + 1)) :=
-    Subtype.ext (closedCellInsertion_val hx)
+    Subtype.ext (by rw [closedCellInsertion, dite_eq_left hx.le])
   have hf' : MDifferentiableAt (𝓡∂ (m + 1)) I f (closedCellInsertion (r • x)) := by
     rw [hins]
     exact hf

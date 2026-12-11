@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+public section
 
 open Set Topology
 
@@ -38,7 +42,7 @@ theorem hasPLCrossingAt_affineSubspace_fiber (P : Submodule ℝ E)
 theorem hasPLCrossingAt_fiber_of_transverse_face (K : Geometry.SimplicialComplex ℝ E)
     [Finite K.faces] (hK : IsCombinatorialManifoldWithBoundary 2 K)
     (hdimE : Module.finrank ℝ E = 3) (ℓ : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : s ∈ K.faces)
-    {x d : E} (hx : x ∈ openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
+    {x d : E} (hx : x ∈ Analysis.Convex.openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
     HasPLCrossingAt K.space {y | ℓ y = ℓ x} x := by
   classical
   have hℓ : ℓ ≠ 0 := fun hz => hℓd (by rw [hz, LinearMap.zero_apply])
@@ -51,7 +55,7 @@ theorem hasPLCrossingAt_fiber_of_transverse_face (K : Geometry.SimplicialComplex
   have hLball : IsPLBall 2 L.space := by
     rw [hLspace]
     exact isPLBall_convexHull_of_affineIndependent _ hT hTcard
-  have hxt := hKT ⟨K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx), rfl⟩
+  have hxt := hKT ⟨K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx), rfl⟩
   have hst : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (T : Set E) = ⊤ := by
     rw [hspan]
     exact sup_ker_eq_top_of_apply_ne_zero _ ℓ hd hℓd
@@ -70,7 +74,7 @@ theorem eventually_hasPLCrossingAt_fiber_of_transverse_face
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (hK : IsCombinatorialManifoldWithBoundary 2 K) (hdimE : Module.finrank ℝ E = 3)
     (ℓ : E →L[ℝ] ℝ) {s : Finset E} (hs : s ∈ K.faces) {x d : E}
-    (hx : x ∈ openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
+    (hx : x ∈ Analysis.Convex.openSimplex s) (hd : d ∈ vectorSpan ℝ (s : Set E)) (hℓd : ℓ d ≠ 0) :
     ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, HasPLCrossingAt K.space {y | f y = f x} x := by
   have hne : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, f d ≠ 0 :=
     (ContinuousLinearMap.apply ℝ ℝ d).continuous.continuousAt.preimage_mem_nhds

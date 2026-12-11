@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.AxisProjectionPerturbation
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Metric.AxisProjectionPerturbation
+public import DifferentialGeometry.Geometry.Metric.LengthPerturbation
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.Coordinates
 
 namespace DifferentialGeometry.Geometry.Metric
 

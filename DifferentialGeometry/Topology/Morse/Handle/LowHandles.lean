@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
-import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
-import DifferentialGeometry.Topology.Morse.Handle.IndexOne
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancelPair
+public import DifferentialGeometry.Topology.Morse.Handle.IndexOne
+public import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+public import DifferentialGeometry.Topology.Order.FinsetBounds
+
+public section
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open Set
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
@@ -31,10 +35,10 @@ theorem exists_cancel_index_zero_step (I : ModelWithCorners ℝ (Fin n → ℝ) 
   have hcrit : ∀ x, x ∈ crit ↔ g₁ x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ x := fun x => by
     rw [hcritdef, Set.Finite.mem_toFinset]
     exact Iff.rfl
-  obtain ⟨ρ₁, hρ₁, hρ₁T⟩ := exists_pos_le_forall_finset
+  obtain ⟨ρ₁, hρ₁, hρ₁T⟩ := Finset.exists_pos_forall_le_of_pos
     ((crit ×ˢ crit).filter fun x => g₁ x.1 < g₁ x.2) (fun x => g₁ x.2 - g₁ x.1)
     fun x hx => sub_pos.2 (Finset.mem_filter.1 hx).2
-  obtain ⟨ρ₂, hρ₂, hρ₂T⟩ := exists_pos_le_forall_finset crit
+  obtain ⟨ρ₂, hρ₂, hρ₂T⟩ := Finset.exists_pos_forall_le_of_pos crit
     (fun r => min (g₁ r - a) (b - g₁ r))
     fun r hr => lt_min (sub_pos.2 ((hcrit r).1 hr).1.1) (sub_pos.2 ((hcrit r).1 hr).1.2)
   have hmin : 0 < min ρ₁ ρ₂ := lt_min hρ₁ hρ₂
@@ -183,8 +187,8 @@ theorem exists_no_extremal_index (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I
   have hconn₁ : ConnectedSpace (g₁ ⁻¹' Icc a b) :=
     hmod₁.connectedSpace_preimage_Icc_iff.2 hconn
   obtain ⟨g₂', hmod₂', hf₂', hsi₂', hpos₂', hcrit₂'⟩ := exists_no_index_zero I hf₁.neg
-    (hsi₁.neg hf₁) (NegDual.connectedSpace_neg_strip_iff.2 hconn₁)
-    (NegDual.nonempty_neg_level_iff.2 hb₁)
+    (hsi₁.neg hf₁) (Morse.Rearrangement.connectedSpace_neg_strip_iff.2 hconn₁)
+    (Morse.Rearrangement.nonempty_neg_level_iff.2 hb₁)
   have hneg₂ : (fun x => -(fun x => -g₂' x) x) = g₂' := funext fun x => neg_neg _
   have hmod₂ : ModifiedWithin g₁ a b (fun x => -g₂' x) :=
     ModifiedWithin.of_neg (by rw [hneg₂]; exact hmod₂')
@@ -193,10 +197,10 @@ theorem exists_no_extremal_index (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I
     isSelfIndexing.of_neg hf₂ (by rw [hneg₂]; exact hsi₂')
   refine ⟨fun x => -g₂' x, hmod₁.trans hmod₂, hf₂, hsi₂, fun x hx hc => ?_⟩
   have hx' : g₂' x ∈ Ioo (-b) (-a) := by
-    have : -(-g₂' x) ∈ Ioo (-b) (-a) := NegDual.neg_mem_Ioo_iff.2 hx
+    have : -(-g₂' x) ∈ Ioo (-b) (-a) := Morse.Rearrangement.neg_mem_Ioo_iff.2 hx
     rwa [neg_neg] at this
   have hc' : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₂' x := by
-    have := (NegDual.isCriticalPointAt_neg_iff I (fun x => -g₂' x) x).2 hc
+    have := (Morse.Rearrangement.isCriticalPointAt_neg_iff I (fun x => -g₂' x) x).2 hc
     rwa [hneg₂] at this
   have hnd' : DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I g₂' x := hf₂'.nondegenerate x hx' hc'
   have hpos := hpos₂' x hx' hc'
@@ -204,12 +208,12 @@ theorem exists_no_extremal_index (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I
   have hx₁ : g₁ x ∈ Ioo a b := by
     have : x ∈ g₂' ⁻¹' Ioo (-b) (-a) := hx'
     rw [hmod₂'.preimage_Ioo] at this
-    exact NegDual.neg_mem_Ioo_iff.1 this
-  have hc₁ : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ x := (NegDual.isCriticalPointAt_neg_iff I g₁ x).1 hc₁'
+    exact Morse.Rearrangement.neg_mem_Ioo_iff.1 this
+  have hc₁ : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ x := (Morse.Rearrangement.isCriticalPointAt_neg_iff I g₁ x).1 hc₁'
   have hnd₁ : DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I g₁ x := hf₁.nondegenerate x hx₁ hc₁
   have hpos₁' := hpos₁ x hx₁ hc₁
-  have h1 := NegDual.morseIndex_neg_add hnd₁
-  have h2 := NegDual.morseIndex_neg_add hnd'
+  have h1 := Morse.Rearrangement.morseIndex_neg_add hnd₁
+  have h2 := Morse.Rearrangement.morseIndex_neg_add hnd'
   omega
 
 theorem exists_index_in_middle (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundaryless]
@@ -231,15 +235,15 @@ theorem exists_index_in_middle (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.B
   have hidx₁' : ∀ x, (fun x => -g₁ x) x ∈ Ioo (-b) (-a) → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I (fun x => -g₁ x) x →
       0 < morseIndex I (fun x => -g₁ x) x ∧ morseIndex I (fun x => -g₁ x) x < n := by
     intro x hx hc
-    have hx₁ : g₁ x ∈ Ioo a b := NegDual.neg_mem_Ioo_iff.1 hx
-    have hc₁ : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ x := (NegDual.isCriticalPointAt_neg_iff I g₁ x).1 hc
+    have hx₁ : g₁ x ∈ Ioo a b := Morse.Rearrangement.neg_mem_Ioo_iff.1 hx
+    have hc₁ : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ x := (Morse.Rearrangement.isCriticalPointAt_neg_iff I g₁ x).1 hc
     have hnd₁ : DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I g₁ x := hf₁.nondegenerate x hx₁ hc₁
-    have h1 := NegDual.morseIndex_neg_add hnd₁
+    have h1 := Morse.Rearrangement.morseIndex_neg_add hnd₁
     have := hidx₁ x hx₁ hc₁
     omega
   obtain ⟨g₂', hmod₂', hf₂', hsi₂', hidx₂', hkeep₂'⟩ := exists_no_index_one I h5 hf₁.neg
-    (hsi₁.neg hf₁) hidx₁' (NegDual.simplyConnectedSpace_neg_strip_iff.2 hW₁)
-    (by rw [NegDual.preimage_neg_singleton]; exact hV₁c)
+    (hsi₁.neg hf₁) hidx₁' (Morse.Rearrangement.simplyConnectedSpace_neg_strip_iff.2 hW₁)
+    (by rw [Morse.Rearrangement.preimage_neg_singleton]; exact hV₁c)
   have hneg₂ : (fun x => -(fun x => -g₂' x) x) = g₂' := funext fun x => neg_neg _
   have hmod₂ : ModifiedWithin g₁ a b (fun x => -g₂' x) :=
     ModifiedWithin.of_neg (by rw [hneg₂]; exact hmod₂')
@@ -248,25 +252,25 @@ theorem exists_index_in_middle (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.B
     isSelfIndexing.of_neg hf₂ (by rw [hneg₂]; exact hsi₂')
   refine ⟨fun x => -g₂' x, hmod₁.trans hmod₂, hf₂, hsi₂, fun x hx hc => ?_⟩
   have hx' : g₂' x ∈ Ioo (-b) (-a) := by
-    have : -(-g₂' x) ∈ Ioo (-b) (-a) := NegDual.neg_mem_Ioo_iff.2 hx
+    have : -(-g₂' x) ∈ Ioo (-b) (-a) := Morse.Rearrangement.neg_mem_Ioo_iff.2 hx
     rwa [neg_neg] at this
   have hc' : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₂' x := by
-    have := (NegDual.isCriticalPointAt_neg_iff I (fun x => -g₂' x) x).2 hc
+    have := (Morse.Rearrangement.isCriticalPointAt_neg_iff I (fun x => -g₂' x) x).2 hc
     rwa [hneg₂] at this
   have hnd' : DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I g₂' x := hf₂'.nondegenerate x hx' hc'
   obtain ⟨hpos₂, hlt₂, hne₂⟩ := hidx₂' x hx' hc'
-  have h2 := NegDual.morseIndex_neg_add hnd'
+  have h2 := Morse.Rearrangement.morseIndex_neg_add hnd'
   by_cases h3 : morseIndex I g₂' x = 3
   · omega
   · obtain ⟨hc₁', hidx'⟩ := hkeep₂' x hx' hc' h3
     have hx₁ : g₁ x ∈ Ioo a b := by
       have : x ∈ g₂' ⁻¹' Ioo (-b) (-a) := hx'
       rw [hmod₂'.preimage_Ioo] at this
-      exact NegDual.neg_mem_Ioo_iff.1 this
-    have hc₁ : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ x := (NegDual.isCriticalPointAt_neg_iff I g₁ x).1 hc₁'
+      exact Morse.Rearrangement.neg_mem_Ioo_iff.1 this
+    have hc₁ : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g₁ x := (Morse.Rearrangement.isCriticalPointAt_neg_iff I g₁ x).1 hc₁'
     have hnd₁ : DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I g₁ x := hf₁.nondegenerate x hx₁ hc₁
     obtain ⟨hpos₁, hlt₁, hne₁⟩ := hidx₁ x hx₁ hc₁
-    have h1 := NegDual.morseIndex_neg_add hnd₁
+    have h1 := Morse.Rearrangement.morseIndex_neg_add hnd₁
     omega
 
 end DifferentialGeometry.Topology

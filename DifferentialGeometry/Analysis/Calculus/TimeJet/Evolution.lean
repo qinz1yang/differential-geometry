@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Matching
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Matching
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +13,6 @@ namespace DifferentialGeometry
 namespace Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
 
 def jet2 {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] (g : E → F') (w : E) :
     F' × (E →L[ℝ] F') × (E →L[ℝ] (E →L[ℝ] F')) :=

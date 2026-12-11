@@ -1,22 +1,28 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
+module
 
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition
 
-open Bundle
-open scoped Manifold ContDiff Bundle
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Bundle
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
 
 universe u uE uH
 
@@ -29,20 +35,20 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 def NormalOverlapOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (x y : Y.M) (U : Set E) : Prop :=
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   ∀ z : E, z ∈ U →
-    z ∈ (expMapDiffeo (I := I) Y.metric x).source ∧
-      expMapDiffeo (I := I) Y.metric x z ∈
-        (normalChartAt (I := I) Y.metric y).source
+    z ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source ∧
+      Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x z ∈
+        (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y).source
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalTransition_contDiffOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M) {U : Set E}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M) {U : Set E}
     (hUx :
       letI : TopologicalSpace Y.M := Y.topology
       letI : ChartedSpace H Y.M := Y.charted
@@ -54,29 +60,29 @@ theorem normalTransition_contDiffOn
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      Set.MapsTo (fun z => expMapDiffeo (I := I) Y.metric x z) U
+      Set.MapsTo (fun z => Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x z) U
         ((fun v : E =>
           (expMap (I := I) Y.metric y (show TangentSpace I y from v) : Y.M)) ''
             Metric.ball (0 : E) (expMapC2Radius (I := I) Y.metric y))) :
-    ContDiffOn ℝ (⊤ : ℕ∞) (normalTransition (I := I) Y x y) U := by
+    ContDiffOn ℝ (⊤ : ℕ∞) (NormalCoordinates.Metric.normalTransition (I := I) Y x y) U := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   rw [← contMDiffOn_iff_contDiffOn]
   have hexp : ContMDiffOn 𝓘(ℝ, E) I ∞
-      (fun z => expMapDiffeo (I := I) Y.metric x z) U :=
-    (exp_map_diffeo_cont_mdiff_on_exp_ball (I := I) Y x).mono hUx
-  have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (normalChartAt (I := I) Y.metric y)
+      (fun z => Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x z) U :=
+    (NormalCoordinates.Metric.exp_map_diffeo_cont_mdiff_on_exp_ball (I := I) Y x).mono hUx
+  have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y)
       ((fun v : E =>
         (expMap (I := I) Y.metric y (show TangentSpace I y from v) : Y.M)) ''
           Metric.ball (0 : E) (expMapC2Radius (I := I) Y.metric y)) :=
-    normal_chart_at_cont_mdiff_on_infty (I := I) Y.metric y
+    Comparison.NormalCoordinates.normal_chart_at_cont_mdiff_on_infty (I := I) Y.metric y
   exact hchart.comp hexp hmaps
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalOverlap_of_map
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
     {U V : Set E}
     (hUx :
       letI : TopologicalSpace Y.M := Y.topology
@@ -95,7 +101,7 @@ theorem normalOverlap_of_map
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      Set.MapsTo (fun z => expMapDiffeo (I := I) Y.metric x z) U
+      Set.MapsTo (fun z => Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x z) U
         ((fun v : E =>
           (expMap (I := I) Y.metric y (show TangentSpace I y from v) : Y.M)) '' V)) :
     NormalOverlapOn (I := I) Y x y U := by
@@ -104,23 +110,23 @@ theorem normalOverlap_of_map
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hz
-  have hzx : z ∈ (expMapDiffeo (I := I) Y.metric x).source :=
+  have hzx : z ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x).source :=
     mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x (by
       simpa only [Metric.mem_ball, dist_zero_right] using hUx hz)
   refine ⟨hzx, ?_⟩
   obtain ⟨v, hv, hvz⟩ := hmaps hz
   change (expMap (I := I) Y.metric y (show TangentSpace I y from v) : Y.M) =
-    expMapDiffeo (I := I) Y.metric x z at hvz
-  have hvy : v ∈ (expMapDiffeo (I := I) Y.metric y).source :=
+    Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x z at hvz
+  have hvy : v ∈ (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric y).source :=
     mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric y (by
       simpa only [Metric.mem_ball, dist_zero_right] using hVy hv)
-  rw [normalChartAt_source_eq]
-  rw [← hvz, ← expMapDiffeo_apply_eq (I := I) Y.metric y hvy]
-  exact (expMapDiffeo (I := I) Y.metric y).map_source hvy
+  rw [Comparison.NormalCoordinates.normalChartAt_source_eq]
+  rw [← hvz, ← Comparison.NormalCoordinates.expMapDiffeo_apply_eq (I := I) Y.metric y hvy]
+  exact (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric y).map_source hvy
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalTransition_mapsTo
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
     {U V : Set E}
     (hVy :
       letI : TopologicalSpace Y.M := Y.topology
@@ -133,10 +139,10 @@ theorem normalTransition_mapsTo
       letI : ChartedSpace H Y.M := Y.charted
       letI : IsManifold I ∞ Y.M := Y.smooth
       letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-      Set.MapsTo (fun z => expMapDiffeo (I := I) Y.metric x z) U
+      Set.MapsTo (fun z => Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x z) U
         ((fun v : E =>
           (expMap (I := I) Y.metric y (show TangentSpace I y from v) : Y.M)) '' V)) :
-    Set.MapsTo (normalTransition (I := I) Y x y) U V := by
+    Set.MapsTo (NormalCoordinates.Metric.normalTransition (I := I) Y x y) U V := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -144,63 +150,63 @@ theorem normalTransition_mapsTo
   intro z hz
   obtain ⟨v, hv, hvz⟩ := hmaps hz
   change (expMap (I := I) Y.metric y (show TangentSpace I y from v) : Y.M) =
-    expMapDiffeo (I := I) Y.metric x z at hvz
-  have hvy : v ∈ (normalChartAt (I := I) Y.metric y).target :=
+    Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x z at hvz
+  have hvy : v ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y).target :=
     ball_subset_normalChartAt_target (I := I) Y.metric y (by
       simpa only [Metric.mem_ball, dist_zero_right] using hVy hv)
-  change normalChartAt (I := I) Y.metric y
-      (expMapDiffeo (I := I) Y.metric x z) ∈ V
-  rw [← hvz, ← normalChartAt_symm_apply (I := I) Y.metric y hvy]
-  rw [normalChartAt_right_inv (I := I) Y.metric y hvy]
+  change Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y
+      (Comparison.NormalCoordinates.expMapDiffeo (I := I) Y.metric x z) ∈ V
+  rw [← hvz, ← Comparison.NormalCoordinates.normalChartAt_symm_apply (I := I) Y.metric y hvy]
+  rw [Comparison.NormalCoordinates.normalChartAt_right_inv (I := I) Y.metric y hvy]
   exact hv
 
 omit [NeZero (Module.finrank Real E)] in
 theorem NormalOverlapOn.decode
-    {Y : PointedRiemannianManifold.{u, uE, uH} (I := I)} {x y : Y.M}
+    {Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {x y : Y.M}
     {U : Set E} (h : NormalOverlapOn (I := I) Y x y U)
     {z : E} (hz : z ∈ U) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    (normalChartAt (I := I) Y.metric y).symm
-        (normalTransition (I := I) Y x y z) =
-      (normalChartAt (I := I) Y.metric x).symm z := by
+    (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y).symm
+        (NormalCoordinates.Metric.normalTransition (I := I) Y x y z) =
+      (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x).symm z := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   obtain ⟨_hzx, hzy⟩ := h z hz
-  change (normalChartAt (I := I) Y.metric x).symm z ∈
-    (normalChartAt (I := I) Y.metric y).source at hzy
-  change (normalChartAt (I := I) Y.metric y).symm
-      (normalChartAt (I := I) Y.metric y
-        ((normalChartAt (I := I) Y.metric x).symm z)) =
-    (normalChartAt (I := I) Y.metric x).symm z
-  exact normalChartAt_left_inv (I := I) Y.metric y hzy
+  change (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x).symm z ∈
+    (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y).source at hzy
+  change (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y).symm
+      (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y
+        ((Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x).symm z)) =
+    (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x).symm z
+  exact Comparison.NormalCoordinates.normalChartAt_left_inv (I := I) Y.metric y hzy
 
 omit [NeZero (Module.finrank Real E)] in
 theorem NormalOverlapOn.cancel
-    {Y : PointedRiemannianManifold.{u, uE, uH} (I := I)} {x y : Y.M}
+    {Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {x y : Y.M}
     {U : Set E} (h : NormalOverlapOn (I := I) Y x y U)
     {z : E} (hz : z ∈ U) :
-    normalTransition (I := I) Y y x
-        (normalTransition (I := I) Y x y z) = z := by
+    NormalCoordinates.Metric.normalTransition (I := I) Y y x
+        (NormalCoordinates.Metric.normalTransition (I := I) Y x y z) = z := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   obtain ⟨hzx, hzy⟩ := h z hz
-  change (normalChartAt (I := I) Y.metric x).symm z ∈
-    (normalChartAt (I := I) Y.metric y).source at hzy
-  have hzt : z ∈ (normalChartAt (I := I) Y.metric x).target := by
-    rwa [normalChartAt_target_eq]
-  change normalChartAt (I := I) Y.metric x
-      ((normalChartAt (I := I) Y.metric y).symm
-        (normalChartAt (I := I) Y.metric y
-          ((normalChartAt (I := I) Y.metric x).symm z))) = z
-  rw [normalChartAt_left_inv (I := I) Y.metric y hzy]
-  exact normalChartAt_right_inv (I := I) Y.metric x hzt
+  change (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x).symm z ∈
+    (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y).source at hzy
+  have hzt : z ∈ (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x).target := by
+    rwa [Comparison.NormalCoordinates.normalChartAt_target_eq]
+  change Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x
+      ((Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y).symm
+        (Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric y
+          ((Comparison.NormalCoordinates.normalChartAt (I := I) Y.metric x).symm z))) = z
+  rw [Comparison.NormalCoordinates.normalChartAt_left_inv (I := I) Y.metric y hzy]
+  exact Comparison.NormalCoordinates.normalChartAt_right_inv (I := I) Y.metric x hzt
 
 end Raw
 
@@ -213,7 +219,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 def FramedNormalOverlapOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (x y : Y.M) (U : Set E) : Prop :=
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
@@ -225,7 +231,7 @@ def FramedNormalOverlapOn
         (framedChartAt (I := I) Y.metric y).source
 
 private theorem mem_framed_source
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (x : Y.M) {z : E}
     (hz :
       letI : TopologicalSpace Y.M := Y.topology
@@ -261,7 +267,7 @@ private theorem mem_framed_source
     _ < metricCoerciveExpRadius (I := I) Y.metric x := hz
 
 theorem framedOverlap_of_map
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (x y : Y.M) {U V : Set E}
     (hUx :
       letI : TopologicalSpace Y.M := Y.topology
@@ -301,7 +307,7 @@ theorem framedOverlap_of_map
   exact (framedExpDiffeo (I := I) Y.metric y).map_source hvy
 
 theorem framedTransition_mapsTo
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (x y : Y.M) {U V : Set E}
     (hVy :
       letI : TopologicalSpace Y.M := Y.topology
@@ -343,7 +349,7 @@ theorem framedTransition_mapsTo
 
 omit [NeZero (Module.finrank Real E)] in
 theorem FramedNormalOverlapOn.decode
-    {Y : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {x y : Y.M} {U : Set E}
     (h : FramedNormalOverlapOn (I := I) Y x y U)
     {z : E} (hz : z ∈ U) :
@@ -367,7 +373,7 @@ theorem FramedNormalOverlapOn.decode
 
 omit [NeZero (Module.finrank Real E)] in
 theorem FramedNormalOverlapOn.cancel
-    {Y : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {x y : Y.M} {U : Set E}
     (h : FramedNormalOverlapOn (I := I) Y x y U)
     {z : E} (hz : z ∈ U) :
@@ -395,5 +401,5 @@ theorem FramedNormalOverlapOn.cancel
 
 end Framed
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition

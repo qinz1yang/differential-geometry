@@ -1,25 +1,29 @@
-import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
-import DifferentialGeometry.Geometry.Operator.HessianComposition
-import DifferentialGeometry.Geometry.Operator.ParallelPotential
-import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
+module
+
+public import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
+public import DifferentialGeometry.Geometry.Operator.HessianComposition
+public import DifferentialGeometry.Geometry.Operator.ParallelPotential
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+
+open scoped _root_.Manifold ContDiff
+
+open Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ConformalOperatorIncrement.E3 := EuclideanSpace ℝ (Fin 3)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
 theorem sq_mvfderiv_bivectorNormal_eq_normalize
-    (u : M → ℝ) (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : E3) :
+    (u : M → ℝ) (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : ConformalOperatorIncrement.E3) :
     (mvfderiv I u x (bivectorNormalAt x B c)) ^ 2 =
       ‖bivectorDifferentialAt u x B‖ ^ 2 *
         ⟪NormedSpace.normalize (bivectorDifferentialAt u x B), c⟫_ℝ ^ 2 := by
@@ -48,14 +52,14 @@ omit [T2Space M] [BoundarylessManifold I M] in
 private theorem laplacian_comp_eq (h : SmoothRiemannianMetric I M)
     (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (x : M) :
-    laplacian (LeviCivita h) h (fun y => f (u y)) x =
+    laplacian (leviCivitaConnection h) h (fun y => f (u y)) x =
       deriv (deriv f) (u x) * h.inner x (gradFun h u x) (gradFun h u x) +
-        deriv f (u x) * laplacian (LeviCivita h) h u x := by
+        deriv f (u x) * laplacian (leviCivitaConnection h) h u x := by
   have hgrad : MDiffAt (T% fun y : M => gradientFun h u y) x := by
     simpa only [gradient_eq_gradFun] using
       (gradFun_contMDiff_total h hu).mdifferentiable (by simp) x
   have hf' := (contDiff_infty_iff_deriv.mp hf).2
-  have hc := laplacian_comp (LeviCivita h) h (hf.differentiable (by simp))
+  have hc := laplacian_comp (leviCivitaConnection h) h (hf.differentiable (by simp))
     ((hf'.differentiable (by simp)) (u x)) (hu.mdifferentiable (by simp)) hgrad
   simpa only [gradient_eq_gradFun, add_comm] using hc
 
@@ -63,7 +67,7 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment
     (h : SmoothRiemannianMetric I M) (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (x : M)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt h x B)
-    (c : E3) :
+    (c : ConformalOperatorIncrement.E3) :
     let q := bivectorDifferentialAt u x B
     let N := bivectorNormalAt x B c
     let t := Real.exp (-(2 * f (u x)))
@@ -73,11 +77,12 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment
       t * ⟪traceNormalizedCurvatureOperatorAt h x B c, c⟫_ℝ =
         2 * t * (-deriv (deriv f) (u x) *
           (‖q‖ ^ 2 * ‖c‖ ^ 2 - (mvfderiv I u x N) ^ 2) +
-          deriv f (u x) * (hessFun h u x N N - laplacian (LeviCivita h) h u x * ‖c‖ ^ 2) -
+          deriv f (u x) * (hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2) -
           (deriv f (u x)) ^ 2 * (mvfderiv I u x N) ^ 2) := by
   dsimp only
   rw [traceNormalizedCurvatureOperatorAt_conformal_inner_self h _ _ x B hB c,
-    hessFun_comp h hf hu, laplacian_comp_eq h u hu f hf x,
+    hessFun_comp h hf hu]
+  rw [laplacian_comp_eq h u hu f hf x,
     differential_comp u hu f hf x, ← norm_sq_bivectorDifferentialAt h u x B hB]
   ring
 
@@ -101,7 +106,7 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment_lower
     (hunit : g.inner x (gradFun g u x) (gradFun g u x) = 1)
     (hparallel : ∀ v w : TangentSpace I x, hessFun g u x v w = 0)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt h x B)
-    (c : E3) :
+    (c : ConformalOperatorIncrement.E3) :
     let q := bivectorDifferentialAt u x B
     let v := NormedSpace.normalize q
     let s := ‖q‖ ^ 2
@@ -123,28 +128,28 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment_lower
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hn : h.inner x N N = ‖c‖ ^ 2 := bivectorNormalAt_inner_self h x B hB c
   have hg0 : 0 ≤ g.inner x N N := metric_inner_self_nonneg g x N
-  have heq : MetricUniformEquivalentOn {x} g h 2 :=
+  have heq : Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn {x} g h 2 :=
     metricUniformEquivalentOn_of_metricDerivNorm_le_half {x} g h (by
       simpa using (hsmall 0 (by norm_num)).trans hε)
   have hg : g.inner x N N ≤ 2 * ‖c‖ ^ 2 := by
-    simpa only [hn] using ((metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
+    simpa only [hn] using ((Convergence.CovariantDerivative.metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
   have hH : |hessFun h u x N N| ≤ 24 * ε * ‖c‖ ^ 2 := by
     have hb := abs_hessFun_sub_le_of_small_metric_derivatives g h u hu x ε hε hsmall N N
     rw [hparallel, sub_zero, hunit, Real.sqrt_one, mul_one, mul_assoc,
       Real.mul_self_sqrt hg0] at hb
     have hm := mul_le_mul_of_nonneg_left hg hε0
     nlinarith only [hb, hm]
-  have hL : |laplacian (LeviCivita h) h u x| ≤ 72 * ε := by
+  have hL : |laplacian (leviCivitaConnection h) h u x| ≤ 72 * ε := by
     have hb := abs_laplacian_le_of_parallel_unit_gradient g h u hu x ε hε hsmall hunit hparallel
     rw [hd] at hb
     norm_num only [Nat.cast_ofNat] at hb
-    convert hb using 1
-  have hX : |hessFun h u x N N - laplacian (LeviCivita h) h u x * ‖c‖ ^ 2| ≤
+    exact hb
+  have hX : |hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2| ≤
       96 * ε * ‖c‖ ^ 2 := by
-    have hb := abs_add_le (hessFun h u x N N) (-(laplacian (LeviCivita h) h u x * ‖c‖ ^ 2))
+    have hb := abs_add_le (hessFun h u x N N) (-(laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2))
     rw [abs_neg, abs_mul, abs_of_nonneg (sq_nonneg ‖c‖)] at hb
     have hm := mul_le_mul_of_nonneg_right hL (sq_nonneg ‖c‖)
-    change |hessFun h u x N N - laplacian (LeviCivita h) h u x * ‖c‖ ^ 2| ≤ _ at hb
+    change |hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2| ≤ _ at hb
     nlinarith only [hb, hH, hm]
   have hv : ‖v‖ = 1 :=
     (normalize_bivectorDifferentialAt_spec g h u x B hB hunit ε hε (hsmall 0 (by norm_num))).1
@@ -163,7 +168,7 @@ theorem traceNormalizedCurvatureOperatorAt_comp_increment_lower
       (mul_le_mul_of_nonneg_right hs (sq_nonneg ‖c‖))
   have hb := remainder_lower (-deriv (deriv f) (u x)) (deriv f (u x))
     (‖q‖ ^ 2) (‖c‖ ^ 2) ((mvfderiv I u x N) ^ 2)
-    (hessFun h u x N N - laplacian (LeviCivita h) h u x * ‖c‖ ^ 2) ε hz hX
+    (hessFun h u x N N - laplacian (leviCivitaConnection h) h u x * ‖c‖ ^ 2) ε hz hX
   have ht : 0 ≤ 2 * Real.exp (-(2 * f (u x))) := by positivity
   have hscaled := mul_le_mul_of_nonneg_left hb ht
   dsimp only

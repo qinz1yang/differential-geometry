@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity
-import DifferentialGeometry.External.Schoenflies.Endgame
+module
+
+public import DifferentialGeometry.External.Schoenflies.BoundaryContinuity
+public import DifferentialGeometry.External.Schoenflies.Endgame
+
+@[expose] public section
 
 /-!
 # Continuity at the Jordan curve, and `thm:square-extension`

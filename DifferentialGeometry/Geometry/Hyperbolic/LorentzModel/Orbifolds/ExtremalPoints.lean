@@ -2,20 +2,25 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Existence
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocus
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumRadius
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Existence
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocus
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumRadius
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.LinearBound
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.LorentzExtremal
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicConvexity
-open HyperbolicGeometry HyperbolicGeodesic FixedLocusGeometry OrbifoldStrata
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -34,10 +39,15 @@ theorem isClosed_futureCone : IsClosed (futureCone (n := n)) :=
 
 theorem smul_mem_futureCone {v : LorVec n} (hv : v ∈ futureCone)
     {c : ℝ} (hc : 0 ≤ c) : c • v ∈ futureCone := by
-  refine ⟨by rw [tc_smul]; exact mul_nonneg hc hv.1, ?_⟩
-  rw [lorB_smul_left, lorB_smul_right]
-  exact mul_nonpos_of_nonneg_of_nonpos hc
-    (mul_nonpos_of_nonneg_of_nonpos hc hv.2)
+  refine ⟨?_, ?_⟩
+  · have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul]
+    exact mul_nonneg hc hv.1
+  · rw [lorB_smul_left, lorB_smul_right]
+    exact mul_nonpos_of_nonneg_of_nonpos hc
+      (mul_nonpos_of_nonneg_of_nonpos hc hv.2)
 
 theorem add_mem_futureCone {u v : LorVec n}
     (hu : u ∈ futureCone) (hv : v ∈ futureCone) : u + v ∈ futureCone := by
@@ -65,7 +75,7 @@ theorem add_mem_futureCone {u v : LorVec n}
 theorem continuous_time : Continuous (fun x : HUpper n => tc x.val) := by
   have hc : Continuous (fun x : HUpper n => Real.cosh (dist basepointH x)) :=
     Real.continuous_cosh.comp (continuous_const.dist continuous_id)
-  exact hc.congr GromovBoundary.cosh_dist_basepoint
+  exact hc.congr LorentzModel.Boundary.cosh_dist_basepoint
 
 theorem spatial_eq_cosh_dist (x : HUpper n) (i : Fin n) :
     x.val (Sum.inl i) =
@@ -151,61 +161,6 @@ theorem exists_extremal_of_linear_bound (l : LorVec n →ₗ[ℝ] ℝ)
     exact hcone
   exact (not_lt_of_ge (hmax hyS)) hgt
 
-theorem exists_lorB_representation (l : LorVec n →ₗ[ℝ] ℝ) :
-    ∃ u : LorVec n, ∀ v : LorVec n, l v = lorB u v := by
-  classical
-  let u : LorVec n := Sum.elim
-    (fun i => l (Pi.single (Sum.inl i) 1))
-    (fun _ => -l (Pi.single (Sum.inr 0) 1))
-  have hexpand (v : LorVec n) : l v =
-      ∑ a : Fin n ⊕ Fin 1, v a * l (Pi.single a 1) := by
-    have heq : (∑ a : Fin n ⊕ Fin 1, v a • Pi.single a (1 : ℝ)) = v := by
-      ext a
-      simp [Pi.single_apply]
-    calc
-      l v = l (∑ a : Fin n ⊕ Fin 1, v a • Pi.single a 1) := by rw [heq]
-      _ = ∑ a : Fin n ⊕ Fin 1, v a * l (Pi.single a 1) := by
-        simp only [map_sum, map_smul, smul_eq_mul]
-  refine ⟨u, fun v => ?_⟩
-  rw [hexpand]
-  simp [lorB, sdot, tc, u, Fintype.sum_sum_type, mul_comm]
-
-theorem linear_bounded_on_tube (l : LorVec n →ₗ[ℝ] ℝ)
-    (V : Submodule ℝ (LorVec n)) (hker : V ≤ l.ker)
-    {Z : Set (HUpper n)} {R : ℝ} (hR : 0 ≤ R)
-    (hnear : ∀ x ∈ Z, ∃ p : HUpper n, p.val ∈ V ∧ dist x p ≤ R) :
-    ∃ M : ℝ, ∀ x ∈ Z, |l x.val| ≤ M := by
-  obtain ⟨u, hu⟩ := exists_lorB_representation l
-  refine ⟨Real.sqrt (lorB u u * (Real.cosh R ^ 2 - 1)), fun x hx => ?_⟩
-  obtain ⟨p, hp, hdist⟩ := hnear x hx
-  have hup : lorB u p.val = 0 := (hu p.val).symm.trans (hker hp)
-  have hupos : 0 ≤ lorB u u := lorB_self_nonneg_of_orth p.is_unit hup
-  let a := Real.cosh (dist x p)
-  let v := x.val - a • p.val
-  have hxp : lorB x.val p.val = -a := by dsimp [a]; rw [cosh_dist]; ring
-  have hvp : lorB v p.val = 0 := by
-    dsimp [v]
-    rw [lorB_sub_left, lorB_smul_left, p.is_unit, hxp]
-    ring
-  have hvv : lorB v v = a ^ 2 - 1 := by
-    rw [show v = x.val - a • p.val from rfl, lorB_sub_smul_self,
-      x.is_unit, p.is_unit, hxp]
-    ring
-  have huv : lorB u v = l x.val := by
-    dsimp [v]
-    rw [lorB_sub_right, lorB_smul_right, hup, mul_zero, sub_zero, ← hu]
-  have hcs := lorB_sq_le_of_orth p.is_unit hup hvp
-  rw [hvv, huv] at hcs
-  have ha : a ≤ Real.cosh R :=
-    Real.cosh_strictMonoOn.monotoneOn dist_nonneg hR hdist
-  have ha0 : 0 ≤ a := (Real.cosh_pos _).le
-  have hsq : a ^ 2 - 1 ≤ Real.cosh R ^ 2 - 1 := by
-    nlinarith [Real.cosh_pos R]
-  have hb : (l x.val) ^ 2 ≤ lorB u u * (Real.cosh R ^ 2 - 1) :=
-    hcs.trans (mul_le_mul_of_nonneg_left hsq hupos)
-  rw [← Real.sqrt_sq_eq_abs]
-  exact Real.sqrt_le_sqrt hb
-
 theorem exists_extremal_near_subspace (V : Submodule ℝ (LorVec n))
     {Z : Set (HUpper n)} (hZ : IsClosed Z)
     {R : ℝ} (hR : 0 ≤ R)
@@ -222,7 +177,7 @@ theorem exists_extremal_near_subspace (V : Submodule ℝ (LorVec n))
     intro w hw
     change (f z.val)⁻¹ * f w = 0
     rw [show f w = 0 from hfV hw, mul_zero]
-  obtain ⟨M, hM⟩ := linear_bounded_on_tube l V hlV hR hnear
+  obtain ⟨M, hM⟩ := _root_.DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.exists_abs_apply_le_of_mem_tube l V hlV hR hnear
   obtain ⟨x, hx, hlx, hext⟩ := exists_extremal_of_linear_bound l hZ
     (fun y hy => (le_abs_self _).trans (hM y hy)) hz (by rw [hlz]; norm_num)
   refine ⟨x, hx, ?_, fun y hy c hc w hw hcone => hext y hy c hc w hcone (hlV hw)⟩
@@ -241,7 +196,7 @@ theorem exists_extremal_closure_fixedStratum (hn : 1 ≤ n)
     simpa only [he] using fixedLocus_eq_preimage_span hn
       (closedSmallSubgroup hn Γ ε z) (he.symm ▸ hσ)
   obtain ⟨R, hR, hnear⟩ :=
-    FiniteStratumRadius.exists_radius_closure_fixedStratum hn Γ hΓ hε hσ ⟨z, hz⟩
+    Orbifolds.exists_radius_closure_fixedStratum hn Γ hΓ hε hσ ⟨z, hz⟩
   have hnear' : ∀ x ∈ closure (fixedStratum hn Γ ε σ),
       ∃ p : HUpper n, p.val ∈ locusSpan σ ∧ dist x p ≤ R := by
     intro x hx
@@ -266,7 +221,7 @@ theorem geodFromTo_val_outward {p x : HUpper n} (hpx : p ≠ x) (t : ℝ) :
   field_simp
   ring
 
-theorem rayTo_neg_val (x : HUpper n) (ξ : HyperbolicBoundary.BoundaryH n) (s : ℝ) :
+theorem rayTo_neg_val (x : HUpper n) (ξ : LorentzModel.Boundary.BoundaryH n) (s : ℝ) :
     (AsymptoticRays.rayTo x ξ (-s)).val =
       Real.exp s • x.val - (Real.sinh s / (-lorB x.val ξ.val)) • ξ.val := by
   have hdir : AsymptoticRays.dirTo x ξ = (-lorB x.val ξ.val)⁻¹ • ξ.val - x.val :=
@@ -298,7 +253,7 @@ theorem rayTo_neg_notMem_of_extremal (V : Submodule ℝ (LorVec n))
     {Z : Set (HUpper n)} {x : HUpper n}
     (hext : ∀ y ∈ Z, ∀ c : ℝ, 1 < c →
       ∀ w ∈ V, w ∈ futureCone → y.val ≠ c • x.val - w)
-    {ξ : HyperbolicBoundary.BoundaryH n} (hξ : ξ.val ∈ V)
+    {ξ : LorentzModel.Boundary.BoundaryH n} (hξ : ξ.val ∈ V)
     {s : ℝ} (hs : 0 < s) :
     AsymptoticRays.rayTo x ξ (-s) ∉ Z := by
   intro hy
@@ -317,7 +272,7 @@ theorem exists_extremal_rays_closure_fixedStratum (hn : 1 ≤ n)
     ∃ x ∈ closure (fixedStratum hn Γ ε σ), x ∉ σ ∧
       (∀ p ∈ σ, ∀ hpx : p ≠ x, ∀ t : ℝ, dist p x < t →
         geodFromTo p x hpx t ∉ closure (fixedStratum hn Γ ε σ)) ∧
-      (∀ ξ : HyperbolicBoundary.BoundaryH n, ξ.val ∈ locusSpan σ →
+      (∀ ξ : LorentzModel.Boundary.BoundaryH n, ξ.val ∈ locusSpan σ →
         ∀ s : ℝ, 0 < s →
           AsymptoticRays.rayTo x ξ (-s) ∉ closure (fixedStratum hn Γ ε σ)) := by
   obtain ⟨x, hx, hxσ, hext⟩ := exists_extremal_closure_fixedStratum hn Γ hΓ hε hσ hz hzσ
@@ -327,4 +282,4 @@ theorem exists_extremal_rays_closure_fixedStratum (hn : 1 ≤ n)
   · intro ξ hξ s hs
     exact rayTo_neg_notMem_of_extremal (locusSpan σ) hext hξ hs
 
-end DifferentialGeometry.LorentzExtremal
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

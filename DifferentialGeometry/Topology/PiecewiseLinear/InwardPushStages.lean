@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+
+public section
 
 open Set Topology
 
@@ -125,7 +129,8 @@ theorem exists_isPLOn_injOn_leftInvOn_dist_lt_of_stages {K : Set M₁} {h : M₁
       filter_upwards [(hGopen i).mem_nhds hi] with z hz
       apply propext
       exact ⟨fun _ => mem_iUnion.mpr ⟨i, hz⟩, fun _ => hz⟩
-    exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp hcongr
+    exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set
+      (Filter.eventuallyEqSet_iff'.2 hset)).mp hcongr
   · intro y hy
     obtain ⟨i, hi⟩ := mem_iUnion.mp hy
     rw [hq i hi]
@@ -161,25 +166,5 @@ theorem exists_isPLOn_injOn_leftInvOn_dist_lt_of_stage_family {K : Set M₁} {h 
 
 end Stages
 
-section Witness
-
-variable {M₁ M₂ : Type*} [TopologicalSpace M₁] [T2Space M₁]
-  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [MetricSpace M₂]
-
-theorem exists_isPLOn_injOn_leftInvOn_dist_lt_of_one_stage {K : Set M₁}
-    (hK : IsPolyhedralManifoldWithBoundary (n := 3) 3 K) {h : M₁ → M₂} (hh : ContinuousOn h K)
-    {ψ : M₁ → ℝ} (hψ : ContinuousOn ψ K) (hψpos : ∀ x ∈ K, 0 < ψ x) :
-    ∃ p q : M₁ → M₁, ∃ W : Set M₁, IsOpen W ∧ W ⊆ interior K ∧ MapsTo p K W ∧
-      IsPLOn 3 3 p K ∧ InjOn p K ∧ IsPLOn 3 3 q W ∧ MapsTo q W K ∧ LeftInvOn q p K ∧
-      ∀ x ∈ K, dist (h (p x)) (h x) < ψ x := by
-  obtain ⟨p, q, W, hWopen, hWK, hpW, hppl, hpinj, hqpl, hqK, hinv, hpdist⟩ :=
-    hK.exists_isPLOn_injOn_leftInvOn_dist_lt hh hψ hψpos
-  exact exists_isPLOn_injOn_leftInvOn_dist_lt_of_stage_family (N := fun _ => K)
-    (G := fun _ => W) (P := fun _ => p) (Q := fun _ => q) monotone_const (fun _ => Subset.rfl)
-    (fun x hx => ⟨0, hx⟩) (fun _ x _ => self_mem_nhdsWithin) (fun _ => hWopen) (fun _ => hWK)
-    (fun _ => hpW) (fun _ => hppl) (fun _ => hpinj) (fun _ => hqpl) (fun _ => hqK)
-    (fun _ => hinv) (fun _ x hx => hpdist x hx) (fun _ _ _ _ _ => rfl) (fun _ _ _ _ _ => rfl)
-
-end Witness
 
 end DifferentialGeometry.Topology.PiecewiseLinear

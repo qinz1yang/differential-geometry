@@ -1,6 +1,27 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+module
 
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Measure.Area.Manifold
 
+public section
 
 noncomputable section
 
@@ -12,8 +33,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 theorem riemannianArea_finite_decomposition (g : SmoothRiemannianMetric I M)
     (u : ℂ → M) {ι : Type*} [Fintype ι] (s : ι → Set ℂ)

@@ -2,19 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.GeodesicFlow
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Charts
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.GeodesicFlow
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
-namespace DifferentialGeometry.LorentzGenerators
+namespace DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology MobiusBoundary Horospherical AsymptoticRays HorosphereProjection
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 open GeodesicFlow
 
 variable {m : ℕ}
@@ -41,7 +44,7 @@ theorem mem_transverse (g : IsometryGroup m) :
 theorem isCompact_transverse : IsCompact (↑(transverse (m := m)) : Set (IsometryGroup m)) := by
   have hclosed : IsClosed (↑(transverse (m := m)) : Set (IsometryGroup m)) :=
     isClosed_eq (continuous_id.smul continuous_const) continuous_const
-  apply (StabilizerCompact.isCompact_stabilizer_basepoint (by omega : 1 ≤ m + 1)).of_isClosed_subset
+  apply (Hyperbolic.LorentzModel.isCompact_stabilizer_basepoint (by omega : 1 ≤ m + 1)).of_isClosed_subset
     hclosed
   intro g hg
   exact congrArg Prod.fst (mem_transverse g |>.mp hg)
@@ -65,11 +68,11 @@ theorem diagonal_horo (t : ℝ) (x : Fin m → ℝ) :
 theorem translation_infty (b : Fin m → ℝ) :
     translation b • (ptInfty : BoundaryH (m + 1)) = ptInfty := by
   change actB (transLor b) ptInfty = ptInfty
-  exact BoundaryFixedPoints.boundary_fixed_of_eigen _ _ one_ne_zero
+  exact Hyperbolic.LorentzModel.Boundary.boundary_fixed_of_eigen _ _ one_ne_zero
     (by simpa only [one_smul] using transLor_fix_ptInfty b)
 
 theorem inversion_infty : (inversion : IsometryGroup m) • ptInfty = horo (0 : Fin m → ℝ) :=
-  CuspCharts.invert_po_smul_ptInfty
+  Cusps.invert_po_smul_ptInfty
 
 theorem diagonal_infty (t : ℝ) :
     (GeodesicFlow.diagonal t : IsometryGroup m) • (ptInfty : BoundaryH (m + 1)) = ptInfty :=
@@ -109,7 +112,7 @@ theorem diagonal_translation (hm : 1 ≤ m) (t : ℝ) (b : Fin m → ℝ) :
 theorem inversion_sq : (inversion : IsometryGroup m) * inversion = 1 := by
   have h : (invertLor : LorGrp (m + 1)) * invertLor = 1 := by
     apply Subtype.ext
-    exact DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat_sq (Fin.last m)
+    exact DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat_sq (Fin.last m)
   simpa only [inversion, map_mul, map_one] using congrArg (QuotientGroup.mk' _) h
 
 @[simp] theorem inversion_inv : (inversion : IsometryGroup m)⁻¹ = inversion :=
@@ -128,15 +131,15 @@ theorem inversion_diagonal (t : ℝ) :
     rcases i with j | j
     · refine Fin.lastCases ?_ (fun k => ?_) j
       · simp only [signMat_mulVec_apply, Sum.elim_inl, ite_true,
-          HyperbolicTransitive.boostMat_mulVec_inl_self, Sum.elim_inr, one_mul,
+          Hyperbolic.LorentzModel.boostMat_mulVec_inl_self, Sum.elim_inr, one_mul,
           Real.exp_neg, inv_inv]
         ring
       · simp only [signMat_mulVec_apply, Sum.elim_inl, Fin.castSucc_ne_last, ite_false, one_mul,
-          HyperbolicTransitive.boostMat_mulVec_inl_ne _ _ _ _ (Fin.castSucc_ne_last k)]
+          Hyperbolic.LorentzModel.boostMat_mulVec_inl_ne _ _ _ _ (Fin.castSucc_ne_last k)]
     · have hj : j = 0 := Subsingleton.elim _ _
       subst j
       simp only [signMat_mulVec_apply, Sum.elim_inr, one_mul,
-        HyperbolicTransitive.boostMat_mulVec_inr, Sum.elim_inl, ite_true,
+        Hyperbolic.LorentzModel.boostMat_mulVec_inr, Sum.elim_inl, ite_true,
         Real.exp_neg, inv_inv]
       ring
   simpa only [inversion, GeodesicFlow.diagonal, map_mul] using congrArg (QuotientGroup.mk' _) h
@@ -204,4 +207,4 @@ theorem tendsto_conjugate_oppositeTranslation (hm : 1 ≤ m) (b : Fin m → ℝ)
   simpa only [oppositeTranslation, translation_zero hm, mul_one, inversion_sq, Function.comp_def] using
     (continuous_oppositeTranslation.tendsto 0).comp hb
 
-end DifferentialGeometry.LorentzGenerators
+end DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal

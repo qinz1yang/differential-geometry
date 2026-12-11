@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Boundary.Model.Basic
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Calculus.FDeriv.Linear
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Linear
+public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Function Topology
@@ -9,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -45,7 +49,7 @@ private theorem range_boundary_inclusion :
       simpa only [hi, PiLp.zero_apply] using hy
     exact ⟨y.1, Prod.ext rfl hz.symm⟩
 
-private theorem boundary_basisAddHaar_zero [FiniteDimensional ℝ E] :
+theorem boundary_basisAddHaar_zero [FiniteDimensional ℝ E] :
     letI : MeasurableSpace (E × EuclideanSpace ℝ (Fin 1)) := borel _
     haveI : BorelSpace (E × EuclideanSpace ℝ (Fin 1)) := ⟨rfl⟩
     ((Module.finBasis ℝ (E × EuclideanSpace ℝ (Fin 1))).addHaar :

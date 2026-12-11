@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineCones
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineCones
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
+
+@[expose] public section
 
 /-! # Affine chain carriers inside the original singular complex -/
 

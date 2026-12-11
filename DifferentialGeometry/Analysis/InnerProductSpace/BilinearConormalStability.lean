@@ -1,24 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Algebra.QuadraticDiscriminant
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
 
-/-!
-# LC40 for bilinear forms: the tangent-metric binding of conormal stability
+public import Mathlib.Algebra.QuadraticDiscriminant
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Geometry.Metric.Basic
 
-The kernel `ContinuousLinearMap.dual_apply_inverse_pos` (`PositiveInverseBounds.lean`) proves
-blueprint LC40 (master207A:21751) on a Hilbert space with a positive operator. Here the same
-inequality is proved for the data that a Riemannian manifold actually supplies at one point:
-two symmetric bilinear forms `G` (the metric `g`) and `Hf` (another metric `h`, for instance a
-pullback), the `G`-representer `b` of the covector `β` (so `‖β‖_{g*}² = G b b`), and an
-`Hf`-representer `w` of `ξ` (this is `h⁻¹ξ`). The dual-norm error is stated as
-`|ξ v - β v| ≤ σ √(G v v)` for all `v`.
-
-The proof is elementary: Cauchy–Schwarz for positive semidefinite forms and, in finite
-dimensions, the existence of the `Hf`-representer of `β`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -26,11 +15,10 @@ noncomputable section
 
 open Real
 
-namespace DifferentialGeometry.BilinearConormal
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Cauchy–Schwarz for a symmetric positive semidefinite bilinear form. -/
 theorem sq_apply_le_mul (B : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ u v, B u v = B v u)
     (hnonneg : ∀ v, 0 ≤ B v v) (u v : V) :
     (B u v) ^ 2 ≤ B u u * B v v := by
@@ -44,15 +32,12 @@ theorem sq_apply_le_mul (B : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ u v, B u 
   unfold discrim at hd
   nlinarith [hd]
 
-/-- Cauchy–Schwarz in square-root form. -/
 theorem abs_apply_le_sqrt_mul_sqrt (B : V →L[ℝ] V →L[ℝ] ℝ) (hsymm : ∀ u v, B u v = B v u)
     (hnonneg : ∀ v, 0 ≤ B v v) (u v : V) :
     |B u v| ≤ √(B u u) * √(B v v) := by
   rw [← Real.sqrt_mul (hnonneg u), ← Real.sqrt_sq_eq_abs]
   exact Real.sqrt_le_sqrt (sq_apply_le_mul B hsymm hnonneg u v)
 
-/-- A bilinear form bounded below by a positive definite form is surjective onto the dual
-in finite dimensions: every covector has an `Hf`-representer. -/
 theorem exists_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[ℝ] ℝ)
     (hGpos : ∀ v, v ≠ 0 → 0 < G v v) {δ : ℝ} (hδ1 : δ < 1)
     (hlower : ∀ v, (1 - δ) * G v v ≤ Hf v v) (β : V →L[ℝ] ℝ) :
@@ -66,7 +51,7 @@ theorem exists_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[
       rw [hv]
       rfl
     have h1 := hlower v
-    have h2 := hGpos v hne
+    have := hGpos v hne
     rw [hz] at h1
     nlinarith
   have hrank : Module.finrank ℝ V = Module.finrank ℝ (V →L[ℝ] ℝ) := by
@@ -74,7 +59,6 @@ theorem exists_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[
       Module.finrank_linearMap_self]
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank).mp hinj β
 
-/-- LC40, bilinear-form version: quantitative lower bound for `β (h⁻¹ ξ)`. -/
 theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[ℝ] ℝ)
     (hGsymm : ∀ u v, G u v = G v u) (hHsymm : ∀ u v, Hf u v = Hf v u)
     (hGpos : ∀ v, v ≠ 0 → 0 < G v v) {δ σ : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ < 1)
@@ -93,9 +77,8 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
     le_trans (mul_nonneg hm.le (hGnn v)) (hlower v)
   obtain ⟨w₁, hw₁⟩ := exists_representer G Hf hGpos hδ1 hlower β
   set w₂ := w - w₁ with hw₂def
-  have hsplit : β w = β w₁ + β w₂ := by rw [hw₂def, map_sub]; ring
-  -- main term
-  have hmain : G b b / (1 + δ) ≤ β w₁ := by
+  have : β w = β w₁ + β w₂ := by rw [hw₂def, map_sub]; ring
+  have : G b b / (1 + δ) ≤ β w₁ := by
     have hββ : Hf w₁ b = G b b := by rw [hw₁, ← hb]
     have hw₁w₁ : Hf w₁ w₁ = β w₁ := by rw [hw₁]
     have hcs := sq_apply_le_mul Hf hHsymm hHnn w₁ b
@@ -106,16 +89,15 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
     by_cases hbb : G b b = 0
     · rw [hbb]
       nlinarith
-    · have hbpos : 0 < G b b := lt_of_le_of_ne (hGnn b) (Ne.symm hbb)
+    · have : 0 < G b b := lt_of_le_of_ne (hGnn b) (Ne.symm hbb)
       have h1 : G b b ^ 2 ≤ β w₁ * ((1 + δ) * G b b) :=
         hcs.trans (mul_le_mul_of_nonneg_left hup hβnn)
       nlinarith
-  -- error term
   have hσb : 0 ≤ σ * √(G b b) := by
     by_cases hbb : G b b = 0
     · rw [hbb, Real.sqrt_zero, mul_zero]
     · exact (abs_nonneg _).trans (herror b)
-  have herr : |β w₂| ≤ σ * √(G b b) / (1 - δ) := by
+  have : |β w₂| ≤ σ * √(G b b) / (1 - δ) := by
     have hrep : Hf w₂ = ξ - β := by rw [hw₂def, map_sub, hw, hw₁]
     have hcs := abs_apply_le_sqrt_mul_sqrt G hGsymm hGnn b w₂
     have hbw : G b w₂ = β w₂ := by rw [hb]
@@ -131,10 +113,10 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
         simpa [hz] using hcs
       rw [this, zero_mul]
       exact hσb
-    · have hpos : 0 < √(G w₂ w₂) := Real.sqrt_pos.mpr (lt_of_le_of_ne (hGnn w₂) (Ne.symm hz))
+    · have : 0 < √(G w₂ w₂) := Real.sqrt_pos.mpr (lt_of_le_of_ne (hGnn w₂) (Ne.symm hz))
       have hsq : √(G w₂ w₂) ^ 2 = G w₂ w₂ := Real.sq_sqrt (hGnn w₂)
       have hkey : (1 - δ) * √(G w₂ w₂) ≤ σ := by
-        have h3 : (1 - δ) * (√(G w₂ w₂) * √(G w₂ w₂)) ≤ σ * √(G w₂ w₂) := by
+        have : (1 - δ) * (√(G w₂ w₂) * √(G w₂ w₂)) ≤ σ * √(G w₂ w₂) := by
           nlinarith [hlw, hHw₂, hsq]
         nlinarith
       have hsb := Real.sqrt_nonneg (G b b)
@@ -146,7 +128,6 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
   have hneg := neg_abs_le (β w₂)
   linarith
 
-/-- LC40, bilinear-form version: strict positivity of `β (h⁻¹ ξ)` under the strict budget. -/
 theorem apply_representer_pos [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[ℝ] ℝ)
     (hGsymm : ∀ u v, G u v = G v u) (hHsymm : ∀ u v, Hf u v = Hf v u)
     (hGpos : ∀ v, v ≠ 0 → 0 < G v v) {δ σ m : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ < 1)
@@ -160,7 +141,7 @@ theorem apply_representer_pos [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V �
   have hm : 0 < 1 - δ := by linarith
   have hp : 0 < 1 + δ := by linarith
   set s := √(G b b) with hs
-  have hspos : 0 < s := hmpos.trans_le hβm
+  have : 0 < s := hmpos.trans_le hβm
   have hss : G b b = s ^ 2 := by
     rw [hs, Real.sq_sqrt]
     by_contra hneg
@@ -168,17 +149,17 @@ theorem apply_representer_pos [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V �
     rw [Real.sqrt_eq_zero'.mpr hneg.le] at hs
     linarith
   rw [hss] at hl
-  have hb' : σ * (1 + δ) < (1 - δ) * s := by
+  have : σ * (1 + δ) < (1 - δ) * s := by
     have h1 : σ * (1 + δ) < (1 - δ) * m := by
       rw [div_mul_eq_mul_div, lt_div_iff₀ hp] at hbudget
       exact hbudget
     nlinarith
-  have hgoal : σ * s / (1 - δ) < s ^ 2 / (1 + δ) := by
+  have : σ * s / (1 - δ) < s ^ 2 / (1 + δ) := by
     rw [div_lt_div_iff₀ hm hp]
     nlinarith
   linarith
 
-end DifferentialGeometry.BilinearConormal
+end DifferentialGeometry.Analysis.InnerProductSpace
 
 namespace DifferentialGeometry
 
@@ -189,9 +170,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- LC40 at a point of a Riemannian manifold: `g` is the smooth metric, `Hf` a symmetric form on
-the same tangent space with `(1-δ) g ≤ Hf ≤ (1+δ) g` (for instance a pullback metric), `b` the
-`g`-gradient of `β`, `w` an `Hf`-gradient of `ξ`. -/
 theorem SmoothRiemannianMetric.conormal_apply_pos (g : SmoothRiemannianMetric I M) (x : M)
     (Hf : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     (hHsymm : ∀ u v, Hf u v = Hf v u) {δ σ m : ℝ} (hδ : 0 ≤ δ) (hδ1 : δ < 1)
@@ -203,7 +181,7 @@ theorem SmoothRiemannianMetric.conormal_apply_pos (g : SmoothRiemannianMetric I 
     (herror : ∀ v, |ξ v - β v| ≤ σ * √(g.inner x v v))
     (hbudget : σ < (1 - δ) / (1 + δ) * m) :
     0 < β w :=
-  BilinearConormal.apply_representer_pos (V := E) (g.inner x) Hf (g.symm x) hHsymm
+  Analysis.InnerProductSpace.apply_representer_pos (V := E) (g.inner x) Hf (g.symm x) hHsymm
     (g.pos x) hδ hδ1 hlower hupper β ξ hb hw hmpos hβm herror hbudget
 
 end DifferentialGeometry

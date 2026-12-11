@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryReturning
-import DifferentialGeometry.Geometry.Coordinates.StereographicConvergence
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.StereographicConvergence
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryReturning
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomCompactness
+
+public section
 
 noncomputable section
 
@@ -38,14 +42,6 @@ private theorem tendsto_boundary_of_corrected_isometries
     inferInstance inferInstance inferInstance inferInstance inferInstance G inferInstance
     actρ isoρ actσ isoσ f hf hequiv a b γ k A B
     (by simpa only [hσ] using hA) (by simpa only [hρ] using hB)
-
-private theorem nonpole_iff (Q : S2 ≃ₜ S2) (hQ : Q sphereNorthPole = sphereNorthPole)
-    (ξ : S2) : ξ ≠ sphereNorthPole ↔ Q ξ ≠ sphereNorthPole := by
-  constructor
-  · intro hξ heq
-    exact hξ (Q.injective (heq.trans hQ.symm))
-  · intro hξ heq
-    exact hξ (heq ▸ hQ)
 
 private theorem boundary_homothety_chart (c : ℂ) (r : ℝ) (hr : 0 < r) (w : ℂ) :
     boundaryHomeomorph
@@ -126,24 +122,24 @@ theorem exists_homothety_plane_homeomorph_limit_of_compact_quotient_returns
   obtain ⟨hQpole, hplane⟩ :=
     tendsto_stereographicComplex_conjugate_of_fixed_northPole Qn Q hQnorth hQn
   let H := stereographicComplex.symm.trans
-    ((Q.subtype (nonpole_iff Q hQpole)).trans stereographicComplex)
+    ((Q.subtype (ne_sphereNorthPole_iff_of_map_sphereNorthPole_eq Q hQpole)).trans stereographicComplex)
   have hHchart (w : ℂ) : (stereographicComplex.symm (H w)).val =
       Q (stereographicComplex.symm w).val :=
     congrArg Subtype.val (stereographicComplex.symm_apply_apply
-      (Q.subtype (nonpole_iff Q hQpole) (stereographicComplex.symm w)))
+      (Q.subtype (ne_sphereNorthPole_iff_of_map_sphereNorthPole_eq Q hQpole) (stereographicComplex.symm w)))
   have hnplane (n : ℕ) :
       (stereographicComplex.symm.trans
-        (((Qn n).subtype (nonpole_iff (Qn n) (hQnorth n))).trans stereographicComplex) : C(ℂ, ℂ)) = Z (k n) := by
+        (((Qn n).subtype (ne_sphereNorthPole_iff_of_map_sphereNorthPole_eq (Qn n) (hQnorth n))).trans stereographicComplex) : C(ℂ, ℂ)) = Z (k n) := by
     apply ContinuousMap.ext
     intro w
     apply stereographicComplex.symm.injective
     apply Subtype.ext
     exact (congrArg Subtype.val (stereographicComplex.symm_apply_apply
-      ((Qn n).subtype (nonpole_iff (Qn n) (hQnorth n)) (stereographicComplex.symm w)))).trans
+      ((Qn n).subtype (ne_sphereNorthPole_iff_of_map_sphereNorthPole_eq (Qn n) (hQnorth n)) (stereographicComplex.symm w)))).trans
       (hQchart n w)
   refine ⟨k, A, B, H, hk, hI, hQpole, hHchart, ?_⟩
   change Filter.Tendsto (fun n => (stereographicComplex.symm.trans
-    (((Qn n).subtype (nonpole_iff (Qn n) (hQnorth n))).trans stereographicComplex) : C(ℂ, ℂ)))
+    (((Qn n).subtype (ne_sphereNorthPole_iff_of_map_sphereNorthPole_eq (Qn n) (hQnorth n))).trans stereographicComplex) : C(ℂ, ℂ)))
     Filter.atTop (𝓝 (H : C(ℂ, ℂ))) at hplane
   simpa only [hnplane] using hplane
 

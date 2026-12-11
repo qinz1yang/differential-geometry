@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Geometry.Metric.L2Product
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
 
-/-!
-# Actual coordinate regrouping of a rank-two L2 splitting
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Metric.L2Product
 
-Each coordinate is made the first real coordinate by an isometry, with the
-other real coordinate retained in the residual factor. Supplied anchors are unchanged.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,9 +12,9 @@ noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-private def rankTwoPair (j : Fin 2) :
+def rankTwoPair (j : Fin 2) :
     EuclideanSpace ℝ (Fin 2) ≃ᵢ WithLp 2 (ℝ × ℝ) where
   toFun x := WithLp.toLp 2 (x j, x j.rev)
   invFun x := WithLp.toLp 2 (fun i => if i = j then x.fst else x.snd)
@@ -74,7 +71,7 @@ theorem rankTwoRegroup_zero {Y : Type*} [MetricSpace Y] (j : Fin 2) (y : Y) :
   have h := rankTwoRegroup_axisPoint j 0 y
   simpa only [rankTwoAxisPoint, Pi.single_zero, WithLp.toLp_zero] using h
 
-namespace KleinerLottApprox
+namespace KleinerLottApproximation.KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y] {q : X} {y : Y} {ν : ℝ}
 
@@ -97,6 +94,6 @@ theorem coordinateSplitting_anchor_dist
   rw [coordinateSplitting, mapTargetIsometryAt_apply, ← rankTwoRegroup_axisPoint j t y,
     (rankTwoRegroup Y j).dist_eq]
 
-end KleinerLottApprox
+end KleinerLottApproximation.KleinerLottApprox
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

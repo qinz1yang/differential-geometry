@@ -1,0 +1,152 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
+public import DifferentialGeometry.Analysis.Estimates.Accuracy
+
+@[expose] public section
+
+set_option autoImplicit false
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open Set
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+def LargerBallCanonicalAt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (ε C1 C2 A : ℝ) : Prop :=
+  ∃ K₁ : ℝ, 0 < K₁ ∧
+    ∀ n, let H := (F.tower.history n).toHistory;
+    ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
+      2 * r ^ 2 < (t : ℝ) →
+      (∀ s ∈ Icc ((t : ℝ) / 2) t, δ s < α A s) →
+      hasSmallParabolicCurvature H t p r →
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
+      ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
+        K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+          W.capTubeHasNeckChart ε
+
+def LargerBallCanonicalSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
+  ∀ A, 0 < A → LargerBallCanonicalAt F δ α ε C1 C2 A
+
+def LargerBallCanonicalLargeSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
+  ∀ A, 1 < A → LargerBallCanonicalAt F δ α ε C1 C2 A
+
+def LargerBallCanonicalLateAt {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ε C1 C2 A : ℝ) : Prop :=
+  ∃ K₁ T : ℝ, 0 < K₁ ∧ 0 < T ∧
+    ∀ n, let H := (F.tower.history n).toHistory;
+    ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
+      T ≤ (t : ℝ) →
+      2 * r ^ 2 < (t : ℝ) →
+      hasSmallParabolicCurvature H t p r →
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t) t) p r →
+      ∀ y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (A * r),
+        K₁ * (r ^ 2)⁻¹ ≤ metricScalarAt (H.stageMetric (H.activeStage t) t) y →
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
+          W.capTubeHasNeckChart ε
+
+def largerBallCanonicalLateSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ε C1 C2 : ℝ) : Prop :=
+  ∀ A, 0 < A → LargerBallCanonicalLateAt F ε C1 C2 A
+
+def LargerBallCanonicalLateLargeSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ε C1 C2 : ℝ) : Prop :=
+  ∀ A, 1 < A → LargerBallCanonicalLateAt F ε C1 C2 A
+
+
+def largerBallCanonicalAndScalarSupply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (ε C1 C2 : ℝ) : Prop :=
+  largerBallCanonicalLateSupply F ε C1 C2 ∧ LargerBallScalarLargeSupply F δ α
+
+theorem largerBallCanonicalAt_of_le_one {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (ε C1 C2 : ℝ) {A : ℝ}
+    (hA1 : A ≤ 1) : LargerBallCanonicalAt F δ α ε C1 C2 A := by
+  refine ⟨4, by norm_num, ?_⟩
+  intro n H t p r _ _ hsmall _ y hy hK
+  exfalso
+  have hr : 0 < r := hsmall.1
+  have hAr : A * r ≤ r := by nlinarith
+  have hy' := riemannianBallOf_mono _ p hAr hy
+  have habs := hasSmallParabolicCurvature_scalar_abs_le hsmall hy'
+  have hinv : 0 < (r ^ 2)⁻¹ := inv_pos.mpr (pow_pos hr 2)
+  have hle := (le_abs_self _).trans habs
+  linarith
+
+theorem largerBallCanonical_of_large {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {ε C1 C2 : ℝ}
+    (hb : LargerBallCanonicalLargeSupply F δ α ε C1 C2) :
+    LargerBallCanonicalSupply F δ α ε C1 C2 := by
+  intro A _
+  rcases le_or_gt A 1 with hA1 | hA1
+  · exact largerBallCanonicalAt_of_le_one F δ α ε C1 C2 hA1
+  · exact hb A hA1
+
+theorem largerBallCanonicalLateAt_of_le_one {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (ε C1 C2 : ℝ) {A : ℝ}
+    (hA1 : A ≤ 1) : LargerBallCanonicalLateAt F ε C1 C2 A := by
+  refine ⟨4, 1, by norm_num, one_pos, ?_⟩
+  intro n H t p r _ _ hsmall _ y hy hK
+  exfalso
+  have hr : 0 < r := hsmall.1
+  have hAr : A * r ≤ r := by nlinarith
+  have hy' := riemannianBallOf_mono _ p hAr hy
+  have habs := hasSmallParabolicCurvature_scalar_abs_le hsmall hy'
+  have hinv : 0 < (r ^ 2)⁻¹ := inv_pos.mpr (pow_pos hr 2)
+  have hle := (le_abs_self _).trans habs
+  linarith
+
+theorem largerBallCanonicalLate_of_large {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ}
+    (hb : LargerBallCanonicalLateLargeSupply F ε C1 C2) :
+    largerBallCanonicalLateSupply F ε C1 C2 := by
+  intro A _
+  rcases le_or_gt A 1 with hA1 | hA1
+  · exact largerBallCanonicalLateAt_of_le_one F ε C1 C2 hA1
+  · exact hb A hA1
+
+theorem p6Supply_of_large {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {ε C1 C2 : ℝ}
+    (hb : LargerBallCanonicalLateLargeSupply F ε C1 C2)
+    (hc : LargerBallScalarLargeSupply F δ α) : largerBallCanonicalAndScalarSupply F δ α ε C1 C2 :=
+  ⟨largerBallCanonicalLate_of_large hb, hc⟩
+
+theorem accuracy_on_late_half {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
+    (hacc : LargerBallAccuracySupply δ α) {A t : ℝ} (hA : 0 < A) (ht : A ≤ t) :
+    ∀ s ∈ Icc (t / 2) t, δ s < α A s := by
+  exact DifferentialGeometry.Analysis.accuracy_lt_of_diagonal_smallness
+    hacc.2.1 hacc.2.2.1 hacc.2.2.2 hA ht
+
+theorem largerBallAccuracySupply_of_profile {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+    LargerBallAccuracySupply δ Hp.largerBallAccuracy :=
+  ⟨Hp.largerBallAccuracy_pos, Hp.largerBallAccuracy_antitone_time,
+    Hp.largerBallAccuracy_antitone_radius, Hp.diagonal_smallness⟩
+
+theorem largerBallCanonicalLateAt_of_envelope {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {ε C1 C2 A : ℝ}
+    (hacc : LargerBallAccuracySupply δ α) (hA : 0 < A)
+    (hb : LargerBallCanonicalAt F δ α ε C1 C2 A) :
+    LargerBallCanonicalLateAt F ε C1 C2 A := by
+  obtain ⟨K₁, hK₁, hK⟩ := hb
+  refine ⟨K₁, A, hK₁, hA, ?_⟩
+  intro n H t p r hT hr hsmall hvol y hy hR
+  exact hK n t p r hr (accuracy_on_late_half hacc hA hT) hsmall hvol y hy hR
+
+theorem largerBallScalarControl_of_supply {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {ε C1 C2 : ℝ}
+    (h : largerBallCanonicalAndScalarSupply F δ α ε C1 C2) : ∀ A, 0 < A → LargerBallScalarAt F δ α A :=
+  fun A _ => largerBallScalar_of_large h.2 A
+
+theorem largerBallScalarLarge_of_profile {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :
+    LargerBallScalarLargeSupply F δ Hp.largerBallAccuracy :=
+  fun A hA => Hp.larger_ball_scalar_control A (zero_lt_one.trans hA)
+
+end DifferentialGeometry.RicciFlow.LongTime

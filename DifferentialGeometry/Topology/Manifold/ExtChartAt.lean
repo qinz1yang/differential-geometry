@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+
+public section
 
 open Set
 open scoped Manifold Topology

@@ -1,26 +1,26 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.FiberOperators
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.FiberOperators
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open LieCorrectionZeroFiberOperators
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero
+open DifferentialGeometry.Analysis.Sobolev (deTurckLieCovariantDerivativeInsertionField)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,8 +44,8 @@ def lieCorrectionZeroVectorBundle (g₀ g₁ : SmoothRiemannianMetric I M) :
   toSection :=
     { toFun := fun x : M =>
         (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (lieCorrectionZeroVBFib (I := I) g₀ g₁ x))
-      contMDiff_toFun := lieCorrectionZeroVBFib_contMDiff (I := I) g₀ g₁ }
+          TensorRSSpace.ofCLM (lieCorrectionZeroVectorBundleTraceFib (I := I) g₀ g₁ x))
+      contMDiff_toFun := lieCorrectionZeroVectorBundleTraceFib_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 def lieCorrectionZeroMixedConnection (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
@@ -66,27 +66,21 @@ def lieCorrectionZeroRiemann (g₀ g₁ : SmoothRiemannianMetric I M) :
       contMDiff_toFun := lieCorrectionZeroRiemFib_contMDiff (I := I) g₀ g₁ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-omit [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M]
-  [I.Boundaryless]
-  [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem nEndo_base (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     lieCorrectionZeroNEndo (I := I) g₀ g₁ g₀ x =
       -deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x := by
   rw [lieCorrectionZeroNEndo, sub_self, zero_sub]
 
-omit [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M]
-  [I.Boundaryless]
-  [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem nEndo_diff (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M) :
     lieCorrectionZeroNEndo (I := I) g₀ g₁ g_bg x -
         lieCorrectionZeroNEndo (I := I) g₀ g₁ g₀ x =
-      PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ :
+      DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
+          ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g₀ :
             ∀ b : M, TangentSpace I b) x) -
-        PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg :
+        DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x
+          ((DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g_bg :
             ∀ b : M, TangentSpace I b) x) := by
   rw [nEndo_base (I := I) (M := M) g₀ g₁ x, lieCorrectionZeroNEndo]
   abel
@@ -96,7 +90,7 @@ omit [NeZero (Module.finrank ℝ E)]
 omit [SigmaCompactSpace M] in
 theorem insert_base (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g_bg +
-        deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀ =
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ =
       lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g_bg -
         lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g₀ := by
   apply SmoothCcTensor.ext
@@ -196,7 +190,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem tail_base_split (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg +
-        deTurckLieEndoTermField (I := I) (M := M) g₀ g₁ g₀ =
+        deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g₀ =
       (((lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g_bg -
             lieCorrectionZeroInsertion (I := I) (M := M) g₀ g₁ g₀) +
           lieCorrectionZeroVectorBundle (I := I) (M := M) g₀ g₁) +

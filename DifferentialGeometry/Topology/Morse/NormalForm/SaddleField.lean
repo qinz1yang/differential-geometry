@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
-import DifferentialGeometry.Topology.Morse.RegularLevel.DirectionalField
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+module
+
+public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+public import DifferentialGeometry.Topology.Morse.RegularLevel.DirectionalField
+
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff

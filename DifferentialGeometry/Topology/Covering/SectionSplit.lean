@@ -1,5 +1,9 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Connected.Clopen
+
+public section
 
 noncomputable section
 open Set Topology
@@ -7,7 +11,6 @@ open Set Topology
 namespace DifferentialGeometry.Topology.Covering
 
 variable {B C : Type*} [TopologicalSpace B] [TopologicalSpace C]
-
 
 theorem isOpenEmbedding_section {p : C → B} (hp : IsLocalHomeomorph p)
     (s : C(B, C)) (hs : Function.RightInverse s p) : IsOpenEmbedding s := by

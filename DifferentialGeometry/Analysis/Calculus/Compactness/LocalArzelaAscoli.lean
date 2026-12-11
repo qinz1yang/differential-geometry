@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -71,7 +75,7 @@ theorem exists_locallyLipschitz_subseq_limit_of_eventually_lipschitzOn_closedBal
     intro x
     obtain ⟨L, hL⟩ := hlocal (dist x p + 1) (by positivity)
     apply Metric.equicontinuousAt_iff.mpr
-    intro epsilon hepsilon
+    intro epsilon _
     refine ⟨min 1 (epsilon / ((L : ℝ) + 1)), lt_min one_pos (by positivity), ?_⟩
     intro y hy n
     have hy1 : dist y x < 1 := hy.trans_le (min_le_left _ _)
@@ -90,7 +94,7 @@ theorem exists_locallyLipschitz_subseq_limit_of_eventually_lipschitzOn_closedBal
         mul_lt_mul_of_pos_right (lt_add_one _) (by positivity)
       _ = epsilon := by field_simp
   obtain ⟨sigma, limit, hsigma, hconv⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.arzelaAscoli_subseq_tendstoUniformlyOnCompacts
+    DifferentialGeometry.Analysis.Calculus.Compactness.arzelaAscoli_subseq_tendstoUniformlyOnCompacts
       G hequi hbound
   have hpoint (x : X) : Tendsto (fun n => G (sigma n) x) atTop (𝓝 (limit x)) :=
     (hconv {x} isCompact_singleton).tendsto_at (mem_singleton x)

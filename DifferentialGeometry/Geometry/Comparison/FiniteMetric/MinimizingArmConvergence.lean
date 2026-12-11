@@ -1,16 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.InteriorMinimizerUniqueness
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricMovingTime
+module
 
-/-!
-# Initial directions of actual smooth minimizing arms
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.InteriorMinimizerUniqueness
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricMovingTime
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackChartGeodesic
 
-Uniform quadratic-form bounds give a compact vector subsequence. Actual distance and
-moving-time finite geodesic convergence identify its endpoint, and interior uniqueness on
-the longer minimizing ray identifies its initial direction without any angle-limit input.
--/
+public section
 
 set_option autoImplicit false
 
@@ -19,12 +15,11 @@ noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Geodesic.Convergence
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [groupE : NormedAddCommGroup E] [innerE : InnerProductSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E] [rankE : NeZero (Module.finrank ℝ E)]
@@ -34,8 +29,8 @@ variable {E : Type*} [groupE : NormedAddCommGroup E] [innerE : InnerProductSpace
   [sigmaM : SigmaCompactSpace M] [bundleM : RiemannianBundle (fun x : M => TangentSpace I x)]
   [riemannianM : IsRiemannianManifold I M] [completeM : CompleteSpace M] {r : ℕ∞}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 omit rankE sigmaM in
 theorem exists_subsequence_minimizingArmDirections_tendsto
@@ -60,8 +55,8 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
           (g.expMap (⟨o, s • u⟩ : TangentBundle I M))).toReal • vSeq k⟩ :
             TangentBundle I M) = g.expMap (⟨o, s • u⟩ : TangentBundle I M)) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ Tendsto (fun k => vSeq (ψ k)) atTop (𝓝 u) := by
-  have hr1 : 1 ≤ r := (by norm_num : (1 : ℕ∞) ≤ 3).trans hr
-  have hr2 : 2 ≤ r := (by norm_num : (2 : ℕ∞) ≤ 3).trans hr
+  have hr1 : 1 ≤ r := (by first | decide : (1 : ℕ∞) ≤ 3).trans hr
+  have hr2 : 2 ≤ r := (by first | decide : (2 : ℕ∞) ≤ 3).trans hr
   have hbound (k : ℕ) : g.inner o (vSeq k) (vSeq k) ≤ 4 := by
     have he := one_div_nat_add_two_mem (σ k)
     have hl := (hbil (σ k) o (vSeq k)).1
@@ -69,14 +64,18 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
     have hsquare : (1 / 4 : ℝ) ≤ (1 - 1 / ((σ k : ℝ) + 2)) ^ 2 := by
       nlinarith [he.1, he.2]
     by_cases hn : 0 ≤ g.inner o (vSeq k) (vSeq k)
-    · nlinarith [mul_le_mul_of_nonneg_right hsquare hn]
-    · linarith
+    · first
+      | have hquarter : (1 / 4 : ℝ) * g.inner o (vSeq k) (vSeq k) ≤ 1 :=
+          (mul_le_mul_of_nonneg_right hsquare hn).trans hl
+        linarith only [hquarter]
+    · first
+      | linarith only [hn]
   obtain ⟨v, ψ, hψ, htangent⟩ :=
-    exists_subseq_tendsto_tangentBundle_of_inner_le
+    exists_subseq_tendsto_tangentBundle_of_inner_le (N := M)
       hr1 g tendsto_const_nhds vSeq hbound
   have hvector : Tendsto (fun k => vSeq (ψ k)) atTop (𝓝 v) := by
     have hread :=
-      (tendsto_mfderiv_extChartAt_of_tendsto
+      (tendsto_mfderiv_extChartAt_of_tendsto (N := M)
         htangent).2
     rw [mfderiv_extChartAt_self] at hread
     exact hread
@@ -104,11 +103,11 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
       simpa using hle
   let q := g.expMap (⟨o, s • u⟩ : TangentBundle I M)
   have hdistance : dist o q = s :=
-    (g.dist_expMap_smul_eq_of_dist_eq hr1 hnorm hu hmin).1 s ⟨hs.le, hsa.le⟩
+    (g.dist_expMap_smul_eq_of_dist_eq (M := M) hr1 hnorm hu hmin).1 s ⟨hs.le, hsa.le⟩
   let time : ℕ → ℝ := fun k =>
     (riemannianEDistOf (I := I) (gSeq (σ (ψ k))) o q).toReal
   have htime : Tendsto time atTop (𝓝 s) := by
-    have ht := (tendsto_toReal_riemannianEDistOf_of_bilipschitz g hnorm gSeq hbil o q).comp
+    have ht := (tendsto_toReal_riemannianEDistOf_of_bilipschitz (M := M) g hnorm gSeq hbil o q).comp
       hindex.tendsto_atTop
     change Tendsto time atTop (𝓝 (dist o q)) at ht
     rwa [hdistance] at ht
@@ -120,23 +119,24 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
   have hdomain (k : ℕ) : (h k).geodesicFlowDomain = univ := by
     let gs := gSeq (σ (ψ k))
     have he := one_div_nat_add_two_mem (σ (ψ k))
-    have hfin := riemannianEDistOf_ne_top_of_le g hnorm gs
-      (by linarith [he.1] : 0 < 1 + 1 / ((σ (ψ k) : ℝ) + 2))
+    have hfin := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.riemannianEDistOf_ne_top_of_le (M := M) g hnorm gs
+      (by first | linarith only [he.1] : 0 < 1 + 1 / ((σ (ψ k) : ℝ) + 2))
       (fun x w => (hbil (σ (ψ k)) x w).2)
-    have hcomplete := completeSpace_inducedEMetricSpace_of_le g hnorm gs
-      (by linarith [he.2] : 0 < 1 - 1 / ((σ (ψ k) : ℝ) + 2))
+    have hcomplete := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.completeSpace_inducedEMetricSpace_of_le (M := M) g hnorm gs
+      (by first | linarith only [he.2] : 0 < 1 - 1 / ((σ (ψ k) : ℝ) + 2))
       (fun x w => (hbil (σ (ψ k)) x w).1)
     let approxMetric : MetricSpace M := @EMetricSpace.toMetricSpace M (inducedEMetricSpace gs)
       hfin
     let approxComplete : CompleteSpace M := hcomplete
     change gs.geodesicFlowDomain = univ
-    exact geodesicFlowDomain_eq_univ_of_riemannianEDistOf gs (fun x y => edist_dist x y)
-  have hdomainInf : g.geodesicFlowDomain = univ := g.geodesicFlowDomain_eq_univ hr2 hnorm
+    exact Geodesic.Naturality.geodesicFlowDomain_eq_univ_of_riemannianEDistOf (M := M) gs (fun x y => edist_dist x y)
+  have hdomainInf : g.geodesicFlowDomain = univ :=
+    g.geodesicFlowDomain_eq_univ (M := M) hr2 hnorm
   have hflow :=
-    finite_geodesicFlow_tendsto_at_moving_time
-      hr1 h g (fun x L hL hLt => ((hconv x L hL hLt).mono_order (by norm_num)).comp_subseq
+    finite_geodesicFlow_tendsto_at_moving_time (M := M)
+      hr1 h g (fun x L hL hLt => ((hconv x L hL hLt).mono_order (by first | decide)).comp_subseq
         hindex) (fun k => (⟨o, vSeq (ψ k)⟩ : TangentBundle I M)) ⟨o, v⟩
-      (show s ∈ Ioo 0 (s + 1) from ⟨hs, by linarith⟩)
+      (show s ∈ Ioo 0 (s + 1) from ⟨hs, by first | linarith only [hs]⟩)
       (fun k t ht => by rw [hdomain k]; exact mem_univ _)
       (fun t ht => by rw [hdomainInf]; exact mem_univ _)
       (by simpa only [ContMDiffRiemannianMetric.geodesicFlow_zero _ hr1] using htangent)
@@ -145,7 +145,7 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
     (g.geodesicFlow (⟨o, v⟩ : TangentBundle I M) s) |>.comp hflow
   have hreachProj (k : ℕ) :
       ((h k).geodesicFlow (⟨o, vSeq (ψ k)⟩ : TangentBundle I M) (time k)).proj = q := by
-    rw [← (h k).expMap_smul_eq_proj_geodesicFlow hr1 o (vSeq (ψ k)) (time k)
+    rw [← (h k).expMap_smul_eq_proj_geodesicFlow (M := M) hr1 o (vSeq (ψ k)) (time k)
       (by rw [hdomain k]; exact mem_univ _)]
     exact hreach (ψ k)
   have heq : g.expMap (⟨o, s • v⟩ : TangentBundle I M) = q := by
@@ -153,9 +153,9 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
       (show Tendsto (fun k =>
         ((h k).geodesicFlow (⟨o, vSeq (ψ k)⟩ : TangentBundle I M) (time k)).proj) atTop
         (𝓝 q) from by simpa only [hreachProj] using tendsto_const_nhds)
-    exact (g.expMap_smul_eq_proj_geodesicFlow hr1 o v s
+    exact (g.expMap_smul_eq_proj_geodesicFlow (M := M) hr1 o v s
       (by rw [hdomainInf]; exact mem_univ _)).trans hq
-  have hveq := g.eq_of_expMap_eq_on_interior_minimizing_ray hr2 hnorm hs hsa hu hvunit hmin heq
+  have hveq := g.eq_of_expMap_eq_on_interior_minimizing_ray (M := M) hr2 hnorm hs hsa hu hvunit hmin heq
   exact ⟨ψ, hψ, hveq ▸ hvector⟩
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

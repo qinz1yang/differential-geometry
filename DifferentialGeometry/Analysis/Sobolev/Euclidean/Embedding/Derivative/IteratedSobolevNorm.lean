@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+
+public section
+
+section
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal ContDiff

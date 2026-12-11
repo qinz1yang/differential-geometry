@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
+
+public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Tensor.Coordinates
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

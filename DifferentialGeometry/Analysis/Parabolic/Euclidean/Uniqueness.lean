@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Dual
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicReaction
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.VectorNorm
+module
+
+public import Mathlib.Analysis.Normed.Module.Dual
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
+public import DifferentialGeometry.Analysis.Calculus.VectorNorm
+
+public section
 
 open Set Filter
 open scoped Topology InnerProductSpace ContDiff
@@ -9,6 +13,65 @@ open scoped Topology InnerProductSpace ContDiff
 namespace DifferentialGeometry.Analysis.Parabolic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+theorem periodic_le_exp_of_maximum_deriv_le_mul
+    {w : ℝ → ℝ → ℝ} {M C s v : ℝ} (hsv : s < v)
+    (hper : ∀ x t, w (x + 1) t = w x t)
+    (hcont : ContinuousOn (fun p : ℝ × ℝ => w p.1 p.2) (Icc 0 1 ×ˢ Icc s v))
+    (hinit : ∀ x, w x s ≤ M)
+    (htdiff : ∀ x t, t ∈ Ioo s v → DifferentiableAt ℝ (fun τ => w x τ) t)
+    (hmax : ∀ x t, t ∈ Ioo s v → IsLocalMax (fun y => w y t) x →
+      deriv (fun τ => w x τ) t ≤ C * w x t) :
+    ∀ x t, t ∈ Icc s v → w x t ≤ M * Real.exp (C * (t - s)) := by
+  let z : ℝ → ℝ → ℝ := fun x t => Real.exp (-C * (t - s)) * w x t
+  have hdE (t : ℝ) : HasDerivAt (fun τ => Real.exp (-C * (τ - s)))
+      (Real.exp (-C * (t - s)) * (-C)) t := by
+    simpa using (((hasDerivAt_id t).sub_const s).const_mul (-C)).exp
+  have hz : ∀ x t, t ∈ Icc s v → z x t ≤ M := by
+    apply periodic_le_of_nonpositive_maximum_derivative hsv
+    · intro x t
+      dsimp only [z]
+      rw [hper]
+    · exact (Continuous.continuousOn (by fun_prop)).mul hcont
+    · intro x
+      simpa [z] using hinit x
+    · intro x t ht
+      exact (hdE t).differentiableAt.mul (htdiff x t ht)
+    · intro x t ht hzmax
+      have hwmax : IsLocalMax (fun y => w y t) x := by
+        filter_upwards [hzmax] with y hy
+        exact (mul_le_mul_iff_right₀ (Real.exp_pos (-C * (t - s)))).mp (by
+          simpa only [z, mul_comm] using hy)
+      have hd := (hdE t).mul (htdiff x t ht).hasDerivAt
+      change deriv ((fun τ => Real.exp (-C * (τ - s))) * (fun τ => w x τ)) t ≤ 0
+      rw [hd.deriv]
+      have h := mul_le_mul_of_nonneg_left (hmax x t ht hwmax)
+        (Real.exp_pos (-C * (t - s))).le
+      nlinarith
+  intro x t ht
+  have h := mul_le_mul_of_nonneg_left (hz x t ht) (Real.exp_pos (C * (t - s))).le
+  have hE : Real.exp (C * (t - s)) * Real.exp (-C * (t - s)) = 1 := by
+    rw [← Real.exp_add]
+    ring_nf
+    exact Real.exp_zero
+  dsimp only [z] at h
+  rw [← mul_assoc, hE, one_mul] at h
+  simpa only [mul_comm] using h
+
+theorem periodic_eq_zero_of_nonnegative_of_maximum_deriv_le_mul
+    {w : ℝ → ℝ → ℝ} {C s v : ℝ} (hsv : s < v)
+    (hper : ∀ x t, w (x + 1) t = w x t)
+    (hcont : ContinuousOn (fun p : ℝ × ℝ => w p.1 p.2) (Icc 0 1 ×ˢ Icc s v))
+    (hinit : ∀ x, w x s = 0)
+    (hnonneg : ∀ x t, t ∈ Icc s v → 0 ≤ w x t)
+    (htdiff : ∀ x t, t ∈ Ioo s v → DifferentiableAt ℝ (fun τ => w x τ) t)
+    (hmax : ∀ x t, t ∈ Ioo s v → IsLocalMax (fun y => w y t) x →
+      deriv (fun τ => w x τ) t ≤ C * w x t) :
+    ∀ x t, t ∈ Icc s v → w x t = 0 := by
+  have h := periodic_le_exp_of_maximum_deriv_le_mul (M := 0) hsv hper hcont
+    (fun x => (hinit x).le) htdiff hmax
+  intro x t ht
+  exact le_antisymm (by simpa using h x t ht) (hnonneg x t ht)
 
 theorem norm_sq_parabolic_le_of_residual_bound
     {u : ℝ → ℝ → E} {x t a δ L : ℝ}
@@ -20,7 +83,7 @@ theorem norm_sq_parabolic_le_of_residual_bound
       L * (‖u x t‖ + ‖deriv (fun y => u y t) x‖)) :
     deriv (fun s => ‖u x s‖ ^ 2) t - a * deriv (deriv (fun y => ‖u y t‖ ^ 2)) x ≤
       (2 * L + L ^ 2 / δ) * ‖u x t‖ ^ 2 := by
-  rw [norm_sq_parabolic_eq hx hxx ht]
+  rw [DifferentialGeometry.Analysis.Calculus.deriv_norm_sq_sub_second_deriv_eq hx hxx ht]
   have hi := real_inner_le_norm (u x t)
     (deriv (fun s => u x s) t - a • deriv (deriv (fun y => u y t)) x)
   have hri := mul_le_mul_of_nonneg_left hres (norm_nonneg (u x t))
@@ -32,7 +95,6 @@ theorem norm_sq_parabolic_le_of_residual_bound
     nlinarith
   have ha' := mul_le_mul_of_nonneg_right ha (sq_nonneg ‖deriv (fun y => u y t) x‖)
   nlinarith [sq_nonneg ‖deriv (fun y => u y t) x‖]
-
 
 theorem periodic_eq_zero_of_parabolic_residual_bound
     {u : ℝ → ℝ → E} {a : ℝ → ℝ → ℝ} {δ L s v : ℝ}
@@ -150,7 +212,8 @@ private theorem periodic_eq_zero_of_homogeneous_parabolic_equation_inner
         linarith
       have hres : deriv (w x) t - a x t • deriv (deriv (fun y => w y t)) x = 0 := by
         rw [(hwtime x t ht').deriv, hw t ⟨ht'.1.le, ht'.2.le⟩, sub_self]
-      have heq := norm_sq_parabolic_eq hxe hxx (hwtime x t ht').differentiableAt (a := a x t)
+      have heq := DifferentialGeometry.Analysis.Calculus.deriv_norm_sq_sub_second_deriv_eq hxe hxx
+        (hwtime x t ht').differentiableAt (a := a x t)
       simp only [hres, inner_zero_right, mul_zero, zero_sub] at heq
       have hmul := mul_nonpos_of_nonneg_of_nonpos (ha x t ht') hsecond
       have hgrad : 0 ≤ 2 * a x t * ‖deriv (fun y => w y t) x‖ ^ 2 :=
@@ -251,6 +314,5 @@ theorem affine_periodic_eq_id_of_homogeneous_parabolic_equation
       (fun x => by simpa only [smul_eq_mul, mul_one, add_zero] using hinit x) hx ht ha
 
 end Normed
-
 
 end DifferentialGeometry.Analysis.Parabolic

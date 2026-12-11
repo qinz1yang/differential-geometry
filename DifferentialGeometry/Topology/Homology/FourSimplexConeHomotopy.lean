@@ -1,11 +1,12 @@
-import DifferentialGeometry.Topology.Homology.ConeTriangleNaturality
-import DifferentialGeometry.Topology.Simplex.SkeletonSupportFaceGluing
-import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
-import DifferentialGeometry.Topology.Simplex.OrderedSupportFace
-import DifferentialGeometry.Topology.Homology.ConeTriangleHomotopy
-import DifferentialGeometry.Topology.Simplex.SupportFace
-import DifferentialGeometry.Topology.Simplex.Reindex
-import Mathlib.Data.Finset.Sort
+module
+
+public import Mathlib.Data.Finset.Sort
+public import DifferentialGeometry.Topology.Homology.ConeTriangleNaturality
+public import DifferentialGeometry.Topology.Simplex.OrderedSupportFace
+public import DifferentialGeometry.Topology.Simplex.SkeletonHomotopyExtension
+public import DifferentialGeometry.Topology.Simplex.SkeletonSupportFaceGluing
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology
@@ -66,7 +67,6 @@ private theorem supportTriangleConeHomotopy_one (tau : integralSingularSimplex 4
     supportTriangleConeHomotopy x tau s hs (1,p) = x :=
   integralSingularConeTriangleHomotopy_one x (supportTriangleSimplex tau s hs) _
 
-
 private theorem supportFace_homotopy_overlap
     (tau : integralSingularSimplex 4 X)
     (s r : {s : Finset (Fin 5) // s.card = 3})
@@ -116,7 +116,6 @@ private theorem supportFace_homotopy_overlap
     _ = coordinateMap (r.val.orderEmbOfFin r.property) (er.symm ⟨p,hr⟩) := by
       rw [← orderedSupportFaceHomeomorph_apply_val]
       exact (congrArg Subtype.val (er.apply_symm_apply ⟨p,hr⟩)).symm
-
 
 theorem exists_fourSimplex_cone_triangle_homotopy
     (tau : integralSingularSimplex 4 X) :

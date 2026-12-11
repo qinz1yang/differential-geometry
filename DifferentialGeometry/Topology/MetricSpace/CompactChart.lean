@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.MetricSpace.LipschitzHomeomorph
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.SelfAdjointConjugate
-import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
+public import DifferentialGeometry.Geometry.Metric.SelfAdjointConjugate
+
+public section
 
 noncomputable section
 
 open Bundle
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -62,9 +66,9 @@ theorem map_selfAdjoint_conjugate
   have ha := (S₂.contMDiff_section_iff A).mp A.contMDiff
   have hb := (S₁.contMDiff_section_iff B).mp B.contMDiff
   have hφx := (hφ x).mdifferentiableAt (by simp)
-  have hl := homBundleCovariantDerivativeGen_comp D D C
+  have hl := DifferentialGeometry.Geometry.Connection.HomBundle.homBundleCovariantDerivativeGen_comp D D C
     ((hb x).mdifferentiableAt (by simp)) hφx X
-  have hr := homBundleCovariantDerivativeGen_comp D C C
+  have hr := DifferentialGeometry.Geometry.Connection.HomBundle.homBundleCovariantDerivativeGen_comp D C C
     hφx ((ha x).mdifferentiableAt (by simp)) X
   have heq : (fun y => (φ y).toContinuousLinearEquiv.toContinuousLinearMap.comp (b y)) =
       (fun y => (a y).comp (φ y).toContinuousLinearEquiv.toContinuousLinearMap) := by

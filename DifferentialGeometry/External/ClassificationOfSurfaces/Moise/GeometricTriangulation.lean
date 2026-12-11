@@ -3,9 +3,13 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 /-!
 # Geometric triangulations

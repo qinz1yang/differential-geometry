@@ -1,12 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.StrictCutoffPushforwardBound
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualMemW1p
+
+@[expose] public section
 
 
 noncomputable section
@@ -15,25 +15,18 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace SmoothFChartResidualBilinearBound
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidual
-open DifferentialGeometry.Analysis.Laplacian.GradInnerCLMChartFormula
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -61,7 +54,7 @@ private lemma euclSupport_isCompact {α : M} {u : M → ℝ}
     refine (continuousOn_extChartAt (I := I) α).mono ?_
     intro x hx
     have hsrc : x ∈ (chartAt H α).source := hu_support hx
-    rw [← extChartAt_source_eq_chartAt_source (I := I) (M := M)] at hsrc
+    rw [← DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I) (M := M)] at hsrc
     exact hsrc
   exact h_tsupp_compact.image_of_continuousOn h_cont_on
 
@@ -69,12 +62,12 @@ omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Bo
     [SigmaCompactSpace M] in
 private lemma euclSupport_subset_chartTargetEuclid {α : M} {u : M → ℝ}
     (hu_support : tsupport u ⊆ (chartAt H α).source) :
-    euclSupport (I := I) (M := M) α u ⊆ chartTargetEuclid (I := I) (M := M) α := by
+    euclSupport (I := I) (M := M) α u ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
   intro y hy
   rcases hy with ⟨z, ⟨x, hx_support, hxz⟩, hzy⟩
   have hxsrc : x ∈ (chartAt H α).source := hu_support hx_support
   have hx_ext : x ∈ (extChartAt I α).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I) (M := M)]; exact hxsrc
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I) (M := M)]; exact hxsrc
   have hz_target : z ∈ (extChartAt I α).target := by
     rw [← hxz]; exact (extChartAt I α).map_source hx_ext
   exact ⟨z, hz_target, hzy⟩
@@ -83,41 +76,27 @@ omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Bo
     [SigmaCompactSpace M] in
 private lemma chartPushedRaw_eq_zero_off_euclSupport {α : M} {u : M → ℝ}
     {y : EuclN} (hy : y ∉ euclSupport (I := I) (M := M) α u) :
-    chartPushedRaw (I := I) (M := M) α u y = 0 := by
+    Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u y = 0 := by
   classical
-  by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_eq_zero_off_image_tsupport
+  by_cases hy_target : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
+  · exact DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_eq_zero_off_image_tsupport
       (I := I) (M := M) (u := u) α hy_target hy
-  · exact chartPushedRaw_apply_of_notMem (I := I) (M := M) α u hy_target
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartPushedRaw_smooth_hasCompactSupport_local
-    {α : M} {u : M → ℝ} (hu_support : tsupport u ⊆ (chartAt H α).source) :
-    HasCompactSupport (chartPushedRaw (I := I) (M := M) α u) := by
-  classical
-  apply HasCompactSupport.of_support_subset_isCompact
-    (euclSupport_isCompact (I := I) (M := M) (α := α) (u := u) hu_support)
-  intro y hy_support
-  by_contra hy_off
-  exact hy_support
-    (chartPushedRaw_eq_zero_off_euclSupport (I := I) (M := M)
-      (α := α) (u := u) hy_off)
+  · exact Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α u hy_target
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 lemma tsupport_chartPushedRaw_subset_chartTargetEuclid
     {α : M} {u : M → ℝ} (hu_support : tsupport u ⊆ (chartAt H α).source) :
-    tsupport (chartPushedRaw (I := I) (M := M) α u) ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
-  have h_support_sub : Function.support (chartPushedRaw (I := I) (M := M) α u) ⊆
+    tsupport (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u) ⊆
+      Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := by
+  have h_support_sub : Function.support (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u) ⊆
       euclSupport (I := I) (M := M) α u := by
     intro y hy
     by_contra hy_off
     exact hy
       (chartPushedRaw_eq_zero_off_euclSupport (I := I) (M := M)
         (α := α) (u := u) hy_off)
-  have h_cl : tsupport (chartPushedRaw (I := I) (M := M) α u) ⊆
+  have h_cl : tsupport (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u) ⊆
       euclSupport (I := I) (M := M) α u :=
     closure_minimal h_support_sub
       (euclSupport_isCompact (I := I) (M := M) (α := α) (u := u)
@@ -131,11 +110,11 @@ lemma chartPushedRaw_contDiff
     {α : M} {u : M → ℝ}
     (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (hu_support : tsupport u ⊆ (chartAt H α).source) :
-    ContDiff ℝ ∞ (chartPushedRaw (I := I) (M := M) α u) := by
+    ContDiff ℝ ∞ (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set K : Set EuclN := euclSupport (I := I) (M := M) α u with hK_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΩ_open : IsOpen Ω := Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hK_compact : IsCompact K :=
     euclSupport_isCompact (I := I) (M := M) (α := α) (u := u) hu_support
   have hKc_open : IsOpen (Kᶜ : Set EuclN) := hK_compact.isClosed.isOpen_compl
@@ -146,21 +125,21 @@ lemma chartPushedRaw_contDiff
   intro y
   by_cases hy_Ω : y ∈ Ω
   · have hΩ_nhds : Ω ∈ 𝓝 y := hΩ_open.mem_nhds hy_Ω
-    have h_eq_on_Ω : ∀ z ∈ Ω, chartPushedRaw (I := I) (M := M) α u z =
+    have h_eq_on_Ω : ∀ z ∈ Ω, Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u z =
         u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := fun z hz =>
-      chartPushedRaw_apply_of_mem (I := I) (M := M) α u hz
+      Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α u hz
     have h_smooth_form : ContDiffOn ℝ ∞
         (fun z : EuclN => u ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) Ω := by
-      have hscalar : ContDiffOn ℝ ∞ (scalarOnE (I := I) α u)
+      have hscalar : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u)
           (extChartAt I α).target :=
-        DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
+        DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn
           (I := I) α hu_smooth
       have htoEuc_smooth : ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
         ContinuousLinearEquiv.contDiff _
       have hmaps : Set.MapsTo ((toEuclidean (E := E)).symm) Ω
           (extChartAt I α).target := by
         intro z hz
-        rw [hΩ_def, chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hz
+        rw [hΩ_def, Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hz
         exact hz
       exact hscalar.comp htoEuc_smooth.contDiffOn hmaps
     have h_smooth_at : ContDiffAt ℝ ∞
@@ -181,35 +160,34 @@ private lemma partialDerivOnEuclid_eq_fderiv_chartPushedRaw_apply_single
     {α : M} (i : Fin (Module.finrank ℝ E))
     {u : M → ℝ}
     (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    (_hu_support : tsupport u ⊆ (chartAt H α).source)
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     partialDerivOnEuclid (I := I) (M := M) α i u y =
-      fderiv ℝ (chartPushedRaw (I := I) (M := M) α u) y
+      fderiv ℝ (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u) y
         (EuclideanSpace.single i (1 : ℝ)) := by
   classical
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hΩ_nhds : chartTargetEuclid (I := I) (M := M) α ∈ 𝓝 y :=
+  have hΩ_open : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΩ_nhds : Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α ∈ 𝓝 y :=
     hΩ_open.mem_nhds hy
   have hsymm_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy; exact hy
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy; exact hy
   have h_target_open : IsOpen (extChartAt I α).target :=
     isOpen_extChartAt_target (I := I) α
   have h_target_nhds : (extChartAt I α).target ∈ 𝓝
       ((toEuclidean (E := E)).symm y) :=
     h_target_open.mem_nhds hsymm_target
-  have h_eqf : (chartPushedRaw (I := I) (M := M) α u) =ᶠ[𝓝 y]
-      (fun z : EuclN => scalarOnE (I := I) α u ((toEuclidean (E := E)).symm z)) := by
+  have h_eqf : (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u) =ᶠ[𝓝 y]
+      (fun z : EuclN => DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u ((toEuclidean (E := E)).symm z)) := by
     filter_upwards [hΩ_nhds] with z hz
-    rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α u hz]
+    rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α u hz]
     rfl
-  have h_scalar_contDiffOn : ContDiffOn ℝ ∞ (scalarOnE (I := I) α u)
+  have h_scalar_contDiffOn : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u)
       (extChartAt I α).target :=
-    DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_contDiffOn
       (I := I) α hu_smooth
-  have h_scalar_diffAt : DifferentiableAt ℝ (scalarOnE (I := I) α u)
+  have h_scalar_diffAt : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u)
       ((toEuclidean (E := E)).symm y) := by
-    have h_at : ContDiffAt ℝ ∞ (scalarOnE (I := I) α u)
+    have h_at : ContDiffAt ℝ ∞ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u)
         ((toEuclidean (E := E)).symm y) :=
       (h_scalar_contDiffOn.contDiffWithinAt hsymm_target).contDiffAt h_target_nhds
     exact h_at.differentiableAt (by simp)
@@ -217,9 +195,9 @@ private lemma partialDerivOnEuclid_eq_fderiv_chartPushedRaw_apply_single
       (fun z : EuclN => (toEuclidean (E := E)).symm z) y :=
     ((toEuclidean (E := E)).symm).differentiable.differentiableAt
   have h_comp_fderiv :
-      fderiv ℝ (fun z : EuclN => scalarOnE (I := I) α u
+      fderiv ℝ (fun z : EuclN => DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u
           ((toEuclidean (E := E)).symm z)) y =
-        (fderiv ℝ (scalarOnE (I := I) α u)
+        (fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u)
           ((toEuclidean (E := E)).symm y)).comp
           (fderiv ℝ (fun z : EuclN => (toEuclidean (E := E)).symm z) y) :=
     fderiv_comp y h_scalar_diffAt h_TE_symm_diffAt
@@ -228,18 +206,18 @@ private lemma partialDerivOnEuclid_eq_fderiv_chartPushedRaw_apply_single
         ((toEuclidean (E := E)).symm : EuclN →L[ℝ] E) :=
     ((toEuclidean (E := E)).symm).fderiv
   have h_fderiv_chartPushedRaw :
-      fderiv ℝ (chartPushedRaw (I := I) (M := M) α u) y =
-        (fderiv ℝ (scalarOnE (I := I) α u)
+      fderiv ℝ (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u) y =
+        (fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u)
           ((toEuclidean (E := E)).symm y)).comp
           ((toEuclidean (E := E)).symm : EuclN →L[ℝ] E) := by
     rw [h_eqf.fderiv_eq, h_comp_fderiv, h_TE_symm_fderiv]
   rw [h_fderiv_chartPushedRaw]
   have h_basis : (toEuclidean (E := E)).symm (EuclideanSpace.single i (1 : ℝ))
-      = DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
-  change DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α u)
+      = DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i := by
+    rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]
+  change DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u)
       ((toEuclidean (E := E)).symm y) =
-    (fderiv ℝ (scalarOnE (I := I) α u)
+    (fderiv ℝ (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α u)
         ((toEuclidean (E := E)).symm y))
       ((toEuclidean (E := E)).symm (EuclideanSpace.single i (1 : ℝ)))
   rw [h_basis]
@@ -252,23 +230,23 @@ lemma partialDerivOnEuclid_ae_eq_chosenWeakPartial
     (hu_support : tsupport u ⊆ (chartAt H α).source)
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) :
     partialDerivOnEuclid (I := I) (M := M) α i u
-      =ᵐ[volume.restrict (chartTargetEuclid (I := I) (M := M) α)]
+      =ᵐ[volume.restrict (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)]
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) p i
-        (chartPushedRaw (I := I) (M := M) α u)
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  set Λ : EuclN → ℝ := chartPushedRaw (I := I) (M := M) α u with hΛ_def
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  set Λ : EuclN → ℝ := Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u with hΛ_def
   have hΛ_smooth : ContDiff ℝ ∞ Λ :=
     chartPushedRaw_contDiff (I := I) (M := M)
       (α := α) (u := u) hu_smooth hu_support
   have hΛ_smoothTop : ContDiff ℝ (⊤ : ℕ∞) Λ := hΛ_smooth
   have hΛ_compact : HasCompactSupport Λ :=
-    chartPushedRaw_smooth_hasCompactSupport_local (I := I) (M := M)
-      (α := α) (u := u) hu_support
+    DiffChart.ResidualRegularity.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source (I := I) (M := M)
+      (α := α) (f := u) hu_support
   have hΛ_tsupp_in_Ω : tsupport Λ ⊆ Ω :=
     tsupport_chartPushedRaw_subset_chartTargetEuclid (I := I) (M := M)
       (α := α) (u := u) hu_support
@@ -288,7 +266,7 @@ lemma partialDerivOnEuclid_ae_eq_chosenWeakPartial
         (fderiv ℝ Λ y) (EuclideanSpace.single i (1 : ℝ)) := fun y hy =>
     partialDerivOnEuclid_eq_fderiv_chartPushedRaw_apply_single
       (I := I) (M := M) (α := α) (i := i)
-      (u := u) hu_smooth hu_support hy
+      (u := u) hu_smooth hy
   have h_pointwise_ae : partialDerivOnEuclid (I := I) (M := M) α i u
       =ᵐ[volume.restrict Ω]
       (fun y => (fderiv ℝ Λ y) (EuclideanSpace.single i (1 : ℝ))) := by
@@ -308,18 +286,18 @@ theorem wkpNorm_partialDerivOnEuclid_le_wkpNorm_chartPushedRaw_succ
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
         (partialDerivOnEuclid (I := I) (M := M) α i u)
-        (chartTargetEuclid (I := I) (M := M) α)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
       ≤ ENNReal.ofReal C *
         DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) (k+1) p
-          (chartPushedRaw (I := I) (M := M) α u)
-          (chartTargetEuclid (I := I) (M := M) α) := by
+          (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u)
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   refine ⟨(1 : ℝ), by norm_num, ?_⟩
   intro u hu_smooth hu_support
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_ae := partialDerivOnEuclid_ae_eq_chosenWeakPartial (I := I) (M := M)
     (α := α) (i := i) (u := u) hu_smooth hu_support (p := p) hp_one
   rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_congr_ae
@@ -327,7 +305,7 @@ theorem wkpNorm_partialDerivOnEuclid_le_wkpNorm_chartPushedRaw_succ
   have h_bound :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_chosenWeakPartial_le_wkpNorm_succ
       (d := Module.finrank ℝ E) k (p := p) (Ω := Ω)
-      (chartPushedRaw (I := I) (M := M) α u) i
+      (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α u) i
   have h_one : ENNReal.ofReal (1 : ℝ) = (1 : ℝ≥0∞) := by
     simp
   rw [h_one, one_mul]
@@ -335,9 +313,9 @@ theorem wkpNorm_partialDerivOnEuclid_le_wkpNorm_chartPushedRaw_succ
 
 end ChartDirectionPartialBound
 
-end SmoothFChartResidualBilinearBound
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual
 
 end

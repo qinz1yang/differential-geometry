@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontierInstances
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereMayerVietorisAlignment
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
+
+public section
 
 noncomputable section
 
@@ -121,7 +124,6 @@ theorem homotopyThree_subsingleton_of_homologyThree_of_sphereNullhomotopic
     Subsingleton (HomotopyGroup (Fin 3) X x) :=
   subsingleton_homotopyGroup_of_subsingleton_homology_of_sphereNullhomotopic 2 x h
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology in
 theorem injective_hurewiczThree_of_freeSphereNullhomotopic [SimplyConnectedSpace X] (x : X)
     (h : ∀ f : C(Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1, X),
       freeSphereHomologyImage 2 cubeSphereFundamentalClass (ZerothHomotopy.mk f) = 0 →
@@ -157,9 +159,9 @@ theorem hurewiczTwoBijective_iff_of_homotopyEquiv (e : X ≃ₕ Y) [SimplyConnec
     (hsq : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u}) :
     HurewiczTwoBijective X ↔ HurewiczTwoBijective Y := by
   rw [hurewiczTwoBijective_iff_sphereCriterion_of_multiplicative
-      (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator (X := X) hsq) x,
+      (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass (X := X) hsq) x,
     hurewiczTwoBijective_iff_sphereCriterion_of_multiplicative
-      (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator (X := Y) hsq) y,
+      (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass (X := Y) hsq) y,
     hurewiczTwoSphereGeneration_iff_of_homotopyEquiv e,
     hurewiczTwoSphereNullhomotopic_iff_of_homotopyEquiv e]
 
@@ -168,10 +170,10 @@ theorem sphereHurewiczTwoCanonical_iff_of_homotopyEquiv (e : X ≃ₕ Y) [Simply
     (hsq : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u}) :
     SphereHurewiczTwoCanonical X ↔ SphereHurewiczTwoCanonical Y := by
   rw [sphereHurewiczTwoCanonical_iff_hurewiczTwoBijective_of_multiplicative
-      (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator (X := X) hsq),
+      (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass (X := X) hsq),
     hurewiczTwoBijective_iff_of_homotopyEquiv e x y hsq,
     ← sphereHurewiczTwoCanonical_iff_hurewiczTwoBijective_of_multiplicative
-      (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator (X := Y) hsq)]
+      (hurewiczTwoMultiplicative_of_squareSphereFundamentalClass (X := Y) hsq)]
 
 theorem hurewiczThreeBijective_iff_of_homotopyEquiv (e : X ≃ₕ Y) [SimplyConnectedSpace X]
     [SimplyConnectedSpace Y] (x : X) (y : Y)
@@ -219,7 +221,7 @@ theorem hurewiczTwoMultiplicative_of_cubeSphereFundamentalClass_isSphereHomology
     (halign : cubeSquareHomologyAlignment f τ)
     (hc : IsSphereHomologyGenerator.{u} 2 cubeSphereFundamentalClass.{u}) :
     HurewiczTwoMultiplicative X :=
-  hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator (X := X)
+  hurewiczTwoMultiplicative_of_squareSphereFundamentalClass (X := X)
     (isSphereHomologyGenerator_squareSphereFundamentalClass_of_cubeSphereFundamentalClass
       f g τ halign hc)
 
@@ -241,7 +243,7 @@ theorem hurewiczTwoMultiplicative_and_hurewiczThreeMultiplicative_of_squareSpher
     (halign : cubeSquareHomologyAlignment f τ)
     (hc : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u}) :
     HurewiczTwoMultiplicative X ∧ HurewiczThreeMultiplicative X :=
-  ⟨hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator (X := X) hc,
+  ⟨hurewiczTwoMultiplicative_of_squareSphereFundamentalClass (X := X) hc,
     hurewiczThreeMultiplicative_of_squareSphereFundamentalClass_isSphereHomologyGenerator
       f g τ halign hc⟩
 

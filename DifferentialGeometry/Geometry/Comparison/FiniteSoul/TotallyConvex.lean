@@ -1,34 +1,26 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import Mathlib.Analysis.Convex.Function
+module
 
-/-!
-# Total convexity for a metric of finite order (S-DEF of the finite soul package CM-S)
+public import Mathlib.Analysis.Convex.Function
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+public import DifferentialGeometry.Geometry.Geodesic.Convex
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
 
-`IsTotallyConvexFinite g C`: every geodesic-flow arc of `g` (not only a minimizing one) whose two
-endpoints lie in `C` stays in `C`. This is the finite-order analogue of the smooth
-`IsTotallyConvex` (`Soul/SoulConvexCore.lean`). It is a definition used in conclusions and
-internal lemmas, not an assumption-`Prop`. It is meaningful for complete metrics, where the
-geodesic flow is defined for all times (`geodesicFlowDomain_eq_univ`).
-
-Closure properties: `univ`, `∅`, intersections, and sublevel sets of functions that are convex
-along every geodesic-flow arc.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set
-open scoped Manifold ContDiff
+open Bundle Manifold Set Metric
+open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **S-DEF.** Total convexity for a finite-order metric: every geodesic-flow arc with both
-endpoints in `C` stays in `C`. Meaningful for complete metrics (`geodesicFlowDomain = univ`). -/
 def IsTotallyConvexFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (C : Set M) : Prop :=
   ∀ (p : TangentBundle I M) (ℓ : ℝ), 0 ≤ ℓ → p.proj ∈ C → (g.geodesicFlow p ℓ).proj ∈ C →
@@ -67,7 +59,6 @@ section Sublevel
 variable [I.Boundaryless] {r : ℕ∞}
   {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
 
-/-- Sublevel sets of a function that is convex along every geodesic-flow arc are totally convex. -/
 theorem isTotallyConvexFinite_sublevel (hr : 1 ≤ r) {f : M → ℝ}
     (hf : ∀ (p : TangentBundle I M) (ℓ : ℝ), 0 ≤ ℓ →
       ConvexOn ℝ (Icc 0 ℓ) (fun t => f (g.geodesicFlow p t).proj)) (a : ℝ) :
@@ -77,8 +68,6 @@ theorem isTotallyConvexFinite_sublevel (hr : 1 ≤ r) {f : M → ℝ}
   exact ((hf p ℓ hℓ).le_max_of_mem_Icc (left_mem_Icc.2 hℓ) (right_mem_Icc.2 hℓ) ht).trans
     (max_le h0' h1)
 
-/-- Strict sublevel sets of a function that is convex along every geodesic-flow arc are totally
-convex. -/
 theorem isTotallyConvexFinite_strict_sublevel (hr : 1 ≤ r) {f : M → ℝ}
     (hf : ∀ (p : TangentBundle I M) (ℓ : ℝ), 0 ≤ ℓ →
       ConvexOn ℝ (Icc 0 ℓ) (fun t => f (g.geodesicFlow p t).proj)) (a : ℝ) :
@@ -90,4 +79,45 @@ theorem isTotallyConvexFinite_strict_sublevel (hr : 1 ≤ r) {f : M → ℝ}
 
 end Sublevel
 
-end DifferentialGeometry.Geometry.FiniteSoul
+section Segments
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem IsTotallyConvexFinite.expMap_mem
+    {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {C : Set M} (hC : IsTotallyConvexFinite g C) {x : M} {u : E} {ℓ : ℝ} (hℓ : 0 ≤ ℓ)
+    (hx : x ∈ C) (hy : g.expMap (⟨x, ℓ • u⟩ : TangentBundle I M) ∈ C) :
+    ∀ s ∈ Icc 0 ℓ, g.expMap (⟨x, s • u⟩ : TangentBundle I M) ∈ C :=
+  fun s hs => DifferentialGeometry.Geometry.IsTotallyConvex.expMap_mem
+    (I := I) hr hnorm hC hℓ hx hy s hs
+
+theorem IsTotallyConvexFinite.exists_unit_segment_mem
+    {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {C : Set M} (hC : IsTotallyConvexFinite g C) {x y : M} (hx : x ∈ C) (hy : y ∈ C) :
+    ∃ u : E, g.inner x u u = 1 ∧
+      (∀ s ∈ Icc 0 (dist x y), ∀ t ∈ Icc 0 (dist x y),
+        dist (g.expMap (⟨x, s • u⟩ : TangentBundle I M))
+          (g.expMap (⟨x, t • u⟩ : TangentBundle I M)) = |s - t|) ∧
+      g.expMap (⟨x, dist x y • u⟩ : TangentBundle I M) = y ∧
+      ∀ s ∈ Icc 0 (dist x y), g.expMap (⟨x, s • u⟩ : TangentBundle I M) ∈ C :=
+  DifferentialGeometry.Geometry.IsTotallyConvex.exists_unit_segment_mem
+    (I := I) hr hnorm hC hx hy
+
+end Segments
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

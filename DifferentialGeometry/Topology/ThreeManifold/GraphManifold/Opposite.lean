@@ -1,26 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 
-/-!
-# Raw graph presentations of the opposite orientation
-
-A raw graph presentation of a compact carrier `W` gives one of `W.opposite`: the cut carrier is
-replaced by its opposite and every other datum is kept. The two orientation conditions survive
-because `Orientation.map` commutes with negation: the quotient map still carries the (negated)
-orientation of the cut carrier to the (negated) orientation of `W`, and the two collars of each
-torus pair still induce opposite boundary orientations.
-
-Combined with the orientation dichotomy and `RawGraphPresentation.transport`, a raw graph
-presentation of a connected closed oriented manifold gives one of every manifold diffeomorphic
-to it, whatever the diffeomorphism does to orientations.
--/
-
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 universe u
 
 def CircleFibration.opposite {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
@@ -52,16 +45,6 @@ def BoundaryTori.opposite {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C
 
 theorem BoundaryTori.opposite_incompressible_iff {C : CompactCarrier.{u}} {n : ℕ}
     (T : BoundaryTori C n) : T.opposite.incompressible ↔ T.incompressible := Iff.rfl
-
-theorem reversesBoundaryOrientation_opposite {C : CompactCarrier.{u}}
-    {l r : Torus × EuclideanHalfSpace 1 → C.Carrier}
-    (h : ReversesBoundaryOrientation C l r) : ReversesBoundaryOrientation C.opposite l r := by
-  intro t
-  obtain ⟨L, R, hL, hR, ho⟩ := h t
-  refine ⟨L, R, hL, hR, ?_⟩
-  change Orientation.map (Fin 3) L.symm (-C.orientation.orientation (l (t, halfZero))) =
-    -Orientation.map (Fin 3) R.symm (-C.orientation.orientation (r (t, halfZero)))
-  rw [Orientation.map_neg, Orientation.map_neg, ho]
 
 def TorusPairing.opposite {C : CompactCarrier.{u}} (P : TorusPairing C) :
     TorusPairing C.opposite where
@@ -160,16 +143,4 @@ theorem opposite_transport {W' : CompactCarrier.{u}}
 
 end RawGraphPresentation
 
-theorem rawGraphPresentation_of_diffeomorph {M N : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M))
-    (f : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ N.Carrier) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier N)) := by
-  rcases f.preservesOrientation_or_preservesOrientation_opposite
-    M.orientation N.orientation with hf | hf
-  · exact ⟨G.transport f hf⟩
-  · have hp : f.preservesOrientation M.orientation.opposite N.orientation := by
-      simpa only [ManifoldOrientation.opposite_opposite] using
-        Diffeomorph.preservesOrientation_opposite hf
-    exact ⟨G.opposite.transport (W' := NoCuts.carrier N) f hp⟩
-
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation

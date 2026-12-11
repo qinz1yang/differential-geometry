@@ -1,14 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
-import Mathlib.Topology.MetricSpace.Bounded
+module
 
-/-! Uniform entire-factor diameter bounds persist in pointed limits and yield compact factors. -/
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateProductLimit
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w z
 
@@ -37,18 +39,13 @@ theorem dist_le_of_uniform_bound (h : PointedGHConverges p q)
   rw [dist_comm (f.toFun b) y] at htri
   linarith [hD i a.val b.val]
 
-theorem compactSpace_of_uniform_bound [ProperSpace Y] (h : PointedGHConverges p q)
-    (hD : ∀ i, ∀ x y : X i, dist x y ≤ D) : CompactSpace Y := by
-  apply Metric.compactSpace_iff_isBounded_univ.mpr
-  exact Metric.isBounded_iff.mpr ⟨D, fun x hx y hy => h.dist_le_of_uniform_bound hD x y⟩
-
 variable {E : Type w} {Z : ℕ → Type z} [MetricSpace E] [∀ i, MetricSpace (Z i)]
 variable [ProperSpace E] [ProperSpace Y]
 variable {a : E} {b : ∀ i, Z i} {δ : ℕ → ℝ}
 
 theorem exists_compact_factor_of_approximate_products
     (h : PointedGHConverges p q)
-    (f : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) (hD : ∀ i, ∀ x y : Z i, dist x y ≤ D) :
     ∃ (W : Type) (m : MetricSpace W), letI := m
       ∃ (w : W) (φ : ℕ → ℕ), StrictMono φ ∧ ProperSpace W ∧ CompleteSpace W ∧
@@ -61,7 +58,9 @@ theorem exists_compact_factor_of_approximate_products
   let := m
   let := hp
   have hbound : ∀ i, ∀ x y : Z (φ i), dist x y ≤ D := fun i => hD (φ i)
-  exact ⟨W, m, w, φ, hφ, hp, hc, hz.compactSpace_of_uniform_bound hbound,
+  exact ⟨W, m, w, φ, hφ, hp, hc,
+    Metric.compactSpace_iff_isBounded_univ.mpr
+      (Metric.isBounded_iff.mpr ⟨D, fun x _ y _ => hz.dist_le_of_uniform_bound hbound x y⟩),
     hz.dist_le_of_uniform_bound hbound, hz, hx, e, he⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

@@ -1,4 +1,16 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalOrientation
+module
+
+public import Mathlib.Algebra.Homology.Opposite
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+
+public section
 
 noncomputable section
 
@@ -20,7 +32,7 @@ theorem integralLocalHomology_generator_of_orientation_coordinates
     (hc : Function.Bijective (fun z : ℤ => z • c))
     (a : integralLocalHomology (Module.finrank ℝ E) x)
     (ha : ((integralRelativeHomologyMap (Module.finrank ℝ E)
-        (toContinuousMap (Homeomorph.subRight (chartAt E p x)))
+        (ContinuousMap.ofClass (Homeomorph.subRight (chartAt E p x)))
         (show MapsTo (Homeomorph.subRight (chartAt E p x))
           ({chartAt E p x}ᶜ : Set E) ({0}ᶜ : Set E) from fun _ hz => sub_ne_zero.mpr hz)).comp
         (integralLocalHomologyOpenPartialHomeomorphIso (Module.finrank ℝ E)

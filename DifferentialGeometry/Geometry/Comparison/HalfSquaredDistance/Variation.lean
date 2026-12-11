@@ -1,21 +1,23 @@
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
+
+public section
+
 
 noncomputable section
 
-
-open Set Function Filter Manifold Bundle
+open Set Bundle
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -25,27 +27,27 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] in
 theorem exists_gradVariation
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (q pt : M) (u : TangentSpace I q) (L : ℝ) (hL : 0 < L)
     (hgL : intrinsicGeodesic (I := I) g hEnorm q u L = pt)
     (w : TangentSpace I q) :
-    ∃ f : ℝ → ℝ → M, IsSmoothVariation (I := I) f ∧
+    ∃ f : ℝ → ℝ → M, Variation.Coordinates.IsSmoothVariation (I := I) f ∧
       (∀ t : ℝ, f 0 t = intrinsicGeodesic (I := I) g hEnorm q u t) ∧
       (∀ s : ℝ, f s L = pt) ∧
       (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => f s 0) 0 (1 : ℝ) : E) = (w : E) := by
   set γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm q u with hγ
   have hγ_geo : IsGeodesic (I := I) g γ := intrinsicGeodesic_isGeodesic (I := I) g hEnorm q u
   have hγ_cont : Continuous γ := intrinsicGeodesic_continuous (I := I) g hEnorm q u
-  have hγ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := isGeodesic_contMDiff (I := I) g hγ_geo hγ_cont
+  have hγ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := Exponential.isGeodesic_contMDiff (I := I) g hγ_geo hγ_cont
   have hγ0 : γ 0 = q := intrinsicGeodesic_zero (I := I) g hEnorm q u
-  obtain ⟨X, hXsm, hXq⟩ := exists_contMDiff_vectorField_eq (I := I) q w
+  obtain ⟨X, hXsm, hXq⟩ := DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) q w
   set V : ℝ → E := fun t => (1 - t / L) • (X (γ t) : E) with hV
   have hbase : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun t : ℝ => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) (γ t) (X (γ t))) :=
@@ -70,8 +72,8 @@ theorem exists_gradVariation
     rw [hγ0]
     exact hXq
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance
 
 end

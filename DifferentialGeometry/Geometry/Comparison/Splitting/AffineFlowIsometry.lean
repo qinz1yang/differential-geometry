@@ -1,25 +1,27 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
+
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold MeasureTheory Set
+open Bundle MeasureTheory
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,27 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 section Local
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem chartRepAt_diff_of_smooth_total
-    (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t))
-    (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun t => (TotalSpace.mk' E (γ t) (V t) : TangentBundle I M))) (t : ℝ) :
-    DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t := by
-  have hsplit := Bundle.contMDiffAt_totalSpace.mp (hV t)
-  have hnbd : ∀ᶠ s in 𝓝 t,
-      γ s ∈ (trivializationAt E (TangentSpace I) (γ t)).baseSet :=
-    hsplit.1.continuousAt.preimage_mem_nhds
-      ((Trivialization.open_baseSet _).mem_nhds
-        (mem_baseSet_trivializationAt E (TangentSpace I) (γ t)))
-  have heq : chartRepAt (I := I) γ V t =ᶠ[𝓝 t]
-      (fun s => (trivializationAt E (TangentSpace I) (γ t)
-        (TotalSpace.mk' E (γ s) (V s))).2) := by
-    filter_upwards [hnbd] with s hs
-    change (trivializationAt E (TangentSpace I) (γ t)).linearMapAt ℝ (γ s) (V s) = _
-    rw [Trivialization.coe_linearMapAt_of_mem _ hs]
-  exact (contMDiffAt_iff_contDiffAt.mp hsplit.2).differentiableAt
-    (by simp) |>.congr_of_eventuallyEq heq
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 private theorem edistOf_le_of_metric_preserving
@@ -117,7 +98,7 @@ private theorem affine_flow_differential_data
     erw [hc0] at hd
     exact hd
   constructor
-  · have hfield := varField_smooth (I := I) f hf
+  · have hfield := Variation.Field.varField_smooth (I := I) f hf
     have hmap :
         (fun t => (TotalSpace.mk' E (f 0 t)
           (mfderiv 𝓘(ℝ, ℝ) I (fun s => f s t) 0 1) : TangentBundle I M)) =
@@ -147,7 +128,7 @@ private theorem affine_flow_differential_data
       hγeq (funext hvar)
     have hzero : covDerivAlong (I := I) g (fun s => f s t)
         (fun s => gradientFun (I := I) g b (f s t)) 0 = 0 :=
-      (covDerivAlong_restrict_eq_leviCivita (I := I) g (fun s => f s t)
+      (Variation.Covariant.covDerivAlong_restrict_eq_leviCivita (I := I) g (fun s => f s t)
         (fun x => gradientFun (I := I) g b x) 0 ((hs t).comp hc)
         (gradientFun_mdiffAt (I := I) g hb _)).trans
         (cov_gradient_eq_zero_of_hessian_eq_zero (I := I) g hb hH _ _)
@@ -183,8 +164,8 @@ theorem affineGradientFlow_preserves_metric
   have hd (s : ℝ) : HasDerivAt (fun r => g.inner (γ r) (V r) (W r)) 0 s := by
     have hh := metric_compat_hasDerivAt_inner (I := I) (by simp : (1 : ℕ∞ω) ≤ ∞)
       g γ V W s hγ
-      (chartRepAt_diff_of_smooth_total (I := I) γ V hVsm s)
-      (chartRepAt_diff_of_smooth_total (I := I) γ W hWsm s)
+      (Connection.ParallelTransport.Derivative.chartRep_diff (I := I) γ V hVsm s)
+      (Connection.ParallelTransport.Derivative.chartRep_diff (I := I) γ W hWsm s)
     simpa only [V, W, γ, hVpar, hWpar, map_zero, zero_apply,
       zero_add] using hh
   have hconst := is_const_of_deriv_eq_zero (fun s => (hd s).differentiableAt)
@@ -235,6 +216,6 @@ def affineGradientFlowIsometryEquiv
   toEquiv := (affineGradientFlowDiffeomorph (I := I) g hEnorm hb hunit hH t).toEquiv
   isometry_toFun := affineGradientFlow_isometry (I := I) g hEnorm hb hunit hH t
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting
 
 end

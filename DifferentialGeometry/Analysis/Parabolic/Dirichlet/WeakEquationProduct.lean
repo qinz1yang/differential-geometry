@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
-import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
-import DifferentialGeometry.Analysis.Integration.Integral.Prod
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+public import DifferentialGeometry.Analysis.Integration.Integral.Prod
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,13 +14,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -31,15 +32,12 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
 
 omit [T2Space M] [CompactSpace M] in
 private theorem local_spacetime_weak_form_terms_memLp
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (X : ℝ → Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯)
     (α : M)
@@ -53,7 +51,7 @@ private theorem local_spacetime_weak_form_terms_memLp
     (DU : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ((timeMeasure T).prod (volume.restrict Ω))) :
     let e := toEuclidean (E := EuN)
     let x := fun z : EuStd => (extChartAt I_hs α).symm (e.symm z)
-    let ρ := fun t z => chartDensityOnE (I := I_hs) (G.metric t) α (e.symm z)
+    let ρ := fun t z => Integration.Measure.Chart.chartDensityOnE (I := I_hs) (G.metric t) α (e.symm z)
     let A := fun t i j z => chartInvGramOnE (I := I_hs) (G.metric t) α i j (e.symm z)
     let B := fun t i z => chartCoeffOnE (I := I_hs) α (X t) i (e.symm z)
     let μ := (timeMeasure T).prod (volume.restrict Ω)
@@ -67,36 +65,39 @@ private theorem local_spacetime_weak_form_terms_memLp
         B p.1 i p.2 * ρ p.1 p.2 * φ p)) 2 μ) ∧
     MemLp (fun p => ρ p.1 p.2 * U p * (a p.1 * φ p)) 2 μ := by
   intro e x ρ A B μ
+  have hμeq : (((volume : Measure ℝ).prod (volume : Measure EuStd)).restrict
+      (Icc (0 : ℝ) T ×ˢ Ω)) = (timeMeasure T).prod (volume.restrict Ω) := by
+    rw [timeMeasure, ← MeasureTheory.Measure.prod_restrict]
   have hρ : MemLp (fun p : ℝ × EuStd => ρ p.1 p.2) ∞ μ := by
     have h := densityOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ hΩc hΩs ((volume : Measure ℝ).prod (volume : Measure EuStd))
-    simp only [← MeasureTheory.Measure.prod_restrict] at h
+    rw [hμeq] at h
     exact h
   have hA (i j : Fin (Module.finrank ℝ EuN)) :
       MemLp (fun p : ℝ × EuStd => A p.1 i j p.2) ∞ μ := by
     have h := invGramOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ hΩc hΩs i j ((volume : Measure ℝ).prod (volume : Measure EuStd))
-    simp only [← MeasureTheory.Measure.prod_restrict] at h
+    rw [hμeq] at h
     exact h
   have hB (i : Fin (Module.finrank ℝ EuN)) :
       MemLp (fun p : ℝ × EuStd => B p.1 i p.2) ∞ μ := by
     have h := chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top X isCompact_Icc
       measurableSet_Icc α hX
       hΩ hΩc hΩs i ((volume : Measure ℝ).prod (volume : Measure EuStd))
-    simp only [← MeasureTheory.Measure.prod_restrict] at h
+    rw [hμeq] at h
     exact h
   have hτ : MemLp (fun p : ℝ × EuStd =>
       traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2)) ∞ μ := by
     have h := traceTimeDerivMetric_comp_chartInverse_memLp_top hG isCompact_Icc hreg α
       hΩ hΩc hΩs ((volume : Measure ℝ).prod (volume : Measure EuStd))
-    simp only [← MeasureTheory.Measure.prod_restrict] at h
+    rw [hμeq] at h
     exact h
   have hlift (f : ℝ × EuStd → ℝ)
       (hf : ContinuousOn f (Icc (0 : ℝ) T ×ˢ closure Ω)) : MemLp f ∞ μ := by
     have h := hf.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩc)
       (measurableSet_Icc.prod hΩ) (Set.prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod (volume : Measure EuStd))
-    simpa only [μ, timeMeasure, ← MeasureTheory.Measure.prod_restrict] using h
+    simpa only [μ, hμeq] using h
   have hφp := hlift φ hφ.continuous.continuousOn
   have hφt := hlift (fun p => fderiv ℝ φ p (1, 0))
     (((hφ.continuous_fderiv (by norm_num)).clm_apply continuous_const).continuousOn)
@@ -111,7 +112,7 @@ private theorem local_spacetime_weak_form_terms_memLp
       hf.fderiv contDiff_snd (by norm_num)
     exact (hd.continuous.clm_apply continuous_const).continuousOn
   have hap : MemLp (fun p : ℝ × EuStd => a p.1) ∞ μ :=
-    hlift _ (ha.comp continuous_fst.continuousOn (fun _ hp => hp.1))
+    hlift (fun p : ℝ × EuStd => a p.1) (ha.comp continuous_fst.continuousOn (fun _ hp => hp.1))
   have hUφ : MemLp (fun p : ℝ × EuStd => U p * φ p) 2 μ :=
     (Lp.memLp U).fun_mul (p := 2) (q := ∞) (r := 2) hφp
   have hUφt : MemLp (fun p : ℝ × EuStd => U p * fderiv ℝ φ p (1, 0)) 2 μ :=
@@ -138,16 +139,16 @@ private theorem local_spacetime_weak_form_terms_memLp
 
 theorem IsWeakEvolutionSolution.integral_product_test
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯}
     {a : ℝ → ℝ} {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M, (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
-    {f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+    {f₀ : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv hX htrace f₀ u)
     (α : M)
@@ -164,7 +165,7 @@ theorem IsWeakEvolutionSolution.integral_product_test
     (hη : ContDiffOn ℝ 1 η (Icc (0 : ℝ) T)) (hηT : η T = 0) :
     let e := toEuclidean (E := EuN)
     let x := fun z : EuStd => (extChartAt I_hs α).symm (e.symm z)
-    let ρ := fun t z => chartDensityOnE (I := I_hs) (G.metric t) α (e.symm z)
+    let ρ := fun t z => Integration.Measure.Chart.chartDensityOnE (I := I_hs) (G.metric t) α (e.symm z)
     let A := fun t i j z => chartInvGramOnE (I := I_hs) (G.metric t) α i j (e.symm z)
     let B := fun t i z => chartCoeffOnE (I := I_hs) α (X t) i (e.symm z)
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
@@ -202,7 +203,8 @@ theorem IsWeakEvolutionSolution.integral_product_test
   let I₀ := ∫ z in Ω, ρ 0 z * (f₀ (x z) * ψ z)
   change -(∫ p, _root_.deriv η p.1 * Q p ∂μ.prod ν) - η 0 * I₀ =
     ∫ p, η p.1 * R p ∂μ.prod ν
-  obtain ⟨hQ, _, h₁, h₂, h₃⟩ := local_spacetime_weak_form_terms_memLp hG hreg X α hXcont hacont
+  obtain ⟨hQ, _, h₁, h₂, h₃⟩ := local_spacetime_weak_form_terms_memLp (D := D) (G := G) (T := T)
+    hG hreg X α hXcont hacont
     hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) (fun p => ψ p.2)
     ((hψ_smooth.of_le (by simp)).comp contDiff_snd) U DU
   have hF₁ : Integrable F₁ (μ.prod ν) := h₁.integrable (by norm_num)
@@ -224,14 +226,14 @@ theorem IsWeakEvolutionSolution.integral_product_test
     hR.mul_of_top_right hηp
   have hm : (∫ p, _root_.deriv η p.1 * Q p ∂μ.prod ν) =
       ∫ t, _root_.deriv η t * (∫ z, Q (t, z) ∂ν) ∂μ := by
-    rw [integral_prod _ hmass]
+    rw [integral_prod (fun p : ℝ × EuStd => _root_.deriv η p.1 * Q p) hmass]
     simp only [integral_const_mul]
   have h₂ae : ∀ᵐ t ∂μ, ∀ i, Integrable (fun z => F₂ i (t, z)) ν :=
     ae_all_iff.mpr fun i => (hF₂ i).prod_right_ae
   have hr : (∫ p, η p.1 * R p ∂μ.prod ν) =
       ∫ t, η t * ((∫ z, F₁ (t, z) ∂ν) - (∑ i, ∫ z, F₂ i (t, z) ∂ν) -
         ∫ z, F₃ (t, z) ∂ν) ∂μ := by
-    rw [integral_prod _ hrhs]
+    rw [integral_prod (fun p : ℝ × EuStd => η p.1 * R p) hrhs]
     apply integral_congr_ae
     filter_upwards [hF₁.prod_right_ae, h₂ae, hF₃.prod_right_ae] with t ht₁ ht₂ ht₃
     rw [integral_const_mul]
@@ -243,17 +245,14 @@ theorem IsWeakEvolutionSolution.integral_product_test
     rw [integral_sub hsub ht₃, integral_sub ht₁ hs,
       integral_finsetSum Finset.univ (fun i _ => ht₂ i)]
   have ht := hu.integral_time_test α hΩ hΩc hΩs ψ hψ_smooth hψ_cpt hψ_supp hη hηT
-  change -(∫ t, _root_.deriv η t * (∫ z, Q (t, z) ∂ν) ∂μ) - η 0 * I₀ =
-    ∫ t, η t * ((∫ z, F₁ (t, z) ∂ν) - (∑ i, ∫ z, F₂ i (t, z) ∂ν) -
-      ∫ z, F₃ (t, z) ∂ν) ∂μ at ht
   rw [hm, hr]
   exact ht
 
 theorem IsWeakEvolutionSolution.integral_spacetime_test
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -269,7 +268,7 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)
@@ -282,7 +281,7 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test
     (hφT : ∀ y, φ (T, y) = 0) :
     let e := toEuclidean (E := EuN)
     let x := fun z : EuStd => (extChartAt I_hs α).symm (e.symm z)
-    let ρ := fun t z => chartDensityOnE (I := I_hs) (G.metric t) α (e.symm z)
+    let ρ := fun t z => Integration.Measure.Chart.chartDensityOnE (I := I_hs) (G.metric t) α (e.symm z)
     let A := fun t i j z => chartInvGramOnE (I := I_hs) (G.metric t) α i j (e.symm z)
     let B := fun t i z => chartCoeffOnE (I := I_hs) α (X t) i (e.symm z)
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
@@ -316,7 +315,8 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test
   let F₃ := fun p : ℝ × EuStd => ρ p.1 p.2 * U p * (a p.1 * φ p)
   let R := fun p => F₁ p - (∑ i, F₂ i p) - F₃ p
   change (∫ p, F₀ p + R p ∂μ.prod ν) = _
-  obtain ⟨_, h₀, h₁, h₂, h₃⟩ := local_spacetime_weak_form_terms_memLp hG hreg X α
+  obtain ⟨_, h₀, h₁, h₂, h₃⟩ := local_spacetime_weak_form_terms_memLp (D := D) (G := G) (T := T)
+    hG hreg X α
     (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _))) hacont
     hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) φ
     (hφ.of_le (by simp)) U DU
@@ -332,7 +332,7 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test
   have hr : (∫ p, R p ∂μ.prod ν) =
       ∫ t, (∫ z, F₁ (t, z) ∂ν) - (∑ i, ∫ z, F₂ i (t, z) ∂ν) -
         (∫ z, F₃ (t, z) ∂ν) ∂μ := by
-    rw [integral_prod _ hR]
+    rw [integral_prod R hR]
     apply integral_congr_ae
     filter_upwards [hF₁.prod_right_ae, h₂ae, hF₃.prod_right_ae] with t ht₁ ht₂ ht₃
     have hs : Integrable (fun z => ∑ i, F₂ i (t, z)) ν :=
@@ -341,7 +341,7 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test
     have hsub : Integrable (fun z => F₁ (t, z) - (∑ i, F₂ i (t, z))) ν := ht₁.sub hs
     rw [integral_sub hsub ht₃, integral_sub ht₁ hs,
       integral_finsetSum Finset.univ (fun i _ => ht₂ i)]
-  rw [integral_add hF₀ hR, integral_prod _ hF₀, hr]
+  rw [integral_add hF₀ hR, integral_prod F₀ hF₀, hr]
   exact hu.integral_local_test hXcont hacont α hΩ hΩc hΩs hφ hφc hφi hφT
 
 private theorem fderiv_spatial_slice_apply
@@ -350,14 +350,14 @@ private theorem fderiv_spatial_slice_apply
     fderiv ℝ (fun y => φ (t, y)) x v = fderiv ℝ φ (t, x) (0, v) := by
   have h := (hφ (t, x)).hasFDerivAt.comp x
     ((hasFDerivAt_const t x).prodMk (hasFDerivAt_id x))
-  exact congrArg (fun L => L v) h.fderiv
-
+  have hfderiv := h.fderiv
+  exact congrArg (fun L : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ => L v) hfderiv
 
 theorem IsWeakEvolutionSolution.integral_spacetime_test_interior
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -373,7 +373,7 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_interior
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)
@@ -387,7 +387,7 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_interior
     (hφi : tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀) :
     let e := toEuclidean (E := EuN)
     let x := fun z : EuStd => (extChartAt I_hs α).symm (e.symm z)
-    let ρ := fun t z => chartDensityOnE (I := I_hs) (G.metric t) α (e.symm z)
+    let ρ := fun t z => Integration.Measure.Chart.chartDensityOnE (I := I_hs) (G.metric t) α (e.symm z)
     let A := fun t i j z => chartInvGramOnE (I := I_hs) (G.metric t) α i j (e.symm z)
     let B := fun t i z => chartCoeffOnE (I := I_hs) α (X t) i (e.symm z)
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
@@ -437,7 +437,6 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_interior
     (μ := timeMeasure T) (ν := volume) hΩ₀ hΩ₀Ω hf
   exact hloc.symm.trans hw
 
-
 private theorem weak_form_integrand_eq
     {ι κ : Type*} [Fintype ι] [Fintype κ]
     (ρ U dtφ φ τ a : ℝ) (DU B : ι → ℝ) (A : ι → κ → ℝ) (dφ : κ → ℝ) :
@@ -467,11 +466,87 @@ private theorem weak_form_integrand_eq
   rw [hq', hb]
   ring
 
+private theorem integral_eq_sum_integral_sub_of_weak_form
+    {Z ι κ : Type*} [MeasurableSpace Z] [Fintype ι] [Fintype κ]
+    {ν : Measure Z} {f F R : Z → ℝ} {Q : ι → κ → Z → ℝ}
+    (hf : Integrable f ν) (hF : Integrable F ν)
+    (hQ : ∀ i j, Integrable (Q i j) ν)
+    (heq : ∀ p, f p = F p + R p - ∑ i, ∑ j, Q i j p)
+    (hw : (∫ p, f p ∂ν) = 0) :
+    (∫ p, F p ∂ν) = (∑ i, ∑ j, ∫ p, Q i j p ∂ν) - ∫ p, R p ∂ν := by
+  have hrow (i) : Integrable (fun p => ∑ j, Q i j p) ν :=
+    integrable_finsetSum Finset.univ fun j _ => hQ i j
+  have hsum : Integrable (fun p => ∑ i, ∑ j, Q i j p) ν :=
+    integrable_finsetSum Finset.univ fun i _ => hrow i
+  have hR : Integrable R ν := by
+    refine ((hf.add hsum).sub hF).congr (Filter.Eventually.of_forall fun p => ?_)
+    change f p + (∑ i, ∑ j, Q i j p) - F p = R p
+    rw [heq]
+    simp only [sub_add_cancel, add_sub_cancel_left]
+  have hFR : Integrable (fun p => F p + R p) ν := hF.add hR
+  have hi : (∫ p, f p ∂ν) =
+      (∫ p, F p ∂ν) + (∫ p, R p ∂ν) - ∑ i, ∑ j, ∫ p, Q i j p ∂ν := by
+    calc
+      _ = (∫ p, F p + R p - ∑ i, ∑ j, Q i j p ∂ν) :=
+        integral_congr_ae (Filter.Eventually.of_forall heq)
+      _ = _ := by
+        rw [integral_sub hFR hsum, integral_add hF hR,
+          integral_finsetSum Finset.univ (fun i _ => hrow i)]
+        congr 1
+        exact Finset.sum_congr rfl fun i _ =>
+          integral_finsetSum Finset.univ (fun j _ => hQ i j)
+  exact eq_sub_iff_add_eq.mpr (sub_eq_zero.mp (hi.symm.trans hw))
+
+private theorem restrict_prod_le_prod_restrict_bounds
+    {Z W : Type*} [MeasurableSpace Z] [MeasurableSpace W]
+    {μ : Measure Z} {ν : Measure W} [SFinite μ] [SFinite ν]
+    (s r : Set Z) {t u : Set W} (htu : t ⊆ u) :
+    ((μ.restrict s).restrict r).prod (ν.restrict t) ≤
+        (μ.restrict s).prod (ν.restrict u) ∧
+      ((μ.restrict s).restrict r).prod (ν.restrict t) ≤
+        (μ.prod ν).restrict (s ×ˢ u) := by
+  have hbase : ((μ.restrict s).restrict r).prod (ν.restrict t) ≤
+      (μ.restrict s).prod (ν.restrict u) :=
+    Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono htu le_rfl)
+  refine ⟨hbase, ?_⟩
+  rw [← Measure.prod_restrict]
+  exact hbase
+
+private theorem integrable_mul_mul_fderiv_test
+    {d : ℕ} {μ : Measure (ℝ × EuclideanSpace ℝ (Fin d))} [IsFiniteMeasure μ]
+    {φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
+    {C W : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    (hC : MemLp C ∞ μ) (hW : MemLp W 2 μ)
+    (v : ℝ × EuclideanSpace ℝ (Fin d)) :
+    Integrable (fun p => C p * W p * fderiv ℝ φ p v) μ := by
+  have hd : MemLp (fun p => fderiv ℝ φ p v) ∞ μ :=
+    ((hφ.continuous_fderiv (by norm_num)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
+      (hφc.fderiv_apply ℝ v) μ
+  have hprod : MemLp (fun p => C p * W p) 2 μ :=
+    hC.fun_mul (p := ∞) (q := 2) (r := 2) hW
+  exact (hprod.fun_mul (p := 2) (q := ∞) (r := 2) hd).integrable (by norm_num)
+
+private theorem weak_form_spacetime_integrand_eq
+    {d : ℕ} {φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    (hφ : Differentiable ℝ φ) (p : ℝ × EuclideanSpace ℝ (Fin d))
+    (ρ U τ a : ℝ) (V B : Fin d → ℝ) (C : Fin d → Fin d → ℝ) :
+    ρ * (U * fderiv ℝ φ p (1, 0)) +
+      (ρ * ((1 / 2 : ℝ) * τ * (U * φ p)) -
+        (∑ i, V i * ((∑ j, C i j *
+          fderiv ℝ (fun y => φ (p.1, y)) p.2 (EuclideanSpace.single j 1)) * ρ -
+            B i * ρ * φ p)) - ρ * U * (a * φ p)) =
+    ρ * U * fderiv ℝ φ p (1, 0) +
+      ((∑ i, ρ * B i * V i) + ρ * ((1 / 2 : ℝ) * τ - a) * U) * φ p -
+        ∑ i, ∑ j, ρ * C i j * V i * fderiv ℝ φ p (0, EuclideanSpace.single j 1) := by
+  rw [weak_form_integrand_eq]
+  simp only [fderiv_spatial_slice_apply hφ]
+
 theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -487,7 +562,7 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)
@@ -515,7 +590,9 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
       (∑ i, ∑ j, ∫ p, A i j p * V i p *
         fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, L p * φ p ∂ν := by
   intro x ρ A B U V L ν
-  let Q := fun i j p => A i j p * V i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1)
+  let Q : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
+      (ℝ × EuStd) → ℝ :=
+    fun i j p => A i j p * V i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1)
   let f := fun p : ℝ × EuStd => ρ p * (U p * fderiv ℝ φ p (1, 0)) +
       (ρ p * ((1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2) *
           (U p * φ p)) -
@@ -524,60 +601,44 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
             fderiv ℝ (fun y => φ (p.1, y)) p.2 (EuclideanSpace.single j 1)) * ρ p -
               B i p * ρ p * φ p)) -
         ρ p * U p * (a p.1 * φ p))
-  have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
-    Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hΩ₀Ω le_rfl)
   let : IsFiniteMeasure (volume.restrict Ω₀) := by
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono (hΩ₀Ω.trans subset_closure)).trans_lt hΩc.measure_lt_top
-  obtain ⟨_, h₀, h₁, h₂, h₃⟩ := local_spacetime_weak_form_terms_memLp hG hreg X α
+  obtain ⟨hmeasure, hmeasure'⟩ := restrict_prod_le_prod_restrict_bounds
+    (Z := ℝ) (W := EuStd) (μ := (volume : Measure ℝ)) (ν := (volume : Measure EuStd))
+    (t := Ω₀) (u := Ω) (Icc (0 : ℝ) T) (Icc t₀ t₁) hΩ₀Ω
+  have hΩchart : closure Ω ⊆ chartTargetEuclid (I := I_hs) α :=
+    hΩs.trans (image_mono interior_subset)
+  obtain ⟨_, h₀, h₁, h₂, h₃⟩ := local_spacetime_weak_form_terms_memLp (D := D) (G := G) (T := T)
+    hG hreg X α
     (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _))) hacont
-    hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) φ
+    hΩ.measurableSet hΩc hΩchart φ
     (hφ.of_le (by simp)) U V
   have htime : Integrable (fun p => ρ p * U p * fderiv ℝ φ p (1, 0)) ν := by
-    simpa only [ρ, densityOnEuclid, chartDensityOnE, mul_assoc] using (h₀.mono_measure hmeasure).integrable (by norm_num)
+    have ht : Integrable (fun p : ℝ × EuStd => ρ p * (U p * fderiv ℝ φ p (1, 0))) ν :=
+      (h₀.mono_measure hmeasure).integrable (by norm_num)
+    simpa only [mul_assoc] using ht
   have hf : Integrable f ν :=
     ((h₀.add ((h₁.sub (memLp_finsetSum Finset.univ (fun i _ => h₂ i))).sub h₃)).mono_measure
       hmeasure).integrable (by norm_num)
-  have hA (i j) : MemLp (A i j) ∞ ν := by
-    have hb := weightedInvGramOnEuclid_family_memLp_top hG isCompact_Icc hreg α
-      hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i j (volume.prod volume)
-    rw [← Measure.prod_restrict] at hb
-    exact hb.mono_measure hmeasure
-  have hQ (i j) : Integrable (Q i j) ν := by
-    have hd : MemLp (fun p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∞ ν :=
-      ((hφ.continuous_fderiv (by norm_num)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
-        (hφc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
-    have hprod := ((Lp.memLp (V i)).mono_measure hmeasure).fun_mul
-      (r := 2) (hA i j)
-    have hfull := (hd.fun_mul (r := 2) hprod).integrable (by norm_num)
-    exact hfull.congr (Filter.Eventually.of_forall fun p => by
-      dsimp only [Q]
-      ring)
-  have hQsum : Integrable (fun p => ∑ i, ∑ j, Q i j p) ν :=
-    integrable_finsetSum Finset.univ fun i _ => integrable_finsetSum Finset.univ fun j _ => hQ i j
-  have heq (p) : f p = ρ p * U p * fderiv ℝ φ p (1, 0) + L p * φ p - ∑ i, ∑ j, Q i j p := by
-    dsimp only [f, L, Q, ρ, A, B, U, V, x]
-    rw [weak_form_integrand_eq]
-    simp only [fderiv_spatial_slice_apply (hφ.differentiable (by norm_num))]
-    rfl
-  have hL : Integrable (fun p => L p * φ p) ν := by
-    refine ((hf.add hQsum).sub htime).congr (Filter.Eventually.of_forall fun p => ?_)
-    change f p + (∑ i, ∑ j, Q i j p) - ρ p * U p * fderiv ℝ φ p (1, 0) = L p * φ p
-    rw [heq]
-    ring
+  have hA (i j : Fin (Module.finrank ℝ EuN)) : MemLp (A i j) ∞ ν :=
+    (weightedInvGramOnEuclid_family_memLp_top hG isCompact_Icc hreg α
+      hΩ.measurableSet hΩc hΩchart i j
+      ((volume : Measure ℝ).prod (volume : Measure EuStd))).mono_measure hmeasure'
+  have hQ (i j : Fin (Module.finrank ℝ EuN)) : Integrable (Q i j) ν :=
+    integrable_mul_mul_fderiv_test hφ hφc (hA i j)
+      ((Lp.memLp (V i)).mono_measure hmeasure) (0, EuclideanSpace.single j 1)
+  have heq (p : ℝ × EuStd) :
+      f p = ρ p * U p * fderiv ℝ φ p (1, 0) + L p * φ p - ∑ i, ∑ j, Q i j p :=
+    weak_form_spacetime_integrand_eq (hφ.differentiable (by norm_num)) p (ρ p) (U p)
+      (traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2)) (a p.1)
+      (fun i => V i p) (fun i => B i p)
+      (fun i j => invGramOnEuclid (I := I_hs) (G.metric p.1) α i j p.2)
   have hw := hu.integral_spacetime_test_interior hXcont hacont α hΩ hΩc hΩs hφ hφc
     hΩ₀ hΩ₀Ω ht₀ ht₁ hφi
   change (∫ p, f p ∂ν) = 0 at hw
-  simp_rw [heq] at hw
-  have htimeL : Integrable (fun p => ρ p * U p * fderiv ℝ φ p (1, 0) + L p * φ p) ν := htime.add hL
-  rw [integral_sub htimeL hQsum, integral_add htime hL,
-    integral_finsetSum Finset.univ (fun i _ => integrable_finsetSum Finset.univ (fun j _ => hQ i j))] at hw
-  have hsum : (∑ i, ∫ p, ∑ j, Q i j p ∂ν) = ∑ i, ∑ j, ∫ p, Q i j p ∂ν := by
-    apply Finset.sum_congr rfl
-    intro i hi
-    exact integral_finsetSum Finset.univ (fun j _ => hQ i j)
-  rw [hsum] at hw
-  linarith
+  exact integral_eq_sum_integral_sub_of_weak_form (Q := Q)
+    (R := fun p => L p * φ p) hf htime hQ heq hw
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

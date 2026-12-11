@@ -1,29 +1,12 @@
-import DifferentialGeometry.Geometry.Thurston.Atlas
-import DifferentialGeometry.Geometry.Thurston.ElementaryModels
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
-import DifferentialGeometry.Compat.Ch567.Topology.ThreeManifold.PoincareStandard
+module
 
-/-!
-# Closed spherical structures are standard factors
+public import DifferentialGeometry.Geometry.Thurston.Atlas
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormCovering
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
-Chapter 7, survey packet P5. A closed oriented `3`-manifold carrying a complete Thurston
-structure modeled on the round `S³` is a standard factor
-(`isStandardFactor_of_sphericalStructure`), hence geometrizes
-(`geometrizes_of_sphericalStructure`). The spherical atlas gives sectional
-curvature `1` (the converse direction of packet P4, re-derived here because
-`ConstantCurvatureAtlas` cannot be imported next to `SphericalProductPiece`: both declare the
-same auto-named `Fact` instance), and the space-form covering theorem
-`exists_orientedDiffeomorph_sphericalSpaceForm_of_constantPositiveSectionalCurvature` produces an
-oriented diffeomorphism onto `S³/Γ` for a `SphericalSpaceFormGroup` `Γ`.
-
-A closed oriented `S² × ℝ` manifold is `S² × S¹` or `RP³ # RP³`, a standard connected sum but in
-general not a standard factor; that classification is the named input
-`SphericalProductStandardConnectedSum`, from which `geometrizes_of_sphericalProductStructure`
-follows by `geometrizes_of_isPoincareStandard`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -33,7 +16,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 universe u
 
@@ -71,27 +54,15 @@ theorem isStandardFactor_of_sphericalStructure (P : ConnectedClosedOrientedManif
     (exists_orientedDiffeomorph_sphericalSpaceForm_of_constantPositiveSectionalCurvature P g.metric
       (constantPositiveSectionalCurvatureMetric_of_hasThurstonAtlas_spherical hA))
 
-end GC.Geometry
+end DifferentialGeometry.Geometry
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Geometry.Thurston
 
 universe u
 
-theorem geometrizes_of_sphericalStructure (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .spherical) :
-    Geometrizes P :=
-  geometrizes_of_isStandardFactor P (GC.Geometry.isStandardFactor_of_sphericalStructure P g hg)
-
 def SphericalProductStandardConnectedSum : Prop :=
   ∀ (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier),
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier),
     g.model = .sphericalProduct → isStandardConnectedSum P.Carrier
 
-theorem geometrizes_of_sphericalProductStructure
-    (hS : SphericalProductStandardConnectedSum.{u})
-    (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    Geometrizes P :=
-  geometrizes_of_isPoincareStandard P (hS P g hg)
-
-end GC.Endpoint
+end DifferentialGeometry.Geometry.Thurston

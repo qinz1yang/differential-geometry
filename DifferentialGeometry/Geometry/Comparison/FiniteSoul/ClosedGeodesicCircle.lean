@@ -1,17 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
-import Mathlib.Topology.Instances.AddCircle.Real
+module
 
-/-!
-# The closed geodesic as an embedded circle (S-SOUL2 adapters SA2, SA1)
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-For a closed unit geodesic `Φ_ℓ p = p`, injective on `[0, ℓ)` (the circle output of S-SHAPE2 /
-S-SOUL2):
-* SA2 `proj_geodesicFlow_eq_iff_of_closed`, `geodesicFlow_eq_self_iff_of_closed`: return times are
-  exactly `ℓ ℤ` (so `ℓ` is the least period, in position and in phase space);
-* SA1 `isClosedEmbedding_lift_proj_geodesicFlow`, `exists_homeomorph_addCircle_range_geodesicFlow`:
-  the induced map `AddCircle ℓ → M` is a closed embedding and `range γ ≃ₜ AddCircle ℓ`.
-Kernels (topology only): `periodic_eq_iff_of_injOn`, `isClosedEmbedding_periodic_lift`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -20,9 +13,8 @@ noncomputable section
 open Bundle Manifold Set Metric Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-/-- **Kernel.** Return times of a periodic map injective on one period. -/
 theorem periodic_eq_iff_of_injOn {X : Type*} {f : ℝ → X} {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hper : Function.Periodic f ℓ) (hinj : InjOn f (Ico 0 ℓ)) {s t : ℝ} :
     f s = f t ↔ ∃ k : ℤ, s - t = k * ℓ := by
@@ -43,8 +35,6 @@ theorem periodic_eq_iff_of_injOn {X : Type*} {f : ℝ → X} {ℓ : ℝ} (hℓ :
     rw [show s = t + k * ℓ by linarith]
     exact hper.int_mul k t
 
-/-- **Kernel.** A continuous periodic map into a Hausdorff space, injective on one period,
-induces a closed embedding of the circle. -/
 theorem isClosedEmbedding_periodic_lift {X : Type*} [TopologicalSpace X] [T2Space X]
     {f : ℝ → X} {ℓ : ℝ} [hℓ : Fact (0 < ℓ)] (hf : Continuous f) (hper : Function.Periodic f ℓ)
     (hinj : InjOn f (Ico 0 ℓ)) : IsClosedEmbedding (hper.lift : AddCircle ℓ → X) := by
@@ -63,14 +53,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
 omit [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M] in
-/-- A closed orbit of the complete geodesic flow is periodic. -/
 theorem periodic_geodesicFlow_of_closed
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (hD : g.geodesicFlowDomain = univ) {p : TangentBundle I M} {ℓ : ℝ}
@@ -78,8 +67,6 @@ theorem periodic_geodesicFlow_of_closed
     Function.Periodic (fun t => g.geodesicFlow p t) ℓ := fun t => by
   simpa using geodesicFlow_add_int_mul g hr hD hper t 1
 
-/-- **SA2 (positions).** Along a closed unit geodesic injective on `[0, ℓ)`, two times have the
-same position iff they differ by a multiple of `ℓ`. -/
 theorem proj_geodesicFlow_eq_iff_of_closed
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -93,7 +80,6 @@ theorem proj_geodesicFlow_eq_iff_of_closed
   exact periodic_eq_iff_of_injOn (f := fun t => (g.geodesicFlow p t).proj) hℓ
     (fun t => by simp only [hP t]) hinj
 
-/-- **SA2 (phase space).** `ℓ` is the least period of the orbit: `Φ_T p = p` iff `T ∈ ℓ ℤ`. -/
 theorem geodesicFlow_eq_self_iff_of_closed
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -116,8 +102,6 @@ theorem geodesicFlow_eq_self_iff_of_closed
     simp only [zero_add] at h2
     rw [h2, h0]
 
-/-- **SA1.** The closed geodesic is an embedded circle: the induced map `AddCircle ℓ → M` is a
-closed embedding. -/
 theorem isClosedEmbedding_lift_proj_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -142,8 +126,6 @@ theorem isClosedEmbedding_lift_proj_geodesicFlow
     rw [abs_sub_comm, ← Real.dist_eq]; exact hab
   exact ⟨hP', isClosedEmbedding_periodic_lift hcont hP' hinj⟩
 
-/-- **SA1 (homeomorphism form).** The trace of a closed unit geodesic injective on `[0, ℓ)` is
-homeomorphic to `AddCircle ℓ`, by `t ↦ γ t`. -/
 theorem exists_homeomorph_addCircle_range_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -164,4 +146,39 @@ theorem exists_homeomorph_addCircle_range_geodesicFlow
       exact ⟨(s : AddCircle ℓ), hP.lift_coe s⟩
   exact ⟨hemb.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hrange), fun t => rfl⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+theorem nonempty_homeomorph_addCircle_of_closedGeodesic
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {C : Set M} {p : TangentBundle I M} {ℓ : ℝ} (hℓ : 0 < ℓ)
+    (hunit : g.inner p.proj p.snd p.snd = 1) (hper : g.geodesicFlow p ℓ = p)
+    (hinj : InjOn (fun t => (g.geodesicFlow p t).proj) (Ico 0 ℓ))
+    (hC : C = range (fun t => (g.geodesicFlow p t).proj)) :
+    Nonempty (C ≃ₜ AddCircle ℓ) := by
+  have : Fact (0 < ℓ) := ⟨hℓ⟩
+  obtain ⟨e, -⟩ := exists_homeomorph_addCircle_range_geodesicFlow g hr hnorm hunit hper hinj
+  subst hC
+  exact ⟨e.symm⟩
+
+theorem geodesicFlow_ne_self_of_lt_period
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {p : TangentBundle I M} {ℓ : ℝ} (hℓ : 0 < ℓ) (hper : g.geodesicFlow p ℓ = p)
+    (hinj : InjOn (fun t => (g.geodesicFlow p t).proj) (Ico 0 ℓ)) {T : ℝ} (hT0 : 0 < T)
+    (hTℓ : T < ℓ) : g.geodesicFlow p T ≠ p := by
+  intro h
+  obtain ⟨k, hk⟩ := (geodesicFlow_eq_self_iff_of_closed g hr hnorm hℓ hper hinj).1 h
+  have h1 : (0 : ℝ) < k := by
+    by_contra hle
+    push Not at hle
+    nlinarith
+  have h2 : (k : ℝ) < 1 := by
+    by_contra hle
+    push Not at hle
+    nlinarith
+  have h3 : (0 : ℤ) < k := by exact_mod_cast h1
+  have h4 : k < (1 : ℤ) := by exact_mod_cast h2
+  omega
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

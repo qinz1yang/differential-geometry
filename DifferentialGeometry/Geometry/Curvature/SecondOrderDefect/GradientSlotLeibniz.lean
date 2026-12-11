@@ -1,16 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameCurvatureCore
-import DifferentialGeometry.Geometry.Connection.Laplacian.FrozenFrameTrace
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.FrameCurvatureCore
+
+@[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -18,11 +23,8 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -41,6 +43,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem covApply_covApply_section_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -60,6 +63,7 @@ theorem covApply_covApply_section_contMDiff
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem covApply_christoffel_section_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -72,19 +76,20 @@ theorem covApply_christoffel_section_contMDiff
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
         ((tensorCov (I := I) g r s).toFun T y
-          ((LeviCivita (I := I) g).toFun B y (B y)))) := by
+          ((leviCivitaConnection (I := I) g).toFun B y (B y)))) := by
   have hChristoffel : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
-        ((LeviCivita (I := I) g).toFun B y (B y))) := by
+        ((leviCivitaConnection (I := I) g).toFun B y (B y))) := by
     have hBplus : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% B) := by
       rw [show ((∞ : WithTop ℕ∞) + 1) = ∞ from rfl]; exact hB
-    have hOn := covApply_contMDiffOn (cov := LeviCivita (I := I) g) hB hBplus
+    have hOn := covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) hB hBplus
     intro b
     exact hOn.contMDiffAt (Filter.univ_mem)
   exact covApplyRS_contMDiff (I := I) g r s hT hChristoffel
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorSecondCovDeriv_section_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -108,12 +113,13 @@ theorem tensorSecondCovDeriv_section_contMDiff
         ((tensorCov (I := I) g r s).toFun
             (covApply (tensorCov (I := I) g r s) B T) y (B y) -
           (tensorCov (I := I) g r s).toFun T y
-            ((LeviCivita (I := I) g).toFun B y (B y)))) := by
+            ((leviCivitaConnection (I := I) g).toFun B y (B y)))) := by
     funext y; rw [tensorSecondCovDeriv_def]
   rw [hpt]
   exact hSub
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem frozenFrameTrace_section_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -124,7 +130,7 @@ theorem frozenFrameTrace_section_contMDiff
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        (frozenFrameTrace (I := I) g r s T x y)) := by
+        (Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y)) := by
   classical
   have hsummand : ∀ i : Fin (Module.finrank ℝ E),
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -141,18 +147,19 @@ theorem frozenFrameTrace_section_contMDiff
     (fun i _ => hsummand i)
   have hpt : (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
-        (frozenFrameTrace (I := I) g r s T x y)) =
+        (Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y)) =
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y
         (∑ i : Fin (Module.finrank ℝ E),
           tensorSecondCovDeriv (I := I) g r s
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y)) := by
-    funext y; rw [frozenFrameTrace_def]
+    funext y; rw [Connection.Laplacian.frozenFrameTrace_def]
   rw [hpt]
   exact hsum
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem tensorCov_toFun_finset_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {ι : Type*} (t : Finset ι) (σ : ι → Π b : M, TensorRSSpace r s I b) {x : M}
@@ -188,6 +195,7 @@ theorem tensorCov_toFun_finset_sum
     rw [ih]
 
 omit [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem covDeriv_frozenFrameTrace_eq_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -196,17 +204,17 @@ theorem covDeriv_frozenFrameTrace_eq_sum
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (x : M) (v : TangentSpace I x) :
     (tensorCov (I := I) g r s).toFun
-        (fun y : M => frozenFrameTrace (I := I) g r s T x y) x v =
+        (fun y : M => Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y) x v =
       ∑ i : Fin (Module.finrank ℝ E),
         (tensorCov (I := I) g r s).toFun
           (fun y : M => tensorSecondCovDeriv (I := I) g r s
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) x v := by
   classical
-  have hfrozen : (fun y : M => frozenFrameTrace (I := I) g r s T x y) =
+  have hfrozen : (fun y : M => Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y) =
       (fun y : M => ∑ i : Fin (Module.finrank ℝ E),
         tensorSecondCovDeriv (I := I) g r s
           (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) := by
-    funext y; rw [frozenFrameTrace_def]
+    funext y; rw [Connection.Laplacian.frozenFrameTrace_def]
   rw [hfrozen]
   have hσ : ∀ i : Fin (Module.finrank ℝ E),
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
@@ -221,7 +229,7 @@ theorem covDeriv_frozenFrameTrace_eq_sum
       (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) hσ]
   rw [sum_apply]
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covDeriv_rawConnLap_eq_frozenFrameTrace_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -237,7 +245,7 @@ theorem covDeriv_rawConnLap_eq_frozenFrameTrace_sum
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) x v := by
   classical
   have hagree : ∀ᶠ y in 𝓝 x, rawTensorConnLap (I := I) g r s T y =
-      frozenFrameTrace (I := I) g r s T x y :=
+      Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y :=
     rawTensorConnLap_eventuallyEq_frozenFrameTrace (I := I) g r s T hT x
   have hLap : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -245,11 +253,11 @@ theorem covDeriv_rawConnLap_eq_frozenFrameTrace_sum
     (rawTensorConnLap_contMDiff (I := I) g r s T hT).mdifferentiable (by norm_num) x
   have hFrozen : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y (frozenFrameTrace (I := I) g r s T x y)) x :=
+        (E := fun z : M => TensorRSSpace r s I z) y (Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y)) x :=
     (frozenFrameTrace_section_contMDiff (I := I) g r s hT x).mdifferentiable (by norm_num) x
   have hcongr := tensorRSCovariantDerivative_congr_of_eventuallyEq (I := I) g r s
     (σ := fun y : M => rawTensorConnLap (I := I) g r s T y)
-    (σ' := fun y : M => frozenFrameTrace (I := I) g r s T x y)
+    (σ' := fun y : M => Connection.Laplacian.frozenFrameTrace (I := I) g r s T x y)
     hagree hLap hFrozen
   rw [show (tensorCov (I := I) g r s).toFun
         (fun y : M => rawTensorConnLap (I := I) g r s T y) x v =
@@ -258,7 +266,7 @@ theorem covDeriv_rawConnLap_eq_frozenFrameTrace_sum
   rw [hcongr]
   exact covDeriv_frozenFrameTrace_eq_sum (I := I) g r s hT x v
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covDerivMap_rawConnLap_eq_frozenFrameTrace_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -276,7 +284,7 @@ theorem covDerivMap_rawConnLap_eq_frozenFrameTrace_sum
   rw [sum_apply]
   exact covDeriv_rawConnLap_eq_frozenFrameTrace_sum (I := I) g r s hT x v
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGradBundleEquiv_covDeriv_rawConnLap_eq_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {T : Π b : M, TensorRSSpace r s I b}
@@ -284,24 +292,24 @@ theorem covGradBundleEquiv_covDeriv_rawConnLap_eq_sum
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (x : M) :
-    covGradBundleEquiv (I := I) (M := M) r s x
+    Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
         ((tensorCov (I := I) g r s).toFun
           (fun y : M => rawTensorConnLap (I := I) g r s T y) x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        covGradBundleEquiv (I := I) (M := M) r s x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
           ((tensorCov (I := I) g r s).toFun
             (fun y : M => tensorSecondCovDeriv (I := I) g r s
               (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i) T y) x) := by
   rw [covDerivMap_rawConnLap_eq_frozenFrameTrace_sum (I := I) g r s hT x]
-  exact map_sum (covGradBundleEquiv (I := I) (M := M) r s x) _ _
+  exact map_sum (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x) _ _
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGrad_rawConnLap_toSection_eq_frame_sum
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (covGrad (I := I) (M := M) g 0 2
-        (rawTensorConnLapSmooth (I := I) g 0 2 T₀)).toSection x =
+        (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T₀)).toSection x =
       ∑ i : Fin (Module.finrank ℝ E),
-        covGradBundleEquiv (I := I) (M := M) 0 2 x
+        Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 2 x
           ((tensorCov (I := I) g 0 2).toFun
             (fun y : M => tensorSecondCovDeriv (I := I) g 0 2
               (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
@@ -311,13 +319,13 @@ theorem covGrad_rawConnLap_toSection_eq_frame_sum
         (E := fun z : M => TensorRSSpace 0 2 I z) y (T₀.toSection y)) :=
     T₀.toSection.contMDiff
   rw [covGrad_toSection_apply (I := I) (M := M) g 0 2
-    (rawTensorConnLapSmooth (I := I) g 0 2 T₀) x]
-  rw [show (fun y : M => (rawTensorConnLapSmooth (I := I) g 0 2 T₀).toSection y) =
+    (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T₀) x]
+  rw [show (fun y : M => (Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T₀).toSection y) =
       (fun y : M => rawTensorConnLap (I := I) g 0 2 (fun z : M => T₀.toSection z) y) from by
-    funext y; rw [rawTensorConnLapSmooth_toSection_apply]]
+    funext y; rw [Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]]
   exact covGradBundleEquiv_covDeriv_rawConnLap_eq_sum (I := I) g 0 2 hT x
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem covGradRoughLapCurv_toSection_eq_frame_sum
     (g : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g 0 2) (x : M) :
     (covGradRoughLapCurv (I := I) (M := M) g T₀).toSection x =
@@ -325,7 +333,7 @@ theorem covGradRoughLapCurv_toSection_eq_frame_sum
         (tensorSecondCovDeriv (I := I) g 0 3
             (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
             (fun y : M => (covGrad (I := I) (M := M) g 0 2 T₀).toSection y) x -
-          covGradBundleEquiv (I := I) (M := M) 0 2 x
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 2 x
             ((tensorCov (I := I) g 0 2).toFun
               (fun y : M => tensorSecondCovDeriv (I := I) g 0 2
                 (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)

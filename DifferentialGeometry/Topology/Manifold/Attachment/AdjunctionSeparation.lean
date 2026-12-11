@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
-import DifferentialGeometry.Topology.Attachment.Basic
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Function TopologicalSpace DifferentialGeometry.Topology
+open Set Function TopologicalSpace
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 variable {A B X : Type*}
 

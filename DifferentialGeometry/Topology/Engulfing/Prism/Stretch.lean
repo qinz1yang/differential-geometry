@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homeomorph.Defs
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -203,7 +207,6 @@ variable {X : Type*} [TopologicalSpace X]
     (hab : ∀ x, a x < b x) (hbd : ∀ x, b x < d x)
     (hac : ∀ x, a x < c x) (hcd : ∀ x, c x < d x)
 
-@[simp]
 theorem intervalStretchIsotopy_zero :
     intervalStretchIsotopy a b c d ha hb hc hd hab hbd hac hcd ⟨0, by norm_num⟩ =
       Homeomorph.refl (X × ℝ) := by
@@ -214,7 +217,6 @@ theorem intervalStretchIsotopy_zero :
     (d p.1) p.2 = p.2
   simp [intervalStretchMiddle]
 
-@[simp]
 theorem intervalStretchIsotopy_one :
     intervalStretchIsotopy a b c d ha hb hc hd hab hbd hac hcd ⟨1, by norm_num⟩ =
       intervalStretchHomeomorph a b c d ha hb hc hd hab hbd hac hcd := by

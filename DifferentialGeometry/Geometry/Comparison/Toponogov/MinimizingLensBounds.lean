@@ -1,10 +1,8 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Tactic
+module
 
-/-!
-Minimizing lenses lie within the sum of their two radial lengths. Two actual metrics satisfying
-global bilipschitz inequalities give the fixed ambient radius used in local hinge approximation.
--/
+public import Mathlib.Tactic
+
+public section
 
 set_option autoImplicit false
 

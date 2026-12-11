@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
+
+@[expose] public section
 
 /-! # The original small-chain submodules for a family of subspaces -/
 

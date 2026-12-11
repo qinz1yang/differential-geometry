@@ -1,13 +1,24 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.Manifold
 
 open Set Filter
-open scoped _root_.Topology Manifold ContDiff
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 variable {E₁ E₂ E₃ : Type*}
   [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
@@ -65,15 +76,15 @@ theorem isLocalDiffeomorph_prod_real
     open_source := d.open_source.prod isOpen_univ
     open_target := d.open_target.prod isOpen_univ
     contMDiffOn_toFun :=
-      (d.contMDiffOn_toFun.comp contMDiff_fst.contMDiffOn (fun _ hx => hx.1)).prodMk
+      (d.contMDiffOn_toFun.comp contMDiff_fst.contMDiffOn Set.mapsTo_fst_prod).prodMk
         contMDiff_snd.contMDiffOn
     contMDiffOn_invFun :=
-      (d.contMDiffOn_invFun.comp contMDiff_fst.contMDiffOn (fun _ hx => hx.1)).prodMk
+      (d.contMDiffOn_invFun.comp contMDiff_fst.contMDiffOn Set.mapsTo_fst_prod).prodMk
         contMDiff_snd.contMDiffOn }
   refine ⟨D, ⟨hp, Set.mem_univ _⟩, ?_⟩
   intro z hz
   exact Prod.ext (hd hz.1) rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.Manifold
 
 end

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
+public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
+public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -62,8 +65,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- The literal restriction of the original disk through a supplied local
-source chart. No extension of that chart outside its source is chosen. -/
 def diskThroughSourceChart (u : C(closedDisk, M)) {n : WithTop ℕ∞}
     (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ n)
     (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source) : C(closedDisk, M) :=
@@ -71,8 +72,8 @@ def diskThroughSourceChart (u : C(closedDisk, M)) {n : WithTop ℕ∞}
     (u.continuous.comp diskRetraction_lipschitz.continuous).comp
       (e.contMDiffOn_toFun.continuousOn.mono hsrc).domRestrict⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 theorem diskThroughSourceChart_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
@@ -102,8 +103,8 @@ theorem diskThroughSourceChart_range
   rintro _ ⟨z, rfl⟩
   exact huW (mem_range_self (diskRetraction (e z)))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianDiskArea_diskThroughSourceChart
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
@@ -141,11 +142,8 @@ theorem riemannianDiskArea_diskThroughSourceChart
     _ = riemannianArea g (diskExtension u) (interior (e '' Metric.closedBall (0 : ℂ) 1)) := by rw [hint]
     _ = _ := setIntegral_congr_set (interior_ae_eq_of_null_frontier hnull)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Paste an arbitrary genuine disk filling through one local source chart.
-The metric, exact outer trace and exterior are unchanged. The area is the old
-area minus the actual chart patch plus the actual filling area. -/
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_sourceChart_disk_replacement
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u d : C(closedDisk, M))
     {L C : ℝ≥0}
@@ -333,8 +331,6 @@ private theorem diskExtension_eq_on_sphere_of_trace_eq
   rw [hq] at heq
   exact (diskExtension_coe u q).trans (heq.trans (diskExtension_coe v q).symm)
 
-/-- Strict improvement of the literal chart restriction transfers to the
-original disk without choosing any global source reparameterization. -/
 theorem exists_disk_area_lt_of_sourceChart_competitor
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u d : C(closedDisk, M))
     {L C : ℝ≥0}

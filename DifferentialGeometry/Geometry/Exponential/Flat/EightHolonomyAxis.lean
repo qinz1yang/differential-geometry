@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
-import Mathlib.GroupTheory.PGroup
+module
 
-/-!
-An actual eight-element point subgroup of a free positive lattice affine group preserves an
-unoriented line. Its nontrivial two-group center supplies an actual motion lift and nonzero
-screw vector; central conjugation and the actual rotation orders preserve that line.
--/
+public import Mathlib.GroupTheory.PGroup
+public import DifferentialGeometry.Geometry.Exponential.Flat.RotationNormalizerAxis
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -46,7 +44,7 @@ theorem affineFree_eight_subgroup_axis (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   have ho : orderOf g.val.linearIsometryEquiv = 2 ∨
       orderOf g.val.linearIsometryEquiv = 3 ∨ orderOf g.val.linearIsometryEquiv = 4 ∨
       orderOf g.val.linearIsometryEquiv = 6 := by
-    rcases affineFree_linear_order_cases G b hb hfree g (hpos g) with h | h
+    rcases affineFree_linear_order_cases G b hb g (hpos g) with h | h
     · exact False.elim (hgn (orderOf_eq_one_iff.mp h))
     · exact h
   obtain ⟨p, q, hp, hfix⟩ := exists_affineAxis_point g.val
@@ -64,4 +62,4 @@ theorem affineFree_eight_subgroup_axis (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   exact crystallographic_normalizer_preserves_axis g.val.linearIsometryEquiv (rho a)
     ho (hpos g) (Or.inl hcL) q hq hfix
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

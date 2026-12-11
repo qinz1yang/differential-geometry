@@ -1,12 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
+module
 
-/-!
-# Consumer: every strong-edge centre is noncollapsed at its own normalized scale
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
 
-From `eventually_edge_coordinates_with_analytic_data`: on ONE tail and scale, the finite strong-edge
-family `Je` covers every strong edge within `Δρ(j)`, and at every centre the normalized unit ball
-`B(p, 1)` of `ρ(p)⁻² g` has positive volume (LPA01's uniform lower bound `v_*/(24 ∫₀¹ sinh²)`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -14,30 +10,20 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology NNReal
-open DifferentialGeometry.Topology.Ehresmann
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.Approximation
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe uE uH u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **Consumer: noncollapsed strong-edge centres.** See the module docstring. -/
 theorem eventually_edge_centres_noncollapsed (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
@@ -66,19 +52,19 @@ theorem eventually_edge_centres_noncollapsed (hdim : Module.finrank ℝ E = 3) :
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          CurvatureRadius.curvatureRadius (g i) p) →
       ∀ (K : ℕ) (A : ℝ → ℝ → ℝ), (∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) →
         (∀ i (p : X i) v, 0 < v → v < 4 * Real.pi / 3 → (α i)⁻¹ ≤ v →
           ∀ C, 0 < C → C < α i → ∀ k ≤ K,
-          ∀ y ∈ riemannianBallOf (g i) p (C * firstVolumeScale (g i) p v),
+          ∀ y ∈ riemannianBallOf (g i) p (C * Comparison.Volume.firstVolumeScale (g i) p v),
             curvatureDerivativeNorm (g i) k y ≤
-              A C v * (firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
+              A C v * (Comparison.Volume.firstVolumeScale (g i) p v ^ (k + 2))⁻¹) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p, ∃ Je : Set (X i), Je.Finite ∧
         (∀ a : X i, @isEdgePoint.{u, 0} (X i)
           ((mX i).rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s →
           ∃ j ∈ Je, dist a j < Δ * ρ j) ∧
-        ∀ p ∈ Je, 0 < (ballVolume (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p 1).toReal := by
+        ∀ p ∈ Je, 0 < (DifferentialGeometry.Geometry.Measure.ballVolume (normalizedCenterMetric (g i) (ρ p) (hρpos p)) p 1).toReal := by
   obtain ⟨a₂, ha₂, h⟩ := eventually_edge_coordinates_with_analytic_data.{uE, uH, u}
     (E := E) (H := H) (I := I) hdim
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩

@@ -1,51 +1,45 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+module
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.Defs
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
+
 
 noncomputable section
 
 open scoped Manifold ContDiff
-
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def tangentFlatLinear (g : SmoothRiemannianMetric I M) (x : M) :
-    TangentSpace I x →ₗ[Real] Module.Dual Real (TangentSpace I x) where
-  toFun v := (g.inner x v).toLinearMap
-  map_add' v w := by
-    ext u
-    change g.inner x (v + w) u = g.inner x v u + g.inner x w u
-    simp
-  map_smul' c v := by
-    ext u
-    change g.inner x (c • v) u = c • g.inner x v u
-    simp
-
 omit [FiniteDimensional ℝ E] in
 @[simp] theorem tangentFlatLinear_apply
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
-    tangentFlatLinear (I := I) g x v w = g.inner x v w := by
+    MetricData.tangentFlatLinear (I := I) g x v w = g.inner x v w := by
   rfl
 
 omit [FiniteDimensional ℝ E] in
 theorem tangentFlatLinear_injective
     (g : SmoothRiemannianMetric I M) (x : M) :
-    Function.Injective (tangentFlatLinear (I := I) g x) := by
+    Function.Injective (MetricData.tangentFlatLinear (I := I) g x) := by
   intro v w hvw
   have hzero : forall z : TangentSpace I x, g.inner x (v - w) z = 0 := by
     intro z
@@ -64,7 +58,7 @@ theorem tangentFlatLinear_injective
 def tangentFlatEquiv (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x ≃ₗ[Real] Module.Dual Real (TangentSpace I x) :=
   LinearMap.linearEquivOfInjective
-    (tangentFlatLinear (I := I) g x)
+    (MetricData.tangentFlatLinear (I := I) g x)
     (tangentFlatLinear_injective (I := I) g x)
     Subspace.dual_finrank_eq.symm
 
@@ -74,14 +68,8 @@ def tangentFlatEquiv (g : SmoothRiemannianMetric I M) (x : M) :
     tangentFlatEquiv (I := I) g x v w = g.inner x v w := by
   rfl
 
-structure TangentMetricData
-    (g : SmoothRiemannianMetric I M) (x : M) where
-  metric : MetricFiberData (TangentSpace I x)
-  realizes_inner : forall X Y : TangentSpace I x,
-    metric.inner X Y = g.inner x X Y
-
 def tangentMetricData (g : SmoothRiemannianMetric I M) (x : M) :
-    TangentMetricData (I := I) g x where
+    MetricData.TangentMetricData (I := I) g x where
   metric :=
     { flat := tangentFlatEquiv (I := I) g x
       symm := by
@@ -96,17 +84,11 @@ def tangentMetricData (g : SmoothRiemannianMetric I M) (x : M) :
     intro X Y
     rfl
 
-namespace TangentMetricData
+namespace MetricData.TangentMetricData
 
-theorem inner_eq
-    {g : SmoothRiemannianMetric I M} {x : M} (D : TangentMetricData (I := I) g x)
-    (X Y : TangentSpace I x) :
-    D.metric.inner X Y = g.inner x X Y :=
-  D.realizes_inner X Y
-
-end TangentMetricData
+end MetricData.TangentMetricData
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Fiber

@@ -1,13 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Vanishing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityRegularity
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
-open scoped _root_.Manifold Topology ContDiff
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -75,4 +80,4 @@ theorem forward_uniqueness_cutoff_energy_tendsto_zero_initial
   simpa only [ContinuousWithinAt, density_eq_zero_of_eq (I := I) g₁ g₂ heq,
     mul_zero, integral_zero] using hc
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

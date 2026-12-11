@@ -1,9 +1,14 @@
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+
+public section
 
 namespace DifferentialGeometry.Topology
 
 open Set _root_.Topology
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H}
@@ -28,7 +33,7 @@ theorem exists_regular_band_homeomorph {f : M → ℝ} (hf : ContMDiff I 𝓘(�
         · exact ⟨le_rfl, hab.le⟩
         · exact ⟨hab.le, le_rfl⟩
       nondegenerate := fun x hx hcrit => (hreg x ⟨hx.1.le, hx.2.le⟩ hcrit).elim }
-  obtain ⟨D, -, -, -⟩ := exists_gradientLikeStrip hM le_rfl hab le_rfl hM.regular
+  obtain ⟨D, -, -, -⟩ := exists_gradientLikeStrip hM le_rfl le_rfl hM.regular
     (∅ : Finset M) (by
       intro x
       simp only [Finset.notMem_empty, false_iff, not_and]
@@ -99,7 +104,7 @@ theorem exists_regular_level_collar [CompactSpace M] {f : M → ℝ}
         ∀ (hmem : c ∈ Icc (c - δ) (c + δ)) (x : f ⁻¹' {c}),
           (Φ (x, ⟨c, hmem⟩)).1 = x.1 := by
   have hclosed : IsClosed {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x} := by
-    simpa only [Set.compl_ofPred, not_not] using (MorseExistence.isOpen_regular hf).isClosed_compl
+    simpa only [Set.compl_ofPred, not_not] using (Morse.Strip.Foundations.isOpen_regular hf).isClosed_compl
   have hcritical : IsCompact (f '' {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x}) :=
     hclosed.isCompact.image hf.continuous
   have hc : c ∉ f '' {x | DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x} := by

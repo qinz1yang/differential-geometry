@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+
+public section
 
 set_option autoImplicit false
 
@@ -11,14 +15,12 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-namespace Analysis
+namespace Topology.Manifold.PartialDiffeomorph
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- A finite Taylor polynomial with invertible first derivative gives a smooth
-partial diffeomorphism in prescribed neighborhoods, with the original finite jet. -/
 theorem exists_partialDiffeomorph_finiteTaylorPolynomial
     {f : E → F} {x : E} {r : ℕ}
     (hf : ContDiffAt ℝ r f x) (hr : 1 ≤ r)
@@ -27,11 +29,11 @@ theorem exists_partialDiffeomorph_finiteTaylorPolynomial
     (hV : IsOpen V) (hfx : f x ∈ V) :
     ∃ τ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, F) E F ∞,
       x ∈ τ.source ∧ τ.source ⊆ U ∧ τ.target ⊆ V ∧
-      (τ : E → F) = finiteTaylorPolynomial f x r ∧
+      (τ : E → F) = Analysis.finiteTaylorPolynomial f x r ∧
       τ x = f x ∧ fderiv ℝ τ x = fderiv ℝ f x ∧
       ∀ k ≤ r, iteratedFDeriv ℝ k τ x = iteratedFDeriv ℝ k f x := by
   obtain ⟨e, hxe, heU, heV, heP, he, hei, hex, heD, hejets⟩ :=
-    exists_smooth_localEquiv_finiteTaylorPolynomial hf hr hDf hU hx hV hfx
+    Analysis.exists_smooth_localEquiv_finiteTaylorPolynomial hf hr hDf hU hx hV hfx
   let τ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, F) E F ∞ :=
     { toPartialEquiv := e.toPartialEquiv
       open_source := e.open_source
@@ -40,7 +42,7 @@ theorem exists_partialDiffeomorph_finiteTaylorPolynomial
       contMDiffOn_invFun := hei.contMDiffOn }
   exact ⟨τ, hxe, heU, heV, heP, hex, heD, hejets⟩
 
-end Analysis
+end Topology.Manifold.PartialDiffeomorph
 
 namespace Manifold
 
@@ -53,9 +55,6 @@ variable {E F : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-/-- At interior points, an invertible finite jet is realized by a smooth local
-diffeomorphism. Both coordinate charts are fixed at the original point and image;
-the original map is only assumed to have the stated finite regularity. -/
 theorem exists_partialDiffeomorph_eq_finiteJet
     {f : M → N} {p : M} {r : ℕ}
     (hf : ContMDiffAt I J r f p) (hr : 1 ≤ r)
@@ -106,7 +105,7 @@ theorem exists_partialDiffeomorph_eq_finiteJet
     change d.symm (d (f p)) ∈ V
     rwa [hd_inv]
   obtain ⟨τ, hxτ, hτU, hτV, _, hτx, hτD, hτjets⟩ :=
-    Analysis.exists_partialDiffeomorph_finiteTaylorPolynomial
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_partialDiffeomorph_finiteTaylorPolynomial
       hfcoord hr hcoordInv hUc hxUc hVd hfxVd
   let Φ := (c.trans τ).trans d.symm
   have hpΦ : p ∈ Φ.source := by

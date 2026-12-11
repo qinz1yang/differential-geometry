@@ -1,32 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinatePullback
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Topology.Sequences.EventualDiagonal
+module
 
-/-!
-# LFR14 consumer adapter (a): a quasi-inverse of the SAME comparison maps
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinatePullback
+public import DifferentialGeometry.Geometry.Metric.Approximation.QuasiInverse
 
-The external review of the LFR14 design (`build-logs/inbox/review-lfr14.md` §2 on LFR15, item 5(a)
-of the dispositions): the coordinate tracking of LFR15 (A:26086) must use approximations paired with
-the ACTUAL maps `jᵢ` of LFR14, not an unrelated family taken from `PointedGHConverges`. T0 hides
-its own approximations, so they are rebuilt from T0's clauses: pointedness, distortion `→ 0`,
-injectivity on the sources and the strict-radius coverage give, on buffer balls, an EXACT left
-inverse `hᵢ` of `jᵢ`, which is a pointed ball approximation `X_{φ i} ⊇ B(pᵢ,Rᵢ) → N` with
-`Rᵢ → ∞`, `εᵢ → 0`.
-
-* `exists_pointedBallApprox_of_injOn_of_distortion`: one map; the inverse of an injective map with
-  distortion `< ε` on `B(q,b)` whose image covers `B̄(p,R)` is a pointed ball approximation.
-* `exists_quasiInverse_of_comparison_maps`: a sequence; after a finite index shift `T` (for early
-  indices no pointed ball approximation need exist at any scale) the inverses form a sequence with
-  `Rᵢ → ∞`, `εᵢ → 0`, `jᵢ` maps bounded sets into the balls, and `hᵢ ∘ jᵢ = id` eventually on every
-  bounded set. Diagonal: `Filter.exists_tendsto_atTop_eventually_diagonal`.
-* `exists_finite_cheeger_gromov_limit_with_quasiInverse`: T0 (re-indexed by the shift) together with
-  such quasi-inverses of its own maps `j i`.
-* `exists_finite_cheeger_gromov_limit_with_coordinate_pullback` (LFR15, coordinate clause): T0's
-  limit `N` with LFR15's splittings `Φᵢ` of the sources is an exact product `F × W`, and
-  `(Φᵢ ∘ jᵢ)_F → e_F` uniformly on bounded sets for the SAME `jᵢ`. This removes the DATA arguments
-  (`f`, `j`, `hdom`, `hround`) of `exists_product_limit_with_coordinate_pullback`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -35,57 +13,13 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 
-/-- **Inverse of an almost isometric injective map.** If `f q = p`, `f` is injective with
-distortion `< ε` on `B(q,b)` and `f (B(q,b)) ⊇ B̄(p,R)`, with `0 < ε < R` and `R + ε ≤ b`, then the
-inverse of `f` on `B̄(p,R)` is a pointed ball approximation `B̄(p,R) → (N,q)` with error `ε`, and it
-is an exact left inverse of `f` on `B(q,b)`. -/
-theorem exists_pointedBallApprox_of_injOn_of_distortion
-    {N Y : Type*} [MetricSpace N] [MetricSpace Y] {q : N} {p : Y} {f : N → Y} (hfq : f q = p)
-    {R ε b : ℝ} (hε : 0 < ε) (hεR : ε < R) (hRb : R + ε ≤ b)
-    (hinj : InjOn f (ball q b))
-    (hdist : ∀ x ∈ ball q b, ∀ y ∈ ball q b, |dist (f x) (f y) - dist x y| < ε)
-    (hcov : closedBall p R ⊆ f '' ball q b) :
-    ∃ h : PointedBallApprox p q R ε,
-      ∀ x ∈ ball q b, ∀ hx : dist (f x) p ≤ R, h.toFun ⟨f x, hx⟩ = x := by
-  have hpre : ∀ y : BallCarrier p R, ∃ x ∈ ball q b, f x = y.val := fun y =>
-    hcov (mem_closedBall.mpr y.2)
-  choose s hs hfs using hpre
-  have hqb : q ∈ ball q b := mem_ball_self (by linarith)
-  have hspec : ∀ x ∈ ball q b, ∀ hx : dist (f x) p ≤ R, s ⟨f x, hx⟩ = x := fun x hx hfx =>
-    hinj (hs _) hx (hfs _)
-  have hfqR : dist (f q) p ≤ R := by rw [hfq, dist_self]; linarith
-  refine ⟨⟨hε, hεR, s, ?_, ?_, ?_⟩, hspec⟩
-  · calc s _ = s ⟨f q, hfqR⟩ := congrArg s (Subtype.ext hfq.symm)
-      _ = q := hspec q hqb hfqR
-  · intro y y'
-    have h := hdist (s y) (hs y) (s y') (hs y')
-    rw [hfs, hfs] at h
-    rw [abs_sub_comm]
-    exact h
-  · intro z hz
-    have hzb : z ∈ ball q b := mem_ball.mpr (by linarith)
-    have hfz : dist (f z) p ≤ R := by
-      have h := hdist z hzb q hqb
-      rw [hfq] at h
-      linarith [(abs_lt.mp h).2]
-    refine ⟨⟨f z, hfz⟩, ?_⟩
-    rw [hspec z hzb hfz, dist_self]
-    exact hε
-
-/-- **Quasi-inverses of comparison maps.** Let `j i : N → Y i` be pointed (`j i q = p i`),
-eventually injective on every ball `B(q,b)`, with distortion `→ 0` on every ball and the
-strict-radius coverage `B(pᵢ,a) ⊆ jᵢ(B(q,b))` (`a < b`) eventually. Then after an index shift `T`
-there are pointed ball approximations `h i : B̄(p_{i+T}, Rᵢ) → (N,q)` with `Rᵢ → ∞`, `εᵢ → 0`,
-such that on every bounded set eventually `j_{i+T}` lands in `B̄(p_{i+T}, Rᵢ)` and
-`hᵢ ∘ j_{i+T} = id`. -/
 theorem exists_quasiInverse_of_comparison_maps
     {N : Type*} [MetricSpace N] {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
     (q : N) (p : ∀ i, Y i) (j : ∀ i, N → Y i) (hpt : ∀ i, j i q = p i)
@@ -99,7 +33,6 @@ theorem exists_quasiInverse_of_comparison_maps
           ∀ᶠ i in atTop, ∀ x ∈ K, dist (j (i + T) x) (p (i + T)) ≤ R i) ∧
         (∀ K : Set N, Bornology.IsBounded K →
           ∀ᶠ i in atTop, ∀ x ∈ K, (h i).extendToWholeSpace (j (i + T) x) = x) := by
-  -- the stage predicate at level `m`
   let P : ℕ → ℕ → Prop := fun m i =>
     InjOn (j i) (ball q ((m : ℝ) + 3)) ∧
     (∀ x ∈ ball q ((m : ℝ) + 3), ∀ y ∈ ball q ((m : ℝ) + 3),
@@ -120,20 +53,20 @@ theorem exists_quasiInverse_of_comparison_maps
     obtain ⟨hi1, hi2, hi3⟩ := hPi i
     have hm := hm0 i
     have hlt : 1 / (m i + 2) < m i + 1 := by
-      rw [div_lt_iff₀ (by linarith)]
-      nlinarith
+      rw [div_lt_iff₀ (by linarith only [hm])]
+      nlinarith only [hm]
     have hle : 1 / (m i + 2) ≤ 1 := by
-      rw [div_le_one (by linarith)]
-      linarith
-    exact exists_pointedBallApprox_of_injOn_of_distortion (hpt (i + T)) (by positivity) hlt
-      (by linarith) hi1 hi2 ((closedBall_subset_ball (by linarith)).trans hi3)
+      rw [div_le_one (by linarith only [hm])]
+      linarith only [hm]
+    exact DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox.exists_of_injOn_of_distortion
+      (hpt (i + T)) (by positivity) hlt (by linarith only [hle]) hi1 hi2
+      ((closedBall_subset_ball (by linarith only [hm])).trans hi3)
   choose h hh using hex
   have hmt : Tendsto m atTop atTop := tendsto_natCast_atTop_atTop.comp hst
   refine ⟨T, fun i => m i + 1, fun i => 1 / (m i + 2), tendsto_atTop_add_const_right _ 1 hmt,
     ?_, h, ?_⟩
   · have h2 : Tendsto (fun i => m i + 2) atTop atTop := tendsto_atTop_add_const_right _ 2 hmt
     simpa only [one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp h2
-  -- the common good tail on a bounded set
   have hgood : ∀ K : Set N, Bornology.IsBounded K → ∀ᶠ i in atTop, ∀ x ∈ K,
       x ∈ ball q (m i + 3) ∧ dist (j (i + T) x) (p (i + T)) ≤ m i + 1 := by
     intro K hK
@@ -141,24 +74,20 @@ theorem exists_quasiInverse_of_comparison_maps
     filter_upwards [hmt.eventually_ge_atTop (C + 1)] with i hi x hx
     have hxq : dist x q ≤ C := mem_closedBall.mp (hC hx)
     have hm := hm0 i
-    have hxb : x ∈ ball q (m i + 3) := mem_ball.mpr (by linarith)
-    have hqb : q ∈ ball q (m i + 3) := mem_ball_self (by linarith)
+    have hxb : x ∈ ball q (m i + 3) := mem_ball.mpr (by linarith only [hxq, hm, hi])
+    have hqb : q ∈ ball q (m i + 3) := mem_ball_self (by linarith only [hm])
     refine ⟨hxb, ?_⟩
     have hd := (hPi i).2.1 x hxb q hqb
     rw [hpt (i + T)] at hd
     have hle : 1 / (m i + 2) ≤ 1 := by
-      rw [div_le_one (by linarith)]
-      linarith
+      rw [div_le_one (by linarith only [hm])]
+      linarith only [hm]
     linarith [(abs_lt.mp hd).2]
   refine ⟨fun K hK => (hgood K hK).mono fun i hi x hx => (hi x hx).2, fun K hK => ?_⟩
   filter_upwards [hgood K hK] with i hi x hx
   rw [(h i).extendToWholeSpace_apply _ (hi x hx).2]
   exact hh i x (hi x hx).1 (hi x hx).2
 
-/-- **LFR14 with quasi-inverses of its own maps (T0 + (c5′)).** The package of
-`exists_finite_cheeger_gromov_limit` (for a subsequence `φ`) together with pointed ball
-approximations `h i : B̄(p_{φ i}, Rᵢ) → (N, q)`, `Rᵢ → ∞`, `εᵢ → 0`, such that on every bounded
-set eventually `j i` lands in `B̄(p_{φ i}, Rᵢ)` and `hᵢ ∘ jᵢ = id`. -/
 theorem exists_finite_cheeger_gromov_limit_with_quasiInverse
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -174,7 +103,7 @@ theorem exists_finite_cheeger_gromov_limit_with_quasiInverse
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -195,7 +124,7 @@ theorem exists_finite_cheeger_gromov_limit_with_quasiInverse
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -227,11 +156,6 @@ theorem exists_finite_cheeger_gromov_limit_with_quasiInverse
     fun R' ε' hε' => hT.eventually (hdist R' ε' hε'),
     fun a b ha hab => hT.eventually (hcov a b ha hab), R, ε, hR, hε, h, hdom, hinv⟩
 
-/-- **LFR15, coordinate clause, for LFR14's own maps.** Under the hypotheses of T0 and LFR15's
-splittings `Φᵢ : X i → F × Zᵢ` (Kleiner–Lott approximations with errors `δᵢ → 0`), the package of
-T0 holds, and the SAME limit `N` is an exact product `e : N ≃ᵢ F × W` (`W` proper complete, the
-pointed limit of the factors along a further subsequence `χ`) with `(Φ ∘ j)_F → e_F` uniformly on
-bounded sets, for the SAME maps `j`. -/
 theorem exists_finite_cheeger_gromov_limit_with_coordinate_pullback
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -247,10 +171,10 @@ theorem exists_finite_cheeger_gromov_limit_with_coordinate_pullback
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {F : Type v} [MetricSpace F] [ProperSpace F] {a : F} {Z : ℕ → Type w}
     [∀ i, MetricSpace (Z i)] {b : ∀ i, Z i} {δ : ℕ → ℝ}
-    (Φ : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
@@ -272,7 +196,7 @@ theorem exists_finite_cheeger_gromov_limit_with_coordinate_pullback
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -307,4 +231,4 @@ theorem exists_finite_cheeger_gromov_limit_with_coordinate_pullback
   exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist, hcov,
     W, m, w, χ, hχ, hWp, hWc, hzW, e, he, hcoord⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

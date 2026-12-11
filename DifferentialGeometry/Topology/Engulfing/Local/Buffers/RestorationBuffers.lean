@@ -1,4 +1,20 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanLocalStep
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Tactic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.Semicontinuity.Michael
+public import Mathlib.Topology.TietzeExtension
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

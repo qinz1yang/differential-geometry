@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.CrosscutExists
-import DifferentialGeometry.External.Schoenflies.CrosscutEncloses
+module
+
+public import DifferentialGeometry.External.Schoenflies.CrosscutExists
+public import DifferentialGeometry.External.Schoenflies.CrosscutEncloses
+
+@[expose] public section
 
 /-!
 # `lem:outer-chain`, with nothing assumed

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
-import DifferentialGeometry.Topology.SimplicialSet.RealizationCellInduction
+module
+
+public import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
+public import DifferentialGeometry.Topology.SimplicialSet.RealizationCellInduction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,7 +13,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
@@ -25,13 +29,11 @@ theorem quasiIso_realizationChainMap_of_finite (X : _root_.SSet.{u}) [X.Finite] 
   · intro n A B g r b h hBoundary hA
     exact quasiIso_realizationChainMap_of_cell R h hBoundary hA
 
-
 def realizationHomologyIso (X : _root_.SSet.{u}) [X.Finite] (n : ℕ) :
     X.homology R n ≅
       ((singularHomologyFunctor (ModuleCat.{u} k) n).obj R).obj (_root_.SSet.toTop.obj X) := by
   have : QuasiIso (realizationChainMap X R) := quasiIso_realizationChainMap_of_finite R X
   exact isoOfQuasiIsoAt (realizationChainMap X R) n
-
 
 @[simp]
 theorem realizationHomologyIso_hom (X : _root_.SSet.{u}) [X.Finite] (n : ℕ) :
@@ -54,4 +56,4 @@ theorem realizationHomologyIso_naturality {X Y : _root_.SSet.{u}} [X.Finite] [Y.
     congrArg (fun v ↦ _root_.HomologicalComplex.homologyMap v n)
       (realizationChainMap_naturality f R)
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

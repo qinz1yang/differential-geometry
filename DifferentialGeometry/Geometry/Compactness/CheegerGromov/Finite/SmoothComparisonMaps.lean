@@ -1,36 +1,15 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullbackSequence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
-import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+module
 
-/-!
-# LFR48: smooth buffered comparison maps on the finite limit (binding)
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianImageContainment
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullbackSequence
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.PartialDiffeomorphApproximation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SourceChartConvergence
 
-Blueprint LFR48 (master207A.tex:29037–29094). The input is the output of LFR14 (T0,
-`exists_finite_cheeger_gromov_limit`) for one subsequence, as explicit data: a proper smooth
-carrier `N` with a `C^{K-1}` metric `G`, a base point `q`, and pointed `C^K` partial
-diffeomorphisms `j i : N → X i` whose sources exhaust `N`, with `C^{K-1}` convergence of the
-pulled-back metric coefficients in every extended chart and pointed distortion `→ 0` on balls.
-
-* `exists_smooth_comparison_maps_of_finite_limit`: there are SMOOTH pointed partial
-  diffeomorphisms `jt i` on buffered open sources (compact closure inside the source of `j i`),
-  `C⁰`-close to `j i` within `1/(i+1)`, whose sources exhaust `N`, with the SAME `C^{K-1}`
-  coefficient convergence to `G` in every extended chart, the same distortion control, and the
-  strict-radius coverage `B(pᵢ, a) ⊆ jt i (B(q, b))` for `0 < a < b`.
-
-Route (the blueprint's proof): for each `i`, T1 + T2
-(`exists_smooth_partialDiffeomorph_seq_near_isCompact`) near the largest integral ball
-`closedBall q (ρ i)` inside the source of `j i`; a countable family of charts `xs a` of `N`
-(Lindelöf) and of pieces `closedBall (u l) (2/(r+1))` (a dense sequence `u`); T2b
-(`eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp`) on each piece; one diagonal index
-`nn i` making the source coordinate change `A = φ ∘ j i⁻¹ ∘ jt i ∘ φ⁻¹` `1/(i+1)`-close to the
-identity in `C^K` on the first `i` admissible pieces; T3
-(`mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq`) on each piece; the chart transfer
-`mapCPConvergenceOn_chartCoeff_of_limit_charts` from the countable family to every chart; the
-coverage from LFR10 (`eventually_riemannian_ball_subset_image_of_localDiffeomorph`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -39,9 +18,11 @@ noncomputable section
 open Bundle Set Filter Metric Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+
+universe w
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -49,7 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ i, IsManifold 𝓘(ℝ, E) ∞ (X i)] [∀ i, T2Space (TangentBundle 𝓘(ℝ, E) (X i))]
   [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
 
-/-- **LFR48 (binding on the output of LFR14).** -/
 theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, E) (X i))
     (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) (p : ∀ i, X i)
@@ -60,7 +40,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     (hpt : ∀ i, q ∈ (j i).source ∧ j i q = p i)
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hcoef : ∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt 𝓘(ℝ, E) x).target →
-      MapCPConvergenceOn L (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
         (fun i => pullbackMetricCoefficients (g i)
           ((j i : N → X i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
         (chartCoeff G x))
@@ -72,7 +52,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       (∀ i, ∀ x ∈ (jt i).source, dist (jt i x) (j i x) < 1 / ((i : ℝ) + 1)) ∧
       (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (jt i).source) ∧
       (∀ (x : N) (L : Set E), IsCompact L → L ⊆ (extChartAt 𝓘(ℝ, E) x).target →
-        MapCPConvergenceOn L (K - 1)
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
           (fun i => pullbackMetricCoefficients (g i)
             ((jt i : N → X i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
           (chartCoeff G x)) ∧
@@ -84,7 +64,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
   have hKle : ((K : ℕ) : ℕ∞ω) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
   have hKK : K - 1 + 1 = K := by omega
   have : IsManifold 𝓘(ℝ, E) K N := IsManifold.of_le hKle
-  -- Step A: the integral buffers `closedBall q (ρ i)` and the approximations of T1 + T2
   let ρ : ℕ → ℕ := fun i =>
     Nat.findGreatest (fun k : ℕ => closedBall q (k : ℝ) ⊆ (j i).source) i
   have hρsrc : ∀ i, closedBall q (ρ i : ℝ) ⊆ (j i).source := by
@@ -103,13 +82,12 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     intro C hC
     obtain ⟨R, hR⟩ := hC.isBounded.subset_closedBall q
     filter_upwards [hρ ⌈R⌉₊] with i hi
-    exact hR.trans (closedBall_subset_closedBall ((Nat.le_ceil R).trans (by exact_mod_cast hi)))
+    exact hR.trans (_root_.Metric.closedBall_subset_closedBall ((Nat.le_ceil R).trans (by exact_mod_cast hi)))
   have hpack := fun i =>
-    Topology.Manifold.SmoothApproximation.exists_smooth_partialDiffeomorph_seq_near_isCompact
+    Topology.Manifold.SmoothApproximation.exists_smooth_partialDiffeomorph_seq_near_compact
       (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) hK (j i) (isCompact_closedBall q (ρ i : ℝ)) (hρsrc i)
       (mem_closedBall_self (Nat.cast_nonneg (ρ i)))
   choose O hO hCO hOc hOj hs hsm hspt hsun hsconv hsev using hpack
-  -- Step B: a countable family of charts and a dense sequence of centres
   obtain ⟨T, hTc, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable
     (fun x : N => (extChartAt 𝓘(ℝ, E) x).source) (fun x => isOpen_extChartAt_source x)
   have hTmem : ∀ y : N, ∃ x ∈ T, y ∈ (extChartAt 𝓘(ℝ, E) x).source := by
@@ -130,7 +108,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     obtain ⟨a, rfl⟩ := hx
     exact ⟨a, hyx⟩
   obtain ⟨u, hu⟩ := TopologicalSpace.exists_dense_seq E
-  -- admissible pieces and the closeness condition on them
   let Adm : ℕ → ℕ → E → ℝ → Prop := fun i a c δ =>
     closedBall c (3 * δ) ⊆ (extChartAt 𝓘(ℝ, E) (xs a)).target ∧
       MapsTo (extChartAt 𝓘(ℝ, E) (xs a)).symm (closedBall c (2 * δ)) (O i)
@@ -140,14 +117,14 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       MapsTo (fun y => (j i).symm (hs i n ((extChartAt 𝓘(ℝ, E) (xs a)).symm y)))
         (closedBall c (2 * δ)) (extChartAt 𝓘(ℝ, E) (xs a)).source ∧
       ∀ r ≤ K, ∀ y ∈ closedBall c (2 * δ),
-        mapDerivNorm r (fun y => extChartAt 𝓘(ℝ, E) (xs a)
+        Analysis.Calculus.MapConvergence.mapDerivNorm r (fun y => extChartAt 𝓘(ℝ, E) (xs a)
           ((j i).symm (hs i n ((extChartAt 𝓘(ℝ, E) (xs a)).symm y)))) id y ≤ 1 / ((i : ℝ) + 1)
   have hQ : ∀ i a c δ, 0 < δ → Adm i a c δ → ∀ᶠ n in atTop, Q i n a c δ := by
     intro i a c δ hδ hadm
     have hL : IsCompact (closedBall c (2 * δ)) := isCompact_closedBall _ _
     have hLO : closedBall c (2 * δ) ⊆ (extChartAt 𝓘(ℝ, E) (xs a)).target ∩
         (extChartAt 𝓘(ℝ, E) (xs a)).symm ⁻¹' O i := fun y hy =>
-      ⟨hadm.1 (closedBall_subset_closedBall (by linarith) hy), hadm.2 hy⟩
+      ⟨hadm.1 (_root_.Metric.closedBall_subset_closedBall (by linarith only [hδ]) hy), hadm.2 hy⟩
     obtain ⟨hcap, hcv⟩ :=
       Topology.Manifold.SmoothApproximation.eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp
         le_rfl (j i) (hO i) (subset_closure.trans (hOj i)) (fun n => (hsm i n).of_le hKle)
@@ -164,8 +141,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     positivity
   have hpc : ∀ a l r : ℕ, pc (Nat.pair a (Nat.pair l r)) = (a, u l, 1 / ((r : ℝ) + 1)) := by
     intro a l r
-    simp [pc, Nat.unpair_pair]
-  -- Step C: the diagonal choice
+    simp only [pc, Nat.unpair_pair]
   have hgood : ∀ i, ∀ᶠ n in atTop,
       (∃ d : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (X i) ∞,
         d.source = O i ∧ d.target = hs i n '' O i ∧ (d : N → X i) = hs i n) ∧
@@ -203,7 +179,6 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
      by
       rw [hdx, hspt i (nn i)]
       exact (hpt i).2⟩
-  -- distortion
   have hddist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (d i x) (d i y) - dist x y| < ε := by
     intro R ε hε
@@ -224,8 +199,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     calc |dist (d i x) (d i y) - dist x y|
         ≤ |dist (d i x) (d i y) - dist (j i x) (j i y)| + |dist (j i x) (j i y) - dist x y| :=
           abs_sub_le _ _ _
-      _ < ε := by linarith
-  -- coverage (LFR10)
+      _ < ε := by linarith only [h1, h2, hsmall, h3, h4, hi0]
   have hdcov : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
       ball (p i) a ⊆ (d i : N → X i) '' ball q b := by
     intro a b _ hab
@@ -236,11 +210,10 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       exact (d i).isLocalDiffeomorphAt _ _ _ (hi (ball_subset_closedBall x.2))
     exact Geometry.Metric.eventually_riemannian_ball_subset_image_of_localDiffeomorph g hmetric
       (fun i => (d i : N → X i)) q p (fun i => (hdpt i).2) hloc (fun η hη => hddist b η hη) hab
-  -- Step D: coefficient convergence on one piece of one chart of the family
   have hpiece : ∀ a l r : ℕ,
       closedBall (u l) (3 * (1 / ((r : ℝ) + 1))) ⊆ (extChartAt 𝓘(ℝ, E) (xs a)).target →
       ∀ D : Set E, IsCompact D → D ⊆ ball (u l) (1 / ((r : ℝ) + 1)) →
-      MapCPConvergenceOn D (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1)
         (fun i => pullbackMetricCoefficients (g i)
           ((d i : N → X i) ∘ (extChartAt 𝓘(ℝ, E) (xs a)).symm))
         (chartCoeff G (xs a)) := by
@@ -252,7 +225,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     have hcomp2 : IsCompact (ψ.symm '' closedBall c (2 * δ)) :=
       (isCompact_closedBall c (2 * δ)).image_of_continuousOn
         ((continuousOn_extChartAt_symm (xs a)).mono
-          ((closedBall_subset_closedBall (by linarith)).trans hval))
+          ((_root_.Metric.closedBall_subset_closedBall (by linarith only [hδpos])).trans hval))
     have hcomp3 : IsCompact (ψ.symm '' closedBall c (3 * δ)) :=
       (isCompact_closedBall c (3 * δ)).image_of_continuousOn
         ((continuousOn_extChartAt_symm (xs a)).mono hval)
@@ -267,8 +240,8 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       refine ⟨hadm, h hadm, lt_of_le_of_lt ?_ hi1⟩
       exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hii1 1)
     let A : ℕ → E → E := fun i y => ψ ((j i).symm (hs i (nn i) (ψ.symm y)))
-    have hDW : D ⊆ ball c (2 * δ) := hDb.trans (ball_subset_ball (by linarith))
-    have hWV : ball c (2 * δ) ⊆ ball c (3 * δ) := ball_subset_ball (by linarith)
+    have hDW : D ⊆ ball c (2 * δ) := hDb.trans (_root_.Metric.ball_subset_ball (by linarith only [hδpos]))
+    have hWV : ball c (2 * δ) ⊆ ball c (3 * δ) := _root_.Metric.ball_subset_ball (by linarith only [hδpos])
     have hf : ∀ᶠ i in atTop, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) (K - 1 + 1 : ℕ)
         ((j i : N → X i) ∘ ψ.symm) (ball c (3 * δ)) := by
       filter_upwards [hexh _ hcomp3] with i hi
@@ -281,7 +254,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
         (by exact_mod_cast hKK.le) (isOpen_extChartAt_target (xs a))
         (contMDiffOn_extChartAt_symm (xs a))).mono (ball_subset_closedBall.trans hval)
     have hconvV : ∀ S : Set E, IsCompact S → S ⊆ ball c (3 * δ) →
-        MapCPConvergenceOn S (K - 1)
+        Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1)
           (fun i => pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ ψ.symm))
           (chartCoeff G (xs a)) := fun S hS hSV =>
       hcoef (xs a) S hS (hSV.trans (ball_subset_closedBall.trans hval))
@@ -295,7 +268,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
             (ball c (2 * δ)) :=
           ((hsm i (nn i)).of_le hKle).comp ((contMDiffOn_extChartAt_symm (xs a)).mono
             (ball_subset_closedBall.trans
-              ((closedBall_subset_closedBall (by linarith)).trans hval)))
+              ((_root_.Metric.closedBall_subset_closedBall (by linarith only [hδpos])).trans hval)))
             fun y hy => hadm.2 (ball_subset_closedBall hy)
         have h2 : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) K
             (fun y => (j i).symm (hs i (nn i) (ψ.symm y))) (ball c (2 * δ)) :=
@@ -308,7 +281,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
         exact h
       · intro y hy
         have h0 := hQ4 0 (Nat.zero_le K) y (ball_subset_closedBall hy)
-        rw [mapDerivNorm, norm_iteratedFDeriv_zero] at h0
+        rw [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero] at h0
         rw [mem_ball] at hy ⊢
         have h5 : dist (A i y) y < δ := by
           rw [dist_eq_norm]
@@ -316,13 +289,13 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
         calc dist (A i y) c ≤ dist (A i y) y + dist y c := dist_triangle _ _ _
           _ < δ + 2 * δ := add_lt_add h5 hy
           _ = 3 * δ := by ring
-    have hA : MapCPConvergenceOn D (K - 1 + 1) A id := by
+    have hA : Analysis.Calculus.MapConvergence.MapCPConvergenceOn D (K - 1 + 1) A id := by
       intro ε hε
       obtain ⟨i1, hi1⟩ := exists_nat_one_div_lt hε
       obtain ⟨i0, hi0⟩ := eventually_atTop.mp (hev.and (eventually_ge_atTop i1))
       refine ⟨i0, fun i hi r' hr' y hy => ?_⟩
       obtain ⟨⟨_, ⟨_, _, hQ4⟩, _⟩, hii1⟩ := hi0 i hi
-      refine (hQ4 r' (by omega) y (ball_subset_closedBall (hDW hy))).trans ?_
+      refine (hQ4 r' (hKK ▸ hr') y (ball_subset_closedBall (hDW hy))).trans ?_
       refine le_trans ?_ hi1.le
       exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hii1 1)
     have hT3 := mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq g (m := K - 1)
@@ -339,11 +312,10 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     rw [ψ.left_inv hz2,
       show j i ((j i).symm (hs i (nn i) (ψ.symm z))) = hs i (nn i) (ψ.symm z) from
         (j i).toPartialEquiv.right_inv hz1, hdx]
-  -- Step E: transfer from the countable family to every chart
   let σ : ℕ → PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E N K := fun a =>
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) K (xs a)).symm
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt 𝓘(ℝ, E) K (xs a)).symm
   let jK : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (X i) K := fun i =>
-    DifferentialGeometry.PartialDiffeomorph.ofLE (d i) hKle
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE (d i) hKle
   have hcover : ∀ y : N, ∃ a, y ∈ (σ a).target := by
     intro y
     obtain ⟨a, ha⟩ := hxcov y
@@ -358,11 +330,11 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (σ a) u' w) = chartCoeff G (xs a) u' v w :=
     fun _ _ _ _ _ => rfl
   have hconvσ : ∀ a (S : Set E), IsCompact S → S ⊆ (σ a).source →
-      MapCPConvergenceOn S (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1)
         (fun i => pullbackMetricCoefficients (g i) ((jK i : N → X i) ∘ σ a))
         (chartCoeff G (xs a)) := by
     intro a S hS hSt
-    refine GC.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion
+    refine DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.mapCPConvergenceOn_of_isCompact_subset_sUnion
       (S := {V | ∃ l r : ℕ, closedBall (u l) (3 * (1 / ((r : ℝ) + 1))) ⊆
         (extChartAt 𝓘(ℝ, E) (xs a)).target ∧ V = ball (u l) (1 / ((r : ℝ) + 1))}) ?_ ?_ hS ?_
     · rintro _ ⟨l, r, -, rfl⟩
@@ -382,7 +354,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
         calc dist z y ≤ dist z (u l) + dist (u l) y := dist_triangle _ _ _
           _ < ε := by
             rw [dist_comm (u l) y]
-            linarith
+            linarith only [hz, hr, hl]
       · rw [mem_ball]
         exact hl
   refine ⟨d, hdpt, fun i => ⟨by rw [hdsrc i]; exact hOc i, by rw [hdsrc i]; exact hOj i⟩,
@@ -392,4 +364,55 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
   exact mapCPConvergenceOn_chartCoeff_of_limit_charts hK G g σ hcover
     (fun a => chartCoeff G (xs a)) hb hG jK hdsub hconvσ x hL hLt
 
-end DifferentialGeometry.CheegerGromovCompactness
+theorem exists_finite_cheeger_gromov_limit_with_smooth_comparison_maps
+    (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
+    (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
+    {X : ℕ → Type w} [∀ i, MetricSpace (X i)]
+    [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (X i)]
+    [∀ i, IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (X i)]
+    [∀ i, SigmaCompactSpace (X i)]
+    [∀ i, T2Space (TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (X i))]
+    [∀ i, CompleteSpace (X i)] [∀ i, ConnectedSpace (X i)]
+    (g : ∀ i, SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (X i))
+    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
+    (p : ∀ i, X i)
+    (hvol : ∀ i, ENNReal.ofReal v ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
+      𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (X i) (g i) (riemannianBallOf (g i) (p i) r))
+    (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧
+    ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
+      letI := mN
+      letI := cN
+      ∃ (_ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ N)
+        (G : ContMDiffRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ((K - 1 : ℕ) : ℕ∞ω)
+          (EuclideanSpace ℝ (Fin n))
+          (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) : N → Type _))
+        (q : N)
+        (jt : ∀ i, PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+          𝓘(ℝ, EuclideanSpace ℝ (Fin n)) N (X (φ i)) ∞),
+        ProperSpace N ∧ ConnectedSpace N ∧
+        (∀ i, q ∈ (jt i).source ∧ jt i q = p (φ i)) ∧
+        (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (jt i).source) ∧
+        (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
+          L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
+            (fun i => pullbackMetricCoefficients (g (φ i))
+              ((jt i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
+            (chartCoeff G x)) ∧
+        (∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
+          |dist (jt i x) (jt i y) - dist x y| < ε) ∧
+        (∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
+          ball (p (φ i)) a ⊆ (jt i : N → X (φ i)) '' ball q b) := by
+  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, -, -, hpt, hexh, hcoef, hdist, -⟩ :=
+    exists_finite_cheeger_gromov_limit n K hn hK hr hv A hA g hmetric p hvol hcurv
+  let := mN
+  let := cN
+  have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
+    ⟨by rw [finrank_euclideanSpace_fin]; omega⟩
+  obtain ⟨jt, hjpt, -, -, hjexh, hjcoef, hjdist, hjcov⟩ :=
+    exists_smooth_comparison_maps_of_finite_limit (X := fun i => X (φ i)) hK
+      (fun i => g (φ i)) (fun i => hmetric (φ i)) (fun i => p (φ i)) G q j hpt hexh hcoef hdist
+  exact ⟨φ, hφ, N, mN, cN, hMN, G, q, jt, hprop, hconn, hjpt, hjexh, hjcoef, hjdist, hjcov⟩
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

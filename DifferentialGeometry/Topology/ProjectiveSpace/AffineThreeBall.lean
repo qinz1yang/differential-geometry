@@ -1,14 +1,42 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.AffineThree
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.AffineThree
+import all DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 section
-open private realProjectiveThreeSplit realProjectiveThreeScalarLine
-  realProjectiveThreeScalarLine_apply realProjectiveThreeScalarLine_smul
-  twoSphereProdRealVector twoSphereProdRealVector_ne_zero twoSphereProdRealToThreeSphere
-  twoSphereProdRealToThreeSphere_coe realProjectiveThreeNorthVector realProjectiveThreeNorthPole
-  from DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+open DifferentialGeometry (realProjectiveThreeSplit realProjectiveThreeScalarLine realProjectiveThreeScalarLine_apply realProjectiveThreeScalarLine_smul twoSphereProdRealVector twoSphereProdRealVector_ne_zero twoSphereProdRealToThreeSphere twoSphereProdRealToThreeSphere_coe realProjectiveThreeNorthVector realProjectiveThreeNorthPole)
 
 noncomputable section
 
@@ -182,7 +210,6 @@ theorem realProjectiveThreeAffineBall_complement_eq_cylinder_image
     exact (realProjectiveThreeCylinderMap_not_mem_affineBall_iff hL p).mpr
       (abs_le.mpr hp.2)
 
-
 end DifferentialGeometry
 
 end
@@ -197,7 +224,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
 
-private def projectiveAffineBallScale (L : ℝ) (hL : L ≠ 0) :
+def projectiveAffineBallScale (L : ℝ) (hL : L ≠ 0) :
     (EuclideanSpace ℝ (Fin 3)) ≃ₘ⟮𝓡 3, 𝓡 3⟯ EuclideanSpace ℝ (Fin 3) where
   toFun x := L⁻¹ • x
   invFun x := L • x
@@ -219,7 +246,9 @@ def realProjectiveThreeAffineBall (L : ℝ) (hL : L ≠ 0) :
 
 @[simp] theorem realProjectiveThreeAffineBall_apply (L : ℝ) (hL : L ≠ 0)
     (x : EuclideanSpace ℝ (Fin 3)) :
-    realProjectiveThreeAffineBall L hL x = realProjectiveThreeAffineBallMap L x := rfl
+    realProjectiveThreeAffineBall L hL x = realProjectiveThreeAffineBallMap L x := by
+  rw [realProjectiveThreeAffineBall]
+  rfl
 
 @[simp] theorem realProjectiveThreeAffineBall_source (L : ℝ) (hL : L ≠ 0) :
     (realProjectiveThreeAffineBall L hL).source = Set.univ := by

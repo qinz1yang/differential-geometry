@@ -3,11 +3,89 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
+
+public section
+
+public section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+open Classical in
+theorem IsCombinatorialManifoldWithBoundary.space_subset_interior_of_faces_notMem_boundary
+    [FiniteDimensional ℝ E] {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces]
+    (hK : IsCombinatorialManifoldWithBoundary 3 K) (hn : Module.finrank ℝ E = 3)
+    (hLK : L.faces ⊆ K.faces)
+    (hL : ∀ s ∈ L.faces, s ∉ (boundaryComplex 3 K).faces) :
+    L.space ⊆ interior K.space := by
+  have hfront : frontier K.space = (boundaryComplex 3 K).space :=
+    frontier_space_eq_boundaryComplex_space_of_finrank (n := 2) hn K hK
+  intro x hx
+  have hxK : x ∈ K.space := space_mono_of_faces_subset hLK hx
+  refine (mem_interior_iff_notMem_frontier hxK).mpr ?_
+  rw [hfront]
+  intro hxB
+  obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex L hx
+  exact notMem_space_of_notMem_faces (boundaryComplex_faces_subset 3 K)
+    (hLK hs) (hL s hs) hxs hxB
+
+open Classical in
+theorem IsCombinatorialManifoldWithBoundary.space_subset_interior_derivedNeighborhood
+    [FiniteDimensional ℝ E] {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces]
+    (hK : IsCombinatorialManifoldWithBoundary 3 K) (hn : Module.finrank ℝ E = 3)
+    (hLK : L.faces ⊆ K.faces)
+    (hL : ∀ s ∈ L.faces, s ∉ (boundaryComplex 3 K).faces) :
+    L.space ⊆ interior (PiecewiseLinear.derivedNeighborhood K L).space := by
+  intro x hx
+  have hxint : x ∈ interior K.space :=
+    hK.space_subset_interior_of_faces_notMem_boundary hn hLK hL hx
+  have hnhds : (PiecewiseLinear.derivedNeighborhood K L).space ∈ nhdsWithin x K.space :=
+    derivedNeighborhood_mem_nhdsWithin hLK hx
+  rw [nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp hxint)] at hnhds
+  exact mem_interior_iff_mem_nhds.mpr hnhds
+
+open Classical in
+theorem IsCombinatorialManifoldWithBoundary.exists_isPLBall_arcNeighborhood
+    [FiniteDimensional ℝ E] {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces]
+    (hK : IsCombinatorialManifoldWithBoundary 3 K) (hn : Module.finrank ℝ E = 3)
+    {n : ℕ} {v : ℕ → E}
+    (hvert : ∀ i ≤ n, ({v i} : Finset E) ∈ K.faces)
+    (hedge : ∀ i < n, ({v i, v (i + 1)} : Finset E) ∈ K.faces)
+    (hinj : ∀ i ≤ n, ∀ j ≤ n, v i = v j → i = j)
+    (hinterior : ∀ j ≤ 2 * n, arcChainFace v j ∉ (boundaryComplex 3 K).faces) :
+    ∃ Ab : Geometry.SimplicialComplex ℝ E,
+      Ab.faces.Finite ∧ IsPLBall 3 Ab.space ∧
+      (arcComplexIn K v n).space ⊆ interior Ab.space ∧
+      Ab.space ⊆ K.space ∧
+      Ab.space ∈ nhdsSetWithin (arcComplexIn K v n).space K.space := by
+  let Ab := PiecewiseLinear.derivedNeighborhood K (arcComplexIn K v n)
+  have hfin : Ab.faces.Finite := by
+    simpa only [Ab] using PiecewiseLinear.derivedNeighborhood_faces_finite K (arcComplexIn K v n)
+  have hball : IsPLBall 3 Ab.space := by
+    simpa only [Ab] using hK.isPLBall_derivedNeighborhood_arcComplexIn hvert hedge hinj
+  have hsub : (arcComplexIn K v n).space ⊆ interior Ab.space := by
+    simpa only [Ab] using
+      hK.space_subset_interior_derivedNeighborhood hn
+        (arcComplexIn_faces_subset K v n) (by
+          rintro s ⟨-, j, hj, rfl⟩
+          exact hinterior j hj)
+  have hsubK : Ab.space ⊆ K.space := by
+    simpa only [Ab] using derivedNeighborhood_space_subset K (arcComplexIn K v n)
+  refine ⟨Ab, hfin, hball, hsub, hsubK, ?_⟩
+  exact Filter.mem_inf_of_inter (subset_interior_iff_mem_nhdsSet.mp hsub)
+    (Filter.mem_principal_self K.space) inter_subset_left
+
+end DifferentialGeometry.Topology.PiecewiseLinear
 
 open Set Filter
 
@@ -22,16 +100,10 @@ theorem arcComplexIn_space_subset_interior_of_interior_faces [FiniteDimensional 
     {n : ℕ} {v : ℕ → E}
     (hinterior : ∀ j ≤ 2 * n, arcChainFace v j ∉ (boundaryComplex 3 K).faces) :
     (arcComplexIn K v n).space ⊆ interior K.space := by
-  intro x hx
-  have hxK : x ∈ K.space :=
-    space_mono_of_faces_subset (arcComplexIn_faces_subset K v n) hx
-  apply (mem_interior_iff_notMem_frontier hxK).mpr
-  rw [frontier_space_eq_boundaryComplex_space_of_finrank (n := 2) hn K hK]
-  intro hxB
-  obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex (arcComplexIn K v n) hx
-  obtain ⟨hsK, j, hj, rfl⟩ := hs
-  exact notMem_space_of_notMem_faces (boundaryComplex_faces_subset 3 K) hsK
-    (hinterior j hj) hxs hxB
+  exact hK.space_subset_interior_of_faces_notMem_boundary hn
+    (arcComplexIn_faces_subset K v n) (by
+      rintro s ⟨-, j, hj, rfl⟩
+      exact hinterior j hj)
 
 open Classical in
 theorem arcComplexIn_space_subset_interior_derivedNeighborhood_of_interior_faces
@@ -41,13 +113,10 @@ theorem arcComplexIn_space_subset_interior_derivedNeighborhood_of_interior_faces
     (hinterior : ∀ j ≤ 2 * n, arcChainFace v j ∉ (boundaryComplex 3 K).faces) :
     (arcComplexIn K v n).space ⊆
       interior (PiecewiseLinear.derivedNeighborhood K (arcComplexIn K v n)).space := by
-  intro x hx
-  have hxint := arcComplexIn_space_subset_interior_of_interior_faces hn hK hinterior hx
-  have hKn : K.space ∈ nhds x := mem_interior_iff_mem_nhds.mp hxint
-  obtain ⟨U, hU, hUsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp
-    (derivedNeighborhood_mem_nhdsWithin (arcComplexIn_faces_subset K v n) hx)
-  apply mem_interior_iff_mem_nhds.mpr
-  exact mem_of_superset (inter_mem hU hKn) hUsub
+  exact hK.space_subset_interior_derivedNeighborhood hn
+    (arcComplexIn_faces_subset K v n) (by
+      rintro s ⟨-, j, hj, rfl⟩
+      exact hinterior j hj)
 
 open Classical in
 theorem IsCombinatorialManifoldWithBoundary.exists_isPLBall_neighborhood_arcComplexIn
@@ -59,11 +128,9 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLBall_neighborhood_arcComp
     (hinj : ∀ i ≤ n, ∀ j ≤ n, v i = v j → i = j)
     (hinterior : ∀ j ≤ 2 * n, arcChainFace v j ∉ (boundaryComplex 3 K).faces) :
     ∃ C : Set E, IsPLBall 3 C ∧ (arcComplexIn K v n).space ⊆ interior C ∧ C ⊆ K.space := by
-  refine ⟨(PiecewiseLinear.derivedNeighborhood K (arcComplexIn K v n)).space,
-    hK.isPLBall_derivedNeighborhood_arcComplexIn hvert hedge hinj, ?_,
-    derivedNeighborhood_space_subset K (arcComplexIn K v n)⟩
-  exact arcComplexIn_space_subset_interior_derivedNeighborhood_of_interior_faces
-    hn hK hinterior
+  obtain ⟨Ab, -, hball, hsub, hsubK, -⟩ :=
+    hK.exists_isPLBall_arcNeighborhood hn hvert hedge hinj hinterior
+  exact ⟨Ab.space, hball, hsub, hsubK⟩
 
 open Classical in
 theorem exists_isLocallyFiniteRegularNeighborhoodOf_nonempty_arc :

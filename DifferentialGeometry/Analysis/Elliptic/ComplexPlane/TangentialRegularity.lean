@@ -1,8 +1,255 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.DerivativeRecovery
-import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeExtension
-import DifferentialGeometry.Analysis.Complex.BoundaryTrace
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
+public import DifferentialGeometry.Analysis.Complex.BoundaryTrace
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskRegularity
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+public import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeExtension
+public import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
+public import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
+
+@[expose] public section
+
+section DerivativeRecoverySource
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology NNReal
+namespace DifferentialGeometry.Analysis.Elliptic
+
+variable {E F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+private theorem laplacian_jet_recurrence
+    {s : Set ℂ} (hs : IsOpen s) {f h : ℂ → F} {n : ℕ}
+    (hf : ContDiffOn ℝ (n + 2) f s) (hΔ : EqOn (Laplacian.laplacian f) h s)
+    {x : ℂ} (hx : x ∈ s) (v : Fin n → ℂ) :
+    iteratedFDeriv ℝ n h x v =
+      iteratedFDeriv ℝ (n + 2) f x (Fin.cons 1 (Fin.cons 1 v)) +
+        iteratedFDeriv ℝ (n + 2) f x (Fin.cons Complex.I (Fin.cons Complex.I v)) := by
+  have he : Laplacian.laplacian f =ᶠ[𝓝 x] h := by
+    filter_upwards [hs.mem_nhds hx] with y hy
+    exact hΔ hy
+  rw [← (he.iteratedFDeriv ℝ n).eq_of_nhds,
+    ← ((hf x hx).contDiffAt (hs.mem_nhds hx)).laplacian_iteratedFDeriv,
+    InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
+  simp only [add_apply]
+  rw [iteratedFDeriv_two_iteratedFDeriv_apply, iteratedFDeriv_two_iteratedFDeriv_apply]
+
+private theorem exists_perm_of_bool_count_eq
+    {N : ℕ} (v w : Fin N → Bool)
+    (hc : (Finset.univ.filter fun i => v i = true).card =
+      (Finset.univ.filter fun i => w i = true).card) :
+    ∃ σ : Equiv.Perm (Fin N), ∀ i, w (σ i) = v i := by
+  classical
+  obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_map_finset_eq
+    (Finset.univ.filter fun i => v i = true) (Finset.univ.filter fun i => w i = true) hc
+  refine ⟨σ, ?_⟩
+  intro i
+  have hm : w (σ i) = true ↔ v i = true := by
+    have hmem := congrArg (fun t : Finset (Fin N) => σ i ∈ t) hσ
+    simpa only [Finset.mem_map_equiv, Finset.mem_filter, Finset.mem_univ, true_and,
+      Equiv.symm_apply_apply] using Iff.of_eq hmem.symm
+  cases hv : v i <;> cases hw : w (σ i) <;> simp_all
+
+private def normalCount {N : ℕ} (v : Fin N → Bool) : ℕ := ∑ i, if v i then 1 else 0
+
+private def normalTuple (N j : ℕ) : Fin N → Bool := fun i => decide (i.val < j)
+
+private def complexDirection (b : Bool) : ℂ := if b then Complex.I else 1
+
+private theorem normalCount_le {N : ℕ} (v : Fin N → Bool) : normalCount v ≤ N := by
+  calc
+    _ ≤ ∑ _ : Fin N, 1 := Finset.sum_le_sum (fun i _ => by split <;> omega)
+    _ = N := by simp
+
+private theorem normalCount_cons {N : ℕ} (b : Bool) (v : Fin N → Bool) :
+    normalCount (Fin.cons b v) = (if b then 1 else 0) + normalCount v := by
+  unfold normalCount
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.cons_zero, Fin.cons_succ]
+
+private theorem normalCount_normalTuple {N j : ℕ} (hj : j ≤ N) :
+    normalCount (normalTuple N j) = j := by
+  induction N generalizing j with
+  | zero =>
+    have hj0 : j = 0 := by omega
+    subst j
+    simp [normalCount]
+  | succ N ih =>
+    cases j with
+    | zero => simp [normalCount, normalTuple]
+    | succ j =>
+      have ht : normalTuple (N + 1) (j + 1) = Fin.cons true (normalTuple N j) := by
+        ext i
+        refine Fin.cases ?_ (fun i => ?_) i <;> simp [normalTuple]
+      rw [ht, normalCount_cons, ih (by omega)]
+      simp [add_comm]
+
+private theorem iteratedFDeriv_eq_of_normalCount_eq
+    {f : ℂ → F} {x : ℂ} {N : ℕ} (hf : ContDiffAt ℝ N f x)
+    {v w : Fin N → Bool} (hc : normalCount v = normalCount w) :
+    iteratedFDeriv ℝ N f x (fun i => complexDirection (v i)) =
+      iteratedFDeriv ℝ N f x (fun i => complexDirection (w i)) := by
+  have hcard : (Finset.univ.filter fun i => v i = true).card =
+      (Finset.univ.filter fun i => w i = true).card := by
+    simpa only [normalCount, Finset.card_filter, Bool.cond_eq_ite] using hc
+  obtain ⟨σ, hσ⟩ := exists_perm_of_bool_count_eq v w hcard
+  have he := congrArg (fun A => A (fun i => complexDirection (w i))) (hf.iteratedFDeriv_perm σ)
+  simpa only [ContinuousMultilinearMap.domDomCongr_apply, hσ] using he
+
+private theorem exists_holder_eval
+    {X H : Type*} [PseudoEMetricSpace X] [NormedAddCommGroup H] [NormedSpace ℝ H]
+    {N : ℕ} {s : Set X} {A : X → H [×N]→L[ℝ] F} {K α : ℝ≥0}
+    (hA : HolderOnWith K α A s) (v : Fin N → H) :
+    ∃ C : ℝ≥0, HolderOnWith C α (fun x => A x v) s := by
+  let L := ContinuousMultilinearMap.apply ℝ (fun _ : Fin N => H) F v
+  refine ⟨‖L‖₊ * K, ?_⟩
+  have hh := L.lipschitzWith.holderWith.comp_holderOnWith hA
+  simpa only [Function.comp_def, one_mul, NNReal.coe_one, NNReal.rpow_one] using! hh
+
+private theorem holder_sub
+    {X H : Type*} [PseudoMetricSpace X] [NormedAddCommGroup H]
+    {s : Set X} {a b : X → H} {K L α : ℝ≥0}
+    (ha : HolderOnWith K α a s) (hb : HolderOnWith L α b s) :
+    HolderOnWith (K + L) α (fun x => a x - b x) s := by
+  exact HolderWith.restrict_iff.mp
+    (DifferentialGeometry.Analysis.Schauder.holderWith_sub ha.holderWith hb.holderWith)
+
+private theorem exists_holderOnWith_normalTuple
+    {s : Set ℂ} (hs : IsOpen s) {f h : ℂ → F} {n : ℕ}
+    (hf : ContDiffOn ℝ (n + 2) f s) (hΔ : EqOn (Laplacian.laplacian f) h s)
+    {K L α : ℝ≥0} (hH : HolderOnWith K α (iteratedFDeriv ℝ n h) s)
+    (hV : HolderOnWith L α
+      (iteratedFDeriv ℝ 2 (fun z => iteratedFDeriv ℝ n f z (fun _ => (1 : ℂ)))) s) :
+    ∀ j ≤ n + 2, ∃ C : ℝ≥0, HolderOnWith C α
+      (fun z => iteratedFDeriv ℝ (n + 2) f z
+        (fun i => complexDirection (normalTuple (n + 2) j i))) s := by
+  have hfa (x : ℂ) (hx : x ∈ s) : ContDiffAt ℝ (n + 2 : ℕ) f x := by
+    simpa using (hf x hx).contDiffAt (hs.mem_nhds hx)
+  have hbase (a b : Bool) : ∃ C : ℝ≥0, HolderOnWith C α
+      (fun z => iteratedFDeriv ℝ (n + 2) f z
+        (fun i => complexDirection ((Fin.cons a (Fin.cons b (fun _ : Fin n => false)) : Fin (n + 2) → Bool) i))) s := by
+    obtain ⟨C, hC⟩ := exists_holder_eval hV ![complexDirection a, complexDirection b]
+    have he (z : ℂ) (hz : z ∈ s) :
+        iteratedFDeriv ℝ 2 (fun z => iteratedFDeriv ℝ n f z (fun _ => (1 : ℂ))) z
+          ![complexDirection a, complexDirection b] =
+        iteratedFDeriv ℝ (n + 2) f z
+          (fun i => complexDirection ((Fin.cons a (Fin.cons b (fun _ : Fin n => false)) : Fin (n + 2) → Bool) i)) := by
+      rw [iteratedFDeriv_two_apply_const (hfa z hz)]
+      congr 1
+      ext i
+      refine Fin.cases ?_ (fun i => Fin.cases ?_ (fun j => ?_) i) i <;> rfl
+    refine ⟨C, ?_⟩
+    intro x hx y hy
+    dsimp only
+    rw [← he x hx, ← he y hy]
+    exact hC x hx y hy
+  intro j
+  induction j using Nat.strong_induction_on with
+  | ind j ih =>
+    intro hj
+    by_cases hj2 : j ≤ 2
+    · let a : Bool := decide (0 < j)
+      let b : Bool := decide (1 < j)
+      obtain ⟨C, hC⟩ := hbase a b
+      have hc : normalCount (normalTuple (n + 2) j) =
+          normalCount (Fin.cons a (Fin.cons b (fun _ : Fin n => false))) := by
+        rw [normalCount_normalTuple hj, normalCount_cons, normalCount_cons]
+        simp [a, b, normalCount]
+        split_ifs <;> omega
+      refine ⟨C, ?_⟩
+      intro x hx y hy
+      dsimp only
+      rw [iteratedFDeriv_eq_of_normalCount_eq (hfa x hx) hc,
+        iteratedFDeriv_eq_of_normalCount_eq (hfa y hy) hc]
+      exact hC x hx y hy
+    · have hj3 : 3 ≤ j := by omega
+      have hjn : j - 2 ≤ n := by omega
+      let t := normalTuple n (j - 2)
+      have hct : normalCount t = j - 2 := normalCount_normalTuple hjn
+      have hc1 : normalCount (Fin.cons false (Fin.cons false t)) =
+          normalCount (normalTuple (n + 2) (j - 2)) := by
+        rw [normalCount_cons, normalCount_cons, hct, normalCount_normalTuple (by omega)]
+        simp
+      have hcI : normalCount (normalTuple (n + 2) j) =
+          normalCount (Fin.cons true (Fin.cons true t)) := by
+        rw [normalCount_normalTuple hj, normalCount_cons, normalCount_cons, hct]
+        simp only [↓reduceIte]
+        omega
+      obtain ⟨A, hA⟩ := ih (j - 2) (by omega) (by omega)
+      obtain ⟨B, hB⟩ := exists_holder_eval hH (fun i => complexDirection (t i))
+      have hlow : HolderOnWith A α
+          (fun z => iteratedFDeriv ℝ (n + 2) f z
+            (Fin.cons 1 (Fin.cons 1 (fun i => complexDirection (t i))))) s := by
+        intro x hx y hy
+        dsimp only
+        have hc (z : ℂ) (hz : z ∈ s) :=
+          iteratedFDeriv_eq_of_normalCount_eq (hfa z hz) hc1
+        have hdir : (fun i => complexDirection ((Fin.cons false (Fin.cons false t) : Fin (n + 2) → Bool) i)) =
+            Fin.cons 1 (Fin.cons 1 (fun i => complexDirection (t i))) := by
+          ext i
+          refine Fin.cases ?_ (fun i => Fin.cases ?_ (fun j => ?_) i) i <;> rfl
+        rw [← hdir, hc x hx, hc y hy]
+        exact hA x hx y hy
+      have hrec (z : ℂ) (hz : z ∈ s) :
+          iteratedFDeriv ℝ (n + 2) f z
+            (fun i => complexDirection (normalTuple (n + 2) j i)) =
+          iteratedFDeriv ℝ n h z (fun i => complexDirection (t i)) -
+            iteratedFDeriv ℝ (n + 2) f z
+              (Fin.cons 1 (Fin.cons 1 (fun i => complexDirection (t i)))) := by
+        rw [iteratedFDeriv_eq_of_normalCount_eq (hfa z hz) hcI]
+        have hh := laplacian_jet_recurrence hs hf hΔ hz (fun i => complexDirection (t i))
+        rw [hh]
+        have hdir : (fun i => complexDirection ((Fin.cons true (Fin.cons true t) : Fin (n + 2) → Bool) i)) =
+            Fin.cons Complex.I (Fin.cons Complex.I (fun i => complexDirection (t i))) := by
+          ext i
+          refine Fin.cases ?_ (fun i => Fin.cases ?_ (fun j => ?_) i) i <;> rfl
+        rw [hdir]
+        abel
+      refine ⟨B + A, ?_⟩
+      intro x hx y hy
+      dsimp only
+      rw [hrec x hx, hrec y hy]
+      exact holder_sub hB hlow x hx y hy
+
+theorem exists_holderOnWith_iteratedFDeriv_of_laplacian_tangent
+    {s : Set ℂ} (hs : IsOpen s) {f h : ℂ → F} {n : ℕ}
+    (hf : ContDiffOn ℝ (n + 2) f s) (hΔ : EqOn (Laplacian.laplacian f) h s)
+    {K L α : ℝ≥0} (hH : HolderOnWith K α (iteratedFDeriv ℝ n h) s)
+    (hV : HolderOnWith L α
+      (iteratedFDeriv ℝ 2 (fun z => iteratedFDeriv ℝ n f z (fun _ => (1 : ℂ)))) s) :
+    ∃ C : ℝ≥0, HolderOnWith C α (iteratedFDeriv ℝ (n + 2) f) s := by
+  apply DifferentialGeometry.Analysis.Schauder.exists_holderOnWith_continuousMultilinearMap_of_basis
+    Complex.basisOneI
+  intro v
+  let w : Fin (n + 2) → Bool := fun i => decide (v i = 1)
+  obtain ⟨C, hC⟩ := exists_holderOnWith_normalTuple hs hf hΔ hH hV (normalCount w) (normalCount_le w)
+  have he (z : ℂ) (hz : z ∈ s) :
+      iteratedFDeriv ℝ (n + 2) f z (fun i => Complex.basisOneI (v i)) =
+        iteratedFDeriv ℝ (n + 2) f z
+          (fun i => complexDirection (normalTuple (n + 2) (normalCount w) i)) := by
+    have hw : (fun i => Complex.basisOneI (v i)) = fun i => complexDirection (w i) := by
+      ext i
+      generalize hv : v i = t
+      fin_cases t <;> simp [w, complexDirection, hv, Complex.basisOneI]
+    rw [hw]
+    apply iteratedFDeriv_eq_of_normalCount_eq (by simpa using (hf z hz).contDiffAt (hs.mem_nhds hz))
+    exact (normalCount_normalTuple (normalCount_le w)).symm
+  refine ⟨C, ?_⟩
+  intro x hx y hy
+  dsimp only
+  rw [he x hx, he y hy]
+  exact hC x hx y hy
+
+end DifferentialGeometry.Analysis.Elliptic
+end
+
+end DerivativeRecoverySource
+
+section TangentialRegularitySource
 
 noncomputable section
 open Set Filter Metric
@@ -39,7 +286,7 @@ private theorem exists_holderOnWith_fderivWithin_iteratedFDerivWithin_apply
   rw [he x hx, he y hy]
   simpa only [Function.comp_def, one_mul, NNReal.coe_one, NNReal.rpow_one] using! h x hx y hy
 
-private theorem halfDisk_geometry {R : ℝ} (hR : 0 < R) :
+theorem halfDisk_convex_uniqueDiffOn_closure {R : ℝ} (hR : 0 < R) :
     Convex ℝ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} ∧
       UniqueDiffOn ℝ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} ∧
       closure {z : ℂ | ‖z‖ < R ∧ 0 < z.im} = {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} := by
@@ -87,7 +334,7 @@ private theorem iteratedFDerivWithin_tangent_eq_zero_on_halfDisk
         (fun _ : Fin n => (1 : ℂ)) = 0 := by
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S := K ∩ ball (0 : ℂ) R
-  have hKD : UniqueDiffOn ℝ K := (halfDisk_geometry hR).2.1
+  have hKD : UniqueDiffOn ℝ K := (halfDisk_convex_uniqueDiffOn_closure hR).2.1
   have hSD : UniqueDiffOn ℝ S := hKD.inter isOpen_ball
   have hSeq : S = ball (0 : ℂ) R ∩ {z : ℂ | 0 ≤ z.im} := by
     ext z
@@ -141,7 +388,7 @@ private theorem fderivWithin_tangent_eq_zero_on_halfDisk
         (fun _ : Fin n => (1 : ℂ))) {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} (r : ℂ) Complex.I = 0 := by
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < R ∧ 0 < z.im}
-  obtain ⟨_, hKD, hcl⟩ := halfDisk_geometry hR
+  obtain ⟨_, hKD, hcl⟩ := halfDisk_convex_uniqueDiffOn_closure hR
   change closure S = K at hcl
   have hcl' : K ⊆ closure (interior K) := by
     have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
@@ -219,7 +466,7 @@ private theorem halfDisk_tangential_data
   dsimp only
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < R ∧ 0 < z.im}
-  have hK : UniqueDiffOn ℝ K := (halfDisk_geometry hR).2.1
+  have hK : UniqueDiffOn ℝ K := (halfDisk_convex_uniqueDiffOn_closure hR).2.1
   have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
     (isOpen_lt continuous_const Complex.continuous_im)
   have hSK : S ⊆ K := fun _ hz => ⟨hz.1.le, hz.2.le⟩
@@ -355,7 +602,6 @@ private theorem contDiffOn_succ_halfDisk_of_tangent_extension
   rw [hcl] at hnew hnewD
   exact ⟨hnew.of_le (by norm_cast), C, by simpa [Nat.add_assoc] using hnewD⟩
 
-
 theorem contDiffOn_succ_halfDisk_of_dirichlet
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {r R : ℝ} (hr : 0 < r) (hrR : r < R) {f g : ℂ → F} {n : ℕ}
@@ -376,7 +622,7 @@ theorem contDiffOn_succ_halfDisk_of_dirichlet
     exists_contDiff_two_extension_halfDisk_of_tangent_dirichlet hr hrR hf hfi hg hfg hzero
       hα hα1 hDf hDg
   exact contDiffOn_succ_halfDisk_of_tangent_extension hrR
-    (halfDisk_geometry (hr.trans hrR)).2.1 (halfDisk_geometry hr).2.2
+    (halfDisk_convex_uniqueDiffOn_closure (hr.trans hrR)).2.1 (halfDisk_convex_uniqueDiffOn_closure hr).2.2
     hf hfi hg hfg hα hDg hL hue
 
 theorem contDiffOn_succ_halfDisk_of_neumann
@@ -399,7 +645,7 @@ theorem contDiffOn_succ_halfDisk_of_neumann
     exists_contDiff_two_extension_halfDisk_of_tangent_neumann hr hrR hf hfi hg hfg hzero
       hα hα1 hDf hDg
   exact contDiffOn_succ_halfDisk_of_tangent_extension hrR
-    (halfDisk_geometry (hr.trans hrR)).2.1 (halfDisk_geometry hr).2.2
+    (halfDisk_convex_uniqueDiffOn_closure (hr.trans hrR)).2.1 (halfDisk_convex_uniqueDiffOn_closure hr).2.2
     hf hfi hg hfg hα hDg hL hue
 
 private theorem exists_holderOnWith_iteratedFDerivWithin_clm_comp
@@ -441,8 +687,8 @@ theorem contDiffOn_succ_halfDisk_of_mixed_linear_boundary
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < R ∧ 0 < z.im}
   let T : Set ℂ := {z | ‖z‖ ≤ r ∧ 0 ≤ z.im}
-  have hKD : UniqueDiffOn ℝ K := (halfDisk_geometry (hr.trans hrR)).2.1
-  have hTD : UniqueDiffOn ℝ T := (halfDisk_geometry hr).2.1
+  have hKD : UniqueDiffOn ℝ K := (halfDisk_convex_uniqueDiffOn_closure (hr.trans hrR)).2.1
+  have hTD : UniqueDiffOn ℝ T := (halfDisk_convex_uniqueDiffOn_closure hr).2.1
   have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
     (isOpen_lt continuous_const Complex.continuous_im)
   have hPDE (L : E →L[ℝ] E) : EqOn (Laplacian.laplacian (L ∘ f)) (L ∘ g) S := by
@@ -479,7 +725,6 @@ theorem contDiffOn_succ_halfDisk_of_mixed_linear_boundary
     iteratedFDerivWithin_add_apply (hP y hy) (hQ y hy) hTD hy]
   exact hsum ⟨x, hx⟩ ⟨y, hy⟩
 
-
 private theorem firstJet_forcing_data
     {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -506,7 +751,6 @@ private theorem firstJet_forcing_data
   apply (hA.of_le (by simp)).comp _ hmap
   exact contDiffOn_id.prodMk ((hu.of_le (by simp)).prodMk (hu.fderivWithin hsD le_rfl))
 
-
 theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     (P Q : F →L[ℝ] F) (hPQ : P + Q = ContinuousLinearMap.id ℝ F)
@@ -529,7 +773,7 @@ theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
       ∀ n : ℕ, ∃ C : ℝ≥0, HolderOnWith C α (iteratedFDerivWithin ℝ (n + 1) f
         {z : ℂ | ‖z‖ ≤ r ∧ 0 ≤ z.im}) {z : ℂ | ‖z‖ ≤ r ∧ 0 ≤ z.im} := by
   let T : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
-  have hTD : UniqueDiffOn ℝ T := (halfDisk_geometry (hr.trans hrR)).2.1
+  have hTD : UniqueDiffOn ℝ T := (halfDisk_convex_uniqueDiffOn_closure (hr.trans hrR)).2.1
   have hreg (n : ℕ) : ∀ ρ : ℝ, 0 < ρ → ρ < R →
       ContDiffOn ℝ (n + 1) f {z : ℂ | ‖z‖ ≤ ρ ∧ 0 ≤ z.im} ∧
         ∃ C : ℝ≥0, HolderOnWith C α (iteratedFDerivWithin ℝ (n + 1) f
@@ -539,7 +783,7 @@ theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
       intro ρ hρ hρR
       have hsub : {z : ℂ | ‖z‖ ≤ ρ ∧ 0 ≤ z.im} ⊆ T :=
         fun z hz => ⟨hz.1.trans hρR.le, hz.2⟩
-      have hρD := (halfDisk_geometry hρ).2.1
+      have hρD := (halfDisk_convex_uniqueDiffOn_closure hρ).2.1
       refine ⟨by simpa using hf.mono hsub, K, ?_⟩
       intro x hx y hy
       change edist (iteratedFDerivWithin ℝ 1 f _ x) (iteratedFDerivWithin ℝ 1 f _ y) ≤ _
@@ -555,8 +799,8 @@ theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
       obtain ⟨hfσ, C, hC⟩ := ih σ hσ hσR
       let S : Set ℂ := {z | ‖z‖ ≤ σ ∧ 0 ≤ z.im}
       have hsub : S ⊆ T := fun z hz => ⟨hz.1.trans hσR.le, hz.2⟩
-      have hSC : Convex ℝ S := (halfDisk_geometry hσ).1
-      have hSD : UniqueDiffOn ℝ S := (halfDisk_geometry hσ).2.1
+      have hSC : Convex ℝ S := (halfDisk_convex_uniqueDiffOn_closure hσ).1
+      have hSD : UniqueDiffOn ℝ S := (halfDisk_convex_uniqueDiffOn_closure hσ).2.1
       have hSK : IsCompact S := by
         apply (isCompact_closedBall (0 : ℂ) σ).of_isClosed_subset
           ((isClosed_le continuous_norm continuous_const).inter
@@ -595,3 +839,6 @@ theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
     fun n => (hreg n r hr hrR).2⟩
 
 end DifferentialGeometry.Analysis
+end
+
+end TangentialRegularitySource

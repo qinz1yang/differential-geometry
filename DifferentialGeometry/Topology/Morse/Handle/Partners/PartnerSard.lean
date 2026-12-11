@@ -1,15 +1,22 @@
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Function
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Topology.Morse.Handle.Partners
 
-open scoped Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart)
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart)
 
-namespace IndexOnePartner
+
 
 noncomputable section
 
@@ -26,12 +33,11 @@ theorem sardMap_circ (D : GradientLikeStrip I f a b crit) {p q : M} (hp : p ∈ 
     D.sardMap p hq ε c ε hp (fun i => circ2 t (Fin.cast hk i)) =
       rightFun D p hp ε c (leftLoop D q hq hk ε c t) := rfl
 
+omit [T2Space M] [I.Boundaryless] in
 theorem exists_angle_of_mem_leftModelSphere (D : GradientLikeStrip I f a b crit) {q : M}
     (hq : q ∈ crit) (hk : (D.chart q hq).k = 2) {ε : ℝ} (hε : 0 < ε) {y : Fin n → ℝ}
     (hy : y ∈ (D.chart q hq).leftModelSphere ε) :
     ∃ t : ℝ, y = (D.chart q hq).sphereParam ε (fun i => circ2 t (Fin.cast hk i)) := by
-  have _hT2 : T2Space M := inferInstance
-  have _hBl : I.Boundaryless := inferInstance
   set e := D.chart q hq with he
   obtain ⟨hw0, hwy⟩ := e.sphereParam_of_mem hε hy
   set w : Fin e.k → ℝ := (EuclideanSpace.equiv (Fin e.k) ℝ) (negPart e.hk y) with hw
@@ -57,16 +63,28 @@ theorem exists_angle_of_mem_leftModelSphere (D : GradientLikeStrip I f a b crit)
   refine ⟨Complex.arg z / (2 * Real.pi), ?_⟩
   have hang : 2 * Real.pi * (Complex.arg z / (2 * Real.pi)) = Complex.arg z := by
     field_simp
+  have hcos : ‖z‖ * Real.cos (Complex.arg z) = w (Fin.cast hk.symm 0) := by
+    have h := congrArg Complex.re (Complex.norm_mul_cos_add_sin_mul_I z)
+    rw [show (↑‖z‖ * (Complex.cos ↑(Complex.arg z) +
+        Complex.sin ↑(Complex.arg z) * Complex.I)).re =
+        ‖z‖ * Real.cos (Complex.arg z) by simp] at h
+    exact h
+  have hsin : ‖z‖ * Real.sin (Complex.arg z) = w (Fin.cast hk.symm 1) := by
+    have h := congrArg Complex.im (Complex.norm_mul_cos_add_sin_mul_I z)
+    rw [show (↑‖z‖ * (Complex.cos ↑(Complex.arg z) +
+        Complex.sin ↑(Complex.arg z) * Complex.I)).im =
+        ‖z‖ * Real.sin (Complex.arg z) by simp] at h
+    exact h
   have hwr : w = ‖z‖ • fun i => circ2 (Complex.arg z / (2 * Real.pi)) (Fin.cast hk i) := by
     funext i
     simp only [Pi.smul_apply, smul_eq_mul, circ2, hang]
     rcases hall i with h | h
     · subst h
       simp only [Fin.cast_cast, Fin.cast_eq_self, Matrix.cons_val_zero]
-      rw [Complex.cos_arg hz0, mul_div_cancel₀ _ hzn.ne']
+      exact hcos.symm
     · subst h
       simp only [Fin.cast_cast, Fin.cast_eq_self, Matrix.cons_val_one, Matrix.cons_val_zero]
-      rw [Complex.sin_arg, mul_div_cancel₀ _ hzn.ne']
+      exact hsin.symm
   have hne : (fun i => circ2 (Complex.arg z / (2 * Real.pi)) (Fin.cast hk i)) ≠ 0 := by
     intro h0
     apply hw0
@@ -93,9 +111,9 @@ theorem flow_eq_of_agree_along {g : M → ℝ} {a' b' : ℝ} {crit' : Finset M}
   have ht₀ : T / 2 ∈ Ioo (min 0 T) (max 0 T) := by
     rcases lt_or_gt_of_ne hT with h' | h'
     · rw [min_eq_right h'.le, max_eq_left h'.le]
-      constructor <;> linarith
+      constructor <;> linarith only [h']
     · rw [min_eq_left h'.le, max_eq_right h'.le]
-      constructor <;> linarith
+      constructor <;> linarith only [h']
   have hcT : c (T / 2) = D.flow (T / 2) x := by
     simp [hc, hy]
   have heq : EqOn (fun t => D.flow t x) c (Ioo (min 0 T) (max 0 T)) :=
@@ -121,7 +139,7 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
     (hr₀ : (D.chart q hq).r₀ ^ 2 < 2 * ε') (hR' : 2 * ε < (D.chart q hq).R' ^ 2)
     (hmodel : ∀ y, morseNorm n y ^ 2 ≤ 2 * ε → posPart (D.chart q hq).hk y = 0 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) (D.chart q hq).χ.symm ((D.chart q hq).χ y)
-        (D.V ((D.chart q hq).χ y)) = ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y) :
+        (D.V ((D.chart q hq).χ y)) = Strip.Foundations.modelField (D.chart q hq).k (D.chart q hq).r₀ y) :
     leftLoop D q hq hk ε' c = leftLoop D q hq hk ε c ∧
       (∀ y ∈ (D.chart q hq).leftModelSphere ε',
         D.flow (ε - ε') ((D.chart q hq).χ y) ∈
@@ -130,30 +148,34 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
         D.flow s ((D.chart q hq).χ y) ∉ D.closedSmallBall x hx := by
   have hr₀pos := (D.chart q hq).hr₀
   have hR'pos : 0 < (D.chart q hq).R' := by
-    linarith [(D.chart q hq).hRR', (D.chart q hq).hr₀R]
+    linarith only [(D.chart q hq).normalFormRadius_lt_chartBallRadius, (D.chart q hq).hr₀R, hr₀pos]
   have hmsq : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ c : ℝ,
       morseNorm n (c • y) ^ 2 = c ^ 2 * (2 * ε') := by
     intro y hy c
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
-      (D.chart q hq).hk, ModelField.negPart_smul, ModelField.posPart_smul, hy.1, smul_zero,
-      norm_zero, norm_smul, mul_pow, hy.2, Real.norm_eq_abs, sq_abs]
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
+      (D.chart q hq).hk, ← Strip.Foundations.negPartL_apply (y := c • y),
+      ContinuousLinearMap.map_smul, Strip.Foundations.negPartL_apply,
+      ← Strip.Foundations.posPartL_apply (y := c • y), ContinuousLinearMap.map_smul,
+      Strip.Foundations.posPartL_apply, hy.1, smul_zero, norm_zero, norm_smul, mul_pow, hy.2,
+      Real.norm_eq_abs, sq_abs]
     ring
   have hpos0 : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ c : ℝ,
       posPart (D.chart q hq).hk (c • y) = 0 := by
     intro y hy c
-    rw [ModelField.posPart_smul, hy.1, smul_zero]
+    rw [← Strip.Foundations.posPartL_apply (y := c • y), ContinuousLinearMap.map_smul,
+      Strip.Foundations.posPartL_apply, hy.1, smul_zero]
   have hball : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ s ∈ Icc 0 (ε - ε'),
       Real.sqrt (1 + s / ε') • y ∈ Metric.ball (0 : Fin n → ℝ) (D.chart q hq).R' ∧
         (D.chart q hq).r₀ ^ 2 < morseNorm n (Real.sqrt (1 + s / ε') • y) ^ 2 := by
     intro y hy s hs
-    have h1 : 0 ≤ 1 + s / ε' := by have := div_nonneg hs.1 hε'.le; linarith
+    have h1 : 0 ≤ 1 + s / ε' := by have := div_nonneg hs.1 hε'.le; linarith only [this]
     have h2 : morseNorm n (Real.sqrt (1 + s / ε') • y) ^ 2 = 2 * ε' + 2 * s := by
       rw [hmsq y hy, Real.sq_sqrt h1]
       field_simp
-    refine ⟨mem_ball_of_morseNorm_lt ?_, by rw [h2]; linarith [hs.1]⟩
+    refine ⟨mem_ball_of_morseNorm_lt ?_, by rw [h2]; linarith only [hr₀, hs.1]⟩
     apply lt_of_pow_lt_pow_left₀ 2 hR'pos.le
     rw [h2]
-    linarith [hs.2]
+    linarith only [hs.2, hR']
   have hmain : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ s ∈ Icc 0 (ε - ε'),
       D.flow s ((D.chart q hq).χ y) = (D.chart q hq).χ (Real.sqrt (1 + s / ε') • y) := by
     intro y hy
@@ -165,15 +187,17 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
       simp
     have hT : 0 < ε - ε' := sub_pos.2 hlt
     set δ := (2 * ε' - (D.chart q hq).r₀ ^ 2) / 2 with hδ
-    have hδpos : 0 < δ := by rw [hδ]; linarith
-    have hδε' : δ < ε' := by rw [hδ]; nlinarith
+    have hδpos : 0 < δ := by rw [hδ]; linarith only [hr₀]
+    have hδε' : δ < ε' := by
+      rw [hδ]
+      nlinarith only [hε', hr₀pos]
     set γ : ℝ → M := fun τ => (D.chart q hq).χ (Real.sqrt (1 + τ / ε') • y) with hγ
     have hint : IsMIntegralCurveOn γ D.V (Ioo (-δ) (ε - ε')) := by
       intro τ hτ
       apply HasMFDerivAt.hasMFDerivWithinAt
       have hτ1 : 0 < 1 + τ / ε' := by
-        have : -1 < τ / ε' := by rw [lt_div_iff₀ hε']; linarith [hτ.1]
-        linarith
+        have : -1 < τ / ε' := by rw [lt_div_iff₀ hε']; linarith only [hτ.1, hδε']
+        linarith only [this]
       set g := Real.sqrt (1 + τ / ε') with hg
       have hgpos : 0 < g := Real.sqrt_pos.2 hτ1
       have hg2 : g ^ 2 = 1 + τ / ε' := Real.sq_sqrt hτ1.le
@@ -185,21 +209,21 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
         rw [hms]; linarith [hτ.2]
       have hr : (D.chart q hq).r₀ / 2 ≤ morseNorm n (g • y) := by
         have h1 : (D.chart q hq).r₀ < morseNorm n (g • y) := by
-          apply lt_of_pow_lt_pow_left₀ 2 (ModelField.morseNorm_nonneg _)
-          rw [hms]; linarith [hτ.1]
-        linarith
-      have hdesc : ModelField.modelDesc (D.chart q hq).k (g • y) = g • y := by
+          apply lt_of_pow_lt_pow_left₀ 2 (Strip.Foundations.morseNorm_nonneg _)
+          rw [hms]; linarith only [hτ.1, hr₀, hδ]
+        linarith only [h1, hr₀pos]
+      have hdesc : Strip.Foundations.modelDesc (D.chart q hq).k (g • y) = g • y := by
         have hz := hpos0 y hy g
-        have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose
-          (D.chart q hq).hk (ModelField.modelDesc (D.chart q hq).k (g • y))
-        rw [ModelField.negPart_modelDesc, ModelField.posPart_modelDesc, hz, neg_zero] at h1
-        have h2 := DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose
+        have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose
+          (D.chart q hq).hk (Strip.Foundations.modelDesc (D.chart q hq).k (g • y))
+        rw [Strip.Foundations.negPart_modelDesc, Strip.Foundations.posPart_modelDesc, hz, neg_zero] at h1
+        have h2 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.recombine_decompose
           (D.chart q hq).hk (g • y)
         rw [hz] at h2
         exact h1.symm.trans h2
-      have hfield : ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ (g • y) =
+      have hfield : Strip.Foundations.modelField (D.chart q hq).k (D.chart q hq).r₀ (g • y) =
           (2 * ε' + 2 * τ)⁻¹ • (g • y) := by
-        rw [ModelField.modelField, hdesc, ModelField.theta_eq hr₀pos hr, hms]
+        rw [Strip.Foundations.modelField, hdesc, Strip.Foundations.theta_eq hr₀pos hr, hms]
       have hmod := hmodel (g • y) (by rw [hms]; linarith [hτ.2]) (hpos0 y hy g)
       have hder : HasDerivAt (fun τ => Real.sqrt (1 + τ / ε') • y)
           ((2 * ε' + 2 * τ)⁻¹ • (g • y)) τ := by
@@ -251,7 +275,7 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
     have hint' : IsMIntegralCurveOn (fun t => D.flow t ((D.chart q hq).χ y)) D.V
         (Ioo (-δ) (ε - ε')) := fun t _ => (D.isMIntegralCurve_flow _ t).hasMFDerivWithinAt
     have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless (t₀ := 0)
-      ⟨by linarith, hT⟩ D.smooth_one hint' hint (by simp [γ])
+      ⟨by linarith only [hδpos], hT⟩ D.smooth_one hint' hint (by simp [γ])
     have hcont : ContinuousOn γ (Icc 0 (ε - ε')) :=
       (D.chart q hq).χ.continuousOn.comp
         (((Real.continuous_sqrt.comp (continuous_const.add
@@ -269,11 +293,11 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
         Real.sqrt (1 + (ε - ε') / ε') • (D.chart q hq).sphereParam ε' w := by
       have h1 : 1 + (ε - ε') / ε' = ε / ε' := by field_simp; ring
       have h2 : Real.sqrt (2 * ε) = Real.sqrt (ε / ε') * Real.sqrt (2 * ε') := by
-        rw [← Real.sqrt_mul (div_nonneg (by linarith) hε'.le)]
+        rw [← Real.sqrt_mul (div_nonneg (by linarith only [hε', hε'ε]) hε'.le)]
         congr 1
         field_simp
       rw [h1, MorseNormalChart.sphereParam, MorseNormalChart.sphereParam,
-        ← ModelField.recombineL_apply, ← ModelField.recombineL_apply, ← map_smul, Prod.smul_mk,
+        ← Strip.Foundations.recombineL_apply, ← Strip.Foundations.recombineL_apply, ← map_smul, Prod.smul_mk,
         smul_zero, smul_smul, h2, mul_div_assoc]
     have hflow : D.flow (ε - ε') ((D.chart q hq).χ ((D.chart q hq).sphereParam ε' w)) =
         (D.chart q hq).χ ((D.chart q hq).sphereParam ε w) := by
@@ -281,7 +305,7 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
       · have hz : ∀ e, (D.chart q hq).sphereParam e w = 0 := by
           intro e
           rw [hw0, MorseNormalChart.sphereParam, MorseNormalChart.toE, map_zero, smul_zero,
-            ← ModelField.recombineL_apply, Prod.mk_zero_zero, map_zero]
+            ← Strip.Foundations.recombineL_apply, Prod.mk_zero_zero, map_zero]
         rw [hz, hz, (D.chart q hq).hχ0, D.flow_crit hq]
       · rw [hmain _ ((D.chart q hq).sphereParam_mem_leftModelSphere hε'.le hw0) _
           ⟨sub_nonneg.2 hε'ε, le_rfl⟩, hscale]
@@ -291,8 +315,10 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
   · intro y hy
     refine ⟨Real.sqrt (1 + (ε - ε') / ε') • y, ⟨hpos0 y hy _, ?_⟩,
       (hmain y hy _ ⟨sub_nonneg.2 hε'ε, le_rfl⟩).symm⟩
-    rw [ModelField.negPart_smul, norm_smul, mul_pow, hy.2, Real.norm_eq_abs, sq_abs,
-      Real.sq_sqrt (by have := div_nonneg (sub_nonneg.2 hε'ε) hε'.le; linarith)]
+    rw [← Strip.Foundations.negPartL_apply (y := Real.sqrt (1 + (ε - ε') / ε') • y),
+      ContinuousLinearMap.map_smul, Strip.Foundations.negPartL_apply, norm_smul, mul_pow, hy.2,
+      Real.norm_eq_abs, sq_abs,
+      Real.sq_sqrt (by have := div_nonneg (sub_nonneg.2 hε'ε) hε'.le; linarith only [this])]
     field_simp
     ring
   · intro y hy s hs x hx hmem
@@ -307,8 +333,8 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
         hzz'
       rw [← heq] at hzr
       have : morseNorm n z' ^ 2 ≤ (D.chart x hq).r₀ ^ 2 :=
-        pow_le_pow_left₀ (ModelField.morseNorm_nonneg _) hz' 2
-      linarith
+        pow_le_pow_left₀ (Strip.Foundations.morseNorm_nonneg _) hz' 2
+      linarith only [this, hzr]
     · exact (D.disjoint x hx q hq hxq).notMem_of_mem_left
         (D.closedSmallBall_subset_image_ball x hx hmem) (mem_image_of_mem _ hzb)
 
@@ -324,7 +350,7 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (∀ t, descendsFreely D (c - (f p + ε')) (γ t)) ∧ meetsRightOnce D p hp ε' c γ := by
   have hε : 0 < ε := lt_of_lt_of_le hε' hε'ε
   have hδ0 : 0 ≤ ε - ε' := sub_nonneg.2 hε'ε
-  have hTnn : 0 ≤ c - (f p + ε) := by linarith
+  have hTnn : 0 ≤ c - (f p + ε) := by linarith only [hpc]
   have hfpI : f p ∈ Ioo a b := D.inStrip p hp (D.chart p hp).p_mem_image_ball
   have hrmpos := D.rm_pos p hp
   have hrmR : D.rm p hp ≤ (D.chart p hp).R := (D.hrm p hp).2
@@ -337,12 +363,12 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hy' : morseNorm n y ≤ (D.chart p hp).r₀ := hy
     have hyR : morseNorm n y ≤ (D.chart p hp).R := hy'.trans (D.r₀_lt_R p hp).le
     rw [(D.chart p hp).hnorm y hyR,
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split]
-    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split]
+    have h1 := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk y
     have h2 : morseNorm n y ^ 2 ≤ (D.chart p hp).r₀ ^ 2 :=
-      pow_le_pow_left₀ (ModelField.morseNorm_nonneg _) hy' 2
-    nlinarith [sq_nonneg ‖negPart (D.chart p hp).hk y‖]
+      pow_le_pow_left₀ (Strip.Foundations.morseNorm_nonneg _) hy' 2
+    nlinarith only [h1, h2, hr₀, sq_nonneg ‖negPart (D.chart p hp).hk y‖]
   have hlevT : ∀ t, f (D.flow (c - (f p + ε)) (γ t)) = f p + ε := by
     intro t
     have hx : f (γ t) ∈ Icc a b := by rw [hlev]; exact ⟨by linarith [hfpI.1], hcb⟩
@@ -371,40 +397,40 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       obtain ⟨hl1, hl2⟩ := hband t (s - (c - (f p + ε))) ⟨by linarith, by linarith [hs.2]⟩
       by_cases hxp : x = p
       · subst hxp
-        linarith [hpball _ hmem]
+        linarith only [hpball _ hmem, hl1]
       · exact hballs x hx hxp _ hmem ⟨hl1, hl2⟩
   refine ⟨hfree', ?_⟩
   have hlevJ : ∀ y : Fin n → ℝ, morseNorm n y ≤ (D.chart p hp).R → ∀ L, f p < L →
-      f ((D.chart p hp).χ y) = L → ModelField.scaledNegativePart (D.chart p hp).hk y = 0 →
+      f ((D.chart p hp).χ y) = L → Strip.Foundations.scaledNegativePart (D.chart p hp).hk y = 0 →
       posPart (D.chart p hp).hk y ≠ 0 ∧ negPart (D.chart p hp).hk y = 0 ∧
         morseNorm n y ^ 2 = 2 * (L - f p) := by
     intro y hyR L hL hfy hJ
     rw [(D.chart p hp).hnorm y hyR,
-      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hfy
+      DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hfy
     have hv : posPart (D.chart p hp).hk y ≠ 0 := by
       intro h0
       rw [h0, norm_zero] at hfy
-      nlinarith [sq_nonneg ‖negPart (D.chart p hp).hk y‖]
-    have hu := (ModelField.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hv).1 hJ
+      nlinarith only [hfy, hL, sq_nonneg ‖negPart (D.chart p hp).hk y‖]
+    have hu := (Strip.Foundations.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hv).1 hJ
     refine ⟨hv, hu, ?_⟩
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+    rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk, hu]
     rw [hu, norm_zero] at hfy
     rw [norm_zero]
-    linarith
+    linarith only [hfy]
   obtain ⟨t₀, hdom₀, hzero₀, huniq, v, hv, hv0⟩ := h
   obtain ⟨y₀, hy₀R, hy₀eq⟩ := hdom₀
   have hy₀R' : morseNorm n y₀ ≤ (D.chart p hp).R := le_of_lt hy₀R
-  have hJ₀ : ModelField.scaledNegativePart (D.chart p hp).hk y₀ = 0 := by
-    have h0 : ModelField.scaledNegativePart (D.chart p hp).hk
+  have hJ₀ : Strip.Foundations.scaledNegativePart (D.chart p hp).hk y₀ = 0 := by
+    have h0 : Strip.Foundations.scaledNegativePart (D.chart p hp).hk
         ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) (γ t₀))) = 0 := hzero₀
     rw [← hy₀eq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₀ hy₀R')] at h0
     exact h0
   have hfy₀ : f ((D.chart p hp).χ y₀) = f p + ε := by rw [hy₀eq]; exact hlevT t₀
-  obtain ⟨_, hu₀, hn₀⟩ := hlevJ y₀ hy₀R' (f p + ε) (by linarith) hfy₀ hJ₀
+  obtain ⟨_, hu₀, hn₀⟩ := hlevJ y₀ hy₀R' (f p + ε) (by linarith only [hε]) hfy₀ hJ₀
   have hy₀rm : morseNorm n y₀ < D.rm p hp := by
     apply lt_of_pow_lt_pow_left₀ 2 hrmpos.le
-    rw [hn₀]; linarith
+    rw [hn₀]; linarith only [hrm, hε]
   have hO₀ : ∀ s ∈ Icc 0 (ε - ε'), D.flow s (D.flow (c - (f p + ε)) (γ t₀)) ∈
       (D.chart p hp).χ '' {z | morseNorm n z ≤ morseNorm n y₀ ∧
         negPart (D.chart p hp).hk z = 0} := by
@@ -417,15 +443,15 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   · change D.flow (c - (f p + ε')) (γ t₀) ∈ (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R}
     rw [hflowT', ← hy₁eq]
     exact ⟨y₁, hy₁R, rfl⟩
-  · change ModelField.scaledNegativePart (D.chart p hp).hk
+  · change Strip.Foundations.scaledNegativePart (D.chart p hp).hk
       ((D.chart p hp).χ.symm (D.flow (c - (f p + ε')) (γ t₀))) = 0
     rw [hflowT', ← hy₁eq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₁ hy₁R.le)]
-    simp [ModelField.scaledNegativePart, hy₁b]
+    simp [Strip.Foundations.scaledNegativePart, hy₁b]
   · intro t hdom hzero
     have hdom' : D.flow (ε - ε') (D.flow (c - (f p + ε)) (γ t)) ∈
         (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R} := by
       rw [← hflowT']; exact hdom
-    have hzero' : ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm
+    have hzero' : Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm
         (D.flow (ε - ε') (D.flow (c - (f p + ε)) (γ t)))) = 0 := by
       rw [← hflowT']; exact hzero
     set w := D.flow (ε - ε') (D.flow (c - (f p + ε)) (γ t)) with hw
@@ -434,9 +460,11 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     rw [← hy₂eq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₂ hy₂R')] at hzero'
     obtain ⟨hbl1, hbl2⟩ := hband t (ε - ε') ⟨hδ0, le_rfl⟩
     rw [← hw] at hbl1 hbl2
-    obtain ⟨hv₂, hu₂, _⟩ := hlevJ y₂ hy₂R' (f w) (by linarith) (by rw [hy₂eq]) hzero'
+    obtain ⟨hv₂, hu₂, _⟩ := hlevJ y₂ hy₂R' (f w) (by linarith only [hbl1, hε'])
+      (by rw [hy₂eq]) hzero'
     have hball2 : 2 * ε + 2 * ‖negPart (D.chart p hp).hk y₂‖ ^ 2 < D.rm p hp ^ 2 := by
-      rw [hu₂, norm_zero]; nlinarith
+      rw [hu₂, norm_zero]
+      nlinarith only [hε, hrm]
     have hlevel2 : morseNormalForm (D.chart p hp).hk (f p) y₂ ≤ f p + ε := by
       rw [← (D.chart p hp).hnorm y₂ hy₂R', hy₂eq]; exact hbl2
     obtain ⟨τ, _, hτlev, htraj, hprod⟩ := D.exists_exit_asc hf hp hε hball2 hv₂ hlevel2
@@ -448,25 +476,25 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       by_cases hxp : x = p
       · subst hxp
         have := hpball z (D.smallBall_subset_closedSmallBall x hx hz)
-        linarith
+        linarith only [this, hfz, hε'ε]
       · exact hballs x hx hxp z (D.smallBall_subset_closedSmallBall x hx hz)
-          ⟨by linarith, by linarith⟩
+          ⟨by linarith only [hfz, hε'ε], by linarith only [hfz, hε'ε]⟩
     have hback : D.flow (-(ε - ε')) w = D.flow (c - (f p + ε)) (γ t) := by
       rw [hw, D.flow_neg_flow]
     have hτδ : -τ = -(ε - ε') :=
       GradientLikeStrip.flow_level_unique (D := D) hf hcU hτlev (by rw [hback]; exact hlevT t)
     rw [hτδ] at htraj
     rw [hτδ, hback] at hprod
-    have htraj' := htraj (-(ε - ε')) ⟨le_rfl, by linarith⟩
+    have htraj' := htraj (-(ε - ε')) ⟨le_rfl, by linarith only [hδ0]⟩
     rw [hback] at htraj'
     obtain ⟨y₃, hy₃, hy₃eq⟩ := htraj'
     have hy₃' : morseNorm n y₃ ^ 2 ≤ 2 * ε := by
       have : morseNorm n y₃ ^ 2 ≤ 2 * ε + 2 * ‖negPart (D.chart p hp).hk y₂‖ ^ 2 := hy₃
-      rw [hu₂, norm_zero] at this; linarith
+      rw [hu₂, norm_zero] at this; linarith only [this]
     have hy₃R : morseNorm n y₃ < (D.chart p hp).R := by
       apply lt_of_pow_lt_pow_left₀ 2 (D.chart p hp).R_pos.le
       have : D.rm p hp ^ 2 ≤ (D.chart p hp).R ^ 2 := pow_le_pow_left₀ hrmpos.le hrmR 2
-      linarith
+      linarith only [this, hy₃', hrm, hε]
     rw [← hy₃eq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₃ hy₃R.le), hu₂,
       norm_zero] at hprod
     have hu₃ : negPart (D.chart p hp).hk y₃ = 0 := by
@@ -475,18 +503,18 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have h1 : ‖negPart (D.chart p hp).hk y₃‖ ^ 2 ≤ 0 := by
         by_contra hc
         push Not at hc
-        have := mul_pos (show (0 : ℝ) < 2 * ε by linarith) hc
-        linarith
+        have := mul_pos (show (0 : ℝ) < 2 * ε by linarith only [hε]) hc
+        linarith only [this, h4]
       have h3 : ‖negPart (D.chart p hp).hk y₃‖ ^ 2 = 0 := le_antisymm h1 (sq_nonneg _)
       exact norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h3)
     apply huniq t
     · change D.flow (c - (f p + ε)) (γ t) ∈
         (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).R}
       exact ⟨y₃, hy₃R, hy₃eq⟩
-    · change ModelField.scaledNegativePart (D.chart p hp).hk
+    · change Strip.Foundations.scaledNegativePart (D.chart p hp).hk
         ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) (γ t))) = 0
       rw [← hy₃eq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y₃ hy₃R.le)]
-      simp [ModelField.scaledNegativePart, hu₃]
+      simp [Strip.Foundations.scaledNegativePart, hu₃]
   · refine ⟨v, hv.congr_of_eventuallyEq ?_, hv0⟩
     set O := (D.chart p hp).χ '' {y | morseNorm n y < D.rm p hp} with hO
     have hOopen : IsOpen O := D.isOpen_modelBall p hp
@@ -501,32 +529,33 @@ theorem meetsRightOnce_of_le (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
         exact ⟨z, lt_of_le_of_lt hz.1 hy₀rm, hzeq⟩
       exact hcontF.continuousAt.eventually_mem (hOopen.mem_nhds hmem)
     filter_upwards [htube] with t ht
-    change ModelField.scaledNegativePart (D.chart p hp).hk
+    change Strip.Foundations.scaledNegativePart (D.chart p hp).hk
         ((D.chart p hp).χ.symm (D.flow (c - (f p + ε')) (γ t))) =
-      ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) (γ t)))
+      Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow (c - (f p + ε)) (γ t)))
     rw [hflowT']
     set z := D.flow (c - (f p + ε)) (γ t) with hz
     have hd : ∀ s ∈ Icc 0 (ε - ε'),
-        HasDerivAt (fun s => ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z)))
+        HasDerivAt (fun s => Strip.Foundations.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z)))
           0 s := by
       intro s hs
       have hY := GradientLikeStrip.hasDerivAt_symm_flow (D := D) hp (ht s hs)
       have hsymm : morseNorm n ((D.chart p hp).χ.symm (D.flow s z)) < D.rm p hp :=
         (D.chart p hp).symm_mem ((D.chart p hp).lt_subset_ball (D.rm_lt_R' p hp).le) (ht s hs)
       have hnf := (D.chart p hp).f_eq_nf_symm (D.modelBall_subset_image_le p hp (ht s hs))
-      rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hnf
+      rw [DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hnf
       have hlo := (hband t s hs).1
       rw [← hz] at hlo
       have hvs : posPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z)) ≠ 0 := by
         intro h0
         rw [h0, norm_zero] at hnf
-        nlinarith [sq_nonneg ‖negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z))‖]
-      have hJd : HasFDerivAt (ModelField.scaledNegativePart (D.chart p hp).hk)
-          (fderiv ℝ (ModelField.scaledNegativePart (D.chart p hp).hk) ((D.chart p hp).χ.symm (D.flow s z)))
+        nlinarith only [hnf, hlo, hε',
+          sq_nonneg ‖negPart (D.chart p hp).hk ((D.chart p hp).χ.symm (D.flow s z))‖]
+      have hJd : HasFDerivAt (Strip.Foundations.scaledNegativePart (D.chart p hp).hk)
+          (fderiv ℝ (Strip.Foundations.scaledNegativePart (D.chart p hp).hk) ((D.chart p hp).χ.symm (D.flow s z)))
           ((D.chart p hp).χ.symm (D.flow s z)) :=
-        ((ModelField.contDiffAt_scaledNegativePart (D.chart p hp).hk hvs).differentiableAt (by simp)).hasFDerivAt
+        ((Strip.Foundations.contDiffAt_scaledNegativePart (D.chart p hp).hk hvs).differentiableAt (by simp)).hasFDerivAt
       have := hJd.comp_hasDerivAt s hY
-      rw [ModelField.fderiv_scaledNegativePart_modelField (D.chart p hp).hk _ hvs] at this
+      rw [Strip.Foundations.fderiv_scaledNegativePart_modelField (D.chart p hp).hk _ hvs] at this
       exact this
     have hconst := constant_of_has_deriv_right_zero
       (fun s hs => (hd s hs).continuousAt.continuousWithinAt)
@@ -549,7 +578,7 @@ theorem meetsRightOnce_transfer {f₁ : M → ℝ} {a₁ b₁ : ℝ} {crit₁ : 
   have hT1 : c - (f₁ p + ε) = T := by rw [hfp]
   have hJiso : ∀ (k₁ k : ℕ) (_ : k₁ = k) (h₁ : k₁ ≤ n) (h : k ≤ n),
       ∃ e : EuclideanSpace ℝ (Fin k) ≃L[ℝ] EuclideanSpace ℝ (Fin k₁),
-        ∀ y, ModelField.scaledNegativePart h₁ y = e (ModelField.scaledNegativePart h y) := by
+        ∀ y, Strip.Foundations.scaledNegativePart h₁ y = e (Strip.Foundations.scaledNegativePart h y) := by
     intro k₁ k hkk h₁ h
     subst hkk
     exact ⟨ContinuousLinearEquiv.refl ℝ _, fun y => rfl⟩
@@ -572,7 +601,7 @@ theorem meetsRightOnce_transfer {f₁ : M → ℝ} {a₁ b₁ : ℝ} {crit₁ : 
         rw [hlev]; exact ⟨by linarith [hfpI.1], hcb⟩
       have hxT : f (γ t₀) - T ∈ Icc a b := by
         rw [hlev, hTdef]; exact ⟨by linarith [hfpI.1], by linarith⟩
-      have hTnn : 0 ≤ T := by rw [hTdef]; linarith
+      have hTnn : 0 ≤ T := by rw [hTdef]; linarith only [hpc]
       have hav : ∀ s ∈ uIcc 0 T, ∀ x hx, D.flow s (γ t₀) ∉ D.smallBall x hx := by
         intro s hs x hx hmem
         rw [uIcc_of_le hTnn] at hs
@@ -585,8 +614,8 @@ theorem meetsRightOnce_transfer {f₁ : M → ℝ} {a₁ b₁ : ℝ} {crit₁ : 
     refine ⟨y, ?_, hyeq⟩
     have hyR : morseNorm n y ≤ (D.chart p hp).R := le_of_lt hy
     have hfy := (D.chart p hp).hnorm y hyR
-    rw [hyeq, hlevel, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split] at hfy
-    have hJ0 : ModelField.scaledNegativePart (D.chart p hp).hk y = 0 := by
+    rw [hyeq, hlevel, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNormalForm_split] at hfy
+    have hJ0 : Strip.Foundations.scaledNegativePart (D.chart p hp).hk y = 0 := by
       have h0 := hzero₀
       simp only [rightFun] at h0
       rw [← hyeq, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y hyR)] at h0
@@ -594,16 +623,16 @@ theorem meetsRightOnce_transfer {f₁ : M → ℝ} {a₁ b₁ : ℝ} {crit₁ : 
     have hpos : posPart (D.chart p hp).hk y ≠ 0 := by
       intro h0
       rw [h0, norm_zero] at hfy
-      nlinarith [sq_nonneg ‖negPart (D.chart p hp).hk y‖]
+      nlinarith only [hfy, hε, sq_nonneg ‖negPart (D.chart p hp).hk y‖]
     have hneg : negPart (D.chart p hp).hk y = 0 :=
-      (ModelField.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hpos).1 hJ0
+      (Strip.Foundations.scaledNegativePart_eq_zero_iff (D.chart p hp).hk hpos).1 hJ0
     rw [hneg, norm_zero] at hfy
-    have hsq := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
+    have hsq := DifferentialGeometry.Topology.Morse.Attachment.ModelCell.morseNorm_sq_eq_negPart_add_posPart (D.chart p hp).hk y
     rw [hneg, norm_zero] at hsq
     have hR1pos : 0 ≤ (D₁.chart p hp₁).R := (D₁.chart p hp₁).R_pos.le
     refine lt_of_pow_lt_pow_left₀ 2 hR1pos ?_
     rw [hsq]
-    nlinarith
+    nlinarith only [hfy, hRε]
   · rw [hfun, hzero₀, map_zero]
   · intro t ht hzt
     refine huniq t (hdom t ht) ?_
@@ -748,7 +777,7 @@ theorem sard_of_meetsRightOnce (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     have hfin : Module.finrank ℝ (EuclideanSpace ℝ (Fin (D.chart p hp).k)) = 1 := by
       rw [finrank_euclideanSpace_fin, hkp]
     intro y
-    obtain ⟨s, hs⟩ := (finrank_eq_one_iff_of_nonzero' v hv0).1 hfin y
+    obtain ⟨s, hs⟩ := (finrank_eq_one_iff_of_ne_zero' v hv0).1 hfin y
     exact ⟨s • deriv g t₀, by rw [map_smul, ← heq, hs]⟩
 
 theorem isCancellingPair_of_fine [DecidableEq M] (hf : MorseStrip I f a b)
@@ -779,21 +808,21 @@ theorem isCancellingPair_of_fine [DecidableEq M] (hf : MorseStrip I f a b)
   have hRp : 2 * ε < (D.chart p hp).R ^ 2 := by
     have h1 := (D.hrm p hp).2
     have h2 := D.rm_pos p hp
-    nlinarith
+    nlinarith only [h1, h2, hrmp]
   have hRq : 2 * ε < (D.chart q hq).R ^ 2 := by
     have h1 := (D.hrm q hq).2
     have h2 := D.rm_pos q hq
-    nlinarith
+    nlinarith only [h1, h2, hrmq]
   have hpball : ∀ y ∈ D.closedSmallBall p hp, f y < f p + ε := by
     intro y hy
     have h1 := GradientLikeStrip.abs_f_sub_le_of_mem_closedSmallBall hy
     have h2 := (abs_le.1 h1).2
-    linarith
+    linarith only [h2, hr₀p]
   have hqball : ∀ y ∈ D.closedSmallBall q hq, f q - ε < f y := by
     intro y hy
     have h1 := GradientLikeStrip.abs_f_sub_le_of_mem_closedSmallBall hy
     have h2 := (abs_le.1 h1).1
-    linarith
+    linarith only [h2, hr₀q]
   have hotherC : ∀ x (hx : x ∈ crit), x ≠ p → x ≠ q → ∀ y ∈ D.closedSmallBall x hx,
       f y ∉ Ioo a' b' := by
     intro x hx hxp hxq y hy hyI
@@ -819,8 +848,8 @@ theorem isCancellingPair_of_fine [DecidableEq M] (hf : MorseStrip I f a b)
       simp [morseNorm, WithLp.toLp_smul, norm_smul, abs_of_pos ht01.1]
     rw [hsm]
     have := (D.chart x hx).hr₀
-    have := ModelField.morseNorm_nonneg z
-    nlinarith [ht01.1, ht01.2]
+    have := Strip.Foundations.morseNorm_nonneg z
+    nlinarith only [ht01.1, ht01.2, hz', (D.chart x hx).hr₀, Strip.Foundations.morseNorm_nonneg z]
   have hlevC : ∀ y, f y ∈ Icc (f p + ε) (f q - ε) → ∀ x (hx : x ∈ crit),
       y ∉ D.closedSmallBall x hx := by
     intro y hy x hx hyx
@@ -910,7 +939,7 @@ theorem isCancellingPair_of_fine [DecidableEq M] (hf : MorseStrip I f a b)
     (fun r hr => (D.chart r (hsub r hr)).R) (fun r hr => (D.chart r (hsub r hr)).R')
     (fun r hr => D.rm r (hsub r hr))
     (fun r hr => ⟨(D.chart r (hsub r hr)).hr₀R, le_rfl⟩)
-    (fun r hr => ⟨(D.chart r (hsub r hr)).hRR', le_rfl⟩)
+    (fun r hr => ⟨(D.chart r (hsub r hr)).normalFormRadius_lt_chartBallRadius, le_rfl⟩)
     (fun r hr => ⟨(D.hrm r (hsub r hr)).1, le_rfl, (D.hrm r (hsub r hr)).2⟩)
     hinStrip hnotcrit
   have hp' : p ∈ ({p, q} : Finset M) := mem_pair_left p q
@@ -955,38 +984,42 @@ theorem isCancellingPair_of_fine [DecidableEq M] (hf : MorseStrip I f a b)
   · rw [hrmp']; exact hrmp
   · rw [hrmq']; exact hrmq
 
-theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
-    {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) (hkp : (D.chart p hp).k = 1)
-    (hkq : (D.chart q hq).k = 2) {a' b' : ℝ}
+private theorem meetsRightOnce_of_shrunk_partner
+    (hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D E : GradientLikeStrip I f a b crit)
+    {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) (hkq : (D.chart q hq).k = 2)
+    (hkq₁ : (E.chart q hq).k = 2) {a' b' ε ε₁ c : ℝ}
     (hother : ∀ x (hx : x ∈ crit), x ≠ p → x ≠ q → ∀ y ∈ D.smallBall x hx, f y ∉ Icc a' b')
-    {ε c : ℝ} (hε : 0 < ε)
+    (hε : 0 < ε)
     (hcst : (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm p hp ^ 2 ∧
       (D.chart q hq).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm q hq ^ 2)
     (ha'p : a' < f p) (hc : f p + ε < c) (hcq : c < f q - ε) (hqb' : f q < b')
-    (h : meetsRightOnce D p hp ε c (leftLoop D q hq hkq ε c)) {ρ β : ℝ} (hρ : 0 < ρ)
-    (hβ : 0 < β) :
-    ∃ (D₁ : GradientLikeStrip I f a b crit) (hkq₁ : (D₁.chart q hq).k = 2) (ε₁ : ℝ),
-      0 < ε₁ ∧ ε₁ ≤ ε ∧ ε₁ < β ∧
-      (∀ x hx, (D₁.chart x hx).χ = (D.chart x hx).χ ∧ (D₁.chart x hx).k = (D.chart x hx).k ∧
-        (D₁.chart x hx).R = (D.chart x hx).R ∧ (D₁.chart x hx).R' = (D.chart x hx).R' ∧
-        (D₁.chart x hx).r₀ ≤ (D.chart x hx).r₀ ∧ (D₁.chart x hx).r₀ ≤ ρ) ∧
-      (∀ x hx, D₁.rm x hx = D.rm x hx) ∧
-      (D₁.chart p hp).r₀ ^ 2 < 2 * ε₁ ∧ (D₁.chart q hq).r₀ ^ 2 < 2 * ε₁ ∧
-      meetsRightOnce D₁ p hp ε₁ c (leftLoop D₁ q hq hkq₁ ε₁ c) := by
+    (h : meetsRightOnce D p hp ε c (leftLoop D q hq hkq ε c))
+    (hε₁pos : 0 < ε₁) (hε₁ε : ε₁ ≤ ε)
+    (hE1 : ∀ x (hx : x ∈ crit), (E.chart x hx).χ = (D.chart x hx).χ ∧
+      (E.chart x hx).k = (D.chart x hx).k ∧ (E.chart x hx).R = (D.chart x hx).R ∧
+      (E.chart x hx).R' = (D.chart x hx).R')
+    (hE3 : ∀ x (hx : x ∈ crit), E.rm x hx = D.rm x hx)
+    (hr₀le : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ ≤ (D.chart x hx).r₀)
+    (hr₀lt : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ < (D.chart x hx).r₀)
+    (hr₀pE : (E.chart p hp).r₀ ^ 2 < 2 * ε₁)
+    (hr₀qE : (E.chart q hq).r₀ ^ 2 < 2 * ε₁)
+    (hVeq : ∀ y, (∀ x (hx : x ∈ crit), y ∉ D.closedSmallBall x hx) → E.V y = D.V y) :
+    meetsRightOnce E p hp ε₁ c (leftLoop E q hq hkq₁ ε₁ c) := by
   classical
-  have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth
   obtain ⟨hr₀p, hrmp, hr₀q, hrmq⟩ := hcst
   have hpab : f p ∈ Ioo a b := D.inStrip p hp (D.chart p hp).p_mem_image_ball
   have hqab : f q ∈ Ioo a b := D.inStrip q hq (D.chart q hq).p_mem_image_ball
-  have hcb : c ≤ b := by linarith [hqab.2]
+  have hcb : c ≤ b := by linarith only [hcq, hε, hqab.2]
   have hrmRp : D.rm p hp ^ 2 ≤ (D.chart p hp).R ^ 2 :=
     pow_le_pow_left₀ (D.rm_pos p hp).le (D.hrm p hp).2 2
   have hrmRq : D.rm q hq ^ 2 ≤ (D.chart q hq).R ^ 2 :=
     pow_le_pow_left₀ (D.rm_pos q hq).le (D.hrm q hq).2 2
-  have hRεp : 2 * ε < (D.chart p hp).R ^ 2 := by linarith
-  have hRεq : 2 * ε < (D.chart q hq).R ^ 2 := by linarith
+  have hRεp : 2 * ε < (D.chart p hp).R ^ 2 := by
+    linarith only [hε, hrmp, hrmRp]
+  have hRεq : 2 * ε < (D.chart q hq).R ^ 2 := by
+    linarith only [hε, hrmq, hrmRq]
   have hRR'q : (D.chart q hq).R ^ 2 < (D.chart q hq).R' ^ 2 :=
-    pow_lt_pow_left₀ (D.chart q hq).hRR' (D.chart q hq).R_pos.le two_ne_zero
+    pow_lt_pow_left₀ (D.chart q hq).normalFormRadius_lt_chartBallRadius (D.chart q hq).R_pos.le two_ne_zero
   have hcl : ∀ y, f y ∈ Icc (f p + ε) (f q - ε) → ∀ x (hx : x ∈ crit),
       y ∉ D.closedSmallBall x hx := by
     intro y hy x hx hmem
@@ -994,12 +1027,12 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
     · subst hxp
       have h := GradientLikeStrip.abs_f_sub_le_of_mem_closedSmallBall hmem
       rw [abs_le] at h
-      linarith [hy.1, h.2]
+      linarith only [hy.1, h.2, hr₀p]
     by_cases hxq : x = q
     · subst hxq
       have h := GradientLikeStrip.abs_f_sub_le_of_mem_closedSmallBall hmem
       rw [abs_le] at h
-      linarith [hy.2, h.1]
+      linarith only [hy.2, h.1, hr₀q]
     obtain ⟨z, hz, rfl⟩ := hmem
     have hz' : morseNorm n z ≤ (D.chart x hx).r₀ := hz
     have hsrc : z ∈ (D.chart x hx).χ.source :=
@@ -1012,23 +1045,27 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
         (hχc.comp (f := fun t : ℝ => t • z) (continuous_id.smul continuous_const).continuousAt)
     have hIoo : f ((D.chart x hx).χ ((1 : ℝ) • z)) ∈ Ioo a' b' := by
       rw [one_smul]
-      constructor <;> linarith [hy.1, hy.2]
+      constructor
+      · linarith only [hy.1, ha'p, hε]
+      · linarith only [hy.2, hqb', hε]
     have hev := hcont.eventually_mem (isOpen_Ioo.mem_nhds hIoo)
     obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
     set t : ℝ := 1 - min (δ / 2) (1 / 2) with ht
     have hmin1 : min (δ / 2) (1 / 2) ≤ 1 / 2 := min_le_right _ _
     have hmin2 : min (δ / 2) (1 / 2) ≤ δ / 2 := min_le_left _ _
-    have hmin3 : 0 < min (δ / 2) (1 / 2) := lt_min (by linarith) (by norm_num)
-    have ht0 : 0 < t := by linarith
-    have ht1 : t < 1 := by linarith
+    have hmin3 : 0 < min (δ / 2) (1 / 2) := lt_min (by linarith only [hδ]) (by norm_num)
+    have ht0 : 0 < t := by linarith only [ht, hmin1]
+    have ht1 : t < 1 := by linarith only [ht, hmin3]
     have hdist : dist t 1 < δ := by
-      rw [Real.dist_eq, abs_lt]; constructor <;> linarith
+      rw [Real.dist_eq, abs_lt]
+      constructor <;> linarith only [ht, hδ, hmin2, hmin3]
     have hmemI := hball hdist
     apply hother x hx hxp hxq ((D.chart x hx).χ (t • z)) ⟨t • z, ?_, rfl⟩
       (Ioo_subset_Icc_self hmemI)
     change morseNorm n (t • z) < (D.chart x hx).r₀
-    rw [ModelField.morseNorm_smul, abs_of_pos ht0]
-    nlinarith [(D.chart x hx).hr₀, ModelField.morseNorm_nonneg z]
+    rw [Cancellation.Setup.morseNorm_smul, abs_of_pos ht0]
+    nlinarith only [hz', ht0, ht1, (D.chart x hx).hr₀,
+      Strip.Foundations.morseNorm_nonneg z]
   have hw : ∀ t : ℝ, (fun i => circ2 t (Fin.cast hkq i)) ≠ 0 := by
     intro t h
     have h0 : Real.cos (2 * Real.pi * t) = 0 := by
@@ -1048,51 +1085,20 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
     have h := GradientLikeStrip.f_flow_eq_sub_of_levels hfs (D := D)
       (x := leftPt D q hq hkq ε t) (T := f q - ε - (f p + ε)) ?_ ?_ ?_ s (hsub hs)
     · rw [h, hlp]
-    · rw [hlp]; constructor <;> linarith [hqab.1, hqab.2, hpab.1]
-    · rw [hlp]; constructor <;> linarith [hpab.1, hpab.2]
+    · rw [hlp]
+      constructor <;> linarith only [hqab.2, hpab.1, hc, hcq, hε]
+    · rw [hlp]
+      constructor <;> linarith only [hpab.1, hqab.2, hc, hcq, hε]
     · intro y hy x hx hmem
-      rw [hlp, uIcc_of_ge (by linarith)] at hy
-      exact hcl y ⟨by linarith [hy.1], by linarith [hy.2]⟩ x hx
+      rw [hlp, uIcc_of_ge (by linarith only [hc, hcq])] at hy
+      exact hcl y ⟨by linarith only [hy.1], by linarith only [hy.2]⟩ x hx
         (D.smallBall_subset_closedSmallBall x hx hmem)
   have hfree : ∀ t, ∀ s ∈ Icc 0 (f q - ε - (f p + ε)), ∀ x (hx : x ∈ crit),
       D.flow s (leftPt D q hq hkq ε t) ∉ D.closedSmallBall x hx := by
     intro t s hs
     apply hcl
     rw [htraj t s hs]
-    constructor <;> linarith [hs.1, hs.2]
-  set ε₁ : ℝ := min ε β / 2 with hε₁
-  have hε₁pos : 0 < ε₁ := by have := lt_min hε hβ; linarith
-  have hε₁ε : ε₁ ≤ ε := by have := min_le_left ε β; linarith
-  have hε₁β : ε₁ < β := by have := min_le_right ε β; linarith
-  obtain ⟨m, hmpos, hm⟩ : ∃ m : ℝ, 0 < m ∧ ∀ x (hx : x ∈ crit), m ≤ (D.chart x hx).r₀ := by
-    let S : Finset ℝ := insert 1 (crit.attach.image fun x => (D.chart x.1 x.2).r₀)
-    have hne : S.Nonempty := Finset.insert_nonempty _ _
-    refine ⟨S.min' hne, ?_, fun x hx => S.min'_le _ ?_⟩
-    · rcases Finset.mem_insert.1 (S.min'_mem hne) with h | h
-      · rw [h]; norm_num
-      · obtain ⟨y, -, hy⟩ := Finset.mem_image.1 h
-        rw [← hy]; exact (D.chart y.1 y.2).hr₀
-    · exact Finset.mem_insert_of_mem (Finset.mem_image.2 ⟨⟨x, hx⟩, Finset.mem_attach _ _, rfl⟩)
-  set ρ' : ℝ := min (min ρ m) (min 1 ε₁) with hρ'
-  have hρ'pos : 0 < ρ' := lt_min (lt_min hρ hmpos) (lt_min one_pos hε₁pos)
-  have hρ'ρ : ρ' ≤ ρ := (min_le_left _ _).trans (min_le_left _ _)
-  have hρ'm : ρ' ≤ m := (min_le_left _ _).trans (min_le_right _ _)
-  have hρ'1 : ρ' ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
-  have hρ'ε₁ : ρ' ≤ ε₁ := (min_le_right _ _).trans (min_le_right _ _)
-  have hsq : (ρ' / 2) ^ 2 < 2 * ε₁ := by nlinarith
-  obtain ⟨E, hE1, hE2, hE3, hE4⟩ :=
-    GradientLikeStrip.exists_shrinkAll hfs D hρ'pos fun x hx => hρ'm.trans (hm x hx)
-  have hkq₁ : (E.chart q hq).k = 2 := (hE1 q hq).2.1.trans hkq
-  have hr₀le : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ ≤ (D.chart x hx).r₀ := fun x hx => by
-    rw [hE2 x hx]; linarith [hm x hx]
-  have hr₀lt : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ < (D.chart x hx).r₀ := fun x hx => by
-    rw [hE2 x hx]; linarith [hm x hx]
-  have hVeq : ∀ y, (∀ x (hx : x ∈ crit), y ∉ D.closedSmallBall x hx) → E.V y = D.V y := by
-    intro y hy
-    refine hE4 y fun x hx hmem => hy x hx ?_
-    obtain ⟨z, hz, rfl⟩ := hmem
-    exact ⟨z, (show morseNorm n z ≤ (D.chart x hx).r₀ / 2 from hz).trans
-      (by linarith [(D.chart x hx).hr₀]), rfl⟩
+    constructor <;> linarith only [hs.1, hs.2]
   have hEflow : ∀ t, ∀ s ∈ Icc 0 (f q - ε - (f p + ε)),
       E.flow s (leftPt D q hq hkq ε t) = D.flow s (leftPt D q hq hkq ε t) := by
     intro t s hs
@@ -1100,7 +1106,8 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
     intro u hu
     rw [uIcc_of_le hs.1] at hu
     exact hVeq _ (hfree t u ⟨hu.1, hu.2.trans hs.2⟩)
-  have hT₁ : f q - ε - c ∈ Icc 0 (f q - ε - (f p + ε)) := ⟨by linarith, by linarith⟩
+  have hT₁ : f q - ε - c ∈ Icc 0 (f q - ε - (f p + ε)) :=
+    ⟨by linarith only [hcq], by linarith only [hc]⟩
   have hloopD : ∀ t, leftLoop D q hq hkq ε c t =
       D.flow (f q - ε - c) (leftPt D q hq hkq ε t) := fun t => rfl
   have hlevD : ∀ t, f (leftLoop D q hq hkq ε c t) = c := by
@@ -1108,7 +1115,7 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
     rw [hloopD, htraj t _ hT₁]; ring
   have hmemT : ∀ u ∈ Icc 0 (c - (f p + ε)),
       f q - ε - c + u ∈ Icc 0 (f q - ε - (f p + ε)) := fun u hu =>
-    ⟨by linarith [hu.1], by linarith [hu.2]⟩
+    ⟨by linarith only [hcq, hu.1], by linarith only [hu.2]⟩
   have hdescD : ∀ t, ∀ u ∈ Icc 0 (c - (f p + ε)),
       D.flow u (leftLoop D q hq hkq ε c t) =
         D.flow (f q - ε - c + u) (leftPt D q hq hkq ε t) := by
@@ -1128,15 +1135,13 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
   have hM₀ : meetsRightOnce E p hp ε c (leftLoop D q hq hkq ε c) :=
     meetsRightOnce_transfer hfs D E hp hp (hE1 p hp).1 (hE1 p hp).2.1
       (hE1 p hp).2.2.1.le rfl hε hRεpE hc.le hcb hlevD hfreeD
-      (fun t => hflowLoop t _ ⟨by linarith, le_rfl⟩) h
-  have hr₀qE : (E.chart q hq).r₀ ^ 2 < 2 * ε₁ := by rw [hE2 q hq]; exact hsq
-  have hr₀pE : (E.chart p hp).r₀ ^ 2 < 2 * ε₁ := by rw [hE2 p hp]; exact hsq
+      (fun t => hflowLoop t _ ⟨by linarith only [hc], le_rfl⟩) h
   have hR'qE : 2 * ε < (E.chart q hq).R' ^ 2 := by
-    rw [(hE1 q hq).2.2.2]; linarith
+    rw [(hE1 q hq).2.2.2]; exact hRεq.trans hRR'q
   obtain ⟨hLL, -, -⟩ := leftLoop_eq_of_le E hq hkq₁ (c := c) hε₁pos hε₁ε hr₀qE hR'qE
     (fun y hy _ => E.model q hq y (by
       rw [hE3 q hq]
-      exact lt_of_pow_lt_pow_left₀ 2 (D.rm_pos q hq).le (by linarith)))
+      exact lt_of_pow_lt_pow_left₀ 2 (D.rm_pos q hq).le (by linarith only [hy, hrmq, hε])))
   have hrmpE : 8 * ε < E.rm p hp ^ 2 := by rw [hE3 p hp]; exact hrmp
   have hballs : ∀ x (hx : x ∈ crit), x ≠ p → ∀ y ∈ E.closedSmallBall x hx,
       f y ∉ Icc (f p + ε₁) (f p + ε) := by
@@ -1145,11 +1150,12 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
     · subst hxq
       have h := GradientLikeStrip.abs_f_sub_le_of_mem_closedSmallBall hy
       rw [abs_le] at h
-      linarith [hyI.2, h.1]
+      linarith only [hyI.2, h.1, hr₀qE, hε₁ε, hc, hcq]
     · obtain ⟨z, hz, rfl⟩ := hy
       have hz' : morseNorm n z ≤ (E.chart x hx).r₀ := hz
       refine hother x hx hxp hxq ((E.chart x hx).χ z) ?_
-        ⟨by linarith [hyI.1], by linarith [hyI.2]⟩
+        ⟨by linarith only [hyI.1, ha'p, hε₁pos],
+          by linarith only [hyI.2, hc, hcq, hqb', hε]⟩
       rw [(hE1 x hx).1]
       exact ⟨z, hz'.trans_lt (hr₀lt x hx), rfl⟩
   have hlevE : ∀ t, f (leftLoop E q hq hkq₁ ε c t) = c := by
@@ -1164,7 +1170,11 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
     rw [← hzeq, (hE1 x hx).1]
   have hcirc : ∀ j : Fin 2, Continuous fun t : ℝ => circ2 t j := by
     intro j
-    fin_cases j <;> dsimp [circ2] <;> fun_prop
+    fin_cases j
+    · change Continuous (fun t : ℝ => Real.cos (2 * Real.pi * t))
+      exact Real.continuous_cos.comp (continuous_const.mul continuous_id)
+    · change Continuous (fun t : ℝ => Real.sin (2 * Real.pi * t))
+      exact Real.continuous_sin.comp (continuous_const.mul continuous_id)
   have hwc : Continuous fun t : ℝ => (fun i => circ2 t (Fin.cast hkq i)) :=
     continuous_pi fun i => hcirc _
   have hγD : Continuous (leftLoop D q hq hkq ε c) := by
@@ -1182,12 +1192,81 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
   have hγE : Continuous (leftLoop E q hq hkq₁ ε c) := by rw [hloop]; exact hγD
   obtain ⟨-, hM⟩ := meetsRightOnce_of_le hfs E hp hε₁pos hε₁ε hr₀pE hrmpE hc.le hcb hballs
     hγE hlevE hfreeE (by rw [hloop]; exact hM₀)
+  rw [hLL]; exact hM
+
+theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
+    {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) (hkq : (D.chart q hq).k = 2) {a' b' : ℝ}
+    (hother : ∀ x (hx : x ∈ crit), x ≠ p → x ≠ q → ∀ y ∈ D.smallBall x hx, f y ∉ Icc a' b')
+    {ε c : ℝ} (hε : 0 < ε)
+    (hcst : (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm p hp ^ 2 ∧
+      (D.chart q hq).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm q hq ^ 2)
+    (ha'p : a' < f p) (hc : f p + ε < c) (hcq : c < f q - ε) (hqb' : f q < b')
+    (h : meetsRightOnce D p hp ε c (leftLoop D q hq hkq ε c)) {ρ β : ℝ} (hρ : 0 < ρ)
+    (hβ : 0 < β) :
+    ∃ (D₁ : GradientLikeStrip I f a b crit) (hkq₁ : (D₁.chart q hq).k = 2) (ε₁ : ℝ),
+      0 < ε₁ ∧ ε₁ ≤ ε ∧ ε₁ < β ∧
+      (∀ x hx, (D₁.chart x hx).χ = (D.chart x hx).χ ∧ (D₁.chart x hx).k = (D.chart x hx).k ∧
+        (D₁.chart x hx).R = (D.chart x hx).R ∧ (D₁.chart x hx).R' = (D.chart x hx).R' ∧
+        (D₁.chart x hx).r₀ ≤ (D.chart x hx).r₀ ∧ (D₁.chart x hx).r₀ ≤ ρ) ∧
+      (∀ x hx, D₁.rm x hx = D.rm x hx) ∧
+      (D₁.chart p hp).r₀ ^ 2 < 2 * ε₁ ∧ (D₁.chart q hq).r₀ ^ 2 < 2 * ε₁ ∧
+      meetsRightOnce D₁ p hp ε₁ c (leftLoop D₁ q hq hkq₁ ε₁ c) := by
+  classical
+  have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth
+  set ε₁ : ℝ := min ε β / 2 with hε₁
+  have hε₁pos : 0 < ε₁ := half_pos (lt_min hε hβ)
+  have hε₁ε : ε₁ ≤ ε :=
+    (half_le_self (lt_min hε hβ).le).trans (min_le_left ε β)
+  have hε₁β : ε₁ < β :=
+    (half_lt_self (lt_min hε hβ)).trans_le (min_le_right ε β)
+  obtain ⟨m, hmpos, hm⟩ : ∃ m : ℝ, 0 < m ∧ ∀ x (hx : x ∈ crit), m ≤ (D.chart x hx).r₀ := by
+    let S : Finset ℝ := insert 1 (crit.attach.image fun x => (D.chart x.1 x.2).r₀)
+    have hne : S.Nonempty := Finset.insert_nonempty _ _
+    refine ⟨S.min' hne, ?_, fun x hx => S.min'_le _ ?_⟩
+    · rcases Finset.mem_insert.1 (S.min'_mem hne) with h | h
+      · rw [h]; norm_num
+      · obtain ⟨y, -, hy⟩ := Finset.mem_image.1 h
+        rw [← hy]; exact (D.chart y.1 y.2).hr₀
+    · exact Finset.mem_insert_of_mem (Finset.mem_image.2 ⟨⟨x, hx⟩, Finset.mem_attach _ _, rfl⟩)
+  set ρ' : ℝ := min (min ρ m) (min 1 ε₁) with hρ'
+  have hρ'pos : 0 < ρ' := lt_min (lt_min hρ hmpos) (lt_min one_pos hε₁pos)
+  have hρ'ρ : ρ' ≤ ρ := (min_le_left _ _).trans (min_le_left _ _)
+  have hρ'm : ρ' ≤ m := (min_le_left _ _).trans (min_le_right _ _)
+  have hρ'1 : ρ' ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
+  have hρ'ε₁ : ρ' ≤ ε₁ := (min_le_right _ _).trans (min_le_right _ _)
+  have hsq : (ρ' / 2) ^ 2 < 2 * ε₁ := by
+    calc
+      (ρ' / 2) ^ 2 ≤ ρ' ^ 2 :=
+        pow_le_pow_left₀ (half_pos hρ'pos).le (half_le_self hρ'pos.le) 2
+      _ ≤ ρ' := by
+        simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hρ'1 hρ'pos.le
+      _ < ε₁ + ε₁ := hρ'ε₁.trans_lt (lt_add_of_pos_right ε₁ hε₁pos)
+      _ = 2 * ε₁ := (two_mul ε₁).symm
+  obtain ⟨E, hE1, hE2, hE3, hE4⟩ :=
+    GradientLikeStrip.exists_shrinkAll hfs D hρ'pos fun x hx => hρ'm.trans (hm x hx)
+  have hkq₁ : (E.chart q hq).k = 2 := (hE1 q hq).2.1.trans hkq
+  have hr₀lt : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ < (D.chart x hx).r₀ := fun x hx => by
+    rw [hE2 x hx]
+    exact (half_lt_self hρ'pos).trans_le (hρ'm.trans (hm x hx))
+  have hr₀le : ∀ x (hx : x ∈ crit), (E.chart x hx).r₀ ≤ (D.chart x hx).r₀ :=
+    fun x hx => (hr₀lt x hx).le
+  have hVeq : ∀ y, (∀ x (hx : x ∈ crit), y ∉ D.closedSmallBall x hx) → E.V y = D.V y := by
+    intro y hy
+    refine hE4 y fun x hx hmem => hy x hx ?_
+    obtain ⟨z, hz, rfl⟩ := hmem
+    exact ⟨z, (show morseNorm n z ≤ (D.chart x hx).r₀ / 2 from hz).trans
+      (half_le_self (D.chart x hx).hr₀.le), rfl⟩
+  have hr₀qE : (E.chart q hq).r₀ ^ 2 < 2 * ε₁ := by rw [hE2 q hq]; exact hsq
+  have hr₀pE : (E.chart p hp).r₀ ^ 2 < 2 * ε₁ := by rw [hE2 p hp]; exact hsq
+  have hM := meetsRightOnce_of_shrunk_partner hfs D E hp hq hkq hkq₁ hother hε hcst
+    ha'p hc hcq hqb' h hε₁pos hε₁ε hE1 hE3 hr₀le hr₀lt hr₀pE hr₀qE hVeq
   refine ⟨E, hkq₁, ε₁, hε₁pos, hε₁ε, hε₁β, fun x hx => ⟨(hE1 x hx).1, (hE1 x hx).2.1,
     (hE1 x hx).2.2.1, (hE1 x hx).2.2.2, hr₀le x hx, ?_⟩, hE3, hr₀pE, hr₀qE, ?_⟩
-  · rw [hE2 x hx]; linarith
-  · rw [hLL]; exact hM
+  · rw [hE2 x hx]
+    exact (half_le_self hρ'pos.le).trans hρ'ρ
+  · exact hM
 
-theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
+theorem isCancellingPair_of_ambient [DecidableEq M]
     (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) (hkp : (D.chart p hp).k = 1)
@@ -1223,11 +1302,11 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
   set δ := min δp δq with hδdef
   have hδ : 0 < δ := lt_min hδp hδq
   have hm : ∃ m > 0, ∀ x (hx : x ∈ crit), m ≤ (D.chart x hx).r₀ := by
-    have hne : (crit.attach.image fun x => (D.chart x.1 x.2).r₀).Nonempty :=
-      (Finset.attach_nonempty_iff.2 ⟨p, hp⟩).image _
-    refine ⟨(crit.attach.image fun x => (D.chart x.1 x.2).r₀).min' hne, ?_,
-      fun x hx => Finset.min'_le _ _ (Finset.mem_image.2 ⟨⟨x, hx⟩, Finset.mem_attach _ _, rfl⟩)⟩
-    obtain ⟨⟨x, hx⟩, -, hxe⟩ := Finset.mem_image.1 (Finset.min'_mem _ hne)
+    let S : Finset ℝ := crit.attach.image fun x => (D.chart x.1 x.2).r₀
+    have hne : S.Nonempty := (Finset.attach_nonempty_iff.2 ⟨p, hp⟩).image _
+    refine ⟨S.min' hne, ?_,
+      fun x hx => S.min'_le _ (Finset.mem_image.2 ⟨⟨x, hx⟩, Finset.mem_attach _ _, rfl⟩)⟩
+    obtain ⟨⟨x, hx⟩, -, hxe⟩ := Finset.mem_image.1 (S.min'_mem hne)
     rw [← hxe]
     exact (D.chart x hx).hr₀
   obtain ⟨m, hm0, hmle⟩ := hm
@@ -1238,26 +1317,26 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
   set β := Rpq ^ 2 / 8 with hβdef
   have hβ : 0 < β := by positivity
   obtain ⟨D₁, hkq₁, ε₁, hε₁, hε₁ε, hε₁β, hch, hrm₁, hr₀p, hr₀q, h₁⟩ :=
-    exists_small_eps_partner hf D hp hq hkp hkq hother hε hcst hpI.1 hc hcq hqI.2 h hρ hβ
+    exists_small_eps_partner hf D hp hq hkq hother hε hcst hpI.1 hc hcq hqI.2 h hρ hβ
   have hr₀₁ : ∀ x (hx : x ∈ crit), (D₁.chart x hx).r₀ < (D.chart x hx).r₀ := by
     intro x hx
     have h1 := (hch x hx).2.2.2.2.2
     have h2 := hmle x hx
     have h3 : ρ ≤ m / 2 := min_le_right _ _
-    linarith
+    linarith only [h1, h2, h3, hm0]
   have hr₀ρ : ∀ x (hx : x ∈ crit), 4 * (D₁.chart x hx).r₀ < min (D₁.chart x hx).R (δ / 2) := by
     intro x hx
     have h1 := (hch x hx).2.2.2.2.2
     have h3 : ρ ≤ δ / 16 := min_le_left _ _
     have h4 := (D₁.chart x hx).hr₀R
     refine lt_min h4 ?_
-    linarith
+    linarith only [h1, h3, hδ]
   obtain ⟨D₂, hch₂, hrm₂, hV₂⟩ := D₁.exists_restrict le_rfl le_rfl crit (fun r hr => hr)
     (fun r hr hr' => absurd hr hr')
     (fun x hx => min (D₁.chart x hx).R (δ / 2)) (fun x hx => min (D₁.chart x hx).R' δ)
     (fun x hx => min (D₁.rm x hx) (min (D₁.chart x hx).R (δ / 2)))
     (fun x hx => ⟨hr₀ρ x hx, min_le_left _ _⟩)
-    (fun x hx => ⟨lt_min (lt_of_le_of_lt (min_le_left _ _) (D₁.chart x hx).hRR')
+    (fun x hx => ⟨lt_min (lt_of_le_of_lt (min_le_left _ _) (D₁.chart x hx).normalFormRadius_lt_chartBallRadius)
         (lt_of_le_of_lt (min_le_right _ _) (by linarith)), min_le_left _ _⟩)
     (fun x hx => ⟨lt_min (D₁.hrm x hx).1 (by linarith [hr₀ρ x hx, (D₁.chart x hx).hr₀]),
         min_le_left _ _, min_le_right _ _⟩)
@@ -1293,7 +1372,7 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
     have h1 := (D.hrm q hq).2
     have h2 := D.rm_pos q hq
     have h3 : D.rm q hq ^ 2 ≤ (D.chart q hq).R ^ 2 := pow_le_pow_left₀ h2.le h1 2
-    nlinarith [hcst.2.2.2]
+    nlinarith only [hε₁ε, hcst.2.2.2, h3]
   have hleftPt : ∀ t, f (leftPt D₁ q hq hkq₁ ε₁ t) = f q - ε₁ := fun t =>
     (D₁.chart q hq).f_chart_of_mem_leftModelSphere hRq
       ((D₁.chart q hq).sphereParam_mem_leftModelSphere hε₁.le (hw t))
@@ -1304,7 +1383,7 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
     have h2 := GradientLikeStrip.sub_le_f_flow (D := D₁) hfs (leftPt D₁ q hq hkq₁ ε₁ t) hu.1
     rw [hleftPt t] at h1 h2
     exact hlevfree _ ⟨by linarith [hu.2], h1⟩
-  have hT : 0 ≤ f q - ε₁ - c := by linarith
+  have hT : 0 ≤ f q - ε₁ - c := by linarith only [hcq, hε₁ε]
   have hfree : ∀ t, descendsFreely D₁ (c - (f p + ε₁)) (leftLoop D₁ q hq hkq₁ ε₁ c t) := by
     intro t s hs x hx
     simp only [leftLoop]
@@ -1342,8 +1421,9 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
   have hsqq : Rpq ^ 2 ≤ (D₂.chart q hq).R ^ 2 := pow_le_pow_left₀ hRpq.le hRpqq 2
   have hmeet₂ : meetsRightOnce D₂ p hp ε₁ c (leftLoop D₁ q hq hkq₁ ε₁ c) :=
     meetsRightOnce_transfer hfs D₁ D₂ hp hp (hch₂ p hp).1 (hch₂ p hp).2.1
-      (by rw [hR₂p]; exact min_le_left _ _) rfl hε₁ (by nlinarith) (by linarith)
-      (by linarith [hqI.2]) hlev hfree (fun t => hflow₂ _ _) h₁
+      (by rw [hR₂p]; exact min_le_left _ _) rfl hε₁
+      (by nlinarith only [hε₁β, hβdef, hsqp, hRpq]) (by linarith only [hc, hε₁ε])
+      (by linarith only [hqI.2, hb', hcq, hε]) hlev hfree (fun t => hflow₂ _ _) h₁
   rw [← hloop] at hmeet₂
   have hkp₂ : (D₂.chart p hp).k = 1 := (hch₂ p hp).2.1.trans ((hch p hp).2.1.trans hkp)
   have himg : ∀ x (hx : x ∈ crit), (D₂.chart x hx).χ '' Metric.ball 0 (D₂.chart x hx).R' ⊆
@@ -1370,7 +1450,7 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
     have hB : 8 * ε₁ < min (D₁.chart x hx).R (δ / 2) ^ 2 := by
       have := pow_le_pow_left₀ hRpq.le hle 2
       have h8 : 8 * β = Rpq ^ 2 := by rw [hβdef]; ring
-      linarith
+      linarith only [hε₁β, h8, this]
     rcases min_cases (D.rm x hx) (min (D₁.chart x hx).R (δ / 2)) with ⟨h, -⟩ | ⟨h, -⟩ <;>
       rw [h] <;> assumption
   have hRpqp' : Rpq ≤ min (D₁.chart p hp).R (δ / 2) := hR₂p ▸ hRpqp
@@ -1382,12 +1462,12 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
     · rw [(hch₂ p hp).2.2.1]; exact hr₀p
     · rw [(hch₂ q hq).2.2.1]; exact hr₀q
   exact isCancellingPair_of_fine hf D₂ hcrit hp hq hkp₂ hkq₂ ha' hb' hreg hpq honly himp himq
-    hother₂ hε₁ hcst₂ (by linarith) (by linarith) hmeet₂
+    hother₂ hε₁ hcst₂ (by linarith only [hc, hε₁ε]) (by linarith only [hcq, hε₁ε]) hmeet₂
 
 end Sard
 
 end
 
-end IndexOnePartner
 
-end DifferentialGeometry.Topology
+
+end DifferentialGeometry.Topology.Morse.Handle.Partners

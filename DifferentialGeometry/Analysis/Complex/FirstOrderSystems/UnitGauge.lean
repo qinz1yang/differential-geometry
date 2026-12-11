@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.NormNum
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology ContDiff
@@ -16,7 +20,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-private theorem fderiv_complex_clm_apply
+theorem fderiv_complex_clm_apply
     {P : ℂ → V →L[ℂ] V} {f : ℂ → V} {z : ℂ}
     (hP : DifferentiableAt ℝ P z) (hf : DifferentiableAt ℝ f z) (v : ℂ) :
     fderiv ℝ (fun w => P w (f w)) z v =
@@ -42,9 +46,6 @@ private theorem dbar_complex_clm_apply
     _root_.add_apply, map_add, map_smul, smul_add]
   abel
 
-/-- A pointwise-unit gauge for a complex first-order system makes the same
-inverse-gauged section analytic. The two differential equations are explicit
-inputs; this theorem does not construct a gauge or assert a nonzero germ. -/
 theorem analyticOnNhd_inverse_gauge_apply [CompleteSpace V]
     {S : Set ℂ} (hS : IsOpen S)
     (P A : ℂ → V →L[ℂ] V) (ξ : ℂ → V)

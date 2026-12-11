@@ -1,24 +1,28 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
+module
 
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Bump
 
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+@[expose] public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-universe u uE uH
+universe u uE uH uι
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition
+
 
 open Set
-open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -211,43 +215,33 @@ theorem quadNormal_tsupport (g : SmoothRiemannianMetric I M) (p : M)
     (g.inner p).continuous.clm_apply continuous_id
   have hKclosed : IsClosed K := by
     exact isClosed_le hquad continuous_const
+  have hnorm : ∀ v ∈ K, ‖v‖ < expMapC2Radius (I := I) g p := by
+    intro v hv
+    exact norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p
+      ((Real.sqrt_le_sqrt hv).trans_lt hr)
   have hKtgt : K ⊆ ψ.target := by
     intro v hv
-    have hsqrt : Real.sqrt (g.inner p v v) < metricCoerciveExpRadius (I := I) g p :=
-      (Real.sqrt_le_sqrt hv).trans_lt hr
-    have hvnorm : ‖v‖ < expMapC2Radius (I := I) g p :=
-      norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p hsqrt
-    simpa only [ψ] using ball_subset_normalChartAt_target (I := I) g p hvnorm
+    exact ball_subset_normalChartAt_target (I := I) g p (hnorm v hv)
   have hKbounded : Bornology.IsBounded K := by
     rw [isBounded_iff_forall_norm_le]
-    refine ⟨expMapC2Radius (I := I) g p, fun v hv => ?_⟩
-    have hsqrt : Real.sqrt (g.inner p v v) < metricCoerciveExpRadius (I := I) g p :=
-      (Real.sqrt_le_sqrt hv).trans_lt hr
-    exact (norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p hsqrt).le
+    exact ⟨expMapC2Radius (I := I) g p, fun v hv => (hnorm v hv).le⟩
   have hKcompact : IsCompact K :=
     Metric.isCompact_of_isClosed_isBounded hKclosed hKbounded
   have himage : IsCompact (ψ.symm '' K) := by
     refine hKcompact.image_of_continuousOn ?_
     have hcont : ContinuousOn ψ.symm ψ.target := by
-      simpa only [ψ] using
-        (normalChartAt_symm_contMDiffOn (I := I) g p).continuousOn
+      exact (normalChartAt_symm_contMDiffOn (I := I) g p).continuousOn
     exact hcont.mono hKtgt
   apply closure_minimal ?_ himage.isClosed
   intro q hq
   rw [Function.mem_support] at hq
   have hqsrc : q ∈ ψ.source := by
     by_contra hnot
-    have hnot' : q ∉ (normalChartAt (I := I) g p).source := by
-      simpa only [ψ] using hnot
-    exact hq (quadNormal_of_notMem g p f hnot')
+    exact hq (quadNormal_of_notMem g p f hnot)
   have hfne : f (g.inner p (ψ q) (ψ q)) ≠ 0 := by
-    have hqsrc' : q ∈ (normalChartAt (I := I) g p).source := by
-      simpa only [ψ] using hqsrc
-    rw [quadNormal_of_mem g p f hqsrc'] at hq
-    simpa only [ψ] using hq
+    rwa [quadNormal_of_mem g p f hqsrc] at hq
   have hvK : ψ q ∈ K := by
-    have hv : g.inner p (ψ q) (ψ q) ∈ Function.support f := by
-      simpa only [Function.mem_support] using hfne
+    have hv : g.inner p (ψ q) (ψ q) ∈ Function.support f := hfne
     rw [f.support_eq] at hv
     have hv' := Metric.ball_subset_closedBall hv
     rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] at hv'
@@ -385,5 +379,93 @@ theorem normalRaw_normalChart_apply (g : SmoothRiemannianMetric I M) (p : ι →
 
 end NormalRaw
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+section AlgebraCompat
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace Real E']
+
+omit [NormedAddCommGroup E'] [NormedSpace ℝ E'] in
+theorem raw_eq_normWeights {ι : Type uι} [Fintype ι]
+    (num : ι → E' → Real) (z : E') (i : ι) :
+    CenterOfMass.Average.Weights.rawWeights num z i = CenterOfMass.Average.Weights.normWeights num i z := by
+  rfl
+
+omit [NormedAddCommGroup E'] [NormedSpace ℝ E'] in
+theorem cutRaw_eq_bumpNum {ι : Type uι} [DecidableEq ι]
+    (χ : E' → Real) (ψ : ι → E' → Real) (J : ι → E' → E')
+    (i0 i : ι) (z : E') :
+    CenterOfMass.Average.Weights.cutRaw (fun x => 1 - χ (J i0 x)) (fun j x => ψ j (J j x)) i0 i z =
+      CenterOfMass.Average.Weights.bumpNum χ ψ J i0 i z := by
+  by_cases hi : i = i0
+  · subst i
+    simp [CenterOfMass.Average.Weights.cutRaw, CenterOfMass.Average.Weights.bumpNum]
+  · simp [CenterOfMass.Average.Weights.cutRaw, CenterOfMass.Average.Weights.bumpNum, hi]
+
+omit [NormedAddCommGroup E'] [NormedSpace ℝ E'] in
+theorem rawBump_eq_weight {ι : Type uι} [Fintype ι] [DecidableEq ι]
+    (χ : E' → Real) (ψ : ι → E' → Real) (J : ι → E' → E')
+    (i0 i : ι) (z : E') :
+    CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (fun x => 1 - χ (J i0 x)) (fun j x => ψ j (J j x)) i0) z i =
+      CenterOfMass.Average.Weights.normWeights (CenterOfMass.Average.Weights.bumpNum χ ψ J i0) i z := by
+  rw [raw_eq_normWeights]
+  have hnum :
+      CenterOfMass.Average.Weights.cutRaw (fun x => 1 - χ (J i0 x)) (fun j x => ψ j (J j x)) i0 =
+        CenterOfMass.Average.Weights.bumpNum χ ψ J i0 := by
+    funext j x
+    exact cutRaw_eq_bumpNum χ ψ J i0 j x
+  rw [hnum]
+
+end AlgebraCompat
+
+section NormalRawBridge
+
+variable {E0 : Type uE} [NormedAddCommGroup E0] [NormedSpace Real E0]
+variable [FiniteDimensional Real E0] [NeZero (Module.finrank Real E0)] [CompleteSpace E0]
+variable {H0 : Type uH} [TopologicalSpace H0]
+variable {I0 : ModelWithCorners Real E0 H0} [I0.Boundaryless]
+variable {M0 : Type u} [TopologicalSpace M0] [ChartedSpace H0 M0]
+variable [IsManifold I0 ∞ M0] [T2Space M0] [T2Space (TangentBundle I0 M0)]
+
+omit [T2Space M0] in
+omit [NeZero (Module.finrank ℝ E0)] in
+theorem normalRaw_eq_bump {ι : Type*} [DecidableEq ι]
+    (g : SmoothRiemannianMetric I0 M0) (p : ι → M0)
+    (cut : ContDiffBump (0 : E0)) (f : ι → ContDiffBump (0 : E0))
+    (i0 β i : ι) {z : E0}
+    (hsrc : ∀ j, (normalChartAt (I := I0) g (p β)).symm z ∈
+      (normalChartAt (I := I0) g (p j)).source) :
+    normalRaw g p cut f i0 i ((normalChartAt (I := I0) g (p β)).symm z) =
+      CenterOfMass.Average.Weights.bumpNum (fun v : E0 => 1 - cut v) (fun j v => f j v)
+        (fun j v => normalChartAt (I := I0) g (p j)
+          ((normalChartAt (I := I0) g (p β)).symm v)) i0 i z := by
+  simpa only [CenterOfMass.Average.Weights.bumpNum] using
+    (normalRaw_normalChart_apply (I := I0) (z := z) g p cut f i0 β i hsrc)
+
+omit [T2Space M0] in
+omit [NeZero (Module.finrank ℝ E0)] in
+theorem normalWeight_eq {ι : Type} [Fintype ι] [DecidableEq ι]
+    (g : SmoothRiemannianMetric I0 M0) (p : ι → M0)
+    (cut : ContDiffBump (0 : E0)) (f : ι → ContDiffBump (0 : E0))
+    (i0 β i : ι) {z : E0}
+    (hsrc : ∀ j, (normalChartAt (I := I0) g (p β)).symm z ∈
+      (normalChartAt (I := I0) g (p j)).source) :
+    CenterOfMass.Average.Weights.rawWeights
+        (fun j v => normalRaw g p cut f i0 j
+          ((normalChartAt (I := I0) g (p β)).symm v)) z i =
+      CenterOfMass.Average.Weights.normWeights
+        (CenterOfMass.Average.Weights.bumpNum (fun v : E0 => 1 - cut v) (fun j v => f j v)
+          (fun j v => normalChartAt (I := I0) g (p j)
+            ((normalChartAt (I := I0) g (p β)).symm v)) i0) i z := by
+  simp only [CenterOfMass.Average.Weights.rawWeights, CenterOfMass.Average.Weights.normWeights]
+  rw [normalRaw_eq_bump g p cut f i0 β i hsrc]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j _hj
+  exact normalRaw_eq_bump g p cut f i0 β j hsrc
+
+end NormalRawBridge
+
+
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition

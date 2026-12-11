@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import Mathlib.Topology.Homotopy.HomotopyGroup
+module
+
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.CubeParametrization
+
+public section
 
 namespace DifferentialGeometry.Simplex
 

@@ -3,8 +3,51 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.SaddleMinimumAlignedCoordinates
-import DifferentialGeometry.Topology.Morse.TwoEndedChart
+module
+
+public import DifferentialGeometry.Topology.Morse.SaddleMinimumAlignedCoordinates
+public import DifferentialGeometry.Topology.Morse.TwoEndedChart
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+
+public section
 
 open Set Filter Function Topology
 open scoped ContDiff Manifold
@@ -126,14 +169,62 @@ theorem exists_saddle_minimum_common_coordinates {f : M → ℝ}
                         ∃ K : Set M, IsCompact K ∧ K ⊆ d.target ∩ χ.target ∩ W ∧
                           ∀ t y, y ∉ K → Φ t y = y ∧ (Φ t).symm y = y := by
   classical
-  obtain ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn,
-    ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos,
-    d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield,
-    κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse,
-    W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical,
-    D, hDi, hCs, hCf, hCimage, η, hη, hηδ, hηs, hκsmall, hCsmall, hends⟩ :=
+  obtain ⟨χₚ, χq, hcharts⟩ :=
     exists_saddle_minimum_aligned_coordinates hf hv hp hq hpindex hqindex hγ hunique
       hO hpO hqO hγO hOₚ hpOₚ hOq hqOq
+  have hχₚ0 := hcharts.1
+  have hχₚp := hcharts.2.1
+  have hχq0 := hcharts.2.2.1
+  have hχqq := hcharts.2.2.2.1
+  have hpn := hcharts.2.2.2.2.1
+  have hqn := hcharts.2.2.2.2.2.1
+  obtain ⟨ε, a, b, s₀, δ, side, hflow⟩ := hcharts.2.2.2.2.2.2
+  have hε := hflow.1
+  have hab := hflow.2.1
+  have hδ := hflow.2.2.1
+  obtain ⟨w, hw, hwc, hsupport⟩ := hflow.2.2.2
+  have hwO := hsupport.1
+  obtain ⟨τ, htime⟩ := hsupport.2
+  have hτ := htime.1
+  have hτ₀ := htime.2.1
+  have hτpos := htime.2.2.1
+  obtain ⟨d, hstrip⟩ := htime.2.2.2
+  have hd := hstrip.1
+  have hds := hstrip.2.1
+  have hdt := hstrip.2.2.1
+  have hheight := hstrip.2.2.2.1
+  have hrays := hstrip.2.2.2.2.1
+  have hcentral := hstrip.2.2.2.2.2.1
+  have hover := hstrip.2.2.2.2.2.2.1
+  have hfield := hstrip.2.2.2.2.2.2.2.1
+  obtain ⟨κ, hheightchart⟩ := hstrip.2.2.2.2.2.2.2.2
+  have hκs := hheightchart.1
+  have hκt := hheightchart.2.1
+  have hκ := hheightchart.2.2.1
+  have hκi := hheightchart.2.2.2.1
+  have hκd := hheightchart.2.2.2.2.1
+  have hκimage := hheightchart.2.2.2.2.2.1
+  have hκinverse := hheightchart.2.2.2.2.2.2.1
+  obtain ⟨W₀, W₁, hregions⟩ := hheightchart.2.2.2.2.2.2.2
+  have hW₀ := hregions.1
+  have hW₁ := hregions.2.1
+  have hWdisj := hregions.2.2.1
+  have hWO := hregions.2.2.2.1
+  have hga := hregions.2.2.2.2.1
+  have hgb := hregions.2.2.2.2.2.1
+  have hcritical := hregions.2.2.2.2.2.2.1
+  obtain ⟨D, hcomplex⟩ := hregions.2.2.2.2.2.2.2
+  have hDi := hcomplex.1
+  have hCs := hcomplex.2.1
+  have hCf := hcomplex.2.2.1
+  have hCimage := hcomplex.2.2.2.1
+  obtain ⟨η, hcollar⟩ := hcomplex.2.2.2.2
+  have hη := hcollar.1
+  have hηδ := hcollar.2.1
+  have hηs := hcollar.2.2.1
+  have hκsmall := hcollar.2.2.2.1
+  have hCsmall := hcollar.2.2.2.2.1
+  have hends := hcollar.2.2.2.2.2
   let C := (κ.trans Complex.equivRealProdCLM.symm.toDiffeomorph.toPartialDiffeomorph).trans
     D.toPartialDiffeomorph
   let χ (i : Bool) := if i then χq else χₚ
@@ -256,14 +347,14 @@ theorem exists_saddle_minimum_common_coordinates {f : M → ℝ}
   have hq0 : χ' true 0 = q := hχ'0 true
   have hpΞ : p ∈ Ξ.source := hp0 ▸ (hΞcrit false).1
   have hqΞ : q ∈ Ξ.source := hq0 ▸ (hΞcrit true).1
-  refine ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn,
-    ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos,
-    d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield,
-    κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse,
-    W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical,
-    D, hDi, hCs, hCf, hCimage, η, hη, hηδ, hηs, hκsmall, hCsmall,
-    Ξ, hΞO, hpΞ, hqΞ,
-    hwhole, hΞimage, ⟨Vreg, hVreg, hKreg, hregsub, hregmatch⟩,
+  refine ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn, ?_⟩
+  refine ⟨ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos, ?_⟩
+  refine ⟨d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield, ?_⟩
+  refine ⟨κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse, ?_⟩
+  refine ⟨W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical, ?_⟩
+  refine ⟨D, hDi, hCs, hCf, hCimage, η, hη, hηδ, hηs, hκsmall, hCsmall, ?_⟩
+  refine ⟨Ξ, hΞO, hpΞ, hqΞ, hwhole, hΞimage,
+    ⟨Vreg, hVreg, hKreg, hregsub, hregmatch⟩,
     θ, hθ, (hθle false).trans (hwη false), ?_⟩
   intro i
   have hzinv : (χ' i).symm (x i) = z i :=
@@ -271,19 +362,20 @@ theorem exists_saddle_minimum_common_coordinates {f : M → ℝ}
   have hcritinv : (χ' i).symm (critical i) = 0 :=
     (congrArg (χ' i).symm (hχ'0 i)).symm.trans
       ((χ' i).left_inv ((hΦsource i).symm ▸ hχ0s i))
-  refine ⟨Φ i, E i, V i, hΦ i, hΦi i, hΦ0 i, hΦf i, hΦfix i,
-    hΦsource i, hzinv, hV i, hcritV i, hVs i, hVc i,
-    (hVc i _ (hcritV i)).trans (congrArg (E i) hcritinv), ?_,
-    fun t ht => hRV i ⟨t, ht, rfl⟩, hθrow i, ?_, ?_, L i, hL i, hLs i, hfix i⟩
-  · rw [image_image]
-    exact image_congr (hVc i)
-  · intro u hu huV
-    have hu' : u ∈ (χ' i).source := (hΦsource i).symm ▸ hu
-    have he : Ξ (χ' i u) = E i u :=
-      (hVc i _ huV).trans (congrArg (E i) ((χ' i).left_inv hu'))
-    exact ⟨he, (congrArg Ξ.symm he).symm.trans (Ξ.left_inv (hVs i huV).1)⟩
-  · intro u hu
-    have hn := hnormal i u ((hΦsource i).symm ▸ hu)
-    cases i <;> exact hn
+  refine ⟨Φ i, E i, V i, hΦ i, hΦi i, hΦ0 i, hΦf i, hΦfix i, ?_⟩
+  · refine ⟨hΦsource i, hzinv, hV i, hcritV i, hVs i, hVc i,
+      (hVc i _ (hcritV i)).trans (congrArg (E i) hcritinv), ?_⟩
+    · refine ⟨?_, fun t ht => hRV i ⟨t, ht, rfl⟩, hθrow i, ?_, ?_,
+        L i, hL i, hLs i, hfix i⟩
+      · rw [image_image]
+        exact image_congr (hVc i)
+      · intro u hu huV
+        have hu' : u ∈ (χ' i).source := (hΦsource i).symm ▸ hu
+        have he : Ξ (χ' i u) = E i u :=
+          (hVc i _ huV).trans (congrArg (E i) ((χ' i).left_inv hu'))
+        exact ⟨he, (congrArg Ξ.symm he).symm.trans (Ξ.left_inv (hVs i huV).1)⟩
+      · intro u hu
+        have hn := hnormal i u ((hΦsource i).symm ▸ hu)
+        cases i <;> exact hn
 
 end DifferentialGeometry.Morse

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.Correspondence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.Correspondence
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.EscapingPoint
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 abbrev Carrier (n : ℕ) := {x : ℝ // x ∈ ({0, (n : ℝ) + 1} : Set ℝ)}
 
@@ -119,4 +123,4 @@ theorem not_tendsto_ghDist_zero :
   have hNnonneg : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
   linarith
 
-end GC.MetricGeometry.EscapingPoint
+end DifferentialGeometry.Geometry.Metric.Approximation

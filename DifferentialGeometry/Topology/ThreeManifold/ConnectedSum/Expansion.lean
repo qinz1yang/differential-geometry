@@ -1,0 +1,163 @@
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Associativity
+public import DifferentialGeometry.Topology.Combinatorics.ListPerm
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.Topology
+
+universe u v w
+
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+local macro "OIso " A:term:max ppSpace B:term:max : term =>
+  `(Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+    (ConnectedClosedOrientedManifold.toClosedOrientedManifold $A)
+    (ConnectedClosedOrientedManifold.toClosedOrientedManifold $B)))
+
+private theorem oIso_trans {A B C : ConnectedClosedOrientedManifold.{u} 3}
+    (h₁ : OIso A B) (h₂ : OIso B C) : OIso A C :=
+  h₁.elim fun f => h₂.elim fun g => ⟨f.trans g⟩
+
+private theorem oIso_symm {A B : ConnectedClosedOrientedManifold.{u} 3} (h : OIso A B) :
+    OIso B A :=
+  h.elim fun f => ⟨f.symm⟩
+
+theorem finiteConnectedSum_map_flatten_append
+    (Ls : List (List (ConnectedClosedOrientedManifold.{u} 3)))
+    (K : List (ConnectedClosedOrientedManifold.{u} 3)) :
+    OIso (finiteConnectedSum (Ls.map finiteConnectedSum ++ K))
+      (finiteConnectedSum (Ls.flatten ++ K)) := by
+  have h₁ := finiteConnectedSum_append_orientedDiffeomorph (Ls.map finiteConnectedSum) K
+  have h₂ := finiteConnectedSum_append_orientedDiffeomorph Ls.flatten K
+  have h₃ : OIso
+      (connectedSum (finiteConnectedSum (Ls.map finiteConnectedSum)) (finiteConnectedSum K))
+      (connectedSum (finiteConnectedSum Ls.flatten) (finiteConnectedSum K)) :=
+    (finiteConnectedSum_map_flatten Ls).elim fun f =>
+      nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph f
+        (ClosedOrientedManifold.OrientedDiffeomorph.refl _)
+  exact oIso_trans (oIso_trans h₁ h₃) (oIso_symm h₂)
+
+variable {S : Type v} (carrier : S → ConnectedClosedOrientedManifold.{u} 3)
+  (X : ConnectedClosedOrientedManifold.{u} 3) (prot : S → Type w) (pred : ∀ s, prot s → Prop)
+
+structure Expansion (G : S → Prop) (s : S) where
+  Index : Type w
+  stage : Index → S
+  enum : List Index
+  nodup : enum.Nodup
+  complete : ∀ i, i ∈ enum
+  count : ℕ
+  good : ∀ i, G (stage i)
+  reconstruction : OIso (finiteConnectedSum (enum.map (carrier ∘ stage) ++ List.replicate count X))
+    (carrier s)
+  seam : prot s ≃ Σ i, prot (stage i)
+  seam_pred : ∀ p, pred s p ↔ pred (stage (seam p).1) (seam p).2
+
+namespace Expansion
+
+variable {carrier X prot pred}
+
+protected def refl {G : S → Prop} {s : S} (h : G s) : Expansion carrier X prot pred G s where
+  Index := PUnit
+  stage _ := s
+  enum := [PUnit.unit]
+  nodup := List.nodup_singleton _
+  complete _ := List.mem_singleton.mpr rfl
+  count := 0
+  good _ := h
+  reconstruction := ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩
+  seam := (Equiv.uniqueSigma fun _ : PUnit => prot s).symm
+  seam_pred _ := Iff.rfl
+
+def mono {G G' : S → Prop} (hG : ∀ t, G t → G' t) {s : S}
+    (E : Expansion carrier X prot pred G s) : Expansion carrier X prot pred G' s where
+  Index := E.Index
+  stage := E.stage
+  enum := E.enum
+  nodup := E.nodup
+  complete := E.complete
+  count := E.count
+  good i := hG _ (E.good i)
+  reconstruction := E.reconstruction
+  seam := E.seam
+  seam_pred := E.seam_pred
+
+def bind {G G' : S → Prop} {s : S} (E : Expansion carrier X prot pred G s)
+    (F : ∀ i, Expansion carrier X prot pred G' (E.stage i)) :
+    Expansion carrier X prot pred G' s where
+  Index := Σ i, (F i).Index
+  stage p := (F p.1).stage p.2
+  enum := E.enum.flatMap fun i => (F i).enum.map (Sigma.mk i)
+  nodup := by
+    refine List.nodup_flatMap.mpr ⟨fun i _ => ((F i).nodup.map sigma_mk_injective), ?_⟩
+    refine E.nodup.imp fun {i i'} hne => ?_
+    intro p hp hp'
+    obtain ⟨m, -, rfl⟩ := List.mem_map.mp hp
+    obtain ⟨m', -, he⟩ := List.mem_map.mp hp'
+    exact hne (congrArg Sigma.fst he).symm
+  complete p := List.mem_flatMap.mpr ⟨p.1, E.complete p.1,
+    List.mem_map.mpr ⟨p.2, (F p.1).complete p.2, rfl⟩⟩
+  count := (E.enum.map fun i => (F i).count).sum + E.count
+  good p := (F p.1).good p.2
+  reconstruction := by
+    let A : E.Index → List (ConnectedClosedOrientedManifold.{u} 3) := fun i =>
+      (F i).enum.map (carrier ∘ (F i).stage) ++ List.replicate (F i).count X
+    let B : E.Index → List (ConnectedClosedOrientedManifold.{u} 3) := fun i =>
+      (F i).enum.map (carrier ∘ (F i).stage)
+    have h₁ : OIso (finiteConnectedSum (E.enum.map (fun i => finiteConnectedSum (A i)) ++
+        List.replicate E.count X))
+        (finiteConnectedSum (E.enum.map (carrier ∘ E.stage) ++ List.replicate E.count X)) := by
+      refine DifferentialGeometry.Topology.finiteConnectedSum_orientedDiffeomorph_of_forall₂ (List.rel_append ?_ (List.forall₂_same.mpr fun _ _ =>
+        ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩))
+      rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
+      exact List.forall₂_same.mpr fun i _ => (F i).reconstruction
+    have h₂ : OIso (finiteConnectedSum (E.enum.map (fun i => finiteConnectedSum (A i)) ++
+        List.replicate E.count X))
+        (finiteConnectedSum ((E.enum.map A).flatten ++ List.replicate E.count X)) := by
+      have := finiteConnectedSum_map_flatten_append (E.enum.map A) (List.replicate E.count X)
+      rwa [List.map_map] at this
+    have hp : ((E.enum.map A).flatten ++ List.replicate E.count X).Perm
+        ((E.enum.flatMap fun i => (F i).enum.map (Sigma.mk i)).map
+          (carrier ∘ fun p : (Σ i, (F i).Index) => (F p.1).stage p.2) ++
+          List.replicate ((E.enum.map fun i => (F i).count).sum + E.count) X) := by
+      have he : (E.enum.flatMap fun i => (F i).enum.map (Sigma.mk i)).map
+          (carrier ∘ fun p : (Σ i, (F i).Index) => (F p.1).stage p.2) = (E.enum.map B).flatten := by
+        simp only [List.flatMap_def, List.map_flatten, List.map_map]
+        refine congrArg List.flatten (List.map_congr_left fun i _ => ?_)
+        simp only [Function.comp_apply, List.map_map]
+        rfl
+      rw [he, List.replicate_add, ← List.append_assoc]
+      exact List.Perm.append_right _ (DifferentialGeometry.Topology.Combinatorics.perm_flatten_map_append_replicate X B (fun i => (F i).count)
+        E.enum)
+    exact oIso_trans (oIso_symm (finiteConnectedSum_perm hp))
+      (oIso_trans (oIso_symm h₂) (oIso_trans h₁ E.reconstruction))
+  seam := E.seam.trans ((Equiv.sigmaCongrRight fun i => (F i).seam).trans
+    (Equiv.sigmaAssoc fun i m => prot ((F i).stage m)).symm)
+  seam_pred p := (E.seam_pred p).trans ((F (E.seam p).1).seam_pred (E.seam p).2)
+
+end Expansion
+
+theorem exists_terminalExpansion (μ : S → ℕ) (Terminal : S → Prop)
+    (step : ∀ s, ¬ Terminal s →
+      Nonempty (Expansion carrier X prot pred (fun t => μ t < μ s) s)) (s : S) :
+    Nonempty (Expansion carrier X prot pred Terminal s) := by
+  suffices h : ∀ n, ∀ s, μ s = n → Nonempty (Expansion carrier X prot pred Terminal s) from
+    h _ s rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro s hn
+    by_cases hs : Terminal s
+    · exact ⟨Expansion.refl hs⟩
+    obtain ⟨E⟩ := step s hs
+    exact ⟨E.bind fun i => Classical.choice (ih _ (hn ▸ E.good i) _ rfl)⟩
+
+end DifferentialGeometry.Topology.ThreeManifold

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.RicciBounds
+
+public section
 
 set_option autoImplicit false
 
@@ -11,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -22,8 +23,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M]
+  [T2Space M] [CompleteSpace E] [SigmaCompactSpace M] in
+private theorem vec4_eq_vecFin {x : M} (a b c d : TangentSpace I x) :
+    vec4 (I := I) a b c d = ![a, b, c, d] := by
+  funext i; fin_cases i <;> rfl
+
 omit [SigmaCompactSpace M] in
-private theorem metricRicciAt_le_half_scalar_of_unit
+theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnegative
     (g : SmoothRiemannianMetric I M) (x : M)
     (hR : metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
@@ -32,7 +39,7 @@ private theorem metricRicciAt_le_half_scalar_of_unit
       metricRicciAt (I := I) (M := M) g x (vec2 u u) ≤
         metricScalarAt (I := I) (M := M) g x / 2 := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x)
@@ -42,10 +49,10 @@ private theorem metricRicciAt_le_half_scalar_of_unit
   have huInner : Inner.inner Real u u = 1 := by
     calc
       Inner.inner Real u u = D.inner u u :=
-        MetricFiberData.toCore_inner D u u
+        DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D u u
       _ = g.inner x u u :=
-        TangentMetricData.inner_eq
-          (tangentMetricData (I := I) g x) u u
+        DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) u u
       _ = 1 := hu
   have huON : Orthonormal Real ((↑) : ({u} : Set (TangentSpace I x)) →
       TangentSpace I x) := by
@@ -64,11 +71,11 @@ private theorem metricRicciAt_le_half_scalar_of_unit
   have hON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x)]
     change D.inner (basis i) (basis j) = _
-    rw [← MetricFiberData.toCore_inner D]
+    rw [← DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D]
     exact orthonormal_iff_ite.mp orthBasis.orthonormal i j
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := s)) := by
     have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
     intro i j
@@ -88,21 +95,12 @@ private theorem metricRicciAt_le_half_scalar_of_unit
         ∑ a, metricRm04At (I := I) (M := M) g x
           (vec4 (basis a) (basis i) (basis j) (basis a)) := by
     intro i j
-    simpa using ricci_diag_eq_sum_rm04_diag_of_orthonormal
+    simpa using ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) (M := M) g basis
       (metricRicci (I := I) (M := M) g)
       (metricRm13 (I := I) (M := M) g)
       (metricRm04 (I := I) (M := M) g)
       K.ricciRealizes hLower hON i j
-  have hsec : ∀ i j : s, 0 ≤
-      metricRm04At (I := I) (M := M) g x
-        (vec4 (basis j) (basis i) (basis i) (basis j)) := by
-    intro i j
-    have h :=
-      (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-        (I := I) (M := M) g x).mp hR 1 (fun _ => 1)
-        (fun _ => basis j) (fun _ => basis i)
-    simpa [metricRm04StandardAt_apply, vec4] using h
   have hscalar : metricScalarAt (I := I) (M := M) g x =
       ∑ i, metricRicciAt (I := I) (M := M) g x
         (vec2 (basis i) (basis i)) := by
@@ -116,68 +114,83 @@ private theorem metricRicciAt_le_half_scalar_of_unit
         rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
           (I := I) g basis (identityInvMetric (Idx := s)) hinv]
         simp [identityInvMetric, diagonalInvMetric]
-  have hrowLower : ∀ i : s,
-      metricRm04At (I := I) (M := M) g x
-          (vec4 (basis iu) (basis i) (basis i) (basis iu)) ≤
-        metricRicciAt (I := I) (M := M) g x
-          (vec2 (basis i) (basis i)) := by
-    intro i
-    rw [hRicTrace i i]
-    exact Finset.single_le_sum (fun j _ => hsec i j) (Finset.mem_univ iu)
-  have hpair : ∀ i : s,
-      metricRm04At (I := I) (M := M) g x
-          (vec4 (basis iu) (basis i) (basis i) (basis iu)) =
-        metricRm04At (I := I) (M := M) g x
-          (vec4 (basis i) (basis iu) (basis iu) (basis i)) := by
-    intro i
-    exact (mem_algebraicCurvatureTensorSubmodule.mp
+  let R : MultilinearMap (RingHom.id Real) (fun _ : Fin 4 => TangentSpace I x) Real :=
+    (metricRm04At (I := I) (M := M) g x).toMultilinearMap
+  have hRform : IsAlgCurvForm (fun a b c d => R ![a, b, c, d]) := by
+    have h := mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (M := M) g x)).pair_swap _ _ _ _
-  have hdiag : metricRm04At (I := I) (M := M) g x
-      (vec4 (basis iu) (basis iu) (basis iu) (basis iu)) = 0 := by
-    have hanti := (mem_algebraicCurvatureTensorSubmodule.mp
-      (metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (M := M) g x)).anti_first
-        (basis iu) (basis iu) (basis iu) (basis iu)
-    have hanti' : metricRm04At (I := I) (M := M) g x
-        (vec4 (basis iu) (basis iu) (basis iu) (basis iu)) =
-        -metricRm04At (I := I) (M := M) g x
-          (vec4 (basis iu) (basis iu) (basis iu) (basis iu)) := by
-      simpa [tensor04StandardAt, vec4] using hanti
-    linarith
-  have hcomplement : metricRicciAt (I := I) (M := M) g x
-        (vec2 u u) ≤
-      ∑ i ∈ (Finset.univ.erase iu),
-        metricRicciAt (I := I) (M := M) g x
-          (vec2 (basis i) (basis i)) := by
-    have hsum := Finset.sum_le_sum (s := Finset.univ.erase iu)
-      (fun i _ => hrowLower i)
-    have hricu : metricRicciAt (I := I) (M := M) g x (vec2 u u) =
-        ∑ i ∈ (Finset.univ.erase iu),
+        (I := I) (M := M) g x)
+    have hfun : (fun a b c d =>
+        tensor04StandardAt (I := I) (M := M)
+          (metricRm04At (I := I) (M := M) g x) a b c d) =
+        (fun a b c d => metricRm04At (I := I) (M := M) g x
+          ![a, b, c, d]) := by
+      funext a b c d
+      change metricRm04At (I := I) (M := M) g x
+          (vec4 (I := I) a b c d) =
+        metricRm04At (I := I) (M := M) g x ![a, b, c, d]
+      rw [vec4_eq_vecFin]
+    change IsAlgCurvForm (fun a b c d =>
+      tensor04StandardAt (I := I) (M := M)
+        (metricRm04At (I := I) (M := M) g x) a b c d) at h
+    rw [hfun] at h
+    exact h
+  have hnonneg : ∀ (n : Nat) (c : Fin n → Real)
+      (v w : Fin n → TangentSpace I x),
+      0 ≤ ∑ i, ∑ j, c i * c j * R ![v i, w i, w j, v j] := by
+    intro n c v w
+    have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
+      (I := I) (M := M) g x).mp hR n c v w
+    have hsum : (∑ i, ∑ j, c i * c j *
+        metricRm04StandardAt (I := I) (M := M) g x
+          (v i) (w i) (w j) (v j)) =
+        ∑ i, ∑ j, c i * c j *
           metricRm04At (I := I) (M := M) g x
-            (vec4 (basis iu) (basis i) (basis i) (basis iu)) := by
-      rw [← hbu, hRicTrace iu iu]
-      have hsplit := Finset.sum_erase_add (Finset.univ : Finset s)
-        (fun i => metricRm04At (I := I) (M := M) g x
-          (vec4 (basis i) (basis iu) (basis iu) (basis i)))
-        (Finset.mem_univ iu)
-      rw [hdiag, add_zero] at hsplit
-      rw [← hsplit]
+            ![v i, w i, w j, v j] := by
       apply Finset.sum_congr rfl
       intro i _
-      exact (hpair i).symm
-    rw [← hricu] at hsum
-    exact hsum
-  constructor
-  · rw [← hbu, hRicTrace iu iu]
-    exact Finset.sum_nonneg fun i _ => hsec iu i
-  · rw [hscalar]
-    have hsplit := Finset.sum_erase_add (Finset.univ : Finset s)
-      (fun i => metricRicciAt (I := I) (M := M) g x
-        (vec2 (basis i) (basis i))) (Finset.mem_univ iu)
-    rw [hbu] at hsplit
-    rw [← hsplit]
-    linarith
+      apply Finset.sum_congr rfl
+      intro j _
+      simp [metricRm04StandardAt_apply, vec4_eq_vecFin]
+    rw [hsum] at h
+    change 0 ≤ ∑ i, ∑ j, c i * c j *
+      metricRm04At (I := I) (M := M) g x ![v i, w i, w j, v j]
+    exact h
+  have hAlgTrace : ∀ i j,
+      algebraicRicciForm D R (basis i) (basis j) =
+        ∑ a, R ![basis a, basis i, basis j, basis a] := by
+    intro i j
+    exact algebraicRicciForm_eq_sum D R basis hON (basis i) (basis j)
+  have hRicBasis : ∀ i j,
+      metricRicciAt (I := I) (M := M) g x
+          (vec2 (basis i) (basis j)) =
+        algebraicRicciForm D R (basis i) (basis j) := by
+    intro i j
+    rw [hRicTrace i j, hAlgTrace i j]
+    apply Finset.sum_congr rfl
+    intro a _
+    change metricRm04At (I := I) (M := M) g x
+        (vec4 (basis a) (basis i) (basis j) (basis a)) =
+      (metricRm04At (I := I) (M := M) g x).toMultilinearMap
+        ![basis a, basis i, basis j, basis a]
+    rw [vec4_eq_vecFin]
+    rfl
+  have hScalarAlg : metricScalarAt (I := I) (M := M) g x =
+      ∑ i, algebraicRicciForm D R (basis i) (basis i) := by
+    rw [hscalar]
+    apply Finset.sum_congr rfl
+    intro i _
+    exact hRicBasis i i
+  have hInner : D.inner u u = g.inner x u u :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) u u
+  have hbounds := algebraic_curvature_operator_ricci_bounds
+    D R hRform hnonneg basis hON u
+  have hRicU : metricRicciAt (I := I) (M := M) g x (vec2 u u) =
+      algebraicRicciForm D R u u := by
+    rw [← hbu]
+    exact hRicBasis iu iu
+  rw [← hRicU, ← hScalarAlg, hInner, hu, mul_one] at hbounds
+  exact hbounds
 
 omit [SigmaCompactSpace M] in
 theorem metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
@@ -209,7 +222,7 @@ theorem metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
         exact Real.sq_sqrt hpos.le
       rw [← hrSq]
       field_simp [ne_of_gt hr]
-    have hunit := (metricRicciAt_le_half_scalar_of_unit
+    have hunit := (metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnegative
       (I := I) (M := M) g x hR u hu).2
     have hvEq : v = r • u := by
       dsimp [u]
@@ -228,7 +241,7 @@ theorem metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
         funext i
         fin_cases i <;> rfl
       rw [hru, hu']
-      simpa [quad02] using hricScale
+      simpa [tensorQuadraticForm] using hricScale
     rw [hricScale']
     have hinnerScale : g.inner x (r • u) (r • u) = r ^ 2 := by
       rw [(g.inner x).map_smul]
@@ -265,7 +278,7 @@ theorem metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
         exact Real.sq_sqrt hpos.le
       rw [← hrSq]
       field_simp [ne_of_gt hr]
-    have hunit := (metricRicciAt_le_half_scalar_of_unit
+    have hunit := (metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnegative
       (I := I) (M := M) g x hR u hu).1
     have hvEq : v = r • u := by
       dsimp [u]
@@ -284,7 +297,7 @@ theorem metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
         funext i
         fin_cases i <;> rfl
       rw [hru, hu']
-      simpa [quad02] using hscale
+      simpa [tensorQuadraticForm] using hscale
     rw [hscale']
     exact mul_nonneg (mul_nonneg hr.le hr.le) hunit
 
@@ -295,7 +308,7 @@ theorem metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M)) :
     0 ≤ metricScalarAt (I := I) (M := M) g x := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x)
@@ -307,11 +320,11 @@ theorem metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
   have hON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)]
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x)]
     change D.inner (orthBasis i) (orthBasis j) = if i = j then (1 : Real) else 0
-    rw [← MetricFiberData.toCore_inner D]
+    rw [← DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D]
     exact orthBasis.inner_eq_ite i j
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
     metricInverseInBasis_of_orthonormal (I := I) g basis hON
   calc

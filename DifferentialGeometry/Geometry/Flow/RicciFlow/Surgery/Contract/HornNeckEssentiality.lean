@@ -1,22 +1,28 @@
-import DifferentialGeometry.Topology.SphereSeparation.ProductEnds
-import DifferentialGeometry.Topology.SphereSeparation.Transport
-import DifferentialGeometry.Topology.Covering.CylindricalModel
-import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
-import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
-import DifferentialGeometry.Geometry.Neck.OpenImageCompactSide
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
+public import DifferentialGeometry.Geometry.Neck.OpenImageCompactSide
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
+public import DifferentialGeometry.Topology.SphereSeparation.ProductEnds
+public import DifferentialGeometry.Topology.Covering.CylindricalModel
+
+open DifferentialGeometry.Geometry.Neck.StaticCap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
@@ -39,32 +45,32 @@ theorem exists_horn_normalized_neck_compact_side_exclusion_tolerance :
           {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k),
           δ ≤ ε → ⌈ε⁻¹⌉₊ ≤ k →
           ∀ S : Set positiveHornDomain,
-            P.positiveHornMap c e '' S = range (fun q : Sphere 2 => N.chart ⟨(q,0),by
+            P.positiveHornMap c e '' S = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => N.chart ⟨(q,0),by
               have hp := inv_pos.mpr N.delta_pos
               constructor <;> linarith⟩) →
             ¬ Nonempty (SphereSides S) := by
-  obtain ⟨eta,heta,hexclude⟩ := exists_spatial_neck_open_image_side_exclusion_tolerance
+  obtain ⟨eta,heta,hexclude⟩ := Geometry.Neck.exists_spatial_neck_open_image_side_exclusion_tolerance
   refine ⟨min eta (1/12),lt_min heta (by norm_num),?_⟩
   intro D ε Λ P hε c e δ k N hδ hk S hS
   have hsmall : ε < 1/11 := lt_of_le_of_lt (hε.trans (min_le_right _ _)) (by norm_num)
   obtain ⟨nk,_,hmap⟩ := N.exists_spatialNeck hδ hsmall hk
-  have hzero (q : Sphere 2) : (q,(0:ℝ)) ∈ neckBuffer δ := by
+  have hzero (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) : (q,(0:ℝ)) ∈ neckBuffer δ := by
     have hp := inv_pos.mpr N.delta_pos
     constructor <;> linarith
-  have hcenters : range (fun q : Sphere 2 => nk.map (q,0)) =
-      range (fun q : Sphere 2 => N.chart ⟨(q,0),hzero q⟩) := by
+  have hcenters : range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => nk.map (q,0)) =
+      range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => N.chart ⟨(q,0),hzero q⟩) := by
     congr 1
     funext q
     exact hmap ⟨(q,0),hzero q⟩
-  let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+  let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
+      (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
   let : ConnectedSpace positiveHornDomain :=
     Subtype.connectedSpace (isConnected_univ.prod isConnected_Ioi)
   have hf : _root_.Topology.IsOpenEmbedding (P.positiveHornMap c e) :=
     .of_continuous_injective_isOpenMap (P.horn_interior_embedding c e).contMDiff.continuous
       (P.horn_interior_embedding c e).isEmbedding.injective (P.positiveHornMap_local c e).isOpenMap
-  have hall : ∀ x ∈ range (P.positiveHornMap c e), Nonempty (SpatialNeck D.terminal.metric ε x) := by
+  have hall : ∀ x ∈ range (P.positiveHornMap c e), Nonempty (Geometry.Neck.SpatialNeck D.terminal.metric ε x) := by
     intro x hx
     have hxpos : x ∈ P.horn c e '' (univ ×ˢ Ioi (0:ℝ)) := positiveHornMap_range P c e ▸ hx
     have hin : x ∈ interior (range (fun q : HalfNeckCylinder => P.horn c e q.val)) := by
@@ -88,7 +94,7 @@ theorem exists_horn_normalized_neck_compact_side_exclusion_tolerance :
   exact hexclude ε (hε.trans (min_le_left _ _)) positiveHornDomain D.slab.terminalRegularOpen
     D.terminal.metric N.center nk (P.positiveHornMap c e) hf hall hnc S (hS.trans hcenters.symm)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract
 
 end
 
@@ -97,10 +103,11 @@ noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 private def hornLineHomeomorph : NeckCylinder ≃ₜ positiveHornDomain where
   toFun q := ⟨(q.1,Real.exp q.2),mem_univ _,Real.exp_pos _⟩
@@ -113,10 +120,11 @@ private def hornLineHomeomorph : NeckCylinder ≃ₜ positiveHornDomain where
 
 private def neckLineHomeomorph (δ : ℝ) (hδ : 0 < δ) : NeckCylinder ≃ₜ neckCentralOpen δ :=
   (bicollarLineHomeomorph δ⁻¹ (inv_pos.mpr hδ)).trans
-    (Homeomorph.setCongr (by ext q; simp only [neckCentralOpen,
+    (Homeomorph.setCongr (s := {p : NeckCylinder | -δ⁻¹ < p.2 ∧ p.2 < δ⁻¹})
+      (t := (neckCentralOpen δ : Set NeckCylinder)) (by ext q; simp only [neckCentralOpen,
       TopologicalSpace.Opens.coe_mk, mem_prod, mem_univ, true_and, mem_Ioo]; rfl))
 
-private theorem neckLineHomeomorph_center (δ : ℝ) (hδ : 0 < δ) (q : Sphere 2) :
+private theorem neckLineHomeomorph_center (δ : ℝ) (hδ : 0 < δ) (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     (neckLineHomeomorph δ hδ (q,0)).val = (q,0) :=
   bicollarLineHomeomorph_center δ⁻¹ (inv_pos.mpr hδ) q
 
@@ -132,23 +140,23 @@ theorem exists_horn_neck_end_separation_tolerance :
             IsSmoothEmbedding NeckCylinderModel NeckCylinderModel ∞ Θ →
             (∀ z, P.horn c e (Θ z).val =
               N.chart (TopologicalSpace.Opens.inclusion (neckCentralOpen_le_buffer δ) z)) →
-            ∃ (p : ComplementPair (range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+            ∃ (p : ComplementPair (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)))
               (R : ℝ), 0 < R ∧
-              (frontier p.left = range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              (frontier p.left = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)) ∧
-              (frontier p.right = range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              (frontier p.right = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)) ∧
-              (closure p.left = p.left ∪ range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              (closure p.left = p.left ∪ range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)) ∧
-              (closure p.right = p.right ∪ range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              (closure p.right = p.right ∪ range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)) ∧
               IsCompact (closure ((Subtype.val : positiveHornDomain → NeckCylinder) '' p.left)) ∧
               (∀ a : ℝ, 0 < a → IsCompact
                 (closure p.left ∩ {q : positiveHornDomain | a ≤ q.val.2})) ∧
               (∀ q : positiveHornDomain, q.val.2 < Real.exp (-R) → q ∈ p.left) ∧
               (∀ q : positiveHornDomain, Real.exp R < q.val.2 → q ∈ p.right) ∧
-              (∀ q : Sphere 2, Real.exp (-R) <
+              (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, Real.exp (-R) <
                 (Θ ⟨(q,0),mem_univ _,neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
                   inv_pos.mpr N.delta_pos⟩).val.2 ∧
                 (Θ ⟨(q,0),mem_univ _,neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
@@ -164,19 +172,19 @@ theorem exists_horn_neck_end_separation_tolerance :
   have hφ : _root_.Topology.IsOpenEmbedding φ :=
     H.symm.isOpenEmbedding.comp (hΘopen.comp B.isOpenEmbedding)
   let : SimplyConnectedSpace NeckCylinder := DifferentialGeometry.Topology.simplyConnectedSpace_sphereTwo_prod_real
-  let : LocallyPathConnectedSpace (Sphere 2) := ChartedSpace.locallyPathConnectedSpace
-    (EuclideanSpace ℝ (Fin 2)) (Sphere 2)
-  let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-      (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
+  let : LocallyPathConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := ChartedSpace.locallyPathConnectedSpace
+    (EuclideanSpace ℝ (Fin 2)) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
+  let : ConnectedSpace (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]))
+      (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
   obtain ⟨L,U,hL,hU,hLop,hUop,hLU,hcover,_,_,hLcl,hUcl,_,_,_⟩ :=
     bicollar_complement_components φ hφ
-  let T := range (fun q : Sphere 2 => φ (q,0))
+  let T := range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => φ (q,0))
   let p : ComplementPair T := ⟨L,U,hLop,hUop,hL,hU,hLU,hcover⟩
   have hTc : IsCompact T := isCompact_range (hφ.continuous.comp (continuous_id.prodMk continuous_const))
   have hTL : T ⊆ closure p.left := by rw [show p.left = L from rfl,hLcl]; exact subset_union_right
   have hTU : T ⊆ closure p.right := by rw [show p.right = U from rfl,hUcl]; exact subset_union_right
-  let S := range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+  let S := range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
     neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)
   have hHT : H '' T = S := by
     rw [← range_comp]
@@ -187,7 +195,7 @@ theorem exists_horn_neck_end_separation_tolerance :
     congr 1
     apply Subtype.ext
     exact neckLineHomeomorph_center δ N.delta_pos q
-  have hS : P.positiveHornMap c e '' S = range (fun q : Sphere 2 => N.chart ⟨(q,0),by
+  have hS : P.positiveHornMap c e '' S = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => N.chart ⟨(q,0),by
       have hp := inv_pos.mpr N.delta_pos
       constructor <;> linarith⟩) := by
     rw [← range_comp]
@@ -276,7 +284,6 @@ theorem exists_horn_neck_end_separation_tolerance :
     · simpa only [Real.exp_log (Θ _).property.2] using Real.exp_lt_exp.mpr h.1
     · simpa only [Real.exp_log (Θ _).property.2] using Real.exp_lt_exp.mpr h.2
 
-
 theorem exists_deep_horn_neck_end_separation_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
@@ -289,23 +296,23 @@ theorem exists_deep_horn_neck_end_separation_tolerance :
               (∀ z, P.horn c e (Θ z).val =
                 N.chart (TopologicalSpace.Opens.inclusion (neckCentralOpen_le_buffer δ) z)) ∧
               (∀ z, r < (Θ z).val.2) ∧
-              ∃ (p : ComplementPair (range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              ∃ (p : ComplementPair (range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                   neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)))
                 (R : ℝ), 0 < R ∧
-              (frontier p.left = range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              (frontier p.left = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)) ∧
-              (frontier p.right = range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              (frontier p.right = range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)) ∧
-              (closure p.left = p.left ∪ range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              (closure p.left = p.left ∪ range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)) ∧
-              (closure p.right = p.right ∪ range (fun q : Sphere 2 => Θ ⟨(q,0),mem_univ _,
+              (closure p.right = p.right ∪ range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ ⟨(q,0),mem_univ _,
                 neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),inv_pos.mpr N.delta_pos⟩)) ∧
               IsCompact (closure ((Subtype.val : positiveHornDomain → NeckCylinder) '' p.left)) ∧
               (∀ a : ℝ, 0 < a → IsCompact
                 (closure p.left ∩ {q : positiveHornDomain | a ≤ q.val.2})) ∧
                 (∀ q : positiveHornDomain, q.val.2 < Real.exp (-R) → q ∈ p.left) ∧
                 (∀ q : positiveHornDomain, Real.exp R < q.val.2 → q ∈ p.right) ∧
-                (∀ q : Sphere 2, Real.exp (-R) <
+                (∀ q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2, Real.exp (-R) <
                   (Θ ⟨(q,0),mem_univ _,neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
                     inv_pos.mpr N.delta_pos⟩).val.2 ∧
                   (Θ ⟨(q,0),mem_univ _,neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
@@ -326,4 +333,4 @@ theorem exists_deep_horn_neck_end_separation_tolerance :
     ((Nat.ceil_le_floor_add_one ε⁻¹).trans hk) Θ hΘ hmap
   exact ⟨Θ,hΘ,hmap,hdepth,p,R,hR,hfrontl,hfrontr,hcll,hclr,hfullcompact,hcompact,hlo,hhi,hband⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

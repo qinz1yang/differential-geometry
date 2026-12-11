@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.VectorField.Pushforward
+module
+
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.VectorField
-
 
 theorem mpullback_trans_partialDiffeomorph
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]

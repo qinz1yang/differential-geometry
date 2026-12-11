@@ -3,12 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
+
+@[expose] public section
 
 open Set Topology
 
@@ -150,7 +160,7 @@ theorem isPiecewiseAffineOn_collarOutwardMap {g : E → ℝ}
     simpa only [preimage_univ, inter_univ, Function.comp_def] using hg.comp hfst
   have hneg : IsPiecewiseAffineOn (fun x : E × ℝ => -g x.1) univ := by
     have h := hgfst.affine_comp (AffineMap.const ℝ ℝ (0 : ℝ) - AffineMap.id ℝ ℝ)
-    simpa only [Function.comp_def, AffineMap.coe_sub, AffineMap.coe_const, AffineMap.coe_id,
+    simpa only [Function.comp_def, FunLike.coe_sub, AffineMap.coe_const, AffineMap.coe_id,
       Pi.sub_apply, Function.const_apply, id_eq, zero_sub] using h
   have hzero : IsPiecewiseAffineOn (fun _ : E × ℝ => (0 : ℝ)) univ :=
     isPiecewiseAffineOn_of_affine (AffineMap.const ℝ (E × ℝ) (0 : ℝ)) isOpen_univ

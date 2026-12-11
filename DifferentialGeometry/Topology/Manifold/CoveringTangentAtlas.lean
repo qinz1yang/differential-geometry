@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.CoveringAtlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
 
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 
+public section
 
 noncomputable section
 open Bundle Manifold Set

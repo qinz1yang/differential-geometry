@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -57,7 +62,7 @@ theorem isLocalDiffeomorphAt_of_subtype_val {f : X → K} {x : X}
     hf.contMDiffAt.continuousAt
   have hg := C.isLocalDiffeomorphAt_subtype_val hx
   have hcomp := hf.comp (K := 𝓡∂ n) (P := K) hg.localInverse_isLocalDiffeomorphAt
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hcomp
   exact (hg.localInverse_eventuallyEq_left.comp_tendsto hc).symm
 
 end DifferentialGeometry.Topology.SmoothBoundaryAtlas

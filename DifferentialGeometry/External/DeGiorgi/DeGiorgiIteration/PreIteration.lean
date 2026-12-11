@@ -1,7 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 -- Modified 2026-08-20: made square and energy-coefficient comparisons explicit
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Energy
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Energy
+
+@[expose] public section
 
 /-!
 # De Giorgi Iteration: Pre-Iteration
@@ -288,7 +294,7 @@ private theorem deGiorgi_cutoffSobolev_prepare
   have hgrad_restrict :
       eLpNorm (fun x => ‖hwηθ_univ.weakGrad x‖) 2 volume =
         eLpNorm (fun x => ‖hwηθ_real.weakGrad x‖) 2 μ := by
-    rw [hgrad_ext, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas]
+    rw [hgrad_ext, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet]
   have hv_support : Function.support v ⊆ Ω := by
     intro x hx
     exact hv_tsupport (subset_tsupport _ hx)

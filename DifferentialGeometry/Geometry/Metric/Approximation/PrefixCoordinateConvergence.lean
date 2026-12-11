@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CalibratedCoordinates
-import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
+module
+
+public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+public import DifferentialGeometry.Geometry.Metric.Approximation.CalibratedCoordinates
+
+public section
 
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y Z : Type*} [MetricSpace Y] [MetricSpace Z]
@@ -56,4 +60,4 @@ theorem eventually_distance_coordinate_error_lt_of_converging_prefixes
   · rw [ha]
     exact (hcal i ⟨T, ⟨hT.le, hiL⟩⟩).2
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

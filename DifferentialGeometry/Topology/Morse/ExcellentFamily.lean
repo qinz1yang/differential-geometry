@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
-import DifferentialGeometry.Topology.Manifold.FinitePointBumps
-import DifferentialGeometry.Topology.Morse.ConstantGerm
+module
+
+public import DifferentialGeometry.Topology.Manifold.FinitePointBumps
+public import DifferentialGeometry.Topology.Morse.ConstantGerm
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationAvoidance
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,6 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H}
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-
 
 theorem exists_critical_value_perturbation_family {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

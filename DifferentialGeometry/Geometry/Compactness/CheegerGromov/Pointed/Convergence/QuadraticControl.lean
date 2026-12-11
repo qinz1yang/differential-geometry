@@ -1,19 +1,20 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSource
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Metric.Convergence
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH
 
@@ -59,7 +60,7 @@ theorem exists_pointed_quadratic_control
   intro x hx v
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Φ k K) :=
     (C.domain k).compact_preimage K hK hsource
-  have hpoint := derivNorm_le_sup (I := I) hcompact (a := 0) (p := 0) le_rfl
+  have hpoint := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact (a := 0) (p := 0) le_rfl
     (C.domain k).pullbackMetric (C.domain k).limitMetric (C.domain k).referenceMetric
     (x := x) hx
   have hsmall : metricDerivNorm (I := I) 0 (C.domain k).pullbackMetric
@@ -122,6 +123,6 @@ theorem exists_pointed_ambient_quadratic_control
   have h := (hk0 k hk).2 x hx v
   simpa only [(C.domain k).pullback_inner, (C.domain k).limit_inner] using h
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

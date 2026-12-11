@@ -1,18 +1,21 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
+
+public section
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open Bundle Manifold MeasureTheory Set
-open scoped Manifold ContDiff ENNReal BigOperators
+open Bundle _root_.Manifold MeasureTheory Set
+open scoped _root_.Manifold ContDiff ENNReal BigOperators
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -116,7 +119,7 @@ theorem chart_frame_component_norm_bound
                   Measure (EuclideanSpace ℝ
                     (Fin (Module.finrank ℝ E)))) := by
     rw [hFα_def]
-    apply ENNReal.le_tsum α
+    apply le_tsum _ α
   have hFα_le_sq : Fα ≤ tensorPouSobolevHsNormSq (I := I) (M := M) g k T := by
     refine hFα_le_tsum.trans ?_
     rw [htsum_eq]

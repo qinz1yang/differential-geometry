@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -287,7 +290,7 @@ private theorem exists_isImage_actual_negative_saddle_lens
   have hsepP := disjoint_negative_saddle_projection_reference_cylinder_and_cap B G T Q hψ hs hτ hτδ hσ
     hh1 hkh hv₀.le hv₀τ hbaseb hψb hQheight
     (fun z hz => (hQcap.subset (mem_image_of_mem Q hz)).1) hupper hclear
-    (fun z hz => hz.1) (fun z hz => hz.2.1) hmodel hbottom henergy
+    (fun z hz => by exact hz.1) (fun z hz => by exact hz.2.1) hmodel hbottom henergy
     (show f '' R ⊆ K from subset_union_left) hproj
   have hsep : Disjoint (χ '' {z ∈ R | σ * z.2 ≤ 0}) N := by
     simpa only [hχP, N, N₀, P, f, q] using hsepP
@@ -528,7 +531,6 @@ private theorem fderiv_ne_zero_on_reference_wall_graph
   have hv := (hd.congr_of_eventuallyEq heq).deriv
   rw [htime] at hv
   exact (hψ t).ne' hv
-
 
 theorem fderiv_ne_zero_on_saddle_cutoff_bottom_boundary
     {F M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

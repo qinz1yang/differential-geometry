@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.CircleDistance
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CircleDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -52,7 +56,6 @@ noncomputable def realSubsetBall {s : Set ℝ} (a : s) (R : ℝ)
 @[simp] theorem realSubsetBall_apply {s : Set ℝ} (a : s) (R : ℝ)
     (h : ball a.val R ⊆ s) (x : ball a R) :
     (realSubsetBall a R h x).val = x.val.val - a.val := rfl
-
 
 noncomputable def reflectIcc (L : ℝ) : Icc (0 : ℝ) L ≃ᵢ Icc (0 : ℝ) L where
   toFun x := ⟨L - x.val, by constructor <;> linarith [x.property.1, x.property.2]⟩

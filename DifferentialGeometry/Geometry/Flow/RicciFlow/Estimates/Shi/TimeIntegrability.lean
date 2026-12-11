@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.SqrtIntegrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Norm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+module
+
+public import DifferentialGeometry.Analysis.Integration.SqrtIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -16,23 +20,19 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private theorem continuousOn_nablaKRm04NormSqIntrinsic_regular
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {J : Set ℝ} (hregular : J ⊆ D.regular) (k : ℕ) (x : M) :
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {J : Set ℝ} (hregular : J ⊆ D.regular) (k : ℕ) (x : M) :
     ContinuousOn (fun t => nablaKRm04NormSqIntrinsic S k t x) J := by
   intro t ht
   obtain ⟨a, b, hab, hsub⟩ := D.exists_Icc_regular (hregular ht)
-  let Dco := RealTimeInterval.closedOpen a b (hab.1.trans hab.2)
-  let Sco : SolutionOn (I := I) (M := M) Dco := S.timeRestrict Dco
-  have hSco : IsSolutionOn Sco := by
+  let Dco := Analysis.TimeInterval.RealTimeInterval.closedOpen a b (hab.1.trans hab.2)
+  let Sco : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := S
+  have hSco : IsSolutionOn Sco Dco := by
     apply isSolutionOn_timeRestrict hS
     · exact fun q hq => D.regular_subset (hsub ⟨hq.1, hq.2.le⟩)
     · exact fun q hq => hsub ⟨hq.1.le, hq.2.le⟩
   have hfun : (fun q : ℝ × M => nablaKRm04NormSqIntrinsic S k q.1 q.2) =
       (fun q : ℝ × M => nablaKRm04NormSqIntrinsic Sco k q.1 q.2) := by
-    funext q
-    unfold nablaKRm04NormSqIntrinsic
-    rw [nablaKRm04Field_eq_of_metric_eq
-      (S₁ := S) (S₂ := Sco) (t₁ := q.1) (t₂ := q.1) rfl k]
     rfl
   have hc : ContinuousAt (fun q : ℝ × M => nablaKRm04NormSqIntrinsic S k q.1 q.2)
       (t, x) := by
@@ -46,8 +46,8 @@ private theorem continuousOn_nablaKRm04NormSqIntrinsic_regular
   exact htime.continuousWithinAt
 
 theorem intervalIntegrable_sqrt_nablaKRm04NormSqIntrinsic_of_sub_mul_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b A : ℝ} (hab : a ≤ b)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b A : ℝ} (hab : a ≤ b)
     (hregular : Ioc a b ⊆ D.regular) (k : ℕ) (x : M)
     (hbound : ∀ t ∈ Ioc a b, (t - a) * nablaKRm04NormSqIntrinsic S k t x ≤ A) :
     IntervalIntegrable (fun t => Real.sqrt (nablaKRm04NormSqIntrinsic S k t x))
@@ -58,8 +58,8 @@ theorem intervalIntegrable_sqrt_nablaKRm04NormSqIntrinsic_of_sub_mul_le
     (ae_restrict_of_forall_mem measurableSet_Ioc hbound)
 
 theorem integral_sqrt_nablaKRm04NormSqIntrinsic_le_of_sub_mul_le
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b A : ℝ} (hab : a ≤ b)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b A : ℝ} (hab : a ≤ b)
     (hregular : Ioc a b ⊆ D.regular) (k : ℕ) (x : M)
     (hbound : ∀ t ∈ Ioc a b, (t - a) * nablaKRm04NormSqIntrinsic S k t x ≤ A) :
     (∫ t in a..b, Real.sqrt (nablaKRm04NormSqIntrinsic S k t x)) ≤
@@ -69,6 +69,6 @@ theorem integral_sqrt_nablaKRm04NormSqIntrinsic_le_of_sub_mul_le
     (hf.aestronglyMeasurable measurableSet_Ioc)
     (ae_restrict_of_forall_mem measurableSet_Ioc hbound)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

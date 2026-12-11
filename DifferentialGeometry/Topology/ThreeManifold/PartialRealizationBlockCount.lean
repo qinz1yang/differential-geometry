@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepAssembly
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStep
+
+@[expose] public section
 
 noncomputable section
 
@@ -606,7 +609,7 @@ theorem nonempty_orientedDiffeomorph_connectedSum_right
     List.Forall₂.cons
       ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl X.toClosedOrientedManifold⟩
       (List.Forall₂.cons ⟨e⟩ List.Forall₂.nil)
-  simpa using finiteConnectedSum_congr hf
+  simpa using finiteConnectedSum_orientedDiffeomorph_of_forall₂ hf
 
 theorem orientedDiffeomorph_connectedSum_finiteConnectedSum_replicate (b b' : ℕ)
     (Z : ConnectedClosedOrientedManifold.{u} 3) :

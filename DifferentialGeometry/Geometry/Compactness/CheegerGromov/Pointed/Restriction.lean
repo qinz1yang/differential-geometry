@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
-import DifferentialGeometry.Geometry.Metric.Restriction
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction
+public import DifferentialGeometry.Geometry.Metric.Restriction
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 section Normed
 
@@ -27,7 +30,7 @@ local instance : T2Space X.M := X.t2
 def PointedRiemannianManifold.restrictOpen
     (U : TopologicalSpace.Opens X.M) (hp : X.basepoint ∈ U) : PointedRiemannianManifold I := by
   let : SigmaCompactSpace U :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    isSigmaCompact_iff_sigmaCompactSpace.mp (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   exact { M := U, basepoint := ⟨X.basepoint, hp⟩, metric := X.metric.restrictOpen U }
 
 theorem PointedRiemannianManifold.restrictOpen_metric
@@ -59,16 +62,16 @@ theorem PointedRiemannianManifold.emetricSpace_restrictOpen_of_isClosed
 
 theorem hasCurvDerivBound_restrictOpen
     (U : TopologicalSpace.Opens X.M) (hp : X.basepoint ∈ U) (k : ℕ) (C : ℝ)
-    (hX : HasCurvDerivBound X k C) : HasCurvDerivBound (X.restrictOpen U hp) k C := by
-  change ∀ x : U, curvDerivNorm k (X.metric.restrictOpen U) x ≤ C
+    (hX : Bounds.HasCurvDerivBound X k C) : Bounds.HasCurvDerivBound (X.restrictOpen U hp) k C := by
+  change ∀ x : U, Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (X.metric.restrictOpen U) x ≤ C
   intro x
-  exact (curvDerivNorm_restrictOpen X.metric U k x).trans_le (hX (x : X.M))
+  exact (Curvature.CurvatureOperator.Derivatives.curvDerivNorm_restrictOpen X.metric U k x).trans_le (hX (x : X.M))
 
 end Normed
 
 section InnerProduct
 
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Comparison.InjectivityRadius
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -82,8 +85,8 @@ local instance : IsManifold I 1 X.M := IsManifold.of_le (n := ∞) (by decide)
 local instance : SigmaCompactSpace X.M := X.sigmaCompact
 local instance : T2Space X.M := X.t2
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem PointedRiemannianManifold.intrinsicInjRadius_restrictOpen_of_isClosed
     (U : TopologicalSpace.Opens X.M) (hp : X.basepoint ∈ U)
     (hU : IsClosed (U : Set X.M)) (hX : MetricComplete X)
@@ -116,7 +119,7 @@ theorem PointedRiemannianManifold.intrinsicInjRadius_restrictOpen_of_isClosed
 theorem hasInjRadiusAt_restrictOpen_iff
     (U : TopologicalSpace.Opens X.M) (hp : X.basepoint ∈ U)
     (hU : IsClosed (U : Set X.M)) (hX : MetricComplete X) (x : U) (ρ : ℝ) :
-    HasInjRadiusAt (X.restrictOpen U hp) x ρ ↔ HasInjRadiusAt X (x : X.M) ρ := by
+    Bounds.HasInjRadiusAt (X.restrictOpen U hp) x ρ ↔ Bounds.HasInjRadiusAt X (x : X.M) ρ := by
   constructor
   · intro hρ
     refine ⟨hρ.1, fun hM => ?_⟩
@@ -145,4 +148,4 @@ def restrictOpen (U : ∀ i, TopologicalSpace.Opens (S.obj i).M)
 
 end PointedRiemannianSeq
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
-import DifferentialGeometry.Topology.VanKampen.ConnectorFreeProductCover
+module
+
+public import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
+public import DifferentialGeometry.Topology.VanKampen.ConnectorFreeProductCover
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,11 +17,7 @@ open scoped ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
-
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.CellAttachment
-open DifferentialGeometry.Topology.VanKampen
+namespace DifferentialGeometry.Topology.VanKampen
 
 
 noncomputable def connectedSumNeckLeftConnectorTime (t : unitInterval) : unitInterval :=
@@ -43,7 +43,6 @@ theorem connectedSumNeckLeftConnectorTime_one :
   apply Subtype.ext
   norm_num [connectedSumNeckLeftConnectorTime]
 
-
 noncomputable def connectedSumNeckRightConnectorTime (t : unitInterval) : unitInterval :=
   ⟨(1 + (t : ℝ)) / 2, by
     constructor
@@ -66,7 +65,6 @@ theorem connectedSumNeckRightConnectorTime_one :
     connectedSumNeckRightConnectorTime 1 = 1 := by
   apply Subtype.ext
   norm_num [connectedSumNeckRightConnectorTime]
-
 
 noncomputable def connectedSumNeckLeftConnector
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -108,7 +106,6 @@ noncomputable def connectedSumNeckLeftConnector
     exact (connectedSumNeckLeftInclusion_boundary
       leftBoundary rightBoundary glue b).symm
 
-
 noncomputable def connectedSumNeckRightConnector
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K)
@@ -149,8 +146,6 @@ noncomputable def connectedSumNeckRightConnector
     rw [connectedSumNeckRightConnectorTime_one]
     exact (connectedSumNeckRightInclusion_boundary
       leftBoundary rightBoundary glue b).symm
-
-
 
 noncomputable def fundamentalGroupEquivConnectedSumNeck
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -307,4 +302,4 @@ theorem fundamentalGroupEquivConnectedSumNeck_comp_right
     (connectedSumNeckRightConnector
       leftBoundary rightBoundary hright glue b)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

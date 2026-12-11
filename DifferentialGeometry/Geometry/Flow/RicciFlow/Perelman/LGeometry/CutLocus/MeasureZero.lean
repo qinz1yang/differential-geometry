@@ -1,20 +1,23 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Rademacher
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ChartLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Conjugate.MeasureZero
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.MultipleMinimizers
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LocalCostBranch
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Rademacher
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ChartLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Conjugate.MeasureZero
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.MultipleMinimizers
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LocalCostBranch
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Manifold MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle _root_.Manifold MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -24,7 +27,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -32,20 +35,20 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lCutMulti_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
-      (lCutMulti S T x tau) = 0 := by
+      (lCutMulti S D T x tau) = 0 := by
   classical
-  rcases (lCutMulti S T x tau).eq_empty_or_nonempty with hempty | hmulti
+  rcases (lCutMulti S D T x tau).eq_empty_or_nonempty with hempty | hmulti
   · rw [hempty, measure_empty]
   · rcases hmulti with ⟨y₀, hy₀⟩
     rcases hy₀ with ⟨Z₀, hZ₀cut, _⟩
-    have hZ₀min : (Z₀, tau) ∈ lMinDomain S T x :=
+    have hZ₀min : (Z₀, tau) ∈ lMinDomain S D T x :=
       ((mem_lCutDomain S T x tau Z₀).1 hZ₀cut).1
     have htau : 0 < tau :=
       lMinDomain_pos S T x Z₀ tau hZ₀min
-    have hZ₀dom : (Z₀, tau) ∈ lExpPosDom S T x :=
+    have hZ₀dom : (Z₀, tau) ∈ lExpPosDom S D T x :=
       ((mem_lMinDomain S T x Z₀ tau).1 hZ₀min).1
     have hslab : Icc (T - tau) T ⊆ D.regular := by
       intro r hr
@@ -66,34 +69,34 @@ theorem lCutMulti_null
         riemannianVolumeMeasure (I := I) (M := M) g
           {y : M | ¬ MDifferentiableAt I (modelWithCornersSelf Real Real)
             (fun z : M ↦ lCost S T x z tau) y} = 0 :=
-      nondiff_null (I := I) (M := M) g
+      Analysis.Integration.Measure.Differentiation.nondiff_null (I := I) (M := M) g
         (fun z : M ↦ lCost S T x z tau)
         (fun p ↦ lCost_chart_lip (I := I) S hS T x tau htau hslab p)
     refine measure_mono_null ?_
       (measure_union_null (lCutConj_null S hS T x tau g) hdiff₀)
     rintro y ⟨Z, hZcut, W, hWne, hWmin, hend, rfl⟩
-    have hZmin : (Z, tau) ∈ lMinDomain S T x :=
+    have hZmin : (Z, tau) ∈ lMinDomain S D T x :=
       ((mem_lCutDomain S T x tau Z).1 hZcut).1
-    have hWcut : (W : E) ∈ lCutDomain S T x tau :=
+    have hWcut : (W : E) ∈ lCutDomain S D T x tau :=
       mem_lCutDomain_of_distinct_minimizer_same_endpoint S hS T x hZcut hWne hWmin hend
-    by_cases hZconj : IsLConjugate S T x Z tau
+    by_cases hZconj : IsLConjugate S D T x Z tau
     · exact Or.inl ⟨Z, hZcut, hZconj, rfl⟩
-    by_cases hWconj : IsLConjugate S T x W tau
+    by_cases hWconj : IsLConjugate S D T x W tau
     · exact Or.inl ⟨W, hWcut, hWconj, hend⟩
     · exact Or.inr <|
         lCost_nondiff_two (I := I) S hS T x
           hZmin hWmin hZconj hWconj hWne.symm hend.symm
 
 theorem lCut_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
-      (lCutImage S T x tau) = 0 := by
+      (lCutImage S D T x tau) = 0 := by
   rw [lCut_split S hS T x tau]
   exact measure_union_null
     (lCutConj_null S hS T x tau g)
     (lCutMulti_null S hS T x tau g)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

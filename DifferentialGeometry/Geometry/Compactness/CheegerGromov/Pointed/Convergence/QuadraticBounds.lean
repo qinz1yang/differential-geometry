@@ -1,25 +1,22 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CompatibleChainLimits
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle Filter Manifold Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open scoped _root_.Topology ContDiff Manifold
+open _root_.Bundle Filter _root_.Manifold Set
+open scoped _root_.Topology ContDiff _root_.Manifold
 
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-local instance pointedQuadraticManifoldOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
@@ -88,31 +85,31 @@ theorem pointed_metric_eventually_quadratic_bounds
   refine ⟨hsource, fun x hx v => ?_⟩
   let xu : MetricSourceDomain (I := I) Phi k := ⟨x, hsource hx⟩
   let gU := L.metric.restrictOpen (I := I) (metricSourceOpenSubset Phi k)
-  let hU := Diffeomorph.pullbackMetric (I := I)
+  let hU := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k)
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Phi k K) :=
     metric_source_compact_set_is_compact (I := I) Phi k hK hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Phi k K) 0 hU gU gU < _ at hsup
-  have hpoint := (derivNorm_le_sup (I := I) hcompact (le_refl 0)
+  have hpoint := (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact (le_refl 0)
     hU gU gU (x := xu) hx).trans_lt hsup
-  have hbound := metricQuadFormDiff_le_metricDerivNorm (I := I) hU gU gU xu v
+  have hbound := DifferentialGeometry.Geometry.Metric.Convergence.metricQuadFormDiff_le_metricDerivNorm (I := I) hU gU gU xu v
   have hpull : hU.inner xu v v = (X.obj (subseq k)).metric.inner (Phi.map k x)
       (mfderiv I I (Phi.map k) x v) (mfderiv I I (Phi.map k) x v) := by
     dsimp only [hU]
-    erw [Diffeomorph.pullbackMetric_inner]
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     change (X.obj (subseq k)).metric.inner _ _ _ = _
     erw [metric_source_target_diffeomorph_mfderiv]
     rfl
   change |hU.inner xu v v - L.metric.inner x v v| ≤
-    n * metricDerivNorm (I := I) 0 hU gU gU xu * L.metric.inner x v v at hbound
+    n * DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 hU gU gU xu * L.metric.inner x v v at hbound
   rw [hpull] at hbound
   have hnn : 0 ≤ L.metric.inner x v v := by
     by_cases hv : v = 0
     · simp [hv]
     · exact (L.metric.pos x v hv).le
-  have hsmall : n * metricDerivNorm (I := I) 0 hU gU gU xu ≤ epsilon := by
+  have hsmall : n * DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 hU gU gU xu ≤ epsilon := by
     calc
       _ ≤ n * (epsilon / (n + 1)) := mul_le_mul_of_nonneg_left hpoint.le hn
       _ ≤ epsilon := by
@@ -122,5 +119,5 @@ theorem pointed_metric_eventually_quadratic_bounds
   have hbs := abs_le.mp hb
   exact ⟨by nlinarith [hbs.1], by nlinarith [hbs.2]⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 end

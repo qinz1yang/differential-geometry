@@ -3,13 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
-import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
-import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
-import DifferentialGeometry.Topology.PlanarJordan.Transport
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
+public import DifferentialGeometry.Analysis.Convex.ConvexFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
+public import DifferentialGeometry.Topology.PlanarJordan.Innermost
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
+public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+
+public section
 
 open Set Topology Metric
 
@@ -41,7 +48,7 @@ theorem exists_homeomorph_image_closure_inside_eq_closedBall {J : Set Schoenflie
   have hJe : e '' J = sphere 0 1 := by
     rw [← PlanarJordan.frontier_closure_inside hJ, e.image_frontier, he, hfr]
   refine ⟨e, hJe, he, ?_⟩
-  rw [PlanarJordan.image_inside, hJe, hint]
+  rw [Schoenflies.image_inside_homeomorph, hJe, hint]
 
 theorem isConnected_setOf_one_lt_norm_lt {ε : ℝ} (hε : 0 < ε) :
     IsConnected {z : Schoenflies.Plane | 1 < ‖z‖ ∧ ‖z‖ < 1 + ε} := by

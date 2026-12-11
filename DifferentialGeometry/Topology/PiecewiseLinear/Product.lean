@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+
+public section
 
 open Set Topology
 
@@ -15,10 +19,8 @@ variable {E F G H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem IsHPolytope.prod {P : Set E} {Q : Set F} (hP : IsHPolytope P) (hQ : IsHPolytope Q) :
     IsHPolytope (P ×ˢ Q) := by
-  obtain ⟨hPc, ι, hι, l, c, rfl⟩ := hP
-  obtain ⟨hQc, κ, hκ, m, d, rfl⟩ := hQ
-  let _ := hι
-  let _ := hκ
+  obtain ⟨hPc, ι, _hι, l, c, rfl⟩ := hP
+  obtain ⟨hQc, κ, _hκ, m, d, rfl⟩ := hQ
   refine ⟨hPc.prod hQc, ι ⊕ κ, inferInstance,
     Sum.elim (fun i => (l i).comp (LinearMap.fst ℝ E F))
       (fun j => (m j).comp (LinearMap.snd ℝ E F)), Sum.elim c d, ?_⟩
@@ -28,10 +30,8 @@ theorem IsHPolytope.prod {P : Set E} {Q : Set F} (hP : IsHPolytope P) (hQ : IsHP
 
 theorem IsPolyhedron.prod {P : Set E} {Q : Set F} (hP : IsPolyhedron P) (hQ : IsPolyhedron Q) :
     IsPolyhedron (P ×ˢ Q) := by
-  obtain ⟨ι, hι, C, hC, rfl⟩ := hP
-  obtain ⟨κ, hκ, D, hD, rfl⟩ := hQ
-  let _ := hι
-  let _ := hκ
+  obtain ⟨ι, _hι, C, hC, rfl⟩ := hP
+  obtain ⟨κ, _hκ, D, hD, rfl⟩ := hQ
   refine ⟨ι × κ, inferInstance, fun p => C p.1 ×ˢ D p.2,
     fun p => (hC p.1).prod (hD p.2), ?_⟩
   ext x
@@ -43,10 +43,8 @@ theorem IsPiecewiseAffineWithinAt.prodMap {f : E → F} {g : G → H}
     {P : Set E} {Q : Set G} {x : E} {y : G}
     (hf : IsPiecewiseAffineWithinAt f P x) (hg : IsPiecewiseAffineWithinAt g Q y) :
     IsPiecewiseAffineWithinAt (Prod.map f g) (P ×ˢ Q) (x, y) := by
-  obtain ⟨ι, hι, C, A, hC, hCx⟩ := hf
-  obtain ⟨κ, hκ, D, B, hD, hDy⟩ := hg
-  let _ := hι
-  let _ := hκ
+  obtain ⟨ι, _hι, C, A, hC, hCx⟩ := hf
+  obtain ⟨κ, _hκ, D, B, hD, hDy⟩ := hg
   refine ⟨ι × κ, inferInstance, fun p => C p.1 ×ˢ D p.2,
     fun p => (A p.1).prodMap (B p.2), fun p => ?_, ?_⟩
   · exact ⟨(hC p.1).1.prod (hD p.2).1, prod_mono (hC p.1).2.1 (hD p.2).2.1,

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
+public section
 
 noncomputable section
 
@@ -13,8 +15,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
 theorem integrableOn_riemannianAreaDensity_of_metric_upper
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} (hu : Continuous u)
     {s : Set ℂ} (hi : IntegrableOn (riemannianAreaDensity g u) s) {c : ℝ} (hc : 0 < c)
@@ -26,7 +26,6 @@ theorem integrableOn_riemannianAreaDensity_of_metric_upper
     exact riemannianAreaDensity_metric_upper g h hc hgh u z)
 
 variable [T3Space M]
-
 
 theorem riemannianArea_metric_bounds
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} {C : ℝ≥0}
@@ -48,8 +47,7 @@ theorem riemannianArea_metric_bounds
       (riemannianAreaDensity_metric_upper g h (sq_pos_of_pos hb) hhi u)
     simpa only [integral_const_mul, riemannianArea] using hi
 
-local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
-  isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
+attribute [local instance] DifferentialGeometry.Geometry.instIsFiniteMeasureComplexRestrictVolumeClosedBallOfNatReal_differentialGeometry
 
 theorem riemannianDiskArea_metric_bounds
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : closedDisk → M} {C : ℝ≥0}

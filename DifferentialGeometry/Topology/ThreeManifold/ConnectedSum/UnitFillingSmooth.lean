@@ -1,7 +1,34 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitLaw
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitLaw
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 
@@ -101,7 +128,7 @@ theorem isLocalDiffeomorphAt_subtype_val
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
-namespace ConnectedSumUnit
+namespace ThreeManifold.ConnectedSum
 
 universe u
 
@@ -126,7 +153,7 @@ theorem isLocalDiffeomorphAt_chart_rad (hc : OrientedBallChart M.toClosedOriente
   have hseam : ConnectedSumQuotient.seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph ∈
       atlas (EuclideanSpace ℝ (Fin 3))
         (ConnectedSumQuotient hc.toBallChart hd.toBallChart ha.1.toHomeomorph) :=
-    OrientationAssembly.mem_atlas_seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph
+    DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.mem_atlas_seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph
   let φ : PartialDiffeomorph (𝓡 3) (𝓡 3)
       (ConnectedSumQuotient hc.toBallChart hd.toBallChart ha.1.toHomeomorph)
       (EuclideanSpace ℝ (Fin 3)) ∞ :=
@@ -137,9 +164,9 @@ theorem isLocalDiffeomorphAt_chart_rad (hc : OrientedBallChart M.toClosedOriente
       open_target :=
         (ConnectedSumQuotient.seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph).open_target
       contMDiffOn_toFun :=
-        ConnectedSumQuotient.contMDiffOn_seamChartX hc.toBallChart hd.toBallChart ha.1 hseam
+        contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hseam)
       contMDiffOn_invFun :=
-        ConnectedSumQuotient.contMDiffOn_seamChartX_symm hc.toBallChart hd.toBallChart ha.1 hseam }
+        contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hseam) }
   have hsrc : φ.source =
       (ConnectedSumQuotient.seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph).source :=
     rfl
@@ -283,28 +310,6 @@ theorem isLocalDiffeomorph_quotientMap (F : UnitFilling c d a) (hcollar : BallCo
     filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
     exact congrArg (quotientMap F) hy.symm
 
-theorem nonempty_chart_interior (hc : OrientedBallChart M.toClosedOrientedManifold) :
-    Nonempty hc.toBallChart.interior := by
-  classical
-  refine ⟨⟨hc.toBallChart.chart ((2 : ℝ) • (ConnectedSumQuotient.spherePoint (n := 3) (by norm_num) :
-      EuclideanSpace ℝ (Fin 3))), ?_⟩⟩
-  rw [BallChart.mem_interior]
-  rintro ⟨w, hw, hweq⟩
-  have h2z : (2 : ℝ) • (ConnectedSumQuotient.spherePoint (n := 3) (by norm_num) :
-      EuclideanSpace ℝ (Fin 3)) ∈ hc.toBallChart.chart.source := by
-    refine hc.toBallChart.closedBall_subset_source ?_
-    rw [Metric.mem_closedBall, dist_zero_right,
-      BallChart.norm_radial (ConnectedSumQuotient.spherePoint (n := 3) (by norm_num)) (by norm_num)]
-  have hws : w ∈ hc.toBallChart.chart.source := hc.toBallChart.closedBall_one_subset_source hw
-  have hzw : w = (2 : ℝ) • (ConnectedSumQuotient.spherePoint (n := 3) (by norm_num) :
-      EuclideanSpace ℝ (Fin 3)) :=
-    hc.toBallChart.chart.toPartialEquiv.injOn hws h2z hweq
-  have hnorm : ‖w‖ = (2 : ℝ) := by
-    rw [hzw, BallChart.norm_radial (ConnectedSumQuotient.spherePoint (n := 3) (by norm_num))
-      (by norm_num)]
-  have hw1 : ‖w‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_zero_right] using hw
-  linarith
-
 theorem nonempty_diffeomorph_of_unitFilling (F : UnitFilling c d a) (hcollar : BallComplementCollar F)
     (hS : BallComplementSmooth F) :
     letI := ConnectedSumQuotient.csChartedSpace c.toBallChart d.toBallChart a.1.toHomeomorph
@@ -324,5 +329,5 @@ theorem nonempty_diffeomorph_of_unitFilling (F : UnitFilling c d a) (hcollar : B
   ⟨IsLocalDiffeomorph.diffeomorphOfBijective (isLocalDiffeomorph_quotientMap F hcollar hS)
     (quotientMap_bijective F)⟩
 
-end ConnectedSumUnit
+end ThreeManifold.ConnectedSum
 end DifferentialGeometry.Topology

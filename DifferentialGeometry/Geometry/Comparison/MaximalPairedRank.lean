@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.RankOnePacket
-import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
-import DifferentialGeometry.Geometry.Comparison.PairedPacketReindex
-import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
-import Mathlib.Data.Nat.Find
+module
+
+public import Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+public import DifferentialGeometry.Geometry.Comparison.RankOneComparison
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
@@ -22,18 +26,18 @@ theorem exists_maximal_paired_rank
     (hcomplete : ∀ z ∈ Ω, ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall z R))
     {n : ℕ} (hn : 1 ≤ n) (hdim : dimH Ω ≤ n) :
     ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ∧ ∃ q ∈ O, ∃ a b : Fin m → X,
-      PairedComparisonPacket (pairedChartQuality n m) {q} a b ∧ range a ∪ range b ⊆ Ω ∧
+      PairedAngleComparison (pairedChartQuality n m) {q} a b ∧ range a ∪ range b ⊆ Ω ∧
       ∀ z ∈ O, ∀ c d : Option (Fin m) → X, range c ∪ range d ⊆ Ω →
-        ¬ PairedComparisonPacket (pairedChartQuality n (m + 1)) {z} c d := by
+        ¬ PairedAngleComparison (pairedChartQuality n (m + 1)) {z} c d := by
   classical
   let P : ℕ → Prop := fun k => 1 ≤ k ∧ ∃ q ∈ O, ∃ a b : Fin k → X,
-    PairedComparisonPacket (pairedChartQuality n k) {q} a b ∧ range a ∪ range b ⊆ Ω
+    PairedAngleComparison (pairedChartQuality n k) {q} a b ∧ range a ∪ range b ⊆ Ω
   have h1top : 1 ≤ n + 1 := Nat.le_succ_of_le hn
   have hquality1 : pairedChartQuality n 1 ≤ 1 := by
     have h := pairedChartQuality_le_rank_bound n (by omega : 0 < 1) h1top
     norm_num at h
     linarith
-  obtain ⟨x, hx, y, hy, z, hz, _, hp⟩ := exists_rank_one_packet_in_open_set
+  obtain ⟨x, hx, y, hy, z, hz, _, hp⟩ := exists_rank_one_pairedAngleComparison_in_open_set
     hcurves hO hOne (pairedChartQuality_pos n 1) hquality1
   have hP1 : P 1 := by
     refine ⟨le_rfl, z, hz, _, _, hp, ?_⟩
@@ -65,4 +69,4 @@ theorem exists_maximal_paired_rank
   have hle := Nat.le_findGreatest (Nat.succ_le_succ hmn) hnext
   exact Nat.not_succ_le_self m hle
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

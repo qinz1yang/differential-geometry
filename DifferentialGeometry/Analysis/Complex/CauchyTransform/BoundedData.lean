@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
+module
+
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- Bounded measurable disk data are integrable against the inverse kernel. -/
 theorem integrable_diskCauchyIntegral_kernel {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : closedBall a R → F)
     (hf : AEStronglyMeasurable f (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -19,7 +22,7 @@ theorem integrable_diskCauchyIntegral_kernel {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     Integrable (fun w : closedBall a R => ((z : ℂ) - (w : ℂ))⁻¹ • f w)
       (volume.comap ((↑) : closedBall a R → ℂ)) := by
-  have hi := (integrable_disk_inverse_kernel_and_bound hR z).1.mul_const B
+  have hi := (kernel_one_integrable_bound hR z).1.mul_const B
   apply hi.mono'
   · exact ((measurable_const.sub measurable_subtype_coe).inv.aestronglyMeasurable).smul
       hf
@@ -27,13 +30,11 @@ theorem integrable_diskCauchyIntegral_kernel {a : ℂ} {R : ℝ} (hR : 0 < R)
     rw [norm_smul, norm_inv]
     exact mul_le_mul_of_nonneg_left hw (by positivity)
 
-/-- The literal Cauchy integral of raw disk data, evaluated at an ambient point. -/
 def diskCauchyIntegral {a : ℂ} {R : ℝ}
     (f : closedBall a R → F) (z : ℂ) : F :=
   (Real.pi : ℂ)⁻¹ • ∫ w : closedBall a R, (z - (w : ℂ))⁻¹ • f w
     ∂(volume.comap ((↑) : closedBall a R → ℂ))
 
-/-- The raw bounded-data Cauchy integral has norm at most four times radius times bound. -/
 theorem norm_diskCauchyIntegral_le {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : closedBall a R → F)
     (hf : AEStronglyMeasurable f (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -42,7 +43,7 @@ theorem norm_diskCauchyIntegral_le {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     ‖diskCauchyIntegral f z‖ ≤ (4 * R) * B := by
   have hi := integrable_diskCauchyIntegral_kernel hR f hf hbound z
-  obtain ⟨hk, hb⟩ := integrable_disk_inverse_kernel_and_bound hR z
+  obtain ⟨hk, hb⟩ := kernel_one_integrable_bound hR z
   have hπ : ‖(Real.pi : ℂ)⁻¹‖ = Real.pi⁻¹ := by
     rw [norm_inv, Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le]
   calc
@@ -65,7 +66,6 @@ theorem norm_diskCauchyIntegral_le {a : ℂ} {R : ℝ} (hR : 0 < R)
     _ ≤ Real.pi⁻¹ * ((4 * Real.pi * R) * B) := by gcongr
     _ = _ := by field_simp
 
-/-- The actual bounded-data integral satisfies a one-half Hölder estimate on the closed disk. -/
 theorem norm_diskCauchyIntegral_sub_le {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : closedBall a R → F)
     (hf : AEStronglyMeasurable f (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -79,8 +79,8 @@ theorem norm_diskCauchyIntegral_sub_le {a : ℂ} {R : ℝ} (hR : 0 < R)
   let b : ℝ := Real.sqrt (2 * δ) * B
   let k (z : closedBall a R) (w : closedBall a R) := ‖(z : ℂ) - (w : ℂ)‖ ^ (-(3 / 2 : ℝ))
   have hb : 0 ≤ b := by positivity
-  obtain ⟨hk, hkb⟩ := integrable_disk_three_halves_kernel_and_bound hR z
-  obtain ⟨hk', hkb'⟩ := integrable_disk_three_halves_kernel_and_bound hR z'
+  obtain ⟨hk, hkb⟩ := kernel_three_halves_integrable_bound hR z
+  obtain ⟨hk', hkb'⟩ := kernel_three_halves_integrable_bound hR z'
   have hmajor : Integrable (fun w => b * (k z w + k z' w)) μ :=
     (hk.add hk').const_mul b
   have hsing : ∀ᵐ w : closedBall a R ∂μ,
@@ -96,7 +96,7 @@ theorem norm_diskCauchyIntegral_sub_le {a : ℂ} {R : ℝ} (hR : 0 < R)
         b * (k z w + k z' w) := by
     filter_upwards [hsing, hbound] with w hw hfw
     rw [← sub_smul, norm_smul]
-    have hh := norm_inv_sub_le_sqrt hw.1 hw.2
+    have hh := inverse_sub_holder hw.1 hw.2
     rw [sub_sub_sub_cancel_right] at hh
     calc
       _ ≤ (Real.sqrt (2 * δ) * (k z w + k z' w)) * B :=
@@ -132,7 +132,6 @@ theorem norm_diskCauchyIntegral_sub_le {a : ℂ} {R : ℝ} (hR : 0 < R)
             Real.sqrt ‖(z : ℂ) - (z' : ℂ)‖ := by field_simp
         _ = _ := by rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]; ring
 
-/-- The actual integral representative of bounded measurable disk data is continuous. -/
 theorem continuous_diskCauchyIntegral {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : closedBall a R → F)
     (hf : AEStronglyMeasurable f (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -150,7 +149,6 @@ theorem continuous_diskCauchyIntegral {a : ℂ} {R : ℝ} (hR : 0 < R)
       ((continuous_subtype_val.sub continuous_const).norm))
   simpa using hc.tendsto z
 
-/-- The continuous representative of the literal Cauchy integral of bounded measurable data. -/
 def boundedDiskCauchyTransform {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : closedBall a R → F)
     (hf : AEStronglyMeasurable f (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -159,7 +157,6 @@ def boundedDiskCauchyTransform {a : ℂ} {R : ℝ} (hR : 0 < R)
     C(closedBall a R, F) :=
   ⟨fun z => diskCauchyIntegral f z, continuous_diskCauchyIntegral hR f hf hB hbound⟩
 
-/-- The bundled continuous representative is the same literal integral at every disk point. -/
 @[simp] theorem boundedDiskCauchyTransform_apply {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : closedBall a R → F)
     (hf : AEStronglyMeasurable f (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -168,7 +165,6 @@ def boundedDiskCauchyTransform {a : ℂ} {R : ℝ} (hR : 0 < R)
     (z : closedBall a R) :
     boundedDiskCauchyTransform hR f hf hB hbound z = diskCauchyIntegral f z := rfl
 
-/-- The continuous representative has sup norm at most four times radius times bound. -/
 theorem norm_boundedDiskCauchyTransform_le {a : ℂ} {R : ℝ} (hR : 0 < R)
     (f : closedBall a R → F)
     (hf : AEStronglyMeasurable f (volume.comap ((↑) : closedBall a R → ℂ)))

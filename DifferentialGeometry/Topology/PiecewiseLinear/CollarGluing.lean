@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
+
+public section
 
 open Set
 

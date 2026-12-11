@@ -3,10 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundedSurfaceComponent
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.Connected.BallComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
+
+@[expose] public section
 
 open Set Topology Metric
 
@@ -267,7 +272,7 @@ lemma exists_frontier_pair_witnesses_of_sector
     (htrace : ∀ i, ∀ z ∈ e.source, z ∈ S i ↔ e z ∈ triodHalfPlane i)
     {r : ℝ} (hr : 0 < r) (hrsub : Metric.ball (0 : E3) r ⊆ e.target)
     (hx : x ∉ ⋃ i, S i)
-    (i j k : Fin 3) (hij : i ≠ j) (hik : i ≠ k) (_hjk : j ≠ k)
+    (i j k : Fin 3) (hij : i ≠ j) (hik : i ≠ k)
     (Sec Out : Set E3)
     (hSecConn : IsConnected Sec)
     (hOutConn : IsConnected Out)
@@ -600,7 +605,7 @@ lemma exists_frontier_pair_witnesses_of_sector_C
     ⟨e z, ⟨z, ⟨hzU, hzs⟩, rfl⟩, ⟨hzball, hz_neg⟩⟩
   obtain ⟨hu, hv, hw⟩ :=
     exists_frontier_pair_witnesses_of_sector S B hinter hpair e hp hpsource hep htrace hr hrsub
-      hx 0 1 2 (by decide) (by decide) (by decide) Sec Out hSecConn hOutConn hSecSub hSecBall
+      hx 0 1 2 (by decide) (by decide) Sec Out hSecConn hOutConn hSecSub hSecBall
       hOutBall hPart hu_clos hu_ball hu_i hu_not_j hv_clos hv_ball hv_j hv_not_i hw_out hw_k
       hw_not_ij hSecMeet
   exact ⟨0, 1, 2, by decide, by decide, by decide, hu, hv, hw⟩
@@ -742,7 +747,7 @@ lemma exists_frontier_pair_witnesses_of_sector_A
     ⟨e z, ⟨z, ⟨hzU, hzs⟩, rfl⟩, ⟨hzball, hz_pos0, hz_pos1⟩⟩
   obtain ⟨hu, hv, hw⟩ :=
     exists_frontier_pair_witnesses_of_sector S B hinter hpair e hp hpsource hep htrace hr hrsub
-      hx 0 2 1 (by decide) (by decide) (by decide) Sec Out hSecConn hOutConn hSecSub hSecBall
+      hx 0 2 1 (by decide) (by decide) Sec Out hSecConn hOutConn hSecSub hSecBall
       hOutBall hPart hu_clos hu_ball hu_i hu_not_j hv_clos hv_ball hv_j hv_not_i hw_out hw_k
       hw_not_ij hSecMeet
   exact ⟨0, 2, 1, by decide, by decide, by decide, hu, hv, hw⟩
@@ -884,7 +889,7 @@ lemma exists_frontier_pair_witnesses_of_sector_B
     ⟨e z, ⟨z, ⟨hzU, hzs⟩, rfl⟩, ⟨hzball, hz_neg0, hz_pos1⟩⟩
   obtain ⟨hu, hv, hw⟩ :=
     exists_frontier_pair_witnesses_of_sector S B hinter hpair e hp hpsource hep htrace hr hrsub
-      hx 1 2 0 (by decide) (by decide) (by decide) Sec Out hSecConn hOutConn hSecSub hSecBall
+      hx 1 2 0 (by decide) (by decide) Sec Out hSecConn hOutConn hSecSub hSecBall
       hOutBall hPart hu_clos hu_ball hu_i hu_not_j hv_clos hv_ball hv_j hv_not_i hw_out hw_k
       hw_not_ij hSecMeet
   exact ⟨1, 2, 0, by decide, by decide, by decide, hu, hv, hw⟩
@@ -897,7 +902,6 @@ theorem exists_frontier_pair_witnesses_of_triod_chart
         K.space = S i ∪ S j)
     (e : OpenPartialHomeomorph E3 E3) {p x : E3}
     (hp : p ∈ B) (hpsource : p ∈ e.source) (hep : e p = 0)
-    (he : IsPLHomeomorphOn e e.source e.target)
     (htrace : ∀ i, ∀ z ∈ e.source, z ∈ S i ↔
       e z ∈ (![{w : E3 | w 1 = 0 ∧ 0 ≤ w 0},
         {w : E3 | w 1 = 0 ∧ w 0 ≤ 0},
@@ -908,7 +912,6 @@ theorem exists_frontier_pair_witnesses_of_triod_chart
       (∃ u ∈ S i \ B, u ∈ frontier (connectedComponentIn (⋃ l, S l)ᶜ x)) ∧
       (∃ v ∈ S j \ B, v ∈ frontier (connectedComponentIn (⋃ l, S l)ᶜ x)) ∧
       ∃ w ∈ S k \ B, w ∉ connectedComponentIn (S i ∪ S j)ᶜ x := by
-  let _ := he
   obtain ⟨r, hr, hrsub⟩ := Metric.isOpen_iff.mp e.open_target 0 (hep ▸ e.map_source hpsource)
   have hV_open : IsOpen (e.source ∩ e ⁻¹' (Metric.ball (0 : E3) r)) :=
     e.isOpen_inter_preimage isOpen_ball

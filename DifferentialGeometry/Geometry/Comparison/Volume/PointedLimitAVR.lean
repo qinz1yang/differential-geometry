@@ -1,16 +1,23 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Comparison.Volume.CompactAVR
-import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
-import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
+public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,14 +26,12 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set TopologicalSpace
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -46,8 +51,8 @@ theorem arcLength_le_sqrt_mul_arcLength_of_inner_le_along
     (hγ : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 γ (Set.Icc a b))
     (hinner : ∀ t ∈ Set.Icc a b, ∀ v : TangentSpace I (γ t),
       h.inner (γ t) v v ≤ c * g.inner (γ t) v v) :
-    Variation.arcLength (I := I) h γ a b ≤
-      Real.sqrt c * Variation.arcLength (I := I) g γ a b := by
+    Variation.Curve.arcLength (I := I) h γ a b ≤
+      Real.sqrt c * Variation.Curve.arcLength (I := I) g γ a b := by
   let F : ℝ → ℝ := fun t ↦ Real.sqrt
     (h.inner (γ t)
       (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t (1 : ℝ))
@@ -57,9 +62,9 @@ theorem arcLength_le_sqrt_mul_arcLength_of_inner_le_along
       (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t (1 : ℝ))
       (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t (1 : ℝ)))
   have hFint : IntegrableOn F (Set.Icc a b) :=
-    Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) h hab hγ
+    Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) h hab hγ
   have hGint : IntegrableOn G (Set.Icc a b) :=
-    Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hγ
+    Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hγ
   have hFint' : IntegrableOn F (Set.uIcc a b) := by
     simpa only [Set.uIcc_of_le hab] using hFint
   have hGint' : IntegrableOn G (Set.uIcc a b) := by
@@ -72,11 +77,11 @@ theorem arcLength_le_sqrt_mul_arcLength_of_inner_le_along
     dsimp only [F, G]
     rw [← Real.sqrt_mul hc]
     exact Real.sqrt_le_sqrt (hinner t ht _)
-  simpa only [Variation.arcLength, F, G,
+  simpa only [Variation.Curve.arcLength, F, G,
     intervalIntegral.integral_const_mul] using hmono
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem arcLength_localPullMetric_eq
     {M N : Type*}
@@ -86,8 +91,8 @@ theorem arcLength_localPullMetric_eq
     (hf : IsLocalDiffeomorph I I ∞ f)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 γ (Set.Icc a b)) :
-    Variation.arcLength (I := I) (localPullMetric (I := I) (J := I) g f hf) γ a b =
-      Variation.arcLength (I := I) g (f ∘ γ) a b := by
+    Variation.Curve.arcLength (I := I) (localPullMetric (I := I) (J := I) g f hf) γ a b =
+      Variation.Curve.arcLength (I := I) g (f ∘ γ) a b := by
   let gp : SmoothRiemannianMetric I M :=
     localPullMetric (I := I) (J := I) g f hf
   let rbN : RiemannianBundle (fun y : N ↦ TangentSpace I y) :=
@@ -108,24 +113,27 @@ theorem arcLength_localPullMetric_eq
       (f ∘ γ) (Set.Icc a b) :=
     (hf.contMDiff.of_le (by decide)).comp_contMDiffOn hγ
   have hpath := localPull_pathLen (I := I) (J := I) g hnormN f hf hγ
-  have hpull := Geodesic.pathELength_eq_arcLength_riemannianBundle
+  have hpull := Variation.Curve.pathELength_eq_arcLength_riemannianBundle
     (I := I) gp hab
-    (Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) gp hab hγ)
+    (Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) gp hab hγ)
     (fun t _ ↦ hnormM _ _)
-  have htgt := Geodesic.pathELength_eq_arcLength_riemannianBundle
+  have htgt := Variation.Curve.pathELength_eq_arcLength_riemannianBundle
     (I := I) g hab
-    (Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hcomp)
+    (Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hcomp)
     (fun t _ ↦ hnormN _ _)
   change Manifold.pathELength I (f ∘ γ) a b =
       Manifold.pathELength I γ a b at hpath
   rw [hpull, htgt] at hpath
   apply (ENNReal.ofReal_eq_ofReal_iff
-    (arcLength_nonneg (I := I) (localPullMetric (I := I) (J := I) g f hf) hab)
-    (arcLength_nonneg (I := I) g hab)).mp
+    (show 0 ≤ Variation.Curve.arcLength (I := I)
+        (localPullMetric (I := I) (J := I) g f hf) γ a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))
+    (show 0 ≤ Variation.Curve.arcLength (I := I) g (f ∘ γ) a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))).mp
   exact hpath.symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem arcLength_restrictOpen_eq
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -134,10 +142,10 @@ theorem arcLength_restrictOpen_eq
     [T2Space U]
     {γ : ℝ → U} {a b : ℝ} (hab : a ≤ b)
     (hγ : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 γ (Set.Icc a b)) :
-    Variation.arcLength (I := I) (g.restrictOpen (I := I) U) γ a b =
-      Variation.arcLength (I := I) g
+    Variation.Curve.arcLength (I := I) (g.restrictOpen (I := I) U) γ a b =
+      Variation.Curve.arcLength (I := I) g
         ((Subtype.val : U → M) ∘ γ) a b := by
-  unfold Variation.arcLength
+  unfold Variation.Curve.arcLength
   apply intervalIntegral.integral_congr_ae
   filter_upwards [MeasureTheory.ae_iff.mpr (by simp :
       volume {t : ℝ | ¬ t ≠ b} = 0)] with t htb
@@ -174,8 +182,8 @@ theorem arcLength_restrictOpen_eq
     simpa only using mfderiv_subtype_val_apply (I := I) U (γ t) v
   rw [hv]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [CompleteSpace E]
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem arcLength_congr_of_eqOn
@@ -186,8 +194,8 @@ theorem arcLength_congr_of_eqOn
     (hγ : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 γ (Set.Icc a b))
     (hη : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 η (Set.Icc a b))
     (hγη : Set.EqOn γ η (Set.Icc a b)) :
-    Variation.arcLength (I := I) g γ a b =
-      Variation.arcLength (I := I) g η a b := by
+    Variation.Curve.arcLength (I := I) g γ a b =
+      Variation.Curve.arcLength (I := I) g η a b := by
   let rb : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : RiemannianBundle (fun x : M ↦ TangentSpace I x) := rb
@@ -196,25 +204,27 @@ theorem arcLength_congr_of_eqOn
     intro x v
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have hp := Manifold.pathELength_congr (I := I) hγη
-  have hγbridge := Geodesic.pathELength_eq_arcLength_riemannianBundle
+  have hγbridge := Variation.Curve.pathELength_eq_arcLength_riemannianBundle
     (I := I) g hab
-    (Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hγ)
+    (Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hγ)
     (fun t _ ↦ hnorm _ _)
-  have hηbridge := Geodesic.pathELength_eq_arcLength_riemannianBundle
+  have hηbridge := Variation.Curve.pathELength_eq_arcLength_riemannianBundle
     (I := I) g hab
-    (Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hη)
+    (Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hη)
     (fun t _ ↦ hnorm _ _)
   rw [hγbridge, hηbridge] at hp
   exact (ENNReal.ofReal_eq_ofReal_iff
-    (arcLength_nonneg (I := I) g hab)
-    (arcLength_nonneg (I := I) g hab)).mp hp
+    (show 0 ≤ Variation.Curve.arcLength (I := I) g γ a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))
+    (show 0 ≤ Variation.Curve.arcLength (I := I) g η a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))).mp hp
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem minJoin_mapsTo_pointedClosedBall
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
     (hEnorm :
       letI : TopologicalSpace Y.M := Y.topology
@@ -223,7 +233,7 @@ theorem minJoin_mapsTo_pointedClosedBall
       letI : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) :=
         Y.riemBundle (I := I)
       IsMetricNorm (I := I) (M := Y.M) Y.metric)
-    {s : ℝ} (_hs : 0 < s) {y : Y.M}
+    {s : ℝ} {y : Y.M}
     (hy : y ∈ pointedOpenBall (I := I) Y s) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -244,9 +254,9 @@ theorem minJoin_mapsTo_pointedClosedBall
         (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
     letI : IsRiemannianManifold I Y.M := inferInstance
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     Set.MapsTo
-      (minJoin (I := I) Y.metric hEnorm Y.basepoint y)
+      (Comparison.Convexity.minJoin (I := I) Y.metric hEnorm Y.basepoint y)
       (Set.Icc (0 : ℝ) 1) (pointedClosedBall (I := I) Y s) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -266,9 +276,9 @@ theorem minJoin_mapsTo_pointedClosedBall
       (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : IsRiemannianManifold I Y.M := inferInstance
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   intro t ht
-  have hmin := minJoin_edist_le (I := I) Y.metric hEnorm
+  have hmin := Comparison.Convexity.minJoin_edist_le (I := I) Y.metric hEnorm
     Y.basepoint y ht.1
   have hdist_ne : riemannianEDist I Y.basepoint y ≠ (∞ : ℝ≥0∞) :=
     Exponential.riemannianEDist_ne_top (I := I) Y.basepoint y
@@ -282,15 +292,15 @@ theorem minJoin_mapsTo_pointedClosedBall
         exact mul_le_of_le_one_right ENNReal.toReal_nonneg ht.2
       _ = riemannianEDist I Y.basepoint y := ENNReal.ofReal_toReal hdist_ne
   change riemannianEDistOf (I := I) Y.metric Y.basepoint
-      (minJoin (I := I) Y.metric hEnorm Y.basepoint y t) ≤ ENNReal.ofReal s
+      (Comparison.Convexity.minJoin (I := I) Y.metric hEnorm Y.basepoint y t) ≤ ENNReal.ofReal s
   rw [riemannianEDistOf_eq_riemannianEDist (I := I) Y.metric hEnorm]
   exact (hmin.trans hscale).trans hy.le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem pointedOpenBall_isOpen
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) :
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) :
     letI : TopologicalSpace Y.M := Y.topology
     IsOpen (pointedOpenBall (I := I) Y R) := by
   let : TopologicalSpace Y.M := Y.topology
@@ -309,7 +319,7 @@ theorem pointedOpenBall_isOpen
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) Y.metric z v
   have hdist : Continuous (fun z : Y.M ↦
       riemannianEDistOf (I := I) Y.metric Y.basepoint z) := by
-    have h := continuous_riemannianEDist (I := I) Y.metric Y.basepoint
+    have h := Distance.continuous_riemannianEDist (I := I) Y.metric Y.basepoint
     convert h using 1
     funext z
     exact (riemannianEDistOf_eq_riemannianEDist
@@ -319,7 +329,7 @@ theorem pointedOpenBall_isOpen
   exact isOpen_lt hdist continuous_const
 
 def pointedBallVolume
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) : ℝ≥0∞ := by
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) : ℝ≥0∞ := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
@@ -327,10 +337,10 @@ def pointedBallVolume
   letI : SigmaCompactSpace Y.M := Y.sigmaCompact
   letI : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) :=
     ⟨Y.metric.toRiemannianMetric⟩
-  exact ballVolume (I := I) Y.metric Y.basepoint R
+  exact AsymptoticVolumeRatio.ballVolume (I := I) Y.metric Y.basepoint R
 
 def pointedAsymptoticVolumeRatio
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ℝ≥0∞ := by
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) : ℝ≥0∞ := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
@@ -338,13 +348,13 @@ def pointedAsymptoticVolumeRatio
   letI : SigmaCompactSpace Y.M := Y.sigmaCompact
   letI : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) :=
     ⟨Y.metric.toRiemannianMetric⟩
-  exact asymptoticVolumeRatio (I := I) Y.metric Y.basepoint
+  exact AsymptoticVolumeRatio.asymptoticVolumeRatio (I := I) Y.metric Y.basepoint
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem riemannianVolumeMeasure_pointedOpenBall_eq_pointedBallVolume
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) :
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -360,15 +370,15 @@ theorem riemannianVolumeMeasure_pointedOpenBall_eq_pointedBallVolume
   let rb : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) :=
     ⟨Y.metric.toRiemannianMetric⟩
   let : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) := rb
-  unfold pointedBallVolume ballVolume
+  unfold pointedBallVolume AsymptoticVolumeRatio.ballVolume
   congr 1
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 theorem pointedAsymptoticVolumeRatio_mul_euclidean_le_pointedBallVolume
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     {R : ℝ} (hR : 0 < R) :
     pointedAsymptoticVolumeRatio (I := I) Y *
-        ENNReal.ofReal (euclideanUnitBallVolume (Module.finrank ℝ E) *
+        ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
           R ^ Module.finrank ℝ E) ≤
       pointedBallVolume (I := I) Y R := by
   let : TopologicalSpace Y.M := Y.topology
@@ -378,7 +388,7 @@ theorem pointedAsymptoticVolumeRatio_mul_euclidean_le_pointedBallVolume
   let : SigmaCompactSpace Y.M := Y.sigmaCompact
   let : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) :=
     ⟨Y.metric.toRiemannianMetric⟩
-  exact asymptoticVolumeRatio_mul_euclidean_le_ballVolume
+  exact AsymptoticVolumeRatio.asymptoticVolumeRatio_mul_euclidean_le_ballVolume
     (I := I) Y.metric Y.basepoint hR
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
@@ -411,37 +421,26 @@ theorem riemannianVolumeMeasure_restrictOpen_le_of_image_subset
     _ ≤ μM B := measure_mono inter_subset_left
 
 def metricSourceSet
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ)
     (A : Set L.M) : Set (MetricSourceDomain (I := I) Φ k) :=
   (Subtype.val : MetricSourceDomain (I := I) Φ k → L.M) ⁻¹' A
 
 def pointedEmbeddingPreimage
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ)
     (A : Set (X.obj (subseq k)).M) :
     Set (MetricSourceDomain (I := I) Φ k) :=
   {x | Φ.map k (x : L.M) ∈ A}
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
-    [I.Boundaryless] in
-theorem metricSourceSet_mono
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : ℕ → ℕ}
-    (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ)
-    {A B : Set L.M} (hAB : A ⊆ B) :
-    metricSourceSet (I := I) Φ k A ⊆ metricSourceSet (I := I) Φ k B :=
-  preimage_mono hAB
-
 omit [I.Boundaryless] in
 theorem eventually_pullback_inner_le_on_compact
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
@@ -464,7 +463,7 @@ theorem eventually_pullback_inner_le_on_compact
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
   let ε : ℝ := (Q - 1) / n
   have hε : 0 < ε := div_pos (sub_pos.mpr hQ) hn
-  obtain ⟨ksrc, hksrc⟩ := C.eventually_source_contains hK
+  obtain ⟨ksrc, hksrc⟩ := Φ.source_subset hK
   obtain ⟨kconv, hkconv⟩ := C.converges K hK 0 ε hε
   refine ⟨max ksrc kconv, fun k hk ↦ ?_⟩
   have hsrc : K ⊆ Φ.source k :=
@@ -484,19 +483,19 @@ theorem eventually_pullback_inner_le_on_compact
     D.compact_preimage K hK hsrc
   intro x hx v
   have hx' : x ∈ metricSourceCompactSet (I := I) Φ k K := hx
-  have hdn : metricDerivNorm (I := I) 0 D.pullbackMetric
+  have hdn : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric
       D.limitMetric D.limitMetric x ≤ D.derivNormSupOn (I := I) K 0 := by
     have hdn' :=
-      derivNorm_le_sup (I := I) hKsrcCompact (a := 0) (p := 0)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hKsrcCompact (a := 0) (p := 0)
         (le_refl 0) D.pullbackMetric D.limitMetric D.referenceMetric hx'
     rw [canonicalMetricSourceData_reference_eq_limit (I := I) Φ k] at hdn'
-    change metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
+    change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
         D.limitMetric x ≤
-      metricDerivNormSupOn (I := I)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
         (metricSourceCompactSet (I := I) Φ k K) 0
         D.pullbackMetric D.limitMetric D.limitMetric
     exact hdn'
-  have hquad := metricQuadFormDiff_le_metricDerivNorm
+  have hquad := DifferentialGeometry.Geometry.Metric.Convergence.metricQuadFormDiff_le_metricDerivNorm
     (I := I) D.pullbackMetric D.limitMetric D.limitMetric x v
   have hnonneg : 0 ≤ D.limitMetric.inner x v v := by
     by_cases hv : v = 0
@@ -504,12 +503,12 @@ theorem eventually_pullback_inner_le_on_compact
       simp
     · exact (D.limitMetric.pos x v hv).le
   have hcoeff : (Module.finrank ℝ (TangentSpace I x) : ℝ) *
-      metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric D.limitMetric x <
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric D.limitMetric x <
       Q - 1 := by
     have hfinrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
     rw [hfinrank]
     calc
-      n * metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
+      n * DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
           D.limitMetric x ≤ n * D.derivNormSupOn (I := I) K 0 :=
         mul_le_mul_of_nonneg_left hdn hn.le
       _ < n * ε := mul_lt_mul_of_pos_left hsup hn
@@ -524,7 +523,7 @@ theorem eventually_pullback_inner_le_on_compact
           |D.pullbackMetric.inner x v v - D.limitMetric.inner x v v| :=
         le_abs_self _
       _ ≤ (Module.finrank ℝ (TangentSpace I x) : ℝ) *
-            metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
               D.limitMetric x * D.limitMetric.inner x v v := hquad
       _ ≤ (Q - 1) * D.limitMetric.inner x v v :=
         mul_le_mul_of_nonneg_right hcoeff.le hnonneg
@@ -532,8 +531,8 @@ theorem eventually_pullback_inner_le_on_compact
 
 omit [I.Boundaryless] in
 theorem eventually_limit_inner_le_pullback_on_compact
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
@@ -559,7 +558,7 @@ theorem eventually_limit_inner_le_pullback_on_compact
   have hδ : 0 < δ := sub_pos.mpr ((inv_lt_one₀ hQpos).2 hQ)
   let ε : ℝ := δ / n
   have hε : 0 < ε := div_pos hδ hn
-  obtain ⟨ksrc, hksrc⟩ := C.eventually_source_contains hK
+  obtain ⟨ksrc, hksrc⟩ := Φ.source_subset hK
   obtain ⟨kconv, hkconv⟩ := C.converges K hK 0 ε hε
   refine ⟨max ksrc kconv, fun k hk ↦ ?_⟩
   have hsrc : K ⊆ Φ.source k :=
@@ -579,19 +578,19 @@ theorem eventually_limit_inner_le_pullback_on_compact
     D.compact_preimage K hK hsrc
   intro x hx v
   have hx' : x ∈ metricSourceCompactSet (I := I) Φ k K := hx
-  have hdn : metricDerivNorm (I := I) 0 D.pullbackMetric
+  have hdn : DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric
       D.limitMetric D.limitMetric x ≤ D.derivNormSupOn (I := I) K 0 := by
     have hdn' :=
-      derivNorm_le_sup (I := I) hKsrcCompact (a := 0) (p := 0)
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hKsrcCompact (a := 0) (p := 0)
         (le_refl 0) D.pullbackMetric D.limitMetric D.referenceMetric hx'
     rw [canonicalMetricSourceData_reference_eq_limit (I := I) Φ k] at hdn'
-    change metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
+    change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
         D.limitMetric x ≤
-      metricDerivNormSupOn (I := I)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
         (metricSourceCompactSet (I := I) Φ k K) 0
         D.pullbackMetric D.limitMetric D.limitMetric
     exact hdn'
-  have hquad := metricQuadFormDiff_le_metricDerivNorm
+  have hquad := DifferentialGeometry.Geometry.Metric.Convergence.metricQuadFormDiff_le_metricDerivNorm
     (I := I) D.pullbackMetric D.limitMetric D.limitMetric x v
   have hnonneg : 0 ≤ D.limitMetric.inner x v v := by
     by_cases hv : v = 0
@@ -599,11 +598,11 @@ theorem eventually_limit_inner_le_pullback_on_compact
       simp
     · exact (D.limitMetric.pos x v hv).le
   have hcoeff : (Module.finrank ℝ (TangentSpace I x) : ℝ) *
-      metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric D.limitMetric x < δ := by
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric D.limitMetric x < δ := by
     have hfinrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
     rw [hfinrank]
     calc
-      n * metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
+      n * DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
           D.limitMetric x ≤ n * D.derivNormSupOn (I := I) K 0 :=
         mul_le_mul_of_nonneg_left hdn hn.le
       _ < n * ε := mul_lt_mul_of_pos_left hsup hn
@@ -616,7 +615,7 @@ theorem eventually_limit_inner_le_pullback_on_compact
     calc
       -δ * D.limitMetric.inner x v v ≤
           -((Module.finrank ℝ (TangentSpace I x) : ℝ) *
-            metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
+            DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
               D.limitMetric x) * D.limitMetric.inner x v v := by
         gcongr
       _ ≤ D.pullbackMetric.inner x v v - D.limitMetric.inner x v v :=
@@ -631,15 +630,15 @@ theorem eventually_limit_inner_le_pullback_on_compact
     _ ≤ Q * D.pullbackMetric.inner x v v :=
       mul_le_mul_of_nonneg_left hinv hQpos.le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ)
-    (hcomplete : MetricComplete (I := I) (X.obj (subseq k)))
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (X.obj (subseq k)))
     (hconn :
       letI : TopologicalSpace (X.obj (subseq k)).M :=
         (X.obj (subseq k)).topology
@@ -685,7 +684,7 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
   let : IsRiemannianManifold I Y.M := inferInstance
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   let : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
   let : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
   let : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
@@ -705,10 +704,10 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       MetricTargetDomain (I := I) Φ k := metricSourceTargetDiffeomorph (I := I) Φ k
   intro x hx
   let y : Y.M := Φ.map k (x : L.M)
-  let join : ℝ → Y.M := minJoin (I := I) Y.metric hEnorm Y.basepoint y
+  let join : ℝ → Y.M := Comparison.Convexity.minJoin (I := I) Y.metric hEnorm Y.basepoint y
   have hjoinBall : Set.MapsTo join (Set.Icc (0 : ℝ) 1)
       (pointedClosedBall (I := I) Y s) := by
-    exact minJoin_mapsTo_pointedClosedBall (I := I) Y hcomplete hconn hEnorm hs hx
+    exact minJoin_mapsTo_pointedClosedBall (I := I) Y hcomplete hconn hEnorm hx
   have hjoinTarget : ∀ t : Set.Icc (0 : ℝ) 1, join t ∈ Φ.target k := by
     intro t
     obtain ⟨z, hzK, hmap⟩ := hcapture (hjoinBall t.property)
@@ -717,17 +716,16 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
   let joinT : Set.Icc (0 : ℝ) 1 → MetricTargetDomain (I := I) Φ k :=
     fun t ↦ ⟨join t, hjoinTarget t⟩
   have hjoinSmooth : ContMDiff (modelWithCornersSelf ℝ ℝ) I ∞ join := by
-    exact Exponential.intrinsicGeodesic_contMDiff
+    exact Exponential.Intrinsic.Geodesic.intrinsicGeodesic_contMDiff
       (I := I) Y.metric hEnorm Y.basepoint
-        (minimizingVec (I := I) Y.metric hEnorm Y.basepoint y)
+        (Comparison.Convexity.minimizingVec (I := I) Y.metric hEnorm Y.basepoint y)
   have hjoinISmooth : ContMDiff (𝓡∂ 1) I ∞
       (fun t : Set.Icc (0 : ℝ) 1 ↦ join t) :=
     hjoinSmooth.comp
       (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := 1))
-  have hjoinTSmooth : ContMDiff (𝓡∂ 1) I ∞ joinT := by
-    rw [← ContMDiff.subtypeVal_comp_iff
-      (metricTargetOpenSubset (I := I) Φ k) joinT]
-    exact hjoinISmooth
+  have hjoinTSmooth : ContMDiff (𝓡∂ 1) I ∞ joinT :=
+    (ContMDiff.subtypeVal_comp_iff
+      (metricTargetOpenSubset (I := I) Φ k) joinT).mp hjoinISmooth
   let γI : Set.Icc (0 : ℝ) 1 → MetricSourceDomain (I := I) Φ k :=
     fun t ↦ F.symm (joinT t)
   have hγISmooth : ContMDiff (𝓡∂ 1) I ∞ γI :=
@@ -737,11 +735,13 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
   have hγ : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 γ (Set.Icc 0 1) := by
     exact ((contMDiffOn_comp_projIcc_iff (x := (0 : ℝ)) (y := 1)).2
       (hγISmooth.of_le (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))))
+  have hFcoe (z : MetricSourceDomain (I := I) Φ k) :
+      (F z : Y.M) = Φ.map k (z : L.M) :=
+    metric_source_target_diffeomorph_apply (I := I) Φ k z
   have hγmap (t : ℝ) : (F (γ t) : Y.M) =
-      join (Set.projIcc 0 1 zero_le_one t) := by
-    change (F (F.symm (joinT (Set.projIcc 0 1 zero_le_one t))) : Y.M) = _
-    simp only [Diffeomorph.apply_symm_apply]
-    rfl
+      join (Set.projIcc 0 1 zero_le_one t) :=
+    congrArg (Subtype.val : MetricTargetDomain (I := I) Φ k → Y.M)
+      (F.apply_symm_apply (joinT (Set.projIcc 0 1 zero_le_one t)))
   have hγK : ∀ t : ℝ, γ t ∈ metricSourceSet (I := I) Φ k K := by
     intro t
     let u : Set.Icc (0 : ℝ) 1 := Set.projIcc 0 1 zero_le_one t
@@ -749,53 +749,42 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
     change (γ t : L.M) ∈ K
     have hzsrc : z ∈ Φ.source k := hKsrc hzK
     let z' : MetricSourceDomain (I := I) Φ k := ⟨z, hzsrc⟩
-    have hF : F (γ t) = F z' := by
-      apply Subtype.ext
-      rw [hγmap]
-      exact hmap.symm
-    have : γ t = z' := F.injective hF
-    rw [this]
-    exact hzK
+    have hF : F (γ t) = F z' :=
+      Subtype.ext ((hγmap t).trans (hmap.symm.trans (hFcoe z').symm))
+    exact (F.injective hF) ▸ hzK
   let baseS : MetricSourceDomain (I := I) Φ k :=
     ⟨L.basepoint, show L.basepoint ∈ Φ.source k from Φ.base_mem k⟩
   have hγ0 : γ 0 = baseS := by
     apply F.injective
     apply Subtype.ext
-    change (F (γ 0) : Y.M) = (F baseS : Y.M)
-    rw [hγmap]
-    have hbaseMap : (F baseS : Y.M) = Φ.map k L.basepoint := by
-      have hbaseCoe : (baseS : L.M) = L.basepoint := rfl
-      rw [← hbaseCoe]
-      change ((metricSourceTargetDiffeomorph (I := I) Φ k baseS :
-        MetricTargetDomain (I := I) Φ k) : Y.M) = Φ.map k (baseS : L.M)
-      exact metric_source_target_diffeomorph_apply (I := I) Φ k baseS
-    rw [hbaseMap]
-    simp only [Set.projIcc_left, join, minJoin_zero]
-    exact (Φ.basepoint_map k).symm
+    calc
+      (F (γ 0) : Y.M) = join (Set.projIcc (0 : ℝ) 1 zero_le_one 0) := hγmap 0
+      _ = Y.basepoint := by simp only [Set.projIcc_left, join, Comparison.Convexity.minJoin_zero]
+      _ = Φ.map k L.basepoint := (Φ.basepoint_map k).symm
+      _ = (F baseS : Y.M) := (hFcoe baseS).symm
   have hγ1 : γ 1 = x := by
     apply F.injective
     apply Subtype.ext
-    change (F (γ 1) : Y.M) = (F x : Y.M)
-    rw [hγmap]
-    have hxMap : (F x : Y.M) = Φ.map k (x : L.M) := by
-      change ((metricSourceTargetDiffeomorph (I := I) Φ k x :
-        MetricTargetDomain (I := I) Φ k) : Y.M) = Φ.map k (x : L.M)
-      exact metric_source_target_diffeomorph_apply (I := I) Φ k x
-    rw [hxMap]
-    simp only [Set.projIcc_right, join, minJoin_one, y]
-  have harcComp : Variation.arcLength (I := I) D.limitMetric γ 0 1 ≤
-      Real.sqrt Q * Variation.arcLength (I := I) D.pullbackMetric γ 0 1 :=
+    calc
+      (F (γ 1) : Y.M) = join (Set.projIcc (0 : ℝ) 1 zero_le_one 1) := hγmap 1
+      _ = y := by simp only [Set.projIcc_right, join, Comparison.Convexity.minJoin_one]
+      _ = (F x : Y.M) := (hFcoe x).symm
+  have harcComp : Variation.Curve.arcLength (I := I) D.limitMetric γ 0 1 ≤
+      Real.sqrt Q * Variation.Curve.arcLength (I := I) D.pullbackMetric γ 0 1 :=
     arcLength_le_sqrt_mul_arcLength_of_inner_le_along
-      (I := I) D.pullbackMetric D.limitMetric
+      (I := I) (M := MetricSourceDomain (I := I) Φ k)
+        D.pullbackMetric D.limitMetric
         (le_trans zero_le_one hQ.le) zero_le_one hγ
         (fun t _ v ↦ hinner (γ t) (hγK t) v)
   let gT : SmoothRiemannianMetric I (MetricTargetDomain (I := I) Φ k) :=
     Y.metric.restrictOpen (I := I) (metricTargetOpenSubset (I := I) Φ k)
-  have hpullTarget : Variation.arcLength (I := I) D.pullbackMetric γ 0 1 =
-      Variation.arcLength (I := I) gT (F ∘ γ) 0 1 := by
-    change Variation.arcLength (I := I)
-        (Diffeomorph.pullbackMetric (I := I) gT F) γ 0 1 = _
-    exact arcLength_localPullMetric_eq (I := I) gT F
+  have hpullTarget : Variation.Curve.arcLength (I := I) D.pullbackMetric γ 0 1 =
+      Variation.Curve.arcLength (I := I) gT (F ∘ γ) 0 1 := by
+    change Variation.Curve.arcLength (I := I)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gT F) γ 0 1 = _
+    exact arcLength_localPullMetric_eq (I := I)
+      (M := MetricSourceDomain (I := I) Φ k)
+      (N := MetricTargetDomain (I := I) Φ k) gT F
       F.isLocalDiffeomorph zero_le_one hγ
   have hFγ : F ∘ γ = joinT ∘ Set.projIcc 0 1 zero_le_one := by
     funext t
@@ -805,12 +794,12 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       (joinT ∘ Set.projIcc 0 1 zero_le_one) (Set.Icc 0 1) :=
     ((contMDiffOn_comp_projIcc_iff (x := (0 : ℝ)) (y := 1)).2
       (hjoinTSmooth.of_le (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))))
-  have htargetAmbient : Variation.arcLength (I := I) gT
+  have htargetAmbient : Variation.Curve.arcLength (I := I) gT
       (joinT ∘ Set.projIcc 0 1 zero_le_one) 0 1 =
-      Variation.arcLength (I := I) Y.metric
+      Variation.Curve.arcLength (I := I) Y.metric
         ((Subtype.val : MetricTargetDomain (I := I) Φ k → Y.M) ∘
           (joinT ∘ Set.projIcc 0 1 zero_le_one)) 0 1 :=
-    arcLength_restrictOpen_eq (I := I) Y.metric
+    arcLength_restrictOpen_eq (I := I) (M := Y.M) Y.metric
       (metricTargetOpenSubset (I := I) Φ k) zero_le_one hjoinTγ
   let joinClamp : ℝ → Y.M :=
     (Subtype.val : MetricTargetDomain (I := I) Φ k → Y.M) ∘
@@ -827,21 +816,27 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
   have hjoinC1 : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 join
       (Set.Icc 0 1) :=
     (hjoinSmooth.of_le (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))).contMDiffOn
-  have htargetJoin : Variation.arcLength (I := I) Y.metric joinClamp 0 1 =
-      Variation.arcLength (I := I) Y.metric join 0 1 :=
-    arcLength_congr_of_eqOn (I := I) Y.metric zero_le_one
+  have htargetJoin : Variation.Curve.arcLength (I := I) Y.metric joinClamp 0 1 =
+      Variation.Curve.arcLength (I := I) Y.metric join 0 1 :=
+    arcLength_congr_of_eqOn (I := I) (M := Y.M) Y.metric zero_le_one
       hjoinClamp hjoinC1 hclampEq
-  have hpull : Variation.arcLength (I := I) D.pullbackMetric γ 0 1 =
+  have hpull : Variation.Curve.arcLength (I := I) D.pullbackMetric γ 0 1 =
       (riemannianEDist I Y.basepoint y).toReal := by
-    rw [hpullTarget, hFγ, htargetAmbient, htargetJoin]
-    exact minJoin_arcLength (I := I) Y.metric hEnorm Y.basepoint y
-  have hpull_lt : Variation.arcLength (I := I) D.pullbackMetric γ 0 1 < s := by
-    rw [hpull]
-    have htop : riemannianEDist I Y.basepoint y ≠ (∞ : ℝ≥0∞) :=
-      Exponential.riemannianEDist_ne_top (I := I) Y.basepoint y
+    calc
+      Variation.Curve.arcLength (I := I) D.pullbackMetric γ 0 1 =
+          Variation.Curve.arcLength (I := I) gT (F ∘ γ) 0 1 := hpullTarget
+      _ = Variation.Curve.arcLength (I := I) gT
+          (joinT ∘ Set.projIcc 0 1 zero_le_one) 0 1 :=
+        congrArg (fun η : ℝ → MetricTargetDomain (I := I) Φ k ↦
+          Variation.Curve.arcLength (I := I) gT η 0 1) hFγ
+      _ = Variation.Curve.arcLength (I := I) Y.metric joinClamp 0 1 := htargetAmbient
+      _ = Variation.Curve.arcLength (I := I) Y.metric join 0 1 := htargetJoin
+      _ = (riemannianEDist I Y.basepoint y).toReal :=
+        Comparison.Convexity.minJoin_arcLength (I := I) Y.metric hEnorm Y.basepoint y
+  have hpull_lt : Variation.Curve.arcLength (I := I) D.pullbackMetric γ 0 1 < s := by
     have hy : riemannianEDist I Y.basepoint y < ENNReal.ofReal s := hx
-    exact ENNReal.toReal_lt_of_lt_ofReal hy
-  have harcLimit : Variation.arcLength (I := I) D.limitMetric γ 0 1 < r := by
+    exact hpull.trans_lt (ENNReal.toReal_lt_of_lt_ofReal hy)
+  have harcLimit : Variation.Curve.arcLength (I := I) D.limitMetric γ 0 1 < r := by
     refine lt_of_le_of_lt harcComp ?_
     exact (mul_lt_mul_of_pos_left hpull_lt (Real.sqrt_pos.2 (zero_lt_one.trans hQ))).trans
       hbuffer
@@ -850,11 +845,11 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
     ((contMDiff_subtype_val (I := I) (U := metricSourceOpenSubset (I := I) Φ k)
       (n := (∞ : WithTop ℕ∞))).of_le
         (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))).comp_contMDiffOn hγ
-  have hlimitAmbient : Variation.arcLength (I := I) D.limitMetric γ 0 1 =
-      Variation.arcLength (I := I) L.metric valγ 0 1 :=
-    arcLength_restrictOpen_eq (I := I) L.metric
+  have hlimitAmbient : Variation.Curve.arcLength (I := I) D.limitMetric γ 0 1 =
+      Variation.Curve.arcLength (I := I) L.metric valγ 0 1 :=
+    arcLength_restrictOpen_eq (I := I) (M := L.M) L.metric
       (metricSourceOpenSubset (I := I) Φ k) zero_le_one hγ
-  have hed := edistOf_le_arcLength (I := I) L.metric zero_le_one hvalγ
+  have hed := riemannianEDistOf_le_arcLength (I := I) L.metric zero_le_one hvalγ
   change riemannianEDistOf (I := I) L.metric L.basepoint (x : L.M) < ENNReal.ofReal r
   have hval0 : valγ 0 = L.basepoint := by
     simp only [valγ, Function.comp_apply, hγ0, baseS]
@@ -867,8 +862,8 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] in
 theorem pointedEmbeddingPreimage_openBall_subset_metricSourceSet_of_capture
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ)
     {K : Set L.M} (hKsrc : K ⊆ Φ.source k)
@@ -899,13 +894,13 @@ theorem pointedEmbeddingPreimage_openBall_subset_metricSourceSet_of_capture
   rwa [← heq]
 
 theorem eventually_captured_openBall_preimage_subset_limitOpenBall
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
     (capture : CapturesSourceBalls (I := I) X L subseq Φ)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -936,8 +931,8 @@ theorem eventually_captured_openBall_preimage_subset_limitOpenBall
 
 omit [I.Boundaryless] in
 theorem eventually_pullback_volume_le_on_compact
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
@@ -985,8 +980,8 @@ theorem eventually_pullback_volume_le_on_compact
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem riemannianVolumeMeasure_map_pointedEmbedding
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
     let D := canonicalMetricSourceData (I := I) Φ k
@@ -1047,7 +1042,7 @@ theorem riemannianVolumeMeasure_map_pointedEmbedding
     metric_target_domain_smooth (I := I) Φ k
   let : SigmaCompactSpace (MetricTargetDomain (I := I) Φ k) := by
     exact isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (Φ.target_open k))
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Φ.target_open k))
   let : MeasurableSpace (MetricTargetDomain (I := I) Φ k) :=
     borel (MetricTargetDomain (I := I) Φ k)
   let : BorelSpace (MetricTargetDomain (I := I) Φ k) := ⟨rfl⟩
@@ -1067,7 +1062,7 @@ theorem riemannianVolumeMeasure_map_pointedEmbedding
         (M := MetricSourceDomain (I := I) Φ k) D.pullbackMetric) =
       riemannianVolumeMeasure (I := I)
         (M := MetricTargetDomain (I := I) Φ k) gT := by
-    have hmetric : D.pullbackMetric = Diffeomorph.pullbackMetric gT F := by
+    have hmetric : D.pullbackMetric = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric gT F := by
       rfl
     rw [hmetric]
     simpa only using
@@ -1080,7 +1075,7 @@ theorem riemannianVolumeMeasure_map_pointedEmbedding
         (Φ.target k) := by
     convert riemannianVolumeMeasure_map_restrictOpen
       (I := I) Y.metric (metricTargetOpenSubset (I := I) Φ k) using 1
-    all_goals rfl
+    rfl
   calc
     Measure.map (fun x : MetricSourceDomain (I := I) Φ k ↦ Φ.map k (x : L.M))
         (riemannianVolumeMeasure (I := I)
@@ -1099,8 +1094,8 @@ theorem riemannianVolumeMeasure_map_pointedEmbedding
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem riemannianVolumeMeasure_pointedEmbedding_preimage
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ)
     {A : Set (X.obj (subseq k)).M}
@@ -1181,13 +1176,13 @@ theorem riemannianVolumeMeasure_pointedEmbedding_preimage
   exact hmeasure
 
 theorem eventually_captured_ball_volume_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
     (capture : CapturesSourceBalls (I := I) X L subseq Φ)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -1288,7 +1283,7 @@ theorem eventually_captured_ball_volume_le
     pointedOpenBall_isOpen (I := I) L r
   let sourceOpenSigma : SigmaCompactSpace (metricSourceOpenSubset (I := I) Φ k) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Φ.source_open k))
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Φ.source_open k))
   let : SigmaCompactSpace (metricSourceOpenSubset (I := I) Φ k) := sourceOpenSigma
   have hlimitLe :
       riemannianVolumeMeasure (I := I)
@@ -1315,14 +1310,14 @@ theorem eventually_captured_ball_volume_le
         (mul_le_mul_right hlimitLe
           (ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E))))
 
-theorem buffered_pointedBallVolume_lower_of_source_AVR
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem buffered_pointedBallVolume_lower_of_source
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
     (capture : CapturesSourceBalls (I := I) X L subseq Φ)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -1331,7 +1326,7 @@ theorem buffered_pointedBallVolume_lower_of_source_AVR
     {s r Q : ℝ} (hs : 0 < s) (hQ : 1 < Q)
     (hbuffer : Real.sqrt Q * s < r) :
     v * ENNReal.ofReal
-        (euclideanUnitBallVolume (Module.finrank ℝ E) *
+        (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
           s ^ Module.finrank ℝ E) ≤
       ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         pointedBallVolume (I := I) L r := by
@@ -1353,7 +1348,7 @@ theorem buffered_pointedBallVolume_lower_of_source_AVR
   let : MeasurableSpace L.M := borel L.M
   let : BorelSpace L.M := ⟨rfl⟩
   let den : ℝ≥0∞ := ENNReal.ofReal
-    (euclideanUnitBallVolume (Module.finrank ℝ E) *
+    (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
       s ^ Module.finrank ℝ E)
   have hsourceLower : v * den ≤ pointedBallVolume (I := I) Y s := by
     calc
@@ -1382,14 +1377,14 @@ theorem buffered_pointedBallVolume_lower_of_source_AVR
     _ = ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) *
         pointedBallVolume (I := I) L r := congrArg _ hlimitEq
 
-theorem pointedBallVolume_lower_of_source_AVR
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem pointedBallVolume_lower_of_source
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
     (capture : CapturesSourceBalls (I := I) X L subseq Φ)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -1397,7 +1392,7 @@ theorem pointedBallVolume_lower_of_source_AVR
     (hAVR : ∀ i : ℕ, v ≤ pointedAsymptoticVolumeRatio (I := I) (X.obj i))
     {r : ℝ} (hr : 0 < r) :
     v * ENNReal.ofReal
-        (euclideanUnitBallVolume (Module.finrank ℝ E) *
+        (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
           r ^ Module.finrank ℝ E) ≤
       pointedBallVolume (I := I) L r := by
   let n : ℕ := Module.finrank ℝ E
@@ -1450,35 +1445,35 @@ theorem pointedBallVolume_lower_of_source_AVR
       (𝓝 (pointedBallVolume (I := I) L r)) := by
     simpa only [one_mul] using ENNReal.Tendsto.mul_const hcoeff (Or.inl one_ne_zero)
   have hdenReal : Tendsto
-      (fun m ↦ euclideanUnitBallVolume n * (s m) ^ n) atTop
-      (𝓝 (euclideanUnitBallVolume n * r ^ n)) :=
+      (fun m ↦ Volume.Model.euclideanUnitBallVolume n * (s m) ^ n) atTop
+      (𝓝 (Volume.Model.euclideanUnitBallVolume n * r ^ n)) :=
     tendsto_const_nhds.mul (hs_lim.pow n)
   have hden : Tendsto
       (fun m ↦ ENNReal.ofReal
-        (euclideanUnitBallVolume n * (s m) ^ n)) atTop
-      (𝓝 (ENNReal.ofReal (euclideanUnitBallVolume n * r ^ n))) :=
+        (Volume.Model.euclideanUnitBallVolume n * (s m) ^ n)) atTop
+      (𝓝 (ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume n * r ^ n))) :=
     ENNReal.tendsto_ofReal hdenReal
   have hden_pos : 0 < ENNReal.ofReal
-      (euclideanUnitBallVolume n * r ^ n) := by
+      (Volume.Model.euclideanUnitBallVolume n * r ^ n) := by
     exact ENNReal.ofReal_pos.mpr
-      (mul_pos (euclideanUnitBallVolume_pos n) (pow_pos hr n))
+      (mul_pos (Volume.Model.euclideanUnitBallVolume_pos n) (pow_pos hr n))
   have hleft : Tendsto
       (fun m ↦ v * ENNReal.ofReal
-        (euclideanUnitBallVolume n * (s m) ^ n)) atTop
-      (𝓝 (v * ENNReal.ofReal (euclideanUnitBallVolume n * r ^ n))) :=
+        (Volume.Model.euclideanUnitBallVolume n * (s m) ^ n)) atTop
+      (𝓝 (v * ENNReal.ofReal (Volume.Model.euclideanUnitBallVolume n * r ^ n))) :=
     ENNReal.Tendsto.const_mul hden (Or.inl hden_pos.ne')
   apply le_of_tendsto_of_tendsto hleft hright
   filter_upwards [] with m
-  exact buffered_pointedBallVolume_lower_of_source_AVR
+  exact buffered_pointedBallVolume_lower_of_source
     (I := I) C capture hcomplete hconn hAVR (hs_pos m) (hQ_one m) (hbuffer m)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem le_pointedAsymptoticVolumeRatio_of_ballVolume_lower
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     {v : ℝ≥0∞}
     (hvolume : ∀ {r : ℝ}, 0 < r →
       v * ENNReal.ofReal
-          (euclideanUnitBallVolume (Module.finrank ℝ E) *
+          (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
             r ^ Module.finrank ℝ E) ≤
         pointedBallVolume (I := I) Y r) :
     v ≤ pointedAsymptoticVolumeRatio (I := I) Y := by
@@ -1489,28 +1484,28 @@ theorem le_pointedAsymptoticVolumeRatio_of_ballVolume_lower
   let : SigmaCompactSpace Y.M := Y.sigmaCompact
   let : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) :=
     ⟨Y.metric.toRiemannianMetric⟩
-  unfold pointedAsymptoticVolumeRatio asymptoticVolumeRatio
+  unfold pointedAsymptoticVolumeRatio AsymptoticVolumeRatio.asymptoticVolumeRatio
   apply le_iInf
   intro R
   let den : ℝ≥0∞ := ENNReal.ofReal
-    (euclideanUnitBallVolume (Module.finrank ℝ E) *
+    (Volume.Model.euclideanUnitBallVolume (Module.finrank ℝ E) *
       R.1 ^ Module.finrank ℝ E)
   have hden_pos : 0 < den := by
     exact ENNReal.ofReal_pos.mpr
-      (mul_pos (euclideanUnitBallVolume_pos (Module.finrank ℝ E))
+      (mul_pos (Volume.Model.euclideanUnitBallVolume_pos (Module.finrank ℝ E))
         (pow_pos R.2 (Module.finrank ℝ E)))
   apply (ENNReal.le_div_iff_mul_le (Or.inl hden_pos.ne')
     (Or.inl ENNReal.ofReal_ne_top)).2
-  simpa only [normalizedBallVolume, den, pointedBallVolume] using hvolume R.2
+  simpa only [AsymptoticVolumeRatio.normalizedBallVolume, den, pointedBallVolume] using hvolume R.2
 
-theorem pointedAsymptoticVolumeRatio_lower_of_source_AVR
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem pointedAsymptoticVolumeRatio_lower_of_source
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
     (capture : CapturesSourceBalls (I := I) X L subseq Φ)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -1519,12 +1514,12 @@ theorem pointedAsymptoticVolumeRatio_lower_of_source_AVR
     v ≤ pointedAsymptoticVolumeRatio (I := I) L := by
   apply le_pointedAsymptoticVolumeRatio_of_ballVolume_lower (I := I) L
   intro r hr
-  exact pointedBallVolume_lower_of_source_AVR
+  exact pointedBallVolume_lower_of_source
     (I := I) C capture hcomplete hconn hAVR hr
 
 omit [CompleteSpace E] [I.Boundaryless] in
 theorem not_compactSpace_of_pos_le_pointedAsymptoticVolumeRatio
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     {v : ℝ≥0∞} (hv : 0 < v)
     (hAVR : v ≤ pointedAsymptoticVolumeRatio (I := I) Y) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -1536,18 +1531,18 @@ theorem not_compactSpace_of_pos_le_pointedAsymptoticVolumeRatio
   let : SigmaCompactSpace Y.M := Y.sigmaCompact
   let : RiemannianBundle (fun z : Y.M ↦ TangentSpace I z) :=
     ⟨Y.metric.toRiemannianMetric⟩
-  apply not_compactSpace_of_pos_le_asymptoticVolumeRatio
+  apply AsymptoticVolumeRatio.not_compactSpace_of_pos_le_asymptoticVolumeRatio
     (I := I) Y.metric Y.basepoint hv
   simpa only [pointedAsymptoticVolumeRatio] using hAVR
 
-theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
     (capture : CapturesSourceBalls (I := I) X L subseq Φ)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -1555,7 +1550,7 @@ theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR
     (hAVR : ∀ i : ℕ, v ≤ pointedAsymptoticVolumeRatio (I := I) (X.obj i)) :
     (letI : TopologicalSpace L.M := L.topology; NoncompactSpace L.M) ∧
       v ≤ pointedAsymptoticVolumeRatio (I := I) L := by
-  have hlimitAVR := pointedAsymptoticVolumeRatio_lower_of_source_AVR
+  have hlimitAVR := pointedAsymptoticVolumeRatio_lower_of_source
     (I := I) C capture hcomplete hconn hAVR
   refine ⟨?_, hlimitAVR⟩
   let : TopologicalSpace L.M := L.topology
@@ -1564,13 +1559,13 @@ theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR
       (I := I) L hv hlimitAVR)
 
 theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR_real
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
     (capture : CapturesSourceBalls (I := I) X L subseq Φ)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : Compactness.CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ i : ℕ,
       letI : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
@@ -1579,7 +1574,7 @@ theorem pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR_real
       pointedAsymptoticVolumeRatio (I := I) (X.obj i)) :
     (letI : TopologicalSpace L.M := L.topology; NoncompactSpace L.M) ∧
       ENNReal.ofReal v ≤ pointedAsymptoticVolumeRatio (I := I) L := by
-  exact pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source_AVR
+  exact pointedAsymptoticVolumeRatio_lower_and_noncompact_of_source
     (I := I) C capture hcomplete hconn (ENNReal.ofReal_pos.mpr hv) hAVR
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

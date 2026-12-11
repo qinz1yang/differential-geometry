@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.Measure.Area.CylinderArea
-import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceReparametrization
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,13 +17,13 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-private theorem periodic_lift_continuous {f : ℝ → ℝ}
+theorem periodic_lift_continuous {f : ℝ → ℝ}
     (hf : Function.Periodic f 1) (hc : Continuous f) : Continuous hf.lift := by
   apply isQuotientMap_quotient_mk'.continuous_iff.mpr
   change Continuous (fun x : ℝ => hf.lift (x : loopCircle))
   simpa only [Function.Periodic.lift_coe] using hc
 
-private theorem periodic_smooth_lift_lipschitz {f : ℝ → ℝ}
+theorem periodic_smooth_lift_lipschitz {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f 1) :
     ∃ L : ℝ≥0, LipschitzWith L hp.lift := by
   have hderiv := hf.continuous_deriv (by simp)
@@ -155,7 +154,6 @@ omit [FiniteDimensional ℝ E] [TopologicalSpace M] in
 theorem tracePhaseAnnulus_one {γ : loopCircle → M} {δ : loopCircle → ℝ} (θ : loopCircle) :
     tracePhaseAnnulus γ δ (1, θ) = γ θ := by
   simp [tracePhaseAnnulus]
-
 
 def tracePhaseAnnulusStrip (γ : loopCircle → M) (δ : loopCircle → ℝ) (p : ℝ × loopCircle) : M :=
   tracePhaseAnnulus γ δ (projIcc 0 1 zero_le_one p.1, p.2)
@@ -364,34 +362,11 @@ theorem exists_spanningDiskCompetitor_of_tracePhase_lipschitz [T3Space M]
       riemannianEDistOf g (tracePhaseAnnulus γ δ p) (tracePhaseAnnulus γ δ q) ≤
         (K : ℝ≥0∞) * edist p q) :
     ∃ v ∈ spanningDiskCompetitors g γ, riemannianDiskArea g v = riemannianDiskArea g u := by
-  obtain ⟨L, hL⟩ := hLip
   obtain ⟨K, hK⟩ := hHlip
   obtain ⟨C, hC⟩ := tracePhaseAnnulusStrip_lipschitz_of_strip g hK
-  let U : ℂ → M := diskExtension u
-  let H : ℝ × loopCircle → M := tracePhaseAnnulusStrip γ δ
-  have hUlip : ∀ z w : ℂ, riemannianEDistOf g (U z) (U w) ≤ (L : ℝ≥0∞) * edist z w :=
-    diskExtension_riemannian_lipschitz g hL
-  have hHlipC : ∀ p q : ℝ × loopCircle,
-      riemannianEDistOf g (H p) (H q) ≤ (C : ℝ≥0∞) * edist p q := hC
-  have hglue (θ : loopCircle) : U (AddCircle.toCircle θ : ℂ) = H (0, θ) := by
-    have ht : u (diskBoundary θ) = γ (σ θ) :=
-      congrArg (fun f : freeLoop M => f θ) htrace
-    change diskExtension u (diskBoundary θ) = tracePhaseAnnulusStrip γ δ (0, θ)
-    rw [diskExtension_coe]
-    exact ht.trans (tracePhaseAnnulusStrip_zero hδ hl θ).symm
-  obtain ⟨Ka, hKa⟩ := attachDiskAnnulus_riemannian_lipschitz g hUlip hHlipC hglue
-  let v : C(closedDisk, M) := ⟨fun z => attachDiskAnnulus U H z,
-    (continuous_of_riemannian_lipschitz g hKa).comp continuous_subtype_val⟩
-  have hvtrace : diskTrace v = γ := by
-    ext θ
-    change attachDiskAnnulus U H (AddCircle.toCircle θ : ℂ) = γ θ
-    rw [attachDiskAnnulus_boundary]
-    exact tracePhaseAnnulusStrip_one θ
-  refine ⟨v, ⟨hvtrace, Ka, fun z w => hKa z w⟩, ?_⟩
-  rw [riemannianDiskArea_eq_of_extension g v (attachDiskAnnulus U H) (fun _ => rfl),
-    attachDiskAnnulus_area g hUlip hHlipC hglue,
-    cylinderArea_tracePhaseAnnulusStrip_eq_zero g hγ hψ hδ]
-  simp [riemannianDiskArea, U]
-
+  exact exists_disk_trace_eq_area_eq_of_trace_eq_comp g
+    (fun θ => tracePhaseAnnulusStrip_zero hδ hl θ)
+    (fun θ => tracePhaseAnnulusStrip_one θ) htrace hLip ⟨C, hC⟩
+    (cylinderArea_tracePhaseAnnulusStrip_eq_zero g hγ hψ hδ)
 
 end DifferentialGeometry.Geometry

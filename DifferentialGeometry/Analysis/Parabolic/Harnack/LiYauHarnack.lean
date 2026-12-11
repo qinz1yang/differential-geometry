@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
-import DifferentialGeometry.Analysis.Parabolic.Harnack.PathIntegration
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
+public import DifferentialGeometry.Analysis.Parabolic.Harnack.PathIntegration
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+open DifferentialGeometry.Analysis.TimeInterval
+
+public section
 
 noncomputable section
 
@@ -14,12 +18,11 @@ namespace DifferentialGeometry.Analysis.Parabolic.Harnack
 
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Exponential
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -37,7 +40,7 @@ private theorem chartLaplacianValue_jointContDiffAt
     ∀ α : M, x₀ ∈ (chartAt H α).source →
       ContDiffAt ℝ ∞ (fun p : ℝ × E =>
         (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f p.1) i) p.2) /
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f p.1) i) p.2) /
           chartDensityOnE (I := I) g α p.2)
         (t₀, (extChartAt I α) x₀) := by
   classical
@@ -54,7 +57,7 @@ private theorem chartLaplacianValue_jointContDiffAt
   have hpd : ∀ (i : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ (extChartAt I α).target →
       ContDiffAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t₀, y) := by
     intro i y hy
@@ -69,9 +72,9 @@ private theorem chartLaplacianValue_jointContDiffAt
       (f := fun (p : ℝ × E) => fun (z : E) => scalarOnE (I := I) α (f p.1) z)
       (g := fun p : ℝ × E => p.2) hf' hg (by simp)
     have hcomp :=
-      (ContinuousLinearMap.apply ℝ ℝ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)).contDiff.contDiffAt.comp
+      (ContinuousLinearMap.apply ℝ ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)).contDiff.contDiffAt.comp
         (t₀, y) hfd
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     refine hcomp.congr_of_eventuallyEq ?_
     exact Filter.Eventually.of_forall fun _ => rfl
   have hgram : ∀ (i j : Fin (Module.finrank ℝ E)) (y : E),
@@ -92,14 +95,14 @@ private theorem chartLaplacianValue_jointContDiffAt
     have hsum_cd : ContDiffAt ℝ ∞
         (fun p : ℝ × E => ∑ j : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α i j p.2 *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (fun z : E => scalarOnE (I := I) α (f p.1) z) p.2)
         (t₀, y) := by
       exact ContDiffAt.sum (s := Finset.univ) (fun j _ => (hgram i j y hy).mul (hpd j y hy))
     refine hsum_cd.congr_of_eventuallyEq ?_
     exact Filter.Eventually.of_forall fun p => by
       change gradChartCoeffOnE (I := I) g α (f p.1) i p.2 =
         ∑ j, chartInvGramOnE (I := I) g α i j p.2 *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f p.1)) p.2
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α (f p.1)) p.2
       exact gradChartCoeffOnE_def (I := I) g α (f p.1) i p.2
   have hρ : ∀ y : E, y ∈ (extChartAt I α).target →
       ContDiffAt ℝ ∞ (fun p : ℝ × E => chartDensityOnE (I := I) g α p.2) (t₀, y) := by
@@ -119,7 +122,7 @@ private theorem chartLaplacianValue_jointContDiffAt
   have hpdI : ∀ (i : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ (extChartAt I α).target →
       ContDiffAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        (fun p : ℝ × E => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E => chartVossWeylIntegrand (I := I) g α (f p.1) i z) p.2) (t₀, y) := by
     intro i y hy
     have hproj : ContDiffAt ℝ ∞ (fun q : (ℝ × E) × E => (q.1.1, q.2)) ((t₀, y), y) := by
@@ -133,21 +136,21 @@ private theorem chartLaplacianValue_jointContDiffAt
       (f := fun (p : ℝ × E) => fun (z : E) => chartVossWeylIntegrand (I := I) g α (f p.1) i z)
       (g := fun p : ℝ × E => p.2) hf' hg (by simp)
     have hcomp :=
-      (ContinuousLinearMap.apply ℝ ℝ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)).contDiff.contDiffAt.comp
+      (ContinuousLinearMap.apply ℝ ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)).contDiff.contDiffAt.comp
         (t₀, y) hfd
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     refine hcomp.congr_of_eventuallyEq ?_
     exact Filter.Eventually.of_forall fun _ => rfl
   have hsum : ContDiffAt ℝ ∞
       (fun p : ℝ × E =>
         (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f p.1) i) p.2) /
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f p.1) i) p.2) /
           chartDensityOnE (I := I) g α p.2)
       (t₀, (extChartAt I α) x₀) := by
     have hsum0 : ContDiffAt ℝ ∞
         (fun p : ℝ × E =>
           ∑ i : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f p.1) i) p.2)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (f p.1) i) p.2)
         (t₀, (extChartAt I α) x₀) := by
       exact ContDiffAt.sum (s := Finset.univ) (fun i _ => hpdI i ((extChartAt I α) x₀) hxtarget)
     have hdens : ContDiffAt ℝ ∞
@@ -167,15 +170,15 @@ private theorem chartLaplacianValue_jointContDiffAt
 private theorem laplacianAt_time_contDiffAt_on
     {D : RealTimeInterval}
     (g : SmoothRiemannianMetric I M)
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (hGmetric : ∀ t : ℝ, t ∈ D.carrier → G.metric t = g)
-    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = LeviCivita (G.metric t))
+    (hGconn : ∀ t : ℝ, t ∈ D.carrier → G.connection t = leviCivitaConnection (G.metric t))
     (u : ℝ → M → ℝ)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u p.1 p.2)
       (D.regular ×ˢ univ))
     (hslice : ∀ t : ℝ, t ∈ D.carrier → ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t))
     {t₀ : ℝ} (ht₀ : t₀ ∈ D.regular) (x : M) :
-    ContDiffAt ℝ ∞ (fun t : ℝ => laplacianAt (I := I) G t (u t) x) t₀ := by
+    ContDiffAt ℝ ∞ (fun t : ℝ => Family.laplacianAt (I := I) G t (u t) x) t₀ := by
   classical
   set α : M := x with hα
   have hxsrc : x ∈ (chartAt H α).source := mem_chart_source H α
@@ -187,7 +190,7 @@ private theorem laplacianAt_time_contDiffAt_on
   have hcd : ContDiffAt ℝ ∞
       (fun p : ℝ × E =>
         (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u p.1) i) p.2) /
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u p.1) i) p.2) /
           chartDensityOnE (I := I) g α p.2)
       (t₀, (extChartAt I α) x) :=
     by
@@ -203,30 +206,30 @@ private theorem laplacianAt_time_contDiffAt_on
   have hsliceAt : ContDiffAt ℝ ∞
       (fun t : ℝ =>
         (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u t) i)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u t) i)
             ((extChartAt I α) x)) /
           chartDensityOnE (I := I) g α ((extChartAt I α) x)) t₀ := by
     exact hcd.comp (x := t₀) (contDiffAt_id.prodMk contDiffAt_const)
   have hbridge : ∀ᶠ t in 𝓝 t₀,
-      laplacianAt (I := I) G t (u t) x =
+      Family.laplacianAt (I := I) G t (u t) x =
         (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u t) i)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u t) i)
             ((extChartAt I α) x)) /
           chartDensityOnE (I := I) g α ((extChartAt I α) x) := by
     filter_upwards [IsOpen.mem_nhds D.regular_isOpen ht₀] with t ht
-    have hconn : G.connection t = LeviCivita (G.metric t) := hGconn t (D.regular_subset ht)
-    have hlap : laplacianAt (I := I) G t (u t) x =
+    have hconn : G.connection t = leviCivitaConnection (G.metric t) := hGconn t (D.regular_subset ht)
+    have hlap : Family.laplacianAt (I := I) G t (u t) x =
         ΔG (I := I) g ⟨u t, hslice t (D.regular_subset ht)⟩ x := by
       rw [laplacianAt_eq_delta (I := I) G t (hslice t (D.regular_subset ht)) hconn x]
       rw [hGmetric t (D.regular_subset ht)]
     have hvw : ΔG (I := I) g ⟨u t, hslice t (D.regular_subset ht)⟩ x =
         (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u t) i)
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartVossWeylIntegrand (I := I) g α (u t) i)
             ((extChartAt I α) x)) /
           chartDensityOnE (I := I) g α ((extChartAt I α) x) := by
       have hvw0 : ΔG (I := I) g ⟨u t, hslice t (D.regular_subset ht)⟩ x =
           chartVossWeylLaplacian (I := I) g α (u t) x :=
-        voss_weyl_laplacian_formula_pointwise (I := I) g α
+        voss_weyl_laplacian_formula_of_closed (I := I) g α
           (hslice t (D.regular_subset ht)) hxsrc
       rw [hvw0]
       simp only [chartVossWeylLaplacian, chartDensityOnE, chartDensity]
@@ -236,7 +239,6 @@ private theorem laplacianAt_time_contDiffAt_on
 
 theorem heat_solution_one_point_harnack_of_nonnegative_ricci_on
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -253,8 +255,8 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci_on
     (x : M) :
     u a x ≤ (b / a) ^ ((Module.finrank ℝ E : ℝ) / 2) * u b x := by
   classical
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    stationaryMetricFamily (I := I) (M := M) g
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
+    DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g
   let n : ℝ := (Module.finrank ℝ E : ℝ)
   have hly_all : ∀ t : ℝ, t ∈ Set.Icc a b → 0 < t →
       liYauQuantity g (fun τ y => Real.log (u τ y)) t x ≤ n / (2 * t) :=
@@ -267,7 +269,7 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci_on
         intro s hs
         exact hslabRegular ⟨hs.1, hs.2.trans_le ht.2⟩
       simpa [n] using liYau_estimate_of_nonnegative_ricci_on_of_metric_family
-        (I := I) (M := M) g hRic D (stationaryMetricFamily (I := I) (M := M) g)
+        (I := I) (M := M) g hRic D (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g)
         (by intro τ hτ; rfl) (by intro τ hτ; rfl)
         u hu huClosed hpos htreg htpos hcar_t hreg_t x
   have hliYau_bound : ∀ t ∈ Set.Icc a b,
@@ -317,14 +319,14 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci_on
     exact contMDiffAt_iff_contDiffAt.mp hsliceAt
   have hderivative_cont : ContinuousOn (fun t : ℝ => deriv (fun s => u s x) t) (Set.Icc a b) := by
     have hlapCont : ∀ t : ℝ, t ∈ D.regular →
-        ContinuousAt (fun s : ℝ => laplacianAt (I := I) G s (u s) x) t := by
+        ContinuousAt (fun s : ℝ => Family.laplacianAt (I := I) G s (u s) x) t := by
       intro t ht
       exact (laplacianAt_time_contDiffAt_on (I := I) (M := M) (D := D) g
-        (stationaryMetricFamily (I := I) (M := M) g)
+        (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g)
         (by intro τ hτ; rfl) (by intro τ hτ; rfl) u
         hu.jointSmooth hu.sliceSmooth ht x).continuousAt
     have hderiv_eq : ∀ t : ℝ, t ∈ D.regular →
-        deriv (fun s : ℝ => u s x) t = laplacianAt (I := I) G t (u t) x := by
+        deriv (fun s : ℝ => u s x) t = Family.laplacianAt (I := I) G t (u t) x := by
       intro t ht
       simpa using (hu.equation t ht x).deriv
     have hderiv_contAt : ∀ t : ℝ, t ∈ Set.Icc a b →
@@ -360,7 +362,6 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci_on
 
 theorem heat_solution_one_point_harnack_of_nonnegative_ricci
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -373,8 +374,8 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci
     u a x ≤ (b / a) ^ ((Module.finrank ℝ E : ℝ) / 2) * u b x := by
   classical
   let D : RealTimeInterval := RealTimeInterval.univ 0
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    stationaryMetricFamily (I := I) (M := M) g
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
+    DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g
   have huOn : IsHeatOn D G u := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · simpa [D] using hu.contMDiffOn
@@ -386,14 +387,14 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci
         contMDiff_iff_contDiff.mp (hu.comp (contMDiff_id.prodMk contMDiff_const))
       have hder : HasDerivAt (fun s => u s x) (deriv (fun s => u s x) τ) τ :=
         (ContDiff.differentiable hslice_cd (by norm_num) τ).hasDerivAt
-      have hlap : laplacianAt (I := I) G τ (u τ) x =
+      have hlap : Family.laplacianAt (I := I) G τ (u τ) x =
           ΔG (I := I) g (smoothScalarSlice (I := I) g u hu τ).toContMDiffMap x := by
-        change laplacianAt (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
+        change Family.laplacianAt (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
           ΔG (I := I) g (smoothScalarSlice (I := I) g u hu τ).toContMDiffMap x
         rw [laplacianAt_eq_delta (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).smooth
           (by rfl) x]
         rfl
-      have hderiv : deriv (fun s => u s x) τ = laplacianAt (I := I) G τ (u τ) x := by
+      have hderiv : deriv (fun s => u s x) τ = Family.laplacianAt (I := I) G τ (u τ) x := by
         rw [hpde τ x, ← hlap]
       refine hder.congr_deriv ?_
       rw [hderiv, zero_mul, add_zero]
@@ -403,20 +404,11 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci
     ha hab (by intro τ hτ; trivial) (by intro τ hτ; trivial) (by intro τ hτ; trivial) x
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-theorem metric_inner_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  by_cases hv : v = 0
-  · rw [hv]
-    simp
-  · exact le_of_lt (g.pos x v hv)
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 theorem metric_inner_add_inner_ge_neg_quarter
     (g : SmoothRiemannianMetric I M) (x : M) (p v : TangentSpace I x) :
     -(1 / 4) * g.inner x v v ≤ g.inner x p p + g.inner x p v := by
   let w : TangentSpace I x := p + ((1 / 2 : ℝ)) • v
-  have hnonneg : 0 ≤ g.inner x w w := metric_inner_nonneg g x w
+  have hnonneg : 0 ≤ g.inner x w w := DifferentialGeometry.metric_inner_self_nonneg g x w
   have hsq : g.inner x w w = g.inner x p p + g.inner x p v + (1 / 4) * g.inner x v v := by
     have hlin1 : g.inner x (p + ((1 / 2 : ℝ)) • v) = g.inner x p + ((1 / 2 : ℝ)) • g.inner x v := by
       rw [(g.inner x).map_add]
@@ -451,8 +443,8 @@ theorem metric_inner_add_inner_ge_neg_quarter
         ring
   nlinarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem heat_solution_harnack_of_nonnegative_ricci_on
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [CompactSpace M] [ConnectedSpace M]
@@ -462,7 +454,7 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
     (D : RealTimeInterval)
     (u : ℝ → M → ℝ)
@@ -478,8 +470,8 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
     u a x ≤ (b / a) ^ ((Module.finrank ℝ E : ℝ) / 2) *
       Real.exp ((riemannianEDist I x y).toReal ^ 2 / (4 * (b - a))) * u b y := by
   classical
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    stationaryMetricFamily (I := I) (M := M) g
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
+    DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g
   let n : ℝ := (Module.finrank ℝ E : ℝ)
   let d : ℝ := (riemannianEDist I x y).toReal
   have hne_top : riemannianEDist I x y ≠ ⊤ := riemannianEDist_ne_top (I := I) x y
@@ -499,7 +491,7 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
     obtain ⟨v, hv_exp, hv_len⟩ :=
       hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm x y
     let uvec : TangentSpace I x := d⁻¹ • v
-    have hvv_nn : 0 ≤ g.inner x v v := metric_inner_nonneg g x v
+    have hvv_nn : 0 ≤ g.inner x v v := DifferentialGeometry.metric_inner_self_nonneg g x v
     have hvv_sq : g.inner x v v = d ^ 2 := by
       have := congrArg (· ^ 2) hv_len
       simpa [Real.sq_sqrt hvv_nn] using this
@@ -512,19 +504,19 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
     have hdu : d • uvec = v := by
       dsimp [uvec]
       rw [smul_smul, mul_inv_cancel₀ hd0, one_smul]
-    let γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm x uvec
-    have hγ0 : γ 0 = x := intrinsicGeodesic_zero (I := I) g hEnorm x uvec
+    let γ : ℝ → M := Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm x uvec
+    have hγ0 : γ 0 = x := Intrinsic.Geodesic.intrinsicGeodesic_zero (I := I) g hEnorm x uvec
     have hγd : γ d = y := by
-      have hsmul : intrinsicGeodesic (I := I) g hEnorm x (d • uvec) 1 = γ d :=
-        intrinsicGeodesic_smul (I := I) g hEnorm x uvec d
+      have hsmul : Intrinsic.Geodesic.intrinsicGeodesic (I := I) g hEnorm x (d • uvec) 1 = γ d :=
+        Intrinsic.Geodesic.intrinsicGeodesic_smul (I := I) g hEnorm x uvec d
       rw [← hsmul, hdu]
-      have hexp : expMapIntrinsic (I := I) g hEnorm x v = y := hv_exp
-      rw [expMapIntrinsic_def] at hexp
+      have hexp : Intrinsic.Geodesic.expMapIntrinsic (I := I) g hEnorm x v = y := hv_exp
+      rw [Intrinsic.Geodesic.expMapIntrinsic_def] at hexp
       exact hexp
-    have hγ_cont : Continuous γ := intrinsicGeodesic_continuous (I := I) g hEnorm x uvec
+    have hγ_cont : Continuous γ := Intrinsic.Geodesic.intrinsicGeodesic_continuous (I := I) g hEnorm x uvec
     have hγ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
       isGeodesic_contMDiff (I := I) g
-        (intrinsicGeodesic_isGeodesic (I := I) g hEnorm x uvec) hγ_cont
+        (Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic (I := I) g hEnorm x uvec) hγ_cont
     have hγ_speed : ∀ s : ℝ,
         g.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) = 1 := by
@@ -568,22 +560,9 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
           (fun t : ℝ => (t - a) / (b - a) * d) t (1 : ℝ) = d / (b - a) := by
         rw [mfderiv_eq_fderiv]
         have hd : deriv (fun t : ℝ => (t - a) / (b - a) * d) t = d / (b - a) := by
-          have h1 : HasDerivAt (fun t : ℝ => t - a) 1 t := by
-            simpa using (hasDerivAt_id t).sub_const a
-          have h2 : HasDerivAt (fun t : ℝ => (t - a) * (1 / (b - a)))
-              (1 * (1 / (b - a))) t := by
-            have hraw := h1.mul (hasDerivAt_const t (1 / (b - a)))
-            refine (hraw.congr_of_eventuallyEq
-              (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv ?_
-            ring
-          have h3 : HasDerivAt (fun t : ℝ => (t - a) * (1 / (b - a)) * d)
-              ((1 * (1 / (b - a))) * d) t := by
-            have hraw := h2.mul (hasDerivAt_const t d)
-            refine (hraw.congr_of_eventuallyEq
-              (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv ?_
-            ring
           have h4 : HasDerivAt (fun t : ℝ => (t - a) / (b - a) * d) (d / (b - a)) t := by
-            simpa [div_eq_mul_inv, mul_assoc, mul_comm] using h3
+            simpa only [id_eq, one_div, div_eq_mul_inv, one_mul, mul_one, mul_comm] using
+              (((hasDerivAt_id t).sub_const a).div_const (b - a)).mul_const d
           exact h4.deriv
         have hf : (fderiv ℝ (fun t : ℝ => (t - a) / (b - a) * d) t) (1 : ℝ) =
             deriv (fun t : ℝ => (t - a) / (b - a) * d) t :=
@@ -626,24 +605,7 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
           (d / (b - a)) ^ 2 * g.inner (τ t)
             (mfderiv 𝓘(ℝ, ℝ) I γ ((t - a) / (b - a) * d) (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I γ ((t - a) / (b - a) * d) (1 : ℝ)) := by
-        let c : ℝ := d / (b - a)
-        let w : TangentSpace I (τ t) :=
-          mfderiv 𝓘(ℝ, ℝ) I γ ((t - a) / (b - a) * d) (1 : ℝ)
-        have hms1 : g.inner (τ t) (c • w) (c • w) =
-            c • g.inner (τ t) w (c • w) := by
-          have hms := (g.inner (τ t)).map_smul c w
-          have happ := congrArg (fun L : TangentSpace I (τ t) →L[ℝ] ℝ => L (c • w)) hms
-          simp [smul_apply, smul_eq_mul]
-        have hms2 : g.inner (τ t) w (c • w) = c • g.inner (τ t) w w := by
-          have hms := ((g.inner (τ t)) w).map_smul c w
-          simp [smul_eq_mul]
-        calc
-          g.inner (τ t) (c • w) (c • w)
-              = c • g.inner (τ t) w (c • w) := hms1
-          _ = c • (c • g.inner (τ t) w w) := by rw [hms2]
-          _ = c ^ 2 * g.inner (τ t) w w := by
-            simp [smul_eq_mul]
-            ring
+        simp only [map_smul, smul_apply, smul_eq_mul, pow_two, mul_assoc]
       rw [hlin2]
       have hτγ : τ t = γ ((t - a) / (b - a) * d) := rfl
       rw [hτγ]
@@ -672,7 +634,7 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
         intro s hs
         exact hslabRegular ⟨hs.1, hs.2.trans_le ht.2⟩
       simpa [n] using liYau_estimate_of_nonnegative_ricci_on_of_metric_family
-        (I := I) (M := M) g hRic D (stationaryMetricFamily (I := I) (M := M) g)
+        (I := I) (M := M) g hRic D (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g)
         (by intro τ hτ; rfl) (by intro τ hτ; rfl)
         u hu huClosed hpos htreg htpos hcar_t hreg_t z
     let τ' : ℝ → (p : M) → TangentSpace I p :=
@@ -750,16 +712,16 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
       have hn : n / (2 * t) = n / 2 / t := by
         field_simp [ht_pos.ne']
       rw [hn] at hly'
-      linarith
+      linarith only [hly']
     have hquad : ∀ t ∈ Icc a b,
         -(1 / 4) * speedSq t ≤ gradSq t + innerGV t := by
       intro t ht
       have hq := metric_inner_add_inner_ge_neg_quarter g (τ t)
         (gradientFun (I := I) g (f t) (τ t))
         (mfderiv 𝓘(ℝ, ℝ) I τ t (1 : ℝ))
-      have hsp := hτ_speed t
-      simp [speedSq, gradSq, innerGV, τ', hτ'_def] at hq ⊢
-      nlinarith [hq, hsp]
+      dsimp only [speedSq, gradSq, innerGV, τ']
+      rw [← hτ_speed t]
+      exact hq
     have hbridge := harnack_endpoint_of_li_yau_bound_abstract
       (u := fun t => u t (τ t))
       (derivative := derivative)
@@ -787,8 +749,8 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
     rw [hτa, hτb] at hfinal
     simpa [n] using hfinal
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem heat_solution_harnack_of_nonnegative_ricci
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [CompactSpace M] [ConnectedSpace M]
@@ -798,7 +760,7 @@ theorem heat_solution_harnack_of_nonnegative_ricci
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
     (u : ℝ → M → ℝ)
     (hu : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u p.1 p.2))
@@ -810,8 +772,8 @@ theorem heat_solution_harnack_of_nonnegative_ricci
       Real.exp ((riemannianEDist I x y).toReal ^ 2 / (4 * (b - a))) * u b y := by
   classical
   let D : RealTimeInterval := RealTimeInterval.univ 0
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
-    stationaryMetricFamily (I := I) (M := M) g
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
+    DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g
   have huOn : IsHeatOn D G u := by
     refine ⟨?_, ?_, ?_, ?_⟩
     · simpa [D] using hu.contMDiffOn
@@ -823,14 +785,14 @@ theorem heat_solution_harnack_of_nonnegative_ricci
         contMDiff_iff_contDiff.mp (hu.comp (contMDiff_id.prodMk contMDiff_const))
       have hder : HasDerivAt (fun s => u s x) (deriv (fun s => u s x) τ) τ :=
         (ContDiff.differentiable hslice_cd (by norm_num) τ).hasDerivAt
-      have hlap : laplacianAt (I := I) G τ (u τ) x =
+      have hlap : Family.laplacianAt (I := I) G τ (u τ) x =
           ΔG (I := I) g (smoothScalarSlice (I := I) g u hu τ).toContMDiffMap x := by
-        change laplacianAt (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
+        change Family.laplacianAt (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).toFun x =
           ΔG (I := I) g (smoothScalarSlice (I := I) g u hu τ).toContMDiffMap x
         rw [laplacianAt_eq_delta (I := I) G τ (smoothScalarSlice (I := I) g u hu τ).smooth
           (by rfl) x]
         rfl
-      have hderiv : deriv (fun s => u s x) τ = laplacianAt (I := I) G τ (u τ) x := by
+      have hderiv : deriv (fun s => u s x) τ = Family.laplacianAt (I := I) G τ (u τ) x := by
         rw [hpde τ x, ← hlap]
       refine hder.congr_deriv ?_
       rw [hderiv, zero_mul, add_zero]
@@ -839,8 +801,8 @@ theorem heat_solution_harnack_of_nonnegative_ricci
     (fun τ hτ x => hpos τ x)
     ha hab (by intro τ hτ; trivial) (by intro τ hτ; trivial) (by intro τ hτ; trivial) x y
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem heat_solution_harnack_uniform_upper_bound_of_nonnegative_ricci_on
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [CompactSpace M] [ConnectedSpace M]
@@ -850,7 +812,7 @@ theorem heat_solution_harnack_uniform_upper_bound_of_nonnegative_ricci_on
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
     (D : RealTimeInterval)
     (u : ℝ → M → ℝ)
@@ -914,8 +876,8 @@ theorem heat_solution_harnack_uniform_upper_bound_of_nonnegative_ricci_on
     simpa [C] using h2
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem heat_solution_harnack_uniform_upper_bound_of_nonnegative_ricci
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [CompactSpace M] [ConnectedSpace M]
@@ -925,7 +887,7 @@ theorem heat_solution_harnack_uniform_upper_bound_of_nonnegative_ricci
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
     (u : ℝ → M → ℝ)
     (hu : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u p.1 p.2))

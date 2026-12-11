@@ -1,17 +1,16 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+module
 
-/-!
-An actual free affine group cannot have a half-turn reversing the axis and conjugating
-an order-three rotation to its inverse. The half-turn square translation is in the actual
-translation module; its rotated translation corrects that lift to actual order two.
--/
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.FixedAxis
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -25,7 +24,7 @@ theorem orderThree_orthogonal_sum_zero (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 
     change L (r + L r + L (L r)) = r + L r + L (L r)
     rw [map_add, map_add, hL3]
     abel
-  obtain ⟨a, ha⟩ := orderThree_fixedVector_uniqueLine L hp hne hpos q s hq hfix hs
+  obtain ⟨a, ha⟩ := Affine.eq_smul_of_fixed_of_order_three L hp hne hpos q s hq hfix hs
   have hi : inner ℝ q (L r) = 0 := by
     have he := L.inner_map_map q r
     rw [hfix, horth] at he
@@ -117,4 +116,4 @@ theorem affineFree_dihedralThree_obstruction (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3
   exact affineFree_no_finiteOrder G hfree han
     (isOfFinOrder_iff_pow_eq_one.mpr ⟨2, by decide, ha2⟩)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

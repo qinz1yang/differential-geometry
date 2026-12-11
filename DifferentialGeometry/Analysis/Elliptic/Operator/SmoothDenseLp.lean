@@ -1,122 +1,49 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Geometry.Manifold.BumpFunction
+module
 
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+
+@[expose] public section
+
+section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter BoundedContinuousFunction
-open scoped Manifold Topology ContDiff ENNReal BigOperators
-  RealInnerProductSpace InnerProductSpace BoundedContinuousFunction
+open Bundle Manifold MeasureTheory Set Filter
+open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [Module.Finite ℝ E]
+namespace Operator
+
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
-
-variable [I.Boundaryless] [T2Space M] [CompactSpace M]
-
-def SmoothScalar.toContinuousMap {g : SmoothRiemannianMetric I M}
-    (f : SmoothScalar g) : C(M, ℝ) :=
-  ⟨f.toFun, f.smooth.continuous⟩
-
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-@[simp] lemma SmoothScalar.toContinuousMap_apply {g : SmoothRiemannianMetric I M}
-    (f : SmoothScalar g) (x : M) :
-    f.toContinuousMap x = f.toFun x := rfl
-
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-@[simp] lemma SmoothScalar.toContinuousMap_zero {g : SmoothRiemannianMetric I M} :
-    (0 : SmoothScalar g).toContinuousMap = (0 : C(M, ℝ)) := by
-  ext x
-  rfl
-
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-@[simp] lemma SmoothScalar.toContinuousMap_add {g : SmoothRiemannianMetric I M}
-    (f h : SmoothScalar g) :
-    (f + h).toContinuousMap = f.toContinuousMap + h.toContinuousMap := by
-  ext x
-  rfl
-
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-@[simp] lemma SmoothScalar.toContinuousMap_smul {g : SmoothRiemannianMetric I M}
-    (c : ℝ) (f : SmoothScalar g) :
-    (c • f).toContinuousMap = c • f.toContinuousMap := by
-  ext x
-  rfl
-
-def SmoothScalar.one (g : SmoothRiemannianMetric I M) : SmoothScalar g where
-  toFun := fun _ => (1 : ℝ)
-  smooth := contMDiff_const
-
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-@[simp] lemma SmoothScalar.one_toFun (g : SmoothRiemannianMetric I M) :
-    (SmoothScalar.one g).toFun = fun _ : M => (1 : ℝ) := rfl
-
-def SmoothScalar.mul {g : SmoothRiemannianMetric I M} (f h : SmoothScalar g) :
-    SmoothScalar g where
-  toFun := fun x => f.toFun x * h.toFun x
-  smooth := f.smooth.mul h.smooth
-
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-@[simp] lemma SmoothScalar.mul_toFun {g : SmoothRiemannianMetric I M}
-    (f h : SmoothScalar g) :
-    (SmoothScalar.mul f h).toFun = fun x => f.toFun x * h.toFun x := rfl
-
-def SmoothScalar.imageInContinuousMap (g : SmoothRiemannianMetric I M) :
-    Set C(M, ℝ) :=
-  { φ : C(M, ℝ) | ∃ f : SmoothScalar g, f.toContinuousMap = φ }
-
-def smoothScalarSubalgebra (g : SmoothRiemannianMetric I M) :
-    Subalgebra ℝ C(M, ℝ) where
-  carrier := SmoothScalar.imageInContinuousMap g
-  mul_mem' := by
-    rintro φ ψ ⟨f, hf⟩ ⟨h, hh⟩
-    refine ⟨SmoothScalar.mul f h, ?_⟩
-    ext x
-    have h1 : φ x = f.toFun x := by rw [← hf]; rfl
-    have h2 : ψ x = h.toFun x := by rw [← hh]; rfl
-    change f.toFun x * h.toFun x = (φ * ψ) x
-    rw [ContinuousMap.mul_apply, h1, h2]
-  one_mem' := ⟨SmoothScalar.one g, by ext x; rfl⟩
+def contMDiffSubalgebra : Subalgebra ℝ C(M, ℝ) where
+  carrier := Set.range fun f : C^∞⟮I, M; ℝ⟯ => (⟨f, f.contMDiff.continuous⟩ : C(M, ℝ))
+  zero_mem' := ⟨ContMDiffMap.const 0, by ext x; rfl⟩
   add_mem' := by
-    rintro φ ψ ⟨f, hf⟩ ⟨h, hh⟩
-    refine ⟨f + h, ?_⟩
+    rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩
+    refine ⟨⟨fun x => f x + g x, f.contMDiff.add g.contMDiff⟩, ?_⟩
     ext x
-    have h1 : φ x = f.toFun x := by rw [← hf]; rfl
-    have h2 : ψ x = h.toFun x := by rw [← hh]; rfl
-    change f.toFun x + h.toFun x = (φ + ψ) x
-    rw [ContinuousMap.add_apply, h1, h2]
-  zero_mem' := ⟨(0 : SmoothScalar g), by ext x; rfl⟩
-  algebraMap_mem' c := by
-    refine ⟨c • SmoothScalar.one g, ?_⟩
-    apply ContinuousMap.ext
-    intro x
-    change c * (1 : ℝ) = (algebraMap ℝ C(M, ℝ) c) x
-    rw [mul_one, Algebra.algebraMap_eq_smul_one]
-    change c = (c • (1 : C(M, ℝ))) x
-    rw [ContinuousMap.smul_apply, ContinuousMap.one_apply, smul_eq_mul, mul_one]
+    rfl
+  mul_mem' := by
+    rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩
+    refine ⟨⟨fun x => f x * g x, f.contMDiff.mul g.contMDiff⟩, ?_⟩
+    ext x
+    rfl
+  algebraMap_mem' := by
+    intro c
+    refine ⟨ContMDiffMap.const c, ?_⟩
+    ext x
+    rfl
 
-omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-@[simp] lemma mem_smoothScalarSubalgebra_iff {g : SmoothRiemannianMetric I M}
-    {φ : C(M, ℝ)} :
-    φ ∈ smoothScalarSubalgebra (I := I) (M := M) g ↔
-      ∃ f : SmoothScalar g, f.toContinuousMap = φ := Iff.rfl
-
-omit [I.Boundaryless] [CompactSpace M] in
-private lemma exists_smooth_separating
+private lemma exists_smooth_separating [T2Space M]
     (x y : M) (hxy : x ≠ y) :
     ∃ f : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ f x = 1 ∧ f y = 0 := by
   classical
@@ -136,21 +63,172 @@ private lemma exists_smooth_separating
     have hy_in_compl : y ∈ ({y}ᶜ : Set M) := hφ_tsupp hy_support
     exact hy_in_compl rfl
 
+theorem contMDiffSubalgebra_separatesPoints [T2Space M] :
+    (contMDiffSubalgebra (I := I) (M := M)).SeparatesPoints := by
+  intro x y hxy
+  obtain ⟨f, hf, hfx, hfy⟩ := exists_smooth_separating (I := I) (M := M) x y hxy
+  let F : C^∞⟮I, M; ℝ⟯ := ⟨f, hf⟩
+  refine ⟨f, ?_, ?_⟩
+  · exact ⟨⟨F, F.contMDiff.continuous⟩, ⟨F, rfl⟩, rfl⟩
+  · rw [hfx, hfy]
+    exact one_ne_zero
+
+variable [MeasurableSpace M] [BorelSpace M]
+
+theorem denseRange_contMDiff_toLp [T2Space M] [CompactSpace M]
+    (μ : Measure M) [IsFiniteMeasure μ] [μ.WeaklyRegular] :
+    DenseRange (fun f : C^∞⟮I, M; ℝ⟯ =>
+      ContinuousMap.toLp 2 μ ℝ (⟨f, f.contMDiff.continuous⟩ : C(M, ℝ))) := by
+  have htop : (contMDiffSubalgebra (I := I) (M := M)).topologicalClosure = ⊤ :=
+    ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints
+      (contMDiffSubalgebra (I := I) (M := M))
+      (contMDiffSubalgebra_separatesPoints (I := I) (M := M))
+  have hdense : Dense ((contMDiffSubalgebra (I := I) (M := M) : Set C(M, ℝ))) := by
+    rw [dense_iff_closure_eq, ← Subalgebra.topologicalClosure_coe, htop]
+    rfl
+  have hcont : DenseRange (fun f : C^∞⟮I, M; ℝ⟯ =>
+      (⟨f, f.contMDiff.continuous⟩ : C(M, ℝ))) := by
+    change Dense (Set.range (fun f : C^∞⟮I, M; ℝ⟯ =>
+      (⟨f, f.contMDiff.continuous⟩ : C(M, ℝ))))
+    exact hdense
+  have htoLp : DenseRange (ContinuousMap.toLp 2 μ ℝ : C(M, ℝ) → Lp ℝ 2 μ) :=
+    ContinuousMap.toLp_denseRange (p := 2) (𝕜 := ℝ) (E := ℝ) (μ := μ) (by norm_num)
+  simpa only [Function.comp_def] using
+    htoLp.comp hcont (ContinuousMap.toLp 2 μ ℝ).continuous
+
+
+end Operator
+
+end DifferentialGeometry.Analysis.Elliptic
+
+end
+
+end
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set Filter BoundedContinuousFunction
+open scoped Manifold Topology ContDiff ENNReal BigOperators
+  RealInnerProductSpace InnerProductSpace BoundedContinuousFunction
+
+namespace DifferentialGeometry.Analysis.Elliptic
+
+namespace Operator
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Module.Finite ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+variable [I.Boundaryless] [T2Space M] [CompactSpace M]
+
+protected def _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.toContinuousMap {g : SmoothRiemannianMetric I M}
+    (f : Regularity.SmoothScalar g) : C(M, ℝ) :=
+  ⟨f.toFun, f.smooth.continuous⟩
+
+omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.toContinuousMap_apply {g : SmoothRiemannianMetric I M}
+    (f : Regularity.SmoothScalar g) (x : M) :
+    f.toContinuousMap x = f.toFun x := rfl
+
+omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.toContinuousMap_zero {g : SmoothRiemannianMetric I M} :
+    (0 : Regularity.SmoothScalar g).toContinuousMap = (0 : C(M, ℝ)) := by
+  ext x
+  rfl
+
+omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.toContinuousMap_add {g : SmoothRiemannianMetric I M}
+    (f h : Regularity.SmoothScalar g) :
+    (f + h).toContinuousMap = f.toContinuousMap + h.toContinuousMap := by
+  ext x
+  rfl
+
+omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.toContinuousMap_smul {g : SmoothRiemannianMetric I M}
+    (c : ℝ) (f : Regularity.SmoothScalar g) :
+    (c • f).toContinuousMap = c • f.toContinuousMap := by
+  ext x
+  rfl
+
+def _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.one (g : SmoothRiemannianMetric I M) : Regularity.SmoothScalar g where
+  toFun := fun _ => (1 : ℝ)
+  smooth := contMDiff_const
+
+omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.one_toFun (g : SmoothRiemannianMetric I M) :
+    (Regularity.SmoothScalar.one g).toFun = fun _ : M => (1 : ℝ) := rfl
+
+def _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.mul {g : SmoothRiemannianMetric I M} (f h : Regularity.SmoothScalar g) :
+    Regularity.SmoothScalar g where
+  toFun := fun x => f.toFun x * h.toFun x
+  smooth := f.smooth.mul h.smooth
+
+omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+@[simp] lemma _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.mul_toFun {g : SmoothRiemannianMetric I M}
+    (f h : Regularity.SmoothScalar g) :
+    (Regularity.SmoothScalar.mul f h).toFun = fun x => f.toFun x * h.toFun x := rfl
+
+def _root_.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.imageInContinuousMap (g : SmoothRiemannianMetric I M) :
+    Set C(M, ℝ) :=
+  { φ : C(M, ℝ) | ∃ f : Regularity.SmoothScalar g, f.toContinuousMap = φ }
+
+def smoothScalarSubalgebra (g : SmoothRiemannianMetric I M) :
+    Subalgebra ℝ C(M, ℝ) where
+  carrier := Regularity.SmoothScalar.imageInContinuousMap g
+  mul_mem' := by
+    rintro φ ψ ⟨f, hf⟩ ⟨h, hh⟩
+    refine ⟨Regularity.SmoothScalar.mul f h, ?_⟩
+    ext x
+    have h1 : φ x = f.toFun x := by rw [← hf]; rfl
+    have h2 : ψ x = h.toFun x := by rw [← hh]; rfl
+    change f.toFun x * h.toFun x = (φ * ψ) x
+    rw [ContinuousMap.mul_apply, h1, h2]
+  one_mem' := ⟨Regularity.SmoothScalar.one g, by ext x; rfl⟩
+  add_mem' := by
+    rintro φ ψ ⟨f, hf⟩ ⟨h, hh⟩
+    refine ⟨f + h, ?_⟩
+    ext x
+    have h1 : φ x = f.toFun x := by rw [← hf]; rfl
+    have h2 : ψ x = h.toFun x := by rw [← hh]; rfl
+    change f.toFun x + h.toFun x = (φ + ψ) x
+    rw [ContinuousMap.add_apply, h1, h2]
+  zero_mem' := ⟨(0 : Regularity.SmoothScalar g), by ext x; rfl⟩
+  algebraMap_mem' c := by
+    refine ⟨c • Regularity.SmoothScalar.one g, ?_⟩
+    apply ContinuousMap.ext
+    intro x
+    change c * (1 : ℝ) = (algebraMap ℝ C(M, ℝ) c) x
+    rw [mul_one, Algebra.algebraMap_eq_smul_one]
+    change c = (c • (1 : C(M, ℝ))) x
+    rw [ContinuousMap.smul_apply, ContinuousMap.one_apply, smul_eq_mul, mul_one]
+
+omit [Module.Finite ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+@[simp] lemma mem_smoothScalarSubalgebra_iff {g : SmoothRiemannianMetric I M}
+    {φ : C(M, ℝ)} :
+    φ ∈ smoothScalarSubalgebra (I := I) (M := M) g ↔
+      ∃ f : Regularity.SmoothScalar g, f.toContinuousMap = φ := Iff.rfl
+
 omit [I.Boundaryless] [CompactSpace M] in
 theorem smoothScalarSubalgebra_separatesPoints (g : SmoothRiemannianMetric I M) :
     (smoothScalarSubalgebra (I := I) (M := M) g).SeparatesPoints := by
-  intro x y hxy
-  obtain ⟨f, hf, hfx, hfy⟩ := exists_smooth_separating (I := I) (M := M) x y hxy
-  refine ⟨f, ?_, ?_⟩
-  · refine ⟨(⟨f, hf⟩ : SmoothScalar g).toContinuousMap, ?_, rfl⟩
-    exact ⟨⟨f, hf⟩, rfl⟩
-  · rw [hfx, hfy]
-    exact one_ne_zero
+  refine Subalgebra.separatesPoints_monotone ?_
+    (DifferentialGeometry.Analysis.Elliptic.Operator.contMDiffSubalgebra_separatesPoints
+      (I := I) (M := M))
+  rintro φ ⟨f, rfl⟩
+  exact ⟨⟨f, f.contMDiff⟩, rfl⟩
 
 omit [I.Boundaryless] in
 theorem exists_smoothScalar_sup_close (g : SmoothRiemannianMetric I M)
     (φ : C(M, ℝ)) {ε : ℝ} (hε : 0 < ε) :
-    ∃ f : SmoothScalar g, ‖f.toContinuousMap - φ‖ < ε := by
+    ∃ f : Regularity.SmoothScalar g, ‖f.toContinuousMap - φ‖ < ε := by
   obtain ⟨g', hg'_lt⟩ :=
     ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints
       (smoothScalarSubalgebra (I := I) (M := M) g)
@@ -160,154 +238,59 @@ theorem exists_smoothScalar_sup_close (g : SmoothRiemannianMetric I M)
   rw [hf]
   exact hg'_lt
 
-omit [I.Boundaryless] [CompactSpace M] in
-private lemma eLpNorm_two_le_of_norm_le [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) (φ : M → ℝ) (hφ : Continuous φ) (K : ℝ)
-    (hK : ∀ x, ‖φ x‖ ≤ K) :
-    eLpNorm φ 2 (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      (riemannianVolumeMeasure (I := I) (M := M) g
-          (Set.univ : Set M)) ^ (2 : ℝ≥0∞).toReal⁻¹ *
-        ENNReal.ofReal K := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  exact MeasureTheory.eLpNorm_le_of_ae_bound (μ := riemannianVolumeMeasure (I := I) (M := M) g)
-    (f := φ) (C := K) hφ.aestronglyMeasurable (Filter.Eventually.of_forall hK)
-
-omit [I.Boundaryless] in
-private lemma eLpNorm_smooth_sub_bc_le
-    (g : SmoothRiemannianMetric I M)
-    (f : SmoothScalar g) (ψ : M →ᵇ ℝ) (δ : ℝ)
-    (h_pt : ∀ x : M, ‖f.toFun x - ψ x‖ ≤ δ) :
-    eLpNorm (fun x : M => f.toFun x - ψ x) 2
-        (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      (riemannianVolumeMeasure (I := I) (M := M) g) Set.univ ^
-          ((2 : ℝ≥0∞).toReal⁻¹) * ENNReal.ofReal δ := by
-  classical
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  have h_diff_cont : Continuous (fun x : M => f.toFun x - ψ x) :=
-    f.smooth.continuous.sub ψ.continuous
-  exact eLpNorm_two_le_of_norm_le (I := I) (M := M) g _ h_diff_cont δ h_pt
-
-omit [T2Space M] [CompactSpace M] in
-private lemma edist_toLp_eq_eLpNorm
-    {μ : Measure M} (a b : M → ℝ) (ha : MemLp a 2 μ) (hb : MemLp b 2 μ) :
-    edist (ha.toLp a) (hb.toLp b) = eLpNorm (fun x : M => a x - b x) 2 μ := by
-  rw [Lp.edist_toLp_toLp]
-  rfl
-
-omit [I.Boundaryless] in
-private lemma exists_smoothToLp_close_to_memLp
-    (g : SmoothRiemannianMetric I M)
-    [hμ_fin : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g)]
-    [hμ_wreg : (riemannianVolumeMeasure (I := I) (M := M) g).WeaklyRegular]
-    (h : M → ℝ) (h_mem : MemLp h 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ f : SmoothScalar g,
-      edist (f.memLp_two.toLp f.toFun) (h_mem.toLp h) ≤ ε := by
-  classical
-  set μvol := riemannianVolumeMeasure (I := I) (M := M) g with hμvol_def
-  have h2 : (ε / 2 : ℝ≥0∞) ≠ 0 := by
-    rw [Ne, ENNReal.div_eq_zero_iff, not_or]
-    exact ⟨hε, ENNReal.ofNat_ne_top⟩
-  obtain ⟨ψ_bc, hψ_eLpNorm_le, _hψ_mem⟩ :=
-    h_mem.exists_boundedContinuous_eLpNorm_sub_le (E := ℝ) (μ := μvol) (p := 2)
-      ENNReal.ofNat_ne_top h2
-  have h_finite : μvol Set.univ < ⊤ := IsFiniteMeasure.measure_univ_lt_top
-  set Cμ_enn : ℝ≥0∞ := μvol Set.univ ^ ((2 : ℝ≥0∞).toReal⁻¹) with hCμ_enn_def
-  have hCμ_enn_ne_top : Cμ_enn ≠ ⊤ :=
-    ENNReal.rpow_ne_top_of_nonneg (by norm_num : (0 : ℝ) ≤ ((2 : ℝ≥0∞).toReal⁻¹))
-      h_finite.ne
-  obtain ⟨δ_real, hδ_pos, hδ_bound⟩ :
-      ∃ δ_real : ℝ, 0 < δ_real ∧ Cμ_enn * ENNReal.ofReal δ_real ≤ ε / 2 := by
-    by_cases h_top : ε / 2 = ⊤
-    · refine ⟨1, by norm_num, ?_⟩
-      rw [h_top]; exact le_top
-    · set Cμ : ℝ := Cμ_enn.toReal with hCμ_def
-      have hCμ_nn : 0 ≤ Cμ := ENNReal.toReal_nonneg
-      set δ_real : ℝ := (ε / 2).toReal / (Cμ + 1) with hδ_def
-      have hε2_pos : 0 < (ε / 2).toReal := by
-        rw [ENNReal.toReal_pos_iff]
-        exact ⟨pos_iff_ne_zero.mpr h2, lt_top_iff_ne_top.mpr h_top⟩
-      have hCμ1_pos : 0 < Cμ + 1 := by linarith
-      have hδ_pos : 0 < δ_real := by positivity
-      refine ⟨δ_real, hδ_pos, ?_⟩
-      have hCμ_enn_eq : Cμ_enn = ENNReal.ofReal Cμ := by
-        rw [hCμ_def, ENNReal.ofReal_toReal hCμ_enn_ne_top]
-      rw [hCμ_enn_eq, ← ENNReal.ofReal_mul hCμ_nn]
-      have hreal_le : Cμ * δ_real ≤ (ε / 2).toReal := by
-        rw [hδ_def]
-        rw [mul_comm Cμ ((ε / 2).toReal / (Cμ + 1))]
-        rw [div_mul_eq_mul_div]
-        rw [div_le_iff₀ hCμ1_pos]
-        nlinarith
-      calc ENNReal.ofReal (Cμ * δ_real)
-          ≤ ENNReal.ofReal (ε / 2).toReal := ENNReal.ofReal_le_ofReal hreal_le
-        _ = ε / 2 := ENNReal.ofReal_toReal h_top
-  set ψ_cont : C(M, ℝ) := ψ_bc.toContinuousMap with hψ_cont_def
-  obtain ⟨f_smooth, hf_close⟩ := exists_smoothScalar_sup_close (I := I) (M := M) g ψ_cont hδ_pos
-  have h_pointwise_bound : ∀ x : M, ‖f_smooth.toFun x - ψ_bc x‖ ≤ δ_real := by
-    intro x
-    have heq : f_smooth.toFun x - ψ_bc x =
-        (f_smooth.toContinuousMap - ψ_cont) x := rfl
-    rw [heq]
-    exact (norm_coe_le_norm _ x).trans hf_close.le
-  have h_eLpNorm_diff :
-      eLpNorm (fun x : M => f_smooth.toFun x - ψ_bc x) 2 μvol ≤
-        Cμ_enn * ENNReal.ofReal δ_real :=
-    eLpNorm_smooth_sub_bc_le (I := I) (M := M) g f_smooth ψ_bc δ_real h_pointwise_bound
-  refine ⟨f_smooth, ?_⟩
-  have hψ_mem : MemLp (ψ_bc : M → ℝ) 2 μvol := _hψ_mem
-  have h1 :
-      edist (f_smooth.memLp_two.toLp f_smooth.toFun)
-          (hψ_mem.toLp (ψ_bc : M → ℝ)) ≤ ε / 2 := by
-    rw [edist_toLp_eq_eLpNorm]
-    exact le_trans h_eLpNorm_diff hδ_bound
-  have h2_bound :
-      edist (hψ_mem.toLp (ψ_bc : M → ℝ)) (h_mem.toLp h) ≤ ε / 2 := by
-    rw [edist_toLp_eq_eLpNorm]
-    rw [show (fun x : M => (ψ_bc : M → ℝ) x - h x) = -(fun x : M => h x - ψ_bc x) from
-        funext fun x => by rw [Pi.neg_apply]; ring]
-    rw [eLpNorm_neg]
-    exact hψ_eLpNorm_le
-  calc edist (f_smooth.memLp_two.toLp f_smooth.toFun) (h_mem.toLp h)
-      ≤ edist (f_smooth.memLp_two.toLp f_smooth.toFun)
-            (hψ_mem.toLp (ψ_bc : M → ℝ)) +
-          edist (hψ_mem.toLp (ψ_bc : M → ℝ)) (h_mem.toLp h) :=
-        edist_triangle _ _ _
-    _ ≤ ε / 2 + ε / 2 := add_le_add h1 h2_bound
-    _ = ε := ENNReal.add_halves _
+private lemma smoothToLp_eq_contMDiffToLp (g : SmoothRiemannianMetric I M)
+    [IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g)]
+    (f : Regularity.SmoothScalar g) :
+    Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g f =
+      ContinuousMap.toLp 2 (riemannianVolumeMeasure (I := I) (M := M) g) ℝ
+        (⟨f.toContMDiffMap, f.toContMDiffMap.contMDiff.continuous⟩ : C(M, ℝ)) := by
+  apply Lp.ext
+  have h1 : (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g f : M → ℝ) =ᵐ[
+      riemannianVolumeMeasure (I := I) (M := M) g] f.toFun := by
+    simpa only [Regularity.LaplacianDomain.smoothToLp_apply] using
+      MemLp.coeFn_toLp (μ := riemannianVolumeMeasure (I := I) (M := M) g) f.memLp_two
+  have h2 : (ContinuousMap.toLp 2 (riemannianVolumeMeasure (I := I) (M := M) g) ℝ
+        (⟨f.toContMDiffMap, f.toContMDiffMap.contMDiff.continuous⟩ : C(M, ℝ)) : M → ℝ) =ᵐ[
+      riemannianVolumeMeasure (I := I) (M := M) g] f.toFun := by
+    simpa only [Regularity.SmoothScalar.coe_toContMDiffMap, ContinuousMap.coe_mk] using
+      ContinuousMap.coeFn_toLp
+        (μ := riemannianVolumeMeasure (I := I) (M := M) g)
+        (𝕜 := ℝ) (p := 2) (E := ℝ)
+        (⟨f.toContMDiffMap, f.toContMDiffMap.contMDiff.continuous⟩ : C(M, ℝ))
+  exact h1.trans h2.symm
 
 theorem denseRange_smoothToLp (g : SmoothRiemannianMetric I M) :
-    DenseRange (smoothToLp (I := I) (M := M) g) := by
+    DenseRange (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g) := by
   classical
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   have : (riemannianVolumeMeasure (I := I) (M := M) g).WeaklyRegular :=
     (riemannianVolumeMeasure_regular (I := I) (M := M) g).weaklyRegular
-  intro v
-  refine (mem_closure_iff_nhds_basis Metric.nhds_basis_closedEBall).2 fun ε hε ↦ ?_
-  obtain ⟨f, hf⟩ := exists_smoothToLp_close_to_memLp (I := I) (M := M) g
-    (v : M → ℝ) (Lp.memLp v) (ne_of_gt hε)
-  refine ⟨smoothToLp (I := I) (M := M) g f, mem_range_self _, ?_⟩
-  rw [Metric.mem_closedEBall]
-  have h_smooth_eq : (smoothToLp (I := I) (M := M) g f : Lp ℝ 2 _) =
-      f.memLp_two.toLp f.toFun := rfl
-  rw [h_smooth_eq]
-  have h_v_eq : v = (Lp.memLp v).toLp (v : M → ℝ) := (Lp.toLp_coeFn v _).symm
-  conv_lhs => rw [show v = (Lp.memLp v).toLp (v : M → ℝ) from h_v_eq]
-  exact hf
+  have hgen := DifferentialGeometry.Analysis.Elliptic.Operator.denseRange_contMDiff_toLp
+    (I := I) (M := M) (riemannianVolumeMeasure (I := I) (M := M) g)
+  have hrange : Set.range (Regularity.LaplacianDomain.smoothToLp (I := I) (M := M) g) =
+      Set.range (fun f : C^∞⟮I, M; ℝ⟯ =>
+        ContinuousMap.toLp 2 (riemannianVolumeMeasure (I := I) (M := M) g) ℝ
+          (⟨f, f.contMDiff.continuous⟩ : C(M, ℝ))) := by
+    ext v
+    constructor
+    · rintro ⟨f, rfl⟩
+      exact ⟨f.toContMDiffMap, smoothToLp_eq_contMDiffToLp (I := I) (M := M) g f⟩
+    · rintro ⟨f, rfl⟩
+      exact ⟨⟨f, f.contMDiff⟩,
+        (smoothToLp_eq_contMDiffToLp (I := I) (M := M) g ⟨f, f.contMDiff⟩).symm⟩
+  simpa only [DenseRange, hrange] using hgen
 
-theorem denseRange_H1ComplToLp (g : SmoothRiemannianMetric I M) :
-    DenseRange (H1ComplToLp (I := I) (M := M) g) := by
+theorem denseRange (g : SmoothRiemannianMetric I M) :
+    DenseRange (Regularity.LaplacianDomain.H1ComplToLp (I := I) (M := M) g) := by
   refine Dense.mono ?_ (denseRange_smoothToLp (I := I) (M := M) g)
   rintro y ⟨u, hu⟩
-  refine ⟨smoothToH1Compl (I := I) (M := M) g u, ?_⟩
-  rw [H1ComplToLp_smoothToH1Compl]
+  refine ⟨Regularity.smoothToH1Compl (I := I) (M := M) g u, ?_⟩
+  rw [Regularity.LaplacianDomain.H1ComplToLp_smoothToH1Compl]
   exact hu
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+end Operator
+
+end DifferentialGeometry.Analysis.Elliptic
 
 end

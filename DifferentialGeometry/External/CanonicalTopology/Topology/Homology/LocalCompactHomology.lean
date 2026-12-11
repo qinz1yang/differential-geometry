@@ -1,7 +1,13 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalBallHomology
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalBallHomology
+
+@[expose] public section
 
 noncomputable section
 
@@ -47,13 +53,13 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem chart_inverse_image_subset_source (e : OpenPartialHomeomorph X Y)
+theorem chart_inverse_image_subset_source (e : OpenPartialHomeomorph X Y)
     (L : Set Y) (hL : L ⊆ e.target) : e.symm '' L ⊆ e.source := by
   rintro x ⟨y, hy, rfl⟩
   exact e.map_target (hL hy)
 
 omit [TopologicalSpace X] in
-private theorem complement_union_eq_univ_of_subset {K U : Set X} (h : K ⊆ U) :
+theorem complement_union_eq_univ_of_subset {K U : Set X} (h : K ⊆ U) :
     Kᶜ ∪ U = univ := by
   ext x
   simp only [mem_union, mem_compl_iff, mem_univ, iff_true]
@@ -61,7 +67,7 @@ private theorem complement_union_eq_univ_of_subset {K U : Set X} (h : K ⊆ U) :
   · exact Or.inr (h hx)
   · exact Or.inl hx
 
-private theorem chart_pair_complement_mapsTo (e : OpenPartialHomeomorph X Y) (L : Set Y) :
+theorem chart_pair_complement_mapsTo (e : OpenPartialHomeomorph X Y) (L : Set Y) :
     MapsTo e.toHomeomorphSourceTarget
       (subspaceIntersection (e.symm '' L)ᶜ e.source)
       (subspaceIntersection Lᶜ e.target) := by
@@ -71,7 +77,7 @@ private theorem chart_pair_complement_mapsTo (e : OpenPartialHomeomorph X Y) (L 
   intro he
   exact hx ⟨e x.val, he, e.left_inv x.property⟩
 
-private theorem chart_pair_complement_symm_mapsTo (e : OpenPartialHomeomorph X Y)
+theorem chart_pair_complement_symm_mapsTo (e : OpenPartialHomeomorph X Y)
     (L : Set Y) (hL : L ⊆ e.target) :
     MapsTo e.toHomeomorphSourceTarget.symm
       (subspaceIntersection Lᶜ e.target)
@@ -150,7 +156,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private theorem chart_inverse_image_mem (e : OpenPartialHomeomorph X Y)
+theorem chart_inverse_image_mem (e : OpenPartialHomeomorph X Y)
     (L : Set Y) (hLt : L ⊆ e.target) {x : X} (hx : x ∈ e.symm '' L) : e x ∈ L := by
   obtain ⟨y, hy, rfl⟩ := hx
   simpa only [e.right_inv (hLt hy)] using hy
@@ -257,7 +263,7 @@ private theorem exists_chart_closedBall_class_with_normalized_local_maps
     (ζ : integralLocalHomology n p) :
     ∃ a : integralRelativeHomology n (e.symm '' closedBall (e p) r)ᶜ,
       ∀ (x : X) (hx : x ∈ e.symm '' closedBall (e p) r),
-        integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (e p - e x)))
+        integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (e p - e x)))
           (chart_point_normalization_mapsTo (e p) (e x))
           ((integralLocalHomologyOpenPartialHomeomorphIso n e x
             (chart_inverse_image_subset_source e (closedBall (e p) r) hball hx)).hom.hom
@@ -280,7 +286,7 @@ private theorem exists_chart_closedBall_class_with_normalized_local_maps
     intro z hz heq
     change z = e x at heq
     exact hz (heq.symm ▸ hxball)
-  let T := integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (e p - e x)))
+  let T := integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (e p - e x)))
     (chart_point_normalization_mapsTo (e p) (e x))
   have hsquare := LinearMap.congr_fun
     (integralRelativeHomologyOpenPartialHomeomorphIso_local_restriction n e (closedBall (e p) r)
@@ -314,7 +320,7 @@ private theorem existsUnique_chart_closedBall_class_with_normalized_local_maps
     (ζ : integralLocalHomology n p) :
     ∃! a : integralRelativeHomology n (e.symm '' closedBall (e p) r)ᶜ,
       ∀ (x : X) (hx : x ∈ e.symm '' closedBall (e p) r),
-        integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (e p - e x)))
+        integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (e p - e x)))
           (chart_point_normalization_mapsTo (e p) (e x))
           ((integralLocalHomologyOpenPartialHomeomorphIso n e x
             (chart_inverse_image_subset_source e (closedBall (e p) r) hball hx)).hom.hom
@@ -327,7 +333,7 @@ private theorem existsUnique_chart_closedBall_class_with_normalized_local_maps
   intro b hb
   have hpK : p ∈ e.symm '' closedBall (e p) r :=
     ⟨e p, mem_closedBall_self hr, e.left_inv hp⟩
-  have hmapcenter : (toContinuousMap (Homeomorph.addRight (e p - e p)) : C(E, E)) =
+  have hmapcenter : (ContinuousMap.ofClass (Homeomorph.addRight (e p - e p)) : C(E, E)) =
       ContinuousMap.id E := by
     ext x
     simp
@@ -374,18 +380,18 @@ private def integralLocalHomologyTranslationZeroIso (n : ℕ) (c : E) :
 
 private theorem integralRelativeHomologyMap_translation_zero_comp
     (n : ℕ) (c y : E) :
-    (integralRelativeHomologyMap n (toContinuousMap (Homeomorph.subRight c))
+    (integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.subRight c))
         (show MapsTo (Homeomorph.subRight c) ({c}ᶜ : Set E) ({0}ᶜ : Set E)
           from fun _ hz => sub_ne_zero.mpr hz)).comp
-      (integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y)))
+      (integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.addRight (c - y)))
         (chart_point_normalization_mapsTo c y)) =
-    integralRelativeHomologyMap n (toContinuousMap (Homeomorph.subRight y))
+    integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.subRight y))
       (show MapsTo (Homeomorph.subRight y) ({y}ᶜ : Set E) ({0}ᶜ : Set E)
         from fun _ hz => sub_ne_zero.mpr hz) := by
   rw [← integralRelativeHomologyMap_comp]
-  have hmaps : (toContinuousMap (Homeomorph.subRight c)).comp
-      (toContinuousMap (Homeomorph.addRight (c - y))) =
-      toContinuousMap (Homeomorph.subRight y) := by
+  have hmaps : (ContinuousMap.ofClass (Homeomorph.subRight c)).comp
+      (ContinuousMap.ofClass (Homeomorph.addRight (c - y))) =
+      ContinuousMap.ofClass (Homeomorph.subRight y) := by
     ext z
     change z + (c - y) - c = z - y
     abel
@@ -400,7 +406,7 @@ private theorem existsUnique_chart_closedBall_class_with_zero_normalization
     (μ : integralLocalHomology n (0 : E)) :
     ∃! a : integralRelativeHomology n (e.symm '' closedBall (e p) r)ᶜ,
       ∀ (x : X) (hx : x ∈ e.symm '' closedBall (e p) r),
-        integralRelativeHomologyMap n (toContinuousMap (Homeomorph.subRight (e x)))
+        integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.subRight (e x)))
           (show MapsTo (Homeomorph.subRight (e x)) ({e x}ᶜ : Set E) ({0}ᶜ : Set E)
             from fun _ hz => sub_ne_zero.mpr hz)
           ((integralLocalHomologyOpenPartialHomeomorphIso n e x
@@ -464,7 +470,7 @@ theorem exists_compact_chart_neighborhood_class
     ∃ (K : Set X) (hK : K ⊆ e.source), IsCompact K ∧ p ∈ interior K ∧
       ∃! a : integralRelativeHomology n Kᶜ,
         ∀ (x : X) (hx : x ∈ K),
-          integralRelativeHomologyMap n (toContinuousMap (Homeomorph.subRight (e x)))
+          integralRelativeHomologyMap n (ContinuousMap.ofClass (Homeomorph.subRight (e x)))
             (show MapsTo (Homeomorph.subRight (e x)) ({e x}ᶜ : Set E) ({0}ᶜ : Set E)
               from fun _ hz => sub_ne_zero.mpr hz)
             ((integralLocalHomologyOpenPartialHomeomorphIso n e x (hK hx)).hom.hom

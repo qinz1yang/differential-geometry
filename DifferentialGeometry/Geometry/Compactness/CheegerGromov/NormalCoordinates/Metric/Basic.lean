@@ -1,11 +1,14 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -13,15 +16,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
-open Bundle
-open scoped Manifold ContDiff Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -33,26 +36,26 @@ variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-private local instance : NormedAddCommGroup (E →L[Real] Real) :=
+local instance Basic.instNormedAddCommGroupContinuousLinearMapReal : NormedAddCommGroup (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace Real (E →L[Real] Real) :=
+local instance Basic.instNormedSpaceRealContinuousLinearMap : NormedSpace Real (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
+local instance Basic.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry_1 : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
+local instance Basic.instNormedSpaceRealContinuousLinearMapId_differentialGeometry_1 : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance : NormedAddCommGroup (E →L[Real] E →L[Real] E →L[Real] Real) :=
+local instance Basic.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry_2 : NormedAddCommGroup (E →L[Real] E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance : NormedSpace Real (E →L[Real] E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
 noncomputable def normalTransition
-    (X : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : X.M) : E → E :=
+    (X : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : X.M) : E → E :=
   letI : TopologicalSpace X.M := X.topology
   letI : ChartedSpace H X.M := X.charted
   letI : IsManifold I ∞ X.M := X.smooth
@@ -62,7 +65,7 @@ noncomputable def normalTransition
       (expMapDiffeo (I := I) X.metric x z)
 
 noncomputable def normalCoordMetric
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     E -> (E →L[Real] E →L[Real] Real) :=
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
@@ -76,7 +79,7 @@ noncomputable def normalCoordMetric
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exp_map_diffeo_cont_mdiff_on_ball
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -90,7 +93,7 @@ theorem exp_map_diffeo_cont_mdiff_on_ball
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   obtain ⟨δ, hδ, hforward⟩ :=
-    expMap_contMDiffAt_infty_of_norm_lt (I := I) Y.metric x
+    Smoothness.AwayFromZero.expMap_contMDiffAt_infty_of_norm_lt (I := I) Y.metric x
   refine ⟨δ, hδ, ?_⟩
   have hexp : ContMDiffOn 𝓘(Real, E) I ∞
       (fun w : E => (expMap (I := I) Y.metric x (show TangentSpace I x from w) : Y.M))
@@ -103,7 +106,7 @@ theorem exp_map_diffeo_cont_mdiff_on_ball
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normal_coord_metric_apply
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) (z v w : E) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) (z v w : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -122,7 +125,7 @@ theorem normal_coord_metric_apply
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normal_coord_metric_zero
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (c : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (c : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -136,11 +139,11 @@ theorem normal_coord_metric_zero
   rw [normal_coord_metric_apply (I := I), expMapDiffeo_zero (I := I)]
   exact normalChartAt_metric_pullback_at_origin (I := I) Y.metric c v w
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem radial_enorm_normal
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (v : E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -197,7 +200,7 @@ theorem radial_enorm_normal
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem exp_map_diffeo_pushforward_section_cont_mdiff_on
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) {U : Set E}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) {U : Set E}
     (hU : IsOpen U)
     (hf : letI : TopologicalSpace Y.M := Y.topology
           letI : ChartedSpace H Y.M := Y.charted
@@ -240,7 +243,7 @@ private theorem exp_map_diffeo_pushforward_section_cont_mdiff_on
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normal_coord_metric_cont_diff_on_of_smooth
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) {S : Set E}
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) {S : Set E}
     (hU : IsOpen S)
     (hf : letI : TopologicalSpace Y.M := Y.topology
           letI : ChartedSpace H Y.M := Y.charted
@@ -256,50 +259,18 @@ theorem normal_coord_metric_cont_diff_on_of_smooth
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  have hscalar : ∀ v w : E, ContMDiffOn 𝓘(Real, E) 𝓘(Real, Real) ∞
-      (fun z => Y.metric.inner (expMapDiffeo (I := I) Y.metric x z)
-          (mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z v)
-          (mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z w))
-      S := by
-    intro v w
-    have hg : ContMDiffOn 𝓘(Real, E) (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
-        (fun z => TotalSpace.mk' (E →L[Real] E →L[Real] Real)
-          (E := fun b : Y.M => TangentSpace I b →L[Real] TangentSpace I b →L[Real] Real)
-          (expMapDiffeo (I := I) Y.metric x z)
-          (Y.metric.inner (expMapDiffeo (I := I) Y.metric x z)))
-        S :=
-      Y.metric.contMDiff.comp_contMDiffOn hf
-    have hv := exp_map_diffeo_pushforward_section_cont_mdiff_on (I := I) Y x hU hf v
-    have hw := exp_map_diffeo_pushforward_section_cont_mdiff_on (I := I) Y x hU hf w
-    have htotal : ContMDiffOn 𝓘(Real, E) (I.prod 𝓘(Real, Real)) ∞
-        (fun z => TotalSpace.mk' Real (E := Bundle.Trivial Y.M Real)
-          (expMapDiffeo (I := I) Y.metric x z)
-          (Y.metric.inner (expMapDiffeo (I := I) Y.metric x z)
-            (mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z v)
-            (mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z w)))
-        S :=
-      ContMDiffOn.clm_bundle_apply₂
-        (E₁ := fun b : Y.M => TangentSpace I b) (E₂ := fun b : Y.M => TangentSpace I b)
-        (E₃ := fun _ : Y.M => Real)
-        (b := fun z => expMapDiffeo (I := I) Y.metric x z)
-        (ψ := fun z => Y.metric.inner (expMapDiffeo (I := I) Y.metric x z))
-        (v := fun z => mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z v)
-        (w := fun z => mfderiv 𝓘(Real, E) I (fun u => expMapDiffeo (I := I) Y.metric x u) z w)
-        hg hv hw
-    intro z hz
-    have h_at := htotal z hz
-    rw [contMDiffWithinAt_totalSpace] at h_at
-    exact h_at.2
-  rw [contDiffOn_clm_apply]
-  intro v
-  rw [contDiffOn_clm_apply]
-  intro w
-  rw [← contMDiffOn_iff_contDiffOn]
-  exact (hscalar v w).congr (fun z _ => normal_coord_metric_apply (I := I) Y x z v w)
+  have hfun : normalCoordMetric (I := I) Y x =
+      DifferentialGeometry.Geometry.pullbackMetricCoefficients Y.metric
+        (fun w => expMapDiffeo (I := I) Y.metric x w) := by
+    funext z
+    ext v w
+    rw [normal_coord_metric_apply, DifferentialGeometry.Geometry.pullbackMetricCoefficients_apply]
+  rw [hfun]
+  exact DifferentialGeometry.Geometry.contDiffOn_pullback_metric_coefficients (I := I) Y.metric hU hf
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normal_coord_metric_cont_diff_on
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -317,7 +288,7 @@ theorem normal_coord_metric_cont_diff_on
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normal_coord_metric_cont_diff_on_ball
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     ∃ r : ℝ, 0 < r ∧
       ContDiffOn Real (⊤ : ℕ∞) (normalCoordMetric (I := I) Y x) (Metric.ball (0 : E) r) := by
   let : TopologicalSpace Y.M := Y.topology
@@ -336,7 +307,7 @@ theorem normal_coord_metric_cont_diff_on_ball
 
 omit [NeZero (Module.finrank Real E)] in
 theorem exp_map_diffeo_cont_mdiff_on_exp_ball
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -361,7 +332,7 @@ theorem exp_map_diffeo_cont_mdiff_on_exp_ball
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normal_coord_metric_cont_diff_on_exp_ball
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -377,7 +348,7 @@ theorem normal_coord_metric_cont_diff_on_exp_ball
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normal_coord_metric_cont_diff_on_of_subset_exp_ball
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)} (c : ∀ k : ℕ, (X.obj k).M) {U : Set E}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)} (c : ∀ k : ℕ, (X.obj k).M) {U : Set E}
     (hsub : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -389,5 +360,5 @@ theorem normal_coord_metric_cont_diff_on_of_subset_exp_ball
 
 end RawNormalCoordinates
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric

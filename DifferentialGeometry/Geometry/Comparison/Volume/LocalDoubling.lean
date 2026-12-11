@@ -1,26 +1,30 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovNonpositiveLocal
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 def doublingConstant (n : ℕ) (a : ℝ) : ℝ :=
-  modelVolume (-a / (n - 1 : ℕ)) n 1 /
-    modelVolume (-a / (n - 1 : ℕ)) n (1 / 2)
+  Volume.Model.modelVolume (-a / (n - 1 : ℕ)) n 1 /
+    Volume.Model.modelVolume (-a / (n - 1 : ℕ)) n (1 / 2)
 
 theorem modelVolume_doubling_scale (q r θ : ℝ) (n : ℕ)
     (hq : 0 ≤ q) (hr : 0 < r) (hn : 1 ≤ n) :
-    modelVolume (-((q / r) ^ 2)) n (θ * r) =
-      r ^ n * modelVolume (-(q ^ 2)) n θ := by
-  simpa only [mul_comm] using modelVolume_neg_sq_scale q r θ n hq hr hn
+    Volume.Model.modelVolume (-((q / r) ^ 2)) n (θ * r) =
+      r ^ n * Volume.Model.modelVolume (-(q ^ 2)) n θ := by
+  simpa only [mul_comm] using Volume.Model.modelVolume_neg_sq_scale q r θ n hq hr hn
 
 theorem modelVolume_doubling_scale_of_nonneg (a r θ : ℝ) (n : ℕ)
     (ha : 0 ≤ a) (hr : 0 < r) (hn : 2 ≤ n) :
-    modelVolume (-a / (((n - 1 : ℕ) : ℝ) * r ^ 2)) n (θ * r) =
-      r ^ n * modelVolume (-a / (n - 1 : ℕ)) n θ := by
+    Volume.Model.modelVolume (-a / (((n - 1 : ℕ) : ℝ) * r ^ 2)) n (θ * r) =
+      r ^ n * Volume.Model.modelVolume (-a / (n - 1 : ℕ)) n θ := by
   let q := Real.sqrt (a / (n - 1 : ℕ))
   have hn1 : 0 < ((n - 1 : ℕ) : ℝ) := by
     exact_mod_cast Nat.sub_pos_of_lt hn
@@ -39,8 +43,8 @@ theorem modelVolume_doubling_scale_of_nonneg (a r θ : ℝ) (n : ℕ)
 theorem doublingConstant_eq_scaled_modelRatio (n : ℕ) (a r : ℝ)
     (hn : 2 ≤ n) (ha : 0 ≤ a) (hr : 0 < r) :
     doublingConstant n a =
-      modelVolume (-a / (((n - 1 : ℕ) : ℝ) * r ^ 2)) n r /
-        modelVolume (-a / (((n - 1 : ℕ) : ℝ) * r ^ 2)) n (r / 2) := by
+      Volume.Model.modelVolume (-a / (((n - 1 : ℕ) : ℝ) * r ^ 2)) n r /
+        Volume.Model.modelVolume (-a / (((n - 1 : ℕ) : ℝ) * r ^ 2)) n (r / 2) := by
   have hscaleOne :=
     modelVolume_doubling_scale_of_nonneg a r 1 n ha hr hn
   have hscaleHalf :=
@@ -55,37 +59,84 @@ theorem doublingConstant_eq_scaled_modelRatio (n : ℕ) (a r : ℝ)
 
 theorem doublingConstant_den_pos (n : ℕ) (a : ℝ)
     (hn : 2 ≤ n) (ha : 0 ≤ a) :
-    0 < modelVolume (-a / (n - 1 : ℕ)) n (1 / 2) := by
+    0 < Volume.Model.modelVolume (-a / (n - 1 : ℕ)) n (1 / 2) := by
   have hK : -a / ((n - 1 : ℕ) : ℝ) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ha) (Nat.cast_nonneg _)
-  apply modelVolume_pos (le_trans (by omega) hn) (by norm_num)
+  apply Volume.Model.modelVolume_pos (le_trans (by omega) hn) (by norm_num)
   exact ⟨by norm_num, fun hKpos => (not_lt_of_ge hK hKpos).elim⟩
 
 theorem doublingConstant_pos (n : ℕ) (a : ℝ)
     (hn : 2 ≤ n) (ha : 0 ≤ a) : 0 < doublingConstant n a := by
   have hK : -a / ((n - 1 : ℕ) : ℝ) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ha) (Nat.cast_nonneg _)
-  have hnum : 0 < modelVolume (-a / (n - 1 : ℕ)) n 1 := by
-    apply modelVolume_pos (le_trans (by omega) hn) one_pos
+  have hnum : 0 < Volume.Model.modelVolume (-a / (n - 1 : ℕ)) n 1 := by
+    apply Volume.Model.modelVolume_pos (le_trans (by omega) hn) one_pos
     exact ⟨zero_le_one, fun hKpos => (not_lt_of_ge hK hKpos).elim⟩
   exact div_pos hnum (doublingConstant_den_pos n a hn ha)
 
 theorem doublingConstant_zero (n : ℕ) (hn : 1 ≤ n) :
     doublingConstant n 0 = (2 : ℝ) ^ n := by
-  have hω : euclideanUnitBallVolume n ≠ 0 :=
-    (euclideanUnitBallVolume_pos n).ne'
+  have hω : Volume.Model.euclideanUnitBallVolume n ≠ 0 :=
+    (Volume.Model.euclideanUnitBallVolume_pos n).ne'
   rw [doublingConstant]
   norm_num only [zero_div, neg_zero]
-  rw [modelVolume_zero n 1 hn, modelVolume_zero n (1 / 2) hn]
+  rw [Volume.Model.modelVolume_zero n 1 hn, Volume.Model.modelVolume_zero n (1 / 2) hn]
   field_simp
   rw [← mul_pow]
   norm_num
 
+def localDoublingFactor (n : ℕ) (a : ℝ) : ℝ :=
+  Bishop.hyperbolicRadialVolume (Real.sqrt (a / ((n - 1 : ℕ) : ℝ))) (n - 1) 1 /
+    Bishop.hyperbolicRadialVolume (Real.sqrt (a / ((n - 1 : ℕ) : ℝ))) (n - 1) (1 / 2)
+
+theorem one_le_localDoublingFactor (n : ℕ) (a : ℝ) :
+    1 ≤ localDoublingFactor n a := by
+  let q := Real.sqrt (a / ((n - 1 : ℕ) : ℝ))
+  have hq : 0 ≤ q := Real.sqrt_nonneg _
+  have hden : 0 < Bishop.hyperbolicRadialVolume q (n - 1) (1 / 2) :=
+    Bishop.hyperbolicRadialVolume_pos hq (by norm_num)
+  apply (one_le_div hden).2
+  change (∫ t in (0 : ℝ)..(1 / 2 : ℝ), HyperbolicModel.hyperbolicDensity q (n - 1) t) ≤
+    ∫ t in (0 : ℝ)..(1 : ℝ), HyperbolicModel.hyperbolicDensity q (n - 1) t
+  apply intervalIntegral.integral_mono_interval (by norm_num) (by norm_num) (by norm_num)
+  · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    exact (hyperbolicDensity_pos hq ht.1).le
+  · exact (hyperbolicDen_continuous q (n - 1)).intervalIntegrable _ _
+
+
+theorem doublingConstant_eq_localDoublingFactor (n : ℕ) (a : ℝ) (hn : 2 ≤ n) (ha : 0 ≤ a) :
+    doublingConstant n a = localDoublingFactor n a := by
+  have hn0 : (n : ℝ) ≠ 0 := (Nat.cast_pos.mpr (by omega : 0 < n)).ne'
+  have hdpos : 0 < n - 1 := Nat.sub_pos_of_lt hn
+  have hd : 0 < ((n - 1 : ℕ) : ℝ) := Nat.cast_pos.mpr hdpos
+  have hfrac : 0 ≤ a / ((n - 1 : ℕ) : ℝ) := div_nonneg ha hd.le
+  set q : ℝ := Real.sqrt (a / ((n - 1 : ℕ) : ℝ)) with hqdef
+  have hq : 0 ≤ q := Real.sqrt_nonneg _
+  have hq2 : q ^ 2 = a / ((n - 1 : ℕ) : ℝ) := by
+    rw [hqdef]
+    exact Real.sq_sqrt hfrac
+  have hK : -a / (n - 1 : ℕ) = -(q ^ 2) := by rw [hq2, neg_div]
+  have hnum : Volume.Model.modelVolume (-a / (n - 1 : ℕ)) n 1 =
+      (n : ℝ) * Volume.Model.euclideanUnitBallVolume n * Bishop.hyperbolicRadialVolume q (n - 1) 1 := by
+    rw [hK, Volume.Model.modelVolume_neg_sq q n 1 hq]
+  have hden : Volume.Model.modelVolume (-a / (n - 1 : ℕ)) n (1 / 2) =
+      (n : ℝ) * Volume.Model.euclideanUnitBallVolume n * Bishop.hyperbolicRadialVolume q (n - 1) (1 / 2) := by
+    rw [hK, Volume.Model.modelVolume_neg_sq q n (1 / 2) hq]
+  have hc : (n : ℝ) * Volume.Model.euclideanUnitBallVolume n ≠ 0 :=
+    mul_ne_zero hn0 (Volume.Model.euclideanUnitBallVolume_pos n).ne'
+  rw [doublingConstant, localDoublingFactor, ← hqdef, hnum, hden]
+  rw [mul_div_mul_left _ _ hc]
+
+
+theorem one_le_doublingConstant (n : ℕ) (a : ℝ) (hn : 2 ≤ n) (ha : 0 ≤ a) :
+    1 ≤ doublingConstant n a := by
+  rw [doublingConstant_eq_localDoublingFactor n a hn ha]
+  exact one_le_localDoublingFactor n a
+
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -96,8 +147,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space (TangentBundle I M)]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem localDoubling
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
@@ -106,7 +157,7 @@ theorem localDoubling
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (x : M) (hn : 2 ≤ Module.finrank ℝ E)
     {a r : ℝ} (ha : 0 ≤ a) (hr : 0 < r)
-    (hRic : ricciBoundedBelowOn (I := I) g
+    (hRic : BonnetMyers.ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I x y < ENNReal.ofReal r}
       (-a / r ^ 2)) :
     riemannianVolumeMeasure (I := I) (M := M) g
@@ -128,7 +179,7 @@ theorem localDoubling
     dsimp only [q]
     rw [div_pow, hq0sq]
     field_simp
-  have hRic' : ricciBoundedBelowOn (I := I) g
+  have hRic' : BonnetMyers.ricciBoundedBelowOn (I := I) g
       {y : M | riemannianEDist I x y < ENNReal.ofReal r}
       (-((d : ℝ) * q ^ 2)) := by
     simpa only [hcurv] using hRic
@@ -169,18 +220,18 @@ theorem localDoubling
       riemannianVolumeMeasure (I := I) (M := M) g
             {y : M | riemannianEDist I x y < ENNReal.ofReal r} *
           ((volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere univ *
-            ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) (r / 2))) =
+            ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (n - 1) (r / 2))) =
           (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere univ *
             (riemannianVolumeMeasure (I := I) (M := M) g
                 {y : M | riemannianEDist I x y < ENNReal.ofReal r} *
-              ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) (r / 2))) := by ac_rfl
+              ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (n - 1) (r / 2))) := by ac_rfl
       _ ≤ (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere univ *
-          (ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) r) *
+          (ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (n - 1) r) *
             riemannianVolumeMeasure (I := I) (M := M) g
               {y : M | riemannianEDist I x y < ENNReal.ofReal (r / 2)}) := by
         exact mul_le_mul_right (by simpa only [n, d] using hcross) _
       _ = ((volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere univ *
-          ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) r)) *
+          ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (n - 1) r)) *
             riemannianVolumeMeasure (I := I) (M := M) g
               {y : M | riemannianEDist I x y < ENNReal.ofReal (r / 2)} := by ac_rfl
   have hdiv := (ENNReal.le_div_iff_mul_le
@@ -193,4 +244,4 @@ theorem localDoubling
   rw [← ENNReal.ofReal_div_of_pos hVsPos, ← hD] at hdiv
   simpa only [n] using hdiv
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

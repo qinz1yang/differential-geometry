@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
+module
 
+public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 
-noncomputable section
+@[expose] public section
+
+section
 
 open Set Function Filter Metric Asymptotics Real
 open scoped Topology NNReal
@@ -37,7 +40,7 @@ theorem contDiffOn_orbit_composition
   exact hcomp.congr (by intro q hq; rfl)
 
 omit [CompleteSpace E] in
-theorem contDiffOn_timePiece_CLM
+theorem contDiffOn_timePiece
     {k : ℕ∞} {U : Set (E × ℝ)}
     (hf_Ck : ContDiffOn ℝ k (uncurry f) (Set.univ : Set (ℝ × E)))
     (hΦ_Ck : ContDiffOn ℝ k Φ U) :
@@ -49,13 +52,13 @@ theorem contDiffOn_timePiece_CLM
     ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ) with hS_def
   have hSeq : (fun v : E => (ContinuousLinearMap.id ℝ ℝ).smulRight v) = fun v => S v := by
     funext v
-    simp [S, ContinuousLinearMap.smulRightL]
+    simp [S]
   have heq : (fun q : E × ℝ => (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q)))
       = S ∘ h := by
     funext q
     change (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q))
       = S (f q.2 (Φ q))
-    simp [S, ContinuousLinearMap.smulRightL]
+    simp [S]
   rw [heq]
   exact ContDiffOn.continuousLinearMap_comp S hh
 
@@ -131,7 +134,7 @@ theorem contDiffOn_timePieceFn
     (hf_Ck : ContDiffOn ℝ k (uncurry f) (Set.univ : Set (ℝ × E)))
     (hΦ_Ck : ContDiffOn ℝ k Φ U) :
     ContDiffOn ℝ k (timePieceFn f Φ) U :=
-  contDiffOn_timePiece_CLM hf_Ck hΦ_Ck
+  contDiffOn_timePiece hf_Ck hΦ_Ck
 
 omit [CompleteSpace E] in
 theorem contDiffOn_succ_of_contDiffOn_fderiv

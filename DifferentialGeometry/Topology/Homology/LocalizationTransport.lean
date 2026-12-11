@@ -1,8 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+
+public section
 
 noncomputable section
 

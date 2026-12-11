@@ -3,19 +3,44 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
-import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology.Homotopy
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def sideRectangle : Set (ℝ × ℝ) := Icc (-3 / 4 : ℝ) (3 / 4) ×ˢ Icc (0 : ℝ) 1
+private noncomputable def sideRectangle : Set (ℝ × ℝ) := Icc (-3 / 4 : ℝ) (3 / 4) ×ˢ Icc (0 : ℝ) 1
 
 private noncomputable def sideCoordinates : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ × ℝ :=
   (((LinearMap.snd ℝ ℝ ℝ).comp (LinearMap.fst ℝ (ℝ × ℝ) ℝ)).prod
@@ -33,14 +58,8 @@ private theorem projection_mem_frontier_iff {p : EuclideanSpace ℝ (Fin 3)} :
   rfl
 
 private theorem isPolyhedron_frontier_sideRectangle : IsPolyhedron (frontier sideRectangle) := by
-  have hp (a b : ℝ) : IsPolyhedron ({a, b} : Set ℝ) := by
-    simpa using (isHPolytope_singleton b).isPolyhedron.union
-      (isHPolytope_singleton a).isPolyhedron
-  rw [sideRectangle, frontier_prod_eq, isClosed_Icc.closure_eq, isClosed_Icc.closure_eq,
-    frontier_Icc (by norm_num : (0 : ℝ) ≤ 1),
-    frontier_Icc (by norm_num : (-3 / 4 : ℝ) ≤ 3 / 4)]
-  exact (isHPolytope_Icc.isPolyhedron.prod (hp 0 1)).union
-    ((hp (-3 / 4) (3 / 4)).prod isHPolytope_Icc.isPolyhedron)
+  rw [sideRectangle]
+  exact (isHPolytope_Icc.prod isHPolytope_Icc).isPolyhedron_frontier
 
 theorem PLPieceIn.isPolyhedron_inter_preimage_frontier_twistedStripSide
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -56,8 +75,7 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_frontier_twistedStripSide
   have he := chart_mem_atlas (EuclideanSpace ℝ (Fin 3)) (T.map x)
   have hxe : T.map x ∈ e.source := mem_chart_source _ _
   have hesymm : ⇑e.symm = halfTurnEuclideanProjection := halfTurnChart_symm _
-  obtain ⟨ι, hι, P, A, hP, hPx⟩ := T.isPiecewiseAffineOn_chart e he x ⟨hx.1, hxe⟩
-  let _ := hι
+  obtain ⟨ι, _hι, P, A, hP, hPx⟩ := T.isPiecewiseAffineOn_chart e he x ⟨hx.1, hxe⟩
   let Q : ι → Set E := fun i =>
     P i ∩ (sideCoordinates.toAffineMap.comp (A i)) ⁻¹' frontier sideRectangle
   have hQ : ∀ i, IsPolyhedron (Q i) := fun i =>

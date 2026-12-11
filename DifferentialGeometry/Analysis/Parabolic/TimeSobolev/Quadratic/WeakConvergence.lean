@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
-import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+module
+
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+
+public section
 
 set_option autoImplicit false
 
@@ -60,26 +63,6 @@ theorem isBoundedUnder_norm_integral_inner_of_tendstoUniformlyOn
     (fun n => (hALp n).aestronglyMeasurable) C hC B hB u hnorm
   simpa only [timeQuad_eq_integral _ _ _ _ hT] using hb
 
-private theorem timeOp_pos
-    (A : ℝ → X →L[ℝ] X)
-    (hA : AEStronglyMeasurable A (timeMeasure T))
-    (C : NNReal)
-    (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : ℝ))
-    (hself : ∀ᵐ t ∂timeMeasure T, IsSelfAdjoint (A t))
-    (hpos : ∀ᵐ t ∂timeMeasure T, ∀ x, 0 ≤ inner ℝ (A t x) x) :
-    (timeOp A hA C hC).IsPositive := by
-  rw [ContinuousLinearMap.isPositive_iff]
-  refine ⟨?_, fun u ↦ timeQuad_nonneg A hA C hC hpos u⟩
-  intro u v
-  rw [L2.inner_def, L2.inner_def]
-  apply integral_congr_ae
-  filter_upwards [timeOp_apply_ae A hA C hC u,
-    timeOp_apply_ae A hA C hC v, hself] with t hu hv ht
-  change inner ℝ ((timeOp A hA C hC u) t) (v t) =
-    inner ℝ (u t) ((timeOp A hA C hC v) t)
-  rw [hu, hv]
-  exact ht.isSymmetric (u t) (v t)
-
 theorem timeQuad_weak_lim
     (A : ℕ → ℝ → X →L[ℝ] X) (A_lim : ℝ → X →L[ℝ] X)
     (hA : ∀ n, AEStronglyMeasurable (A n) (timeMeasure T))
@@ -115,7 +98,7 @@ theorem timeQuad_weak_lim
         (fun _ ↦ u_lim) u_lim hu_const u_lim
   have hlower (n : ℕ) :
       2 * inner ℝ (Ln n (u n)) u_lim - inner ℝ (Ln n u_lim) u_lim ≤ q n := by
-    have hLn := timeOp_pos (A n) (hA n) (C n) (hC n) (hself n) (hpos n)
+    have hLn := timeOp_positive (A n) (hA n) (C n) (hC n) (hself n) (hpos n)
     have hnonneg := hLn.inner_nonneg_left (u n - u_lim)
     have hsymm := hLn.inner_left_eq_inner_right (u n) u_lim
     have hsymm' : inner ℝ (Ln n (u n)) u_lim =
@@ -133,7 +116,7 @@ theorem timeQuad_weak_lim
       (fun n ↦ 2 * inner ℝ (Ln n (u n)) u_lim - inner ℝ (Ln n u_lim) u_lim)
       atTop (nhds qlim) := by
     convert (hcross.const_mul 2).sub hfixed using 1
-    all_goals ring_nf
+    ring_nf
   obtain ⟨D, huD⟩ := banach_steinhaus (g := fun n ↦ innerSL ℝ (u n)) fun z ↦ by
     simpa only [innerSL_apply_apply, forall_mem_range] using
       (isBounded_iff_forall_norm_le.1
@@ -239,7 +222,7 @@ theorem timeQuad_weak_uniform
         (fun _ ↦ u_lim) u_lim hu_const u_lim
   have hlower (n : ℕ) :
       2 * inner ℝ (Ln n (u n)) u_lim - inner ℝ (Ln n u_lim) u_lim ≤ q n := by
-    have hLn := timeOp_pos (A n) (hA n) (C n) (hC n) (hself n) (hpos n)
+    have hLn := timeOp_positive (A n) (hA n) (C n) (hC n) (hself n) (hpos n)
     have hnonneg := hLn.inner_nonneg_left (u n - u_lim)
     have hsymm := hLn.inner_left_eq_inner_right (u n) u_lim
     have hsymm' : inner ℝ (Ln n (u n)) u_lim =
@@ -257,7 +240,7 @@ theorem timeQuad_weak_uniform
       (fun n ↦ 2 * inner ℝ (Ln n (u n)) u_lim - inner ℝ (Ln n u_lim) u_lim)
       atTop (nhds qlim) := by
     convert (hcross.const_mul 2).sub hfixed using 1
-    all_goals ring_nf
+    ring_nf
   obtain ⟨D, huD⟩ := banach_steinhaus (g := fun n ↦ innerSL ℝ (u n)) fun z ↦ by
     simpa only [innerSL_apply_apply, forall_mem_range] using
       (isBounded_iff_forall_norm_le.1

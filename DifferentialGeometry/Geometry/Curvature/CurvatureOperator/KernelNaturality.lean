@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
-import DifferentialGeometry.Tensor.Alternating.Composition
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
+
+public section
 
 set_option autoImplicit false
 
@@ -8,8 +12,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -54,7 +58,7 @@ theorem curvatureOperatorPairingAt_congrLeft
         (algebraicCurvatureTensorPullbackCLE (I := I) (M := M) e A) a b := by
   unfold curvatureOperatorPairingAt
   congr 1
-  rw [← DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE
+  rw [← DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_tensor0SPullbackCLE
     (I := I) gSource gTarget x y 4 e hiso]
   have hproduct :
       tensor0SPullbackCLE (I := I) (M := M) 4 e
@@ -74,7 +78,7 @@ theorem curvatureOperatorPairingAt_congrLeft
             (twoFormTensorAt (I := I)
               (e.toContinuousLinearEquiv.continuousAlternatingMapCongrLeft
                 (ι := Fin 2) b))) := by
-    simpa using DifferentialGeometry.Tensor0SBundle.tensor0SPullbackCLE_product
+    simpa using DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SPullbackCLE_product
       (I := I) (r := 2) (s := 2) e
       (twoFormTensorAt (I := I)
         (e.toContinuousLinearEquiv.continuousAlternatingMapCongrLeft

@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalSphere
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OneDimensionalSphere
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyOne
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
+
+@[expose] public section
 
 /-! # Finite-dimensional sphere prerequisites on the actual vector spaces -/
 

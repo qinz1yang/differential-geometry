@@ -1,17 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Isometry
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators NNReal
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -21,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private lemma tensor04StandardAt_compU_apply
     {x : M} (X : Tensor04At (I := I) (M := M) x)
     (U : TangentSpace I x →L[ℝ] TangentSpace I x)
@@ -36,8 +38,8 @@ private lemma tensor04StandardAt_compU_apply
   funext i
   fin_cases i <;> simp [vec4]
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-private lemma uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule
+omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
+lemma uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule
     {x : M}
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (t : Real)
@@ -73,91 +75,46 @@ private lemma uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule
   · intro u v y z
     exact hform.bianchi _ _ _ _
 
-omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] [IsManifold I 1 M] in
 theorem fiberInner_compUhlenbeck_isometry
-    {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
+    {T : ℝ}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
       movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
         movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
     {t : ℝ} (ht : t ∈ Set.Icc 0 T) (x : M)
     (X Y : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
-    inner0S (I := I) (S.base.metric 0) x 4
+    inner0S (I := I) (S.metric 0) x 4
         ((X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
           (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t))
         ((Y : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
           (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t)) =
-      inner0S (I := I) (S.base.metric t) x 4
+      inner0S (I := I) (S.metric t) x 4
         (X : Tensor04At (I := I) (M := M) x)
         (Y : Tensor04At (I := I) (M := M) x) := by
-  classical
-  let moving : Module.Basis (Fin 3) Real (TangentSpace I x) :=
-    uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x
-  have hmovingOrth : OrthonormalBasisAt (I := I) (S.base.metric t) x moving :=
-    uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M) hT S basisAt iota hiota0 hgram x
-      (horth0 x) ht
-  have hXalg : (X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-      (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) ∈
-      algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule basisAt iota t X
-  have hYalg : (Y : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-      (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) ∈
-      algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule basisAt iota t Y
-  have hmatX : curvatureOperatorMatrixAt (I := I) x (basisAt x)
-        ⟨(X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-          (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t), hXalg⟩ =
-      curvatureOperatorMatrixAt (I := I) x moving X := by
-    ext p q
-    unfold curvatureOperatorMatrixAt
-    rw [tensor04StandardAt_compU_apply (X : Tensor04At (I := I) (M := M) x)
-      (uhlenbeckEndomorphismAt (basisAt x) iota t)]
-    simp [moving, uhlenbeckMovingBasis_apply]
-  have hmatY : curvatureOperatorMatrixAt (I := I) x (basisAt x)
-        ⟨(Y : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-          (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t), hYalg⟩ =
-      curvatureOperatorMatrixAt (I := I) x moving Y := by
-    ext p q
-    unfold curvatureOperatorMatrixAt
-    rw [tensor04StandardAt_compU_apply (Y : Tensor04At (I := I) (M := M) x)
-      (uhlenbeckEndomorphismAt (basisAt x) iota t)]
-    simp [moving, uhlenbeckMovingBasis_apply]
-  have hleft := inner0S_algebraic_eq_four_mul_operatorInner (I := I) (M := M) (S.base.metric 0) x
-    (basisAt x) (horth0 x)
-    ⟨(X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-      (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t), hXalg⟩
-    ⟨(Y : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-      (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t), hYalg⟩
-  have hright := inner0S_algebraic_eq_four_mul_operatorInner (I := I) (M := M) (S.base.metric t) x
-    moving hmovingOrth X Y
-  calc
-    inner0S (I := I) (S.base.metric 0) x 4
-        ((X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-          (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t))
-        ((Y : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-          (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t))
-        = 4 * (∑ p : Fin 3, ∑ q : Fin 3,
-            curvatureOperatorMatrixAt (I := I) x (basisAt x)
-              ⟨(X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-                (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t), hXalg⟩ p q *
-            curvatureOperatorMatrixAt (I := I) x (basisAt x)
-              ⟨(Y : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
-                (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t), hYalg⟩ p q) := by
-          simpa using hleft
-    _ = 4 * (∑ p : Fin 3, ∑ q : Fin 3,
-            curvatureOperatorMatrixAt (I := I) x moving X p q *
-              curvatureOperatorMatrixAt (I := I) x moving Y p q) := by
-          congr 1
-          rw [hmatX, hmatY]
-    _ = inner0S (I := I) (S.base.metric t) x 4
-        (X : Tensor04At (I := I) (M := M) x)
-        (Y : Tensor04At (I := I) (M := M) x) := by
-          rw [hright]
-
+  let e : TangentSpace I x ≃L[Real] TangentSpace I x :=
+    (uhlenbeckEndomorphismLinearEquivAt S basisAt iota hiota0 hgram ht x).toContinuousLinearEquiv
+  have he : ∀ v w : TangentSpace I x,
+      (S.metric t).inner x (e v) (e w) =
+        (S.metric 0).inner x v w := by
+    intro v w
+    have hv : e v = uhlenbeckEndomorphismAt (basisAt x) iota t v := rfl
+    have hw : e w = uhlenbeckEndomorphismAt (basisAt x) iota t w := rfl
+    rw [hv, hw]
+    exact uhlenbeckEndomorphism_isometry (I := I) (M := M)
+      S basisAt iota hiota0 hgram ht x v w
+  have hU : (fun _ : Fin 4 => e.toContinuousLinearMap) =
+      (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) := by
+    funext i
+    ext v
+    rfl
+  simpa only [e, hU] using DifferentialGeometry.Geometry.Metric.TensorInner.inner0S_comp_of_isometry (I := I) (M := M)
+    (g0 := S.metric 0) (g1 := S.metric t) (p := x) (y := x)
+    e he 4 (X : Tensor04At (I := I) (M := M) x)
+      (Y : Tensor04At (I := I) (M := M) x)
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 private theorem uhlenbeckEndomorphism_zero_eq_id
@@ -200,22 +157,20 @@ private theorem uhlenbeckEndomorphism_zero_eq_id
 
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] in
 theorem uhlenbeckPulledRm04At_zero_eq_rm04
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3))
     (hiota0 : ∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0)
     (x : M) :
-    uhlenbeckPulledRm04At S basisAt iota 0 x = S.base.rm04 0 x := by
+    uhlenbeckPulledRm04At S basisAt iota 0 x = S.rm04 0 x := by
   apply ContinuousMultilinearMap.ext
   intro m
-  change (S.base.rm04 0 x) (fun i : Fin 4 =>
-      uhlenbeckEndomorphismAt (basisAt x) iota 0 (m i)) = (S.base.rm04 0 x) m
+  change (S.rm04 0 x) (fun i : Fin 4 =>
+      uhlenbeckEndomorphismAt (basisAt x) iota 0 (m i)) = (S.rm04 0 x) m
   rw [show uhlenbeckEndomorphismAt (basisAt x) iota 0 = (1 : TangentSpace I x →L[ℝ] TangentSpace I x) from
     uhlenbeckEndomorphism_zero_eq_id basisAt iota hiota0]
   simp
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

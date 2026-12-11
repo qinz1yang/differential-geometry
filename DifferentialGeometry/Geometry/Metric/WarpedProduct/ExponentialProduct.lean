@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
-import DifferentialGeometry.Geometry.Metric.EuclideanHalfSpace
+module
+
+public import DifferentialGeometry.Geometry.Metric.EuclideanHalfSpace
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
+
+public section
 
 set_option autoImplicit false
 noncomputable section

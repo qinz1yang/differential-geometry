@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.VertexStar
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.VertexStar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +15,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 universe u
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [LinearOrder E]
   (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) (hs : s ∈ K.faces)
-
 
 def geometricFaceBarycenter : K.space :=
   ⟨s.centroid ℝ id, Geometry.SimplicialComplex.convexHull_subset_space hs

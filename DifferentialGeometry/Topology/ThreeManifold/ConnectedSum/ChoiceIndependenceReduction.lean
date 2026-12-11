@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependenceAttachment
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCollarExtension
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependenceAttachment
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -60,8 +63,8 @@ theorem connectedSum_choice_independent_of_dataUniqueness_and_attachmentIndepend
     {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
     (c c' : OrientedBallChart M.toClosedOrientedManifold)
     (d d' : OrientedBallChart N.toClosedOrientedManifold) (a a' : BoundaryAttachment)
-    (hdata : SmoothConnectedSumDataUniqueness c d a)
-    (hdata' : SmoothConnectedSumDataUniqueness c' d' a')
+    (hdata : Topology.SmoothConnectedSumRealizationsDiffeomorphic c d a)
+    (hdata' : Topology.SmoothConnectedSumRealizationsDiffeomorphic c' d' a')
     (hatt : ConnectedSumAttachmentIndependence M N c d)
     (s : SmoothConnectedSum c d a) (s' : SmoothConnectedSum c' d' a') :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph

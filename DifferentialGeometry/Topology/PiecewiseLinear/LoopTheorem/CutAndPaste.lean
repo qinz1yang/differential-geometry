@@ -3,11 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Tactic.Group
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordElimination
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+
+@[expose] public section
 
 open Set Topology
 
@@ -21,17 +26,8 @@ private theorem connected_subset_left_or_right_of_closed_union
     {X : Type*} [TopologicalSpace X] {S U V I : Set X}
     (hS : IsConnected S) (hU : IsClosed U) (hV : IsClosed V)
     (hcover : S ⊆ U ∪ V) (hinter : U ∩ V = I) (hdisjoint : Disjoint S I) :
-    S ⊆ U ∨ S ⊆ V := by
-  by_contra hside
-  rw [not_or] at hside
-  obtain ⟨x, hxS, hxU⟩ := Set.not_subset.mp hside.1
-  obtain ⟨y, hyS, hyV⟩ := Set.not_subset.mp hside.2
-  have hxV : x ∈ V := (hcover hxS).resolve_left hxU
-  have hyU : y ∈ U := (hcover hyS).resolve_right hyV
-  have hmeet := (isPreconnected_closed_iff.mp hS.isPreconnected)
-    U V hU hV hcover ⟨y, hyS, hyU⟩ ⟨x, hxS, hxV⟩
-  obtain ⟨z, hzS, hzU, hzV⟩ := hmeet
-  exact Set.disjoint_left.mp hdisjoint hzS (hinter ▸ ⟨hzU, hzV⟩)
+    S ⊆ U ∨ S ⊆ V :=
+  IsConnected.subset_or_subset_of_isClosed_of_disjoint_inter hS hU hV hcover hinter hdisjoint
 
 private theorem isCutPair_frontier_side_of_isCrosscut
     {M : Type u} [TopologicalSpace M]
@@ -1260,6 +1256,46 @@ def IsBoundaryBranchCut {M : Type u} [TopologicalSpace M]
   Schoenflies.IsCutPair (frontier D₃.domain) r s C
     (D₃.domain ∩ frontier D.domain)
 
+theorem BoundaryBranchCutData.toIsBoundaryBranchCut
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {D : SingularTwoCell M} {BdM B : Set M}
+    {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
+    (S : BoundaryBranchCutData hD c)
+    (hA : IsPLBall 1 S.A) (hC : IsPLBall 1 S.C) (hAC : Disjoint S.A S.C)
+    (hcover : hD.branchPreimage c = S.A ∪ S.C)
+    (hAcoordinate : IsPLHomeomorphOn (hD.branchCoordinate c) S.A
+      (hD.singularSet.branchComplex c).space)
+    (hCcoordinate : IsPLHomeomorphOn (hD.branchCoordinate c) S.C
+      (hD.singularSet.branchComplex c).space)
+    (hg : IsPLHomeomorphOn S.g S.A S.C) (hcompat : EqOn D (D ∘ S.g) S.A)
+    (hdomains : S.D₁.domain ∪ S.D₂.domain ∪ S.D₃.domain = D.domain)
+    (hinter₁₂ : S.D₁.domain ∩ S.D₂.domain = S.A)
+    (hinter₂₃ : S.D₂.domain ∩ S.D₃.domain = S.C)
+    (hA₁ : S.A ⊆ frontier S.D₁.domain) (hA₂ : S.A ⊆ frontier S.D₂.domain)
+    (hC₂ : S.C ⊆ frontier S.D₂.domain) (hC₃ : S.C ⊆ frontier S.D₃.domain)
+    (hdisjoint₁₃ : Disjoint S.D₁.domain S.D₃.domain)
+    (hfun₁ : S.D₁.toFun = D.toFun) (hfun₂ : S.D₂.toFun = D.toFun)
+    (hfun₃ : S.D₃.toFun = D.toFun)
+    (htrace₁ : IsPLBall 1 (S.D₁.domain ∩ frontier D.domain))
+    (htrace₃ : IsPLBall 1 (S.D₃.domain ∩ frontier D.domain))
+    (hcut₁ : Schoenflies.IsCutPair (frontier S.D₁.domain) S.p S.q S.A
+      (S.D₁.domain ∩ frontier D.domain))
+    (hcut₃ : Schoenflies.IsCutPair (frontier S.D₃.domain) S.r S.s S.C
+      (S.D₃.domain ∩ frontier D.domain)) :
+    hD.IsBoundaryBranchCut c S.A S.C S.p S.q S.r S.s S.g S.D₁ S.D₂ S.D₃ :=
+  ⟨hA, hC, hAC, hcover, hAcoordinate, hCcoordinate, hg, hcompat,
+    hdomains, hinter₁₂, hinter₂₃, hA₁, hA₂, hC₂, hC₃, hdisjoint₁₃,
+    hfun₁, hfun₂, hfun₃, htrace₁, htrace₃, hcut₁, hcut₃⟩
+
+theorem BoundaryBranchCutData.isBoundaryBranchCut_iff_properties
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {D : SingularTwoCell M} {BdM B : Set M}
+    {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
+    (S : BoundaryBranchCutData hD c) :
+    hD.IsBoundaryBranchCut c S.A S.C S.p S.q S.r S.s S.g S.D₁ S.D₂ S.D₃ ↔
+      S.properties :=
+  Iff.rfl
+
 theorem exists_isBoundaryBranchCut_of_boundaryBranch
     {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
@@ -2352,30 +2388,19 @@ theorem exists_boundary_surgery_cell_of_cut_with_source_paths
         rintro z ⟨hzG, hzQ⟩
         exact ⟨(hGdomain.subset hzG).resolve_right hzQ, hzQ⟩
       have hfxD₁ : f₁ x ∈ D₁.domain := hf₁.bijOn.mapsTo hxP
-      have hfxNotD₂ : f₁ x ∉ D₂.domain := by
-        intro hfxD₂
-        have hfxA : f₁ x ∈ A := hinter₁₂.subset ⟨hfxD₁, hfxD₂⟩
-        obtain ⟨z, hz, hzx⟩ := hf₁seam.symm.subset hfxA
-        have hzx' : z = x := hf₁.bijOn.injOn hz.1 hxP hzx
-        exact hxQ (hzx' ▸ hz.2)
       have hfxNotD₃ : f₁ x ∉ D₃.domain := by
         intro hfxD₃
         exact Set.disjoint_left.mp hdisjoint₁₃ hfxD₁ hfxD₃
       have hD₁nhds : D₁.domain ∈ 𝓝[D.domain] (f₁ x) := by
-        apply mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr
-        refine ⟨(D₂.domain ∪ D₃.domain)ᶜ,
-          (D₂.isPLBall_domain.isPolyhedron.isClosed.union
-            D₃.isPLBall_domain.isPolyhedron.isClosed).isOpen_compl.mem_nhds ?_, ?_⟩
-        · rintro (hfxD₂ | hfxD₃)
-          · exact hfxNotD₂ hfxD₂
-          · exact hfxNotD₃ hfxD₃
-        · intro z hz
-          have hzD : z ∈ D.domain := hz.2
-          rw [← hdomains] at hzD
-          rcases hzD with (hzD₁ | hzD₂) | hzD₃
-          · exact hzD₁
-          · exact (hz.1 (Or.inl hzD₂)).elim
-          · exact (hz.1 (Or.inr hzD₃)).elim
+        have hDx : D (f₁ x) = G x :=
+          (congrFun hfun₁ (f₁ x)).symm.trans (hG₁ hxP).symm
+        have houter : outer ∈ 𝓝[D.domain] (f₁ x) :=
+          houter_nhds (f₁ x) (Or.inl hfxD₁) (fun h => hximage (hDx ▸ h))
+        apply Filter.mem_of_superset (Filter.inter_mem houter
+          (mem_nhdsWithin_of_mem_nhds
+            (D₃.isPLBall_domain.isPolyhedron.isClosed.isOpen_compl.mem_nhds hfxNotD₃)))
+        rintro z ⟨hzouter, hzD₃⟩
+        exact hzouter.resolve_right hzD₃
       have hinv : Function.invFunOn f₁ P (f₁ x) = x :=
         hf₁.bijOn.invOn_invFunOn.1 hxP
       have hpre : Function.invFunOn f₁ P ⁻¹' Qᶜ ∈ 𝓝[D₁.domain] (f₁ x) := by
@@ -2412,30 +2437,19 @@ theorem exists_boundary_surgery_cell_of_cut_with_source_paths
         rintro z ⟨hzG, hzP⟩
         exact ⟨(hGdomain.subset hzG).resolve_left hzP, hzP⟩
       have hfxD₃ : f₃ x ∈ D₃.domain := hf₃.bijOn.mapsTo hxQ
-      have hfxNotD₂ : f₃ x ∉ D₂.domain := by
-        intro hfxD₂
-        have hfxC : f₃ x ∈ C := hinter₂₃.subset ⟨hfxD₂, hfxD₃⟩
-        obtain ⟨z, hz, hzx⟩ := hf₃seam.symm.subset hfxC
-        have hzx' : z = x := hf₃.bijOn.injOn hz.2 hxQ hzx
-        exact hxP (hzx' ▸ hz.1)
       have hfxNotD₁ : f₃ x ∉ D₁.domain := by
         intro hfxD₁
         exact Set.disjoint_left.mp hdisjoint₁₃ hfxD₁ hfxD₃
       have hD₃nhds : D₃.domain ∈ 𝓝[D.domain] (f₃ x) := by
-        apply mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr
-        refine ⟨(D₁.domain ∪ D₂.domain)ᶜ,
-          (D₁.isPLBall_domain.isPolyhedron.isClosed.union
-            D₂.isPLBall_domain.isPolyhedron.isClosed).isOpen_compl.mem_nhds ?_, ?_⟩
-        · rintro (hfxD₁ | hfxD₂)
-          · exact hfxNotD₁ hfxD₁
-          · exact hfxNotD₂ hfxD₂
-        · intro z hz
-          have hzD : z ∈ D.domain := hz.2
-          rw [← hdomains] at hzD
-          rcases hzD with (hzD₁ | hzD₂) | hzD₃
-          · exact (hz.1 (Or.inl hzD₁)).elim
-          · exact (hz.1 (Or.inr hzD₂)).elim
-          · exact hzD₃
+        have hDx : D (f₃ x) = G x :=
+          (congrFun hfun₃ (f₃ x)).symm.trans (hG₃ hxQ).symm
+        have houter : outer ∈ 𝓝[D.domain] (f₃ x) :=
+          houter_nhds (f₃ x) (Or.inr hfxD₃) (fun h => hximage (hDx ▸ h))
+        apply Filter.mem_of_superset (Filter.inter_mem houter
+          (mem_nhdsWithin_of_mem_nhds
+            (D₁.isPLBall_domain.isPolyhedron.isClosed.isOpen_compl.mem_nhds hfxNotD₁)))
+        rintro z ⟨hzouter, hzD₁⟩
+        exact hzouter.resolve_left hzD₁
       have hinv : Function.invFunOn f₃ Q (f₃ x) = x :=
         hf₃.bijOn.invOn_invFunOn.1 hxQ
       have hpre : Function.invFunOn f₃ Q ⁻¹' Pᶜ ∈ 𝓝[D₃.domain] (f₃ x) := by
@@ -3129,9 +3143,9 @@ theorem loopRepresentativeAlong_mem_iff_loopClassMeets_basedCircle
     (N : Subgroup (FundamentalGroup X x)) [N.Normal] :
     loopRepresentativeAlong q γ ∈ N ↔ loopClassMeets γ.val x N := by
   let l := loopRepresentativeAlong q γ
-  have hclass : FreeLoop.conjugacyClass γ.val x = ConjClasses.mk l :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q γ
-  have hl : l ∈ (FreeLoop.conjugacyClass γ.val x).carrier := by
+  have hclass : DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ.val x = ConjClasses.mk l :=
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q γ
+  have hl : l ∈ (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ.val x).carrier := by
     rw [hclass]
     exact ConjClasses.mem_carrier_iff_mk_eq.mpr rfl
   constructor
@@ -3139,7 +3153,7 @@ theorem loopRepresentativeAlong_mem_iff_loopClassMeets_basedCircle
     exact ⟨l, hl, hlN⟩
   · intro hmeet
     exact ((conjugacyClassMeets_iff_carrier_subset
-      (FreeLoop.conjugacyClass γ.val x) N).mp hmeet) hl
+      (DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ.val x) N).mp hmeet) hl
 
 open Classical in
 theorem not_loopClassMeets_iff_loopRepresentativeAlong_not_mem_basedCircle
@@ -3157,10 +3171,10 @@ theorem loopRepresentativeAlong_mem_iff_loopClassMeets
     loopRepresentativeAlong q (⟨L, rfl⟩ : basedCircleLoop (L 0)) ∈ N ↔
       loopClassMeets L x N := by
   let l := loopRepresentativeAlong q (⟨L, rfl⟩ : basedCircleLoop (L 0))
-  have hclass : FreeLoop.conjugacyClass L x = ConjClasses.mk l :=
-    FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q
+  have hclass : DifferentialGeometry.Topology.LoopSpace.conjugacyClass L x = ConjClasses.mk l :=
+    DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q
       (⟨L, rfl⟩ : basedCircleLoop (L 0))
-  have hl : l ∈ (FreeLoop.conjugacyClass L x).carrier := by
+  have hl : l ∈ (DifferentialGeometry.Topology.LoopSpace.conjugacyClass L x).carrier := by
     rw [hclass]
     exact ConjClasses.mem_carrier_iff_mk_eq.mpr rfl
   constructor
@@ -3168,7 +3182,7 @@ theorem loopRepresentativeAlong_mem_iff_loopClassMeets
     exact ⟨l, hl, hlN⟩
   · intro hmeet
     exact ((conjugacyClassMeets_iff_carrier_subset
-      (FreeLoop.conjugacyClass L x) N).mp hmeet) hl
+      (DifferentialGeometry.Topology.LoopSpace.conjugacyClass L x) N).mp hmeet) hl
 
 open Classical in
 theorem not_loopClassMeets_iff_loopRepresentativeAlong_not_mem
@@ -3280,13 +3294,6 @@ theorem four_path_mul_conj_inv_mul_factorization
         (u⁻¹ * t * u)⁻¹) := by
   group
 
-theorem not_mem_or_not_mem_of_four_path_factorization
-    {G : Type*} [Group G] (N : Subgroup G) [N.Normal]
-    {s t u p : G} (hN : s * t * u * p ∉ N) :
-    s * u ∉ N ∨ s * t⁻¹ * u * p⁻¹ ∉ N := by
-  apply not_mem_or_not_mem_of_eq_mul_conj_inv_mul N
-    (four_path_mul_conj_inv_mul_factorization s t u p) hN
-
 open Classical in
 theorem not_loopClassMeets_or_not_loopClassMeets_of_four_path_factorization
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
@@ -3310,7 +3317,7 @@ theorem not_loopClassMeets_or_not_loopClassMeets_of_four_path_factorization
   have hproduct : s * t * u * p ∉ N := by
     rw [← hword]
     exact hrep
-  have hsplit := not_mem_or_not_mem_of_four_path_factorization N hproduct
+  have hsplit := LoopTheorem.notMem_or_notMem_of_caseFour hproduct
   exact hsplit.imp
     (fun h => (not_loopClassMeets_iff_loopRepresentativeAlong_not_mem
       L₁ x N q₁).mpr (by rw [hword₁]; exact h))
@@ -3329,7 +3336,7 @@ private def reconnectionPathArrow
 private def reconnectionPathClass
     {X : Type u} [TopologicalSpace X] {x : X}
     (p : Path x x) : FundamentalGroup X x :=
-  reconnectionPathArrow p
+  .of (reconnectionPathArrow p)
 
 private theorem pathClass_reverse_reconnection_original
     {X : Type u} [TopologicalSpace X] {a b : X}
@@ -3339,6 +3346,7 @@ private theorem pathClass_reverse_reconnection_original
         reconnectionPathClass (υ.trans c.symm) *
         reconnectionPathClass (c.trans τ) *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
@@ -3356,6 +3364,7 @@ private theorem pathClass_reverse_reconnection_first
     reconnectionPathClass (σ.trans υ.symm) =
       (reconnectionPathClass (υ.trans c.symm))⁻¹ *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def,
     Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
@@ -3373,6 +3382,7 @@ private theorem pathClass_reverse_reconnection_second
         reconnectionPathClass (υ.trans c.symm) *
         reconnectionPathClass (c.trans φ) *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
@@ -3391,6 +3401,7 @@ private theorem pathClass_preserving_reconnection_original
       reconnectionPathClass φ * reconnectionPathClass (c.trans υ) *
         reconnectionPathClass (c.trans (τ.trans c.symm)) *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
@@ -3408,6 +3419,7 @@ private theorem pathClass_preserving_reconnection_first
     reconnectionPathClass (σ.trans υ) =
       reconnectionPathClass (c.trans υ) *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
@@ -3423,6 +3435,7 @@ private theorem pathClass_preserving_reconnection_second
       (reconnectionPathClass φ)⁻¹ * reconnectionPathClass (c.trans υ) *
         (reconnectionPathClass (c.trans (τ.trans c.symm)))⁻¹ *
         reconnectionPathClass (σ.trans c.symm) := by
+  apply CategoryTheory.End.ext
   unfold reconnectionPathClass reconnectionPathArrow
   simp only [FundamentalGroup.mul_def, FundamentalGroup.inv_def,
     Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm]
@@ -3698,25 +3711,9 @@ theorem exists_cross_reglued_source_segments_of_cut
         ⟨hcut₃.fst.reverse, hcut₃.snd.reverse, hcut₃.union_eq, by
           rw [hcut₃.inter_eq, pair_comm]⟩
       simpa only [hor.1, hor.2] using hrev
-  obtain ⟨H, G, P, Q, P', Q', R, T, f₁, f₂, h, f₃, a, b, ρ, t₁, t₂,
-    hP, hQ, hHdomain, hf₁, hf₂, hH₁, hH₂, hP', hQ', hGdomain, hh, hf₃,
-    hGH, hG₃, hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃a, hf₃b,
-    hρc, hρi, hρimage, hρends, ht₁, ht₂, htlt, hρleft, hρmid, hρright, hT⟩ :=
-    exists_cross_glue_source_segments D₁ D₂ D₃ hA hAC hdomains hinter₁₂ hinter₂₃
-      hA₂ hC₂ hcut₁ hcut₃' hg hcompat₁₂ hcompat₂₃ hfun₁ hfun₂ hfun₃
-  have hH₁' : EqOn H (D.toFun ∘ f₁) P := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₁] using hH₁ hz
-  have hH₂' : EqOn H (D.toFun ∘ f₂) Q := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₂] using hH₂ hz
-  have hG₃' : EqOn G (D.toFun ∘ f₃) Q' := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₃] using hG₃ hz
-  exact ⟨H, G, P, Q, P', Q', R, T, f₁, f₂, h, f₃, a, b, ρ, t₁, t₂,
-    hP, hQ, hHdomain, hf₁, hf₂, hH₁', hH₂', hP', hQ', hGdomain, hh, hf₃,
-    hGH, hG₃', hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃a, hf₃b,
-    hρc, hρi, hρimage, hρends, ht₁, ht₂, htlt, hρleft, hρmid, hρright, hT⟩
+  exact exists_cross_glue_source_segments (D := D) D₁ D₂ D₃
+    hA hAC hdomains hinter₁₂ hinter₂₃ hA₂ hC₂ hcut₁ hcut₃' hg
+    hcompat₁₂ hcompat₂₃ hfun₁ hfun₂ hfun₃
 
 open Classical in
 theorem exists_cross_reglued_source_segments_of_cut_with_source_data
@@ -3792,31 +3789,9 @@ theorem exists_cross_reglued_source_segments_of_cut_with_source_data
         ⟨hcut₃.fst.reverse, hcut₃.snd.reverse, hcut₃.union_eq, by
           rw [hcut₃.inter_eq, pair_comm]⟩
       simpa only [hor.1, hor.2] using hrev
-  obtain ⟨H, G, P, Q, P', Q', R, T, f₁, f₂, h, f₃, a, b, ρ, t₁, t₂,
-    hP, hQ, hHdomain, hf₁, hf₂, hH₁, hH₂, hP', hQ', hGdomain, hh, hf₃,
-    hGH, hG₃, hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃a, hf₃b,
-     hρc, hρi, hρimage, hρends, ht₁, ht₂, htlt, hρleft, hρmid, hρright, hT,
-     hsourceLeft, hsourceMid, hsourceRight, hseam₁, hseam₂,
-     x, y, σ, ω, e, hσrange, hωrange, hboundaryParam,
-     a', b', ρG, κG, hρGinj, hκGinj, hρGrange, hκGrange, heparam⟩ :=
-    exists_cross_glue_source_segments_with_source_data D₁ D₂ D₃ hA hAC hdomains hinter₁₂ hinter₂₃
-      hA₂ hC₂ hcut₁ hcut₃' hg hcompat₁₂ hcompat₂₃ hfun₁ hfun₂ hfun₃
-  have hH₁' : EqOn H (D.toFun ∘ f₁) P := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₁] using hH₁ hz
-  have hH₂' : EqOn H (D.toFun ∘ f₂) Q := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₂] using hH₂ hz
-  have hG₃' : EqOn G (D.toFun ∘ f₃) Q' := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₃] using hG₃ hz
-  exact ⟨H, G, P, Q, P', Q', R, T, f₁, f₂, h, f₃, a, b, ρ, t₁, t₂,
-    hP, hQ, hHdomain, hf₁, hf₂, hH₁', hH₂', hP', hQ', hGdomain, hh, hf₃,
-    hGH, hG₃', hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃a, hf₃b,
-     hρc, hρi, hρimage, hρends, ht₁, ht₂, htlt, hρleft, hρmid, hρright, hT,
-     hsourceLeft, hsourceMid, hsourceRight, hseam₁, hseam₂,
-     x, y, σ, ω, e, hσrange, hωrange, hboundaryParam,
-      a', b', ρG, κG, hρGinj, hκGinj, hρGrange, hκGrange, heparam⟩
+  exact exists_cross_glue_source_segments_with_source_data (D := D) D₁ D₂ D₃
+    hA hAC hdomains hinter₁₂ hinter₂₃ hA₂ hC₂ hcut₁ hcut₃' hg
+    hcompat₁₂ hcompat₂₃ hfun₁ hfun₂ hfun₃
 
 end
 

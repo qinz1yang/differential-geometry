@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -17,14 +21,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
 omit [SigmaCompactSpace Q] hBoundary in
 theorem rfs_rampAlternativeData_of_frontier
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (hdim : Module.finrank ℝ E = 3) (ell epsilon : ℝ) (hell : 0 < ell) (hepsilon : 0 < epsilon)
+    (ell epsilon : ℝ) (hell : 0 < ell) (hepsilon : 0 < epsilon)
     (hproduct : RampProductBounds (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
     (harea : ∀ A : ℝ, 0 ≤ A →
       RampAreaBounds (I := I) (Q := Q) (D := D) (a := a) (b := b) B A)
@@ -35,7 +39,7 @@ theorem rfs_rampAlternativeData_of_frontier
           threshold d) :
     RampAlternativeData (I := I) (Q := Q) (D := D) (a := a) (b := b) B ell epsilon := by
   intro L Theta A hL hTheta hA
-  exact rfs_uniform_ramp_alternative_of_frontier B hdim L Theta A hL hTheta hA ell (epsilon / 2)
+  exact rfs_uniform_ramp_alternative_of_frontier B L Theta A hL hTheta hA ell (epsilon / 2)
     hell (by linarith) hproduct (harea A hA) (hwindow L Theta A hL hTheta hA)
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
@@ -63,7 +67,7 @@ theorem rfs_preparedFamilyFlowData_of_frontier
     PreparedFamilyFlowData (I := I) (Q := Q) (D := D) (a := a) (b := b) B e L₀ Theta₀ := by
   intro lambda hlambda hlambda_one prepared hsmooth
   obtain ⟨solutions, projected, hcont, hdata, hprojeq, hat, hjets, hclass⟩ :=
-    rfs_prepared_family_flow_of_frontier B e prepared hsmooth lambda hlambda hlambda_one
+    rfs_prepared_family_flow_of_frontier B e prepared lambda
       (hsolutions lambda hlambda hlambda_one prepared hsmooth)
       (hprojected lambda hlambda hlambda_one prepared hsmooth)
   exact ⟨solutions, projected, hcont,
@@ -72,4 +76,4 @@ theorem rfs_preparedFamilyFlowData_of_frontier
       (hinit lambda hlambda hlambda_one prepared hsmooth)
       (fun p => (hdata p).1) (fun p z => (hdata p).2.2.2 z)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

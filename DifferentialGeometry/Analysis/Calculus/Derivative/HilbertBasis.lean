@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped Topology Interval RealInnerProductSpace InnerProductSpace

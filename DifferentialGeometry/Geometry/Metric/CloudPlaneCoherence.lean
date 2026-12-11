@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
-import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+public import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
 theorem normal_projection_coherence_of_cloud_support_meeting
@@ -104,4 +108,4 @@ theorem normal_projection_coherence_of_cloud_support_meeting
   rw [heq]
   exact ht
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

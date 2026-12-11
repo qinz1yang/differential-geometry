@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkEuclidean
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
+
+public section
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 open Classical in
 theorem isPLBall_geometricLink_iff_mem_boundaryComplex_of_isSubdivision [FiniteDimensional ℝ E]
@@ -27,7 +31,7 @@ theorem isPLBall_geometricLink_iff_mem_boundaryComplex_of_isSubdivision [FiniteD
       by_contra hnot
       exact notMem_space_of_notMem_faces (boundaryComplex_faces_subset (n + 1) K) hs hnot hxs hx
     · intro hsB
-      exact (boundaryComplex (n + 1) K).convexHull_subset_space hsB (openSimplex_subset_convexHull s
+      exact (boundaryComplex (n + 1) K).convexHull_subset_space hsB (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s
           hxs)
   have hspos := Finset.card_pos.mpr (K.nonempty_of_mem_faces hs)
   obtain ⟨k, hk⟩ : ∃ k, s.card = k + 1 := ⟨s.card - 1, by omega⟩
@@ -144,5 +148,13 @@ theorem boundaryComplex_space_of_isPLHomeomorphOn {F : Type*}
   · rintro ⟨x, hx, rfl⟩
     exact (mem_boundaryComplex_space_iff_of_isPLHomeomorphOn K L hK hf
       (boundaryComplex_space_subset (n + 1) K hx)).mpr hx
+
+open Classical in
+theorem boundaryComplex_space_of_isPLHomeomorphOn_of_isPLBall [FiniteDimensional ℝ E]
+    [FiniteDimensional ℝ F] {n : ℕ} (K : Geometry.SimplicialComplex ℝ E)
+    (L : Geometry.SimplicialComplex ℝ F) [Finite K.faces] [Finite L.faces]
+    (hK : IsPLBall (n + 1) K.space) {f : E → F} (hf : IsPLHomeomorphOn f K.space L.space) :
+    (boundaryComplex (n + 1) L).space = f '' (boundaryComplex (n + 1) K).space := by
+  exact boundaryComplex_space_of_isPLHomeomorphOn K L hK.isCombinatorialManifoldWithBoundary hf
 
 end DifferentialGeometry.Topology.PiecewiseLinear

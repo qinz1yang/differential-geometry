@@ -1,6 +1,22 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.PUnit
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -113,9 +129,8 @@ theorem isSmoothEmbedding_of_injective_mfderiv
     [IsManifold I ∞ M] [IsManifold J ∞ N]
     {f : M → N} (hf : ContMDiff I J ∞ f) (hinj : Injective f)
     (himm : ∀ x, Injective (mfderiv I J f x))
-    (hdim : Module.finrank ℝ E = Module.finrank ℝ F) : IsSmoothEmbedding I J ∞ f := by
-  have hloc := isLocalDiffeomorph_of_injective_mfderiv f hf himm hdim
-  exact ⟨isImmersion_of_isLocalDiffeomorph hloc,
-    (hloc.isLocalHomeomorph.isOpenEmbedding_of_injective hinj).isEmbedding⟩
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ F) : IsSmoothEmbedding I J ∞ f :=
+  isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
+    (isLocalDiffeomorph_of_injective_mfderiv f hf himm hdim) hinj
 
 end DifferentialGeometry.Topology.Manifold

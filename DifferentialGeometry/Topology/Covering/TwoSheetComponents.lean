@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Covering.DoubleCoverComponents
-import Mathlib.Data.Set.Card
-import Mathlib.Topology.LocalAtTarget
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.Covering.DoubleCoverComponents
+
+@[expose] public section
 
 noncomputable section
 

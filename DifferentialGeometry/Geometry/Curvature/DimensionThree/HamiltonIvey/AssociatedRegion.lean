@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
-import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Associated
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.SelfAdjointRegion
-import DifferentialGeometry.Geometry.Metric.SelfAdjointAssociated
-import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
-import DifferentialGeometry.Bundle.SmoothSubbundle.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Associated
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+public import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.SelfAdjointRegion
+public import DifferentialGeometry.Geometry.Metric.SelfAdjointAssociated
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,10 +43,10 @@ variable {F B : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {HP : Type*} [TopologicalSpace HP] (IP : ModelWithCorners ℝ EP HP)
   [ChartedSpace HP (TotalSpace (F ≃ₗᵢ[ℝ] F) P)]
 
-private local instance selfAdjointNormedAddCommGroup : NormedAddCommGroup (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
+local instance selfAdjointNormedAddCommGroup : NormedAddCommGroup (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
   (selfAdjoint.submodule ℝ (F →L[ℝ] F)).normedAddCommGroup
 
-private local instance selfAdjointNormedSpace : NormedSpace ℝ (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
+local instance selfAdjointNormedSpace : NormedSpace ℝ (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
   (selfAdjoint.submodule ℝ (F →L[ℝ] F)).normedSpace
 
 theorem isParallelClosedConvexFamily_associated_hamiltonIveyRegion
@@ -118,17 +120,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem isClosed_totalSpace_hamiltonIveyRegion {K : ℝ} (hK : 0 < K) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := n)
     letI := S.totalSpaceTopology
     IsClosed {z : TotalSpace (Fin S.rank → ℝ) (fun x => S.fiber x) |
       z.snd ∈ hamiltonIveyRegion K} := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := n)
   let := S.totalSpaceTopology
   let := S.fiberBundle
-  let := S.vector_bundle
+  let := S.vectorPrebundle.toVectorBundle
   let := S.contMDiffVectorBundle
   rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
   intro z hz
@@ -185,24 +187,19 @@ theorem isParallelSet_selfAdjoint_hamiltonIveyRegion
     (cov : CovariantDerivative I F V) (hmetric : cov.IsMetricCompatible)
     (hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞) (K : ℝ) :
     let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     let := S.totalSpaceTopology
     let := S.fiberBundle
-    let := S.vector_bundle
+    let := S.vectorPrebundle.toVectorBundle
     let := S.contMDiffVectorBundle
     (cov.selfAdjoint hmetric).IsParallelSet
       {z : TotalSpace (Fin S.rank → ℝ) (fun x => S.fiber x) |
         z.snd ∈ hamiltonIveyRegion K} := by
-  let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
-  let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
-  let := S.totalSpaceTopology
-  let := S.fiberBundle
-  let := S.vector_bundle
-  let := S.contMDiffVectorBundle
-  let D := HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
-  let hS := HomConnectionGen.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint
+  intro instFiniteDimensional instCompleteSpace S instTotalSpaceTopology instFiberBundle
+    instVectorBundle instContMDiffVectorBundle
+  let D := Connection.HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
+  let hS := Connection.HomBundle.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint
     cov hmetric
   have hinc := (ContMDiff.clm_bundle_of_map
     (φ := fun x => (S.fiber x).subtypeL) S.contMDiff_subtypeVal).mdifferentiable (by simp)
@@ -213,25 +210,19 @@ theorem isParallelSet_selfAdjoint_hamiltonIveyRegion
   let A := fun s => (Z s : V (γ s) →L[ℝ] V (γ s))
   have hA : MDifferentiableOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F →L[ℝ] F))
       (fun s => (⟨γ s, A s⟩ : TotalSpace (F →L[ℝ] F)
-        (fun x => V x →L[ℝ] V x))) (Icc a b) := by
-    intro s hs
-    exact (S.contMDiff_subtypeVal.mdifferentiable (by simp) _).comp_mdifferentiableWithinAt s (hZ s hs)
-  have hApar : ∀ s ∈ Icc a b, D.derivAlongWithin γ A (Icc a b) s = 0 := by
-    intro s hs
-    change D.derivAlongWithin γ (fun r => (S.fiber (γ r)).subtypeL (Z r)) (Icc a b) s = 0
-    rw [CovariantDerivative.derivAlongWithin_clm_section_apply_of_parallel
+        (fun x => V x →L[ℝ] V x))) (Icc a b) := fun s hs =>
+    (S.contMDiff_subtypeVal.mdifferentiable (by simp) _).comp_mdifferentiableWithinAt s (hZ s hs)
+  have hApar : ∀ s ∈ Icc a b, D.derivAlongWithin γ A (Icc a b) s = 0 := fun s hs =>
+    (CovariantDerivative.derivAlongWithin_clm_section_apply_of_parallel
       (D.restrict S hS) D (fun x => (S.fiber x).subtypeL) (hinc (γ s))
-      (congrFun hincpar (γ s)) (hγd s hs) (hZ s hs)]
-    change (S.fiber (γ s)).subtypeL ((cov.selfAdjoint hmetric).derivAlongWithin
-      γ Z (Icc a b) s) = 0
-    rw [hZpar s hs, map_zero]
+      (congrFun hincpar (γ s)) (hγd s hs) (hZ s hs)).trans
+        ((congrArg (S.fiber (γ s)).subtypeL (hZpar s hs)).trans
+          (ContinuousLinearMap.map_zero (S.fiber (γ s)).subtypeL))
   obtain ⟨e, he⟩ := CovariantDerivative.exists_linearIsometryEquiv_conj_of_parallel_endomorphism hmetric
     hcov ht₀ ht hγ hA hApar
   have hconj : (⟨e.conjStarAlgEquiv (Z t₀ : V (γ t₀) →L[ℝ] V (γ t₀)),
-      (Z t₀).property.map e.conjStarAlgEquiv⟩ : selfAdjoint (V (γ t) →L[ℝ] V (γ t))) = Z t := by
-    apply Subtype.ext
-    ext v
-    exact congrArg (fun B => B v) he
+      (Z t₀).property.map e.conjStarAlgEquiv⟩ : selfAdjoint (V (γ t) →L[ℝ] V (γ t))) = Z t :=
+    Subtype.ext (ContinuousLinearMap.ext fun v => congrArg (fun B => B v) he)
   change Z t ∈ hamiltonIveyRegion K
   rw [← hconj]
   exact (mem_hamiltonIveyRegion_conj_iff e (Z t₀) K).mpr hinit
@@ -256,22 +247,22 @@ theorem isParallelClosedConvexFamily_selfAdjoint_hamiltonIveyRegion
     (hcov : ∀ q, CovariantDerivative.ContMDiffCovariantDerivative (cov q) ∞)
     (hdim : Module.finrank ℝ F = 3) {K : ℝ} (hK : 0 < K) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     letI := S.contMDiffVectorBundle
     CovariantDerivative.IsParallelClosedConvexFamily
       (fun q => (cov q).selfAdjoint (hmetric q))
       {z : TotalSpace (Fin S.rank → ℝ) (fun x => S.fiber x) |
         z.snd ∈ hamiltonIveyRegion K} := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
   let := S.totalSpaceTopology
   let := S.fiberBundle
-  let := S.vector_bundle
+  let := S.vectorPrebundle.toVectorBundle
   let := S.contMDiffVectorBundle
   refine ⟨isClosed_totalSpace_hamiltonIveyRegion (I := I) (F := F) (V := V) hK,
     ?_, ?_, ?_⟩
@@ -305,14 +296,14 @@ theorem isParallelClosedConvexFamily_selfAdjoint_exteriorPower_hamiltonIveyRegio
     let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     let := Bundle.ExteriorPower.totalSpaceTopology F V 2
     let := Bundle.ExteriorPower.fiberBundle F V 2
-    let := Bundle.ExteriorPower.vector_bundle F V 2
+    let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let S := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
       (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞)
     let := S.totalSpaceTopology
     let := S.fiberBundle
-    let := S.vector_bundle
+    let := S.vectorPrebundle.toVectorBundle
     let := S.contMDiffVectorBundle
     CovariantDerivative.IsParallelClosedConvexFamily
       (fun q => ((cov q).exteriorPower 2).selfAdjoint ((hmetric q).exteriorPower 2))
@@ -320,7 +311,7 @@ theorem isParallelClosedConvexFamily_selfAdjoint_exteriorPower_hamiltonIveyRegio
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let := Bundle.ExteriorPower.fiberBundle F V 2
-  let := Bundle.ExteriorPower.vector_bundle F V 2
+  let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   apply isParallelClosedConvexFamily_selfAdjoint_hamiltonIveyRegion

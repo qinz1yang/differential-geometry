@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+public section
 
 section
 
@@ -79,7 +83,6 @@ theorem isPreconnected_sphere_inter_coordinate_gt {R : ℝ} (hR : 0 ≤ R) (a : 
       exact ha (ht.2.trans_le ht.1.2)
     simp only [hI, image_empty, union_empty]
     exact isPreconnected_empty
-
 
 theorem isPreconnected_sphere_inter_coordinate_lt {R : ℝ} (hR : 0 ≤ R) (a : ℝ) :
     IsPreconnected (sphere (0 : V) R ∩ {x | x 0 < a}) := by

@@ -1,10 +1,20 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import Batteries.Tactic.OpenPrivate
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+import all DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
+import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+
+public section
 
 noncomputable section
+
+
+open DifferentialGeometry.Geometry.Curvature
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
@@ -13,16 +23,10 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
-open private chartConnectionBilin chartConnectionBilin_apply
-  from DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
-open private chartMetricBilin_eq_sum
-  from DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
+open DifferentialGeometry.Geometry (chartMetricBilin_eq_sum)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -35,12 +39,12 @@ private theorem chartConnectionBilin_differentiableAt
   unfold chartConnectionBilin
   refine DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ => ?_
   have hsum : DifferentiableAt ℝ (fun y => ∑ k : Fin (Module.finrank ℝ E),
-      chartChristoffel g a i j k y • chartModelBasis E k) z := by
+      ChartBridge.Christoffel.chartChristoffel g a i j k y • Analysis.Multilinear.Coordinates.chartModelBasis E k) z := by
     refine DifferentiableAt.fun_sum fun k _ => ?_
     exact (((chartChristoffel_contDiffOn_interior g a i j k).contDiffAt
       (isOpen_interior.mem_nhds hz)).differentiableAt (by simp)).smul_const _
-  exact (ContinuousLinearMap.smulRightL ℝ E (E →L[ℝ] E) (chartCoordCLM E i)).differentiableAt.comp z
-    ((ContinuousLinearMap.smulRightL ℝ E E (chartCoordCLM E j)).differentiableAt.comp z hsum)
+  exact (ContinuousLinearMap.smulRightL ℝ E (E →L[ℝ] E) (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i)).differentiableAt.comp z
+    ((ContinuousLinearMap.smulRightL ℝ E E (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j)).differentiableAt.comp z hsum)
 
 private theorem chartMetricBilin_differentiableAt
     (g : SmoothRiemannianMetric I M) (a : M) {z : E}
@@ -48,11 +52,11 @@ private theorem chartMetricBilin_differentiableAt
     DifferentiableAt ℝ (chartMetricBilin g a) z := by
   have he : chartMetricBilin g a = fun y =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartGramOnE g a i j y • (chartCoordCLM E i).smulRight (chartCoordCLM E j) := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE g a i j y • (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E i).smulRight (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j) := by
     funext y
     ext u v
     simp only [chartMetricBilin_eq_sum, sum_apply, smul_apply,
-      ContinuousLinearMap.smulRight_apply, smul_eq_mul, chartCoordCLM_apply]
+      ContinuousLinearMap.smulRight_apply, smul_eq_mul, DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply]
     apply Finset.sum_congr rfl
     intro i _
     apply Finset.sum_congr rfl
@@ -158,7 +162,7 @@ private theorem metricRm04StandardAt_eq_connectionFormCurvature [I.Boundaryless]
           (tangentSpaceModelContinuousLinearEquiv (I := I) a Y)
           (tangentSpaceModelContinuousLinearEquiv (I := I) a Z))
         (tangentSpaceModelContinuousLinearEquiv (I := I) a W) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [connectionFormCurvature_chartConnectionBilin]
   have hX : (centeredChartTangentEquiv (I := I) a).symm
       (tangentSpaceModelContinuousLinearEquiv (I := I) a X) = X := by
@@ -178,12 +182,9 @@ end DifferentialGeometry.Geometry
 namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
-open private chartConnectionBilin chartConnectionBilin_apply
-  from DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 
 variable {EN HN N E H M : Type*}
   [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
@@ -221,8 +222,8 @@ private theorem chart_gauss_equation_of_inner_map
     have h := (contMDiffAt_iff.mp (hf.contMDiffAt (x := a))).2
     rw [ModelWithCorners.Boundaryless.range_eq_univ, contDiffWithinAt_univ] at h
     exact h.of_le (by decide : (3 : ℕ∞ω) ≤ ∞)
-  have hF2 := hF3.of_le (show (2 : ℕ∞ω) ≤ 3 by norm_num)
-  have hF1 := hF3.differentiableAt (by norm_num)
+  have hF2 : ContDiffAt ℝ 2 F z := hF3.of_le (by decide)
+  have hF1 : DifferentiableAt ℝ F z := hF3.differentiableAt (by decide)
   have hFz : F z = extChartAt I (f a) (f a) := by
     simp only [F, z, writtenInExtChartAt, Function.comp_apply, extChartAt_to_inv]
   have hz : z ∈ interior (extChartAt IN a).target := by
@@ -234,11 +235,12 @@ private theorem chart_gauss_equation_of_inner_map
   have hA : DifferentiableAt ℝ A z := chartConnectionBilin_differentiableAt gN a hz
   have hC : DifferentiableAt ℝ C (F z) := chartConnectionBilin_differentiableAt gM (f a) hFzt
   have hG : DifferentiableAt ℝ G (F z) := chartMetricBilin_differentiableAt gM (f a) hFzt
-  have hJ : ContDiffAt ℝ 2 (fderiv ℝ F) z := hF3.fderiv_right (by norm_num)
+  have hJ : ContDiffAt ℝ 2 (fderiv ℝ F) z := hF3.fderiv_right (by decide)
   have hP : DifferentiableAt ℝ P z :=
-    (hC.comp z hF1).clm_comp (hJ.differentiableAt (by norm_num))
+    (hC.comp z hF1).clm_comp (hJ.differentiableAt (by decide))
   have hGP : DifferentiableAt ℝ (G ∘ F) z := hG.comp z hF1
-  have hpull : ∀ᶠ y in 𝓝 z, ∀ u v, G (F y) (fderiv ℝ F y u) (fderiv ℝ F y v) = K y u v :=
+  have hpull : ∀ᶠ y in 𝓝 z, ∀ u v : EN,
+      G (F y) (fderiv ℝ F y u) (fderiv ℝ F y v) = K y u v :=
     chartMetricBilin_pullback_eventually_of_inner_map hf hmetric a
   have hcompat (y : EN) (hyF : DifferentiableAt ℝ F y)
       (hy : F y ∈ interior (extChartAt I (f a)).target) (U : EN) (u v : E) :
@@ -247,15 +249,15 @@ private theorem chart_gauss_equation_of_inner_map
     rw [fderiv_comp y (chartMetricBilin_differentiableAt gM (f a) hy) hyF,
       ContinuousLinearMap.comp_apply]
     exact chartMetricBilin_fderiv gM (f a) (interior_subset hy) (fderiv ℝ F y U) u v
-  have horth : ∀ᶠ y in 𝓝 z, ∀ U u v,
+  have horth : ∀ᶠ y in 𝓝 z, ∀ U u v : EN,
       (G ∘ F) y (bundleMapCovDeriv A P (fderiv ℝ F) y U u) (fderiv ℝ F y v) = 0 := by
-    filter_upwards [hF2.eventually (by norm_num), isOpen_interior.mem_nhds hz,
+    filter_upwards [hF2.eventually (by decide), isOpen_interior.mem_nhds hz,
       hF1.continuousAt.preimage_mem_nhds (isOpen_interior.mem_nhds hFzt),
       hpull.eventually_nhds] with y hyF hy hyTarget hmetricY
     intro U u v
     have hdf : DifferentiableAt ℝ (fderiv ℝ F) y :=
-      (hyF.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
-    have hfy := hyF.differentiableAt (by norm_num)
+      (hyF.fderiv_right (m := 1) (by decide)).differentiableAt (by decide)
+    have hfy : DifferentiableAt ℝ F y := hyF.differentiableAt (by decide)
     exact bundleMapCovDeriv_orthogonal_of_symmetric hdf
       ((chartMetricBilin_differentiableAt gM (f a) hyTarget).comp y hfy)
       (chartMetricBilin_differentiableAt gN a hy)

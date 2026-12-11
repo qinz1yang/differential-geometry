@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
-import DifferentialGeometry.Topology.Manifold.ParametrizationDerivative
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+public import DifferentialGeometry.Topology.Manifold.ParametrizationDerivative
+
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -7,7 +11,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H P F H' M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

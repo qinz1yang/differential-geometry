@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+
+public section
 
 set_option autoImplicit false
 
@@ -21,8 +25,8 @@ theorem sqrt_le_of_deriv_upper_support
   apply le_of_forall_pos_le_add
   intro delta hdelta
   let eps : ℝ := delta / (t - a + 1)
-  have hta : 0 ≤ t - a := sub_nonneg.mpr ht.1
-  have heps : 0 < eps := div_pos hdelta (by linarith)
+  have : 0 ≤ t - a := sub_nonneg.mpr ht.1
+  have : 0 < eps := div_pos hdelta (by linarith)
   let g : ℝ → ℝ := fun r ↦ Real.sqrt (f r) - (C + eps) * (r - a)
   have hg : ContinuousOn g (Icc a b) :=
     hf.sqrt.sub (continuousOn_const.mul (continuousOn_id.sub continuousOn_const))
@@ -31,8 +35,8 @@ theorem sqrt_le_of_deriv_upper_support
     have hfra : 0 < f r := by
       have hr0 : 0 ≤ r - a := sub_nonneg.mpr hr.1
       have hsqrt : 0 < Real.sqrt (f r) := by
-        have hsub : 0 ≤ (C + eps) * (r - a) := mul_nonneg (by linarith) hr0
-        have hs0 := Real.sqrt_nonneg (f a)
+        have : 0 ≤ (C + eps) * (r - a) := mul_nonneg (by linarith) hr0
+        have := Real.sqrt_nonneg (f a)
         dsimp only [g] at hgr
         linarith
       exact Real.sqrt_pos.mp hsqrt
@@ -46,12 +50,12 @@ theorem sqrt_le_of_deriv_upper_support
     · convert (hderiv.sqrt hphi.ne').sub
         (((hasDerivAt_id r).sub_const a).const_mul (C + eps)) using 1 <;> first | rfl | simp only [mul_one]
     · have hroot : 0 < Real.sqrt (phi r) := Real.sqrt_pos.mpr hphi
-      have hdiv : d / (2 * Real.sqrt (phi r)) ≤ C := by
+      have : d / (2 * Real.sqrt (phi r)) ≤ C := by
         apply (div_le_iff₀ (by positivity : 0 < 2 * Real.sqrt (phi r))).mpr
         rw [heq]
         nlinarith [hd]
       linarith) t ht
-  have hsmall : eps * (t - a) ≤ delta := by
+  have : eps * (t - a) ≤ delta := by
     dsimp only [eps]
     have hden : 0 < t - a + 1 := by linarith
     rw [div_mul_eq_mul_div]

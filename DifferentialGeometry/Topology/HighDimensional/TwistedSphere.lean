@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.ClosedBall.AlexanderTrick
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.ClosedBall.AlexanderTrick
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -179,7 +183,7 @@ theorem lowerHemisphere_eq_upperHemisphere_iff (m : ℕ) (x y : Disk (m + 1)) :
     rw [(diskHeight_eq_zero_iff x).mpr h]
     simp
 
-theorem twisted_sphere_homeomorph {m : ℕ} {X : Type*} [TopologicalSpace X] [T2Space X]
+theorem twisted_sphere_homeomorph {m : ℕ} {X : Type*} [TopologicalSpace X]
     {e₀ e₁ : Disk (m + 1) → X} (h₀ : IsClosedEmbedding e₀) (h₁ : IsClosedEmbedding e₁)
     (hcover : range e₀ ∪ range e₁ = univ)
     (hinter : range e₀ ∩ range e₁ = e₀ '' diskSphere (m + 1))

@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroHomologyMaps
-import Mathlib.Topology.Connected.TotallyDisconnected
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroHomologyMaps
+public import Mathlib.Topology.Connected.TotallyDisconnected
+
+@[expose] public section
 
 /-! # Actual degree-zero homology of a totally disconnected space -/
 

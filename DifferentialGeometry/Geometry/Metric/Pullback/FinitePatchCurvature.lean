@@ -1,16 +1,30 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
 
-/-!
-# Finite metric pullback on actual inverse patches
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+public import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
 
-The source and target opens of a finite partial diffeomorphism give a genuine finite
-bijection. Its pullback metric and sectional curvature retain the original patch derivative.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,13 +44,6 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   {s : ℕ∞ω} {m : ℕ}
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
-  [IsManifold I ∞ M] [IsManifold J ∞ N] in
-private theorem finite_codRestrict_smoothAt {V : Opens N} {f : M → V} {x : M}
-    (hf : ContMDiffAt I J s (fun y => (f y : N)) x) : ContMDiffAt I J s f x := by
-  rw [contMDiffAt_iff] at hf ⊢
-  exact ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hf.1, hf.2⟩
-
 def finitePatchDiffeomorph (Φ : PartialDiffeomorph I J M N s) :
     Diffeomorph I J (⟨Φ.source, Φ.open_source⟩ : Opens M)
       (⟨Φ.target, Φ.open_target⟩ : Opens N) s where
@@ -46,14 +53,14 @@ def finitePatchDiffeomorph (Φ : PartialDiffeomorph I J M N s) :
   right_inv y := Subtype.ext (Φ.right_inv' y.property)
   contMDiff_toFun := by
     intro x
-    apply finite_codRestrict_smoothAt
+    apply Metric.contMDiffAt_of_contMDiffAt_comp_subtypeVal
     change ContMDiffAt I J s
       (fun y : (⟨Φ.source, Φ.open_source⟩ : Opens M) => Φ (y : M)) x
     rw [contMDiffAt_subtype_iff]
     exact Φ.contMDiffOn.contMDiffAt (Φ.open_source.mem_nhds x.property)
   contMDiff_invFun := by
     intro y
-    apply finite_codRestrict_smoothAt
+    apply Metric.contMDiffAt_of_contMDiffAt_comp_subtypeVal
     change ContMDiffAt J I s
       (fun x : (⟨Φ.target, Φ.open_target⟩ : Opens N) => Φ.symm (x : N)) y
     rw [contMDiffAt_subtype_iff]
@@ -88,6 +95,21 @@ theorem finitePatchPullbackMetric_inner (g : SmoothRiemannianMetric J N)
     finitePatchDiffeomorph_mfderiv Φ]
   rfl
 
+theorem finitePatchPullbackMetric_eq_pullback (g : SmoothRiemannianMetric J N)
+    (Φ : PartialDiffeomorph I J M N s) (hms : (m : ℕ∞ω) + 1 ≤ s) :
+    finitePatchPullbackMetric g Φ hms =
+      Bundle.ContMDiffRiemannianMetric.pullback
+        (g.restrictOpen ⟨Φ.target, Φ.open_target⟩) (finitePatchDiffeomorph Φ)
+        (finitePatchDiffeomorph Φ).contMDiff
+        (fun x => by
+          have hs : s ≠ 0 := withTop_ne_zero_of_add_one_le hms
+          rw [← (finitePatchDiffeomorph Φ).mfderivToContinuousLinearEquiv_coe hs]
+          exact ((finitePatchDiffeomorph Φ).mfderivToContinuousLinearEquiv hs x).injective)
+        (by simp) hms := by
+  exact finitePullbackMetric_eq_pullback
+    (g.restrictOpen ⟨Φ.target, Φ.open_target⟩) (finitePatchDiffeomorph Φ)
+    (by simp) hms
+
 section Sectional
 
 variable {J₀ : ModelWithCorners ℝ E H'} [I.Boundaryless] [J₀.Boundaryless]
@@ -114,9 +136,10 @@ theorem finitePatchPullbackMetric_sectional
         (g.restrictOpen ⟨Φ.target, Φ.open_target⟩).inner (f y)
           (mfderiv I J₀ f y a) (mfderiv I J₀ f y b) := by
     exact finitePullbackMetric_inner _ _ _ _ y a b
-  have h := Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_of_pullback
+  have h := Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_of_partialDiffeomorph_pullback
     (finitePatchPullbackMetric g Φ hms) (g.restrictOpen ⟨Φ.target, Φ.open_target⟩)
-    (by exact_mod_cast hm) (by simp) f hmetric x v w
+    (by exact_mod_cast hm) (by simp) f.toPartialDiffeomorph
+    (fun q _ => hmetric q) (Set.mem_univ x) v w
   change _ = (g.restrictOpen ⟨Φ.target, Φ.open_target⟩).sectionalCurvature
     (finitePatchDiffeomorph Φ x) (mfderiv I J₀ (finitePatchDiffeomorph Φ) x v)
       (mfderiv I J₀ (finitePatchDiffeomorph Φ) x w) at h
@@ -131,13 +154,13 @@ private theorem smooth_sectional_mul_gram {P : Type*} [TopologicalSpace P]
   by_cases hden : g.inner x v v * g.inner x w w - (g.inner x v w) ^ 2 = 0
   · have hdep : ¬LinearIndependent ℝ ![v, w] := by
       intro hind
-      have hp := Analysis.bilin_gram_pos_of_linearIndependent
+      have hp := Curvature.Coordinates.MetricJet.bilin_gram_pos_of_linearIndependent
         (B := (g.inner x : E →L[ℝ] E →L[ℝ] ℝ)) (g.symm x)
         (ContinuousLinearMap.isCoercive_of_posDef _ fun a ha => g.pos x a ha) hind
       exact hp.ne' hden
     rw [hden, mul_zero, metricRm04StandardAt_eq_zero_of_not_linearIndependent g x v w hdep]
   · rw [Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
-      Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div,
+      Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div,
       div_mul_cancel₀ _ hden]
 
 theorem finitePatchPullbackMetric_numerator
@@ -158,7 +181,7 @@ theorem finitePatchPullbackMetric_numerator
   rw [finitePatchPullbackMetric_inner, finitePatchPullbackMetric_inner,
     finitePatchPullbackMetric_inner]
   change _ = _ at h
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hrestrict := Curvature.metricRm04StandardAt_restrictOpen g
     (⟨Φ.target, Φ.open_target⟩ : Opens N) (finitePatchDiffeomorph Φ x)
     (mfderiv I J₀ Φ (x : M) v) (mfderiv I J₀ Φ (x : M) w)

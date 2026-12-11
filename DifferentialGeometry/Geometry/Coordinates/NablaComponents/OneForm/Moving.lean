@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Pairing
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -17,7 +22,6 @@ variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 
-
 theorem nabla0SFun_one_eval_coordFrame_expanded
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -25,14 +29,14 @@ theorem nabla0SFun_one_eval_coordFrame_expanded
       (n := (∞ : WithTop ℕ∞)) 1)
     (x₀ : M) (hderiv : ModelDerivEqCoordDeriv0SAt (I := I) X x₀ (fun x => α x))
     (Z : TangentSpace I x₀) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       1 cov X α x₀) (fun _ : Fin 1 => Z) =
       ∑ j : CoordinateIdx (𝕜 := 𝕜) E,
         (coordinateFrameAtToBasis (I := I) x₀).coord j Z *
           (coordDeriv0SAt (I := I) (fun x => X x) x₀ (fun x => α x)
               (fun _ : Fin 1 => j) -
             ∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-              christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+              Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
                 (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
                 x₀ (X x₀) j k *
                 coordComponent0SAt (I := I) (α x₀) (fun _ : Fin 1 => k)) := by
@@ -64,11 +68,11 @@ theorem nabla0SFun_one_eval_of_coordFrame_product
           (dz j * coordComponent0SAt (I := I) (α x₀) (fun _ : Fin 1 => j) +
             z j *
               (∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-                christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+                Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
                   (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
                   x₀ (X x₀) j k *
                   coordComponent0SAt (I := I) (α x₀) (fun _ : Fin 1 => k)))) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       1 cov X α x₀) (fun _ : Fin 1 => Z x₀) =
       mvfderiv (I := I) (fun y : M => α y (fun _ : Fin 1 => Z y)) x₀ (X x₀) -
         α x₀ (fun _ : Fin 1 => (cov (fun y : M => Z y) x₀) (X x₀)) := by
@@ -110,11 +114,11 @@ theorem nabla0SFun_one_eval_of_coordFrame_product_rule
           (dz j * coordComponent0SAt (I := I) (α x₀) (fun _ : Fin 1 => j) +
             z j *
               (∑ k : CoordinateIdx (𝕜 := 𝕜) E,
-                christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
+                Connection.christoffelAlongInFrame cov (coordinateFrameAt (I := I) x₀)
                   (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
                   x₀ (X x₀) j k *
                   coordComponent0SAt (I := I) (α x₀) (fun _ : Fin 1 => k)))) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       1 cov X α x₀) (fun _ : Fin 1 => Z x₀) =
       mvfderiv (I := I) (fun y : M => α y (fun _ : Fin 1 => Z y)) x₀ (X x₀) -
         α x₀ (fun _ : Fin 1 => (cov (fun y : M => Z y) x₀) (X x₀)) := by
@@ -148,7 +152,7 @@ theorem nabla0SFun_one_eval_of_coordFrame_product_rules
       MDifferentiableAt I 𝓘(𝕜, 𝕜)
         (fun y : M => α y (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ j y)) x₀)
     (hZ_diff : MDiffAt (T% Z) x₀) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       1 cov X α x₀) (fun _ : Fin 1 => Z x₀) =
       mvfderiv (I := I) (fun y : M => α y (fun _ : Fin 1 => Z y)) x₀ (X x₀) -
         α x₀ (fun _ : Fin 1 => (cov (fun y : M => Z y) x₀) (X x₀)) := by
@@ -170,7 +174,7 @@ theorem nabla0SFun_one_eval_coordFrame_moving_of_contMDiffSection
     (hdiff_α : ∀ j : CoordinateIdx (𝕜 := 𝕜) E,
       MDifferentiableAt I 𝓘(𝕜, 𝕜)
         (fun y : M => α y (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ j y)) x₀) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       1 cov X α x₀) (fun _ : Fin 1 => Z x₀) =
       mvfderiv (I := I) (fun y : M => α y (fun _ : Fin 1 => Z y)) x₀ (X x₀) -
         α x₀ (fun _ : Fin 1 => (cov (fun y : M => Z y) x₀) (X x₀)) := by
@@ -202,7 +206,7 @@ theorem nabla0SFun_one_eval_coordFrame_moving
       MDifferentiableAt I 𝓘(𝕜, 𝕜)
         (fun y : M => α y (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ j y)) x₀)
     (hZ_diff : MDiffAt (T% Z) x₀) :
-    (nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.nabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       1 cov X α x₀) (fun _ : Fin 1 => Z x₀) =
       mvfderiv (I := I) (fun y : M => α y (fun _ : Fin 1 => Z y)) x₀ (X x₀) -
         α x₀ (fun _ : Fin 1 => (cov Z x₀) (X x₀)) := by
@@ -217,4 +221,4 @@ theorem nabla0SFun_one_eval_coordFrame_moving
   exact nabla0SFun_one_eval_of_coordFrame_product_rules
     (I := I) cov X Z α x₀ hderiv z dz (by intro j; rfl) (by intro j; rfl)
     hdiff_z hdiff_α hZ_diff
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm

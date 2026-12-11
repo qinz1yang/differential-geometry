@@ -1,59 +1,58 @@
-import DifferentialGeometry.Geometry.Metric.RoundPolarAlgebra
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
+public import DifferentialGeometry.Geometry.Metric.RoundPolarAlgebra
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Set DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 open scoped Bundle Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev Sphere3 := Metric.sphere (0 : E4) 1
+abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Sphere3 := Metric.sphere (0 : E4) 1
 
-private local instance ambientDimension : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
-private local instance modelDimension : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-private local instance roundBundleInstance :
+local instance roundBundleInstance :
     RiemannianBundle (fun x : Sphere3 => TangentSpace (𝓡 3) x) := roundBundle
 
-private local instance roundContinuousInstance :
-    IsContinuousRiemannianBundle E3 (fun x : Sphere3 => TangentSpace (𝓡 3) x) :=
+local instance roundContinuousInstance :
+    IsContinuousRiemannianBundle DifferentialGeometry.Geometry.Metric.E3 (fun x : Sphere3 => TangentSpace (𝓡 3) x) :=
   ⟨roundMetric.inner, roundMetric.contMDiff.continuous, fun _ _ _ => rfl⟩
 
-private local instance roundPseudo : PseudoEMetricSpace Sphere3 :=
+local instance roundPseudo : PseudoEMetricSpace Sphere3 :=
   PseudoEMetricSpace.ofRiemannianMetric (𝓡 3) Sphere3
 
-private local instance roundRiemannianInstance : IsRiemannianManifold (𝓡 3) Sphere3 :=
+local instance roundRiemannianInstance : IsRiemannianManifold (𝓡 3) Sphere3 :=
   ⟨fun _ _ => rfl⟩
 
-private local instance roundCompleteInstance :
+local instance roundCompleteInstance :
     @CompleteSpace Sphere3 (@PseudoEMetricSpace.toUniformSpace _ roundPseudo) :=
   @complete_of_compact Sphere3 (@PseudoEMetricSpace.toUniformSpace _ roundPseudo) inferInstance
 
-private theorem round_metric_norm :
-    DifferentialGeometry.Geometry.Riemannian.IsMetricNorm
+theorem round_metric_norm :
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm
       (roundMetric (E := E4) (n := 3)) := round_enorm
 
-private def normalizedFrame (p : Sphere3) : E3 ≃L[ℝ] E3 :=
-  ((LinearEquiv.smulOfNeZero ℝ E3 (Real.sqrt 2)⁻¹
+def normalizedFrame (p : Sphere3) : DifferentialGeometry.Geometry.Metric.E3 ≃L[ℝ] DifferentialGeometry.Geometry.Metric.E3 :=
+  ((LinearEquiv.smulOfNeZero ℝ DifferentialGeometry.Geometry.Metric.E3 (Real.sqrt 2)⁻¹
       (inv_ne_zero (Real.sqrt_ne_zero'.mpr (by norm_num)))).toContinuousLinearEquiv).trans
     (normalFrame (roundMetric (E := E4) (n := 3)) p)
 
-private theorem normalizedFrame_apply (p : Sphere3) (x : E3) :
+private theorem normalizedFrame_apply (p : Sphere3) (x : DifferentialGeometry.Geometry.Metric.E3) :
     normalizedFrame p x =
       (Real.sqrt 2)⁻¹ • normalFrame (roundMetric (E := E4) (n := 3)) p x := by
   change normalFrame (roundMetric (E := E4) (n := 3)) p ((Real.sqrt 2)⁻¹ • x) = _
@@ -61,19 +60,19 @@ private theorem normalizedFrame_apply (p : Sphere3) (x : E3) :
 
 def roundNormalMap (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
     (x : EuclideanSpace ℝ (Fin 3)) : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
-  expMapIntrinsic (roundMetric (E := E4) (n := 3)) round_metric_norm p
+  Exponential.Intrinsic.Geodesic.expMapIntrinsic (roundMetric (E := E4) (n := 3)) round_metric_norm p
     (normalizedFrame p x)
 
 theorem roundNormalMap_smooth (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (roundNormalMap p) :=
-  (intrinsicFiber_smooth (roundMetric (E := E4) (n := 3)) round_metric_norm p).comp
+  (Exponential.Intrinsic.intrinsicFiber_smooth (roundMetric (E := E4) (n := 3)) round_metric_norm p).comp
     (normalizedFrame p).toContinuousLinearMap.contMDiff
 
 @[simp] theorem roundNormalMap_zero
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) : roundNormalMap p 0 = p := by
   unfold roundNormalMap
   rw [map_zero]
-  exact expMapIntrinsic_zero _ round_metric_norm p
+  exact Exponential.expMapIntrinsic_zero _ round_metric_norm p
 
 theorem roundNormalMap_mfderiv_zero
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
@@ -81,25 +80,25 @@ theorem roundNormalMap_mfderiv_zero
     mfderiv (𝓡 3) (𝓡 3) (roundNormalMap p) 0 v =
       (Real.sqrt 2)⁻¹ • normalFrame (roundMetric (E := EuclideanSpace ℝ (Fin 4))
         (n := 3)) p v := by
-  let F : E3 → Sphere3 := fun x =>
-    expMapIntrinsic (roundMetric (E := E4) (n := 3)) round_metric_norm p x
-  let L : E3 →L[ℝ] E3 := (normalizedFrame p).toContinuousLinearMap
+  let F : DifferentialGeometry.Geometry.Metric.E3 → Sphere3 := fun x =>
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (roundMetric (E := E4) (n := 3)) round_metric_norm p x
+  let L : DifferentialGeometry.Geometry.Metric.E3 →L[ℝ] DifferentialGeometry.Geometry.Metric.E3 := (normalizedFrame p).toContinuousLinearMap
   have hF : MDifferentiableAt (𝓡 3) (𝓡 3) F (L 0) := by
     rw [map_zero]
-    exact (intrinsicFiber_smooth (roundMetric (E := E4) (n := 3))
+    exact (Exponential.Intrinsic.intrinsicFiber_smooth (roundMetric (E := E4) (n := 3))
       round_metric_norm p).contMDiffAt.mdifferentiableAt (by decide)
   have hLs : ContMDiff (𝓡 3) (𝓡 3) ∞ L := L.contMDiff
   have hL : MDifferentiableAt (𝓡 3) (𝓡 3) L 0 :=
     hLs.contMDiffAt.mdifferentiableAt (by decide)
   have hc := mfderiv_comp (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) 0 hF hL
-  have hFd : mfderiv (𝓡 3) (𝓡 3) F (L 0) = ContinuousLinearMap.id ℝ E3 := by
+  have hFd : mfderiv (𝓡 3) (𝓡 3) F (L 0) = ContinuousLinearMap.id ℝ DifferentialGeometry.Geometry.Metric.E3 := by
     rw [map_zero]
-    exact mfderiv_expMapIntrinsic_at_zero _ round_metric_norm p
+    exact Exponential.Smoothness.AtZero.mfderiv_expMapIntrinsic_at_zero _ round_metric_norm p
   have hLd : mfderiv (𝓡 3) (𝓡 3) L 0 = L := by
     exact L.mfderiv_eq
   rw [hFd, hLd] at hc
   have hv : mfderiv (𝓡 3) (𝓡 3) (roundNormalMap p) 0 v = normalizedFrame p v := by
-    with_unfolding_all exact congrArg (fun D : E3 →L[ℝ] E3 => D v) hc
+    with_unfolding_all exact congrArg (fun D : DifferentialGeometry.Geometry.Metric.E3 →L[ℝ] DifferentialGeometry.Geometry.Metric.E3 => D v) hc
   exact hv.trans (normalizedFrame_apply p v)
 
 theorem roundNormalMap_val
@@ -188,7 +187,7 @@ private theorem roundExpression_fderiv (p : F) (K : E →L[ℝ] F) {x : E} (hx :
 
 end AmbientCalculus
 
-private def normalAmbientFrame (p : Sphere3) : E3 →ₗᵢ[ℝ] E4 where
+private def normalAmbientFrame (p : Sphere3) : DifferentialGeometry.Geometry.Metric.E3 →ₗᵢ[ℝ] E4 where
   toLinearMap := (dIncl (n := 3) p).toLinearMap.comp
     (normalFrame (roundMetric (E := E4) (n := 3)) p).toLinearEquiv.toLinearMap
   norm_map' x := by
@@ -219,8 +218,8 @@ theorem roundNormalMap_fderiv
   rw [roundNormalMap_ambient_eq]
   exact roundExpression_fderiv (p : E4) (normalAmbientFrame p).toContinuousLinearMap hx v
 
-private def precompLinear (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 Sphere3 ∞)
-    (L : E3 ≃L[ℝ] E3) : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 Sphere3 ∞ where
+def precompLinear (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) DifferentialGeometry.Geometry.Metric.E3 Sphere3 ∞)
+    (L : DifferentialGeometry.Geometry.Metric.E3 ≃L[ℝ] DifferentialGeometry.Geometry.Metric.E3) : PartialDiffeomorph (𝓡 3) (𝓡 3) DifferentialGeometry.Geometry.Metric.E3 Sphere3 ∞ where
   toFun := fun z => Φ (L z)
   invFun := fun q => L.symm (Φ.symm q)
   source := L ⁻¹' Φ.source
@@ -251,23 +250,23 @@ def roundNormalDiffeomorph
   precompLinear (standardDiagonalInverseBranch (roundMetric (E := E4) (n := 3)) round_metric_norm p).fixedBasePartialDiffeomorph
     (normalizedFrame p)
 
-theorem roundNormalDiffeomorph_apply (p : Sphere3) (x : E3) :
+theorem roundNormalDiffeomorph_apply (p : Sphere3) (x : DifferentialGeometry.Geometry.Metric.E3) :
     roundNormalDiffeomorph p x = roundNormalMap p x := rfl
 
-private theorem roundNormalDiffeomorph_zero_mem (p : Sphere3) :
-    (0 : E3) ∈ (roundNormalDiffeomorph p).source := by
+theorem roundNormalDiffeomorph_zero_mem (p : Sphere3) :
+    (0 : DifferentialGeometry.Geometry.Metric.E3) ∈ (roundNormalDiffeomorph p).source := by
   change normalizedFrame p 0 ∈
     (standardDiagonalInverseBranch (roundMetric (E := E4) (n := 3)) round_metric_norm p).fixedBasePartialDiffeomorph.source
   rw [map_zero]
   exact DiagonalInverseBranch.fixedBasePartialDiffeomorph_zero_mem_source _
 
-private def roundNormalChart (p : Sphere3) : NormalBallChart (I := 𝓡 3) p := by
+def roundNormalChart (p : Sphere3) : Exponential.NormalBall.NormalBallChart (I := 𝓡 3) p := by
   let Φ := roundNormalDiffeomorph p
   have hex := Metric.isOpen_iff.mp Φ.open_source 0 (roundNormalDiffeomorph_zero_mem p)
   let r := hex.choose
   have hr : 0 < r := hex.choose_spec.1
   have hsub : Metric.ball 0 r ⊆ Φ.source := hex.choose_spec.2
-  exact NormalBallChart.ofHigher hr Φ hsub (roundNormalMap_zero p)
+  exact Exponential.NormalBall.NormalBallChart.ofHigher hr Φ hsub (roundNormalMap_zero p)
 
 private theorem roundNormalChart_apply (p : Sphere3) :
     (roundNormalChart p).hom = roundNormalMap p := rfl
@@ -275,16 +274,13 @@ private theorem roundNormalChart_apply (p : Sphere3) :
 def roundNormalRadius (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) : ℝ :=
   (roundNormalChart p).radius / 4
 
-theorem roundNormalRadius_pos (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
-    0 < roundNormalRadius p := div_pos (roundNormalChart p).radius_pos (by norm_num)
-
 theorem ball_subset_roundNormalDiffeomorph_source
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (roundNormalRadius p) ⊆
       (roundNormalDiffeomorph p).source := by
   intro x hx
   apply (roundNormalChart p).ball_subset
-  apply Metric.ball_subset_ball (show roundNormalRadius p ≤ (roundNormalChart p).radius from ?_) hx
+  apply _root_.Metric.ball_subset_ball (show roundNormalRadius p ≤ (roundNormalChart p).radius from ?_) hx
   dsimp only [roundNormalRadius]
   linarith [(roundNormalChart p).radius_pos]
 
@@ -305,7 +301,7 @@ theorem roundNormalMetric_inner
     (scaleMetric 2 (by norm_num) (roundMetric (E := E4) (n := 3))) x
     (by simpa [roundNormalRadius, Metric.mem_ball, dist_zero_right] using hx) v w
   simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply,
-    NormalBallChart.metric_apply, roundNormalChart_apply] at h
+    Exponential.NormalBall.NormalBallChart.metric_apply, roundNormalChart_apply] at h
   with_unfolding_all exact h
 
 theorem roundNormalMetric_inner_fderiv
@@ -323,18 +319,18 @@ theorem roundNormalMetric_inner_fderiv
   have hc := mfderiv_comp (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓘(ℝ, E4)) x
     hcoe ((roundNormalMap_smooth p).contMDiffAt.mdifferentiableAt (by decide))
   rw [mfderiv_eq_fderiv] at hc
-  have hD (z : E3) :
+  have hD (z : DifferentialGeometry.Geometry.Metric.E3) :
       dIncl (n := 3) (roundNormalMap p x)
           (mfderiv (𝓡 3) (𝓡 3) (roundNormalMap p) x z) =
         fderiv ℝ (fun y => (roundNormalMap p y : E4)) x z := by
-    exact (congrArg (fun D : E3 →L[ℝ] E4 => D z) hc).symm
+    exact (congrArg (fun D : DifferentialGeometry.Geometry.Metric.E3 →L[ℝ] E4 => D z) hc).symm
   rw [roundNormalMetric_inner p hx, roundMetric_inner, hD, hD]
 
 @[simp] theorem roundNormalMetric_inner_zero
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
     (v w : EuclideanSpace ℝ (Fin 3)) :
     (roundNormalMetric p).inner 0 v w = ⟪v, w⟫_ℝ := by
-  rw [roundNormalMetric_inner p (by simpa using roundNormalRadius_pos p)]
+  rw [roundNormalMetric_inner p (by rw [norm_zero]; exact div_pos (roundNormalChart p).radius_pos (by norm_num))]
   with_unfolding_all rw [roundNormalMap_mfderiv_zero, roundNormalMap_mfderiv_zero,
     roundNormalMap_zero]
   simp only [map_smul, smul_apply, smul_eq_mul, normalFrame_inner]
@@ -355,4 +351,4 @@ theorem roundNormalMetric_inner_eq_radialBilinearForm
     (norm_eq_of_mem_sphere p)
     (fun z => dIncl_orth p (normalFrame (roundMetric (E := E4) (n := 3)) p z)) hx v w
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

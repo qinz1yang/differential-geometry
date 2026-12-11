@@ -1,14 +1,18 @@
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Instances.AddCircle.Real
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 noncomputable section
 
 open Set Topology Function
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Topology.SphereSeparation
 
 private def bicollarPhase (z : ℝ) : ℝ := min 1 (max 0 ((z + 1) / 2))
 
@@ -378,4 +382,4 @@ theorem path_meets_bicollar_center
     (f.continuous.comp γ.continuous) ⟨le_of_lt hneg, le_of_lt hpos⟩
   exact ⟨t, (hfzero (γ t)).mp ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Topology.SphereSeparation

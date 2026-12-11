@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Existence
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
+module
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Existence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Extension
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -12,14 +16,13 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase
+
 
 open Set
-open scoped Manifold ContDiff NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open scoped _root_.Manifold ContDiff NNReal
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential.NormalBall
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -31,7 +34,7 @@ variable [NeZero (Module.finrank Real E)]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 noncomputable def normalAccel
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (z : E × E) : E := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
@@ -41,40 +44,32 @@ noncomputable def normalAccel
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   exact -tangentSpaceModelContinuousLinearEquiv
     (I := modelWithCornersSelf Real E) z.1
-    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
-      (I := modelWithCornersSelf Real E) (normalTotal (I := I) Y x)
+    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+      (I := modelWithCornersSelf Real E) (NormalCoordinates.Metric.normalTotal (I := I) Y x)
       (constantModelVectorField z.2) z.1)
       ((tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real E) z.1).symm z.2))
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem normalAccel_zero
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     normalAccel (I := I) Y x (0 : E × E) = 0 := by
   unfold normalAccel
   change -tangentSpaceModelContinuousLinearEquiv
     (I := modelWithCornersSelf Real E) (0 : E)
-    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
-      (I := modelWithCornersSelf Real E) (normalTotal (I := I) Y x)
+    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection
+      (I := modelWithCornersSelf Real E) (NormalCoordinates.Metric.normalTotal (I := I) Y x)
       (constantModelVectorField (0 : E)) (0 : E))
       ((tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real E) (0 : E)).symm (0 : E))) = 0
-  rw [DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_apply]
-  have hz :
-      DifferentialGeometry.Geometry.Connection.leviCivitaConnectionAt (I := 𝓘(Real, E))
-        (normalTotal (I := I) Y x) (constantModelVectorField (0 : E))
-        (0 : E)
-        ((tangentSpaceModelContinuousLinearEquiv
-          (I := modelWithCornersSelf Real E) (0 : E)).symm (0 : E)) = 0 :=
-    ContinuousLinearMap.map_zero _
-  rw [hz, map_zero, neg_zero]
+  simp only [map_zero, neg_zero]
 
 def normalPhaseBox (r : Real) (R : ℝ≥0) : Set (E × E) :=
   {z | z.1 ∈ Metric.ball (0 : E) r ∧ ‖z.2‖ ≤ (R : Real)}
 
 def normalPhaseK
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) (R : ℝ≥0) : ℝ≥0 where
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) (R : ℝ≥0) : ℝ≥0 where
   val := (6 * (h.metricC 1) ^ 2 + 3 * h.metricC 2) * (R : Real) ^ 2 +
     6 * h.metricC 1 * (R : Real)
   property := by
@@ -88,8 +83,8 @@ def normalPhaseK
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalPhaseK_mono
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     {R S : ℝ≥0} (hRS : R ≤ S) : normalPhaseK h R ≤ normalPhaseK h S := by
   apply NNReal.coe_le_coe.mp
   have hRS' : (R : ℝ) ≤ (S : ℝ) := by exact_mod_cast hRS
@@ -107,7 +102,7 @@ theorem normalPhaseK_mono
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalAccel_eq
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -116,10 +111,10 @@ theorem normalAccel_eq
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     ∀ (z : E × E), z.1 ∈ Metric.ball (0 : E)
       (expMapC2Radius (I := I) Y.metric x / 4) →
-    ∀ hco : IsCoercive (normalCoordMetric (I := I) Y x z.1),
+    ∀ hco : IsCoercive (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z.1),
       normalAccel (I := I) Y x z =
-        -MetricKoszul.koszulVec hco
-          (fderiv Real (normalCoordMetric (I := I) Y x) z.1) z.2 z.2 := by
+        -Geodesic.Equation.koszulVec hco
+          (fderiv Real (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x) z.1) z.2 z.2 := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -128,11 +123,11 @@ theorem normalAccel_eq
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hz hco
   unfold normalAccel
-  rw [normal_cov_eq (I := I) Y x z.1 hz hco z.2 z.2]
+  rw [NormalCoordinates.Metric.normal_cov_eq (I := I) Y x z.1 hz hco z.2 z.2]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalPhase_eq_spray
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -142,9 +137,9 @@ theorem normalPhase_eq_spray
     ∀ (z : E × E),
       z.1 ∈ Metric.ball (0 : E)
         (expMapC2Radius (I := I) Y.metric x / 4) →
-      ∀ _hco : IsCoercive (normalCoordMetric (I := I) Y x z.1),
+      ∀ _hco : IsCoercive (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z.1),
         PhaseFlow.phaseField (normalAccel (I := I) Y x) z =
-          MetricKoszul.metricSpray (normalCoordMetric (I := I) Y x) z := by
+          Geodesic.Equation.MetricSpray.metricSpray (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x) z := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -152,14 +147,14 @@ theorem normalPhase_eq_spray
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hz hco
-  rw [MetricKoszul.metricSpray_eq _ _ hco]
+  rw [Geodesic.Equation.metricSpray_eq _ _ hco]
   change (z.2, normalAccel (I := I) Y x z) = _
   rw [normalAccel_eq (I := I) Y x z hz hco]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalAccel_norm
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
     (hrMetric : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) (h.radius k x))
@@ -182,8 +177,8 @@ theorem normalAccel_norm
   rw [normalAccel_eq (I := I) (X.obj k) x z (hrQuarter hz.1)
     ((h.metric_equiv k x).coercive (hrMetric hz.1)), norm_neg]
   calc
-    ‖MetricKoszul.koszulVec ((h.metric_equiv k x).coercive (hrMetric hz.1))
-        (fderiv Real (normalCoordMetric (I := I) (X.obj k) x) z.1) z.2 z.2‖ ≤
+    ‖Geodesic.Equation.koszulVec ((h.metric_equiv k x).coercive (hrMetric hz.1))
+        (fderiv Real (NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) x) z.1) z.2 z.2‖ ≤
         3 * h.metricC 1 * ‖z.2‖ * ‖z.2‖ :=
       h.koszul_vec_norm_le k x (hrMetric hz.1) z.2 z.2
     _ ≤ 3 * h.metricC 1 * (R : Real) * (R : Real) := by
@@ -195,8 +190,8 @@ theorem normalAccel_norm
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalAccel_lip
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
     (hrMetric : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) (h.radius k x))
@@ -221,8 +216,8 @@ theorem normalAccel_lip
       Metric.ball (0 : E) (expMapC2Radius (I := I) (X.obj k).metric x) := by
     change Metric.ball (0 : E)
       (expMapC2Radius (I := I) (X.obj k).metric x / 4) ⊆
-        (normalBall (I := I) (X.obj k) x : Set E)
-    exact normalInner_sub (I := I) (X.obj k) x
+        (NormalCoordinates.Metric.normalBall (I := I) (X.obj k) x : Set E)
+    exact NormalCoordinates.Metric.normalInner_sub (I := I) (X.obj k) x
   have hrExp : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) (expMapC2Radius (I := I) (X.obj k).metric x) :=
     hrQuarter.trans hquarter
@@ -243,8 +238,8 @@ theorem normalAccel_lip
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalDiag_approx
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
     (hrMetric : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) (h.radius k x))
@@ -270,8 +265,8 @@ theorem normalDiag_approx
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_normalFlow
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (k : Nat) (x : (X.obj k).M) {r : Real}
     (hrMetric : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) (h.radius k x))
@@ -432,7 +427,7 @@ theorem chartAccel_norm (g : SmoothRiemannianMetric I M) {p : M}
   rw [c.accel_eq g z (hrQuarter hz.1)
     (b.equiv.coercive g (hrMetric hz.1)), norm_neg]
   calc
-    ‖MetricKoszul.koszulVec
+    ‖Geodesic.Equation.koszulVec
         (b.equiv.coercive g (hrMetric hz.1))
         (fderiv Real (c.metric g) z.1) z.2 z.2‖ ≤
         3 * b.C 1 * ‖z.2‖ * ‖z.2‖ :=
@@ -459,7 +454,7 @@ theorem chartAccel_lip (g : SmoothRiemannianMetric I M) {p : M}
       Metric.ball (0 : E) c.radius := by
     have hlt : c.radius / 4 < c.radius := by
       nlinarith [c.radius_pos]
-    exact Metric.ball_subset_ball hlt.le
+    exact _root_.Metric.ball_subset_ball hlt.le
   have hrChart : Metric.ball (0 : E) r ⊆
       Metric.ball (0 : E) c.radius :=
     hrQuarter.trans hinner
@@ -609,5 +604,5 @@ end ChartPhase
 
 end ControlledChartPhase
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase

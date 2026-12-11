@@ -2,15 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.Unimodularity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.Unimodularity
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function MeasureTheory MeasureTheory.Measure
 open scoped ENNReal Pointwise
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.HomogeneousSpaceMeasure
+namespace DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient
 
 variable {G : Type*} [Group G]
 
@@ -51,13 +55,9 @@ def rightEquiv (Γ : Subgroup G) (g : G) : FrameQuotient Γ ≃ FrameQuotient Γ
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 variable [MeasurableSpace G] [BorelSpace G]
 
-omit [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] in
-theorem measurable_projection (Γ : Subgroup G) : Measurable (projection Γ) :=
-  measurable_quotient_mk''
-
 theorem measurable_right (Γ : Subgroup G) (g : G) : Measurable (right Γ g) := by
   apply measurable_from_quotient.mpr
-  exact (measurable_projection Γ).comp (continuous_mul_const g).measurable
+  exact (show Measurable (projection Γ) from measurable_quotient_mk'').comp (continuous_mul_const g).measurable
 
 def rightMeasurableEquiv (Γ : Subgroup G) (g : G) : FrameQuotient Γ ≃ᵐ FrameQuotient Γ where
   toEquiv := rightEquiv Γ g
@@ -79,8 +79,10 @@ theorem quotientMeasure_eq {D : Set G} (hD : IsFundamentalDomain Γ D μ) :
 theorem quotientMeasure_apply {D : Set G} (hD : IsFundamentalDomain Γ D μ)
     {U : Set (FrameQuotient Γ)} (hU : MeasurableSet U) :
     quotientMeasure μ Γ U = μ (projection Γ ⁻¹' U ∩ D) := by
-  rw [quotientMeasure_eq μ Γ hD, Measure.map_apply (measurable_projection Γ) hU,
-    Measure.restrict_apply ((measurable_projection Γ) hU)]
+  rw [quotientMeasure_eq μ Γ hD,
+    Measure.map_apply (show Measurable (projection Γ) from measurable_quotient_mk'') hU,
+    Measure.restrict_apply
+      ((show Measurable (projection Γ) from measurable_quotient_mk'') hU)]
 
 theorem quotientMeasure_univ : quotientMeasure μ Γ univ = covolume Γ G μ := by
   obtain ⟨D, hD⟩ := hfd.ExistsIsFundamentalDomain
@@ -131,7 +133,7 @@ theorem isProbabilityMeasure_probabilityMeasure
     (hfin : covolume Γ G μ ≠ ⊤) (hpos : covolume Γ G μ ≠ 0) :
     IsProbabilityMeasure (probabilityMeasure μ Γ) where
   measure_univ := by
-    rw [probabilityMeasure, Measure.smul_apply, quotientMeasure_univ]
+    rw [probabilityMeasure, smul_apply, quotientMeasure_univ]
     exact ENNReal.inv_mul_cancel hpos hfin
 
 theorem probabilityMeasure_right (g : G) :
@@ -145,7 +147,7 @@ omit [IsMulRightInvariant μ] in
 theorem probabilityMeasure_null_iff (hfin : covolume Γ G μ ≠ ⊤)
     {U : Set (FrameQuotient Γ)} (hU : MeasurableSet U) :
     probabilityMeasure μ Γ U = 0 ↔ μ (projection Γ ⁻¹' U) = 0 := by
-  rw [probabilityMeasure, Measure.smul_apply]
+  rw [probabilityMeasure, smul_apply]
   change (covolume Γ G μ)⁻¹ * quotientMeasure μ Γ U = 0 ↔ _
   rw [mul_eq_zero, ENNReal.inv_eq_zero, or_iff_right hfin, quotientMeasure_null_iff μ Γ hU]
 
@@ -160,13 +162,13 @@ theorem exists_invariant_probability (Γ : Subgroup (PO n 1))
       (∀ g : PO n 1, MeasurePreserving (right Γ g) ν ν) ∧
       (∀ U : Set (FrameQuotient Γ), MeasurableSet U →
         (ν U = 0 ↔ volume (projection Γ ⁻¹' U) = 0)) := by
-  let : Countable Γ := DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.countable_of_isDiscrete Γ disc
+  let : Countable Γ := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.countable_of_isDiscrete Γ disc
   let : IsMulRightInvariant (volume : Measure (PO n 1)) :=
-    LatticeMeasure.volume_isMulRightInvariant Γ disc hcov
+    GroupQuotient.volume_isMulRightInvariant Γ disc hcov
   exact ⟨probabilityMeasure volume Γ,
-    isProbabilityMeasure_probabilityMeasure volume Γ hcov (DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.covolume_ne_zero Γ disc),
+    isProbabilityMeasure_probabilityMeasure volume Γ hcov (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.covolume_ne_zero Γ disc),
     probabilityMeasure_right volume Γ, fun _ hU => probabilityMeasure_null_iff volume Γ hcov hU⟩
 
 end PO
 
-end DifferentialGeometry.HomogeneousSpaceMeasure
+end DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient

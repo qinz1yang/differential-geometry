@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 set_option autoImplicit false
@@ -38,17 +42,10 @@ private theorem mfderiv_subtype_val_opensTangentEquiv
   exact tangentSpaceModelContinuousLinearEquiv_apply (I := 𝓡 n) (x : Q) v
 
 omit [NeZero n] in
-private theorem sphereDiffeo_symm_apply (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1) :
-    sphereDiffeo (n := n) e.symm (sphereDiffeo (n := n) e x) = x := by
-  apply Subtype.ext
-  rw [sphereDiffeo_coe, sphereDiffeo_coe]
-  exact e.symm_apply_apply x
-
-omit [NeZero n] in
 private theorem sphereDiffeo_apply_symm (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1) :
-    sphereDiffeo (n := n) e (sphereDiffeo (n := n) e.symm x) = x := by
+    DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) e.symm x) = x := by
   apply Subtype.ext
-  rw [sphereDiffeo_coe, sphereDiffeo_coe]
+  rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
   exact e.apply_symm_apply x
 
 omit [FiniteDimensional ℝ E] [NeZero n] in
@@ -60,6 +57,7 @@ private theorem roundInner_congr {p q : sphere (0 : E) 1} (h : p = q)
 
 namespace RoundSphereQuotient
 
+omit [NeZero n] in
 theorem gQuot_inner_proj (D : RoundSphereQuotient E n) (y : sphere (0 : E) 1)
     (V W : TangentSpace (𝓡 n) y) :
     D.gQuot.inner (D.proj y) (mfderiv (𝓡 n) (𝓡 n) D.proj y V)
@@ -79,7 +77,7 @@ theorem gQuot_inner_proj (D : RoundSphereQuotient E n) (y : sphere (0 : E) 1)
             (opensTangentEquiv S.baseNeighborhood xW (mfderiv (𝓡 n) (𝓡 n) D.proj y W))) := by
     have hgm : D.gm (D.proj y) (mfderiv (𝓡 n) (𝓡 n) D.proj y V)
           (mfderiv (𝓡 n) (𝓡 n) D.proj y W)
-        = (Diffeomorph.pullbackMetric
+        = (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
             ((roundMetric (E := E) (n := n)).restrictOpen S.sphereNeighborhood)
             S.localSection).inner xW
               (opensTangentEquiv S.baseNeighborhood xW (mfderiv (𝓡 n) (𝓡 n) D.proj y V))
@@ -107,23 +105,23 @@ theorem gQuot_inner_proj (D : RoundSphereQuotient E n) (y : sphere (0 : E) 1)
     exact h.symm
   have hA_app : ∀ w : TangentSpace (𝓡 n) y,
       mfderiv (𝓡 n) (𝓡 n) D.proj (S.toSphere xW)
-          (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) (D.ρ γ)) y w)
+          (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)) y w)
         = mfderiv (𝓡 n) (𝓡 n) D.proj y w := by
     intro w
     have h := mfderiv_comp_apply y
       (show MDifferentiableAt (𝓡 n) (𝓡 n) D.proj
-          (sphereDiffeo (n := n) (D.ρ γ) y) from by
+          (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ) y) from by
         rw [hγ]
         exact hproj_y')
-      ((sphereDiffeo (n := n) (D.ρ γ)).contMDiff.mdifferentiableAt h0) w
-    have hfun : D.proj ∘ (sphereDiffeo (n := n) (D.ρ γ) : sphere (0 : E) 1 → sphere (0 : E) 1)
+      ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)).contMDiff.mdifferentiableAt h0) w
+    have hfun : D.proj ∘ (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ) : sphere (0 : E) 1 → sphere (0 : E) 1)
         = D.proj := funext (fun z => D.proj_smul γ z)
     rw [hfun, hγ] at h
     exact h.symm
   have hB : ∀ a : TangentSpace (𝓡 n) y,
       mfderiv (𝓡 n) (𝓡 n) S.toSphere xW
           (opensTangentEquiv S.baseNeighborhood xW (mfderiv (𝓡 n) (𝓡 n) D.proj y a))
-        = mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) (D.ρ γ)) y a := by
+        = mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)) y a := by
     intro a
     have h1 : mfderiv (𝓡 n) (𝓡 n) D.proj (S.toSphere xW)
         (mfderiv (𝓡 n) (𝓡 n) S.toSphere xW
@@ -133,10 +131,11 @@ theorem gQuot_inner_proj (D : RoundSphereQuotient E n) (y : sphere (0 : E) 1)
         mfderiv_subtype_val_opensTangentEquiv S.baseNeighborhood xW]
     exact hA'inj (h1.trans (hA_app a).symm)
   rw [hB V, hB W]
-  exact (roundInner_congr hγ.symm (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) (D.ρ γ)) y V)
-      (mfderiv (𝓡 n) (𝓡 n) (sphereDiffeo (n := n) (D.ρ γ)) y W)).symm.trans
+  exact (roundInner_congr hγ.symm (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)) y V)
+      (mfderiv (𝓡 n) (𝓡 n) (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)) y W)).symm.trans
     (roundInner_sphereDiffeo (E := E) (n := n) (D.ρ γ) y V W)
 
+omit [NeZero n] in
 theorem exists_partialDiffeomorph_gQuot_inner (D : RoundSphereQuotient E n) (x₀ : D.Q) :
     ∃ e : PartialDiffeomorph (𝓡 n) (𝓡 n) (sphere (0 : E) 1) D.Q ∞,
       x₀ ∈ e.target ∧ ∀ y ∈ e.source, ∀ (V W : TangentSpace (𝓡 n) y),

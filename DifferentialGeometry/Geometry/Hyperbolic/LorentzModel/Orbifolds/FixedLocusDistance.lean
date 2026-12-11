@@ -2,19 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialDeformation
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Axis
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.FixedLocusDistance
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open HyperbolicConvexity OrbifoldStrata FixedLocusGeometry LorentzExtremal
-open AxisGeometry AxialStratumDeformation
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -83,7 +86,7 @@ theorem exists_normal_decomposition {σ : Set (HUpper n)}
     have hderiv : HasDerivAt F K 0 := by
       convert ((Real.hasDerivAt_cosh 0).mul_const R).add
         ((Real.hasDerivAt_sinh 0).mul_const K) using 1;
-        first | rfl | simp
+        simp
     have hK : K = 0 := hmin.hasDerivAt_eq_zero hderiv
     have hnum : Real.cosh (dist x a) - Real.cosh (dist p a) * R = 0 :=
       (div_eq_zero_iff.mp hK).resolve_right

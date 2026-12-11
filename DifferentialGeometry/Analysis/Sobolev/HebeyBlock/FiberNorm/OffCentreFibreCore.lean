@@ -1,13 +1,15 @@
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
-open DifferentialGeometry.Analysis.Elliptic
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds
 
 noncomputable section
 
-
-open Bundle Set IsManifold ContinuousLinearMap Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Set IsManifold ContinuousLinearMap Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
 namespace DifferentialGeometry
@@ -15,11 +17,9 @@ namespace Analysis
 namespace Sobolev
 namespace HebeyBlock
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,7 +27,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance offCentreFibreTensorRSRiemannianNormedAddCommGroup
+local instance offCentreFibreTensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
@@ -35,15 +35,15 @@ private local instance offCentreFibreTensorRSRiemannianNormedAddCommGroup
 
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 theorem tensorFiberNorm_sq_le_chartAlphaComponents_on_compact
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {K : Set M} (hK : IsCompact K) (hKsub : K ⊆ (chartAt H α).source) :
     letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ C : ℝ, 0 < C ∧
       ∀ (T : SmoothCcTensor g r s), ∀ x ∈ K,
         ‖T.toSection x‖ ^ 2 ≤
@@ -53,16 +53,16 @@ theorem tensorFiberNorm_sq_le_chartAlphaComponents_on_compact
                 (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx x) ^ 2 := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   obtain ⟨C₀, hC₀_pos, hC₀_bound⟩ :=
     tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK hKsub
   set B : ℝ :=
-    midxPairCard (E := E) r s *
+    Spectral.Tensor.Estimates.ComponentL2.midxPairCard (E := E) r s *
       (tensorChartBasisNormConstant (E := E) r s) ^ 2 with hB_def
   have hB_nn : 0 ≤ B := by
     rw [hB_def]
-    exact mul_nonneg (midxPairCard_nonneg (E := E) r s)
+    exact mul_nonneg (Spectral.Tensor.Estimates.ComponentL2.midxPairCard_nonneg (E := E) r s)
       (sq_nonneg _)
   refine ⟨C₀ ^ 2 * B + 1, by positivity, ?_⟩
   intro T x hxK
@@ -95,15 +95,15 @@ theorem tensorFiberNorm_sq_le_chartAlphaComponents_on_compact
             ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
               (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx x) ^ 2 := by
     have h_base :=
-      tensorRSModel_norm_sq_le_sum_projection_sq (E := E) r s v
+      Spectral.Tensor.Estimates.ComponentL2.tensorRSModel_norm_sq_le_sum_projection_sq (E := E) r s v
     have h_proj_eq : ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         tensorChartComponentProjection (E := E) r s Idx Jdx v =
           tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx x := by
       intro Idx Jdx
-      rw [tensorChartComponentRaw_def, hv_def]
+      rw [DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_def, hv_def]
     calc ‖v‖ ^ 2
-        ≤ midxPairCard (E := E) r s *
+        ≤ Spectral.Tensor.Estimates.ComponentL2.midxPairCard (E := E) r s *
             (tensorChartBasisNormConstant (E := E) r s) ^ 2 *
             ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
               ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),

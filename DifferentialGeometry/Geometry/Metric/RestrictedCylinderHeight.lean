@@ -1,10 +1,24 @@
-import DifferentialGeometry.Geometry.Metric.RestrictedCylinderAxis
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderAxis
+public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry.Metric
 

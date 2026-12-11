@@ -1,6 +1,10 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.ContDiff.Comp
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+
+public section
 
 section
 
@@ -48,7 +52,7 @@ theorem contMDiffOn_iteratedDeriv_snd {G : M × ℝ → F} {U : Set (M × ℝ)}
     (hU : IsOpen U) (hG : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) ∞ G U) (j : ℕ) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) ∞
       (fun q : M × ℝ => iteratedDeriv j (fun s => G (q.1, s)) q.2) U := by
-  intro p hp
+  intro _ hp
   exact (contMDiffAt_iteratedDeriv_snd (hG.contMDiffAt (hU.mem_nhds hp)) j).contMDiffWithinAt
 
 theorem continuousOn_iteratedDeriv_snd_of_contMDiffOn {G : M × ℝ → F} {U : Set (M × ℝ)}

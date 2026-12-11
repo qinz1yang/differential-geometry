@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Manifold.TransverseDerivative
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.TransverseDerivative
+
+public section
 
 set_option autoImplicit false
 

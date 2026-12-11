@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Boundary.ModelExtension
-import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+public import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
+public import DifferentialGeometry.Geometry.Boundary.ModelExtension
+
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -9,7 +13,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]

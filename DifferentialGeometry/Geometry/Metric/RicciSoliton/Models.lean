@@ -1,31 +1,34 @@
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Operator.Product
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models.Defs
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Real.Sqrt
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold
+open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry.Curvature.DimensionTwo
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -34,68 +37,10 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-noncomputable def gaussianPotential : C^∞⟮𝓘(Real, E), E; Real⟯ :=
-  ⟨fun x : E => ‖x‖ ^ 2 / 4,
-    ((contDiff_norm_sq Real).div_const 4).contMDiff⟩
-
 omit [FiniteDimensional Real E] in
 @[simp] theorem gaussianPotential_apply (x : E) :
     gaussianPotential x = ‖x‖ ^ 2 / 4 := by
   rfl
-
-private lemma euclideanMetric_chartGramOnE
-    (x : E) (i j : Fin (Module.finrank Real E)) :
-    chartGramOnE (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j =
-      fun _ => inner Real (chartModelBasis E i) (chartModelBasis E j) := by
-  funext y
-  simp only [chartGramOnE, chartGramMatrix, Matrix.of_apply,
-    chartBasisVecFiber]
-  simp only [TangentBundle.symmL_model_space]
-  rw [DifferentialGeometry.euclideanMetric_inner]
-  change inner Real ((1 : E →L[Real] E) (chartModelBasis E i))
-      ((1 : E →L[Real] E) (chartModelBasis E j)) = _
-  rfl
-
-private lemma euclideanMetric_chartChristoffel
-    (x : E) (i j k : Fin (Module.finrank Real E)) :
-    chartChristoffel (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k = 0 := by
-  funext y
-  rw [chartChristoffel_def]
-  simp_rw [euclideanMetric_chartGramOnE]
-  simp [partialDeriv]
-
-private lemma euclideanMetric_chartRiemannTensor
-    (x : E) (i j k l : Fin (Module.finrank Real E)) :
-    chartRiemannTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k l = 0 := by
-  funext y
-  rw [chartRiemannTensor_def]
-  simp_rw [euclideanMetric_chartChristoffel]
-  simp [partialDeriv]
-
-theorem euclideanMetric_metricRm04At_eq_zero (x : E) :
-    metricRm04At (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  ext v
-  have hv : v = vec4 (I := 𝓘(Real, E)) (v 0) (v 1) (v 2) (v 3) := by
-    ext i
-    fin_cases i <;> rfl
-  rw [hv]
-  change metricRm04StandardAt (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x
-    (v 0) (v 1) (v 2) (v 3) = 0
-  rw [metricRm04StandardAt_eq_chartRiemannCLM,
-    chartRiemannCLM_apply]
-  simp only [euclideanMetric_chartRiemannTensor, Pi.zero_apply, mul_zero, zero_smul,
-    Finset.sum_const_zero, map_zero]
-
-theorem euclideanMetric_ricciTensor
-    (x : E) (v w : TangentSpace 𝓘(Real, E) x) :
-    ricciTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x v w = 0 := by
-  rw [Connection.ricciTensor_eq_chartRicciSwap_of_basis_identity
-    (euclideanMetric (E := E)) x
-    (Connection.chartRiemannBasisIdentity_holds
-      (euclideanMetric (E := E)) x)]
-  simp only [chartRicciTensor_def, euclideanMetric_chartRiemannTensor]
-  simp
 
 private lemma gaussianPotential_partialDeriv
     (i : Fin (Module.finrank Real E)) (y : E) :
@@ -154,26 +99,26 @@ private lemma gaussianPotential_chartHessianTensor
     rw [extChartAt_model_space_eq_id]
     rfl
   rw [hscalar, gaussianPotential_iteratedPartialDeriv]
-  simp_rw [euclideanMetric_chartChristoffel]
+  simp_rw [chartChristoffel_euclideanMetric]
   simp
 
 private lemma gaussianPotential_hessFun_eq (x : E) :
     hessFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
         (gaussianPotential (E := E)) x =
-      (1 / 2 : Real) • metricFlatLinear (I := 𝓘(Real, E))
+      (1 / 2 : Real) • DifferentialGeometry.Geometry.Metric.metricFlatLinear (I := 𝓘(Real, E))
         (euclideanMetric (E := E)) x := by
-  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
+  apply Module.Basis.ext (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x)
   intro i
-  apply Module.Basis.ext (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
+  apply Module.Basis.ext (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x)
   intro j
   rw [hessFun_basis_apply, gaussianPotential_chartHessianTensor]
   change (1 / 2 : Real) * inner Real (chartModelBasis E i) (chartModelBasis E j) =
     (1 / 2 : Real) * (euclideanMetric (E := E)).inner x
-      (centeredChartTangentBasis (I := 𝓘(Real, E)) x i)
-      (centeredChartTangentBasis (I := 𝓘(Real, E)) x j)
+      (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x i)
+      (Coordinates.Frame.centeredChartTangentBasis (I := 𝓘(Real, E)) x j)
   rw [DifferentialGeometry.euclideanMetric_inner,
-    centeredChartTangentBasis_apply, centeredChartTangentBasis_apply,
-    centeredChartTangentEquiv_symm_apply, centeredChartTangentEquiv_symm_apply]
+    Coordinates.Frame.centeredChartTangentBasis_apply, Coordinates.Frame.centeredChartTangentBasis_apply,
+    Coordinates.Frame.centeredChartTangentEquiv_symm_apply, Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
   rfl
 
 theorem gaussianPotential_hessian
@@ -228,76 +173,8 @@ theorem gaussianPotential_normGradSqFun (x : E) :
     normGradSqFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
         (gaussianPotential (E := E)) x = gaussianPotential x := by
   rw [normGradSqFun_def, inner_gradFun, gaussianPotential_mfderiv]
-  have hx := inner_gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-    (gaussianPotential (E := E)) x x
-  have hdx : mfderiv 𝓘(Real, E) 𝓘(Real, Real) (gaussianPotential (E := E)) x
-      (x : TangentSpace 𝓘(Real, E) x) = (1 / 2 : Real) * inner Real x x :=
-    gaussianPotential_mfderiv x x
-  rw [hdx] at hx
-  change (1 / 2 : Real) * inner Real x
-      (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-        (gaussianPotential (E := E)) x) = gaussianPotential x
-  have heuc : (euclideanMetric (E := E)).inner x
-      (x : TangentSpace 𝓘(Real, E) x)
-      (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-        (gaussianPotential (E := E)) x) =
-    inner Real x (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-      (gaussianPotential (E := E)) x) :=
-    DifferentialGeometry.euclideanMetric_inner x x _
-  have hsymm : (euclideanMetric (E := E)).inner x
-      (x : TangentSpace 𝓘(Real, E) x)
-      (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-        (gaussianPotential (E := E)) x) =
-    (euclideanMetric (E := E)).inner x
-      (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-        (gaussianPotential (E := E)) x)
-      (x : TangentSpace 𝓘(Real, E) x) :=
-    (euclideanMetric (E := E)).symm x x _
-  calc
-    (1 / 2 : Real) * inner Real x
-        (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-          (gaussianPotential (E := E)) x) =
-      (1 / 2 : Real) * (euclideanMetric (E := E)).inner x x
-        (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-          (gaussianPotential (E := E)) x) := by
-        rw [heuc]
-    _ = (1 / 2 : Real) * (euclideanMetric (E := E)).inner x
-        (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-          (gaussianPotential (E := E)) x) x := by
-        rw [hsymm]
-    _ = (1 / 2 : Real) * ((1 / 2 : Real) * inner Real x x) := by
-        rw [hx]
-    _ = gaussianPotential x := by
-        rw [gaussianPotential_apply, real_inner_self_eq_norm_sq]
-        ring
-
-theorem euclideanMetric_scalarCurvature (x : E) :
-    metricScalarAt (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x = 0 := by
-  have hRicci : metricRicciAt (I := 𝓘(Real, E))
-      (euclideanMetric (E := E)) x = 0 := by
-    apply Tensor0SBundle.ext0S_basis
-      (centeredChartTangentBasis (I := 𝓘(Real, E)) x)
-    intro slots
-    simp only [Tensor0SBundle.component0S_apply]
-    change metricRicciAt (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x
-      (fun a : Fin 2 => centeredChartTangentBasis (I := 𝓘(Real, E)) x (slots a)) = 0
-    have hslots :
-        (fun a : Fin 2 => centeredChartTangentBasis (I := 𝓘(Real, E)) x (slots a)) =
-          vec2 (I := 𝓘(Real, E))
-            (centeredChartTangentBasis (I := 𝓘(Real, E)) x (slots 0))
-            (centeredChartTangentBasis (I := 𝓘(Real, E)) x (slots 1)) := by
-      funext a
-      fin_cases a <;> rfl
-    rw [hslots]
-    rw [metricRicciAt_apply_eq_ricciTensor]
-    exact euclideanMetric_ricciTensor x _ _
-  rw [metricScalarAt_def, hRicci]
-  change Tensor0SBundle.inner0S (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x 2
-    (metricTensor0S (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x) 0 = 0
-  rw [show (0 : Tensor0SBundle.Tensor0SSpace 2 𝓘(Real, E) x) =
-      (0 : Real) • metricTensor0S (I := 𝓘(Real, E))
-        (euclideanMetric (E := E)) x by simp,
-    DifferentialGeometry.Tensor0SBundle.inner0S_smul_right]
+  rw [gaussianPotential_gradFun, real_inner_smul_right,
+    gaussianPotential_apply, real_inner_self_eq_norm_sq]
   ring
 
 theorem gradientRicciSoliton_gaussian :
@@ -322,16 +199,6 @@ theorem gaussian_hamiltonNormalized :
   normalizedGradientRicciSoliton_hamilton_normalized
     (normalizedGradientRicciSoliton_gaussian (E := E))
 
-noncomputable def roundSphereShrinkerRadius (n : Nat) : Real :=
-  Real.sqrt (2 * ((n : Real) - 1))
-
-theorem roundSphereShrinkerRadius_pos {n : Nat} (hn : 2 ≤ n) :
-    0 < roundSphereShrinkerRadius n := by
-  rw [roundSphereShrinkerRadius, Real.sqrt_pos]
-  have h : (1 : Real) < n := by
-    exact_mod_cast (lt_of_lt_of_le Nat.one_lt_two hn)
-  positivity
-
 theorem roundSphereShrinkerRadius_sq {n : Nat} (hn : 2 ≤ n) :
     roundSphereShrinkerRadius n ^ 2 = 2 * ((n : Real) - 1) := by
   rw [roundSphereShrinkerRadius, Real.sq_sqrt]
@@ -351,16 +218,6 @@ theorem roundSphereShrinkerRadius_sq {n : Nat} (hn : 2 ≤ n) :
 variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace Real A]
   [FiniteDimensional Real A]
 variable {n : Nat} [Fact (Module.finrank Real A = n + 1)]
-
-noncomputable def roundSphereShrinkerMetric (hn : 2 ≤ n) :
-    SmoothRiemannianMetric (𝓡 n) (Metric.sphere (0 : A) 1) :=
-  scaleMetric (roundSphereShrinkerRadius n ^ 2)
-    (sq_pos_of_pos (roundSphereShrinkerRadius_pos hn))
-    (roundMetric (E := A) (n := n))
-
-noncomputable def roundSphereShrinkerPotential :
-    C^∞⟮𝓡 n, Metric.sphere (0 : A) 1; Real⟯ :=
-  ContMDiffMap.const ((n : Real) / 2)
 
 omit [FiniteDimensional Real A] in
 @[simp] theorem roundSphereShrinkerPotential_apply
@@ -401,7 +258,7 @@ theorem roundSphereShrinkerPotential_hessian
       (M := Metric.sphere (0 : A) 1) ((n : Real) / 2) (x := y)
   rw [hderiv]
   let cov := Connection.cotangentCov
-    (Connection.LeviCivita (I := 𝓡 n)
+    (Connection.leviCivitaConnection (I := 𝓡 n)
       (roundSphereShrinkerMetric (A := A) hn))
   change ((cov.toFun
     (fun y : Metric.sphere (0 : A) 1 =>
@@ -478,18 +335,6 @@ theorem roundSphere_hamiltonNormalized (hn : 2 ≤ n) :
   normalizedGradientRicciSoliton_hamilton_normalized
     (normalizedGradientRicciSoliton_roundSphere (A := A) hn)
 
-noncomputable def roundTwoSphereShrinkerMetric :
-    SmoothRiemannianMetric (𝓡 2)
-      (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) := by
-  let : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) :=
-    ⟨by simp⟩
-  exact roundSphereShrinkerMetric
-    (A := EuclideanSpace Real (Fin 3)) (n := 2) (by decide)
-
-noncomputable def roundTwoSphereShrinkerPotential :
-    C^∞⟮𝓡 2, Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1; Real⟯ :=
-  ContMDiffMap.const 1
-
 @[simp] theorem roundTwoSphereShrinkerPotential_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) :
     roundTwoSphereShrinkerPotential x = 1 := by
@@ -514,23 +359,27 @@ theorem roundTwoSphereShrinkerMetric_scalarCurvature
     (roundSphereShrinkerMetric_scalarCurvature
       (A := EuclideanSpace Real (Fin 3)) (n := 2) (by decide) x)
 
+theorem roundTwoSphereShrinkerMetric_sectionalCurvature_pos
+    (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1)
+    {v w : TangentSpace (𝓡 2) x} (hvw : LinearIndependent ℝ ![v, w]) :
+    0 < (DifferentialGeometry.Geometry.Metric.Approximation.toMetric2
+      roundTwoSphereShrinkerMetric).sectionalCurvature x v w := by
+  rw [DifferentialGeometry.Geometry.Metric.Approximation.sectionalCurvature_toMetric2,
+    Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_smooth,
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_def,
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureNumerator_eq_metricRm04StandardAt,
+    DifferentialGeometry.Geometry.Curvature.DimensionTwo.metricRm04StandardAt_sectional_eq_of_finrank_eq_two
+      roundTwoSphereShrinkerMetric finrank_euclideanSpace_fin x v w,
+    roundTwoSphereShrinkerMetric_scalarCurvature x]
+  have hden := DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
+    roundTwoSphereShrinkerMetric x v w hvw
+  exact div_pos (mul_pos (by norm_num) hden) hden
+
 theorem roundTwoSphere_hamiltonNormalized :
     hamiltonNormalized (I := 𝓡 2)
       roundTwoSphereShrinkerMetric roundTwoSphereShrinkerPotential 1 :=
   normalizedGradientRicciSoliton_hamilton_normalized
     normalizedGradientRicciSoliton_roundTwoSphere
-
-noncomputable def roundThreeSphereShrinkerMetric :
-    SmoothRiemannianMetric (𝓡 3)
-      (Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1) := by
-  let : Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) :=
-    ⟨by simp⟩
-  exact roundSphereShrinkerMetric
-    (A := EuclideanSpace Real (Fin 4)) (n := 3) (by decide)
-
-noncomputable def roundThreeSphereShrinkerPotential :
-    C^∞⟮𝓡 3, Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1; Real⟯ :=
-  ContMDiffMap.const (3 / 2 : Real)
 
 @[simp] theorem roundThreeSphereShrinkerPotential_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1) :
@@ -563,27 +412,12 @@ theorem roundThreeSphere_hamiltonNormalized :
   normalizedGradientRicciSoliton_hamilton_normalized
     normalizedGradientRicciSoliton_roundThreeSphere
 
-noncomputable def roundThreeCylinderShrinkerMetric :
-    SmoothRiemannianMetric ((𝓡 2).prod 𝓘(Real, Real))
-      (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :=
-  roundTwoSphereShrinkerMetric.prod (euclideanMetric (E := Real))
-
-noncomputable def roundThreeCylinderShrinkerPotential :
-    C^∞⟮(𝓡 2).prod 𝓘(Real, Real),
-      Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real; Real⟯ :=
-  roundTwoSphereShrinkerPotential.comp ContMDiffMap.fst +
-    gaussianPotential.comp ContMDiffMap.snd
-
 @[simp] theorem roundThreeCylinderShrinkerPotential_apply
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
     roundThreeCylinderShrinkerPotential x = 1 + x.2 ^ 2 / 4 := by
   change roundTwoSphereShrinkerPotential x.1 + gaussianPotential x.2 = _
   rw [roundTwoSphereShrinkerPotential_apply, gaussianPotential_apply]
   simp [Real.norm_eq_abs]
-
-def roundThreeCylinderCentralSlice :
-    Set (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :=
-  {x | x.2 = 0}
 
 @[simp] theorem mem_roundThreeCylinderCentralSlice
     (x : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) :
@@ -699,13 +533,6 @@ theorem roundThreeCylinder_hamiltonNormalized :
   normalizedGradientRicciSoliton_hamilton_normalized
     normalizedGradientRicciSoliton_roundThreeCylinder
 
-def isGaussianGradientRicciSoliton
-    (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯) (σ : Real) : Prop :=
-  ∃ hσ : 0 < σ, ∃ Ψ : M ≃ₘ⟮I, 𝓘(Real, E)⟯ E, ∃ b : Real,
-    Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
-        scaleMetric (I := I) σ hσ g ∧
-      f + ContMDiffMap.const b = gaussianPotential.comp Ψ.toContMDiffMap
-
 theorem isGaussianGradientRicciSoliton_add_const
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
     (c : Real) :
@@ -742,7 +569,7 @@ theorem isGaussianGradientRicciSoliton_scaleMetric
   · rintro ⟨hone, Ψ, b, hmetric, hpotential⟩
     refine ⟨hσ, Ψ, b, ?_, hpotential⟩
     calc
-      Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
           scaleMetric (I := I) 1 hone
             (scaleMetric (I := I) σ hσ g) := hmetric
       _ = scaleMetric (I := I) σ hσ g := by
@@ -752,7 +579,7 @@ theorem isGaussianGradientRicciSoliton_scaleMetric
   · rintro ⟨hσ', Ψ, b, hmetric, hpotential⟩
     refine ⟨zero_lt_one, Ψ, b, ?_, hpotential⟩
     calc
-      Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Ψ =
           scaleMetric (I := I) σ hσ' g := hmetric
       _ = scaleMetric (I := I) 1 zero_lt_one
           (scaleMetric (I := I) σ hσ g) := by
@@ -764,7 +591,7 @@ theorem isGaussianGradientRicciSoliton_euclidean :
     isGaussianGradientRicciSoliton
       (euclideanMetric (E := E)) (gaussianPotential (E := E)) 1 := by
   refine ⟨zero_lt_one, _root_.Diffeomorph.refl 𝓘(Real, E) E ∞, 0, ?_, ?_⟩
-  · rw [Diffeomorph.pullbackMetricCross_refl]
+  · rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl]
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [scaleMetric_inner]
@@ -778,7 +605,7 @@ theorem isGaussianGradientRicciSoliton_metricRm04At_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {sigma : Real}
     (hGaussian : isGaussianGradientRicciSoliton (E := E) g f sigma) (x : M) :
     metricRm04At (I := I) g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨hsigma, Ψ, b, hmetric, hpotential⟩ := hGaussian
   ext v
   have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
@@ -788,7 +615,7 @@ theorem isGaussianGradientRicciSoliton_metricRm04At_eq_zero
   change metricRm04StandardAt (I := I) g x (v 0) (v 1) (v 2) (v 3) = 0
   have hpull := metricRm04Standard_pullbackCross (I := I) (J := 𝓘(Real, E))
     (euclideanMetric (E := E)) Ψ x (v 0) (v 1) (v 2) (v 3)
-  rw [hmetric, metricRmStandard_scale] at hpull
+  rw [hmetric, DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale] at hpull
   simp only [metricRm04StandardAt_apply, euclideanMetric_metricRm04At_eq_zero] at hpull
   have hprod : sigma * metricRm04StandardAt (I := I) g x
       (v 0) (v 1) (v 2) (v 3) = 0 := hpull
@@ -815,5 +642,117 @@ theorem isGaussianGradientRicciSoliton_scalarCurvature_eq_zero
     metricScalarAt (I := I) g x = 0 := by
   apply metricScalarAt_eq_zero_of_ricciTensor_eq_zero
   exact isGaussianGradientRicciSoliton_ricciTensor_eq_zero hGaussian x
+
+
+theorem exists_nonflat_connected_gradientShrinker_model :
+    ∃ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓡 2),
+      MetricComplete (I := 𝓡 2) L ∧
+      (let _ : TopologicalSpace L.M := L.topology
+       let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) L.M := L.charted
+       let _ : IsManifold (𝓡 2) ∞ L.M := L.smooth
+       let _ : T2Space L.M := L.t2
+       ConnectedSpace L.M ∧
+       (∃ x : L.M, metricScalarAt (I := 𝓡 2) L.metric x ≠ 0) ∧
+       ∃ f : C^∞⟮𝓡 2, L.M; ℝ⟯, gradientRicciSoliton (I := 𝓡 2) L.metric f 1) := by
+  let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+  let x₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
+    ⟨PiLp.single 2 (0 : Fin 3) (1 : ℝ), by
+      rw [mem_sphere_zero_iff_norm, PiLp.norm_single, norm_one]⟩
+  let L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓡 2) :=
+    { M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+      basepoint := x₀
+      metric := roundTwoSphereShrinkerMetric }
+  refine ⟨L, ?_, ?_⟩
+  · exact (roundSphereShrinkerMetric_complete (A := EuclideanSpace ℝ (Fin 3)) (n := 2)
+      (by decide)).complete
+  · refine ⟨?_, ?_, ?_⟩
+    · have hdim : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+        rw [← Module.finrank_eq_rank]
+        norm_num
+      exact isConnected_iff_connectedSpace.mp (isConnected_sphere hdim 0 zero_le_one)
+    · exact ⟨x₀, by
+        rw [roundTwoSphereShrinkerMetric_scalarCurvature]
+        norm_num⟩
+    · exact ⟨roundTwoSphereShrinkerPotential,
+        (normalizedGradientRicciSoliton_roundTwoSphere).2.1⟩
+
+theorem exists_flat_gradientShrinker_model :
+    ∃ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)),
+      MetricComplete (I := 𝓘(ℝ, ℝ)) L ∧
+      (let _ : TopologicalSpace L.M := L.topology
+       let _ : ChartedSpace ℝ L.M := L.charted
+       let _ : IsManifold (𝓘(ℝ, ℝ)) ∞ L.M := L.smooth
+       let _ : T2Space L.M := L.t2
+       ConnectedSpace L.M ∧
+       (∀ x : L.M, metricScalarAt (I := 𝓘(ℝ, ℝ)) L.metric x = 0) ∧
+       ∃ f : C^∞⟮𝓘(ℝ, ℝ), L.M; ℝ⟯, gradientRicciSoliton (I := 𝓘(ℝ, ℝ)) L.metric f 1) := by
+  let L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)) :=
+    { M := ℝ
+      basepoint := 0
+      metric := euclideanMetric (E := ℝ) }
+  refine ⟨L, ?_, ?_⟩
+  · exact (euclideanMetric_complete (E := ℝ)).complete
+  · refine ⟨?_, ?_, ?_⟩
+    · infer_instance
+    · intro x
+      exact euclideanMetric_scalarCurvature (E := ℝ) x
+    · exact ⟨gaussianPotential (E := ℝ), gradientRicciSoliton_gaussian (E := ℝ)⟩
+
+theorem not_forall_complete_pointed_gradientShrinker_nonflat :
+    ¬ (∀ L : PointedRiemannianManifold.{0, 0, 0} (I := 𝓘(ℝ, ℝ)),
+        MetricComplete (I := 𝓘(ℝ, ℝ)) L →
+        (let _ : TopologicalSpace L.M := L.topology
+         let _ : ChartedSpace ℝ L.M := L.charted
+         let _ : IsManifold (𝓘(ℝ, ℝ)) ∞ L.M := L.smooth
+         let _ : T2Space L.M := L.t2
+         ∃ x : L.M, metricScalarAt (I := 𝓘(ℝ, ℝ)) L.metric x ≠ 0)) := by
+  intro h
+  obtain ⟨L, hcomplete, _hconnected, hflat, _hsoliton⟩ := exists_flat_gradientShrinker_model
+  obtain ⟨x, hx⟩ := h L hcomplete
+  exact hx (hflat x)
+
+theorem riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq :
+    riemannianVolumeMeasure (I := 𝓡 2)
+      (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+      roundTwoSphereShrinkerMetric Set.univ = ENNReal.ofReal (8 * Real.pi) := by
+  rw [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
+    volume_scaleMetric (I := 𝓡 2)
+      (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+      (roundSphereShrinkerRadius 2 ^ 2)
+      (sq_pos_of_pos (roundSphereShrinkerRadius_pos (by decide : 2 ≤ 2)))
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)),
+    finrank_euclideanSpace_fin, smul_apply, smul_eq_mul,
+    riemannianVolumeMeasure_roundMetric_sphere_univ_eq,
+    show Real.sqrt (roundSphereShrinkerRadius 2 ^ 2) = Real.sqrt 2 by
+      rw [roundSphereShrinkerRadius_two]
+      exact Real.sqrt_sq (Real.sqrt_nonneg 2),
+    ← ENNReal.ofReal_pow (Real.sqrt_nonneg 2) 2, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+  rw [← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
+  congr 1
+  ring_nf
+
+theorem roundTwoSphereShrinkerMetric_not_flat :
+    ¬ ∀ x (v w z u : TangentSpace (𝓡 2) x),
+      metricRm04StandardAt (I := 𝓡 2)
+        (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+        roundTwoSphereShrinkerMetric x v w z u = 0 := by
+  intro hflat
+  have :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
+  have : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    ConnectedSpace.toNonempty
+  let x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := Classical.arbitrary _
+  obtain ⟨v, w, hvw⟩ :=
+    exists_linearIndependent_pair_of_finrank_eq_two (I := 𝓡 2) finrank_euclideanSpace_fin x
+  have hden := Riemann.sectionalCurvatureDenominator_pos_of_linearIndependent
+    roundTwoSphereShrinkerMetric x v w hvw
+  have h := metricRm04StandardAt_sectional_eq_of_finrank_eq_two
+    roundTwoSphereShrinkerMetric finrank_euclideanSpace_fin x v w
+  rw [hflat x v w w v, roundTwoSphereShrinkerMetric_scalarCurvature x] at h
+  have hz : Riemann.SectionalCurvature.sectionalCurvatureDenominator (I := 𝓡 2) roundTwoSphereShrinkerMetric x v w = 0 := by
+    linarith
+  exact hden.ne' hz
 
 end DifferentialGeometry.Geometry

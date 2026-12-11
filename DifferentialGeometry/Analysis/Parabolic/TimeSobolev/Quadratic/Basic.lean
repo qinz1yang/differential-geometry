@@ -1,8 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.LocallyConvex.WeakSpace
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.Semicontinuity.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
+public import DifferentialGeometry.Analysis.Calculus.Variation.MomentumPrimitive
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -49,7 +55,7 @@ theorem timeQuad_eq_integral
     (u : timeL2 X T) :
     timeQuad A hA C hC u =
       ∫ t in (0 : ℝ)..T, inner ℝ (A t (u t)) (u t) := by
-  rw [timeQuad, inner_def, intervalIntegral.integral_of_le hT,
+  rw [timeQuad, MeasureTheory.L2.inner_def, intervalIntegral.integral_of_le hT,
     ← integral_Icc_eq_integral_Ioc]
   apply integral_congr_ae
   filter_upwards [timeOp_apply_ae A hA C hC u] with t ht
@@ -107,7 +113,7 @@ private theorem timeOp_nonneg
   rw [hu]
   exact ht (u t)
 
-private theorem timeOp_positive
+theorem timeOp_positive
     (A : ℝ → X →L[ℝ] X)
     (hA : AEStronglyMeasurable A (timeMeasure T))
     (C : NNReal)
@@ -133,59 +139,13 @@ private theorem quad_convex
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (L : E →L[ℝ] E) (hL : L.IsPositive) :
     ConvexOn ℝ univ (fun x ↦ inner ℝ (L x) x) := by
-  refine ⟨convex_univ, ?_⟩
-  intro x _ y _ a b ha hb hab
-  have hxy : 0 ≤ inner ℝ (L (x - y)) (x - y) := hL.inner_nonneg_left (x - y)
-  have hsym : inner ℝ (L x) y = inner ℝ x (L y) :=
-    hL.inner_left_eq_inner_right x y
-  have hid :
-      inner ℝ (L (a • x + b • y)) (a • x + b • y) =
-        a * inner ℝ (L x) x + b * inner ℝ (L y) y -
-          a * b * inner ℝ (L (x - y)) (x - y) := by
-    simp only [map_add, map_sub, map_smul, inner_add_left, inner_add_right,
-      inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
-    rw [hsym, real_inner_comm x (L y)]
-    have hb_eq : b = 1 - a := by linarith
-    rw [hb_eq]
-    ring
-  change inner ℝ (L (a • x + b • y)) (a • x + b • y) ≤
-    a * inner ℝ (L x) x + b * inner ℝ (L y) y
-  rw [hid]
-  have habpos : 0 ≤ a * b * inner ℝ (L (x - y)) (x - y) :=
-    mul_nonneg (mul_nonneg ha hb) hxy
-  linarith
-
-private theorem quad_continuous
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (L : E →L[ℝ] E) :
-    Continuous (fun x ↦ inner ℝ (L x) x) :=
-  L.continuous.inner continuous_id
+  exact DifferentialGeometry.Analysis.InnerProductSpace.convexOn_quadraticForm L hL
 
 private theorem weak_lsc_of_convex
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : E → ℝ) (hf : ConvexOn ℝ univ f) (hc : Continuous f) :
     LowerSemicontinuous (fun x : WeakSpace ℝ E ↦ f ((toWeakSpace ℝ E).symm x)) := by
-  rw [lowerSemicontinuous_iff_isClosed_preimage]
-  intro r
-  let s : Set E := {x | f x ≤ r}
-  have hsconv : Convex ℝ s := by
-    simpa [s] using hf.convex_le r
-  have hsclosed : IsClosed s := by
-    exact isClosed_le hc continuous_const
-  have himage : IsClosed ((toWeakSpace ℝ E) '' s) := by
-    rw [← closure_eq_iff_isClosed]
-    rw [← hsconv.toWeakSpace_closure ℝ, hsclosed.closure_eq]
-  have heq :
-      (fun x : WeakSpace ℝ E ↦ f ((toWeakSpace ℝ E).symm x)) ⁻¹' Iic r =
-        (toWeakSpace ℝ E) '' s := by
-    ext x
-    constructor
-    · intro hx
-      exact ⟨(toWeakSpace ℝ E).symm x, hx, (toWeakSpace ℝ E).apply_symm_apply x⟩
-    · rintro ⟨y, hy, rfl⟩
-      simpa [s] using hy
-  rw [heq]
-  exact himage
+  exact DifferentialGeometry.Analysis.InnerProductSpace.lowerSemicontinuous_weakSpace hf hc
 
 omit [CompleteSpace X] in
 theorem timeQuad_nonneg
@@ -220,7 +180,83 @@ theorem timeQuad_weak_lsc
         timeQuad A hA C hC ((toWeakSpace ℝ (timeL2 X T)).symm u)) := by
   apply weak_lsc_of_convex
   · exact timeQuad_convex A hA C hC hself hpos
-  · exact quad_continuous (timeOp A hA C hC)
+  · exact DifferentialGeometry.Analysis.InnerProductSpace.continuous_quadraticForm (timeOp A hA C hC)
+
+end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+
+end
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Filter MeasureTheory Set intervalIntegral
+open scoped Topology
+
+namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+
+variable {X : Type*}
+variable [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+variable {T : ℝ}
+
+theorem mom_primitive
+    (hT : 0 < T)
+    (A : ℝ → X →L[ℝ] X)
+    (hA : AEStronglyMeasurable A (timeMeasure T))
+    (C : NNReal)
+    (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : ℝ))
+    (u : timeH1 X T) (F : timeL2 X T)
+    (hEuler : ∀ v : timeH1 X T, v.initial = 0 → v.toFun T = 0 →
+      2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
+        inner ℝ F v.toFunL2 = 0) :
+    ∃ c : X, (fun t ↦ (2 : ℝ) • A t (u.deriv t))
+      =ᵐ[volume.restrict (Ioo (0 : ℝ) T)]
+        fun t ↦ c + ∫ r in (0 : ℝ)..t, F r := by
+  have hFint : IntegrableOn (fun t ↦ F t) (Icc (0 : ℝ) T) volume :=
+    (Lp.memLp F).integrable (by norm_num)
+  have hEulerInt : ∀ v : timeH1 X T, v.initial = 0 → v.toFun T = 0 →
+      2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
+        ∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (v.toFun t) = 0 := by
+    intro v hv0 hvT
+    have h := hEuler v hv0 hvT
+    have hinner : inner ℝ F v.toFunL2 =
+        ∫ t in Icc (0 : ℝ) T, inner ℝ (F t) (v.toFun t) := by
+      rw [MeasureTheory.L2.inner_def]
+      apply MeasureTheory.integral_congr_ae
+      filter_upwards [show v.toFunL2 =ᵐ[volume.restrict (Icc (0 : ℝ) T)] v.toFun by
+        simpa only [timeMeasure, timeH1.toFunL2] using
+          (TimeSobolev.coeFn_ofContinuousOn v.continuousOn_toFun)] with t ht
+      rw [ht]
+    rw [hinner] at h
+    exact h
+  exact DifferentialGeometry.Analysis.Calculus.Variation.exists_primitive_of_weak_euler
+    hT A hA C hC u (fun t ↦ F t) hFint hEulerInt
+
+theorem mom_rep_cont
+    (hT : 0 < T)
+    (A : ℝ → X →L[ℝ] X)
+    (hA : AEStronglyMeasurable A (timeMeasure T))
+    (C : NNReal)
+    (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : ℝ))
+    (u : timeH1 X T) (F : timeL2 X T)
+    (hEuler : ∀ v : timeH1 X T, v.initial = 0 → v.toFun T = 0 →
+      2 * inner ℝ (timeOp A hA C hC u.deriv) v.deriv +
+        inner ℝ F v.toFunL2 = 0) :
+    ∃ c : X,
+      ((fun t ↦ (2 : ℝ) • A t (u.deriv t))
+        =ᵐ[volume.restrict (Ioo (0 : ℝ) T)]
+          fun t ↦ c + ∫ r in (0 : ℝ)..t, F r) ∧
+      ContinuousOn (fun t ↦ c + ∫ r in (0 : ℝ)..t, F r)
+        (Icc (0 : ℝ) T) := by
+  obtain ⟨c, hc⟩ := mom_primitive hT A hA C hC u F hEuler
+  refine ⟨c, hc, continuousOn_const.add ?_⟩
+  have hFIcc : IntegrableOn (fun t ↦ F t) (Icc (0 : ℝ) T) volume :=
+    (Lp.memLp F).integrable (by norm_num)
+  have hcont := continuousOn_primitive_interval (a := (0 : ℝ)) (b := T)
+    (f := fun t ↦ F t) (μ := volume) (by
+      rw [uIcc_of_le hT.le]
+      exact hFIcc)
+  rwa [uIcc_of_le hT.le] at hcont
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 

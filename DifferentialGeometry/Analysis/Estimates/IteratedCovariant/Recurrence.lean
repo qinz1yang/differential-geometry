@@ -1,15 +1,27 @@
-import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
+module
 
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
 
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Estimates.IteratedCovariant
+
 
 open scoped BigOperators
 
@@ -219,5 +231,5 @@ theorem two_parameter_iterated_recurrence_bound_of_finite_horizon
       · intro k hk
         exact hOne i k (by omega)
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Analysis.Estimates.IteratedCovariant

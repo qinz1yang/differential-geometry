@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,19 +13,20 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
-  (F : ∀ c, P.hornIndex c → NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-  (hfix : ∀ c e (q : NeckCylinder), q.2 ≤ (P.hornCollar c e).radius → F c e q = q)
+  (F : ∀ c, P.hornIndex c → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
+  (hfix : ∀ c e (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder), q.2 ≤ (P.hornCollar c e).radius → F c e q = q)
   (b : ∀ c, P.hornIndex c → ℝ)
-  (htail : ∀ c e (q : NeckCylinder), b c e ≤ q.2 → F c e q = q)
+  (htail : ∀ c e (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder), b c e ≤ q.2 → F c e q = q)
 
 include hfix in
 private theorem fixes_nonpositive (c : ConnectedComponents D.slab.terminalRegularOpen)
-    (e : P.hornIndex c) (q : NeckCylinder) (hq : q.2 ≤ 0) : F c e q = q :=
+    (e : P.hornIndex c) (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) (hq : q.2 ≤ 0) : F c e q = q :=
   hfix c e q (hq.trans (P.hornCollar c e).radius_pos.le)
 
 include hfix in
@@ -61,9 +67,9 @@ def reparametrizeHorns : TerminalCorePresentation D ε Λ where
     exact ⟨mem_univ _, (halfCylinder_image_nonneg_iff (F c e) (fixes_nonpositive P F hfix c e) q).mpr hq⟩
   horn_interior_embedding := by
     intro c e
-    change IsSmoothEmbedding NeckCylinderModel ThreeModel ∞
+    change IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel Background.ThreeModel ∞
       (P.positiveHornMap c e ∘ positiveCylinderDiffeomorph (F c e) (fixes_nonpositive P F hfix c e))
-    have he : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (P.positiveHornMap c e) :=
+    have he : IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel Background.ThreeModel ∞ (P.positiveHornMap c e) :=
       P.horn_interior_embedding c e
     exact he.comp_diffeomorph (positiveCylinderDiffeomorph (F c e) (fixes_nonpositive P F hfix c e))
   horn_injOn := by
@@ -139,7 +145,7 @@ theorem reparametrizeHorns_core : (P.reparametrizeHorns F hfix b htail).core = P
 
 @[simp]
 theorem reparametrizeHorns_horn (c : ConnectedComponents D.slab.terminalRegularOpen)
-    (e : P.hornIndex c) (q : NeckCylinder) :
+    (e : P.hornIndex c) (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) :
     (P.reparametrizeHorns F hfix b htail).horn c e q = P.horn c e (F c e q) := rfl
 
 theorem reparametrizeHorns_range (c : ConnectedComponents D.slab.terminalRegularOpen)
@@ -150,7 +156,7 @@ theorem reparametrizeHorns_range (c : ConnectedComponents D.slab.terminalRegular
 
 theorem reparametrizeHorns_eq_neck_on_collar
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k)
     (Θ : neckCentralOpen δ → positiveHornDomain)
     (hΘ : ∀ q, P.horn c e (Θ q).val = N.chart (Opens.inclusion (neckCentralOpen_le_buffer δ) q))
     (a : ℝ) (hF : ∀ q : neckCentralOpen δ, F c e (q.val.1, a - q.val.2) = (Θ q).val) :
@@ -161,26 +167,25 @@ theorem reparametrizeHorns_eq_neck_on_collar
   rw [reparametrizeHorns_horn, hF]
   exact hΘ q
 
-
 theorem reparametrizeHorns_eq_at_base
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    (q : NeckCylinder) (hq : q.2 ≤ (P.hornCollar c e).radius) :
+    (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) (hq : q.2 ≤ (P.hornCollar c e).radius) :
     (P.reparametrizeHorns F hfix b htail).horn c e q = P.horn c e q := by
   rw [reparametrizeHorns_horn, hfix c e q hq]
 
 theorem reparametrizeHorns_eq_at_end
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    (q : NeckCylinder) (hq : b c e ≤ q.2) :
+    (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) (hq : b c e ≤ q.2) :
     (P.reparametrizeHorns F hfix b htail).horn c e q = P.horn c e q := by
   rw [reparametrizeHorns_horn, htail c e q hq]
 
 theorem reparametrizeHorns_eq_neck_retainedCollar
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k)
     (Θ : neckCentralOpen δ → positiveHornDomain)
     (hΘ : ∀ q, P.horn c e (Θ q).val = N.chart (Opens.inclusion (neckCentralOpen_le_buffer δ) q))
     (a : ℝ) (hF : ∀ q : neckCentralOpen δ, F c e (q.val.1, a - q.val.2) = (Θ q).val)
-    (q : neckRetainedCollar δ) :
+    (q : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar δ) :
     (P.reparametrizeHorns F hfix b htail).horn c e (q.val.1, a - q.val.2) =
       N.chart ⟨q.val, by
         change -δ⁻¹ - 1 < q.val.2 ∧ q.val.2 < δ⁻¹ + 1
@@ -189,9 +194,8 @@ theorem reparametrizeHorns_eq_neck_retainedCollar
     ⟨mem_univ _, by linarith [q.property.1, inv_pos.mpr N.delta_pos], q.property.2⟩
   exact P.reparametrizeHorns_eq_neck_on_collar F hfix b htail c e N Θ hΘ a hF ⟨q.val, hq⟩
 
-
 def reparametrizeHornsOfCompactSupport
-    (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+    (K : ∀ c, P.hornIndex c → Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
     (hK : ∀ c e, IsCompact (K c e)) (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ) :
     TerminalCorePresentation D ε Λ := by
   choose B hB using fun c e => exists_axial_bound_of_compact_support (F c e) (K c e) (hK c e) (hF c e)
@@ -199,19 +203,19 @@ def reparametrizeHornsOfCompactSupport
 
 @[simp]
 theorem reparametrizeHornsOfCompactSupport_horn
-    (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+    (K : ∀ c, P.hornIndex c → Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
     (hK : ∀ c e, IsCompact (K c e)) (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ)
-    (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) (q : NeckCylinder) :
+    (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) :
     (P.reparametrizeHornsOfCompactSupport F hfix K hK hF).horn c e q = P.horn c e (F c e q) := rfl
 
 @[simp]
 theorem reparametrizeHornsOfCompactSupport_core
-    (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+    (K : ∀ c, P.hornIndex c → Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
     (hK : ∀ c e, IsCompact (K c e)) (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ) :
     (P.reparametrizeHornsOfCompactSupport F hfix K hK hF).core = P.core := rfl
 
 theorem reparametrizeHornsOfCompactSupport_range
-    (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+    (K : ∀ c, P.hornIndex c → Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
     (hK : ∀ c e, IsCompact (K c e)) (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ)
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c) :
     range (fun q : HalfNeckCylinder => (P.reparametrizeHornsOfCompactSupport F hfix K hK hF).horn c e q.val) =
@@ -219,14 +223,14 @@ theorem reparametrizeHornsOfCompactSupport_range
   reparametrized_half_range P F hfix c e
 
 theorem reparametrizeHornsOfCompactSupport_eq_neck_retainedCollar
-    (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+    (K : ∀ c, P.hornIndex c → Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
     (hK : ∀ c e, IsCompact (K c e)) (hcompact : ∀ c e, EqOn (F c e) id (K c e)ᶜ)
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
-    {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k)
+    {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k)
     (Θ : neckCentralOpen δ → positiveHornDomain)
     (hΘ : ∀ q, P.horn c e (Θ q).val = N.chart (Opens.inclusion (neckCentralOpen_le_buffer δ) q))
     (a : ℝ) (hF : ∀ q : neckCentralOpen δ, F c e (q.val.1, a - q.val.2) = (Θ q).val)
-    (q : neckRetainedCollar δ) :
+    (q : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar δ) :
     (P.reparametrizeHornsOfCompactSupport F hfix K hK hcompact).horn c e (q.val.1, a - q.val.2) =
       N.chart ⟨q.val, by
         change -δ⁻¹ - 1 < q.val.2 ∧ q.val.2 < δ⁻¹ + 1
@@ -236,4 +240,4 @@ theorem reparametrizeHornsOfCompactSupport_eq_neck_retainedCollar
   rw [reparametrizeHornsOfCompactSupport_horn, hF ⟨q.val, hq⟩]
   exact hΘ ⟨q.val, hq⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

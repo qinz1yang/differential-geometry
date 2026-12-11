@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
+module
 
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
+
+@[expose] public section
 
 noncomputable section
 
@@ -81,10 +84,12 @@ theorem mollifyEps_memLp_two_of_hasCompactSupport {ε : ℝ} (hε : 0 < ε)
   exact h_cont.memLp_of_hasCompactSupport h_support
 
 omit [NeZero d] in
-theorem tendsto_mollifyEps_of_continuous {ι : Type*} {l : Filter ι}
-    {ε : ι → ℝ} (hε : ∀ i, 0 < ε i) (hε_tendsto : Tendsto ε l (𝓝 0))
-    {u : E → ℝ} (hu : Continuous u) (x₀ : E) :
-    Tendsto (fun i => mollifyEps (d := d) (hε i) u x₀) l (𝓝 (u x₀)) := by
+private theorem tendsto_mollifierBump_rOut {ι : Type*} {l : Filter ι}
+    {ε : ι → ℝ} (hε : ∀ i, 0 < ε i) (hε_tendsto : Tendsto ε l (𝓝 0)) :
+    Tendsto
+      (fun i => (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps
+        (d := d) (hε i)).rOut)
+      l (𝓝 0) := by
   have h_bump_rOut : ∀ i,
       (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d) (hε i)).rOut
         = ε i := by
@@ -92,16 +97,30 @@ theorem tendsto_mollifyEps_of_continuous {ι : Type*} {l : Filter ι}
     show (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d) (hε i)).rOut
         = ε i
     rfl
-  have h_rOut_tendsto :
-      Tendsto
-        (fun i => (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps
-            (d := d) (hε i)).rOut)
-        l (𝓝 0) := by
-    have h_funeq : (fun i => (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps
-        (d := d) (hε i)).rOut) = ε := by
-      funext i; exact h_bump_rOut i
-    rw [h_funeq]
-    exact hε_tendsto
+  have h_funeq : (fun i => (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps
+      (d := d) (hε i)).rOut) = ε := by
+    funext i; exact h_bump_rOut i
+  rw [h_funeq]
+  exact hε_tendsto
+
+omit [NeZero d] in
+private theorem mollifierBump_normed_convolution_eq_mollifyEps
+    {ε : ℝ} (hε : 0 < ε) (u : E → ℝ) (x₀ : E) :
+    ((DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d)
+          (hε)).normed (volume : Measure E) ⋆[
+          ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] u) x₀
+      = mollifyEps (d := d) hε u x₀ := by
+  show ((DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d)
+          (hε)).normed (volume : Measure E) ⋆[
+          ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] u) x₀
+      = mollifyEps (d := d) hε u x₀
+  rfl
+
+omit [NeZero d] in
+theorem tendsto_mollifyEps_of_continuous {ι : Type*} {l : Filter ι}
+    {ε : ι → ℝ} (hε : ∀ i, 0 < ε i) (hε_tendsto : Tendsto ε l (𝓝 0))
+    {u : E → ℝ} (hu : Continuous u) (x₀ : E) :
+    Tendsto (fun i => mollifyEps (d := d) (hε i) u x₀) l (𝓝 (u x₀)) := by
   have h_convergence_tendsto :
       Tendsto
         (fun i =>
@@ -110,20 +129,10 @@ theorem tendsto_mollifyEps_of_continuous {ι : Type*} {l : Filter ι}
               ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] u) x₀)
         l (𝓝 (u x₀)) :=
     ContDiffBump.convolution_tendsto_right_of_continuous (μ := (volume : Measure E))
-      h_rOut_tendsto hu x₀
-  have h_fn_eq : ∀ i,
-      ((DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d)
-            (hε i)).normed (volume : Measure E) ⋆[
-            ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] u) x₀
-        = mollifyEps (d := d) (hε i) u x₀ := by
-    intro i
-    show ((DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d)
-            (hε i)).normed (volume : Measure E) ⋆[
-            ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] u) x₀
-        = mollifyEps (d := d) (hε i) u x₀
-    rfl
+      (tendsto_mollifierBump_rOut hε hε_tendsto) hu x₀
   refine h_convergence_tendsto.congr ?_
-  intro i; exact h_fn_eq i
+  intro i
+  exact mollifierBump_normed_convolution_eq_mollifyEps (hε i) u x₀
 
 omit [NeZero d] in
 theorem ae_tendsto_mollifyEps_of_locallyIntegrable {ι : Type*} {l : Filter ι}
@@ -131,13 +140,6 @@ theorem ae_tendsto_mollifyEps_of_locallyIntegrable {ι : Type*} {l : Filter ι}
     {u : E → ℝ} (hu_local : LocallyIntegrable u (volume : Measure E)) :
     ∀ᵐ x₀ ∂(volume : Measure E),
       Tendsto (fun i => mollifyEps (d := d) (hε i) u x₀) l (𝓝 (u x₀)) := by
-  have h_bump_rOut : ∀ i,
-      (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d) (hε i)).rOut
-        = ε i := by
-    intro i
-    show (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d) (hε i)).rOut
-        = ε i
-    rfl
   have h_bump_rIn : ∀ i,
       (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d) (hε i)).rIn
         = ε i / 2 := by
@@ -145,16 +147,6 @@ theorem ae_tendsto_mollifyEps_of_locallyIntegrable {ι : Type*} {l : Filter ι}
     show (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d) (hε i)).rIn
         = ε i / 2
     rfl
-  have h_rOut_tendsto :
-      Tendsto
-        (fun i =>
-          (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d) (hε i)).rOut)
-        l (𝓝 0) := by
-    have h_funeq : (fun i => (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps
-        (d := d) (hε i)).rOut) = ε := by
-      funext i; exact h_bump_rOut i
-    rw [h_funeq]
-    exact hε_tendsto
   have h_ratio :
       ∀ᶠ i in l,
         (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d) (hε i)).rOut
@@ -162,25 +154,17 @@ theorem ae_tendsto_mollifyEps_of_locallyIntegrable {ι : Type*} {l : Filter ι}
             (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d)
               (hε i)).rIn := by
     refine Filter.Eventually.of_forall fun i => ?_
-    rw [h_bump_rOut, h_bump_rIn]
+    rw [show (DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d)
+      (hε i)).rOut = ε i from rfl, h_bump_rIn]
     have : ε i = 2 * (ε i / 2) := by ring
     linarith
   have h_ae :=
     ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
-      (μ := (volume : Measure E)) h_rOut_tendsto h_ratio hu_local
+      (μ := (volume : Measure E)) (tendsto_mollifierBump_rOut hε hε_tendsto)
+      h_ratio hu_local
   filter_upwards [h_ae] with x₀ hx₀
-  have h_eq : ∀ i,
-      ((DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d)
-          (hε i)).normed (volume : Measure E) ⋆[
-          ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] u) x₀
-        = mollifyEps (d := d) (hε i) u x₀ := by
-    intro i
-    show ((DifferentialGeometry.Analysis.Sobolev.mollifierBumpEps (d := d)
-          (hε i)).normed (volume : Measure E) ⋆[
-          ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] u) x₀
-        = mollifyEps (d := d) (hε i) u x₀
-    rfl
   refine hx₀.congr ?_
-  intro i; exact h_eq i
+  intro i
+  exact mollifierBump_normed_convolution_eq_mollifyEps (hε i) u x₀
 
 end DifferentialGeometry.Analysis.Sobolev

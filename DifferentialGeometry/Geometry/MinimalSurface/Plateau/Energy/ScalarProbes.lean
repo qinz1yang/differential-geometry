@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ProbeLowerSemicontinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakGradientLowerSemicontinuity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarComposition
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+
+public section
 
 section
 
@@ -19,8 +23,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem integral_norm_fderiv_sq_comp_plane_le_mul_disk_energy_on_ball
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {P : M → ℝ} {L K : ℝ≥0}
@@ -89,8 +93,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem integral_fderiv_probe_sq_le_disk_energy_on_subset
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {P : M → ℝ} {L K : ℝ≥0}

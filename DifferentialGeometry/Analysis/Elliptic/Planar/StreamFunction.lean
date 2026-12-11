@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
-import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ClassicalDivergence
+
+@[expose] public section
 
 section
 

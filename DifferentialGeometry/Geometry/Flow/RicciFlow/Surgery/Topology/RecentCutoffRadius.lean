@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
+public section
 
 set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem GeometricCutoffRecord.nominalRadius_lt_mul_of_accuracy_bound
-    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+    {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
     (R : GeometricCutoffRecord H i p)
     (hranti : AntitoneOn p.neckRadius (Ici 0))
     (haccuracy : ∀ u : ℝ, 0 ≤ u →
@@ -41,4 +45,4 @@ theorem GeometricCutoffRecord.nominalRadius_lt_mul_of_accuracy_bound
     _ ≤ p.neckRadius t / (u + 1) := div_le_div_of_nonneg_right hr hu1.le
     _ < ε * p.neckRadius t := hlast
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

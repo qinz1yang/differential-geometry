@@ -1,17 +1,21 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Covering.Smooth.Manifold
+
+@[expose] public section
 
 open Set Function
 open scoped Topology ContDiff Manifold
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {X : Type*} [TopologicalSpace X] [Inhabited X]
 
@@ -130,7 +134,7 @@ theorem deckAct_eq_self_iff
     rw [Path.Homotopic.Quotient.trans_assoc,
       Path.Homotopic.Quotient.trans_symm,
       Path.Homotopic.Quotient.trans_refl] at hcancel
-    exact inv_eq_one.mp hcancel
+    exact inv_eq_one.mp (congrArg FundamentalGroup.fromPath hcancel)
   · rintro rfl
     exact one_smul _ _
 
@@ -143,7 +147,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [ConnectedSpace M] [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
@@ -191,8 +195,8 @@ noncomputable def deckDiffeo
 
 end Smooth
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover

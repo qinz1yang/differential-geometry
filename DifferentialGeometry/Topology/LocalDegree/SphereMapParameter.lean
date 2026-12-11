@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMap
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.SphereMap
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set
@@ -11,12 +15,10 @@ variable {E F K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hf : ContinuousOn f (closedBall x R))
   (hz : ∀ y ∈ closedBall x R, y ≠ x → f y ≠ 0)
 
-
 def sphereMapParameter (r : C(K, Ioc (0 : ℝ) R)) (v : C(K, sphere (0 : E) 1)) :
     C(K, sphere (0 : F) 1) :=
   (sphereMapFamily f x R hf hz).comp
     ⟨fun z => (r z, v z), r.continuous.prodMk v.continuous⟩
-
 
 @[simp]
 theorem sphereMapParameter_apply (r : C(K, Ioc (0 : ℝ) R))
@@ -25,13 +27,12 @@ theorem sphereMapParameter_apply (r : C(K, Ioc (0 : ℝ) R))
       ‖f (x + (r z : ℝ) • (v z : E))‖⁻¹ • f (x + (r z : ℝ) • (v z : E)) :=
   sphereMapFamily_apply f x R hf hz (r z) (v z)
 
-
 @[simp]
 theorem sphereMapParameter_const (r : Ioc (0 : ℝ) R) (v : C(K, sphere (0 : E) 1)) :
     sphereMapParameter f x R hf hz (ContinuousMap.const K r) v =
       (sphereMap f x R hf hz r).comp v := rfl
 
-private def interpolatedRadius (r₀ r₁ : C(K, Ioc (0 : ℝ) R)) :
+def interpolatedRadius (r₀ r₁ : C(K, Ioc (0 : ℝ) R)) :
     C(I × K, Ioc (0 : ℝ) R) where
   toFun p := ⟨(1 - (p.1 : ℝ)) * (r₀ p.2 : ℝ) + (p.1 : ℝ) * (r₁ p.2 : ℝ),
     (convex_Ioc (0 : ℝ) R) (r₀ p.2).property (r₁ p.2).property
@@ -66,7 +67,6 @@ def sphereMapParameterHomotopy (r₀ r₁ : C(K, Ioc (0 : ℝ) R))
     · apply Subtype.ext
       simp [interpolatedRadius]
     · rfl
-
 
 @[simp]
 theorem sphereMapParameterHomotopy_apply (r₀ r₁ : C(K, Ioc (0 : ℝ) R))

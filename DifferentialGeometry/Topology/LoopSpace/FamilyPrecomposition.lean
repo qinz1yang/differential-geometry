@@ -1,25 +1,20 @@
-import DifferentialGeometry.Topology.LoopSpace.Family
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Topology.LoopSpace.Family
 
-
-
-
-
-
-
-
+@[expose] public section
 
 noncomputable section
+
 
 open ContinuousMap Function
 
 namespace DifferentialGeometry.Topology
 
-namespace ContractibleLoop
+namespace LoopSpace.FamilyPrecomposition.ContractibleLoop
 
 variable {Q : Type*} [TopologicalSpace Q]
-
 
 def precompose (ψ : C(loopCircle, loopCircle)) : C(contractibleLoop Q, contractibleLoop Q) :=
   ⟨fun γ => ⟨γ.val.comp ψ, γ.property.comp_left ψ⟩,
@@ -31,15 +26,11 @@ def precompose (ψ : C(loopCircle, loopCircle)) : C(contractibleLoop Q, contract
 
 @[simp] theorem precompose_id : precompose (Q := Q) (.id loopCircle) = .id _ := rfl
 
-
 theorem precompose_comp (ψ χ : C(loopCircle, loopCircle)) :
     precompose (Q := Q) (ψ.comp χ) = (precompose χ).comp (precompose ψ) := rfl
 
-
 @[simp] theorem precompose_constants (ψ : C(loopCircle, loopCircle)) (q : Q) :
-    precompose ψ (constants q) = constants q := rfl
-
-
+    precompose ψ (ContractibleLoop.constants q) = ContractibleLoop.constants q := rfl
 
 def precomposeHomotopy {ψ χ : C(loopCircle, loopCircle)} (H : ψ.Homotopy χ) :
     (precompose (Q := Q) ψ).Homotopy (precompose χ) where
@@ -53,12 +44,11 @@ def precomposeHomotopy {ψ χ : C(loopCircle, loopCircle)} (H : ψ.Homotopy χ) 
   map_zero_left γ := by apply Subtype.ext; ext θ; exact congrArg γ.val (H.apply_zero θ)
   map_one_left γ := by apply Subtype.ext; ext θ; exact congrArg γ.val (H.apply_one θ)
 
-end ContractibleLoop
+end LoopSpace.FamilyPrecomposition.ContractibleLoop
 
-namespace LoopFamily
+namespace LoopSpace.FamilyPrecomposition.LoopFamily
 
 variable {Q : Type*} [TopologicalSpace Q]
-
 
 def precompose (ψ : C(loopCircle, loopCircle)) : loopFamilyClass Q → loopFamilyClass Q :=
   ZerothHomotopy.lift (fun Γ => classOf ((ContractibleLoop.precompose ψ).comp Γ))
@@ -81,14 +71,11 @@ theorem precompose_comp (ψ χ : C(loopCircle, loopCircle)) (ξ : loopFamilyClas
 @[simp] theorem precompose_nullClass (ψ : C(loopCircle, loopCircle)) (q : Q) :
     precompose ψ (nullClass q) = nullClass q := rfl
 
-
 theorem precompose_postcompose {P : Type*} [TopologicalSpace P]
     (ψ : C(loopCircle, loopCircle)) (f : C(P, Q)) (ξ : loopFamilyClass P) :
     precompose ψ (postcompose f ξ) = postcompose f (precompose ψ ξ) := by
   induction ξ using ZerothHomotopy.rec with
   | mk Γ => rfl
-
-
 
 theorem precompose_eq_of_homotopic {ψ χ : C(loopCircle, loopCircle)}
     (h : ψ.Homotopic χ) (ξ : loopFamilyClass Q) : precompose ψ ξ = precompose χ ξ := by
@@ -98,9 +85,7 @@ theorem precompose_eq_of_homotopic {ψ χ : C(loopCircle, loopCircle)}
     exact (classOf_eq_iff _ _).mpr
       ⟨(ContractibleLoop.precomposeHomotopy H).compContinuousMap Γ⟩
 
-end LoopFamily
-
-
+end LoopSpace.FamilyPrecomposition.LoopFamily
 
 theorem circleMap_homotopic_id_of_degree_one_lift
     (ψ : C(loopCircle, loopCircle)) {f : ℝ → ℝ} (hf : Continuous f)
@@ -122,10 +107,7 @@ theorem circleMap_homotopic_id_of_degree_one_lift
       simp }
   exact ⟨H.symm⟩
 
-
-
-
-theorem LoopFamily.precompose_eq_of_degree_one_lift
+theorem LoopSpace.FamilyPrecomposition.LoopFamily.precompose_eq_of_degree_one_lift
     {Q : Type*} [TopologicalSpace Q] (ψ : C(loopCircle, loopCircle))
     {f : ℝ → ℝ} (hf : Continuous f) (hp : ∀ t, f (t + 1) = f t + 1)
     (hl : ∀ t : ℝ, (f t : loopCircle) = ψ (t : loopCircle)) (ξ : loopFamilyClass Q) :

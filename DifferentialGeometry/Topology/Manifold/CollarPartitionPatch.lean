@@ -1,26 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.OrderedStepPartition
-import DifferentialGeometry.Topology.Manifold.PartitionDerivative
+module
+
+public import DifferentialGeometry.Topology.Manifold.OrderedStepPartition
+public import DifferentialGeometry.Topology.Manifold.PartitionDerivative
+
+public section
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Topology.Manifold
-
-private theorem sum_consecutive_sub_mul {n : ℕ} (a : Fin (n + 2) → ℝ)
-    (b : Fin (n + 1) → ℝ) (hfirst : a 0 = 0) (hlast : a (Fin.last (n + 1)) = 0) :
-    (∑ i : Fin (n + 1), (a i.castSucc - a i.succ) * b i) =
-      ∑ j : Fin n, a j.succ.castSucc * (b j.succ - b j.castSucc) := by
-  have hleft := Fin.sum_univ_succ (fun i : Fin (n + 1) ↦ a i.castSucc * b i)
-  have hright := Fin.sum_univ_castSucc (fun i : Fin (n + 1) ↦ a i.succ * b i)
-  simp only [Fin.castSucc_zero, hfirst, zero_mul, zero_add] at hleft
-  simp only [Fin.succ_last, hlast, zero_mul, add_zero] at hright
-  simp_rw [sub_mul]
-  rw [Finset.sum_sub_distrib, hleft, hright, ← Finset.sum_sub_distrib]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [Fin.succ_castSucc]
-  ring
 
 variable {n : ℕ} {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -53,8 +42,19 @@ theorem mvfderiv_orderedStepPartition_sum
       change mvfderiv I (fun y ↦ θ i.castSucc y - θ i.succ y) x v * u i x = _
       rw [mvfderiv_fun_sub ((θ i.castSucc).contMDiff.mdifferentiable (by decide) x)
         ((θ i.succ).contMDiff.mdifferentiable (by decide) x), sub_apply]
-    _ = _ := sum_consecutive_sub_mul (fun j ↦ mvfderiv I (θ j) x v)
-      (fun i ↦ u i x) hzero₀ hzero₁
+    _ = _ := by
+      have hleft := Fin.sum_univ_succ (fun i : Fin (n + 1) ↦
+        mvfderiv I (θ i.castSucc) x v * u i x)
+      have hright := Fin.sum_univ_castSucc (fun i : Fin (n + 1) ↦
+        mvfderiv I (θ i.succ) x v * u i x)
+      simp only [Fin.castSucc_zero, hzero₀, zero_mul, zero_add] at hleft
+      simp only [Fin.succ_last, hzero₁, zero_mul, add_zero] at hright
+      simp_rw [sub_mul]
+      rw [Finset.sum_sub_distrib, hleft, hright, ← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [Fin.succ_castSucc]
+      ring
 
 theorem abs_mvfderiv_orderedStepPartition_sum_sub_le_of_pairwiseDisjoint
     (θ : Fin (n + 2) → C^∞⟮I, M; 𝓘(ℝ), ℝ⟯)

@@ -1,13 +1,15 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.TwoSubcomplexesStretch
-import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
-import DifferentialGeometry.Topology.Manifold.EuclideanCellCover
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.Manifold.EuclideanCellCover
+public import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkeleton
+public import DifferentialGeometry.Topology.Engulfing.Stretch
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
 open Set Metric _root_.Geometry _root_.Topology
-
-set_option linter.unusedSectionVars false
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -18,21 +20,21 @@ def facesMeeting (K : SimplicialComplex ℝ E) (A : Set E) : Set (Finset E) :=
 def faceNeighborhood (K : SimplicialComplex ℝ E) (A : Set E) : Set E :=
   ⋃ s ∈ facesMeeting K A, convexHull ℝ (s : Set E)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem isCompact_faceNeighborhood (K : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (A : Set E) : IsCompact (faceNeighborhood K A) := by
   classical
   exact (hK.subset (fun _ h => h.1 : facesMeeting K A ⊆ K.faces)).isCompact_biUnion
     (fun s _ => s.finite_toSet.isCompact_convexHull ℝ)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem convexHull_subset_faceNeighborhood (K : SimplicialComplex ℝ E) (A : Set E)
     {s : Finset E} (hs : s ∈ facesMeeting K A) :
     convexHull ℝ (s : Set E) ⊆ faceNeighborhood K A := by
   classical
   exact fun _ hx => mem_iUnion₂.mpr ⟨s, hs, hx⟩
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem subset_faceNeighborhood (K : SimplicialComplex ℝ E) (A : Set E) :
     A ∩ K.space ⊆ faceNeighborhood K A := by
   classical
@@ -43,14 +45,14 @@ theorem subset_faceNeighborhood (K : SimplicialComplex ℝ E) (A : Set E) :
 def chartProtectedCore {M : Type*} (K : SimplicialComplex ℝ E) (j : E → M) (B : Set M) : Set M :=
   B ∪ j '' faceNeighborhood K (j ⁻¹' B)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem isCompact_chartProtectedCore {M : Type*} [TopologicalSpace M]
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) {j : E → M} (hj : Continuous j)
     {B : Set M} (hB : IsCompact B) : IsCompact (chartProtectedCore K j B) := by
   classical
   exact hB.union ((isCompact_faceNeighborhood K hK _).image hj)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem chartProtectedCore_subset {M : Type*} (K : SimplicialComplex ℝ E) (j : E → M)
     {B U : Set M} (hBU : B ⊆ U)
     (hfaces : ∀ s ∈ facesMeeting K (j ⁻¹' B), j '' convexHull ℝ (s : Set E) ⊆ U) :
@@ -61,7 +63,7 @@ theorem chartProtectedCore_subset {M : Type*} (K : SimplicialComplex ℝ E) (j :
   · obtain ⟨s, hs, hys⟩ := mem_iUnion₂.mp hy
     exact hfaces s hs ⟨y, hys, rfl⟩
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem chartProtectedCore_contains_face {M : Type*} (K : SimplicialComplex ℝ E)
     (j : E → M) {B : Set M} {x : M} (hx : x ∈ B) (hxK : x ∈ j '' K.space) :
     ∃ s ∈ K.faces, x ∈ j '' convexHull ℝ (s : Set E) ∧
@@ -73,22 +75,22 @@ theorem chartProtectedCore_contains_face {M : Type*} (K : SimplicialComplex ℝ 
   exact (image_mono (convexHull_subset_faceNeighborhood K (j ⁻¹' B)
     ⟨hs, y, hys, hx⟩)).trans subset_union_right
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem convexHull_filter_subset_vertexRestriction (K : SimplicialComplex ℝ E)
     (S : Set E) [DecidablePred (fun x => x ∈ S)] {s : Finset E} (hs : s ∈ K.faces) :
     convexHull ℝ ((s.filter (fun x => x ∈ S) : Finset E) : Set E) ⊆
-      (vertexRestriction K S).space := by
+      (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K S).space := by
   classical
   by_cases hne : (s.filter (fun x => x ∈ S)).Nonempty
-  · exact (vertexRestriction K S).convexHull_subset_space
+  · exact (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K S).convexHull_subset_space
       ⟨K.down_closed hs (Finset.filter_subset _ _) hne,
         fun _ hv => (Finset.mem_filter.mp hv).2⟩
   · have hempty := Finset.not_nonempty_iff_eq_empty.mp hne
     simp [hempty]
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem facesMeeting_control_refines {K L : SimplicialComplex ℝ E}
-    (href : simplicialRefines L K) {A U : Set E}
+    (href : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K) {A U : Set E}
     (hcontrol : ∀ s ∈ facesMeeting K A, convexHull ℝ (s : Set E) ⊆ U) :
     ∀ s ∈ facesMeeting L A, convexHull ℝ (s : Set E) ⊆ U := by
   classical
@@ -101,11 +103,11 @@ omit [DecidableEq E] in
 theorem exists_subdivision_controlling_face_neighborhood (K : SimplicialComplex ℝ E)
     (hK : K.faces.Finite) {A U : Set E} (hA : IsCompact A) (hU : IsOpen U) (hAU : A ⊆ U) :
     ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines L K ∧
       ∀ s ∈ facesMeeting L A, convexHull ℝ (s : Set E) ⊆ U := by
   classical
   obtain ⟨δ, hδ, hδU⟩ := hA.exists_thickening_subset_open hU hAU
-  obtain ⟨L, hL, hspace, href, hmesh, -⟩ := exists_fine_subdivision K hK hδ
+  obtain ⟨L, hL, hspace, href, hmesh, -⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.exists_fine_subdivision K hK hδ
   refine ⟨L, hL, hspace, href, ?_⟩
   intro s hs x hx
   obtain ⟨a, has, haA⟩ := hs.2
@@ -122,16 +124,16 @@ theorem exists_connell_chart_preparation {M : Type*} [TopologicalSpace M] [T2Spa
     (hB₁ : IsCompact B₁) (hB₂ : IsCompact B₂)
     (hU₀ : IsOpen U₀) (hV₀ : IsOpen V₀) (hB₁U : B₁ ⊆ U₀) (hB₂V : B₂ ⊆ V₀) :
     ∃ D : SimplicialComplex ℝ E, D.faces.Finite ∧ D.space = K.space ∧
-      simplicialRefines D K ∧
-      (∀ s ∈ facesMeeting (barycentricSubdivision D) R,
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines D K ∧
+      (∀ s ∈ facesMeeting (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) R,
         convexHull ℝ (s : Set E) ⊆ interior D.space) ∧
-      IsCompact (chartProtectedCore (barycentricSubdivision D) j B₁) ∧
-      IsCompact (chartProtectedCore (barycentricSubdivision D) j B₂) ∧
-      chartProtectedCore (barycentricSubdivision D) j B₁ ⊆ U₀ ∧
-      chartProtectedCore (barycentricSubdivision D) j B₂ ⊆ V₀ := by
+      IsCompact (chartProtectedCore (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) j B₁) ∧
+      IsCompact (chartProtectedCore (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) j B₂) ∧
+      chartProtectedCore (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) j B₁ ⊆ U₀ ∧
+      chartProtectedCore (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) j B₂ ⊆ V₀ := by
   let A₁ := K.space ∩ j ⁻¹' B₁
   let A₂ := K.space ∩ j ⁻¹' B₂
-  have hcompact : IsCompact K.space := isCompact_space_of_finite_faces K hK
+  have hcompact : IsCompact K.space := PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK
   have hA₁ : IsCompact A₁ := hcompact.inter_right (hB₁.isClosed.preimage hj.continuous)
   have hA₂ : IsCompact A₂ := hcompact.inter_right (hB₂.isClosed.preimage hj.continuous)
   obtain ⟨K₁, hK₁, hspace₁, href₁, hnearR⟩ :=
@@ -143,14 +145,14 @@ theorem exists_connell_chart_preparation {M : Type*} [TopologicalSpace M] [T2Spa
     exists_subdivision_controlling_face_neighborhood K₂ hK₂ hA₂
       (hV₀.preimage hj.continuous) (fun _ hx => hB₂V hx.2)
   have hspace : D.space = K.space := hspace₃.trans (hspace₂.trans hspace₁)
-  let L := barycentricSubdivision D
-  have hL : L.faces.Finite := barycentricSubdivision_finite_faces D hD
-  have hLspace : L.space = K.space := (barycentricSubdivision_space D).trans hspace
+  let L := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D
+  have hL : L.faces.Finite := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_finite_faces D hD
+  have hLspace : L.space = K.space := (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_space D).trans hspace
   have hnearR' := facesMeeting_control_refines
-    ((barycentricSubdivision_refines D).trans (href₃.trans href₂)) hnearR
+    ((DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_refines D).trans (href₃.trans href₂)) hnearR
   have hnear₁' := facesMeeting_control_refines
-    ((barycentricSubdivision_refines D).trans href₃) hnear₁
-  have hnear₂' := facesMeeting_control_refines (barycentricSubdivision_refines D) hnear₂
+    ((DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_refines D).trans href₃) hnear₁
+  have hnear₂' := facesMeeting_control_refines (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_refines D) hnear₂
   refine ⟨D, hD, hspace, href₃.trans (href₂.trans href₁), ?_,
     isCompact_chartProtectedCore L hL hj.continuous hB₁,
     isCompact_chartProtectedCore L hL hj.continuous hB₂, ?_, ?_⟩
@@ -174,20 +176,20 @@ noncomputable def connellWeights (K : SimplicialComplex ℝ E) (C : Set E) (v : 
   classical
   exact if v ∈ frontier K.space ∨ v ∈ C then 1 else 0
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem connellWeights_nonneg (K : SimplicialComplex ℝ E) (C : Set E) (v : E) :
     0 ≤ connellWeights K C v := by
   classical
   simp only [connellWeights]
   split_ifs <;> norm_num
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem connellWeights_boundary (K : SimplicialComplex ℝ E) (C : Set E) {v : E}
     (hv : v ∈ frontier K.space) : connellWeights K C v = 1 := by
   classical
   simp [connellWeights, hv]
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem connellWeights_filters (K : SimplicialComplex ℝ E) (C : Set E)
     [DecidablePred (fun v => v ∈ C)]
     {s : Finset E} (hinside : convexHull ℝ (s : Set E) ⊆ interior K.space) :
@@ -207,47 +209,35 @@ theorem exists_connell_stretch_of_vertex_colors {M : Type*} [TopologicalSpace M]
     (C : Set E) {R : Set E} {U V : Set M}
     (hR : IsCompact R) (hRK : R ⊆ K.space) (hU : IsOpen U) (hV : IsOpen V)
     (hinterior : ∀ s ∈ facesMeeting K R, convexHull ℝ (s : Set E) ⊆ interior K.space)
-    (hlow : j '' (vertexRestriction K C).space ⊆ U)
-    (hhigh : j '' (vertexRestriction K Cᶜ).space ⊆ V) :
+    (hlow : j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K C).space ⊆ U)
+    (hhigh : j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K Cᶜ).space ⊆ V) :
     ∃ H : M ≃ₜ M, (∀ x ∉ j '' interior K.space, H x = x) ∧
       j '' R ⊆ H '' U ∪ V ∧
       ∀ s ∈ K.faces, H '' (j '' convexHull ℝ (s : Set E)) =
         j '' convexHull ℝ (s : Set E) := by
-  classical
-  apply exists_stretch_cover_in_chart hj K hK hconv (connellWeights K C)
-    (fun v _ => connellWeights_nonneg K C v)
-    (fun _ _ hv => connellWeights_boundary K C hv)
-    (facesMeeting K R) (fun _ hs => hs.1) hR hU hV
-  · intro x hx
-    obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp (hRK hx)
-    exact ⟨s, ⟨hs, x, hxs, hx⟩, hxs⟩
-  · intro s hs
-    rw [(connellWeights_filters K C (hinterior s hs)).1]
-    exact (image_mono (convexHull_filter_subset_vertexRestriction K C hs.1)).trans hlow
-  · intro s hs
-    rw [(connellWeights_filters K C (hinterior s hs)).2]
-    exact (image_mono (convexHull_filter_subset_vertexRestriction K Cᶜ hs.1)).trans hhigh
+  exact exists_homeomorph_engulfing_of_vertex_coloring hj K hK hconv C hR hRK hU hV
+    (fun s hs hne => hinterior s ⟨hs, hne⟩) hlow hhigh
 
 theorem exists_connell_stretch_of_skeleta {M : Type*} [TopologicalSpace M] [T2Space M]
     {j : E → M} (hj : IsOpenEmbedding j)
     (D : SimplicialComplex ℝ E) (hD : D.faces.Finite) (hconv : Convex ℝ D.space) (r : ℕ)
     {R : Set E} {U V : Set M} (hR : IsCompact R) (hRD : R ⊆ D.space)
     (hU : IsOpen U) (hV : IsOpen V)
-    (hinterior : ∀ s ∈ facesMeeting (barycentricSubdivision D) R,
+    (hinterior : ∀ s ∈ facesMeeting (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) R,
       convexHull ℝ (s : Set E) ⊆ interior D.space)
-    (hlow : j '' (skeleton D r).space ⊆ U)
-    (hhigh : j '' (vertexRestriction (barycentricSubdivision D) (lowCentroids D r)ᶜ).space ⊆ V) :
+    (hlow : j '' (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton D r).space ⊆ U)
+    (hhigh : j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) (DifferentialGeometry.Topology.SimplicialComplex.Weights.lowCentroids D r)ᶜ).space ⊆ V) :
     ∃ H : M ≃ₜ M, (∀ x ∉ j '' interior D.space, H x = x) ∧
       j '' R ⊆ H '' U ∪ V ∧
-      ∀ s ∈ (barycentricSubdivision D).faces,
+      ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D).faces,
         H '' (j '' convexHull ℝ (s : Set E)) = j '' convexHull ℝ (s : Set E) := by
-  have hspace := barycentricSubdivision_space D
-  have hconv' : Convex ℝ (barycentricSubdivision D).space := hspace ▸ hconv
-  have hR' : R ⊆ (barycentricSubdivision D).space := hspace ▸ hRD
+  have hspace := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_space D
+  have hconv' : Convex ℝ (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D).space := hspace ▸ hconv
+  have hR' : R ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D).space := hspace ▸ hRD
   obtain ⟨H, hfix, hcover, hfaces⟩ := exists_connell_stretch_of_vertex_colors hj
-    (barycentricSubdivision D) (barycentricSubdivision_finite_faces D hD) hconv'
-    (lowCentroids D r) hR hR' hU hV (by simpa only [hspace] using hinterior)
-    (by simpa only [vertexRestriction_lowCentroids_space] using hlow) hhigh
+    (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_finite_faces D hD) hconv'
+    (DifferentialGeometry.Topology.SimplicialComplex.Weights.lowCentroids D r) hR hR' hU hV (by simpa only [hspace] using hinterior)
+    (by simpa only [DifferentialGeometry.Topology.SimplicialComplex.Weights.vertexRestriction_lowCentroids_space] using hlow) hhigh
   exact ⟨H, by simpa only [hspace] using hfix, hcover, hfaces⟩
 
 omit [DecidableEq E] in
@@ -259,14 +249,14 @@ theorem exists_connell_cover_three_cores {M : Type*} [TopologicalSpace M] [T2Spa
     (hinterior : ∀ s ∈ facesMeeting K R, convexHull ℝ (s : Set E) ⊆ interior K.space)
     (hprotect₁ : chartProtectedCore K j B₁ ⊆ U)
     (hprotect₂ : chartProtectedCore K j B₂ ⊆ V)
-    (hlow : j '' (vertexRestriction K C).space ⊆ U)
-    (hhigh : j '' (vertexRestriction K Cᶜ).space ⊆ V) :
+    (hlow : j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K C).space ⊆ U)
+    (hhigh : j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K Cᶜ).space ⊆ V) :
     ∃ H : M ≃ₜ M, (∀ x ∉ j '' interior K.space, H x = x) ∧
       B₁ ⊆ H '' U ∧ B₂ ⊆ V ∧ B₁ ∪ B₂ ∪ j '' R ⊆ H '' U ∪ V := by
   classical
   obtain ⟨H, hfix, hcover, hfaces⟩ := exists_connell_stretch_of_vertex_colors hj K hK hconv
     C hR hRK hU hV hinterior hlow hhigh
-  have hB₁ : B₁ ⊆ H '' U := subset_image_of_face_preserving H K
+  have hB₁ : B₁ ⊆ H '' U := DifferentialGeometry.Topology.SimplicialComplex.Weights.subset_image_of_face_preserving H K
     (fun x hx => hfix x (fun hi => hx (image_mono interior_subset hi))) hfaces
     (fun _ hx => hprotect₁ (Or.inl hx)) (by
       intro x hx hxK
@@ -288,8 +278,8 @@ theorem exists_two_open_cells_cover_three_cores {M : Type*} [TopologicalSpace M]
     (hinterior : ∀ s ∈ facesMeeting K R, convexHull ℝ (s : Set E) ⊆ interior K.space)
     (hengulf : ∃ u v : E → M, IsOpenEmbedding u ∧ IsOpenEmbedding v ∧
       chartProtectedCore K j B₁ ⊆ range u ∧ chartProtectedCore K j B₂ ⊆ range v ∧
-      j '' (vertexRestriction K C).space ⊆ range u ∧
-      j '' (vertexRestriction K Cᶜ).space ⊆ range v) :
+      j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K C).space ⊆ range u ∧
+      j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction K Cᶜ).space ⊆ range v) :
     ∃ u v : E → M, IsOpenEmbedding u ∧ IsOpenEmbedding v ∧
       B₁ ⊆ range u ∧ B₂ ⊆ range v ∧ B₁ ∪ B₂ ∪ j '' R ⊆ range u ∪ range v := by
   classical
@@ -305,22 +295,22 @@ theorem exists_two_open_cells_cover_three_cores_of_skeleta
     {j : E → M} (hj : IsOpenEmbedding j)
     (D : SimplicialComplex ℝ E) (hD : D.faces.Finite) (hconv : Convex ℝ D.space) (r : ℕ)
     {R : Set E} {B₁ B₂ : Set M} (hR : IsCompact R) (hRD : R ⊆ D.space)
-    (hinterior : ∀ s ∈ facesMeeting (barycentricSubdivision D) R,
+    (hinterior : ∀ s ∈ facesMeeting (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) R,
       convexHull ℝ (s : Set E) ⊆ interior D.space)
     (hengulf : ∃ u v : E → M, IsOpenEmbedding u ∧ IsOpenEmbedding v ∧
-      chartProtectedCore (barycentricSubdivision D) j B₁ ⊆ range u ∧
-      chartProtectedCore (barycentricSubdivision D) j B₂ ⊆ range v ∧
-      j '' (skeleton D r).space ⊆ range u ∧
-      j '' (vertexRestriction (barycentricSubdivision D) (lowCentroids D r)ᶜ).space ⊆
+      chartProtectedCore (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) j B₁ ⊆ range u ∧
+      chartProtectedCore (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) j B₂ ⊆ range v ∧
+      j '' (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton D r).space ⊆ range u ∧
+      j '' (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) (DifferentialGeometry.Topology.SimplicialComplex.Weights.lowCentroids D r)ᶜ).space ⊆
         range v) :
     ∃ u v : E → M, IsOpenEmbedding u ∧ IsOpenEmbedding v ∧
       B₁ ⊆ range u ∧ B₂ ⊆ range v ∧ B₁ ∪ B₂ ∪ j '' R ⊆ range u ∪ range v := by
-  have hspace := barycentricSubdivision_space D
+  have hspace := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_space D
   apply exists_two_open_cells_cover_three_cores hj
-    (barycentricSubdivision D) (barycentricSubdivision_finite_faces D hD)
-    (hspace ▸ hconv) (lowCentroids D r) hR (hspace ▸ hRD)
+    (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision D) (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivision_finite_faces D hD)
+    (hspace ▸ hconv) (DifferentialGeometry.Topology.SimplicialComplex.Weights.lowCentroids D r) hR (hspace ▸ hRD)
     (by simpa only [hspace] using hinterior)
-  simpa only [vertexRestriction_lowCentroids_space] using hengulf
+  simpa only [DifferentialGeometry.Topology.SimplicialComplex.Weights.vertexRestriction_lowCentroids_space] using hengulf
 
 theorem exists_compact_pair_subsets_of_open_cover {X : Type*}
     [TopologicalSpace X] [T2Space X] [NormalSpace X]

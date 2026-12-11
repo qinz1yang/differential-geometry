@@ -1,7 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.RegularizationSupport
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.Caccioppoli
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.RegularizationSupport
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.Caccioppoli
+
+@[expose] public section
 
 /-!
 # Supersolutions Inverse Energy
@@ -20,7 +26,7 @@ namespace DeGiorgi
 variable {d : ℕ} [NeZero d]
 
 private theorem real_continuousENorm_eq :
-    (SeminormedAddGroup.toContinuousENorm : ContinuousENorm ℝ) =
+    (SeminormedAddGroup.toESeminormedAddMonoid.toContinuousENorm : ContinuousENorm ℝ) =
       (NormedAddCommGroup.toENormedAddCommMonoid.toContinuousENorm : ContinuousENorm ℝ) := by
   congr
 

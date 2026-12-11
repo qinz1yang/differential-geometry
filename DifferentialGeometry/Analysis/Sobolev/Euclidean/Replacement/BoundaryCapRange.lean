@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
+
+public section
 
 section
 
@@ -8,15 +12,15 @@ open Set Metric Filter MeasureTheory
 open DifferentialGeometry.Topology
 open scoped NNReal ENNReal Topology
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 theorem periodicLoopCone_mapsTo_closedBall (p : F) {a : ℝ → F}
     (ha : Function.Periodic a 1) {η : ℝ} (hbound : ∀ t, ‖a t - p‖ ≤ η) :
-    MapsTo (periodicLoopCone p ha) (closedBall (0 : ℂ) 1) (closedBall p η) := by
+    MapsTo (Calculus.Interpolation.periodicLoopCone p ha) (closedBall (0 : ℂ) 1) (closedBall p η) := by
   have hη : 0 ≤ η := (norm_nonneg (a 0 - p)).trans (hbound 0)
-  have hcircle (z : Circle) : ‖periodicCircleMap ha z - p‖ ≤ η := by
+  have hcircle (z : Circle) : ‖Calculus.Interpolation.periodicCircleMap ha z - p‖ ≤ η := by
     let ξ : loopCircle := (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm z +
       ((1 / 2 : ℝ) : loopCircle)
     obtain ⟨t, ht⟩ := QuotientAddGroup.mk_surjective ξ
@@ -25,13 +29,13 @@ theorem periodicLoopCone_mapsTo_closedBall (p : F) {a : ℝ → F}
     exact hbound t
   intro z hz
   rw [mem_closedBall, dist_eq_norm]
-  change ‖(p + ‖z‖ • (periodicCircleMap ha (radialDirection z) - p)) - p‖ ≤ η
+  change ‖(p + ‖z‖ • (Calculus.Interpolation.periodicCircleMap ha (radialDirection z) - p)) - p‖ ≤ η
   rw [add_sub_cancel_left, norm_smul, norm_norm]
   have hz1 : ‖z‖ ≤ 1 := mem_closedBall_zero_iff.mp hz
   exact (mul_le_mul_of_nonneg_left (hcircle _) (norm_nonneg _)).trans
     (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hz1 hη)
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement
 
 namespace DifferentialGeometry.Analysis
 
@@ -62,7 +66,7 @@ theorem exists_boundary_cap_in_ball_of_short_lift_increment
         ψbar (a₀ + s * (b₀ - a₀)) = (1 - s) * ψ a₀ + s * ψ b₀) ∧
       h '' closedBall (0 : ℂ) 1 = boundaryLens ρ ∧
       (∀ t : ℝ, h (circleMap 0 1 (2 * Real.pi * t - Real.pi)) = lensBoundaryLoop ρ t) ∧
-      q = periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ h.symm ∧
+      q = Calculus.Interpolation.periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ h.symm ∧
       (∃ Cq : ℝ≥0, LipschitzWith Cq q) ∧
       MapsTo q (boundaryLens ρ) (closedBall (a 0) η) ∧
       EqOn q f (closedBall (0 : ℂ) 1 ∩ sphere (-1) ρ) ∧
@@ -83,13 +87,13 @@ theorem exists_boundary_cap_in_ball_of_short_lift_increment
       rw [fderiv_id]
       exact ContinuousLinearMap.norm_id_le) (mapsTo_univ _ _)
       (fun _ _ => rfl)
-  have hqeq : q = periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ h.symm := by
+  have hqeq : q = Calculus.Interpolation.periodicLoopCone (a 0) (joinedLoop_periodic a b) ∘ h.symm := by
     simpa only [Function.id_comp] using hq
   let α := Real.arccos (ρ / 2)
   have hα : 0 < α := Real.arccos_pos.mpr (by linarith)
   have hαhalf : α < Real.pi / 2 := Real.arccos_lt_pi_div_two.mpr (by linarith)
   have ha₀b₀ : a₀ ≤ b₀ := by
-    have hh : α / Real.pi < 1 / 2 := (div_lt_iff₀ Real.pi_pos).mpr (by linarith)
+    have : α / Real.pi < 1 / 2 := (div_lt_iff₀ Real.pi_pos).mpr (by linarith)
     dsimp only [a₀, b₀]
     linarith
   have ha0 : a 0 = Γ (ψ b₀) := by
@@ -113,15 +117,15 @@ theorem exists_boundary_cap_in_ball_of_short_lift_increment
   have haLip : LipschitzWith (Kf * (Real.nnabs ρ * Real.nnabs (2 * α))) a := by
     have hparam : LipschitzWith (Real.nnabs (2 * α)) (fun s : ℝ => -α + 2 * α * s) := by
       apply LipschitzWith.of_dist_le_mul
-      intro x y
+      intro _ _
       simp only [Real.dist_eq, add_sub_add_left_eq_sub, ← mul_sub, abs_mul, Real.coe_nnabs]
       exact le_rfl
     exact hf.comp ((lipschitzWith_circleMap (-1) ρ).comp hparam)
   have hprofile := joinedLoop_affine_arc_energy_and_norm_bound a Γ haLip hΓ hperiod hInv
     (ψ.monotone ha₀b₀) hshort ha0 ha1
-  have hrange : MapsTo (periodicLoopCone (a 0) (joinedLoop_periodic a b))
+  have hrange : MapsTo (Calculus.Interpolation.periodicLoopCone (a 0) (joinedLoop_periodic a b))
       (closedBall (0 : ℂ) 1) (closedBall (a 0) η) :=
-    periodicLoopCone_mapsTo_closedBall (a 0) (joinedLoop_periodic a b)
+    Sobolev.Euclidean.Replacement.periodicLoopCone_mapsTo_closedBall (a 0) (joinedLoop_periodic a b)
       (fun t => (hprofile.2.2.2.2.2.2.1 t).trans hsmall)
   refine ⟨ψbar, h, q, hψbar, hsame, hline, himage, hboundary, hqeq, hqLip, ?_,
     hseam, hcapTrace, ?_⟩

@@ -1,17 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSpatialNeckTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckImageRadius
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSpatialNeckTransfer
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
@@ -23,20 +25,20 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
     (hC1 : 0 ≤ C1) (hC2 : 1 ≤ C2) :
     ∃ delta₀ : ℝ, 0 < delta₀ ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-        [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-        (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
+        [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
         (delta kappa eps : ℝ) (x : M) (t : ℝ)
-        (W : WindowedModelWitness delta kappa S x t),
+        (W : WindowedModelWitness delta kappa S D x t),
         delta ≤ delta₀ →
-        ∀ K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0,
+        ∀ K : CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) eps C1 C2 W.model.basepoint 0,
         ∀ y ∈ K.domain.carrier,
-        ∀ nk : StrongNeck W.model.S (neckModelTolerance alpha) y 0,
-          ∃ nk' : SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
-            nk'.map = partialDiffeomorphTransMixed nk.map W.embedding := by
-  have hba : neckModelTolerance alpha < alpha :=
-    (neckModelTolerance_le_smallness alpha).trans_lt
-      (backgroundJetSmallness_ceil_lt_self _ ha hsmall)
-  obtain ⟨R, hRpos, hR⟩ := exists_uniform_neck_image_radius (neckModelTolerance_pos ha) hba
+        ∀ nk : StrongNeck W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (Geometry.Neck.neckModelTolerance alpha) y 0,
+          ∃ nk' : Geometry.Neck.SpatialNeck (S.metric t) (2 * alpha) (W.embedding y),
+            nk'.map = Geometry.Metric.partialDiffeomorphTransMixed nk.map W.embedding := by
+  have hba : Geometry.Neck.neckModelTolerance alpha < alpha :=
+    (Geometry.Neck.neckModelTolerance_le_smallness alpha).trans_lt
+      (Geometry.Neck.backgroundJetSmallness_ceil_lt_self _ ha hsmall)
+  obtain ⟨R, hRpos, hR⟩ := exists_uniform_neck_image_radius (Geometry.Neck.neckModelTolerance_pos ha) hba
   obtain ⟨d, hdpos, hd⟩ := exists_windowed_spatial_neck_transfer_threshold
     ha (by linarith) hC1 hC2
   let B := 2 * C1 + R * Real.sqrt C2
@@ -63,15 +65,15 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
       mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hqinv) hRpos.le
   have hr : K.radius ≤ C1 := by
     simpa only [hbase, Real.sqrt_one, div_one] using K.radius_upper
-  have hcenter : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
+  have hcenter : riemannianEDistOf (W.model.S.metric 0) W.model.basepoint y ≤
       ENNReal.ofReal (2 * C1) :=
     (K.inside_ball hy).le.trans (ENNReal.ofReal_le_ofReal (by linarith))
   have houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
-      nk.map z ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
+      nk.map z ∈ riemannianClosedBallOf (W.model.S.metric 0)
         W.model.basepoint (modelRadius delta) := by
     intro z hz
     have hscale := riemannianClosedBallOf_scaleMetric (W.model.S.scalar 0 y) nk.Q_pos
-      (W.model.S.base.metric 0) y (R / Real.sqrt (W.model.S.scalar 0 y))
+      (W.model.S.metric 0) y (R / Real.sqrt (W.model.S.scalar 0 y))
     have hcancel : Real.sqrt (W.model.S.scalar 0 y) *
         (R / Real.sqrt (W.model.S.scalar 0 y)) = R := by
       have hsqrt : Real.sqrt (W.model.S.scalar 0 y) ≠ 0 :=
@@ -79,18 +81,18 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
       field_simp [hsqrt]
     rw [hcancel] at hscale
     have hn : nk.map z ∈ riemannianClosedBallOf
-        (scaleMetric (W.model.S.scalar 0 y) nk.Q_pos (W.model.S.base.metric 0)) y R := by
+        (scaleMetric (W.model.S.scalar 0 y) nk.Q_pos (W.model.S.metric 0)) y R := by
       simpa only [riemannianClosedBallOf, mem_ofPred_eq, rescaledMetric, parabolicTime_zero] using
-        hR W.model.M ancientTimeInterval W.model.S y 0 nk z hz
+        hR W.model.M DifferentialGeometry.Geometry.Neck.ancientTimeInterval W.model.S y 0 nk z hz
     rw [hscale] at hn
-    have hnear : riemannianEDistOf (W.model.S.base.metric 0) y (nk.map z) ≤
+    have hnear : riemannianEDistOf (W.model.S.metric 0) y (nk.map z) ≤
         ENNReal.ofReal (R * Real.sqrt C2) :=
       hn.trans (ENNReal.ofReal_le_ofReal hratio)
-    have hdist := (riemannianEDistOf_triangle (W.model.S.base.metric 0)
+    have hdist := (riemannianEDistOf_triangle (W.model.S.metric 0)
       W.model.basepoint y (nk.map z)).trans (add_le_add hcenter hnear)
     rw [← ENNReal.ofReal_add (by positivity : 0 ≤ 2 * C1)
       (by positivity : 0 ≤ R * Real.sqrt C2)] at hdist
     exact hdist.trans (ENNReal.ofReal_le_ofReal hbuffer)
   exact hd M D S delta kappa eps x t W hdd K y hy nk.toSpatialNeck houter
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

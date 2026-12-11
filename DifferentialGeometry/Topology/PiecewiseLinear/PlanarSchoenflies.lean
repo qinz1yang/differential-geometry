@@ -3,13 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeThinKite
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Data.Nat.Nth
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeThinKite
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
+
+@[expose] public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise
@@ -681,7 +686,7 @@ theorem exists_isPLHomeomorphOn_remove_oneEdgeFree_triangle_fixing_frontier_and_
       exact hp
     exact this.1
   obtain ⟨δ, hδ, hfixU, hfixBoundary, hfixFamily, hmove⟩ :=
-    TriangleMesh.exists_supported_triangle_push_fixing_boundaryCarrier_and_family
+    PiecewiseLinear.exists_supported_triangle_push_fixing_boundaryCarrier_and_family
       M T k hfree A hA U hU hTU
   let thin := thinKiteAmbientHomeomorph δ hδ
   let g := transportedThinKiteHomeomorph E δ hδ
@@ -833,11 +838,11 @@ theorem exists_isPLHomeomorphOn_remove_twoEdgeFree_triangle_fixing_frontier_and_
     M.exists_polygonalDisk_eraseTriangle_of_twoEdgeFree J hsupport T k hfree
   let E := M.freeTriangleAffineEquiv T k
   have h0 : E (planePoint (-1) 0) = M.freeTriangleOrder T k 0 := by
-    simpa [E, kiteTrianglePosition] using M.freeTriangleAffineEquiv_apply_vertex T k 0
+    exact M.freeTriangleAffineEquiv_apply_vertex T k 0
   have h1 : E (planePoint 1 0) = M.freeTriangleOrder T k 1 := by
-    simpa [E, kiteTrianglePosition] using M.freeTriangleAffineEquiv_apply_vertex T k 1
+    exact M.freeTriangleAffineEquiv_apply_vertex T k 1
   have h2 : E (planePoint 0 1) = M.freeTriangleOrder T k 2 := by
-    simpa [E, kiteTrianglePosition] using M.freeTriangleAffineEquiv_apply_vertex T k 2
+    exact M.freeTriangleAffineEquiv_apply_vertex T k 2
   have hbaseImage : E '' segment ℝ (planePoint (-1) 0) (planePoint 1 0) =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) := by
     change affineEquivHomeomorph E ''
@@ -941,7 +946,7 @@ theorem exists_isPLHomeomorphOn_remove_twoEdgeFree_triangle_fixing_frontier_and_
     · exact Or.inl (E.injective (hpWorld.trans h0.symm))
     · exact Or.inr (E.injective (hpWorld.trans h1.symm))
   obtain ⟨δ, hδ, hpatchW, hfixK, hfixA⟩ :=
-    PolygonalCircle.exists_thinKite_fixing_outside_triangle_and_family
+    PiecewiseLinear.exists_thinKite_fixing_outside_triangle_and_family
       K hleft hcenter hright htraceK A' hA' W hW htriangleW
   let thin := thinKiteAmbientHomeomorph δ hδ
   let push := transportedThinKiteHomeomorph E δ hδ
@@ -952,82 +957,125 @@ theorem exists_isPLHomeomorphOn_remove_twoEdgeFree_triangle_fixing_frontier_and_
     intro hpPatch
     obtain ⟨q, hq, rfl⟩ := hpPatch
     exact hp (hpatchW hq)
-  have hfixWorld : Set.EqOn push id
-      (J'.carrier \ M.triangleCarrier T.1) := by
-    intro p hp
-    have hpK : E.symm p ∈ K.carrier := by
-      rw [hKcarrier, hLcarrier]
-      exact ⟨p, hp.1, rfl⟩
-    have hpNotTriangle : E.symm p ∉
-        convexHull ℝ (Set.range kiteTrianglePosition) := by
-      intro hpTriangle
-      apply hp.2
-      rw [← htriangleImage]
-      exact ⟨E.symm p, hpTriangle, by simp⟩
-    have hpFix := hfixK ⟨hpK, hpNotTriangle⟩
-    change push p = p
-    rw [push_apply, hpFix]
-    simp
-  have hfixWorldFamily : Set.EqOn push id (⋃ i, A i) := by
-    intro p hp
-    obtain ⟨i, hpi⟩ := Set.mem_iUnion.mp hp
-    have hpA' : E.symm p ∈ ⋃ i, A' i := by
-      apply Set.mem_iUnion.mpr
-      refine ⟨i, ?_⟩
-      change E (E.symm p) ∈ A i
-      simpa using hpi
-    have hpFix := hfixA hpA'
-    change push p = p
-    rw [push_apply, hpFix]
-    simp
+  have hKcarrier' : K.carrier = E.symm '' J'.carrier := by
+    rw [hKcarrier, hLcarrier]
+  obtain ⟨hfixWorld, hfixWorldFamily⟩ :=
+    fixing_properties E thin push push_apply J' K hKcarrier' htriangleImage hfixK hfixA
   have hnewFrontier : frontier (M.eraseTriangle T.1).toPlaneComplex.support =
       (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) ∪
         segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) := by
     rw [M.frontier_eraseTriangle_support T, hremaining, hregionInter]
-  have hfixOutside : Set.EqOn push id
-      (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) := by
-    intro p hp
-    apply hfixWorld
-    constructor
-    · have hpNew : p ∈ frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
-        rw [hnewFrontier]
-        exact Or.inl hp
-      rwa [hremaining, J'.frontier_closedRegion] at hpNew
-    · exact hp.2
   have hmove : push '' segment ℝ (M.freeTriangleOrder T k 0)
         (M.freeTriangleOrder T k 1) =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
         segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2) :=
     by simpa only [push, h0, h1, h2] using
       transportedThinKiteHomeomorph_image_baseSegment E δ hδ
-  have hpush : push '' frontier (M.eraseTriangle T.1).toPlaneComplex.support =
-      frontier M.toPlaneComplex.support := by
-    rw [hnewFrontier, Set.image_union, hmove]
-    conv_rhs =>
-      rw [M.frontier_eq_outside_triangle_union_apex_of_twoEdgeFree T k hfree]
-    congr 1
-    apply Set.Subset.antisymm
-    · rintro p ⟨q, hq, rfl⟩
-      rw [hfixOutside hq]
-      exact hq
+  exact exists_symm_of_push hfree J' push hremaining hfixU hfixWorld hfixWorldFamily
+    hnewFrontier hmove
+    (show IsPLHomeomorphOn push univ univ from
+      isPLHomeomorphOn_transportedThinKiteHomeomorph E δ hδ)
+where
+  fixing_properties
+      (E : Plane ≃ᵃ[ℝ] Plane) (thin push : Plane ≃ₜ Plane)
+      (hpush_apply : ∀ p : Plane, push p = E (thin (E.symm p)))
+      (J₀ K : PolygonalCircle)
+      (hKcarrier : K.carrier = E.symm '' J₀.carrier)
+      (htriangleImage : E '' convexHull ℝ (Set.range kiteTrianglePosition) =
+        M.triangleCarrier T.1)
+      (hfixK : Set.EqOn thin id
+        (K.carrier \ convexHull ℝ (Set.range kiteTrianglePosition)))
+      (hfixA : Set.EqOn thin id (⋃ i, E ⁻¹' A i)) :
+      Set.EqOn push id (J₀.carrier \ M.triangleCarrier T.1) ∧
+        Set.EqOn push id (⋃ i, A i) := by
+    constructor
     · intro p hp
-      exact ⟨p, hp, hfixOutside hp⟩
-  let pull := push.symm
-  have hpullFix : Set.EqOn pull id Uᶜ := by
-    intro p hp
-    have hpp : push p = p := hfixU hp
-    exact push.symm_apply_eq.mpr hpp.symm
-  have hpullFamily : Set.EqOn pull id (⋃ i, A i) := by
-    intro p hp
-    exact push.symm_apply_eq.mpr (hfixWorldFamily hp).symm
-  have hpull : pull '' frontier M.toPlaneComplex.support =
-      frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
-    rw [← hpush, Set.image_image]
-    simp [pull]
-  exact ⟨pull, J',
-    (isPLHomeomorphOn_transportedThinKiteHomeomorph E δ hδ).homeomorph_symm,
-    hpullFix, (fun x hx => push.symm_apply_eq.mpr (hfixOutside hx).symm),
-    hpullFamily, hpull, hremaining⟩
+      have hpK : E.symm p ∈ K.carrier := by
+        rw [hKcarrier]
+        exact ⟨p, hp.1, rfl⟩
+      have hpNotTriangle : E.symm p ∉
+          convexHull ℝ (Set.range kiteTrianglePosition) := by
+        intro hpTriangle
+        apply hp.2
+        rw [← htriangleImage]
+        exact ⟨E.symm p, hpTriangle, by simp⟩
+      have hpFix := hfixK ⟨hpK, hpNotTriangle⟩
+      change push p = p
+      rw [hpush_apply p, hpFix]
+      simp
+    · intro p hp
+      let A' : ι → Set Plane := fun i => E ⁻¹' A i
+      obtain ⟨i, hpi⟩ := Set.mem_iUnion.mp hp
+      have hpA' : E.symm p ∈ ⋃ i, A' i := by
+        apply Set.mem_iUnion.mpr
+        refine ⟨i, ?_⟩
+        change E (E.symm p) ∈ A i
+        simpa using hpi
+      have hpFix := hfixA hpA'
+      change push p = p
+      rw [hpush_apply p, hpFix]
+      simp
+  exists_symm_of_push
+      (hfree : M.IsTwoEdgeFreeTriangle T k)
+      (J₀ : PolygonalCircle) (push : Plane ≃ₜ Plane)
+      (hremaining : (M.eraseTriangle T.1).toPlaneComplex.support = J₀.closedRegion)
+      (hfixU : Set.EqOn push id Uᶜ)
+      (hfixWorld : Set.EqOn push id (J₀.carrier \ M.triangleCarrier T.1))
+      (hfixWorldFamily : Set.EqOn push id (⋃ i, A i))
+      (hnewFrontier : frontier (M.eraseTriangle T.1).toPlaneComplex.support =
+        (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) ∪
+          segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1))
+      (hmove : push '' segment ℝ (M.freeTriangleOrder T k 0)
+          (M.freeTriangleOrder T k 1) =
+        segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 2) ∪
+          segment ℝ (M.freeTriangleOrder T k 1) (M.freeTriangleOrder T k 2))
+      (hpl : IsPLHomeomorphOn push univ univ) :
+      ∃ g : Plane ≃ₜ Plane, ∃ J' : PolygonalCircle,
+        IsPLHomeomorphOn g univ univ ∧
+        Set.EqOn g id Uᶜ ∧
+          EqOn g id (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) ∧
+          EqOn g id (⋃ i, A i) ∧
+          g '' frontier M.toPlaneComplex.support =
+            frontier (M.eraseTriangle T.1).toPlaneComplex.support ∧
+          (M.eraseTriangle T.1).toPlaneComplex.support = J'.closedRegion := by
+    have hfixOutside : Set.EqOn push id
+        (frontier M.toPlaneComplex.support \ M.triangleCarrier T.1) := by
+      intro p hp
+      apply hfixWorld
+      constructor
+      · have hpNew : p ∈ frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
+          rw [hnewFrontier]
+          exact Or.inl hp
+        rwa [hremaining, J₀.frontier_closedRegion] at hpNew
+      · exact hp.2
+    have hpush : push '' frontier (M.eraseTriangle T.1).toPlaneComplex.support =
+        frontier M.toPlaneComplex.support := by
+      rw [hnewFrontier, Set.image_union, hmove]
+      conv_rhs =>
+        rw [M.frontier_eq_outside_triangle_union_apex_of_twoEdgeFree T k hfree]
+      congr 1
+      apply Set.Subset.antisymm
+      · rintro p ⟨q, hq, rfl⟩
+        rw [hfixOutside hq]
+        exact hq
+      · intro p hp
+        exact ⟨p, hp, hfixOutside hp⟩
+    let pull := push.symm
+    have hpullFix : Set.EqOn pull id Uᶜ := by
+      intro p hp
+      have hpp : push p = p := hfixU hp
+      exact push.symm_apply_eq.mpr hpp.symm
+    have hpullFamily : Set.EqOn pull id (⋃ i, A i) := by
+      intro p hp
+      exact push.symm_apply_eq.mpr (hfixWorldFamily hp).symm
+    have hpull : pull '' frontier M.toPlaneComplex.support =
+        frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
+      rw [← hpush, Set.image_image]
+      change (push.symm ∘ push) '' frontier (M.eraseTriangle T.1).toPlaneComplex.support = _
+      rw [Homeomorph.symm_comp_self, Set.image_id]
+    exact ⟨pull, J₀, hpl.homeomorph_symm,
+      hpullFix, (fun x hx => push.symm_apply_eq.mpr (hfixOutside hx).symm),
+      hpullFamily, hpull, hremaining⟩
 
 theorem exists_isPLHomeomorphOn_remove_twoEdgeFree_triangle_fixing_frontier
     (M : TriangleMesh) (J : PolygonalCircle)
@@ -1133,7 +1181,7 @@ theorem exists_isPLHomeomorphOn_straighten_to_triangle (M : TriangleMesh) (K : P
     ∃ h : Plane ≃ₜ Plane, IsPLHomeomorphOn h univ univ ∧
       h '' M.toPlaneComplex.support = M.triangleCarrier T₀.1 ∧ EqOn h id Uᶜ := by
   induction hcardM : M.triangles.card using Nat.strong_induction_on generalizing M K with
-  | h n ih =>
+  | ind n ih =>
     have htriangles : M.triangles.Nonempty := ⟨T₀.1, T₀.2⟩
     have hpos : 0 < M.triangles.card := Finset.card_pos.mpr htriangles
     by_cases hcard : M.triangles.card = 1
@@ -1196,7 +1244,7 @@ theorem exists_isPLHomeomorphOn_straighten_to_triangle_of_isPLBall
   obtain ⟨J, hJ⟩ := exists_polygonalCircle_of_isPLBall_two hM
   exact exists_isPLHomeomorphOn_straighten_to_triangle M J hJ.symm hU hsubset T₀
 
-private theorem mem_planeComplex_cells (K : PlaneComplex) {s : Finset K.Vertex}
+theorem mem_planeComplex_cells (K : PlaneComplex) {s : Finset K.Vertex}
     (hs : s ∈ K.simplexes) (hcard : s.card = 3) : s ∈ K.cells :=
   Finset.mem_filter.mpr ⟨hs, hcard⟩
 

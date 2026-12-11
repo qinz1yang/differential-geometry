@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquation
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,11 +13,10 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -28,8 +32,8 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_lp_dual_of_cutoff_metric_divergence_equation
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     (q : SmoothRiemannianMetric I_hs M) (α : M)
     {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -73,10 +77,10 @@ theorem exists_lp_dual_of_cutoff_metric_divergence_equation
           ∫ p, τ p.1 * B p * ψ p.2 ∂ν := by
   intro μ ν ρ σ r A U S K hU hS hK hweak C Q B
   classical
-  let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ chartTargetEuclid (I := I_hs) α :=
     hΩs.trans (image_mono interior_subset)
@@ -98,9 +102,9 @@ theorem exists_lp_dual_of_cutoff_metric_divergence_equation
     weightedInvGramOnEuclid_family_contDiffOn (G := G) hG Subset.rfl α
       hΩs i j
   have hlift (f : ℝ × EuStd → ℝ) (hc : ContinuousOn f (D.regular ×ˢ Ω)) : MemLp f ∞ ν := by
-    have hb := (hc.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
+    have hb := (hc.mono (_root_.Set.prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
-      (prod_mono Subset.rfl subset_closure) (μ := (μ₀.restrict (Icc a b)).prod volume)
+      (_root_.Set.prod_mono Subset.rfl subset_closure) (μ := (μ₀.restrict (Icc a b)).prod volume)
     rw [← Measure.prod_restrict,
       Measure.restrict_restrict_of_subset (Subset.rfl : Icc a b ⊆ Icc a b)] at hb
     exact hb

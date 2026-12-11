@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
 
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -19,8 +16,8 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem continuousOn_metric_mfderiv_norm (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {f : V → M} {U : Set V} (hU : IsOpen U) (hf : ContMDiffOn 𝓘(ℝ, V) 𝓘(ℝ, E) 1 f U) :
@@ -35,14 +32,13 @@ theorem continuousOn_metric_mfderiv_norm (g : SmoothRiemannianMetric 𝓘(ℝ, E
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, V)).symm.continuous
   have hcont : ContinuousOn (fun p : V × V =>
       TotalSpace.mk' E (f p.1) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) f p.1 p.2)) (U ×ˢ univ) := by
-    apply (htf.comp hv.continuousOn (fun p hp => hp.1)).congr
+    apply (htf.comp hv.continuousOn (fun p hp => by exact hp.1)).congr
     intro p hp
     dsimp only [Function.comp_apply, tangentMapWithin]
     rw [mfderivWithin_of_mem_nhds (hU.mem_nhds hp.1)]
   exact (hcont.inner_bundle hcont).sqrt
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem exists_compact_source_mfderiv_bound [FiniteDimensional ℝ V]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U S : Set V}

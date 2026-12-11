@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-noncomputable section
+module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
+
+@[expose] public section
+
+noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame
 
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -42,13 +46,6 @@ noncomputable def coframePair
   (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).symm
     ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 2) ℝ).compContinuousLinearMap
       (fun k : Fin 2 => g.inner x (e ((![a, b] : Fin 2 → Fin n) k))))
-
-omit [FiniteDimensional ℝ E] in
-abbrev coframe2
-    (g : SmoothRiemannianMetric I M) (x : M)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (a b : Fin n) :
-    Tensor0SSpace 2 I x :=
-  coframePair g x e a b
 
 omit [FiniteDimensional ℝ E] in
 lemma coframe2_apply
@@ -139,7 +136,7 @@ lemma tensor02_coframe_expansion
         coframePair (I := I) (M := M) g x e a b
   suffices h : Acmm.toMultilinearMap = Rcmm.toMultilinearMap by
     exact congrArg
-      (fun (T : MultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I x) ℝ) => T u) h
+      (fun (T : MultilinearMap (RingHom.id ℝ) (fun _ : Fin 2 => TangentSpace I x) ℝ) => T u) h
   refine Module.Basis.ext_multilinear (e := fun _ : Fin 2 => bse) ?_
   intro v
   have hbtuple : (fun i : Fin 2 => bse (v i)) = (fun i : Fin 2 => e (v i)) := by
@@ -154,9 +151,9 @@ lemma tensor02_coframe_expansion
           (A (fun k : Fin 2 => e ((![a, b] : Fin 2 → Fin n) k))) •
             coframePair (I := I) (M := M) g x e a b)
         (fun i : Fin 2 => e (v i)) = _
-    rw [Tensor0SSpace.sum_apply]
+    rw [sum_apply]
     refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [Tensor0SSpace.sum_apply]
+    rw [sum_apply]
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [Tensor0SSpace.smul_apply, smul_eq_mul]
   change Acmm (fun i : Fin 2 => e (v i)) = _
@@ -262,7 +259,7 @@ lemma tensor_dualFrame_expansion
       (fiberNormSqComponent (I := I) (M := M) g x 0 2 T n e K₀ (![a, b])) •
         dualTensorFrame (I := I) (M := M) g x e a b := by
   classical
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 2 x
+  apply ContinuousLinearMap.ext
   intro τ
   set c : ℝ := tensor00Scalar (I := I) (M := M) x τ with hc_def
   set ωK : Tensor0SSpace 0 I x :=
@@ -351,7 +348,7 @@ lemma riemannianFiberNormSq_eq_sum_component_sq
     exact absurd (Subsingleton.elim K K₀) hK
   · intro h; exact absurd (Finset.mem_univ K₀) h
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame
 
 end

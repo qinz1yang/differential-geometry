@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Order.IsLUB
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace ContinuousMap
 
@@ -32,7 +36,7 @@ theorem exists_subsequence_clamped_Ico_of_eventually_continuousOn
     eventually_atTop.mp (hcontinuous (T j) (hT j).1.le (hT j).2)
   choose N hN using hthreshold
   obtain ⟨sigma, hsigma, hsigN⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.exists_strictMono_ge N
+    DifferentialGeometry.Analysis.Calculus.Compactness.exists_strictMono_ge N
   let beta (n : ℕ) : C(Ico (0 : ℝ) ell, X) :=
     ⟨fun s => f (sigma n) (min (s : ℝ) (T n)),
       (hN n (sigma n) (hsigN n)).comp_continuous

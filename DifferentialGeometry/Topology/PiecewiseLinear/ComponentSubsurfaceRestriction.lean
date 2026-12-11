@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentSubsurfaceEmbedding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentSubsurfaceEmbedding
+
+public section
 
 open Set
 
@@ -18,7 +22,7 @@ theorem HasEssentialBoundaryPLEmbeddings.of_component_space_eq [d : DecidableEq 
     (e : ConnectedComponents Q.space → ConnectedComponents K.space)
     (he : ∀ c, (connectedComponentComplex Q c).space =
       (connectedComponentComplex K (e c)).space) : HasEssentialBoundaryPLEmbeddings Q T := by
-  have hd : d = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
+  have : d = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
   subst d
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
   let _ (c : ConnectedComponents K.space) : Finite (connectedComponentComplex K c).faces :=

@@ -2,21 +2,26 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.Tactic.Ext
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Tactic.Ext
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Geometry.Metric.AffineIsometry
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 open scoped Topology commutatorElement
 
-namespace DifferentialGeometry.CrystallographicActions
+namespace DifferentialGeometry.Geometry.Affine.Crystallographic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {G : Type*} [Group G]
@@ -46,19 +51,8 @@ theorem linear_eq_zero_of_uniform_bound
 
 theorem translation_of_bounded_displacement (u : E ≃ᵃⁱ[ℝ] E)
     (B : ℝ) (hB : ∀ x : E, dist (u x) x ≤ B) :
-    ∀ x : E, u x = x + u 0 := by
-  let L : E →ₗ[ℝ] E := u.linearIsometryEquiv.toLinearEquiv.toLinearMap - LinearMap.id
-  have hL : L = 0 := linear_eq_zero_of_uniform_bound L (B + ‖u 0‖) (fun x => by
-    have he : L x = (u x - x) - u 0 := by
-      change u.linearIsometryEquiv x - x = _
-      rw [affine_eq_linear_add]
-      abel
-    rw [he]
-    exact (norm_sub_le _ _).trans
-      (add_le_add (by simpa only [dist_eq_norm] using hB x) le_rfl))
-  intro x
-  have he : u.linearIsometryEquiv x = x := sub_eq_zero.mp (LinearMap.congr_fun hL x)
-  rw [affine_eq_linear_add, he]
+    ∀ x : E, u x = x + u 0 :=
+  AffineIsometryEquiv.eq_add_of_bounded_displacement u B hB
 
 theorem centralizer_displacement_bound (ρ : G →* (E ≃ᵃⁱ[ℝ] E))
     {R : ℝ} (hR : ∀ x : E, ∃ g : G, dist x (ρ g 0) ≤ R)
@@ -273,7 +267,7 @@ theorem span_eq_top_of_cobounded [FiniteDimensional ℝ E] (D : Submodule ℤ E)
     (R : ℝ) (hR : ∀ x : E, ∃ v : D, dist x (v : E) ≤ R) :
     Submodule.span ℝ (D : Set E) = ⊤ := by
   let S := Submodule.span ℝ (D : Set E)
-  let : IsClosed (S : Set E) := S.closed_of_finiteDimensional
+  let : IsClosed (S : Set E) := S.isClosed_of_finiteDimensional
   have hzero : S.mkQ = 0 := linear_eq_zero_of_uniform_bound S.mkQ R (fun x => by
     obtain ⟨v, hv⟩ := hR x
     have hmem : (v : E) ∈ S := Submodule.subset_span v.property
@@ -353,4 +347,4 @@ theorem fg_of_coboundedOrbit (ρ : G →* (E ≃ᵃⁱ[ℝ] E))
     simpa only [inv_one, one_mul] using QuotientGroup.eq.mp he
   exact Group.fg_iff.mpr ⟨S, htop, hproper (2 * R + 1)⟩
 
-end DifferentialGeometry.CrystallographicActions
+end DifferentialGeometry.Geometry.Affine.Crystallographic

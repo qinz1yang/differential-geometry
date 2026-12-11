@@ -1,34 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
 
-/-!
-The actual native phase curve converges in the original manifold to its true boundary pole.
-Full birth matching and actual pole flow continuity derive the physical initial point limit.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Bundle Filter Manifold Set TopologicalSpace
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -36,14 +21,12 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem originalPoleContinuity_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryPhase_original_birth_limit (g : SmoothRiemannianMetric I M) (p : M)
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      originalPoleContinuity_infty_ne_zero (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∀ V : Opens (E × ℝ), ∀ ρ : E × ℝ → U,
       ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ ρ V →
@@ -57,9 +40,9 @@ theorem boundaryPhase_original_birth_limit (g : SmoothRiemannianMetric I M) (p :
         Tendsto (fun t : ℝ => ((boundaryPhasePoint k σ v (t - a) : U) : M))
           (𝓝[>] (0 : ℝ)) (𝓝 p) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    originalPoleContinuity_infty_ne_zero (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   intro V ρ hρ hall hgeo v δ a σ W hv ha hbirth hseed
@@ -86,4 +69,4 @@ theorem boundaryPhase_original_birth_limit (g : SmoothRiemannianMetric I M) (p :
   rw [hcenter] at hinverse
   exact hinverse.congr' heq.symm
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

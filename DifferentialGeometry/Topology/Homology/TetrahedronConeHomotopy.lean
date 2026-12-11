@@ -1,7 +1,17 @@
-import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
-import DifferentialGeometry.Topology.Simplex.TetrahedronEdgeIntersection
-import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeletonGluing
-import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyExtension
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
+public import DifferentialGeometry.Topology.Simplex.TetrahedronEdgeIntersection
+public import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyExtension
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Convex.ConvexSpace.Defs
+import all Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology
@@ -57,7 +67,6 @@ private theorem tetrahedronEdgeConeHomotopy_zero (x : X) (tau : integralSingular
   rw [integralPathSimplex_simplexPath] at h
   exact h.symm.trans (tetrahedronEdgeSimplex_apply tau i j p)
 
-
 private theorem tetrahedronEdgeConeHomotopy_one (x : X) (tau : integralSingularSimplex 3 X)
     (i : Fin 4) (j : Fin 3) (p : coordinateSet ℝ (Fin 2)) :
     tetrahedronEdgeConeHomotopy x tau i j (1,p) = x :=
@@ -100,7 +109,6 @@ private theorem tetrahedronEdgeSimplex_eq_of_map_eq
   rw [Homeomorph.symm_apply_apply] at hi hk
   exact hi.trans ((congrArg (fun q => integralSingularSimplexEquiv 3 X tau
     ((coordinateHomeomorph ℝ (Fin 4)).symm q)) h).trans hk.symm)
-
 
 private theorem tetrahedronEdgeConeHomotopy_overlap
     (x : X) (tau : integralSingularSimplex 3 X)

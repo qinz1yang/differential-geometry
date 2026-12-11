@@ -1,6 +1,14 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
+module
+
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
+public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
+public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Exponential
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -9,13 +17,13 @@ noncomputable section
 open Filter Metric Set
 open scoped ENNReal Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Integral.Measure
+
+
+
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open MeasureTheory
 
 variable {E : Type*} [NormedAddCommGroup E]
@@ -29,8 +37,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance PolarFramed.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance PolarFramed.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
 private noncomputable def basisGram
     {V κ : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
@@ -54,11 +62,11 @@ private lemma gram_det_change
 private noncomputable def frameBasis
     (g : SmoothRiemannianMetric I M) (p : M) :
     Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I p) :=
-  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).map (normalFrame (I := I) g p).toLinearEquiv
+  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).map (normalFrame (I := I) g p).toLinearEquiv
 
 private noncomputable def modelBasisAt (p : M) :
     Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I p) :=
-  DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
 
 omit [Nontrivial E] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -72,7 +80,7 @@ private lemma frame_gram_change
             (normalFrame (I := I) g p z))).det := by
   let q : M := framedExpDiffeo (I := I) g p z
   let D : TangentSpace I p →L[Real] TangentSpace I q :=
-    mfderiv 𝓘(Real, E) I (expMapDiffeo (I := I) g p)
+    mfderiv 𝓘(Real, E) I (NormalCoordinates.expMapDiffeo (I := I) g p)
       (tangentSpaceModelContinuousLinearEquiv (I := I) p
         (normalFrame (I := I) g p z))
   have hframed :
@@ -142,14 +150,14 @@ theorem framedDens_zero
     (g : SmoothRiemannianMetric I M) (p : M) :
     paramDensity (I := I) g (framedExpDiffeo (I := I) g p) 0 =
       Real.sqrt (Matrix.of fun i j =>
-        inner Real (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)).det := by
+        inner Real (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)).det := by
   rw [paramDensity_apply]
   apply congrArg Real.sqrt
   apply congrArg Matrix.det
   ext i j
   rw [paramGramMatrix_apply]
-  change framedMetric (I := I) g p 0 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) = _
+  change framedMetric (I := I) g p 0 (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) = _
   rw [framedMetric_zero]
   rfl
 
@@ -159,13 +167,13 @@ theorem framedDens_haar
     (g : SmoothRiemannianMetric I M) (p : M) :
     ENNReal.ofReal
           (paramDensity (I := I) g (framedExpDiffeo (I := I) g p) 0) •
-        (modelHaar (E := E)) =
+        (Analysis.Integration.Measure.Chart.modelHaar (E := E)) =
       (volume : Measure E) := by
   classical
   let e : Module.Basis (Fin (Module.finrank Real E)) Real E :=
     (stdOrthonormalBasis Real E).toBasis
   let b : Module.Basis (Fin (Module.finrank Real E)) Real E :=
-    DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let L : E →L[Real] E := ContinuousLinearMap.id Real E
   have hchange :
       basisGram (innerSL Real) (fun i => L (b i)) =
@@ -213,11 +221,11 @@ omit [Nontrivial E] [T2Space M] [SigmaCompactSpace M]
 theorem normalHaar_eq
     (g : SmoothRiemannianMetric I M) (p : M) :
     ENNReal.ofReal (normalChartDensity (I := I) g p 0) •
-        (modelHaar (E := E)) =
+        (Analysis.Integration.Measure.Chart.modelHaar (E := E)) =
       Measure.map (normalFrame (I := I) g p) (volume : Measure E) := by
   classical
   let b : Module.Basis (Fin (Module.finrank Real E)) Real E :=
-    DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let L : E ≃L[Real] E := normalFrame (I := I) g p
   let b' : Module.Basis (Fin (Module.finrank Real E)) Real E :=
     b.map L.toLinearEquiv
@@ -232,8 +240,8 @@ theorem normalHaar_eq
         (normalGramMatrix (I := I) g p (L 0)).det) =
       |d| * Real.sqrt (normalGramMatrix (I := I) g p 0).det
     rw [map_zero, Real.sqrt_mul (sq_nonneg d), Real.sqrt_sq_eq_abs]
-  have hmap : Measure.map L (modelHaar (E := E)) = b'.addHaar := by
-    simpa only [b, b', L, modelHaar] using
+  have hmap : Measure.map L (Analysis.Integration.Measure.Chart.modelHaar (E := E)) = b'.addHaar := by
+    simpa only [b, b', L, Analysis.Integration.Measure.Chart.modelHaar] using
       Module.Basis.map_addHaar b L
   change ENNReal.ofReal (normalChartDensity (I := I) g p 0) •
       b.addHaar = Measure.map L (volume : Measure E)
@@ -256,7 +264,7 @@ theorem normalHaar_eq
     _ = Measure.map L
           (ENNReal.ofReal
               (paramDensity (I := I) g (framedExpDiffeo (I := I) g p) 0) •
-            modelHaar (E := E)) := by
+            Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       rw [Measure.map_smul _ L.continuous.aemeasurable, hmap]
     _ = Measure.map L (volume : Measure E) := by
       rw [framedDens_haar (I := I) g p]
@@ -296,31 +304,31 @@ theorem framedRatio_anti
         r ^ d * normalChartDensity (I := I) g p
             (r • tangentSpaceModelContinuousLinearEquiv (I := I) p
               (normalFrame (I := I) g p u)) /
-          hyperbolicDensity q d r)
+          HyperbolicModel.hyperbolicDensity q d r)
       (Ioo (0 : Real) b)) :
     AntitoneOn
       (fun r =>
         r ^ d * paramDensity (I := I) g (framedExpDiffeo (I := I) g p)
             (r • u) /
-          hyperbolicDensity q d r)
+          HyperbolicModel.hyperbolicDensity q d r)
       (Ioo (0 : Real) b) := by
   obtain ⟨c, hc, hdensity⟩ := exists_framed_den (I := I) g p
   intro r hr s hs hrs
   calc
     s ^ d * paramDensity (I := I) g (framedExpDiffeo (I := I) g p) (s • u) /
-          hyperbolicDensity q d s =
+          HyperbolicModel.hyperbolicDensity q d s =
         c * (s ^ d * normalChartDensity (I := I) g p
             (s • tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p u)) / hyperbolicDensity q d s) := by
+              (normalFrame (I := I) g p u)) / HyperbolicModel.hyperbolicDensity q d s) := by
       rw [hdensity (s • u) (hsrc hs), map_smul,
         (tangentSpaceModelContinuousLinearEquiv (I := I) p).map_smul]
       ring
     _ ≤ c * (r ^ d * normalChartDensity (I := I) g p
             (r • tangentSpaceModelContinuousLinearEquiv (I := I) p
-              (normalFrame (I := I) g p u)) / hyperbolicDensity q d r) :=
+              (normalFrame (I := I) g p u)) / HyperbolicModel.hyperbolicDensity q d r) :=
       mul_le_mul_of_nonneg_left (hnormal hr hs hrs) hc.le
     _ = r ^ d * paramDensity (I := I) g
-          (framedExpDiffeo (I := I) g p) (r • u) / hyperbolicDensity q d r := by
+          (framedExpDiffeo (I := I) g p) (r • u) / HyperbolicModel.hyperbolicDensity q d r := by
       rw [hdensity (r • u) (hsrc hr), map_smul,
         (tangentSpaceModelContinuousLinearEquiv (I := I) p).map_smul]
       ring
@@ -341,7 +349,7 @@ theorem framedImage_polar
     (g : SmoothRiemannianMetric I M) (p : M)
     {B : Set E} (hB_meas : MeasurableSet B)
     (hB_source : B ⊆ (framedExpDiffeo (I := I) g p).source) :
-    riemannianVolumeMeasure (I := I) (M := M) g
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         (framedExpDiffeo (I := I) g p '' B) =
       ∫⁻ u : sphere (0 : E) 1,
         ∫⁻ r : Ioi (0 : Real),
@@ -350,29 +358,29 @@ theorem framedImage_polar
               (paramDensity (I := I) g (framedExpDiffeo (I := I) g p) w))
             (r.1 • u.1)
           ∂(Measure.volumeIoiPow (Module.finrank Real E - 1))
-        ∂(modelHaar (E := E)).toSphere := by
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
   let Ψ := framedExpDiffeo (I := I) g p
   let F : E → ENNReal :=
     B.indicator (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))
   have hcont : ContinuousOn (paramDensity (I := I) g Ψ) Ψ.source :=
     paramDensity_contOn (I := I) g Ψ
-  have hF : AEMeasurable F (modelHaar (E := E)) := by
+  have hF : AEMeasurable F (Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
     apply (aemeasurable_indicator_iff hB_meas).mpr
     exact ENNReal.measurable_ofReal.comp_aemeasurable
       ((hcont.mono hB_source).aemeasurable hB_meas)
   calc
-    riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) =
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) =
         ∫⁻ w in B, ENNReal.ofReal (paramDensity (I := I) g Ψ w)
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       exact riemannianVolumeMeasure_image_param_eq (I := I) (M := M) g Ψ
         hB_meas hB_source
-    _ = ∫⁻ w, F w ∂(modelHaar (E := E)) := by
+    _ = ∫⁻ w, F w ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       rw [lintegral_indicator hB_meas]
     _ = ∫⁻ u : sphere (0 : E) 1,
           ∫⁻ r : Ioi (0 : Real), F (r.1 • u.1)
             ∂(Measure.volumeIoiPow (Module.finrank Real E - 1))
-          ∂(modelHaar (E := E)).toSphere :=
-      lintegral_polar (modelHaar (E := E)) F hF
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere :=
+      lintegral_polar (Analysis.Integration.Measure.Chart.modelHaar (E := E)) F hF
     _ = ∫⁻ u : sphere (0 : E) 1,
           ∫⁻ r : Ioi (0 : Real),
             B.indicator
@@ -380,14 +388,14 @@ theorem framedImage_polar
                 (paramDensity (I := I) g (framedExpDiffeo (I := I) g p) w))
               (r.1 • u.1)
             ∂(Measure.volumeIoiPow (Module.finrank Real E - 1))
-          ∂(modelHaar (E := E)).toSphere := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
       rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem framedBall_polar
     (g : SmoothRiemannianMetric I M) (p : M) {R : Real} (hR : 0 < R)
     (hsource : ball (0 : E) R ⊆ (framedExpDiffeo (I := I) g p).source) :
-    riemannianVolumeMeasure (I := I) (M := M) g
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
         (framedExpDiffeo (I := I) g p '' ball (0 : E) R) =
       ∫⁻ u : sphere (0 : E) 1,
         ∫⁻ r : Ioi (0 : Real) in Iio (⟨R, hR⟩ : Ioi (0 : Real)),
@@ -395,7 +403,7 @@ theorem framedBall_polar
             (paramDensity (I := I) g (framedExpDiffeo (I := I) g p)
               (r.1 • u.1))
           ∂(Measure.volumeIoiPow (Module.finrank Real E - 1))
-        ∂(modelHaar (E := E)).toSphere := by
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
   rw [framedImage_polar (I := I) g p measurableSet_ball hsource]
   apply lintegral_congr
   intro u
@@ -410,9 +418,247 @@ theorem framedBall_polar
       hr ((smul_mem_ball (E := E) hR u r).1 h)
     simp only [Set.indicator_of_notMem hr, Set.indicator_of_notMem hb]
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+
+
+section BishopMeasureMerge
+
+noncomputable section
+
+open Set Manifold MeasureTheory
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+
+open DifferentialGeometry.Geometry.Exponential DifferentialGeometry.Geometry.Exponential.NormalCoordinates DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+
+section Normed
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+attribute [local instance] Analysis.Integration.Measure.Riemannian.borelMeasurableSpace
+private local instance : BorelSpace E := ⟨rfl⟩
+
+theorem lintegral_paramDensity_expMap_le_of_ricci_nonneg
+    (g : SmoothRiemannianMetric I M) (p : M) {K : Set E} (hK : MeasurableSet K)
+    (hdom : K ⊆ expDomain (I := I) g p)
+    (hinj : ∀ x ∈ K, ∀ t ∈ Ioo (0 : ℝ) 1,
+      Function.Injective (mfderiv 𝓘(ℝ, E) I
+        (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) (t • x)))
+    (hRic : ∀ x ∈ K, ∀ t ∈ Ioo (0 : ℝ) 1,
+      0 ≤ ricciTensor (I := I) g (radialCurve (I := I) g p x t)
+        (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
+        (curveVelocity (I := I) (radialCurve (I := I) g p x) t)) :
+    (∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g
+      (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) x)
+      ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) ≤
+      ENNReal.ofReal (paramDensity (I := I) g
+        (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0) *
+          (Analysis.Integration.Measure.Chart.modelHaar (E := E)) K := by
+  calc
+    _ ≤ ∫⁻ _x in K, ENNReal.ofReal (paramDensity (I := I) g
+        (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0)
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
+      setLIntegral_mono' hK (fun x hx => ENNReal.ofReal_le_ofReal
+        (paramDensity_expMap_le_of_ricci_nonneg (I := I) g p x (hdom hx)
+          (hinj x hx) (hRic x hx)))
+    _ = _ := setLIntegral_const K _
+
+end Normed
+
+section InnerProduct
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+local instance PolarFramed.Measure.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace E := borel E
+local instance PolarFramed.Measure.instBorelSpace_differentialGeometry_1 : BorelSpace E := ⟨rfl⟩
+
+private theorem pole_density_bridge
+    (g : SmoothRiemannianMetric I M) (p : M) :
+    normalChartDensity (I := I) g p 0 =
+      paramDensity (I := I) g
+        (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0 := by
+  have hD := expDiffeo_mfderiv (I := I) g p
+    (NormalCoordinates.zero_mem_expMapDiffeo_source (I := I) g p)
+  have hbase : NormalCoordinates.expMapDiffeo (I := I) g p (0 : E) =
+      expMap (I := I) g p (show TangentSpace I p from (0 : E)) :=
+    NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p (NormalCoordinates.zero_mem_expMapDiffeo_source (I := I) g p)
+  unfold normalChartDensity paramDensity
+  apply congrArg Real.sqrt
+  apply congrArg Matrix.det
+  ext i j
+  simp only [paramGramMatrix_apply]
+  rw [hD, hbase]
+
+theorem lintegral_paramDensity_expMap_le_volume_preimage_normalFrame
+    (g : SmoothRiemannianMetric I M) (p : M) {K : Set E} (hK : MeasurableSet K)
+    (hdom : K ⊆ expDomain (I := I) g p)
+    (hinj : ∀ x ∈ K, ∀ t ∈ Ioo (0 : ℝ) 1,
+      Function.Injective (mfderiv 𝓘(ℝ, E) I
+        (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) (t • x)))
+    (hRic : ∀ x ∈ K, ∀ t ∈ Ioo (0 : ℝ) 1,
+      0 ≤ ricciTensor (I := I) g (radialCurve (I := I) g p x t)
+        (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
+        (curveVelocity (I := I) (radialCurve (I := I) g p x) t)) :
+    (∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g
+      (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) x)
+      ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) ≤
+      (volume : Measure E) ((normalFrame (I := I) (E := E) g p) ⁻¹' K) := by
+  have h := lintegral_paramDensity_expMap_le_of_ricci_nonneg (I := I) g p hK hdom hinj hRic
+  have hmeasure :
+      ENNReal.ofReal (paramDensity (I := I) g
+          (fun v : E => expMap (I := I) g p (show TangentSpace I p from v)) 0) *
+          (Analysis.Integration.Measure.Chart.modelHaar (E := E)) K =
+        (volume : Measure E) ((normalFrame (I := I) (E := E) g p) ⁻¹' K) := by
+    rw [← pole_density_bridge (I := I) g p]
+    change (ENNReal.ofReal (normalChartDensity (I := I) g p 0) •
+      Analysis.Integration.Measure.Chart.modelHaar (E := E)) K = _
+    rw [normalHaar_eq (I := I) g p]
+    let L : E ≃L[ℝ] E := normalFrame (I := I) (E := E) g p
+    exact Measure.map_apply L.continuous.measurable hK
+  exact h.trans_eq hmeasure
+
+end InnerProduct
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+
+end
+
+end BishopMeasureMerge
+
+
+section BishopPolarMerge
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+
+noncomputable section
+
+open Filter Metric Set
+open scoped ENNReal Manifold Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+
+
+
+
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open MeasureTheory
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)] [Nontrivial E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I (⊤ : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
+  [T2Space (TangentBundle I M)]
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+local instance PolarFramed.Polar.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+omit [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)] [Nontrivial E] in
+private lemma smul_mem_ball_polar
+    {R : ℝ} (hR : 0 < R) (u : sphere (0 : E) 1) (r : Ioi (0 : ℝ)) :
+    r.1 • u.1 ∈ ball (0 : E) R ↔ r ∈ Iio (⟨R, hR⟩ : Ioi (0 : ℝ)) := by
+  have hu : ‖u.1‖ = 1 := by
+    simpa only [mem_sphere_zero_iff_norm] using u.2
+  rw [mem_ball, dist_zero_right, norm_smul, Real.norm_of_nonneg r.2.le, hu,
+    mul_one]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem normalImage_polar
+    (g : SmoothRiemannianMetric I M) (p : M)
+    {B : Set E} (hB_meas : MeasurableSet B)
+    (hB_source : B ⊆ (NormalCoordinates.expMapDiffeo (I := I) g p).source) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
+        (NormalCoordinates.expMapDiffeo (I := I) g p '' B) =
+      ∫⁻ u : sphere (0 : E) 1,
+        ∫⁻ r : Ioi (0 : ℝ),
+          B.indicator
+            (fun w => ENNReal.ofReal (normalChartDensity (I := I) g p w))
+            (r.1 • u.1)
+          ∂(Measure.volumeIoiPow (Module.finrank ℝ E - 1))
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
+  let Ψ := NormalCoordinates.expMapDiffeo (I := I) g p
+  let F : E → ℝ≥0∞ :=
+    B.indicator (fun w => ENNReal.ofReal (normalChartDensity (I := I) g p w))
+  have hcont : ContinuousOn (normalChartDensity (I := I) g p) Ψ.source := by
+    simpa only [normalChartDensity, Ψ] using
+      paramDensity_contOn (I := I) g Ψ
+  have hF : AEMeasurable F (Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
+    apply (aemeasurable_indicator_iff hB_meas).mpr
+    exact ENNReal.measurable_ofReal.comp_aemeasurable
+      ((hcont.mono hB_source).aemeasurable hB_meas)
+  calc
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (Ψ '' B) =
+        ∫⁻ w in B, ENNReal.ofReal (normalChartDensity (I := I) g p w)
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
+      simpa only [Ψ, normalChartDensity] using
+        riemannianVolumeMeasure_image_param_eq (I := I) (M := M) g Ψ
+          hB_meas hB_source
+    _ = ∫⁻ w, F w ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
+      rw [lintegral_indicator hB_meas]
+    _ = ∫⁻ u : sphere (0 : E) 1,
+          ∫⁻ r : Ioi (0 : ℝ), F (r.1 • u.1)
+            ∂(Measure.volumeIoiPow (Module.finrank ℝ E - 1))
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere :=
+      lintegral_polar (Analysis.Integration.Measure.Chart.modelHaar (E := E)) F hF
+    _ = ∫⁻ u : sphere (0 : E) 1,
+          ∫⁻ r : Ioi (0 : ℝ),
+            B.indicator
+              (fun w => ENNReal.ofReal (normalChartDensity (I := I) g p w))
+              (r.1 • u.1)
+            ∂(Measure.volumeIoiPow (Module.finrank ℝ E - 1))
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
+      rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem normalBall_polar
+    (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ} (hR : 0 < R)
+    (hsource : ball (0 : E) R ⊆ (NormalCoordinates.expMapDiffeo (I := I) g p).source) :
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
+        (NormalCoordinates.expMapDiffeo (I := I) g p '' ball (0 : E) R) =
+      ∫⁻ u : sphere (0 : E) 1,
+        ∫⁻ r : Ioi (0 : ℝ) in Iio (⟨R, hR⟩ : Ioi (0 : ℝ)),
+          ENNReal.ofReal (normalChartDensity (I := I) g p (r.1 • u.1))
+          ∂(Measure.volumeIoiPow (Module.finrank ℝ E - 1))
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)).toSphere := by
+  rw [normalImage_polar (I := I) g p measurableSet_ball hsource]
+  apply lintegral_congr
+  intro u
+  rw [← lintegral_indicator measurableSet_Iio]
+  apply lintegral_congr
+  intro r
+  by_cases hr : r ∈ Iio (⟨R, hR⟩ : Ioi (0 : ℝ))
+  · have hb : r.1 • u.1 ∈ ball (0 : E) R :=
+      (smul_mem_ball_polar (E := E) hR u r).2 hr
+    simp only [Set.indicator_of_mem hr, Set.indicator_of_mem hb]
+  · have hb : r.1 • u.1 ∉ ball (0 : E) R := fun h =>
+      hr ((smul_mem_ball_polar (E := E) hR u r).1 h)
+    simp only [Set.indicator_of_notMem hr, Set.indicator_of_notMem hb]
+
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Bishop
+
+end
+
+end BishopPolarMerge
 
 end

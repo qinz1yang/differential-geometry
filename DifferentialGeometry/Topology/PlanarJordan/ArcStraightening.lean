@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.CrosscutFamily
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarArcNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskFrontierPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFrontierPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarArcNeighborhood
+public import DifferentialGeometry.Topology.PlanarJordan.CrosscutFamily
+
+public section
 
 open Set Topology
 
@@ -180,7 +184,7 @@ theorem exists_homeomorph_polygonal_arc_of_polygonal_ends
   obtain ⟨D', hD', hCD', hD'V, hD'Z, hfinite⟩ :=
     hD.exists_isPLBall_finite_frontier_inter hCA.isArc.isClosed hCD hZclosed
       (disjoint_left.mpr fun x hx => (hDV hx).2) hT hTI hV
-      (hDV.trans inter_subset_left)
+      (hDV.trans sdiff_subset)
   have hfin : ((f '' unitInterval) ∩ frontier D').Finite := hfinite.subset fun x hx =>
     ⟨hx.2, (hcover hx.1).resolve_right fun h => hx.2.2 (hCD' h)⟩
   have hout : IsPolyhedron ((f '' unitInterval) \ interior D') := by
@@ -188,7 +192,7 @@ theorem exists_homeomorph_polygonal_arc_of_polygonal_ends
       Subset.antisymm (fun _ hx => ⟨(hcover hx.1).resolve_right fun h => hx.2 (hCD' h), hx.2⟩)
         (fun _ hx => ⟨hTA hx.1, hx.2⟩)
     rw [heq]
-    exact hT.sdiff_interior_of_isPLBall hD'
+    exact hT.sdiff_interior_of_isPLBall_of_finrank (n := 1) (by simp) hD'
   obtain ⟨e, he, hfix, hdist⟩ := exists_homeomorph_polygonal_arc_of_finite_frontier_inter
     ⟨f, hf, hi, rfl, rfl, rfl⟩ hD'
     (fun hx => disjoint_left.mp hD'Z (interior_subset hx) (Or.inl rfl))

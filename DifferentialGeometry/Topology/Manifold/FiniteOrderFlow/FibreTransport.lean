@@ -1,20 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.Diffeomorph
+module
 
-/-!
-# Fibre transport by a finite-order time-dependent flow (LFR03 kernel, point-fibre case)
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.Diffeomorph
 
-Let `F : ℝ × M → F'` be a family of maps (`F (t, ·) = f_t`) and `X ⊆ F'`. If a time-dependent
-field `V` lifts time for `F` on an open neighbourhood `O` of the trace `F ⁻¹' X`, i.e.
-`dF (1, V) = 0` on `O` (`D_x f_t (V t) = -∂ₜ f_t`), then `F (t, γ t)` is constant along every
-solution `γ` that meets the trace, so the flow `Φ s t` of a compactly supported `C^r` such field
-carries the fibre `f_s ⁻¹' X` onto `f_t ⁻¹' X`, with the same value of `F`.
-
-This is the isotopy step of blueprint LFR03 (A:24982–25010) in the case where one equation
-`D_x F v = -∂ₜ F` holds on a whole neighbourhood of the trace, e.g. fibres over a point
-(`X = {c}`), where the partition-of-unity combination of local solutions still solves the same
-affine equation. For `X` with boundary the combined field is only tangent to the trace; that
-"tangent ⇒ invariant" step belongs to LC82 and is not proved here.
--/
+public section
 
 set_option autoImplicit false
 
@@ -23,15 +11,13 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
 
-/-- The graph `τ ↦ (τ, γ τ)` of a solution of the time-dependent equation has velocity
-`(1, V τ (γ τ))`. -/
 theorem hasMFDerivAt_graph_of_hasMFDerivAt (V : ℝ → (x : M) → TangentSpace I x) {γ : ℝ → M}
     (hγ : ∀ t, HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight (V t (γ t)))) (τ : ℝ) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (fun σ : ℝ => ((σ, γ σ) : ℝ × M)) τ
@@ -43,9 +29,6 @@ theorem hasMFDerivAt_graph_of_hasMFDerivAt (V : ℝ → (x : M) → TangentSpace
     simp
   · rfl
 
-/-- **Transport along one solution.** Let `γ` solve `γ' = V t γ`, let `F` be continuous, and let
-`dF (1, V) = 0` at every point of an open set `O` containing the trace `F ⁻¹' X`, where `F` is
-differentiable. If `F (s, γ s) ∈ X`, then `F (t, γ t) = F (s, γ s)` for every `t`. -/
 theorem apply_graph_eq_of_transport (V : ℝ → (x : M) → TangentSpace I x) {γ : ℝ → M}
     (hγ : ∀ t, HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight (V t (γ t))))
     {F : ℝ × M → F'} (hFc : Continuous F) {X : Set F'} {O : Set (ℝ × M)} (hO : IsOpen O)
@@ -94,9 +77,6 @@ section Flow
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- **The flow preserves `F` on the trace.** For a compactly supported jointly `C^n` field
-(`1 ≤ n`) that lifts time for `F` on an open neighbourhood of `F ⁻¹' X`, the flow keeps the value
-of `F` along every orbit starting on the trace: `F (t, Φ s t x) = F (s, x)`. -/
 theorem finiteOrderFlow_transport [CompleteSpace E] {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -106,15 +86,14 @@ theorem finiteOrderFlow_transport [CompleteSpace E] {n : WithTop ℕ∞} (hn : 1
     (hXO : F ⁻¹' X ⊆ O) (hF : ∀ p ∈ O, MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F') F p)
     (htransport : ∀ p ∈ O, mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F') F p ((1 : ℝ), V p.1 p.2) = 0)
     {s : ℝ} {x : M} (hx : F (s, x) ∈ X) (t : ℝ) :
-    F (t, finiteOrderFlow V s t x) = F (s, x) := by
-  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le hn
-  have hself := finiteOrderFlow_self V hW hK hsupp s x
-  have h := apply_graph_eq_of_transport V (γ := fun t => finiteOrderFlow V s t x)
-    (hasMFDerivAt_finiteOrderFlow V hW hK hsupp s · x) hFc hO hXO hF htransport (s := s)
+    F (t, Analysis.ODE.finiteOrderFlow V s t x) = F (s, x) := by
+  have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le hn
+  have hself := Analysis.ODE.finiteOrderFlow_self V hW hK hsupp s x
+  have h := apply_graph_eq_of_transport V (γ := fun t => Analysis.ODE.finiteOrderFlow V s t x)
+    (Analysis.ODE.hasMFDerivAt_finiteOrderFlow V hW hK hsupp s · x) hFc hO hXO hF htransport (s := s)
     (by simpa only [hself] using hx) t
   simpa only [hself] using h
 
-/-- **The flow carries the fibre over `X` at time `s` onto the fibre at time `t`.** -/
 theorem image_finiteOrderFlow_fibre [CompleteSpace E] {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -124,20 +103,20 @@ theorem image_finiteOrderFlow_fibre [CompleteSpace E] {n : WithTop ℕ∞} (hn :
     (hXO : F ⁻¹' X ⊆ O) (hF : ∀ p ∈ O, MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F') F p)
     (htransport : ∀ p ∈ O, mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F') F p ((1 : ℝ), V p.1 p.2) = 0)
     (s t : ℝ) :
-    finiteOrderFlow V s t '' {x | F (s, x) ∈ X} = {x | F (t, x) ∈ X} := by
-  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le hn
+    Analysis.ODE.finiteOrderFlow V s t '' {x | F (s, x) ∈ X} = {x | F (t, x) ∈ X} := by
+  have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le hn
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    change F (t, finiteOrderFlow V s t x) ∈ X
+    change F (t, Analysis.ODE.finiteOrderFlow V s t x) ∈ X
     rw [finiteOrderFlow_transport hn V hV hK hsupp hFc hO hXO hF htransport hx t]
     exact hx
   · intro hy
-    refine ⟨finiteOrderFlow V t s y, ?_, ?_⟩
-    · change F (s, finiteOrderFlow V t s y) ∈ X
+    refine ⟨Analysis.ODE.finiteOrderFlow V t s y, ?_, ?_⟩
+    · change F (s, Analysis.ODE.finiteOrderFlow V t s y) ∈ X
       rw [finiteOrderFlow_transport hn V hV hK hsupp hFc hO hXO hF htransport hy s]
       exact hy
-    · rw [finiteOrderFlow_trans V hW hK hsupp, finiteOrderFlow_self V hW hK hsupp]
+    · rw [Analysis.ODE.finiteOrderFlow_trans V hW hK hsupp, Analysis.ODE.finiteOrderFlow_self V hW hK hsupp]
 
 end Flow
 
@@ -145,11 +124,6 @@ section Packaged
 
 variable [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] [IsManifold I ∞ M]
 
-/-- **LFR03 kernel (fibres preserved on a neighbourhood of the trace).** A jointly `C^r` field
-(`1 ≤ r`) with compact spatial support `K` that lifts time for `F` on an open neighbourhood `O` of
-the trace `F ⁻¹' X` generates a compactly supported `C^r` isotopy `Φ s t` (jointly `C^r`,
-`Φ s s = id`, the identity off `K`) carrying `{x | F (s, x) ∈ X}` onto `{x | F (t, x) ∈ X}` and
-preserving the value of `F` on it. -/
 theorem exists_compactSupport_isotopy_fibre_Ck {r : ℕ} (hr : 1 ≤ r)
     (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent r
@@ -175,4 +149,4 @@ theorem exists_compactSupport_isotopy_fibre_Ck {r : ℕ} (hr : 1 ≤ r)
 
 end Packaged
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

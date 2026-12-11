@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
+module
 
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+
+@[expose] public section
 
 noncomputable section
 
@@ -249,7 +252,7 @@ lemma exists_global_of_ae_coherent_monotone
       have hΩ_seq_n_meas : MeasurableSet (Ω_seq n) := (hΩ_seq_open n).measurableSet
       have h_eq : eLpNorm ((Ω_seq n).indicator g) p (volume.restrict Ω) =
           eLpNorm g p (volume.restrict (Ω_seq n)) := by
-        rw [eLpNorm_indicator_eq_eLpNorm_restrict hΩ_seq_n_meas]
+        rw [eLpNorm_indicator_eq_eLpNorm_restrict hΩ_seq_n_meas.nullMeasurableSet]
         congr 1
         rw [Measure.restrict_restrict hΩ_seq_n_meas]
         congr 1
@@ -275,16 +278,6 @@ lemma exists_global_of_ae_coherent_monotone
         (u := Filter.atTop) (f := fun n => (Ω_seq n).indicator g) (g := g)
         h_bound_eventually h_indicator_aem h_g_aem_Ω h_indicator_tendsto
     exact lt_of_le_of_lt h_eLpNorm_g_le_C hC_lt_top
-
-omit [NeZero d] in
-theorem MemWkp_of_sigma_compact_cover_and_globalLp_zero
-    {p : ℝ≥0∞}
-    {Ω : Set E} {u : E → ℝ}
-    (h_globalLp : MemLp u p ((volume : Measure E).restrict Ω))
-    :
-    MemWkp (d := d) 0 p u Ω := by
-  rw [MemWkp_zero]
-  exact h_globalLp
 
 end Euclidean
 end Sobolev

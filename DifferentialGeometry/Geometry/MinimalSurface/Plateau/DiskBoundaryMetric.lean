@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import Mathlib.MeasureTheory.Integral.CircleIntegral
+module
 
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.SourceTangent
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
 
+public section
 
 noncomputable section
 
@@ -35,8 +38,6 @@ theorem mfderiv_diskMapBoundary {U : ℂ → M} {θ : ℝ}
   change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (U ∘ circleMap 0 1) θ (1 : ℝ) =
     diskMapPartial U (circleMap 0 1 θ) (deriv (circleMap 0 1) θ) at h
   simpa only [deriv_circleMap, mul_comm] using h
-
-
 
 theorem riemannianCurveSpeed_diskMapBoundary
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {θ : ℝ}

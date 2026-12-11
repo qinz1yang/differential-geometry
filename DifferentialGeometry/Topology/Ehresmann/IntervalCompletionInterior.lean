@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
+
+public section
 
 noncomputable section
 open Set Topology
@@ -8,7 +12,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 variable {M : Type*} [TopologicalSpace M]
 
-def intervalCompletionInterior {u : M → ℝ} (hu : Continuous u) (a b : ℝ) :
+@[expose] def intervalCompletionInterior {u : M → ℝ} (hu : Continuous u) (a b : ℝ) :
     OpenPartialHomeomorph M (IntervalCompletionSpace u a b) where
   toFun := intervalCompletionInclusion u a b
   invFun := fun q ↦ q.1.1

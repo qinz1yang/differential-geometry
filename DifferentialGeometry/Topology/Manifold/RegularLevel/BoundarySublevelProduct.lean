@@ -1,31 +1,26 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
-import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
-import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
+module
 
-/-!
-# A regular sublevel of a manifold with boundary is a product over its bottom boundary (F-e, E6)
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevel
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Order.OrderClosed
 
-Let `M` be a compact manifold with boundary (model `𝓡∂ (m + 1)`), `f : M → ℝ` smooth with no
-critical point on `{f ≤ r}`, and suppose that `f = a < r` on every boundary point of `M` in
-`{f ≤ r}`. Then the sublevel `{f ≤ r}`, with the manifold-with-boundary structure of lane SUB-BDY
-(`boundarySublevelChartedSpace`, boundary `(∂M ∩ {f ≤ r}) ∪ {f = r}`), is diffeomorphic to
-`(bottom boundary) × [a, r]`, by a diffeomorphism carrying the second coordinate to `f` and equal
-to the inclusion on the bottom boundary.
-
-This is the kernel of row E6 (BCP01.c: the closed inner collar is `T² × [0, 1]` as a pair): the
-bottom boundary is `∂M ∩ {f = a}` (`exists_mem_boundarySublevelBottom_iff`).
-
-* `boundarySublevel_isInteriorPoint_of_eq`, `boundarySublevel_eq_or_eq_of_isBoundaryPoint`: the
-  hypotheses of SUB-BDY and of `Ehresmann.exists_boundary_interval_trivialization`, derived;
-* `exists_boundarySublevel_interval_trivialization`: the product;
-* `exists_mem_boundarySublevelBottom_iff`: the bottom boundary, as a subset of `M`;
-* `exists_boundarySublevel_diffeomorph_of_boundary_param`: when the bottom boundary is the image
-  of an injective `C^k` immersion `j : T → M` of a compact boundaryless `T` (`1 ≤ k`), the sublevel
-  is diffeomorphic to `T × [a, r]` as a pair: `T × {a}` goes onto `range j`. The bottom boundary is
-  identified with `T` by the finite-order inverse function theorem (X87) and W-1's upgrade.
--/
+public section
 
 set_option autoImplicit false
 
@@ -36,12 +31,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Geometry.Boundary
 
 variable {m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (m + 1)) M]
 
-/-- A level `f = r` avoids the boundary when `f = a ≠ r` on the boundary part of `{f ≤ r}`. -/
 theorem boundarySublevel_isInteriorPoint_of_eq {f : M → ℝ} {a r : ℝ} (har : a < r)
     (hbd : ∀ x, (𝓡∂ (m + 1)).IsBoundaryPoint x → f x ≤ r → f x = a) :
     ∀ x : M, f x = r → (𝓡∂ (m + 1)).IsInteriorPoint x := by
@@ -54,7 +48,6 @@ theorem boundarySublevel_isInteriorPoint_of_eq {f : M → ℝ} {a r : ℝ} (har 
 
 variable [IsManifold (𝓡∂ (m + 1)) ∞ M]
 
-/-- On the sublevel, boundary points sit at the two levels `a` and `r`. -/
 theorem boundarySublevel_eq_or_eq_of_isBoundaryPoint {f : M → ℝ} {a r : ℝ} (har : a < r)
     (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x ≤ r → mfderiv (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -68,9 +61,6 @@ theorem boundarySublevel_eq_or_eq_of_isBoundaryPoint {f : M → ℝ} {a r : ℝ}
   · exact Or.inl (hbd y.1 h y.2)
   · exact Or.inr h
 
-/-- **E6 kernel.** A compact regular sublevel `{f ≤ r}` whose boundary part inside `∂M` lies at
-the level `a < r` is diffeomorphic to its bottom boundary times `[a, r]`, carrying the second
-coordinate to `f` and restricting to the inclusion at height `a`. -/
 theorem exists_boundarySublevel_interval_trivialization [T2Space M] [CompactSpace M]
     {f : M → ℝ} {a r : ℝ} (har : a < r) (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x ≤ r → mfderiv (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -121,7 +111,6 @@ theorem exists_boundarySublevel_interval_trivialization [T2Space M] [CompactSpac
   exact Ehresmann.exists_boundary_interval_trivialization har hu hureg
     (boundarySublevel_eq_or_eq_of_isBoundaryPoint har hf hreg hbd) ha' hr'
 
-/-- The bottom boundary of the sublevel, as a subset of `M`, is `∂M ∩ {f = a}`. -/
 theorem exists_mem_boundarySublevelBottom_iff {f : M → ℝ} {a r : ℝ} (har : a < r)
     (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x ≤ r → mfderiv (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) f x ≠ 0)
@@ -151,23 +140,10 @@ theorem exists_mem_boundarySublevelBottom_iff {f : M → ℝ} {a r : ℝ} (har :
       (boundarySublevel_isBoundaryPoint_iff hf hreg' hint).mpr (Or.inl hb)
     exact ⟨⟨⟨⟨x, hle⟩, hyb⟩, hfa⟩, rfl⟩
 
-omit [IsManifold (𝓡∂ (m + 1)) ∞ M] in
-private theorem contMDiff_opens_iff {E' H' X : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
-    [ChartedSpace H' X] {E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-    [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} {Y : Type*} [TopologicalSpace Y]
-    [ChartedSpace H'' Y] {U : TopologicalSpace.Opens Y} {n : ℕ∞ω} {g : X → U} :
-    ContMDiff I' I'' n (Subtype.val ∘ g) ↔ ContMDiff I' I'' n g :=
-  forall_congr' fun x => ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := U) g univ x
-
 variable {F G T : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   [TopologicalSpace T] [ChartedSpace G T] [IsManifold J ∞ T]
 
-/-- **E6 kernel, pair form.** If the boundary part of a compact regular sublevel `{f ≤ r}` is the
-image of an injective `C^k` immersion `j` of a compact boundaryless `T` on which `f = a < r`, then
-the sublevel is diffeomorphic to `T × [a, r]`, carrying the second coordinate to `f`; `T × {a}`
-goes onto `range j`. -/
 theorem exists_boundarySublevel_diffeomorph_of_boundary_param [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m)
     {f : M → ℝ} {a r : ℝ} (har : a < r) (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
@@ -204,7 +180,6 @@ theorem exists_boundarySublevel_diffeomorph_of_boundary_param [T2Space M] [Compa
     (hf.continuous.comp continuous_subtype_val)
     (boundarySublevel_eq_or_eq_of_isBoundaryPoint har hf hreg hbd)
   have hmemL := fun x : M => exists_mem_boundarySublevelBottom_iff har hf hreg hbd (x := x)
-  -- the parametrisation of the bottom boundary
   have hjS : ∀ t, f (j t) ≤ r := fun t => (hja t).le.trans har.le
   have hjSb : ∀ t, (𝓡∂ (m + 1)).IsBoundaryPoint (⟨j t, hjS t⟩ : {x : M // f x ≤ r}) :=
     fun t => (boundarySublevel_isBoundaryPoint_iff hf hreg' hint).mpr (Or.inl (hjbd t))
@@ -214,7 +189,9 @@ theorem exists_boundarySublevel_diffeomorph_of_boundary_param [T2Space M] [Compa
   have hιL : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) (𝓡∂ (m + 1)) ∞ ιL :=
     hval.comp ((contMDiff_boundaryLevelInclusion _ a r har.ne _ _))
   have hφ : ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k φ := by
-    rw [← contMDiff_opens_iff (U := L)]
+    rw [← show ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k (Subtype.val ∘ φ) ↔
+      ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k φ from
+      forall_congr' fun x => ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := L) φ univ x]
     rw [DifferentialGeometry.Manifold.Boundary.contMDiff_boundary_iff
       (by exact_mod_cast le_top)]
     have h := (boundarySublevel_contMDiff_iff hf hreg' hint (n := (k : ℕ∞))

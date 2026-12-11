@@ -1,20 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -25,30 +25,30 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tendsto_normalized_lRegularizedJacobiField_chartRepAtBase_at_zero
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z V : TangentSpace I x) (hT : T ∈ D.regular) :
     Tendsto
       (fun s : Real ↦ (2 * s)⁻¹ •
-        chartRepAtBase (I := I) x (lRegularizedCurve S T x Z)
-          (lRegularizedJacobiField S T x Z V) s)
+        chartRepAtBase (I := I) x (lRegularizedCurve S D T x Z)
+          (lRegularizedJacobiField S D T x Z V) s)
       (nhdsWithin (0 : Real) (Ioi 0))
       (nhds ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt
         Real x V)) := by
-  let gamma : Real → M := lRegularizedCurve S T x Z
-  let Y : ∀ s, TangentSpace I (gamma s) := lRegularizedJacobiField S T x Z V
+  let gamma : Real → M := lRegularizedCurve S D T x Z
+  let Y : ∀ s, TangentSpace I (gamma s) := lRegularizedJacobiField S D T x Z V
   let e := trivializationAt E (TangentSpace I) x
   let rep : Real → E := chartRepAtBase (I := I) x gamma Y
-  have h0dom : (0 : Real) ∈ lRegularizedDomain S T x Z :=
+  have h0dom : (0 : Real) ∈ lRegularizedDomain S D T x Z :=
     zero_mem_lRegularizedDomain S hS T x Z hT
   have hJacobian : HasLRegularizedJacobiAt S T gamma Y 0 := by
-    exact lRegularizedCurve_jacobi S hS T x Z V (lRegularizedDomain S T x Z)
+    exact lRegularizedCurve_jacobi S hS T x Z V (lRegularizedDomain S D T x Z)
       (fun _ hs ↦ hs) 0 h0dom
   have hgamma : MDifferentiableAt (modelWithCornersSelf Real Real) I gamma 0 := hJacobian.1
   have hY : DifferentiableAt Real
@@ -56,16 +56,16 @@ theorem tendsto_normalized_lRegularizedJacobiField_chartRepAtBase_at_zero
   have hxchart : gamma 0 ∈ (chartAt H x).source := by
     simpa only [gamma, lRegularizedCurve_zero] using mem_chart_source H x
   have hrepDiff : DifferentiableAt Real rep 0 := by
-    exact chartRep_base_diff (I := I) gamma Y 0 x hgamma hxchart hY
-  have hcov := covDeriv_chartAt (I := I) (S.base.metric T) gamma Y 0 x
+    exact DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.chartRep_base_diff (I := I) gamma Y 0 x hgamma hxchart hY
+  have hcov := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDeriv_chartAt (I := I) (S.metric T) gamma Y 0 x
     hgamma hxchart hY
   have hrep0 : rep 0 = 0 := by
     simp only [rep, chartRepAtBase_apply, Y, gamma, lRegularizedJacobi_zero, map_zero]
   have hchartCov :
-      chartCovDerivAlong (I := I) (S.base.metric T) x gamma rep 0 =
+      chartCovDerivAlong (I := I) (S.metric T) x gamma rep 0 =
         deriv rep 0 := by
-    rw [chartCovDerivAlong_def, hrep0,
-      ChartChristoffel.contraction_zero_right, add_zero]
+    rw [DifferentialGeometry.Geometry.Connection.ParallelTransport.chartCovDerivAlong_def, hrep0,
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.contraction_zero_right, add_zero]
   have hcov' : e.symmL Real x (deriv rep 0) = (2 : Real) • V := by
     have hd0 := lRegularizedJacobi_d0 (I := I) S hS T x Z V hT
     rw [show gamma 0 = x by simp only [gamma, lRegularizedCurve_zero], hchartCov] at hcov
@@ -107,32 +107,32 @@ variable {JH : Type vH} [TopologicalSpace JH]
 variable {J : ModelWithCorners Real F JH} [J.Boundaryless]
 variable {N : Type v} [PseudoMetricSpace N] [ChartedSpace JH N]
   [IsManifold J ∞ N] [T2Space N] [CompactSpace N]
-variable {K : RealTimeInterval}
+variable {K : Analysis.TimeInterval.RealTimeInterval}
 
 private noncomputable def lNormGram
-    (S : SolutionOn (I := J) (M := N) K) (T : Real) (x : N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (K : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (T : Real) (x : N)
     (Z : TangentSpace J x) (s : Real) :
     Matrix (Fin (Module.finrank Real F)) (Fin (Module.finrank Real F)) Real :=
   Matrix.of fun i j ↦
-    (S.base.metric (T - s ^ 2)).inner (lRegularizedCurve S T x Z s)
-      ((2 * s)⁻¹ • lRegularizedJacobiField S T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis F) i) s)
-      ((2 * s)⁻¹ • lRegularizedJacobiField S T x Z ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis F) j) s)
+    (S.metric (T - s ^ 2)).inner (lRegularizedCurve S K T x Z s)
+      ((2 * s)⁻¹ • lRegularizedJacobiField S K T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F) i) s)
+      ((2 * s)⁻¹ • lRegularizedJacobiField S K T x Z ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F) j) s)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace N] in
 omit [NeZero (Module.finrank ℝ F)] in
 private theorem tendsto_lNormGram
-    (S : SolutionOn (I := J) (M := N) K) (hS : IsSolutionOn (I := J) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S K)
     (T : Real) (x : N) (Z : TangentSpace J x) (hT : T ∈ K.regular) :
-    Tendsto (lNormGram S T x Z)
+    Tendsto (lNormGram S K T x Z)
       (nhdsWithin (0 : Real) (Ioi 0))
       (nhds (lSourceGram S T x)) := by
   classical
-  let gamma : Real → N := lRegularizedCurve S T x Z
+  let gamma : Real → N := lRegularizedCurve S K T x Z
   let e := trivializationAt F (TangentSpace J) x
   let Y (V : TangentSpace J x) : ∀ s, TangentSpace J (gamma s) :=
-    lRegularizedJacobiField S T x Z V
+    lRegularizedJacobiField S K T x Z V
   let U (V : TangentSpace J x) (s : Real) : F :=
     if s = 0 then e.continuousLinearMapAt Real x V
     else (2 * s)⁻¹ • chartRepAtBase (I := J) x gamma (Y V) s
@@ -206,8 +206,8 @@ private theorem tendsto_lNormGram
   intro i
   refine tendsto_pi_nhds.2 ?_
   intro j
-  let bi : TangentSpace J x := show F from (DifferentialGeometry.Tensor.Coordinates.chartModelBasis F) i
-  let bj : TangentSpace J x := show F from (DifferentialGeometry.Tensor.Coordinates.chartModelBasis F) j
+  let bi : TangentSpace J x := show F from (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F) i
+  let bj : TangentSpace J x := show F from (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F) j
   let q : Real → Real × N := fun s ↦ (T - s ^ 2, gamma s)
   have hq : ContinuousAt q 0 := by
     exact (continuousAt_const.sub (continuousAt_id.pow 2)).prodMk hgamma
@@ -217,21 +217,21 @@ private theorem tendsto_lNormGram
       (fun s ↦ TotalSpace.mk' (F →L[Real] F →L[Real] Real)
         (E := fun y ↦ TangentSpace J y →L[Real]
           TangentSpace J y →L[Real] Real)
-        (gamma s) ((S.base.metric (T - s ^ 2)).inner (gamma s))) 0 := by
+        (gamma s) ((S.metric (T - s ^ 2)).inner (gamma s))) 0 := by
     have hcomp := ContinuousAt.comp_of_eq
       (f := q)
       (g := fun p : Real × N ↦
         TotalSpace.mk' (F →L[Real] F →L[Real] Real)
           (E := fun y ↦ TangentSpace J y →L[Real]
             TangentSpace J y →L[Real] Real)
-          p.2 ((S.family.metric p.1).inner p.2))
+          p.2 ((S.metric p.1).inner p.2))
       hmetric₀.continuousAt hq (by norm_num [q])
     change ContinuousAt
       ((fun p : Real × N ↦
         TotalSpace.mk' (F →L[Real] F →L[Real] Real)
           (E := fun y ↦ TangentSpace J y →L[Real]
             TangentSpace J y →L[Real] Real)
-          p.2 ((S.family.metric p.1).inner p.2)) ∘ q) 0
+          p.2 ((S.metric p.1).inner p.2)) ∘ q) 0
     exact hcomp
   have htotal := ContinuousWithinAt.clm_bundle_apply₂
     (E₁ := fun y : N ↦ TangentSpace J y)
@@ -240,15 +240,15 @@ private theorem tendsto_lNormGram
     hmetric.continuousWithinAt (hW bi) (hW bj)
   rw [FiberBundle.continuousWithinAt_totalSpace] at htotal
   have hscalar : ContinuousWithinAt
-      (fun s ↦ (S.base.metric (T - s ^ 2)).inner (gamma s)
+      (fun s ↦ (S.metric (T - s ^ 2)).inner (gamma s)
         (W bi s) (W bj s))
       (Ioi 0) 0 := by
     let eR := trivializationAt Real (Bundle.Trivial N Real) (gamma 0)
     have heqR : ∀ s : Real,
         (eR (TotalSpace.mk' Real (gamma s)
-          ((S.base.metric (T - s ^ 2)).inner (gamma s)
+          ((S.metric (T - s ^ 2)).inner (gamma s)
             (W bi s) (W bj s)))).2 =
-          (S.base.metric (T - s ^ 2)).inner (gamma s)
+          (S.metric (T - s ^ 2)).inner (gamma s)
             (W bi s) (W bj s) := by
       intro s
       simp only [eR, Trivial.fiberBundle_trivializationAt']
@@ -256,21 +256,21 @@ private theorem tendsto_lNormGram
     exact htotal.2.congr_of_eventuallyEq
       (Filter.Eventually.of_forall heqR) (heqR 0)
   have hlim : Tendsto
-      (fun s ↦ (S.base.metric (T - s ^ 2)).inner (gamma s)
+      (fun s ↦ (S.metric (T - s ^ 2)).inner (gamma s)
         (W bi s) (W bj s))
       (nhdsWithin (0 : Real) (Ioi 0))
-      (nhds ((S.base.metric T).inner x
+      (nhds ((S.metric T).inner x
         bi bj)) := by
     change Tendsto _ (nhdsWithin (0 : Real) (Ioi 0))
-      (nhds ((S.base.metric T).inner x
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis F) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis F) j)))
+      (nhds ((S.metric T).inner x
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F) j)))
     change Tendsto _ (nhdsWithin (0 : Real) (Ioi 0))
-      (nhds ((S.base.metric (T - 0 ^ 2)).inner (gamma 0)
+      (nhds ((S.metric (T - 0 ^ 2)).inner (gamma 0)
         (W bi 0) (W bj 0))) at hscalar
     have hval :
-        (S.base.metric (T - 0 ^ 2)).inner (gamma 0)
+        (S.metric (T - 0 ^ 2)).inner (gamma 0)
           (W bi 0) (W bj 0) =
-        (S.base.metric T).inner x bi bj := by
+        (S.metric T).inner x bi bj := by
       norm_num only [zero_pow, sub_zero]
       rw [hgamma0]
       simp only [W, U, ite_eq_left]
@@ -286,7 +286,7 @@ private theorem tendsto_lNormGram
   filter_upwards [self_mem_nhdsWithin, hbase'] with s hs hsbase
   have hs0 : s ≠ 0 := ne_of_gt hs
   simp only [lNormGram, Matrix.of_apply, W, U, hs0, ite_false]
-  change (S.base.metric (T - s ^ 2)).inner (gamma s)
+  change (S.metric (T - s ^ 2)).inner (gamma s)
       (e.symmL Real (gamma s)
         ((2 * s)⁻¹ • e.continuousLinearMapAt Real (gamma s)
           (Y bi s)))
@@ -307,35 +307,35 @@ private theorem tendsto_lNormGram
 
 omit [CompactSpace N] [NeZero (Module.finrank Real F)] in
 private theorem lNormGram_eq
-    (S : SolutionOn (I := J) (M := N) K) (T : Real) (x : N)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (T : Real) (x : N)
     (Z : TangentSpace J x) {s : Real} (hs : 0 < s) :
-    lNormGram S T x Z s =
-      ((2 * s)⁻¹ ^ 2) • lExpGram S T x Z (s ^ 2) := by
+    lNormGram S K T x Z s =
+      ((2 * s)⁻¹ ^ 2) • lExpGram S K T x Z (s ^ 2) := by
   classical
   ext i j
   simp only [lNormGram, lExpGram, lGram, Matrix.of_apply,
     Matrix.smul_apply, lExpField]
-  let bi : TangentSpace J x := show F from (DifferentialGeometry.Tensor.Coordinates.chartModelBasis F) i
-  let bj : TangentSpace J x := show F from (DifferentialGeometry.Tensor.Coordinates.chartModelBasis F) j
-  change (S.base.metric (T - s ^ 2)).inner (lRegularizedCurve S T x Z s)
-      ((2 * s)⁻¹ • lRegularizedJacobiField S T x Z bi s)
-      ((2 * s)⁻¹ • lRegularizedJacobiField S T x Z bj s) =
+  let bi : TangentSpace J x := show F from (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F) i
+  let bj : TangentSpace J x := show F from (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis F) j
+  change (S.metric (T - s ^ 2)).inner (lRegularizedCurve S K T x Z s)
+      ((2 * s)⁻¹ • lRegularizedJacobiField S K T x Z bi s)
+      ((2 * s)⁻¹ • lRegularizedJacobiField S K T x Z bj s) =
     ((2 * s)⁻¹ ^ 2) •
-      (S.base.metric (T - s ^ 2)).inner (lExp S T x Z (s ^ 2))
-        (mfderiv 𝓘(Real, F) J (fun W : F ↦ lExp S T x W (s ^ 2)) Z bi)
-        (mfderiv 𝓘(Real, F) J (fun W : F ↦ lExp S T x W (s ^ 2)) Z bj)
+      (S.metric (T - s ^ 2)).inner (lExp S K T x Z (s ^ 2))
+        (mfderiv 𝓘(Real, F) J (fun W : F ↦ lExp S K T x W (s ^ 2)) Z bi)
+        (mfderiv 𝓘(Real, F) J (fun W : F ↦ lExp S K T x W (s ^ 2)) Z bj)
   with_unfolding_all
     rw [lExpJacobi_eq, lExpJacobi_eq, lExp, Real.sqrt_sq hs.le]
   simp only [smul_eq_mul]
-  let beta := (S.base.metric (T - s ^ 2)).inner (lRegularizedCurve S T x Z s)
-  let Xi := lRegularizedJacobiField S T x Z bi s
-  let Xj := lRegularizedJacobiField S T x Z bj s
+  let beta := (S.metric (T - s ^ 2)).inner (lRegularizedCurve S K T x Z s)
+  let Xi := lRegularizedJacobiField S K T x Z bi s
+  let Xj := lRegularizedJacobiField S K T x Z bj s
   change beta ((2 * s)⁻¹ • Xi) ((2 * s)⁻¹ • Xj) =
     ((2 * s)⁻¹ ^ 2) * beta Xi Xj
   have hleft : beta ((2 * s)⁻¹ • Xi) ((2 * s)⁻¹ • Xj) =
       (2 * s)⁻¹ * beta Xi ((2 * s)⁻¹ • Xj) := by
     have h := congrArg
-      (fun L : TangentSpace J (lRegularizedCurve S T x Z s) →L[Real] Real ↦
+      (fun L : TangentSpace J (lRegularizedCurve S K T x Z s) →L[Real] Real ↦
         L ((2 * s)⁻¹ • Xj))
       (beta.map_smul (2 * s)⁻¹ Xi)
     simpa only [smul_apply, smul_eq_mul] using h
@@ -345,30 +345,30 @@ private theorem lNormGram_eq
   rw [hleft, hright, pow_two]
   ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [CompactSpace N] in
 omit [NeZero (Module.finrank ℝ F)] in
 theorem tendsto_normalized_lExpDensity_at_zero
-    (S : SolutionOn (I := J) (M := N) K) (hS : IsSolutionOn (I := J) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) (hS : IsSolutionOn (I := J) S K)
     (T : Real) (x : N) (Z : TangentSpace J x) (hT : T ∈ K.regular) :
     Tendsto
-      (fun s : Real ↦ lExpDensity S T x Z (s ^ 2) /
+      (fun s : Real ↦ lExpDensity S K T x Z (s ^ 2) /
         (2 * s) ^ (Module.finrank Real F))
       (nhdsWithin (0 : Real) (Ioi 0))
       (nhds (lSourceDensity S T x)) := by
   have hmatrix := tendsto_lNormGram S hS T x Z hT
-  have hdet : Tendsto (fun s ↦ (lNormGram S T x Z s).det)
+  have hdet : Tendsto (fun s ↦ (lNormGram S K T x Z s).det)
       (nhdsWithin (0 : Real) (Ioi 0))
       (nhds (lSourceGram S T x).det) := by
-    change Tendsto ((fun A ↦ A.det) ∘ lNormGram S T x Z)
+    change Tendsto ((fun A ↦ A.det) ∘ lNormGram S K T x Z)
       (nhdsWithin (0 : Real) (Ioi 0)) (nhds (lSourceGram S T x).det)
     exact continuous_id.matrix_det.continuousAt.tendsto.comp hmatrix
-  have hsqrt : Tendsto (fun s ↦ Real.sqrt (lNormGram S T x Z s).det)
+  have hsqrt : Tendsto (fun s ↦ Real.sqrt (lNormGram S K T x Z s).det)
       (nhdsWithin (0 : Real) (Ioi 0))
       (nhds (lSourceDensity S T x)) := by
     change Tendsto
-      ((fun r : Real ↦ Real.sqrt r) ∘ fun s ↦ (lNormGram S T x Z s).det)
+      ((fun r : Real ↦ Real.sqrt r) ∘ fun s ↦ (lNormGram S K T x Z s).det)
       (nhdsWithin (0 : Real) (Ioi 0))
       (nhds (Real.sqrt (lSourceGram S T x).det))
     exact Real.continuous_sqrt.continuousAt.tendsto.comp hdet
@@ -395,4 +395,4 @@ theorem tendsto_normalized_lExpDensity_at_zero
 
 end GramLimit
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

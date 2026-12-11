@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+
+public section
 
 set_option autoImplicit false
 open Metric Set
@@ -14,7 +17,6 @@ theorem IsolatingRadius.linear_postcomp {E F G : Type*} [PseudoMetricSpace E]
   continuousOn := A.continuous.comp_continuousOn h.continuousOn
   zero_iff y hy := A.map_eq_zero_iff.trans (h.zero_iff y hy)
 
-
 theorem isolatedZero_linear_postcomp {E F G : Type*} [PseudoMetricSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (A : F ≃L[ℝ] G) {f : E → F} {x : E} (h : isolatedZero f x) :
@@ -23,11 +25,6 @@ theorem isolatedZero_linear_postcomp {E F G : Type*} [PseudoMetricSpace E]
 
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-private theorem normalize_pos_smul (z : G) {a : ℝ} (ha : 0 < a) :
-    ‖a • z‖⁻¹ • (a • z) = ‖z‖⁻¹ • z := by
-  rw [norm_smul, Real.norm_of_nonneg ha.le, mul_inv_rev, smul_smul,
-    mul_assoc, inv_mul_cancel₀ ha.ne', mul_one]
 
 theorem sphereMap_linear_postcomp (A : F ≃L[ℝ] G)
     {f : E → F} {x : E} {R : ℝ} (h : IsolatingRadius f x R) (r : Ioc (0 : ℝ) R) :
@@ -50,7 +47,7 @@ theorem sphereMap_linear_postcomp (A : F ≃L[ℝ] G)
   have hp : 0 < ‖f (x + (r : ℝ) • (v : E))‖⁻¹ :=
     inv_pos.mpr (norm_pos_iff.mpr (h.nonzero _ hm he))
   rw [sphereMap_apply, ContinuousMap.comp_apply, linearSphereMap_apply, sphereMap_apply, map_smul]
-  exact (normalize_pos_smul _ hp).symm
+  exact (normalize_smul_of_pos _ hp).symm
 
 theorem euclideanLocalDegree_linear_postcomp {d : ℕ}
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))

@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineMesh
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineMesh
+
+@[expose] public section
 
 /-! # The original boundary preserves actual affine mesh -/
 

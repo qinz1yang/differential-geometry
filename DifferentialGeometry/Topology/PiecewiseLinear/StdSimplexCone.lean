@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkEuclidean
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkEuclidean
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone.Defs
+
+public section
 
 open Set Topology
 
@@ -15,11 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 section Std
 
 variable (n : ℕ)
-
-noncomputable def stdVertices : Finset (Fin (n + 2) → ℝ) :=
-  Finset.univ.image fun i : Fin (n + 2) => (Pi.single i (1 : ℝ) : Fin (n + 2) → ℝ)
-
-noncomputable def stdCenter : Fin (n + 2) → ℝ := fun _ => ((n : ℝ) + 2)⁻¹
 
 theorem stdVertex_injective :
     Function.Injective fun i : Fin (n + 2) => (Pi.single i (1 : ℝ) : Fin (n + 2) → ℝ) := by
@@ -66,7 +66,7 @@ theorem convexHull_stdVertices :
     · simp [h, Ne.symm h]
   rw [coe_stdVertices, hfun, Convexity.StdSimplex.convexHull_basis_eq_coordinateSet]
 
-theorem stdCenter_mem_openSimplex : stdCenter n ∈ openSimplex (stdVertices n) := by
+theorem stdCenter_mem_openSimplex : stdCenter n ∈ Analysis.Convex.openSimplex (stdVertices n) := by
   have hn2 : ((n : ℝ) + 2) ≠ 0 := by positivity
   refine ⟨fun _ => ((n : ℝ) + 2)⁻¹, fun _ _ => inv_pos.mpr (by positivity), ?_, ?_⟩
   · rw [Finset.sum_const, card_stdVertices, nsmul_eq_mul, Nat.cast_add, Nat.cast_ofNat,
@@ -89,13 +89,13 @@ theorem coneComplex_std_space :
   constructor
   · rintro (hxp | ⟨z, hz, s, hs, hs', rfl⟩)
     · rw [hxp]
-      exact openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex n)
+      exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex n)
     · rw [simplexBoundary_space _ _ (two_le_card_stdVertices n)] at hz
       obtain ⟨v, -, hzv⟩ := mem_iUnion₂.mp hz
       have hzT : z ∈ convexHull ℝ ((stdVertices n : Finset _) : Set _) :=
         convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset v _)) hzv
       rw [add_smul_sub_eq_combo]
-      exact (convex_convexHull ℝ _) (openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex n))
+      exact (convex_convexHull ℝ _) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex n))
         hzT (by linarith) hs.le (by ring)
   · intro hx
     obtain ⟨v, hv, hxv⟩ := exists_mem_convexHull_insert_erase (stdVertices_affineIndependent n)

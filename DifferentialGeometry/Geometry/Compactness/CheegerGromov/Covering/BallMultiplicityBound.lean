@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -6,8 +10,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering
+
 
 open scoped Manifold
 
@@ -17,8 +21,8 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 
 structure BallMultiplicityBound
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) where
-  dist : PointedRiemannianSeq.Distance (I := I) X
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) where
+  dist : CheegerGromov.Pointed.PointedRiemannianSeq.Distance (I := I) X
   r0 : Real
   r0_pos : 0 < r0
   multiplicity : Real → Nat
@@ -32,7 +36,7 @@ structure BallMultiplicityBound
 
 namespace BallMultiplicityBound
 
-def subseq {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+def subseq {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : BallMultiplicityBound (I := I) X) (f : Nat → Nat) :
     BallMultiplicityBound (I := I) (X.subseq f) where
   dist := fun k x y => h.dist (f k) x y
@@ -45,5 +49,5 @@ def subseq {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 end BallMultiplicityBound
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering

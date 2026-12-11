@@ -1,27 +1,20 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Measure.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBallRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapRegularCrossing
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizerInwardPoint
+module
 
+public import DifferentialGeometry.Geometry.Metric.Ball
+public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 private theorem exists_radius_enlargement_of_compact_strict_bound
@@ -77,16 +70,16 @@ private theorem exists_radius_enlargement_of_compact_strict_bound
     subst u
     exact ⟨y, hyx, hy⟩
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem continuous_curvature_on_closed_time_comp
-    {M X : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [TopologicalSpace X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := M) D)
-    (hS : IsSolutionOn S) {a b : ℝ} (hab : Icc a b ⊆ D.carrier)
+    {M X : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [TopologicalSpace X]
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M))
+    (hS : IsSolutionOn S D) {a b : ℝ} (hab : Icc a b ⊆ D.carrier)
     (f : X → M) (hf : Continuous f) :
     Continuous (fun p : Icc a b × X =>
-      normSq0S (S.base.metric p.1.val) (f p.2) 4 (S.base.rm04 p.1.val (f p.2))) := by
+      normSq0S (S.metric p.1.val) (f p.2) 4 (S.rm04 p.1.val (f p.2))) := by
   have hmap : Continuous (fun p : Icc a b × X => (p.1.val, f p.2)) :=
     (continuous_subtype_val.comp continuous_fst).prodMk (hf.comp continuous_snd)
   have hc := hS.continuousOn_rmNormSq
@@ -96,22 +89,21 @@ private theorem continuous_curvature_on_closed_time_comp
   simpa only [Function.comp_def] using hres
 
 private theorem exists_trace_solution_on_closed_buffer_of_time_gt
-    (H : ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (hat : a < t)
+    (H : EventData.ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (hat : a < t)
     (ht : H.time (H.activeStage t) < t.val) :
     let first := H.activeStage a
     let last := H.activeStage t
     let hle := H.activeStage_mono hat.le
     let U := H.backwardSurvivorDomain first last hle
-    ∃ S : SolutionOn (I := ThreeModel) (M := U)
-        (RealTimeInterval.closed a.val t.val hat.le), IsSolutionOn S ∧
+    ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U), IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat.le) ∧
       (∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last)
         (v : Icc a.val t.val), v.val ∈ H.stageDomain j →
-        S.base.metric v.val = localPullMetric (H.stageMetric j v.val)
+        S.metric v.val = localPullMetric (H.stageMetric j v.val)
           (H.backwardSurvivorMap first last hle j hf hl)
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hf hl)) ∧
       (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
         (_hv : H.time i.succ ∈ Icc a.val t.val),
-        S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
+        S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
           (H.backwardSurvivorTerminalMap first last hle i hf hl)
           (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)) := by
   classical
@@ -122,40 +114,38 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_gt
   let U := H.backwardSurvivorDomain first last hle
   let G := (H.closedPrefixAt t ht).restrictIncoming le_rfl (H.closedPrefixAt t ht).lt le_rfl
   let L := (H.closedPrefixAt t ht).endpointTerminalLimitMetric (H.stageAt t)
-  have hG (v : ℝ) : G.flow.base.metric v = H.stageMetric last v := H.closedPrefixAt_metric t ht v
-  have hinit : G.flow.base.metric (H.time last) = H.initialMetric last := H.closedPrefixAt_initial t ht
+  have hG (v : ℝ) : G.flow.metric v = H.stageMetric last v := H.closedPrefixAt_metric t ht v
+  have hinit : G.flow.metric (H.time last) = H.initialMetric last := H.closedPrefixAt_initial t ht
   have hregular (x : U) : x ∈ H.backwardSurvivorIncomingDomain first last hle G := by
     change x.val ∈ G.terminalRegularRegion
     rw [(H.closedPrefixAt t ht).terminalRegularRegion_eq_univ]
     exact mem_univ _
   let Ψ : U → H.backwardSurvivorIncomingDomain first last hle G := fun x => ⟨x, hregular x⟩
-  have hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ := fun x =>
-    isLocalDiffeomorphAt_subtypeCodRestrict hregular ((Diffeomorph.refl ThreeModel U ∞).isLocalDiffeomorph x)
+  have hΨ : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ψ := fun x =>
+    isLocalDiffeomorphAt_subtypeCodRestrict hregular ((Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel U ∞).isLocalDiffeomorph x)
   let f (j : H.StageInterval first last) : U → (H.stage j.val).Carrier :=
     H.backwardSurvivorMap first last hle j.val j.property.1 j.property.2
-  have hf (j : H.StageInterval first last) : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j) :=
+  have hf (j : H.StageInterval first last) : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j) :=
     H.backwardSurvivorMap_isLocalDiffeomorph first last hle j.val j.property.1 j.property.2
   obtain ⟨gflow, hslabs, hlast, _, hsol⟩ :=
     H.exists_backwardSurvivorIncoming_isSolutionOn first last hle G L hinit
-  let S₀ : SolutionOn (I := ThreeModel)
-      (M := H.backwardSurvivorIncomingDomain first last hle G)
-      (RealTimeInterval.closed (H.time first) t.val
-        ((H.time_strictMono.monotone hle).trans ht.le)) := { base := { metric := gflow } }
+  let S₀ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+      (M := H.backwardSurvivorIncomingDomain first last hle G) := { metric := gflow }
   let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorDomain first last hle).isOpen)
   let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  let S := (S₀.localPullback Ψ hΨ).timeRestrict (RealTimeInterval.closed a.val t.val hat.le)
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
+  let S := (S₀.localPullback Ψ hΨ)
+  have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat.le) := isSolutionOn_timeRestrict (hsol.localPullback Ψ hΨ)
     (Icc_subset_Icc (H.activeStage_time_le a) le_rfl)
     (Ioo_subset_Ioo (H.activeStage_time_le a) le_rfl)
   have hmetric (j : H.StageInterval first last) (v : ℝ) (hv : v ∈ Icc a.val t.val)
       (hjv : v ∈ H.stageDomain j.val) :
-      S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
+      S.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j) := by
     change localPullMetric (gflow v) Ψ hΨ = _
     rcases lt_or_eq_of_le hv.2 with hvt | rfl
     · rw [H.metric_eq_stage_pullback_of_backwardSurvivorIncoming first last hle t.val G L gflow
@@ -170,14 +160,14 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_gt
     · have hj : j = ⟨last, hle, le_rfl⟩ :=
         Subtype.ext ((H.mem_stageDomain_iff t j.val).mp hjv).symm
       subst j
-      rw [hlast _ ⟨ht.le, le_rfl⟩, ObservedHistory.backwardSurvivorIncomingMetric]
+      rw [hlast _ ⟨ht.le, le_rfl⟩, EventData.ObservedHistory.backwardSurvivorIncomingMetric]
       have hend : L.extendedMetric t.val =
           (H.stageMetric last t.val).restrictOpen G.terminalRegularOpen :=
         H.closedPrefixAt_endpointTerminalLimitMetric_extendedMetric t ht le_rfl
       rw [hend, ← localPullMetric_subtype_val]
       let k := H.backwardSurvivorIncomingMap first last hle G
       have hk := H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G
-      have hv := isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen
+      have hv := isLocalDiffeomorph_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) G.terminalRegularOpen
       have hc := isLocalDiffeomorph_comp hv (isLocalDiffeomorph_comp hk hΨ)
       rw [localPullMetric_comp _ k Ψ hk hΨ (isLocalDiffeomorph_comp hk hΨ),
         localPullMetric_comp _ Subtype.val (k ∘ Ψ) hv (isLocalDiffeomorph_comp hk hΨ) hc]
@@ -189,41 +179,40 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_gt
         exact H.backwardSurvivorMap_last first last hle (Ψ y).val
       exact congrArg (fun F : U → (H.stage last).Carrier =>
         (H.stageMetric last t.val).inner (F x)
-          (mfderiv ThreeModel ThreeModel F x v) (mfderiv ThreeModel ThreeModel F x w)) hfend.symm
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F x v) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel F x w)) hfend.symm
   refine ⟨S, hS, ?_, ?_⟩
   · intro j hj hl v hv
     exact hmetric ⟨j, hj, hl⟩ v.val v.property hv
   · intro i hi hl hv
     change localPullMetric (gflow (H.time i.succ)) Ψ hΨ = _
     rw [hslabs i hi hl _ ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩]
-    have hd (x : U) : mfderiv ThreeModel ThreeModel Ψ x = ContinuousLinearMap.id ℝ ThreeSpace := by
-      have h := DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel) Ψ x
-      change mfderiv ThreeModel ThreeModel id x = mfderiv ThreeModel ThreeModel Ψ x at h
-      exact h.symm.trans (mfderiv_id (I := ThreeModel))
+    have hd (x : U) : mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Ψ x = ContinuousLinearMap.id ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace := by
+      have h := DifferentialGeometry.mfderiv_subtypeVal_comp (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (J := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) Ψ x
+      change mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel id x = mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel Ψ x at h
+      exact h.symm.trans (mfderiv_id (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel))
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner, hd]
-    simp only [ObservedHistory.backwardSurvivorSlabMetric,
-      OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
+    simp only [EventData.ObservedHistory.backwardSurvivorSlabMetric,
+      DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     rfl
 
 private theorem exists_trace_solution_on_closed_buffer_of_time_eq
-    (H : ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (hat : a < t)
+    (H : EventData.ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (hat : a < t)
     (ht : H.time (H.activeStage t) = t.val) :
     let first := H.activeStage a
     let last := H.activeStage t
     let hle := H.activeStage_mono hat.le
     let U := H.backwardSurvivorDomain first last hle
-    ∃ S : SolutionOn (I := ThreeModel) (M := U)
-        (RealTimeInterval.closed a.val t.val hat.le), IsSolutionOn S ∧
+    ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U), IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat.le) ∧
       (∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last)
         (v : Icc a.val t.val), v.val ∈ H.stageDomain j →
-        S.base.metric v.val = localPullMetric (H.stageMetric j v.val)
+        S.metric v.val = localPullMetric (H.stageMetric j v.val)
           (H.backwardSurvivorMap first last hle j hf hl)
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hf hl)) ∧
       (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
         (_hv : H.time i.succ ∈ Icc a.val t.val),
-        S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
+        S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
           (H.backwardSurvivorTerminalMap first last hle i hf hl)
           (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)) := by
   classical
@@ -239,11 +228,10 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_eq
     rw [he, ht] at hleft
     exact (not_le_of_gt hat) hleft)
   obtain ⟨g, hg, hstage, _, hsol⟩ := H.exists_backwardSurvivor_isSolutionOn first last hlt
-  let S₀ : SolutionOn (I := ThreeModel) (M := U)
-      (RealTimeInterval.closed (H.time first) (H.time last) (H.time_strictMono hlt).le) :=
-    { base := { metric := g } }
-  let S := S₀.timeRestrict (RealTimeInterval.closed a.val t.val hat.le)
-  have hS : IsSolutionOn S := isSolutionOn_timeRestrict hsol
+  let S₀ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U) :=
+    { metric := g }
+  let S := S₀
+  have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat.le) := isSolutionOn_timeRestrict hsol
     (Icc_subset_Icc (H.activeStage_time_le a) ht.ge)
     (Ioo_subset_Ioo (H.activeStage_time_le a) ht.ge)
   refine ⟨S, hS, ?_, ?_⟩
@@ -252,43 +240,42 @@ private theorem exists_trace_solution_on_closed_buffer_of_time_eq
     by_cases hj : j = last
     · have hvlast : v.val = H.time j := le_antisymm
         (v.property.2.trans (ht.ge.trans (by rw [hj]))) (H.time_le_of_mem_stageDomain hv)
-      rw [hvlast, hstage j hf hl, ObservedHistory.backwardSurvivorInitialMetric, H.stageMetric_initial]
+      rw [hvlast, hstage j hf hl, EventData.ObservedHistory.backwardSurvivorInitialMetric, H.stageMetric_initial]
     · have hjlt : j < last := lt_of_le_of_ne hl hj
       cases j using Fin.lastCases with
       | last => exact False.elim ((not_lt_of_ge (Fin.le_last last)) hjlt)
       | cast i =>
         have hil : i.succ ≤ last := hjlt
         have hv' : v.val ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
-          simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hv
-        rw [hg i hf hil v.val (Ico_subset_Icc_self hv'), ObservedHistory.backwardSurvivorSlabMetric,
+          simpa only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hv
+        rw [hg i hf hil v.val (Ico_subset_Icc_self hv'), EventData.ObservedHistory.backwardSurvivorSlabMetric,
           (H.event i).terminal.extendedMetric_before hv'.2, ← localPullMetric_subtype_val]
         have hm := H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hil
-        have hval := isLocalDiffeomorph_subtype_val (I := ThreeModel) (H.event i).incoming.terminalRegularOpen
+        have hval := isLocalDiffeomorph_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (H.event i).incoming.terminalRegularOpen
         rw [localPullMetric_comp _ _ _ hval hm (isLocalDiffeomorph_comp hval hm)]
-        simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+        simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_castSucc]
         rfl
   · intro i hf hl hv
     change g (H.time i.succ) = _
     rw [hg i hf hl _ ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩,
-      ObservedHistory.backwardSurvivorSlabMetric,
-      OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
+      EventData.ObservedHistory.backwardSurvivorSlabMetric,
+      DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
 
 private theorem exists_trace_solution_on_closed_buffer
-    (H : ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (hat : a < t) :
+    (H : EventData.ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (hat : a < t) :
     let first := H.activeStage a
     let last := H.activeStage t
     let hle := H.activeStage_mono hat.le
     let U := H.backwardSurvivorDomain first last hle
-    ∃ S : SolutionOn (I := ThreeModel) (M := U)
-        (RealTimeInterval.closed a.val t.val hat.le), IsSolutionOn S ∧
+    ∃ S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := U), IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a.val t.val hat.le) ∧
       (∀ (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last)
         (v : Icc a.val t.val), v.val ∈ H.stageDomain j →
-        S.base.metric v.val = localPullMetric (H.stageMetric j v.val)
+        S.metric v.val = localPullMetric (H.stageMetric j v.val)
           (H.backwardSurvivorMap first last hle j hf hl)
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hf hl)) ∧
       (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
         (_hv : H.time i.succ ∈ Icc a.val t.val),
-        S.base.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
+        S.metric (H.time i.succ) = localPullMetric (H.event i).terminal.metric
           (H.backwardSurvivorTerminalMap first last hle i hf hl)
           (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)) := by
   rcases lt_or_eq_of_le (H.activeStage_time_le t) with ht | ht
@@ -296,7 +283,7 @@ private theorem exists_trace_solution_on_closed_buffer
   · exact exists_trace_solution_on_closed_buffer_of_time_eq H a t hat ht
 
 private theorem exists_continuous_trace_curvature_on_closed_buffer
-    (H : ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (hat : a < t) :
+    (H : EventData.ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (hat : a < t) :
     let first := H.activeStage a
     let last := H.activeStage t
     let hle := H.activeStage_mono hat.le
@@ -313,18 +300,18 @@ private theorem exists_continuous_trace_curvature_on_closed_buffer
             (metricRm04At (H.event i).terminal.metric
               (H.backwardSurvivorTerminalMap first last hle i hf hl x))) := by
   obtain ⟨S, hS, hmetric, hterminal⟩ := exists_trace_solution_on_closed_buffer H a t hat
-  refine ⟨fun p => normSq0S (S.base.metric p.1.val) p.2 4 (S.base.rm04 p.1.val p.2), ?_, ?_, ?_⟩
+  refine ⟨fun p => normSq0S (S.metric p.1.val) p.2 4 (S.rm04 p.1.val p.2), ?_, ?_, ?_⟩
   · exact continuous_curvature_on_closed_time_comp S hS (Subset.refl _) id continuous_id
   · intro j hf hl v hv x
-    change normSq0S (S.base.metric v.val) x 4 (metricRm04At (S.base.metric v.val) x) = _
+    change normSq0S (S.metric v.val) x 4 (metricRm04At (S.metric v.val) x) = _
     rw [hmetric j hf hl v hv, normSq0S_metricRm04At_localPullMetric]
   · intro i hf hl hv x
-    change normSq0S (S.base.metric (H.time i.succ)) x 4
-      (metricRm04At (S.base.metric (H.time i.succ)) x) = _
+    change normSq0S (S.metric (H.time i.succ)) x 4
+      (metricRm04At (S.metric (H.time i.succ)) x) = _
     rw [hterminal i hf hl hv, normSq0S_metricRm04At_localPullMetric]
 
 private theorem exists_larger_parabolicallyRmControlledBall_of_closed_trace_buffer
-    (H : ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {r R : ℝ} (hr : 0 < r) (hrR : r < R) (ha : a.val < t.val - r ^ 2) :
     let hat : a ≤ t := le_of_lt (ha.trans_le (sub_le_self t.val (sq_nonneg r)))
     (∀ x ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p r,
@@ -349,7 +336,7 @@ private theorem exists_larger_parabolicallyRmControlledBall_of_closed_trace_buff
   obtain ⟨F, hF, hstage, hterminal⟩ := exists_continuous_trace_curvature_on_closed_buffer H a t hat
   obtain ⟨r', hrr', hr'R, ha', hnew⟩ := exists_radius_enlargement_of_compact_strict_bound
     (riemannianEDistOf (H.stageMetric last t.val) p)
-    (Geometry.Riemannian.continuous_riemannianEDist _ p) U hrR ha F hF (by
+    (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ p) U hrR ha F hF (by
       intro v x hv hx
       obtain ⟨A⟩ := htrace x hx
       let y : U := ⟨x, ⟨A⟩⟩
@@ -405,34 +392,8 @@ private theorem exists_larger_parabolicallyRmControlledBall_of_closed_trace_buff
     rw [hterminalPoint] at hbound
     exact hbound.le
 
-
-private theorem closedBall_subset_closure_ball_of_stage
-    (P : OrientedThreeStage) (g : P.Metric) (p : P.Carrier) {r : ℝ} (hr : 0 < r) :
-    riemannianClosedBallOf g p r ⊆ closure (riemannianBallOf g p r) := by
-  intro x hx
-  by_cases hxr : x ∈ riemannianBallOf g p r
-  · exact subset_closure hxr
-  have he : riemannianEDistOf g p x = ENNReal.ofReal r := le_antisymm hx (le_of_not_gt hxr)
-  have hR : riemannianEDistOf g p x < ENNReal.ofReal (r + 1) := by
-    rw [he]
-    exact ENNReal.ofReal_lt_ofReal_iff (by linarith) |>.mpr (by linarith)
-  obtain ⟨γ, hzero, hend, hγ, hd⟩ :=
-    Geometry.Riemannian.exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
-      g p x hR (Geometry.Metric.isClosed_riemannianClosedBallOf g p (r + 1)).isCompact
-  have hdist : (riemannianEDistOf g p x).toReal = r := by rw [he, ENNReal.toReal_ofReal hr.le]
-  rw [hdist] at hend hγ hd
-  have hc : ContinuousWithinAt γ (Ico 0 r) r :=
-    (hγ.continuousOn r ⟨hr.le, le_rfl⟩).mono Ico_subset_Icc_self
-  rw [← hend]
-  apply hc.mem_closure (by rw [closure_Ico hr.ne]; exact ⟨hr.le, le_rfl⟩)
-  intro s hs
-  change riemannianEDistOf g p (γ s) < ENNReal.ofReal r
-  rw [← hzero, hd 0 ⟨le_rfl, hr.le⟩ s ⟨hs.1, hs.2.le⟩]
-  simpa only [zero_sub, abs_neg, abs_of_nonneg hs.1] using
-    (ENNReal.ofReal_lt_ofReal_iff hr).mpr hs.2
-
 private theorem curvature_le_on_closed_trace_buffer
-    (H : ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {σ : ℝ} (hσ : 0 < σ) (ha : a.val < t.val - σ ^ 2)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q) :
     let hat : a ≤ t := le_of_lt (ha.trans_le (sub_le_self t.val (sq_nonneg σ)))
@@ -491,7 +452,7 @@ private theorem curvature_le_on_closed_trace_buffer
       σ ^ 4 * F (v, x) ≤ 1 := by
     have hcl : x ∈ closure {y : U | y.val ∈ riemannianBallOf (H.stageMetric last t.val) p σ} :=
       U.isOpenEmbedding'.isOpenMap.preimage_closure_subset_closure_preimage
-        (closedBall_subset_closure_ball_of_stage (H.stage last) (H.stageMetric last t.val) p hσ hx)
+        (Geometry.Metric.riemannianClosedBallOf_subset_closure_riemannianBallOf (H.stageMetric last t.val) p hσ hx)
     apply le_on_closure (fun y hy => hopen v hv y hy) _ continuousOn_const hcl
     exact (continuous_const.mul (hF.comp (continuous_const.prodMk continuous_id))).continuousOn
   have hclosed (v : Icc a.val t.val) (hv : t.val - σ ^ 2 ≤ v.val)
@@ -506,7 +467,7 @@ private theorem curvature_le_on_closed_trace_buffer
       · intro hu
         exact ⟨⟨u, (ha.trans hu.1).le, hu.2⟩, hu.1, rfl⟩
     have hcl : v ∈ closure V := by
-      rw [closure_subtype, himage, closure_Ioc (by nlinarith [sq_pos_of_pos hσ])]
+      rw [closure_subtype, himage, closure_Ioc (by linarith only [sq_pos_of_pos hσ])]
       exact ⟨hv, v.property.2⟩
     apply le_on_closure (fun u hu => hspace u hu x hx) _ continuousOn_const hcl
     exact (continuous_const.mul (hF.comp (continuous_id.prodMk continuous_const))).continuousOn
@@ -521,7 +482,7 @@ private theorem curvature_le_on_closed_trace_buffer
   exact h
 
 private theorem exists_larger_controlled_radius_or_actual_curvature_eq
-    (H : ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (a t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {σ R : ℝ} (hσ : 0 < σ) (hσR : σ < R) (ha : a.val < t.val - σ ^ 2)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q) :
     let hat : a ≤ t := le_of_lt (ha.trans_le (sub_le_self t.val (sq_nonneg σ)))
@@ -557,10 +518,8 @@ private theorem exists_larger_controlled_radius_or_actual_curvature_eq
     exact Or.inr ⟨x, hx, A, v, hav, hvt, hv,
       le_antisymm (curvature_le_on_closed_trace_buffer H a t p hσ ha hsmall x hx A v hav hvt hv) hge⟩
 
-
-
 private theorem exists_before_with_no_event_between
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon)
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon)
     {τ : ℝ} (hτ : 0 < τ) (hτt : τ ≤ t.val) :
     ∃ a : Icc (0 : ℝ) H.horizon, a.val < τ ∧
       ∀ i : Fin H.eventCount, a.val < H.time i.succ → τ ≤ H.time i.succ := by
@@ -583,14 +542,14 @@ private theorem exists_before_with_no_event_between
   exact (not_lt_of_ge (hu i (lt_of_not_ge h)).le) hi
 
 private theorem exists_failed_crossing_cap
-    (H : ObservedHistory) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    (H : EventData.ObservedHistory) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (x : (H.stage last).Carrier)
     (hOld : ∀ i : Fin H.eventCount, first ≤ i.castSucc → i.succ ≤ last →
       (H.event i).old = (H.event i).transition.trace.retainedCore)
     (hnot : ¬ Nonempty (BackwardPointTrace H first last hle x)) :
     ∃ (i : Fin H.eventCount) (_ : first ≤ i.castSucc) (hl : i.succ ≤ last)
       (A : BackwardPointTrace H i.succ last hl x)
-      (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+      (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
       (¬ ∃ y, (H.event i).RegularCrossing y (A.point i.succ le_rfl hl)) ∧
       (H.event i).transition.trace.presentation
         ((H.event i).transition.trace.capping.cap b.val z) =
@@ -622,7 +581,7 @@ private theorem exists_failed_crossing_cap
       exact ⟨i, j.castSucc_lt_succ.le.trans hf, hi, A, b, z, hfail, hz⟩
 
 private theorem failed_crossing_on_radius_boundary
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p x : (H.stageAt t).Carrier)
     {σ : ℝ} (hσ : 0 < σ)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q)
     (hx : x ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p σ)
@@ -663,7 +622,7 @@ private theorem failed_crossing_on_radius_boundary
   exact B.crossing i hbi hl
 
 private theorem exists_closed_trace_buffer_or_radius_boundary_cap
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {σ : ℝ} (hσ : 0 < σ) (hτ : 0 < t.val - σ ^ 2)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q)
     (hOld : ∀ i : Fin H.eventCount, t.val - σ ^ 2 ≤ H.time i.succ →
@@ -675,7 +634,7 @@ private theorem exists_closed_trace_buffer_or_radius_boundary_cap
        ∃ x ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p σ,
         ∃ (i : Fin H.eventCount) (hl : i.succ ≤ H.activeStage t)
           (A : BackwardPointTrace H i.succ (H.activeStage t) hl x)
-          (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+          (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           t.val - σ ^ 2 ≤ H.time i.succ ∧ H.time i.succ ≤ t.val ∧
           (¬ ∃ y, (H.event i).RegularCrossing y (A.point i.succ le_rfl hl)) ∧
           (H.event i).transition.trace.presentation
@@ -708,9 +667,8 @@ private theorem exists_closed_trace_buffer_or_radius_boundary_cap
       (hevent i hf hl).1, (hevent i hf hl).2, hfail, hcap, ?_⟩
     exact failed_crossing_on_radius_boundary H t p x hσ hsmall hx i hl A (hevent i hf hl).1 hfail
 
-
-theorem ObservedHistory.csSup_parabolicallyRmControlledBall_eq_or_cap_or_curvature_eq
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.csSup_parabolicallyRmControlledBall_eq_or_cap_or_curvature_eq
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {q₀ R : ℝ} (hq₀ : H.isParabolicallyRmControlledBall t p q₀) (hqR : q₀ ≤ R)
     (hRt : R ^ 2 ≤ t.val)
     (hOld : ∀ i : Fin H.eventCount, t.val - R ^ 2 < H.time i.succ →
@@ -721,7 +679,7 @@ theorem ObservedHistory.csSup_parabolicallyRmControlledBall_eq_or_cap_or_curvatu
        (∃ x ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p σ,
         ∃ (i : Fin H.eventCount) (hl : i.succ ≤ H.activeStage t)
           (A : BackwardPointTrace H i.succ (H.activeStage t) hl x)
-          (b : (H.event i).RetainedBoundaryIndex) (z : ThreeBall),
+          (b : (H.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
           t.val - σ ^ 2 ≤ H.time i.succ ∧ H.time i.succ ≤ t.val ∧
           (¬ ∃ y, (H.event i).RegularCrossing y (A.point i.succ le_rfl hl)) ∧
           (H.event i).transition.trace.presentation
@@ -770,7 +728,7 @@ theorem ObservedHistory.csSup_parabolicallyRmControlledBall_eq_or_cap_or_curvatu
   · exact Or.inr (Or.inl hcap)
 
 private theorem eventually_square_clock_before_later_stages
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (k : Fin (H.eventCount + 1))
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (k : Fin (H.eventCount + 1))
     {σ : ℝ} (hb : t.val - σ ^ 2 ≤ H.time k) :
     ∀ᶠ q : ℝ in 𝓝 σ, ∀ j : Fin (H.eventCount + 1), k < j → t.val - q ^ 2 < H.time j := by
   apply eventually_all.mpr
@@ -782,7 +740,7 @@ private theorem eventually_square_clock_before_later_stages
   · exact Filter.Eventually.of_forall (fun _ h => (hkj h).elim)
 
 private theorem open_ball_survives_to_birth_with_curvature_control
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (k : Fin (H.eventCount + 1)) {σ : ℝ} (hσ : 0 < σ)
     (hbirth : t.val - σ ^ 2 ≤ H.time k) (hkt : H.time k ≤ t.val)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q) :
@@ -904,8 +862,8 @@ private theorem open_ball_survives_to_birth_with_curvature_control
     · intro i hf hl
       exact ((not_le_of_gt i.castSucc_lt_succ) (hl.trans hf)).elim
 
-theorem ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRmControlled
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRmControlled
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (k : Fin (H.eventCount + 1)) {σ : ℝ} (hσ : 0 < σ)
     (hbirth : t.val - σ ^ 2 ≤ H.time k) (hkt : H.time k ≤ t.val)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q) :
@@ -933,7 +891,7 @@ theorem ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRm
     let y : U := ⟨x, ⟨A⟩⟩
     have hcl : y ∈ closure {z : U | z.val ∈ riemannianBallOf (H.stageMetric last t.val) p σ} :=
       U.isOpenEmbedding'.isOpenMap.preimage_closure_subset_closure_preimage
-        (closedBall_subset_closure_ball_of_stage (H.stage last) (H.stageMetric last t.val) p hσ hx)
+        (Geometry.Metric.riemannianClosedBallOf_subset_closure_riemannianBallOf (H.stageMetric last t.val) p hσ hx)
     have hbound (v : Icc b.val t.val) : σ ^ 4 * F (v, y) ≤ 1 := by
       refine le_on_closure (f := fun z : U => σ ^ 4 * F (v, z)) (g := fun _ => (1 : ℝ))
         ?_ ?_ continuousOn_const hcl
@@ -975,7 +933,7 @@ theorem ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRm
       have hv : v = b := le_antisymm hvb hbv
       subst v
       rw [A.endpoint_eq]
-      have hcl := closedBall_subset_closure_ball_of_stage (H.stageAt b)
+      have hcl := Geometry.Metric.riemannianClosedBallOf_subset_closure_riemannianBallOf
         (H.stageMetric (H.activeStage b) b.val) p hσ hx
       refine le_on_closure (f := fun z => σ ^ 4 * normSq0S
         (H.stageMetric (H.activeStage b) b.val) z 4
@@ -987,14 +945,14 @@ theorem ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRm
         rw [B.endpoint_eq] at h
         exact h
       · exact (continuous_const.mul
-          (DifferentialGeometry.Tensor.RSTensor.normSq0S_smooth
+          (DifferentialGeometry.Geometry.Connection.MetricTrace.normSq0S_smooth
             (H.stageMetric (H.activeStage b) b.val)
             (metricRm04 (H.stageMetric (H.activeStage b) b.val))).continuous).continuousOn
     · intro i hf hl
       exact ((not_le_of_gt i.castSucc_lt_succ) (hl.trans hf)).elim
 
 private theorem earlier_survival_and_curvature_of_closed_trace_buffer
-    (H : ObservedHistory) (a b t : Icc (0 : ℝ) H.horizon)
+    (H : EventData.ObservedHistory) (a b t : Icc (0 : ℝ) H.horizon)
     (hab : a ≤ b) (hbt : b ≤ t) (p : (H.stageAt t).Carrier)
     {σ : ℝ} (hσ : 0 < σ) (ha : a.val < t.val - σ ^ 2)
     (hb : t.val - σ ^ 2 ≤ b.val)
@@ -1029,7 +987,7 @@ private theorem earlier_survival_and_curvature_of_closed_trace_buffer
     exact hp ▸ hh
 
 private theorem earlier_distance_le_exp_nine_on_surviving_ball
-    (H : ObservedHistory) (b t : Icc (0 : ℝ) H.horizon) (hbt : b < t)
+    (H : EventData.ObservedHistory) (b t : Icc (0 : ℝ) H.horizon) (hbt : b < t)
     (p : (H.stageAt t).Carrier) {σ : ℝ} (hσ : 0 < σ)
     (htime : t.val - σ ^ 2 ≤ b.val)
     (hsurvive : riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ ⊆
@@ -1046,7 +1004,7 @@ private theorem earlier_distance_le_exp_nine_on_surviving_ball
     let hle := H.activeStage_mono hbt.le
     let W : TopologicalSpace.Opens (H.stageAt t).Carrier :=
       ⟨riemannianBallOf (H.stageMetric last t.val) p σ,
-        isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
+        isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ p) continuous_const⟩
     ∀ x y : W,
         riemannianEDistOf (H.stageMetric first b.val)
           (H.backwardSurvivorMap first last hle first le_rfl hle ⟨x.val, hsurvive x.property⟩)
@@ -1061,84 +1019,95 @@ private theorem earlier_distance_le_exp_nine_on_surviving_ball
   let U := H.backwardSurvivorDomain first last hle
   let W : TopologicalSpace.Opens (H.stageAt t).Carrier :=
     ⟨riemannianBallOf (H.stageMetric last t.val) p σ,
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
+      isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ p) continuous_const⟩
   let inc : W → U := fun x => ⟨x.val, hsurvive x.property⟩
-  have hinc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ inc := fun x =>
+  have hinc : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ inc := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict (fun x : W => hsurvive x.property)
       (isLocalDiffeomorph_subtype_val W x)
   let π := H.backwardSurvivorMap first last hle first le_rfl hle
   have hπ := H.backwardSurvivorMap_isLocalDiffeomorph first last hle first le_rfl hle
   let f := π ∘ inc
-  have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f := isLocalDiffeomorph_comp hπ hinc
+  have hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f := isLocalDiffeomorph_comp hπ hinc
   obtain ⟨S, hS, hmetric, _⟩ := exists_trace_solution_on_closed_buffer H b t hbt
-  have hSb : S.base.metric b.val = localPullMetric (H.stageMetric first b.val) π hπ :=
+  have hSb : S.metric b.val = localPullMetric (H.stageMetric first b.val) π hπ :=
     hmetric first le_rfl hle ⟨b.val, le_rfl, hbt.le⟩ (H.activeStage_mem b)
-  have hSt : S.base.metric t.val = (H.stageMetric last t.val).restrictOpen U := by
+  have hSt : S.metric t.val = (H.stageMetric last t.val).restrictOpen U := by
     have h := hmetric last hle le_rfl ⟨t.val, hbt.le, le_rfl⟩ (H.activeStage_mem t)
     have he : H.backwardSurvivorMap first last hle last hle le_rfl =
         (Subtype.val : U → (H.stage last).Carrier) := funext (H.backwardSurvivorMap_last first last hle)
-    change S.base.metric t.val = localPullMetric (H.stageMetric last t.val)
+    change S.metric t.val = localPullMetric (H.stageMetric last t.val)
       (H.backwardSurvivorMap first last hle last hle le_rfl)
       (H.backwardSurvivorMap_isLocalDiffeomorph first last hle last hle le_rfl) at h
     simp only [he] at h
     exact h.trans (localPullMetric_subtype_val (H.stageMetric last t.val) U)
-  have hσ2 : 0 < σ ^ 2 := sq_pos_of_pos hσ
+  let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
+  let T := S.localPullback inc hinc
+  have hT : IsSolutionOn T _ := hS.localPullback inc hinc
+  have hTb : T.metric b.val = localPullMetric (H.stageMetric first b.val) f hf := by
+    change localPullMetric (S.metric b.val) inc hinc = _
+    rw [hSb, localPullMetric_comp]
+  have hTt : T.metric t.val = (H.stageMetric last t.val).restrictOpen W := by
+    change localPullMetric (S.metric t.val) inc hinc = _
+    rw [hSt, ← localPullMetric_subtype_val (H.stageMetric last t.val) U, localPullMetric_comp]
+    exact localPullMetric_subtype_val (H.stageMetric last t.val) W
   have hσ4 : 0 < σ ^ 4 := pow_pos hσ 4
-  have hsqrt : Real.sqrt (1 / σ ^ 4) = 1 / σ ^ 2 := by
-    have he : 1 / σ ^ 4 = (1 / σ ^ 2) ^ 2 := by ring
-    rw [he, Real.sqrt_sq (by positivity)]
-  have he : 2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) *
-      |b.val - t.val| ≤ 18 := by
-    rw [hsqrt, abs_of_nonpos (sub_nonpos.mpr (show b.val ≤ t.val from hbt.le))]
-    norm_num [ThreeSpace] at ⊢
+  have hRm : ∀ r ∈ Icc b.val t.val, ∀ y : W,
+      normSq0S (T.metric r) y 4 (T.rm04 r y) ≤ 1 / σ ^ 4 := by
+    intro r hr y
+    have hq : y.val ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ := y.property
+    let rH : Icc (0 : ℝ) H.horizon := ⟨r, b.property.1.trans hr.1, hr.2.trans t.property.2⟩
+    have hbr : b ≤ rH := hr.1
+    have hrt : rH ≤ t := hr.2
+    let A : BackwardPointTrace H first last hle y.val := Classical.choice (hsurvive hq)
+    have h := hcontrol y.val hq A rH hbr hrt
+    change normSq0S (localPullMetric (S.metric r) inc hinc) y 4
+      (metricRm04At (localPullMetric (S.metric r) inc hinc) y) ≤ 1 / σ ^ 4
+    rw [normSq0S_metricRm04At_localPullMetric]
+    apply (le_div_iff₀ hσ4).mpr
+    change normSq0S (S.metric r) (inc y) 4 (metricRm04At (S.metric r) (inc y)) * σ ^ 4 ≤ 1
+    rw [hmetric (H.activeStage rH) (H.activeStage_mono hbr) (H.activeStage_mono hrt)
+      ⟨r, hr⟩ (H.activeStage_mem rH), normSq0S_metricRm04At_localPullMetric,
+      H.backwardSurvivorMap_eq_point first last hle (H.activeStage rH)
+        (H.activeStage_mono hbr) (H.activeStage_mono hrt) (inc y) A]
+    simpa only [mul_comm] using h
+  have hexp : Real.exp (((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2) *
+      Real.sqrt (1 / σ ^ 4) * |b.val - t.val|) ≤ Real.exp 9 := by
+    apply Real.exp_le_exp.mpr
+    have hfin : ((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2) = 9 := by
+      rw [show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by
+        simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))]
+      norm_num
+    rw [hfin]
+    have hsqrt : Real.sqrt (1 / σ ^ 4) = 1 / σ ^ 2 := by
+      have he : 1 / σ ^ 4 = (1 / σ ^ 2) ^ 2 := by ring
+      rw [he, Real.sqrt_sq (by positivity)]
+    have habs : |b.val - t.val| = t.val - b.val := by
+      have hle : (b : ℝ) ≤ (t : ℝ) := hbt.le
+      rw [abs_of_nonpos (sub_nonpos.mpr hle)]
+      ring
+    rw [hsqrt, habs]
     have hd : t.val - b.val ≤ σ ^ 2 := by linarith
-    calc
-      _ = 18 * ((t.val - b.val) / σ ^ 2) := by ring
-      _ ≤ 18 * 1 := mul_le_mul_of_nonneg_left ((div_le_one hσ2).mpr hd) (by norm_num)
-      _ = 18 := by norm_num
-  have hquad (x : W) (v : TangentSpace ThreeModel x) :
-      (H.stageMetric first b.val).inner (f x)
-        (mfderiv ThreeModel ThreeModel f x v) (mfderiv ThreeModel ThreeModel f x v) ≤
-      Real.exp 18 * ((H.stageMetric last t.val).restrictOpen W).inner x v v := by
-    have hRm (r : ℝ) (hr : r ∈ Icc b.val t.val) :
-        normSq0S (S.base.metric r) (inc x) 4 (S.base.rm04 r (inc x)) ≤ 1 / σ ^ 4 := by
-      let rH : Icc (0 : ℝ) H.horizon := ⟨r, b.property.1.trans hr.1, hr.2.trans t.property.2⟩
-      have hbr : b ≤ rH := hr.1
-      have hrt : rH ≤ t := hr.2
-      let A : BackwardPointTrace H first last hle x.val := Classical.choice (inc x).property
-      have h := hcontrol x.val x.property A rH hbr hrt
-      apply (le_div_iff₀ hσ4).mpr
-      change normSq0S (S.base.metric r) (inc x) 4 (metricRm04At (S.base.metric r) (inc x)) * σ ^ 4 ≤ 1
-      rw [hmetric (H.activeStage rH) (H.activeStage_mono hbr) (H.activeStage_mono hrt)
-        ⟨r, hr⟩ (H.activeStage_mem rH), normSq0S_metricRm04At_localPullMetric,
-        H.backwardSurvivorMap_eq_point first last hle (H.activeStage rH)
-          (H.activeStage_mono hbr) (H.activeStage_mono hrt) (inc x) A]
-      simpa only [mul_comm] using h
-    have hD : mfderiv ThreeModel ThreeModel inc x = ContinuousLinearMap.id ℝ ThreeSpace := by
-      have h := DifferentialGeometry.mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel) inc x
-      exact h.symm.trans (DifferentialGeometry.mfderiv_subtype_val W x)
-    have hbound := (metric_inner_exp_bounds_of_curvature_bound S hS (Subset.refl _)
-      (Subset.refl _) (inc x) hRm ⟨le_rfl, hbt.le⟩ ⟨hbt.le, le_rfl⟩ v).2
-    have hexp := Real.exp_le_exp.mpr he
-    have hnonneg := metric_inner_self_nonneg (S.base.metric t.val) (inc x) v
-    have hbound' := hbound.trans (mul_le_mul_of_nonneg_right hexp hnonneg)
-    rw [hSb, hSt] at hbound'
-    erw [localPullMetric_inner, SmoothRiemannianMetric.restrictOpen_inner] at hbound'
-    change _ ≤ Real.exp 18 * (H.stageMetric last t.val).inner x.val v v
-    have hd := mfderiv_comp x (hπ.mdifferentiable (by decide) (inc x)) (hinc.mdifferentiable (by decide) x)
-    rw [show f = π ∘ inc from rfl, hd, hD]
-    exact hbound'
+    have hσ2 : 0 < σ ^ 2 := sq_pos_of_pos hσ
+    calc 9 * (1 / σ ^ 2) * (t.val - b.val) = 9 * ((t.val - b.val) / σ ^ 2) := by ring
+      _ ≤ 9 * 1 := mul_le_mul_of_nonneg_left ((div_le_one hσ2).mpr hd) (by norm_num)
+      _ = 9 := by norm_num
   intro x y
-  have h := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph ((H.stageMetric last t.val).restrictOpen W)
-    (H.stageMetric first b.val) f hf (Real.exp_pos 18) hquad x y
-  have he : Real.sqrt (Real.exp 18) = Real.exp 9 := by rw [← Real.exp_half]; norm_num
-  rw [he] at h
-  change riemannianEDistOf (H.stageMetric first b.val) (f x) (f y) ≤
-    ENNReal.ofReal (Real.exp 9) * riemannianEDistOf ((H.stageMetric last t.val).restrictOpen W) x y
-  exact h
+  have hd := (riemannianEDistOf_exp_bounds_of_curvature_bound (a := b.val) (b := t.val)
+    (C := 1 / σ ^ 4) (s := b.val) (t := t.val) T hT (Subset.refl _) (Subset.refl _)
+    hRm ⟨le_rfl, hbt.le⟩ ⟨hbt.le, le_rfl⟩ x y).2
+  rw [hTb, hTt] at hd
+  have hambient : riemannianEDistOf (H.stageMetric first b.val) (f x) (f y) ≤
+      riemannianEDistOf (localPullMetric (H.stageMetric first b.val) f hf) x y := by
+    have h := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph
+      (localPullMetric (H.stageMetric first b.val) f hf) (H.stageMetric first b.val) f hf
+      (c := 1) zero_lt_one (fun z v => by rw [localPullMetric_inner, one_mul]) x y
+    simpa only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] using h
+  exact hambient.trans (hd.trans (mul_le_mul_of_nonneg_right
+    (ENNReal.ofReal_le_ofReal hexp) (by simp)))
 
 private theorem inward_segment_earlier_distance_le_exp_nine
-    (H : ObservedHistory) (b t : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t)
+    (H : EventData.ObservedHistory) (b t : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t)
     (p : (H.stageAt t).Carrier) {σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r)
     (htime : t.val - σ ^ 2 ≤ b.val)
     (hsurvive : riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ ⊆
@@ -1181,7 +1150,7 @@ private theorem inward_segment_earlier_distance_le_exp_nine
     (ENNReal.toReal_ofReal hσ.le)
   let W : TopologicalSpace.Opens (H.stageAt t).Carrier :=
     ⟨riemannianBallOf g p σ,
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
+      isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ p) continuous_const⟩
   let π := H.backwardSurvivorMap first last hle first le_rfl hle
   have hπ := H.backwardSurvivorMap_isLocalDiffeomorph first last hle first le_rfl hle
   have hinside (s : ℝ) (hs : s ∈ Icc 0 ℓ) (hsσ : s < σ) : γ s ∈ W := by
@@ -1213,7 +1182,7 @@ private theorem inward_segment_earlier_distance_le_exp_nine
       change riemannianEDistOf g y.val z.val ≤ _
       refine (riemannianEDistOf_le_restrictOpen g W y z).trans ?_
       have he : (1 : ℝ≥0∞) ≤ ENNReal.ofReal (Real.exp 9) := by
-        rw [← ENNReal.ofReal_one]
+        rw [← _root_.ENNReal.ofReal_one]
         exact ENNReal.ofReal_le_ofReal (Real.one_le_exp (by norm_num))
       simpa only [mul_one, one_mul, mul_comm] using mul_le_mul_right he (riemannianEDistOf (g.restrictOpen W) y z)
   have hbound (s : ℝ) (hs : s ∈ Ico d ℓ) :
@@ -1243,7 +1212,7 @@ private theorem inward_segment_earlier_distance_le_exp_nine
       ENNReal.ofReal (Real.exp 9 * r) := by
     rcases lt_or_eq_of_le hd.2 with hdl | rfl
     · apply le_on_closure hbound
-        ((Geometry.Riemannian.continuous_riemannianEDist _ (π (δ d))).comp (hπ.contMDiff.continuous.comp hδ)).continuousOn
+        ((DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ (π (δ d))).comp (hπ.contMDiff.continuous.comp hδ)).continuousOn
         continuousOn_const
       rw [closure_Ico hdl.ne]
       exact ⟨hd.2, le_rfl⟩
@@ -1259,7 +1228,7 @@ private theorem inward_segment_earlier_distance_le_exp_nine
   rwa [← hd', hpoint] at hfinal
 
 private theorem inward_segment_birth_distance_le_exp_nine
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (k : Fin (H.eventCount + 1)) {σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r)
     (hbirth : t.val - σ ^ 2 ≤ H.time k) (hkt : H.time k ≤ t.val)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q)
@@ -1288,7 +1257,7 @@ private theorem inward_segment_birth_distance_le_exp_nine
     hsurvive (fun y hy A v hbv hvt => (hcontrol y hy A).1 v hbv hvt) x hx
 
 private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ball
-    (H : ObservedHistory) (b t : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t)
+    (H : EventData.ObservedHistory) (b t : Icc (0 : ℝ) H.horizon) (hbt : b ≤ t)
     (p : (H.stageAt t).Carrier) {σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r)
     (htime : t.val - σ ^ 2 ≤ b.val)
     (hsurvive : riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ ⊆
@@ -1315,9 +1284,9 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
       riemannianBallOf gb (π ⟨z, hz⟩) ρ ⊆
         π '' {y : U | y.val ∈ riemannianBallOf gT z (r / 2)} ∧
       ENNReal.ofReal (Real.exp (-27)) *
-          riemannianVolumeMeasure ThreeModel (H.stage first).Carrier gb
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier gb
             (riemannianBallOf gb (π ⟨z, hz⟩) ρ) ≤
-        riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier gT
           (riemannianBallOf gT z (r / 2)) := by
   classical
   dsimp only
@@ -1325,33 +1294,37 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
   let last := H.activeStage t
   have hle : first ≤ last := H.activeStage_mono hbt
   let U := H.backwardSurvivorDomain first last hle
-  let π := H.backwardSurvivorMap first last hle first le_rfl hle
+  let π : U → (H.stage first).Carrier :=
+    H.backwardSurvivorMap first last hle first le_rfl hle
   have hπ := H.backwardSurvivorMap_isLocalDiffeomorph first last hle first le_rfl hle
   let gb := H.stageMetric first b.val
   let gT := H.stageMetric last t.val
   let ρ := Real.exp (-9) * r / 8
-  have hρ : 0 < ρ := by dsimp [ρ]; positivity
+  have hρ : 0 < ρ :=
+    div_pos (mul_pos (Real.exp_pos (-9)) hr) (by norm_num)
   have hρr : ρ < r / 2 := by
     have he : Real.exp (-9) ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
     have hh := mul_le_mul_of_nonneg_right he hr.le
     dsimp only [ρ]
-    linarith
+    linarith only [hh, hr]
   have hecancel : Real.exp 9 * Real.exp (-9) = 1 := by rw [← Real.exp_add]; norm_num
-  have hexpρ : Real.exp 9 * ρ = r / 8 := by dsimp [ρ]; nlinarith [hecancel]
+  have hexpρ : Real.exp 9 * ρ = r / 8 := by
+    dsimp only [ρ]
+    rw [← mul_div_assoc, ← mul_assoc, hecancel, one_mul]
   let W : TopologicalSpace.Opens (H.stageAt t).Carrier :=
     ⟨riemannianBallOf gT p σ,
-      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ p) continuous_const⟩
+      isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ p) continuous_const⟩
   have hzW : z ∈ W := hprotect (by
     change riemannianEDistOf gT z z ≤ ENNReal.ofReal (r / 2)
     rw [riemannianEDistOf_self]
     exact bot_le)
   let zW : W := ⟨z, hzW⟩
   let inc : W → U := fun x => ⟨x.val, hsurvive x.property⟩
-  have hinc : IsLocalDiffeomorph ThreeModel ThreeModel ∞ inc := fun x =>
+  have hinc : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ inc := fun x =>
     isLocalDiffeomorphAt_subtypeCodRestrict (fun x : W => hsurvive x.property)
       (isLocalDiffeomorph_subtype_val W x)
-  let f := π ∘ inc
-  have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f := isLocalDiffeomorph_comp hπ hinc
+  let f : W → (H.stage first).Carrier := π ∘ inc
+  have hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f := isLocalDiffeomorph_comp hπ hinc
   have hfinj : Function.Injective f :=
     (H.backwardSurvivorMap_injective first last hle first le_rfl hle).comp
       (fun x y h => Subtype.ext (congrArg (fun q : U => q.val) h))
@@ -1359,72 +1332,84 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
   change riemannianBallOf gb (f zW) ρ ⊆
       π '' {y : U | y.val ∈ riemannianBallOf gT z (r / 2)} ∧
     ENNReal.ofReal (Real.exp (-27)) *
-      riemannianVolumeMeasure ThreeModel (H.stage first).Carrier gb (riemannianBallOf gb (f zW) ρ) ≤
-    riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z (r / 2))
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier gb (riemannianBallOf gb (f zW) ρ) ≤
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z (r / 2))
   rcases lt_or_eq_of_le hbt with hlt | heq
   · let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel U.isOpen)
     let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel W.isOpen)
     let : MeasurableSpace W := borel W
     let : BorelSpace W := ⟨rfl⟩
-    obtain ⟨S₀, hS₀, hmetric, _⟩ := exists_trace_solution_on_closed_buffer H b t hlt
-    let S := S₀.localPullback inc hinc
-    have hS : IsSolutionOn S := hS₀.localPullback inc hinc
-    have hS₀b : S₀.base.metric b.val = localPullMetric gb π hπ :=
+    obtain ⟨S₀, hS₀, hmetric, hjump⟩ := exists_trace_solution_on_closed_buffer H b t hlt
+    let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W) := S₀.localPullback inc hinc
+    have hS : IsSolutionOn (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W) S (Analysis.TimeInterval.RealTimeInterval.closed b.val t.val hlt.le) := hS₀.localPullback inc hinc
+    have hS₀b : S₀.metric b.val = localPullMetric gb π hπ :=
       hmetric first le_rfl hle ⟨b.val, le_rfl, hbt⟩ (H.activeStage_mem b)
-    have hS₀t : S₀.base.metric t.val = gT.restrictOpen U := by
-      have h := hmetric last hle le_rfl ⟨t.val, hbt, le_rfl⟩ (H.activeStage_mem t)
-      have he : H.backwardSurvivorMap first last hle last hle le_rfl =
-          (Subtype.val : U → (H.stage last).Carrier) := funext (H.backwardSurvivorMap_last first last hle)
-      change S₀.base.metric t.val = localPullMetric gT
-        (H.backwardSurvivorMap first last hle last hle le_rfl)
-        (H.backwardSurvivorMap_isLocalDiffeomorph first last hle last hle le_rfl) at h
-      simp only [he] at h
-      exact h.trans (localPullMetric_subtype_val gT U)
-    have hSb : S.base.metric b.val = localPullMetric gb f hf := by
-      change localPullMetric (S₀.base.metric b.val) inc hinc = _
-      rw [hS₀b]
-      exact localPullMetric_comp gb π inc hπ hinc hf
-    have hSt : S.base.metric t.val = gT.restrictOpen W := by
-      change localPullMetric (S₀.base.metric t.val) inc hinc = _
-      rw [hS₀t, ← localPullMetric_subtype_val]
-      rw [localPullMetric_comp _ Subtype.val inc (isLocalDiffeomorph_subtype_val U) hinc
-        (isLocalDiffeomorph_subtype_val W)]
-      exact localPullMetric_subtype_val gT W
+    have hS₀t : S₀.metric t.val = gT.restrictOpen U := by
+      as_aux_lemma =>
+        have h := hmetric last hle le_rfl ⟨t.val, hbt, le_rfl⟩ (H.activeStage_mem t)
+        have he : H.backwardSurvivorMap first last hle last hle le_rfl =
+            (Subtype.val : U → (H.stage last).Carrier) := funext (H.backwardSurvivorMap_last first last hle)
+        change S₀.metric t.val = localPullMetric gT
+          (H.backwardSurvivorMap first last hle last hle le_rfl)
+          (H.backwardSurvivorMap_isLocalDiffeomorph first last hle last hle le_rfl) at h
+        simp only [he] at h
+        exact h.trans (localPullMetric_subtype_val gT U)
+    have hSb : S.metric b.val = localPullMetric gb f hf := by
+      as_aux_lemma =>
+        change localPullMetric (S₀.metric b.val) inc hinc = _
+        rw [hS₀b]
+        exact localPullMetric_comp gb π inc hπ hinc hf
+    have hSt : S.metric t.val = gT.restrictOpen W := by
+      as_aux_lemma =>
+        change localPullMetric (S₀.metric t.val) inc hinc = _
+        rw [hS₀t, ← localPullMetric_subtype_val]
+        rw [localPullMetric_comp _ Subtype.val inc (isLocalDiffeomorph_subtype_val U) hinc
+          (isLocalDiffeomorph_subtype_val W)]
+        exact localPullMetric_subtype_val gT W
     have hσ2 : 0 < σ ^ 2 := sq_pos_of_pos hσ
     have hσ4 : 0 < σ ^ 4 := pow_pos hσ 4
     have hsqrt : Real.sqrt (1 / σ ^ 4) = 1 / σ ^ 2 := by
       have he : 1 / σ ^ 4 = (1 / σ ^ 2) ^ 2 := by ring
       rw [he, Real.sqrt_sq (by positivity)]
     have hRm (s : ℝ) (hs : s ∈ Icc b.val t.val) (x : W) :
-        normSq0S (S.base.metric s) x 4 (S.base.rm04 s x) ≤ 1 / σ ^ 4 := by
-      let sH : Icc (0 : ℝ) H.horizon := ⟨s, b.property.1.trans hs.1, hs.2.trans t.property.2⟩
-      have hbs : b ≤ sH := hs.1
-      have hst : sH ≤ t := hs.2
-      let A : BackwardPointTrace H first last hle x.val := Classical.choice (inc x).property
-      have h := hcontrol x.val x.property A sH hbs hst
-      apply (le_div_iff₀ hσ4).mpr
-      change normSq0S (localPullMetric (S₀.base.metric s) inc hinc) x 4
-        (metricRm04At (localPullMetric (S₀.base.metric s) inc hinc) x) * σ ^ 4 ≤ 1
-      rw [normSq0S_metricRm04At_localPullMetric,
-        hmetric (H.activeStage sH) (H.activeStage_mono hbs) (H.activeStage_mono hst)
-          ⟨s, hs⟩ (H.activeStage_mem sH), normSq0S_metricRm04At_localPullMetric,
-        H.backwardSurvivorMap_eq_point first last hle (H.activeStage sH)
-          (H.activeStage_mono hbs) (H.activeStage_mono hst) (inc x) A]
-      simpa only [mul_comm] using h
-    let L := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) * |b.val - t.val|
+        normSq0S (S.metric s) x 4 (S.rm04 s x) ≤ 1 / σ ^ 4 := by
+      as_aux_lemma =>
+        let sH : Icc (0 : ℝ) H.horizon := ⟨s, b.property.1.trans hs.1, hs.2.trans t.property.2⟩
+        have hbs : b ≤ sH := hs.1
+        have hst : sH ≤ t := hs.2
+        let A : BackwardPointTrace H first last hle x.val := Classical.choice (inc x).property
+        have h := hcontrol x.val x.property A sH hbs hst
+        apply (le_div_iff₀ hσ4).mpr
+        change normSq0S (localPullMetric (S₀.metric s) inc hinc) x 4
+          (metricRm04At (localPullMetric (S₀.metric s) inc hinc) x) * σ ^ 4 ≤ 1
+        rw [normSq0S_metricRm04At_localPullMetric,
+          hmetric (H.activeStage sH) (H.activeStage_mono hbs) (H.activeStage_mono hst)
+            ⟨s, hs⟩ (H.activeStage_mem sH), normSq0S_metricRm04At_localPullMetric,
+          H.backwardSurvivorMap_eq_point first last hle (H.activeStage sH)
+            (H.activeStage_mono hbs) (H.activeStage_mono hst) (inc x) A]
+        simpa only [mul_comm] using h
+    have hincval (x : W) : (inc x).val = x.val := rfl
+    have hprotectW : riemannianClosedBallOf gT z (r / 2) ⊆ W := hprotect
+    clear_value S
+    clear hS₀b hS₀t hmetric hS₀ hjump S₀ hcontrol hπ hinc
+    clear_value gb π inc gT W U
+    clear hprotect hsurvive p hle
+    have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by
+      simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))
+    let L := (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) * |b.val - t.val|
     have hL : L ≤ 9 := by
       dsimp only [L]
       rw [hsqrt, abs_of_nonpos (sub_nonpos.mpr (show b.val ≤ t.val from hbt))]
-      norm_num [ThreeSpace]
-      have hd : t.val - b.val ≤ σ ^ 2 := by linarith
+      norm_num [hdim]
+      have hd : t.val - b.val ≤ σ ^ 2 := by linarith only [htime]
       calc
         _ = 9 * ((t.val - b.val) / σ ^ 2) := by ring
         _ ≤ 9 * 1 := mul_le_mul_of_nonneg_left ((div_le_one hσ2).mpr hd) (by norm_num)
         _ = 9 := by norm_num
     have hdist (x : W) : riemannianEDistOf (gT.restrictOpen W) zW x ≤
-        ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.base.metric b.val) zW x := by
+        ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.metric b.val) zW x := by
       have h := (riemannianEDistOf_exp_bounds_of_curvature_bound S hS (Subset.refl _)
         (Subset.refl _) hRm ⟨hbt, le_rfl⟩ ⟨le_rfl, hbt⟩ zW x).2
       rw [hSt, abs_sub_comm t.val b.val] at h
@@ -1436,10 +1421,14 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
         ← ENNReal.ofReal_mul (Real.exp_pos _).le]
       apply ENNReal.ofReal_le_ofReal
       change Real.exp L * (2 * ρ) ≤ r / 2
-      have hh := mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hL) (by positivity : 0 ≤ 2 * ρ)
-      nlinarith [hexpρ]
+      calc
+        Real.exp L * (2 * ρ) ≤ Real.exp 9 * (2 * ρ) :=
+          mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hL)
+            (mul_nonneg (by norm_num) hρ.le)
+        _ = r / 4 := by rw [mul_left_comm, hexpρ]; ring
+        _ ≤ r / 2 := by linarith only [hr]
     have hcompact : IsCompact {y : (H.stageAt t).Carrier | riemannianEDistOf gT z y ≤ (R : ℝ≥0∞)} :=
-      (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT z) continuous_const).isCompact
+      (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist gT z) continuous_const).isCompact
     have hR : (R : ℝ≥0∞) = ENNReal.ofReal (r / 2) := by
       rw [← ENNReal.ofReal_coe_nnreal]
       rfl
@@ -1449,57 +1438,67 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
     have hRball : {y : (H.stageAt t).Carrier | riemannianEDistOf gT z y ≤ (R : ℝ≥0∞)} ⊆ W := by
       intro y hy
       rw [hR] at hy
-      exact hprotect hy
+      exact hprotectW hy
     have hcpt := isCompact_intrinsic_closedBall_of_terminal_ball gT W S hS (Subset.refl _)
       (Subset.refl _) hRm ⟨le_rfl, hbt⟩ hSt zW hcompact hRball hfit
     have hcpt' : IsCompact (riemannianClosedBallOf (localPullMetric gb f hf) zW (2 * ρ)) := by
       simpa only [hSb, hRb, riemannianClosedBallOf] using hcpt
-    let K := riemannianBallOf (S.base.metric b.val) zW ρ
-    have hKopen : IsOpen K := isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ zW) continuous_const
+    let K := riemannianBallOf (S.metric b.val) zW ρ
+    have hKopen : IsOpen K := isOpen_lt (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist _ zW) continuous_const
     have hKimage : f '' K = riemannianBallOf gb (f zW) ρ := by
-      dsimp only [K]
-      rw [hSb]
-      exact Geometry.Metric.image_riemannianBallOf_localPullMetric gb f hf hfinj zW hρ (by linarith) hcpt'
+      as_aux_lemma =>
+        dsimp only [K]
+        rw [hSb]
+        exact Geometry.Metric.image_riemannianBallOf_localPullMetric gb f hf hfinj zW hρ
+          (by linarith only [hρ]) hcpt'
     have hKsub (y : W) (hy : y ∈ K) : y.val ∈ riemannianBallOf gT z (r / 2) := by
       have hbound := (riemannianEDistOf_le_restrictOpen gT W zW y).trans (hdist y)
-      have hm : ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.base.metric b.val) zW y ≤
+      have hm : ENNReal.ofReal (Real.exp 9) * riemannianEDistOf (S.metric b.val) zW y ≤
           ENNReal.ofReal (Real.exp 9) * ENNReal.ofReal ρ := mul_le_mul_right hy.le _
       have hh := hbound.trans hm
       rw [← ENNReal.ofReal_mul (Real.exp_pos 9).le, hexpρ] at hh
-      exact hh.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < r / 2)).mpr (by linarith))
+      exact hh.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < r / 2)).mpr
+        (by linarith only [hr]))
     constructor
     · intro y hy
       obtain ⟨x, hx, rfl⟩ := hKimage.symm ▸ hy
-      exact ⟨inc x, hKsub x hx, rfl⟩
-    · have hborn : riemannianVolumeMeasure ThreeModel W (S.base.metric b.val) K =
-          riemannianVolumeMeasure ThreeModel (H.stage first).Carrier gb (riemannianBallOf gb (f zW) ρ) := by
-        rw [← hKimage]
-        apply Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-          (S.base.metric b.val) gb f hf hfinj _ hKopen.measurableSet
-        intro x v w
-        rw [hSb, localPullMetric_inner]
+      refine ⟨inc x, ?_, rfl⟩
+      change (inc x).val ∈ riemannianBallOf gT z (r / 2)
+      rw [hincval]
+      exact hKsub x hx
+    · have hborn : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (S.metric b.val) K =
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier gb (riemannianBallOf gb (f zW) ρ) := by
+        as_aux_lemma =>
+          rw [← hKimage]
+          apply Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
+            (S.metric b.val) gb f hf hfinj _ hKopen.measurableSet
+          intro x v w
+          simp only [hSb, localPullMetric_inner]
       have hvol := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
-        (S.base.metric t.val) (S.base.metric b.val) (Real.exp_pos 18) hKopen.measurableSet
+        (S.metric t.val) (S.metric b.val) (Real.exp_pos 18) hKopen.measurableSet
         (fun x _ v => by
           have h := (metric_inner_exp_bounds_of_curvature_bound S hS (Subset.refl _)
             (Subset.refl _) x (fun s hs => hRm s hs x) ⟨le_rfl, hbt⟩ ⟨hbt, le_rfl⟩ v).2
           refine h.trans (mul_le_mul_of_nonneg_right ?_ (metric_inner_self_nonneg _ x v))
           apply Real.exp_le_exp.mpr
-          change 2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) * |b.val - t.val| ≤ 18
+          change 2 * (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) * |b.val - t.val| ≤ 18
           change L ≤ 9 at hL
           dsimp only [L] at hL
-          linarith)
-      have hfactor : Real.sqrt (Real.exp 18 ^ Module.finrank ℝ ThreeSpace) = Real.exp 27 := by
-        rw [← Real.exp_nat_mul, ← Real.exp_half]
-        norm_num [ThreeSpace]
+          linarith only [hL])
+      have hfactor : Real.sqrt (Real.exp 18 ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = Real.exp 27 := by
+        rw [hdim, ← Real.exp_nat_mul, ← Real.exp_half]
+        norm_num
       rw [hfactor, hborn, hSt] at hvol
-      have hterminal : riemannianVolumeMeasure ThreeModel W (gT.restrictOpen W) K ≤
-          riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z (r / 2)) := by
-        rw [Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
-          (gT.restrictOpen W) gT Subtype.val (isLocalDiffeomorph_subtype_val W) Subtype.val_injective
-          (fun x v w => by rw [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply,
-            mfderiv_subtype_val_apply]) hKopen.measurableSet]
-        exact MeasureTheory.measure_mono (by rintro _ ⟨x, hx, rfl⟩; exact hKsub x hx)
+      have hterminal : riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel W (gT.restrictOpen W) K ≤
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z (r / 2)) := by
+        as_aux_lemma =>
+          have heq := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
+            (gT.restrictOpen W) gT Subtype.val (isLocalDiffeomorph_subtype_val W) Subtype.val_injective
+            (fun x v w => by
+              simp only [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply])
+            hKopen.measurableSet
+          exact heq.le.trans (MeasureTheory.measure_mono
+            (by rintro _ ⟨x, hx, rfl⟩; exact hKsub x hx))
       have hh := hvol.trans (mul_le_mul_right hterminal (ENNReal.ofReal (Real.exp 27)))
       have hm := mul_le_mul_right hh (ENNReal.ofReal (Real.exp (-27)))
       have he : ENNReal.ofReal (Real.exp (-27)) * ENNReal.ofReal (Real.exp 27) = 1 := by
@@ -1521,18 +1520,18 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
       have hxW : x ∈ W := hprotect hxclosed
       exact ⟨⟨x, hsurvive hxW⟩, hsub hx, hp _⟩
     · have he : ENNReal.ofReal (Real.exp (-27)) ≤ 1 := by
-        rw [← ENNReal.ofReal_one]
+        rw [← _root_.ENNReal.ofReal_one]
         exact ENNReal.ofReal_le_ofReal (Real.exp_le_one_iff.mpr (by norm_num))
       have hm := mul_le_mul_left he
-        (riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z ρ))
+        (riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z ρ))
       have hm' : ENNReal.ofReal (Real.exp (-27)) *
-          riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z ρ) ≤
-          riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z ρ) := by
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z ρ) ≤
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier gT (riemannianBallOf gT z ρ) := by
         simpa only [one_mul] using hm
       exact hm'.trans (MeasureTheory.measure_mono hsub)
 
-theorem ObservedHistory.exists_inward_point_with_earlier_volume_comparison
-    (H : ObservedHistory) (a b t : Icc (0 : ℝ) H.horizon)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_inward_point_with_earlier_volume_comparison
+    (H : EventData.ObservedHistory) (a b t : Icc (0 : ℝ) H.horizon)
     (hab : a ≤ b) (hbt : b ≤ t) (p : (H.stageAt t).Carrier)
     {σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r) (hrσ : r ≤ σ)
     (ha : a.val < t.val - σ ^ 2) (hb : t.val - σ ^ 2 ≤ b.val)
@@ -1558,18 +1557,22 @@ theorem ObservedHistory.exists_inward_point_with_earlier_volume_comparison
       riemannianBallOf gb (π ⟨z, hz⟩) (Real.exp (-9) * r / 8) ⊆
         π '' {y : U | y.val ∈ riemannianBallOf gT z (r / 2)} ∧
       ENNReal.ofReal (Real.exp (-27)) *
-          riemannianVolumeMeasure ThreeModel (H.stage first).Carrier gb
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier gb
             (riemannianBallOf gb (π ⟨z, hz⟩) (Real.exp (-9) * r / 8)) ≤
-        riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier gT
           (riemannianBallOf gT z (r / 2)) := by
   classical
   dsimp only
   let gT := H.stageMetric (H.activeStage t) t.val
-  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  let _ : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :=
+    ⟨by
+      rw [show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by
+        simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))]
+      norm_num⟩
   have hcompact : IsCompact (riemannianClosedBallOf gT p (σ + 1)) :=
-    (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT p) continuous_const).isCompact
+    (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist gT p) continuous_const).isCompact
   obtain ⟨γ, d, hzero, hend, hsmooth, hparam, hd, hdσ, hdr, _, hprotect⟩ :=
-    Geometry.Riemannian.exists_inward_point_and_minimizer_of_isCompact_closedBall
+    DifferentialGeometry.Geometry.Metric.Distance.exists_inward_point_and_minimizer_of_isCompact_closedBall
       gT p x hr hrσ hx (by linarith) hcompact
   obtain ⟨hsurvive, hcontrol⟩ := earlier_survival_and_curvature_of_closed_trace_buffer
     H a b t hab hbt p hσ ha hb hsmall htrace
@@ -1593,7 +1596,7 @@ theorem ObservedHistory.exists_inward_point_with_earlier_volume_comparison
   exact hc
 
 private theorem birth_ball_survives_and_volume_le_exp_of_protected_terminal_ball
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (k : Fin (H.eventCount + 1)) {σ r : ℝ} (hσ : 0 < σ) (hr : 0 < r)
     (hbirth : t.val - σ ^ 2 ≤ H.time k) (hkt : H.time k ≤ t.val)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q)
@@ -1614,9 +1617,9 @@ private theorem birth_ball_survives_and_volume_le_exp_of_protected_terminal_ball
       riemannianBallOf gb (π ⟨z, hz⟩) ρ ⊆
         π '' {y : U | y.val ∈ riemannianBallOf gT z (r / 2)} ∧
       ENNReal.ofReal (Real.exp (-27)) *
-          riemannianVolumeMeasure ThreeModel (H.stage first).Carrier gb
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage first).Carrier gb
             (riemannianBallOf gb (π ⟨z, hz⟩) ρ) ≤
-        riemannianVolumeMeasure ThreeModel (H.stage last).Carrier gT
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage last).Carrier gT
           (riemannianBallOf gT z (r / 2)) := by
   obtain ⟨hsurvive, hcontrol⟩ :=
     open_ball_survives_to_birth_with_curvature_control H t p k hσ hbirth hkt hsmall
@@ -1625,9 +1628,9 @@ private theorem birth_ball_survives_and_volume_le_exp_of_protected_terminal_ball
       (fun x hx A => (hcontrol x hx A).1) z hprotect
 
 private theorem exists_cap_contact_scale_bound
-    (D : ℝ) (hD : StandardCap.transitionEnd < D) :
+    (D : ℝ) (hD : DifferentialGeometry.Geometry.Neck.transitionEnd < D) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
-      ∀ (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+      ∀ (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
         {σ : ℝ}, 0 < σ →
         (∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q) →
         ∀ (i : Fin H.eventCount) (hl : i.succ ≤ H.activeStage t)
@@ -1635,10 +1638,10 @@ private theorem exists_cap_contact_scale_bound
         x ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p σ →
         ∀ (A : BackwardPointTrace H i.succ (H.activeStage t) hl x),
         t.val - σ ^ 2 ≤ H.time i.succ → H.time i.succ ≤ t.val →
-        ∀ {fixed : StaticCapScaffold} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
+        ∀ {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
         ∀ {b : (H.event i).RetainedBoundaryIndex}
           (S : (H.event i).PresentedStaticCap fixed D m ε b), S.hasCanonicalWindow →
-        ∀ z : ThreeBall,
+        ∀ z : Topology.Manifold.ThreeBall,
           (H.event i).transition.trace.presentation
             ((H.event i).transition.trace.capping.cap b.val z) =
               Sum.inl (A.point i.succ le_rfl hl) →
@@ -1649,7 +1652,7 @@ private theorem exists_cap_contact_scale_bound
   let tb := H.stageTime i.succ
   have hbt : tb ≤ t := hkt
   have hstage : H.activeStage tb = i.succ := H.activeStage_stageTime i.succ
-  have hbound := (ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRmControlled
+  have hbound := (EventData.ObservedHistory.ball_subset_backwardSurvivorDomain_and_closed_trace_isRmControlled
     H t p i.succ hσ hbirth hkt hsmall).2 x hx
   have hbirthBound : σ ^ 4 * normSq0S (H.initialMetric i.succ)
       (A.point i.succ le_rfl hl) 4
@@ -1666,7 +1669,10 @@ private theorem exists_cap_contact_scale_bound
     exact h
   have hnorm := sq_mul_scalar_abs_le_of_rm_bound (H.initialMetric i.succ)
     (A.point i.succ le_rfl hl) hbirthBound
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by norm_num [ThreeSpace]
+  have hdim : (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace : ℝ) ^ 2 = 9 := by
+    rw [show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by
+      simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))]
+    norm_num
   rw [hdim] at hnorm
   have hvalue : S.inclusion (S.witness.cap z) = A.point i.succ le_rfl hl :=
     Sum.inl_injective ((S.cap_eq z).symm.trans hpres)
@@ -1675,20 +1681,20 @@ private theorem exists_cap_contact_scale_bound
   rw [H.event_output i] at hlow
   have hmul := mul_le_mul_of_nonneg_right
     (hlow.trans (le_abs_self _)) (sq_nonneg σ)
-  nlinarith
+  nlinarith only [hnorm, hmul]
 
 namespace ObservedHistory
 
-private theorem volume_mul_cube_le_of_smaller_controlled_radii
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.volume_mul_cube_le_of_smaller_controlled_radii
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {r R : ℝ} (hr : 0 < r) (hrR : r ≤ R)
     (hsmall : ∀ q : ℝ, 0 < q → q < R → H.isParabolicallyRmControlledBall t p q) :
-    riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
         (H.stageMetric (H.activeStage t) t.val)
         (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p R) *
       ENNReal.ofReal r ^ 3 ≤
     ENNReal.ofReal (8 * Real.exp 6) * ENNReal.ofReal R ^ 3 *
-      riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
         (H.stageMetric (H.activeStage t) t.val)
         (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p r) := by
   have hR : 0 < R := hr.trans_le hrR
@@ -1705,8 +1711,8 @@ private theorem volume_mul_cube_le_of_smaller_controlled_radii
       self_mem_nhdsWithin] with q hxq hq hqR
     exact (hsmall q hq hqR).terminal_curvature_bound H x hxq
   have hRic (x : (H.stageAt t).Carrier) (hx : x ∈ riemannianBallOf g p R)
-      (v : TangentSpace ThreeModel x) :
-      -(((Module.finrank ℝ ThreeSpace - 1 : ℕ) : ℝ) * (3 / R) ^ 2) *
+      (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+      -(((Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace - 1 : ℕ) : ℝ) * (3 / R) ^ 2) *
           g.inner x v v ≤ ricciTensor g x v v := by
     have hnorm : normSq0S g x 4 (metricRm04At g x) ≤ 1 / R ^ 4 := by
       apply (le_div_iff₀ (pow_pos hR 4)).mpr
@@ -1715,8 +1721,10 @@ private theorem volume_mul_cube_le_of_smaller_controlled_radii
       have hh := Real.sqrt_le_sqrt hnorm
       rwa [Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 1), Real.sqrt_one,
         show R ^ 4 = (R ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg R)] at hh
-    have hh := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm g hroot v
-    norm_num [ThreeSpace] at hh ⊢
+    have hh := DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLowerAt_of_rm g hroot v
+    rw [show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by
+      simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))] at hh ⊢
+    norm_num at hh ⊢
     have hinner : 0 ≤ g.inner x v v := by
       rcases eq_or_ne v 0 with hv | hv
       · subst v
@@ -1729,25 +1737,26 @@ private theorem volume_mul_cube_le_of_smaller_controlled_radii
       -(9 * (1 / R ^ 2)) * g.inner x v v ≤ ricciTensor g x v v from by
         simpa only [one_div, neg_mul] using hh)
     simpa only [neg_mul] using hbound
-  have hbg := Geometry.Riemannian.VolumeComparison.volume_mul_pow_le_of_local_ricci_lower_bound
+  have hbg := DifferentialGeometry.Geometry.Comparison.Volume.Bishop.volume_mul_pow_le_of_local_ricci_lower_bound
     g p (div_nonneg (by norm_num : (0 : ℝ) ≤ 3) hR.le) hr hrR
     (Geometry.Metric.isClosed_riemannianClosedBallOf g p R).isCompact hRic
   have he : 3 / R * (2 : ℝ) * R = 6 := by field_simp; ring
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by norm_num [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by
+    simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))
   norm_num only [hdim, Nat.cast_ofNat, Nat.reduceSub, he] at hbg
   simpa only [ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 8 * Real.exp 6),
     ENNReal.ofReal_pow hR.le, ENNReal.ofReal_pow hr.le] using hbg
 
-private theorem volume_lower_bound_of_smaller_controlled_radii
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.volume_lower_bound_of_smaller_controlled_radii
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {r R κ : ℝ} (hr : 0 < r) (hrR : r ≤ R)
     (hsmall : ∀ q : ℝ, 0 < q → q < R → H.isParabolicallyRmControlledBall t p q)
     (hvolume : ENNReal.ofReal κ * ENNReal.ofReal R ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
         (H.stageMetric (H.activeStage t) t.val)
         (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p R)) :
     ENNReal.ofReal (κ / (8 * Real.exp 6)) * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
         (H.stageMetric (H.activeStage t) t.val)
         (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p r) := by
   have hR : 0 < R := hr.trans_le hrR
@@ -1766,16 +1775,15 @@ private theorem volume_lower_bound_of_smaller_controlled_radii
             ENNReal.ofReal R ^ 3 * ENNReal.ofReal r ^ 3 := by ac_rfl
         _ = _ := by rw [hcancel]
     _ ≤ _ := mul_le_mul' hvolume le_rfl
-    _ ≤ _ := volume_mul_cube_le_of_smaller_controlled_radii H t p hr hrR hsmall
+    _ ≤ _ := EventData.ObservedHistory.volume_mul_cube_le_of_smaller_controlled_radii H t p hr hrR hsmall
     _ = _ := mul_comm _ _
-
 
 end ObservedHistory
 
-theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
-    (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 ≤ D) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
+    (D : ℝ) (hD : 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 6 ≤ D) :
     ∃ ε₀ κ : ℝ, 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < κ ∧
-      ∀ (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+      ∀ (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
         {σ : ℝ}, 0 < σ →
         (∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q) →
         ∀ (i : Fin H.eventCount) (hl : i.succ ≤ H.activeStage t)
@@ -1783,23 +1791,23 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
         x ∈ riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p σ →
         ∀ (A : BackwardPointTrace H i.succ (H.activeStage t) hl x),
         t.val - σ ^ 2 ≤ H.time i.succ → H.time i.succ ≤ t.val →
-        ∀ {fixed : StaticCapScaffold} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
+        ∀ {fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {m : ℕ} {ε : ℝ}, ε ≤ ε₀ → 2 ≤ m →
         ∀ {b : (H.event i).RetainedBoundaryIndex}
           (S : (H.event i).PresentedStaticCap fixed D m ε b), S.hasCanonicalWindow →
-        ∀ z : ThreeBall,
+        ∀ z : Topology.Manifold.ThreeBall,
           (H.event i).transition.trace.presentation
             ((H.event i).transition.trace.capping.cap b.val z) =
               Sum.inl (A.point i.succ le_rfl hl) →
           ∀ r : ℝ, 0 < r → r ≤ σ →
           ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
               (H.stageMetric (H.activeStage t) t.val)
               (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p r) := by
-  have hE := StandardCap.transitionEnd_pos
-  have hD' : StandardCap.transitionEnd < D := by linarith
-  let R₁ := 4 * StandardCap.transitionEnd + 4
-  have hR₁ : 0 < R₁ := by dsimp [R₁]; linarith
-  have hmargin : R₁ + 1 < D := by dsimp [R₁]; linarith
+  have hE := DifferentialGeometry.Geometry.Neck.transitionEnd_pos
+  have hD' : DifferentialGeometry.Geometry.Neck.transitionEnd < D := by linarith only [hD, hE]
+  let R₁ := 4 * DifferentialGeometry.Geometry.Neck.transitionEnd + 4
+  have hR₁ : 0 < R₁ := by dsimp [R₁]; linarith only [hE]
+  have hmargin : R₁ + 1 < D := by dsimp [R₁]; linarith only [hD]
   obtain ⟨εs, hεs, hscale⟩ := exists_cap_contact_scale_bound D hD'
   obtain ⟨κ₀, hκ₀, hstatic⟩ := StandardCap.exists_uniform_nearby_scaled_window_ball_volume_lower R₁ hR₁
   let θ := Real.exp (-9) / 100
@@ -1808,17 +1816,17 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
   have hθsmall : θ ≤ 1 / 100 := by
     have he := Real.exp_le_one_iff.mpr (by norm_num : (-9 : ℝ) ≤ 0)
     dsimp only [θ]
-    linarith
+    linarith only [he]
   have hα : 0 < α := by dsimp [α]; positivity
   have hαsmall : α ≤ 1 / 800 := by
     have he := mul_le_mul_of_nonneg_right
       (Real.exp_le_one_iff.mpr (by norm_num : (-9 : ℝ) ≤ 0)) hθ.le
     dsimp only [α]
-    linarith
+    linarith only [he, hθsmall]
   have hsqrt18 : Real.sqrt 18 ≤ 5 := (Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩)
   have hαfit : α * Real.sqrt 18 ≤ 1 := by
     have he := mul_le_mul_of_nonneg_left hsqrt18 hα.le
-    linarith
+    linarith only [he, hαsmall]
   let κ := Real.exp (-27) * κ₀ * α ^ 3
   refine ⟨min εs (1 / 2), κ / (8 * Real.exp 6), lt_min hεs (by norm_num), min_le_right _ _, ?_, ?_⟩
   · dsimp [κ]
@@ -1830,15 +1838,20 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
   let r := θ * σ
   have hr : 0 < r := mul_pos hθ hσ
   have hrσ : r ≤ σ := by
-    have hh := mul_le_mul_of_nonneg_right (show θ ≤ 1 by linarith) hσ.le
+    have hh := mul_le_mul_of_nonneg_right (show θ ≤ 1 by linarith only [hθsmall]) hσ.le
     simpa only [one_mul] using hh
   let gT := H.stageMetric (H.activeStage t) t.val
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  let : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) :=
+    ⟨by
+      rw [show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by
+        simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))]
+      norm_num⟩
+  let : Fact (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3) :=
+    ⟨by simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))⟩
   have hcompact : IsCompact (riemannianClosedBallOf gT p (σ + 1)) :=
-    (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT p) continuous_const).isCompact
+    (isClosed_le (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist gT p) continuous_const).isCompact
   obtain ⟨γ, d, hzero, hend, hsmooth, hparam, hd, hdσ, hdr, _, hprotect⟩ :=
-    Geometry.Riemannian.exists_inward_point_and_minimizer_of_isCompact_closedBall gT p x hr hrσ hx (by linarith) hcompact
+    DifferentialGeometry.Geometry.Metric.Distance.exists_inward_point_and_minimizer_of_isCompact_closedBall gT p x hr hrσ hx (by linarith only) hcompact
   let tb := H.stageTime i.succ
   have hstage : H.activeStage tb = i.succ := H.activeStage_stageTime i.succ
   have hsegment (j : Fin (H.eventCount + 1)) (hj : j = H.activeStage tb)
@@ -1877,25 +1890,27 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
       dsimp [r, θ]
       have hh : Real.exp 9 * Real.exp (-9) = 1 := by rw [← Real.exp_add]; norm_num
       field_simp
-      nlinarith [hh]
+      nlinarith only [hh]
     simpa only [he] using hnear
   have hreserve : 2 * ‖u.val‖ + (1 / 100 : ℝ) * Real.sqrt 18 < R₁ / 2 := by
     dsimp only [R₁]
-    nlinarith
-  have hmetricBounds (v : standardCapWindow D) (hv : ‖v.val‖ < D)
-      (X : TangentSpace ThreeModel v) :
-      (1 / 4 : ℝ) * StandardCap.metric.inner v.val X X ≤
+    nlinarith only [hu, hsqrt18]
+  have hmetricBounds (v : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (hv : ‖v.val‖ < D)
+      (X : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel v) :
+      (1 / 4 : ℝ) * DifferentialGeometry.Geometry.Neck.metric.inner v.val X X ≤
         (scaleMetric S.neck.scale S.neck.scale_pos (H.initialMetric i.succ)).inner (S.window v)
-          (mfderiv ThreeModel ThreeModel S.window v X) (mfderiv ThreeModel ThreeModel S.window v X) ∧
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window v X) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window v X) ∧
       (scaleMetric S.neck.scale S.neck.scale_pos (H.initialMetric i.succ)).inner (S.window v)
-          (mfderiv ThreeModel ThreeModel S.window v X) (mfderiv ThreeModel ThreeModel S.window v X) ≤
-        4 * StandardCap.metric.inner v.val X X := by
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window v X) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel S.window v X) ≤
+        4 * DifferentialGeometry.Geometry.Neck.metric.inner v.val X X := by
     have hb := w.window_inner_bounds hεhalf hv X
-    simp only [SmoothRiemannianMetric.restrictOpen_inner, standardCapMetric_eq_metric] at hb
+    simp only [SmoothRiemannianMetric.restrictOpen_inner, DifferentialGeometry.Geometry.Neck.standardCapMetric_eq_metric] at hb
     rw [hmetric v X X, H.event_output i] at hb
     rw [scaleMetric_inner]
-    have hn := metric_inner_self_nonneg StandardCap.metric v.val X
-    constructor <;> nlinarith [hb.1, hb.2]
+    have hn := metric_inner_self_nonneg DifferentialGeometry.Geometry.Neck.metric v.val X
+    constructor
+    · linarith only [hb.1, hn]
+    · linarith only [hb.2, hn]
   have hstaticVol := hstatic (H.initialMetric i.succ) S.window S.window_smooth
     S.neck.scale Q 18 S.neck.scale_pos hQ (by norm_num) hscaleQ hmetricBounds hmargin
     u y (1 / 100) (by norm_num) hdistance hreserve α hα hαfit
@@ -1909,10 +1924,10 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
       (hjt : j ≤ H.activeStage t) :
       ∃ hz : γ d ∈ H.backwardSurvivorDomain j (H.activeStage t) hjt,
         ENNReal.ofReal (Real.exp (-27)) *
-          riemannianVolumeMeasure ThreeModel (H.stage j).Carrier (H.stageMetric j tb.val)
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier (H.stageMetric j tb.val)
             (riemannianBallOf (H.stageMetric j tb.val)
               (H.backwardSurvivorMap j (H.activeStage t) hjt j le_rfl hjt ⟨γ d, hz⟩) ρ) ≤
-        riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier gT (riemannianBallOf gT (γ d) (r / 2)) := by
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier gT (riemannianBallOf gT (γ d) (r / 2)) := by
     subst j
     obtain ⟨hz, _, hv⟩ := birth_ball_survives_and_volume_le_exp_of_protected_terminal_ball
       H t p i.succ hσ hr hbirth hkt hsmall (γ d) hprotect
@@ -1938,18 +1953,18 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
   exact H.volume_lower_bound_of_smaller_controlled_radii t p hradius hradiusσ hsmall hseed
 
 private theorem terminal_ball_volume_lower_of_initial_time_contact
-    (H : ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
+    (H : EventData.ObservedHistory) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     {σ ρ κ : ℝ} (hσ : 0 < σ) (hσρ : σ ≤ ρ) (htime : t.val = σ ^ 2)
     (hsmall : ∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q)
     (hvolume : ∀ x : (H.stage 0).Carrier, ∀ r : ℝ, 0 < r → r ≤ ρ →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (H.stage 0).Carrier (H.initialMetric 0)
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage 0).Carrier (H.initialMetric 0)
           (riemannianBallOf (H.initialMetric 0) x r)) :
     ∀ r : ℝ, 0 < r → r ≤ σ →
       ENNReal.ofReal
           ((Real.exp (-27) * κ * (Real.exp (-9) / 8) ^ 3) / (8 * Real.exp 6)) *
           ENNReal.ofReal r ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
           (H.stageMetric (H.activeStage t) t.val)
           (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p r) := by
   have hbirth : t.val - σ ^ 2 ≤ H.time 0 := by rw [htime, sub_self, H.time_zero]
@@ -1958,18 +1973,18 @@ private theorem terminal_ball_volume_lower_of_initial_time_contact
       riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p (σ / 2) ⊆
         riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ := by
     intro x hx
-    exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hσ).mpr (by linarith))
+    exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hσ).mpr (by linarith only [hσ]))
   let tb := H.stageTime 0
   have hstage : H.activeStage tb = 0 := H.activeStage_stageTime 0
   have htransport (j : Fin (H.eventCount + 1)) (hj : j = H.activeStage tb)
       (hjt : j ≤ H.activeStage t) :
       ∃ hz : p ∈ H.backwardSurvivorDomain j (H.activeStage t) hjt,
         ENNReal.ofReal (Real.exp (-27)) *
-          riemannianVolumeMeasure ThreeModel (H.stage j).Carrier (H.stageMetric j tb.val)
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier (H.stageMetric j tb.val)
             (riemannianBallOf (H.stageMetric j tb.val)
               (H.backwardSurvivorMap j (H.activeStage t) hjt j le_rfl hjt ⟨p, hz⟩)
               (Real.exp (-9) * σ / 8)) ≤
-          riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+          riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
             (H.stageMetric (H.activeStage t) t.val)
             (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p (σ / 2)) := by
     subst j
@@ -1983,13 +1998,13 @@ private theorem terminal_ball_volume_lower_of_initial_time_contact
   have hrρ : Real.exp (-9) * σ / 8 ≤ ρ := by
     have he : Real.exp (-9) ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
     have heσ := mul_le_mul_of_nonneg_right he hσ.le
-    linarith
+    linarith only [heσ, hσ, hσρ]
   have hinit := hvolume
     (H.backwardSurvivorMap 0 (H.activeStage t) (Fin.zero_le _) 0 le_rfl (Fin.zero_le _) ⟨p, hz⟩)
     _ hr hrρ
   have hsub : riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p (σ / 2) ⊆
       riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ :=
-    riemannianBallOf_mono _ _ (by linarith)
+    riemannianBallOf_mono _ _ (by linarith only [hσ])
   have hbound := (mul_le_mul_right hinit (ENNReal.ofReal (Real.exp (-27)))).trans
     (hv.trans (MeasureTheory.measure_mono hsub))
   have he :
@@ -2007,20 +2022,20 @@ private theorem terminal_ball_volume_lower_of_initial_time_contact
   intro r hr hrσ
   exact H.volume_lower_bound_of_smaller_controlled_radii t p hr hrσ hsmall hseed
 
-theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_initial_time_contact
-    (P : OrientedThreeStage) (g : P.Metric) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_initial_time_contact
+    (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage) (g : P.Metric) :
     ∃ ρ κ : ℝ, 0 < ρ ∧ 0 < κ ∧
-      ∀ (H : ObservedHistory) (_ : InitialIdentification P g H)
+      ∀ (H : EventData.ObservedHistory) (_ : InitialIdentification P g H)
         (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) {σ : ℝ},
         0 < σ → σ ≤ ρ → t.val = σ ^ 2 →
         (∀ q : ℝ, 0 < q → q < σ → H.isParabolicallyRmControlledBall t p q) →
         ∀ r : ℝ, 0 < r → r ≤ σ →
           ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-            riemannianVolumeMeasure ThreeModel (H.stageAt t).Carrier
+            riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stageAt t).Carrier
               (H.stageMetric (H.activeStage t) t.val)
               (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p r) := by
   obtain ⟨ρ, κ, hρ, hκ, hbound⟩ :=
-    Geometry.Riemannian.VolumeComparison.exists_uniform_small_ball_volume_lower_bound g
+    DifferentialGeometry.Geometry.Comparison.Volume.exists_uniform_small_ball_volume_lower_bound g
   refine ⟨ρ, (Real.exp (-27) * κ * (Real.exp (-9) / 8) ^ 3) / (8 * Real.exp 6),
     hρ, by positivity, ?_⟩
   intro H A t p σ hσ hσρ htime hsmall
@@ -2031,10 +2046,12 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_initial_tim
     (fun y v w => (A.metric_eq y v w).symm) (A.map.symm x) r
   rw [A.map.apply_symm_apply] at hmap
   have hbound' : ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel P.Carrier g
+      riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier g
         (riemannianBallOf g (A.map.symm x) r) := by
-    simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace]] using
+    have hfinrank : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by
+      simpa only [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))
+    simpa only [hfinrank] using
       hbound (A.map.symm x) r hr hrρ
   exact hbound'.trans hmap
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -1,33 +1,36 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
-open DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
+
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
   {subseq : ℕ → ℕ}
-  (Φ : PointedCGHMaps X P subseq)
+  (Φ : Foundations.PointedCGHMaps X P subseq)
 
 theorem FlowMetricConvergenceData.metric_hasDerivAt
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
     {a b : ℝ} (hwin : Icc a b ⊆ X.D.regular)
-    (co : FlowMetricConvergenceData Φ R bf hsrc htgt a b)
+    (co : FlowMetricConvergenceData Φ R bf hsrc a b)
     {t : ℝ} (ht : t ∈ Ioo a b) (x : P.M) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -58,16 +61,16 @@ theorem FlowMetricConvergenceData.metric_hasDerivAt
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hxgood
   have hbasis (i j : Fin (Module.finrank Real E)) :
       HasDerivAt
-        (fun s => chartGramOnE (I := I) (co.gInf s) x i j (extChartAt I x x))
+        (fun s => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (co.gInf s) x i j (extChartAt I x x))
         (-2 * chartRicciTensor (I := I) (co.gInf t) x i j (extChartAt I x x)) t := by
-    have hpde := (FlowMetricConvergenceData.gramPDE (I := I) (Φ := Φ)
+    have hpde := (FlowMetricConvergenceData.gramPDE (htgt := htgt) (I := I) (Φ := Φ)
       hwin co x i j (Set.Ioo_subset_Icc_self ht) hy).hasDerivAt
         (Icc_mem_nhds_iff.mpr ht)
     let gt : SmoothRiemannianMetric I P.M := co.gInf t
     have hStatic : ContDiffOn Real ∞ (chartGramPi (I := I) gt x)
         (interior (extChartAt I x).target) := by
       refine contDiffOn_pi.mpr fun a => contDiffOn_pi.mpr fun b => ?_
-      exact (chartGramOnE_contDiffOn (I := I) gt x a b).mono interior_subset
+      exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) gt x a b).mono interior_subset
     have hAt : ContDiffAt Real ∞ (chartGramPi (I := I) gt x) (extChartAt I x x) :=
       hStatic.contDiffAt (isOpen_interior.mem_nhds hy)
     have hG : DifferentiableAt Real (chartGramPi (I := I) gt x) (extChartAt I x x) :=
@@ -84,13 +87,13 @@ theorem FlowMetricConvergenceData.metric_hasDerivAt
     simpa only [gt] using hpde.congr_deriv hjet
   exact metricPDE_of_gram (I := I) co.gInf x hbasis v w
 
-theorem HalfLineMetricConvergenceData.metric_hasDerivAt
+theorem Open.HalfLineMetricConvergenceData.metric_hasDerivAt
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-    (co : HalfLineMetricConvergenceData Φ R bf hsrc htgt)
+    {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+    (co : HalfLineMetricConvergenceData Φ R bf hsrc)
     (hreg : Iio 0 ⊆ X.D.regular) {t : ℝ} (ht : t < 0) (x : P.M) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
@@ -107,8 +110,8 @@ theorem HalfLineMetricConvergenceData.metric_hasDerivAt
     fun s hs => hreg (lt_of_le_of_lt hs.2 hhalf)
   have hsub : Icc (-(n : ℝ)) (t / 2) ⊆ Icc (-(n : ℝ)) 0 :=
     fun s hs => ⟨hs.1, (hs.2.trans_lt hhalf).le⟩
-  exact FlowMetricConvergenceData.metric_hasDerivAt Φ hwin
+  exact FlowMetricConvergenceData.metric_hasDerivAt (htgt := htgt) Φ hwin
     (FlowMetricConvergenceData.restrict (Φ := Φ)
       (HalfLineMetricConvergenceData.atWindow Φ co n) hsub) ⟨hleft, hmid⟩ x
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields

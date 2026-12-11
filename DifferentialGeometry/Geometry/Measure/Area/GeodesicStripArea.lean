@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
-import DifferentialGeometry.Geometry.Metric.CurveLength
-import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
+module
 
+public import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
+public import DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
+public import DifferentialGeometry.Geometry.Metric.CurveLength
 
+public section
 
 noncomputable section
 
@@ -15,10 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
-
-
-
-
 
 theorem exists_geodesicStrip_area_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ ρ C : ℝ≥0, 0 < ρ ∧ 0 < C ∧ ∀ (γ₀ γ₁ : ℝ → M) (L₀ L₁ D : ℝ≥0),
@@ -82,8 +80,6 @@ theorem exists_geodesicStrip_area_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E)
         (C : ℝ) * D * (riemannianCurveLength g γ₀ 0 1 + riemannianCurveLength g γ₁ 0 1) :=
       integral_mono_ae hprod.integral_prod_left (integrable_const _) hbound
     _ = _ := by simp
-
-
 
 theorem extendedGeodesicStrip_self_area_zero (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {L : ℝ≥0}

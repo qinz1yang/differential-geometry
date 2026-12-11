@@ -1,33 +1,28 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierComparison
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierProductModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Orientation
+module
 
-/-!
-# Distance-zero genus-one carriers are sphere products
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierComparison
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierProductModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClassProof
 
-A meridian-preserving upper triangular correction reduces the actual matching to the canonical
-sphere-product presentation. Full cut diffeomorphisms descend through the actual quotient.
-The established mapping class theorem handles arbitrary smooth matching internally.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-theorem exists_diffeomorph_product_of_linearTwoSolidTori
+private theorem exists_diffeomorph_product_of_linearTwoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
     (M : GL (Fin 2) ℤ) (hm : T.pairing.matching j = linearTorusDiffeomorph M)
-    (hp : PrimitiveSlope.delta (M • meridianSlope) meridianSlope = 0) :
+    (hp : DehnFilling.PrimitiveSlope.delta (M • meridianSlope) meridianSlope = 0) :
     Nonempty (Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ sphereTwoTimesCircleLift.Carrier) := by
   obtain ⟨U, hU, hMU, _h10, _h00, _h11⟩ :=
     exists_meridianPreserving_product_normalForm M hp
@@ -38,12 +33,12 @@ theorem exists_diffeomorph_product_of_linearTwoSolidTori
   rw [hMU]
   exact productCarrier_matching
 
-theorem exists_orientedDiffeomorph_product_of_linearTwoSolidTori
+private theorem exists_orientedDiffeomorph_product_of_linearTwoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
     (M : GL (Fin 2) ℤ) (hm : T.pairing.matching j = linearTorusDiffeomorph M)
-    (hp : PrimitiveSlope.delta (M • meridianSlope) meridianSlope = 0) :
+    (hp : DehnFilling.PrimitiveSlope.delta (M • meridianSlope) meridianSlope = 0) :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph Q.toClosedOrientedManifold
       sphereTwoTimesCircleLift.toClosedOrientedManifold) := by
   obtain ⟨f⟩ := exists_diffeomorph_product_of_linearTwoSolidTori T hc P j M hm hp
@@ -55,9 +50,9 @@ theorem exists_orientedDiffeomorph_product_of_linearTwoSolidTori
 
 theorem exists_orientedDiffeomorph_product_of_twoSolidTori
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (hc : T.components.count = 2)
+    (T : TorusPresentation (Geometrization.carrier Q)) (hc : T.components.count = 2)
     (P : ∀ i, SolidTorusPiece T i) (j : Fin T.pairing.count)
-    (hp : PrimitiveSlope.delta (torusUnit (T.pairing.matching j) • meridianSlope)
+    (hp : DehnFilling.PrimitiveSlope.delta (torusUnit (T.pairing.matching j) • meridianSlope)
       meridianSlope = 0) :
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph Q.toClosedOrientedManifold
       sphereTwoTimesCircleLift.toClosedOrientedManifold) := by
@@ -69,4 +64,4 @@ theorem exists_orientedDiffeomorph_product_of_twoSolidTori
   exact exists_orientedDiffeomorph_product_of_linearTwoSolidTori D hc P' j
     (torusUnit (T.pairing.matching j)) hm hp
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

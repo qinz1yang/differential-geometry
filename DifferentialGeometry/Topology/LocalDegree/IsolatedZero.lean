@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMap
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Topology.Homotopy.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Metric Set
@@ -12,7 +18,6 @@ structure IsolatingRadius (f : E → F) (x : E) (R : ℝ) : Prop where
   continuousOn : ContinuousOn f (closedBall x R)
   zero_iff : ∀ y ∈ closedBall x R, f y = 0 ↔ y = x
 
-
 def isolatedZero (f : E → F) (x : E) : Prop :=
   ∃ R, IsolatingRadius f x R
 
@@ -22,21 +27,17 @@ variable {f g : E → F} {x : E} {R : ℝ} (h : IsolatingRadius f x R)
 
 include h
 
-
 theorem zero : f x = 0 := (h.zero_iff x (mem_closedBall_self h.pos.le)).mpr rfl
-
 
 theorem nonzero (y : E) (hy : y ∈ closedBall x R) (hne : y ≠ x) : f y ≠ 0 :=
   mt (h.zero_iff y hy).mp hne
-
 
 theorem mono {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) : IsolatingRadius f x r where
   pos := hr
   continuousOn := h.continuousOn.mono (closedBall_subset_closedBall hrR)
   zero_iff y hy := h.zero_iff y (closedBall_subset_closedBall hrR hy)
 
-
-theorem congr (hfg : EqOn f g (closedBall x R)) : IsolatingRadius g x R where
+protected theorem congr (hfg : EqOn f g (closedBall x R)) : IsolatingRadius g x R where
   pos := h.pos
   continuousOn := h.continuousOn.congr hfg.symm
   zero_iff y hy := by rw [← hfg hy]; exact h.zero_iff y hy
@@ -60,7 +61,6 @@ theorem isolatedZero_of_nhds {f : E → F} {x : E} {s : Set E}
     zero_iff := fun y hy ↦ ⟨fun hfy ↦ by
       by_contra hne
       exact (hsub hy).2 hne hfy, fun hyx ↦ hyx ▸ hz⟩ }
-
 
 theorem isolatedZero_congr {f g : E → F} {x : E} (hfg : f =ᶠ[𝓝 x] g) :
     isolatedZero f x ↔ isolatedZero g x := by

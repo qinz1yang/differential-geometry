@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Set Filter Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
@@ -18,8 +23,6 @@ variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem laplacian_sub_of_local_regularity
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -59,12 +62,12 @@ theorem le_on_compact_of_laplacian_upper_supports
     (u v : M → ℝ) (hu : ContinuousOn u K) (hv_cont : ContinuousOn v K)
     (hv : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ v (interior K))
     (hboundary : ∀ x ∈ K \ interior K, v x ≤ u x)
-    (hv_lap : ∀ x ∈ interior K, 0 < laplacian (LeviCivita g) g v x)
+    (hv_lap : ∀ x ∈ interior K, 0 < laplacian (leviCivitaConnection g) g v x)
     (hsupport : ∀ x ∈ interior K, ∀ ε : ℝ, 0 < ε →
       ∃ U : Set M, ∃ φ : M → ℝ,
         IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ U ∧
           φ x = u x ∧ (∀ y ∈ U, u y ≤ φ y) ∧
-            laplacian (LeviCivita g) g φ x ≤ ε) :
+            laplacian (leviCivitaConnection g) g φ x ≤ ε) :
     ∀ x ∈ K, v x ≤ u x := by
   intro x hx
   by_contra hnot
@@ -76,7 +79,7 @@ theorem le_on_compact_of_laplacian_upper_supports
     exact (not_lt_of_ge (sub_nonneg.mpr (hboundary p ⟨hp, hpi⟩))) hpneg
   have hstrict := hv_lap p hpint
   obtain ⟨U, φ, hU, hpU, hφ, heq, hupper, hφlap⟩ :=
-    hsupport p hpint (laplacian (LeviCivita g) g v p / 2) (half_pos hstrict)
+    hsupport p hpint (laplacian (leviCivitaConnection g) g v p / 2) (half_pos hstrict)
   have hcontact : IsLocalMin (fun y => φ y - v y) p := by
     unfold IsLocalMin IsMinFilter
     filter_upwards [hU.mem_nhds hpU, isOpen_interior.mem_nhds hpint] with y hyU hyint
@@ -102,11 +105,11 @@ theorem le_on_compact_of_laplacian_upper_supports
   have hdiff_grad : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (T% fun y => gradientFun (I := I) g (fun z => φ z - v z) y) p :=
     (gradientFun_contMDiffAt g (hφ_at.sub hv_at)).mdifferentiableAt (by simp)
-  have hmc : IsMetricCompatible (I := I) (LeviCivita g) g := by
-    simpa only [LeviCivita] using leviCivitaConnectionOfMetric_isMetricCompatible g
+  have hmc : IsMetricCompatible (I := I) (leviCivitaConnection g) g := by
+    exact leviCivitaConnection_isMetricCompatible g
   have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
-    (LeviCivita g) g hmc hcontact hdiff_near.self_of_nhds hdiff_near hdiff_grad
-  rw [laplacian_sub_of_local_regularity (LeviCivita g) g φ v p
+    (leviCivitaConnection g) g hmc hcontact hdiff_near.self_of_nhds hdiff_near hdiff_grad
+  rw [laplacian_sub_of_local_regularity (leviCivitaConnection g) g φ v p
     hφ_near hv_near hφ_grad hv_grad] at hnonneg
   linarith only [hnonneg, hφlap, hstrict]
 

@@ -1,4 +1,18 @@
-import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
+module
+
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CategoryTheory.Reassoc
+
+@[expose] public section
 
 open CategoryTheory Limits Simplicial Opposite HomologicalComplex
 
@@ -8,7 +22,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.MayerVietoris
 
 section BiprodCofork
 
@@ -48,7 +62,7 @@ section Split
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C] (X : C)
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma split_lift_desc :
     biprod.lift (𝟙 X) (-𝟙 X) ≫ biprod.desc (𝟙 X) (𝟙 X) = 0 := by
   simp
@@ -96,9 +110,6 @@ lemma pairOfLE_comp {A B C : K.Subcomplex} (h : A ≤ B) (h' : B ≤ C) :
   rw [pairOfLE, pairOfLE, ← Functor.map_comp]
   rfl
 
-lemma pairOfLE_refl (A : K.Subcomplex) : pairOfLE (le_refl A) = 𝟙 A.pair :=
-  (SSet.Subcomplex.toPairFunctor K).map_id A
-
 variable (R : ModuleCat.{u} ℤ)
 
 abbrev quotMap {A B : K.Subcomplex} (h : A ≤ B) :
@@ -110,7 +121,8 @@ lemma quotMap_comp {A B C : K.Subcomplex} (h : A ≤ B) (h' : B ≤ C) :
   rw [quotMap, quotMap, quotMap, ← Functor.map_comp, pairOfLE_comp]
 
 lemma quotMap_refl (A : K.Subcomplex) : quotMap R (le_refl A) = 𝟙 _ := by
-  rw [quotMap, pairOfLE_refl]
+  rw [quotMap, show pairOfLE (le_refl A) = 𝟙 A.pair from
+    (SSet.Subcomplex.toPairFunctor K).map_id A]
   exact CategoryTheory.Functor.map_id _ _
 
 lemma chainComplexMap_pairOfLE_right {A B : K.Subcomplex} (h : A ≤ B) :
@@ -122,9 +134,6 @@ abbrev quotπ (A : K.Subcomplex) : K.chainComplex R ⟶ A.pair.chainComplex R :=
 
 abbrev subι (A : K.Subcomplex) : (A : SSet.{u}).chainComplex R ⟶ K.chainComplex R :=
   SSet.chainComplexMap A.ι R
-
-instance mono_subι (A : K.Subcomplex) : Mono (subι R A) :=
-  inferInstanceAs (Mono (SSet.chainComplexMap A.pair.hom R))
 
 @[reassoc (attr := simp)]
 lemma subι_quotπ (A : K.Subcomplex) : subι R A ≫ quotπ R A = 0 :=
@@ -152,7 +161,7 @@ abbrev r₂ : B.pair.chainComplex R ⟶ (A ⊔ B).pair.chainComplex R :=
 lemma q₁_r₁ : q₁ A B R ≫ r₁ A B R = q₂ A B R ≫ r₂ A B R := by
   simp only [q₁, r₁, q₂, r₂, quotMap_comp]
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma quot_lift_desc :
     biprod.lift (q₁ A B R) (-(q₂ A B R)) ≫ biprod.desc (r₁ A B R) (r₂ A B R) = 0 := by
   simp [q₁_r₁]
@@ -206,17 +215,35 @@ def quotMVSnakeInput : ShortComplex.SnakeInput (ChainComplex (ModuleCat.{u} ℤ)
   v₂₃ := splitToQuotMV A B R
   w₀₂ := zero_comp
   w₁₃ := mvToSplit_splitToQuotMV A B R
-  h₀ := by
+  h₀ := (by
+    have hInf : Mono (subι R (A ⊓ B)) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap (A ⊓ B).pair.hom R))
+    have hA : Mono (subι R A) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap A.pair.hom R))
+    have hB : Mono (subι R B) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap B.pair.hom R))
+    have hSup : Mono (subι R (A ⊔ B)) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap (A ⊔ B).pair.hom R))
     apply ShortComplex.isLimitOfIsLimitπ
     · refine (KernelFork.isLimitMapConeEquiv _ _).symm
         (KernelFork.IsLimit.ofMonoOfIsZero _ ?_ (isZero_zero _))
-      exact mono_subι R (A ⊓ B)
+      exact hInf
     · refine (KernelFork.isLimitMapConeEquiv _ _).symm
         (KernelFork.IsLimit.ofMonoOfIsZero _ ?_ (isZero_zero _))
-      exact biprod.map_mono _ _
+      exact @biprod.map_mono _ _ _ _ _ _ _ (subι R A) (subι R B) hA hB _ _
     · refine (KernelFork.isLimitMapConeEquiv _ _).symm
         (KernelFork.IsLimit.ofMonoOfIsZero _ ?_ (isZero_zero _))
-      exact mono_subι R (A ⊔ B)
+      exact hSup
+    : IsLimit (@KernelFork.ofι (ShortComplex (ChainComplex (ModuleCat.{u} ℤ) ℕ)) _ _
+        (mvShortComplex A B R)
+        (splitShortComplex (K.chainComplex R))
+        (mvToSplit A B R)
+        (ShortComplex.mk (0 : (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ) ⟶ 0)
+          (0 : (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ) ⟶ (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ)) zero_comp)
+        (0 : ShortComplex.mk (0 : (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ) ⟶ 0)
+          (0 : (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ) ⟶ (0 : ChainComplex (ModuleCat.{u} ℤ) ℕ)) zero_comp ⟶
+          mvShortComplex A B R)
+        zero_comp))
   h₃ := by
     apply ShortComplex.isColimitOfIsColimitπ
     · exact (CokernelCofork.isColimitMapCoconeEquiv _ _).symm
@@ -300,7 +327,8 @@ lemma quotHomologyMap_comp {A B C : K.Subcomplex} (h : A ≤ B) (h' : B ≤ C) (
 
 lemma quotHomologyMap_refl (A : K.Subcomplex) (n : ℕ) :
     quotHomologyMap R (le_refl A) n = 𝟙 _ := by
-  rw [quotHomologyMap, pairOfLE_refl, SSetPair.homologyMap_id]
+  rw [quotHomologyMap, show pairOfLE (le_refl A) = 𝟙 A.pair from
+    (SSet.Subcomplex.toPairFunctor K).map_id A, SSetPair.homologyMap_id]
 
 @[reassoc (attr := simp)]
 lemma homologyπ_quotHomologyMap {A B : K.Subcomplex} (h : A ≤ B) (n : ℕ) :
@@ -390,4 +418,4 @@ theorem quotMV_exact₃' (n : ℕ) :
   exact ShortComplex.isoMk (homologyBiprodIsoOf _ _ (n + 1)) (Iso.refl _) (Iso.refl _)
     (by simp [← homologyBiprodIsoOf_inv_homologyMap_quot_desc]) (by simp)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.MayerVietoris

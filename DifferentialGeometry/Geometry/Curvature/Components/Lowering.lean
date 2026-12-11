@@ -1,5 +1,16 @@
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+
+@[expose] public section
 
 
 set_option autoImplicit false
@@ -8,7 +19,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -25,7 +36,7 @@ def Rm04LowersRm13At
     (Rm04 : Tensor04At (I := I) (M := M) x) : Prop :=
   forall X Y Z W : TangentSpace I x,
     Rm04 (vec4 X Y Z W) =
-      Rm13 (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) W))
+      Rm13 (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) W))
         (vec3 X Y Z)
 
 theorem rm04RealizesLower
@@ -40,8 +51,8 @@ theorem rm04RealizesLower
   intro X Y Z W x
   rw [hLower x (X x) (Y x) (Z x) (W x)]
   have h := hRm13 X Y Z x
-    (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) (W x)))
-  simpa [tangentFlatLinear_apply, cotangentToDual_apply] using h
+    (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (W x)))
+  simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply, cotangentToDual_apply] using h
 
 theorem rm04LowersRm13At_of_realizes
     [T2Space M]
@@ -70,8 +81,8 @@ theorem rm04LowersRm13At_of_realizes
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := (TangentSpace I : M -> Type _))
       (n := (⊤ : ℕ∞)) x Z
-  let alpha : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-    dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) W)
+  let alpha : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
+    dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) W)
   have h04 := hRm04 Xsec Ysec Zsec Wsec x
   have h13 := hRm13 Xsec Ysec Zsec x alpha
   have h04' :
@@ -82,12 +93,12 @@ theorem rm04LowersRm13At_of_realizes
     simpa [hWsec, hXsec, hYsec, hZsec] using h04
   have h13' :
       Rm13 x
-          (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) W))
+          (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) W))
           (vec3 X Y Z) =
         g.inner x W
           ((connectionRiemannCurvatureField (I := I) cov
             (fun p : M => Xsec p) (fun p : M => Ysec p) (fun p : M => Zsec p)) x) := by
-    simpa [alpha, hXsec, hYsec, hZsec, tangentFlatLinear_apply, cotangentToDual_apply] using
+    simpa [alpha, hXsec, hYsec, hZsec, DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_apply, cotangentToDual_apply] using
       h13
   exact h04'.trans h13'.symm
 
@@ -95,9 +106,9 @@ def Rm13MetricSkewAt
     (g : SmoothRiemannianMetric I M) (x : M)
     (Rm13 : Tensor13At (I := I) (M := M) x) : Prop :=
   forall W X Y Z : TangentSpace I x,
-    Rm13 (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) W))
+    Rm13 (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) W))
         (vec3 X Y Z) =
-      -Rm13 (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) Z))
+      -Rm13 (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) Z))
         (vec3 X Y W)
 
 def Rm04OutputSkewAt
@@ -105,7 +116,7 @@ def Rm04OutputSkewAt
   forall X Y Z W : TangentSpace I x,
     Rm04 (vec4 X Y Z W) = -Rm04 (vec4 X Y W Z)
 
-theorem rm13MetricSkewAt_of_rm04_outputSkew
+theorem curvatureTensor_metricSkewAt_of_riemannCurvature_outputSkew
     (g : SmoothRiemannianMetric I M)
     (Rm13 : Tensor13At (I := I) (M := M) x)
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -114,11 +125,11 @@ theorem rm13MetricSkewAt_of_rm04_outputSkew
     Rm13MetricSkewAt (I := I) g x Rm13 := by
   intro W X Y Z
   calc
-    Rm13 (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) W))
+    Rm13 (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) W))
         (vec3 X Y Z)
         = Rm04 (vec4 X Y Z W) := (hLower X Y Z W).symm
     _ = -Rm04 (vec4 X Y W Z) := hSkew X Y Z W
-    _ = -Rm13 (dualToCotangent (I := I) ((tangentFlatLinear (I := I) g x) Z))
+    _ = -Rm13 (dualToCotangent (I := I) ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) Z))
         (vec3 X Y W) := by rw [hLower X Y W Z]
 
 theorem rm13MetricSkewAt_of_realizes_outputSkew
@@ -132,7 +143,7 @@ theorem rm13MetricSkewAt_of_realizes_outputSkew
     {x : M}
     (hSkew : Rm04OutputSkewAt (I := I) (Rm04 x)) :
     Rm13MetricSkewAt (I := I) g x (Rm13 x) :=
-  rm13MetricSkewAt_of_rm04_outputSkew (I := I) g (Rm13 x) (Rm04 x)
+  curvatureTensor_metricSkewAt_of_riemannCurvature_outputSkew (I := I) g (Rm13 x) (Rm04 x)
     (rm04LowersRm13At_of_realizes (I := I) g cov Rm13 Rm04 hRm13 hRm04 x)
     hSkew
 end DifferentialGeometry.Geometry.Curvature

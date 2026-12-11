@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
+
+public section
 
 open Set
 
@@ -59,13 +63,13 @@ theorem boundaryComplex_faceStarComplex_inter_convexHull_of_isGlueIso_planar
   have hneQ : Q.space ≠ convexHull ℝ ((t.image φ : Finset _) : Set _) := by
     intro heq
     let x := (s.image φ).centroid ℝ id
-    have hx : x ∈ openSimplex (s.image φ) := centroid_mem_openSimplex (L.nonempty_of_mem_faces hsL)
+    have hx : x ∈ Analysis.Convex.openSimplex (s.image φ) := centroid_mem_openSimplex (L.nonempty_of_mem_faces hsL)
     have hxint := openSimplex_subset_interior_of_frontier_inter_eq Q htQ hstL
       (by simpa only [Finset.coe_erase] using htraceQ) hx
     have hxfront : x ∈ frontier (convexHull ℝ ((t.image φ : Finset _) : Set _)) := by
       rw [frontier_convexHull_eq_simplexBoundary (L.indep htL) (by simpa using htLcard)]
       apply (simplexBoundary (t.image φ) (L.indep htL)).convexHull_subset_space
-        ⟨hstL, L.nonempty_of_mem_faces hsL, ?_⟩ (openSimplex_subset_convexHull (s.image φ) hx)
+        ⟨hstL, L.nonempty_of_mem_faces hsL, ?_⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull (s.image φ) hx)
       intro heq'
       have hc := congrArg Finset.card heq'
       rcases hsLcard with hc' | hc' <;> omega

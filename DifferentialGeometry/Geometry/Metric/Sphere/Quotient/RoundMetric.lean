@@ -1,19 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+module
 
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
+public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.Geometry.Metric
 
 universe u
 
-open Bundle Metric Manifold
+open _root_.Bundle _root_.Metric _root_.Manifold
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Topology.Covering
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
   [FiniteDimensional ℝ A] {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)] [NeZero n]
@@ -39,7 +45,7 @@ private theorem mfderiv_subtype_val_tangentOpenEquiv
   rw [tangentSpaceModelContinuousLinearEquiv_symm_apply]
   exact tangentSpaceModelContinuousLinearEquiv_apply (I := 𝓡 n) (x : Q) v
 
-
+omit [NeZero n] in
 theorem roundSphereQuotient_metric_eq_of_projection_inner
     (D : RoundSphereQuotient A n) (g : SmoothRiemannianMetric (𝓡 n) D.Q)
     (hproj : ∀ x (v w : TangentSpace (𝓡 n) x),
@@ -81,11 +87,10 @@ theorem roundSphereQuotient_metric_eq_of_projection_inner
       congrArg₂ (fun a b => g.inner (D.proj (S.toSphere xW)) a b) (hd v) (hd w)
     _ = g.inner x v w := by rw [hx]
 
-
-theorem roundSphereQuotientUC_metric
+theorem roundSphereQuotientOfUniversalCover_metric_eq
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
     [IsManifold (𝓡 n) ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
-    [BoundarylessManifold (𝓡 n) Q] [ConnectedSpace Q] [LocallyPathConnectedSpace Q]
+    [ConnectedSpace Q] [LocallyPathConnectedSpace Q]
     [SemilocallySimplyConnectedSpace Q] [Inhabited Q]
     (g : SmoothRiemannianMetric (𝓡 n) Q)
     (d : sphere (0 : A) 1 ≃ₘ⟮𝓡 n, 𝓡 n⟯ UniversalCover Q)
@@ -93,13 +98,13 @@ theorem roundSphereQuotientUC_metric
       (UniversalCover.liftedMetric (I := 𝓡 n) g).inner (d x)
         (mfderiv (𝓡 n) (𝓡 n) d x v) (mfderiv (𝓡 n) (𝓡 n) d x w) =
           (roundMetric (E := A) (n := n)).inner x v w) :
-    (roundQuotientUC g d hd).gQuot = g := by
+    (roundSphereQuotientOfUniversalCover g d hd).gQuot = g := by
   apply roundSphereQuotient_metric_eq_of_projection_inner
   intro x v w
   change g.inner (UniversalCover.proj (d x))
     (mfderiv (𝓡 n) (𝓡 n) (UniversalCover.proj ∘ d) x v)
     (mfderiv (𝓡 n) (𝓡 n) (UniversalCover.proj ∘ d) x w) = _
-  have hp := (UniversalCover.hasMFDerivAt_proj (I := 𝓡 n) (M := Q) (d x)).mfderiv
+  have hp := (UniversalCover.proj_hasMFDerivAt_id (I := 𝓡 n) (M := Q) (d x)).mfderiv
   rw [mfderiv_comp_apply x
       ((UniversalCover.proj_contMDiff (I := 𝓡 n) (M := Q)).mdifferentiableAt (by simp))
       (d.contMDiff.mdifferentiableAt (by simp)),
@@ -108,15 +113,10 @@ theorem roundSphereQuotientUC_metric
       (d.contMDiff.mdifferentiableAt (by simp)), hp]
   exact hd x v w
 
-private instance roundQuotientMetric_sphere4 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
 
 theorem exists_roundSphereQuotient_metric
     (hcompact : CompactSpace M) (hconn : ConnectedSpace M) (hbdry : I.Boundaryless)
@@ -136,7 +136,7 @@ theorem exists_roundSphereQuotient_metric
   let _ : I.Boundaryless := hbdry
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := ContinuousLinearEquiv.ofFinrankEq (by
     rw [hdim, finrank_euclideanSpace_fin])
-  let S := DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := M) e
+  let S := DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := M) e
   let _ : CompactSpace S.Q := S.equiv.toHomeomorph.compactSpace
   let _ : ConnectedSpace S.Q := S.equiv.surjective.connectedSpace S.equiv.continuous
   let _ : Inhabited S.Q := Classical.inhabited_of_nonempty inferInstance
@@ -144,15 +144,15 @@ theorem exists_roundSphereQuotient_metric
     ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) S.Q
   let _ : SemilocallySimplyConnectedSpace S.Q :=
     manifold_semilocallySimplyConnectedSpace (I := 𝓡 3) (M := S.Q)
-  let gQ := Diffeomorph.pullbackMetricCross g S.equiv.symm
+  let gQ := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g S.equiv.symm
   have hsecQ : ∀ x : S.Q, ∀ X Y : TangentSpace (𝓡 3) x,
       metricRm04StandardAt gQ x X Y Y X = c *
         (gQ.inner x X X * gQ.inner x Y Y - gQ.inner x X Y * gQ.inner x X Y) := by
     intro x X Y
     rw [metricRm04Standard_pullbackCross g S.equiv.symm x X Y Y X, hsec,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X X,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x Y Y,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X Y]
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X X,
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x Y Y,
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X Y]
   let p : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 := sphereBasisPt 0
   let q : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 := sphereBasisPt 1
   have hpq : p ≠ q := by
@@ -163,13 +163,13 @@ theorem exists_roundSphereQuotient_metric
       sphereBasisPt (1 : Fin 4) ≠ -sphereBasisPt (0 : Fin 4))
   obtain ⟨d, hd⟩ := sphereCover_one (A := EuclideanSpace ℝ (Fin 4)) (n := 3)
     (Q := S.Q) (by norm_num) gQ c hc hsecQ p q hpq hqneg
-  let D := roundQuotientUC (scaleMetric c hc gQ) d hd
-  have hD : D.gQuot = scaleMetric c hc gQ := roundSphereQuotientUC_metric _ d hd
+  let D := roundSphereQuotientOfUniversalCover (scaleMetric c hc gQ) d hd
+  have hD : D.gQuot = scaleMetric c hc gQ := roundSphereQuotientOfUniversalCover_metric_eq _ d hd
   have hmetric (x : M) (v w : TangentSpace I x) :
       (scaleMetric c hc gQ).inner (S.equiv x)
         (mfderiv I (𝓡 3) S.equiv x v) (mfderiv I (𝓡 3) S.equiv x w) =
           c * g.inner x v w := by
-    rw [scaleMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+    rw [scaleMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     congr 1
     have hinv (u : TangentSpace I x) :
         mfderiv (𝓡 3) I S.equiv.symm (S.equiv x) (mfderiv I (𝓡 3) S.equiv x u) = u := by
@@ -187,4 +187,4 @@ theorem exists_roundSphereQuotient_metric
     metric.inner (S.equiv x) (mfderiv I (𝓡 3) S.equiv x v) (mfderiv I (𝓡 3) S.equiv x w))
       hD).trans (hmetric x v w)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric

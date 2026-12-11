@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGauge
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
-import Mathlib.Analysis.Calculus.FDeriv.Prod
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGauge
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,8 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The single integral gauge constructed from an original Morrey disk yields an
-analytic factor of its original chart gradient, with the same differential zero set. -/
 theorem IsMorreyDisk.exists_analytic_complex_gradient_gauge
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -159,9 +161,9 @@ theorem IsMorreyDisk.exists_analytic_complex_gradient_gauge
     apply contDiffOn_pi.mpr
     intro k
     let xk : ℂ → ℝ := fun q =>
-      DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E k (X q)
+      DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E k (X q)
     have hxk : ContDiffOn ℝ ∞ xk (ball a R) :=
-      (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E k).contDiff.comp_contDiffOn hX
+      (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E k).contDiff.comp_contDiffOn hX
     have hd := hxk.fderiv_of_isOpen (m := ∞) isOpen_ball (by simp)
     have hd1 := hd.clm_apply (contDiffOn_const (c := (1 : ℂ)))
     have hdI := hd.clm_apply (contDiffOn_const (c := Complex.I))

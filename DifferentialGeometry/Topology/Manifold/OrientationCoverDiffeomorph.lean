@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
-import DifferentialGeometry.Topology.Manifold.CoveringDiffeomorph
+module
 
+public import DifferentialGeometry.Topology.Manifold.CoveringDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
 
+public section
 
 noncomputable section
 open Set Bundle Manifold
@@ -16,7 +18,7 @@ variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem tangentOrientationCover_two_components_diffeomorph
     (hdim : Module.finrank ℝ E = n)
     (o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin n))
-    (ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o) :
+    (ho : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o) :
     letI := tangentOrientationChartedSpace (M := M) hdim
     ∃ U V : TopologicalSpace.Opens (tangentOrientationCover (M := M) hdim),
       (U : Set (tangentOrientationCover (M := M) hdim)).Nonempty ∧ (V : Set (tangentOrientationCover (M := M) hdim)).Nonempty ∧
@@ -24,15 +26,17 @@ theorem tangentOrientationCover_two_components_diffeomorph
       (∀ x ∈ U, connectedComponent x = (U : Set (tangentOrientationCover (M := M) hdim))) ∧
       (∀ x ∈ V, connectedComponent x = (V : Set (tangentOrientationCover (M := M) hdim))) ∧
       (∃ e : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) U M ∞,
-        ∀ x : U, e x = tangentOrientationProjection hdim x) ∧
+        ∀ x : U, e x = (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) x) ∧
       (∃ e : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) V M ∞,
-        ∀ x : V, e x = tangentOrientationProjection hdim x) := by
+        ∀ x : V, e x = (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) x) := by
   let := tangentOrientationChartedSpace (M := M) hdim
-  let : Nonempty (tangentOrientationCover (M := M) hdim) :=
-    ⟨⟨Classical.choice inferInstance, o (Classical.choice inferInstance)⟩⟩
+  let x₀ : M := Classical.choice (inferInstance : Nonempty M)
+  let : Nonempty (tangentOrientationCover (M := M) hdim) := ⟨⟨x₀, o x₀⟩⟩
+  have hcov : IsCoveringMap ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) :=
+    tangentOrientationProjection_isCoveringMap hdim
   obtain ⟨K, hK, hne, hne', ⟨e, he⟩, ⟨e', he'⟩⟩ :=
     DifferentialGeometry.Topology.Covering.exists_two_projection_homeomorphs_of_not_connected
-      (tangentOrientationProjection_isCoveringMap hdim)
+      hcov
       (tangentOrientationProjection_isClosedMap hdim) (tangentOrientationDeck hdim)
       (tangentOrientation_fiber_cases hdim)
       (tangentOrientationCover_not_connected_of_compatibleOrientation hdim o ho)
@@ -48,10 +52,10 @@ theorem tangentOrientationCover_two_components_diffeomorph
   · intro x hx
     exact (hK.compl.connectedComponent_subset hx).antisymm (hconn'.subset_connectedComponent hx)
   · exact ⟨coveringProjectionDiffeomorph
-      (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E) U e he,
+      hcov.isLocalHomeomorph 𝓘(ℝ, E) U e he,
       fun x => he x⟩
   · exact ⟨coveringProjectionDiffeomorph
-      (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E) V e' he',
+      hcov.isLocalHomeomorph 𝓘(ℝ, E) V e' he',
       fun x => he' x⟩
 
 omit [ConnectedSpace M] in
@@ -60,15 +64,17 @@ theorem compatibleOrientation_of_component_diffeomorph
     letI := tangentOrientationChartedSpace (M := M) hdim
     ∀ (U : TopologicalSpace.Opens (tangentOrientationCover (M := M) hdim))
       (e : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) U M ∞),
-      (∀ x : U, e x = tangentOrientationProjection hdim x) →
+      (∀ x : U, e x = (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) x) →
       ∃ o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin n),
-        DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o := by
+        DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o := by
   let := tangentOrientationChartedSpace (M := M) hdim
   intro U e he
   let s : C(M, tangentOrientationCover (M := M) hdim) :=
     ⟨fun x => (e.symm x : _), continuous_subtype_val.comp e.symm.continuous⟩
-  have hs : Function.RightInverse s (tangentOrientationProjection hdim) := fun x =>
+  have hs : Function.RightInverse s ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) := fun x =>
     (he (e.symm x)).symm.trans (e.apply_symm_apply x)
-  exact ⟨fun x => (s x).snd, (tangentOrientation_section hdim s hs).2⟩
+  exact ⟨fun x => (s x).snd,
+    DifferentialGeometry.Topology.Orientation.VectorBundle.compatibleOrientation_of_section
+      (tangentBundleCore 𝓘(ℝ, E) M) hdim s hs⟩
 
 end DifferentialGeometry.Topology.Manifold

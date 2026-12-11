@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 def IsPrime (P : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
@@ -35,4 +38,4 @@ def PrimeDecomposition.transport {M N : ConnectedClosedOrientedManifold.{u} 3}
   prime := P.prime
   reconstruction := P.reconstruction.trans f
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

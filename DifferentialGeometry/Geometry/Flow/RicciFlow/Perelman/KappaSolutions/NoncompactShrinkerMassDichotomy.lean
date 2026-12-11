@@ -1,15 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open scoped EuclideanSpace
 
-open Bundle
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 universe u uE uH
 
@@ -55,7 +63,7 @@ theorem noncompactShrinkerMass_dichotomy_of_isometryModels
   · exact Or.inr hmass
 
 theorem normalized_nonflat_three_shrinker_round_or_mass_of_isometryModels
-    (hdim : Module.finrank ℝ E = 3) (hcomplete : MetricComplete (I := I) L)
+    (hdim : Module.finrank ℝ E = 3)
     (hconnected : ConnectedSpace L.M)
     (hnonflat : ∃ x : L.M, metricScalarAt L.metric x ≠ 0)
     (hnco : ∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace I x),
@@ -68,9 +76,8 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_isometryModels
         ricciTensor L.metric x v v = ((3 / 2 : ℝ) / 3) * L.metric.inner x v v) ∨
     normalizedShrinkerMass L.metric f = ENNReal.ofReal (2 * Real.exp (-1)) ∨
     normalizedShrinkerMass L.metric f = ENNReal.ofReal (Real.exp (-1)) := by
-  let _ := hcomplete
   exact normalized_nonflat_three_shrinker_round_or_mass_of_noncompact_mass (I := I) L hdim
     hconnected hnonflat hnco f hsoliton hnormal fun hnoncompact =>
       noncompactShrinkerMass_dichotomy_of_isometryModels (I := I) L f hmodels hnoncompact
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

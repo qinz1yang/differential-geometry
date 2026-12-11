@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
-import DifferentialGeometry.Topology.Connected.FiniteEDistance
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+module
 
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
+public import DifferentialGeometry.Topology.Connected.FiniteEDistance
 
+public section
 
 noncomputable section
 
@@ -14,8 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem exists_local_source_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U : Set V}
@@ -31,8 +32,8 @@ theorem exists_local_source_riemannian_lipschitz
     fun y hy z hz => riemannian_edist_le_on_convex_source g hU hf hball
       (convex_closedBall x (a / 2)) hC hy hz⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_compact_source_riemannian_lipschitz [T3Space M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U S : Set V}
     (hU : IsOpen U) (hf : ContMDiffOn 𝓘(ℝ, V) 𝓘(ℝ, E) 1 f U)
@@ -43,7 +44,7 @@ theorem exists_compact_source_riemannian_lipschitz [T3Space M] [PreconnectedSpac
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
-  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Analysis.edist_ne_top_of_preconnected
+  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected
   have hlocal : LocallyLipschitzOn S f := by
     intro x hx
     obtain ⟨C, A, hA, hC⟩ := exists_local_source_riemannian_lipschitz g hU hf (hSU hx)

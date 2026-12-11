@@ -1,18 +1,15 @@
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
-import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-import DifferentialGeometry.Geometry.Comparison.RadialLength
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Framed
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
+public import DifferentialGeometry.Topology.Manifold.Path.CurveExtension
+
+public section
 
 set_option autoImplicit false
 
@@ -21,9 +18,9 @@ noncomputable section
 open Bundle Manifold Set TopologicalSpace Filter
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
-open Exponential Geodesic
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic DifferentialGeometry.Geometry.Geodesic.Equation
 
 section
 
@@ -31,37 +28,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private theorem exists_subtype_curve_extension {n : ℕ∞} {γ : ℝ → M} {a b : ℝ}
-    (U : Opens M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ)
-    (hstay : MapsTo γ (uIcc a b) U) :
-    ∃ Γ : ℝ → U, ContMDiff 𝓘(ℝ, ℝ) I n Γ ∧
-      ∀ t ∈ uIcc a b, (Subtype.val ∘ Γ) =ᶠ[𝓝 t] γ := by
-  classical
-  let η : ℝ → U := fun t => if ht : γ t ∈ U then ⟨γ t, ht⟩
-    else ⟨γ a, hstay left_mem_uIcc⟩
-  have hV : IsOpen (γ ⁻¹' (U : Set M)) := U.isOpen.preimage hγ.continuous
-  have hηEq (t : ℝ) (ht : γ t ∈ U) : (Subtype.val ∘ η) =ᶠ[𝓝 t] γ := by
-    filter_upwards [hV.mem_nhds ht] with s hs
-    change γ s ∈ U at hs
-    simp only [η, Function.comp_apply, dite_eq_left hs]
-  have hη : ContMDiffOn 𝓘(ℝ, ℝ) I n η (γ ⁻¹' (U : Set M)) := by
-    intro t ht
-    have hval : ContMDiffAt 𝓘(ℝ, ℝ) I n (Subtype.val ∘ η) t :=
-      hγ.contMDiffAt.congr_of_eventuallyEq (hηEq t ht)
-    have hsub : ContMDiffWithinAt 𝓘(ℝ, ℝ) I n η univ t := by
-      exact (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff
-        (P := ContDiffWithinAtProp 𝓘(ℝ, ℝ) I (↑n)) η univ t).mp
-          hval.contMDiffWithinAt
-    exact (show ContMDiffAt 𝓘(ℝ, ℝ) I n η t from hsub).contMDiffWithinAt
-  obtain ⟨Γ, hΓ, hEq⟩ := hη.exists_extension_uIcc hV hstay
-  refine ⟨Γ, hΓ, ?_⟩
-  intro t ht
-  exact ((hEq t ht).fun_comp Subtype.val).trans (hηEq t (hstay ht))
-
 end
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section PullbackBounds
 
@@ -100,7 +70,7 @@ theorem mapsTo_ball_of_pathELength_lt_of_pullback_extension
     simpa only [Metric.mem_closedBall, dist_zero_right] using hz
   have hrad : inner ℝ z v ≤ ‖z‖ * Real.sqrt (gExt.inner z v v) := by
     rw [hmetric z hzNorm v v]
-    exact (le_abs_self _).trans (framedExpMap_radial_lower_bound g p v (hdom hz))
+    exact (le_abs_self _).trans (GaussLemma.framedExpMap_radial_lower_bound g p v (hdom hz))
   simpa only [id_eq, mfderiv_id, ContinuousLinearMap.id_apply] using! hrad
 
 theorem riemannianEDistOf_zero_le_norm_of_pullback_extension
@@ -122,7 +92,7 @@ theorem riemannianEDistOf_zero_le_norm_of_pullback_extension
     rw [mfderiv_eq_fderiv]
     have hfd : HasFDerivAt γ (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) z) t := by
       convert (hasFDerivAt_id t).smul_const z using 1
-      all_goals rfl
+      rfl
     rw [hfd.fderiv]
     exact one_smul ℝ z
   have hinner (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -132,7 +102,7 @@ theorem riemannianEDistOf_zero_le_norm_of_pullback_extension
       exact (mul_le_of_le_one_left (norm_nonneg z) ht.2).trans hz
     have hdomt := hdom (by simpa only [Metric.mem_closedBall, dist_zero_right] using htz)
     change gExt.inner (t • z) z z = _
-    rw [hmetric (t • z) htz z z, mfderiv_framedExpMap g p hdomt]
+    rw [hmetric (t • z) htz z z, Smoothness.mfderiv_framedExpMap g p hdomt]
     change g.inner (expMap g p (normalFrame g p (t • z)))
       (mfderiv 𝓘(ℝ, E) I (fun v : E => expMap g p v)
         (normalFrame g p (t • z)) (normalFrame g p z))
@@ -142,7 +112,7 @@ theorem riemannianEDistOf_zero_le_norm_of_pullback_extension
     have ht' : (show TangentSpace I p from t • normalFrame g p z) ∈ expDomain g p := by
       simpa only [map_smul] using hdomt
     with_unfolding_all
-      exact (gauss_lemma_smul g p (normalFrame g p z) (normalFrame g p z) ht').trans
+      exact (GaussLemma.gauss_lemma_smul g p (normalFrame g p z) (normalFrame g p z) ht').trans
         ((normalFrame_inner g p z z).trans (real_inner_self_eq_norm_sq z))
   have hspd (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
       ‖mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1‖ₑ = ENNReal.ofReal ‖z‖ := by
@@ -181,7 +151,6 @@ theorem riemannianEDistOf_le_norm_add_norm_of_pullback_extension
       (riemannianEDistOf_zero_le_norm_of_pullback_extension g p gExt hdom hmetric hy)
     _ = _ := (ENNReal.ofReal_add (norm_nonneg x) (norm_nonneg y)).symm
 
-
 end PullbackBounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -208,7 +177,7 @@ private theorem exists_geodesic_restriction
     rw [uIcc_of_le zero_le_one]
     exact fun t ht => hball (Metric.ball_subset_closedBall (hfence ht))
   obtain ⟨γU, hγU, hGerm⟩ :=
-    exists_subtype_curve_extension (I := 𝓘(ℝ, V))
+    DifferentialGeometry.Topology.Manifold.exists_contMDiff_subtype_lift_of_mapsTo_uIcc (I := 𝓘(ℝ, V))
       (n := (⊤ : ℕ∞)) U hγ hstay
   have hEq : EqOn (Subtype.val ∘ γU) γ (Icc (0 : ℝ) 1) :=
     fun t ht => (hGerm t (by rwa [uIcc_of_le zero_le_one])).eq_of_nhds
@@ -223,8 +192,8 @@ private theorem exists_geodesic_restriction
     have heq := hGerm t (by rwa [uIcc_of_le zero_le_one])
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at heq.eq_of_nhds heq (hgeo t)
   refine ⟨γU, hγU, ?_, hEq, hfenceU⟩
-  apply (isGeodesicOn_iff_of_metric_eventuallyEq (gE.restrictOpen U) gU ?_).mp
-    ((geodesicOn_open_iff gE U γU (Icc (0 : ℝ) 1)).mpr hgeoE)
+  apply (Geodesic.Naturality.isGeodesicOn_iff_of_metric_eventuallyEq (gE.restrictOpen U) gU ?_).mp
+    ((Geodesic.Naturality.geodesicOn_open_iff gE U γU (Icc (0 : ℝ) 1)).mpr hgeoE)
   intro t ht
   have hn : {z : U | ‖(z : V)‖ < B} ∈ 𝓝 (γU t) :=
     (isOpen_lt (continuous_subtype_val.norm) continuous_const).mem_nhds (hfenceU t ht)
@@ -247,7 +216,7 @@ private theorem curve_fenced
         ⟨gExt.toRiemannianMetric⟩
       Manifold.pathELength 𝓘(ℝ, E) γ 0 1 < ENNReal.ofReal (B - ‖γ 0‖)) :
     MapsTo γ (Icc (0 : ℝ) 1) (Metric.ball (0 : E) B) := by
-  let : T2Space M := gauss_t2Space_base I
+  let : T2Space M := GaussLemma.gauss_t2Space_base I
   exact mapsTo_ball_of_pathELength_lt_of_pullback_extension g p gExt hdom
     (fun z hz => hmetric ⟨z, hball (by
       simpa only [Metric.mem_closedBall, dist_zero_right] using hz)⟩ hz)
@@ -290,23 +259,8 @@ theorem exists_geodesic_restriction_of_pullback_extension
         riemannianEDistOf gExt (x : E) (y : E) ∧
       ∀ hdim : NeZero (Module.finrank ℝ E),
         letI := hdim
-        EqOn (Subtype.val ∘ γU) (minJoin gExt hExt (x : E) (y : E)) (Icc (0 : ℝ) 1) := by
-  dsimp only
-  let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
-    (isLocalDiffeomorph_restrict_open U hloc)
-  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro z v w; rfl⟩
-  let : EMetricSpace E := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) E
-  let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E := hcomplete.complete
-  let hExt : ∀ (z : E) (v : TangentSpace 𝓘(ℝ, E) z),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) := by
-    intro z v
-    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-    rfl
+        EqOn (Subtype.val ∘ γU) (Comparison.Convexity.minJoin gExt hExt (x : E) (y : E)) (Icc (0 : ℝ) 1) := by
+  intro gPull instR instC instE instM instU instComp hExt
   let d := riemannianEDistOf gExt (x : E) (y : E)
   have hxlt : ENNReal.ofReal ‖(x : E)‖ < ENNReal.ofReal B :=
     (le_add_of_nonneg_right (show (0 : ℝ≥0∞) ≤ d from bot_le)).trans_lt hbudget
@@ -328,19 +282,19 @@ theorem exists_geodesic_restriction_of_pullback_extension
       change Manifold.pathELength 𝓘(ℝ, E) (fun _ : ℝ => (x : E)) 0 1 =
         Manifold.riemannianEDist 𝓘(ℝ, E) (x : E) (x : E)
       rw [Manifold.riemannianEDist_self]
-      simp [Manifold.pathELength, mfderiv_const]
+      simp [Manifold.pathELength_eq_lintegral_mfderiv_Icc, mfderiv_const]
     · intro hdim'
       exact False.elim (hdim'.out hdim)
   · let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-    let γ := minJoin gExt hExt (x : E) (y : E)
+    let γ := Comparison.Convexity.minJoin gExt hExt (x : E) (y : E)
     have hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ :=
-      intrinsicGeodesic_contMDiff gExt hExt (x : E) (minimizingVec gExt hExt (x : E) (y : E))
-    have hγ0 : γ 0 = (x : E) := minJoin_zero gExt hExt (x : E) (y : E)
-    have hγ1 : γ 1 = (y : E) := minJoin_one gExt hExt (x : E) (y : E)
+      intrinsicGeodesic_contMDiff gExt hExt (x : E) (Comparison.Convexity.minimizingVec gExt hExt (x : E) (y : E))
+    have hγ0 : γ 0 = (x : E) := Comparison.Convexity.minJoin_zero gExt hExt (x : E) (y : E)
+    have hγ1 : γ 1 = (y : E) := Comparison.Convexity.minJoin_one gExt hExt (x : E) (y : E)
     have hgeo : IsGeodesic gExt γ :=
-      intrinsicGeodesic_isGeodesic gExt hExt (x : E) (minimizingVec gExt hExt (x : E) (y : E))
+      intrinsicGeodesic_isGeodesic gExt hExt (x : E) (Comparison.Convexity.minimizingVec gExt hExt (x : E) (y : E))
     have hfull : Manifold.pathELength 𝓘(ℝ, E) γ 0 1 = d :=
-      (minJoin_pathLen gExt hExt (x : E) (y : E)).trans (ENNReal.ofReal_toReal hfin)
+      (Comparison.Convexity.minJoin_pathLen gExt hExt (x : E) (y : E)).trans (ENNReal.ofReal_toReal hfin)
     have hsum : ‖(x : E)‖ + d.toReal < B := by
       apply (ENNReal.ofReal_lt_ofReal_iff hB).mp
       rw [ENNReal.ofReal_add (norm_nonneg _) ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hfin]
@@ -447,7 +401,7 @@ private theorem pullback_curve_fenced
     g.toContinuousRiemannianMetric hEnorm (framedExpMap g p) zero_le_one hη
     (fun z hz => ((hloc.contMDiffOn z (hball hz)).contMDiffAt
       (U.isOpen.mem_nhds (hball hz))).of_le (by decide))
-    (fun z hz v => (le_abs_self _).trans (framedExpMap_radial_lower_bound g p v (hdom hz)))
+    (fun z hz v => (le_abs_self _).trans (GaussLemma.framedExpMap_radial_lower_bound g p v (hdom hz)))
   have heq := localPull_pathLen g hEnorm (fun z : U => framedExpMap g p z)
     (isLocalDiffeomorph_restrict_open U hloc) hγ
   exact heq.trans_lt hlen
@@ -583,7 +537,7 @@ theorem injective_mfderiv_expMap_minimizingVec_of_pullback_extension
     (hsmall : K * (riemannianEDistOf gExt x y).toReal ^ 2 < (Real.pi / 2) ^ 2)
     (hcurv : ∀ z : V, ‖z‖ < B → ∀ v w : TangentSpace 𝓘(ℝ, V) z,
       gExt.inner z (Geometry.Curvature.riemannOp
-        (Geometry.Connection.LeviCivita gExt) z v w w) v ≤
+        (Geometry.Connection.leviCivitaConnection gExt) z v w w) v ≤
         K * gExt.inner z v v * gExt.inner z w w) :
     let : RiemannianBundle (TangentSpace 𝓘(ℝ, V) : V → Type _) :=
       ⟨gExt.toRiemannianMetric⟩
@@ -593,11 +547,11 @@ theorem injective_mfderiv_expMap_minimizingVec_of_pullback_extension
     let : IsRiemannianManifold 𝓘(ℝ, V) V := ⟨fun _ _ => rfl⟩
     let : UniformSpace V := PseudoEMetricSpace.toUniformSpace
     let : CompleteSpace V := hcomplete.complete
-    let hExt : IsMetricNorm gExt :=
-      fun z v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt z v
+    let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+      fun z v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt z v
     Function.Injective (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V)
       (fun u : V => expMap gExt x (show TangentSpace 𝓘(ℝ, V) x from u))
-      (minimizingVec gExt hExt x y : V)) := by
+      (Comparison.Convexity.minimizingVec gExt hExt x y : V)) := by
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, V) : V → Type _) :=
     ⟨gExt.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle V (TangentSpace 𝓘(ℝ, V) : V → Type _) :=
@@ -606,16 +560,16 @@ theorem injective_mfderiv_expMap_minimizingVec_of_pullback_extension
   let : IsRiemannianManifold 𝓘(ℝ, V) V := ⟨fun _ _ => rfl⟩
   let : UniformSpace V := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace V := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun z v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt z v
-  let u := minimizingVec gExt hExt x y
-  let γ := minJoin gExt hExt x y
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun z v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt z v
+  let u := Comparison.Convexity.minimizingVec gExt hExt x y
+  let γ := Comparison.Convexity.minJoin gExt hExt x y
   have hγ : ContDiffOn ℝ 1 γ (Icc (0 : ℝ) 1) :=
     ((contMDiff_iff_contDiff.mp
       (intrinsicGeodesic_contMDiff gExt hExt x u)).of_le (by decide)).contDiffOn
-  have hstart : γ 0 = x := minJoin_zero gExt hExt x y
+  have hstart : γ 0 = x := Comparison.Convexity.minJoin_zero gExt hExt x y
   have hlen : Manifold.pathELength 𝓘(ℝ, V) γ 0 1 < ENNReal.ofReal (B - ‖γ 0‖) := by
-    rw [hstart, minJoin_pathLen]
+    rw [hstart, Comparison.Convexity.minJoin_pathLen]
     change ENNReal.ofReal (riemannianEDistOf gExt x y).toReal < _
     apply lt_of_le_of_lt ENNReal.ofReal_toReal_le
     have hB : ‖x‖ < B := (ENNReal.ofReal_lt_ofReal_iff'.mp
@@ -631,29 +585,29 @@ theorem injective_mfderiv_expMap_minimizingVec_of_pullback_extension
   have hfence : MapsTo γ (Icc (0 : ℝ) 1) (Metric.ball (0 : V) B) :=
     curve_fenced g p (⊤ : Opens V) gExt (subset_univ _) hdom
       (fun z hz => hmetric z hz) hγ hlen
-  have hradial : VolumeComparison.radialCurve gExt x (u : V) = γ :=
-    radialCurve_eq_intrinsicGeodesic gExt hExt x u
+  have hradial : Exponential.radialCurve gExt x (u : V) = γ :=
+    Intrinsic.radialCurve_eq_intrinsicGeodesic gExt hExt x u
   have huSq : gExt.inner x u u = (riemannianEDistOf gExt x y).toReal ^ 2 := by
     have huLen : Real.sqrt (gExt.inner x u u) = (riemannianEDistOf gExt x y).toReal := by
-      simpa only [riemannianEDistOf, u] using minimizingVec_len gExt hExt x y
+      simpa only [riemannianEDistOf, u] using Comparison.Convexity.minimizingVec_len gExt hExt x y
     rw [← huLen]
     exact (Real.sq_sqrt (metric_inner_self_nonneg gExt x u)).symm
   have hxdom : (show TangentSpace 𝓘(ℝ, V) x from (u : V)) ∈ expDomain gExt x := by
-    rw [expDomain_eq_univ_of_completeSpace gExt hExt x]
+    rw [Intrinsic.expDomain_eq_univ_of_completeSpace gExt hExt x]
     exact mem_univ _
-  apply injective_mfderiv_expMap_of_curvature_upper_bound gExt x (u : V) hxdom hsmall
+  apply ConjugatePoint.injective_mfderiv_expMap_of_curvature_upper_bound gExt x (u : V) hxdom hsmall
   intro t ht v
   rw [hradial]
   have hz : ‖γ t‖ < B := by
     simpa only [Metric.mem_ball, dist_zero_right] using hfence (Ioo_subset_Icc_self ht)
   have hspeed : gExt.inner (γ t)
-      (Variation.curveVelocity γ t) (Variation.curveVelocity γ t) = gExt.inner x u u := by
-    simpa only [γ, minJoin, Variation.curveVelocity] using!
+      (Connection.ParallelTransport.curveVelocity γ t) (Connection.ParallelTransport.curveVelocity γ t) = gExt.inner x u u := by
+    simpa only [γ, Comparison.Convexity.minJoin, Connection.ParallelTransport.curveVelocity] using!
       intrinsicGeodesic_speedSq_eq gExt hExt x u t
   calc
     _ ≤ K * gExt.inner (γ t) v v * gExt.inner (γ t)
-        (Variation.curveVelocity γ t) (Variation.curveVelocity γ t) :=
-      hcurv (γ t) hz v (Variation.curveVelocity γ t)
+        (Connection.ParallelTransport.curveVelocity γ t) (Connection.ParallelTransport.curveVelocity γ t) :=
+      hcurv (γ t) hz v (Connection.ParallelTransport.curveVelocity γ t)
     _ = (K * (riemannianEDistOf gExt x y).toReal ^ 2) * gExt.inner (γ t) v v := by
       rw [hspeed, huSq]
       ring
@@ -679,10 +633,10 @@ theorem hasGeodesicEquationAt_smul_of_framedExpMap_pullback
     (hdom : normalFrame g p (t • z) ∈ expDomain g p) :
     HasGeodesicEquationAt (I := 𝓘(ℝ, E)) gE (fun s => s • z) t := by
   let V : Opens E := ⟨(U : Set E) ∩ (normalFrame g p) ⁻¹' expDomain g p,
-    U.isOpen.inter ((isOpen_expDomain g p).preimage (normalFrame g p).continuous)⟩
+    U.isOpen.inter ((Smoothness.isOpen_expDomain g p).preimage (normalFrame g p).continuous)⟩
   have htV : t • z ∈ V := ⟨ht, hdom⟩
   have hloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) I ∞ (framedExpMap g p) V := by
-    apply isLocalDiffeomorphOn_framedExpMap g p V.isOpen (fun x hx => hx.2)
+    apply Smoothness.isLocalDiffeomorphOn_framedExpMap g p V.isOpen (fun x hx => hx.2)
     intro x hx v w hvw
     by_contra hne
     have hpos := gE.pos x (v - w) (sub_ne_zero.mpr hne)
@@ -719,7 +673,7 @@ theorem hasGeodesicEquationAt_smul_of_framedExpMap_pullback
     apply hasGeodesicEquationAt_expMap_smul
     simpa only [map_smul] using hdom
   have hgeoU : HasGeodesicEquationAt (I := 𝓘(ℝ, E)) (gE.restrictOpen V) γ t := by
-    apply geoEq_of_map_localIso
+    apply Geodesic.Naturality.LocalIsometry.geoEq_of_map_localIso
       (gE.restrictOpen V) g hfU ?_ γ t hγ hgeoMap
     intro x v w
     rw [SmoothRiemannianMetric.restrictOpen_inner]
@@ -733,7 +687,7 @@ theorem hasGeodesicEquationAt_smul_of_framedExpMap_pullback
   have hgeoOn : IsGeodesicOn (I := 𝓘(ℝ, E)) (gE.restrictOpen V) γ {t} := by
     intro s hs
     simpa only [mem_singleton_iff] using hs ▸ hgeoU
-  have hgeoE := ((geodesicOn_open_iff gE V γ {t}).mp hgeoOn) t (mem_singleton t)
+  have hgeoE := ((Geodesic.Naturality.geodesicOn_open_iff gE V γ {t}).mp hgeoOn) t (mem_singleton t)
   exact HasGeodesicEquationAt.congr_of_eventuallyEq_at
     hEq.eq_of_nhds.symm hEq.symm hgeoE
 
@@ -761,8 +715,8 @@ theorem intrinsicGeodesic_zero_eq_smul_of_pullback_extension
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   intrinsicGeodesic gExt hExt (0 : E) z t = t • z := by
   dsimp only
   let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
@@ -777,8 +731,8 @@ theorem intrinsicGeodesic_zero_eq_smul_of_pullback_extension
   let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
   let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
   let : CompleteSpace E := hcomplete.complete
-  let hExt : IsMetricNorm gExt :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
+  let hExt : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm gExt :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm gExt x v
   let U : TopologicalSpace.Opens E := ⟨Metric.ball (0 : E) B, Metric.isOpen_ball⟩
   let O : Set ℝ := (fun s : ℝ => s • z) ⁻¹' (U : Set E)
   have hO : IsOpen O := U.isOpen.preimage (continuous_id.smul continuous_const)
@@ -810,7 +764,7 @@ theorem intrinsicGeodesic_zero_eq_smul_of_pullback_extension
       have hfd : HasFDerivAt (fun s : ℝ => s • z)
           (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) z) 0 := by
         convert (hasFDerivAt_id (0 : ℝ)).smul_const z using 1
-        all_goals rfl
+        rfl
       rw [hfd.fderiv]
       exact one_smul ℝ z
     exact hleft.trans hright.symm
@@ -824,4 +778,4 @@ theorem intrinsicGeodesic_zero_eq_smul_of_pullback_extension
 
 end Radial
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.NormalCoordinates

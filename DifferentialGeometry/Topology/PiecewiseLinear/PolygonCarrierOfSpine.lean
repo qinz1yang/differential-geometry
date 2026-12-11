@@ -3,11 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierCycleCut
-import DifferentialGeometry.Topology.PiecewiseLinear.MaximalPolygonHomologyImage
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCycleResolution
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHurewiczOne
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusInteriorHomology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierCycleCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.MaximalPolygonHomologyImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCycleResolution
+public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
+public import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
+
+@[expose] public section
 
 open Set Topology
 open scoped BigOperators ContinuousMap
@@ -19,18 +26,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 private noncomputable def spineCarrierHomologyInclusion {A B : Set E3} (h : A ⊆ B) :
     integralSingularHomology 1 A →ₗ[ℤ] integralSingularHomology 1 B :=
   integralSingularHomologyMap 1 ⟨inclusion h, continuous_inclusion h⟩
-
-private theorem nonempty_integralFirstHomology_equiv_int {S : Set E3}
-    (hS : IsTopologicalSolidTorus S) : Nonempty (integralSingularHomology 1 S ≃+ ℤ) := by
-  obtain ⟨φ⟩ := hS
-  let D := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1
-  let C := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
-  let p : D := ⟨0, by simp [D]⟩
-  let e : S ≃ₕ C := φ.toHomotopyEquiv.trans
-    ((Homeomorph.prodComm D C).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex C (convex_closedBall _ _) p))
-  exact ⟨((integralSingularHomologyHomotopyEquiv 1 e).trans
-    (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))).toAddEquiv⟩
 
 private theorem carriesFirstHomologyOnto_subset_of_injective {P A S : Set E3}
     (hPS : CarriesFirstHomologyOnto P S) (hPA : P ⊆ A) (hAS : A ⊆ S)
@@ -57,7 +52,7 @@ private theorem carriesFirstHomologyOnto_frontier_inter_of_cutting {S A P Q : Se
   have hPA : P ⊆ A \ S := fun x hx =>
     ⟨hP.1 hx, fun hxS => Set.disjoint_left.mp hPS hx hxS⟩
   obtain ⟨v, hv, hvc, e, he, hev⟩ :=
-    SpineCarrier.exists_frontier_cycle_of_homologous_cycles hS hA q p b
+    PiecewiseLinear.exists_frontier_cycle_of_homologous_cycles hS hA q p b
     (integralSingularChainsIn_mono 1 hQA hq) hqc
     (integralSingularChainsIn_mono 1 hPA hp) hpc hb hbp
   refine ⟨v, hv, hvc, d + e, Submodule.add_mem _ hd he, ?_⟩
@@ -66,7 +61,7 @@ private theorem carriesFirstHomologyOnto_frontier_inter_of_cutting {S A P Q : Se
 
 private theorem carriesFundamentalGroupOnto_of_firstHomology {S G : Set E3}
     (hS : IsTopologicalSolidTorus S) (hG : IsPathConnected G)
-    (hH : CarriesFirstHomologyOnto G S) : CarriesFundamentalGroupOnto G S := by
+    (hH : CarriesFirstHomologyOnto G S) : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto G S := by
   refine ⟨hH.1, fun hGS x γ => ?_⟩
   let i : C(G, S) := ⟨inclusion hGS, continuous_inclusion hGS⟩
   let _ : PathConnectedSpace G := isPathConnected_iff_pathConnectedSpace.mp hG
@@ -81,9 +76,9 @@ private theorem exists_polygon_carrier_of_firstHomology {S U : Set E3}
     (hS : IsCombinatorialSolidTorus S) (hU : IsOpen U)
     (hcarry : CarriesFirstHomologyOnto (frontier S ∩ U) S) :
     ∃ K : Set E3, IsPLSphere 1 K ∧ K ⊆ frontier S ∩ U ∧
-      CarriesFundamentalGroupOnto K S := by
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K S := by
   classical
-  obtain ⟨e⟩ := nonempty_integralFirstHomology_equiv_int hS.1
+  obtain ⟨e⟩ := NullMeridianComplementHomology.nonempty_solidTorus_homology_equiv_int hS.1
   obtain ⟨a, ha⟩ := hcarry.2 hcarry.1 (e.symm 1)
   obtain ⟨c, rfl⟩ := integralOneCycleClass_surjective a
   have hc : spineCarrierHomologyInclusion hcarry.1 (integralOneCycleClass c) = e.symm 1 := ha
@@ -93,7 +88,7 @@ private theorem exists_polygon_carrier_of_firstHomology {S U : Set E3}
     have hh := congrArg e hz
     simp at hh
   obtain ⟨n, G, hG, hGU, cG, m, hdisj, _horient, hsum⟩ :=
-    SpineCarrier.exists_disjoint_oriented_polygons_of_nonzero_cycle hS hU hcarry.1 c hcnz
+    PolygonCycleResolution.exists_disjoint_oriented_polygons_of_nonzero_cycle hS hU hcarry.1 c hcnz
   change spineCarrierHomologyInclusion hcarry.1 (integralOneCycleClass c) =
     ∑ j, m j • spineCarrierHomologyInclusion ((hGU j).trans hcarry.1)
       (integralOneCycleClass (cG j)) at hsum
@@ -135,15 +130,14 @@ theorem exists_polygon_carrier_of_spine {S₁ S₂ T₁ T₂ Z₀ Z₁ : Set (Eu
     (hS₁T₁ : S₁ ⊆ interior T₁) (hS₂T₂ : S₂ ⊆ interior T₂)
     (hZ₁T₁ : IsSpine T₁ Z₁) (hZ₁T₂ : IsSpine T₂ Z₁) (hZ₁S₁ : Z₁ ⊆ interior S₁)
     (hZ₁S₂ : Z₁ ⊆ interior S₂) (hZ₀ : Z₀.Nonempty) (hZ₀S₁ : Z₀ ⊆ interior S₁)
-    (hZ₀S₂ : Disjoint Z₀ S₂) (hZ₀gen : CarriesFundamentalGroupOnto Z₀ S₁) :
+    (hZ₀S₂ : Disjoint Z₀ S₂) (hZ₀gen : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Z₀ S₁) :
     ∃ K : Set (EuclideanSpace ℝ (Fin 3)), IsPLSphere 1 K ∧ K ⊆ frontier S₂ ∩ interior S₁ ∧
-      CarriesFundamentalGroupOnto K S₂ := by
-  have hZ₁gen₁ : CarriesFundamentalGroupOnto Z₁ S₁ :=
+      DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto K S₂ := by
+  have _hZ₁gen₁ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Z₁ S₁ :=
     ⟨hZ₁S₁.trans interior_subset, fun hsub x =>
       (fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus
         hS₁.1 hT₁ hS₁T₁ hZ₁T₁ hsub x).2⟩
-  let _ := hZ₁gen₁
-  have hZ₁gen₂ : CarriesFundamentalGroupOnto Z₁ S₂ :=
+  have hZ₁gen₂ : DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto Z₁ S₂ :=
     ⟨hZ₁S₂.trans interior_subset, fun hsub x =>
       (fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus
         hS₂.1 hT₂ hS₂T₂ hZ₁T₂ hsub x).2⟩

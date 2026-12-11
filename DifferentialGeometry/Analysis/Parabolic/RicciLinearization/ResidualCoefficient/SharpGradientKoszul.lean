@@ -1,15 +1,13 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.PointwiseBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2JetBound
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Curvature.DecompositionMonomialBounds
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
+public import DifferentialGeometry.Geometry.Curvature.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -17,23 +15,17 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -42,7 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private lemma vec3_upd_zero {F : Type*} (a b c z : F) :
     Function.update ![a, b, c] 0 z = ![z, b, c] := by
@@ -59,20 +50,19 @@ private lemma vec3_upd_two {F : Type*} (a b c z : F) :
   funext k
   fin_cases k <;> simp [Function.update]
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma linearizedKoszulCovec_add_fst (g' : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g' 0 2) (x : M) (u u' ζ : TangentSpace I x) :
-    linearizedKoszulCovec (I := I) g' S x (u + u') ζ =
-      linearizedKoszulCovec (I := I) g' S x u ζ +
-        linearizedKoszulCovec (I := I) g' S x u' ζ := by
+    PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x (u + u') ζ =
+      PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x u ζ +
+        PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x u' ζ := by
   apply LinearMap.ext
   intro z
-  rw [LinearMap.add_apply, linearizedKoszulCovec_apply, linearizedKoszulCovec_apply,
-    linearizedKoszulCovec_apply]
-  set G := unitModel (I := I) (M := M) g' 3 (covGrad (I := I) (M := M) g' 0 2 S) x with hG
+  rw [LinearMap.add_apply, PalatiniDecomposition.linearizedKoszulCovec_apply, PalatiniDecomposition.linearizedKoszulCovec_apply,
+    PalatiniDecomposition.linearizedKoszulCovec_apply]
+  set G := Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g' 3 (CovariantGradient.covGrad (I := I) (M := M) g' 0 2 S) x with hG
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have h1 : G ![e ζ, e (u + u'), e z] = G ![e ζ, e u, e z] + G ![e ζ, e u', e z] := by
     have h := G.map_update_add ![e ζ, e u, e z] 1 (e u) (e u')
@@ -87,18 +77,17 @@ lemma linearizedKoszulCovec_add_fst (g' : SmoothRiemannianMetric I M)
   rw [h1, h2, h3]
   ring
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma linearizedKoszulCovec_smul_fst (g' : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g' 0 2) (x : M) (c : ℝ) (u ζ : TangentSpace I x) :
-    linearizedKoszulCovec (I := I) g' S x (c • u) ζ =
-      c • linearizedKoszulCovec (I := I) g' S x u ζ := by
+    PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x (c • u) ζ =
+      c • PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x u ζ := by
   apply LinearMap.ext
   intro z
-  rw [LinearMap.smul_apply, linearizedKoszulCovec_apply, linearizedKoszulCovec_apply]
-  set G := unitModel (I := I) (M := M) g' 3 (covGrad (I := I) (M := M) g' 0 2 S) x with hG
+  rw [LinearMap.smul_apply, PalatiniDecomposition.linearizedKoszulCovec_apply, PalatiniDecomposition.linearizedKoszulCovec_apply]
+  set G := Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g' 3 (CovariantGradient.covGrad (I := I) (M := M) g' 0 2 S) x with hG
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have h1 : G ![e ζ, e (c • u), e z] = c • G ![e ζ, e u, e z] := by
     have h := G.map_update_smul ![e ζ, e u, e z] 1 c (e u)
@@ -114,20 +103,19 @@ lemma linearizedKoszulCovec_smul_fst (g' : SmoothRiemannianMetric I M)
   simp only [smul_eq_mul]
   ring
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma linearizedKoszulCovec_add_snd (g' : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g' 0 2) (x : M) (u ζ ζ' : TangentSpace I x) :
-    linearizedKoszulCovec (I := I) g' S x u (ζ + ζ') =
-      linearizedKoszulCovec (I := I) g' S x u ζ +
-        linearizedKoszulCovec (I := I) g' S x u ζ' := by
+    PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x u (ζ + ζ') =
+      PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x u ζ +
+        PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x u ζ' := by
   apply LinearMap.ext
   intro z
-  rw [LinearMap.add_apply, linearizedKoszulCovec_apply, linearizedKoszulCovec_apply,
-    linearizedKoszulCovec_apply]
-  set G := unitModel (I := I) (M := M) g' 3 (covGrad (I := I) (M := M) g' 0 2 S) x with hG
+  rw [LinearMap.add_apply, PalatiniDecomposition.linearizedKoszulCovec_apply, PalatiniDecomposition.linearizedKoszulCovec_apply,
+    PalatiniDecomposition.linearizedKoszulCovec_apply]
+  set G := Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g' 3 (CovariantGradient.covGrad (I := I) (M := M) g' 0 2 S) x with hG
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have h1 : G ![e (ζ + ζ'), e u, e z] = G ![e ζ, e u, e z] + G ![e ζ', e u, e z] := by
     have h := G.map_update_add ![e ζ, e u, e z] 0 (e ζ) (e ζ')
@@ -142,18 +130,17 @@ lemma linearizedKoszulCovec_add_snd (g' : SmoothRiemannianMetric I M)
   rw [h1, h2, h3]
   ring
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma linearizedKoszulCovec_smul_snd (g' : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g' 0 2) (x : M) (c : ℝ) (u ζ : TangentSpace I x) :
-    linearizedKoszulCovec (I := I) g' S x u (c • ζ) =
-      c • linearizedKoszulCovec (I := I) g' S x u ζ := by
+    PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x u (c • ζ) =
+      c • PalatiniDecomposition.linearizedKoszulCovec (I := I) g' S x u ζ := by
   apply LinearMap.ext
   intro z
-  rw [LinearMap.smul_apply, linearizedKoszulCovec_apply, linearizedKoszulCovec_apply]
-  set G := unitModel (I := I) (M := M) g' 3 (covGrad (I := I) (M := M) g' 0 2 S) x with hG
+  rw [LinearMap.smul_apply, PalatiniDecomposition.linearizedKoszulCovec_apply, PalatiniDecomposition.linearizedKoszulCovec_apply]
+  set G := Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g' 3 (CovariantGradient.covGrad (I := I) (M := M) g' 0 2 S) x with hG
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have h1 : G ![e (c • ζ), e u, e z] = c • G ![e ζ, e u, e z] := by
     have h := G.map_update_smul ![e ζ, e u, e z] 0 c (e ζ)
@@ -169,23 +156,22 @@ lemma linearizedKoszulCovec_smul_snd (g' : SmoothRiemannianMetric I M)
   simp only [smul_eq_mul]
   ring
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma linearizedKoszulCovec_zero_weight (g' : SmoothRiemannianMetric I M) (x : M)
     (u ζ : TangentSpace I x) :
-    linearizedKoszulCovec (I := I) g' (0 : SmoothCcTensor g' 0 2) x u ζ = 0 := by
+    PalatiniDecomposition.linearizedKoszulCovec (I := I) g' (0 : SmoothCcTensor g' 0 2) x u ζ = 0 := by
   apply LinearMap.ext
   intro z
-  rw [linearizedKoszulCovec_apply, LinearMap.zero_apply]
-  have hzero : covGrad (I := I) (M := M) g' 0 2 (0 : SmoothCcTensor g' 0 2) = 0 :=
-    covGrad_zero (I := I) (M := M) g' 0 2
+  rw [PalatiniDecomposition.linearizedKoszulCovec_apply, LinearMap.zero_apply]
+  have hzero : CovariantGradient.covGrad (I := I) (M := M) g' 0 2 (0 : SmoothCcTensor g' 0 2) = 0 :=
+    CovariantGradient.covGrad_zero (I := I) (M := M) g' 0 2
   rw [hzero]
   have hunit : ∀ v : Fin 3 → E,
-      unitModel (I := I) (M := M) g' 3 (0 : SmoothCcTensor g' 0 3) x v = 0 := by
+      Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g' 3 (0 : SmoothCcTensor g' 0 3) x v = 0 := by
     intro v
-    rw [unitModel]
+    rw [Spectral.Tensor.CovGrad.UnitModel.unitModel]
     have h0 : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
         (0 : SmoothCcTensor g' 0 3).toSection x) = 0 := rfl
     rw [h0, zero_apply, Tensor0SSpace.toModel_zero]
@@ -195,12 +181,12 @@ lemma linearizedKoszulCovec_zero_weight (g' : SmoothRiemannianMetric I M) (x : M
 
 def sharpRaisedKoszulVec (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (x : M) (u ζ : TangentSpace I x) : TangentSpace I x :=
-  DifferentialGeometry.Geometry.Operator.metricSharp (I := I) g₁ x
-    (linearizedKoszulCovec (I := I) g₀ S x u ζ)
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g₁ x
+    (PalatiniDecomposition.linearizedKoszulCovec (I := I) g₀ S x u ζ)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma sharpRaisedKoszulVec_add_fst (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (u u' ζ : TangentSpace I x) :
     sharpRaisedKoszulVec (I := I) g₀ g₁ S x (u + u') ζ =
@@ -208,24 +194,24 @@ lemma sharpRaisedKoszulVec_add_fst (g₀ g₁ : SmoothRiemannianMetric I M)
         sharpRaisedKoszulVec (I := I) g₀ g₁ S x u' ζ := by
   rw [sharpRaisedKoszulVec, sharpRaisedKoszulVec, sharpRaisedKoszulVec,
     linearizedKoszulCovec_add_fst,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def, map_add]
+    DifferentialGeometry.Geometry.Metric.metricSharp_def,
+    DifferentialGeometry.Geometry.Metric.metricSharp_def,
+    DifferentialGeometry.Geometry.Metric.metricSharp_def, map_add]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma sharpRaisedKoszulVec_smul_fst (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (c : ℝ) (u ζ : TangentSpace I x) :
     sharpRaisedKoszulVec (I := I) g₀ g₁ S x (c • u) ζ =
       c • sharpRaisedKoszulVec (I := I) g₀ g₁ S x u ζ := by
   rw [sharpRaisedKoszulVec, sharpRaisedKoszulVec, linearizedKoszulCovec_smul_fst,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def, map_smul]
+    DifferentialGeometry.Geometry.Metric.metricSharp_def,
+    DifferentialGeometry.Geometry.Metric.metricSharp_def, map_smul]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma sharpRaisedKoszulVec_add_snd (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (u ζ ζ' : TangentSpace I x) :
     sharpRaisedKoszulVec (I := I) g₀ g₁ S x u (ζ + ζ') =
@@ -233,29 +219,29 @@ lemma sharpRaisedKoszulVec_add_snd (g₀ g₁ : SmoothRiemannianMetric I M)
         sharpRaisedKoszulVec (I := I) g₀ g₁ S x u ζ' := by
   rw [sharpRaisedKoszulVec, sharpRaisedKoszulVec, sharpRaisedKoszulVec,
     linearizedKoszulCovec_add_snd,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def, map_add]
+    DifferentialGeometry.Geometry.Metric.metricSharp_def,
+    DifferentialGeometry.Geometry.Metric.metricSharp_def,
+    DifferentialGeometry.Geometry.Metric.metricSharp_def, map_add]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma sharpRaisedKoszulVec_smul_snd (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (c : ℝ) (u ζ : TangentSpace I x) :
     sharpRaisedKoszulVec (I := I) g₀ g₁ S x u (c • ζ) =
       c • sharpRaisedKoszulVec (I := I) g₀ g₁ S x u ζ := by
   rw [sharpRaisedKoszulVec, sharpRaisedKoszulVec, linearizedKoszulCovec_smul_snd,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def, map_smul]
+    DifferentialGeometry.Geometry.Metric.metricSharp_def,
+    DifferentialGeometry.Geometry.Metric.metricSharp_def, map_smul]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma sharpRaisedKoszulVec_zero_weight (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (u ζ : TangentSpace I x) :
     sharpRaisedKoszulVec (I := I) g₀ g₁ (0 : SmoothCcTensor g₀ 0 2) x u ζ = 0 := by
   rw [sharpRaisedKoszulVec, linearizedKoszulCovec_zero_weight,
-    DifferentialGeometry.Geometry.Operator.metricSharp_def, map_zero]
+    DifferentialGeometry.Geometry.Metric.metricSharp_def, map_zero]
 
 def sharpGradKoszulKernelBilin (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (p q : TangentSpace I x) :
@@ -263,46 +249,46 @@ def sharpGradKoszulKernelBilin (g₀ g₁ : SmoothRiemannianMetric I M)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
     { toFun := fun v0 =>
-        (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
+        (g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x p
             (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0))
           + (g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)).comp
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p))
-        - (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
+              (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x p))
+        - (g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v0
             (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p))
           + (g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)).comp
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0))
+              (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v0))
       map_add' := fun v0 v0' => by
         rw [sharpRaisedKoszulVec_add_snd, map_add, map_add, map_add,
           ContinuousLinearMap.add_comp,
-          show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (v0 + v0') =
-            PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 +
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0' from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_add v0 v0',
+          show DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (v0 + v0') =
+            DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v0 +
+              DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v0' from
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x).map_add v0 v0',
           add_apply, map_add, ContinuousLinearMap.comp_add]
         abel
       map_smul' := fun c v0 => by
         rw [RingHom.id_apply, sharpRaisedKoszulVec_smul_snd, map_smul, map_smul, map_smul,
           ContinuousLinearMap.smul_comp,
-          show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • v0) =
-            c • PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_smul c v0,
+          show DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (c • v0) =
+            c • DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v0 from
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x).map_smul c v0,
           smul_apply, map_smul, ContinuousLinearMap.comp_smul]
         rw [smul_sub, smul_add, smul_add] }
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 @[simp] lemma sharpGradKoszulKernelBilin_apply (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (p q v0 v1 : TangentSpace I x) :
     sharpGradKoszulKernelBilin (I := I) g₀ g₁ S x p q v0 v1 =
-      (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
+      (g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x p
           (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)) v1
         + g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q v0)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1))
-      - (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x p v1))
+      - (g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v0
           (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)) v1
         + g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x q p)
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)) := by
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x v0 v1)) := by
   rw [sharpGradKoszulKernelBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk, sub_apply, add_apply,
     add_apply, ContinuousLinearMap.comp_apply,
@@ -337,10 +323,10 @@ def frameSharpGradKoszulKernel (g₀ g₁ : SmoothRiemannianMetric I M)
         simp only [LinearMap.coe_mk, AddHom.coe_mk]
         rw [sharpGradKoszulKernelBilin_apply, sharpGradKoszulKernelBilin_apply,
           sharpGradKoszulKernelBilin_apply, sharpRaisedKoszulVec_add_snd,
-          show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p + p') =
-            PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p +
-              PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p' from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_add p p']
+          show DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (p + p') =
+            DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x p +
+              DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x p' from
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x).map_add p p']
         simp only [map_add, add_apply]
         ring
       map_smul' := fun c p => by
@@ -351,15 +337,15 @@ def frameSharpGradKoszulKernel (g₀ g₁ : SmoothRiemannianMetric I M)
         simp only [LinearMap.coe_mk, AddHom.coe_mk]
         rw [sharpGradKoszulKernelBilin_apply, sharpGradKoszulKernelBilin_apply,
           sharpRaisedKoszulVec_smul_snd,
-          show PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (c • p) =
-            c • PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p from
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).map_smul c p]
+          show DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (c • p) =
+            c • DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x p from
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x).map_smul c p]
         simp only [map_smul, smul_apply, smul_eq_mul]
         ring }
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 @[simp] lemma frameSharpGradKoszulKernel_apply (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (v0 v1 p q : TangentSpace I x) :
     frameSharpGradKoszulKernel (I := I) g₀ g₁ S x v0 v1 p q =
@@ -375,7 +361,7 @@ def sharpGradKoszulSummandFib (g₀ g₁ : SmoothRiemannianMetric I M)
     { toFun := fun D =>
         (Tensor0SSpace.toModel D ![(p : E), (q : E)]) •
           Tensor0SSpace.ofModel (I := I) (x := x)
-            (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel E (sharpGradKoszulKernelBilin (I := I) g₀ g₁ S x p q))
+            (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel E (sharpGradKoszulKernelBilin (I := I) g₀ g₁ S x p q))
       map_add' := fun D D' => by
         rw [Tensor0SSpace.toModel_add, add_apply, add_smul]
       map_smul' := fun c D => by
@@ -384,7 +370,7 @@ def sharpGradKoszulSummandFib (g₀ g₁ : SmoothRiemannianMetric I M)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 @[simp] lemma sharpGradKoszulSummandFib_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (x : M) (p q : TangentSpace I x)
     (D : Tensor0SSpace 2 I x) (v : Fin 2 → E) :
@@ -406,7 +392,7 @@ def sharpGradKoszulBiContrFibFixedFrame (g₀ g₁ : SmoothRiemannianMetric I M)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma sharpGradKoszulBiContrFibFixedFrame_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M)
@@ -430,14 +416,15 @@ lemma sharpGradKoszulBiContrFibFixedFrame_toModel (g₀ g₁ : SmoothRiemannianM
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma unitValueCovGrad3_contMDiff (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 3 ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SSpace 3 I z) y
         ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 3 I y from
-          (covGrad (I := I) (M := M) g₀ 0 2 S).toSection y)
-          (unitZeroSec (I := I) (M := M) y))) := by
+          (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S).toSection y)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y))) := by
   exact ContMDiff.clm_bundle_apply (𝕜 := ℝ) (n := (∞ : WithTop ℕ∞))
     (F₁ := Tensor0SModel 0 ℝ E) (F₂ := Tensor0SModel 3 ℝ E)
     (E₁ := fun z : M => Tensor0SSpace 0 I z)
@@ -445,28 +432,28 @@ private lemma unitValueCovGrad3_contMDiff (g₀ : SmoothRiemannianMetric I M)
     (IM := I) (IB := I) (b := id)
     (ϕ := fun y : M =>
       (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 3 I y from
-        (covGrad (I := I) (M := M) g₀ 0 2 S).toSection y))
-    (v := fun y : M => unitZeroSec (I := I) (M := M) y)
-    (covGrad (I := I) (M := M) g₀ 0 2 S).toSection.contMDiff
-    (unitZeroSec (I := I) (M := M)).contMDiff
+        (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S).toSection y))
+    (v := fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y)
+    (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S).toSection.contMDiff
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M)).contMDiff
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma linearizedKoszulCovec_basis_contMDiffOn_smoothTensor
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (α : M) (j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
-        linearizedKoszulCovec (I := I) g₀ S b (Z b) (Y b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        PalatiniDecomposition.linearizedKoszulCovec (I := I) g₀ S b (Z b) (Y b)
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (chartAt H α).source := by
   classical
   set W₃ : ∀ b : M, Tensor0SSpace 3 I b := fun b =>
     (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 3 I b from
-      (covGrad (I := I) (M := M) g₀ 0 2 S).toSection b)
-      (unitZeroSec (I := I) (M := M) b) with hW₃def
+      (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S).toSection b)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) with hW₃def
   have hW₃ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 3 ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SSpace 3 I z) y (W₃ y)) :=
@@ -477,8 +464,8 @@ private lemma linearizedKoszulCovec_basis_contMDiffOn_smoothTensor
     rw [trivializationAt_baseSet_eq_chartAt_source]
     exact hb
   have hbasisAt : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun y => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y)) b := by
-    have h := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α j
+      (T% (fun y => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y)) b := by
+    have h := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α j
     have hopen : IsOpen (trivializationAt E (TangentSpace I) α).baseSet :=
       (trivializationAt E (TangentSpace I) α).open_baseSet
     exact (h b hb_base).contMDiffAt (hopen.mem_nhds hb_base)
@@ -486,23 +473,23 @@ private lemma linearizedKoszulCovec_basis_contMDiffOn_smoothTensor
       (_ : ∀ i, ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞ (T% (v i)) b),
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞
         (fun y : M => W₃ y (fun i : Fin 3 => v i y)) b :=
-    fun v hv => TensorMultilinear.contMDiffAt_section_apply (n := 3) W₃
+    fun v hv => Multilinear.Bundle.contMDiffAt_section_apply (n := 3) W₃
       (hW₃.contMDiffAt) v hv
-  have h1 := hEval ![fun y => Y y, fun y => Z y, fun y => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y]
+  have h1 := hEval ![fun y => Y y, fun y => Z y, fun y => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y]
     (by
       intro i
       fin_cases i
       · exact Y.contMDiff.contMDiffAt
       · exact Z.contMDiff.contMDiffAt
       · exact hbasisAt)
-  have h2 := hEval ![fun y => Z y, fun y => Y y, fun y => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y]
+  have h2 := hEval ![fun y => Z y, fun y => Y y, fun y => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y]
     (by
       intro i
       fin_cases i
       · exact Z.contMDiff.contMDiffAt
       · exact Y.contMDiff.contMDiffAt
       · exact hbasisAt)
-  have h3 := hEval ![fun y => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y, fun y => Y y, fun y => Z y]
+  have h3 := hEval ![fun y => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y, fun y => Y y, fun y => Z y]
     (by
       intro i
       fin_cases i
@@ -513,72 +500,72 @@ private lemma linearizedKoszulCovec_basis_contMDiffOn_smoothTensor
       (fun y : M => (1 / 2 : ℝ) *
         (W₃ y
             (fun i : Fin 3 => (![fun y' => Y y', fun y' => Z y',
-              fun y' => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y'] : Fin 3 → ∀ y' : M,
+              fun y' => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y'] : Fin 3 → ∀ y' : M,
                 TangentSpace I y') i y)
           + W₃ y
               (fun i : Fin 3 => (![fun y' => Z y', fun y' => Y y',
-                fun y' => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y'] : Fin 3 → ∀ y' : M,
+                fun y' => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y'] : Fin 3 → ∀ y' : M,
                   TangentSpace I y') i y)
           - W₃ y
-              (fun i : Fin 3 => (![fun y' => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y',
+              (fun i : Fin 3 => (![fun y' => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y',
                 fun y' => Y y', fun y' => Z y'] : Fin 3 → ∀ y' : M,
                   TangentSpace I y') i y))) b :=
     ContMDiffAt.mul contMDiffAt_const ((h1.add h2).sub h3)
   refine (hcomb.congr_of_eventuallyEq ?_).contMDiffWithinAt
   filter_upwards with y
-  rw [linearizedKoszulCovec_apply]
+  rw [PalatiniDecomposition.linearizedKoszulCovec_apply]
   have hUM : ∀ v : Fin 3 → TangentSpace I y,
-      unitModel (I := I) (M := M) g₀ 3 (covGrad (I := I) (M := M) g₀ 0 2 S) y
+      Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) y
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) y (v i)) =
         W₃ y v := fun _ => rfl
-  have hUM1 : unitModel (I := I) (M := M) g₀ 3
-      (covGrad (I := I) (M := M) g₀ 0 2 S) y
+  have hUM1 : Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3
+      (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) y
         ![tangentSpaceModelContinuousLinearEquiv (I := I) y (Y y),
           tangentSpaceModelContinuousLinearEquiv (I := I) y (Z y),
           tangentSpaceModelContinuousLinearEquiv (I := I) y
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y)] =
-      W₃ y ![Y y, Z y, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y] := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y)] =
+      W₃ y ![Y y, Z y, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y] := by
     rw [show ![tangentSpaceModelContinuousLinearEquiv (I := I) y (Y y),
         tangentSpaceModelContinuousLinearEquiv (I := I) y (Z y),
         tangentSpaceModelContinuousLinearEquiv (I := I) y
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y)] =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y)] =
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) y
-          (![Y y, Z y, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y] i)) by
+          (![Y y, Z y, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y] i)) by
       funext i
       fin_cases i <;> rfl]
-    exact hUM ![Y y, Z y, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y]
-  have hUM2 : unitModel (I := I) (M := M) g₀ 3
-      (covGrad (I := I) (M := M) g₀ 0 2 S) y
+    exact hUM ![Y y, Z y, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y]
+  have hUM2 : Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3
+      (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) y
         ![tangentSpaceModelContinuousLinearEquiv (I := I) y (Z y),
           tangentSpaceModelContinuousLinearEquiv (I := I) y (Y y),
           tangentSpaceModelContinuousLinearEquiv (I := I) y
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y)] =
-      W₃ y ![Z y, Y y, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y] := by
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y)] =
+      W₃ y ![Z y, Y y, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y] := by
     rw [show ![tangentSpaceModelContinuousLinearEquiv (I := I) y (Z y),
         tangentSpaceModelContinuousLinearEquiv (I := I) y (Y y),
         tangentSpaceModelContinuousLinearEquiv (I := I) y
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y)] =
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y)] =
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) y
-          (![Z y, Y y, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y] i)) by
+          (![Z y, Y y, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y] i)) by
       funext i
       fin_cases i <;> rfl]
-    exact hUM ![Z y, Y y, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y]
-  have hUM3 : unitModel (I := I) (M := M) g₀ 3
-      (covGrad (I := I) (M := M) g₀ 0 2 S) y
+    exact hUM ![Z y, Y y, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y]
+  have hUM3 : Spectral.Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3
+      (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S) y
         ![tangentSpaceModelContinuousLinearEquiv (I := I) y
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y),
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y),
           tangentSpaceModelContinuousLinearEquiv (I := I) y (Y y),
           tangentSpaceModelContinuousLinearEquiv (I := I) y (Z y)] =
-      W₃ y ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y, Y y, Z y] := by
+      W₃ y ![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y, Y y, Z y] := by
     rw [show ![tangentSpaceModelContinuousLinearEquiv (I := I) y
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y),
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y),
         tangentSpaceModelContinuousLinearEquiv (I := I) y (Y y),
         tangentSpaceModelContinuousLinearEquiv (I := I) y (Z y)] =
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) y
-          (![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y, Y y, Z y] i)) by
+          (![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y, Y y, Z y] i)) by
       funext i
       fin_cases i <;> rfl]
-    exact hUM ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j y, Y y, Z y]
+    exact hUM ![DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j y, Y y, Z y]
   rw [hUM1, hUM2, hUM3]
   congr 1
   congr 1
@@ -593,10 +580,9 @@ private lemma linearizedKoszulCovec_basis_contMDiffOn_smoothTensor
     funext i
     fin_cases i <;> rfl
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 lemma sharpRaisedKoszulVec_section_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2)
     (U Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -604,12 +590,12 @@ lemma sharpRaisedKoszulVec_section_contMDiff (g₀ g₁ : SmoothRiemannianMetric
       (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (U b) (Z b))) := by
   apply DifferentialGeometry.Geometry.Operator.metricSharp_contMDiff_total (I := I) g₁
-    (cv := fun b : M => linearizedKoszulCovec (I := I) g₀ S b (U b) (Z b))
+    (cv := fun b : M => PalatiniDecomposition.linearizedKoszulCovec (I := I) g₀ S b (U b) (Z b))
   intro α j
   exact linearizedKoszulCovec_basis_contMDiffOn_smoothTensor (I := I) (M := M) g₀ S Z U α j
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem sharpGradKoszulKernelBilin_homSection_contMDiff
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     {p q : Π b : M, TangentSpace I b}
@@ -639,57 +625,57 @@ theorem sharpGradKoszulKernelBilin_homSection_contMDiff
       ⟨fun b => q b, hq⟩ ⟨fun b => p b, hp⟩
     exact h
   have hApΨ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b)
+      (T% (fun b : M => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ b (p b)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (V0 b)))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hp hΨqV
+    DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_contMDiff (I := I) g₁ g₀ hp hΨqV
   have hApW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b) (W b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ hp W.contMDiff
+      (T% (fun b : M => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ b (p b) (W b))) :=
+    DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_contMDiff (I := I) g₁ g₀ hp W.contMDiff
   have hAVΨ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b)
+      (T% (fun b : M => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ b (V0 b)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (p b)))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff hΨqp
+    DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff hΨqp
   have hAVW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b) (W b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff W.contMDiff
+      (T% (fun b : M => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ b (V0 b) (W b))) :=
+    DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference_contMDiff (I := I) g₁ g₀ V0.contMDiff W.contMDiff
   have hs1 : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x)
+      (fun x : M => g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (p x)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (V0 x))) (W x)) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b)
+      ⟨fun b => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ b (p b)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (V0 b)), hApΨ⟩
       ⟨fun b => W b, W.contMDiff⟩
   have hs2 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (V0 x))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x) (W x))) :=
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (p x) (W x))) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
       ⟨fun b => sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (V0 b), hΨqV⟩
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (p b) (W b), hApW⟩
+      ⟨fun b => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ b (p b) (W b), hApW⟩
   have hs3 : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x)
+      (fun x : M => g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (V0 x)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (p x))) (W x)) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b)
+      ⟨fun b => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ b (V0 b)
         (sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (p b)), hAVΨ⟩
       ⟨fun b => W b, W.contMDiff⟩
   have hs4 : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (p x))
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x))) :=
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x))) :=
     contMDiff_g_inner_of_smooth_sections (I := I) g₁
       ⟨fun b => sharpRaisedKoszulVec (I := I) g₀ g₁ S b (q b) (p b), hΨqp⟩
-      ⟨fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (V0 b) (W b), hAVW⟩
+      ⟨fun b => DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ b (V0 b) (W b), hAVW⟩
   have h_scalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x)
+      (fun x : M => (g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (p x)
           (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (V0 x))) (W x)
         + g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (V0 x))
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (p x) (W x)))
-        - (g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x)
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (p x) (W x)))
+        - (g₁.inner x (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (V0 x)
             (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (p x))) (W x)
           + g₁.inner x (sharpRaisedKoszulVec (I := I) g₀ g₁ S x (q x) (p x))
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x)))) :=
+              (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (V0 x) (W x)))) :=
     (hs1.add hs2).sub (hs3.add hs4)
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change sharpGradKoszulKernelBilin (I := I) g₀ g₁ S y (p y) (q y) (V0 y) (W y) =
@@ -698,7 +684,7 @@ theorem sharpGradKoszulKernelBilin_homSection_contMDiff
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem sharpGradKoszulBiContrFibFixedFrame_apply_section_contMDiff
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
@@ -717,7 +703,7 @@ theorem sharpGradKoszulBiContrFibFixedFrame_apply_section_contMDiff
     intro a b
     have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
         (fun x : M => Tensor0SSpace.toModel (Y x) ![(B a x : E), (B b x : E)]) := by
-      have h := TensorMultilinear.contMDiff_section_apply (n := 2)
+      have h := Multilinear.Bundle.contMDiff_section_apply (n := 2)
         (fun b' => Y b') Y.contMDiff
         (![fun z => B a z, fun z => B b z])
         (by
@@ -730,7 +716,7 @@ theorem sharpGradKoszulBiContrFibFixedFrame_apply_section_contMDiff
       congr 1
       funext i
       fin_cases i <;> rfl
-    have hbilin := contMDiff_bilinSection_of_homSection (I := I)
+    have hbilin := Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.contMDiff_bilinSection_of_homSection (I := I)
       (fun x => sharpGradKoszulKernelBilin (I := I) g₀ g₁ S x (B a x) (B b x))
       (sharpGradKoszulKernelBilin_homSection_contMDiff (I := I) g₀ g₁ S (hB a) (hB b))
     have hsmul := ContMDiff.smul_section (f := fun x : M =>
@@ -788,7 +774,7 @@ theorem sharpGradKoszulBiContrFibFixedFrame_apply_section_contMDiff
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem sharpGradKoszulBiContrFibFixedFrame_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
@@ -812,7 +798,7 @@ def sharpGradKoszulBiContrFib (g₀ g₁ : SmoothRiemannianMetric I M)
   sharpGradKoszulBiContrFibFixedFrame (I := I) g₀ g₁ S (smoothOrthoFrame (I := I) g₁ x) x
 
 omit [BoundarylessManifold I M] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem sharpGradKoszulBiContrFib_eq_fixedFrame_on_neighborhood
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) (x₀ : M)
     {y : M} (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
@@ -834,7 +820,7 @@ theorem sharpGradKoszulBiContrFib_eq_fixedFrame_on_neighborhood
   let vt : Fin 2 → TangentSpace I y := fun i =>
     (tangentSpaceModelContinuousLinearEquiv (I := I) y).symm (v i)
   let Dmodel : E →L[ℝ] E →L[ℝ] ℝ :=
-    (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel E).symm (Tensor0SSpace.toModel D)
+    (DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel E).symm (Tensor0SSpace.toModel D)
   let Dd : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
     (((Dmodel.comp e).flip.comp e).flip)
   with_unfolding_all
@@ -874,19 +860,20 @@ theorem sharpGradKoszulBiContrFib_eq_fixedFrame_on_neighborhood
     dsimp only [Dd, Dmodel, e]
     rw [ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
-      DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply]
+      DifferentialGeometry.Analysis.Multilinear.Curry.biForm₂ToModel_symm_apply]
     rw [mul_comm]
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
-  exact double_frame_bilin_trace_indep (I := I) g₁ y
+  exact DifferentialGeometry.Geometry.Curvature.metric_doubleOrthonormalContraction_independent
+    (I := I) (M := M) g₁ y
     (frameSharpGradKoszulKernel (I := I) g₀ g₁ S y (vt 0) (vt 1)) Dd
     (fun a => smoothOrthoFrame (I := I) g₁ y a y)
     (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g₁ y i j)
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g₁ x₀ hy i j)
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem sharpGradKoszulBiContrFib_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 2 2 ℝ E)) ∞
@@ -919,15 +906,14 @@ def ricciCovariantTermSharpGradKoszulResidualField (g₀ g₁ : SmoothRiemannian
       contMDiff_toFun := sharpGradKoszulBiContrFib_contMDiff (I := I) g₀ g₁ S }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 @[simp] theorem ricciCovariantTermSharpGradKoszulResidualField_toSection
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) (x : M) :
     (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀ g₁ S).toSection x =
       (show TensorRSSpace 2 2 I x from
         TensorRSSpace.ofCLM (sharpGradKoszulBiContrFib (I := I) g₀ g₁ S x)) := rfl
 
-
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem ricciCovariantTermSharpGradKoszulResidualField_zero_weight
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀ g₁
@@ -976,9 +962,9 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_zero_weight
   rw [hzero]
   rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient
 
 end

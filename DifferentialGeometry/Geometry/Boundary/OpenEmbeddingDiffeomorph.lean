@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+
+@[expose] public section
 
 noncomputable section
 open Set Topology
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H W F H' M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

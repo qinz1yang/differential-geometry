@@ -1,6 +1,13 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Horosphere
-import Mathlib.Topology.Algebra.Order.Field
+module
+
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
+
+public section
 
 open scoped Topology
 

@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassification
-import DifferentialGeometry.Topology.Connected.FinitePartitions
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+public import DifferentialGeometry.Topology.Connected.FinitePartitions
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
@@ -14,13 +17,13 @@ universe u
 def closedCollapseHypotheses (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (w₀ : ℝ) : Prop :=
   W.model.boundary W.Carrier = ∅ ∧
-    (∀ p, volumeCollapsedAtCurvatureScale g w₀ p) ∧
-    curvatureDerivativesControlled g K A w₀
+    (∀ p, Curvature.CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale g w₀ p) ∧
+    Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A w₀
 
 def boundaryCollapseHypotheses (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (w₀ : ℝ) : Prop :=
   Nonempty (NearlyCuspidalBoundary W g K w₀) ∧
-    boundaryVolumeCollapsed W g w₀ ∧ curvatureDerivativesControlled g K A w₀
+    boundaryVolumeCollapsed W g w₀ ∧ Curvature.CurvatureRadius.VolumeScale.curvatureDerivativesControlled g K A w₀
 
 def staticCollapseHypotheses (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (w₀ : ℝ) : Prop :=
@@ -29,8 +32,8 @@ def staticCollapseHypotheses (W : CompactCarrier.{u})
 theorem volumeCollapsedAtCurvatureScale_mono
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
     {w₁ w₂ : ℝ} (hw : w₁ ≤ w₂) (p : W.Carrier)
-    (h : volumeCollapsedAtCurvatureScale g w₁ p) :
-    volumeCollapsedAtCurvatureScale g w₂ p := by
+    (h : Curvature.CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale g w₁ p) :
+    Curvature.CurvatureRadius.VolumeScale.volumeCollapsedAtCurvatureScale g w₂ p := by
   intro r hr hR
   exact (h r hr hR).trans (ENNReal.ofReal_le_ofReal
     (mul_le_mul_of_nonneg_right hw (pow_nonneg hr.le 3)))
@@ -41,7 +44,7 @@ theorem closedCollapseHypotheses_mono
     (h : closedCollapseHypotheses W g K A w₁) :
     closedCollapseHypotheses W g K A w₂ := by
   exact ⟨h.1, fun p => volumeCollapsedAtCurvatureScale_mono g hw p (h.2.1 p),
-    curvatureDerivativesControlled_mono_threshold g K A hw h.2.2⟩
+    Curvature.CurvatureRadius.curvatureDerivativesControlled_mono_threshold g K A hw h.2.2⟩
 
 theorem boundaryCollapseHypotheses_mono
     {W : CompactCarrier.{u}} (g : SmoothRiemannianMetric W.model W.Carrier)
@@ -50,7 +53,7 @@ theorem boundaryCollapseHypotheses_mono
     boundaryCollapseHypotheses W g K A w₂ := by
   obtain ⟨⟨B⟩, hvol, hder⟩ := h
   exact ⟨⟨B.weaken hw⟩, fun p hp => volumeCollapsedAtCurvatureScale_mono g hw p (hvol p hp),
-    curvatureDerivativesControlled_mono_threshold g K A hw hder⟩
+    Curvature.CurvatureRadius.curvatureDerivativesControlled_mono_threshold g K A hw hder⟩
 
 theorem not_boundaryCollapseHypotheses_of_boundary_empty (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ)
     (A : ℝ → ℝ) (w₀ : ℝ) (h : W.model.boundary W.Carrier = ∅) :
@@ -70,11 +73,11 @@ theorem staticCollapseHypotheses_exclusive (W : CompactCarrier.{u})
 
 end DifferentialGeometry.Geometry.Collapse
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 open DifferentialGeometry.Geometry.Collapse
 universe u
 
-theorem RawGraphPresentation.external_matching {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
+theorem external_matching {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {K : ℕ} {δ : ℝ} (G : RawGraphPresentation W) (B : NearlyCuspidalBoundary W g K δ) :
     ∃ e : Fin B.count ≃ Fin G.externalCount,
       ∀ i, Set.range (G.external.torusMap (e i)) = B.component i := by
@@ -95,11 +98,9 @@ theorem RawGraphPresentation.external_matching {W : CompactCarrier.{u}} {g : Smo
     (B.covers.trans G.external_exhausted)
   exact ⟨e, fun i => (he i).symm⟩
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.RawGraphPresentation
 
 namespace DifferentialGeometry.Geometry.Collapse
 universe u
-
-
 
 end DifferentialGeometry.Geometry.Collapse

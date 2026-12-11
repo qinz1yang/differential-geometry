@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+
+@[expose] public section
 
 noncomputable section
 
@@ -71,6 +75,5 @@ theorem exists_pos_forall_riemannianEDistOf_lt_of_norm_sub_lt
     by_contra hle
     exact absurd (hδ (x, y) (not_lt.mp hle)) (not_le.mpr hxy)
   simpa only [hdist x y] using hlt
-
 
 end DifferentialGeometry.SmoothRiemannianMetric

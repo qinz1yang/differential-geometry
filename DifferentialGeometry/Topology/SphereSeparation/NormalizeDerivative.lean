@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.Normed.Module.Normalize
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.Normed.Module.Normalize
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -57,7 +61,6 @@ theorem fderiv_normalize_of_norm_eq_one {x : E} (hx : ‖x‖ = 1) :
     fderiv ℝ NormedSpace.normalize x = unitSphereTangentProjection x := by
   rw [show NormedSpace.normalize = (fun y : E => ‖y‖⁻¹ • y) by rfl]
   exact (hasFDerivAt_normalize_of_norm_eq_one hx).fderiv
-
 
 theorem unitSphereTangentProjection_apply_self
     {x : E} (hx : ‖x‖ = 1) :

@@ -1,10 +1,14 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -45,4 +49,4 @@ theorem support_meeting_ball_buffer {p q : X} {r rj L c b : ℝ} {S U : Set X}
   rw [dist_comm y x] at ht
   nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.TypeTags.Finite
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Index
+module
+
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.GroupTheory.Index
+
+@[expose] public section
 
 namespace DifferentialGeometry.Algebra.Group
 

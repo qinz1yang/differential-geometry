@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.ParsevalTrace
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
 
 noncomputable section
 
 set_option autoImplicit false
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open Bundle Manifold DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry
@@ -20,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable def tangentExt
+noncomputable def tangentExt
     (x : M) (v : TangentSpace I x) :
     ContMDiffSection I E ∞ (TangentSpace I : M -> Type _) :=
   ContMDiffSection.mk
@@ -40,7 +45,7 @@ private theorem nablaRiemannOp_eq_curvCov
     (g : SmoothRiemannianMetric I M) (x : M)
     (D X Y Z : TangentSpace I x) :
     nablaRiemannOp (I := I) g x D X Y Z =
-      curvCovDerivOpAt (I := I) (LeviCivita (I := I) g)
+      curvCovDerivOpAt (I := I) (leviCivitaConnection (I := I) g)
         (tangentExt (I := I) x D)
         (tangentExt (I := I) x X)
         (tangentExt (I := I) x Y)
@@ -53,9 +58,9 @@ theorem canNablaRm_apply
     (D X Y Z W : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
     (x : M) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -63,9 +68,9 @@ theorem canNablaRm_apply
         4 cov Rm04 x (vec5 (I := I) (D x) (X x) (Y x) (Z x) (W x)) =
       g.inner x (W x) (curvCovDerivOpAt (I := I) cov D X Y Z x) := by
   classical
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
   let Rm04 : Tensor04Section (I := I) (M := M) :=
     CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -114,7 +119,7 @@ theorem canNablaRm_apply
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       4 cov D Rm04 x (vec4 (I := I) (X x) (Y x) (Z x) (W x))
   have heval :=
-    nabla0SFun_eval_smooth_slots
+    TensorNabla.Regularity.nabla0SFun_eval_smooth_slots
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       cov D slots Rm04 x
   have hfun :
@@ -136,7 +141,7 @@ theorem canNablaRm_apply
   have hmetric :=
     IsMetricCompatible.mvfderiv_inner
       (I := I) (x := x)
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
       (D x) hWmd hRmd
   have hderiv :
       mvfderiv (I := I)
@@ -228,14 +233,14 @@ theorem canNablaRm_apply
   calc
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov Rm04 x (vec5 (I := I) (D x) (X x) (Y x) (Z x) (W x)) =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov D Rm04 x (vec4 (I := I) (X x) (Y x) (Z x) (W x)) := by
           rw [show vec5 (I := I) (D x) (X x) (Y x) (Z x) (W x) =
               Fin.cons (D x) (vec4 (I := I) (X x) (Y x) (Z x) (W x)) by
             funext a
             fin_cases a <;> rfl]
           exact htotal
-    _ = nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    _ = TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         4 cov D Rm04 x (fun a : Fin 4 => slots a x) := by
           congr 1
           funext a
@@ -257,9 +262,9 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem nablaRm04_apply
     (g : SmoothRiemannianMetric I M) (x : M)
     (D X Y Z W : TangentSpace I x) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Rm04 : Tensor04Section (I := I) (M := M) :=
       CovariantDerivative.rm04Section (I := I) g cov hcov
@@ -279,7 +284,6 @@ theorem nablaRm04_apply
   have hWs : Ws x = W := smoothExtensionTangent_eq (I := I) x W
   rw [hDs, hXs, hYs, hZs, hWs] at h
   rw [nablaRiemannOp_eq_curvCov (I := I)]
-  rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
   exact h
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -290,12 +294,12 @@ theorem nablaRiemannOp_eq
     (x : M) :
     nablaRiemannOp (I := I) g x (D x) (X x) (Y x) (Z x) =
       curvCovDerivOpAt (I := I)
-        (leviCivitaConnectionOfMetric (I := I) g) D X Y Z x := by
+        (leviCivitaConnection (I := I) g) D X Y Z x := by
   let lhs :=
     nablaRiemannOp (I := I) g x (D x) (X x) (Y x) (Z x)
   let rhs :=
     curvCovDerivOpAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) D X Y Z x
+      (leviCivitaConnection (I := I) g) D X Y Z x
   let Q := tangentExt (I := I) x (lhs - rhs)
   have hQx : Q x = lhs - rhs :=
     smoothExtensionTangent_eq (I := I) x (lhs - rhs)
@@ -322,7 +326,7 @@ theorem nablaRiemannOp_sec
     (x : M) :
     nablaRiemannOp (I := I) g x (D x) (X x) (Y x) (Z x) =
       nablaCurvSec
-        (leviCivitaConnectionOfMetric (I := I) g) D X Y Z x := by
+        (leviCivitaConnection (I := I) g) D X Y Z x := by
   rw [nablaRiemannOp_eq]
   rfl
 

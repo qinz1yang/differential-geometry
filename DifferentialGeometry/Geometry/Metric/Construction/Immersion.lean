@@ -1,15 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Manifold Set
 open scoped _root_.Topology ContDiff Manifold
@@ -83,28 +88,6 @@ theorem immersionAt_mfderiv_injective [I.Boundaryless]
     mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) P (h.codChart.extend J (f x))
       (mfderiv J 𝓘(ℝ, F) (h.codChart.extend J) (f x) z)) hvw
 
-private def immersionInner (g : SmoothRiemannianMetric J N) (f : M → N) (x : M) :
-    TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  let L := mfderiv I J f x
-  (ContinuousLinearMap.precomp ℝ L).comp ((g.inner (f x)).comp L)
-
-omit [IsManifold I ∞ M] in
-private theorem immersionInner_apply (g : SmoothRiemannianMetric J N)
-    (f : M → N) (x : M) (v w : TangentSpace I x) :
-    immersionInner g f x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := rfl
-
-omit [IsManifold I ∞ M] in
-private theorem immersionInner_pos [I.Boundaryless] (g : SmoothRiemannianMetric J N)
-    {f : M → N} (hf : IsImmersion I J ∞ f) (x : M)
-    (v : TangentSpace I x) (hv : v ≠ 0) : 0 < immersionInner g f x v v := by
-  rw [immersionInner_apply]
-  apply g.pos (f x)
-  intro hzero
-  apply hv
-  apply immersionAt_mfderiv_injective (hf.isImmersionAt x)
-  rw [map_zero]
-  exact hzero
-
 private theorem immersion_tangent_section_contMDiff
     {f : M → N} (hf : IsImmersion I J ∞ f)
     (Y : ∀ x : M, TangentSpace I x)
@@ -118,21 +101,21 @@ private theorem immersion_tangent_section_contMDiff
 def immersionInducedMetric [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric J N) {f : M → N} (hf : IsImmersion I J ∞ f) :
     SmoothRiemannianMetric I M where
-  inner := immersionInner g f
-  symm x v w := g.symm (f x) _ _
-  pos := immersionInner_pos g hf
-  isVonNBounded x := DifferentialGeometry.Geometry.posDef_isVonNBounded
-    (E := E) (immersionInner g f x)
-    (immersionInner_pos g hf x)
+  inner x := localPullInner (I := I) (J := J) g f x
+  symm x v w := localPullInner_symm (I := I) (J := J) g f x v w
+  pos := localPullInner_pos (I := I) (J := J) g
+    (fun x => immersionAt_mfderiv_injective (hf.isImmersionAt x))
+  isVonNBounded := localPullInner_bdd (I := I) (J := J) g
+    (fun x => immersionAt_mfderiv_injective (hf.isImmersionAt x))
   contMDiff := by
     classical
     apply contMDiff_continuousLinearMap_section_of_apply
       (V₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
-      (φ := fun x : M => immersionInner g f x)
+      (φ := fun x : M => localPullInner (I := I) (J := J) g f x)
     intro Y
     apply contMDiff_continuousLinearMap_section_of_apply
       (V₂ := fun _ : M => ℝ)
-      (φ := fun x : M => immersionInner g f x (Y x))
+      (φ := fun x : M => localPullInner (I := I) (J := J) g f x (Y x))
     intro W
     have hv := immersion_tangent_section_contMDiff hf (fun x => Y x) Y.contMDiff
     have hw := immersion_tangent_section_contMDiff hf (fun x => W x) W.contMDiff
@@ -152,14 +135,18 @@ def immersionInducedMetric [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M
         (v := fun x : M => mfderiv I J f x (Y x))
         (w := fun x : M => mfderiv I J f x (W x)) hg hv hw
     have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
-        (fun x : M => immersionInner g f x (Y x) (W x)) := by
+        (fun x : M => g.inner (f x)
+          (mfderiv I J f x (Y x)) (mfderiv I J f x (W x))) := by
       intro x
       have hat := htotal x
-      rw [contMDiffAt_totalSpace] at hat
-      simpa [immersionInner_apply] using hat.2
+      rw [contMDiffAt_totalSpace_iff] at hat
+      exact hat.2
+    have hpull : ContMDiff I 𝓘(ℝ, ℝ) ∞
+        (fun x : M => localPullInner (I := I) (J := J) g f x (Y x) (W x)) := by
+      simpa only [localPullInner_apply] using hscalar
     intro x
-    rw [contMDiffAt_section]
-    refine hscalar.contMDiffAt.congr_of_eventuallyEq ?_
+    rw [contMDiffAt_section_iff]
+    refine hpull.contMDiffAt.congr_of_eventuallyEq ?_
     filter_upwards with y
     rfl
 
@@ -169,6 +156,64 @@ theorem immersionInducedMetric_inner [FiniteDimensional ℝ E] [I.Boundaryless] 
     (immersionInducedMetric g hf).inner x v w =
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.Geometry.Metric
+
+open Bundle Manifold Set
+open scoped _root_.Topology ContDiff Manifold
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+  {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX]
+  {HX : Type*} [TopologicalSpace HX] {IX : ModelWithCorners ℝ EX HX}
+  {X : Type*} [TopologicalSpace X] [ChartedSpace HX X]
+
+theorem inner_eq_of_isLocalIsometry
+    {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
+    {f : M → N} {φ : X → M} {ψ : X → N} {x : X}
+    (hf : IsLocalDiffeomorphAt I J ∞ f (φ x))
+    (hmetric : ∀ v w : TangentSpace I (φ x),
+      h.inner (f (φ x)) (mfderiv I J f (φ x) v) (mfderiv I J f (φ x) w) =
+        g.inner (φ x) v w)
+    (hφ : MDifferentiableAt IX I φ x)
+    (hψ : ψ =ᶠ[𝓝 x] f ∘ φ) :
+    ∀ v w : TangentSpace IX x,
+      h.inner (ψ x) (mfderiv IX J ψ x v) (mfderiv IX J ψ x w) =
+        g.inner (φ x) (mfderiv IX I φ x v) (mfderiv IX I φ x w) := by
+  intro v w
+  have hf' : MDifferentiableAt I J f (φ x) := hf.mdifferentiableAt (by simp)
+  have hd : mfderiv IX J ψ x =
+      (mfderiv I J f (φ x)).comp (mfderiv IX I φ x) := by
+    rw [hψ.mfderiv_eq, hψ.self_of_nhds, mfderiv_comp x hf' hφ]
+    apply ContinuousLinearMap.ext
+    intro v
+    rfl
+  rw [hd, hψ.self_of_nhds]
+  simpa only [ContinuousLinearMap.comp_apply, Function.comp_apply] using
+    hmetric (mfderiv IX I φ x v) (mfderiv IX I φ x w)
+
+theorem immersionInducedMetric_eq_of_isLocalIsometry
+    [FiniteDimensional ℝ EX] [IX.Boundaryless] [T2Space X] [IsManifold IX ∞ X]
+    {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
+    {f : M → N} {φ : X → M} {ψ : X → N}
+    (hf : ∀ x : X, IsLocalDiffeomorphAt I J ∞ f (φ x))
+    (hmetric : ∀ x : X, ∀ v w : TangentSpace I (φ x),
+      h.inner (f (φ x)) (mfderiv I J f (φ x) v) (mfderiv I J f (φ x) w) =
+        g.inner (φ x) v w)
+    (hψ : ψ = f ∘ φ)
+    (hφ : IsImmersion IX I ∞ φ) (hψi : IsImmersion IX J ∞ ψ) :
+    immersionInducedMetric g hφ = immersionInducedMetric h hψi := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [immersionInducedMetric_inner, immersionInducedMetric_inner]
+  exact (inner_eq_of_isLocalIsometry (hf x) (hmetric x)
+    (hφ.contMDiff.mdifferentiableAt (by simp)) (Filter.EventuallyEq.of_eq hψ) v w).symm
+
+end DifferentialGeometry.Geometry.Metric
 
 end

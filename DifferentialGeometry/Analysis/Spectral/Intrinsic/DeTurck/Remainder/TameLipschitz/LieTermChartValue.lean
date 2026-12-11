@@ -1,76 +1,50 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-import DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.ProductTwoTerm
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RicciRHSRealizeJet
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ChartComponentIdentity
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.InverseMetricDifferenceCoefficient
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.CurvatureCoefficientField
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Realization.Section
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.Application
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.SymmetricCoefficientBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.PrincipalCoefficientBackgroundJetBounds
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealization
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHigherOrderCoefficientField
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartLieDerivative
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.RemainderOrderSplit
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2JetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.ChartComponents
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.L2JetBound
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.SecondOrderTerm.L2JetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.RicciCoefficientBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.Field
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.JointSmoothness
-import DifferentialGeometry.Tensor.Multilinear.Curry.Products
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.Application
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartLieDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealization
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.JointSmoothness
+public import DifferentialGeometry.Analysis.Multilinear.Curry.Products
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.TopOrderReanchoring
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Geometry.TensorField
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
-    DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Metric.Perturbation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Operator
   (extChartAt_target_subset_interior_of_boundaryless)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero exists_linearizedRicci_covariantJet_coeffFields ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (covGrad)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel (unitModel unitTensor)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (smoothCcTensor_ext_of_unitModel domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric (pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition (linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointSmoothness_zero linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciFirstOrderBaseCoeff traceHessianCoeff ricciFirstOrderKoszulCoeff unitModel_eq_ccTensorBilin_local)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField (linearizedRicciCovariantJetJointContinuity exists_linearizedRicciOrder1DivCoeff ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderCorrectionField linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (ricciDeTurckPrincipalCoefficient ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral (operatorFieldApplication_zero_left)
+open DifferentialGeometry.Geometry.Metric.DeTurck (deTurckVF)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
   ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
   realizedRicciChartSum
   hasDerivAt_realizedRicciChartSum metricPerturbationPath)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (symmAbsorbedCoeff symmAbsorbedCoeff_operatorFieldApplication_eq exists_iteratedCovGrad_unitModel_domDomCongrSection symmAbsorbedCoeff_riemannianFiberNormSq_le symmAbsorbedCoeff_jet_le)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (symmAbsorbedCoeff symmAbsorbedCoeff_operatorFieldApplication_eq)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (exists_iteratedCovGrad_unitModel_domDomCongrSection)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation (symmAbsorbedCoeff_riemannianFiberNormSq_le symmAbsorbedCoeff_jet_le)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -79,7 +53,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
 private local instance instNormedAddCommGroupCLM1 :
     NormedAddCommGroup (E →L[ℝ] ℝ) :=
@@ -100,144 +74,33 @@ private local instance instNormedSpaceCLM2 :
 section
 
 open DifferentialGeometry.Geometry.Operator (chartInvGramMatrix)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (lieDeTurckChartSlope deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope
   lieDeTurckChartSlope_eq_orderSplit)
-open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth deTurckLieCoeffField_metricPerturbationPath_jointSmooth deTurckLieSecondOrderPrincipalCoeff_apply_eq cometricFinBasisTrace_eq_chartInvGram_bilin quadrilinearMapSlotBilinearAt unitModel4SlotBilin_apply)
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace (cometricLmodel)
+open DifferentialGeometry.Geometry.Operator.Tensor (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (deTurckLieCoeffField)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection (cometricFinBasisTrace_eq_chartInvGram_bilin quadrilinearMapSlotBilinearAt unitModel4SlotBilin_apply)
 
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma lieSecondOrder_operatorFieldApplication_value_invGram
-    (g₀ g₁ : SmoothRiemannianMetric I M) (D : SmoothCcTensor g₀ 0 4)
-    (x : M) (i j : Fin (Module.finrank ℝ E)) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀ g₁) D) x
-        ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] =
-      ∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix g₁ x x k₁ l *
-          (unitModel (I := I) (M := M) g₀ 4 D x
-              ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l,
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₁]
-            + unitModel (I := I) (M := M) g₀ 4 D x
-              ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l,
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₁]
-            - unitModel (I := I) (M := M) g₀ 4 D x
-              ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j,
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₁]) := by
-  classical
-  refine (deTurckLieSecondOrderPrincipalCoeff_apply_eq (I := I) g₀ g₁ D x
-    ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j]).trans ?_
-  have hpack13 : ∀ (u w c v : E),
-      quadrilinearMapSlotBilinearAt (E := E) (unitModel (I := I) (M := M) g₀ 4 D x)
-        1 3 (by decide) ![u, 0, w, 0] c v =
-      unitModel (I := I) (M := M) g₀ 4 D x ![u, c, w, v] := by
-    intro u w c v
-    rw [unitModel4SlotBilin_apply]
-    refine congrArg (fun t : Fin 4 → E => unitModel (I := I) (M := M) g₀ 4 D x t) ?_
-    funext m
-    fin_cases m <;> simp [Function.update]
-  have hpack23 : ∀ (u w c v : E),
-      quadrilinearMapSlotBilinearAt (E := E) (unitModel (I := I) (M := M) g₀ 4 D x)
-        2 3 (by decide) ![u, w, 0, 0] c v =
-      unitModel (I := I) (M := M) g₀ 4 D x ![u, w, c, v] := by
-    intro u w c v
-    rw [unitModel4SlotBilin_apply]
-    refine congrArg (fun t : Fin 4 → E => unitModel (I := I) (M := M) g₀ 4 D x t) ?_
-    funext m
-    fin_cases m <;> simp [Function.update]
-  have hpat : ∀ (u w : E),
-      (∑ k : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ 4 D x
-          ![u, cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            w, (Module.finBasis ℝ E) k]) =
-      ∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix g₁ x x k₁ l *
-          unitModel (I := I) (M := M) g₀ 4 D x
-            ![u, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l, w, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₁] := by
-    intro u w
-    rw [show (∑ k : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ 4 D x
-          ![u, cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            w, (Module.finBasis ℝ E) k]) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        quadrilinearMapSlotBilinearAt (E := E) (unitModel (I := I) (M := M) g₀ 4 D x)
-          1 3 (by decide) ![u, 0, w, 0]
-          (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-              ((Module.finBasis ℝ E).cDualBasis k)))
-          ((Module.finBasis ℝ E) k) from
-      Finset.sum_congr rfl (fun k _ => (hpack13 u w _ _).symm)]
-    rw [cometricFinBasisTrace_eq_chartInvGram_bilin (I := I) g₁ x _]
-    refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun l _ => ?_))
-    rw [smul_eq_mul, hpack13 u w]
-  have hpatH : (∑ k : Fin (Module.finrank ℝ E),
-      unitModel (I := I) (M := M) g₀ 4 D x
-        ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j,
-          cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-              ((Module.finBasis ℝ E).cDualBasis k)),
-          (Module.finBasis ℝ E) k]) =
-      ∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix g₁ x x k₁ l *
-          unitModel (I := I) (M := M) g₀ 4 D x
-            ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j,
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k₁] := by
-    rw [show (∑ k : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ 4 D x
-          ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j,
-            cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            (Module.finBasis ℝ E) k]) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        quadrilinearMapSlotBilinearAt (E := E) (unitModel (I := I) (M := M) g₀ 4 D x)
-          2 3 (by decide)
-          ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j, 0, 0]
-          (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-              ((Module.finBasis ℝ E).cDualBasis k)))
-          ((Module.finBasis ℝ E) k) from
-      Finset.sum_congr rfl (fun k _ =>
-        (hpack23 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) _ _).symm)]
-    rw [cometricFinBasisTrace_eq_chartInvGram_bilin (I := I) g₁ x _]
-    refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun l _ => ?_))
-    rw [smul_eq_mul, hpack23 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-  rw [hpat ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j),
-    hpat ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i), hpatH]
-  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl (fun k₁ _ => ?_)
-  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl (fun l _ => ?_)
-  ring
-
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization (realizedGramDeriv)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (domDomCongrSection_unitModel unitModel_basisChart_eq_tensorChartComponentRaw tensorChartComponentRaw tensorChartComponentRaw_add tensorChartComponentRaw_smul secondOrderCovariantDerivativeCorrection firstOrderCovariantDerivativeCorrection iteratedCovGrad2_chartComponent_decomposition iteratedCovGrad1_chartComponent_decomposition partialDeriv2_realizedGramDeriv_eq_half_sum_euclidPartial2 partialDeriv_realizedGramDeriv_eq_half_sum_euclidPartial realizedGramDeriv_eventuallyEq_symm_scalarOnE_raw euclidPartial_swap_chartPushedRaw_tensorChartComponentRaw covDerivLowerOrderTerm02_center_eq covDerivLowerOrderTerm03_center_eq euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE partialDeriv_scalarOnE_eq_euclidPartial_local toEuclidean_extChartAt_mem_chartTargetEuclid symm_toEuclidean_symm_toEuclidean_extChartAt)
-open DifferentialGeometry.Analysis.Sobolev.Chart
-  (chartPushedRaw chartPushedRaw_apply_of_mem chartTargetEuclid chartTargetEuclid_isOpen)
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-  (tensorChartComponentRaw_eq_chartFrame chartFrameBasisModel covDerivLowerOrderTerm euclidPartial
-  euclidPartial_def covDerivComponent_lowerOrder_contDiffOn euclidPartial_chartPushedRaw_contDiffOn
-  chartPushedRaw_tensorChartComponentRaw_contDiffOn)
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath (realizedGramDeriv)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (domDomCongrSection_unitModel)
+open DifferentialGeometry.Geometry.Coordinates.Tensor (unitModel_basisChart_eq_tensorChartComponentRaw tensorChartComponentRaw_add tensorChartComponentRaw_smul)
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components (tensorChartComponentRaw)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField (secondOrderCovariantDerivativeCorrection firstOrderCovariantDerivativeCorrection iteratedCovGrad2_chartComponent_decomposition iteratedCovGrad1_chartComponent_decomposition)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection (partialDeriv2_realizedGramDeriv_eq_half_sum_euclidPartial2 partialDeriv_realizedGramDeriv_eq_half_sum_euclidPartial realizedGramDeriv_eventuallyEq_symm_scalarOnE_raw euclidPartial_swap_chartPushedRaw_tensorChartComponentRaw covDerivLowerOrderTerm_rankZeroTwo_center_eq covDerivLowerOrderTerm_rankZeroThree_center_eq euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE)
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative (toEuclidean_extChartAt_mem_chartTargetEuclid symm_toEuclidean_symm_toEuclidean_extChartAt)
+open DifferentialGeometry.Analysis.Calculus.Manifold (partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart (chartPushedRaw chartPushedRaw_apply_of_mem)
+open DifferentialGeometry.Analysis.Sobolev.Chart (chartTargetEuclid chartTargetEuclid_isOpen)
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv (tensorChartComponentRaw_eq_chartFrame chartFrameBasisModel covDerivLowerOrderTerm covDerivComponent_lowerOrder_contDiffOn)
+open DifferentialGeometry.Geometry.Coordinates (euclidPartial euclidPartial_def)
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution (euclidPartial_chartPushedRaw_contDiffOn chartPushedRaw_tensorChartComponentRaw_contDiffOn)
+open DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative
   (chartDeTurckCorrectionPrincipalSymbolExprRaw chartDeTurckCorrectionHessBlockRaw)
-open DifferentialGeometry.Geometry.Operator (chartGramOnE chartInvGramOnE)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_frame0_eq_unitTensor (x b : M) :
-    chartFrameBasisModel (I := I) (M := M) x b 0 ![] = unitTensor (I := I) (M := M) b := by
-  apply ContinuousMultilinearMap.ext
-  intro v
-  rfl
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramOnE)
+open DifferentialGeometry.Geometry.Operator (chartInvGramOnE)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -248,163 +111,10 @@ private lemma lieTerm_rawComponent_eq_unitModel_frame
     (hb : b ∈ (chartAt H x).source) :
     tensorChartComponentRaw (I := I) (M := M) g 0 s W x ![] Jdx b =
       unitModel (I := I) (M := M) g s W b
-        (fun j => (show E from DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x (Jdx j) b)) := by
+        (fun j => (show E from DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x (Jdx j) b)) := by
   rw [tensorChartComponentRaw_eq_chartFrame (I := I) (M := M) g 0 s W x hb ![] Jdx]
-  rw [lieTerm_frame0_eq_unitTensor (I := I) (M := M) x b]
+  rw [chartFrameBasisModel_zero_eq_unitTensor (I := I) (M := M) x b]
   rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_euclidPartial_add_local
-    (l : Fin (Module.finrank ℝ E))
-    {f h : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hf : DifferentiableAt ℝ f y) (hh : DifferentiableAt ℝ h y) :
-    euclidPartial (E := E) l (fun z => f z + h z) y =
-      euclidPartial (E := E) l f y + euclidPartial (E := E) l h y := by
-  rw [euclidPartial_def, euclidPartial_def, euclidPartial_def, fderiv_fun_add hf hh,
-    add_apply]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_covDerivLowerOrderTerm_differentiableAt_center
-    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g₀ r s) (x : M)
-    (m : Fin (Module.finrank ℝ E))
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    DifferentiableAt ℝ
-      (covDerivLowerOrderTerm (I := I) (M := M) g₀ r s S x m Idx Jdx)
-      (toEuclidean (E := E) (extChartAt I x x)) := by
-  have hmem : (toEuclidean (E := E)) (extChartAt I x x) ∈
-      chartTargetEuclid (I := I) (M := M) x :=
-    toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) x (mem_chart_source H x)
-  have hcd : ContDiffOn ℝ ∞
-      (covDerivLowerOrderTerm (I := I) (M := M) g₀ r s S x m Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) x) :=
-    covDerivComponent_lowerOrder_contDiffOn (I := I) (M := M) g₀ r s S x m Idx Jdx
-      (fun Idx' Jdx' => chartPushedRaw_tensorChartComponentRaw_contDiffOn
-        (I := I) (M := M) g₀ r s S x Idx' Jdx')
-  exact (hcd.contDiffAt
-    ((DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) x).mem_nhds hmem)).differentiableAt (by simp)
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_euclidPartial_chartPushedRaw_differentiableAt_center
-    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g₀ r s) (x : M)
-    (k : Fin (Module.finrank ℝ E))
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    DifferentiableAt ℝ
-      (euclidPartial (E := E) k
-        (chartPushedRaw I x
-          (tensorChartComponentRaw (I := I) (M := M) g₀ r s S x Idx Jdx)))
-      (toEuclidean (E := E) (extChartAt I x x)) := by
-  have hmem : (toEuclidean (E := E)) (extChartAt I x x) ∈
-      chartTargetEuclid (I := I) (M := M) x :=
-    toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) x (mem_chart_source H x)
-  have hcd : ContDiffOn ℝ ∞
-      (euclidPartial (E := E) k
-        (chartPushedRaw I x
-          (tensorChartComponentRaw (I := I) (M := M) g₀ r s S x Idx Jdx)))
-      (chartTargetEuclid (I := I) (M := M) x) :=
-    euclidPartial_chartPushedRaw_contDiffOn (I := I) (M := M) g₀ r s S x k Idx Jdx
-  exact (hcd.contDiffAt
-    ((DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) x).mem_nhds hmem)).differentiableAt (by simp)
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_unitModel4_basisChart_decomposition
-    (g₀ : SmoothRiemannianMetric I M) (h : SmoothCcTensor g₀ 0 2) (x : M)
-    (a b c d : Fin (Module.finrank ℝ E)) :
-    unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 h) x
-        ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d] =
-      euclidPartial (E := E) a
-          (fun y' => euclidPartial (E := E) b
-            (chartPushedRaw I x (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2
-              h x ![] ![c, d])) y')
-          (toEuclidean (E := E) (extChartAt I x x))
-        + secondOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ h x ![a, b, c, d] := by
-  classical
-  have hmemsrc : x ∈ (chartAt H x).source := mem_chart_source H x
-  have hroundtrip : (extChartAt I x).symm
-      ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x))) = x :=
-    symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) x hmemsrc
-  have hbasis : (fun j => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
-      ((![a, b, c, d] : Fin 4 → Fin (Module.finrank ℝ E)) j)) =
-      ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c,
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d] := by
-    funext j
-    fin_cases j <;> rfl
-  rw [← hbasis]
-  rw [unitModel_basisChart_eq_tensorChartComponentRaw (I := I) (M := M) g₀ (2 + 2)
-    (iteratedCovGrad (I := I) g₀ 0 2 2 h) x (![a, b, c, d])]
-  rw [show tensorChartComponentRaw (I := I) (M := M) g₀ 0 (2 + 2)
-        (iteratedCovGrad (I := I) g₀ 0 2 2 h) x ![] (![a, b, c, d]) x =
-      tensorChartComponentRaw (I := I) (M := M) g₀ 0 (2 + 2)
-        (iteratedCovGrad (I := I) g₀ 0 2 2 h) x ![] (![a, b, c, d])
-        ((extChartAt I x).symm
-          ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x)))) from by
-    rw [hroundtrip] ]
-  rw [iteratedCovGrad2_chartComponent_decomposition (I := I) g₀ h x (![a, b, c, d])]
-  have hJ0 : (![a, b, c, d] : Fin (2 + 2) → Fin (Module.finrank ℝ E)) 0 = a := rfl
-  have hJ1 : (Matrix.vecTail (![a, b, c, d] : Fin (2 + 2) → Fin (Module.finrank ℝ E))) 0 = b := rfl
-  have hJtail2 : Matrix.vecTail (Matrix.vecTail
-      (![a, b, c, d] : Fin (2 + 2) → Fin (Module.finrank ℝ E))) = ![c, d] := by
-    funext j; fin_cases j <;> rfl
-  simp only [secondOrderCovariantDerivativeCorrection, hJ0, hJ1, hJtail2]
-  have hPdiff : DifferentiableAt ℝ
-      (euclidPartial (E := E) b
-        (chartPushedRaw I x (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2 h x ![] ![c, d])))
-      (toEuclidean (E := E) (extChartAt I x x)) :=
-    lieTerm_euclidPartial_chartPushedRaw_differentiableAt_center (I := I) (M := M) g₀ 0 2 h x b ![]
-      ![c, d]
-  have hQdiff : DifferentiableAt ℝ
-      (covDerivLowerOrderTerm (I := I) (M := M) g₀ 0 2 h x b ![] ![c, d])
-      (toEuclidean (E := E) (extChartAt I x x)) :=
-    lieTerm_covDerivLowerOrderTerm_differentiableAt_center (I := I) (M := M) g₀ 0 2 h x b ![] ![c, d]
-  rw [lieTerm_euclidPartial_add_local a hPdiff hQdiff]
-  ring
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_unitModel3_basisChart_decomposition
-    (g₀ : SmoothRiemannianMetric I M) (h : SmoothCcTensor g₀ 0 2) (x : M)
-    (a b c : Fin (Module.finrank ℝ E)) :
-    unitModel (I := I) (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1 h) x
-        ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c] =
-      euclidPartial (E := E) a
-          (chartPushedRaw I x (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2
-            h x ![] ![b, c]))
-          (toEuclidean (E := E) (extChartAt I x x))
-        + firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ h x ![a, b, c] := by
-  classical
-  have hmemsrc : x ∈ (chartAt H x).source := mem_chart_source H x
-  have hroundtrip : (extChartAt I x).symm
-      ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x))) = x :=
-    symm_toEuclidean_symm_toEuclidean_extChartAt (I := I) (M := M) x hmemsrc
-  have hbasis : (fun j => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
-      ((![a, b, c] : Fin 3 → Fin (Module.finrank ℝ E)) j)) =
-      ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c] := by
-    funext j
-    fin_cases j <;> rfl
-  rw [← hbasis]
-  rw [unitModel_basisChart_eq_tensorChartComponentRaw (I := I) (M := M) g₀ (2 + 1)
-    (iteratedCovGrad (I := I) g₀ 0 2 1 h) x (![a, b, c])]
-  rw [show tensorChartComponentRaw (I := I) (M := M) g₀ 0 (2 + 1)
-        (iteratedCovGrad (I := I) g₀ 0 2 1 h) x ![] (![a, b, c]) x =
-      tensorChartComponentRaw (I := I) (M := M) g₀ 0 (2 + 1)
-        (iteratedCovGrad (I := I) g₀ 0 2 1 h) x ![] (![a, b, c])
-        ((extChartAt I x).symm
-          ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x)))) from by
-    rw [hroundtrip] ]
-  rw [iteratedCovGrad1_chartComponent_decomposition (I := I) g₀ h x (![a, b, c])]
-  have hJ0 : (![a, b, c] : Fin (2 + 1) → Fin (Module.finrank ℝ E)) 0 = a := rfl
-  have hJtail : Matrix.vecTail (![a, b, c] : Fin (2 + 1) → Fin (Module.finrank ℝ E)) = ![b, c] := by
-    funext j; fin_cases j <;> rfl
-  simp only [firstOrderCovariantDerivativeCorrection, hJ0, hJtail]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -439,11 +149,11 @@ omit [SigmaCompactSpace M] in
 private lemma lieTerm_scalarOnE_ccTensor02Symm_eventuallyEq_realizedGramDeriv
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (x : M) (c d : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE (I := I) x
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) x
         (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2
           (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![] ![c, d]) =ᶠ[𝓝 (extChartAt I x x)]
       realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x c d := by
@@ -461,376 +171,32 @@ private lemma lieTerm_scalarOnE_ccTensor02Symm_eventuallyEq_realizedGramDeriv
   have hb : (extChartAt I x).symm y ∈ (chartAt H x).source := by
     rw [← extChartAt_source (I := I)]
     exact (extChartAt I x).map_target hy_target
-  rw [DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_def]
+  rw [DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_def]
   rw [lieTerm_ccTensor02Symm_rawComponent (I := I) (M := M) g₀ (T - T') x c d hb]
-  rw [DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_def,
-    DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_def]
+  rw [DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_def,
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_def]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma lieTerm_partialDeriv_ccTensor02Symm_scalar_eventuallyEq
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    (x : M) (m c d : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE (I := I) x
-          (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2
-            (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![] ![c, d])) =ᶠ[𝓝 (extChartAt I x x)]
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x c d) := by
-  have hev := (lieTerm_scalarOnE_ccTensor02Symm_eventuallyEq_realizedGramDeriv (I := I) g₀ T T'
-    hδ_lt hδ hδ'_lt hδ' x c d).eventuallyEq_nhds
-  filter_upwards [hev] with y hy
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  rw [hy.fderiv_eq]
+open DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramOnE)
+open DifferentialGeometry.Geometry.Operator (chartInvGramOnE)
 
-omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_secondOrderCovariantJet_chartComponent
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    (x : M) (a b c d : Fin (Module.finrank ℝ E)) :
-    unitModel (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-        ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d] =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x c d))
-          (extChartAt I x x)
-        + secondOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-            (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![a, b, c, d] := by
-  classical
-  rw [lieTerm_unitModel4_basisChart_decomposition (I := I) (M := M) g₀
-    (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x a b c d]
-  refine congrArg (fun t : ℝ =>
-    t + secondOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-      (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![a, b, c, d]) ?_
-  rw
-    [euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE
-    (I := I) (M := M) g₀
-    (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x b a c d]
-  have hev1 := lieTerm_partialDeriv_ccTensor02Symm_scalar_eventuallyEq (I := I) g₀ T T'
-    hδ_lt hδ hδ'_lt hδ' x b c d
-  change fderiv ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
-        (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE (I := I) x
-          (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2
-            (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![] ![c, d])))
-      (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) = fderiv ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
-        (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x c d))
-      (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)
-  rw [hev1.fderiv_eq]
-
-omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_firstOrderCovariantJet_chartComponent
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    (x : M) (a b c : Fin (Module.finrank ℝ E)) :
-    unitModel (I := I) (M := M) g₀ 3
-        (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-        ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c] =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x b c)
-          (extChartAt I x x)
-        + firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-            (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![a, b, c] := by
-  classical
-  rw [lieTerm_unitModel3_basisChart_decomposition (I := I) (M := M) g₀
-    (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x a b c]
-  refine congrArg (fun t : ℝ =>
-    t + firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-      (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![a, b, c]) ?_
-  have hYmem : (toEuclidean (E := E)) (extChartAt I x x) ∈
-      chartTargetEuclid (I := I) (M := M) x :=
-    toEuclidean_extChartAt_mem_chartTargetEuclid
-      (I := I) (M := M) x (mem_chart_source H x)
-  have hround : extChartAt I x ((extChartAt I x).symm
-      ((toEuclidean (E := E)).symm ((toEuclidean (E := E)) (extChartAt I x x)))) =
-      extChartAt I x x := by
-    rw [(toEuclidean (E := E)).symm_apply_apply]
-    have htarget : extChartAt I x x ∈ (extChartAt I x).target :=
-      (extChartAt I x).map_source
-        (by rw [extChartAt_source (I := I)]; exact mem_chart_source H x)
-    rw [(extChartAt I x).right_inv htarget]
-  have h :=
-    partialDeriv_scalarOnE_eq_euclidPartial_local
-    (I := I) (M := M)
-    (tensorChartComponentRaw (I := I) (M := M) g₀ 0 2
-      (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![] ![b, c]) x a hYmem
-  rw [hround] at h
-  rw [← h]
-  have hev1 := lieTerm_scalarOnE_ccTensor02Symm_eventuallyEq_realizedGramDeriv (I := I) g₀ T T'
-    hδ_lt hδ hδ'_lt hδ' x b c
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  rw [hev1.fderiv_eq]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_chartInvGramOnE_center (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I) g x a b
-        (extChartAt I x x) =
-      chartInvGramMatrix (I := I) g x x a b := by
-  rw [DifferentialGeometry.Geometry.Operator.chartInvGramOnE_def]
-  have hx_source : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source (I := I)]; exact mem_chart_source H x
-  rw [(extChartAt I x).left_inv hx_source]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_chartGramOnE_center (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g x a b
-        (extChartAt I x x) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x a b := by
-  rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_def]
-  have hx_source : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source (I := I)]; exact mem_chart_source H x
-  rw [(extChartAt I x).left_inv hx_source]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_chartInvGramMatrix_symm (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) :
-    chartInvGramMatrix (I := I) g x x a b = chartInvGramMatrix (I := I) g x x b a := by
-  have hherm : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x
-    x)⁻¹.IsHermitian :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g x x).inv
-  have h := congrFun (congrFun hherm a) b
-  rw [Matrix.conjTranspose_apply, star_trivial] at h
-  exact h.symm
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_gram_invGram_collapse (g : SmoothRiemannianMetric I M) (x : M)
-    (l j : Fin (Module.finrank ℝ E)) :
-    (∑ k : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j *
-          chartInvGramMatrix (I := I) g x x k l) =
-      if l = j then (1 : ℝ) else 0 := by
-  classical
-  have hx_base : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
-    rw [TangentBundle.trivializationAt_baseSet]; exact mem_chart_source H x
-  have hmul :=
-    DifferentialGeometry.Geometry.Operator.chartInvGramMatrix_mul_chartGramMatrix (I := I)
-    g x hx_base
-  have h := congrFun (congrFun hmul l) j
-  rw [Matrix.mul_apply, Matrix.one_apply] at h
-  rw [show (∑ k : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j *
-        chartInvGramMatrix (I := I) g x x k l) =
-    ∑ k : Fin (Module.finrank ℝ E),
-      chartInvGramMatrix (I := I) g x x l k *
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k j from
-    Finset.sum_congr rfl (fun k _ => by
-      rw [lieTerm_chartInvGramMatrix_symm (I := I) g x k l]; ring)]
-  rw [h]
-
-omit [BoundarylessManifold I M] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma lieTerm_partialDeriv2_realizedGramDeriv_swap
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    (x : M) (m₁ m₂ a b : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m₂
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m₁
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b))
-        (extChartAt I x x) =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m₁
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m₂
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b))
-        (extChartAt I x x) := by
-  rw [partialDeriv2_realizedGramDeriv_eq_half_sum_euclidPartial2 (I := I) g₀ T T'
-      hδ_lt hδ hδ'_lt hδ' x m₁ m₂ a b,
-    partialDeriv2_realizedGramDeriv_eq_half_sum_euclidPartial2 (I := I) g₀ T T'
-      hδ_lt hδ hδ'_lt hδ' x m₂ m₁ a b]
-  rw [euclidPartial_swap_chartPushedRaw_tensorChartComponentRaw (I := I) g₀ (T - T') x m₂ m₁ a b,
-    euclidPartial_swap_chartPushedRaw_tensorChartComponentRaw (I := I) g₀ (T - T') x m₂ m₁ b a]
-
-open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
-open DifferentialGeometry.Geometry.Operator (chartGramOnE chartInvGramOnE)
-
-omit [BoundarylessManifold I M] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-private lemma lieTerm_P2_halfCollapse
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    (g₁ : SmoothRiemannianMetric I M) (x : M) (d e : Fin (Module.finrank ℝ E)) :
-    (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g₁ x k e (extChartAt I x x) *
-          ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            chartInvGramOnE (I := I) g₁ x a b (extChartAt I x x) *
-              chartDeTurckCorrectionHessBlockRaw (I := I) g₁ x
-                (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) d a b k
-                (extChartAt I x x)) =
-      ∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g₁ x x k₁ l *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-                (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x e k₁))
-              (extChartAt I x x)
-            - (1 / 2 : ℝ) *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-                (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-                  (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l k₁))
-                (extChartAt I x x)) := by
-  classical
-  set pd2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
-      Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun d' a' l' b' =>
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d'
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a'
-        (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l' b'))
-      (extChartAt I x x) with hpd2
-  set CIM : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun a b =>
-    chartInvGramMatrix (I := I) g₁ x x a b with hCIM
-  set CGM : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun a b =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ x x a b with hCGM
-  have hHB : ∀ k a b : Fin (Module.finrank ℝ E),
-      chartDeTurckCorrectionHessBlockRaw (I := I) g₁ x
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) d a b k
-          (extChartAt I x x) =
-        (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-          CIM k l * (pd2 d a l b + pd2 d b l a - pd2 d l a b) := by
-    intro k a b
-    rw [chartDeTurckCorrectionHessBlockRaw]
-    refine congrArg (fun t : ℝ => (1 / 2 : ℝ) * t) ?_
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x k l]
-  have hstep1 : (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g₁ x k e (extChartAt I x x) *
-        ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) g₁ x a b (extChartAt I x x) *
-            chartDeTurckCorrectionHessBlockRaw (I := I) g₁ x
-              (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) d a b k
-              (extChartAt I x x)) =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), ∑ l : Fin
-        (Module.finrank ℝ E),
-        CIM a b * ((1 / 2 : ℝ) *
-          ((∑ k : Fin (Module.finrank ℝ E), CGM k e * CIM k l) *
-            (pd2 d a l b + pd2 d b l a - pd2 d l a b))) := by
-    rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g₁ x k e (extChartAt I x x) *
-          ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            chartInvGramOnE (I := I) g₁ x a b (extChartAt I x x) *
-              chartDeTurckCorrectionHessBlockRaw (I := I) g₁ x
-                (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) d a b k
-                (extChartAt I x x)) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        CGM k e * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          CIM a b * ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-            CIM k l * (pd2 d a l b + pd2 d b l a - pd2 d l a b)) from by
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [lieTerm_chartGramOnE_center (I := I) g₁ x k e]
-      refine congrArg (fun t : ℝ => CGM k e * t) ?_
-      refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => ?_))
-      rw [lieTerm_chartInvGramOnE_center (I := I) g₁ x a b, hHB k a b]]
-    simp only [Finset.mul_sum, Finset.sum_mul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun b _ => ?_)
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun l _ => Finset.sum_congr rfl (fun k _ => ?_))
-    ring
-  rw [hstep1]
-  have hstep2 : ∀ a b : Fin (Module.finrank ℝ E),
-      (∑ l : Fin (Module.finrank ℝ E),
-        CIM a b * ((1 / 2 : ℝ) *
-          ((∑ k : Fin (Module.finrank ℝ E), CGM k e * CIM k l) *
-            (pd2 d a l b + pd2 d b l a - pd2 d l a b)))) =
-      CIM a b * ((1 / 2 : ℝ) * (pd2 d a e b + pd2 d b e a - pd2 d e a b)) := by
-    intro a b
-    rw [Finset.sum_congr rfl (fun l _ => by
-        rw [lieTerm_gram_invGram_collapse (I := I) g₁ x l e] :
-      ∀ l ∈ Finset.univ,
-        CIM a b * ((1 / 2 : ℝ) *
-          ((∑ k : Fin (Module.finrank ℝ E), CGM k e * CIM k l) *
-            (pd2 d a l b + pd2 d b l a - pd2 d l a b))) =
-        CIM a b * ((1 / 2 : ℝ) *
-          ((if l = e then (1 : ℝ) else 0) *
-            (pd2 d a l b + pd2 d b l a - pd2 d l a b))))]
-    rw [Finset.sum_eq_single e]
-    · rw [ite_eq_left rfl, one_mul]
-    · intro l _ hl
-      rw [ite_eq_right hl, zero_mul, mul_zero, mul_zero]
-    · intro h
-      exact absurd (Finset.mem_univ e) h
-  rw [Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => hstep2 a b))]
-  have hterm1 : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      CIM a b * ((1 / 2 : ℝ) * pd2 d a e b)) =
-      ∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        CIM k₁ l * ((1 / 2 : ℝ) * pd2 d l e k₁) := by
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun l _ => ?_))
-    rw [show CIM l k₁ = CIM k₁ l from lieTerm_chartInvGramMatrix_symm (I := I) g₁ x l k₁]
-  have hterm3 : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      CIM a b * ((1 / 2 : ℝ) * pd2 d e a b)) =
-      ∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        CIM k₁ l * ((1 / 2 : ℝ) * pd2 d e l k₁) := by
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun l _ => ?_))
-    rw [show CIM l k₁ = CIM k₁ l from lieTerm_chartInvGramMatrix_symm (I := I) g₁ x l k₁]
-  have hsplit : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      CIM a b * ((1 / 2 : ℝ) * (pd2 d a e b + pd2 d b e a - pd2 d e a b))) =
-      (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        CIM a b * ((1 / 2 : ℝ) * pd2 d a e b))
-      + (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        CIM a b * ((1 / 2 : ℝ) * pd2 d b e a))
-      - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        CIM a b * ((1 / 2 : ℝ) * pd2 d e a b)) := by
-    rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl (fun b _ => ?_)
-    ring
-  rw [hsplit, hterm1, hterm3]
-  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl (fun k₁ _ => ?_)
-  rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl (fun l _ => ?_)
-  ring
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieSecondOrderPrincipalCoeff deTurckLieSecondOrderPrincipalCoeff_apply_eq cometricFinBasisTrace_eq_chartInvGram_bilin quadrilinearMapSlotBilinearAt unitModel4SlotBilin_apply)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie (deTurckLieSecondOrderPrincipalCoeff deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq)
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection (cometricFinBasisTrace_eq_chartInvGram_bilin quadrilinearMapSlotBilinearAt unitModel4SlotBilin_apply)
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private lemma lieTerm_secondOrder_value_eq_principal_add_tail
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g₁ : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E)) :
     unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
           (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀ g₁)
-          (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
-        ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] =
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
+        ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j] =
       chartDeTurckCorrectionPrincipalSymbolExprRaw (I := I) g₁ x
           (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) i j (extChartAt I x x)
         + ∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
@@ -844,8 +210,8 @@ private lemma lieTerm_secondOrder_value_eq_principal_add_tail
   classical
   set pd2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun d' a' l' b' =>
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d'
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a'
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d'
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a'
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l' b'))
       (extChartAt I x x) with hpd2
   set R4 : (Fin 4 → Fin (Module.finrank ℝ E)) → ℝ := fun Jdx =>
@@ -853,27 +219,27 @@ private lemma lieTerm_secondOrder_value_eq_principal_add_tail
       (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x Jdx with hR4
   set CIM : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun a b =>
     chartInvGramMatrix (I := I) g₁ x x a b with hCIM
-  rw [lieSecondOrder_operatorFieldApplication_value_invGram (I := I) g₀ g₁
-    (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x i j]
+  rw [Intrinsic.DeTurckCoefficients.LieCorrection.unitModel_deTurckLieSecondOrderPrincipalCoeff_apply (I := I) g₀ g₁
+    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x i j]
   have hU4 : ∀ a b c d : Fin (Module.finrank ℝ E),
       unitModel (I := I) (M := M) g₀ 4
-          (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d] =
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+          ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E a, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E b, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E c, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E d] =
         pd2 a b c d + R4 ![a, b, c, d] := fun a b c d =>
-    lieTerm_secondOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b c d
+    Intrinsic.DeTurckCoefficients.LieCorrection.unitModel_iteratedCovGrad_two_ccTensor02Symm_eq (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b c d
   rw [Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun l _ => by
       rw [hU4 i l j k₁, hU4 j l i k₁, hU4 i j l k₁] :
     ∀ l ∈ Finset.univ,
       chartInvGramMatrix (I := I) g₁ x x k₁ l *
         (unitModel (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-            ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+            ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁]
           + unitModel (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-            ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+            ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁]
           - unitModel (I := I) (M := M) g₀ 4
-            (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-            ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+            ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁])
               =
       CIM k₁ l *
         ((pd2 i l j k₁ + R4 ![i, l, j, k₁])
@@ -912,7 +278,7 @@ private lemma lieTerm_secondOrder_value_eq_principal_add_tail
                 (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) j a b k
                 (extChartAt I x x)) from rfl]
   rw [Finset.sum_congr rfl (fun k _ => by
-      rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_symm (I := I) g₁ x i k
+      rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g₁ x i k
         (extChartAt I x x)] :
     ∀ k ∈ Finset.univ,
       chartGramOnE (I := I) g₁ x i k (extChartAt I x x) *
@@ -927,14 +293,14 @@ private lemma lieTerm_secondOrder_value_eq_principal_add_tail
               chartDeTurckCorrectionHessBlockRaw (I := I) g₁ x
                 (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) j a b k
                 (extChartAt I x x))]
-  rw [lieTerm_P2_halfCollapse (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g₁ x i j,
-    lieTerm_P2_halfCollapse (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g₁ x j i]
+  rw [Intrinsic.DeTurckCoefficients.LieCorrection.sum_chartGram_invGram_chartDeTurckCorrectionHessBlockRaw_eq (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g₁ x i j,
+    Intrinsic.DeTurckCoefficients.LieCorrection.sum_chartGram_invGram_chartDeTurckCorrectionHessBlockRaw_eq (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g₁ x j i]
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun k₁ _ => ?_)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun l _ => ?_)
   simp only [hpd2]
-  rw [lieTerm_partialDeriv2_realizedGramDeriv_swap (I := I) g₀ T T'
+  rw [Intrinsic.DeTurckCoefficients.LieCorrection.partialDeriv_partialDeriv_realizedGramDeriv_comm (I := I) g₀ T T'
     hδ_lt hδ hδ'_lt hδ' x i j l k₁]
   ring
 
@@ -946,50 +312,50 @@ private lemma lieTerm_cometric_doubleTrace_eq_invGram
     (F : E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :
     (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         F (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis l)))
           ((Module.finBasis ℝ E) l)
           (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k)))
           ((Module.finBasis ℝ E) k)) =
       ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         ∑ l₁ : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g₁ x x k₁ p *
             (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-              F (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁)
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)) := by
+              F (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁)
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)) := by
   classical
   have hinner : ∀ c v : E,
       (∑ l : Fin (Module.finrank ℝ E),
         F (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis l)))
           ((Module.finBasis ℝ E) l) c v) =
       (∑ l : Fin (Module.finrank ℝ E),
         (F (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis l)))
           ((Module.finBasis ℝ E) l) : E →L[ℝ] E →L[ℝ] ℝ)) c v := by
     intro c v
     rw [sum_apply, sum_apply]
   rw [show (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
       F (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis l)))
         ((Module.finBasis ℝ E) l)
         (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
         ((Module.finBasis ℝ E) k)) =
     ∑ k : Fin (Module.finrank ℝ E),
       (∑ l : Fin (Module.finrank ℝ E),
         (F (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis l)))
           ((Module.finBasis ℝ E) l) : E →L[ℝ] E →L[ℝ] ℝ))
         (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
         ((Module.finBasis ℝ E) k) from
     Finset.sum_congr rfl (fun k _ => (hinner _ _))]
@@ -999,13 +365,13 @@ private lemma lieTerm_cometric_doubleTrace_eq_invGram
   rw [show (∑ l₁ : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
       chartInvGramMatrix (I := I) g₁ x x k₁ p *
         (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-          F (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁)
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))) =
+          F (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁)
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))) =
     chartInvGramMatrix (I := I) g₁ x x k₁ p *
       ∑ l₁ : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x l₁ m *
-          F (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁)
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁) from by
+          F (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁)
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁) from by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun l₁ _ => ?_)
     rw [Finset.mul_sum]]
@@ -1013,14 +379,14 @@ private lemma lieTerm_cometric_doubleTrace_eq_invGram
   rw [sum_apply, sum_apply]
   rw [show (∑ l : Fin (Module.finrank ℝ E),
       F (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis l)))
-        ((Module.finBasis ℝ E) l) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)) =
+        ((Module.finBasis ℝ E) l) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)) =
     ∑ l : Fin (Module.finrank ℝ E),
       ContinuousLinearMap.evalCurriedFourLastTwo F
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)
         (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis l)))
         ((Module.finBasis ℝ E) l) from
     Finset.sum_congr rfl (fun l _ => rfl)]
@@ -1029,7 +395,10 @@ private lemma lieTerm_cometric_doubleTrace_eq_invGram
   rw [smul_eq_mul]
   rfl
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (unitModel3SlotBilin metricConnectionDifferenceLoweredTrilin metricConnectionDifferenceLoweredTrilin_apply deTurckLieFirstOrderCoeff deTurckLieFirstOrderCoeff_apply_eq)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField (unitModel3SlotBilin)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference (metricConnectionDifferenceLoweredTrilin metricConnectionDifferenceLoweredTrilin_apply)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie (deTurckLieFirstOrderCoeff)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (deTurckLieFirstOrderCoeff_apply_eq)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lieTerm_unitModel3SlotBilin_apply
@@ -1049,10 +418,10 @@ private lemma lieTerm_doubleTrace_slotBilin
     (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         unitModel3SlotBilin (E := E) W3 i₁ i₂ h12 base
             (cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)))
             (cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))) *
           B ((Module.finBasis ℝ E) l) ((Module.finBasis ℝ E) k)) =
       ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
@@ -1060,8 +429,8 @@ private lemma lieTerm_doubleTrace_slotBilin
           chartInvGramMatrix (I := I) g₁ x x k₁ p *
             (chartInvGramMatrix (I := I) g₁ x x l₁ m *
               (unitModel3SlotBilin (E := E) W3 i₁ i₂ h12 base
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) *
-                B (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))) := by
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) *
+                B (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))) := by
   classical
   have hbrick := lieTerm_cometric_doubleTrace_eq_invGram (I := I) g₁ x
     (ContinuousLinearMap.curriedBilinearMul
@@ -1069,21 +438,21 @@ private lemma lieTerm_doubleTrace_slotBilin
   rw [show (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
       unitModel3SlotBilin (E := E) W3 i₁ i₂ h12 base
           (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis l)))
           (cometricLmodel (I := I) g₁ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
               ((Module.finBasis ℝ E).cDualBasis k))) *
         B ((Module.finBasis ℝ E) l) ((Module.finBasis ℝ E) k)) =
     ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
       ContinuousLinearMap.curriedBilinearMul
         (unitModel3SlotBilin (E := E) W3 i₁ i₂ h12 base) B
         (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis l)))
         ((Module.finBasis ℝ E) l)
         (cometricLmodel (I := I) g₁ x
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis k)))
         ((Module.finBasis ℝ E) k) from
     Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))]
@@ -1111,7 +480,7 @@ private lemma lieTerm_slot02_pack
   funext j
   fin_cases j <;> simp [Function.update]
 
-omit [CompactSpace M] [I.Boundaryless] in
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma lieTerm_firstOrder_group_traced
@@ -1121,116 +490,116 @@ private lemma lieTerm_firstOrder_group_traced
     ((∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         W3 ![v0,
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)),
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v1 ((Module.finBasis ℝ E) l))
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v1 ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k))
       - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         W3 ![v0,
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)),
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
               ((Module.finBasis ℝ E) k)) v1)
       - W3 ![v0, v1,
           (show E from
-            (PDE.DeTurck.deTurckVF (I := I) g₁ g₀X : Π y : M, TangentSpace I y) x)]
+            (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g₀X : Π y : M, TangentSpace I y) x)]
       - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         W3 ![cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)),
               v1,
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 ((Module.finBasis ℝ E) k))
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 ((Module.finBasis ℝ E) k))
             ((Module.finBasis ℝ E) l))
       - (∑ k : Fin (Module.finrank ℝ E),
         W3 ![cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)),
-              (show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 v1),
+              (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 v1),
               ((Module.finBasis ℝ E) k)])
       - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         W3 ![cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)),
               v1,
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 ((Module.finBasis ℝ E) l))
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k))) =
     ((∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
       (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-            (W3 ![v0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+            (W3 ![v0, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v1 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v1 (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-            (W3 ![v0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+            (W3 ![v0, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁)
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)) v1)))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁)
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)) v1)))
       - W3 ![v0, v1,
           (show E from
-            (PDE.DeTurck.deTurckVF (I := I) g₁ g₀X : Π y : M, TangentSpace I y) x)]
+            (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g₀X : Π y : M, TangentSpace I y) x)]
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-            (W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, v1, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+            (W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, v1, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
-          W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p,
-                (show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 v1),
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])
+          W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p,
+                (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 v1),
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁])
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-            (W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, v1, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+            (W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, v1, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))))) := by
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))))) := by
   classical
   have hT2 : (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         W3 ![v0,
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)),
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v1 ((Module.finBasis ℝ E) l))
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v1 ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k)) =
       (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-            (W3 ![v0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+            (W3 ![v0, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v1 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)))) := by
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v1 (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)))) := by
     have h := lieTerm_doubleTrace_slotBilin (I := I) g₁ x W3 1 2 (by decide)
       ![v0, 0, 0] ((metricConnectionDifferenceLoweredTrilin (I := I) g₁ g₁ g₀X x) v1)
     refine Eq.trans ?_ (Eq.trans h ?_)
@@ -1244,22 +613,22 @@ private lemma lieTerm_firstOrder_group_traced
   have hT3 : (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         W3 ![v0,
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)),
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
               ((Module.finBasis ℝ E) k)) v1) =
       (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-            (W3 ![v0, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+            (W3 ![v0, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁)
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)) v1))) := by
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁)
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)) v1))) := by
     have h := lieTerm_doubleTrace_slotBilin (I := I) g₁ x W3 1 2 (by decide)
       ![v0, 0, 0] (ContinuousLinearMap.evalCurriedThreeLast
         (metricConnectionDifferenceLoweredTrilin (I := I) g₁ g₁ g_bg x) v1)
@@ -1273,23 +642,23 @@ private lemma lieTerm_firstOrder_group_traced
       rfl
   have hT5 : (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         W3 ![cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)),
               v1,
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 ((Module.finBasis ℝ E) k))
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 ((Module.finBasis ℝ E) k))
             ((Module.finBasis ℝ E) l)) =
       (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-            (W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, v1, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+            (W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, v1, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁)))) := by
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁)))) := by
     have h := lieTerm_doubleTrace_slotBilin (I := I) g₁ x W3 0 2 (by decide)
       ![0, v1, 0] (((metricConnectionDifferenceLoweredTrilin (I := I) g₁ g₁ g₀X x) v0).flip)
     refine Eq.trans ?_ (Eq.trans h ?_)
@@ -1302,23 +671,23 @@ private lemma lieTerm_firstOrder_group_traced
       rfl
   have hT7 : (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         W3 ![cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis l)),
               v1,
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k))] *
           g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 ((Module.finBasis ℝ E) l))
+            (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 ((Module.finBasis ℝ E) l))
             ((Module.finBasis ℝ E) k)) =
       (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
-            (W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, v1, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+            (W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, v1, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)))) := by
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)))) := by
     have h := lieTerm_doubleTrace_slotBilin (I := I) g₁ x W3 0 2 (by decide)
       ![0, v1, 0] ((metricConnectionDifferenceLoweredTrilin (I := I) g₁ g₁ g₀X x) v0)
     refine Eq.trans ?_ (Eq.trans h ?_)
@@ -1331,18 +700,18 @@ private lemma lieTerm_firstOrder_group_traced
       rfl
   have hT6 : (∑ k : Fin (Module.finrank ℝ E),
         W3 ![cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)),
-              (show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 v1),
+              (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 v1),
               ((Module.finBasis ℝ E) k)]) =
       (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
-          W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p,
-                (show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 v1),
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]) := by
+          W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p,
+                (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 v1),
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁]) := by
     have h := cometricFinBasisTrace_eq_chartInvGram_bilin (I := I) g₁ x
       (unitModel3SlotBilin (E := E) W3 0 2 (by decide)
-        ![0, (show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 v1), 0])
+        ![0, (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 v1), 0])
     refine Eq.trans ?_ (Eq.trans h ?_)
     · refine Finset.sum_congr rfl (fun k _ => ?_)
       rw [lieTerm_slot02_pack]
@@ -1358,20 +727,20 @@ private lemma lieTerm_firstOrder_T14_traced
     (W3 : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
     (v0 v1 : E) :
     (∑ k : Fin (Module.finrank ℝ E),
-        W3 ![(show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 v1),
+        W3 ![(show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 v1),
               cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              (DifferentialGeometry.Geometry.TensorField.Algebra.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                 ((Module.finBasis ℝ E).cDualBasis k)),
               ((Module.finBasis ℝ E) k)]) =
       (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
-          W3 ![(show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 v1),
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p,
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]) := by
+          W3 ![(show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 v1),
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p,
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁]) := by
   classical
   have h := cometricFinBasisTrace_eq_chartInvGram_bilin (I := I) g₁ x
     (unitModel3SlotBilin (E := E) W3 1 2 (by decide)
-      ![(show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀X x v0 v1), 0, 0])
+      ![(show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀X x v0 v1), 0, 0])
   refine Eq.trans ?_ (Eq.trans h ?_)
   · refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [lieTerm_slot12_pack]
@@ -1385,138 +754,138 @@ private lemma lieTerm_firstOrder_value_traced
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (D : SmoothCcTensor g₀ 0 3)
     (x : M) (i j : Fin (Module.finrank ℝ E)) :
     unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 3 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
           (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀ g₁ g_bg) D) x
-        ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j] =
+        ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j] =
       unitModel (I := I) (M := M) g₀ 3 D x
         ![(show E from
-            (PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x),
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j]
+            (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x),
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j]
       + ((∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3 D x
-              ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+              ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3 D x
-              ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+              ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁)
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))))
-      - unitModel (I := I) (M := M) g₀ 3 D x ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j),
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁)
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j))))
+      - unitModel (I := I) (M := M) g₀ 3 D x ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j),
           (show E from
-            (PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
+            (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3 D x
-              ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+              ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
-          unitModel (I := I) (M := M) g₀ 3 D x ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p,
-                (show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)),
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])
+          unitModel (I := I) (M := M) g₀ 3 D x ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p,
+                (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)),
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁])
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3 D x
-              ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+              ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)))))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)))))
       + ((∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3 D x
-              ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+              ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3 D x
-              ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+              ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁)
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))))
-      - unitModel (I := I) (M := M) g₀ 3 D x ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i),
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g_bg x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁)
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i))))
+      - unitModel (I := I) (M := M) g₀ 3 D x ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i),
           (show E from
-            (PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
+            (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3 D x
-              ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+              ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
-          unitModel (I := I) (M := M) g₀ 3 D x ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p,
-                (show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
-                  (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)),
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])
+          unitModel (I := I) (M := M) g₀ 3 D x ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p,
+                (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)
+                  (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)),
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁])
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           (chartInvGramMatrix (I := I) g₁ x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3 D x
-              ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+              ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               g₁.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l₁))
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁)))))
+                (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l₁))
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁)))))
       + (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g₁ x x k₁ p *
           unitModel (I := I) (M := M) g₀ 3 D x
-            ![(show E from PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)),
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p,
-                DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]) := by
+            ![(show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) g₁ g₀ x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)),
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p,
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁]) := by
   classical
   refine (deTurckLieFirstOrderCoeff_apply_eq (I := I) g₀ g₁ g_bg D x
-    ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j]).trans ?_
+    ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j]).trans ?_
   refine congrArg₂ (· + ·) (congrArg₂ (· + ·) (congrArg₂ (· + ·) rfl ?_) ?_) ?_
   · exact lieTerm_firstOrder_group_traced (I := I) g₀ g₁ g_bg x
-      (unitModel (I := I) (M := M) g₀ 3 D x) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
+      (unitModel (I := I) (M := M) g₀ 3 D x) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)
   · exact lieTerm_firstOrder_group_traced (I := I) g₀ g₁ g_bg x
-      (unitModel (I := I) (M := M) g₀ 3 D x) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+      (unitModel (I := I) (M := M) g₀ 3 D x) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
   · exact lieTerm_firstOrder_T14_traced (I := I) g₀ g₁ x
-      (unitModel (I := I) (M := M) g₀ 3 D x) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
+      (unitModel (I := I) (M := M) g₀ 3 D x) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma lieTerm_inner_chartBasis_center (g : SmoothRiemannianMetric I M) (x : M)
     (p q : Fin (Module.finrank ℝ E)) :
-    g.inner x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : TangentSpace I x)
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q : TangentSpace I x) =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x p q := by
-  have hp : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : TangentSpace I x) =
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x p := by
-    rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
-    exact (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply (I := I) x _).symm
-  have hq : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q : TangentSpace I x) =
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x q := by
-    rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
-    exact (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply (I := I) x _).symm
+    g.inner x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p : TangentSpace I x)
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) q : TangentSpace I x) =
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x p q := by
+  have hp : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p : TangentSpace I x) =
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x p := by
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply]
+    exact (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply (I := I) x _).symm
+  have hq : ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) q : TangentSpace I x) =
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x q := by
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply]
+    exact (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply (I := I) x _).symm
   rw [hp, hq]
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
     DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x p,
     DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x q]
 
@@ -1525,33 +894,33 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma lieTerm_connectionDifference_chartBasis_center
     (gA gB : SmoothRiemannianMetric I M) (x : M) (j k : Fin (Module.finrank ℝ E)) :
-    PDE.DeTurck.connectionDifference (I := I) gA gB x
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j : TangentSpace I x)
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k : TangentSpace I x) =
+    DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gA gB x
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j : TangentSpace I x)
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k : TangentSpace I x) =
       ∑ p : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x k j p
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x k j p
             (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x k j p
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x k j p
             (extChartAt I x x)) •
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : TangentSpace I x) := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p : TangentSpace I x) := by
   have hbasis : ∀ p : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p : TangentSpace I x) =
-        DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x p := by
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) p : TangentSpace I x) =
+        DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x p := by
     intro p
-    rw [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
-    exact (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply (I := I) x _).symm
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply]
+    exact (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply (I := I) x _).symm
   simp_rw [hbasis]
   rw [← DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x j]
   rw [← DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x k]
-  rw [PDE.DeTurck.connectionDifference_chartBasis_pair_eq_sum (I := I) gA gB x
+  rw [DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.connectionDifference_chartBasis_pair_eq_sum (I := I) gA gB x
     (DifferentialGeometry.Geometry.Connection.self_mem_chartLeviCivitaGoodSet (I := I) (α := x))
     j k]
   refine Finset.sum_congr rfl (fun p _ => ?_)
   exact congrArg
     (fun z : TangentSpace I x =>
-      (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x k j p
+      (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x k j p
           (extChartAt I x x) -
-        DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x k j p
+        DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x k j p
           (extChartAt I x x)) • z)
     (DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) x p)
 
@@ -1577,43 +946,43 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma lieTerm_U3_sum_slot0
     (W3 : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
     (c : Fin (Module.finrank ℝ E) → ℝ) (u v : E) :
-    W3 ![∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, u, v] =
-      ∑ q : Fin (Module.finrank ℝ E), c q * W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, u, v] := by
+    W3 ![∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, u, v] =
+      ∑ q : Fin (Module.finrank ℝ E), c q * W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, u, v] := by
   refine ((lieTerm_slot02_pack (E := E) W3 u
-    (∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q) v).symm).trans ?_
+    (∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q) v).symm).trans ?_
   refine (lieTerm_bilin_expand_fst (E := E)
     (unitModel3SlotBilin (E := E) W3 0 2 (by decide) ![0, u, 0]) c
-    (fun q => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q) v).trans ?_
+    (fun q => DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q) v).trans ?_
   refine Finset.sum_congr rfl (fun q _ => ?_)
-  exact congrArg (HMul.hMul (c q)) (lieTerm_slot02_pack (E := E) W3 u (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q) v)
+  exact congrArg (HMul.hMul (c q)) (lieTerm_slot02_pack (E := E) W3 u (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q) v)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lieTerm_U3_sum_slot1
     (W3 : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
     (u : E) (c : Fin (Module.finrank ℝ E) → ℝ) (v : E) :
-    W3 ![u, ∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, v] =
-      ∑ q : Fin (Module.finrank ℝ E), c q * W3 ![u, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, v] := by
+    W3 ![u, ∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, v] =
+      ∑ q : Fin (Module.finrank ℝ E), c q * W3 ![u, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, v] := by
   refine ((lieTerm_slot12_pack (E := E) W3 u
-    (∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q) v).symm).trans ?_
+    (∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q) v).symm).trans ?_
   refine (lieTerm_bilin_expand_fst (E := E)
     (unitModel3SlotBilin (E := E) W3 1 2 (by decide) ![u, 0, 0]) c
-    (fun q => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q) v).trans ?_
+    (fun q => DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q) v).trans ?_
   refine Finset.sum_congr rfl (fun q _ => ?_)
-  exact congrArg (HMul.hMul (c q)) (lieTerm_slot12_pack (E := E) W3 u (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q) v)
+  exact congrArg (HMul.hMul (c q)) (lieTerm_slot12_pack (E := E) W3 u (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q) v)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lieTerm_U3_sum_slot2
     (W3 : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
     (u v : E) (c : Fin (Module.finrank ℝ E) → ℝ) :
-    W3 ![u, v, ∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q] =
-      ∑ q : Fin (Module.finrank ℝ E), c q * W3 ![u, v, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q] := by
+    W3 ![u, v, ∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q] =
+      ∑ q : Fin (Module.finrank ℝ E), c q * W3 ![u, v, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q] := by
   refine ((lieTerm_slot12_pack (E := E) W3 u v
-    (∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q)).symm).trans ?_
+    (∑ q : Fin (Module.finrank ℝ E), c q • DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q)).symm).trans ?_
   refine (lieTerm_bilin_expand_snd (E := E)
     (unitModel3SlotBilin (E := E) W3 1 2 (by decide) ![u, 0, 0]) v c
-    (fun q => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q)).trans ?_
+    (fun q => DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q)).trans ?_
   refine Finset.sum_congr rfl (fun q _ => ?_)
-  exact congrArg (HMul.hMul (c q)) (lieTerm_slot12_pack (E := E) W3 u v (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q))
+  exact congrArg (HMul.hMul (c q)) (lieTerm_slot12_pack (E := E) W3 u v (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q))
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1622,22 +991,22 @@ private lemma lieTerm_inner_connectionDifference_chartBasis_value
     (gm gA gB : SmoothRiemannianMetric I M) (x : M)
     (a c d : Fin (Module.finrank ℝ E)) :
     gm.inner x
-        (PDE.DeTurck.connectionDifference (I := I) gA gB x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c))
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d) =
+        (DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gA gB x (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E a) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E c))
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E d) =
       ∑ q : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x c a q
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x c a q
             (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x c a q
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x c a q
             (extChartAt I x x)) *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gm x x q d := by
-  refine (congrArg (fun t : TangentSpace I x => gm.inner x t (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d))
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) gm x x q d := by
+  refine (congrArg (fun t : TangentSpace I x => gm.inner x t (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E d))
     (lieTerm_connectionDifference_chartBasis_center (I := I) gA gB x a c)).trans ?_
   refine (lieTerm_bilin_expand_fst (E := E) (gm.inner x)
-    (fun q => DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x c a q
+    (fun q => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x c a q
         (extChartAt I x x) -
-      DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x c a q
+      DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x c a q
         (extChartAt I x x))
-    (fun q => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d)).trans ?_
+    (fun q => DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E d)).trans ?_
   refine Finset.sum_congr rfl (fun q _ => ?_)
   exact congrArg (HMul.hMul _) (lieTerm_inner_chartBasis_center (I := I) gm x q d)
 
@@ -1648,27 +1017,27 @@ private lemma lieTerm_U3_deTurckVF_slot0_value
     (W3 : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
     (gA gB : SmoothRiemannianMetric I M) (x : M) (u v : E) :
     W3 ![(show E from
-        (PDE.DeTurck.deTurckVF (I := I) gA gB : Π y : M, TangentSpace I y) x), u, v] =
+        (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) gA gB : Π y : M, TangentSpace I y) x), u, v] =
       ∑ w : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x w
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) gA gB x w
             (extChartAt I x x) *
-          W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w, u, v] := by
+          W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E w, u, v] := by
   have hW : (show E from
-      (PDE.DeTurck.deTurckVF (I := I) gA gB : Π y : M, TangentSpace I y) x) =
+      (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) gA gB : Π y : M, TangentSpace I y) x) =
       ∑ w : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x w
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) gA gB x w
             (extChartAt I x x) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w :=
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E w :=
     by
       have h := congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x)
-        (PDE.DeTurck.deTurckVF_apply_eq_chartDeTurckVFComp_sum_self (I := I) gA gB x)
+        (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.deTurckVF_apply_eq_chartDeTurckVFComp_sum_self (I := I) gA gB x)
       rw [map_sum] at h
-      simp_rw [map_smul, DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis] at h
+      simp_rw [map_smul, DifferentialGeometry.Geometry.Coordinates.Frame.tangent_model_equiv_centered_chart_basis] at h
       rw [tangentSpaceModelContinuousLinearEquiv_apply] at h
       exact h
   refine (congrArg (fun t : E => W3 ![t, u, v]) hW).trans ?_
   exact lieTerm_U3_sum_slot0 (E := E) W3
-    (fun w => PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x w
+    (fun w => DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) gA gB x w
       (extChartAt I x x)) u v
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -1678,27 +1047,27 @@ private lemma lieTerm_U3_deTurckVF_slot2_value
     (W3 : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
     (gA gB : SmoothRiemannianMetric I M) (x : M) (u v : E) :
     W3 ![u, v, (show E from
-        (PDE.DeTurck.deTurckVF (I := I) gA gB : Π y : M, TangentSpace I y) x)] =
+        (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) gA gB : Π y : M, TangentSpace I y) x)] =
       ∑ w : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x w
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) gA gB x w
             (extChartAt I x x) *
-          W3 ![u, v, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w] := by
+          W3 ![u, v, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E w] := by
   have hW : (show E from
-      (PDE.DeTurck.deTurckVF (I := I) gA gB : Π y : M, TangentSpace I y) x) =
+      (DifferentialGeometry.Geometry.Metric.DeTurck.deTurckVF (I := I) gA gB : Π y : M, TangentSpace I y) x) =
       ∑ w : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x w
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) gA gB x w
             (extChartAt I x x) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w :=
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E w :=
     by
       have h := congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x)
-        (PDE.DeTurck.deTurckVF_apply_eq_chartDeTurckVFComp_sum_self (I := I) gA gB x)
+        (DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.deTurckVF_apply_eq_chartDeTurckVFComp_sum_self (I := I) gA gB x)
       rw [map_sum] at h
-      simp_rw [map_smul, DifferentialGeometry.Tensor.Coordinates.tangent_model_equiv_centered_chart_basis] at h
+      simp_rw [map_smul, DifferentialGeometry.Geometry.Coordinates.Frame.tangent_model_equiv_centered_chart_basis] at h
       rw [tangentSpaceModelContinuousLinearEquiv_apply] at h
       exact h
   refine (congrArg (fun t : E => W3 ![u, v, t]) hW).trans ?_
   exact lieTerm_U3_sum_slot2 (E := E) W3 u v
-    (fun w => PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x w
+    (fun w => DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I) gA gB x w
       (extChartAt I x x))
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -1708,28 +1077,28 @@ private lemma lieTerm_U3_connectionDifference_slot0_value
     (W3 : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
     (gA gB : SmoothRiemannianMetric I M) (x : M)
     (a c : Fin (Module.finrank ℝ E)) (u v : E) :
-    W3 ![(show E from PDE.DeTurck.connectionDifference (I := I) gA gB x
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c)), u, v] =
+    W3 ![(show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gA gB x
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E a) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E c)), u, v] =
       ∑ q : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x c a q
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x c a q
             (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x c a q
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x c a q
             (extChartAt I x x)) *
-          W3 ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, u, v] := by
-  have hconn : (show E from PDE.DeTurck.connectionDifference (I := I) gA gB x
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c)) =
+          W3 ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, u, v] := by
+  have hconn : (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gA gB x
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E a) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E c)) =
       ∑ q : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x c a q
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x c a q
             (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x c a q
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x c a q
             (extChartAt I x x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q :=
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q :=
     lieTerm_connectionDifference_chartBasis_center (I := I) gA gB x a c
   refine (congrArg (fun t : E => W3 ![t, u, v]) hconn).trans ?_
   exact lieTerm_U3_sum_slot0 (E := E) W3
-    (fun q => DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x c a q
+    (fun q => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x c a q
         (extChartAt I x x) -
-      DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x c a q
+      DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x c a q
         (extChartAt I x x)) u v
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -1739,215 +1108,216 @@ private lemma lieTerm_U3_connectionDifference_slot1_value
     (W3 : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
     (gA gB : SmoothRiemannianMetric I M) (x : M)
     (a c : Fin (Module.finrank ℝ E)) (u v : E) :
-    W3 ![u, (show E from PDE.DeTurck.connectionDifference (I := I) gA gB x
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c)), v] =
+    W3 ![u, (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gA gB x
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E a) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E c)), v] =
       ∑ q : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x c a q
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x c a q
             (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x c a q
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x c a q
             (extChartAt I x x)) *
-          W3 ![u, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, v] := by
-  have hconn : (show E from PDE.DeTurck.connectionDifference (I := I) gA gB x
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c)) =
+          W3 ![u, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, v] := by
+  have hconn : (show E from DifferentialGeometry.Geometry.Connection.ConnectionDifference.connectionDifference (I := I) gA gB x
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E a) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E c)) =
       ∑ q : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x c a q
+        (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x c a q
             (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x c a q
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x c a q
             (extChartAt I x x)) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q :=
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q :=
     lieTerm_connectionDifference_chartBasis_center (I := I) gA gB x a c
   refine (congrArg (fun t : E => W3 ![u, t, v]) hconn).trans ?_
   exact lieTerm_U3_sum_slot1 (E := E) W3 u
-    (fun q => DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x c a q
+    (fun q => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gA x c a q
         (extChartAt I x x) -
-      DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x c a q
+      DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) gB x c a q
         (extChartAt I x x)) v
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private lemma lieTerm_firstOrder_value_realized
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (_hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (_hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    {δ : ℝ}
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
+    {δ' : ℝ}
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (s : ℝ) (x : M) (i j : Fin (Module.finrank ℝ E)) :
     unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 3 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
           (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
-        ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j] =
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
+        ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j] =
       (∑ w : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x w (extChartAt I x x) *
           unitModel (I := I) (M := M) g₀ 3
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-            ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j])
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+            ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E w, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j])
       + ((∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               (∑ q : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-                  DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                  DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     g₀ x l₁ j q (extChartAt I x x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               (∑ q : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-                  DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                  DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     g_bg x k₁ l₁ q (extChartAt I x x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q j))))
       - (∑ w : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x w (extChartAt I x x) *
           unitModel (I := I) (M := M) g₀ 3
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-            ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w])
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+            ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E w])
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               (∑ q : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ i q (extChartAt I x x) -
-                  DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                  DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     g₀ x k₁ i q (extChartAt I x x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+              DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                 g₀ x j i q (extChartAt I x x)) *
               unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]))
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁]))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               (∑ q : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-                  DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                  DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     g₀ x l₁ i q (extChartAt I x x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))))
       + ((∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               (∑ q : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-                  DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                  DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     g₀ x l₁ i q (extChartAt I x x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               (∑ q : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-                  DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                  DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     g_bg x k₁ l₁ q (extChartAt I x x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q i))))
       - (∑ w : Fin (Module.finrank ℝ E),
-        PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+        DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x w (extChartAt I x x) *
           unitModel (I := I) (M := M) g₀ 3
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-            ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w])
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+            ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E w])
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               (∑ q : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ j q (extChartAt I x x) -
-                  DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                  DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     g₀ x k₁ j q (extChartAt I x x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁))))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+              DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                 g₀ x i j q (extChartAt I x x)) *
               unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]))
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁]))
       - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
             (unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i), DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E m, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i), DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p] *
               (∑ q : Fin (Module.finrank ℝ E),
-                (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-                  DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+                  DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                     g₀ x l₁ j q (extChartAt I x x)) *
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+                  DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))))
       + (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+              DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
                 g₀ x j i q (extChartAt I x x)) *
               unitModel (I := I) (M := M) g₀ 3
-                (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-                ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])) := by
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+                ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E q, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁])) := by
   classical
   refine (lieTerm_firstOrder_value_traced (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
-    (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x i j).trans
+    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x i j).trans
       ?_
   refine congrArg₂ (· + ·) (congrArg₂ (· + ·) (congrArg₂ (· + ·) ?_ ?_) ?_) ?_
   · exact lieTerm_U3_deTurckVF_slot0_value (I := I)
       (unitModel (I := I) (M := M) g₀ 3
-        (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)
   · refine congrArg₂ (· - ·) (congrArg₂ (· - ·) (congrArg₂ (· - ·) (congrArg₂ (· - ·)
       (congrArg₂ (· - ·) ?_ ?_) ?_) ?_) ?_) ?_
     · refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
@@ -1964,9 +1334,9 @@ private lemma lieTerm_firstOrder_value_realized
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x l₁ k₁ j)))
     · exact lieTerm_U3_deTurckVF_slot2_value (I := I)
         (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)
     · refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
         Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => ?_))))
       exact congrArg (HMul.hMul _) (congrArg (HMul.hMul _) (congrArg (HMul.hMul _)
@@ -1977,9 +1347,9 @@ private lemma lieTerm_firstOrder_value_realized
       exact congrArg (HMul.hMul _)
         (lieTerm_U3_connectionDifference_slot1_value (I := I)
           (unitModel (I := I) (M := M) g₀ 3
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x i j
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))
     · refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
         Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => ?_))))
       exact congrArg (HMul.hMul _) (congrArg (HMul.hMul _) (congrArg (HMul.hMul _)
@@ -2002,9 +1372,9 @@ private lemma lieTerm_firstOrder_value_realized
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x l₁ k₁ i)))
     · exact lieTerm_U3_deTurckVF_slot2_value (I := I)
         (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
     · refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
         Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => ?_))))
       exact congrArg (HMul.hMul _) (congrArg (HMul.hMul _) (congrArg (HMul.hMul _)
@@ -2015,9 +1385,9 @@ private lemma lieTerm_firstOrder_value_realized
       exact congrArg (HMul.hMul _)
         (lieTerm_U3_connectionDifference_slot1_value (I := I)
           (unitModel (I := I) (M := M) g₀ 3
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x j i
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))
     · refine Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
         Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => ?_))))
       exact congrArg (HMul.hMul _) (congrArg (HMul.hMul _) (congrArg (HMul.hMul _)
@@ -2028,11 +1398,11 @@ private lemma lieTerm_firstOrder_value_realized
     exact congrArg (HMul.hMul _)
       (lieTerm_U3_connectionDifference_slot0_value (I := I)
         (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x i j
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁))
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E p) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E k₁))
 
-namespace O1Abstract
+namespace Intrinsic.DeTurck.Remainder.TameLipschitz
 
 variable {n : ℕ}
 
@@ -2177,9 +1547,9 @@ private lemma o1_quadB
 
 end QuadCollapse
 
-end O1Abstract
+end Intrinsic.DeTurck.Remainder.TameLipschitz
 
-namespace O1Abstract
+namespace Intrinsic.DeTurck.Remainder.TameLipschitz
 
 variable {n : ℕ}
 
@@ -2339,9 +1709,9 @@ private lemma o1_hdig2 (ig cg : Fin n → Fin n → ℝ) (dg gb dig g1 : Fin n �
 
 end DerivedHyps
 
-end O1Abstract
+end Intrinsic.DeTurck.Remainder.TameLipschitz
 
-namespace O1Abstract
+namespace Intrinsic.DeTurck.Remainder.TameLipschitz
 
 variable {n : ℕ}
 
@@ -2543,9 +1913,9 @@ private lemma o1_rg7
 
 end RG7
 
-end O1Abstract
+end Intrinsic.DeTurck.Remainder.TameLipschitz
 
-namespace O1Abstract
+namespace Intrinsic.DeTurck.Remainder.TameLipschitz
 
 variable {n : ℕ}
 
@@ -2670,9 +2040,9 @@ private lemma o1_rf1a
 
 end RF1
 
-end O1Abstract
+end Intrinsic.DeTurck.Remainder.TameLipschitz
 
-namespace O1Abstract
+namespace Intrinsic.DeTurck.Remainder.TameLipschitz
 
 variable {n : ℕ}
 
@@ -2738,9 +2108,9 @@ private lemma o1_ftriple5 (f3 : Fin n → Fin n → Fin n → ℝ)
   rw [hAB]
   ring
 
-end O1Abstract
+end Intrinsic.DeTurck.Remainder.TameLipschitz
 
-namespace O1Abstract
+namespace Intrinsic.DeTurck.Remainder.TameLipschitz
 
 variable {n : ℕ}
 
@@ -3014,9 +2384,9 @@ private lemma o1_rlvf
 
 end RLVF
 
-end O1Abstract
+end Intrinsic.DeTurck.Remainder.TameLipschitz
 
-namespace O1Abstract
+namespace Intrinsic.DeTurck.Remainder.TameLipschitz
 
 variable {n : ℕ}
 
@@ -3145,9 +2515,9 @@ private lemma o1_tail
 
 end Tail
 
-end O1Abstract
+end Intrinsic.DeTurck.Remainder.TameLipschitz
 
-namespace O1Abstract
+namespace Intrinsic.DeTurck.Remainder.TameLipschitz
 
 variable {n : ℕ}
 
@@ -3327,95 +2697,183 @@ private lemma o1_master (ig cg : Fin n → Fin n → ℝ)
   rw [hT2, hT5, hT7, hT8, hT11, hT13, hT4, hT10, hT6, hT12, hT14, hTail]
   ring
 
-end O1Abstract
+private lemma o1_master_covariantCorrection (ig cg : Fin n → Fin n → ℝ)
+    (dg gb dig g1 g0 gbg f3 U3 R3 : Fin n → Fin n → Fin n → ℝ) (w1 : Fin n → ℝ)
+    (hcol : ∀ l j : Fin n, (∑ k : Fin n, cg k j * ig k l) = if l = j then (1 : ℝ) else 0)
+    (higs : ∀ a b : Fin n, ig a b = ig b a)
+    (hcgs : ∀ a b : Fin n, cg a b = cg b a)
+    (hf3s : ∀ d a b : Fin n, f3 d a b = f3 d b a)
+    (hg1s : ∀ a b k : Fin n, g1 a b k = g1 b a k)
+    (hg0s : ∀ a b k : Fin n, g0 a b k = g0 b a k)
+    (hgbdef : ∀ a b l : Fin n, gb a b l = dg a l b + dg b l a - dg l a b)
+    (hdgs : ∀ m a b : Fin n, dg m a b = dg m b a)
+    (hga1 : ∀ a b k : Fin n, g1 a b k = (1 / 2 : ℝ) * ∑ l : Fin n, ig k l * gb a b l)
+    (hdig : ∀ m a b : Fin n, dig m a b
+      = -(∑ x : Fin n, ∑ y : Fin n, ig a x * ig y b * dg m x y))
+    (hU3 : ∀ a b c : Fin n, U3 a b c = f3 a b c + R3 a b c)
+    (i j : Fin n) :
+    ((∑ w : Fin n, w1 w * U3 w i j)
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 i m p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 i m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q j))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * U3 i j w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 m j p * (∑ q : Fin n, (g1 k₁ i q - g0 k₁ i q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * U3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 m j p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁)))))
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 j m p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 j m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q i))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * U3 j i w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 m i p * (∑ q : Fin n, (g1 k₁ j q - g0 k₁ j q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 i j q - g0 i j q) * U3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 m i p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁)))))
+      + (∑ k₁ : Fin n, ∑ p : Fin n,
+          ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * U3 q p k₁)))
+    = ((∑ k : Fin n, cg k j *
+          ((∑ a : Fin n, ∑ b : Fin n, dig i a b * ((1 / 2 : ℝ) *
+              ∑ l : Fin n, ig k l * (f3 a l b + f3 b l a - f3 l a b)))
+           + ∑ a : Fin n, ∑ b : Fin n, ig a b * ((1 / 2 : ℝ) *
+              ∑ l : Fin n, dig i k l * (f3 a l b + f3 b l a - f3 l a b))))
+      + ∑ k : Fin n, cg i k *
+          ((∑ a : Fin n, ∑ b : Fin n, dig j a b * ((1 / 2 : ℝ) *
+              ∑ l : Fin n, ig k l * (f3 a l b + f3 b l a - f3 l a b)))
+           + ∑ a : Fin n, ∑ b : Fin n, ig a b * ((1 / 2 : ℝ) *
+              ∑ l : Fin n, dig j k l * (f3 a l b + f3 b l a - f3 l a b))))
+    + ((∑ k : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * ((1 / 2 : ℝ) *
+          ∑ l : Fin n, ig k l * (f3 a l b + f3 b l a - f3 l a b))) * dg k i j)
+      + (∑ k : Fin n, w1 k * f3 k i j)
+      + (∑ k : Fin n, cg k j * (∑ a : Fin n, ∑ b : Fin n,
+          ((-(∑ q : Fin n, ∑ p : Fin n, ig a p * f3 i p q * ig q b)) * (g1 a b k - gbg a b k)
+           + ig a b * ((1 / 2 : ℝ) * ∑ l : Fin n,
+              (-(∑ q : Fin n, ∑ p : Fin n, ig k p * f3 i p q * ig q l)) * gb a b l))))
+      + (∑ k : Fin n, cg i k * (∑ a : Fin n, ∑ b : Fin n,
+          ((-(∑ q : Fin n, ∑ p : Fin n, ig a p * f3 j p q * ig q b)) * (g1 a b k - gbg a b k)
+           + ig a b * ((1 / 2 : ℝ) * ∑ l : Fin n,
+              (-(∑ q : Fin n, ∑ p : Fin n, ig k p * f3 j p q * ig q l)) * gb a b l)))))
+    + (((∑ w : Fin n, w1 w * R3 w i j)
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 i m p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 i m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q j))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * R3 i j w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 m j p * (∑ q : Fin n, (g1 k₁ i q - g0 k₁ i q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * R3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 m j p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁)))))
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 j m p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 j m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q i))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * R3 j i w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 m i p * (∑ q : Fin n, (g1 k₁ j q - g0 k₁ j q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 i j q - g0 i j q) * R3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 m i p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁)))))
+      + (∑ k₁ : Fin n, ∑ p : Fin n,
+          ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * R3 q p k₁)))
+    - (∑ k₁ : Fin n, ∑ l : Fin n, ig k₁ l *
+        ((-(∑ r : Fin n, (g0 l j r * f3 i r k₁ + g0 l k₁ r * f3 i j r + g0 i l r * f3 r j k₁
+            + g0 i j r * f3 l r k₁ + g0 i k₁ r * f3 l j r)))
+         + (-(∑ r : Fin n, (g0 l i r * f3 j r k₁ + g0 l k₁ r * f3 j i r + g0 j l r * f3 r i k₁
+            + g0 j i r * f3 l r k₁ + g0 j k₁ r * f3 l i r)))
+         - (-(∑ r : Fin n, (g0 j l r * f3 i r k₁ + g0 j k₁ r * f3 i l r + g0 i j r * f3 r l k₁
+            + g0 i l r * f3 j r k₁ + g0 i k₁ r * f3 j l r)))))) := by
+  have hM := o1_master ig cg dg gb dig g1 g0 gbg f3 w1
+    hcol higs hcgs hf3s hg1s hg0s hgbdef hdgs hga1 hdig i j
+  have hsplit :
+    ((∑ w : Fin n, w1 w * U3 w i j)
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 i m p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 i m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q j))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * U3 i j w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 m j p * (∑ q : Fin n, (g1 k₁ i q - g0 k₁ i q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * U3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 m j p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁)))))
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 j m p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 j m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q i))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * U3 j i w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 m i p * (∑ q : Fin n, (g1 k₁ j q - g0 k₁ j q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 i j q - g0 i j q) * U3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (U3 m i p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁)))))
+      + (∑ k₁ : Fin n, ∑ p : Fin n,
+          ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * U3 q p k₁)))
+    = ((∑ w : Fin n, w1 w * f3 w i j)
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (f3 i m p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (f3 i m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q j))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * f3 i j w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (f3 m j p * (∑ q : Fin n, (g1 k₁ i q - g0 k₁ i q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * f3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (f3 m j p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁)))))
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (f3 j m p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (f3 j m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q i))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * f3 j i w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (f3 m i p * (∑ q : Fin n, (g1 k₁ j q - g0 k₁ j q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 i j q - g0 i j q) * f3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (f3 m i p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁)))))
+      + (∑ k₁ : Fin n, ∑ p : Fin n,
+          ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * f3 q p k₁)))
+    + ((∑ w : Fin n, w1 w * R3 w i j)
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 i m p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 i m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q j))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * R3 i j w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 m j p * (∑ q : Fin n, (g1 k₁ i q - g0 k₁ i q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * R3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 m j p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁)))))
+      + ((∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 j m p * (∑ q : Fin n, (g1 l₁ i q - g0 l₁ i q) * cg q k₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 j m p * (∑ q : Fin n, (g1 k₁ l₁ q - gbg k₁ l₁ q) * cg q i))))
+        - (∑ w : Fin n, (∑ a : Fin n, ∑ b : Fin n, ig a b * (g1 a b w - g0 a b w)) * R3 j i w)
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 m i p * (∑ q : Fin n, (g1 k₁ j q - g0 k₁ j q) * cg q l₁))))
+        - (∑ k₁ : Fin n, ∑ p : Fin n,
+            ig k₁ p * (∑ q : Fin n, (g1 i j q - g0 i j q) * R3 p q k₁))
+        - (∑ k₁ : Fin n, ∑ p : Fin n, ∑ l₁ : Fin n, ∑ m : Fin n,
+            ig k₁ p * (ig l₁ m * (R3 m i p * (∑ q : Fin n, (g1 l₁ j q - g0 l₁ j q) * cg q k₁)))))
+      + (∑ k₁ : Fin n, ∑ p : Fin n,
+          ig k₁ p * (∑ q : Fin n, (g1 j i q - g0 j i q) * R3 q p k₁))) := by
+    simp only [hU3, mul_add, add_mul, Finset.sum_add_distrib]
+    ring
+  rw [hsplit]
+  linear_combination hM
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma lieTerm_chartGramMatrix_symm (g : SmoothRiemannianMetric I M) (x : M)
-    (a b : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x a b
-    = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x b a := by
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-  exact g.symm _ _ _
-
-omit [BoundarylessManifold I M] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-private lemma lieTerm_realizedGramDeriv_symm (g₀ : SmoothRiemannianMetric I M)
-    (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    (x : M) (a b : Fin (Module.finrank ℝ E)) :
-    realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b
-    = realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x b a := by
-  funext y
-  change DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-      (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) x a b y
-    - DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-      (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ') x a b y
-    = DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-      (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) x b a y
-    - DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
-      (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ') x b a y
-  rw [DifferentialGeometry.Geometry.Operator.chartGramOnE_symm (I := I) _ x a b,
-    DifferentialGeometry.Geometry.Operator.chartGramOnE_symm (I := I) _ x a b]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_chartChristoffel_center (g : SmoothRiemannianMetric I M) (x : M)
-    (a b k : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g x a b k
-      (extChartAt I x x)
-    = (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x k l *
-          DifferentialGeometry.Geometry.Connection.chartChristoffelBracket
-            (I := I) g x a b l (extChartAt I x x) := by
-  rw [DifferentialGeometry.Geometry.Connection.chartChristoffel_eq_sum_invGramOnE_chartChristoffelBracket
-    (I := I) g x a b k
-    (extChartAt I x x)]
-  refine congrArg (HMul.hMul (1 / 2 : ℝ)) (Finset.sum_congr rfl (fun l _ => ?_))
-  rw [lieTerm_chartInvGramOnE_center (I := I) g x k l]
-
-omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_partial_chartInvGramOnE_center (g : SmoothRiemannianMetric I M) (x : M)
-    (m a b : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-      (DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I) g x a b)
-        (extChartAt I x x)
-    = -(∑ x' : Fin (Module.finrank ℝ E), ∑ y' : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x a x' * chartInvGramMatrix (I := I) g x x y' b *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g x x' y')
-              (extChartAt I x x)) := by
-  rw [DifferentialGeometry.Geometry.Operator.partialDeriv_chartInvGramOnE_eq (I := I) g x
-    (extChartAt I x x) m a b
-    (extChartAt_target_subset_interior_of_boundaryless
-      (I := I) x (mem_extChartAt_target x))]
-  refine congrArg Neg.neg (Finset.sum_congr rfl (fun x' _ => Finset.sum_congr rfl (fun y' _ => ?_)))
-  rw [lieTerm_chartInvGramOnE_center (I := I) g x a x', lieTerm_chartInvGramOnE_center (I := I) g x y'
-    b]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_chartDeTurckVFComp_center (gA gB : SmoothRiemannianMetric I M) (x : M)
-    (k : Fin (Module.finrank ℝ E)) :
-    PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x k (extChartAt I x x)
-    = ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) gA x x a b *
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x a b k
-            (extChartAt I x x)
-           - DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x a b k
-             (extChartAt I x x)) := by
-  rw [PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp_def]
-  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => ?_))
-  rw [lieTerm_chartInvGramOnE_center (I := I) gA x a b]
+end Intrinsic.DeTurck.Remainder.TameLipschitz
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
@@ -3424,155 +2882,155 @@ omit [SigmaCompactSpace M] in
 private lemma lieTerm_o1raw_center_eq (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (s : ℝ) (x : M) (i j : Fin (Module.finrank ℝ E)) :
-    PDE.DeTurck.DeTurckLinearization.lieDeTurckOrder1Raw (I := I)
+    Parabolic.DeTurckLinearization.LieDerivative.lieDeTurckOrder1Raw (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) i j (extChartAt I x x)
-    = ((∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+    = ((∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
       (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k j *
         ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b) (extChartAt I x x) * ((1 / 2 : ℝ) *
           ∑ l : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k l *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l b) (extChartAt I x x) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l a) (extChartAt I x x) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) (extChartAt I x x))))
          + ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix
            (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b * ((1 / 2 : ℝ) *
           ∑ l : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k l) (extChartAt I x x) *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l b) (extChartAt I x x) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l a) (extChartAt I x x) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) (extChartAt I x x)))))
-      + ∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      + ∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
         (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x i k *
         ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
           (DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b) (extChartAt I x x) * ((1 / 2 : ℝ) *
           ∑ l : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k l *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l b) (extChartAt I x x) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l a) (extChartAt I x x) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) (extChartAt I x x))))
          + ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix
            (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b * ((1 / 2 : ℝ) *
           ∑ l : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k l) (extChartAt I x x) *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l b) (extChartAt I x x) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l a) (extChartAt I x x) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) (extChartAt I x x)))))
     + ((∑ k : Fin (Module.finrank ℝ E),
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b * ((1 / 2 : ℝ) *
           ∑ l : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k l *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l b) (extChartAt I x x) +
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l a) (extChartAt I x x) -
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
             (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) (extChartAt I x x)))) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
-            (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j) (extChartAt I x x))
-      + (∑ k : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp
+      + (∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp
         (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k (extChartAt I x x) *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i j) (extChartAt I x x))
-      + (∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      + (∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
         (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k j *
         (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         ((-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), chartInvGramMatrix
           (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a p *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q) (extChartAt I x x) *
           chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q b)) *
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+          (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x a b k
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g_bg x a b k
           (extChartAt I x x))
          + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
            ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
             (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), chartInvGramMatrix
               (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k p *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
               (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q) (extChartAt I x x) *
               chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l)) *
               DifferentialGeometry.Geometry.Connection.chartChristoffelBracket
                 (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b
               l (extChartAt I x x)))))
-      + (∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+      + (∑ k : Fin (Module.finrank ℝ E), DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
         (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x i k *
         (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         ((-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), chartInvGramMatrix
           (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a p *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
           (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q) (extChartAt I x x) *
           chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q b)) *
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+          (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x a b k
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g_bg x a b k
           (extChartAt I x x))
          + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
            ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
             (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), chartInvGramMatrix
               (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k p *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
               (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q) (extChartAt I x x) *
               chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l)) *
               DifferentialGeometry.Geometry.Connection.chartChristoffelBracket
                 (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b
               l (extChartAt I x x)))))) := by
-  unfold PDE.DeTurck.DeTurckLinearization.lieDeTurckOrder1Raw
-    PDE.DeTurck.DeTurckLinearization.chartDeTurckCorrectionFirstOrderRemainderRaw
-    PDE.DeTurck.DeTurckLinearization.order1PartRaw
-    PDE.DeTurck.DeTurckLinearization.chartLinearizedDeTurckVFPrincipalRaw
-    PDE.DeTurck.DeTurckLinearization.deTurckVFFirstOrderCorrectionDeriv1Raw
-    PDE.DeTurck.DeTurckLinearization.chartDeTurckCorrectionGramDerivBlockRaw
-    PDE.DeTurck.DeTurckLinearization.chartLinearizedChristoffelPrincipalRaw
-  simp only [lieTerm_chartInvGramOnE_center, lieTerm_chartGramOnE_center]
+  unfold Parabolic.DeTurckLinearization.LieDerivative.lieDeTurckOrder1Raw
+    Parabolic.DeTurckLinearization.LieDerivative.chartDeTurckCorrectionFirstOrderRemainderRaw
+    Parabolic.DeTurckLinearization.LieDerivative.order1PartRaw
+    Parabolic.DeTurckLinearization.LieDerivative.chartLinearizedDeTurckVFPrincipalRaw
+    Parabolic.DeTurckLinearization.LieDerivative.deTurckVFFirstOrderCorrectionDeriv1Raw
+    Parabolic.DeTurckLinearization.LieDerivative.chartDeTurckCorrectionGramDerivBlockRaw
+    Parabolic.DeTurckLinearization.LieDerivative.chartLinearizedChristoffelPrincipalRaw
+  simp only [Parabolic.RicciLinearization.Symbol.chartInvGramOnE_extChartAt_self, chartGramOnE_extChartAt_self]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (s : ℝ) (x : M) (i j : Fin (Module.finrank ℝ E)) :
     unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 3 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
           (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
-        ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j]
-    = PDE.DeTurck.DeTurckLinearization.lieDeTurckOrder1Raw (I := I)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
+        ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i, DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j]
+    = Parabolic.DeTurckLinearization.LieDerivative.lieDeTurckOrder1Raw (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x
         (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) i j (extChartAt I x x)
-      + (((∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp
+      + (((∑ w : Fin (Module.finrank ℝ E), DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp
         (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x w (extChartAt I x x) *
         firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
         ![w, i, j])
@@ -3583,10 +3041,10 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
           (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
           ![i, m, p] *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x l₁ j q
+            (extChartAt I x x)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁))))
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
           (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
@@ -3595,17 +3053,17 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
           (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
           ![i, m, p] *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g_bg x k₁ l₁ q
+            (extChartAt I x x)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q j))))
         - (∑ w : Fin (Module.finrank ℝ E),
           (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix
           (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+          (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x a b w
           (extChartAt I x x))) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
           (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![i, j, w])
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
@@ -3615,17 +3073,17 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
           (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
           ![m, j, p] *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x k₁ i q
+            (extChartAt I x x)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁))))
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+          (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x j i q
           (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
           (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![p, q, k₁]))
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
@@ -3635,10 +3093,10 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
           (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
           ![m, j, p] *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x l₁ i q
+            (extChartAt I x x)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))))
       + ((∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
         (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
@@ -3647,10 +3105,10 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
           (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
           ![j, m, p] *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x l₁ i q
+            (extChartAt I x x)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁))))
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
           (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
@@ -3659,17 +3117,17 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
           (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
           ![j, m, p] *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g_bg x k₁ l₁ q
+            (extChartAt I x x)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q i))))
         - (∑ w : Fin (Module.finrank ℝ E),
           (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix
           (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+          (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x a b w
           (extChartAt I x x))) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
           (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![j, i, w])
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
@@ -3679,17 +3137,17 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
           (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
           ![m, i, p] *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x k₁ j q
+            (extChartAt I x x)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁))))
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+          (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j q
           (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
           (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![p, q, k₁]))
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
@@ -3699,1150 +3157,205 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
           (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
           ![m, i, p] *
           (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+            DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x l₁ j q
+            (extChartAt I x x)) * DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))))
       + (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
           (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+          (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
+          DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x j i q
           (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
           (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![q, p, k₁])))
         - (∑ k₁ : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E), chartInvGramMatrix
           (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ l *
         ((-(∑ r : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l j r
-          (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E)
+          (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x l j r
+          (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E)
           i (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x r k₁) (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l k₁ r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x l k₁ r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) i (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j r)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i l r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i l r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) r (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j k₁)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) l (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x r k₁)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i k₁ r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i k₁ r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) l (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j r)
             (extChartAt I x x))))
          + (-(∑ r : Fin (Module.finrank ℝ E),
-           (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l i r
-           (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+           (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x l i r
+           (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
            (E := E) j (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x r k₁)
            (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l k₁ r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x l k₁ r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) j (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i r)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j l r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x j l r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) r (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i k₁)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x j i r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) l (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x r k₁)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j k₁ r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x j k₁ r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) l (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i r)
             (extChartAt I x x))))
          - (-(∑ r : Fin (Module.finrank ℝ E),
-           (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j l r
-           (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+           (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x j l r
+           (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
            (E := E) i (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x r k₁)
            (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j k₁ r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x j k₁ r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) i (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l r)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i j r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) r (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l k₁)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i l r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i l r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) j (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x r k₁)
             (extChartAt I x x)
-          + DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i k₁ r
-            (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
+          + DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x i k₁ r
+            (extChartAt I x x) * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
             (E := E) j (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l r)
             (extChartAt I x x))))))) := by
   classical
-  refine (lieTerm_firstOrder_value_realized (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' s x i j).trans ?_
-  have hs1 : (∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp
-    (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x w (extChartAt I x x) * unitModel
-    (I := I) (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1
-    (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-    ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j]) =
-    (∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x w (extChartAt I x x) *
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) w
-    (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i j) (extChartAt I x x)) +
-    (∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x w (extChartAt I x x) * firstOrderCovariantDerivativeCorrection
-    (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![w, i, j]) := by
-    rw [show (∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp
-      (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x w (extChartAt I x x) * unitModel
-      (I := I) (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1
-      (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-      ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j]) = ∑ w : Fin
-      (Module.finrank ℝ E), (PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x w (extChartAt I x x) *
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) w
-      (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i j) (extChartAt I x x) +
-      PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x w (extChartAt I x x) * firstOrderCovariantDerivativeCorrection
-      (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![w, i, j]) from
-      Finset.sum_congr rfl (fun w _ => by
-        rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x w i j]
-        ring)]
-    simp only [Finset.sum_add_distrib]
-  have hs2 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-    (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) =
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m p) (extChartAt I x x) *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) +
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
-          ![i, m, p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-      (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁))))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-          (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m p) (extChartAt I x x) *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-             (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![i, m, p] *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-             (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
-        Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => by
-          rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i m p]
-          ring))))]
-    simp only [Finset.sum_add_distrib]
-  have hs3 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-    (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q j)))) =
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m p) (extChartAt I x x) *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q j)))) +
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
-          ![i, m, p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q j)))) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-      (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q j))))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-          (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m p) (extChartAt I x x) *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q j)))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-             (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![i, m, p] *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁
-             q (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q j)))) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
-        Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => by
-          rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i m p]
-          ring))))]
-    simp only [Finset.sum_add_distrib]
-  have hs4 : (∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp
-    (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x w (extChartAt I x x) * unitModel (I := I)
-    (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
-    x ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w]) =
-    (∑ w : Fin (Module.finrank ℝ E),
-    (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-    (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
-    (extChartAt I x x))) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-    (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j w) (extChartAt I x x)) +
-    (∑ w : Fin (Module.finrank ℝ E),
-    (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-    (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
-    (extChartAt I x x))) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-    (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![i, j, w]) := by
-    rw [show (∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp
-      (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x w (extChartAt I x x) * unitModel
-      (I := I) (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1
-      (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-      ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w]) = ∑ w : Fin
-      (Module.finrank ℝ E), ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-      (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-      DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
-      (extChartAt I x x))) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-      (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j w) (extChartAt I x x) +
-      (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-      (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-      DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
-      (extChartAt I x x))) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-      (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![i, j, w]) from
-      Finset.sum_congr rfl (fun w _ => by
-        rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i j w,
-          lieTerm_chartDeTurckVFComp_center (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x w]
-        ring)]
-    simp only [Finset.sum_add_distrib]
-  have hs5 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-    (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))) =
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j p) (extChartAt I x x) *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))) +
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
-          ![m, j, p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-      (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁))))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-          (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j p) (extChartAt I x x) *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-             (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![m, j, p] *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ i q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ i q
-             (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
-        Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => by
-          rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m j p]
-          ring))))]
-    simp only [Finset.sum_add_distrib]
-  have hs6 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])) =
-          (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-          (E := E) p (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x q k₁)
-          (extChartAt I x x))) + (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-          (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![p, q, k₁])) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-            (E := E) p (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x q k₁)
-            (extChartAt I x x))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-             (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![p, q, k₁])) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ => by
-        rw [show (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])
-            = ∑ q : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-              (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-              (E := E) p (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x q k₁)
-              (extChartAt I x x) + (DifferentialGeometry.Geometry.Operator.chartChristoffel
-              (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-              (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-              (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![p, q, k₁]) from
-          Finset.sum_congr rfl (fun q _ => by
-            rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q k₁]
-            ring)]
-        rw [Finset.sum_add_distrib, mul_add]))]
-    simp only [Finset.sum_add_distrib]
-  have hs7 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-    (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) =
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j p) (extChartAt I x x) *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) +
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
-          ![m, j, p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-      (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁))))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-          (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j p) (extChartAt I x x) *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-             (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![m, j, p] *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-             (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
-        Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => by
-          rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m j p]
-          ring))))]
-    simp only [Finset.sum_add_distrib]
-  have hs8 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-    (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) =
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m p) (extChartAt I x x) *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) +
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
-          ![j, m, p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-      (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁))))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-          (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m p) (extChartAt I x x) *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-             (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![j, m, p] *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ i q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ i q
-             (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
-        Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => by
-          rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j m p]
-          ring))))]
-    simp only [Finset.sum_add_distrib]
-  have hs9 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-    (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q i)))) =
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m p) (extChartAt I x x) *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q i)))) +
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
-          ![j, m, p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q i)))) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-      (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q i))))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-          (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m p) (extChartAt I x x) *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁ q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q i)))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-             (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![j, m, p] *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ l₁ q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x k₁ l₁
-             q (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q i)))) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
-        Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => by
-          rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j m p]
-          ring))))]
-    simp only [Finset.sum_add_distrib]
-  have hs10 : (∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp
-    (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x w (extChartAt I x x) * unitModel (I := I)
-    (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
-    x ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w]) =
-    (∑ w : Fin (Module.finrank ℝ E),
-    (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-    (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
-    (extChartAt I x x))) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-    (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i w) (extChartAt I x x)) +
-    (∑ w : Fin (Module.finrank ℝ E),
-    (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-    (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
-    (extChartAt I x x))) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-    (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![j, i, w]) := by
-    rw [show (∑ w : Fin (Module.finrank ℝ E), PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp
-      (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x w (extChartAt I x x) * unitModel
-      (I := I) (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1
-      (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-      ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E w]) = ∑ w : Fin
-      (Module.finrank ℝ E), ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-      (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-      DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
-      (extChartAt I x x))) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
-      (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i w) (extChartAt I x x) +
-      (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b *
-      (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b w (extChartAt I x x) -
-      DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b w
-      (extChartAt I x x))) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-      (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![j, i, w]) from
-      Finset.sum_congr rfl (fun w _ => by
-        rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x j i w,
-          lieTerm_chartDeTurckVFComp_center (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ x w]
-        ring)]
-    simp only [Finset.sum_add_distrib]
-  have hs11 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-    (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))) =
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i p) (extChartAt I x x) *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))) +
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
-          ![m, i, p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-      (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁))))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-          (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i p) (extChartAt I x x) *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-             (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![m, i, p] *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k₁ j q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x k₁ j q
-             (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q l₁)))) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
-        Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => by
-          rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m i p]
-          ring))))]
-    simp only [Finset.sum_add_distrib]
-  have hs12 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])) =
-          (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-          (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-          (E := E) p (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x q k₁)
-          (extChartAt I x x))) + (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-          (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-          (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![p, q, k₁])) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-            (E := E) p (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x q k₁)
-            (extChartAt I x x))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-             (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![p, q, k₁])) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ => by
-        rw [show (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])
-            = ∑ q : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-              (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-              (E := E) p (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x q k₁)
-              (extChartAt I x x) + (DifferentialGeometry.Geometry.Operator.chartChristoffel
-              (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x i j q
-              (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-              (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![p, q, k₁]) from
-          Finset.sum_congr rfl (fun q _ => by
-            rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p q k₁]
-            ring)]
-        rw [Finset.sum_add_distrib, mul_add]))]
-    simp only [Finset.sum_add_distrib]
-  have hs13 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-    (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) =
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-          (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i p) (extChartAt I x x) *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) +
-            (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-            (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀ (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x
-          ![m, i, p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-      (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-          (unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p] *
-          (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁))))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E), ∑ l₁ : Fin
-          (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-            (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x i p) (extChartAt I x x) *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x l₁ m *
-             (firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![m, i, p] *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l₁ j q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x l₁ j q
-             (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x q k₁)))) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ =>
-        Finset.sum_congr rfl (fun l₁ _ => Finset.sum_congr rfl (fun m _ => by
-          rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x m i p]
-          ring))))]
-    simp only [Finset.sum_add_distrib]
-  have hs14 : (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])) =
-          (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-          (E := E) q (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p k₁)
-          (extChartAt I x x))) + (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-          (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![q, p, k₁])) := by
-    rw [show (∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-          (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁]))
-        = ∑ k₁ : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-          (chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-            (∑ q : Fin (Module.finrank ℝ E),
-            (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-            DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-            (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-            (E := E) q (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p k₁)
-            (extChartAt I x x))
-           + chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k₁ p *
-             (∑ q : Fin (Module.finrank ℝ E),
-             (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-             DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-             (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![q, p, k₁])) from
-      Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun p _ => by
-        rw [show (∑ q : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-          (extChartAt I x x)) * unitModel (I := I) (M := M) g₀ 3
-          (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
-          ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E q, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k₁])
-            = ∑ q : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-              (extChartAt I x x)) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
-              (E := E) q (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x p k₁)
-              (extChartAt I x x) + (DifferentialGeometry.Geometry.Operator.chartChristoffel
-              (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x j i q (extChartAt I x x) -
-              DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x j i q
-              (extChartAt I x x)) * firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
-              (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![q, p, k₁]) from
-          Finset.sum_congr rfl (fun q _ => by
-            rw [lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x q p k₁]
-            ring)]
-        rw [Finset.sum_add_distrib, mul_add]))]
-    simp only [Finset.sum_add_distrib]
-  rw [hs1, hs2, hs3, hs4, hs5, hs6, hs7, hs8, hs9, hs10, hs11, hs12, hs13, hs14]
+  refine (lieTerm_firstOrder_value_realized (I := I) g₀ g_bg T T' hδ hδ' s x i j).trans ?_
   rw [lieTerm_o1raw_center_eq (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' s x i j]
   have hcol' : ∀ l j' : Fin (Module.finrank ℝ E), (∑ k : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k j' *
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k l) = if l = j'
           then (1 : ℝ) else 0 :=
-    fun l j' => lieTerm_gram_invGram_collapse (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l j'
+    fun l j' => sum_chartGramMatrix_mul_chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l j'
   have higs' : ∀ a b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b = chartInvGramMatrix (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x b a :=
-    fun a b => lieTerm_chartInvGramMatrix_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b
+    fun a b => Parabolic.RicciLinearization.Symbol.chartInvGramMatrix_self_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b
   have hcgs' : ∀ a b : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b =
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x b a :=
-    fun a b => lieTerm_chartGramMatrix_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b
+    fun a b => chartGramMatrix_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b
   have hf3s' : ∀ d a b : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
     (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) (extChartAt I x x) =
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
     (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x b a) (extChartAt I x x) :=
     fun d a b => congrArg
-      (fun F => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d F
+      (fun F => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d F
         (extChartAt I x x))
-      (lieTerm_realizedGramDeriv_symm (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b)
+      (realizedGramDeriv_comm (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b)
   have hg1s' : ∀ a b k : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+    DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k (extChartAt I x x) =
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+    DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x b a k (extChartAt I x x) :=
-    fun a b k => DifferentialGeometry.Geometry.Operator.chartChristoffel_symm (I := I)
+    fun a b k => DifferentialGeometry.Geometry.Connection.ChartBridge.chartChristoffel_symm (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k (extChartAt I x x)
   have hg0s' : ∀ a b k : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b k
-    (extChartAt I x x) = DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+    DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x a b k
+    (extChartAt I x x) = DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
     g₀ x b a k (extChartAt I x x) :=
-    fun a b k => DifferentialGeometry.Geometry.Operator.chartChristoffel_symm (I := I)
+    fun a b k => DifferentialGeometry.Geometry.Connection.ChartBridge.chartChristoffel_symm (I := I)
       g₀ x a b k (extChartAt I x x)
   have hgbdef' : ∀ a b l : Fin (Module.finrank ℝ E),
     DifferentialGeometry.Geometry.Connection.chartChristoffelBracket (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b l (extChartAt I x x)
-      = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+      = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l b) (extChartAt I x x) +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b
-        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l a) (extChartAt I x x) -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
-        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b) (extChartAt I x x) :=
     fun a b l => rfl
   have hdgs' : ∀ m a b : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-    (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b) (extChartAt I x x) =
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-    (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x b a) (extChartAt I x x) :=
     fun m a b => congrArg
-      (fun F => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m F
+      (fun F => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m F
         (extChartAt I x x))
-      (funext (fun y => DifferentialGeometry.Geometry.Operator.chartGramOnE_symm (I := I)
+      (funext (fun y => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b y))
   have hga1' : ∀ a b k : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+    DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k (extChartAt I x x)
       = (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k l *
           DifferentialGeometry.Geometry.Connection.chartChristoffelBracket (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b l (extChartAt I x x) :=
-    fun a b k => lieTerm_chartChristoffel_center (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a
+    fun a b k => chartChristoffel_eq_half_sum_invGram_mul_chartChristoffelBracket (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a
                    b k
   have hdig' : ∀ m a b : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
     (DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b) (extChartAt I x x)
       = -(∑ x' : Fin (Module.finrank ℝ E), ∑ y' : Fin (Module.finrank ℝ E), chartInvGramMatrix
         (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a x' * chartInvGramMatrix (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x y' b *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x' y') (extChartAt I x x)) :=
-    fun m a b => lieTerm_partial_chartInvGramOnE_center (I := I)
+    fun m a b => partialDeriv_chartInvGramOnE_eq_at_center (I := I)
                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x m a b
-  have hM := O1Abstract.o1_master
+  have hM := Intrinsic.DeTurck.Remainder.TameLipschitz.o1_master_covariantCorrection
     (fun a b => chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b)
-    (fun a b => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+    (fun a b => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b)
-    (fun m a b => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-      (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
+    (fun m a b => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b) (extChartAt I x x))
     (fun a b l => DifferentialGeometry.Geometry.Connection.chartChristoffelBracket
       (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
       a b l (extChartAt I x x))
-    (fun m a b => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+    (fun m a b => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m
       (DifferentialGeometry.Geometry.Operator.chartInvGramOnE (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b) (extChartAt I x x))
-    (fun a b k => DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
+    (fun a b k => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k (extChartAt I x x))
-    (fun a b k => DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g₀ x a b
+    (fun a b k => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ x a b
       k (extChartAt I x x))
-    (fun a b k => DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) g_bg x a
+    (fun a b k => DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g_bg x a
       b k (extChartAt I x x))
-    (fun d a b => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+    (fun d a b => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
       (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) (extChartAt I x x))
-    (fun k => PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
+    (fun a b c => unitModel (I := I) (M := M) g₀ 3
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1
+        (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
+      ![DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E a,
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E b,
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E c])
+    (fun a b c => firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
+      (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![a, b, c])
+    (fun k => DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.chartDeTurckVFComp (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k (extChartAt I x x))
-    hcol' higs' hcgs' hf3s' hg1s' hg0s' hgbdef' hdgs' hga1' hdig' i j
-  linear_combination hM
+    hcol' higs' hcgs' hf3s' hg1s' hg0s' hgbdef' hdgs' hga1' hdig'
+    (fun a b c => Intrinsic.DeTurckCoefficients.LieCorrection.unitModel_iteratedCovGrad_one_ccTensor02Symm_eq (I := I) g₀ T T'
+      hδ_lt hδ hδ'_lt hδ' x a b c) i j
+  simpa only [chartDeTurckVFComp_eq_sum_invGram_chartChristoffel_sub] using hM
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -4853,29 +3366,29 @@ private theorem lieTerm_hjoint_reindex (g₀ : SmoothRiemannianMetric I M) (r : 
       (fun s => reindexCoefficientInputSlots (I := I) (M := M) g₀ r 2 (Φ s) σ') (δ := δ) (δ' := δ') := by
   classical
   rw [linearizedRicciCovariantJetJointSmoothness] at hΦ ⊢
-  have htest : ∀ (Y : Cₛ^∞⟮I; Tensor0SBundle.Tensor0SModel r ℝ E,
-      fun x : M => Tensor0SBundle.Tensor0SSpace r I x⟯),
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1
+  have htest : ∀ (Y : Cₛ^∞⟮I; DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E,
+      fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x⟯),
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)) ∞
+        (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+          (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I z) p.1
           ((reindexCoefficientInputSlotsFiber (I := I) r 2 σ' p.1
-            (show Tensor0SBundle.Tensor0SSpace r I p.1 →L[ℝ]
-                Tensor0SBundle.Tensor0SSpace 2 I p.1 from
+            (show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I p.1 →L[ℝ]
+                DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I p.1 from
               (Φ p.2).toSection p.1)) (Y p.1)))
         ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     intro Y
-    have hYσ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel r ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel r ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace r I z) x
-          (Tensor0SBundle.Tensor0SSpace.ofModel
+    have hYσ : ContMDiff I (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E)) ∞
+        (fun x : M => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E)
+          (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I z) x
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
             (ContinuousMultilinearMap.domDomCongr σ'
-              (Tensor0SBundle.Tensor0SSpace.toModel (Y x))))) := by
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Y x))))) := by
       refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
         (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
-        (fun x => (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (fun x => (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
             (ContinuousMultilinearMap.domDomCongr σ'
-              (Tensor0SBundle.Tensor0SSpace.toModel (Y x))) :
-              Tensor0SBundle.Tensor0SSpace r I x))).mpr ?_
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Y x))) :
+              DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x))).mpr ?_
       have hYcoord := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
         (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
         (fun x => Y x)).mp Y.contMDiff
@@ -4884,39 +3397,39 @@ private theorem lieTerm_hjoint_reindex (g₀ : SmoothRiemannianMetric I M) (r : 
       filter_upwards [Filter.univ_mem] with x _
       rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
       change (ContinuousMultilinearMap.domDomCongr σ'
-          (Tensor0SBundle.Tensor0SSpace.toModel (Y x)))
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Y x)))
           (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
             ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
               ((Module.finBasis ℝ E) (τ j)))) = _
       rw [ContinuousMultilinearMap.domDomCongr_apply]
       rfl
-    have hYσJ : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel r ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel r ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace r I z) p.1
-          (Tensor0SBundle.Tensor0SSpace.ofModel
+    have hYσJ : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E)) ∞
+        (fun p : M × ℝ => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E)
+          (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I z) p.1
+          (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.ofModel
             (ContinuousMultilinearMap.domDomCongr σ'
-              (Tensor0SBundle.Tensor0SSpace.toModel (Y p.1)))))
+              (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel (Y p.1)))))
         ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
       (hYσ.comp contMDiff_fst).contMDiffOn
     have hRY := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hΦ hYσJ
     refine hRY.congr (fun p _ => ?_)
-    refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-      (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1 t) ?_
+    refine congrArg (fun t => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+      (E := fun z : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I z) p.1 t) ?_
     exact (reindexCoefficientInputSlotsFiber_apply (I := I) r 2 σ' p.1
-      (show Tensor0SBundle.Tensor0SSpace r I p.1 →L[ℝ]
-          Tensor0SBundle.Tensor0SSpace 2 I p.1 from (Φ p.2).toSection p.1) (Y p.1)).symm
+      (show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I p.1 →L[ℝ]
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I p.1 from (Φ p.2).toSection p.1) (Y p.1)).symm
   have hCLM := contMDiffOn_clm_section_of_apply (I := I) (M := M)
-    (F₁ := Tensor0SBundle.Tensor0SModel r ℝ E)
-    (V₁ := fun x : M => Tensor0SBundle.Tensor0SSpace r I x)
-    (F₂ := Tensor0SBundle.Tensor0SModel 2 ℝ E)
-    (V₂ := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x)
+    (F₁ := DifferentialGeometry.Geometry.TensorField.Tensor0SModel r ℝ E)
+    (V₁ := fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x)
+    (F₂ := DifferentialGeometry.Geometry.TensorField.Tensor0SModel 2 ℝ E)
+    (V₂ := fun x : M => DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I x)
     (φ := fun p : M × ℝ => reindexCoefficientInputSlotsFiber (I := I) r 2 σ' p.1
-      (show Tensor0SBundle.Tensor0SSpace r I p.1 →L[ℝ]
-          Tensor0SBundle.Tensor0SSpace 2 I p.1 from (Φ p.2).toSection p.1))
+      (show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I p.1 →L[ℝ]
+          DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 2 I p.1 from (Φ p.2).toSection p.1))
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) htest
   refine hCLM.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel r 2 ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace r 2 I z) p.1 t) ?_
+  refine congrArg (fun t => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel r 2 ℝ E)
+    (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace r 2 I z) p.1 t) ?_
   rw [reindexCoefficientInputSlots_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
@@ -4940,23 +3453,24 @@ private theorem lieTerm_hjAbsorb (g₀ : SmoothRiemannianMetric I M) {δ δ' : �
   have hAB := jointTotalSpaceRS_add (I := I) (r := 2 + r) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ _ hA hB
   refine hAB.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel (2 + r) 2 ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace (2 + r) 2 I z) p.1 t) ?_
+  refine congrArg (fun t => TotalSpace.mk' (DifferentialGeometry.Geometry.TensorField.TensorRSModel (2 + r) 2 ℝ E)
+    (E := fun z : M => DifferentialGeometry.Geometry.TensorField.TensorRSSpace (2 + r) 2 I z) p.1 t) ?_
   rw [symmAbsorbedCoeff, smoothCcTensor_toSection_add_apply,
     smoothCcTensor_toSection_smul_apply, smoothCcTensor_toSection_smul_apply]
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckVectorFieldCovariantDerivativeEndomorphism deTurckVectorFieldCovariantDerivativeEndomorphism_apply deTurckVectorFieldCovariantDerivativeEndomorphism_homSection_contMDiff deTurckVFCovDeriv connectionDifferenceOp_homSection_contMDiff metricConnectionDifferenceLoweredFib metricConnectionDifferenceLoweredFib_toModel metricConnectionDifferenceLoweredFib_contMDiff)
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-  (cometricDoubleTraceFib cometricDoubleTraceFib_toModel cometricDoubleTraceFib_contMDiff)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (deTurckVectorFieldCovariantDerivativeEndomorphism deTurckVectorFieldCovariantDerivativeEndomorphism_apply deTurckVectorFieldCovariantDerivativeEndomorphism_homSection_contMDiff deTurckVFCovDeriv connectionDifferenceOp_homSection_contMDiff)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference (metricConnectionDifferenceLoweredFib metricConnectionDifferenceLoweredFib_toModel metricConnectionDifferenceLoweredFib_contMDiff)
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace (cometricDoubleTraceFib)
+open DifferentialGeometry.Geometry.Metric.Contraction (cometricDoubleTraceFib_toModel cometricDoubleTraceFib_contMDiff)
 
 omit [SigmaCompactSpace M] in
 theorem deTurckLieCoeffField_add_deTurckLieRemainderField_metricPerturbationPath_jointSmooth
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ δ' : ℝ}
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ)
+      (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T') δ')
+      (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) :
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
       (fun s => deTurckLieCoeffField (I := I) (M := M) g₀
@@ -4979,33 +3493,32 @@ theorem deTurckLieCoeffField_add_deTurckLieRemainderField_metricPerturbationPath
     (E := fun z : M => TensorRSSpace 2 2 I z) p.1 t) ?_
   rw [smoothCcTensor_toSection_add_apply]
 
-
 omit [SigmaCompactSpace M] in
 lemma lieTerm_chartSlope_center_value_eq_covariantJet
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ')
     (s : ℝ) (x : M) (i j : Fin (Module.finrank ℝ E)) :
     lieDeTurckChartSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg x i j s
         (extChartAt I x x) =
       unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
             (deTurckLieCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
               + lieCorrectionZeroField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-            (iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
-          + operatorFieldApply (I := I) (M := M) g₀ 3 2
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
+          + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
             (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
-          + operatorFieldApply (I := I) (M := M) g₀ 4 2
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
+          + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
             (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-            (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
-        ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] := by
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
+        ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j] := by
   classical
   have hy : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) x (mem_extChartAt_target x)
@@ -5018,7 +3531,7 @@ lemma lieTerm_chartSlope_center_value_eq_covariantJet
   have h2 := lieTerm_secondOrder_value_eq_principal_add_tail (I := I) g₀ T T'
     hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j
   refine hsplit.trans ?_
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) g₀ 2 _ _ x, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) g₀ 2 _ _ x,
+  rw [DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add (I := I) g₀ 2 _ _ x, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add (I := I) g₀ 2 _ _ x,
     add_apply, add_apply]
   linear_combination -h0 - h1 - h2
 
@@ -5026,9 +3539,9 @@ omit [SigmaCompactSpace M] in
 theorem realizedDeTurckLie_covariantJet_symmAbsorbed_permutations
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ') :
     ∃ (σ'₀ : Equiv.Perm (Fin 2)) (σ'₁ : Equiv.Perm (Fin 3)) (σ'₂ : Equiv.Perm (Fin 4)),
       linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
         (fun s => symmAbsorbedCoeff (I := I) (M := M) g₀ 0
@@ -5050,28 +3563,28 @@ theorem realizedDeTurckLie_covariantJet_symmAbsorbed_permutations
       ∀ (s : ℝ), s ∈ Set.Ioo (0 : ℝ) 1 →
         ∀ (x : M) (v : Fin 2 → E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (v 1)) j *
               deriv (fun s : ℝ =>
-                DeTurckCoefficients.chartLieDeTurckComp (I := I)
+                Intrinsic.DeTurckCoefficients.LieCorrection.chartLieDeTurckComp (I := I)
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s) =
             unitModel (I := I) (M := M) g₀ 2
-              (operatorFieldApply (I := I) (M := M) g₀ 2 2
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
                   (symmAbsorbedCoeff (I := I) (M := M) g₀ 0
                     (deTurckLieCoeffField (I := I) (M := M) g₀
                         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
                       + lieCorrectionZeroField (I := I) (M := M) g₀
                         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) σ'₀)
-                  (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
-                + operatorFieldApply (I := I) (M := M) g₀ 3 2
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
+                + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
                   (symmAbsorbedCoeff (I := I) (M := M) g₀ 1
                     (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
                       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) σ'₁)
-                  (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
-                + operatorFieldApply (I := I) (M := M) g₀ 4 2
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
+                + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
                   (symmAbsorbedCoeff (I := I) (M := M) g₀ 2
                     (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
                       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)) σ'₂)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v := by
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v := by
   classical
   obtain ⟨σ'₀, hσ'₀⟩ :=
     exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
@@ -5094,70 +3607,54 @@ theorem realizedDeTurckLie_covariantJet_symmAbsorbed_permutations
   intro s hs x v
   have hcomp : ∀ i j : Fin (Module.finrank ℝ E),
       deriv (fun s : ℝ =>
-        DeTurckCoefficients.chartLieDeTurckComp (I := I)
+        Intrinsic.DeTurckCoefficients.LieCorrection.chartLieDeTurckComp (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s =
       unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+        (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
             (deTurckLieCoeffField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
               + lieCorrectionZeroField (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-            (iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
-          + operatorFieldApply (I := I) (M := M) g₀ 3 2
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
+          + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
             (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-            (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
-          + operatorFieldApply (I := I) (M := M) g₀ 4 2
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
+          + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
             (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-            (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
-        ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] := by
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))) x
+        ![(DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j] := by
     intro i j
     rw [deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope (I := I) g₀ T T'
       hδ_lt hδ hδ'_lt hδ' g_bg x i j hs]
     exact lieTerm_chartSlope_center_value_eq_covariantJet (I := I) g₀ g_bg T T'
       hδ_lt hδ hδ'_lt hδ' s x i j
   set Wbase : SmoothCcTensor g₀ 0 2 :=
-    operatorFieldApply (I := I) (M := M) g₀ 2 2
+    OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2
         (deTurckLieCoeffField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
           + lieCorrectionZeroField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-        (iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
-      + operatorFieldApply (I := I) (M := M) g₀ 3 2
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
+      + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2
         (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
-        (iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
-      + operatorFieldApply (I := I) (M := M) g₀ 4 2
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (ccTensor02Symm (I := I) (M := M) g₀ (T - T')))
+      + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2
         (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))
-        (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) with
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) with
           hWbase
   have hexpand : (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (v 1)) j *
         deriv (fun s : ℝ =>
-          DeTurckCoefficients.chartLieDeTurckComp (I := I)
+          Intrinsic.DeTurckCoefficients.LieCorrection.chartLieDeTurckComp (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s) =
       unitModel (I := I) (M := M) g₀ 2 Wbase x v := by
-    calc (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
-          deriv (fun s : ℝ =>
-            DeTurckCoefficients.chartLieDeTurckComp (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s)
-        = ∑ j : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
-              deriv (fun s : ℝ =>
-                DeTurckCoefficients.chartLieDeTurckComp (I := I)
-                  (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s :=
-          Finset.sum_comm
-      _ = ∑ j : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
-              unitModel (I := I) (M := M) g₀ 2 Wbase x
-                ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] := by
-          refine Finset.sum_congr rfl (fun j _ => Finset.sum_congr rfl (fun i _ => ?_))
-          rw [hcomp i j]
-      _ = unitModel (I := I) (M := M) g₀ 2 Wbase x v :=
-          unitModel_basis_expand_two (I := I) (M := M) g₀ Wbase x v
+    rw [Finset.sum_comm]
+    simp_rw [hcomp]
+    exact unitModel_basis_expand_two (I := I) (M := M) g₀ Wbase x v
   rw [hexpand]
   have habs0 := symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 0 (T - T')
     (deTurckLieCoeffField (I := I) (M := M) g₀
@@ -5171,8 +3668,8 @@ theorem realizedDeTurckLie_covariantJet_symmAbsorbed_permutations
     (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)) σ'₂ hσ'₂ x v
   rw [hWbase]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) g₀ 2 _ _ x, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) g₀ 2 _ _ x,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) g₀ 2 _ _ x, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add (I := I) g₀ 2 _ _ x,
+  rw [DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add (I := I) g₀ 2 _ _ x, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add (I := I) g₀ 2 _ _ x,
+    DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add (I := I) g₀ 2 _ _ x, DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.unitModel_add (I := I) g₀ 2 _ _ x,
     add_apply, add_apply, add_apply, add_apply]
   rw [habs0, habs1, habs2]
 
@@ -5180,9 +3677,9 @@ omit [SigmaCompactSpace M] in
 theorem realizedDeTurckLie_covariantJet_covariant_identity
     (g₀ g_bg : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
+    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
+    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g₀ T') δ') :
     ∃ (Φ₀L : ℝ → SmoothCcTensor g₀ 2 2) (Φ₁L : ℝ → SmoothCcTensor g₀ 3 2)
       (Φ₂L : ℝ → SmoothCcTensor g₀ 4 2),
       linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 Φ₀L (δ := δ) (δ' := δ') ∧
@@ -5191,22 +3688,33 @@ theorem realizedDeTurckLie_covariantJet_covariant_identity
       ∀ (s : ℝ), s ∈ Set.Ioo (0 : ℝ) 1 →
         ∀ (x : M) (v : Fin 2 → E),
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr (v 1)) j *
               deriv (fun s : ℝ =>
-                DeTurckCoefficients.chartLieDeTurckComp (I := I)
+                Intrinsic.DeTurckCoefficients.LieCorrection.chartLieDeTurckComp (I := I)
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s) =
             unitModel (I := I) (M := M) g₀ 2
-              (operatorFieldApply (I := I) (M := M) g₀ 2 2 (Φ₀L s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
-                + operatorFieldApply (I := I) (M := M) g₀ 3 2 (Φ₁L s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
-                + operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂L s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v := by
+              (OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 2 (Φ₀L s)
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
+                + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 3 2 (Φ₁L s)
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
+                + OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂L s)
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v := by
   classical
-  obtain ⟨_, _, _, hj0, hj1, hj2, hident⟩ :=
+  obtain ⟨σ'₀, σ'₁, σ'₂, hj0, hj1, hj2, hident⟩ :=
     realizedDeTurckLie_covariantJet_symmAbsorbed_permutations (I := I) g₀ g_bg T T'
       hδ_lt hδ hδ'_lt hδ'
-  exact ⟨_, _, _, hj0, hj1, hj2, hident⟩
+  exact ⟨(fun s => symmAbsorbedCoeff (I := I) (M := M) g₀ 0
+      (deTurckLieCoeffField (I := I) (M := M) g₀
+          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
+        + lieCorrectionZeroField (I := I) (M := M) g₀
+          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) σ'₀),
+    (fun s => symmAbsorbedCoeff (I := I) (M := M) g₀ 1
+      (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) σ'₁),
+    (fun s => symmAbsorbedCoeff (I := I) (M := M) g₀ 2
+      (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
+        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)) σ'₂),
+    hj0, hj1, hj2, hident⟩
 
 end
 

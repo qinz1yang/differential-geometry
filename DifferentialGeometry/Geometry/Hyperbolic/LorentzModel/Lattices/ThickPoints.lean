@@ -2,19 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumExtrema
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumExtrema
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.ProjectionContraction
+
+public section
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.ElementaryThickPoint
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary HyperbolicFaithful
-open HyperbolicConvexity AsymptoticRays BusemannCocycle BoundaryStabilizer
-open OrbifoldStrata AxisGeometry
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -82,7 +87,7 @@ theorem eventually_finite_horospherical (hn : 1 ≤ n)
     (fun t => rayTo p ξ (-t)) p p
   · filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
     intro g hg
-    exact ⟨hg.1, (StratumDeformation.displacement_le_rayTo_neg hn g ξ
+    exact ⟨hg.1, (Orbifolds.displacement_le_rayTo_neg hn g ξ
       (hfix ⟨g, hg.1⟩).1 (hfix ⟨g, hg.1⟩).2 p ht).trans hg.2⟩
   · intro g hg hp
     exact cosh_displacement_rayTo_neg_tendsto hn g ξ
@@ -182,7 +187,7 @@ theorem finiteLocus_nonempty_of_geometry (hn : 1 ≤ n) (hdim : 2 ≤ n)
         (Subgroup.inclusion_injective _)⟩
   · have hnot : axis ξ η ≠ univ := by
       intro he
-      have h := StratumMaximum.interior_axis_eq_empty hdim ξ η
+      have h := Orbifolds.interior_axis_eq_empty hdim ξ η
       rw [he, interior_univ] at h
       exact Set.univ_nonempty.ne_empty h
     obtain ⟨y, hy⟩ := (Set.ne_univ_iff_exists_notMem _).mp hnot
@@ -192,4 +197,4 @@ theorem finiteLocus_nonempty_of_geometry (hn : 1 ≤ n) (hdim : 2 ≤ n)
   · obtain ⟨t, ht⟩ := (eventually_finite_horospherical hn Γ hΓ hε ξ hξ basepointH).exists
     exact ⟨_, ht⟩
 
-end DifferentialGeometry.ElementaryThickPoint
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices

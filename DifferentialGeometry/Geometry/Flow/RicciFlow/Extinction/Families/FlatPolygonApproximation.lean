@@ -1,27 +1,34 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
+
+public section
 
 noncomputable section
+
+open DifferentialGeometry.Geometry.Measure
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 theorem polygonVertex_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
-    (γ : Surgery.Topology.Circle → Q) (L : ℝ≥0)
+    (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (L : ℝ≥0)
     (hL : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y)
     {N : ℕ} (hN : 0 < N) (i : ℤ) :
     riemannianEDistOf g (polygonVertex γ N i) (polygonVertex γ N (i + 1)) ≤
       ENNReal.ofReal ((L : ℝ) / N) := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   apply (hL _ _).trans
-  apply le_trans (mul_le_mul' le_rfl (edist_proj_le ((i : ℝ) / N) (((i + 1 : ℤ) : ℝ) / N)))
+  apply le_trans (mul_le_mul' le_rfl (edist_proj_le' ((i : ℝ) / N) (((i + 1 : ℤ) : ℝ) / N)))
   rw [edist_dist, Real.dist_eq]
   have hd : |(i : ℝ) / N - ((i + 1 : ℤ) : ℝ) / N| = 1 / (N : ℝ) := by
     push_cast
@@ -51,7 +58,7 @@ theorem exists_uniform_short_polygon_edges {K : Type*} [TopologicalSpace K] [Com
   have h := (div_lt_iff₀ hradius).mp (hN.trans_le hNn)
   nlinarith
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families
 
 end
 
@@ -60,9 +67,10 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
+open DifferentialGeometry.Geometry.Measure
 
-open Surgery.Topology Width
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -70,14 +78,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 private theorem flatPolygon_edist_le_of_mem_Ico (g : SmoothRiemannianMetric I Q)
-    (P : FlatteningProfile) (γ : Surgery.Topology.Circle → Q) (L : ℝ≥0)
+    (P : FlatteningProfile) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (L : ℝ≥0)
     (hL : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y)
     {N : ℕ} (hN : 0 < N) {i : ℤ} (hi : 0 ≤ i) (hiN : i < N) {x : ℝ}
     (hx : x ∈ Ico ((i : ℝ) / N) (((i : ℝ) + 1) / N))
     (hseg : IsShortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1)))) :
-    riemannianEDistOf g (flatPolygon g P N γ (x : Surgery.Topology.Circle))
-      (γ (x : Surgery.Topology.Circle)) ≤ ENNReal.ofReal (2 * (L : ℝ) / N) := by
+    riemannianEDistOf g (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
+      (γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ≤ ENNReal.ofReal (2 * (L : ℝ) / N) := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   let p := polygonVertex γ N i
   let q := polygonVertex γ N (i + 1)
@@ -99,10 +107,10 @@ private theorem flatPolygon_edist_le_of_mem_Ico (g : SmoothRiemannianMetric I Q)
         apply ENNReal.ofReal_le_one.mpr
         simpa only [sub_zero, abs_of_nonneg hb.1] using hb.2
       _ ≤ _ := polygonVertex_edist_le_of_lipschitz g γ L hL hN i
-  have hpx : riemannianEDistOf g p (γ (x : Surgery.Topology.Circle)) ≤
+  have hpx : riemannianEDistOf g p (γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) ≤
       ENNReal.ofReal ((L : ℝ) / N) := by
     apply (hL _ _).trans
-    apply (mul_le_mul' le_rfl (edist_proj_le ((i : ℝ) / N) x)).trans
+    apply (mul_le_mul' le_rfl (edist_proj_le' ((i : ℝ) / N) x)).trans
     rw [edist_dist, Real.dist_eq]
     have hdist : |(i : ℝ) / N - x| ≤ 1 / (N : ℝ) := by
       rw [abs_of_nonpos (sub_nonpos.mpr hx.1)]
@@ -124,18 +132,18 @@ private theorem flatPolygon_edist_le_of_mem_Ico (g : SmoothRiemannianMetric I Q)
   ring
 
 theorem flatPolygon_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
-    (P : FlatteningProfile) (γ : Surgery.Topology.Circle → Q) (L : ℝ≥0)
+    (P : FlatteningProfile) (γ : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) (L : ℝ≥0)
     (hL : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y)
     {N : ℕ} (hN : 0 < N)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
       (polygonVertex γ N (i + 1))
       (shortSegment g (polygonVertex γ N i) (polygonVertex γ N (i + 1))))
-    (z : Surgery.Topology.Circle) :
+    (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :
     riemannianEDistOf g (flatPolygon g P N γ z) (γ z) ≤
       ENNReal.ofReal (2 * (L : ℝ) / N) := by
   let x := AddCircle.equivIco (1 : ℝ) 0 z
   have hx : (x : ℝ) ∈ Ico (0 : ℝ) 1 := by simpa only [zero_add] using x.2
-  have hz : ((x : ℝ) : Surgery.Topology.Circle) = z := AddCircle.coe_equivIco
+  have hz : ((x : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) = z := AddCircle.coe_equivIco
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   let i : ℤ := ⌊(N : ℝ) * (x : ℝ)⌋
   have hi : 0 ≤ i := Int.floor_nonneg.mpr (mul_nonneg hNR.le hx.1)
@@ -146,7 +154,6 @@ theorem flatPolygon_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
     · simpa only [mul_comm] using Int.lt_floor_add_one ((N : ℝ) * (x : ℝ))
   rw [← hz]
   exact flatPolygon_edist_le_of_mem_Ico g P γ L hL hN hi hiN hic (hseg i hi hiN)
-
 
 theorem flatPolygon_loopUniformDistance_le (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) (γ c : RegularLoop I Q) (L : ℝ≥0)
@@ -163,4 +170,4 @@ theorem flatPolygon_loopUniformDistance_le (g : SmoothRiemannianMetric I Q)
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans_eq
     (ENNReal.toReal_ofReal (by positivity))
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

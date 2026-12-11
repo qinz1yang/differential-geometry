@@ -1,24 +1,18 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.RestrictedBoundaryBuffers
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
+module
 
-/-!
-# Selected zero balls avoid the actual cusp collars
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.RestrictedBoundaryBuffers
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternativeApplications
 
-The same packet height is used at every point of a selected ball. Curvature pinching bounds
-its radius, and first exit gives the whole-ball band needed for BCP02. Selection only requires
-the ball to meet rank zero. Its centre is not assumed rank zero, and the sequence index is
-chosen after the finite upper factor.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
@@ -30,58 +24,58 @@ variable {W : CompactCarrier.{u}} [connectedW : ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
 theorem exists_boundary_curvature_scale_buffer :
-    ∃ δStar > 0, ∀ _P : BoundaryExportPacket W g K A w₀ ε,
+    ∃ δStar > 0, ∀ _P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε,
       2 ≤ K → 0 ≤ w₀ → w₀ ≤ δStar →
       ∀ {n w' : ℝ}, 3 ≤ n → w₀ * (16 * n ^ 4) ≤ 1 → n⁻¹ ≤ w' →
-      ∀ ρ : W.Carrier → ℝ, (∀ p, ρ p ≤ 2 * firstVolumeScale g p w') →
-      ∀ p, ENNReal.ofReal (n * ρ p) < curvatureRadius g p := by
-  obtain ⟨δStar, hδStar, h4⟩ := bsa04_row
+      ∀ ρ : W.Carrier → ℝ, (∀ p, ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p w') →
+      ∀ p, ENNReal.ofReal (n * ρ p) < CurvatureRadius.curvatureRadius g p := by
+  obtain ⟨δStar, hδStar, h4⟩ := standing_inequality_and_derivative_bounds
   refine ⟨δStar, hδStar, ?_⟩
   intro P hK hw₀ hδ n w' hn hδn hw' ρ hρ p
   have hn0 : 0 < n := by linarith
   have hstand := (h4 W g K w₀ hK hw₀ hδ P.cusp P.volume P.derivatives hn hδn p).1
-  have hanti := firstVolumeScale_anti_of_le g p (inv_pos.mpr hn0) hw'
-  have hbound : ρ p ≤ 2 * firstVolumeScale g p n⁻¹ := by
+  have hanti := Comparison.Volume.firstVolumeScale_anti_of_le g p (inv_pos.mpr hn0) hw'
+  have hbound : ρ p ≤ 2 * Comparison.Volume.firstVolumeScale g p n⁻¹ := by
     nlinarith [hρ p]
   exact (ENNReal.ofReal_le_ofReal (by nlinarith)).trans_lt hstand
 
-theorem BoundaryExportPacket.zeroBall_curvature_bounds
-    (P : BoundaryExportPacket W g K A w₀ ε) (i : Fin P.cusp.count)
+theorem BoundaryCollarWithProductOrSeparation.zeroBall_curvature_bounds
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε) (i : Fin P.cusp.count)
     {z : W.Carrier} {R ρ V n : ℝ} (hρ : 0 < ρ) (hVn : V < n)
-    (hR : R ≤ V * ρ) (hscale : ENNReal.ofReal (n * ρ) < curvatureRadius g z)
+    (hR : R ≤ V * ρ) (hscale : ENNReal.ofReal (n * ρ) < CurvatureRadius.curvatureRadius g z)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (hmeet : (P.cusp.collar i).toFun p ∈ riemannianBallOf g z R) :
-    curvatureRadius g z ≤ ENNReal.ofReal (Real.sqrt 8) ∧
+    CurvatureRadius.curvatureRadius g z ≤ ENNReal.ofReal (Real.sqrt 8) ∧
       ρ < 3 / n ∧ R < 3 * V / n := by
   obtain ⟨v, w, hgram⟩ := exists_carrier_gram_pos W g ((P.cusp.collar i).toFun p)
   have hneg := (P.pinching i p hp v w).2
   obtain ⟨hcurv, hρn, hRn⟩ := zeroBall_small_of_negative_plane g hmeet hR hρ hVn
     hscale v w hgram hneg
-  have hfin : curvatureRadius g z ≠ ⊤ := ne_top_of_lt hcurv
+  have hfin : CurvatureRadius.curvatureRadius g z ≠ ⊤ := ne_top_of_lt hcurv
   have hxR : (P.cusp.collar i).toFun p ∈
-      riemannianBallOf g z (curvatureRadius g z).toReal := by
+      riemannianBallOf g z (CurvatureRadius.curvatureRadius g z).toReal := by
     change riemannianEDistOf g z ((P.cusp.collar i).toFun p) < _
     rw [ENNReal.ofReal_toReal hfin]
     calc _ < ENNReal.ofReal R := hmeet
       _ ≤ ENNReal.ofReal (V * ρ) := ENNReal.ofReal_le_ofReal hR
       _ ≤ ENNReal.ofReal (n * ρ) :=
         ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hVn.le hρ.le)
-      _ < curvatureRadius g z := hscale
-  have hlower := sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin _ hxR v w
-  have hκ : 1 / 8 ≤ (((curvatureRadius g z).toReal) ^ 2)⁻¹ := by
+      _ < CurvatureRadius.curvatureRadius g z := hscale
+  have hlower := CurvatureRadius.sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin _ hxR v w
+  have hκ : 1 / 8 ≤ (((CurvatureRadius.curvatureRadius g z).toReal) ^ 2)⁻¹ := by
     nlinarith
-  have hRp : 0 < (curvatureRadius g z).toReal :=
-    ENNReal.toReal_pos (curvatureRadius_pos g z).ne' hfin
-  have hmul := mul_le_mul_of_nonneg_right hκ (sq_nonneg (curvatureRadius g z).toReal)
+  have hRp : 0 < (CurvatureRadius.curvatureRadius g z).toReal :=
+    ENNReal.toReal_pos (CurvatureRadius.curvatureRadius_pos g z).ne' hfin
+  have hmul := mul_le_mul_of_nonneg_right hκ (sq_nonneg (CurvatureRadius.curvatureRadius g z).toReal)
   rw [inv_mul_cancel₀ (pow_ne_zero 2 hRp.ne')] at hmul
-  have hsqrt : (curvatureRadius g z).toReal ≤ Real.sqrt 8 :=
+  have hsqrt : (CurvatureRadius.curvatureRadius g z).toReal ≤ Real.sqrt 8 :=
     Real.le_sqrt_of_sq_le (by nlinarith)
   refine ⟨?_, hρn, hRn⟩
   rw [← ENNReal.ofReal_toReal hfin]
   exact ENNReal.ofReal_le_ofReal hsqrt
 
-theorem BoundaryExportPacket.zeroBall_disjoint_enlargedCollar
-    (P : BoundaryExportPacket W g K A w₀ ε)
+theorem BoundaryCollarWithProductOrSeparation.zeroBall_disjoint_enlargedCollar
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) (ρ : W.Carrier → ℝ) (hρ : ∀ y, 0 < ρ y)
     (βs : ℕ → ℝ) {γ L : ℝ} (hβ : 0 < βs 1) (hβγ : βs 1 < γ)
     (hγ1 : γ < 1) (hL : 0 ≤ L) (hδβ : w₀ ≤ βs 1 ^ 2 / 1000)
@@ -90,7 +84,7 @@ theorem BoundaryExportPacket.zeroBall_disjoint_enlargedCollar
       ρ ((P.cusp.collar i).toFun q) ≤ βs 1 ^ 3 / (2000 * (1 + L)))
     {z : W.Carrier} {R V n : ℝ} (hV : 0 ≤ V) (hn : 300 * V < n)
     (hR : R ≤ V * ρ z)
-    (hscale : ENNReal.ofReal (n * ρ z) < curvatureRadius g z)
+    (hscale : ENNReal.ofReal (n * ρ z) < CurvatureRadius.curvatureRadius g z)
     (hz : ENNReal.ofReal 10 < distanceToBoundary W g z)
     (hzero : ∃ y ∈ riemannianBallOf g z R,
       @scaledSplittingRank.{u, 0} W.Carrier (inducedMetricSpace g) ρ hρ βs y = 0) :
@@ -120,8 +114,8 @@ theorem BoundaryExportPacket.zeroBall_disjoint_enlargedCollar
   rw [hqy, hyzero] at hrank
   omega
 
-theorem BoundaryExportPacket.restricted_ball_above_five
-    (P : BoundaryExportPacket W g K A w₀ ε) {p : W.Carrier}
+theorem BoundaryCollarWithProductOrSeparation.restricted_ball_above_five
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε) {p : W.Carrier}
     (hp : ENNReal.ofReal 10 < distanceToBoundary W g p) {ρ C n : ℝ}
     (hρ : 0 < ρ) (hCn : 4 * C < n)
     (hratio : n / 2 < (distanceToBoundary W g p).toReal / ρ) :
@@ -146,8 +140,8 @@ theorem BoundaryExportPacket.restricted_ball_above_five
   rw [ENNReal.toReal_ofReal (by linarith : 0 ≤ 5 + C * ρ)] at hr
   linarith
 
-theorem BoundaryExportPacket.zeroRegion_disjoint_collar_blocks
-    (P : BoundaryExportPacket W g K A w₀ ε)
+theorem BoundaryCollarWithProductOrSeparation.zeroRegion_disjoint_collar_blocks
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     {J : Type*} (z : J → W.Carrier) (R : J → ℝ)
     (ρ : W.Carrier → ℝ) (hρ : ∀ y, 0 < ρ y) (βs : ℕ → ℝ)
     {γ L V n : ℝ} (hβ : 0 < βs 1) (hβγ : βs 1 < γ) (hγ1 : γ < 1)
@@ -156,17 +150,17 @@ theorem BoundaryExportPacket.zeroRegion_disjoint_collar_blocks
       ρ ((P.cusp.collar i).toFun q) ≤ βs 1 ^ 3 / (2000 * (1 + L)))
     (hV : 0 ≤ V) (hn : 300 * V < n)
     (hR : ∀ l, R l ≤ V * ρ (z l))
-    (hscale : ∀ l, ENNReal.ofReal (n * ρ (z l)) < curvatureRadius g (z l))
+    (hscale : ∀ l, ENNReal.ofReal (n * ρ (z l)) < CurvatureRadius.curvatureRadius g (z l))
     (hz : ∀ l, ENNReal.ofReal 10 < distanceToBoundary W g (z l))
     (hzero : ∀ l, ∃ y ∈ riemannianBallOf g (z l) (R l),
       @scaledSplittingRank.{u, 0} W.Carrier (inducedMetricSpace g) ρ hρ βs y = 0) :
     Disjoint (⋃ l, riemannianBallOf g (z l) (R l))
-      (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)) := by
+      (⋃ i, tsupport (P.toBoundaryCollar.block i)) := by
   apply Set.disjoint_left.mpr
   intro x hx hb
   obtain ⟨l, hl⟩ := mem_iUnion.mp hx
   obtain ⟨i, hi⟩ := mem_iUnion.mp hb
-  obtain ⟨q, hq, hqx⟩ := P.toBoundaryCollarPacket.tsupport_block_subset i hi
+  obtain ⟨q, hq, hqx⟩ := P.toBoundaryCollar.tsupport_block_subset i hi
   have hq92 : q.2.val 0 < 92 := by
     have hh : q.2.val 0 ≤ 90 + ε := hq.2
     linarith [P.tolerance_le_one]
@@ -181,8 +175,8 @@ namespace DifferentialGeometry.Geometry.Collapse
 variable {W : CompactCarrier.{0}} [connectedW : ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem BoundaryExportPacket.zeroModelFamily_disjoint_collar_blocks
-    (P : BoundaryExportPacket W g K A w₀ ε)
+theorem BoundaryCollarWithProductOrSeparation.zeroModelFamily_disjoint_collar_blocks
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (ρ : W.Carrier → ℝ) (hρ : ∀ y, 0 < ρ y) (βs : ℕ → ℝ)
     {ι : Type} (N C : ι → Type) [metricN : ∀ b, MetricSpace (N b)]
     [chartsN : ∀ b, ChartedSpace W.kind.Space (N b)]
@@ -193,16 +187,16 @@ theorem BoundaryExportPacket.zeroModelFamily_disjoint_collar_blocks
     (hsmall : ∀ i, ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 →
       ρ ((P.cusp.collar i).toFun q) ≤ βs 1 ^ 3 / (2000 * (1 + L)))
     (hV : 0 ≤ V) (hn : 300 * V < n) :
-    letI _metricW := inducedMetricSpace g
+    letI := inducedMetricSpace g
     ∀ F : ZeroModelFamily W.model W.Carrier g ρ hρ βs N C o δ εr e T V,
-    (∀ z ∈ F.centres, ENNReal.ofReal (n * ρ z) < curvatureRadius g z) →
+    (∀ z ∈ F.centres, ENNReal.ofReal (n * ρ z) < CurvatureRadius.curvatureRadius g z) →
     (∀ z ∈ F.centres, ENNReal.ofReal 10 < distanceToBoundary W g z) →
     Disjoint (⋃ z, ⋃ hz : z ∈ F.centres, Metric.ball z (F.zero z hz).radius)
-      (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)) ∧
+      (⋃ i, tsupport (P.toBoundaryCollar.block i)) ∧
     ∀ z (hz : z ∈ F.centres),
       Disjoint (tsupport (fun x => annularCutoff cutoffProfile ((F.zero z hz).radial x)))
-        (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)) := by
-  let _metricW := inducedMetricSpace g
+        (⋃ i, tsupport (P.toBoundaryCollar.block i)) := by
+  let := inducedMetricSpace g
   intro F hscale hz
   have hmeets (l : F.centres) : ∃ y ∈ riemannianBallOf g l.val (F.zero l.val l.property).radius,
       @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρ βs y = 0 := by
@@ -215,7 +209,7 @@ theorem BoundaryExportPacket.zeroModelFamily_disjoint_collar_blocks
     (fun l => (F.radius_mem l.val l.property).2)
     (fun l => hscale l.val l.property) (fun l => hz l.val l.property) hmeets
   have hballs : Disjoint (⋃ z, ⋃ hz : z ∈ F.centres, Metric.ball z (F.zero z hz).radius)
-      (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)) := by
+      (⋃ i, tsupport (P.toBoundaryCollar.block i)) := by
     apply Set.disjoint_left.mpr
     intro x hx hsupp
     obtain ⟨z, hx⟩ := mem_iUnion.mp hx
@@ -227,7 +221,7 @@ theorem BoundaryExportPacket.zeroModelFamily_disjoint_collar_blocks
   rw [F.zero_center z hz] at hsub
   have hsub' : tsupport (fun x => annularCutoff cutoffProfile ((F.zero z hz).radial x)) ⊆
       Metric.ball z (F.zero z hz).radius :=
-    hsub.trans (Metric.ball_subset_ball (by nlinarith [(F.zero z hz).radius_pos]))
+    hsub.trans (_root_.Metric.ball_subset_ball (by nlinarith [(F.zero z hz).radius_pos]))
   exact hballs.mono_left (hsub'.trans fun x hx =>
     mem_iUnion.mpr ⟨z, mem_iUnion.mpr ⟨hz, hx⟩⟩)
 

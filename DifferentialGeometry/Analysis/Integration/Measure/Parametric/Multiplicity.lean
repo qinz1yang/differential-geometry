@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
-import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 private theorem encard_fiber_eq_tsum_indicator
     {X Y : Type*} {f : X → Y} {K : Set X} {P : ℕ → Set X}
@@ -64,7 +68,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Multiplicity.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lintegral_encard_fiber_eq_lintegral_paramDensity
@@ -73,9 +77,9 @@ theorem lintegral_encard_fiber_eq_lintegral_paramDensity
     (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f U)
     (hloc : IsLocallyInjective (K.domRestrict f)) :
     ∫⁻ y, {x : E | x ∈ K ∧ f x = y}.encard.toENNReal
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+        ∂(Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   obtain ⟨P, hPmeas, hPdisj, hPcover, hPinj⟩ := hK.exists_partition_injOn hloc
   have hPK : ∀ n, P n ⊆ K := by
     intro n x hx
@@ -86,30 +90,30 @@ theorem lintegral_encard_fiber_eq_lintegral_paramDensity
       (hf.continuousOn.mono ((hPK n).trans hKU)) (hPinj n)
   calc
     ∫⁻ y, {x : E | x ∈ K ∧ f x = y}.encard.toENNReal
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+        ∂(Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫⁻ y, ∑' n : ℕ, (f '' P n).indicator 1 y
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+        ∂(Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) := by
           apply lintegral_congr
           exact encard_fiber_eq_tsum_indicator hPdisj hPcover hPinj
     _ = ∑' n : ℕ, ∫⁻ y, (f '' P n).indicator 1 y
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+        ∂(Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) := by
           exact lintegral_tsum
             (fun n => (measurable_const.indicator (hQmeas n)).aemeasurable)
-    _ = ∑' n : ℕ, riemannianVolumeMeasure (I := I) (M := M) g (f '' P n) := by
+    _ = ∑' n : ℕ, Riemannian.riemannianVolumeMeasure (I := I) (M := M) g (f '' P n) := by
       apply tsum_congr
       intro n
       exact lintegral_indicator_one (hQmeas n)
     _ = ∑' n : ℕ, ∫⁻ x in P n, ENNReal.ofReal (paramDensity (I := I) g f x)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
           apply tsum_congr
           intro n
           exact riemannianVolumeMeasure_image_eq (I := I) g hU (hPmeas n)
             ((hPK n).trans hKU) hf (hPinj n)
     _ = ∫⁻ x in ⋃ n, P n, ENNReal.ofReal (paramDensity (I := I) g f x)
-        ∂(modelHaar (E := E)) :=
+        ∂(Chart.modelHaar (E := E)) :=
           (lintegral_iUnion hPmeas hPdisj _).symm
     _ = ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
           rw [hPcover]
 
 theorem mul_riemannianVolumeMeasure_le_lintegral_paramDensity
@@ -119,22 +123,22 @@ theorem mul_riemannianVolumeMeasure_le_lintegral_paramDensity
     (hloc : IsLocallyInjective (K.domRestrict f))
     {S : Set M} (hS : MeasurableSet S) {m : ENat}
     (hcount : ∀ y ∈ S, m ≤ {x : E | x ∈ K ∧ f x = y}.encard) :
-    m.toENNReal * riemannianVolumeMeasure (I := I) (M := M) g S ≤
+    m.toENNReal * Riemannian.riemannianVolumeMeasure (I := I) (M := M) g S ≤
       ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x)
-        ∂(modelHaar (E := E)) := by
+        ∂(Chart.modelHaar (E := E)) := by
   calc
-    m.toENNReal * riemannianVolumeMeasure (I := I) (M := M) g S =
+    m.toENNReal * Riemannian.riemannianVolumeMeasure (I := I) (M := M) g S =
         ∫⁻ _ in S, m.toENNReal
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+          ∂(Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) :=
       (setLIntegral_const S m.toENNReal).symm
     _ ≤ ∫⁻ y in S, {x : E | x ∈ K ∧ f x = y}.encard.toENNReal
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+        ∂(Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) :=
       setLIntegral_mono' hS (fun y hy => ENat.toENNReal_mono (hcount y hy))
     _ ≤ ∫⁻ y, {x : E | x ∈ K ∧ f x = y}.encard.toENNReal
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+        ∂(Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) :=
       setLIntegral_le_lintegral S _
     _ = ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x)
-        ∂(modelHaar (E := E)) :=
+        ∂(Chart.modelHaar (E := E)) :=
       lintegral_encard_fiber_eq_lintegral_paramDensity (I := I) g hU hK hKU hf hloc
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Parametric

@@ -1,11 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
-import DifferentialGeometry.Geometry.Curvature.Product
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+
+public section
+
+open Bundle Manifold
+open scoped ContDiff
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
@@ -23,8 +30,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section
 
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Analysis.Laplacian DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 theorem abs_metricRm04StandardAt_sub_le_of_riemannOp_sub_le
     (g G : SmoothRiemannianMetric I M) (x : M) {delta R K : ℝ}
@@ -33,12 +40,12 @@ theorem abs_metricRm04StandardAt_sub_le_of_riemannOp_sub_le
       |g.inner x u v - G.inner x u v| ≤
         delta * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v))
     (hdiff : ∀ u v w : TangentSpace I x,
-      let d := riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita G) x u v w
+      let d := riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x d d) ≤
         R * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
@@ -46,8 +53,8 @@ theorem abs_metricRm04StandardAt_sub_le_of_riemannOp_sub_le
     |metricRm04StandardAt g x u v v u - metricRm04StandardAt G x u v v u| ≤
       ((1 + delta) * R + delta * K) * G.inner x u u * G.inner x v v := by
   let N (z : TangentSpace I x) := Real.sqrt (G.inner x z z)
-  let r := riemannOp (LeviCivita g) x u v v
-  let r0 := riemannOp (LeviCivita G) x u v v
+  let r := riemannOp (leviCivitaConnection g) x u v v
+  let r0 := riemannOp (leviCivitaConnection G) x u v v
   let d := r - r0
   have hd : N d ≤ R * N u * N v * N v := hdiff u v v
   have hr0 : N r0 ≤ K * N u * N v * N v := hmodel u v v
@@ -66,7 +73,7 @@ theorem abs_metricRm04StandardAt_sub_le_of_riemannOp_sub_le
     rw [← map_sub]
     exact (abs_metric_inner_le_sqrt_metric_quadratic G x u d).trans
       (mul_le_mul_of_nonneg_left hd (Real.sqrt_nonneg _))
-  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
   change |g.inner x u r - G.inner x u r0| ≤ _
   calc
     _ ≤ |g.inner x u r - G.inner x u r| + |G.inner x u r - G.inner x u r0| :=
@@ -88,12 +95,12 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_riemannOp_sub_le
       |g.inner x u v - G.inner x u v| ≤
         delta * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v))
     (hdiff : ∀ u v w : TangentSpace I x,
-      let d := riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita G) x u v w
+      let d := riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x d d) ≤
         R * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
@@ -105,7 +112,7 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_riemannOp_sub_le
     ∀ u v : V,
       c' * (g.inner x (e u) (e u) * g.inner x (e v) (e v) - (g.inner x (e u) (e v)) ^ 2) ≤
         metricRm04StandardAt g x (e u) (e v) (e v) (e u) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   let : IsManifold I 3 M := IsManifold.of_le (n := ∞) (by decide)
@@ -153,8 +160,8 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_riemannOp_sub_le
   calc
     _ ≤ c' * (L ^ 2 * (G.inner x (e u) (e u) * G.inner x (e v) (e v))) :=
       mul_le_mul_of_nonneg_left hgram hc'
-    _ ≤ metricRm04StandardAt g x (e u) (e v) (e v) (e u) := by nlinarith
-
+    _ ≤ metricRm04StandardAt g x (e u) (e v) (e v) (e u) := by
+      nlinarith only [hsmall', hlow, herr']
 
 theorem metricRm04StandardAt_lower_bound_of_riemannOp_sub_le
     (g G : SmoothRiemannianMetric I M) (x : M) {delta R K c c' L : ℝ}
@@ -163,12 +170,12 @@ theorem metricRm04StandardAt_lower_bound_of_riemannOp_sub_le
       |g.inner x u v - G.inner x u v| ≤
         delta * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v))
     (hdiff : ∀ u v w : TangentSpace I x,
-      let d := riemannOp (LeviCivita g) x u v w - riemannOp (LeviCivita G) x u v w
+      let d := riemannOp (leviCivitaConnection g) x u v w - riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x d d) ≤
         R * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
@@ -184,6 +191,36 @@ theorem metricRm04StandardAt_lower_bound_of_riemannOp_sub_le
     (LinearMap.id : TangentSpace I x →ₗ[ℝ] TangentSpace I x) Function.injective_id
     hdelta hc' hL hmetric hdiff hmodel hupper hlower hsmall
 
+theorem metricRm04StandardAt_lower_bound_on_of_metric_and_riemannOp_bounds
+    (g G : SmoothRiemannianMetric I M) {U : Set M} {δ R K c c' L : ℝ}
+    (hδ : 0 ≤ δ) (hc' : 0 ≤ c') (hL : 0 ≤ L)
+    (hmetric : ∀ y ∈ U, ∀ u v : TangentSpace I y,
+      |g.inner y u v - G.inner y u v| ≤
+        δ * Real.sqrt (G.inner y u u) * Real.sqrt (G.inner y v v))
+    (hdiff : ∀ y ∈ U, ∀ u v w : TangentSpace I y,
+      let d := riemannOp (leviCivitaConnection g) y u v w -
+        riemannOp (leviCivitaConnection G) y u v w
+      Real.sqrt (G.inner y d d) ≤
+        R * Real.sqrt (G.inner y u u) * Real.sqrt (G.inner y v v) *
+          Real.sqrt (G.inner y w w))
+    (hmodel : ∀ y ∈ U, ∀ u v w : TangentSpace I y,
+      let r := riemannOp (leviCivitaConnection G) y u v w
+      Real.sqrt (G.inner y r r) ≤
+        K * Real.sqrt (G.inner y u u) * Real.sqrt (G.inner y v v) *
+          Real.sqrt (G.inner y w w))
+    (hupper : ∀ y ∈ U, ∀ u : TangentSpace I y,
+      g.inner y u u ≤ L * G.inner y u u)
+    (hlower : ∀ y ∈ U, ∀ u v : TangentSpace I y,
+      c * (G.inner y u u * G.inner y v v - (G.inner y u v) ^ 2) ≤
+        metricRm04StandardAt G y u v v u)
+    (hsmall : ((1 + δ) * R + δ * K) + c' * L ^ 2 ≤ c) :
+    ∀ y ∈ U, ∀ u v : TangentSpace I y,
+      c' * (g.inner y u u * g.inner y v v - (g.inner y u v) ^ 2) ≤
+        metricRm04StandardAt g y u v v u := by
+  intro y hy u v
+  exact metricRm04StandardAt_lower_bound_of_riemannOp_sub_le g G y hδ hc' hL
+    (hmetric y hy) (hdiff y hy) (hmodel y hy) (hupper y hy) (hlower y hy) hsmall u v
+
 theorem metricRm04StandardAt_lower_bound_on_range_of_small_metric_derivatives
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     (g G : SmoothRiemannianMetric I M) (x : M)
@@ -191,7 +228,7 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_small_metric_derivatives
     (hε : ε ≤ 1 / 2) (hc' : 0 ≤ c')
     (hsmall : ∀ k : ℕ, k ≤ 2 → metricDerivNorm k g G G x ≤ ε)
     (hmodel : ∀ u v w : TangentSpace I x,
-      let r := riemannOp (LeviCivita G) x u v w
+      let r := riemannOp (leviCivitaConnection G) x u v w
       Real.sqrt (G.inner x r r) ≤
         K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) *
           Real.sqrt (G.inner x w w))
@@ -221,13 +258,12 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_small_metric_derivatives
     nlinarith [(abs_le.mp h).2]
   · nlinarith [mul_nonneg hε0 (show 0 ≤ 1 / 2 - ε by linarith)]
 
-
 end
 
 section
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Coordinates
 
 omit [BoundarylessManifold I M] in
 private theorem reference_inner_bounds_of_unit (g G : SmoothRiemannianMetric I M)
@@ -252,8 +288,8 @@ private theorem metricRm04_unit_lower_bound_of_small_metric_derivatives
       c * (G.inner x u u * G.inner x v v - G.inner x u v ^ 2) ≤
         metricRm04StandardAt G x u v v u)
     (hRm : ∀ u v w : TangentSpace I x,
-      Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v w)
-        (riemannOp (LeviCivita G) x u v w)) ≤
+      Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v w)
+        (riemannOp (leviCivitaConnection G) x u v w)) ≤
       K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w))
     (u v : TangentSpace I x) (hu : g.inner x u u = 1) (hv : g.inner x v v = 1)
     (huv : g.inner x u v = 0) :
@@ -314,14 +350,14 @@ theorem metricRm04_lower_bound_of_small_metric_derivatives
       c * (G.inner x u u * G.inner x v v - G.inner x u v ^ 2) ≤
         metricRm04StandardAt G x u v v u)
     (hRm : ∀ u v w : TangentSpace I x,
-      Real.sqrt (G.inner x (riemannOp (LeviCivita G) x u v w)
-        (riemannOp (LeviCivita G) x u v w)) ≤
+      Real.sqrt (G.inner x (riemannOp (leviCivitaConnection G) x u v w)
+        (riemannOp (leviCivitaConnection G) x u v w)) ≤
       K * Real.sqrt (G.inner x u u) * Real.sqrt (G.inner x v v) * Real.sqrt (G.inner x w w))
     (u v : TangentSpace I x) :
     (c - 4 * eps * (c + 360 + K)) *
       (g.inner x u u * g.inner x v v - g.inner x u v ^ 2) ≤
       metricRm04StandardAt g x u v v u := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   by_cases hlin : LinearIndependent ℝ ![u, v]
   · obtain ⟨a, b, ha, hb, hab, heq⟩ := exists_orthonormal_pair_sectional_quotient g x u v hlin
     have hh := metricRm04_unit_lower_bound_of_small_metric_derivatives g G x heps hc hK
@@ -343,7 +379,7 @@ end
 
 section
 
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.Convergence
 
 theorem metricRm04_lt_mul_gram_of_curvature_null_pair
     (g G : SmoothRiemannianMetric I M) (x : M) {ε c : ℝ}
@@ -351,7 +387,7 @@ theorem metricRm04_lt_mul_gram_of_curvature_null_pair
     (hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m g G G x ≤ ε)
     (u v : TangentSpace I x) (hu : u ≠ 0) (hv : v ≠ 0)
     (huv : G.inner x u v = 0)
-    (hnull : riemannOp (LeviCivita G) x u v v = 0) :
+    (hnull : riemannOp (leviCivitaConnection G) x u v v = 0) :
     metricRm04StandardAt g x u v v u <
       c * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2) := by
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
@@ -395,7 +431,8 @@ theorem metricRm04_lt_mul_gram_of_curvature_null_pair
   have hhalf : A * B / 2 ≤ g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 := by
     nlinarith [mul_nonneg (show 0 ≤ 1 / 2 - 2 * ε by linarith) hAB.le]
   have hzero : metricRm04StandardAt G x u v v u = 0 := by
-    rw [metricRm04StandardAt_eq_inner_riemannOp, hnull, map_zero]
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
+    simp only [hnull, map_zero]
   have herr := abs_metricRm04_sub_le_of_small_metric_derivatives g G x
     (show ε ≤ 1 / 2 by linarith) hsmall u v v u
   rw [hzero, sub_zero, hnull, map_zero, Real.sqrt_zero, add_zero] at herr
@@ -411,7 +448,6 @@ theorem metricRm04_lt_mul_gram_of_curvature_null_pair
   have hstrict : 360 * ε * (A * B) < c * (A * B / 2) := by
     nlinarith [mul_pos (sub_pos.mpr hc) hAB]
   exact hupper.trans_lt (hstrict.trans_le (mul_le_mul_of_nonneg_left hhalf hc0.le))
-
 
 theorem metricRm04_lt_mul_gram_product_vertical_of_small_metric_derivatives
     (h : SmoothRiemannianMetric I M)
@@ -441,7 +477,6 @@ theorem metricRm04_lt_mul_gram_product_vertical_of_small_metric_derivatives
         rw [map_zero ((euclideanMetric (E := ℝ)).inner x.2)]
         rfl)).trans (zero_add _)
   · exact riemannOp_productReal_vertical_eq_zero h x (u, 0) (0, 1) 1
-
 
 end
 

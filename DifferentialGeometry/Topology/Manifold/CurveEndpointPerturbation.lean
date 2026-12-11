@@ -1,16 +1,20 @@
-import Mathlib.Geometry.Manifold.Algebra.SMul
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.Manifold
 
 open Filter Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -248,5 +252,4 @@ theorem exists_contMDiff_two_endpoint_perturbation
     · simpa only [gammaRev, neg_neg] using hleftCenter (-s)
     · exact hrightCenter s
 
-
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.Manifold

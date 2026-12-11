@@ -1,49 +1,25 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjectiveClosed
+module
 
-/-!
-# The fundamental group of a torus presentation as a graph of groups
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PieceInteriorSurjective
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
 
-Chapter 5 plan P4, tier T2. For a torus presentation `G` of `W` without external tori whose pieces
-have π₁-injective ports and freely indecomposable, non-cyclic fundamental groups, π₁ of `W` is
-freely indecomposable and not cyclic at every basepoint
-(`TorusPresentation.indecomposableNoncyclic_of_vertex`). This is the finite-assembly π₁
-recognition of the plan: π₁ of `W` is assembled from the piece groups one seam at a time, each
-seam an amalgam or an HNN extension over the injective torus group `ℤ × ℤ`, and lane GG's
-`freelyIndecomposable_pushout` and `freelyIndecomposable_hnnExtension` apply at every step.
-
-The induction is that of K09c and K19 over finsets `K` of seams and the open sets `cutOpen K`.
-Its invariant is `RegionFI (cutOpen K)`. For `K = ∅` the set `cutOpen ∅` is homeomorphic to the
-interior of the cut carrier (`cutOpenHomeoInterior`), in which every piece interior is clopen,
-and a piece interior is homotopy equivalent to its piece (X4), so the vertex hypothesis applies
-(`regionFI_cutOpen_empty`). Adding a seam `j` (`regionFI_insert`) glues its collar, whose group is
-`ℤ × ℤ` (`regionFI_seamCollar`), to the path components `A`, `B` of `cutOpen K` met by its two
-halves: by the HNN step when `A = B`, by two amalgam steps otherwise; every other path component
-of `cutOpen K` stays clopen in `cutOpen (insert j K)`. The seam levels are injective by K09c.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Topology ContinuousMap
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-theorem isClopen_preimage_pathComponentIn {M : Type u} [TopologicalSpace M]
-    [LocallyPathConnectedSpace M] {O : Set M} (hO : IsOpen O) (x : M) :
-    IsClopen (Subtype.val ⁻¹' pathComponentIn O x : Set O) := by
-  refine isClopen_preimage_of_cover (D := O \ pathComponentIn O x) (hO.pathComponentIn x)
-    (isOpen_diff_pathComponentIn hO x) (fun y hy => ?_) ?_
-  · by_cases h : y ∈ pathComponentIn O x
-    · exact Or.inl h
-    · exact Or.inr ⟨hy, h⟩
-  · exact Set.disjoint_left.mpr fun _ h h' => h'.2 h
 
-namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
 
@@ -131,8 +107,8 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
         hcolPos hiNeg (hBA ▸ hiPos) hAfi
       have hXO' : A ∪ C ⊆ O' := Set.union_subset (hAO.trans hOO') hCO'
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ C) : Set O') := by
-        refine isClopen_preimage_of_cover (D := O \ A) (hAo.union hCo)
-          (isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
+        refine isClopen_preimage_of_disjoint_open_cover (D := O \ A) (hAo.union hCo)
+          (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _) (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
             · exact Or.inl (Or.inl ha)
@@ -146,7 +122,7 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
             · exact hna (hposA h)
       exact ⟨A ∪ C, hXO', hXcl, hX, Set.subset_union_left, hBA ▸ Set.subset_union_left,
         Set.subset_union_right⟩
-    · have hBA : Disjoint B A := disjoint_pathComponentIn hAB
+    · have hBA : Disjoint B A := DifferentialGeometry.Topology.disjoint_pathComponentIn hAB
       have hCB : C ∩ B = G.posHalf j := by
         ext y
         constructor
@@ -170,7 +146,7 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
         fun y hy => (G.gap_eq j) ▸ hy
       have hcl1 : IsClopen (Subtype.val ⁻¹' (C ∩ B) :
           Set ((G.seamSurface j)ᶜ ∩ C : Set _)) := by
-        refine isClopen_preimage_of_cover (D := A) (hCo.inter hBo) hAo (fun y hy => ?_) ?_
+        refine isClopen_preimage_of_disjoint_open_cover (D := A) (hCo.inter hBo) hAo (fun y hy => ?_) ?_
         · rcases hgapcov y hy with h | h
           · exact Or.inr (hnegA h)
           · exact Or.inl ⟨hposC h, hposB h⟩
@@ -192,7 +168,7 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
           hposB (G.levelPos_mem_posHalf j t₀)⟩
       have hcl2 : IsClopen (Subtype.val ⁻¹' (A ∩ (C ∪ B)) :
           Set ((G.seamSurface j)ᶜ ∩ C : Set _)) := by
-        refine isClopen_preimage_of_cover (D := B) (hAo.inter (hCo.union hBo)) hBo
+        refine isClopen_preimage_of_disjoint_open_cover (D := B) (hAo.inter (hCo.union hBo)) hBo
           (fun y hy => ?_) ?_
         · rcases hgapcov y hy with h | h
           · exact Or.inl (hAV ▸ h)
@@ -211,9 +187,9 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
       have hXO' : A ∪ (C ∪ B) ⊆ O' :=
         Set.union_subset (hAO.trans hOO') (Set.union_subset hCO' (hBO.trans hOO'))
       have hXcl : IsClopen (Subtype.val ⁻¹' (A ∪ (C ∪ B)) : Set O') := by
-        refine isClopen_preimage_of_cover (D := (O \ A) ∩ (O \ B))
+        refine isClopen_preimage_of_disjoint_open_cover (D := (O \ A) ∩ (O \ B))
           (hAo.union (hCo.union hBo))
-          ((isOpen_diff_pathComponentIn hO _).inter (isOpen_diff_pathComponentIn hO _))
+          ((DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _).inter (DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO _))
           (fun y hy => ?_) ?_
         · rcases hO'cov hy with h | h
           · by_cases ha : y ∈ A
@@ -236,13 +212,13 @@ theorem regionFI_insert (hj : j ∉ K) (hK : G.SeamLevelsInj K) (hOfi : RegionFI
   · exact ⟨X, hXO', hxX, hXcl, hXfi⟩
   have hxO : x ∈ O := (hO'cov hx).resolve_right fun hc => hxX (hCX hc)
   set D := pathComponentIn O x with hDdef
-  have hDA : Disjoint D A := disjoint_pathComponentIn fun h => hxX (hAX h)
-  have hDB : Disjoint D B := disjoint_pathComponentIn fun h => hxX (hBX h)
+  have hDA : Disjoint D A := DifferentialGeometry.Topology.disjoint_pathComponentIn fun h => hxX (hAX h)
+  have hDB : Disjoint D B := DifferentialGeometry.Topology.disjoint_pathComponentIn fun h => hxX (hBX h)
   have hDO : D ⊆ O := pathComponentIn_subset
   refine ⟨D, hDO.trans hOO', mem_pathComponentIn_self hxO, ?_,
     hOfi.of_isClopen hDO (isClopen_preimage_pathComponentIn hO x)⟩
-  refine isClopen_preimage_of_cover (D := (O \ D) ∪ C) (hO.pathComponentIn x)
-    ((isOpen_diff_pathComponentIn hO x).union hCo) ?_ ?_
+  refine isClopen_preimage_of_disjoint_open_cover (D := (O \ D) ∪ C) (hO.pathComponentIn x)
+    ((DifferentialGeometry.Topology.isOpen_diff_pathComponentIn hO x).union hCo) ?_ ?_
   · intro y hy
     rcases hO'cov hy with h | h
     · by_cases hd : y ∈ D
@@ -283,12 +259,13 @@ def cutOpenHomeoInterior (hext : G.externalCount = 0) :
 theorem bijective_pieceInteriorToPiece (i : Fin G.components.count)
     (y : G.cutCarrier.pieceInterior (G.components.piece i)) :
     Function.Bijective (FundamentalGroup.map (G.pieceInteriorToPiece i) y) := by
-  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (G.pieceInteriorHomotopyEquiv i)
-  change Function.Bijective (E.functor.map :
+  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.pieceInteriorHomotopyEquiv G i)
+  have hb : Function.Bijective (E.functor.map :
     (FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y) →
       (E.functor.obj (FundamentalGroupoid.mk y) ⟶
-        E.functor.obj (FundamentalGroupoid.mk y)))
-  exact E.fullyFaithfulFunctor.map_bijective _ _
+        E.functor.obj (FundamentalGroupoid.mk y))) :=
+    E.fullyFaithfulFunctor.map_bijective _ _
+  exact End.homEquiv.symm.bijective.comp (hb.comp End.homEquiv.bijective)
 
 theorem bijective_pieceInteriorToCutOpen (hext : G.externalCount = 0)
     (i : Fin G.components.count) (x : G.cutCarrier.pieceInterior (G.components.piece i)) :
@@ -310,8 +287,8 @@ theorem bijective_pieceInteriorToCutOpen (hext : G.externalCount = 0)
     ContinuousMap.ext fun z => Subtype.ext (G.cutOpenRetract_cutMap hext z.2.2
       (G.cutMap_mem_cutOpen_empty z.2.2))
   have hb := bijective_inclusion_of_isClopen hPI hcl x
-  rw [← he, GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hb
-  exact (Function.Bijective.of_comp_iff' (bijective_map_homeomorph _ _) _).mp hb
+  rw [← he, DifferentialGeometry.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at hb
+  exact (Function.Bijective.of_comp_iff' (bijective_fundamentalGroupMap_homeomorph _ _) _).mp hb
 
 theorem regionFI_cutOpen_empty (hext : G.externalCount = 0)
     (hvert : ∀ i (x : G.components.piece i),
@@ -342,9 +319,9 @@ theorem indecomposableNoncyclic_of_vertex (hext : G.externalCount = 0)
     (G.regionFI_cutOpen_empty hext hvert) Finset.univ
   rw [G.cutOpen_univ] at h
   exact (indecomposableNoncyclic_iff_of_bijective _ _
-    (bijective_map_homeomorph (Homeomorph.Set.univ W.Carrier) ⟨y, Set.mem_univ y⟩)).mp
+    (bijective_fundamentalGroupMap_homeomorph (Homeomorph.Set.univ W.Carrier) ⟨y, Set.mem_univ y⟩)).mp
     (h ⟨y, Set.mem_univ y⟩)
 
-end TorusPresentation
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

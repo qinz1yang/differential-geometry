@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+
+public section
 
 open Set Topology Metric
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem Moise341.exists_isPLHomeomorphInto_dist_lt_of_mapsTo_chart (h341 : Moise341)
+theorem PLBallEmbeddingApproximation.exists_isPLHomeomorphInto_dist_lt_of_mapsTo_chart (h341 : PLBallEmbeddingApproximation)
     {M : Type*} [MetricSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [HasGroupoid M (plGroupoid 3)] {C : Set (EuclideanSpace ℝ (Fin 3))} (hC : IsPLBall 3 C)
     {h : EuclideanSpace ℝ (Fin 3) → M} (hcont : ContinuousOn h C) (hinj : InjOn h C)
@@ -28,7 +32,7 @@ theorem Moise341.exists_isPLHomeomorphInto_dist_lt_of_mapsTo_chart (h341 : Moise
     rintro _ ⟨x, hx, rfl⟩
     exact e.map_source (hmap hx)
   obtain ⟨r, hr, hrsub⟩ := himg.exists_thickening_subset_open e.open_target hsub
-  set D := cthickening (r / 2) ((e ∘ h) '' C) with hD
+  set D := cthickening (r / 2) ((e ∘ h) '' C)
   have hDsub : D ⊆ e.target :=
     (cthickening_subset_thickening' hr (by linarith) _).trans hrsub
   have hDcompact : IsCompact D := himg.cthickening

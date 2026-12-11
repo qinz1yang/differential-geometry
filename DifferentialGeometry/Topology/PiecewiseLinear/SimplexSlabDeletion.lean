@@ -3,10 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
-import DifferentialGeometry.Topology.RegularClosed
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
+public import DifferentialGeometry.Topology.Sets.RegularClosedDifference
+
+public section
 
 open Set
 
@@ -35,7 +47,7 @@ theorem closure_sdiff_slab_eq_subcomplexGeneratedBy_inter
   have hTreg : closure (interior (convexHull ℝ (T : Set E))) = convexHull ℝ (T : Set E) := by
     rw [interior_convexHull_eq_openSimplex (K.indep hT) hcard]
     exact Subset.antisymm
-      (closure_minimal (openSimplex_subset_convexHull T) (T.finite_toSet.isCompact_convexHull
+      (closure_minimal (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T) (T.finite_toSet.isCompact_convexHull
           ℝ).isClosed)
       (convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hT))
   change _ = R.space ∩ ℓ ⁻¹' Icc a b

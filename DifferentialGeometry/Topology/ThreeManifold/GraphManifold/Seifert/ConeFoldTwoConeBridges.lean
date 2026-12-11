@@ -1,39 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
+module
 
-/-!
-# The bridges of the two-cone shapes `(p₁, p₂, ⊤)`
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCornerWalls
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
-Lane A4b2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §2 and §4, and
-erratum 4). For a shape with a second cone at `v₂ = i sin θ₂/4` (`θ₂ > 0`) the wall bridges at the
-walls through `v₂` use the virtual height `η₂ = coneHeight v₂`:
-* wall 0: `bridgeZeroC = outerBridge K (3/2) y η₂ w₀ q₀` with the `σ₀`-odd wall function
-  `w₀ = -Im ω₂` (`ω₂ = coneDisc v₂ z`) and the factorization `η₂ - y = w₀² q₀`
-  (`etaTwoC_sub_im`, from `coneHeight_sub_im` at `v₂`);
-* wall 2: `bridgeTwoC = innerBridge K η₂ η₁ w q` with the `σ₂`-odd wall function `w = wallTwo` and
-  the factorization `η₁ η₂ - K = w² q` (`etaOne_mul_etaTwoC_sub`): the product identity
-  `product_identity_two` and the bracket identity `bracket_identity` in the rotated disc coordinate
-  `ω' = e^{-iθ₁} ω₁ = X + iY` at `v₁`, with `t = |coneDisc v₁ v₂|` and `μ = |ω₂|` related by the
-  Möbius identity `μ² |1 - t ω'|² = |ω' - t|²` (`norm_coneDisc_moebius`); the cofactor is positive
-  on `domTwoC` (`μ + (t - X)/(1 - tX) > 0`, off the geodesic ray beyond `v₂`), which contains every
-  point with `Y ≠ 0` (`mu_add_pos_of_im_ne`).
-Both bridges have the expected moduli and imaginary parts of the sign of the wall function, and
-are equivariant for their wall reflections (`bridgeZeroC_refl_zero`, `bridgeTwoC_refl_two`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Complex Filter
+open DifferentialGeometry.Geometry.Hyperbolic
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
-
-/-! ### Data at the second cone -/
 
 def discTwo (z : ℂ) : ℂ := coneDisc σ.vertexTwo z
 
@@ -55,12 +39,7 @@ theorem tCone_lt_one (hθ : 0 < σ.θ₂) : σ.tCone < 1 := by
 
 theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖σ.discOne z‖ := by
   rw [rotOne, norm_mul, show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
-    Complex.norm_exp_ofReal_mul_I, one_mul]
-
-theorem rotOne_im (z : ℂ) : (σ.rotOne z).im = -σ.wallTwo z := by
-  rw [wallTwo, rotOne, neg_neg]
-
-theorem vertexTwo_im_pos' (hθ : 0 < σ.θ₂) : 0 < σ.vertexTwo.im := σ.vertexTwo_im_pos hθ
+    _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem norm_discTwo_lt_one (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) : ‖σ.discTwo z‖ < 1 :=
   norm_coneDisc_lt_one (σ.vertexTwo_im_pos hθ) hz
@@ -74,7 +53,7 @@ theorem moebius_rel (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
   have h := norm_coneDisc_moebius hv1 hv2 hz
   rw [σ.coneDisc_vertexOne_vertexTwo hθ] at h
   set e := exp ((σ.θ₁ : ℂ) * I) with he
-  have hen : ‖e‖ = 1 := Complex.norm_exp_ofReal_mul_I _
+  have hen : ‖e‖ = 1 := _root_.Complex.norm_exp_ofReal_mul_I _
   have hee : conj e * e = 1 := by
     rw [mul_comm, Complex.mul_conj, normSq_eq_norm_sq, hen]; norm_num
   have hrot : σ.rotOne z = conj e * σ.discOne z := by
@@ -99,8 +78,6 @@ theorem moebius_rel (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     rw [Complex.sq_norm, normSq_apply]; simp; ring
   rw [n1, n2] at h2
   exact h2
-
-/-! ### The wall-2 bridge -/
 
 def cofTwoC (z : ℂ) : ℝ :=
   2 * (σ.vertexOne.im * σ.vertexTwo.im / (1 - σ.tCone)) *
@@ -141,10 +118,11 @@ theorem etaOne_mul_etaTwoC_sub (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.dom
     rw [← σ.norm_rotOne, Complex.sq_norm, normSq_apply]; ring
   have hbr := bracket_identity ‖σ.discOne z‖ ‖σ.discTwo z‖ σ.tCone (σ.rotOne z).re
     (σ.rotOne z).im hr (σ.moebius_rel hθ hz.1) hz.2.1 (σ.one_sub_t_rot_pos hθ hz.1) hz.2.2
-  rw [σ.rotOne_im, neg_sq] at hbr
+  rw [show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm, neg_sq] at hbr
   change σ.vertexOne.im * (1 + ‖σ.discOne z‖) / (1 - ‖σ.discOne z‖) *
     (σ.vertexTwo.im * (1 + ‖σ.discTwo z‖) / (1 - ‖σ.discTwo z‖)) - σ.constK = _
-  rw [hK, ← tCone, hprod, hbr, cofTwoC, σ.rotOne_im, neg_sq]
+  rw [hK, ← tCone, hprod, hbr, cofTwoC,
+    show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm, neg_sq]
   ring
 
 theorem mu_add_pos_of_im_ne (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) (hY : σ.wallTwo z ≠ 0) :
@@ -158,7 +136,9 @@ theorem mu_add_pos_of_im_ne (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) (hY :
   set μ := ‖σ.discTwo z‖
   set t := σ.tCone
   have hY2 : 0 < Y ^ 2 := by
-    have : Y ≠ 0 := by rw [show Y = -σ.wallTwo z from σ.rotOne_im z]; exact neg_ne_zero.2 hY
+    have : Y ≠ 0 := by
+      rw [show Y = -σ.wallTwo z from (neg_neg _).symm]
+      exact neg_ne_zero.2 hY
     positivity
   have hX : X ≤ 1 := by
     have := Complex.re_le_norm (σ.rotOne z)
@@ -235,7 +215,7 @@ theorem norm_discTwo_refl_two {z : ℂ} (hz : 0 < z.im) :
   rw [discTwo, discTwo, σ.coneDisc_vertexTwo_refl_two (σ.ne_centre_of_im_pos hz), norm_mul,
     Complex.norm_conj]
   rw [show 2 * ((Real.pi - σ.θ₂ : ℝ) : ℂ) * I = ((2 * (Real.pi - σ.θ₂) : ℝ) : ℂ) * I by
-    push_cast; ring, Complex.norm_exp_ofReal_mul_I, one_mul]
+    push_cast; ring, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem rotOne_refl_two {z : ℂ} (hz : 0 < z.im) :
     σ.rotOne (σ.refl 2 z) = conj (σ.rotOne z) := by
@@ -252,8 +232,10 @@ theorem etaTwoC_refl_two {z : ℂ} (hz : 0 < z.im) :
   rw [← discTwo, ← discTwo, σ.norm_discTwo_refl_two hz]
 
 theorem wallTwo_refl_two {z : ℂ} (hz : 0 < z.im) : σ.wallTwo (σ.refl 2 z) = -σ.wallTwo z := by
-  rw [← neg_neg (σ.wallTwo (σ.refl 2 z)), ← σ.rotOne_im, σ.rotOne_refl_two hz, conj_im,
-    σ.rotOne_im, neg_neg]
+  rw [← neg_neg (σ.wallTwo (σ.refl 2 z)),
+    show -σ.wallTwo (σ.refl 2 z) = (σ.rotOne (σ.refl 2 z)).im from
+      ((neg_neg _).symm).symm, σ.rotOne_refl_two hz, conj_im,
+    show (σ.rotOne z).im = -σ.wallTwo z from (neg_neg _).symm, neg_neg]
 
 theorem cofTwoC_refl_two {z : ℂ} (hz : 0 < z.im) :
     σ.cofTwoC (σ.refl 2 z) = σ.cofTwoC z := by
@@ -271,7 +253,7 @@ theorem isOpen_domTwoC (hθ : 0 < σ.θ₂) : IsOpen σ.domTwoC := by
   intro z hz
   have hd1 : ContinuousAt σ.discOne z := (σ.contDiffAt_discOne hz.1).continuousAt
   have hd2 : ContinuousAt σ.discTwo z :=
-    (contDiffAt_coneDisc (σ.vertexTwo_im_pos hθ) hz.1).continuousAt
+    (Geometry.Hyperbolic.contDiffAt_coneDisc (σ.vertexTwo_im_pos hθ) hz.1).continuousAt
   have hrot : ContinuousAt (fun u => (σ.rotOne u).re) z :=
     continuous_re.continuousAt.comp (continuousAt_const.mul hd1)
   have hc1 : ContinuousAt (fun u => ‖σ.discOne u‖ + (σ.rotOne u).re) z := hd1.norm.add hrot
@@ -283,8 +265,6 @@ theorem isOpen_domTwoC (hθ : 0 < σ.θ₂) : IsOpen σ.domTwoC := by
     continuousAt_const.eventually_lt hc1 hz.2.1, continuousAt_const.eventually_lt hc2 hz.2.2]
     with w hw h1 h2
   exact ⟨hw, h1, h2⟩
-
-/-! ### The wall-0 bridge -/
 
 def wallZeroC (z : ℂ) : ℝ := -(σ.discTwo z).im
 
@@ -339,7 +319,7 @@ theorem discTwo_refl_zero (z : ℂ) : σ.discTwo (σ.refl 0 z) = conj (σ.discTw
   σ.coneDisc_vertexTwo_refl_zero z
 
 theorem bridgeZeroC_refl_zero (z : ℂ) : σ.bridgeZeroC (σ.refl 0 z) = conj (σ.bridgeZeroC z) := by
-  have e0 : (σ.refl 0 z).im = z.im := by simp [refl]
+  have e0 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
   have e1 : σ.etaTwoC (σ.refl 0 z) = σ.etaTwoC z := by
     simp only [etaTwoC, coneHeight]
     rw [← discTwo, ← discTwo, σ.discTwo_refl_zero, Complex.norm_conj]
@@ -348,8 +328,6 @@ theorem bridgeZeroC_refl_zero (z : ℂ) : σ.bridgeZeroC (σ.refl 0 z) = conj (�
   have e3 : σ.cofZeroC (σ.refl 0 z) = σ.cofZeroC z := by
     simp only [cofZeroC, σ.discTwo_refl_zero, Complex.norm_conj, conj_re, conj_im, neg_sq]
   rw [bridgeZeroC, bridgeZeroC, e0, e1, e2, e3, outerBridge_neg]
-
-/-! ### Smoothness -/
 
 theorem rotOne_vertexTwo (hθ : 0 < σ.θ₂) : σ.rotOne σ.vertexTwo = σ.tCone := by
   rw [rotOne, discOne, σ.coneDisc_vertexOne_vertexTwo hθ, mul_left_comm, ← Complex.exp_add]
@@ -375,11 +353,11 @@ theorem contDiffAt_cofTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC
   have hv2 := σ.vertexTwo_im_pos hθ
   have hd1 := σ.contDiffAt_discOne hz.1
   have hd2 : ContDiffAt ℝ ∞ σ.discTwo z :=
-    (contDiffAt_coneDisc hv2 hz.1).restrict_scalars ℝ
+    (Geometry.Hyperbolic.contDiffAt_coneDisc hv2 hz.1).restrict_scalars ℝ
   have hn1 : ContDiffAt ℝ ∞ (fun u => ‖σ.discOne u‖) z :=
     hd1.norm ℝ (σ.discOne_ne_zero_of_domTwoC hz)
   have hn2 : ContDiffAt ℝ ∞ (fun u => ‖σ.discTwo u‖) z :=
-    hd2.norm ℝ (coneDisc_ne_zero hv2 hz.1 (σ.ne_vertexTwo_of_domTwoC hθ hz))
+    hd2.norm ℝ (Geometry.Hyperbolic.coneDisc_ne_zero hv2 hz.1 (σ.ne_vertexTwo_of_domTwoC hθ hz))
   have hrot : ContDiffAt ℝ ∞ σ.rotOne z := contDiffAt_const.mul hd1
   have hX : ContDiffAt ℝ ∞ (fun u => (σ.rotOne u).re) z := reCLM.contDiff.contDiffAt.comp z hrot
   have hY : ContDiffAt ℝ ∞ (fun u => (σ.rotOne u).im) z := imCLM.contDiff.contDiffAt.comp z hrot
@@ -421,8 +399,8 @@ theorem contDiffAt_bridgeTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domT
   have hzv1 : z ≠ σ.vertexOne := fun h => σ.discOne_ne_zero_of_domTwoC hz (by
     rw [h, discOne, coneDisc_self])
   have h2 : ContDiffAt ℝ ∞ σ.etaTwoC z :=
-    contDiffAt_coneHeight hv2 hz.1 (σ.ne_vertexTwo_of_domTwoC hθ hz)
-  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := contDiffAt_coneHeight hv1 hz.1 hzv1
+    DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight hv2 hz.1 (σ.ne_vertexTwo_of_domTwoC hθ hz)
+  have h1 : ContDiffAt ℝ ∞ σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight hv1 hz.1 hzv1
   exact contDiffAt_innerBridge σ.constK_pos h2 h1 (σ.contDiffAt_wallTwo hz.1)
     (σ.contDiffAt_cofTwoC hθ hz) (coneHeight_pos hv2 hz.1) (σ.etaOne_pos hz.1)
     (σ.cofTwoC_pos hθ hz)
@@ -431,7 +409,7 @@ theorem contDiffAt_bridgeZeroC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.dom
     ContDiffAt ℝ ∞ σ.bridgeZeroC z := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have hd2 : ContDiffAt ℝ ∞ σ.discTwo z :=
-    (contDiffAt_coneDisc hv2 hz.1).restrict_scalars ℝ
+    (Geometry.Hyperbolic.contDiffAt_coneDisc hv2 hz.1).restrict_scalars ℝ
   have hne : σ.discTwo z ≠ 0 := by
     intro h
     have := hz.2
@@ -455,9 +433,9 @@ theorem contDiffAt_bridgeZeroC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.dom
       (((hn.add hre).mul ((contDiffAt_const.sub hn).pow 2)).mul
         (((contDiffAt_const.sub hre).pow 2).add (him.pow 2))) hden
   exact contDiffAt_outerBridge σ.constK_pos (Or.inl rfl) imCLM.contDiff.contDiffAt
-    (contDiffAt_coneHeight hv2 hz.1 hzv2) (him.neg : ContDiffAt ℝ ∞ σ.wallZeroC z) hq hz.1
+    (DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight hv2 hz.1 hzv2) (him.neg : ContDiffAt ℝ ∞ σ.wallZeroC z) hq hz.1
     (coneHeight_pos hv2 hz.1) (σ.cofZeroC_pos hθ hz)
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.RayCoordinate
-import DifferentialGeometry.Topology.MetricSpace.LineOrRayModel
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
+public import DifferentialGeometry.Geometry.Comparison.RayCoordinate
+public import DifferentialGeometry.Topology.MetricSpace.LineOrRayModel
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 
@@ -52,8 +57,8 @@ theorem exists_line_or_ray_isometry_of_isometric_ray_of_dimH_le_one
       (e (γ ⟨0, by simp⟩) : ℝ) = a ∧ ∀ t, (e (γ t) : ℝ) = (t : ℝ) + a) := by
   have hcurves := arbitrarily_short_curves_of_metric_segments hsegments
   have hopen := isOpen_segment_image_of_dimH_le_one hcurves hcomp
-    (fun z => ⟨1, zero_lt_one, isClosed_closedBall.isComplete⟩) hdim
+    (fun _ => ⟨1, zero_lt_one, isClosed_closedBall.isComplete⟩) hdim
   exact exists_line_or_ray_isometry_of_isometric_ray_of_open_segments
     le_rfl hcomp hsegments hopen hγ
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

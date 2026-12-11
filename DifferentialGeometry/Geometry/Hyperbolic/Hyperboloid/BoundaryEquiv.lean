@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable (f : C(Hyperboloid E, Hyperboloid F)) (g : C(Hyperboloid F, Hyperboloid
   (hgf : ∃ C : ℝ, ∀ x : Hyperboloid E, dist (g (f x)) x ≤ C)
 
 include hgf in
-private theorem boundaryMap_left_inverse :
+theorem boundaryMap_left_inverse :
     Function.LeftInverse (boundaryMap g hg) (boundaryMap f hf) := by
   obtain ⟨C, hC⟩ := hgf
   intro u

@@ -1,10 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Components
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.TimeDerivative
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.ReactionBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.TimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -13,12 +20,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -29,81 +35,76 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 private local instance tensor0SModelNormedSpace_local {s : ℕ} :
-    NormedSpace ℝ (Tensor0SModel s ℝ E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace (𝕜 := Real) (E := E) s
+    NormedSpace ℝ (DifferentialGeometry.Geometry.TensorField.Tensor0SModel s ℝ E) :=
+  DifferentialGeometry.Geometry.TensorField.tensor0SModelNormedSpace (𝕜 := Real) (E := E) s
 
 private local instance tensor0SModelNormedAddCommGroup_local {s : ℕ} :
-    NormedAddCommGroup (Tensor0SModel s ℝ E) := inferInstance
+    NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.Tensor0SModel s ℝ E) := inferInstance
 
 section Fields
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 def nablaKRm04NormSqIntrinsic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ) : Real -> M -> Real :=
-  fun t x => normSq0S (I := I) (S.base.metric t) x (4 + k)
-    (nablaKRm04Field (I := I) S t k x)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ) : Real -> M -> Real :=
+  fun t x => normSq0S (I := I) (S.metric t) x (4 + k)
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
 
 def nablaKRm04ReactionIntrinsic
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ)
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real -> M -> Idx -> Idx -> Real)
     (ric : Real -> M -> Idx -> Idx -> Real)
-    (Tdot : Real -> (x : M) -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    (Tdot : Real -> (x : M) -> DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (4 + k) x) : Real -> M -> Real :=
   fun t x =>
     metricVariationContract (gInv t x) (ric t x)
         (fun I0 : Fin (4 + k) -> Idx =>
-          tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+          tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
             (fun i => basis x i) I0)
         (fun J0 : Fin (4 + k) -> Idx =>
-          tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+          tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
             (fun i => basis x i) J0) +
-      2 * inner0S (I := I) (S.base.metric t) x (4 + k)
+      2 * inner0S (I := I) (S.metric t) x (4 + k)
             (Tdot t x -
               metricTrace0S2TensorInBasis (I := I) (basis x) (gInv t x)
-                (nablaKRm04Field (I := I) S t (k + 2) x))
-            (nablaKRm04Field (I := I) S t k x)
+                (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x))
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
 
 def nablaKReactionAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ) (t : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ) (t : Real) (x : M)
     {Idx : Type*} [Fintype Idx]
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv ric : Idx → Idx → Real)
-    (Tdot : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tdot : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (4 + k) x) : Real :=
   metricVariationContract gInv ric
       (fun I0 : Fin (4 + k) → Idx =>
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
           (fun i => basis i) I0)
       (fun J0 : Fin (4 + k) → Idx =>
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S t k x)
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
           (fun i => basis i) J0) +
-    2 * inner0S (I := I) (S.base.metric t) x (4 + k)
+    2 * inner0S (I := I) (S.metric t) x (4 + k)
       (Tdot - metricTrace0S2TensorInBasis (I := I) basis gInv
-        (nablaKRm04Field (I := I) S t (k + 2) x))
-      (nablaKRm04Field (I := I) S t k x)
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 2) x))
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
 
 end Fields
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKNorm_smooth
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) :
     ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
       (nablaKRm04NormSqIntrinsic (I := I) S k t) := by
   with_unfolding_all
-    exact normSq0S_smooth (I := I) (S.base.metric t)
-      (nablaKRm04Field (I := I) S t k)
+    exact normSq0S_smooth (I := I) (S.metric t)
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k)
 
 noncomputable def nablaKNormDu
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) :
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 :=
   duSec (I := I) (nablaKRm04NormSqIntrinsic (I := I) S k t)
     (nablaKNorm_smooth (I := I) S t k)
@@ -111,12 +112,11 @@ noncomputable def nablaKNormDu
 omit [I.Boundaryless]
   [SigmaCompactSpace M] in
 theorem towerNorm_grad_le
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : Nat) (t : Real) (x : M) :
-    (S.base.metric t).inner x
-        (gradientFun (I := I) (S.base.metric t)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : Nat) (t : Real) (x : M) :
+    (S.metric t).inner x
+        (gradientFun (I := I) (S.metric t)
           (nablaKRm04NormSqIntrinsic (I := I) S k t) x)
-        (gradientFun (I := I) (S.base.metric t)
+        (gradientFun (I := I) (S.metric t)
           (nablaKRm04NormSqIntrinsic (I := I) S k t) x) <=
       4 * nablaKRm04NormSqIntrinsic (I := I) S k t x *
         nablaKRm04NormSqIntrinsic (I := I) S (k + 1) t x := by
@@ -127,52 +127,50 @@ theorem towerNorm_grad_le
     simpa [nablaKNormDu] using
       (duSec_realizes (I := I)
         (nablaKRm04NormSqIntrinsic (I := I) S k t) hf)
-  have hK := normSq0S_du_le (I := I)
-    (cov := S.family.connection t) (g := S.base.metric t)
-    (solution_isMetricCompatible (I := I) S t)
-    (T := nablaKRm04Field (I := I) S t k)
-    (nablaT := nablaKRm04Field (I := I) S t (k + 1))
-    (nablaKRm04Field_realizes (I := I) S t k)
+  have hK := Bochner.Tensor.Norm.normSq0S_du_le (I := I)
+    (cov := S.connection t) (g := S.metric t)
+    (DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S t)
+    (T := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k)
+    (nablaT := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1))
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S t k)
     (du := nablaKNormDu (I := I) S t k) hdu x
   have hnext :
-      normSq0S (I := I) (S.base.metric t) x (4 + k + 1)
-          (nablaKRm04Field (I := I) S t (k + 1) x)
-        = normSq0S (I := I) (S.base.metric t) x (4 + (k + 1))
-          (nablaKRm04Field (I := I) S t (k + 1) x) := by
+      normSq0S (I := I) (S.metric t) x (4 + k + 1)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x)
+        = normSq0S (I := I) (S.metric t) x (4 + (k + 1))
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x) := by
     with_unfolding_all rfl
   have hK' :
-      normSq0S (I := I) (S.base.metric t) x 1
+      normSq0S (I := I) (S.metric t) x 1
           (nablaKNormDu (I := I) S t k x) ≤
-        4 * normSq0S (I := I) (S.base.metric t) x (4 + k)
-            (nablaKRm04Field (I := I) S t k x) *
-          normSq0S (I := I) (S.base.metric t) x (4 + (k + 1))
-            (nablaKRm04Field (I := I) S t (k + 1) x) := by
+        4 * normSq0S (I := I) (S.metric t) x (4 + k)
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x) *
+          normSq0S (I := I) (S.metric t) x (4 + (k + 1))
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x) := by
     calc
-      _ ≤ 4 * normSq0S (I := I) (S.base.metric t) x (4 + k)
-            (nablaKRm04Field (I := I) S t k x) *
-          normSq0S (I := I) (S.base.metric t) x (4 + k + 1)
-            (nablaKRm04Field (I := I) S t (k + 1) x) := hK
+      _ ≤ 4 * normSq0S (I := I) (S.metric t) x (4 + k)
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x) *
+          normSq0S (I := I) (S.metric t) x (4 + k + 1)
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t (k + 1) x) := hK
       _ = _ := congrArg
-        (fun z : ℝ => 4 * normSq0S (I := I) (S.base.metric t) x (4 + k)
-          (nablaKRm04Field (I := I) S t k x) * z) hnext
+        (fun z : ℝ => 4 * normSq0S (I := I) (S.metric t) x (4 + k)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x) * z) hnext
   with_unfolding_all
     simpa [nablaKNormDu, nablaKRm04NormSqIntrinsic, duSec_apply,
       normSq0S_eq_inner, ← Nat.add_assoc,
       inner0S_differential1FormFun_pair_eq_grad_inner] using hK'
 
 noncomputable def nablaKNormHess
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
-    Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (t : Real) (k : ℕ) :
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2 :=
-  hessianSec (I := I) (S.family.connection t) (connSmoothInf (I := I) S t)
+  hessianSec (I := I) (S.connection t) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S t)
     (nablaKRm04NormSqIntrinsic (I := I) S k t)
     (nablaKNorm_smooth (I := I) S t k)
 
 noncomputable def nablaKNormLap
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ) : Real → M → Real :=
-  fun t x => laplacian (I := I) (S.family.connection t) (S.base.metric t)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ) : Real → M → Real :=
+  fun t x => laplacian (I := I) (S.connection t) (S.metric t)
     (nablaKRm04NormSqIntrinsic (I := I) S k t) x
 
 section HeatEquation
@@ -184,21 +182,21 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKNormHeatAt
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real → Idx → Idx → Real)
     (ric : Idx → Idx → Real)
-    (Tdot : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (Tdot : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (4 + k) x)
     (hinv : ∀ r : Real,
-      MetricInverseInBasis (I := I) (S.base.metric r) x basis (gInv r))
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric r) x basis (gInv r))
     (hT : ∀ I0 : Fin (4 + k) → Idx,
       HasDerivWithinAt
         (fun r : Real =>
-          tensor0SComponent (I := I) (nablaKRm04Field (I := I) S r k x)
+          tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S r k x)
             (fun i => basis i) I0)
         (tensor0SComponent (I := I) Tdot (fun i => basis i) I0)
         D.carrier (t : Real))
@@ -216,8 +214,8 @@ theorem nablaKNormHeatAt
       D.carrier (t : Real) := by
   classical
   have hmc : IsMetricCompatible (I := I)
-      (S.family.connection (t : Real)) (S.base.metric (t : Real)) :=
-    solution_isMetricCompatible (I := I) S (t : Real)
+      (S.connection (t : Real)) (S.metric (t : Real)) :=
+    DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S (t : Real)
   let X : Idx → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
     fun i =>
@@ -239,21 +237,21 @@ theorem nablaKNormHeatAt
       (duSec_realizes (I := I)
         (nablaKRm04NormSqIntrinsic (I := I) S k (t : Real)) hf)
   have hHess : HessianRealizesNablaDuAt (I := I)
-      (S.family.connection (t : Real))
+      (S.connection (t : Real))
       (nablaKNormDu (I := I) S (t : Real) k)
       (nablaKNormHess (I := I) S (t : Real) k) x := by
     with_unfolding_all
       exact hessianSec_realizesAt (I := I)
-        (S.family.connection (t : Real)) (connSmoothInf (I := I) S (t : Real))
+        (S.connection (t : Real)) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S (t : Real))
         (nablaKRm04NormSqIntrinsic (I := I) S k (t : Real)) hf x
   have hlapReal :=
     scalarLap_smooth (I := I)
-      (S.family.connection (t : Real)) (connSmoothInf (I := I) S (t : Real))
-      (S.base.metric (t : Real)) hmc
+      (S.connection (t : Real)) (DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection_contMDiffLocally (I := I) S (t : Real))
+      (S.metric (t : Real)) hmc
       (x := x) (nablaKRm04NormSqIntrinsic (I := I) S k (t : Real)) hf
   have hlapBasis :=
     ScalarLaplacianRealizesTraceAt.toInBasis (I := I)
-      (S.family.connection (t : Real)) (S.base.metric (t : Real))
+      (S.connection (t : Real)) (S.metric (t : Real))
       basis (gInv (t : Real)) (hinv (t : Real))
       (nablaKRm04NormSqIntrinsic (I := I) S k (t : Real))
       (nablaKNormHess (I := I) S (t : Real) k x) hlapReal
@@ -265,28 +263,28 @@ theorem nablaKNormHeatAt
   have hdt :=
     hasDerivWithinAt_normSq0S_of_metric_variation (I := I)
       (s := 4 + k) (x := x) (u := D.carrier) (t := (t : Real))
-      (g := fun r : Real => S.base.metric r)
+      (g := fun r : Real => S.metric r)
       (gInv := gInv)
       (gInvDt := fun i j => 2 * (∑ p : Idx, ∑ q : Idx,
         gInv (t : Real) i p * gInv (t : Real) j q * ric p q))
       (ric := ric)
-      (T := fun r : Real => nablaKRm04Field (I := I) S r k x)
+      (T := fun r : Real => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S r k x)
       (Tdt := fun I0 =>
         tensor0SComponent (I := I) Tdot (fun i => basis i) I0)
       (Tdot := Tdot)
       (basis := basis)
       hinv hgInvDt hT (fun I0 => rfl) (fun i j => rfl)
   have hsplit :=
-    tensorNormBochnerSplit_mc (I := I) (s := 4 + k)
-      (cov := S.family.connection (t : Real))
-      (g := S.base.metric (t : Real))
+    Bochner.Tensor.Norm.tensorNormBochnerSplit_mc (I := I) (s := 4 + k)
+      (cov := S.connection (t : Real))
+      (g := S.metric (t : Real))
       hmc (basis := basis) (gInv := gInv (t : Real)) (hinv (t : Real))
       (Xb := X) hfields
-      (T := nablaKRm04Field (I := I) S (t : Real) k)
-      (nablaT := nablaKRm04Field (I := I) S (t : Real) (k + 1))
-      (nabla2T := nablaKRm04Field (I := I) S (t : Real) (k + 2))
-      (nablaKRm04Field_realizes (I := I) S (t : Real) k)
-      (nablaKRm04Field_realizes (I := I) S (t : Real) (k + 1))
+      (T := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k)
+      (nablaT := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1))
+      (nabla2T := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2))
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S (t : Real) k)
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S (t : Real) (k + 1))
       (du := nablaKNormDu (I := I) S (t : Real) k)
       (normSecond := nablaKNormHess (I := I) S (t : Real) k)
       hdu hHess
@@ -294,32 +292,32 @@ theorem nablaKNormHeatAt
   rw [hlap, nablaKReactionAt, nablaKRm04NormSqIntrinsic]
   set A := metricVariationContract (gInv (t : Real)) ric
       (fun I0 : Fin (4 + k) → Idx =>
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S (t : Real) k x)
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x)
           (fun i => basis i) I0)
       (fun J0 : Fin (4 + k) → Idx =>
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S (t : Real) k x)
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x)
           (fun i => basis i) J0) with hA
-  set Rm := nablaKRm04Field (I := I) S (t : Real) k x with hRm
+  set Rm := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x with hRm
   have hsub :
-      inner0S (I := I) (S.base.metric (t : Real)) x (4 + k)
+      inner0S (I := I) (S.metric (t : Real)) x (4 + k)
           (Tdot - metricTrace0S2TensorInBasis (I := I) basis (gInv (t : Real))
-            (nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm =
-        inner0S (I := I) (S.base.metric (t : Real)) x (4 + k) Tdot Rm -
-          inner0S (I := I) (S.base.metric (t : Real)) x (4 + k)
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm =
+        inner0S (I := I) (S.metric (t : Real)) x (4 + k) Tdot Rm -
+          inner0S (I := I) (S.metric (t : Real)) x (4 + k)
             (metricTrace0S2TensorInBasis (I := I) basis (gInv (t : Real))
-              (nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm := by
-    simp only [inner0S, MetricFiberData.inner, map_sub, LinearMap.sub_apply]
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm := by
+    simp only [inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_sub, LinearMap.sub_apply]
   rw [hsub]
-  set B := inner0S (I := I) (S.base.metric (t : Real)) x (4 + k) Tdot Rm with hB
-  set C := inner0S (I := I) (S.base.metric (t : Real)) x (4 + k)
+  set B := inner0S (I := I) (S.metric (t : Real)) x (4 + k) Tdot Rm with hB
+  set C := inner0S (I := I) (S.metric (t : Real)) x (4 + k)
       (metricTrace0S2TensorInBasis (I := I) basis (gInv (t : Real))
-        (nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm with hC
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm with hC
   have hsplit' :
       metricTrace0S2InBasis (I := I) basis (gInv (t : Real))
           (nablaKNormHess (I := I) S (t : Real) k x) Fin.elim0 =
         2 * C +
-          2 * normSq0S (I := I) (S.base.metric (t : Real)) x (4 + (k + 1))
-            (nablaKRm04Field (I := I) S (t : Real) (k + 1) x) := hsplit
+          2 * normSq0S (I := I) (S.metric (t : Real)) x (4 + (k + 1))
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x) := hsplit
   rw [hsplit']
   ring
 
@@ -328,43 +326,43 @@ omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04NormHeatEquationOn_intrinsic
     [FiniteDimensional Real E]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ)
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
     (gInv : Real -> M -> Idx -> Idx -> Real)
     (ric : Real -> M -> Idx -> Idx -> Real)
     (Xb : (x : M) -> Idx -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _))
-    (du : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (du : Real -> DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)
     (normSecond : Real -> (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
     (nablaKRmNormLap : Real -> M -> Real)
-    (Tdot : Real -> (x : M) -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    (Tdot : Real -> (x : M) -> DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (4 + k) x)
     (hinv : ∀ (t : Real) (x : M),
-      MetricInverseInBasis (I := I) (S.base.metric t) x (basis x) (gInv t x))
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (S.metric t) x (basis x) (gInv t x))
     (hfields : ∀ x : M, SmoothBasisFieldsAt (I := I) (basis x) (Xb x))
     (hdu : ∀ t : Real,
       DuFieldRealizes (I := I)
-        (fun y : M => normSq0S (I := I) (S.base.metric t) y (4 + k)
-          (nablaKRm04Field (I := I) S t k y)) (du t))
+        (fun y : M => normSq0S (I := I) (S.metric t) y (4 + k)
+          (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k y)) (du t))
     (hHess : ∀ (t : Real) (x : M),
-      HessianRealizesNablaDuAt (I := I) (S.family.connection t) (du t)
+      HessianRealizesNablaDuAt (I := I) (S.connection t) (du t)
         (normSecond t) x)
     (hlapTrace : ∀ (t : Real) (x : M),
       nablaKRmNormLap t x =
         metricTrace0S2InBasis (I := I) (basis x) (gInv t x)
           (normSecond t x) Fin.elim0)
-    (hT : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hT : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M) (I0 : Fin (4 + k) -> Idx),
       HasDerivWithinAt
         (fun r : Real =>
-          tensor0SComponent (I := I) (nablaKRm04Field (I := I) S r k x)
+          tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S r k x)
             (fun i => basis x i) I0)
         (tensor0SComponent (I := I) (Tdot (t : Real) x) (fun i => basis x i) I0)
         D.carrier (t : Real))
-    (hgInvDt : ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (hgInvDt : ∀ (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
       (x : M) (i j : Idx),
       HasDerivWithinAt (fun r : Real => gInv r x i j)
         (2 * (∑ p : Idx, ∑ q : Idx,
@@ -378,17 +376,17 @@ theorem nablaKRm04NormHeatEquationOn_intrinsic
   classical
   intro t x
   have hmc : IsMetricCompatible (I := I)
-      (S.family.connection (t : Real)) (S.base.metric (t : Real)) :=
-    solution_isMetricCompatible (I := I) S (t : Real)
+      (S.connection (t : Real)) (S.metric (t : Real)) :=
+    DifferentialGeometry.Geometry.Metric.Family.solution_isMetricCompatible (I := I) S (t : Real)
   have hdt :=
     hasDerivWithinAt_normSq0S_of_metric_variation (I := I)
       (s := 4 + k) (x := x) (u := D.carrier) (t := (t : Real))
-      (g := fun r : Real => S.base.metric r)
+      (g := fun r : Real => S.metric r)
       (gInv := fun r : Real => gInv r x)
       (gInvDt := fun i j => 2 * (∑ p : Idx, ∑ q : Idx,
         gInv (t : Real) x i p * gInv (t : Real) x j q * ric (t : Real) x p q))
       (ric := ric (t : Real) x)
-      (T := fun r : Real => nablaKRm04Field (I := I) S r k x)
+      (T := fun r : Real => DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S r k x)
       (Tdt := fun I0 =>
         tensor0SComponent (I := I) (Tdot (t : Real) x) (fun i => basis x i) I0)
       (Tdot := Tdot (t : Real) x)
@@ -399,50 +397,50 @@ theorem nablaKRm04NormHeatEquationOn_intrinsic
       (fun I0 => rfl)
       (fun i j => rfl)
   have hsplit :=
-    tensorNormBochnerSplit_mc (I := I) (s := 4 + k)
-      (cov := S.family.connection (t : Real))
-      (g := S.base.metric (t : Real))
+    Bochner.Tensor.Norm.tensorNormBochnerSplit_mc (I := I) (s := 4 + k)
+      (cov := S.connection (t : Real))
+      (g := S.metric (t : Real))
       hmc (basis := basis x) (gInv := gInv (t : Real) x) (hinv t x)
       (Xb := Xb x) (hfields x)
-      (T := nablaKRm04Field (I := I) S (t : Real) k)
-      (nablaT := nablaKRm04Field (I := I) S (t : Real) (k + 1))
-      (nabla2T := nablaKRm04Field (I := I) S (t : Real) (k + 2))
-      (nablaKRm04Field_realizes (I := I) S (t : Real) k)
-      (nablaKRm04Field_realizes (I := I) S (t : Real) (k + 1))
+      (T := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k)
+      (nablaT := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1))
+      (nabla2T := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2))
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S (t : Real) k)
+      (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field_realizes (I := I) S (t : Real) (k + 1))
       (du := du (t : Real)) (normSecond := normSecond (t : Real))
       (hdu (t : Real)) (hHess (t : Real) x)
   refine hdt.congr_deriv ?_
   rw [hlapTrace (t : Real) x, nablaKRm04ReactionIntrinsic, nablaKRm04NormSqIntrinsic]
   set A := metricVariationContract (gInv (t : Real) x) (ric (t : Real) x)
       (fun I0 : Fin (4 + k) -> Idx =>
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S (t : Real) k x)
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x)
           (fun i => basis x i) I0)
       (fun J0 : Fin (4 + k) -> Idx =>
-        tensor0SComponent (I := I) (nablaKRm04Field (I := I) S (t : Real) k x)
+        tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x)
           (fun i => basis x i) J0) with hA
-  set Rm := nablaKRm04Field (I := I) S (t : Real) k x with hRm
+  set Rm := DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) k x with hRm
   have hsub :
-      inner0S (I := I) (S.base.metric (t : Real)) x (4 + k)
+      inner0S (I := I) (S.metric (t : Real)) x (4 + k)
           (Tdot (t : Real) x -
             metricTrace0S2TensorInBasis (I := I) (basis x) (gInv (t : Real) x)
-              (nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm =
-        inner0S (I := I) (S.base.metric (t : Real)) x (4 + k) (Tdot (t : Real) x) Rm -
-          inner0S (I := I) (S.base.metric (t : Real)) x (4 + k)
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm =
+        inner0S (I := I) (S.metric (t : Real)) x (4 + k) (Tdot (t : Real) x) Rm -
+          inner0S (I := I) (S.metric (t : Real)) x (4 + k)
             (metricTrace0S2TensorInBasis (I := I) (basis x) (gInv (t : Real) x)
-              (nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm := by
-    simp only [inner0S, MetricFiberData.inner, map_sub, LinearMap.sub_apply]
+              (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm := by
+    simp only [inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_sub, LinearMap.sub_apply]
   rw [hsub]
-  set B := inner0S (I := I) (S.base.metric (t : Real)) x (4 + k) (Tdot (t : Real) x) Rm
+  set B := inner0S (I := I) (S.metric (t : Real)) x (4 + k) (Tdot (t : Real) x) Rm
     with hB
-  set C := inner0S (I := I) (S.base.metric (t : Real)) x (4 + k)
+  set C := inner0S (I := I) (S.metric (t : Real)) x (4 + k)
       (metricTrace0S2TensorInBasis (I := I) (basis x) (gInv (t : Real) x)
-        (nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm with hC
+        (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) x)) Rm with hC
   have hsplit' :
       metricTrace0S2InBasis (I := I) (basis x) (gInv (t : Real) x)
           (normSecond (t : Real) x) Fin.elim0 =
         2 * C +
-          2 * normSq0S (I := I) (S.base.metric (t : Real)) x (4 + (k + 1))
-            (nablaKRm04Field (I := I) S (t : Real) (k + 1) x) := hsplit
+          2 * normSq0S (I := I) (S.metric (t : Real)) x (4 + (k + 1))
+            (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 1) x) := hsplit
   rw [hsplit']
   ring
 
@@ -559,14 +557,31 @@ section Nonneg
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm04NormSqIntrinsic_nonneg
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (k : ℕ) (t : Real) (x : M) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : ℕ) (t : Real) (x : M) :
     0 ≤ nablaKRm04NormSqIntrinsic (I := I) S k t x := by
   unfold nablaKRm04NormSqIntrinsic
   rw [normSq0S_eq_inner]
-  exact (tensor0SMetricData (I := I) (S.base.metric t) x (4 + k)).inner_nonneg
-    (nablaKRm04Field (I := I) S t k x)
+  exact (tensor0SMetricData (I := I) (S.metric t) x (4 + k)).inner_nonneg
+    (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S t k x)
 
 end Nonneg
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
+
+namespace DifferentialGeometry.RicciFlow
+
+theorem nablaKNormLap_eq_laplacianAt
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+    {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners Real E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [FiniteDimensional Real E] [CompleteSpace E]
+    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M]
+    [T2Space M]
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (k : Nat)
+    (t : Real) (x : M) :
+    nablaKNormLap (I := I) S k t x =
+      Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
+        (nablaKRm04NormSqIntrinsic (I := I) S k t) x := rfl
+
+end DifferentialGeometry.RicciFlow

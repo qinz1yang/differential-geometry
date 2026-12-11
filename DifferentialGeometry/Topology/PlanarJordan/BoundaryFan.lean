@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.BoundaryArc
-import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.BoundaryArc
+public import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
+
+public section
 
 open Set
 
@@ -84,7 +88,7 @@ theorem exists_homeomorph_image_boundary_fan {ι : Type*} (s : Finset ι)
         · exact hx.2 (Or.inl he₀v)
         · exact hx.2 (Or.inr (he₀p j hj))
       have hmem : e₀ y ∈ e₀ '' inside C := ⟨y, hAI j hj ⟨hy, hyends⟩, rfl⟩
-      rwa [image_inside, he₀C] at hmem
+      rwa [image_inside_homeomorph, he₀C] at hmem
     have hnewA : ∀ j ∈ s.erase i, (e₀ '' A j) \ {v, p j} ⊆ inside (R ∪ B i) := by
       intro j hj
       have hjs := (Finset.mem_erase.mp hj).2

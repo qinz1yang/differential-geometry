@@ -1,20 +1,14 @@
-import DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.SliceBound
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.HomFieldJetDecomposition
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.DiscreteLogConvexity
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.HolderIntegrability
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.CovariantDerivativeFrameSum
+module
 
-open DifferentialGeometry.TensorMetric
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.CovariantDerivativeFrameSum
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.SecondCovariantDerivativeEvaluation
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -23,11 +17,10 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.Analysis.Sobolev.Tensor
+namespace DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,7 +30,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -45,13 +37,12 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 section GeneralValenceRS
 
-open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
-    DifferentialGeometry.TensorRSNabla DifferentialGeometry.TensorMultilinear
+open _root_.Bundle
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le_rs
     (g : SmoothRiemannianMetric I M) (r m : ℕ)
-    (w : Integral.L2.SmoothCcTensor g r m) (x : M) :
+    (w : Integration.L2.SmoothSections.SmoothCcTensor g r m) (x : M) :
     ∑ i : Fin (Module.finrank ℝ E),
         riemannianFiberNormSq (I := I) (M := M) g r m x
           (DifferentialGeometry.Geometry.Curvature.tensorSecondCovDeriv (I := I) g r m
@@ -70,20 +61,20 @@ private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le_rs
     rw [he_def]
     exact DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_orthonormal_at_center
       (I := I) g x a b
-  set T2 : Tensor0SBundle.TensorRSSpace r (m + 1 + 1) I x :=
+  set T2 : DifferentialGeometry.Geometry.TensorField.TensorRSSpace r (m + 1 + 1) I x :=
     (covGrad (I := I) (M := M) g r (m + 1)
       (covGrad (I := I) (M := M) g r m w)).toSection x with hT2_def
   have hcomp : ∀ (i : Fin n) (K : Fin r → Fin n) (J : Fin m → Fin n),
-      DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r m
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r m
           (DifferentialGeometry.Geometry.Curvature.tensorSecondCovDeriv (I := I) g r m
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g x i)
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g x i)
             (fun y : M => w.toSection y) x) n e K J =
-        DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+        DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
           (m + 1 + 1) T2 n e K
           (Fin.cons i (Fin.cons i J)) := by
     intro i K J
-    set ωK : Tensor0SBundle.Tensor0SSpace r I x :=
+    set ωK : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x :=
       (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
         (fun k => g.inner x (e (K k))) with hωK
     have htuple : (fun k : Fin (m + 1 + 1) =>
@@ -100,12 +91,12 @@ private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le_rs
       (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x i)
       (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_smooth (I := I) g x i) x ωK
       (fun k : Fin m => e (J k))
-    change ((show Tensor0SBundle.Tensor0SSpace r I x →L[ℝ] Tensor0SBundle.Tensor0SSpace m I x from
+    change ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace m I x from
           DifferentialGeometry.Geometry.Curvature.tensorSecondCovDeriv (I := I) g r m
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g x i)
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g x i)
             (fun y : M => w.toSection y) x) ωK) (fun k : Fin m => e (J k)) =
-      ((show Tensor0SBundle.Tensor0SSpace r I x →L[ℝ] Tensor0SBundle.Tensor0SSpace (m + 1 + 1) I x
+      ((show DifferentialGeometry.Geometry.TensorField.Tensor0SSpace r I x →L[ℝ] DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (m + 1 + 1) I x
           from T2) ωK)
         (fun k : Fin (m + 1 + 1) =>
           e ((Fin.cons i (Fin.cons i J) : Fin (m + 1 + 1) → Fin n) k))
@@ -118,7 +109,7 @@ private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le_rs
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g x i)
             (fun y : M => w.toSection y) x) =
         ∑ K : Fin r → Fin n, ∑ J : Fin m → Fin n,
-          (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
             (m + 1 + 1) T2 n e K
             (Fin.cons i (Fin.cons i J))) ^ 2 := by
     intro i
@@ -133,21 +124,21 @@ private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le_rs
   rw [Finset.sum_congr rfl (fun i _ => hdiag_term i)]
   have hfull : ∀ K : Fin r → Fin n,
       (∑ J : Fin (m + 1 + 1) → Fin n,
-          (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
             (m + 1 + 1) T2 n e K
             J) ^ 2) =
         ∑ a : Fin n, ∑ b : Fin n, ∑ J : Fin m → Fin n,
-          (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+          (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
             (m + 1 + 1) T2 n e K
             (Fin.cons a (Fin.cons b J))) ^ 2 := by
     intro K
     rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (m + 1 + 1) => Fin n))
           (fun pr : Fin n × (Fin (m + 1) → Fin n) =>
-            (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
               (m + 1 + 1) T2 n e K
               (Fin.cons pr.1 pr.2)) ^ 2)
           (fun J'' : Fin (m + 1 + 1) → Fin n =>
-            (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
               (m + 1 + 1) T2 n e K
               J'') ^ 2)
           (fun pr => by simp [Fin.consEquiv])]
@@ -155,11 +146,11 @@ private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le_rs
     refine Finset.sum_congr rfl (fun a _ => ?_)
     rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (m + 1) => Fin n))
           (fun pr : Fin n × (Fin m → Fin n) =>
-            (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
               (m + 1 + 1) T2 n e K
               (Fin.cons a (Fin.cons pr.1 pr.2))) ^ 2)
           (fun J' : Fin (m + 1) → Fin n =>
-            (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+            (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
               (m + 1 + 1) T2 n e K
               (Fin.cons a J')) ^ 2)
           (fun pr => by simp [Fin.consEquiv])]
@@ -170,17 +161,17 @@ private theorem secondCovDeriv_frame_diag_fiberNormSq_sum_le_rs
   refine Finset.sum_le_sum (fun i _ => ?_)
   exact Finset.single_le_sum (f := fun b : Fin n =>
       ∑ J : Fin m → Fin n,
-        (DifferentialGeometry.TensorMetric.fiberNormSqComponent (I := I) (M := M) g x r
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.fiberNormSqComponent (I := I) (M := M) g x r
           (m + 1 + 1) T2 n e K
           (Fin.cons i (Fin.cons b J))) ^ 2)
     (fun b _ => Finset.sum_nonneg (fun J _ => sq_nonneg _)) (Finset.mem_univ i)
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem rawConnLap_innerWith_sqrt_finrank_bound_rs
     (g : SmoothRiemannianMetric I M) (r m : ℕ)
-    (w : Integral.L2.SmoothCcTensor g r m) (x : M) :
-    |DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-        ((rawTensorConnLapSmooth (I := I) g r m w).toFun x) (w.toFun x)| ≤
+    (w : Integration.L2.SmoothSections.SmoothCcTensor g r m) (x : M) :
+    |DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+        ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r m w).toFun x) (w.toFun x)| ≤
       Real.sqrt (Module.finrank ℝ E : ℝ) *
         Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r m x (w.toSection x)) *
         Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (m + 1 + 1) x
@@ -194,69 +185,69 @@ theorem rawConnLap_innerWith_sqrt_finrank_bound_rs
         (covGrad (I := I) (M := M) g r m w)).toSection x) with hcw_def
   have haw_nn : 0 ≤ aw := riemannianFiberNormSq_nonneg (I := I) (M := M) g r m x _
   have hcw_nn : 0 ≤ cw := riemannianFiberNormSq_nonneg (I := I) (M := M) g r (m + 1 + 1) x _
-  set D : Fin n → Tensor0SBundle.TensorRSSpace r m I x :=
+  set D : Fin n → DifferentialGeometry.Geometry.TensorField.TensorRSSpace r m I x :=
     fun i => DifferentialGeometry.Geometry.Curvature.tensorSecondCovDeriv (I := I) g r m
       (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g x i)
       (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g x i)
       (fun y : M => w.toSection y) x with hD_def
-  have htrace : (rawTensorConnLapSmooth (I := I) g r m w).toFun x =
-      Tensor0SBundle.TensorRSSpace.toModel (∑ i : Fin n, D i) := by
-    have h1 : (rawTensorConnLapSmooth (I := I) g r m w).toFun x =
-        Tensor0SBundle.TensorRSSpace.toModel
-          ((rawTensorConnLapSmooth (I := I) g r m w).toSection x) := rfl
-    rw [h1, DifferentialGeometry.Analysis.Elliptic.rawTensorConnLapSmooth_toSection_apply
+  have htrace : (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r m w).toFun x =
+      DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (∑ i : Fin n, D i) := by
+    have h1 : (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r m w).toFun x =
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
+          ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r m w).toSection x) := rfl
+    rw [h1, DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply
       (I := I) (M := M) g r m w x,
       DifferentialGeometry.Geometry.Curvature.rawTensorConnLap_eq_frame_trace_secondCovDeriv
         (I := I) g r m
         (fun y : M => w.toSection y) x]
   have hsum_aux : ∀ (s' : Finset (Fin n)),
-      DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-          (Tensor0SBundle.TensorRSSpace.toModel (∑ i ∈ s', D i)) (w.toFun x) =
-        ∑ i ∈ s', DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-          (Tensor0SBundle.TensorRSSpace.toModel (D i)) (w.toFun x) := by
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (∑ i ∈ s', D i)) (w.toFun x) =
+        ∑ i ∈ s', DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i)) (w.toFun x) := by
     intro s'
     induction s' using Finset.induction with
     | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty, Tensor0SBundle.TensorRSSpace.toModel_zero]
-        exact DifferentialGeometry.TensorMetric.tensorInnerPointwise_zero_left (I := I) (M := M) g r m x (w.toFun x)
+        rw [Finset.sum_empty, Finset.sum_empty, DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel_zero]
+        exact DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_zero_left (I := I) (M := M) g r m x (w.toFun x)
     | insert i₀ s'' hi₀ ih =>
-        rw [Finset.sum_insert hi₀, Finset.sum_insert hi₀, Tensor0SBundle.TensorRSSpace.toModel_add,
-          DifferentialGeometry.TensorMetric.tensorInnerPointwise_add_left, ih]
-  have hsum : DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-        ((rawTensorConnLapSmooth (I := I) g r m w).toFun x) (w.toFun x) =
-      ∑ i : Fin n, DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-        (Tensor0SBundle.TensorRSSpace.toModel (D i)) (w.toFun x) := by
+        rw [Finset.sum_insert hi₀, Finset.sum_insert hi₀, DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel_add,
+          DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_add_left, ih]
+  have hsum : DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+        ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g r m w).toFun x) (w.toFun x) =
+      ∑ i : Fin n, DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i)) (w.toFun x) := by
     rw [htrace]
     exact hsum_aux Finset.univ
   set rr : Fin n → ℝ := fun i => riemannianFiberNormSq (I := I) (M := M) g r m x (D i) with hrr_def
   have hrr_nn : ∀ i, 0 ≤ rr i := fun i =>
     riemannianFiberNormSq_nonneg (I := I) (M := M) g r m x (D i)
-  have hCSi : ∀ i, |DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-        (Tensor0SBundle.TensorRSSpace.toModel (D i)) (w.toFun x)| ≤
+  have hCSi : ∀ i, |DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i)) (w.toFun x)| ≤
       Real.sqrt (rr i) * Real.sqrt aw := by
     intro i
-    have hsq := DifferentialGeometry.TensorMetric.tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r m x
-      (Tensor0SBundle.TensorRSSpace.toModel (D i)) (w.toFun x)
-    have hDi_self : DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-        (Tensor0SBundle.TensorRSSpace.toModel (D i))
-        (Tensor0SBundle.TensorRSSpace.toModel (D i)) = rr i := by
+    have hsq := DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r m x
+      (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i)) (w.toFun x)
+    have hDi_self : DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i))
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i)) = rr i := by
       rw [show rr i = riemannianFiberNormSq (I := I) (M := M) g r m x (D i) from rfl,
         riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r m x (D i)]
-    have hw_self : DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
+    have hw_self : DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
         (w.toFun x) (w.toFun x) = aw := by
       rw [show aw = riemannianFiberNormSq (I := I) (M := M) g r m x (w.toSection x) from rfl,
         riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r m x (w.toSection x)]
       rfl
     rw [hDi_self, hw_self] at hsq
-    have habs : |DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-        (Tensor0SBundle.TensorRSSpace.toModel (D i)) (w.toFun x)| ≤ Real.sqrt (rr i * aw) := by
+    have habs : |DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i)) (w.toFun x)| ≤ Real.sqrt (rr i * aw) := by
       rw [← Real.sqrt_sq_eq_abs]
       exact Real.sqrt_le_sqrt hsq
     rw [Real.sqrt_mul (hrr_nn i)] at habs
     exact habs
   rw [hsum]
-  have hstep1 : |∑ i : Fin n, DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-        (Tensor0SBundle.TensorRSSpace.toModel (D i)) (w.toFun x)| ≤
+  have hstep1 : |∑ i : Fin n, DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i)) (w.toFun x)| ≤
       ∑ i : Fin n, Real.sqrt (rr i) * Real.sqrt aw := by
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
     exact Finset.sum_le_sum (fun i _ => hCSi i)
@@ -293,8 +284,8 @@ theorem rawConnLap_innerWith_sqrt_finrank_bound_rs
       _ ≤ Real.sqrt ((n : ℝ) * cw) := h2
       _ = Real.sqrt (n : ℝ) * Real.sqrt cw := h3
       _ = Real.sqrt (Module.finrank ℝ E : ℝ) * Real.sqrt cw := by rw [hn_def]
-  calc |∑ i : Fin n, DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r m x
-          (Tensor0SBundle.TensorRSSpace.toModel (D i)) (w.toFun x)|
+  calc |∑ i : Fin n, DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r m x
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (D i)) (w.toFun x)|
       ≤ ∑ i : Fin n, Real.sqrt (rr i) * Real.sqrt aw := hstep1
     _ = (∑ i : Fin n, Real.sqrt (rr i)) * Real.sqrt aw := by rw [← Finset.sum_mul]
     _ ≤ (Real.sqrt (Module.finrank ℝ E : ℝ) * Real.sqrt cw) * Real.sqrt aw := by
@@ -302,84 +293,85 @@ theorem rawConnLap_innerWith_sqrt_finrank_bound_rs
     _ = Real.sqrt (Module.finrank ℝ E : ℝ) * Real.sqrt aw * Real.sqrt cw := by ring
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem mfderiv_riemannianFiberNormSq_eq_two_mul_covDeriv_inner_rs
     (g : SmoothRiemannianMetric I M) (r p : ℕ)
-    (Q : Integral.L2.SmoothCcTensor g r p) (x : M) (v : TangentSpace I x) :
+    (Q : Integration.L2.SmoothSections.SmoothCcTensor g r p) (x : M) (v : TangentSpace I x) :
     mvfderiv (I := I)
         (fun y : M => riemannianFiberNormSq (I := I) (M := M) g r p y (Q.toSection y)) x v =
-      2 * DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p x
-        (Tensor0SBundle.TensorRSSpace.toModel
+      2 * DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p x
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
           (tensorCovDerivAt (I := I) (M := M) g r p Q x v))
         (Q.toFun x) := by
   classical
   have hfun : (fun y : M => riemannianFiberNormSq (I := I) (M := M) g r p y (Q.toSection y)) =
-      fun y : M => DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p y
-        (Tensor0SBundle.TensorRSSpace.toModel (Q.toSection y))
-        (Tensor0SBundle.TensorRSSpace.toModel (Q.toSection y)) := by
+      fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p y
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (Q.toSection y))
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (Q.toSection y)) := by
     funext y
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r p y (Q.toSection y)]
   rw [hfun]
   rw [show mvfderiv (I := I)
-        (fun y : M => DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p y
-          (Tensor0SBundle.TensorRSSpace.toModel (Q.toSection y))
-          (Tensor0SBundle.TensorRSSpace.toModel (Q.toSection y))) x v =
+        (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p y
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (Q.toSection y))
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (Q.toSection y))) x v =
       mfderiv I 𝓘(ℝ, ℝ)
-        (fun y : M => DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p y
-          (Tensor0SBundle.TensorRSSpace.toModel (Q.toSection y))
-          (Tensor0SBundle.TensorRSSpace.toModel (Q.toSection y))) x v from rfl]
+        (fun y : M => DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p y
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (Q.toSection y))
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (Q.toSection y))) x v from rfl]
   rw [DifferentialGeometry.Geometry.Connection.tensorInnerPointwise_hasMFDerivAt_metricCompatible
     (I := I) (M := M) g r p Q.toSection Q.toSection x v]
-  have hbridge : DifferentialGeometry.TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (r + p) g x
-        (Tensor0SBundle.Tensor0SSpace.toModel
+  have hbridge : DifferentialGeometry.Geometry.Metric.PointwiseInner.covariantTensorInnerPointwise (I := I) (M := M) (r + p) g x
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
           (DifferentialGeometry.Geometry.Connection.loweredCovDerivAt (I := I)
             (M := M) g r p Q.toSection x v))
-        (Tensor0SBundle.Tensor0SSpace.toModel
+        (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
           (DifferentialGeometry.Geometry.Connection.liftedTensorSection (I := I)
             (M := M) g r p Q.toSection x)) =
-      DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p x
-        (Tensor0SBundle.TensorRSSpace.toModel
+      DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p x
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
           (tensorCovDerivAt (I := I) (M := M) g r p Q x v))
         (Q.toFun x) := by
-    rw [show DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p x
-          (Tensor0SBundle.TensorRSSpace.toModel
+    rw [show DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p x
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
             (tensorCovDerivAt (I := I) (M := M) g r p Q x v))
           (Q.toFun x) =
-        DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p x
-          (Tensor0SBundle.TensorRSSpace.toModel
+        DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p x
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
             (tensorCovDerivAt (I := I) (M := M) g r p Q x v))
-          (Tensor0SBundle.TensorRSSpace.toModel (Q.toSection x)) from rfl]
-    unfold DifferentialGeometry.TensorMetric.tensorInnerPointwise
-    rw [show DifferentialGeometry.TensorMetric.lowerAllUpperIndices (I := I) (M := M) g r p x
-          (Tensor0SBundle.TensorRSSpace.toModel
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (Q.toSection x)) from rfl]
+    unfold DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise
+    rw [show DifferentialGeometry.Geometry.Metric.PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g r p x
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
             (tensorCovDerivAt (I := I) (M := M) g r p Q x v)) =
-        Tensor0SBundle.Tensor0SSpace.toModel
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
           (DifferentialGeometry.Geometry.Connection.loweredCovDerivAt (I := I)
             (M := M) g r p Q.toSection x v) from by
       rw [tensorCovDerivAt_def (I := I) (M := M) g r p Q x v]
       exact (DifferentialGeometry.Geometry.Connection.loweredCovDerivAt_eq_lower_tensorCovDerivAt_rs
         (I := I) (M := M) g r p Q.toSection x v).symm]
-    rw [show DifferentialGeometry.TensorMetric.lowerAllUpperIndices (I := I) (M := M) g r p x
-          (Tensor0SBundle.TensorRSSpace.toModel (Q.toSection x)) =
-        Tensor0SBundle.Tensor0SSpace.toModel
+    rw [show DifferentialGeometry.Geometry.Metric.PointwiseInner.lowerAllUpperIndices (I := I) (M := M) g r p x
+          (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (Q.toSection x)) =
+        DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
           (DifferentialGeometry.Geometry.Connection.liftedTensorSection (I := I)
             (M := M) g r p Q.toSection x) from
       (DifferentialGeometry.Geometry.Connection.toModel_liftedTensorSection
         (I := I) (M := M) g r p Q.toSection x).symm]
   rw [hbridge]
-  rw [DifferentialGeometry.TensorMetric.tensorInnerPointwise_0s_symm (I := I) (M := M) g x (r + p)
-      (Tensor0SBundle.Tensor0SSpace.toModel
+  rw [DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_0s_symm (I := I) (M := M) g x (r + p)
+      (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
         (DifferentialGeometry.Geometry.Connection.liftedTensorSection (I := I)
           (M := M) g r p Q.toSection x))
-      (Tensor0SBundle.Tensor0SSpace.toModel
+      (DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel
         (DifferentialGeometry.Geometry.Connection.loweredCovDerivAt (I := I)
           (M := M) g r p Q.toSection x v))]
   rw [hbridge]
   ring
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le_rs
     (g : SmoothRiemannianMetric I M) (r p : ℕ)
-    (Q : Integral.L2.SmoothCcTensor g r p) (x : M) :
+    (Q : Integration.L2.SmoothSections.SmoothCcTensor g r p) (x : M) :
     ∑ a : Fin (Module.finrank ℝ E),
         (mvfderiv (I := I)
           (fun y : M => riemannianFiberNormSq (I := I) (M := M) g r p y (Q.toSection y)) x
@@ -398,7 +390,7 @@ theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le_rs
       (I := I) g x a b
   set rQ : ℝ := riemannianFiberNormSq (I := I) (M := M) g r p x (Q.toSection x) with hrQ_def
   have hrQ_nn : 0 ≤ rQ := riemannianFiberNormSq_nonneg (I := I) (M := M) g r p x (Q.toSection x)
-  set V : Fin n → Tensor0SBundle.TensorRSSpace r p I x :=
+  set V : Fin n → DifferentialGeometry.Geometry.TensorField.TensorRSSpace r p I x :=
     fun a => tensorCovDerivAt (I := I) (M := M) g r p Q x (e a) with hV_def
   set ss : Fin n → ℝ := fun a => riemannianFiberNormSq (I := I) (M := M) g r p x (V a) with hss_def
   have hss_nn : ∀ a, 0 ≤ ss a := fun a =>
@@ -411,21 +403,21 @@ theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le_rs
     intro a
     rw [mfderiv_riemannianFiberNormSq_eq_two_mul_covDeriv_inner_rs (I := I) (M := M) g r p Q x
       (e a)]
-    have hsq := DifferentialGeometry.TensorMetric.tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r p x
-      (Tensor0SBundle.TensorRSSpace.toModel (V a)) (Q.toFun x)
-    have hVself : DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p x
-        (Tensor0SBundle.TensorRSSpace.toModel (V a))
-        (Tensor0SBundle.TensorRSSpace.toModel (V a)) = ss a := by
+    have hsq := DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_sq_le_mul (I := I) (M := M) g r p x
+      (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (V a)) (Q.toFun x)
+    have hVself : DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p x
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (V a))
+        (DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (V a)) = ss a := by
       rw [show ss a = riemannianFiberNormSq (I := I) (M := M) g r p x (V a) from rfl,
         riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r p x (V a)]
-    have hQself : DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g r p x
+    have hQself : DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise (I := I) (M := M) g r p x
         (Q.toFun x) (Q.toFun x) = rQ := by
       rw [show rQ = riemannianFiberNormSq (I := I) (M := M) g r p x (Q.toSection x) from rfl,
         riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r p x (Q.toSection x)]
       rfl
     rw [hVself, hQself] at hsq
-    have hVa_eq : Tensor0SBundle.TensorRSSpace.toModel (V a) =
-        Tensor0SBundle.TensorRSSpace.toModel
+    have hVa_eq : DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel (V a) =
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel
           (tensorCovDerivAt (I := I) (M := M) g r p Q x (e a)) := by
       rw [hV_def]
     rw [hVa_eq] at hsq ⊢
@@ -434,8 +426,17 @@ theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le_rs
       riemannianFiberNormSq (I := I) (M := M) g r (p + 1) x
         ((covGrad (I := I) (M := M) g r p Q).toSection x) := by
     rw [covGrad_toSection_apply (I := I) (M := M) g r p Q x]
+    let : (leviCivitaConnection (I := I) g).ContMDiffCovariantDerivative ∞ := by
+      exact
+        (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
+    change (∑ a : Fin n, ss a) =
+      riemannianFiberNormSq (I := I) (M := M) g r (p + 1) x
+        (DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.covGradBundleEquiv r p x
+          ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M r p
+            (leviCivitaConnection (I := I) g)).toFun
+            (fun y : M => Q.toSection y) x))
     rw [riemannianFiberNormSq_covGradBundleEquiv_eq_sum_frame_rs (I := I) (M := M) g r p x
-      (TensorRSNabla.tensorRSCovariantDerivative I M r p (LeviCivita (I := I) g)
+      (TensorNabla.TensorRS.tensorRSCovariantDerivative I M r p (leviCivitaConnection (I := I) g)
         Q.toSection x) e hn_def horth]
     refine Finset.sum_congr rfl (fun a _ => ?_)
     rw [hss_def, hV_def]
@@ -451,12 +452,12 @@ theorem kato_mfderiv_riemannianFiberNormSq_frame_sum_le_rs
           ((covGrad (I := I) (M := M) g r p Q).toSection x) := by rw [hframe]; ring
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem prependCovGradSlot_fiberNormSq_frame_sum_rs
     (g : SmoothRiemannianMetric I M) (r t : ℕ) (ζ : C^∞⟮I, M; ℝ⟯)
-    (S : Integral.L2.SmoothCcTensor g r t) (x : M) :
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r t) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g r (t + 1) x
-        ((prependCovGradSlot (I := I) (M := M) g r t ζ S).toSection x) =
+        ((Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot (I := I) (M := M) g r t ζ S).toSection x) =
       (∑ a : Fin (Module.finrank ℝ E),
           (mvfderiv (I := I) (ζ : M → ℝ) x
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame (I := I) g x a x)) ^ 2) *
@@ -470,25 +471,25 @@ theorem prependCovGradSlot_fiberNormSq_frame_sum_rs
     rw [he_def]
     exact DifferentialGeometry.Geometry.Connection.smoothOrthoFrame_orthonormal_at_center
       (I := I) g x a b
-  rw [prependCovGradSlot_toSection_apply (I := I) (M := M) g r t ζ S x]
+  rw [Spectral.Tensor.CovGrad.Bridge.prependCovGradSlot_toSection_apply (I := I) (M := M) g r t ζ S x]
   rw [riemannianFiberNormSq_covGradBundleEquiv_eq_sum_frame_rs (I := I) (M := M) g r t x
     ((mvfderiv (I := I) (ζ : M → ℝ) x).smulRight (S.toSection x)) e hn_def horth]
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [ContinuousLinearMap.smulRight_apply]
   rw [show ((mvfderiv (I := I) (ζ : M → ℝ) x (e a)) • S.toSection x :
-        Tensor0SBundle.TensorRSSpace r t I x) =
+        DifferentialGeometry.Geometry.TensorField.TensorRSSpace r t I x) =
       (mvfderiv (I := I) (ζ : M → ℝ) x (e a)) • S.toSection x from rfl]
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r t x
     ((mvfderiv (I := I) (ζ : M → ℝ) x (e a)) • S.toSection x),
     riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r t x (S.toSection x)]
-  rw [Tensor0SBundle.TensorRSSpace.toModel_smul,
-    DifferentialGeometry.TensorMetric.tensorInnerPointwise_smul_left, DifferentialGeometry.TensorMetric.tensorInnerPointwise_smul_right]
+  rw [DifferentialGeometry.Geometry.TensorField.TensorRSSpace.toModel_smul,
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_smul_left, DifferentialGeometry.Geometry.Metric.PointwiseInner.tensorInnerPointwise_smul_right]
   rw [he_def]
   ring
 
 end GeneralValenceRS
 
-end DifferentialGeometry.Analysis.Sobolev.Tensor
+end DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 
 end

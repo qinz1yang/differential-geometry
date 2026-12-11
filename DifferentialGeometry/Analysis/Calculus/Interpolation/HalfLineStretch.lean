@@ -1,10 +1,55 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.InverseFunction
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,11 +60,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
 
-private def stretchTransition (s t : ℝ) : ℝ :=
+def stretchTransition (s t : ℝ) : ℝ :=
   Real.smoothTransition ((t - s / 3) / (s / 3))
 
-/-- A relative height stretch, smooth on `(-∞,s)`, which fixes heights at
-most `s/3` and tends to infinity at the finite upper endpoint. -/
 def halfLineStretch (s t : ℝ) : ℝ :=
   t + stretchTransition s t * (t ^ 2 / (s - t))
 
@@ -29,16 +72,6 @@ private theorem contDiff_stretchTransition (s : ℝ) :
   exact Real.smoothTransition.contDiff.comp
     ((contDiff_id.sub contDiff_const).div_const _)
 
-private theorem stretchTransition_zero {s t : ℝ} (hs : 0 < s)
-    (ht : t ≤ s / 3) : stretchTransition s t = 0 :=
-  Real.smoothTransition.zero_of_nonpos
-    (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) (by positivity))
-
-private theorem stretchTransition_one {s t : ℝ} (hs : 0 < s)
-    (ht : 2 * s / 3 ≤ t) : stretchTransition s t = 1 :=
-  Real.smoothTransition.one_of_one_le
-    ((le_div_iff₀ (by positivity : 0 < s / 3)).mpr (by linarith))
-
 private theorem stretchTransition_monotone {s : ℝ} (hs : 0 < s) :
     Monotone (stretchTransition s) :=
   Real.smoothTransition.monotone.comp fun _ _ hxy =>
@@ -46,12 +79,18 @@ private theorem stretchTransition_monotone {s : ℝ} (hs : 0 < s) :
 
 private theorem stretch_eq_self {s t : ℝ} (hs : 0 < s) (ht : t ≤ s / 3) :
     halfLineStretch s t = t := by
-  rw [halfLineStretch, stretchTransition_zero hs ht, zero_mul, add_zero]
+  rw [halfLineStretch, stretchTransition,
+    Real.smoothTransition.zero_of_nonpos
+      (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) (by positivity)),
+    zero_mul, add_zero]
 
 private theorem stretch_eq_tail {s t : ℝ} (hs : 0 < s)
     (ht : 2 * s / 3 ≤ t) (hts : t < s) :
     halfLineStretch s t = s * t / (s - t) := by
-  rw [halfLineStretch, stretchTransition_one hs ht, one_mul]
+  rw [halfLineStretch, stretchTransition,
+    Real.smoothTransition.one_of_one_le
+      ((le_div_iff₀ (by positivity : 0 < s / 3)).mpr (by linarith)),
+    one_mul]
   field_simp [(sub_pos.mpr hts).ne']
   ring
 
@@ -70,7 +109,7 @@ private theorem hasDerivAt_stretch {s t : ℝ} (ht : t < s) :
     have hquot := ((hasDerivAt_id t).fun_pow 2).fun_div
       ((hasDerivAt_const t s).fun_sub (hasDerivAt_id t)) (sub_pos.mpr ht).ne'
     simp only [id_eq] at hquot
-    (convert hquot using 1; first | rfl | ring)
+    (convert hquot using 1; ring)
   have hχ := ((contDiff_stretchTransition s).differentiable (by simp) t).hasDerivAt
   convert (hasDerivAt_id t).add (hχ.mul hq) using 1 <;> first | rfl | ring
 
@@ -82,9 +121,13 @@ private theorem stretch_deriv_pos {s : ℝ} (hs : 0 < s)
   · have hmin : IsLocalMin (stretchTransition s) t :=
       Filter.Eventually.of_forall fun y => by
         change stretchTransition s t ≤ stretchTransition s y
-        rw [stretchTransition_zero hs hlo]
+        rw [stretchTransition,
+          Real.smoothTransition.zero_of_nonpos
+            (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hlo) (by positivity))]
         exact Real.smoothTransition.nonneg _
-    rw [hmin.deriv_eq_zero, stretchTransition_zero hs hlo]
+    rw [hmin.deriv_eq_zero, stretchTransition,
+      Real.smoothTransition.zero_of_nonpos
+        (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hlo) (by positivity))]
     norm_num
   · have htpos : 0 < t := by linarith [lt_of_not_ge hlo]
     have hχd : 0 ≤ deriv (stretchTransition s) t :=
@@ -137,9 +180,6 @@ private theorem stretch_surjective {s : ℝ} (hs : 0 < s) (y : ℝ) :
   obtain ⟨t, ht, hft⟩ := intermediate_value_Icc hlr hcont hbetween
   exact ⟨t, ht.2.trans_lt hrs, hft⟩
 
-/-- Stretch a finite upper height to infinity while fixing a neighborhood of
-zero. The original real coordinate, its order, and both inverse laws are
-retained in the bundled smooth diffeomorphism. -/
 theorem exists_diffeomorph_Iio_eq_halfLineStretch {s : ℝ} (hs : 0 < s) :
     ∃ D : Diffeomorph 𝓘(ℝ) 𝓘(ℝ)
       (⟨Iio s, isOpen_Iio⟩ : TopologicalSpace.Opens ℝ) ℝ ∞,

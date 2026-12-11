@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
-import DifferentialGeometry.Geometry.Connection.Trivial
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,27 +21,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
-private instance alternatingFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
-
 def exteriorPower (cov : CovariantDerivative I F V) (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     CovariantDerivative I (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   exact pullbackFiberwiseLinearEquiv
     (fun x => (_root_.exteriorPower.alternatingDualEquiv (E := V x) k).toLinearEquiv)
     (Bundle.ExteriorPower.contMDiff_alternatingDualEquiv_map (IB := I) F V k 1)
-    (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M
+    (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M
       (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
       ℝ (Bundle.Trivial M ℝ) (alternating cov k) (trivial I M ℝ))
 
 theorem exteriorPower_apply (cov : CovariantDerivative I F V) (k : ℕ)
@@ -45,18 +44,18 @@ theorem exteriorPower_apply (cov : CovariantDerivative I F V) (k : ℕ)
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     exteriorPower cov k u x X =
       (_root_.exteriorPower.alternatingDualEquiv k).symm
-        (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M
+        (DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M
           (F [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+          (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
           ℝ (Bundle.Trivial M ℝ) (alternating cov k) (trivial I M ℝ)
           (fun y => _root_.exteriorPower.alternatingDualEquiv k (u y)) x X) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   exact pullbackFiberwiseLinearEquiv_apply _
     (Bundle.ExteriorPower.contMDiff_alternatingDualEquiv_map (IB := I) F V k 1) _ u x X
 
@@ -65,12 +64,12 @@ theorem exteriorPower_contMDiff (cov : CovariantDerivative I F V)
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiffCovariantDerivative (exteriorPower cov k) ∞ := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv _
     (Bundle.ExteriorPower.contMDiff_alternatingDualEquiv_map (IB := I) F V k ∞)
     (Bundle.ExteriorPower.contMDiff_alternatingDualEquiv_symm_map (IB := I) F V k ∞) _
@@ -82,14 +81,14 @@ theorem exteriorPower_ιMulti (cov : CovariantDerivative I F V) (k : ℕ)
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     exteriorPower cov k (fun y => _root_.exteriorPower.ιMulti ℝ k (fun i => Y i y)) x X =
       ∑ i, _root_.exteriorPower.ιMulti ℝ k
         (Function.update (fun j => Y j x) i (cov (Y i) x X)) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   classical
   apply (_root_.exteriorPower.alternatingDualEquiv k).injective
   rw [exteriorPower_apply, ContinuousLinearEquiv.apply_symm_apply, map_sum]
@@ -97,7 +96,7 @@ theorem exteriorPower_ιMulti (cov : CovariantDerivative I F V) (k : ℕ)
   intro a
   obtain ⟨A, hA⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := F [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
@@ -105,9 +104,9 @@ theorem exteriorPower_ιMulti (cov : CovariantDerivative I F V) (k : ℕ)
   have hu := Bundle.ExteriorPower.mdifferentiableAt_ιMulti (IB := I) F V k Y hY
   have hmap := Bundle.ExteriorPower.contMDiff_alternatingDualEquiv_map (IB := I) F V k 1
   have hd := (hmap.mdifferentiableAt one_ne_zero).comp x hu
-  rw [DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+  rw [DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
     I M (F [⋀^Fin k]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+    (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
     ℝ (Bundle.Trivial M ℝ) (alternating cov k) (trivial I M ℝ)
     _ hd Z.mdifferentiableAt A.mdifferentiableAt]
   simp only [_root_.exteriorPower.alternatingDualEquiv_ιMulti_apply, sum_apply]
@@ -123,11 +122,11 @@ theorem exteriorPower_alternatingDualEquiv_apply
     (x : M) (X : TangentSpace I x)
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x) :
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     MDifferentiableAt I (I.prod 𝓘(ℝ, ⋀[ℝ]^k F))
       (fun y => (⟨y, u y⟩ : TotalSpace (⋀[ℝ]^k F) (fun z => ⋀[ℝ]^k (V z)))) x →
       _root_.exteriorPower.alternatingDualEquiv k (cov.exteriorPower k u x X) (a x) =
@@ -138,16 +137,16 @@ theorem exteriorPower_alternatingDualEquiv_apply
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   intro hu
   have heval := Bundle.ExteriorPower.contMDiff_alternatingDualEquiv_map (IB := I) F V k 1
   have heu := (heval.mdifferentiableAt one_ne_zero).comp x hu
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   rw [← hZ, exteriorPower_apply, ContinuousLinearEquiv.apply_symm_apply]
-  exact DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+  exact DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
     I M (F [⋀^Fin k]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+    (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
     ℝ (Bundle.Trivial M ℝ) (CovariantDerivative.alternating cov k) (trivial I M ℝ)
     _ heu Z.mdifferentiableAt ha
 

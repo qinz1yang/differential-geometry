@@ -1,29 +1,27 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
 
-/-!
-# The fibre phase of the cone-fold descent
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+import DifferentialGeometry.Analysis.Complex.UnitCircle
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import DifferentialGeometry.Analysis.Complex.Basic
 
-For the one-cone shape `(p, ⊤, ⊤)` the total-space fold is `(z, s) ↦ coneLift (f z, e^{2πis}
-Ψ(z)⁻¹)` with a circle-valued phase `Ψ = foldPhase q`. Near the apex `v = vertexOne` and near walls
-1 and 2 it must be `unitOf (ω_v z) ^ q` (`ω_v = coneDisc v`), near wall 0 it must be constant `1`;
-the two are glued by the weight `foldChi`, a smooth step in `foldSplit z = Re z (1 + 1/|z|²)`, which
-vanishes on wall 0, is odd under `σ₀`, and is `≥ width` on `{Re z ≥ width}` and on wall 2 (where
-`|z|² = Re z / 2`). On `foldFar = {foldSplit > 2 width/3}` the phase is `unitOf (ω_v) ^ q`, on
-`foldNear = {foldSplit < width/3}` it is `1`, and it is smooth on the upper half-plane minus `v`
-because `ω_v` lies in the slit plane wherever `foldSplit < width`. The wall identities `Ψ ∘ σ₁ =
-Ψ⁻¹`, `Ψ ∘ σ₂ = exp(2 q θ₁) Ψ⁻¹`, `Ψ ∘ σ₀ = Ψ⁻¹` hold on the corresponding regions.
--/
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
 open scoped ContDiff ComplexConjugate Manifold
-open GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem circleExp_int_mul_arg {w : ℂ} (hw : w ≠ 0) (q : ℤ) :
     Circle.exp (q * arg w) = unitOf w ^ q := by
@@ -42,35 +40,24 @@ theorem circleExp_int_mul_arg {w : ℂ} (hw : w ≠ 0) (q : ℤ) :
   push_cast
   ring
 
-theorem unitOf_conj {w : ℂ} (hw : w ≠ 0) : unitOf (conj w) = (unitOf w)⁻¹ := by
-  apply Circle.ext
-  rw [Circle.coe_inv_eq_conj, coe_unitOf hw, coe_unitOf ((map_ne_zero _).mpr hw)]
-  rw [Complex.real_smul, Complex.real_smul, map_mul, Complex.conj_ofReal, Complex.norm_conj]
-
-theorem unitOf_circle_mul' (u : Circle) {w : ℂ} (hw : w ≠ 0) :
-    unitOf ((u : ℂ) * w) = u * unitOf w := by
-  apply Circle.ext
-  rw [Circle.coe_mul, coe_unitOf (mul_ne_zero (Circle.coe_ne_zero u) hw), coe_unitOf hw]
-  rw [norm_mul, Circle.norm_coe, one_mul, Complex.real_smul, Complex.real_smul]
-  ring
-
 namespace ConeShape
+export DifferentialGeometry.Analysis.Complex (ne_zero_of_im_pos)
 
 variable (σ : ConeShape)
 
 def foldSplit (z : ℂ) : ℝ := z.re * (1 + 1 / normSq z)
 
-def foldChi (z : ℂ) : ℝ := 1 - coneStep (σ.width / 3) (2 * σ.width / 3) (foldSplit z)
+def foldChi (z : ℂ) : ℝ := 1 - Analysis.Parabolic.Energy.timeCutoff (σ.width / 3) (2 * σ.width / 3) (foldSplit z)
 
 def foldPhase (q : ℤ) (z : ℂ) : Circle :=
-  Circle.exp (q * ((1 - σ.foldChi z) * arg (coneDisc σ.vertexOne z)))
+  Circle.exp (q * ((1 - σ.foldChi z) * arg (Geometry.Hyperbolic.coneDisc σ.vertexOne z)))
 
 def foldFar : Set ℂ := {z | 0 < z.im ∧ 2 * σ.width / 3 < foldSplit z}
 
 def foldNear : Set ℂ := {z | 0 < z.im ∧ foldSplit z < σ.width / 3}
 
 theorem foldSplit_refl_zero (z : ℂ) : foldSplit (σ.refl 0 z) = -foldSplit z := by
-  simp [foldSplit, refl, Complex.normSq_neg, Complex.normSq_conj]
+  simp [foldSplit, ConeShape.refl, Complex.normSq_neg, Complex.normSq_conj]
 
 theorem width_le_half : σ.width ≤ 1 / 2 := by
   have h1 := Real.cos_le_one σ.θ₁
@@ -93,10 +80,6 @@ theorem contDiffAt_foldSplit {z : ℂ} (hz : z ≠ 0) : ContDiffAt ℝ ∞ foldS
 theorem continuousAt_foldSplit {z : ℂ} (hz : z ≠ 0) : ContinuousAt foldSplit z :=
   (contDiffAt_foldSplit hz).continuousAt
 
-theorem ne_zero_of_im_pos {z : ℂ} (hz : 0 < z.im) : z ≠ 0 := by
-  rintro rfl
-  simp at hz
-
 theorem isOpen_foldFar : IsOpen σ.foldFar := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨hz, hs⟩
@@ -118,13 +101,13 @@ theorem isOpen_foldNear : IsOpen σ.foldNear := by
 theorem foldChi_eq_zero {z : ℂ} (hz : z ∈ σ.foldFar) : σ.foldChi z = 0 := by
   have hW := σ.width_pos
   unfold foldChi
-  rw [coneStep_eq_one (by linarith) hz.2.le]
+  rw [timeCutoff_eq_one_of_le (by linarith) hz.2.le]
   ring
 
 theorem foldChi_eq_one {z : ℂ} (hz : z ∈ σ.foldNear) : σ.foldChi z = 1 := by
   have hW := σ.width_pos
   unfold foldChi
-  rw [coneStep_eq_zero (by linarith) hz.2.le]
+  rw [timeCutoff_eq_zero_of_le (by linarith) hz.2.le]
   ring
 
 theorem le_foldSplit_of_le_re {z : ℂ} (hz : 0 < z.im) (hx : σ.width ≤ z.re) :
@@ -176,7 +159,7 @@ theorem re_lt_width_of_foldSplit_lt {z : ℂ} (hz : 0 < z.im) (h : foldSplit z <
   exact absurd (σ.le_foldSplit_of_le_re hz (not_lt.mp hx)) (not_le.mpr h)
 
 theorem coneDisc_mem_slitPlane {z : ℂ} (hx : z.re ≠ σ.width) :
-    coneDisc σ.vertexOne z ∈ slitPlane := by
+    Geometry.Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane := by
   rw [mem_slitPlane_iff]
   right
   intro him
@@ -190,12 +173,12 @@ theorem coneDisc_mem_slitPlane {z : ℂ} (hx : z.re ≠ σ.width) :
 
 theorem foldPhase_eq_unitOf (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOne)
     (hfar : z ∈ σ.foldFar) :
-    σ.foldPhase q z = unitOf (coneDisc σ.vertexOne z) ^ q := by
-  have hω : coneDisc σ.vertexOne z ≠ 0 := by
+    σ.foldPhase q z = unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne z) ^ q := by
+  have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
     intro h
     apply hv
-    have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-    rw [coneDisc, div_eq_zero_iff] at h
+    have hne := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+    rw [Geometry.Hyperbolic.coneDisc, div_eq_zero_iff] at h
     rcases h with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hne
@@ -208,39 +191,39 @@ theorem foldPhase_eq_one (q : ℤ) {z : ℂ} (hnear : z ∈ σ.foldNear) : σ.fo
 theorem contMDiffAt_foldChi {z : ℂ} (hz : 0 < z.im) :
     ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ σ.foldChi z := by
   have h : ContDiffAt ℝ ∞ σ.foldChi z :=
-    contDiffAt_const.sub ((contDiff_coneStep _ _).contDiffAt.comp z
+    contDiffAt_const.sub ((Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z
       (contDiffAt_foldSplit (ne_zero_of_im_pos hz)))
   exact h.contMDiffAt
 
 theorem contMDiffAt_arg_coneDisc {z : ℂ} (hz : 0 < z.im) (hx : z.re ≠ σ.width) :
-    ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (fun w => arg (coneDisc σ.vertexOne w)) z := by
+    ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (fun w => arg (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z := by
   have hslit := σ.coneDisc_mem_slitPlane hx
-  have hlog : ContDiffAt ℝ ∞ (fun w => Complex.log (coneDisc σ.vertexOne w)) z :=
+  have hlog : ContDiffAt ℝ ∞ (fun w => Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z :=
     ((Complex.contDiffAt_log hslit).comp z
-      (contDiffAt_coneDisc σ.vertexOne_im_pos hz)).restrict_scalars ℝ
-  have him : ContDiffAt ℝ ∞ (fun w => (Complex.log (coneDisc σ.vertexOne w)).im) z :=
+      (Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz)).restrict_scalars ℝ
+  have him : ContDiffAt ℝ ∞ (fun w => (Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)).im) z :=
     Complex.imCLM.contDiff.contDiffAt.comp z hlog
-  have heq : (fun w => (Complex.log (coneDisc σ.vertexOne w)).im) =
-      fun w => arg (coneDisc σ.vertexOne w) := funext fun w => Complex.log_im _
+  have heq : (fun w => (Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)).im) =
+      fun w => arg (Geometry.Hyperbolic.coneDisc σ.vertexOne w) := funext fun w => Complex.log_im _
   rw [heq] at him
   exact him.contMDiffAt
 
 theorem contMDiffAt_unitOf_coneDisc_zpow (q : ℤ) {z : ℂ} (hz : 0 < z.im)
     (hv : z ≠ σ.vertexOne) :
-    ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (coneDisc σ.vertexOne w) ^ q) z := by
-  have hω : coneDisc σ.vertexOne z ≠ 0 := by
+    ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne w) ^ q) z := by
+  have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
     intro h
     apply hv
-    have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-    rw [coneDisc, div_eq_zero_iff] at h
+    have hne := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+    rw [Geometry.Hyperbolic.coneDisc, div_eq_zero_iff] at h
     rcases h with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hne
-  have hd : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (coneDisc σ.vertexOne) z :=
-    ((contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ).contMDiffAt
-  have hu : ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (coneDisc σ.vertexOne w)) z :=
+  have hd : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (Geometry.Hyperbolic.coneDisc σ.vertexOne) z :=
+    ((Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ).contMDiffAt
+  have hu : ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z :=
     (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hω)).comp z hd
-  exact (contMDiff_circle_zpow q).contMDiffAt.comp z hu
+  exact (Circle.contMDiff_zpow q).contMDiffAt.comp z hu
 
 theorem contMDiffAt_foldPhase (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOne) :
     ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (σ.foldPhase q) z := by
@@ -255,7 +238,7 @@ theorem contMDiffAt_foldPhase (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ
     have harg := σ.contMDiffAt_arg_coneDisc hz hx
     have hchi := σ.contMDiffAt_foldChi hz
     have h : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞
-        (fun w => (q : ℝ) * ((1 - σ.foldChi w) * arg (coneDisc σ.vertexOne w))) z :=
+        (fun w => (q : ℝ) * ((1 - σ.foldChi w) * arg (Geometry.Hyperbolic.coneDisc σ.vertexOne w))) z :=
       contMDiffAt_const.mul ((contMDiffAt_const.sub hchi).mul harg)
     exact _root_.contMDiff_circleExp.contMDiffAt.comp z h
 
@@ -276,16 +259,19 @@ theorem foldPhase_refl_one (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
     rw [this]
     have hw : σ.wallSide 1 σ.vertexOne = 0 := by simp [wallSide, vertexOne_re]
     exact σ.refl_of_wallSide_eq_zero σ.vertexOne_im_pos hw
-  have hω : coneDisc σ.vertexOne z ≠ 0 := by
+  have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
     intro h
     apply hv
-    have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-    rw [coneDisc, div_eq_zero_iff] at h
+    have hne := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+    rw [Geometry.Hyperbolic.coneDisc, div_eq_zero_iff] at h
     rcases h with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hne
   rw [σ.foldPhase_eq_unitOf q hz' hv' hfar', σ.foldPhase_eq_unitOf q hz hv hfar,
-    σ.coneDisc_vertexOne_refl_one, unitOf_conj hω, inv_zpow]
+    σ.coneDisc_vertexOne_refl_one,
+    show unitOf (conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z)) =
+        (unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne z))⁻¹ from
+      Complex.unitOf_conj_of_ne_zero hω, inv_zpow]
 
 theorem foldPhase_refl_two (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOne)
     (hfar : z ∈ σ.foldFar) (hfar' : σ.refl 2 z ∈ σ.foldFar) :
@@ -302,16 +288,16 @@ theorem foldPhase_refl_two (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
       simp only [wallSide]
       have hre : σ.vertexOne.re = σ.centre + Real.cos σ.θ₁ / 4 := by
         rw [h1]
-        simp [exp_mul_I_eq]
+        simp
       have him : σ.vertexOne.im = Real.sin σ.θ₁ / 4 := rfl
       rw [hre, him]
       nlinarith [Real.sin_sq_add_cos_sq σ.θ₁]
     exact σ.refl_of_wallSide_eq_zero σ.vertexOne_im_pos hw
-  have hω : coneDisc σ.vertexOne z ≠ 0 := by
+  have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
     intro h
     apply hv
-    have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-    rw [coneDisc, div_eq_zero_iff] at h
+    have hne := Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+    rw [Geometry.Hyperbolic.coneDisc, div_eq_zero_iff] at h
     rcases h with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hne
@@ -322,9 +308,15 @@ theorem foldPhase_refl_two (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.ve
     rw [Circle.coe_exp]
     push_cast
     ring_nf
-  rw [he, unitOf_circle_mul' _ ((map_ne_zero _).mpr hω), unitOf_conj hω, mul_zpow, inv_zpow,
+  rw [he, show unitOf (((Circle.exp (2 * σ.θ₁) : Circle) : ℂ) *
+        conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z)) =
+      Circle.exp (2 * σ.θ₁) * unitOf (conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z)) from
+      Complex.unitOf_circle_mul _ ((map_ne_zero _).mpr hω),
+    show unitOf (conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z)) =
+      (unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne z))⁻¹ from
+      Complex.unitOf_conj_of_ne_zero hω, mul_zpow, inv_zpow,
     ← Circle.exp_zsmul, zsmul_eq_mul]
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

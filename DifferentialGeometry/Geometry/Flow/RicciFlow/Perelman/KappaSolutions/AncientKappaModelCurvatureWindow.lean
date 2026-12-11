@@ -1,16 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StandardHarnackLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimGeometry
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -24,9 +24,8 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-
 theorem ancientKappa_modelCurvatureBoundNearBase (hdim : Module.finrank ℝ E = 3)
-    {kappa : ℝ} (_hkappa : 0 < kappa) :
+    {kappa : ℝ} :
     ModelCurvatureBoundNearBase.{u, uE, uH} I kappa := by
   obtain ⟨C, hC, hbound⟩ :=
     exists_normalized_klim_local_curvature_constants.{u, uE, uH} (I := I) hdim kappa
@@ -34,9 +33,9 @@ theorem ancientKappa_modelCurvatureBoundNearBase (hdim : Module.finrank ℝ E = 
   intro L hL hbase s hs y hy
   have hK : KLim kappa L := ancientKappaThree_toKLim L hL hdim
   have hb : L.S.scalar 0 L.basepoint = 1 := hbase
-  have h := (hbound ancientTimeInterval L hK hb 3 y hy s hs.2).2
+  have h := (hbound DifferentialGeometry.Geometry.Neck.ancientTimeInterval L hK hb 3 y hy s hs.2).2
   calc L.rmNormSq (I := I) s y ≤ 3 * C 3 ^ 2 := h
     _ = (Real.sqrt 3 * C 3) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

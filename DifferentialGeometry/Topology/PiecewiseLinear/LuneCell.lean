@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarGraphRegion
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideFwd
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideFwd
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarGraphRegion
+
+@[expose] public section
 
 open Set Topology
 

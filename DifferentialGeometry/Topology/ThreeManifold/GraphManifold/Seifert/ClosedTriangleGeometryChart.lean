@@ -1,41 +1,72 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
+module
 
-/-!
-# The closed punctured chart of a closed triangle block
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryPunctured
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
 
-Lane B3 (design `docs/geometrization/handoffs/20261004-design-b3-closed-triangle-assembly.md`,
-§1). For charts `C` of a block with an outer filling `m` (hole `0`), `C.outerSeamInv m` is the full
-inverse of X13's outer seam model (`seamModel_eq_outerSeamDir`), and on
-`outerCollarRadius m < |u| < 3` the tube composed with it is the product chart
-(`tubeMap_outerSeamInv`). For a closed triangle block (no port, three cones, cone `j` at hole `j`)
-the closed punctured chart `C.closedChart hc h3 : ℂ × S¹ → W.pieceInterior ⊤` is the product chart
-on `planarOpen 3`, `tube ∘ seamInv` on the punctured inner collars about `± 3/2` and
-`tube ∘ outerSeamInv` on the outer collar `outerCollarRadius < |u| < 7/2`
-(`closedChart_of_innerCollar`, `closedChart_of_outerCollar`); on
-`closedDomain = {|u| < 7/2, u ≠ ± 3/2} × S¹` it is a local diffeomorphism
-(`isLocalDiffeomorphAt_closedChart`), injective (`closedChart_injOn`), never on a core circle
-`tube m (0, w)` (`closedChart_ne_tubeMap_zero`), and every point of the block is in its image or on
-a core circle (`exists_closedChart_eq`). The virtual annulus `3 ≤ |u| < 7/2` is reached only
-through the outer tube.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 def closedDomain : Set (ℂ × Circle) := {y | ‖y.1‖ < 7 / 2 ∧ y.1 ≠ 3 / 2 ∧ y.1 ≠ -(3 / 2)}
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
 variable (C : SeifertBlockCharts W d)
 
@@ -69,7 +100,7 @@ theorem seamModel_eq_outerSeamDir :
     simp [planarCenter, hj0]
   apply Prod.ext
   · simp only [seamModel, linearTorusMap, h00, h01, hrad, hcen, hj0, ite_true, outerSeamDir,
-      outerFwd, SeifertData.fillingOrder]
+      outerFwd, Seifert.Data.SeifertData.fillingOrder]
     push_cast
     ring
   · simp only [seamModel, linearTorusMap, h10, h11, outerSeamDir, outerFwd]
@@ -197,12 +228,6 @@ theorem closedChart_of_mem_planarOpen {y : ℂ × Circle} (h : y.1 ∈ planarOpe
     C.closedChart hc h3 y = C.chartProductMap (⟨y.1, h⟩, y.2) :=
   dite_eq_left h
 
-theorem norm_sub_three_halves_add (u : ℂ) : 3 ≤ ‖u - 3 / 2‖ + ‖u + 3 / 2‖ := by
-  have := norm_sub_le (u + 3 / 2) (u - 3 / 2)
-  have h3 : (u + 3 / 2) - (u - 3 / 2) = 3 := by ring
-  rw [h3] at this
-  have h4 : ‖(3 : ℂ)‖ = 3 := by norm_num
-  linarith
 
 theorem closedChart_of_innerCollar_one {y : ℂ × Circle}
     (hm : ‖y.1 - 3 / 2‖ < C.collarRadius (C.closedHoleEquiv hc h3 1)) :
@@ -236,7 +261,7 @@ theorem closedChart_of_innerCollar_two {y : ℂ × Circle}
     exact (C.tubeMap_seamInv hj (C.fillingSlope_closedHoleEquiv_pos hc h3 2) h1
       (by rw [hsub]; exact hm) h).symm
   · have hn : ¬ ‖y.1 - 3 / 2‖ < C.collarRadius (C.closedHoleEquiv hc h3 1) := by
-      have := norm_sub_three_halves_add y.1
+      have := Complex.three_le_norm_sub_add y.1
       have h1 := C.collarRadius_le_three_halves (m := C.closedHoleEquiv hc h3 1)
       have h2 := C.collarRadius_le_three_halves (m := C.closedHoleEquiv hc h3 2)
       intro hlt
@@ -331,7 +356,7 @@ theorem closedChart_core {y : ℂ × Circle} (hy : y ∈ closedDomain) (h : y.1 
       by_contra hlt
       apply h
       have hR := C.collarRadius_le_three_halves (m := C.closedHoleEquiv hc h3 1)
-      have := norm_sub_three_halves_add y.1
+      have := Complex.three_le_norm_sub_add y.1
       refine (mem_planarOpen_iff hc h3).2 ⟨?_, lt_of_not_ge hlt, by linarith⟩
       have := norm_le_norm_add_norm_sub' y.1 (3 / 2)
       have e : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by norm_num
@@ -353,7 +378,7 @@ theorem closedChart_core {y : ℂ × Circle} (hy : y ∈ closedDomain) (h : y.1 
       by_contra hlt
       apply h
       have hR := C.collarRadius_le_three_halves (m := C.closedHoleEquiv hc h3 2)
-      have := norm_sub_three_halves_add y.1
+      have := Complex.three_le_norm_sub_add y.1
       refine (mem_planarOpen_iff hc h3).2 ⟨?_, by linarith, lt_of_not_ge hlt⟩
       have := norm_le_norm_add_norm_sub' y.1 (-(3 / 2))
       have e : ‖(-(3 / 2) : ℂ)‖ = 3 / 2 := by norm_num
@@ -575,7 +600,7 @@ theorem isLocalDiffeomorphAt_closedChart {y : ℂ × Circle} (hy : y ∈ closedD
       (fillingOrder_pos hp).ne' (C.bezout m) hne'
     have ht := C.isLocalDiffeomorphAt_tubeMap (m := m)
       (C.norm_seamInv_lt_of_collar hp (by rw [hcen]; exact hm))
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
     filter_upwards [hopen.mem_nhds hm] with z hz
     exact C.closedChart_of_innerCollar_one hc h3 hz
   · set m := C.closedHoleEquiv hc h3 2 with hmdef
@@ -590,7 +615,7 @@ theorem isLocalDiffeomorphAt_closedChart {y : ℂ × Circle} (hy : y ∈ closedD
       (fillingOrder_pos hp).ne' (C.bezout m) hne'
     have ht := C.isLocalDiffeomorphAt_tubeMap (m := m)
       (C.norm_seamInv_lt_of_collar hp (by rw [hsub]; exact hm))
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
     filter_upwards [hopen.mem_nhds hm] with z hz
     exact C.closedChart_of_innerCollar_two hc h3 hz
   · set m := C.closedHoleEquiv hc h3 0 with hmdef
@@ -606,12 +631,12 @@ theorem isLocalDiffeomorphAt_closedChart {y : ℂ × Circle} (hy : y ∈ closedD
       (p := (d.fillingSlope m).1) (q := (d.fillingSlope m).2) (a := C.a m) (b := C.b m)
       (fillingOrder_pos hp).ne' (C.bezout m) hy0 h7
     have ht := C.isLocalDiffeomorphAt_tubeMap (m := m) (C.norm_outerSeamInv_lt_of_collar hp ho h7)
-    refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (IsLocalDiffeomorphAt.comp (hf := hs) (hg := ht))
     filter_upwards [hopen.mem_nhds ho] with z hz
     exact C.closedChart_of_outerCollar hc h3 hz
 
 end Closed
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

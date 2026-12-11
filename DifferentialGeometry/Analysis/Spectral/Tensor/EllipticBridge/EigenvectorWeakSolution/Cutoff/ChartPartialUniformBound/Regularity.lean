@@ -1,29 +1,27 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.UniformBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.CovL2BoundFromH1
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBoundChartPushedPartialDeriv
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
+public import DifferentialGeometry.Geometry.Coordinates.EuclidPartial
+
+@[expose] public section
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open Analysis.Laplacian.SmoothFChartResidualBilinearBound
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -31,38 +29,14 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma chartKernelCutoff_contMDiff (α : M) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => ((chartKernelCutoff (I := I) (M := M) α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) :=
-  (chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯).contMDiff
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-lemma euclidPartial_contDiff_of_contDiff
-    {u : EuclN → ℝ} (hu : ContDiff ℝ ∞ u) (k : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ ∞ (euclidPartial (E := E) k u) := by
-  have hfd : ContDiff ℝ ∞ (fun z => fderiv ℝ u z) :=
-    hu.fderiv_right (m := (∞ : WithTop ℕ∞))
-      (by rw [show (∞ : WithTop ℕ∞) + 1 = (∞ : WithTop ℕ∞) from rfl])
-  have hcomp : euclidPartial (E := E) k u =
-      (fun L : EuclN →L[ℝ] ℝ => L (EuclideanSpace.single k 1)) ∘
-        (fun z => fderiv ℝ u z) := by
-    funext z; rw [euclidPartial_def]; rfl
-  rw [hcomp]
-  exact (ContinuousLinearMap.apply ℝ ℝ
-    (EuclideanSpace.single k 1)).contDiff.comp hfd
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma cutoffComponentEuclid_contDiff
+lemma cutoffComponentEuclid_contDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -71,7 +45,7 @@ private lemma cutoffComponentEuclid_contDiff
       (cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx) := by
   rw [cutoffComponentEuclid_eq_chartPushedRaw]
   exact
-    Analysis.Laplacian.SmoothFChartResidualBilinearBound.chartPushedRaw_contDiff
+    Elliptic.Regularity.SmoothFChartResidual.chartPushedRaw_contDiff
     (I := I) (M := M)
     (cutoffComponentScalar_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
     (cutoffComponentScalar_tsupport_subset_source
@@ -79,7 +53,7 @@ private lemma cutoffComponentEuclid_contDiff
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentEuclid_hasCompactSupport
+lemma cutoffComponentEuclid_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -88,14 +62,14 @@ private lemma cutoffComponentEuclid_hasCompactSupport
       (cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx) := by
   rw [cutoffComponentEuclid_eq_chartPushedRaw]
   exact
-    chartPushedRaw_smooth_hasCompactSupport_local
+    Elliptic.Regularity.DiffChart.ResidualRegularity.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
     (I := I) (M := M)
     (cutoffComponentScalar_tsupport_subset_source
       (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentEuclid_tsupport_subset
+lemma cutoffComponentEuclid_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -159,10 +133,10 @@ lemma chartPushedRaw_rawComponent_continuousOn
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContinuousOn
-      (chartPushedRaw (I := I) (M := M) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
+      (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
+        (Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
       (chartTargetEuclid (I := I) (M := M) α) :=
-  (chartPushedRaw_tensorChartComponentRaw_contDiffOn
+  (Elliptic.TensorRegularity.WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn
     (I := I) (M := M) g r s S α Idx Jdx).continuousOn
 
 omit [CompleteSpace E] in
@@ -175,10 +149,10 @@ lemma euclidPartial_chartPushedRaw_rawComponent_continuousOn
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContinuousOn
       (euclidPartial (E := E) k
-        (chartPushedRaw (I := I) (M := M) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)))
+        (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
+          (Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)))
       (chartTargetEuclid (I := I) (M := M) α) :=
-  (euclidPartial_chartPushedRaw_contDiffOn
+  (Elliptic.TensorRegularity.WeakSolution.euclidPartial_chartPushedRaw_contDiffOn
     (I := I) (M := M) g r s S α k Idx Jdx).continuousOn
 
 omit [CompleteSpace E] in
@@ -191,9 +165,9 @@ lemma cutoffComponentEuclid_continuous
     Continuous (cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx) :=
   (cutoffComponentEuclid_contDiff (I := I) (M := M) g r s S α Idx Jdx).continuous
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound
 
 end

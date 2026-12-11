@@ -1,23 +1,19 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataPoints
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelShell
+module
 
-/-!
-# The tube and the shell of the fake ball of a mixed split
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataPoints
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelShell
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane N2f, tier 2. The texts of `MoveSplitCappedSideModelTube` and
-`MoveSplitCappedSideModelShell` for a mixed split site `(σ, h, SD)`: the side level `sideLevel`,
-the correspondence between tube points of level `|h| < 3` and lifted model points
-(`exists_tubeMap_eq_liftMap`, `exists_liftMap_eq_tubeMap`), the inverse `liftInv` of the lift and
-the shell map `shellMap` of the fake ball (`exists_shellPD`).
--/
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile
 
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -25,17 +21,17 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
   discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
   sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
-  sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
+  sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
   seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq)
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   {j : Fin σ.toTorus.pairing.count} {b : Bool} (h : σ.IsSplitSeam j b) (SD : σ.SplitData h)
@@ -49,11 +45,9 @@ theorem sideDom_iff {t : Bool} {q : ℂ × Circle} :
 
 theorem sideLevel_of_le (t : Bool) {q : ℂ × Circle} (h2 : ‖q.1‖ ≤ 2) :
     σ.sideLevel h t q =
-      stripLevel (σ.hostSide h) ((vRadius (σ.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
+      stripLevel (σ.hostSide h) ((MoveSplitCappedSideModelFamily.vRadius (σ.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ)) := by
   unfold sideLevel
   rw [(sideData (σ.hostSide h) t).point_of_le_two (q := (q.2, ‖q.1‖)) h2]
-
-
 
 section Lift
 
@@ -65,7 +59,7 @@ theorem exists_tubeMap_eq_liftMap (t : Bool) {q : ℂ × Circle} (hq : σ.sideDo
       (σ.splitCharts SD hlin).liftMap t q := by
   have he₁ := (σ.splitCharts SD hlin).he₁
   by_cases h32 : ‖q.1‖ ≤ 3 / 2
-  · have hR : 2 ≤ vRadius (σ.hostSide h) (2 * ‖q.1‖) :=
+  · have hR : 2 ≤ MoveSplitCappedSideModelFamily.vRadius (σ.hostSide h) (2 * ‖q.1‖) :=
       two_le_vRadius _ (by positivity) (by linarith)
     rw [σ.sideLevel_of_le h t (by linarith)] at hlev ⊢
     have hu := eq_exp_of_level hR hlev
@@ -81,7 +75,7 @@ theorem exists_tubeMap_eq_liftMap (t : Bool) {q : ℂ × Circle} (hq : σ.sideDo
     rw [SplitCharts.tubeMap_of_nonpos _ (σ.splitCharts_seam_zero h SD hlin) _ hsp,
       planeOf_capPoint s hz, SplitCharts.liftMap_of_le _ t h32]
     have hside : SplitCharts.side (capPoint s ((1 / 3 : ℝ) • q.1),
-        stripLevel (σ.hostSide h) ((vRadius (σ.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ))) = s := by
+        stripLevel (σ.hostSide h) ((MoveSplitCappedSideModelFamily.vRadius (σ.hostSide h) (2 * ‖q.1‖) : ℂ) * (q.2 : ℂ))) = s := by
       apply SplitCharts.side_eq_of_sgnR
       rw [heightOf_capPoint s hz, ← mul_assoc, sgnR_mul_self, one_mul]
       exact Real.sqrt_pos.mpr (by nlinarith [norm_nonneg ((1 / 3 : ℝ) • q.1)])
@@ -108,12 +102,12 @@ theorem exists_tubeMap_eq_liftMap (t : Bool) {q : ℂ × Circle} (hq : σ.sideDo
     have hx1 : |x| < 1 := hx.trans sqrt_three_half_lt_one
     have hpos := seamHeight_pos_of_lt hx
     set φ : Circle := (σ.liftFib h SD hlin q *
-      (bandPhase (σ.splitCharts SD hlin).e₀ (σ.splitCharts SD hlin).d x
+      (MoveSplitCappedModel.bandPhase (σ.splitCharts SD hlin).e₀ (σ.splitCharts SD hlin).d x
         (σ.sideLevel h t q))⁻¹) ^ (σ.splitCharts SD hlin).e₁ with hφ
     refine ⟨bandPoint (x, φ), ?_⟩
     rw [SplitCharts.tubeMap_of_pos' _ _ (by rwa [heightOf_bandPoint hx1]),
       heightOf_bandPoint hx1, planeOf_bandPoint hx1, unitOf_smul (latRadius_pos hx1),
-      hφ, zpow_zpow_unit he₁, inv_mul_cancel_right, SplitCharts.liftMap_of_gt _ t h32]
+      hφ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, inv_mul_cancel_right, SplitCharts.liftMap_of_gt _ t h32]
     change (σ.splitCharts SD hlin).hostMap (hostChart l (strip l (bandHeight l.val x /
       angleScale (σ.sideLevel h t q), σ.sideLevel h t q)), σ.liftFib h SD hlin q) = _
     rw [hxe, mul_div_cancel_right₀ _ (angleScale_pos _).ne']
@@ -137,7 +131,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
     have hζn : ‖ζ‖ ≤ 3 / 2 := by
       rw [hζ, norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 3)]
       linarith
-    have hR : 2 ≤ vRadius l (2 * ‖ζ‖) := two_le_vRadius _ (by positivity) (by linarith)
+    have hR : 2 ≤ MoveSplitCappedSideModelFamily.vRadius l (2 * ‖ζ‖) := two_le_vRadius _ (by positivity) (by linarith)
     obtain ⟨hL, -⟩ := stripLevel_exp l hR s hlv
     have hlev : σ.sideLevel h t (ζ, Circle.exp (sgnR s * hostTheta lv)) = lv := by
       rw [σ.sideLevel_of_le h t (by dsimp only; linarith)]
@@ -170,7 +164,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       have := three_lt_of_inside_port l t hne hc
       rw [hwl] at this
       linarith [sgnR_mul_lt_three (t := t) hlv]
-    have hv3 : vRadius l 3 = hostRadius l.val 0 := by
+    have hv3 : MoveSplitCappedSideModelFamily.vRadius l 3 = hostRadius l.val 0 := by
       rw [vRadius_of_two_le l (by norm_num)]
       norm_num
     have h0 : ‖w - (sideData l t).famC 0‖ ≤ (sideData l t).famR 0 := by
@@ -198,8 +192,8 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       push Not at hc
       have e := (sideData l t).point_of_le_two (q := (u, ρ)) (by dsimp only; linarith)
       rw [hpt] at e
-      have hv : 2 ≤ vRadius l (2 * ρ) := two_le_vRadius l (by linarith [hρ.1]) (by linarith)
-      have hn : ‖w‖ = vRadius l (2 * ρ) := by
+      have hv : 2 ≤ MoveSplitCappedSideModelFamily.vRadius l (2 * ρ) := two_le_vRadius l (by linarith [hρ.1]) (by linarith)
+      have hn : ‖w‖ = MoveSplitCappedSideModelFamily.vRadius l (2 * ρ) := by
         rw [e, norm_mul, Circle.norm_coe, mul_one, Complex.norm_real,
           Real.norm_of_nonneg (by linarith)]
       have := (strictAntiOn_vRadius l).antitoneOn (mem_Ici.mpr (by linarith [hρ.1]))
@@ -207,7 +201,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       linarith
     have hρ0 : 0 < ρ := by linarith
     set X : Circle := unitOf (planeOf p) ^ (σ.splitCharts SD hlin).e₁ *
-      bandPhase (σ.splitCharts SD hlin).e₀ (σ.splitCharts SD hlin).d (heightOf p) lv with hX
+      MoveSplitCappedModel.bandPhase (σ.splitCharts SD hlin).e₀ (σ.splitCharts SD hlin).d (heightOf p) lv with hX
     set φ : Circle := (X * (u ^ ((σ.splitCharts SD hlin).e₀ * (σ.splitCharts SD hlin).d))⁻¹) ^
       (σ.splitCharts SD hlin).e₁ with hφ
     set ζ : ℂ := (ρ : ℝ) • (φ : ℂ) with hζ
@@ -229,7 +223,7 @@ theorem exists_liftMap_eq_tubeMap (t : Bool) (p : S2) {lv : ℝ} (hlv : |lv| < 3
       change (σ.splitCharts SD hlin).hostMap (hostChart l ((sideData l t).point (u, ‖ζ‖)),
         u ^ ((σ.splitCharts SD hlin).e₀ * (σ.splitCharts SD hlin).d) * unitOf ζ ^
           (σ.splitCharts SD hlin).e₁) = (σ.splitCharts SD hlin).hostMap (hostChart l w, X)
-      rw [hpt', hζu, hφ, zpow_zpow_unit he₁, mul_comm X, mul_inv_cancel_left]
+      rw [hpt', hζu, hφ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, mul_comm X, mul_inv_cancel_left]
 
 end Lift
 
@@ -237,7 +231,7 @@ end
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   {j : Fin σ.toTorus.pairing.count} {b : Bool} (h : σ.IsSplitSeam j b) (SD : σ.SplitData h)
@@ -310,8 +304,11 @@ theorem isLocalDiffeomorphAt_shellMap (t : Bool) {x : E3} (hx : x ∈ shellSet) 
   have a3 := isLocalDiffeomorphAt_invFunOn (σ.isOpen_liftDom h t)
     (σ.liftMap_injOn_liftDom h SD hlin t) h1 (σ.isLocalDiffeomorphAt_liftMap_of_mem h SD hlin h1)
   rw [h2] at a3
-  have a4 := isLocalDiffeomorphAt_torusPD (q := σ.liftInv h SD hlin t
-    ((σ.splitCharts SD hlin).tubeMap (shellDir t x))) (by linarith [h1.1])
+  have a4 := torusPD.isLocalDiffeomorphAt _ _ ∞ (x := σ.liftInv h SD hlin t
+    ((σ.splitCharts SD hlin).tubeMap (shellDir t x))) (by
+      change ‖(σ.liftInv h SD hlin t
+        ((σ.splitCharts SD hlin).tubeMap (shellDir t x))).1‖ < 4
+      linarith [h1.1])
   exact ((a1.comp (𝓡 3) Q.Carrier a2).comp (𝓘(ℝ, ℂ).prod (𝓡 1)) (ℂ × Circle) a3).comp
     (𝓡 3) E3 a4
 
@@ -331,18 +328,18 @@ theorem shellMap_injOn (t : Bool) : InjOn (σ.shellMap h SD hlin t) shellSet := 
     have := congrArg (fun p : S2 × ℝ => |p.2|) e3
     simp only [abs_shellDir_snd] at this
     linarith
-  have hd : Manifold.sphereDirection poleS2 x = Manifold.sphereDirection poleS2 y :=
+  have hd : Manifold.sphereDirection SphericalCapping.poleS2 x = Manifold.sphereDirection SphericalCapping.poleS2 y :=
     congrArg Prod.fst e3
   have hx0 : x ≠ 0 := fun h0 => by have := hx.1; rw [h0, norm_zero] at this; linarith
   have hy0 : y ≠ 0 := fun h0 => by have := hy.1; rw [h0, norm_zero] at this; linarith
-  rw [← Manifold.norm_smul_sphereDirection poleS2 hx0, ← Manifold.norm_smul_sphereDirection
-    poleS2 hy0, hn, hd]
+  rw [← Manifold.norm_smul_sphereDirection SphericalCapping.poleS2 hx0, ← Manifold.norm_smul_sphereDirection
+    SphericalCapping.poleS2 hy0, hn, hd]
 
-theorem exists_shellPD (t : Bool) :
+theorem exists_partialDiffeomorph_shellMap (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,
       F.toPartialEquiv.source = shellSet ∧ ∀ x, F x = σ.shellMap h SD hlin t x := by
-  obtain ⟨F, hs, -, hf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
-    (fun x => σ.isLocalDiffeomorphAt_shellMap h SD hlin t x.2) isOpen_shellSet
+  obtain ⟨F, hs, -, hf⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    (fun x => σ.isLocalDiffeomorphAt_shellMap h SD hlin t x.2) ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const))
     ⟨(EuclideanSpace.single 0 1 : E3), by simp [shellSet]; norm_num⟩ (σ.shellMap_injOn h SD hlin t)
   exact ⟨F, hs, fun x => congrFun hf x⟩
 
@@ -350,4 +347,4 @@ end Lift
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

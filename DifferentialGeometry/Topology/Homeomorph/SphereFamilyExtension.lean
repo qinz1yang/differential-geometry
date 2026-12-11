@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.SphereExtension
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.Homeomorph.SphereExtension
+
+public section
 
 open Set Metric Filter Topology
 
@@ -37,7 +41,7 @@ theorem continuous_sphereRadialHomeomorph_family {T : Type*} [TopologicalSpace T
       (continuous_snd.norm.continuousAt (x := p))
   · exact hc.continuousAt ((isOpen_ne_fun continuous_snd continuous_const).mem_nhds hp)
 
-noncomputable def sphereFamilyHomeomorph
+@[expose] noncomputable def sphereFamilyHomeomorph
     (H : ℝ → sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1)
     (hH : Continuous (fun p : ℝ × sphere (0 : E) 1 => H p.1 p.2))
     (hHi : Continuous (fun p : ℝ × sphere (0 : F) 1 => (H p.1).symm p.2)) : E ≃ₜ F where
@@ -56,7 +60,7 @@ noncomputable def sphereFamilyHomeomorph
   continuous_invFun := (continuous_sphereRadialHomeomorph_family (fun r => (H r).symm) hHi).comp
     (continuous_norm.prodMk continuous_id)
 
-theorem sphereFamilyHomeomorph_apply
+private theorem sphereFamilyHomeomorph_apply
     (H : ℝ → sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1)
     (hH : Continuous (fun p : ℝ × sphere (0 : E) 1 => H p.1 p.2))
     (hHi : Continuous (fun p : ℝ × sphere (0 : F) 1 => (H p.1).symm p.2)) (x : E) :
@@ -76,7 +80,7 @@ theorem sphereRadialHomeomorph_refl :
   by_cases hx : x = 0
   · simp [hx]
   · change LocalDegree.sphereRadialExtension
-      (toContinuousMap (Homeomorph.refl (sphere (0 : E) 1))) x = x
+      (ContinuousMap.ofClass (Homeomorph.refl (sphere (0 : E) 1))) x = x
     rw [LocalDegree.sphereRadialExtension_apply_of_ne_zero _ hx]
     change ‖x‖ • (((homeomorphUnitSphereProd E) ⟨x, hx⟩).1 : E) = x
     rw [homeomorphUnitSphereProd_apply_fst_coe, smul_inv_smul₀ (norm_ne_zero_iff.mpr hx)]

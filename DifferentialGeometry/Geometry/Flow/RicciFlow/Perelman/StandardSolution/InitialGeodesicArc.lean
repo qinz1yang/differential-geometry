@@ -1,25 +1,69 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteInitialGeometryControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Bundle.TangentSpace
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteInitialGeometryControl
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -29,15 +73,15 @@ variable {E H M : Type*}
 private theorem initialArc_velocity_affine
     (gamma : ℝ → M) (c a s : ℝ)
     (hgamma : MDifferentiableAt (modelWithCornersSelf ℝ ℝ) I gamma (c * (s - a))) :
-    lVelocity (I := I) (fun r : ℝ ↦ gamma (c * (r - a))) s =
-      c • lVelocity (I := I) gamma (c * (s - a)) := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : ℝ ↦ gamma (c * (r - a))) s =
+      c • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma (c * (s - a)) := by
   let A : TangentSpace (modelWithCornersSelf ℝ ℝ) s →L[ℝ]
       TangentSpace (modelWithCornersSelf ℝ ℝ) (c * (s - a)) :=
     modelLinearMapToTangent
       (x := s) (y := c * (s - a)) (A := c • ContinuousLinearMap.id ℝ ℝ)
   have hclock : HasMFDerivAt (modelWithCornersSelf ℝ ℝ)
       (modelWithCornersSelf ℝ ℝ) (fun r : ℝ ↦ c * (r - a)) s A := by
-    exact HasFDerivAt.hasMFDerivAt_model
+    exact DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model
       (((hasFDerivAt_id s).sub_const a).const_mul c)
   have hcomp := hgamma.hasMFDerivAt.comp s hclock
   have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
@@ -51,7 +95,7 @@ private theorem initialArc_velocity_affine
   rw [hfun] at happ
   apply (tangentSpaceModelContinuousLinearEquiv
     (I := I) (gamma (c * (s - a)))).injective
-  simpa only [lVelocity, tangentLinearMapToModel_apply,
+  simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, tangentLinearMapToModel_apply,
     tangentSpaceModelContinuousLinearEquiv_apply,
     tangentSpaceModelContinuousLinearEquiv_symm_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
@@ -61,10 +105,8 @@ variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem initialArc_exists_geodesic
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -74,7 +116,7 @@ private theorem initialArc_exists_geodesic
       ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 beta ∧
       beta a = q ∧ beta b = y ∧
       ∀ s : ℝ,
-        g.inner (beta s) (lVelocity (I := I) beta s) (lVelocity (I := I) beta s) =
+        g.inner (beta s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s) =
           (riemannianEDistOf (I := I) g q y).toReal ^ 2 / (b - a) ^ 2 := by
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : T3Space M := inferInstance
@@ -91,7 +133,7 @@ private theorem initialArc_exists_geodesic
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have hfin' : riemannianEDist I q y ≠ (⊤ : ENNReal) := by
     rwa [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm] at hfin
-  obtain ⟨v, hvend, hvnorm⟩ := minExp_of_ne_top (I := I) g hEnorm q y hfin'
+  obtain ⟨v, hvend, hvnorm⟩ := DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top (I := I) g hEnorm q y hfin'
   let gamma := intrinsicGeodesic (I := I) g hEnorm q v
   let beta : ℝ → M := fun s ↦ gamma ((b - a)⁻¹ * (s - a))
   have hgamma : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 gamma :=
@@ -112,37 +154,37 @@ private theorem initialArc_exists_geodesic
     exact hvnorm
   have hsq : g.inner q v v =
       (riemannianEDistOf (I := I) g q y).toReal ^ 2 := by
-    rw [← hnorm, Real.sq_sqrt (gInner_self_nonneg (I := I) g q v)]
+    rw [← hnorm, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g q v)]
   refine ⟨beta, hbeta, hstart, hend, ?_⟩
   intro s
   have hvel := initialArc_velocity_affine gamma (b - a)⁻¹ a s
     (hgamma.mdifferentiableAt (by simp))
-  have hspeed := intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q v
+  have hspeed := DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q v
     ((b - a)⁻¹ * (s - a))
   change g.inner (gamma ((b - a)⁻¹ * (s - a)))
-    (lVelocity (I := I) gamma ((b - a)⁻¹ * (s - a)))
-    (lVelocity (I := I) gamma ((b - a)⁻¹ * (s - a))) = g.inner q v v at hspeed
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma ((b - a)⁻¹ * (s - a)))
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma ((b - a)⁻¹ * (s - a))) = g.inner q v v at hspeed
   change g.inner (gamma ((b - a)⁻¹ * (s - a)))
-    (lVelocity (I := I) (fun r ↦ gamma ((b - a)⁻¹ * (r - a))) s)
-    (lVelocity (I := I) (fun r ↦ gamma ((b - a)⁻¹ * (r - a))) s) = _
-  rw [hvel, gInner_smul_self, hspeed, hsq]
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ gamma ((b - a)⁻¹ * (r - a))) s)
+    (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r ↦ gamma ((b - a)⁻¹ * (r - a))) s) = _
+  rw [hvel, SmoothRiemannianMetric.metric_inner_smul_self, hspeed, hsq]
   simp only [div_eq_mul_inv, inv_pow]
   ring
 
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_initial_geodesic_arc_action_le
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 ≤ T) (K : ℝ)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioo (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ B)
+      normSq0S (I := I) (S.metric t) x 4 (S.rm04 t x) ≤ B)
     (hinit : ∀ x : M,
-      normSq0S (I := I) (S.base.metric 0) x 4 (S.base.rm04 0 x) ≤ K ^ 2)
+      normSq0S (I := I) (S.metric 0) x 4 (S.rm04 0 x) ≤ K ^ 2)
     (q y : M) (r : ℝ) (hr : 0 < r)
-    (hy : riemannianEDistOf (I := I) (S.base.metric 0) q y < ENNReal.ofReal r)
+    (hy : riemannianEDistOf (I := I) (S.metric 0) q y < ENNReal.ofReal r)
     (a b : ℝ) (ha : 0 ≤ a) (hab : a < b) (hbT : b ^ 2 ≤ T)
     (hearly : T - a ^ 2 ≤ compactCurvatureControlTime (Module.finrank ℝ E) K) :
     ∃ beta : ℝ → M,
@@ -158,12 +200,12 @@ theorem exists_initial_geodesic_arc_action_le
   let Λ := Real.exp (2 * Q * δ)
   have hΛ : 0 < Λ := Real.exp_pos _
   have hdelta : 0 < b - a := sub_pos.mpr hab
-  have hfin : riemannianEDistOf (I := I) (S.base.metric 0) q y ≠ (⊤ : ENNReal) :=
+  have hfin : riemannianEDistOf (I := I) (S.metric 0) q y ≠ (⊤ : ENNReal) :=
     (hy.trans (ENNReal.ofReal_lt_top)).ne
-  have hd : (riemannianEDistOf (I := I) (S.base.metric 0) q y).toReal ≤ r :=
+  have hd : (riemannianEDistOf (I := I) (S.metric 0) q y).toReal ≤ r :=
     ENNReal.toReal_le_of_le_ofReal hr.le hy.le
   obtain ⟨beta, hbeta, hstart, hend, hspeed⟩ :=
-    initialArc_exists_geodesic (S.base.metric 0) hcomplete q y hfin a b hab
+    initialArc_exists_geodesic (S.metric 0) hcomplete q y hfin a b hab
   have hgeometry := metric_scalar_bounds_from_initial_complete S hS T hT K
     hcomplete hslab hregular hbounded hinit
   have hback : ∀ s ∈ Icc a b,
@@ -186,12 +228,12 @@ theorem exists_initial_geodesic_arc_action_le
   have hpoint : ∀ s ∈ Icc a b, lRegularizedLagrangian S T beta s ≤ C + 2 * s ^ 2 * Q := by
     intro s hs
     have hgeom := hgeometry (T - s ^ 2) (hback s hs)
-    have hspeedle : (S.base.metric 0).inner (beta s)
-        (lVelocity (I := I) beta s) (lVelocity (I := I) beta s) ≤ r ^ 2 / (b - a) ^ 2 := by
+    have hspeedle : (S.metric 0).inner (beta s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s) ≤ r ^ 2 / (b - a) ^ 2 := by
       rw [hspeed s]
       exact div_le_div_of_nonneg_right
         ((sq_le_sq₀ ENNReal.toReal_nonneg hr.le).mpr hd) (sq_nonneg _)
-    have hmetric := ((hgeom.1.2 (beta s) (mem_univ _) (lVelocity (I := I) beta s)).2).trans
+    have hmetric := ((hgeom.1.2 (beta s) (mem_univ _) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s)).2).trans
       (mul_le_mul_of_nonneg_left hspeedle hΛ.le)
     have hscalar : S.scalar (T - s ^ 2) (beta s) ≤ Q :=
       (le_abs_self _).trans (hgeom.2 (beta s))
@@ -217,6 +259,6 @@ theorem exists_initial_geodesic_arc_action_le
   rw [hpoly] at hmono
   exact ⟨beta, hbeta, hstart, hend, hmono⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

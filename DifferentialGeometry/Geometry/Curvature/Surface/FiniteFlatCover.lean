@@ -1,16 +1,67 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+module
 
-/-!
-# Euclidean covers of complete finite flat surfaces
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
+public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
 
-The finite transverse Jacobi equation gives a globally Euclidean Fermi map. Completeness of its
-Euclidean domain gives actual path lifts and the covering property without upgrading the metric.
--/
+open DifferentialGeometry.Topology.Manifold
+
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +70,7 @@ noncomputable section
 open Bundle Set Filter Function
 open scoped Manifold ContDiff Topology InnerProductSpace
 
-namespace DifferentialGeometry.Geometry.FiniteFlatSurface
+namespace DifferentialGeometry.Geometry.Curvature.Surface
 
 private theorem scalarFlatJacobi_nonneg {j : ℝ → ℝ} (hc : Continuous j) (h0 : j 0 = 1)
     (hd0 : deriv j 0 = 0)
@@ -69,8 +120,8 @@ private theorem scalarFlatJacobi {j : ℝ → ℝ} (hc : Continuous j) (h0 : j 0
     hk0 hkDD (s := -s) (by linarith)
   simpa [k] using h
 
-open DifferentialGeometry.Geometry.FiniteSoul
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Comparison.FiniteSoul
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -143,14 +194,69 @@ variable {Z : Type*} [MetricSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 2) �
   [RiemannianBundle (fun x : Z => TangentSpace (𝓡 2) x)]
   [IsRiemannianManifold (𝓡 2) Z] [CompleteSpace Z]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
-
-local instance planeDimension : NeZero (Module.finrank ℝ E2) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable (k : ContMDiffRiemannianMetric (𝓡 2) ((r : ℕ∞ω) + 1) E2
   (TangentSpace (𝓡 2) : Z → Type _))
+
+private theorem flatFermiMap_bilinear_eq_inner
+    (B : E2 →L[ℝ] E2 →L[ℝ] ℝ)
+    (h00 : B (EuclideanSpace.basisFun (Fin 2) ℝ 0)
+      (EuclideanSpace.basisFun (Fin 2) ℝ 0) = 1)
+    (h01 : B (EuclideanSpace.basisFun (Fin 2) ℝ 0)
+      (EuclideanSpace.basisFun (Fin 2) ℝ 1) = 0)
+    (h10 : B (EuclideanSpace.basisFun (Fin 2) ℝ 1)
+      (EuclideanSpace.basisFun (Fin 2) ℝ 0) = 0)
+    (h11 : B (EuclideanSpace.basisFun (Fin 2) ℝ 1)
+      (EuclideanSpace.basisFun (Fin 2) ℝ 1) = 1)
+    (v w : E2) : B v w = inner ℝ v w := by
+  apply bilinear_eq_inner_of_basis B ?_ v w
+  intro i j
+  fin_cases i <;> fin_cases j
+  · exact h00
+  · exact h01
+  · exact h10
+  · exact h11
+
+private theorem flatFermiMap_isInvertible_of_inner_eq
+    (A : E2 →L[ℝ] E2) (B : E2 →L[ℝ] E2 →L[ℝ] ℝ)
+    (h : ∀ v w, B (A v) (A w) = inner ℝ v w) : A.IsInvertible := by
+  have hinj : Function.Injective A := by
+    apply LinearMap.ker_eq_bot.mp
+    rw [LinearMap.ker_eq_bot']
+    intro u hu
+    have hAu : A u = 0 := hu
+    have hz : B (A u) (A u) = 0 :=
+      (congrArg (fun v : E2 => B v v) hAu).trans (map_zero _)
+    exact inner_self_eq_zero.mp ((h u u).symm.trans hz)
+  exact ⟨(LinearEquiv.ofBijective A.toLinearMap
+    ⟨hinj, LinearMap.injective_iff_surjective.mp hinj⟩).toContinuousLinearEquiv, rfl⟩
+
+private theorem flatFermiMap_bilinear_eq_inner_of_orthonormal_basis
+    (b : Module.Basis (Fin 2) ℝ E2)
+    (hb : ∀ i j, inner ℝ (b i) (b j) = if i = j then 1 else 0)
+    (B : E2 →L[ℝ] E2 →L[ℝ] ℝ)
+    (h00 : B (b 0) (b 0) = 1) (h01 : B (b 0) (b 1) = 0)
+    (h10 : B (b 1) (b 0) = 0) (h11 : B (b 1) (b 1) = 1)
+    (v w : E2) : B v w = inner ℝ v w := by
+  have hB : ∀ i j, B (b i) (b j) = inner ℝ (b i) (b j) := by
+    intro i j
+    rw [hb]
+    fin_cases i <;> fin_cases j
+    · exact h00
+    · exact h01
+    · exact h10
+    · exact h11
+  have he : B.toLinearMap = (innerSL ℝ).toLinearMap := by
+    apply b.ext
+    intro i
+    have hi : (B (b i)).toLinearMap = (innerSL ℝ (b i)).toLinearMap := by
+      apply b.ext
+      intro j
+      exact hB i j
+    exact DFunLike.ext _ _ fun x => congrArg (fun L => L x) hi
+  exact congrArg (fun L => L v w) he
 
 theorem exists_flatFermiMap (hr : 3 ≤ r)
     (hnorm : ∀ (x : Z) (v : TangentSpace (𝓡 2) x),
@@ -172,56 +278,51 @@ theorem exists_flatFermiMap (hr : 3 ≤ r)
     intro i j
     simpa only [v, Fin.cast_inj] using hv₀ (Fin.cast hdq.symm i) (Fin.cast hdq.symm j)
   let p : TangentBundle (𝓡 2) Z := ⟨q, v 0⟩
-  have hp : k.inner p.proj p.snd p.snd = 1 := by simp [p, hv]
+  have hp : k.inner p.proj p.snd p.snd = 1 := hv 0 0
   obtain ⟨ξ, hξ0, hξpar, hξc, hξ⟩ := exists_parallel_unit_normal_geodesicFlow k hr1 hnorm p
-    (v 1) (by simp [p, hv]) (by simp [p, hv])
-  have hV : ∀ t ∈ (univ : Set ℝ), ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 2).tangent r
-      (fun t => (⟨(k.geodesicFlow p t).proj, ξ t⟩ : TangentBundle (𝓡 2) Z)) t := by
-    intro t ht
-    exact contMDiffAt_unitNormal_dim_two k hr1 (by simp) p
-      (fun t => by rw [hdom]; exact mem_univ _) hp isOpen_univ hξc.continuousOn
-      (fun t ht => (hξ t).1) (fun t ht => (hξ t).2) ht
+    (v 1) (hv 1 1) (hv 1 0)
   let b := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
+  have hb : ∀ i j, inner ℝ (b i) (b j) = if i = j then 1 else 0 :=
+    fun i j => (EuclideanSpace.basisFun (Fin 2) ℝ).inner_eq_ite i j
+  clear_value b
   let f : E2 → Z := shiftChart k p ξ b
-  have hf : ContMDiff (𝓡 2) (𝓡 2) r f := by
-    have hc := contMDiffOn_shiftChart k b hr1 hdom p hV
-    simpa only [Set.prod_univ, Set.preimage_univ, contMDiffOn_univ] using hc
   have hf0 : f 0 = q := by
     change transverseShift k p ξ (finTwoCoords b 0) = q
     rw [map_zero]
     change (k.geodesicFlow
       (⟨(k.geodesicFlow p 0).proj, ξ 0⟩ : TangentBundle (𝓡 2) Z) 0).proj = q
     rw [k.geodesicFlow_zero hr1, k.geodesicFlow_zero hr1]
+  clear_value p
+  have hV : ∀ t ∈ (univ : Set ℝ), ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 2).tangent r
+      (fun t => (⟨(k.geodesicFlow p t).proj, ξ t⟩ : TangentBundle (𝓡 2) Z)) t := by
+    intro t ht
+    exact contMDiffAt_unitNormal_dim_two k hr1 finrank_euclideanSpace_fin p
+      (fun t => by rw [hdom]; exact mem_univ _) hp isOpen_univ hξc.continuousOn
+      (fun t ht => (hξ t).1) (fun t ht => (hξ t).2) ht
+  have hf : ContMDiff (𝓡 2) (𝓡 2) r f := by
+    have hc := contMDiffOn_shiftChart k b hr1 hdom p hV
+    simpa only [Set.prod_univ, Set.preimage_univ, contMDiffOn_univ] using hc
   have hi : ∀ x v w, k.inner (f x) (mfderiv (𝓡 2) (𝓡 2) f x v)
       (mfderiv (𝓡 2) (𝓡 2) f x w) = inner ℝ v w := by
     intro x u w
-    apply bilinear_eq_inner_of_basis (shiftCoeff k p ξ b x) ?_ u w
     obtain ⟨h00, h01, h11⟩ := shiftCoeff_structure k b hr2 hdom p isOpen_univ hV
       (fun t ht => (hξ t).1) (fun t ht => (hξ t).2) (y := x) (by simp)
-    have hG := transverseSpeedSq_eq_one_of_flat k hr (by simp) hdom p hp hξc
+    have hG := transverseSpeedSq_eq_one_of_flat k hr finrank_euclideanSpace_fin hdom p hp hξc
       (fun t => (hξ t).1) (fun t => (hξ t).2) hflat
       (finTwoCoords b x).1 (finTwoCoords b x).2
-    rw [Prod.mk.eta] at hG
-    intro i j
-    fin_cases i <;> fin_cases j
-    · exact h00.trans hG
-    · exact h01
-    · exact (k.symm _ _ _).trans h01
-    · exact h11
+    have h10 : shiftCoeff k p ξ b x (b 1) (b 0) = 0 :=
+      (k.symm (f x)
+        (mfderiv (𝓡 2) (𝓡 2) f x (b 1))
+        (mfderiv (𝓡 2) (𝓡 2) f x (b 0))).trans h01
+    let B : E2 →L[ℝ] E2 →L[ℝ] ℝ := shiftCoeff k p ξ b x
+    change B u w = inner ℝ u w
+    exact flatFermiMap_bilinear_eq_inner_of_orthonormal_basis b hb B
+      (h00.trans hG) h01 h10 h11 u w
+  clear_value f
   have hinv : ∀ x, (mfderiv (𝓡 2) (𝓡 2) f x).IsInvertible := by
     intro x
-    have hker : Function.Injective (mfderiv (𝓡 2) (𝓡 2) f x) := by
-      apply LinearMap.ker_eq_bot.mp
-      rw [LinearMap.ker_eq_bot']
-      intro u hu
-      have hh := hi x u u
-      have hz : mfderiv (𝓡 2) (𝓡 2) f x u = 0 := hu
-      have hzero : k.inner (f x) (mfderiv (𝓡 2) (𝓡 2) f x u)
-          (mfderiv (𝓡 2) (𝓡 2) f x u) = 0 :=
-        (congrArg (fun v => k.inner (f x) v v) hz).trans (by simp)
-      exact inner_self_eq_zero.mp (hh.symm.trans hzero)
-    exact ⟨(LinearEquiv.ofBijective (mfderiv (𝓡 2) (𝓡 2) f x).toLinearMap
-      ⟨hker, LinearMap.injective_iff_surjective.mp hker⟩).toContinuousLinearEquiv, rfl⟩
+    exact flatFermiMap_isInvertible_of_inner_eq (mfderiv (𝓡 2) (𝓡 2) f x)
+      (k.inner (f x)) (hi x)
   have hloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) r f := by
     have hc := hf.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv isOpen_univ
       (by exact_mod_cast hr1) (fun x hx => hinv x)
@@ -421,4 +522,4 @@ theorem exists_euclideanCover_of_finite_flat (hr : 3 ≤ r)
 
 end Plane
 
-end DifferentialGeometry.Geometry.FiniteFlatSurface
+end DifferentialGeometry.Geometry.Curvature.Surface

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexStratum
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexStratum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,12 +10,11 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -20,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -64,22 +66,20 @@ theorem isInnerDirection_iff {g : SmoothRiemannianMetric I M}
         intrinsicGeodesic (I := I) g hEnorm p v s ∈ maxSliceLocus I C := by
   simp only [IsInnerDirection, expMapIntrinsic_smul_eq_intrinsicGeodesic]
 
-
-
 theorem exists_nearest_relBoundary
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCcomp : IsCompact C)
     (hne : (relBoundary I C).Nonempty) (q : M) :
     ∃ z ∈ relBoundary I C, dist q z = Metric.infDist q (relBoundary I C) := by
   have hclosed : IsClosed (relBoundary I C) := isClosed_relBoundary hEnorm hC hCcomp.isClosed
   have hcomp : IsCompact (relBoundary I C) :=
-    hCcomp.of_isClosed_subset hclosed relBoundary_subset
+    hCcomp.of_isClosed_subset hclosed sdiff_subset
   obtain ⟨z, hz, hdist⟩ := hcomp.exists_infDist_eq_dist hne q
   exact ⟨z, hz, hdist.symm⟩
 
 theorem infDist_relBoundary_pos
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
     (hne : (relBoundary I C).Nonempty) {q : M} (hq : q ∈ maxSliceLocus I C) :
     0 < Metric.infDist q (relBoundary I C) :=
   ((isClosed_relBoundary hEnorm hC hCclosed).notMem_iff_infDist_pos hne).1
@@ -101,8 +101,6 @@ theorem ball_inter_subset_maxSliceLocus {C : Set M} (x : M) {ρ : ℝ}
     rw [dist_comm]
     exact hyb
   linarith
-
-
 
 omit [T2Space (TangentBundle I M)] in
 theorem eventually_mem_maxSliceLocus_of_inner_pos
@@ -133,11 +131,9 @@ theorem eventually_mem_maxSliceLocus_of_inner_pos
   rw [Metric.mem_ball, dist_comm]
   exact hlt
 
-
-
 theorem eventually_not_mem_maxSliceLocus_of_back
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C)
     {p : M} (hp : p ∈ relBoundary I C) {v : TangentSpace I p}
     (hback : ∀ᶠ s in 𝓝[>] (0 : ℝ),
       intrinsicGeodesic (I := I) g hEnorm p v (-s) ∈ maxSliceLocus I C) :
@@ -148,7 +144,7 @@ theorem eventually_not_mem_maxSliceLocus_of_back
   have hcont : Continuous (intrinsicGeodesic (I := I) g hEnorm p v) :=
     intrinsicGeodesic_continuous (I := I) g hEnorm p v
   have hchord := minJoin_intrinsicGeodesic_near (I := I) (g := g) (hEnorm := hEnorm) v 0
-    (standardDiagonalInverseBranch (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p v 0))
+    (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p v 0))
   have hmap : Tendsto
       (fun st : ℝ × ℝ => (intrinsicGeodesic (I := I) g hEnorm p v st.1,
         intrinsicGeodesic (I := I) g hEnorm p v st.2)) (𝓝 ((0 : ℝ), (0 : ℝ))) (𝓝 (p, p)) := by
@@ -163,7 +159,7 @@ theorem eventually_not_mem_maxSliceLocus_of_back
           intrinsicGeodesic (I := I) g hEnorm p v 0)) := hcc.tendsto _
     rwa [hzero] at hpair
   have hpair := hmap.eventually
-    (maxSliceLocus_pair (C := C) hEnorm hC (standardDiagonalInverseBranch (I := I) g hEnorm p))
+    (maxSliceLocus_pair (C := C) hEnorm hC (Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm p))
   obtain ⟨J₁, J₂, hJ₁, h0J₁, hJ₂, h0J₂, hsub⟩ := mem_nhds_prod_iff'.1 (hchord.and hpair)
   have hJneg : ∀ᶠ s in 𝓝[>] (0 : ℝ), -s ∈ J₁ := by
     refine Eventually.filter_mono nhdsWithin_le_nhds ?_
@@ -178,7 +174,7 @@ theorem eventually_not_mem_maxSliceLocus_of_back
   have hsum : (0 : ℝ) < s + ε := by linarith
   have ht0 : s / (s + ε) ∈ Ioc (0 : ℝ) 1 :=
     ⟨div_pos hspos hsum, (div_le_one hsum).2 (by linarith)⟩
-  have hpN : minJoin (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p v s)
+  have hpN : Comparison.Convexity.minJoin (I := I) g hEnorm (intrinsicGeodesic (I := I) g hEnorm p v s)
       (intrinsicGeodesic (I := I) g hEnorm p v (-ε)) (s / (s + ε)) ∈ maxSliceLocus I C :=
     hjoin hεN (maxSliceLocus_subset hsN) _ ht0
   rw [hgood (s / (s + ε))] at hpN
@@ -188,13 +184,11 @@ theorem eventually_not_mem_maxSliceLocus_of_back
   rw [harg, hzero] at hpN
   exact hp.2 hpN
 
-
-
 theorem eventually_not_mem_maxSliceLocus_of_inner_neg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C)
     {p q : M} (hp : p ∈ relBoundary I C) {l : ℝ} (hl : 0 < l)
     {u v : TangentSpace I p} (hu : g.inner p u u = 1) (hv : g.inner p v v = 1)
     (hq : intrinsicGeodesic (I := I) g hEnorm p u l = q) (hpq : dist p q = l)
@@ -204,7 +198,7 @@ theorem eventually_not_mem_maxSliceLocus_of_inner_neg
     ∀ᶠ s in 𝓝[>] (0 : ℝ),
       intrinsicGeodesic (I := I) g hEnorm p v s ∉ maxSliceLocus I C := by
   have hnegv : g.inner p (-v) (-v) = 1 := by
-    rw [← neg_one_smul ℝ v, gInner_smul_self (I := I) g p (-1) v, hv]
+    rw [← neg_one_smul ℝ v, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p (-1) v, hv]
     norm_num
   have hnegu : 0 < g.inner p u (-v) := by
     have hmapneg : g.inner p u (-v) = -g.inner p u v := by
@@ -225,7 +219,7 @@ theorem not_isInnerDirection_of_inner_neg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : Soul.SoulConvexCore.IsTotallyConvex (I := I) g C)
     {p q : M} (hp : p ∈ relBoundary I C) {l : ℝ} (hl : 0 < l)
     {u v : TangentSpace I p} (hu : g.inner p u u = 1) (hv : g.inner p v v = 1)
     (hq : intrinsicGeodesic (I := I) g hEnorm p u l = q) (hpq : dist p q = l)
@@ -240,4 +234,4 @@ theorem not_isInnerDirection_of_inner_neg
   obtain ⟨s, hs, hns⟩ := (hmem.and hout).exists
   exact hns hs
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison

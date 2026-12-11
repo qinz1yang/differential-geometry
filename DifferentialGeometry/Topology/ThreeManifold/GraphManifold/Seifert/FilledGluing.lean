@@ -1,36 +1,141 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+module
 
-/-!
-# Gluing the filling solid torus into the pants
+public import DifferentialGeometry.Topology.Combinatorics.FinTwo
+import DifferentialGeometry.Topology.Manifold.InteriorConnected
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-Chapter 6, packet K06c, third part. The matching is `linearTorusDiffeomorph` of
-`!![-p, a; -q, b]` (`matching`), whose inverse `!![-b, a; -q, p]` is the angular part of
-`coneLift` on the outward collar of the hole about `3/2` (`coneLift_productCollar`). Both the
-collar of the solid torus and the collar of the hole are then restrictions of the single signed
-map `seamPoint (t, s) = (seamRadius p s t₁, t₂)` (`solidCollar_val_eq`,
-`coneLift_productCollar_matching`). The boundary gluing `gluing` of `FilledCut` identifies the
-solid-torus side `leftTorus t` with `rightTorus (matching t)`; the fold identifies exactly the
-glued points (`filledFold_eq_iff_rel`) and is onto, so it descends to `filledReconstruction`. The
-cut carrier has two pieces (`filledComponents`), its boundary is the two sides of the seam and the
-two free tori `cutExternal` (`cut_boundary`), and the boundary of the filled carrier is the image of
-the free tori `external` (`filled_boundary`), carried by `outerLift`, the restriction of
-`coneLift` away from the filled hole. The seam is `seam`, and `filledInteriorDiffeomorph`
-identifies the interior of the cut carrier with the complement of the boundary and the seam torus.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling
 
-namespace ConeFilling
+
 
 variable (c : ConeFilling)
 
@@ -257,9 +362,6 @@ theorem planarCenter_one : planarCenter 3 (1 : Fin 3) = 3 / 2 := by simp [planar
 
 theorem planarRadius_one : planarRadius (1 : Fin 3) = 1 / 2 := by simp [planarRadius]
 
-theorem fin_three_cases (j : Fin 3) : j = 0 ∨ j = 1 ∨ j = 2 := by
-  fin_cases j <;> simp
-
 theorem productCollar_one_target {a : productSet.{u} 3}
     (ha : ‖a.val.1.down - ((3 / 2 : ℝ) : ℂ)‖ = 1 / 2) :
     a ∈ (productCollar.{u} 3 (Or.inr rfl) 1).target := by
@@ -278,7 +380,7 @@ theorem exists_productCollar_one {a : productSet.{u} 3}
     change Manifold.halfSpaceOneLift (4 * (planarSign (1 : Fin 3) *
       (‖a.val.1.down - planarCenter 3 1‖ - planarRadius (1 : Fin 3)))) = halfZero
     rw [planarSign_one, planarCenter_one, planarRadius_one, ha, sub_self, mul_zero, mul_zero,
-      ← halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+      ← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift 0 le_rfl]
     rfl
   exact ⟨(P.symm a).1, by rw [← h2]; exact P.right_inv hmem⟩
 
@@ -444,7 +546,7 @@ theorem exists_externalPort {j : Fin 3} (hj : j ≠ 1) : ∃ i, externalPort i =
   · exact absurd rfl hj
   · exact ⟨1, rfl⟩
 
-def cutExternal : BoundaryTori c.filledCutCarrier.{u} 2 where
+def cutExternal : Geometrization.GraphPresentation.BoundaryTori c.filledCutCarrier.{u} 2 where
   collar i := (productCollar 3 (Or.inr rfl) (externalPort i)).trans partialDiffeomorphSumInl
   source_eq i := by
     change (productCollar.{u} 3 (Or.inr rfl) (externalPort i)).source ∩ _ ⁻¹' univ = _
@@ -476,14 +578,14 @@ theorem productCollar_ne {j k : Fin 3} (hjk : j ≠ k) (t s : Torus) :
   have h1 := productCollar_mem_target j t
   rw [h] at h1
   exact Set.disjoint_left.mp ((productBoundaryTori.{u} 3 (Or.inr rfl)).disjoint hjk) h1
-    (productCollar_mem_target k s)
+    (productCollar_mem_target.{u} k s)
 
 theorem cut_boundary : (𝓡∂ 3).boundary FilledCut.{u} =
     (⋃ i, c.gluing.block i) ∪ c.cutExternal.image := by
   rw [gluing_block]
   ext x
   change (𝓡∂ 3).IsBoundaryPoint x ↔ _
-  simp only [mem_union, mem_range, BoundaryTori.image, mem_iUnion, cutExternal_torusMap]
+  simp only [mem_union, mem_range, Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, cutExternal_torusMap]
   rcases x with a | b
   · rw [cut_isBoundaryPoint_inl_iff, productSet_isBoundaryPoint_iff']
     constructor
@@ -512,7 +614,7 @@ theorem cut_external_disjoint :
     Disjoint (⋃ i, c.gluing.{u}.block i) c.cutExternal.image := by
   rw [gluing_block, Set.disjoint_left]
   rintro x hx hy
-  simp only [BoundaryTori.image, mem_iUnion, mem_range, cutExternal_torusMap] at hy
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, mem_range, cutExternal_torusMap] at hy
   obtain ⟨i, s, rfl⟩ := hy
   rcases hx with ⟨t, ht⟩ | ⟨t, ht⟩
   · exact Sum.inl_ne_inr ht.symm
@@ -520,11 +622,6 @@ theorem cut_external_disjoint :
 
 def filledPieces : Fin 2 → TopologicalSpace.Opens FilledCut.{u} :=
   ![⟨range Sum.inl, isOpen_range_inl⟩, ⟨range Sum.inr, isOpen_range_inr⟩]
-
-theorem isConnected_interior_of_connected {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] [ConnectedSpace M] :
-    IsConnected ((𝓡∂ 3).interior M) :=
-  ⟨Manifold.dense_manifold_interior.nonempty, Manifold.isPreconnected_manifold_interior⟩
 
 theorem filledPieceInterior_zero :
     ((c.filledCutCarrier.{u}.pieceInterior (filledPieces 0) :
@@ -577,12 +674,12 @@ abbrev filledComponents : c.filledCutCarrier.{u}.Components where
       change IsConnected (c.filledCutCarrier.{u}.pieceInterior (filledPieces 0) :
         Set c.filledCutCarrier.{u}.Carrier)
       rw [filledPieceInterior_zero]
-      exact isConnected_interior_of_connected.image _ continuous_inl.continuousOn
+      exact ModelWithCorners.isConnected_interior.image _ continuous_inl.continuousOn
     · apply isConnected_iff_connectedSpace.mp
       change IsConnected (c.filledCutCarrier.{u}.pieceInterior (filledPieces 1) :
         Set c.filledCutCarrier.{u}.Carrier)
       rw [filledPieceInterior_one]
-      exact isConnected_interior_of_connected.image _ continuous_inr.continuousOn
+      exact ModelWithCorners.isConnected_interior.image _ continuous_inr.continuousOn
 
 def outerSet : Set (PlaneLift.{u} × Circle) := {x | 1 / 2 < ‖x.1.down - ((3 / 2 : ℝ) : ℂ)‖}
 
@@ -624,10 +721,10 @@ theorem far_of_mem_target {j : Fin 3} (hj : j ≠ 1) {x : productSet.{u} 3}
     (hx : x ∈ (productCollar 3 (Or.inr rfl) j).target) :
     5 / 4 < ‖x.val.1.down - ((3 / 2 : ℝ) : ℂ)‖ := by
   change planarSign j * (‖x.val.1.down - planarCenter 3 j‖ - planarRadius j) < 1 / 4 at hx
-  have hb := norm_sub_real_bounds x.val.1.down (3 / 2)
+  have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds x.val.1.down (3 / 2)
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hb
   have h2 := norm_add_three_halves_ge x.val.1.down
-  rcases fin_three_cases j with rfl | rfl | rfl
+  rcases Fin.eq_zero_or_eq_one_or_eq_two j with rfl | rfl | rfl
   · rw [show planarSign (0 : Fin 3) = -1 by simp [planarSign],
       show planarCenter 3 (0 : Fin 3) = 0 by simp [planarCenter],
       show planarRadius (0 : Fin 3) = 3 by simp [planarRadius], Complex.ofReal_zero,
@@ -662,13 +759,10 @@ theorem externalCollar_apply_val (i : Fin 2) {p : Torus × EuclideanHalfSpace 1}
   c.outerLift_apply_val _ (c.mem_outerAmbient_source_of
     (lt_trans (by norm_num) (productCollar_far i hp)))
 
-theorem fin_two_cases (i : Fin 2) : i = 0 ∨ i = 1 := by
-  fin_cases i <;> simp
-
 theorem filledFunction_planarCircleMap (i : Fin 2) (t : Circle) :
     filledFunction (planarCircleMap 3 (externalPort i) t) = 0 := by
   unfold filledFunction
-  rcases fin_two_cases i with rfl | rfl
+  rcases Fin.eq_zero_or_eq_one i with rfl | rfl
   · refine mul_eq_zero_of_left ?_ _
     rw [sqDist_eq_zero_iff 0 (by norm_num), sub_zero, show externalPort 0 = 0 from rfl]
     simp [planarCircleMap, planarCenter, planarRadius]
@@ -684,7 +778,7 @@ theorem conePoint_externalCollar_zero (i : Fin 2) (t : Torus) :
       (productCollar_far i (zero_mem_halfCollarSource t)))).1]
   exact planarCollar_zero_val (Or.inr rfl) _ t.1
 
-def external : BoundaryTori c.filledCarrier.{u} 2 where
+def external : Geometrization.GraphPresentation.BoundaryTori c.filledCarrier.{u} 2 where
   collar := c.externalCollar
   source_eq := c.externalCollar_source
   boundary_zero i t := by
@@ -701,7 +795,7 @@ theorem filled_boundary : (𝓡∂ 3).boundary c.filledSet.{u} = c.external.imag
   ext y
   change (𝓡∂ 3).IsBoundaryPoint y ↔ _
   rw [filledSet_isBoundaryPoint_iff]
-  simp only [BoundaryTori.image, mem_iUnion, mem_range]
+  simp only [Geometrization.GraphPresentation.BoundaryTori.image, mem_iUnion, mem_range]
   constructor
   · intro hy
     have h3 : 3 < ‖y.val.1.down‖ := by
@@ -870,6 +964,6 @@ theorem external_seam_disjoint (i : Fin 2) :
   unfold seamDepth at h1
   linarith
 
-end ConeFilling
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFilling

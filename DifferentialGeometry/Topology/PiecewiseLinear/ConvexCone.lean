@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
-import DifferentialGeometry.Analysis.Convex.CompactFrontier
+module
+
+public import DifferentialGeometry.Analysis.Convex.CompactFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
+
+public section
 
 open Set Topology
 
@@ -31,7 +35,7 @@ theorem isConeBase_of_space_subset_frontier_convex
     have hle : f y ≤ f x := (closure_minimal hsub hclosed) (hclosure.symm ▸ hy)
     exact sub_nonneg.mpr hle
   have hcenter (s : L.faces) : (s : Finset E).centroid ℝ id ∈ frontier C :=
-    hLC (L.convexHull_subset_space s.property (openSimplex_subset_convexHull _
+    hLC (L.convexHull_subset_space s.property (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _
       (centroid_mem_openSimplex (L.nonempty_of_mem_faces s.property))))
   choose A hpA hnonneg hzero using fun s : L.faces => hsep _ (hcenter s)
   apply isConeBase_of_affine_halfSpaces A L
@@ -39,7 +43,7 @@ theorem isConeBase_of_space_subset_frontier_convex
   intro s hs
   refine ⟨⟨s, hs⟩, fun v hv => ?_⟩
   have hcent := centroid_mem_openSimplex (L.nonempty_of_mem_faces hs)
-  have hcentC := openSimplex_subset_convexHull s hcent
+  have hcentC := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hcent
   have hpos : 0 < weights s (s.centroid ℝ id) v :=
     (mem_openSimplex_self_iff (L.indep hs) hcentC).mp hcent v hv
   have hsum : ∑ w ∈ s, weights s (s.centroid ℝ id) w * A ⟨s, hs⟩ w = 0 := by
@@ -103,5 +107,34 @@ theorem coneComplex_space_eq_of_convex [DecidableEq E] {C : Set E}
     refine Or.inr ⟨p + r • (x - p), hL.symm ▸ hz, r⁻¹, inv_pos.mpr hr0,
       (inv_le_one₀ hr0).mpr hr, ?_⟩
     rw [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ hr0.ne', one_smul, add_sub_cancel]
+
+
+theorem isConeBase_of_forall_eq_zero_of_ne (K : Geometry.SimplicialComplex ℝ E)
+    (ℓ : E →ₗ[ℝ] ℝ) {a : E} (hK : ∀ x ∈ K.space, ℓ x = 0) (ha : ℓ a ≠ 0) :
+    IsConeBase a K := by
+  classical
+  refine ⟨fun h => ha (hK a h), ?_, ?_⟩
+  · intro σ hσ
+    have haσ : a ∉ σ := fun h =>
+      ha (hK a (K.convexHull_subset_space hσ (subset_convexHull ℝ _ (Finset.mem_coe.mpr h))))
+    have h := (affineIndependent_insert_iff haσ (K.indep hσ)).mpr (by
+      rintro ⟨c, -, hc⟩
+      have h2 := congrArg ℓ hc
+      rw [map_sum] at h2
+      refine ha (h2.symm.trans (Finset.sum_eq_zero fun v hv => ?_))
+      rw [map_smul,
+        hK v (K.convexHull_subset_space hσ (subset_convexHull ℝ _ (Finset.mem_coe.mpr hv))),
+        smul_zero])
+    refine AffineIndependent.mono (t := ((insert a σ : Finset E) : Set E)) h ?_
+    rw [Finset.coe_insert]
+  · intro x hx y hy t _ hyx
+    have h1 := congrArg ℓ hyx
+    rw [map_add, map_smul, map_sub, hK x hx, hK y hy, smul_eq_mul] at h1
+    have ht : t = 1 := by
+      have : (1 - t) * ℓ a = 0 := by linarith
+      rcases mul_eq_zero.mp this with h | h
+      · linarith
+      · exact absurd h ha
+    rw [hyx, ht, one_smul, add_sub_cancel]
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -3,16 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.CollaredCover
-import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+module
+
+public import DifferentialGeometry.Topology.Connected.CollaredCover
+public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
+
+public section
 
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open VanKampen
 
@@ -23,7 +24,7 @@ noncomputable def zeroSection : C(S, c.range) :=
   ⟨fun s => c.homeomorphRange (s, 0),
     c.homeomorphRange.continuous.comp (continuous_id.prodMk continuous_const)⟩
 
-theorem zeroSection_coe (s : S) : (c.zeroSection s).val = e s := c.zero_eq s
+private theorem zeroSection_coe (s : S) : (c.zeroSection s).val = e s := c.zero_eq s
 
 noncomputable def rangeHomotopyEquiv : c.range ≃ₕ S :=
   c.homeomorphRange.symm.toHomotopyEquiv.trans
@@ -39,7 +40,7 @@ theorem bijective_fundamentalGroup_map_zeroSection (s : S) :
   bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse c.rangeHomotopyEquiv
     c.zeroSection c.rangeHomotopyEquiv_zeroSection s
 
-def domainBoundaryInclusion {P : Set X} (hP : Set.range e ⊆ P) : C(S, P) :=
+@[expose] def domainBoundaryInclusion {P : Set X} (hP : Set.range e ⊆ P) : C(S, P) :=
   ⟨fun s => ⟨e s, hP ⟨s, rfl⟩⟩, c.continuous_e.subtype_mk _⟩
 
 theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover
@@ -93,13 +94,15 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover
         (FundamentalGroup.map z s g)) = 1 := by
     have h := hnull
     rw [← hcomp] at h
-    change Path.Homotopic.Quotient.map g _ = .refl _ at h
+    replace h := congrArg CategoryTheory.End.asHom h
+    change Path.Homotopic.Quotient.map g.toPath
+      ((subsetToAmbient U).comp ((interToLeft U V).comp z)) = .refl _ at h
     rw [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_comp] at h
     change FundamentalGroup.mapOfEq (subsetToAmbient U) rfl
       (FundamentalGroup.mapOfEq (interToLeft U V) rfl (FundamentalGroup.map z s g)) = 1
     rw [eq_of_heq (fundamentalGroup_mapOfEq_heq_map _ _ _ rfl _),
       eq_of_heq (fundamentalGroup_mapOfEq_heq_map _ _ _ rfl _)]
-    exact h
+    exact CategoryTheory.End.ext h
   have hPcomp : (d.domainRetraction hdP).comp ((interToLeft U V).comp z) =
       c.domainBoundaryInclusion (hmeet.symm.subset.trans inter_subset_left) := by
     apply ContinuousMap.ext
@@ -123,10 +126,11 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover
     obtain ⟨a, ha⟩ := hzbij.2 q
     refine ⟨a, fun h => hq (ha.symm.trans (h ▸ map_one _)), ?_⟩
     rw [← hf]
-    change Path.Homotopic.Quotient.map a _ = .refl _
+    apply CategoryTheory.End.ext
+    change Path.Homotopic.Quotient.map a.toPath (r.comp (i.comp z)) = .refl _
     rw [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_comp]
-    change FundamentalGroup.map r _ (FundamentalGroup.map i (z s)
-      (FundamentalGroup.map z s a)) = 1
+    change (FundamentalGroup.map r _ (FundamentalGroup.map i (z s)
+      (FundamentalGroup.map z s a))).asHom = (1 : FundamentalGroup Z _).asHom
     rw [ha, hqn, map_one]
   rcases exists_nontrivial_fundamentalGroup_kernel_of_open_cover U V hU hV hUV
       (z s).val (z s).property (FundamentalGroup.map z s g) hzg hzgnull with
@@ -139,4 +143,4 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover
       ((eq_of_heq (fundamentalGroup_mapOfEq_heq_map _ _ _ rfl q)).symm.trans hqn)
     exact ⟨a, ha, Or.inr han⟩
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

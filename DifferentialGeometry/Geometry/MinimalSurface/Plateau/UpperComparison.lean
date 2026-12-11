@@ -1,19 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
-import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskFirstVariation
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
@@ -22,9 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M]
-
-
-
 
 theorem SmoothDiskExtension.leastSpanningArea_le
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : lipschitzContractibleLoop g}
@@ -38,12 +30,9 @@ theorem SmoothDiskExtension.leastSpanningArea_le
       g hγ hσ htrace (hu.lipschitz g)
   exact (leastSpanningArea_le_competitor g γ hv).trans_eq harea
 
-
-
-
 theorem IsConformalMinimizingDisk.isotopy_upper_comparison
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {γ : ∀ t, lipschitzContractibleLoop (G t)}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun r : ℝ => (γ t₀).val.val (r : loopCircle)))
     {u : C(closedDisk, M)} {σ : C(loopCircle, loopCircle)} {U : ℂ → M}

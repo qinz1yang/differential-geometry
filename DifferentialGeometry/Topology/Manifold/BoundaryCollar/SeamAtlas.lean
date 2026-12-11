@@ -1,16 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Collar.Attachment
-import DifferentialGeometry.Topology.Manifold.Collar.SeamDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.Collar.Attachment
+public import DifferentialGeometry.Topology.Manifold.Collar.SeamDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+
+public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
-
-local instance : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
 
 theorem exists_boundaryAttachment_signed_seam
     {n : ℕ} {M : Type*} [TopologicalSpace M]
@@ -22,7 +25,7 @@ theorem exists_boundaryAttachment_signed_seam
       ∃ (c : C(BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) ε, M))
         (hzero : ∀ p, c (p, ⟨0, ⟨le_rfl, hε.le⟩⟩) = boundaryInclusion (𝓡∂ (n + 1)) M p),
         IsClosedEmbedding c ∧
-        ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1)) (𝓡∂ (n + 1)) ∞ c ∧
+        ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1)) (𝓡∂ (n + 1)) ∞ c ∧
         ∃ a : Icc (0 : ℝ) ε, 0 < a.val ∧ 2 * a.val < ε ∧
           let f : C(BoundaryManifold (𝓡∂ (n + 1)) M, M) :=
             ⟨boundaryInclusion (𝓡∂ (n + 1)) M, continuous_subtype_val⟩
@@ -32,7 +35,7 @@ theorem exists_boundaryAttachment_signed_seam
             ∃ D : Diffeomorph (𝓡∂ (n + 1)) (𝓡∂ (n + 1))
                 (BoundaryAttachment (M := M) (𝓡∂ (n + 1))) M ∞,
               ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) ∞ (attachmentOriginal (M := M) (𝓡∂ (n + 1))) ∧
-              ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+              ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
                 (𝓡∂ (n + 1)) ∞ (attachmentProduct (M := M) (𝓡∂ (n + 1))) ∧
               (∀ p, D (attachmentProduct (𝓡∂ (n + 1)) (p, 1)) = boundaryInclusion (𝓡∂ (n + 1)) M p) ∧
               (𝓡∂ (n + 1)).boundary (BoundaryAttachment (M := M) (𝓡∂ (n + 1))) =
@@ -45,7 +48,7 @@ theorem exists_boundaryAttachment_signed_seam
                 (Z : Set _) = DifferentialGeometry.Topology.Collar.attachmentSeam f c a hzero '' (U : Set _) ∧
                 range (fun p : BoundaryManifold (𝓡∂ (n + 1)) M =>
                   attachmentOriginal (𝓡∂ (n + 1)) p.val) ⊆ Z ∧
-                ∃ d : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+                ∃ d : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
                     (𝓡∂ (n + 1)) U Z ∞,
                   (∀ q : U, (d q : BoundaryAttachment (M := M) (𝓡∂ (n + 1))) =
                     DifferentialGeometry.Topology.Collar.attachmentSeam f c a hzero q.val) ∧
@@ -56,19 +59,19 @@ theorem exists_boundaryAttachment_signed_seam
   let _ : Fact ((0 : ℝ) < ε) := ⟨hε⟩
   let I := 𝓡∂ (n + 1)
   let B := BoundaryManifold I M
-  let J := (HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
+  let J := (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
   let _ : CompactSpace B := isCompact_iff_compactSpace.mp hK
   let r := δ / 4
-  have hr : 0 < r := by dsimp [r]; positivity
-  have hrε : 2 * r < ε := by dsimp [r]; linarith
-  have hrδ : 2 * r < δ := by dsimp [r]; linarith
+  have hr : 0 < r := by dsimp [r]; linarith only [hδ]
+  have hrε : 2 * r < ε := by dsimp [r]; linarith only [hδε, hδ]
+  have hrδ : 2 * r < δ := by dsimp [r]; linarith only [hδ]
   let f : C(B, M) := ⟨boundaryInclusion I M, continuous_subtype_val⟩
   obtain ⟨a, ha, har, σ, _, _, _, _, _, hnear, _, h, hO, hP, hOs, hPs⟩ :=
     DifferentialGeometry.Manifold.Collar.exists_smooth_attachment_realization hr hrε.le hrδ
       f c hc.isEmbedding hcs hc0 Y e he
   let cut : Icc (0 : ℝ) ε := ⟨a, ha.le, by linarith⟩
-  have h2aε : 2 * a < ε := by linarith
-  have h2aδ : 2 * a < δ := by linarith
+  have h2aε : 2 * a < ε := by linarith only [hrε, har]
+  have h2aδ : 2 * a < δ := by linarith only [hrδ, har]
   let C := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := EuclideanHalfSpace (n + 1)) h
   let _ := C
   let D : Diffeomorph I I (BoundaryAttachment (M := M) I) M ∞ :=
@@ -106,8 +109,9 @@ theorem exists_boundaryAttachment_signed_seam
   rintro z ⟨p, rfl⟩
   change DifferentialGeometry.Topology.mappingCylinderOriginal f p.val ∈ (Z : Set _)
   rw [hZ]
-  refine ⟨(p, ⟨0, by norm_num⟩), by constructor <;> norm_num, ?_⟩
+  refine ⟨(p, ⟨0, ⟨neg_one_lt_zero.le, zero_le_one⟩⟩), ⟨neg_one_lt_zero, zero_lt_one⟩, ?_⟩
   exact (DifferentialGeometry.Topology.Collar.attachmentSeam_nonneg f c cut hc0
-    (p, ⟨0, by norm_num⟩) (by norm_num)).trans (DifferentialGeometry.Topology.mappingCylinder_seam f p)
+    (p, ⟨0, ⟨neg_one_lt_zero.le, zero_le_one⟩⟩) le_rfl).trans
+    (DifferentialGeometry.Topology.mappingCylinder_seam f p)
 
 end DifferentialGeometry.Manifold.BoundaryCollar

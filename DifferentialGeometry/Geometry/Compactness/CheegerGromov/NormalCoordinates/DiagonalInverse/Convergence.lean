@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingInverse
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.Branch
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.FlowLimit
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingInverse
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.Branch
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.EndpointConvergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.FlowLimit
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -13,8 +15,8 @@ noncomputable section
 open Filter Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace NormalCoordinates.DiagonalInverse
 
 universe u uE uH
 
@@ -25,11 +27,8 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 def HasDiagPairConvergence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (c : ∀ n : Nat, (X.obj n).M)
     (qStage qInf : NNReal) (deltaStage deltaInf : Real)
     (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
@@ -38,8 +37,8 @@ def HasDiagPairConvergence
       c2RadiusNormalChartFamily (I := I) X) : Prop :=
   0 < qStage ∧ 0 < qInf ∧ qInf < qStage ∧
   0 < deltaStage ∧ 0 < deltaInf ∧
-  (∀ n, IsNormalDiag (I := I) (X.obj n)
-    (hcomplete.complete n) (hconn n) (c n) qStage deltaStage (e n)
+  (∀ n, Phase.IsNormalDiag (I := I) (X.obj n)
+    (hcomplete.complete n) (c n) qStage deltaStage (e n)
       (c := chart n (c n))) ∧
   eInf.source = Metric.ball (0 : E × E) qInf ∧
   eInf 0 = 0 ∧
@@ -54,7 +53,7 @@ def HasDiagPairConvergence
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))
       eInf.target η) ∧
-  MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
+  Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
     (fun n ↦ (e n : E × E → E × E)) eInf ∧
   ∃ delta₀ : Real,
     0 < delta₀ ∧ delta₀ < min deltaStage deltaInf ∧
@@ -63,25 +62,21 @@ def HasDiagPairConvergence
       (fun n : Nat ↦ Set.MapsTo (e n).symm
         (Metric.closedBall 0 delta₀) (Metric.ball 0 qInf))
       Filter.atTop ∧
-    MapCInfConvergenceOnCompacts (Metric.ball 0 delta₀)
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 delta₀)
       (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm
 
 theorem HasDiagPairConvergence.subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (h : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (h : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart))
     (f : Nat → Nat) (hf : Tendsto f Filter.atTop Filter.atTop) :
     HasDiagPairConvergence (I := I) (hcomplete.subseq f)
-      (PointedRiemannianSeq.connected_subseq hconn f)
       (fun n => c (f n)) qStage qInf deltaStage deltaInf
       (fun n => e (f n)) eInf
       (chart := fun n x => chart (f n) x) := by
@@ -96,30 +91,27 @@ theorem HasDiagPairConvergence.subseq
     hforward.comp_tendsto_atTop hf, delta0, hdelta0, hdelta0lt,
     himage, hf.eventually hstageMap, hinv.comp_tendsto_atTop hf⟩
   intro n
-  simpa only [PointedRiemannianSeq.subseq] using hnormal (f n)
+  simpa only [CheegerGromov.Pointed.PointedRiemannianSeq.subseq] using hnormal (f n)
 
 theorem HasDiagPairConvergence.congr_stage
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaStage' deltaInf : Real}
     {e e' : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (h : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (h : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart))
-    (hfence : ∀ n, NormalDiagFence (I := I) (X.obj n) (c n)
+    (hfence : ∀ n, Phase.NormalDiagFence (I := I) (X.obj n) (c n)
       qStage (e n) (c := chart n (c n)))
     (hdeltaStage' : 0 < deltaStage')
-    (hnormal' : ∀ n, IsNormalDiag (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) (c n) qStage deltaStage' (e' n)
+    (hnormal' : ∀ n, Phase.IsNormalDiag (I := I) (X.obj n)
+      (hcomplete.complete n) (c n) qStage deltaStage' (e' n)
         (c := chart n (c n)))
-    (hfence' : ∀ n, NormalDiagFence (I := I) (X.obj n) (c n)
+    (hfence' : ∀ n, Phase.NormalDiagFence (I := I) (X.obj n) (c n)
       qStage (e' n) (c := chart n (c n))) :
-    HasDiagPairConvergence (I := I) hcomplete hconn c
+    HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage' deltaInf e' eInf (chart := chart) := by
   rcases h with
     ⟨hqStage, hqInf, hqInfStage, hdeltaStage, hdeltaInf,
@@ -127,19 +119,19 @@ theorem HasDiagPairConvergence.congr_stage
       hInfSymmC, hInfDiag, hInfApprox, hforward, delta0, hdelta0, hdelta0lt,
       himage, hstageMap, hinv⟩
   have heq : ∀ n, e n ≈ e' n := fun n ↦
-    IsNormalDiag.eqOnSource (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) (c n)
+    Phase.IsNormalDiag.eqOnSource (I := I) (X.obj n)
+      (hcomplete.complete n) (c n)
       (c := chart n (c n))
       (hnormal n) (hfence n) (hnormal' n) (hfence' n)
   have hqInfStageReal : (qInf : Real) < qStage := by
     exact_mod_cast hqInfStage
-  have hforward' : MapCInfConvergenceOnCompacts
+  have hforward' : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball (0 : E × E) qInf)
       (fun n ↦ (e' n : E × E → E × E)) eInf := by
     apply hforward.congr Metric.isOpen_ball
     · intro n z hz
       have hzStage : z ∈ Metric.ball (0 : E × E) qStage :=
-        Metric.ball_subset_ball hqInfStageReal.le hz
+        _root_.Metric.ball_subset_ball hqInfStageReal.le hz
       have hzSource : z ∈ (e n).source := by
         rw [(hnormal n).1]
         exact hzStage
@@ -170,7 +162,7 @@ theorem HasDiagPairConvergence.congr_stage
       Metric.ball 0 qInf := by
     intro z hz
     exact himage (Set.image_mono
-      (Metric.closedBall_subset_closedBall hdelta1lt0.le) hz)
+      (_root_.Metric.closedBall_subset_closedBall hdelta1lt0.le) hz)
   have hstageMap' : Filter.Eventually
       (fun n : Nat ↦ Set.MapsTo (e' n).symm
         (Metric.closedBall 0 delta1) (Metric.ball 0 qInf))
@@ -178,24 +170,24 @@ theorem HasDiagPairConvergence.congr_stage
     filter_upwards [hstageMap] with n hn
     intro w hw
     have hw0 : w ∈ Metric.closedBall (0 : E × E) delta0 :=
-      Metric.closedBall_subset_closedBall hdelta1lt0.le hw
+      _root_.Metric.closedBall_subset_closedBall hdelta1lt0.le hw
     have hwStage : w ∈ Metric.closedBall (0 : E × E) deltaStage :=
-      Metric.closedBall_subset_closedBall hdelta1ltStage.le hw
+      _root_.Metric.closedBall_subset_closedBall hdelta1ltStage.le hw
     have hwTarget : w ∈ (e n).target :=
       (hnormal n).2.2.2.1 hwStage
     rw [← (heq n).symm_eqOn_target hwTarget]
     exact hn hw0
-  have hinvSmall : MapCInfConvergenceOnCompacts (Metric.ball 0 delta1)
+  have hinvSmall : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 delta1)
       (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm := by
     intro K hK hKU p
     exact hinv K hK
-      (hKU.trans (Metric.ball_subset_ball hdelta1lt0.le)) p
-  have hinv' : MapCInfConvergenceOnCompacts (Metric.ball 0 delta1)
+      (hKU.trans (_root_.Metric.ball_subset_ball hdelta1lt0.le)) p
+  have hinv' : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 delta1)
       (fun n ↦ ((e' n).symm : E × E → E × E)) eInf.symm := by
     apply hinvSmall.congr Metric.isOpen_ball
     · intro n w hw
       have hwStage : w ∈ Metric.closedBall (0 : E × E) deltaStage :=
-        Metric.closedBall_subset_closedBall hdelta1ltStage.le
+        _root_.Metric.closedBall_subset_closedBall hdelta1ltStage.le
           (Metric.ball_subset_closedBall hw)
       have hwTarget : w ∈ (e n).target :=
         (hnormal n).2.2.2.1 hwStage
@@ -208,24 +200,21 @@ theorem HasDiagPairConvergence.congr_stage
     lt_min hdelta1ltStage' hdelta1ltInf, himage', hstageMap', hinv'⟩
 
 theorem HasDiagPairConvergence.exists_inverse_convergence_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (h : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (h : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart)) :
     ∃ delta0 : Real, 0 < delta0 ∧
       (∀ n, ContDiffOn Real ∞
         ((e n).symm : E × E → E × E) (Metric.ball 0 delta0)) ∧
       ContDiffOn Real ∞ (eInf.symm : E × E → E × E)
         (Metric.ball 0 delta0) ∧
-      MapCInfConvergenceOnCompacts (Metric.ball 0 delta0)
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 delta0)
         (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm := by
   rcases h with
     ⟨_hqStage, _hqInf, _hqInfStage, _hdeltaStage, _hdeltaInf,
@@ -241,30 +230,27 @@ theorem HasDiagPairConvergence.exists_inverse_convergence_radius
       Metric.ball (0 : E × E) delta0 ⊆ (e n).target := by
     intro n z hz
     exact (hnormal n).2.2.2.1
-      (Metric.closedBall_subset_closedBall hdeltaStage
+      (_root_.Metric.closedBall_subset_closedBall hdeltaStage
         (Metric.ball_subset_closedBall hz))
   have hInfTarget0 :
       Metric.ball (0 : E × E) delta0 ⊆ eInf.target := by
     intro z hz
     exact hInfTarget
-      (Metric.closedBall_subset_closedBall hdeltaInf
+      (_root_.Metric.closedBall_subset_closedBall hdeltaInf
         (Metric.ball_subset_closedBall hz))
   exact ⟨delta0, hdelta0,
     fun n ↦ (hnormal n).2.2.2.2.1.mono (hstageTarget n),
     hInfSymmC.mono hInfTarget0, hinv⟩
 
 theorem HasDiagPairConvergence.exists_diag_inv
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hcomplete : SeqMetricComplete (I := I) X}
-    {hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     {c : ∀ n : Nat, (X.obj n).M}
     {qStage qInf : NNReal} {deltaStage deltaInf : Real}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
     {eInf : OpenPartialHomeomorph (E × E) (E × E)}
     {chart : NormalChartFamily (I := I) X}
-    (h : HasDiagPairConvergence (I := I) hcomplete hconn c
+    (h : HasDiagPairConvergence (I := I) hcomplete c
       qStage qInf deltaStage deltaInf e eInf (chart := chart))
     {K : Set E} (hK : IsCompact K)
     (hKq : K ⊆ Metric.ball (0 : E) qInf) :
@@ -277,7 +263,7 @@ theorem HasDiagPairConvergence.exists_diag_inv
         (fun n : Nat ↦ closure V ⊆ (e n).target ∧
           Set.MapsTo (e n).symm (closure V)
             (Metric.ball (0 : E × E) qInf)) Filter.atTop ∧
-      MapCInfConvergenceOnCompacts V
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
         (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm := by
   rcases h with
     ⟨_hqStage, hqInf, hqInfStage, _hdeltaStage, _hdeltaInf,
@@ -334,15 +320,12 @@ theorem HasDiagPairConvergence.exists_diag_inv
 
 namespace NormalRadiusProfile
 
-theorem exists_diagInv_convergence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb)
-    (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.exists_diagInv_convergence
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (R : Real) (c : ∀ n : Nat, (X.obj n).M)
     (hc : ∀ n, hd.dist n (c n) (X.obj n).basepoint ≤ R)
     (qStage qInf : NNReal) (hqInf : 0 < qInf)
@@ -353,9 +336,9 @@ theorem exists_diagInv_convergence
       (Metric.ball 0 (h.phaseRadius R)))
     (hgInf_lo : ∀ z ∈ Metric.ball (0 : E) (h.phaseRadius R), ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf z v v)
-    (hg_convergence : MapCInfConvergenceOnCompacts
+    (hg_convergence : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball 0 (h.phaseRadius R))
-      (fun n ↦ normalCoordMetric (I := I) (X.obj n) (c n)) gInf)
+      (fun n ↦ NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj n) (c n)) gInf)
     {Φ : Nat → (E × E) → Real → E × E}
     {ΦInf : (E × E) → Real → E × E}
     {e : Nat → OpenPartialHomeomorph (E × E) (E × E)}
@@ -363,12 +346,12 @@ theorem exists_diagInv_convergence
     (hΦ : ∀ n z, z ∈ Metric.closedBall (0 : E × E) qStage →
       Φ n z 0 = z ∧
       IsIntegralCurveOn (Φ n z)
-        (fun _ ↦ MetricKoszul.metricSpray
-          (normalCoordMetric (I := I) (X.obj n) (c n))) (Icc 0 1))
+        (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray
+          (NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj n) (c n))) (Icc 0 1))
     (hΦInf : ∀ z, z ∈ Metric.closedBall (0 : E × E) qInf →
       ΦInf z 0 = z ∧
       IsIntegralCurveOn (ΦInf z)
-        (fun _ ↦ MetricKoszul.metricSpray gInf) (Icc 0 1))
+        (fun _ ↦ Geodesic.Equation.MetricSpray.metricSpray gInf) (Icc 0 1))
     (hstay : ∀ n z, z ∈ Metric.closedBall (0 : E × E) qStage →
       ∀ t ∈ Icc (0 : Real) 1,
         (Φ n z t).1 ∈ Metric.ball 0 (h.phaseRadius R))
@@ -379,8 +362,8 @@ theorem exists_diagInv_convergence
       fun z ↦ (z.1, (Φ n z 1).1))
     (heInf : (eInf : E × E → E × E) =
       fun z ↦ (z.1, (ΦInf z 1).1))
-    (hdiag : ∀ n, IsNormalDiag (I := I) (X.obj n)
-      (hcomplete.complete n) (hconn n) (c n) qStage delta (e n))
+    (hdiag : ∀ n, Phase.IsNormalDiag (I := I) (X.obj n)
+      (hcomplete.complete n) (c n) qStage delta (e n))
     (hInf_source : eInf.source = Metric.ball (0 : E × E) qInf)
     (hInf_zero : eInf 0 = 0)
     (hInf_cd : ContDiffOn Real ∞ (eInf : E × E → E × E)
@@ -388,7 +371,7 @@ theorem exists_diagInv_convergence
     (hInf_target : Metric.closedBall (0 : E × E) deltaInf ⊆
       eInf.target)
     (hInf_symm_cd : ContDiffOn Real ∞ eInf.symm eInf.target) :
-    MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
         (fun n ↦ (e n : E × E → E × E)) eInf ∧
       ∃ delta₀ : Real,
         0 < delta₀ ∧ delta₀ < min delta deltaInf ∧
@@ -398,7 +381,7 @@ theorem exists_diagInv_convergence
           (fun n : Nat ↦ Set.MapsTo (e n).symm
             (Metric.closedBall 0 delta₀)
             (Metric.ball 0 qInf)) Filter.atTop ∧
-        MapCInfConvergenceOnCompacts (Metric.ball 0 delta₀)
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 delta₀)
           (fun n ↦ ((e n).symm : E × E → E × E)) eInf.symm := by
   let Q : Set (E × E) := Metric.ball 0 qInf
   have hqInfReal : (0 : Real) < qInf := by exact_mod_cast hqInf
@@ -417,7 +400,7 @@ theorem exists_diagInv_convergence
     (fun z hz ↦ hΦInf z (hQInf hz))
     (fun n z hz ↦ hstay n z (hQStage hz))
     (fun z hz ↦ hstayInf z (hQInf hz)) he
-  have hforward : MapCInfConvergenceOnCompacts Q
+  have hforward : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Q
       (fun n ↦ (e n : E × E → E × E)) eInf :=
     hforwardFormula.congr Metric.isOpen_ball
       (fun _n _z _hz ↦ rfl)
@@ -439,15 +422,9 @@ theorem exists_diagInv_convergence
     exact (hdiag n).2.2.1.mono fun z hz ↦ by
       rw [(hdiag n).1]
       exact hclosureQ (subset_closure hz)
-  have htarget : ∀ n,
-      Metric.closedBall (0 : E × E) (min delta deltaInf) ⊆
-        (e n).target := by
-    intro n
-    exact (Metric.closedBall_subset_closedBall (min_le_left delta deltaInf)).trans
-      (hdiag n).2.2.2.1
   have htargetInf : Metric.closedBall (0 : E × E)
       (min delta deltaInf) ⊆ eInf.target :=
-    (Metric.closedBall_subset_closedBall (min_le_right delta deltaInf)).trans hInf_target
+    (_root_.Metric.closedBall_subset_closedBall (min_le_right delta deltaInf)).trans hInf_target
   have hInf_cd' : ContDiffOn Real ∞
       (eInf : E × E → E × E) (interior eInf.source) :=
     hInf_cd.mono interior_subset
@@ -455,7 +432,7 @@ theorem exists_diagInv_convergence
       (Metric.ball (0 : E × E) (min delta deltaInf)) :=
     hInf_symm_cd.mono <|
       Metric.ball_subset_closedBall.trans <|
-        (Metric.closedBall_subset_closedBall
+        (_root_.Metric.closedBall_subset_closedBall
           (min_le_right delta deltaInf)).trans hInf_target
   have hzero_source : (0 : E × E) ∈ eInf.source := by
     rw [hInf_source]
@@ -469,15 +446,15 @@ theorem exists_diagInv_convergence
     simpa only [dist_self] using hqInfReal
   refine ⟨hforward, ?_⟩
   exact Analysis.OpenPartialHomeomorph.exists_symm_convergenceOn_ball Metric.isOpen_ball
-    hforward hsource hstage_cd (lt_min hdelta hdeltaInf) htarget
+    hforward hsource hstage_cd (lt_min hdelta hdeltaInf)
     htargetInf hInf_cd' hInf_symm_cd' hbase
 
-theorem exists_diagPair_at
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.exists_diagPair_at
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -487,7 +464,7 @@ theorem exists_diagPair_at
     (hqWide : 6 * (q : Real) < h.phaseRadius R)
     (hqAcc : 3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real))
-    (herr : PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) <
+    (herr : PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * q)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹)
     (hinvErr :
@@ -495,22 +472,22 @@ theorem exists_diagPair_at
           (E × E) →L[Real] (E × E))‖₊ *
           (‖((PhaseFlow.freeDiagCLE (E := E)).symm :
               (E × E) →L[Real] (E × E))‖₊⁻¹ -
-            PhaseFlow.phaseErr (normalPhaseK hb (2 * q)))⁻¹ *
-          PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < 1 / 24)
+            PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * q)))⁻¹ *
+          PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * q)) < 1 / 24)
     {gInf : E → E →L[Real] E →L[Real] Real}
     (hgInf_cd : ContDiffOn Real ∞ gInf
       (Metric.ball 0 (h.phaseRadius R)))
     (hgInf_lo : ∀ z ∈ Metric.ball (0 : E) (h.phaseRadius R), ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf z v v)
-    (hg_convergence : MapCInfConvergenceOnCompacts
+    (hg_convergence : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball 0 (h.phaseRadius R))
-      (fun n ↦ normalCoordMetric (I := I) (X.obj n) (c n)) gInf) :
+      (fun n ↦ NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj n) (c n)) gInf) :
     ∃ (deltaStage deltaInf : Real)
         (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
         (eInf : OpenPartialHomeomorph (E × E) (E × E)),
-      HasDiagPairConvergence hcomplete hconn c q (q / 2)
+      HasDiagPairConvergence hcomplete c q (q / 2)
         deltaStage deltaInf e eInf ∧
-      ∀ n, NormalDiagFence (I := I) (X.obj n) (c n) q (e n) := by
+      ∀ n, Phase.NormalDiagFence (I := I) (X.obj n) (c n) q (e n) := by
   classical
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E)))
@@ -539,12 +516,12 @@ theorem exists_diagPair_at
     nlinarith [hqAcc]
   have hqInfTwo : 2 * qInf ≤ 2 * q := by
     exact mul_le_mul_of_nonneg_left hqInfStage.le (by norm_num)
-  have hphaseK : normalPhaseK hb (2 * qInf) ≤ normalPhaseK hb (2 * q) :=
-    normalPhaseK_mono hb hqInfTwo
-  have herrLe : PhaseFlow.phaseErr (normalPhaseK hb (2 * qInf)) ≤
-      PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) :=
+  have hphaseK : Phase.normalPhaseK hb (2 * qInf) ≤ Phase.normalPhaseK hb (2 * q) :=
+    Phase.normalPhaseK_mono hb hqInfTwo
+  have herrLe : PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * qInf)) ≤
+      PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * q)) :=
     PhaseFlow.phaseErr_mono hphaseK
-  have hqInfErr : PhaseFlow.phaseErr (normalPhaseK hb (2 * qInf)) <
+  have hqInfErr : PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * qInf)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹ :=
     herrLe.trans_lt herr
@@ -556,8 +533,8 @@ theorem exists_diagPair_at
   let N : NNReal :=
     ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
       (E × E) →L[Real] (E × E))‖₊
-  let cInf : NNReal := PhaseFlow.phaseErr (normalPhaseK hb (2 * qInf))
-  let cStage : NNReal := PhaseFlow.phaseErr (normalPhaseK hb (2 * q))
+  let cInf : NNReal := PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * qInf))
+  let cStage : NNReal := PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * q))
   let η : NNReal := N * (N⁻¹ - cInf)⁻¹ * cInf
   have hInvMono : N * (N⁻¹ - cInf)⁻¹ * cInf ≤
       N * (N⁻¹ - cStage)⁻¹ * cStage := by
@@ -576,7 +553,7 @@ theorem exists_diagPair_at
     simpa only [η, N, cInf] using hInfApprox
   obtain ⟨hforward, delta₀, hdelta₀, hdelta₀lt, hInfMaps,
       hstageMaps, hinverse⟩ :=
-    h.exists_diagInv_convergence hcomplete hconn R c hc q qInf hqInf
+    h.exists_diagInv_convergence hcomplete R c hc q qInf hqInf
       hqInfStage deltaStage deltaInf hdeltaStage hdeltaInf
       hgInf_cd hgInf_lo hg_convergence
       (fun n z hz ↦ ⟨hΦ0 n z hz, hΦcurve n z hz⟩)
@@ -585,19 +562,19 @@ theorem exists_diagPair_at
       hInfSmooth hInfTarget hInfSymmSmooth
   refine ⟨deltaStage, deltaInf, e, eInf, ?_, hfence⟩
   simpa only [qInf] using
-    (show HasDiagPairConvergence hcomplete hconn c q qInf
+    (show HasDiagPairConvergence hcomplete c q qInf
       deltaStage deltaInf e eInf from
       ⟨hq, hqInf, hqInfStage, hdeltaStage, hdeltaInf, hdiag,
         hInfSource, hInfZero, hInfTarget, hInfSmooth, hInfSymmSmooth,
         hInfDiag, ⟨η, hη, hInfApproxη⟩, hforward,
         delta₀, hdelta₀, hdelta₀lt, hInfMaps, hstageMaps, hinverse⟩)
 
-theorem exists_diagPair_convergence
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.exists_diagPair_convergence
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
@@ -608,13 +585,13 @@ theorem exists_diagPair_convergence
       (Metric.ball 0 (h.phaseRadius R)))
     (hgInf_lo : ∀ z ∈ Metric.ball (0 : E) (h.phaseRadius R), ∀ v : E,
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf z v v)
-    (hg_convergence : MapCInfConvergenceOnCompacts
+    (hg_convergence : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Metric.ball 0 (h.phaseRadius R))
-      (fun n ↦ normalCoordMetric (I := I) (X.obj n) (c n)) gInf) :
+      (fun n ↦ NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj n) (c n)) gInf) :
     ∃ (qStage qInf : NNReal) (deltaStage deltaInf : Real)
         (e : Nat → OpenPartialHomeomorph (E × E) (E × E))
         (eInf : OpenPartialHomeomorph (E × E) (E × E)),
-      HasDiagPairConvergence hcomplete hconn c qStage qInf deltaStage deltaInf e eInf := by
+      HasDiagPairConvergence hcomplete c qStage qInf deltaStage deltaInf e eInf := by
   classical
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E)))
@@ -635,7 +612,7 @@ theorem exists_diagPair_convergence
   have hr : 0 < min (h.phaseRadius R) (4 * (qStage : Real)) :=
     lt_min (h.phaseRadius_pos R) hfourStage
   obtain ⟨qInf, hqInf, hqInfSmall, hqInfAcc, hqInfErr⟩ :=
-    exists_normal_q_lt (I := I) hb hr heps
+    Phase.exists_normal_q_lt (I := I) hb hr heps
   have hqInfRadius : 4 * (qInf : Real) < h.phaseRadius R :=
     hqInfSmall.trans_le (min_le_left _ _)
   have hqInfStageReal : (qInf : Real) < qStage := by
@@ -643,13 +620,13 @@ theorem exists_diagPair_convergence
       hqInfSmall.trans_le (min_le_right _ _)
     linarith
   have hqInfStage : qInf < qStage := by exact_mod_cast hqInfStageReal
-  have hqInfErrInv : PhaseFlow.phaseErr (normalPhaseK hb (2 * qInf)) <
+  have hqInfErrInv : PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * qInf)) <
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊⁻¹ := by
-    have hsmall : PhaseFlow.phaseErr (normalPhaseK hb (2 * qInf)) < T :=
+    have hsmall : PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * qInf)) < T :=
       hqInfErr.trans_le (min_le_left _ _)
     simpa only [T, N] using hsmall
-  have hqInfErrOne : PhaseFlow.phaseErr (normalPhaseK hb (2 * qInf)) <
+  have hqInfErrOne : PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * qInf)) <
       T / (2 * (N + 1)) :=
     hqInfErr.trans_le (min_le_right _ _)
   obtain ⟨ΦInf, eInf, deltaInf, hdeltaInf, hΦInf0, hΦInfCurve,
@@ -658,8 +635,8 @@ theorem exists_diagPair_convergence
     h.exists_limit_diag R c hc hgInf_cd hgInf_lo hg_convergence qInf hqInf
       hqInfRadius hqInfAcc hqInfErrInv
   let η : NNReal := N * (T - PhaseFlow.phaseErr
-    (normalPhaseK hb (2 * qInf)))⁻¹ *
-      PhaseFlow.phaseErr (normalPhaseK hb (2 * qInf))
+    (Phase.normalPhaseK hb (2 * qInf)))⁻¹ *
+      PhaseFlow.phaseErr (Phase.normalPhaseK hb (2 * qInf))
   have hη : η < 1 := by
     simpa only [η, T] using
       (PhaseFlow.invErr_lt_one (N := N) hqInfErrOne)
@@ -670,7 +647,7 @@ theorem exists_diagPair_convergence
     simpa only [η, T, N] using hInfApprox
   obtain ⟨hforward, delta₀, hdelta₀, hdelta₀lt, hInfMaps,
       hstageMaps, hinverse⟩ :=
-    h.exists_diagInv_convergence hcomplete hconn R c hc qStage qInf hqInf
+    h.exists_diagInv_convergence hcomplete R c hc qStage qInf hqInf
       hqInfStage deltaStage deltaInf hdeltaStage hdeltaInf
       hgInf_cd hgInf_lo hg_convergence
       (fun n z hz ↦ ⟨hΦ0 n z hz, hΦcurve n z hz⟩)
@@ -684,5 +661,5 @@ theorem exists_diagPair_convergence
     delta₀, hdelta₀, hdelta₀lt, hInfMaps, hstageMaps, hinverse⟩
 
 end NormalRadiusProfile
-end CheegerGromovCompactness
-end DifferentialGeometry
+end NormalCoordinates.DiagonalInverse
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

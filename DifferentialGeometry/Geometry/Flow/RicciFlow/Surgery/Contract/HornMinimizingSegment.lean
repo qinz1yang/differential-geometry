@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornEndpointRadius
-import DifferentialGeometry.Geometry.Metric.Distance.SeparatingMinimizer
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornDistanceLevel
+public import DifferentialGeometry.Geometry.Metric.Distance.SeparatingMinimizer
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,9 +13,10 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison.Distance
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
@@ -19,7 +26,7 @@ theorem exists_minimizing_segment_across_horn_sides
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     {S : Set positiveHornDomain} (d : ComplementPair S)
     (hleft : S ⊆ closure d.left) (hright : S ⊆ closure d.right)
-    (y : Sphere 2) {s : ℝ} (hs : 0 < s)
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {s : ℝ} (hs : 0 < s)
     (hcenter : (⟨(y, s), mem_univ _, hs⟩ : positiveHornDomain) ∈ S)
     {A Tlo Thi : ℝ} (hA : 0 < A) (hTlo : 0 < Tlo)
     (hcompact : IsCompact (riemannianClosedBallOf D.terminal.metric
@@ -39,7 +46,7 @@ theorem exists_minimizing_segment_across_horn_sides
         let length := (riemannianEDistOf D.terminal.metric
           (P.positiveHornMap c e a) (P.positiveHornMap c e b)).toReal
         gamma 0 = P.positiveHornMap c e a ∧ gamma length = P.positiveHornMap c e b ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ gamma (Icc 0 length) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ gamma (Icc 0 length) ∧
         (∀ t ∈ Icc 0 length, gamma t ∈ riemannianClosedBallOf D.terminal.metric
           (P.horn c e (y, s)) (3 * A)) ∧
         (∀ t ∈ Icc 0 length, ∀ u ∈ Icc 0 length,
@@ -52,14 +59,14 @@ theorem exists_minimizing_segment_across_horn_sides
   obtain ⟨a, b, ha, hb, hdistA, hdistB⟩ := P.exists_horn_side_points_at_distance
     c e d hleft hright y hs hcenter hA hTlo hKsmall hbase hlow hhigh
   let _ : SigmaCompactSpace D.slab.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel D.slab.terminalRegularOpen.isOpen)
   have hU : riemannianClosedBallOf D.terminal.metric (P.horn c e (y, s)) (3 * A) ⊆
       (P.positiveHornMap_local c e).image := by
     intro z hz
     obtain ⟨w, hw, hwz⟩ := hcapture hz
     exact ⟨⟨w, hw⟩, hwz⟩
   obtain ⟨gamma, hstart, hend, hsmooth, hmem, hmin, hcross⟩ :=
-    exists_minimizing_segment_across_open_embedding_sides D.terminal.metric
+    DifferentialGeometry.Geometry.Metric.Distance.exists_minimizing_segment_across_open_embedding_sides D.terminal.metric
       (P.positiveHornMap_local c e).image (P.positiveHornDiffeomorph c e).toHomeomorph
       d (P.horn c e (y, s)) a b ha hb hA.le hdistA.le hdistB.le hcompact hU
   exact ⟨a, b, ha, hb, hdistA, hdistB, gamma, hstart, hend, hsmooth, hmem, hmin, hcross⟩
@@ -68,7 +75,7 @@ theorem exists_minimizing_segment_across_scaled_horn_sides
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     {S : Set positiveHornDomain} (d : ComplementPair S)
     (hleft : S ⊆ closure d.left) (hright : S ⊆ closure d.right)
-    (y : Sphere 2) {s : ℝ} (hs : 0 < s)
+    (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) {s : ℝ} (hs : 0 < s)
     (hcenter : (⟨(y, s), mem_univ _, hs⟩ : positiveHornDomain) ∈ S)
     (Q : ℝ) (hQ : 0 < Q) {A Tlo Thi : ℝ} (hA : 0 < A) (hTlo : 0 < Tlo)
     (hcompact : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ D.terminal.metric)
@@ -88,7 +95,7 @@ theorem exists_minimizing_segment_across_scaled_horn_sides
         let length := (riemannianEDistOf (scaleMetric Q hQ D.terminal.metric)
           (P.positiveHornMap c e a) (P.positiveHornMap c e b)).toReal
         gamma 0 = P.positiveHornMap c e a ∧ gamma length = P.positiveHornMap c e b ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ gamma (Icc 0 length) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ gamma (Icc 0 length) ∧
         (∀ t ∈ Icc 0 length, gamma t ∈ riemannianClosedBallOf (scaleMetric Q hQ D.terminal.metric)
           (P.horn c e (y, s)) (3 * A)) ∧
         (∀ t ∈ Icc 0 length, ∀ u ∈ Icc 0 length,
@@ -103,16 +110,16 @@ theorem exists_minimizing_segment_across_scaled_horn_sides
   obtain ⟨a, b, ha, hb, hdistA, hdistB⟩ := P.exists_horn_side_points_at_scaled_distance
     c e d hleft hright y hs hcenter Q hQ hA hTlo hKsmall hbase hlow hhigh
   let _ : SigmaCompactSpace D.slab.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel D.slab.terminalRegularOpen.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel D.slab.terminalRegularOpen.isOpen)
   have hU : riemannianClosedBallOf (scaleMetric Q hQ D.terminal.metric)
       (P.horn c e (y, s)) (3 * A) ⊆ (P.positiveHornMap_local c e).image := by
     intro z hz
     obtain ⟨w, hw, hwz⟩ := hcapture hz
     exact ⟨⟨w, hw⟩, hwz⟩
   obtain ⟨gamma, hstart, hend, hsmooth, hmem, hmin, hcross⟩ :=
-    exists_minimizing_segment_across_open_embedding_sides (scaleMetric Q hQ D.terminal.metric)
+    DifferentialGeometry.Geometry.Metric.Distance.exists_minimizing_segment_across_open_embedding_sides (scaleMetric Q hQ D.terminal.metric)
       (P.positiveHornMap_local c e).image (P.positiveHornDiffeomorph c e).toHomeomorph
       d (P.horn c e (y, s)) a b ha hb hA.le hdistA.le hdistB.le hcompact hU
   exact ⟨a, b, ha, hb, hdistA, hdistB, gamma, hstart, hend, hsmooth, hmem, hmin, hcross⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

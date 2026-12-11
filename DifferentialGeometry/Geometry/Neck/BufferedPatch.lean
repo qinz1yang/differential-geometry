@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.FiniteAlignment
-import DifferentialGeometry.Topology.Manifold.LinePatch
-import DifferentialGeometry.Topology.Manifold.BufferedBumpCovering
+module
+
+public import DifferentialGeometry.Geometry.Neck.FiniteAlignment
+public import DifferentialGeometry.Topology.Manifold.BufferedBumpCovering
+public import DifferentialGeometry.Topology.Manifold.LinePatch
+
+public section
 
 noncomputable section
 open Set Bundle Filter Topology

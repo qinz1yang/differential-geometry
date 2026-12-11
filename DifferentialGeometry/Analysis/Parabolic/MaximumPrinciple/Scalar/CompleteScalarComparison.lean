@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
-import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimum
+public import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis
@@ -13,22 +16,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
-    (f h : M → ℝ) (x : M)
-    (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
-    (hh : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y)
-    (hgf : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (gradientFun (I := I) g f)) x)
-    (hgh : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (gradientFun (I := I) g h)) x) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g (fun y => f y * h y))) x := by
-  have hr := mdifferentiableAt_add_section
-    (hf.self_of_nhds.smul_section hgh) (hh.self_of_nhds.smul_section hgf)
-  apply hr.congr_of_eventuallyEq
-  filter_upwards [hf, hh] with y hfy hhy
-  exact congrArg (fun w => (⟨y, w⟩ : TotalSpace E (TangentSpace I))) (gradientFun_mul g hfy hhy)
-
-private theorem cutoff_square_dissipation
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T ε t : ℝ)
+theorem parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T ε t : ℝ)
     (χ q : ℝ → M → ℝ) (x : M) (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (B a w : ℝ) (hε : 0 ≤ ε) (hχ : χ t x ∈ Icc 0 1)
     (hB : 0 ≤ B) (hw : 0 ≤ w) (hq : 0 ≤ q t x) (hqB : q t x ≤ B)
@@ -65,9 +54,9 @@ private theorem cutoff_square_dissipation
     (gradientFun (I := I) (G.metric t) (ψ t) x) (gradientFun (I := I) (G.metric t) (q t) x)
     (4 * ε * φ t x) (φ t x ^ 2) B w (by positivity) (sq_nonneg _) hB hw hnorm hgradSq
   have hψP : parabolicOperatorWithDrift G T (fun _ _ => 0) ψ t x ≤ 2 * ε * φ t x := by
-    have hg0 := metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
+    have hg0 := DifferentialGeometry.metric_inner_self_nonneg (G.metric t) x (gradientFun (I := I) (G.metric t) (φ t) x)
     have hp := mul_le_mul_of_nonneg_left F.parabolic_le hφ.1
-    simp only [gradientAt] at hψ
+    simp only [Family.gradientAt] at hψ
     dsimp only [ψ]
     nlinarith only [hψ, hp, hg0]
   have hp1 := mul_le_mul_of_nonneg_left hP (sq_nonneg (φ t x))
@@ -75,7 +64,7 @@ private theorem cutoff_square_dissipation
   have hqterm := mul_le_mul_of_nonneg_left hqB (show 0 ≤ 2 * ε * φ t x by positivity)
   have hφterm := mul_le_mul_of_nonneg_left hφ.2 (show 0 ≤ 18 * ε * B by positivity)
   have hwterm := mul_nonneg (sq_nonneg (φ t x)) hw
-  simp only [gradientAt] at hψq
+  simp only [Family.gradientAt] at hψq
   dsimp only [ψ, φ] at hψq hp1 hp2 hcross hqterm hφterm hwterm ⊢
   simp only [pow_two]
   nlinarith only [hψq, hp1, hp2, hcross, hqterm, hφterm, hwterm]
@@ -83,7 +72,7 @@ private theorem cutoff_square_dissipation
 variable [I.Boundaryless]
 
 theorem nonpositive_of_dissipation_and_cutoffs
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
     (q w : ℝ → M → ℝ) (a B : ℝ) (ha : 0 ≤ a) (hB : 0 ≤ B)
     (hcont : ContinuousOn (fun p : ℝ × M => q p.1 p.2) (Icc 0 T ×ˢ univ))
     (htime : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : M,
@@ -138,7 +127,7 @@ theorem nonpositive_of_dissipation_and_cutoffs
         dsimp only [Q]
         rw [← pow_two]
         exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hF.1 hF.2 2) hq.le
-      · simpa only [pow_two] using cutoff_square_dissipation G T (cut.err n) s (cut.chi n) q x F
+      · simpa only [pow_two] using parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support G T (cut.err n) s (cut.chi n) q x F
           B a (w s x) (cut.err_nonneg n) (cut.range n s x hs) hB (hw s hs x) hqpos.le
           (hbound s hs x) (htime s hs hp x) hsp hg (hgrad s hs hp x hqpos) (hheat s hs hp x hqpos)
   have hlim : Tendsto (fun n => Real.exp (a * t) * (0 + (18 * cut.err n * B) * t)) atTop (𝓝 0) := by
@@ -149,7 +138,7 @@ theorem nonpositive_of_dissipation_and_cutoffs
   simpa only [hn, one_pow, one_mul] using hb n t ht O
 
 theorem scalar_quadratic_reaction_bound_cutoffs
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ) (T : ℝ) (hT : 0 < T)
     (u w : ℝ → M → ℝ) (c A B : ℝ) (hc : 0 ≤ c) (hA : 0 ≤ A) (hB : 0 ≤ B)
     (hsmall : c * (A + 1) * T ≤ 1 / 2)
     (hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ univ))
@@ -180,7 +169,7 @@ theorem scalar_quadratic_reaction_bound_cutoffs
         ((hasDerivAt_id t).const_mul (c * (A + 1)))
       simp only [zero_sub, mul_one] at hh
       convert hh using 1
-      all_goals rfl
+      rfl
     have hh := ((hasDerivAt_const t (A + 1)).div hlinear (hden t ht).ne').sub_const 1
     have he : (0 * (1 - c * (A + 1) * t) - (A + 1) * -(c * (A + 1))) /
         (1 - c * (A + 1) * t) ^ 2 = c * (v t + 1) ^ 2 := by

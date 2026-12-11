@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.Interval.SignedCoordinate
-import DifferentialGeometry.Topology.VectorField.InwardCollarOutwardization
+module
+
+public import DifferentialGeometry.Topology.Manifold.Interval.SignedCoordinate
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+public section
 
 set_option autoImplicit false
 noncomputable section

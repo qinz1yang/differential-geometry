@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+
+public section
 
 open Set Topology Metric
 
@@ -78,7 +82,7 @@ theorem exists_isPLHomeomorphOn_coneComplex_of_continuous
       exact simplicialMap_coneComplex_eq_of_mem_space (hL t)
         (Function.update_self (p t) (p u) id)
         (fun _ _ => ⟨AffineMap.id ℝ E, fun _ _ => rfl⟩)
-        (fun σ hσ v hv => Function.update_of_ne (ne_of_mem_of_not_mem hv ((hL t).notMem_face hσ)) _
+        (fun _ hσ v hv => Function.update_of_ne (ne_of_mem_of_not_mem hv ((hL t).notMem_face hσ)) _
             _)
         hz hs hs'
   have hopen : IsOpen {t | R t₀ t} := by

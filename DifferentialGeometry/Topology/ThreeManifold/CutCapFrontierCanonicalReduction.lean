@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGluingPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private theorem forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFactor
+theorem forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFactor
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) :
     ∀ {K : List (ConnectedClosedOrientedManifold.{u} 3)},
       (∀ F ∈ K, isSphereTwoTimesCircleFactor F) →

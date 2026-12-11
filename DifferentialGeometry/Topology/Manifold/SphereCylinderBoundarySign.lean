@@ -1,17 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
-import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
-import DifferentialGeometry.Tensor.LinearAlgebra.BoundaryBlockDeterminant
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.LinearSquare
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+public import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
+public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold Module
 open scoped ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
-
-private instance : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem det_sphereCylinderAnnulusEquiv_pos_iff_boundary_degree_one
     (fallback : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
@@ -115,7 +117,7 @@ theorem det_sphereCylinderAnnulusEquiv_pos_iff_boundary_degree_one
     hr G g B (fderiv ℝ g (e v)) (e v) hB hga hBface
   have hAnz : A.toLinearMap.det ≠ 0 :=
     DifferentialGeometry.Analysis.det_fderivWithin_ne_zero_of_inverse
-      (DifferentialGeometry.Analysis.uniqueDiffOn_norm_band zero_lt_one (by norm_num))
+      (DifferentialGeometry.Topology.ClosedBall.uniqueDiffOn_norm_band zero_lt_one (by norm_num))
       F F.symm hF hFi F.mapsTo (fun _ hx ↦ F.left_inv hx) hcaS
   have hAsurj : Function.Surjective A := by
     intro y

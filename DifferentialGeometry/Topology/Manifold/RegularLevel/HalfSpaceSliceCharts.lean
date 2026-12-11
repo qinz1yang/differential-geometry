@@ -1,18 +1,46 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSlice
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
 
-/-!
-# Half-space slice charts from the implicit function theorem
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Noetherian.Basic
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-Producers of the slice charts consumed by `sliceChartedSpace`: at an interior point of the
-ambient manifold (possibly with boundary), submersion coordinates for `Ψ` (when `0 < B x`, height
-`0`) or for `(Ψ, B)` (when `B x = 0`, height `1`), followed by an affine rearrangement and the
-inverse of `𝓡∂` on the open half-space; at a point of `∂M` (ambient model `𝓡∂`), the ambient
-chart restricted, times `ℝ⁰`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +50,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Manifold.RegularLevel
 section Producers
 
-/-- An affine diffeomorphism `v ↦ A v + t` of normed spaces. -/
 def sliceAffine {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
     [NormedSpace ℝ W] (A : V ≃L[ℝ] W) (t : W) : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, W) V W ∞ where
   toFun v := A v + t
@@ -38,7 +65,6 @@ theorem sliceAffine_apply {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ 
 
 variable {d : ℕ} (G : Type*) [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- `z ↦ (𝓡∂.symm z.1, z.2)` from `{z | 0 < z.1₀}` onto `{q | 0 < q.1₀}`. -/
 def sliceHalfSpaceProd :
     PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1)) × G) ((𝓡∂ (d + 1)).prod 𝓘(ℝ, G))
       (EuclideanSpace ℝ (Fin (d + 1)) × G) (EuclideanHalfSpace (d + 1) × G) ∞ where
@@ -91,7 +117,6 @@ theorem sliceHalfSpaceProd_apply_snd (z : EuclideanSpace ℝ (Fin (d + 1)) × G)
 variable {E' H' M : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H' M]
 
-/-- Submersion coordinates at an interior point of a manifold (possibly with boundary). -/
 theorem exists_interior_submersion_coordinates [FiniteDimensional ℝ E'] [IsManifold I ∞ M]
     {Q' : Type*} [NormedAddCommGroup Q'] [NormedSpace ℝ Q'] [FiniteDimensional ℝ Q']
     {Q : M → Q'} (hQ : ContMDiff I 𝓘(ℝ, Q') ∞ Q) {x : M} (hx : I.IsInteriorPoint x)
@@ -138,8 +163,6 @@ theorem sliceHalfSpaceProd_trans_spec {G : Type*} [NormedAddCommGroup G] [Normed
       ((θ.trans (sliceHalfSpaceProd G)) y).2 = (θ y).2 :=
   ⟨sliceHalfSpaceProd_apply_fst_val hy.2, rfl⟩
 
-/-- Interior slice chart (height `0`): `Ψ x = 0`, `dΨ x` onto and `0 < B x`, at an interior
-point of the ambient manifold. -/
 theorem exists_sliceChart_of_pos [FiniteDimensional ℝ E'] [IsManifold I ∞ M]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     (hdim : Module.finrank ℝ E' = d + 1 + Module.finrank ℝ G)
@@ -186,8 +209,6 @@ theorem exists_sliceChart_of_pos [FiniteDimensional ℝ E'] [IsManifold I ∞ M]
     rw [(hspec y hy).2, hθ'2, hθ y hyθ]
     exact ⟨fun h => ⟨h.1, (hpos y hy).le⟩, fun h => ⟨h.1, hBy.le⟩⟩
 
-/-- Boundary slice chart (height `1`): `Ψ x = 0`, `B x = 0`, `d(Ψ, B) x` onto, at an interior
-point of the ambient manifold. -/
 theorem exists_sliceChart_of_zero [FiniteDimensional ℝ E'] [IsManifold I ∞ M]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     (hdim : Module.finrank ℝ E' = d + 1 + Module.finrank ℝ G)
@@ -245,7 +266,6 @@ section AmbientBoundary
 
 variable {m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (m + 1)) M]
 
-/-- `ℍ ≅ ℍ × ℝ⁰`. -/
 def sliceZeroProd (m : ℕ) :
     Diffeomorph (𝓡∂ (m + 1)) ((𝓡∂ (m + 1)).prod 𝓘(ℝ, Fin 0 → ℝ)) (EuclideanHalfSpace (m + 1))
       (EuclideanHalfSpace (m + 1) × (Fin 0 → ℝ)) ∞ where
@@ -256,7 +276,6 @@ def sliceZeroProd (m : ℕ) :
   contMDiff_toFun := contMDiff_id.prodMk contMDiff_const
   contMDiff_invFun := contMDiff_fst
 
-/-- Restricted ambient chart (ambient model `𝓡∂`), codimension zero, height `0`. -/
 theorem exists_sliceChart_restrict [IsManifold (𝓡∂ (m + 1)) ∞ M] (x : M) {U : Set M}
     (hU : IsOpen U) (hxU : x ∈ U) :
     ∃ Φ : PartialDiffeomorph (𝓡∂ (m + 1)) ((𝓡∂ (m + 1)).prod 𝓘(ℝ, Fin 0 → ℝ)) M

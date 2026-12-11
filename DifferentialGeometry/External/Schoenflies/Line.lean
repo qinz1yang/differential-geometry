@@ -6,11 +6,17 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Plane
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.Topology.Order.Bornology
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Topology.Order.Bornology
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # Lines in the plane
@@ -131,7 +137,7 @@ variable {a b x y : Plane} {S U : Set Plane}
 /-- The line through `a` and `b`: the range of the parametrization `t ↦ a + t • (b - a)`.
 For `a = b` this degenerates to the single point `{a}`; the lemmas that need a genuine line take
 `a ≠ b` as a hypothesis. -/
-def line (a b : Plane) : Set Plane := Set.range (AffineMap.lineMap a b : ℝ → Plane)
+noncomputable def line (a b : Plane) : Set Plane := Set.range (AffineMap.lineMap a b : ℝ → Plane)
 
 /-- The coordinate of a point on the line through `a` and `b`: the inverse of the
 parametrization. It is defined on the whole plane — off the line it returns the parameter of the

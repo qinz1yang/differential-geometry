@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.DiskLimit
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.DiskLimit
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Analysis
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "μV" => volume.restrict (Metric.ball (0 : V) 1)
-private abbrev planarDisk : Set (ℝ × ℝ) := {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 1}
+abbrev planarDisk : Set (ℝ × ℝ) := {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 1}
 local notation "D" => planarDisk
 local notation "μD" => volume.restrict D
 
@@ -102,14 +106,20 @@ private theorem graphDisk_eq_planarDisk : graphDisk = planarDisk := by
   · intro hp
     have hx : 0 ≤ 1 - p.1 ^ 2 := by nlinarith [hp.1.1, hp.1.2]
     have hsq := Real.sq_sqrt hx
-    have hy : p.2 ^ 2 < (Real.sqrt (1 - p.1 ^ 2)) ^ 2 := by nlinarith [hp.2.1, hp.2.2]
-    nlinarith
+    have hy : p.2 ^ 2 < (Real.sqrt (1 - p.1 ^ 2)) ^ 2 := by
+      rw [sq_lt_sq, abs_of_nonneg (Real.sqrt_nonneg (1 - p.1 ^ 2))]
+      exact abs_lt.mpr ⟨hp.2.1, hp.2.2⟩
+    linarith
   · intro hp
-    have hx : 0 < 1 - p.1 ^ 2 := by nlinarith [sq_nonneg p.2]
-    have hsqrt := Real.sqrt_nonneg (1 - p.1 ^ 2)
+    have hx : 0 < 1 - p.1 ^ 2 := by linarith [sq_nonneg p.2]
     have hsq := Real.sq_sqrt hx.le
+    have h2 : p.2 ^ 2 < (Real.sqrt (1 - p.1 ^ 2)) ^ 2 := by linarith
+    have habs : |p.2| < Real.sqrt (1 - p.1 ^ 2) := by
+      rw [← abs_of_nonneg (Real.sqrt_nonneg (1 - p.1 ^ 2)), ← sq_lt_sq]
+      exact h2
+    have hb := abs_lt.mp habs
     exact ⟨⟨by nlinarith [sq_nonneg p.2], by nlinarith [sq_nonneg p.2]⟩,
-      ⟨by nlinarith, by nlinarith⟩⟩
+      ⟨hb.1, hb.2⟩⟩
 
 private theorem inner_toLp_eq_integral_mul_right
     {P : Type*} [MeasurableSpace P] {μ : Measure P} {f : P → ℝ}
@@ -148,13 +158,18 @@ theorem integral_weakGrad_snd_mul_add_eq_boundary_of_tendsto_disk
   let G' := fun p : ℝ × ℝ => hv.weakGrad (euclideanPlaneProdEquiv.symm p) 1
   have hfLip (n : ℕ) : LipschitzWith (K n * ‖euclideanPlaneProdEquiv.symm.toContinuousLinearMap‖₊)
       (f' n) := (hLip n).comp euclideanPlaneProdEquiv.symm.lipschitzWith
+  have hmp : MeasurePreserving euclideanPlaneProdEquiv.symm
+      (volume.restrict {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 1})
+      (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)) :=
+    MeasurePreserving.symm euclideanPlaneProdEquiv.toHomeomorph.toMeasurableEquiv
+      measurePreserving_euclideanPlaneProdEquiv_unit_ball
   have hv' : MemLp v' 2 (volume.restrict graphDisk) := by
     rw [graphDisk_eq_planarDisk]
-    exact hv.memLp.comp_measurePreserving measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk
+    exact hv.memLp.comp_measurePreserving hmp
   have hG' : MemLp G' 2 (volume.restrict graphDisk) := by
     rw [graphDisk_eq_planarDisk]
     exact (hv.weakGrad_component_memLp 1).comp_measurePreserving
-      measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk
+      hmp
   have hlim' : Tendsto (fun n => eLpNorm (fun p => f' n p - v' p) 2
       (volume.restrict graphDisk)) atTop (𝓝 0) := by
     rw [graphDisk_eq_planarDisk]
@@ -166,9 +181,9 @@ theorem integral_weakGrad_snd_mul_add_eq_boundary_of_tendsto_disk
       (volume.restrict graphDisk) := by
     rw [graphDisk_eq_planarDisk]
     have h := ((hf n).weakGrad_component_memLp 1).comp_measurePreserving
-      measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk
+      hmp
     apply h.ae_eq
-    filter_upwards [measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk.quasiMeasurePreserving.ae
+    filter_upwards [hmp.quasiMeasurePreserving.ae
       (hrep n)] with p hp
     exact hp.trans
       (fderiv_comp_euclideanPlaneProdEquiv_symm_snd (f n) p).symm

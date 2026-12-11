@@ -1,19 +1,20 @@
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import Mathlib.Tactic.Linarith
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Topology.LoopSpace.AffineLift
+
+@[expose] public section
 
 noncomputable section
 
-open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace
 
 def IsWeaklyMonotoneOnce (σ : C(loopCircle, loopCircle)) : Prop :=
   ∃ ψ : ℝ → ℝ, Continuous ψ ∧ (∀ t : ℝ, (ψ t : loopCircle) = σ (t : loopCircle)) ∧
     ((Monotone ψ ∧ ∀ t, ψ (t + 1) = ψ t + 1) ∨
       (Antitone ψ ∧ ∀ t, ψ (t + 1) = ψ t - 1))
-
-
 
 open Function in
 theorem IsWeaklyMonotoneOnce.comp
@@ -62,7 +63,7 @@ theorem isWeaklyMonotoneOnce_symm_of_monotone_lift
   change δ ((e.symm s : ℝ) : loopCircle) = δ (δ.symm (s : loopCircle))
   rw [hlift, e.apply_symm_apply, δ.apply_symm_apply]
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace
 
 end
 
@@ -118,9 +119,8 @@ end
 noncomputable section
 
 open Set
-open DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace
 
 private theorem real_eq_of_mem_unit_interval_of_coe_eq
     {x a : ℝ} (hx : x ∈ Icc (0 : ℝ) 1) (ha0 : 0 < a) (ha1 : a < 1)
@@ -216,6 +216,6 @@ theorem IsWeaklyMonotoneOnce.exists_monotone_lift_of_three_fixed_points
     have := hφanti hab.le
     linarith
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace
 
 end

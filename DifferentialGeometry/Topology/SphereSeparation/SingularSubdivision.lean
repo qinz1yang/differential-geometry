@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.Order.Interval.Finset.Fin
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,27 +20,21 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
-
 def uliftOrderHom {α β : Type} [Preorder α] [Preorder β]
     (f : α →o β) : ULift α →o ULift β where
   toFun x := ULift.up (f x.down)
   monotone' _ _ h := f.monotone h
-
 
 noncomputable def nonemptyFaceLastVertex {n : ℕ}
     (A : NonemptyFiniteChains (ULift (Fin (n + 1)))) :
     ULift (Fin (n + 1)) :=
   A.finset.max' A.nonempty
 
-
 theorem nonemptyFaceLastVertex_mono {n : ℕ}
     {A B : NonemptyFiniteChains (ULift (Fin (n + 1)))}
     (h : A ≤ B) :
     nonemptyFaceLastVertex A ≤ nonemptyFaceLastVertex B :=
   Finset.max'_subset A.nonempty h
-
 
 noncomputable def nonemptyFaceLastVertexOrderHom (n : ℕ) :
     NonemptyFiniteChains (ULift (Fin (n + 1))) →o
@@ -60,9 +58,6 @@ theorem nonemptyFaceLastVertex_map
     obtain ⟨a, ha, rfl⟩ := hb
     exact (uliftOrderHom f).monotone (A.finset.le_max' a ha)
 
-
-
-
 noncomputable def simplexCategoryLastVertex :
     SimplexCategory.toPartOrd ⋙ PartOrd.nonemptyFiniteChainsFunctor ⟶
       SimplexCategory.toPartOrd where
@@ -79,13 +74,10 @@ def standardSimplexNerveIso :
       ext d s
       rfl)
 
-
 noncomputable def subdividedStandardSimplexLastVertex :
     SimplexCategory.sd ⟶ SSet.stdSimplex :=
   Functor.whiskerRight simplexCategoryLastVertex PartOrd.nerveFunctor ≫
     standardSimplexNerveIso.inv
-
-
 
 noncomputable def SSet.barycentricSubdivisionLastVertex :
     SSet.sd ⟶ 𝟭 SSet :=
@@ -107,7 +99,6 @@ noncomputable def barycentricSubdivisionChainMap
     (SSet.sd.obj X).chainComplex R ⟶ X.chainComplex R :=
   SSet.chainComplexMap (SSet.barycentricSubdivisionLastVertex.app X) R
 
-
 theorem barycentricSubdivisionChainMap_naturality
     {C : Type} [Category C] [Preadditive C] [HasCoproducts.{0} C]
     {X Y : SSet} (f : X ⟶ Y) (R : C) :
@@ -124,8 +115,6 @@ theorem barycentricSubdivisionChainMap_naturality
   have h := (SSet.barycentricSubdivisionLastVertex.naturality f).symm
   rw [Functor.id_map] at h
   exact congr_arg (((SSet.chainComplexFunctor C).obj R).map) h
-
-
 
 noncomputable def nonemptyFaceBarycenter {n : ℕ}
     (A : Finset (Fin (n + 1))) (hA : A.Nonempty) :
@@ -197,7 +186,6 @@ theorem affineStandardSimplexMap_vertex
     simp [Pi.single_eq_of_ne hji]
   · simp
 
-
 noncomputable def barycentricPrefix {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 1))) (k : Fin (n + 1)) :
     Finset (Fin (n + 1)) :=
@@ -220,7 +208,6 @@ theorem mem_barycentricPrefix_iff {n : ℕ}
     simpa using ha
   · intro hi
     exact ⟨σ.symm i, by simpa, σ.apply_symm_apply i⟩
-
 
 theorem barycentricPrefix_mono {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 1))) :
@@ -410,8 +397,6 @@ theorem diam_range_barycentricPermutationSimplexMap_le {n : ℕ}
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
   exact dist_barycentricPermutationSimplexMap_le σ x y
 
-
-
 noncomputable def standardSimplexStraightLineHomotopy
     {Z : Type} [TopologicalSpace Z] {n : ℕ}
     (f g : C(Z, coordinateSet ℝ (Fin (n + 1)))) :
@@ -514,17 +499,15 @@ theorem singularSimplexBarycentricPiece_smallFor_twoSets
     (range_singularSimplexBarycentricPiece_subset_of_subset s σ V)
     (range_singularSimplexBarycentricPiece_subset_of_subset s σ W)
 
-
-
 noncomputable def barycentricPieceOfSingularSimplex
     (X : TopCat) {n : ℕ}
     (s : (TopCat.toSSet.obj X) _⦋n⦌)
     (σ : Equiv.Perm (Fin (n + 1))) :
     (TopCat.toSSet.obj X) _⦋n⦌ :=
   (X.toSSetObjEquiv _).symm
-    ((X.toSSetObjEquiv _ s).comp ((toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
+    ((X.toSSetObjEquiv _ s).comp ((ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
         ((barycentricPermutationSimplexMap σ).comp
-          (toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1)))))))
+          (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1)))))))
 
 @[simp]
 theorem toSSetObjEquiv_barycentricPieceOfSingularSimplex
@@ -532,11 +515,10 @@ theorem toSSetObjEquiv_barycentricPieceOfSingularSimplex
     (s : (TopCat.toSSet.obj X) _⦋n⦌)
     (σ : Equiv.Perm (Fin (n + 1))) :
     X.toSSetObjEquiv _ (barycentricPieceOfSingularSimplex X s σ) =
-      (X.toSSetObjEquiv _ s).comp ((toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
+      (X.toSSetObjEquiv _ s).comp ((ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
         ((barycentricPermutationSimplexMap σ).comp
-          (toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1)))))) :=
+          (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1)))))) :=
   Equiv.apply_symm_apply _ _
-
 
 theorem barycentricPieceOfSingularSimplex_naturality
     {X Y : TopCat} (f : X ⟶ Y) {n : ℕ}
@@ -604,7 +586,6 @@ theorem barycentricSubdivisionDegreeMap_naturality
   apply Finset.sum_congr rfl
   intro σ _
   rw [barycentricPieceOfSingularSimplex_naturality]
-
 
 theorem barycentricSubdivisionDegreeMap_zero (X : TopCat) :
     barycentricSubdivisionDegreeMap X 0 = 𝟙 _ := by

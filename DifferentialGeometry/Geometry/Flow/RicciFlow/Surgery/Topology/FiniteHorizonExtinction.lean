@@ -1,43 +1,49 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHorizonContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHorizonExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctHistory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ExtinctionTimeBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialScalarBarrier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordHorizonExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHorizonContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ExtinctionTimeBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialScalarBarrier
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.CanonicalClass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.InitialScalarBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
+
+public section
 
 noncomputable section
+open DifferentialGeometry.RicciFlow.Extinction.Families
+
+open DifferentialGeometry.Analysis.ODE
+
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Families
-open DifferentialGeometry.PDE.RicciFlow.Extinction.Width
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.MinimalSurface.Width
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem ObservedHistory.isExtinctAtHorizon_of_initialScalarBarrier
-    {P : OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
-    {g : P.Metric} (H : ObservedHistory.{u}) (A : InitialIdentification P g H)
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.isExtinctAtHorizon_of_initialScalarBarrier
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
+    {g : P.Metric} (H : EventData.ObservedHistory.{u}) (A : InitialIdentification P g H)
     (parameters : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
     {c : ℝ} (hc : 0 < c) (hscalar : InitialScalarBarrier g c)
     (hthr : extinctionThreshold c (canonicalWidth g P.orientation) < H.horizon) :
     H.IsExtinctAtHorizon := by
-  let h0 := initialIdentification_components_simplyConnected P g H A
+  let h0 := Extinction.Width.initialIdentification_components_simplyConnected P g H A
   apply H.isExtinctAtHorizon_of_historyWidth h0 parameters records hc
     (canonicalWidth_nonneg g P.orientation) (A.historyScalarLowerBound records hc hscalar)
     _ hthr
   intro terminal
-  exact le_of_eq (historyWidth_initial_eq_of_isometry g P.orientation H h0 A.map.toHomeomorph
-    (initialIdentification_riemannianEDist_eq P g H A)
-    (initialIdentification_fundamentalClass P g H A) terminal)
+  exact le_of_eq (Extinction.Width.historyWidth_initial_eq_of_isometry g P.orientation H h0 A.map.toHomeomorph
+    (Extinction.Width.initialIdentification_riemannianEDist_eq P g H A)
+    (Extinction.Width.initialIdentification_fundamentalClass P g H A) terminal)
 
 theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_initialScalarBarrier
-    {P : OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
     {g : P.Metric} (H : RetainedCoreHistory.{u}) (A : InitialIdentification P g H.toHistory)
     (parameters : CutoffParameters)
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i parameters)
@@ -54,19 +60,13 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_initialScal
     (fun i => (H.coreEvent i).toMetricCutCapEvent_coreInclusionIsSmoothEmbedding)
     hctrl hempty
 
-theorem prefix_initial_stage {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
+theorem prefix_initial_stage {H K : EventData.ObservedHistory.{u}} (h : H.IsPrefixOf K) :
     K.stage 0 = H.stage 0 := by
   have hh := h.presentation.stage_eq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
-
-private theorem prefix_initial_metric {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
-    HEq (K.initialMetric 0) (H.initialMetric 0) := by
-  have hh := h.presentation.initialMetric_heq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-    ObservedHistory.restrict_stage_zero] using hh
+  simpa only [Fin.cast_zero, EventData.ObservedHistory.restrict_stage_zero] using hh
 
 theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_volume_debit
-    {P : OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
     {g : P.Metric} (H : RetainedCoreHistory.{u})
     (A : InitialIdentification P g H.toHistory)
     (S : Set (RetainedCoreHistory.{u})) (hH : H ∈ S)
@@ -76,21 +76,21 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
     (hend : ∀ K ∈ S, K.time (Fin.last K.eventCount) = K.horizon)
     (hdebit : ∀ K ∈ S, ∀ i : Fin K.eventCount,
       ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-        riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
           (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-        riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
           (K.coreEvent i).terminal.metric F)
     (hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s),
       s ≤ B →
-      G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+      G.flow.metric (K.time (Fin.last K.eventCount)) =
         K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
-      ∃ (Q : OrientedThreeStage.{u})
+      ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
         (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
           (K.time (Fin.last K.eventCount)) s)
-        (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+        (hinit : E.toMetricCutCapEvent.incoming.flow.metric
           (K.time (Fin.last K.eventCount)) = K.initialMetric (Fin.last K.eventCount)),
         E.incoming = G ∧ K.appendEvent E.incoming.lt E hinit ∈ S)
     (parameters : ∀ K ∈ S, CutoffParameters)
@@ -106,22 +106,22 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
   have hscalar : ∀ K ∈ S, ∀ i : Fin K.eventCount,
       ∀ t ∈ Ico (K.time i.castSucc) (K.time i.succ),
       ∀ x : (K.stage i.castSucc).Carrier,
-        -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.base.metric t) x := by
+        -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.metric t) x := by
     intro K hK i t ht x
     let A' := A.ofStageZero (prefix_initial_stage (hprefix K hK))
-      (prefix_initial_metric (hprefix K hK))
-    have hstage := DifferentialGeometry.PDE.RicciFlow.stageInitial_scalarLowerBound_of_history
+      (initialMetric_heq_of_isPrefixOf (hprefix K hK))
+    have hstage := DifferentialGeometry.RicciFlow.stageInitial_scalarLowerBound_of_history
       (records K hK) hc (A'.stageZero_scalarLowerBound hscalar0)
     have hinit : ∀ y : (K.stage i.castSucc).Carrier,
         -3 / (2 * (K.time i.castSucc + c)) ≤
-          metricScalarAt ((K.coreEvent i).incoming.flow.base.metric (K.time i.castSucc)) y := by
+          metricScalarAt ((K.coreEvent i).incoming.flow.metric (K.time i.castSucc)) y := by
       intro y
       change -3 / (2 * (K.time i.castSucc + c)) ≤
-        metricScalarAt ((K.coreEvent i).toMetricCutCapEvent.incoming.flow.base.metric
+        metricScalarAt ((K.coreEvent i).toMetricCutCapEvent.incoming.flow.metric
           (K.time i.castSucc)) y
       rw [K.event_initial i]
       exact hstage i.castSucc y
-    have hbound := DifferentialGeometry.PDE.RicciFlow.incomingSlab_scalarLowerBarrier_le
+    have hbound := DifferentialGeometry.RicciFlow.incomingSlab_scalarLowerBarrier_le
       (K.toHistory.time_nonneg i.castSucc) hc (K.coreEvent i).incoming hinit ht x
     have ht0 : 0 ≤ t := (K.toHistory.time_nonneg i.castSucc).trans ht.1
     have hd : 3 / (2 * (t + c)) ≤ 3 / (2 * c) :=
@@ -133,17 +133,17 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
     H.exists_closedSlab_extension_to_horizon_of_volume_debit S hH (by positivity : 0 ≤ 3 / (2 * c)) hv hprefix hhorizon
       hend hscalar hdebit hproduce
   · let A' := A.ofStageZero (prefix_initial_stage (hprefix J hJ))
-      (prefix_initial_metric (hprefix J hJ))
+      (initialMetric_heq_of_isPrefixOf (hprefix J hJ))
     exact J.exists_poincare_controlled_extinction_of_initialScalarBarrier A' (parameters J hJ)
       (records J hJ) (hbfr J hJ) (hctrl J hJ) hc hscalar0 (hJB ▸ hthr)
   · let K := J.extendHorizon B hB G hG
-    let A' := A.ofStageZero (prefix_initial_stage hp) (prefix_initial_metric hp)
+    let A' := A.ofStageZero (prefix_initial_stage hp) (initialMetric_heq_of_isPrefixOf hp)
     exact K.exists_poincare_controlled_extinction_of_initialScalarBarrier A' (parameters J hJ)
       (fun i => GeometricCutoffRecord.extendHorizon B hB G hG (records J hJ i))
       (hbfr J hJ) (hctrl J hJ) hc hscalar0 hthr
 
 theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_volume_debit
-    {P : OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
     {g : P.Metric} (H : RetainedCoreHistory.{u})
     (A : InitialIdentification P g H.toHistory)
     (S : Set (RetainedCoreHistory.{u})) (hH : H ∈ S)
@@ -153,21 +153,21 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_volume_debi
     (hend : ∀ K ∈ S, K.time (Fin.last K.eventCount) = K.horizon)
     (hdebit : ∀ K ∈ S, ∀ i : Fin K.eventCount,
       ∃ F : Set (K.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-        riemannianVolumeMeasure ThreeModel (K.stage i.succ).Carrier
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage i.succ).Carrier
           (K.coreEvent i).outputMetric univ +
             ENNReal.ofReal ((Nat.card (K.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-        riemannianVolumeMeasure ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
+        riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.coreEvent i).incoming.terminalRegularOpen
           (K.coreEvent i).terminal.metric F)
     (hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s),
       s ≤ B →
-      G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+      G.flow.metric (K.time (Fin.last K.eventCount)) =
         K.initialMetric (Fin.last K.eventCount) → G.SingularEndpoint →
-      ∃ (Q : OrientedThreeStage.{u})
+      ∃ (Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
         (E : RetainedCoreEvent (K.stage (Fin.last K.eventCount)) Q
           (K.time (Fin.last K.eventCount)) s)
-        (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
+        (hinit : E.toMetricCutCapEvent.incoming.flow.metric
           (K.time (Fin.last K.eventCount)) = K.initialMetric (Fin.last K.eventCount)),
         E.incoming = G ∧ K.appendEvent E.incoming.lt E hinit ∈ S)
     (parameters : CutoffParameters)
@@ -184,4 +184,4 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_volume_debi
     hprefix hhorizon hend hdebit hproduce (fun _ _ => parameters) records hbfr hctrl
     hc hscalar0 hthr
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

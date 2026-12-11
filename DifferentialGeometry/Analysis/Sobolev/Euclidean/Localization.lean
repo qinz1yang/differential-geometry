@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,14 +26,14 @@ noncomputable def MemW1pWitness.extendOfCompactSupport
     have hind : Omega.indicator u = u :=
       Set.indicator_eq_self.mpr ((subset_tsupport u).trans hu_sub)
     have hglobal : MemLp (Omega.indicator u) p (volume : Measure E) :=
-      (memLp_indicator_iff_restrict hOmega.measurableSet).mpr hu.memLp
+      (memLp_indicator_iff_restrict hOmega.measurableSet.nullMeasurableSet).mpr hu.memLp
     simpa only [hind, Measure.restrict_univ] using hglobal
   weakGrad := Omega.indicator hu.weakGrad
   weakGrad_component_memLp := by
     intro i
     have hglobal : MemLp (Omega.indicator (fun x => hu.weakGrad x i)) p
         (volume : Measure E) :=
-      (memLp_indicator_iff_restrict hOmega.measurableSet).mpr
+      (memLp_indicator_iff_restrict hOmega.measurableSet.nullMeasurableSet).mpr
         (hu.weakGrad_component_memLp i)
     have heq : (fun x => (Omega.indicator hu.weakGrad x) i) =
         Omega.indicator (fun x => hu.weakGrad x i) := by

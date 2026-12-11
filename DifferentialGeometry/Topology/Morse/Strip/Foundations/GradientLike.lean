@@ -1,12 +1,17 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
-import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike.Defs
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
+public import DifferentialGeometry.Topology.Morse.NormalCharts
+
+public section
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open Set Filter DifferentialGeometry
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm
   morseNorm_piNorm_le)
 
 noncomputable section
@@ -36,12 +41,9 @@ theorem mem_ball_of_morseNorm_lt {r : ℝ} {y : Fin n → ℝ} (hy : morseNorm n
 
 theorem morseNorm_zero : morseNorm n (0 : Fin n → ℝ) = 0 := by simp [morseNorm]
 
-def cutoff (r₁ r₂ : ℝ) (y : Fin n → ℝ) : ℝ :=
-  Real.smoothTransition ((r₂ ^ 2 - morseNorm n y ^ 2) / (r₂ ^ 2 - r₁ ^ 2))
-
 theorem contDiff_cutoff (r₁ r₂ : ℝ) : ContDiff ℝ ∞ (cutoff (n := n) r₁ r₂) :=
   Real.smoothTransition.contDiff.comp
-    ((contDiff_const.sub ModelField.contDiff_morseNorm_sq).div_const _)
+    ((contDiff_const.sub Morse.Strip.Foundations.contDiff_morseNorm_sq).div_const _)
 
 theorem cutoff_nonneg (r₁ r₂ : ℝ) (y : Fin n → ℝ) : 0 ≤ cutoff r₁ r₂ y :=
   Real.smoothTransition.nonneg _
@@ -52,16 +54,16 @@ theorem cutoff_le_one (r₁ r₂ : ℝ) (y : Fin n → ℝ) : cutoff r₁ r₂ y
 theorem cutoff_eq_one {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h₁₂ : r₁ < r₂) {y : Fin n → ℝ}
     (hy : morseNorm n y ≤ r₁) : cutoff r₁ r₂ y = 1 := by
   apply Real.smoothTransition.one_of_one_le
-  have h2 : morseNorm n y ^ 2 ≤ r₁ ^ 2 := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy 2
-  have h3 : 0 < r₂ ^ 2 - r₁ ^ 2 := by nlinarith
+  have h2 : morseNorm n y ^ 2 ≤ r₁ ^ 2 := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) hy 2
+  have h3 : 0 < r₂ ^ 2 - r₁ ^ 2 := sub_pos.mpr (pow_lt_pow_left₀ h₁₂ h₁ two_ne_zero)
   rw [le_div_iff₀ h3]
   linarith
 
 theorem cutoff_eq_zero {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h₁₂ : r₁ < r₂) {y : Fin n → ℝ}
     (hy : r₂ ≤ morseNorm n y) : cutoff r₁ r₂ y = 0 := by
   apply Real.smoothTransition.zero_of_nonpos
-  have h2 : r₂ ^ 2 ≤ morseNorm n y ^ 2 := pow_le_pow_left₀ (by linarith) hy 2
-  have h3 : 0 < r₂ ^ 2 - r₁ ^ 2 := by nlinarith
+  have h2 : r₂ ^ 2 ≤ morseNorm n y ^ 2 := pow_le_pow_left₀ (h₁.trans h₁₂.le) hy 2
+  have h3 : 0 < r₂ ^ 2 - r₁ ^ 2 := sub_pos.mpr (pow_lt_pow_left₀ h₁₂ h₁ two_ne_zero)
   exact div_nonpos_of_nonpos_of_nonneg (by linarith) h3.le
 
 theorem morseNorm_lt_of_cutoff_ne_zero {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h₁₂ : r₁ < r₂)
@@ -69,39 +71,15 @@ theorem morseNorm_lt_of_cutoff_ne_zero {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h�
   by_contra h
   exact hy (cutoff_eq_zero h₁ h₁₂ (not_lt.1 h))
 
-def dfV (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M → ℝ) (V : (x : M) → TangentSpace I x)
-    (x : M) : ℝ :=
-  (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x))
-
-structure MorseNormalChart (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M → ℝ) (p : M) where
-  k : ℕ
-  hk : k ≤ n
-  hkidx : morseIndex I f p = k
-  χ : OpenPartialHomeomorph (Fin n → ℝ) M
-  R : ℝ
-  R' : ℝ
-  r₀ : ℝ
-  hr₀ : 0 < r₀
-  hr₀R : 4 * r₀ < R
-  hRR' : R < R'
-  hχ0 : χ 0 = p
-  hball : Metric.ball 0 R' ⊆ χ.source
-  hsrc : ∀ y, morseNorm n y ≤ R → y ∈ χ.source
-  hnorm : ∀ y, morseNorm n y ≤ R → f (χ y) = morseNormalForm hk (f p) y
-  hχ : ContMDiffOn 𝓘(ℝ, Fin n → ℝ) I ∞ χ (Metric.ball 0 R')
-  hχsymm : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ χ.symm (χ '' Metric.ball 0 R')
-
 namespace MorseNormalChart
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M} (d : MorseNormalChart I f p)
 
-theorem R_pos : 0 < d.R := by linarith [d.hr₀, d.hr₀R]
-
-theorem R'_pos : 0 < d.R' := d.R_pos.trans d.hRR'
+theorem R'_pos : 0 < d.R' := d.R_pos.trans d.normalFormRadius_lt_chartBallRadius
 
 theorem mem_ball_of_le {y : Fin n → ℝ} (hy : morseNorm n y ≤ d.R) :
     y ∈ Metric.ball (0 : Fin n → ℝ) d.R' :=
-  mem_ball_of_morseNorm_lt (hy.trans_lt d.hRR')
+  mem_ball_of_morseNorm_lt (hy.trans_lt d.normalFormRadius_lt_chartBallRadius)
 
 theorem zero_mem_ball : (0 : Fin n → ℝ) ∈ Metric.ball (0 : Fin n → ℝ) d.R' :=
   Metric.mem_ball_self d.R'_pos
@@ -163,14 +141,6 @@ theorem fderiv_comp_eq_nf {y : Fin n → ℝ} (hy : morseNorm n y < d.R) :
     fderiv ℝ (f ∘ d.χ) y = fderiv ℝ (morseNormalForm d.hk (f p)) y :=
   (d.comp_eventuallyEq_nf hy).fderiv_eq
 
-def push (Y : (Fin n → ℝ) → Fin n → ℝ) : (x : M) → TangentSpace I x :=
-  fun x => (Set.indicator (M := Fin n → ℝ) (d.χ '' Metric.ball 0 d.R')
-    (fun x => tangentLinearMapToModel (mfderiv 𝓘(ℝ, Fin n → ℝ) I d.χ (d.χ.symm x))
-      (Y (d.χ.symm x))) x : Fin n → ℝ)
-
-def pushFun (b : (Fin n → ℝ) → ℝ) : M → ℝ :=
-  Set.indicator (d.χ '' Metric.ball 0 d.R') (fun x => b (d.χ.symm x))
-
 variable {d}
 
 theorem push_apply_chart (Y : (Fin n → ℝ) → Fin n → ℝ) {y : Fin n → ℝ}
@@ -206,12 +176,12 @@ theorem support_push_subset {Y : (Fin n → ℝ) → Fin n → ℝ} {K : Set (Fi
 
 theorem pushFun_apply_chart (b : (Fin n → ℝ) → ℝ) {y : Fin n → ℝ}
     (hy : y ∈ Metric.ball (0 : Fin n → ℝ) d.R') : d.pushFun b (d.χ y) = b y := by
-  unfold pushFun
+  unfold MorseNormalChart.pushFun
   rw [Set.indicator_of_mem (mem_image_of_mem _ hy), d.χ.left_inv (d.hball hy)]
 
 theorem pushFun_apply_of_notMem (b : (Fin n → ℝ) → ℝ) {x : M}
     (hx : x ∉ d.χ '' Metric.ball 0 d.R') : d.pushFun b x = 0 := by
-  unfold pushFun
+  unfold MorseNormalChart.pushFun
   rw [Set.indicator_of_notMem hx]
 
 theorem pushFun_eq_zero_of_notMem_image {b : (Fin n → ℝ) → ℝ} {K : Set (Fin n → ℝ)}
@@ -255,7 +225,7 @@ theorem df_push_chart_nf (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (Y : (Fin n →
     (NormedSpace.fromTangentSpace (f (d.χ y)))
         ((mfderiv I 𝓘(ℝ, ℝ) f (d.χ y)) (d.push Y (d.χ y))) =
       fderiv ℝ (morseNormalForm d.hk (f p)) y (Y y) := by
-  rw [df_push_chart hf Y (mem_ball_of_morseNorm_lt (hy.trans d.hRR')), d.fderiv_comp_eq_nf hy]
+  rw [df_push_chart hf Y (mem_ball_of_morseNorm_lt (hy.trans d.normalFormRadius_lt_chartBallRadius)), d.fderiv_comp_eq_nf hy]
 
 theorem df_push_of_notMem (Y : (Fin n → ℝ) → Fin n → ℝ) {x : M}
     (hx : x ∉ d.χ '' Metric.ball 0 d.R') :
@@ -275,7 +245,7 @@ theorem contMDiff_pushFun [T2Space M] {b : (Fin n → ℝ) → ℝ} (hb : ContDi
   by_cases hx₀ : x₀ ∈ d.χ '' Metric.ball 0 d.R'
   · refine ContMDiffAt.congr_of_eventuallyEq (contMDiffAt_comp_symm hx₀ hb.contDiffAt) ?_
     filter_upwards [d.isOpen_image_ball.mem_nhds hx₀] with x hx
-    unfold pushFun
+    unfold MorseNormalChart.pushFun
     rw [Set.indicator_of_mem hx]
   · have hC : IsClosed (d.χ '' K) :=
       (hK.image_of_continuousOn (d.χ.continuousOn.mono (hKb.trans d.hball))).isClosed
@@ -323,7 +293,7 @@ theorem contMDiff_push [T2Space M] {Y : (Fin n → ℝ) → Fin n → ℝ} (hY :
           (mem_image_of_mem _ hy₀Ω)
       filter_upwards [hU] with x hx
       obtain ⟨y, hy, rfl⟩ := hx
-      rw [DifferentialGeometry.Topology.Morse.tangentTrivializationAt_apply I (d.χ y₀) (d.χ y)
+      rw [DifferentialGeometry.Analysis.ODE.tangentTrivializationAt_apply (I := I) (d.χ y₀) (d.χ y)
         hy.2 _, push_apply_chart Y hy.1,
         d.χ.left_inv (d.hball hy.1)]
       have hext : MDifferentiableAt I 𝓘(ℝ, Fin n → ℝ) (extChartAt I (d.χ y₀)) (d.χ y) := by
@@ -356,11 +326,6 @@ namespace MorseNormalChart
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M} {d : MorseNormalChart I f p}
 
-def modelY : (Fin n → ℝ) → Fin n → ℝ :=
-  fun y => cutoff (3 * d.R / 4) d.R y • ModelField.modelField d.k d.r₀ y
-
-def bumpY : (Fin n → ℝ) → ℝ := cutoff (d.R / 2) (3 * d.R / 4)
-
 theorem three_quarter_pos : 0 < 3 * d.R / 4 := by linarith [d.R_pos]
 
 theorem three_quarter_lt : 3 * d.R / 4 < d.R := by linarith [d.R_pos]
@@ -368,7 +333,7 @@ theorem three_quarter_lt : 3 * d.R / 4 < d.R := by linarith [d.R_pos]
 theorem half_lt_three_quarter : d.R / 2 < 3 * d.R / 4 := by linarith [d.R_pos]
 
 theorem modelY_eq_of_le {y : Fin n → ℝ} (hy : morseNorm n y ≤ 3 * d.R / 4) :
-    d.modelY y = ModelField.modelField d.k d.r₀ y := by
+    d.modelY y = Morse.Strip.Foundations.modelField d.k d.r₀ y := by
   unfold modelY
   rw [cutoff_eq_one d.three_quarter_pos.le d.three_quarter_lt hy, one_smul]
 
@@ -381,17 +346,17 @@ theorem modelY_eq_zero_of_notMem {y : Fin n → ℝ} (hy : y ∉ {y | morseNorm 
   d.modelY_eq_zero (le_of_lt (not_le.1 hy))
 
 theorem contDiff_modelY : ContDiff ℝ ∞ d.modelY :=
-  (contDiff_cutoff _ _).smul (ModelField.contDiff_modelField d.hr₀)
+  (contDiff_cutoff _ _).smul (Morse.Strip.Foundations.contDiff_modelField d.hr₀)
 
 theorem bumpY_nonneg (y : Fin n → ℝ) : 0 ≤ d.bumpY y := cutoff_nonneg _ _ _
 
 theorem bumpY_le_one (y : Fin n → ℝ) : d.bumpY y ≤ 1 := cutoff_le_one _ _ _
 
 theorem bumpY_eq_one {y : Fin n → ℝ} (hy : morseNorm n y ≤ d.R / 2) : d.bumpY y = 1 :=
-  cutoff_eq_one (by linarith [d.R_pos]) d.half_lt_three_quarter hy
+  cutoff_eq_one (div_nonneg d.R_pos.le (by norm_num : (0 : ℝ) ≤ 2)) d.half_lt_three_quarter hy
 
 theorem bumpY_eq_zero {y : Fin n → ℝ} (hy : 3 * d.R / 4 ≤ morseNorm n y) : d.bumpY y = 0 :=
-  cutoff_eq_zero (by linarith [d.R_pos]) d.half_lt_three_quarter hy
+  cutoff_eq_zero (div_nonneg d.R_pos.le (by norm_num : (0 : ℝ) ≤ 2)) d.half_lt_three_quarter hy
 
 theorem bumpY_eq_zero_of_notMem {y : Fin n → ℝ} (hy : y ∉ {y | morseNorm n y ≤ 3 * d.R / 4}) :
     d.bumpY y = 0 :=
@@ -399,18 +364,17 @@ theorem bumpY_eq_zero_of_notMem {y : Fin n → ℝ} (hy : y ∉ {y | morseNorm n
 
 theorem morseNorm_lt_of_bumpY_ne_zero {y : Fin n → ℝ} (hy : d.bumpY y ≠ 0) :
     morseNorm n y < 3 * d.R / 4 :=
-  morseNorm_lt_of_cutoff_ne_zero (by linarith [d.R_pos]) d.half_lt_three_quarter hy
+  morseNorm_lt_of_cutoff_ne_zero (div_nonneg d.R_pos.le (by norm_num : (0 : ℝ) ≤ 2)) d.half_lt_three_quarter hy
 
 theorem contDiff_bumpY : ContDiff ℝ ∞ d.bumpY := contDiff_cutoff _ _
 
 theorem theta_mul_sq_le_one {r₀ : ℝ} (hr₀ : 0 < r₀) (y : Fin n → ℝ) :
-    ModelField.theta r₀ y * morseNorm n y ^ 2 ≤ 1 := by
-  have hpos := ModelField.thetaDen_pos hr₀ y
-  have hle : morseNorm n y ^ 2 ≤ ModelField.thetaDen r₀ y := by
-    unfold ModelField.thetaDen
-    have := ModelField.bump_nonneg r₀ y
-    nlinarith [sq_nonneg r₀]
-  rw [ModelField.theta, inv_mul_eq_div, div_le_one hpos]
+    Morse.Strip.Foundations.theta r₀ y * morseNorm n y ^ 2 ≤ 1 := by
+  have hpos := Morse.Strip.Foundations.thetaDen_pos hr₀ y
+  have hle : morseNorm n y ^ 2 ≤ Morse.Strip.Foundations.thetaDen r₀ y := by
+    unfold Morse.Strip.Foundations.thetaDen
+    exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg r₀) (Morse.Strip.Foundations.bump_nonneg r₀ y))
+  rw [Morse.Strip.Foundations.theta, inv_mul_eq_div, div_le_one hpos]
   exact hle
 
 theorem dfV_push_modelY_bounds (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
@@ -422,13 +386,18 @@ theorem dfV_push_modelY_bounds (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
     by_cases hyR : morseNorm n y < d.R
     · rw [d.fderiv_comp_eq_nf hyR]
       unfold modelY
-      rw [map_smul, smul_eq_mul, ModelField.fderiv_nf_modelField]
+      rw [map_smul, smul_eq_mul, Morse.Strip.Foundations.fderiv_nf_modelField]
       have h1 := cutoff_nonneg (3 * d.R / 4) d.R y
       have h2 := cutoff_le_one (3 * d.R / 4) d.R y
-      have h3 := ModelField.theta_pos d.hr₀ y
       have h4 := theta_mul_sq_le_one d.hr₀ y
-      have h5 : 0 ≤ ModelField.theta d.r₀ y * morseNorm n y ^ 2 := by positivity
-      constructor <;> nlinarith
+      have h5 : 0 ≤ Morse.Strip.Foundations.theta d.r₀ y * morseNorm n y ^ 2 :=
+        mul_nonneg (Morse.Strip.Foundations.theta_pos d.hr₀ y).le (sq_nonneg _)
+      have h6 : -(Morse.Strip.Foundations.theta d.r₀ y * morseNorm n y ^ 2) ≤ 0 := neg_nonpos.mpr h5
+      have h7 : -1 ≤ -(Morse.Strip.Foundations.theta d.r₀ y * morseNorm n y ^ 2) := neg_le_neg h4
+      constructor
+      · have h8 := mul_le_mul_of_nonneg_left h7 h1
+        linarith
+      · exact mul_nonpos_of_nonneg_of_nonpos h1 h6
     · rw [d.modelY_eq_zero (not_lt.1 hyR), map_zero]
       simp
   · rw [df_push_of_notMem _ hx]
@@ -439,18 +408,19 @@ theorem dfV_push_modelY_eq_neg_one (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {y : 
     dfV I f (d.push d.modelY) (d.χ y) = -1 := by
   unfold dfV
   rw [df_push_chart_nf hf _ (hy1.trans d.three_quarter_lt), d.modelY_eq_of_le hy1.le]
-  exact ModelField.fderiv_nf_modelField_eq_neg_one d.hk _ d.hr₀ (by linarith [d.hr₀])
+  exact Morse.Strip.Foundations.fderiv_nf_modelField_eq_neg_one d.hk _ d.hr₀
+    ((div_le_self d.hr₀.le (by norm_num : (1 : ℝ) ≤ 2)).trans hy2)
 
 theorem dfV_push_modelY_neg (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {y : Fin n → ℝ}
     (hy1 : morseNorm n y < 3 * d.R / 4) (hy0 : y ≠ 0) :
     dfV I f (d.push d.modelY) (d.χ y) < 0 := by
   unfold dfV
   rw [df_push_chart_nf hf _ (hy1.trans d.three_quarter_lt), d.modelY_eq_of_le hy1.le]
-  exact ModelField.fderiv_nf_modelField_neg d.hk _ d.hr₀ hy0
+  exact Morse.Strip.Foundations.fderiv_nf_modelField_neg d.hk _ d.hr₀ hy0
 
 theorem pullback_push_modelY {y : Fin n → ℝ} (hy : morseNorm n y ≤ 3 * d.R / 4) :
     mfderiv I 𝓘(ℝ, Fin n → ℝ) d.χ.symm (d.χ y) (d.push d.modelY (d.χ y)) =
-      ModelField.modelField d.k d.r₀ y := by
+      Morse.Strip.Foundations.modelField d.k d.r₀ y := by
   rw [pullback_push _ (d.mem_ball_of_le (hy.trans d.three_quarter_lt.le)), d.modelY_eq_of_le hy]
 
 theorem support_push_modelY_subset :
@@ -458,20 +428,20 @@ theorem support_push_modelY_subset :
   support_push_subset fun _ hy => d.modelY_eq_zero_of_notMem hy
 
 theorem pushFun_bumpY_nonneg (x : M) : 0 ≤ d.pushFun d.bumpY x := by
-  unfold pushFun
+  unfold MorseNormalChart.pushFun
   by_cases hx : x ∈ d.χ '' Metric.ball 0 d.R'
   · rw [Set.indicator_of_mem hx]; exact d.bumpY_nonneg _
   · rw [Set.indicator_of_notMem hx]
 
 theorem pushFun_bumpY_le_one (x : M) : d.pushFun d.bumpY x ≤ 1 := by
-  unfold pushFun
+  unfold MorseNormalChart.pushFun
   by_cases hx : x ∈ d.χ '' Metric.ball 0 d.R'
   · rw [Set.indicator_of_mem hx]; exact d.bumpY_le_one _
   · rw [Set.indicator_of_notMem hx]; exact zero_le_one
 
 theorem pushFun_bumpY_chart_eq_one {y : Fin n → ℝ} (hy : morseNorm n y ≤ d.R / 2) :
     d.pushFun d.bumpY (d.χ y) = 1 := by
-  rw [pushFun_apply_chart _ (d.mem_ball_of_le (hy.trans (by linarith [d.R_pos]))),
+  rw [pushFun_apply_chart _ (d.mem_ball_of_le (hy.trans (half_le_self d.R_pos.le))),
     d.bumpY_eq_one hy]
 
 theorem pushFun_bumpY_eq_zero_of_notMem {x : M}
@@ -486,98 +456,32 @@ theorem mem_of_pushFun_bumpY_ne_zero {x : M} (hx : d.pushFun d.bumpY x ≠ 0) :
 
 theorem mem_image_ball_of_pushFun_bumpY_ne_zero {x : M} (hx : d.pushFun d.bumpY x ≠ 0) :
     x ∈ d.χ '' Metric.ball 0 d.R' :=
-  d.image_lt_subset_image_ball (by linarith [d.R_pos, d.hRR'])
+  d.image_lt_subset_image_ball (d.three_quarter_lt.le.trans d.normalFormRadius_lt_chartBallRadius.le)
     (d.mem_of_pushFun_bumpY_ne_zero hx)
 
 theorem contMDiff_pushFun_bumpY [T2Space M] : ContMDiff I 𝓘(ℝ, ℝ) ∞ (d.pushFun d.bumpY) :=
   contMDiff_pushFun d.contDiff_bumpY (isCompact_morseNorm_le (3 * d.R / 4))
-    (fun _ hy => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hy (by linarith [d.R_pos, d.hRR'])))
+    (fun _ hy => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hy (d.three_quarter_lt.trans d.normalFormRadius_lt_chartBallRadius)))
     fun _ hy => d.bumpY_eq_zero_of_notMem hy
 
 theorem contMDiff_push_modelY [IsManifold I ∞ M] [T2Space M] :
     ContMDiff I (I.prod 𝓘(ℝ, Fin n → ℝ)) ∞
       (fun x : M => (⟨x, d.push d.modelY x⟩ : TangentBundle I M)) :=
   contMDiff_push d.contDiff_modelY (isCompact_morseNorm_le d.R)
-    (fun _ hy => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hy d.hRR'))
+    (fun _ hy => mem_ball_of_morseNorm_lt (lt_of_le_of_lt hy d.normalFormRadius_lt_chartBallRadius))
     fun _ hy => d.modelY_eq_zero_of_notMem hy
 
 end MorseNormalChart
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {a b : ℝ}
 
-theorem morseIndex_le (p : M) : morseIndex I f p ≤ n := by
-  have h1 : morseIndex I f p = sigPos (-(hessianAt I f p)) := rfl
-  rw [h1]
-  have := sigPos_le_finrank (-(hessianAt I f p))
-  rwa [Module.finrank_fin_fun] at this
-
 theorem exists_morseNormalChart [I.Boundaryless] [IsManifold I ∞ M] (hf : MorseStrip I f a b)
     {p : M} (hp : f p ∈ Ioo a b) (hc : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p) {O : Set M} (hO : IsOpen O)
     (hpO : p ∈ O) {R₀ : ℝ} (hR₀ : 0 < R₀) :
     ∃ d : MorseNormalChart I f p, d.R ≤ R₀ ∧ 8 * d.r₀ < d.R ∧
-      d.χ '' Metric.ball 0 d.R' ⊆ O := by
-  have hk : morseIndex I f p ≤ n := morseIndex_le p
-  obtain ⟨R, hR, Φ, h0src, -, hΦ0, hsrc, hnorm, -, -, R', hR', hΦ, hΦsymm⟩ :=
-    DifferentialGeometry.Topology.Morse.morse_lemma I f hf.smooth p (morseIndex I f p) hk
-      (hf.nondegenerate p hp hc) rfl
-  have hnhds : Φ.source ∩ Φ ⁻¹' O ∈ 𝓝 (0 : Fin n → ℝ) := by
-    refine inter_mem (Φ.open_source.mem_nhds h0src) ?_
-    exact (Φ.continuousAt h0src).preimage_mem_nhds (hO.mem_nhds (hΦ0 ▸ hpO))
-  obtain ⟨ρ, hρ, hρsub⟩ := Metric.mem_nhds_iff.1 hnhds
-  set Rs := min R' ρ with hRsdef
-  have hRspos : 0 < Rs := lt_min hR' hρ
-  set Rn := min R₀ (min R (Rs / 2)) with hRndef
-  have hRnpos : 0 < Rn := lt_min hR₀ (lt_min hR (by positivity))
-  have hRnR : Rn ≤ R := (min_le_right _ _).trans (min_le_left _ _)
-  have hRnRs : Rn < Rs := by
-    have : Rn ≤ Rs / 2 := (min_le_right _ _).trans (min_le_right _ _)
-    linarith
-  have hballsub : Metric.ball (0 : Fin n → ℝ) Rs ⊆ Φ.source ∩ Φ ⁻¹' O :=
-    (Metric.ball_subset_ball (min_le_right _ _)).trans hρsub
-  refine ⟨{ k := morseIndex I f p
-            hk := hk
-            hkidx := rfl
-            χ := Φ
-            R := Rn
-            R' := Rs
-            r₀ := Rn / 16
-            hr₀ := by positivity
-            hr₀R := by linarith
-            hRR' := hRnRs
-            hχ0 := hΦ0
-            hball := hballsub.trans inter_subset_left
-            hsrc := fun y hy => hsrc y (hy.trans hRnR)
-            hnorm := fun y hy => hnorm y (hy.trans hRnR)
-            hχ := hΦ.mono (Metric.ball_subset_ball (min_le_left _ _))
-            hχsymm := hΦsymm.mono (image_mono (Metric.ball_subset_ball (min_le_left _ _))) },
-    min_le_left _ _, ?_, ?_⟩
-  · dsimp only
-    linarith
-  rintro x ⟨y, hy, rfl⟩
-  exact (hballsub hy).2
-
-structure GradientLikeStrip (I : ModelWithCorners ℝ (Fin n → ℝ) H) [IsManifold I ∞ M]
-    (f : M → ℝ) (a b : ℝ) (crit : Finset M) where
-  V : (x : M) → TangentSpace I x
-  smooth : ContMDiff I (I.prod 𝓘(ℝ, Fin n → ℝ)) ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M))
-  compact : IsCompact (tsupport V)
-  rate : ∀ x, -1 ≤ (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ∧
-    (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ≤ 0
-  chart : ∀ p ∈ crit, MorseNormalChart I f p
-  disjoint : ∀ p hp q hq, p ≠ q →
-    Disjoint ((chart p hp).χ '' Metric.ball 0 (chart p hp).R')
-      ((chart q hq).χ '' Metric.ball 0 (chart q hq).R')
-  inStrip : ∀ p hp, (chart p hp).χ '' Metric.ball 0 (chart p hp).R' ⊆ f ⁻¹' Ioo a b
-  unit : ∀ x ∈ f ⁻¹' Icc a b,
-    (∀ p hp, x ∉ (chart p hp).χ '' {y | morseNorm n y < (chart p hp).r₀}) →
-    (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) = -1
-  neg : ∀ x ∈ f ⁻¹' Icc a b, x ∉ crit →
-    (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) < 0
-  rm : ∀ p ∈ crit, ℝ
-  hrm : ∀ p hp, 2 * (chart p hp).r₀ < rm p hp ∧ rm p hp ≤ (chart p hp).R
-  model : ∀ p hp, ∀ y, morseNorm n y < rm p hp →
-    mfderiv I 𝓘(ℝ, Fin n → ℝ) (chart p hp).χ.symm ((chart p hp).χ y) (V ((chart p hp).χ y)) =
-      ModelField.modelField (chart p hp).k (chart p hp).r₀ y
+      d.χ '' Metric.ball 0 d.R' ⊆ O :=
+  exists_morseNormalChart_of_isNondegenerateCriticalPointAt hf.smooth
+    (hf.nondegenerate p hp hc) hO hpO hR₀
 
 namespace GradientLikeStrip
 
@@ -590,13 +494,13 @@ theorem r₀_lt_rm (p : M) (hp : p ∈ crit) : (D.chart p hp).r₀ < D.rm p hp :
   linarith [(D.hrm p hp).1, (D.chart p hp).hr₀]
 
 theorem rm_lt_R' (p : M) (hp : p ∈ crit) : D.rm p hp < (D.chart p hp).R' :=
-  (D.hrm p hp).2.trans_lt (D.chart p hp).hRR'
+  (D.hrm p hp).2.trans_lt (D.chart p hp).normalFormRadius_lt_chartBallRadius
 
 theorem dfV_rate (x : M) : -1 ≤ dfV I f D.V x ∧ dfV I f D.V x ≤ 0 := D.rate x
 
 theorem V_crit (p : M) (hp : p ∈ crit) : D.V p = 0 := by
   have h := D.model p hp 0 (by rw [morseNorm_zero]; exact D.rm_pos p hp)
-  rw [(D.chart p hp).hχ0, ModelField.modelField_zero] at h
+  rw [(D.chart p hp).hχ0, Morse.Strip.Foundations.modelField_zero] at h
   have hcomp := mfderiv_comp (I' := 𝓘(ℝ, Fin n → ℝ)) p
     ((D.chart p hp).mdifferentiableAt_chart
       ((D.chart p hp).symm_mem_ball (D.chart p hp).p_mem_image_ball))
@@ -609,13 +513,47 @@ theorem V_crit (p : M) (hp : p ∈ crit) : D.V p = 0 := by
   have h2 : (mfderiv 𝓘(ℝ, Fin n → ℝ) I (D.chart p hp).χ ((D.chart p hp).χ.symm p))
       ((mfderiv I 𝓘(ℝ, Fin n → ℝ) (D.chart p hp).χ.symm p) (D.V p)) = D.V p :=
     DFunLike.congr_fun (hcomp.symm.trans h1) (D.V p)
-  have h3 : (mfderiv 𝓘(ℝ, Fin n → ℝ) I (D.chart p hp).χ ((D.chart p hp).χ.symm p))
-      ((mfderiv I 𝓘(ℝ, Fin n → ℝ) (D.chart p hp).χ.symm p) (D.V p)) = 0 := by
-    rw [h]
-    exact (mfderiv 𝓘(ℝ, Fin n → ℝ) I (D.chart p hp).χ ((D.chart p hp).χ.symm p)).map_zero
-  exact h2.symm.trans h3
+  rw [h] at h2
+  exact h2.symm.trans (map_zero _)
 
 end GradientLikeStrip
+
+private theorem exists_shrink_morseNormalChart {p : M} (d : MorseNormalChart I f p)
+    {O : Set M} (hO : IsOpen O) (hpO : p ∈ O) {R₀ : ℝ} (hR₀ : 0 < R₀) :
+    ∃ d' : MorseNormalChart I f p, d'.χ = d.χ ∧ d'.R ≤ R₀ ∧ d'.R' ≤ d.R' ∧
+      8 * d'.r₀ < d'.R ∧ d'.χ '' Metric.ball 0 d'.R' ⊆ O := by
+  have hnhds : d.χ ⁻¹' O ∈ 𝓝 (0 : Fin n → ℝ) :=
+    (d.contMDiffAt_chart d.zero_mem_ball).continuousAt.preimage_mem_nhds
+      (hO.mem_nhds (by simpa only [d.hχ0] using hpO))
+  obtain ⟨ρ, hρ, hρsub⟩ := Metric.mem_nhds_iff.1 hnhds
+  set R' := min d.R' (min ρ (R₀ / 2)) with hR'def
+  have hR'pos : 0 < R' := lt_min d.R'_pos (lt_min hρ (half_pos hR₀))
+  have hR'd : R' ≤ d.R' := min_le_left _ _
+  have hR'ρ : R' ≤ ρ := (min_le_right _ _).trans (min_le_left _ _)
+  set R := min d.R (R' / 2) with hRdef
+  have hRpos : 0 < R := lt_min d.R_pos (half_pos hR'pos)
+  have hRd : R ≤ d.R := min_le_left _ _
+  have hRR' : R < R' := (min_le_right _ _).trans_lt (half_lt_self hR'pos)
+  have hRR₀ : R ≤ R₀ := by
+    have h1 : R ≤ R' / 2 := min_le_right _ _
+    have h2 : R' ≤ R₀ / 2 := (min_le_right _ _).trans (min_le_right _ _)
+    linarith
+  refine ⟨{ d with
+            R := R
+            R' := R'
+            r₀ := R / 16
+            hr₀ := by positivity
+            hr₀R := by linarith
+            normalFormRadius_lt_chartBallRadius := hRR'
+            hball := fun y hy => d.hball (Metric.ball_subset_ball hR'd hy)
+            hsrc := fun y hy => d.hsrc y (hy.trans hRd)
+            hnorm := fun y hy => d.hnorm y (hy.trans hRd)
+            hχ := d.hχ.mono (Metric.ball_subset_ball hR'd)
+            hχsymm := d.hχsymm.mono (image_mono (Metric.ball_subset_ball hR'd)) },
+    rfl, hRR₀, hR'd, by dsimp only; linarith, ?_⟩
+  intro x hx
+  obtain ⟨y, hy, rfl⟩ := hx
+  exact hρsub (Metric.ball_subset_ball hR'ρ hy)
 
 theorem exists_chart_family [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
     (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hb : b' ≤ b) (crit : Finset M)
@@ -625,40 +563,42 @@ theorem exists_chart_family [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
       (∀ p hp q hq, p ≠ q → Disjoint ((chart p hp).χ '' Metric.ball 0 (chart p hp).R')
         ((chart q hq).χ '' Metric.ball 0 (chart q hq).R')) ∧
       ∀ p hp, (chart p hp).χ '' Metric.ball 0 (chart p hp).R' ⊆ f ⁻¹' Ioo a' b' := by
-  obtain ⟨U, hU, hUdisj⟩ := crit.finite_toSet.t2_separation
   have hfc : Continuous f := hf.smooth.continuous
-  have hex : ∀ p (hp : p ∈ crit), ∃ d : MorseNormalChart I f p, d.R ≤ R₀ ∧ 8 * d.r₀ < d.R ∧
-      d.χ '' Metric.ball 0 d.R' ⊆ U p ∩ f ⁻¹' Ioo a' b' := by
+  have hcrit' : ∀ p ∈ crit, DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p :=
+    fun p hp => ((hcrit p).1 hp).2
+  have hnd : ∀ p ∈ crit,
+      DifferentialGeometry.Topology.Morse.IsNondegenerateCriticalPointAt I f p := by
     intro p hp
     obtain ⟨hpo, hpc⟩ := (hcrit p).1 hp
-    exact exists_morseNormalChart hf ⟨ha.trans_lt hpo.1, hpo.2.trans_le hb⟩ hpc
-      ((hU p).2.inter (isOpen_Ioo.preimage hfc)) ⟨(hU p).1, hpo⟩ hR₀
+    exact hf.nondegenerate p ⟨ha.trans_lt hpo.1, hpo.2.trans_le hb⟩ hpc
+  obtain ⟨chart0, -, -, hdisj⟩ :=
+    DifferentialGeometry.Topology.Morse.exists_pairwiseDisjoint_morseNormalCharts
+      hf.smooth hcrit' hnd hR₀
+  have hex : ∀ p (hp : p ∈ crit), ∃ d : MorseNormalChart I f p,
+      d.χ = (chart0 p hp).χ ∧ d.R ≤ R₀ ∧ d.R' ≤ (chart0 p hp).R' ∧
+      8 * d.r₀ < d.R ∧ d.χ '' Metric.ball 0 d.R' ⊆ f ⁻¹' Ioo a' b' := by
+    intro p hp
+    exact exists_shrink_morseNormalChart (chart0 p hp) (isOpen_Ioo.preimage hfc)
+      ((hcrit p).1 hp).1 hR₀
   choose chart hchart using hex
-  refine ⟨chart, fun p hp => (hchart p hp).1, fun p hp => (hchart p hp).2.1, ?_, ?_⟩
+  refine ⟨chart, fun p hp => (hchart p hp).2.1,
+    fun p hp => (hchart p hp).2.2.2.1, ?_, ?_⟩
   · intro p hp q hq hpq
-    have hd : Disjoint (U p) (U q) := hUdisj (by exact_mod_cast hp) (by exact_mod_cast hq) hpq
-    exact hd.mono ((hchart p hp).2.2.trans inter_subset_left)
-      ((hchart q hq).2.2.trans inter_subset_left)
+    have hsubp : (chart p hp).χ '' Metric.ball 0 (chart p hp).R' ⊆
+        (chart0 p hp).χ '' Metric.ball 0 (chart0 p hp).R' := by
+      rw [(hchart p hp).1]
+      exact image_mono (Metric.ball_subset_ball (hchart p hp).2.2.1)
+    have hsubq : (chart q hq).χ '' Metric.ball 0 (chart q hq).R' ⊆
+        (chart0 q hq).χ '' Metric.ball 0 (chart0 q hq).R' := by
+      rw [(hchart q hq).1]
+      exact image_mono (Metric.ball_subset_ball (hchart q hq).2.2.1)
+    exact (hdisj p hp q hq hpq).mono hsubp hsubq
   · intro p hp
-    exact (hchart p hp).2.2.trans inter_subset_right
+    exact (hchart p hp).2.2.2.2
 
 section Construction
 
 variable {crit : Finset M} (chart : ∀ p ∈ crit, MorseNormalChart I f p)
-
-def bumpFun (q : {q // q ∈ crit}) : M → ℝ :=
-  (chart q.1 q.2).pushFun (chart q.1 q.2).bumpY
-
-def modelPart (q : {q // q ∈ crit}) : (x : M) → TangentSpace I x :=
-  (chart q.1 q.2).push (chart q.1 q.2).modelY
-
-def glued (Vr : (x : M) → TangentSpace I x) : (x : M) → TangentSpace I x :=
-  fun x => ∑ q : {q // q ∈ crit}, bumpFun chart q x • modelPart chart q x +
-    (1 - ∑ q : {q // q ∈ crit}, bumpFun chart q x) • Vr x
-
-def dfL (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M → ℝ) (x : M) :
-    TangentSpace I x →L[ℝ] ℝ :=
-  ((NormedSpace.fromTangentSpace (f x)).toContinuousLinearMap).comp (mfderiv I 𝓘(ℝ, ℝ) f x)
 
 theorem dfL_apply (V : (x : M) → TangentSpace I x) (x : M) : dfL I f x (V x) = dfV I f V x :=
   rfl
@@ -748,20 +688,11 @@ theorem isCompact_tsupport_glued [T2Space M] {Vr : (x : M) → TangentSpace I x}
       ⋃ q : {q // q ∈ crit},
         (chart q.1 q.2).χ '' {y | morseNorm n y ≤ 3 * (chart q.1 q.2).R / 4}) :=
     hVr.union (isCompact_iUnion fun q => (chart q.1 q.2).isCompact_image_le
-      (by linarith [(chart q.1 q.2).R_pos, (chart q.1 q.2).hRR']))
+      ((chart q.1 q.2).three_quarter_lt.trans (chart q.1 q.2).normalFormRadius_lt_chartBallRadius))
   exact hK.of_isClosed_subset (isClosed_tsupport _)
     (closure_minimal support_glued_subset hK.isClosed)
 
 end Construction
-
-def MorseNormalChart.halve {p : M} (d : MorseNormalChart I f p) (h : 8 * d.r₀ < d.R) :
-    MorseNormalChart I f p :=
-  { d with
-    R := d.R / 2
-    hr₀R := by linarith
-    hRR' := by linarith [d.hRR', d.R_pos]
-    hsrc := fun y hy => d.hsrc y (by linarith [d.R_pos])
-    hnorm := fun y hy => d.hnorm y (by linarith [d.R_pos]) }
 
 @[simp] theorem MorseNormalChart.halve_χ {p : M} (d : MorseNormalChart I f p) (h : 8 * d.r₀ < d.R) :
     (d.halve h).χ = d.χ := rfl
@@ -779,13 +710,12 @@ def MorseNormalChart.halve {p : M} (d : MorseNormalChart I f p) (h : 8 * d.r₀ 
     (d.halve h).k = d.k := rfl
 
 theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a') (hab' : a' < b')
+    [SigmaCompactSpace M] (hf : MorseStrip I f a b) {a' b' : ℝ} (ha : a ≤ a')
     (hb : b' ≤ b) (hreg : ∀ x, f x = a' ∨ f x = b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) (crit : Finset M)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a' b' ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {R₀ : ℝ} (hR₀ : 0 < R₀) :
     ∃ D : GradientLikeStrip I f a' b' crit,
       (∀ p hp, (D.chart p hp).R ≤ R₀) ∧ (∀ p hp, D.rm p hp = (D.chart p hp).R) ∧
       ∀ p hp, 4 * (D.chart p hp).r₀ < (D.chart p hp).R := by
-  have _ := hab'
   obtain ⟨chart, hR, hr₀, hdisj, hstrip⟩ := exists_chart_family hf ha hb crit hcrit hR₀
   have hfc : Continuous f := hf.smooth.continuous
   have hcompStrip : IsCompact (f ⁻¹' Icc a' b') :=
@@ -794,7 +724,7 @@ theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space 
   set B : Set M := ⋃ q : {q // q ∈ crit},
     (chart q.1 q.2).χ '' {y | morseNorm n y < (chart q.1 q.2).r₀} with hBdef
   have hBopen : IsOpen B := isOpen_iUnion fun q => (chart q.1 q.2).isOpen_image_of_lt
-    (by linarith [(chart q.1 q.2).hr₀R, (chart q.1 q.2).hRR', (chart q.1 q.2).hr₀])
+    (by linarith [(chart q.1 q.2).hr₀R, (chart q.1 q.2).normalFormRadius_lt_chartBallRadius, (chart q.1 q.2).hr₀])
   set Kreg := f ⁻¹' Icc a' b' \ B with hKdef
   have hKc : IsCompact Kreg := hcompStrip.diff hBopen
   have hKreg : ∀ x ∈ Kreg, ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := by
@@ -837,7 +767,8 @@ theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space 
         simp only [Set.mem_ofPred_eq] at hy
         linarith)
   have hterm2 : ∀ x, ∑ q : {q // q ∈ crit}, bumpFun chart q x * dfV I f (modelPart chart q) x ≤ 0 :=
-    fun x => Finset.sum_nonpos fun q _ => by nlinarith [hb01 q x, hmodel_bounds q x]
+    fun x => Finset.sum_nonpos fun q _ =>
+      mul_nonpos_of_nonneg_of_nonpos (hb01 q x).1 (hmodel_bounds q x).2
   have hrate : ∀ x, -1 ≤ dfV I f V x ∧ dfV I f V x ≤ 0 := by
     intro x
     rw [hVdef, dfV_glued]
@@ -846,9 +777,14 @@ theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space 
     have hterm1 : -∑ q : {q // q ∈ crit}, bumpFun chart q x ≤
         ∑ q : {q // q ∈ crit}, bumpFun chart q x * dfV I f (modelPart chart q) x := by
       rw [← Finset.sum_neg_distrib]
-      exact Finset.sum_le_sum fun q _ => by nlinarith [hb01 q x, hmodel_bounds q x]
+      exact Finset.sum_le_sum fun q _ => by
+        simpa only [mul_neg, mul_one] using
+          mul_le_mul_of_nonneg_left (hmodel_bounds q x).1 (hb01 q x).1
+    have hS0' : 0 ≤ 1 - ∑ q : {q // q ∈ crit}, bumpFun chart q x := by linarith
+    have hl := mul_le_mul_of_nonneg_left hVr'.1 hS0'
+    have hu := mul_le_mul_of_nonneg_left hVr'.2 hS0'
     have := hterm2 x
-    constructor <;> nlinarith
+    constructor <;> linarith
   have hunit : ∀ x ∈ f ⁻¹' Icc a' b',
       (∀ q : {q // q ∈ crit}, x ∉ (chart q.1 q.2).χ '' {y | morseNorm n y < (chart q.1 q.2).r₀}) →
       dfV I f V x = -1 := by
@@ -884,7 +820,9 @@ theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space 
         linarith
       have hVrx : dfV I f Vr x = -1 := hVrK x hxK
       rw [hVrx]
-      nlinarith
+      have hpos : 0 < 1 - ∑ q : {q // q ∈ crit}, bumpFun chart q x := by linarith
+      have hnegterm := mul_neg_of_pos_of_neg hpos (by norm_num : (-1 : ℝ) < 0)
+      linarith
     · have hex : ∃ q, bumpFun chart q x ≠ 0 := by
         by_contra h
         have := sum_bumpFun_eq_zero fun q => of_not_not fun hq => h ⟨q, hq⟩
@@ -900,7 +838,7 @@ theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space 
       exact hlt0 q₀ x hq₀ hxc
   have hmodel : ∀ p hp, ∀ y, morseNorm n y < (chart p hp).R / 2 →
       mfderiv I 𝓘(ℝ, Fin n → ℝ) (chart p hp).χ.symm ((chart p hp).χ y) (V ((chart p hp).χ y)) =
-        ModelField.modelField (chart p hp).k (chart p hp).r₀ y := by
+        Morse.Strip.Foundations.modelField (chart p hp).k (chart p hp).r₀ y := by
     intro p hp y hy
     have hq₀1 : bumpFun chart ⟨p, hp⟩ ((chart p hp).χ y) = 1 :=
       (chart p hp).pushFun_bumpY_chart_eq_one hy.le
@@ -915,7 +853,7 @@ theorem exists_gradientLikeStrip [I.Boundaryless] [IsManifold I ∞ M] [T2Space 
         sum_eq_single_of_unique hdisj hq₀ne _ (fun q hq => hq), hq₀1, one_smul, sub_self,
         zero_smul, add_zero]
     rw [hV]
-    exact (chart p hp).pullback_push_modelY (by linarith [hy, (chart p hp).R_pos])
+    exact (chart p hp).pullback_push_modelY (hy.le.trans (chart p hp).half_lt_three_quarter.le)
   refine ⟨{ V := V
             smooth := contMDiff_glued hVr
             compact := isCompact_tsupport_glued hVrc

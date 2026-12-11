@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
+
+public section
 
 open Set
 
@@ -14,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 open Classical in
 theorem linearMap_mul_neg_of_distinct_cofaces
     (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} {x a b : E}
-    (hx : x ∈ openSimplex s) (ha : a ∉ s) (hb : b ∉ s) (hab : a ≠ b)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (ha : a ∉ s) (hb : b ∉ s) (hab : a ≠ b)
     (haK : insert a s ∈ K.faces) (hbK : insert b s ∈ K.faces)
     (ℓ : E →ₗ[ℝ] ℝ) (hspan : vectorSpan ℝ (s : Set E) = LinearMap.ker ℓ) :
     ℓ (a - x) * ℓ (b - x) < 0 := by
@@ -46,14 +50,14 @@ theorem affineMap_mul_neg_of_distinct_cofaces
     (hspan : vectorSpan ℝ (s : Set E) = LinearMap.ker ℓ.linear) :
     ℓ a * ℓ b < 0 := by
   let x := s.centroid ℝ id
-  have hx : x ∈ openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
+  have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
   have hxspan : x ∈ affineSpan ℝ (s : Set E) :=
-    convexHull_subset_affineSpan _ (openSimplex_subset_convexHull s hx)
+    convexHull_subset_affineSpan _ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   have hxzero : ℓ x = 0 :=
     AffineMap.eqOn_affineSpan (g := AffineMap.const ℝ E 0) hzero hxspan
   have hlinear : ∀ z : E, ℓ.linear (z - x) = ℓ z := by
     intro z
-    simpa only [vsub_eq_sub, hxzero, sub_zero] using ℓ.linearMap_vsub z x
+    simpa only [vsub_eq_sub, hxzero, sub_zero] using ℓ.linear_apply_vsub z x
   simpa only [hlinear] using
     linearMap_mul_neg_of_distinct_cofaces K hx ha hb hab haK hbK ℓ.linear hspan
 

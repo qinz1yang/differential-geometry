@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+
+public section
 
 set_option autoImplicit false
 
@@ -41,10 +45,10 @@ theorem weighted_affine_cutoff_derivative_bounds (L : E →L[ℝ] H) (b : H)
     have hb₂ := mul_le_mul_of_nonneg_right hB
       (show 0 ≤ 2 * ‖fderiv ℝ φ x‖ * ‖L‖ +
         ‖fderiv ℝ (fderiv ℝ φ) x‖ * ‖L x + b‖ by positivity)
-    have hv := mul_le_mul_of_nonneg_right (hvalue x) (norm_nonneg L)
-    have h1 := mul_le_mul (hfirst x) (hsupport x hx) (norm_nonneg _) hL₁
-    have h2 := mul_le_mul (hsecond x) (hsupport x hx) (norm_nonneg _) hL₂
-    have h3 := mul_le_mul_of_nonneg_right (hfirst x) (norm_nonneg L)
+    have := mul_le_mul_of_nonneg_right (hvalue x) (norm_nonneg L)
+    have := mul_le_mul (hfirst x) (hsupport x hx) (norm_nonneg _) hL₁
+    have := mul_le_mul (hsecond x) (hsupport x hx) (norm_nonneg _) hL₂
+    have := mul_le_mul_of_nonneg_right (hfirst x) (norm_nonneg L)
     change ‖fderiv ℝ F x‖ ≤ _ at hh₁
     change ‖fderiv ℝ (fderiv ℝ F) x‖ ≤ _ at hh₂
     rw [Real.norm_eq_abs] at hh₁

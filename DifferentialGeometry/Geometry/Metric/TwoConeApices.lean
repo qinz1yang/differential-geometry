@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeRays
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Geometry.Metric.RadialConeRays
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open scoped NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.RadialConeData
 
 variable {X : Type*} [MetricSpace X]
 
-namespace RadialConeData
+
 
 variable {p : X} (H : RadialConeData p)
 
@@ -39,13 +43,9 @@ theorem two_apex_cross_dist {q : X} (K : RadialConeData q) (hpq : p ≠ q)
   field_simp
   ring
 
-
 def twoApexLine {q : X} (K : RadialConeData q) (r : ℝ) : X :=
   if 0 ≤ r then H.unitRay q r.toNNReal
   else K.unitRay p (nndist q p + (-r).toNNReal)
-
-theorem twoApexLine_nonneg {q : X} (K : RadialConeData q) {r : ℝ} (hr : 0 ≤ r) :
-    H.twoApexLine K r = H.unitRay q r.toNNReal := ite_eq_left hr
 
 theorem twoApexLine_nonpos {q : X} (K : RadialConeData q) (hpq : p ≠ q)
     {r : ℝ} (hr : r ≤ 0) :
@@ -61,7 +61,7 @@ theorem twoApexLine_zero {q : X} (K : RadialConeData q) : H.twoApexLine K 0 = p 
 
 theorem twoApexLine_through {q : X} (K : RadialConeData q) (hpq : p ≠ q) :
     H.twoApexLine K (dist p q) = q := by
-  rw [H.twoApexLine_nonneg K dist_nonneg]
+  rw [twoApexLine, ite_eq_left dist_nonneg]
   change H.unitRay q (Real.toNNReal ((nndist p q : ℝ≥0) : ℝ)) = q
   rw [Real.toNNReal_coe]
   exact H.unitRay_through hpq.symm
@@ -72,9 +72,9 @@ theorem twoApexLine_isometry {q : X} (K : RadialConeData q) (hpq : p ≠ q) :
   intro s t
   change dist (H.twoApexLine K s) (H.twoApexLine K t) = |s - t|
   by_cases hs : 0 ≤ s
-  · rw [H.twoApexLine_nonneg K hs]
+  · rw [twoApexLine, ite_eq_left hs]
     by_cases ht : 0 ≤ t
-    · rw [H.twoApexLine_nonneg K ht, (H.unitRay_isometry hpq.symm).dist_eq]
+    · rw [twoApexLine, ite_eq_left ht, (H.unitRay_isometry hpq.symm).dist_eq]
       change |(s.toNNReal : ℝ) - (t.toNNReal : ℝ)| = |s - t|
       rw [Real.coe_toNNReal _ hs, Real.coe_toNNReal _ ht]
     · have ht' : t ≤ 0 := le_of_not_ge ht
@@ -85,7 +85,7 @@ theorem twoApexLine_isometry {q : X} (K : RadialConeData q) (hpq : p ≠ q) :
   · have hs' : s ≤ 0 := le_of_not_ge hs
     rw [H.twoApexLine_nonpos K hpq hs']
     by_cases ht : 0 ≤ t
-    · rw [H.twoApexLine_nonneg K ht, dist_comm, H.two_apex_cross_dist K hpq]
+    · rw [twoApexLine, ite_eq_left ht, dist_comm, H.two_apex_cross_dist K hpq]
       rw [Real.coe_toNNReal _ ht, Real.coe_toNNReal _ (neg_nonneg.mpr hs')]
       rw [abs_of_nonpos (sub_nonpos.mpr (hs'.trans ht))]
       ring
@@ -102,5 +102,5 @@ theorem exists_line_through_two_apices (H : RadialConeData p) {q : X} (K : Radia
   ⟨H.twoApexLine K, H.twoApexLine_isometry K hpq, H.twoApexLine_zero K,
     H.twoApexLine_through K hpq⟩
 
-end RadialConeData
-end GC.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.RadialConeData

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BufferedFunctionCutoff
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.Manifold.BufferedFunctionCutoff
+
+public section
 
 noncomputable section
 open Set Filter Topology

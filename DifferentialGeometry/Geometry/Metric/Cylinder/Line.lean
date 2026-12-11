@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Covering.Line
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+public import DifferentialGeometry.Topology.Covering.Line
+
+public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle Manifold Set
+open _root_.Bundle Manifold Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -21,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem not_intrinsic_line_of_compact_cylinder_cover_reflection
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (proj : M × ℝ → N) (hproj : IsLocalDiffeomorph (I.prod 𝓘(ℝ, ℝ)) J ∞ proj)

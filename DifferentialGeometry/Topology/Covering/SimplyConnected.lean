@@ -1,7 +1,17 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open Function
 open scoped Manifold ContDiff
@@ -28,11 +38,6 @@ theorem surjective_compact
     rw [hrange]
     exact Set.mem_univ x
   exact hx
-
-theorem covering_compact
-    [CompactSpace E] [T2Space E] [T2Space X]
-    (hf : IsLocalHomeomorph f) : IsCoveringMap f := by
-  exact isLocalHomeomorph_iff_isCoveringMap.mp hf
 
 end IsLocalHomeomorph
 
@@ -91,7 +96,10 @@ omit [IsManifold I ∞ E] [IsManifold I' ∞ X] in
     [PreconnectedSpace E] [Nonempty E]
     [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
     (hf : IsCoveringMap f) (hloc : IsLocalDiffeomorph I I' ∞ f) :
-    ⇑(hf.diffeomorphSc hloc) = f := rfl
+    ⇑(hf.diffeomorphSc hloc) = f := by
+  change ⇑(hloc.diffeomorphOfBijective hf.bijective_sc) = f
+  rw [IsLocalDiffeomorph.diffeomorphOfBijective.eq_1]
+  rfl
 
 end Smooth
 

@@ -1,24 +1,20 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataSolid
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
+module
 
-/-!
-# The capped solid tori of a mixed split cover the cap and the split region
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataSolid
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
+import all DifferentialGeometry.Topology.Attachment.CappingComponents
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane N2f, tier 2. The text of `MoveSplitCappedSideModelCover` for a mixed split site:
-every point of the split region `V ∪ H` whose image lies in the core of the split tube is a lifted
-model point of one side at a level of the sign of that side (`exists_lift_of_splitRegion`), the
-ball chart covers the tube levels `(1, 5/2)` (`exists_ball_eq_tube`), so `solMap` covers the cap
-and the core points of the split region and its values are cap points or such core points
-(`exists_solMap_eq_of_splitRegion`, `SideCap.solMap_image`).
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -26,18 +22,18 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
-  discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
-  sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
-  sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
-  seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
-  abs_sgnR_mul_of_pos sgnR_false sgnR_true exists_sgnR_mul_eq_abs rank_lt_E3)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+ discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
+ sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
+ sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
+ seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq
+ abs_sgnR_mul_of_pos sgnR_false sgnR_true exists_sgnR_mul_eq_abs )
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 section Lift
 
@@ -90,20 +86,23 @@ theorem exists_lift_of_solidPt {z : ℂ} (hz : ‖z‖ ≤ 3) (w : Circle) :
       change (2 : ℝ) • (1 / 2 : ℝ) • z = z
       rw [smul_smul]
       norm_num
-    have e2 : q.2 ^ (σ.splitCharts SD hlin).e₀ = w := zpow_zpow_unit he₀ w
+    have e2 : q.2 ^ (σ.splitCharts SD hlin).e₀ = w := DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₀ w
     rw [e1, e2]
 
 theorem cutMap_solidPt_three (τ : Torus) :
     σ.toTorus.cutMap (σ.solidPt h SD ((3 : ℝ) • (τ.1 : ℂ)) τ.2) =
       σ.toTorus.cutMap (σ.hostPt h SD (planarCollarFormula 3 (σ.hostSide h)
         (((σ.crossMap j b τ).1 : ℂ), 0)) (σ.crossMap j b τ).2) := by
-  rw [σ.solidPt_three_smul h SD, σ.hostPt_collar h SD, σ.standardPort_hostSide h]
+  rw [σ.solidPt_three_smul h SD, σ.hostPt_collar h SD,
+    show σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1
+        (σ.hostSide h) = ⟨σ.seamSide j !b, σ.sidePiece_seamSide j !b⟩
+      from Equiv.apply_symm_apply _ _]
   have e0 := σ.cutMap_sideCollar_eq_seam j b τ 0 le_rfl zero_lt_one
   have e1 := σ.cutMap_sideCollar_eq_seam j (!b) (σ.crossMap j b τ) 0 le_rfl zero_lt_one
   rw [σ.leftOfSide_not_crossMap, sideHeight_not] at e1
-  change σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.seamSide j b) (τ, halfPoint 0 le_rfl)) =
+  change σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.seamSide j b) (τ, halfSpacePoint 0 le_rfl)) =
     σ.toTorus.cutMap (σ.toTorus.sideCollar (σ.seamSide j !b)
-      (σ.crossMap j b τ, halfPoint 0 le_rfl))
+      (σ.crossMap j b τ, halfSpacePoint 0 le_rfl))
   rw [e0, e1]
   cases b <;> simp [sideHeight]
 
@@ -117,7 +116,7 @@ theorem exists_lift_of_hostPt {z : ℂ} (hz : z ∈ planarModel 3) (ν : Circle)
   simp only at hρ hpt
   rcases eq_or_lt_of_le hρ.1 with h32 | h32
   · subst h32
-    have key : hostChart l ((sideData l t).point (u, 3 / 2)) =
+    have key : MoveSplitCappedProfile.hostChart l ((sideData l t).point (u, 3 / 2)) =
         planarCollarFormula 3 l ((u : ℂ), (4 * (3 / 2) - 6) / 3) :=
       (σ.splitCharts SD hlin).hostChart_point_of_le t (by norm_num) (by norm_num)
     rw [hpt, hostChart_hostInv, show (4 * (3 / 2 : ℝ) - 6) / 3 = 0 by norm_num] at key
@@ -147,13 +146,13 @@ theorem exists_lift_of_hostPt {z : ℂ} (hz : z ∈ planarModel 3) (ν : Circle)
     · rw [σ.liftMap_eq_cutMap]
       unfold liftPt
       rw [ite_eq_right_of_eq_false _ _ (eq_false (by rw [hn]; linarith))]
-      have e1 : hostChart (σ.hostSide h) ((sideData (σ.hostSide h) t).point (q.2, ‖q.1‖)) = z := by
+      have e1 : MoveSplitCappedProfile.hostChart (σ.hostSide h) ((sideData (σ.hostSide h) t).point (q.2, ‖q.1‖)) = z := by
         rw [hn]
-        change hostChart l ((sideData l t).point (u, ρ)) = z
+        change MoveSplitCappedProfile.hostChart l ((sideData l t).point (u, ρ)) = z
         rw [hpt, hostChart_hostInv]
       have e2 : σ.liftFib h SD hlin q = ν := by
         unfold liftFib
-        rw [hu, hθ, zpow_zpow_unit he₁, mul_comm ν, mul_inv_cancel_left]
+        rw [hu, hθ, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he₁, mul_comm ν, mul_inv_cancel_left]
       rw [e1, e2]
 
 theorem exists_solidPt_eq {y : σ.toTorus.cutCarrier.Carrier}
@@ -286,15 +285,15 @@ theorem exists_ball_eq_tube (z : S2) {r : ℝ} (h1 : 1 < r) (h2 : r < 5 / 2) :
     have hx1 : 1 < ‖x‖ := by linarith [hxA.1]
     exact ⟨hp1, hp2, x, hnorm x p hx1.le (by linarith [hxA.2]) hp1.le (by linarith) hxe, hxe⟩
   have hconn : IsPreconnected (univ ×ˢ Ioo (1 : ℝ) (5 / 2) : Set (S2 × ℝ)) := by
-    have hsp : IsConnected (sphere (0 : E3) 1) := isConnected_sphere rank_lt_E3 0 zero_le_one
+    have hsp : IsConnected (sphere (0 : E3) 1) := isConnected_sphere EuclideanSpace.one_lt_rank_euclideanThree 0 zero_le_one
     have _ : ConnectedSpace S2 := isConnected_iff_connectedSpace.mp hsp
     exact isPreconnected_univ.prod isPreconnected_Ioo
   have hne : ((univ ×ˢ Ioo (1 : ℝ) (5 / 2)) ∩ B).Nonempty := by
-    set x₀ : E3 := (2 : ℝ) • ((poleS2 : S2) : E3) with hx₀def
+    set x₀ : E3 := (2 : ℝ) • ((SphericalCapping.poleS2 : S2) : E3) with hx₀def
     have hx₀ : ‖x₀‖ = 2 := by
-      rw [hx₀def, norm_smul, norm_eq_of_mem_sphere poleS2, Real.norm_of_nonneg (by norm_num)]
+      rw [hx₀def, norm_smul, norm_eq_of_mem_sphere SphericalCapping.poleS2, Real.norm_of_nonneg (by norm_num)]
       norm_num
-    refine ⟨(Manifold.sphereDirection poleS2 x₀, ‖x₀‖), ⟨trivial, by rw [hx₀]; norm_num,
+    refine ⟨(Manifold.sphereDirection SphericalCapping.poleS2 x₀, ‖x₀‖), ⟨trivial, by rw [hx₀]; norm_num,
       by rw [hx₀]; norm_num⟩, by rw [hx₀]; norm_num, by rw [hx₀]; norm_num, x₀, rfl, ?_⟩
     exact S.shell' x₀ (by rw [hx₀]; linarith [S.r_le]) (by rw [hx₀]; norm_num)
   have hall := hconn.subset_of_closure_inter_subset hopen hne hclosed
@@ -377,4 +376,4 @@ theorem exists_solMap_eq_of_splitRegion (S : ∀ t, σ.SideCap h SD hlin K t)
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

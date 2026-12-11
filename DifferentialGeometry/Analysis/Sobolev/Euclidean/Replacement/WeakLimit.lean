@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Lipschitz
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
+
+public section
 
 noncomputable section
 open Set MeasureTheory Filter
@@ -178,8 +182,8 @@ theorem exists_weak_replacement_of_small_annular_energy
     · rw [htrace n z ((hρ n).2.trans (lt_of_not_ge hn).le)]
       exact huK n hz
   let D := (5 * Real.pi ^ 2 * R / (R - r)) * L ^ 2
-  have hR : 0 < R := hr.trans hrR
-  have hdiff : 0 < R - r := sub_pos.mpr hrR
+  have : 0 < R := hr.trans hrR
+  have : 0 < R - r := sub_pos.mpr hrR
   have hD : 0 ≤ D := by dsimp [D]; positivity
   have huInt (n : ℕ) : IntegrableOn (fun z => ‖fderiv ℝ (u n) z‖ ^ 2)
       (Metric.closedBall (0 : ℂ) 1) := by

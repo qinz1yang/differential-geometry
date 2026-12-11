@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+
+@[expose] public section
 
 noncomputable section
 
@@ -61,10 +65,6 @@ def MemWkp : ℕ → ℝ≥0∞ → (E → ℝ) → Set E → Prop
     MemWkp (d := d) (k + 1) p u Ω ↔
       DeGiorgi.MemW1p p u Ω ∧
         ∀ i : Fin d, MemWkp (d := d) k p (chosenWeakPartialOrZero p i u Ω) Ω := Iff.rfl
-
-theorem MemWkp.zero_iff_memLp
-    {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E} :
-    MemWkp (d := d) 0 p u Ω ↔ MemLp u p (volume.restrict Ω) := Iff.rfl
 
 theorem MemWkp.one_iff_memW1p
     {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E} :
@@ -148,12 +148,11 @@ theorem iterWeakPartial_memLp_of_memWkp
       exact ih (h.chosenWeakPartial_mem (α 0)) (fun i : Fin j => α i.succ)
 
 theorem hasWeakPartialDeriv_congr_ae
-    {Ω : Set E} (hΩ : IsOpen Ω)
+    {Ω : Set E}
     (i : Fin d) {g u v : E → ℝ}
     (huv : u =ᵐ[volume.restrict Ω] v)
     (h : DeGiorgi.HasWeakPartialDeriv i g u Ω) :
     DeGiorgi.HasWeakPartialDeriv i g v Ω := by
-  let _ := hΩ
   intro φ hφ_smooth hφ_support hφ_sub
   have h_ae :
       (fun x : E => v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
@@ -165,7 +164,7 @@ theorem hasWeakPartialDeriv_congr_ae
   exact h φ hφ_smooth hφ_support hφ_sub
 
 theorem MemW1p_congr_ae
-    {p : ℝ≥0∞} {Ω : Set E} (hΩ : IsOpen Ω)
+    {p : ℝ≥0∞} {Ω : Set E}
     {u v : E → ℝ} (huv : u =ᵐ[volume.restrict Ω] v) :
     DeGiorgi.MemW1p p u Ω ↔ DeGiorgi.MemW1p p v Ω := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -173,12 +172,12 @@ theorem MemW1p_congr_ae
     · exact (memLp_congr_ae huv).mp h.1
     · intro i
       obtain ⟨g, hg_memLp, hg_weak⟩ := h.2 i
-      exact ⟨g, hg_memLp, hasWeakPartialDeriv_congr_ae hΩ i huv hg_weak⟩
+      exact ⟨g, hg_memLp, hasWeakPartialDeriv_congr_ae i huv hg_weak⟩
   · refine ⟨?_, ?_⟩
     · exact (memLp_congr_ae huv.symm).mp h.1
     · intro i
       obtain ⟨g, hg_memLp, hg_weak⟩ := h.2 i
-      exact ⟨g, hg_memLp, hasWeakPartialDeriv_congr_ae hΩ i huv.symm hg_weak⟩
+      exact ⟨g, hg_memLp, hasWeakPartialDeriv_congr_ae i huv.symm hg_weak⟩
 
 theorem chosenWeakPartialOrZero_ae_congr
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -187,17 +186,17 @@ theorem chosenWeakPartialOrZero_ae_congr
     chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict Ω] chosenWeakPartialOrZero p i v Ω := by
   classical
   by_cases hu : DeGiorgi.MemW1p p u Ω
-  · have hv : DeGiorgi.MemW1p p v Ω := (MemW1p_congr_ae hΩ huv).mp hu
+  · have hv : DeGiorgi.MemW1p p v Ω := (MemW1p_congr_ae huv).mp hu
     have hPu := chosenWeakPartialOrZero_isWeakPartial_of_mem hu i
     have hPv := chosenWeakPartialOrZero_isWeakPartial_of_mem hv i
     have hPv_u : DeGiorgi.HasWeakPartialDeriv i (chosenWeakPartialOrZero p i v Ω) u Ω :=
-      hasWeakPartialDeriv_congr_ae hΩ i huv.symm hPv
+      hasWeakPartialDeriv_congr_ae i huv.symm hPv
     have hLpu : LocallyIntegrable (chosenWeakPartialOrZero p i u Ω) (volume.restrict Ω) :=
       (chosenWeakPartialOrZero_memLp_of_mem hu i).locallyIntegrable hp
     have hLpv : LocallyIntegrable (chosenWeakPartialOrZero p i v Ω) (volume.restrict Ω) :=
       (chosenWeakPartialOrZero_memLp_of_mem hv i).locallyIntegrable hp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hPu hPv_u hLpu hLpv
-  · have hv : ¬ DeGiorgi.MemW1p p v Ω := fun hv => hu ((MemW1p_congr_ae hΩ huv).mpr hv)
+  · have hv : ¬ DeGiorgi.MemW1p p v Ω := fun hv => hu ((MemW1p_congr_ae huv).mpr hv)
     rw [chosenWeakPartialOrZero_of_not_mem hu, chosenWeakPartialOrZero_of_not_mem hv]
 
 theorem MemWkp_congr_ae
@@ -211,11 +210,11 @@ theorem MemWkp_congr_ae
   | succ k ih =>
       simp only [MemWkp_succ]
       refine ⟨fun h => ⟨?_, ?_⟩, fun h => ⟨?_, ?_⟩⟩
-      · exact (MemW1p_congr_ae hΩ huv).mp h.1
+      · exact (MemW1p_congr_ae huv).mp h.1
       · intro i
         have hae := chosenWeakPartialOrZero_ae_congr (d := d) hp hΩ huv i
         exact (ih hae).mp (h.2 i)
-      · exact (MemW1p_congr_ae hΩ huv).mpr h.1
+      · exact (MemW1p_congr_ae huv).mpr h.1
       · intro i
         have hae := chosenWeakPartialOrZero_ae_congr (d := d) hp hΩ huv.symm i
         exact (ih hae).mp (h.2 i)
@@ -308,7 +307,7 @@ theorem MemWkp_zero_fun
             (Filter.Eventually.of_forall (fun _ => rfl)) i
         exact (MemWkp_congr_ae (d := d) hp hΩ hae).mpr ih
 
-theorem MemW1p.add
+theorem IteratedSobolevSpace.add
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E}
     {u v : E → ℝ}
     (hu : DeGiorgi.MemW1p p u Ω) (hv : DeGiorgi.MemW1p p v Ω) :
@@ -386,7 +385,7 @@ theorem chosenWeakPartialOrZero_add_ae
       (fun x => chosenWeakPartialOrZero p i u Ω x + chosenWeakPartialOrZero p i v Ω x) := by
   classical
   have huv : DeGiorgi.MemW1p p (fun x => u x + v x) Ω :=
-    MemW1p.add hp hu hv
+    IteratedSobolevSpace.add hp hu hv
   have hPartial_left : DeGiorgi.HasWeakPartialDeriv i
       (chosenWeakPartialOrZero p i (fun x => u x + v x) Ω) (fun x => u x + v x) Ω :=
     chosenWeakPartialOrZero_isWeakPartial_of_mem huv i
@@ -479,7 +478,7 @@ theorem MemWkp.add
       exact hu.add hv
   | succ k ih =>
       rw [MemWkp_succ] at hu hv ⊢
-      refine ⟨MemW1p.add hp hu.1 hv.1, ?_⟩
+      refine ⟨IteratedSobolevSpace.add hp hu.1 hv.1, ?_⟩
       intro i
       have hae := chosenWeakPartialOrZero_add_ae (d := d) hp hΩ hu.1 hv.1 i
       have hSum : MemWkp (d := d) k p
@@ -487,7 +486,7 @@ theorem MemWkp.add
         ih (hu.2 i) (hv.2 i)
       exact (MemWkp_congr_ae (d := d) hp hΩ hae).mpr hSum
 
-theorem MemW1p.const_smul
+theorem IteratedSobolevSpace.const_smul
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E}
     {u : E → ℝ} (hu : DeGiorgi.MemW1p p u Ω) (c : ℝ) :
     DeGiorgi.MemW1p p (fun x => c * u x) Ω := by
@@ -536,7 +535,7 @@ theorem chosenWeakPartialOrZero_const_smul_ae
       =ᵐ[volume.restrict Ω] (fun x => c * chosenWeakPartialOrZero p i u Ω x) := by
   classical
   have hcu : DeGiorgi.MemW1p p (fun x => c * u x) Ω :=
-    MemW1p.const_smul hp hu c
+    IteratedSobolevSpace.const_smul hp hu c
   have hPartial_left : DeGiorgi.HasWeakPartialDeriv i
       (chosenWeakPartialOrZero p i (fun x => c * u x) Ω) (fun x => c * u x) Ω :=
     chosenWeakPartialOrZero_isWeakPartial_of_mem hcu i
@@ -595,7 +594,7 @@ theorem MemWkp.const_smul
       exact hu.const_mul c
   | succ k ih =>
       rw [MemWkp_succ] at hu ⊢
-      refine ⟨MemW1p.const_smul hp hu.1 c, ?_⟩
+      refine ⟨IteratedSobolevSpace.const_smul hp hu.1 c, ?_⟩
       intro i
       have hae := chosenWeakPartialOrZero_const_smul_ae (d := d) hp hΩ hu.1 c i
       have hScaled : MemWkp (d := d) k p
@@ -685,12 +684,6 @@ theorem wkpNorm_lt_top_of_memWkp
   have h_uWj : MemWkp (d := d) j p u Ω := MemWkp.le_of_le hj_le h
   have h_iter := iterWeakPartial_memLp_of_memWkp (d := d) (p := p) h_uWj α
   exact h_iter.eLpNorm_lt_top
-
-theorem MemWkp.eLpNorm_lt_top
-    {k : ℕ} {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E}
-    (h : MemWkp (d := d) k p u Ω) :
-    eLpNorm u p (volume.restrict Ω) < (⊤ : ℝ≥0∞) :=
-  h.memLp.eLpNorm_lt_top
 
 theorem iterWeakPartial_ae_congr
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -854,7 +847,7 @@ theorem wkpNorm_const_smul
   rw [heq]
   rw [eLpNorm_const_smul]
 
-theorem MemW1p.mono_set
+theorem IteratedSobolevSpace.mono_set
     {p : ℝ≥0∞} {Ω Ω' : Set E}
     (hΩ' : IsOpen Ω') (hΩΩ' : Ω' ⊆ Ω)
     {u : E → ℝ} (hu : DeGiorgi.MemW1p p u Ω) :
@@ -874,7 +867,7 @@ theorem chosenWeakPartialOrZero_mono_set_ae
     chosenWeakPartialOrZero p i u Ω
       =ᵐ[volume.restrict Ω'] chosenWeakPartialOrZero p i u Ω' := by
   classical
-  have hu_Ω' : DeGiorgi.MemW1p p u Ω' := MemW1p.mono_set hΩ' hΩΩ' hu
+  have hu_Ω' : DeGiorgi.MemW1p p u Ω' := IteratedSobolevSpace.mono_set hΩ' hΩΩ' hu
   have hP_Ω := chosenWeakPartialOrZero_isWeakPartial_of_mem hu i
   have hP_Ω' := chosenWeakPartialOrZero_isWeakPartial_of_mem hu_Ω' i
   have hP_Ω_restricted : DeGiorgi.HasWeakPartialDeriv i
@@ -906,7 +899,7 @@ theorem MemWkp.mono_set
       exact hu.mono_measure (Measure.restrict_mono_set volume hΩΩ')
   | succ k ih =>
       rw [MemWkp_succ] at hu ⊢
-      refine ⟨MemW1p.mono_set hΩ' hΩΩ' hu.1, ?_⟩
+      refine ⟨IteratedSobolevSpace.mono_set hΩ' hΩΩ' hu.1, ?_⟩
       intro i
       have h_partial_Ω' : MemWkp (d := d) k p (chosenWeakPartialOrZero p i u Ω) Ω' :=
         ih (hu.2 i)

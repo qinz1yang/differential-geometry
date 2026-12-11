@@ -1,13 +1,41 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
+module
 
-/-!
-# Actual deck isometries of a metric local diffeomorphism
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
+public import DifferentialGeometry.Topology.Covering.DeckDiffeomorph
 
-The pullback metric identity and the exact deck square force each actual deck differential to
-preserve the Euclidean norm. The mean value theorem for a deck map and its inverse then gives
-its global isometry property. This converts geometric differential data into the metric input
-of the actual affine deck-action construction.
--/
+public section
 
 set_option autoImplicit false
 
@@ -16,7 +44,7 @@ noncomputable section
 open DifferentialGeometry Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V]
@@ -76,4 +104,4 @@ theorem deck_isometry_of_metric_derivative (g : SmoothRiemannianMetric I M) (p :
   intro x v
   exact (metric_deck_derivative_norm g p hp hmetric γ⁻¹ x v).le
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

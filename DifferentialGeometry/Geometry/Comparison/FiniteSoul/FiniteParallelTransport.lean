@@ -1,20 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
+module
 
-/-!
-# Finite-order parallel transport along geodesics: S3-PT.a (lane CMS3-PT, group G2)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
-Along a geodesic `c t = π φ_t p` defined for all times, the chart representative
-`chartRepFinite g p q V` of a field `V` solves the linear ODE `W' = parallelCoeffFinite g p q t W`
-(`= −Γ_q(c', W)`). We prove
-* chart-local existence (tree linear-ODE theory, `hasLinearODESolution_of_continuousOn`),
-* uniqueness on every `Icc` (Grönwall in charts + connectedness),
-* existence on every `Icc (-R) R` (Lebesgue number + chart extension),
-* the transport `P t`, its linearity, isometry (metric compatibility of the Koszul operator) and
-  `P t γ'(0) = γ'(t)`,
-and the frozen statement `exists_parallelTransport_geodesicFlow` (S3-PT.a).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,9 +12,9 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray (raisedKoszulOp)
 
 section TransportDefs
 
@@ -44,14 +33,12 @@ local instance bilinNormedSpacePTt : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] �
   ContinuousLinearMap.toNormedSpace
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The chart representative (chart at `q`) of a field `V` along `t ↦ π φ_t p`. -/
 def chartRepFinite {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (p : TangentBundle I M) (q : M) (V : ℝ → E) (τ : ℝ) : E :=
   (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M)
     (⟨(g.geodesicFlow p τ).proj, V τ⟩ : TangentBundle I M)).2
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The coefficient `−Γ_q(c', ·)` of the parallel ODE along `t ↦ π φ_t p` in the chart at `q`. -/
 def parallelCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (p : TangentBundle I M) (q : M) (τ : ℝ) : E →L[ℝ] E :=
@@ -60,13 +47,12 @@ def parallelCoeffFinite {n : ℕ∞ω}
 
 end TransportDefs
 
-/-- The parallel ODE in every chart, on a set `s` of times (velocity form); `H` is the model space. -/
 local macro "PVF[" H:term ", " g:term ", " p:term ", " V:term ", " s:term "]" : term =>
   `(∀ t ∈ $s, ∀ q, (Bundle.ContMDiffRiemannianMetric.geodesicFlow $g $p t).proj ∈
     (chartAt $H q).source →
-    HasDerivWithinAt (DifferentialGeometry.Geometry.FiniteSoul.chartRepFinite $g $p q $V)
-      (DifferentialGeometry.Geometry.FiniteSoul.parallelCoeffFinite $g $p q t
-        (DifferentialGeometry.Geometry.FiniteSoul.chartRepFinite $g $p q $V t)) $s t)
+    HasDerivWithinAt (DifferentialGeometry.Geometry.Comparison.FiniteSoul.chartRepFinite $g $p q $V)
+      (_root_.DifferentialGeometry.Geometry.Comparison.FiniteSoul.parallelCoeffFinite $g $p q t
+        (_root_.DifferentialGeometry.Geometry.Comparison.FiniteSoul.chartRepFinite $g $p q $V t)) $s t)
 
 section Transport
 
@@ -93,7 +79,6 @@ theorem chartRepFinite_eq_mfderiv {n : ℕ∞ω}
   extChartAt_tangent_zero_snd_eq_mfderiv q hq (V τ)
 
 omit [T2Space M] in
-/-- The chart representative determines the field. -/
 theorem eq_of_chartRepFinite_eq {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     {q : M} {V₁ V₂ : ℝ → E} {τ : ℝ} (hq : (g.geodesicFlow p τ).proj ∈ (chartAt H q).source)
@@ -113,7 +98,6 @@ theorem chartRepFinite_congr {n : ℕ∞ω}
   rw [h]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- `dφ_q ∘ d(φ_q⁻¹) = id`, base point in the chart source. -/
 theorem mfderiv_extChartAt_apply_mfderiv_symm_of_mem {q x : M} (hx : x ∈ (chartAt H q).source)
     (w : E) :
     (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x
@@ -124,7 +108,6 @@ theorem mfderiv_extChartAt_apply_mfderiv_symm_of_mem {q x : M} (hx : x ∈ (char
   exact congrArg (fun L : E →L[ℝ] E => L w) h
 
 omit [T2Space M] in
-/-- Chart transition of chart representatives along the geodesic. -/
 theorem chartRepFinite_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (p : TangentBundle I M)
     {q₁ q₂ : M} (V : ℝ → E) {τ : ℝ} (h₁ : (g.geodesicFlow p τ).proj ∈ (chartAt H q₁).source)
@@ -134,7 +117,6 @@ theorem chartRepFinite_transition {n : ℕ∞ω}
   rw [chartRepFinite_eq_mfderiv g p V h₂, chartRepFinite_eq_mfderiv g p V h₁]
   exact mfderiv_extChartAt_eq_fderiv_transition h₁ h₂ (V τ)
 
-/-- Continuity of chart representatives does not depend on the chart. -/
 theorem continuousWithinAt_chartRepFinite_of_chart (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {V : ℝ → E}
@@ -153,7 +135,8 @@ theorem continuousWithinAt_chartRepFinite_of_chart (hr : 1 ≤ r)
     (continuousAt_extChartAt' (I := I) (by rwa [extChartAt_source])).comp hcont.continuousAt
   have hD : ContinuousOn (fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm))
       ((extChartAt I q₁).symm ≫ extChartAt I q₂).source :=
-    (contDiffOn_transition (I := I) q₁ q₂ (m := 1)).continuousOn_fderiv_of_isOpen
+    ((contDiffOn_ext_coord_change (I := I) (n := ∞) q₂ q₁).of_le (m := 1)
+      (by simp)).continuousOn_fderiv_of_isOpen
       (isOpen_transition_source q₁ q₂) le_rfl
   have hDx : ContinuousAt (fun σ => fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm)
       (extChartAt I q₁ (g.geodesicFlow p σ).proj)) τ :=
@@ -165,7 +148,6 @@ theorem continuousWithinAt_chartRepFinite_of_chart (hr : 1 ≤ r)
   filter_upwards [nhdsWithin_le_nhds hev] with σ hσ
   exact chartRepFinite_transition g p V hσ.1 hσ.2
 
-/-- **Continuity in `TM` = continuity of a chart representative.** -/
 theorem continuousWithinAt_iff_chartRepFinite (hr : 1 ≤ r)
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {V : ℝ → E}
@@ -201,12 +183,6 @@ theorem continuousWithinAt_iff_chartRepFinite (hr : 1 ≤ r)
       hev h0
 
 omit [I.Boundaryless] [T2Space M] in
-theorem pvf_mono {n : ℕ∞ω} {g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)}
-    {p : TangentBundle I M} {V : ℝ → E} {s s' : Set ℝ} (h : PVF[H, g, p, V, s]) (hs : s' ⊆ s) :
-    PVF[H, g, p, V, s'] :=
-  fun t ht q hq => (h t (hs ht) q hq).mono hs
-
-omit [I.Boundaryless] [T2Space M] in
 theorem pvf_congr {n : ℕ∞ω} {g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)}
     {p : TangentBundle I M} {V V' : ℝ → E} {s : Set ℝ} (h : PVF[H, g, p, V, s])
     (heq : EqOn V' V s) : PVF[H, g, p, V', s] := by
@@ -235,13 +211,11 @@ theorem pvf_union {n : ℕ∞ω} {g : ContMDiffRiemannianMetric I n E (TangentSp
   exact k₁.union k₂
 
 omit [I.Boundaryless] [T2Space M] in
-/-- On a degenerate set every field satisfies the velocity form. -/
 theorem pvf_of_subsingleton {n : ℕ∞ω}
     {g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)}
     {p : TangentBundle I M} {V : ℝ → E} {s : Set ℝ} (hs : s.Subsingleton) : PVF[H, g, p, V, s] :=
   fun _ _ _ _ => HasFDerivWithinAt.of_subsingleton hs
 
-/-- Linear combinations of solutions are solutions. -/
 theorem pvf_linear (hr : 1 ≤ r)
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {V₁ V₂ : ℝ → E}
@@ -268,7 +242,6 @@ theorem pvf_linear (hr : 1 ≤ r)
   rw [hlin t hq, map_add, map_smul]
   exact (((h₁ t ht q hq).const_smul a).add (h₂ t ht q hq)).congr_of_eventuallyEq hev (hlin t hq)
 
-/-- Continuity of linear combinations of fields along the geodesic. -/
 theorem continuousOn_linear (hr : 1 ≤ r)
     {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {V₁ V₂ : ℝ → E}
@@ -301,7 +274,6 @@ theorem continuousOn_linear (hr : 1 ≤ r)
     (hcont.continuousAt.eventually ((chartAt H x₀).open_source.mem_nhds hself))] with σ hσ
   exact hlin σ hσ
 
-/-- The coefficient of the parallel ODE is continuous where the geodesic lies in the chart. -/
 theorem continuousAt_parallelCoeffFinite (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {q : M} {τ : ℝ}
@@ -311,9 +283,9 @@ theorem continuousAt_parallelCoeffFinite (hr : 1 ≤ r)
   have hcont : Continuous fun σ => (g.geodesicFlow p σ).proj :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).comp hflow
   have hΓ : ContinuousOn (chartChristoffelFinite g q) (extChartAt I q).target :=
-    (MetricKoszul.raisedOp_contDiffOn_succ (n := 0) (isOpen_extChartAt_target q)
+    (Geodesic.Equation.raisedOp_contDiffOn_succ (n := 0) (isOpen_extChartAt_target q)
       (contDiffOn_chartCoeffFinite g (m := 0 + 1) (by exact_mod_cast le_add_self) (by norm_num) q)
-      (fun y hy => isCoercive_chartCoeffFinite g hy)).continuousOn
+      (fun y hy => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g q hy)).continuousOn
   have hxsrc : (g.geodesicFlow p τ).proj ∈ (extChartAt I q).source := by
     rwa [extChartAt_source]
   have hx : ContinuousAt (fun σ => extChartAt I q (g.geodesicFlow p σ).proj) τ :=
@@ -333,7 +305,6 @@ theorem continuousAt_parallelCoeffFinite (hr : 1 ≤ r)
       ((continuousAt_extChartAt' (I := I.tangent) hTsrc).comp hflow.continuousAt)
   exact (hΓx.clm_apply hu).neg
 
-/-- **Chart-local existence** for the parallel ODE along the geodesic. -/
 theorem exists_chart_parallel (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {q : M}
@@ -341,7 +312,7 @@ theorem exists_chart_parallel (hr : 1 ≤ r)
     (ht₁ : t₁ ∈ Ioo α β) (w : E) :
     ∃ V : ℝ → E, V t₁ = w ∧ ∀ τ ∈ Ioo α β, HasDerivAt (chartRepFinite g p q V)
       (parallelCoeffFinite g p q τ (chartRepFinite g p q V τ)) τ := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hA : ContinuousOn (Function.uncurry fun (_ : ℝ) => parallelCoeffFinite g p q)
       ((univ : Set ℝ) ×ˢ Ioo α β) := by
     intro z hz
@@ -370,9 +341,6 @@ theorem exists_chart_parallel (hr : 1 ≤ r)
     filter_upwards [isOpen_Ioo.mem_nhds hτ] with σ hσ
     exact hrep σ hσ
 
-/-- **Uniqueness on `Icc`:** two continuous solutions of the parallel ODE on `Icc a b` that agree at
-one time agree on `Icc a b` (Grönwall in charts, `eqOn_Icc_of_hasDerivWithinAt_linear`, and
-connectedness). -/
 theorem eqOn_Icc_of_pvf (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {a b t₀ : ℝ}
@@ -424,8 +392,6 @@ theorem eqOn_Icc_of_pvf (hr : 1 ≤ r)
   · intro x y z _ _ _ hxy hyz h
     exact hyz (hxy h)
 
-/-- **Extension by a chart solution:** a solution on `Icc a b` extends to `Icc a b ∪ Icc a' b'` when
-`Icc a' b'` meets `Icc a b` and lies, with room, in a chart interval of the geodesic. -/
 theorem exists_pvf_extend (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {q : M} {α β : ℝ}
@@ -455,8 +421,9 @@ theorem exists_pvf_extend (hr : 1 ≤ r)
   have ht₁J : a ⊔ a' ∈ Icc (a ⊔ a') (b ⊓ b') := hJ ▸ ⟨ht₁ab, ht₁'⟩
   have hov : EqOn V Vc (Icc a b ∩ Icc a' b') := by
     rw [hJ]
-    exact eqOn_Icc_of_pvf hr g hdom (hVc.mono hJ₁) (hVcC.mono hJ₂) (pvf_mono hV hJ₁)
-      (pvf_mono hVcP hJ₂) ht₁J hVc1.symm
+    exact eqOn_Icc_of_pvf hr g hdom (hVc.mono hJ₁) (hVcC.mono hJ₂)
+      (fun t ht q hq => (hV t (hJ₁ ht) q hq).mono hJ₁)
+      (fun t ht q hq => (hVcP t (hJ₂ ht) q hq).mono hJ₂) ht₁J hVc1.symm
   set V' : ℝ → E := fun τ => if τ ∈ Icc a b then V τ else Vc τ with hV'
   have hE₁ : EqOn V' V (Icc a b) := fun τ hτ => ite_eq_left hτ
   have hE₂ : EqOn V' Vc (Icc a' b') := by
@@ -470,7 +437,6 @@ theorem exists_pvf_extend (hr : 1 ≤ r)
   · exact congrArg (fun w : E => (⟨(g.geodesicFlow p τ).proj, w⟩ : TangentBundle I M)) (hE₁ hτ)
   · exact congrArg (fun w : E => (⟨(g.geodesicFlow p τ).proj, w⟩ : TangentBundle I M)) (hE₂ hτ)
 
-/-- **Existence on `Icc (-R) R`** (Lebesgue number of the chart cover + repeated chart extension). -/
 theorem exists_pvf_Icc (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {R : ℝ} (hR : 0 ≤ R)
@@ -540,7 +506,6 @@ theorem exists_pvf_Icc (hr : 1 ≤ r)
   rw [hTn] at hVc hVP
   exact ⟨V, hV0, hVc, hVP⟩
 
-/-- **Parallel fields have constant inner products** (metric compatibility of the Koszul operator). -/
 theorem inner_eq_of_pvf_univ (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : TangentBundle I M} (hdom : ∀ t : ℝ, (p, t) ∈ g.geodesicFlowDomain) {V W : ℝ → E}
@@ -558,32 +523,32 @@ theorem inner_eq_of_pvf_univ (hr : 1 ≤ r)
     have hxsrc : (g.geodesicFlow p σ).proj ∈ (extChartAt I q).source := by rwa [extChartAt_source]
     have hxσ : extChartAt I q (g.geodesicFlow p σ).proj ∈ (extChartAt I q).target :=
       (extChartAt I q).map_source hxsrc
-    have hbC1 : ContDiffOn ℝ 1 (chartCoeffFinite g q) (extChartAt I q).target :=
+    have hbC1 : ContDiffOn ℝ 1 (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q).target :=
       contDiffOn_chartCoeffFinite g (m := 1) (by exact_mod_cast le_add_self) (by norm_num) q
-    have hbd : DifferentiableAt ℝ (chartCoeffFinite g q) (extChartAt I q (g.geodesicFlow p σ).proj) :=
+    have hbd : DifferentiableAt ℝ (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q (g.geodesicFlow p σ).proj) :=
       (hbC1.contDiffAt ((isOpen_extChartAt_target q).mem_nhds hxσ)).differentiableAt
         (by norm_num)
     have hx := hasDerivAt_extChartAt_geodesicFlow hr g (hdom σ) hq
-    have hB : HasDerivAt (fun τ => chartCoeffFinite g q (extChartAt I q (g.geodesicFlow p τ).proj))
-        (fderiv ℝ (chartCoeffFinite g q) (extChartAt I q (g.geodesicFlow p σ).proj)
+    have hB : HasDerivAt (fun τ => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p τ).proj))
+        (fderiv ℝ (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) (extChartAt I q (g.geodesicFlow p σ).proj)
           (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (g.geodesicFlow p σ)).2) σ :=
-      HasFDerivAt.comp_hasDerivAt (l := chartCoeffFinite g q) σ hbd.hasFDerivAt hx
+      HasFDerivAt.comp_hasDerivAt (l := DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q) σ hbd.hasFDerivAt hx
     have hV' := hasDerivWithinAt_univ.mp (hV σ (mem_univ σ) q hq)
     have hW' := hasDerivWithinAt_univ.mp (hW σ (mem_univ σ) q hq)
     have hprod := (hB.clm_apply hV').clm_apply hW'
-    have hev : f =ᶠ[𝓝 σ] fun τ => chartCoeffFinite g q (extChartAt I q (g.geodesicFlow p τ).proj)
+    have hev : f =ᶠ[𝓝 σ] fun τ => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p τ).proj)
         (chartRepFinite g p q V τ) (chartRepFinite g p q W τ) := by
       filter_upwards [hcont.continuousAt.eventually ((chartAt H q).open_source.mem_nhds hq)]
         with τ hτ
       rw [chartRepFinite_eq_mfderiv g p V hτ, chartRepFinite_eq_mfderiv g p W hτ]
       exact inner_eq_chartCoeffFinite g hτ (V τ) (W τ)
     refine (hprod.congr_of_eventuallyEq hev).congr_deriv ?_
-    have hco : IsCoercive (chartCoeffFinite g q (extChartAt I q (g.geodesicFlow p σ).proj)) :=
-      isCoercive_chartCoeffFinite g hxσ
+    have hco : IsCoercive (DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p σ).proj)) :=
+      DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.isCoercive_chartCoeff g q hxσ
     have hDsymm := fderiv_apply_symm_of_eventually hbd
-      (Filter.Eventually.of_forall fun z u v => chartCoeffFinite_symm g q z u v)
+      (Filter.Eventually.of_forall fun z u v => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g q z u v)
     have hcompat := raisedKoszulOp_add_raisedKoszulOp_flip hco
-      (fun u v => chartCoeffFinite_symm g q _ u v) _ hDsymm
+      (fun u v => DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_symm g q _ u v) _ hDsymm
       (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (g.geodesicFlow p σ)).2
       (chartRepFinite g p q V σ) (chartRepFinite g p q W σ)
     simp only [parallelCoeffFinite, chartChristoffelFinite, neg_apply, map_neg, add_apply]
@@ -593,7 +558,6 @@ theorem inner_eq_of_pvf_univ (hr : 1 ≤ r)
 
 end Transport
 
-
 section Frozen
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -602,14 +566,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **S3-PT.a** (`1 ≤ r`, i.e. `m ≥ 2`). Parallel transport along the complete geodesic `t ↦ π φ_t p`:
-a linear isometry family `P t : T_{γ 0} → T_{γ t}` (both are `E` as types), parallel, continuous along `γ`
-in `TM`, carrying `γ'(0)` to `γ'(t)`, and unique among continuous parallel fields on any `[a, b] ∋ 0`. -/
 theorem exists_parallelTransport_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -645,7 +606,8 @@ theorem exists_parallelTransport_geodesicFlow
       rw [hpos σ]
       exact Icc_subset_Icc (by linarith [min_le_right |R| (|σ| + 1)]) (min_le_right _ _)
     exact eqOn_Icc_of_pvf hr g hdom ((hVsolc _ v).mono hsub₂) ((hVsolc R v).mono hsub₁)
-      (pvf_mono (hVsolP _ v) hsub₂) (pvf_mono (hVsolP R v) hsub₁) ⟨by linarith, hm0⟩
+      (fun t ht q hq => (hVsolP _ v t (hsub₂ ht) q hq).mono hsub₂)
+      (fun t ht q hq => (hVsolP R v t (hsub₁ ht) q hq).mono hsub₁) ⟨by linarith, hm0⟩
       ((hVsol0 _ v).trans (hVsol0 R v).symm) hσm
   have hnhds : ∀ t : ℝ, Icc (-|(|t| + 1)|) |(|t| + 1)| ∈ 𝓝 t := fun t => by
     rw [hpos t]
@@ -677,8 +639,10 @@ theorem exists_parallelTransport_geodesicFlow
     have ht : t ∈ Icc (-|(|t| + 1)|) |(|t| + 1)| := mem_of_mem_nhds (hnhds t)
     exact eqOn_Icc_of_pvf hr g hdom (hPfc (a • v + w)).continuousOn
       (continuousOn_linear hr hdom (hPfc v).continuousOn (hPfc w).continuousOn a)
-      (pvf_mono (hPfP (a • v + w)) (subset_univ _))
-      (pvf_mono (pvf_linear hr hdom (hPfP v) (hPfP w) a) (subset_univ _)) (h0mem t)
+      (fun t ht q hq => (hPfP (a • v + w) t (subset_univ _ ht) q hq).mono (subset_univ _))
+      (fun t ht q hq =>
+        (pvf_linear hr hdom (hPfP v) (hPfP w) a t (subset_univ _ ht) q hq).mono
+          (subset_univ _)) (h0mem t)
       (by simp only [hPf0]) ht
   have hPfzero : ∀ t : ℝ, Pf t 0 = 0 := by
     intro t
@@ -705,18 +669,21 @@ theorem exists_parallelTransport_geodesicFlow
       (hPf0 p.snd).trans (by rw [g.geodesicFlow_zero hr p])
     exact eqOn_Icc_of_pvf (V₂ := fun σ => ((g.geodesicFlow p σ).snd : E)) hr g hdom
       (hPfc p.snd).continuousOn (continuous_geodesicFlow_of_forall_mem hr g hdom).continuousOn
-      (pvf_mono (hPfP p.snd) (subset_univ _)) (pvf_mono hvel (subset_univ _)) (h0mem t) h0 ht
+      (fun t ht q hq => (hPfP p.snd t (subset_univ _ ht) q hq).mono (subset_univ _))
+      (fun t ht q hq => (hvel t (subset_univ _ ht) q hq).mono (subset_univ _))
+      (h0mem t) h0 ht
   · intro a b V ha hb hVc hV t ht
     rcases lt_or_ge a b with hab | hab
     · have hVP : PVF[H, g, p, V, Icc a b] :=
         (isParallelAlongFinite_geodesicFlow_iff hr (fun t _ => hdom t)
           (fun t ht => uniqueDiffOn_Icc hab t ht)).1 hV
       exact eqOn_Icc_of_pvf hr g hdom hVc (hPfc (V 0)).continuousOn hVP
-        (pvf_mono (hPfP (V 0)) (subset_univ _)) ⟨ha, hb⟩ (hPf0 (V 0)).symm ht
+        (fun t ht q hq => (hPfP (V 0) t (subset_univ _ ht) q hq).mono (subset_univ _))
+        ⟨ha, hb⟩ (hPf0 (V 0)).symm ht
     · have ht0 : t = 0 := by linarith [ht.1, ht.2]
       rw [ht0]
       exact (hPf0 (V 0)).symm
 
 end Frozen
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

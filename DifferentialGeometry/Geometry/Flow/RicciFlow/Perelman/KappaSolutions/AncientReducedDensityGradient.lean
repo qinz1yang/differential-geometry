@@ -1,17 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeComparison
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
+module
 
-noncomputable section
-open Set Filter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeComparison
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+
+public section
+
+open Set
 open scoped Manifold ContDiff Topology NNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Operator
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData (I := I) ancientTimeInterval)
+  (F : PointedFlowData (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
@@ -28,30 +30,30 @@ private theorem ancient_length_nonneg
 theorem normGradSqFun_ancient_redLength_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p x : F.M)
     {tau : ℝ} (htau : 0 < tau) :
-    normGradSqFun (F.S.base.metric (-tau)) (fun y => redLength F.S 0 p y tau) x ≤
+    normGradSqFun (F.S.metric (-tau)) (fun y => redLength F.S 0 p y tau) x ≤
       3 * redLength F.S 0 p x tau / tau := by
   let _ : ConnectedSpace F.M := hF.connected
   let K : ℝ≥0 := ⟨Real.sqrt 3 / (2 * Real.sqrt tau), by positivity⟩
   have hLip (y z : F.M) :
       edist (Real.sqrt (redLength F.S 0 p y tau)) (Real.sqrt (redLength F.S 0 p z tau)) ≤
-        (K : ENNReal) * riemannianEDistOf (F.S.base.metric (-tau)) y z := by
+        (K : ENNReal) * riemannianEDistOf (F.S.metric (-tau)) y z := by
     have h := abs_sqrt_redLength_sub_le_rescaled_distance F hF p y z htau
     rw [edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _),
       Real.sqrt_inv] at h
     have h' : |Real.sqrt (redLength F.S 0 p y tau) - Real.sqrt (redLength F.S 0 p z tau)| ≤
-        (K : ℝ) * (riemannianEDistOf (F.S.base.metric (-tau)) y z).toReal := by
+        (K : ℝ) * (riemannianEDistOf (F.S.metric (-tau)) y z).toReal := by
       calc
         _ ≤ Real.sqrt 3 / 2 * ((Real.sqrt tau)⁻¹ *
-            (riemannianEDistOf (F.S.base.metric (-tau)) y z).toReal) := h
+            (riemannianEDistOf (F.S.metric (-tau)) y z).toReal) := h
         _ = _ := by
           change _ = (Real.sqrt 3 / (2 * Real.sqrt tau)) * _
           ring
     have he := ENNReal.ofReal_le_ofReal h'
     rw [ENNReal.ofReal_mul K.coe_nonneg,
-      ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.base.metric (-tau)) y z)] at he
+      ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.metric (-tau)) y z)] at he
     simpa only [edist_dist, Real.dist_eq, ENNReal.coe_nnreal_eq] using he
-  have h := Geometry.Riemannian.grad_norm_sq_le_of_sqrt_lipschitz
-    (F.S.base.metric (-tau)) (ancient_length_nonneg F hF p · htau) hLip x
+  have h := DifferentialGeometry.Geometry.Operator.Gradient.grad_norm_sq_le_of_sqrt_lipschitz
+    (F.S.metric (-tau)) (ancient_length_nonneg F hF p · htau) hLip x
   calc
     _ ≤ 4 * (K : ℝ) ^ 2 * redLength F.S 0 p x tau := h
     _ = _ := by
@@ -63,14 +65,14 @@ theorem normGradSqFun_ancient_redLength_le
 theorem normGradSqFun_ancient_perelmanDensity_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p x : F.M)
     {tau : ℝ} (htau : 0 < tau) :
-    normGradSqFun (F.S.base.metric (-tau))
+    normGradSqFun (F.S.metric (-tau))
       (Entropy.perelmanDensity (Module.finrank ℝ E) tau (fun y => redLength F.S 0 p y tau)) x ≤
       3 * redLength F.S 0 p x tau / tau *
         Entropy.perelmanDensity (Module.finrank ℝ E) tau (fun y => redLength F.S 0 p y tau) x ^ 2 := by
-  have heq : normGradSqFun (F.S.base.metric (-tau))
+  have heq : normGradSqFun (F.S.metric (-tau))
       (Entropy.perelmanDensity (Module.finrank ℝ E) tau (fun y => redLength F.S 0 p y tau)) x =
       Entropy.perelmanDensity (Module.finrank ℝ E) tau (fun y => redLength F.S 0 p y tau) x ^ 2 *
-        normGradSqFun (F.S.base.metric (-tau)) (fun y => redLength F.S 0 p y tau) x :=
+        normGradSqFun (F.S.metric (-tau)) (fun y => redLength F.S 0 p y tau) x :=
     Entropy.density_grad_sq _ _ _ _ _
   rw [heq]
   calc
@@ -83,9 +85,9 @@ theorem exists_ancient_perelmanDensity_gradient_le_linear_distance
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p o : F.M)
     {a b : ℝ} (ha : 0 < a) :
     ∃ C : ℝ≥0, ∀ tau ∈ Icc a b, ∀ x : F.M,
-      Real.sqrt (normGradSqFun (F.S.base.metric (-tau))
+      Real.sqrt (normGradSqFun (F.S.metric (-tau))
         (Entropy.perelmanDensity (Module.finrank ℝ E) tau (fun y => redLength F.S 0 p y tau)) x) ≤
-        C * (1 + (riemannianEDistOf (F.S.base.metric (-a)) o x).toReal) *
+        C * (1 + (riemannianEDistOf (F.S.metric (-a)) o x).toReal) *
           Entropy.perelmanDensity (Module.finrank ℝ E) tau (fun y => redLength F.S 0 p y tau) x := by
   let A := Real.sqrt (redLength F.S 0 p o a)
   let B := Real.sqrt 3 / (2 * Real.sqrt a)
@@ -97,7 +99,7 @@ theorem exists_ancient_perelmanDensity_gradient_le_linear_distance
   refine ⟨C, ?_⟩
   intro tau htau x
   have ht : 0 < tau := ha.trans_le htau.1
-  let r := (riemannianEDistOf (F.S.base.metric (-a)) o x).toReal
+  let r := (riemannianEDistOf (F.S.metric (-a)) o x).toReal
   have hr : 0 ≤ r := ENNReal.toReal_nonneg
   have hroot : Real.sqrt (redLength F.S 0 p x a) ≤ A + B * r := by
     have hh := abs_sqrt_redLength_sub_le_rescaled_distance F hF p o x ha
@@ -142,4 +144,4 @@ theorem exists_ancient_perelmanDensity_gradient_le_linear_distance
       _ = _ := by ring
   exact hg.trans (mul_le_mul_of_nonneg_right (hdiv.trans hq') (sq_nonneg u))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

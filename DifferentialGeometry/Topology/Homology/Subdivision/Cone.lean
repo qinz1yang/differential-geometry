@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.AffineSimplex
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.AlgebraicTopology.SingularHomology.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.AlgebraicTopology.SingularHomology.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.Tuple.Basic
+public import DifferentialGeometry.Topology.Homology.Subdivision.AffineSimplex
+
+public section
 
 set_option autoImplicit false
 
@@ -17,8 +21,7 @@ namespace DifferentialGeometry.Homology
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
-theorem affineCone_boundary_generator {n : ℕ} (p : E) (v : Fin (n + 2) → E) :
+private theorem affineCone_boundary_generator {n : ℕ} (p : E) (v : Fin (n + 2) → E) :
     (TopCat.toSSet.obj (TopCat.of E)).ιChainComplex
         (affineSingularSimplex (Fin.cons p v)) ≫
       ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d (n + 2) (n + 1) =
@@ -33,8 +36,7 @@ theorem affineCone_boundary_generator {n : ℕ} (p : E) (v : Fin (n + 2) → E) 
   rw [sub_eq_add_neg]
   rfl
 
-
-theorem affineCone_boundary_generator_zero (p q : E) :
+private theorem affineCone_boundary_generator_zero (p q : E) :
     (TopCat.toSSet.obj (TopCat.of E)).ιChainComplex
         (affineSingularSimplex (Fin.cons p (fun _ : Fin 1 ↦ q))) ≫
       ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d 1 0 =
@@ -60,7 +62,6 @@ def affineCone (p : E) (n : ℕ) :
   Sigma.desc (fun σ ↦ (TopCat.toSSet.obj (TopCat.of E)).ιChainComplex
     (affineSingularSimplex (Fin.cons p (singularSimplexVertices σ))))
 
-
 @[reassoc (attr := simp)]
 theorem ι_affineCone (p : E) {n : ℕ}
     (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) :
@@ -81,7 +82,6 @@ theorem affineCone_boundary (p : E) (n : ℕ) :
   simp only [Preadditive.sum_comp, Preadditive.zsmul_comp, ι_affineCone,
     SSet.ι_chainComplexMap_f, singularSimplexVertices_δ]
   apply sub_add_cancel
-
 
 def singularChainAugmentation :
     ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).X 0 ⟶ R :=
@@ -105,7 +105,6 @@ theorem d_singularChainAugmentation :
     ι_singularChainAugmentation, Fin.val_zero, Fin.val_one, pow_zero, pow_one,
     one_zsmul, neg_one_zsmul, add_neg_cancel, comp_zero]
 
-
 theorem affineCone_boundary_zero (p : E) :
     affineCone R p 0 ≫ ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d 1 0 =
       𝟙 _ - singularChainAugmentation (E := E) R ≫
@@ -125,7 +124,6 @@ theorem affineCone_boundary_zero (p : E) :
   rw [hpoint]
   rw [← Category.assoc, ι_singularChainAugmentation, Category.id_comp]
 
-
 theorem affineStraightening_f_zero :
     (SSet.chainComplexMap (affineStraightening (E := E)) R).f 0 = 𝟙 _ := by
   apply SSet.chainComplex_hom_ext
@@ -135,7 +133,6 @@ theorem affineStraightening_f_zero :
       (affineSingularSimplex (singularSimplexVertices σ)) = _
   rw [affineSingularSimplex_vertices_zero]
 
-
 theorem affineCone_straightening (p : E) (n : ℕ) :
     affineCone R p n ≫ (SSet.chainComplexMap (affineStraightening (E := E)) R).f (n + 1) =
       affineCone R p n := by
@@ -143,7 +140,6 @@ theorem affineCone_straightening (p : E) (n : ℕ) :
   intro σ
   rw [← Category.assoc, ι_affineCone, SSet.ι_chainComplexMap_f,
     affineStraightening_affineSingularSimplex]
-
 
 theorem straightening_affineCone (p : E) (n : ℕ) :
     (SSet.chainComplexMap (affineStraightening (E := E)) R).f n ≫ affineCone R p n =

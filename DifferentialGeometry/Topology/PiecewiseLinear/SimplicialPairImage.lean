@@ -1,10 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AffineImageTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
-import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AffineImageTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+
+public section
 
 open Set
 

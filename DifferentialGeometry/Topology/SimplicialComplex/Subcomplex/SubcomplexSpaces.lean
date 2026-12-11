@@ -1,12 +1,15 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementSupport
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Subcomplex
 
 open Set _root_.Geometry
 
-set_option linter.unusedSectionVars false
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -37,7 +40,7 @@ omit [DecidableEq E] in
 theorem subset (h : isSubcomplexSpace K C) : C ⊆ K.space := by
   classical
   obtain ⟨R, hR, rfl⟩ := h
-  exact subcomplex_space_subset K R hR
+  exact DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := R) hR
 
 omit [DecidableEq E] in
 theorem union (hC : isSubcomplexSpace K C) (hD : isSubcomplexSpace K D) :
@@ -45,8 +48,8 @@ theorem union (hC : isSubcomplexSpace K C) (hD : isSubcomplexSpace K D) :
   classical
   obtain ⟨R, hR, rfl⟩ := hC
   obtain ⟨S, hS, rfl⟩ := hD
-  exact ⟨subcomplexPair K R S hR hS, subcomplexPair_faces_subset K R S hR hS,
-    subcomplexPair_space K R S hR hS⟩
+  exact ⟨Engulfing.subcomplexPair K R S hR hS, Engulfing.subcomplexPair_faces_subset K R S hR hS,
+    Engulfing.subcomplexPair_space K R S hR hS⟩
 
 omit [DecidableEq E] in
 theorem inter (hC : isSubcomplexSpace K C) (hD : isSubcomplexSpace K D) :
@@ -54,7 +57,7 @@ theorem inter (hC : isSubcomplexSpace K C) (hD : isSubcomplexSpace K D) :
   classical
   obtain ⟨R, hR, rfl⟩ := hC
   obtain ⟨S, hS, rfl⟩ := hD
-  exact ⟨R ⊓ S, fun _ h => hR h.1, subcomplex_inf_space K R S hR hS⟩
+  exact ⟨R ⊓ S, fun _ h => hR h.1, Engulfing.subcomplex_inf_space K R S hR hS⟩
 
 omit [DecidableEq E] in
 theorem iUnion {ι : Type*} {A : ι → Set E} (h : ∀ i, isSubcomplexSpace K (A i)) :
@@ -69,8 +72,8 @@ omit [DecidableEq E] in
 theorem face {s : Finset E} (hs : s ∈ K.faces) :
     isSubcomplexSpace K (convexHull ℝ (s : Set E)) := by
   classical
-  refine ⟨vertexRestriction K (convexHull ℝ (s : Set E)), fun _ h => h.1, ?_⟩
-  rw [(simplicialRefines.refl K).vertexRestriction_space hs]
+  refine ⟨Stellar.vertexRestriction K (convexHull ℝ (s : Set E)), fun _ h => h.1, ?_⟩
+  rw [(Barycentric.Subdivision.simplicialRefines.refl K).vertexRestriction_space hs]
   exact inter_eq_right.mpr (K.convexHull_subset_space hs)
 
 omit [DecidableEq E] in
@@ -84,13 +87,13 @@ theorem subface {s t : Finset E} (hs : s ∈ K.faces) (ht : t ⊆ s) :
 
 omit [DecidableEq E] in
 theorem skeleton (K : SimplicialComplex ℝ E) (p : ℕ) :
-    isSubcomplexSpace K (DifferentialGeometry.Topology.Engulfing.skeleton K p).space := by
+    isSubcomplexSpace K (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space := by
   classical
   exact of_faces_subset (fun _ hs => hs.1)
 
 omit [DecidableEq E] in
 theorem exists_of_subset_skeleton (h : isSubcomplexSpace K C) {p : ℕ}
-    (hCp : C ⊆ (DifferentialGeometry.Topology.Engulfing.skeleton K p).space) :
+    (hCp : C ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Weights.skeleton K p).space) :
     ∃ R : SimplicialComplex ℝ E, R.faces ⊆ K.faces ∧ R.space = C ∧
       ∀ s ∈ R.faces, s.card ≤ p + 1 := by
   classical
@@ -100,23 +103,23 @@ theorem exists_of_subset_skeleton (h : isSubcomplexSpace K C) {p : ℕ}
   have hc := hCp (hspace.subset
     (R.convexHull_subset_space hs (s.centroid_mem_convexHull (R.nonempty_of_mem_faces hs))))
   obtain ⟨t, ht, hct⟩ := SimplicialComplex.mem_space_iff.mp hc
-  exact (Finset.card_le_card (face_subset_of_centroid_mem K (hR hs) ht.1 hct)).trans ht.2
+  exact (Finset.card_le_card (PiecewiseLinear.Polyhedral.Maps.face_subset_of_centroid_mem K (hR hs) ht.1 hct)).trans ht.2
 
 omit [DecidableEq E] in
 theorem refine {P : SimplicialComplex ℝ E} (h : isSubcomplexSpace K C)
-    (href : simplicialRefines P K) (hspace : P.space = K.space) : isSubcomplexSpace P C := by
+    (href : Barycentric.Subdivision.simplicialRefines P K) (hspace : P.space = K.space) : isSubcomplexSpace P C := by
   classical
   obtain ⟨R, hR, rfl⟩ := h
-  exact ⟨complexRestriction P R, complexRestriction_faces_subset P R,
-    complexRestriction_space_of_refines P K R href hspace hR⟩
+  exact ⟨Refinement.complexRestriction P R, Refinement.complexRestriction_faces_subset P R,
+    Refinement.complexRestriction_space_of_refines P K R href hspace hR⟩
 
 omit [DecidableEq E] in
-theorem isCompact [FiniteDimensional ℝ E] (h : isSubcomplexSpace K C) (hK : K.faces.Finite) :
+theorem isCompact (h : isSubcomplexSpace K C) (hK : K.faces.Finite) :
     IsCompact C := by
   classical
   obtain ⟨R, hR, rfl⟩ := h
-  exact isCompact_space_of_finite_faces R (hK.subset hR)
+  exact PiecewiseLinear.Approximation.isCompact_space_of_finite_faces R (hK.subset hR)
 
 end isSubcomplexSpace
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Subcomplex

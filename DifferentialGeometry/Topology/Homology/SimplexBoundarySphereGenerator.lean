@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryLocalClass
-import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
-import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
-import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoopBridge
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoop
+public import DifferentialGeometry.Topology.Homology.SimplexBoundaryLocalClass
+public import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,42 +15,42 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private def tetrahedronBoundaryMap :
-    C(ULift.{u} (Simplex.boundary (Fin 4)), SimplexDegree.puncturedThreeSpace.{u}) :=
-  ⟨fun p => ⟨SimplexDegree.standardTetrahedronSimplex p.down.val, by
+def tetrahedronBoundaryMap :
+    C(ULift.{u} (Simplex.boundary (Fin 4)), Homology.puncturedThreeSpace.{u}) :=
+  ⟨fun p => ⟨Homology.standardTetrahedronSimplex p.down.val, by
     intro hz
-    have hz' : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.positiveTetrahedron
+    have hz' : DifferentialGeometry.Topology.ThreeManifold.positiveTetrahedron
         ((Convexity.StdSimplex.coordinateHomeomorph ℝ _).symm p.down.val) = 0 :=
       ULift.up_inj.mp hz
     obtain ⟨i, hi⟩ := p.down.property
-    exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.positiveTetrahedron_face_ne_zero
+    exact DifferentialGeometry.Topology.ThreeManifold.positiveTetrahedron_face_ne_zero
       ((Convexity.StdSimplex.coordinateHomeomorph ℝ _).symm p.down.val) i hi hz'⟩,
     by
       apply Continuous.subtype_mk
-      exact SimplexDegree.standardTetrahedronSimplex.continuous.comp
+      exact Homology.standardTetrahedronSimplex.continuous.comp
         (continuous_subtype_val.comp continuous_uliftDown)⟩
 
 private theorem tetrahedronBoundaryMap_chain :
     (integralSingularChainMap tetrahedronBoundaryMap).f 2 (simplexBoundaryChain.{u} 1) =
-      SimplexDegree.euclideanStandardSimplexBoundaryChain.{u} (ULift.up 1) := by
+      Homology.euclideanStandardSimplexBoundaryChain.{u} (ULift.up 1) := by
   rw [simplexBoundaryChain, map_sum]
   simp only [map_zsmul]
   change (∑ i : Fin 4, (-1 : ℤ) ^ i.val •
     (integralSingularChainMap tetrahedronBoundaryMap).f 2
       (integralSimplexChain 2 ((integralSingularSimplexEquiv 2 _).symm
         (simplexBoundaryFace 1 i)))) = _
-  simp only [SimplexDegree.euclideanStandardSimplexBoundaryChain,
-    SimplexDegree.puncturedSimplexBoundary]
+  simp only [Homology.euclideanStandardSimplexBoundaryChain,
+    Homology.puncturedSimplexBoundary]
   change _ = (∑ i : Fin 4, (-1 : ℤ) ^ i.val •
-    (SimplexDegree.integralSimplexChain 2 _).hom) (ULift.up 1)
+    (Homology.integralSimplexChain 2 _).hom) (ULift.up 1)
   rw [LinearMap.sum_apply]
   apply Finset.sum_congr rfl
   intro i _
   rw [integralSimplexChain_map]
   rfl
 
-private def sphereTetrahedronBoundaryMap :
-    C(liftedHomotopySphere.{u} 1, SimplexDegree.puncturedThreeSpace.{u}) :=
+def sphereTetrahedronBoundaryMap :
+    C(liftedHomotopySphere.{u} 1, Homology.puncturedThreeSpace.{u}) :=
   tetrahedronBoundaryMap.comp
     ⟨fun p => ULift.up ((Simplex.stdSimplexNormedBoundarySphereHomeomorph
         (EuclideanSpace.equiv (Fin 3) ℝ).symm).symm p.down),
@@ -70,7 +72,7 @@ private theorem sphereTetrahedronBoundaryMap_comp :
 private theorem sphereTetrahedronBoundaryMap_chain :
     (integralSingularChainMap sphereTetrahedronBoundaryMap).f 2
       (simplexBoundarySphereChain.{u} 1) =
-        SimplexDegree.euclideanStandardSimplexBoundaryChain.{u} (ULift.up 1) := by
+        Homology.euclideanStandardSimplexBoundaryChain.{u} (ULift.up 1) := by
   have hc := congrArg (fun k => k.f 2)
     (integralSingularChainMap_comp (simplexBoundarySphereMap.{u} 1) sphereTetrahedronBoundaryMap)
   change (integralSingularChainMap (sphereTetrahedronBoundaryMap.comp
@@ -86,23 +88,23 @@ private theorem sphereTetrahedronBoundaryMap_chain :
 private theorem sphereTetrahedronBoundaryMap_class :
     integralSingularHomologyMap 2 sphereTetrahedronBoundaryMap
       (simplexBoundarySphereClass.{u} 1) =
-        SimplexDegree.euclideanStandardSimplexBoundaryClass.{u} := by
+        Homology.euclideanStandardSimplexBoundaryClass.{u} := by
   rw [simplexBoundarySphereClass, ← integralHomologyClass_eq_integralSingularCycleClass,
     integralSingularHomologyMap_integralHomologyClass]
   unfold integralHomologyClass
-  rw [← SimplexDegree.euclideanStandardSimplexBoundaryClass_eq_classOf]
+  rw [← Homology.euclideanStandardSimplexBoundaryClass_eq_classOf]
   apply integralHomologyClassOf_congr
-  exact (SimplexDegree.integralChainHom_ext sphereTetrahedronBoundaryMap_chain.symm).symm
+  exact (Homology.integralChainHom_ext sphereTetrahedronBoundaryMap_chain.symm).symm
 
 def simplexBoundarySphereDegree :
     integralSingularHomology 2 (liftedHomotopySphere.{u} 1) →ₗ[ℤ] ℤ :=
-  SimplexDegree.euclideanSimplexBoundaryDegree.comp
+  Homology.euclideanSimplexBoundaryDegree.comp
     (integralSingularHomologyMap 2 sphereTetrahedronBoundaryMap)
 
 theorem simplexBoundarySphereDegree_simplexBoundarySphereClass :
     simplexBoundarySphereDegree (simplexBoundarySphereClass.{u} 1) = 1 := by
   rw [simplexBoundarySphereDegree, LinearMap.comp_apply, sphereTetrahedronBoundaryMap_class]
-  exact SimplexDegree.euclideanSimplexBoundaryDegree_euclideanStandardSimplexBoundaryClass
+  exact Homology.euclideanSimplexBoundaryDegree_euclideanStandardSimplexBoundaryClass
 
 theorem isSphereHomologyGenerator_simplexBoundarySphereClass :
     IsSphereHomologyGenerator 1 (simplexBoundarySphereClass.{u} 1) :=

@@ -2,18 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Extension
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Cocycle
-import Mathlib.Analysis.Normed.Affine.MazurUlam
+module
+
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Extension
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Cocycle
+
+@[expose] public section
 
 noncomputable section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Matrix
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal Matrix
 
-namespace DifferentialGeometry.Horospherical
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary MobiusBoundary Busemann
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Busemann
 
 variable {m : ℕ}
 
@@ -28,7 +32,7 @@ theorem vHeight_add (v w : LorVec (m + 1)) :
 
 theorem vHeight_smul (c : ℝ) (v : LorVec (m + 1)) :
     vHeight (c • v) = c * vHeight v := by
-  simp only [vHeight, tc_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [vHeight, tc, Pi.smul_apply, smul_eq_mul]
   ring
 
 theorem lorB_ptInfty (v : LorVec (m + 1)) :
@@ -98,7 +102,14 @@ theorem lorB_ofCoordsVec_self (x : Horizontal m) {h : ℝ} (hh : h ≠ 0) :
 
 theorem tc_ofCoordsVec_pos (x : Horizontal m) {h : ℝ} (hh : 0 < h) :
     0 < tc (ofCoordsVec x h) := by
-  rw [ofCoordsVec, tc_add, tc_smul, tc_smul, tc_horoVec, ptInfty.tc_eq]
+  have hleft : tc (h⁻¹ • horoVec (fun i => x i)) =
+      h⁻¹ * tc (horoVec (fun i => x i)) := by
+    simpa only [tc, smul_eq_mul] using Pi.smul_apply h⁻¹ (horoVec (fun i => x i)) (Sum.inr 0)
+  have hright : tc ((h / 2) • (ptInfty : BoundaryH (m + 1)).val) =
+      (h / 2) * tc (ptInfty : BoundaryH (m + 1)).val := by
+    simpa only [tc, smul_eq_mul] using
+      Pi.smul_apply (h / 2) (ptInfty : BoundaryH (m + 1)).val (Sum.inr 0)
+  rw [ofCoordsVec, tc_add, hleft, hright, tc_horoVec, ptInfty.tc_eq]
   have := normSq_nonneg (fun i => x i)
   positivity
 
@@ -210,7 +221,7 @@ theorem mem_horoball_iff_height (X : HUpper (m + 1)) (c : ℝ) :
 theorem cosh_dist_ofCoords (x y : Horizontal m) (h k : ℝ) (hh : 0 < h) (hk : 0 < k) :
     Real.cosh (dist (ofCoords x h hh) (ofCoords y k hk))
       = (‖x - y‖ ^ 2 + h ^ 2 + k ^ 2) / (2 * h * k) := by
-  rw [HyperbolicConvexity.cosh_dist]
+  rw [Geodesic.cosh_dist]
   change -lorB (ofCoordsVec x h) (ofCoordsVec y k) = _
   simp only [ofCoordsVec, lorB_add_left, lorB_add_right, lorB_smul_left,
     lorB_smul_right, lorB_horoVec_horoVec, lorB_ptInfty, lorB_ptInfty_left,
@@ -353,7 +364,7 @@ theorem trans_po_smul_ofCoords (b x : Horizontal m) (h : ℝ) (hh : 0 < h) :
 
 theorem exists_lor_fix_of_po_fix_scale_one (g : PO (m + 1) 1)
     (hg : (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul g ptInfty = ptInfty)
-    (hc : BusemannCocycle.poConfFactor (by omega) g ptInfty = 1) :
+    (hc : Busemann.poConfFactor (by omega) g ptInfty = 1) :
     ∃ A : LorGrp (m + 1), QuotientGroup.mk' _ A = g ∧ matOf A *ᵥ ptInfty.val = ptInfty.val := by
   obtain ⟨A, rfl⟩ := QuotientGroup.mk'_surjective _ g
   have hA : A • ptInfty = ptInfty :=
@@ -366,7 +377,7 @@ theorem exists_lor_fix_of_po_fix_scale_one (g : PO (m + 1) 1)
     rw [heig, hc, one_smul]
   · rw [abs_of_nonpos hneg] at hc
     have hc' : tc (matOf A *ᵥ ptInfty.val) = -1 := by linarith
-    refine ⟨-A, BoundaryExtension.mk'_neg_eq_mk' A, ?_⟩
+    refine ⟨-A, LorentzModel.Boundary.mk'_neg_eq_mk' A, ?_⟩
     have hmat : matOf (-A) = -matOf A := by
       change MatrixSum.ofMatrix.symm (-A : LorGrp (m + 1)).val = -MatrixSum.ofMatrix.symm A.val
       rw [Unitary.coe_neg]
@@ -375,7 +386,7 @@ theorem exists_lor_fix_of_po_fix_scale_one (g : PO (m + 1) 1)
 
 theorem exists_affineIsometry_of_po_fix_scale_one (g : PO (m + 1) 1)
     (hg : (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul g ptInfty = ptInfty)
-    (hc : BusemannCocycle.poConfFactor (by omega) g ptInfty = 1) :
+    (hc : Busemann.poConfFactor (by omega) g ptInfty = 1) :
     ∃ a : Horizontal m ≃ᵃⁱ[ℝ] Horizontal m, ∀ (x : Horizontal m) (h : ℝ) (hh : 0 < h),
       (poMulAction (by omega : 1 ≤ m + 1)).smul g (ofCoords x h hh)
         = ofCoords (a x) h hh := by
@@ -385,4 +396,4 @@ theorem exists_affineIsometry_of_po_fix_scale_one (g : PO (m + 1) 1)
   rw [← hA]
   exact (po_smul_mk (by omega : 1 ≤ m + 1) A (ofCoords x h hh)).trans (ha x h hh)
 
-end DifferentialGeometry.Horospherical
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere

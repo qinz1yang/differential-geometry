@@ -1,7 +1,43 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Topology.Exhaustion
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Topology.Exhaustion
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -10,10 +46,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open scoped Manifold ContDiff
+
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -41,7 +77,7 @@ structure PointedRiemannianConvergenceMaps
   source_exhausts :
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
-    ExhaustsByOpen (fun k =>
+    DifferentialGeometry.Topology.ExhaustsByOpen (fun k =>
       letI : TopologicalSpace (X.obj (subseq k)).M :=
         (X.obj (subseq k)).topology
       letI : ChartedSpace H (X.obj (subseq k)).M :=
@@ -160,7 +196,7 @@ theorem isSigmaCompact_source
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : SigmaCompactSpace L.M := L.sigmaCompact
-  exact Geometry.isSigmaCompact_of_isOpen I (Phi.source_open k)
+  exact DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Phi.source_open k)
 
 omit [CompleteSpace E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem isSigmaCompact_target
@@ -173,7 +209,7 @@ theorem isSigmaCompact_target
   let : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
   let : ChartedSpace H (X.obj (subseq k)).M := (X.obj (subseq k)).charted
   let : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
-  exact Geometry.isSigmaCompact_of_isOpen I (Phi.target_open k)
+  exact DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Phi.target_open k)
 
 end
 
@@ -446,25 +482,6 @@ theorem metric_target_domain_sigma_compact
   change SigmaCompactSpace {x : (X.obj (subseq k)).M // x ∈ Φ.target k}
   exact isSigmaCompact_iff_sigmaCompactSpace.mp hσ
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
-private theorem metric_cont_mdiff_open_cod
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H N]
-    [IsManifold I ∞ M] [IsManifold I ∞ N]
-    {U : TopologicalSpace.Opens N}
-    {f : M -> U}
-    (hf : ContMDiff I I (∞ : WithTop ℕ∞) (fun x : M => (f x : N))) :
-    ContMDiff I I (∞ : WithTop ℕ∞) f := by
-  have : IsManifold I ∞ U :=
-    { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-  rw [contMDiff_iff_target] at hf ⊢
-  constructor
-  · exact Continuous.subtype_mk hf.1 (fun x => (f x).2)
-  · intro y
-    have hy := hf.2 (y : N)
-    simpa [Function.comp_def, extChartAt, TopologicalSpace.Opens.chartAt_eq,
-      Set.preimage_preimage] using hy
-
 noncomputable def metricSourceTargetDiffeomorph
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
@@ -517,7 +534,7 @@ noncomputable def metricSourceTargetDiffeomorph
       exact (contMDiffAt_subtype_iff
         (U := metricSourceOpenSubset (I := I) Φ k)
         (f := fun y : L.M => e y) (x := x)).2 hAt
-    exact metric_cont_mdiff_open_cod (I := I) (U := metricTargetOpenSubset (I := I) Φ k) hbase
+    exact (ContMDiff.subtypeVal_comp_iff (I := I) (I' := I) (metricTargetOpenSubset (I := I) Φ k) _).mp hbase
   · have hbase :
         ContMDiff I I (∞ : WithTop ℕ∞)
           (fun y : MetricTargetDomain (I := I) Φ k =>
@@ -532,7 +549,7 @@ noncomputable def metricSourceTargetDiffeomorph
       exact (contMDiffAt_subtype_iff
         (U := metricTargetOpenSubset (I := I) Φ k)
         (f := fun z : (X.obj (subseq k)).M => e.toPartialEquiv.symm z) (x := y)).2 hAt
-    exact metric_cont_mdiff_open_cod (I := I) (U := metricSourceOpenSubset (I := I) Φ k) hbase
+    exact (ContMDiff.subtypeVal_comp_iff (I := I) (I' := I) (metricSourceOpenSubset (I := I) Φ k) _).mp hbase
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 @[simp]
@@ -724,8 +741,7 @@ theorem metric_source_compact_set_is_compact
   rw [hImage]
   exact hK
 
-
 end MetricCompactnessCore
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

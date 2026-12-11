@@ -1,23 +1,28 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+module
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-open DifferentialGeometry.Geometry.Curvature
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Coercive
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Comparison
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
-namespace MetricIsometry
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates
 
-open scoped Manifold ContDiff Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
 open DifferentialGeometry.Analysis
+open DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace Real E]
@@ -40,11 +45,17 @@ theorem norm_apply_le_two
     (hiso : forall v : E, h (L v) (L v) = g v v)
     (v : E) :
     ‖L v‖ <= 2 * ‖v‖ := by
-  have hquad : (1 / 2 : Real) * ‖L v‖ ^ 2 <= 2 * ‖v‖ ^ 2 :=
-    (hh (L v)).trans ((hiso v).trans_le (hg v))
-  have hsq : ‖L v‖ ^ 2 <= (2 * ‖v‖) ^ 2 := by
-    nlinarith
-  exact le_of_sq_le_sq hsq (mul_nonneg (by norm_num) (norm_nonneg v))
+  have hL : ‖L‖ <= 2 := by
+    have h := quadraticForm_isometry_opNorm_le (E := E) (F := F)
+      (α := (1 / 2 : Real)) (β := (2 : Real)) g h L
+      (by norm_num) (by norm_num) hg hh hiso
+    have hcoef : Real.sqrt ((2 : Real) / (1 / 2)) = 2 := by
+      rw [Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num : (0 : Real) < 2)]
+      norm_num
+    rw [hcoef] at h
+    exact h
+  exact (ContinuousLinearMap.le_opNorm L v).trans
+    (mul_le_mul_of_nonneg_right hL (norm_nonneg v))
 
 theorem op_norm_le_two
     (g : E →L[Real] E →L[Real] Real)
@@ -54,8 +65,14 @@ theorem op_norm_le_two
     (hh : forall w : F, (1 / 2 : Real) * ‖w‖ ^ 2 <= h w w)
     (hiso : forall v : E, h (L v) (L v) = g v v) :
     ‖L‖ <= 2 := by
-  refine ContinuousLinearMap.opNorm_le_bound L (by norm_num) ?_
-  exact norm_apply_le_two g h L hg hh hiso
+  have h := quadraticForm_isometry_opNorm_le (E := E) (F := F)
+    (α := (1 / 2 : Real)) (β := (2 : Real)) g h L
+    (by norm_num) (by norm_num) hg hh hiso
+  have hcoef : Real.sqrt ((2 : Real) / (1 / 2)) = 2 := by
+    rw [Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num : (0 : Real) < 2)]
+    norm_num
+  rw [hcoef] at h
+  exact h
 
 theorem isom_first_bound
     (B : E →L[Real] E →L[Real] Real)
@@ -118,8 +135,7 @@ theorem isom_jet_one
     hasFDerivAt_const (𝕜 := Real) v x
   have hleft := (hB.clm_apply hu).clm_apply hv
   have hCphi_raw : HasFDerivAt (C ∘ Phi) (DC.comp L) x := by
-    exact @HasFDerivAt.comp Real _ E _ _ F _ _
-      (F →L[Real] F →L[Real] Real) _ _ Phi L x C DC hC hPhi
+    exact HasFDerivAt.comp x hC hPhi
   have hCphi : HasFDerivAt (fun y : E => C (Phi y)) (DC.comp L) x := by
     exact hCphi_raw.congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ ↦ rfl)
@@ -141,8 +157,8 @@ theorem isom_jet_one
 
 section LoweredJet
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem lowered_jet_next
     (C : F -> F →L[Real] F →L[Real] Real)
@@ -178,8 +194,7 @@ theorem lowered_jet_next
   have hw : HasFDerivAt (fun _ : E => w) 0 x :=
     hasFDerivAt_const (𝕜 := Real) w x
   have hCphi_raw : HasFDerivAt (C ∘ Phi) (DC.comp L) x := by
-    exact @HasFDerivAt.comp Real _ E _ _ F _ _
-      (F →L[Real] F →L[Real] Real) _ _ Phi L x C DC hC hPhi
+    exact HasFDerivAt.comp x hC hPhi
   have hCphi : HasFDerivAt (fun y : E => C (Phi y)) (DC.comp L) x := by
     exact hCphi_raw.congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun _ ↦ rfl)
@@ -227,28 +242,12 @@ theorem lowered_norm_le
     (heinv : ‖(e.symm : F0 →L[Real] E0)‖ <= 2)
     (hpair : forall w : E0, C T (e w) = R w) :
     ‖T‖ <= 4 * ‖R‖ := by
-  let w : E0 := e.symm T
-  have hew : e w = T := e.apply_symm_apply T
-  have hRw : ‖R w‖ <= 2 * ‖R‖ * ‖T‖ := by
-    calc
-      ‖R w‖ <= ‖R‖ * ‖w‖ := ContinuousLinearMap.le_opNorm R w
-      _ <= ‖R‖ * (2 * ‖T‖) := by
-        gcongr
-        exact (ContinuousLinearMap.le_opNorm (e.symm : F0 →L[Real] E0) T).trans <| by
-          gcongr
-      _ = 2 * ‖R‖ * ‖T‖ := by ring
-  have hsq : (1 / 2 : Real) * ‖T‖ ^ 2 <= 2 * ‖R‖ * ‖T‖ := by
-    calc
-      (1 / 2 : Real) * ‖T‖ ^ 2 <= C T T := hClower T
-      _ = C T (e w) := by rw [hew]
-      _ = R w := hpair w
-      _ <= ‖R w‖ := by simpa only [Real.norm_eq_abs] using le_abs_self (R w)
-      _ <= 2 * ‖R‖ * ‖T‖ := hRw
-  by_cases hT : ‖T‖ = 0
-  · rw [hT]
-    exact mul_nonneg (by norm_num) (norm_nonneg R)
-  · have hTpos : 0 < ‖T‖ := lt_of_le_of_ne (norm_nonneg T) (Ne.symm hT)
-    nlinarith [norm_nonneg R]
+  have h := norm_le_of_coercive_bilin_eq (E := E0) (F := F0)
+    (α := (1 / 2 : Real)) (γ := (2 : Real)) C e T R
+    (by norm_num) hClower heinv hpair
+  have hcoef : (2 : Real) / (1 / 2) = 4 := by norm_num
+  rw [hcoef] at h
+  exact h
 
 variable {E0 F0 : Type*}
   [NormedAddCommGroup E0] [NormedSpace Real E0]
@@ -256,12 +255,12 @@ variable {E0 F0 : Type*}
 
 section Gram
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [ContinuousDualEquiv E0] [CoerciveBilinInverse E0]
 
-private noncomputable def gramCLM :
+noncomputable def gramCLM :
     (E0 →L[Real] E0 →L[Real] Real) →L[Real] (E0 →L[Real] E0) :=
   ContinuousLinearMap.compL Real E0 (E0 →L[Real] Real) E0
     (ContinuousDualEquiv.normalizedEquiv E0).symm.toContinuousLinearMap
@@ -316,7 +315,7 @@ private theorem gram_inv_eq [CompleteSpace E0]
     _ = (ContinuousDualEquiv.normalizedEquiv E0) q := he'
     _ = (ContinuousDualEquiv.normalizedEquiv E0).toContinuousLinearMap q := rfl
 
-private noncomputable def gramInvBound : Real :=
+noncomputable def gramInvBound : Real :=
   max 1 (2 * ‖((ContinuousDualEquiv.normalizedEquiv E0) :
     E0 →L[Real] (E0 →L[Real] Real))‖)
 
@@ -610,22 +609,22 @@ private theorem gram_apply_deriv_le
     (fun j hj hji => hD j hj (hji.trans him))
   gcongr
 
-private noncomputable def koszulRieszCLM (u v : E0) :
+noncomputable def koszulRieszCLM (u v : E0) :
     (E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) →L[Real] E0 :=
   (ContinuousDualEquiv.normalizedEquiv E0).symm.toContinuousLinearMap.comp
     ((ContinuousLinearMap.apply Real (E0 →L[Real] Real) v).comp
       ((ContinuousLinearMap.apply Real (E0 →L[Real] E0 →L[Real] Real) u).comp
-        MetricKoszul.koszulCovCLM))
+        Geodesic.Equation.koszulCovCLM))
 
 omit [CoerciveBilinInverse E0] in
 @[simp] private theorem koszulRieszCLM_apply (u v : E0)
     (D : E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) :
     koszulRieszCLM u v D =
       (ContinuousDualEquiv.normalizedEquiv E0).symm
-        (MetricKoszul.koszulCov D u v) := by
+        (Geodesic.Equation.koszulCov D u v) := by
   simp [koszulRieszCLM]
 
-private noncomputable def raisedKoszul
+noncomputable def raisedKoszul
     (B : E0 →L[Real] E0 →L[Real] Real)
     (D : E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) (u v : E0) : E0 :=
   Ring.inverse (gramCLM B) (koszulRieszCLM u v D)
@@ -633,24 +632,24 @@ private noncomputable def raisedKoszul
 private theorem raisedKoszul_eq [CompleteSpace E0]
     {B : E0 →L[Real] E0 →L[Real] Real} (hB : IsCoercive B)
     (D : E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) (u v : E0) :
-    raisedKoszul B D u v = MetricKoszul.koszulVec hB D u v := by
+    raisedKoszul B D u v = Geodesic.Equation.koszulVec hB D u v := by
   rw [raisedKoszul, gram_inv_eq hB, koszulRieszCLM_apply,
     ContinuousLinearMap.comp_apply, hB.sharpCLM_apply]
   change hB.sharp
       (ContinuousDualEquiv.normalizedEquiv E0
         ((ContinuousDualEquiv.normalizedEquiv E0).symm
-          (MetricKoszul.koszulCov D u v))) =
-    hB.sharp (MetricKoszul.koszulCov D u v)
+          (Geodesic.Equation.koszulCov D u v))) =
+    hB.sharp (Geodesic.Equation.koszulCov D u v)
   rw [(ContinuousDualEquiv.normalizedEquiv E0).apply_symm_apply]
 
-private noncomputable def koszulRieszOpCLM :
+noncomputable def koszulRieszOpCLM :
     (E0 →L[Real] E0 →L[Real] E0 →L[Real] Real) →L[Real]
       (E0 →L[Real] E0 →L[Real] E0) :=
   (ContinuousLinearMap.compL Real E0
       (E0 →L[Real] E0 →L[Real] Real) (E0 →L[Real] E0)
       (ContinuousLinearMap.compL Real E0 (E0 →L[Real] Real) E0
         (ContinuousDualEquiv.normalizedEquiv E0).symm.toContinuousLinearMap)).comp
-    MetricKoszul.koszulCovCLM
+    Geodesic.Equation.koszulCovCLM
 
 omit [CoerciveBilinInverse E0] in
 @[simp] private theorem koszulRieszOpCLM_apply
@@ -658,27 +657,27 @@ omit [CoerciveBilinInverse E0] in
     koszulRieszOpCLM D u v = koszulRieszCLM u v D := by
   simp [koszulRieszOpCLM, koszulRieszCLM]
 
-private noncomputable def postBilinCLM :
+noncomputable def postBilinCLM :
     (E0 →L[Real] E0) →L[Real]
       (E0 →L[Real] E0 →L[Real] E0) →L[Real]
         (E0 →L[Real] E0 →L[Real] E0) :=
   (ContinuousLinearMap.compL Real E0 (E0 →L[Real] E0) (E0 →L[Real] E0)).comp
     (ContinuousLinearMap.compL Real E0 E0 E0)
 
-private noncomputable def preLeftCLM :
+noncomputable def preLeftCLM :
     (E0 →L[Real] E0 →L[Real] E0) →L[Real]
       (E0 →L[Real] E0) →L[Real]
         (E0 →L[Real] E0 →L[Real] E0) :=
   ContinuousLinearMap.compL Real E0 E0 (E0 →L[Real] E0)
 
-private noncomputable def preRightCLM :
+noncomputable def preRightCLM :
     (E0 →L[Real] E0 →L[Real] E0) →L[Real]
       (E0 →L[Real] E0) →L[Real]
         (E0 →L[Real] E0 →L[Real] E0) :=
   ((ContinuousLinearMap.compL Real E0 (E0 →L[Real] E0) (E0 →L[Real] E0)).comp
     (ContinuousLinearMap.compL Real E0 E0 E0).flip).flip
 
-private noncomputable def postBilin
+noncomputable def postBilin
     (A : E0 →L[Real] E0) (K : E0 →L[Real] E0 →L[Real] E0) :
     E0 →L[Real] E0 →L[Real] E0 :=
   postBilinCLM A K
@@ -729,21 +728,21 @@ private theorem koszulRieszCLM_le (u v : E0) :
         exact D.le_opNorm a
   calc
     ‖(ContinuousDualEquiv.normalizedEquiv E0).symm
-        (MetricKoszul.koszulCov D u v)‖ ≤
+        (Geodesic.Equation.koszulCov D u v)‖ ≤
         ‖((ContinuousDualEquiv.normalizedEquiv E0).symm :
           (E0 →L[Real] Real) →L[Real] E0)‖ *
-          ‖MetricKoszul.koszulCov D u v‖ :=
+          ‖Geodesic.Equation.koszulCov D u v‖ :=
       ContinuousLinearMap.le_opNorm
         ((ContinuousDualEquiv.normalizedEquiv E0).symm :
           (E0 →L[Real] Real) →L[Real] E0)
-        (MetricKoszul.koszulCov D u v)
-    _ ≤ 1 * ‖MetricKoszul.koszulCov D u v‖ := by
+        (Geodesic.Equation.koszulCov D u v)
+    _ ≤ 1 * ‖Geodesic.Equation.koszulCov D u v‖ := by
       gcongr
       exact ContinuousDualEquiv.normalizedEquiv_symm_norm_le_one E0
-    _ = ‖MetricKoszul.koszulCov D u v‖ := one_mul _
+    _ = ‖Geodesic.Equation.koszulCov D u v‖ := one_mul _
     _ ≤
         (3 / 2 : Real) * ‖D‖ * ‖u‖ * ‖v‖ :=
-      MetricKoszul.koszul_cov_norm_le D (norm_nonneg D) hD u v
+      Geodesic.Equation.koszul_cov_norm_le D (norm_nonneg D) hD u v
     _ = ((3 / 2 : Real) * ‖u‖ * ‖v‖) * ‖D‖ := by ring
 
 private theorem raised_deriv_le
@@ -811,7 +810,7 @@ private theorem raised_deriv_le
     gramInvBound_nonneg (E0 := E0)
   positivity
 
-private noncomputable def raisedBudget
+noncomputable def raisedBudget
     (D : Real) (m : Nat) : Real :=
   ‖postBilinCLM (E0 := E0)‖ *
     ∑ i ∈ Finset.range (m + 1), (m.choose i : Real) *
@@ -820,15 +819,15 @@ private noncomputable def raisedBudget
           gramInvBound (E0 := E0) ^ (i + 1)) * D ^ i) *
       (‖koszulRieszOpCLM (E0 := E0)‖ * D ^ (m - i + 1))
 
-private noncomputable def raisedEnvelope
+noncomputable def raisedEnvelope
     (D : Real) (m : Nat) : Real :=
   ∑ i ∈ Finset.range (m + 1), raisedBudget (E0 := E0) D i
 
-private noncomputable def raisedCompBudget
+noncomputable def raisedCompBudget
     (D P : Real) (m : Nat) : Real :=
   (m.factorial : Real) * raisedEnvelope (E0 := E0) D m * P ^ m
 
-private noncomputable def isomNextBudget
+noncomputable def isomNextBudget
     (D P : Real) (m : Nat) : Real :=
   ‖postBilinCLM (E0 := E0)‖ *
       ∑ i ∈ Finset.range (m + 1), (m.choose i : Real) *
@@ -840,7 +839,7 @@ private noncomputable def isomNextBudget
             raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1)) *
         P ^ (m - i + 1)
 
-private noncomputable def isomBudgetState [CompleteSpace E0]
+noncomputable def isomBudgetState [CompleteSpace E0]
     (D : Real) : Nat → Real × Real
   | 0 => (0, 1)
   | n + 1 =>
@@ -850,7 +849,7 @@ private noncomputable def isomBudgetState [CompleteSpace E0]
         | k + 1 => isomNextBudget (E0 := E0) D prev.2 k
       (next, max prev.2 next)
 
-private noncomputable def isomBudget [CompleteSpace E0]
+noncomputable def isomBudget [CompleteSpace E0]
     (D : Real) (n : Nat) : Real :=
   (isomBudgetState (E0 := E0) D n).1
 
@@ -990,7 +989,10 @@ private theorem raisedOp_deriv_summand_le
     by
       have hG : 0 ≤ gramInvBound (E0 := E0) :=
         gramInvBound_nonneg (E0 := E0)
-      positivity
+      exact mul_nonneg
+        (mul_nonneg (Nat.cast_nonneg _)
+          (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hG _)))
+        (pow_nonneg hD_nonneg _)
   exact mul_le_mul
     (mul_le_mul_of_nonneg_left hinv_i (Nat.cast_nonneg _)) hKbound
     (norm_nonneg _) (mul_nonneg (Nat.cast_nonneg _) hinv_rhs_nn)
@@ -1055,7 +1057,6 @@ private theorem raisedOp_deriv_le
     ‖iteratedFDeriv Real m
         (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x‖ ≤
       raisedBudget (E0 := E0) D m := by
-  unfold raisedBudget
   have hm_top : (m : WithTop ℕ∞) ≤ ((m + 1 : Nat) : WithTop ℕ∞) := by
     exact_mod_cast Nat.le_succ m
   have hBm : ContDiffAt Real (m : WithTop ℕ∞) B x := hB.of_le hm_top
@@ -1069,18 +1070,15 @@ private theorem raisedOp_deriv_le
     gramInverse_contDiffAt_of_lower B x m hBm hlower
   have hD_nonneg : 0 ≤ D :=
     nonneg_of_first_iteratedFDeriv_bound B x m D hD
-  change ‖iteratedFDeriv Real m
-      (fun y => postBilinCLM (Ring.inverse (gramCLM (B y)))
-        (koszulRieszOpCLM (fderiv Real B y))) x‖ ≤ _
-  refine (norm_bilinAt_le (postBilinCLM (E0 := E0))
+  have hsum := Finset.sum_le_sum (s := Finset.range (m + 1))
+    (fun i hi_mem => raisedOp_deriv_summand_le B x m i D hBm hfB hlower hD hD_nonneg
+      (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)))
+  have hbound := (norm_bilinAt_le (postBilinCLM (E0 := E0))
     (fun y => Ring.inverse (gramCLM (B y)))
     (fun y => koszulRieszOpCLM (fderiv Real B y))
-    x m hinv hK).trans ?_
-  refine mul_le_mul_of_nonneg_left ?_
-    (norm_nonneg (postBilinCLM (E0 := E0)))
-  refine Finset.sum_le_sum fun i hi_mem => ?_
-  have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
-  exact raisedOp_deriv_summand_le B x m i D hBm hfB hlower hD hD_nonneg him
+    x m hinv hK).trans
+      (mul_le_mul_of_nonneg_left hsum (norm_nonneg (postBilinCLM (E0 := E0))))
+  simpa only [raisedBudget, raisedKoszulOp, postBilin] using hbound
 
 private theorem raisedOp_contDiffAt
     [CompleteSpace E0]
@@ -1167,20 +1165,23 @@ private theorem isom_rec_le
                 ‖iteratedFDeriv Real j KC x‖ *
                 ‖iteratedFDeriv Real (i - j) A x‖) *
             ‖iteratedFDeriv Real (m - i) A x‖ := by
+  let pop := postBilinCLM (E0 := E0)
+  let lop := preLeftCLM (E0 := E0)
+  let rop := preRightCLM (E0 := E0)
   have hpost : ContDiffAt Real (m : WithTop ℕ∞)
       (fun y => postBilin (A y) (KB y)) x := by
     simpa only [postBilin] using
-      (postBilinCLM (E0 := E0)).isBoundedBilinearMap.contDiff.comp₂_contDiffAt hA hKB
+      pop.isBoundedBilinearMap.contDiff.comp₂_contDiffAt hA hKB
   have hleft : ContDiffAt Real (m : WithTop ℕ∞)
       (fun y => preLeftCLM (KC y) (A y)) x :=
-    (preLeftCLM (E0 := E0)).isBoundedBilinearMap.contDiff.comp₂_contDiffAt hKC hA
+    lop.isBoundedBilinearMap.contDiff.comp₂_contDiffAt hKC hA
   have hpre : ContDiffAt Real (m : WithTop ℕ∞)
       (fun y => preBilin (KC y) (A y)) x := by
     simpa only [preBilin] using
-      (preRightCLM (E0 := E0)).isBoundedBilinearMap.contDiff.comp₂_contDiffAt hleft hA
-  have hpost_bound := norm_bilinAt_le (postBilinCLM (E0 := E0))
+      rop.isBoundedBilinearMap.contDiff.comp₂_contDiffAt hleft hA
+  have hpost_bound := norm_bilinAt_le pop
     A KB x m hA hKB
-  have hpre_base := norm_bilinAt_le (preRightCLM (E0 := E0))
+  have hpre_base := norm_bilinAt_le rop
     (fun y => preLeftCLM (KC y) (A y)) A x m hleft hA
   have hpre_bound :
       ‖iteratedFDeriv Real m (fun y => preBilin (KC y) (A y)) x‖ ≤
@@ -1193,20 +1194,83 @@ private theorem isom_rec_le
             ‖iteratedFDeriv Real (m - i) A x‖ := by
     refine hpre_base.trans ?_
     refine mul_le_mul_of_nonneg_left ?_
-      (norm_nonneg (preRightCLM (E0 := E0)))
+      (norm_nonneg rop)
     refine Finset.sum_le_sum fun i hi_mem => ?_
     have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
     have hi_top : (i : WithTop ℕ∞) ≤ (m : WithTop ℕ∞) := by
-      exact_mod_cast him
-    have hleft_i := norm_bilinAt_le (preLeftCLM (E0 := E0))
+      exact WithTop.coe_le_coe.mpr (WithTop.coe_le_coe.mpr him)
+    have hleft_i := norm_bilinAt_le lop
       KC A x i (hKC.of_le hi_top) (hA.of_le hi_top)
-    gcongr
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hleft_i (Nat.cast_nonneg _)) (norm_nonneg _)
   rw [(Filter.EventuallyEq.iteratedFDeriv Real heq m).self_of_nhds]
   change ‖iteratedFDeriv Real m
     ((fun y => postBilin (A y) (KB y)) -
       fun y => preBilin (KC y) (A y)) x‖ ≤ _
   rw [iteratedFDeriv_sub_apply hpost hpre]
   exact (norm_sub_le _ _).trans (add_le_add hpost_bound hpre_bound)
+
+private theorem weighted_convolution_le
+    (m : Nat) (a b A B : Nat → Real)
+    (ha : ∀ i, i ≤ m → a i ≤ A i)
+    (hb : ∀ i, i ≤ m → b i ≤ B i)
+    (hb_nonneg : ∀ i, i ≤ m → 0 ≤ b i)
+    (hA_nonneg : ∀ i, i ≤ m → 0 ≤ A i) :
+    (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) * a i * b (m - i)) ≤
+      ∑ i ∈ Finset.range (m + 1), (m.choose i : Real) * A i * B (m - i) := by
+  refine Finset.sum_le_sum fun i hi_mem => ?_
+  have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
+  exact mul_le_mul
+    (mul_le_mul_of_nonneg_left (ha i him) (Nat.cast_nonneg _))
+    (hb (m - i) (Nat.sub_le m i))
+    (hb_nonneg (m - i) (Nat.sub_le m i))
+    (mul_nonneg (Nat.cast_nonneg _) (hA_nonneg i him))
+
+private theorem isom_recurrence_mono
+    (m : Nat) (p q r : Real) (a b c A B C : Nat → Real)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r)
+    (ha : ∀ i, i ≤ m → a i ≤ A i)
+    (hb : ∀ i, i ≤ m → b i ≤ B i)
+    (hc : ∀ i, i ≤ m → c i ≤ C i)
+    (ha_nonneg : ∀ i, i ≤ m → 0 ≤ a i)
+    (hb_nonneg : ∀ i, i ≤ m → 0 ≤ b i)
+    (hA_nonneg : ∀ i, i ≤ m → 0 ≤ A i)
+    (hC_nonneg : ∀ i, i ≤ m → 0 ≤ C i) :
+    p * (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) * a i * b (m - i)) +
+        q * (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) *
+          (r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * c j * a (i - j)) *
+          a (m - i)) ≤
+      p * (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) * A i * B (m - i)) +
+        q * (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) *
+          (r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * C j * A (i - j)) *
+          A (m - i)) := by
+  have hleft : ∀ i, i ≤ m →
+      r * (∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * c j * a (i - j)) ≤
+        r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * C j * A (i - j) := by
+    intro i him
+    exact mul_le_mul_of_nonneg_left
+      (weighted_convolution_le i c a C A
+        (fun j hji => hc j (hji.trans him))
+        (fun j hji => ha j (hji.trans him))
+        (fun j hji => ha_nonneg j (hji.trans him))
+        (fun j hji => hC_nonneg j (hji.trans him))) hr
+  have hleft_nonneg : ∀ i, i ≤ m →
+      0 ≤ r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * C j * A (i - j) := by
+    intro i him
+    refine mul_nonneg hr (Finset.sum_nonneg fun j hj_mem => ?_)
+    have hji : j ≤ i := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj_mem)
+    exact mul_nonneg
+      (mul_nonneg (Nat.cast_nonneg _) (hC_nonneg j (hji.trans him)))
+      (hA_nonneg (i - j) ((Nat.sub_le i j).trans him))
+  exact add_le_add
+    (mul_le_mul_of_nonneg_left
+      (weighted_convolution_le m a b A B ha hb hb_nonneg hA_nonneg) hp)
+    (mul_le_mul_of_nonneg_left
+      (weighted_convolution_le m
+        (fun i => r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * c j * a (i - j))
+        a
+        (fun i => r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * C j * A (i - j))
+        A hleft ha ha_nonneg hleft_nonneg) hq)
 
 private theorem isom_next_le
     [CompleteSpace E0]
@@ -1300,94 +1364,24 @@ private theorem isom_next_le
           (𝕜 := Real) (f := fderiv Real Phi) (x := x) (n := m)).symm
     _ ≤ isomNextBudget (E0 := E0) D P m := hrec.trans (by
       unfold isomNextBudget
-      apply add_le_add
-      · refine mul_le_mul_of_nonneg_left ?_
-          (norm_nonneg (postBilinCLM (E0 := E0)))
-        refine Finset.sum_le_sum fun i hi_mem => ?_
-        have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
-        have hpair := mul_le_mul (hAderiv i him)
-          (hKBderiv (m - i) (Nat.sub_le m i))
-          (norm_nonneg _) (pow_nonneg hP_nonneg _)
-        calc
-          (m.choose i : Real) * ‖iteratedFDeriv Real i (fderiv Real Phi) x‖ *
-                ‖iteratedFDeriv Real (m - i)
-                  (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x‖ =
-              (m.choose i : Real) *
-                (‖iteratedFDeriv Real i (fderiv Real Phi) x‖ *
-                  ‖iteratedFDeriv Real (m - i)
-                    (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x‖) := by ring
-          _ ≤ (m.choose i : Real) *
-                (P ^ (i + 1) * raisedBudget (E0 := E0) D (m - i)) :=
-            mul_le_mul_of_nonneg_left hpair (Nat.cast_nonneg _)
-          _ = (m.choose i : Real) * P ^ (i + 1) *
-                raisedBudget (E0 := E0) D (m - i) := by ring
-      · refine mul_le_mul_of_nonneg_left ?_
-          (norm_nonneg (preRightCLM (E0 := E0)))
-        refine Finset.sum_le_sum fun i hi_mem => ?_
-        have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
-        have hleft :
-            ‖preLeftCLM (E0 := E0)‖ *
-                ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                  ‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                  ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖ ≤
-              ‖preLeftCLM (E0 := E0)‖ *
-                ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                  raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1) := by
-          refine mul_le_mul_of_nonneg_left ?_
-            (norm_nonneg (preLeftCLM (E0 := E0)))
-          refine Finset.sum_le_sum fun j hj_mem => ?_
-          have hji : j ≤ i := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj_mem)
-          have hpair := mul_le_mul (hKCderiv j (hji.trans him))
-            (hAderiv (i - j) (Nat.sub_le i j |>.trans him))
-            (norm_nonneg _) (raisedComp_nonneg (E0 := E0) hD_nonneg hP_nonneg j)
-          calc
-            (i.choose j : Real) *
-                  ‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                  ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖ =
-                (i.choose j : Real) *
-                  (‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                    ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖) := by ring
-            _ ≤ (i.choose j : Real) *
-                  (raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1)) :=
-              mul_le_mul_of_nonneg_left hpair (Nat.cast_nonneg _)
-            _ = (i.choose j : Real) * raisedCompBudget (E0 := E0) D P j *
-                  P ^ (i - j + 1) := by ring
-        have hleft_nonneg :
-            0 ≤ ‖preLeftCLM (E0 := E0)‖ *
-              ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1) := by
-          exact mul_nonneg (norm_nonneg (preLeftCLM (E0 := E0)))
-            (Finset.sum_nonneg fun j _ =>
-              mul_nonneg
-                (mul_nonneg (Nat.cast_nonneg _)
-                  (raisedComp_nonneg (E0 := E0) hD_nonneg hP_nonneg j))
-                (pow_nonneg hP_nonneg _))
-        have hpair := mul_le_mul hleft (hAderiv (m - i) (Nat.sub_le m i))
-          (norm_nonneg _) hleft_nonneg
-        calc
-          (m.choose i : Real) *
-                (‖preLeftCLM (E0 := E0)‖ *
-                  ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                    ‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                    ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖) *
-                ‖iteratedFDeriv Real (m - i) (fderiv Real Phi) x‖ =
-              (m.choose i : Real) *
-                ((‖preLeftCLM (E0 := E0)‖ *
-                  ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                    ‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                    ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖) *
-                  ‖iteratedFDeriv Real (m - i) (fderiv Real Phi) x‖) := by ring
-          _ ≤ (m.choose i : Real) *
-                ((‖preLeftCLM (E0 := E0)‖ *
-                  ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                    raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1)) *
-                  P ^ (m - i + 1)) :=
-            mul_le_mul_of_nonneg_left hpair (Nat.cast_nonneg _)
-          _ = (m.choose i : Real) *
-                (‖preLeftCLM (E0 := E0)‖ *
-                  ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                    raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1)) *
-                P ^ (m - i + 1) := by ring)
+      exact isom_recurrence_mono m
+        ‖postBilinCLM (E0 := E0)‖ ‖preRightCLM (E0 := E0)‖ ‖preLeftCLM (E0 := E0)‖
+        (fun i => ‖iteratedFDeriv Real i (fderiv Real Phi) x‖)
+        (fun i => ‖iteratedFDeriv Real i
+          (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x‖)
+        (fun i => ‖iteratedFDeriv Real i (fun y => KC (Phi y)) x‖)
+        (fun i => P ^ (i + 1))
+        (fun i => raisedBudget (E0 := E0) D i)
+        (fun i => raisedCompBudget (E0 := E0) D P i)
+        (norm_nonneg (postBilinCLM (E0 := E0)))
+        (norm_nonneg (preRightCLM (E0 := E0)))
+        (norm_nonneg (preLeftCLM (E0 := E0)))
+        hAderiv hKBderiv hKCderiv
+        (fun i _ => norm_nonneg (iteratedFDeriv Real i (fderiv Real Phi) x))
+        (fun i _ => norm_nonneg (iteratedFDeriv Real i
+          (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x))
+        (fun _ _ => pow_nonneg hP_nonneg _)
+        (fun i _ => raisedComp_nonneg (E0 := E0) hD_nonneg hP_nonneg i))
 
 private theorem isom_deriv_le
     [CompleteSpace E0]
@@ -1495,15 +1489,15 @@ theorem isom_koszul
     (hDAsymm : forall a b : E0, DA a b = DA b a)
     (u v w : E0) :
     C (Phi x) (DA u v) (L w) =
-      MetricKoszul.koszulCov DB u v w -
-        MetricKoszul.koszulCov DC (L u) (L v) (L w) := by
+      Geodesic.Equation.koszulCov DB u v w -
+        Geodesic.Equation.koszulCov DC (L u) (L v) (L w) := by
   have h1 := isom_jet_one B C Phi A DB DC L DA hB hC hPhi hA hiso v w u
   have h2 := isom_jet_one B C Phi A DB DC L DA hB hC hPhi hA hiso u w v
   have h3 := isom_jet_one B C Phi A DB DC L DA hB hC hPhi hA hiso u v w
   rw [hAx] at h1 h2 h3
   rw [hDAsymm u w, hCsymm (L v) (DA w u)] at h1
   rw [hDAsymm v u, hDAsymm v w] at h2
-  rw [MetricKoszul.koszul_cov_apply, MetricKoszul.koszul_cov_apply]
+  rw [Geodesic.Equation.koszul_cov_apply, Geodesic.Equation.koszul_cov_apply]
   linear_combination -(1 / 2 : Real) * h1 - (1 / 2 : Real) * h2 +
     (1 / 2 : Real) * h3
 
@@ -1520,14 +1514,14 @@ theorem second_eq_koszul
     (hisom : forall a b : E0, C (e a) (e b) = B a b)
     (hpair : forall u v w : E0,
       C (DA u v) (e w) =
-        MetricKoszul.koszulCov DB u v w -
-          MetricKoszul.koszulCov DC (e u) (e v) (e w))
+        Geodesic.Equation.koszulCov DB u v w -
+          Geodesic.Equation.koszulCov DC (e u) (e v) (e w))
     (u v : E0) :
     DA u v =
-      e (MetricKoszul.koszulVec hBco DB u v) -
-        MetricKoszul.koszulVec hCco DC (e u) (e v) := by
-  let sourceKoszul := MetricKoszul.koszulVec hBco DB u v
-  let targetKoszul := MetricKoszul.koszulVec hCco DC (e u) (e v)
+      e (Geodesic.Equation.koszulVec hBco DB u v) -
+        Geodesic.Equation.koszulVec hCco DC (e u) (e v) := by
+  let sourceKoszul := Geodesic.Equation.koszulVec hBco DB u v
+  let targetKoszul := Geodesic.Equation.koszulVec hCco DC (e u) (e v)
   calc
     DA u v = hCco.sharp (C (DA u v)) := (hCco.sharp_apply _).symm
     _ = hCco.sharp (C (e sourceKoszul - targetKoszul)) := by
@@ -1538,7 +1532,7 @@ theorem second_eq_koszul
       simp only [map_sub, sub_apply]
       rw [hisom]
       unfold sourceKoszul targetKoszul
-      rw [MetricKoszul.apply_koszul_vec, MetricKoszul.apply_koszul_vec]
+      rw [Geodesic.Equation.apply_koszul_vec, Geodesic.Equation.apply_koszul_vec]
       exact hpair u v w
     _ = e sourceKoszul - targetKoszul := hCco.sharp_apply _
 
@@ -1563,8 +1557,8 @@ theorem second_norm_le
       ‖DC a b c‖ <= CC * ‖a‖ * ‖b‖ * ‖c‖)
     (hEq : forall u v : E0,
       DA u v =
-        e (MetricKoszul.koszulVec hBco DB u v) -
-          MetricKoszul.koszulVec hCco DC (e u) (e v))
+        e (Geodesic.Equation.koszulVec hBco DB u v) -
+          Geodesic.Equation.koszulVec hCco DC (e u) (e v))
     (u v : E0) :
     ‖DA u v‖ <= (6 * CB + 12 * CC) * ‖u‖ * ‖v‖ := by
   have he : ‖(e : E0 →L[Real] F0)‖ <= 2 :=
@@ -1576,9 +1570,9 @@ theorem second_norm_le
     exact (ContinuousLinearMap.le_opNorm (e : E0 →L[Real] F0) v).trans <| by
       gcongr
   have hsource :
-      ‖MetricKoszul.koszulVec hBco DB u v‖ <=
+      ‖Geodesic.Equation.koszulVec hBco DB u v‖ <=
         3 * CB * ‖u‖ * ‖v‖ := by
-    have hraw := MetricKoszul.koszul_vec_norm_le hBco
+    have hraw := Geodesic.Equation.koszul_vec_norm_le hBco
       (c := (1 / 2 : Real)) (by norm_num)
       (fun q => by simpa [pow_two, mul_assoc] using hBlower q)
       DB hCB hDB u v
@@ -1586,9 +1580,9 @@ theorem second_norm_le
     convert hraw using 1
     ring
   have htarget :
-      ‖MetricKoszul.koszulVec hCco DC (e u) (e v)‖ <=
+      ‖Geodesic.Equation.koszulVec hCco DC (e u) (e v)‖ <=
         3 * CC * ‖e u‖ * ‖e v‖ := by
-    have hraw := MetricKoszul.koszul_vec_norm_le hCco
+    have hraw := Geodesic.Equation.koszul_vec_norm_le hCco
       (c := (1 / 2 : Real)) (by norm_num)
       (fun q => by simpa [pow_two, mul_assoc] using hClower q)
       DC hCC hDC (e u) (e v)
@@ -1597,13 +1591,13 @@ theorem second_norm_le
     ring
   rw [hEq]
   calc
-    ‖e (MetricKoszul.koszulVec hBco DB u v) -
-        MetricKoszul.koszulVec hCco DC (e u) (e v)‖ <=
-        ‖e (MetricKoszul.koszulVec hBco DB u v)‖ +
-          ‖MetricKoszul.koszulVec hCco DC (e u) (e v)‖ := norm_sub_le _ _
+    ‖e (Geodesic.Equation.koszulVec hBco DB u v) -
+        Geodesic.Equation.koszulVec hCco DC (e u) (e v)‖ <=
+        ‖e (Geodesic.Equation.koszulVec hBco DB u v)‖ +
+          ‖Geodesic.Equation.koszulVec hCco DC (e u) (e v)‖ := norm_sub_le _ _
     _ <= ‖(e : E0 →L[Real] F0)‖ *
-          ‖MetricKoszul.koszulVec hBco DB u v‖ +
-        ‖MetricKoszul.koszulVec hCco DC (e u) (e v)‖ := by
+          ‖Geodesic.Equation.koszulVec hBco DB u v‖ +
+        ‖Geodesic.Equation.koszulVec hCco DC (e u) (e v)‖ := by
       gcongr
       exact ContinuousLinearMap.le_opNorm (e : E0 →L[Real] F0) _
     _ <= 2 * (3 * CB * ‖u‖ * ‖v‖) +
@@ -1632,8 +1626,8 @@ theorem isom_second_eq
     (hBco : IsCoercive (B x)) (hCco : IsCoercive (C (Phi x)))
     (u v : E0) :
     DA u v =
-      e (MetricKoszul.koszulVec hBco DB u v) -
-        MetricKoszul.koszulVec hCco DC (e u) (e v) := by
+      e (Geodesic.Equation.koszulVec hBco DB u v) -
+        Geodesic.Equation.koszulVec hCco DC (e u) (e v) := by
   apply second_eq_koszul (B x) (C (Phi x)) e DB DC DA hBco hCco
   · intro a b
     have hxiso := mem_of_mem_nhds hiso
@@ -1803,8 +1797,8 @@ private theorem isom_second_on
 
 section IsomBounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem isom_deriv_on
     [FiniteDimensional Real E0] [CompleteSpace E0]
@@ -1886,7 +1880,7 @@ theorem isom_bounds_on
     (hCB : ∀ i, 0 ≤ CB i) (hCC : ∀ i, 0 ≤ CC i)
     (hDB : ∀ k i, ∀ x ∈ U, ‖iteratedFDeriv Real i (B k) x‖ ≤ CB i)
     (hDC : ∀ k i, ∀ y ∈ V, ‖iteratedFDeriv Real i (C k) y‖ ≤ CC i) :
-    iteratedFDerivBoundsOnCompactsWithin U Phi := by
+    Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U Phi := by
   intro r K _ hKU
   rcases r with _ | r
   · obtain ⟨Z, hZ⟩ := hVnorm
@@ -1900,7 +1894,7 @@ theorem isom_bounds_on
       Finset.sum_nonneg fun i _ => add_nonneg (hCB i) (hCC i)
     have hDone : 1 ≤ D := by
       dsimp only [D]
-      linarith
+      exact le_add_of_nonneg_right hsum
     have hCB_D : ∀ i, i ≤ Nat.succ r → CB i ≤ D := by
       intro i hi
       have himem : i ∈ Finset.range (Nat.succ r + 1) :=
@@ -1910,7 +1904,8 @@ theorem isom_bounds_on
         Finset.single_le_sum
           (fun j _ => add_nonneg (hCB j) (hCC j)) himem
       dsimp only [D]
-      linarith [hCC i]
+      exact (le_add_of_nonneg_right (hCC i)).trans
+        (hterm.trans (le_add_of_nonneg_left zero_le_one))
     have hCC_D : ∀ i, i ≤ Nat.succ r → CC i ≤ D := by
       intro i hi
       have himem : i ∈ Finset.range (Nat.succ r + 1) :=
@@ -1920,7 +1915,8 @@ theorem isom_bounds_on
         Finset.single_le_sum
           (fun j _ => add_nonneg (hCB j) (hCC j)) himem
       dsimp only [D]
-      linarith [hCB i]
+      exact (le_add_of_nonneg_left (hCB i)).trans
+        (hterm.trans (le_add_of_nonneg_left zero_le_one))
     refine ⟨isomBudget (E0 := E0) D (Nat.succ r), ?_⟩
     intro k x hx
     have hxU : x ∈ U := hKU hx
@@ -1991,8 +1987,8 @@ theorem isom_second_bound
     simpa [pow_two, mul_assoc] using hClower q
   have hEq : forall u v : E0,
       fderiv Real (fderiv Real Phi) x u v =
-        e (MetricKoszul.koszulVec hBco (fderiv Real B x) u v) -
-          MetricKoszul.koszulVec hCco (fderiv Real C (Phi x)) (e u) (e v) := by
+        e (Geodesic.Equation.koszulVec hBco (fderiv Real B x) u v) -
+          Geodesic.Equation.koszulVec hCco (fderiv Real C (Phi x)) (e u) (e v) := by
     intro u v
     apply isom_second_eq B C Phi (fderiv Real Phi)
       (fderiv Real B x) (fderiv Real C (Phi x)) e
@@ -2027,11 +2023,11 @@ variable {E' : Type uE} [NormedAddCommGroup E']
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E' H} [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E')] in
 theorem normal_transition_isometry
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -2041,17 +2037,17 @@ theorem normal_transition_isometry
       expMapDiffeo (I := I) Y.metric x z ∈
         (normalChartAt (I := I) Y.metric y).source ->
       forall u v : E',
-        normalCoordMetric (I := I) Y y
-            (normalTransition (I := I) Y x y z)
-            (fderiv Real (normalTransition (I := I) Y x y) z u)
-            (fderiv Real (normalTransition (I := I) Y x y) z v) =
-          normalCoordMetric (I := I) Y x z u v := by
+        NormalCoordinates.Metric.normalCoordMetric (I := I) Y y
+            (NormalCoordinates.Metric.normalTransition (I := I) Y x y z)
+            (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z u)
+            (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z v) =
+          NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z u v := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hzx hzy u v
-  have hw : normalTransition (I := I) Y x y z ∈
+  have hw : NormalCoordinates.Metric.normalTransition (I := I) Y x y z ∈
       (expMapDiffeo (I := I) Y.metric y).source := by
     rw [← normalChartAt_target_eq (I := I)]
     change normalChartAt (I := I) Y.metric y
@@ -2060,7 +2056,7 @@ theorem normal_transition_isometry
     exact (normalChartAt (I := I) Y.metric y).map_source hzy
   have hbase :
       expMapDiffeo (I := I) Y.metric y
-          (normalTransition (I := I) Y x y z) =
+          (NormalCoordinates.Metric.normalTransition (I := I) Y x y z) =
         expMapDiffeo (I := I) Y.metric x z := by
     change (normalChartAt (I := I) Y.metric y).symm
         (normalChartAt (I := I) Y.metric y
@@ -2079,14 +2075,14 @@ theorem normal_transition_isometry
       one_ne_zero _ hzy).mdifferentiableAt
         ((normalChartAt (I := I) Y.metric y).open_source.mem_nhds hzy)
   have hT : MDifferentiableAt 𝓘(Real, E') 𝓘(Real, E')
-      (normalTransition (I := I) Y x y) z := by
-    rw [show normalTransition (I := I) Y x y =
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z := by
+    rw [show NormalCoordinates.Metric.normalTransition (I := I) Y x y =
       (normalChartAt (I := I) Y.metric y) ∘
         expMapDiffeo (I := I) Y.metric x by rfl]
     exact hcy.comp z hdx
   have hdy : MDifferentiableAt 𝓘(Real, E') I
       (expMapDiffeo (I := I) Y.metric y)
-      (normalTransition (I := I) Y x y z) :=
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y z) :=
     ((expMapDiffeo (I := I) Y.metric y).contMDiffOn_toFun.mdifferentiableOn
       one_ne_zero _ hw).mdifferentiableAt
         ((expMapDiffeo (I := I) Y.metric y).open_source.mem_nhds hw)
@@ -2097,7 +2093,7 @@ theorem normal_transition_isometry
       ((normalChartAt (I := I) Y.metric y).open_source.mem_nhds hzy)
   have heq :
       (expMapDiffeo (I := I) Y.metric y) ∘
-          (normalTransition (I := I) Y x y) =ᶠ[nhds z]
+          (NormalCoordinates.Metric.normalTransition (I := I) Y x y) =ᶠ[nhds z]
         expMapDiffeo (I := I) Y.metric x := by
     filter_upwards [hnear] with q hq
     change (normalChartAt (I := I) Y.metric y).symm
@@ -2108,30 +2104,30 @@ theorem normal_transition_isometry
   have hcomp :
       (mfderiv 𝓘(Real, E') I
           (fun q : E' => expMapDiffeo (I := I) Y.metric y q)
-          (normalTransition (I := I) Y x y z)).comp
+          (NormalCoordinates.Metric.normalTransition (I := I) Y x y z)).comp
           (mfderiv 𝓘(Real, E') 𝓘(Real, E')
-            (normalTransition (I := I) Y x y) z) =
+            (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z) =
         mfderiv 𝓘(Real, E') I
           (fun q : E' => expMapDiffeo (I := I) Y.metric x q) z := by
     have hderiv := Filter.EventuallyEq.mfderiv_eq
       (I := 𝓘(Real, E')) (I' := I) heq
     rw [mfderiv_comp z hdy hT] at hderiv
-    convert hderiv using 1; rfl
-  rw [normal_coord_metric_apply (I := I), normal_coord_metric_apply (I := I), hbase]
+    exact hderiv
+  rw [NormalCoordinates.Metric.normal_coord_metric_apply (I := I), NormalCoordinates.Metric.normal_coord_metric_apply (I := I), hbase]
   have hu := DFunLike.congr_fun hcomp u
   have hv := DFunLike.congr_fun hcomp v
   rw [mfderiv_eq_fderiv (𝕜 := Real) (E := E') (E' := E')
-    (f := normalTransition (I := I) Y x y) (x := z)] at hu hv
+    (f := NormalCoordinates.Metric.normalTransition (I := I) Y x y) (x := z)] at hu hv
   change (mfderiv 𝓘(Real, E') I
       (fun q : E' => expMapDiffeo (I := I) Y.metric y q)
-      (normalTransition (I := I) Y x y z))
-        (fderiv Real (normalTransition (I := I) Y x y) z u) =
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y z))
+        (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z u) =
       mfderiv 𝓘(Real, E') I
         (fun q : E' => expMapDiffeo (I := I) Y.metric x q) z u at hu
   change (mfderiv 𝓘(Real, E') I
       (fun q : E' => expMapDiffeo (I := I) Y.metric y q)
-      (normalTransition (I := I) Y x y z))
-        (fderiv Real (normalTransition (I := I) Y x y) z v) =
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y z))
+        (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z v) =
       mfderiv 𝓘(Real, E') I
         (fun q : E' => expMapDiffeo (I := I) Y.metric x q) z v at hv
   exact congrArg₂
@@ -2139,8 +2135,8 @@ theorem normal_transition_isometry
 
 omit [NeZero (Module.finrank Real E')] in
 theorem normal_fderiv_bij
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
-    {U : Set E'} (hx : NormalCoordMetricEquivOn (I := I) Y x U) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
+    {U : Set E'} (hx : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y x U) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -2151,29 +2147,29 @@ theorem normal_fderiv_bij
         (normalChartAt (I := I) Y.metric y).source ->
       z ∈ U ->
       Function.Bijective
-        (fderiv Real (normalTransition (I := I) Y x y) z) := by
+        (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hzx hzy hzU
   have hinj : Function.Injective
-      (fderiv Real (normalTransition (I := I) Y x y) z) :=
+      (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z) :=
     isom_injective
-      (normalCoordMetric (I := I) Y x z)
-      (normalCoordMetric (I := I) Y y
-        (normalTransition (I := I) Y x y z))
-      (fderiv Real (normalTransition (I := I) Y x y) z)
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z)
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) Y y
+        (NormalCoordinates.Metric.normalTransition (I := I) Y x y z))
+      (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z)
       (fun v => (hx z hzU v).1)
       (fun v => normal_transition_isometry Y x y hzx hzy v v)
   exact ⟨hinj, LinearMap.surjective_of_injective hinj⟩
 
 omit [NeZero (Module.finrank Real E')] in
 theorem normal_fderiv_le_two
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x y : Y.M)
     {U V : Set E'}
-    (hx : NormalCoordMetricEquivOn (I := I) Y x U)
-    (hy : NormalCoordMetricEquivOn (I := I) Y y V) :
+    (hx : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y x U)
+    (hy : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y y V) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -2183,31 +2179,31 @@ theorem normal_fderiv_le_two
       expMapDiffeo (I := I) Y.metric x z ∈
         (normalChartAt (I := I) Y.metric y).source ->
       z ∈ U ->
-      normalTransition (I := I) Y x y z ∈ V ->
-      ‖fderiv Real (normalTransition (I := I) Y x y) z‖ <= 2 := by
+      NormalCoordinates.Metric.normalTransition (I := I) Y x y z ∈ V ->
+      ‖fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z‖ <= 2 := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   intro z hzx hzy hzU hzV
   exact op_norm_le_two
-    (normalCoordMetric (I := I) Y x z)
-    (normalCoordMetric (I := I) Y y
-      (normalTransition (I := I) Y x y z))
-    (fderiv Real (normalTransition (I := I) Y x y) z)
+    (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x z)
+    (NormalCoordinates.Metric.normalCoordMetric (I := I) Y y
+      (NormalCoordinates.Metric.normalTransition (I := I) Y x y z))
+    (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) Y x y) z)
     (fun v => (hx z hzU v).2)
-    (fun w => (hy (normalTransition (I := I) Y x y z) hzV w).1)
+    (fun w => (hy (NormalCoordinates.Metric.normalTransition (I := I) Y x y z) hzV w).1)
     (fun v => normal_transition_isometry Y x y hzx hzy v v)
 
 section NormalBounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 omit [NeZero (Module.finrank Real E')] in
 theorem normal_bounds_on
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (h : NormalCoordMetricBounds (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (x y : ∀ k, (X.obj k).M) (U V : Set E')
     (hU : IsOpen U) (hV : IsOpen V)
     (hVnorm : ∃ Z : Real, ∀ z ∈ V, ‖z‖ ≤ Z)
@@ -2232,7 +2228,7 @@ theorem normal_bounds_on
       V ⊆ Metric.ball (0 : E')
         (expMapC2Radius (I := I) (X.obj k).metric (y k)))
     (hPhi : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
-      (normalTransition (I := I) (X.obj k) (x k) (y k)) U)
+      (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) U)
     (hovl : ∀ k,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -2244,34 +2240,36 @@ theorem normal_bounds_on
           expMapDiffeo (I := I) (X.obj k).metric (x k) z ∈
             (normalChartAt (I := I) (X.obj k).metric (y k)).source)
     (hmap : ∀ k, Set.MapsTo
-      (normalTransition (I := I) (X.obj k) (x k) (y k)) U V) :
-    iteratedFDerivBoundsOnCompactsWithin U
-      (fun k => normalTransition (I := I) (X.obj k) (x k) (y k)) := by
-  apply isom_bounds_on
-    (CB := h.metricC) (CC := h.metricC)
-    (fun k => normalCoordMetric (I := I) (X.obj k) (x k))
-    (fun k => normalCoordMetric (I := I) (X.obj k) (y k))
-    (fun k => normalTransition (I := I) (X.obj k) (x k) (y k))
-    U V hU hV hVnorm
-  · intro k
+      (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) U V) :
+    Calculus.MapConvergence.iteratedFDerivBoundsOnCompactsWithin U
+      (fun k => NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) := by
+  have hBsm : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (x k)) U := by
+    intro k
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     let : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
-    exact (normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (x k)).mono
+    exact (NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (x k)).mono
       (hUexp k)
-  · intro k
+  have hCsm : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k)) V := by
+    intro k
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     let : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
-    exact (normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (y k)).mono
+    exact (NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (y k)).mono
       (hVexp k)
-  · exact hPhi
-  · exact hmap
-  · intro k z hz u v
+  have hiso : ∀ k, ∀ z ∈ U, ∀ u v : E',
+      NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (x k) z u v =
+        NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k)
+          (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k) z)
+          (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) z u)
+          (fderiv Real (NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k)) z v) := by
+    intro k z hz u v
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -2279,29 +2277,32 @@ theorem normal_bounds_on
       (X.obj k).t2TangentBundle
     exact (normal_transition_isometry (X.obj k) (x k) (y k)
       (hovl k z hz).1 (hovl k z hz).2 u v).symm
-  · intro k z _ a b
+  have hCsymm : ∀ k, ∀ z ∈ V, ∀ a b : E',
+      NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k) z a b =
+        NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k) z b a := by
+    intro k z _ a b
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
     let : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
-    rw [normal_coord_metric_apply (I := I), normal_coord_metric_apply (I := I)]
+    rw [NormalCoordinates.Metric.normal_coord_metric_apply (I := I), NormalCoordinates.Metric.normal_coord_metric_apply (I := I)]
     exact (X.obj k).metric.symm _ _ _
-  · intro k z hz q
-    exact h.metric_equiv k (x k) z (hUmetric k hz) q
-  · intro k z hz q
-    exact h.metric_equiv k (y k) z (hVmetric k hz) q
-  · exact h.metricC_nonneg
-  · exact h.metricC_nonneg
-  · intro k i z hz
-    exact h.metric_deriv k i (x k) z (hUmetric k hz)
-  · intro k i z hz
-    exact h.metric_deriv k i (y k) z (hVmetric k hz)
+  exact isom_bounds_on (E0 := E')
+    (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (x k))
+    (fun k => NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj k) (y k))
+    (fun k => NormalCoordinates.Metric.normalTransition (I := I) (X.obj k) (x k) (y k))
+    U V hU hV hVnorm hBsm hCsm hPhi hmap hiso hCsymm
+    (fun k z hz q => h.metric_equiv k (x k) z (hUmetric k hz) q)
+    (fun k z hz q => h.metric_equiv k (y k) z (hVmetric k hz) q)
+    h.metricC h.metricC h.metricC_nonneg h.metricC_nonneg
+    (fun k i z hz => h.metric_deriv k i (x k) z (hUmetric k hz))
+    (fun k i z hz => h.metric_deriv k i (y k) z (hVmetric k hz))
 
 end NormalBounds
 
 end
 
-end MetricIsometry
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates

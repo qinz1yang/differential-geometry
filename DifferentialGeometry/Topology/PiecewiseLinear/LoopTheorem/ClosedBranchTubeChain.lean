@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeMarkedCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeCapFix
+
+public section
 
 open Set
 
@@ -11,10 +15,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem segment_fourSpokeModelLeaf_subset_spliceSquare (i : Fin 4) :
-    segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ⊆ spliceSquare :=
-  isHPolytope_spliceSquare.convex.segment_subset zero_mem_spliceSquare
-    (fourSpokeModelLeaf_mem_spliceSquareBoundary i).1
 
 theorem segment_fourSpokeModelLeaf_zero_inter_one :
     segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf 0) ∩ segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf 1) =
@@ -102,7 +102,7 @@ theorem exists_spliceSquare_transition {G G' : (ℝ × ℝ) × ℝ → E} {B B' 
       exact hw
     · rw [image_comp, image_comp, image_comp, ← prod_singleton, harm i,
         ((hbot.bijOn.invOn_invFunOn.1).mono
-          (prod_mono (segment_fourSpokeModelLeaf_subset_spliceSquare i) subset_rfl)).image_image,
+          (prod_mono (segment_zero_fourSpokeModelLeaf_subset i) subset_rfl)).image_image,
         fst_image_prod _ (singleton_nonempty 0)]
   refine ⟨h, hh, hhG, hhseg, fun i => ?_⟩
   have hri : fourSpokeModelLeaf i ∈ spliceSquare :=
@@ -235,12 +235,12 @@ theorem exists_spliceCylinder_chain {G : ℕ → (ℝ × ℝ) × ℝ → E} {B :
     · rw [biUnion_le_succ]
       exact hΘ
     · rw [hΘtop.image_eq, image_comp_prodMap_id_left, hh.image_eq]
-    · rw [(hΘtop.mono (prod_mono (segment_fourSpokeModelLeaf_subset_spliceSquare i)
+    · rw [(hΘtop.mono (prod_mono (segment_zero_fourSpokeModelLeaf_subset i)
         subset_rfl)).image_eq, image_comp_prodMap_id_left, hhseg i]
     · rw [hΘ1 _ (fourSpokeModelLeaf_mem_spliceSquareBoundary i).1]
       simp only [Function.comp_apply, Prod.map_apply, id_eq]
       rw [hhr i]
-    · rw [hΘimg _ (segment_fourSpokeModelLeaf_subset_spliceSquare i), hΦstrip i,
+    · rw [hΘimg _ (segment_zero_fourSpokeModelLeaf_subset i), hΦstrip i,
         image_comp_prodMap_id_left, hhseg i,
         biUnion_le_succ (fun k => G k '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ
           Icc (0 : ℝ) 1))]
@@ -362,7 +362,7 @@ theorem exists_isCylindricalDiagram_spliceSquare_of_chain {G : ℕ → (ℝ × �
     rw [← hφu _ hri, hφ0 _ hri, hφ1 _ hrσ, hhr (σ i), hσ i]
   · rw [hφ1 _ (fourSpokeModelLeaf_mem_spliceSquareBoundary i).1, hhr i]
   · rw [hφ1 _ zero_mem_spliceSquare, eq_zero_of_image_segment_fourSpokeModelLeaf hhseg]
-  · rw [hstrip _ (segment_fourSpokeModelLeaf_subset_spliceSquare i), hΦstrip i, hhseg i,
+  · rw [hstrip _ (segment_zero_fourSpokeModelLeaf_subset i), hΦstrip i, hhseg i,
       biUnion_le_succ (fun k => G k '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ
         Icc (0 : ℝ) 1))]
   · rw [hstrip _ (singleton_subset_iff.mpr zero_mem_spliceSquare), hΦcore, image_singleton,

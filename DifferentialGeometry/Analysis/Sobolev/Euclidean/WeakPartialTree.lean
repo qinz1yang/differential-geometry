@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+
+public section
 
 noncomputable section
 
@@ -300,7 +303,6 @@ theorem tendsto_wkpNorm_sub_of_finite_weak_partial_tree
   have hlim := hc' t₀ ht₀
   simpa only [ContinuousWithinAt, sub_self, wkpNorm_zero_fun_zero hp hΩ, ENNReal.toReal_zero] using hlim
 
-
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 end
@@ -336,7 +338,6 @@ theorem memWkp_of_finite_weak_partial_tree
         · intro i
           exact hweak n (by omega) α i
   exact hnode K 0 (fun i : Fin 0 => Fin.elim0 i) (by omega)
-
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 

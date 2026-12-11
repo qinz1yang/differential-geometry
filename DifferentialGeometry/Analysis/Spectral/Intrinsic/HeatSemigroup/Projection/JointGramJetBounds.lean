@@ -1,40 +1,22 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.MassUniformBound
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.InteriorTimeSmoothing
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.MetricGramDifference
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
-import DifferentialGeometry.Analysis.Calculus.Smoothness.Tsum
-import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SobolevDecay
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.RotatedTestSection
-import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.SmoothTensorAllOrderCompleteness
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Eigenfunction.JointSmoothness
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
+public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
-noncomputable section
+public section
+
+section
 
 open Bundle Manifold MeasureTheory Set Filter Topology
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Calculus
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -72,32 +54,8 @@ lemma norm_iteratedFDerivWithin_compFst_le
     (C : ℝ) (hC : ∀ j ≤ n, ‖iteratedDeriv j f q.1‖ ≤ C) :
     ‖iteratedFDerivWithin ℝ n (fun p : ℝ × E => f p.1) (Set.Icc a bb ×ˢ B) q‖ ≤
       (n.factorial : ℝ) * C * (‖ContinuousLinearMap.fst ℝ ℝ E‖ + 1) ^ n := by
-  classical
-  set s := Set.Icc a bb ×ˢ B with hs_def
-  set t := Set.Icc a bb with ht_def
-  set L : (ℝ × E) →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ E with hL_def
-  have hUDt : UniqueDiffOn ℝ t := uniqueDiffOn_Icc hab
-  have hmaps : Set.MapsTo (fun p : ℝ × E => p.1) s t := fun p hp => hp.1
-  have hbound := norm_iteratedFDerivWithin_comp_le (𝕜 := ℝ) (g := f)
-    (f := fun p : ℝ × E => p.1) (n := n) (s := s) (t := t) (x := q) (N := ∞)
-    hf.contDiffOn contDiffOn_fst (by exact_mod_cast le_top) hUDt hUD hmaps hq
-    (C := C) (D := ‖L‖ + 1)
-    (fun i hi => by
-      have heq : iteratedFDerivWithin ℝ i f t q.1 = iteratedFDeriv ℝ i f q.1 :=
-        iteratedFDerivWithin_eq_iteratedFDeriv hUDt
-          (hf.contDiffAt.of_le (by exact_mod_cast le_top)) (hmaps hq)
-      rw [heq, norm_iteratedFDeriv_eq_norm_iteratedDeriv]
-      exact hC i hi)
-    (fun i hi1 hin => by
-      have hwithin : iteratedFDerivWithin ℝ i (fun p : ℝ × E => p.1) s q =
-          iteratedFDeriv ℝ i (fun p : ℝ × E => p.1) q :=
-        iteratedFDerivWithin_eq_iteratedFDeriv hUD
-          ((contDiff_fst (𝕜 := ℝ)).contDiffAt.of_le (by exact_mod_cast le_top)) hq
-      rw [hwithin]
-      exact norm_iteratedFDeriv_clm_le L i hi1 q)
-  have hcomp : (f ∘ (fun p : ℝ × E => p.1)) = (fun p : ℝ × E => f p.1) := rfl
-  rw [hcomp] at hbound
-  exact hbound
+  exact DifferentialGeometry.Analysis.Spectral.norm_iteratedFDerivWithin_compFst_le
+    ∞ f hf hUD hab n (by exact_mod_cast le_top) q hq C hC
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma norm_iteratedFDerivWithin_compSnd_le
@@ -166,8 +124,8 @@ lemma norm_iteratedFDerivWithin_compFst_le_ofOrder
   rw [hcomp] at hbound
   exact hbound
 
-end Calculus
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection
 
 end

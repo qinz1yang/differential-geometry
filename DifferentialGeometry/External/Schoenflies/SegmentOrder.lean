@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import DifferentialGeometry.External.Schoenflies.SegmentCut
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import DifferentialGeometry.External.Schoenflies.SegmentCut
+
+@[expose] public section
 
 /-!
 # Along one segment: the distance from an end as a coordinate

@@ -1,23 +1,28 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+module
 
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {Idx : Type*} [Fintype Idx]
 
-private def constFrame (e : Idx → E) :
+def constFrame (e : Idx → E) :
     Idx → (x : E) → TangentSpace 𝓘(Real, E) x :=
   fun i _ ↦ e i
 
@@ -277,4 +282,4 @@ theorem iter_comp_zero
       (fun (_ : E) (_ : Fin r → Idx) ↦ (0 : Real))
       hchr hbase hchr_cd hchrInf_cd hbase_cd contDiffOn_const a
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

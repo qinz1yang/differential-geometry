@@ -1,5 +1,19 @@
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Boundary.Manifold.BinaryGluing
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -7,7 +21,7 @@ open scoped Manifold ContDiff
 noncomputable section
 set_option autoImplicit false
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 namespace DifferentialGeometry.Geometry.Boundary
 
@@ -18,7 +32,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace H X]
 variable {ι : Type v} [Finite ι]
 
-private def icoToIcc {a b : ℝ} (t : Ico a b) : Icc a b :=
+def icoToIcc {a b : ℝ} (t : Ico a b) : Icc a b :=
   ⟨(t : ℝ), t.2.1, le_of_lt t.2.2⟩
 
 namespace CollaredGluing
@@ -44,36 +58,42 @@ def attachingExtend (G : CollaredGluing I X ι)
   · exact (G.right i).carrier_subset_boundary ((G.attaching i) ⟨(y : X), h⟩).2
   · exact y.2
 
-def AttachingSmooth (G : CollaredGluing I X ι) [hI : HasSmoothBoundary E H I]
+def AttachingSmooth (G : CollaredGluing I X ι) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] : Prop :=
   ∀ i, ContMDiff hI.boundaryI hI.boundaryI ∞ (G.attachingExtend i)
 
-def IsSmoothGluing (G : CollaredGluing I X ι) [hI : HasSmoothBoundary E H I]
+def IsSmoothGluing (G : CollaredGluing I X ι) [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
     [IsManifold I ∞ X] : Prop :=
   G.CollarOpenEmbedding ∧ G.AttachingSmooth
 
+omit [Finite ι] in
 theorem collarLeftOpen_apply (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.left i).carrier × Ico (0 : ℝ) (G.ε i)) :
     G.collarLeftOpen i p = G.collarLeft i (p.1, icoToIcc p.2) := rfl
 
+omit [Finite ι] in
 theorem collarRightOpen_apply (G : CollaredGluing I X ι) (i : ι)
     (p : ↥(G.right i).carrier × Ico (0 : ℝ) (G.ε i)) :
     G.collarRightOpen i p = G.collarRight i (p.1, icoToIcc p.2) := rfl
 
+omit [Finite ι] in
 theorem isOpen_range_collarLeftOpen (G : CollaredGluing I X ι)
     (h : G.CollarOpenEmbedding) (i : ι) : IsOpen (range (G.collarLeftOpen i)) :=
   (h.1 i).isOpen_range
 
+omit [Finite ι] in
 theorem isOpen_range_collarRightOpen (G : CollaredGluing I X ι)
     (h : G.CollarOpenEmbedding) (i : ι) : IsOpen (range (G.collarRightOpen i)) :=
   (h.2 i).isOpen_range
 
+omit [Finite ι] in
 theorem attachingExtend_apply_of_mem (G : CollaredGluing I X ι) {i : ι}
     {y : BoundaryManifold I X} (h : (y : X) ∈ (G.left i).carrier) :
     (G.attachingExtend i y : X) = ((G.attaching i) ⟨(y : X), h⟩ : X) := by
   rw [attachingExtend]
   simp only [dite_eq_left h]
 
+omit [Finite ι] in
 theorem attachingExtend_apply_of_notMem (G : CollaredGluing I X ι) {i : ι}
     {y : BoundaryManifold I X} (h : (y : X) ∉ (G.left i).carrier) :
     (G.attachingExtend i y : X) = (y : X) := by
@@ -115,7 +135,6 @@ private theorem isOpenEmbedding_snd_icoToIcc {α : Type*} [TopologicalSpace α]
     rfl
   rw [hfun] at hcomp
   exact hcomp.comp hg
-
 
 private theorem isOpenEmbedding_snd_icoReflect {α : Type*} [TopologicalSpace α]
     (hs : Subsingleton α) {b : ℝ} (hb : b ≤ 1) :
@@ -169,8 +188,7 @@ private theorem isOpenEmbedding_snd_icoReflect {α : Type*} [TopologicalSpace α
   rw [hfun] at hcomp
   exact hcomp.comp hg
 
-
-private theorem val_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) :
+theorem unitIntervalCollaredGluing_left_carrier_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) :
     (z : Icc (0:ℝ) 1) = ⊥ := by
   have hb : (z : Icc (0:ℝ) 1) ∈ (𝓡∂ 1).boundary (Icc (0:ℝ) 1) :=
     BoundaryComponent.carrier_subset_boundary _ z.2
@@ -190,7 +208,7 @@ private theorem val_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) 
     rw [hzval] at hv
     norm_num at hv
 
-private theorem val_eq_top (z : ↥(unitIntervalCollaredGluing.right 0).carrier) :
+theorem unitIntervalCollaredGluing_right_carrier_eq_top (z : ↥(unitIntervalCollaredGluing.right 0).carrier) :
     (z : Icc (0:ℝ) 1) = ⊤ := by
   have hb : (z : Icc (0:ℝ) 1) ∈ (𝓡∂ 1).boundary (Icc (0:ℝ) 1) :=
     BoundaryComponent.carrier_subset_boundary _ z.2
@@ -210,7 +228,7 @@ private theorem val_eq_top (z : ↥(unitIntervalCollaredGluing.right 0).carrier)
     norm_num at hv
   · simpa only [Set.mem_singleton_iff] using h
 
-private theorem eps_le_one : unitIntervalCollaredGluing.ε 0 ≤ (1:ℝ) := by
+theorem unitIntervalCollaredGluing_eps_zero_le_one : unitIntervalCollaredGluing.ε 0 ≤ (1:ℝ) := by
   have heps : unitIntervalCollaredGluing.ε 0 = (1:ℝ)/4 := rfl
   rw [heps]
   norm_num
@@ -218,30 +236,30 @@ private theorem eps_le_one : unitIntervalCollaredGluing.ε 0 ≤ (1:ℝ) := by
 private theorem collarLeftOpen_unitInterval :
     IsOpenEmbedding (unitIntervalCollaredGluing.collarLeftOpen 0) := by
   have hs : Subsingleton ↥(unitIntervalCollaredGluing.left 0).carrier :=
-    ⟨fun a b => Subtype.ext (by rw [val_eq_bot a, val_eq_bot b])⟩
+    ⟨fun a b => Subtype.ext (by rw [unitIntervalCollaredGluing_left_carrier_eq_bot a, unitIntervalCollaredGluing_left_carrier_eq_bot b])⟩
   have hfun : (fun p : ↥(unitIntervalCollaredGluing.left 0).carrier ×
         ↥(Ico (0:ℝ) (unitIntervalCollaredGluing.ε 0)) =>
-      (⟨(p.2 : ℝ), p.2.2.1, le_trans (le_of_lt p.2.2.2) eps_le_one⟩ : Icc (0:ℝ) 1))
+      (⟨(p.2 : ℝ), p.2.2.1, le_trans (le_of_lt p.2.2.2) unitIntervalCollaredGluing_eps_zero_le_one⟩ : Icc (0:ℝ) 1))
       = unitIntervalCollaredGluing.collarLeftOpen 0 := by
     funext p
     refine Subtype.ext ?_
     rw [CollaredGluing.collarLeftOpen]
     change (p.2 : ℝ)
       = ((unitIntervalCollaredGluing.collarLeft 0 (p.1, icoToIcc p.2) : Icc (0:ℝ) 1) : ℝ)
-    have hz : ((p.1 : Icc (0:ℝ) 1) : ℝ) = 0 := by rw [val_eq_bot p.1]; rfl
+    have hz : ((p.1 : Icc (0:ℝ) 1) : ℝ) = 0 := by rw [unitIntervalCollaredGluing_left_carrier_eq_bot p.1]; rfl
     have hval : ((unitIntervalCollaredGluing.collarLeft 0 (p.1, icoToIcc p.2) :
         Icc (0:ℝ) 1) : ℝ) = ((p.1 : Icc (0:ℝ) 1) : ℝ) + (p.2 : ℝ) := rfl
     rw [hval, hz, zero_add]
   exact hfun ▸ isOpenEmbedding_snd_icoToIcc (α := ↥(unitIntervalCollaredGluing.left 0).carrier)
-    hs eps_le_one
+    hs unitIntervalCollaredGluing_eps_zero_le_one
 
 private theorem collarRightOpen_unitInterval :
     IsOpenEmbedding (unitIntervalCollaredGluing.collarRightOpen 0) := by
   have hs : Subsingleton ↥(unitIntervalCollaredGluing.right 0).carrier :=
-    ⟨fun a b => Subtype.ext (by rw [val_eq_top a, val_eq_top b])⟩
+    ⟨fun a b => Subtype.ext (by rw [unitIntervalCollaredGluing_right_carrier_eq_top a, unitIntervalCollaredGluing_right_carrier_eq_top b])⟩
   have hfun : (fun p : ↥(unitIntervalCollaredGluing.right 0).carrier ×
         ↥(Ico (0:ℝ) (unitIntervalCollaredGluing.ε 0)) =>
-      (⟨1 - (p.2 : ℝ), by linarith [p.2.2.2, eps_le_one], by linarith [p.2.2.1]⟩ :
+      (⟨1 - (p.2 : ℝ), by linarith [p.2.2.2, unitIntervalCollaredGluing_eps_zero_le_one], by linarith [p.2.2.1]⟩ :
         Icc (0:ℝ) 1))
       = unitIntervalCollaredGluing.collarRightOpen 0 := by
     funext p
@@ -249,32 +267,32 @@ private theorem collarRightOpen_unitInterval :
     rw [CollaredGluing.collarRightOpen]
     change 1 - (p.2 : ℝ)
       = ((unitIntervalCollaredGluing.collarRight 0 (p.1, icoToIcc p.2) : Icc (0:ℝ) 1) : ℝ)
-    have hz : ((p.1 : Icc (0:ℝ) 1) : ℝ) = 1 := by rw [val_eq_top p.1]; rfl
+    have hz : ((p.1 : Icc (0:ℝ) 1) : ℝ) = 1 := by rw [unitIntervalCollaredGluing_right_carrier_eq_top p.1]; rfl
     have hval : ((unitIntervalCollaredGluing.collarRight 0 (p.1, icoToIcc p.2) :
         Icc (0:ℝ) 1) : ℝ) = ((p.1 : Icc (0:ℝ) 1) : ℝ) - (p.2 : ℝ) := rfl
     rw [hval, hz]
   exact hfun ▸ isOpenEmbedding_snd_icoReflect (α := ↥(unitIntervalCollaredGluing.right 0).carrier)
-    hs eps_le_one
+    hs unitIntervalCollaredGluing_eps_zero_le_one
 
 private theorem carrier_left_singleton :
     BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0) = {⊥} := by
   apply Set.eq_singleton_iff_unique_mem.mpr
   refine ⟨?_, ?_⟩
   · obtain ⟨x, hx⟩ := BoundaryComponent.carrier_nonempty (unitIntervalCollaredGluing.left 0)
-    rw [← val_eq_bot ⟨x, hx⟩]
+    rw [← unitIntervalCollaredGluing_left_carrier_eq_bot ⟨x, hx⟩]
     exact hx
   · intro y hy
-    exact val_eq_bot ⟨y, hy⟩
+    exact unitIntervalCollaredGluing_left_carrier_eq_bot ⟨y, hy⟩
 
 private theorem carrier_right_singleton :
     BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) = {⊤} := by
   apply Set.eq_singleton_iff_unique_mem.mpr
   refine ⟨?_, ?_⟩
   · obtain ⟨x, hx⟩ := BoundaryComponent.carrier_nonempty (unitIntervalCollaredGluing.right 0)
-    rw [← val_eq_top ⟨x, hx⟩]
+    rw [← unitIntervalCollaredGluing_right_carrier_eq_top ⟨x, hx⟩]
     exact hx
   · intro y hy
-    exact val_eq_top ⟨y, hy⟩
+    exact unitIntervalCollaredGluing_right_carrier_eq_top ⟨y, hy⟩
 
 theorem unitIntervalCollaredGluing_collarOpenEmbedding :
     unitIntervalCollaredGluing.CollarOpenEmbedding := by

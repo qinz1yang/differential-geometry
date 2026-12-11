@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
 
 suppress_compilation
 
@@ -49,7 +51,7 @@ theorem nabla2VectorField_skew_eq_curvature_sub_torsion
         (cov Z x) (cov.torsion x (X x) (Y x)) := by
   rw [cov.torsion_apply hX hY]
   unfold nabla2VectorField connectionRiemannCurvatureField
-  simp [sub_eq_add_neg, map_add, add_assoc, add_left_comm, add_comm]
+  simp only [sub_eq_add_neg, map_add, map_neg, neg_add_rev, neg_neg]
   abel
 
 theorem connectionRiemannCurvatureField_eq_nabla2VectorField_skew_of_torsion_zero
@@ -71,19 +73,19 @@ theorem leviCivita_connectionRiemannCurvatureField_eq_nabla2VectorField_skew
     {X Y Z : RawTangentField (I := I) (M := M)} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
     connectionRiemannCurvatureField (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) X Y Z x =
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) X Y Z x =
       nabla2VectorField (I := I)
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) X Y Z x
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) X Y Z x
             -
         nabla2VectorField (I := I)
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Y X Z
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Y X Z
             x := by
   refine connectionRiemannCurvatureField_eq_nabla2VectorField_skew_of_torsion_zero
-    (I := I) (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) hX
+    (I := I) (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) hX
       hY ?_
   have htf :=
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
-  change (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g).torsion
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree (I := I) g
+  change (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g).torsion
     x
     (X x) (Y x) = 0
   rw [htf x]

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
-import Mathlib.Topology.EMetricSpace.VariationOnFromTo
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.UnitInterval
+
+public section
 
 open Set
 

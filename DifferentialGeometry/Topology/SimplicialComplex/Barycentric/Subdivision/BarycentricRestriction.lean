@@ -1,18 +1,22 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubdivision
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubdivision
+
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain
 
 open Set
 open scoped BigOperators
 
 variable {ι E : Type*} [DecidableEq ι] [AddCommGroup E] [Module ℝ E]
 
-theorem isFaceChain.convexHull_chainCentroids_inter_affineSpan {v : ι → E}
+theorem convexHull_chainCentroids_inter_affineSpan {v : ι → E}
     (hv : AffineIndependent ℝ v) {C : Finset (Finset ι)} (hC : isFaceChain C)
     (T : Finset ι) :
-    convexHull ℝ (chainCentroids v C : Set E) ∩
+    convexHull ℝ (Subdivision.chainCentroids v C : Set E) ∩
       (affineSpan ℝ (v '' (T : Set ι)) : Set E) =
-      convexHull ℝ (chainCentroids v (C.filter (fun s => s ⊆ T)) : Set E) := by
+      convexHull ℝ (Subdivision.chainCentroids v (C.filter (fun s => s ⊆ T)) : Set E) := by
   classical
   let D := C.filter (fun s => s ⊆ T)
   have hDC : D ⊆ C := Finset.filter_subset _ _
@@ -57,14 +61,14 @@ theorem isFaceChain.convexHull_chainCentroids_inter_affineSpan {v : ι → E}
             rw [hzero s hs (fun hsT => hsD (Finset.mem_filter.mpr ⟨hs, hsT⟩)), zero_smul])
         _ = x := hax
   · intro x hx
-    refine ⟨convexHull_mono (chainCentroids_mono v hDC) hx, ?_⟩
+    refine ⟨convexHull_mono (Subdivision.chainCentroids_mono v hDC) hx, ?_⟩
     apply (convexHull_min ?_ (AffineSubspace.convex _)) hx
     intro y hy
-    obtain ⟨s, hs, rfl⟩ := mem_chainCentroids.mp hy
+    obtain ⟨s, hs, rfl⟩ := Subdivision.mem_chainCentroids.mp hy
     have hsT : s ⊆ T := (Finset.mem_filter.mp hs).2
     exact affineSpan_mono ℝ (image_mono hsT)
       (affineCombination_mem_affineSpan_image
         (s.sum_centroidWeights_eq_one_of_nonempty ℝ (hD.1 s hs))
         (fun _ hi hn => (hn hi).elim) v)
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.isFaceChain

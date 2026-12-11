@@ -1,14 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
+module
 
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -21,8 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem continuousOn_tangentTwoJacobian {X : Type*} [TopologicalSpace X]
     (g : SmoothRiemannianMetric I M) {b : X → M}
     {v w : ∀ x, TangentSpace I (b x)} {s : Set X}
@@ -52,7 +48,8 @@ theorem continuousOn_chart_derivative_apply (p : N) (v : ℂ) :
       (TotalSpace.mk' E q.1 (q.2 v) : TangentBundle 𝓘(ℝ, E) E)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, E)).symm.continuous.comp
       (continuous_fst.prodMk (continuous_snd.clm_apply continuous_const))
-  have hcomp := ht.comp hv.continuousOn (fun q hq => hq)
+  have hcomp := ht.comp hv.continuousOn
+    (fun q (hq : q ∈ Prod.fst ⁻¹' (chartAt E p).target) => hq)
   apply hcomp.congr
   intro q hq
   dsimp only [Function.comp_apply, tangentMapWithin]
@@ -85,9 +82,6 @@ theorem measurable_riemannianAreaDensity_in_chart
   convert hd using 1
   funext z
   exact riemannianAreaDensity_eq_chart g p hu.continuousAt z.property
-
-
-
 
 theorem measurable_riemannianAreaDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) {u : ℂ → N} (hu : Continuous u) :

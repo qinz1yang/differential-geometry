@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -83,7 +87,7 @@ def TwoSidedSeparation.prodLevel [Nonempty A] (e : (A × ℝ) ≃ₜ N) (h : ℝ
     change frontier (e '' (univ ×ˢ Ioi h)) = e '' (univ ×ˢ {h})
     rw [← e.image_frontier, prod_level_frontier_above (A := A)]
 
-def TwoSidedSeparation.symm {S : Set N} (d : TwoSidedSeparation S) : TwoSidedSeparation S where
+protected def TwoSidedSeparation.symm {S : Set N} (d : TwoSidedSeparation S) : TwoSidedSeparation S where
   positiveSide := d.negativeSide
   negativeSide := d.positiveSide
   isOpen_positiveSide := d.isOpen_negativeSide

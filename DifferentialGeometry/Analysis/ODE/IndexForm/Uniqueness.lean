@@ -1,5 +1,53 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
-import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
+public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
+
+public section
+
+section SecondOrderUniquenessSource
+
+set_option autoImplicit false
+
+open Set
+
+namespace DifferentialGeometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem eq_zero_of_norm_secondDeriv_le
+    {Y V W : ℝ → E} {C b : ℝ}
+    (hC : 0 ≤ C)
+    (hY : ContinuousOn Y (Set.Icc 0 b))
+    (hV : ContinuousOn V (Set.Icc 0 b))
+    (hdY : ∀ t ∈ Set.Ico 0 b, HasDerivWithinAt Y (V t) (Set.Ici t) t)
+    (hdV : ∀ t ∈ Set.Ico 0 b, HasDerivWithinAt V (W t) (Set.Ici t) t)
+    (hW : ∀ t ∈ Set.Ico 0 b, ‖W t‖ ≤ C * ‖Y t‖)
+    (hY0 : Y 0 = 0) (hV0 : V 0 = 0) :
+    ∀ t ∈ Set.Icc 0 b, Y t = 0 := by
+  have hbound : ∀ t ∈ Ico 0 b, ‖W t‖ ≤ C * ‖Y t‖ + 0 := by
+    intro t ht
+    simpa using hW t ht
+  have hnormY0 : ‖Y 0‖ ≤ 0 := by simp [hY0]
+  have hnormV0 : ‖V 0‖ ≤ 0 := by simp [hV0]
+  have hgronwall := norm_le_gronwall_secondOrder
+    (Y := Y) (Y' := V) (Y'' := W) hC le_rfl hY hV
+    hdY hdV hbound hnormY0 hnormV0
+  have hzero : ∀ t : ℝ, gronwallBound 0 (max C 1) 0 t = 0 := by
+    intro t
+    have h := gronwallBound_zero_mul_eps
+      (K := max C 1) (eps := (1 : ℝ)) (a := (0 : ℝ)) (x := t)
+    simpa using h
+  intro t ht
+  have hnorm := hgronwall t ht
+  rw [hzero t] at hnorm
+  exact norm_le_zero_iff.mp hnorm
+
+end DifferentialGeometry
+
+end SecondOrderUniquenessSource
+
+section IndexFormUniquenessSource
 
 set_option autoImplicit false
 
@@ -10,34 +58,6 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.ODE
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-private theorem ode2_zero
-    {Y V W : ℝ → F} {C b : ℝ}
-    (hC : 0 ≤ C)
-    (hYcont : ContinuousOn Y (Icc 0 b))
-    (hVcont : ContinuousOn V (Icc 0 b))
-    (hYderiv : ∀ t ∈ Ico 0 b, HasDerivWithinAt Y (V t) (Ici t) t)
-    (hVderiv : ∀ t ∈ Ico 0 b, HasDerivWithinAt V (W t) (Ici t) t)
-    (hWbound : ∀ t ∈ Ico 0 b, ‖W t‖ ≤ C * ‖Y t‖)
-    (hY0 : Y 0 = 0) (hV0 : V 0 = 0) :
-    ∀ t ∈ Icc 0 b, Y t = 0 := by
-  have hbound : ∀ t ∈ Ico 0 b, ‖W t‖ ≤ C * ‖Y t‖ + 0 := by
-    intro t ht
-    simpa using hWbound t ht
-  have hnormY0 : ‖Y 0‖ ≤ 0 := by simp [hY0]
-  have hnormV0 : ‖V 0‖ ≤ 0 := by simp [hV0]
-  have hgronwall := DifferentialGeometry.norm_le_gronwall_secondOrder
-    (Y := Y) (Y' := V) (Y'' := W) hC le_rfl hYcont hVcont
-    hYderiv hVderiv hbound hnormY0 hnormV0
-  have hzero : ∀ t : ℝ, gronwallBound 0 (max C 1) 0 t = 0 := by
-    intro t
-    have h := DifferentialGeometry.gronwallBound_zero_mul_eps
-      (K := max C 1) (eps := (1 : ℝ)) (a := (0 : ℝ)) (x := t)
-    simpa using h
-  intro t ht
-  have hnorm := hgronwall t ht
-  rw [hzero t] at hnorm
-  exact norm_le_zero_iff.mp hnorm
 
 namespace IsJacobiFieldOn
 
@@ -113,7 +133,7 @@ theorem eq_zero_of_interior
   have hYpos0 : Ypos 0 = 0 := by simpa [Ypos] using hyc
   have hVpos0 : Vpos 0 = 0 := by simpa [Vpos] using hvc
   have hpos_zero : ∀ t ∈ Icc 0 Bpos, Ypos t = 0 :=
-    ode2_zero hC hYpos_cont hVpos_cont hYpos_deriv hVpos_deriv
+    DifferentialGeometry.eq_zero_of_norm_secondDeriv_le hC hYpos_cont hVpos_cont hYpos_deriv hVpos_deriv
       hWpos_bound hYpos0 hVpos0
   have hy_pos : ∀ t ∈ Icc c b, y t = 0 := by
     intro t ht
@@ -189,7 +209,7 @@ theorem eq_zero_of_interior
   have hYneg0 : Yneg 0 = 0 := by simpa [Yneg] using hyc
   have hVneg0 : Vneg 0 = 0 := by simpa [Vneg] using congrArg Neg.neg hvc
   have hneg_zero : ∀ t ∈ Icc 0 Bneg, Yneg t = 0 :=
-    ode2_zero hC hYneg_cont hVneg_cont hYneg_deriv hVneg_deriv
+    DifferentialGeometry.eq_zero_of_norm_secondDeriv_le hC hYneg_cont hVneg_cont hYneg_deriv hVneg_deriv
       hWneg_bound hYneg0 hVneg0
   have hy_neg : ∀ t ∈ Icc a c, y t = 0 := by
     intro t ht
@@ -219,3 +239,7 @@ theorem eq_zero_of_interior
 end IsJacobiFieldOn
 
 end DifferentialGeometry.Analysis.ODE
+
+end
+
+end IndexFormUniquenessSource

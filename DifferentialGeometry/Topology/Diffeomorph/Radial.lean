@@ -1,17 +1,22 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Diffeomorph.Extension
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Diffeomorph.Extension
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

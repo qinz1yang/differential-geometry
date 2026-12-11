@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
-import DifferentialGeometry.Topology.GraphBandChart
+module
+
+public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
+public import DifferentialGeometry.Topology.GraphBand.GraphBandChart
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
 
 private abbrev S := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private instance : PathConnectedSpace S :=
   isPathConnected_iff_pathConnectedSpace.mp
     (isPathConnected_sphere (by simp [← Module.finrank_eq_rank] :
@@ -146,7 +150,7 @@ theorem cylindricalChart.exists_strip_of_full_cross_sections_and_gradient_close
     · rintro ⟨p, rfl⟩
       exact ⟨η.symm p, (heq (η.symm p)).trans (by rw [η.apply_symm_apply])⟩
   refine ⟨η, h, hh, hmem, heq, herr, hAO, D, hDregion, hDcompact, hDreg, hDconn, ?_, ?_⟩
-  · exact hfront.trans (hfaces.trans (congrArg (· ∪ _) hgraph_range))
+  · exact hfront.trans (hfaces.trans (by rw [hgraph_range]))
   · rw [hDregion]
     unfold cylindricalChart.region
     exact image_mono (image_mono (preimage_mono hAstrip))

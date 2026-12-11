@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwo
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwo
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
+
+public section
 
 open Set Topology
 
@@ -12,8 +17,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem normalSystemLoopConjugacyClass_eq_conjugacyClass {X : Type*} [TopologicalSpace X]
     [PathConnectedSpace X] {x : X} (γ : freeLoop X) (q : Path x (γ 0)) :
-    normalSystemLoopConjugacyClass x γ q = FreeLoop.conjugacyClass γ x :=
-  (FreeLoop.conjugacyClass_eq_mk_loopRepresentativeAlong q ⟨γ, rfl⟩).symm
+    normalSystemLoopConjugacyClass x γ q = DifferentialGeometry.Topology.LoopSpace.conjugacyClass γ x :=
+  (DifferentialGeometry.Topology.LoopSpace.conjugacyClass_eq_mk_loopRepresentativeAlong q ⟨γ, rfl⟩).symm
 
 section General
 

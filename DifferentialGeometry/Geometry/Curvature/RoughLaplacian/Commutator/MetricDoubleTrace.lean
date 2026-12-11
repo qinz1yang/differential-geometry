@@ -1,27 +1,47 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.TensorSlotSwap
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
+public import DifferentialGeometry.Geometry.Operator.TensorHom.SectionCalculus
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection.Realization
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.Laplacian
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.TensorMultilinear
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+
+private lemma exists_bilinear_scalarization
+    {U W : Type*} [AddCommGroup U] [Module ℝ U] [TopologicalSpace U]
+    [IsTopologicalAddGroup U] [ContinuousSMul ℝ U] [T2Space U] [FiniteDimensional ℝ U]
+    [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
+    [IsTopologicalAddGroup W] [ContinuousSMul ℝ W]
+    (P : U →L[ℝ] U →L[ℝ] W) (q : W →ₗ[ℝ] ℝ) :
+    ∃ Hb : U →L[ℝ] U →L[ℝ] ℝ, ∀ u w, Hb u w = q (P u w) := by
+  let Hb : U →L[ℝ] U →L[ℝ] ℝ :=
+    LinearMap.toContinuousLinearMap
+      { toFun := fun u => LinearMap.toContinuousLinearMap (q.comp (P u).toLinearMap)
+        map_add' := fun u u' => by
+          refine ContinuousLinearMap.ext (fun w => ?_)
+          change q (P (u + u') w) = q (P u w) + q (P u' w)
+          rw [map_add P, add_apply, map_add q]
+        map_smul' := fun c u => by
+          refine ContinuousLinearMap.ext (fun w => ?_)
+          change q (P (c • u) w) = c • q (P u w)
+          rw [map_smul P, smul_apply, map_smul q] }
+  exact ⟨Hb, fun _ _ => rfl⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -30,14 +50,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 noncomputable def metricDoubleTraceFib (g : SmoothRiemannianMetric I M) (r t : ℕ) (x : M) :
     TensorRSSpace r (t + 2) I x →L[ℝ] TensorRSSpace r t I x :=
   haveI : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun V =>
         ∑ i : Fin (Module.finrank ℝ E),
@@ -62,8 +80,6 @@ lemma metricDoubleTraceFib_apply (g : SmoothRiemannianMetric I M) (r t : ℕ) (x
           (smoothOrthoFrame (I := I) g x i x) (smoothOrthoFrame (I := I) g x i x) := by
   have : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  have : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
-  have : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   rw [metricDoubleTraceFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
 
 private noncomputable def metricDoubleTraceFibFixedFrame (r t : ℕ)
@@ -71,8 +87,6 @@ private noncomputable def metricDoubleTraceFibFixedFrame (r t : ℕ)
     TensorRSSpace r (t + 2) I x →L[ℝ] TensorRSSpace r t I x :=
   haveI : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun V =>
         ∑ i : Fin (Module.finrank ℝ E),
@@ -96,8 +110,6 @@ private lemma metricDoubleTraceFibFixedFrame_apply (r t : ℕ)
         curryLastTwoTensorSlots (I := I) (M := M) r t x V (B i x) (B i x) := by
   have : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  have : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
-  have : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   rw [metricDoubleTraceFibFixedFrame, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk]
 
@@ -130,11 +142,11 @@ private theorem metricDoubleTraceFibFixedFrame_contMDiff (r t : ℕ)
           curryLastTwoTensorSlots (I := I) (M := M) r t x (Z x) (B i x) (B i x))) := by
     refine ContMDiff.sum_section (s := Finset.univ) (fun i _ => ?_)
     have hA :=
-      (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r (t + 1)).comp Z.contMDiff
+      (Reindexing.covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r (t + 1)).comp Z.contMDiff
     have h1 :=
       ContMDiff.clm_bundle_apply (b := id) hA (hB i)
     have h2 :=
-      (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r t).comp h1
+      (Reindexing.covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r t).comp h1
     have h3 :=
       ContMDiff.clm_bundle_apply (b := id) h2 (hB i)
     refine h3.congr ?_
@@ -161,79 +173,30 @@ private theorem metricDoubleTraceFibFixedFrame_frame_independent (g : SmoothRiem
   refine ContinuousLinearMap.ext (fun V => ?_)
   apply tensorRS_eq_of_eval_eq (I := I) (M := M)
   intro D m
-  have hexpand : ∀ F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b,
-      Tensor0SSpace.eval
-          ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-            metricDoubleTraceFibFixedFrame (I := I) (M := M) r t F y V) D) m =
-        ∑ i : Fin (Module.finrank ℝ E),
-          Tensor0SSpace.eval
-            ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-              curryLastTwoTensorSlots (I := I) (M := M) r t y V (F i y) (F i y)) D) m := by
-    intro F
-    rw [show (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-          metricDoubleTraceFibFixedFrame (I := I) (M := M) r t F y V) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-            curryLastTwoTensorSlots (I := I) (M := M) r t y V (F i y) (F i y)) from
-      metricDoubleTraceFibFixedFrame_apply (I := I) (M := M) r t F y V]
-    rw [sum_apply, Tensor0SSpace.eval_sum]
-  rw [hexpand B, hexpand C]
-  have : T2Space (TangentSpace I y) := tangentSpaceT2 (I := I) (M := M)
   have : FiniteDimensional ℝ (TangentSpace I y) :=
     tangentSpaceFiniteDimensional (I := I) (M := M)
-  set Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun u =>
-          LinearMap.toContinuousLinearMap
-            { toFun := fun w => Tensor0SSpace.eval
-                ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-                  curryLastTwoTensorSlots (I := I) (M := M) r t y V u w) D) m
-              map_add' := fun w w' => by
-                rw [map_add (curryLastTwoTensorSlots (I := I) (M := M) r t y V u),
-                  add_apply,
-                  Tensor0SSpace.eval_add]
-              map_smul' := fun c w => by
-                rw [map_smul (curryLastTwoTensorSlots (I := I) (M := M) r t y V u),
-                  smul_apply, Tensor0SSpace.eval_smul]; rfl }
-        map_add' := fun u u' => by
-          refine ContinuousLinearMap.ext (fun w => ?_)
-          change Tensor0SSpace.eval
-              ((curryLastTwoTensorSlots (I := I) (M := M) r t y V (u + u') w) D) m =
-            Tensor0SSpace.eval ((curryLastTwoTensorSlots (I := I) (M := M) r t y V u w) D) m +
-              Tensor0SSpace.eval ((curryLastTwoTensorSlots (I := I) (M := M) r t y V u' w) D) m
-          rw [map_add (curryLastTwoTensorSlots (I := I) (M := M) r t y V),
-            add_apply,
-            add_apply, Tensor0SSpace.eval_add]
-        map_smul' := fun c u => by
-          refine ContinuousLinearMap.ext (fun w => ?_)
-          change Tensor0SSpace.eval
-              ((curryLastTwoTensorSlots (I := I) (M := M) r t y V (c • u) w) D) m =
-            c • Tensor0SSpace.eval ((curryLastTwoTensorSlots (I := I) (M := M) r t y V u w) D) m
-          rw [map_smul (curryLastTwoTensorSlots (I := I) (M := M) r t y V),
-            smul_apply,
-            smul_apply, Tensor0SSpace.eval_smul] }
-    with hHb_def
-  have hHb_apply : ∀ u w : TangentSpace I y,
-      Hb u w = Tensor0SSpace.eval
-        ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-          curryLastTwoTensorSlots (I := I) (M := M) r t y V u w) D) m := by
-    intro u w
-    rw [hHb_def, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-      LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.eval
-          ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-            curryLastTwoTensorSlots (I := I) (M := M) r t y V (B i y) (B i y)) D) m) =
-      ∑ i : Fin (Module.finrank ℝ E), Hb (B i y) (B i y) from
-    Finset.sum_congr rfl (fun i _ => (hHb_apply (B i y) (B i y)).symm)]
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.eval
-          ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-            curryLastTwoTensorSlots (I := I) (M := M) r t y V (C i y) (C i y)) D) m) =
-      ∑ i : Fin (Module.finrank ℝ E), Hb (C i y) (C i y) from
-    Finset.sum_congr rfl (fun i _ => (hHb_apply (C i y) (C i y)).symm)]
-  rw [orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => B i y) hB_orth,
-    orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => C i y) hC_orth]
+  let P : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TensorRSSpace r t I y :=
+    curryLastTwoTensorSlots (I := I) (M := M) r t y V
+  let evalAt : TensorRSSpace r t I y →ₗ[ℝ] ℝ :=
+    { toFun := fun T => Tensor0SSpace.eval
+        ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from T) D) m
+      map_add' := fun T T' => by
+        rw [add_apply, Tensor0SSpace.eval_add]
+      map_smul' := fun c T => by
+        rw [smul_apply, Tensor0SSpace.eval_smul]
+        rfl }
+  obtain ⟨Hb, hHb⟩ := exists_bilinear_scalarization P evalAt
+  change evalAt (metricDoubleTraceFibFixedFrame (I := I) (M := M) r t B y V) =
+    evalAt (metricDoubleTraceFibFixedFrame (I := I) (M := M) r t C y V)
+  rw [metricDoubleTraceFibFixedFrame_apply, metricDoubleTraceFibFixedFrame_apply]
+  simp only [map_sum]
+  change (∑ i : Fin (Module.finrank ℝ E), evalAt (P (B i y) (B i y))) =
+    ∑ i : Fin (Module.finrank ℝ E), evalAt (P (C i y) (C i y))
+  simp only [← hHb]
+  exact (orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb
+    (fun i => B i y) hB_orth).trans
+    (orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb
+      (fun i => C i y) hC_orth).symm
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     in
@@ -281,7 +244,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
     (metricDoubleTraceFib_eventuallyEq_fixedFrame (I := I) (M := M) g r t x₀)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem metricDoubleTraceFib_contMDiff (g : SmoothRiemannianMetric I M) (r t : ℕ) :
+theorem metricDoubleTraceFib_contMDiff (g : SmoothRiemannianMetric I M) (r t : ℕ) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r (t + 2) ℝ E →L[ℝ] TensorRSModel r t ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel r (t + 2) ℝ E →L[ℝ] TensorRSModel r t ℝ E)
         (E := fun z : M => TensorRSSpace r (t + 2) I z →L[ℝ] TensorRSSpace r t I z) x
@@ -289,7 +252,7 @@ private theorem metricDoubleTraceFib_contMDiff (g : SmoothRiemannianMetric I M) 
   fun x₀ => metricDoubleTraceFib_contMDiffAt (I := I) (M := M) g r t x₀
 
 noncomputable def metricDoubleTraceField (g : SmoothRiemannianMetric I M) (r : ℕ) :
-    (t : ℕ) → HomTensorRSField (E := E) (M := M) r (t + 2) t I :=
+    (t : ℕ) → Operator.TensorHom.HomTensorRSField (E := E) (M := M) r (t + 2) t I :=
   fun t =>
     { toFun := fun x : M => metricDoubleTraceFib (I := I) (M := M) g r t x
       contMDiff_toFun := metricDoubleTraceFib_contMDiff (I := I) (M := M) g r t }
@@ -300,16 +263,17 @@ lemma metricDoubleTraceField_apply (g : SmoothRiemannianMetric I M) (r t : ℕ) 
         metricDoubleTraceField (I := I) (M := M) (E := E) g r t x) =
       metricDoubleTraceFib (I := I) (M := M) g r t x := rfl
 
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem roughLap_eq_metricDoubleTrace (g : SmoothRiemannianMetric I M) (r t : ℕ)
     (W : SmoothCcTensor g r t) :
     rawTensorConnLapSmooth (I := I) g r t W =
-      homTensorRSFieldApply (I := I) (M := M) g r (t + 2) t
+      Operator.TensorHom.homTensorRSFieldApply (I := I) (M := M) g r (t + 2) t
         (metricDoubleTraceField (I := I) (M := M) (E := E) g r t)
         (iteratedCovGrad g r t 2 W) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [rawTensorConnLapSmooth_toSection_apply, homTensorRSFieldApply_toSection, metricDoubleTraceField_apply,
+  rw [rawTensorConnLapSmooth_toSection_apply, Operator.TensorHom.homTensorRSFieldApply_toSection, metricDoubleTraceField_apply,
     metricDoubleTraceFib_apply]
   rw [rawTensorConnLap_eq_frame_trace_secondCovDeriv (I := I) g r t (fun z : M => W.toSection z) x]
   refine Finset.sum_congr rfl (fun i _ => ?_)

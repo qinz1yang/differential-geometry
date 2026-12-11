@@ -1,20 +1,19 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
-import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Chart
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,64 +27,47 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private def chartLifted (α : M) (v : M → ℝ) : EuclN → ℝ :=
+def chartLifted (α : M) (v : M → ℝ) : EuclN → ℝ :=
   fun y => v ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
 
 omit [IsManifold I ∞ M] in
 private lemma chartPushed_mul_eq_chartPushed_mul_chartLifted
     (ρ : SmoothPartitionOfUnity M I M Set.univ)
     (α : M) (u v : M → ℝ) (y : EuclN) :
-    chartPushed (I := I) (M := M) ρ α (fun x => u x * v x) y =
-      chartPushed (I := I) (M := M) ρ α u y *
+    Chart.chartPushed (I := I) (M := M) ρ α (fun x => u x * v x) y =
+      Chart.chartPushed (I := I) (M := M) ρ α u y *
         chartLifted (I := I) (M := M) α v y := by
-  unfold chartPushed chartLifted
-  ring
-
-omit [IsManifold I ∞ M] in
-private lemma chartLifted_apply_norm_le
-    (α : M) (v : M → ℝ) {Cv : ℝ} (hCv : ∀ x : M, ‖v x‖ ≤ Cv) (y : EuclN) :
-    ‖chartLifted (I := I) (M := M) α v y‖ ≤ Cv := by
-  unfold chartLifted
-  exact hCv _
+  unfold Chart.chartPushed chartLifted
+  simp only [mul_assoc]
 
 private lemma chartPushed_norm_le_sup
     [T2Space M] [SigmaCompactSpace M]
     (α : M) (u : M → ℝ) {Cu : ℝ} (hCu : ∀ x : M, ‖u x‖ ≤ Cu) (y : EuclN) :
-    ‖chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y‖ ≤ Cu := by
-  unfold chartPushed
+    ‖Chart.chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u y‖ ≤ Cu := by
+  unfold Chart.chartPushed
   set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
-  have hρ_range :
-      Set.range ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆ Set.Icc (0 : ℝ) 1 := by
-    intro r ⟨z, hz⟩
-    refine ⟨?_, ?_⟩
-    · have := (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α z
-      rw [← hz]; exact this
-    · have := (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α z
-      rw [← hz]; exact this
-  have hρ_x_nonneg : 0 ≤ (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  have hρ_x_nonneg : 0 ≤ (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x :=
-    (hρ_range ⟨x, rfl⟩).1
-  have hρ_x_le_one : (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).nonneg α x
+  have hρ_x_le_one : (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x ≤ 1 :=
-    (hρ_range ⟨x, rfl⟩).2
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).le_one α x
   calc
-    ‖((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    ‖((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * u x‖
-        = |((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+        = |((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x| * ‖u x‖ := by
           rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs]
-    _ = ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    _ = ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * ‖u x‖ := by
           rw [abs_of_nonneg hρ_x_nonneg]
-    _ ≤ 1 * ‖u x‖ := by
-          gcongr
+    _ ≤ 1 * ‖u x‖ := mul_le_mul_of_nonneg_right hρ_x_le_one (norm_nonneg _)
     _ = ‖u x‖ := one_mul _
     _ ≤ Cu := hCu x
 
 noncomputable def leftSmoothFactor (α : M) (b u : M → ℝ) : EuclN → ℝ :=
-  smoothExtension (I := I) (M := M) α (fun x => b x * u x)
+  SmoothExtension.smoothExtension (I := I) (M := M) α (fun x => b x * u x)
 
 omit [IsManifold I ∞ M] in
 private lemma leftSmoothFactor_norm_le
@@ -94,7 +76,7 @@ private lemma leftSmoothFactor_norm_le
     (hCb_nn : 0 ≤ Cb) (y : EuclN) :
     ‖leftSmoothFactor (I := I) (M := M) α b u y‖ ≤ Cb * Cu := by
   classical
-  unfold leftSmoothFactor smoothExtension
+  unfold leftSmoothFactor SmoothExtension.smoothExtension
   by_cases hy : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target
   · change ‖(if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
               (fun x : M => b x * u x)
@@ -117,7 +99,7 @@ lemma exists_chart_cutoff_with_range_and_support
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] (α : M) :
     ∃ b : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ b ∧
       (∀ x : M, 0 ≤ b x ∧ b x ≤ 1) ∧
-      (∀ x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
+      (∀ x ∈ tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
         I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ), b x = 1) ∧
       tsupport b ⊆ (chartAt H α).source := by
   obtain ⟨b, hb_smooth, hb_range, hb_one_on_tsupp, hb_support⟩ :=
@@ -129,32 +111,32 @@ lemma exists_chart_cutoff_with_range_and_support
 private lemma smoothExtension_eq_chartPushed_uv
     [T2Space M] [SigmaCompactSpace M]
     (α : M) (u v : M → ℝ) {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    smoothExtension (I := I) (M := M) α
-        (fun x => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (hy : y ∈ Chart.chartTargetEuclid (I := I) (M := M) α) :
+    SmoothExtension.smoothExtension (I := I) (M := M) α
+        (fun x => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x * v x) y =
-      chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
+      Chart.chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α
         (fun x => u x * v x) y := by
   classical
   rw [smoothExtension_apply_of_mem_chartTargetEuclid (I := I) (M := M) α
-    (fun x => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (fun x => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x * v x) hy]
-  unfold chartPushed
-  ring
+  unfold Chart.chartPushed
+  simp only [mul_assoc]
 
 private lemma chartSmoothExt_pou_mul_eq_chartPushed
     [T2Space M] [SigmaCompactSpace M]
     (α : M) (u : M → ℝ) (y : EuclN)
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    smoothExtension (I := I) (M := M) α
-        (fun x => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (hy : y ∈ Chart.chartTargetEuclid (I := I) (M := M) α) :
+    SmoothExtension.smoothExtension (I := I) (M := M) α
+        (fun x => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x) y =
-      chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y := by
+      Chart.chartPushed (I := I) (M := M)
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u y := by
   classical
   rw [smoothExtension_apply_of_mem_chartTargetEuclid (I := I) (M := M) α
-    (fun x => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (fun x => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x) hy]
   rfl
 
@@ -179,7 +161,7 @@ lemma chosenWeakPartial_eq_classical_ae
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
         (fun z : EuclN => (fderiv ℝ f z) (EuclideanSpace.single i (1 : ℝ))) f Ω :=
     DeGiorgi.HasWeakPartialDeriv.of_contDiff (Ω := Ω) (i := i) (f := f)
-      hΩ_open (hf_smooth.of_le (by norm_cast))
+      hΩ_open (hf_smooth.of_le (by simp))
   have h_chosen_isWeak :
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
@@ -203,21 +185,21 @@ lemma chosenWeakPartial_eq_classical_ae
 
 noncomputable def liftedPou
     [T2Space M] [SigmaCompactSpace M] (α : M) : EuclN → ℝ :=
-  smoothExtension (I := I) (M := M) α
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  SmoothExtension.smoothExtension (I := I) (M := M) α
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ)
 
 noncomputable def smoothPushed
     [T2Space M] [SigmaCompactSpace M] (α : M) (u : M → ℝ) : EuclN → ℝ :=
-  smoothExtension (I := I) (M := M) α
-    (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  SmoothExtension.smoothExtension (I := I) (M := M) α
+    (fun x : M => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u x)
 
 noncomputable def chartCarrierLocal
     [T2Space M] [SigmaCompactSpace M] (α : M) : Set EuclN :=
   (toEuclidean (E := E)) ''
     ((extChartAt I α) ''
-      (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
 
 lemma chartCarrierLocal_isCompact
@@ -225,20 +207,20 @@ lemma chartCarrierLocal_isCompact
     IsCompact (chartCarrierLocal (I := I) (M := M) α) := by
   classical
   unfold chartCarrierLocal
-  exact image_extChartAt_tsupport_isCompact (I := I) (M := M)
-    (f := ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  exact Integration.Measure.Chart.image_toEuclidean_extChartAt_tsupport_compact (I := I) (M := M)
+    (u := ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ)) (α := α)
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α)
 
 private lemma chartCarrierLocal_subset_chartTarget
     [T2Space M] [SigmaCompactSpace M] (α : M) :
-    chartCarrierLocal (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α := by
+    chartCarrierLocal (I := I) (M := M) α ⊆ Chart.chartTargetEuclid (I := I) (M := M) α := by
   classical
   unfold chartCarrierLocal
-  exact image_tsupport_subset_chartTarget (I := I) (M := M)
-    (f := ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  exact Integration.Measure.Chart.image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid (I := I) (M := M)
+    (u := ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ)) (α := α)
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α)
 
 lemma tsupport_liftedPou_subset_chartCarrierLocal
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] (α : M) :
@@ -247,7 +229,7 @@ lemma tsupport_liftedPou_subset_chartCarrierLocal
   classical
   unfold liftedPou chartCarrierLocal
   exact tsupport_smoothExtension_subset_image (I := I) (M := M) α
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α)
 
 lemma liftedPou_smooth
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
@@ -255,9 +237,9 @@ lemma liftedPou_smooth
   classical
   unfold liftedPou
   refine contDiff_smoothExtension (I := I) (M := M) α
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯).contMDiff ?_
-  exact DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+  exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
 
 private lemma liftedPou_hasCompactSupport
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
@@ -265,7 +247,7 @@ private lemma liftedPou_hasCompactSupport
   classical
   unfold liftedPou
   refine hasCompactSupport_smoothExtension (I := I) (M := M) α ?_
-  exact DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+  exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
 
 lemma smoothPushed_smooth
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
@@ -274,12 +256,12 @@ lemma smoothPushed_smooth
   classical
   unfold smoothPushed
   have hpou_u_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x) :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯).contMDiff.mul hu
   have hpou_u_support : tsupport (fun x : M =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x) ⊆ (chartAt H α).source :=
     DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_chartAtlasPOU_mul_subset_chartAt_source
       (I := I) (M := M) α u
@@ -292,7 +274,7 @@ lemma smoothPushed_hasCompactSupport
   classical
   unfold smoothPushed
   have hpou_u_support : tsupport (fun x : M =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x) ⊆ (chartAt H α).source :=
     DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_chartAtlasPOU_mul_subset_chartAt_source
       (I := I) (M := M) α u
@@ -332,7 +314,7 @@ private lemma tsupport_leftSmoothFactor_subset_chartTarget
     [CompactSpace M] (α : M) {b u : M → ℝ}
     (hb_support : tsupport b ⊆ (chartAt H α).source) :
     tsupport (leftSmoothFactor (I := I) (M := M) α b u) ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
+      Chart.chartTargetEuclid (I := I) (M := M) α := by
   classical
   unfold leftSmoothFactor
   have hbu_support : tsupport (fun x : M => b x * u x) ⊆ (chartAt H α).source := by
@@ -345,11 +327,11 @@ lemma tsupport_smoothPushed_subset_chartTarget
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (α : M) (u : M → ℝ) :
     tsupport (smoothPushed (I := I) (M := M) α u) ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
+      Chart.chartTargetEuclid (I := I) (M := M) α := by
   classical
   unfold smoothPushed
   have hpou_u_support : tsupport (fun x : M =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x) ⊆ (chartAt H α).source :=
     DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_chartAtlasPOU_mul_subset_chartAt_source
       (I := I) (M := M) α u
@@ -363,16 +345,16 @@ lemma leftSmoothFactor_memW1p
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) :
     DeGiorgi.MemW1p (d := Module.finrank ℝ E) p
       (leftSmoothFactor (I := I) (M := M) α b u)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΩ_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hSmooth : ContDiff ℝ ∞ (leftSmoothFactor (I := I) (M := M) α b u) :=
     leftSmoothFactor_smooth (I := I) (M := M) α hb hu hb_support
   have hCompact : HasCompactSupport (leftSmoothFactor (I := I) (M := M) α b u) :=
     leftSmoothFactor_hasCompactSupport (I := I) (M := M) α hb_support
   have h_tsupp : tsupport (leftSmoothFactor (I := I) (M := M) α b u) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
+      Chart.chartTargetEuclid (I := I) (M := M) α :=
     tsupport_leftSmoothFactor_subset_chartTarget (I := I) (M := M) α hb_support
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
     (d := Module.finrank ℝ E) hΩ_open hSmooth hCompact h_tsupp hp_one 1).memW1p
@@ -383,16 +365,16 @@ lemma smoothPushed_memW1p
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) :
     DeGiorgi.MemW1p (d := Module.finrank ℝ E) p
       (smoothPushed (I := I) (M := M) α u)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΩ_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hSmooth : ContDiff ℝ ∞ (smoothPushed (I := I) (M := M) α u) :=
     smoothPushed_smooth (I := I) (M := M) α hu
   have hCompact : HasCompactSupport (smoothPushed (I := I) (M := M) α u) :=
     smoothPushed_hasCompactSupport (I := I) (M := M) α u
   have h_tsupp : tsupport (smoothPushed (I := I) (M := M) α u) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
+      Chart.chartTargetEuclid (I := I) (M := M) α :=
     tsupport_smoothPushed_subset_chartTarget (I := I) (M := M) α u
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
     (d := Module.finrank ℝ E) hΩ_open hSmooth hCompact h_tsupp hp_one 1).memW1p
@@ -401,18 +383,18 @@ private lemma liftedPou_apply_in_unit_interval
     [T2Space M] [SigmaCompactSpace M] (α : M) (y : EuclN) :
     0 ≤ liftedPou (I := I) (M := M) α y ∧ liftedPou (I := I) (M := M) α y ≤ 1 := by
   classical
-  unfold liftedPou smoothExtension
+  unfold liftedPou SmoothExtension.smoothExtension
   by_cases hy : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target
   · change 0 ≤ (if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
-              ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+              ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
                 : C^∞⟮I, M; ℝ⟯) : M → ℝ)
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
             else 0) ∧ _ ≤ 1
     rw [ite_eq_left hy]
-    exact ⟨(DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α _,
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α _⟩
+    exact ⟨(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).nonneg α _,
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).le_one α _⟩
   · change 0 ≤ (if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
-              ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+              ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
                 : C^∞⟮I, M; ℝ⟯) : M → ℝ)
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
             else 0) ∧ _ ≤ 1
@@ -433,13 +415,13 @@ lemma exists_liftedPou_grad_bound
   classical
   unfold liftedPou
   have hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯).contMDiff
-  have hf_support : tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  have hf_support : tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆ (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M α
   obtain ⟨C, hC_nn, hC⟩ :=
     smoothExtension_first_order_bound (I := I) (M := M) α hf_smooth hf_support
   refine ⟨C, hC_nn, fun y => ?_⟩
@@ -451,35 +433,35 @@ lemma smoothPushed_norm_le_of_bound
     (hu_bound : ∀ x : M, ‖u x‖ ≤ uMax) (huMax_nn : 0 ≤ uMax) (y : EuclN) :
     ‖smoothPushed (I := I) (M := M) α u y‖ ≤ uMax := by
   classical
-  unfold smoothPushed smoothExtension
+  unfold smoothPushed SmoothExtension.smoothExtension
   by_cases hy : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target
   · change ‖(if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
               (fun x : M =>
-                ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+                ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
                   : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * u x)
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
             else 0)‖ ≤ uMax
     rw [ite_eq_left hy]
     set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
-    have hρ_x_nonneg : 0 ≤ ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    have hρ_x_nonneg : 0 ≤ ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) x :=
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α x
-    have hρ_x_le_one : ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).nonneg α x
+    have hρ_x_le_one : ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≤ 1 :=
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).le_one α x
     calc
-      ‖((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      ‖((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * u x‖
-          = ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          = ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * ‖u x‖ := by
             rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs,
               abs_of_nonneg hρ_x_nonneg]
-      _ ≤ 1 * ‖u x‖ := by gcongr
+      _ ≤ 1 * ‖u x‖ := mul_le_mul_of_nonneg_right hρ_x_le_one (norm_nonneg _)
       _ = ‖u x‖ := one_mul _
       _ ≤ uMax := hu_bound x
   · change ‖(if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
               (fun x : M =>
-                ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+                ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
                   : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * u x)
                 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
             else 0)‖ ≤ uMax
@@ -493,7 +475,7 @@ lemma leftSmoothFactor_norm_le_of_bound
     (hu_bound : ∀ x : M, ‖u x‖ ≤ uMax) (huMax_nn : 0 ≤ uMax) (y : EuclN) :
     ‖leftSmoothFactor (I := I) (M := M) α b u y‖ ≤ uMax := by
   classical
-  unfold leftSmoothFactor smoothExtension
+  unfold leftSmoothFactor SmoothExtension.smoothExtension
   by_cases hy : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target
   · change ‖(if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
               (fun x : M => b x * u x)
@@ -506,7 +488,7 @@ lemma leftSmoothFactor_norm_le_of_bound
     calc
       ‖b x * u x‖ = b x * ‖u x‖ := by
         rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hb_x_nn]
-      _ ≤ 1 * ‖u x‖ := by gcongr
+      _ ≤ 1 * ‖u x‖ := mul_le_mul_of_nonneg_right hb_x_le_one (norm_nonneg _)
       _ = ‖u x‖ := one_mul _
       _ ≤ uMax := hu_bound x
   · change ‖(if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
@@ -519,7 +501,7 @@ lemma leftSmoothFactor_norm_le_of_bound
 lemma liftedPou_mul_leftSmoothFactor_eq_smoothPushed
     [T2Space M] [SigmaCompactSpace M]
     (α : M) {b v : M → ℝ}
-    (hb_one : ∀ x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
+    (hb_one : ∀ x ∈ tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
       I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ), b x = 1) :
     (fun y : EuclN => liftedPou (I := I) (M := M) α y *
       leftSmoothFactor (I := I) (M := M) α b v y) =
@@ -527,34 +509,34 @@ lemma liftedPou_mul_leftSmoothFactor_eq_smoothPushed
   classical
   unfold liftedPou leftSmoothFactor smoothPushed
   rw [smoothExtension_mul_eq (I := I) (M := M) α
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ)
     (fun x : M => b x * v x)]
   congr 1
   funext x
-  by_cases hρ : (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+  by_cases hρ : (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
     : C^∞⟮I, M; ℝ⟯) x = 0
-  · rw [hρ]; ring
-  · have hx_support : x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
+  · rw [hρ, zero_mul, zero_mul]
+  · have hx_support : x ∈ tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
         I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
       subset_tsupport _ (Function.mem_support.mpr hρ)
     have hb_x : b x = 1 := hb_one x hx_support
-    rw [hb_x]; ring
+    rw [hb_x, one_mul]
 
 lemma smoothPushed_mul_leftSmoothFactor_eq_smoothExtension_uv
     [T2Space M] [SigmaCompactSpace M] (α : M) {b u v : M → ℝ}
-    (hb_one : ∀ x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
+    (hb_one : ∀ x ∈ tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
       I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ), b x = 1) :
     (fun y : EuclN => smoothPushed (I := I) (M := M) α u y *
       leftSmoothFactor (I := I) (M := M) α b v y) =
-    smoothExtension (I := I) (M := M) α
-      (fun x => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+    SmoothExtension.smoothExtension (I := I) (M := M) α
+      (fun x => (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x * v x) := by
   classical
   unfold smoothPushed leftSmoothFactor
   exact (smoothExtension_three_factor (I := I) (M := M) α hb_one).symm
 
-end Chart
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra

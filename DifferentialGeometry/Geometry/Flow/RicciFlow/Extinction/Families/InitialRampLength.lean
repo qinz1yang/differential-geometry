@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -18,7 +22,7 @@ theorem initialRamp_speed_eq (g : SmoothRiemannianMetric I Q)
     (initialRamp γ).speed (fun _ => g) lambda x t =
       Real.sqrt (g.inner (loopLift γ x) (loopVelocity (I := I) γ x)
         (loopVelocity (I := I) γ x) + lambda ^ 2) := by
-  rw [ProductCurve.speed, ProductCurve.inner, initialRamp_X_snd, mul_one, mul_one]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.inner, initialRamp_X_snd, mul_one, mul_one]
   rfl
 
 theorem initialRamp_speed_le (g : SmoothRiemannianMetric I Q)
@@ -42,7 +46,7 @@ theorem initialRamp_length_le (g : SmoothRiemannianMetric I Q)
     (loopVelocity (I := I) γ.toContinuousLoop x) (loopVelocity (I := I) γ.toContinuousLoop x)
   have hq : ContinuousOn q (Icc (0 : ℝ) 1) :=
     continuousOn_iff_continuous_domRestrict.mpr
-      ((DifferentialGeometry.metricQuad_cont g).comp γ.continuous_firstJet)
+      ((DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).comp γ.continuous_firstJet)
   have hr : ContinuousOn (fun x => (initialRamp γ).speed (fun _ => g) lambda x t)
       (Icc (0 : ℝ) 1) := by
     simp_rw [initialRamp_speed_eq]
@@ -57,7 +61,7 @@ theorem initialRamp_length_le (g : SmoothRiemannianMetric I Q)
     (hq.sqrt.intervalIntegrable_of_Icc zero_le_one) intervalIntegrable_const,
     intervalIntegral.integral_const] at hle
   simp only [sub_zero, one_smul] at hle
-  rw [ProductCurve.length, ProductCurve.integral]
+  rw [DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length, DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.integral]
   simp only [one_mul]
   change (∫ x in (0 : ℝ)..1, (initialRamp γ).speed (fun _ => g) lambda x t) ≤ _
   convert hle using 1
@@ -71,4 +75,4 @@ theorem initialRamp_length_le_add_one (g : SmoothRiemannianMetric I Q)
   rw [abs_of_nonneg hlambda] at h
   exact h.trans (add_le_add_right hlambda_one _)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

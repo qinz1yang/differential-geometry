@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedField
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedField
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Set
-open scoped Manifold ContDiff Topology
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open MeasureTheory
 
 universe u uE uH
@@ -24,13 +28,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_trace_linear_cutoff
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ s, TangentSpace I (alpha s))
     (a b : Real) (hab : a < b)
@@ -41,7 +45,7 @@ theorem lRegularizedIndex_trace_linear_cutoff
       DifferentiableAt Real (chartRepAt (I := I) alpha (P i) s) s)
     (hDP : ∀ i, IsLAdapted S T alpha (P i) (Set.Icc a b))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (alpha b) (P i b) (P j b) =
+      (S.metric (T - b ^ 2)).inner (alpha b) (P i b) (P j b) =
         if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ ((s - a) / (b - a)) ^ 2 *
@@ -65,7 +69,7 @@ theorem lRegularizedIndex_trace_linear_cutoff
   have hba : b - a ≠ 0 := sub_ne_zero.mpr (ne_of_gt hab)
   have hONs (s : Real) (hs : s ∈ Set.Icc a b)
       (i j : Fin (Module.finrank Real E)) :
-      (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
+      (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P j s) =
         if i = j then 1 else 0 := by
     rw [metric_inner_eq_of_isLAdapted (I := I) S hS T alpha (P i) (P j) hs.2
       (fun r hr ↦ ht r ⟨le_trans hs.1 hr.1, hr.2⟩)
@@ -79,7 +83,7 @@ theorem lRegularizedIndex_trace_linear_cutoff
       ∑ i : Fin (Module.finrank Real E),
           S.ricciAt (T - s ^ 2) (alpha s) (vec2 (P i s) (P i s)) =
         S.scalar (T - s ^ 2) (alpha s) := by
-    let g := S.base.metric (T - s ^ 2)
+    let g := S.metric (T - s ^ 2)
     let x := alpha s
     calc
       ∑ i : Fin (Module.finrank Real E),
@@ -98,7 +102,7 @@ theorem lRegularizedIndex_trace_linear_cutoff
       lRegularizedIndex S T alpha (fun s ↦ ((s - a) / (b - a)) • P i s)
           (fun s ↦ ((s - a) / (b - a)) • P i s) a b =
         (1 / (2 * (b - a))) *
-            (S.base.metric (T - b ^ 2)).inner (alpha b) (P i b) (P i b) +
+            (S.metric (T - b ^ 2)).inner (alpha b) (P i b) (P i b) +
           ∫ s in a..b,
             (((s - a) / (b - a)) ^ 2 *
                 lRegularizedIndexIntegrand S T alpha (P i) (P i) s -
@@ -109,7 +113,7 @@ theorem lRegularizedIndex_trace_linear_cutoff
       ((s - a) / (b - a)) ^ 2 * lRegularizedIndexIntegrand S T alpha (P i) (P i) s
     let N : Real → Real := fun s ↦
       (1 / (2 * (b - a) ^ 2)) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s) (P i s) (P i s)
+        (S.metric (T - s ^ 2)).inner (alpha s) (P i s) (P i s)
     let R : Real → Real := fun s ↦
       (2 * s * (s - a) / (b - a) ^ 2) *
         S.ricciAt (T - s ^ 2) (alpha s) (vec2 (P i s) (P i s))
@@ -149,12 +153,12 @@ theorem lRegularizedIndex_trace_linear_cutoff
     have hNintegral :
         (∫ s in a..b, N s) =
           (1 / (2 * (b - a))) *
-            (S.base.metric (T - b ^ 2)).inner (alpha b) (P i b) (P i b) := by
+            (S.metric (T - b ^ 2)).inner (alpha b) (P i b) (P i b) := by
       calc
         (∫ s in a..b, N s) = ∫ _s in a..b, N b :=
           intervalIntegral.integral_congr hNconst
         _ = (1 / (2 * (b - a))) *
-            (S.base.metric (T - b ^ 2)).inner (alpha b) (P i b) (P i b) := by
+            (S.metric (T - b ^ 2)).inner (alpha b) (P i b) (P i b) := by
           simp only [intervalIntegral.integral_const, smul_eq_mul, N]
           field_simp [hba]
     unfold lRegularizedIndex
@@ -214,8 +218,8 @@ theorem lRegularizedIndex_trace_linear_cutoff
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_trace_linear_cutoff_zero
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (alpha : Real → M)
     (P : Fin (Module.finrank Real E) → ∀ s, TangentSpace I (alpha s))
     (b : Real) (hb : 0 < b)
@@ -226,7 +230,7 @@ theorem lRegularizedIndex_trace_linear_cutoff_zero
       DifferentiableAt Real (chartRepAt (I := I) alpha (P i) s) s)
     (hDP : ∀ i, IsLAdapted S T alpha (P i) (Set.Icc (0 : Real) b))
     (hON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (alpha b) (P i b) (P j b) =
+      (S.metric (T - b ^ 2)).inner (alpha b) (P i b) (P j b) =
         if i = j then 1 else 0)
     (hIint : ∀ i, IntervalIntegrable
       (fun s : Real ↦ (s / b) ^ 2 * lRegularizedIndexIntegrand S T alpha (P i) (P i) s)
@@ -282,4 +286,4 @@ theorem lRegularizedIndex_trace_linear_cutoff_zero
         intro s _
         ring
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

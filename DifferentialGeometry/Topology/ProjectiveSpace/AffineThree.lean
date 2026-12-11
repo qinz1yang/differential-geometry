@@ -1,23 +1,55 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+public import DifferentialGeometry.Topology.ProjectiveSpace.Affine
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThreeManifold
+import all DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff EuclideanSpace
 open TopologicalSpace
 
 namespace DifferentialGeometry
 
-open private realProjectiveThreeSplit realProjectiveThreeScalarLine
-  realProjectiveThreeScalarLine_apply realProjectiveThreeScalarLine_ext
-  realProjectiveThreeScalarLine_smul
-  from DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+open DifferentialGeometry (realProjectiveThreeSplit realProjectiveThreeScalarLine realProjectiveThreeScalarLine_apply realProjectiveThreeScalarLine_ext realProjectiveThreeScalarLine_smul)
 
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
-
-private def realProjectiveThreeAffineVector (v : EuclideanSpace Real (Fin 3)) :
+def realProjectiveThreeAffineVector (v : EuclideanSpace Real (Fin 3)) :
     EuclideanSpace Real (Fin 4) :=
   realProjectiveThreeSplit.symm (v, realProjectiveThreeScalarLine 1)
 
@@ -34,7 +66,7 @@ private theorem realProjectiveThreeHeight_affineVector (v : EuclideanSpace Real 
   rw [realProjectiveThreeSplit.apply_symm_apply]
   rfl
 
-private theorem realProjectiveThreeAffineVector_ne_zero (v : EuclideanSpace Real (Fin 3)) :
+theorem realProjectiveThreeAffineVector_ne_zero (v : EuclideanSpace Real (Fin 3)) :
     realProjectiveThreeAffineVector v ≠ 0 := by
   intro h
   have hh := realProjectiveThreeHeight_affineVector v
@@ -43,13 +75,30 @@ private theorem realProjectiveThreeAffineVector_ne_zero (v : EuclideanSpace Real
 
 def realProjectiveThreeAffineLift (v : EuclideanSpace Real (Fin 3)) :
     Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1 :=
-  ⟨NormedSpace.normalize (realProjectiveThreeAffineVector v),
-    mem_sphere_zero_iff_norm.mpr
-      (NormedSpace.norm_normalize (realProjectiveThreeAffineVector_ne_zero v))⟩
+  DifferentialGeometry.ProjectiveSpace.affineLift 3 v
+
+theorem realProjectiveThreeAffineLift_eq_affineLift
+    (v : EuclideanSpace Real (Fin 3)) :
+    (⟨NormedSpace.normalize (realProjectiveThreeAffineVector v),
+        mem_sphere_zero_iff_norm.mpr
+          (NormedSpace.norm_normalize (realProjectiveThreeAffineVector_ne_zero v))⟩ :
+      Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1) =
+      DifferentialGeometry.ProjectiveSpace.affineLift 3 v :=
+  rfl
 
 def realProjectiveThreeAffineChart (v : EuclideanSpace Real (Fin 3)) :
     RealProjectiveThreeSpace :=
-  realProjectiveSpaceQuotientMap (realProjectiveThreeAffineLift v)
+  DifferentialGeometry.ProjectiveSpace.affineChart 3 v
+
+theorem realProjectiveThreeAffineChart_eq_affineChart
+    (v : EuclideanSpace Real (Fin 3)) :
+    realProjectiveSpaceQuotientMap
+      (⟨NormedSpace.normalize (realProjectiveThreeAffineVector v),
+        mem_sphere_zero_iff_norm.mpr
+          (NormedSpace.norm_normalize (realProjectiveThreeAffineVector_ne_zero v))⟩ :
+        Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1) =
+      DifferentialGeometry.ProjectiveSpace.affineChart 3 v :=
+  rfl
 
 private theorem realProjectiveThreeAffineLift_coe (v : EuclideanSpace Real (Fin 3)) :
     (realProjectiveThreeAffineLift v : EuclideanSpace Real (Fin 4)) =
@@ -164,51 +213,38 @@ private def realProjectiveThreeAffineDiffeomorph :
   contMDiff_invFun := realProjectiveThreeAffineInverse_contMDiff
 
 theorem realProjectiveThreeAffineChart_isLocalDiffeomorph :
-    IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ realProjectiveThreeAffineChart := by
-  have hlift : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ realProjectiveThreeAffineLift :=
-    isLocalDiffeomorph_comp
-      (isLocalDiffeomorph_subtype_val realProjectiveThreePositiveHemisphere)
-      realProjectiveThreeAffineDiffeomorph.isLocalDiffeomorph
-  exact isLocalDiffeomorph_comp realProjectiveSpaceQuotientMap_isLocalDiffeomorph hlift
+    IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ realProjectiveThreeAffineChart :=
+  DifferentialGeometry.ProjectiveSpace.affineChart_isLocalDiffeomorph 3
 
 theorem realProjectiveThreeAffineChart_injective :
-    Function.Injective realProjectiveThreeAffineChart := by
-  intro v w h
-  rcases realProjectiveSpaceQuotientMap_eq_iff.mp h with hsame | hneg
-  · apply realProjectiveThreeAffineDiffeomorph.injective
-    exact Subtype.ext hsame
-  · have he := congrArg realProjectiveThreeHeight hneg
-    rw [map_neg] at he
-    have hv := realProjectiveThreeHeight_affineLift_pos v
-    have hw := realProjectiveThreeHeight_affineLift_pos w
-    linarith
+    Function.Injective realProjectiveThreeAffineChart :=
+  DifferentialGeometry.ProjectiveSpace.affineChart_injective 3
 
 theorem realProjectiveThreeAffineChart_isSmoothEmbedding :
     Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ realProjectiveThreeAffineChart :=
-  Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
-    realProjectiveThreeAffineChart_isLocalDiffeomorph realProjectiveThreeAffineChart_injective
+  DifferentialGeometry.ProjectiveSpace.affineChart_isSmoothEmbedding 3
 
 def realProjectiveThreeAffinePartialDiffeomorph :
     PartialDiffeomorph (𝓡 3) (𝓡 3)
       (EuclideanSpace Real (Fin 3)) RealProjectiveThreeSpace ∞ := by
   let U := realProjectiveThreeAffineChart_isLocalDiffeomorph.image
   let _ : Nonempty U := ⟨⟨realProjectiveThreeAffineChart 0, ⟨0, rfl⟩⟩⟩
-  exact PartialDiffeomorph.liftTargetOpen
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen
     (Topology.Manifold.diffeomorphOntoImage realProjectiveThreeAffineChart
       realProjectiveThreeAffineChart_isLocalDiffeomorph
-      realProjectiveThreeAffineChart_injective).toPartialDiffeomorph rfl
+      realProjectiveThreeAffineChart_injective).toPartialDiffeomorph (by rfl)
 
 @[simp] theorem realProjectiveThreeAffinePartialDiffeomorph_apply
     (v : EuclideanSpace Real (Fin 3)) :
     realProjectiveThreeAffinePartialDiffeomorph v = realProjectiveThreeAffineChart v :=
-  rfl
+  by rfl
 
 @[simp] theorem realProjectiveThreeAffinePartialDiffeomorph_source :
     realProjectiveThreeAffinePartialDiffeomorph.source = Set.univ :=
-  rfl
+  by rfl
 
 @[simp] theorem realProjectiveThreeAffinePartialDiffeomorph_target :
     realProjectiveThreeAffinePartialDiffeomorph.target = Set.range realProjectiveThreeAffineChart :=
-  rfl
+  by rfl
 
 end DifferentialGeometry

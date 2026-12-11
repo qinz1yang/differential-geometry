@@ -1,0 +1,205 @@
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.InverseSmooth
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Filter Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open scoped Manifold ContDiff Topology
+
+universe u
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+section HalfCollar
+
+theorem exists_halfCollar_of_torusSeam_of_range {W : CompactCarrier.{u}} (S : TorusSeam W)
+    (P : PieceEmbedding W) (b : Bool)
+    (hrange : range P.map ∩ S.collar.target =
+      S.collar '' {p | p ∈ signedCollarSource ∧ if b then p.2 ≤ 0 else 0 ≤ p.2}) :
+    ∃ L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) P.Piece ∞,
+      L.source = halfCollarSource ∧ L.target = P.map ⁻¹' S.collar.target ∧
+      (∀ t, (𝓡∂ 3).IsBoundaryPoint (L (t, halfZero))) ∧
+      ∀ t s (hs : 0 ≤ s), s < 1 →
+        P.map (L (t, halfSpacePoint s hs)) = S.collar (t, if b then -s else s) := by
+  classical
+  let C := S.collar
+  have hCs : C.source = signedCollarSource := S.source_eq
+  let σ : ℝ → ℝ := fun s => if b then -s else s
+  have hσσ : ∀ s, σ (σ s) = s := fun s => by cases b <;> simp [σ]
+  have hside : ∀ s : ℝ, (if b then s ≤ 0 else 0 ≤ s) ↔ 0 ≤ σ s := fun s => by
+    cases b <;> simp [σ]
+  have hσlt : ∀ s : ℝ, -1 < s → s < 1 → σ s < 1 := fun s h1 h2 => by
+    cases b <;> simp [σ] <;> linarith
+  have hσsrc : ∀ s : ℝ, 0 ≤ s → s < 1 → -1 < σ s ∧ σ s < 1 := fun s h0 h1 => by
+    cases b <;> simp [σ] <;> constructor <;> linarith
+  have hσsm : ContDiff ℝ ∞ σ := by
+    cases b
+    · exact contDiff_id
+    · exact contDiff_neg
+  let κ : Torus × EuclideanHalfSpace 1 → W.Carrier := fun p => C (p.1, σ (p.2.val 0))
+  have hκsrc : ∀ p ∈ halfCollarSource, (p.1, σ (p.2.val 0)) ∈ C.source := fun p hp => by
+    rw [hCs]
+    exact hσsrc _ p.2.2 hp
+  have hκrange : ∀ p ∈ halfCollarSource, κ p ∈ range P.map := by
+    intro p hp
+    have hmem : κ p ∈ C '' {q | q ∈ signedCollarSource ∧ if b then q.2 ≤ 0 else 0 ≤ q.2} :=
+      ⟨(p.1, σ (p.2.val 0)), ⟨hCs ▸ hκsrc p hp, (hside _).mpr (by rw [hσσ]; exact p.2.2)⟩, rfl⟩
+    rw [← hrange] at hmem
+    exact hmem.1
+  let L0 : Torus × EuclideanHalfSpace 1 → P.Piece := fun p => Function.invFun P.map (κ p)
+  have hL0 : ∀ p ∈ halfCollarSource, P.map (L0 p) = κ p :=
+    fun p hp => Function.invFun_eq (hκrange p hp)
+  let A : Set P.Piece := P.map ⁻¹' C.target
+  have hAopen : IsOpen A := C.open_target.preimage P.continuous_map
+  let Ψ : P.Piece → Torus × ℝ := fun q => C.invFun (P.map q)
+  have hΨA : ∀ q ∈ A, Ψ q ∈ signedCollarSource ∧ 0 ≤ σ (Ψ q).2 ∧ C (Ψ q) = P.map q := by
+    intro q hq
+    have hmem : P.map q ∈ range P.map ∩ C.target := ⟨mem_range_self q, hq⟩
+    rw [hrange] at hmem
+    obtain ⟨p, ⟨hp, hps⟩, hpq⟩ := hmem
+    have hΨp : Ψ q = p := by
+      change C.invFun (P.map q) = p
+      rw [← hpq]
+      exact C.left_inv' (hCs ▸ hp)
+    rw [hΨp]
+    exact ⟨hp, (hside _).mp hps, hpq⟩
+  let Ψ' : P.Piece → Torus × EuclideanHalfSpace 1 :=
+    fun q => ((Ψ q).1, halfSpacePoint (max (σ (Ψ q).2) 0) (le_max_right _ _))
+  have hΨsm : ContMDiffOn (𝓡∂ 3) signedCollarModel ∞ Ψ A :=
+    C.contMDiffOn_invFun.comp P.smooth.contMDiffOn (fun q hq => hq)
+  have hΨ'sm : ContMDiffOn (𝓡∂ 3) halfCollarModel ∞ Ψ' A :=
+    (contMDiff_fst.comp_contMDiffOn hΨsm).prodMk
+      (DifferentialGeometry.Topology.contMDiffOn_halfPoint_max (hσsm.contMDiff.comp_contMDiffOn
+        (contMDiff_snd.comp_contMDiffOn hΨsm)) (fun q hq => (hΨA q hq).2.1))
+  let τ : Torus × EuclideanHalfSpace 1 → Torus × ℝ := fun p => (p.1, σ (p.2.val 0))
+  have hτsm : ContMDiff halfCollarModel signedCollarModel ∞ τ := by
+    refine contMDiff_fst.prodMk ?_
+    have h1 : ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ (fun h : EuclideanHalfSpace 1 => h.val 0) :=
+      (EuclideanSpace.proj (0 : Fin 1)).contDiff.contMDiff.comp
+        (modelWithCornersEuclideanHalfSpace 1).contMDiff
+    exact (hσsm.contMDiff.comp h1).comp contMDiff_snd
+  have hτΨ' : ∀ q ∈ A, τ (Ψ' q) = Ψ q := by
+    intro q hq
+    change ((Ψ q).1, σ (max (σ (Ψ q).2) 0)) = Ψ q
+    rw [max_eq_left (hΨA q hq).2.1, hσσ]
+  have hbijΨ' : ∀ q ∈ A, Bijective (mfderiv (𝓡∂ 3) halfCollarModel Ψ' q) := by
+    intro q hq
+    have hev : (τ ∘ Ψ') =ᶠ[𝓝 q] Ψ := Filter.eventually_of_mem (hAopen.mem_nhds hq) hτΨ'
+    have hΨ'd : MDifferentiableAt (𝓡∂ 3) halfCollarModel Ψ' q :=
+      (hΨ'sm.contMDiffAt (hAopen.mem_nhds hq)).mdifferentiableAt (by simp)
+    have hτd : MDifferentiableAt halfCollarModel signedCollarModel τ (Ψ' q) :=
+      (hτsm _).mdifferentiableAt (by simp)
+    have hH : HasMFDerivAt (𝓡∂ 3) signedCollarModel Ψ q
+        ((mfderiv halfCollarModel signedCollarModel τ (Ψ' q)).comp
+          (mfderiv (𝓡∂ 3) halfCollarModel Ψ' q)) :=
+      (hτd.hasMFDerivAt.comp q hΨ'd.hasMFDerivAt).congr_of_eventuallyEq hev.symm
+    have hcomp := hH.mfderiv
+    have hCd : IsLocalDiffeomorphAt W.model signedCollarModel ∞ C.invFun (P.map q) :=
+      C.symm.isLocalDiffeomorphAt W.model signedCollarModel ∞ hq
+    have hmΨ : mfderiv (𝓡∂ 3) signedCollarModel Ψ q =
+        (mfderiv W.model signedCollarModel C.invFun (P.map q)).comp
+          (mfderiv (𝓡∂ 3) W.model P.map q) :=
+      mfderiv_comp q (hCd.mdifferentiableAt (by simp)) (P.mdifferentiable_map q)
+    have hb1 : Bijective (mfderiv W.model signedCollarModel C.invFun (P.map q)) :=
+      (hCd.mfderivToContinuousLinearEquiv (by simp)).bijective
+    have hbijΨ : Bijective (mfderiv (𝓡∂ 3) signedCollarModel Ψ q) := by
+      rw [hmΨ, ContinuousLinearMap.coe_comp]
+      exact hb1.comp (P.mfderiv_bijective q)
+    rw [hcomp] at hbijΨ
+    have hinj : Injective (mfderiv (𝓡∂ 3) halfCollarModel Ψ' q) := by
+      intro v w hvw
+      apply hbijΨ.1
+      exact congrArg (mfderiv halfCollarModel signedCollarModel τ (Ψ' q)) hvw
+    have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = Module.finrank ℝ
+        ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) := by
+      simp [Module.finrank_prod]
+    exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (K := ℝ)
+      (f := (mfderiv (𝓡∂ 3) halfCollarModel Ψ' q).toLinearMap) hdim).mp hinj⟩
+  have hLA : ∀ p ∈ halfCollarSource, L0 p ∈ A := fun p hp => by
+    change P.map (L0 p) ∈ C.target
+    rw [hL0 p hp]
+    exact C.map_source' (hκsrc p hp)
+  have hΨ'src : ∀ q ∈ A, Ψ' q ∈ halfCollarSource := fun q hq => by
+    change max (σ (Ψ q).2) 0 < 1
+    rw [max_eq_left (hΨA q hq).2.1]
+    exact hσlt _ (hΨA q hq).1.1 (hΨA q hq).1.2
+  have hLΨ : ∀ q ∈ A, L0 (Ψ' q) = q := fun q hq => by
+    apply P.injective
+    rw [hL0 _ (hΨ'src q hq)]
+    change C ((Ψ q).1, σ (max (σ (Ψ q).2) 0)) = P.map q
+    rw [max_eq_left (hΨA q hq).2.1, hσσ]
+    exact (hΨA q hq).2.2
+  have hΨL : ∀ p ∈ halfCollarSource, Ψ' (L0 p) = p := fun p hp => by
+    have h1 : Ψ (L0 p) = (p.1, σ (p.2.val 0)) := by
+      change C.invFun (P.map (L0 p)) = _
+      rw [hL0 p hp]
+      exact C.left_inv' (hκsrc p hp)
+    apply Prod.ext
+    · change (Ψ (L0 p)).1 = p.1
+      rw [h1]
+    · apply Subtype.ext
+      ext i
+      fin_cases i
+      change max (σ (Ψ (L0 p)).2) 0 = p.2.val 0
+      rw [h1]
+      change max (σ (σ (p.2.val 0))) 0 = p.2.val 0
+      rw [hσσ]
+      exact max_eq_left p.2.2
+  have hL0c : ContinuousOn L0 halfCollarSource := by
+    rw [P.isClosedEmbedding_map.isEmbedding.continuousOn_iff]
+    have hκc : ContinuousOn κ halfCollarSource :=
+      C.contMDiffOn_toFun.continuousOn.comp (continuous_fst.prodMk
+        ((hσsm.continuous.comp ((EuclideanSpace.proj (0 : Fin 1)).continuous.comp
+          continuous_subtype_val)).comp continuous_snd)).continuousOn hκsrc
+    exact hκc.congr fun p hp => hL0 p hp
+  have hL0sm : ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ L0 halfCollarSource :=
+    DifferentialGeometry.Topology.Manifold.SmoothApproximation.contMDiffOn_of_leftInverse_of_bijective_mfderiv hAopen DifferentialGeometry.Topology.ThreeManifold.isOpen_halfCollarSource hΨ'sm hΨ'src
+      hLA hΨL hLΨ hL0c hbijΨ'
+  let L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) P.Piece ∞ :=
+    { toFun := L0
+      invFun := Ψ'
+      source := halfCollarSource
+      target := A
+      map_source' := hLA
+      map_target' := hΨ'src
+      left_inv' := hΨL
+      right_inv' := hLΨ
+      open_source := DifferentialGeometry.Topology.ThreeManifold.isOpen_halfCollarSource
+      open_target := hAopen
+      contMDiffOn_toFun := hL0sm
+      contMDiffOn_invFun := hΨ'sm }
+  refine ⟨L, rfl, rfl, fun t => ?_, fun t s hs hs1 => ?_⟩
+  · have hmem : (t, halfZero) ∈ L.source := by
+      change (0 : ℝ) < 1
+      norm_num
+    exact ((L.isLocalDiffeomorphAt halfCollarModel (𝓡∂ 3) ∞ hmem).isBoundaryPoint_iff (by simp)).mp
+      (DifferentialGeometry.Topology.Manifold.halfCollar_isBoundaryPoint_halfZero t)
+  · change P.map (L0 (t, halfSpacePoint s hs)) = _
+    rw [hL0 _ hs1]
+    rfl
+
+theorem exists_halfCollar_of_torusSeam {W : CompactCarrier.{u}} (S : TorusSeam W)
+    (P : PieceEmbedding W) (b : Bool)
+    (hrange : range P.map ∩ S.collar.target =
+      S.collar '' {p | p ∈ signedCollarSource ∧ (if b then p.2 ≤ 0 else 0 ≤ p.2)}) :
+    ∃ L : PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1) P.Piece ∞,
+      L.source = halfCollarSource ∧
+      ∀ t s (hs : 0 ≤ s), s < 1 →
+        P.map (L (t, halfSpacePoint s hs)) = S.collar (t, if b then -s else s) := by
+  obtain ⟨L, hsrc, -, -, heq⟩ := exists_halfCollar_of_torusSeam_of_range S P b hrange
+  exact ⟨L, hsrc, heq⟩
+
+end HalfCollar
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+module
+
+public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+
+public section
 
 open Set
 open scoped ContDiff Topology

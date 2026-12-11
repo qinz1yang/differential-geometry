@@ -1,22 +1,26 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.JointParameters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.Topology.Semicontinuity.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.JointParameters
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
+public import DifferentialGeometry.Analysis.Integration.Measure.Fatou
+public import DifferentialGeometry.Topology.Semicontinuity.Sequential
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function Manifold Matrix MeasureTheory Set
-open scoped ContDiff ENNReal Manifold Matrix _root_.Topology
+open _root_.Bundle Filter Function _root_.Manifold _root_.Matrix MeasureTheory Set
+open scoped ContDiff ENNReal _root_.Manifold _root_.Matrix _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -26,7 +30,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -60,59 +64,18 @@ private theorem back_slab {R tau : Real} {U : Set Real}
   have hsSq : s ^ 2 = R - t := Real.sq_sqrt hsub
   simpa only [s, hsSq, sub_sub_cancel] using hback s hs
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-  [CompactSpace M] in
-private theorem uscAt_of_seq
-    {X : Type*} [TopologicalSpace X] [FrechetUrysohnSpace X]
-    {f : X → Real} {x : X}
-    (hseq : ∀ q : Nat → X, Tendsto q atTop (nhds x) →
-      ∀ A, f x < A → ∀ᶠ n in atTop, f (q n) < A) :
-    UpperSemicontinuousAt f x := by
-  rw [upperSemicontinuousAt_iff]
-  intro A hA
-  by_contra hev
-  have hfreq : ∃ᶠ z in nhds x, A ≤ f z := by
-    simpa only [not_lt] using (not_eventually.mp hev)
-  have hxcl : x ∈ closure {z | A ≤ f z} :=
-    mem_closure_iff_frequently.mpr hfreq
-  obtain ⟨q, hqmem, hq⟩ := mem_closure_iff_seq_limit.mp hxcl
-  obtain ⟨n, hnmem, hnlt⟩ :=
-    ((Frequently.of_forall hqmem).and_eventually (hseq q hq A hA)).exists
-  exact (not_lt_of_ge hnmem) hnlt
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-  [CompactSpace M] in
-private theorem lscAt_of_seq
-    {X : Type*} [TopologicalSpace X] [FrechetUrysohnSpace X]
-    {f : X → ENNReal} {x : X}
-    (hseq : ∀ q : Nat → X, Tendsto q atTop (nhds x) →
-      f x ≤ liminf (fun n ↦ f (q n)) atTop) :
-    LowerSemicontinuousAt f x := by
-  rw [lowerSemicontinuousAt_iff]
-  intro a ha
-  by_contra hev
-  have hfreq : ∃ᶠ z in nhds x, f z ≤ a := by
-    simpa only [not_lt] using not_eventually.mp hev
-  have hxcl : x ∈ closure {z | f z ≤ a} :=
-    mem_closure_iff_frequently.mpr hfreq
-  obtain ⟨q, hqmem, hq⟩ := mem_closure_iff_seq_limit.mp hxcl
-  have hlim : f x ≤ liminf (fun n ↦ f (q n)) atTop := hseq q hq
-  have hlimle : liminf (fun n ↦ f (q n)) atTop ≤ a :=
-    liminf_le_of_frequently_le' (Frequently.of_forall hqmem)
-  exact (not_lt_of_ge (hlim.trans hlimle)) ha
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 private theorem lCost_param_usc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x y : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     UpperSemicontinuousAt
       (fun p : Real × M ↦ lCost S p.1 p.2 y tau) (T, x) := by
-  apply uscAt_of_seq
+  apply DifferentialGeometry.Topology.upperSemicontinuousAt_iff_forall_seq_lt.2
   intro q hq A hA
   obtain ⟨alpha, halpha, hstart, hend, halphaA⟩ :=
     exists_lRegularizedAction_lt_of_lCost_lt_of_preconnected S T x y tau htau A hA
@@ -124,18 +87,18 @@ private theorem lCost_param_usc
     (fun s hs ↦ hslab (sqrt_back_mem (T := T) htau.le s hs))
     A halphaA (fun n ↦ (q n).2) hx
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 private theorem lCost_y_usc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     UpperSemicontinuous (fun y : M ↦ lCost S T x y tau) := by
   intro y
-  apply uscAt_of_seq
+  apply DifferentialGeometry.Topology.upperSemicontinuousAt_iff_forall_seq_lt.2
   intro q hq A hA
   obtain ⟨alpha, halpha, hstart, hend, halphaA⟩ :=
     exists_lRegularizedAction_lt_of_lCost_lt_of_preconnected S T x y tau htau A hA
@@ -148,8 +111,8 @@ private theorem lCost_y_usc
 omit [NeZero (Module.finrank Real E)] in
 private theorem redDensity_param_lsc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x y : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x y : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     LowerSemicontinuousAt
@@ -180,8 +143,8 @@ private theorem redDensity_param_lsc
 omit [NeZero (Module.finrank Real E)] in
 private theorem redDensity_y_lsc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     LowerSemicontinuous (fun y : M ↦ redDensity S T x y tau) := by
@@ -210,73 +173,73 @@ private theorem redDensity_y_lsc
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] in
 private theorem chartDensity_time_cont
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {t : Real} (ht : t ∈ D.regular)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {t : Real} (ht : t ∈ D.regular)
     (alpha : M) {z : E} (hz : z ∈ (extChartAt I alpha).target) :
     ContinuousAt
-      (fun r ↦ chartDensity (I := I) (S.base.metric r) alpha
+      (fun r ↦ Analysis.Integration.Measure.Chart.chartDensity (I := I) (S.metric r) alpha
         ((extChartAt I alpha).symm z)) t := by
   classical
   have hzInt : z ∈ interior (extChartAt I alpha).target := by
     simpa only [(isOpen_extChartAt_target (I := I) alpha).interior_eq] using hz
   have hentry (i j : Fin (Module.finrank Real E)) : ContinuousAt
-      (fun r ↦ chartGramOnE (I := I) (S.base.metric r) alpha i j z) t := by
+      (fun r ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric r) alpha i j z) t := by
     have hjoint :=
-      (MetricFamilySmoothOn.chartGramOnE_contDiffOn
-        (I := I) (g_fam := S.family.metric) hS.smoothMetric
+      (DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartGramOnE_contDiffOn
+        (I := I) (g_fam := S.metric) hS.smoothMetric
         (J := D.regular) (fun _ hr ↦ hr) alpha i j).continuousOn
     have hat : ContinuousAt
         (fun q : Real × E ↦
-          chartGramOnE (I := I) (S.base.metric q.1) alpha i j q.2) (t, z) :=
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric q.1) alpha i j q.2) (t, z) :=
       hjoint.continuousAt
         ((D.regular_isOpen.prod isOpen_interior).mem_nhds ⟨ht, hzInt⟩)
     have hpair : ContinuousAt (fun r : Real ↦ (r, z)) t := by fun_prop
     change Tendsto (fun r ↦
-      chartGramOnE (I := I) (S.base.metric r) alpha i j z)
-      (nhds t) (nhds (chartGramOnE (I := I) (S.base.metric t) alpha i j z))
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric r) alpha i j z)
+      (nhds t) (nhds (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) alpha i j z))
     simpa only [Function.comp_def] using
       (@Filter.Tendsto.comp Real (Real × E) Real
         (fun r : Real ↦ (r, z))
         (fun q : Real × E ↦
-          chartGramOnE (I := I) (S.base.metric q.1) alpha i j q.2)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric q.1) alpha i j q.2)
         (nhds t) (nhds (t, z))
-        (nhds (chartGramOnE (I := I) (S.base.metric t) alpha i j z))
+        (nhds (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) alpha i j z))
         hat hpair)
   have hdet : ContinuousAt
       (fun r ↦
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric r) alpha
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric r) alpha
           ((extChartAt I alpha).symm z)).det) t := by
     have hmat : ContinuousAt
-        (fun r ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric r) alpha
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric r) alpha
           ((extChartAt I alpha).symm z)) t :=
       continuousAt_pi.2 fun i ↦ continuousAt_pi.2 fun j ↦ by
-        simpa only [chartGramOnE_def] using hentry i j
+        simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def] using hentry i j
     exact (continuous_id.matrix_det).continuousAt.comp hmat
-  simpa only [Function.comp_def, chartDensity] using
+  simpa only [Function.comp_def, Analysis.Integration.Measure.Chart.chartDensity] using
     Real.continuous_sqrt.continuousAt.comp hdet
 
 private def chartRedTerm
-    (S : SolutionOn (I := I) (M := M) D) (tau : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (tau : Real)
     (p : Real × M) (alpha : M) : ENNReal :=
   ∫⁻ z in (extChartAt I alpha).target,
-    ENNReal.ofReal (chartDensity (I := I) (S.base.metric (p.1 - tau))
+    ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity (I := I) (S.metric (p.1 - tau))
         alpha ((extChartAt I alpha).symm z)) *
       (ENNReal.ofReal
           ((chartAtlasPOU I M alpha : M → Real)
             ((extChartAt I alpha).symm z)) *
         ENNReal.ofReal
           (redDensity S p.1 p.2 ((extChartAt I alpha).symm z) tau))
-    ∂modelHaar (E := E)
+    ∂Analysis.Integration.Measure.Chart.modelHaar (E := E)
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem redVolume_chart_sum
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     redVolume S T x tau =
-      ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∑ alpha ∈ Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
         chartRedTerm (I := I) S tau (T, x) alpha := by
   classical
   let F : M → ENNReal := fun y ↦ ENNReal.ofReal (redDensity S T x y tau)
@@ -284,7 +247,7 @@ private theorem redVolume_chart_sum
     exact ENNReal.measurable_ofReal.comp
       (redDensity_y_lsc (I := I) S hS T x tau htau hslab).measurable
   unfold redVolume
-  rw [riemannianVolumeMeasure_eq_finset_sum (I := I) (M := M),
+  rw [Analysis.Integration.Measure.Family.riemannianVolumeMeasure_eq_finset_sum (I := I) (M := M),
     lintegral_finsetSum_measure]
   apply Finset.sum_congr rfl
   intro alpha _halpha
@@ -294,16 +257,16 @@ private theorem redVolume_chart_sum
     measurable_ofReal_pou_weight (chartAtlasPOU I M) alpha
   have hprod : Measurable (rho * F) := hrho.mul hF
   rw [lintegral_withDensity_eq_lintegral_mul
-      (μ := chartLocalMeasure (I := I) (S.base.metric (T - tau)) alpha)
+      (μ := Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) (S.metric (T - tau)) alpha)
       (f := rho) hrho (g := F) hF,
-    chartLocalMeasure_lintegral (I := I) (S.base.metric (T - tau)) alpha hprod]
+    chartLocalMeasure_lintegral (I := I) (S.metric (T - tau)) alpha hprod]
   rfl
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem chartRedTerm_liminf
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (q : Nat → Real × M) (hq : Tendsto q atTop (nhds (T, x)))
@@ -312,12 +275,12 @@ private theorem chartRedTerm_liminf
     chartRedTerm (I := I) S tau (T, x) alpha ≤
       liminf (fun n ↦ chartRedTerm (I := I) S tau (q n) alpha) atTop := by
   let mu : Measure E :=
-    (modelHaar (E := E)).restrict (extChartAt I alpha).target
+    (Analysis.Integration.Measure.Chart.modelHaar (E := E)).restrict (extChartAt I alpha).target
   let A : Nat → E → ENNReal := fun n z ↦
-    ENNReal.ofReal (chartDensity (I := I) (S.base.metric ((q n).1 - tau))
+    ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity (I := I) (S.metric ((q n).1 - tau))
       alpha ((extChartAt I alpha).symm z))
   let A₀ : E → ENNReal := fun z ↦
-    ENNReal.ofReal (chartDensity (I := I) (S.base.metric (T - tau))
+    ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity (I := I) (S.metric (T - tau))
       alpha ((extChartAt I alpha).symm z))
   let B : E → ENNReal := fun z ↦
     ENNReal.ofReal ((chartAtlasPOU I M alpha : M → Real)
@@ -333,11 +296,7 @@ private theorem chartRedTerm_liminf
   have hA (n : Nat) : AEMeasurable (A n) mu := by
     simpa only [A, mu] using
       aemeasurable_chartDensity_symm_pullback
-        (I := I) (S.base.metric ((q n).1 - tau)) alpha
-  have hA₀ : AEMeasurable A₀ mu := by
-    simpa only [A₀, mu] using
-      aemeasurable_chartDensity_symm_pullback
-        (I := I) (S.base.metric (T - tau)) alpha
+        (I := I) (S.metric ((q n).1 - tau)) alpha
   have hB : AEMeasurable B mu := by
     have hpou : Measurable (fun y : M ↦
         (chartAtlasPOU I M alpha : M → Real) y) :=
@@ -351,71 +310,43 @@ private theorem chartRedTerm_liminf
         (hslabq n)).measurable
     exact ENNReal.continuous_ofReal.measurable.comp_aemeasurable
       (hred.comp_aemeasurable hsymm)
-  have hC₀ : AEMeasurable C₀ mu := by
-    have hred : Measurable (fun y : M ↦ redDensity S T x y tau) :=
-      (redDensity_y_lsc (I := I) S hS T x tau htau hslab).measurable
-    exact ENNReal.continuous_ofReal.measurable.comp_aemeasurable
-      (hred.comp_aemeasurable hsymm)
   have htime : Tendsto (fun n ↦ (q n).1 - tau) atTop (nhds (T - tau)) := by
     have hT : Tendsto (fun n ↦ (q n).1) atTop (nhds T) := by
       simpa only [Function.comp_def] using continuous_fst.continuousAt.tendsto.comp hq
     exact hT.sub tendsto_const_nhds
-  have hpoint : ∀ᵐ z ∂mu,
-      A₀ z * (B z * C₀ z) ≤
-        liminf (fun n ↦ A n z * (B z * C n z)) atTop := by
-    have htarget : ∀ᵐ z ∂mu, z ∈ (extChartAt I alpha).target := by
-      simpa only [mu] using
-        ae_restrict_mem (measurableSet_extChartAt_target (I := I) alpha)
+  have htarget : ∀ᵐ z ∂mu, z ∈ (extChartAt I alpha).target := by
+    simpa only [mu] using
+      ae_restrict_mem (measurableSet_extChartAt_target (I := I) alpha)
+  have hAtend : ∀ᵐ z ∂mu, Tendsto (fun n ↦ A n z) atTop (nhds (A₀ z)) := by
     filter_upwards [htarget] with z hz
-    have hAtend : Tendsto (fun n ↦ A n z) atTop (nhds (A₀ z)) := by
-      have hdensity : Tendsto
-          (fun n ↦ chartDensity (I := I) (S.base.metric ((q n).1 - tau))
-            alpha ((extChartAt I alpha).symm z)) atTop
-          (nhds (chartDensity (I := I) (S.base.metric (T - tau))
-            alpha ((extChartAt I alpha).symm z))) :=
-        (chartDensity_time_cont S hS (hslab ⟨le_rfl, sub_le_self T htau.le⟩)
-          alpha hz).tendsto.comp htime
-      exact (ENNReal.continuous_ofReal.tendsto _).comp hdensity
-    have hABtend : Tendsto (fun n ↦ A n z * B z) atTop
-        (nhds (A₀ z * B z)) := by
-      apply ENNReal.Tendsto.mul_const hAtend
-      exact Or.inr ENNReal.ofReal_ne_top
+    have hdensity : Tendsto
+        (fun n ↦ Analysis.Integration.Measure.Chart.chartDensity (I := I) (S.metric ((q n).1 - tau))
+          alpha ((extChartAt I alpha).symm z)) atTop
+        (nhds (Analysis.Integration.Measure.Chart.chartDensity (I := I) (S.metric (T - tau))
+          alpha ((extChartAt I alpha).symm z))) :=
+      (chartDensity_time_cont S hS (hslab ⟨le_rfl, sub_le_self T htau.le⟩)
+        alpha hz).tendsto.comp htime
+    exact (ENNReal.continuous_ofReal.tendsto _).comp hdensity
+  have hClim : ∀ᵐ z ∂mu, C₀ z ≤ liminf (fun n ↦ C n z) atTop := by
+    filter_upwards [] with z
     have hCred : LowerSemicontinuousAt
         (fun p : Real × M ↦ ENNReal.ofReal
           (redDensity S p.1 p.2 ((extChartAt I alpha).symm z) tau)) (T, x) :=
       ENNReal.continuous_ofReal.continuousAt.comp_lowerSemicontinuousAt
         (redDensity_param_lsc (I := I) S hS T x
           ((extChartAt I alpha).symm z) tau htau hslab) ENNReal.ofReal_mono
-    have hCliminf : C₀ z ≤ liminf (fun n ↦ C n z) atTop := by
-      apply (le_liminf_iff).2
-      intro c hc
-      exact hq (hCred c hc)
-    calc
-      A₀ z * (B z * C₀ z) = (A₀ z * B z) * C₀ z := by ac_rfl
-      _ ≤ liminf (fun n ↦ A n z * B z) atTop *
-          liminf (fun n ↦ C n z) atTop := by
-        rw [hABtend.liminf_eq]
-        exact mul_le_mul' le_rfl hCliminf
-      _ ≤ liminf (fun n ↦ (A n z * B z) * C n z) atTop :=
-        ENNReal.le_liminf_mul
-      _ = liminf (fun n ↦ A n z * (B z * C n z)) atTop := by
-        congr 1
-        funext n
-        ac_rfl
-  have hfatou :
-      (∫⁻ z, A₀ z * (B z * C₀ z) ∂mu) ≤
-        liminf (fun n ↦ ∫⁻ z, A n z * (B z * C n z) ∂mu) atTop := by
-    calc
-      (∫⁻ z, A₀ z * (B z * C₀ z) ∂mu) ≤
-          ∫⁻ z, liminf (fun n ↦ A n z * (B z * C n z)) atTop ∂mu :=
-        lintegral_mono_ae hpoint
-      _ ≤ liminf (fun n ↦ ∫⁻ z, A n z * (B z * C n z) ∂mu) atTop :=
-        lintegral_liminf_le' fun n ↦ (hA n).mul (hB.mul (hC n))
+    apply (le_liminf_iff).2
+    intro c hc
+    exact hq (hCred c hc)
+  have hfatou :=
+    DifferentialGeometry.Analysis.Integration.lintegral_le_liminf_lintegral_mul
+      (μ := mu) (A₀ := A₀) (A := A) (B := B) (C₀ := C₀) (C := C) hA hB hC
+      (Filter.Eventually.of_forall fun _ ↦ ENNReal.ofReal_ne_top) hAtend hClim
   simpa only [chartRedTerm, mu, A, A₀, B, C, C₀] using hfatou
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem slab_eventually
-    (D : RealTimeInterval) (T tau : Real) (htau : 0 < tau)
+    (D : Analysis.TimeInterval.RealTimeInterval) (T tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     ∀ᶠ R in nhds T, Icc (R - tau) R ⊆ D.regular := by
   have hreg : ∀ s ∈ uIcc (0 : Real) (Real.sqrt tau),
@@ -424,7 +355,7 @@ private theorem slab_eventually
     apply hslab
     apply sqrt_back_mem htau.le s
     simpa only [uIcc_of_le (Real.sqrt_nonneg tau)] using hs
-  filter_upwards [lRegularizedTime_nhds D T 0 (Real.sqrt tau) hreg] with R hback
+  filter_upwards [DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.eventually_sub_sq_mem_regular_nhds D T 0 (Real.sqrt tau) hreg] with R hback
   apply back_slab
   intro s hs
   apply hback s
@@ -433,8 +364,8 @@ private theorem slab_eventually
 omit [NeZero (Module.finrank Real E)] in
 private theorem chartRedTerm_seq
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular)
     (alpha : M) (q : Nat → Real × M)
@@ -466,27 +397,27 @@ private theorem chartRedTerm_seq
 omit [NeZero (Module.finrank Real E)] in
 private theorem chartRedTerm_lsc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) (alpha : M) :
     LowerSemicontinuousAt
       (fun p : Real × M ↦ chartRedTerm (I := I) S tau p alpha) (T, x) := by
-  apply lscAt_of_seq
+  apply DifferentialGeometry.Topology.lowerSemicontinuousAt_iff_forall_liminf_le.2
   intro q hq
   exact chartRedTerm_seq (I := I) S hS T x tau htau hslab alpha q hq
 
 omit [NeZero (Module.finrank Real E)] in
 theorem redVolume_lsc
     [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (tau : Real) (htau : 0 < tau)
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     LowerSemicontinuousAt
       (fun p : Real × M ↦ redVolume S p.1 p.2 tau) (T, x) := by
   classical
-  let K : Finset M := chartAtlasPOUFinset (I := I) (M := M)
+  let K : Finset M := Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)
   have hsum : LowerSemicontinuousAt
       (fun p : Real × M ↦
         ∑ alpha ∈ K, chartRedTerm (I := I) S tau p alpha) (T, x) := by
@@ -507,4 +438,4 @@ theorem redVolume_lsc
   filter_upwards [hslabnh'] with p hp
   exact (redVolume_chart_sum (I := I) S hS p.1 p.2 tau htau hp).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

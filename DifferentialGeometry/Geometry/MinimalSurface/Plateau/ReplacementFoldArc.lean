@@ -1,13 +1,61 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PairedReplacementFold
+public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphCauchy
+public import Mathlib.Algebra.Ring.IsFormallyReal
+import all Mathlib.Algebra.Algebra.Rat
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -28,21 +76,12 @@ private def arcSourceDiffeomorph (x : ℝ) : ℂ ≃ₘ[ℝ] ℂ where
   contMDiff_invFun := (contDiff_const_smul (8 : ℝ)).contMDiff.comp
     (contMDiff_id.sub contMDiff_const)
 
-private theorem arc_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
-  apply UniqueDiffOn.uniqueMDiffOn
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) (1 / 4)))
-  have hinside : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ interior (closedHalfDisk 0 (1 / 4)) := by
-    intro z hz
-    apply mem_interior_iff_mem_nhds.mpr
-    exact mem_of_superset ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds hz)
-      (fun q hq => ⟨(show 0 < q.im from hq.1).le, Metric.ball_subset_closedBall hq.2⟩)
-  refine ⟨(1 / 8 : ℂ) * Complex.I, hinside ?_⟩
-  constructor
-  · change 0 < ((1 / 8 : ℂ) * Complex.I).im
-    norm_num
-  · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
-    norm_num [norm_mul, norm_div]
+private theorem arcSource_norm_le (x : ℝ) (z : ℂ) :
+    ‖arcSourceDiffeomorph x z‖ ≤ |x| + (1 / 8 : ℝ) * ‖z‖ := by
+  change ‖(x : ℂ) + (1 / 8 : ℝ) • z‖ ≤ |x| + (1 / 8 : ℝ) * ‖z‖
+  simpa only [norm_smul, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)] using
+      norm_add_le (x : ℂ) ((1 / 8 : ℝ) • z)
 
 private theorem arcSource_maps_closed (x : ℝ) (hx : |x| < 1 / 16) :
     MapsTo (arcSourceDiffeomorph x) (closedHalfDisk 0 (1 / 4))
@@ -55,12 +94,12 @@ private theorem arcSource_maps_closed (x : ℝ) (hx : |x| < 1 / 16) :
     exact mul_nonneg (by norm_num) (show 0 ≤ z.im from hz.1)
   · rw [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right]
     change ‖(x : ℂ) + (1 / 8 : ℝ) • z‖ ≤ 1 / 4
-    have hnorm := norm_add_le (x : ℂ) ((1 / 8 : ℝ) • z)
+    have hnorm := arcSource_norm_le x z
     have hzNorm : ‖z‖ ≤ (1 / 4 : ℝ) := by
       simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right] using hz.2
-    simp only [norm_smul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)] at hnorm
-    linarith
+    exact hnorm.trans ((add_le_add hx.le
+      (mul_le_mul_of_nonneg_left hzNorm (by norm_num : (0 : ℝ) ≤ 1 / 8))).trans
+        (by norm_num : (1 / 16 : ℝ) + (1 / 8) * (1 / 4) ≤ 1 / 4))
 
 private theorem arcSource_maps_open (x : ℝ) (hx : |x| < 1 / 16) :
     MapsTo (arcSourceDiffeomorph x) (openHalfDisk 0 (1 / 4))
@@ -73,12 +112,12 @@ private theorem arcSource_maps_open (x : ℝ) (hx : |x| < 1 / 16) :
     exact mul_pos (by norm_num) (show 0 < z.im from hz.1)
   · rw [Metric.mem_ball, Complex.ofReal_zero, dist_zero_right]
     change ‖(x : ℂ) + (1 / 8 : ℝ) • z‖ < 1 / 4
-    have hnorm := norm_add_le (x : ℂ) ((1 / 8 : ℝ) • z)
+    have hnorm := arcSource_norm_le x z
     have hzNorm : ‖z‖ < (1 / 4 : ℝ) := by
       simpa only [Metric.mem_ball, Complex.ofReal_zero, dist_zero_right] using hz.2
-    simp only [norm_smul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)] at hnorm
-    linarith
+    exact hnorm.trans_lt ((add_lt_add hx
+      (mul_lt_mul_of_pos_left hzNorm (by norm_num : (0 : ℝ) < 1 / 8))).trans
+        (by norm_num : (1 / 16 : ℝ) + (1 / 8) * (1 / 4) < 1 / 4))
 
 private theorem arcSource_maps_unit (x : ℝ) (hx : |x| < 1 / 16) :
     MapsTo (arcSourceDiffeomorph x) (Metric.closedBall (0 : ℂ) 1)
@@ -86,12 +125,12 @@ private theorem arcSource_maps_unit (x : ℝ) (hx : |x| < 1 / 16) :
   intro z hz
   rw [Metric.mem_closedBall, dist_zero_right]
   change ‖(x : ℂ) + (1 / 8 : ℝ) • z‖ ≤ 1
-  have hnorm := norm_add_le (x : ℂ) ((1 / 8 : ℝ) • z)
+  have hnorm := arcSource_norm_le x z
   have hzNorm : ‖z‖ ≤ (1 : ℝ) := by
     simpa only [Metric.mem_closedBall, dist_zero_right] using hz
-  simp only [norm_smul, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)] at hnorm
-  linarith
+  exact hnorm.trans ((add_le_add hx.le
+    (mul_le_mul_of_nonneg_left hzNorm (by norm_num : (0 : ℝ) ≤ 1 / 8))).trans
+      (by norm_num : (1 / 16 : ℝ) + (1 / 8) * 1 ≤ 1))
 
 private theorem arcSource_conj (x : ℝ) (z : ℂ) :
     arcSourceDiffeomorph x (conj z) = conj (arcSourceDiffeomorph x z) := by
@@ -109,47 +148,55 @@ private def linearConormal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (g.inner q (L 1) (L 1) • L Complex.I - g.inner q (L 1) (L Complex.I) • L 1)
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem linearConormal_smul_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (q : M) (L : ℂ →L[ℝ] E) {c : ℝ} (hc : 0 < c) :
-    linearConormal g q (c • L) = linearConormal g q L := by
-  let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner q
+private theorem bilinearConormal_smul_pos (B : E →L[ℝ] E →L[ℝ] ℝ)
+    (v w : E) {c : ℝ} (hc : 0 < c) :
+    (Real.sqrt (B (c • v) (c • v)) *
+      Real.sqrt (B (c • v) (c • v) * B (c • w) (c • w) - B (c • v) (c • w) ^ 2))⁻¹ •
+      (B (c • v) (c • v) • (c • w) - B (c • v) (c • w) • (c • v)) =
+    (Real.sqrt (B v v) * Real.sqrt (B v v * B w w - B v w ^ 2))⁻¹ •
+      (B v v • w - B v w • v) := by
   let J (v w : E) : ℝ := Real.sqrt (B v v * B w w - B v w ^ 2)
   have hg (v w : E) : B (c • v) (c • w) = c ^ 2 * B v w := by
     simp only [map_smul, smul_apply, smul_eq_mul]
     ring
-  have hJ : J (c • L 1) (c • L Complex.I) =
-      c ^ 2 * J (L 1) (L Complex.I) := by
-    change Real.sqrt (B (c • L 1) (c • L 1) *
-        B (c • L Complex.I) (c • L Complex.I) - B (c • L 1) (c • L Complex.I) ^ 2) =
-      c ^ 2 * Real.sqrt (B (L 1) (L 1) * B (L Complex.I) (L Complex.I) -
-        B (L 1) (L Complex.I) ^ 2)
+  have hJ : J (c • v) (c • w) =
+      c ^ 2 * J v w := by
+    change Real.sqrt (B (c • v) (c • v) *
+        B (c • w) (c • w) - B (c • v) (c • w) ^ 2) =
+      c ^ 2 * Real.sqrt (B v v * B w w -
+        B v w ^ 2)
     rw [hg, hg, hg]
-    have hscale : (c ^ 2 * B (L 1) (L 1)) *
-        (c ^ 2 * B (L Complex.I) (L Complex.I)) -
-        (c ^ 2 * B (L 1) (L Complex.I)) ^ 2 =
-        (c ^ 2) ^ 2 * (B (L 1) (L 1) * B (L Complex.I) (L Complex.I) -
-          B (L 1) (L Complex.I) ^ 2) := by ring
+    have hscale : (c ^ 2 * B v v) *
+        (c ^ 2 * B w w) -
+        (c ^ 2 * B v w) ^ 2 =
+        (c ^ 2) ^ 2 * (B v v * B w w -
+          B v w ^ 2) := by ring
     rw [hscale, Real.sqrt_mul (sq_nonneg (c ^ 2)), Real.sqrt_sq (sq_nonneg c)]
-  have hnum : (c ^ 2 * B (L 1) (L 1)) • (c • L Complex.I) -
-      (c ^ 2 * B (L 1) (L Complex.I)) • (c • L 1) =
-      c ^ 3 • (B (L 1) (L 1) • L Complex.I -
-        B (L 1) (L Complex.I) • L 1) := by
+  have hnum : (c ^ 2 * B v v) • (c • w) -
+      (c ^ 2 * B v w) • (c • v) =
+      c ^ 3 • (B v v • w -
+        B v w • v) := by
     simp only [smul_smul, smul_sub]
     congr 1 <;> congr 1 <;> ring
-  change (Real.sqrt (B ((c • L) 1) ((c • L) 1)) *
-      J ((c • L) 1) ((c • L) Complex.I))⁻¹ •
-      (B ((c • L) 1) ((c • L) 1) • (c • L) Complex.I -
-        B ((c • L) 1) ((c • L) Complex.I) • (c • L) 1) =
-    (Real.sqrt (B (L 1) (L 1)) * J (L 1) (L Complex.I))⁻¹ •
-      (B (L 1) (L 1) • L Complex.I - B (L 1) (L Complex.I) • L 1)
-  simp only [smul_apply]
+  change (Real.sqrt (B (c • v) (c • v)) * J (c • v) (c • w))⁻¹ •
+      (B (c • v) (c • v) • (c • w) - B (c • v) (c • w) • (c • v)) =
+    (Real.sqrt (B v v) * J v w)⁻¹ • (B v v • w - B v w • v)
   rw [hg, hg, hJ, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le, hnum]
-  have hden : (c * Real.sqrt (B (L 1) (L 1))) *
-      (c ^ 2 * J (L 1) (L Complex.I)) =
-      c ^ 3 * (Real.sqrt (B (L 1) (L 1)) *
-        J (L 1) (L Complex.I)) := by ring
+  have hden : (c * Real.sqrt (B v v)) *
+      (c ^ 2 * J v w) =
+      c ^ 3 * (Real.sqrt (B v v) *
+        J v w) := by ring
   rw [hden, mul_inv_rev, smul_smul, mul_assoc,
     inv_mul_cancel₀ (pow_ne_zero 3 hc.ne'), mul_one]
+
+omit [FiniteDimensional ℝ E] [T3Space M] in
+private theorem linearConormal_smul_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (q : M) (L : ℂ →L[ℝ] E) {c : ℝ} (hc : 0 < c) :
+    linearConormal g q (c • L) = linearConormal g q L := by
+  let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner q
+  dsimp only [linearConormal]
+  simp only [smul_apply]
+  exact bilinearConormal_smul_pos (E := E) B (L 1) (L Complex.I) hc
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem arcSource_mfderiv_apply (x : ℝ) (z v : ℂ) :
@@ -171,7 +218,7 @@ private theorem arc_mfderivWithin_comp {F : ℂ → M}
   have hdF := hF.mdifferentiableOn (by simp) _ (arcSource_maps_closed x hx hz)
   have hdT := (arcSourceDiffeomorph x).contMDiff.mdifferentiableAt (by simp) (x := z)
   rw [mfderivWithin_comp z hdF hdT.mdifferentiableWithinAt (arcSource_maps_closed x hx)
-    (arc_uniqueMDiff z hz), mfderivWithin_eq_mfderiv (arc_uniqueMDiff z hz) hdT]
+    (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz), mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz) hdT]
   ext v
   let A : ℂ →L[ℝ] E := mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F
     (closedHalfDisk 0 (1 / 4)) (arcSourceDiffeomorph x z)
@@ -217,38 +264,43 @@ private theorem arc_rank_comp {F : ℂ → M}
   simpa only [smul_smul,
     show (8 : ℝ) * (1 / 8) = 1 by norm_num, one_smul] using h
 
-private theorem arc_real_mem_half {x : ℝ} (hx : |x| < 1 / 16) :
-    (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := by
-  refine ⟨(show 0 ≤ (x : ℂ).im from le_rfl), ?_⟩
-  rw [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right,
-    Complex.norm_real, Real.norm_eq_abs]
-  linarith
+private theorem arc_bijective_comp {ψ : ℂ → ℂ}
+    (hψ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ψ (openHalfDisk 0 (1 / 4)))
+    (hbij : ∀ z ∈ (openHalfDisk 0 (1 / 4) : Set ℂ), Function.Bijective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ z))
+    {x : ℝ} (hx : |x| < 1 / 16) {z : ℂ} (hz : z ∈ openHalfDisk 0 (1 / 4)) :
+    Function.Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ)
+      (ψ ∘ arcSourceDiffeomorph x) z) := by
+  have hmaps := arcSource_maps_open x hx
+  have hdψ := (hψ.contMDiffAt ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds
+    (hmaps hz))).mdifferentiableAt (by simp)
+  have hdT := (arcSourceDiffeomorph x).contMDiff.mdifferentiableAt (by simp) (x := z)
+  rw [mfderiv_comp z hdψ hdT]
+  exact (hbij _ (hmaps hz)).comp
+    ((arcSourceDiffeomorph x).mfderivToContinuousLinearEquiv (by simp) z).bijective
 
-private theorem arc_chart_image_ball_eq_interior
+omit [T3Space M] in
+private theorem arc_chart_boundary_eq (d u : C(closedDisk, M))
     (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ 1)
-    (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source) :
-    e '' Metric.ball (0 : ℂ) 1 = interior (e '' Metric.closedBall (0 : ℂ) 1) := by
-  let K := e '' Metric.closedBall (0 : ℂ) 1
-  have htarget : K ⊆ e.target := by
-    rintro _ ⟨z, hz, rfl⟩
-    exact e.map_source' (hsrc hz)
-  have himage : e.toOpenPartialHomeomorph.IsImage (Metric.closedBall (0 : ℂ) 1) K := by
-    apply OpenPartialHomeomorph.IsImage.of_image_eq
-    change e '' (e.source ∩ Metric.closedBall (0 : ℂ) 1) = e.target ∩ K
-    rw [inter_eq_right.mpr hsrc, inter_eq_right.mpr htarget]
-  have h := himage.interior.image_eq
-  change e '' (e.source ∩ interior (Metric.closedBall (0 : ℂ) 1)) =
-    e.target ∩ interior K at h
-  rw [inter_eq_right.mpr (interior_subset.trans hsrc),
-    inter_eq_right.mpr (interior_subset.trans htarget),
-    interior_closedBall (0 : ℂ) one_ne_zero] at h
-  exact h
+    (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source)
+    (hboundary : ∀ z ∈ Metric.sphere (0 : ℂ) 1,
+      diskExtension d z = diskExtension u (e z))
+    {p : ℂ} (hinner : p ∈ e '' Metric.closedBall (0 : ℂ) 1)
+    (houter : p ∉ interior (e '' Metric.closedBall (0 : ℂ) 1)) :
+    diskExtension d (e.symm p) = diskExtension u p := by
+  obtain ⟨w, hw, rfl⟩ := hinner
+  have hwnorm : ‖w‖ = 1 := by
+    have hwNorm : ‖w‖ ≤ (1 : ℝ) := by
+      simpa only [Metric.mem_closedBall, dist_zero_right] using hw
+    apply le_antisymm hwNorm
+    apply le_of_not_gt
+    intro hlt
+    apply houter
+    rw [← image_ball_eq_interior_image_closedBall_of_closedBall_subset_source e hsrc]
+    exact ⟨w, by simpa only [Metric.mem_ball, dist_zero_right] using hlt, rfl⟩
+  exact (congrArg (diskExtension d) (e.toPartialEquiv.left_inv (hsrc hw))).trans
+    (hboundary w (by simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm))
 
-/-- Recenter the same regular replacement fold at every real point in a
-smaller fixed interval. No new filling, phase, disk diffeomorphism, or minimizing
-disk is chosen. Positive source dilation leaves the actual unit conormal
-unchanged, so the center-only shortening obstruction gives cancellation along
-this entire arc in the original chart. -/
 theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero_on_arc
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) (d qAlt : C(closedDisk, M)) {L C : ℝ≥0}
@@ -296,7 +348,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero_on_arc
             (closedHalfDisk 0 (1 / 4)) (x : ℂ)) = 0 := by
   let χr := Complex.conjCLE.toDiffeomorph.toPartialDiffeomorph.trans χ
   have hHunit : closedHalfDisk 0 (1 / 4) ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    fun _ hz => Metric.closedBall_subset_closedBall (by norm_num) hz.2
+    fun _ hz => _root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2
   have hbarunit {z : ℂ} (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
       conj z ∈ Metric.closedBall (0 : ℂ) 1 := by
     simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hHunit hz
@@ -348,34 +400,15 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero_on_arc
   have hmapsx : MapsTo (ψAlt ∘ T) (openHalfDisk 0 (1 / 4)) (Metric.ball (0 : ℂ) 1) :=
     fun _ hz => hmapsAlt (hTopen hz)
   have hbijx : ∀ z ∈ (openHalfDisk 0 (1 / 4) : Set ℂ), Function.Bijective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (ψAlt ∘ T) z) := by
-    intro z hz
-    have hdψ := (hψAlt.contMDiffAt ((openHalfDisk 0 (1 / 4)).isOpen.mem_nhds
-      (hTopen hz))).mdifferentiableAt (by simp)
-    have hdT := T.contMDiff.mdifferentiableAt (by simp) (x := z)
-    rw [mfderiv_comp z hdψ hdT]
-    exact (hbijAlt _ (hTopen hz)).comp (T.mfderivToContinuousLinearEquiv (by simp) z).bijective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (ψAlt ∘ T) z) :=
+    fun _ hz => arc_bijective_comp hψAlt hbijAlt hx hz
   have heqx : EqOn (diskExtension d ∘ e.symm ∘ χx)
       (diskExtension qAlt ∘ (ψAlt ∘ T)) (openHalfDisk 0 (1 / 4)) :=
     fun _ hz => heqAlt (hTopen hz)
-  have hpoint : (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := arc_real_mem_half hx
-  obtain ⟨w, hw, hweq⟩ := hinner hpoint
-  have hwnorm : ‖w‖ = 1 := by
-    have hwNorm : ‖w‖ ≤ (1 : ℝ) := by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hw
-    apply le_antisymm hwNorm
-    apply le_of_not_gt
-    intro hlt
-    have hc : χ (x : ℂ) ∈ interior (e '' Metric.closedBall (0 : ℂ) 1) := by
-      rw [← arc_chart_image_ball_eq_interior e hsrc]
-      exact ⟨w, by simpa only [Metric.mem_ball, dist_zero_right] using hlt, hweq⟩
-    have hnot := houter (x : ℂ) hpoint
-    rw [Complex.conj_ofReal] at hnot
-    exact hnot hc
+  have hpoint : (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := real_mem_closedHalfDisk_of_abs_lt hx
   have hcenterEq : diskExtension d (e.symm (χ (x : ℂ))) = diskExtension u (χ (x : ℂ)) := by
-    rw [← hweq]
-    exact (congrArg (diskExtension d) (e.toPartialEquiv.left_inv (hsrc hw))).trans
-      (hboundary w (by simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm))
+    apply arc_chart_boundary_eq d u e hsrc hboundary (hinner hpoint)
+    simpa only [Complex.conj_ofReal] using houter (x : ℂ) hpoint
   have hpWx : diskExtension d (e.symm (χx 0)) ∈ interior W := by
     change diskExtension d (e.symm (χ ((x : ℂ) + (1 / 8 : ℝ) • (0 : ℂ)))) ∈ interior W
     rw [smul_zero, add_zero, hcenterEq]

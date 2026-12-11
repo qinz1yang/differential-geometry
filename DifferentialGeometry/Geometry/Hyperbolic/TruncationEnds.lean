@@ -1,11 +1,18 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.ModelTransport
-import DifferentialGeometry.Topology.Manifold.InteriorImage
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.Ends.Cylindrical
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Piecewise
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Topology.Ends.Cylindrical
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomainManifold
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Manifold.InteriorImage
+public import DifferentialGeometry.Topology.Manifold.ModelTransport
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,12 +21,12 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold (halfSpaceOneHomeomorph)
 
 variable {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H)
 
-private abbrev SeamDomain := Torus × Ioo (-1 : ℝ) 1
+private abbrev SeamDomain := Topology.Torus × Ioo (-1 : ℝ) 1
 
 private def positiveHalf (t : ℝ) : EuclideanHalfSpace 1 :=
   halfSpaceOneHomeomorph.symm ⟨max t 0, le_max_right t 0⟩
@@ -77,7 +84,7 @@ private theorem continuous_seamMap (i : Fin Tr.count) : Continuous (Tr.seamMap i
   rw [ht, neg_zero, positiveHalf_zero, Tr.cusp_zero]
   rfl
 
-private theorem seamMap_zero (i : Fin Tr.count) (x : Torus) :
+private theorem seamMap_zero (i : Fin Tr.count) (x : Topology.Torus) :
     Tr.seamMap i (x, ⟨0, by norm_num, by norm_num⟩) = Tr.cuspMap i (x, halfZero) := by
   simp only [seamMap, le_refl, ite_true, seamPositive, positiveHalf_zero]
 
@@ -143,7 +150,7 @@ private theorem isOpen_range_seamMap (i : Fin Tr.count) : IsOpen (range (Tr.seam
   let _ : ChartedSpace F SeamDomain := by
     change ChartedSpace
       (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) ℝ)
-      (Torus × Ioo (-1 : ℝ) 1)
+      (Topology.Torus × Ioo (-1 : ℝ) 1)
     infer_instance
   let L : F ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := ContinuousLinearEquiv.ofFinrankEq (by simp [F])
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) SeamDomain :=
@@ -151,7 +158,7 @@ private theorem isOpen_range_seamMap (i : Fin Tr.count) : IsOpen (range (Tr.seam
   exact (DifferentialGeometry.Topology.isOpenMap_of_continuous_injective
     (E := EuclideanSpace ℝ (Fin 3)) (Tr.continuous_seamMap i) (Tr.injective_seamMap i)).isOpen_range
 
-theorem core_union_cusp_mem_nhds (i : Fin Tr.count) (x : Torus) :
+theorem core_union_cusp_mem_nhds (i : Fin Tr.count) (x : Topology.Torus) :
     range Tr.inclusion ∪ range (Tr.cuspMap i) ∈ 𝓝 (Tr.cuspMap i (x, halfZero)) := by
   have hm : Tr.cuspMap i (x, halfZero) ∈ range (Tr.seamMap i) :=
     ⟨(x, ⟨0, by norm_num, by norm_num⟩), Tr.seamMap_zero i x⟩
@@ -235,10 +242,10 @@ theorem cuspMap_isClosedEmbedding (i : Fin Tr.count) :
   apply isOpen_compl_iff.mp
   rw [isOpen_iff_mem_nhds]
   intro y hy
-  have hzero : IsClosed (range (fun t : Torus => Tr.cuspMap i (t, halfZero))) :=
+  have hzero : IsClosed (range (fun t : Topology.Torus => Tr.cuspMap i (t, halfZero))) :=
     (isCompact_range ((Tr.cuspEmbedding i).contMDiff.continuous.comp
       (continuous_id.prodMk continuous_const))).isClosed
-  have hyzero : y ∉ range (fun t : Torus => Tr.cuspMap i (t, halfZero)) := by
+  have hyzero : y ∉ range (fun t : Topology.Torus => Tr.cuspMap i (t, halfZero)) := by
     rintro ⟨t, rfl⟩
     exact hy (mem_range_self _)
   rcases Tr.mem_core_or_cusp_positive y with hycore | ⟨j, p, hp, rfl⟩
@@ -275,8 +282,8 @@ theorem cuspMap_isClosedEmbedding (i : Fin Tr.count) :
     exact Set.disjoint_left.mp (Tr.cusp_disjoint hji)
       (image_subset_range _ _ hz) hzi
 
-private def cuspCylinderHomeomorph : CuspHalfSpace ≃ₜ Torus × Ici (0 : ℝ) :=
-  (Homeomorph.refl Torus).prodCongr halfSpaceOneHomeomorph
+private def cuspCylinderHomeomorph : CuspHalfSpace ≃ₜ Topology.Torus × Ici (0 : ℝ) :=
+  (Homeomorph.refl Topology.Torus).prodCongr halfSpaceOneHomeomorph
 
 private theorem cuspCylinder_image_positive (i : Fin Tr.count) :
     (Tr.cuspMap i ∘ cuspCylinderHomeomorph.symm) '' {p | 0 < p.2.val} =
@@ -294,8 +301,8 @@ private theorem cuspCylinder_image_positive (i : Fin Tr.count) :
       (cuspCylinderHomeomorph.symm_apply_apply p)⟩
 
 theorem endCount_eq_count :
-    DifferentialGeometry.Geometry.Topology.endCount H.Carrier = (Tr.count : ℕ∞) := by
-  let C : Fin Tr.count → Type := fun _ => Torus
+    DifferentialGeometry.Topology.Ends.endCount H.Carrier = (Tr.count : ℕ∞) := by
+  let C : Fin Tr.count → Type := fun _ => Topology.Torus
   let e : (i : Fin Tr.count) → C i × Ici (0 : ℝ) → H.Carrier :=
     fun i => Tr.cuspMap i ∘ cuspCylinderHomeomorph.symm
   have he (i : Fin Tr.count) : _root_.Topology.IsClosedEmbedding (e i) :=
@@ -332,7 +339,7 @@ theorem endCount_eq_count :
     rw [hcore]
     exact isCompact_range Tr.inclusion.continuous
   simpa only [Nat.card_fin] using
-    DifferentialGeometry.Geometry.Topology.endCount_eq_card_of_finite_cylindrical_ends
+    DifferentialGeometry.Topology.Ends.endCount_eq_card_of_finite_cylindrical_ends
       C e he hopen hdisjoint hc
 
 end DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation

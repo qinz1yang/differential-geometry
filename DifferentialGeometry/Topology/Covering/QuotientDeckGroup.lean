@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.DeckGroup
+module
+
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

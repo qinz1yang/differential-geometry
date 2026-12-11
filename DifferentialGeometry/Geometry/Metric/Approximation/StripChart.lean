@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductFactorComposition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductFactorComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry.KleinerLottApprox
+namespace DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {C b s S : ℝ} {hC : 0 ≤ C}
@@ -60,4 +64,4 @@ theorem stripMap_estimates
       exact hclose
     · rwa [hnorm] at hrad
 
-end GC.MetricGeometry.KleinerLottApprox
+end DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.KleinerLottApprox

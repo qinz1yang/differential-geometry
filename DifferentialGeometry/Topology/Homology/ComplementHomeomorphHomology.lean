@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+
+@[expose] public section
 
 open Set
 
@@ -36,10 +40,8 @@ theorem subsingleton_integralComplementHomology_iff
       Subsingleton (integralSingularHomology n ((e '' A)ᶜ : Set Y)) := by
   constructor
   · intro h
-    let _ := h
     exact (integralComplementHomologyEquiv n e A).symm.toEquiv.subsingleton
   · intro h
-    let _ := h
     exact (integralComplementHomologyEquiv n e A).toEquiv.subsingleton
 
 end DifferentialGeometry.Topology

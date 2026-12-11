@@ -1,11 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
+
+@[expose] public section
 
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -13,11 +15,9 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,18 +37,6 @@ def MemWtwokTwo
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem MemWtwokTwo_def
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    MemWtwokTwo (I := I) (M := M) g k T ↔
-      ∀ (α : M)
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-        MemWkp (d := Module.finrank ℝ E) (2 * k) 2
-          (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-          (chartTargetEuclid (I := I) (M := M) α) := Iff.rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem MemWtwokTwo_iff
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (k : ℕ) (T : SmoothCcTensor g r s) :
     MemWtwokTwo (I := I) (M := M) g k T ↔
@@ -138,8 +126,10 @@ theorem MemWtwokTwo_sub
     (h₁ : MemWtwokTwo (I := I) (M := M) g k T₁)
     (h₂ : MemWtwokTwo (I := I) (M := M) g k T₂) :
     MemWtwokTwo (I := I) (M := M) g k (T₁ - T₂) := by
-  rw [sub_eq_add_neg]
-  exact MemWtwokTwo_add (I := I) (M := M) g h₁ (MemWtwokTwo_neg (I := I) (M := M) g h₂)
+  exact MemWtwokTwo_add (I := I) (M := M) g
+    (r := r) (s := s) (k := k) (T₁ := T₁) (T₂ := -T₂) h₁
+    (MemWtwokTwo_neg (I := I) (M := M) g
+      (r := r) (s := s) (k := k) (T := T₂) h₂)
 
 def wtwokTwoSubmodule
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ) :
@@ -192,13 +182,6 @@ theorem wtwokTwoNorm_eq_tsum
               (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
               (chartTargetEuclid (I := I) (M := M) α) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem wtwokTwoNorm_nonneg
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    0 ≤ wtwokTwoNorm (I := I) (M := M) g k T :=
-  zero_le
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem wtwokTwoNorm_zero_section
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (k : ℕ) :
@@ -232,9 +215,8 @@ theorem wtwokTwoNorm_add_le
       wtwokTwoNorm (I := I) (M := M) g k T₁ +
         wtwokTwoNorm (I := I) (M := M) g k T₂ := by
   unfold wtwokTwoNorm
-  rw [← ENNReal.tsum_add]
-  refine ENNReal.tsum_le_tsum ?_
-  intro α
+  rw [← tsum_add]
+  refine tsum_le_tsum fun α => ?_
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_le_sum ?_
   intro Idx _

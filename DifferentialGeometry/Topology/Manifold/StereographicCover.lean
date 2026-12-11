@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+module
+
+public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -29,12 +33,6 @@ theorem stereographicBallImage_subset_punctured (north : Metric.sphere (0 : E) 1
   simpa only [stereographic'_source] using
     (stereographic' n north).map_target (show x ∈ (stereographic' n north).target by simp)
 
-private theorem inverse_zero (north : Metric.sphere (0 : E) 1) :
-    (stereographic' n north).symm 0 = -north := by
-  apply Subtype.ext
-  change ((stereographic' n north).symm 0 : E) = -(north : E)
-  norm_num [stereographic'_symm_apply, smul_smul]
-
 theorem stereographicBallImage_antipodal_cover (north : Metric.sphere (0 : E) 1)
     (r : ℝ) (hr : 2 < r) (p : Metric.sphere (0 : E) 1) :
     p ∈ stereographicBallImage (n := n) north r ∨
@@ -43,7 +41,11 @@ theorem stereographicBallImage_antipodal_cover (north : Metric.sphere (0 : E) 1)
   by_cases hp : p = north
   · subst p
     right
-    exact ⟨0, by simpa only [Metric.mem_ball, dist_self] using hr0, inverse_zero north⟩
+    exact ⟨0, by simpa only [Metric.mem_ball, dist_self] using hr0,
+      by
+        apply Subtype.ext
+        change ((stereographic' n north).symm 0 : E) = -(north : E)
+        norm_num [stereographic'_symm_apply, smul_smul]⟩
   · let x := stereographic' n north p
     have he : (stereographic' n north).symm x = p :=
       (stereographic' n north).left_inv (by simpa only [stereographic'_source, mem_compl_iff, mem_singleton_iff] using hp)

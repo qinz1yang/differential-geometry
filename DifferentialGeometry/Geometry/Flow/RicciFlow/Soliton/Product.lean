@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
-import DifferentialGeometry.Geometry.Metric.Pullback.Product
-import DifferentialGeometry.Geometry.Metric.Product.Completeness
-import DifferentialGeometry.Geometry.Operator.Product
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+public import DifferentialGeometry.Geometry.Metric.Product.Completeness
+public import DifferentialGeometry.Geometry.Metric.Pullback.Product
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.ODE (curveAt_integralCurve integralCurve_eq_of_agree_zero)
@@ -32,8 +35,8 @@ theorem canonicalFlowMap_prod
       (f.comp ContMDiffMap.fst + k.comp ContMDiffMap.snd) σ
       (RiemannianMetricComplete.prod hg hh) (gradientRicciSoliton_prod hsolg hsolh) s x =
       (canonicalFlowMap g f σ hg hsolg s x.1, canonicalFlowMap h k σ hh hsolh s x.2) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  let _ : CompleteSpace F := FiniteDimensional.complete Real F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace Real F
   let u := f.comp ContMDiffMap.fst + k.comp ContMDiffMap.snd
   let V := fun q : M × N => gradFun (g.prod h) u q
   have hcurve : IsMIntegralCurve
@@ -69,7 +72,7 @@ theorem canonicalFlowMap_prod
         (RiemannianMetricComplete.prod hg hh) (gradientRicciSoliton_prod hsolg hsolh) r x) V := by
     unfold canonicalFlowMap
     exact curveAt_integralCurve _ _ x
-  have hregular := (DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+  have hregular := (DifferentialGeometry.Geometry.Operator.gradFun_contMDiff_total
     (g.prod h) u.contMDiff).of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)
   have hinitial : canonicalFlowMap (g.prod h) u σ
       (RiemannianMetricComplete.prod hg hh) (gradientRicciSoliton_prod hsolg hsolh) 0 x =
@@ -119,7 +122,7 @@ theorem canonicalMetric_prod
       SmoothRiemannianMetric.prod_inner, scaleMetric_inner, scaleMetric_inner]
     ring
   rw [canonicalMetric, canonicalFlowDiffeomorph_prod, hscale,
-    Diffeomorph.pullbackMetric_prodCongr]
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_prodCongr]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff Manifold
@@ -54,7 +58,7 @@ theorem isImmersionAtOfComplement_of_hasFDerivAt
   have hβmax : β ∈ IsManifold.maximalAtlas 𝓘(𝕜, F) n F := by
     apply β.mem_maximalAtlas_of_contMDiffOn
     · exact (A.contDiff.comp_contDiffOn (heinv.mono inter_subset_left)).contMDiffOn
-    · exact (he.comp A.symm.contDiff.contDiffOn (fun _ h => h.2)).contMDiffOn
+    · exact (he.comp A.symm.contDiff.contDiffOn (fun _ h => by exact h.2)).contMDiffOn
   have hGzero (z : E) : e (z, (0 : C)) = f z := by
     rw [heq]
     simp [G]
@@ -76,9 +80,9 @@ theorem isImmersionAt_of_injective_hasFDerivAt
     (hn : n ≠ 0) (hU : IsOpen U) (hx : x ∈ U) (hf : ContDiffOn 𝕜 n f U)
     (hdf : HasFDerivAt f L x) (hinj : Function.Injective L) :
     IsImmersionAt 𝓘(𝕜, E) 𝓘(𝕜, F) n f x := by
-  let : CompleteSpace E := FiniteDimensional.complete 𝕜 E
+  let : CompleteSpace E := FiniteDimensional.completeSpace 𝕜 E
   obtain ⟨C, hC⟩ := Submodule.exists_isCompl L.range
-  let : CompleteSpace C := FiniteDimensional.complete 𝕜 C
+  let : CompleteSpace C := FiniteDimensional.completeSpace 𝕜 C
   let A : (E × C) ≃L[𝕜] F :=
     ((LinearEquiv.prodCongr (LinearEquiv.ofInjective L.toLinearMap hinj)
       (LinearEquiv.refl 𝕜 C)).trans (L.range.prodEquivOfIsCompl C hC)).toContinuousLinearEquiv
@@ -173,6 +177,25 @@ theorem isImmersionAt_of_injective_mfderiv
       h.equiv (z, 0)
     rw [J.right_inv (by rw [J.range_eq_univ]; exact mem_univ _), hIz]
     exact h.writtenInCharts (by simpa using hzt)
+
+theorem isOpen_setOf_injective_mfderiv
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+    {H G M N : Type*} [TopologicalSpace H] [TopologicalSpace G]
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+    [I.Boundaryless] [J.Boundaryless]
+    [IsManifold I ∞ M] [IsManifold J ∞ N]
+    {f : M → N} (hf : ContMDiff I J ∞ f) :
+    IsOpen {x : M | Function.Injective (mfderiv I J f x)} := by
+  have hset : {x : M | Function.Injective (mfderiv I J f x)} =
+      {x : M | IsImmersionAt I J ∞ f x} := by
+    ext x
+    exact ⟨fun hx => isImmersionAt_of_injective_mfderiv (by simp) hf x hx,
+      fun hx => hx.mfderiv_injective (by simp)⟩
+  rw [hset]
+  exact IsOpen.isImmersionAt
 
 theorem isImmersion_of_isImmersionAt
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]

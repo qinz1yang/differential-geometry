@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open scoped BigOperators Topology NNReal
 

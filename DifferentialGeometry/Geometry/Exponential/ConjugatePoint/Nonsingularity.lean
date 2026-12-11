@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
+
+public section
 
 set_option autoImplicit false
 
@@ -7,11 +11,10 @@ noncomputable section
 open Set Function Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Exponential.ConjugatePoint
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+
 
 section LinearAlgebra
 
@@ -50,7 +53,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem mfderiv_exp_injective_of_jacobi
     (g : SmoothRiemannianMetric I M) (p : M) {x : E}
-    (hx : ‖x‖ < expMapC2Radius (I := I) g p) {r : ℝ} (hr : 0 < r)
+    (hx : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p) {r : ℝ} (hr : 0 < r)
     (hjac : ∀ w : E, 0 < ‖w‖ → ‖w‖ < r →
       mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ =>
         (expMap (I := I) g p (show TangentSpace I p from ((1 : ℝ) • (x + s • w))) : M))
@@ -59,9 +62,9 @@ theorem mfderiv_exp_injective_of_jacobi
       (mfderiv (𝓘(ℝ, E)) I
         (fun b : E => (expMap (I := I) g p (show TangentSpace I p from b) : M)) x) := by
   refine injective_of_ball_ne_zero _ hr (fun w hw0 hwr => ?_)
-  rw [← radial_jacobi_one (I := I) g p x w hx]
+  rw [← Variation.radial_jacobi_one (I := I) g p x w hx]
   exact hjac w hw0 hwr
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Exponential.ConjugatePoint

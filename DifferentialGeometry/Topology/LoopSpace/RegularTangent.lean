@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularTopology
-import DifferentialGeometry.Geometry.Metric.SourceTangent
+module
 
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Geometry.Metric.SourceTangent
+public import DifferentialGeometry.Topology.LoopSpace.Regular
 
+public section
 
 noncomputable section
 
@@ -19,7 +23,6 @@ variable {K E F : Type*} [TopologicalSpace K]
 
 set_option backward.isDefEq.respectTransparency false in
 
-
 theorem exists_regular_family_tangent_velocity
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
     (hemb : _root_.Topology.IsEmbedding e)
@@ -30,13 +33,15 @@ theorem exists_regular_family_tangent_velocity
       T (k, (t : loopCircle)) =
         tangentMap 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun s : ℝ => (Γ k).val (s : loopCircle))
           (TotalSpace.mk' ℝ t (1 : ℝ)) := by
-  let he₁ := he.of_le (show (1 : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)
-  obtain ⟨hcA, _⟩ := (continuous_regularLoop_iff e he₁ Γ).mp hΓ
+  have h1 : (1 : ℕ∞ω) ≤ ∞ := by simp
+  let he₁ := he.of_le h1
   have hjet : Continuous (fun k => regularLoopJet e he₁ (Γ k)) := continuous_induced_rng.mp hΓ
   have hD : Continuous (fun p : K × loopCircle => regularLoopDerivative e he₁ (Γ p.1) p.2) :=
     (FreeLoop.continuous_family_iff _).mp hjet.snd
+  have hcA : Continuous (fun p : K × loopCircle => e ((Γ p.1).val p.2)) :=
+    (FreeLoop.continuous_family_iff _).mp hjet.fst
   obtain ⟨r, U, hU, heU, hr, hleft⟩ := exists_smooth_neighborhood_retraction he hemb hi
-  let hr₁ := hr.of_le (show (1 : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)
+  let hr₁ := hr.of_le h1
   let A : K × loopCircle → F × F := fun p =>
     (e ((Γ p.1).val p.2), regularLoopDerivative e he₁ (Γ p.1) p.2)
   have hA : Continuous A := hcA.prodMk hD
@@ -50,9 +55,9 @@ theorem exists_regular_family_tangent_velocity
       r ∘ (fun s : ℝ => e ((Γ k).val (s : loopCircle))) := by
     funext s
     exact (hleft _).symm
+  have hUe : e ((Γ k).val (t : loopCircle)) ∈ U := heU (mem_range_self _)
   rw [hγeq, tangent_velocity_comp
-    (((hr₁ _ (heU (mem_range_self _))).contMDiffAt
-      (hU.mem_nhds (heU (mem_range_self _)))).mdifferentiableAt one_ne_zero)
+    (((hr₁ _ hUe).contMDiffAt (hU.mem_nhds hUe)).mdifferentiableAt one_ne_zero)
     ((regularLoop_embedded_contDiff e he₁ (Γ k)).differentiable one_ne_zero t)]
   rfl
 

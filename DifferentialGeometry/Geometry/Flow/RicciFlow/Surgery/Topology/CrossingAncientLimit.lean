@@ -1,8 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.PointedLimitOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBaseScalar
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedLimitOrientation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitScalarBound
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
+
+open DifferentialGeometry.Topology.Manifold
 
 set_option autoImplicit false
 
@@ -10,20 +16,24 @@ noncomputable section
 
 open Set Filter TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness CanonicalWitness I3
-  exists_canonicalWitness_of_ancient_pointed_flow_limit
-  eventually_scalar_derivative_bounds_of_ancient_pointed_flow_limit
-  isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (CanonicalWitness)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_canonicalWitness_of_ancient_pointed_flow_limit eventually_scalar_derivative_bounds_of_ancient_pointed_flow_limit isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood (SpatialCanonicalWitness)
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
 
-open private ObservedHistory.mem_Icc_of_mem_window from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 
-namespace ObservedHistory
+
+
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_Icc_of_mem_window)
+
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
@@ -49,10 +59,10 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
       (∀ n (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
         (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
         ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-          Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt v).Carrier
+          Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure Background.ThreeModel ((H n).stageAt v).Carrier
             ((H n).stageMetric ((H n).activeStage v) v)
             (riemannianBallOf ((H n).stageMetric ((H n).activeStage v) v) p r)) →
-      ∀ {Phi : ℝ → ℝ}, Perelman.AdmissiblePinchingFunction Phi →
+      ∀ {Phi : ℝ → ℝ}, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
       (∀ n (v : Icc (0 : ℝ) (H n).horizon), (v : ℝ) ≤ t n →
         ∀ x : ((H n).stageAt v).Carrier,
           curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v) x
@@ -74,23 +84,24 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
       ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ᶠ i in atTop,
         (τ₀ ≤ ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i)) (y (ψ i)) *
             ((t (ψ i) : ℝ) - (H (ψ i)).time ((H (ψ i)).activeStage (t (ψ i)))) →
-          ∃ W : CanonicalWitness ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow ε C C
+          ∃ W : CanonicalWitness ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow
+            (Analysis.TimeInterval.RealTimeInterval.closed _ _ ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).lt.le) ε C C
             (y (ψ i)) (t (ψ i)), W.capTubeHasNeckChart ε) ∧
         |derivWithin (fun v =>
             ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar v (y (ψ i)))
             (Iic (t (ψ i) : ℝ)) (t (ψ i))| ≤
           C * ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i))
             (y (ψ i)) ^ 2 ∧
-        ∀ v : TangentSpace I3 (y (ψ i)),
-          |Perelman.CanonicalNeighborhood.scalarDifferential
+        ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (y (ψ i)),
+          |Evolution.Curvature.scalarDifferential
               ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow (t (ψ i)) (y (ψ i)) v| ≤
             C * ((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i)) (y (ψ i)) *
               Real.sqrt (((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.scalar (t (ψ i))
                 (y (ψ i))) *
-              Real.sqrt ((((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.base.metric
+              Real.sqrt ((((H (ψ i)).closedPrefixAt (t (ψ i)) (hlt (ψ i))).flow.metric
                 (t (ψ i))).inner (y (ψ i)) v v) := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
-    exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
+    exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW => ?_⟩
   obtain ⟨Cw, τ₀, hCw, hτ₀, hB8w⟩ := exists_canonicalWitness_of_ancient_pointed_flow_limit.{u}
     hε hsmall
@@ -115,17 +126,17 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
       ((H n).le_stageEndTime_of_mem_stageDomain ((H n).activeStage_mem (t n)))⟩
   have hSR : ∀ n, ((H n).closedPrefixAt (t n) (hlt n)).flow.scalar (t n) (y n) = R n := by
     intro n
-    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) (y n) =
+    change metricScalarAt (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) (y n) =
       R n
     rw [(H n).closedPrefixAt_metric]
     exact hscal n
   have hX : ∀ n, scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage (t n)) (t n)) =
-      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric (t n)) :=
+      scaleMetric (R n) (hR n) (((H n).closedPrefixAt (t n) (hlt n)).flow.metric (t n)) :=
     fun n => by rw [(H n).closedPrefixAt_metric]
   have hid : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
       (t n : ℝ) + s / R n ∈ Icc ((H n).time ((H n).activeStage (t n))) (t n : ℝ) →
       h k n s = scaleMetric (R n) (hR n)
-        ((((H n).closedPrefixAt (t n) (hlt n)).flow.base.metric ((t n : ℝ) + s / R n)).restrictOpen
+        ((((H n).closedPrefixAt (t n) (hlt n)).flow.metric ((t n : ℝ) + s / R n)).restrictOpen
           (W k n)) := by
     intro k
     filter_upwards [hblock k] with n hn s hs hsD
@@ -134,7 +145,7 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
   have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
       ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
         (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
+        (DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
     intro k
     filter_upwards [hblock k] with n hn q hq x
     obtain ⟨-, -, -, ⟨a, -, ha, fs, hfs, -, -, -, hp⟩, -⟩ := hn
@@ -151,19 +162,19 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
       (hpinch n v hv.2 (fs j x))
     rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
       metricScalarAt_localPull]
-    unfold Perelman.rescalePinchingFunction
+    unfold DifferentialGeometry.Analysis.rescalePinchingFunction
     simp only [mul_inv_cancel_left₀ (hR n).ne']
     exact hpull
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
     hf hPc hconn hV hG0 hG hψ hconv hRlim hPhi hpinchW
   have hbaseP : metricScalarAt P.metric P.basepoint = 1 := by
-    refine metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
+    refine DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
     · intro k
       filter_upwards [hblock k] with n hn z
       have hdom0 : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
         simpa using (H n).activeStage_mem (t n)
       rw [hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0, zero_div, add_zero,
-        metricScalarAt_scaleMetric, metricScalarAt_restrictOpen]
+        metricScalarAt_scaleMetric, RicciRestriction.metricScalarAt_restrictOpen]
       exact (metricScalarAt_scaleMetric (R n) (hR n) _ _).symm
     · intro n
       change metricScalarAt (scaleMetric (R n) (hR n)
@@ -174,14 +185,14 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
       (fun n => ((H n).stageAt (t n)).orientation) hV hVF
   obtain ⟨hanc, hbase⟩ := isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative
     P hG hG0 hconn hcomplete hcone hCB (div_pos hκ (by norm_num)) hκG hbaseP
-  let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+  let X : PointedRiemannianSeq.{u, 0, 0} Background.ThreeModel :=
     { obj := fun n =>
         { M := ((H n).stageAt (t n)).Carrier
           basepoint := y n
           metric := scaleMetric (R n) (hR n)
             ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
-  let D : ℕ → RealTimeInterval := fun n =>
-    RealTimeInterval.closed _ _ ((H n).closedPrefixAt (t n) (hlt n)).lt.le
+  let D : ℕ → Analysis.TimeInterval.RealTimeInterval := fun n =>
+    Analysis.TimeInterval.RealTimeInterval.closed _ _ ((H n).closedPrefixAt (t n) (hlt n)).lt.le
   have hleft : ∀ n, ∃ η : ℝ, 0 < η ∧ Icc ((t n : ℝ) - η) (t n) ⊆ (D n).carrier := fun n =>
     ⟨(t n : ℝ) - (H n).time ((H n).activeStage (t n)), sub_pos.mpr (hlt n),
       fun τ hτ => ⟨by linarith [hτ.1], hτ.2⟩⟩
@@ -196,8 +207,8 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
             (y (f (ψ i)))) (Iic (t (f (ψ i)) : ℝ)) (t (f (ψ i)))| ≤
         max Cw Cd * ((H (f (ψ i))).closedPrefixAt (t (f (ψ i))) (hlt (f (ψ i)))).flow.scalar
           (t (f (ψ i))) (y (f (ψ i))) ^ 2 ∧
-      ∀ v : TangentSpace I3 (y (f (ψ i))),
-        |Perelman.CanonicalNeighborhood.scalarDifferential
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (y (f (ψ i))),
+        |Evolution.Curvature.scalarDifferential
             ((H (f (ψ i))).closedPrefixAt (t (f (ψ i))) (hlt (f (ψ i)))).flow (t (f (ψ i)))
             (y (f (ψ i))) v| ≤
           max Cw Cd * ((H (f (ψ i))).closedPrefixAt (t (f (ψ i))) (hlt (f (ψ i)))).flow.scalar
@@ -205,7 +216,7 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
             Real.sqrt (((H (f (ψ i))).closedPrefixAt (t (f (ψ i))) (hlt (f (ψ i)))).flow.scalar
               (t (f (ψ i))) (y (f (ψ i)))) *
             Real.sqrt ((((H (f (ψ i))).closedPrefixAt (t (f (ψ i)))
-              (hlt (f (ψ i)))).flow.base.metric (t (f (ψ i)))).inner (y (f (ψ i))) v v) := by
+              (hlt (f (ψ i)))).flow.metric (t (f (ψ i)))).inner (y (f (ψ i))) v v) := by
     filter_upwards [hDG] with i hi
     have hS0 := (hSR (f (ψ i))).symm ▸ (hR (f (ψ i))).le
     refine ⟨hi.1.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg _)),
@@ -234,8 +245,8 @@ theorem exists_eventually_canonical_clauses_of_isTracedRegion :
     refine ⟨fun hold => absurd (hm (f (ψ i))) (not_lt.mpr ?_), hdi⟩
     rwa [hSR] at hold
 
-end ObservedHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

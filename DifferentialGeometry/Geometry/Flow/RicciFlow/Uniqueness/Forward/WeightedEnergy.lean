@@ -1,19 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedIntegratedCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedVanishing
-import DifferentialGeometry.Analysis.ODE.Gronwall.Integrable
-import DifferentialGeometry.Analysis.Integration.Measure.Family.DominatedIntegral
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.DominatedIntegral
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Integrable
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedIntegratedCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.WeightedVanishing
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -83,7 +87,7 @@ theorem forward_unique_on_Ioo_of_uniform_bounds_of_weighted_energy_tendsto_zero
   intro t ht
   exact metric_eq_of_weighted_energy_zero (I := I) g₁ g₂ η (hη t ht) (hden t ht) (hzero t ht)
 
-private local instance : MeasurableSpace M := borel M
+local instance Uniqueness.Forward.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem forward_unique_on_Ioo_of_uniform_bounds_of_dominated_density_tendsto_zero
@@ -156,4 +160,4 @@ theorem forward_unique_on_Ioo_of_uniform_bounds_of_dominated_density_tendsto_zer
   · filter_upwards [hzero] with x hx
     simpa only [mul_zero] using hx.const_mul (η x ^ 2)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

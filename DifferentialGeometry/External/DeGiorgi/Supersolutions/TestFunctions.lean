@@ -1,9 +1,14 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import DifferentialGeometry.External.DeGiorgi.MoserIteration
-import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
+module
 
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration
+public import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+
+@[expose] public section
 
 /-!
 # Chapter 06: Supersolution Estimates
@@ -139,6 +144,7 @@ theorem super_fderiv_norm_zero_outside_tsupport
       (Ω := tsupport f) (hf := hf) (hsub := subset_rfl) hx i
   rw [← super_norm_fderivVec_eq_norm_fderiv (η := f) (x := x), hvec_zero, norm_zero]
 
+omit [NeZero d] in
 theorem super_aestronglyMeasurable_matMulE
     {Ω : Set E}
     (A : EllipticCoeff d Ω)

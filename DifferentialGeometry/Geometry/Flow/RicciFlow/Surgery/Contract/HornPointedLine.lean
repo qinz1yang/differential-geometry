@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMinimizingSegment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SeparatingSegments
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SeparatingSegments
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMinimizingSegment
+public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,12 +13,12 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u
 
@@ -23,14 +27,14 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {g : SmoothRiemannianMetric ThreeModel M} {delta eps : ℝ} {k : ℕ}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {delta eps : ℝ} {k : ℕ}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private theorem NormalizedNeck.central_sphere_scaled_distance_le
-    (N : NormalizedNeck g delta k) (hprecision : delta ≤ eps)
-    (heps : eps < 1 / 11) (hk : ⌈eps⁻¹⌉₊ ≤ k) (y : Sphere 2) :
+private theorem _root_.DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck.central_sphere_scaled_distance_le
+    (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g delta k) (hprecision : delta ≤ eps)
+    (heps : eps < 1 / 11) (hk : ⌈eps⁻¹⌉₊ ≤ k) (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) :
     riemannianEDistOf (scaleMetric N.scale N.scale_pos g) N.center
       (N.chart ⟨(y, 0), by have h := inv_pos.mpr N.delta_pos; constructor <;> linarith⟩) ≤
         ENNReal.ofReal 7 := by
@@ -50,26 +54,25 @@ private theorem NormalizedNeck.central_sphere_scaled_distance_le
   rw [hchart] at h
   simpa only [edistOf_scale] using h
 
-
 theorem exists_metric_line_of_pointed_horn_neck_limit
     (D : ℕ → OneStepIncoming.{u}) {epsilon Lambda : ℝ}
     (P : ∀ i, TerminalCorePresentation (D i) epsilon Lambda)
     (c : ∀ i, ConnectedComponents (D i).slab.terminalRegularOpen)
     (e : ∀ i, (P i).hornIndex (c i))
     (delta : ℕ → ℝ) (order : ℕ → ℕ)
-    (N : ∀ i, NormalizedNeck (D i).terminal.metric (delta i) (order i))
+    (N : ∀ i, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (D i).terminal.metric (delta i) (order i))
     (hprecision : ∀ i, delta i ≤ epsilon) (hepsilon : epsilon < 1 / 11)
     (horder : ∀ i, ⌈epsilon⁻¹⌉₊ ≤ order i)
     (Theta : ∀ i, neckCentralOpen (delta i) → positiveHornDomain)
     (hTheta : ∀ i z, (P i).horn (c i) (e i) (Theta i z).val =
       (N i).chart (TopologicalSpace.Opens.inclusion (neckCentralOpen_le_buffer (delta i)) z))
-    (side : ∀ i, ComplementPair (range (fun y : Sphere 2 =>
+    (side : ∀ i, ComplementPair (range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Theta i ⟨(y, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr (N i).delta_pos),
         inv_pos.mpr (N i).delta_pos⟩)))
-    (hleft : ∀ i, range (fun y : Sphere 2 =>
+    (hleft : ∀ i, range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Theta i ⟨(y, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr (N i).delta_pos),
         inv_pos.mpr (N i).delta_pos⟩) ⊆ closure (side i).left)
-    (hright : ∀ i, range (fun y : Sphere 2 =>
+    (hright : ∀ i, range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Theta i ⟨(y, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr (N i).delta_pos),
         inv_pos.mpr (N i).delta_pos⟩) ⊆ closure (side i).right)
     (Tlo Thi : ℕ → ℝ) (hTlo : ∀ i, 0 < Tlo i)
@@ -80,19 +83,19 @@ theorem exists_metric_line_of_pointed_horn_neck_limit
         (N i).center R) ∧
       riemannianClosedBallOf (scaleMetric (N i).scale (N i).scale_pos (D i).terminal.metric)
         (N i).center R ⊆ (P i).horn (c i) (e i) '' (univ ×ˢ Ioi (0 : ℝ)))
-    (hbase : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, ∀ y : Sphere 2,
+    (hbase : ∀ R : ℝ, 0 < R → ∀ᶠ i in atTop, ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
       ENNReal.ofReal R < riemannianEDistOf
         (scaleMetric (N i).scale (N i).scale_pos (D i).terminal.metric)
         (N i).center ((P i).horn (c i) (e i) (y, 0))) :
     letI : ∀ i, SigmaCompactSpace (D i).slab.terminalRegularOpen := fun i =>
       isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (D i).slab.terminalRegularOpen.isOpen)
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel := {obj := fun i =>
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen DifferentialGeometry.Topology.Manifold.Background.ThreeModel (D i).slab.terminalRegularOpen.isOpen)
+    let X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel := {obj := fun i =>
       {M := (D i).slab.terminalRegularOpen, basepoint := (N i).center,
        metric := scaleMetric (N i).scale (N i).scale_pos (D i).terminal.metric}}
-    ∀ (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (f : ℕ → ℕ), StrictMono f →
-      ∀ Phi : PointedRiemannianConvergenceMaps X L f,
-      ∀ C : MetricConvergenceData Phi,
+    ∀ (L : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (f : ℕ → ℕ), StrictMono f →
+      ∀ Phi : Convergence.PointedRiemannianConvergenceMaps X L f,
+      ∀ C : Convergence.MetricConvergenceData Phi,
       (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) →
       MetricComplete L →
       (letI := L.topology; ConnectedSpace L.M) →
@@ -103,7 +106,7 @@ theorem exists_metric_line_of_pointed_horn_neck_limit
   let _ := L.charted
   let _ := L.smooth
   let sphere (i : ℕ) : Set (D i).slab.terminalRegularOpen :=
-    (P i).positiveHornMap (c i) (e i) '' range (fun y : Sphere 2 =>
+    (P i).positiveHornMap (c i) (e i) '' range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Theta i ⟨(y, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr (N i).delta_pos),
         inv_pos.mpr (N i).delta_pos⟩)
   have hbound (i : ℕ) : sphere i ⊆ riemannianClosedBallOf
@@ -114,7 +117,7 @@ theorem exists_metric_line_of_pointed_horn_neck_limit
     change riemannianEDistOf _ _ ((P i).horn (c i) (e i) _) ≤ _
     rw [heq]
     exact (N i).central_sphere_scaled_distance_le (hprecision i) hepsilon (horder i) y
-  apply exists_pointed_metric_line_of_eventual_minimizing_segments_intersecting_bounded_sets
+  apply Convergence.exists_pointed_metric_line_of_eventual_minimizing_segments_intersecting_bounded_sets
     C href hcomplete hconnected (fun k => sphere (f k)) (by norm_num : (0 : ℝ) ≤ 7)
     (fun k => hbound (f k))
   intro R hR
@@ -128,7 +131,7 @@ theorem exists_metric_line_of_pointed_horn_neck_limit
       inv_pos.mpr (N i).delta_pos⟩
   have hcenter : (P i).horn (c i) (e i) center.val = (N i).center := by
     exact (hTheta i _).trans (N i).marked
-  have hmem : center ∈ range (fun y : Sphere 2 =>
+  have hmem : center ∈ range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Theta i ⟨(y, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr (N i).delta_pos),
         inv_pos.mpr (N i).delta_pos⟩) := mem_range_self (N i).sphereMark
   obtain ⟨a, b, _, _, hdistA, hdistB, gamma, hstart, hend, _, _, hmin, hcut⟩ :=
@@ -143,4 +146,4 @@ theorem exists_metric_line_of_pointed_horn_neck_limit
   · change (riemannianEDistOf _ (N i).center (gamma _)).toReal = R
     rw [hend, ← hcenter, hdistB, ENNReal.toReal_ofReal hRpos.le]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

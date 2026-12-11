@@ -1,26 +1,30 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartCurve
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartCurve
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
+public import DifferentialGeometry.Analysis.ODE.Flow.Gluing
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Set Filter
-open scoped Manifold ContDiff Topology
+open _root_.Bundle Set Filter
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Analysis.ODE.Flow (exists_flow_on)
-open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.Geometry.Connection (trivToE trivFromE trivToE_trivFromE
-  trivFromE_trivToE)
+open DifferentialGeometry.Analysis.TimeInterval (RealTimeInterval)
+open DifferentialGeometry.Geometry.Connection (trivToE trivFromE)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-private theorem hasDerivAt_lPhase_fst (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x0 : M)
+private theorem hasDerivAt_lPhase_fst (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (x0 : M)
     {z : ℝ → E × E} {s : ℝ} (h : HasDerivAt z (lPhaseField S T x0 s (z s)) s) :
     HasDerivAt (fun r => (z r).1) (z s).2 s := by
   simpa [lPhaseField, Function.comp_def] using hasFDerivAt_fst.comp_hasDerivAt s h
@@ -53,8 +57,8 @@ private theorem eqOn_of_lPhaseCurve_eqOn (x0 : M) {z z' : ℝ → E × E} {U : S
   have hd' := (hz' s hs).1.congr_of_eventuallyEq (h1.eventuallyEq_of_mem (hU.mem_nhds hs))
   exact Prod.ext (h1 hs) ((hz s hs).1.unique hd')
 
-theorem exists_lPhaseFlow_of_regular (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x0 : M) {s0 : ℝ} (z0 : E × E)
+theorem exists_lPhaseFlow_of_regular (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x0 : M) {s0 : ℝ} (z0 : E × E)
     (hT : T - s0 ^ 2 ∈ D.regular) (hz0 : z0.1 ∈ interior (extChartAt I x0).target) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ W : Set (ℝ × (E × E)), IsOpen W ∧ (s0, z0) ∈ W ∧
       W ⊆ Ioo (s0 - ε) (s0 + ε) ×ˢ univ ∧
@@ -65,7 +69,7 @@ theorem exists_lPhaseFlow_of_regular (S : SolutionOn (I := I) (M := M) D)
           HasDerivAt (fun r => Ψ (p, r)) (lPhaseField S T x0 s (Ψ (p, s))) s ∧
             T - s ^ 2 ∈ D.regular ∧ (Ψ (p, s)).1 ∈ interior (extChartAt I x0).target := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let Ω : Set (ℝ × (E × E)) :=
     {p | T - p.1 ^ 2 ∈ D.regular ∧ p.2.1 ∈ interior (extChartAt I x0).target}
   have hΩ : IsOpen Ω :=
@@ -128,15 +132,15 @@ theorem exists_lPhaseFlow_of_regular (S : SolutionOn (I := I) (M := M) D)
       rw [hts]
     simpa [Function.comp_def, hval] using hsnd
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem isLRegularizedGeodesicOn_lRegularizedCurve (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x : M) (Z : TangentSpace I x) :
-    IsLRegularizedGeodesicOn S T (lRegularizedCurve S T x Z) (lRegularizedDomain S T x Z) := by
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem isLRegularizedGeodesicOn_lRegularizedCurve (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x : M) (Z : TangentSpace I x) :
+    IsLRegularizedGeodesicOn S D T (lRegularizedCurve S D T x Z) (lRegularizedDomain S D T x Z) := by
   intro r hr
   obtain ⟨J, hJ, hJc, h0J, hrJ, hα⟩ := lRegularizedChosen_spec S T x Z hr
   have heq := lRegularizedCurve_eqOn S hS T hJ hJc h0J hα
-  have hone : IsLRegularizedGeodesicOn S T (lRegularizedChosen S T x Z hr) {r} := by
+  have hone : IsLRegularizedGeodesicOn S D T (lRegularizedChosen S T x Z hr) {r} := by
     intro s hs
     rw [mem_singleton_iff.mp hs]
     exact hα.2.2 r hrJ
@@ -144,17 +148,17 @@ theorem isLRegularizedGeodesicOn_lRegularizedCurve (S : SolutionOn (I := I) (M :
   rw [mem_singleton_iff.mp hs]
   exact heq.eventuallyEq_of_mem (hJ.mem_nhds hrJ)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x0 : M) {α : ℝ → M} {J K : Set ℝ}
-    (hJ : IsOpen J) (hJc : IsPreconnected J) (hα : IsLRegularizedGeodesicOn S T α J)
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x0 : M) {α : ℝ → M} {J K : Set ℝ}
+    (hJ : IsOpen J) (hJc : IsPreconnected J) (hα : IsLRegularizedGeodesicOn S D T α J)
     {z : ℝ → E × E} (hK : IsOpen K) (hKc : IsPreconnected K)
     (hz : ∀ s ∈ K, HasDerivAt z (lPhaseField S T x0 s (z s)) s ∧ T - s ^ 2 ∈ D.regular ∧
       (z s).1 ∈ interior (extChartAt I x0).target)
     {s₁ : ℝ} (hs₁J : s₁ ∈ J) (hs₁K : s₁ ∈ K) (hsrc : α s₁ ∈ (chartAt H x0).source)
     (hzs₁ : z s₁ = (extChartAt I x0 (α s₁),
-      trivToE (I := I) x0 (α s₁) (lVelocity (I := I) α s₁))) :
+      trivToE (I := I) x0 (α s₁) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) α s₁))) :
     EqOn α (lPhaseCurve (I := I) x0 z) (J ∩ K) := by
   have hq := hasDerivAt_lPhase_fst S T x0 (hz s₁ hs₁K).1
   have hpos : α s₁ = lPhaseCurve (I := I) x0 z s₁ := by
@@ -166,50 +170,50 @@ theorem eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn (S : SolutionOn (I := I) (M
   have hbase : α s₁ ∈ (trivializationAt E (TangentSpace I) x0).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact hsrc
-  have hvel : lVelocity (I := I) α s₁ = lVelocity (I := I) (lPhaseCurve (I := I) x0 z) s₁ := by
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) α s₁ = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z) s₁ := by
     rw [lPhase_velocity (I := I) x0 z s₁ hq (hz s₁ hs₁K).2.2]
     change _ = trivFromE (I := I) x0 (lPhaseCurve (I := I) x0 z s₁) (z s₁).2
     rw [← hpos, hzs₁]
-    exact (trivFromE_trivToE (I := I) x0 hbase _).symm
+    exact ((trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase _).symm
   exact lRegularizedSolution_eqOn S hS T hJ hJc hs₁J hK hKc hs₁K hα
     (isLRegularizedGeodesicOn_lPhaseCurve S T x0 hK hz) hpos hvel
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem eqOn_lRegularizedCurve_lPhaseCurve (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x0 : M) {x : M} {Z : TangentSpace I x}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem eqOn_lRegularizedCurve_lPhaseCurve (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x0 : M) {x : M} {Z : TangentSpace I x}
     {z : ℝ → E × E} {K : Set ℝ} (hK : IsOpen K) (hKc : IsPreconnected K)
     (hz : ∀ s ∈ K, HasDerivAt z (lPhaseField S T x0 s (z s)) s ∧ T - s ^ 2 ∈ D.regular ∧
       (z s).1 ∈ interior (extChartAt I x0).target)
-    {s₁ : ℝ} (hs₁ : s₁ ∈ lRegularizedDomain S T x Z) (hs₁K : s₁ ∈ K)
-    (hsrc : lRegularizedCurve S T x Z s₁ ∈ (chartAt H x0).source)
-    (hzs₁ : z s₁ = (extChartAt I x0 (lRegularizedCurve S T x Z s₁),
-      trivToE (I := I) x0 (lRegularizedCurve S T x Z s₁)
-        (lVelocity (I := I) (lRegularizedCurve S T x Z) s₁))) :
-    EqOn (lRegularizedCurve S T x Z) (lPhaseCurve (I := I) x0 z)
-      (lRegularizedDomain S T x Z ∩ K) :=
+    {s₁ : ℝ} (hs₁ : s₁ ∈ lRegularizedDomain S D T x Z) (hs₁K : s₁ ∈ K)
+    (hsrc : lRegularizedCurve S D T x Z s₁ ∈ (chartAt H x0).source)
+    (hzs₁ : z s₁ = (extChartAt I x0 (lRegularizedCurve S D T x Z s₁),
+      trivToE (I := I) x0 (lRegularizedCurve S D T x Z s₁)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lRegularizedCurve S D T x Z) s₁))) :
+    EqOn (lRegularizedCurve S D T x Z) (lPhaseCurve (I := I) x0 z)
+      (lRegularizedDomain S D T x Z ∩ K) :=
   eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn S hS T x0 (lRegularizedDomain_isOpen S T x Z)
     (lRegularizedDomain_preconn S T x Z) (isLRegularizedGeodesicOn_lRegularizedCurve S hS T x Z)
     hK hKc hz hs₁ hs₁K hsrc hzs₁
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem eqOn_lRegularizedCurve_lPhaseCurve_of_initial (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : ℝ} (hT : T ∈ D.regular) (x0 : M) {x : M}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem eqOn_lRegularizedCurve_lPhaseCurve_of_initial (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) {T : ℝ} (hT : T ∈ D.regular) (x0 : M) {x : M}
     {Z : TangentSpace I x} {z : ℝ → E × E} {K : Set ℝ} (hK : IsOpen K) (hKc : IsPreconnected K)
     (hz : ∀ s ∈ K, HasDerivAt z (lPhaseField S T x0 s (z s)) s ∧ T - s ^ 2 ∈ D.regular ∧
       (z s).1 ∈ interior (extChartAt I x0).target)
     (h0K : (0 : ℝ) ∈ K) (hsrc : x ∈ (chartAt H x0).source)
     (hz0 : z 0 = (extChartAt I x0 x, trivToE (I := I) x0 x ((2 : ℝ) • Z))) :
-    EqOn (lRegularizedCurve S T x Z) (lPhaseCurve (I := I) x0 z)
-      (lRegularizedDomain S T x Z ∩ K) := by
+    EqOn (lRegularizedCurve S D T x Z) (lPhaseCurve (I := I) x0 z)
+      (lRegularizedDomain S D T x Z ∩ K) := by
   refine eqOn_lRegularizedCurve_lPhaseCurve S hS T x0 hK hKc hz
     (zero_mem_lRegularizedDomain S hS T x Z hT) h0K (by rw [lRegularizedCurve_zero]; exact hsrc) ?_
   rw [hz0, lRegularizedCurve_velocity_zero S hS T x Z hT, lRegularizedCurve_zero]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem lPhaseState_eqOn (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem lPhaseState_eqOn (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : ℝ) (x0 : M) {z z' : ℝ → E × E} {K K' : Set ℝ} (hK : IsOpen K) (hKc : IsPreconnected K)
     (hz : ∀ s ∈ K, HasDerivAt z (lPhaseField S T x0 s (z s)) s ∧ T - s ^ 2 ∈ D.regular ∧
       (z s).1 ∈ interior (extChartAt I x0).target)
@@ -230,11 +234,11 @@ theorem lPhaseState_eqOn (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn
     exact hsrc
   have hzs₁ : z s₁ = (extChartAt I x0 (lPhaseCurve (I := I) x0 z' s₁),
       trivToE (I := I) x0 (lPhaseCurve (I := I) x0 z' s₁)
-        (lVelocity (I := I) (lPhaseCurve (I := I) x0 z') s₁)) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z') s₁)) := by
     rw [h]
     refine Prod.ext ((extChartAt I x0).right_inv htgt).symm ?_
     rw [lPhase_velocity (I := I) x0 z' s₁ hq' hint']
-    exact (trivToE_trivFromE (I := I) x0 hbase _).symm
+    exact ((trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hbase _).symm
   have hc := eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn S hS T x0 hK' hKc'
     (isLRegularizedGeodesicOn_lPhaseCurve S T x0 hK' hz') hK hKc hz hs₁K' hs₁K hsrc hzs₁
   exact eqOn_of_lPhaseCurve_eqOn x0 (hK.inter hK')
@@ -242,8 +246,8 @@ theorem lPhaseState_eqOn (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn
     (fun s hs => ⟨hasDerivAt_lPhase_fst S T x0 (hz' s hs.2).1, (hz' s hs.2).2.2⟩)
     (fun s hs => (hc ⟨hs.2, hs.1⟩).symm)
 
-theorem lPhaseFlow_comp_eqOn (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x0 : M) {W₁ W₂ : Set (ℝ × (E × E))}
+theorem lPhaseFlow_comp_eqOn (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x0 : M) {W₁ W₂ : Set (ℝ × (E × E))}
     {L₁ L₂ : Set ℝ} (hL₁ : IsOpen L₁) (hL₁c : IsPreconnected L₁) (hL₂ : IsOpen L₂)
     (hL₂c : IsPreconnected L₂) {Ψ₁ Ψ₂ : (ℝ × (E × E)) × ℝ → E × E}
     (hΨ₁d : ∀ p ∈ W₁, ∀ s ∈ L₁,
@@ -256,12 +260,17 @@ theorem lPhaseFlow_comp_eqOn (S : SolutionOn (I := I) (M := M) D)
     {p : ℝ × (E × E)} (hp : p ∈ W₁) {s₁ : ℝ} (hs₁ : s₁ ∈ L₁ ∩ L₂)
     (hq : (s₁, Ψ₁ (p, s₁)) ∈ W₂) :
     EqOn (fun s => Ψ₂ ((s₁, Ψ₁ (p, s₁)), s)) (fun s => Ψ₁ (p, s)) (L₁ ∩ L₂) := by
-  have h := lPhaseState_eqOn S hS T x0 hL₂ hL₂c (hΨ₂d _ hq) hL₁ hL₁c (hΨ₁d p hp) hs₁.2 hs₁.1
-    (hΨ₂0 _ hq)
-  exact fun s hs => h ⟨hs.2, hs.1⟩
+  exact DifferentialGeometry.Analysis.ODE.eqOn_of_localFlow_eq_initial
+    hL₁ hL₁c hL₂ hL₂c
+    (fun p hp s hs => (hΨ₁d p hp s hs).1)
+    (fun q hq s hs => (hΨ₂d q hq s hs).1)
+    (fun q hq s hs => by
+      obtain ⟨_, hreg, hint⟩ := hΨ₂d q hq s hs
+      exact (lPhaseField_smoothAt S hS T x0 hreg hint).of_le (by norm_num))
+    hp hs₁ hq (hΨ₂0 _ hq)
 
-theorem exists_lPhaseFlow_union (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) (x0 : M) {W₁ W₂ : Set (ℝ × (E × E))}
+theorem exists_lPhaseFlow_union (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) (x0 : M) {W₁ W₂ : Set (ℝ × (E × E))}
     (hW₁ : IsOpen W₁) (hW₂ : IsOpen W₂) {L₁ L₂ : Set ℝ} (hL₁ : IsOpen L₁)
     (hL₁c : IsPreconnected L₁) (hL₂ : IsOpen L₂) (hL₂c : IsPreconnected L₂)
     {Ψ₁ Ψ₂ : (ℝ × (E × E)) × ℝ → E × E} (hΨ₁sm : ContDiffOn ℝ ∞ Ψ₁ (W₁ ×ˢ L₁))
@@ -282,72 +291,29 @@ theorem exists_lPhaseFlow_union (S : SolutionOn (I := I) (M := M) D)
           ∀ s ∈ L₁ ∪ L₂,
             HasDerivAt (fun r => Ψ (p, r)) (lPhaseField S T x0 s (Ψ (p, s))) s ∧
               T - s ^ 2 ∈ D.regular ∧ (Ψ (p, s)).1 ∈ interior (extChartAt I x0).target := by
-  classical
-  let W : Set (ℝ × (E × E)) := {p | p ∈ W₁ ∧ (s₁, Ψ₁ (p, s₁)) ∈ W₂}
-  let a : ℝ × (E × E) → ℝ × (E × E) := fun p => (s₁, Ψ₁ (p, s₁))
-  have ha : ContDiffOn ℝ ∞ a W₁ :=
-    contDiffOn_const.prodMk
-      (hΨ₁sm.comp (contDiffOn_id.prodMk contDiffOn_const) fun p hp => ⟨hp, hs₁.1⟩)
-  have hWo : IsOpen W := ha.continuousOn.isOpen_inter_preimage hW₁ hW₂
-  let Ψ : (ℝ × (E × E)) × ℝ → E × E := fun q => if q.2 ∈ L₁ then Ψ₁ q else Ψ₂ (a q.1, q.2)
-  have h1 : ∀ q : (ℝ × (E × E)) × ℝ, q.2 ∈ L₁ → Ψ q = Ψ₁ q := fun q hq => ite_eq_left hq
-  have h2 : ∀ q : (ℝ × (E × E)) × ℝ, q.1 ∈ W → q.2 ∈ L₂ → Ψ q = Ψ₂ (a q.1, q.2) := by
-    intro q hq hq2
-    by_cases h : q.2 ∈ L₁
-    · rw [h1 q h]
-      exact (lPhaseFlow_comp_eqOn S hS T x0 hL₁ hL₁c hL₂ hL₂c hΨ₁d hΨ₂0 hΨ₂d hq.1 hs₁ hq.2
-        ⟨h, hq2⟩).symm
-    · exact ite_eq_right h
-  have hG : ContDiffOn ℝ ∞ (fun q : (ℝ × (E × E)) × ℝ => Ψ₂ (a q.1, q.2)) (W ×ˢ L₂) :=
-    hΨ₂sm.comp ((ha.comp contDiffOn_fst fun q hq => hq.1.1).prodMk contDiffOn_snd)
-      fun q hq => ⟨hq.1.2, hq.2⟩
-  have hA : ContDiffOn ℝ ∞ Ψ (W ×ˢ L₁) :=
-    (hΨ₁sm.mono (prod_mono (fun p hp => hp.1) subset_rfl)).congr fun q hq => h1 q hq.2
-  have hB : ContDiffOn ℝ ∞ Ψ (W ×ˢ L₂) := hG.congr fun q hq => h2 q hq.1 hq.2
-  refine ⟨hWo, Ψ, ?_, ?_⟩
-  · intro q hq
-    rcases hq.2 with h | h
-    · exact ((hA q ⟨hq.1, h⟩).contDiffAt ((hWo.prod hL₁).mem_nhds ⟨hq.1, h⟩)).contDiffWithinAt
-    · exact ((hB q ⟨hq.1, h⟩).contDiffAt ((hWo.prod hL₂).mem_nhds ⟨hq.1, h⟩)).contDiffWithinAt
+  obtain ⟨hWo, Ψ, hΨsm, hΨ⟩ :=
+    DifferentialGeometry.Analysis.ODE.exists_localFlow_union hW₁ hW₂ hL₁ hL₁c hL₂ hL₂c
+      hΨ₁sm (fun p hp s hs => (hΨ₁d p hp s hs).1) hΨ₂0 hΨ₂sm
+      (fun q hq s hs => (hΨ₂d q hq s hs).1)
+      (fun q hq s hs => by
+        obtain ⟨_, hreg, hint⟩ := hΨ₂d q hq s hs
+        exact (lPhaseField_smoothAt S hS T x0 hreg hint).of_le (by norm_num))
+      hs₁
+  refine ⟨hWo, Ψ, hΨsm, ?_⟩
   intro p hp₁ hp₂
-  have hp : p ∈ W := ⟨hp₁, hp₂⟩
-  refine ⟨fun s hs => h1 (p, s) hs, fun s hs => h2 (p, s) hp hs, ?_⟩
+  obtain ⟨h1, h2, hd⟩ := hΨ p hp₁ hp₂
+  refine ⟨h1, h2, ?_⟩
   intro s hs
-  rcases hs with h | h
-  · obtain ⟨hd, hreg, hint⟩ := hΨ₁d p hp₁ s h
-    have heq : (fun r => Ψ (p, r)) =ᶠ[𝓝 s] fun r => Ψ₁ (p, r) :=
-      eventuallyEq_of_mem (hL₁.mem_nhds h) fun r hr => h1 (p, r) hr
-    rw [h1 (p, s) h]
-    exact ⟨hd.congr_of_eventuallyEq heq, hreg, hint⟩
-  · obtain ⟨hd, hreg, hint⟩ := hΨ₂d (a p) hp₂ s h
-    have heq : (fun r => Ψ (p, r)) =ᶠ[𝓝 s] fun r => Ψ₂ (a p, r) :=
-      eventuallyEq_of_mem (hL₂.mem_nhds h) fun r hr => h2 (p, r) hp hr
-    rw [h2 (p, s) hp h]
-    exact ⟨hd.congr_of_eventuallyEq heq, hreg, hint⟩
+  rcases hs with hs1 | hs2
+  · obtain ⟨_, hreg, hint⟩ := hΨ₁d p hp₁ s hs1
+    exact ⟨hd s (Or.inl hs1), hreg, by rw [h1 s hs1]; exact hint⟩
+  · obtain ⟨_, hreg, hint⟩ := hΨ₂d _ hp₂ s hs2
+    exact ⟨hd s (Or.inr hs2), hreg, by rw [h2 s hs2]; exact hint⟩
 
-omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem contDiffOn_extChartAt_coordChange_prod_fderiv (x0 x1 : M) :
-    ContDiffOn ℝ ∞ (fun z : E × E => (extChartAt I x1 ((extChartAt I x0).symm z.1),
-      fderiv ℝ (extChartAt I x1 ∘ (extChartAt I x0).symm) z.1 z.2))
-      {z | z.1 ∈ (extChartAt I x0).target ∧
-        (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} := by
-  let O : Set E :=
-    {y | y ∈ (extChartAt I x0).target ∧ (extChartAt I x0).symm y ∈ (extChartAt I x1).source}
-  have hO : IsOpen O :=
-    (continuousOn_extChartAt_symm x0).isOpen_inter_preimage (isOpen_extChartAt_target x0)
-      (isOpen_extChartAt_source x1)
-  have hφ : ContDiffOn ℝ ∞ (extChartAt I x1 ∘ (extChartAt I x0).symm) O :=
-    (contDiffOn_ext_coord_change (I := I) (n := ∞) x1 x0).mono fun y hy => ⟨hy.1, hy.2⟩
-  have hmaps : MapsTo (Prod.fst : E × E → E)
-      {z | z.1 ∈ (extChartAt I x0).target ∧
-        (extChartAt I x0).symm z.1 ∈ (extChartAt I x1).source} O := fun z hz => hz
-  exact (hφ.comp contDiffOn_fst hmaps).prodMk
-    (((hφ.fderiv_of_isOpen hO (by simp)).comp contDiffOn_fst hmaps).clm_apply contDiffOn_snd)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem eqOn_lPhaseCurve_of_coordChange (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) {x0 x1 : M} {z₀ z₁ : ℝ → E × E} {K₀ K₁ : Set ℝ}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem eqOn_lPhaseCurve_of_coordChange (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) {x0 x1 : M} {z₀ z₁ : ℝ → E × E} {K₀ K₁ : Set ℝ}
     (hK₀ : IsOpen K₀) (hK₀c : IsPreconnected K₀)
     (hz₀ : ∀ s ∈ K₀, HasDerivAt z₀ (lPhaseField S T x0 s (z₀ s)) s ∧ T - s ^ 2 ∈ D.regular ∧
       (z₀ s).1 ∈ interior (extChartAt I x0).target)
@@ -380,15 +346,15 @@ theorem eqOn_lPhaseCurve_of_coordChange (S : SolutionOn (I := I) (M := M) D)
     exact ((extChartAt I x1).left_inv hr).symm
   have hpos : lPhaseCurve (I := I) x0 z₀ s₁ = lPhaseCurve (I := I) x1 z₁ s₁ :=
     hgerm.eq_of_nhds.trans (congrArg (fun q : E × E => (extChartAt I x1).symm q.1) hw)
-  have hvel : lVelocity (I := I) (lPhaseCurve (I := I) x0 z₀) s₁ =
-      lVelocity (I := I) (lPhaseCurve (I := I) x1 z₁) s₁ := by
-    have h1 : lVelocity (I := I) (lPhaseCurve (I := I) x0 z₀) s₁ =
-        lVelocity (I := I) (lPhaseCurve (I := I) x1 w) s₁ := by
-      simp only [lVelocity]
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z₀) s₁ =
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x1 z₁) s₁ := by
+    have h1 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x0 z₀) s₁ =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x1 w) s₁ := by
+      simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity]
       rw [hgerm.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I)]
       rfl
-    have h2 : lVelocity (I := I) (lPhaseCurve (I := I) x1 w) s₁ =
-        lVelocity (I := I) (lPhaseCurve (I := I) x1 z₁) s₁ := by
+    have h2 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x1 w) s₁ =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (lPhaseCurve (I := I) x1 z₁) s₁ := by
       rw [lPhase_velocity (I := I) x1 w s₁ hwq hwint, lPhase_velocity (I := I) x1 z₁ s₁
         (hasDerivAt_lPhase_fst S T x1 (hz₁ s₁ hs₁₁).1) (hz₁ s₁ hs₁₁).2.2]
       change trivFromE (I := I) x1 ((extChartAt I x1).symm (w s₁).1) (w s₁).2 =
@@ -399,10 +365,10 @@ theorem eqOn_lPhaseCurve_of_coordChange (S : SolutionOn (I := I) (M := M) D)
     (isLRegularizedGeodesicOn_lPhaseCurve S T x0 hK₀ hz₀)
     (isLRegularizedGeodesicOn_lPhaseCurve S T x1 hK₁ hz₁) hpos hvel
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem lPhaseState_eq_coordChange (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : ℝ) {x0 x1 : M} {z₀ z₁ : ℝ → E × E} {K₀ K₁ : Set ℝ}
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem lPhaseState_eq_coordChange (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : ℝ) {x0 x1 : M} {z₀ z₁ : ℝ → E × E} {K₀ K₁ : Set ℝ}
     (hK₀ : IsOpen K₀) (hK₀c : IsPreconnected K₀)
     (hz₀ : ∀ s ∈ K₀, HasDerivAt z₀ (lPhaseField S T x0 s (z₀ s)) s ∧ T - s ^ 2 ∈ D.regular ∧
       (z₀ s).1 ∈ interior (extChartAt I x0).target)
@@ -437,4 +403,4 @@ theorem lPhaseState_eq_coordChange (S : SolutionOn (I := I) (M := M) D)
     eventuallyEq_of_mem ((hK₀.inter hK₁).mem_nhds hs) fun r hr => hfst r hr
   exact (hasDerivAt_lPhase_fst S T x1 (hz₁ s hs.2).1).unique (hd.congr_of_eventuallyEq heq)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

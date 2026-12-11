@@ -1,20 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornRadialNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornRadialLevel
+
+@[expose] public section
+
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
 
-def RadialLevelCalibration {X : Type*} [PseudoMetricSpace X] (level : ℕ → Set X) (endpoint : X)
+def _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RadialLevelCalibration {X : Type*} [PseudoMetricSpace X] (level : ℕ → Set X) (endpoint : X)
     (rho : ℕ → ℝ) : Prop :=
   (∀ i, 0 < rho i) ∧
     (∀ i, ∀ x : X, dist x endpoint < rho i → x ∈ level i) ∧
@@ -22,9 +27,9 @@ def RadialLevelCalibration {X : Type*} [PseudoMetricSpace X] (level : ℕ → Se
     (∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
       (1 + e / 2) * rho i ≤ rho j ∧ rho j < (1 + e) * rho i)
 
-theorem radialNesting_of_radialLevelCalibration {X : Type*} [PseudoMetricSpace X]
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.radialNesting_of_radialLevelCalibration {X : Type*} [PseudoMetricSpace X]
     {level : ℕ → Set X} {endpoint : X} {rho : ℕ → ℝ}
-    (h : RadialLevelCalibration level endpoint rho) :
+    (h : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RadialLevelCalibration level endpoint rho) :
     ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
       {x : X | dist x endpoint < (1 + e / 2) * rho i} ⊆ level j ∧
         level j ⊆ {x : X | dist x endpoint < (1 + e) * rho i} := by
@@ -35,18 +40,18 @@ theorem radialNesting_of_radialLevelCalibration {X : Type*} [PseudoMetricSpace X
   exact ⟨j, fun x hx => hinner j x (lt_of_lt_of_le hx hlo),
     fun x hx => lt_of_le_of_lt (houter j x hx) hhi⟩
 
-variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3 ∞ W]
+variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W]
 
-def SubendRadialLevelCalibration (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+def _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.SubendRadialLevelCalibration (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
     (rho : ℕ → ℝ) : Prop :=
-  RadialLevelCalibration (fun i => (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RadialLevelCalibration (fun i => (fun x : W => (x : UniformSpace.Completion W)) '' H.subend i)
     H.endpoint rho
 
-theorem subendRadialNesting_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric I3 W}
-    {H : FiniteHorn g} {rho : ℕ → ℝ} (h : SubendRadialLevelCalibration g H rho) :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.subendRadialNesting_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    {H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g} {rho : ℕ → ℝ} (h : SubendRadialLevelCalibration g H rho) :
     SubendRadialNesting g H rho := by
   intro e he he10
-  filter_upwards [radialNesting_of_radialLevelCalibration h e he he10] with i hi
+  filter_upwards [DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.radialNesting_of_radialLevelCalibration h e he he10] with i hi
   obtain ⟨j, hsub, hsup⟩ := hi
   exact ⟨j, fun x hx => by
       obtain ⟨y, hy, hyx⟩ := hsub hx
@@ -54,14 +59,14 @@ theorem subendRadialNesting_of_subendRadialLevelCalibration {g : SmoothRiemannia
       exact hy,
     fun x hx => hsup ⟨x, hx, rfl⟩⟩
 
-theorem tendsto_zero_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric I3 W}
-    {H : FiniteHorn g} {rho : ℕ → ℝ} (h : SubendRadialLevelCalibration g H rho) :
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.tendsto_zero_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    {H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g} {rho : ℕ → ℝ} (h : SubendRadialLevelCalibration g H rho) :
     Filter.Tendsto rho Filter.atTop (nhds 0) := by
   rw [Metric.tendsto_atTop]
   intro eps heps
   have hbase : 0 < min eps H.axial.length / 2 :=
     half_pos (lt_min heps H.axial.length_pos)
-  obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H
+  obtain ⟨j, hj⟩ := DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_subend_radial_small g H
     (eta := min eps H.axial.length / 2) hbase
   refine ⟨j, fun k hk => ?_⟩
   have hmono : H.subend k ⊆ H.subend j := antitone_nat_of_succ_le H.nested hk
@@ -91,23 +96,17 @@ theorem tendsto_zero_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric
     linarith
   linarith
 
-def raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) : ℝ :=
+def _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.raySubendScale (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
+    (ray : Geometry.EndRay H.endpoint) (i : ℕ) : ℝ :=
   sSup {R : ℝ | R ≤ ray.length ∧
     ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i}
 
-private theorem bddAbove_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) :
-    BddAbove {R : ℝ | R ≤ ray.length ∧
-      ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i} :=
-  ⟨ray.length, fun _ hR => hR.1⟩
-
-private theorem exists_pos_mem_raySubendScale (g : SmoothRiemannianMetric I3 W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (i : ℕ) :
+private theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.exists_pos_mem_raySubendScale (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (i : ℕ) :
     ∃ R ∈ {R : ℝ | R ≤ ray.length ∧
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R →
         x ∈ H.subend i}, 0 < R := by
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
+  obtain ⟨delta, hdelta, hball⟩ := DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_ball_subset_subend g H i
   refine ⟨min delta ray.length / 2, ⟨?_, ?_⟩, half_pos (lt_min hdelta ray.length_pos)⟩
   · have := min_le_right delta ray.length
     linarith [ray.length_pos]
@@ -116,16 +115,9 @@ private theorem exists_pos_mem_raySubendScale (g : SmoothRiemannianMetric I3 W)
       have := min_le_left delta ray.length
       linarith))
 
-private theorem nonempty_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) :
-    {R : ℝ | R ≤ ray.length ∧
-      ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R →
-        x ∈ H.subend i}.Nonempty :=
-  (exists_pos_mem_raySubendScale g H ray i).imp (fun _ hR => hR.1)
-
-private theorem subend_nonempty (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) : (H.subend i).Nonempty := by
-  obtain ⟨delta, hdelta, hball⟩ := finiteHorn_ball_subset_subend g H i
+private theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.subend_nonempty (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
+    (ray : Geometry.EndRay H.endpoint) (i : ℕ) : (H.subend i).Nonempty := by
+  obtain ⟨delta, hdelta, hball⟩ := DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_ball_subset_subend g H i
   have hmem : min delta ray.length / 2 ∈ Set.Ioc (0 : ℝ) ray.length := by
     refine ⟨half_pos (lt_min hdelta ray.length_pos), ?_⟩
     have := min_le_right delta ray.length
@@ -135,28 +127,28 @@ private theorem subend_nonempty (g : SmoothRiemannianMetric I3 W) (H : FiniteHor
   have := min_le_left delta ray.length
   linarith
 
-theorem raySubendScale_pos (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) : 0 < raySubendScale g H ray i := by
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.raySubendScale_pos (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
+    (ray : Geometry.EndRay H.endpoint) (i : ℕ) : 0 < raySubendScale g H ray i := by
   obtain ⟨R, hR, hRpos⟩ := exists_pos_mem_raySubendScale g H ray i
-  exact lt_of_lt_of_le hRpos (le_csSup (bddAbove_raySubendScale g H ray i) hR)
+  exact lt_of_lt_of_le hRpos (le_csSup (raySubendScale_set_bddAbove g H ray i) hR)
 
-theorem raySubendScale_le_length (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) : raySubendScale g H ray i ≤ ray.length :=
-  csSup_le (nonempty_raySubendScale g H ray i) (fun _ hR => hR.1)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.raySubendScale_le_length (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
+    (ray : Geometry.EndRay H.endpoint) (i : ℕ) : raySubendScale g H ray i ≤ ray.length :=
+  csSup_le (raySubendScale_set_nonempty g H ray i) (fun _ hR => hR.1)
 
-theorem mem_subend_of_lt_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (i : ℕ) {x : W}
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.mem_subend_of_lt_raySubendScale (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
+    (ray : Geometry.EndRay H.endpoint) (i : ℕ) {x : W}
     (hx : dist (x : UniformSpace.Completion W) H.endpoint < raySubendScale g H ray i) :
     x ∈ H.subend i := by
-  obtain ⟨R, hR, hxR⟩ := (lt_csSup_iff (bddAbove_raySubendScale g H ray i)
-    (nonempty_raySubendScale g H ray i)).mp hx
+  obtain ⟨R, hR, hxR⟩ := (lt_csSup_iff (raySubendScale_set_bddAbove g H ray i)
+    (raySubendScale_set_nonempty g H ray i)).mp hx
   exact hR.2 x hxR
 
-theorem raySubendScale_le_of_subend_subset_ball (g : SmoothRiemannianMetric I3 W)
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (i : ℕ) {R : ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.raySubendScale_le_of_subend_subset_ball (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W)
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (i : ℕ) {R : ℝ}
     (hsub : H.subend i ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R}) :
     raySubendScale g H ray i ≤ R := by
-  refine csSup_le (nonempty_raySubendScale g H ray i) (fun R' hR' => ?_)
+  refine csSup_le (raySubendScale_set_nonempty g H ray i) (fun R' hR' => ?_)
   by_contra hcon
   have hlt : R < R' := lt_of_not_ge hcon
   have hRpos : 0 < R := by
@@ -177,12 +169,12 @@ theorem raySubendScale_le_of_subend_subset_ball (g : SmoothRiemannianMetric I3 W
     linarith
   · linarith [hR'.1, not_lt.mp hcase]
 
-theorem tendsto_raySubendScale_zero (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) :
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.tendsto_raySubendScale_zero (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W) (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
+    (ray : Geometry.EndRay H.endpoint) :
     Filter.Tendsto (fun i => raySubendScale g H ray i) Filter.atTop (nhds 0) := by
   rw [Metric.tendsto_atTop]
   intro eps heps
-  obtain ⟨j, hj⟩ := finiteHorn_subend_radial_small g H (half_pos heps)
+  obtain ⟨j, hj⟩ := DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finiteHorn_subend_radial_small g H (half_pos heps)
   refine ⟨j, fun k hk => ?_⟩
   have hmono : H.subend k ⊆ H.subend j := antitone_nat_of_succ_le H.nested hk
   have hle : raySubendScale g H ray k ≤ eps / 2 :=
@@ -191,8 +183,8 @@ theorem tendsto_raySubendScale_zero (g : SmoothRiemannianMetric I3 W) (H : Finit
   rw [Real.dist_eq, sub_zero, abs_of_pos hpos]
   linarith
 
-theorem exists_raySubendScale_of_subendRadialNesting {g : SmoothRiemannianMetric I3 W}
-    {H : FiniteHorn g} {ray : EndRay H.endpoint} {d : ℕ → ℝ}
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.exists_raySubendScale_of_subendRadialNesting {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    {H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g} {ray : Geometry.EndRay H.endpoint} {d : ℕ → ℝ}
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length) (hnest : SubendRadialNesting g H d) :
     ∀ e : ℝ, 0 < e → e < 1 / 10 → ∀ᶠ i in Filter.atTop, ∃ j : ℕ,
       d i ≤ raySubendScale g H ray j ∧ raySubendScale g H ray j ≤ (1 + e) * d i := by
@@ -204,7 +196,7 @@ theorem exists_raySubendScale_of_subendRadialNesting {g : SmoothRiemannianMetric
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend j} :=
     ⟨min_le_right _ _, fun x hx => hsub (lt_of_lt_of_le hx (min_le_left _ _))⟩
   have hle : min ((1 + e / 2) * d i) ray.length ≤ raySubendScale g H ray j :=
-    le_csSup (bddAbove_raySubendScale g H ray j) hRmem
+    le_csSup (raySubendScale_set_bddAbove g H ray j) hRmem
   have hdi : 0 < d i := (hd i).1
   have hdle : d i ≤ ray.length := (hd i).2
   have h1 : d i ≤ (1 + e / 2) * d i := by nlinarith
@@ -212,14 +204,14 @@ theorem exists_raySubendScale_of_subendRadialNesting {g : SmoothRiemannianMetric
   linarith
 
 variable [SigmaCompactSpace W] in
-theorem finite_horn_barriers_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric I3 W}
-    (H : FiniteHorn g) (ray : EndRay H.endpoint) (rho : ℕ → ℝ)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.finite_horn_barriers_of_subendRadialLevelCalibration {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W}
+    (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (rho : ℕ → ℝ)
     (hd : ∀ i, rho i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto rho Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (rho i)) * rho i ^ 2)
       Filter.atTop Filter.atTop)
-    (h : SubendRadialLevelCalibration g H rho) : Nonempty (HornBarriers H ray rho) :=
+    (h : SubendRadialLevelCalibration g H rho) : Nonempty (DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.HornBarriers H ray rho) :=
   finite_horn_barriers_of_subendRadialNesting H ray rho hd hzero hlarge
-    (subendRadialNesting_of_subendRadialLevelCalibration h)
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.subendRadialNesting_of_subendRadialLevelCalibration h)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

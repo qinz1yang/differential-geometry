@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductBlowdownRecognition
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottCriterion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottCriterion
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductBlowdownRecognition
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X C : Type*} [mX : MetricSpace X] [ProperSpace X] [MetricSpace C] [ProperSpace C]
 
@@ -17,7 +20,7 @@ theorem PointedGHConverges.exists_isometryEquiv_real_of_unbounded_components
     (hlim : Tendsto c atTop (𝓝 0))
     (h : @PointedGHConverges (fun _ : ℕ => X)
       (fun n => mX.rescale (c n) (hc n)) C _ (fun _ => p) q)
-    (hcomp : fourPointComparison 0 (univ : Set X))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set X))
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
@@ -27,7 +30,7 @@ theorem PointedGHConverges.exists_isometryEquiv_real_of_unbounded_components
     (hab : connectedComponentIn Kᶜ a ≠ connectedComponentIn Kᶜ b) :
     ∃ e : C ≃ᵢ ℝ, e q = 0 := by
   obtain ⟨Y, mY, _, e, hcompact, _⟩ :=
-    exists_isometryEquiv_real_prod_compact_of_unbounded_components hcomp hsegments hK ha hb hab
+    Comparison.exists_isometryEquiv_real_prod_compact_of_unbounded_components hcomp hsegments hK ha hb hab
   let := mY
   let := hcompact
   exact h.exists_isometryEquiv_of_rescaled_normed_product hc hlim e isCompact_univ.isBounded
@@ -35,9 +38,9 @@ theorem PointedGHConverges.exists_isometryEquiv_real_of_unbounded_components
 theorem exists_isometryEquiv_real_of_rescaled_approximations
     (p : X) (q : C)
     (happrox : ∀ δ : ℝ, 0 < δ → δ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-      R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox X C
+      R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApproximation.KleinerLottApprox X C
         (mX.rescale R⁻¹ (inv_pos.mpr hR)) _ p q δ))
-    (hcomp : fourPointComparison 0 (univ : Set X))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set X))
     (hsegments : ∀ x y : X, ∃ f : Icc (0 : ℝ) 1 → X,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
@@ -60,4 +63,4 @@ theorem exists_isometryEquiv_real_of_rescaled_approximations
     exact hR₀ (n + 1) (by linarith) (by positivity)
   exact h.exists_isometryEquiv_real_of_unbounded_components hc hc0 hcomp hsegments hK ha hb hab
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

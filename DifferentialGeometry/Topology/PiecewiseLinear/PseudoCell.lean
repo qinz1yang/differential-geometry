@@ -3,21 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell.Defs
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 section Cells
-
-def IsOpenTopologicalCell (n : ℕ) {X : Type*} [TopologicalSpace X] (U : Set X) : Prop :=
-  Nonempty (U ≃ₜ Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1)
-
-def IsTopologicalSphere (n : ℕ) {X : Type*} [TopologicalSpace X] (J : Set X) : Prop :=
-  Nonempty (J ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
 
 structure IsPseudoCell (Ec Eint Ebd : Set (EuclideanSpace ℝ (Fin 3)))
     (P : EuclideanSpace ℝ (Fin 3)) : Prop where
@@ -28,6 +25,16 @@ structure IsPseudoCell (Ec Eint Ebd : Set (EuclideanSpace ℝ (Fin 3)))
   closureEq : closure Eint = Eint ∪ Ebd
   centerMem : P ∈ Eint
   regular : IsLocallyPolyhedral (Eint \ {P})
+
+namespace PseudoCellData
+
+theorem toIsPseudoCell (d : PseudoCellData) (hcarrierEq : d.carrierEq) (hisOpenCell : d.isOpenCell)
+    (hisSphere : d.isSphere) (hdisjointRim : d.disjointRim) (hclosureEq : d.closureEq)
+    (hcenterMem : d.centerMem) (hregular : d.regular) :
+    IsPseudoCell d.Ec d.Eint d.Ebd d.P :=
+  ⟨hcarrierEq, hisOpenCell, hisSphere, hdisjointRim, hclosureEq, hcenterMem, hregular⟩
+
+end PseudoCellData
 
 end Cells
 
@@ -276,6 +283,47 @@ structure IsHandleDecompositionOfTube
   handleNonEdge : ∀ u ∈ K.vertices, ∀ v ∈ K.vertices, u ≠ v →
     ({u, v} : Finset _) ∉ K.faces → Cpp u ∩ Cpp v = ∅
 
+namespace TubeData
+
+theorem toIsTube (d : TubeData) (hfacesFinite : d.facesFinite)
+    (honeDimensional : d.oneDimensional) (hhasEdge : d.hasEdge)
+    (hisNeighborhood : d.isNeighborhood) (hderivedModel : d.derivedModel) (hdualBall : d.dualBall)
+    (hsplitCell : d.splitCell) (hunionEq : d.unionEq) (hsplitProper : d.splitProper)
+    (hsplitSeparates : d.splitSeparates) (hfreeFaceConnected : d.freeFaceConnected)
+    (hisEmbedding : d.isEmbedding) (himageEq : d.imageEq) :
+    IsTube d.K d.N d.C d.D d.Dbd d.h d.N' :=
+  ⟨hfacesFinite, honeDimensional, hhasEdge, hisNeighborhood, hderivedModel, hdualBall, hsplitCell,
+    hunionEq, hsplitProper, hsplitSeparates, hfreeFaceConnected, hisEmbedding, himageEq⟩
+
+end TubeData
+
+namespace TubeHandleData
+
+def pseudoCell (d : TubeHandleData) : Prop :=
+  ∀ e ∈ d.tube.K.faces, e.card = 2 →
+    IsPseudoCell (d.Ec e) (d.Eint e) (d.Ebd e) (d.tube.h (e.centroid ℝ id))
+
+theorem toIsHandleDecompositionOfTube (d : TubeHandleData) (hfacesFinite : d.tube.facesFinite)
+    (honeDimensional : d.tube.oneDimensional) (hhasEdge : d.tube.hasEdge)
+    (hisNeighborhood : d.tube.isNeighborhood) (hderivedModel : d.tube.derivedModel)
+    (hdualBall : d.tube.dualBall) (hsplitCell : d.tube.splitCell) (hunionEq : d.tube.unionEq)
+    (hsplitProper : d.tube.splitProper) (hsplitSeparates : d.tube.splitSeparates)
+    (hfreeFaceConnected : d.tube.freeFaceConnected) (hisEmbedding : d.tube.isEmbedding)
+    (himageEq : d.tube.imageEq) (hpseudoCell : d.pseudoCell) (hrimEq : d.rimEq)
+    (hrimFrontier : d.rimFrontier) (hmeetsGraph : d.meetsGraph)
+    (hpseudoCellDisjoint : d.pseudoCellDisjoint) (honeVertex : d.oneVertex)
+    (hcoversTube : d.coversTube) (hcomponentClosure : d.componentClosure)
+    (hhandleEdge : d.handleEdge) (hhandleNonEdge : d.handleNonEdge) :
+    IsHandleDecompositionOfTube d.tube.K d.tube.N d.tube.C d.tube.D d.tube.Dbd d.tube.h d.tube.N'
+      d.Ec d.Eint d.Ebd d.Cpp :=
+  ⟨TubeData.toIsTube d.tube hfacesFinite honeDimensional hhasEdge hisNeighborhood hderivedModel
+      hdualBall hsplitCell hunionEq hsplitProper hsplitSeparates hfreeFaceConnected hisEmbedding
+      himageEq,
+    hpseudoCell, hrimEq, hrimFrontier, hmeetsGraph, hpseudoCellDisjoint, honeVertex, hcoversTube,
+    hcomponentClosure, hhandleEdge, hhandleNonEdge⟩
+
+end TubeHandleData
+
 variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {N N' : Set (EuclideanSpace ℝ (Fin 3))}
   {C : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3))}
@@ -349,7 +397,7 @@ end Tubes
 section Statements
 
 open Classical in
-def Moise321 : Prop :=
+def PseudoCellSeparatesDualCells : Prop :=
   ∀ (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
     (N : Set (EuclideanSpace ℝ (Fin 3)))
     (C : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3)))
@@ -373,7 +421,7 @@ def Moise321 : Prop :=
         Ec ∩ h '' K.space = {h (({u, v} : Finset _).centroid ℝ id)}
 
 open Classical in
-def Moise322 : Prop :=
+def PseudoCellSplitsDualCells : Prop :=
   ∀ (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
     (N : Set (EuclideanSpace ℝ (Fin 3)))
     (C : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3)))
@@ -404,7 +452,7 @@ def Moise322 : Prop :=
         h '' (frontier (C u) ∩ frontier N) ⊆ frontier U₁ ∧
         h '' (frontier (C v) ∩ frontier N) ⊆ frontier U₂
 
-def Moise323 : Prop :=
+def TubeHandleDecompositionRefinement : Prop :=
   ∀ (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
     (N : Set (EuclideanSpace ℝ (Fin 3)))
     (C : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3)))
@@ -419,7 +467,7 @@ def Moise323 : Prop :=
         IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp ∧
         ∀ v ∈ K.vertices, Cpp v ⊆ V v
 
-def Moise324 : Prop :=
+def PseudoCellLocalDisk : Prop :=
   ∀ (Ec Eint Ebd : Set (EuclideanSpace ℝ (Fin 3))) (P : EuclideanSpace ℝ (Fin 3)),
     IsPseudoCell Ec Eint Ebd P →
     ∀ δ : ℝ, 0 < δ →
@@ -456,6 +504,18 @@ structure IsCanonicalTower (φ : E3 → E3) (Pt : ℤ → E3)
   closureUpper : ∀ m : ℤ,
     closure (⋃ i, ⋃ (_ : m ≤ i), φ '' S i) = (⋃ i, ⋃ (_ : m ≤ i), φ '' S i) ∪ Dbdimg
   locallyFinite : ∀ x ∈ I, x ≠ P' → ∃ U ∈ 𝓝 x, {i | (φ '' S i ∩ U).Nonempty}.Finite
+
+namespace CanonicalTowerData
+
+theorem toIsCanonicalTower (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart)
+    (hannuliEq : d.annuliEq) (hsubsetW : d.subsetW) (hsubsetInterior : d.subsetInterior)
+    (hcenterMemInterior : d.centerMemInterior) (hclosureLower : d.closureLower)
+    (hclosureUpper : d.closureUpper) (hlocallyFinite : d.locallyFinite) :
+    IsCanonicalTower d.φ d.Pt d.Dp d.Dpint d.J d.A d.S d.T d.S'' d.T'' d.Dimg d.Dbdimg d.W d.I d.P' :=
+  ⟨hconfig, hapart, hannuliEq, hsubsetW, hsubsetInterior, hcenterMemInterior, hclosureLower,
+    hclosureUpper, hlocallyFinite⟩
+
+end CanonicalTowerData
 
 def initialSurface (S'' T'' : ℤ → Set E3) (P' : E3) : Set E3 :=
   (⋃ i, T'' (2 * i)) ∪ ((⋃ i, T'' (2 * i + 1)) \ ⋃ i, interior (S'' (2 * i))) ∪ {P'}
@@ -511,7 +571,7 @@ def IsEdgeCollarFamily (K : Geometry.SimplicialComplex ℝ E3) (C : E3 → Set E
     (∀ v ∈ e, IsConnected (h '' C v \ W e) ∧ W e ⊆ V v) ∧
     ∀ f ∈ K.faces, f.card = 2 → e ≠ f → Disjoint (W e) (W f)
 
-def handlePiece (K : Geometry.SimplicialComplex ℝ E3) (N' : Set E3) (Ec : Finset E3 → Set E3)
+noncomputable def handlePiece (K : Geometry.SimplicialComplex ℝ E3) (N' : Set E3) (Ec : Finset E3 → Set E3)
     (h : E3 → E3) (v : E3) : Set E3 :=
   closure (connectedComponentIn
     (N' \ ⋃ e ∈ {e : Finset E3 | e ∈ K.faces ∧ e.card = 2}, Ec e) (h v))
@@ -557,7 +617,7 @@ theorem IsTube.mem_interior_dualCell (ht : IsTube K N C D Dbd h N') (hv : v ∈ 
 end TubeFacts
 
 open Classical in
-theorem Moise322.exists_splitsDualCellsAlong (h322 : Moise322)
+theorem PseudoCellSplitsDualCells.exists_splitsDualCellsAlong (h322 : PseudoCellSplitsDualCells)
     {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C : E3 → Set E3}
     {D Dbd : Finset E3 → Set E3} {h : E3 → E3} {u v : E3} {W : Set E3}
     (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.vertices) (hv : v ∈ K.vertices) (huv : u ≠ v)

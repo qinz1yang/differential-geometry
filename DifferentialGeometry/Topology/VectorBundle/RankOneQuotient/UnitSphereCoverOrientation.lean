@@ -1,16 +1,19 @@
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
+module
 
-/-!
-# The orientation of the unit sphere bundle induced by the total space
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
+public import DifferentialGeometry.Topology.Manifold.OrientationTransport
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
 
-Lane LFR54-Q0, group G2. For a rank-one bundle `V` over a two-dimensional base with an oriented
-total space, X112's `unitTangentOrientation` assigns to each unit vector `z` the orientation of
-`T_{proj z} B` obtained by putting `z` first. In the covering atlas of `S(V)` the preferred chart
-derivatives of `S(V)` are those of `B` at the projection (`unitSphere_preferredChartTangentEquiv`),
-so this field is a smooth orientation of the surface `S(V)` (`unitSphereSmoothOrientation`), and
-the fibre involution reverses it (`unitSphereSmoothOrientation_neg`): the unit sphere bundle is the
-oriented orientation double cover, with the deck involution orientation reversing.
--/
+public section
 
 set_option autoImplicit false
 
@@ -23,20 +26,6 @@ namespace DifferentialGeometry.Topology.VectorBundle.RankOneQuotient
 
 open DifferentialGeometry.Topology.Manifold
 
-private theorem orientation_map_reindex_comm_LFR54Q0
-    {W W' : Type*} [AddCommGroup W] [Module ℝ W] [AddCommGroup W'] [Module ℝ W']
-    {ι κ : Type*} (e : W ≃ₗ[ℝ] W') (i : ι ≃ κ) (o : Orientation ℝ W ι) :
-    Orientation.map κ e (Orientation.reindex ℝ W i o) =
-      Orientation.reindex ℝ W' i (Orientation.map ι e o) := by
-  induction o using Module.Ray.ind with
-  | h v hv =>
-    simp only [Orientation.map_apply, Orientation.reindex_apply]
-    have heq : (v.domDomCongr i).compLinearMap (e.symm : W' →ₗ[ℝ] W) =
-        (v.compLinearMap (e.symm : W' →ₗ[ℝ] W)).domDomCongr i := by
-      ext x
-      rfl
-    simp only [heq]
-
 section Charts
 
 variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
@@ -45,7 +34,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   (hp : IsLocalHomeomorph (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj))
 
 omit [NormedSpace ℝ EB] in
-/-- A point of the covering chart at `p` projects into the base chart at `proj p`. -/
 theorem unitSphere_proj_mem_chart_source {p x : {z : TotalSpace F V // ‖z.2‖ = 1}}
     (hx : x ∈ (coveringChart (H := EB) hp p).source) :
     x.val.proj ∈ (chartAt EB p.val.proj).source := by
@@ -55,7 +43,6 @@ theorem unitSphere_proj_mem_chart_source {p x : {z : TotalSpace F V // ‖z.2‖
 
 variable [FiniteDimensional ℝ EB] [IsManifold 𝓘(ℝ, EB) ∞ B]
 
-/-- The preferred chart derivatives of `S(V)` are those of the base at the projection. -/
 theorem unitSphere_preferredChartTangentEquiv (p x : {z : TotalSpace F V // ‖z.2‖ = 1})
     (hx : x ∈ (coveringChart (H := EB) hp p).source) :
     letI := coveringChartedSpace (H := EB) hp
@@ -93,14 +80,12 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDime
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)]
   (hp : IsLocalHomeomorph (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj))
 
-attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
+attribute [local instance] DifferentialGeometry.Topology.Orientation.VectorBundle.orientationTopology
 
-/-- In the base chart at `c`, the orientation cover point of `z` has fibre coordinate the chart
-transport of `unitTangentOrientation z`. -/
 private theorem unitTangentCoverMap_localTriv_snd_LFR54Q0 (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1) (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (c : B) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) (hz : z.val.proj ∈ (chartAt EB c).source) :
-    ((DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2).localTriv
+    ((DifferentialGeometry.Topology.Orientation.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2).localTriv
       (achart EB c) (unitTangentCoverMap (EB := EB) h2 h1 o z)).2 =
       Orientation.map (Fin 2) (preferredChartTangentEquiv 𝓘(ℝ, EB) c z.val.proj hz).toLinearEquiv
         (unitTangentOrientation (EB := EB) h2 h1 o z) := by
@@ -111,8 +96,7 @@ private theorem unitTangentCoverMap_localTriv_snd_LFR54Q0 (h2 : finrank ℝ EB =
   exact hh.trans (congrArg (fun L : EB ≃L[ℝ] EB =>
       Orientation.map (Fin 2) L.toLinearEquiv (unitTangentOrientation (EB := EB) h2 h1 o z)) ht)
 
-/-- The chart transport of `unitTangentOrientation` is locally constant on each base chart. -/
-private theorem unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 (h2 : finrank ℝ EB = 2)
+theorem unitTangentOrientation_chart_isLocallyConstant (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1) (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (c : B) (U : Set {z : TotalSpace F V // ‖z.2‖ = 1})
     (hU : ∀ z ∈ U, z.val.proj ∈ (chartAt EB c).source) :
@@ -120,7 +104,7 @@ private theorem unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 (h2 : fin
       Orientation.map (Fin 2)
         (preferredChartTangentEquiv 𝓘(ℝ, EB) c z.val.val.proj (hU z.val z.property)).toLinearEquiv
         (unitTangentOrientation (EB := EB) h2 h1 o z.val)) := by
-  let Z := DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
+  let Z := DifferentialGeometry.Topology.Orientation.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
   let t := Z.localTriv (achart EB c)
   let orientationDiscrete_LFR54Q0 : DiscreteTopology (Orientation ℝ EB (Fin 2)) := ⟨rfl⟩
   have hmem : ∀ z : U, unitTangentCoverMap (EB := EB) h2 h1 o z.val ∈ t.source := fun z =>
@@ -137,9 +121,7 @@ private theorem unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 (h2 : fin
   rw [← heq]
   exact (IsLocallyConstant.iff_continuous _).mpr hcont
 
-/-- **T3.** The orientation of the surface `S(V)` (covering atlas) induced by the orientation of
-the total space: at `z` it is X112's `unitTangentOrientation z`. -/
-def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
+@[expose] def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) :
     letI := coveringChartedSpace (H := EB) hp
     letI : IsManifold 𝓘(ℝ, EB) ∞ {z : TotalSpace F V // ‖z.2‖ = 1} := unitSphere_isManifold hp
@@ -150,21 +132,20 @@ def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 
     fun p => ?_⟩
   have hU : ∀ z ∈ (chartAt EB p).source, z.val.proj ∈ (chartAt EB p.val.proj).source :=
     fun z hz => unitSphere_proj_mem_chart_source hp hz
-  have hlc := (unitTangentOrientation_chart_isLocallyConstant_LFR54Q0 h2 h1 o p.val.proj
+  have hlc := (unitTangentOrientation_chart_isLocallyConstant h2 h1 o p.val.proj
     (chartAt EB p).source hU).comp (Orientation.reindex ℝ EB (finCongr h2.symm))
   convert hlc using 1
   funext z
   simp only [Function.comp_apply]
   rw [unitSphere_preferredChartTangentEquiv hp p z.val z.property,
-    orientation_map_reindex_comm_LFR54Q0]
+    (Orientation.map_reindex _ _ _).symm]
 
-theorem unitSphereSmoothOrientation_apply (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
+private theorem unitSphereSmoothOrientation_apply (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     (unitSphereSmoothOrientation hp h2 h1 o).val z =
       Orientation.reindex ℝ EB (finCongr h2.symm) (unitTangentOrientation (EB := EB) h2 h1 o z) := rfl
 
-/-- **T3, reversal.** The fibre involution reverses the induced orientation of `S(V)`. -/
 theorem unitSphereSmoothOrientation_neg (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :

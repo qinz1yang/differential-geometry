@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietoris
+module
+
+public import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietoris
+
+@[expose] public section
 
 noncomputable section
 
@@ -138,7 +142,6 @@ private theorem integralRelativeCochainUnionDifference_homology_eq_zero_iff (n :
     erw [homology_unionDifference_fst, homology_unionDifference_snd, hA, hB,
       neg_zero, map_zero, map_zero, add_zero] at h
     exact h.symm
-
 
 private theorem homology_biprod_fst_add (n : ℕ)
     (A B : CochainComplex (ModuleCat.{u} ℤ) ℕ) (a : A.homology n) (b : B.homology n) :

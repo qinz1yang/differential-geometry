@@ -1,45 +1,84 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockAssembly
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundleMobius
+module
 
-/-!
-# The twisted chart of the Möbius circle bundle
+public import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import DifferentialGeometry.Analysis.Complex.Circle
+import all Mathlib.Algebra.Algebra.Rat
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-Lane MD5b, step (1) of `exists_syncedMobiusPiece` (plan item T5 of lane MD5).
-
-The chart sends `((z, t), v)` to the class in `mobiusBundleSet ⊆ L(4, -1)` whose model points
-(`modelPoint`, `SF/MobiusRefibration.lean`) are `(z, u)` and `modelDeck (z, u)`, where
-`u = annulusPt t v = exp ((2t - 1) L(v)) v` and `L(v) = arcosh (8 - Re v²) / 2` (`halfWidth`).
-Since `‖u + u⁻¹‖² = 2 cosh (2 log ‖u‖) + 2 Re v²` and `2 cosh (2 L(v)) = 16 - 2 Re v²`, the
-condition `‖joukowski u‖ ≤ 3` is `|2t - 1| ≤ 1`, with equality exactly at `t ∈ {0, 1}`; the map
-`(t, v) ↦ u` is injective with inverse `(annulusTime u, u / ‖u‖)`, and
-`annulusPt (1 - t) v̄ = u⁻¹`, so `mobiusDeck` covers `modelDeck` (`modelOf_mobiusDeck`).
-The value is the image of any sphere point with these model points (`exists_sphere_modelPoint`);
-`projection_eq_iff_modelPoint` gives `chart_eq_chart_iff` and `surjective_chart`, and
-`mobiusBundleSet_isBoundaryPoint_iff_base` gives `isBoundaryPoint_chart_iff`.
-
-Smoothness. Near `p₀` the lift `liftPair m u = c (m (u - 1), m (u + 1))` with the local square
-root `m = κ₀ + k κ̄₀` of `k = -z v̄` (`m² = k ‖m‖²`, `κ₀² = k(p₀)`) is a smooth sphere-valued map
-(`contMDiffAt_sphere`, a pointwise form of `ContMDiff.codRestrict_sphere`) with model point
-`(z, u)`, so `contMDiff_chart` follows. For `exists_localSection`, `branchPoint z₀` picks the model
-point `(z, u)` with `Re (z z̄₀) > 0`; it is invariant under `σ`, descends by `lensDescend`, and is
-smooth where `Re (z z̄₀) ≠ 0`; the section is `invPoint = ((z, annulusTime u), u / ‖u‖)` on that
-open set.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open scoped Manifold ContDiff Topology ComplexConjugate
+open DifferentialGeometry DifferentialGeometry.Topology
+open scoped Manifold ContDiff Topology ComplexConjugate EuclideanSpace
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
-namespace MobiusModelChart
 
 private def halfWidth (v : ℂ) : ℝ := Real.arcosh (8 - (v ^ 2).re) / 2
 
@@ -79,7 +118,6 @@ private theorem norm_sq_add_inv {v : ℂ} (hv : ‖v‖ = 1) (x : ℝ) :
   rw [h2, h3]
   linear_combination (Real.exp x * Real.exp x + Real.exp (-x) * Real.exp (-x)) * h + 0 * he
     + (2 * v.re * v.re  - 2 * v.im * v.im) * he
-
 
 private theorem norm_joukowski_eq (u : ℂ) : ‖joukowski u‖ = 3 / 4 * ‖u + u⁻¹‖ := by
   rw [joukowski, norm_mul]
@@ -248,7 +286,7 @@ private theorem lensUp_mem {x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
     lensUp.{u} (mobiusLensGroup.projection x) ∈ mobiusBundleSet.{u} :=
   hx
 
-def chart (p : (Circle × unitInterval) × Circle) : mobiusBundleSet.{u} :=
+@[no_expose] def chart (p : (Circle × unitInterval) × Circle) : mobiusBundleSet.{u} :=
   ⟨lensUp (mobiusLensGroup.projection (chartLift p)), lensUp_mem (chartLift_spec p).1⟩
 
 private theorem chart_eq_iff (p : (Circle × unitInterval) × Circle)
@@ -542,7 +580,7 @@ private theorem contMDiff_coords : ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (
 theorem contMDiff_chart :
     ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) (𝓡∂ 3) ∞ chart.{u} := by
   refine (mobiusBundleAtlas.contMDiff_iff_subtype_val _).mpr fun p₀ => ?_
-  obtain ⟨κ, hκ⟩ := exists_circle_sq_eq (k := -((p₀.1.1 : ℂ) * conj (p₀.2 : ℂ))) (by
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.Analysis.Complex.exists_circle_sq_eq_of_norm_eq_one (k := -((p₀.1.1 : ℂ) * conj (p₀.2 : ℂ))) (by
     rw [norm_neg, norm_mul, Complex.norm_conj, Circle.norm_coe, Circle.norm_coe, one_mul])
   set m : (Circle × unitInterval) × Circle → ℂ :=
     fun p => (κ : ℂ) + -((p.1.1 : ℂ) * conj (p.2 : ℂ)) * conj (κ : ℂ) with hmdef
@@ -601,33 +639,6 @@ theorem contMDiff_chart :
   filter_upwards [hW.mem_nhds hm₀] with p hp
   exact heq p hp
 
-private theorem contDiffAt_modelFibrePoint {q : ℂ × ℂ} (hab : q.1 ^ 2 - q.2 ^ 2 ≠ 0) :
-    ContDiffAt ℝ ∞ modelFibrePoint q := by
-  have he : modelFibrePoint = (fun p : ℂ × ℂ => p.1 ^ 2 - p.2 ^ 2) *
-      (fun p : ℂ × ℂ => ((‖p.1 ^ 2 - p.2 ^ 2‖ : ℝ) : ℂ))⁻¹ :=
-    funext fun p => div_eq_mul_inv _ _
-  rw [he]
-  have hm : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => p.1 ^ 2 - p.2 ^ 2) q :=
-    (contDiffAt_fst.pow 2).sub (contDiffAt_snd.pow 2)
-  have hn' : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => ‖p.1 ^ 2 - p.2 ^ 2‖) q :=
-    (contDiffAt_norm ℝ hab).comp q hm
-  have hn : ContDiffAt ℝ ∞ (fun p : ℂ × ℂ => ((‖p.1 ^ 2 - p.2 ^ 2‖ : ℝ) : ℂ)) q :=
-    Complex.ofRealCLM.contDiff.contDiffAt.comp q hn'
-  exact hm.mul (hn.inv (Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hab)))
-
-private theorem contDiffAt_modelAnnulusPoint {q : ℂ × ℂ} (h : q.1 - q.2 ≠ 0) :
-    ContDiffAt ℝ ∞ modelAnnulusPoint q := by
-  have he : modelAnnulusPoint = (fun p : ℂ × ℂ => -(p.1 + p.2)) *
-      (fun p : ℂ × ℂ => p.1 - p.2)⁻¹ :=
-    funext fun p => div_eq_mul_inv _ _
-  rw [he]
-  exact (contDiffAt_fst.add contDiffAt_snd).neg.mul ((contDiffAt_fst.sub contDiffAt_snd).inv h)
-
-private theorem contDiffAt_modelPoint {q : ℂ × ℂ} (hab : q.1 ^ 2 - q.2 ^ 2 ≠ 0) :
-    ContDiffAt ℝ ∞ modelPoint q :=
-  (contDiffAt_modelFibrePoint hab).prodMk
-    (contDiffAt_modelAnnulusPoint (sub_ne_zero_of_sq_sub_sq_ne_zero hab).1)
-
 private theorem contDiffAt_modelDeck {q : ℂ × ℂ} (h : q.2 ≠ 0) : ContDiffAt ℝ ∞ modelDeck q :=
   contDiffAt_fst.neg.prodMk (contDiffAt_snd.inv h)
 
@@ -660,18 +671,18 @@ private theorem contDiffAt_branchPoint (z₀ : ℂ) {q : ℂ × ℂ} (hab : q.1 
     (hr : ((modelPoint q).1 * conj z₀).re ≠ 0) : ContDiffAt ℝ ∞ (branchPoint z₀) q := by
   have hc : ContinuousAt (fun q : ℂ × ℂ => ((modelPoint q).1 * conj z₀).re) q :=
     Complex.continuous_re.continuousAt.comp
-      ((contDiffAt_modelFibrePoint hab).continuousAt.mul continuousAt_const)
+      ((Geometry.contDiffAt_modelFibrePoint hab).continuousAt.mul continuousAt_const)
   rcases hr.lt_or_gt with hr | hr
   · have hu : (modelPoint q).2 ≠ 0 := by
       obtain ⟨h1, h2⟩ := sub_ne_zero_of_sq_sub_sq_ne_zero hab
       exact div_ne_zero (neg_ne_zero.mpr h2) h1
     have hd : ContDiffAt ℝ ∞ (modelDeck ∘ modelPoint) q :=
-      (contDiffAt_modelDeck hu).comp q (contDiffAt_modelPoint hab)
+      (contDiffAt_modelDeck hu).comp q (DifferentialGeometry.Geometry.Collapse.ZeroModel.contDiffAt_modelPoint hab)
     apply hd.congr_of_eventuallyEq
     filter_upwards [hc.eventually_lt continuousAt_const hr] with q' hq'
     rw [branchPoint, ite_eq_right (not_lt.mpr hq'.le), ite_eq_left hq']
     rfl
-  · apply (contDiffAt_modelPoint hab).congr_of_eventuallyEq
+  · apply (DifferentialGeometry.Geometry.Collapse.ZeroModel.contDiffAt_modelPoint hab).congr_of_eventuallyEq
     filter_upwards [continuousAt_const.eventually_lt hc hr] with q' hq'
     rw [branchPoint, ite_eq_left hq']
 
@@ -687,7 +698,7 @@ private theorem sqFn_lensUnitAction (z₀ : ℂ) :
 private theorem contDiffAt_sqFn (z₀ : ℂ) {q : ℂ × ℂ} (hab : q.1 ^ 2 - q.2 ^ 2 ≠ 0) :
     ContDiffAt ℝ ∞ (sqFn z₀) q :=
   (Complex.reCLM.contDiff.contDiffAt.comp q
-    ((contDiffAt_modelFibrePoint hab).mul contDiffAt_const)).pow 2
+    ((Geometry.contDiffAt_modelFibrePoint hab).mul contDiffAt_const)).pow 2
 
 private theorem contDiffAt_annulusTime {u : ℂ} (hu : u ≠ 0) : ContDiffAt ℝ ∞ annulusTime u := by
   have hn : (‖u‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hu)
@@ -712,6 +723,9 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
     fun x => lensDescend (branchPoint z₀) (branchPoint_lensUnitAction z₀) (lensDown x.val)
   let G : mobiusBundleSet.{u} → ℝ :=
     fun x => lensDescend (sqFn z₀) (sqFn_lensUnitAction z₀) (lensDown x.val)
+  have hdown : ContMDiff (𝓡∂ 3) (𝓡 3) ∞
+      (fun x : mobiusBundleSet.{u} => lensDown x.val) :=
+    contMDiff_lensDown.comp mobiusBundleAtlas.contMDiff_subtype_val
   have hH : ∀ x : mobiusBundleSet.{u}, ∀ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
       lensDown x.val = mobiusLensGroup.projection w → H x = branchPoint z₀ (lensPair w) := by
     intro x w hw
@@ -727,20 +741,19 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
   have hGm : ContMDiff (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞ G := by
     intro x
     obtain ⟨w, hw, hq⟩ := exists_sphere_rep x
-    have h := contMDiffAt_lensDescend (sqFn_lensUnitAction z₀) w (contDiffAt_sqFn z₀
-      (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero w) hq))
-    rw [← hw] at h
-    exact h.comp x (contMDiff_lensDown.comp mobiusBundleAtlas.contMDiff_subtype_val).contMDiffAt
+    have h : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℝ) ∞
+        (lensDescend (sqFn z₀) (sqFn_lensUnitAction z₀)) (lensDown x.val) :=
+      hw ▸ contMDiffAt_lensDescend (sqFn_lensUnitAction z₀) w (contDiffAt_sqFn z₀
+        (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero w) hq))
+    exact h.comp x (hdown x)
   set V : Set mobiusBundleSet.{u} := G ⁻¹' Ioi 0 with hV
   have hrV : ∀ x ∈ V, ∀ w : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
       lensDown x.val = mobiusLensGroup.projection w →
         ((modelPoint (lensPair w)).1 * conj z₀).re ≠ 0 := by
     intro x hx w hw h0
-    have h1 : G x = 0 := by
-      rw [hG x w hw, sqFn, h0]
-      ring
     have h2 : 0 < G x := hx
-    linarith
+    rw [hG x w hw, sqFn, h0, zero_pow (by decide : 2 ≠ 0)] at h2
+    exact (lt_irrefl 0) h2
   have hvalid : ∀ x ∈ V, ‖(H x).1‖ = 1 ∧ (H x).2 ≠ 0 ∧ ‖joukowski (H x).2‖ ≤ 3 := by
     intro x hx
     obtain ⟨w, hw, hq⟩ := exists_sphere_rep x
@@ -754,10 +767,11 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
     obtain ⟨w, hw, hq⟩ := exists_sphere_rep x
     have hab := sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero w) hq
     have hHx : ContMDiffAt (𝓡∂ 3) 𝓘(ℝ, ℂ × ℂ) ∞ H x := by
-      have h := contMDiffAt_lensDescend (branchPoint_lensUnitAction z₀) w
-        (contDiffAt_branchPoint z₀ hab (hrV x hx w hw))
-      rw [← hw] at h
-      exact h.comp x (contMDiff_lensDown.comp mobiusBundleAtlas.contMDiff_subtype_val).contMDiffAt
+      have h : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℂ × ℂ) ∞
+          (lensDescend (branchPoint z₀) (branchPoint_lensUnitAction z₀)) (lensDown x.val) :=
+        hw ▸ contMDiffAt_lensDescend (branchPoint_lensUnitAction z₀) w
+          (contDiffAt_branchPoint z₀ hab (hrV x hx w hw))
+      exact h.comp x (hdown x)
     obtain ⟨h1, h2, h3⟩ := hvalid x hx
     have hH1 : ContMDiffAt (𝓡∂ 3) 𝓘(ℝ, ℂ) ∞ (fun y => (H y).1) x :=
       contDiff_fst.comp_contMDiffAt hHx
@@ -793,6 +807,6 @@ theorem exists_localSection (x₀ : mobiusBundleSet.{u}) :
     rw [← hw]
     rfl
 
-end MobiusModelChart
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,12 +1,18 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
-open Bundle Filter Manifold MeasureTheory Metric Set
+open Bundle Filter Manifold MeasureTheory _root_.Metric Set
 open scoped ENNReal Manifold NNReal Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -24,7 +30,7 @@ attribute [local instance] normedSpaceTangentSpaceVectorSpace
 theorem exists_lipschitzOnWith_extChartAt (q : M) :
     ∃ K : ℝ≥0, ∃ s ∈ 𝓝 q,
       LipschitzOnWith K (extChartAt I q) s := by
-  rcases eventually_enorm_mfderiv_extChartAt_lt I q with
+  rcases eventually_eNorm_mfderiv_extChartAt_lt I q with
     ⟨C, hC, hCevent⟩
   let good : Set M :=
     {x | let L : TangentSpace I x →L[Real] E := mfderiv I 𝓘(Real, E) (extChartAt I q) x
@@ -137,11 +143,11 @@ theorem exists_lipschitzOnWith_extChartAt (q : M) :
     calc
       edist (extChartAt I q y) (extChartAt I q z) =
           ‖F 1 - F 0‖ₑ := by
-        rw [edist_comm, edist_eq_enorm_sub]
+        rw [edist_comm, eDist_eq_eNorm_sub]
         simp only [F, Function.comp_apply, hgamma0, hgamma1]
       _ ≤ ∫⁻ t in Icc (0 : Real) 1,
           ‖derivWithin F (Icc (0 : Real) 1) t‖ₑ :=
-        enorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc hF zero_le_one
+        eNorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc hF zero_le_one
       _ = ∫⁻ t in Icc (0 : Real) 1,
           ‖mfderiv[Icc (0 : Real) 1] F t 1‖ₑ := by
         simp_rw [← fderivWithin_derivWithin, mfderivWithin_eq_fderivWithin]
@@ -235,4 +241,4 @@ theorem exists_lipschitzOnWith_extChartAt_of_isCompact (p : N) {K : Set N} (hK :
     ∃ C : ℝ≥0, LipschitzOnWith C (extChartAt I p) K :=
   ((locallyLipschitzOn_extChartAt (I := I) p).mono hKsrc).exists_lipschitzOnWith_of_compact hK
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

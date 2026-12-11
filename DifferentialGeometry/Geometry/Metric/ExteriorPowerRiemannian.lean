@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
-import DifferentialGeometry.Bundle.Equiv
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.Algebra.Structures
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+
+public section
 
 noncomputable section
 
@@ -100,12 +104,12 @@ theorem isContMDiffRiemannianBundle (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     IsContMDiffRiemannianBundle IB n (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   refine ⟨fun x => innerSL ℝ, ?_, fun x v w => rfl⟩
   intro x
   rw [contMDiffAt_hom_bundle]

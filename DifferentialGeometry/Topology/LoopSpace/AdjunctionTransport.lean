@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.CircleCurryFamilies
-import DifferentialGeometry.Topology.LoopSpace.FamilyAdjunction
+module
 
+public import DifferentialGeometry.Topology.LoopSpace.CircleCurryFamilies
+public import DifferentialGeometry.Topology.LoopSpace.FamilyAdjunction
 
+public section
 
 noncomputable section
 
@@ -12,8 +14,6 @@ namespace DifferentialGeometry.Topology
 
 variable {Q : Type*} [TopologicalSpace Q] {x y : Q}
 
-
-
 theorem circleCurryFreeGenLoop_transport_homotopic (n : ℕ) (p : Path x y)
     (Γ : GenLoop (Fin (n + 2)) Q x) :
     GenLoop.Homotopic (circleCurryFreeGenLoop n y (genLoopTransport (n + 1) p Γ))
@@ -23,13 +23,10 @@ theorem circleCurryFreeGenLoop_transport_homotopic (n : ℕ) (p : Path x y)
     (circleCurryExtension_zero n p Γ) (circleCurryExtension_one n p Γ)
     (circleCurryExtension_boundary n p Γ)
 
-
 theorem piThreeFreeLoopPiTwoMulEquiv_mk (q : Q)
     [Subsingleton (HomotopyGroup (Fin 2) Q q)] (Γ : GenLoop (Fin 3) Q q) :
     piThreeFreeLoopPiTwoMulEquiv q ⟦Γ⟧ = ⟦circleCurryFreeGenLoop 1 q Γ⟧ := by
   exact congrArg (basedCircleInclusionHom q) (basedCirclePiTwoMulEquiv_symm_mk q Γ)
-
-
 
 theorem piThreeFreeLoopPiTwoMulEquiv_transport (p : Path x y)
     [Subsingleton (HomotopyGroup (Fin 2) Q x)]
@@ -47,7 +44,6 @@ theorem piThreeFreeLoopPiTwoMulEquiv_transport (p : Path x y)
       (hc.trans (congrArg (homotopyGroupTransport 1 (p.map FreeLoop.constants.continuous))
         (piThreeFreeLoopPiTwoMulEquiv_mk x Γ)).symm)
 
-
 theorem freeLoopContractiblePiTwoMulEquiv_transport [SimplyConnectedSpace Q]
     (p : Path x y) (a : HomotopyGroup (Fin 2) (freeLoop Q) (FreeLoop.constants x)) :
     freeLoopContractiblePiTwoMulEquiv y
@@ -63,8 +59,6 @@ theorem freeLoopContractiblePiTwoMulEquiv_transport [SimplyConnectedSpace Q]
       (⟦r⟧ : HomotopyGroup (Fin 2) (contractibleLoop Q) (ContractibleLoop.constants y)))
       (genLoopTransport_natural 1 f (p.map FreeLoop.constants.continuous) Γ).symm
 
-
-
 theorem piThreeContractibleLoopPiTwoMulEquiv_transport [SimplyConnectedSpace Q]
     (p : Path x y) [Subsingleton (HomotopyGroup (Fin 2) Q x)]
     [Subsingleton (HomotopyGroup (Fin 2) Q y)] (a : HomotopyGroup (Fin 3) Q x) :
@@ -75,9 +69,6 @@ theorem piThreeContractibleLoopPiTwoMulEquiv_transport [SimplyConnectedSpace Q]
     (piThreeFreeLoopPiTwoMulEquiv y (homotopyGroupTransport 2 p a)) = _
   rw [piThreeFreeLoopPiTwoMulEquiv_transport, freeLoopContractiblePiTwoMulEquiv_transport]
   rfl
-
-
-
 
 theorem piThreeLoopFamilyEquiv_transport [SimplyConnectedSpace Q]
     (p : Path x y) [Subsingleton (HomotopyGroup (Fin 2) Q x)]

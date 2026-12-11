@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+
+@[expose] public section
 
 open Set Topology
 
@@ -21,7 +24,7 @@ theorem mem_faces_of_mem_nhdsWithin_space {K L : Geometry.SimplicialComplex ℝ 
   have hxcl := convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hs) hx
   obtain ⟨y, hyO, hys⟩ := mem_closure_iff.mp hxcl O hO hxO
   obtain ⟨t, ht, hyt⟩ := L.mem_space_iff.mp
-    (hOL ⟨hyO, K.convexHull_subset_space hs (openSimplex_subset_convexHull s hys)⟩)
+    (hOL ⟨hyO, K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hys)⟩)
   exact L.down_closed ht (face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hL ht) hys hyt)
     (K.nonempty_of_mem_faces hs)
 

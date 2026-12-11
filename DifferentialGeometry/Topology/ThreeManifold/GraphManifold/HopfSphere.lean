@@ -1,38 +1,24 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+import DifferentialGeometry.Analysis.Complex.UnitCircle
+public import DifferentialGeometry.Analysis.Complex.NormSq
+
+@[expose] public section
 
 set_option autoImplicit false
 
-/-!
-# The Hopf fibration of the three-sphere
-
-Writing points of the standard three-sphere as pairs `(z₁, z₂)` of complex numbers
-(`sphereFirst`, `sphereSecond`), the Hopf map `hopfMap` sends `(z₁, z₂)` to the point of the
-unit sphere of `ℝ³` with plane coordinate `2 z₁ z̄₂` and height `‖z₁‖² - ‖z₂‖²`. It is smooth
-and surjective, and its fibres are the circle orbits `(w z₁, w z₂)` (`hopfMap_eq_iff`).
-
-Over the complement of the south pole (`hopfUpper`, where `z₁ ≠ 0`) and of the north pole
-(`hopfLower`, where `z₂ ≠ 0`) the Hopf map is trivialized by the phase of `z₁`, resp. `z₂`;
-the inverse diffeomorphisms are written explicitly (`hopfUpperPoint`, `hopfLowerPoint`). This
-gives the circle fibration `hopfCircleFibration` of the whole sphere over the universe-lifted
-two-sphere `sphereTwoSurfaceLift`, and hence the one-piece raw graph presentation
-`standardThreeSphereLiftHopfRawGraphPresentation` with no tori.
--/
-
 noncomputable section
 open Function Metric ComplexConjugate
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
-private theorem fact_finrank_euclideanSpace_three :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
-
-attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
-  fact_finrank_euclideanSpace_three
+attribute [local instance] uliftChartedSpace isManifold_ulift
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 def planeHeightCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ℂ × ℝ :=
   LinearEquiv.toContinuousLinearEquiv
@@ -65,7 +51,7 @@ theorem planeHeightCoordinates_symm_mem_sphere {w : ℂ} {t : ℝ} (h : ‖w‖ 
 
 abbrev SphereTwoLift : Type u := ULift.{u} (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
 
-def sphereTwoSurfaceLift : CompactSurface.{u} where
+def sphereTwoSurfaceLift : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := .closed
   Carrier := SphereTwoLift.{u}
   charts := uliftChartedSpace _ _
@@ -99,14 +85,6 @@ theorem sphereTwoLift_ext {b c : SphereTwoLift.{u}} (h₁ : sphereTwoPlane b = s
 
 def sphereTwoOfPair (w : ℂ) (t : ℝ) (h : ‖w‖ ^ 2 + t ^ 2 = 1) : SphereTwoLift.{u} :=
   ULift.up ⟨planeHeightCoordinates.symm (w, t), planeHeightCoordinates_symm_mem_sphere h⟩
-
-@[simp] theorem sphereTwoPlane_sphereTwoOfPair (w : ℂ) (t : ℝ) (h : ‖w‖ ^ 2 + t ^ 2 = 1) :
-    sphereTwoPlane (sphereTwoOfPair.{u} w t h) = w := by
-  rw [sphereTwoPlane, sphereTwoOfPair, ContinuousLinearEquiv.apply_symm_apply]
-
-@[simp] theorem sphereTwoHeight_sphereTwoOfPair (w : ℂ) (t : ℝ) (h : ‖w‖ ^ 2 + t ^ 2 = 1) :
-    sphereTwoHeight (sphereTwoOfPair.{u} w t h) = t := by
-  rw [sphereTwoHeight, sphereTwoOfPair, ContinuousLinearEquiv.apply_symm_apply]
 
 theorem contMDiff_sphereTwoDown : ContMDiff (𝓡 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
     (fun b : SphereTwoLift.{u} => (b.down : EuclideanSpace ℝ (Fin 3))) :=
@@ -153,11 +131,13 @@ def hopfMap (p : SphereCarrier.{u}) : SphereTwoLift.{u} :=
 
 @[simp] theorem sphereTwoPlane_hopfMap (p : SphereCarrier.{u}) :
     sphereTwoPlane (hopfMap p) = hopfPlane p :=
-  sphereTwoPlane_sphereTwoOfPair _ _ _
+  congrArg Prod.fst
+    (ContinuousLinearEquiv.apply_symm_apply planeHeightCoordinates
+      (hopfPlane p, cliffordHeight p))
 
 @[simp] theorem sphereTwoHeight_hopfMap (p : SphereCarrier.{u}) :
-    sphereTwoHeight (hopfMap p) = cliffordHeight p :=
-  sphereTwoHeight_sphereTwoOfPair _ _ _
+    sphereTwoHeight (hopfMap p) = cliffordHeight p := by
+  rw [sphereTwoHeight, hopfMap, sphereTwoOfPair, ContinuousLinearEquiv.apply_symm_apply]
 
 theorem contMDiff_hopfPlane : ContMDiff (𝓡 3) 𝓘(ℝ, ℂ) ∞ hopfPlane.{u} :=
   ((contDiff_const (c := (2 : ℂ))).mul contDiff_id).contMDiff.comp
@@ -168,7 +148,6 @@ theorem contMDiff_hopfMap : ContMDiff (𝓡 3) (𝓡 2) ∞ hopfMap.{u} :=
   contMDiff_of_sphereTwoPlane_sphereTwoHeight
     (by simpa only [sphereTwoPlane_hopfMap] using contMDiff_hopfPlane)
     (by simpa only [sphereTwoHeight_hopfMap] using contMDiff_cliffordHeight)
-
 
 def hopfUpperRadius (t : ℝ) : ℝ := √((1 + t) / 2)
 
@@ -220,22 +199,11 @@ theorem sphereSecond_ne_zero_of_cliffordHeight_ne {p : SphereCarrier.{u}}
   rw [cliffordHeight, h0, norm_zero]
   linarith
 
-theorem norm_real_smul_circle_sq {r : ℝ} (hr : 0 ≤ r) (w : Circle) :
-    ‖r • (w : ℂ)‖ ^ 2 = r ^ 2 := by
-  rw [norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr]
-
-theorem norm_inv_smul_mul_circle_sq {r : ℝ} (hr : 0 ≤ r) (P : ℂ) (w : Circle) :
-    ‖(2 * r)⁻¹ • (P * w)‖ ^ 2 = ‖P‖ ^ 2 / (4 * r ^ 2) := by
-  rw [norm_smul, norm_mul, Circle.norm_coe, mul_one, norm_inv,
-    Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ 2 * r)]
-  field_simp
-  ring
-
 theorem norm_hopfUpperSecond_sq {P : ℂ} {t : ℝ} (h : ‖P‖ ^ 2 + t ^ 2 = 1) (ht : -1 < t)
     (w : Circle) :
     ‖(2 * hopfUpperRadius t)⁻¹ • (conj P * w)‖ ^ 2 = (1 - t) / 2 := by
   have hr := hopfUpperRadius_pos ht
-  rw [norm_inv_smul_mul_circle_sq hr.le, Complex.norm_conj, hopfUpperRadius_sq ht.le]
+  rw [DifferentialGeometry.Analysis.Complex.norm_inv_smul_mul_circle_sq hr.le, Complex.norm_conj, hopfUpperRadius_sq ht.le]
   have h1 : (1 + t) ≠ 0 := by linarith
   field_simp
   linear_combination 4 * h
@@ -244,7 +212,7 @@ theorem norm_hopfLowerFirst_sq {P : ℂ} {t : ℝ} (h : ‖P‖ ^ 2 + t ^ 2 = 1)
     (w : Circle) :
     ‖(2 * hopfLowerRadius t)⁻¹ • (P * w)‖ ^ 2 = (1 + t) / 2 := by
   have hr := hopfLowerRadius_pos ht
-  rw [norm_inv_smul_mul_circle_sq hr.le, hopfLowerRadius_sq ht.le]
+  rw [DifferentialGeometry.Analysis.Complex.norm_inv_smul_mul_circle_sq hr.le, hopfLowerRadius_sq ht.le]
   have h1 : (1 - t) ≠ 0 := by linarith
   field_simp
   linear_combination 4 * h
@@ -261,7 +229,7 @@ def hopfUpperPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b ≠ -1) (w : 
     SphereCarrier.{u} :=
   sphereOfPair (hopfUpperRadius (sphereTwoHeight b) • (w : ℂ))
     ((2 * hopfUpperRadius (sphereTwoHeight b))⁻¹ • (conj (sphereTwoPlane b) * w)) (by
-      rw [norm_real_smul_circle_sq (hopfUpperRadius_pos (neg_one_lt_sphereTwoHeight hb)).le,
+      rw [DifferentialGeometry.Analysis.Complex.norm_real_smul_circle_sq (hopfUpperRadius_pos (neg_one_lt_sphereTwoHeight hb)).le,
         norm_hopfUpperSecond_sq (norm_sphereTwoPlane_sq_add b) (neg_one_lt_sphereTwoHeight hb),
         hopfUpperRadius_sq (neg_one_lt_sphereTwoHeight hb).le]
       ring)
@@ -270,13 +238,10 @@ def hopfLowerPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b ≠ 1) (w : C
     SphereCarrier.{u} :=
   sphereOfPair ((2 * hopfLowerRadius (sphereTwoHeight b))⁻¹ • (sphereTwoPlane b * w))
     (hopfLowerRadius (sphereTwoHeight b) • (w : ℂ)) (by
-      rw [norm_real_smul_circle_sq (hopfLowerRadius_pos (sphereTwoHeight_lt_one hb)).le,
+      rw [DifferentialGeometry.Analysis.Complex.norm_real_smul_circle_sq (hopfLowerRadius_pos (sphereTwoHeight_lt_one hb)).le,
         norm_hopfLowerFirst_sq (norm_sphereTwoPlane_sq_add b) (sphereTwoHeight_lt_one hb),
         hopfLowerRadius_sq (sphereTwoHeight_lt_one hb).le]
       ring)
-
-theorem circle_coe_mul_conj (w : Circle) : (w : ℂ) * conj (w : ℂ) = 1 := by
-  rw [Complex.mul_conj, Circle.normSq_coe, Complex.ofReal_one]
 
 theorem hopfMap_hopfUpperPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b ≠ -1)
     (w : Circle) : hopfMap (hopfUpperPoint b hb w) = b := by
@@ -292,10 +257,10 @@ theorem hopfMap_hopfUpperPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b �
     simp only [Complex.real_smul, map_mul, Complex.conj_ofReal, Complex.conj_conj]
     push_cast
     linear_combination (sphereTwoPlane b * (2 * (hopfUpperRadius (sphereTwoHeight b) : ℂ)) *
-      (2 * (hopfUpperRadius (sphereTwoHeight b) : ℂ))⁻¹) * circle_coe_mul_conj w +
+      (2 * (hopfUpperRadius (sphereTwoHeight b) : ℂ))⁻¹) * Circle.coe_mul_conj w +
       sphereTwoPlane b * hinv
   · rw [sphereTwoHeight_hopfMap, cliffordHeight, hopfUpperPoint, sphereFirst_sphereOfPair,
-      sphereSecond_sphereOfPair, norm_real_smul_circle_sq hr.le,
+      sphereSecond_sphereOfPair, DifferentialGeometry.Analysis.Complex.norm_real_smul_circle_sq hr.le,
       norm_hopfUpperSecond_sq (norm_sphereTwoPlane_sq_add b) ht, hopfUpperRadius_sq ht.le]
     ring
 
@@ -313,13 +278,12 @@ theorem hopfMap_hopfLowerPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b �
     simp only [Complex.real_smul, map_mul, Complex.conj_ofReal]
     push_cast
     linear_combination (sphereTwoPlane b * (2 * (hopfLowerRadius (sphereTwoHeight b) : ℂ)) *
-      (2 * (hopfLowerRadius (sphereTwoHeight b) : ℂ))⁻¹) * circle_coe_mul_conj w +
+      (2 * (hopfLowerRadius (sphereTwoHeight b) : ℂ))⁻¹) * Circle.coe_mul_conj w +
       sphereTwoPlane b * hinv
   · rw [sphereTwoHeight_hopfMap, cliffordHeight, hopfLowerPoint, sphereFirst_sphereOfPair,
-      sphereSecond_sphereOfPair, norm_real_smul_circle_sq hr.le,
+      sphereSecond_sphereOfPair, DifferentialGeometry.Analysis.Complex.norm_real_smul_circle_sq hr.le,
       norm_hopfLowerFirst_sq (norm_sphereTwoPlane_sq_add b) ht, hopfLowerRadius_sq ht.le]
     ring
-
 
 theorem hopfUpperPoint_hopfMap (p : SphereCarrier.{u}) (hp : sphereTwoHeight (hopfMap p) ≠ -1) :
     hopfUpperPoint (hopfMap p) hp (unitOf (sphereFirst p)) = p := by
@@ -418,7 +382,7 @@ theorem hopfMap_eq_of_circle {p q : SphereCarrier.{u}} (w : Circle)
     hopfMap p = hopfMap q := by
   apply sphereTwoLift_ext
   · rw [sphereTwoPlane_hopfMap, sphereTwoPlane_hopfMap, hopfPlane, hopfPlane, h₁, h₂, map_mul]
-    linear_combination (-2 * sphereFirst p * conj (sphereSecond p)) * circle_coe_mul_conj w
+    linear_combination (-2 * sphereFirst p * conj (sphereSecond p)) * Circle.coe_mul_conj w
   · rw [sphereTwoHeight_hopfMap, sphereTwoHeight_hopfMap, cliffordHeight, cliffordHeight, h₁, h₂,
       norm_mul, norm_mul, Circle.norm_coe, one_mul, one_mul]
 
@@ -435,7 +399,7 @@ def hopfLower : TopologicalSpace.Opens SphereTwoLift.{u} :=
     isOpen_ne_fun contMDiff_sphereTwoHeight.continuous continuous_const⟩
 
 def hopfProjection :
-    C((⊤ : TopologicalSpace.Opens (NoCuts.carrier standardThreeSphereLift.{u}).Carrier),
+    C((⊤ : TopologicalSpace.Opens (Geometrization.carrier standardThreeSphereLift.{u}).Carrier),
       SphereTwoLift.{u}) :=
   ⟨fun x => hopfMap x.val, contMDiff_hopfMap.continuous.comp continuous_subtype_val⟩
 
@@ -448,7 +412,7 @@ theorem sphereTwoHeight_ne_of_mem_hopfLower {b : SphereTwoLift.{u}} (hb : b ∈ 
   hb
 
 theorem hopfProjection_apply
-    (x : (⊤ : TopologicalSpace.Opens (NoCuts.carrier standardThreeSphereLift.{u}).Carrier)) :
+    (x : (⊤ : TopologicalSpace.Opens (Geometrization.carrier standardThreeSphereLift.{u}).Carrier)) :
     hopfProjection x = hopfMap x.val :=
   rfl
 
@@ -529,17 +493,14 @@ theorem cliffordHeight_ne_of_mem_hopfLower
   have h : sphereTwoHeight (hopfMap x.1.1) ≠ 1 := x.2
   rwa [sphereTwoHeight_hopfMap] at h
 
-theorem mem_comap_hopfProjection {V : TopologicalSpace.Opens SphereTwoLift.{u}}
-    {x : (⊤ : TopologicalSpace.Opens (NoCuts.carrier standardThreeSphereLift.{u}).Carrier)}
-    (h : hopfMap x.val ∈ V) : x ∈ TopologicalSpace.Opens.comap hopfProjection V :=
-  h
-
 def hopfUpperTrivialization :
     TopologicalSpace.Opens.comap hopfProjection.{u} hopfUpper.{u} ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯
       (hopfUpper.{u} × Circle) where
   toFun x := (⟨hopfMap x.1.1, x.2⟩, unitOf (sphereFirst x.1.1))
   invFun q := ⟨⟨hopfUpperSection q, trivial⟩,
-    mem_comap_hopfProjection ((hopfMap_hopfUpperSection q).symm ▸ q.1.2)⟩
+    (TopologicalSpace.Opens.mem_comap.mpr
+      (show hopfMap (hopfUpperSection q) ∈ hopfUpper from
+        (hopfMap_hopfUpperSection q).symm ▸ q.1.2))⟩
   left_inv x := Subtype.ext (Subtype.ext (hopfUpperPoint_hopfMap x.1.1 x.2))
   right_inv q := Prod.ext (Subtype.ext (hopfMap_hopfUpperSection q))
     (unitOf_hopfUpperSection q)
@@ -562,7 +523,9 @@ def hopfLowerTrivialization :
       (hopfLower.{u} × Circle) where
   toFun x := (⟨hopfMap x.1.1, x.2⟩, unitOf (sphereSecond x.1.1))
   invFun q := ⟨⟨hopfLowerSection q, trivial⟩,
-    mem_comap_hopfProjection ((hopfMap_hopfLowerSection q).symm ▸ q.1.2)⟩
+    (TopologicalSpace.Opens.mem_comap.mpr
+      (show hopfMap (hopfLowerSection q) ∈ hopfLower from
+        (hopfMap_hopfLowerSection q).symm ▸ q.1.2))⟩
   left_inv x := Subtype.ext (Subtype.ext (hopfLowerPoint_hopfMap x.1.1 x.2))
   right_inv q := Prod.ext (Subtype.ext (hopfMap_hopfLowerSection q))
     (unitOf_hopfLowerSection q)
@@ -603,7 +566,7 @@ theorem mem_hopfChart (b : SphereTwoLift.{u}) :
   · rw [decide_eq_true hb]
     exact hb
 
-def hopfCircleFibration : CircleFibration (NoCuts.carrier standardThreeSphereLift.{u}) ⊤ where
+def hopfCircleFibration : Geometrization.GraphPresentation.CircleFibration (Geometrization.carrier standardThreeSphereLift.{u}) ⊤ where
   base := sphereTwoSurfaceLift
   projection := hopfProjection
   surjective b := let ⟨p, hp⟩ := hopfMap_surjective b; ⟨⟨p, trivial⟩, hp⟩
@@ -617,12 +580,12 @@ def hopfCircleFibration : CircleFibration (NoCuts.carrier standardThreeSphereLif
 theorem hopfCircleFibration_base : hopfCircleFibration.{u}.base = sphereTwoSurfaceLift.{u} := rfl
 
 theorem hopfCircleFibration_projection_apply
-    (x : (⊤ : TopologicalSpace.Opens (NoCuts.carrier standardThreeSphereLift.{u}).Carrier)) :
+    (x : (⊤ : TopologicalSpace.Opens (Geometrization.carrier standardThreeSphereLift.{u}).Carrier)) :
     hopfCircleFibration.projection x = hopfMap x.val :=
   rfl
 
 def standardThreeSphereLiftHopfRawGraphPresentation :
-    RawGraphPresentation (NoCuts.carrier standardThreeSphereLift.{u}) :=
-  RawGraphPresentation.ofClosedCircleFibration _ hopfCircleFibration
+    Geometrization.GraphPresentation.RawGraphPresentation (Geometrization.carrier standardThreeSphereLift.{u}) :=
+  Geometrization.GraphPresentation.RawGraphPresentation.ofClosedCircleFibration _ hopfCircleFibration
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

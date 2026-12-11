@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Topology.Manifold.ProductChartCollar
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -56,7 +59,7 @@ theorem exists_smoothTwoSidedCollar_of_attached_slab
       have haone : a ≤ 1 := by dsimp [a]; have := min_le_right r 1; linarith
       exact False.elim (hout q a ⟨ha, haone⟩ (interior_subset ((h q a ⟨ha, har⟩).2)))
   let O : TopologicalSpace.Opens (N × ℝ) := ⟨P.source, P.open_source⟩
-  let Φ := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo P
+  let Φ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo P
     (U := O) (Subset.rfl)
   obtain ⟨c, hcr, hstrip, hmap⟩ :=
     exists_smoothTwoSidedCollar_of_product_chart_graph O _ Φ (fun _ => 0)
@@ -102,7 +105,6 @@ theorem exists_smoothTwoSidedCollar_of_attached_slab
         have := hcr.trans_le (min_le_left _ _)
         linarith
     simpa only [neg_neg] using (hside z.1 (-z.2.val) hn).2
-
 
 theorem exists_smoothTwoSidedCollar_of_half_cylinder_first_slab
     [CompactSpace N] [PreconnectedSpace N]

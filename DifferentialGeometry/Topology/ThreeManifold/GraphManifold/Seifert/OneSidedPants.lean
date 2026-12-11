@@ -1,36 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+module
 
-/-!
-# The pants piece of the one-sided slab
+public import DifferentialGeometry.Topology.Morse.Naturality
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 
-Lane MD3, T5. In the blow-down picture of the one-sided model slab (`OneSidedSlab.lean`) the pants
-piece is the round annulus `1 ≤ |z| ≤ √3` minus the open disc `|z - 7i/5| < 1/5`, `ospSlab`. It is
-the slab `[0, 1]` of `ospHeight = U F / G` on `ospDom = {Im z < 123/70}`, with
-`U = |z|² - 1`, `F = |z - 7i/5|² - 1/25`, `G = 246/25 - 28/5 Im z = 2 (F + 2 - U)`
-(`ospHeight_mem_Icc_iff`). Its `x`-derivative is `x · 2 (F + U) / G` (`hasFDerivAt_ospHeight`),
-so critical points in the slab lie on the imaginary axis, where the derivative is
-`N (Im z) / G²` for the quartic `ospN`; `ospN` has no zero on `[-2, -1] ∪ [8/5, 7/4]` and is
-strictly decreasing on `[1, 6/5]` (derivative `P'' G < 0`), with one zero `ospT`. So `ospSaddle =
-i ospT` is the only critical point (`fderiv_ospHeight_eq_zero_iff`); its Hessian is
-`diag (2 (F + U) / G, P'' / G)` (`fderiv_fderiv_ospHeight_saddle_apply`), nondegenerate of index
-one. The slab is compact and connected (radial segments to the two circles of the annulus,
-`isConnected_ospSlab`) and its lower level is the two circles, so lane MD2's uniqueness gives a
-diffeomorphism from the pants model onto the slab, outer circle to level `1` (`exists_ospPants`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def ospU (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2 - 1
 
@@ -553,30 +540,20 @@ end Hessian
 
 section Connected
 
-theorem norm_sq_eq_re_im (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by
-  rw [Complex.sq_norm, Complex.normSq_apply]
-  ring
-
 theorem ospU_eq (z : ℂ) : ospU z = ‖z‖ ^ 2 - 1 := by
-  rw [norm_sq_eq_re_im]
+  rw [DifferentialGeometry.Geometry.sq_norm_complex]
   rfl
 
 theorem ospF_smul (c : ℝ) (y : ℂ) :
     ospF (c • y) = ‖y‖ ^ 2 * c ^ 2 - 14 / 5 * y.im * c + 48 / 25 := by
   unfold ospF
-  rw [norm_sq_eq_re_im]
+  rw [DifferentialGeometry.Geometry.sq_norm_complex]
   simp only [Complex.real_smul, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
   ring
 
 def ospSkeleton : Set ℂ :=
   Metric.sphere 0 1 ∪ Metric.sphere 0 (Real.sqrt 3) ∪
     (fun t : ℝ => (t : ℂ) * (-Complex.I)) '' Icc 1 (Real.sqrt 3)
-
-theorem sqrt_three_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-
-theorem one_le_sqrt_three : 1 ≤ Real.sqrt 3 := by
-  rw [show (1 : ℝ) = Real.sqrt 1 by simp]
-  exact Real.sqrt_le_sqrt (by norm_num)
 
 theorem isPreconnected_ospSkeleton : IsPreconnected ospSkeleton := by
   have hrank : 1 < Module.rank ℝ ℂ := by
@@ -588,13 +565,13 @@ theorem isPreconnected_ospSkeleton : IsPreconnected ospSkeleton := by
     isPreconnected_Icc.image _ (by fun_prop)
   have hmem1 : -Complex.I ∈ Metric.sphere (0 : ℂ) 1 := by simp
   have hmem1' : -Complex.I ∈ (fun t : ℝ => (t : ℂ) * (-Complex.I)) '' Icc 1 (Real.sqrt 3) :=
-    ⟨1, ⟨le_rfl, one_le_sqrt_three⟩, by simp⟩
+    ⟨1, ⟨le_rfl, (Real.one_le_sqrt (x := 3)).2 (by norm_num : (1 : ℝ) ≤ 3)⟩, by simp⟩
   have h13 := h1.union (-Complex.I) hmem1 hmem1' h3
   have hmem2 : ((Real.sqrt 3 : ℝ) : ℂ) * (-Complex.I) ∈ Metric.sphere (0 : ℂ) (Real.sqrt 3) := by
     simp [abs_of_nonneg (Real.sqrt_nonneg 3)]
   have hmem2' : ((Real.sqrt 3 : ℝ) : ℂ) * (-Complex.I) ∈ Metric.sphere 0 1 ∪
       (fun t : ℝ => (t : ℂ) * (-Complex.I)) '' Icc 1 (Real.sqrt 3) :=
-    Or.inr ⟨Real.sqrt 3, ⟨one_le_sqrt_three, le_rfl⟩, rfl⟩
+    Or.inr ⟨Real.sqrt 3, ⟨(Real.one_le_sqrt (x := 3)).2 (by norm_num : (1 : ℝ) ≤ 3), le_rfl⟩, rfl⟩
   have h := h13.union _ hmem2' hmem2 h2
   have he : Metric.sphere 0 1 ∪ (fun t : ℝ => (t : ℂ) * (-Complex.I)) '' Icc 1 (Real.sqrt 3) ∪
       Metric.sphere 0 (Real.sqrt 3) = ospSkeleton := by
@@ -609,15 +586,15 @@ theorem ospSkeleton_subset : ospSkeleton ⊆ ospSlab := by
     have hU : ospU z = 0 := by rw [ospU_eq, hz]; norm_num
     refine ⟨hU.ge, by rw [hU]; norm_num, (ospF_pos_of_ospU_nonpos hU.le).le⟩
   · rw [mem_sphere_zero_iff_norm] at hz
-    have hU : ospU z = 2 := by rw [ospU_eq, hz, sqrt_three_sq]; norm_num
+    have hU : ospU z = 2 := by rw [ospU_eq, hz, Real.sq_sqrt (x := 3) (by norm_num : (0 : ℝ) ≤ 3)]; norm_num
     refine ⟨by rw [hU]; norm_num, hU.le, ?_⟩
-    have h2 : z.re ^ 2 + z.im ^ 2 = 3 := by rw [← norm_sq_eq_re_im, hz, sqrt_three_sq]
+    have h2 : z.re ^ 2 + z.im ^ 2 = 3 := by rw [← DifferentialGeometry.Geometry.sq_norm_complex, hz, Real.sq_sqrt (x := 3) (by norm_num : (0 : ℝ) ≤ 3)]
     unfold ospF
     nlinarith [sq_nonneg z.re, sq_nonneg (z.im - 123 / 70)]
   · obtain ⟨h1, h2⟩ := ht
     have h3 : t ^ 2 ≤ 3 := by
       have := mul_le_mul h2 h2 (by linarith) (Real.sqrt_nonneg 3)
-      nlinarith [sqrt_three_sq]
+      nlinarith [Real.sq_sqrt (x := 3) (by norm_num : (0 : ℝ) ≤ 3)]
     refine ⟨?_, ?_, ?_⟩ <;>
       simp only [ospU, ospF, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
         Complex.ofReal_im, Complex.neg_re, Complex.neg_im, Complex.I_re, Complex.I_im] <;>
@@ -629,11 +606,11 @@ theorem exists_radial_subset {y : ℂ} (hy : y ∈ ospSlab) :
   have hU2 := hy.2.1
   have hF := hy.2.2
   rw [ospU_eq] at hU0 hU2
-  have hr1 : 1 ≤ ‖y‖ := by nlinarith [norm_nonneg y]
-  have hr0 : 0 < ‖y‖ := by linarith
+  have hr1 : 1 ≤ ‖y‖ := by nlinarith only [hU0, norm_nonneg y]
+  have hr0 : 0 < ‖y‖ := lt_of_lt_of_le zero_lt_one hr1
   have hr3 : ‖y‖ ≤ Real.sqrt 3 := by
     rw [← Real.sqrt_sq (norm_nonneg y)]
-    exact Real.sqrt_le_sqrt (by linarith)
+    exact Real.sqrt_le_sqrt (by linarith only [hU2])
   have hF1 : ospF ((1 : ℝ) • y) = ospF y := by rw [one_smul]
   have hq : ∀ c : ℝ, ospF (c • y) = ospF y + (2 * ‖y‖ ^ 2 - 14 / 5 * y.im) * (c - 1) +
       ‖y‖ ^ 2 * (c - 1) ^ 2 := by
@@ -642,25 +619,25 @@ theorem exists_radial_subset {y : ℂ} (hy : y ∈ ospSlab) :
     ring
   have hseg : ∀ a b : ℝ, 0 < a → (∀ c ∈ Icc a b, 1 ≤ c * ‖y‖ ∧ c * ‖y‖ ≤ Real.sqrt 3) →
       (∀ c ∈ Icc a b, 0 ≤ ospF (c • y)) → (fun c : ℝ => c • y) '' Icc a b ⊆ ospSlab := by
-    rintro a b - hab hFc w ⟨c, hc, rfl⟩
+    rintro a b ha hab hFc w ⟨c, hc, rfl⟩
     obtain ⟨h1, h2⟩ := hab c hc
     have hn : ‖c • y‖ = c * ‖y‖ := by
-      rw [norm_smul, Real.norm_of_nonneg (by nlinarith [hr0])]
+      rw [norm_smul, Real.norm_of_nonneg (le_trans ha.le hc.1)]
     refine ⟨?_, ?_, hFc c hc⟩ <;> rw [ospU_eq, hn]
-    · nlinarith
-    · have := mul_le_mul h2 h2 (by linarith) (Real.sqrt_nonneg 3)
-      nlinarith [sqrt_three_sq]
+    · nlinarith only [h1]
+    · have hsq := mul_le_mul h2 h2 (le_trans zero_le_one h1) (Real.sqrt_nonneg 3)
+      nlinarith only [hsq, Real.sq_sqrt (x := 3) (by norm_num : (0 : ℝ) ≤ 3)]
   by_cases hd : 0 ≤ 2 * ‖y‖ ^ 2 - 14 / 5 * y.im
   · refine ⟨(fun c : ℝ => c • y) '' Icc 1 (Real.sqrt 3 / ‖y‖), ?_, ⟨1, ⟨le_rfl, ?_⟩, one_smul _ _⟩,
       ⟨(Real.sqrt 3 / ‖y‖) • y, ⟨_, ⟨?_, le_rfl⟩, rfl⟩, Or.inl (Or.inr ?_)⟩,
       isPreconnected_Icc.image _ (by fun_prop)⟩
     · refine hseg _ _ one_pos (fun c hc => ⟨?_, ?_⟩) (fun c hc => ?_)
-      · nlinarith [hc.1]
-      · have := (le_div_iff₀ hr0).mp hc.2
-        linarith
+      · exact le_trans hr1 (by
+          simpa only [one_mul] using mul_le_mul_of_nonneg_right hc.1 (norm_nonneg y))
+      · exact (le_div_iff₀ hr0).mp hc.2
       · rw [hq]
-        have := hc.1
-        nlinarith [sq_nonneg (c - 1)]
+        exact add_nonneg (add_nonneg hF (mul_nonneg hd (sub_nonneg.mpr hc.1)))
+          (mul_nonneg (sq_nonneg _) (sq_nonneg _))
     · rw [le_div_iff₀ hr0, one_mul]
       exact hr3
     · rw [le_div_iff₀ hr0, one_mul]
@@ -672,12 +649,13 @@ theorem exists_radial_subset {y : ℂ} (hy : y ∈ ospSlab) :
       ⟨(1 / ‖y‖) • y, ⟨_, ⟨le_rfl, ?_⟩, rfl⟩, Or.inl (Or.inl ?_)⟩,
       isPreconnected_Icc.image _ (by fun_prop)⟩
     · refine hseg _ _ (by positivity) (fun c hc => ⟨?_, ?_⟩) (fun c hc => ?_)
-      · have := (div_le_iff₀ hr0).mp hc.1
-        linarith
-      · nlinarith [hc.2]
+      · simpa only [one_mul] using (div_le_iff₀ hr0).mp hc.1
+      · exact le_trans (by
+          simpa only [one_mul] using mul_le_mul_of_nonneg_right hc.2 (norm_nonneg y)) hr3
       · rw [hq]
-        have := hc.2
-        nlinarith [sq_nonneg (c - 1)]
+        exact add_nonneg
+          (add_nonneg hF (mul_nonneg_of_nonpos_of_nonpos hd'.le (sub_nonpos.mpr hc.2)))
+          (mul_nonneg (sq_nonneg _) (sq_nonneg _))
     · rw [div_le_iff₀ hr0, one_mul]
       exact hr1
     · rw [div_le_iff₀ hr0, one_mul]
@@ -772,4 +750,4 @@ theorem exists_ospPants :
 
 end Pants
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

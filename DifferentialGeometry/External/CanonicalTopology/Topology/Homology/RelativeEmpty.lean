@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ private theorem integralSingularChainMap_empty_eq_zero
   subst c
   exact map_zero _
 
-private theorem integralAbsoluteToRelative_empty_bijective
+theorem integralAbsoluteToRelative_empty_bijective
     (X : Type u) [TopologicalSpace X] (n : ℕ) :
     Function.Bijective (integralAbsoluteToRelative n (∅ : Set X)) := by
   let π := (integralRelativeChainSequence (∅ : Set X)).g
@@ -62,7 +66,7 @@ private theorem integralSingularCochainMap_empty_eq_zero
   rw [integralSingularChainMap_empty_eq_zero]
   exact map_zero φ
 
-private theorem integralRelativeToAbsoluteCohomology_empty_bijective
+theorem integralRelativeToAbsoluteCohomology_empty_bijective
     (X : Type u) [TopologicalSpace X] (n : ℕ) :
     Function.Bijective (integralRelativeToAbsoluteCohomology n (∅ : Set X)) := by
   let ι := integralRelativeCochainInclusion (∅ : Set X)

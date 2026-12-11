@@ -1,8 +1,130 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeEmbedding
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralGeometry
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+
+@[expose] public section
+
+section
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
+
+open Set Metric _root_.Geometry
+open scoped _root_.Topology NNReal
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+
+theorem exists_finite_convex_complex_containing_bounded
+    (S : SimplicialComplex ℝ F) (hS : S.faces.Finite) (B : Set F)
+    (hB : Bornology.IsBounded B) :
+    ∃ K J : SimplicialComplex ℝ F,
+      K.faces.Finite ∧ Convex ℝ K.space ∧ S.space ∪ B ⊆ interior K.space ∧
+      J.faces.Finite ∧ J.faces ⊆ K.faces ∧ J.space = S.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines J S := by
+  classical
+  have hcompact : IsCompact S.space :=
+    hS.isCompact_biUnion (fun s _ => s.finite_toSet.isCompact_convexHull ℝ)
+  obtain ⟨b, hb⟩ := Polyhedral.Geometry.exists_bounded_subset_interior_simplex (hcompact.isBounded.union hB)
+  let K₀ : SimplicialComplex ℝ F := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex b b.ind
+  have hK₀ : K₀.faces.Finite := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex_finite_faces b b.ind
+  have hspace₀ : K₀.space = convexHull ℝ (range b) := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex_space_eq b b.ind
+  have hdim₀ : ∀ s ∈ K₀.faces, s.card ≤ Module.finrank ℝ F + 1 := by
+    intro s hs
+    simpa only [Fintype.card_coe] using (K₀.indep hs).card_le_finrank_succ.trans
+      (Nat.add_le_add_right (Submodule.finrank_le _) 1)
+  have hSK : S.space ⊆ K₀.space := by
+    rw [hspace₀]
+    exact (subset_union_left.trans hb).trans interior_subset
+  obtain ⟨K, J, hK, hspace, -, -, hJ, hJK, hJspace, hJref⟩ :=
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_complex K₀ S hK₀ hS hSK hdim₀
+  refine ⟨K, J, hK, ?_, ?_, hJ, hJK, hJspace, hJref⟩
+  · rw [hspace, hspace₀]
+    exact convex_convexHull ℝ _
+  · rwa [hspace, hspace₀]
+
+theorem exists_embedding_perturbation_constant
+    (K : SimplicialComplex ℝ E) (f : E → F)
+    (hf : ∀ s ∈ K.faces, ∃ A : E →ᵃ[ℝ] F, EqOn f A (convexHull ℝ (s : Set E)))
+    (hinj : InjOn f K.space)
+    (T : SimplicialComplex ℝ F) (hT : T.faces.Finite) (hconv : Convex ℝ T.space)
+    (J : SimplicialComplex ℝ F) (hJT : J.faces ⊆ T.faces)
+    (hJspace : J.space = f '' K.space)
+    (hJref : ∀ t ∈ J.faces, ∃ s ∈ K.faces,
+      convexHull ℝ (t : Set F) ⊆ f '' convexHull ℝ (s : Set E))
+    (hinterior : f '' K.space ⊆ interior T.space) :
+    ∃ C : ℝ≥0, ∀ δ : ℝ≥0, δ * C < 1 → ∀ u : E → F,
+      (∀ s ∈ K.faces, ∃ A : E →ᵃ[ℝ] F, EqOn u A (convexHull ℝ (s : Set E))) →
+      (∀ x ∈ K.space, ‖u x - f x‖ ≤ δ) →
+      ∃ (H : F ≃ₜ F) (W : F → F),
+        (∀ x ∈ K.space, H (f x) = u x) ∧
+        (∀ x : T.space, H x = interpolateVertices T hT W x) ∧
+        (∀ x ∉ interior T.space, H x = x) ∧ H '' T.space = T.space ∧
+        (∀ x, ‖H x - x‖ ≤ δ) ∧ (∀ x, ‖H.symm x - x‖ ≤ δ) := by
+  classical
+  obtain ⟨C, hC⟩ := Perturbation.exists_vertex_perturbation_constant T hT hconv
+  refine ⟨C, fun δ hδ u hu hnear => ?_⟩
+  let r : F → E := fun y => if hy : y ∈ f '' K.space then hy.choose else 0
+  have hr (x : E) (hx : x ∈ K.space) : r (f x) = x := by
+    have hfx : f x ∈ f '' K.space := mem_image_of_mem f hx
+    change (if hy : f x ∈ f '' K.space then hy.choose else 0) = x
+    rw [dite_eq_left hfx]
+    exact hinj hfx.choose_spec.1 hx hfx.choose_spec.2
+  let W : F → F := fun y => if y ∈ f '' K.space then u (r y) else y
+  have hW (x : E) (hx : x ∈ K.space) : W (f x) = u x := by
+    simp only [W, ite_eq_left (mem_image_of_mem f hx), hr x hx]
+  have hWnorm (y : F) : ‖W y - y‖ ≤ δ := by
+    by_cases hy : y ∈ f '' K.space
+    · obtain ⟨x, hx, rfl⟩ := hy
+      rw [hW x hx]
+      exact hnear x hx
+    · simp only [W, ite_eq_right hy, sub_self, norm_zero]
+      exact δ.coe_nonneg
+  have hWfixed (y : F) (_hy : y ∈ T.vertices) (hyf : y ∈ frontier T.space) : W y = y := by
+    apply ite_eq_right
+    exact fun hy => hyf.2 (hinterior hy)
+  have hWaff (t : Finset F) (ht : t ∈ J.faces) :
+      ∃ A : F →ᵃ[ℝ] F, EqOn W A (convexHull ℝ (t : Set F)) := by
+    obtain ⟨s, hs, hts⟩ := hJref t ht
+    obtain ⟨A, hA⟩ := hf s hs
+    obtain ⟨B, hB⟩ := hu s hs
+    have hAi : InjOn A (convexHull ℝ (s : Set E)) := by
+      intro x hx y hy hxy
+      exact hinj (K.convexHull_subset_space hs hx) (K.convexHull_subset_space hs hy)
+        ((hA hx).trans (hxy.trans (hA hy).symm))
+    obtain ⟨D, hDA, -⟩ := Polyhedral.Maps.exists_affine_inverse_on_affineSpan (K.nonempty_of_mem_faces hs) A
+      (Polyhedral.Maps.affineIndependent_of_injOn_convexHull (K.indep hs) A hAi)
+    refine ⟨B.comp D, ?_⟩
+    intro y hy
+    obtain ⟨x, hx, rfl⟩ := hts hy
+    change W (f x) = B (D (f x))
+    rw [hW x (K.convexHull_subset_space hs hx), hB hx, hA hx,
+      hDA x (convexHull_subset_affineSpan _ hx)]
+  obtain ⟨H, hH, hHfix, hHspace, hHnorm, hHinv⟩ := hC δ hδ W
+    (fun y _ => hWnorm y) hWfixed
+  refine ⟨H, W, ?_, hH, hHfix, hHspace, hHnorm, hHinv⟩
+  intro x hx
+  have hxJ : f x ∈ J.space := hJspace.symm ▸ mem_image_of_mem f hx
+  obtain ⟨t, ht, hxt⟩ := SimplicialComplex.mem_space_iff.mp hxJ
+  obtain ⟨A, hA⟩ := hWaff t ht
+  have hxT := T.convexHull_subset_space (hJT ht) hxt
+  calc
+    H (f x) = interpolateVertices T hT W ⟨f x, hxT⟩ := hH ⟨f x, hxT⟩
+    _ = A (f x) := Perturbation.interpolateVertices_eq_affineMap T hT W ⟨t, hJT ht⟩ A
+      (fun a ha => (hA (subset_convexHull ℝ _ ha)).symm) _ hxt
+    _ = u x := (hA hxt).symm.trans (hW x hx)
+
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation
+
+end
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 open Set Metric _root_.Geometry
 open scoped _root_.Topology NNReal ContinuousMap
@@ -17,7 +139,7 @@ theorem interpolateVertices_sub (K : SimplicialComplex ℝ E) (hK : K.faces.Fini
   obtain ⟨s, hs, hx⟩ := SimplicialComplex.mem_space_iff.mp x.2
   obtain ⟨A, hA, hAv⟩ := interpolateVertices_affineOn K hK v ⟨s, hs⟩
   obtain ⟨B, hB, hBw⟩ := interpolateVertices_affineOn K hK w ⟨s, hs⟩
-  rw [hAv x hx, hBw x hx, interpolateVertices_eq_affineMap K hK _ ⟨s, hs⟩
+  rw [hAv x hx, hBw x hx, Perturbation.interpolateVertices_eq_affineMap K hK _ ⟨s, hs⟩
     (B - A) (fun a ha => by simp [hA a ha, hB a ha]) x hx]
   rfl
 
@@ -83,7 +205,7 @@ theorem interpolateVertices_comp_on_face
     _ = B (A x.1) := congrArg B (hAv x hx)
     _ = interpolateVertices K hK w x := by
       symm
-      apply interpolateVertices_eq_affineMap K hK w s (B.comp A) _ x hx
+      apply Perturbation.interpolateVertices_eq_affineMap K hK w s (B.comp A) _ x hx
       intro a ha
       change B (A a) = w a
       have hat : v a ∈ t.1 := by
@@ -112,7 +234,7 @@ theorem exists_relative_generalPosition_interpolant {n : ℕ}
       (∀ y ∉ interior T.space, H y = y) ∧
       (∀ y, ‖H y - y‖ < ε) := by
   classical
-  obtain ⟨C, hC⟩ := exists_vertex_perturbation_constant T hT hconv
+  obtain ⟨C, hC⟩ := Perturbation.exists_vertex_perturbation_constant T hT hconv
   let δ : ℝ≥0 := min (C + 1)⁻¹ ⟨ε / 3, by positivity⟩
   have hδ : 0 < δ := by
     apply lt_min
@@ -127,7 +249,7 @@ theorem exists_relative_generalPosition_interpolant {n : ℕ}
   have hV : K.vertices.Finite := by
     rw [K.vertices_eq]
     exact hK.biUnion (fun s _ => s.finite_toSet)
-  obtain ⟨w, hw, -, hgp⟩ := exists_generalPositionOn hV.toFinset v (fun _ => (δ : ℝ))
+  obtain ⟨w, hw, -, hgp⟩ := Analysis.Convex.exists_generalPositionOn hV.toFinset v (fun _ => (δ : ℝ))
     (fun _ _ => hδreal)
   have hwbound (a : E) (ha : a ∈ K.vertices) : ‖w a - v a‖ ≤ δ :=
     (hw a (hV.mem_toFinset.mpr ha)).le
@@ -242,7 +364,7 @@ theorem exists_relative_corrected_approximation_of_face_oscillation {n : ℕ}
     obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hxL
     obtain ⟨A, hA⟩ := hPL s hs
     rw [hA x hxs]
-    apply interpolateVertices_eq_affineMap K hK v ⟨s, hLK hs⟩ A _ x hxs
+    apply Perturbation.interpolateVertices_eq_affineMap K hK v ⟨s, hLK hs⟩ A _ x hxs
     intro a ha
     have haK := face_vertices_subset K ⟨s, hLK hs⟩ ha
     exact (hA ⟨a, K.vertices_subset_space haK⟩ (subset_convexHull ℝ _ ha)).symm.trans
@@ -295,11 +417,11 @@ theorem exists_relative_interpolant_of_embedded_subcomplex_with_correction_contr
       interpolateVertices K hK v x = v x.1 := by
     obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
     obtain ⟨A, hA⟩ := hv s hs
-    exact (interpolateVertices_eq_affineMap K hK v ⟨s, hLK hs⟩ A
+    exact (Perturbation.interpolateVertices_eq_affineMap K hK v ⟨s, hLK hs⟩ A
       (fun a ha => (hA (subset_convexHull ℝ _ ha)).symm) x hxs).trans (hA hxs).symm
-  let S := injectiveImageComplex L v hv hinj
-  have hS : S.faces.Finite := injectiveImageComplex_finite_faces L hL v hv hinj
-  have hSspace : S.space = v '' L.space := injectiveImageComplex_space L v hv hinj
+  let S := Polyhedral.Maps.injectiveImageComplex L v hv hinj
+  have hS : S.faces.Finite := Polyhedral.Maps.injectiveImageComplex_finite_faces L hL v hv hinj
+  have hSspace : S.space = v '' L.space := Polyhedral.Maps.injectiveImageComplex_space L v hv hinj
   have hcompact : IsCompact (range (interpolateVertices K hK v)) := by
     let : CompactSpace K.space := isCompact_iff_compactSpace.mp
       (isCompact_space_of_finite_faces K hK)
@@ -315,7 +437,7 @@ theorem exists_relative_interpolant_of_embedded_subcomplex_with_correction_contr
     obtain ⟨r, ⟨s, hs, rfl⟩, htr⟩ := hJref t ht
     obtain ⟨A, hA⟩ := hv s hs
     refine ⟨s, hs, ?_⟩
-    rw [image_convexHull_eq_of_eqOn_affineMap v A hA]
+    rw [Polyhedral.Maps.image_convexHull_eq_of_eqOn_affineMap v A hA]
     simpa only [Finset.coe_image] using htr
   have hSint : v '' L.space ⊆ interior T.space := by
     rw [← hSspace]
@@ -338,7 +460,7 @@ theorem exists_relative_interpolant_of_embedded_subcomplex_with_correction_contr
   have hV : K.vertices.Finite := by
     rw [K.vertices_eq]
     exact hK.biUnion (fun s _ => s.finite_toSet)
-  obtain ⟨w, hw, -, hgp⟩ := exists_generalPositionOn hV.toFinset v (fun _ => (δ : ℝ))
+  obtain ⟨w, hw, -, hgp⟩ := Analysis.Convex.exists_generalPositionOn hV.toFinset v (fun _ => (δ : ℝ))
     (fun _ _ => hδreal)
   have hwbound (a : E) (ha : a ∈ K.vertices) : ‖w a - v a‖ ≤ δ :=
     (hw a (hV.mem_toFinset.mpr ha)).le
@@ -354,7 +476,7 @@ theorem exists_relative_interpolant_of_embedded_subcomplex_with_correction_contr
     exact interpolateVertices_norm_sub_le K hK v w hwbound _
   obtain ⟨P, W, hPfixed, hPinterp, -, hPspace, -, hPinv⟩ := hC δ hsmall u huaff hunear
   obtain ⟨Q, hQ, hQspace, hQaff, -⟩ :=
-    exists_image_complex_inverse_affine_of_interpolate T hT W P hPinterp
+    Polyhedral.Maps.exists_image_complex_inverse_affine_of_interpolate T hT W P hPinterp
   have hHsmall : ∀ y, ‖P.symm y - y‖ < ε := by
     intro y
     exact (hPinv y).trans_lt (hδε.trans_lt (by linarith))
@@ -414,7 +536,7 @@ theorem exists_subdivision_correctedInterpolant
     (hH : ∀ t ∈ Q.faces, ∃ A : F →ᵃ[ℝ] F, EqOn H A (convexHull ℝ (t : Set F)))
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ R : SimplicialComplex ℝ E, R.faces.Finite ∧ R.space = K.space ∧
-      simplicialRefines R K ∧ (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R K ∧ (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
       ∀ s ∈ R.faces, ∃ A : E →ᵃ[ℝ] F,
         ∀ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) → correctedInterpolant K hK w H x = A x.1 := by
   classical
@@ -427,7 +549,7 @@ theorem exists_subdivision_correctedInterpolant
     exact ⟨A, fun x hx => (hueq x (K.convexHull_subset_space hs hx)).trans (hA _ hx)⟩
   have huQ : MapsTo u K.space Q.space := fun x hx => by rw [hueq x hx]; exact hmap _
   obtain ⟨R, hR, hspace, href, hdim, hPL⟩ :=
-    exists_subdivision_piecewise_affine_comp K hK u huaff Q hQ huQ H hH hd
+    Polyhedral.Maps.exists_subdivision_piecewise_affine_comp K hK u huaff Q hQ huQ H hH hd
   refine ⟨R, hR, hspace, href, hdim, ?_⟩
   intro s hs
   obtain ⟨A, hA⟩ := hPL s hs
@@ -447,7 +569,7 @@ theorem exists_relative_piecewise_affine_approximation {n d : ℕ}
     ∃ (P : SimplicialComplex ℝ E) (hP : P.faces.Finite) (hspace : P.space = K.space)
       (w : E → EuclideanSpace ℝ (Fin n))
       (H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)),
-      simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
       (∀ s : Finset E, (s : Set E) ⊆ P.vertices → s.card ≤ n + 1 →
         AffineIndependent ℝ (fun a : s => w a)) ∧
       (∀ x : P.space, x.1 ∈ L.space →
@@ -455,7 +577,7 @@ theorem exists_relative_piecewise_affine_approximation {n d : ℕ}
       (∀ x : P.space,
         ‖correctedInterpolant P hP w H x - g (Homeomorph.setCongr hspace x)‖ < ε) ∧
       ∃ R : SimplicialComplex ℝ E, R.faces.Finite ∧ R.space = P.space ∧
-        simplicialRefines R P ∧ (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines R P ∧ (∀ s ∈ R.faces, s.card ≤ d + 1) ∧
         ∀ s ∈ R.faces, ∃ A : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
           ∀ x : P.space, x.1 ∈ convexHull ℝ (s : Set E) →
             correctedInterpolant P hP w H x = A x.1 := by
@@ -464,7 +586,7 @@ theorem exists_relative_piecewise_affine_approximation {n d : ℕ}
   obtain ⟨δ, hδ, hgδ⟩ := Metric.uniformContinuous_iff.mp
     (CompactSpace.uniformContinuous_of_continuous g.continuous) (ε / 2) (by positivity)
   obtain ⟨P₀, hP₀, hspace₀, href₀, hmesh, hdim₀⟩ :=
-    exists_fine_subdivision_of_face_card_le K hK hd hδ
+    DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.exists_fine_subdivision_of_face_card_le K hK hd hδ
   have hL : L.faces.Finite := hK.subset hLK
   have hLspace : L.space ⊆ K.space := by
     intro x hx
@@ -472,7 +594,7 @@ theorem exists_relative_piecewise_affine_approximation {n d : ℕ}
     exact K.convexHull_subset_space (hLK hs) hxs
   have hLP₀ : L.space ⊆ P₀.space := hspace₀.symm ▸ hLspace
   obtain ⟨P, J, hP, hPP₀, hPP₀ref, hPdim, -, hJP, hJspace, hJref⟩ :=
-    exists_subdivision_containing_complex P₀ L hP₀ hL hLP₀ hdim₀
+    DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_complex P₀ L hP₀ hL hLP₀ hdim₀
   let hspace : P.space = K.space := hPP₀.trans hspace₀
   let gP : C(P.space, EuclideanSpace ℝ (Fin n)) :=
     g.comp ⟨Homeomorph.setCongr hspace, (Homeomorph.setCongr hspace).continuous⟩
@@ -529,4 +651,4 @@ theorem exists_relative_piecewise_affine_approximation {n d : ℕ}
       _ < ε / 2 + ε / 2 := add_lt_add (hnear x) (happrox x)
       _ = ε := add_halves ε
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation

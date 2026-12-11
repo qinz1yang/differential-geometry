@@ -1,14 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
 
-/-!
-# Finite-order regularity of the actual coercive bilinear inverse
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 
-The inverse operator uses the original bilinear form and agrees with its coercive Riesz
-inverse. Regularity follows locally from inversion at the actual invertible Gram operator.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -49,15 +46,5 @@ theorem contMDiffAt_coerciveBilinearInverse
   have hgram := G.contDiff.contMDiff.contMDiffAt.comp x hb
   have hi := hinv.contMDiffAt.comp x hgram
   exact hi.clm_comp contMDiffAt_const
-
-theorem contDiff_real_inner_inverse (n : ℕ∞ω) :
-    ContDiff ℝ n (fun _point : ℝ => coerciveBilinearInverse (innerSL ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ)) := by
-  have hc : IsCoercive (innerSL ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ) :=
-    ContinuousLinearMap.isCoercive_of_posDef _ (fun v hv => by
-      change 0 < (v : ℝ) * v
-      exact mul_self_pos.mpr hv)
-  apply contMDiff_iff_contDiff.mp
-  intro x
-  exact contMDiffAt_coerciveBilinearInverse (x := x) contMDiffAt_const hc
 
 end DifferentialGeometry

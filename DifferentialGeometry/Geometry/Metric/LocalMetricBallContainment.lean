@@ -1,12 +1,26 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -55,8 +69,8 @@ private def metricPathLength
       (mfderiv (modelWithCornersSelf ℝ ℝ) I gamma s 1)
       (mfderiv (modelWithCornersSelf ℝ ℝ) I gamma s 1)))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem metricPathLength_eq_pathELength
     (g : SmoothRiemannianMetric I M) (gamma : ℝ → M) (a b : ℝ) :
     letI : RiemannianBundle (TangentSpace I : M → Type _) :=
@@ -71,8 +85,8 @@ private theorem metricPathLength_eq_pathELength
   exact (tensor0SBundle_enorm_eq_riemannianBundle_enorm
     g (gamma s) (mfderiv (modelWithCornersSelf ℝ ℝ) I gamma s 1)).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem exists_metricPathLength_lt
     (g : SmoothRiemannianMetric I M) (x y : M) (R : ℝ≥0∞)
     (hxy : riemannianEDistOf g x y < R) :
@@ -87,19 +101,6 @@ private theorem exists_metricPathLength_lt
       hxy (a := (0 : ℝ)) (b := (1 : ℝ)) zero_lt_one
   refine ⟨gamma, h0, h1, hgamma, ?_⟩
   rwa [metricPathLength_eq_pathELength]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem edistOf_le_metricPathLength
-    (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
-    (hgamma : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 gamma)
-    {a b : ℝ} (hab : a ≤ b) :
-    riemannianEDistOf g (gamma a) (gamma b) ≤
-      metricPathLength g gamma a b := by
-  let : RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  rw [metricPathLength_eq_pathELength]
-  exact riemannianEDist_le_pathELength hgamma.contMDiffOn rfl rfl hab
 
 private theorem metricPathLength_le_of_quad
     (g h : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 < Q)
@@ -118,8 +119,8 @@ private theorem metricPathLength_le_of_quad
   simpa only [ENNReal.ofReal_mul (Real.sqrt_nonneg Q)] using
     ENNReal.ofReal_le_ofReal hroot
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem continuous_edistOf [RegularSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) :
     Continuous (fun q : M ↦ riemannianEDistOf g p q) := by
@@ -131,8 +132,8 @@ private theorem continuous_edistOf [RegularSpace M]
   change Continuous (fun q : M ↦ edist p q)
   exact continuous_const.edist continuous_id
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_ball_subset_of_local_quad [RegularSpace M]
     (g h : SmoothRiemannianMetric I M) (p y : M)
     {r Q : ℝ} (hr : 0 < r) (hQ : 0 < Q)
@@ -160,8 +161,13 @@ theorem riemannianEDistOf_ball_subset_of_local_quad [RegularSpace M]
     first_exit_open hU hgamma.continuous hstart hend
   have hprefix : riemannianEDistOf g y (gamma t) ≤
       metricPathLength g gamma 0 t := by
-    simpa only [hgamma0] using
-      edistOf_le_metricPathLength g gamma hgamma ht.1.le
+    have h : riemannianEDistOf g (gamma 0) (gamma t) ≤
+        metricPathLength g gamma 0 t := by
+      let : RiemannianBundle (TangentSpace I : M → Type _) :=
+        ⟨g.toRiemannianMetric⟩
+      rw [metricPathLength_eq_pathELength]
+      exact riemannianEDist_le_pathELength hgamma.contMDiffOn rfl rfl ht.1.le
+    simpa only [hgamma0] using h
   have hcompare : metricPathLength g gamma 0 t ≤
       ENNReal.ofReal (Real.sqrt Q) * metricPathLength h gamma 0 t :=
     metricPathLength_le_of_quad g h hQ gamma 0 t

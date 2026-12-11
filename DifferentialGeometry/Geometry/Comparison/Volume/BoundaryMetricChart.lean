@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
-import DifferentialGeometry.Geometry.Boundary.ModelExtension
-import DifferentialGeometry.Geometry.Metric.LocalRealization
+module
 
-/-!
-The original boundary chart tensor has a positive smooth extension to an ambient open set.
-This local metric supplies ambient geodesic equations without changing the manifold metric.
--/
+public import DifferentialGeometry.Geometry.Boundary.ModelExtension
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+public import DifferentialGeometry.Geometry.Metric.LocalRealization
+
+public section
 
 set_option autoImplicit false
 
@@ -14,9 +13,9 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E]
@@ -71,9 +70,11 @@ theorem exists_boundaryChart_metric_extension (g : SmoothRiemannianMetric I M) (
     (mem_extChartAt_target (I := I) p)
   have hCpos : ∀ v : E, v ≠ 0 → 0 < C (extChartAt I p p) v v := by
     intro v hv
-    rw [hCeq ⟨hpV, hpR⟩, metricFlatModelInChart_center_eq]
-    change 0 < metricFlatContinuousEquiv g p v v
-    rw [metricFlatContinuousEquiv_apply]
+    rw [hCeq ⟨hpV, hpR⟩]
+    simp only [metricFlatModelInChart]
+    rw [Coordinates.MetricCompatibility.metricFlatModelInChart_center_eq]
+    change 0 < Coordinates.MetricCompatibility.metricFlatContinuousEquiv (I := I) g p v v
+    rw [Coordinates.MetricCompatibility.metricFlatContinuousEquiv_apply]
     apply g.pos
     intro hvzero
     let e := trivializationAt E (TangentSpace I) p
@@ -90,7 +91,7 @@ theorem exists_boundaryChart_metric_extension (g : SmoothRiemannianMetric I M) (
       (fun y : E => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) y
         (show TangentSpace 𝓘(ℝ, E) y →L[ℝ] TangentSpace 𝓘(ℝ, E) y →L[ℝ] ℝ from C y)) V := by
     intro y hy
-    apply (contMDiffWithinAt_section (IB := 𝓘(ℝ, E))
+    apply (contMDiffWithinAt_section_iff (IB := 𝓘(ℝ, E))
       (F := E →L[ℝ] E →L[ℝ] ℝ) (E := fun z : E => TangentSpace 𝓘(ℝ, E) z →L[ℝ]
         TangentSpace 𝓘(ℝ, E) z →L[ℝ] ℝ)).2
     convert hC.contMDiffOn y hy using 1
@@ -114,4 +115,4 @@ theorem exists_boundaryChart_metric_extension (g : SmoothRiemannianMetric I M) (
   · intro y hy v w
     exact congrArg (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) (hCeq ⟨y.2.1, hy⟩)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -1,0 +1,142 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualPatchCells
+
+public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+universe u
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace E3 M₁]
+  [MetricSpace M₂] [ChartedSpace E3 M₂]
+  {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ}
+  {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+  {H : Finset Ea → Set M₂} {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+  {fbl fblBd tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂}
+  {tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂}
+  {tgtP : MarkIndex 𝒦 𝒦' → Set M₂}
+
+theorem NormalPlus.isPLCellOn_residual_union_vertexBallImage
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
+      fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    {t : SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
+    (hRH : R ⊆ H t.1)
+    (hDR : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+      tgtD s ⊆ frontier R)
+    (hfr : frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
+        vertexBallImage src f₁ w) ∪
+      ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
+    (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
+      (_ : Incident w.1 t.1), vertexBallImage src f₁ w))
+    (hio : ∀ a : ArcIndex 𝒦 𝒦', Incident a.1.1.1 t.1 → ∀ y ∈ tgtA a,
+      (∀ e : EdgeIndex 𝒦 𝒦', y ∉ splitDiskImage src f₁ e) →
+      ∀ U ∈ 𝓝 y,
+        (∃ z ∈ U, z ∈ frontier (vertexBallImage src f₁ a.1.2) ∧ z ∈ R ∧
+          z ∉ tgtD a.1.1) ∧
+        ∃ z ∈ U, z ∈ frontier (vertexBallImage src f₁ a.1.2) ∧ z ∉ R)
+    (h7 : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
+      R ∩ vertexBallImage src f₁ w = ∅)
+    {w : VertexIndex 𝒦 𝒦'} (hw : Incident w.1 t.1) :
+    IsPLCellOn 3 (R ∪ vertexBallImage src f₁ w)
+      (frontier (R ∪ vertexBallImage src f₁ w)) := by
+  have hcut := hdata.1
+  have hf₁ := hdata.2.2.1.2.2.1
+  obtain ⟨c, hc, hHc, hVc, -⟩ := hdata.exists_chart_tetrahedron t
+  have hP := hdata.isPLCellOn_residualPatch_boundary hdisk hR hDR hfr hint hio h7 hw
+  exact hR.union_of_inter_eq_of_subset_frontier_in_chart
+    (hcut.isPLCellOn_vertexBallImage hf₁ w) hP rfl
+    (hR.inter_subset_frontier_of_disjoint_interior_left
+      (hint.mono_right (subset_iUnion₂_of_subset w hw subset_rfl)))
+    hc (hRH.trans hHc) (hVc w hw)
+
+theorem NormalPlus.isPLCellOn_residual_union_vertexBallImage_pair
+    (hdata : NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁
+      (vertexBallImage src f₁) (vertexBallImage srcBd f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁) fbl fblBd)
+    (hdisk : FaceDiskFamily 𝒦 𝒦' (vertexBallImage src f₁)
+      (splitDiskImage src f₁) (splitDiskImage srcBd f₁)
+      fblBd tgtD tgtDBd tgtA tgtABd tgtP)
+    {t : SimplexIndex 𝒦 4} {R : Set M₂} (hR : IsPLCellOn 3 R (frontier R))
+    (hRH : R ⊆ H t.1)
+    (hDR : ∀ s : SimplexIndex 𝒦 3, Incident s.1 t.1 →
+      tgtD s ⊆ frontier R)
+    (hfr : frontier R ⊆ (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 t.1),
+        vertexBallImage src f₁ w) ∪
+      ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s)
+    (hint : Disjoint (interior R) (⋃ (w : VertexIndex 𝒦 𝒦')
+      (_ : Incident w.1 t.1), vertexBallImage src f₁ w))
+    (hio : ∀ a : ArcIndex 𝒦 𝒦', Incident a.1.1.1 t.1 → ∀ y ∈ tgtA a,
+      (∀ e : EdgeIndex 𝒦 𝒦', y ∉ splitDiskImage src f₁ e) →
+      ∀ U ∈ 𝓝 y,
+        (∃ z ∈ U, z ∈ frontier (vertexBallImage src f₁ a.1.2) ∧ z ∈ R ∧
+          z ∉ tgtD a.1.1) ∧
+        ∃ z ∈ U, z ∈ frontier (vertexBallImage src f₁ a.1.2) ∧ z ∉ R)
+    (h7 : ∀ w : VertexIndex 𝒦 𝒦', ¬ Incident w.1 t.1 →
+      R ∩ vertexBallImage src f₁ w = ∅)
+    {e : EdgeIndex 𝒦 𝒦'} (he : Incident e.1 t.1)
+    {w w' : VertexIndex 𝒦 𝒦'} (hww' : w ≠ w') (hwe : w.1 ⊆ e.1)
+    (hw'e : w'.1 ⊆ e.1) :
+    IsPLCellOn 3 (R ∪ (vertexBallImage src f₁ w ∪
+      vertexBallImage src f₁ w'))
+      (frontier (R ∪ (vertexBallImage src f₁ w ∪
+        vertexBallImage src f₁ w'))) := by
+  have hcut := hdata.1
+  have hf₁ := hdata.2.2.1.2.2.1
+  have hw : Incident w.1 t.1 := fun z hz => he (hwe hz)
+  have hw' : Incident w'.1 t.1 := fun z hz => he (hw'e hz)
+  have hB1 := hdata.isPLCellOn_residual_union_vertexBallImage hdisk hR hRH hDR hfr hint hio h7 hw
+  have hP := hdata.isPLCellOn_residualPatch_boundary hdisk hR hDR hfr hint hio h7 hw'
+  have hI := hdata.isPLCellOn_residualEdgeArc hdisk hR hDR hfr hint hio h7 he
+  have hE := hcut.isPLCellOn_splitDiskImage hf₁ e
+  obtain ⟨c, hc, hHc, hVc, -⟩ := hdata.exists_chart_tetrahedron t
+  have hinter := hcut.vertexBallImage_inter_eq_splitDiskImage hf₁ hww' hwe hw'e
+  have hEw' : splitDiskImage src f₁ e ⊆
+      vertexBallImage src f₁ w' := by
+    rw [← hinter]
+    exact inter_subset_right
+  have hPE : R ∩ vertexBallImage src f₁ w' ∩
+      splitDiskImage src f₁ e = R ∩ splitDiskImage src f₁ e := by
+    rw [inter_assoc, inter_eq_right.mpr hEw']
+  have hIq' : R ∩ splitDiskImage src f₁ e ⊆
+      (⋃ (a : ArcIndex 𝒦 𝒦')
+        (_ : a.1.2 = w' ∧ Incident a.1.1.1 t.1), tgtA a) ∪
+      ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.1 = t ∧ w'.1 ⊆ i.1.2.1),
+        R ∩ splitDiskImage src f₁ i.1.2 := by
+    intro z hz
+    exact Or.inr (mem_iUnion₂.mpr ⟨⟨(t, e), he⟩, ⟨rfl, hw'e⟩, hz⟩)
+  have hIE := hdata.residual_inter_splitDiskImage_subset hR hint h7 e
+  have hD := hP.union_of_inter_eq_arc_in_chart hE hI hPE hIq' hIE hc
+    (inter_subset_right.trans (hVc w' hw')) (hEw'.trans (hVc w' hw'))
+  have hmeet : (R ∪ vertexBallImage src f₁ w) ∩
+      vertexBallImage src f₁ w' =
+      R ∩ vertexBallImage src f₁ w' ∪ splitDiskImage src f₁ e := by
+    rw [union_inter_distrib_right, hinter]
+  have hsubfr : R ∩ vertexBallImage src f₁ w' ∪
+      splitDiskImage src f₁ e ⊆
+        frontier (vertexBallImage src f₁ w') :=
+    union_subset (hR.inter_subset_frontier_of_disjoint_interior_left
+      (hint.mono_right (subset_iUnion₂_of_subset w' hw' subset_rfl)))
+      (hcut.splitDiskImage_subset_frontier hf₁ hw'e)
+  have h := hB1.union_of_inter_eq_of_subset_frontier_in_chart
+    (hcut.isPLCellOn_vertexBallImage hf₁ w') hD hmeet hsubfr
+    hc (union_subset (hRH.trans hHc) (hVc w hw)) (hVc w' hw')
+  rwa [union_assoc] at h
+
+end DifferentialGeometry.Topology.PiecewiseLinear

@@ -1,25 +1,41 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
+import all DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
+import all DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
-open Busemann (busemann horosphere horoball)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
+open DifferentialGeometry.Busemann (busemann horosphere horoball)
 
 variable {m : ℕ}
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+local instance SmoothInclusion.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
+local instance SmoothInclusion.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
 
 variable {Γ : Subgroup (PO (m + 1) 1)} {r : ℝ}
   (D : FiniteCuspTruncation (Nat.le_add_left 1 m) Γ r)
@@ -30,7 +46,7 @@ local notation "QP" => MulAction.orbitRel.Quotient P (HUpper (m + 1))
 local notation "QΓ" => MulAction.orbitRel.Quotient Γ (HUpper (m + 1))
 local notation "πP" => Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))
 local notation "πΓ" => Quotient.mk (MulAction.orbitRel Γ (HUpper (m + 1)))
-local notation "F" => EquivariantMap.quotientInclusion («P» := P) (Γ := Γ) (Nat.le_add_left 1 m) inf_le_left
+local notation "F" => LorentzModel.quotientInclusion («P» := P) (Γ := Γ) (Nat.le_add_left 1 m) inf_le_left
 local notation "U" => D.openHoroballQuotient hΓ ξ
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 
@@ -49,30 +65,30 @@ theorem quotientInclusion_injOn_openHoroballQuotient : Set.InjOn F (U : Set QP) 
 
 theorem quotientInclusion_image_openHoroballQuotient :
     F '' (U : Set QP) = πΓ '' {p : HUpper (m + 1) | busemann ξ.val p < D.level ξ} :=
-  EquivariantMap.quotientInclusion_image (Nat.le_add_left 1 m) inf_le_left _
+  LorentzModel.quotientInclusion_image (Nat.le_add_left 1 m) inf_le_left _
 
 theorem openHoroballQuotient_nonempty : (U : Set QP).Nonempty := by
-  let p := AsymptoticRays.rayTo (HyperbolicFaithful.basepointH : HUpper (m + 1)) ξ.val (1 - D.level ξ)
+  let p := AsymptoticRays.rayTo (LorentzModel.basepointH : HUpper (m + 1)) ξ.val (1 - D.level ξ)
   have hp : busemann ξ.val p < D.level ξ := by
     dsimp only [p]
-    rw [HorosphereProjection.busemann_rayTo, Busemann.busemann_basepointH]
+    rw [Horosphere.busemann_rayTo, Busemann.busemann_basepointH]
     linarith
   exact ⟨πP p, ⟨p, hp, rfl⟩⟩
 
 variable [IsCancelSMul Γ (HUpper (m + 1))]
 
-private theorem peripheral_isCancelSMul : IsCancelSMul P (HUpper (m + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
+theorem peripheral_isCancelSMul : IsCancelSMul P (HUpper (m + 1)) :=
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
 omit [IsCancelSMul Γ (HUpper (m + 1))] in
 include hΓ in
-private theorem peripheral_properlyDiscontinuousSMul : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P (hΓ.mono inf_le_left)
+theorem peripheral_properlyDiscontinuousSMul : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P (hΓ.mono inf_le_left)
 
 omit [IsCancelSMul Γ (HUpper (m + 1))] in
 include hΓ in
-private theorem ambient_properlyDiscontinuousSMul : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
+theorem ambient_properlyDiscontinuousSMul : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
 private theorem quotientInclusion_localDiffeomorph :
     let _ := peripheral_isCancelSMul D ξ
@@ -82,9 +98,9 @@ private theorem quotientInclusion_localDiffeomorph :
   let _ := peripheral_isCancelSMul D ξ
   let _ := peripheral_properlyDiscontinuousSMul D hΓ ξ
   let _ := ambient_properlyDiscontinuousSMul hΓ
-  exact EquivariantMap.isLocalDiffeomorph_quotientInclusion (show P ≤ Γ from inf_le_left) ∞
+  exact LorentzModel.isLocalDiffeomorph_quotientInclusion (show P ≤ Γ from inf_le_left) ∞
 
-private theorem exists_openHoroballQuotientPartialDiffeomorph :
+theorem exists_openHoroballQuotientPartialDiffeomorph :
     let _ := peripheral_isCancelSMul D ξ
     let _ := peripheral_properlyDiscontinuousSMul D hΓ ξ
     let _ := ambient_properlyDiscontinuousSMul hΓ
@@ -95,7 +111,7 @@ private theorem exists_openHoroballQuotientPartialDiffeomorph :
   let _ := peripheral_properlyDiscontinuousSMul D hΓ ξ
   let _ := ambient_properlyDiscontinuousSMul hΓ
   obtain ⟨Φ, hsource, htarget, hmap⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       ((quotientInclusion_localDiffeomorph D hΓ ξ).isLocalDiffeomorphOn U)
       (U).isOpen (D.openHoroballQuotient_nonempty hΓ ξ)
         (D.quotientInclusion_injOn_openHoroballQuotient hΓ ξ)
@@ -168,7 +184,7 @@ theorem exists_openHoroballQuotientPartialDiffeomorph_of_projection
   let _ := peripheral_isCancelSMul D ξ
   let _ := peripheral_properlyDiscontinuousSMul D hΓ ξ
   let : ContMDiffConstSMul I ∞ P (HUpper (m + 1)) :=
-    ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+    ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
   have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
     (G := P) (M := HUpper (m + 1)) (n := ∞) I
   have hlocal : IsLocalDiffeomorph I J ∞ (e ∘ F) := by
@@ -179,11 +195,11 @@ theorem exists_openHoroballQuotientPartialDiffeomorph_of_projection
     intro q hq q' hq' heq
     exact D.quotientInclusion_injOn_openHoroballQuotient hΓ ξ hq hq' (e.injective heq)
   obtain ⟨Φ, hs, ht, hf⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
       (hlocal.isLocalDiffeomorphOn U) (U).isOpen (D.openHoroballQuotient_nonempty hΓ ξ) hinj
   refine ⟨Φ, hs, ht.trans ?_, hf⟩
   change (e ∘ F) '' (πP '' {p : HUpper (m + 1) | busemann ξ.val p < D.level ξ}) = _
   rw [Set.image_image]
   rfl
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

@@ -1,10 +1,17 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
-import DifferentialGeometry.Topology.Manifold.SphereDirection
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
+
+@[expose] public section
 
 noncomputable section
 
 open Set Metric Manifold Function
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
@@ -15,12 +22,11 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "A" => S2 × Icc (1 / 4 : ℝ) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 local instance : Fact ((1 / 4 : ℝ) < 1) := ⟨by norm_num⟩
 local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
 local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
 
-private def capAnnulusPoint (q : A) : ClosedCell 3 :=
+def capAnnulusPoint (q : A) : ClosedCell 3 :=
   ⟨q.2.val • q.1.val, by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
       mem_sphere_zero_iff_norm.mp q.1.property, mul_one]
@@ -31,7 +37,7 @@ private theorem capAnnulusPoint_norm (q : A) : ‖(capAnnulusPoint q).val‖ = q
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith [q.2.property.1]),
     mem_sphere_zero_iff_norm.mp q.1.property, mul_one]
 
-private theorem capAnnulusPoint_contMDiff : ContMDiff CI (𝓡∂ 3) ∞ capAnnulusPoint := by
+theorem capAnnulusPoint_contMDiff : ContMDiff CI (𝓡∂ 3) ∞ capAnnulusPoint := by
   have hinc : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : ClosedCell 3 → E3) :=
     Manifold.isSmoothEmbedding_closedCell_inclusion 2
   apply (ContMDiff.iff_comp_isImmersion hinc.isImmersion).mpr
@@ -93,7 +99,6 @@ private theorem quarter_norm (z : S2) : ‖(1 / 4 : ℝ) • z.val‖ < 1 := by
   rw [norm_smul, Real.norm_eq_abs, norm_eq_of_mem_sphere, mul_one]
   norm_num
 
-
 theorem capAnnulusMap_inner (b : T.Boundary) (z : S2) :
     C.capAnnulusMap b (z, ⟨1 / 4, by norm_num⟩) =
       ((C.capBallChart b).toBallChart.boundaryMap (if b.2 then z else -z)).val := by
@@ -129,11 +134,6 @@ private theorem norm_capAnnulusPoint_le_quarter (z : S2) :
     ‖(capAnnulusPoint (z, ⟨1 / 4, by norm_num⟩)).val‖ ≤ 1 / 4 := by
   rw [capAnnulusPoint_norm]
 
-private theorem capAnnulusPoint_outer (z : S2) :
-    capAnnulusPoint (z, ⟨1, by norm_num⟩) = sphereToClosedCell z := by
-  apply Subtype.ext
-  exact one_smul ℝ z.val
-
 private theorem norm_ge_quarter_of_fixes_small
     (B : ClosedCell 3 ≃ₜ ClosedCell 3)
     (hsmall : ∀ x : ClosedCell 3, ‖x.val‖ ≤ 1 / 4 → B x = x)
@@ -144,7 +144,7 @@ private theorem norm_ge_quarter_of_fixes_small
   rw [heq] at h
   exact not_lt_of_ge hx h
 
-private theorem symm_fixes_small
+theorem symm_fixes_small
     (B : ClosedCell 3 ≃ₜ ClosedCell 3)
     (hsmall : ∀ x : ClosedCell 3, ‖x.val‖ ≤ 1 / 4 → B x = x)
     (x : ClosedCell 3) (hx : ‖x.val‖ ≤ 1 / 4) : B.symm x = x := by
@@ -152,7 +152,7 @@ private theorem symm_fixes_small
   rw [hsmall x hx] at h
   exact h
 
-private def capAnnulusMapHomeomorph (b : T.Boundary) (B : ClosedCell 3 ≃ₜ ClosedCell 3)
+def capAnnulusMapHomeomorph (b : T.Boundary) (B : ClosedCell 3 ≃ₜ ClosedCell 3)
     (hsmall : ∀ x : ClosedCell 3, ‖x.val‖ ≤ 1 / 4 → B x = x) (q : A) : A :=
   (C.capAnnulusHomeomorphRange b).symm
     ⟨C.cap b (B (capAnnulusPoint q)), by
@@ -173,7 +173,7 @@ private theorem capAnnulusMapHomeomorph_point (b : T.Boundary)
     capAnnulusPoint (C.capAnnulusMapHomeomorph b B hsmall q) = B (capAnnulusPoint q) :=
   (C.cap_embedding b).isEmbedding.injective (C.capAnnulusMapHomeomorph_equation b B hsmall q)
 
-private theorem capAnnulusMapHomeomorph_continuous (b : T.Boundary)
+theorem capAnnulusMapHomeomorph_continuous (b : T.Boundary)
     (B : ClosedCell 3 ≃ₜ ClosedCell 3)
     (hsmall : ∀ x : ClosedCell 3, ‖x.val‖ ≤ 1 / 4 → B x = x) :
     Continuous (C.capAnnulusMapHomeomorph b B hsmall) :=
@@ -231,8 +231,10 @@ theorem capAnnulusHomeomorph_inner (b : T.Boundary) (B : ClosedCell 3 ≃ₜ Clo
   apply C.capAnnulusMap_injective b
   rw [show C.capAnnulusHomeomorph b B hsmall (z, ⟨1, by norm_num⟩) =
     C.capAnnulusMapHomeomorph b B hsmall (z, ⟨1, by norm_num⟩) from rfl,
-    C.capAnnulusMapHomeomorph_equation, capAnnulusPoint_outer, hboundary]
+    C.capAnnulusMapHomeomorph_equation,
+    (show capAnnulusPoint (z, ⟨1, by norm_num⟩) = sphereToClosedCell z from by apply Subtype.ext; exact one_smul ℝ z.val),
+    hboundary]
   change C.cap b (sphereToClosedCell z) = C.cap b (capAnnulusPoint (z, ⟨1, by norm_num⟩))
-  rw [capAnnulusPoint_outer]
+  rw [show capAnnulusPoint (z, ⟨1, by norm_num⟩) = sphereToClosedCell z from by apply Subtype.ext; exact one_smul ℝ z.val]
 
 end DifferentialGeometry.Topology.SphericalCapping

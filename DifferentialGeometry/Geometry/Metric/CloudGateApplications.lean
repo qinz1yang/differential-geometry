@@ -1,17 +1,19 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
 
-/-! Fixed-data threshold gates on the actual compact image and its relative closed support. -/
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {M H : Type*} [TopologicalSpace M] [CompactSpace M] [NormedAddCommGroup H]
 
@@ -89,7 +91,7 @@ theorem exists_bounded_fixedData_gate_support_tolerance
   exact hproduce f (fun p => (hclose p).trans
     (mul_le_mul_of_nonneg_right (min_le_left _ _) (hρnonneg p)))
 
-theorem fixedData_zero_gate_consumer :
+theorem exists_uniform_ball_of_norm_bound :
     ∃ κ : ℝ, 0 < κ ∧ ∀ f : Unit → ℝ,
       (∀ p, ‖f p‖ ≤ κ) → ∀ p, f p ∈ Metric.ball 0 2 := by
   have hh := exists_fixedData_gate_support_tolerance
@@ -103,4 +105,4 @@ theorem fixedData_zero_gate_consumer :
   have hp := hproduce f (by intro q; simpa only [sub_zero, mul_one] using hf q) p
   exact hp.choose
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

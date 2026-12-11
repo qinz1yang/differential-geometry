@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
-import Mathlib.Analysis.Normed.Lp.lpSpace
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+module
+
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,8 +20,8 @@ variable {V : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-structure KochLammCylinderIndex (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (T : ℝ) where
+structure KochLammCylinderIndex (V : Type*)
+    (T : ℝ) where
   center : V
   radius : ℝ
   radius_pos : 0 < radius
@@ -61,26 +65,6 @@ abbrev KochLammSourceZeroProduct (T : ℝ) :=
 abbrev KochLammSourceOneProduct (T : ℝ) :=
   KochLammL2Family (V := V) T F × KochLammLpFamily (V := V) T F
 
-section Complete
-
-omit [NormedSpace ℝ F] [NormedSpace ℝ G] [Fact (kochLammP V ≠ ∞)] [Fact (1 ≤ kochLammQ V)]
-  [Fact (kochLammQ V ≠ ∞)] in
-theorem kochLammPathProduct_complete (T : ℝ) :
-    CompleteSpace (KochLammPathProduct (V := V) (F := F) (G := G) T) := by
-  infer_instance
-
-omit [NormedSpace ℝ F] [NormedSpace ℝ G] [Fact (1 ≤ kochLammP V)] [Fact (kochLammP V ≠ ∞)]
-  [Fact (kochLammQ V ≠ ∞)] in
-theorem kochLammSourceZeroProduct_complete (T : ℝ) :
-    CompleteSpace (KochLammSourceZeroProduct (V := V) (F := F) T) := by
-  infer_instance
-
-omit [NormedSpace ℝ F] [Fact (kochLammP V ≠ ∞)] [Fact (1 ≤ kochLammQ V)] [Fact (kochLammQ V ≠ ∞)] in
-theorem kochLammSourceOneProduct_complete (T : ℝ) :
-    CompleteSpace (KochLammSourceOneProduct (V := V) (F := F) T) := by
-  infer_instance
-
-end Complete
 
 end Euclidean
 end Parabolic

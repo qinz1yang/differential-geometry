@@ -2,18 +2,22 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumExtrema
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumExtrema
+
+public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.FiniteLocusCompactness
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful
-open OrbifoldStrata FixedLocusGeometry StratumMaximum
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
 variable {n : ℕ}
 
@@ -40,7 +44,7 @@ theorem exists_finite_representatives_of_rank_bound (hn : 1 ≤ n) (hdim : 2 ≤
     [HasFundamentalDomain Γ (PO n 1)] (hcov : covolume Γ (PO n 1) ≠ ⊤)
     {ε : ℝ} (hε : 0 < ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
+      DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x))
     (k : ℕ) :
     ∃ S : Set (Set (HUpper n)), S.Finite ∧ (∀ τ ∈ S, τ.Nonempty) ∧
       ∀ σ : Set (HUpper n), σ.Nonempty → (fixedStratum hn Γ ε σ).Nonempty →
@@ -86,7 +90,7 @@ theorem exists_finite_representatives_of_rank_bound (hn : 1 ≤ n) (hdim : 2 ≤
           omega)
         exact ⟨γ, Or.inl hγ⟩
       obtain ⟨τ, hτ, hrankτ, x, hxσ, hxτ⟩ :=
-        StratumIncidence.exists_higher_rank_incident_of_not_isOpen hn Γ hΓ ε hσ
+        Orbifolds.exists_higher_rank_incident_of_not_isOpen hn Γ hΓ ε hσ
           (not_isOpen_fixedStratum hn hdim Γ hΓ hcov hε hgeometry hσ hF hproper)
       have hFτ : (fixedStratum hn Γ ε τ).Nonempty :=
         (show (closure (fixedStratum hn Γ ε τ)).Nonempty from ⟨x, hxτ⟩).of_closure
@@ -109,7 +113,7 @@ theorem exists_finite_stratum_representatives (hn : 1 ≤ n) (hdim : 2 ≤ n)
     [HasFundamentalDomain Γ (PO n 1)] (hcov : covolume Γ (PO n 1) ≠ ⊤)
     {ε : ℝ} (hε : 0 < ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x)) :
+      DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x)) :
     ∃ S : Set (Set (HUpper n)), S.Finite ∧ (∀ τ ∈ S, τ.Nonempty) ∧
       ∀ σ : Set (HUpper n), σ.Nonempty → (fixedStratum hn Γ ε σ).Nonempty →
         ∃ γ : Γ, (fun p : HUpper n => (poMulAction hn).smul (γ : PO n 1) p) '' σ ∈ S := by
@@ -133,7 +137,7 @@ theorem exists_compact_finiteLocus_core (hn : 1 ≤ n) (hdim : 2 ≤ n)
     [HasFundamentalDomain Γ (PO n 1)] (hcov : covolume Γ (PO n 1) ≠ ⊤)
     {ε : ℝ} (hε : 0 < ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x)) :
+      DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x)) :
     ∃ K : Set (HUpper n), IsCompact K ∧ K ⊆ closure (finiteLocus hn Γ ε) ∧
       ∀ x ∈ closure (finiteLocus hn Γ ε), ∃ γ : Γ,
         (poMulAction hn).smul (γ : PO n 1) x ∈ K := by
@@ -165,10 +169,10 @@ theorem isCompact_quotient_closure_finiteLocus (hn : 1 ≤ n) (hdim : 2 ≤ n)
     [HasFundamentalDomain Γ (PO n 1)] (hcov : covolume Γ (PO n 1) ≠ ⊤)
     {ε : ℝ} (hε : 0 < ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x)) :
-    letI := EquivariantMap.subAction hn Γ
+      DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x)) :
+    letI := EquivariantMaps.subAction hn Γ
     IsCompact ((Quotient.mk (MulAction.orbitRel Γ (HUpper n))) '' closure (finiteLocus hn Γ ε)) := by
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   obtain ⟨K, hK, hKsub, hcover⟩ := exists_compact_finiteLocus_core hn hdim Γ hΓ hcov hε hgeometry
   let q := Quotient.mk (MulAction.orbitRel Γ (HUpper n))
   have he : q '' K = q '' closure (finiteLocus hn Γ ε) := by
@@ -184,12 +188,12 @@ theorem exists_finite_parabolic_neighbors (hn : 1 ≤ n) (hdim : 2 ≤ n)
     [HasFundamentalDomain Γ (PO n 1)] (hcov : covolume Γ (PO n 1) ≠ ⊤)
     {ε : ℝ} (hε : 0 < ε)
     (hgeometry : ∀ x : HUpper n,
-      BoundaryStabilizer.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x)) :
-    ∃ S : Set (HyperbolicBoundary.BoundaryH n), S.Finite ∧
-      ∀ ξ : HyperbolicBoundary.BoundaryH n,
+      DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ElementaryGeometry hn (closedSmallSubgroup hn Γ ε x)) :
+    ∃ S : Set (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.BoundaryH n), S.Finite ∧
+      ∀ ξ : DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.BoundaryH n,
         (closure (finiteLocus hn Γ ε) ∩
           closure (ParabolicRegions.region hn Γ ε ξ)).Nonempty →
-          ∃ δ : Γ, (HyperbolicBoundary.poBoundaryMulAction hn).smul (δ : PO n 1) ξ ∈ S := by
+          ∃ δ : Γ, (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.poBoundaryMulAction hn).smul (δ : PO n 1) ξ ∈ S := by
   obtain ⟨K, hK, _, hcover⟩ := exists_compact_finiteLocus_core hn hdim Γ hΓ hcov hε hgeometry
   refine ⟨{ξ | (ParabolicRegions.closedRegion hn Γ ε ξ ∩ K).Nonempty},
     ParabolicRegions.finite_centers_meeting_compact hn Γ hΓ ε hK, ?_⟩

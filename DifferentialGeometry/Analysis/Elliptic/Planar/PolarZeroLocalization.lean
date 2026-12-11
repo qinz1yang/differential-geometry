@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+public section
 
 set_option autoImplicit false
 
@@ -7,8 +11,6 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Analysis
 
-/-- On a compact set of angles, all zeros at sufficiently small nonnegative
-radii lie in any open set containing the zeros at radius zero. -/
 theorem exists_pos_radius_zero_mem_open_of_isCompact
     {ε : ℝ} (hε : 0 < ε) {W : ℝ × ℝ → ℝ}
     (hW : ContinuousOn W (Ico 0 ε ×ˢ (univ : Set ℝ)))

@@ -1,4 +1,9 @@
-import Mathlib.Topology.MetricSpace.Sequences
+module
+
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.Sequences
+
+public section
 
 section
 

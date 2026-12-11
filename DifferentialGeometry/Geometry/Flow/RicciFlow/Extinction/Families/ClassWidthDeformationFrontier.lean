@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.EssentialClass
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
+public import DifferentialGeometry.Geometry.Measure.Area.EssentialFamily
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -17,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 def ClassWidthDeformationFrontier (B : RicciBackground (I := I) (M := Q) D a b)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) (epsilon : ℝ) : Prop :=
@@ -30,24 +33,24 @@ def ClassWidthDeformationFrontier (B : RicciBackground (I := I) (M := Q) D a b)
         ∀ p : Sphere 2,
           loopLength (B.family.metric b)
             (((deformed ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop) < ell ∨
-          regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
-            affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon
+          DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric b) ((deformed ⟨b, B.lt.le, le_rfl⟩) p) ≤
+            affineComparison B.family a b (DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) (Γ p)) + epsilon
 
 omit [SigmaCompactSpace Q] in
 theorem classWidth_le_affineComparison_of_classWidthDeformationFrontier
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (ξ : FreeContractibleSphereClass Q) (hessential : IsEssentialFamilyClass ξ)
-    (Γ : Width.RegularRepresentative (I := I) ξ)
+    (ξ : FreeContractibleSphereClass Q) (hessential : DifferentialGeometry.Geometry.Measure.Area.IsEssentialFamilyClass ξ)
+    (Γ : DifferentialGeometry.Topology.LoopSpace.RegularRepresentative (I := I) ξ)
     {epsilon : ℝ} (hepsilon : 0 < epsilon)
     (hfrontier : ClassWidthDeformationFrontier (I := I) (Q := Q) (D := D) (a := a) (b := b)
       B Γ.1 epsilon) :
-    Width.classWidth (B.family.metric b) ξ ≤
-      affineComparison B.family a b (Width.familyMaximum (B.family.metric a) Γ.1) +
+    DifferentialGeometry.Geometry.MinimalSurface.Width.classWidth (B.family.metric b) ξ ≤
+      affineComparison B.family a b (DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum (B.family.metric a) Γ.1) +
         2 * epsilon := by
   classical
   obtain ⟨_d, _e, hdata⟩ := hfrontier
   obtain ⟨sigma, K, hsigma, hK, hlong, hshort⟩ :=
-    rfs_essential_short_family (B.family.metric b)
+    DifferentialGeometry.Geometry.Measure.Area.rfs_essential_short_family (B.family.metric b)
   let ell := min sigma (min 1 (epsilon / (K + 1)))
   have hell : 0 < ell := lt_min hsigma (lt_min (by norm_num) (div_pos hepsilon (by positivity)))
   have hellsigma : ell ≤ sigma := min_le_left _ _
@@ -60,35 +63,35 @@ theorem classWidth_le_affineComparison_of_classWidthDeformationFrontier
     nlinarith
   obtain ⟨deformed, hclass, halt⟩ := hdata ell hell
   let tb : Icc a b := ⟨b, B.lt.le, le_rfl⟩
-  let Γb : Width.RegularRepresentative (I := I) ξ :=
+  let Γb : DifferentialGeometry.Topology.LoopSpace.RegularRepresentative (I := I) ξ :=
     ⟨deformed tb, (hclass tb).2.trans Γ.2⟩
   have hmono (p : Sphere 2) :
-      affineComparison B.family a b (Width.regularLeastArea (B.family.metric a) (Γ.1 p)) ≤
-        affineComparison B.family a b (Width.familyMaximum (B.family.metric a) Γ.1) :=
+      affineComparison B.family a b (DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric a) (Γ.1 p)) ≤
+        affineComparison B.family a b (DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum (B.family.metric a) Γ.1) :=
     (affineComparison_strictMono B.family a b).monotone
-      (Width.regularLeastArea_le_familyMaximum (B.family.metric a) Γ.1 p)
+      (DifferentialGeometry.Geometry.MinimalSurface.Width.regularLeastArea_le_familyMaximum (B.family.metric a) Γ.1 p)
   obtain ⟨p, hp⟩ := hlong ξ hessential Γb ell hell hellsigma
   have hnonneg : 0 ≤
-      affineComparison B.family a b (Width.familyMaximum (B.family.metric a) Γ.1) + epsilon := by
+      affineComparison B.family a b (DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum (B.family.metric a) Γ.1) + epsilon := by
     rcases halt p with hshortp | hlongp
     · exact False.elim ((not_lt_of_ge hp) hshortp)
-    · have harea := Width.regularLeastArea_nonneg (B.family.metric b) (Γb.1 p)
+    · have harea := DifferentialGeometry.Geometry.Measure.Area.regularLeastArea_nonneg (B.family.metric b) (Γb.1 p)
       have hm := hmono p
       dsimp only [Γb, tb] at harea
       linarith
-  have hmax : Width.familyMaximum (B.family.metric b) Γb.1 ≤
-      affineComparison B.family a b (Width.familyMaximum (B.family.metric a) Γ.1) +
+  have hmax : DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum (B.family.metric b) Γb.1 ≤
+      affineComparison B.family a b (DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum (B.family.metric a) Γ.1) +
         2 * epsilon := by
-    obtain ⟨q, hq⟩ := Width.familyMaximum_attained (B.family.metric b) Γb.1
+    obtain ⟨q, hq⟩ := DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum_attained (B.family.metric b) Γb.1
     rw [hq]
     rcases halt q with hshortq | hlongq
     · have harea := (hshort (Γb.1 q) ell hell hellsigma hshortq).trans hsmall
       linarith
     · have hm := hmono q
-      change Width.regularLeastArea (B.family.metric b)
+      change DifferentialGeometry.Geometry.Measure.Area.regularLeastArea (B.family.metric b)
         ((deformed ⟨b, B.lt.le, le_rfl⟩) q) ≤ _
       linarith
-  exact (Width.classWidth_le_familyMaximum (B.family.metric b) ξ Γb).trans hmax
+  exact (DifferentialGeometry.Geometry.MinimalSurface.Width.classWidth_le_familyMaximum (B.family.metric b) ξ Γb).trans hmax
 
 omit [SigmaCompactSpace Q] hBoundary in
 theorem classWidthDeformationFrontier_of_preparedFamilyData
@@ -111,4 +114,4 @@ theorem classWidthDeformationFrontier_of_preparedFamilyData
       hTheta₀ hAinit hprepared hflow (halt ell)
   exact ⟨deformed, hclass, hfinal⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

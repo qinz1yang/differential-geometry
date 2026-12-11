@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FinitePullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FinitePullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.UniformConvergence
+
+public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 theorem pullbackMetricCoefficients_mapCP_convergence_of_chart_convergence
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -144,6 +148,5 @@ theorem pullbackMetricCoefficients_comp_mapCP_convergence_of_chart_convergence
   apply hconv.congr_eventually hU hKU ?_ (Set.eqOn_refl _ _)
   filter_upwards [hPeq] with i hi x _
   rw [hi]
-
 
 end DifferentialGeometry.Geometry

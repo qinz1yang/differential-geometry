@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Ends.FiniteEnds
-import Mathlib.Data.ENat.Lattice
+module
+
+public import Mathlib.Data.ENat.Lattice
+public import DifferentialGeometry.Topology.Ends.FiniteEnds
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 def endCount (X : Type*) [TopologicalSpace X] : ℕ∞ :=
   ⨆ k : ℕ, ⨆ (_ : HasAtLeastEnds X k), (k : ℕ∞)
@@ -81,4 +85,4 @@ theorem endCount_homeomorph (e : X ≃ₜ Y) : endCount X = endCount Y := by
   apply le_antisymm _ bot_le
   exact (endCount_le_natCast_iff 0).mpr (not_hasAtLeastEnds_of_compact (by decide))
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

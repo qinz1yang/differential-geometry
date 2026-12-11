@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCellDecomposition
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInwardPush
+
+@[expose] public section
 
 open Set
 
@@ -31,11 +33,11 @@ theorem standardTriangleShrink_injective : Function.Injective standardTriangleSh
 
 theorem standardTriangleShrink_mem_openSimplex {x : Fin 3 → ℝ}
     (hx : x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) :
-    standardTriangleShrink x ∈ openSimplex (stdVertices 1) := by
+    standardTriangleShrink x ∈ Analysis.Convex.openSimplex (stdVertices 1) := by
   rw [mem_openSimplex_stdVertices_iff]
   refine ⟨fun i => ?_, ?_⟩
   · rw [standardTriangleShrink_apply]
-    have hxi := hx.1 i
+    have := hx.1 i
     positivity
   · simp_rw [standardTriangleShrink_apply]
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, hx.2]
@@ -74,7 +76,7 @@ theorem IsPLHomeomorphOn.exists_inner_triangle [FiniteDimensional ℝ E] {D : Se
     ∃ q : (Fin 3 → ℝ) → E,
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (q '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) ∧
       IsPLSphere 1 (q '' stdSimplexBoundary 2) ∧
-      q '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ⊆ r '' openSimplex (stdVertices 1) ∧
+      q '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1) ∧
       Disjoint (q '' stdSimplexBoundary 2) (r '' stdSimplexBoundary 2) := by
   let q := r ∘ standardTriangleShrink
   have hsmall : standardTriangleShrink '' Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ⊆
@@ -161,7 +163,7 @@ theorem IsCombinatorialManifold.exists_graphDualCell_piercing
   obtain ⟨q, hq, hJ, hqopen, hJouter⟩ := hr.exists_inner_triangle
   let J := q '' stdSimplexBoundary 2
   have hJD : J ⊆ D.space := by
-    exact (image_mono fun _ hx => hx.1).trans <|
+    exact (image_mono fun _ hx => by exact hx.1).trans <|
       hqopen.trans <|
         (image_mono openSimplex_stdVertices_subset_stdSimplex).trans hr.image_eq.subset
   have hJbd : J ⊆ (boundaryComplex 3 Cw).space := hJD.trans hDbd

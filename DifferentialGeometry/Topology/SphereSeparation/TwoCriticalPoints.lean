@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightDiskFamily
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCaps
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapCollar
-import DifferentialGeometry.Topology.Handle.QuadraticCapsule
-import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapCollar
+public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCaps
+public import DifferentialGeometry.Topology.Handle.QuadraticCapsule
+public import DifferentialGeometry.Topology.Morse.SurfaceEulerCharacteristic
+public import DifferentialGeometry.Topology.SphereSeparation.HeightDiskFamily
+
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold Topology
@@ -113,7 +117,6 @@ private theorem exists_diffeomorph_image_sphere_of_nondegenerate_extrema
   change (S.symm ∘ D) '' sphere 0 1 = range e
   rw [image_comp, hDrange, show f = S ∘ e from rfl, range_comp]
   exact S.symm_image_image (range e)
-
 
 theorem exists_diffeomorph_image_sphere_of_ncard_criticalPoints_eq_two
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)

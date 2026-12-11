@@ -1,18 +1,15 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+module
 
-/-!
-An actual free positive affine three-dimensional group with involutive linear parts has
-an invariant unoriented axis. The linear image commutes, a nontranslation motion supplies
-its nonzero screw displacement, and half-turn fixed-space uniqueness produces the signs.
-No invariant direction, rational axis, or classification output is assumed.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+public import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -70,4 +67,4 @@ theorem exists_involutiveDeck_axis (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     rw [he]
     rfl
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -1,55 +1,20 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
+module
 
-/-!
-# The absorb move M3 of the (S⁺) normalization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
+public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 
-Lane N3, for `MoveAbsorb` of `Seifert/Normalize.lean`. An absorb seam `j` with side `b` joins a
-solid torus `V = seamPiece j b` to an annulus piece `A = hostPiece j b`. The presentation
-surgery is the contraction of P2a (`Seifert/Contract.lean`) along `seamPair j = {V, A}`, whose
-three side conditions are discharged here. The cut carrier has boundary as soon as there is a
-seam (`cutCarrier_kind_of_pos`). The pieces own no external torus (automatic on a closed
-carrier). The region interior is connected (`isConnected_region_seamPair`): it is the union of
-the images of the piece interiors of `V` and `A` and of the open collar of `j`, which meets both
-(`isInteriorPoint_sideCollar_pairSide`), as soon as `j` is the only seam with both sides in the
-pair. For an absorb seam this holds by counting ports (`IsAbsorbSeam.eq_of_internal`): `V`
-owns one side and `A` two, so a second internal seam would give `A` three sides.
-
-So `absorbContraction` is a torus presentation of the same carrier with one seam fewer
-(`absorbContraction_pairing_count`) and one piece fewer (`absorbContraction_components_count`).
-Its seams are the old seams other than `j` (`absorbSeamEquiv`), with the same seam charts and
-matchings (`absorbContraction_seam`, `absorbContraction_matching`). The merged piece is the last
-one (`absorbLast`) and owns exactly one side, the crossing side of the other port of `A`
-(`absorbContraction_card_ownedSide_last`, through the lift `contractLiftSide` of the contracted
-sides). `absorbPresentation` is the closed case.
-
-The merged piece does not in general inherit a `SolidTorusPiece` from the contracted collar.
-`ProductFibredPiece.collar_eq` is an equality on the whole half collar. If the distance between
-the meridian of `V` and the fibre of `A` is not `1`, the fibres of any product structure wind
-around the annulus near that port. This is impossible when the annulus collar accumulates on a
-continuum carrying no essential loop, such as a Warsaw circle. So the presentation has to be
-recollared, and tier 3 is stated conditionally.
-`moveAbsorb_of_absorbContractionElementary` derives `MoveAbsorb` from the single named input
-`AbsorbContractionElementary` (the absorb contraction admits an elementary presentation of the
-same carrier with as many seams). That input follows from two finer ones
-(`absorbContractionElementary_of_mergedSolidTorus_of_contractionRecollar`).
-`MergedSolidTorus` is the geometric core: the merged piece is diffeomorphic to the solid torus
-`V`, since a solid torus with a collar `T² × I` glued to its boundary is a solid torus.
-`ContractionRecollar` is presentation bookkeeping shared with the merge move. A contraction of
-an elementary presentation whose merged piece is a product over a planar base with as many
-boundary circles as it owns sides admits an elementary presentation with the same seam count.
-Its proof is collar straightening, shrinking and reparametrizing the seams.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem kind_eq_withBoundary_of_isBoundaryPoint {C : CompactCarrier.{u}} {x : C.Carrier}
     (hx : C.model.IsBoundaryPoint x) : C.kind = .withBoundary := by
@@ -73,212 +38,6 @@ theorem cutCarrier_kind_of_pos (h : 0 < T.pairing.count) :
     rw [T.cut_boundary_exhausted]
     exact Or.inl (Set.mem_iUnion.mpr ⟨⟨0, h⟩, Or.inl (T.pairing.leftParam ⟨0, h⟩ 1).property⟩)
   exact hb
-
-def pairSide (j : Fin T.pairing.count) : Bool → T.Side
-  | true => .inl j
-  | false => .inr (.inl j)
-
-theorem pairSide_ne_not (j : Fin T.pairing.count) (b : Bool) :
-    T.pairSide j b ≠ T.pairSide j !b := by
-  cases b <;> simp [pairSide]
-
-theorem pairSide_ne_of_ne {j k : Fin T.pairing.count} (h : j ≠ k) (b c : Bool) :
-    T.pairSide j b ≠ T.pairSide k c := by
-  cases b <;> cases c <;> simp [pairSide, h]
-
-theorem cutMap_mem_seamSurface_block {k : Fin T.pairing.count}
-    {x : T.cutCarrier.Carrier} (hx : x ∈ T.pairing.gluing.block k) :
-    T.cutMap x ∈ T.seamSurface k := by
-  rcases hx with hx | hx
-  · refine ⟨(T.pairing.leftParam k).symm ⟨x, hx⟩, ?_⟩
-    rw [seamTorus_eq_cutMap, Homeomorph.apply_symm_apply]
-  · refine ⟨(T.pairing.matching k).symm ((T.pairing.rightParam k).symm ⟨x, hx⟩), ?_⟩
-    rw [seamTorus_eq_cutMap_right, Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
-
-theorem eq_of_cutMap_eq_of_interior {y x : T.cutCarrier.Carrier}
-    (hy : T.cutCarrier.model.IsInteriorPoint y) (h : T.cutMap y = T.cutMap x) : y = x := by
-  refine T.pairing.gluing.eq_of_rel_of_notMem (fun i hi => ?_)
-    (Quotient.exact (T.reconstruction.injective h))
-  have hb : y ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier := by
-    rw [T.cut_boundary_exhausted]
-    exact Or.inl (Set.mem_iUnion.mpr ⟨i, hi⟩)
-  exact (T.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint y).mp hy hb
-
-theorem cutMap_sideCollar_pairSide (j : Fin T.pairing.count) (b : Bool)
-    {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
-    ∃ t, T.cutMap (T.sideCollar (T.pairSide j b) p) =
-      T.seam j (t, if b then -(p.2.val 0) else p.2.val 0) := by
-  cases b
-  · exact ⟨_, T.cutMap_rightCollar j hp⟩
-  · exact ⟨_, T.cutMap_leftCollar j hp⟩
-
-theorem isInteriorPoint_sideCollar_pairSide (j : Fin T.pairing.count) (b : Bool)
-    {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) (hpos : 0 < p.2.val 0) :
-    T.cutCarrier.model.IsInteriorPoint (T.sideCollar (T.pairSide j b) p) := by
-  obtain ⟨t, ht⟩ := T.cutMap_sideCollar_pairSide j b hp
-  have hp1 : p.2.val 0 < 1 := hp
-  have hq : (t, if b then -(p.2.val 0) else p.2.val 0) ∈ signedCollarSource := by
-    cases b <;> constructor <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> linarith
-  have hne : (if b then -(p.2.val 0) else p.2.val 0) ≠ 0 := by
-    cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> intro h0 <;> linarith
-  have hmem : T.seam j (t, if b then -(p.2.val 0) else p.2.val 0) ∈ (T.seam j).target :=
-    (T.seam j).map_source' (T.mem_seam_source j hq)
-  rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
-  intro hb
-  have hb' : T.sideCollar (T.pairSide j b) p ∈
-      T.cutCarrier.model.boundary T.cutCarrier.Carrier := hb
-  rw [T.cut_boundary_exhausted] at hb'
-  rcases hb' with hb' | hb'
-  · obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hb'
-    have hs := T.cutMap_mem_seamSurface_block hk
-    rw [ht] at hs
-    by_cases hkj : k = j
-    · subst hkj
-      obtain ⟨t', ht'⟩ := hs
-      have he := (T.seam k).toPartialEquiv.injOn
-        (T.mem_seam_source k (show (t', (0 : ℝ)) ∈ signedCollarSource from
-          ⟨by norm_num, by norm_num⟩)) (T.mem_seam_source k hq) ht'
-      exact hne (congrArg Prod.snd he).symm
-    · exact (T.seam_disjoint hkj).le_bot ⟨T.seamSurface_subset_seamCollar k hs, hmem⟩
-  · obtain ⟨e, he⟩ := Set.mem_iUnion.mp hb'
-    obtain ⟨t', ht'⟩ := he
-    have hx : T.cutMap (T.sideCollar (T.pairSide j b) p) ∈ (T.external.collar e).target := by
-      rw [← ht']
-      change T.reconstruction (T.pairing.quotientMap (T.cutExternal.collar e (t', halfZero))) ∈ _
-      rw [T.marked_collar e _ (zero_mem_halfCollarSource t')]
-      exact (T.external.collar e).map_source' ((T.external.source_eq e).symm ▸
-        zero_mem_halfCollarSource t')
-    rw [ht] at hx
-    exact (T.external_seam_disjoint e j).le_bot ⟨hx, hmem⟩
-
-def seamPair (j : Fin T.pairing.count) : Finset (Fin T.components.count) :=
-  {T.leftPiece j, T.rightPiece j}
-
-theorem left_mem_seamPair (j : Fin T.pairing.count) : T.leftPiece j ∈ T.seamPair j :=
-  Finset.mem_insert_self _ _
-
-theorem right_mem_seamPair (j : Fin T.pairing.count) : T.rightPiece j ∈ T.seamPair j :=
-  Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
-
-theorem eq_or_eq_of_mem_seamPair {j : Fin T.pairing.count} {i : Fin T.components.count}
-    (hi : i ∈ T.seamPair j) : i = T.leftPiece j ∨ i = T.rightPiece j := by
-  simpa only [seamPair, Finset.mem_insert, Finset.mem_singleton] using hi
-
-theorem not_isCrossing_seamPair (j : Fin T.pairing.count) : ¬ T.IsCrossing (T.seamPair j) j := by
-  rintro (⟨-, h⟩ | ⟨-, h⟩)
-  · exact h (T.right_mem_seamPair j)
-  · exact h (T.left_mem_seamPair j)
-
-theorem cutMap_pieceInterior_subset_region (S : Finset (Fin T.components.count))
-    {i : Fin T.components.count} (hi : i ∈ S) :
-    T.cutMap '' (T.cutCarrier.pieceInterior (T.components.piece i) : Set T.cutCarrier.Carrier) ⊆
-      Set.range (T.restrictMap S) \ T.crossingSurface S := by
-  intro y hy
-  obtain ⟨x, ⟨hxi, hx⟩, rfl⟩ := hy
-  refine ⟨?_, fun hc => ?_⟩
-  · rw [range_restrictMap]
-    exact ⟨x, T.piece_subset_subPiece S hi hxi, rfl⟩
-  · obtain ⟨k, -, t, ht⟩ := Set.mem_iUnion₂.mp hc
-    rw [seamTorus_eq_cutMap] at ht
-    have he := T.eq_of_cutMap_eq_of_interior hx ht.symm
-    apply (T.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp hx
-    change x ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier
-    rw [T.cut_boundary_exhausted, he]
-    exact Or.inl (Set.mem_iUnion.mpr ⟨k, Or.inl (T.pairing.leftParam k t).property⟩)
-
-theorem seamCollar_subset_region (j : Fin T.pairing.count) :
-    T.seamCollar j ⊆
-      Set.range (T.restrictMap (T.seamPair j)) \ T.crossingSurface (T.seamPair j) := by
-  intro y hy
-  have hq : (T.seam j).symm y ∈ signedCollarSource := T.seam_source j ▸ (T.seam j).map_target' hy
-  have hyq : T.seam j ((T.seam j).symm y) = y := (T.seam j).right_inv' hy
-  refine ⟨?_, fun hc => ?_⟩
-  · rw [← hyq]
-    rcases le_total ((T.seam j).symm y).2 0 with h | h
-    · exact T.seam_mem_range_of_nonpos _ j (T.left_mem_seamPair j) hq h
-    · exact T.seam_mem_range_of_nonneg _ j (T.right_mem_seamPair j) hq h
-  · obtain ⟨k, hk, hs⟩ := Set.mem_iUnion₂.mp hc
-    have hkj : k ≠ j := fun e => T.not_isCrossing_seamPair j (e ▸ hk)
-    exact (T.seam_disjoint hkj).le_bot ⟨T.seamSurface_subset_seamCollar k hs, hy⟩
-
-theorem region_subset_of_internal (j : Fin T.pairing.count)
-    (hint : ∀ k, T.leftPiece k ∈ T.seamPair j → T.rightPiece k ∈ T.seamPair j → k = j)
-    (hext : ∀ i, T.externalPiece i ∉ T.seamPair j) :
-    Set.range (T.restrictMap (T.seamPair j)) \ T.crossingSurface (T.seamPair j) ⊆
-      T.cutMap '' (T.cutCarrier.pieceInterior (T.components.piece (T.leftPiece j)) :
-        Set T.cutCarrier.Carrier) ∪ T.seamCollar j ∪
-      T.cutMap '' (T.cutCarrier.pieceInterior (T.components.piece (T.rightPiece j)) :
-        Set T.cutCarrier.Carrier) := by
-  rintro y ⟨hy, hyc⟩
-  rw [range_restrictMap] at hy
-  obtain ⟨x, hxS, rfl⟩ := hy
-  obtain ⟨i, hi, hxi⟩ := (T.mem_subPiece _).mp hxS
-  by_cases hx : T.cutCarrier.model.IsInteriorPoint x
-  · rcases T.eq_or_eq_of_mem_seamPair hi with rfl | rfl
-    · exact Or.inl (Or.inl ⟨x, ⟨hxi, hx⟩, rfl⟩)
-    · exact Or.inr ⟨x, ⟨hxi, hx⟩, rfl⟩
-  have hb : x ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier := by
-    by_contra hb
-    exact hx ((T.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint x).mpr hb)
-  rw [T.cut_boundary_exhausted] at hb
-  rcases hb with hb | hb
-  · obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hb
-    have hsk := T.cutMap_mem_seamSurface_block hk
-    have hside : T.leftPiece k ∈ T.seamPair j ∨ T.rightPiece k ∈ T.seamPair j := by
-      rcases hk with hk | hk
-      · exact Or.inl (T.mem_of_mem_subPiece _ hxS (T.left_owned k hk))
-      · exact Or.inr (T.mem_of_mem_subPiece _ hxS (T.right_owned k hk))
-    by_cases hboth : T.leftPiece k ∈ T.seamPair j ∧ T.rightPiece k ∈ T.seamPair j
-    · rw [hint k hboth.1 hboth.2] at hsk
-      exact Or.inl (Or.inr (T.seamSurface_subset_seamCollar j hsk))
-    · refine (hyc (Set.mem_iUnion₂.mpr ⟨k, ?_, hsk⟩)).elim
-      rcases hside with hl | hr
-      · exact Or.inl ⟨hl, fun hr => hboth ⟨hl, hr⟩⟩
-      · exact Or.inr ⟨hr, fun hl => hboth ⟨hl, hr⟩⟩
-  · obtain ⟨e, t, ht⟩ : ∃ e t, T.cutExternal.torusMap e t = x := by
-      obtain ⟨e, he⟩ := Set.mem_iUnion.mp hb
-      obtain ⟨t, ht⟩ := he
-      exact ⟨e, t, ht⟩
-    exact (hext e (T.mem_of_mem_subPiece _ hxS (T.external_owned e ⟨t, ht⟩))).elim
-
-theorem isConnected_region_seamPair (j : Fin T.pairing.count)
-    (hint : ∀ k, T.leftPiece k ∈ T.seamPair j → T.rightPiece k ∈ T.seamPair j → k = j)
-    (hext : ∀ i, T.externalPiece i ∉ T.seamPair j) :
-    IsConnected (Set.range (T.restrictMap (T.seamPair j)) \ T.crossingSurface (T.seamPair j)) := by
-  have hcont : Continuous T.cutMap :=
-    T.reconstruction.continuous.comp T.pairing.quotientMap.continuous
-  have hU : ∀ i, IsConnected (T.cutMap ''
-      (T.cutCarrier.pieceInterior (T.components.piece i) : Set T.cutCarrier.Carrier)) :=
-    fun i => (isConnected_iff_connectedSpace.mpr (T.components.interior_connected i)).image _
-      hcont.continuousOn
-  have hK : IsConnected (T.seamCollar j) := (T.isPathConnected_seamCollar j).isConnected
-  have hp : ((1 : Torus), halfPoint (1 / 2) (by norm_num)) ∈ halfCollarSource := by
-    change (1 / 2 : ℝ) < 1
-    norm_num
-  have hmeet : ∀ c : Bool, (T.cutMap '' (T.cutCarrier.pieceInterior
-      (T.components.piece (T.sidePiece (T.pairSide j c))) : Set T.cutCarrier.Carrier) ∩
-        T.seamCollar j).Nonempty := by
-    intro c
-    have hmem := (T.sideCollar (T.pairSide j c)).map_source'
-      ((T.sideCollar_source _).symm ▸ hp)
-    refine ⟨_, ⟨_, ⟨T.sideCollar_target_subset _ hmem,
-      T.isInteriorPoint_sideCollar_pairSide j c hp (by change (0 : ℝ) < 1 / 2; norm_num)⟩,
-      rfl⟩, ?_⟩
-    have h := T.cutMap_mem_sideRegion (T.pairSide j c) hmem
-    cases c <;> exact h
-  have hsub := T.region_subset_of_internal j hint hext
-  have hsup : T.cutMap '' (T.cutCarrier.pieceInterior (T.components.piece (T.leftPiece j)) :
-        Set T.cutCarrier.Carrier) ∪ T.seamCollar j ∪
-      T.cutMap '' (T.cutCarrier.pieceInterior (T.components.piece (T.rightPiece j)) :
-        Set T.cutCarrier.Carrier) ⊆
-      Set.range (T.restrictMap (T.seamPair j)) \ T.crossingSurface (T.seamPair j) :=
-    Set.union_subset (Set.union_subset
-      (T.cutMap_pieceInterior_subset_region _ (T.left_mem_seamPair j))
-      (T.seamCollar_subset_region j))
-      (T.cutMap_pieceInterior_subset_region _ (T.right_mem_seamPair j))
-  rw [Set.Subset.antisymm hsub hsup]
-  obtain ⟨y, hy1, hy2⟩ := hmeet false
-  exact ((hU _).union (hmeet true) hK).union ⟨y, Or.inr hy2, hy1⟩ (hU _)
 
 section ContractSides
 
@@ -464,7 +223,8 @@ theorem IsAbsorbSeam.isConnected_region {j : Fin E.toTorus.pairing.count} {b : B
     (h : E.IsAbsorbSeam j b) (hext : ∀ i, E.toTorus.externalPiece i ∉ E.toTorus.seamPair j) :
     IsConnected (Set.range (E.toTorus.restrictMap (E.toTorus.seamPair j)) \
       E.toTorus.crossingSurface (E.toTorus.seamPair j)) :=
-  E.toTorus.isConnected_region_seamPair j (fun k hl hr => h.eq_of_internal (k := k) hl hr) hext
+  DifferentialGeometry.Topology.ThreeManifold.isConnected_region_seamPair E.toTorus j
+    (fun k hl hr => h.eq_of_internal (k := k) hl hr) hext
 
 variable (E)
 
@@ -574,12 +334,12 @@ theorem absorbContraction_card_ownedSide_last :
 end Absorb
 
 def absorbPresentation {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count) (b : Bool)
-    (h : E.IsAbsorbSeam j b) : TorusPresentation (NoCuts.carrier Q) :=
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (j : Fin E.toTorus.pairing.count) (b : Bool)
+    (h : E.IsAbsorbSeam j b) : TorusPresentation (Geometrization.carrier Q) :=
   E.absorbContraction j b h (TorusPresentation.externalPiece_not_mem_of_closed _ _)
 
 theorem absorbPresentation_pairing_count {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count) (b : Bool)
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (j : Fin E.toTorus.pairing.count) (b : Bool)
     (h : E.IsAbsorbSeam j b) : (E.absorbPresentation j b h).pairing.count + 1 = E.complexity :=
   E.absorbContraction_pairing_count j b h _
 
@@ -588,9 +348,9 @@ end ElementaryPresentation
 open ElementaryPresentation
 
 def AbsorbContractionElementary : Prop :=
-  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (NoCuts.carrier Q))
+  ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (E : ElementaryPresentation (Geometrization.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsAbsorbSeam j b),
-      ∃ E' : ElementaryPresentation (NoCuts.carrier Q),
+      ∃ E' : ElementaryPresentation (Geometrization.carrier Q),
         E'.complexity = (E.absorbPresentation j b h).pairing.count
 
 theorem moveAbsorb_of_absorbContractionElementary (hA : AbsorbContractionElementary.{u}) :
@@ -616,7 +376,7 @@ def ContractionRecollar : Prop :=
       Fintype.card ((E.toTorus.contract S hext hk hconn).OwnedSide
         (E.toTorus.contractLast S hext hk hconn)) = k →
       ∀ B : PlanarBase.{u} k, Nonempty ((B.surface.Carrier × Circle) ≃ₘ⟮
-        (SurfaceModel.model B.surface.kind).prod (𝓡 1),
+        (Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
           (E.toTorus.contract S hext hk hconn).cutCarrier.model⟯
             (E.toTorus.contract S hext hk hconn).components.piece
               (E.toTorus.contractLast S hext hk hconn)) →
@@ -639,4 +399,4 @@ theorem moveAbsorb_of_mergedSolidTorus_of_contractionRecollar (hM : MergedSolidT
   moveAbsorb_of_absorbContractionElementary
     (absorbContractionElementary_of_mergedSolidTorus_of_contractionRecollar hM hR)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

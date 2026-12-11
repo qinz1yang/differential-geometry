@@ -1,111 +1,30 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclidean
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProduct
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierClassification
+module
 
-/-!
-# Shape dispatch for good unions of Seifert blocks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanTwisted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProduct
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-The ten positive-port shapes consume whole interior geometries. Zero-port blocks are handled
-on their whole compact carrier before the componentwise open assembly. Closed blocks with at
-most two cones contract to an actual two-solid-torus presentation; the final dispatch consumes
-only the existing torus mapping-class, filled-pants and closed-triangle geometry inputs.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
-open GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace SeifertData
+namespace Data.SeifertData
 
 def openGeometryModel (d : SeifertData) : ThurstonModel := by
   classical
   exact if d.IsSolidTorus ∨ d.orbChi = 0 then .euclidean else .hyperbolicProduct
 
-theorem openGeometryModel_of_solid (d : SeifertData) (h : d.IsSolidTorus) :
-    d.openGeometryModel = .euclidean := by
-  simp only [openGeometryModel, h, true_or, ite_true]
-
-theorem openGeometryModel_of_not_solid (d : SeifertData) (hopen : 0 < d.ports)
-    (h : ¬ d.IsSolidTorus) : d.openGeometryModel = d.openModelOf hopen h := by
-  simp only [openGeometryModel, h, false_or, openModelOf, openTable]
-
-theorem open_shapes (d : SeifertData) (hopen : 0 < d.ports) :
-    (d.k = 2 ∧ d.ports = 2 ∧ d.cones.length = 0 ∧ d.normals.length = 0) ∨
-    (d.k = 3 ∧ d.ports = 3 ∧ d.cones.length = 0 ∧ d.normals.length = 0) ∨
-    (d.k = 3 ∧ d.ports = 2 ∧ d.cones.length = 1 ∧ d.normals.length = 0) ∨
-    (d.k = 3 ∧ d.ports = 1 ∧ d.cones.length = 2 ∧ d.normals.length = 0) ∨
-    (d.k = 3 ∧ d.ports = 2 ∧ d.cones.length = 0 ∧ d.normals.length = 1) ∨
-    (d.k = 1 ∧ d.ports = 1 ∧ d.cones.length = 0 ∧ d.normals.length = 0) ∨
-    (d.k = 2 ∧ d.ports = 1 ∧ d.cones.length = 1 ∧ d.normals.length = 0) ∨
-    (d.k = 2 ∧ d.ports = 1 ∧ d.cones.length = 0 ∧ d.normals.length = 1) ∨
-    (d.k = 3 ∧ d.ports = 1 ∧ d.cones.length = 1 ∧ d.normals.length = 1) ∨
-    (d.k = 3 ∧ d.ports = 1 ∧ d.cones.length = 0 ∧ d.normals.length = 2) := by
-  have hk := d.k_le_three
-  have hsum := d.ports_add_length_add_length
-  have hp : d.ports = 1 ∨ d.ports = 2 ∨ d.ports = 3 := by omega
-  rcases hp with hp | hp | hp
-  · have hc : d.cones.length = 0 ∨ d.cones.length = 1 ∨ d.cones.length = 2 := by omega
-    rcases hc with hc | hc | hc
-    · have hn : d.normals.length = 0 ∨ d.normals.length = 1 ∨ d.normals.length = 2 := by omega
-      rcases hn with hn | hn | hn
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by omega, hp, hc, hn⟩)))))
-      · right
-        right
-        right
-        right
-        right
-        right
-        right
-        left
-        exact ⟨by omega, hp, hc, hn⟩
-      · right
-        right
-        right
-        right
-        right
-        right
-        right
-        right
-        right
-        exact ⟨by omega, hp, hc, hn⟩
-    · have hn : d.normals.length = 0 ∨ d.normals.length = 1 := by omega
-      rcases hn with hn | hn
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by omega, hp, hc, hn⟩))))))
-      · right
-        right
-        right
-        right
-        right
-        right
-        right
-        right
-        left
-        exact ⟨by omega, hp, hc, hn⟩
-    · have hn : d.normals.length = 0 := by omega
-      exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by omega, hp, hc, hn⟩)))
-  · have hc : d.cones.length = 0 ∨ d.cones.length = 1 := by omega
-    rcases hc with hc | hc
-    · have hn : d.normals.length = 0 ∨ d.normals.length = 1 := by omega
-      rcases hn with hn | hn
-      · exact Or.inl ⟨by omega, hp, hc, hn⟩
-      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by omega, hp, hc, hn⟩))))
-    · have hn : d.normals.length = 0 := by omega
-      exact Or.inr (Or.inr (Or.inl ⟨by omega, hp, hc, hn⟩))
-  · have hc : d.cones.length = 0 := by omega
-    have hn : d.normals.length = 0 := by omega
-    exact Or.inr (Or.inl ⟨by omega, hp, hc, hn⟩)
-
-theorem cones_eq_two_two_of_map (d : SeifertData) (h : d.cones.map Prod.fst = [2, 2]) :
+private theorem cones_eq_two_two_of_map (d : SeifertData) (h : d.cones.map Prod.fst = [2, 2]) :
     ∃ q₁ q₂ : ℤ, d.cones = [(2, q₁), (2, q₂)] := by
   rcases d with ⟨k, ports, cones, normals, hk, hk3, hc, hg, hs⟩
   cases cones with
@@ -122,13 +41,13 @@ theorem cones_eq_two_two_of_map (d : SeifertData) (h : d.cones.map Prod.fst = [2
       rw [hh.2.2]
       exact congrArg₂ List.cons hce (congrArg₂ List.cons hee rfl)
 
-end SeifertData
+end Data.SeifertData
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-theorem exists_unfilledOpenInteriorGeometry_model (B : SeifertBlock W d)
+private theorem exists_unfilledOpenInteriorGeometry_model (B : SeifertBlock W d)
     (h0 : d.fillingCount = 0) (hopen : 0 < d.ports) :
     ∃ G : W.InteriorGeometry ⊤,
       let := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
@@ -140,7 +59,7 @@ theorem exists_unfilledOpenInteriorGeometry_model (B : SeifertBlock W d)
   by_cases hs : d.IsSolidTorus
   · refine ⟨solidTorusShapeGeometry (B.unfilledCharts h0) hs, ?_⟩
     rw [solidTorusShapeGeometry_model]
-    simp only [SeifertData.openGeometryModel, hs, true_or, ite_true]
+    simp only [Seifert.Data.SeifertData.openGeometryModel, hs, true_or, ite_true]
   have hsum := d.ports_add_fillingCount
   have hk3 := d.k_le_three
   have hc : d.cones = [] := List.length_eq_zero_iff.mp (by
@@ -148,19 +67,19 @@ theorem exists_unfilledOpenInteriorGeometry_model (B : SeifertBlock W d)
     omega)
   have hk : d.k = 2 ∨ d.k = 3 := by
     have hl : d.cones.length = 0 := by rw [hc]; rfl
-    simp only [SeifertData.IsSolidTorus] at hs
+    simp only [Seifert.Data.SeifertData.IsSolidTorus] at hs
     omega
   refine ⟨B.unfilledBlockGeometry h0 hk, ?_⟩
   rw [B.unfilledBlockGeometry_model]
   have hp : d.ports = d.k := by omega
   rcases hk with hk | hk
-  · have he : d.orbChi = 0 := by norm_num [SeifertData.orbChi, hc, hp, hk]
-    simp only [hk, SeifertData.openGeometryModel, he, or_true, ite_true]
-  · have he : d.orbChi ≠ 0 := by norm_num [SeifertData.orbChi, hc, hp, hk]
-    simp only [hk, SeifertData.openGeometryModel, hs, he, or_self, ite_false]
+  · have he : d.orbChi = 0 := by norm_num [Seifert.Data.SeifertData.orbChi, hc, hp, hk]
+    simp only [hk, Seifert.Data.SeifertData.openGeometryModel, he, or_true, ite_true]
+  · have he : d.orbChi ≠ 0 := by norm_num [Seifert.Data.SeifertData.orbChi, hc, hp, hk]
+    simp only [hk, Seifert.Data.SeifertData.openGeometryModel, hs, he, or_self, ite_false]
     decide
 
-theorem exists_openInteriorGeometry_model (B : SeifertBlock W d) (hB : B.IsGoodBlock)
+theorem exists_openInteriorGeometry_model_of_torusMappingClassLinear (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hT : TorusMappingClassLinear)
     (hA : FilledPantsBlockGeometry.{u}) :
     ∃ G : W.InteriorGeometry ⊤,
@@ -173,25 +92,25 @@ theorem exists_openInteriorGeometry_model (B : SeifertBlock W d) (hB : B.IsGoodB
   by_cases h0 : d.fillingCount = 0
   · exact B.exists_unfilledOpenInteriorGeometry_model h0 hopen
   by_cases hs : d.IsSolidTorus
-  · refine ⟨solidTorusShapeGeometry (Classical.choice (B.exists_charts hT)) hs, ?_⟩
+  · refine ⟨solidTorusShapeGeometry (Classical.choice (B.exists_charts_of_torusMappingClassLinear hT)) hs, ?_⟩
     rw [solidTorusShapeGeometry_model]
-    simp only [SeifertData.openGeometryModel, hs, true_or, ite_true]
+    simp only [Seifert.Data.SeifertData.openGeometryModel, hs, true_or, ite_true]
   by_cases hn : d.ports = 2 ∧ d.cones = []
-  · refine ⟨normalT2IntervalGeometry (Classical.choice (B.exists_charts hT)) hn, ?_⟩
+  · refine ⟨normalT2IntervalGeometry (Classical.choice (B.exists_charts_of_torusMappingClassLinear hT)) hn, ?_⟩
     rw [normalT2IntervalGeometry_model]
-    have he : d.orbChi = 0 := by simp [SeifertData.orbChi, hn.1, hn.2]
-    simp only [SeifertData.openGeometryModel, he, or_true, ite_true]
+    have he : d.orbChi = 0 := by simp [Seifert.Data.SeifertData.orbChi, hn.1, hn.2]
+    simp only [Seifert.Data.SeifertData.openGeometryModel, he, or_true, ite_true]
   by_cases he : d.orbChi = 0
   · rcases (d.orbChi_eq_zero_iff_of_open hopen hs).mp he with hn' | ht
     · exact False.elim (hn hn')
     obtain ⟨q₁, q₂, hq⟩ := d.cones_eq_two_two_of_map ht.2
-    refine ⟨B.twistedIBundleInteriorGeometry hT q₁ q₂ ht.1 hq, ?_⟩
-    rw [B.twistedIBundleInteriorGeometry_model]
-    simp only [SeifertData.openGeometryModel, he, or_true, ite_true]
+    refine ⟨B.twistedIBundleInteriorGeometryOfTorusMappingClassLinear hT q₁ q₂ ht.1 hq, ?_⟩
+    rw [B.twistedIBundleInteriorGeometry_model_of_torusMappingClassLinear]
+    simp only [Seifert.Data.SeifertData.openGeometryModel, he, or_true, ite_true]
   have hk : d.k = 3 := by
     have hsum := d.ports_add_length_add_length
     have hk3 := d.k_le_three
-    simp only [SeifertData.IsSolidTorus] at hs
+    simp only [Seifert.Data.SeifertData.IsSolidTorus] at hs
     have hc : d.cones ≠ [] := by
       intro hc
       have hl : d.cones.length = 0 := by rw [hc]; rfl
@@ -201,26 +120,26 @@ theorem exists_openInteriorGeometry_model (B : SeifertBlock W d) (hB : B.IsGoodB
     have hl : 0 < d.cones.length := List.length_pos_iff.mpr hc
     omega
   have hm : d.openModelOf hopen hs = .hyperbolicProduct := by
-    simp only [SeifertData.openModelOf, openTable, ite_eq_right he]
+    simp only [Seifert.Data.SeifertData.openModelOf, Seifert.Data.openTable, ite_eq_right he]
   obtain ⟨G, hG⟩ := hA W d B hk (Nat.pos_of_ne_zero h0) hopen hs hB hm
   refine ⟨G, ?_⟩
   rw [hG]
-  simp only [SeifertData.openGeometryModel, hs, he, or_self, ite_false]
+  simp only [Seifert.Data.SeifertData.openGeometryModel, hs, he, or_self, ite_false]
 
-theorem exists_openInteriorGeometry (B : SeifertBlock W d) (hB : B.IsGoodBlock)
+theorem exists_openInteriorGeometry_of_torusMappingClassLinear (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hT : TorusMappingClassLinear)
     (hA : FilledPantsBlockGeometry.{u}) : Nonempty (W.InteriorGeometry ⊤) := by
-  obtain ⟨G, hG⟩ := B.exists_openInteriorGeometry_model hB hopen hT hA
+  obtain ⟨G, hG⟩ := B.exists_openInteriorGeometry_model_of_torusMappingClassLinear hB hopen hT hA
   exact ⟨G⟩
 
-def openInteriorGeometry (B : SeifertBlock W d) (hB : B.IsGoodBlock)
+def openInteriorGeometryOfTorusMappingClassLinear (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hT : TorusMappingClassLinear)
     (hA : FilledPantsBlockGeometry.{u}) : W.InteriorGeometry ⊤ :=
-  Classical.choice (B.exists_openInteriorGeometry hB hopen hT hA)
+  Classical.choice (B.exists_openInteriorGeometry_of_torusMappingClassLinear hB hopen hT hA)
 
 end SeifertBlock
 
-private def dispatchOpenDiffeomorph {M : Type u} [TopologicalSpace M]
+def dispatchOpenDiffeomorph {M : Type u} [TopologicalSpace M]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
     [ChartedSpace H M] (U : TopologicalSpace.Opens M) (h : ∀ x : M, x ∈ U) :
     U ≃ₘ⟮I, I⟯ M where
@@ -235,7 +154,7 @@ namespace BlockedPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem piece_eq_top_of_zeroPort (B : BlockedPresentation (NoCuts.carrier Q))
+theorem piece_eq_top_of_zeroPort (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0) :
     B.base.components.piece i = ⊤ := by
   have hn := (B.unique_block_of_ports_eq_zero i h).1
@@ -249,7 +168,7 @@ theorem piece_eq_top_of_zeroPort (B : BlockedPresentation (NoCuts.carrier Q))
   have he : j = i := Fin.ext (by have hj := j.isLt; have hi := i.isLt; omega)
   rwa [he] at hj
 
-theorem cutInterior_eq_univ_of_zeroPort (B : BlockedPresentation (NoCuts.carrier Q))
+theorem cutInterior_eq_univ_of_zeroPort (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0) :
     (B.base.cutCarrier.interior : Set B.base.cutCarrier.Carrier) = Set.univ := by
   apply Set.eq_univ_of_forall
@@ -263,11 +182,11 @@ theorem cutInterior_eq_univ_of_zeroPort (B : BlockedPresentation (NoCuts.carrier
   change B.base.cutCarrier.model.IsInteriorPoint (⟨x, hp⟩ : B.base.components.piece i) at hy
   exact ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val.mp hy
 
-def zeroPortDiffeomorph (B : BlockedPresentation (NoCuts.carrier Q))
+def zeroPortDiffeomorph (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0) :
     (componentCarrier B.base.cutCarrier B.base.components i).Carrier
       ≃ₘ⟮(componentCarrier B.base.cutCarrier B.base.components i).model,
-        (NoCuts.carrier Q).model⟯ (NoCuts.carrier Q).Carrier := by
+        (Geometrization.carrier Q).model⟯ (Geometrization.carrier Q).Carrier := by
   have hp : ∀ x, x ∈ B.base.components.piece i := by
     intro x
     rw [B.piece_eq_top_of_zeroPort i h]
@@ -287,37 +206,37 @@ def zeroPortDiffeomorph (B : BlockedPresentation (NoCuts.carrier Q))
     ((dispatchOpenDiffeomorph (I := B.base.cutCarrier.model)
       B.base.cutCarrier.interior hc).symm.trans
       (B.base.interiorDiffeomorph.trans
-        (dispatchOpenDiffeomorph (I := (NoCuts.carrier Q).model) B.base.interiorImage hq)))
+        (dispatchOpenDiffeomorph (I := (Geometrization.carrier Q).model) B.base.interiorImage hq)))
 
-theorem zeroPortDiffeomorph_apply (B : BlockedPresentation (NoCuts.carrier Q))
+private theorem zeroPortDiffeomorph_apply (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     (x : (componentCarrier B.base.cutCarrier B.base.components i).Carrier) :
     B.zeroPortDiffeomorph i h x = B.base.cutMap x.val := by
   exact B.base.interior_map _
 
 theorem zeroPortDiffeomorph_preservesOrientation
-    (B : BlockedPresentation (NoCuts.carrier Q))
+    (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0) :
     (B.zeroPortDiffeomorph i h).preservesOrientation
       (componentCarrier B.base.cutCarrier B.base.components i).orientation
-      (NoCuts.carrier Q).orientation := by
+      (Geometrization.carrier Q).orientation := by
   intro x
   obtain ⟨L, hL, ho⟩ := B.base.quotient_oriented x.val
   have he : ((B.zeroPortDiffeomorph i h).mfderivToContinuousLinearEquiv
       (by simp) x).toLinearEquiv = L := by
     ext v
     change mfderiv (componentCarrier B.base.cutCarrier B.base.components i).model
-      (NoCuts.carrier Q).model
+      (Geometrization.carrier Q).model
       (B.zeroPortDiffeomorph i h) x v = L v
     have hf : (B.zeroPortDiffeomorph i h :
         (componentCarrier B.base.cutCarrier B.base.components i).Carrier →
-          (NoCuts.carrier Q).Carrier) =
+          (Geometrization.carrier Q).Carrier) =
         (fun y => B.base.cutMap y.val) := funext (B.zeroPortDiffeomorph_apply i h)
     rw [hf]
-    change mfderiv B.base.cutCarrier.model (NoCuts.carrier Q).model
+    change mfderiv B.base.cutCarrier.model (Geometrization.carrier Q).model
       (fun y : B.base.components.piece i => B.base.cutMap y.val) x v = L v
     have hd := Manifold.mfderiv_restrict_open B.base.cutCarrier.model
-      (NoCuts.carrier Q).model (B.base.components.piece i) B.base.cutMap
+      (Geometrization.carrier Q).model (B.base.components.piece i) B.base.cutMap
       B.base.quotient_smooth (show B.base.components.piece i from x)
     exact (congrArg (fun f => f v) hd).trans (hL v).symm
   rw [he]
@@ -325,39 +244,39 @@ theorem zeroPortDiffeomorph_preservesOrientation
   rw [B.zeroPortDiffeomorph_apply i h]
   exact ho
 
-def zeroPortBlock (B : BlockedPresentation (NoCuts.carrier Q))
+def zeroPortBlock (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0) :
-    SeifertBlock (NoCuts.carrier Q) (B.data i) :=
+    SeifertBlock (Geometrization.carrier Q) (B.data i) :=
   (B.block i).transport (B.zeroPortDiffeomorph i h)
     (B.zeroPortDiffeomorph_preservesOrientation i h)
 
-theorem closedTriangleBlock_of_zeroPort (B : BlockedPresentation (NoCuts.carrier Q))
+private theorem closedTriangleBlock_of_zeroPort (B : BlockedPresentation (Geometrization.carrier Q))
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     (hc : (B.data i).cones.length = 3) : ClosedTriangleBlock Q :=
   ⟨B.data i, h, hc, ⟨B.zeroPortBlock i h⟩⟩
 
-theorem geometricDecomposition_of_zeroPort_triangle
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hC : ClosedTriangleBlockGeometry.{u})
+private theorem geometricDecomposition_of_zeroPort_triangle
+    (B : BlockedPresentation (Geometrization.carrier Q)) (hC : ClosedTriangleBlockGeometry.{u})
     (i : Fin B.base.components.count) (h : (B.data i).ports = 0)
     (hc : (B.data i).cones.length = 3) : Nonempty (GeometricDecomposition Q) :=
   hC Q (B.closedTriangleBlock_of_zeroPort i h hc)
 
-def geometricDecomposition_of_positivePorts (B : BlockedPresentation (NoCuts.carrier Q))
+def geometricDecompositionOfPositivePortsOfTorusMappingClassLinear (B : BlockedPresentation (Geometrization.carrier Q))
     (hB : B.IsGood) (hp : ∀ i, 0 < (B.data i).ports)
     (hT : TorusMappingClassLinear) (hA : FilledPantsBlockGeometry.{u}) :
     GeometricDecomposition Q :=
-  geometricDecomposition_of_blockGeometry B hB
-    (fun i => (B.block i).openInteriorGeometry (hB i) (hp i) hT hA)
+  geometricDecompositionOfBlockGeometry B hB
+    (fun i => (B.block i).openInteriorGeometryOfTorusMappingClassLinear (hB i) (hp i) hT hA)
 
 end BlockedPresentation
 
-theorem goodBlockUnionGeometry_or_closedSmallBlock
+theorem goodBlockUnionGeometry_or_closedSmallBlock_of_torusMappingClassLinear
     (hT : TorusMappingClassLinear) (hA : FilledPantsBlockGeometry.{u})
     (hC : ClosedTriangleBlockGeometry.{u}) (Q : ConnectedClosedOrientedManifold.{u} 3)
     (hQ : GoodBlockUnion Q) :
     Nonempty (GeometricDecomposition Q) ∨
-      ∃ d : SeifertData, d.ports = 0 ∧ d.cones.length ≤ 2 ∧
-        Nonempty (SeifertBlock (NoCuts.carrier Q) d) := by
+      ∃ d : Seifert.Data.SeifertData, d.ports = 0 ∧ d.cones.length ≤ 2 ∧
+        Nonempty (SeifertBlock (Geometrization.carrier Q) d) := by
   classical
   obtain ⟨B, hB⟩ := hQ
   by_cases hz : ∃ i, (B.data i).ports = 0
@@ -370,28 +289,27 @@ theorem goodBlockUnionGeometry_or_closedSmallBlock
   · have hp : ∀ i, 0 < (B.data i).ports := by
       intro i
       exact Nat.pos_of_ne_zero (fun hi => hz ⟨i, hi⟩)
-    exact Or.inl ⟨B.geometricDecomposition_of_positivePorts hB hp hT hA⟩
-
+    exact Or.inl ⟨B.geometricDecompositionOfPositivePortsOfTorusMappingClassLinear hB hp hT hA⟩
 
 namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}}
 
-theorem exists_elementary_of_pieces_diffeomorph_counts (T : TorusPresentation W)
+private theorem exists_elementary_of_pieces_diffeomorph_counts (T : TorusPresentation W)
     (kind : Fin T.components.count → ℕ) (hkind : ∀ i, kind i ∈ ({1, 2, 3} : Finset ℕ))
     (base : ∀ i, PlanarBase.{u} (kind i))
     (hcard : ∀ i, Fintype.card (T.OwnedSide i) = kind i)
     (e : ∀ i, ((base i).surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model (base i).surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
         T.components.piece i) :
     ∃ E : ElementaryPresentation W, E.complexity = T.pairing.count ∧
       E.toTorus.components.count = T.components.count := by
   have hport := fun i => T.exists_port_of_diffeomorph i (base i) (hcard i) (e i)
   choose port ψ hzero using hport
   let ψ' : ∀ i, T.OwnedSide i →
-      (GC.Endpoint.Torus ≃ₘ⟮torusModel, torusModel⟯ GC.Endpoint.Torus) :=
+      (DifferentialGeometry.Topology.Torus ≃ₘ⟮torusModel, torusModel⟯ DifferentialGeometry.Topology.Torus) :=
     fun i s => ψ i ((port i).symm s)
-  let Ψ : T.Side → (GC.Endpoint.Torus ≃ₘ⟮torusModel, torusModel⟯ GC.Endpoint.Torus) :=
+  let Ψ : T.Side → (DifferentialGeometry.Topology.Torus ≃ₘ⟮torusModel, torusModel⟯ DifferentialGeometry.Topology.Torus) :=
     fun s => ψ' (T.sidePiece s) ⟨s, rfl⟩
   have hΨ : ∀ i (s : T.OwnedSide i), Ψ s.val = ψ' i s := by
     rintro i ⟨s, hs⟩
@@ -407,10 +325,10 @@ theorem exists_elementary_of_pieces_diffeomorph_counts (T : TorusPresentation W)
   rw [hT]
   rfl
 
-theorem exists_elementary_of_forall_piece_counts (T : TorusPresentation W)
+private theorem exists_elementary_of_forall_piece_counts (T : TorusPresentation W)
     (h : ∀ i, ∃ k, k ∈ ({1, 2, 3} : Finset ℕ) ∧ Fintype.card (T.OwnedSide i) = k ∧
       ∃ B : PlanarBase.{u} k, Nonempty (((B.surface.Carrier × Circle)
-        ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
+        ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1), T.cutCarrier.model⟯
           T.components.piece i))) :
     ∃ E : ElementaryPresentation W, E.complexity = T.pairing.count ∧
       E.toTorus.components.count = T.components.count := by
@@ -420,7 +338,7 @@ theorem exists_elementary_of_forall_piece_counts (T : TorusPresentation W)
 
 end TorusPresentation
 
-theorem exists_elementary_contract_counts {W : CompactCarrier.{u}}
+private theorem exists_elementary_contract_counts {W : CompactCarrier.{u}}
     (E : ElementaryPresentation W)
     (S : Finset (Fin E.toTorus.components.count)) (hext : ∀ i, E.toTorus.externalPiece i ∉ S)
     (hk : E.toTorus.cutCarrier.kind = .withBoundary)
@@ -430,7 +348,7 @@ theorem exists_elementary_contract_counts {W : CompactCarrier.{u}}
       (E.toTorus.contractLast S hext hk hconn)) = k)
     (B : PlanarBase.{u} k)
     (he : Nonempty ((B.surface.Carrier × Circle)
-      ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
+      ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (E.toTorus.contract S hext hk hconn).cutCarrier.model⟯
           (E.toTorus.contract S hext hk hconn).components.piece
             (E.toTorus.contractLast S hext hk hconn))) :
@@ -451,15 +369,15 @@ theorem exists_elementary_contract_counts {W : CompactCarrier.{u}}
 namespace ElementaryPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
-  (E : ElementaryPresentation (NoCuts.carrier Q))
+  (E : ElementaryPresentation (Geometrization.carrier Q))
 
-theorem sum_kind_closed : ∑ i, E.kind i = 2 * E.complexity := by
+private theorem sum_kind_closed : ∑ i, E.kind i = 2 * E.complexity := by
   have hc := Fintype.card_congr E.portEquiv
   simp only [TorusPresentation.Side, Fintype.card_sum, Fintype.card_fin, Fintype.card_sigma,
     E.toTorus.externalCount_eq_zero] at hc
   exact hc.symm.trans (by dsimp [complexity]; omega)
 
-theorem sum_kind_sub_one_closed :
+private theorem sum_kind_sub_one_closed :
     ∑ i, (E.kind i - 1) = 2 * E.complexity - E.toTorus.components.count := by
   have hk : ∀ i ∈ (Finset.univ : Finset (Fin E.toTorus.components.count)), 1 ≤ E.kind i := by
     intro i hi
@@ -469,12 +387,12 @@ theorem sum_kind_sub_one_closed :
   rw [Finset.sum_tsub_distrib Finset.univ hk, E.sum_kind_closed]
   simp
 
-theorem kind_le_of_closed_counts (i : Fin E.toTorus.components.count) :
+private theorem kind_le_of_closed_counts (i : Fin E.toTorus.components.count) :
     E.kind i - 1 ≤ 2 * E.complexity - E.toTorus.components.count := by
   rw [← E.sum_kind_sub_one_closed]
   exact Finset.single_le_sum (fun j hj => Nat.zero_le (E.kind j - 1)) (Finset.mem_univ i)
 
-theorem isStandardFactor_of_twoPieces_oneSeam (hc : E.toTorus.components.count = 2)
+private theorem isStandardFactor_of_twoPieces_oneSeam (hc : E.toTorus.components.count = 2)
     (hn : E.complexity = 1) : isStandardFactor Q := by
   have hk : ∀ i, E.kind i = 1 := by
     intro i
@@ -486,13 +404,13 @@ theorem isStandardFactor_of_twoPieces_oneSeam (hc : E.toTorus.components.count =
   exact isStandardFactor_of_twoSolidTori E.toTorus hc
     (fun i => by simpa only [hk i] using E.piece i)
 
-theorem exists_absorb_counts (j : Fin E.toTorus.pairing.count) (b : Bool)
+private theorem exists_absorb_counts (j : Fin E.toTorus.pairing.count) (b : Bool)
     (h : E.IsAbsorbSeam j b) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q),
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q),
       E'.complexity + 1 = E.complexity ∧
         E'.toTorus.components.count + 1 = E.toTorus.components.count := by
   let hext := TorusPresentation.externalPiece_not_mem_of_closed E.toTorus (E.toTorus.seamPair j)
-  obtain ⟨e⟩ := mergedSolidTorus (NoCuts.carrier Q) E j b h hext
+  obtain ⟨e⟩ := mergedSolidTorus (Geometrization.carrier Q) E j b h hext
   let P : SolidTorusPiece E.toTorus (E.seamPiece j b) := by
     simpa only [h.1] using E.piece (E.seamPiece j b)
   obtain ⟨E', hn, hc⟩ := exists_elementary_contract_counts E (E.toTorus.seamPair j)
@@ -505,7 +423,7 @@ theorem exists_absorb_counts (j : Fin E.toTorus.pairing.count) (b : Bool)
   · rw [hc]
     exact E.absorbContraction_components_count j b h hext
 
-theorem exists_absorbSeam_of_threePieces_twoSeams
+private theorem exists_absorbSeam_of_threePieces_twoSeams
     (hc : E.toTorus.components.count = 3) (hn : E.complexity = 2) :
     ∃ j b, E.IsAbsorbSeam j b := by
   classical
@@ -561,16 +479,16 @@ theorem exists_absorbSeam_of_threePieces_twoSeams
   · have he : j.val < 0 := by simpa only [E.toTorus.externalCount_eq_zero] using j.isLt
     omega
 
-theorem isStandardFactor_of_threePieces_twoSeams
+private theorem isStandardFactor_of_threePieces_twoSeams
     (hc : E.toTorus.components.count = 3) (hn : E.complexity = 2) : isStandardFactor Q := by
   obtain ⟨j, b, h⟩ := E.exists_absorbSeam_of_threePieces_twoSeams hc hn
   obtain ⟨E', hn', hc'⟩ := E.exists_absorb_counts j b h
   exact E'.isStandardFactor_of_twoPieces_oneSeam (by omega) (by omega)
 
-theorem exists_merge_counts (hT : TorusMappingClassLinear)
+private theorem exists_merge_counts (hT : TorusMappingClassLinear)
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (hf : E.HostSelfSeamFree j b) :
-    ∃ E' : ElementaryPresentation (NoCuts.carrier Q),
+    ∃ E' : ElementaryPresentation (Geometrization.carrier Q),
       E'.complexity + 1 = E.complexity ∧
         E'.toTorus.components.count + 1 = E.toTorus.components.count := by
   let hext := TorusPresentation.externalPiece_not_mem_of_closed E.toTorus (E.toTorus.seamPair j)
@@ -594,15 +512,15 @@ end ElementaryPresentation
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-def elementaryPieceDatum (B : SeifertBlock W d) (x : Option (Fin d.fillingCount)) :
+private def elementaryPieceDatum (B : SeifertBlock W d) (x : Option (Fin d.fillingCount)) :
     Σ k, ProductFibredPiece B.presentation (B.piece x) k :=
   match x with
   | none => ⟨d.k, B.product⟩
   | some m => ⟨1, B.solid m⟩
 
-def closedSmallElementary (B : SeifertBlock W d) : ElementaryPresentation W where
+private def closedSmallElementary (B : SeifertBlock W d) : ElementaryPresentation W where
   toTorus := B.presentation
   kind i := (B.elementaryPieceDatum (B.piece.symm i)).1
   kind_mem i := by
@@ -618,19 +536,19 @@ def closedSmallElementary (B : SeifertBlock W d) : ElementaryPresentation W wher
     have Pi := (B.elementaryPieceDatum (B.piece.symm i)).2
     simpa only [B.piece.apply_symm_apply] using Pi
 
-theorem closedSmallElementary_product_kind (B : SeifertBlock W d) :
+private theorem closedSmallElementary_product_kind (B : SeifertBlock W d) :
     B.closedSmallElementary.kind (B.piece none) = d.k := by
   change (B.elementaryPieceDatum (B.piece.symm (B.piece none))).1 = d.k
   rw [B.piece.symm_apply_apply]
   rfl
 
-theorem closedSmallElementary_solid_kind (B : SeifertBlock W d) (m : Fin d.fillingCount) :
+private theorem closedSmallElementary_solid_kind (B : SeifertBlock W d) (m : Fin d.fillingCount) :
     B.closedSmallElementary.kind (B.piece (some m)) = 1 := by
   change (B.elementaryPieceDatum (B.piece.symm (B.piece (some m)))).1 = 1
   rw [B.piece.symm_apply_apply]
   rfl
 
-theorem closedSmallElementary_hostSelfSeamFree (B : SeifertBlock W d)
+private theorem closedSmallElementary_hostSelfSeamFree (B : SeifertBlock W d)
     (m : Fin d.fillingCount) :
     B.closedSmallElementary.HostSelfSeamFree (B.seam m) true := by
   intro j hj
@@ -641,7 +559,7 @@ theorem closedSmallElementary_hostSelfSeamFree (B : SeifertBlock W d)
     (B.leftPiece_seam n).symm.trans (hj.trans hh)
   exact (Option.some_ne_none n (B.piece.injective h)).elim
 
-theorem closedSmallElementary_normal_isMergeSeam (B : SeifertBlock W d)
+private theorem closedSmallElementary_normal_isMergeSeam (B : SeifertBlock W d)
     (hk : d.k = 3) (n : Fin d.normals.length) :
     B.closedSmallElementary.IsMergeSeam (B.seam (Fin.natAdd d.cones.length n)) true := by
   refine ⟨?_, ?_, ?_⟩
@@ -652,18 +570,18 @@ theorem closedSmallElementary_normal_isMergeSeam (B : SeifertBlock W d)
       (B.presentation.rightPiece (B.seam (Fin.natAdd d.cones.length n)))
     rw [B.rightPiece_seam, B.closedSmallElementary_product_kind, hk]
     norm_num
-  · change PrimitiveSlope.delta
+  · change DehnFilling.PrimitiveSlope.delta
       (torusUnit (B.presentation.pairing.matching (B.seam (Fin.natAdd d.cones.length n))) •
         meridianSlope) fiberSlope = 1
-    rw [B.delta_fiberSlope, SeifertData.fillingSlope, Fin.append_right]
+    rw [B.delta_fiberSlope, Seifert.Data.SeifertData.fillingSlope, Fin.append_right]
     norm_num
 
 end SeifertBlock
 namespace SeifertBlock
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} {d : SeifertData}
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} {d : Seifert.Data.SeifertData}
 
-theorem isStandardFactor_of_closed_kind_two (B : SeifertBlock (NoCuts.carrier Q) d)
+private theorem isStandardFactor_of_closed_kind_two (B : SeifertBlock (Geometrization.carrier Q) d)
     (hp : d.ports = 0) (hk : d.k = 2) : isStandardFactor Q := by
   have hf : d.fillingCount = 2 := by
     simpa only [hp, hk, zero_add] using d.ports_add_fillingCount
@@ -673,7 +591,7 @@ theorem isStandardFactor_of_closed_kind_two (B : SeifertBlock (NoCuts.carrier Q)
   · change B.presentation.pairing.count = 2
     rw [B.pairing_count, hf]
 
-theorem isStandardFactor_of_closed_kind_three (B : SeifertBlock (NoCuts.carrier Q) d)
+private theorem isStandardFactor_of_closed_kind_three (B : SeifertBlock (Geometrization.carrier Q) d)
     (hp : d.ports = 0) (hk : d.k = 3) (hc : d.cones.length ≤ 2)
     (hT : TorusMappingClassLinear) : isStandardFactor Q := by
   have hf : d.fillingCount = 3 := by
@@ -697,8 +615,8 @@ theorem isStandardFactor_of_closed_kind_three (B : SeifertBlock (NoCuts.carrier 
 end SeifertBlock
 
 theorem SeifertBlock.isStandardFactor_of_closed_kind_one
-    {Q : ConnectedClosedOrientedManifold.{u} 3} {d : SeifertData}
-    (B : SeifertBlock (NoCuts.carrier Q) d) (hp : d.ports = 0) (hk : d.k = 1) :
+    {Q : ConnectedClosedOrientedManifold.{u} 3} {d : Seifert.Data.SeifertData}
+    (B : SeifertBlock (Geometrization.carrier Q) d) (hp : d.ports = 0) (hk : d.k = 1) :
     isStandardFactor Q := by
   have hf : d.fillingCount = 1 := by
     simpa only [hp, hk, zero_add] using d.ports_add_fillingCount
@@ -714,17 +632,11 @@ theorem SeifertBlock.isStandardFactor_of_closed_kind_one
     | some m => exact B.solid m
   exact (B.piece.apply_symm_apply i) ▸ Pi
 
-theorem SeifertBlock.geometricDecomposition_of_closed_kind_one
-    {Q : ConnectedClosedOrientedManifold.{u} 3} {d : SeifertData}
-    (B : SeifertBlock (NoCuts.carrier Q) d) (hp : d.ports = 0) (hk : d.k = 1) :
-    Nonempty (GeometricDecomposition Q) :=
-  geometricDecomposition_of_isStandardFactor (B.isStandardFactor_of_closed_kind_one hp hk)
-
 namespace SeifertBlock
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} {d : SeifertData}
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} {d : Seifert.Data.SeifertData}
 
-theorem isStandardFactor_of_closed_small (B : SeifertBlock (NoCuts.carrier Q) d)
+theorem isStandardFactor_of_closed_small (B : SeifertBlock (Geometrization.carrier Q) d)
     (hp : d.ports = 0) (hc : d.cones.length ≤ 2) (hT : TorusMappingClassLinear) :
     isStandardFactor Q := by
   by_cases hk1 : d.k = 1
@@ -737,19 +649,6 @@ theorem isStandardFactor_of_closed_small (B : SeifertBlock (NoCuts.carrier Q) d)
     omega
   exact B.isStandardFactor_of_closed_kind_three hp hk3 hc hT
 
-theorem geometricDecomposition_of_closed_small (B : SeifertBlock (NoCuts.carrier Q) d)
-    (hp : d.ports = 0) (hc : d.cones.length ≤ 2) (hT : TorusMappingClassLinear) :
-    Nonempty (GeometricDecomposition Q) :=
-  geometricDecomposition_of_isStandardFactor (B.isStandardFactor_of_closed_small hp hc hT)
-
 end SeifertBlock
 
-theorem goodBlockUnionGeometry (hT : TorusMappingClassLinear)
-    (hA : FilledPantsBlockGeometry.{u}) (hC : ClosedTriangleBlockGeometry.{u}) :
-    GoodBlockUnionGeometry.{u} := by
-  intro Q hQ
-  rcases goodBlockUnionGeometry_or_closedSmallBlock hT hA hC Q hQ with hG | ⟨d, hp, hc, B⟩
-  · exact hG
-  · exact B.some.geometricDecomposition_of_closed_small hp hc hT
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

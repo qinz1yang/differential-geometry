@@ -1,22 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
+module
 
-/-!
-Actual transition maps between retained half collars and the interior of a torus-pairing quotient.
-Disjoint seam and retained collar targets have empty transition domains.
--/
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}}
 
@@ -27,12 +26,12 @@ theorem surgeryExternal_target_notMem_block (P : TorusPairing C) {n : ℕ}
     x ∉ P.gluing.block j := by
   intro hj
   rcases hj with hl | hr
-  · rw [← P.leftCollar_zero_range] at hl
+  · rw [← P.range_leftCollar_halfZero] at hl
     obtain ⟨t, rfl⟩ := hl
     exact (he i (.inl j)).le_bot ⟨hx, (P.leftCollar j).map_source' (by
       rw [P.left_source]
       exact zero_mem_halfCollarSource t)⟩
-  · rw [← P.rightCollar_zero_range] at hr
+  · rw [← P.range_rightCollar_halfZero] at hr
     obtain ⟨t, rfl⟩ := hr
     exact (he i (.inr j)).le_bot ⟨hx, (P.rightCollar j).map_source' (by
       rw [P.right_source]
@@ -49,7 +48,7 @@ theorem surgeryExternalCollar_preimage_target (P : TorusPairing C) {n : ℕ}
   · rintro ⟨y, hy, hyx⟩
     have hxy := P.gluing.eq_of_rel_of_notMem
       (P.surgeryExternal_target_notMem_block E he i hy)
-      ((P.surgery_quotientMap_eq_iff y x).mp hyx)
+      (((Quotient.eq' (s₁ := P.gluing.setoid)).mp hyx))
     exact hxy ▸ hy
   · intro hx
     exact ⟨x, hx, rfl⟩
@@ -115,7 +114,7 @@ theorem surgeryExternalCollar_targets_disjoint (P : TorusPairing C) {n : ℕ}
   intro i j hij
   apply disjoint_left.mpr
   intro q hqi hqj
-  obtain ⟨x, rfl⟩ := P.surgery_quotientMap_surjective q
+  obtain ⟨x, rfl⟩ := (Quotient.mk''_surjective (s₁ := P.gluing.setoid)) q
   exact (E.disjoint hij).le_bot
     ⟨(P.surgeryExternalCollar_preimage_target E he i).subset hqi,
       (P.surgeryExternalCollar_preimage_target E he j).subset hqj⟩
@@ -128,37 +127,11 @@ theorem surgeryExternalCollar_seam_disjoint (P : TorusPairing C) {n : ℕ}
     Disjoint (P.surgeryExternalCollar E he i).target (P.surgerySignedSeam hd j).target := by
   apply disjoint_left.mpr
   intro q hqe hqs
-  obtain ⟨x, rfl⟩ := P.surgery_quotientMap_surjective q
+  obtain ⟨x, rfl⟩ := (Quotient.mk''_surjective (s₁ := P.gluing.setoid)) q
   have hx := (P.surgeryExternalCollar_preimage_target E he i).subset hqe
   rw [P.surgerySignedSeam_target] at hqs
   rcases (P.surgerySeamMap_preimage_range hd j).subset hqs with hl | hr
   · exact (he i (.inl j)).le_bot ⟨hx, hl⟩
   · exact (he i (.inr j)).le_bot ⟨hx, hr⟩
 
-end GC.GraphManifold.TorusPairing
-
-namespace GC.Seifert
-
-section Transitions
-
-variable {E F H K M N Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace K]
-  [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace Q]
-  [ChartedSpace H M] [ChartedSpace K N]
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
-
-theorem contMDiffOn_surgerySelfTransition (e : OpenPartialHomeomorph M Q) :
-    ContMDiffOn I I ∞ (e.trans e.symm) (e.trans e.symm).source := by
-  apply contMDiffOn_id.congr
-  intro x hx
-  exact e.left_inv hx.1
-
-theorem contMDiffOn_surgeryDisjointTransition (e : OpenPartialHomeomorph M Q)
-    (f : OpenPartialHomeomorph N Q) (hd : Disjoint e.target f.target) :
-    ContMDiffOn I J ∞ (e.trans f.symm) (e.trans f.symm).source := by
-  intro x hx
-  exact False.elim (hd.le_bot ⟨e.map_source hx.1, hx.2⟩)
-
-end Transitions
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

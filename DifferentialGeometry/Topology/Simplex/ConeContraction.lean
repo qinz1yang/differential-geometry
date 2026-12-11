@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.Cone
-import DifferentialGeometry.Topology.Simplex.VertexContraction
+module
+
+public import DifferentialGeometry.Topology.Simplex.Cone
+public import DifferentialGeometry.Topology.Simplex.VertexContraction
+
+public section
 
 noncomputable section
 

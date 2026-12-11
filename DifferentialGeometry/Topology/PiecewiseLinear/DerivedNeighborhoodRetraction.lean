@@ -3,11 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.Homotopy.DeformationRetract
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedWeights
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+public import DifferentialGeometry.Topology.Homotopy.DeformationRetract
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellFrontier
+
+@[expose] public section
 
 open Set Topology
 open unitInterval
@@ -516,7 +522,7 @@ theorem subcomplexBarycentricProjection_eq_self_on_subcomplex
   rwa [(barycentricSubdivision_isSubdivision L).space_eq]
 
 open Classical in
-abbrev derivedNeighborhoodSpace (K L : Geometry.SimplicialComplex ℝ E) :=
+noncomputable abbrev derivedNeighborhoodSpace (K L : Geometry.SimplicialComplex ℝ E) :=
   (derivedNeighborhood K L).space
 
 open Classical in
@@ -674,6 +680,249 @@ theorem derivedNeighborhoodFundamentalGroupInclusionEquiv_apply
       ((ContinuousMap.id (derivedNeighborhoodSpace K L)).restrict
         (derivedNeighborhoodSubcomplex K L)) rfl g = _
     rw [FundamentalGroup.mapOfEq_apply]
+    apply CategoryTheory.End.ext
     exact eq_of_heq (Path.Homotopic.Quotient.cast_heq rfl rfl)
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+section DerivedNeighborhoodCoreBoundary
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+open Classical in
+theorem IsCombinatorialManifold.disjoint_derivedNeighborhood_boundary
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {n : ℕ} (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsCombinatorialManifold (n + 1) K) (hLK : L.faces ⊆ K.faces) :
+    Disjoint L.space (boundaryComplex (n + 1) (derivedNeighborhood K L)).space := by
+  classical
+  have : Finite (derivedNeighborhood K L).faces :=
+    (derivedNeighborhood_faces_finite K L).to_subtype
+  apply disjoint_left.mpr
+  intro x hxL hxB
+  have hnhds := derivedNeighborhood_mem_nhdsWithin hLK hxL
+  have hxN : x ∈ (derivedNeighborhood K L).space :=
+    mem_of_mem_nhdsWithin (space_mono_of_faces_subset hLK hxL) hnhds
+  have hx := (mem_boundaryComplex_space_iff_of_space_mem_nhdsWithin K
+    (derivedNeighborhood K L) hK.isCombinatorialManifoldWithBoundary
+    (hK.isCombinatorialManifoldWithBoundary.derivedNeighborhood L)
+    (derivedNeighborhood_space_subset K L) hxN hnhds).mp hxB
+  rw [Geometry.SimplicialComplex.space, hK.boundaryComplex_faces_eq_empty K] at hx
+  simp at hx
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end DerivedNeighborhoodCoreBoundary
+
+section DerivedNeighborhoodHomology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces]
+
+open Classical in
+noncomputable instance finite_derivedNeighborhood_faces
+    (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] :
+    Finite (derivedNeighborhood K L).faces :=
+  (derivedNeighborhood_faces_finite K L).to_subtype
+
+open Classical in
+noncomputable def derivedNeighborhoodHomotopyEquiv (hL : L.faces ⊆ K.faces) :
+    ContinuousMap.HomotopyEquiv (derivedNeighborhood K L).space L.space := by
+  let e : derivedNeighborhoodSubcomplex K L ≃ₜ L.space := {
+    toFun := fun x => ⟨x.1.1, x.2⟩
+    invFun := fun x => ⟨⟨x.1, subcomplex_space_subset_derivedNeighborhood hL x.2⟩, x.2⟩
+    left_inv := fun _ => rfl
+    right_inv := fun _ => rfl
+    continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+    continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _ }
+  exact (derivedNeighborhoodStrongDeformationRetract hL).toHomotopyEquiv.trans e.toHomotopyEquiv
+
+open Classical in
+theorem bettiNumber_derivedNeighborhood_eq (k : Type) [Field k] (hL : L.faces ⊆ K.faces) (q : ℕ) :
+    Homology.bettiNumber k (TopCat.of (derivedNeighborhood K L).space) q =
+      Homology.bettiNumber k (TopCat.of L.space) q :=
+  Homology.bettiNumber_eq_of_homotopyEquiv k
+    (X := TopCat.of (derivedNeighborhood K L).space) (Y := TopCat.of L.space)
+    (derivedNeighborhoodHomotopyEquiv hL) q
+
+open Classical in
+theorem bettiOne_derivedNeighborhood_eq (hL : L.faces ⊆ K.faces) :
+    Homology.bettiOne (derivedNeighborhood K L).space = Homology.bettiOne L.space :=
+  bettiNumber_derivedNeighborhood_eq ℚ hL 1
+
+open Classical in
+theorem eulerChar_derivedNeighborhood_eq [Finite L.faces] (hL : L.faces ⊆ K.faces) :
+    eulerChar (derivedNeighborhood K L) = eulerChar L := by
+  rw [eulerChar_eq_singular (derivedNeighborhood K L) ℚ, eulerChar_eq_singular L ℚ]
+  exact Homology.eulerChar_eq_of_homotopyEquiv ℚ
+    (X := TopCat.of (derivedNeighborhood K L).space) (Y := TopCat.of L.space)
+    (derivedNeighborhoodHomotopyEquiv hL)
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end DerivedNeighborhoodHomology
+
+section DerivedNeighborhoodMaximalCell
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem derivedNeighborhoodCell_inter_derivedNeighborhood_eq_boundaryComplex_of_maximal
+    {n : ℕ} (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsCombinatorialManifold (n + 2) K) (hLK : L.faces ⊆ K.faces)
+    {s : Finset E} (hs : s ∈ K.faces) (hmax : ∀ t ∈ K.faces, s ⊆ t → s = t)
+    (hsL : s ∉ L.faces)
+    (hproper : ∀ t : Finset E, t.Nonempty → t ⊂ s → t ∈ L.faces) :
+    (derivedNeighborhoodCell K s).space ∩ (derivedNeighborhood K L).space =
+      (boundaryComplex (n + 2) (derivedNeighborhoodCell K s)).space := by
+  classical
+  rw [boundaryComplex_derivedNeighborhoodCell_space K hK hs,
+    ← iUnion_derivedNeighborhoodCell_space K L hLK]
+  apply Subset.antisymm
+  · rintro x ⟨hxs, hxL⟩
+    obtain ⟨t, ht, hxt⟩ := mem_iUnion₂.mp hxL
+    exact ⟨hxs, mem_iUnion₂.mpr ⟨t, ⟨hLK ht, fun h => hsL (h ▸ ht)⟩, hxt⟩⟩
+  · rintro x ⟨hxs, hxR⟩
+    obtain ⟨t, ht, hxt⟩ := mem_iUnion₂.mp hxR
+    have hts : t ⊆ s := by
+      rcases subset_or_subset_of_nonempty_derivedNeighborhoodCell_inter K
+        hs ht.1 ⟨x, hxs, hxt⟩ with h | h
+      · exact (ht.2 (hmax t ht.1 h).symm).elim
+      · exact h
+    exact ⟨hxs, mem_iUnion₂.mpr ⟨t,
+      hproper t (K.nonempty_of_mem_faces ht.1)
+        (Finset.ssubset_iff_subset_ne.mpr ⟨hts, ht.2⟩), hxt⟩⟩
+
+open Classical in
+theorem exists_isPLHomeomorphOn_derivedNeighborhoodCell_maximal
+    {n : ℕ} (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsCombinatorialManifold (n + 2) K) (hLK : L.faces ⊆ K.faces)
+    {s : Finset E} (hs : s ∈ K.faces) (hmax : ∀ t ∈ K.faces, s ⊆ t → s = t)
+    (hsL : s ∉ L.faces)
+    (hproper : ∀ t : Finset E, t.Nonempty → t ⊂ s → t ∈ L.faces) :
+    ∃ g : (Fin (n + 3) → ℝ) → E,
+      IsPLHomeomorphOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 3)))
+        (derivedNeighborhoodCell K s).space ∧
+      IsPLHomeomorphOn g (stdSimplexBoundary (n + 2))
+        ((derivedNeighborhoodCell K s).space ∩ (derivedNeighborhood K L).space) := by
+  classical
+  let C := derivedNeighborhoodCell K s
+  let _ : Finite C.faces := (derivedNeighborhoodCell_faces_finite K s).to_subtype
+  obtain ⟨g, hg⟩ := hK.isCombinatorialManifoldWithBoundary.isPLBall_derivedNeighborhoodCell hs
+  have hB := boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex C hg
+  rw [simplexBoundary_stdVertices_space] at hB
+  refine ⟨g, hg, ?_⟩
+  rw [derivedNeighborhoodCell_inter_derivedNeighborhood_eq_boundaryComplex_of_maximal
+    K L hK hLK hs hmax hsL hproper]
+  change IsPLHomeomorphOn g (stdSimplexBoundary (n + 2)) (boundaryComplex (n + 2) C).space
+  rw [hB]
+  have hpoly : IsPolyhedron (stdSimplexBoundary (n + 2)) := by
+    rw [← simplexBoundary_stdVertices_space (n + 1)]
+    exact (isPLSphere_simplexBoundary_std (n + 1)).isPolyhedron
+  exact hg.restrict hpoly (fun _ hx => hx.1)
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end DerivedNeighborhoodMaximalCell
+
+section DerivedNeighborhoodOpenRetraction
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem exists_isOpen_homotopic_retraction_of_faces_subset
+    {A B : Geometry.SimplicialComplex ℝ E} [Finite A.faces] (hBA : B.faces ⊆ A.faces) :
+    ∃ N : Set E, IsOpen N ∧ B.space ⊆ N ∧ ∃ g : C(↥(A.space ∩ N), ↥B.space),
+      ContinuousMap.Homotopic
+        (⟨inclusion inter_subset_left, continuous_inclusion inter_subset_left⟩ :
+          C(↥(A.space ∩ N), ↥A.space))
+        ((⟨inclusion (space_mono_of_faces_subset hBA),
+          continuous_inclusion (space_mono_of_faces_subset hBA)⟩ :
+            C(↥B.space, ↥A.space)).comp g) := by
+  have hnhds : ∀ x ∈ B.space, ∃ V : Set E, IsOpen V ∧ x ∈ V ∧
+      V ∩ A.space ⊆ derivedNeighborhoodSpace A B := by
+    intro x hx
+    obtain ⟨V, hV, hVN⟩ :=
+      mem_nhdsWithin_iff_exists_mem_nhds_inter.mp (derivedNeighborhood_mem_nhdsWithin hBA hx)
+    obtain ⟨V', hV'V, hV'o, hxV'⟩ := mem_nhds_iff.mp hV
+    exact ⟨V', hV'o, hxV', fun y hy => hVN ⟨hV'V hy.1, hy.2⟩⟩
+  choose! V hVo hxV hVN using hnhds
+  refine ⟨⋃ x ∈ B.space, V x, isOpen_biUnion fun x hx => hVo x hx,
+    fun x hx => mem_iUnion₂.mpr ⟨x, hx, hxV x hx⟩, ?_⟩
+  have hsub : A.space ∩ (⋃ x ∈ B.space, V x) ⊆ derivedNeighborhoodSpace A B := by
+    rintro y ⟨hyA, hy⟩
+    obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
+    exact hVN x hx ⟨hyx, hyA⟩
+  let R := derivedNeighborhoodStrongDeformationRetract hBA
+  let ι : C(↥(A.space ∩ ⋃ x ∈ B.space, V x), derivedNeighborhoodSpace A B) :=
+    ⟨fun w => ⟨w.1, hsub w.2⟩, continuous_subtype_val.subtype_mk _⟩
+  let g : C(↥(A.space ∩ ⋃ x ∈ B.space, V x), ↥B.space) :=
+    ⟨fun w => ⟨((R.retraction (ι w) : derivedNeighborhoodSpace A B) : E), (R.retraction (ι w)).2⟩,
+      (continuous_subtype_val.comp (continuous_subtype_val.comp
+        (R.retraction.continuous.comp ι.continuous))).subtype_mk _⟩
+  refine ⟨g, ⟨{ toFun := fun q => ⟨((R.homotopy (q.1, ι q.2) : derivedNeighborhoodSpace A B) : E),
+      derivedNeighborhood_space_subset A B (R.homotopy (q.1, ι q.2)).2⟩
+                continuous_toFun := (continuous_subtype_val.comp (R.homotopy.continuous.comp
+                  (continuous_fst.prodMk (ι.continuous.comp continuous_snd)))).subtype_mk _
+                map_zero_left := fun w => by
+                  apply Subtype.ext
+                  change ((R.homotopy (0, ι w) : derivedNeighborhoodSpace A B) : E) = w.1
+                  rw [R.homotopy.apply_zero]
+                  rfl
+                map_one_left := fun w => by
+                  apply Subtype.ext
+                  change ((R.homotopy (1, ι w) : derivedNeighborhoodSpace A B) : E) =
+                    ((R.retraction (ι w) : derivedNeighborhoodSpace A B) : E)
+                  rw [R.homotopy.apply_one]
+                  rfl }⟩⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end DerivedNeighborhoodOpenRetraction
+
+section DerivedNeighborhoodRay
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+open Classical in
+noncomputable def derivedNeighborhoodRay (A K : Geometry.SimplicialComplex ℝ E)
+    [Finite A.faces] : (frontier (derivedNeighborhood A K).space × Set.Ioo (0 : ℝ) 1) → E :=
+  fun p => (1 - (p.2 : ℝ)) • (p.1 : E) + (p.2 : ℝ) •
+    subcomplexBarycentricProjection (barycentricSubdivision A) (barycentricSubdivision K) p.1
+
+open Classical in
+theorem continuous_derivedNeighborhoodRay [FiniteDimensional ℝ E]
+    (A K : Geometry.SimplicialComplex ℝ E) [Finite A.faces] :
+    Continuous (derivedNeighborhoodRay A K) := by
+  let _ : Finite (derivedNeighborhood A K).faces :=
+    (derivedNeighborhood_faces_finite A K).to_subtype
+  have hclosed : IsClosed (derivedNeighborhood A K).space :=
+    (SimplicialComplex.isCompact_geometricSpace (derivedNeighborhood A K)).isClosed
+  have hfront : frontier (derivedNeighborhood A K).space ⊆
+      (derivedNeighborhood A K).space := hclosed.frontier_subset
+  have hp : Continuous (fun x : frontier (derivedNeighborhood A K).space =>
+      subcomplexBarycentricProjection (barycentricSubdivision A) (barycentricSubdivision K) x) :=
+    (continuousOn_subcomplexBarycentricProjection_derivedNeighborhood.mono hfront).domRestrict
+  exact ((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
+    (continuous_subtype_val.comp continuous_fst)).add
+    ((continuous_subtype_val.comp continuous_snd).smul (hp.comp continuous_fst))
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end DerivedNeighborhoodRay

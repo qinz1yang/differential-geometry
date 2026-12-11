@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Integration.Lp.Product
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+public section
+
+section
 open Filter MeasureTheory Set
 open scoped ENNReal
 

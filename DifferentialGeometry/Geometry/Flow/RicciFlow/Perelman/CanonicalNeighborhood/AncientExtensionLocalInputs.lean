@@ -1,44 +1,48 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtension.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 def HalfLineExtensionSlabCurvatureBound {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
-  ∀ g : ℝ → SmoothRiemannianMetric I3 L.space.M, IsHalfLineExtension B g →
-    ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ ancientTimeInterval.carrier →
+    {J : Analysis.TimeInterval.RealTimeInterval} (B : BackwardExtension L J) : Prop :=
+  ∀ g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel L.space.M, IsHalfLineExtension B g →
+    ∀ a b : ℝ, a ≤ b → Set.Icc a b ⊆ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier →
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : L.space.M,
-        FlowMetricBall.rmNormSq ({ base := { metric := g } } :
-          SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval) t x ≤ C
+        Noncollapsing.FlowMetricBall.rmNormSq ({ metric := g } :
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := L.space.M)) t x ≤ C
 
 def HalfLineSlabAnalyticInputs {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} (B : BackwardExtension L J) : Prop :=
+    {J : Analysis.TimeInterval.RealTimeInterval} (B : BackwardExtension L J) : Prop :=
   HalfLineExtensionExists B ∧ HalfLineExtensionSliceGeometry B ∧
     HalfLineExtensionSlabCurvatureBound B ∧ HalfLineExtensionAncient B
 
 theorem halfLineSlabAnalyticInputs_of_halfLineAnalyticInputs
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} {B : BackwardExtension L J} (h : HalfLineAnalyticInputs B) :
+    {J : Analysis.TimeInterval.RealTimeInterval} {B : BackwardExtension L J} (h : HalfLineAnalyticInputs B) :
     HalfLineSlabAnalyticInputs B := by
   obtain ⟨hex, hgeom, hrm, hanc⟩ := h
   refine ⟨hex, hgeom, ?_, hanc⟩
@@ -49,21 +53,21 @@ theorem halfLineSlabAnalyticInputs_of_halfLineAnalyticInputs
 theorem ancientExtension_nonempty_of_halfLineSlabAnalyticInputs
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} (B : BackwardExtension L J)
+    {J : Analysis.TimeInterval.RealTimeInterval} (B : BackwardExtension L J)
     (h : HalfLineSlabAnalyticInputs B) :
     Nonempty (AncientExtension B) := by
   obtain ⟨⟨g, hg0, hagree, diagonal, hdiag, hconv⟩, hgeom, hrm, hanc⟩ := h
   have hlim : IsHalfLineExtension B g := ⟨hg0, hagree, diagonal, hdiag, hconv⟩
   obtain ⟨hsol, hanc1⟩ := hanc g hlim
   have hanc2 : PointedFlowScalarAtBase
-      (flowOfMetric ancientTimeInterval L.space g hsol) 1 :=
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric DifferentialGeometry.Geometry.Neck.ancientTimeInterval L.space g hsol) 1 :=
     pointedFlowScalarAtBase_flowOfMetric hlim.1 hsol
   obtain ⟨Cr, _hCrs, hCr⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
-      (I := I3) (flowOfMetric ancientTimeInterval L.space g hsol) (by simp [ThreeSpace]) hanc1
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.ancientKappa_rmNormSqBounded
+      (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.flowOfMetric DifferentialGeometry.Geometry.Neck.ancientTimeInterval L.space g hsol) (by simp [ThreeSpace]) hanc1
   refine ⟨{ extension :=
-              { solution := ({ base := { metric := g } } :
-                  SolutionOn (I := I3) (M := L.space.M) ancientTimeInterval)
+              { solution := ({ metric := g } :
+                  DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := L.space.M))
                 isSolution := hsol
                 terminal := hg0
                 subseq := B.subseq ∘ diagonal
@@ -80,4 +84,4 @@ theorem ancientExtension_nonempty_of_halfLineSlabAnalyticInputs
             normalized := hanc2
             global_rm := ⟨(Real.sqrt 3 * Cr) ^ 2, fun t ht x => hCr t ht x⟩ }⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

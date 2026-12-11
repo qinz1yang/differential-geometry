@@ -1,18 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.AccelerationAtNodes
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.AccelerationAtNodes
+
+public section
+
+open DifferentialGeometry.Analysis.Parabolic
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -22,58 +27,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
-
-private theorem has_fin_segment
-    {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
-    (ht : Monotone t) {a b s : Real} (ht0 : t 0 = a)
-    (htlast : t (Fin.last m) = b) (hs : s ∈ Icc a b) :
-    ∃ i : Fin m, s ∈ Icc (t i.castSucc) (t i.succ) := by
-  let P : Nat → Prop := fun k ↦ ∃ hk : k < m + 1, s ≤ t ⟨k, hk⟩
-  have hP : ∃ k, P k := by
-    refine ⟨m, Nat.lt_succ_self m, ?_⟩
-    have hlast : t ⟨m, Nat.lt_succ_self m⟩ = b := by
-      simpa only [Fin.last] using htlast
-    simpa only [hlast] using hs.2
-  let k := Nat.find hP
-  rcases Nat.find_spec hP with ⟨hklt, hks⟩
-  by_cases hk0 : k = 0
-  · let i : Fin m := ⟨0, hm⟩
-    refine ⟨i, ?_⟩
-    have hsa : s = a := by
-      apply le_antisymm
-      · have hidx : (⟨k, hklt⟩ : Fin (m + 1)) = 0 := by
-          ext
-          exact hk0
-        rw [hidx, ht0] at hks
-        exact hks
-      · exact hs.1
-    subst s
-    constructor
-    · have hidx : i.castSucc = (0 : Fin (m + 1)) := by ext; rfl
-      rw [hidx, ht0]
-    · rw [← ht0]
-      exact ht (Fin.zero_le _)
-  · have hkpos : 0 < k := Nat.pos_of_ne_zero hk0
-    let i : Fin m := ⟨k - 1, by omega⟩
-    have hprev : ¬ P (k - 1) := Nat.find_min hP (by omega)
-    refine ⟨i, ?_⟩
-    constructor
-    · have hnot : ¬ s ≤ t ⟨k - 1, by omega⟩ := by
-        intro hle
-        exact hprev ⟨by omega, hle⟩
-      exact le_of_lt (lt_of_not_ge hnot)
-    · have hidx : i.succ = (⟨k, hklt⟩ : Fin (m + 1)) := by
-        ext
-        change k - 1 + 1 = k
-        omega
-      rw [hidx]
-      exact hks
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_interior
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -93,10 +52,10 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) s =
-        lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+        lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) := by
   classical
   intro s hs
   cases m with
@@ -107,7 +66,7 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
       rw [hab] at hs
       exact (hs.1.trans hs.2).false
   | succ n =>
-      obtain ⟨i, hi⟩ := has_fin_segment (Nat.succ_pos n) t ht.monotone
+      obtain ⟨i, hi⟩ := exists_fin_segment (Nat.succ_pos n) t ht.monotone
         ht0 htlast ⟨hs.1.le, hs.2.le⟩
       by_cases hleft : s = t i.castSucc
       · have hi0 : i ≠ 0 := by
@@ -154,12 +113,12 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
           have hgamma2 := lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior (I := I) S hS T a b t ht ht0
             htlast p gamma hgamma u hsrc hrep hreg hmin i s hsopen
           exact ⟨hgamma2.mdifferentiableAt (by norm_num),
-            DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+            DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
               (I := I) gamma s hgamma2,
             lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior (I := I) S hS T a b t ht ht0 htlast p
               gamma hgamma u hsrc hrep hreg hmin i s hsopen⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 section
@@ -168,15 +127,15 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
-open Bundle Filter Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -186,13 +145,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
-
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_interior_of_spatial_derivatives
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (ht : StrictMono t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -207,10 +165,10 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
     (htime : ∀ s ∈ Icc a b, T - s ^ 2 ∈ J)
     (hreg : ∀ s ∈ Ioo a b, T - s ^ 2 ∈ D.regular)
     (hGramFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
-      (fun y : E => chartGramOp (I := I) S.family (p i) (z.1, y)) z.2)
+      (fun y : E => Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i) (z.1, y)) z.2)
       (J ×ˢ interior (extChartAt I (p i)).target))
     (hScalFd : ∀ i, ContinuousOn (fun z : Real × E => fderiv Real
-      (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) (p i) (S.scalar z.1)) z.2)
+      (DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) (p i) (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I (p i)).target))
     (hmin : ∀ delta : Real → M,
       ContMDiff (modelWithCornersSelf Real Real) I 1 delta →
@@ -220,10 +178,10 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
       DifferentiableAt Real
         (chartRepAt (I := I) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
-          (fun r ↦ lVelocity (I := I) gamma r) s =
-        lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
+          (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+        lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) := by
   classical
   intro s hs
   cases m with
@@ -234,7 +192,7 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
       rw [hab] at hs
       exact (hs.1.trans hs.2).false
   | succ n =>
-      obtain ⟨i, hi⟩ := has_fin_segment (Nat.succ_pos n) t ht.monotone
+      obtain ⟨i, hi⟩ := exists_fin_segment (Nat.succ_pos n) t ht.monotone
         ht0 htlast ⟨hs.1.le, hs.2.le⟩
       by_cases hleft : s = t i.castSucc
       · have hi0 : i ≠ 0 := by
@@ -281,12 +239,12 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
           have hgamma2 := lRegularizedAction_minimizer_contMDiffAt_two_of_mem_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0
             htlast p gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin i s hsopen
           exact ⟨hgamma2.mdifferentiableAt (by norm_num),
-            DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.velocity_coord_diff
+            DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.velocity_coord_diff
               (I := I) gamma s hgamma2,
             lRegularizedAction_minimizer_acceleration_eq_on_chart_piece_interior_of_spatial_derivatives (I := I) S hS T a b t ht ht0 htlast p
               gamma hgamma u hsrc hrep J hJ htime hreg hGramFd hScalFd hmin i s hsopen⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 

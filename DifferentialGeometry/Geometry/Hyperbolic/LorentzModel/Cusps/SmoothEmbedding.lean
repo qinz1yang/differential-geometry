@@ -1,30 +1,35 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
-import DifferentialGeometry.Topology.Manifold.HalfLine.Immersion
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Manifold.HalfLine.Immersion
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+
+@[expose] public section
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
+local instance SmoothEmbedding.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     ContinuousConstSMul Δ (HUpper (m + 1)) :=
-  ⟨fun γ ↦ (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ ↦ (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ Δ (HUpper (m + 1)) :=
-  ⟨fun γ ↦ HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ ↦ LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 variable {Γ : Subgroup (PO (2 + 1) 1)} [DiscreteTopology Γ]
   [IsCancelSMul Γ (HUpper (2 + 1))] {r : ℝ}
@@ -43,12 +48,12 @@ local notation "J" => ModelWithCorners.prod T 𝓘(ℝ, ℝ)
 local notation "J∂" => ModelWithCorners.prod T (𝓡∂ 1)
 
 private local instance : ProperlyDiscontinuousSMul Γ (HUpper (2 + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) Γ hΓ
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) Γ hΓ
 
-private local instance : IsCancelSMul P (HUpper (2 + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2) (show P ≤ Γ from inf_le_left)
+local instance SmoothEmbedding.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (2 + 1)) :=
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 2) (show P ≤ Γ from inf_le_left)
 
-private local instance : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
+local instance SmoothEmbedding.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
 theorem isSmoothEmbedding_horoballCylinderMap_at_depth
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -92,7 +97,7 @@ theorem isSmoothEmbedding_horoballCylinderMap_at_depth
   have himm : IsImmersionOfComplement ((PUnit.{1} × PUnit.{1}) × PUnit.{1}) J∂ L ∞
       (Φ ∘ g) := by
     intro p
-    have hΦ := PDE.RicciFlow.Perelman.KappaSolutions.localDiffeomorphAt_isImmersionAtOfComplement
+    have hΦ := Topology.Manifold.localDiffeomorphAt_isImmersionAtOfComplement
       (Φ.isLocalDiffeomorphAt J L ∞ (hgΦ p))
     have hi : ModelWithCorners.IsInteriorPoint J (g p) :=
       BoundarylessManifold.isInteriorPoint
@@ -114,4 +119,4 @@ theorem isSmoothEmbedding_horoballCylinderMap_at_depth
   exact e.isEmbedding.comp ((D.horoballCylinderMap_isClosedEmbedding hΓ ξ).isEmbedding.comp
     (F.toHomeomorph.isEmbedding.prodMap hdepth))
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

@@ -3,9 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightCut
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereCut
+module
+
+public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Analysis.Convex.ConvexFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
+public import DifferentialGeometry.Topology.PlanarJordan.Innermost
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCut
+
+public section
 
 open Set Topology
 

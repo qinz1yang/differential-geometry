@@ -1,19 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeRegion
+module
 
-/-!
-# The corner at the second cone vertex, by the swap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeRegion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeSwap
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5, two-cone
-shapes). On the cone disc `R₂ = {η₂ < h}` at `v₂` the fold is
-`regionTwoC hθ q z = -conj (coneRegion' q (W - z̄))`, the mirror `u ↦ -ū` of the cone region at
-the first vertex of the swapped shape `σ' = σ.swap hθ` (angles `(θ₂, θ₁)`). Every property of
-`coneRegion` on `T' ∩ R₁'` transports (`swapPt_mem_triangle`, `swap_etaOne`, `swap_sinhN`,
-`swap_refl_*`, `det_fderiv_mirror`): local forms (`regionTwoC_local`), the image
-`‖E - 3/2‖ = coneRadial' η₂ < G(h)` (`regionTwoC_image`), injectivity, the agreements on `∂R₂` with
-`bridgeTwoC` (lens side, via `swap_bridgeTwoC`) and with `bridgeZeroC` (wall side, via
-`swap_bridgeOne`), the wall identities for the reflections in walls 0 and 2, the wall values, and
-the apex: near `v₂` the map is `3/2 + conj(ω₂)^q/2`, whose mirror is `coneApexTwo q`.
--/
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,9 +15,9 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -49,10 +42,6 @@ theorem swapPt_ne_iff {z w : ℂ} : σ.swapPt z ≠ σ.swapPt w ↔ z ≠ w := b
   constructor
   · intro h h'; exact h (by rw [h'])
   · intro h h'; apply h; rw [← σ.swapPt_swapPt z, h', σ.swapPt_swapPt]
-
-theorem norm_neg_conj_sub (u : ℂ) : ‖-conj u - 3 / 2‖ = ‖u + 3 / 2‖ := by
-  rw [show -conj u - 3 / 2 = -conj (u + 3 / 2) by simp [map_ofNat]; ring, norm_neg,
-    Complex.norm_conj]
 
 section VertexTwo
 
@@ -93,7 +82,7 @@ include hθ in
 theorem contDiffAt_apexTwoBefore (q : ℕ) {z : ℂ} (hz : 0 < z.im) :
     ContDiffAt ℝ ∞ (σ.apexTwoBefore q) z := by
   have hd : ContDiffAt ℝ ∞ σ.discTwo z :=
-    (contDiffAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).restrict_scalars ℝ
+    (Geometry.Hyperbolic.contDiffAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).restrict_scalars ℝ
   have hc : ContDiffAt ℝ ∞ (fun u => conj (σ.discTwo u)) z :=
     (conjCLE : ℂ →L[ℝ] ℂ).contDiff.contDiffAt.comp z hd
   exact contDiffAt_const.add ((hc.pow q).div_const 2)
@@ -129,8 +118,8 @@ theorem regionTwoC_image {q : ℕ} (hq : 1 ≤ q) (hqθ : σ.θ₂ * q = Real.pi
   rw [σ.swap_etaOne hθ, σ.swap_constK hθ, σ.swap_vertexOne_im] at e1
   rw [σ.swap_constK hθ, σ.swap_foldH hθ] at e2
   refine ⟨?_, ?_, ?_⟩
-  · rw [regionTwoC, norm_neg_conj_sub, e1]
-  · rw [regionTwoC, norm_neg_conj_sub]; exact e2
+  · rw [regionTwoC, DifferentialGeometry.Analysis.Complex.norm_neg_conj_sub, e1]
+  · rw [regionTwoC, DifferentialGeometry.Analysis.Complex.norm_neg_conj_sub]; exact e2
   · rw [regionTwoC, neg_im, conj_im, neg_neg]; exact e3
 
 include h₁ h₂ in
@@ -159,7 +148,7 @@ theorem ne_vertices_of_etaTwoC_eq {z : ℂ} (hz : 0 < z.im) (he : σ.etaTwoC z =
     linarith
   · rintro rfl
     have h0 : σ.etaTwoC σ.vertexTwo = σ.vertexTwo.im := by
-      simp [etaTwoC, coneHeight, coneDisc_self]
+      simp [etaTwoC, Geometry.Hyperbolic.coneHeight, Geometry.Hyperbolic.coneDisc_self]
     have := σ.vertexTwo_im_lt_foldH hθ h₁ h₂
     linarith
 
@@ -253,6 +242,6 @@ theorem regionTwoC_wall_two {q : ℕ} (hq : 1 ≤ q) (hqθ : σ.θ₂ * q = Real
 
 end VertexTwo
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

@@ -1,47 +1,26 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
-import DifferentialGeometry.Geometry.Metric.Approximation.MultipleEndsBlowdown
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+module
 
-/-!
-# Multiple-ended models and the selected model with at most one end (LC75, LC77)
+public import DifferentialGeometry.Geometry.Metric.Approximation.MultipleEndsBlowdown
+public import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 
-Blueprint `master207A.tex`, LC75 (`lem:collapse-model-line-cone`, lines 24436–24478) and LC77
-(`thm:collapse-selected-model-one-end`, lines 24531–24557).
-
-* LC75 (adapter): a proper geodesic space with nonnegative four-point comparison and two
-  distinct unbounded components outside a compact set is isometric to `ℝ × Y` with `Y` compact
-  (the zero slice meeting the compact set), and the SAME supplied LC21 cone, approximated by
-  the globally rescaled model at every large scale, is pointed isometric to `(ℝ, 0)`. Both
-  kernels already exist (`exists_isometryEquiv_real_prod_compact_of_unbounded_components`,
-  `exists_isometryEquiv_real_of_rescaled_approximations`); the adapter states the row as one
-  theorem.
-* LC77 (metric kernel, per selected center): for every `0 < β₁ < 1` there are `δℓ, Λℓ > 0`
-  such that, at a center `i` whose ball `B(i, r_i)` meets the LC16 zero stratum and on which the
-  scale ratio `r_i / ρ(q)` is at least `Λℓ`, with LC76's curvature data at scale `r_i` and an
-  actual pointed `δ`-map (`δ < δℓ`) from `(X, r_i⁻¹ d, i)` to the SAME supplied cone of a
-  nonnegatively curved proper geodesic model `N`, the model `N` has at most one end. The
-  selection version takes the LC64 selection, where LC62 supplies the scale ratio from
-  `T ≥ 20 Λℓ`.
--/
+public section
 
 set_option autoImplicit false
 
 open Set Metric Real
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 
-/-- **LC75 (adapter).** A multiple-ended nonnegatively curved proper geodesic model splits off
-a line with compact factor, and its supplied LC21 cone is pointed isometric to the real line. -/
 theorem multiple_ends_model_splits_and_cone_is_line
     {N : Type w} {C : Type v} [mN : MetricSpace N] [ProperSpace N] [MetricSpace C] [ProperSpace C]
     (n₀ : N) (o : C)
     (hcone : ∀ δ : ℝ, 0 < δ → δ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-      R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox N C
+      R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApproximation.KleinerLottApprox N C
         (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n₀ o δ))
-    (hcomp : fourPointComparison 0 (univ : Set N))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set N))
     (hsegments : ∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N,
       Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
       ∀ s t, dist (f s) (f t) = dist x y * dist s t)
@@ -51,15 +30,14 @@ theorem multiple_ends_model_splits_and_cone_is_line
     (hab : connectedComponentIn Kᶜ a ≠ connectedComponentIn Kᶜ b) :
     (∃ (Y : Type w) (m : MetricSpace Y), letI := m
       ∃ (y₀ : Y) (e : N ≃ᵢ WithLp 2 (ℝ × Y)),
-        CompactSpace Y ∧ fourPointComparison 0 (univ : Set Y) ∧
+        CompactSpace Y ∧ Comparison.fourPointComparison 0 (univ : Set Y) ∧
         e.symm (WithLp.toLp 2 (0, y₀)) ∈ K) ∧
       ∃ e : C ≃ᵢ ℝ, e o = 0 := by
   obtain ⟨Y, mY, y₀, e, hY, hYcomp, hK0, -⟩ :=
-    exists_isometryEquiv_real_prod_compact_of_unbounded_components hcomp hsegments hK ha hb hab
+    Comparison.exists_isometryEquiv_real_prod_compact_of_unbounded_components hcomp hsegments hK ha hb hab
   exact ⟨⟨Y, mY, y₀, e, hY, hYcomp, hK0⟩,
     exists_isometryEquiv_real_of_rescaled_approximations n₀ o hcone hcomp hsegments hK ha hb hab⟩
 
-/-- **LC77 (metric kernel, one selected center).** -/
 theorem exists_selected_model_one_end_parameter {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) :
     ∃ δℓ Λℓ : ℝ, 0 < δℓ ∧ 0 < Λℓ ∧
       ∀ (X : Type u) [m : MetricSpace X] [CompleteSpace X],
@@ -68,21 +46,21 @@ theorem exists_selected_model_one_end_parameter {β : ℕ → ℝ} (hβ : 0 < β
           ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
       ∀ (ρ : X → ℝ) (hρpos : ∀ p, 0 < ρ p) (i : X) {ri : ℝ} (hri : 0 < ri),
       dimH (ball i (2 * ri)) ≤ 3 →
-      fourPointComparison ((1 / 60) ^ 2 * ri⁻¹ ^ 2) (ball i (21 * ri)) →
+      Comparison.fourPointComparison ((1 / 60) ^ 2 * ri⁻¹ ^ 2) (ball i (21 * ri)) →
       (∀ q, dist i q < ri → Λℓ ≤ ri / ρ q) →
-      (ball i ri ∩ {q | @splittingRank.{u, 0} X
+      (ball i ri ∩ {q | @SplittingRank.splittingRank.{u, 0} X
           (m.rescale (ρ q)⁻¹ (inv_pos.mpr (hρpos q))) q β 3 = 0}).Nonempty →
       ∀ (N : Type w) [mN : MetricSpace N] [ProperSpace N] (n₀ : N)
         (C : Type v) [MetricSpace C] [ProperSpace C] (o : C),
-      fourPointComparison 0 (univ : Set N) →
+      Comparison.fourPointComparison 0 (univ : Set N) →
       (∀ x y : N, ∃ f : Icc (0 : ℝ) 1 → N,
         Continuous f ∧ f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = y ∧
         ∀ s t, dist (f s) (f t) = dist x y * dist s t) →
       (∀ δ : ℝ, 0 < δ → δ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ,
-        R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApprox N C
+        R₀ ≤ R → ∀ hR : 0 < R, Nonempty (@KleinerLottApproximation.KleinerLottApprox N C
           (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n₀ o δ)) →
       ∀ {δ : ℝ}, δ < δℓ →
-      Nonempty (@KleinerLottApprox X C (m.rescale ri⁻¹ (inv_pos.mpr hri)) _ i o δ) →
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox X C (m.rescale ri⁻¹ (inv_pos.mpr hri)) _ i o δ) →
       ∀ K : Set N, IsCompact K → ∀ a b : N,
         ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a) →
         ¬ Bornology.IsBounded (connectedComponentIn Kᶜ b) →
@@ -97,7 +75,7 @@ theorem exists_selected_model_one_end_parameter {β : ℕ → ℝ} (hβ : 0 < β
   obtain ⟨e, he⟩ :=
     exists_isometryEquiv_real_of_rescaled_approximations n₀ o hcone hNcomp hNseg hK ha hb hab
   have hri' : 0 < ri⁻¹ := inv_pos.mpr hri
-  let F := @KleinerLottApprox.mapTargetIsometryAt X C ℝ (m.rescale ri⁻¹ hri') _ _ i o δ φ e 0
+  let F := @KleinerLottApproximation.KleinerLottApprox.mapTargetIsometryAt X C ℝ (m.rescale ri⁻¹ hri') _ _ i o δ φ e 0
     he
   obtain ⟨q, hqball, hqZ⟩ := hZ
   have hqi : dist i q < ri := by rw [dist_comm]; exact hqball
@@ -113,7 +91,7 @@ theorem exists_selected_model_one_end_parameter {β : ℕ → ℝ} (hβ : 0 < β
       (@ball X (m.rescale ri⁻¹ hri').toPseudoMetricSpace i 2) ≤ (3 : ℕ) := by
     rw [hball, MetricSpace.rescale_dimH, mul_comm]
     exact_mod_cast hdim
-  have hcomp' : ∀ K' : ℝ, (1 / 60) ^ 2 ≤ K' → @fourPointComparison X (m.rescale ri⁻¹ hri') K'
+  have hcomp' : ∀ K' : ℝ, (1 / 60) ^ 2 ≤ K' → @Comparison.fourPointComparison X (m.rescale ri⁻¹ hri') K'
       (@ball X (m.rescale ri⁻¹ hri').toPseudoMetricSpace i 7) := by
     intro K' hK'
     rw [hball, fourPointComparison_rescale_iff (m := m) hri' (by linarith [sq_nonneg (1 / 60 : ℝ)])]
@@ -132,7 +110,7 @@ theorem exists_selected_model_one_end_parameter {β : ℕ → ℝ} (hβ : 0 < β
   rw [MetricSpace.rescale_inv_ratio m hri hρq] at hsplit
   have hrank := @le_splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr hρq)) q β 3 1
     (by norm_num) hsplit
-  have hq0 : @splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr hρq)) q β 3 = 0 := hqZ
+  have hq0 : @SplittingRank.splittingRank.{u, 0} X (m.rescale (ρ q)⁻¹ (inv_pos.mpr hρq)) q β 3 = 0 := hqZ
   omega
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

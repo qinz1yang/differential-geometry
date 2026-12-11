@@ -3,10 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactResidualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualCells
+
+public section
 
 open Set Topology
 
@@ -211,9 +212,9 @@ theorem graphDualCell_inter_residual_eq_boundary_remainder
       have hle := Finset.card_le_card hes
       simp only [e.2.2.1, Finset.card_singleton] at hle
       omega
-    have hopen : openSimplex u' ⊆ F.space \ U := by
+    have hopen : Analysis.Convex.openSimplex u' ⊆ F.space \ U := by
       intro z hz
-      have hzconv := openSimplex_subset_convexHull u' hz
+      have hzconv := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u' hz
       refine ⟨hCRF ⟨C.convexHull_subset_space hu'C hzconv, ?_⟩, ?_⟩
       · rw [hR]
         exact mem_iUnion₂.mpr ⟨σ, hσ, (derivedNeighborhoodCell K σ).convexHull_subset_space
@@ -229,7 +230,7 @@ theorem graphDualCell_inter_residual_eq_boundary_remainder
     have hu'sub : (D.image fun r => r.centroid ℝ id) ⊆ u' :=
       Finset.image_subset_image (Finset.subset_insert _ _)
     exact closure_mono hopen (convexHull_subset_closure_openSimplex (hD'ne.image _)
-      (convexHull_mono (Finset.coe_subset.mpr hu'sub) (openSimplex_subset_convexHull _ hxu)))
+      (convexHull_mono (Finset.coe_subset.mpr hu'sub) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)))
   · exact closure_minimal hfree (hC.isPolyhedron.isClosed.inter isClosed_closure)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

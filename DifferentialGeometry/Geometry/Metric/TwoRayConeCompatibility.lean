@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.TwoRayConeData
+module
+
+public import DifferentialGeometry.Geometry.Metric.TwoRayConeData
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open Set
 open scoped NNReal InnerProductSpace
@@ -63,7 +67,7 @@ theorem mem_rays_iff {γ : ℝ≥0 → X} : γ ∈ C.rays ↔ Isometry γ ∧ γ
     rw [hcan.trans hchosen.symm]
     exact C.chosenRay_mem _
 
-theorem not_subsingleton (C : TwoRayConeData p) : ¬ Subsingleton X := by
+protected theorem not_subsingleton (C : TwoRayConeData p) : ¬ Subsingleton X := by
   intro hs
   let := hs
   obtain ⟨γ, hγ, t, _⟩ := C.coverage p
@@ -117,4 +121,4 @@ theorem nonempty_radialConeData_iff_subsingleton_or_twoRayConeData {p : X} :
     · obtain ⟨C⟩ := hC
       exact ⟨C.toRadialConeData⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

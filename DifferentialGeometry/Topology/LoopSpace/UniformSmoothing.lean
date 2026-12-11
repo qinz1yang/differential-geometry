@@ -1,15 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Analysis.Calculus.Periodic.SmoothingFamilies
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
 
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -36,8 +32,6 @@ theorem loopFamily_uniform_parameter_modulus {f : K × loopCircle → F}
   exact (ContinuousMap.dist_apply_le_dist k).trans_lt (hδA hxy)
 
 variable [CompleteSpace F]
-
-
 
 theorem smoothPeriodic_uniform_approximation {f : K × loopCircle → F}
     (hf : Continuous f) {ε : ℝ} (hε : 0 < ε) :

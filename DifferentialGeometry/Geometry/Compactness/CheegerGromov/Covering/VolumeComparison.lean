@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Packing
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.BallMultiplicityBound
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.BallMultiplicityBound
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.Packing
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -12,11 +15,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering
 
-open DifferentialGeometry.Geometry.Riemannian
-open scoped Manifold ContDiff Bundle
+
+open DifferentialGeometry.Geometry.Comparison
+open scoped _root_.Manifold ContDiff _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -25,10 +28,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 theorem exists_small_ball_volume_bounds_of_bounded_geometry
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn : letI : TopologicalSpace Y.M := Y.topology; ConnectedSpace Y.M)
-    (hgeom : BoundedGeometry (I := I) Y)
+    (hgeom : CheegerGromov.Pointed.Bounds.BoundedGeometry (I := I) Y)
     (p : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -48,7 +51,7 @@ theorem exists_small_ball_volume_bounds_of_bounded_geometry
     letI : EMetricSpace Y.M := EMetricSpace.ofRiemannianMetric I Y.M
     letI : PseudoEMetricSpace Y.M := inferInstance
     letI : ConnectedSpace Y.M := hconn
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     ∃ C D Blo A δ : Real, 0 < C ∧ 0 < D ∧ 0 < Blo ∧ 0 < δ ∧
       ∀ {s : Real}, 0 < s → s < δ →
         let Rlo : Real := s / (2 * C)
@@ -65,16 +68,16 @@ theorem exists_small_ball_volume_bounds_of_bounded_geometry
           HopfRinow.riemMetricSpace (I := I) (M := Y.M)
         ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank Real E)) *
             (ENNReal.ofReal (Rlo ^ Module.finrank Real E) *
-              (Integral.Measure.modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-          DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
+              (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
+          DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
             (Metric.ball p s) ∧
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
             (Metric.ball p s) ≤
           ENNReal.ofReal
             (Real.sqrt (((Module.finrank Real E).factorial : Real) *
               (Bhi * Bhi) ^ Module.finrank Real E)) *
             (ENNReal.ofReal (Rup ^ Module.finrank Real E) *
-              (Integral.Measure.modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
+              (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -93,25 +96,25 @@ theorem exists_small_ball_volume_bounds_of_bounded_geometry
   let : EMetricSpace Y.M := EMetricSpace.ofRiemannianMetric I Y.M
   let : PseudoEMetricSpace Y.M := inferInstance
   let : ConnectedSpace Y.M := hconn
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   have hEnorm := fun x v =>
-    (DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm
       (I := I) Y.metric x v)
   obtain ⟨C, D, Blo, A, hC, hD, hBlo, hvol⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.exists_pairR_bound
+    DifferentialGeometry.Geometry.Comparison.Volume.Ball.exists_pairR_bound
       (I := I) (M := Y.M) Y.metric hEnorm p
   obtain ⟨δ, hδ, hsmall⟩ :=
     hvol (Rm := hgeom.C 0) (hgeom.nonneg 0)
-      (rm04Bound_of_geom (I := I) hgeom)
+      (CheegerGromov.Pointed.Bounds.rm04Bound_of_geom (I := I) hgeom)
   exact ⟨C, D, Blo, A, δ, hC, hD, hBlo, hδ, hsmall⟩
 
 theorem exists_small_ball_volume_bounds_of_sequence_bounded_geometry
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k : Nat,
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
-    (hgeom : SeqBoundedGeometry (I := I) X)
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X)
     (k : Nat) (p : (X.obj k).M) :
     let Y := X.obj k
     letI : TopologicalSpace Y.M := Y.topology
@@ -132,7 +135,7 @@ theorem exists_small_ball_volume_bounds_of_sequence_bounded_geometry
     letI : EMetricSpace Y.M := EMetricSpace.ofRiemannianMetric I Y.M
     letI : PseudoEMetricSpace Y.M := inferInstance
     letI : ConnectedSpace Y.M := hconn k
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y (hcomplete.complete k)
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y (hcomplete.complete k)
     ∃ C D Blo A δ : Real, 0 < C ∧ 0 < D ∧ 0 < Blo ∧ 0 < δ ∧
       ∀ {s : Real}, 0 < s → s < δ →
         let Rlo : Real := s / (2 * C)
@@ -149,16 +152,16 @@ theorem exists_small_ball_volume_bounds_of_sequence_bounded_geometry
           HopfRinow.riemMetricSpace (I := I) (M := Y.M)
         ENNReal.ofReal (Real.sqrt ((Blo ^ 2) ^ Module.finrank Real E)) *
             (ENNReal.ofReal (Rlo ^ Module.finrank Real E) *
-              (Integral.Measure.modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
-          DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
+              (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) 1)) ≤
+          DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
             (Metric.ball p s) ∧
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
             (Metric.ball p s) ≤
           ENNReal.ofReal
             (Real.sqrt (((Module.finrank Real E).factorial : Real) *
               (Bhi * Bhi) ^ Module.finrank Real E)) *
             (ENNReal.ofReal (Rup ^ Module.finrank Real E) *
-              (Integral.Measure.modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
+              (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
   let Y := X.obj k
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -178,8 +181,8 @@ theorem exists_small_ball_volume_bounds_of_sequence_bounded_geometry
   let : EMetricSpace Y.M := EMetricSpace.ofRiemannianMetric I Y.M
   let : PseudoEMetricSpace Y.M := inferInstance
   let : ConnectedSpace Y.M := hconn k
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y (hcomplete.complete k)
-  let hgeom_k : BoundedGeometry (I := I) Y := {
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y (hcomplete.complete k)
+  let hgeom_k : CheegerGromov.Pointed.Bounds.BoundedGeometry (I := I) Y := {
     C := hgeom.C
     nonneg := hgeom.nonneg
     bound := hgeom.bound k }
@@ -193,15 +196,15 @@ theorem exists_small_ball_volume_bounds_of_sequence_bounded_geometry
 omit [NeZero (Module.finrank Real E)] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricci_bounded_below_of_sequence_bounded_geometry
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hgeom : SeqBoundedGeometry (I := I) X) (k : Nat) :
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hgeom : CheegerGromov.Pointed.Bounds.SeqBoundedGeometry (I := I) X) (k : Nat) :
     let Y := X.obj k
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : SigmaCompactSpace Y.M := Y.sigmaCompact
     letI : T2Space Y.M := Y.t2
-    Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow
       (I := I) Y.metric
       (-((Module.finrank Real E : Real) ^ 2 * hgeom.C 0)) := by
   let Y := X.obj k
@@ -210,14 +213,14 @@ theorem ricci_bounded_below_of_sequence_bounded_geometry
   let : IsManifold I ∞ Y.M := Y.smooth
   let : SigmaCompactSpace Y.M := Y.sigmaCompact
   let : T2Space Y.M := Y.t2
-  refine Geometry.Riemannian.BonnetMyers.ricciLower_of_rm
+  refine DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLower_of_rm
     (I := I) Y.metric ?_
-  simpa [Geometry.Riemannian.VolumeComparison.Rm04GlobalBound] using
-    (rm04Bound_of_seq (I := I) hgeom k)
+  simpa [Comparison.Volume.Ball.Rm04GlobalBound] using
+    (CheegerGromov.Pointed.Bounds.rm04Bound_of_seq (I := I) hgeom k)
 
 structure UniformBallVolumeBounds
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) where
-  dist : PointedRiemannianSeq.Distance (I := I) X
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) where
+  dist : CheegerGromov.Pointed.PointedRiemannianSeq.Distance (I := I) X
   metricSpace : ∀ k : Nat, MetricSpace (X.obj k).M
   dist_eq : ∀ k : Nat, ∀ x y : (X.obj k).M,
     dist k x y =
@@ -254,7 +257,7 @@ structure UniformBallVolumeBounds
       letI : MetricSpace Y.M := metricSpace k
       letI : MeasurableSpace Y.M := borel Y.M
       ENNReal.ofReal (lowerVolume m r) ≤
-        DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
           (Metric.ball p (r / 2))
   large_ball_volume_upper : ∀ m : Real, ∀ k : Nat, ∀ z : (X.obj k).M, ∀ {r : Real},
     0 < r → m * r ≤ r0 →
@@ -266,13 +269,13 @@ structure UniformBallVolumeBounds
       letI : SigmaCompactSpace Y.M := Y.sigmaCompact
       letI : MetricSpace Y.M := metricSpace k
       letI : MeasurableSpace Y.M := borel Y.M
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
           (Metric.ball z ((m + 1 / 2) * r)) ≤
         ENNReal.ofReal (upperVolume m r)
 
 namespace UniformBallVolumeBounds
 
-def toBallMultiplicityBound {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+def toBallMultiplicityBound {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : UniformBallVolumeBounds (I := I) X) :
     BallMultiplicityBound (I := I) X where
   dist := h.dist
@@ -289,7 +292,7 @@ def toBallMultiplicityBound {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     let : SigmaCompactSpace Y.M := Y.sigmaCompact
     let : MetricSpace Y.M := h.metricSpace k
     let : MeasurableSpace Y.M := borel Y.M
-    let μ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+    let μ := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
       (M := Y.M) Y.metric
     have hsep_metric :
         ∀ i ∈ J, ∀ j ∈ J, i ≠ j →
@@ -301,7 +304,7 @@ def toBallMultiplicityBound {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
       intro j hj
       simpa [h.dist_eq k] using hJz j hj
     exact
-      DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ball_card_le_meas
+      DifferentialGeometry.Geometry.Comparison.Volume.ball_card_le_meas
         μ J centers z
         (h.lowerVolume_pos m r hr hcap)
         (h.upperVolume_nonneg m r hr hcap)
@@ -313,5 +316,5 @@ def toBallMultiplicityBound {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 end UniformBallVolumeBounds
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering

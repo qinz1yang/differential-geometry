@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RawFaceNeighborhood
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexSpaces
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RawFaceNeighborhood
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -12,7 +17,7 @@ variable {E F : Type*} [DecidableEq E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 omit [NormedSpace ℝ F] in
-omit [DecidableEq E] in
+omit [DecidableEq E] [FiniteDimensional ℝ E] in
 theorem exists_static_protected_subcomplex
     (K L H D Y : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (hLK : L.faces ⊆ K.faces) (hHK : H.faces ⊆ K.faces)
@@ -29,14 +34,14 @@ theorem exists_static_protected_subcomplex
       a '' ((C.space \ L.space) ∩ H.space) ⊆ B := by
   classical
   let CL := L ⊓ D
-  let CH := simplicialNeighborhood (H ⊓ D) (a ⁻¹' ball c r)
+  let CH := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.simplicialNeighborhood (H ⊓ D) (a ⁻¹' ball c r)
   have hCLK : CL.faces ⊆ K.faces := fun _ hs => hLK hs.1
   have hCHK : CH.faces ⊆ K.faces := fun _ hs => hHK hs.1.1
   have hCLs : CL.space = L.space ∩ D.space := subcomplex_inf_space K L D hLK hDK
   have hHDs : (H ⊓ D).space = H.space ∩ D.space := subcomplex_inf_space K H D hHK hDK
   have hCHs : CH.space ⊆ H.space ∩ D.space := by
     rw [← hHDs]
-    exact subcomplex_space_subset (H ⊓ D) CH (simplicialNeighborhood_faces_subset _ _)
+    exact DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := H ⊓ D) (L := CH) (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.simplicialNeighborhood_faces_subset _ _)
   have hCHB : a '' CH.space ⊆ B :=
     (image_simplicialNeighborhood_subset_ball (H ⊓ D) a c
       (fun s hs => hmesh s (hHK hs.1))).trans hball

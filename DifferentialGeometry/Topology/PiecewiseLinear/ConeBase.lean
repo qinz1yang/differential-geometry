@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Cone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
+
+public section
 
 open Set Topology
 
@@ -92,7 +96,7 @@ theorem IsConeBase.of_isSubdivision {p : E} {L L₁ : Geometry.SimplicialComplex
       rw [← Finset.smul_sum, sum_weights_smul (hmem v hv)]
 
 theorem isConeBase_simplexBoundary {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    (hcard : 2 ≤ T.card) {p : E} (hp : p ∈ openSimplex T) :
+    (hcard : 2 ≤ T.card) {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) :
     IsConeBase p (simplexBoundary T hT) where
   notMem_space := by
     classical
@@ -105,7 +109,7 @@ theorem isConeBase_simplexBoundary {T : Finset E} (hT : AffineIndependent ℝ ((
   indep := by
     classical
     rintro τ ⟨hτT, -, hτ⟩
-    have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+    have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
     have hpos := (mem_openSimplex_self_iff hT hpT).mp hp
     obtain ⟨v, hvT, hvτ⟩ := Finset.exists_of_ssubset (Finset.ssubset_iff_subset_ne.mpr ⟨hτT, hτ⟩)
     have hpτ : p ∉ τ := fun h => notMem_erase_of_mem_openSimplex hT hp hvT

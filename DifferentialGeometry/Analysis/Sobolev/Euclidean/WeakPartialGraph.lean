@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import Mathlib.Analysis.LocallyConvex.WeakSpace
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+public import Mathlib.Algebra.Order.Star.Real
+
+public section
 
 noncomputable section
 
@@ -49,7 +54,6 @@ theorem isClosed_setOf_ae_hasWeakPartialDeriv
     ((continuous_fst.tendsto v).comp hlim) ((continuous_snd.tendsto v).comp hlim) hw
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
-
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -149,7 +153,6 @@ theorem ae_hasWeakPartialDeriv_of_tendsto_weak
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ} {Z : Type*} [MeasurableSpace Z]
@@ -220,13 +223,6 @@ theorem isClosed_setOf_hasWeakPartialDeriv (i : Fin d) :
       ((continuous_fst.tendsto v).comp hlim))
     ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' (fun n => (w n).2) v.2).mp
       ((continuous_snd.tendsto v).comp hlim))
-
-theorem hasWeakPartialDeriv_of_tendsto_Lp
-    (i : Fin d) {A : Type*} {l : Filter A} [NeBot l] {U V : A → X} {u v : X}
-    (hU : Tendsto U l (𝓝 u)) (hV : Tendsto V l (𝓝 v))
-    (hweak : ∀ᶠ a in l, DeGiorgi.HasWeakPartialDeriv i (V a) (U a) Ω) :
-    DeGiorgi.HasWeakPartialDeriv i v u Ω :=
-  (isClosed_setOf_hasWeakPartialDeriv i).mem_of_tendsto (hU.prodMk_nhds hV) hweak
 
 private theorem mapsTo_of_continuousOn_of_ae_mem
     {A B : Type*} [TopologicalSpace A] [MeasurableSpace A] [TopologicalSpace B]

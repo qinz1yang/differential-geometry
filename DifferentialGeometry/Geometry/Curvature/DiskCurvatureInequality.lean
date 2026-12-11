@@ -1,16 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.RegularizedGaussBonnet
-import DifferentialGeometry.Geometry.Curvature.RegularizedIntegralComparison
-import DifferentialGeometry.Geometry.Curvature.DiskBoundaryLimit
-import DifferentialGeometry.Geometry.Curvature.DiskCurvatureDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCoefficientExtension
+module
 
+public import DifferentialGeometry.Geometry.Conformal.DiskBoundaryLimit
+public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureDensity
+public import DifferentialGeometry.Geometry.Curvature.RegularizedGaussBonnet
+public import DifferentialGeometry.Geometry.Conformal.RegularizedIntegralComparison
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCoefficientExtension
 
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -23,10 +19,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
-
-
 
 theorem SmoothDiskExtension.curvature_inequality
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)} {U : ℂ → M}

@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Equations.VolumeDensity
+module
 
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensityTrace
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData
 
-open Bundle Set
-open Geometry.Curvature Geometry.Connection Geometry.Operator Integral.Measure
-open Tensor.Coordinates
+open _root_.Bundle Set
+open Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Chart
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -18,18 +21,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 
 
-namespace CheegerGromovCompactness.HalfLineMetricConvergenceData
-
-variable {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
-  {subseq : ℕ → ℕ} (Φ : PointedCGHMaps X P subseq)
+variable {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+  {subseq : ℕ → ℕ} (Φ : Foundations.PointedCGHMaps X P subseq)
 
 variable {R : letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
     SmoothRiemannianMetric I P.M}
-  {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
-  (co : HalfLineMetricConvergenceData Φ R bf hsrc htgt)
+  {bf : BumpFamily Φ} {hsrc : SourceIsSigmaCompact Φ} (htgt : TargetIsSigmaCompact Φ)
+  (co : HalfLineMetricConvergenceData Φ R bf hsrc)
 
+include htgt in
 theorem contDiffOn_chartDensity
     (hreg : Iio 0 ⊆ X.D.regular) (α : P.M) {x : P.M}
     (hx : letI : TopologicalSpace P.M := P.topology
@@ -44,10 +46,11 @@ theorem contDiffOn_chartDensity
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
-  have hc := chartDensity_family_contMDiffOn co.gInf α (gramSmooth Φ co hreg α)
+  have hc := Analysis.Integration.Measure.chartDensity_family_contMDiffOn co.gInf α (gramSmooth (htgt := htgt) Φ co hreg α)
   exact (hc.comp (contMDiffOn_id.prodMk contMDiffOn_const)
     (fun s hs => ⟨hs, hx⟩)).contDiffOn
 
+include htgt in
 theorem hasDerivAt_chartDensity
     (hreg : Iio 0 ⊆ X.D.regular)
     {t : ℝ} (ht : t < 0) (α : P.M) {x : P.M}
@@ -64,13 +67,14 @@ theorem hasDerivAt_chartDensity
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
-  have hd := Integral.Measure.hasDerivAt_chartDensity_of_chartGram_contMDiffOn
-    isOpen_Iio (gramSmooth Φ co hreg) ht α hx
-  have htrace := PDE.RicciFlow.traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
-    co.gInf (metric_hasDerivAt Φ co hreg ht) x
+  have hd := Analysis.Integration.Measure.hasDerivAt_chartDensity_of_chartGram_contMDiffOn
+    isOpen_Iio (gramSmooth (htgt := htgt) Φ co hreg) ht α hx
+  have htrace := DifferentialGeometry.RicciFlow.traceTimeDerivMetric_eq_neg_two_scalar_of_ricciFlow
+    co.gInf (metric_hasDerivAt (htgt := htgt) Φ co hreg ht) x
   rw [htrace] at hd
   exact hd.congr_deriv (by ring)
 
+include htgt in
 theorem hasDerivAt_chartDensity_time_sub
     (hreg : Iio 0 ⊆ X.D.regular)
     {a t : ℝ} (ht : a < t) (α : P.M) {x : P.M}
@@ -86,10 +90,10 @@ theorem hasDerivAt_chartDensity_time_sub
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : IsManifold I ∞ P.M := P.smooth
-  have hd := (hasDerivAt_chartDensity Φ co hreg (sub_neg.mpr ht) α hx).comp t
+  have hd := (hasDerivAt_chartDensity (htgt := htgt) Φ co hreg (sub_neg.mpr ht) α hx).comp t
     ((hasDerivAt_const t a).sub (hasDerivAt_id t))
   exact hd.congr_deriv (by ring)
 
-end CheegerGromovCompactness.HalfLineMetricConvergenceData
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData

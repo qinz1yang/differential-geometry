@@ -3,10 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyGeneration
-import DifferentialGeometry.Topology.Homology.SmallChains.Exactness
-import DifferentialGeometry.Topology.Homology.Reduced
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+public import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyGeneration
+public import DifferentialGeometry.Topology.Homology.Reduced
+public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
+public import DifferentialGeometry.Topology.Homology.SmallChains.Union
+
+public section
 
 open Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
 
@@ -42,7 +47,7 @@ theorem exists_integralFirstHomology_sum_of_open_cover
     mono_of_mono_fac (Homology.singularHomologyZeroAugmentation_naturality R f)
   let e := Homology.smallChainHomologyIso T F R hopen hcov 1
   obtain ⟨u, v, huv⟩ :=
-    DifferentialGeometry.HomologicalComplex.exists_homology_sum_of_pushout
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.exists_homology_sum_of_pushout
       (Homology.subspaceSmallChainSquare T U V R) 1 0 rfl
       ((ModuleCat.mono_iff_injective _).mp hmono) (e.inv a)
   refine ⟨u, v, ?_⟩

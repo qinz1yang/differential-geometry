@@ -1,30 +1,24 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+module
 
-/-!
-Actual unit native rays bound original subsegment and pole distances by physical elapsed time.
-The original pole point limit closes the positive-time bound without placing that pole inside.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
   {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
-
-private theorem positiveRayDistance_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
 
 omit ambientFinite manifoldT2 in
 private theorem unitArcLength_of_Ioo (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -41,9 +35,9 @@ private theorem unitArcLength_of_Ioo (g : SmoothRiemannianMetric I M) (γ : ℝ 
 
 theorem boundaryInterior_positive_ray_distance (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      positiveRayDistance_infty_ne_zero (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∀ (γ : ℝ → U) (T : ℝ),
       ContMDiffOn 𝓘(ℝ) 𝓘(ℝ, E) 1 γ (Ioc 0 T) →
@@ -57,9 +51,9 @@ theorem boundaryInterior_positive_ray_distance (g : SmoothRiemannianMetric I M) 
       ∀ t ∈ Ioc 0 T, DifferentialGeometry.riemannianEDistOf g p (γ t : M) ≤
         ENNReal.ofReal t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    positiveRayDistance_infty_ne_zero (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   intro γ T hγ hunit hpole
@@ -75,7 +69,7 @@ theorem boundaryInterior_positive_ray_distance (g : SmoothRiemannianMetric I M) 
   refine ⟨hpair, ?_⟩
   intro t ht
   have hcont : Continuous (fun q : M => DifferentialGeometry.riemannianEDistOf g q (γ t : M)) :=
-    (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g (γ t : M)).congr
+    (DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g (γ t : M)).congr
       (fun q => DifferentialGeometry.riemannianEDistOf_comm g (γ t : M) q)
   have hleft := hcont.continuousAt.tendsto.comp hpole
   have hright : Tendsto (fun ε : ℝ => ENNReal.ofReal (t - ε))
@@ -93,4 +87,4 @@ theorem boundaryInterior_positive_ray_distance (g : SmoothRiemannianMetric I M) 
   filter_upwards [hnear] with ε hε
   exact hpair ε ⟨hε.1, hε.2.le.trans ht.2⟩ t ht hε.2.le
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

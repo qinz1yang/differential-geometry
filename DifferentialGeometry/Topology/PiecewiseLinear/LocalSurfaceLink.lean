@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
+
+public section
 
 open Set Topology
 
@@ -123,7 +125,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] in
 theorem exists_mem_openSimplex_mem_of_mem {s : Finset E} (hs : s.Nonempty) {v : E}
-    (hv : v ∈ s) {W : Set E} (hW : W ∈ 𝓝 v) : ∃ y ∈ openSimplex s, y ∈ W := by
+    (hv : v ∈ s) {W : Set E} (hW : W ∈ 𝓝 v) : ∃ y ∈ Analysis.Convex.openSimplex s, y ∈ W := by
   have hc := centroid_mem_openSimplex hs
   have hlim : Filter.Tendsto (fun r : ℝ => s.centroid ℝ id + r • (v - s.centroid ℝ id))
       (𝓝[<] 1) (𝓝 v) := by
@@ -272,7 +274,7 @@ theorem subset_or_subset_of_hinge_of_inter_eq (K : Geometry.SimplicialComplex �
   have hcl := convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hτ) hy
   obtain ⟨V, hV, hVsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hnhds
   obtain ⟨z, hzV, hzτ⟩ := mem_closure_iff_nhds.mp hcl V hV
-  have hzK : z ∈ K.space := K.convexHull_subset_space hτ (openSimplex_subset_convexHull τ hzτ)
+  have hzK : z ∈ K.space := K.convexHull_subset_space hτ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ)
   obtain ⟨p, hp, rfl⟩ := hVsub ⟨hzV, hzK⟩
   rcases hmem p hp.1 with hz | hz
   · exact hne.1 (face_subset_of_mem_openSimplex_of_mem_convexHull K hτ h₁ hzτ hz)
@@ -284,7 +286,7 @@ theorem false_of_maximal_face_of_inter_eq (K : Geometry.SimplicialComplex ℝ E)
     {M W : Set E} {U : Set (EuclideanSpace ℝ (Fin 2))} (hU : IsOpen U) (ψ : M ≃ₜ U)
     (hW : IsOpen W) (hWK : W ∩ K.space = W ∩ M) {t : Finset E} (ht : t ∈ K.faces)
     (hcard : t.card ≤ 2) (hmax : ∀ σ ∈ K.faces, t ⊆ σ → σ = t) {y : E}
-    (hyt : y ∈ openSimplex t) (hyW : y ∈ W) : False := by
+    (hyt : y ∈ Analysis.Convex.openSimplex t) (hyW : y ∈ W) : False := by
   have htne := K.nonempty_of_mem_faces ht
   have hnhds := biUnion_convexHull_superset_mem_nhdsWithin K ht hyt
   have hN : (⋃ σ ∈ {σ ∈ K.faces | t ⊆ σ}, convexHull ℝ (σ : Set E)) =
@@ -296,7 +298,7 @@ theorem false_of_maximal_face_of_inter_eq (K : Geometry.SimplicialComplex ℝ E)
     · exact fun x hx => mem_iUnion₂.mpr ⟨t, ⟨ht, subset_rfl⟩, hx⟩
   rw [hN] at hnhds
   obtain ⟨c, r, h, hr, hhc, hhi, hhm, -⟩ := exists_ball_chart_of_inter_eq hU ψ hW hWK hyW
-    (K.convexHull_subset_space ht (openSimplex_subset_convexHull t hyt)) hnhds
+    (K.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hyt)) hnhds
   have hcard' : t.card = 1 ∨ t.card = 2 := by
     have := Finset.card_pos.mpr htne
     omega
@@ -392,7 +394,7 @@ theorem exists_second_triangle_of_inter_eq (K : Geometry.SimplicialComplex ℝ E
       · exact hx
     exact hno x hxn.1 hxn.2.1 hxn.2.2 hface
   obtain ⟨t, htW, htI⟩ := exists_segment_point_mem (b := b) (hW.mem_nhds haW)
-  have hy : (1 - t) • a + t • b ∈ openSimplex ({a, b} : Finset E) := by
+  have hy : (1 - t) • a + t • b ∈ Analysis.Convex.openSimplex ({a, b} : Finset E) := by
     refine ⟨fun x => if x = a then 1 - t else t, fun x _ => ?_, ?_, ?_⟩
     · dsimp only
       split_ifs
@@ -413,7 +415,7 @@ theorem exists_second_triangle_of_inter_eq (K : Geometry.SimplicialComplex ℝ E
     obtain ⟨σ, ⟨hσ, habσ⟩, hxσ⟩ := mem_iUnion₂.mp hx
     exact convexHull_mono (Finset.coe_subset.mpr (hsub σ hσ habσ)) hxσ
   obtain ⟨c₀, r, h, hr, hhc, hhi, hhm, hhy⟩ := exists_ball_chart_of_inter_eq hU ψ hW hWK htW
-    (K.convexHull_subset_space he (openSimplex_subset_convexHull _ hy))
+    (K.convexHull_subset_space he (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hy))
     (Filter.mem_of_superset hnhds hN)
   have hi := affineIndependent_triple_of_mem_faces K hab hac hbc ht
   have hΦ := isPLHomeomorphOn_linearCombination_of_affineIndependent hi
@@ -487,7 +489,7 @@ theorem edgeGraph_geometricLink_connected_of_inter_eq (K : Geometry.SimplicialCo
   let Z (P : E → Prop) : Set E :=
     ⋃ σ ∈ {σ ∈ K.faces | v ∈ σ ∧ ∀ x ∈ σ, x ≠ v → P x}, convexHull ℝ (σ : Set E)
   have hclosed (P : E → Prop) : IsClosed (Z P) :=
-    ((Set.toFinite K.faces).subset fun _ h => h.1).isClosed_biUnion
+    ((Set.toFinite K.faces).subset fun _ h => by exact h.1).isClosed_biUnion
       fun σ _ => (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hlinkv : ∀ σ ∈ K.faces, v ∈ σ → ∀ x ∈ σ, x ≠ v → ({x} : Finset E) ∈ Lk.faces := by
     intro σ hσ hvσ x hx hxv
@@ -517,7 +519,7 @@ theorem edgeGraph_geometricLink_connected_of_inter_eq (K : Geometry.SimplicialCo
   have hcover : closedStar K v ⊆ Z (· ∈ A) ∪ Z (· ∉ A) := by
     intro z hz
     obtain ⟨σ, ⟨hσ, hvσ⟩, hzσ⟩ := mem_iUnion₂.mp hz
-    have hvσ' : v ∈ σ := mem_of_mem_convexHull_of_singleton_mem K hv hσ hvσ
+    have hvσ' : v ∈ σ := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hv hσ).mp hvσ
     by_cases hex : ∃ x ∈ σ, x ≠ v ∧ x ∈ A
     · obtain ⟨x, hx, hxv, hxA⟩ := hex
       exact Or.inl (mem_iUnion₂.mpr ⟨σ, ⟨hσ, hvσ', fun x' hx' hx'v =>

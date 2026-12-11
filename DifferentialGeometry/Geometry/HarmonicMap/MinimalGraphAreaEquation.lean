@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
-import DifferentialGeometry.Bundle.Section
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -22,8 +25,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The graph area integrand uses the original metric in the specified chart.
-The fixed vector `N` need not be normal for the metric at the graph point. -/
 def chartGraphAreaLagrangian (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
     (y : ℂ) (t : ℝ) (p : ℝ × ℝ) : ℝ :=
@@ -32,7 +33,6 @@ def chartGraphAreaLagrangian (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   let W := lift Complex.I + p.2 • N
   Real.sqrt (B V V * B W W - (B V W) ^ 2)
 
-/-- The two components of the actual derivative in the slope variables. -/
 def chartGraphAreaFlux (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
     (y : ℂ) (t : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
@@ -43,8 +43,6 @@ def chartGraphAreaFlux (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   ((B W W * B N V - B V W * B N W) / J,
    (B V V * B N W - B V W * B N V) / J)
 
-/-- The height derivative of the same area integrand. It involves only the
-position, first jet, and the original metric's chart Christoffel contraction. -/
 def chartGraphAreaSource (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
     (y : ℂ) (t : ℝ) (p : ℝ × ℝ) : ℝ :=
@@ -62,11 +60,11 @@ omit [FiniteDimensional ℝ E] in
 private theorem chartMetricBilin_symmetric
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : M) (x v w : E) :
     chartMetricBilin g a x v w = chartMetricBilin g a x w v :=
-  g.symm _ _ _
+  by
+    rw [chartMetricBilin_apply, chartMetricBilin_apply]
+    exact g.symm _ _ _
 
 omit [FiniteDimensional ℝ E] in
-/-- The explicit inverse-Gram flux really is the full derivative in the two
-slope variables; no equation or regularity of a graph is assumed here. -/
 theorem hasFDerivAt_chartGraphAreaLagrangian_slope
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
@@ -112,8 +110,6 @@ theorem hasFDerivAt_chartGraphAreaLagrangian_slope
   dsimp only [chartGraphAreaFlux, chartGraphAreaLagrangian, B, V, W]
   ring
 
-/-- The explicit first-order source is the actual derivative with respect to
-height for the original chart metric. -/
 theorem hasDerivAt_chartGraphAreaLagrangian_height
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (a : M) (x₀ : E) (c : ℂ) (lift : ℂ → E) (N : E)
@@ -152,8 +148,6 @@ theorem hasDerivAt_chartGraphAreaLagrangian_height
     Pi.mul_apply, Pi.sub_apply, Pi.pow_apply]
   ring
 
-/-- The original harmonic disk supplies the zero mean trace of its actual
-reparametrized immersed patch. This retains the same map and original metric. -/
 theorem complexDivergence_flux_of_harmonic_reparametrization
     (O : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U F : ℂ → M) (ψ : ℂ → ℂ)
@@ -171,10 +165,10 @@ theorem complexDivergence_flux_of_harmonic_reparametrization
     {W : ∀ z, TangentSpace 𝓘(ℝ, E) (F z)}
     (hW : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun z => TotalSpace.mk' E (F z) (W z)) (O : Set ℂ)) (z : O) :
-    Analysis.complexDivergence (ImmersedDiskDivergence.fluxOne g F W)
-      (ImmersedDiskDivergence.fluxI g F W) z =
-      ImmersedDiskDivergence.immersedSectionDivergence g F W z := by
-  apply ImmersedDiskDivergence.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
+    Analysis.complexDivergence (MinimalSurface.Variation.fluxOne g F W)
+      (MinimalSurface.Variation.fluxI g F W) z =
+      MinimalSurface.Variation.immersedSectionDivergence g F W z := by
+  apply MinimalSurface.Variation.complexDivergence_flux_eq_immersedSectionDivergence_of_mean_zero
     O g F hF hiF hW z
   exact inverseGram_secondFundamental_trace_eq_zero_of_harmonic_reparametrization
     O g U F ψ hU hψ hmaps hbij hF hiF heq hconf htension z
@@ -224,7 +218,7 @@ private theorem graphCoordinateSection_covariant_chart
     exact hw0.comp 0 hl.contMDiff.contMDiffAt
   have hrep := (contDiffAt_chartRepAt_of_section hW0).differentiableAt (by simp)
   have ha : γ 0 ∈ (chartAt E a).source := by simpa [γ, hl0] using hchart z hz
-  have hkey := covDeriv_chartAt g γ W 0 a hγ ha hrep
+  have hkey := Connection.ParallelTransport.Derivative.covDeriv_chartAt g γ W 0 a hγ ha hrep
   have hbase : γ 0 ∈ T.baseSet := by
     simpa only [T, TangentBundle.trivializationAt_baseSet] using ha
   have hcoord : T.continuousLinearMapAt ℝ (γ 0) (covDerivAlong g γ W 0) =
@@ -245,14 +239,14 @@ private theorem graphCoordinateSection_covariant_chart
     exact deriv_comp_line hX
   have hcurve0 : chartCurve (I := 𝓘(ℝ, E)) a γ 0 =
       extChartAt 𝓘(ℝ, E) a (F z) := by
-    simp only [chartCurve_def, γ, line, zero_smul, add_zero]
+    simp only [Connection.ParallelTransport.chartCurve_def, γ, line, zero_smul, add_zero]
   have hLHS : T.continuousLinearMapAt ℝ (F z)
       (sourceSectionCovariantDerivative g F (graphCoordinateSection a N F) z v) =
       T.continuousLinearMapAt ℝ (γ 0) (covDerivAlong g γ W 0) := by
     have hγ0 : γ 0 = F z := by simp [γ, line]
     rw [← hγ0]
     congr 1
-  rw [chartCovDerivAlong_def, hconst.deriv_eq, deriv_const, zero_add,
+  rw [Connection.ParallelTransport.chartCovDerivAlong_def, hconst.deriv_eq, deriv_const, zero_add,
     hconst.eq_of_nhds, hcurve, hcurve0] at hcoord
   exact hLHS.trans (hcoord.trans (chartChristoffelContraction_symm g a _ _ _))
 
@@ -288,11 +282,11 @@ private theorem chartGraphArea_coordinate_stress
     (hgraph : ∀ y ∈ s, extChartAt 𝓘(ℝ, E) a (F y) =
       x₀ + L (y - c) + h y • N)
     {z : ℂ} (hz : z ∈ s) (hh : DifferentiableAt ℝ h z) :
-    (ImmersedDiskDivergence.fluxOne g F (graphCoordinateSection a N F) z,
-      ImmersedDiskDivergence.fluxI g F (graphCoordinateSection a N F) z) =
+    (MinimalSurface.Variation.fluxOne g F (graphCoordinateSection a N F) z,
+      MinimalSurface.Variation.fluxI g F (graphCoordinateSection a N F) z) =
         chartGraphAreaFlux g a x₀ c L N z (h z)
           (fderiv ℝ h z 1, fderiv ℝ h z Complex.I) ∧
-    ImmersedDiskDivergence.immersedSectionDivergence g F
+    MinimalSurface.Variation.immersedSectionDivergence g F
         (graphCoordinateSection a N F) z =
       chartGraphAreaSource g a x₀ c L N z (h z)
         (fderiv ℝ h z 1, fderiv ℝ h z Complex.I) := by
@@ -324,21 +318,18 @@ private theorem chartGraphArea_coordinate_stress
     rw [fderiv_chart_graph a x₀ c L N hs hgraph hz hh v, hgraph z hz] at hcov
     exact hcov
   constructor
-  · simp only [ImmersedDiskDivergence.fluxOne, ImmersedDiskDivergence.fluxI,
-      ImmersedDiskDivergence.gramA, ImmersedDiskDivergence.gramB,
-      ImmersedDiskDivergence.gramC, riemannianAreaDensity, tangentTwoJacobian,
+  · simp only [MinimalSurface.Variation.fluxOne, MinimalSurface.Variation.fluxI,
+      Geometry.diskMapConformalCoefficient, MinimalSurface.Variation.gramB,
+      MinimalSurface.Variation.gramC, riemannianAreaDensity, tangentTwoJacobian,
       hmetric, hpartial, hpartial_mf, hsection]
     dsimp only [chartGraphAreaFlux, chartGraphAreaLagrangian, P, Z]
     congr 1 <;> ring
-  · simp only [ImmersedDiskDivergence.immersedSectionDivergence,
-      ImmersedDiskDivergence.gramA, ImmersedDiskDivergence.gramB,
-      ImmersedDiskDivergence.gramC, riemannianAreaDensity, tangentTwoJacobian,
+  · simp only [MinimalSurface.Variation.immersedSectionDivergence,
+      Geometry.diskMapConformalCoefficient, MinimalSurface.Variation.gramB,
+      MinimalSurface.Variation.gramC, riemannianAreaDensity, tangentTwoJacobian,
       hmetric, hpartial, hpartial_mf, hcov]
     rfl
 
-/-- Off-center graph stress for the very same reparametrized harmonic disk.
-The flux and source are the actual slope and height derivatives of the original
-metric's graph area integrand. No smooth coefficient field is postulated. -/
 theorem complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
     (O : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U F : ℂ → M) (ψ : ℂ → ℂ)
@@ -377,17 +368,57 @@ theorem complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
   have hnear (k : ℝ × ℝ → ℝ) :
       (fun q => k (chartGraphAreaFlux g a x₀ c L N q (h q)
         (fderiv ℝ h q 1, fderiv ℝ h q Complex.I))) =ᶠ[𝓝 (z : ℂ)]
-      (fun q => k (ImmersedDiskDivergence.fluxOne g F (graphCoordinateSection a N F) q,
-        ImmersedDiskDivergence.fluxI g F (graphCoordinateSection a N F) q)) := by
+      (fun q => k (MinimalSurface.Variation.fluxOne g F (graphCoordinateSection a N F) q,
+        MinimalSurface.Variation.fluxI g F (graphCoordinateSection a N F) q)) := by
     filter_upwards [O.isOpen.mem_nhds z.property] with q hq
     exact congrArg k (hid q hq).1.symm
   unfold Analysis.complexDivergence
   rw [(hnear Prod.fst).fderiv_eq, (hnear Prod.snd).fderiv_eq]
   exact hdiv.trans (hid z z.property).2
 
-/-- The original leading-plane inverse germ supplies the area Euler--Lagrange
-equation on its actual target. The lift agrees literally with the fixed lift
-from the supplied original leading-plane data. -/
+omit [FiniteDimensional ℝ E] in
+private theorem chartGraph_reparametrization_regular
+    (O : TopologicalSpace.Opens ℂ) (p : M) (proj : E →L[ℝ] ℂ)
+    (X : ℂ → E) (ψ : ℂ → ℂ) (F : ℂ → M)
+    (hX : ∀ q : O, DifferentiableAt ℝ X (ψ q))
+    (hψ : ∀ q : O, DifferentiableAt ℝ ψ q)
+    (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F (O : Set ℂ))
+    (hchart : ∀ q ∈ O, F q ∈ (chartAt E p).source)
+    (hcoord : (fun q => extChartAt 𝓘(ℝ, E) p (F q)) = X ∘ ψ)
+    (hprojD : ∀ q : O,
+      proj.comp (fderiv ℝ (X ∘ ψ) q) = ContinuousLinearMap.id ℝ ℂ) :
+    (∀ q : O, Function.Bijective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun y : O => ψ y) q)) ∧
+    ∀ q : O, Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : O => F y) q) := by
+  constructor
+  · intro q
+    rw [DifferentialGeometry.mfderiv_restrict_open ψ O q, mfderiv_eq_fderiv]
+    have hd : fderiv ℝ (X ∘ ψ) q =
+        (fderiv ℝ X (ψ q)).comp (fderiv ℝ ψ q) :=
+      fderiv_comp (q : ℂ) (hX q) (hψ q)
+    have hleft : Function.LeftInverse
+        (proj.comp (fderiv ℝ X (ψ q))) (fderiv ℝ ψ q) := by
+      intro v
+      have hcomp := hprojD q
+      rw [hd] at hcomp
+      exact congrArg (fun D : ℂ →L[ℝ] ℂ => D v) hcomp
+    exact ⟨hleft.injective, (LinearMap.injective_iff_surjective
+      (f := (fderiv ℝ ψ q).toLinearMap)).mp hleft.injective⟩
+  · intro q
+    rw [DifferentialGeometry.mfderiv_restrict_open F O q]
+    have hleft : Function.LeftInverse
+        (proj.comp
+          ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ (F q)))
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F q) := by
+      intro v
+      have hpartial := diskMapPartial_trivAt_eq_fderiv v (hchart q q.property)
+        ((hF.contMDiffAt (O.isOpen.mem_nhds q.property)).mdifferentiableAt (by simp))
+      rw [hcoord] at hpartial
+      exact (congrArg proj hpartial).trans
+        (congrArg (fun D : ℂ →L[ℝ] ℂ => D v) (hprojD q))
+    exact hleft.injective
+
 theorem chartLeadingPlaneProjection_graph_area_equation
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
@@ -401,7 +432,7 @@ theorem chartLeadingPlaneProjection_graph_area_equation
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
@@ -414,7 +445,7 @@ theorem chartLeadingPlaneProjection_graph_area_equation
     let Q := chartGramBilin g p (U a)
     let proj := chartLeadingPlaneProjection g p (U a) b
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let h : ℂ → ℝ := fun y => Q N (X (e.symm y) - X a)
     ∃ L : ℂ →L[ℝ] E,
@@ -431,18 +462,34 @@ theorem chartLeadingPlaneProjection_graph_area_equation
   let Q := chartGramBilin g p (U a)
   let proj := chartLeadingPlaneProjection g p (U a) b
   let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+  let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
     (fun i => (2 : ℝ) * (w * b i).re)
   let h : ℂ → ℝ := fun y => Q N (X (e.symm y) - X a)
   let F : ℂ → M := fun y => U (e.symm y)
   let Xe : ℂ → E := fun y => X (e.symm y)
   let O : TopologicalSpace.Opens ℂ := ⟨e.target, e.open_target⟩
-  have hdata := chartLeadingPlaneProjection_graph_equation g hs (hU.mono hsdisk)
-    (fun z hz => hconf z (hsdisk hz)) (fun z hz => htension z (hsdisk hz))
-    hchart N hunit hprojN hsplit e hesource he heinverse
+  change ∃ L : ℂ →L[ℝ] E,
+    (∀ w, L w = lift w) ∧ (∀ w, proj (L w) = w) ∧
+    ContDiffOn ℝ ∞ h e.target ∧
+    ∀ y ∈ e.target,
+      Analysis.complexDivergence
+        (fun q => (chartGraphAreaFlux g p (X a) (proj (X a)) L N q (h q)
+          (fderiv ℝ h q 1, fderiv ℝ h q Complex.I)).1)
+        (fun q => (chartGraphAreaFlux g p (X a) (proj (X a)) L N q (h q)
+          (fderiv ℝ h q 1, fderiv ℝ h q Complex.I)).2) y =
+        chartGraphAreaSource g p (X a) (proj (X a)) L N y (h y)
+          (fderiv ℝ h y 1, fderiv ℝ h y Complex.I)
+  have hcoord : (fun q => extChartAt 𝓘(ℝ, E) p (F q)) = Xe := rfl
+  have hcomp : Xe = X ∘ e.symm := rfl
+  have hdata : ContDiffOn ℝ ∞ h e.target ∧
+      ∀ y ∈ e.target, Xe y = X a + lift (y - proj (X a)) + h y • N := by
+    have hd := chartLeadingPlaneProjection_graph_equation g hs (hU.mono hsdisk)
+      (fun z hz => hconf z (hsdisk hz)) (fun z hz => htension z (hsdisk hz))
+      hchart N hunit hprojN hsplit e hesource he heinverse
+    exact ⟨hd.1, hd.2.1⟩
   have hh : ContDiffOn ℝ ∞ h e.target := hdata.1
   have hgraph : ∀ y ∈ e.target,
-      Xe y = X a + lift (y - proj (X a)) + h y • N := hdata.2.1
+      Xe y = X a + lift (y - proj (X a)) + h y • N := hdata.2
   have hX : ContDiffOn ℝ ∞ X s := by
     intro z hz
     exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) (hchart z hz)).comp z
@@ -453,6 +500,9 @@ theorem chartLeadingPlaneProjection_graph_area_equation
     change chartLeadingPlaneProjection g p (U a) b
       (extChartAt 𝓘(ℝ, E) p (U (e.symm y))) = y
     exact (congrFun he (e.symm y)).symm.trans (e.right_inv hy)
+  change proj N = 0 at hprojN
+  change ∀ v : E, v = lift (proj v) + Q N v • N at hsplit
+  clear_value Q proj X lift h Xe
   have hprojD (y : ℂ) (hy : y ∈ e.target) :
       proj.comp (fderiv ℝ Xe y) = ContinuousLinearMap.id ℝ ℂ := by
     have hnear : proj ∘ Xe =ᶠ[𝓝 y] id := by
@@ -483,43 +533,21 @@ theorem chartLeadingPlaneProjection_graph_area_equation
     hU.comp heinverse.contMDiffOn hmaps
   have hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : O => F q) :=
     hFon.comp_contMDiff contMDiff_subtype_val (fun q => q.property)
-  have hbij (q : O) : Function.Bijective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun y : O => e.symm y) q) := by
-    rw [DifferentialGeometry.mfderiv_restrict_open e.symm O q, mfderiv_eq_fderiv]
-    have hd : fderiv ℝ Xe q =
-        (fderiv ℝ X (e.symm q)).comp (fderiv ℝ e.symm q) :=
-      fderiv_comp (q : ℂ)
-        ((hX.contDiffAt (hs.mem_nhds (hesource (e.map_target q.property)))).differentiableAt (by simp))
-        ((heinverse.contDiffAt (e.open_target.mem_nhds q.property)).differentiableAt (by simp))
-    have hinj : Function.Injective (fderiv ℝ e.symm q) := by
-      intro v w hvw
-      have h := congrArg (fun u => proj (fderiv ℝ X (e.symm q) u)) hvw
-      have hcomp := hprojD q q.property
-      rw [hd] at hcomp
-      exact (congrArg (fun D : ℂ →L[ℝ] ℂ => D v = D w) hcomp).mp h
-    exact ⟨hinj, (LinearMap.injective_iff_surjective
-      (f := (fderiv ℝ e.symm q).toLinearMap)).mp hinj⟩
   have hFchart (q : ℂ) (hq : q ∈ O) : F q ∈ (chartAt E p).source :=
     hchart _ (hesource (e.map_target hq))
-  have hiF (q : O) : Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : O => F y) q) := by
-    rw [DifferentialGeometry.mfderiv_restrict_open F O q]
-    intro v w hvw
-    have h := congrArg (fun u => proj
-      ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ (F q) u)) hvw
-    change proj ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ (F q) (diskMapPartial F q v)) =
-      proj ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ (F q) (diskMapPartial F q w)) at h
-    rw [diskMapPartial_trivAt_eq_fderiv v (hFchart q q.property)
-        ((hFon.contMDiffAt (O.isOpen.mem_nhds q.property)).mdifferentiableAt (by simp)),
-      diskMapPartial_trivAt_eq_fderiv w (hFchart q q.property)
-        ((hFon.contMDiffAt (O.isOpen.mem_nhds q.property)).mdifferentiableAt (by simp))] at h
-    change proj (fderiv ℝ Xe q v) = proj (fderiv ℝ Xe q w) at h
-    exact (congrArg (fun D : ℂ →L[ℝ] ℂ => D v = D w) (hprojD q q.property)).mp h
+  have hregular := chartGraph_reparametrization_regular O p proj X e.symm F
+    (fun q => (hX.contDiffAt
+      (hs.mem_nhds (hesource (e.map_target q.property)))).differentiableAt (by simp))
+    (fun q => (heinverse.contDiffAt
+      (e.open_target.mem_nhds q.property)).differentiableAt (by simp))
+    hFon hFchart (hcoord.trans hcomp)
+    (fun q => by rw [← hcomp]; exact hprojD q q.property)
   refine ⟨L, hL, hprojL, hh, ?_⟩
   intro y hy
   exact complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
-    O g U F e.symm p (X a) (proj (X a)) L N h hU hψ hmaps hbij hF hiF
+    O g U F e.symm p (X a) (proj (X a)) L N h hU hψ hmaps hregular.1 hF hregular.2
     (fun _ _ => rfl) hconf htension hh hFchart
-    (fun q hq => by simpa only [hL] using hgraph q hq) ⟨y, hy⟩
+    (fun q hq => (congrFun hcoord q).trans
+      (by simpa only [hL] using hgraph q hq)) ⟨y, hy⟩
 
 end DifferentialGeometry.Geometry

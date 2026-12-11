@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+public section
+
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection
+
+open _root_.Bundle Manifold Set DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
 
@@ -41,7 +44,7 @@ theorem connectionDifferenceSq_le_of_bilinear_bound
   have hnorm (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       Real.sqrt (g₀.inner x (b i) (b i)) ≤ Real.sqrt C := Real.sqrt_le_sqrt (hbase i)
   have hcomp (slots : Fin 3 → Fin (Module.finrank ℝ (TangentSpace I x))) :
-      component0S (I := I) b (connectionDifferenceLowAt (I := I) g₁ g₂ x) slots ^ 2 ≤
+      TensorField.Coordinates.component0S (I := I) b (connectionDifferenceLowAt (I := I) g₁ g₂ x) slots ^ 2 ≤
         C ^ 3 * L ^ 2 := by
     let V := CovariantDerivative.difference (metricCov (I := I) g₁)
       (metricCov (I := I) g₂) x (b (slots 1)) (b (slots 0))
@@ -55,13 +58,13 @@ theorem connectionDifferenceSq_le_of_bilinear_bound
             (hnorm (slots 0)) (Real.sqrt_nonneg _) (by positivity)
         _ = L * C := by rw [mul_assoc, ← sq, Real.sq_sqrt hC0]
     have hsq : g₀.inner x V V ≤ (L * C) ^ 2 := (Real.sqrt_le_iff).mp hb |>.2
-    have hCS := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) g₁ x V (b (slots 2))
+    have hCS := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) g₁ x V (b (slots 2))
     rw [hunit, mul_one] at hCS
     have hpoint : (g₁.inner x V (b (slots 2))) ^ 2 ≤ C ^ 3 * L ^ 2 :=
       (hCS.trans (heq V).2).trans
         ((mul_le_mul_of_nonneg_left hsq hC0).trans_eq (by ring))
-    rw [component0S_apply]
-    change (Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x)
+    rw [TensorField.Coordinates.component0S_apply]
+    change (TensorField.Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g₁ g₂ x)
       (fun i => b (slots i))) ^ 2 ≤ _
     rw [connectionDifferenceLowAt_apply]
     exact hpoint
@@ -75,24 +78,6 @@ theorem connectionDifferenceSq_le_of_bilinear_bound
       ring
 
 variable [T2Space M]
-
-private theorem connection_difference_sub
-    (cov₀ cov₁ cov₂ : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (x : M) (v w : TangentSpace I x) :
-    CovariantDerivative.difference cov₁ cov₂ x v w =
-      CovariantDerivative.difference cov₁ cov₀ x v w -
-        CovariantDerivative.difference cov₂ cov₀ x v w := by
-  obtain ⟨σ, hσ⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := E) (V := (TangentSpace I : M → Type _)) x v
-  rw [← hσ]
-  change (cov₁.isCovariantDerivativeOnUniv.difference cov₂.isCovariantDerivativeOnUniv x (σ x)) w =
-    (cov₁.isCovariantDerivativeOnUniv.difference cov₀.isCovariantDerivativeOnUniv x (σ x)) w -
-    (cov₂.isCovariantDerivativeOnUniv.difference cov₀.isCovariantDerivativeOnUniv x (σ x)) w
-  rw [IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt,
-    IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt,
-    IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt]
-  simp only [sub_apply]
-  abel
 
 theorem connectionDifferenceSq_le_of_common_connection_bounds
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M)
@@ -116,7 +101,24 @@ theorem connectionDifferenceSq_le_of_common_connection_bounds
   intro v w
   let V₁ := CovariantDerivative.difference (metricCov (I := I) g₁) cov₀ x v w
   let V₂ := CovariantDerivative.difference (metricCov (I := I) g₂) cov₀ x v w
-  rw [connection_difference_sub cov₀]
+  have hsub : CovariantDerivative.difference (metricCov (I := I) g₁) (metricCov (I := I) g₂) x v w =
+      CovariantDerivative.difference (metricCov (I := I) g₁) cov₀ x v w -
+        CovariantDerivative.difference (metricCov (I := I) g₂) cov₀ x v w := by
+    obtain ⟨σ, hσ⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+      (F := E) (V := (TangentSpace I : M → Type _)) x v
+    rw [← hσ]
+    change ((metricCov (I := I) g₁).isCovariantDerivativeOnUniv.difference
+        (metricCov (I := I) g₂).isCovariantDerivativeOnUniv x (σ x)) w =
+      ((metricCov (I := I) g₁).isCovariantDerivativeOnUniv.difference
+        cov₀.isCovariantDerivativeOnUniv x (σ x)) w -
+      ((metricCov (I := I) g₂).isCovariantDerivativeOnUniv.difference
+        cov₀.isCovariantDerivativeOnUniv x (σ x)) w
+    rw [IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt,
+      IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt,
+      IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt]
+    simp only [sub_apply]
+    abel
+  rw [hsub]
   have h := SmoothRiemannianMetric.gNorm_add_le (I := I) g₀ x V₁ (-V₂)
   simp only [map_neg, neg_apply, neg_neg] at h
   rw [sub_eq_add_neg]
@@ -124,4 +126,4 @@ theorem connectionDifferenceSq_le_of_common_connection_bounds
   have h₂ := hbound₂ v w
   exact h.trans (by dsimp [V₁, V₂] at *; nlinarith only [h₁, h₂])
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Connection

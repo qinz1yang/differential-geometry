@@ -1,14 +1,20 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+public import DifferentialGeometry.Topology.Compactness.UniformComparability
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Matrix
 open scoped Manifold Topology ContDiff ENNReal Matrix BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -18,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance CompactVolumeEquivalence.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
@@ -26,18 +32,18 @@ lemma density_cont_of_gram
     (g : ℝ → SmoothRiemannianMetric I M) (alpha : M)
     {S : Set (ℝ × M)}
     (hG : ∀ i j : Fin (Module.finrank ℝ E), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j) S) :
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j) S) :
     ContinuousOn
-      (fun p : ℝ × M => chartDensity (I := I) (g p.1) alpha p.2) S := by
+      (fun p : ℝ × M => Chart.chartDensity (I := I) (g p.1) alpha p.2) S := by
   classical
   let n := Fin (Module.finrank ℝ E)
   have hdet : ContinuousOn
-      (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2).det) S := by
+      (fun p : ℝ × M => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2).det) S := by
     have hexp :
-        (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2).det) =
+        (fun p : ℝ × M => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2).det) =
           (fun p : ℝ × M =>
             ∑ sigma : Equiv.Perm n, ((Equiv.Perm.sign sigma : ℤ) : ℝ) *
-              ∏ i, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 (sigma i) i) := by
+              ∏ i, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 (sigma i) i) := by
       funext p
       rw [Matrix.det_apply]
       simp [Units.smul_def]
@@ -54,12 +60,12 @@ lemma density_ratio_bdd
     (g : ℝ → SmoothRiemannianMetric I M) (alpha : M)
     {J : Set ℝ} (hJ : IsCompact J)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) alpha).baseSet)) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t ∈ J, ∀ x ∈ tsupport
         (fun y : M => (chartAtlasPOU I M alpha : M → ℝ) y),
-      chartDensity (I := I) (g t) alpha x ≤ C * chartDensity (I := I) q alpha x ∧
-      chartDensity (I := I) q alpha x ≤ C * chartDensity (I := I) (g t) alpha x := by
+      Chart.chartDensity (I := I) (g t) alpha x ≤ C * Chart.chartDensity (I := I) q alpha x ∧
+      Chart.chartDensity (I := I) q alpha x ≤ C * Chart.chartDensity (I := I) (g t) alpha x := by
   classical
   let rho : M → ℝ := fun x => (chartAtlasPOU I M alpha : M → ℝ) x
   let K : Set (ℝ × M) := J ×ˢ tsupport rho
@@ -75,81 +81,57 @@ lemma density_ratio_bdd
     intro p hp
     exact ⟨hp.1, hrho_base hp.2⟩
   have hg_cont : ContinuousOn
-      (fun p : ℝ × M => chartDensity (I := I) (g p.1) alpha p.2) K :=
+      (fun p : ℝ × M => Chart.chartDensity (I := I) (g p.1) alpha p.2) K :=
     density_cont_of_gram (I := I) (M := M) g alpha
       (fun i j => (hgram i j).mono hK_base)
   have hq_cont : ContinuousOn
-      (fun p : ℝ × M => chartDensity (I := I) q alpha p.2) K := by
+      (fun p : ℝ × M => Chart.chartDensity (I := I) q alpha p.2) K := by
     refine (chartDensity_continuousOn (I := I) q alpha).comp
       continuous_snd.continuousOn ?_
     intro p hp
     exact hrho_base hp.2
   have hg_pos : ∀ p ∈ K,
-      0 < chartDensity (I := I) (g p.1) alpha p.2 := by
+      0 < Chart.chartDensity (I := I) (g p.1) alpha p.2 := by
     intro p hp
-    exact chartDensity_pos (I := I) (g p.1) alpha (hrho_base hp.2)
+    exact Chart.chartDensity_pos (I := I) (g p.1) alpha (hrho_base hp.2)
   have hq_pos : ∀ p ∈ K,
-      0 < chartDensity (I := I) q alpha p.2 := by
+      0 < Chart.chartDensity (I := I) q alpha p.2 := by
     intro p hp
-    exact chartDensity_pos (I := I) q alpha (hrho_base hp.2)
-  let rgh : ℝ × M → ℝ := fun p =>
-    chartDensity (I := I) (g p.1) alpha p.2 /
-      chartDensity (I := I) q alpha p.2
-  let rhg : ℝ × M → ℝ := fun p =>
-    chartDensity (I := I) q alpha p.2 /
-      chartDensity (I := I) (g p.1) alpha p.2
-  have rgh_cont : ContinuousOn rgh K := by
-    exact hg_cont.div hq_cont (fun p hp => ne_of_gt (hq_pos p hp))
-  have rhg_cont : ContinuousOn rhg K := by
-    exact hq_cont.div hg_cont (fun p hp => ne_of_gt (hg_pos p hp))
-  by_cases hK_ne : K.Nonempty
-  · obtain ⟨pgh, _hpgh, hpgh_max⟩ :=
-      hK_compact.exists_isMaxOn hK_ne rgh_cont
-    obtain ⟨phg, _hphg, hphg_max⟩ :=
-      hK_compact.exists_isMaxOn hK_ne rhg_cont
-    let C : ℝ := max 1 (max (rgh pgh) (rhg phg))
-    refine ⟨C, le_max_left _ _, ?_⟩
-    intro t ht x hx
-    have htx : (t, x) ∈ K := ⟨ht, hx⟩
-    have hrgh : rgh (t, x) ≤ C :=
-      (hpgh_max htx).trans
-        ((le_max_left (rgh pgh) (rhg phg)).trans (le_max_right 1 _))
-    have hrhg : rhg (t, x) ≤ C :=
-      (hphg_max htx).trans
-        ((le_max_right (rgh pgh) (rhg phg)).trans (le_max_right 1 _))
-    constructor
-    · exact (div_le_iff₀ (hq_pos (t, x) htx)).mp hrgh
-    · exact (div_le_iff₀ (hg_pos (t, x) htx)).mp hrhg
-  · refine ⟨1, le_rfl, ?_⟩
-    intro t ht x hx
-    exact (hK_ne ⟨(t, x), ht, hx⟩).elim
+    exact Chart.chartDensity_pos (I := I) q alpha (hrho_base hp.2)
+  obtain ⟨C, hC, hbound⟩ :=
+    DifferentialGeometry.Topology.exists_uniform_le_mul_of_continuous_pos_on_compact
+      hK_compact (fun t x => Chart.chartDensity (I := I) (g t) alpha x)
+      (fun t x => Chart.chartDensity (I := I) q alpha x) hg_cont hq_cont hg_pos hq_pos
+  refine ⟨C, hC, ?_⟩
+  intro t ht x hx
+  exact hbound (t, x) ⟨ht, hx⟩
 
 theorem volume_density_bdd
     (q : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (hJ : IsCompact J)
     (hgram : ∀ alpha (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) alpha).baseSet)) :
     ∃ C : ℝ, 1 ≤ C ∧
-      ∀ alpha ∈ chartAtlasPOUFinset (I := I) (M := M),
+      ∀ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M),
         ∀ t ∈ J, ∀ x ∈ tsupport
           (fun y : M => (chartAtlasPOU I M alpha : M → ℝ) y),
-          chartDensity (I := I) (g t) alpha x ≤
-              C * chartDensity (I := I) q alpha x ∧
-            chartDensity (I := I) q alpha x ≤
-              C * chartDensity (I := I) (g t) alpha x := by
+          Chart.chartDensity (I := I) (g t) alpha x ≤
+              C * Chart.chartDensity (I := I) q alpha x ∧
+            Chart.chartDensity (I := I) q alpha x ≤
+              C * Chart.chartDensity (I := I) (g t) alpha x := by
   classical
   have h_each : ∀ alpha : M, ∃ C : ℝ, 1 ≤ C ∧
       ∀ t ∈ J, ∀ x ∈ tsupport
         (fun y : M => (chartAtlasPOU I M alpha : M → ℝ) y),
-        chartDensity (I := I) (g t) alpha x ≤
-            C * chartDensity (I := I) q alpha x ∧
-          chartDensity (I := I) q alpha x ≤
-            C * chartDensity (I := I) (g t) alpha x := fun alpha =>
+        Chart.chartDensity (I := I) (g t) alpha x ≤
+            C * Chart.chartDensity (I := I) q alpha x ∧
+          Chart.chartDensity (I := I) q alpha x ≤
+            C * Chart.chartDensity (I := I) (g t) alpha x := fun alpha =>
     density_ratio_bdd (I := I) (M := M) q g alpha hJ (hgram alpha)
   choose Cchart hCchart hCchart_bdd using h_each
-  let Sfin : Finset M := chartAtlasPOUFinset (I := I) (M := M)
+  let Sfin : Finset M := Family.chartAtlasPOUFinset (I := I) (M := M)
   let C : ℝ := 1 + ∑ alpha ∈ Sfin, Cchart alpha
   have hC : 1 ≤ C := by
     dsimp [C]
@@ -173,23 +155,23 @@ private lemma volume_tsum_eq_sum
     (g : SmoothRiemannianMetric I M) (F : M → ℝ≥0∞) :
     ∑' alpha : M, ∫⁻ x,
         ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-          ∂(chartLocalMeasure (I := I) g alpha) =
-      ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
+          ∂(Chart.chartLocalMeasure (I := I) g alpha) =
+      ∑ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
         ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-          ∂(chartLocalMeasure (I := I) g alpha) := by
+          ∂(Chart.chartLocalMeasure (I := I) g alpha) := by
   classical
   rw [tsum_eq_sum]
   intro alpha halpha
   have hrho_zero : ∀ x : M, (chartAtlasPOU I M alpha : M → ℝ) x = 0 :=
-    fun x => chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) halpha x
+    fun x => Family.chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) halpha x
   simp only [hrho_zero, ENNReal.ofReal_zero, zero_mul, lintegral_zero]
 
 private lemma volume_lintegral_sum
     (g : SmoothRiemannianMetric I M) {F : M → ℝ≥0∞} (hF : Measurable F) :
     ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
+      ∑ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
         ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-          ∂(chartLocalMeasure (I := I) g alpha) := by
+          ∂(Chart.chartLocalMeasure (I := I) g alpha) := by
   rw [riemannianVolumeMeasure_def,
     riemannianMeasure_lintegral_eq (I := I) g (chartAtlasPOU I M) hF,
     volume_tsum_eq_sum (I := I) (M := M) g F]
@@ -199,7 +181,7 @@ theorem volume_lintegral_le
     (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (hJ : IsCompact J)
     (hgram : ∀ alpha (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) alpha).baseSet)) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ t ∈ J, ∀ (F : M → ℝ≥0∞), Measurable F →
       (∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) (g t))) ≤
@@ -219,40 +201,40 @@ theorem volume_lintegral_le
   constructor
   · calc
       ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) (g t)) =
-          ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
+          ∑ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
             ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-              ∂(chartLocalMeasure (I := I) (g t) alpha) := hsum_g
-      _ ≤ ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M),
+              ∂(Chart.chartLocalMeasure (I := I) (g t) alpha) := hsum_g
+      _ ≤ ∑ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M),
           ENNReal.ofReal C * ∫⁻ x,
             ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-              ∂(chartLocalMeasure (I := I) q alpha) := by
+              ∂(Chart.chartLocalMeasure (I := I) q alpha) := by
             refine Finset.sum_le_sum (fun alpha halpha => ?_)
             exact chart_lintegral_le (I := I) (M := M) q (g t) alpha C hC0
               (fun x hx => (hdensity alpha halpha t ht x hx).1) hF
       _ = ENNReal.ofReal C *
-          ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
+          ∑ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
             ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-              ∂(chartLocalMeasure (I := I) q alpha) := by
+              ∂(Chart.chartLocalMeasure (I := I) q alpha) := by
             rw [Finset.mul_sum]
       _ = ENNReal.ofReal C *
           ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) q) := by
             rw [hsum_q]
   · calc
       ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) q) =
-          ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
+          ∑ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
             ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-              ∂(chartLocalMeasure (I := I) q alpha) := hsum_q
-      _ ≤ ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M),
+              ∂(Chart.chartLocalMeasure (I := I) q alpha) := hsum_q
+      _ ≤ ∑ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M),
           ENNReal.ofReal C * ∫⁻ x,
             ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-              ∂(chartLocalMeasure (I := I) (g t) alpha) := by
+              ∂(Chart.chartLocalMeasure (I := I) (g t) alpha) := by
             refine Finset.sum_le_sum (fun alpha halpha => ?_)
             exact chart_lintegral_le (I := I) (M := M) (g t) q alpha C hC0
               (fun x hx => (hdensity alpha halpha t ht x hx).2) hF
       _ = ENNReal.ofReal C *
-          ∑ alpha ∈ chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
+          ∑ alpha ∈ Family.chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
             ENNReal.ofReal ((chartAtlasPOU I M alpha : M → ℝ) x) * F x
-              ∂(chartLocalMeasure (I := I) (g t) alpha) := by
+              ∂(Chart.chartLocalMeasure (I := I) (g t) alpha) := by
             rw [Finset.mul_sum]
       _ = ENNReal.ofReal C *
           ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) (g t)) := by
@@ -263,7 +245,7 @@ theorem volume_uniform_equiv
     (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (hJ : IsCompact J)
     (hgram : ∀ alpha (i j : Fin (Module.finrank ℝ E)), ContinuousOn
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j)
+      (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) alpha p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) alpha).baseSet)) :
     ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧ ∀ t ∈ J,
       riemannianVolumeMeasure (I := I) (M := M) (g t) ≤
@@ -283,16 +265,16 @@ theorem volume_uniform_equiv
     have h := (hlin t ht (Set.indicator s (1 : M → ℝ≥0∞))
       (measurable_const.indicator hs)).1
     rw [lintegral_indicator_one hs, lintegral_indicator_one hs] at h
-    rwa [Measure.smul_apply, smul_eq_mul]
+    rwa [smul_apply, smul_eq_mul]
   · rw [Measure.le_iff]
     intro s hs
     have h := (hlin t ht (Set.indicator s (1 : M → ℝ≥0∞))
       (measurable_const.indicator hs)).2
     rw [lintegral_indicator_one hs, lintegral_indicator_one hs] at h
-    rwa [Measure.smul_apply, smul_eq_mul]
+    rwa [smul_apply, smul_eq_mul]
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 end

@@ -1,4 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +26,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 noncomputable def orientedReflectChart (M : ConnectedClosedOrientedManifold.{u} 3) :
     OrientedBallChart M.opposite.toClosedOrientedManifold where
@@ -68,7 +85,7 @@ theorem reflectDiffeomorph_preservesOrientation :
       (reflectHomeomorph X Y).bijective
   let _ := S'.connected
   change F.preservesOrientation S.orientation.opposite S'.orientation
-  obtain ⟨x⟩ := ConnectedSumUnit.nonempty_chart_interior c
+  obtain ⟨x⟩ := BallChart.nonempty_interior c.toBallChart
   let IL := ConnectedSumQuotient.interiorLeft c.toBallChart d.toBallChart a.1
   let IL' := ConnectedSumQuotient.interiorLeft (orientedReflectChart X).toBallChart
     (orientedReflectChart Y).toBallChart a.1
@@ -181,7 +198,6 @@ theorem reflectDiffeomorph_preservesOrientation :
   exact Diffeomorph.preservesOrientation_of_eq_at F (S.orientation.opposite) S'.orientation
     (IL x) hpoint
 
-
 theorem connectedSumOpposite_holds : connectedSumOpposite.{u} := fun X Y => by
   have e₀ : ClosedOrientedManifold.OrientedDiffeomorph
       (connectedSum X Y).opposite.toClosedOrientedManifold
@@ -199,3 +215,23 @@ theorem connectedSumOpposite_holds : connectedSumOpposite.{u} := fun X Y => by
 end
 
 end DifferentialGeometry.Topology
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.Topology
+
+universe u
+
+theorem connectedSum_opposite (X Y : ConnectedClosedOrientedManifold.{u} 3) :
+    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (connectedSum X Y).opposite.toClosedOrientedManifold
+      (connectedSum X.opposite Y.opposite).toClosedOrientedManifold) :=
+  connectedSumOpposite_holds X Y
+
+end DifferentialGeometry.Topology
+
+end

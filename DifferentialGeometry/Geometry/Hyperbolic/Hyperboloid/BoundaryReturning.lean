@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTopology
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryMap
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTopology
+
+public section
 
 noncomputable section
 
@@ -30,7 +34,6 @@ private theorem continuous_boundary_isometry_conjugate
   have hpair' := hfirst.prodMk hmid
   have hout := (continuous_boundaryHomeomorph_apply (E := E') (F := E')).comp hpair'
   exact hout
-
 
 theorem tendsto_boundaryMap_isometry_orbit_conjugate
     (F : C(Hyperboloid E, Hyperboloid E'))

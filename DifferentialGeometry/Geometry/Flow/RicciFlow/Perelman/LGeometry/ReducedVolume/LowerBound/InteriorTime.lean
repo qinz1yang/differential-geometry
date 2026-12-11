@@ -1,22 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.DimensionBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.Slice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.DomainContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.DimensionBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.Slice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Manifold MeasureTheory Set
-open scoped ContDiff ENNReal Manifold _root_.Topology
+open _root_.Bundle _root_.Manifold MeasureTheory Set
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -26,11 +28,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem metric_complete
     (g : SmoothRiemannianMetric I M) :
     RiemannianMetricComplete (I := I) g := by
@@ -52,48 +54,48 @@ private theorem metric_complete
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem exists_rm_bound
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a T : Real} (hslab : Icc a T ⊆ D.regular) :
     ∃ K : Real, ∀ q ∈ Icc a T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
   classical
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M ↦
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (S.base.metric p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1) x₀ p.2 i j)
         (Icc a T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
     let e := trivializationAt E (TangentSpace I) x₀
     have hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞)
-        (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) e.baseSet :=
+        (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) e.baseSet :=
       e.isLocalFrameOn_localFrame_baseSet I (∞ : WithTop ℕ∞)
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
     have hbridge : ∀ {x : M}, x ∈ e.baseSet →
         ∀ k : Fin (Module.finrank Real E),
-          e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k x =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k x := by
+          e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k x =
+            DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k x := by
       intro x hx k
-      rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx]
-      unfold Bundle.Trivialization.basisAt DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+      rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx]
+      unfold Bundle.Trivialization.basisAt DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
       rw [Module.Basis.map_apply]
-      exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+      exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
     have h := hS.smoothMetric.frameCompSmooth
-      (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) hframe i j
-    refine (h.mono (prod_mono hslab (Subset.refl _))).congr ?_
+      (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) hframe i j
+    refine (h.mono (_root_.Set.prod_mono hslab (Subset.refl _))).congr ?_
     intro p hp
-    simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, hbridge hp.2 i, hbridge hp.2 j,
-      SolutionOn.family]
+    simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, hbridge hp.2 i, hbridge hp.2 j
+      ]
   obtain ⟨K, _hK, hbound⟩ :=
-    rm04SlabSup (I := I) S.base.metric S.base.metric S.base.metric
+    DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup (I := I) S.metric S.metric S.metric
       hgram hgram hgram
   refine ⟨K, ?_⟩
   intro q hq z
-  simpa only [SolutionOn.family, SolutionFamily.rm04, metricRm04_apply,
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply,
     metricRm04At]
     using hbound q hq z
 
 theorem redVolume_late_low [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     {a₀ a omega : Real} (ha₀a : a₀ < a) (haomega : a < omega)
     (hreg : Ico a₀ omega ⊆ D.regular) (x₀ : M) :
     ∃ v₀ : ENNReal, 0 < v₀ ∧
@@ -124,8 +126,8 @@ theorem redVolume_late_low [ConnectedSpace M]
   have hTa₀ : 0 < T - a₀ := by linarith
   have hTa₁ : 0 < T - a₁ := by linarith
   obtain ⟨K, hRm⟩ := exists_rm_bound (I := I) S hS hslab
-  have hg : RiemannianMetricComplete (I := I) (S.base.metric T) :=
-    metric_complete (I := I) (S.base.metric T)
+  have hg : RiemannianMetricComplete (I := I) (S.metric T) :=
+    metric_complete (I := I) (S.metric T)
   obtain ⟨y₀, hy₀⟩ :=
     exists_redLen_le (I := I) S hS K T (T - a₀) (T - a₁) hg
       hTa₁ (by linarith) (by simpa only [sub_sub_cancel] using hslab)
@@ -134,20 +136,20 @@ theorem redVolume_late_low [ConnectedSpace M]
     intro q hq
     exact hslab ⟨by linarith [hq.1], hq.2⟩
   have hRm₁ : ∀ q ∈ Icc (T - (T - a₁)) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     intro q hq z
     exact hRm q ⟨by linarith [hq.1], hq.2⟩ z
   obtain ⟨y, W, hWmin, hWend, _hval, hmin⟩ :=
     exists_redMin_vec (I := I) S hS K T hg (T - a₁) hTa₁
       hslab₁ hRm₁ x
-  have hWend' : lRegularizedCurve S T x W (Real.sqrt (T - a₁)) = y := by
+  have hWend' : lRegularizedCurve S D T x W (Real.sqrt (T - a₁)) = y := by
     simpa only [lExp] using hWend
   have hWred : redLength S T x
-      (lRegularizedCurve S T x W (Real.sqrt (T - a₁))) (T - a₁) ≤
+      (lRegularizedCurve S D T x W (Real.sqrt (T - a₁))) (T - a₁) ≤
         (Module.finrank Real E : Real) / 2 := by
     rw [hWend']
     exact (hmin y₀).trans hy₀
-  have hWdom : Real.sqrt (T - a₀) ∈ lRegularizedDomain S T x W := by
+  have hWdom : Real.sqrt (T - a₀) ∈ lRegularizedDomain S D T x W := by
     apply mem_lRegularizedDomain_of_time_slab (I := I) S hS T x W
       (Real.sqrt (T - a₀)) (Real.sqrt_nonneg _)
     simpa only [Real.sq_sqrt hTa₀.le, sub_sub_cancel] using hslab
@@ -158,6 +160,6 @@ theorem redVolume_late_low [ConnectedSpace M]
   exact hlate.trans
     (redVolume_anti (I := I) S hS T x htau htau_le hslab₀)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeClassical
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeClassical
+public import Mathlib.RingTheory.Finiteness.Prod
+
+public section
 
 noncomputable section
 
@@ -12,12 +17,11 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ}
-local notation "E" => EuclideanSpace ℝ (Fin d)
 
 theorem weighted_divergence_eq_of_contDiffOn_ae_eq_of_locallyIntegrableOn
-    {J : Set ℝ} {Ω : Set E} (hJ : IsOpen J) (hΩ : IsOpen Ω)
-    {U u ρ F : ℝ × E → ℝ}
-    {K : Fin d → ℝ × E → ℝ} {A : Fin d → Fin d → ℝ × E → ℝ}
+    {J : Set ℝ} {Ω : Set (EuclideanSpace ℝ (Fin d))} (hJ : IsOpen J) (hΩ : IsOpen Ω)
+    {U u ρ F : ℝ × (EuclideanSpace ℝ (Fin d)) → ℝ}
+    {K : Fin d → ℝ × (EuclideanSpace ℝ (Fin d)) → ℝ} {A : Fin d → Fin d → ℝ × (EuclideanSpace ℝ (Fin d)) → ℝ}
     (hK : ∀ i, LocallyIntegrableOn (K i) (J ×ˢ Ω) (volume.prod volume))
     (hKw : ∀ i, ∀ᵐ t ∂volume.restrict J, DeGiorgi.HasWeakPartialDeriv i
       (fun z => K i (t, z)) (fun z => U (t, z)) Ω)
@@ -25,7 +29,7 @@ theorem weighted_divergence_eq_of_contDiffOn_ae_eq_of_locallyIntegrableOn
     (hUu : U =ᵐ[(volume.restrict J).prod (volume.restrict Ω)] u)
     (hρ : ContDiffOn ℝ 1 ρ (J ×ˢ Ω))
     (hA : ∀ i j, ContDiffOn ℝ 1 (A i j) (J ×ˢ Ω)) (hF : ContinuousOn F (J ×ˢ Ω))
-    (hweak : ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hweak : ∀ φ : ℝ × (EuclideanSpace ℝ (Fin d)) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ J ×ˢ Ω →
       (∫ x, ρ x * U x * fderiv ℝ φ x (1, 0) ∂(volume.restrict J).prod (volume.restrict Ω)) =
         (∑ i, ∑ j, ∫ x, A i j x * K i x * fderiv ℝ φ x (0, EuclideanSpace.single j 1)
@@ -34,7 +38,7 @@ theorem weighted_divergence_eq_of_contDiffOn_ae_eq_of_locallyIntegrableOn
     ∀ x ∈ J ×ˢ Ω, fderiv ℝ (fun y => ρ y * u y) x (1, 0) =
       (∑ i, ∑ j, fderiv ℝ (fun y => A i j y * fderiv ℝ u y (0, EuclideanSpace.single i 1))
         x (0, EuclideanSpace.single j 1)) + F x := by
-  let ν : Measure (ℝ × E) := (volume : Measure ℝ).prod volume
+  let ν : Measure (ℝ × (EuclideanSpace ℝ (Fin d))) := (volume : Measure ℝ).prod volume
   have hO := hJ.prod hΩ
   have hU : LocallyIntegrableOn U (J ×ˢ Ω) (volume.prod volume) :=
     LocallyIntegrableOn.congr (by simpa only [Measure.prod_restrict] using hUu.symm)
@@ -79,9 +83,9 @@ theorem weighted_divergence_eq_of_contDiffOn_ae_eq_of_locallyIntegrableOn
   simpa only [Fintype.sum_prod_type] using h
 
 theorem weighted_divergence_eq_of_contDiffOn_ae_eq
-    {J : Set ℝ} {Ω : Set E} (hJ : IsOpen J) (hΩ : IsOpen Ω)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {U u ρ F : ℝ × E → ℝ}
-    {K : Fin d → ℝ × E → ℝ} {A : Fin d → Fin d → ℝ × E → ℝ}
+    {J : Set ℝ} {Ω : Set (EuclideanSpace ℝ (Fin d))} (hJ : IsOpen J) (hΩ : IsOpen Ω)
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {U u ρ F : ℝ × (EuclideanSpace ℝ (Fin d)) → ℝ}
+    {K : Fin d → ℝ × (EuclideanSpace ℝ (Fin d)) → ℝ} {A : Fin d → Fin d → ℝ × (EuclideanSpace ℝ (Fin d)) → ℝ}
     (hK : ∀ i, MemLp (K i) p ((volume.restrict J).prod (volume.restrict Ω)))
     (hKw : ∀ i, ∀ᵐ t ∂volume.restrict J, DeGiorgi.HasWeakPartialDeriv i
       (fun z => K i (t, z)) (fun z => U (t, z)) Ω)
@@ -89,7 +93,7 @@ theorem weighted_divergence_eq_of_contDiffOn_ae_eq
     (hUu : U =ᵐ[(volume.restrict J).prod (volume.restrict Ω)] u)
     (hρ : ContDiffOn ℝ 1 ρ (J ×ˢ Ω))
     (hA : ∀ i j, ContDiffOn ℝ 1 (A i j) (J ×ˢ Ω)) (hF : ContinuousOn F (J ×ˢ Ω))
-    (hweak : ∀ φ : ℝ × E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hweak : ∀ φ : ℝ × (EuclideanSpace ℝ (Fin d)) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ J ×ˢ Ω →
       (∫ x, ρ x * U x * fderiv ℝ φ x (1, 0) ∂(volume.restrict J).prod (volume.restrict Ω)) =
         (∑ i, ∑ j, ∫ x, A i j x * K i x * fderiv ℝ φ x (0, EuclideanSpace.single j 1)

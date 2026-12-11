@@ -1,12 +1,33 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometryOn
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.MeasureTheory.Group.FundamentalDomain
+module
+
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import DifferentialGeometry.Geometry.Measure.LocalIsometryOn
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Interval.Finset.Nat
+import all Mathlib.Order.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function MeasureTheory
 open scoped Manifold ContDiff
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -23,7 +44,7 @@ variable {E F H H' X Y : Type*}
 
 private local instance : MeasurableSpace X := borel X
 private local instance : BorelSpace X := ⟨rfl⟩
-private local instance : MeasurableSpace Y := borel Y
+local instance LocalIsometrySection.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace Y := borel Y
 private local instance : BorelSpace Y := ⟨rfl⟩
 
 theorem exists_measurable_subset_bijOn_volume_eq_of_local_isometry
@@ -44,7 +65,7 @@ theorem exists_measurable_subset_bijOn_volume_eq_of_local_isometry
     have hcover : p '' (V : Set X) ⊆ ⋃ x, T x := by
       rintro y ⟨x, hx, rfl⟩
       exact mem_iUnion.mpr ⟨x, x, ⟨(hΦ x).1, hx⟩, rfl⟩
-    obtain ⟨q, hq⟩ := (isSigmaCompact_of_isOpen J (hp.isOpenMap _ V.isOpen)).isLindelof.indexed_countable_subcover
+    obtain ⟨q, hq⟩ := (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen J (hp.isOpenMap _ V.isOpen)).isLindelof.indexed_countable_subcover
       T hTopen hcover
     let U (n : ℕ) : Set Y := T (q n)
     let B : ℕ → Set Y := disjointed U

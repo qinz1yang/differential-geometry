@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.QuantitativeForwardStages
+module
+
+public import DifferentialGeometry.External.Schoenflies.QuantitativeForwardStages
+
+@[expose] public section
 
 /-!
 # The recursive quantitative stage construction

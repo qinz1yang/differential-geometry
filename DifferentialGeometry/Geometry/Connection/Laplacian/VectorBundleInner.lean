@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+
+public section
 
 set_option autoImplicit false
 
@@ -8,7 +11,6 @@ noncomputable section
 
 open Bundle CovariantDerivative
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff BigOperators Topology InnerProductSpace
@@ -39,7 +41,7 @@ private theorem abstractHessian_inner_bundle_apply
       inner Real
           (cov (covApply cov (fun y ↦ X y) (fun y ↦ u y)) x (X x) -
             cov (fun y ↦ u y) x
-              ((LeviCivita (I := I) g) (fun y ↦ X y) x (X x)))
+              ((leviCivitaConnection (I := I) g) (fun y ↦ X y) x (X x)))
           (v x) +
         inner Real (cov (fun y ↦ u y) x (X x))
           (cov (fun y ↦ v y) x (X x)) +
@@ -48,7 +50,7 @@ private theorem abstractHessian_inner_bundle_apply
         inner Real (u x)
           (cov (covApply cov (fun y ↦ X y) (fun y ↦ v y)) x (X x) -
             cov (fun y ↦ v y) x
-              ((LeviCivita (I := I) g) (fun y ↦ X y) x (X x))) := by
+              ((leviCivitaConnection (I := I) g) (fun y ↦ X y) x (X x))) := by
   let f : M → Real := fun y ↦ inner Real (u y) (v y)
   have hf : ContMDiff I 𝓘(Real, Real) ∞ f := u.contMDiff.inner_bundle v.contMDiff
   have htheta : MDiffAtCotangent (mvfderiv (I := I) f) x :=
@@ -64,7 +66,7 @@ private theorem abstractHessian_inner_bundle_apply
     exact ((contMDiffOn_univ.mp (covApply_contMDiffOn (cov := cov)
       hXsmooth (by simpa using v.contMDiff))) x).mdifferentiableAt (by simp)
   have hhess := cotangentCovAt_apply_of_diff
-    (LeviCivita (I := I) g) htheta hX hX
+    (leviCivitaConnection (I := I) g) htheta hX hX
   have hfirst :
       (fun y : M ↦ mvfderiv (I := I) f y (X y)) =
         fun y ↦
@@ -82,10 +84,10 @@ private theorem abstractHessian_inner_bundle_apply
     (τ := covApply cov X (fun y ↦ v y))
     (x := x) (fun y ↦ X y) u.mdifferentiableAt hdv
   have hbase := hcov.mvfderiv_inner_eq (x := x)
-    (fun y ↦ (LeviCivita (I := I) g) (fun z ↦ X z) y (X y))
+    (fun y ↦ (leviCivitaConnection (I := I) g) (fun z ↦ X z) y (X y))
     u.mdifferentiableAt v.mdifferentiableAt
   change
-    ((cotangentCov (LeviCivita (I := I) g)).toFun
+    ((cotangentCov (leviCivitaConnection (I := I) g)).toFun
       (mvfderiv (I := I) f) x (X x)) (X x) = _
   rw [cotangentCov_toFun, cotangentCovFun_apply, hhess]
   unfold cotangentScalar
@@ -104,7 +106,7 @@ private theorem abstractHessian_eq_inner_cov_gradient
     {f : M → Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
     (x : M) (hx : I.IsInteriorPoint x) (v w : TangentSpace I x) :
     g.inner x
-        ((LeviCivita (I := I) g)
+        ((leviCivitaConnection (I := I) g)
           (fun y ↦ gradientFun (I := I) g f y) x v)
         w =
       abstractHessian (I := I) g f x v w := by
@@ -112,7 +114,7 @@ private theorem abstractHessian_eq_inner_cov_gradient
   let W : (y : M) → TangentSpace I y := FiberBundle.extend E w
   have hWx : W x = w := by simp [W]
   have hWat : MDiffAt (T% W) x := FiberBundle.mdifferentiableAt_extend ..
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let theta : (y : M) → TangentSpace I y →L[Real] Real :=
     mvfderiv (I := I) f
   have hgrad : MDiffAt
@@ -131,8 +133,8 @@ private theorem abstractHessian_eq_inner_cov_gradient
     exact I.isInteriorPoint_iff.mp hx
   have hmetric := chartLeviCivita_isMetricCompatibleOn
     (I := I) g x hgrad hWat hxgood v
-  rw [← LeviCivita_chart_apply (I := I) g x hxgood hgrad v,
-    ← LeviCivita_chart_apply (I := I) g x hxgood hWat v] at hmetric
+  rw [← leviCivitaConnection_chart_apply (I := I) g x hxgood hgrad v,
+    ← leviCivitaConnection_chart_apply (I := I) g x hxgood hWat v] at hmetric
   have hmetric' :
       mvfderiv (I := I)
           (fun y ↦ g.inner y (gradientFun (I := I) g f y) (W y)) x v =
@@ -169,9 +171,9 @@ private theorem sum_abstractHessian_smoothOrthoFrame_eq_laplacian
         abstractHessian (I := I) g f x
           (smoothOrthoFrame (I := I) g x i x)
           (smoothOrthoFrame (I := I) g x i x) =
-      laplacian (I := I) (LeviCivita (I := I) g) g f x := by
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g f x := by
   classical
-  let D := (DifferentialGeometry.Tensor0SBundle.tangentMetricData
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData
     (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
@@ -207,7 +209,7 @@ private theorem sum_abstractHessian_smoothOrthoFrame_eq_laplacian
   rw [hbasis]
   change abstractHessian (I := I) g f x (frame i) (frame i) =
     g.inner x (frame i)
-      ((LeviCivita (I := I) g)
+      ((leviCivitaConnection (I := I) g)
         (fun y ↦ gradientFun (I := I) g f y) x (frame i))
   rw [g.symm]
   exact (abstractHessian_eq_inner_cov_gradient
@@ -221,7 +223,7 @@ theorem mvfderiv_inner_endomorphism_apply_of_cov_eq_zero
     (hv : cov v x = 0) :
     mvfderiv I (fun y ↦ inner Real (A y (v y)) (v y)) x X =
       inner Real
-        ((HomConnectionGen.homBundleCovariantDerivativeGen
+        ((HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov (fun y ↦ A y) x X) (v x))
         (v x) := by
   let Av : Cₛ^∞⟮I; F, V⟯ :=
@@ -229,10 +231,10 @@ theorem mvfderiv_inner_endomorphism_apply_of_cov_eq_zero
       ContMDiff.clm_bundle_apply (b := id) A.contMDiff v.contMDiff⟩
   have hinner := hcov.mvfderiv_inner_eq (x := x)
     (fun _ : M ↦ X) Av.mdifferentiableAt v.mdifferentiableAt
-  have happly := HomConnectionGen.homBundleCovariantDerivativeGen_apply
+  have happly := HomBundle.General.homBundleCovariantDerivativeGen_apply
     I M F V F V cov cov A v x X
   have happly' :
-      (HomConnectionGen.homBundleCovariantDerivativeGen
+      (HomBundle.General.homBundleCovariantDerivativeGen
         I M F V F V cov cov A x X) (v x) =
         cov Av x X - A x (cov v x X) := happly
   change
@@ -246,7 +248,7 @@ theorem laplacian_inner_bundle
     (g : SmoothRiemannianMetric I M) (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     (u v : Cₛ^∞⟮I; F, V⟯) (x : M) (hx : I.IsInteriorPoint x) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y ↦ inner Real (u y) (v y)) x =
       inner Real (rawBundleConnLap (I := I) g cov (fun y ↦ u y) x) (v x) +
         2 * ∑ i : Fin (Module.finrank Real E),
@@ -281,7 +283,7 @@ theorem laplacian_inner_bundle_of_cov_right_eq_zero
     (u v : Cₛ^∞⟮I; F, V⟯) (x : M)
     (hx : I.IsInteriorPoint x)
     (hv : cov (fun y ↦ v y) x = 0) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y ↦ inner Real (u y) (v y)) x =
       inner Real (rawBundleConnLap (I := I) g cov (fun y ↦ u y) x) (v x) +
         inner Real (u x)
@@ -302,16 +304,16 @@ theorem inner_rawBundleConnLap_self_eq_zero_of_eventually_unit
       (fun y ↦ inner Real (v y) (v y)) :=
     v.contMDiff.inner_bundle v.contMDiff
   have hlapZero :
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y ↦ inner Real (v y) (v y)) x = 0 := by
     calc
-      _ = laplacian (I := I) (LeviCivita (I := I) g) g
+      _ = laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (fun _ : M ↦ (1 : Real)) x :=
         laplacian_congr_of_eventuallyEq (I := I)
-          (LeviCivita (I := I) g) g hvv.contMDiffAt
+          (leviCivitaConnection (I := I) g) g hvv.contMDiffAt
             contMDiffAt_const hunit
       _ = 0 := laplacian_const (I := I)
-        (LeviCivita (I := I) g) g (1 : Real) x
+        (leviCivitaConnection (I := I) g) g (1 : Real) x
   have hlap := laplacian_inner_bundle_of_cov_right_eq_zero
     (I := I) g cov hcov v v x hx hv
   rw [hlapZero] at hlap
@@ -328,13 +330,13 @@ theorem laplacian_inner_endomorphism_apply_of_normal_eigenvector
     (heigen : A x (v x) = eigenvalue • v x)
     (hv : cov (fun y ↦ v y) x = 0)
     (hunit : ∀ᶠ y in 𝓝 x, inner Real (v y) (v y) = 1) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y ↦ inner Real (A y (v y)) (v y)) x =
       inner Real
         (rawBundleEndomorphismConnLap (I := I) g cov (fun y ↦ A y) x (v x))
         (v x) := by
   let q : M → Real := fun y ↦ inner Real (A y (v y)) (v y)
-  change laplacian (I := I) (LeviCivita (I := I) g) g q x = _
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g q x = _
   let Av : Cₛ^∞⟮I; F, V⟯ :=
     ⟨fun y ↦ A y (v y),
       ContMDiff.clm_bundle_apply (b := id) A.contMDiff v.contMDiff⟩
@@ -369,7 +371,7 @@ theorem laplacian_inner_endomorphism_apply_of_normal_eigenvector
     change inner Real (A x (v x)) lapv = 0
     rw [heigen, inner_smul_left, conj_trivial, hlapv, mul_zero]
   have hlapq :
-      laplacian (I := I) (LeviCivita (I := I) g) g q x =
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g q x =
         inner Real (rawBundleConnLap (I := I) g cov (fun y ↦ Av y) x) (v x) +
           inner Real (Av x) lapv := by
     have hq : q = fun y ↦ inner Real (Av y) (v y) := by

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+
+public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-open Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -18,8 +22,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_tensor0SField_eqOn_openSubtype (s : ℕ)
     (U : TopologicalSpace.Opens M) {K : Set M} (hK : IsCompact K) (hKU : K ⊆ U)
-    (A : Tensor0SField (I := I) (M := U) (n := ∞) s) :
-    ∃ B : Tensor0SField (I := I) (M := M) (n := ∞) s,
+    (A : Coordinates.Field.Tensor0SField (I := I) (M := U) (n := ∞) s) :
+    ∃ B : Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) s,
       ∀ x : U, (x : M) ∈ K → ∀ v : Fin s → TangentSpace I x, B (x : M) v = A x v := by
   classical
   let l (x : M) : Tensor0SSpace s I x :=
@@ -31,10 +35,10 @@ theorem exists_tensor0SField_eqOn_openSubtype (s : ℕ)
       (fun x => (⟨x, l x⟩ : TotalSpace (Tensor0SModel s ℝ E) (Tensor0SSpace s I))) U := by
     intro x hx
     apply ContMDiffAt.contMDiffWithinAt
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     let xu : U := ⟨x, hx⟩
     have hA := A.contMDiff.contMDiffAt (x := xu)
-    rw [contMDiffAt_section] at hA
+    rw [contMDiffAt_section_iff] at hA
     apply (contMDiffAt_subtype_iff (U := U) (x := xu)).mp
     apply hA.congr_of_eventuallyEq
     have hnb : {y : U | (y : M) ∈ (chartAt H x).source} ∈ 𝓝 xu :=

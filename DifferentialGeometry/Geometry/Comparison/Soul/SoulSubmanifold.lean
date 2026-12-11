@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVariationRegularity
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+
+public section
 
 set_option autoImplicit false
 
@@ -10,15 +14,15 @@ open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space (TangentBundle I M)]
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-theorem IsTotallyConvex.pathConnectedSpace
+theorem SoulConvexCore.IsTotallyConvex.pathConnectedSpace
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hne : S.Nonempty) :
     PathConnectedSpace S :=
@@ -39,7 +43,7 @@ theorem IsTotallyConvex.pathConnectedSpace
 
 theorem intrinsicGeodesic_mem_of_relBoundary_eq_empty
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) {x : M} (hx : x ∈ S)
     {v : TangentSpace I x} (hv : v ∈ sliceTangent I S x) (t : ℝ) :
     intrinsicGeodesic g hEnorm x v t ∈ S := by
@@ -56,7 +60,7 @@ theorem intrinsicGeodesic_mem_of_relBoundary_eq_empty
 
 theorem expMapIntrinsic_mem_of_relBoundary_eq_empty
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) {x : M} (hx : x ∈ S)
     {v : TangentSpace I x} (hv : v ∈ sliceTangent I S x) :
     expMapIntrinsic g hEnorm x v ∈ S := by
@@ -65,7 +69,7 @@ theorem expMapIntrinsic_mem_of_relBoundary_eq_empty
 
 theorem exists_embeddedSlice_geodesic_lift
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) (p : S) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -99,7 +103,7 @@ theorem exists_embeddedSlice_geodesic_lift
 omit [T2Space (TangentBundle I M)] in
 theorem covDerivAlong_mem_sliceTangent_of_relBoundary_eq_empty
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hγS : ∀ s, γ s ∈ S)
     {V : ∀ s : ℝ, TangentSpace I (γ s)} {t : ℝ}
@@ -131,7 +135,7 @@ theorem covDerivAlong_mem_sliceTangent_of_relBoundary_eq_empty
   have hess := hessFun_apply_eq_zero_of_mem_sliceTangent hEnorm hconv hclosed
     (hfam.contMDiff i) (hγN t) (hfam.locallyConstant (γ t) htW (hγN t) i) hvel hVt
   have hderiv := hasDerivAt_inner_gradFun g (hfam.contMDiff i) hγ V hV
-  simp only [DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity] at hderiv
+  simp only [DifferentialGeometry.Geometry.Connection.ParallelTransport.curveVelocity] at hderiv
   rw [hess, zero_add] at hderiv
   have hderiv0 : HasDerivAt
       (fun s => g.inner (γ s) (gradFun (I := I) g (F i) (γ s)) (V s)) 0 t :=
@@ -140,7 +144,7 @@ theorem covDerivAlong_mem_sliceTangent_of_relBoundary_eq_empty
 
 theorem embeddedSlice_inclusion_normal_covDerivAlong_eq_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hclosed : IsClosed S)
     (hB : relBoundary I S = ∅) :
     let hS := isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hB
     let _ := embeddedSliceChartedSpace hS
@@ -180,12 +184,12 @@ theorem embeddedSlice_inclusion_normal_covDerivAlong_eq_zero
     exact ⟨V s, rfl⟩
   have hD := covDerivAlong_mem_sliceTangent_of_relBoundary_eq_empty g hEnorm hconv
     hclosed hB hγM (fun s => (γ s).2)
-    (differentiableAt_chartRepAt_of_contMDiff γM VM hVM t)
+    (Nonnegative.differentiableAt_chartRepAt_of_contMDiff γM VM hVM t)
     (Filter.Eventually.of_forall hVMt)
   change g.inner (γM t) (covDerivAlong (I := I) g γM VM t) n = 0
   rw [g.symm]
   exact (mem_normalSpace_iff g S (γM t) n).mp hn _ hD
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

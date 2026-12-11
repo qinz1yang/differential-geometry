@@ -1,24 +1,120 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
+module
 
-/-!
-# The side-pairing quotient of the doubled triangle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldBijective
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
 
-Lane A4Q (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §0 (ii) and
-erratum item 3). On the doubled domain `domain = T ∪ σ₀T` the side pairings are
-`sidePair i = σ₀ ∘ σᵢ` (`i = 1, 2`): `sidePair 1 z = z - 2W` is the parabolic translation and
-`sidePair 2 = σ₀σ₂` is the rotation about `v₂` (elliptic when `v₂` is a cone). `PairRel` is the
-relation generated by them: a point of the wall `i ≠ 0` of `T` is paired with its image in
-`σ₀T`. The map `foldExt f` is `f` on `T` and `conj ∘ f ∘ σ₀` on `σ₀T` (the two agree on the
-common wall `0`, where `f` is real). From `Set.BijOn f σ.triangle σ.basePlus`, the reality of
-`f` exactly on the walls and nothing else — in particular without assuming that `T` is a
-fundamental domain of the reflection group — the induced map on the quotient
-`Quot PairRel → base` is a bijection onto the full base `base = {‖u‖ < 3}`, with the hole
-`‖u + 3/2‖ > 1/2` removed for the cusp (`quotient_bijOn`, and the concrete form
-`foldExt_eq_iff`, `foldExt_surjOn`, `foldExt_mapsTo`). The regression section instantiates the
-sets for the shapes `(π/2, 0)` (`rightAngleCusp`, the `(2, ⊤, ⊤)` block) and `(π/3, π/3)`
-(`equilateralCones`, the `(3, 3, ⊤)` block): the targets, the real segments and the endpoint
-values of the profile.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,9 +123,9 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -57,16 +153,10 @@ def PairRel (z w : ℂ) : Prop :=
 def foldExt (f : ℂ → ℂ) (z : ℂ) : ℂ := if 0 ≤ z.re then f z else conj (f (σ.refl 0 z))
 
 theorem refl_zero_refl_zero (z : ℂ) : σ.refl 0 (σ.refl 0 z) = z := by
-  simp [refl]
-
-theorem refl_zero_re (z : ℂ) : (σ.refl 0 z).re = -z.re := by
-  simp [refl]
-
-theorem refl_zero_im (z : ℂ) : (σ.refl 0 z).im = z.im := by
-  simp [refl]
+  simp [ConeShape.refl]
 
 theorem sidePair_one (z : ℂ) : σ.sidePair 1 z = z - 2 * σ.width := by
-  apply Complex.ext <;> simp [sidePair, refl]
+  apply Complex.ext <;> simp [sidePair, ConeShape.refl]
 
 theorem sidePair_eq_refl_zero {i : Fin 3} {z : ℂ} (hz : z ∈ σ.foldWall i) :
     σ.sidePair i z = σ.refl 0 z := by
@@ -83,11 +173,9 @@ theorem mem_domain_iff {z : ℂ} :
     · exact Or.inl h
     · exact Or.inr ⟨_, h, σ.refl_zero_refl_zero z⟩
 
-theorem re_nonneg_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re := hz.2 0
-
 theorem foldExt_of_mem_triangle (f : ℂ → ℂ) {z : ℂ} (hz : z ∈ σ.triangle) :
     σ.foldExt f z = f z := by
-  simp only [foldExt, σ.re_nonneg_of_mem_triangle hz, ↓reduceIte]
+  simp only [foldExt, σ.re_nonneg_of_triangle hz, ↓reduceIte]
 
 theorem pairRel_refl (z : ℂ) : σ.PairRel z z := Or.inl rfl
 
@@ -107,12 +195,12 @@ theorem foldExt_of_refl_mem
     {z : ℂ} (hz : σ.refl 0 z ∈ σ.triangle) : σ.foldExt f z = conj (f (σ.refl 0 z)) := by
   by_cases h : 0 ≤ z.re
   · simp only [foldExt, h, ↓reduceIte]
-    have h2 := σ.re_nonneg_of_mem_triangle hz
-    rw [refl_zero_re] at h2
+    have h2 := σ.re_nonneg_of_triangle hz
+    rw [re_refl_zero] at h2
     have hre : z.re = 0 := le_antisymm (by linarith) h
     have hz0 : 0 < z.im := by
       have := hz.1
-      rwa [refl_zero_im] at this
+      rwa [im_refl_zero] at this
     have hfix : σ.refl 0 z = z := σ.refl_of_wallSide_eq_zero hz0 (i := 0) hre
     rw [hfix] at hz ⊢
     exact (Complex.conj_eq_iff_im.2 (hreal 0 z hz hre)).symm
@@ -337,10 +425,6 @@ theorem equilateralCones_constK : equilateralCones.constK = 9 / 64 := by
   simp [constK, equilateralCones, Real.cos_pi_div_three]
   norm_num
 
-theorem sqrt_equilateralCones_constK : Real.sqrt equilateralCones.constK = 3 / 8 := by
-  rw [equilateralCones_constK, show (9 / 64 : ℝ) = (3 / 8) ^ 2 by norm_num]
-  exact Real.sqrt_sq (by norm_num)
-
 theorem coneProfile_equilateral_canonical : coneProfile (9 / 64) (3 / 8) = 3 / 2 := by
   norm_num [coneProfile]
 
@@ -354,6 +438,6 @@ theorem outerProfile_rightAngle_canonical (Y₁ Y₂ : ℝ) (hY : Y₁ < Y₂) {
 
 end Regression
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

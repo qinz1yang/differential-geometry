@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Images
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem.Images
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -9,11 +11,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem
 
-open scoped Manifold ContDiff
-open Set Topology TopologicalSpace
+
+open scoped _root_.Manifold ContDiff
+open Set _root_.Topology TopologicalSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -25,14 +27,14 @@ variable {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H 
 
 section ApproxData
 
-open Bundle
+open _root_.Bundle
 
 variable [∀ j, RiemannianBundle (fun x : M j => TangentSpace I x)]
 variable [∀ j, IsRiemannianManifold I (M j)]
 variable [NeZero (Module.finrank ℝ E)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 noncomputable def tailBallSystem
     (b : ∀ j, M j)
     (Ψ : ∀ j, PartialDiffeomorph I I (M j) (M (j + 1)) (∞ : WithTop ℕ∞))
@@ -41,16 +43,16 @@ noncomputable def tailBallSystem
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k))) :
     letI : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
     SmoothSeqSystem I (fun n => tailBallOpen b j₀ n) := by
   letI : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
   let hU := fun n => tail_ball_source (I := I) b Ψ g j₀ n (D₀ n)
   let hmap : ∀ n,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M (j₀ + (n + 1))) ''
           (tailBallOpen b j₀ n : Set (M (j₀ + n))) ⊆
         (tailBallOpen b j₀ (n + 1) : Set (M (j₀ + (n + 1)))) := fun n => by
@@ -59,8 +61,8 @@ noncomputable def tailBallSystem
     exact tail_ball_image (I := I) b Ψ hbase g hnorm j₀ n (D₀ n 1) hy
   exact chainBallSystem (I := I) j₀ (tailBallOpen b j₀) Ψ hU hmap
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [∀ j, SigmaCompactSpace (M j)] in
 theorem tail_ball_system_map_apply
     (b : ∀ j, M j)
@@ -70,9 +72,9 @@ theorem tail_ball_system_map_apply
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k)))
     (n k : ℕ) (x : tailBallOpen b j₀ n) :
     letI : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
@@ -80,12 +82,12 @@ theorem tail_ball_system_map_apply
     cast (congrArg M (Nat.add_assoc j₀ n k).symm)
         ((S.toSeqSystem.map (Nat.le_add_right n k) x : tailBallOpen b j₀ (n + k)) :
           M (j₀ + (n + k))) =
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k :
         M (j₀ + n) → M ((j₀ + n) + k)) x := by
   let : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
   let hU := fun m => tail_ball_source (I := I) b Ψ g j₀ m (D₀ m)
   let hmap : ∀ m,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + m) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + m) 1 :
         M (j₀ + m) → M (j₀ + (m + 1))) ''
           (tailBallOpen b j₀ m : Set (M (j₀ + m))) ⊆
         (tailBallOpen b j₀ (m + 1) : Set (M (j₀ + (m + 1)))) := fun m => by
@@ -93,13 +95,13 @@ theorem tail_ball_system_map_apply
     change y ∈ Metric.ball (b ((j₀ + m) + 1)) ((2 : ℝ) ^ (m + 1))
     exact tail_ball_image (I := I) b Ψ hbase g hnorm j₀ m (D₀ m 1) hy
   have hm := SmoothSeqSystem.ofPartialDiffeomorphs_map_apply
-    (tailBallOpen b j₀) (fun m => chainComp Ψ (j₀ + m) 1)
+    (tailBallOpen b j₀) (fun m => DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp Ψ (j₀ + m) 1)
     (fun m => hU m 1) hmap n k x
   exact (congrArg (cast (congrArg M (Nat.add_assoc j₀ n k).symm)) hm).trans
-    (chainComp_shift_apply Ψ j₀ n k x)
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp_shift_apply Ψ j₀ n k x)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [∀ j, SigmaCompactSpace (M j)] in
 theorem tail_ball_system_invIncl_incl
     (b : ∀ j, M j)
@@ -109,9 +111,9 @@ theorem tail_ball_system_invIncl_incl
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k)))
     (n k : ℕ) (x : tailBallOpen b j₀ n) :
     letI : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
@@ -120,7 +122,7 @@ theorem tail_ball_system_invIncl_incl
         ((Function.invFun (S.toSeqSystem.incl (n + k))
             (S.toSeqSystem.incl n x) : tailBallOpen b j₀ (n + k)) :
           M (j₀ + (n + k))) =
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k :
         M (j₀ + n) → M ((j₀ + n) + k)) x := by
   let : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
   let S := tailBallSystem (I := I) b Ψ hbase g hnorm j₀ D₀
@@ -128,8 +130,8 @@ theorem tail_ball_system_invIncl_incl
   exact (congrArg (cast (congrArg M (Nat.add_assoc j₀ n k).symm)) hv).trans
     (tail_ball_system_map_apply b Ψ hbase g hnorm j₀ D₀ n k x)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 omit [∀ j, SigmaCompactSpace (M j)] in
 theorem tail_ball_system_map_center_succ
@@ -140,9 +142,9 @@ theorem tail_ball_system_map_center_succ
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k)))
     (n : ℕ) :
     letI : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
@@ -151,7 +153,7 @@ theorem tail_ball_system_map_center_succ
   let _ : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
   let hU := fun m => tail_ball_source (I := I) b Ψ g j₀ m (D₀ m)
   let hmap : ∀ m,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + m) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + m) 1 :
         M (j₀ + m) → M (j₀ + (m + 1))) ''
           (tailBallOpen b j₀ m : Set (M (j₀ + m))) ⊆
         (tailBallOpen b j₀ (m + 1) : Set (M (j₀ + (m + 1)))) := fun m => by
@@ -161,18 +163,18 @@ theorem tail_ball_system_map_center_succ
   have hF :
       (tailBallSystem (I := I) b Ψ hbase g hnorm j₀ D₀).toSeqSystem.map
           (Nat.le_succ n) =
-        PartialDiffeomorph.opensMap
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n) := by
+        DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n) := by
     unfold tailBallSystem chainBallSystem SmoothSeqSystem.ofPartialDiffeomorphs
     apply SmoothSeqSystem.ofSucc_map_succ
   rw [hF]
   apply Subtype.ext
-  change (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+  change (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
     M (j₀ + n) → M ((j₀ + n) + 1)) (b (j₀ + n)) = b (j₀ + (n + 1))
-  exact chainComp_base (I := I) (Mf := M) Ψ b hbase (j₀ + n) 1
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp_base (I := I) (Mf := M) Ψ b hbase (j₀ + n) 1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 omit [∀ j, SigmaCompactSpace (M j)] in
 theorem tail_ball_system_map_center
@@ -183,9 +185,9 @@ theorem tail_ball_system_map_center
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k)))
     (n : ℕ) :
     letI : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
@@ -210,8 +212,8 @@ theorem tail_ball_system_map_center
         _ = tailCenter b j₀ (n + 1) :=
           tail_ball_system_map_center_succ (I := I) b Ψ hbase g hnorm j₀ D₀ n
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 omit [∀ j, SigmaCompactSpace (M j)] in
 theorem tail_ball_system_incl_center
@@ -222,9 +224,9 @@ theorem tail_ball_system_incl_center
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k)))
     (n : ℕ) :
     letI : ∀ m, Nonempty (tailBallOpen b j₀ m) := fun m => tail_ball_nonempty b j₀ m
@@ -245,8 +247,8 @@ theorem tail_ball_system_incl_center
           S.toSeqSystem.incl_comp (Nat.le_succ n) (tailCenter b j₀ n)
         _ = S.toSeqSystem.incl 0 (tailCenter b j₀ 0) := ih
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 omit [∀ j, SigmaCompactSpace (M j)] in
 theorem tail_ball_system_step_range_compact
@@ -258,9 +260,9 @@ theorem tail_ball_system_step_range_compact
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ) (hj₀ : 1 ≤ j₀)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k))) :
     letI : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
     ∀ n, ∃ K : Set (tailBallOpen b j₀ (n + 1)), IsCompact K ∧
@@ -270,7 +272,7 @@ theorem tail_ball_system_step_range_compact
   let _ : ∀ n, Nonempty (tailBallOpen b j₀ n) := fun n => tail_ball_nonempty b j₀ n
   let hU := fun n => tail_ball_source (I := I) b Ψ g j₀ n (D₀ n)
   let hmap : ∀ n,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M (j₀ + (n + 1))) ''
           (tailBallOpen b j₀ n : Set (M (j₀ + n))) ⊆
         (tailBallOpen b j₀ (n + 1) : Set (M (j₀ + (n + 1)))) := fun n => by
@@ -278,7 +280,7 @@ theorem tail_ball_system_step_range_compact
     change y ∈ Metric.ball (b ((j₀ + n) + 1)) ((2 : ℝ) ^ (n + 1))
     exact tail_ball_image (I := I) b Ψ hbase g hnorm j₀ n (D₀ n 1) hy
   intro n
-  let Φ := chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1
+  let Φ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1
   let C : Set (M (j₀ + n)) := Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ n)
   let K : Set (tailBallOpen b j₀ (n + 1)) := Subtype.val ⁻¹' ((Φ : M (j₀ + n) → _) '' C)
   refine ⟨K, ?_, ?_⟩
@@ -315,7 +317,7 @@ theorem tail_ball_system_step_range_compact
   · have hF :
         (tailBallSystem (I := I) b Ψ hbase g hnorm j₀ D₀).toSeqSystem.map
             (Nat.le_succ n) =
-          PartialDiffeomorph.opensMap Φ (hmap n) := by
+          DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap Φ (hmap n) := by
       unfold tailBallSystem chainBallSystem SmoothSeqSystem.ofPartialDiffeomorphs
       apply SmoothSeqSystem.ofSucc_map_succ
     rw [hF]
@@ -324,8 +326,8 @@ theorem tail_ball_system_step_range_compact
       (Φ : M (j₀ + n) → M ((j₀ + n) + 1)) '' C)
     exact ⟨x, Metric.mem_closedBall.mpr (Metric.mem_ball.mp x.property).le, rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem tail_ball_system_metric_cocycle
     (b : ∀ j, M j)
@@ -335,15 +337,15 @@ theorem tail_ball_system_metric_cocycle
     (hnorm : ∀ j (x : M j) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((g j).inner x v v)))
     (j₀ : ℕ)
-    (D₀ : ∀ n k, PartialDiffeomorphMetricApproximation (I := I)
+    (D₀ : ∀ n k, ApproximateIsometry.MetricApproximation.PartialDiffeomorphMetricApproximation (I := I)
       (Metric.closedBall (b (j₀ + n)) ((2 : ℝ) ^ (j₀ + n))) (1 / 2) 0
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k)
       (g (j₀ + n)) (g ((j₀ + n) + k)))
     (hU : ∀ n k,
       (ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n) : Set (M (j₀ + n))) ⊆
-        (chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source)
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) k).source)
     (hmap : ∀ n,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M (j₀ + (n + 1))) ''
           (ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n) : Set (M (j₀ + n))) ⊆
         (ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + (n + 1)) :
@@ -353,8 +355,8 @@ theorem tail_ball_system_metric_cocycle
     (hstep : ∀ n,
       let F : ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n) →
           ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + (n + 1)) :=
-        PartialDiffeomorph.opensMap
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
+        DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
       ∀ (x : ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n))
         (v w : TangentSpace I x),
         (gInf n).inner x v w =
@@ -370,10 +372,10 @@ theorem tail_ball_system_metric_cocycle
   let _ : ∀ n, Nonempty (V n) := fun n => tail_ball_nonempty b j₀ n
   let _ : ∀ n, SigmaCompactSpace (V n) := fun n =>
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (V n).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (V n).isOpen)
   let hV := fun n => tail_ball_source (I := I) b Ψ g j₀ n (D₀ n)
   let hmapV : ∀ n,
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
         M (j₀ + n) → M (j₀ + (n + 1))) '' (V n : Set (M (j₀ + n))) ⊆
           (V (n + 1) : Set (M (j₀ + (n + 1)))) := fun n => by
     intro y hy
@@ -382,18 +384,18 @@ theorem tail_ball_system_metric_cocycle
   let gTail : ∀ n, SmoothRiemannianMetric I (V n) :=
     tailMetric (I := I) b j₀ gInf
   have hstepV : ∀ n,
-      let F : V n → V (n + 1) := PartialDiffeomorph.opensMap
-        (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmapV n)
+      let F : V n → V (n + 1) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmapV n)
       ∀ (x : V n) (v w : TangentSpace I x),
         (gTail n).inner x v w =
           (gTail (n + 1)).inner (F x)
             (mfderiv I I F x v) (mfderiv I I F x w) := by
     intro n
     dsimp only
-    let Fbig : U n → U (n + 1) := PartialDiffeomorph.opensMap
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
-    let Fsmall : V n → V (n + 1) := PartialDiffeomorph.opensMap
-      (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmapV n)
+    let Fbig : U n → U (n + 1) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmap n)
+    let Fsmall : V n → V (n + 1) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1) (hmapV n)
     let inc : V n → U n := Opens.inclusion (tail_ball_le_large b j₀ n)
     let incNext : V (n + 1) → U (n + 1) :=
       Opens.inclusion (tail_ball_le_large b j₀ (n + 1))
@@ -409,31 +411,35 @@ theorem tail_ball_system_metric_cocycle
       have hbigDeriv :
           (mfderiv I I Fbig (inc x) (u : E) : E) =
             (mfderiv I I
-              (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+              (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
                 M (j₀ + n) → M ((j₀ + n) + 1))
               (inc x : M (j₀ + n)) (u : E) : E) :=
-        PartialDiffeomorph.opensMap_mfderiv
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
+        DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_mfderiv
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
           (hU n 1) (hmap n) (inc x) (u : E)
       have hsmallDeriv :
           (mfderiv I I Fsmall x u : E) =
             (mfderiv I I
-              (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
+              (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1 :
                 M (j₀ + n) → M ((j₀ + n) + 1))
               (x : M (j₀ + n)) u : E) :=
-        PartialDiffeomorph.opensMap_mfderiv
-          (chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
+        DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_mfderiv
+          (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.chainComp (I := I) (Mf := M) Ψ (j₀ + n) 1)
           (hV n 1) (hmapV n) x u
       exact hbigDeriv.trans hsmallDeriv.symm
     change (gInf n).inner (inc x) vBig wBig =
       (gInf (n + 1)).inner (incNext (Fsmall x))
         (mfderiv I I Fsmall x v) (mfderiv I I Fsmall x w)
-    rw [← hpoint, ← hderiv v, ← hderiv w]
-    exact hbig
+    exact hbig.trans
+      ((congrArg (fun y : U (n + 1) =>
+        (gInf (n + 1)).inner y
+          (mfderiv I I Fbig (inc x) vBig) (mfderiv I I Fbig (inc x) wBig)) hpoint).trans
+        (congrArg₂ (fun a b : E => (gInf (n + 1)).inner (incNext (Fsmall x)) a b)
+          (hderiv v) (hderiv w)))
   change (chainBallSystem (I := I) j₀ V Ψ hV hmapV).MetricCocycle gTail
   exact chain_metric_cocycle (I := I) j₀ V Ψ hV hmapV gTail hstepV
 
 end ApproxData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.BallSystem

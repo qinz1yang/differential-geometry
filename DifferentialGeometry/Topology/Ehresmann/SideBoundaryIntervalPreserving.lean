@@ -1,24 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+module
 
-/-!
-# Side-boundary transport and trivialization preserving the side function
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
-Additions to `SideBoundaryInterval.lean` (frozen, untouched) for the LFR28 rim-product clause
-(lane ASM-L1b): the flow of `exists_sideBoundary_transport` lifts the base field
-`(ζ(P) κ(χ_r ∘ B), 0)` through `Q = (P, χ_r ∘ B)`, so it preserves `χ_r ∘ B` everywhere; `χ_r` is
-strictly monotone on `[-r/2, r/2]`, hence the flow preserves `B` itself on `{|B| < r/2}`.
-
-* `sideProfile_monotone`, `sideProfile_strictMonoOn`, `eq_of_sideProfile_eq`: `χ_r` is monotone,
-  and strictly monotone on `[-r/2, r/2]` (from the existing
-  `DifferentialGeometry.Analysis.smoothTransition_strictMonoOn`).
-* `exists_sideBoundary_transport_preserving`: the transport, exporting the invariance of `χ_r ∘ B`
-  and translating `P` already on `{B ≥ -r/4}` (profile plateau `[χ_r(-r/4), 1/2]`).
-* `exists_sideBoundary_interval_trivialization_preserving`: the interval trivialization `Θ`, with
-  moreover `B (Θ (x, t)) = B x` for `B x < r'` (some `r' > 0`), and its underlying flow `D` on an
-  open `U` containing the fibre exported: `Θ (x, t) = D t x`, `P (D t z) = t` for `P z = 0`,
-  `B z ≥ -r'` (also on the far side of `{B = 0}`), `B (D t z) = B z` for `|B z| < r'`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -30,37 +14,19 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Analysis.ODE
+open DifferentialGeometry.Analysis.Calculus
 
 section Profile
 
-theorem sideProfile_monotone {r : ℝ} (hr : 0 < r) {u v : ℝ} (huv : u ≤ v) :
-    sideProfile r u ≤ sideProfile r v := by
-  unfold sideProfile
-  have h := Real.smoothTransition.monotone
-    (show u / r + 1 / 2 ≤ v / r + 1 / 2 by
-      have := div_le_div_of_nonneg_right huv hr.le
-      linarith)
-  linarith
+private theorem sideProfile_monotone {r : ℝ} (hr : 0 < r) {u v : ℝ} (huv : u ≤ v) :
+    sideProfile r u ≤ sideProfile r v :=
+  smoothSign_monotone hr huv
 
-theorem sideProfile_strictMonoOn {r : ℝ} (hr : 0 < r) :
-    StrictMonoOn (sideProfile r) (Icc (-(r / 2)) (r / 2)) := by
-  intro u hu v hv huv
-  unfold sideProfile
-  have hmem : ∀ w ∈ Icc (-(r / 2)) (r / 2), w / r + 1 / 2 ∈ Icc (0 : ℝ) 1 := by
-    intro w hw
-    have h1 : -(r / 2) / r ≤ w / r := div_le_div_of_nonneg_right hw.1 hr.le
-    have h2 : w / r ≤ (r / 2) / r := div_le_div_of_nonneg_right hw.2 hr.le
-    rw [neg_div, div_div_cancel_left' hr.ne'] at h1
-    rw [div_div_cancel_left' hr.ne'] at h2
-    constructor <;> linarith
-  have h := DifferentialGeometry.Analysis.smoothTransition_strictMonoOn (hmem u hu) (hmem v hv)
-    (show u / r + 1 / 2 < v / r + 1 / 2 by
-      have := div_lt_div_of_pos_right huv hr
-      linarith)
-  linarith
+private theorem sideProfile_strictMonoOn {r : ℝ} (hr : 0 < r) :
+    StrictMonoOn (sideProfile r) (Icc (-(r / 2)) (r / 2)) :=
+  smoothSign_strictMonoOn hr
 
-/-- Equal profiles at two points, one of them in the band `|u| < r/2`, force equality. -/
-theorem eq_of_sideProfile_eq {r : ℝ} (hr : 0 < r) {u v : ℝ} (hu : |u| < r / 2)
+private theorem eq_of_sideProfile_eq {r : ℝ} (hr : 0 < r) {u v : ℝ} (hu : |u| < r / 2)
     (h : sideProfile r v = sideProfile r u) : v = u := by
   have hlt : sideProfile r u < 1 / 2 := by
     have hu' := abs_lt.mp hu
@@ -92,11 +58,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **Side-boundary transport preserving the side function.** The hypotheses of
-`exists_sideBoundary_transport`; the flow `D` (built in the same way, with the profile plateau
-`[χ_r(-r/4), 1/2]` instead of `[0, 1/2]`) moreover preserves `χ_r ∘ B` everywhere and translates
-`P` on `{B ≥ -r/4} ∩ P⁻¹[a₀, b₀]`. -/
-theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
+private theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
     {a₁ a₀ b₀ b₁ r : ℝ} (ha : a₁ < a₀) (hab : a₀ ≤ b₀) (hb : b₀ < b₁) (hr : 0 < r)
     (hC : IsCompact {x | P x ∈ Icc a₁ b₁ ∧ -r ≤ B x})
@@ -113,22 +75,28 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
       ∀ x, -(r / 4) ≤ B x → P x ∈ Icc a₀ b₀ → ∀ t ∈ Icc a₀ b₀, P (D (t - P x) x) = t := by
   classical
   set c₀ : ℝ := sideProfile r (-(r / 4)) with hc₀def
-  have hc₀lo : -(1 / 2) < c₀ := by
-    have h1 : 0 < Real.smoothTransition (-(r / 4) / r + 1 / 2) :=
-      Real.smoothTransition.pos_of_pos (by
-        rw [neg_div, div_div_cancel_left' hr.ne']
-        norm_num)
+  have hc₀bounds : -(1 / 2) < c₀ ∧ c₀ < 1 / 2 := by
     rw [hc₀def]
-    unfold sideProfile
-    linarith
-  have hc₀hi : c₀ < 1 / 2 := by
-    have h1 : Real.smoothTransition (-(r / 4) / r + 1 / 2) < 1 :=
-      Real.smoothTransition.lt_one_of_lt_one (by
-        rw [neg_div, div_div_cancel_left' hr.ne']
-        norm_num)
-    rw [hc₀def]
-    unfold sideProfile
-    linarith
+    have hneg : smoothSign r (-(r / 4)) < 0 := by
+      have h := smoothSign_strictMonoOn hr
+        (show -(r / 4) ∈ Icc (-(r / 2)) (r / 2) from ⟨by linarith, by linarith⟩)
+        (show (0 : ℝ) ∈ Icc (-(r / 2)) (r / 2) from ⟨by linarith, by linarith⟩)
+        (show -(r / 4) < 0 by linarith)
+      rwa [smoothSign_zero r] at h
+    have hpos : -(1 / 2) < smoothSign r (-(r / 4)) := by
+      have h := smoothSign_strictMonoOn hr
+        (show -(r / 2) ∈ Icc (-(r / 2)) (r / 2) from ⟨le_rfl, by linarith⟩)
+        (show -(r / 4) ∈ Icc (-(r / 2)) (r / 2) from ⟨by linarith, by linarith⟩)
+        (show -(r / 2) < -(r / 4) by linarith)
+      rwa [smoothSign_eq_neg_half hr le_rfl] at h
+    constructor
+    · exact hpos
+    · calc
+        sideProfile r (-(r / 4)) = smoothSign r (-(r / 4)) := rfl
+        _ < 0 := hneg
+        _ < 1 / 2 := by norm_num
+  have hc₀lo : -(1 / 2) < c₀ := hc₀bounds.1
+  have hc₀hi : c₀ < 1 / 2 := hc₀bounds.2
   set η : ℝ := min (a₀ - a₁) (b₁ - b₀) / 3 with hηdef
   have hη0 : 0 < η := by
     rw [hηdef]
@@ -178,7 +146,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
       exact hw
     rw [Metric.mem_closedBall, Real.dist_eq, abs_le] at h
     constructor <;> linarith [h.1, h.2]
-  -- the base field on `ℝ × ℝ`
   let Z : (y : ℝ × ℝ) → TangentSpace 𝓘(ℝ, ℝ × ℝ) y := fun y => (ζ y.1 * κ y.2, (0 : ℝ))
   have hZs : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ).tangent ∞
       (fun y ↦ (⟨y, Z y⟩ : TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) :=
@@ -198,7 +165,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
   have hZc : IsCompact (tsupport Z) :=
     (ζb.hasCompactSupport.isCompact.prod κb.hasCompactSupport.isCompact).of_isClosed_subset
       (isClosed_tsupport Z) hZsupp
-  -- the map `Q = (P, χ ∘ B)`
   let Q : M → ℝ × ℝ := fun x => (P x, χ (B x))
   have hχB : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => χ (B x)) := hχ.contMDiff.comp hB
   have hQ : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ Q := hP.prodMk_space hχB
@@ -213,7 +179,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     intro x v
     rw [mfderiv_apply_snd_of_prodSpace (hQd x) v]
     exact mvfderiv_comp_real (hBd x) ((hχ.differentiable (by simp)) (B x)) v
-  -- where the base field can be nonzero
   have hfar : ∀ x, Q x ∈ tsupport Z → P x ∈ Icc a₁ b₁ ∧ -(r / 2) < B x := by
     intro x hx
     obtain ⟨h1, h2⟩ := hZsupp hx
@@ -223,7 +188,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     change (c₀ - 1 / 2) / 2 ≤ sideProfile r (B x) at h3
     rw [sideProfile_of_le hr (not_lt.mp hcon)] at h3
     linarith
-  -- local lifts
   have Hloc : ∀ x₀ : M, ∃ U ∈ 𝓝 x₀, ∃ Xloc : (x : M) → TangentSpace I x,
       ContMDiffOn I I.tangent ∞ (fun x : M ↦ (⟨x, Xloc x⟩ : TangentBundle I M)) U ∧
       (∀ x ∈ U, mfderiv I 𝓘(ℝ, ℝ × ℝ) Q x (Xloc x) = Z (Q x)) ∧
@@ -240,7 +204,7 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
             (fun y ↦ (⟨y, W y⟩ : TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) :=
           contMDiff_vectorSpace_iff_contDiff.mpr
             (((hζ.comp contDiff_fst).mul (hκ.comp (hχ.comp contDiff_snd))).prodMk contDiff_const)
-        obtain ⟨U, hU, Xl, hXl, hrelG, hzeroG⟩ := exists_local_smoothDerivativeLift_of_surjective
+        obtain ⟨U, hU, Xl, hXl, hrelG, hzeroG⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective
           G hG W hW x₀ (hsPB x₀ hPx₀ hsmall)
         refine ⟨U, hU, Xl, hXl, fun x hx => ?_, fun x hx h => hzeroG x hx h⟩
         have hG1 : (mfderiv I 𝓘(ℝ, ℝ × ℝ) G x (Xl x)).1 = mfderiv I 𝓘(ℝ, ℝ) P x (Xl x) :=
@@ -261,7 +225,7 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
         have hW' : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
             (fun s ↦ (⟨s, W' s⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) :=
           contMDiff_vectorSpace_iff_contDiff.mpr (hζ.mul contDiff_const)
-        obtain ⟨U, hU, Xl, hXl, hrelP, hzeroP⟩ := exists_local_smoothDerivativeLift_of_surjective
+        obtain ⟨U, hU, Xl, hXl, hrelP, hzeroP⟩ := DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective
           P hP W' hW' x₀ (hsP x₀ hPx₀ (by linarith))
         have hopen : IsOpen {x : M | r / 2 < B x} := isOpen_lt continuous_const hB.continuous
         refine ⟨U ∩ {x | r / 2 < B x}, inter_mem hU (hopen.mem_nhds (by
@@ -332,7 +296,6 @@ theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     rw [hfl]
     ring
 
-
 end Core
 
 section Trivialization
@@ -343,19 +306,6 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 open DifferentialGeometry.Manifold.RegularLevel
 
-/-- **Proper submersions with a side boundary are trivial over intervals, preserving `B` near the
-side boundary.** The conclusion of `exists_sideBoundary_interval_trivialization`, and moreover:
-for some `r' > 0`, `B (Θ (x, t)) = B x` whenever `B x < r'`; `Θ` is the restriction of a smooth
-flow `D` of diffeomorphisms of an open `U ⊇ F₀` (`Θ (x, t) = D t x`) which translates `P` on
-`{P = 0, B ≥ -r'}` (also beyond the side boundary) and preserves `B` on `{|B| < r'}`.
-
-The original statement: Let `P` be a
-submersion on `Ω = {a < P < b, B ≥ 0}`, also on its side boundary (`(P, B)` a submersion along
-`{B = 0}`), and proper on `{B ≥ 0}` over `(a, b)`. For `0 ∈ (a₀, b₀)`, `[a₀, b₀] ⊂ (a, b)`, the
-fibre `F₀ = {P = 0, B ≥ 0}` (lane SUB-BDY's manifold-with-boundary structure) gives a smooth
-injective map `Θ : F₀ × (a₀, b₀) → Y` over the identity of `(a₀, b₀)`, equal to the inclusion on
-`F₀ × {0}`, whose image is `{a₀ < P < b₀, B ≥ 0}` and whose inverse is `y ↦ (R y, P y)` for a map
-`R` smooth on an open neighbourhood of that set. -/
 theorem exists_sideBoundary_interval_trivialization_preserving {d : ℕ}
     (hdim : Module.finrank ℝ E = d + 1 + Module.finrank ℝ ℝ)
     {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B) {a b : ℝ}
@@ -397,7 +347,7 @@ theorem exists_sideBoundary_interval_trivialization_preserving {d : ℕ}
     (by linarith : a < a₁) (by linarith : b₁ < b) hreg hregb hprop
   let U₀ : TopologicalSpace.Opens Y := ⟨U, hUo⟩
   have : SigmaCompactSpace U₀ := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I hUo)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I hUo)
   have hP' : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : U₀ => P x) := hP.comp contMDiff_subtype_val
   have hB' : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : U₀ => B x) := hB.comp contMDiff_subtype_val
   have hC' : IsCompact {x : U₀ | P x ∈ Icc a₁ b₁ ∧ -r ≤ B x} := by
@@ -500,7 +450,6 @@ theorem exists_sideBoundary_interval_trivialization_preserving {d : ℕ}
         Subtype.ext hRy
       rw [hi, hDapp, neg_add_cancel, hD0]
       rfl
-
 
 end Trivialization
 

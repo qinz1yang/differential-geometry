@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+module
 
-open DifferentialGeometry.PDE.RicciFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
+
+public section
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
 
@@ -19,40 +23,35 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 theorem kappa_noncollapsed_below_scale_mono
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {kappa rho rho' : Real}
-    (hS : KappaNoncollapsedBelowScale S kappa rho)
+    (hS : Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho)
     (hrho' : 0 < rho') (hscale : rho' ≤ rho) :
-    KappaNoncollapsedBelowScale S kappa rho' := by
-  refine ⟨hrho', ?_⟩
-  intro t B hBrho' hB
-  exact hS.2 t B (hBrho'.trans hscale) hB
+    Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho' :=
+  ⟨hrho', fun t B hBrho' hB => hS.2 t B (hBrho'.trans hscale) hB⟩
 
 theorem kappa_noncollapsed_below_scale_of_kappa_le
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {kappa kappa' rho : Real}
-    (hS : KappaNoncollapsedBelowScale S kappa' rho)
+    (hS : Noncollapsing.KappaNoncollapsedBelowScale S D kappa' rho)
     (hkappa : 0 < kappa) (hkappa_le : kappa ≤ kappa') :
-    KappaNoncollapsedBelowScale S kappa rho := by
-  refine ⟨hS.1, ?_⟩
-  intro t B hBrho hB
-  rcases hS.2 t B hBrho hB with ⟨_, hvol⟩
-  refine ⟨hkappa, ?_⟩
-  exact (mul_le_mul' (ENNReal.ofReal_le_ofReal hkappa_le) le_rfl).trans hvol
+    Noncollapsing.KappaNoncollapsedBelowScale S D kappa rho :=
+  ⟨hS.1, fun t B hBrho hB =>
+    ⟨hkappa, (mul_le_mul' (ENNReal.ofReal_le_ofReal hkappa_le) le_rfl).trans
+      (hS.2 t B hBrho hB).2⟩⟩
 
 theorem no_local_collapsing_mono
-    {S : SolutionOn (I := I) (M := M) D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {rho rho' : Real}
-    (hS : NoLocalCollapsing S rho)
+    (hS : Noncollapsing.NoLocalCollapsing S D rho)
     (hrho' : 0 < rho') (hscale : rho' ≤ rho) :
-    NoLocalCollapsing S rho' := by
-  rcases hS with ⟨kappa, hkappa, hbelow⟩
-  exact ⟨kappa, hkappa,
-    kappa_noncollapsed_below_scale_mono hbelow hrho' hscale⟩
+    Noncollapsing.NoLocalCollapsing S D rho' :=
+  let ⟨kappa, hkappa, hbelow⟩ := hS
+  ⟨kappa, hkappa, kappa_noncollapsed_below_scale_mono hbelow hrho' hscale⟩
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

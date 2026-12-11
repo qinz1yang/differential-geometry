@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedContractedBianchi
-import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacianRicci
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedContractedBianchi
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianRicci
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacianTensorNorm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,9 +21,9 @@ open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -39,29 +42,29 @@ omit [SigmaCompactSpace M] in
 theorem gradientRicciSoliton_nablaHess_eq_neg_nablaRic
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
     (h : gradientRicciSoliton (I := I) g f σ) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Ric := metricRicci (I := I) (M := M) g
-    let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
     nablaHessSec (I := I) cov hcov f f.contMDiff = -nablaRic := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Hess := hessianSec (I := I) cov hcov f f.contMDiff
   let Ric := metricRicci (I := I) (M := M) g
   let nablaHess := nablaHessSec (I := I) cov hcov f f.contMDiff
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   have hmc : IsMetricCompatible (I := I) cov g := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
-  have hfield : Hess + Ric = (σ / 2) • metricTensorField (I := I) g := by
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
+  have hfield : Hess + Ric = (σ / 2) • MetricCompatibility.Tensor.metricTensorField (I := I) g := by
     apply ContMDiffSection.ext
     intro x
     ext slots
@@ -71,16 +74,16 @@ theorem gradientRicciSoliton_nablaHess_eq_neg_nablaRic
     rw [hslots]
     change Hess x (vec2 (I := I) (slots 0) (slots 1)) +
         Ric x (vec2 (I := I) (slots 0) (slots 1)) =
-      (σ / 2) * metricTensorField (I := I) g x
+      (σ / 2) * MetricCompatibility.Tensor.metricTensorField (I := I) g x
         (vec2 (I := I) (slots 0) (slots 1))
-    rw [metricTensorField_apply]
+    rw [MetricCompatibility.Tensor.metricTensorField_apply]
     change Hess x (vec2 (I := I) (slots 0) (slots 1)) +
         metricRicciAt (I := I) (M := M) g x
           (vec2 (I := I) (slots 0) (slots 1)) =
       (σ / 2) * g.inner x (slots 0) (slots 1)
     rw [metricRicciAt_apply_eq_ricciTensor]
     rw [hessSec_inner_cov (I := I) cov hcov g hmc f f.contMDiff x]
-    rw [show cov = LeviCivita (I := I) g by rfl]
+    rw [show cov = leviCivitaConnection (I := I) g by rfl]
     rw [show (fun y : M => gradientFun (I := I) g f y) =
         fun y : M => gradFun (I := I) g f y by
       funext y
@@ -88,19 +91,19 @@ theorem gradientRicciSoliton_nablaHess_eq_neg_nablaRic
     rw [← hessFun_eq_cov_local (I := I) g isOpen_univ
       f.contMDiff.contMDiffOn (mem_univ x)]
     simpa [add_comm] using h x (slots 0) (slots 1)
-  have hHessReal : TotalNabla0SRealizes (I := I) 2 cov Hess nablaHess := by
+  have hHessReal : TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 2 cov Hess nablaHess := by
     simpa [Hess, nablaHess, nablaHessSec] using
-      (totalNabla0S_realizes (I := I) 2 cov Hess
-        (totalNabla0S_regularity (I := I) 2 cov hcov Hess))
-  have hRicReal : TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic := by
-    exact totalNabla0S_realizes (I := I) 2 cov Ric _
-  have hMetricReal : TotalNabla0SRealizes (I := I) 2 cov
-      (metricTensorField (I := I) g) 0 :=
-    zero_realizes_metric (I := I) cov g hmc
+      (TensorNabla.Iterated.totalNabla0S_realizes (I := I) 2 cov Hess
+        (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Hess))
+  have hRicReal : TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic := by
+    exact TensorNabla.Iterated.totalNabla0S_realizes (I := I) 2 cov Ric _
+  have hMetricReal : TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 2 cov
+      (MetricCompatibility.Tensor.metricTensorField (I := I) g) 0 :=
+    MetricCompatibility.Tensor.zero_realizes_metric (I := I) cov g hmc
   have hleft := hHessReal.add hRicReal
   have hright := hMetricReal.smul (σ / 2)
   rw [hfield] at hleft
-  have heq := totalNabla0SRealizes_unique (I := I) hleft hright
+  have heq := TensorNabla.Naturality.totalNabla0SRealizes_unique (I := I) hleft hright
   have hzero : nablaHess + nablaRic = 0 := by
     simpa only [smul_zero] using heq
   dsimp only
@@ -112,36 +115,36 @@ theorem gradientRicciSoliton_nablaRic_comm
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
     (h : gradientRicciSoliton (I := I) g f σ) (x : M)
     (X Y Z : TangentSpace I x) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Rm13 := CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
     let Ric := metricRicci (I := I) (M := M) g
-    let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
     nablaRic x (vec3 (I := I) X Y Z) -
         nablaRic x (vec3 (I := I) Y X Z) =
       Rm13 x (duSec (I := I) f f.contMDiff x) (vec3 (I := I) X Y Z) := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Rm13 := CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   let nablaHess := nablaHessSec (I := I) cov hcov f f.contMDiff
   have hRm13 : rm13RealizesConnection (I := I) cov Rm13 :=
     rm13Section_realizes (I := I) (M := M) (cov := cov) (hcov := hcov)
   have hNabla2 := nablaHess_realizes (I := I) cov hcov f f.contMDiff x
-  have hcomm := oneFormThirdCovDerivCommAt_of_leviCivita
+  have hcomm := oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
     (I := I) g Rm13 (duSec (I := I) f f.contMDiff)
       (hessianSec (I := I) cov hcov f f.contMDiff)
       (duSec (I := I) f f.contMDiff x) (nablaHess x)
-      (by simpa [cov, LeviCivita] using hRm13) rfl hNabla2 X Y Z
+      (by simpa [cov, leviCivitaConnection] using hRm13) rfl hNabla2 X Y Z
   have hderiv := gradientRicciSoliton_nablaHess_eq_neg_nablaRic
     (I := I) (M := M) h
   have hpoint : nablaHess x = -nablaRic x := by
@@ -151,39 +154,39 @@ theorem gradientRicciSoliton_nablaRic_comm
   change nablaRic x (vec3 (I := I) X Y Z) -
       nablaRic x (vec3 (I := I) Y X Z) =
     Rm13 x (duSec (I := I) f f.contMDiff x) (vec3 (I := I) X Y Z)
-  simp only [Tensor0SSpace.neg_apply] at hcomm
+  simp only [neg_apply] at hcomm
   linear_combination -hcomm
 
 omit [SigmaCompactSpace M] in
 private theorem gradientRicciSoliton_nablaRic_codazzi_field
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
     (h : gradientRicciSoliton (I := I) g f σ) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Ric := metricRicci (I := I) (M := M) g
-    let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-    let swapped := Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 3) 1) nablaRic
+    let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    let swapped := TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 3) 1) nablaRic
     let Rm04 := metricRm04 (I := I) (M := M) g
-    let rotatedRm := Tensor0SField.domDomCongr ∞ rmGradSlots Rm04
+    let rotatedRm := TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ rmGradSlots Rm04
     let gradSection := gradG (I := I) g f
     nablaRic + (-1 : Real) • swapped =
-      partialEval0SField (I := I) rotatedRm gradSection := by
-  let cov := LeviCivita (I := I) g
+      Bochner.Tensor.Norm.partialEval0SField (I := I) rotatedRm gradSection := by
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-  let swapped := Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 3) 1) nablaRic
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let swapped := TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 3) 1) nablaRic
   let Rm13 := CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
   let Rm04 := metricRm04 (I := I) (M := M) g
-  let rotatedRm := Tensor0SField.domDomCongr ∞ rmGradSlots Rm04
+  let rotatedRm := TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ rmGradSlots Rm04
   let gradSection := gradG (I := I) g f
   apply ContMDiffSection.ext
   intro x
@@ -194,13 +197,13 @@ private theorem gradientRicciSoliton_nablaRic_codazzi_field
   rw [hslots]
   change (nablaRic x + (-1 : Real) • swapped x)
       (vec3 (I := I) (slots 0) (slots 1) (slots 2)) =
-    partialEval0SField (I := I) rotatedRm gradSection x
+    Bochner.Tensor.Norm.partialEval0SField (I := I) rotatedRm gradSection x
       (vec3 (I := I) (slots 0) (slots 1) (slots 2))
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
-    partialEval0SField_apply, tensor0S_curry_apply_cons]
+  rw [add_apply, TensorField.Tensor0SSpace.smul_apply,
+    Bochner.Tensor.Norm.partialEval0SField_apply, tensor0S_curry_apply_cons]
   dsimp only [swapped, rotatedRm]
-  rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-    Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
+  rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply,
+    TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply]
   simp only [smul_eq_mul, neg_mul, one_mul]
   have hswap :
       (fun q : Fin 3 => vec3 (I := I) (slots 0) (slots 1) (slots 2)
@@ -226,20 +229,19 @@ private theorem gradientRicciSoliton_nablaRic_codazzi_field
   have hRm13 : rm13RealizesConnection (I := I) cov Rm13 :=
     rm13Section_realizes (I := I) (M := M) (cov := cov) (hcov := hcov)
   have hRm04 : rm04RealizesConnection (I := I) g cov Rm04 := by
-    simpa [Rm04, metricRm04, cov, LeviCivita, metricCov] using
-      (rm04Section_realizes (I := I) (M := M) g cov hcov)
+    exact rm04Section_realizes (I := I) (M := M) g cov hcov
   have hLower := rm04LowersRm13At_of_realizes
     (I := I) g cov Rm13 Rm04 hRm13 hRm04 x
   have hdu : duSec (I := I) f f.contMDiff x =
-      dualToCotangent (I := I)
-        ((tangentFlatLinear (I := I) g x) (gradSection x)) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (gradSection x)) := by
     change differential1FormFun (I := I) f x =
-      dualToCotangent (I := I)
-        ((tangentFlatLinear (I := I) g x) (gradFun (I := I) g f x))
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (gradFun (I := I) g f x))
     exact differential1FormFun_eq_metric_dual_gradientFun (I := I) g f x
   rw [hdu] at hcomm
   have hlower := hLower (slots 0) (slots 1) (slots 2) (gradSection x)
-  simpa [cov, hcov, Ric, nablaRic, Rm13, Rm04] using hcomm.trans hlower.symm
+  exact hcomm.trans hlower.symm
 
 omit [SigmaCompactSpace M] in
 omit [SigmaCompactSpace M] in
@@ -247,62 +249,61 @@ private theorem gradientRicciSoliton_nabla2Ric_comm
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
     (h : gradientRicciSoliton (I := I) g f σ) (x : M)
     (D X Y Z : TangentSpace I x) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Ric := metricRicci (I := I) (M := M) g
-    let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-    let nabla2Ric := totalNabla0S (I := I) 3 cov nablaRic
-      (totalNabla0S_regularity (I := I) 3 cov hcov nablaRic)
+    let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    let nabla2Ric := TensorNabla.Iterated.totalNabla0S (I := I) 3 cov nablaRic
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 3 cov hcov nablaRic)
     let Rm04 := metricRm04 (I := I) (M := M) g
-    let nablaRm04 := totalNabla0S (I := I) 4 cov Rm04
-      (totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
+    let nablaRm04 := TensorNabla.Iterated.totalNabla0S (I := I) 4 cov Rm04
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
     let gradSection := gradG (I := I) g f
     nabla2Ric x (vec4 (I := I) D X Y Z) -
         nabla2Ric x (vec4 (I := I) D Y X Z) =
       nablaRm04 x (vec5 (I := I) D X Y Z (gradSection x)) +
         Rm04 x (vec4 (I := I) X Y Z (cov gradSection x D)) := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-  let nabla2Ric := totalNabla0S (I := I) 3 cov nablaRic
-    (totalNabla0S_regularity (I := I) 3 cov hcov nablaRic)
-  let swapped := Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 3) 1) nablaRic
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nabla2Ric := TensorNabla.Iterated.totalNabla0S (I := I) 3 cov nablaRic
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 3 cov hcov nablaRic)
+  let swapped := TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 3) 1) nablaRic
   let Rm04 := metricRm04 (I := I) (M := M) g
-  let nablaRm04 := totalNabla0S (I := I) 4 cov Rm04
-    (totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
-  let rotatedRm := Tensor0SField.domDomCongr ∞ rmGradSlots Rm04
-  let nablaRotatedRm := Tensor0SField.domDomCongr ∞
-    (frontExtendEquiv rmGradSlots) nablaRm04
+  let nablaRm04 := TensorNabla.Iterated.totalNabla0S (I := I) 4 cov Rm04
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
+  let rotatedRm := TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞ rmGradSlots Rm04
+  let nablaRotatedRm := TensorField.Coordinates.Field.Tensor0SField.domDomCongr ∞
+    (TensorNabla.Naturality.frontExtendEquiv rmGradSlots) nablaRm04
   let gradSection := gradG (I := I) g f
   obtain ⟨Dsec, hDsec⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x D
-  have hNablaRic : TotalNabla0SRealizes (I := I) 3 cov nablaRic nabla2Ric :=
-    totalNabla0S_realizes (I := I) 3 cov nablaRic _
-  have hNablaRm : TotalNabla0SRealizes (I := I) 4 cov Rm04 nablaRm04 :=
-    totalNabla0S_realizes (I := I) 4 cov Rm04 _
-  have hNablaRotated : TotalNabla0SRealizes (I := I) 4 cov
+  have hNablaRic : TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 3 cov nablaRic nabla2Ric :=
+    TensorNabla.Iterated.totalNabla0S_realizes (I := I) 3 cov nablaRic _
+  have hNablaRm : TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 4 cov Rm04 nablaRm04 :=
+    TensorNabla.Iterated.totalNabla0S_realizes (I := I) 4 cov Rm04 _
+  have hNablaRotated : TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 4 cov
       rotatedRm nablaRotatedRm := by
-    simpa [rotatedRm, nablaRotatedRm] using
-      (totalNabla0SRealizes_domDomCongr (I := I) cov rmGradSlots
-        Rm04 nablaRm04 hNablaRm)
+    exact TensorNabla.Naturality.totalNabla0SRealizes_domDomCongr (I := I) cov rmGradSlots
+      Rm04 nablaRm04 hNablaRm
   have hfield := gradientRicciSoliton_nablaRic_codazzi_field
     (I := I) (M := M) h
   have hder := congrArg
-    (fun A => nabla0SFun (I := I) 3 cov Dsec A x) hfield
-  rw [nabla0SFun_add (I := I), nabla0SFun_smul (I := I)] at hder
+    (fun A => TensorNabla.nabla0SFun (I := I) 3 cov Dsec A x) hfield
+  rw [TensorNabla.Iterated.nabla0SFun_add (I := I), TensorNabla.Iterated.nabla0SFun_smul (I := I)] at hder
   have hderEval := congrArg
     (fun A => A (vec3 (I := I) X Y Z)) hder
   have hleft :
-      nabla0SFun (I := I) 3 cov Dsec nablaRic x (vec3 (I := I) X Y Z) =
+      TensorNabla.nabla0SFun (I := I) 3 cov Dsec nablaRic x (vec3 (I := I) X Y Z) =
         nabla2Ric x (vec4 (I := I) D X Y Z) := by
     have hreal := hNablaRic Dsec x (vec3 (I := I) X Y Z)
     rw [hDsec] at hreal
@@ -314,9 +315,9 @@ private theorem gradientRicciSoliton_nabla2Ric_comm
     rw [hcons] at hreal
     exact hreal.symm
   have hswap :
-      nabla0SFun (I := I) 3 cov Dsec swapped x (vec3 (I := I) X Y Z) =
+      TensorNabla.nabla0SFun (I := I) 3 cov Dsec swapped x (vec3 (I := I) X Y Z) =
         nabla2Ric x (vec4 (I := I) D Y X Z) := by
-    have hperm := nabla0SFun_domDomCongr (I := I) cov Dsec
+    have hperm := TensorNabla.Naturality.nabla0SFun_domDomCongr (I := I) cov Dsec
       (Equiv.swap (0 : Fin 3) 1) nablaRic x (vec3 (I := I) X Y Z)
     have hreal := hNablaRic Dsec x (vec3 (I := I) Y X Z)
     rw [hDsec] at hreal
@@ -333,26 +334,26 @@ private theorem gradientRicciSoliton_nabla2Ric_comm
     rw [hcons] at hreal
     rw [hperm, hswapSlots]
     exact hreal.symm
-  have hrightTensor := nabla_partialEval0S (I := I) cov rotatedRm
+  have hrightTensor := Bochner.Tensor.Norm.nabla_partialEval0S (I := I) cov rotatedRm
     nablaRotatedRm hNablaRotated Dsec gradSection x
   have hright := congrArg
     (fun A => A (vec3 (I := I) X Y Z)) hrightTensor
   have hright' :
-      nabla0SFun (I := I) 3 cov Dsec
-          (partialEval0SField (I := I) rotatedRm gradSection) x
+      TensorNabla.nabla0SFun (I := I) 3 cov Dsec
+          (Bochner.Tensor.Norm.partialEval0SField (I := I) rotatedRm gradSection) x
           (vec3 (I := I) X Y Z) =
         nablaRm04 x (vec5 (I := I) D X Y Z (gradSection x)) +
           Rm04 x (vec4 (I := I) X Y Z (cov gradSection x D)) := by
     rw [hDsec] at hright
-    rw [Tensor0SSpace.add_apply, freezeFirstTwoArgs0S_apply,
+    rw [add_apply, freezeFirstTwoArgs0S_apply,
       tensor0S_curry_apply_cons] at hright
     dsimp only [nablaRotatedRm, rotatedRm] at hright
-    rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-      Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply] at hright
+    rw [TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply,
+      TensorField.Coordinates.Field.Tensor0SField.domDomCongr_apply, TensorField.Tensor0SSpace.domDomCongr_apply] at hright
     have hfirstSlots :
         (fun q : Fin 5 =>
           metricTraceInput (I := I) D (gradSection x) (vec3 (I := I) X Y Z)
-            (frontExtendEquiv rmGradSlots q)) =
+            (TensorNabla.Naturality.frontExtendEquiv rmGradSlots q)) =
           vec5 (I := I) D X Y Z (gradSection x) := by
       funext q
       fin_cases q <;> rfl
@@ -369,7 +370,7 @@ private theorem gradientRicciSoliton_nabla2Ric_comm
       nabla2Ric x (vec4 (I := I) D Y X Z) =
     nablaRm04 x (vec5 (I := I) D X Y Z (gradSection x)) +
       Rm04 x (vec4 (I := I) X Y Z (cov gradSection x D))
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply] at hderEval
+  rw [add_apply, TensorField.Tensor0SSpace.smul_apply] at hderEval
   rw [hleft, hswap, hright'] at hderEval
   simpa only [sub_eq_add_neg, smul_eq_mul, neg_one_mul] using hderEval
 
@@ -378,35 +379,35 @@ private theorem gradientRicciSoliton_hessian_scalar
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
     (h : gradientRicciSoliton (I := I) g f σ) (x : M)
     (X Y : TangentSpace I x) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let scalar : M -> Real := fun y => metricScalarAt (I := I) (M := M) g y
     let hscalar := metricScalar_smooth (I := I) (M := M) g
     let HessScalar := hessianSec (I := I) cov hcov scalar hscalar
     let Ric := metricRicci (I := I) (M := M) g
-    let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
     let gradSection := gradG (I := I) g f
     HessScalar x (vec2 (I := I) X Y) =
       2 * (nablaRic x (vec3 (I := I) X (gradSection x) Y) +
         Ric x (vec2 (I := I) (cov gradSection x X) Y)) := by
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let scalar : M -> Real := fun y => metricScalarAt (I := I) (M := M) g y
   let hscalar := metricScalar_smooth (I := I) (M := M) g
   let HessScalar := hessianSec (I := I) cov hcov scalar hscalar
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   let gradSection := gradG (I := I) g f
   have hfield : duSec (I := I) scalar hscalar =
-      (2 : Real) • partialEval0SField (I := I) Ric gradSection := by
+      (2 : Real) • Bochner.Tensor.Norm.partialEval0SField (I := I) Ric gradSection := by
     apply ContMDiffSection.ext
     intro y
     ext slots
@@ -418,9 +419,9 @@ private theorem gradientRicciSoliton_hessian_scalar
     rw [duSec_apply, ContMDiffSection.coe_smul, Pi.smul_apply]
     change differential1FormFun (I := I) scalar y
         (fun _ : Fin 1 => slots 0) =
-      (2 • partialEval0SField (I := I) Ric gradSection y)
+      (2 • Bochner.Tensor.Norm.partialEval0SField (I := I) Ric gradSection y)
         (fun _ : Fin 1 => slots 0)
-    rw [Tensor0SSpace.smul_apply, partialEval0SField_apply,
+    rw [TensorField.Tensor0SSpace.smul_apply, Bochner.Tensor.Norm.partialEval0SField_apply,
       tensor0S_curry_one_apply]
     change differential1FormFun (I := I) scalar y
         (fun _ : Fin 1 => slots 0) =
@@ -432,29 +433,30 @@ private theorem gradientRicciSoliton_hessian_scalar
   obtain ⟨Xsec, hXsec⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   have hder := congrArg
-    (fun A => nabla0SFun (I := I) 1 cov Xsec A x) hfield
-  rw [nabla0SFun_smul (I := I)] at hder
+    (fun A => TensorNabla.nabla0SFun (I := I) 1 cov Xsec A x) hfield
+  rw [TensorNabla.Iterated.nabla0SFun_smul (I := I)] at hder
   have hderEval := congrArg (fun A => A (fun _ : Fin 1 => Y)) hder
   have hleft :
-      nabla0SFun (I := I) 1 cov Xsec (duSec (I := I) scalar hscalar) x
+      TensorNabla.nabla0SFun (I := I) 1 cov Xsec (duSec (I := I) scalar hscalar) x
           (fun _ : Fin 1 => Y) =
         HessScalar x (vec2 (I := I) X Y) := by
     have hHess := hessianSec_realizesAt (I := I) cov hcov scalar hscalar x
     have hreal := hHess Xsec Y
-    simpa [nablaDuAt, hXsec, HessScalar] using hreal.symm
-  have hNablaRic : TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic :=
-    totalNabla0S_realizes (I := I) 2 cov Ric _
-  have hrightTensor := nabla_partialEval0S (I := I) cov Ric nablaRic
+    rw [hXsec] at hreal
+    exact hreal.symm
+  have hNablaRic : TensorNabla.Iterated.TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic :=
+    TensorNabla.Iterated.totalNabla0S_realizes (I := I) 2 cov Ric _
+  have hrightTensor := Bochner.Tensor.Norm.nabla_partialEval0S (I := I) cov Ric nablaRic
     hNablaRic Xsec gradSection x
   have hright := congrArg (fun A => A (fun _ : Fin 1 => Y)) hrightTensor
   have hright' :
-      nabla0SFun (I := I) 1 cov Xsec
-          (partialEval0SField (I := I) Ric gradSection) x
+      TensorNabla.nabla0SFun (I := I) 1 cov Xsec
+          (Bochner.Tensor.Norm.partialEval0SField (I := I) Ric gradSection) x
           (fun _ : Fin 1 => Y) =
         nablaRic x (vec3 (I := I) X (gradSection x) Y) +
           Ric x (vec2 (I := I) (cov gradSection x X) Y) := by
     rw [hXsec] at hright
-    rw [Tensor0SSpace.add_apply, freezeFirstTwoArgs0S_apply,
+    rw [add_apply, freezeFirstTwoArgs0S_apply,
       tensor0S_curry_one_apply] at hright
     have hfirst :
         metricTraceInput (I := I) X (gradSection x) (fun _ : Fin 1 => Y) =
@@ -463,7 +465,7 @@ private theorem gradientRicciSoliton_hessian_scalar
       fin_cases q <;> rfl
     rw [hfirst] at hright
     exact hright
-  rw [Tensor0SSpace.smul_apply, hleft, hright'] at hderEval
+  rw [TensorField.Tensor0SSpace.smul_apply, hleft, hright'] at hderEval
   exact hderEval
 
 omit [SigmaCompactSpace M] in
@@ -475,50 +477,47 @@ private theorem gradientRicciSoliton_trace_nablaRm
     (horth : ∀ i j : Idx,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0)
     (v w : TangentSpace I x) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Rm04 := metricRm04 (I := I) (M := M) g
-    let nablaRm04 := totalNabla0S (I := I) 4 cov Rm04
-      (totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
+    let nablaRm04 := TensorNabla.Iterated.totalNabla0S (I := I) 4 cov Rm04
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
     let gradSection := gradG (I := I) g f
     (∑ i : Idx, nablaRm04 x
         (vec5 (I := I) (basis i) (basis i) v w (gradSection x))) =
       -Rm04 x (vec4 (I := I) v (gradSection x) w (gradSection x)) := by
   classical
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Rm04 := metricRm04 (I := I) (M := M) g
-  let nablaRm04 := totalNabla0S (I := I) 4 cov Rm04
-    (totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
+  let nablaRm04 := TensorNabla.Iterated.totalNabla0S (I := I) 4 cov Rm04
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
   let gradSection := gradG (I := I) g f
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Idx)) :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
-  have hsymm := levi_civita_covariant_riemann_symmetries
+  have hsymm := Curvature.Metric.levi_civita_covariant_riemann_symmetries
     (I := I) (M := M) g (x := x)
-  have hbianchi := levi_civita_second_bianchi
+  have hbianchi := Curvature.Metric.levi_civita_second_bianchi
     (I := I) (M := M) g (x := x)
-  have htrace := levi_civita_covariant_ricci_eq_riemann_trace
+  have htrace := Curvature.Metric.levi_civita_covariant_ricci_eq_riemann_trace
     (I := I) (M := M) g basis (identityInvMetric (Idx := Idx)) hinv
   have hsymm' : NablaRmSymmAt (I := I) (nablaRm04 x) := by
-    simpa [cov, hcov, Rm04, nablaRm04, metricRm04, LeviCivita,
-      metricCov, metricCov_smooth] using hsymm
+    exact hsymm
   have hbianchi' : SecondBianchiAt (I := I) (nablaRm04 x) := by
-    simpa [cov, hcov, Rm04, nablaRm04, metricRm04, LeviCivita,
-      metricCov, metricCov_smooth] using hbianchi
+    exact hbianchi
   have htrace' : NablaRicTraceAt (I := I) basis
       (identityInvMetric (Idx := Idx)) (nablaRm04 x) (nablaRic x) := by
-    simpa [cov, hcov, Rm04, nablaRm04, Ric, nablaRic, metricRm04,
-      metricRicci, LeviCivita, metricCov, metricCov_smooth] using htrace
+    exact htrace
   have htrace_apply (A B C : TangentSpace I x) :
       nablaRic x (vec3 (I := I) A B C) =
         ∑ i : Idx, nablaRm04 x
@@ -541,7 +540,7 @@ private theorem gradientRicciSoliton_trace_nablaRm
     rw [← hfirst] at hb
     rw [hsecondIn, hsecondOut] at hb
     rw [hthird] at hb
-    linarith
+    linarith only [hb]
   have hsum :
       (∑ i : Idx,
         (nablaRm04 x
@@ -562,28 +561,27 @@ private theorem gradientRicciSoliton_trace_nablaRm
       (CovariantDerivative.rm13Section (I := I) (M := M) cov hcov) :=
     rm13Section_realizes (I := I) (M := M) (cov := cov) (hcov := hcov)
   have hRm04 : rm04RealizesConnection (I := I) g cov Rm04 := by
-    simpa [Rm04, metricRm04, cov, LeviCivita, metricCov] using
-      (rm04Section_realizes (I := I) (M := M) g cov hcov)
+    exact rm04Section_realizes (I := I) (M := M) g cov hcov
   have hlower := rm04LowersRm13At_of_realizes
     (I := I) g cov
       (CovariantDerivative.rm13Section (I := I) (M := M) cov hcov)
       Rm04 hRm13 hRm04 x (gradSection x) w v (gradSection x)
   have hdu : duSec (I := I) f f.contMDiff x =
-      dualToCotangent (I := I)
-        ((tangentFlatLinear (I := I) g x) (gradSection x)) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (gradSection x)) := by
     change differential1FormFun (I := I) f x =
-      dualToCotangent (I := I)
-        ((tangentFlatLinear (I := I) g x) (gradFun (I := I) g f x))
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (gradFun (I := I) g f x))
     exact differential1FormFun_eq_metric_dual_gradientFun (I := I) g f x
   rw [hdu] at hcodazzi
   have hcurv :
       nablaRic x (vec3 (I := I) (gradSection x) w v) -
           nablaRic x (vec3 (I := I) w (gradSection x) v) =
         Rm04 x (vec4 (I := I) (gradSection x) w v (gradSection x)) := by
-    simpa [cov, hcov, Ric, nablaRic] using hcodazzi.trans hlower.symm
+    exact hcodazzi.trans hlower.symm
   have hRm04LC : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04 := by
-    simpa [cov, LeviCivita] using hRm04
+      (leviCivitaConnection (I := I) g) Rm04 := by
+    exact hRm04
   have hpair := rm04PairSymmAt_of_leviCivita_realizes
     (I := I) g Rm04 hRm04LC (x := x)
       (gradSection x) w v (gradSection x)
@@ -596,7 +594,7 @@ private theorem gradientRicciSoliton_trace_nablaRm
   rw [show (∑ i : Idx, nablaRm04 x
       (vec5 (I := I) (basis i) (basis i) v w (gradSection x))) =
       nablaRic x (vec3 (I := I) (gradSection x) w v) -
-        nablaRic x (vec3 (I := I) w (gradSection x) v) by linarith]
+        nablaRic x (vec3 (I := I) w (gradSection x) v) by linarith only [hsum]]
   rw [hcurv]
   rw [show Rm04 x
       (vec4 (I := I) (gradSection x) w v (gradSection x)) =
@@ -609,13 +607,13 @@ private theorem gradientRicciSoliton_cov_grad
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
     (h : gradientRicciSoliton (I := I) g f σ) (x : M)
     (X : TangentSpace I x) :
-    (LeviCivita (I := I) g).toFun
+    (leviCivitaConnection (I := I) g).toFun
         (fun y => gradFun (I := I) g f y) x X =
       (σ / 2 : Real) • X - ricEndoRaisedFib (I := I) g x X := by
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext Y
   change g.inner x
-      ((LeviCivita (I := I) g).toFun
+      ((leviCivitaConnection (I := I) g).toFun
         (fun y => gradFun (I := I) g f y) x X) Y =
     g.inner x ((σ / 2 : Real) • X - ricEndoRaisedFib (I := I) g x X) Y
   have hsol := h x X Y
@@ -623,7 +621,7 @@ private theorem gradientRicciSoliton_cov_grad
   rw [← inner_ricEndoRaisedFib (I := I) (M := M) g x X Y] at hsol
   rw [map_sub, map_smul]
   change g.inner x
-      ((LeviCivita (I := I) g).toFun
+      ((leviCivitaConnection (I := I) g).toFun
         (fun y => gradFun (I := I) g f y) x X) Y =
     (σ / 2) * g.inner x X Y -
       g.inner x (ricEndoRaisedFib (I := I) g x X) Y
@@ -653,13 +651,13 @@ private theorem curvatureAction0SAt_metricRicci_symm
     have hleft : Function.update (vec2 (I := I) U V) 0 (W 0) =
         vec2 (I := I) (W 0) V := by
       funext q
-      fin_cases q <;> simp [vec2, Curvature.vec2]
+      fin_cases q <;> rfl
     have hright : Function.update (vec2 (I := I) V U) 1 (W 0) =
         vec2 (I := I) V (W 0) := by
       funext q
-      fin_cases q <;> simp [vec2, Curvature.vec2]
+      fin_cases q <;> rfl
     rw [hleft, hright]
-    simpa [Ric, metricRicciAt_apply_eq_ricciTensor] using
+    simpa only [Ric, metricRicciAt_apply_eq_ricciTensor] using
       ricciTensor_symm (I := I) g x (W 0) V
   have hone : oneFormAtSlot0S (I := I) Ric (vec2 (I := I) U V) 1 =
       oneFormAtSlot0S (I := I) Ric (vec2 (I := I) V U) 0 := by
@@ -673,13 +671,13 @@ private theorem curvatureAction0SAt_metricRicci_symm
     have hleft : Function.update (vec2 (I := I) U V) 1 (W 0) =
         vec2 (I := I) U (W 0) := by
       funext q
-      fin_cases q <;> simp [vec2, Curvature.vec2]
+      fin_cases q <;> rfl
     have hright : Function.update (vec2 (I := I) V U) 0 (W 0) =
         vec2 (I := I) (W 0) U := by
       funext q
-      fin_cases q <;> simp [vec2, Curvature.vec2]
+      fin_cases q <;> rfl
     rw [hleft, hright]
-    simpa [Ric, metricRicciAt_apply_eq_ricciTensor] using
+    simpa only [Ric, metricRicciAt_apply_eq_ricciTensor] using
       ricciTensor_symm (I := I) g x U (W 0)
   unfold curvatureAction0SAt
   rw [Fin.sum_univ_two, Fin.sum_univ_two]
@@ -705,7 +703,7 @@ private theorem ricEndoRaisedFib_eq_sum_orthonormalBasis
     ricEndoRaisedFib (I := I) g x (basis i) =
       ∑ k : Idx, ricciTensor (I := I) g x (basis i) (basis k) • basis k := by
   classical
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Idx)) :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have hcoeff (j : Idx) :
@@ -717,8 +715,10 @@ private theorem ricEndoRaisedFib_eq_sum_orthonormalBasis
     · simp only [identityInvMetric, diagonalInvMetric, ite_eq_left, one_mul]
       rw [inner_ricEndoRaisedFib (I := I) (M := M)]
     · intro k _ hkj
-      simp [identityInvMetric, diagonalInvMetric, Ne.symm hkj]
-    · simp
+      simp only [identityInvMetric, diagonalInvMetric,
+        ite_eq_right (Ne.symm hkj), zero_mul]
+    · intro hj
+      exact (hj (Finset.mem_univ j)).elim
   calc
     ricEndoRaisedFib (I := I) g x (basis i) =
         ∑ k : Idx,
@@ -740,17 +740,17 @@ private theorem gradientRicciSoliton_roughRicci_component
     (horth : ∀ i j : Idx,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0)
     (a b : Idx) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Rm04 := metricRm04 (I := I) (M := M) g
     let Ric := metricRicci (I := I) (M := M) g
-    let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-    let nabla2Ric := totalNabla0S (I := I) 3 cov nablaRic
-      (totalNabla0S_regularity (I := I) 3 cov hcov nablaRic)
+    let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    let nabla2Ric := TensorNabla.Iterated.totalNabla0S (I := I) 3 cov nablaRic
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 3 cov hcov nablaRic)
     let gradSection := gradG (I := I) g f
     (∑ i : Idx, nabla2Ric x
         (vec4 (I := I) (basis i) (basis i) (basis a) (basis b))) -
@@ -759,32 +759,31 @@ private theorem gradientRicciSoliton_roughRicci_component
         2 * rm04RicciContractionAt (I := I) basis (Rm04 x)
           (identityInvMetric (Idx := Idx)) (Ric x) a b := by
   classical
-  let cov := LeviCivita (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Rm13 := CovariantDerivative.rm13Section (I := I) (M := M) cov hcov
   let Rm04 := metricRm04 (I := I) (M := M) g
-  let nablaRm04 := totalNabla0S (I := I) 4 cov Rm04
-    (totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
+  let nablaRm04 := TensorNabla.Iterated.totalNabla0S (I := I) 4 cov Rm04
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 4 cov hcov Rm04)
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-  let nabla2Ric := totalNabla0S (I := I) 3 cov nablaRic
-    (totalNabla0S_regularity (I := I) 3 cov hcov nablaRic)
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  let nabla2Ric := TensorNabla.Iterated.totalNabla0S (I := I) 3 cov nablaRic
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 3 cov hcov nablaRic)
   let gradSection := gradG (I := I) g f
   let scalar : M -> Real := fun y => metricScalarAt (I := I) (M := M) g y
   let hscalar := metricScalar_smooth (I := I) (M := M) g
   let HessScalar := hessianSec (I := I) cov hcov scalar hscalar
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Idx)) :=
     metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth
   have hRm13 : rm13RealizesConnection (I := I) cov Rm13 :=
     rm13Section_realizes (I := I) (M := M) (cov := cov) (hcov := hcov)
   have hRm04 : rm04RealizesConnection (I := I) g cov Rm04 := by
-    simpa [Rm04, metricRm04, cov, LeviCivita, metricCov] using
-      (rm04Section_realizes (I := I) (M := M) g cov hcov)
+    exact rm04Section_realizes (I := I) (M := M) g cov hcov
   have hLower : Rm04LowersRm13At (I := I) g x (Rm13 x) (Rm04 x) :=
     rm04LowersRm13At_of_realizes (I := I) g cov Rm13 Rm04 hRm13 hRm04 x
   have hCodazziTerm (i : Idx) :
@@ -811,9 +810,8 @@ private theorem gradientRicciSoliton_roughRicci_component
             Rm04 x
               (vec4 (I := I) (basis i) (basis a) (basis b)
                 (cov gradSection x (basis i))) := by
-      simpa [cov, hcov, Rm04, nablaRm04, Ric, nablaRic, nabla2Ric,
-        gradSection] using hc
-    linarith
+      exact hc
+    linarith only [hc']
   have hCodazziSum :
       (∑ i : Idx, nabla2Ric x
           (vec4 (I := I) (basis i) (basis i) (basis a) (basis b))) =
@@ -827,17 +825,17 @@ private theorem gradientRicciSoliton_roughRicci_component
               (cov gradSection x (basis i))) := by
     simp_rw [hCodazziTerm]
     simp only [Finset.sum_add_distrib]
-  have hNabla20 : Nabla20SRealizesAt (I := I) 2
-      (leviCivitaConnectionOfMetric (I := I) g) Ric nablaRic x
+  have hNabla20 : SecondNablaRealizesAt (I := I) 2
+      (leviCivitaConnection (I := I) g) Ric nablaRic x
       (nabla2Ric x) := by
     constructor
     · intro y X slots
-      exact (totalNabla0S_realizes (I := I) 2 cov Ric _) X y slots
+      exact (TensorNabla.Iterated.totalNabla0S_realizes (I := I) 2 cov Ric _) X y slots
     · intro X slots
-      exact totalNabla0SFun_apply_section (I := I) 3 cov X nablaRic x slots
+      exact TensorNabla.Iterated.totalNabla0SFun_apply_section (I := I) 3 cov X nablaRic x slots
   have hRm13LC : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13 := by
-    simpa [cov, LeviCivita] using hRm13
+      (leviCivitaConnection (I := I) g) Rm13 := by
+    exact hRm13
   have hRicciIdentity := tensor0S_ricciIdentity_of_leviCivita
     (I := I) g Rm13 Ric nablaRic (Ric x) (nablaRic x) (nabla2Ric x)
       hRm13LC rfl rfl hNabla20
@@ -871,7 +869,7 @@ private theorem gradientRicciSoliton_roughRicci_component
           (I := I) (M := M) g Rm13
             (basis i) (basis a) (basis i) (basis b)
     rw [hact] at hc
-    linarith
+    linarith only [hc]
   have hRicciSum :
       (∑ i : Idx, nabla2Ric x
           (vec4 (I := I) (basis i) (basis a) (basis i) (basis b))) =
@@ -891,31 +889,29 @@ private theorem gradientRicciSoliton_roughRicci_component
         (basis a) (basis b)
     simpa [cov, hcov, Ric, nablaRic, nabla2Ric, scalar, hscalar, HessScalar,
       metricRicci, metricRicciAt, metricScalarAt,
-      CovariantDerivative.ricciCurvatureAt, LeviCivita, metricCov, metricCov_smooth,
+      CovariantDerivative.ricciCurvatureAt, leviCivitaConnection, metricCov, metricCov_smooth,
       identityInvMetric, diagonalInvMetric] using hb
   have hScalarTrace :
       HessScalar x (vec2 (I := I) (basis a) (basis b)) =
         2 * (nablaRic x
             (vec3 (I := I) (basis a) (gradSection x) (basis b)) +
           Ric x (vec2 (I := I) (cov gradSection x (basis a)) (basis b))) := by
-    simpa [cov, hcov, Ric, nablaRic, gradSection, scalar, hscalar, HessScalar]
-      using gradientRicciSoliton_hessian_scalar
-        (I := I) (M := M) h x (basis a) (basis b)
+    exact gradientRicciSoliton_hessian_scalar
+      (I := I) (M := M) h x (basis a) (basis b)
   have hTraceNablaRm :
       (∑ i : Idx, nablaRm04 x
           (vec5 (I := I) (basis i) (basis i) (basis a) (basis b)
             (gradSection x))) =
         -Rm04 x (vec4 (I := I) (basis a) (gradSection x)
           (basis b) (gradSection x)) := by
-    simpa [cov, hcov, Rm04, nablaRm04, gradSection] using
-      gradientRicciSoliton_trace_nablaRm
-        (I := I) (M := M) h x basis horth (basis a) (basis b)
+    exact gradientRicciSoliton_trace_nablaRm
+      (I := I) (M := M) h x basis horth (basis a) (basis b)
   have hdu : duSec (I := I) f f.contMDiff x =
-      dualToCotangent (I := I)
-        ((tangentFlatLinear (I := I) g x) (gradSection x)) := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (gradSection x)) := by
     change differential1FormFun (I := I) f x =
-      dualToCotangent (I := I)
-        ((tangentFlatLinear (I := I) g x) (gradFun (I := I) g f x))
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
+        ((DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x) (gradFun (I := I) g f x))
     exact differential1FormFun_eq_metric_dual_gradientFun (I := I) g f x
   have hFirstCodazzi :
       nablaRic x
@@ -928,7 +924,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       (I := I) (M := M) h x (basis a) (gradSection x) (basis b)
     rw [hdu] at hc
     have hlower := hLower (basis a) (gradSection x) (basis b) (gradSection x)
-    simpa [cov, hcov, Rm13, Ric, nablaRic] using hc.trans hlower.symm
+    exact hc.trans hlower.symm
   have hStructure :
       (∑ i : Idx, nabla2Ric x
           (vec4 (I := I) (basis i) (basis i) (basis a) (basis b))) -
@@ -940,26 +936,24 @@ private theorem gradientRicciSoliton_roughRicci_component
             (vec4 (I := I) (basis i) (basis a) (basis b)
               (cov gradSection x (basis i)))) +
           Ric x (vec2 (I := I) (cov gradSection x (basis a)) (basis b)) := by
-    linarith [hCodazziSum, hRicciSum, hBianchiTrace, hScalarTrace,
+    linarith only [hCodazziSum, hRicciSum, hBianchiTrace, hScalarTrace,
       hTraceNablaRm, hFirstCodazzi]
   have hRicRm13 : ricciTensorRealizesRm13Trace (I := I) Ric Rm13 := by
     have h := (metricCurvatureSections (I := I) (M := M) g).ricciRealizes
     change ricciTensorRealizesRm13Trace (I := I)
       (metricRicci (I := I) (M := M) g)
       (metricRm13 (I := I) (M := M) g) at h
-    simpa only [Ric, Rm13, metricRm13, cov, LeviCivita, metricCov] using h
+    exact h
   have hTrace : RicciRealizesRm04FirstTraceAt (I := I)
       (Ric x) (Rm04 x) (identityInvMetric (Idx := Idx)) basis :=
-    ricciFirstTraceAt_of_rm13_section (I := I) g basis
+    ricciFirstTraceAt_of_curvatureTensor_section (I := I) g basis
       (identityInvMetric (Idx := Idx)) hinv Ric Rm13 Rm04 hRicRm13 hLower
   have hRm04LC : rm04RealizesConnection (I := I) g
-      (leviCivitaConnectionOfMetric (I := I) g) Rm04 := by
-    simpa [cov, LeviCivita] using hRm04
+      (leviCivitaConnection (I := I) g) Rm04 := by
+    exact hRm04
   have hPair := rm04PairSymmAt_of_leviCivita_realizes
     (I := I) g Rm04 hRm04LC (x := x)
   have hOutput := rm04OutputSkewAt_of_leviCivita_realizes
-    (I := I) g Rm04 hRm04LC (x := x)
-  have hFirst := firstBianchiAt_of_leviCivita_realizes
     (I := I) g Rm04 hRm04LC (x := x)
   have hRicSymm : ∀ i j : Idx,
       Ric x (vec2 (I := I) (basis i) (basis j)) =
@@ -980,7 +974,7 @@ private theorem gradientRicciSoliton_roughRicci_component
             (identityInvMetric (Idx := Idx)) (Ric x) a b := by
     have ha := contracted_curvatureAction0SAt_vec2_eq
       (I := I) g basis (identityInvMetric (Idx := Idx)) hinv
-        Rm13 (Rm04 x) (Ric x) hLower hTrace hPair hOutput hFirst
+        Rm13 (Rm04 x) (Ric x) hLower hTrace hPair hOutput
           hRicSymm hInvSymm a b
     simpa [identityInvMetric, diagonalInvMetric] using ha
   have hRicTrace :
@@ -992,7 +986,7 @@ private theorem gradientRicciSoliton_roughRicci_component
   have hCovGrad (i : Idx) :
       cov gradSection x (basis i) =
         (σ / 2 : Real) • basis i - ricEndoRaisedFib (I := I) g x (basis i) := by
-    change (LeviCivita (I := I) g).toFun
+    change (leviCivitaConnection (I := I) g).toFun
         (fun y => gradFun (I := I) g f y) x (basis i) = _
     exact gradientRicciSoliton_cov_grad (I := I) (M := M) h x (basis i)
   have hRaised (i : Idx) :
@@ -1021,8 +1015,8 @@ private theorem gradientRicciSoliton_roughRicci_component
       (basis b)
     rw [hfun] at hcurry
     rw [hcurry.symm]
-    rw [_root_.map_sum, Tensor0SSpace.sum_apply]
-    simp only [map_smul, Tensor0SSpace.smul_apply, smul_eq_mul,
+    rw [_root_.map_sum, sum_apply]
+    simp only [map_smul, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul,
       tensor0S_curry_one_apply]
     apply Finset.sum_congr rfl
     intro k _
@@ -1032,7 +1026,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       funext q
       fin_cases q <;> rfl
     rw [hvec]
-    simp [oneUp02CompAt,
+    simp [raisedSecondCompAt,
       identityInvMetric, diagonalInvMetric]
   have hRmMapSub (i : Idx) (U V : TangentSpace I x) :
       Rm04 x (vec4 (I := I) (basis i) (basis a) (basis b) (U - V)) =
@@ -1070,7 +1064,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       funext q
       fin_cases q <;> rfl
     rw [hleft, hright] at hm
-    simpa [smul_eq_mul] using hm
+    simpa only [smul_eq_mul] using hm
   have hRmMapSum (i : Idx) (c : Idx -> Real) :
       Rm04 x (vec4 (I := I) (basis i) (basis a) (basis b)
           (∑ k : Idx, c k • basis k)) =
@@ -1095,14 +1089,14 @@ private theorem gradientRicciSoliton_roughRicci_component
           (vec4 (I := I) (basis i) (basis a) (basis b) (basis k)) by
       apply Finset.sum_congr rfl
       intro k _
-      have hmap := Tensor0SSpace.map_update_smul (I := I) (Rm04 x) m
+      have hmap := TensorField.Tensor0SSpace.map_update_smul (I := I) (Rm04 x) m
         (3 : Fin 4) (c k) (basis k)
       have hvec : Function.update m (3 : Fin 4) (basis k) =
           vec4 (I := I) (basis i) (basis a) (basis b) (basis k) := by
         funext q
         fin_cases q <;> rfl
       rw [hvec] at hmap
-      simpa [smul_eq_mul] using hmap] at hm
+      simpa only [smul_eq_mul] using hmap] at hm
     exact hm
   have hRiemann :
       (∑ i : Idx, Rm04 x
@@ -1204,7 +1198,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       funext q
       fin_cases q <;> rfl
     rw [hleft, hright] at hm
-    simpa [smul_eq_mul] using hm
+    simpa only [smul_eq_mul] using hm
   have hRicTerm :
       Ric x (vec2 (I := I) ((cov gradSection x) (basis a)) (basis b)) =
         (σ / 2 : Real) * Ric x (vec2 (I := I) (basis a) (basis b)) -
@@ -1236,7 +1230,7 @@ theorem gradientRicciSoliton_weightedRoughLaplacian_ricci
       σ • metricRicciAt (I := I) (M := M) g x -
         2 • curvatureRicciContractionAt (I := I) (M := M) g x := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
@@ -1249,17 +1243,17 @@ theorem gradientRicciSoliton_weightedRoughLaplacian_ricci
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
     change D.inner (ob i) (ob j) = if i = j then 1 else 0
     rw [← hinner]
     exact ob.inner_eq_ite i j
-  apply ext0S_basis (I := I) basis
+  apply TensorField.Coordinates.ext0S_basis (I := I) basis
   intro slots
   have hslots : slots = ![slots 0, slots 1] := by
     funext q
     fin_cases q <;> rfl
   rw [hslots]
-  simp only [component0S_apply]
+  simp only [TensorField.Coordinates.component0S_apply]
   have hbridge := Operator.weightedRoughLaplacian0S_metricRicci_apply_eq_sum_orthonormalBasis
     (I := I) (M := M) g f x basis horth
       (basis (slots 0)) (basis (slots 1))
@@ -1277,14 +1271,14 @@ theorem gradientRicciSoliton_weightedRoughLaplacian_ricci
             (metricRm04At (I := I) (M := M) g x)
             (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
             (metricRicciAt (I := I) (M := M) g x) (slots 0) (slots 1) := by
-    simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply,
+    simp only [TensorField.Tensor0SSpace.sub_apply, TensorField.Tensor0SSpace.smul_apply,
       smul_eq_mul]
     have hsmul : (2 • curvatureRicciContractionAt (I := I) (M := M) g x)
           (vec2 (I := I) (basis (slots 0)) (basis (slots 1))) =
         2 * curvatureRicciContractionAt (I := I) (M := M) g x
           (vec2 (I := I) (basis (slots 0)) (basis (slots 1))) := by
       rw [two_smul]
-      rw [Tensor0SSpace.add_apply]
+      rw [add_apply]
       ring
     rw [hsmul]
     rw [hcurv]
@@ -1302,40 +1296,40 @@ omit [SigmaCompactSpace M] in
 theorem gradientRicciSoliton_weightedLaplacian_ricci_norm_sq
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯} {σ : Real}
     (h : gradientRicciSoliton (I := I) g f σ) (x : M) :
-    let cov := LeviCivita (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-      simpa [cov, LeviCivita] using
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      simpa [cov, leviCivitaConnection] using
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally
           (I := I) (M := M) g)
     let Ric := metricRicci (I := I) (M := M) g
-    let nablaRic := totalNabla0S (I := I) 2 cov Ric
-      (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+    let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+      (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
     weightedLaplacian (I := I) g f
-        (⟨fun y : M => normSq0S (I := I) g y 2 (Ric y),
-          normSq0S_smooth (I := I) g Ric⟩ : C^∞⟮I, M; Real⟯) x =
-      2 * σ * normSq0S (I := I) g x 2 (Ric x) -
-        4 * inner0S (I := I) g x 2
+        (⟨fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 2 (Ric y),
+          MetricTrace.normSq0S_smooth (I := I) g Ric⟩ : C^∞⟮I, M; Real⟯) x =
+      2 * σ * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2 (Ric x) -
+        4 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) g x 2
           (curvatureRicciContractionAt (I := I) (M := M) g x) (Ric x) +
-        2 * normSq0S (I := I) g x 3 (nablaRic x) := by
-  let cov := LeviCivita (I := I) g
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 3 (nablaRic x) := by
+  let cov := leviCivitaConnection (I := I) g
   let hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞ := by
-    simpa [cov, LeviCivita] using
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    simpa [cov, leviCivitaConnection] using
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g)
   let Ric := metricRicci (I := I) (M := M) g
-  let nablaRic := totalNabla0S (I := I) 2 cov Ric
-    (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-  have hnorm := Operator.weightedLaplacian_normSq0S
+  let nablaRic := TensorNabla.Iterated.totalNabla0S (I := I) 2 cov Ric
+    (TensorNabla.Regularity.totalNabla0S_regularity (I := I) 2 cov hcov Ric)
+  have hnorm := Operator.weightedLaplacian_normSq
     (I := I) (M := M) g f Ric x
   have hric := gradientRicciSoliton_weightedRoughLaplacian_ricci
     (I := I) (M := M) h x
   change weightedLaplacian (I := I) g f
-      (⟨fun y : M => normSq0S (I := I) g y 2 (Ric y),
-        normSq0S_smooth (I := I) g Ric⟩ : C^∞⟮I, M; Real⟯) x = _
+      (⟨fun y : M => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g y 2 (Ric y),
+        MetricTrace.normSq0S_smooth (I := I) g Ric⟩ : C^∞⟮I, M; Real⟯) x = _
   rw [hnorm, hric]
-  rw [inner0S_sub_left, _root_.DifferentialGeometry.Tensor0SBundle.inner0S_smul_left,
-    two_smul, inner0S_add_left]
-  simp only [normSq0S_eq_inner]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_sub_left, _root_.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_smul_left,
+    two_smul, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_add_left]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_inner]
   rw [← metricRicci_apply]
   ring
 

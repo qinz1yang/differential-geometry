@@ -1,15 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
 
-noncomputable section
+public section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -17,14 +17,10 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance endpointDensityComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.sigmaCompact PointedFlowData.t2
-private local instance endpointDensityMeasurable : MeasurableSpace F.M := borel F.M
-private local instance endpointDensityBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem poleRescaledFlowSeq_redDensityMeasure_eq_endpoint_withDensity
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
@@ -35,7 +31,7 @@ theorem poleRescaledFlowSeq_redDensityMeasure_eq_endpoint_withDensity
       0 p (1 - t) =
       Measure.withDensity
         (riemannianVolumeMeasure (I := I) (M := F.M)
-          (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric t))
+          (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric t))
         (fun y => ENNReal.ofReal (redDensity
           ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S
           0 p y (1 - t))) := by
@@ -44,6 +40,4 @@ theorem poleRescaledFlowSeq_redDensityMeasure_eq_endpoint_withDensity
   rw [poleEndpointRescaledFlowSeq_metric_eq_shift, htime]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-
-end
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

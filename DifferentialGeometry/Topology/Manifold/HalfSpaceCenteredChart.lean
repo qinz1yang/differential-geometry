@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.ModelImmersion
-import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ModelImmersion
+public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,11 +14,11 @@ open scoped Manifold ContDiff
 
 namespace EuclideanHalfSpace
 
-private def tangentialShift (n : ℕ) (v : EuclideanSpace ℝ (Fin (n + 1)))
+def tangentialShift (n : ℕ) (v : EuclideanSpace ℝ (Fin (n + 1)))
     (hv : v 0 = 0) (x : EuclideanHalfSpace (n + 1)) : EuclideanHalfSpace (n + 1) :=
   ⟨x.val + v, by change 0 ≤ x.val 0 + v 0; rw [hv, add_zero]; exact x.property⟩
 
-private theorem tangentialShift_contMDiff (n : ℕ)
+theorem tangentialShift_contMDiff (n : ℕ)
     (v : EuclideanSpace ℝ (Fin (n + 1))) (hv : v 0 = 0) :
     ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) ∞ (tangentialShift n v hv) := by
   apply (ContMDiff.iff_comp_isImmersion ((𝓡∂ (n + 1)).isImmersion_coe ∞)).mpr
@@ -53,7 +57,6 @@ namespace Manifold
 variable {n : ℕ} {N : Type*} [TopologicalSpace N]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) N] [IsManifold (𝓡∂ (n + 1)) ∞ N]
 
-
 theorem exists_centered_halfSpace_chart (y : N)
     (hy : (𝓡∂ (n + 1)).IsBoundaryPoint y) :
     ∃ c : OpenPartialHomeomorph N (EuclideanHalfSpace (n + 1)),
@@ -83,8 +86,6 @@ theorem exists_centered_halfSpace_chart (y : N)
   · change (c y).val + -((c y).val) = 0
     exact add_neg_cancel _
 
-
-
 theorem isSmoothEmbedding_prodMk_boundary_point
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -93,8 +94,6 @@ theorem isSmoothEmbedding_prodMk_boundary_point
     IsSmoothEmbedding I (I.prod (𝓡∂ (n + 1))) ∞ (fun x : M => (x, y)) := by
   obtain ⟨c, hcy, hc, hz⟩ := exists_centered_halfSpace_chart y hy
   exact isSmoothEmbedding_prodMk_const_of_centered_chart y c hcy hc hz
-
-
 
 theorem isSmoothEmbedding_const_prodMk_boundary_point
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

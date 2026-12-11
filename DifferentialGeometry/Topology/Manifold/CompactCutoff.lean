@@ -3,7 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

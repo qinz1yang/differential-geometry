@@ -1,5 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Common
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Common
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
+public import Mathlib.Analysis.InnerProductSpace.Dual
+
+@[expose] public section
 
 /-!
 # Chapter 02: Whole-Space Sobolev

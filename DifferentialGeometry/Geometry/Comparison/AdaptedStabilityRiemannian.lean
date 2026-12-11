@@ -1,11 +1,20 @@
-import DifferentialGeometry.Geometry.Collapse.RadialAdaptedCoordinates
+module
 
-/-!
-# Ambient Lipschitz differences preserve actual adapted coordinates
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 
-The derivative bound is obtained along a true unit geodesic in the open ball.
-All three clauses are then transferred for the same supplied comparison coordinate.
--/
+public section
 
 set_option autoImplicit false
 
@@ -14,10 +23,9 @@ noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Analysis.Calculus
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
-open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 
 namespace DifferentialGeometry.Geometry.Comparison
 
@@ -27,8 +35,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+section Instances
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -119,5 +129,78 @@ theorem adapted_of_lipschitz_perturbation (g : SmoothRiemannianMetric I M)
     simpa only [_root_.mvfderiv_sub hψd hφd, sub_apply] using hder
   exact derivative_clause_of_perturbation hζ
     (hφtest x hx y (ball_inv_subset_of_le q hγ (by linarith) hy) hxy w hw hend) hder'
+
+end Instances
+
+section RiemannianEDistOfAbs
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompleteSpace M]
+  [SigmaCompactSpace M]
+
+theorem abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : M → ℝ}
+    {U : Set M} (hU : IsOpen U) {x : M} (hx : x ∈ U) (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
+    {L : ℝ} (hlip : ∀ y ∈ U, ∀ z ∈ U, |f y - f z| ≤ L * dist y z) (v : TangentSpace I x) :
+    |mvfderiv I f x v| ≤ L * Real.sqrt (g.inner x v v) := by
+  let hRB : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
+  have hRM : IsRiemannianManifold I M := ⟨fun a b => by
+    change edist a b = riemannianEDistOf g a b
+    rw [edist_dist, hmetric]⟩
+  have hcont : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
+    ⟨⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
+  have hEnorm : IsMetricNorm (I := I) g := isMetricNorm_of_riemannianBundle g
+  have hunit : ∀ w : TangentSpace I x, g.inner x w w = 1 → |mvfderiv (I := I) f x w| ≤ L :=
+    fun w hw => DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn g hEnorm
+      hU hx hf hlip w hw
+  exact DifferentialGeometry.Geometry.Operator.abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit v
+
+end RiemannianEDistOfAbs
+
+section RiemannianEDistOf
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompleteSpace M]
+  [SigmaCompactSpace M]
+
+theorem norm_mvfderiv_le_of_lipschitzOn_riemannianEDistOf {W : Type*}
+    [NormedAddCommGroup W] [InnerProductSpace ℝ W] (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {f : M → W}
+    {U : Set M} (hU : IsOpen U) {x : M} (hx : x ∈ U) (hf : MDifferentiableAt I 𝓘(ℝ, W) f x)
+    {L : ℝ} (hL : 0 ≤ L) (hlip : ∀ y ∈ U, ∀ z ∈ U, ‖f y - f z‖ ≤ L * dist y z)
+    (v : TangentSpace I x) :
+    ‖mvfderiv I f x v‖ ≤ L * Real.sqrt (g.inner x v v) := by
+  set w : W := mvfderiv I f x v with hw
+  rcases eq_or_ne w 0 with h0 | h0
+  · rw [h0, norm_zero]
+    positivity
+  set u : W := ‖w‖⁻¹ • w with hu
+  have hnu : ‖u‖ = 1 := by
+    rw [hu, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr h0)]
+  let A : W →L[ℝ] ℝ := innerSL ℝ u
+  have hA : mvfderiv I (fun y => A (f y)) x v = A w := DifferentialGeometry.Analysis.mvfderiv_clm_comp A hf v
+  have hAw : A w = ‖w‖ := by
+    change inner ℝ u w = ‖w‖
+    rw [hu, inner_smul_left, real_inner_self_eq_norm_sq]
+    simp only [conj_trivial]
+    field_simp [norm_ne_zero_iff.mpr h0]
+  have hlipA : ∀ y ∈ U, ∀ z ∈ U, |A (f y) - A (f z)| ≤ L * dist y z := by
+    intro y hy z hz
+    rw [← map_sub]
+    calc |A (f y - f z)| = |inner ℝ u (f y - f z)| := rfl
+      _ ≤ ‖u‖ * ‖f y - f z‖ := abs_real_inner_le_norm _ _
+      _ = ‖f y - f z‖ := by rw [hnu, one_mul]
+      _ ≤ L * dist y z := hlip y hy z hz
+  have hfA : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => A (f y)) x :=
+    A.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hf
+  have h := abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf g hmetric hU hx hfA hlipA v
+  rw [hA, hAw, abs_norm] at h
+  exact h
+
+end RiemannianEDistOf
 
 end DifferentialGeometry.Geometry.Comparison

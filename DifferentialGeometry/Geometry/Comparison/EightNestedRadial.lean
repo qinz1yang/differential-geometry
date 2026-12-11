@@ -1,9 +1,50 @@
-import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightRadialComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInterpolation
+public import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+
+public section
+section
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Geometry.Comparison
+
+open DifferentialGeometry.Analysis.ODE
+
+theorem comparisonAngleNegCurvature_le_of_cosh_interpolate {κ a A b c C : ℝ}
+    (hκ : 0 < κ) (ha : 0 < a) (haA : a ≤ A) (hb : 0 < b)
+    (h : hyperbolicInterpolate (Real.sqrt κ) A (Real.cosh (Real.sqrt κ * b))
+      (Real.cosh (Real.sqrt κ * C)) a ≤ Real.cosh (Real.sqrt κ * c)) :
+    comparisonAngleNegCurvature κ A b C ≤ comparisonAngleNegCurvature κ a b c := by
+  have hk : 0 < Real.sqrt κ := Real.sqrt_pos.mpr hκ
+  have hA : 0 < A := ha.trans_le haA
+  have hsa : 0 < Real.sinh (Real.sqrt κ * a) := Real.sinh_pos_iff.mpr (mul_pos hk ha)
+  have hsA : 0 < Real.sinh (Real.sqrt κ * A) := Real.sinh_pos_iff.mpr (mul_pos hk hA)
+  have hsb : 0 < Real.sinh (Real.sqrt κ * b) := Real.sinh_pos_iff.mpr (mul_pos hk hb)
+  rw [hyperbolicInterpolate_eq_cosh hk hA] at h
+  have hmul := mul_le_mul_of_nonneg_right h hsA.le
+  field_simp at hmul
+  have hquotient :
+      (Real.cosh (Real.sqrt κ * a) * Real.cosh (Real.sqrt κ * b) - Real.cosh (Real.sqrt κ * c)) /
+        Real.sinh (Real.sqrt κ * a) ≤
+      (Real.cosh (Real.sqrt κ * A) * Real.cosh (Real.sqrt κ * b) - Real.cosh (Real.sqrt κ * C)) /
+        Real.sinh (Real.sqrt κ * A) := by
+    rw [div_le_div_iff₀ hsa hsA]
+    nlinarith
+  have hcosine := div_le_div_of_nonneg_right hquotient hsb.le
+  simp only [div_div] at hcosine
+  simp only [comparisonAngleNegCurvature, ite_eq_right hκ.ne']
+  exact Real.arccos_le_arccos hcosine
+
+end DifferentialGeometry.Geometry.Comparison
+end
 
 set_option autoImplicit false
 
 open Set Metric Real Topology
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 private theorem radial_prefix_mem_three_halves
     {X : Type*} [MetricSpace X] {o q x : X} {R : ℝ}
@@ -128,13 +169,12 @@ theorem exists_same_radial_lifts_intrinsic_8_buffer
   · intro u v
     exact hdist (Γ u) (Β v) (hγmem u) (hβmem v)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
-
+end DifferentialGeometry.Geometry.Comparison
 
 open Set Metric Real Topology
 open DifferentialGeometry.Analysis.ODE
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 variable (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
@@ -149,6 +189,22 @@ variable (hlocal : ∀ z : ball o (8 * R), ∃ Ω : Set (ball o (8 * R)),
     (intrinsicBallMetricSpace hcurves o (by positivity : 0 < 8 * R)) κ Ω ∧ z ∈ Ω)
 
 include hcurves hκ hR hlocal
+
+theorem comparisonAngleNegCurvature_le_of_expanded_intrinsic_8_buffer_segment
+    {A : ℝ} (hA : 0 < A) (σ : Icc (0 : ℝ) A → X) (hσ : Isometry σ)
+    (hσmem : ∀ s, σ s ∈ closedBall o (3 * R / 2)) {z : X} (hz : z ∈ closedBall o (3 * R / 2))
+    (hzero : dist z (σ ⟨0, ⟨le_rfl, hA.le⟩⟩) ≤ 5 * R / 2)
+    (hend : dist z (σ ⟨A, ⟨hA.le, le_rfl⟩⟩) ≤ 5 * R / 2)
+    (hne : σ ⟨0, ⟨le_rfl, hA.le⟩⟩ ≠ z) {t : ℝ} (ht : t ∈ Ioc (0 : ℝ) A) :
+    comparisonAngleNegCurvature κ A (dist (σ ⟨0, ⟨le_rfl, hA.le⟩⟩) z)
+        (dist (σ ⟨A, ⟨hA.le, le_rfl⟩⟩) z) ≤
+      comparisonAngleNegCurvature κ t (dist (σ ⟨0, ⟨le_rfl, hA.le⟩⟩) z)
+        (dist (σ ⟨t, ⟨ht.1.le, ht.2⟩⟩) z) := by
+  apply comparisonAngleNegCurvature_le_of_cosh_interpolate hκ ht.1 ht.2 (dist_pos.mpr hne)
+  have h := hyperbolicInterpolate_le_of_expanded_intrinsic_8_buffer
+    hcurves o hκ hR hlocal hA σ hσ hσmem hz hzero hend t ⟨ht.1.le, ht.2⟩
+  rw [IccExtend_of_mem hA.le σ ⟨ht.1.le, ht.2⟩] at h
+  simpa only [dist_comm] using h
 
 theorem comparisonAngleNegCurvature_le_of_nested_radial_prefixes_intrinsic_8_buffer
     {q x y : X} (hq : q ∈ ball o (R / 2))
@@ -252,4 +308,4 @@ theorem modelSideNegCurvature_le_of_nested_radial_prefixes_intrinsic_8_buffer
         (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2 hangle
     _ = _ := modelSideNegCurvature_comparisonAngle hκ.le hspos htpos hlo hhi
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

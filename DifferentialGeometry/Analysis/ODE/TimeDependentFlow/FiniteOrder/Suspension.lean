@@ -1,20 +1,48 @@
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
+module
 
-/-!
-# The suspension of a finite-order time-dependent vector field
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import all DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Calculus.MeanValue
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
 
-For a time-dependent vector field `V : ℝ → (x : M) → TangentSpace I x` the autonomous field
-`autonomizedFlowVF V = (1, V)` on `ℝ × M` is its suspension. This file records, for a field that
-is jointly `C^n` as a map `ℝ × M → TM` (any order `n`, in particular finite), that the suspension
-is a `C^n` section, and the basic facts about its maximal integral curves (TauCeti's
-`maximalIntegralCurve`): the time component runs at unit speed, and solutions of the
-time-dependent equation are exactly the spatial parts of the maximal curves.
--/
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function Filter Bundle TauCeti
 open scoped Manifold Topology ContDiff
@@ -25,10 +53,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The suspension of a `C^n` time-dependent field is a `C^n` section.** If
-`(t, x) ↦ V t x` is jointly `C^n` as a map `ℝ × M → TM`, then `(t, x) ↦ (1, V t x)` is a `C^n`
-section of `T(ℝ × M)`. Any order `n`; the tree's `autonomizedFlowVF_section_contMDiff` is the
-case `n = ∞`. -/
 theorem contMDiff_autonomizedFlowVF_section {n : WithTop ℕ∞} [IsManifold I 1 M]
     (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -51,8 +75,6 @@ theorem contMDiff_autonomizedFlowVF_section {n : WithTop ℕ∞} [IsManifold I 1
   exact (contMDiff_equivTangentBundleProd_symm (I := 𝓘(ℝ, ℝ)) (M := ℝ) (I' := I)
     (M' := M)).comp hpair
 
-/-- The `C^1` instance of `contMDiff_autonomizedFlowVF_section`, in the form TauCeti's maximal
-flow API consumes. -/
 theorem contMDiff_one_autonomizedFlowVF_section {n : WithTop ℕ∞} (hn : 1 ≤ n)
     [IsManifold I 1 M] (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -62,9 +84,6 @@ theorem contMDiff_one_autonomizedFlowVF_section {n : WithTop ℕ∞} (hn : 1 ≤
         (⟨p, autonomizedFlowVF V p⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × M))) :=
   (contMDiff_autonomizedFlowVF_section V hV).of_le hn
 
-/-- **Solutions of the time-dependent equation lift to integral curves of the suspension.** If
-`γ' t = V t (γ t)` for every `t`, then `τ ↦ (s + τ, γ (s + τ))` is a global integral curve of
-`(1, V)`. -/
 theorem isMIntegralCurve_autonomizedFlowVF_of_hasMFDerivAt
     (V : ℝ → (x : M) → TangentSpace I x) {γ : ℝ → M}
     (hγ : ∀ t, HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight (V t (γ t)))) (s : ℝ) :
@@ -82,9 +101,6 @@ theorem isMIntegralCurve_autonomizedFlowVF_of_hasMFDerivAt
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M]
 
-/-- **The maximal curve through a solution.** For a `C^1` suspension, a global solution `γ` of the
-time-dependent equation gives the maximal integral curve of `(1, V)` through `(s, γ s)`: it is
-defined for all time and equals `τ ↦ (s + τ, γ (s + τ))`. -/
 theorem maximalIntegralCurve_autonomizedFlowVF_eq_of_hasMFDerivAt
     (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1
@@ -104,7 +120,6 @@ theorem maximalIntegralCurve_autonomizedFlowVF_eq_of_hasMFDerivAt
     ⟨by linarith [neg_abs_le τ], by linarith [le_abs_self τ]⟩
   exact (hc.isMIntegralCurveOn _).eqOn_maximalIntegralCurve hW h0 hc0 hτ
 
-/-- **The time component of a maximal curve of the suspension runs at unit speed.** -/
 theorem maximalIntegralCurve_autonomizedFlowVF_fst
     (V : ℝ → (x : M) → TangentSpace I x)
     (hW : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I).tangent 1

@@ -1,23 +1,25 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderReduction
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.NablaTensor.NablaTensorFormula
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChristoffelCkBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.ChartIdentity
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderReduction
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.OrderDropping
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
-  DifferentialGeometry.Analysis.Laplacian.TensorRegularity in
+  DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv in
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -38,21 +40,21 @@ private lemma covGradCompPull_eqOn
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) :
     Set.EqOn
-      (tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s T) α Idx Jdx
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm)
       (fun y =>
-        DifferentialGeometry.Analysis.Laplacian.TensorRegularity.euclidPartial
+        DifferentialGeometry.Geometry.Coordinates.euclidPartial
             (E := E) (Jdx 0)
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
+            (Integration.Measure.Chart.chartPushedRaw I α
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
                 (Matrix.vecTail Jdx))) y
-          + DifferentialGeometry.Analysis.Laplacian.TensorRegularity.covDerivLowerOrderTerm
+          + DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.covDerivLowerOrderTerm
               (I := I) (M := M) g r s T α (Jdx 0) Idx (Matrix.vecTail Jdx) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
-  exact tensorChartComponentRaw_covGrad (I := I) (M := M) g r s T α Idx Jdx hy
+  exact Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.tensorChartComponentRaw_covGrad (I := I) (M := M) g r s T α Idx Jdx hy
 
 section AnalyticCore
 
@@ -64,13 +66,13 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
-  DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+  DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
 
 private def rawPull (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
-  tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+  DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
     ∘ (extChartAt I α).symm
     ∘ (toEuclidean (E := E)).symm
 
@@ -80,7 +82,7 @@ private lemma rawPull_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
+    (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm) =
       rawPull (I := I) (M := M) g r s T α Idx Jdx := rfl
@@ -94,9 +96,9 @@ private lemma rawPull_contDiffOn (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (rawPull (I := I) (M := M) g r s T α Idx Jdx)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  refine (chartPushedRaw_tensorChartComponentRaw_contDiffOn (I := I) (M := M)
+  refine (Elliptic.TensorRegularity.WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn (I := I) (M := M)
     g r s T α Idx Jdx).congr (fun y hy => ?_)
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
   rfl
 
 omit [BoundarylessManifold I M] in
@@ -123,9 +125,9 @@ private lemma covGrad_iteratedFDeriv_eq (g : SmoothRiemannianMetric I M)
           (covGrad (I := I) (M := M) g r s T) α Idx Jdx) y =
       iteratedFDeriv ℝ j
         (fun z =>
-          euclidPartial (E := E) (Jdx 0)
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) (Jdx 0)
+              (Integration.Measure.Chart.chartPushedRaw I α
+                (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
                   (Matrix.vecTail Jdx))) z
             + covDerivLowerOrderTerm (I := I) (M := M) g r s T α (Jdx 0) Idx
                 (Matrix.vecTail Jdx) z) y := by
@@ -136,9 +138,9 @@ private lemma covGrad_iteratedFDeriv_eq (g : SmoothRiemannianMetric I M)
       (rawPull (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s T) α Idx Jdx) =ᶠ[nhds y]
         (fun z =>
-          euclidPartial (E := E) (Jdx 0)
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) (Jdx 0)
+              (Integration.Measure.Chart.chartPushedRaw I α
+                (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
                   (Matrix.vecTail Jdx))) z
             + covDerivLowerOrderTerm (I := I) (M := M) g r s T α (Jdx 0) Idx
                 (Matrix.vecTail Jdx) z) := by
@@ -152,13 +154,13 @@ private lemma chartPushedRaw_eventuallyEq_rawPull (g : SmoothRiemannianMetric I 
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    (chartPushedRaw I α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx)) =ᶠ[nhds y]
+    (Integration.Measure.Chart.chartPushedRaw I α
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx)) =ᶠ[nhds y]
       rawPull (I := I) (M := M) g r s T α Idx Jdx := by
   have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   filter_upwards [h_open.mem_nhds hy] with z hz
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
   rfl
 
 omit [BoundarylessManifold I M] in
@@ -171,22 +173,22 @@ private lemma euclidPartial_term_iteratedFDeriv_norm_le
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     ‖iteratedFDeriv ℝ j
         (fun z =>
-          euclidPartial (E := E) m
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx')) z) y‖ ≤
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+            (Integration.Measure.Chart.chartPushedRaw I α
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx')) z) y‖ ≤
       ‖iteratedFDeriv ℝ (j + 1)
         (rawPull (I := I) (M := M) g r s T α Idx Jdx') y‖ := by
   set u : EuclN → ℝ := rawPull (I := I) (M := M) g r s T α Idx Jdx' with hu_def
   have h_ev :
       (fun z =>
-          euclidPartial (E := E) m
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx')) z) =ᶠ[nhds y]
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m
+            (Integration.Measure.Chart.chartPushedRaw I α
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx')) z) =ᶠ[nhds y]
         (fun z => fderiv ℝ u z (EuclideanSpace.single m 1)) := by
     have h_fderiv_ev :
         (fun z => fderiv ℝ
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx')) z) =ᶠ[nhds y]
+            (Integration.Measure.Chart.chartPushedRaw I α
+              (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx')) z) =ᶠ[nhds y]
           (fun z => fderiv ℝ u z) := by
       have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
         chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -195,7 +197,7 @@ private lemma euclidPartial_term_iteratedFDeriv_norm_le
         g r s T α Idx Jdx' hz
       exact Filter.EventuallyEq.fderiv_eq h_evz
     filter_upwards [h_fderiv_ev] with z hz
-    simp only [euclidPartial_def, hz]
+    simp only [DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, hz]
   rw [(Filter.EventuallyEq.iteratedFDeriv ℝ h_ev j).self_of_nhds]
   have h_cdAt : ContDiffAt ℝ ∞ u y :=
     rawPull_contDiffAt (I := I) (M := M) g r s T α Idx Jdx' hy
@@ -263,52 +265,6 @@ private lemma exists_iteratedFDeriv_norm_bound_on_compact
   · intro l hl y hy
     exact (hCl l y hy).trans
       (Finset.le_sup' Cl (Finset.mem_range.mpr (by omega)))
-
-omit [BoundarylessManifold I M] in
-private lemma exists_lowerOrderCoeff_uniform_bound
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (N : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (m : Fin (Module.finrank ℝ E))
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx' : Fin s → Fin (Module.finrank ℝ E))
-        (p : (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ N, ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
-          ‖iteratedFDeriv ℝ l
-            (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx' p.2) y‖ ≤ C := by
-  classical
-  have hK_compact : IsCompact (chartImagePOUTsupport (I := I) (M := M) α) :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
-  have hK_sub : chartImagePOUTsupport (I := I) (M := M) α ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_per : ∀ (w : Fin (Module.finrank ℝ E) ×
-      (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E)) ×
-      ((Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)))),
-      ∃ Cw : ℝ, 0 ≤ Cw ∧ ∀ l ≤ N, ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
-        ‖iteratedFDeriv ℝ l
-          (covDerivLowerOrderCoeff (I := I) (M := M) g r s α w.1 w.2.1
-            w.2.2.2.1 w.2.2.1 w.2.2.2.2) y‖ ≤ Cw :=
-    fun w => exists_iteratedFDeriv_norm_bound_on_compact
-      (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α w.1 w.2.1
-        w.2.2.2.1 w.2.2.1 w.2.2.2.2)
-      h_open hK_compact hK_sub N
-  choose Cw hCw_nn hCw using h_per
-  refine ⟨(Finset.univ : Finset (Fin (Module.finrank ℝ E) ×
-      (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E)) ×
-      ((Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E))))).sup'
-      ⟨⟨0, fun _ => 0, fun _ => 0, ⟨fun _ => 0, fun _ => 0⟩⟩, Finset.mem_univ _⟩ Cw, ?_, ?_⟩
-  · refine le_trans (hCw_nn ⟨0, fun _ => 0, fun _ => 0, ⟨fun _ => 0, fun _ => 0⟩⟩) ?_
-    exact Finset.le_sup' Cw (Finset.mem_univ _)
-  · intro m Idx Jdx' p l hl y hy
-    exact (hCw ⟨m, Idx, Jdx', p⟩ l hl y hy).trans
-      (Finset.le_sup' Cw (Finset.mem_univ ⟨m, Idx, Jdx', p⟩))
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
@@ -383,32 +339,12 @@ private lemma lowerOrderTerm_iteratedFDeriv_norm_le
       iteratedFDerivWithin_of_isOpen (𝕜 := ℝ)
         (f := rawPull (I := I) (M := M) g r s T α p.1 p.2) (j - l) h_open hy]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma pouPull_eq_zero_off_kernel (α : M) (y : EuclN)
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
-    (chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  by_contra hne
-  have hb_support : b ∈ tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-    subset_tsupport _ (by simpa [Function.mem_support] using hne)
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  have h_round : (extChartAt I α) b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  apply hy_off
-  refine ⟨(extChartAt I α) b, ⟨b, hb_support, rfl⟩, ?_⟩
-  rw [h_round]; simp
-
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma covGrad_component_iteratedFDeriv_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s)
-    (α : M) (Γbd : ℝ) (_hΓbd_nn : 0 ≤ Γbd)
+    (α : M) (Γbd : ℝ)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) (j : ℕ)
     (hΓ : ∀ (m : Fin (Module.finrank ℝ E))
@@ -416,10 +352,10 @@ private lemma covGrad_component_iteratedFDeriv_norm_le
         (Jdx0 : Fin s → Fin (Module.finrank ℝ E))
         (p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ j, ∀ z ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ j, ∀ z ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx0 p.1 Jdx0 p.2) z‖ ≤ Γbd)
-    {y : EuclN} (hy_K : y ∈ chartImagePOUTsupport (I := I) (M := M) α) :
+    {y : EuclN} (hy_K : y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :
     ‖iteratedFDeriv ℝ j
         (rawPull (I := I) (M := M) g r (s + 1)
           (covGrad (I := I) (M := M) g r s T) α Idx Jdx) y‖ ≤
@@ -433,12 +369,12 @@ private lemma covGrad_component_iteratedFDeriv_norm_le
                   (rawPull (I := I) (M := M) g r s T α p.1 p.2) y‖ := by
   classical
   have hy : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α hy_K
+    Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α hy_K
   rw [covGrad_iteratedFDeriv_eq (I := I) (M := M) g r s T α Idx Jdx j hy]
   set fE : EuclN → ℝ := fun z =>
-    euclidPartial (E := E) (Jdx 0)
-      (chartPushedRaw I α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
+    DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) (Jdx 0)
+      (Integration.Measure.Chart.chartPushedRaw I α
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
           (Matrix.vecTail Jdx))) z with hfE_def
   set fL : EuclN → ℝ := fun z =>
     covDerivLowerOrderTerm (I := I) (M := M) g r s T α (Jdx 0) Idx
@@ -451,15 +387,15 @@ private lemma covGrad_component_iteratedFDeriv_norm_le
     have h_ev : fE =ᶠ[nhds y] (fun z => fderiv ℝ u z (EuclideanSpace.single (Jdx 0) 1)) := by
       have h_fderiv_ev :
           (fun z => fderiv ℝ
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
+              (Integration.Measure.Chart.chartPushedRaw I α
+                (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
                   (Matrix.vecTail Jdx))) z) =ᶠ[nhds y] (fun z => fderiv ℝ u z) := by
         filter_upwards [h_open.mem_nhds hy] with z hz
         exact Filter.EventuallyEq.fderiv_eq
           (chartPushedRaw_eventuallyEq_rawPull (I := I) (M := M) g r s T α Idx
             (Matrix.vecTail Jdx) hz)
       filter_upwards [h_fderiv_ev] with z hz
-      simp only [hfE_def, euclidPartial_def, hz]
+      simp only [hfE_def, DifferentialGeometry.Geometry.Coordinates.euclidPartial_def, hz]
     have h_u_cdAt : ContDiffAt ℝ ∞ u y :=
       rawPull_contDiffAt (I := I) (M := M) g r s T α Idx (Matrix.vecTail Jdx) hy
     have h_fderiv_cdAt : ContDiffAt ℝ (∞ : WithTop ℕ∞) (fun z => fderiv ℝ u z) y := by
@@ -478,7 +414,7 @@ private lemma covGrad_component_iteratedFDeriv_norm_le
       chartTargetEuclid_isOpen (I := I) (M := M) α
     have h_cdOn := covDerivComponent_lowerOrder_contDiffOn (I := I) (M := M)
       g r s T α (Jdx 0) Idx (Matrix.vecTail Jdx)
-      (fun Idx' Jdx' => chartPushedRaw_tensorChartComponentRaw_contDiffOn
+      (fun Idx' Jdx' => Elliptic.TensorRegularity.WeakSolution.chartPushedRaw_tensorChartComponentRaw_contDiffOn
         (I := I) (M := M) g r s T α Idx' Jdx')
     exact h_cdOn.contDiffAt (h_open.mem_nhds hy)
   have h_add : iteratedFDeriv ℝ j (fun z => fE z + fL z) y =
@@ -489,9 +425,9 @@ private lemma covGrad_component_iteratedFDeriv_norm_le
     have h2 : ContDiffAt ℝ (j : WithTop ℕ∞) fL y := h_cdAt_fL.of_le hjle
     rw [fun_iteratedFDeriv_add_apply h1 h2]
   rw [show (fun z =>
-      euclidPartial (E := E) (Jdx 0)
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) (Jdx 0)
+        (Integration.Measure.Chart.chartPushedRaw I α
+          (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α Idx
             (Matrix.vecTail Jdx))) z
       + covDerivLowerOrderTerm (I := I) (M := M) g r s T α (Jdx 0) Idx
           (Matrix.vecTail Jdx) z) = fun z => fE z + fL z from rfl, h_add]
@@ -542,14 +478,6 @@ private def rhsHsContent (g : SmoothRiemannianMetric I M) (r s σ : ℕ)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma rhsHsContent_nonneg (g : SmoothRiemannianMetric I M) (r s σ : ℕ)
-    (T : SmoothCcTensor g r s) (α : M) (y : EuclN) :
-    0 ≤ rhsHsContent (I := I) (M := M) g r s σ T α y :=
-  Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
-    (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma rawPull_iteratedFDeriv_norm_sq_le_rhsHsContent
     (g : SmoothRiemannianMetric I M) (r s σ : ℕ) (T : SmoothCcTensor g r s)
     (α : M) (q : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -597,12 +525,12 @@ private lemma covGradComp_basisSum_le_rhsHsContent
         (Jdx0 : Fin s → Fin (Module.finrank ℝ E))
         (p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ 2 * σ, ∀ z ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ 2 * σ, ∀ z ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx0 p.1 Jdx0 p.2) z‖ ≤ Γbd)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) (j : ℕ) (hj : j ≤ 2 * σ)
-    {y : EuclN} (hy_K : y ∈ chartImagePOUTsupport (I := I) (M := M) α) :
+    {y : EuclN} (hy_K : y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α) :
     (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
         |(iteratedFDeriv ℝ j
               (rawPull (I := I) (M := M) g r (s + 1)
@@ -617,7 +545,8 @@ private lemma covGradComp_basisSum_le_rhsHsContent
   let n : ℕ := Module.finrank ℝ E
   let Np : ℕ := Fintype.card ((Fin r → Fin n) × (Fin s → Fin n))
   let R : ℝ := rhsHsContent (I := I) (M := M) g r s σ T α y
-  have hR_nn : 0 ≤ R := rhsHsContent_nonneg (I := I) (M := M) g r s σ T α y
+  have hR_nn : 0 ≤ R := Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
+    (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
   have hsqrtR_nn : 0 ≤ Real.sqrt R := Real.sqrt_nonneg _
   let F : EuclN → ℝ := rawPull (I := I) (M := M) g r (s + 1)
     (covGrad (I := I) (M := M) g r s T) α Idx Jdx
@@ -628,7 +557,7 @@ private lemma covGradComp_basisSum_le_rhsHsContent
     change 0 ≤ 1 + Γbd * (Np : ℝ) * (2 : ℝ) ^ (2 * σ); linarith
   have hFop_le : Fop ≤ B0 * Real.sqrt R := by
     have h_comb := covGrad_component_iteratedFDeriv_norm_le (I := I) (M := M)
-      g r s T α Γbd hΓbd_nn Idx Jdx j
+      g r s T α Γbd Idx Jdx j
       (fun m Idx0 Jdx0 p l hl z hz => hΓ m Idx0 Jdx0 p l (by omega) z hz) hy_K
     have h_lead : ‖iteratedFDeriv ℝ (j + 1)
         (rawPull (I := I) (M := M) g r s T α Idx (Matrix.vecTail Jdx)) y‖ ≤ Real.sqrt R := by
@@ -771,7 +700,7 @@ private lemma covGrad_pointwise_integrand_le
         (Jdx0 : Fin s → Fin (Module.finrank ℝ E))
         (p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ 2 * σ, ∀ z ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ 2 * σ, ∀ z ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx0 p.1 Jdx0 p.2) z‖ ≤ Γbd)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
@@ -795,7 +724,8 @@ private lemma covGrad_pointwise_integrand_le
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) with hρ_def
   have hρ_nn : 0 ≤ ρ := (chartAtlasPOU I M).nonneg α _
   set R : ℝ := rhsHsContent (I := I) (M := M) g r s σ T α y with hR_def
-  have hR_nn : 0 ≤ R := rhsHsContent_nonneg (I := I) (M := M) g r s σ T α y
+  have hR_nn : 0 ≤ R := Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
+    (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
   set LHSsum : ℝ := ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin (s + 1) → Fin (Module.finrank ℝ E)),
       ∑ j ∈ Finset.range (2 * σ + 1),
@@ -808,7 +738,7 @@ private lemma covGrad_pointwise_integrand_le
   have hLHSsum_nn : 0 ≤ LHSsum :=
     Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
       (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
-  by_cases hyK : y ∈ chartImagePOUTsupport (I := I) (M := M) α
+  by_cases hyK : y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α
   · have h_LHSsum_le : LHSsum ≤ combinedConst E r s σ Γbd * R := by
       have h_perIJ : ∀ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin (s + 1) → Fin (Module.finrank ℝ E)),
@@ -861,28 +791,8 @@ private lemma covGrad_pointwise_integrand_le
           mul_le_mul_of_nonneg_left h_LHSsum_le hρ_nn
       _ = combinedConst E r s σ Γbd * (ρ * R) := by ring
   · have hρ0 : ρ = 0 :=
-      pouPull_eq_zero_off_kernel (I := I) (M := M) α y hy hyK
+      chartAtlasPOU_eq_zero_of_notMem_chartImagePOUTsupport (I := I) (M := M) α y hy hyK
     rw [hρ0]; simp
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma pouPullCont (α : M) :
-    ContinuousOn
-      (fun y : EuclN =>
-        (chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have hPOU_cont : Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff).continuous
-  have hSymmCont : ContinuousOn ((extChartAt I α).symm) (extChartAt I α).target :=
-    continuousOn_extChartAt_symm α
-  have h_inner : ContinuousOn
-      (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    refine hSymmCont.comp (toEuclidean (E := E)).symm.continuous.continuousOn ?_
-    intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  exact hPOU_cont.comp_continuousOn h_inner
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -921,7 +831,7 @@ private lemma rawPullIntegrand_aemeasurable
               (fun i => EuclideanSpace.basisFun
                 (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (pouPullCont (I := I) (M := M) α).mul (h_eval.abs.pow 2)
+    (continuousOn_chartAtlasPOU_comp_extChartAt_symm_comp_toEuclidean_symm (I := I) (M := M) α).mul (h_eval.abs.pow 2)
   exact ENNReal.measurable_ofReal.comp_aemeasurable
     (h_real.aestronglyMeasurable h_open.measurableSet).aemeasurable
 
@@ -957,186 +867,73 @@ private lemma sumIntegrals_eq_integral_sum
                         (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
         ∂(volume : Measure EuclN) := by
   classical
-  have h_bIdx : ∀ (IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-        (Fin s' → Fin (Module.finrank ℝ E))) (j : ℕ),
-      (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              |(iteratedFDeriv ℝ j
-                    (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
-          ∂(volume : Measure EuclN)) =
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              |(iteratedFDeriv ℝ j
-                    (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-        ∂(volume : Measure EuclN) := by
-    intro IJ j
-    rw [MeasureTheory.lintegral_finsetSum' _
-      (fun bIdx _ => rawPullIntegrand_aemeasurable (I := I) (M := M) g r' s' S α IJ j bIdx)]
-  have h_j : ∀ (IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-        (Fin s' → Fin (Module.finrank ℝ E))),
-      (∑ j ∈ Finset.range K,
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                |(iteratedFDeriv ℝ j
-                      (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-          ∂(volume : Measure EuclN)) =
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        (∑ j ∈ Finset.range K,
-          ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                |(iteratedFDeriv ℝ j
-                      (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-        ∂(volume : Measure EuclN) := by
-    intro IJ
-    have hmeas : ∀ j ∈ Finset.range K,
-        AEMeasurable (fun y : EuclN =>
-          ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                |(iteratedFDeriv ℝ j
-                      (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-          ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)) := by
-      intro j _
-      have h := Finset.aemeasurable_sum (Finset.univ : Finset (Fin j → Fin (Module.finrank ℝ E)))
-        (fun bIdx (_ : bIdx ∈ Finset.univ) =>
-          rawPullIntegrand_aemeasurable (I := I) (M := M) g r' s' S α IJ j bIdx)
-      refine h.congr (Filter.EventuallyEq.of_eq (funext (fun y => ?_)))
-      rw [Finset.sum_apply]
-    rw [MeasureTheory.lintegral_finsetSum' _ hmeas]
-  calc (∑ IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-          (Fin s' → Fin (Module.finrank ℝ E)),
-        ∑ j ∈ Finset.range K,
-          ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                  |(iteratedFDeriv ℝ j
-                        (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                      (fun i => EuclideanSpace.basisFun
-                        (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
-              ∂(volume : Measure EuclN))
-      = ∑ IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-            (Fin s' → Fin (Module.finrank ℝ E)),
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ j ∈ Finset.range K,
-              ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    |(iteratedFDeriv ℝ j
-                          (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                        (fun i => EuclideanSpace.basisFun
-                          (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-            ∂(volume : Measure EuclN) := by
-        refine Finset.sum_congr rfl (fun IJ _ => ?_)
-        rw [← h_j IJ]
-        refine Finset.sum_congr rfl (fun j _ => ?_)
-        rw [← h_bIdx IJ j]
-    _ = ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          (∑ IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-              (Fin s' → Fin (Module.finrank ℝ E)),
-            ∑ j ∈ Finset.range K,
-              ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    |(iteratedFDeriv ℝ j
-                          (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                        (fun i => EuclideanSpace.basisFun
-                          (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-          ∂(volume : Measure EuclN) := by
-        have hmeas2 : ∀ IJ ∈ (Finset.univ : Finset ((Fin r' → Fin (Module.finrank ℝ E)) ×
-            (Fin s' → Fin (Module.finrank ℝ E)))),
-            AEMeasurable (fun y : EuclN =>
-              ∑ j ∈ Finset.range K,
-                ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-                  ENNReal.ofReal
-                    (((chartAtlasPOU I M α : M → ℝ)
-                        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                      |(iteratedFDeriv ℝ j
-                            (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                          (fun i => EuclideanSpace.basisFun
-                            (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-              ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)) := by
-          intro IJ _
-          have h := Finset.aemeasurable_sum (Finset.range K)
-            (fun j (_ : j ∈ Finset.range K) =>
-              (Finset.aemeasurable_sum
-                (Finset.univ : Finset (Fin j → Fin (Module.finrank ℝ E)))
-                (fun bIdx (_ : bIdx ∈ Finset.univ) =>
-                  rawPullIntegrand_aemeasurable (I := I) (M := M) g r' s' S α IJ j bIdx)).congr
-                (Filter.EventuallyEq.of_eq (funext (fun y => by rw [Finset.sum_apply]))))
-          refine h.congr (Filter.EventuallyEq.of_eq (funext (fun y => ?_)))
-          rw [Finset.sum_apply]
-        rw [MeasureTheory.lintegral_finsetSum' _ hmeas2]
-    _ = ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              (∑ IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-                    (Fin s' → Fin (Module.finrank ℝ E)),
-                ∑ j ∈ Finset.range K,
-                  ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-                    |(iteratedFDeriv ℝ j
-                          (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                        (fun i => EuclideanSpace.basisFun
-                          (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-          ∂(volume : Measure EuclN) := by
-        refine setLIntegral_congr_fun
-          (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet (fun y _ => ?_)
-        set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ)
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) with hρ_def
-        have hρ_nn : 0 ≤ ρ := (chartAtlasPOU I M).nonneg α _
-        rw [Finset.mul_sum,
-          ENNReal.ofReal_sum_of_nonneg
-            (fun IJ _ => mul_nonneg hρ_nn (Finset.sum_nonneg
-              (fun j _ => Finset.sum_nonneg (fun bIdx _ => sq_nonneg _))))]
-        refine Finset.sum_congr rfl (fun IJ _ => ?_)
-        rw [Finset.mul_sum,
-          ENNReal.ofReal_sum_of_nonneg
-            (fun j _ => mul_nonneg hρ_nn (Finset.sum_nonneg (fun bIdx _ => sq_nonneg _)))]
-        refine Finset.sum_congr rfl (fun j _ => ?_)
-        rw [Finset.mul_sum,
-          ENNReal.ofReal_sum_of_nonneg (fun bIdx _ => mul_nonneg hρ_nn (sq_nonneg _))]
+  let Q := (Fin r' → Fin (Module.finrank ℝ E)) ×
+    (Fin s' → Fin (Module.finrank ℝ E))
+  let B (j : ℕ) := Fin j → Fin (Module.finrank ℝ E)
+  let μ : Measure EuclN :=
+    (volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)
+  let ρ (y : EuclN) : ℝ := (chartAtlasPOU I M α : M → ℝ)
+    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+  let a (IJ : Q) (j : ℕ) (bIdx : B j) (y : EuclN) : ℝ :=
+    |(iteratedFDeriv ℝ j (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
+      (fun i => EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2
+  let F (IJ : Q) (j : ℕ) (bIdx : B j) (y : EuclN) : ℝ≥0∞ :=
+    ENNReal.ofReal (ρ y * a IJ j bIdx y)
+  have hF (IJ : Q) (j : ℕ) (bIdx : B j) : AEMeasurable (F IJ j bIdx) μ :=
+    rawPullIntegrand_aemeasurable (I := I) (M := M) g r' s' S α IJ j bIdx
+  have hB (IJ : Q) (j : ℕ) :
+      AEMeasurable (fun y => ∑ bIdx : B j, F IJ j bIdx y) μ := by
+    have h := Finset.aemeasurable_sum (Finset.univ : Finset (B j))
+      (fun bIdx _ => hF IJ j bIdx)
+    exact h.congr (Filter.EventuallyEq.of_eq
+      (funext (fun y => by rw [Finset.sum_apply])))
+  have hJ (IJ : Q) :
+      AEMeasurable (fun y => ∑ j ∈ Finset.range K, ∑ bIdx : B j, F IJ j bIdx y) μ := by
+    have h := Finset.aemeasurable_sum (Finset.range K) (fun j _ => hB IJ j)
+    exact h.congr (Filter.EventuallyEq.of_eq
+      (funext (fun y => by rw [Finset.sum_apply])))
+  have hswap :
+      (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, ∫⁻ y, F IJ j bIdx y ∂μ) =
+        ∫⁻ y, ∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, F IJ j bIdx y ∂μ := by
+    rw [MeasureTheory.lintegral_finsetSum' _ (fun IJ _ => hJ IJ)]
+    refine Finset.sum_congr rfl (fun IJ _ => ?_)
+    rw [MeasureTheory.lintegral_finsetSum' _ (fun j _ => hB IJ j)]
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    exact (MeasureTheory.lintegral_finsetSum' _ (fun bIdx _ => hF IJ j bIdx)).symm
+  change (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, ∫⁻ y, F IJ j bIdx y ∂μ) =
+    ∫⁻ y, ENNReal.ofReal
+      (ρ y * (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, a IJ j bIdx y)) ∂μ
+  refine hswap.trans (MeasureTheory.lintegral_congr (fun y => ?_))
+  have hρ : 0 ≤ ρ y := (chartAtlasPOU I M).nonneg α _
+  have ha (IJ : Q) (j : ℕ) (bIdx : B j) : 0 ≤ a IJ j bIdx y := sq_nonneg _
+  change (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j,
+      ENNReal.ofReal (ρ y * a IJ j bIdx y)) =
+    ENNReal.ofReal (ρ y *
+      (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, a IJ j bIdx y))
+  rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+    (fun IJ _ => mul_nonneg hρ
+      (Finset.sum_nonneg (fun j _ => Finset.sum_nonneg (fun bIdx _ => ha IJ j bIdx))))]
+  refine Finset.sum_congr rfl (fun IJ _ => ?_)
+  rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+    (fun j _ => mul_nonneg hρ (Finset.sum_nonneg (fun bIdx _ => ha IJ j bIdx)))]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+    (fun bIdx _ => mul_nonneg hρ (ha IJ j bIdx))]
 
 omit [BoundarylessManifold I M] in
 private lemma covGrad_per_alpha_inner_bound
     (g : SmoothRiemannianMetric I M) (r s σ : ℕ) (T : SmoothCcTensor g r s)
     (α : M) (Γfun : M → ℝ) (Γmax : ℝ) (hΓmax_nn : 0 ≤ Γmax)
-    (_hΓfun_nn : ∀ α : M, 0 ≤ Γfun α)
     (hΓfun : ∀ (α : M) (m : Fin (Module.finrank ℝ E))
         (Idx0 : Fin r → Fin (Module.finrank ℝ E))
         (Jdx0 : Fin s → Fin (Module.finrank ℝ E))
         (p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ 2 * σ, ∀ z ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ 2 * σ, ∀ z ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx0 p.1 Jdx0 p.2) z‖
             ≤ Γfun α)
-    (hΓmax_ge : ∀ α ∈ chartAtlasPOUActiveFinset I M, Γfun α ≤ Γmax)
+    (hΓmax_ge : ∀ α ∈ Spectral.Tensor.NormEstimates.TensorComponent.chartAtlasPOUActiveFinset I M, Γfun α ≤ Γmax)
     (Cmax : ℝ) (hCmax_def : Cmax = combinedConst E r s σ Γmax)
     {lhsInner rhsInner : M → ℝ≥0∞}
     (hlhsInner_def : lhsInner = fun α =>
@@ -1149,7 +946,7 @@ private lemma covGrad_per_alpha_inner_bound
                 (((chartAtlasPOU I M α : M → ℝ)
                     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
                   |(iteratedFDeriv ℝ j
-                        (tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
+                        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
                             (covGrad (I := I) (M := M) g r s T) α IJ.1 IJ.2
                           ∘ (extChartAt I α).symm
                           ∘ (toEuclidean (E := E)).symm)
@@ -1167,7 +964,7 @@ private lemma covGrad_per_alpha_inner_bound
                 (((chartAtlasPOU I M α : M → ℝ)
                     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
                   |(iteratedFDeriv ℝ j
-                        (tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
+                        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
                           ∘ (extChartAt I α).symm
                           ∘ (toEuclidean (E := E)).symm)
                         y)
@@ -1181,13 +978,13 @@ private lemma covGrad_per_alpha_inner_bound
   have hCmax_nn_aux : 0 ≤ combinedConst E r s σ Γmax :=
     combinedConst_nonneg (E := E) r s σ hΓmax_nn
   simp only [rawPull_eq (I := I) (M := M)]
-  by_cases hα : α ∈ chartAtlasPOUActiveFinset I M
+  by_cases hα : α ∈ Spectral.Tensor.NormEstimates.TensorComponent.chartAtlasPOUActiveFinset I M
   · have hΓ : ∀ (m : Fin (Module.finrank ℝ E))
         (Idx0 : Fin r → Fin (Module.finrank ℝ E))
         (Jdx0 : Fin s → Fin (Module.finrank ℝ E))
         (p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ 2 * σ, ∀ z ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ 2 * σ, ∀ z ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx0 p.1 Jdx0 p.2) z‖
             ≤ Γmax :=
@@ -1227,11 +1024,12 @@ private lemma covGrad_per_alpha_inner_bound
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
           rhsHsContent (I := I) (M := M) g r s σ T α y :=
       mul_nonneg ((chartAtlasPOU I M).nonneg α _)
-        (rhsHsContent_nonneg (I := I) (M := M) g r s σ T α y)
+        (Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
+          (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _))))
     rw [← ENNReal.ofReal_mul hCmax_nn_aux]
     exact ENNReal.ofReal_le_ofReal hpt
   · have hρ0 : ∀ x : M, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0 :=
-      chartAtlasPOU_eq_zero_of_notMem_activeFinset (I := I) (M := M) hα
+      Spectral.Tensor.NormEstimates.TensorComponent.chartAtlasPOU_eq_zero_of_notMem_activeFinset (I := I) (M := M) hα
     have hzero : (∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
           (Fin (s + 1) → Fin (Module.finrank ℝ E)),
         ∑ j ∈ Finset.range (2 * σ + 1),
@@ -1272,12 +1070,12 @@ theorem exists_covGrad_tensorPouSobolevHsNorm_le
         (Jdx0 : Fin s → Fin (Module.finrank ℝ E))
         (p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ 2 * σ, ∀ z ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ 2 * σ, ∀ z ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx0 p.1 Jdx0 p.2) z‖ ≤ Γ :=
-    fun α => exists_lowerOrderCoeff_uniform_bound (I := I) (M := M) g r s α (2 * σ)
+    fun α => exists_lowerOrderCoeff_uniform_boundR (I := I) (M := M) g r s α (2 * σ)
   choose Γfun hΓfun_nn hΓfun using hΓexists
-  set actF : Finset M := chartAtlasPOUActiveFinset I M with hactF_def
+  set actF : Finset M := Spectral.Tensor.NormEstimates.TensorComponent.chartAtlasPOUActiveFinset I M with hactF_def
   set Γmax : ℝ := ∑ α ∈ actF, Γfun α with hΓmax_def
   have hΓmax_nn : 0 ≤ Γmax := Finset.sum_nonneg (fun α _ => hΓfun_nn α)
   have hΓmax_ge : ∀ α ∈ actF, Γfun α ≤ Γmax :=
@@ -1296,7 +1094,7 @@ theorem exists_covGrad_tensorPouSobolevHsNorm_le
               (((chartAtlasPOU I M α : M → ℝ)
                   ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
                 |(iteratedFDeriv ℝ j
-                      (tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
+                      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r (s + 1)
                           (covGrad (I := I) (M := M) g r s T) α IJ.1 IJ.2
                         ∘ (extChartAt I α).symm
                         ∘ (toEuclidean (E := E)).symm)
@@ -1314,7 +1112,7 @@ theorem exists_covGrad_tensorPouSobolevHsNorm_le
               (((chartAtlasPOU I M α : M → ℝ)
                   ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
                 |(iteratedFDeriv ℝ j
-                      (tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
+                      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
                         ∘ (extChartAt I α).symm
                         ∘ (toEuclidean (E := E)).symm)
                       y)
@@ -1324,9 +1122,9 @@ theorem exists_covGrad_tensorPouSobolevHsNorm_le
   have h_main : (∑' α : M, lhsInner α) ≤
       ENNReal.ofReal Cmax * ∑' α : M, rhsInner α := by
     rw [← ENNReal.tsum_mul_left]
-    refine ENNReal.tsum_le_tsum (fun α => ?_)
+    refine tsum_le_tsum (fun α => ?_)
     exact covGrad_per_alpha_inner_bound (I := I) (M := M) g r s σ T α
-      Γfun Γmax hΓmax_nn (fun α' => hΓfun_nn α') hΓfun hΓmax_ge Cmax hCmax_def
+      Γfun Γmax hΓmax_nn hΓfun hΓmax_ge Cmax hCmax_def
       hlhsInner_def hrhsInner_def
   have h_rpow : (∑' α : M, lhsInner α) ^ (1 / 2 : ℝ) ≤
       (ENNReal.ofReal Cmax * ∑' α : M, rhsInner α) ^ (1 / 2 : ℝ) :=
@@ -1344,9 +1142,9 @@ theorem covGrad_toHs_norm_le
     (g : SmoothRiemannianMetric I M) (r s σ : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ T : SmoothCcTensor g r s,
-        ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s + 1) σ
+        ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s + 1) σ
             (covGrad (I := I) (M := M) g r s T)‖ ≤
-          C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (σ + 1) T‖ := by
+          C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (σ + 1) T‖ := by
   obtain ⟨C, hC_nn, hC⟩ :=
     exists_covGrad_tensorPouSobolevHsNorm_le (I := I) (M := M) g r s σ
   refine ⟨C, hC_nn, fun T => ?_⟩
@@ -1373,9 +1171,9 @@ theorem iteratedCovGrad_toHs_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (j σ : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (T : SmoothCcTensor g r s),
-        ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s + j) σ
+        ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s + j) σ
             (iteratedCovGrad g r s j T)‖ ≤
-          C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (σ + j) T‖ := by
+          C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (σ + j) T‖ := by
   induction j generalizing σ with
   | zero =>
       refine ⟨1, zero_le_one, fun T => ?_⟩
@@ -1389,19 +1187,19 @@ theorem iteratedCovGrad_toHs_norm_le
       have hih := hCj T
       have hval : s + (j + 1) = (s + j) + 1 := by ring
       have hord : σ + 1 + j = σ + (j + 1) := by ring
-      calc ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s + (j + 1)) σ
+      calc ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s + (j + 1)) σ
               (iteratedCovGrad g r s (j + 1) T)‖
-          = ‖SmoothCcTensor.toHs (g := g) (r := r) (s := (s + j) + 1) σ
+          = ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := (s + j) + 1) σ
               (covGrad (I := I) (M := M) g r (s + j)
                 (iteratedCovGrad g r s j T))‖ := by
             rw [iteratedCovGrad_succ]
-        _ ≤ C1 * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s + j) (σ + 1)
+        _ ≤ C1 * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s + j) (σ + 1)
               (iteratedCovGrad g r s j T)‖ := hstep
         _ ≤ C1 * (Cj *
-              ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (σ + 1 + j) T‖) :=
+              ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (σ + 1 + j) T‖) :=
             mul_le_mul_of_nonneg_left hih hC1_nn
         _ = C1 * Cj *
-              ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (σ + (j + 1)) T‖ := by
+              ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (σ + (j + 1)) T‖ := by
             rw [hord]; ring
 
 omit [BoundarylessManifold I M] in
@@ -1410,26 +1208,26 @@ theorem iteratedCovGradSobolevNorm_le_baseSpectral
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ T : SmoothCcTensor g r s,
         iteratedCovGradSobolevNorm g r s k j T ≤
-          C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
+          C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
   obtain ⟨C, hC_nn, hC⟩ :=
     iteratedCovGrad_toHs_norm_le (I := I) (M := M) g r s j (2 * (k - j))
   refine ⟨C, hC_nn, fun T => ?_⟩
   have hstep := hC T
   have hord_le : 2 * (k - j) + j ≤ 2 * k := by omega
   have hmono :
-      ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * (k - j) + j) T‖ ≤
-        ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ :=
+      ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * (k - j) + j) T‖ ≤
+        ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ :=
     toHs_norm_mono_order (I := I) (M := M) g hord_le T
   calc iteratedCovGradSobolevNorm g r s k j T
-      = ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s + j) (2 * (k - j))
+      = ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s + j) (2 * (k - j))
           (iteratedCovGrad g r s j T)‖ := rfl
-    _ ≤ C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * (k - j) + j) T‖ :=
+    _ ≤ C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * (k - j) + j) T‖ :=
         hstep
-    _ ≤ C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ :=
+    _ ≤ C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ :=
         mul_le_mul_of_nonneg_left hmono hC_nn
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem iteratedCovGrad_toSobolev_embedding_Cm_singleNorm
     (g : SmoothRiemannianMetric I M) (r s k m : ℕ)
@@ -1438,9 +1236,9 @@ theorem iteratedCovGrad_toSobolev_embedding_Cm_singleNorm
       ∀ (T : SmoothCcTensor g r s) (x : M),
         (∑ j ∈ Finset.range (m + 1),
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + j)
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r (s + j)
             ‖(iteratedCovGrad g r s j T).toSection x‖)) ≤
-          C * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
+          C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
   classical
   obtain ⟨C0, hC0_pos, hC0⟩ :=
     iteratedCovGrad_toSobolev_embedding_Cm (I := I) (M := M) g r s k m h_super
@@ -1448,7 +1246,7 @@ theorem iteratedCovGrad_toSobolev_embedding_Cm_singleNorm
   have h_perdeg : ∀ j : ℕ, ∃ Cj : ℝ, 0 ≤ Cj ∧ (j ≤ m →
       ∀ T : SmoothCcTensor g r s,
         iteratedCovGradSobolevNorm g r s k j T ≤
-          Cj * ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖) := by
+          Cj * ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖) := by
     intro j
     by_cases hjm : j ≤ m
     · have hjk : j ≤ k := le_trans hjm hmk
@@ -1461,7 +1259,7 @@ theorem iteratedCovGrad_toSobolev_embedding_Cm_singleNorm
   have hCsum_nn : 0 ≤ Csum :=
     Finset.sum_nonneg (fun j _ => hCfun_nn j)
   refine ⟨C0 * (Csum + 1), by positivity, fun T x => ?_⟩
-  set N : ℝ := ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ with hN_def
+  set N : ℝ := ‖TensorHilbert.Hilbert.toHs (g := g) (r := r) (s := s) (2 * k) T‖ with hN_def
   have hN_nn : 0 ≤ N := norm_nonneg _
   have h_sum_le :
       (∑ j ∈ Finset.range (m + 1), iteratedCovGradSobolevNorm g r s k j T) ≤
@@ -1476,8 +1274,8 @@ theorem iteratedCovGrad_toSobolev_embedding_Cm_singleNorm
         mul_le_mul_of_nonneg_left h_sum_le (le_of_lt hC0_pos)
     _ ≤ C0 * (Csum + 1) * N := by nlinarith [hN_nn, hC0_pos.le, hCsum_nn]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
 theorem iteratedCovGrad_toSobolev_embedding_C2_singleNorm
     (g : SmoothRiemannianMetric I M) (k : ℕ)
@@ -1486,9 +1284,9 @@ theorem iteratedCovGrad_toSobolev_embedding_C2_singleNorm
       ∀ (T : SmoothCcTensor g 0 2) (x : M),
         (∑ j ∈ Finset.range 3,
             (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + j)
+              DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + j)
             ‖(iteratedCovGrad g 0 2 j T).toSection x‖)) ≤
-          C * ‖SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * k) T‖ := by
+          C * ‖TensorHilbert.Hilbert.toHs (g := g) (r := 0) (s := 2) (2 * k) T‖ := by
   have h_super' : 2 * k > Module.finrank ℝ E + 2 * 2 := by omega
   exact iteratedCovGrad_toSobolev_embedding_Cm_singleNorm (I := I) (M := M)
     g 0 2 k 2 h_super'

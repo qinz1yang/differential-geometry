@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+
+public section
 
 noncomputable section
 
@@ -34,7 +37,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_smul
 end exteriorPower
 
 namespace DifferentialGeometry.Geometry.Curvature
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

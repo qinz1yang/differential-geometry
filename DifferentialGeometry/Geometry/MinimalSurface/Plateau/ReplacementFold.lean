@@ -1,13 +1,39 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFold
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.Regular
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -16,34 +42,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
-private theorem replacement_fold_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
-    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by
-  have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext w
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D w) hd
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem replacement_fold_conormal_congr
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F G : ℂ → M} {H : Set ℂ}
-    (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
-    (inwardConormalWithin g F H z : E) = (inwardConormalWithin g G H z : E) := by
-  let Q : M → (ℂ →L[ℝ] E) → E := fun q D =>
-    (Real.sqrt (g.inner q (D 1) (D 1)) *
-      tangentTwoJacobian g (x := q) (D 1) (D Complex.I))⁻¹ •
-      (g.inner q (D 1) (D 1) • D Complex.I - g.inner q (D 1) (D Complex.I) • D 1)
-  have h := congrArg₂ Q (heq hz) (replacement_fold_mfderivWithin_congr heq hz)
-  simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
-
-/-- An equal-area replacement filling cannot form a regular nonzero seam fold
-with the unchanged part of the original Morrey disk. The synchronized filling
-may differ from the harmonic conformal alternative disk: its actual interior
-sheet must agree locally with a smooth invertible reparameterization of that
-alternative. The pasted disk and its fixed-trace strict competitor are
-constructed, and only the original disk's minimum is used. -/
 theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) (d qAlt : C(closedDisk, M)) {L C : ℝ≥0}
@@ -98,7 +96,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
   let χr := Complex.conjCLE.toDiffeomorph.toPartialDiffeomorph.trans χ
   let F₂ := diskExtension u ∘ χr
   have hHunit : closedHalfDisk 0 R ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    fun _ hz => Metric.closedBall_subset_closedBall hRunit.le hz.2
+    fun _ hz => _root_.Metric.closedBall_subset_closedBall hRunit.le hz.2
   have hbarunit {z : ℂ} (hz : z ∈ closedHalfDisk 0 R) :
       conj z ∈ Metric.closedBall (0 : ℂ) 1 := by
     simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hHunit hz
@@ -124,7 +122,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
   have hi₁ : ∀ z ∈ closedHalfDisk 0 R, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension vχ) (closedHalfDisk 0 R) z) := by
     intro z hz
-    have hD := replacement_fold_mfderivWithin_congr (E := E) heq₁ hz
+    have hD := seam_mfderivWithin_congr (E := E) heq₁ hz
     intro a b hab
     apply hiInner z hz
     exact (congrArg (fun D : ℂ →L[ℝ] E => D a) hD).symm.trans
@@ -133,7 +131,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension vχ ∘ conj)
         (closedHalfDisk 0 R) z) := by
     intro z hz
-    have hD := replacement_fold_mfderivWithin_congr (E := E) heq₂ hz
+    have hD := seam_mfderivWithin_congr (E := E) heq₂ hz
     intro a b hab
     apply hiOuter z hz
     exact (congrArg (fun D : ℂ →L[ℝ] E => D a) hD).symm.trans
@@ -147,8 +145,8 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
     change (fun a b : E => a + b)
       (inwardConormalWithin g (diskExtension vχ) (closedHalfDisk 0 R) 0)
       (inwardConormalWithin g (diskExtension vχ ∘ conj) (closedHalfDisk 0 R) 0) ≠ 0
-    rw [replacement_fold_conormal_congr g heq₁ hzero,
-      replacement_fold_conormal_congr g heq₂ hzero]
+    rw [inwardConormalWithin_congr g heq₁ hzero,
+      inwardConormalWithin_congr g heq₂ hzero]
     exact hnonzero
   have hvχW : diskExtension vχ 0 ∈ interior W := by
     rw [heq₁ hzero]

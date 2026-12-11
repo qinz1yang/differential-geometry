@@ -1,23 +1,22 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementFold
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- The original and alternative actual Morrey disks yield equal patch area
-by their two minimizations. A separate synchronized filling retains that area
-and its literal local reparameterization to the alternative disk. Its actual
-pasted seam has zero conormal sum in the same metric and exterior. -/
-theorem IMS03Embeddedness.ConsumerAudit.actual_distinct_morrey_filling_has_no_regular_fold
+theorem Embeddedness.distinct_morrey_filling_has_no_regular_fold
     (U : TopologicalSpace.Opens M)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) U} {γ : freeLoop U} {u : C(closedDisk, U)}
     (hu : IsMorreyDisk g γ u) (d qAlt : C(closedDisk, U)) {L C CAlt : ℝ≥0}

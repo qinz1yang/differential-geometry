@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.GridAttach
-import DifferentialGeometry.External.Schoenflies.SquareCycle
+module
+
+public import DifferentialGeometry.External.Schoenflies.GridAttach
+public import DifferentialGeometry.External.Schoenflies.SquareCycle
+
+@[expose] public section
 
 /-!
 # The anchored square mesh, closed

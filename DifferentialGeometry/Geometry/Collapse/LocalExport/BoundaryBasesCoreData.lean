@@ -1,16 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdgeB
+module
 
-/-!
-# A4 / G11 (lane S-BASES-PORT2), group G3a (part 6): the sources and bases of the BASES core
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationSlim
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageRank
 
-* the open ratio sets `O_st = ⋃_i piece_i` of `H^∂` (`circleRatioSet_BBP`, `edgeRatioSet_BBP`,
-  `slimRatioSet_BBP`, `ratioSet_BBP`, `isOpen_ratioSet_BBP`);
-* the sources `X_st = {p | f_st(p) ∈ O_st ∧ (st = 1 → T(p) ≤ 4Δ)}`
-  (`BoundaryGaf02ChainE.baseSource_BBP`) and the bases `B_st = f_st(X_st)` (`baseSet_BBP`);
-* the whole-preimage localization of a source point in the chart of its piece:
-  `circle_source_loc_BBP`, `edge_source_loc_BBP`, `slim_source_loc_BBP`;
-* the plateau and the original-subset facts used by the core fields.
--/
+@[expose] public section
+
+section
 
 set_option autoImplicit false
 
@@ -18,11 +14,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -30,13 +23,177 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+
+namespace BoundaryStageChainWithBounds
+
+variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
+  Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+
+include C in
+theorem edge_loc (j : S.EdgeIdx) {p : W.Carrier}
+    (hp : C.toChain.stageMap 1 p ∈ ratioPiece (S.edgeKappa j) (S.edgeMarker j)
+      (S.rho j.1) Δ) (hT : C.toChain.heightRatio p ≤ 4 * Δ) :
+    ∃ q : W.pieceInterior ⊤, q.val = p ∧
+      (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1) ∧
+      |S.edgeEta j.1 q| < 401 / 100 * Δ ∧ S.edgeHeightRaw q < 401 / 100 * Δ := by
+  obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
+  have hm : S.edgeMarker j ((actualSlots S).stageProj 1 (C.toChain.E p)) =
+      S.edgeMarker j (C.toChain.E p) :=
+    marker_stageProj_own (Sum.inr (Sum.inr j)) (C.toChain.E p)
+  have hk : S.edgeKappa j ((actualSlots S).stageProj 1 (C.toChain.E p)) =
+      S.edgeKappa j (C.toChain.E p) := edgeKappa_stageProj j _
+  have hy : C.toChain.E p ∈ ratioPiece (S.edgeKappa j) (S.edgeMarker j)
+      (S.rho j.1) Δ := by
+    obtain ⟨h1, h2⟩ := hp
+    change 9 / 10 * S.rho j.1 < S.edgeMarker j
+      ((actualSlots S).stageProj 1 (C.toChain.E p)) at h1
+    change S.rho j.1 * ‖S.edgeKappa j ((actualSlots S).stageProj 1 (C.toChain.E p))‖ <
+      39 / 10 * Δ * S.edgeMarker j
+        ((actualSlots S).stageProj 1 (C.toChain.E p)) at h2
+    constructor
+    · simpa only [hm] using h1
+    · simpa only [hm, hk] using h2
+  have hζ : 0 < S.markerCutoffW (Sum.inr (Sum.inr j)) p :=
+    C.marker_pos (Sum.inr (Sum.inr j)) hy.1
+  have herr := C.err_le (Sum.inr (Sum.inr j)) hζ
+  obtain ⟨q, rfl⟩ := S.interior_of_markerCutoffW_pos (Sum.inr (Sum.inr j)) hζ
+  have hζ' : 0 < S.edgeCutoffW j q.val := hζ
+  have hR := S.rho_pos j.1
+  have hzk : ‖S.edgeKappa j (S.boundaryOriginalMap q.val)‖ =
+      S.edgeCutoffW j q.val * |S.edgeEta j.1 q| := by
+    rw [S.edgeKappa_boundaryOriginalMap j q, Real.norm_eq_abs, abs_mul, abs_of_pos hζ']
+  have hzv : S.edgeMarker j (S.boundaryOriginalMap q.val) =
+      S.rho j.1 * S.edgeCutoffW j q.val :=
+    (S.edgeBlock_boundaryOriginalMap j q.val).2
+  have hv1 : ‖(S.edgeMarker j :
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+    norm_blockMarkerCLM_le _
+  obtain ⟨hζ97, ha⟩ := loc_of_piece hR hΔ1 (S.norm_edgeKappa_le j) hv1 herr hzv hzk hy
+  have hη8 : |S.edgeEta j.1 q| < 8 * Δ :=
+    ha.trans_le (mul_le_mul_of_nonneg_right (by norm_num : (401 / 100 : ℝ) ≤ 8) hΔ.le)
+  have hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1 := by
+    let _ := inducedMetricSpace S.completion.metric
+    let _ := S.completion.complete
+    have hpos : 0 < S.family.edgeB.cutoff j.1 q := by
+      rw [← S.edgeCutoffW_val]; exact hζ'
+    obtain ⟨-, hball, -, -⟩ := S.family.edgeB.mem_of_cutoff_ne_zero hΔ hpos.ne'
+    have hh := (inv_mul_lt_iff₀ hR).mp hball
+    simpa only [mul_comm] using hh
+  exact ⟨q, rfl, hd, ha, C.edge_height_loc j hd hη8 hζ97 hT⟩
+
+include C in
+theorem edge_orig_piece (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
+    (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
+    (hη : |S.edgeEta j.1 q| ≤ 7 / 2 * Δ) (hh : S.edgeHeightRaw q ≤ 7 * Δ) :
+    C.toChain.stageMap 1 q.val ∈ ratioPiece (S.edgeKappa j) (S.edgeMarker j)
+      (S.rho j.1) Δ := by
+  obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
+  have hone : S.edgeCutoffW j q.val = 1 :=
+    S.markerCutoffW_eq_one_of_core7 hΔ (Sum.inr (Sum.inr j))
+      ⟨hq, by nlinarith only [hη, hΔ], hh⟩
+  have hζ : 0 < S.markerCutoffW (Sum.inr (Sum.inr j)) q.val := by
+    change 0 < S.edgeCutoffW j q.val
+    rw [hone]; exact one_pos
+  have herr := C.err_le (Sum.inr (Sum.inr j)) hζ
+  have hR := S.rho_pos j.1
+  have hzk : ‖S.edgeKappa j (S.boundaryOriginalMap q.val)‖ =
+      1 * |S.edgeEta j.1 q| := by
+    rw [S.edgeKappa_boundaryOriginalMap j q, hone, one_mul, Real.norm_eq_abs, one_mul]
+  have hzv : S.edgeMarker j (S.boundaryOriginalMap q.val) = S.rho j.1 * 1 := by
+    rw [(S.edgeBlock_boundaryOriginalMap j q.val).2, hone]
+  have hv1 : ‖(S.edgeMarker j :
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+    norm_blockMarkerCLM_le _
+  have hy := piece_of_orig hR hΔ1 (S.norm_edgeKappa_le j) hv1 herr hzv hzk hη
+  obtain ⟨h1, h2⟩ := hy
+  have hm : S.edgeMarker j ((actualSlots S).stageProj 1 (C.toChain.E q.val)) =
+      S.edgeMarker j (C.toChain.E q.val) :=
+    marker_stageProj_own (Sum.inr (Sum.inr j)) (C.toChain.E q.val)
+  have hk : S.edgeKappa j ((actualSlots S).stageProj 1 (C.toChain.E q.val)) =
+      S.edgeKappa j (C.toChain.E q.val) := edgeKappa_stageProj j _
+  change 9 / 10 * S.rho j.1 < S.edgeMarker j
+      ((actualSlots S).stageProj 1 (C.toChain.E q.val)) ∧
+    S.rho j.1 * ‖S.edgeKappa j ((actualSlots S).stageProj 1 (C.toChain.E q.val))‖ <
+      39 / 10 * Δ * S.edgeMarker j
+        ((actualSlots S).stageProj 1 (C.toChain.E q.val))
+  rw [hm, hk]
+  exact ⟨h1, h2⟩
+
+include C in
+theorem edge_orig_height {q : W.pieceInterior ⊤}
+    (hh : S.edgeHeightRaw q ≤ 7 / 2 * Δ) : C.toChain.heightRatio q.val < 4 * Δ := by
+  obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
+  have hρq := S.rho_pos q.val
+  have hc0 : c 0 ≤ 1 / 512 := C.toChain.numbers.2.2.1
+  have hc2 := C.c_two_le
+  obtain ⟨-, hsd, hspos⟩ := C.scale_pos q.val
+  have hsρ : (1 - c 0) * S.rho q.val < C.toChain.scale q.val := by
+    have := (abs_lt.mp hsd).1
+    linarith only [this]
+  have hAF := C.stage_error_lt 2 q.val
+  have hAerr : |C.toChain.height q.val - S.heightCoord (S.boundaryOriginalMap q.val)| <
+      c 2 * S.rho q.val := by
+    have h1 := S.abs_heightFun_le (C.toChain.E q.val - S.boundaryOriginalMap q.val)
+    rw [map_sub] at h1
+    exact h1.trans_lt hAF
+  have hA := (abs_lt.mp hAerr).2
+  have hAP := S.heightCoord_boundaryOriginalMap_le q
+  have hF : S.edgeSmoothing q ≤ 7 / 2 * Δ * S.rho q.val := by
+    have h := hh
+    rw [S.edgeHeightRaw_eq, div_le_iff₀ hρq] at h
+    exact h
+  have h1 : c 2 * S.rho q.val ≤ 1 / 512 * S.rho q.val :=
+    mul_le_mul_of_nonneg_right hc2 hρq.le
+  have h2 : Δ * (c 0 * S.rho q.val) ≤ Δ * (1 / 512 * S.rho q.val) :=
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hc0 hρq.le) hΔ.le
+  have h3 : 4 * Δ * ((1 - c 0) * S.rho q.val) < 4 * Δ * C.toChain.scale q.val :=
+    mul_lt_mul_of_pos_left hsρ (by positivity)
+  have h4 : S.rho q.val ≤ Δ * S.rho q.val := by nlinarith only [hΔ1, hρq]
+  have hlt : C.toChain.height q.val < 4 * Δ * C.toChain.scale q.val := by
+    nlinarith only [hA, hAP, hF, h1, h2, h3, h4, hΔ, hρq]
+  change C.toChain.height q.val / C.toChain.scale q.val < 4 * Δ
+  rwa [div_lt_iff₀ hspos]
+
+end BoundaryStageChainWithBounds
+
+end DifferentialGeometry.Geometry.Collapse
+
+end
+
+end
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open scoped ENNReal
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -49,74 +206,64 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-/-- The open ratio set of the circle stage: `⋃_j {v_j > .9R_j, R_j‖κ_j‖ < 3.9 v_j}`. -/
-def circleRatioSet_BBP : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
-  ⋃ j : S.CircleIdx_BAUGD,
-    ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1
+def circleRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
+  ⋃ j : S.CircleIdx,
+    ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1
 
-/-- The open ratio set of the edge stage: `⋃_j {v_j > .9R_j, R_j|κ_j| < 3.9Δ v_j}`. -/
-def edgeRatioSet_BBP : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
-  ⋃ j : S.EdgeIdx_BAUGD,
-    ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j) (S.rho j.1) Δ
+def edgeRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
+  ⋃ j : S.EdgeIdx,
+    ratioPiece (S.edgeKappa j) (S.edgeMarker j) (S.rho j.1) Δ
 
-/-- The open ratio set of the slim stage: `⋃_j {v_j > .9R_j, R_j|κ_j| < 3.9·10⁵Δ v_j}`. -/
-def slimRatioSet_BBP : Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
-  ⋃ j : S.SlimIdx_BAUGD,
-    ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ)
+def slimRatioSet : Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
+  ⋃ j : S.SlimIdx,
+    ratioPiece (S.slimKappa j) (S.slimMarker j) (S.rho j.1) (10 ^ 5 * Δ)
 
-/-- The open ratio sets `O_0, O_1, O_2`. -/
-def ratioSet_BBP : Fin 3 → Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
-  ![S.circleRatioSet_BBP, S.edgeRatioSet_BBP, S.slimRatioSet_BBP]
+def ratioSet : Fin 3 → Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
+  ![S.circleRatioSet, S.edgeRatioSet, S.slimRatioSet]
 
-theorem isOpen_ratioSet_BBP (st : Fin 3) : IsOpen (S.ratioSet_BBP st) := by
+theorem isOpen_ratioSet (st : Fin 3) : IsOpen (S.ratioSet st) := by
   fin_cases st
-  · exact isOpen_iUnion fun j => isOpen_ratioPiece_BBP _ _ _ _
-  · exact isOpen_iUnion fun j => isOpen_ratioPiece_BBP _ _ _ _
-  · exact isOpen_iUnion fun j => isOpen_ratioPiece_BBP _ _ _ _
+  · exact isOpen_iUnion fun j => isOpen_ratioPiece _ _ _ _
+  · exact isOpen_iUnion fun j => isOpen_ratioPiece _ _ _ _
+  · exact isOpen_iUnion fun j => isOpen_ratioPiece _ _ _ _
 
 end BoundarySupplyCore
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- **The sources** `X_st = {p | f_st(p) ∈ O_st ∧ (st = 1 → T(p) ≤ 4Δ)}` of the BASES core. -/
-def baseSource_BBP (st : Fin 3) : Set W.Carrier :=
-  {p | C.toChain.stageMap st p ∈ S.ratioSet_BBP st ∧
+def baseSource (st : Fin 3) : Set W.Carrier :=
+  {p | C.toChain.stageMap st p ∈ S.ratioSet st ∧
     (st = 1 → C.toChain.heightRatio p ≤ 4 * Δ)}
 
-/-- **The bases** `B_st = f_st(X_st)` of the BASES core. -/
-def baseSet_BBP (st : Fin 3) :
-    Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) :=
-  C.toChain.stageMap st '' C.baseSource_BBP st
+def baseSet (st : Fin 3) :
+    Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
+  C.toChain.stageMap st '' C.baseSource st
 
 include C in
-/-- Circle sources are whole preimages of `O_0`. -/
-theorem baseSource_zero_eq_BBP : C.baseSource_BBP 0 = C.toChain.stageMap 0 ⁻¹' S.ratioSet_BBP 0 := by
+theorem baseSource_zero_eq : C.baseSource 0 = C.toChain.stageMap 0 ⁻¹' S.ratioSet 0 := by
   ext p
-  simp [baseSource_BBP]
+  simp [baseSource]
 
 include C in
-/-- Slim sources are whole preimages of `O_2`. -/
-theorem baseSource_two_eq_BBP : C.baseSource_BBP 2 = C.toChain.stageMap 2 ⁻¹' S.ratioSet_BBP 2 := by
+theorem baseSource_two_eq : C.baseSource 2 = C.toChain.stageMap 2 ⁻¹' S.ratioSet 2 := by
   ext p
-  simp [baseSource_BBP]
+  simp [baseSource]
 
 include C in
-/-- Edge sources: `f₁⁻¹(O_1) ∩ {T ≤ 4Δ}`. -/
-theorem baseSource_one_eq_BBP : C.baseSource_BBP 1 =
-    C.toChain.stageMap 1 ⁻¹' S.ratioSet_BBP 1 ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} := by
+theorem baseSource_one_eq : C.baseSource 1 =
+    C.toChain.stageMap 1 ⁻¹' S.ratioSet 1 ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} := by
   ext p
-  simp [baseSource_BBP]
+  simp [baseSource]
 
 include C in
-/-- `X_st = f_st⁻¹(B_st)` for the circle and the slim stage. -/
-theorem baseSource_eq_preimage_BBP {st : Fin 3} (hst : st ≠ 1) :
-    C.baseSource_BBP st = C.toChain.stageMap st ⁻¹' C.baseSet_BBP st := by
+theorem baseSource_eq_preimage {st : Fin 3} (hst : st ≠ 1) :
+    C.baseSource st = C.toChain.stageMap st ⁻¹' C.baseSet st := by
   ext p
   constructor
   · intro hp
@@ -127,9 +274,8 @@ theorem baseSource_eq_preimage_BBP {st : Fin 3} (hst : st ≠ 1) :
     exact hp'.1
 
 include C in
-/-- Edge: `X_1 = f₁⁻¹(B_1) ∩ {T ≤ 4Δ}`. -/
-theorem baseSource_one_eq_preimage_BBP : C.baseSource_BBP 1 =
-    C.toChain.stageMap 1 ⁻¹' C.baseSet_BBP 1 ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} := by
+theorem baseSource_one_eq_preimage : C.baseSource 1 =
+    C.toChain.stageMap 1 ⁻¹' C.baseSet 1 ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} := by
   ext p
   constructor
   · intro hp
@@ -140,57 +286,52 @@ theorem baseSource_one_eq_preimage_BBP : C.baseSource_BBP 1 =
     exact hp'.1
 
 include C in
-/-- Circle source points: the whole-preimage localization in the chart of the piece. -/
-theorem circle_source_loc_BBP {p : W.Carrier} (hp : p ∈ C.baseSource_BBP 0) :
-    ∃ (j : S.CircleIdx_BAUGD) (q : W.pieceInterior ⊤), q.val = p ∧
+theorem circle_source_loc {p : W.Carrier} (hp : p ∈ C.baseSource 0) :
+    ∃ (j : S.CircleIdx) (q : W.pieceInterior ⊤), q.val = p ∧
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1) ∧
-      ‖S.circleEta_BIF j.1 q‖ < 401 / 100 := by
+      ‖S.circleEta j.1 q‖ < 401 / 100 := by
   obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hp.1
-  obtain ⟨q, hq, hd, hη⟩ := C.circle_final_loc_BBP j hj
+  obtain ⟨q, hq, hd, hη⟩ := C.circle_loc j hj
   exact ⟨j, q, hq, hd, hη⟩
 
 include C in
-/-- Slim source points: the whole-preimage localization in the chart of the piece. -/
-theorem slim_source_loc_BBP {p : W.Carrier} (hp : p ∈ C.baseSource_BBP 2) :
-    ∃ (j : S.SlimIdx_BAUGD) (q : W.pieceInterior ⊤), q.val = p ∧
+theorem slim_source_loc {p : W.Carrier} (hp : p ∈ C.baseSource 2) :
+    ∃ (j : S.SlimIdx) (q : W.pieceInterior ⊤), q.val = p ∧
       (letI := inducedMetricSpace S.completion.metric;
         dist q j.1 < 1000000 * Δ * S.rho j.1) ∧
-      |S.slimEta_BIF j.1 q| < 401 / 100 * (10 ^ 5 * Δ) := by
+      |S.slimEta j.1 q| < 401 / 100 * (10 ^ 5 * Δ) := by
   obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hp.1
-  obtain ⟨q, hq, hd, hη⟩ := C.slim_final_loc_BBP j hj
+  obtain ⟨q, hq, hd, hη⟩ := C.slim_loc j hj
   exact ⟨j, q, hq, hd, hη⟩
 
 include C in
-/-- Edge source points: the whole-preimage localization in the chart of the piece. -/
-theorem edge_source_loc_BBP {p : W.Carrier} (hp : p ∈ C.baseSource_BBP 1) :
-    ∃ (j : S.EdgeIdx_BAUGD) (q : W.pieceInterior ⊤), q.val = p ∧
+theorem edge_source_loc {p : W.Carrier} (hp : p ∈ C.baseSource 1) :
+    ∃ (j : S.EdgeIdx) (q : W.pieceInterior ⊤), q.val = p ∧
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1) ∧
-      |S.edgeEta_BIF j.1 q| < 401 / 100 * Δ ∧ S.edgeHeightRaw q < 401 / 100 * Δ := by
+      |S.edgeEta j.1 q| < 401 / 100 * Δ ∧ S.edgeHeightRaw q < 401 / 100 * Δ := by
   obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hp.1
-  obtain ⟨q, hq, hd, hη, ht⟩ := C.edge_final_loc_BBP j hj (hp.2 rfl)
+  obtain ⟨q, hq, hd, hη, ht⟩ := C.edge_loc j hj (hp.2 rfl)
   exact ⟨j, q, hq, hd, hη, ht⟩
 
 include C in
-/-- **The plateau clause**: on a source `ψ_st = 1` at the chain's own input `g_st`. -/
-theorem baseSource_plateau_BBP (st : Fin 3) {p : W.Carrier} (hp : p ∈ C.baseSource_BBP st) :
-    (actualSlotsV2_BAUGD S).cutoff st (C.toChain.stage st.castSucc p) = 1 := by
+theorem baseSource_plateau (st : Fin 3) {p : W.Carrier} (hp : p ∈ C.baseSource st) :
+    (actualSlots S).cutoff st (C.toChain.stage st.castSucc p) = 1 := by
   obtain ⟨-, hΔ, -⟩ := C.std
   fin_cases st
-  · obtain ⟨j, q, rfl, hd, hη⟩ := C.circle_source_loc_BBP hp
-    exact C.circle_plateau_cutoff_BBP j hd (by linarith)
-  · obtain ⟨j, q, rfl, hd, hη, ht⟩ := C.edge_source_loc_BBP hp
-    exact C.edge_plateau_cutoff_BBP j hd (by linarith) (by linarith)
-  · obtain ⟨j, q, rfl, hd, hη⟩ := C.slim_source_loc_BBP hp
-    exact C.slim_plateau_cutoff_BBP j hd (by linarith)
+  · obtain ⟨j, q, rfl, hd, hη⟩ := C.circle_source_loc hp
+    exact C.circle_plateau_cutoff j hd (by linarith)
+  · obtain ⟨j, q, rfl, hd, hη, ht⟩ := C.edge_source_loc hp
+    exact C.edge_plateau_cutoff j hd (by linarith) (by linarith)
+  · obtain ⟨j, q, rfl, hd, hη⟩ := C.slim_source_loc hp
+    exact C.slim_plateau_cutoff j hd (by linarith)
 
 include C in
-/-- **`B_st = Θ_st(f_st⁰(X_st))`**. -/
-theorem baseSet_eq_later_native_BBP (st : Fin 3) :
-    C.baseSet_BBP st = C.toChain.laterV2_BAUGD st ''
-      (C.toChain.nativeStageMap_BIFc st '' C.baseSource_BBP st) := by
+theorem baseSet_eq_later_native (st : Fin 3) :
+    C.baseSet st = C.toChain.later st ''
+      (C.toChain.nativeStageMap st '' C.baseSource st) := by
   rw [Set.image_image]
-  exact Set.image_congr fun p _ => C.toChain.final_factor_V2_BAUGD st p
+  exact Set.image_congr fun p _ => C.toChain.factor st p
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

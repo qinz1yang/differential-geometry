@@ -1,23 +1,26 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.ApproximationThinness
-import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionMembership
-import DifferentialGeometry.Geometry.Metric.Approximation.Inverse
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.ApproximationThinness
+public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionMembership
+public import DifferentialGeometry.Geometry.Metric.Approximation.InverseMetricApproximationBall
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff Bundle ENNReal Topology
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open OrbifoldThinRegions (thinRegion)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds (thinRegion)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
-local notation "B₃" => HyperbolicBoundary.BoundaryH 3
-
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
+local notation "B₃" => LorentzModel.Boundary.BoundaryH 3
 
 private theorem isConnected_union_balls_of_isConnected_range
     {E Y A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -76,8 +79,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximation :
     letI : Inhabited M := ⟨x₀⟩
     letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -102,8 +105,8 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρs := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
       let σs := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρs
-      ∀ {r : ℝ} (D : CuspTruncation.FiniteCuspTruncation (by decide : 1 ≤ 3) σs.range r),
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρs
+      ∀ {r : ℝ} (D : LorentzModel.Cusps.FiniteCuspTruncation (by decide : 1 ≤ 3) σs.range r),
         let e (ξ : D.centers) := normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ
         (∀ ξ : D.centers, riemannianVolumeMeasure I M g (Set.range (e ξ)) ≠ ⊤) →
         ∀ (r : ℝ), 0 < r → r ≤ 1 → ∃ T : ℝ, 0 ≤ T ∧
@@ -136,18 +139,18 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
     ∀ (j : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := N))),
       let ρt := normalizedUniversalCoverDeckRepresentation h hh (-1 / 4) (by norm_num) y₀ hcurv j
       let σt := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρt
+        (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρt
       let pH := normalizedUniversalCoverProjection h hh (-1 / 4) (by norm_num) y₀ hcurv j
       ∀ (εMargulis : ℝ), r < εMargulis →
-        (∀ z : H₃, BoundaryStabilizer.ElementaryGeometry (by decide : 1 ≤ 3)
+        (∀ z : H₃, LorentzModel.Boundary.ElementaryGeometry (by decide : 1 ≤ 3)
           (Margulis.smallSubgroup (by decide : 1 ≤ 3) σt.range εMargulis z)) →
         ∀ (Φ : PartialDiffeomorph I I M N ∞) (k : ℕ) (ε : ℝ), ε ≤ 1 / 2 →
         ∀ ξ : D.centers,
-        let P := CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σs.range {ξ.val}
-        letI := EquivariantMap.subAction (by decide : 1 ≤ 3) P
+        let P := LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σs.range {ξ.val}
+        letI := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) P
         let C := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
         ∀ t : Set.Ici (0 : ℝ), T ≤ t.val →
-          (∀ c : C, DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ
+          (∀ c : C, DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
             (riemannianClosedBallOf g (e ξ (c, t)) 9) k ε g h) →
           ∃ S : Set B₃, ∀ c : C,
             riemannianBallOf h (Φ (e ξ (c, t))) 2 ⊆
@@ -161,10 +164,13 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
   let ĝ := UniversalCover.liftedMetric (I := I) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  let _ : TopologicalSpace (UniversalCover M) := inferInstance
+  let _ : ChartedSpace H (UniversalCover M) := inferInstance
+  let _ : IsManifold I ∞ (UniversalCover M) := inferInstance
+  let _ : FiniteDimensional ℝ E₃ := inferInstance
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
   let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
     ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
@@ -172,8 +178,7 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i rSource D hfinite r hr hr1
+  intro _ _ _ i _ _ rSource D _ hfinite r hr hr1
   have hdeep := exists_depth_deck_displacement_lt_of_metric_approximation g hg κ hκ x₀ hsec i D hfinite r hr
   obtain ⟨T₀, hT₀, hthin⟩ := hdeep
   refine ⟨T₀ + Real.sqrt (-κ) * 5, add_nonneg hT₀ (mul_nonneg (Real.sqrt_nonneg _) (by norm_num)), ?_⟩
@@ -187,10 +192,12 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num : (-1 / 4 : ℝ) < 0)) h
   let ĝ := UniversalCover.liftedMetric (I := I) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hh.scaleMetric _ _)
+  let _ : TopologicalSpace (UniversalCover N) := inferInstance
+  let _ : ChartedSpace H (UniversalCover N) := inferInstance
+  let _ : IsManifold I ∞ (UniversalCover N) := inferInstance
   let _ : IsManifold I 1 (UniversalCover N) :=
     IsManifold.of_le (I := I) (M := UniversalCover N) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover N) := Manifold.metrizableSpace I (UniversalCover N)
-  let _ : T3Space (UniversalCover N) := inferInstance
   let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover N → Type _) := ⟨ĝ.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover N → Type _) :=
     ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
@@ -198,12 +205,12 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let _ : PseudoEMetricSpace (UniversalCover N) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover N)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover N) := hĝ.complete
-  intro j εMargulis hrMargulis hgeom Φ k ε hε ξ t ht happrox
+  intro _ _ _ j _ _ _ εMargulis hrMargulis hgeom Φ k ε hε ξ _ _ t ht happrox
   let ρs := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   let σs := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρs
-  let P := CuspCrossSections.endStabilizer (by decide : 1 ≤ 3) σs.range {ξ.val}
-  let _ := EquivariantMap.subAction (by decide : 1 ≤ 3) P
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1).comp ρs
+  let P := LorentzModel.Cusps.CrossSections.endStabilizer (by decide : 1 ≤ 3) σs.range {ξ.val}
+  let _ := LorentzModel.EquivariantMaps.subAction (by decide : 1 ≤ 3) P
   let C := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
   let e := normalizedUniversalCoverCuspCylinderMap g hg κ hκ x₀ hsec i D ξ
   let f : C → N := fun c => Φ (e (c, t))
@@ -211,7 +218,8 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   have hCsource (c : C) : e (c, t) ∈ Φ.source := by
     apply (happrox c).1
     change riemannianEDistOf g (e (c, t)) (e (c, t)) ≤ ENNReal.ofReal 9
-    simp [riemannianEDistOf_self]
+    rw [riemannianEDistOf_self]
+    exact zero_le
   have hslice : Continuous (fun c : C => e (c, t)) :=
     e.continuous.comp (continuous_id.prodMk continuous_const)
   have hf : Continuous f := by
@@ -227,23 +235,23 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
       ∃ γ : FundamentalGroup N y₀, γ ≠ 1 ∧
         riemannianEDistOf (UniversalCover.liftedMetric (I := I)
           (scaleMetric (1 / 4) (by norm_num) h)) x (UniversalCover.deckDiffeo (I := I) γ x) < ENNReal.ofReal r := by
-    have hcapture := DifferentialGeometry.PartialDiffeomorph.inverse_mem_closedBall_of_metric_approximation
-      g h Φ (e (c,t)) (A := 2) (R := 9) (by norm_num) (by norm_num) (by linarith)
+    have hcapture := DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.inverse_mem_closedBall_of_metric_approximation
+      g h Φ (e (c,t)) (A := 2) (R := 9) (by norm_num) (by norm_num) (le_trans hε (by norm_num))
         (hg.closedEBall_isCompact (e (c,t)) 9) (happrox c) y
         (show y ∈ riemannianClosedBallOf h (f c) 2 from
           (show riemannianEDistOf h (f c) y < ENNReal.ofReal 2 from hy).le)
     let q := Φ.symm y
     have hq : q ∈ riemannianClosedBallOf g (e (c,t)) 4 := by
-      simpa only [show (2 : ℝ) * 2 = 4 by norm_num] using hcapture.2.2
+      simpa -zetaDelta only [show (2 : ℝ) * 2 = 4 by norm_num] using hcapture.2.2
     have htail := riemannianClosedBallOf_normalizedUniversalCoverCuspCylinderMap_subset_tail
-      g hg κ hκ x₀ hsec i D ξ c t T₀ 1 hT₀ zero_lt_one (by simpa only [mul_one] using ht)
-    have htailq := htail (by simpa only [mul_one] using hq)
+      g hg κ hκ x₀ hsec i D ξ c t T₀ 1 hT₀ zero_lt_one (by simpa -zetaDelta only [mul_one] using ht)
+    have htailq := htail (by simpa -zetaDelta only [mul_one] using hq)
     obtain ⟨⟨c', t'⟩, ht', hpoint⟩ := htailq
     have hnear := nearby_closedBall_subset g hr hr1 hq
     have happq := (happrox c).mono hnear le_rfl le_rfl
-    have happ' : DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ
+    have happ' : DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
         (riemannianClosedBallOf g (e (c',t')) (4*r)) k ε g h := by
-      exact (congrArg (fun z : M => DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ
+      exact (congrArg (fun z : M => DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
         (riemannianClosedBallOf g z (4*r)) k ε g h) hpoint).mpr happq
     have heq : UniversalCover.proj x = Φ (e (c',t')) :=
       hx.trans ((Φ.right_inv hcapture.1).symm.trans (congrArg Φ hpoint).symm)
@@ -251,15 +259,11 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   have hresult := exists_subset_image_interior_thinRegion_of_isConnected_of_short_deck_displacement
     h hh (-1 / 4) (by norm_num) y₀ hcurv j r εMargulis hrMargulis hgeom
       (⋃ c, riemannianBallOf h (f c) 2) hconn
-  dsimp only at hresult
+  dsimp -zetaDelta only at hresult
   simp only [neg_div, neg_neg] at hresult
-  have hshort : ∀ x : UniversalCover N, UniversalCover.proj x ∈ (⋃ c, riemannianBallOf h (f c) 2) →
-      ∃ γ : FundamentalGroup N y₀, γ ≠ 1 ∧
-        riemannianEDistOf (UniversalCover.liftedMetric (I := I)
-          (scaleMetric (1 / 4) (by norm_num) h)) x (UniversalCover.deckDiffeo (I := I) γ x) < ENNReal.ofReal r := by
-    intro x hx
-    obtain ⟨c, hc⟩ := Set.mem_iUnion.mp hx
-    exact hones c (UniversalCover.proj x) hc x rfl
+  have hshort := fun (x : UniversalCover N)
+      (hx : UniversalCover.proj x ∈ (⋃ c, riemannianBallOf h (f c) 2)) =>
+    (Set.mem_iUnion.mp hx).elim fun c hc => hones c (UniversalCover.proj x) hc x rfl
   have hlabels := hresult hshort
   obtain ⟨S, hS⟩ := hlabels
   exact ⟨S, fun c => (Set.subset_iUnion (fun d => riemannianBallOf h (f d) 2) c).trans hS⟩

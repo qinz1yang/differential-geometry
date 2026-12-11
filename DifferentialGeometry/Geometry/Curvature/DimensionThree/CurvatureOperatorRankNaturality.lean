@@ -1,5 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+public section
 
 set_option autoImplicit false
 
@@ -7,8 +20,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)]
@@ -60,11 +73,11 @@ theorem metricCurvatureOperatorRankAt_localPull
   ext i j
   change metricRm04StandardAt (I := I) (M := M)
       (localPullMetric (I := I) (J := J) g f hf) x
-        (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) =
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basis (Analysis.LinearAlgebra.bivectorIndex3 j).1) =
     metricRm04StandardAt (I := J) (M := N) g (f x)
-        (basis' (bivectorIndex3 i).1) (basis' (bivectorIndex3 i).2)
-        (basis' (bivectorIndex3 j).2) (basis' (bivectorIndex3 j).1)
+        (basis' (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis' (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (basis' (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basis' (Analysis.LinearAlgebra.bivectorIndex3 j).1)
   rw [metricRm04StandardAt_localPullMetric]
   simp only [basis', Module.Basis.map_apply]
   rfl

@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Topology.Connected.LocallyConnected
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Topology.Connected.LocallyConnected
+
+@[expose] public section
 
 noncomputable section
 

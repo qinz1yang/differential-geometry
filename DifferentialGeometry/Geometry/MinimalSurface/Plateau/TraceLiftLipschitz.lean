@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.ImmersionLift
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.ImmersionLift
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+
+public section
 
 section
 

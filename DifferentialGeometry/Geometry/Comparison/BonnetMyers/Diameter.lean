@@ -1,13 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Topology.EMetricSpace.Diam
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Topology.EMetricSpace.Diam
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+
+public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -15,26 +17,23 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace BonnetMyers
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
-open DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
     {M : Type*}
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -53,10 +52,10 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
     (x y : M) :
     edist x y ≤ ENNReal.ofReal (Real.pi / Real.sqrt K) := by
   classical
-  have hCE : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have hCE : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   rw [IsRiemannianManifold.out (I := I) x y]
   have hne_top : Manifold.riemannianEDist I x y ≠ (⊤ : ℝ≥0∞) :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+    DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
       (I := I) x y
   set r : ℝ := (Manifold.riemannianEDist I x y).toReal with hr_def
   have hr_nn : 0 ≤ r := ENNReal.toReal_nonneg
@@ -76,7 +75,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
   have hr_pos' : 0 < r := lt_of_le_of_ne hr_nn (Ne.symm hr_ne)
   set u : TangentSpace I x := r⁻¹ • v with hu_def
   set γ : ℝ → M :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.intrinsicGeodesic
+    DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic
       (I := I) g hEnorm x u with hγ_def
   set L : ℝ := r with hL_def
   have hL_nn : (0 : ℝ) ≤ L := hr_nn
@@ -95,37 +94,37 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
     rw [hbil, hvv_sq]
     field_simp
   have hγ0 : γ 0 = x :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.intrinsicGeodesic_zero
+    DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic_zero
       (I := I) g hEnorm x u
   have hru : r • u = v := by
     rw [hu_def, smul_smul, mul_inv_cancel₀ hr_ne, one_smul]
   have hγL : γ L = y := by
     have hsmul :
-        DifferentialGeometry.Geometry.Riemannian.Exponential.intrinsicGeodesic
+        DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic
             (I := I) g hEnorm x (r • u) 1
           = γ r :=
-      DifferentialGeometry.Geometry.Riemannian.Exponential.intrinsicGeodesic_smul
+      DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic_smul
         (I := I) g hEnorm x u r
     rw [hL_def, ← hsmul, hru]
     have hexp :
-        DifferentialGeometry.Geometry.Riemannian.Exponential.expMapIntrinsic
+        DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.expMapIntrinsic
             (I := I) g hEnorm x v = y := hv_exp
-    rw [DifferentialGeometry.Geometry.Riemannian.Exponential.expMapIntrinsic_def] at hexp
+    rw [DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.expMapIntrinsic_def] at hexp
     exact hexp
   have hγ_isGeo :
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic (I := I) g γ :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.intrinsicGeodesic_isGeodesic
+      DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic (I := I) g γ :=
+    DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic
       (I := I) g hEnorm x u
   have hγ_cont : Continuous γ :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.intrinsicGeodesic_continuous
+    DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.intrinsicGeodesic_continuous
       (I := I) g hEnorm x u
   have hγ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=
-    DifferentialGeometry.Geometry.Riemannian.Exponential.isGeodesic_contMDiff
+    DifferentialGeometry.Geometry.Exponential.isGeodesic_contMDiff
       (I := I) g hγ_isGeo hγ_cont
   have hγ_C1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc 0 L) :=
     (hγ_smooth.of_le (by exact_mod_cast le_top)).contMDiffOn
   have hγ_geoOn :
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesicOn
+      DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn
         (I := I) g γ (Set.Icc 0 L) :=
     hγ_isGeo.isGeodesicOn (Set.Icc 0 L)
   have hγ_unit_mfderiv :
@@ -137,7 +136,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
         g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           = g.inner x u u :=
-      DifferentialGeometry.Geometry.Riemannian.Exponential.intrinsicGeodesic_speedSq_eq
+      DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_speedSq_eq
         (I := I) g hEnorm x u t
     rw [hspeed, hu_unit]
   have hUnit0 :
@@ -157,13 +156,13 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
   have hγ_min :
       ∀ η : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Set.Icc 0 L) →
         η 0 = γ 0 → η L = γ L →
-        DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+        DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
             (I := I) g γ 0 L ≤
-          DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+          DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
             (I := I) g η 0 L := by
-    have hγ_arcLength : DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+    have hγ_arcLength : DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
         (I := I) g γ 0 L = L := by
-      unfold DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+      unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
       have hcongr :
           ∀ t ∈ Set.uIcc (0 : ℝ) L,
             Real.sqrt
@@ -189,9 +188,9 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
       exact this
     intro η hη_C1 hη0 hηL
     have hη_arcLength_nn :
-        0 ≤ DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+        0 ≤ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
             (I := I) g η 0 L := by
-      unfold DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+      unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
       exact intervalIntegral.integral_nonneg hL_nn (fun t _ => Real.sqrt_nonneg _)
     have hη_enorm :
         ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -283,7 +282,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
     have hη_pathLen :
         Manifold.pathELength I η 0 L
           = ENNReal.ofReal
-              (DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+              (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
                 (I := I) g η 0 L) := by
       set F : ℝ → ℝ := fun t : ℝ => Real.sqrt
           (g.inner (η t)
@@ -292,7 +291,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
       have hF_nn : ∀ t : ℝ, 0 ≤ F t := fun t => Real.sqrt_nonneg _
       rw [Manifold.pathELength_eq_lintegral_mfderiv_Icc]
       change ∫⁻ t in Set.Icc 0 L, (fun t : ℝ => ‖mfderiv 𝓘(ℝ, ℝ) I η t (1 : ℝ)‖ₑ) t
-        = ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+        = ENNReal.ofReal (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
             (I := I) g η 0 L)
       have h_lint_eq :=
         MeasureTheory.setLIntegral_congr_fun (μ := MeasureTheory.volume)
@@ -341,7 +340,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
       have h_intInterval : ∫ t in (0 : ℝ)..L, F t = ∫ t in Set.Ioc 0 L, F t :=
         intervalIntegral.integral_of_le hL_nn
       have h_arcLength :
-          DifferentialGeometry.Geometry.Riemannian.Variation.arcLength (I := I) g η 0 L
+          DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) g η 0 L
             = ∫ t in (0 : ℝ)..L, F t := rfl
       rw [h_arcLength, h_intInterval, h_Icc_Ioc]
     have hdist_le_pathLen :
@@ -359,12 +358,12 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
         ENNReal.ofReal L = Manifold.riemannianEDist I (γ 0) (γ L) := hdist_eq.symm
         _ ≤ Manifold.pathELength I η 0 L := hrewrite
     have hL_le_arcLength :
-        L ≤ DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+        L ≤ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
             (I := I) g η 0 L := by
       have hofReal_le :
           ENNReal.ofReal L
             ≤ ENNReal.ofReal
-                (DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+                (DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
                   (I := I) g η 0 L) := by
         rw [← hη_pathLen]; exact hL_le_pathLen
       exact (ENNReal.ofReal_le_ofReal_iff hη_arcLength_nn).mp hofReal_le
@@ -376,7 +375,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
             (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) = uPrime t := by
         intro t _ht; rfl
       obtain ⟨e, heDiff, hParallel, hON, hPerp_mfderiv, hEbundle⟩ :=
-        DifferentialGeometry.Geometry.Riemannian.exists_parallel_perp_frame
+        DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.exists_parallel_perp_frame
           (I := I) g γ hγ_smooth hL_pos hγ_geoOn hUnit0
       have hPerp :
           ∀ t ∈ Set.Icc (0 : ℝ) L, ∀ i,
@@ -392,7 +391,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
                 ((SectionAlongCurve.smulFun
                   (fun s => Real.sin (Real.pi * s / L)) (e i)).toFun) t)
               MeasureTheory.volume 0 L :=
-        DifferentialGeometry.Geometry.Riemannian.Variation.indexFormIntegrand_intervalIntegrable
+        DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.indexFormIntegrand_intervalIntegrable
           (I := I) g γ L hL_pos hγ_C1 e heDiff hParallel
       have hRicIntegrable :
           IntervalIntegrable
@@ -492,7 +491,7 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
           exact Real.contDiff_sin.comp
             ((contDiff_const.mul contDiff_id).div_const L)
         have hprod :=
-          DifferentialGeometry.Geometry.Riemannian.Variation.contMDiff_smul_bundleField
+          DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.contMDiff_smul_bundleField
             (I := I) hγ_smooth hχ_smooth (hEbundle i)
         exact hprod
       exact bonnet_myers_length_le_of_ricci_bound (I := I) g γ hL_pos
@@ -501,8 +500,8 @@ theorem bonnet_myers_pairwise_edist_le_of_ricci_bound
         (fun i => (hVbundle i).of_le (WithTop.coe_le_coe.2 le_top))
   exact hL_le
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem bonnet_myers_diameter_of_ricci_bound
     {M : Type*}
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -525,8 +524,8 @@ theorem bonnet_myers_diameter_of_ricci_bound
   intro x _ y _
   exact bonnet_myers_pairwise_edist_le_of_ricci_bound (E := E) g hdim hK hRic hEnorm x y
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem bonnet_myers_pairwise_edist_le_of_complete_metric
     {M : Type*}
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -572,8 +571,8 @@ theorem bonnet_myers_pairwise_edist_le_of_complete_metric
   exact bonnet_myers_pairwise_edist_le_of_ricci_bound (I := I) (M := M) g
     hdim hK hRic hEnorm x y
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem bonnet_myers_diameter_le_of_complete_metric
     {M : Type*}
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -618,9 +617,9 @@ theorem bonnet_myers_diameter_le_of_complete_metric
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   exact bonnet_myers_diameter_of_ricci_bound (I := I) (M := M) g
     hdim hK hRic hEnorm
-end BonnetMyers
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 end

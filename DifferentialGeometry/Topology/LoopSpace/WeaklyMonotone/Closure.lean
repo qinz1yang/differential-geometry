@@ -1,16 +1,21 @@
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.UniformSpace.CompactConvergence
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
+
+public section
 
 noncomputable section
 
 open Set Filter Function ContinuousMap
 open scoped Topology
-open DifferentialGeometry.Topology
 
 private theorem signed_monotone_periodic_of_tendsto
     {A : Type*} {l : Filter A} [l.NeBot] {f : A → ℝ → ℝ} {g : ℝ → ℝ}
@@ -63,7 +68,7 @@ private theorem dist_lt_of_dist_coe_lt
 
 end AddCircle
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 private theorem exists_continuous_circle_lift (σ : C(loopCircle, loopCircle)) :
     ∃ ψ : C(ℝ, ℝ), ∀ t, (ψ t : loopCircle) = σ (t : loopCircle) := by
@@ -76,7 +81,7 @@ private theorem exists_continuous_circle_lift (σ : C(loopCircle, loopCircle)) :
     exact ha)
   exact ⟨ψ, fun t => congrFun hψ t⟩
 
-private theorem IsWeaklyMonotoneOnce.of_forall_of_tendsto
+private theorem _root_.DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.of_forall_of_tendsto
     {A : Type*} {l : Filter A} [l.NeBot]
     {σ : A → C(loopCircle, loopCircle)} {τ : C(loopCircle, loopCircle)}
     (hσ : ∀ a, IsWeaklyMonotoneOnce (σ a)) (hlim : Tendsto σ l (𝓝 τ)) :
@@ -130,20 +135,19 @@ private theorem IsWeaklyMonotoneOnce.of_forall_of_tendsto
   exact ⟨ψ, ψ.continuous, hψ,
     signed_monotone_periodic_of_tendsto (Eventually.of_forall hFsign) hFconverges⟩
 
-
 theorem isClosed_isWeaklyMonotoneOnce :
     IsClosed {σ : C(loopCircle, loopCircle) | IsWeaklyMonotoneOnce σ} := by
   apply IsSeqClosed.isClosed
   intro σ τ hσ hlim
   exact IsWeaklyMonotoneOnce.of_forall_of_tendsto hσ hlim
 
-theorem IsWeaklyMonotoneOnce.of_tendsto
+theorem _root_.DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce.of_tendsto
     {A : Type*} {l : Filter A} [l.NeBot]
     {σ : A → C(loopCircle, loopCircle)} {τ : C(loopCircle, loopCircle)}
     (hσ : ∀ᶠ a in l, IsWeaklyMonotoneOnce (σ a)) (hlim : Tendsto σ l (𝓝 τ)) :
     IsWeaklyMonotoneOnce τ :=
   isClosed_isWeaklyMonotoneOnce.mem_of_tendsto hlim hσ
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
 
 end

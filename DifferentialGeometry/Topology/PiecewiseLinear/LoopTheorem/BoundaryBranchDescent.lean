@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordFourArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolution
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordFourArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolution
+
+@[expose] public section
 
 open Set Topology
 
@@ -127,7 +131,7 @@ theorem exists_descendingSurgery_not_loopClassMeets_reversing
     (hcross : ∀ θ, ρ (pathToCircle (σ.trans (φ.trans (υ.trans τ))) θ) = R.cell (ecross θ)) :
     ∃ (S : hD.DescendingSurgery) (e : loopCircle ≃ₜ frontier S.cell.domain) (δ : freeLoop X),
       (∀ θ, ρ (δ θ) = S.cell (e θ)) ∧ ¬loopClassMeets δ x N := by
-  refine exists_descendingSurgery_of_not_loopClassMeets_or
+  refine _root_.DifferentialGeometry.Topology.PiecewiseLinear.NormalSingularCellData.exists_descendingSurgery_of_not_loopClassMeets_or
     (S₁ := DescendingSurgery.ofBranchEquiv hD hGd ebranch) (S₂ := R.toDescendingSurgery)
     (δ₁ := pathToCircle (σ.trans υ.symm))
     (δ₂ := pathToCircle (σ.trans (φ.trans (υ.trans τ))))
@@ -157,7 +161,7 @@ theorem exists_descendingSurgery_not_loopClassMeets_preserving
       ρ (pathToCircle (σ.trans (τ.symm.trans (υ.trans φ.symm))) θ) = R.cell (ecross θ)) :
     ∃ (S : hD.DescendingSurgery) (e : loopCircle ≃ₜ frontier S.cell.domain) (δ : freeLoop X),
       (∀ θ, ρ (δ θ) = S.cell (e θ)) ∧ ¬loopClassMeets δ x N := by
-  refine exists_descendingSurgery_of_not_loopClassMeets_or
+  refine _root_.DifferentialGeometry.Topology.PiecewiseLinear.NormalSingularCellData.exists_descendingSurgery_of_not_loopClassMeets_or
     (S₁ := DescendingSurgery.ofBranchEquiv hD hGd ebranch) (S₂ := R.toDescendingSurgery)
     (δ₁ := pathToCircle (σ.trans υ))
     (δ₂ := pathToCircle (σ.trans (τ.symm.trans (υ.trans φ.symm))))

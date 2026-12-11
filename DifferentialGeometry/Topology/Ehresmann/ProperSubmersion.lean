@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
-import DifferentialGeometry.Topology.Ehresmann.SmoothLift
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
+public import DifferentialGeometry.Geometry.Manifold.Submersion.VectorFieldLift
+
+public section
 
 set_option autoImplicit false
 
@@ -10,20 +14,13 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-theorem isProperMap_iff_compact_preimage_definition
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [T2Space Y] [CompactlyCoherentSpace Y] (f : X → Y) :
-    IsProperMap f ↔ Continuous f ∧
-      ∀ ⦃K : Set Y⦄, IsCompact K → IsCompact (f ⁻¹' K) :=
-  isProperMap_iff_isCompact_preimage
-
 theorem isCompact_fiber_of_isProperMap
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : X → Y) (hf : IsProperMap f) (y : Y) :
     IsCompact (f ⁻¹' {y}) :=
   hf.isCompact_preimage isCompact_singleton
 
-theorem isCompact_tsupport_of_subset_preimage
+private theorem isCompact_tsupport_of_subset_preimage
     {X Y VX VY : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [Zero VX] [Zero VY]
     (f : X → Y) (Xfield : X → VX) (Yfield : Y → VY)
@@ -41,7 +38,7 @@ variable {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace H' N]
 
-theorem exists_compactlySupported_smoothDerivativeLift_of_local
+private theorem exists_compactlySupported_smoothDerivativeLift_of_local
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     (f : M → N) (hf : IsProperMap f)
     (Z : (y : N) → TangentSpace J y) (hZ : IsCompact (tsupport Z))
@@ -54,7 +51,8 @@ theorem exists_compactlySupported_smoothDerivativeLift_of_local
     ∃ X : Cₛ^∞⟮I; E, TangentSpace I⟯,
       (∀ x, mfderiv I J f x (X x) = Z (f x)) ∧
       tsupport X ⊆ f ⁻¹' tsupport Z ∧ IsCompact (tsupport X) := by
-  rcases exists_smoothDerivativeLift_of_local f hf.continuous Z Hloc with
+  rcases DifferentialGeometry.Geometry.Manifold.Submersion.exists_vector_field_lift_of_local
+      f hf.continuous Z Hloc with
     ⟨X, hrel, hsupp⟩
   exact ⟨X, hrel, hsupp,
     isCompact_tsupport_of_subset_preimage f X Z hf hZ hsupp⟩
@@ -100,9 +98,8 @@ theorem exists_compactlySupported_smoothDerivativeLift_of_surjective
     ∃ X : Cₛ^∞⟮I; E, TangentSpace I⟯,
       (∀ x, mfderiv I J f x (X x) = Z (f x)) ∧
       tsupport X ⊆ f ⁻¹' tsupport Z ∧ IsCompact (tsupport X) :=
-  exists_compactlySupported_smoothDerivativeLift_of_local f hf Z hZcompact
-    (fun x ↦ exists_local_smoothDerivativeLift_of_surjective
-      f hfSmooth Z hZsmooth x (hsurj x))
+  DifferentialGeometry.Geometry.Manifold.Submersion.exists_compactlySupported_vector_field_lift_of_surjective
+    f hf hfSmooth hsurj Z hZsmooth hZcompact
 
 theorem exists_compactlySupported_relatedFlow_of_surjective
     [CompleteSpace E] [FiniteDimensional ℝ E'] [CompleteSpace E']
@@ -119,9 +116,13 @@ theorem exists_compactlySupported_relatedFlow_of_surjective
       tsupport X ⊆ f ⁻¹' tsupport Z ∧
       ∀ (t : ℝ) (x : M),
         f (compactSupportFlowDiffeomorph X X.contMDiff hXcompact t x) =
-          compactSupportFlowDiffeomorph Z hZsmooth hZcompact t (f x) :=
-  exists_compactlySupported_relatedFlow_of_local f hf (hfSmooth.of_le (by norm_num))
-    Z hZsmooth hZcompact (fun x ↦ exists_local_smoothDerivativeLift_of_surjective
-      f hfSmooth Z hZsmooth x (hsurj x))
+          compactSupportFlowDiffeomorph Z hZsmooth hZcompact t (f x) := by
+  obtain ⟨X, hrel, hsupp, hXcompact⟩ :=
+    DifferentialGeometry.Geometry.Manifold.Submersion.exists_compactlySupported_vector_field_lift_of_surjective
+      f hf hfSmooth hsurj Z hZsmooth hZcompact
+  refine ⟨X, hXcompact, hrel, hsupp, ?_⟩
+  intro t x
+  exact compactSupportFlowDiffeomorph_map_of_mfderiv_eq
+    f (hfSmooth.of_le (by norm_num)) X X.contMDiff hXcompact Z hZsmooth hZcompact hrel t x
 
 end DifferentialGeometry.Topology.Ehresmann

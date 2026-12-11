@@ -1,13 +1,21 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.Prod
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Positivity
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,8 +25,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- Surjectivity of the derivative forces its center value to remain in the
-local image under convergence of values and locally uniform first derivatives. -/
 theorem eventually_mem_image_of_surjective_fderiv_of_c1_convergence
     {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -33,18 +39,18 @@ theorem eventually_mem_image_of_surjective_fderiv_of_c1_convergence
     {a : E} (ha : a ∈ U)
     (hsurj : Function.Surjective (fderiv ℝ f₀ a)) :
     ∀ᶠ n in atTop, f₀ a ∈ f n '' U := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let L := fderiv ℝ f₀ a
   obtain ⟨B, hB⟩ := L.exists_nonlinearRightInverse_of_surjective
     (LinearMap.range_eq_top.mpr hsurj)
-  let c : NNReal := B.nnnorm⁻¹ / 2
+  let c : NNReal := B.nnNorm⁻¹ / 2
   have hc : 0 < c := by
     dsimp [c]
     positivity
   have hcR : (0 : ℝ) < c := by exact_mod_cast hc
-  have hmargin : 0 < (B.nnnorm : ℝ)⁻¹ - (c : ℝ) := by
-    have hc_lt : c < B.nnnorm⁻¹ :=
+  have hmargin : 0 < (B.nnNorm : ℝ)⁻¹ - (c : ℝ) := by
+    have hc_lt : c < B.nnNorm⁻¹ :=
       NNReal.half_lt_self (ne_of_gt (inv_pos.mpr hB))
     exact sub_pos.mpr (by exact_mod_cast hc_lt)
   have hDc : ContinuousAt (fderiv ℝ f₀) a :=
@@ -68,7 +74,7 @@ theorem eventually_mem_image_of_surjective_fderiv_of_c1_convergence
       ((c : ℝ) / 2) (half_pos hcR)
     simpa only [dist_eq_norm, norm_sub_rev] using hh
   have hv : ∀ᶠ n in atTop,
-      dist (f n a) (f₀ a) < ((B.nnnorm : ℝ)⁻¹ - (c : ℝ)) * r :=
+      dist (f n a) (f₀ a) < ((B.nnNorm : ℝ)⁻¹ - (c : ℝ)) * r :=
     (hval a ha).eventually_mem (ball_mem_nhds _ (mul_pos hmargin hr))
   filter_upwards [hf, hdu, hv] with n hfn hdn hvn
   have hdiff : ∀ x ∈ closedBall a r, DifferentiableAt ℝ (f n) x :=
@@ -87,7 +93,7 @@ theorem eventually_mem_image_of_surjective_fderiv_of_c1_convergence
     exact (convex_closedBall a r).norm_image_sub_le_of_norm_fderiv_le'
       (x := y) (y := x) hdiff hbound hy hx
   have htarget : f₀ a ∈ closedBall (f n a)
-      (((B.nnnorm : ℝ)⁻¹ - (c : ℝ)) * r) := by
+      (((B.nnNorm : ℝ)⁻¹ - (c : ℝ)) * r) := by
     simpa only [mem_closedBall, dist_comm] using hvn.le
   obtain ⟨x, hx, hfx⟩ :=
     happ.surjOn_closedBall_of_nonlinearRightInverse B hr.le Subset.rfl htarget
@@ -126,9 +132,6 @@ private theorem norm_comp_fst_sub_comp_snd_le
       _ = ‖B‖ := mul_one _
   exact (norm_sub_le _ _).trans (add_le_add hfst hsnd)
 
-/-- A literal local C1 limit of injective maps has no transverse double point.
-The proof constructs collisions of the approximants on the off-diagonal source
-product. It does not assume individual rank or injectivity of the limit. -/
 theorem not_surjective_coprod_fderiv_of_injective_c1_limit
     {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -151,10 +154,10 @@ theorem not_surjective_coprod_fderiv_of_injective_c1_limit
   have habV : (a, b) ∈ V := ⟨⟨ha, hb⟩, hab⟩
   have hH : ∀ᶠ n in atTop, DifferentiableOn ℝ (H n) V := by
     filter_upwards [hf] with n hn
-    exact ((hn.comp differentiableOn_fst (fun p hp => hp.1.1)).sub
+    exact ((hn.comp differentiableOn_fst (fun p hp => by exact hp.1.1)).sub
       (hn.comp differentiableOn_snd (fun p hp => hp.1.2)))
   have hH₀ : ContDiffOn ℝ 1 H₀ V :=
-    (hf₀.comp contDiffOn_fst (fun p hp => hp.1.1)).sub
+    (hf₀.comp contDiffOn_fst (fun p hp => by exact hp.1.1)).sub
       (hf₀.comp contDiffOn_snd (fun p hp => hp.1.2))
   have hHv : ∀ p ∈ V, Tendsto (fun n => H n p) atTop (𝓝 (H₀ p)) :=
     fun p hp => (hval p.1 hp.1.1).sub (hval p.2 hp.1.2)
@@ -222,5 +225,85 @@ theorem not_surjective_coprod_fderiv_of_injective_c1_limit
     apply sub_eq_zero.mp
     simpa only [H, H₀, heq, sub_self] using hpvalue
   exact hp.2 (hninj hp.1.1 hp.1.2 hzero)
+
+end DifferentialGeometry.Analysis
+
+open Set Filter Manifold
+open scoped Topology ContDiff Manifold
+
+namespace DifferentialGeometry.Analysis
+
+theorem not_surjective_coprod_mfderiv_of_injective_c1_limit
+    {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℝ, E) ∞ M]
+    {V : Set ℂ} (hV : IsOpen V) {u : ℕ → ℂ → M} {u₀ : ℂ → M}
+    {a b : ℂ} (ha : a ∈ V) (hb : b ∈ V) (hab : a ≠ b) (heq : u₀ a = u₀ b)
+    (hu : ∀ᶠ n in atTop, ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (u n) V)
+    (hu₀ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 u₀ V)
+    (hinj : ∀ᶠ n in atTop, Set.InjOn (u n) V)
+    (hchart₀ : MapsTo u₀ V (extChartAt 𝓘(ℝ, E) (u₀ a)).source)
+    (hchart : ∀ᶠ n in atTop,
+      MapsTo (u n) V (extChartAt 𝓘(ℝ, E) (u₀ a)).source)
+    (hval : ∀ z ∈ V, Tendsto
+      (fun n => extChartAt 𝓘(ℝ, E) (u₀ a) (u n z)) atTop
+      (𝓝 (extChartAt 𝓘(ℝ, E) (u₀ a) (u₀ z))))
+    (hder : ∀ K : Set ℂ, IsCompact K → K ⊆ V →
+      TendstoUniformlyOn
+        (fun n z => fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) (u₀ a) (u n w)) z)
+        (fun z => fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) (u₀ a) (u₀ w)) z)
+        atTop K) :
+    ¬ Function.Surjective
+      ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u₀ a).coprod
+        (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u₀ b))) := by
+  let : FiniteDimensional ℝ ℂ := Complex.basisOneI.finiteDimensional_of_finite
+  let χ := extChartAt 𝓘(ℝ, E) (u₀ a)
+  let X : ℕ → ℂ → E := fun n z => χ (u n z)
+  let X₀ : ℂ → E := fun z => χ (u₀ z)
+  have hχ (p : M) (hp : p ∈ χ.source) :
+      ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) 1 χ p := by
+    have hsm : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ χ p :=
+      contMDiffAt_extChartAt' (by simpa only [χ, extChartAt_source] using hp)
+    exact hsm.of_le (by simp)
+  have hX₀ : ContDiffOn ℝ 1 X₀ V := by
+    intro z hz
+    exact ((hχ (u₀ z) (hchart₀ hz)).comp z
+      (hu₀.contMDiffAt (hV.mem_nhds hz))).contDiffAt.contDiffWithinAt
+  have hX : ∀ᶠ n in atTop, DifferentiableOn ℝ (X n) V := by
+    filter_upwards [hu, hchart] with n hn hnc
+    have hsm : ContDiffOn ℝ 1 (X n) V := by
+      intro z hz
+      exact ((hχ (u n z) (hnc hz)).comp z
+        (hn.contMDiffAt (hV.mem_nhds hz))).contDiffAt.contDiffWithinAt
+    exact hsm.differentiableOn (by simp)
+  have hXinj : ∀ᶠ n in atTop, Set.InjOn (X n) V := by
+    filter_upwards [hinj, hchart] with n hn hnc
+    intro z hz w hw hzw
+    exact hn hz hw (χ.injOn (hnc hz) (hnc hw) hzw)
+  have hnot := not_surjective_coprod_fderiv_of_injective_c1_limit
+    hV hX hX₀ hXinj hval hder ha hb hab (congrArg χ heq)
+  let D (z : ℂ) : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u₀ z
+  let C (z : ℂ) : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) χ (u₀ z)
+  have hchain (z : ℂ) (hz : z ∈ V) (v : ℂ) :
+      fderiv ℝ X₀ z v = C z (D z v) := by
+    have hh := mfderiv_comp_apply z
+      ((hχ (u₀ z) (hchart₀ hz)).mdifferentiableAt (by simp))
+      ((hu₀.contMDiffAt (hV.mem_nhds hz)).mdifferentiableAt (by simp)) v
+    rw [mfderiv_eq_fderiv] at hh
+    exact hh
+  have hCa : (C a).IsInvertible :=
+    isInvertible_mfderiv_extChartAt (I := 𝓘(ℝ, E)) (hchart₀ ha)
+  have hCb : C b = C a :=
+    congrArg (fun p : M =>
+      (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) χ p)) heq.symm
+  intro hsurj
+  apply hnot
+  intro y
+  obtain ⟨w, hw⟩ := hCa.surjective y
+  obtain ⟨z, hz⟩ := hsurj w
+  refine ⟨z, ?_⟩
+  change fderiv ℝ X₀ a z.1 + -(fderiv ℝ X₀ b z.2) = y
+  rw [hchain a ha, hchain b hb, hCb, ← map_neg, ← map_add]
+  exact (congrArg (C a) hz).trans hw
 
 end DifferentialGeometry.Analysis

@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -18,9 +22,6 @@ local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric
 
 private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
-private local instance : LocallyCompactSpace D :=
-  (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-private local instance : SigmaCompactSpace D := by infer_instance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -82,7 +83,7 @@ theorem SmoothDiskExtension.normal_scalar_trace_eq_zero_of_all_normal_flow_local
   let _ : IsLocallyFiniteMeasure μ := riemannianVolumeMeasure_isLocallyFiniteMeasure gD
   let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure gD
   have hH : Continuous H :=
-    continuous_normal_scalar_secondFundamentalForm_disk_trace D g U hUD hiD ν hν hnormal
+    continuous_meanCurvature_of_continuous_unitNormal D g U hUD hiD ν hν hnormal
   have htest (φ : D → ℝ)
       (hφ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ) (hφc : HasCompactSupport φ) :
       (∫ q : D, φ q * H q ∂μ) = 0 := by

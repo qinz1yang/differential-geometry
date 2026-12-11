@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.SphereSeparation.Defs
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.SphereSeparation.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

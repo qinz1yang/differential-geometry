@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.PrefixBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.PrefixBound
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood Set MeasureTheory Bundle Filter Function
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open CanonicalNeighborhood Set MeasureTheory _root_.Bundle Filter Function
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -17,7 +19,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientPrefixTopology : TopologicalSpace F.M := F.topology
 local instance ancientPrefixCharted : ChartedSpace H F.M := F.charted
@@ -39,13 +41,13 @@ theorem redLength_prefix_le_of_ancient_action_eq_lCost
       (uIcc 0 (Real.sqrt tau)) := by
     apply hLag.comp (continuous_const.prodMk continuous_id).continuousOn
     intro r hr
-    change (0 : ℝ) - r ^ 2 ∈ ancientTimeInterval.carrier
-    simpa only [ancientTimeInterval_carrier, Set.mem_Iic, zero_sub] using
+    change (0 : ℝ) - r ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic, zero_sub] using
       neg_nonpos.mpr (sq_nonneg r)
   apply redLength_squareRootReparametrization_le_of_action_eq_lCost F.S 0 alpha halpha x y
     hs hst hstart hend _ hcont.intervalIntegrable hcost
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   intro r hr z
-  exact (hC (0-r) (by simpa only [ancientTimeInterval_carrier, Set.mem_Iic, zero_sub] using neg_nonpos.mpr hr.1) z).1
+  exact (hC (0-r) (by simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, Set.mem_Iic, zero_sub] using neg_nonpos.mpr hr.1) z).1
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

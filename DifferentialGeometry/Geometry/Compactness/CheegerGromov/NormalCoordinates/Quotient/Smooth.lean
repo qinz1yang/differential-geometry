@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
-import DifferentialGeometry.Topology.Manifold.GluingAtlas
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
+public import DifferentialGeometry.Topology.Manifold.GluingAtlas
+
+public section
 
 section
 
@@ -7,7 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -16,7 +20,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Nat → Type u}
   [∀ k, TopologicalSpace (M k)] [∀ k, ChartedSpace H (M k)] [∀ k, IsManifold I ∞ (M k)]
   [∀ k, T2Space (M k)] [∀ k, SigmaCompactSpace (M k)]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup TensorField.tangentSpaceNormedSpace
 variable [∀ k, PseudoEMetricSpace (M k)] [∀ k, RiemannianBundle (fun x : M k => TangentSpace I x)]
   [∀ k, IsRiemannianManifold I (M k)] [∀ k, CompleteSpace (M k)]
   [∀ k, IsContinuousRiemannianBundle E (fun x : M k => TangentSpace I x)]
@@ -32,12 +36,11 @@ variable
       (near i j = false → ENNReal.ofReal (ρ / 4) ≤ edist (x i k) (x j k)))
     (J : {a : ι × ι // near a.1 a.2 = true} → E → E)
     (hcont : ∀ a, ContinuousOn (J a) (Metric.ball (0 : E) (ρ / 2)))
-    (hconv : ∀ a, CheegerGromovCompactness.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
+    (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-
-theorem IntrinsicBallChart.exists_smooth_atlas_bufferedTransitionGlueData
+theorem exists_smooth_atlas_bufferedTransitionGlueData
     (hsmooth : ∀ a, ContDiffOn ℝ ∞ (J a) (Metric.ball (0 : E) (ρ / 2))) :
     let U : TopologicalSpace.Opens E := ⟨Metric.ball 0 (ρ / 8), Metric.isOpen_ball⟩
     let D := IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv
@@ -49,10 +52,10 @@ theorem IntrinsicBallChart.exists_smooth_atlas_bufferedTransitionGlueData
   let : Nonempty U := ⟨⟨0, Metric.mem_ball_self (by positivity)⟩⟩
   dsimp only [IntrinsicBallChart.bufferedTransitionGlueData]
   exact TopCat.GlueData.exists_smooth_atlas_ofTransitionMaps U near J
-    (fun a => (hcont a).mono (Metric.ball_subset_ball (by linarith)))
-    _ _ _ _ _ (fun a => (hsmooth a).mono (Metric.ball_subset_ball (by linarith)))
+    (fun a => (hcont a).mono (_root_.Metric.ball_subset_ball (by linarith)))
+    _ _ _ _ _ (fun a => (hsmooth a).mono (_root_.Metric.ball_subset_ball (by linarith)))
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 end
 

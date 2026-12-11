@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+
+public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff BigOperators
 
@@ -18,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 
 theorem metricTraceFirstTwo0SAt_eq_sum_smoothOrthoFrame
     (g : SmoothRiemannianMetric I M) {s : ℕ} {x : M}
-    (T : Tensor0SSpace (𝕜 := Real) (I := I) (M := M) (s + 2) x)
+    (T : TensorField.Tensor0SSpace (𝕜 := Real) (I := I) (M := M) (s + 2) x)
     (tail : Fin s → TangentSpace I x) :
     metricTraceFirstTwo0SAt g T tail =
       ∑ i : Fin (Module.finrank ℝ E),

@@ -1,4 +1,8 @@
-import Mathlib.Topology.Homotopy.Basic
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Homotopy
 

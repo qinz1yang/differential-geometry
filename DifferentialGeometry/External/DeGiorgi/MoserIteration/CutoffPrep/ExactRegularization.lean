@@ -1,5 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Profiles
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Profiles
+
+@[expose] public section
 
 /-!
 # Moser Exact Regularization
@@ -927,7 +933,6 @@ theorem moser_weighted_absorb
             2 * Λ * ζ x ^ 2 * (|ψ x| ^ 2 / ψd x)) μ := by
     convert (hleft_int.const_mul (1 / 2 : ℝ)).add
       (hbound_int.const_mul (2 * Λ)) using 1
-    try rfl
     ring_nf
     funext x
     rfl

@@ -1,21 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CurvatureScale
+module
 
-/-!
-# LFR14 consumer adapter (d): signed lower bounds for LFR49's curvature scale
+public import DifferentialGeometry.Geometry.Comparison.BallCurvatureScale
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
 
-The external review of the LFR14 design (`build-logs/inbox/review-lfr14.md` §7, item 5(d) of the
-dispositions) notes that T2 (`exists_finite_cheeger_gromov_limit_with_nonneg_sectional`) accepts
-`sec_{gᵢ} ≥ -ηᵢ` with `ηᵢ → 0` of ANY sign, while LFR49's first step
-(`Collapse.exists_curvature_scale_of_ball_lower_bounds`, blueprint A:29096) asks for `0 ≤ εᵢ`.
-The bridge is the weakening `ηᵢ ↦ max ηᵢ 0`.
-
-* `sectionalBoundedBelowAt_neg_max_zero`: `sec ≥ -η` implies `sec ≥ -max η 0`.
-* `exists_curvature_scale_of_signed_ball_lower_bounds`: LFR49's curvature scale without the sign
-  hypothesis.
-* `exists_finite_cheeger_gromov_limit_with_nonneg_sectional_and_curvature_scale`: T0 + T2 with,
-  on the SAME subsequence, the curvature scale `Hᵢ → ∞` of LFR49's first step.
--/
+public section
 
 set_option autoImplicit false
 
@@ -24,11 +12,11 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Comparison
 
 universe u
 
@@ -37,17 +25,12 @@ section Weakening
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- **The `max (η, 0)` weakening.** A lower bound `-η` of the sectional curvature at a point
-gives the lower bound `-max η 0`. -/
 theorem sectionalBoundedBelowAt_neg_max_zero
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     {g : SmoothRiemannianMetric I M} {y : M} {η : ℝ} (h : SectionalBoundedBelowAt g y (-η)) :
     SectionalBoundedBelowAt g y (-max η 0) :=
   h.mono (neg_le_neg (le_max_left η 0))
 
-/-- **LFR49, curvature scale for signed lower bounds.** Bounds `sec_{gᵢ} ≥ -ηᵢ` on `B(pᵢ, Lᵢ)`
-with `Lᵢ → ∞` and `ηᵢ → 0` (no sign condition) give scales `Hᵢ → ∞`, `Hᵢ ≤ Lᵢ`, with
-`sec_{gᵢ} ≥ -Hᵢ⁻²` on `B(pᵢ, Hᵢ)`. -/
 theorem exists_curvature_scale_of_signed_ball_lower_bounds
     {X : ℕ → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
     [∀ i, IsManifold I ∞ (X i)]
@@ -61,16 +44,12 @@ theorem exists_curvature_scale_of_signed_ball_lower_bounds
         SectionalBoundedBelowAt (g i) y (-(Hs i ^ 2)⁻¹) := by
   have hmax : Tendsto (fun i => max (η i) 0) atTop (𝓝 0) := by
     simpa only [max_self] using hη.max (tendsto_const_nhds (x := (0 : ℝ)))
-  exact Collapse.exists_curvature_scale_of_ball_lower_bounds g p hL
+  exact Comparison.exists_curvature_scale_of_ball_lower_bounds g p hL
     (fun i => le_max_right (η i) 0) hmax
     (fun i y hy => sectionalBoundedBelowAt_neg_max_zero (hsec i y hy))
 
 end Weakening
 
-/-- **LFR14 with the curvature sign and LFR49's curvature scale (T0 + T2 + LFR49 step 1).**
-Under the hypotheses of `exists_finite_cheeger_gromov_limit_with_nonneg_sectional` (signed
-`ηᵢ → 0`), the package of T0 and T2 holds, and on the SAME subsequence `φ` the curvature scale
-`Hᵢ → ∞` with `Hᵢ ≤ L_{φ i}` and `sec_{g_{φ i}} ≥ -Hᵢ⁻²` on `B(p_{φ i}, Hᵢ)` exists. -/
 theorem exists_finite_cheeger_gromov_limit_with_nonneg_sectional_and_curvature_scale
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -86,7 +65,7 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_sectional_and_curvature_s
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i)) :
@@ -110,7 +89,7 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_sectional_and_curvature_s
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -132,4 +111,4 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_sectional_and_curvature_s
   exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist, hcov,
     hsecG, Hs, hHs, hHL, hHsec⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

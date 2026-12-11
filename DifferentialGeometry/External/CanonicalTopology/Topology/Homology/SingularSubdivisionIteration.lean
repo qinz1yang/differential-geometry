@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionAffineAgreement
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionAffineAgreement
+
+@[expose] public section
 
 /-! # Iteration on the same original singular chains -/
 

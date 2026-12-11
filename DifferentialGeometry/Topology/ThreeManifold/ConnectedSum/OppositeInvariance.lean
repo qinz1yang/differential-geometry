@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

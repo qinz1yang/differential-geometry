@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.CommonSubdivision
-import DifferentialGeometry.External.Schoenflies.CrosscutExists
-import DifferentialGeometry.External.Schoenflies.FreshAccess
-import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
+module
+
+public import DifferentialGeometry.External.Schoenflies.CommonSubdivision
+public import DifferentialGeometry.External.Schoenflies.CrosscutExists
+public import DifferentialGeometry.External.Schoenflies.FreshAccess
+public import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
+
+@[expose] public section
 
 /-!
 # Finite transfer, direction (b): toward the Jordan domain

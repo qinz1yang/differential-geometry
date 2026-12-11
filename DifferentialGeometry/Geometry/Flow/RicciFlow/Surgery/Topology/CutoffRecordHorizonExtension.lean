@@ -1,21 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
+
+@[expose] public section
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 variable {H : RetainedCoreHistory.{u}}
   (T : ℝ) (hT : H.horizon ≤ T)
   (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-  (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
+  (hS : S.flow.metric (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
 
-private def IncomingBackwardNeck.extendHorizon
+def IncomingBackwardNeck.extendHorizon
     {i : Fin H.eventCount} {δ r : ℝ} {k : ℕ}
-    {neck : NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
+    {neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.toHistory.event i).terminal.metric δ k}
     (N : IncomingBackwardNeck H.toHistory i neck r) :
     IncomingBackwardNeck (H.extendHorizon T hT S hS).toHistory i neck r := by
   cases N
@@ -37,4 +39,4 @@ theorem RetainedCoreHistory.poincareStandardDiscarded_extendHorizon
     ∀ i : Fin (H.extendHorizon T hT S hS).eventCount,
       ((H.extendHorizon T hT S hS).coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded := hctrl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

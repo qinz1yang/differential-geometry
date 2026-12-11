@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyProduct
-import DifferentialGeometry.Topology.Homology.SmallChains.IntersectionPreimage
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+public import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyProduct
+public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
+public import DifferentialGeometry.Topology.Homology.SmallChains.Union
+
+public section
 
 open Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
 
@@ -49,7 +54,7 @@ theorem bijective_integralSingularHomologyMap_intersection
       (Homology.subspaceInclusion T (show U ∩ V ⊆ U from inter_subset_left))) R) := by
     unfold SSet.chainComplexMap
     infer_instance
-  exact DifferentialGeometry.HomologicalComplex.bijective_homologyMap_pair_of_pushout
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.bijective_homologyMap_pair_of_pushout
     (Homology.subspaceSmallChainSquare T U V R) (n + 1) n rfl (hsmall (n + 1) hn') (hsmall n hn)
 
 end DifferentialGeometry.Topology

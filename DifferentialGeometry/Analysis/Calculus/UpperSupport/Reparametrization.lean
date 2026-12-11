@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Tactic.Ring
+
+public section
 
 open Filter
 open scoped _root_.Topology

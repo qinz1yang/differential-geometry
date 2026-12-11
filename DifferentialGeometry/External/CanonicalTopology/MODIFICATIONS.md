@@ -120,3 +120,64 @@ The private `integralReducedZeroMap_oneDimSphere_neg` in `LocalLinearMaps` no lo
 - `Topology/Homology/SubdivisionAffineAgreement.lean`: replace the former definitional equality for affine evaluation with extensionality, surjectivity of the same lifted simplex homeomorphism, and its inverse law. The original linear extension, vertex list, singular simplex, and public statements remain unchanged.
 
 - `Topology/Homology/LocalLinearMaps.lean`: replace the deprecated `Mathlib.Data.Sign.Basic` import with its official target `Mathlib.Basic.Sign.Basic`. The old module only re-exports this target; all declarations, scopes, proof bodies, comments, and attribution remain byte-for-byte unchanged.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `Topology/Homology/CapHomology.lean`: imports `Mathlib.Basic.FunLike.Basic` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `Topology/Homology/CapProduct.lean`: imports `Mathlib.Algebra.Module.BigOperators` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `Topology/Homology/LocalBallHomology.lean`: follows Mathlib v4.36.0 renamings / API replacements `toContinuousMap` → `ContinuousMap.ofClass`
+- `Topology/Homology/LocalCompactHomology.lean`: follows Mathlib v4.36.0 renamings / API replacements `toContinuousMap` → `ContinuousMap.ofClass`
+- `Topology/Homology/LocalDerivativeComparison.lean`: follows Mathlib v4.36.0 renamings / API replacements `toContinuousMap` → `ContinuousMap.ofClass`
+- `Topology/Homology/LocalLinearMaps.lean`: follows Mathlib v4.36.0 renamings / API replacements `toContinuousMap` → `ContinuousMap.ofClass`
+- `Topology/Homology/LocalOrientation.lean`: follows Mathlib v4.36.0 renamings / API replacements `toContinuousMap` → `ContinuousMap.ofClass`
+- `Topology/Homology/ManifoldFundamentalClass.lean`: follows Mathlib v4.36.0 renamings / API replacements `toContinuousMap` → `ContinuousMap.ofClass`
+- `Topology/Homology/RelativeCapProduct.lean`: imports `Mathlib.Basic.FunLike.Basic`, `Mathlib.Basic.FunLike.Equiv` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `Topology/Homology/RelativeCapToAbsolute.lean`: imports `Mathlib.Basic.FunLike.Basic`, `Mathlib.Basic.FunLike.Equiv` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `Topology/Homology/RelativeCapToAbsoluteHomology.lean`: imports `Mathlib.Basic.FunLike.Basic` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `Topology/Homology/SmallHomology.lean`: adjusts proof steps to the changed lemma forms
+- `Topology/Homology/ZeroSphereOrientation.lean`: follows Mathlib v4.36.0 renamings / API replacements `toContinuousMap` → `ContinuousMap.ofClass`
+- `Topology/Homotopy/TriangleEdges.lean`: elaborates some arguments with `by exact` against their expected type; adjusts proof steps to the changed lemma forms
+- `Topology/Homotopy/TriangleFaces.lean`: imports `Mathlib.Basic.FunLike.Basic`, `Mathlib.Basic.FunLike.Equiv` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses)
+- `Topology/Manifold/SphereOutwardOrientation.lean`: follows Mathlib v4.36.0 renamings / API replacements `AlternatingMap.neg_apply` → `neg_apply`
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Declaration headers re-expressed for the new API, with the same statement (a renamed Mathlib constant, `noncomputable`, or the new `End` / `RingHom.id` forms):
+- `Topology/Homology/LocalBallHomology.lean`, `closedBall_center_translation_mapsTo`
+- `Topology/Homology/LocalBallHomology.lean`, `closedBallCenterTranslationHomotopy`
+- `Topology/Homology/LocalBallHomology.lean`, `integralClosedBall_center_translation_map_eq`
+- `Topology/Homology/LocalBallHomology.lean`, `integralRelativeHomologyMap_closedBall_translation`
+- `Topology/Homology/LocalBallHomology.lean`, `existsUnique_closedBall_class_with_normalized_local_maps`
+- `Topology/Homology/LocalCompactHomology.lean`, `exists_chart_closedBall_class_with_normalized_local_maps`
+- `Topology/Homology/LocalCompactHomology.lean`, `existsUnique_chart_closedBall_class_with_normalized_local_maps`
+- `Topology/Homology/LocalCompactHomology.lean`, `integralRelativeHomologyMap_translation_zero_comp`
+- `Topology/Homology/LocalCompactHomology.lean`, `existsUnique_chart_closedBall_class_with_zero_normalization`
+- `Topology/Homology/LocalCompactHomology.lean`, `exists_compact_chart_neighborhood_class`
+- `Topology/Homology/LocalDerivativeComparison.lean`, `exists_ball_local_homologyMap_translation_eq_det_sign`
+- `Topology/Homology/LocalDerivativeComparison.lean`, `integralLocalHomologyOpenPartialHomeomorphIso_translation_eq_det_sign_of_hasFDerivAt`
+- `Topology/Homology/LocalDerivativeComparison.lean`, `integralLocalHomologyOpenPartialHomeomorphIso_translation_eq_det_sign`
+- `Topology/Homology/LocalLinearMaps.lean`, `puncturedSpaceSphereHomotopyEquiv_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `spherePoleIntersectionHomotopyEquiv_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralSpherePoleIntersectionHomologyEquiv_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralSphereHomologyShiftEquiv_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralSphereHomologyOneKernelEquiv_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralSphereHomologyOneReducedEquiv_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `reflectionSphereHomeomorph_bot_eq_neg`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralReducedZeroMap_reflection_of_finrank_one`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralSphereTopHomologyMap_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `reflection_mapsTo_pointComplement`
+- `Topology/Homology/LocalLinearMaps.lean`, `puncturedSpaceSphereHomotopyEquiv_reflection_ambient`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralPuncturedSpaceSphereHomologyEquiv_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralLocalTopHomologyMap_reflection`
+- `Topology/Homology/LocalLinearMaps.lean`, `integralRelativeHomologyMap_linearEquiv_eq_det_sign`
+- `Topology/Homology/LocalOrientation.lean`, `integralLocalHomology_chart_maps_eq_det_sign`
+- `Topology/Homology/LocalOrientation.lean`, `oriented_local_homology_chart_maps_eq`
+- `Topology/Homology/LocalOrientation.lean`, `exists_compact_neighborhood_class_with_oriented_chart_maps`
+- `Topology/Homology/LocalOrientation.lean`, `exists_locally_realized_family_of_tangent_orientation_locality`
+- `Topology/Homology/LocalOrientation.lean`, `exists_locally_realized_family_of_tangent_local_frames`
+- `Topology/Homology/ManifoldFundamentalClass.lean`, `exists_unique_absolute_generator_of_tangent_orientation_locality`
+- `Topology/Homology/ManifoldFundamentalClass.lean`, `exists_unique_absolute_generator_of_tangent_local_frames`
+- `Topology/Homology/ZeroSphereOrientation.lean`, `normalized_local_zero_vertex`
+- `Topology/Homology/ZeroSphereOrientation.lean`, `zero_sphere_boundary_class_outward_chart_maps`
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+

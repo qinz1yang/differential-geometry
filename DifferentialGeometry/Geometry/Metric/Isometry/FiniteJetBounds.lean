@@ -1,25 +1,20 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+namespace DifferentialGeometry.Geometry.Metric.Isometry
 
-open Filter Topology
+open Filter _root_.Topology
 open scoped ContDiff
 
 variable {E0 : Type*} [NormedAddCommGroup E0] [NormedSpace Real E0]
 
-private noncomputable local instance finiteMetricBilinearNormedGroup :
-    NormedAddCommGroup (E0 →L[Real] E0 →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private noncomputable local instance finiteMetricBilinearNormedSpace :
-    NormedSpace Real (E0 →L[Real] E0 →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-open private isom_next_le isomEnvelope isomBudget isomBudget_le_of_le
-  one_le_isomEnv isomBudget_succ postBilin preBilin raisedKoszulOp isom_second_on from
-  DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.TransitionBounds
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates (isom_next_le isomEnvelope isomBudget isomBudget_le_of_le one_le_isomEnv isomBudget_succ postBilin preBilin raisedKoszulOp isom_second_on)
 
 section
 variable [ContinuousDualEquiv E0] [CoerciveBilinInverse E0]
@@ -56,7 +51,7 @@ private theorem isom_deriv_le_finite
   · omega
   rcases n with _ | m
   · change ‖iteratedFDeriv Real 1 Phi x‖ ≤ 2
-    exact isom_first_bound (B x) (C (Phi x)) Phi x hBupper
+    exact Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.isom_first_bound (B x) (C (Phi x)) Phi x hBupper
       hClower.self_of_nhds hmetric
   · let P := isomEnvelope (E0 := E0) D (Nat.succ m)
     have hPjets : ∀ i, 1 ≤ i → i ≤ m + 1 →
@@ -133,9 +128,9 @@ theorem exists_isometry_jet_bound_of_finite_metric_bounds
     exact hbound.trans (isomBudget_le_of_le (E0 := E0) D hrN)
   · have hrone : r = 1 := by omega
     subst r
-    have hfirst := isom_first_bound (B x) (C (Phi x)) Phi x
+    have hfirst := Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.isom_first_bound (B x) (C (Phi x)) Phi x
       (fun q => (hBequiv x hx q).2) (hClower (Phi x) hPhiV)
       (fun q => (hiso x hx q q).symm)
     exact hfirst.trans (isomBudget_le_of_le (E0 := E0) D (show 1 ≤ N + 1 by omega))
 
-end DifferentialGeometry.CheegerGromovCompactness.MetricIsometry
+end DifferentialGeometry.Geometry.Metric.Isometry

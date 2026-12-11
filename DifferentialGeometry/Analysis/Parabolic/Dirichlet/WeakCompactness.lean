@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
+
+public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ open Bundle Filter Manifold MeasureTheory
 open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal
   RealInnerProductSpace Topology
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
@@ -21,12 +25,8 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
-  modelWithCornersEuclideanHalfSpace n
-
-theorem exists_weakly_convergent_subsequence_timeL2_H1ComplDirichlet
-    (q : SmoothRiemannianMetric (I_half n) M) {T C : ℝ}
+theorem exists_weakly_convergent_subsequence_timeL2
+    (q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) {T C : ℝ}
     (U : ℕ → timeL2 (H1ComplDirichlet q) T)
     (hU : ∀ m, ‖U m‖ ≤ C) :
     ∃ φ : ℕ → ℕ, ∃ u : timeL2 (H1ComplDirichlet q) T,

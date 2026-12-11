@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ProbeLowerSemicontinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbes
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicEnergyDecay
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundedProbes
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundedProbes
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbes
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicEnergyDecay
+
+public section
 
 section
 
@@ -20,8 +21,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem integral_weakGrad_comp_sq_le_of_local_energy_upper_tendsto
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {P : M → ℝ}
     (hP : Continuous P) {D : ℝ} (hD : ∀ p, ‖P p‖ ≤ D) {K : ℝ≥0}

@@ -1,42 +1,46 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
-import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FirstVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.InnerProduct
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedCutoffTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Integrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.MinimizerNonnegativity
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationSum
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.PrescribedEndpoints
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LagrangianRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.ExistenceIcc
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegralGeodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.MinimizerNonnegativitySum
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.PrescribedEndpoints
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LagrangianRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.AdaptedField.Existence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Congruence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Hamilton.TraceIntegralGeodesic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.AdaptedCutoffTrace
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.MinimizerNonnegativity
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
+
+public section
+
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Set Bundle Filter MeasureTheory
+open Set _root_.Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
 
-private theorem exists_compatible_lAdapted_frames
+theorem exists_compatible_lAdapted_frames
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (halpha : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (alpha i))
     (a b lo hi : Fin (n + 1) → ℝ)
@@ -45,13 +49,13 @@ private theorem exists_compatible_lAdapted_frames
     (Phi : (i : Fin n) → TangentSpace I (alpha i.castSucc (b i.castSucc)) ≃ₗ[ℝ]
       TangentSpace I (alpha i.succ (a i.succ)))
     (hPhi : ∀ i V W,
-      ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
+      ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
         (Phi i V) (Phi i W) =
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
+      ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner
         (alpha i.castSucc (b i.castSucc)) V W)
     (V : Fin (Module.finrank ℝ E) → TangentSpace I (alpha (Fin.last n) (b (Fin.last n))))
     (hV : ∀ k l,
-      ((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2)).inner
+      ((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2)).inner
         (alpha (Fin.last n) (b (Fin.last n))) (V k) (V l) = if k = l then 1 else 0) :
     ∃ (P : (i : Fin (n + 1)) → Fin (Module.finrank ℝ E) → ∀ r, TangentSpace I (alpha i r))
       (Omega : Fin (n + 1) → Set ℝ),
@@ -63,13 +67,12 @@ private theorem exists_compatible_lAdapted_frames
       (∀ k, P (Fin.last n) k (b (Fin.last n)) = V k) ∧
       (∀ i k, Phi i (P i.castSucc k (b i.castSucc)) = P i.succ k (a i.succ)) ∧
       ∀ i r, r ∈ Icc (a i) (b i) → ∀ k l,
-        ((S i).base.metric (T - r ^ 2)).inner (alpha i r) (P i k r) (P i l r) =
+        ((S i).metric (T - r ^ 2)).inner (alpha i r) (P i k r) (P i l r) =
           if k = l then 1 else 0 := by
   classical
   by_cases hdim : Module.finrank ℝ E = 0
   · have hempty (k : Fin (Module.finrank ℝ E)) : False := by
-      have hk := k.isLt
-      omega
+      exact Fin.elim0 (Fin.cast hdim k)
     refine ⟨fun _ _ _ => 0, fun i => Ioo (lo i) (hi i), ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro i
       exact ⟨isOpen_Ioo, fun r hr => ⟨(hlo i).trans_le hr.1, hr.2.trans_lt (hhi i)⟩, Subset.rfl⟩
@@ -85,7 +88,7 @@ private theorem exists_compatible_lAdapted_frames
       exact (hempty k).elim
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   have hex (i : Fin (n + 1)) (W : TangentSpace I (alpha i (b i))) :=
-    exists_lAdaptedField_on_Icc (S i) (hS i) T (alpha i) (halpha i)
+    exists_lAdaptedField_on_Icc (I := I) (M := M i) (S i) (hS i) T (alpha i) (halpha i)
       (hab i) isOpen_Ioo
       (fun r hr => ⟨(hlo i).trans_le hr.1, hr.2.trans_lt (hhi i)⟩) (hreg i) W
   choose field dom hdomOpen hdomIcc hdomSub hfieldSmooth hfieldEnd hfieldAdapt using hex
@@ -139,16 +142,16 @@ private theorem exists_compatible_lAdapted_frames
   have hdiff (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E))
       (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
       DifferentiableAt ℝ (chartRepAt (I := I) (alpha i) (P i k) r) r :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       (((hPsmooth i k).contMDiffAt ((hOmOpen i).mem_nhds (hOmIcc i hr))).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))
   have hinner (i : Fin (n + 1)) (r : ℝ) (hr : r ∈ Icc (a i) (b i))
       (k l : Fin (Module.finrank ℝ E)) :
-      ((S i).base.metric (T - r ^ 2)).inner (alpha i r) (P i k r) (P i l r) =
-        ((S i).base.metric (T - (b i) ^ 2)).inner (alpha i (b i))
+      ((S i).metric (T - r ^ 2)).inner (alpha i r) (P i k r) (P i l r) =
+        ((S i).metric (T - (b i) ^ 2)).inner (alpha i (b i))
           (P i k (b i)) (P i l (b i)) := by
     have hsub : Icc r (b i) ⊆ Icc (a i) (b i) := Icc_subset_Icc_left hr.1
-    exact metric_inner_eq_of_isLAdapted (S i) (hS i) T (alpha i) (P i k) (P i l) hr.2
+    exact metric_inner_eq_of_isLAdapted (I := I) (M := M i) (S i) (hS i) T (alpha i) (P i k) (P i l) hr.2
       (fun t ht => hreg i t (hOmSub i (hOmIcc i (hsub ht))))
       (fun t _ => (halpha i).mdifferentiableAt (by simp))
       (fun t ht => hdiff i k t (hsub ht)) (fun t ht => hdiff i l t (hsub ht))
@@ -173,9 +176,9 @@ private theorem exists_compatible_variations_of_lAdapted_frames
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (halpha : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (alpha i))
     (a b lo hi : Fin (n + 1) → ℝ)
@@ -186,15 +189,15 @@ private theorem exists_compatible_variations_of_lAdapted_frames
     (hsource : ∀ i, alpha i.castSucc (b i.castSucc) ∈ (F i).source)
     (hpoint : ∀ i, F i (alpha i.castSucc (b i.castSucc)) = alpha i.succ (a i.succ))
     (hmetric : ∀ i X Y,
-      ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner
+      ((S i.succ).metric (T - (a i.succ) ^ 2)).inner
         (F i (alpha i.castSucc (b i.castSucc)))
         (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) X)
         (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y) =
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
+      ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner
         (alpha i.castSucc (b i.castSucc)) X Y)
     (V : Fin (Module.finrank ℝ E) → TangentSpace I (alpha (Fin.last n) (b (Fin.last n))))
     (hV : ∀ k l,
-      ((S (Fin.last n)).base.metric (T - (b (Fin.last n)) ^ 2)).inner
+      ((S (Fin.last n)).metric (T - (b (Fin.last n)) ^ 2)).inner
         (alpha (Fin.last n) (b (Fin.last n))) (V k) (V l) = if k = l then 1 else 0) :
     a 0 < b (Fin.last n) ∧
     ∃ (P : (i : Fin (n + 1)) → Fin (Module.finrank ℝ E) → ∀ r, TangentSpace I (alpha i r))
@@ -209,7 +212,7 @@ private theorem exists_compatible_variations_of_lAdapted_frames
         mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc))
           (P i.castSucc k (b i.castSucc)) = P i.succ k (a i.succ)) ∧
       (∀ i r, r ∈ Icc (a i) (b i) → ∀ k l,
-        ((S i).base.metric (T - r ^ 2)).inner (alpha i r) (P i k r) (P i l r) =
+        ((S i).metric (T - r ^ 2)).inner (alpha i r) (P i k r) (P i l r) =
           if k = l then 1 else 0) ∧
       ∀ k : Fin (Module.finrank ℝ E), ∃ f : (i : Fin (n + 1)) → ℝ → ℝ → M i,
         (∀ i, IsSmoothVariation (I := I) (f i)) ∧
@@ -231,21 +234,21 @@ private theorem exists_compatible_variations_of_lAdapted_frames
     ((F i).isLocalDiffeomorphAt I I ∞ (hsource i)).mfderivToContinuousLinearEquiv
       (by simp) |>.toLinearEquiv
   have hPhi (i : Fin n) (X Y : TangentSpace I (alpha i.castSucc (b i.castSucc))) :
-      ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
+      ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
         (Phi i X) (Phi i Y) =
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
+      ((S i.castSucc).metric (T - (b i.castSucc) ^ 2)).inner
         (alpha i.castSucc (b i.castSucc)) X Y := by
-    change ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
+    change ((S i.succ).metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
       (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) X)
       (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y) = _
     have heq := congrArg (fun p : M i.succ =>
-      ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner p
+      ((S i.succ).metric (T - (a i.succ) ^ 2)).inner p
         (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) X)
         (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y))
       (hpoint i)
     exact heq.symm.trans (hmetric i X Y)
   obtain ⟨P, Omega, hOmega, hP, hAdapt, hEnd, hMatch, hON⟩ :=
-    exists_compatible_lAdapted_frames S hS T alpha halpha a b lo hi hlo
+    exists_compatible_lAdapted_frames (E := E) (H := H) (I := I) (M := M) S hS T alpha halpha a b lo hi hlo
       (fun i => (hab i).le) hhi hreg Phi hPhi V hV
   refine ⟨hspan 0, P, Omega, hOmega, hP, hAdapt, hEnd, hMatch, hON, ?_⟩
   intro k
@@ -265,8 +268,8 @@ private theorem exists_compatible_variations_of_lAdapted_frames
   have hfirst : Y 0 (a 0) = 0 := by
     simp only [Y, chi, sub_self, zero_div, zero_smul]
     rfl
-  exact exists_compatible_variations_of_endpoint_fields
-    (fun i => (S i).base.metric (T - (a i) ^ 2)) alpha Y a b hab
+  exact DifferentialGeometry.Geometry.Comparison.Variation.Field.exists_compatible_variations_of_endpoint_fields
+    (fun i => (S i).metric (T - (a i) ^ 2)) alpha Y a b hab
     Omega (fun i => (hOmega i).1) (fun i => (hOmega i).2.1) hY
     (fun i => (F i : M i.castSucc → M i.succ)) (fun i => (F i).source)
     (fun i => (F i).open_source)
@@ -279,15 +282,15 @@ private theorem finite_piece_weighted_trace_bound
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (s : Fin (n + 2) → ℝ) (hs : Monotone s) (ha : 0 < s 0)
     (hav : s 0 < s (Fin.last (n + 1)))
     (P : (i : Fin (n + 1)) → Fin (Module.finrank ℝ E) →
       ∀ t, TangentSpace I (alpha i t))
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (alpha i)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (alpha i)
       (Ioo (s i.castSucc) (s i.succ)))
     (hLag : ∀ i, ContinuousOn (lRegularizedLagrangian (S i) T (alpha i))
       (Icc (s i.castSucc) (s i.succ)))
@@ -301,7 +304,7 @@ private theorem finite_piece_weighted_trace_bound
     (hDP : ∀ i k, IsLAdapted (S i) T (alpha i) (P i k)
       (Icc (s i.castSucc) (s i.succ)))
     (hON : ∀ i k l,
-      ((S i).base.metric (T - (s i.succ) ^ 2)).inner (alpha i (s i.succ))
+      ((S i).metric (T - (s i.succ) ^ 2)).inner (alpha i (s i.succ))
         (P i k (s i.succ)) (P i l (s i.succ)) = if k = l then 1 else 0)
     (hindexInt : ∀ i k, IntervalIntegrable
       (lRegularizedIndexIntegrand (S i) T (alpha i)
@@ -316,7 +319,7 @@ private theorem finite_piece_weighted_trace_bound
     (hlag : ∀ i : Fin n,
       lRegularizedLagrangian (S i.castSucc) T (alpha i.castSucc) (s i.castSucc.succ) =
         lRegularizedLagrangian (S i.succ) T (alpha i.succ) (s i.succ.castSucc))
-    (hfinal : lVelocity (I := I) (alpha (Fin.last n)) (s (Fin.last (n + 1))) = 0)
+    (hfinal : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) (s (Fin.last (n + 1))) = 0)
     (hindex : ∀ k : Fin (Module.finrank ℝ E), 0 ≤ ∑ i : Fin (n + 1),
       lRegularizedIndex (S i) T (alpha i)
         (fun t => ((t - s 0) / (s (Fin.last (n + 1)) - s 0)) • P i k t)
@@ -365,7 +368,7 @@ private theorem finite_piece_weighted_trace_bound
     have hchi (t : ℝ) (_ht : t ∈ Icc (s i.castSucc) (s i.succ)) :
         HasDerivAt chi (1 / delta) t :=
       ((hasDerivAt_id t).sub_const a).div_const delta
-    have htrace := lRegularizedIndex_trace_smul_function (S i) (hS i) T (alpha i)
+    have htrace := lRegularizedIndex_trace_smul_function (I := I) (M := M i) (S i) (hS i) T (alpha i)
       (P i) chi (fun _ => 1 / delta) (s i.castSucc) (s i.succ) (hpos i) (hordered i)
       hchi (hreg i) (halpha i) (hP i) (hDP i) (hON i) (hindexInt i)
       intervalIntegrable_const hHamChi
@@ -376,9 +379,8 @@ private theorem finite_piece_weighted_trace_bound
       rw [← intervalIntegral.integral_div]
       apply intervalIntegral.integral_congr
       intro t ht
-      have ht0 := hnonzero t (by simpa only [uIcc_of_le (hordered i)] using ht)
       dsimp only [chi]
-      field_simp [hd.ne', ht0]
+      rw [div_right_comm (t - a) delta t, div_pow, div_mul_eq_mul_div]
     have ht : 4 * delta ^ 2 * J i =
         2 * (Module.finrank ℝ E : ℝ) * (s i.succ - s i.castSucc) -
           4 * (Q i (s i.succ) - Q i (s i.castSucc)) -
@@ -390,12 +392,12 @@ private theorem finite_piece_weighted_trace_bound
       simp only [smul_eq_mul]
       field_simp [hd.ne']
       ring
-    have he := integral_lHamSq_mul_eq_of_geodesic (S i) (hS i) T (alpha i) (a := a)
+    have he := integral_lHamSq_mul_eq_of_geodesic (I := I) (M := M i) (S i) (hS i) T (alpha i) (a := a)
       (ha.trans_le (hleft i)) (hordered i) (hgeo i) (hLag i) (hHam i)
     change 4 * (∫ t in (s i.castSucc)..(s i.succ),
       ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) =
         A i - (F i (s i.succ) - F i (s i.castSucc)) at he
-    linarith
+    linarith only [ht, he]
   have telescope (f g : Fin (n + 1) → ℝ)
       (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
       (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
@@ -439,28 +441,28 @@ private theorem finite_piece_weighted_trace_bound
   have hp := mul_nonneg (show 0 ≤ 4 * delta ^ 2 by positivity) hnonneg
   change (∑ i : Fin (n + 1), A i) +
     2 * v * R (Fin.last n) v * delta ^ 2 ≤ 2 * (Module.finrank ℝ E : ℝ) * delta
-  linarith
+  linarith only [hsum, hp]
 
-private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
+theorem lRegularizedLagrangian_continuousOn_and_lHamSq_intervalIntegrable_of_isLRegularizedGeodesicOn
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type uH} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [T2Space M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (T : ℝ) (alpha : ℝ → M)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (T : ℝ) (alpha : ℝ → M)
     (halpha : ContMDiff 𝓘(ℝ, ℝ) I (8 : ℕ) alpha)
     {a b lo hi : ℝ} (hlo : lo < a) (hab : a ≤ b) (hhi : b < hi)
     (hreg : ∀ r ∈ Ioo lo hi, T - r ^ 2 ∈ D.regular)
-    (hgeo : IsLRegularizedGeodesicOn S T alpha (Icc a b)) :
+    (hgeo : IsLRegularizedGeodesicOn S D T alpha (Icc a b)) :
     ContinuousOn (lRegularizedLagrangian S T alpha) (Icc a b) ∧
       IntervalIntegrable (lHamSq S T alpha) volume a b := by
   let L := lRegularizedLagrangian S T alpha
   let F : ℝ → ℝ := fun r => r * L r
   have hf : IsSmoothVariation (I := I) (fun _ : ℝ => alpha) :=
     halpha.comp contMDiff_snd
-  have hfamily := lRegularizedLagrangian_contDiffOn_two S hS T (fun _ : ℝ => alpha) hf
+  have hfamily := lRegularizedLagrangian_contDiffOn_two (I := I) (M := M) S hS T (fun _ : ℝ => alpha) hf
   have hpair : ContDiff ℝ 2 (fun r : ℝ => ((0 : ℝ), r)) :=
     contDiff_const.prodMk contDiff_id
   have hL : ContDiffOn ℝ 2 L (Ioo lo hi) := by
@@ -479,8 +481,8 @@ private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
     hdcont.intervalIntegrable_of_Icc hab
   have hInt : IntervalIntegrable (fun r => (L r - deriv F r) / 4) volume a b :=
     (hIntL.sub hIntD).div_const 4
-  have hcurve : IsLRegularizedCurveOn S T alpha (Icc a b) (alpha 0)
-      ((1 / 2 : ℝ) • lVelocity (I := I) alpha 0) := by
+  have hcurve : IsLRegularizedCurveOn S D T alpha (Icc a b) (alpha 0)
+      ((1 / 2 : ℝ) • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0) := by
     refine ⟨rfl, ?_, hgeo⟩
     rw [two_smul, ← add_smul]
     norm_num
@@ -488,7 +490,7 @@ private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
   intro r hr
   have hr' : r ∈ Icc a b := Ioc_subset_Icc_self (by simpa only [uIoc_of_le hab] using hr)
   have hderiv : deriv F r = L r - 4 * lHamSq S T alpha r :=
-    (lLagMul_deriv S hS T hcurve hr').deriv
+    (lLagMul_deriv (I := I) (M := M) S hS T hcurve hr').deriv
   change (L r - deriv F r) / 4 = lHamSq S T alpha r
   rw [hderiv]
   ring
@@ -499,16 +501,16 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
-    {D : Fin (n + 1) → RealTimeInterval}
-    (S : (i : Fin (n + 1)) → SolutionOn (I := I) (M := M i) (D i))
-    (hS : ∀ i, IsSolutionOn (S i)) (T : ℝ)
+    {D : Fin (n + 1) → Analysis.TimeInterval.RealTimeInterval}
+    (S : (i : Fin (n + 1)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M i))
+    (hS : ∀ i, IsSolutionOn (S i) (D i)) (T : ℝ)
     (alpha : (i : Fin (n + 1)) → ℝ → M i)
     (halpha : ∀ i, ContMDiff 𝓘(ℝ, ℝ) I ∞ (alpha i))
     (s : Fin (n + 2) → ℝ) (hs : StrictMono s) (ha : 0 < s 0)
     (lo hi : Fin (n + 1) → ℝ)
     (hlo : ∀ i, lo i < s i.castSucc) (hhi : ∀ i, s i.succ < hi i)
     (hreg : ∀ i, ∀ r ∈ Ioo (lo i) (hi i), T - r ^ 2 ∈ (D i).regular)
-    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) T (alpha i)
+    (hgeo : ∀ i, IsLRegularizedGeodesicOn (S i) (D i) T (alpha i)
       (Icc (s i.castSucc) (s i.succ)))
     (F : (i : Fin n) → PartialDiffeomorph I I (M i.castSucc) (M i.succ) ∞)
     (hsource : ∀ i, alpha i.castSucc (s i.castSucc.succ) ∈ (F i).source)
@@ -516,16 +518,16 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
       F i (alpha i.castSucc (s i.castSucc.succ)) = alpha i.succ (s i.succ.castSucc))
     (hmetric : ∀ (i : Fin n) (x : M i.castSucc), x ∈ (F i).source →
       ∀ X Y : TangentSpace I x,
-      ((S i.castSucc).base.metric (T - (s i.castSucc.succ) ^ 2)).inner x X Y =
-        ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2)).inner (F i x)
+      ((S i.castSucc).metric (T - (s i.castSucc.succ) ^ 2)).inner x X Y =
+        ((S i.succ).metric (T - (s i.castSucc.succ) ^ 2)).inner (F i x)
           (mfderiv I I (F i : M i.castSucc → M i.succ) x X)
           (mfderiv I I (F i : M i.castSucc → M i.succ) x Y))
     (hvelocity : ∀ i : Fin n,
       (mfderiv I I (F i : M i.castSucc → M i.succ)
         (alpha i.castSucc (s i.castSucc.succ))
-        (lVelocity (I := I) (alpha i.castSucc) (s i.castSucc.succ)) : E) =
-          lVelocity (I := I) (alpha i.succ) (s i.succ.castSucc))
-    (hfinal : lVelocity (I := I) (alpha (Fin.last n)) (s (Fin.last (n + 1))) = 0)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha i.castSucc) (s i.castSucc.succ)) : E) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha i.succ) (s i.succ.castSucc))
+    (hfinal : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha (Fin.last n)) (s (Fin.last (n + 1))) = 0)
     (hmin : ∀ f : (i : Fin (n + 1)) → ℝ → ℝ → M i,
       (∀ i, IsSmoothVariation (I := I) (f i)) →
       (∀ i r, r ∈ Icc (s i.castSucc) (s i.succ) → f i 0 =ᶠ[𝓝 r] alpha i) →
@@ -546,15 +548,15 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
   by_cases hE : Module.finrank ℝ E = 0
   · have : Subsingleton E := (Module.finrank_eq_zero_iff_of_free ℝ E).mp hE
     have hscalarZero (i : Fin (n + 1)) (t : ℝ) (x : M i) : (S i).scalar t x = 0 :=
-      metricScalarAt_eq_zero_of_finrank_eq_zero ((S i).base.metric t) hE x
+      metricScalarAt_eq_zero_of_finrank_eq_zero ((S i).metric t) hE x
     have hlagZero (i : Fin (n + 1)) (r : ℝ) :
         lRegularizedLagrangian (S i) T (alpha i) r = 0 := by
-      have hv : lVelocity (I := I) (alpha i) r = 0 := by
+      have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha i) r = 0 := by
         change (_ : E) = _
         exact Subsingleton.elim _ _
-      dsimp only [lRegularizedLagrangian]
+      dsimp only [lRegularizedLagrangian, lRegularizedSpeedSq]
       rw [hv, hscalarZero]
-      simp
+      simp only [map_zero, mul_zero, zero_add]
     simp only [hlagZero, hscalarZero, mul_zero, intervalIntegral.integral_zero,
       Finset.sum_const_zero, zero_add, hE, Nat.cast_zero, zero_mul, le_refl]
   · have : NeZero (Module.finrank ℝ E) := ⟨hE⟩
@@ -562,31 +564,23 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
         (S i.castSucc).scalar (T - (s i.castSucc.succ) ^ 2)
             (alpha i.castSucc (s i.castSucc.succ)) =
           (S i.succ).scalar (T - (s i.succ.castSucc) ^ 2)
-            (alpha i.succ (s i.succ.castSucc)) := by
-      have h := metricScalarAt_eq_of_partialDiffeomorph_inner
-        ((S i.castSucc).base.metric (T - (s i.castSucc.succ) ^ 2))
-        ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2))
+            (alpha i.succ (s i.succ.castSucc)) :=
+      (metricScalarAt_eq_of_partialDiffeomorph_inner
+        ((S i.castSucc).metric (T - (s i.castSucc.succ) ^ 2))
+        ((S i.succ).metric (T - (s i.castSucc.succ) ^ 2))
         (F i) ⟨(F i).source, (F i).open_source⟩ (fun _ hx => hx)
-        (hmetric i) (hsource i)
-      calc
-        (S i.castSucc).scalar (T - (s i.castSucc.succ) ^ 2)
-            (alpha i.castSucc (s i.castSucc.succ)) =
-            metricScalarAt ((S i.castSucc).base.metric (T - (s i.castSucc.succ) ^ 2))
-              (alpha i.castSucc (s i.castSucc.succ)) := rfl
-        _ = metricScalarAt ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2))
-              (F i (alpha i.castSucc (s i.castSucc.succ))) := h
-        _ = (S i.succ).scalar (T - (s i.succ.castSucc) ^ 2)
-              (alpha i.succ (s i.succ.castSucc)) := by
-          rw [hpoint i]
-          rfl
+        (hmetric i) (hsource i)).trans
+        (congrArg (fun x : M i.succ =>
+          metricScalarAt ((S i.succ).metric (T - (s i.castSucc.succ) ^ 2)) x)
+          (hpoint i))
     have hlag (i : Fin n) :
         lRegularizedLagrangian (S i.castSucc) T (alpha i.castSucc) (s i.castSucc.succ) =
           lRegularizedLagrangian (S i.succ) T (alpha i.succ) (s i.succ.castSucc) := by
       dsimp only [lRegularizedLagrangian]
       rw [hmetric i _ (hsource i), hvelocity i, hpoint i, hscalar i]
       rfl
-    obtain ⟨V, hV⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I)
-      ((S (Fin.last n)).base.metric (T - (s (Fin.last (n + 1))) ^ 2))
+    obtain ⟨V, hV⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I)
+      ((S (Fin.last n)).metric (T - (s (Fin.last (n + 1))) ^ 2))
       (alpha (Fin.last n) (s (Fin.last (n + 1))))
     let a : Fin (n + 1) → ℝ := fun i => s i.castSucc
     let b : Fin (n + 1) → ℝ := fun i => s i.succ
@@ -595,23 +589,15 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
     have hcoeff (i : Fin (n + 1)) :
         ContinuousOn (lRegularizedLagrangian (S i) T (alpha i)) (Icc (a i) (b i)) ∧
           IntervalIntegrable (lHamSq (S i) T (alpha i)) volume (a i) (b i) :=
-      lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
-        (S i) (hS i) T (alpha i)
+      lRegularizedLagrangian_continuousOn_and_lHamSq_intervalIntegrable_of_isLRegularizedGeodesicOn
+        (E := E) (H := H) (I := I) (M := M i) (S i) (hS i) T (alpha i)
         ((halpha i).of_le (by decide : (8 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
         (hlo i) (hab i).le (hhi i) (hreg i) (hgeo i)
-    have hpointMetric (i : Fin n) (X Y : TangentSpace I (alpha i.castSucc (b i.castSucc))) :
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner
-          (F i (alpha i.castSucc (b i.castSucc)))
-          (mfderiv I I (F i : M i.castSucc → M i.succ)
-            (alpha i.castSucc (b i.castSucc)) X)
-          (mfderiv I I (F i : M i.castSucc → M i.succ)
-            (alpha i.castSucc (b i.castSucc)) Y) =
-        ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
-          (alpha i.castSucc (b i.castSucc)) X Y :=
-      (hmetric i _ (hsource i) X Y).symm
     obtain ⟨hspan, P, Omega, hOmega, hP, hAdapt, hEnd, hMatch, hON, hvar⟩ :=
-      exists_compatible_variations_of_lAdapted_frames S hS T alpha halpha
-        a b lo hi hlo hab hhi hadj hreg F hsource hpoint hpointMetric V hV
+      exists_compatible_variations_of_lAdapted_frames
+        (E := E) (H := H) (I := I) (M := M) S hS T alpha halpha
+        a b lo hi hlo hab hhi hadj hreg F hsource hpoint
+        (fun i X Y => (hmetric i _ (hsource i) X Y).symm) V hV
     let chi : ℝ → ℝ := fun r => (r - s 0) / (s (Fin.last (n + 1)) - s 0)
     let Y (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) (r : ℝ) := chi r • P i k r
     have hregClosed (i : Fin (n + 1)) (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
@@ -638,39 +624,37 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
           (Y i k) (Y i k) (a i) (b i) := by
       obtain ⟨f, hf, hcenter, hfield, hfirst, hjoin⟩ := hvar k
       have hvel (i : Fin (n + 1)) (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
-          lVelocity (I := I) (f i 0) r = lVelocity (I := I) (alpha i) r := by
-        unfold lVelocity
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f i 0) r = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha i) r := by
+        unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
         rw [(hcenter i r hr).mfderiv_eq]
         rfl
       have hfgeo (i : Fin (n + 1)) :
-          IsLRegularizedGeodesicOn (S i) T (f i 0) (uIcc (a i) (b i)) := by
+          IsLRegularizedGeodesicOn (S i) (D i) T (f i 0) (uIcc (a i) (b i)) := by
         rw [uIcc_of_le (hab i).le]
         exact (hgeo i).congr_of_eventuallyEq (hcenter i)
       have hfvelocity (i : Fin n) :
           (mfderiv I I (F i : M i.castSucc → M i.succ)
             (f i.castSucc 0 (b i.castSucc))
-            (lVelocity (I := I) (f i.castSucc 0) (b i.castSucc)) : E) =
-              lVelocity (I := I) (f i.succ 0) (a i.succ) := by
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f i.castSucc 0) (b i.castSucc)) : E) =
+              DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f i.succ 0) (a i.succ) := by
         rw [hvel _ _ (right_mem_Icc.mpr (hab _).le),
           hvel _ _ (left_mem_Icc.mpr (hab _).le),
           (hcenter _ _ (right_mem_Icc.mpr (hab _).le)).self_of_nhds]
         exact hvelocity i
-      have hflast : lVelocity (I := I) (f (Fin.last n) 0) (b (Fin.last n)) = 0 := by
+      have hflast : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (f (Fin.last n) 0) (b (Fin.last n)) = 0 := by
         rw [hvel _ _ (right_mem_Icc.mpr (hab _).le)]
         exact hfinal
-      have hboundary := sum_variation_acceleration_boundary_eq_zero
-        (fun i r => (S i).base.metric (T - r ^ 2)) a b f
+      have hboundary := DifferentialGeometry.Geometry.Comparison.Variation.sum_variation_acceleration_boundary_eq_zero
+        (fun i r => (S i).metric (T - r ^ 2)) a b f
         (fun i => ((hf i.castSucc : ContMDiff _ _ _ _).comp
           (contMDiff_id.prodMk contMDiff_const)).contMDiffAt.of_le (by norm_num)) F
-        (fun i x hx X Y => by
-        have hclock : s i.castSucc.succ = s i.succ.castSucc := rfl
-        simpa only [a, b, hclock] using hmetric i x hx X Y)
+        (fun i x hx X Y => hmetric i x hx X Y)
         hjoin hfvelocity (alpha 0 (s 0)) hfirst hflast
       have hnonneg := sum_lRegularizedIndex_nonneg_of_isLocalMin_sum_action
         S hS T a b f hf hfgeo (hmin f hf hcenter hfirst hjoin) hboundary
       have heq : (∑ i : Fin (n + 1), lRegularizedIndex (S i) T (f i 0)
-          (fun r => lVelocity (I := I) (fun e => f i e r) 0)
-          (fun r => lVelocity (I := I) (fun e => f i e r) 0) (a i) (b i)) =
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun e => f i e r) 0)
+          (fun r => DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun e => f i e r) 0) (a i) (b i)) =
           ∑ i : Fin (n + 1), lRegularizedIndex (S i) T (alpha i)
             (Y i k) (Y i k) (a i) (b i) := by
         apply Finset.sum_congr rfl
@@ -689,10 +673,10 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
     have hPdiff (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E))
         (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
         DifferentiableAt ℝ (chartRepAt (I := I) (alpha i) (P i k) r) r := by
-      apply differentiableAt_chartRepAt_of_contMDiffAt_two
+      apply DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two
       exact ((hP i k).of_le (by decide : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)) r ((hOmega i).2.1 hr)).contMDiffAt
         ((hOmega i).1.mem_nhds ((hOmega i).2.1 hr))
-    exact finite_piece_weighted_trace_bound S hS T alpha s hs.monotone ha hspan P
+    exact finite_piece_weighted_trace_bound (E := E) (H := H) (I := I) (M := M) S hS T alpha s hs.monotone ha hspan P
       (fun i r hr => hgeo i r (Ioo_subset_Icc_self hr))
       (fun i => (hcoeff i).1) (fun i => (hcoeff i).2) hregClosed
       (fun i r _ => (halpha i).mdifferentiableAt (by simp)) hPdiff
@@ -700,4 +684,4 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
       (fun i k l => hON i (b i) (right_mem_Icc.mpr (hab i).le) k l)
       hindexInt hscalar hlag hfinal hindex
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

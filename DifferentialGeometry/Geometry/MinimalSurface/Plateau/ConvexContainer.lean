@@ -1,0 +1,167 @@
+module
+
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+
+public section
+
+set_option autoImplicit false
+noncomputable section
+
+open Bundle Filter Manifold Set TopologicalSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Operator
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry
+
+section Topological
+
+theorem exists_neg_bound_of_isCompact {X : Type*} [TopologicalSpace X] {f : X → ℝ}
+    (hf : Continuous f) {S : Set X} (hS : IsCompact S) (hneg : ∀ x ∈ S, f x < 0) :
+    ∃ c : ℝ, c < 0 ∧ ∀ x ∈ S, f x ≤ c := by
+  rcases S.eq_empty_or_nonempty with rfl | hne
+  · exact ⟨-1, by norm_num, fun x hx => absurd hx (notMem_empty x)⟩
+  · obtain ⟨x₀, hx₀, hmax⟩ := hS.exists_isMaxOn hne hf.continuousOn
+    exact ⟨f x₀, hneg x₀ hx₀, fun x hx => isMaxOn_iff.mp hmax x hx⟩
+
+variable {X : Type*} [TopologicalSpace X]
+
+theorem inter_subset_interior_connectedComponentIn [LocallyConnectedSpace X] {F W : Set X}
+    (hW : IsOpen W) (hWF : W ⊆ F) (x₀ : X) :
+    connectedComponentIn F x₀ ∩ W ⊆ interior (connectedComponentIn F x₀) := by
+  rintro y ⟨hyD, hyW⟩
+  have hopen : IsOpen (connectedComponentIn W y) := hW.connectedComponentIn
+  have hsub : connectedComponentIn W y ⊆ connectedComponentIn F x₀ := by
+    rw [connectedComponentIn_eq hyD]
+    exact connectedComponentIn_mono y hWF
+  exact interior_maximal hsub hopen (mem_connectedComponentIn hyW)
+
+end Topological
+
+section Convex
+
+variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
+
+theorem isOpen_convexGood (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
+    IsOpen {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+      ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v} := by
+  have h1 : IsOpen {x : M | Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x)} :=
+    DifferentialGeometry.Topology.Ehresmann.isOpen_setOf_surjective_mfderiv hρ
+  have h2 : IsOpen {x : M | ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 →
+      0 * g.inner x v v < hessFun g ρ x v v} := isOpen_hessFun_gt_mul_inner g hρ 0
+  have hsurj : ∀ x : M, Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x) ↔
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 := by
+    intro x
+    exact (LinearMap.surjective_iff_ne_zero (f := (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x).toLinearMap)).trans
+      ⟨fun h h0 => h (LinearMap.ext fun w => DFunLike.congr_fun h0 w),
+       fun h h0 => h (ContinuousLinearMap.ext fun w => LinearMap.congr_fun h0 w)⟩
+  convert h1.inter h2 using 1
+  ext x
+  simp only [Set.mem_ofPred_eq, mem_inter_iff, zero_mul, hsurj x]
+
+theorem exists_convex_collar (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
+    (hcpt : IsCompact (closure {x | ρ x < a}))
+    (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+      ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ x, -ε₀ < ρ x → ρ x < a →
+      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+        ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v := by
+  have hG := isOpen_convexGood g hρ
+  let N : Set M := {x | ρ x ≤ 0} ∩
+    {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+      ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v}ᶜ
+  have hNclosed : IsClosed N :=
+    (isClosed_le hρ.continuous continuous_const).inter hG.isClosed_compl
+  have hNsub : N ⊆ closure {x | ρ x < a} := fun x hx => subset_closure (lt_of_le_of_lt hx.1 ha)
+  have hNcpt : IsCompact N := hcpt.of_isClosed_subset hNclosed hNsub
+  have hNneg : ∀ x ∈ N, ρ x < 0 := by
+    intro x hx
+    have hx1 : ρ x ≤ 0 := hx.1
+    rcases lt_or_eq_of_le hx1 with h | h
+    · exact h
+    · exact absurd (hcvx x h.ge (h ▸ ha)) hx.2
+  obtain ⟨c, hc, hcN⟩ := exists_neg_bound_of_isCompact hρ.continuous hNcpt hNneg
+  refine ⟨-c, neg_pos.mpr hc, fun x hx1 hxa => ?_⟩
+  by_cases h0 : 0 ≤ ρ x
+  · exact hcvx x h0 hxa
+  · by_contra hbad
+    have hxN : x ∈ N := ⟨(not_le.mp h0).le, hbad⟩
+    have := hcN x hxN
+    linarith
+
+theorem exists_convex_container (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
+    (hcpt : IsCompact (closure {x | ρ x < a}))
+    (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+      ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v)
+    {S : Set M} (hS : IsCompact S) (hneg : ∀ x ∈ S, ρ x < 0) :
+    ∃ b δ : ℝ, 0 < b ∧ 0 < δ ∧ (∀ x ∈ S, ρ x < -b - δ) ∧
+      (∀ x, -b - δ ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+        ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v) ∧
+      IsCompact {x | ρ x ≤ -b} ∧ {x | ρ x ≤ -b} ⊆ {x | ρ x < a} ∧
+      frontier {x | ρ x ≤ -b} ⊆ {x | ρ x = -b} := by
+  obtain ⟨ε₀, hε₀, hcol⟩ := exists_convex_collar g hρ ha hcpt hcvx
+  obtain ⟨c, hc, hcS⟩ := exists_neg_bound_of_isCompact hρ.continuous hS hneg
+  set η : ℝ := min ε₀ (-c) with hη
+  have hηpos : 0 < η := lt_min hε₀ (neg_pos.mpr hc)
+  have hη1 : η ≤ ε₀ := min_le_left _ _
+  have hη2 : η ≤ -c := min_le_right _ _
+  have hba : -(η / 4) < a := by linarith
+  have hclosed : IsClosed {x | ρ x ≤ -(η / 4)} := isClosed_le hρ.continuous continuous_const
+  have hsub : {x | ρ x ≤ -(η / 4)} ⊆ {x | ρ x < a} := fun x hx => lt_of_le_of_lt hx hba
+  refine ⟨η / 4, η / 4, by positivity, by positivity, fun x hx => ?_, fun x hx1 hxa => ?_,
+    hcpt.of_isClosed_subset hclosed (hsub.trans subset_closure), hsub, ?_⟩
+  · have := hcS x hx
+    linarith
+  · exact hcol x (by linarith) hxa
+  · intro x hx
+    have hxcl : x ∈ closure {x | ρ x ≤ -(η / 4)} := hx.1
+    rw [hclosed.closure_eq] at hxcl
+    have hnotint : x ∉ interior {x | ρ x ≤ -(η / 4)} := hx.2
+    refine le_antisymm hxcl (not_lt.mp fun hlt => hnotint ?_)
+    exact interior_maximal (fun y hy => le_of_lt hy)
+      (isOpen_lt hρ.continuous continuous_const) hlt
+
+theorem strictly_convex_container (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
+    (hcpt : IsCompact (closure {x | ρ x < a}))
+    (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+      ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v)
+    {S : Set M} (hS : IsCompact S) (hSconn : IsPreconnected S) (hneg : ∀ x ∈ S, ρ x < 0) :
+    ∃ b δ : ℝ, 0 < b ∧ 0 < δ ∧ (∀ x ∈ S, ρ x < -b - δ) ∧
+      (∀ x, -b - δ ≤ ρ x → ρ x ≤ -b → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
+        ∀ v : TangentSpace 𝓘(ℝ, E) x, v ≠ 0 → 0 < hessFun g ρ x v v) ∧
+      ∀ x₀ ∈ S, IsCompact (connectedComponentIn {x | ρ x ≤ -b} x₀) ∧
+        S ⊆ interior (connectedComponentIn {x | ρ x ≤ -b} x₀) ∧
+        frontier (connectedComponentIn {x | ρ x ≤ -b} x₀) ⊆ {x | ρ x = -b} := by
+  have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace E M
+  obtain ⟨b, δ, hb, hδ, hSb, hgood, hKcpt, hKa, -⟩ :=
+    exists_convex_container g hρ ha hcpt hcvx hS hneg
+  have hba : ∀ x, ρ x ≤ -b → ρ x < a := fun x h => by linarith
+  refine ⟨b, δ, hb, hδ, hSb, fun x h1 h2 => hgood x h1 (hba x h2), ?_⟩
+  intro x₀ hx₀
+  have hF : IsClosed {x | ρ x ≤ -b} := isClosed_le hρ.continuous continuous_const
+  have hW : IsOpen {x | ρ x < -b} := isOpen_lt hρ.continuous continuous_const
+  have hWF : {x | ρ x < -b} ⊆ {x | ρ x ≤ -b} := fun x (hx : ρ x < -b) => hx.le
+  have hDclosed := IsClosed.connectedComponentIn hF x₀
+  have hDsub := connectedComponentIn_subset {x | ρ x ≤ -b} x₀
+  have hSlt : ∀ x ∈ S, ρ x < -b := fun x hx => by have := hSb x hx; linarith
+  have hSF : S ⊆ {x | ρ x ≤ -b} := fun x hx => (hSlt x hx).le
+  have hSD : S ⊆ connectedComponentIn {x | ρ x ≤ -b} x₀ :=
+    hSconn.subset_connectedComponentIn hx₀ hSF
+  have hint := inter_subset_interior_connectedComponentIn hW hWF x₀
+  refine ⟨hKcpt.of_isClosed_subset hDclosed hDsub, fun x hx => hint ⟨hSD hx, hSlt x hx⟩, ?_⟩
+  intro x hx
+  have hxD : x ∈ connectedComponentIn {x | ρ x ≤ -b} x₀ := by
+    have h1 : x ∈ closure (connectedComponentIn {x | ρ x ≤ -b} x₀) := hx.1
+    rwa [hDclosed.closure_eq] at h1
+  exact le_antisymm (hDsub hxD) (not_lt.mp fun hlt => hx.2 (hint ⟨hxD, hlt⟩))
+
+end Convex
+
+end DifferentialGeometry.Geometry

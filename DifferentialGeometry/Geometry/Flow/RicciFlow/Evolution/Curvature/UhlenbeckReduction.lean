@@ -1,21 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
+module
+
+public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Variation
+
+public section
+
+open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
-
 section Solution
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff Topology
+open _root_.Bundle Set
+open DifferentialGeometry.Geometry.Coordinates
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [InnerProductSpace Real E]
@@ -29,8 +33,7 @@ variable [SigmaCompactSpace M] [T2Space M]
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [T2Space M] in
 theorem rm04Var_eq_uhl
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x₀ : M) (t : Real)
     (Rm04 : FourComp M (CoordinateIdx (𝕜 := Real) E))
     (ricciOneUp : MatrixComp M (CoordinateIdx (𝕜 := Real) E))
@@ -52,8 +55,8 @@ theorem rm04Var_eq_uhl
         metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀ a p *
           coordInv (I := I) S x₀ t x₀ p b) = if a = b then 1 else 0)
     (hraise : ∀ a b c d : CoordinateIdx (𝕜 := Real) E,
-      DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-          (I := I) (S.family.connection t) x₀ a b c d =
+      DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt
+          (I := I) (S.connection t) x₀ a b c d =
         ∑ q : CoordinateIdx (𝕜 := Real) E,
           coordInv (I := I) S x₀ t x₀ d q * Rm04 t x₀ a b c q)
     (hRup : ∀ a b : CoordinateIdx (𝕜 := Real) E,
@@ -62,8 +65,8 @@ theorem rm04Var_eq_uhl
           coordInv (I := I) S x₀ t x₀ b q *
             ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀ a q)
     (hcomm : RicCommAt
-      (DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-        (I := I) (S.family.connection t) x₀)
+      (DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt
+        (I := I) (S.connection t) x₀)
       (ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀)
       (nabla2Ric t x₀))
     (hin : Rm04LapIn (coordInv (I := I) S x₀ t x₀) (Rm04 t x₀)
@@ -91,8 +94,8 @@ theorem rm04Var_eq_uhl
           (metricCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀)
           (coordInv (I := I) S x₀ t x₀)
           (ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀)
-          (DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-            (I := I) (S.family.connection t) x₀)
+          (DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt
+            (I := I) (S.connection t) x₀)
           (nabla2Ric t x₀) (m 0) (m 1) (m 2) (m 3) := rfl
   rw [hv, hd, hb, hb, hb, hb]
   exact rmVar_eq_uhl
@@ -100,11 +103,11 @@ theorem rm04Var_eq_uhl
     (coordInv (I := I) S x₀ t x₀)
     (ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t x₀)
     (ricciOneUp t x₀)
-    (DifferentialGeometry.Geometry.Curvature.christoffelCurvCoeffAt
-      (I := I) (S.family.connection t) x₀)
+    (DifferentialGeometry.Geometry.Connection.Coordinates.christoffelCurvCoeffAt
+      (I := I) (S.connection t) x₀)
     (Rm04 t x₀) (nabla2Ric t x₀) (nabla2Rm t x₀)
     hsym hgi hricsym hcon hraise hRup hcomm hin (m 0) (m 1) (m 2) (m 3)
 
 end Solution
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

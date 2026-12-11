@@ -1,22 +1,32 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierIncidence
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
+module
 
-/-!
-# The cut carrier of a two-piece genus-one presentation
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-The two clopen components give an actual smooth sum decomposition of the entire cut carrier.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
 universe u v
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def lensClopenSumDiffeomorph (C : CompactCarrier.{u})
     (U V : TopologicalSpace.Opens C.Carrier)
@@ -56,16 +66,6 @@ def lensClopenSumDiffeomorph (C : CompactCarrier.{u})
     · exact ⟨Sum.inl ⟨x, hx⟩, rfl⟩
     · exact ⟨Sum.inr ⟨x, hx⟩, rfl⟩
 
-theorem lensClopenSumDiffeomorph_inl (C : CompactCarrier.{u})
-    (U V : TopologicalSpace.Opens C.Carrier)
-    (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : U) :
-    lensClopenSumDiffeomorph C U V hd hc (Sum.inl x) = x.val := rfl
-
-theorem lensClopenSumDiffeomorph_inr (C : CompactCarrier.{u})
-    (U V : TopologicalSpace.Opens C.Carrier)
-    (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : V) :
-    lensClopenSumDiffeomorph C U V hd hc (Sum.inr x) = x.val := rfl
-
 theorem twoComponent_union (C : CompactCarrier.{u}) (D : C.Components) (hc : D.count = 2)
     (i j : Fin D.count) (hne : i ≠ j) :
     (D.piece i : Set C.Carrier) ∪ D.piece j = Set.univ := by
@@ -89,13 +89,23 @@ def twoComponentCutSumDiffeomorph (C : CompactCarrier.{u}) (D : C.Components)
   lensClopenSumDiffeomorph C (D.piece i) (D.piece j) (D.disjoint hne)
     (twoComponent_union C D hc i j hne)
 
-theorem twoComponentCutSumDiffeomorph_inl (C : CompactCarrier.{u}) (D : C.Components)
+private theorem twoComponentCutSumDiffeomorph_inl_aux (C : CompactCarrier.{u}) (D : C.Components)
     (hc : D.count = 2) (i j : Fin D.count) (hne : i ≠ j) (x : D.piece i) :
     twoComponentCutSumDiffeomorph C D hc i j hne (Sum.inl x) = x.val := rfl
 
-theorem twoComponentCutSumDiffeomorph_inr (C : CompactCarrier.{u}) (D : C.Components)
+private theorem twoComponentCutSumDiffeomorph_inl (C : CompactCarrier.{u}) (D : C.Components)
+    (hc : D.count = 2) (i j : Fin D.count) (hne : i ≠ j) (x : D.piece i) :
+    twoComponentCutSumDiffeomorph C D hc i j hne (Sum.inl x) = x.val :=
+  twoComponentCutSumDiffeomorph_inl_aux C D hc i j hne x
+
+private theorem twoComponentCutSumDiffeomorph_inr_aux (C : CompactCarrier.{u}) (D : C.Components)
     (hc : D.count = 2) (i j : Fin D.count) (hne : i ≠ j) (x : D.piece j) :
     twoComponentCutSumDiffeomorph C D hc i j hne (Sum.inr x) = x.val := rfl
+
+private theorem twoComponentCutSumDiffeomorph_inr (C : CompactCarrier.{u}) (D : C.Components)
+    (hc : D.count = 2) (i j : Fin D.count) (hne : i ≠ j) (x : D.piece j) :
+    twoComponentCutSumDiffeomorph C D hc i j hne (Sum.inr x) = x.val :=
+  twoComponentCutSumDiffeomorph_inr_aux C D hc i j hne x
 
 section Comparison
 
@@ -136,4 +146,4 @@ theorem twoComponentComparisonDiffeomorph_right (x : D.piece j) :
 
 end Comparison
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

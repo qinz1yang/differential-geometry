@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
-import Mathlib.Analysis.SpecialFunctions.Artanh
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Artanh
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicSegment
+
+public section
 
 noncomputable section
 

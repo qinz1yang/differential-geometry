@@ -1,13 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.EmbeddedLoop
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normalization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakCompactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ClosedDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Attainment
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Compactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.EmbeddedLoop
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Conformality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normalization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakCompactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ClosedDiskExtension
+
+public section
 
 noncomputable section
 
@@ -28,7 +28,7 @@ theorem exists_disk_energy_minimizer_of_compact
     (hγ : IsSmoothEmbeddedLoop (E := E) γ)
     (hfinite : (weaklyMonotoneDiskCompetitors g γ).Nonempty) :
     ∃ (q : C(closedDisk, M)) (τ : C(loopCircle, loopCircle)),
-      IsWeaklyMonotoneOnce τ ∧ τ 0 = 0 ∧
+      DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ ∧ τ 0 = 0 ∧
       τ ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧
       τ ((2 / 3 : ℝ) : loopCircle) = ((2 / 3 : ℝ) : loopCircle) ∧
       diskTrace q = γ.comp τ ∧ DiskSmoothInterior (E := E) q ∧
@@ -59,7 +59,7 @@ theorem exists_disk_energy_minimizer_of_compact
   have hu (n : ℕ) : u n ∈ weaklyMonotoneDiskCompetitors g γ := hu₁ (φ₂ n)
   have hmin := hmin₁.comp hφ₂.tendsto_atTop
   have htraceLimit := htr₁.comp hφ₂.tendsto_atTop
-  have hσ (n : ℕ) : IsWeaklyMonotoneOnce (σ n) := hσ₀ (φ₁ (φ₂ n))
+  have hσ (n : ℕ) : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (σ n) := hσ₀ (φ₁ (φ₂ n))
   have ht (n : ℕ) : diskTrace (u n) = γ.comp (σ n) := ht₀ (φ₁ (φ₂ n))
   have hmarks (n : ℕ) : σ n 0 = 0 ∧
       σ n ((1 / 3 : ℝ) : loopCircle) = ((1 / 3 : ℝ) : loopCircle) ∧

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
 
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Metric.Basic
 
+@[expose] public section
 
 noncomputable section
 
@@ -15,13 +17,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
 def orthogonalPlaneNormal (g : SmoothRiemannianMetric I M) (x : M)
     (p q X : TangentSpace I x) : TangentSpace I x :=
   X - (g.inner x X p / g.inner x p p) • p - (g.inner x X q / g.inner x q q) • q
-
-
 
 theorem orthogonalPlaneNormal_inner_self (g : SmoothRiemannianMetric I M) (x : M)
     (p q X : TangentSpace I x) (hpq : g.inner x p q = 0)
@@ -34,7 +32,6 @@ theorem orthogonalPlaneNormal_inner_self (g : SmoothRiemannianMetric I M) (x : M
     mul_zero, sub_zero]
   field_simp
   ring
-
 
 theorem orthogonalPlaneNormal_orthogonal (g : SmoothRiemannianMetric I M) (x : M)
     (p q X : TangentSpace I x) (hpq : g.inner x p q = 0)

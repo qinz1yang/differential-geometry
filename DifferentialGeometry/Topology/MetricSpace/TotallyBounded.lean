@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Topology.MetricSpace.Completion
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Topology.MetricSpace.Completion
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 open Set
@@ -50,7 +54,6 @@ theorem totallyBounded_of_finset_card_le
   have hle := hN A hAs hpair
   rw [hcard] at hle
   exact Nat.not_succ_le_self N hle
-
 
 theorem totallyBounded_univ_iff_finset_net {α : Type*} [PseudoMetricSpace α] :
     TotallyBounded (univ : Set α) ↔

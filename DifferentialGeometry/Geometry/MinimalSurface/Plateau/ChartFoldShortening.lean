@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldShortening
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldShortening
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology ContDiff Manifold NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
@@ -15,8 +19,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- Apply the strict folded-patch variation to the literal disk in local
-source coordinates, then paste the improvement into its chart image. -/
 theorem exists_disk_area_lt_of_chart_fold_divergence_neg
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤

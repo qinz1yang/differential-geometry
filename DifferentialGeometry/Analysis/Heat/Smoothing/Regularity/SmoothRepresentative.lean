@@ -1,10 +1,10 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
-import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.IteratedSmooth
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Solutions.SobolevToCinftyRep
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.IteratedSmooth
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,17 +12,15 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Smoothing.Regularity
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -76,22 +74,22 @@ theorem smooth_representative_of_memWkpChart_forall
     apply hx
     exact Set.indicator_of_notMem hxN _
   have h_chartPushed_d_ae_zero : ∀ α : M,
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α d =ᵐ[
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α d =ᵐ[
         (volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α)]
       (fun _ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => (0 : ℝ)) := by
     intro α
     have h :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_aeEq_of_ae_eq_riemannianMeasure
+      DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_aeEq_of_ae_eq_riemannianMeasure
         (I := I) (M := M) g α hd_meas measurable_const hd_ae_zero
     have h_raw_zero :
-        DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+        DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
             (fun _ : M => (0 : ℝ)) =
           (fun _ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => (0 : ℝ)) := by
       funext y
       classical
-      unfold DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
+      unfold DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw
       split_ifs <;> rfl
     rw [h_raw_zero] at h
     exact h
@@ -112,7 +110,7 @@ theorem smooth_representative_of_memWkpChart_forall
     filter_upwards [h] with y hy hy_in
     have hd_y :
         d ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
-      rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+      rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
         (I := I) (M := M) α d hy_in] at hy
       exact hy hy_in
     have h_notN : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∉ N := by
@@ -140,7 +138,7 @@ theorem smooth_representative_of_memWkpChart_forall
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) h_pushed_aeEq).mp
       (h_iterated_regularity k)
   obtain ⟨u_smooth, h_smooth, h_smooth_ae_meas⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.sobolev_smooth_representative_of_memWkpChart_forall
+    DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Chart.sobolev_smooth_representative_of_memWkpChart_forall
       (I := I) (M := M) g (u := u_meas) hu_meas_meas h_iter_meas
   refine ⟨u_smooth, h_smooth, ?_⟩
   exact hu_coe_ae_meas.trans h_smooth_ae_meas.symm
@@ -153,30 +151,30 @@ theorem heatSemigroup_smooth_representative
       ∀ k : ℕ,
         DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
           (I := I) (M := M) (2 * k) 2
-          ((heatSemigroup (I := I) (M := M) g t u_0 :
+          ((Heat.Semigroup.heatSemigroup (I := I) (M := M) g t u_0 :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)) :
     ∃ u_smooth : M → ℝ,
       ContMDiff I 𝓘(ℝ, ℝ) ∞ u_smooth ∧
-      ((heatSemigroup (I := I) (M := M) g t u_0 :
+      ((Heat.Semigroup.heatSemigroup (I := I) (M := M) g t u_0 :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =ᵐ[
           riemannianVolumeMeasure (I := I) (M := M) g] u_smooth :=
   smooth_representative_of_memWkpChart_forall (I := I) (M := M) g
-    (heatSemigroup (I := I) (M := M) g t u_0) h_iterated_regularity
+    (Heat.Semigroup.heatSemigroup (I := I) (M := M) g t u_0) h_iterated_regularity
 
 theorem heatSemigroup_contMDiff_in_time
     (g : SmoothRiemannianMetric I M)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     ContDiffOn ℝ ∞
       (fun t : ℝ =>
-        (heatSemigroup (I := I) (M := M) g t u_0 :
+        (Heat.Semigroup.heatSemigroup (I := I) (M := M) g t u_0 :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)))
       (Set.Ioi (0 : ℝ)) := by
   have h_op : ContDiffOn ℝ ∞
-      (fun t : ℝ => (heatSemigroup (I := I) (M := M) g t :
+      (fun t : ℝ => (Heat.Semigroup.heatSemigroup (I := I) (M := M) g t :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)))
       (Set.Ioi 0) :=
-    contDiffOn_heatSemigroup_Ioi (I := I) (M := M) g
+    Heat.Semigroup.contDiffOn_heatSemigroup_Ioi (I := I) (M := M) g
   let evalAt :
       (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) →L[ℝ]
@@ -193,17 +191,17 @@ theorem heatSemigroup_smooth_in_space_and_time_of_iterated_regularity
       ∀ t : ℝ, 0 < t → ∀ k : ℕ,
         DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
           (I := I) (M := M) (2 * k) 2
-          ((heatSemigroup (I := I) (M := M) g t u_0 :
+          ((Heat.Semigroup.heatSemigroup (I := I) (M := M) g t u_0 :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)) :
     (∀ t : ℝ, 0 < t →
       ∃ u_smooth_t : M → ℝ,
         ContMDiff I 𝓘(ℝ, ℝ) ∞ u_smooth_t ∧
-        ((heatSemigroup (I := I) (M := M) g t u_0 :
+        ((Heat.Semigroup.heatSemigroup (I := I) (M := M) g t u_0 :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =ᵐ[
             riemannianVolumeMeasure (I := I) (M := M) g] u_smooth_t) ∧
     ContDiffOn ℝ ∞
       (fun t : ℝ =>
-        (heatSemigroup (I := I) (M := M) g t u_0 :
+        (Heat.Semigroup.heatSemigroup (I := I) (M := M) g t u_0 :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)))
       (Set.Ioi (0 : ℝ)) := by
   refine ⟨?_, ?_⟩
@@ -212,8 +210,8 @@ theorem heatSemigroup_smooth_in_space_and_time_of_iterated_regularity
       (h_iterated_regularity_uniform t ht)
   · exact heatSemigroup_contMDiff_in_time (I := I) (M := M) g u_0
 
-end HeatEquation
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Heat.Smoothing.Regularity
 
 end

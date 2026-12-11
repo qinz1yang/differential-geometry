@@ -1,21 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Local
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Monotonicity
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Monotonicity
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
-open Bundle Filter MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open _root_.Bundle Filter MeasureTheory Set
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
@@ -27,46 +29,45 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceWSpan : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem gallim_w_lt
     [NeZero (Module.finrank Real E)] [I.Boundaryless]
     [BoundarylessManifold I M] [CompactSpace M]
-    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D)
     (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (hpot : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-      (RealTimeInterval.closed 0 tau hτ.le)
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 tau hτ.le)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
       (fun s x =>
         (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
       (fun s x =>
-        scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i r => ulim r i) s x))
     (hreg : ∀ s ∈ Set.Icc (0 : Real) tau,
       (T : Real) - s ∈ D.regular)
     {a : Real} (ha : 0 < a)
     (hpos : ∀ q ∈ Set.Icc (0 : Real) tau, ∀ x : M,
       0 < scalarSpecSum (I := I) (M := M)
-        (S.family.metric (T : Real)) (fun i s => ulim s i) q x) :
+        (S.metric (T : Real)) (fun i s => ulim s i) q x) :
     ∀ q ∈ Set.Ico (0 : Real) tau,
       (let n := Module.finrank Real E
        let G := reverseFamily (I := I) (M := M)
-         (flowG (I := I) S) (T : Real)
+         (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
        let u : Real → M → Real := fun s x =>
          scalarSpecSum (I := I) (M := M)
-           (S.family.metric (T : Real)) (fun i r => ulim r i) s x
+           (S.metric (T : Real)) (fun i r => ulim r i) s x
        let f : Real → M → Real := fun s =>
          perelmanPotential n (a + s) (u s)
        let R : Real → M → Real := fun s x => S.scalar ((T : Real) - s) x
@@ -78,10 +79,10 @@ theorem gallim_w_lt
          n (a + q) (R q) (Q q) (f q)) ≤
       (let n := Module.finrank Real E
        let G := reverseFamily (I := I) (M := M)
-         (flowG (I := I) S) (T : Real)
+         (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
        let u : Real → M → Real := fun s x =>
          scalarSpecSum (I := I) (M := M)
-           (S.family.metric (T : Real)) (fun i r => ulim r i) s x
+           (S.metric (T : Real)) (fun i r => ulim r i) s x
        let f : Real → M → Real := fun s =>
          perelmanPotential n (a + s) (u s)
        let R : Real → M → Real := fun s x => S.scalar ((T : Real) - s) x
@@ -94,9 +95,9 @@ theorem gallim_w_lt
   classical
   let n := Module.finrank Real E
   let G := reverseFamily (I := I) (M := M)
-    (flowG (I := I) S) (T : Real)
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
   let u : Real → M → Real := fun s x =>
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
       (fun i r => ulim r i) s x
   let f : Real → M → Real := fun s => perelmanPotential n (a + s) (u s)
   let R : Real → M → Real := fun s x => S.scalar ((T : Real) - s) x
@@ -114,19 +115,19 @@ theorem gallim_w_lt
     have hcont0 := hcontC 0 ⟨le_rfl, htauC.le⟩
     simpa only [W, n, G, u, f, R, Q] using
       hcont0.mono_of_mem_nhdsWithin (Icc_mem_nhdsGT htauC)
-  let Dr := RealTimeInterval.closed 0 tau hτ.le
+  let Dr := Analysis.TimeInterval.RealTimeInterval.closed 0 tau hτ.le
   let uShift : Real → M → Real := fun r x => u (r - a) x
   have hheatShift :
       DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
         (Dr.timeShift (-a))
-        (reverseFamily (I := I) (M := M) (flowG (I := I) S)
+        (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
           ((T : Real) + a))
         (fun r x =>
           (conjCoeff (I := I) (M := M) S
             ((T : Real) + a - r) : M → Real) x)
         uShift := by
     have hraw := heat_pot_add (I := I) (M := M) Dr
-      (flowG (I := I) S)
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       (fun r x =>
         (conjCoeff (I := I) (M := M) S ((T : Real) - r) : M → Real) x)
       u (T : Real) a hpot
@@ -147,11 +148,11 @@ theorem gallim_w_lt
       ∀ x : M, 0 < uShift r x := by
     intro r hr x
     have hrOld : r - a ∈ Set.Ioo (0 : Real) tau := by
-      simpa only [Dr, RealTimeInterval.timeShift_regular, Set.mem_ofPred_eq,
-        RealTimeInterval.closed, sub_eq_add_neg] using hr.1
+      simpa only [Dr, Analysis.TimeInterval.RealTimeInterval.timeShift_regular, Set.mem_ofPred_eq,
+        Analysis.TimeInterval.RealTimeInterval.closed, sub_eq_add_neg] using hr.1
     exact hpos (r - a) ⟨hrOld.1.le, hrOld.2.le⟩ x
   let GShift := reverseFamily (I := I) (M := M)
-    (flowG (I := I) S) ((T : Real) + a)
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) ((T : Real) + a)
   let fShift : Real → M → Real := fun r =>
     perelmanPotential n r (uShift r)
   let RShift : Real → M → Real := fun r x =>
@@ -166,8 +167,8 @@ theorem gallim_w_lt
       n (fun r : Real => r) RShift QShift fShift
   have hWShift (q : Real) : WShift (a + q) = W q := by
     have hmetric : GShift.metric (a + q) = G.metric q := by
-      change S.family.metric ((T : Real) + a - (a + q)) =
-        S.family.metric ((T : Real) - q)
+      change S.metric ((T : Real) + a - (a + q)) =
+        S.metric ((T : Real) - q)
       rw [show (T : Real) + a - (a + q) = (T : Real) - q by ring]
     have huq : uShift (a + q) = u q := by
       funext x
@@ -187,9 +188,9 @@ theorem gallim_w_lt
     have hmu :
         volumeMeasureFamily (I := I) (M := M) GShift (a + q) =
           volumeMeasureFamily (I := I) (M := M) G q := by
-      change riemannianVolumeMeasure (I := I) (M := M)
+      change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
           (GShift.metric (a + q)) =
-        riemannianVolumeMeasure (I := I) (M := M) (G.metric q)
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (G.metric q)
       rw [hmetric]
     dsimp only [WShift, wFunctionalAlong]
     rw [hmu, hRq, hQq, hfq]
@@ -234,4 +235,4 @@ theorem gallim_w_lt
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallImageLower
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallImageLower
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+
+public section
 
 set_option autoImplicit false
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Comparison.IsLocalDiffeomorphOn
 
-theorem IsLocalDiffeomorphOn.exists_partialDiffeomorph_ball_coverage
+theorem exists_partialDiffeomorph_ball_coverage
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -33,12 +37,12 @@ theorem IsLocalDiffeomorphOn.exists_partialDiffeomorph_ball_coverage
         Metric.ball (f x) A ⊆ f '' Metric.closedBall O R := by
   have hUne : U.Nonempty := ⟨O, hsub (Metric.mem_closedBall_self hR)⟩
   obtain ⟨Φ, hsrc, htgt, hfun⟩ :=
-    IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hf hU hUne hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hf hU hUne hinj
   have hΦ : (Φ : M → N) = f := hfun
   refine ⟨Φ, hsrc, htgt, hΦ, ?_⟩
   have hk1 : (1 : WithTop ℕ∞) ≤ (k : WithTop ℕ∞) := by
     exact_mod_cast hk
-  let Ψ : PartialDiffeomorph I J M N 1 := PartialDiffeomorph.ofLE Φ hk1
+  let Ψ : PartialDiffeomorph I J M N 1 := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE Φ hk1
   have hΨ : (Ψ : M → N) = f := hΦ
   have hΨsub : Metric.closedBall O R ⊆ Ψ.source := by
     change Metric.closedBall O R ⊆ Φ.toPartialEquiv.source
@@ -54,4 +58,4 @@ theorem IsLocalDiffeomorphOn.exists_partialDiffeomorph_ball_coverage
     (PartialDiffeomorph.ball_subset_image_closedBall_of_enorm_mfderiv_lower
       Ψ hcompact hΨsub hΨlower hx hmargin)
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric.Comparison.IsLocalDiffeomorphOn

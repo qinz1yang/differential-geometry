@@ -1,5 +1,19 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -90,5 +104,30 @@ theorem isSmoothEmbedding_diffeomorph_precomp
     (PartialEquiv.eq_symm_apply _ (by rwa [OpenPartialHomeomorph.extend_source]) hzt).mpr hval
   rw [hsymm]
   exact h.writtenInCharts hzt
+
+
+theorem isSmoothEmbedding_diffeomorph_comp_crossModel
+    {𝕜 : Type*} [RCLike 𝕜]
+    {E F G H H' H'' M N P : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [FiniteDimensional 𝕜 G]
+    [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
+    {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 F H'}
+    {K : ModelWithCorners 𝕜 G H''} [I.Boundaryless] [K.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H' N]
+    [TopologicalSpace P] [ChartedSpace H'' P]
+    {n : ℕ∞ω} [IsManifold I n M] [IsManifold K n P]
+    {f : M → N}
+    (hf : IsSmoothEmbedding I J n f) (d : Diffeomorph J K N P n) (hn : n ≠ 0) :
+    IsSmoothEmbedding I K n (d ∘ f) := by
+  refine ⟨isImmersion_of_injective_mfderiv hn (d.contMDiff.comp hf.contMDiff) ?_,
+    d.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
+  intro x
+  rw [mfderiv_comp x (d.contMDiff.mdifferentiableAt hn) (hf.contMDiff.mdifferentiableAt hn)]
+  exact ((d.isLocalDiffeomorph (f x)).mfderivToContinuousLinearEquiv hn).injective.comp
+    ((hf.isImmersion.isImmersionAt x).mfderiv_injective hn)
+
 
 end DifferentialGeometry.Topology.Manifold

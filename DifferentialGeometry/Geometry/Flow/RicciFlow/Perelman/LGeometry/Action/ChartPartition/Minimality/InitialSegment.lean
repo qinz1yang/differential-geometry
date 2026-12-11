@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.TwoPieceSplicing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.LocalMinimality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.LocalMinimality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.TwoPieceSplicing
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Function MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -21,14 +24,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
 theorem lChartAction_initial_pair_le_of_lRegularizedAction_minimizer
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b c d : Real) (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d)
     (p q : M) (gamma : Real → M)
     (u0 : timeH1 E (b - a)) (u1 : timeH1 E (c - b))
@@ -56,8 +59,8 @@ theorem lChartAction_initial_pair_le_of_lRegularizedAction_minimizer
     (hv2 : (extChartAt I p).symm (v1.toFun (c - b)) = gamma c)
     (hvnode : (extChartAt I p).symm (v0.toFun (b - a)) =
       (extChartAt I p).symm (v1.toFun 0)) :
-    lChartAction S T a p u0 + lChartAction S T b p u1 ≤
-      lChartAction S T a p v0 + lChartAction S T b p v1 := by
+    lChartAction S D T a p u0 + lChartAction S D T b p u1 ≤
+      lChartAction S D T a p v0 + lChartAction S D T b p v1 := by
   classical
   let th : Fin 3 → Real := ![a, b, c]
   let ph : Fin 2 → M := ![p, p]
@@ -229,7 +232,7 @@ theorem lChartAction_initial_pair_le_of_lRegularizedAction_minimizer
   rw [Fin.sum_univ_three, Fin.sum_univ_three] at hglobal
   rw [huf0, huf1, huf2, hvf0, hvf1, hvf2] at hglobal
   have hhead := (add_le_add_iff_right
-    (lChartAction S T (tf (Fin.castSucc (2 : Fin 3))) (pf 2) u2)).mp hglobal
+    (lChartAction S D T (tf (Fin.castSucc (2 : Fin 3))) (pf 2) u2)).mp hglobal
   have htf0 : tf (Fin.castSucc (0 : Fin 3)) = a := by rfl
   have htf1 : tf (Fin.castSucc (1 : Fin 3)) = b := by rfl
   have hpf0 : pf (0 : Fin 3) = p := by rfl
@@ -237,6 +240,6 @@ theorem lChartAction_initial_pair_le_of_lRegularizedAction_minimizer
   rw [htf0, htf1, hpf0, hpf1] at hhead
   exact hhead
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

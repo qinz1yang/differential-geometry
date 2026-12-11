@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+
+public section
 
 open Set Topology Metric
 
@@ -34,11 +37,11 @@ theorem exists_piecewiseAffine_lipschitz_extension_of_eq_zero_on_faces [FiniteDi
     apply (subset_union_right.trans hr).trans
     apply interior_maximal _ isOpen_ball
     rw [hPspace]
-    exact hTP.trans (openSimplex_subset_convexHull T)
+    exact hTP.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   have hKP : K.space ⊆ P.space := by
     apply (subset_union_left.trans hr).trans
     rw [hPspace]
-    exact hTP.trans (openSimplex_subset_convexHull T)
+    exact hTP.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   let Q : K.faces ⊕ Unit → Set E := Sum.elim
     (fun s => convexHull ℝ ((s : Finset E) : Set E)) (fun _ => N)
   have hQ : ∀ i, IsPolyhedron (Q i) := by
@@ -238,7 +241,7 @@ theorem IsPLHomeomorphOn.exists_extension_on_polyhedron [FiniteDimensional ℝ E
   have hfront : C ∩ Q ⊆ frontier C := by
     rintro x ⟨hxC, hxQ⟩
     rw [frontier_eq_closure_inter_closure]
-    exact ⟨subset_closure hxC, closure_mono (fun _ hx => hx.2) hxQ⟩
+    exact ⟨subset_closure hxC, closure_mono (fun _ hx => by exact hx.2) hxQ⟩
   have hfixQ : EqOn f id (C ∩ Q) := fun _ hx => hfix ⟨hfront hx, hQU hx.2⟩
   have hQId : IsPLHomeomorphOn (id : E → E) Q Q :=
     isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hQ
@@ -306,7 +309,7 @@ theorem exists_isPLHomeomorphOn_of_small_vertex_move [FiniteDimensional ℝ E]
     rw [dist_eq_norm, ← sub_smul, norm_smul, Real.norm_eq_abs, ← Real.dist_eq]
     calc dist (b x) (b y) * ‖q - p‖ ≤ ((k : ℝ) * dist x y) * ‖q - p‖ :=
           mul_le_mul_of_nonneg_right (hk.dist_le_mul x y) (norm_nonneg _)
-      _ = (k * ‖q - p‖₊ : NNReal) * dist x y := by simp only [NNReal.coe_mul, coe_nnnorm]; ring
+      _ = (k * ‖q - p‖₊ : NNReal) * dist x y := by simp only [NNReal.coe_mul, coe_nnNorm]; ring
   have hsmall : k * ‖q - p‖₊ < 1 := by
     change (k : ℝ) * ‖q - p‖ < 1
     have hq' : ‖q - p‖ < δ := by simpa only [dist_eq_norm] using hq

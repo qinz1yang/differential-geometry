@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-20: made exponent and coefficient comparisons explicit
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.ForwardIteration
-import DifferentialGeometry.External.DeGiorgi.Supersolutions.InverseIteration
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.ForwardIteration
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions.InverseIteration
+
+@[expose] public section
 
 /-!
 # Supersolutions Stage-One Theorems

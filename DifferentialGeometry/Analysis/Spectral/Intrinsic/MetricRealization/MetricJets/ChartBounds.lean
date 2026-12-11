@@ -1,30 +1,56 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.GramDifference
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.GramDifference
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Fiber
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.SecondDerivative
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
+
+
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets
 
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -33,201 +59,158 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-
-private local instance tensorRSRiemannianNormedAddCommGroup_local
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
+local instance ChartBounds.tensorRSRiemannianNormedAddCommGroup
+    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b)]
+    (b : M) : NormedAddCommGroup (DifferentialGeometry.Geometry.TensorField.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma chartGramOnE_diffAt_interior
-    (g : SmoothRiemannianMetric I M) (α : M) (l b : Fin (Module.finrank ℝ E))
-    {y : E} (hy : y ∈ interior ((extChartAt I α).target : Set E)) :
-    DifferentiableAt ℝ (chartGramOnE (I := I) g α l b) y := by
-  have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α l b)
-      (interior ((extChartAt I α).target : Set E)) :=
-    (chartGramOnE_contDiffOn (I := I) g α l b).mono interior_subset
-  exact (hcd_int.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma partialDeriv_contDiffOn_interior
-    (α : M) {f : E → ℝ}
-    (hf : ContDiffOn ℝ ∞ f (interior ((extChartAt I α).target : Set E)))
-    (a : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a f)
-      (interior ((extChartAt I α).target : Set E)) := by
-  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ f)
-      (interior ((extChartAt I α).target : Set E)) :=
-    hf.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  have hrw : (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a f) =
-      fun y => fderiv ℝ f y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a) := rfl
-  rw [hrw]
-  exact hfderiv.clm_apply contDiffOn_const
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma partialDeriv_chartGramOnE_diffAt_interior
-    (g : SmoothRiemannianMetric I M) (α : M) (a l b : Fin (Module.finrank ℝ E))
-    {y : E} (hy : y ∈ interior ((extChartAt I α).target : Set E)) :
-    DifferentiableAt ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α l b)) y := by
-  have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α l b)
-      (interior ((extChartAt I α).target : Set E)) :=
-    (chartGramOnE_contDiffOn (I := I) g α l b).mono interior_subset
-  have hcd_partial : ContDiffOn ℝ ∞
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α l b))
-      (interior ((extChartAt I α).target : Set E)) :=
-    partialDeriv_contDiffOn_interior (I := I) α hcd_int a
-  exact (hcd_partial.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
 def reprDiffChartCompOnE (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    {u₁ u₂ : TensorHs (I := I) (M := M) g_bg 0 2 σ}
-    (hu₁ : isRealizableMetricPerturbationAt (I := I) g_bg u₁)
-      (hu₂ : isRealizableMetricPerturbationAt (I := I) g_bg u₂)
+    {u₁ u₂ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ}
+    (hu₁ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₁)
+      (hu₂ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₂)
     (α : M) (l b : Fin (Module.finrank ℝ E)) : E → ℝ :=
   fun y =>
-    ccTensorBilinSymm (I := I) g_bg
-      (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)
+    Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g_bg
+      (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)
       ((extChartAt I α).symm y)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l ((extChartAt I α).symm y))
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α b ((extChartAt I α).symm y))
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l ((extChartAt I α).symm y))
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α b ((extChartAt I α).symm y))
 
 omit [BoundarylessManifold I M] in
 theorem chartGramOnE_realizeMetricAt_sub_funext
     (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    {u₁ u₂ : TensorHs (I := I) (M := M) g_bg 0 2 σ}
-    (hu₁ : isRealizableMetricPerturbationAt (I := I) g_bg u₁)
-      (hu₂ : isRealizableMetricPerturbationAt (I := I) g_bg u₂)
+    {u₁ u₂ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ}
+    (hu₁ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₁)
+      (hu₂ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₂)
     (α : M) (l b : Fin (Module.finrank ℝ E)) :
-    (fun y : E => chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b y -
-        chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b y) =
+    (fun y : E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α l b y -
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α l b y) =
       reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b := by
   funext y
   rw [reprDiffChartCompOnE]
-  exact chartGramOnE_realizeMetricAt_sub_eq_reprDiff (I := I) g_bg hu₁ hu₂ α l b y
+  exact Perturbation.chartGramOnE_realizeMetricAt_sub_eq_reprDiff (I := I) g_bg hu₁ hu₂ α l b y
 
 omit [BoundarylessManifold I M] in
 theorem chartGramMatrix_realizeMetricAt_sub_eq_reprDiffComp
     (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    {u₁ u₂ : TensorHs (I := I) (M := M) g_bg 0 2 σ}
-    (hu₁ : isRealizableMetricPerturbationAt (I := I) g_bg u₁)
-      (hu₂ : isRealizableMetricPerturbationAt (I := I) g_bg u₂)
+    {u₁ u₂ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ}
+    (hu₁ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₁)
+      (hu₂ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₂)
     (α : M) (l b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (realizeMetricAt (I := I) g_bg u₁) α
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α
           ((extChartAt I α).symm y) l b -
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (realizeMetricAt (I := I) g_bg u₂) α
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α
           ((extChartAt I α).symm y) l b =
       reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b y := by
   rw [reprDiffChartCompOnE]
-  exact chartGramMatrix_realizeMetricAt_sub_eq_reprDiff (I := I) g_bg hu₁ hu₂
+  exact Perturbation.chartGramMatrix_realizeMetricAt_sub_eq_reprDiff (I := I) g_bg hu₁ hu₂
     α ((extChartAt I α).symm y) l b
 
 omit [BoundarylessManifold I M] in
 theorem partialDeriv_chartGramOnE_realizeMetricAt_sub_eq
     (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    {u₁ u₂ : TensorHs (I := I) (M := M) g_bg 0 2 σ}
-    (hu₁ : isRealizableMetricPerturbationAt (I := I) g_bg u₁)
-      (hu₂ : isRealizableMetricPerturbationAt (I := I) g_bg u₂)
+    {u₁ u₂ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ}
+    (hu₁ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₁)
+      (hu₂ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₂)
     (α : M) (a l b : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior ((extChartAt I α).target : Set E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-        (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-        (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α l b) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α l b) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
         (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b) y := by
   rw [← chartGramOnE_realizeMetricAt_sub_funext (I := I) g_bg hu₁ hu₂ α l b]
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv, ← sub_apply]
+  rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, ← sub_apply]
   congr 1
   exact (fderiv_sub
-    (chartGramOnE_diffAt_interior (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b hy)
-    (chartGramOnE_diffAt_interior (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b hy)).symm
+    (chartGramOnE_differentiableAt_int (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α l b hy)
+    (chartGramOnE_differentiableAt_int (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α l b hy)).symm
 
 omit [BoundarylessManifold I M] in
 theorem partialDeriv2_chartGramOnE_realizeMetricAt_sub_eq
     (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    {u₁ u₂ : TensorHs (I := I) (M := M) g_bg 0 2 σ}
-    (hu₁ : isRealizableMetricPerturbationAt (I := I) g_bg u₁)
-      (hu₂ : isRealizableMetricPerturbationAt (I := I) g_bg u₂)
+    {u₁ u₂ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ}
+    (hu₁ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₁)
+      (hu₂ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₂)
     (α : M) (c a l b : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior ((extChartAt I α).target : Set E)) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b)) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α l b)) y -
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α l b)) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
           (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b)) y := by
   have hop : IsOpen (interior ((extChartAt I α).target : Set E)) := isOpen_interior
   have h_eqOn : Set.EqOn
-      (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b) z -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b) z)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b))
+      (fun z => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α l b) z -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α l b) z)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b))
       (interior ((extChartAt I α).target : Set E)) := by
     intro z hz
     exact partialDeriv_chartGramOnE_realizeMetricAt_sub_eq (I := I) g_bg hu₁ hu₂ α a l b hz
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv, DifferentialGeometry.Tensor.Coordinates.partialDeriv, ← sub_apply]
+  rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, ← sub_apply]
   have hfd_sub :
-      fderiv ℝ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b)) y -
-        fderiv ℝ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b)) y =
-      fderiv ℝ (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-            (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b) z -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-            (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b) z) y :=
+      fderiv ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α l b)) y -
+        fderiv ℝ (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α l b)) y =
+      fderiv ℝ (fun z => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α l b) z -
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α l b) z) y :=
     (fderiv_sub
-      (partialDeriv_chartGramOnE_diffAt_interior (I := I) (realizeMetricAt (I := I) g_bg u₁)
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁)
         α a l b hy)
-      (partialDeriv_chartGramOnE_diffAt_interior (I := I) (realizeMetricAt (I := I) g_bg u₂)
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂)
         α a l b hy)).symm
   rw [hfd_sub]
-  have hev : (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₁) α l b) z -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
-          (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b) z)
+  have hev : (fun z => DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α l b) z -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α l b) z)
       =ᶠ[nhds y]
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b) :=
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b) :=
     Filter.eventuallyEq_iff_exists_mem.mpr
       ⟨interior ((extChartAt I α).target : Set E), hop.mem_nhds hy, h_eqOn⟩
   rw [hev.fderiv_eq]
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace
   Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
   Bundle.continuousMultilinearMap.mixedInstNormedSpace in
 def iteratedCovGradJetSum (g_bg : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g_bg 0 2) (x : M) : ℝ :=
   ∑ j ∈ Finset.range 3,
     (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g_bg 0 (2 + j)
-    ‖(iteratedCovGrad (I := I) (M := M) g_bg 0 2 j S).toSection x‖)
+      DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g_bg 0 (2 + j)
+    ‖(CovariantGradient.iteratedCovGrad (I := I) (M := M) g_bg 0 2 j S).toSection x‖)
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace
   Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
   Bundle.continuousMultilinearMap.mixedInstNormedSpace in
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 lemma iteratedCovGradJetSum_nonneg (g_bg : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g_bg 0 2) (x : M) :
     0 ≤ iteratedCovGradJetSum (I := I) g_bg S x := by
   rw [iteratedCovGradJetSum]
   refine Finset.sum_nonneg (fun j _ => ?_)
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g_bg 0 (2 + j)
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g_bg 0 (2 + j)
   exact norm_nonneg _
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tensorRSSpaceNormedSpace
   Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
   Bundle.continuousMultilinearMap.mixedInstNormedSpace in
 omit [BoundarylessManifold I M] in
@@ -235,7 +218,7 @@ theorem iteratedCovGradJetSum_le_toHs (g_bg : SmoothRiemannianMetric I M) (k : �
     (h_super : 2 * k > Module.finrank ℝ E + 4) :
     ∃ C : ℝ, 0 < C ∧ ∀ (S : SmoothCcTensor g_bg 0 2) (x : M),
       iteratedCovGradJetSum (I := I) g_bg S x ≤
-        C * ‖SmoothCcTensor.toHs (g := g_bg) (r := 0) (s := 2) (2 * k) S‖ := by
+        C * ‖TensorHilbert.Hilbert.toHs (g := g_bg) (r := 0) (s := 2) (2 * k) S‖ := by
   obtain ⟨C, hC_pos, hC⟩ :=
     iteratedCovGrad_toSobolev_embedding_C2_singleNorm (I := I) (M := M) g_bg k h_super
   refine ⟨C, hC_pos, fun S x => ?_⟩
@@ -245,39 +228,39 @@ theorem iteratedCovGradJetSum_le_toHs (g_bg : SmoothRiemannianMetric I M) (k : �
 omit [BoundarylessManifold I M] in
 theorem chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum
     (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    {u₁ u₂ : TensorHs (I := I) (M := M) g_bg 0 2 σ}
-    (hu₁ : isRealizableMetricPerturbationAt (I := I) g_bg u₁)
-      (hu₂ : isRealizableMetricPerturbationAt (I := I) g_bg u₂)
+    {u₁ u₂ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ}
+    (hu₁ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₁)
+      (hu₂ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₂)
     (α : M) {K : Set E} (hKsub : K ⊆ interior ((extChartAt I α).target : Set E))
     {C₀ : ℝ} (hC₀ : 0 ≤ C₀)
     (hcovgrad_jet_bound : ∀ y ∈ K, ∀ l b : Fin (Module.finrank ℝ E),
       |reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b y| ≤
           C₀ * iteratedCovGradJetSum (I := I) g_bg
-            (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)
+            (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)
             ((extChartAt I α).symm y) ∧
         (∀ a : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
               (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b) y| ≤
             C₀ * iteratedCovGradJetSum (I := I) g_bg
-              (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)
+              (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)
               ((extChartAt I α).symm y)) ∧
         (∀ c a : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
                 (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b)) y| ≤
             C₀ * iteratedCovGradJetSum (I := I) g_bg
-              (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)
+              (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)
               ((extChartAt I α).symm y))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K,
-      DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M)
-          (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y ≤
+      DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M)
+          (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y ≤
         C * iteratedCovGradJetSum (I := I) g_bg
-          (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)
+          (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)
           ((extChartAt I α).symm y) := by
   classical
   set n : ℕ := Module.finrank ℝ E
   set S : SmoothCcTensor g_bg 0 2 :=
-    realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂ with hS_def
+    Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂ with hS_def
   set Ncard : ℝ := (Fintype.card ((Fin n) × (Fin n)) : ℝ)
     + (Fintype.card ((Fin n) × (Fin n) × (Fin n)) : ℝ)
     + (Fintype.card ((Fin n) × (Fin n) × (Fin n) × (Fin n)) : ℝ) with hNcard_def
@@ -286,16 +269,16 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum
   refine ⟨C₀ * Ncard, mul_nonneg hC₀ hNcard_nn, ?_⟩
   intro y hy
   set R : ℝ := iteratedCovGradJetSum (I := I) g_bg S ((extChartAt I α).symm y) with hR_def
-  have hR_nn : 0 ≤ R := iteratedCovGradJetSum_nonneg (I := I) g_bg S _
-  have h0 : DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M)
-        (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α
+  have : 0 ≤ R := iteratedCovGradJetSum_nonneg (I := I) g_bg S _
+  have : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M)
+        (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α
         ((extChartAt I α).symm y) ≤
       (Fintype.card ((Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum, Matrix.entrywiseL1]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum, Matrix.entrywiseL1]
     calc ∑ pq : (Fin n) × (Fin n),
-            |(DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (realizeMetricAt (I := I) g_bg u₁) α
+            |(DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₁) α
                   ((extChartAt I α).symm y) -
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (realizeMetricAt (I := I) g_bg u₂) α
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α
                   ((extChartAt I α).symm y)) pq.1 pq.2|
         = ∑ pq : (Fin n) × (Fin n),
             |reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α pq.1 pq.2 y| := by
@@ -307,37 +290,37 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum
           Finset.sum_le_sum (fun pq _ => (hcovgrad_jet_bound y hy pq.1 pq.2).1)
       _ = (Fintype.card ((Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
           rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
-  have h1 : DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum (I := I) (M := M)
-        (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y ≤
+  have : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialDiffSum (I := I) (M := M)
+        (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y ≤
       (Fintype.card ((Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialDiffSum]
     calc ∑ p : (Fin n) × (Fin n) × (Fin n),
-            DifferentialGeometry.Tensor.Coordinates.chartGramPartialAbsDiffEntry (I := I) (M := M)
-              (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y p
+            DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialAbsDiffEntry (I := I) (M := M)
+              (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y p
         = ∑ p : (Fin n) × (Fin n) × (Fin n),
-            |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1
+            |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.2.1
               (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α p.1 p.2.2) y| := by
           refine Finset.sum_congr rfl (fun p _ => ?_)
-          rw [DifferentialGeometry.Tensor.Coordinates.chartGramPartialAbsDiffEntry,
+          rw [DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialAbsDiffEntry,
             partialDeriv_chartGramOnE_realizeMetricAt_sub_eq (I := I) g_bg hu₁ hu₂
               α p.2.1 p.1 p.2.2 (hKsub hy)]
       _ ≤ ∑ _p : (Fin n) × (Fin n) × (Fin n), C₀ * R :=
           Finset.sum_le_sum (fun p _ => (hcovgrad_jet_bound y hy p.1 p.2.2).2.1 p.2.1)
       _ = (Fintype.card ((Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
           rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
-  have h2 : DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum (I := I) (M := M)
-        (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y ≤
+  have : DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2DiffSum (I := I) (M := M)
+        (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y ≤
       (Fintype.card ((Fin n) × (Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2DiffSum]
     calc ∑ p : (Fin n) × (Fin n) × (Fin n) × (Fin n),
-            DifferentialGeometry.Tensor.Coordinates.chartGramPartial2AbsDiffEntry (I := I) (M := M)
-              (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y p
+            DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2AbsDiffEntry (I := I) (M := M)
+              (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y p
         = ∑ p : (Fin n) × (Fin n) × (Fin n) × (Fin n),
-            |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1
+            |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.1
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p.2.1
                 (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α p.2.2.1 p.2.2.2)) y| := by
           refine Finset.sum_congr rfl (fun p _ => ?_)
-          rw [DifferentialGeometry.Tensor.Coordinates.chartGramPartial2AbsDiffEntry,
+          rw [DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2AbsDiffEntry,
             partialDeriv2_chartGramOnE_realizeMetricAt_sub_eq (I := I) g_bg hu₁ hu₂
               α p.1 p.2.1 p.2.2.1 p.2.2.2 (hKsub hy)]
       _ ≤ ∑ _p : (Fin n) × (Fin n) × (Fin n) × (Fin n), C₀ * R :=
@@ -345,14 +328,14 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum
             (hcovgrad_jet_bound y hy p.2.2.1 p.2.2.2).2.2 p.1 p.2.1)
       _ = (Fintype.card ((Fin n) × (Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
           rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
-  rw [DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum, DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum]
-  calc DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M)
-          (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum, DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet1DiffSum]
+  calc DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramDiffSum (I := I) (M := M)
+          (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α
           ((extChartAt I α).symm y)
-        + DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum (I := I) (M := M)
-          (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y
-        + DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum (I := I) (M := M)
-          (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y
+        + DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartialDiffSum (I := I) (M := M)
+          (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y
+        + DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartGramPartial2DiffSum (I := I) (M := M)
+          (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y
       ≤ (Fintype.card ((Fin n) × (Fin n)) : ℝ) * (C₀ * R)
           + (Fintype.card ((Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R)
           + (Fintype.card ((Fin n) × (Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
@@ -362,38 +345,38 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum
 omit [BoundarylessManifold I M] in
 theorem chartMetricJet2DiffSum_realizeMetricAt_le_toHs_of_covariant_jet_bound
     (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
-    {u₁ u₂ : TensorHs (I := I) (M := M) g_bg 0 2 σ}
-    (hu₁ : isRealizableMetricPerturbationAt (I := I) g_bg u₁)
-      (hu₂ : isRealizableMetricPerturbationAt (I := I) g_bg u₂)
+    {u₁ u₂ : Tensor.SobolevScale.TensorHs (I := I) (M := M) g_bg 0 2 σ}
+    (hu₁ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₁)
+      (hu₂ : Perturbation.isRealizableMetricPerturbationAt (I := I) g_bg u₂)
     (α : M) {K : Set E} (hKsub : K ⊆ interior ((extChartAt I α).target : Set E))
     (k : ℕ) (h_super : 2 * k > Module.finrank ℝ E + 4)
     {C₀ : ℝ} (hC₀ : 0 ≤ C₀)
     (hcovgrad_jet_bound : ∀ y ∈ K, ∀ l b : Fin (Module.finrank ℝ E),
       |reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b y| ≤
           C₀ * iteratedCovGradJetSum (I := I) g_bg
-            (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)
+            (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)
             ((extChartAt I α).symm y) ∧
         (∀ a : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
               (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b) y| ≤
             C₀ * iteratedCovGradJetSum (I := I) g_bg
-              (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)
+              (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)
               ((extChartAt I α).symm y)) ∧
         (∀ c a : Fin (Module.finrank ℝ E),
-          |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
+          |DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a
                 (reprDiffChartCompOnE (I := I) g_bg hu₁ hu₂ α l b)) y| ≤
             C₀ * iteratedCovGradJetSum (I := I) g_bg
-              (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)
+              (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)
               ((extChartAt I α).symm y))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K,
-      DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M)
-          (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y ≤
-        C * ‖SmoothCcTensor.toHs (g := g_bg) (r := 0) (s := 2) (2 * k)
-          (realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂)‖ := by
+      DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M)
+          (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y ≤
+        C * ‖TensorHilbert.Hilbert.toHs (g := g_bg) (r := 0) (s := 2) (2 * k)
+          (Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂)‖ := by
   classical
   set S : SmoothCcTensor g_bg 0 2 :=
-    realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂ with hS_def
+    Perturbation.realizableRepr (I := I) g_bg hu₁ - Perturbation.realizableRepr (I := I) g_bg hu₂ with hS_def
   obtain ⟨C₁, hC₁_nn, hC₁⟩ :=
     chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum (I := I) g_bg hu₁ hu₂
       α hKsub hC₀ hcovgrad_jet_bound
@@ -401,18 +384,18 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_toHs_of_covariant_jet_bound
     iteratedCovGradJetSum_le_toHs (I := I) g_bg k h_super
   refine ⟨C₁ * C₂, mul_nonneg hC₁_nn hC₂_pos.le, ?_⟩
   intro y hy
-  set N : ℝ := ‖SmoothCcTensor.toHs (g := g_bg) (r := 0) (s := 2) (2 * k) S‖ with hN_def
-  have hN_nn : 0 ≤ N := norm_nonneg _
-  calc DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M)
-          (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y
+  set N : ℝ := ‖TensorHilbert.Hilbert.toHs (g := g_bg) (r := 0) (s := 2) (2 * k) S‖ with hN_def
+  have : 0 ≤ N := norm_nonneg _
+  calc DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.chartMetricJet2DiffSum (I := I) (M := M)
+          (Perturbation.realizeMetricAt (I := I) g_bg u₁) (Perturbation.realizeMetricAt (I := I) g_bg u₂) α y
       ≤ C₁ * iteratedCovGradJetSum (I := I) g_bg S ((extChartAt I α).symm y) := hC₁ y hy
     _ ≤ C₁ * (C₂ * N) :=
         mul_le_mul_of_nonneg_left (hC₂ S ((extChartAt I α).symm y)) hC₁_nn
     _ = C₁ * C₂ * N := by ring
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets
 
 end

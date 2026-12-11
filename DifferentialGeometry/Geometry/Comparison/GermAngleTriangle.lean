@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
-import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleTriangle
+module
+
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleTriangle
+public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Topology Metric Real
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem angle_triangle_of_joint_comparisonAngle
     {X : Type*} [MetricSpace X] {κ R S T a b c : ℝ}
@@ -63,4 +68,4 @@ theorem germComparisonAngle_triangle_of_local_fourPointComparison
     (tendsto_germComparisonAngle_of_local_fourPointComparison hκ (hL i) (hL k)
       hΩ hcomp hp (hrad i) (hrad k) (hmin i) (hmin k))
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

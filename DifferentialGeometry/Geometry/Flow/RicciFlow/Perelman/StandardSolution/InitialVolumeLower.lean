@@ -1,25 +1,68 @@
-import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
-import DifferentialGeometry.Geometry.Exponential.IntrinsicBallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialReducedLength
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeSetLower
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Geometry.Exponential.IntrinsicBallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialReducedLength
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeSetLower
+public import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Comparison.InjectivityRadius
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Exponential
 open scoped ContDiff Manifold Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 def initialReducedVolumeLowerCoeff (n : ℕ) (H K c : ℝ) : ℝ :=
   let r₀ := min (c / 2) (intrinsicNormalMetricRadius n K)
@@ -85,30 +128,29 @@ variable {E F M : Type*}
   [TopologicalSpace F] {I : ModelWithCorners ℝ E F} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace F M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [ConnectedSpace M] {D : RealTimeInterval}
+  [ConnectedSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem initial_reducedVolume_lower_connected
     (H K c : ℝ) (hH : 0 < H) (hK : 0 < K) (hc : 0 < c)
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T : ℝ) (hT : 0 < T) (hTH : T ≤ H)
-    (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete : RiemannianMetricComplete (I := I) (S.metric 0))
     (hslab : Icc (0 : ℝ) T ⊆ D.carrier)
     (hregular : Ioc (0 : ℝ) T ⊆ D.regular)
     (hbounded : ∃ B : ℝ, ∀ t ∈ Icc (0 : ℝ) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ B)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ B)
     (hinit : ∀ z : M,
-      Real.sqrt (normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z)) ≤ K)
+      Real.sqrt (normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z)) ≤ K)
     (hInj : ∀ p : M, ENNReal.ofReal c ≤
-      intrinsicInjectivityRadiusOf (I := I) (S.base.metric 0) hcomplete p)
+      DifferentialGeometry.Geometry.Metric.intrinsicInjectivityRadiusOf (I := I) (S.metric 0) hcomplete p)
     (x : M) :
     ENNReal.ofReal (initialReducedVolumeLowerCoeff (Module.finrank ℝ E) H K c) ≤
-      DifferentialGeometry.PDE.RicciFlow.redVolume S T x T := by
+      DifferentialGeometry.RicciFlow.redVolume S T x T := by
   let n := Module.finrank ℝ E
   let r₀ := min (c / 2) (intrinsicNormalMetricRadius n K)
   let C := compactCurvatureControlTime n K
@@ -128,10 +170,10 @@ theorem initial_reducedVolume_lower_connected
     (mul_pos (pow_pos hr₀ n) (Real.rpow_pos_of_pos (by positivity) _))
     (Real.rpow_pos_of_pos (by positivity) _)
   have hi : ∀ z : M,
-      normSq0S (I := I) (S.base.metric 0) z 4 (S.base.rm04 0 z) ≤ K ^ 2 :=
+      normSq0S (I := I) (S.metric 0) z 4 (S.rm04 0 z) ≤ K ^ 2 :=
     fun z ↦ (Real.sqrt_le_iff.mp (hinit z)).2
   have hfan : ∃ (q : M) (R : ℝ), 0 < R ∧ R ≤ r₀ ∧
-      (∀ y : M, riemannianEDistOf (I := I) (S.base.metric 0) q y < ENNReal.ofReal R →
+      (∀ y : M, riemannianEDistOf (I := I) (S.metric 0) q y < ENNReal.ofReal R →
         redLength S T x y T ≤ L) ∧
       m ≤ R ^ n * (4 * Real.pi * T) ^ (-(n : ℝ) / 2) := by
     by_cases hsmall : T ≤ C
@@ -156,15 +198,15 @@ theorem initial_reducedVolume_lower_connected
           (mul_le_mul_of_nonneg_left hG (pow_nonneg hr₀.le n))
   obtain ⟨q, R, hR, hRr₀, hL, hfloor⟩ := hfan
   let U : Set M :=
-    {y | riemannianEDistOf (I := I) (S.base.metric 0) q y < ENNReal.ofReal R}
+    {y | riemannianEDistOf (I := I) (S.metric 0) q y < ENNReal.ofReal R}
   have hU : MeasurableSet U := by
     have hdist : Continuous (fun y : M ↦
-        riemannianEDistOf (I := I) (S.base.metric 0) q y) := by
-      simpa only [riemannianEDistOf] using continuous_riemannianEDist (S.base.metric 0) q
+        riemannianEDistOf (I := I) (S.metric 0) q y) := by
+      simpa only [riemannianEDistOf] using DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist (S.metric 0) q
     exact (isOpen_lt hdist continuous_const).measurableSet
   have hball : ENNReal.ofReal (omega * R ^ n) ≤
-      riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0) U := by
-    let g := S.base.metric 0
+      riemannianVolumeMeasure (I := I) (M := M) (S.metric 0) U := by
+    let g := S.metric 0
     let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
     let : T3Space M := inferInstance
     let : RiemannianBundle (fun p : M ↦ TangentSpace I p) :=
@@ -176,18 +218,18 @@ theorem initial_reducedVolume_lower_connected
     let : @CompleteSpace M metricSpace.toUniformSpace := hcomplete.complete
     have hnorm : ∀ (p : M) (v : TangentSpace I p),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner p v v)) :=
-      fun p v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g p v
+      fun p v ↦ DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g p v
     have hRm : ∀ p : M,
         Real.sqrt (normSq0S (I := I) g p 4 (metricRm04At (I := I) g p)) ≤ K :=
       fun p ↦ hinit p
     have hInj' : ∀ p : M, ENNReal.ofReal c ≤ intrinsicInjRadius (I := I) g hnorm p := hInj
-    have h := intrinsicBall_volume_ge_of_rm04_inj (I := I)
+    have h := intrinsicBall_volume_lower_bound_of_curvature_and_injRadius (I := I)
       K hK.le c hc g hnorm hRm hInj' q hR hRr₀
-    simpa only [smallNormalBall, U, omega, n, g, riemannianEDistOf] using h
+    simpa only [DifferentialGeometry.Geometry.Comparison.Convexity.smallNormalBall, U, omega, n, g, riemannianEDistOf] using h
   have hset := redVolume_set_lower S T x T L hT hU hL
-  have hset' : riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0) U *
+  have hset' : riemannianVolumeMeasure (I := I) (M := M) (S.metric 0) U *
       ENNReal.ofReal ((4 * Real.pi * T) ^ (-(n : ℝ) / 2) * Real.exp (-L)) ≤
-        DifferentialGeometry.PDE.RicciFlow.redVolume S T x T := by
+        DifferentialGeometry.RicciFlow.redVolume S T x T := by
     simpa only [sub_self] using hset
   have hmass : omega * m ≤ (omega * R ^ n) * (4 * Real.pi * T) ^ (-(n : ℝ) / 2) := by
     nlinarith only [mul_le_mul_of_nonneg_left hfloor homega.le]
@@ -205,11 +247,11 @@ theorem initial_reducedVolume_lower_connected
         ENNReal.ofReal ((4 * Real.pi * T) ^ (-(n : ℝ) / 2) * Real.exp (-L)) := by
       rw [ENNReal.ofReal_mul (mul_nonneg homega.le (pow_nonneg hR.le n)),
         ENNReal.ofReal_mul hGnonneg, mul_assoc]
-    _ ≤ riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0) U *
+    _ ≤ riemannianVolumeMeasure (I := I) (M := M) (S.metric 0) U *
         ENNReal.ofReal ((4 * Real.pi * T) ^ (-(n : ℝ) / 2) * Real.exp (-L)) :=
       mul_le_mul_left hball _
-    _ ≤ DifferentialGeometry.PDE.RicciFlow.redVolume S T x T := hset'
+    _ ≤ DifferentialGeometry.RicciFlow.redVolume S T x T := hset'
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

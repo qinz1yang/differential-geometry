@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
+module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 
+public section
 
 noncomputable section
 
@@ -10,13 +11,9 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 theorem fderiv_diskMapMetricPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -28,9 +25,6 @@ theorem fderiv_diskMapMetricPairing
   exact fderiv_sourceSectionPairing g hs hU
     (contMDiffOn_source_partial hs hU (by simp) w)
     (contMDiffOn_source_partial hs hU (by simp) x) hz v
-
-
-
 
 theorem fderiv_diskMapConformalCoefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

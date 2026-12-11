@@ -3,8 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeck
-import DifferentialGeometry.Topology.VanKampen.HomotopyEquivalentFreeProductCover
+module
+
+public import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeck
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,16 +16,11 @@ open scoped ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
+namespace DifferentialGeometry.Topology.VanKampen
 
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.CellAttachment
 
 noncomputable def connectedSumNeckBoundaryBasepoint : CellBoundary 3 :=
   cellBoundaryThreeHomeomorphSphereTwo.symm DifferentialGeometry.Topology.sphereTwoNorth
-
-
-
 
 abbrev ConnectedSumNeckLeftPrequotient
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
@@ -30,7 +28,6 @@ abbrev ConnectedSumNeckLeftPrequotient
   (adjunctionMk connectedSumNeckBoundaryInclusion
       (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)) ⁻¹'
     connectedSumNeckLeft leftBoundary rightBoundary glue
-
 
 def connectedSumNeckLeftQuotientMap
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
@@ -41,7 +38,6 @@ def connectedSumNeckLeftQuotientMap
     (adjunctionMk connectedSumNeckBoundaryInclusion
       (connectedSumNeckAttachingMap leftBoundary rightBoundary glue))
 
-
 theorem isQuotientMap_connectedSumNeckLeftQuotientMap
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -51,7 +47,6 @@ theorem isQuotientMap_connectedSumNeckLeftQuotientMap
   (isQuotientMap_adjunctionMk connectedSumNeckBoundaryInclusion
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)).restrictPreimage_isOpen
       (isOpen_connectedSumNeckLeft leftBoundary rightBoundary glue)
-
 
 noncomputable def connectedSumNeckLeftQuotientContinuousMap
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -95,7 +90,6 @@ theorem continuous_connectedSumNeckLeftRawRetractionTotal
   funext z
   rcases z with p | (k | l) <;> rfl
 
-
 noncomputable def connectedSumNeckLeftRawRetraction
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
@@ -110,7 +104,6 @@ theorem continuous_connectedSumNeckLeftRawRetraction
       leftBoundary rightBoundary glue) :=
   (continuous_connectedSumNeckLeftRawRetractionTotal hleft).comp continuous_subtype_val
 
-
 noncomputable def connectedSumNeckLeftRawRetractionContinuousMap
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (hleft : Continuous leftBoundary)
@@ -118,7 +111,6 @@ noncomputable def connectedSumNeckLeftRawRetractionContinuousMap
     C(ConnectedSumNeckLeftPrequotient leftBoundary rightBoundary glue, K) :=
   ⟨connectedSumNeckLeftRawRetraction leftBoundary rightBoundary glue,
     continuous_connectedSumNeckLeftRawRetraction hleft rightBoundary glue⟩
-
 
 noncomputable def connectedSumNeckLeftRetractionCodeRaw
     {K L : Type u} (leftBoundary : CellBoundary 3 → K) :
@@ -154,7 +146,6 @@ theorem connectedSumNeckLeftRetractionCodeRaw_eq_of_rel
       norm_num [connectedSumNeckLeftRetractionCodeRaw,
         connectedSumNeckBoundaryInclusion, connectedSumNeckAttachingMap]
 
-
 noncomputable def connectedSumNeckLeftRetractionCode
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
@@ -181,7 +172,6 @@ theorem connectedSumNeckLeftRetractionCode_quotientMap
   · rfl
   · exact False.elim hz
 
-
 theorem connectedSumNeckLeftRawRetraction_factorsThrough
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (hleft : Continuous leftBoundary)
@@ -201,7 +191,6 @@ theorem connectedSumNeckLeftRawRetraction_factorsThrough
   exact congrArg (connectedSumNeckLeftRetractionCode leftBoundary rightBoundary glue)
     (congrArg Subtype.val hxy)
 
-
 noncomputable def connectedSumNeckLeftRetraction
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (hleft : Continuous leftBoundary)
@@ -213,7 +202,6 @@ noncomputable def connectedSumNeckLeftRetraction
       leftBoundary hleft rightBoundary glue)
     (connectedSumNeckLeftRawRetraction_factorsThrough
       leftBoundary hleft rightBoundary glue)
-
 
 def connectedSumNeckLeftCoverInclusion
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -242,7 +230,6 @@ theorem connectedSumNeckLeftRetraction_inclusion
         (connectedSumNeckLeftRawRetraction_factorsThrough
           leftBoundary hleft rightBoundary glue)) z
   exact hcomp
-
 
 noncomputable def connectedSumNeckLeftPushCylinder
     (s : I) (p : ConnectedSumNeckCylinder) : ConnectedSumNeckCylinder :=
@@ -287,7 +274,6 @@ theorem connectedSumNeckLeftPushCylinder_mem
     ((connectedSumNeckLeftPushCylinder s p).2 : ℝ) < 2 / 3 := by
   change (1 - (s : ℝ)) * (p.2 : ℝ) < 2 / 3
   nlinarith [s.2.1, s.2.2, p.2.2.1]
-
 
 noncomputable def connectedSumNeckLeftPushRawTotal
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
@@ -339,7 +325,6 @@ theorem continuous_connectedSumNeckLeftPushRawTotal
   convert hcomp using 1
   funext p
   rcases p with ⟨s, p | (k | l)⟩ <;> rfl
-
 
 noncomputable def connectedSumNeckLeftPushRaw
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
@@ -436,7 +421,6 @@ theorem connectedSumNeckLeftPushCodeRaw_eq_of_rel
         norm_num [connectedSumNeckBoundaryInclusion] at h
       · simp only [connectedSumNeckAttachingMap]
 
-
 noncomputable def connectedSumNeckLeftPushCode
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3)
@@ -476,7 +460,6 @@ theorem connectedSumNeckLeftPushCode_quotientMap
   · rfl
   · exact False.elim hz
 
-
 theorem connectedSumNeckLeftPushRaw_factorsThrough
     {K L : Type u}
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -493,7 +476,6 @@ theorem connectedSumNeckLeftPushRaw_factorsThrough
   exact congrArg (connectedSumNeckLeftPushCode leftBoundary rightBoundary glue s)
     (congrArg Subtype.val hxy)
 
-
 noncomputable def connectedSumNeckLeftPushRawContinuousMap
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -503,7 +485,6 @@ noncomputable def connectedSumNeckLeftPushRawContinuousMap
   ⟨fun z ↦ connectedSumNeckLeftPushRaw leftBoundary rightBoundary glue (s, z),
     (continuous_connectedSumNeckLeftPushRaw leftBoundary rightBoundary glue).comp
       (continuous_const.prodMk continuous_id)⟩
-
 
 theorem connectedSumNeckLeftPushRawContinuousMap_factorsThrough
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -515,7 +496,6 @@ theorem connectedSumNeckLeftPushRawContinuousMap_factorsThrough
       ⇑(connectedSumNeckLeftQuotientContinuousMap
         leftBoundary rightBoundary glue) :=
   connectedSumNeckLeftPushRaw_factorsThrough leftBoundary rightBoundary glue s
-
 
 noncomputable def connectedSumNeckLeftPushAt
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -546,7 +526,6 @@ theorem connectedSumNeckLeftPushAt_quotientMap
           leftBoundary rightBoundary glue s)
         (connectedSumNeckLeftPushRawContinuousMap_factorsThrough
           leftBoundary rightBoundary glue s)) z
-
 
 noncomputable def connectedSumNeckLeftPush
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -691,21 +670,10 @@ noncomputable def connectedSumNeckLeftHomotopyEquiv
     }
     exact ⟨H.symm⟩
 
-
-
-
 def connectedSumNeckReverseCylinderHomeomorph
     (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
     ConnectedSumNeckCylinder ≃ₜ ConnectedSumNeckCylinder :=
   glue.prodCongr unitInterval.symmHomeomorph
-
-@[simp]
-theorem connectedSumNeckReverseCylinderHomeomorph_apply
-    (glue : CellBoundary 3 ≃ₜ CellBoundary 3) (p : ConnectedSumNeckCylinder) :
-    connectedSumNeckReverseCylinderHomeomorph glue p =
-      (glue p.1, unitInterval.symm p.2) :=
-  rfl
-
 
 def connectedSumNeckReverseRawHomeomorph
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -819,7 +787,6 @@ theorem connectedSumNeckReverseRaw_eq_of_rel
         (Sum.inl (glue b)) using 1 <;>
           simp [connectedSumNeckBoundaryInclusion, connectedSumNeckAttachingMap]
 
-
 noncomputable def connectedSumNeckReverse
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -863,7 +830,6 @@ theorem connectedSumNeckReverse_reverse
     congr 3 <;> simp
   · rfl
   · rfl
-
 
 noncomputable def connectedSumNeckReverseHomeomorph
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -925,7 +891,6 @@ noncomputable def connectedSumNeckRightToSwappedLeftHomeomorph
     ((continuous_connectedSumNeckReverse rightBoundary leftBoundary glue.symm).comp
       continuous_subtype_val) _
 
-
 def connectedSumNeckRightCoverInclusion
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -934,7 +899,6 @@ def connectedSumNeckRightCoverInclusion
   toFun l := ⟨connectedSumNeckRightInclusion leftBoundary rightBoundary glue l, trivial⟩
   continuous_toFun := Continuous.subtype_mk
     (continuous_connectedSumNeckRightInclusion leftBoundary rightBoundary glue) _
-
 
 noncomputable def connectedSumNeckRightHomotopyEquiv
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -957,7 +921,6 @@ theorem connectedSumNeckRightHomotopyEquiv_apply
   apply Subtype.ext
   rfl
 
-
 theorem pathConnectedSpace_of_homotopyEquiv
     {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
     [PathConnectedSpace X] (e : X ≃ₕ Y) : PathConnectedSpace Y := by
@@ -971,24 +934,36 @@ theorem pathConnectedSpace_of_homotopyEquiv
     have h₁ : Joined (e (e.symm y₁)) y₁ := ⟨H.evalAt y₁⟩
     exact h₀.trans (hmid.trans h₁)
 
-
 theorem pathConnectedSpace_connectedSumNeckLeft
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     [PathConnectedSpace K]
     (leftBoundary : CellBoundary 3 → K) (hleft : Continuous leftBoundary)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
-    PathConnectedSpace ↑(connectedSumNeckLeft leftBoundary rightBoundary glue) :=
-  pathConnectedSpace_of_homotopyEquiv
-    (connectedSumNeckLeftHomotopyEquiv leftBoundary hleft rightBoundary glue)
-
+    PathConnectedSpace ↑(connectedSumNeckLeft leftBoundary rightBoundary glue) := by
+  let _ : Nonempty (CellBoundary 3) := ⟨connectedSumNeckBoundaryBasepoint⟩
+  exact pathConnectedSpace_of_homotopyEquiv
+    ((DoubleMappingCylinder.leftHomotopyEquiv (B := CellBoundary 3) (K := K) (L := L)
+        leftBoundary hleft (fun b => rightBoundary (glue b))).trans
+      ((connectedSumNeckDoubleMappingCylinderHomeomorph
+        leftBoundary rightBoundary glue).subtype
+        (fun z => connectedSumNeckDoubleMappingCylinderHomeomorph_mem_left
+          leftBoundary rightBoundary glue z)).toHomotopyEquiv)
 
 theorem pathConnectedSpace_connectedSumNeckRight
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     [PathConnectedSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
     (hright : Continuous rightBoundary) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
-    PathConnectedSpace ↑(connectedSumNeckRight leftBoundary rightBoundary glue) :=
-  pathConnectedSpace_of_homotopyEquiv
-    (connectedSumNeckRightHomotopyEquiv leftBoundary rightBoundary hright glue)
+    PathConnectedSpace ↑(connectedSumNeckRight leftBoundary rightBoundary glue) := by
+  let _ : Nonempty (CellBoundary 3) := ⟨connectedSumNeckBoundaryBasepoint⟩
+  exact pathConnectedSpace_of_homotopyEquiv
+    ((DoubleMappingCylinder.leftHomotopyEquiv (B := CellBoundary 3) (K := L) (L := K)
+        rightBoundary hright (fun b => leftBoundary (glue.symm b))).trans
+      ((connectedSumNeckDoubleMappingCylinderHomeomorph
+        rightBoundary leftBoundary glue.symm).subtype
+        (fun z => connectedSumNeckDoubleMappingCylinderHomeomorph_mem_left
+          rightBoundary leftBoundary glue.symm z)).toHomotopyEquiv
+      |>.trans (connectedSumNeckRightToSwappedLeftHomeomorph
+        leftBoundary rightBoundary glue).symm.toHomotopyEquiv)
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

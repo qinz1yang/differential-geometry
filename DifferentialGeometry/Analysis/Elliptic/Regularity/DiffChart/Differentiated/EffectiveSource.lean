@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,25 +10,20 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace DiffChartEffectiveSource
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -42,24 +38,24 @@ variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 noncomputable def diffChartForcingNumerator
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (y : EuclN) : ℝ :=
   densityOnEuclid (I := I) g α y *
       chosenFChartDeriv (I := I) (M := M) g α hu_h l y
     - densityDerivOnEuclid (I := I) g α l y *
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
+          (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)).uChart y
     + densityDerivOnEuclid (I := I) g α l y *
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
+          (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)).fChart y
     + (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
               (EuclideanSpace.single j 1) *
             (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                 (I := I) (M := M) g 1 hu_h)).weakPartial i y)
     + (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
@@ -70,58 +66,52 @@ noncomputable def diffChartForcingNumerator
 noncomputable def diffChartForcing
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2) :
     EuclN → ℝ :=
-  Set.indicator (chartImagePOUTsupport (I := I) (M := M) α)
+  Set.indicator (Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
     (fun y => diffChartForcingNumerator (I := I) (M := M) g α l hu_h y /
       densityOnEuclid (I := I) g α y)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem diffChartForcing_apply
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (y : EuclN) :
     diffChartForcing (I := I) (M := M) g α l hu_h y =
-      Set.indicator (chartImagePOUTsupport (I := I) (M := M) α)
+      Set.indicator (Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
         (fun z => diffChartForcingNumerator (I := I) (M := M) g α l hu_h z /
           densityOnEuclid (I := I) g α z) y := rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem density_mul_diffChartForcing_eq_indicator_numerator
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (y : EuclN)
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     densityOnEuclid (I := I) g α y *
         diffChartForcing (I := I) (M := M) g α l hu_h y =
-      Set.indicator (chartImagePOUTsupport (I := I) (M := M) α)
+      Set.indicator (Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
         (fun z => diffChartForcingNumerator (I := I) (M := M) g α l hu_h z) y := by
   classical
   rw [diffChartForcing_apply]
-  by_cases hy_K : y ∈ chartImagePOUTsupport (I := I) (M := M) α
+  by_cases hy_K : y ∈ Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α
   · rw [Set.indicator_of_mem hy_K, Set.indicator_of_mem hy_K]
     have h_pos : 0 < densityOnEuclid (I := I) g α y :=
       densityOnEuclid_pos (I := I) g α hy
     field_simp
   · rw [Set.indicator_of_notMem hy_K, Set.indicator_of_notMem hy_K, mul_zero]
 
-theorem diffChartForcing_supported_in_chartImagePOUTsupport
-    {g : SmoothRiemannianMetric I M} {α : M}
-    {l : Fin (Module.finrank ℝ E)}
-    {u_h : H1Compl g} {hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2} :
-    Function.support (diffChartForcing (I := I) (M := M) g α l hu_h) ⊆
-      chartImagePOUTsupport (I := I) (M := M) α := by
-  unfold diffChartForcing
-  exact Set.support_indicator_subset
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma exists_bound_continuousOn_compact
+lemma exists_abs_bound_of_continuousOn_compact
     {f : EuclN → ℝ} {α : M}
     (hf_contOn :
-      ContinuousOn f (chartTargetEuclid (I := I) (M := M) α))
+      ContinuousOn f (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     ∃ C : ℝ, ∀ y ∈ K, |f y| ≤ C := by
   classical
   by_cases hK_empty : K = ∅
@@ -138,7 +128,7 @@ private lemma exists_bound_continuousOn_compact
   exact ⟨|f y_max|, fun y hy => h_max hy⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma memLp_two_of_bounded_mul
+lemma memLp_two_mul_of_bounded
     {f h : EuclN → ℝ} {K : Set EuclN}
     (hh_meas : AEStronglyMeasurable h ((volume : Measure EuclN).restrict K))
     {C : ℝ}
@@ -152,20 +142,20 @@ private lemma memLp_two_of_bounded_mul
     refine lt_of_le_of_lt ?_
       (show (ENNReal.ofReal (max C 0) : ℝ≥0∞) < ⊤ from
         ENNReal.ofReal_lt_top)
-    refine eLpNormEssSup_le_of_ae_enorm_bound (C := ENNReal.ofReal (max C 0)) ?_
+    refine eLpNormEssSup_le_of_ae_eNorm_bound (C := ENNReal.ofReal (max C 0)) ?_
     refine hh_bd.mono (fun y hy => ?_)
-    rw [Real.enorm_eq_ofReal_abs]
+    rw [Real.eNorm_eq_ofReal_abs]
     apply ENNReal.ofReal_le_ofReal
     exact hy.trans (le_max_left _ _)
   exact hh_memLp_top.fun_mul (p := ∞) (q := 2) (r := 2) hf
 
 private abbrev Kα (α : M) : Set EuclN :=
-  chartImagePOUTsupport (I := I) (M := M) α
+  Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma Kα_compact (α : M) :
     IsCompact (Kα (I := I) (M := M) α) :=
-  chartImagePOUTsupport_isCompact (I := I) (M := M) α
+  Sobolev.Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma Kα_meas (α : M) :
@@ -174,20 +164,20 @@ private lemma Kα_meas (α : M) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma Kα_subset_target (α : M) :
-    Kα (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
-  chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    Kα (I := I) (M := M) α ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
+  Sobolev.Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma memLp_two_continuousOn_mul_on_Kα
     {α : M} {h f : EuclN → ℝ}
-    (hh_contOn : ContinuousOn h (chartTargetEuclid (I := I) (M := M) α))
+    (hh_contOn : ContinuousOn h (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     (hf : MemLp f 2
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α))) :
     MemLp (fun y => h y * f y) 2
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
   classical
   obtain ⟨C, hC_bd⟩ :=
-    exists_bound_continuousOn_compact (I := I) (M := M) (α := α)
+    exists_abs_bound_of_continuousOn_compact (I := I) (M := M) (α := α)
       hh_contOn (Kα_compact (I := I) (M := M) α)
       (Kα_subset_target (I := I) (M := M) α)
   have h_meas :
@@ -203,25 +193,25 @@ private lemma memLp_two_continuousOn_mul_on_Kα
     refine Filter.Eventually.of_forall ?_
     intro y hy
     exact hC_bd y hy
-  exact memLp_two_of_bounded_mul (h := h) h_meas h_ae_bd hf
+  exact memLp_two_mul_of_bounded (h := h) h_meas h_ae_bd hf
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartPulledWeightedMeasure_restrict_compact_le_volume
+lemma chartPulledWeightedMeasure_restrict_le_smul_volume_on_compact
     {g : SmoothRiemannianMetric I M} (α : M)
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     ∃ c : ℝ, 0 < c ∧
       (chartPulledWeightedMeasure (I := I) g α).restrict K ≤
         ENNReal.ofReal c • ((volume : Measure EuclN).restrict K) := by
   classical
   obtain ⟨_c_min, c_max, hc_min_pos, hc_le, h_bd⟩ :=
-    densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
+    ChartBilinear.densityOnEuclid_bounded_on_compact (I := I) (M := M) g α hK_compact hK_in
   refine ⟨c_max, lt_of_lt_of_le hc_min_pos hc_le, ?_⟩
   refine Measure.le_iff.2 ?_
   intro A hA
-  rw [Measure.restrict_apply hA, Measure.smul_apply,
+  rw [Measure.restrict_apply hA, smul_apply,
     Measure.restrict_apply hA]
   unfold chartPulledWeightedMeasure
   rw [withDensity_apply _ (hA.inter hK_meas)]
@@ -244,23 +234,24 @@ private lemma chartPulledWeightedMeasure_restrict_compact_le_volume
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma memLp_chartPulledWeighted_restrict_of_volume_restrict
+lemma memLp_chartPulledWeighted_of_memLp_volume
     {g : SmoothRiemannianMetric I M} {α : M} {w : EuclN → ℝ}
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
     (hw : MemLp w 2 ((volume : Measure EuclN).restrict K)) :
     MemLp w 2 ((chartPulledWeightedMeasure (I := I) g α).restrict K) := by
   obtain ⟨c, _hc_pos, h_le⟩ :=
-    chartPulledWeightedMeasure_restrict_compact_le_volume (I := I) (M := M)
+    chartPulledWeightedMeasure_restrict_le_smul_volume_on_compact (I := I) (M := M)
       α hK_compact hK_meas hK_in
   exact hw.of_measure_le_smul (c := ENNReal.ofReal c)
     ENNReal.ofReal_ne_top h_le
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma density_mul_chosenFChartDeriv_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2) :
     MemLp (fun y => densityOnEuclid (I := I) g α y *
         chosenFChartDeriv (I := I) (M := M) g α hu_h l y) 2
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
@@ -268,20 +259,20 @@ private lemma density_mul_chosenFChartDeriv_memLp_vol_K
   by_cases h_memW1p :
       DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
+          (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)).fChart
-        (chartTargetEuclid (I := I) (M := M) α)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
   · have h_global :
         MemLp (chosenFChartDeriv (I := I) (M := M) g α hu_h l) 2
           ((volume : Measure EuclN).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) := by
+            (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
       unfold chosenFChartDeriv
       exact chosenWeakPartialOrZero_memLp_of_mem h_memW1p l
     have hK_meas : MeasurableSet (Kα (I := I) (M := M) α) :=
       Kα_meas (I := I) (M := M) α
     have h_restrict :
         ((volume : Measure EuclN).restrict
-            (chartTargetEuclid (I := I) (M := M) α)).restrict
+            (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)).restrict
           (Kα (I := I) (M := M) α) =
         (volume : Measure EuclN).restrict (Kα (I := I) (M := M) α) := by
       rw [Measure.restrict_restrict hK_meas]
@@ -292,7 +283,7 @@ private lemma density_mul_chosenFChartDeriv_memLp_vol_K
       rw [← h_restrict]
       exact h_global.restrict _
     exact memLp_two_continuousOn_mul_on_Kα (α := α)
-      (densityOnEuclid_continuousOn (I := I) g α) h_K
+      (ChartBilinear.densityOnEuclid_continuousOn (I := I) g α) h_K
   · have h_zero : chosenFChartDeriv (I := I) (M := M) g α hu_h l = 0 := by
       unfold chosenFChartDeriv
       exact chosenWeakPartialOrZero_of_not_mem h_memW1p l
@@ -303,25 +294,26 @@ private lemma density_mul_chosenFChartDeriv_memLp_vol_K
     rw [this]
     exact MemLp.zero
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma densityDerivOnEuclid_mul_u_chart_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2) :
     MemLp (fun y => densityDerivOnEuclid (I := I) g α l y *
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
+          (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)).uChart y) 2
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
   classical
   have h_u_chart_K :
       MemLp ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-            (laplacianDomainPow_succ_subset_laplacianDomain
+            (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
               (I := I) (M := M) g 1 hu_h)).uChart) 2
         ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) :=
-    memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure
+    ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure
       (I := I) (M := M) (g := g) (α := α)
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        (laplacianDomainPow_succ_subset_laplacianDomain
+        (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1 hu_h)).u_chart_memLp_weighted
       (Kα_compact (I := I) (M := M) α)
       (Kα_meas (I := I) (M := M) α)
@@ -329,25 +321,26 @@ private lemma densityDerivOnEuclid_mul_u_chart_memLp_vol_K
   exact memLp_two_continuousOn_mul_on_Kα (α := α)
     (densityDerivOnEuclid_continuousOn (I := I) g α l) h_u_chart_K
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma densityDerivOnEuclid_mul_f_chart_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2) :
     MemLp (fun y => densityDerivOnEuclid (I := I) g α l y *
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
+          (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)).fChart y) 2
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
   classical
   have h_f_chart_K :
       MemLp ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-            (laplacianDomainPow_succ_subset_laplacianDomain
+            (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
               (I := I) (M := M) g 1 hu_h)).fChart) 2
         ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) :=
-    memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure
+    ChartBilinear.memLp_volume_restrict_of_memLp_chartPulledWeightedMeasure
       (I := I) (M := M) (g := g) (α := α)
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        (laplacianDomainPow_succ_subset_laplacianDomain
+        (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1 hu_h)).f_chart_memLp_weighted
       (Kα_compact (I := I) (M := M) α)
       (Kα_meas (I := I) (M := M) α)
@@ -356,23 +349,23 @@ private lemma densityDerivOnEuclid_mul_f_chart_memLp_vol_K
     (densityDerivOnEuclid_continuousOn (I := I) g α l) h_f_chart_K
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma weightedInvGramDerivOnEuclid_partial_continuousOn
+lemma weightedInvGramDerivOnEuclid_partial_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j l : Fin (Module.finrank ℝ E)) :
     ContinuousOn
       (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
         (EuclideanSpace.single j 1))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
+  have h_open : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_diffOn :
       ContDiffOn ℝ (⊤ : ℕ∞) (weightedInvGramDerivOnEuclid (I := I) g α i j l)
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α i j l
   have h_fderiv_diff :
       ContDiffOn ℝ (⊤ : ℕ∞)
         (fun y => fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     ((contDiffOn_infty_iff_fderiv_of_isOpen h_open).1 h_diffOn).2
   have h_eval : ContDiff ℝ (⊤ : ℕ∞)
       (fun (L : EuclN →L[ℝ] ℝ) => L (EuclideanSpace.single j 1)) :=
@@ -380,26 +373,27 @@ private lemma weightedInvGramDerivOnEuclid_partial_continuousOn
   have h := h_eval.contDiffOn.comp h_fderiv_diff (mapsTo_univ _ _)
   exact h.continuousOn
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma weightedInvGramDerivOnEuclid_fderiv_mul_weak_partial_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (i j : Fin (Module.finrank ℝ E)) :
     MemLp (fun y =>
         (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
             (EuclideanSpace.single j 1) *
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
+          (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)).weakPartial i y) 2
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
   classical
   have h_wp_K :
       MemLp ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-            (laplacianDomainPow_succ_subset_laplacianDomain
+            (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
               (I := I) (M := M) g 1 hu_h)).weakPartial i) 2
         ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) :=
     (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-      (laplacianDomainPow_succ_subset_laplacianDomain
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
         (I := I) (M := M) g 1 hu_h)).weak_partial_locally_memLp i
       (Kα (I := I) (M := M) α)
       (Kα_compact (I := I) (M := M) α)
@@ -411,7 +405,7 @@ private lemma weightedInvGramDerivOnEuclid_fderiv_mul_weak_partial_memLp_vol_K
 private lemma weightedInvGramDerivOnEuclid_mul_secondPartialChartPushedU_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (i j : Fin (Module.finrank ℝ E)) :
     MemLp (fun y => weightedInvGramDerivOnEuclid (I := I) g α i j l y *
         chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y) 2
@@ -430,7 +424,7 @@ private lemma weightedInvGramDerivOnEuclid_mul_secondPartialChartPushedU_memLp_v
 private lemma diffChartForcingNumerator_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2) :
     MemLp (diffChartForcingNumerator (I := I) (M := M) g α l hu_h) 2
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
   classical
@@ -442,7 +436,7 @@ private lemma diffChartForcingNumerator_memLp_vol_K
           (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
               (EuclideanSpace.single j 1) *
             (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                 (I := I) (M := M) g 1 hu_h)).weakPartial i y)) 2
         ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
     apply memLp_finsetSum
@@ -468,16 +462,15 @@ private lemma diffChartForcingNumerator_memLp_vol_K
   have h_step3 := h_step2.add h_IV
   have h_step4 := h_step3.add h_V
   unfold diffChartForcingNumerator
-  exact MemLp.ae_eq (Filter.Eventually.of_forall fun y => by
-    simp only [Pi.add_apply, Pi.sub_apply]) h_step4
+  exact h_step4
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma one_div_densityOnEuclid_continuousOn
+lemma one_div_densityOnEuclid_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M) :
     ContinuousOn (fun y => 1 / densityOnEuclid (I := I) g α y)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_cont := densityOnEuclid_continuousOn (I := I) g α
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
+  have h_cont := ChartBilinear.densityOnEuclid_continuousOn (I := I) g α
   have h_inv := h_cont.inv₀ (fun y hy =>
     (densityOnEuclid_pos (I := I) g α hy).ne')
   have h_eq : (fun y => 1 / densityOnEuclid (I := I) g α y) =
@@ -489,7 +482,7 @@ private lemma one_div_densityOnEuclid_continuousOn
 private lemma diffChartForcingNumerator_div_density_memLp_vol_K
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2) :
     MemLp (fun y => diffChartForcingNumerator (I := I) (M := M) g α l hu_h y /
         densityOnEuclid (I := I) g α y) 2
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
@@ -508,10 +501,10 @@ private lemma diffChartForcingNumerator_div_density_memLp_vol_K
 theorem diffChartForcing_memLp_two_weighted
     {g : SmoothRiemannianMetric I M} {α : M}
     {l : Fin (Module.finrank ℝ E)}
-    {u_h : H1Compl g} {hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2} :
+    {u_h : H1Compl g} {hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2} :
     MemLp (diffChartForcing (I := I) (M := M) g α l hu_h) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   set K : Set EuclN := Kα (I := I) (M := M) α with hK_def
   set f : EuclN → ℝ := fun y =>
@@ -522,29 +515,29 @@ theorem diffChartForcing_memLp_two_weighted
     rfl
   rw [h_indicator_eq]
   have h_chartTarget_meas : MeasurableSet
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have hK_meas : MeasurableSet K := Kα_meas (I := I) (M := M) α
   have hK_compact : IsCompact K := Kα_compact (I := I) (M := M) α
-  have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
+  have hK_in : K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
     Kα_subset_target (I := I) (M := M) α
-  rw [memLp_indicator_iff_restrict hK_meas]
+  rw [memLp_indicator_iff_restrict hK_meas.nullMeasurableSet]
   have h_double_restrict :
       ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)).restrict K =
+          (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)).restrict K =
       (chartPulledWeightedMeasure (I := I) g α).restrict K := by
     rw [Measure.restrict_restrict hK_meas]
     congr 1
     exact Set.inter_eq_self_of_subset_left hK_in
   rw [h_double_restrict]
-  refine memLp_chartPulledWeighted_restrict_of_volume_restrict
+  refine memLp_chartPulledWeighted_of_memLp_volume
     (g := g) (α := α) hK_compact hK_meas hK_in ?_
   exact diffChartForcingNumerator_div_density_memLp_vol_K
     (I := I) (M := M) g α l hu_h
 
-end DiffChartEffectiveSource
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
 
 end

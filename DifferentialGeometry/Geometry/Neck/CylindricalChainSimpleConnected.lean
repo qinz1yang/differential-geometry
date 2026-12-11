@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VanKampen.SphericalBoundaryChain
-import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
+public import DifferentialGeometry.Topology.VanKampen.SphericalBoundaryChain
+
+public section
 
 noncomputable section
 open Set Metric Topology Manifold
@@ -7,7 +11,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Topology
 
 theorem simplyConnectedSpace_of_cylindrical_chain

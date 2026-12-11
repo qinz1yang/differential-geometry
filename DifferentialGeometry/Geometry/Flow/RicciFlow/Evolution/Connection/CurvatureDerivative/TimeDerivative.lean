@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.MetricCovariantDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.MetricCovariantDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+
+public section
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -27,29 +29,29 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem solutionChristoffelComponents_hasDerivWithinAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt : Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
-    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S
+    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S D
       (coordInv (I := I) S x₀) gInvDt (coordinateFrameAt (I := I) x₀)
       (coordinateFrameSet (I := I) x₀))
     (hSmooth : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
-        (fun p : Real × M => (S.family.metric p.1).inner p.2
+        (fun p : Real × M => (S.metric p.1).inner p.2
           (coordinateFrameAt (I := I) x₀ a p.2) (coordinateFrameAt (I := I) x₀ b p.2)) (t, x))
     (hFdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ s, s ∈ D.carrier ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun y : M => (S.family.metric s).inner y
+        (fun y : M => (S.metric s).inner y
           (coordinateFrameAt (I := I) x₀ a y) (coordinateFrameAt (I := I) x₀ b y)) x)
     (hFtdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M => ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t y a b) x)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M) (hx : x ∈ coordinateFrameSet (I := I) x₀)
     (i a p : CoordinateIdx (𝕜 := Real) E) :
     HasDerivWithinAt
@@ -67,30 +69,30 @@ theorem solutionChristoffelComponents_hasDerivWithinAt
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem nablaKRm_timeDeriv_of_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (x₀ : M)
     (gInvDt : Real -> M -> CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real)
     (rm04Dt : Real -> M -> (Fin 4 -> CoordinateIdx (𝕜 := Real) E) -> Real)
-    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S
+    (hmetricFrame : MetricFrameTimeRegularityInFrameOnLocal (I := I) S D
       (coordInv (I := I) S x₀) gInvDt (coordinateFrameAt (I := I) x₀)
       (coordinateFrameSet (I := I) x₀))
     (hSmooth : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) 2
-        (fun p : Real × M => (S.family.metric p.1).inner p.2
+        (fun p : Real × M => (S.metric p.1).inner p.2
           (coordinateFrameAt (I := I) x₀ a p.2) (coordinateFrameAt (I := I) x₀ b p.2)) (t, x))
     (hFdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ s, s ∈ D.carrier ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       MDifferentiableAt I 𝓘(Real, Real)
-        (fun y : M => (S.family.metric s).inner y
+        (fun y : M => (S.metric s).inner y
           (coordinateFrameAt (I := I) x₀ a y) (coordinateFrameAt (I := I) x₀ b y)) x)
     (hFtdiff : ∀ a b : CoordinateIdx (𝕜 := Real) E, ∀ t, t ∈ D.regular ->
         ∀ x : M, x ∈ coordinateFrameSet (I := I) x₀ ->
       MDifferentiableAt I 𝓘(Real, Real)
         (fun y : M => ricciCompInFrame (I := I) S (coordinateFrameAt (I := I) x₀) t y a b) x)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (hrm : ∀ m : Fin 4 -> CoordinateIdx (𝕜 := Real) E,
       HasDerivWithinAt
         (fun s : Real => solutionCurvatureComponents (I := I) S x₀ s x₀ m)
@@ -134,4 +136,4 @@ theorem nablaKRm_timeDeriv_of_solution
       hSmooth hFdiff hFtdiff t x₀ (coordinateFrameAt_mem (I := I) x₀) i a p)
     hswap k n
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

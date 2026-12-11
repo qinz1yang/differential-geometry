@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Ball
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Ball
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+
+@[expose] public section
 
 section
 
@@ -63,7 +66,6 @@ theorem smoothGradField_exponentialBallBarrier (R k : ℝ) (x : V) (j : Fin d) :
   rw [he]
   simp [PiLp.inner_apply]
   ring
-
 
 theorem fderiv_smoothGradField_exponentialBallBarrier
     (R k : ℝ) (x : V) (i j : Fin d) :
@@ -132,6 +134,10 @@ theorem divergence_exponentialBallBarrier
     have hc : ContDiff ℝ 1 (fun y : V => -(2 * k * Real.exp (k * ‖y‖ ^ 2) * y j)) :=
       ((contDiff_const.mul hE).mul hP).neg
     exact hc.differentiable one_ne_zero x
+  have halg (a da k e u v δ : ℝ) :
+      a * -(2 * k * e * (2 * k * u * v + δ)) + -(2 * k * e * v) * da =
+        -(2 * k * e) * (da * v + a * δ + 2 * k * u * a * v) := by
+    ring
   have hpart (i j : Fin d) :
       fderiv ℝ (fun y => A y i j * G y j) x (EuclideanSpace.single i 1) =
         -(2 * k * Real.exp (k * ‖x‖ ^ 2)) *
@@ -144,7 +150,9 @@ theorem divergence_exponentialBallBarrier
     rw [show G x j = _ from smoothGradField_exponentialBallBarrier R k x j]
     rw [show fderiv ℝ (fun y => G y j) x (EuclideanSpace.single i 1) = _ from
       fderiv_smoothGradField_exponentialBallBarrier R k x i j]
-    ring
+    exact halg (A x i j)
+      (fderiv ℝ (fun y => A y i j) x (EuclideanSpace.single i 1))
+      k (Real.exp (k * ‖x‖ ^ 2)) (x i) (x j) (if i = j then 1 else 0)
   have hsum (i : Fin d) :
       fderiv ℝ (fun y => DeGiorgi.matMulE (A y) (G y) i) x (EuclideanSpace.single i 1) =
         ∑ j, fderiv ℝ (fun y => A y i j * G y j) x (EuclideanSpace.single i 1) := by
@@ -193,7 +201,7 @@ open Set Filter MeasureTheory
 open scoped ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
-open Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 local notation "V" => EuclideanSpace ℝ (Fin d)
@@ -207,7 +215,8 @@ private theorem trace_ge_ellipticity
   have hs := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hi i)
   have hd : (1 : ℝ) ≤ d := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne d)
   calc
-    B.lam ≤ d * B.lam := by nlinarith [B.ellipticity_pos]
+    B.lam ≤ d * B.lam := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hd B.ellipticity_pos.le
     _ = ∑ _i : Fin d, B.lam := by simp
     _ ≤ _ := hs
 
@@ -238,7 +247,7 @@ theorem exists_exponentialBallBarrier_divergence_le_neg_one
       field_simp [B.ellipticity_pos.ne']
     rw [hh]
     have hn : 0 ≤ M ^ 2 / B.lam := by positivity
-    linarith
+    linarith only [hn, hlam]
   have hkquad : M ^ 2 / B.lam ≤ 4 * k * B.lam := by
     have he : 4 * k * B.lam - M ^ 2 / B.lam =
         3 * (M ^ 2 / B.lam) + 4 + 4 * B.lam := by
@@ -246,7 +255,7 @@ theorem exists_exponentialBallBarrier_divergence_le_neg_one
       field_simp [B.ellipticity_pos.ne']
       ring
     have hn : 0 ≤ 3 * (M ^ 2 / B.lam) + 4 + 4 * B.lam := by positivity
-    linarith
+    linarith only [hn, he]
   refine ⟨k, hk, ?_⟩
   intro x hx
   rw [divergence_exponentialBallBarrier R k B.a x
@@ -278,12 +287,16 @@ theorem exists_exponentialBallBarrier_divergence_le_neg_one
       inner ℝ (D x) x + 2 * k * inner ℝ x (DeGiorgi.matMulE (B.a x) x) := by
     have he : B.lam⁻¹ * (M * ‖x‖) ^ 2 = M ^ 2 / B.lam * ‖x‖ ^ 2 := by ring
     rw [he] at hYoung
-    nlinarith
+    linarith only [hYoung, hQmul, hkbound, hT, hDrift]
   have he : 1 ≤ Real.exp (k * ‖x‖ ^ 2) := Real.one_le_exp_iff.mpr (by positivity)
   have hmul := mul_le_mul_of_nonneg_left hbracket
     (by positivity : 0 ≤ 2 * k * Real.exp (k * ‖x‖ ^ 2))
-  have hh : 1 ≤ k * B.lam * Real.exp (k * ‖x‖ ^ 2) := by nlinarith
-  nlinarith
+  have hh : 1 ≤ k * B.lam * Real.exp (k * ‖x‖ ^ 2) := by
+    calc
+      1 ≤ k * B.lam := hklam
+      _ = k * B.lam * 1 := (mul_one _).symm
+      _ ≤ _ := mul_le_mul_of_nonneg_left he (le_trans zero_le_one hklam)
+  linarith only [hmul, hh]
 
 end DifferentialGeometry.Analysis
 

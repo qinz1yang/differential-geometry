@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.BoundaryCount
-import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
+module
 
-/-! # Disk incidence degree from actual one-manifold boundaries -/
+public import DifferentialGeometry.Topology.Manifold.OneManifold.BoundaryCount
+public import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
+public import DifferentialGeometry.Topology.Order.IntervalContinuation
+
+public section
 
 set_option autoImplicit false
 
@@ -67,21 +70,17 @@ theorem disk_face_count_torus_of_boundary_equiv (φ : Y ≃ₜ Circle × Circle)
 
 end Degree
 
-namespace Manifold.OneManifold
+namespace Connected
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (EuclideanHalfSpace 1) M] [IsManifold (𝓡∂ 1) ∞ M]
 
-theorem fdc02_base_components :
+theorem base_components :
     Finite (ConnectedComponents M) ∧ ∀ x : M,
-      Nonempty (componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨
-        Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ componentOpens x) :=
-  finite_connectedComponents_and_Icc_or_circle
+      Nonempty (DifferentialGeometry.Topology.Manifold.OneManifold.componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨
+        Nonempty (Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ DifferentialGeometry.Topology.Manifold.OneManifold.componentOpens x) :=
+  DifferentialGeometry.Topology.Manifold.OneManifold.finite_connectedComponents_and_Icc_or_circle
 
-end Manifold.OneManifold
-
-theorem bcf03_internal_torus_subset {N : Type*} {H P R : Set N}
-    (hH : H ⊆ P ∪ R) (hHP : H ∩ P = ∅) : H ⊆ R :=
-  DifferentialGeometry.Geometry.Collapse.BoundaryCloud.subset_of_inter_eq_empty hH hHP
+end Connected
 
 end DifferentialGeometry.Topology

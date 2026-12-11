@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Homeomorph.Alexander
-import DifferentialGeometry.Topology.Homeomorph.Conjugate
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Topology.Homeomorph.Alexander
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+
+public section
 
 open Set Metric Filter Topology
 
@@ -13,9 +17,9 @@ namespace OpenPartialHomeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private noncomputable def compress (x : E) : E := (2 / max 2 (1 + ‖x‖)) • x
+@[expose] noncomputable def compress (x : E) : E := (2 / max 2 (1 + ‖x‖)) • x
 
-private noncomputable def expand (x : E) : E := (min 1 (2 - ‖x‖))⁻¹ • x
+@[expose] noncomputable def expand (x : E) : E := (min 1 (2 - ‖x‖))⁻¹ • x
 
 private theorem compress_eq_self {x : E} (hx : ‖x‖ ≤ 1) : compress x = x := by
   simp only [compress, max_eq_left (by linarith : 1 + ‖x‖ ≤ 2)]
@@ -29,11 +33,11 @@ private theorem norm_compress (x : E) :
   rw [compress, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity)]
   ring
 
-private theorem compress_mem_ball (x : E) : compress x ∈ ball (0 : E) 2 := by
+theorem compress_mem_ball (x : E) : compress x ∈ ball (0 : E) 2 := by
   rw [mem_ball, dist_zero_right, norm_compress, div_lt_iff₀ (by positivity)]
   linarith [le_max_right (2 : ℝ) (1 + ‖x‖)]
 
-private theorem expand_compress (x : E) : expand (compress x) = x := by
+theorem expand_compress (x : E) : expand (compress x) = x := by
   by_cases hx : ‖x‖ ≤ 1
   · rw [compress_eq_self hx, expand_eq_self hx]
   · have hx' : 1 < ‖x‖ := lt_of_not_ge hx
@@ -50,7 +54,7 @@ private theorem expand_compress (x : E) : expand (compress x) = x := by
     rw [expand, min_eq_right (by linarith : 2 - ‖compress x‖ ≤ 1), he,
       compress, hd, inv_smul_smul₀ (by positivity)]
 
-private theorem compress_expand {x : E} (hx : x ∈ ball (0 : E) 2) :
+theorem compress_expand {x : E} (hx : x ∈ ball (0 : E) 2) :
     compress (expand x) = x := by
   have hx2 : ‖x‖ < 2 := mem_ball_zero_iff.mp hx
   by_cases hx1 : ‖x‖ ≤ 1
@@ -72,7 +76,7 @@ private theorem compress_expand {x : E} (hx : x ∈ ball (0 : E) 2) :
     rw [compress, max_eq_right (by linarith : 2 ≤ 1 + ‖expand x‖), hc,
       he, smul_inv_smul₀ hp.ne']
 
-noncomputable def radialCompression : OpenPartialHomeomorph E E where
+@[expose] noncomputable def radialCompression : OpenPartialHomeomorph E E where
   toFun := compress
   invFun := expand
   source := univ
@@ -104,7 +108,7 @@ theorem radialCompression_target : (radialCompression (E := E)).target = ball 0 
 theorem radialCompression_apply (x : E) :
     radialCompression x = (2 / max 2 (1 + ‖x‖)) • x := rfl
 
-theorem radialCompression_symm_apply (x : E) :
+private theorem radialCompression_symm_apply (x : E) :
     radialCompression.symm x = (min 1 (2 - ‖x‖))⁻¹ • x := rfl
 
 theorem radialCompression_eq_self {x : E} (hx : ‖x‖ ≤ 1) :
@@ -113,7 +117,7 @@ theorem radialCompression_eq_self {x : E} (hx : ‖x‖ ≤ 1) :
 theorem radialCompression_symm_eq_self {x : E} (hx : ‖x‖ ≤ 1) :
     radialCompression.symm x = x := expand_eq_self hx
 
-theorem norm_radialCompression_sub_le (x y : E) :
+private theorem norm_radialCompression_sub_le (x y : E) :
     ‖radialCompression x - radialCompression y‖ ≤
       4 / max 2 (1 + ‖x‖) * ‖x - y‖ := by
   let p := max 2 (1 + ‖x‖)
@@ -146,7 +150,7 @@ theorem norm_radialCompression_sub_le (x y : E) :
       gcongr
     _ = 4 / p * ‖x - y‖ := by field_simp; ring
 
-theorem norm_radialCompression_conjugate_sub_le {f : E → E} {C : ℝ}
+private theorem norm_radialCompression_conjugate_sub_le {f : E → E} {C : ℝ}
     (hf : ∀ x, ‖f x - x‖ ≤ C) {x : E} (hx : x ∈ ball (0 : E) 2) (hx1 : 1 < ‖x‖) :
     ‖radialCompression (f (radialCompression.symm x)) - x‖ ≤ 2 * C * (2 - ‖x‖) := by
   have hp : 0 < 2 - ‖x‖ := sub_pos.mpr (mem_ball_zero_iff.mp hx)
@@ -219,7 +223,7 @@ open OpenPartialHomeomorph (radialCompression)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-noncomputable def radialCompactification (f : E ≃ₜ E) {C : ℝ}
+@[expose] noncomputable def radialCompactification (f : E ≃ₜ E) {C : ℝ}
     (hf : ∀ x, ‖f x - x‖ ≤ C) : E ≃ₜ E := by
   let e := radialCompression (E := E)
   have hleft (g : E ≃ₜ E) :
@@ -243,7 +247,7 @@ noncomputable def radialCompactification (f : E ≃ₜ E) {C : ℝ}
     continuous_invFun := OpenPartialHomeomorph.continuous_radialCompression_conjugateMap
       f.symm.continuous hi }
 
-theorem radialCompactification_apply (f : E ≃ₜ E) {C : ℝ}
+private theorem radialCompactification_apply (f : E ≃ₜ E) {C : ℝ}
     (hf : ∀ x, ‖f x - x‖ ≤ C) (x : E) :
     f.radialCompactification hf x = radialCompression.symm.conjugateMap f x := rfl
 
@@ -252,7 +256,7 @@ theorem radialCompactification_symm_apply (f : E ≃ₜ E) {C : ℝ}
     (f.radialCompactification hf).symm x =
       radialCompression.symm.conjugateMap f.symm x := rfl
 
-theorem radialCompactification_eqOn_compl (f : E ≃ₜ E) {C : ℝ}
+private theorem radialCompactification_eqOn_compl (f : E ≃ₜ E) {C : ℝ}
     (hf : ∀ x, ‖f x - x‖ ≤ C) :
     EqOn (f.radialCompactification hf) id (ball 0 2)ᶜ ∧
       EqOn (f.radialCompactification hf).symm id (ball 0 2)ᶜ :=
@@ -271,7 +275,7 @@ theorem radialCompactification_apply_of_norm_le (f : E ≃ₜ E) {C : ℝ}
     OpenPartialHomeomorph.radialCompression_symm_eq_self hx,
     OpenPartialHomeomorph.radialCompression_eq_self hfx]
 
-theorem radialCompactification_eventuallyEq (f : E ≃ₜ E) {C : ℝ}
+private theorem radialCompactification_eventuallyEq (f : E ≃ₜ E) {C : ℝ}
     (hf : ∀ x, ‖f x - x‖ ≤ C) {x : E} (hx : ‖x‖ < 1) (hfx : ‖f x‖ < 1) :
     (f.radialCompactification hf : E → E) =ᶠ[𝓝 x] f := by
   have hU : IsOpen {y : E | ‖y‖ < 1} := isOpen_lt continuous_norm continuous_const

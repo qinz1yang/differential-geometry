@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialSet.BoundaryHomeomorphism
-import DifferentialGeometry.Topology.SimplicialComplex.Simplex
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Simplex
+public import DifferentialGeometry.Topology.SimplicialSet.RealizationEulerCharacteristic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,15 +13,14 @@ open DifferentialGeometry.Topology.SimplicialComplex
 
 private def boundaryRealizationCoordinates (n : ℕ) :
     _root_.SSet.toTop.obj (_root_.SSet.boundary n : _root_.SSet) ≃ₜ boundary (Fin (n + 1)) :=
-  (DifferentialGeometry.SSet.boundaryRealizationHomeomorph n).trans
+  (DifferentialGeometry.Topology.SimplicialSet.SSet.boundaryRealizationHomeomorph n).trans
     ((Homeomorph.ulift.trans (Convexity.StdSimplex.coordinateHomeomorph ℝ (Fin (n + 1)))).subtype
       (fun _ => Iff.rfl))
-
 
 theorem finiteHomologyType_boundary (k : Type) [Field k] (n : ℕ) :
     DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of (boundary (Fin (n + 1)))) :=
   (DifferentialGeometry.Homology.finiteHomologyType_iff_of_homeomorph k (boundaryRealizationCoordinates n)).mp
-    (DifferentialGeometry.SSet.finiteHomologyType_realization k (_root_.SSet.boundary n : _root_.SSet))
+    (DifferentialGeometry.Topology.SimplicialSet.SSet.finiteHomologyType_realization k (_root_.SSet.boundary n : _root_.SSet))
 
 private def boundaryNondegenerateEquiv {n d : ℕ} (hd : d < n) :
     (_root_.SSet.boundary n : _root_.SSet).nonDegenerate d ≃
@@ -38,11 +40,10 @@ private theorem boundary_count {n d : ℕ} (hd : d < n) :
   simp only [Finset.card_univ, Fintype.card_fin]
   simp
 
-
 theorem eulerChar_boundary (k : Type) [Field k] (n : ℕ) :
     DifferentialGeometry.Homology.eulerChar k (TopCat.of (boundary (Fin (n + 1)))) = 1 - (-1 : ℤ)^n := by
   rw [← DifferentialGeometry.Homology.eulerChar_eq_of_homeomorph k (boundaryRealizationCoordinates n),
-    DifferentialGeometry.SSet.eulerChar_realization_eq_sum_card_nonDegenerate k _ n]
+    DifferentialGeometry.Topology.SimplicialSet.SSet.eulerChar_realization_eq_sum_card_nonDegenerate k _ n]
   have hd : ∀ s ∈ boundarySimplex (Finset.univ : Finset (Fin (n + 1))), s.card ≤ n := by
     intro s hs
     have := Finset.card_lt_card hs.2

@@ -1,15 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ModelTransport
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
 
-/-!
-# Changing the model vector space of a manifold along a linear equivalence
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 
-`LinearModelChange X L` is the type `X` with its charts composed with a continuous linear
-equivalence `L : E ≃L[ℝ] F` of model spaces. It is a `C^n` manifold modelled on `𝓘(ℝ, F)` whenever
-`X` is one modelled on `𝓘(ℝ, E)` (`LinearModelChange.isManifold`), and the identity is a `C^n`
-diffeomorphism between the two structures (`LinearModelChange.diffeomorph`). Used to read the
-`Fin k → ℝ`-modelled regular-zero atlas as a `EuclideanSpace ℝ (Fin k)`-modelled one.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,18 +17,14 @@ namespace DifferentialGeometry.Manifold
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- The type `X` with its model space changed along `L`. -/
-@[nolint unusedArguments]
 def LinearModelChange (X : Type*) (_L : E ≃L[ℝ] F) : Type _ := X
 
 namespace LinearModelChange
 
 variable {X : Type*} (L : E ≃L[ℝ] F)
 
-/-- The identity, as a map to the original structure. -/
 def toBase : LinearModelChange X L → X := id
 
-/-- The identity, as a map from the original structure. -/
 def ofBase : X → LinearModelChange X L := id
 
 theorem toBase_ofBase (x : X) : toBase L (ofBase L x) = x := rfl
@@ -61,12 +51,12 @@ instance instConnectedSpaceLinearModelChange [ConnectedSpace X] :
     ConnectedSpace (LinearModelChange X L) :=
   ‹ConnectedSpace X›
 
-/-- The identity homeomorphism. -/
-def homeomorph : LinearModelChange X L ≃ₜ X := Homeomorph.refl X
+theorem coe_homeomorph :
+    ((Homeomorph.refl X : LinearModelChange X L ≃ₜ X) : LinearModelChange X L → X) = toBase L := rfl
 
-theorem coe_homeomorph : (homeomorph L : LinearModelChange X L → X) = toBase L := rfl
-
-theorem coe_homeomorph_symm : ((homeomorph L).symm : X → LinearModelChange X L) = ofBase L := rfl
+theorem coe_homeomorph_symm :
+    ((Homeomorph.refl X : LinearModelChange X L ≃ₜ X).symm : X → LinearModelChange X L) =
+      ofBase L := rfl
 
 variable [ChartedSpace E X]
 
@@ -76,22 +66,12 @@ instance instChartedSpaceLinearModelChange : ChartedSpace F (LinearModelChange X
 theorem chartAt_linearModelChange (x : LinearModelChange X L) :
     chartAt F x = (chartAt E (toBase L x)).trans L.toHomeomorph.toOpenPartialHomeomorph := rfl
 
-/-- **The model change is a `C^n` manifold.** -/
 theorem isManifold {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n X] :
     IsManifold 𝓘(ℝ, F) n (LinearModelChange X L) := by
-  apply isManifold_of_contDiffOn
-  intro e e' he he'
-  obtain ⟨c, hc, d, hd, rfl⟩ := he
-  obtain ⟨c', hc', d', hd', rfl⟩ := he'
-  obtain rfl := OpenPartialHomeomorph.singletonChartedSpace_mem_atlas_eq _ (by simp) d hd
-  obtain rfl := OpenPartialHomeomorph.singletonChartedSpace_mem_atlas_eq _ (by simp) d' hd'
-  have hT := HasGroupoid.compatible (G := contDiffGroupoid n 𝓘(ℝ, E)) hc hc'
-  have hT' := (mem_groupoid_of_pregroupoid.mp hT).1
-  simp only [contDiffPregroupoid, modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm,
-    range_id, preimage_id_eq, inter_univ, Function.id_comp, Function.comp_id] at hT' ⊢
-  have hmain : ContDiffOn ℝ n (L ∘ (c.symm ≫ₕ c') ∘ L.symm) (L.symm ⁻¹' (c.symm ≫ₕ c').source) :=
-    L.contDiff.comp_contDiffOn (hT'.comp L.symm.contDiff.contDiffOn (fun _ hy => hy))
-  exact (hmain.mono (fun y hy => ⟨hy.1.2, hy.2.1⟩)).congr (fun y _ => rfl)
+  change letI := chartedSpaceTransHomeomorph (M := X) L.toHomeomorph
+    IsManifold 𝓘(ℝ, F) n X
+  exact isManifold_transHomeomorph_of_le (n := n) (m := n) 𝓘(ℝ, E) 𝓘(ℝ, F)
+    L.toHomeomorph L (fun _ => rfl) (le_refl n)
 
 variable {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n X]
 
@@ -109,7 +89,7 @@ theorem contMDiff_toBase :
       (chartAt F x).source := by
     refine h3.comp (h2.comp_contMDiffOn h1) ?_
     intro y hy
-    change c.symm.source (L.symm (L (c y)))
+    change L.symm (L (c y)) ∈ c.symm.source
     rw [L.symm_apply_apply]
     exact c.map_source hy.1
   have hx : x ∈ (chartAt F x).source := mem_chart_source F x
@@ -143,7 +123,6 @@ theorem contMDiff_ofBase :
   rw [L.symm_apply_apply]
   exact (c.left_inv hz).symm
 
-/-- **The identity is a `C^n` diffeomorphism** between the changed and the original structure. -/
 def diffeomorph :
     letI := isManifold L (X := X) (n := n)
     Diffeomorph 𝓘(ℝ, F) 𝓘(ℝ, E) (LinearModelChange X L) X n :=

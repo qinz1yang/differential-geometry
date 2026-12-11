@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Euclidean
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
-import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Euclidean
+public import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
+
+public section
 
 noncomputable section
 

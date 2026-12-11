@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleContinuousComposition
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleContinuousComposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
+
+public section
 
 noncomputable section
 
@@ -10,14 +14,9 @@ open scoped Manifold ContDiff BigOperators Topology ENNReal
 namespace AddCircle
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem tendstoInMeasure_scalar_composition_of_order
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
@@ -25,13 +24,13 @@ private theorem tendstoInMeasure_scalar_composition_of_order
     {σ : ℝ} (hσ : σ = (k : ℝ) + 1)
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (u : ℕ → Ω → PiLp 2 (fun _ : ι => TensorHs g 0 0 σ))
-    (u0 : Ω → PiLp 2 (fun _ : ι => TensorHs g 0 0 σ))
-    (v : ℕ → Ω → TensorHs g 0 0 σ)
-    (v0 : Ω → TensorHs g 0 0 σ)
+    (u : ℕ → Ω → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ))
+    (u0 : Ω → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 σ))
+    (v : ℕ → Ω → Tensor.SobolevScale.TensorHs g 0 0 σ)
+    (v0 : Ω → Tensor.SobolevScale.TensorHs g 0 0 σ)
     (hu : TendstoInMeasure μ u atTop u0)
     (hv : ∀ n, AEStronglyMeasurable (v n) μ) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by rw [hσ]; norm_num : (1 : ℝ) ≤ σ)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     (∀ᵐ t ∂μ, range (scalarH1PiToContinuous g (P (u0 t))) ⊆ U) →
@@ -57,13 +56,13 @@ theorem tendstoInMeasure_scalarHs_composition
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (F : (ι → ℝ) → ℝ) {U : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U)
-    (u : ℕ → Ω → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
-    (u0 : Ω → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
-    (v : ℕ → Ω → TensorHs g 0 0 ((k : ℝ) + 1))
-    (v0 : Ω → TensorHs g 0 0 ((k : ℝ) + 1))
+    (u : ℕ → Ω → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
+    (u0 : Ω → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1)))
+    (v : ℕ → Ω → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
+    (v0 : Ω → Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 1))
     (hu : TendstoInMeasure μ u atTop u0)
     (hv : ∀ n, AEStronglyMeasurable (v n) μ) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ (k : ℝ) + 1)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
     (∀ᵐ t ∂μ, range (scalarH1PiToContinuous g (P (u0 t))) ⊆ U) →
@@ -74,6 +73,24 @@ theorem tendstoInMeasure_scalarHs_composition
     TendstoInMeasure μ v atTop v0 := by
   exact tendstoInMeasure_scalar_composition_of_order μ g k rfl F hF hU u u0 v v0 hu hv
 
+private theorem lp_norm_majorant_ae
+    {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
+    (μ : Measure Ω) [IsFiniteMeasure μ]
+    {p : ℝ≥0∞} (C c : ℝ) (w : Lp E p μ) :
+    let one : Lp ℝ p μ := (memLp_const (1 : ℝ)).toLp (fun _ : Ω => 1)
+    let q : Lp E p μ → Lp ℝ p μ :=
+      lipschitzWith_one_norm.compLp (norm_zero : ‖(0 : E)‖ = 0)
+    ∀ᵐ t ∂μ, (C • (one + c • q w)) t = C * (1 + c * ‖w t‖) := by
+  intro one q
+  filter_upwards [Lp.coeFn_smul C (one + c • q w), Lp.coeFn_add one (c • q w),
+    (memLp_const (1 : ℝ) : MemLp (fun _ : Ω => (1 : ℝ)) p μ).coeFn_toLp,
+    Lp.coeFn_smul c (q w),
+    lipschitzWith_one_norm.coeFn_compLp (norm_zero : ‖(0 : E)‖ = 0) w] with t h₁ h₂ h₃ h₄ h₅
+  change one t = 1 at h₃
+  change q w t = ‖w t‖ at h₅
+  simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul] at h₁ h₂ h₄
+  rw [h₁, h₂, h₄, h₃, h₅]
+
 private theorem tendsto_lp_scalarHs_composition_seq_of_lower_order_bound
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ (⊤ : ℝ≥0∞))
@@ -81,15 +98,15 @@ private theorem tendsto_lp_scalarHs_composition_seq_of_lower_order_bound
     (F : (ι → ℝ) → ℝ) {U K : Set (ι → ℝ)}
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (R : ℝ)
-    (u : ℕ → Lp (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2))) p μ)
-    (u0 : Lp (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2))) p μ)
-    (v : ℕ → Lp (TensorHs g 0 0 ((k : ℝ) + 2)) p μ)
-    (v0 : Lp (TensorHs g 0 0 ((k : ℝ) + 2)) p μ)
+    (u : ℕ → Lp (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) p μ)
+    (u0 : Lp (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) p μ)
+    (v : ℕ → Lp (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) p μ)
+    (v0 : Lp (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) p μ)
     (hu : Tendsto u atTop (𝓝 u0)) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
-    let L := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let L := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     (∀ n, ∀ᵐ t ∂μ, range (scalarH1PiToContinuous g (P (u n t))) ⊆ K) →
     (∀ᵐ t ∂μ, range (scalarH1PiToContinuous g (P (u0 t))) ⊆ U) →
@@ -108,7 +125,7 @@ private theorem tendsto_lp_scalarHs_composition_seq_of_lower_order_bound
       hRange0 hEval hEval0
   obtain ⟨C, hC, hc⟩ := exists_scalarHs_composition_bound_of_lower_order_bound
     g k F hF hU hK hKU R
-  let E := PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2))
+  let E := PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))
   let c : ℝ := Fintype.card ι
   let one : Lp ℝ p μ := (memLp_const (1 : ℝ)).toLp (fun _ : Ω => 1)
   let q : Lp E p μ → Lp ℝ p μ := lipschitzWith_one_norm.compLp (norm_zero : ‖(0 : E)‖ = 0)
@@ -116,22 +133,14 @@ private theorem tendsto_lp_scalarHs_composition_seq_of_lower_order_bound
   have hq : Continuous q := lipschitzWith_one_norm.continuous_compLp (norm_zero : ‖(0 : E)‖ = 0)
   have hB : Continuous B := (continuous_const.add (hq.const_smul c)).const_smul C
   have hBeval (w : Lp E p μ) : ∀ᵐ t ∂μ, B w t = C * (1 + c * ‖w t‖) := by
-    filter_upwards [Lp.coeFn_smul C (one + c • q w), Lp.coeFn_add one (c • q w),
-      (memLp_const (1 : ℝ) : MemLp (fun _ : Ω => (1 : ℝ)) p μ).coeFn_toLp,
-      Lp.coeFn_smul c (q w),
-      lipschitzWith_one_norm.coeFn_compLp (norm_zero : ‖(0 : E)‖ = 0) w] with t h₁ h₂ h₃ h₄ h₅
-    change (C • (one + c • q w)) t = _
-    change one t = 1 at h₃
-    change q w t = ‖w t‖ at h₅
-    simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul] at h₁ h₂ h₄
-    rw [h₁, h₂, h₄, h₃, h₅]
+    exact lp_norm_majorant_ae μ C c w
   apply Lp.tendsto_of_tendstoInMeasure_of_ae_norm_le hp v v0
     (fun n => B (u n)) (B u0) (hB.tendsto u0 |>.comp hu) _ hv
   intro n
   filter_upwards [hRange n, hBound n, hEval n, hBeval (u n)] with t hRt hBt hEt hBwt
   obtain ⟨z, hz, hze⟩ := hc (u n t) hRt hBt
   have heq : v n t = z := by
-    apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
+    apply Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     apply scalarH1ToContinuous_injective g
     exact ContinuousMap.ext (fun x => (hEt x).trans (hze x).symm)
@@ -151,15 +160,15 @@ theorem tendsto_lp_scalarHs_composition_of_lower_order_bound
     (hF : ContDiffOn ℝ ∞ F U) (hU : IsOpen U) (hK : IsCompact K) (hKU : K ⊆ U)
     (R : ℝ)
     {X : Type*} {l : Filter X}
-    (u : X → Lp (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2))) p μ)
-    (u0 : Lp (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2))) p μ)
-    (v : X → Lp (TensorHs g 0 0 ((k : ℝ) + 2)) p μ)
-    (v0 : Lp (TensorHs g 0 0 ((k : ℝ) + 2)) p μ)
+    (u : X → Lp (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) p μ)
+    (u0 : Lp (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2))) p μ)
+    (v : X → Lp (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) p μ)
+    (v0 : Lp (Tensor.SobolevScale.TensorHs g 0 0 ((k : ℝ) + 2)) p μ)
     (hu : Tendsto u l (𝓝 u0)) :
-    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2)
     let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
-    let L := tensorHsInclusion (g := g) (r := 0) (s := 0)
+    let L := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
     (∀ n, ∀ᵐ t ∂μ, range (scalarH1PiToContinuous g (P (u n t))) ⊆ K) →
     (∀ᵐ t ∂μ, range (scalarH1PiToContinuous g (P (u0 t))) ⊆ U) →

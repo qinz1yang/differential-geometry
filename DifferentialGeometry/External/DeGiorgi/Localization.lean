@@ -1,8 +1,14 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.BallScaling
-import DifferentialGeometry.External.DeGiorgi.BallExtension
-import DifferentialGeometry.External.DeGiorgi.PositivePart
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.BallScaling
+public import DifferentialGeometry.External.DeGiorgi.BallExtension
+public import DifferentialGeometry.External.DeGiorgi.PositivePart
+
+@[expose] public section
 
 /-!
 # Chapter 06: Localization Helpers
@@ -39,14 +45,17 @@ noncomputable def restrict
   coercive := ae_restrict_of_ae_restrict_of_subset hsub A.coercive
   coercive_inv := ae_restrict_of_ae_restrict_of_subset hsub A.coercive_inv
 
+omit [NeZero d] in
 @[simp] theorem restrict_a
     {Ω Ω' : Set E} (A : EllipticCoeff d Ω) (hsub : Ω' ⊆ Ω) :
     (A.restrict hsub).a = A.a := rfl
 
+omit [NeZero d] in
 @[simp] theorem restrict_lam
     {Ω Ω' : Set E} (A : EllipticCoeff d Ω) (hsub : Ω' ⊆ Ω) :
     (A.restrict hsub).lam = A.lam := rfl
 
+omit [NeZero d] in
 @[simp] theorem restrict_Λ
     {Ω Ω' : Set E} (A : EllipticCoeff d Ω) (hsub : Ω' ⊆ Ω) :
     (A.restrict hsub).Λ = A.Λ := rfl
@@ -423,6 +432,7 @@ noncomputable def MemW1pWitness.ofAeEq
             exact integral_congr_ae hcongr
     _ = -∫ x in Ω, hw.weakGrad x i * φ x := hweak
 
+omit [NeZero d] in
 theorem IsSubsolution.congr_ae
     {Ω : Set E} {A : EllipticCoeff d Ω} {u v : E → ℝ}
     (huv : u =ᵐ[volume.restrict Ω] v)
@@ -435,6 +445,7 @@ theorem IsSubsolution.congr_ae
   change bilinFormOfCoeff A hv hφw ≤ 0 at hineq
   exact hineq
 
+omit [NeZero d] in
 theorem IsSupersolution.congr_ae
     {Ω : Set E} {A : EllipticCoeff d Ω} {u v : E → ℝ}
     (huv : u =ᵐ[volume.restrict Ω] v)
@@ -447,6 +458,7 @@ theorem IsSupersolution.congr_ae
   change 0 ≤ bilinFormOfCoeff A hv hφw at hineq
   exact hineq
 
+omit [NeZero d] in
 theorem IsSolution.congr_ae
     {Ω : Set E} {A : EllipticCoeff d Ω} {u v : E → ℝ}
     (huv : u =ᵐ[volume.restrict Ω] v)
@@ -535,6 +547,7 @@ theorem IsSolution.restrict_ball
     IsSolution (A.restrict (Metric.ball_subset_closedBall.trans hsub)) u := by
   exact ⟨hu.1.restrict_ball (d := d) hΩ hr hsub, hu.2.restrict_ball (d := d) hΩ hr hsub⟩
 
+omit [NeZero d] in
 theorem IsSubsolution.sub_const_ball
     {c : E} {r : ℝ} (_hr : 0 < r)
     {A : EllipticCoeff d (Metric.ball c r)} {u : E → ℝ}
@@ -558,6 +571,7 @@ theorem IsSubsolution.sub_const_ball
   change bilinFormOfCoeff A hv hφ ≤ 0 at hineq
   exact hineq
 
+omit [NeZero d] in
 theorem IsSupersolution.sub_const_ball
     {c : E} {r : ℝ} (_hr : 0 < r)
     {A : EllipticCoeff d (Metric.ball c r)} {u : E → ℝ}
@@ -581,6 +595,7 @@ theorem IsSupersolution.sub_const_ball
   change 0 ≤ bilinFormOfCoeff A hv hφ at hineq
   exact hineq
 
+omit [NeZero d] in
 theorem IsSolution.sub_const_ball
     {c : E} {r : ℝ} (hr : 0 < r)
     {A : EllipticCoeff d (Metric.ball c r)} {u : E → ℝ}
@@ -588,6 +603,7 @@ theorem IsSolution.sub_const_ball
     IsSolution A (fun x => u x - k) := by
   exact ⟨hsol.1.sub_const_ball (d := d) hr k, hsol.2.sub_const_ball (d := d) hr k⟩
 
+omit [NeZero d] in
 theorem IsSubsolution.neg_ball
     {c : E} {r : ℝ} (_hr : 0 < r)
     {A : EllipticCoeff d (Metric.ball c r)} {u : E → ℝ}
@@ -613,6 +629,7 @@ theorem IsSubsolution.neg_ball
   rw [hsmul] at hineq
   linarith
 
+omit [NeZero d] in
 theorem IsSupersolution.neg_ball
     {c : E} {r : ℝ} (_hr : 0 < r)
     {A : EllipticCoeff d (Metric.ball c r)} {u : E → ℝ}
@@ -638,6 +655,7 @@ theorem IsSupersolution.neg_ball
   rw [hsmul] at hineq
   linarith
 
+omit [NeZero d] in
 theorem IsSolution.neg_ball
     {c : E} {r : ℝ} (hr : 0 < r)
     {A : EllipticCoeff d (Metric.ball c r)} {u : E → ℝ}

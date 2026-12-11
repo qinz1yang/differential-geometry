@@ -1,11 +1,19 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteKurosh
-import Mathlib.GroupTheory.GroupAction.Basic
+module
+
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.OrderOfElement
+public import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
+
+public section
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u v
-namespace GC.Group
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 open GraphCoveringTheory.Kurosh
 
 theorem treeVertexStabilizer_isFreeFactor {ι : Type v} (G : ι → Type u)
@@ -55,4 +63,4 @@ theorem factor_isFreeFactor_of_range_le {ι : Type} (G : ι → Type u)
   exact (intersectionFactorInH_isFreeFactor G H i 1).congr
     (MulEquiv.ofBijective f hf).symm (MulEquiv.refl H)
 
-end GC.Group
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

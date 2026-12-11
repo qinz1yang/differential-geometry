@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,10 +14,9 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
 open DifferentialGeometry.Analysis.Parabolic.Energy
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -127,8 +130,8 @@ theorem positive_rpow_reverse_holder_step
       ht.1 ht.2 ht₁b hC hD hK hmass_cont herror_cont houter_cont
       (fun s _ => localizedL2Mass_nonneg (I := I) (M := M) cutoff
         (smoothScalarSlice (I := I) g w huHalf s))
-      (fun s _ => cutoffGradientError_nonneg (I := I) (M := M) cutoff
-        (smoothScalarSlice (I := I) g w huHalf s))
+      (fun s _ => integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
+        (metric_inner_self_nonneg (I := I) (M := M) g x _)))
       (fun s _ => localizedL2Mass_nonneg (I := I) (M := M) outer
         (smoothScalarSlice (I := I) g w huHalf s))
       hmass_le herror_le

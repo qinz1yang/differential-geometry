@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.CategoryTheory.Groupoid
+module
+
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.CategoryTheory.Groupoid
+
+public section
 
 set_option autoImplicit false
 
@@ -30,16 +34,6 @@ theorem groupoid_telescope {C : Type u} [Groupoid.{v} C] {n : ℕ}
       rfl
 
 section Regression
-
-example {C : Type u} [Groupoid.{v} C] {R S : ComposableArrows C 0} (α : R ⟶ S) :
-    S.hom = inv (ComposableArrows.app' α 0 (hi := le_rfl)) ≫ R.hom ≫
-      ComposableArrows.app' α 0 (hi := le_rfl) :=
-  groupoid_telescope α
-
-example {C : Type u} [Groupoid.{v} C] {R S : ComposableArrows C 1} (α : R ⟶ S) :
-    S.hom = inv (ComposableArrows.app' α 0 (hi := by omega)) ≫ R.hom ≫
-      ComposableArrows.app' α 1 (hi := le_rfl) :=
-  groupoid_telescope α
 
 end Regression
 

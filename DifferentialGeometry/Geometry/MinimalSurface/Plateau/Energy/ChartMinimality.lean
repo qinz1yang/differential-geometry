@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartComparison
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceRange
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartLocalization
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Topology.Connected.FiniteEDistance
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartComparison
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartLocalization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
+
+public section
 
 section
 
@@ -24,8 +25,9 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [PseudoMetricSpace X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem local_chart_energy_le_of_memW01p_sub
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ι : X → M) (hιcont : Continuous ι)
@@ -80,11 +82,12 @@ theorem local_chart_energy_le_of_memW01p_sub
           (WithLp.toLp 2 (fun i => (hq i).weakGrad x j))
           (WithLp.toLp 2 (fun i => (hq i).weakGrad x j))) := by
   classical
-  let e := Complex.orthonormalBasisOneI.repr.symm
-  let ψ := fun p => Φ (L.symm p)
-  let z := fun x => L (Φ.symm (v (e (b + x))))
+  let e : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
+  let ψ : EuclideanSpace ℝ (Fin m) → M := fun p => Φ (L.symm p)
+  let z : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin m) :=
+    fun x => L (Φ.symm (v (e (b + x))))
   let P : M → EuclideanSpace ℝ (Fin m) := fun p => L (χ p • Φ.symm p)
-  let U := L.symm ⁻¹' Φ.source
+  let U : Set (EuclideanSpace ℝ (Fin m)) := L.symm ⁻¹' Φ.source
   have hU : IsOpen U := Φ.open_source.preimage L.symm.continuous
   have hψ : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 𝓘(ℝ, E) ∞ ψ U :=
     Φ.contMDiffOn_toFun.comp L.symm.contDiff.contMDiff.contMDiffOn (fun _ hx => hx)
@@ -102,7 +105,7 @@ theorem local_chart_energy_le_of_memW01p_sub
     exact interior_subset (hzK x hx)
   obtain ⟨f, hf, hfq, hfz, hfK, hgradfq⟩ :=
     exists_weak_extension_mem_set_of_memW01p_sub isOpen_ball isOpen_ball
-      (ball_subset_ball hsR.le) hz hq hqz hzKae hqK
+      (_root_.Metric.ball_subset_ball hsR.le) hz hq hqz hzKae hqK
   obtain ⟨r, hsr, hrR⟩ := exists_between hsR
   obtain ⟨R₁, hrR₁, hR₁R⟩ := exists_between hrR
   have hr : 0 < r := hs.trans hsr
@@ -121,11 +124,11 @@ theorem local_chart_energy_le_of_memW01p_sub
     have h1 : ρ (ι (V y)) = 1 := (congrArg ρ (hVeq y)).trans h1raw
     have hne : ρ (ι (V y)) ≠ 0 := by rw [h1]; exact one_ne_zero
     exact hρsupport (subset_tsupport _ hne)
-  let O := ι ⁻¹' (interior {p | χ p = 1} ∩ Φ.target)
+  let O : Set X := ι ⁻¹' (interior {p | χ p = 1} ∩ Φ.target)
   have hO : IsOpen O := (isOpen_interior.inter Φ.open_target).preimage hιcont
   have hleft (x : X) (hx : x ∈ O) : ψ (P (ι x)) = ι x := by
     have h1 : χ (ι x) = 1 := (interior_subset (s := {p : M | χ p = 1})) hx.1
-    change Φ (L.symm (L (χ (ι x) • Φ.symm (ι x)))) = ι x
+    dsimp only [ψ, P]
     rw [L.symm_apply_apply, h1, one_smul]
     exact Φ.toOpenPartialHomeomorph.right_inv hx.2
   have hcoords (y : ℂ) (hy : y ∈ ball (0 : ℂ) R) : P (ι (V y)) = z (e.symm y) := by
@@ -151,7 +154,8 @@ theorem local_chart_energy_le_of_memW01p_sub
   obtain ⟨ρ₀, hρ₀, σ, hσ, ε, hε, hcompare⟩ :=
     exists_original_energy_comparison_of_sobolev_collar_competitor g ι hι hPsmooth hPc
       hU hψ hK hKconv h0 hKsource hO hleft u hu hmin uX V (e b) huX huLip
-      hr hrR₁ (by rw [e.norm_map]; linarith) (hV.mono hS) (fun y hy => hone y (hS hy))
+      hr hrR₁ (by rw [e.norm_map]; linarith only [hR₁R, hbR]) (hV.mono hS)
+      (fun y hy => hone y (hS hy))
       (fun y hy => by
         change P (ι (V y)) ∈ interior K
         rw [hcoords y (hS hy)]
@@ -216,7 +220,7 @@ theorem local_chart_energy_le_of_memW01p_sub
     exact (hfz (notMem_subset ball_subset_closedBall hx.2)).symm
   have hle := quadratic_weakGrad_energy_le_on_ball_of_ae_eq_on_annulus hz hf hK hzKae hfK
     (pullbackMetricCoefficients g ψ) hAcont (hsr.le.trans hρ₀.1)
-    (ball_subset_ball hρR) hfg hleball
+    (_root_.Metric.ball_subset_ball hρR) hfg hleball
   have hqeq : (∑ j : Fin 2, ∫ x in ball (0 : EuclideanSpace ℝ (Fin 2)) s,
       pullbackMetricCoefficients g ψ (f x)
         (WithLp.toLp 2 (fun i => (hf i).weakGrad x j))
@@ -260,8 +264,9 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [PseudoMetricSpace X]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_local_chart_minimality_in_centered_chart
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ι : X → M) (hιcont : Continuous ι)
@@ -387,8 +392,9 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_local_chart_minimality_in_centered_chart_of_component_limit
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -437,7 +443,7 @@ theorem exists_local_chart_minimality_in_centered_chart_of_component_limit
   let eC : EMetricSpace C := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) C
   let : EMetricSpace C := eC
   let mC : MetricSpace C := EMetricSpace.toMetricSpace
-    (fun x y : C => DifferentialGeometry.Analysis.edist_ne_top_of_preconnected x y)
+    (fun x y : C => DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected x y)
   let : MetricSpace C := mC
   have hdist (x y : C) : edist x y = riemannianEDistOf g (x : M) (y : M) :=
     Metric.edistOf_restrictOpen_connCompOpen g (γ 0) x y

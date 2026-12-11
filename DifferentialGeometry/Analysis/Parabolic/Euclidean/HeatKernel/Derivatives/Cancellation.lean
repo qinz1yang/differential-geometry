@@ -1,6 +1,79 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Topology.MetricSpace.HolderNorm
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open MeasureTheory
+open scoped NNReal
+
+namespace MeasureTheory
+
+theorem norm_integral_sub_le_holder_of_integral_eq_zero {V F : Type*}
+    [NormedAddCommGroup V] [MeasureSpace V] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (K : V → ℝ)
+    {r Kc : ℝ≥0} {f : V → F} (hf : HolderWith Kc r f) (x : V)
+    (hmom : Integrable fun y => ‖y‖ ^ (r : ℝ) * ‖K y‖) :
+    ‖∫ y, K y • (f (x - y) - f x)‖ ≤
+      (Kc : ℝ) * ∫ y, ‖y‖ ^ (r : ℝ) * ‖K y‖ := by
+  have hdist : ∀ y : V, dist (x - y) x = ‖y‖ := by
+    intro y
+    rw [dist_eq_norm]
+    have h : (x - y) - x = -y := by abel
+    rw [h, norm_neg]
+  have hbound : ∀ y : V,
+      ‖K y • (f (x - y) - f x)‖ ≤
+        (Kc : ℝ) * (‖y‖ ^ (r : ℝ) * ‖K y‖) := by
+    intro y
+    have hy : ‖f (x - y) - f x‖ ≤ (Kc : ℝ) * ‖y‖ ^ (r : ℝ) := by
+      have h := hf.dist_le (x - y) x
+      rw [hdist y] at h
+      simpa only [dist_eq_norm] using h
+    calc
+      ‖K y • (f (x - y) - f x)‖ = ‖K y‖ * ‖f (x - y) - f x‖ :=
+        norm_smul _ _
+      _ ≤ ‖K y‖ * ((Kc : ℝ) * ‖y‖ ^ (r : ℝ)) :=
+        mul_le_mul_of_nonneg_left hy (norm_nonneg _)
+      _ = (Kc : ℝ) * (‖y‖ ^ (r : ℝ) * ‖K y‖) := by ring
+  calc
+    ‖∫ y, K y • (f (x - y) - f x)‖
+        ≤ ∫ y, (Kc : ℝ) * (‖y‖ ^ (r : ℝ) * ‖K y‖) :=
+      norm_integral_le_of_norm_le (hmom.const_mul (Kc : ℝ))
+        (Filter.Eventually.of_forall hbound)
+    _ = (Kc : ℝ) * ∫ y, ‖y‖ ^ (r : ℝ) * ‖K y‖ :=
+      integral_const_mul _ _
+
+theorem integral_smul_eq_integral_smul_sub_of_integral_eq_zero {V F : Type*}
+    [NormedAddCommGroup V] [MeasureSpace V]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    (K : V → ℝ) (hK : Integrable K) (hK0 : ∫ y, K y = 0)
+    (f : V → F) (x : V) (hcancel : Integrable fun y => K y • (f (x - y) - f x)) :
+    ∫ y, K y • f (x - y) = ∫ y, K y • (f (x - y) - f x) := by
+  have hconst : Integrable fun y => K y • f x := hK.smul_const (f x)
+  calc
+    (∫ y, K y • f (x - y)) = ∫ y, (K y • (f (x - y) - f x) + K y • f x) := by
+      apply integral_congr_ae
+      filter_upwards with y
+      rw [smul_sub, sub_add_cancel]
+    _ = (∫ y, K y • (f (x - y) - f x)) + ∫ y, K y • f x :=
+      integral_add hcancel hconst
+    _ = ∫ y, K y • (f (x - y) - f x) := by
+      rw [integral_smul_const, hK0, zero_smul, add_zero]
+
+end MeasureTheory
+
+end
+
+end
 
 noncomputable section
 
@@ -168,12 +241,12 @@ theorem integral_heatD2Half {t : ℝ} (ht : 0 < t) :
   simp only [smul_eq_mul]
   field_simp [hr.ne']
 
-def heatScale34 (t : ℝ) : ℝ :=
+def heatScaleThreeQuartersInv (t : ℝ) : ℝ :=
   t ^ (-(3 : ℝ) / 4)
 
-theorem heatScale34_eq {t : ℝ} (ht : 0 < t) :
-    t⁻¹ * Real.sqrt (heatScale t) = heatScale34 t := by
-  unfold heatScale34 heatScale
+theorem heatScaleThreeQuartersInv_eq {t : ℝ} (ht : 0 < t) :
+    t⁻¹ * Real.sqrt (heatScale t) = heatScaleThreeQuartersInv t := by
+  unfold heatScaleThreeQuartersInv heatScale
   rw [Real.sqrt_eq_rpow, Real.sqrt_eq_rpow, ← Real.rpow_neg_one,
     ← Real.rpow_mul ht.le, ← Real.rpow_add ht]
   congr 1
@@ -190,9 +263,9 @@ theorem heatD2_half_bound {t : ℝ} (ht : 0 < t) (v w x : V) :
       mul_le_mul_of_nonneg_right (heatD2_bound ht v w x) (Real.sqrt_nonneg _)
     _ = ‖v‖ * ‖w‖ * (Real.sqrt ‖x‖ * heatD2Maj t x) := by ring
 
-theorem integral_halfD2 {t : ℝ} (ht : 0 < t) (v w : V) :
+theorem integral_secondDerivative_sqrt_le {t : ℝ} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2 t v w x‖ * Real.sqrt ‖x‖) ≤
-      ‖v‖ * ‖w‖ * heatScale34 t * heatC2Half V := by
+      ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := by
   have hmajor : Integrable
       (fun x : V => (‖v‖ * ‖w‖) * heatD2Half t x) :=
     (heatD2Half_int (V := V) ht).const_mul _
@@ -213,8 +286,8 @@ theorem integral_halfD2 {t : ℝ} (ht : 0 < t) (v w : V) :
     _ = (‖v‖ * ‖w‖) *
         (t⁻¹ * Real.sqrt (heatScale t) * heatC2Half V) := by
       rw [integral_const_mul, integral_heatD2Half ht]
-    _ = ‖v‖ * ‖w‖ * heatScale34 t * heatC2Half V := by
-      rw [heatScale34_eq ht]
+    _ = ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := by
+      rw [heatScaleThreeQuartersInv_eq ht]
       ring
 
 end HalfMoment
@@ -304,39 +377,55 @@ theorem heatD2Convolution_eq_cancel {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
     {f : V → F} (hf : HolderWith K (1 / 2 : ℝ≥0) f)
     (v w x : V) :
     heatD2Convolution t v w f x = heatD2Cancel t v w f x := by
-  have hcancel := heatD2Cancel_int ht hf v w x
-  have hconst := (heatD2_int ht v w).smul_const (f x)
-  unfold heatD2Convolution heatD2Cancel
-  calc
-    (∫ y : V, heatD2 t v w y • f (x - y)) =
-        ∫ y : V, heatD2 t v w y • (f (x - y) - f x) +
-          heatD2 t v w y • f x := by
-      apply integral_congr_ae
-      filter_upwards with y
-      simp only [smul_sub, sub_add_cancel]
-    _ = (∫ y : V, heatD2 t v w y • (f (x - y) - f x)) +
-          ∫ y : V, heatD2 t v w y • f x := integral_add hcancel hconst
-    _ = ∫ y : V, heatD2 t v w y • (f (x - y) - f x) := by
-      rw [integral_smul_const, integral_heatD2_zero ht, zero_smul, add_zero]
+  simpa only [heatD2Convolution, heatD2Cancel] using
+    MeasureTheory.integral_smul_eq_integral_smul_sub_of_integral_eq_zero
+      (K := fun y => heatD2 t v w y) (heatD2_int ht v w)
+      (integral_heatD2_zero ht v w) f x (heatD2Cancel_int ht hf v w x)
 
 omit [CompleteSpace F] in
 theorem heatD2Cancel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
     {f : V → F} (hf : HolderWith K (1 / 2 : ℝ≥0) f)
     (v w x : V) :
     ‖heatD2Cancel t v w f x‖ ≤
-      ‖v‖ * ‖w‖ * (K : ℝ) * heatScale34 t * heatC2Half V := by
-  unfold heatD2Cancel
+      ‖v‖ * ‖w‖ * (K : ℝ) * heatScaleThreeQuartersInv t * heatC2Half V := by
+  have hmom : Integrable
+      fun y : V => ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * ‖heatD2 t v w y‖ := by
+    refine ((heatD2Half_int (V := V) ht).const_mul (‖v‖ * ‖w‖)).mono' ?_ ?_
+    · apply Continuous.aestronglyMeasurable
+      have h1 : Continuous fun y : V => ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) :=
+        (Real.continuous_rpow_const (by positivity)).comp continuous_norm
+      have h2 : Continuous fun y : V => ‖heatD2 t v w y‖ := by
+        unfold heatD2 baseD2 baseHeat baseHeatMass heatScale
+        fun_prop
+      exact h1.mul h2
+    · filter_upwards with y
+      rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg
+        (Real.rpow_nonneg (norm_nonneg _) _) (norm_nonneg _))]
+      have hsqrt : ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) = Real.sqrt ‖y‖ := by
+        rw [Real.sqrt_eq_rpow]
+        norm_num
+      rw [hsqrt, mul_comm]
+      exact heatD2_half_bound ht v w y
+  have hmain := MeasureTheory.norm_integral_sub_le_holder_of_integral_eq_zero
+    (K := fun y => heatD2 t v w y) (r := 1 / 2) (Kc := K) hf x hmom
   calc
-    ‖∫ y : V, heatD2 t v w y • (f (x - y) - f x)‖
-        ≤ ∫ y : V, (‖v‖ * ‖w‖ * (K : ℝ)) * heatD2Half t y :=
-      norm_integral_le_of_norm_le
-        ((heatD2Half_int (V := V) ht).const_mul _)
-        (Filter.Eventually.of_forall fun y => cancel_bound ht hf v w x y)
-    _ = (‖v‖ * ‖w‖ * (K : ℝ)) *
-        (t⁻¹ * Real.sqrt (heatScale t) * heatC2Half V) := by
-      rw [integral_const_mul, integral_heatD2Half ht]
-    _ = ‖v‖ * ‖w‖ * (K : ℝ) * heatScale34 t * heatC2Half V := by
-      rw [heatScale34_eq ht]
+    ‖heatD2Cancel t v w f x‖ =
+        ‖∫ y : V, heatD2 t v w y • (f (x - y) - f x)‖ := by
+      simp only [heatD2Cancel]
+    _ ≤ (K : ℝ) * ∫ y : V, ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * ‖heatD2 t v w y‖ :=
+      hmain
+    _ ≤ (K : ℝ) * (‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V) := by
+      gcongr
+      calc
+        (∫ y : V, ‖y‖ ^ ((1 / 2 : ℝ≥0) : ℝ) * ‖heatD2 t v w y‖) =
+            ∫ y : V, ‖heatD2 t v w y‖ * Real.sqrt ‖y‖ := by
+          apply integral_congr_ae
+          filter_upwards with y
+          rw [Real.sqrt_eq_rpow]
+          norm_num
+          ring
+        _ ≤ ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := integral_secondDerivative_sqrt_le ht v w
+    _ = ‖v‖ * ‖w‖ * (K : ℝ) * heatScaleThreeQuartersInv t * heatC2Half V := by
       ring
 
 end CancelOperator

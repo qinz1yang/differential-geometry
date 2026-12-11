@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+
+public section
 
 noncomputable section
-open Bundle Manifold Set Filter
+open Bundle Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 lemma ContMDiffAt.add_tangentBundleAlong {γ : ℝ → M}
     {V W : ∀ t, TangentSpace I (γ t)} {t : ℝ} {n : WithTop ℕ∞}
@@ -23,7 +25,7 @@ lemma ContMDiffAt.add_tangentBundleAlong {γ : ℝ → M}
       (TotalSpace.mk' E (γ s) (W s) : TangentBundle I M)) t) :
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent n (fun s =>
       (TotalSpace.mk' E (γ s) (V s + W s) : TangentBundle I M)) t := by
-  rw [Bundle.contMDiffAt_totalSpace] at hV hW ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hV hW ⊢
   refine ⟨hV.1, ?_⟩
   let e := trivializationAt E (TangentSpace I) (γ t)
   apply (hV.2.add hW.2).congr_of_eventuallyEq
@@ -33,7 +35,6 @@ lemma ContMDiffAt.add_tangentBundleAlong {γ : ℝ → M}
   exact (e.linear ℝ hs).map_add (V s) (W s)
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless]
-
 
 lemma parallel_field_eq_section (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ) {L : ℝ} (hL : 0 < L)
@@ -107,4 +108,4 @@ theorem exists_smooth_endpoint_interpolation (g : SmoothRiemannianMetric I M)
       parallelTransportSectionOnIcc_smul g γ hγ2 hL _ _ ht,
       hVe t ht, hQe t ht]
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

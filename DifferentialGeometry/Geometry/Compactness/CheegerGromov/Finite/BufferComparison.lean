@@ -1,26 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+module
 
-/-!
-# Fixed-tolerance comparison on a compact buffer (LFR14 data, LFR20 last paragraph)
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
 
-Blueprint LFR20 (master207A:26404–26406, proof step 5 at A:26516–26525): "the model embedding can
-additionally meet any prescribed positive finite-buffer `C^{K-1}` metric and pointed-distance
-comparison tolerance". The finite Cheeger–Gromov limits of the tree (LFR14/LFR16) deliver the
-metric convergence chart by chart: for every chart centre `x` of the limit `N` and every compact
-`L' ⊆ (extChartAt x).target`, `MapCPConvergenceOn L' m` of the pulled-back coefficients
-`pullbackMetricCoefficients gᵢ (jᵢ ∘ (extChartAt x)⁻¹)` to `chartCoeff G x`. This file turns that
-predicate, at a FIXED tolerance `ε`, into one tail on a compact buffer:
-
-* `exists_finite_chart_patches`: a compact set `B` of a boundaryless finite-dimensional charted
-  space is covered by the interiors of finitely many compact chart patches `L x ⊆ target`;
-* `eventually_buffer_chart_comparison`: with the exhaustion and chart convergence of LFR14, for
-  every compact `B` and `ε > 0` there is such a finite family (chosen before the tail) and one tail
-  on which `B` and all the patches lie in the sources and every coefficient difference of order
-  `≤ m` is at most `ε` on every patch;
-* `eventually_abs_dist_sub_lt_of_isBounded`: the pointed distance comparison on a bounded buffer.
--/
+public section
 
 set_option autoImplicit false
 
@@ -29,9 +12,9 @@ noncomputable section
 open Bundle Set Filter Metric Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 section Patches
 
@@ -39,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-/-- **A finite atlas of compact chart patches over a compact set.** -/
 theorem exists_finite_chart_patches {B : Set N} (hB : IsCompact B) :
     ∃ (S : Finset N) (L : N → Set E),
       (∀ x ∈ S, IsCompact (L x) ∧ L x ⊆ (extChartAt I x).target) ∧
@@ -74,14 +56,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {X : ℕ → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
   [∀ i, IsManifold I ∞ (X i)]
 
-/-- **LFR14's chart convergence at a fixed tolerance on a compact buffer.** The finite family of
-patches depends only on `N` and `B`; the tail is chosen after it. -/
 theorem eventually_buffer_chart_comparison (g : ∀ i, SmoothRiemannianMetric I (X i)) {n : ℕ∞ω}
     (G : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _)) {K : ℕ}
     (j : ∀ i, PartialDiffeomorph I I N (X i) K) {m : ℕ}
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hconv : ∀ (x : N) (L' : Set E), IsCompact L' → L' ⊆ (extChartAt I x).target →
-      MapCPConvergenceOn L' m
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' m
         (fun i => pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ (extChartAt I x).symm))
         (chartCoeff G x))
     {B : Set N} (hB : IsCompact B) {ε : ℝ} (hε : 0 < ε) :
@@ -91,7 +71,7 @@ theorem eventually_buffer_chart_comparison (g : ∀ i, SmoothRiemannianMetric I 
         extChartAt I x' x ∈ interior (L x')) ∧
       ∀ᶠ i in atTop, B ⊆ (j i).source ∧ ∀ x ∈ S,
         (extChartAt I x).symm '' L x ⊆ (j i).source ∧
-        ∀ k ≤ m, ∀ y ∈ L x, mapDerivNorm k
+        ∀ k ≤ m, ∀ y ∈ L x, Analysis.Calculus.MapConvergence.mapDerivNorm k
           (pullbackMetricCoefficients (g i) ((j i : N → X i) ∘ (extChartAt I x).symm))
           (chartCoeff G x) y ≤ ε := by
   obtain ⟨S, L, hL, hcov⟩ := exists_finite_chart_patches (I := I) hB
@@ -104,7 +84,6 @@ theorem eventually_buffer_chart_comparison (g : ∀ i, SmoothRiemannianMetric I 
 
 end Eventual
 
-/-- **Pointed distance comparison on a bounded buffer.** -/
 theorem eventually_abs_dist_sub_lt_of_isBounded {N : Type*} [PseudoMetricSpace N]
     {X : ℕ → Type*} [∀ i, PseudoMetricSpace (X i)] (f : ∀ i, N → X i) (q : N)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
@@ -115,4 +94,4 @@ theorem eventually_abs_dist_sub_lt_of_isBounded {N : Type*} [PseudoMetricSpace N
   filter_upwards [hdist R ε hε] with i hi x hx y hy
   exact hi x (hR hx) y (hR hy)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

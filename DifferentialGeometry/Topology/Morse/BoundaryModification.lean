@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
-import DifferentialGeometry.Topology.Morse.CriticalPoint
-import DifferentialGeometry.Topology.Manifold.FunctionExtension
-import DifferentialGeometry.Bundle.TangentSpace
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Analysis.Calculus.TangentCone.Pi
-import Mathlib.Analysis.Calculus.TangentCone.Real
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Analysis.Calculus.TangentCone.Pi
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Topology.Manifold.FunctionExtension
+public import DifferentialGeometry.Topology.Morse.BoundaryPerturbation
+public import DifferentialGeometry.Geometry.Manifold.Boundary.HalfSpaceCalculus
+
+public section
 
 open scoped ContDiff Manifold Topology
 
@@ -32,24 +36,6 @@ private theorem mem_interior_iff_pos_of_halfspace_chart
     U.isOpen.isOpenMap_subtype_val.preimage_interior_eq_interior_preimage continuous_subtype_val D
   rw [hU, hset,
     ← ho.preimage_interior_eq_interior_preimage hq (Ici 0), interior_Ici]
-
-open Set in
-private theorem fderiv_eq_of_eqOn_halfspace
-    {n : ℕ} {F G : (Fin (n + 1) → ℝ) → ℝ}
-    {V : Set (Fin (n + 1) → ℝ)} {x : Fin (n + 1) → ℝ}
-    (hV : IsOpen V) (hxV : x ∈ V) (hx : 0 ≤ x 0)
-    (hF : DifferentiableAt ℝ F x) (hG : DifferentiableAt ℝ G x)
-    (heq : EqOn F G (V ∩ {z | 0 ≤ z 0})) :
-    fderiv ℝ F x = fderiv ℝ G x := by
-  have hu : UniqueDiffOn ℝ {z : Fin (n + 1) → ℝ | 0 ≤ z 0} := by
-    simpa only [Set.pi, mem_singleton_iff, forall_eq, mem_Ici] using
-      (UniqueDiffOn.pi (I := ({0} : Set (Fin (n + 1))))
-        (s := fun _ : Fin (n + 1) => Ici (0 : ℝ))
-        (fun _ _ => uniqueDiffOn_Ici 0))
-  have hs : UniqueDiffWithinAt ℝ (V ∩ {z | 0 ≤ z 0}) x := by
-    simpa only [inter_comm] using (hu x hx).inter (hV.mem_nhds hxV)
-  rw [← fderivWithin_eq_fderiv hs hF, ← fderivWithin_eq_fderiv hs hG]
-  exact fderivWithin_congr' heq ⟨hxV, hx⟩
 
 private theorem mfderiv_eq_of_halfspace_chart
     {n : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -80,7 +66,14 @@ private theorem mfderiv_eq_of_halfspace_chart
     have hm := hmodel (c.symm ⟨z, hz.1⟩) (by
       simpa only [c.apply_symm_apply, Set.mem_ofPred_eq] using hz.2)
     simpa only [f, c.apply_symm_apply] using hm
-  have hder := fderiv_eq_of_eqOn_halfspace V.isOpen (c x).property hx hGdiff
+  have hL : (ContinuousLinearMap.proj (0 : Fin (n + 1)) :
+      (Fin (n + 1) → ℝ) →L[ℝ] ℝ) ≠ 0 := by
+    intro h
+    have h1 := congrArg (fun L : (Fin (n + 1) → ℝ) →L[ℝ] ℝ => L (Fin.cons 1 0)) h
+    simp only [zero_apply] at h1
+    norm_num at h1
+  have hder := DifferentialGeometry.Manifold.fderiv_eq_of_eqOn_halfspace
+    (ContinuousLinearMap.proj (0 : Fin (n + 1))) hL V.isOpen (c x).property hx hGdiff
     (hF.differentiable (by simp) (c x).val) heq
   change mfderiv 𝓘(ℝ, Fin (n + 1) → ℝ) 𝓘(ℝ) f (c x) = _
   rw [← hGeq]

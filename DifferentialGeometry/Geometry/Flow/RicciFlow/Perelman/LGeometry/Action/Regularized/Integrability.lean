@@ -1,21 +1,22 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -27,25 +28,25 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b := by
   classical
   obtain ⟨t, ht0, htmono, ⟨m, hm⟩, hchart⟩ :=
-    DifferentialGeometry.Geometry.exists_chart_subdivision (H := H) hab halpha.continuousOn
+    DifferentialGeometry.Topology.Manifold.CurveChart.exists_chart_subdivision (H := H) hab halpha.continuousOn
   have hseg (n : Nat) : (t n : Real) ≤ t (n + 1) :=
     htmono (Nat.le_succ n)
   have hkinPiece (n : Nat) : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
-          (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+        (S.metric (T - s ^ 2)).inner (alpha s)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
       volume (t n) (t (n + 1)) := by
     obtain ⟨p, hsrc⟩ := hchart n
     have hshift : MapsTo (fun r : Real ↦ (t n : Real) + r)
@@ -81,8 +82,8 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
           hs.2.trans (t (n + 1)).property.2⟩
   have hkin : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
-          (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s))
+        (S.metric (T - s ^ 2)).inner (alpha s)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s))
       volume a b := by
     have ht0' : (t 0 : Real) = a := by
       simpa only using congrArg Subtype.val ht0
@@ -102,9 +103,9 @@ theorem intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one
   with_unfolding_all exact hkin.add hpot
 
 theorem intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b) (alpha : Real → M)
     (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc a b))
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
@@ -121,11 +122,11 @@ theorem intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one
   have hhalf : IntervalIntegrable
       (fun s ↦ (1 / 2 : Real) * lRegularizedSpeedSq S T alpha s) volume a b := by
     change IntervalIntegrable (fun s ↦ (1 / 2 : Real) *
-      (S.base.metric (T - s ^ 2)).inner (alpha s)
-        (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) volume a b
+      (S.metric (T - s ^ 2)).inner (alpha s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) volume a b
     rw [show (fun s ↦ (1 / 2 : Real) *
-        (S.base.metric (T - s ^ 2)).inner (alpha s)
-          (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) =
+        (S.metric (T - s ^ 2)).inner (alpha s)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)) =
       (fun s ↦ lRegularizedLagrangian S T alpha s -
         2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)) by
       funext s
@@ -139,24 +140,4 @@ theorem intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one
 
 end
 
-section
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-variable {H : Type uH} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (g : SmoothRiemannianMetric I M) (alpha : Real → M)
-    (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
-    (a b : Real) :
-    IntegrableOn
-      (fun s ↦ g.inner (alpha s) (lVelocity (I := I) alpha s)
-        (lVelocity (I := I) alpha s)) (Icc a b) :=
-  Geometry.Riemannian.integrableOn_inner_mfderiv_self_of_contMDiffOn g halpha.contMDiffOn
-
-end
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Kinetic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ActionIntegrability
+module
+
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.CompactCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Kinetic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ActionIntegrability
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bornology Bundle Set MeasureTheory
-open scoped ContDiff Manifold Topology
+open Bornology _root_.Bundle Set MeasureTheory
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
 
 universe u uE uH
 
@@ -24,25 +27,25 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] in
 theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     (Z : Nat → TangentSpace I x) (B : Nat → Real)
     (R A : Real) (hB : ∀ n, 0 < B n) (hBR : ∀ n, B n ≤ R)
     (hslab : Set.Icc (T - R ^ 2) T ⊆ D.regular)
-    (hdom : ∀ n, B n ∈ lRegularizedDomain S T x (Z n))
+    (hdom : ∀ n, B n ∈ lRegularizedDomain S D T x (Z n))
     (hact : ∀ n,
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 (B n) ≤ A * B n) :
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 (B n) ≤ A * B n) :
     Bornology.IsBounded (Set.range Z) := by
   have hR : 0 ≤ R := (hB 0).le.trans (hBR 0)
   obtain ⟨Cg, hCg, hgrad⟩ := lGrad_bound (I := I) S hS hslab
   obtain ⟨Cr, hCr, hric⟩ := lRicci_bound (I := I) S hS hslab
   let C : Real := max Cg Cr
   have hC : 0 ≤ C := hCg.trans (le_max_left Cg Cr)
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   obtain ⟨Cp, hpot⟩ := exists_uniform_lower_bound_lRegularizedPotential (I := I) S hSc T 0 R (by
     intro s hs
     have hsI : s ∈ Set.Icc (0 : Real) R := by
@@ -58,13 +61,13 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
     positivity
   have he : 0 < e := Real.exp_pos _
   have hmetric : ∀ n,
-      4 * (S.base.metric T).inner x (Z n) (Z n) ≤ e * c := by
+      4 * (S.metric T).inner x (Z n) (Z n) ≤ e * c := by
     intro n
     let b : Real := B n
-    let alpha : Real → M := lRegularizedCurve S T x (Z n)
+    let alpha : Real → M := lRegularizedCurve S D T x (Z n)
     have hb : 0 < b := hB n
     have hbR : b ≤ R := hBR n
-    have halpha : IsLRegularizedCurveOn S T alpha (Set.Icc (0 : Real) b) x (Z n) := by
+    have halpha : IsLRegularizedCurveOn S D T alpha (Set.Icc (0 : Real) b) x (Z n) := by
       simpa only [alpha, Set.uIcc_of_le hb.le] using
         lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x (Z n) hb (hdom n)
     have hback : ∀ s ∈ Set.Icc (0 : Real) b,
@@ -98,12 +101,12 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
       (2 * (A + |Cp|) * b) hb le_rfl le_rfl hC halpha
       (fun s hs ↦ by
         have h := hgrad (T - s ^ 2) (hback s hs) (alpha s)
-            (lVelocity (I := I) alpha s)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
         exact h.trans (mul_le_mul_of_nonneg_right (le_max_left Cg Cr)
           (Real.sqrt_nonneg _)))
       (fun s hs ↦ by
         have h := hric (T - s ^ 2) (hback s hs) (alpha s)
-            (lVelocity (I := I) alpha s)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s)
         exact h.trans (mul_le_mul_of_nonneg_right (le_max_right Cg Cr)
           (lRegularizedSpeedSq_nonneg (I := I) S T alpha s))) hkin
     let d : Real := 1 + 2 * C * b ^ 2
@@ -138,10 +141,10 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
       have hscaled :
           0 ≤ Real.exp ((1 + 2 * C * b ^ 2 + 4 * C * b) * b) *
             (2 * (A + |Cp|) + d / k) := by
-        have hleft : 0 ≤ 4 * b * (S.base.metric T).inner x (Z n) (Z n) :=
+        have hleft : 0 ≤ 4 * b * (S.metric T).inner x (Z n) (Z n) :=
           mul_nonneg (mul_nonneg (by norm_num) hb.le)
             (metric_inner_self_nonneg (I := I) (M := M)
-              (S.base.metric T) x (Z n))
+              (S.metric T) x (Z n))
         have hraw := hleft.trans hinit
         have hfact :
             0 ≤ Real.exp ((1 + 2 * C * b ^ 2 + 4 * C * b) * b) *
@@ -170,10 +173,10 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
       dsimp only [c]
       nlinarith [le_abs_self A, hratio]
     have hscaled :
-        4 * b * (S.base.metric T).inner x (Z n) (Z n) ≤
+        4 * b * (S.metric T).inner x (Z n) (Z n) ≤
           e * (b * c) := by
       calc
-        4 * b * (S.base.metric T).inner x (Z n) (Z n) ≤
+        4 * b * (S.metric T).inner x (Z n) (Z n) ≤
             Real.exp ((1 + 2 * C * b ^ 2 + 4 * C * b) * b) *
               (2 * (A + |Cp|) * b +
                 b * ((1 + 2 * C * b ^ 2) /
@@ -188,16 +191,16 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
           exact mul_le_mul_of_nonneg_left
             (mul_le_mul_of_nonneg_left htermLe hb.le) he.le
     have hscaled' :
-        b * (4 * (S.base.metric T).inner x (Z n) (Z n)) ≤
+        b * (4 * (S.metric T).inner x (Z n) (Z n)) ≤
           b * (e * c) := by
       calc
-        b * (4 * (S.base.metric T).inner x (Z n) (Z n)) =
-            4 * b * (S.base.metric T).inner x (Z n) (Z n) := by ring
+        b * (4 * (S.metric T).inner x (Z n) (Z n)) =
+            4 * b * (S.metric T).inner x (Z n) (Z n) := by ring
         _ ≤ e * (b * c) := hscaled
         _ = b * (e * c) := by ring
     exact (mul_le_mul_iff_of_pos_left hb).mp hscaled'
   let q : Real := e * c
-  let g := S.base.metric T
+  let g := S.metric T
   let a : Real := metricCoerciveConst (I := I) g x
   have ha : 0 < a := metricCoerciveConst_pos (I := I) g x
   let L : Real := Real.sqrt (q / (4 * a))
@@ -220,4 +223,4 @@ theorem isBounded_range_initialVector_of_lRegularizedAction_le_mul_parameter
   obtain ⟨n, rfl⟩ := hz
   simpa only [Metric.mem_closedBall, dist_zero_right] using hnorm n
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

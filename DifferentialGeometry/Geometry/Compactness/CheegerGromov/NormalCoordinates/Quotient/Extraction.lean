@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Metric
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.BoundedImage
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.TransitionCompatibility
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Topology
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Smooth
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceDiffeomorphs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceImage
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.TransitionCompatibility
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.BoundedImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Metric
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceDiffeomorphs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.SourceImage
+
+public section
 
 section
 
@@ -12,14 +14,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -27,22 +29,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_finite_pointed_buffered_smooth_transition_quotient
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k, ConnectedSpace (X.obj k).M)
     {R r η : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hη : 0 < η)
     (hjets : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint R p C)
     (hinj : ∀ᶠ k in atTop, ∀ x : (X.obj k).M,
       riemannianEDistOf (I := I) (X.obj k).metric (X.obj k).basepoint x ≤
-        ENNReal.ofReal r → HasInjRadiusAt (I := I) (X.obj k) x η) :
+        ENNReal.ofReal r → CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x η) :
     letI : ∀ k, RiemannianBundle (fun x : (X.obj k).M => TangentSpace I x) :=
       fun k => (X.obj k).riemBundle (I := I)
     letI : ∀ k, (x : (X.obj k).M) → InnerProductSpace ℝ (TangentSpace I x) :=
@@ -53,7 +55,7 @@ theorem exists_finite_pointed_buffered_smooth_transition_quotient
     letI : ∀ k, EMetricSpace (X.obj k).M := fun k => (X.obj k).emetricSpace (I := I)
     letI : ∀ k, IsRiemannianManifold I (X.obj k).M := fun _ => ⟨fun _ _ => rfl⟩
     letI : ∀ k, CompleteSpace (X.obj k).M :=
-      fun k => MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      fun k => CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
     let hEnorm : ∀ k (x : (X.obj k).M) (v : TangentSpace I x),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner x v v)) := by
       intro k x v
@@ -73,13 +75,13 @@ theorem exists_finite_pointed_buffered_smooth_transition_quotient
               (X.obj (phi k)).basepoint y ≤ ENNReal.ofReal r →
             ∃ i, y ∈ (charts i k).hom '' Metric.ball (0 : E) (ρ / 10)) ∧
           (∀ i k, ∀ z ∈ Metric.ball (0 : E) ρ, ∀ v : E,
-            (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I)
+            (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I)
                 (X.obj (phi k)).metric (hEnorm (phi k)) (c i k) z v v ∧
-              intrinsicFrameMetric (I := I) (X.obj (phi k)).metric
+              Coordinates.intrinsicFrameMetric (I := I) (X.obj (phi k)).metric
                 (hEnorm (phi k)) (c i k) z v v ≤ 2 * ‖v‖ ^ 2) ∧
           (∀ i, ContDiffOn ℝ (⊤ : ℕ∞) (gInf i) (Metric.ball 0 ρ) ∧
-            MapCInfConvergenceOnCompacts (Metric.ball 0 ρ)
-              (fun k => intrinsicFrameMetric (I := I) (X.obj (phi k)).metric
+            Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 ρ)
+              (fun k => Coordinates.intrinsicFrameMetric (I := I) (X.obj (phi k)).metric
                 (hEnorm (phi k)) (c i k)) (gInf i) ∧
             (∀ z ∈ Metric.ball 0 ρ, ∀ v w, gInf i z v w = gInf i z w v) ∧
             (∀ z ∈ Metric.ball 0 ρ, ∀ v,
@@ -98,12 +100,12 @@ theorem exists_finite_pointed_buffered_smooth_transition_quotient
             ∃ Jinf Jbarinf : {a : Fin (N + 1) × Fin (N + 1) // near a.1 a.2 = true} → E → E,
               ∃ htrans : ∀ a, ContDiffOn ℝ (⊤ : ℕ∞) (Jinf a) (Metric.ball (0 : E) (ρ / 2)) ∧
                 ContDiffOn ℝ (⊤ : ℕ∞) (Jbarinf a) (Metric.ball (0 : E) (ρ / 2)) ∧
-                MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
+                Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
                   (fun k => ((charts a.1.1 k).toNormalBallChart
                     (X.obj (phi k)).metric (hEnorm (phi k)) (c a.1.1 k) hρ).transition
                     ((charts a.1.2 k).toNormalBallChart
                       (X.obj (phi k)).metric (hEnorm (phi k)) (c a.1.2 k) hρ)) (Jinf a) ∧
-                MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
+                Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
                   (fun k => ((charts a.1.2 k).toNormalBallChart
                     (X.obj (phi k)).metric (hEnorm (phi k)) (c a.1.2 k) hρ).transition
                     ((charts a.1.1 k).toNormalBallChart
@@ -114,7 +116,7 @@ theorem exists_finite_pointed_buffered_smooth_transition_quotient
                   Jbarinf a z ∈ Metric.ball (0 : E) (ρ / 2) → Jinf a (Jbarinf a z) = z) ∧
                 (∀ z ∈ Metric.ball (0 : E) (ρ / 2),
                   Jinf a z ∈ Metric.ball (0 : E) ρ →
-                    gInf a.1.1 z = pullbackForm
+                    gInf a.1.1 z = Analysis.Calculus.MapConvergence.pullbackForm
                       (gInf a.1.2 (Jinf a z), fderiv ℝ (Jinf a) z)),
               let hclass : ∀ i j, ∀ᶠ k in atTop,
                   (near i j = true → edist (c i k) (c j k) < ENNReal.ofReal (ρ / 4)) ∧
@@ -166,11 +168,11 @@ theorem exists_finite_pointed_buffered_smooth_transition_quotient
   let : ∀ k, EMetricSpace (X.obj k).M := fun k => (X.obj k).emetricSpace (I := I)
   let : ∀ k, IsRiemannianManifold I (X.obj k).M := fun _ => ⟨fun _ _ => rfl⟩
   let : ∀ k, CompleteSpace (X.obj k).M :=
-    fun k => MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    fun k => CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   intro hEnorm
   obtain ⟨ρ, hρ, hρR, N, phi, hphi, c, charts, gInf, hbase, hc, hcover, hell, hmetric,
     near, hnear, hfar, Jinf, Jbarinf, htrans⟩ :=
-    exists_finite_pointed_covering_intrinsicBallChart_buffered_compatible_metric_transition_limits
+    NormalCoordinates.Metric.exists_finite_pointed_covering_intrinsicBallChart_buffered_compatible_metric_transition_limits
       X hcomplete hconn hr hrR hη hjets hinj
   refine ⟨ρ, hρ, hρR, N, phi, hphi, c, charts, gInf, hbase, hc, hcover, hell, hmetric,
     near, hnear, hfar, Jinf, Jbarinf, htrans, ?_⟩
@@ -180,7 +182,9 @@ theorem exists_finite_pointed_buffered_smooth_transition_quotient
     IntrinsicBallChart.transitionGlueCore_subset_compactCore _ _ _ _ _ _ _ _ _ _,
     IntrinsicBallChart.isCompact_closure_transitionGlueCore _ _ _ _ _ _ _ _ _ _,
     IntrinsicBallChart.zero_mem_transitionGlueCore _ _ _ _ _ _ _ _ _ _ (ULift.up 0),
-    IntrinsicBallChart.finiteBufferedTransitionGlueData_t2Space _ _ _ _ _ _ _ _ _ _,
+    (by
+      unfold IntrinsicBallChart.finiteBufferedTransitionGlueData
+      exact IntrinsicBallChart.bufferedTransitionGlueData_t2Space _ _ _ _ _ _ _ _ _ _),
     IntrinsicBallChart.finiteBufferedTransitionGlueData_secondCountableTopology _ _ _ _ _ _ _ _ _ _,
     rfl, ?_, ?_⟩
   · exact IntrinsicBallChart.pointed_intrinsic_chart_zero
@@ -190,7 +194,7 @@ theorem exists_finite_pointed_buffered_smooth_transition_quotient
     exact IntrinsicBallChart.exists_smooth_atlas_bufferedTransitionGlueData
       _ _ _ _ _ _ _ _ _ _ (fun a => (htrans ⟨(a.1.1.down, a.1.2.down), a.2⟩).1)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient
 
 end
 
@@ -202,14 +206,14 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -217,22 +221,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_injectivity
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k, ConnectedSpace (X.obj k).M)
     {R r η : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hη : 0 < η)
     (hjets : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint R p C)
     (hinj : ∀ᶠ k in atTop, ∀ x : (X.obj k).M,
       riemannianEDistOf (I := I) (X.obj k).metric (X.obj k).basepoint x ≤
-        ENNReal.ofReal r → HasInjRadiusAt (I := I) (X.obj k) x η) :
+        ENNReal.ofReal r → CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x η) :
     letI : ∀ k, RiemannianBundle (fun x : (X.obj k).M => TangentSpace I x) :=
       fun k => (X.obj k).riemBundle (I := I)
     letI : ∀ k, (x : (X.obj k).M) → InnerProductSpace ℝ (TangentSpace I x) :=
@@ -243,7 +247,7 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
     letI : ∀ k, EMetricSpace (X.obj k).M := fun k => (X.obj k).emetricSpace (I := I)
     letI : ∀ k, IsRiemannianManifold I (X.obj k).M := fun _ => ⟨fun _ _ => rfl⟩
     letI : ∀ k, CompleteSpace (X.obj k).M :=
-      fun k => MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+      fun k => CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
     let hEnorm : ∀ k (x : (X.obj k).M) (v : TangentSpace I x),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner x v v)) := by
       intro k x v
@@ -262,7 +266,7 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
           (J : {a : ULift.{uE} (Fin (N + 1)) × ULift.{uE} (Fin (N + 1)) //
             near a.1 a.2 = true} → E → E)
           (hcont : ∀ a, ContinuousOn (J a) (Metric.ball (0 : E) (ρ / 2)))
-          (hconv : ∀ a, MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
+          (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball (0 : E) (ρ / 2))
             (fun k => ((charts a.1.1 k).toNormalBallChart
               (X.obj (phi k)).metric (hEnorm (phi k)) (c a.1.1 k) hρ).transition
               ((charts a.1.2 k).toNormalBallChart
@@ -275,20 +279,20 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
               (X.obj (phi k)).basepoint y ≤ ENNReal.ofReal r →
             ∃ i, y ∈ (charts i k).hom '' Metric.ball (0 : E) (ρ / 10)) ∧
           (∀ i k, ∀ z ∈ Metric.ball (0 : E) ρ, ∀ v : E,
-            (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ intrinsicFrameMetric (I := I)
+            (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ Coordinates.intrinsicFrameMetric (I := I)
               (X.obj (phi k)).metric (hEnorm (phi k)) (c i k) z v v ∧
-            intrinsicFrameMetric (I := I) (X.obj (phi k)).metric
+            Coordinates.intrinsicFrameMetric (I := I) (X.obj (phi k)).metric
               (hEnorm (phi k)) (c i k) z v v ≤ 2 * ‖v‖ ^ 2) ∧
           (∀ i, ContDiffOn ℝ ∞ (B i) (Metric.ball 0 ρ) ∧
-            MapCInfConvergenceOnCompacts (Metric.ball 0 ρ)
-              (fun k => intrinsicFrameMetric (I := I) (X.obj (phi k)).metric
+            Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Metric.ball 0 ρ)
+              (fun k => Coordinates.intrinsicFrameMetric (I := I) (X.obj (phi k)).metric
                 (hEnorm (phi k)) (c i k)) (B i) ∧
             (∀ z ∈ Metric.ball 0 ρ, ∀ v w, B i z v w = B i z w v) ∧
             (∀ z ∈ Metric.ball 0 ρ, ∀ v,
               (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B i z v v ∧ B i z v v ≤ 2 * ‖v‖ ^ 2)) ∧
           (∀ a, ContDiffOn ℝ ∞ (J a) (Metric.ball (0 : E) (ρ / 2)) ∧
             ∀ z ∈ Metric.ball (0 : E) (ρ / 2), J a z ∈ Metric.ball (0 : E) ρ →
-              B a.1.1 z = pullbackForm (B a.1.2 (J a z), fderiv ℝ (J a) z)) ∧
+              B a.1.1 z = Analysis.Calculus.MapConvergence.pullbackForm (B a.1.2 (J a z), fderiv ℝ (J a) z)) ∧
           let D := IntrinsicBallChart.bufferedTransitionGlueData
             (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
             c hρ charts near hclass J hcont hconv
@@ -315,7 +319,7 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
               ∃ F : ∀ k, D.toGlueData.glued → (X.obj (phi k)).M,
                 (∀ k, ContMDiffOn (modelWithCornersSelf ℝ E) I ∞ (F k) W) ∧
                 (∀ᶠ k in atTop, F k p = (X.obj (phi k)).basepoint) ∧
-                (∀ i, MapCInfConvergenceOnCompacts
+                (∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
                   (Subtype.val '' ((fun z : U => D.toGlueData.ι i z) ⁻¹'
                     (W : Set D.toGlueData.glued)))
                   (fun k z => @dite E (z ∈ U) (Classical.propDecidable _)
@@ -348,7 +352,7 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
   let : ∀ k, EMetricSpace (X.obj k).M := fun k => (X.obj k).emetricSpace (I := I)
   let : ∀ k, IsRiemannianManifold I (X.obj k).M := fun _ => ⟨fun _ _ => rfl⟩
   let : ∀ k, CompleteSpace (X.obj k).M :=
-    fun k => MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+    fun k => CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
   intro hEnorm
   obtain ⟨ρ, hρ, hρR, N, phi, hphi, c, charts, gInf, hbase, hc, hcover, hell, hmetric,
       near, hnear, hfar, Jinf, Jbarinf, htrans, hrest⟩ :=
@@ -374,7 +378,7 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
   · intro k y hy
     obtain ⟨i, hi⟩ := hcover k y hy
     exact ⟨ULift.up i, hi⟩
-  dsimp only
+  intro D U K p
   have hK := IntrinsicBallChart.isCompact_transitionGlueCompactCore
     (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
     cc hρ charts' near' hclass J hcont hconv
@@ -388,19 +392,11 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
   obtain ⟨C, hman, hchart, V, W, hV, hW, hKV, hVW, F, hFsmooth, hFbase, hFconv, hFtarget, hPhi⟩ :=
     IntrinsicBallChart.exists_source_partialDiffeomorphs_on_precompact_neighborhood
       (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
-      (fun i : ULift.{uE} (Fin (N + 1)) => c i.down) hρ
-      (fun i k => charts i.down k) (fun i j => near i.down j.down)
-      (fun i j => Eventually.of_forall (f := atTop) fun k => hnear k i.down j.down)
-      (fun a => Jinf ⟨(a.1.1.down, a.1.2.down), a.2⟩)
-      (fun a => (htrans ⟨(a.1.1.down, a.1.2.down), a.2⟩).1.continuousOn)
-      (fun a => (htrans ⟨(a.1.1.down, a.1.2.down), a.2⟩).2.2.1)
+      cc hρ charts' near' hclass J hcont hconv
       (fun a => (htrans ⟨(a.1.1.down, a.1.2.down), a.2⟩).1)
       (fun i => gInf i.down) (fun i => (hmetric i.down).1)
       (fun i => (hmetric i.down).2.1) (fun i => hell i.down) (ULift.up 0)
       _ hK hpK
-  let D := IntrinsicBallChart.bufferedTransitionGlueData
-    (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
-    cc hρ charts' near' hclass J hcont hconv
   obtain ⟨gQ, hgQ⟩ := IntrinsicBallChart.exists_smoothMetric_bufferedTransitionGlueData
     (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
     cc hρ charts' near' hclass J hcont hconv (fun i => gInf i.down)
@@ -449,7 +445,7 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
       rw [hΦF (hKΦ hq)]
       exact hup hq
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient
 
 end
 

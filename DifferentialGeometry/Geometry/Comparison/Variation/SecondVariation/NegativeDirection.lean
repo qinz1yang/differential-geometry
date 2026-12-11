@@ -1,25 +1,35 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+
+open DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
+
+public section
 
 set_option autoImplicit false
 
-open Set Filter Manifold Bundle
+open Set Filter Bundle
 open scoped Topology ContDiff Manifold
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem contDiffOn_perpCoeff
     {ι : Type*} [Fintype ι] {n : ℕ∞}
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
@@ -41,8 +51,8 @@ private theorem contDiffOn_perpCoeff
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiff_indexForm_neg_of_isJacobiAt
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (J : ∀ t, TangentSpace I (γ t)) {L c : ℝ} {U : Set ℝ}
@@ -51,14 +61,14 @@ theorem exists_contMDiff_indexForm_neg_of_isJacobiAt
       (fun t => (TotalSpace.mk' E (γ t) (J t) : TangentBundle I M)) U)
     (hU : IsOpen U) (hsub : Icc (0 : ℝ) L ⊆ U)
     (hgeo : IsGeodesicOn (I := I) g γ (Icc 0 L))
-    (hJac : ∀ t ∈ Ioo (0 : ℝ) L, IsJacobiAt (I := I) g γ J t)
-    (hvel : 0 < g.inner (γ 0) (curveVelocity (I := I) γ 0) (curveVelocity (I := I) γ 0))
+    (hJac : ∀ t ∈ Ioo (0 : ℝ) L, Variation.Jacobi.IsJacobiAt (I := I) g γ J t)
+    (hvel : 0 < g.inner (γ 0) (Connection.ParallelTransport.curveVelocity (I := I) γ 0) (Connection.ParallelTransport.curveVelocity (I := I) γ 0))
     (hc : c ∈ Ioo (0 : ℝ) L) (hJ0 : J 0 = 0) (hJc : J c = 0)
     (hDJ0 : covDerivAlong (I := I) g γ J 0 ≠ 0) :
     ∃ V : ∀ t, TangentSpace I (γ t),
       ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
         (fun t => (TotalSpace.mk' E (γ t) (V t) : TangentBundle I M)) ∧
-      (∀ t ∈ Icc (0 : ℝ) L, g.inner (γ t) (V t) (curveVelocity (I := I) γ t) = 0) ∧
+      (∀ t ∈ Icc (0 : ℝ) L, g.inner (γ t) (V t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0) ∧
       V 0 = 0 ∧ V L = 0 ∧ indexForm (I := I) g γ 0 L V V < 0 := by
   classical
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -84,32 +94,32 @@ theorem exists_contMDiff_indexForm_neg_of_isJacobiAt
     (mdifferentiableAt_tangentField_iff.mp (hJmdiff t ht)).2
   have hDJdiff t (ht : t ∈ Icc (0 : ℝ) L) :=
     (mdifferentiableAt_tangentField_iff.mp (hDJmdiff t ht)).2
-  have hJacInterior : ∀ t ∈ interior (Icc (0 : ℝ) L), IsJacobiAt (I := I) g γ J t := by
+  have hJacInterior : ∀ t ∈ interior (Icc (0 : ℝ) L), Variation.Jacobi.IsJacobiAt (I := I) g γ J t := by
     simpa only [interior_Icc] using hJac
-  have hinner0 : g.inner (γ 0) (J 0) (curveVelocity (I := I) γ 0) = 0 := by
+  have hinner0 : g.inner (γ 0) (J 0) (Connection.ParallelTransport.curveVelocity (I := I) γ 0) = 0 := by
     simp only [hJ0, map_zero, zero_apply]
-  have hinnerc : g.inner (γ c) (J c) (curveVelocity (I := I) γ c) = 0 := by
+  have hinnerc : g.inner (γ c) (J c) (Connection.ParallelTransport.curveVelocity (I := I) γ c) = 0 := by
     simp only [hJc, map_zero, zero_apply]
   have hJperp t (ht : t ∈ Icc (0 : ℝ) L) :
-      g.inner (γ t) (J t) (curveVelocity (I := I) γ t) = 0 :=
-    inner_curveVelocity_eq_zero_of_isJacobiAt (I := I) g γ J (convex_Icc _ _)
+      g.inner (γ t) (J t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0 :=
+    Variation.Jacobi.inner_curveVelocity_eq_zero_of_isJacobiAt (I := I) g γ J (convex_Icc _ _)
       (fun t _ => hγ2 t) (hgeo.mono interior_subset) hJmdiff hDJmdiff hJacInterior
       h0 hcc ht hc.1.ne hinner0 hinnerc
-  have hDJperp : g.inner (γ 0) (DJ 0) (curveVelocity (I := I) γ 0) = 0 :=
-    inner_covDerivAlong_curveVelocity_eq_zero_of_isJacobiAt (I := I) g γ J
+  have hDJperp : g.inner (γ 0) (DJ 0) (Connection.ParallelTransport.curveVelocity (I := I) γ 0) = 0 :=
+    Variation.Jacobi.inner_covDerivAlong_curveVelocity_eq_zero_of_isJacobiAt (I := I) g γ J
       (convex_Icc _ _) (fun t _ => hγ2 t) (hgeo.mono interior_subset)
       hJmdiff hDJmdiff hJacInterior h0 hcc h0 hc.1.ne (hinner0.trans hinnerc.symm)
   have hveldiff t : DifferentiableAt ℝ
-      (chartRepAt (I := I) γ (curveVelocity (I := I) γ) t) t :=
+      (chartRepAt (I := I) γ (Connection.ParallelTransport.curveVelocity (I := I) γ) t) t :=
     differentiableAt_chartRepAt_curveVelocity (hγ2 t)
   have hvelpar t (ht : t ∈ Icc (0 : ℝ) L) :
-      covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) t = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t
+      covDerivAlong (I := I) g γ (Connection.ParallelTransport.curveVelocity (I := I) γ) t = 0 :=
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
       (hγ2 t) (hgeo.hasGeodesicEquationAt ht)
   have hspeed t (ht : t ∈ Icc (0 : ℝ) L) :
-      0 < g.inner (γ t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) := by
+      0 < g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) := by
     rw [parallel_transport_preserves_inner_product (I := I) g γ (N := 2) (by norm_num) hγ2
-      (curveVelocity (I := I) γ) (curveVelocity (I := I) γ)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ) (Connection.ParallelTransport.curveVelocity (I := I) γ)
       (fun t _ => hveldiff t) (fun t _ => hveldiff t) hvelpar hvelpar t ht]
     exact hvel
   obtain ⟨F, hFdiff, hFpar, hON, hFperp, hFbundle⟩ :=
@@ -167,8 +177,8 @@ theorem exists_contMDiff_indexForm_neg_of_isJacobiAt
       (fun t => (TotalSpace.mk' E (γ t) (V t) : TangentBundle I M)) :=
     perpLift_smooth (I := I) hγ e W hW (fun i => hFbundle i)
   have hVperp t (ht : t ∈ Icc (0 : ℝ) L) :
-      g.inner (γ t) (V t) (curveVelocity (I := I) γ t) = 0 :=
-    perpLift_perp (I := I) g e W t (curveVelocity (I := I) γ t)
+      g.inner (γ t) (V t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 0 :=
+    perpLift_perp (I := I) g e W t (Connection.ParallelTransport.curveVelocity (I := I) γ t)
       (fun i => hFperp t ht i)
   have hindex : indexForm (I := I) g γ 0 L V V =
       DifferentialGeometry.Analysis.ODE.indexForm R 0 L W (deriv W) W (deriv W) := by
@@ -181,8 +191,8 @@ theorem exists_contMDiff_indexForm_neg_of_isJacobiAt
   exact ⟨V, hV, hVperp, perpLift_zero (I := I) e W 0 hW0,
     perpLift_zero (I := I) e W L hWL, hindex.trans_lt hWneg⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem jacobi_field_ne_zero_of_minimising_geodesic
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (J : ∀ t, TangentSpace I (γ t)) {L c : ℝ} {U : Set ℝ}
@@ -191,11 +201,11 @@ theorem jacobi_field_ne_zero_of_minimising_geodesic
       (fun t => (TotalSpace.mk' E (γ t) (J t) : TangentBundle I M)) U)
     (hU : IsOpen U) (hsub : Icc (0 : ℝ) L ⊆ U)
     (hgeo : IsGeodesicOn (I := I) g γ (Icc 0 L))
-    (hJac : ∀ t ∈ Ioo (0 : ℝ) L, IsJacobiAt (I := I) g γ J t)
-    (hunit : g.inner (γ 0) (curveVelocity (I := I) γ 0) (curveVelocity (I := I) γ 0) = 1)
+    (hJac : ∀ t ∈ Ioo (0 : ℝ) L, Variation.Jacobi.IsJacobiAt (I := I) g γ J t)
+    (hunit : g.inner (γ 0) (Connection.ParallelTransport.curveVelocity (I := I) γ 0) (Connection.ParallelTransport.curveVelocity (I := I) γ 0) = 1)
     (hmin : ∀ η : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Icc 0 L) →
       η 0 = γ 0 → η L = γ L →
-      arcLength (I := I) g γ 0 L ≤ arcLength (I := I) g η 0 L)
+      Curve.arcLength (I := I) g γ 0 L ≤ Curve.arcLength (I := I) g η 0 L)
     (hc : c ∈ Ioo (0 : ℝ) L) (hJ0 : J 0 = 0)
     (hDJ0 : covDerivAlong (I := I) g γ J 0 ≠ 0) :
     J c ≠ 0 := by
@@ -206,20 +216,20 @@ theorem jacobi_field_ne_zero_of_minimising_geodesic
       hJac (by rw [hunit]; exact zero_lt_one) hc hJ0 hJc hDJ0
   have hγ2 : ContMDiff 𝓘(ℝ, ℝ) I 2 γ := hγ.of_le (WithTop.coe_le_coe.mpr le_top)
   have hveldiff t : DifferentiableAt ℝ
-      (chartRepAt (I := I) γ (curveVelocity (I := I) γ) t) t :=
+      (chartRepAt (I := I) γ (Connection.ParallelTransport.curveVelocity (I := I) γ) t) t :=
     differentiableAt_chartRepAt_curveVelocity (hγ2 t)
   have hvelpar t (ht : t ∈ Icc (0 : ℝ) L) :
-      covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) t = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t
+      covDerivAlong (I := I) g γ (Connection.ParallelTransport.curveVelocity (I := I) γ) t = 0 :=
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
       (hγ2 t) (hgeo.hasGeodesicEquationAt ht)
   have hUnit t (ht : t ∈ Icc (0 : ℝ) L) :
-      g.inner (γ t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) = 1 := by
+      g.inner (γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) (Connection.ParallelTransport.curveVelocity (I := I) γ t) = 1 := by
     rw [parallel_transport_preserves_inner_product (I := I) g γ (N := 2) (by norm_num) hγ2
-      (curveVelocity (I := I) γ) (curveVelocity (I := I) γ)
+      (Connection.ParallelTransport.curveVelocity (I := I) γ) (Connection.ParallelTransport.curveVelocity (I := I) γ)
       (fun t _ => hveldiff t) (fun t _ => hveldiff t) hvelpar hvelpar t ht]
     exact hunit
   have hnonneg := indexForm_nonneg_of_minimising_geodesic (I := I) g γ L V hL.le
     (hV.of_le (WithTop.coe_le_coe.mpr le_top)) hgeo hmin hUnit hVperp hV0 hVL
   exact (not_lt_of_ge hnonneg) hneg
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
+
+public section
 
 noncomputable section
 
@@ -15,12 +18,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
+omit [BoundarylessManifold I M] in
 theorem laplacian_eq_zero_of_isometry_antisymmetry
     (g : SmoothRiemannianMetric I M) (Phi : M ≃ₘ⟮I, I⟯ M)
-    (hmetric : Diffeomorph.pullbackMetricCross g Phi = g)
+    (hmetric : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi = g)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 2 f)
     {c : ℝ} (hanti : f ∘ Phi = fun y => c - f y)
-    {x : M} (hfix : Phi x = x) : laplacian (LeviCivita g) g f x = 0 := by
+    {x : M} (hfix : Phi x = x) : laplacian (leviCivitaConnection g) g f x = 0 := by
   have h := laplacian_pullbackCross g Phi (hf (Phi x))
   rw [hmetric, hanti, hfix] at h
   rw [laplacian_sub _ _ (fun _ => mdifferentiableAt_const)

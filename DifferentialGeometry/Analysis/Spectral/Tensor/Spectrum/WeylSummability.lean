@@ -1,20 +1,61 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.ProjectorTraceBounds
-open DifferentialGeometry.Analysis.Sobolev.CSupTensor
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.ProjectorTraceBounds
+public import Mathlib.Analysis.PSeries
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Sobolev.CSupTensor
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorHeatEquation
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
+
+
+
 
 section
 
@@ -34,25 +75,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-private lemma summable_nat_add_one_rpow_neg (p : ℝ) (hp : 1 < p) :
-    Summable (fun k : ℕ => ((k : ℝ) + 1) ^ (-p)) := by
-  have hbase : Summable (fun n : ℕ => ((n : ℝ) ^ p)⁻¹) :=
-    Real.summable_nat_rpow_inv.mpr hp
-  have hshift : Summable (fun k : ℕ => (((k + 1 : ℕ) : ℝ) ^ p)⁻¹) :=
-    hbase.comp_injective (add_left_injective 1)
-  refine hshift.congr (fun k => ?_)
-  rw [Real.rpow_neg (by positivity : (0 : ℝ) ≤ (k : ℝ) + 1)]
-  push_cast
-  ring_nf
 
 private theorem exists_growth_of_counting_bound
     {ι : Type*} (w : ι → ℝ) (hw1 : ∀ i, 1 ≤ w i)
@@ -170,14 +198,14 @@ private theorem exists_growth_of_counting_bound
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma weylSobolevExp_eq_mercerSobolevExp :
-    weylSobolevExp (E := E) = Spectral.Mercer.mercerSobolevExp (E := E) := rfl
+    weylSobolevExp (E := E) = Tensor.Spectrum.mercerSobolevExp (E := E) := rfl
 
 theorem eigenProjector_card_le_sobolev (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 0 < K ∧ ∀ Λ : ℝ,
       (Nat.card {i : TensorEigenIdx (I := I) (M := M) g 0 2 |
         1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ} : ℝ) ≤
         K * (1 + Λ) ^ ((weylSobolevExp (E := E) : ℕ) : ℝ) :=
-  Spectral.Mercer.eigenProjector_card_le_mercer (I := I) (M := M) g
+  Tensor.Spectrum.eigenProjector_card_le_mercer (I := I) (M := M) g
 
 theorem tensorEigen_counting_le (g : SmoothRiemannianMetric I M) :
     ∃ K : ℝ, 0 < K ∧ ∀ Λ : ℝ,
@@ -206,7 +234,7 @@ theorem tensorEigen_counting_le (g : SmoothRiemannianMetric I M) :
         1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ} = ∅ := by
       ext i
       simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_lt]
-      have := tensor_lambda_nonneg (I := I) (M := M) i
+      have := Parabolic.TensorHeatEquation.tensor_lambda_nonneg (I := I) (M := M) i
       linarith
     rw [hempty, Nat.card_coe_set_eq, Set.ncard_empty, Nat.cast_zero]
     have h2p : (0 : ℝ) ≤ (2 : ℝ) ^ p := by positivity
@@ -219,16 +247,16 @@ theorem tensorEigen_one_add_lambda_growth (g : SmoothRiemannianMetric I M) :
         ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
           C * ((φ i : ℝ) + 1) ^ (1 / ((weylSobolevExp (E := E) : ℕ) : ℝ)) ≤
             1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   set p : ℝ := ((weylSobolevExp (E := E) : ℕ) : ℝ) with hp_def
   have hp : 0 < p := by
     rw [hp_def]; unfold weylSobolevExp; positivity
   set w : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ :=
     fun i => 1 + TensorEigenIdx.lambda (I := I) (M := M) i with hw_def
   have hw1 : ∀ i, 1 ≤ w i := fun i => by
-    rw [hw_def]; have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
+    rw [hw_def]; have := Parabolic.TensorHeatEquation.tensor_lambda_nonneg (I := I) (M := M) i; linarith
   have hfin : ∀ Λ : ℝ, {i | w i < Λ}.Finite := fun Λ =>
-    tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g 0 2 Λ
+    Intrinsic.TensorHsInterpolationLimit.tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g 0 2 Λ
   obtain ⟨K, hK, hcount⟩ := tensorEigen_counting_le (I := I) (M := M) g
   obtain ⟨φ, C, hφ, hC, hgrow⟩ :=
     exists_growth_of_counting_bound (ι := TensorEigenIdx (I := I) (M := M) g 0 2)
@@ -241,7 +269,7 @@ theorem tensorEigen_one_add_lambda_growth (g : SmoothRiemannianMetric I M) :
 theorem tensorEigen_summable_negpow (g : SmoothRiemannianMetric I M) (s : ℝ)
     (hs : ((weylSobolevExp (E := E) : ℕ) : ℝ) < s) :
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
-      tensorSobolevWeight (I := I) (M := M) i (-s)) := by
+      SobolevScale.tensorSobolevWeight (I := I) (M := M) i (-s)) := by
   set p : ℝ := ((weylSobolevExp (E := E) : ℕ) : ℝ) with hp_def
   have hp : 0 < p := by
     rw [hp_def]; unfold weylSobolevExp; positivity
@@ -249,7 +277,7 @@ theorem tensorEigen_summable_negpow (g : SmoothRiemannianMetric I M) (s : ℝ)
     tensorEigen_one_add_lambda_growth (I := I) (M := M) g
   have hlam : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
       0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
-    fun i => tensor_lambda_nonneg (I := I) (M := M) i
+    fun i => Parabolic.TensorHeatEquation.tensor_lambda_nonneg (I := I) (M := M) i
   have h1add : ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
       (1 : ℝ) ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
     fun i => by linarith [hlam i]
@@ -275,7 +303,11 @@ theorem tensorEigen_summable_negpow (g : SmoothRiemannianMetric I M) (s : ℝ)
     rw [hrw]
     apply Summable.mul_left
     have hexp : 1 < s / p := by rw [lt_div_iff₀ hp]; linarith
-    exact summable_nat_add_one_rpow_neg (s / p) hexp
+    refine ((summable_nat_add_iff (f := fun n : ℕ => ((n : ℝ) ^ (s / p))⁻¹) 1).mpr
+      (Real.summable_nat_rpow_inv.mpr hexp)).congr (fun k => ?_)
+    rw [Real.rpow_neg (by positivity : (0 : ℝ) ≤ (k : ℝ) + 1)]
+    push_cast
+    ring_nf
   have hfsummable : Summable f := by
     rw [hfcomp]; exact hgnat_summable.comp_injective hφ
   refine Summable.of_nonneg_of_le ?_ ?_ hfsummable
@@ -286,9 +318,9 @@ theorem tensorEigen_summable_negpow (g : SmoothRiemannianMetric I M) (s : ℝ)
     rw [hf]
     exact Real.rpow_le_rpow_of_nonpos (hbasepos i) (hgrowth i) (by linarith : (-s) ≤ 0)
 
-end TensorHeatEquation
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum
 
 end

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.PolygonalCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
+public import DifferentialGeometry.Topology.PlanarJordan.PolygonalCrosscut
+
+public section
 
 open Set
 
@@ -62,7 +66,7 @@ private theorem exists_polygonal_crosscut_family {ι : Type*} (s : Finset ι)
   | _ s ih =>
     by_cases hs : s = ∅
     · subst s
-      exact ⟨Homeomorph.refl Plane, by simp, fun _ _ => rfl⟩
+      exact ⟨Homeomorph.refl Plane, fun i hi => (Finset.notMem_empty i hi).elim, fun _ _ => rfl⟩
     obtain ⟨a, ha⟩ := Finset.nonempty_iff_ne_empty.mpr hs
     obtain ⟨e, hepoly, hefix, _⟩ := exists_homeomorph_polygonal_crosscut
       hD (hP a ha) (hp a ha) (hq a ha) (hPI a ha)

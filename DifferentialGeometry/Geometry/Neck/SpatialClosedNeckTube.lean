@@ -1,34 +1,38 @@
-import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
-import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
-import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  (g : SmoothRiemannianMetric I3 M) {eps : ℝ} {p₀ : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ} {p₀ : M}
   (initial : SpatialNeck g eps p₀)
 
 private structure NeckTube where
-  map : PartialDiffeomorph IC I3 Cylinder M ∞
+  map : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞
   source : univ ×ˢ Icc (0 : ℝ) 1 ⊆ map.source
   lower : ∀ q, map (q, 0) = initial.map (q, -1)
   point : M
   neck : SpatialNeck g eps point
   level : ℝ
   level_bound : |level| ≤ 4
-  upperParam : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2
+  upperParam : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2
   upper : ∀ q, map (q, 1) = neck.map (upperParam q, level)
 
 private def NeckTube.region (T : NeckTube g initial) : Set M :=
@@ -90,14 +94,14 @@ private theorem NeckTube.disjoint_ends (T : NeckTube g initial) :
 
 private def initialNeckTube : NeckTube g initial := by
   let D := DifferentialGeometry.Geometry.Metric.cylinderAxialDiffeomorph
-    (I := I2) (M := Sphere 2) (-1) 1 (by norm_num)
-  let P := partialDiffeomorphTransMixed D.toPartialDiffeomorph initial.map
+    (I := SphereModel) (M := Sphere 2) (-1) 1 (by norm_num)
+  let P := Metric.partialDiffeomorphTransMixed D.toPartialDiffeomorph initial.map
   have hp (q : Sphere 2) (t : ℝ) : P (q, t) = initial.map (q, -1 + t) := by
     change initial.map (q, -1 + 1 * t) = _
     rw [one_mul]
   have hlen : (1 : ℝ) < eps⁻¹ :=
     (one_lt_inv₀ initial.eps_pos).mpr (initial.eps_small.trans (by norm_num))
-  refine ⟨P, ?_, ?_, p₀, initial, 0, by norm_num, Diffeomorph.refl I2 (Sphere 2) ∞, ?_⟩
+  refine ⟨P, ?_, ?_, p₀, initial, 0, by norm_num, Diffeomorph.refl SphereModel (Sphere 2) ∞, ?_⟩
   · intro z hz
     refine ⟨mem_univ _, ?_⟩
     exact initial.domain ⟨mem_univ _, by
@@ -112,19 +116,19 @@ private def initialNeckTube : NeckTube g initial := by
 private theorem NeckTube.exists_outward_neck
     (eta : ℝ)
     (hgraph : ∀ eps : ℝ, eps ≤ eta →
-      ∀ (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+      ∀ (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
         (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
         (u₀ u₁ : Sphere 2) (a b : ℝ), |a| ≤ 4 → |b| ≤ 4 →
         nk₀.map (u₀, a) = nk₁.map (u₁, b) →
-        ∃ (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (h : Sphere 2 → ℝ),
-          ContMDiff I2 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - b| < 1 / 10) ∧ h u₁ = b ∧
+        ∃ (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (h : Sphere 2 → ℝ),
+          ContMDiff SphereModel 𝓘(ℝ) ∞ h ∧ (∀ q, |h q - b| < 1 / 10) ∧ h u₁ = b ∧
           (∀ q, (q, h q) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) ∧
           ∀ q, nk₁.map (q, h q) = nk₀.map (η q, a))
     (heps : eps ≤ eta) (allNeck : ∀ x : M, Nonempty (SpatialNeck g eps x))
     (T : NeckTube g initial) :
     ∃ (p : M) (nk : SpatialNeck g eps p) (f : Sphere 2 → ℝ)
-      (κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2),
-      ContMDiff I2 𝓘(ℝ) ∞ f ∧ (∀ q, |f q| < 1 / 10) ∧ f nk.center = 0 ∧
+      (κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2),
+      ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧ (∀ q, |f q| < 1 / 10) ∧ f nk.center = 0 ∧
       (∀ q, nk.map (q, f q) = T.map (κ q, 1)) ∧
       _root_.frontier T.region = range (fun q => nk.map (q, f q)) ∪
         range (fun q => initial.map (q, -1)) ∧
@@ -177,8 +181,8 @@ private theorem NeckTube.exists_outward_neck
     exact hdis
 
 private def NeckTube.ClosedBy (T : NeckTube g initial) : Prop :=
-  ∃ (η κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
-    (A : PartialDiffeomorph IC I3 Cylinder M ∞),
+  ∃ (η κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
+    (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
     (∀ q, A (q, 0) = T.map (κ q, 1)) ∧
     (∀ q, A (q, 1) = initial.map (η q, -1)) ∧
@@ -191,12 +195,12 @@ private def NeckTube.Advances (T U : NeckTube g initial) : Prop :=
 
 private theorem NeckTube.advance_or_close
     [PreconnectedSpace M]
-    (heps : eps ≤ (Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})))
+    (heps : eps ≤ (Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})))
     (hepsstep : eps ≤ (Classical.choose (exists_spatial_neck_advance_or_return_tolerance.{u})))
     (allNeck : ∀ x : M, Nonempty (SpatialNeck g eps x)) (T : NeckTube g initial) :
     NeckTube.ClosedBy g initial T ∨
       ∃ U : NeckTube g initial, NeckTube.Advances g initial T U := by
-  have hgraph := (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).2
+  have hgraph := (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).2
   obtain ⟨p, nk, f, κ, hf, hsmall, hzero, hmap, hfront, hdis, hout⟩ :=
     NeckTube.exists_outward_neck g initial _ (fun e he => hgraph e he M) heps allNeck T
   have hstep := (Classical.choose_spec (exists_spatial_neck_advance_or_return_tolerance.{u})).2
@@ -238,7 +242,7 @@ private theorem NeckTube.advance_or_close
 
 private theorem exists_closed_neck_tube
     [PreconnectedSpace M] [CompactSpace M]
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_advance_or_return_tolerance.{u}))
     (hepsrec : eps ≤ 1 / 156000)
     (allNeck : ∀ x : M, Nonempty (SpatialNeck g eps x)) :
@@ -268,11 +272,11 @@ theorem exists_spatial_neck_two_cylinders_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M] [CompactSpace M]
-          (g : SmoothRiemannianMetric I3 M) (p : M) (initial : SpatialNeck g eps p),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [CompactSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (initial : SpatialNeck g eps p),
           (∀ x : M, Nonempty (SpatialNeck g eps x)) →
-          ∃ (P A : PartialDiffeomorph IC I3 Cylinder M ∞)
-            (η κ : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2),
+          ∃ (P A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
+            (η κ : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
             (∀ q, P (q, 0) = initial.map (q, -1)) ∧
@@ -281,9 +285,9 @@ theorem exists_spatial_neck_two_cylinders_tolerance :
             A '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ P '' (univ ×ˢ Icc (0 : ℝ) 1) =
               P '' (univ ×ˢ ({0, 1} : Set ℝ)) ∧
             P '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ A '' (univ ×ˢ Icc (0 : ℝ) 1) = univ := by
-  let eta₀ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₀ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₁ := Classical.choose (exists_spatial_neck_advance_or_return_tolerance.{u})
-  have h₀ : 0 < eta₀ := (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+  have h₀ : 0 < eta₀ := (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have h₁ : 0 < eta₁ :=
     (Classical.choose_spec (exists_spatial_neck_advance_or_return_tolerance.{u})).1
   refine ⟨min eta₀ (min eta₁ (1 / 156000)), lt_min h₀ (lt_min h₁ (by norm_num)), ?_⟩
@@ -302,4 +306,4 @@ theorem exists_spatial_neck_two_cylinders_tolerance :
     rw [frontier_univ_prod_eq, frontier_Icc zero_le_one] at hf
     exact hinter.trans hf.symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

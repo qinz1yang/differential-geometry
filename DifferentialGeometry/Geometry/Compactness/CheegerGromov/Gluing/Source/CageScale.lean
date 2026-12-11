@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
+public section
 
 set_option autoImplicit false
 
@@ -9,16 +11,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source
 
-open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -26,109 +27,102 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-
 theorem aliveSlots_tail
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) :
     ∀ᶠ k in Filter.atTop, ∀ gamma : Fin (pb.A r),
-      (seqCenter hd D P (L.φ k) (gamma : Nat)).isSome =
+      (Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (gamma : Nat)).isSome =
         L.alive (gamma : Nat) :=
   Filter.eventually_all.mpr fun gamma => L.alive_eventually (gamma : Nat)
 
-
 theorem hat_mem_live
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real)
     {k : Nat} {gamma : Fin (pb.A r)} {x : (X.obj (L.φ k)).M}
-    (hstable : (seqCenter hd D P (L.φ k) (gamma : Nat)).isSome =
+    (hstable : (Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (gamma : Nat)).isSome =
       L.alive (gamma : Nat))
-    (hx : x ∈ NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k gamma) :
+    (hx : x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k gamma) :
     L.alive (gamma : Nat) = true := by
-  cases hc : seqCenter hd D P (L.φ k) (gamma : Nat) with
-  | none => simp [NetLimitData.hatBall, hc] at hx
+  cases hc : Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (gamma : Nat) with
+  | none => simp [Covering.GoodCovering.Sequence.NetLimitData.hatBall, hc] at hx
   | some c => simpa [hc] using hstable.symm
 
-
 theorem hat_dist_centerD
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real)
     {k : Nat} {gamma : Fin (pb.A r)} {x : (X.obj (L.φ k)).M}
-    (hx : x ∈ NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k gamma) :
+    (hx : x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) hd D P L pb r k gamma) :
     letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-    dist x (seqCenterD (I := I) hd P L k (gamma : Nat)) <
+    dist x (CenterMap.seqCenterD (I := I) hd P L k (gamma : Nat)) <
       4 * L.lamInf (gamma : Nat) := by
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  cases hc : seqCenter hd D P (L.φ k) (gamma : Nat) with
-  | none => simp [NetLimitData.hatBall, hc] at hx
-  | some c => simpa [NetLimitData.hatBall, seqCenterD, hc] using hx
-
+  cases hc : Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ k) (gamma : Nat) with
+  | none => simp [Covering.GoodCovering.Sequence.NetLimitData.hatBall, hc] at hx
+  | some c => simpa [Covering.GoodCovering.Sequence.NetLimitData.hatBall, CenterMap.seqCenterD, hc] using hx
 
 theorem seqCenterD_dist_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (gamma : Nat) (hgamma : L.alive gamma = true) :
     ∀ᶠ k in Filter.atTop,
-      hd.dist (L.φ k) (seqCenterD (I := I) hd P L k gamma)
+      hd.dist (L.φ k) (CenterMap.seqCenterD (I := I) hd P L k gamma)
           (X.obj (L.φ k)).basepoint ≤
         2 * hd.lambda D 0 * (gamma : Real) := by
-  filter_upwards [seqCenterD_live (I := I) hd P L gamma hgamma] with k hk
+  filter_upwards [CenterMap.seqCenterD_live (I := I) hd P L gamma hgamma] with k hk
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
   have : ProperSpace (X.obj (L.φ k)).M := (P (L.φ k)).proper
-  rw [← ProperMetricOn.dist_eq hd hre P (L.φ k)]
-  have hr : seqRadius hd D P (L.φ k) gamma =
-      dist (seqCenterD (I := I) hd P L k gamma)
+  rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ k)]
+  have hr : Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ k) gamma =
+      dist (CenterMap.seqCenterD (I := I) hd P L k gamma)
         (X.obj (L.φ k)).basepoint := by
-    unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ gamma hk
+    unfold Covering.GoodCovering.Sequence.seqRadius
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ gamma hk
   rw [← hr]
-  exact (seqRadius_mem hd hD P (L.φ k) gamma).2
-
+  exact (Covering.GoodCovering.seqRadius_mem hd hD P (L.φ k) gamma).2
 
 theorem seqCenterD_rInf_lt
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P) (gamma : Nat) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (gamma : Nat) :
     ∀ᶠ k in Filter.atTop,
-      hd.dist (L.φ k) (seqCenterD (I := I) hd P L k gamma)
+      hd.dist (L.φ k) (CenterMap.seqCenterD (I := I) hd P L k gamma)
           (X.obj (L.φ k)).basepoint < L.rInf gamma + 1 := by
   have hrad : ∀ᶠ k in Filter.atTop,
-      seqRadius hd D P (L.φ k) gamma < L.rInf gamma + 1 :=
+      Covering.GoodCovering.Sequence.seqRadius hd D P (L.φ k) gamma < L.rInf gamma + 1 :=
     (L.tendsto gamma).eventually (Iio_mem_nhds (by linarith))
   filter_upwards [hrad] with k hk
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
-  rw [← ProperMetricOn.dist_eq hd hre P (L.φ k),
-    ← seqCenterD_dist_eq (I := I) hd P L k gamma]
+  rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq hd hre P (L.φ k),
+    ← CenterMap.seqCenterD_dist_eq (I := I) hd P L k gamma]
   exact hk
 
-
 theorem liveCenters_rInf
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) :
-    ∀ᶠ k in Filter.atTop, ∀ gamma : LiveSlot (I := I) L pb r,
-      hd.dist (L.φ k) (seqCenterD (I := I) hd P L k (gamma.1 : Nat))
+    ∀ᶠ k in Filter.atTop, ∀ gamma : CenterMap.LiveSlot (I := I) L pb r,
+      hd.dist (L.φ k) (CenterMap.seqCenterD (I := I) hd P L k (gamma.1 : Nat))
           (X.obj (L.φ k)).basepoint < L.rInf (gamma.1 : Nat) + 1 :=
   Filter.eventually_all.mpr fun gamma =>
     seqCenterD_rInf_lt (I := I) hd P hre L (gamma.1 : Nat)
 
-
 theorem lamInf_lt_halfMin
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D aMin : Real} (hD : 0 < D)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D aMin : Real} (hD : 0 < D)
     (hphys : 8 * Real.exp hd.C < aMin * D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (gamma : Nat) :
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (gamma : Nat) :
     4 * L.lamInf gamma <
       (aMin * hd.mu (L.rInf gamma + 1)) / 2 := by
   have hratio : hd.lambda D (L.rInf gamma) ≤
@@ -137,7 +131,7 @@ theorem lamInf_lt_halfMin
       (s := L.rInf gamma + 1) (t := L.rInf gamma) (d := 1) (by linarith)
   have hhat : (8 * Real.exp hd.C) * hd.lambda D (L.rInf gamma + 1) <
       aMin * hd.mu (L.rInf gamma + 1) := by
-    rw [InjectivityRadiusDecay.lambda]
+    rw [BoundedGeometry.InjectivityRadiusDecay.lambda]
     calc
       (8 * Real.exp hd.C) * (hd.mu (L.rInf gamma + 1) / D) =
           ((8 * Real.exp hd.C) / D) * hd.mu (L.rInf gamma + 1) := by ring
@@ -152,14 +146,13 @@ theorem lamInf_lt_halfMin
     _ < (aMin * hd.mu (L.rInf gamma + 1)) / 2 :=
       div_lt_div_of_pos_right hhat (by norm_num)
 
-
 theorem exists_cage_radius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D aMin : Real} (hD : 0 < D)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D aMin : Real} (hD : 0 < D)
     (haMin : 0 < aMin)
     (hphys : 8 * Real.exp hd.C < aMin * D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (gamma : Nat)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (gamma : Nat)
     (eps : Real) (heps : 0 < eps) :
     ∃ rad : Real, 0 < rad ∧ rad < eps ∧
       ENNReal.ofReal (4 * L.lamInf gamma + 6 * rad) <
@@ -183,32 +176,31 @@ theorem exists_cage_radius
     (div_pos (mul_pos haMin (hd.mu_pos _)) (by norm_num))).2 (by
       simpa only [rho] using hreal)
 
-
 theorem eventually_cage_radius_bound
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D aMin : Real} (hD : 0 < D)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D aMin : Real} (hD : 0 < D)
     (haMin : 0 < aMin) (hphys : 8 * Real.exp hd.C < aMin * D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (s : Set (X.obj (L.φ n)).M)
     (radSeq : Nat → Nat → (X.obj (L.φ n)).M → Real)
     (htail : ∀ epsilon > 0, ∃ N : Nat,
       ∀ a ≥ N, ∀ b ≥ N, ∀ x ∈ s, radSeq a b x < epsilon) :
     ∃ N : Nat, ∀ a ≥ N, ∀ b ≥ N, ∀ x ∈ s,
-      ∀ gamma : LiveSlot (I := I) L pb r,
+      ∀ gamma : CenterMap.LiveSlot (I := I) L pb r,
         ENNReal.ofReal
             (4 * L.lamInf (gamma.1 : Nat) + 2 * radSeq a b x) <
           ENNReal.ofReal
             ((aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1)) / 2) := by
   classical
-  let epsilon : LiveSlot (I := I) L pb r → Real := fun gamma =>
+  let epsilon : CenterMap.LiveSlot (I := I) L pb r → Real := fun gamma =>
     ((aMin * hd.mu (L.rInf (gamma.1 : Nat) + 1)) / 2 -
       4 * L.lamInf (gamma.1 : Nat)) / 2
-  have hepsilon : ∀ gamma : LiveSlot (I := I) L pb r, 0 < epsilon gamma := by
+  have hepsilon : ∀ gamma : CenterMap.LiveSlot (I := I) L pb r, 0 < epsilon gamma := by
     intro gamma
     dsimp only [epsilon]
     nlinarith [lamInf_lt_halfMin hd hD hphys P L (gamma.1 : Nat)]
-  choose N hN using fun gamma : LiveSlot (I := I) L pb r =>
+  choose N hN using fun gamma : CenterMap.LiveSlot (I := I) L pb r =>
     htail (epsilon gamma) (hepsilon gamma)
   let Nmax : Nat := Finset.univ.sup N
   refine ⟨Nmax, ?_⟩
@@ -224,26 +216,26 @@ theorem eventually_cage_radius_bound
     (div_pos (mul_pos haMin (hd.mu_pos _)) (by norm_num))).2 hreal
 
 theorem liveCenters_dist_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) :
-    ∀ᶠ k in Filter.atTop, ∀ gamma : LiveSlot (I := I) L pb r,
-      hd.dist (L.φ k) (seqCenterD (I := I) hd P L k (gamma.1 : Nat))
+    ∀ᶠ k in Filter.atTop, ∀ gamma : CenterMap.LiveSlot (I := I) L pb r,
+      hd.dist (L.φ k) (CenterMap.seqCenterD (I := I) hd P L k (gamma.1 : Nat))
           (X.obj (L.φ k)).basepoint ≤
         2 * hd.lambda D 0 * (gamma.1 : Real) :=
   Filter.eventually_all.mpr fun gamma =>
     seqCenterD_dist_le (I := I) hd hD P hre L (gamma.1 : Nat) gamma.2
 
 theorem liveCenters_cage
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (hre : hd.RealizesDistance) (L : NetLimitData hd D P)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (hre : hd.RealizesDistance) (L : Covering.GoodCovering.Sequence.NetLimitData hd D P)
     (pb : hd.PackingBound D) (r : Real) :
-    ∀ᶠ k in Filter.atTop, ∀ gamma : LiveSlot (I := I) L pb r,
-      hd.dist (L.φ k) (seqCenterD (I := I) hd P L k (gamma.1 : Nat))
+    ∀ᶠ k in Filter.atTop, ∀ gamma : CenterMap.LiveSlot (I := I) L pb r,
+      hd.dist (L.φ k) (CenterMap.seqCenterD (I := I) hd P L k (gamma.1 : Nat))
           (X.obj (L.φ k)).basepoint ≤
         2 * hd.lambda D 0 * (pb.A r : Real) := by
   filter_upwards [liveCenters_dist_le hd hD P hre L pb r] with k hk
@@ -253,5 +245,5 @@ theorem liveCenters_cage
   · exact_mod_cast Nat.le_of_lt gamma.1.isLt
   · exact (mul_pos (by norm_num) (hd.lambda_pos hD 0)).le
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source

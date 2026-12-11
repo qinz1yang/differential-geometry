@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.Walk
-import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.Walk
+public import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+
+@[expose] public section
 
 /-!
 # Components and shortest paths

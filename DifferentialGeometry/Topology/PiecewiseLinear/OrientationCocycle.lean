@@ -3,17 +3,33 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.Finset.Lattice.Basic
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-local instance (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (s : Finset E) :
-    Finite (faceStarComplex K s).faces := (faceStarComplex_faces_finite K s).to_subtype
 
 open Classical in
 theorem faceStarComplex_antitone (K : Geometry.SimplicialComplex ℝ E)
@@ -72,7 +88,7 @@ private theorem localOrientationSign_mul_eq
     using heq
 
 open Classical in
-private noncomputable def localOrientationParity
+noncomputable def localOrientationParity
     (hK : IsCombinatorialManifoldWithBoundary n K) (r : LinearOrder E)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s)) (s t : Finset E) : Bool :=
   if h : s ∪ t ∈ K.faces then
@@ -81,7 +97,7 @@ private noncomputable def localOrientationParity
   else false
 
 open Classical in
-private theorem localOrientationParity_eq
+theorem localOrientationParity_eq
     (hK : IsCombinatorialManifoldWithBoundary n K) (r : LinearOrder E)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s))
     {s t S : Finset E} (hs : s ∈ K.faces) (ht : t ∈ K.faces) (hS : S ∈ K.faces)
@@ -97,19 +113,19 @@ private theorem localOrientationParity_eq
     Finset.subset_union_right htop.1 hS htop.2.2 hScard htop.2.1
       (Finset.union_subset hsS htS)]
 
-private theorem xor_decide_sign_mul {a b c : ℤ}
+theorem xor_decide_sign_mul {a b c : ℤ}
     (ha : a = 1 ∨ a = -1) (hb : b = 1 ∨ b = -1) (hc : c = 1 ∨ c = -1) :
     Bool.xor (decide (a * b = -1)) (decide (b * c = -1)) = decide (a * c = -1) := by
   rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> rcases hc with rfl | rfl <;> decide
 
 open Classical in
-private theorem exists_topFace_superset_carrierFaces
+theorem exists_topFace_superset_carrierFaces
     (hK : IsCombinatorialManifoldWithBoundary n K) {f : Finset E}
     (hf : f ∈ (barycentricSubdivision K).faces) :
-    ∃ S ∈ K.faces, S.card = n + 1 ∧ ∀ x ∈ f, carrierFace K x ⊆ S := by
-  obtain ⟨s, hs, hsub⟩ := exists_face_superset_carrierFaces_of_mem_barycentricSubdivision hf
-  obtain ⟨S, hS, hsS, hcard⟩ := hK.exists_face_superset_card_eq hs
-  exact ⟨S, hS, hcard, fun x hx => (hsub x hx).trans hsS⟩
+    ∃ S ∈ K.faces, S.card = n + 1 ∧ ∀ x ∈ f, carrierFace K x ⊆ S :=
+  (exists_face_superset_carrierFaces_of_mem_barycentricSubdivision (K := K) hf).elim
+    fun _ hs => (hK.exists_face_superset_card_eq hs.1).imp
+      fun _ hS => ⟨hS.1, hS.2.2, fun x hx _ hv => hS.2.1 (hs.2 x hx hv)⟩
 
 open Classical in
 noncomputable def orientationCocycle
@@ -333,9 +349,9 @@ theorem localSubdivisionOrientationSign_pair_cancel
     (hfcard : f.card = n + 1) (hqcard : q.card = n + 2)
     (hpcard : p.card = n + 2) :
     localSubdivisionOrientationSign o a q *
-        simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) q f +
+        Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) q f +
       localSubdivisionOrientationSign o a p *
-        simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) p f = 0 := by
+        Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) p f = 0 := by
   let r : LinearOrder E := linearOrderOfSTO WellOrderingRel
   let _ : DecidableEq E := Classical.decEq E
   let s := carrierFace K a
@@ -418,15 +434,15 @@ private theorem isOrientable_of_orientationCocycle_isCoboundary
       rwa [faceCofaces_faceStarComplex_self])
     rw [orientedBoundary_eq_sum_faceCofaces, faceCofaces_faceStarComplex_self] at hold
     have hsum : (∑ S ∈ faceCofaces K t (n + 1),
-        localOrientationSign r o t S * simplexBoundaryCoefficient r S t) = 0 := by
+        localOrientationSign r o t S * Homology.simplexBoundaryCoefficient r S t) = 0 := by
       simpa only [ot, CoherentOrientation.changeVertexOrder, localOrientationSign, dite_eq_left ht]
         using hold
     rw [orientedBoundary_eq_sum_faceCofaces]
     calc
-      (∑ S ∈ faceCofaces K t (n + 1), g S * simplexBoundaryCoefficient r S t) =
+      (∑ S ∈ faceCofaces K t (n + 1), g S * Homology.simplexBoundaryCoefficient r S t) =
           (if δ (t.centroid ℝ id) then -1 else 1) *
             (∑ S ∈ faceCofaces K t (n + 1),
-              localOrientationSign r o t S * simplexBoundaryCoefficient r S t) := by
+              localOrientationSign r o t S * Homology.simplexBoundaryCoefficient r S t) := by
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro S hS

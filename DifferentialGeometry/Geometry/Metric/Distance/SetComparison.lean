@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+
+public section
 
 set_option autoImplicit false
 

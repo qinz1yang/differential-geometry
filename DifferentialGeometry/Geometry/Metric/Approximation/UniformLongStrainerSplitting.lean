@@ -1,14 +1,81 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.SequentialPrescribedSplitting
-import Mathlib.Data.Fintype.Pigeonhole
+module
+
+public import Mathlib.Data.Fintype.Pigeonhole
+public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduct
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
+
+universe v
+variable {A : ℕ → Type v} [∀ i, MetricSpace (A i)] [∀ i, CompleteSpace (A i)]
+
+theorem exists_subsequence_prescribed_kleinerLott_approximations_of_reciprocal_local_geometry
+    (o : ∀ i, A i) {σ : ℕ → ℝ} {n k : ℕ} (hn : 1 ≤ n)
+    (hcurves : ∀ i, ∀ a b : A i, ∀ η : ℝ, 0 < η →
+      ∃ c : unitInterval → A i, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
+        eVariationOn c univ < ENNReal.ofReal (dist a b + η))
+    (hdim : ∀ i, dimH (ball (o i) ((σ i)⁻¹)) ≤ n)
+    (hlocal : ∀ i, ∀ z ∈ ball (o i) ((σ i)⁻¹),
+      ∃ Ω : Set (A i), IsOpen Ω ∧ Comparison.fourPointComparison (σ i) Ω ∧ z ∈ Ω)
+    (aPlus aMinus : ∀ i, Fin k → A i)
+    (hσpos : ∀ i, 0 < σ i) (hσ : Tendsto σ atTop (𝓝 0))
+    (hp : ∀ i j, dist (o i) (aPlus i j) = (σ i)⁻¹)
+    (hm : ∀ i j, dist (o i) (aMinus i j) = (σ i)⁻¹)
+    (hopposite : ∀ j, ∀ᶠ i in atTop, Real.pi - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i)
+      (dist (o i) (aPlus i j)) (dist (o i) (aMinus i j)) (dist (aPlus i j) (aMinus i j)))
+    (hcrossPlus : ∀ j l, j ≠ l → ∀ᶠ i in atTop,
+      Real.pi / 2 - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
+        (dist (aPlus i j) (aPlus i l)))
+    (hcrossMinus : ∀ j l, j ≠ l → ∀ᶠ i in atTop,
+      Real.pi / 2 - σ i ≤ Comparison.comparisonAngleNegCurvature (σ i) ((σ i)⁻¹) ((σ i)⁻¹)
+        (dist (aPlus i j) (aMinus i l))) :
+    ∃ χ : ℕ → ℕ, StrictMono χ ∧
+      ∃ (Z : Type) (m : MetricSpace Z), letI := m
+        ∃ z : Z, ProperSpace Z ∧ CompleteSpace Z ∧ Comparison.fourPointComparison 0 (univ : Set Z) ∧
+          (∀ a b : Z, ∃ c : Icc (0 : ℝ) 1 → Z,
+            Continuous c ∧ c ⟨0, by norm_num⟩ = a ∧ c ⟨1, by norm_num⟩ = b ∧
+              ∀ s t, dist (c s) (c t) = dist a b * dist s t) ∧
+          ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ᶠ i in atTop,
+            ∃ F : KleinerLottApproximation.KleinerLottApprox (o (χ i))
+              (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), z)) δ,
+              ∀ x : A (χ i), (F.toFun x).fst =
+                WithLp.toLp 2 (fun j => dist (o (χ i)) (aPlus (χ i) j) - dist x (aPlus (χ i) j)) := by
+  have hwithin : Tendsto σ atTop (𝓝[>] (0 : ℝ)) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hσ, Eventually.of_forall hσpos⟩
+  have hL : Tendsto (fun i => (σ i)⁻¹) atTop atTop := tendsto_inv_nhdsGT_zero.comp hwithin
+  obtain ⟨Y, mY, p, φ, hφ, hYcomplete, hYproper, hpointed, _⟩ :=
+    exists_pointed_limit_of_growing_local_geometry o hn hcurves
+      (fun i => (hσpos i).le) hσ hL hdim hlocal
+  let := mY
+  let := hYcomplete
+  let := hYproper
+  obtain ⟨_, _, _, _qPlus, _qMinus, _hqPlus, _hqMinus, _hqPlus0, _hqMinus0,
+      _hqPlusEnd, _hqMinusEnd, ψ, R, ε, hψ, _hsub, hR, hε, f, _Q, _hLip, _hbase,
+      _halign, _hcal, _γ, _hγ, _hγ0, _hconv, _hangle,
+      Z, mZ, z, e, he0, _haxes, _hcoord, _hbus, hclose, hZproper, hZcomplete, hZcomp, hZsegments⟩ :=
+    hpointed.exists_oriented_product_of_reciprocal_local_geometry
+      (fun i => hcurves (φ i)) (fun i => hdim (φ i)) (fun i => hlocal (φ i))
+      (fun i => aPlus (φ i)) (fun i => aMinus (φ i))
+      (fun i => hσpos (φ i)) (hσ.comp hφ.tendsto_atTop)
+      (fun i => hp (φ i)) (fun i => hm (φ i))
+      (fun j => hφ.tendsto_atTop.eventually (hopposite j))
+      (fun j l hjl => hφ.tendsto_atTop.eventually (hcrossPlus j l hjl))
+      (fun j l hjl => hφ.tendsto_atTop.eventually (hcrossMinus j l hjl))
+  let := mZ
+  refine ⟨φ ∘ ψ, hφ.comp hψ, Z, mZ, z, hZproper, hZcomplete, hZcomp, hZsegments, ?_⟩
+  intro δ hδ hδone
+  exact eventually_distance_coordinates_kleinerLott_approximation e z he0 f hR hε
+    (fun i => aPlus (φ (ψ i)))
+    (fun S hS η hη => (hclose S hS η hη).mono fun _ hi => hi.2) hδ hδone
 
 universe u
 
@@ -23,16 +90,16 @@ theorem exists_prescribed_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
           eVariationOn c univ < ENNReal.ofReal (dist a b + η)) →
       dimH (ball o σ⁻¹) ≤ n →
       (∀ z ∈ ball o σ⁻¹, ∃ Ω : Set X,
-        IsOpen Ω ∧ fourPointComparison σ Ω ∧ z ∈ Ω) →
+        IsOpen Ω ∧ Comparison.fourPointComparison σ Ω ∧ z ∈ Ω) →
       (∀ j, dist o (aPlus j) = σ⁻¹) → (∀ j, dist o (aMinus j) = σ⁻¹) →
-      (∀ j, Real.pi - σ ≤ comparisonAngleNegCurvature σ
+      (∀ j, Real.pi - σ ≤ Comparison.comparisonAngleNegCurvature σ
         (dist o (aPlus j)) (dist o (aMinus j)) (dist (aPlus j) (aMinus j))) →
       (∀ j l, j ≠ l → Real.pi / 2 - σ ≤
-        comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aPlus l))) →
+        Comparison.comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aPlus l))) →
       (∀ j l, j ≠ l → Real.pi / 2 - σ ≤
-        comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aMinus l))) →
+        Comparison.comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aMinus l))) →
       ∃ (Z : Type) (m : MetricSpace Z), letI := m
-        ∃ (z : Z) (F : KleinerLottApprox o
+        ∃ (z : Z) (F : KleinerLottApproximation.KleinerLottApprox o
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), z)) δ),
           ∀ x : X, (F.toFun x).fst =
             WithLp.toLp 2 (fun j => dist o (aPlus j) - dist x (aPlus j)) := by
@@ -45,16 +112,16 @@ theorem exists_prescribed_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
           eVariationOn c univ < ENNReal.ofReal (dist a b + η)) ∧
       dimH (ball o σ⁻¹) ≤ n ∧
       (∀ z ∈ ball o σ⁻¹, ∃ Ω : Set X,
-        IsOpen Ω ∧ fourPointComparison σ Ω ∧ z ∈ Ω) ∧
+        IsOpen Ω ∧ Comparison.fourPointComparison σ Ω ∧ z ∈ Ω) ∧
       (∀ j, dist o (aPlus j) = σ⁻¹) ∧ (∀ j, dist o (aMinus j) = σ⁻¹) ∧
-      (∀ j, Real.pi - σ ≤ comparisonAngleNegCurvature σ
+      (∀ j, Real.pi - σ ≤ Comparison.comparisonAngleNegCurvature σ
         (dist o (aPlus j)) (dist o (aMinus j)) (dist (aPlus j) (aMinus j))) ∧
       (∀ j l, j ≠ l → Real.pi / 2 - σ ≤
-        comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aPlus l))) ∧
+        Comparison.comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aPlus l))) ∧
       (∀ j l, j ≠ l → Real.pi / 2 - σ ≤
-        comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aMinus l))) ∧
+        Comparison.comparisonAngleNegCurvature σ σ⁻¹ σ⁻¹ (dist (aPlus j) (aMinus l))) ∧
       ¬ ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-        ∃ (z : Z) (F : KleinerLottApprox o
+        ∃ (z : Z) (F : KleinerLottApproximation.KleinerLottApprox o
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), z)) δ),
           ∀ x : X, (F.toFun x).fst =
             WithLp.toLp 2 (fun j => dist o (aPlus j) - dist x (aPlus j))
@@ -103,4 +170,4 @@ theorem exists_prescribed_splitting_parameter {n : ℕ} (hn : 1 ≤ n)
   obtain ⟨i, hi⟩ := (happrox δ hδ hδone).exists
   exact hfail (χ i) ⟨Z, mZ, z, hi⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

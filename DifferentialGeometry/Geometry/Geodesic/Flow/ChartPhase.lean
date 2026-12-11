@@ -1,110 +1,54 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
+public import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
+public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+
+@[expose] public section
+
 
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Flow
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 def chartPhaseVF (g : SmoothRiemannianMetric I M) (α : M) : E × E → E × E :=
-  fun z => (z.2, - chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
+  fun z => (z.2, - Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartPhaseVF_apply (g : SmoothRiemannianMetric I M) (α : M)
     (z : E × E) :
     chartPhaseVF (I := I) g α z =
-      (z.2, - chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
+      (z.2, - Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartPhaseVF_mk (g : SmoothRiemannianMetric I M) (α : M)
     (x v : E) :
     chartPhaseVF (I := I) g α (x, v) =
-      (v, - chartChristoffelContraction (I := I) g α v v x) := rfl
+      (v, - Equation.chartChristoffelContraction (I := I) g α v v x) := rfl
 
 variable [I.Boundaryless]
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartChristoffelContraction_scalarCoeff_contDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (k : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (fun z : E × E =>
-        ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j k z.1 *
-            chartCoord (E := E) i z.2 *
-            chartCoord (E := E) j z.2)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
-  classical
-  refine ContDiffOn.sum (fun i _ => ?_)
-  refine ContDiffOn.sum (fun j _ => ?_)
-  have hΓ : ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffel (I := I) g α i j k z.1)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
-    have hbase : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α i j k)
-        (interior (extChartAt I α).target) :=
-      chartChristoffel_contDiffOn_interior (I := I) g α i j k
-    have hfst : ContDiff ℝ ∞ (Prod.fst : E × E → E) := contDiff_fst
-    have hmapsto : MapsTo (Prod.fst : E × E → E)
-        ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E))
-        (interior (extChartAt I α).target) :=
-      fun _ hp => hp.1
-    exact hbase.comp hfst.contDiffOn hmapsto
-  have hCLM_i : ContDiff ℝ ∞ (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap) :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.contDiff
-  have hCLM_j : ContDiff ℝ ∞ (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap) :=
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.contDiff
-  have hsnd : ContDiff ℝ ∞ (Prod.snd : E × E → E) := contDiff_snd
-  have hci : ContDiffOn ℝ ∞
-      (fun z : E × E => chartCoord (E := E) i z.2)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    (hCLM_i.comp hsnd).contDiffOn
-  have hcj : ContDiffOn ℝ ∞
-      (fun z : E × E => chartCoord (E := E) j z.2)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    (hCLM_j.comp hsnd).contDiffOn
-  exact (hΓ.mul hci).mul hcj
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartChristoffelContraction_contDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) := by
-  classical
-  unfold chartChristoffelContraction
-  refine ContDiffOn.sum (fun k _ => ?_)
-  have hscalar :=
-    chartChristoffelContraction_scalarCoeff_contDiffOn (I := I) g α k
-  have hconst : ContDiffOn ℝ ∞
-      (fun _ : E × E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
-      ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    contDiffOn_const
-  exact hscalar.smul hconst
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -116,9 +60,9 @@ theorem chartPhaseVF_contDiffOn
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
     contDiff_snd.contDiffOn
   have hΓ : ContDiffOn ℝ ∞
-      (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
+      (fun z : E × E => Equation.chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    chartChristoffelContraction_contDiffOn (I := I) g α
+    Local.contDiffOn_chartChristoffelContraction (I := I) g α
   exact hfst.prodMk hΓ.neg
 
 def chartPhaseVFCutoff (g : SmoothRiemannianMetric I M) (α : M)
@@ -680,7 +624,7 @@ theorem exists_chartPhase_contDiffOn_isLocalFlow_combined_two
     ⟨by linarith, by linarith⟩
   have hrN_pos : 0 < (rN : ℝ) := hrN
   obtain ⟨U, hU_open, hU_mem, hU_C2⟩ :=
-    DifferentialGeometry.Analysis.ODE.Flow.exists_contDiffOn_flow_C2
+    DifferentialGeometry.Analysis.ODE.Flow.exists_contDiffOn_flow_of_contDiffOn_two
       (E := E × E) hΦ hC2 ht₀_mem hrN_pos
   have hU_nhds : U ∈ 𝓝 (((x₀, v₀) : E × E), (0 : ℝ)) :=
     hU_open.mem_nhds hU_mem
@@ -848,9 +792,9 @@ theorem exists_smooth_chartPhase_localFlow
     hΦ'.apply_initial (x₀, v₀) (Metric.mem_closedBall_self (by exact_mod_cast (le_of_lt hrN)))
   exact ⟨b, rN, εN, ρ, T, Φ, hrN, hεN, hρ_pos, hT, hb_sub, hΦ', hCDOn, hinitial⟩
 
-end Geodesic
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Geodesic.Flow
 
 end

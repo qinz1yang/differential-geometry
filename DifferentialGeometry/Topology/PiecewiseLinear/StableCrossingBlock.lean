@@ -3,7 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlock.Defs
+public import DifferentialGeometry.Analysis.Calculus.Contraction
+
+@[expose] public section
 
 open Set Topology
 
@@ -11,21 +17,11 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-def blockBox (r tlo : ℝ) : Set (ℝ × ℝ × ℝ) :=
-  {p | |p.1| ≤ r ∧ |p.2.1| ≤ r ∧ p.2.2 ∈ Icc tlo r}
-
-def blockHalfPlane (tlo : ℝ) : Set (ℝ × ℝ) :=
-  {p | tlo = 0 → 0 ≤ p.2}
-
 section Ambient
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
-
-def chartBlock (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
-    (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ) (r tlo : ℝ) : Set M :=
-  ec.source ∩ ⇑ec ⁻¹' (⇑A ⁻¹' blockBox r tlo)
 
 omit [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
 theorem chartBlock_mono_of_half (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
@@ -37,20 +33,6 @@ theorem chartBlock_mono_of_half (ec : OpenPartialHomeomorph M (EuclideanSpace �
   simp only [mem_preimage, blockBox, mem_ofPred_eq, mem_Icc] at hxb ⊢
   exact ⟨hxb.1.trans (by linarith), hxb.2.1.trans (by linarith),
     by linarith [hxb.2.2.1], by linarith [hxb.2.2.2]⟩
-
-def innerChartBlock (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
-    (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ) (r tlo : ℝ) : Set M :=
-  chartBlock ec A (r / 2) (tlo / 2)
-
-noncomputable def blockSheetProjA (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
-    (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ) (f : EuclideanSpace ℝ (Fin 2) → M) :
-    EuclideanSpace ℝ (Fin 2) → ℝ × ℝ :=
-  fun x => ((A (ec (f x))).2.1, (A (ec (f x))).2.2)
-
-noncomputable def blockSheetProjB (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
-    (A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ) (f : EuclideanSpace ℝ (Fin 2) → M) :
-    EuclideanSpace ℝ (Fin 2) → ℝ × ℝ :=
-  fun x => ((A (ec (f x))).1, (A (ec (f x))).2.2)
 
 def IsStableCrossingBlock (f : EuclideanSpace ℝ (Fin 2) → M)
     (S : Set (EuclideanSpace ℝ (Fin 2)))
@@ -76,6 +58,49 @@ def IsStableCrossingBlock (f : EuclideanSpace ℝ (Fin 2) → M)
     (∀ v v' t : ℝ, |a (v, t) - a (v', t)| ≤ La * |v - v'|) ∧
     (∀ u u' t : ℝ, |b (u, t) - b (u', t)| ≤ Lb * |u - u'|) ∧
     IsPiecewiseAffineOn a univ ∧ IsPiecewiseAffineOn b univ
+
+omit [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
+theorem IsStableCrossingBlock.iff_components {f : EuclideanSpace ℝ (Fin 2) → M}
+    {S : Set (EuclideanSpace ℝ (Fin 2))}
+    {ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3))}
+    {ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ} {BdM : Set M}
+    {A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ} {r tlo : ℝ}
+    {SA SB : Set (EuclideanSpace ℝ (Fin 2))} {a b : ℝ × ℝ → ℝ} {La Lb η : ℝ} :
+    IsStableCrossingBlock f S ec ℓ BdM A r tlo SA SB a b La Lb η ↔
+      (let d : StableCrossingBlockData M := ⟨f, S, ec, ℓ, BdM, A, r, tlo, SA, SB, a, b, La, Lb, η⟩
+       d.radiusPositive ∧ d.marginPositive ∧ d.lipschitzConstantANonneg ∧
+         d.lipschitzConstantBNonneg ∧ d.lipschitzProductLe ∧ d.isCompactClosureChartBlock ∧
+         d.closureChartBlockSubsetSource ∧ d.boundaryCase ∧ d.interPreimageChartBlock ∧
+         d.disjointSheets ∧ d.sheetAGraph ∧ d.sheetBGraph ∧ d.sheetAIsPLHomeomorphOn ∧
+         d.sheetBIsPLHomeomorphOn ∧ d.sheetAMemNhds ∧ d.sheetBMemNhds ∧ d.sheetALipschitz ∧
+         d.sheetBLipschitz ∧ d.sheetAPiecewiseAffine ∧ d.sheetBPiecewiseAffine) :=
+  Iff.rfl
+
+namespace StableCrossingBlockData
+
+omit [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
+theorem toIsStableCrossingBlock (d : StableCrossingBlockData M)
+    (hradiusPositive : d.radiusPositive) (hmarginPositive : d.marginPositive)
+    (hlipschitzConstantANonneg : d.lipschitzConstantANonneg)
+    (hlipschitzConstantBNonneg : d.lipschitzConstantBNonneg)
+    (hlipschitzProductLe : d.lipschitzProductLe)
+    (hisCompactClosureChartBlock : d.isCompactClosureChartBlock)
+    (hclosureChartBlockSubsetSource : d.closureChartBlockSubsetSource)
+    (hboundaryCase : d.boundaryCase) (hinterPreimageChartBlock : d.interPreimageChartBlock)
+    (hdisjointSheets : d.disjointSheets) (hsheetAGraph : d.sheetAGraph)
+    (hsheetBGraph : d.sheetBGraph) (hsheetAIsPLHomeomorphOn : d.sheetAIsPLHomeomorphOn)
+    (hsheetBIsPLHomeomorphOn : d.sheetBIsPLHomeomorphOn) (hsheetAMemNhds : d.sheetAMemNhds)
+    (hsheetBMemNhds : d.sheetBMemNhds) (hsheetALipschitz : d.sheetALipschitz)
+    (hsheetBLipschitz : d.sheetBLipschitz) (hsheetAPiecewiseAffine : d.sheetAPiecewiseAffine)
+    (hsheetBPiecewiseAffine : d.sheetBPiecewiseAffine) :
+    IsStableCrossingBlock d.f d.S d.ec d.ℓ d.BdM d.A d.r d.tlo d.sheetA d.sheetB d.a d.b d.La d.Lb d.η :=
+  ⟨hradiusPositive, hmarginPositive, hlipschitzConstantANonneg, hlipschitzConstantBNonneg,
+    hlipschitzProductLe, hisCompactClosureChartBlock, hclosureChartBlockSubsetSource,
+    hboundaryCase, hinterPreimageChartBlock, hdisjointSheets, hsheetAGraph, hsheetBGraph,
+    hsheetAIsPLHomeomorphOn, hsheetBIsPLHomeomorphOn, hsheetAMemNhds, hsheetBMemNhds,
+    hsheetALipschitz, hsheetBLipschitz, hsheetAPiecewiseAffine, hsheetBPiecewiseAffine⟩
+
+end StableCrossingBlockData
 
 omit [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in
 theorem IsStableCrossingBlock.margin_pos {f : EuclideanSpace ℝ (Fin 2) → M}
@@ -144,32 +169,14 @@ theorem eq_of_snd_eq_of_isStableCrossingBlock {f : EuclideanSpace ℝ (Fin 2) �
   obtain ⟨hay, hby⟩ := hgraph y hy hyB
   obtain ⟨haz, hbz⟩ := hgraph z hz hzB
   obtain ⟨-, hη, hLa, hLb, hmar, -, -, -, -, -, -, -, -, -, -, -, hLipa, hLipb, -, -⟩ := h
-  have hP : (0 : ℝ) ≤ |(A (ec y)).1 - (A (ec z)).1| := abs_nonneg _
-  have hQ : (0 : ℝ) ≤ |(A (ec y)).2.1 - (A (ec z)).2.1| := abs_nonneg _
-  have h1 : |(A (ec y)).1 - (A (ec z)).1| ≤ La * |(A (ec y)).2.1 - (A (ec z)).2.1| := by
-    rw [hay, haz, ht]
-    exact hLipa _ _ _
-  have h2 : |(A (ec y)).2.1 - (A (ec z)).2.1| ≤ Lb * |(A (ec y)).1 - (A (ec z)).1| := by
-    rw [hby, hbz, ht]
-    exact hLipb _ _ _
-  have h3 : La * |(A (ec y)).2.1 - (A (ec z)).2.1| ≤ La * (Lb * |(A (ec y)).1 - (A (ec z)).1|) :=
-    mul_le_mul_of_nonneg_left h2 hLa
-  have h5 : La * Lb * |(A (ec y)).1 - (A (ec z)).1| ≤ (1 - η) * |(A (ec y)).1 - (A (ec z)).1| :=
-    mul_le_mul_of_nonneg_right hmar hP
-  have hu : (A (ec y)).1 = (A (ec z)).1 := by
-    have hzero : |(A (ec y)).1 - (A (ec z)).1| = 0 := by
-      by_contra hne
-      have hpos : 0 < |(A (ec y)).1 - (A (ec z)).1| := lt_of_le_of_ne hP (Ne.symm hne)
-      nlinarith [h1, h3, h5, hpos, hη]
-    exact sub_eq_zero.mp (abs_eq_zero.mp hzero)
-  have hv : (A (ec y)).2.1 = (A (ec z)).2.1 := by
-    have hzero : |(A (ec y)).2.1 - (A (ec z)).2.1| = 0 := by
-      have : |(A (ec y)).2.1 - (A (ec z)).2.1| ≤ 0 := by
-        have hu0 : |(A (ec y)).1 - (A (ec z)).1| = 0 := by
-          rw [hu, sub_self, abs_zero]
-        nlinarith [h2, hu0]
-      exact le_antisymm this hQ
-    exact sub_eq_zero.mp (abs_eq_zero.mp hzero)
+  have hprod : La * Lb < 1 := by linarith
+  have haz' : (A (ec z)).1 = a ((A (ec z)).2.1, (A (ec y)).2.2) := by
+    simpa only [← ht] using haz
+  have hbz' : (A (ec z)).2.1 = b ((A (ec z)).1, (A (ec y)).2.2) := by
+    simpa only [← ht] using hbz
+  obtain ⟨hu, hv⟩ :=
+    DifferentialGeometry.Analysis.eq_of_eq_of_lipschitz hLa hprod hLipa hLipb
+      hay hby haz' hbz'
   have hAeq : A (ec y) = A (ec z) := Prod.ext_iff.2 ⟨hu, Prod.ext_iff.2 ⟨hv, ht⟩⟩
   have hecyz : ec y = ec z := by
     have := congrArg (⇑A.symm) hAeq

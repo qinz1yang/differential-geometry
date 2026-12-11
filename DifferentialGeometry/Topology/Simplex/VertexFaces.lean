@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.VertexHomeomorphism
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.VertexMap
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -32,7 +35,6 @@ theorem vertexMap_mem_convexHull_image_iff {v : ι → E} (hv : AffineIndependen
     rw [← he]
     exact (convex_convexHull ℝ _).sum_mem (fun i _ => x.prop.1 i) hs
       (fun i hi => subset_convexHull ℝ _ ⟨i, (mem_filter.mp hi).2, rfl⟩)
-
 
 theorem vertexMap_mem_proper_face_iff {v : ι → E} (hv : AffineIndependent ℝ v)
     (x : coordinateSet ℝ ι) :

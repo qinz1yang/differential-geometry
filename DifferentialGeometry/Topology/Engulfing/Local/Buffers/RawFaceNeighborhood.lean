@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -13,7 +17,7 @@ theorem image_simplicialNeighborhood_subset_ball
     (K : SimplicialComplex ℝ E) (a : E → F) (c : F) {r δ : ℝ}
     (hmesh : ∀ s ∈ K.faces, ∀ x ∈ convexHull ℝ (s : Set E),
       ∀ y ∈ convexHull ℝ (s : Set E), dist (a x) (a y) < δ) :
-    a '' (simplicialNeighborhood K (a ⁻¹' ball c r)).space ⊆ ball c (r + δ) := by
+    a '' (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.simplicialNeighborhood K (a ⁻¹' ball c r)).space ⊆ ball c (r + δ) := by
   rintro _ ⟨x, hx, rfl⟩
   obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
   obtain ⟨t, ht, hst, y, hyt, hy⟩ := hs.2
@@ -22,12 +26,12 @@ theorem image_simplicialNeighborhood_subset_ball
   apply mem_ball.mpr
   exact (dist_triangle (a x) (a y) c).trans_lt (by linarith)
 
-omit [NormedSpace ℝ F] in
+omit [NormedSpace ℝ F] [FiniteDimensional ℝ E] in
 theorem chart_preimage_subset_simplicialNeighborhood
     (K : SimplicialComplex ℝ E) (a : E → F) (c : F) (r : ℝ) :
-    K.space ∩ a ⁻¹' ball c r ⊆ (simplicialNeighborhood K (a ⁻¹' ball c r)).space := by
+    K.space ∩ a ⁻¹' ball c r ⊆ (DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.simplicialNeighborhood K (a ⁻¹' ball c r)).space := by
   classical
   intro x hx
-  exact subset_simplicialNeighborhood K _ ⟨hx.2, hx.1⟩
+  exact DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subset_simplicialNeighborhood K _ ⟨hx.2, hx.1⟩
 
 end DifferentialGeometry.Topology.Engulfing

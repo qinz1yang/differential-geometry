@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.PolygonBridge
-import DifferentialGeometry.External.Schoenflies.StripLocal
-import DifferentialGeometry.External.Schoenflies.CrosscutCells
-import DifferentialGeometry.External.Schoenflies.Bounded
+module
+
+public import DifferentialGeometry.External.Schoenflies.PolygonBridge
+public import DifferentialGeometry.External.Schoenflies.StripLocal
+public import DifferentialGeometry.External.Schoenflies.CrosscutCells
+public import DifferentialGeometry.External.Schoenflies.Bounded
+
+@[expose] public section
 
 /-!
 # The polygonal Jordan curve theorem

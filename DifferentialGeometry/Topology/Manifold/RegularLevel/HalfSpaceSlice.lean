@@ -1,20 +1,12 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
 
-/-!
-# Half-space slice charts
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-Let `M` be a manifold modelled on `I` (possibly with boundary or corners) and `P : M → Prop`.
-Suppose every point of `P` lies in the source of a smooth partial diffeomorphism
-`Φ : M → ℍ^{d+1} × F` together with a height `c ≥ 0` such that on the source of `Φ`,
-`P = {Φ.2 = 0, c ≤ (Φ.1)₀}`. Then `{x // P x}` is a smooth manifold with boundary modelled on
-`𝓡∂ (d + 1)`; its chart at `x` is `y ↦ (Φ y).1 - c e₀`. The inclusion is smooth with injective
-differential (bijective in codimension zero), maps into `{x // P x}` are smooth iff their
-compositions with the inclusion are, and the boundary is read off from `(Φ x).1₀ = c`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -28,7 +20,6 @@ section ModelSpace
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H : Type*} [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] [TopologicalSpace H]
 
-/-- A `C^n` self-map of a model space is `C^n` in the vector-space sense on `range I`. -/
 theorem contDiffOn_of_contMDiffOn_modelSpace (I : ModelWithCorners 𝕜 E H) {n : WithTop ℕ∞}
     {g : H → H} {s : Set H} (hg : ContMDiffOn I I n g s) :
     ContDiffOn 𝕜 n (I ∘ g ∘ I.symm) (I.symm ⁻¹' s ∩ range I) := by
@@ -52,11 +43,9 @@ theorem slice_coord_sub (v : EuclideanSpace ℝ (Fin (d + 1))) (c : ℝ) :
     (v - c • EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin (d + 1))) 0 = v 0 - c := by
   simp
 
-/-- Translation of the half-space by `c e₀`. -/
 def sliceShift (c : ℝ) (w : EuclideanHalfSpace (d + 1)) : EuclideanHalfSpace (d + 1) :=
   (𝓡∂ (d + 1)).symm (w.1 + c • EuclideanSpace.single 0 1)
 
-/-- Translation of the half-space by `-c e₀` (meaningful on `{c ≤ w₀}`). -/
 def sliceUnshift (c : ℝ) (w : EuclideanHalfSpace (d + 1)) : EuclideanHalfSpace (d + 1) :=
   (𝓡∂ (d + 1)).symm (w.1 - c • EuclideanSpace.single 0 1)
 
@@ -125,7 +114,6 @@ variable {d : ℕ} {E' H' M F : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ 
   [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H' M]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Inverse of a slice chart (total function, `x₀` off the target). -/
 def sliceChartInv (P : M → Prop)
     (Φ : PartialDiffeomorph I ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M (EuclideanHalfSpace (d + 1) × F) ∞)
     (c : ℝ) (x₀ : {x // P x}) (w : EuclideanHalfSpace (d + 1)) : {x // P x} := by
@@ -148,7 +136,6 @@ theorem sliceChartInv_val (P : M → Prop)
   unfold sliceChartInv
   rw [dite_eq_left hP]
 
-/-- The chart of `{x // P x}` attached to a slice chart `Φ` with height `c`. -/
 def sliceChart (P : M → Prop)
     (Φ : PartialDiffeomorph I ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M (EuclideanHalfSpace (d + 1) × F) ∞)
     {c : ℝ} (hc : 0 ≤ c) (hΦ : ∀ y ∈ Φ.source, P y ↔ ((Φ y).2 = 0 ∧ c ≤ (Φ y).1.1 0))
@@ -289,13 +276,11 @@ variable {d : ℕ} {E' H' M F : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ 
       (∀ y ∈ p.1.source, P y ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
       ((p.1 x).1.1 0 = p.2 ↔ Bd x))
 
-/-- The chosen chart of `{x // P x}` at `x`. -/
 def sliceAtlasChart (x : {x // P x}) :
     OpenPartialHomeomorph {x // P x} (EuclideanHalfSpace (d + 1)) :=
   sliceChart P (hP x.1 x.2).choose.1 (hP x.1 x.2).choose_spec.1
     (hP x.1 x.2).choose_spec.2.2.1 x
 
-/-- The manifold-with-boundary charted space on `{x // P x}` given by slice charts. -/
 @[reducible]
 def sliceChartedSpace : ChartedSpace (EuclideanHalfSpace (d + 1)) {x // P x} where
   atlas := range (sliceAtlasChart P Bd hP)

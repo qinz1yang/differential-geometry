@@ -1,32 +1,31 @@
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
 
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
-open DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry
 namespace Geometry
 namespace Operator
 namespace WithBoundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 private lemma partialDerivWithin_scalarOnE_contMDiffOn_target
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -46,11 +45,6 @@ private lemma partialDerivWithin_scalarOnE_contMDiffOn_target
       (extChartAt I α).target :=
     partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := j) hbase hUD
   exact hpartial.contMDiffOn
-
-omit [Module.Finite ℝ E] in
-private lemma extChartAt_contMDiffOn_chart_source (α : M) :
-    ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E) (chartAt H α).source :=
-  contMDiffOn_extChartAt
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 private lemma chart_source_subset_preimage_target (α : M) :
@@ -85,7 +79,7 @@ lemma gradChartCoeffWithin_contMDiffOn
       partialDerivWithin_scalarOnE_contMDiffOn_target (I := I) α hf j
     have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E)
         (chartAt H α).source :=
-      extChartAt_contMDiffOn_chart_source (I := I) α
+      contMDiffOn_extChartAt (I := I) (x := α)
     have hsubset : (chartAt H α).source ⊆
         (extChartAt I α : M → E) ⁻¹' (extChartAt I α).target :=
       chart_source_subset_preimage_target (I := I) α
@@ -103,17 +97,17 @@ lemma gradChartLocalWithin_contMDiffOn_total
       (chartAt H α).source :=
     fun i => gradChartCoeffWithin_contMDiffOn (I := I) g α hf i
   have hbasis : ∀ i, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
+      (fun x : M => TotalSpace.mk' E x (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
       (chartAt H α).source := by
     intro i
-    refine (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α i).mono ?_
+    refine (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α i).mono ?_
     intro x hx
     rw [trivializationAt_baseSet_eq_chartAt_source]
     exact hx
   have hsmul : ∀ i, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x
         (gradChartCoeffWithin (I := I) g α f i x •
-          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
+          DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
       (chartAt H α).source := by
     intro i
     exact (hcoeff i).smul_section (hbasis i)
@@ -176,7 +170,6 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 theorem gradFun_contMDiffSection
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)

@@ -1,0 +1,111 @@
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineDeckCircleSubmersion
+public import DifferentialGeometry.Topology.Covering.LatticeCovector
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Module Function
+open scoped BigOperators
+
+namespace DifferentialGeometry.Geometry.Exponential.Flat
+
+variable {V : Type*} [instV : NormedAddCommGroup V]
+  [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
+  {ι : Type*} [instIndex : Finite ι]
+
+omit instFD in
+private theorem basis_coord_integer (b : Basis ι ℝ V) (i : ι) {v : V}
+    (hv : v ∈ Submodule.span ℤ (Set.range b)) :
+    ∃ m : ℤ, b.coord i v = m := by
+  classical
+  let instFintype : Fintype ι := Fintype.ofFinite ι
+  obtain ⟨m, hm⟩ := (Submodule.mem_span_range_iff_exists_fun ℤ).mp hv
+  refine ⟨m i, ?_⟩
+  rw [← hm, map_sum]
+  simp [Basis.coord_apply, Basis.repr_self, Finsupp.single_apply]
+
+private def cyclicCoordinate (b : Basis ι ℝ V) (i : ι)
+    (A : V ≃ₗᵢ[ℝ] V) (p : ℕ) : V →L[ℝ] ℝ :=
+  ∑ k ∈ Finset.range p,
+    (b.coord i).toContinuousLinearMap.comp (A ^ k).toContinuousLinearMap
+
+omit instIndex in
+private theorem cyclicCoordinate_apply (b : Basis ι ℝ V) (i : ι)
+    (A : V ≃ₗᵢ[ℝ] V) (p : ℕ) (v : V) :
+    cyclicCoordinate b i A p v = ∑ k ∈ Finset.range p, b.coord i ((A ^ k) v) := by
+  simp [cyclicCoordinate]
+
+omit instIndex in
+private theorem cyclicCoordinate_invariant (b : Basis ι ℝ V) (i : ι)
+    (A : V ≃ₗᵢ[ℝ] V) (p : ℕ) (horder : A ^ p = 1) (v : V) :
+    cyclicCoordinate b i A p (A v) = cyclicCoordinate b i A p v := by
+  rw [cyclicCoordinate_apply, cyclicCoordinate_apply]
+  have hshift (k : ℕ) : (A ^ k) (A v) = (A ^ (k + 1)) v := by
+    rw [pow_succ]
+    rfl
+  simp_rw [hshift]
+  have h := (Finset.sum_range_succ (fun k => b.coord i ((A ^ k) v)) p).symm.trans
+    (Finset.sum_range_succ' (fun k => b.coord i ((A ^ k) v)) p)
+  simp only [horder, LinearIsometryEquiv.coe_one, id_eq, pow_zero] at h
+  exact add_right_cancel h.symm
+
+omit instFD in
+private theorem invariant_zpow (ell : V →L[ℝ] ℝ) (A : V ≃ₗᵢ[ℝ] V)
+    (hA : ∀ v, ell (A v) = ell v) (k : ℤ) (v : V) :
+    ell ((A ^ k) v) = ell v := by
+  have hi (x : V) : ell (A⁻¹ x) = ell x := by
+    simpa using (hA (A⁻¹ x)).symm
+  have h := zpow_induction_left (g := A) (P := fun B => ∀ x, ell (B x) = ell x)
+    (by intro x; rfl)
+    (by intro B hB x; change ell (A (B x)) = ell x; rw [hA, hB])
+    (by intro B hB x; change ell (A⁻¹ (B x)) = ell x; rw [hi, hB]) k
+  exact h v
+
+omit instFD in
+private theorem affine_power_coordinate (ell : V →L[ℝ] ℝ) (γ : V ≃ᵃⁱ[ℝ] V)
+    (hγ : ∀ v, ell (γ.linearIsometryEquiv v) = ell v) (p : ℕ) :
+    ell ((γ ^ p) 0) = (p : ℝ) * ell (γ 0) := by
+  induction p with
+  | zero => simp
+  | succ p ih =>
+    rw [pow_succ']
+    change ell (γ ((γ ^ p) 0)) = _
+    rw [affineIsometry_apply, map_add, hγ, ih, Nat.cast_add, Nat.cast_one]
+    ring
+
+end DifferentialGeometry.Geometry.Exponential.Flat
+
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Exponential.Flat
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+theorem exists_circleSubmersion_of_cyclicAffineCover (W : CompactCarrier)
+    (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin 3) ℝ E3)
+    (hb : Submodule.span ℤ (Set.range b) = Exponential.Flat.affineTranslationModule G)
+    (g : G) (hfree : ∀ x, g.val x ≠ x) (n : ℕ) (hn : 0 < n)
+    (horder : g.val.linearIsometryEquiv ^ n = 1)
+    (hcyclic : ∀ γ : G, ∃ k : ℤ,
+      γ.val.linearIsometryEquiv = g.val.linearIsometryEquiv ^ k)
+    (p : E3 → W.Carrier) (hp : IsLocalDiffeomorph (𝓡 3) W.model ∞ p)
+    (hs : Surjective p) (hrel : ∀ x y, p x = p y ↔ ∃ γ : G, (γ.val : E3 → E3) x = y) :
+    ∃ (ell : E3 →L[ℝ] ℝ) (F : W.Carrier → Circle),
+      Surjective ell ∧ ContMDiff W.model (𝓡 1) ∞ F ∧ Surjective F ∧
+      (∀ z, Surjective (mfderiv W.model (𝓡 1) F z)) ∧
+      ∀ x, F (p x) = AddCircle.diffeomorphCircle (ell x : AddCircle (1 : ℝ)) := by
+  obtain ⟨ell, hel, hlin, hint, _hlat⟩ :=
+    DifferentialGeometry.Topology.Covering.exists_invariant_integer_covector
+      G b hb g hfree n hn horder hcyclic
+  obtain ⟨F, hF, hFs, hFd, hFe⟩ :=
+    Exponential.Flat.exists_circleSubmersion_of_affineDeckCoordinate W G p hp hs hrel ell hel hlin hint
+  exact ⟨ell, F, hel, hF, hFs, hFd, hFe⟩
+
+end DifferentialGeometry.Geometry.Exponential.Flat

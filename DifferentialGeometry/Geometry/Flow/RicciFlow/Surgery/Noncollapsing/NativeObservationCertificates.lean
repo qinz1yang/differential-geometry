@@ -1,22 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedHistoryPinching
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-open Set DifferentialGeometry DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open Set DifferentialGeometry DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff NNReal
 
-namespace GC.GeneralFlow
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-/-- Select the actual outgoing incoming slab of the active stage. Its end is
-strictly after the query, its birth metric is the actual initialMetric, and
-its metric agrees with the actual stageMetric at every real time. All four
-certificates retain their original thresholds. This theorem does not extend
-any open estimate to the stage birth. -/
 theorem NativeEstimates.exists_outgoingSlab_of_lt_horizon
     {K : RetainedCoreHistory.{u}}
     {ε C1 C2 C1s C2s qcan qs τmin : ℝ} {Ctime Cgrad : ℝ≥0}
@@ -26,10 +24,10 @@ theorem NativeEstimates.exists_outgoingSlab_of_lt_horizon
       (G : (K.stage (K.toHistory.activeStage t)).IncomingSlab
         (K.time (K.toHistory.activeStage t)) s),
       (t : ℝ) < s ∧ s ≤ K.horizon ∧
-      G.flow.base.metric (K.time (K.toHistory.activeStage t)) =
+      G.flow.metric (K.time (K.toHistory.activeStage t)) =
         K.initialMetric (K.toHistory.activeStage t) ∧
       (∀ v : ℝ,
-        G.flow.base.metric v = K.toHistory.stageMetric (K.toHistory.activeStage t) v) ∧
+        G.flow.metric v = K.toHistory.stageMetric (K.toHistory.activeStage t) v) ∧
       G.DerivativeBoundBefore Ctime qcan s ∧
       G.GradientBoundBefore Cgrad qcan s ∧
       G.CanonicalBefore ε C1 C2 qcan τmin s ∧
@@ -38,23 +36,19 @@ theorem NativeEstimates.exists_outgoingSlab_of_lt_horizon
   generalize hj : K.toHistory.activeStage t = j at hdom ⊢
   cases j using Fin.lastCases with
   | last =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at hdom
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at hdom
     have hfinal : K.time (Fin.last K.eventCount) < K.horizon := hdom.1.trans_lt htop
     let G := (K.finalSlab hfinal).restrictIncoming le_rfl hfinal le_rfl
-    refine ⟨K.horizon, G, htop, le_rfl, K.final_initial hfinal, ?_, hEst.2 hfinal⟩
+    refine ⟨K.horizon, G, htop, le_rfl, K.horizon_slab_initial_metric hfinal, ?_, hEst.2 hfinal⟩
     intro v
-    exact (ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal) v).symm
+    exact (EventData.ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfinal) v).symm
   | cast i =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at hdom
     refine ⟨K.time i.succ, (K.toHistory.event i).incoming, hdom.2,
       K.toHistory.time_le_horizon_at i.succ, K.event_initial i, ?_, hEst.1 i⟩
     intro v
-    exact (ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
+    exact (EventData.ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
 
-/-- Extract the incoming fields of the finite birth argument at one explicit
-query threshold Q. The actual history and all four native estimates remain
-unchanged. The strict observation buffer pays a positive final slab whenever
-the active stage is last; no strict-birth assumption is needed here. -/
 theorem NativeEstimates.buffered_incoming_certificates
     {K : RetainedCoreHistory.{u}}
     {ε C1 C2 C1s C2s qcan qs τmin κ : ℝ} {Ctime Cgrad : ℝ≥0}
@@ -92,4 +86,4 @@ theorem NativeEstimates.buffered_incoming_certificates
       hbirth.trans_lt (htT.trans_lt hTK)
     exact ⟨hfinal, hpinch.2 hfinal⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

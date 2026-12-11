@@ -1,14 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+
+public section
+
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -17,8 +17,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -27,9 +26,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
+
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem riemannSec_tensorCov_baseSlot_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -39,7 +40,7 @@ theorem riemannSec_tensorCov_baseSlot_eval
         (E := fun z : M => Tensor0SSpace s I z) b (A b)))
     (x : M) (u : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
-        (riemannSec (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+        (riemannSec (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           (fun b => X b) (fun b => W b) A x) u =
       - ∑ k : Fin s,
           Tensor0SSpace.eval (A x)
@@ -51,7 +52,7 @@ omit [SigmaCompactSpace M] in
 theorem smoothOrthoFrame_riemannOp_trace_eq_ricci
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (riemannOp (LeviCivita (I := I) g) x
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x
           (smoothOrthoFrame (I := I) g x i x) v w)
           (smoothOrthoFrame (I := I) g x i x) =
       ricciTensor (I := I) g x v w :=

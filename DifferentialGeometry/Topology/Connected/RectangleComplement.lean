@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Complex.Convex
+module
+
+public import Mathlib.Analysis.Complex.Convex
+
+public section
 
 open Set
 

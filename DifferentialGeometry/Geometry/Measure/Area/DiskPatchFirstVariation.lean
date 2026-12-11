@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Measure.Area.CompactDomainMetricDerivative
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
-import DifferentialGeometry.Analysis.Integration.Measure.ComplexNullLines
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.CompactDomainMetricDerivative
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskReflectionDifferential
+public import DifferentialGeometry.Analysis.Integration.Measure.ReflectionSymmetry
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter MeasureTheory Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology DifferentialGeometry.Analysis
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
@@ -31,10 +34,6 @@ private theorem density_comp_conj (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 
 variable [FiniteDimensional ℝ E] [T3Space M]
 
-/-- Differentiate the actual full folded patch, with its lower half represented
-by the literal reflection of the same disk extension. Both quotients are
-integrable before the two integrals are added. Neither seam differentiability,
-normality, minimality, nor an area-derivative identity is an input. -/
 theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : C(closedDisk, M))
     {L : ℝ≥0} (huLip : ∀ z w, riemannianEDistOf g (u z) (u w) ≤
@@ -53,20 +52,20 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u ∘ conj) z)) :
     let U := diskExtension u
     let S := Metric.ball (p : ℂ) r ∩ {z : ℂ | 0 < z.im}
-    let G := fun t => Diffeomorph.pullbackMetric g (Φ t)
+    let G := fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)
     IntegrableOn (diskMapGramMetricVariationDensity G 0 U) S ∧
       IntegrableOn (diskMapGramMetricVariationDensity G 0 (U ∘ conj)) S ∧
       HasDerivAt (fun t => riemannianArea g ((Φ t) ∘ U) (Metric.closedBall (p : ℂ) r))
         ((∫ z in S, diskMapGramMetricVariationDensity G 0 U z) +
           ∫ z in S, diskMapGramMetricVariationDensity G 0 (U ∘ conj) z) 0 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U : ℂ → M := diskExtension u
   let S : Set ℂ := Metric.ball (p : ℂ) r ∩ {z : ℂ | 0 < z.im}
   let T : Set ℂ := Metric.ball (p : ℂ) r ∩ {z : ℂ | z.im < 0}
   let K : Set ℂ := Metric.closedBall (p : ℂ) r
   let G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M :=
-    fun t => Diffeomorph.pullbackMetric g (Φ t)
-  let D := RealTimeInterval.univ 0
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)
+  let D := TimeInterval.RealTimeInterval.univ 0
   have hS : IsOpen S := Metric.isOpen_ball.inter
     (isOpen_lt continuous_const Complex.continuous_im)
   have hT : IsOpen T := Metric.isOpen_ball.inter
@@ -108,7 +107,6 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     simp
   have hcover : K =ᵐ[volume] S ∪ T := by
     filter_upwards [hnosphere, ae_complex_im_ne 0] with z hz hzi
-    apply propext
     change dist z (p : ℂ) ≤ r ↔
       (dist z (p : ℂ) < r ∧ 0 < z.im) ∨ (dist z (p : ℂ) < r ∧ z.im < 0)
     constructor
@@ -132,8 +130,8 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     rcases hz with hz | hz
     · exact ((hU z hz).contMDiffAt (hS.mem_nhds hz)).mdifferentiableAt (by norm_num)
     · exact hdT hz
-  have hG : MetricFamilySmoothOn D G :=
-    metricFamilySmoothOn_parameterPullback (metricFamilySmoothOn_stationary g D)
+  have hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G :=
+    metricFamilySmoothOn_parameterPullback (DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_stationary g D)
       isOpen_univ hΦ.contMDiffOn D rfl (fun _ _ => ⟨mem_univ _, mem_univ _⟩)
   have ht₀ : D.regular ∈ 𝓝 (0 : ℝ) := Filter.univ_mem
   have hΦ₀ : Φ 0 = Diffeomorph.refl 𝓘(ℝ, E) M ∞ := by
@@ -141,7 +139,7 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
     exact hΦzero x
   have hG₀ : G 0 = g := by
     dsimp only [G]
-    rw [hΦ₀, Diffeomorph.pullbackMetric_refl]
+    rw [hΦ₀, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_refl]
   have hcont : Continuous U := u.continuous.comp diskRetraction_lipschitz.continuous
   let : IsFiniteMeasure (volume.restrict K) :=
     isFiniteMeasure_restrict.mpr (isCompact_closedBall (p : ℂ) r).measure_lt_top.ne
@@ -173,34 +171,21 @@ theorem hasDerivAt_riemannianArea_isotopy_of_halfDisk_immersion
       ((conj : ℂ → ℂ) ⁻¹' T) at hc
     rw [hpre] at hc
     exact hc.congr_fun (fun z hz => (hQconj hz).symm) hS.measurableSet
-  have hreflect : (∫ z in S, diskMapGramMetricVariationDensity G 0 (U ∘ conj) z) =
-      ∫ z in T, diskMapGramMetricVariationDensity G 0 U z := by
-    calc
-      _ = ∫ z in S, diskMapGramMetricVariationDensity G 0 U (conj z) :=
-        setIntegral_congr_fun hS.measurableSet (fun _ hz => hQconj hz)
-      _ = _ := by
-        have he := Complex.conjLIE.measurePreserving.setIntegral_preimage_emb
-          Complex.conjLIE.toMeasurableEquiv.measurableEmbedding
-          (diskMapGramMetricVariationDensity G 0 U) T
-        change (∫ z in (conj : ℂ → ℂ) ⁻¹' T,
-          diskMapGramMetricVariationDensity G 0 U (conj z)) = _ at he
-        simpa only [hpre] using he
-  have hdisj : Disjoint S T := by
-    apply Set.disjoint_left.mpr
-    intro z hz ht
-    have hp : 0 < z.im := hz.2
-    have hm : z.im < 0 := ht.2
-    exact lt_asymm hp hm
+  have hcongr : (∫ z in S, diskMapGramMetricVariationDensity G 0 U (conj z)) =
+      ∫ z in S, diskMapGramMetricVariationDensity G 0 (U ∘ conj) z := by
+    apply setIntegral_congr_fun hS.measurableSet
+    intro z hz
+    exact (hQconj hz).symm
   have hsplit : (∫ z in K, diskMapGramMetricVariationDensity G 0 U z) =
       (∫ z in S, diskMapGramMetricVariationDensity G 0 U z) +
         ∫ z in S, diskMapGramMetricVariationDensity G 0 (U ∘ conj) z := by
     calc
-      _ = ∫ z in S ∪ T, diskMapGramMetricVariationDensity G 0 U z :=
-        setIntegral_congr_set hcover
       _ = (∫ z in S, diskMapGramMetricVariationDensity G 0 U z) +
-          ∫ z in T, diskMapGramMetricVariationDensity G 0 U z :=
-        setIntegral_union hdisj hT.measurableSet hQS hQT
-      _ = _ := by rw [hreflect]
+          ∫ z in S, diskMapGramMetricVariationDensity G 0 U (conj z) := by
+        simpa only [K, S] using
+          DifferentialGeometry.Analysis.setIntegral_closedBall_eq_add_setIntegral_ball_inter_upper_comp_conj
+            (diskMapGramMetricVariationDensity G 0 U) p r hQ
+      _ = _ := by rw [hcongr]
   rw [hsplit] at hd
   refine ⟨hQS, hQr, ?_⟩
   exact hd.congr_of_eventuallyEq (Eventually.of_forall (fun t => (harea t).symm))

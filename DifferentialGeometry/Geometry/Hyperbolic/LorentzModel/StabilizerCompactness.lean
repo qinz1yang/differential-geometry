@@ -2,17 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Defs
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Defs
 
-namespace DifferentialGeometry.StabilizerCompact
+@[expose] public section
+
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 open DifferentialGeometry.Hyperbolic
 open DifferentialGeometry.Hyperbolic.HUpper
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 open Matrix
 
 variable {n : ℕ}
@@ -281,7 +283,7 @@ theorem stabilizer_basepoint_po_eq_image (hn : 1 ≤ n) :
     rw [h1]
     exact hA'
 
-theorem continuous_mk'_to_PO :
+theorem continuous_quotientGroupMk'_to_projectiveOrthogonalGroup :
     Continuous fun A : LorGrp n =>
       (QuotientGroup.mk' (Subgroup.center ↥(unitary (MatrixSum (Fin n) (Fin 1) ℝ))) A
         : PO n 1) :=
@@ -290,6 +292,6 @@ theorem continuous_mk'_to_PO :
 theorem isCompact_stabilizer_basepoint (hn : 1 ≤ n) :
     IsCompact {g : PO n 1 | (poMulAction hn).smul g basepointH = basepointH} := by
   rw [stabilizer_basepoint_po_eq_image hn]
-  exact isCompact_stabLorSet.image continuous_mk'_to_PO
+  exact isCompact_stabLorSet.image continuous_quotientGroupMk'_to_projectiveOrthogonalGroup
 
-end DifferentialGeometry.StabilizerCompact
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel

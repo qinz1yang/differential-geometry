@@ -1,9 +1,38 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Tensor.RSTensor.RankZero
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Tensor.RSTensor
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.MeasureTheory.Measure.OpenPos
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
+
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
@@ -12,16 +41,15 @@ open DifferentialGeometry.Analysis.Elliptic
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -30,35 +58,33 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem rank_zero_one (x : M) (c : Tensor0SSpace 0 I x) :
-    tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x c •
-        Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+theorem tensor0SSpaceEvalScalar_smul_one0 (x : M) (c : Tensor0SSpace 0 I x) :
+    Coordinates.tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x c •
+        Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
           (I := I) (M := M) ∞ x = c := by
   apply (tensor0SSpaceContinuousLinearEquiv 0 x).injective
   apply ContinuousMultilinearMap.ext
   intro v
   change Tensor0SSpace.toModel
-      (tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x c •
-        Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      (Coordinates.tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x c •
+        Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
           (I := I) (M := M) ∞ x) v = Tensor0SSpace.toModel c v
   rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul,
     Tensor0SSpace.evalScalar_apply]
   have hone : Tensor0SSpace.toModel
-      (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      (Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞ x) v = (1 : ℝ) :=
-    Tensor0SField.one0_apply (𝕜 := ℝ) (E := E) (H := H)
+    Coordinates.Field.Tensor0SField.one0_apply (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) ∞ x v
   rw [hone, mul_one]
   exact congrArg (Tensor0SSpace.toModel c) (Subsingleton.elim Fin.elim0 v)
 
 noncomputable def scalarCc (g : SmoothRiemannianMetric I M)
     (zeta : C^∞⟮I, M; ℝ⟯) : SmoothCcTensor g 0 0 where
-  toSection := tensorRSFieldSmulByFun ∞ (zeta : M → ℝ) zeta.contMDiff
-    ((Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+  toSection := Coordinates.tensorRSFieldSmulByFun ∞ (zeta : M → ℝ) zeta.contMDiff
+    ((Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) ∞).toTensorRSField ∞)
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
@@ -66,26 +92,26 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem scalar0_scalarCc (g : SmoothRiemannianMetric I M)
     (zeta : C^∞⟮I, M; ℝ⟯) :
-    TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
+    Coordinates.Field.TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
         (scalarCc (I := I) (M := M) g zeta).toSection =
       (zeta : M → ℝ) := by
   funext x
-  simp only [scalarCc, TensorRSField.scalar0,
-    Tensor0SField.toScalarField, TensorRSField.rs0_apply,
-    tensorRSField_smulByFun_apply]
+  simp only [scalarCc, Coordinates.Field.TensorRSField.scalar0,
+    Coordinates.Field.Tensor0SField.toScalarField, Coordinates.Field.TensorRSField.rs0_apply,
+    Coordinates.tensorRSField_smulByFun_apply]
   change Tensor0SSpace.toModel
     ((((zeta : M → ℝ) x) •
-      ((Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      ((Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞).toTensorRSField ∞ x))
-      (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      (Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞ x)) Fin.elim0 = (zeta : M → ℝ) x
-  rw [smul_apply, Tensor0SField.toRS0_apply,
-    rank_zero_one, Tensor0SSpace.toModel_smul,
+  rw [smul_apply, Coordinates.Field.Tensor0SField.toRS0_apply,
+    tensor0SSpaceEvalScalar_smul_one0, Tensor0SSpace.toModel_smul,
     smul_apply]
   have hone : Tensor0SSpace.toModel
-      (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      (Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞ x) Fin.elim0 = (1 : ℝ) :=
-    Tensor0SField.one0_apply (𝕜 := ℝ) (E := E) (H := H)
+    Coordinates.Field.Tensor0SField.one0_apply (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) ∞ x Fin.elim0
   rw [hone, smul_eq_mul, mul_one]
 
@@ -95,23 +121,23 @@ theorem unit_initial_or_empty (g : SmoothRiemannianMetric I M) :
     IsEmpty M ∨
       ∃ u0 : SmoothCcTensor g 0 0,
         (∀ x : M, 0 <
-          TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
+          Coordinates.Field.TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
             u0.toSection x) ∧
         (∫ x,
-            TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
+            Coordinates.Field.TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
               u0.toSection x
-          ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I)
+          ∂(DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I)
             (M := M) g)) = 1 := by
   classical
   rcases isEmpty_or_nonempty M with hM | hM
   · exact Or.inl hM
   · let : Nonempty M := hM
-    let μ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g
+    let μ := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
     let : IsFiniteMeasure μ :=
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
         (I := I) (M := M) g
     let : μ.IsOpenPosMeasure :=
-      DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure
+      DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure
         (I := I) (M := M) g
     let vol : ℝ := (μ Set.univ).toReal
     have hvol : 0 < vol := by
@@ -134,33 +160,33 @@ omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem app_scalarCc (g : SmoothRiemannianMetric I M)
     (zeta : C^∞⟮I, M; ℝ⟯) (U : SmoothCcTensor g 0 0) :
-    operatorFieldApply (I := I) (M := M) g 0 0 (scalarCc (I := I) (M := M) g zeta) U =
+    DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g 0 0 (scalarCc (I := I) (M := M) g zeta) U =
       scalarSmul (I := I) (M := M) g 0 0 zeta U := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [operatorFieldApplication_toSection, scalarSmul_toSection_apply]
+  rw [DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApplication_toSection, scalarSmul_toSection_apply]
   apply ContinuousLinearMap.ext
   intro c
   rw [ContinuousLinearMap.comp_apply]
   change (((zeta : M → ℝ) x) •
-      ((Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      ((Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞).toTensorRSField ∞ x))
         (U.toSection x c) = ((zeta : M → ℝ) x) • U.toSection x c
-  rw [smul_apply, Tensor0SField.toRS0_apply,
-    rank_zero_one]
+  rw [smul_apply, Coordinates.Field.Tensor0SField.toRS0_apply,
+    tensor0SSpaceEvalScalar_smul_one0]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] in
 theorem scalar0_smul_cc (g : SmoothRiemannianMetric I M)
     (zeta : C^∞⟮I, M; ℝ⟯) (U : SmoothCcTensor g 0 0) (x : M) :
-    TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
+    Coordinates.Field.TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
         (scalarSmul (I := I) (M := M) g 0 0 zeta U).toSection x =
       (zeta : M → ℝ) x *
-        TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection x := by
-  simp only [TensorRSField.scalar0, Tensor0SField.toScalarField,
-    TensorRSField.rs0_apply]
+        Coordinates.Field.TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection x := by
+  simp only [Coordinates.Field.TensorRSField.scalar0, Coordinates.Field.Tensor0SField.toScalarField,
+    Coordinates.Field.TensorRSField.rs0_apply]
   change ((((zeta : M → ℝ) x) • U.toSection x) _).toModel Fin.elim0 = _
   rw [smul_apply, Tensor0SSpace.toModel_smul,
     smul_apply, smul_eq_mul]
@@ -185,12 +211,12 @@ private theorem joint_rs_smul {r s : ℕ} {S : Set ℝ}
   let := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H)
     (I := I) (M := M) r s
   intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
   set x₀ := p₀.1 with hx₀
   set e := trivializationAt (TensorRSModel r s ℝ E)
     (fun x : M => TensorRSSpace r s I x) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
+  have hA' := (Bundle.contMDiffWithinAt_totalSpace_iff
     (F := TensorRSModel r s ℝ E)
     (E := fun x : M => TensorRSSpace r s I x)).mp (hA p₀ hp₀)
   refine ((hf p₀ hp₀).smul hA'.2).congr_of_eventuallyEq ?_ ?_
@@ -220,9 +246,9 @@ theorem scalarCc_joint (g : SmoothRiemannianMetric I M)
         (E := fun x : M => TensorRSSpace 0 0 I x) p.1
         ((scalarCc (I := I) (M := M) g (zeta p.2)).toSection p.1))
       ((Set.univ : Set M) ×ˢ S) := by
-  let A : TensorRSField ∞ 0 0 (𝕜 := ℝ) (E := E) (H := H)
+  let A : Coordinates.Field.TensorRSField ∞ 0 0 (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) :=
-    (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+    (Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) ∞).toTensorRSField ∞
   have hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, TensorRSModel 0 0 ℝ E)) ∞
@@ -243,12 +269,12 @@ theorem smul_jet_uniform (g : SmoothRiemannianMetric I M)
       ((Set.univ : Set M) ×ˢ S)) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
       ∀ t, t ∈ K → ∀ (U : SmoothCcTensor g 0 0) (j : ℕ),
-        ‖iteratedCovGrad (I := I) g 0 0 j
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 0 j
           (scalarSmul (I := I) (M := M) g 0 0 (zeta t) U)‖ ≤
             C j * ∑ l ∈ Finset.range (j + 1),
-              ‖iteratedCovGrad (I := I) g 0 0 l U‖ := by
-  obtain ⟨C, hC, hbound⟩ := param_app_jet (I := I) (M := M) g 0 0
-    (fun t => scalarCc (I := I) (M := M) g (zeta t)) hK hKS
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g 0 0 l U‖ := by
+  obtain ⟨C, hC, hbound⟩ := exists_forall_iteratedCovGrad_operatorFieldApply_le
+    (I := I) (M := M) g 0 0 (fun t => scalarCc (I := I) (M := M) g (zeta t)) hK hKS
     (scalarCc_joint (I := I) (M := M) g zeta hzeta)
   refine ⟨C, hC, ?_⟩
   intro t ht U j

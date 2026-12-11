@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
-import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
-import Mathlib.Topology.Connected.LocallyConnected
+module
 
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGluing
+public import DifferentialGeometry.Topology.Connected.LocallyReachable
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,13 +32,6 @@ theorem isPreconnected_range_tube (a : T.Index) : IsPreconnected (range (T.tube 
 
 theorem isClosed_range_tube (a : T.Index) : IsClosed (range (T.tube a)) :=
   (isCompact_range (T.tube a).continuous).isClosed
-
-theorem removedBand_subset_range (a : T.Index) : T.removedBand a ⊆ range (T.tube a) :=
-  image_subset_range _ _
-
-theorem closure_removedBand_subset_range (a : T.Index) :
-    closure (T.removedBand a) ⊆ range (T.tube a) :=
-  closure_minimal (T.removedBand_subset_range a) (T.isClosed_range_tube a)
 
 theorem mem_boundarySphere_of_mem_closure_removedBand {a : T.Index} {y : M.Carrier}
     (hy : y ∈ closure (T.removedBand a)) (hc : y ∈ T.core) :
@@ -140,7 +137,7 @@ theorem range_tube_subset_of_mem_removedBand (C : ConnectedComponents M.Carrier)
   have hyC' : ConnectedComponents.mk y = C :=
     (ClosedOrientedManifold.mem_componentSet M C y).mp hyC
   have hycore : y ∈ range (E.tubes.tube a) :=
-    E.tubes.removedBand_subset_range a hy
+    image_subset_range _ _ hy
   intro x hx
   rw [ClosedOrientedManifold.mem_componentSet]
   exact (ConnectedComponents.coe_eq_coe'.mpr
@@ -207,7 +204,7 @@ theorem eq_of_mem_removedBand {a a' : E.tubes.Index} {z : M.Carrier}
     (h : z ∈ E.tubes.removedBand a) (h' : z ∈ E.tubes.removedBand a') : a = a' := by
   by_contra hne
   exact Set.disjoint_left.mp (E.tubes.disjoint hne)
-    (E.tubes.removedBand_subset_range a h) (E.tubes.removedBand_subset_range a' h')
+    (image_subset_range _ _ h) (image_subset_range _ _ h')
 
 theorem isPreconnected_range_coreBoundarySphere (a : E.tubes.Index) (s : Bool) :
     IsPreconnected (range (E.tubes.coreBoundarySphere (a, s))) := by
@@ -386,7 +383,7 @@ theorem exists_core_mem_componentSet (C : ConnectedComponents M.Carrier) :
       linarith [hw.1, hw.2, hlevel]
     · have h1 : E.tubes.tube a (sphereBasePoint, ⟨3 / 2, by norm_num⟩) ∈
           range (E.tubes.tube b) :=
-        E.tubes.removedBand_subset_range b hb
+        image_subset_range _ _ hb
       exact Set.disjoint_left.mp (E.tubes.disjoint hba) h1 ⟨_, rfl⟩
 
 private theorem exists_pointVertex_eq (w : ↥(E.associatedFactors C)) :
@@ -400,44 +397,22 @@ theorem cutIncidenceGraph_connected_of_removedBand_isOpen
     (C : ConnectedComponents M.Carrier) :
     (E.cutIncidenceGraph C).Connected := by
   classical
-  obtain ⟨x₀, hx₀⟩ := E.exists_core_mem_componentSet C
-  set y₀ : ComponentCarrier M C := ⟨(x₀ : M.Carrier), hx₀⟩ with hy₀def
-  set v₀ : ↥(E.associatedFactors C) := E.pointVertex C y₀ with hv₀def
+  let : PreconnectedSpace (ComponentCarrier M C) :=
+    isPreconnected_iff_preconnectedSpace.mp
+      (ClosedOrientedManifold.isConnected_componentSet M C).isPreconnected
   have hlocal : ∀ y : ComponentCarrier M C,
       ∃ O : Set (ComponentCarrier M C), O ∈ 𝓝 y ∧ ∀ z ∈ O,
         (E.cutIncidenceGraph C).Reachable (E.pointVertex C y) (E.pointVertex C z) :=
     fun y => E.exists_nhds_pointVertex_reachable C hopen y
-  have hS_open : IsOpen {y : ComponentCarrier M C |
-      (E.cutIncidenceGraph C).Reachable v₀ (E.pointVertex C y)} := by
-    rw [isOpen_iff_mem_nhds]
-    intro y hy
-    obtain ⟨O, hO, hOloc⟩ := hlocal y
-    exact Filter.mem_of_superset hO fun z hz => hy.trans (hOloc z hz)
-  have hSc_open : IsOpen {y : ComponentCarrier M C |
-      ¬ (E.cutIncidenceGraph C).Reachable v₀ (E.pointVertex C y)} := by
-    rw [isOpen_iff_mem_nhds]
-    intro y hy
-    obtain ⟨O, hO, hOloc⟩ := hlocal y
-    refine Filter.mem_of_superset hO fun z hz hzS => hy ?_
-    exact hzS.trans (hOloc z hz).symm
-  have hpreSpace : PreconnectedSpace (ComponentCarrier M C) :=
-    isPreconnected_iff_preconnectedSpace.mp
-      (ClosedOrientedManifold.isConnected_componentSet M C).isPreconnected
-  have hmem : ∀ y : ComponentCarrier M C,
-      (E.cutIncidenceGraph C).Reachable v₀ (E.pointVertex C y) := by
-    intro y
-    rcases (isPreconnected_univ (α := ComponentCarrier M C)).subset_or_subset hS_open
-      hSc_open disjoint_compl_right (fun z _ => by
-        by_cases h : (E.cutIncidenceGraph C).Reachable v₀ (E.pointVertex C z)
-        · exact Or.inl h
-        · exact Or.inr h) with h | h
-    · exact h (mem_univ y)
-    · exact absurd (h (mem_univ y₀)) (by intro hc; exact hc SimpleGraph.Reachable.rfl)
-  refine SimpleGraph.Connected.mk (preconnected := fun u v => ?_) (nonempty := ⟨v₀⟩)
+  have hreach := SimpleGraph.reachable_of_locally_reachable
+    (E.cutIncidenceGraph C) (E.pointVertex C) hlocal
+  obtain ⟨x₀, hx₀⟩ := E.exists_core_mem_componentSet C
+  refine SimpleGraph.Connected.mk (preconnected := fun u v => ?_)
+    (nonempty := ⟨E.pointVertex C ⟨(x₀ : M.Carrier), hx₀⟩⟩)
   obtain ⟨yu, hyu⟩ := E.exists_pointVertex_eq (w := u)
   obtain ⟨yv, hyv⟩ := E.exists_pointVertex_eq (w := v)
   rw [← hyu, ← hyv]
-  exact (hmem yu).symm.trans (hmem yv)
+  exact hreach yu yv
 
 theorem cutIncidenceGraph_connected (C : ConnectedComponents M.Carrier) :
     (E.cutIncidenceGraph C).Connected :=

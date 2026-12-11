@@ -1,48 +1,38 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergenceLower
+module
 
-/-!
-# Sectional lower bounds on compact sets pass to `C²`-close smooth metrics
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergenceLower
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 
-Lane CM-A (CM5.a). B7's `eventually_curvature_control` needs `sec_g ≥ 0` on a compact manifold.
-Here the manifold is arbitrary, the finite-order bound is `sec_g ≥ κ` only on a compact set `C`,
-and the smooth metrics converge to `g` in chart coefficients (`C²`) on every compact subset of
-every chart target. Conclusion: for every `ε > 0`, eventually `sec(gSeq k) ≥ κ - ε` on `C`.
-
-* `coefficientRm04_chart_lower_of_sectional`: the chart form of `κ ≤ sec_g` at a point
-  (`κ · Gram ≤ Rm` for the chart coefficients); the bound forces `κ ≤ 0` (degenerate pairs).
-* `eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto`: the compact-set transfer.
--/
+public section
 
 set_option autoImplicit false
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.MetricSmoothing
+namespace DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis (coefficientRm04 coefficientSectional coefficientSectional_def
-  bilin_gram_pos_of_linearIndependent bilin_gram_nonneg)
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (coefficientRm04)
+open DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet (coefficientSectional coefficientSectional_def bilin_gram_pos_of_linearIndependent bilin_gram_nonneg)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A finite-order sectional lower bound `κ ≤ sec_g` at `x` gives `κ · Gram ≤ Rm` for the chart
-coefficients at the chart image of `x`, in every chart containing `x`. -/
 theorem coefficientRm04_chart_lower_of_sectional {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (q : M) {x : M} (hx : x ∈ (extChartAt I q).source) {κ : ℝ}
     (hsec : ∀ v w : TangentSpace I x, κ ≤ g.sectionalCurvature x v w) (V W : E) :
-    κ * (chartCoeff g q (extChartAt I q x) V V * chartCoeff g q (extChartAt I q x) W W -
-      (chartCoeff g q (extChartAt I q x) V W) ^ 2) ≤
-      coefficientRm04 (chartCoeff g q) (extChartAt I q x) V W W V := by
+    κ * (Smoothing.chartCoeff g q (extChartAt I q x) V V * Smoothing.chartCoeff g q (extChartAt I q x) W W -
+      (Smoothing.chartCoeff g q (extChartAt I q x) V W) ^ 2) ≤
+      coefficientRm04 (Smoothing.chartCoeff g q) (extChartAt I q x) V W W V := by
   have hy := (extChartAt I q).map_source hx
-  have hcy : ContDiffAt ℝ 2 (chartCoeff g q) (extChartAt I q x) :=
+  have hcy : ContDiffAt ℝ 2 (Smoothing.chartCoeff g q) (extChartAt I q x) :=
     (contDiffOn_chartCoeff g hn q).contDiffAt ((isOpen_extChartAt_target q).mem_nhds hy)
   have hsy : ∀ᶠ z in 𝓝 (extChartAt I q x), ∀ u v : E,
-      chartCoeff g q z u v = chartCoeff g q z v u :=
+      Smoothing.chartCoeff g q z u v = Smoothing.chartCoeff g q z v u :=
     Eventually.of_forall fun z u v => chartCoeff_symm g q z u v
   have hco := isCoercive_chartCoeff g q hy
   have hκ : κ ≤ 0 := by
@@ -52,18 +42,18 @@ theorem coefficientRm04_chart_lower_of_sectional {n : ℕ∞ω}
   · have hsurj : ∀ U : E, (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x : E →L[ℝ] E)
         ((mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x) : E →L[ℝ] E) U) = U := by
       intro U
-      have h := mfderiv_extChartAt_apply_mfderiv_symm (I := I) q hy U
+      have h := DifferentialGeometry.Geometry.Manifold.mfderiv_extChartAt_apply_mfderiv_symm (I := I) (q := q) hy U
       rwa [(extChartAt I q).left_inv hx] at h
     let v : TangentSpace I x :=
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x) : E →L[ℝ] E) V
     let w : TangentSpace I x :=
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm (extChartAt I q x) : E →L[ℝ] E) W
     have e : g.sectionalCurvature x v w =
-        coefficientSectional (chartCoeff g q) (extChartAt I q x) V W :=
+        coefficientSectional (Smoothing.chartCoeff g q) (extChartAt I q x) V W :=
       (sectionalCurvature_eq_chart g hn q hx v w).trans
-        (congrArg₂ (fun a b : E => coefficientSectional (chartCoeff g q) (extChartAt I q x) a b)
+        (congrArg₂ (fun a b : E => coefficientSectional (Smoothing.chartCoeff g q) (extChartAt I q x) a b)
           (hsurj V) (hsurj W))
-    have hK : κ ≤ coefficientSectional (chartCoeff g q) (extChartAt I q x) V W := e ▸ hsec v w
+    have hK : κ ≤ coefficientSectional (Smoothing.chartCoeff g q) (extChartAt I q x) V W := e ▸ hsec v w
     have hden := bilin_gram_pos_of_linearIndependent
       (fun a b => chartCoeff_symm g q (extChartAt I q x) a b) hco hind
     rw [coefficientSectional_def, le_div_iff₀ hden] at hK
@@ -75,19 +65,15 @@ theorem coefficientRm04_chart_lower_of_sectional {n : ℕ∞ω}
     · simp [hu]
     · exact (chartCoeff_pos g q hy hu).le
 
-/-- **Compact-set curvature transfer.** If smooth metrics converge to a `C^n` metric `g`
-(`2 ≤ n`) in chart coefficients, in `C²` on every compact subset of every chart target, and
-`κ ≤ sec_g` on a compact set `C`, then for every `ε > 0` eventually `sec(gSeq k) ≥ κ - ε` on
-`C`. -/
 theorem eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto [T2Space M] {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (gSeq : ℕ → SmoothRiemannianMetric I M)
     (hconv : ∀ (q : M) (L : Set E), IsCompact L → L ⊆ (extChartAt I q).target →
-      MapCPConvergenceOn L 2 (fun k => chartCoeff (gSeq k) q) (chartCoeff g q))
+      MapCPConvergenceOn L 2 (fun k => Smoothing.chartCoeff (gSeq k) q) (Smoothing.chartCoeff g q))
     {C : Set M} (hC : IsCompact C) {κ ε : ℝ} (hε : 0 < ε)
     (hsec : ∀ x ∈ C, ∀ v w : TangentSpace I x, κ ≤ g.sectionalCurvature x v w) :
     ∀ᶠ k in atTop, ∀ x ∈ C,
-      DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt (gSeq k) x (κ - ε) := by
+      DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt (gSeq k) x (κ - ε) := by
   have hr : ∀ x : M, ∃ r : ℝ, 0 < r ∧
       Metric.closedBall (extChartAt I x x) r ⊆ (extChartAt I x).target := by
     intro x
@@ -109,10 +95,10 @@ theorem eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto [T2Space M] {n 
       (((continuousOn_extChartAt_symm x).mono (hrt x)).preimage_isClosed_of_isClosed
         Metric.isClosed_closedBall hC.isClosed) inter_subset_left
   have hev : ∀ x ∈ t, ∀ᶠ k in atTop, ∀ y ∈ L x, ∀ V W : E,
-      (κ - ε) * (chartCoeff (gSeq k) x y V V * chartCoeff (gSeq k) x y W W -
-        (chartCoeff (gSeq k) x y V W) ^ 2) ≤ coefficientRm04 (chartCoeff (gSeq k) x) y V W W V := by
+      (κ - ε) * (Smoothing.chartCoeff (gSeq k) x y V V * Smoothing.chartCoeff (gSeq k) x y W W -
+        (Smoothing.chartCoeff (gSeq k) x y V W) ^ 2) ≤ coefficientRm04 (Smoothing.chartCoeff (gSeq k) x) y V W W V := by
     intro x _
-    refine DifferentialGeometry.Analysis.eventually_coefficientRm04_lower_of_level
+    refine DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.eventually_coefficientRm04_lower_of_level
       (isOpen_extChartAt_target x) (hLc x) (hLt x)
       (fun k => contDiffOn_chartCoeff (gSeq k) (by simp) x) (contDiffOn_chartCoeff g hn x)
       (fun k y _ v w => chartCoeff_symm (gSeq k) x y v w) (fun y hy v hv => chartCoeff_pos g x hy hv)
@@ -131,4 +117,4 @@ theorem eventually_sectionalBoundedBelowAt_of_chartCoeff_tendsto [T2Space M] {n 
       exact hz⟩
   exact sectionalBoundedBelowAt_of_chart (gSeq k) x hzx.1 fun V W => hk x hxt _ hzL V W
 
-end DifferentialGeometry.Geometry.MetricSmoothing
+end DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric

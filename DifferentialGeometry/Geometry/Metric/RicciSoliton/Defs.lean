@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Operator.HessianAlgebra
+module
+
+public import DifferentialGeometry.Geometry.Operator.HessianAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

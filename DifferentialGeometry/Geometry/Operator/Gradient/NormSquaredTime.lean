@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+
+public section
+
 
 set_option autoImplicit false
 
@@ -10,8 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff BigOperators Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -26,7 +28,7 @@ theorem gradSq_joint
     (hG : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (f : Real -> M -> Real)
     (hf : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -42,7 +44,7 @@ theorem gradSq_joint
   let Idx := Fin (Module.finrank Real E)
   let x₀ : M := p.2
   let e := trivializationAt E (TangentSpace I) x₀
-  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  let b := DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E
   let frame : Idx -> (x : M) -> TangentSpace I x :=
     e.localFrame b
   have hframe : IsLocalFrameOn I E ∞ frame e.baseSet := by
@@ -51,7 +53,7 @@ theorem gradSq_joint
     simpa only [e] using
       mem_baseSet_trivializationAt E (TangentSpace I : M -> Type _) x₀
   let Gm : (Real × M) -> Matrix Idx Idx Real := fun q =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam q.1) x₀ q.2
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam q.1) x₀ q.2
   have hentry (i j : Idx) :
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun q : Real × M => Gm q i j) p := by
@@ -106,7 +108,7 @@ theorem gradSq_joint
     · simp only [Matrix.updateRow_ne ha]
       exact hentry a b
   have hdetne (q : Real × M) (hq : q.2 ∈ e.baseSet) : (Gm q).det ≠ 0 := by
-    exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g_fam q.1) x₀ hq)
+    exact ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (g_fam q.1) x₀ hq)
   have hGinv (i j : Idx) :
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun q : Real × M => (Gm q)⁻¹ i j) p := by
@@ -129,19 +131,19 @@ theorem gradSq_joint
     have hunit : IsUnit (Gm q).det :=
       isUnit_iff_ne_zero.2 (hdetne q hq)
     have hbasis (k : Idx) :
-        hframe.toBasisAt hq k = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k q.2 := by
+        hframe.toBasisAt hq k = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k q.2 := by
       rw [hframe.toBasisAt_coe]
-      change e.localFrame b k q.2 = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k q.2
+      change e.localFrame b k q.2 = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k q.2
       rw [e.localFrame_apply_of_mem_baseSet b hq]
       change (e.linearEquivAt ℝ q.2 hq).symm (b k) =
-        e.symmL ℝ q.2 ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+        e.symmL ℝ q.2 ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
       rw [e.linearEquivAt_symm_apply, e.symmL_apply hq]
     have hGb (i' j' : Idx) :
         (g_fam q.1).inner q.2
             (hframe.toBasisAt hq i') (hframe.toBasisAt hq j') =
           Gm q i' j' := by
       rw [hbasis i', hbasis j']
-      simp only [Gm, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+      simp only [Gm, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     constructor
     · have hmul : (∑ k, (Gm q)⁻¹ i k * Gm q k j) =
           ((Gm q)⁻¹ * Gm q) i j := (Matrix.mul_apply).symm
@@ -157,12 +159,12 @@ theorem gradSq_joint
           (gradientFun (I := I) (g_fam q.1) (f q.1) q.2)
           (gradientFun (I := I) (g_fam q.1) (f q.1) q.2)) =ᶠ[𝓝 p] rhs := by
     filter_upwards [(hUo.prod e.open_baseSet).mem_nhds ⟨hp.1, hxe⟩] with q hq
-    let df : Tensor0SSpace 1 I q.2 :=
+    let df : TensorField.Tensor0SSpace 1 I q.2 :=
       differential1FormFun (I := I) (f q.1) q.2
     have hsharp :
         cotangentSharp (I := I) (g_fam q.1) q.2 df =
           gradientFun (I := I) (g_fam q.1) (f q.1) q.2 := by
-      apply tangentFlatLinear_injective (I := I) (g_fam q.1) q.2
+      apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) (g_fam q.1) q.2
       ext X
       change (g_fam q.1).inner q.2
           (cotangentSharp (I := I) (g_fam q.1) q.2 df) X =
@@ -189,68 +191,5 @@ theorem gradSq_joint
           differential1FormFun_apply_eq_mvfderiv,
           hframe.toBasisAt_coe]
   exact (hrhs.congr_of_eventuallyEq heq).contMDiffWithinAt
-
-theorem normGradSq_time {x : M} {t : Real}
-    (g : Real -> SmoothRiemannianMetric I M)
-    (f : Real -> M -> Real) (ft : M -> Real)
-    (Q : Tensor0SSpace 2 I x)
-    (hg : ∀ X Y : TangentSpace I x,
-      HasDerivAt
-        (fun r : Real => (g r).inner x X Y)
-        ((-2 : Real) * Q (fun a : Fin 2 => if a = 0 then X else Y)) t)
-    (hdf : ∀ X : TangentSpace I x,
-      HasDerivAt
-        (fun r : Real => mvfderiv (I := I) (f r) x X)
-        (mvfderiv (I := I) ft x X) t) :
-    HasDerivAt
-      (fun r : Real =>
-        (g r).inner x
-          (gradientFun (I := I) (g r) (f r) x)
-          (gradientFun (I := I) (g r) (f r) x))
-      (2 * Q (fun a : Fin 2 =>
-          if a = 0 then gradientFun (I := I) (g t) (f t) x
-          else gradientFun (I := I) (g t) (f t) x) +
-        2 * (g t).inner x
-          (gradientFun (I := I) (g t) ft x)
-          (gradientFun (I := I) (g t) (f t) x)) t := by
-  let A : Real -> Tensor0SSpace 1 I x := fun r =>
-    differential1FormFun (I := I) (f r) x
-  let Adot : Tensor0SSpace 1 I x := differential1FormFun (I := I) ft x
-  have hA (X : TangentSpace I x) :
-      HasDerivAt
-        (fun r : Real => A r (fun _ : Fin 1 => X))
-        (Adot (fun _ : Fin 1 => X)) t := by
-    simpa only [A, Adot, differential1FormFun_apply_eq_mvfderiv] using hdf X
-  have hbase := hasDerivAt_normSq0S_one_of_metric_variation (I := I) g Q A Adot hg hA
-  have hsharp (m : SmoothRiemannianMetric I M) (u : M -> Real) :
-      cotangentSharp (I := I) m x (differential1FormFun (I := I) u x) =
-        gradientFun (I := I) m u x := by
-    apply tangentFlatLinear_injective (I := I) m x
-    ext X
-    change m.inner x
-        (cotangentSharp (I := I) m x (differential1FormFun (I := I) u x)) X =
-      m.inner x (gradientFun (I := I) m u x) X
-    rw [cotangentSharp_inner, cotangentToDual_apply]
-    exact differential1FormFun_apply_eq_inner_gradientFun (I := I) m u x X
-  have hnorm (m : SmoothRiemannianMetric I M) (u : M -> Real) :
-      normSq0S (I := I) m x 1 (differential1FormFun (I := I) u x) =
-        m.inner x
-          (gradientFun (I := I) m u x)
-          (gradientFun (I := I) m u x) := by
-    rw [normSq0S_eq_inner, inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
-      hsharp]
-  have hcross :
-      inner0S (I := I) (g t) x 1
-          (differential1FormFun (I := I) ft x)
-          (differential1FormFun (I := I) (f t) x) =
-        (g t).inner x
-          (gradientFun (I := I) (g t) ft x)
-          (gradientFun (I := I) (g t) (f t) x) := by
-    rw [inner0S_one_eq_cotangent, cotangentInner_eq_sharp,
-      hsharp (g t) ft, hsharp (g t) (f t)]
-  dsimp only [A, Adot] at hbase
-  rw [hsharp (g t) (f t), hcross] at hbase
-  exact hbase.congr_of_eventuallyEq
-    (Filter.Eventually.of_forall fun r => (hnorm (g r) (f r)).symm)
 
 end DifferentialGeometry.Geometry.Operator

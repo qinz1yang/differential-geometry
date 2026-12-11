@@ -1,27 +1,27 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
-import DifferentialGeometry.Analysis.Convex.LocalToGlobal
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+module
 
-/-!
-# LFR55 along every geodesic of a finite metric
+public import DifferentialGeometry.Analysis.Convex.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-For a complete finite-regularity metric `g : C^{r+1}` (`2 ≤ r`) with `sec_g ≥ 0` whose length
-distance is the ambient distance (`hnorm`):
-
-* `isometric_proj_geodesicFlow_near`: every unit-speed geodesic `t ↦ π(Φ_t P)` is an isometric
-  segment near each time (one uniform normal-chart radius, CM1.d, over a compact piece of the
-  orbit);
-* `convexOn_sq_sub_sq_dist_geodesicFlow_finite` (**LFR55**): `t ↦ t² - d(q, π(Φ_t P))²` is convex
-  on `ℝ` for every unit `P` and every `q` — no minimality of the geodesic is assumed. Local
-  convexity (CM-A2's `convexOn_sq_sub_sq_dist_finite` on the short isometric pieces) is
-  globalized by `convexOn_of_locally`;
-* the exponential forms for an ARBITRARY initial vector `u` (speed `|u|_{g_o}`):
-  `t ↦ g_o(u,u) t² - d(q, exp_o (t u))²` is convex on `ℝ`
-  (`convexOn_inner_mul_sq_sub_sq_dist_expMap_finite`), and the same for the flow of any `P`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -30,9 +30,10 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+
+section SquaredDistanceGeodesicBase
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -40,12 +41,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- A unit-speed geodesic of a complete finite metric is an isometric segment near every time. -/
 theorem isometric_proj_geodesicFlow_near
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -105,9 +105,6 @@ theorem isometric_proj_geodesicFlow_near
 
 variable [SigmaCompactSpace M]
 
-/-- **LFR55, along every unit-speed geodesic.** For a complete finite metric (`C^{r+1}`,
-`2 ≤ r`) with `sec ≥ 0`, `t ↦ t² - d(q, π(Φ_t P))²` is convex on `ℝ` for every unit `P` and every
-`q`; the geodesic need not be minimizing. -/
 theorem convexOn_sq_sub_sq_dist_geodesicFlow_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -122,8 +119,6 @@ theorem convexOn_sq_sub_sq_dist_geodesicFlow_finite [NeZero (Module.finrank ℝ 
   exact convexOn_sq_sub_sq_dist_finite g (one_le_two.trans hr) hnorm hsec (convex_Icc _ _)
     (σ := fun τ => (g.geodesicFlow P τ).proj) hiso q
 
-/-- **LFR55, exponential form for an arbitrary initial vector**: `t ↦ g_o(u,u) t² - d(q, exp_o (t u))²`
-is convex on `ℝ` (for unit `u` this is `t² - d(q, exp_o (t u))²`; for `u = 0` it is constant). -/
 theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -135,8 +130,7 @@ theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_finite [NeZero (Module.finrank 
   have hr1 : 1 ≤ r := one_le_two.trans hr
   have hD : g.geodesicFlowDomain = univ := g.geodesicFlowDomain_eq_univ hr hnorm
   rcases eq_or_ne u 0 with hu0 | hu0
-  · -- `u = 0`: the function is constant
-    have hi : g.inner o u u = 0 := by
+  · have hi : g.inner o u u = 0 := by
       obtain ⟨B, hB⟩ : ∃ B : E →L[ℝ] E →L[ℝ] ℝ, B = g.inner o := ⟨_, rfl⟩
       have h : B u u = 0 := by rw [hu0]; simp
       subst hB
@@ -175,8 +169,6 @@ theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_finite [NeZero (Module.finrank 
     (congrArg g.expMap hpt).trans hexp
   rw [key, mul_pow, hc, Real.sq_sqrt hpos.le]
 
-/-- **LFR55, unit exponential form**: for a unit `u`, `t ↦ t² - d(q, exp_o (t u))²` is convex
-on `ℝ`. -/
 theorem convexOn_sq_sub_sq_dist_expMap_univ_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -188,8 +180,6 @@ theorem convexOn_sq_sub_sq_dist_expMap_univ_finite [NeZero (Module.finrank ℝ E
   simp only [hu, one_mul] at h
   exact h
 
-/-- **LFR55 along the geodesic flow of an arbitrary vector** `P` (speed `|P|_g`):
-`t ↦ g(P,P) t² - d(q, π(Φ_t P))²` is convex on `ℝ`. -/
 theorem convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -205,4 +195,27 @@ theorem convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite [NeZero (Module.fi
   have hexp := g.expMap_smul_eq_proj_geodesicFlow hr1 P.proj P.snd t (by rw [hD]; exact mem_univ _)
   exact congrArg (fun z => g.inner P.proj P.snd P.snd * t ^ 2 - dist q z ^ 2) hexp
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end SquaredDistanceGeodesicBase
+
+section SquaredDistanceGeodesicWrapper
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_of_three_le
+    (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (o : M) (u : E) (q : M) {J : Set ℝ} (hJ : Convex ℝ J) :
+    ConvexOn ℝ J (fun t => g.inner o u u * t ^ 2 -
+      dist q (g.expMap (⟨o, t • u⟩ : TangentBundle I M)) ^ 2) :=
+  (convexOn_inner_mul_sq_sub_sq_dist_expMap_finite (r := 2) g le_rfl hnorm hsec o u q).subset
+    (subset_univ J) hJ
+
+end SquaredDistanceGeodesicWrapper
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

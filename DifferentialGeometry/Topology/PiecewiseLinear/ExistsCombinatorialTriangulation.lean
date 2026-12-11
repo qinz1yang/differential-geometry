@@ -3,17 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.Cone
-import DifferentialGeometry.Topology.PiecewiseLinear.Derived
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerived
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.Star
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.Surface.Recognition.CombinatorialSurface
+
+public section
 
 open Set Topology
 
@@ -35,8 +32,8 @@ theorem mem_nhdsWithin_image_of_homeomorph_sphere_prod
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
   let e : H ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [H, Module.finrank_prod])
-  let _ : ChartedSpace H M := inferInstanceAs
-    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M)
+  let _ : ChartedSpace H M := (inferInstance :
+    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M))
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) H := e.symm.toHomeomorph.chartedSpace
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) M :=
     ChartedSpace.comp (EuclideanSpace ℝ (Fin 2)) H M
@@ -73,8 +70,8 @@ theorem exists_ball_chart_of_homeomorph_sphere_prod
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
   let e : H ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [H, Module.finrank_prod])
-  let _ : ChartedSpace H M := inferInstanceAs
-    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M)
+  let _ : ChartedSpace H M := (inferInstance :
+    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M))
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) H := e.symm.toHomeomorph.chartedSpace
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) M :=
     ChartedSpace.comp (EuclideanSpace ℝ (Fin 2)) H M
@@ -301,7 +298,7 @@ theorem subset_or_subset_of_hinge (K : Geometry.SimplicialComplex ℝ E)
   have hcl := convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hτ) hy
   obtain ⟨U, hU, hUsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hnhds
   obtain ⟨z, hzU, hzτ⟩ := mem_closure_iff_nhds.mp hcl U hU
-  have hzK : z ∈ K.space := K.convexHull_subset_space hτ (openSimplex_subset_convexHull τ hzτ)
+  have hzK : z ∈ K.space := K.convexHull_subset_space hτ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ)
   obtain ⟨p, hp, rfl⟩ := hUsub ⟨hzU, hzK⟩
   rcases hmem p hp with hz | hz
   · exact hne.1 (face_subset_of_mem_openSimplex_of_mem_convexHull K hτ h₁ hzτ hz)
@@ -310,42 +307,8 @@ theorem subset_or_subset_of_hinge (K : Geometry.SimplicialComplex ℝ E)
 end Complex
 
 theorem isPreconnected_ball_sdiff_center (c : EuclideanSpace ℝ (Fin 2)) (r : ℝ) :
-    IsPreconnected (Metric.ball c r \ {c}) := by
-  have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) := by
-    rw [← Module.finrank_eq_rank', finrank_euclideanSpace_fin]
-    norm_num
-  have heq : Metric.ball c r \ {c} =
-      (fun q : EuclideanSpace ℝ (Fin 2) × ℝ => c + q.2 • q.1) ''
-        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ×ˢ Ioo 0 r) := by
-    ext z
-    constructor
-    · rintro ⟨hz, hzc⟩
-      have hne : z - c ≠ 0 := sub_ne_zero.mpr hzc
-      have hpos : 0 < ‖z - c‖ := norm_pos_iff.mpr hne
-      refine ⟨(‖z - c‖⁻¹ • (z - c), ‖z - c‖), ⟨?_, hpos, ?_⟩, ?_⟩
-      · rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
-          inv_mul_cancel₀ hpos.ne']
-      · rw [← dist_eq_norm]
-        exact hz
-      · simp only
-        rw [smul_smul, mul_inv_cancel₀ hpos.ne', one_smul, add_sub_cancel]
-    · rintro ⟨⟨u, t⟩, ⟨hu, ht0, htr⟩, rfl⟩
-      have hu1 : ‖u‖ = 1 := mem_sphere_zero_iff_norm.mp hu
-      refine ⟨?_, ?_⟩
-      · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, hu1, mul_one,
-          Real.norm_of_nonneg ht0.le]
-        exact htr
-      · intro h
-        have h' : t • u = 0 := by
-          have := congrArg (· - c) h
-          simpa using this
-        rcases smul_eq_zero.mp h' with h0 | h0
-        · exact ht0.ne' h0
-        · rw [h0, norm_zero] at hu1
-          exact zero_ne_one hu1
-  rw [heq]
-  exact ((isConnected_sphere hrank 0 zero_le_one).isPreconnected.prod isPreconnected_Ioo).image
-    _ (by fun_prop : Continuous fun q : EuclideanSpace ℝ (Fin 2) × ℝ => c + q.2 • q.1).continuousOn
+    IsPreconnected (Metric.ball c r \ {c}) :=
+  _root_.isPreconnected_ball_sdiff_center (by norm_num [finrank_euclideanSpace_fin]) c r
 
 section Complex2
 
@@ -354,10 +317,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 theorem biUnion_convexHull_superset_mem_nhdsWithin
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {t : Finset E} (ht : t ∈ K.faces)
-    {y : E} (hy : y ∈ openSimplex t) :
+    {y : E} (hy : y ∈ Analysis.Convex.openSimplex t) :
     (⋃ σ ∈ {σ ∈ K.faces | t ⊆ σ}, convexHull ℝ (σ : Set E)) ∈ 𝓝[K.space] y := by
   set B := ⋃ σ ∈ {σ ∈ K.faces | ¬ t ⊆ σ}, convexHull ℝ (σ : Set E)
-  have hB : IsClosed B := ((Set.toFinite K.faces).subset fun _ h => h.1).isClosed_biUnion
+  have hB : IsClosed B := ((Set.toFinite K.faces).subset fun _ h => by exact h.1).isClosed_biUnion
     fun σ _ => (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hyB : y ∉ B := by
     intro hyB
@@ -373,7 +336,7 @@ theorem biUnion_convexHull_superset_mem_nhdsWithin
 omit [FiniteDimensional ℝ E] in
 open Classical in
 theorem mem_openSimplex_pair {a b : E} (hab : a ≠ b) :
-    (1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b ∈ openSimplex ({a, b} : Finset E) := by
+    (1 / 2 : ℝ) • a + (1 / 2 : ℝ) • b ∈ Analysis.Convex.openSimplex ({a, b} : Finset E) := by
   refine ⟨fun _ => 1 / 2, fun _ _ => by norm_num, ?_, ?_⟩
   · rw [Finset.sum_pair hab]
     norm_num
@@ -399,7 +362,7 @@ theorem false_of_maximal_face_of_card_le_two (K : Geometry.SimplicialComplex ℝ
     · exact fun x hx => mem_iUnion₂.mpr ⟨t, ⟨ht, subset_rfl⟩, hx⟩
   rw [hN] at hnhds
   obtain ⟨c, r, h, hr, hhc, hhi, hhm, -⟩ := exists_ball_chart_of_homeomorph_sphere_prod ψ
-    (K.convexHull_subset_space ht (openSimplex_subset_convexHull t
+    (K.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t
       (centroid_mem_openSimplex htne))) hnhds
   have hcard' : t.card = 1 ∨ t.card = 2 := by
     have := Finset.card_pos.mpr htne
@@ -521,7 +484,7 @@ theorem exists_second_triangle_of_homeomorph (K : Geometry.SimplicialComplex ℝ
     obtain ⟨σ, ⟨hσ, habσ⟩, hxσ⟩ := mem_iUnion₂.mp hx
     exact convexHull_mono (Finset.coe_subset.mpr (hsub σ hσ habσ)) hxσ
   obtain ⟨c₀, r, h, hr, hhc, hhi, hhm, hhy⟩ := exists_ball_chart_of_homeomorph_sphere_prod ψ
-    (K.convexHull_subset_space he (openSimplex_subset_convexHull _ hy))
+    (K.convexHull_subset_space he (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hy))
     (Filter.mem_of_superset hnhds hN)
   have hi := affineIndependent_triple_of_mem_faces K hab hac hbc ht
   have hΦ := isPLHomeomorphOn_linearCombination_of_affineIndependent hi
@@ -596,7 +559,7 @@ theorem edgeGraph_geometricLink_connected_of_homeomorph (K : Geometry.Simplicial
   let Z (P : E → Prop) : Set E :=
     ⋃ σ ∈ {σ ∈ K.faces | v ∈ σ ∧ ∀ x ∈ σ, x ≠ v → P x}, convexHull ℝ (σ : Set E)
   have hclosed (P : E → Prop) : IsClosed (Z P) :=
-    ((Set.toFinite K.faces).subset fun _ h => h.1).isClosed_biUnion
+    ((Set.toFinite K.faces).subset fun _ h => by exact h.1).isClosed_biUnion
       fun σ _ => (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   have hlinkv : ∀ σ ∈ K.faces, v ∈ σ → ∀ x ∈ σ, x ≠ v → ({x} : Finset E) ∈ Lk.faces := by
     intro σ hσ hvσ x hx hxv
@@ -626,7 +589,7 @@ theorem edgeGraph_geometricLink_connected_of_homeomorph (K : Geometry.Simplicial
   have hcover : closedStar K v ⊆ Z (· ∈ A) ∪ Z (· ∉ A) := by
     intro z hz
     obtain ⟨σ, ⟨hσ, hvσ⟩, hzσ⟩ := mem_iUnion₂.mp hz
-    have hvσ' : v ∈ σ := mem_of_mem_convexHull_of_singleton_mem K hv hσ hvσ
+    have hvσ' : v ∈ σ := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hv hσ).mp hvσ
     by_cases hex : ∃ x ∈ σ, x ≠ v ∧ x ∈ A
     · obtain ⟨x, hx, hxv, hxA⟩ := hex
       exact Or.inl (mem_iUnion₂.mpr ⟨σ, ⟨hσ, hvσ', fun x' hx' hx'v =>
@@ -702,131 +665,156 @@ theorem isCombinatorialManifold_two_of_homeomorph_sphere_prod
     (ψ : K.space ≃ₜ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ×
       Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)) :
     IsCombinatorialManifold 2 K := by
-  have hcard : ∀ s ∈ K.faces, s.card ≤ 3 := by
-    intro s hs
-    by_contra h4
-    obtain ⟨σ, hσs, hσ4⟩ := Finset.exists_subset_card_eq (show 4 ≤ s.card by omega)
-    have hσ := K.down_closed hs hσs (Finset.card_pos.mp (by omega))
-    have hσ4' := hσ4
-    obtain ⟨d, τ, hdτ, rfl, hτ3⟩ := Finset.card_eq_succ.mp hσ4
-    obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := Finset.card_eq_three.mp hτ3
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hdτ
-    have h₁ : ({a, b, c} : Finset E) ∈ K.faces :=
-      K.down_closed hσ (Finset.subset_insert _ _) (by simp)
-    have h₂ : ({a, b, d} : Finset E) ∈ K.faces := by
-      refine K.down_closed hσ (fun x hx => ?_) (by simp)
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢
-      tauto
-    rcases subset_or_subset_of_hinge K ψ hab hac hbc (Ne.symm hdτ.1) (Ne.symm hdτ.2.1)
-      (Ne.symm hdτ.2.2) h₁ h₂ hσ (fun x hx => by
-        simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢; tauto) with h | h
-    · have := Finset.card_le_card h
-      have := Finset.card_le_three (a := a) (b := b) (c := c)
-      omega
-    · have := Finset.card_le_card h
-      have := Finset.card_le_three (a := a) (b := b) (c := d)
-      omega
-  have hpure : ∀ {s : Finset E}, s ∈ K.faces → ∃ t ∈ K.faces, s ⊆ t ∧ t.card = 3 :=
-    fun hs => exists_card_three_superset_of_homeomorph K ψ hcard hs
-  have hedge : ∀ a b : E, a ≠ b → ({a, b} : Finset E) ∈ K.faces → ∃ c₁ c₂, c₁ ≠ c₂ ∧
-      {x | x ∉ ({a, b} : Finset E) ∧ insert x ({a, b} : Finset E) ∈ K.faces} = {c₁, c₂} := by
-    intro a b hab he
-    obtain ⟨t, ht, habt, ht3⟩ := hpure he
-    have hdiff : (t \ {a, b}).card = 1 := by
-      rw [Finset.card_sdiff_of_subset habt, ht3, Finset.card_pair hab]
-    obtain ⟨c₁, hc₁⟩ := Finset.card_eq_one.mp hdiff
-    have hc₁t : c₁ ∈ t := (Finset.mem_sdiff.mp (hc₁ ▸ Finset.mem_singleton_self c₁)).1
-    have hc₁ab : c₁ ∉ ({a, b} : Finset E) :=
-      (Finset.mem_sdiff.mp (hc₁ ▸ Finset.mem_singleton_self c₁)).2
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hc₁ab
-    have htc : t = {a, b, c₁} := by
-      rw [← Finset.sdiff_union_of_subset habt, hc₁]
+  have hlegacy : IsCombinatorialManifold 2 K := by
+    have hcard : ∀ s ∈ K.faces, s.card ≤ 3 := by
+      intro s hs
+      by_contra h4
+      obtain ⟨σ, hσs, hσ4⟩ := Finset.exists_subset_card_eq (show 4 ≤ s.card by omega)
+      have hσ := K.down_closed hs hσs (Finset.card_pos.mp (by omega))
+      have hσ4' := hσ4
+      obtain ⟨d, τ, hdτ, rfl, hτ3⟩ := Finset.card_eq_succ.mp hσ4
+      obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := Finset.card_eq_three.mp hτ3
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hdτ
+      have h₁ : ({a, b, c} : Finset E) ∈ K.faces :=
+        K.down_closed hσ (Finset.subset_insert _ _) (by simp)
+      have h₂ : ({a, b, d} : Finset E) ∈ K.faces := by
+        refine K.down_closed hσ (fun x hx => ?_) (by simp)
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢
+        tauto
+      rcases subset_or_subset_of_hinge K ψ hab hac hbc (Ne.symm hdτ.1) (Ne.symm hdτ.2.1)
+        (Ne.symm hdτ.2.2) h₁ h₂ hσ (fun x hx => by
+          simp only [Finset.mem_insert, Finset.mem_singleton] at hx ⊢; tauto) with h | h
+      · have := Finset.card_le_card h
+        have := Finset.card_le_three (a := a) (b := b) (c := c)
+        omega
+      · have := Finset.card_le_card h
+        have := Finset.card_le_three (a := a) (b := b) (c := d)
+        omega
+    have hpure : ∀ {s : Finset E}, s ∈ K.faces → ∃ t ∈ K.faces, s ⊆ t ∧ t.card = 3 :=
+      fun hs => exists_card_three_superset_of_homeomorph K ψ hcard hs
+    have hedge : ∀ a b : E, a ≠ b → ({a, b} : Finset E) ∈ K.faces → ∃ c₁ c₂, c₁ ≠ c₂ ∧
+        {x | x ∉ ({a, b} : Finset E) ∧ insert x ({a, b} : Finset E) ∈ K.faces} = {c₁, c₂} := by
+      intro a b hab he
+      obtain ⟨t, ht, habt, ht3⟩ := hpure he
+      have hdiff : (t \ {a, b}).card = 1 := by
+        rw [Finset.card_sdiff_of_subset habt, ht3, Finset.card_pair hab]
+      obtain ⟨c₁, hc₁⟩ := Finset.card_eq_one.mp hdiff
+      have hc₁t : c₁ ∈ t := (Finset.mem_sdiff.mp (hc₁ ▸ Finset.mem_singleton_self c₁)).1
+      have hc₁ab : c₁ ∉ ({a, b} : Finset E) :=
+        (Finset.mem_sdiff.mp (hc₁ ▸ Finset.mem_singleton_self c₁)).2
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hc₁ab
+      have htc : t = {a, b, c₁} := by
+        rw [← Finset.sdiff_union_of_subset habt, hc₁]
+        ext x
+        simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
+        tauto
+      rw [htc] at ht
+      obtain ⟨c₂, hc₂a, hc₂b, hc₂c, h₂⟩ := exists_second_triangle_of_homeomorph K ψ hab
+        (Ne.symm hc₁ab.1) (Ne.symm hc₁ab.2) ht
+      refine ⟨c₁, c₂, Ne.symm hc₂c, ?_⟩
       ext x
-      simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
-      tauto
-    rw [htc] at ht
-    obtain ⟨c₂, hc₂a, hc₂b, hc₂c, h₂⟩ := exists_second_triangle_of_homeomorph K ψ hab
-      (Ne.symm hc₁ab.1) (Ne.symm hc₁ab.2) ht
-    refine ⟨c₁, c₂, Ne.symm hc₂c, ?_⟩
-    ext x
-    simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff, Finset.mem_insert,
-      Finset.mem_singleton, not_or]
-    constructor
-    · rintro ⟨⟨hxa, hxb⟩, hx⟩
-      have hins : insert x ({a, b} : Finset E) = {a, b, x} := by
-        ext y
-        simp only [Finset.mem_insert, Finset.mem_singleton]
-        tauto
-      rw [hins] at hx
-      rcases subset_or_subset_of_hinge K ψ hab (Ne.symm hc₁ab.1) (Ne.symm hc₁ab.2)
-        (Ne.symm hc₂a) (Ne.symm hc₂b) (Ne.symm hc₂c) ht h₂ hx (fun y hy => by
-          simp only [Finset.mem_insert, Finset.mem_singleton] at hy ⊢; tauto) with h | h
-      · have := h (by simp : x ∈ ({a, b, x} : Finset E))
-        simp only [Finset.mem_insert, Finset.mem_singleton] at this
-        tauto
-      · have := h (by simp : x ∈ ({a, b, x} : Finset E))
-        simp only [Finset.mem_insert, Finset.mem_singleton] at this
-        tauto
-    · rintro (rfl | rfl)
-      · refine ⟨⟨hc₁ab.1, hc₁ab.2⟩, ?_⟩
-        have hins : insert x ({a, b} : Finset E) = {a, b, x} := by
-          ext y
-          simp only [Finset.mem_insert, Finset.mem_singleton]
-          tauto
-        rwa [hins]
-      · refine ⟨⟨hc₂a, hc₂b⟩, ?_⟩
-        have hins : insert x ({a, b} : Finset E) = {a, b, x} := by
-          ext y
-          simp only [Finset.mem_insert, Finset.mem_singleton]
-          tauto
-        rwa [hins]
-  intro v hv
-  set Lk := SimplicialComplex.geometricLink K {v}
-  have hmemLk (s : Finset E) : s ∈ Lk.faces ↔ s.Nonempty ∧ v ∉ s ∧ insert v s ∈ K.faces :=
-    SimplicialComplex.mem_geometricLink_singleton K v s
-  have hLk1 : IsCombinatorialManifold 1 Lk := by
-    refine (isCombinatorialManifold_one_iff Lk).mpr ⟨fun s hs => ?_, fun w hw => ?_⟩
-    · obtain ⟨-, hvs, hins⟩ := (hmemLk s).mp hs
-      have := hcard _ hins
-      rw [Finset.card_insert_of_notMem hvs] at this
-      omega
-    · obtain ⟨-, hvw, hins⟩ := (hmemLk _).mp hw
-      have hvw' : v ≠ w := fun h => hvw (by rw [h]; simp)
-      obtain ⟨c₁, c₂, hc, hset⟩ := hedge v w hvw' hins
-      refine ⟨c₁, c₂, hc, ?_⟩
-      rw [← hset]
-      ext z
-      simp only [mem_ofPred_eq, hmemLk, Finset.mem_insert, Finset.mem_singleton, not_or]
+      simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff, Finset.mem_insert,
+        Finset.mem_singleton, not_or]
       constructor
-      · rintro ⟨hzw, -, ⟨hvw₁, hvz⟩, hz⟩
-        refine ⟨⟨fun h => hvz h.symm, hzw⟩, ?_⟩
-        have hins' : insert z ({v, w} : Finset E) = insert v ({w, z} : Finset E) := by
+      · rintro ⟨⟨hxa, hxb⟩, hx⟩
+        have hins : insert x ({a, b} : Finset E) = {a, b, x} := by
           ext y
           simp only [Finset.mem_insert, Finset.mem_singleton]
           tauto
-        rwa [hins']
-      · rintro ⟨⟨hzv, hzw⟩, hz⟩
-        refine ⟨hzw, by simp, ⟨hvw', fun h => hzv h.symm⟩, ?_⟩
-        have hins' : insert v ({w, z} : Finset E) = insert z ({v, w} : Finset E) := by
-          ext y
-          simp only [Finset.mem_insert, Finset.mem_singleton]
+        rw [hins] at hx
+        rcases subset_or_subset_of_hinge K ψ hab (Ne.symm hc₁ab.1) (Ne.symm hc₁ab.2)
+          (Ne.symm hc₂a) (Ne.symm hc₂b) (Ne.symm hc₂c) ht h₂ hx (fun y hy => by
+            simp only [Finset.mem_insert, Finset.mem_singleton] at hy ⊢; tauto) with h | h
+        · have := h (by simp : x ∈ ({a, b, x} : Finset E))
+          simp only [Finset.mem_insert, Finset.mem_singleton] at this
           tauto
-        rwa [hins']
-  obtain ⟨t, ht, hvt, ht3⟩ := hpure hv
-  obtain ⟨w, hwt, hwv⟩ : ∃ w ∈ t, w ≠ v := by
-    by_contra hno
-    simp only [not_exists, not_and, not_not] at hno
-    have : t ⊆ {v} := fun x hx => Finset.mem_singleton.mpr (hno x hx)
-    have := Finset.card_le_card this
-    simp at this
-    omega
-  have hvw : ({v, w} : Finset E) ∈ K.faces := by
-    refine K.down_closed ht (fun y hy => ?_) (by simp)
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hy
-    rcases hy with rfl | rfl
-    exacts [hvt (Finset.mem_singleton_self _), hwt]
-  exact isPLSphere_one_of_edgeGraph_connected Lk hLk1
-    (edgeGraph_geometricLink_connected_of_homeomorph K ψ hv hwv.symm hvw)
+        · have := h (by simp : x ∈ ({a, b, x} : Finset E))
+          simp only [Finset.mem_insert, Finset.mem_singleton] at this
+          tauto
+      · rintro (rfl | rfl)
+        · refine ⟨⟨hc₁ab.1, hc₁ab.2⟩, ?_⟩
+          have hins : insert x ({a, b} : Finset E) = {a, b, x} := by
+            ext y
+            simp only [Finset.mem_insert, Finset.mem_singleton]
+            tauto
+          rwa [hins]
+        · refine ⟨⟨hc₂a, hc₂b⟩, ?_⟩
+          have hins : insert x ({a, b} : Finset E) = {a, b, x} := by
+            ext y
+            simp only [Finset.mem_insert, Finset.mem_singleton]
+            tauto
+          rwa [hins]
+    intro v hv
+    set Lk := SimplicialComplex.geometricLink K {v}
+    have hmemLk (s : Finset E) : s ∈ Lk.faces ↔ s.Nonempty ∧ v ∉ s ∧ insert v s ∈ K.faces :=
+      SimplicialComplex.mem_geometricLink_singleton K v s
+    have hLk1 : IsCombinatorialManifold 1 Lk := by
+      refine (isCombinatorialManifold_one_iff Lk).mpr ⟨fun s hs => ?_, fun w hw => ?_⟩
+      · obtain ⟨-, hvs, hins⟩ := (hmemLk s).mp hs
+        have := hcard _ hins
+        rw [Finset.card_insert_of_notMem hvs] at this
+        omega
+      · obtain ⟨-, hvw, hins⟩ := (hmemLk _).mp hw
+        have hvw' : v ≠ w := fun h => hvw (by rw [h]; simp)
+        obtain ⟨c₁, c₂, hc, hset⟩ := hedge v w hvw' hins
+        refine ⟨c₁, c₂, hc, ?_⟩
+        rw [← hset]
+        ext z
+        simp only [mem_ofPred_eq, hmemLk, Finset.mem_insert, Finset.mem_singleton, not_or]
+        constructor
+        · rintro ⟨hzw, -, ⟨hvw₁, hvz⟩, hz⟩
+          refine ⟨⟨fun h => hvz h.symm, hzw⟩, ?_⟩
+          have hins' : insert z ({v, w} : Finset E) = insert v ({w, z} : Finset E) := by
+            ext y
+            simp only [Finset.mem_insert, Finset.mem_singleton]
+            tauto
+          rwa [hins']
+        · rintro ⟨⟨hzv, hzw⟩, hz⟩
+          refine ⟨hzw, by simp, ⟨hvw', fun h => hzv h.symm⟩, ?_⟩
+          have hins' : insert v ({w, z} : Finset E) = insert z ({v, w} : Finset E) := by
+            ext y
+            simp only [Finset.mem_insert, Finset.mem_singleton]
+            tauto
+          rwa [hins']
+    obtain ⟨t, ht, hvt, ht3⟩ := hpure hv
+    obtain ⟨w, hwt, hwv⟩ : ∃ w ∈ t, w ≠ v := by
+      by_contra hno
+      simp only [not_exists, not_and, not_not] at hno
+      have : t ⊆ {v} := fun x hx => Finset.mem_singleton.mpr (hno x hx)
+      have := Finset.card_le_card this
+      simp at this
+      omega
+    have hvw : ({v, w} : Finset E) ∈ K.faces := by
+      refine K.down_closed ht (fun y hy => ?_) (by simp)
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+      rcases hy with rfl | rfl
+      exacts [hvt (Finset.mem_singleton_self _), hwt]
+    exact isPLSphere_one_of_edgeGraph_connected Lk hLk1
+      (edgeGraph_geometricLink_connected_of_homeomorph K ψ hv hwv.symm hvw)
+  let H := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
+  let M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ×
+    Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
+  let e : H ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
+    ContinuousLinearEquiv.ofFinrankEq (by simp [H, Module.finrank_prod])
+  let _ : ChartedSpace H M := (inferInstance :
+    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 1)) (EuclideanSpace ℝ (Fin 1))) M))
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) H := e.symm.toHomeomorph.chartedSpace
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) M :=
+    ChartedSpace.comp (EuclideanSpace ℝ (Fin 2)) H M
+  have hrank : 1 < Module.rank ℝ (EuclideanSpace ℝ (Fin 2)) := by
+    rw [← Module.finrank_eq_rank', finrank_euclideanSpace_fin]
+    norm_num
+  have hsphere : IsConnected (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+    isConnected_sphere hrank 0 zero_le_one
+  let _ : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+    isConnected_iff_connectedSpace.mp hsphere
+  have hprod : IsConnected (Set.univ : Set M) := by
+    dsimp only [M]
+    simpa only [Set.univ_prod_univ] using
+      (isConnected_univ (α := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)).prod
+        (isConnected_univ (α := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1))
+  let _ : ConnectedSpace M := connectedSpace_iff_univ.mpr hprod
+  exact Surface.Recognition.isCombinatorialManifold_two_of_homeomorph_closed_surface K ψ
 
 end Complex3
 

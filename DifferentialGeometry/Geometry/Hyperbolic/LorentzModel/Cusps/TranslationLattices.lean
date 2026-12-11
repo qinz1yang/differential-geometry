@@ -2,17 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.AffineMaps
-import Mathlib.Algebra.Module.ZLattice.Basic
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.AffineMaps
+public import DifferentialGeometry.Analysis.Normed.ZLattice.LinearExtension
+
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+
+@[expose] public section
 
 noncomputable section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.TranslationLattices
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary MobiusBoundary
-open Horospherical HoroballMaps
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 open Module
 
 variable {m : ℕ}
@@ -20,21 +27,8 @@ variable {m : ℕ}
 theorem exists_linear_extension (D D' : Submodule ℤ (Horizontal m))
     [DiscreteTopology D] [DiscreteTopology D'] [IsZLattice ℝ D] [IsZLattice ℝ D']
     (f : D ≃+ D') :
-    ∃ L : Horizontal m ≃L[ℝ] Horizontal m, ∀ u : D, L u = (f u : Horizontal m) := by
-  let b := Free.chooseBasis ℤ D
-  let b' := b.map f.toIntLinearEquiv
-  let e : Horizontal m ≃ₗ[ℝ] Horizontal m :=
-    (b.ofZLatticeBasis ℝ D).equiv (b'.ofZLatticeBasis ℝ D') (Equiv.refl _)
-  have he : (e.toLinearMap.restrictScalars ℤ).comp D.subtype
-      = D'.subtype.comp f.toIntLinearEquiv.toLinearMap := by
-    apply b.ext
-    intro i
-    change e (b i : Horizontal m) = (f (b i) : Horizontal m)
-    have h := Basis.equiv_apply (b.ofZLatticeBasis ℝ D) i (b'.ofZLatticeBasis ℝ D')
-      (Equiv.refl _)
-    simpa only [Basis.ofZLatticeBasis_apply, Equiv.refl_apply, b',
-      Basis.map_apply, AddEquiv.coe_toIntLinearEquiv] using h
-  exact ⟨e.toContinuousLinearEquiv, fun u => LinearMap.congr_fun he u⟩
+    ∃ L : Horizontal m ≃L[ℝ] Horizontal m, ∀ u : D, L u = (f u : Horizontal m) :=
+  Submodule.exists_continuousLinearEquiv_of_addEquiv D D' f
 
 local instance : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
   poMulAction (by omega)
@@ -53,7 +47,7 @@ theorem translation_smul (u : Horizontal m) (X : HUpper (m + 1)) :
 
 private theorem eq_of_smul_eq {g h : PO (m + 1) 1}
     (heq : ∀ X : HUpper (m + 1), g • X = h • X) : g = h := by
-  have h1 : h⁻¹ * g = 1 := HyperbolicFaithful.po_smul_eq_one (by omega) (fun X => by
+  have h1 : h⁻¹ * g = 1 := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.po_smul_eq_one (by omega) (fun X => by
     change (h⁻¹ * g) • X = X
     rw [mul_smul, heq X, inv_smul_smul])
   exact (inv_mul_eq_one.mp h1).symm
@@ -133,9 +127,9 @@ theorem affineBoundaryHomeomorph_equivariant (D D' : Submodule ℤ (Horizontal m
       = (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul
           (inducedIso D D' f γ : PO (m + 1) 1) (affineBoundaryHomeomorph L b ξ) := by
   unfold affineBoundaryHomeomorph
-  simp only [BoundaryHomeomorph.bExtHomeomorph_apply]
-  exact BoundaryExtension.bExt_equivariant (affine_isPseudoIsometry L b)
-    (BoundaryHomeomorph.gromovCauchy_image_ray (affine_isPseudoIsometry L b) (by omega))
+  simp only [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.bExtHomeomorph_apply]
+  exact DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.bExt_equivariant (affine_isPseudoIsometry L b)
+    (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.gromovCauchy_image_ray (affine_isPseudoIsometry L b) (by omega))
     (by omega) (affine_isFEquivariant D D' f L hL b) γ ξ
 
 theorem exists_equivariant_horoball_map (D D' : Submodule ℤ (Horizontal m))
@@ -148,8 +142,8 @@ theorem exists_equivariant_horoball_map (D D' : Submodule ℤ (Horizontal m))
       ∧ PseudoIsometry.IsFEquivariant (inducedIso D D' f) (by omega) Φ
       ∧ PseudoIsometry.IsFEquivariant (inducedIso D D' f).symm (by omega) Φ.symm
       ∧ (∀ c, Φ '' Busemann.horoball ptInfty c = Busemann.horoball ptInfty c)
-      ∧ (∀ ξ, BoundaryTopology.ConvergesToBoundary
-          (fun k : ℕ => Φ (BoundaryTopology.geodesicRay ξ (k : ℝ))) (φ ξ))
+      ∧ (∀ ξ, DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology.ConvergesToBoundary
+          (fun k : ℕ => Φ (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology.geodesicRay ξ (k : ℝ))) (φ ξ))
       ∧ (∀ (γ : latticeGroup D) (ξ : BoundaryH (m + 1)),
           φ ((poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul (γ : PO (m + 1) 1) ξ)
             = (poBoundaryMulAction (by omega : 1 ≤ m + 1)).smul

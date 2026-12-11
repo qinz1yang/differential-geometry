@@ -1,35 +1,17 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativePasting
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
-import DifferentialGeometry.Geometry.Metric.LoopLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativeArea
+module
+
+public import DifferentialGeometry.Geometry.Metric.LoopLipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus.RelativeArea
+public import DifferentialGeometry.Topology.LoopSpace.RelativePasting
+
+public section
 
 noncomputable section
 open Bundle Manifold Set Metric DifferentialGeometry
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
-
-private theorem periodic_smooth_displacement_lipschitz {f : ℝ → ℝ}
-    (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f 1) :
-    ∃ L : ℝ≥0, LipschitzWith L hp.lift := by
-  have hderiv := hf.continuous_deriv (by simp)
-  obtain ⟨C, hC⟩ := (isCompact_Icc : IsCompact (Icc (-1 : ℝ) 2)).exists_bound_of_continuousOn
-    hderiv.continuousOn
-  refine ⟨NNReal.mk (max 0 C) (le_max_left _ _), ?_⟩
-  apply LipschitzWith.of_dist_le_mul
-  intro x y
-  obtain ⟨a, d, ha0, ha1, hd0, hd1, hay, hadx, hdist⟩ := exists_short_circle_lifts x y
-  have ha : a ∈ Icc (-1 : ℝ) 2 := by constructor <;> linarith
-  have had : a + d ∈ Icc (-1 : ℝ) 2 := by constructor <;> linarith
-  have hconv : Convex ℝ (Icc (-1 : ℝ) 2) := convex_Icc _ _
-  have hb := Convex.norm_image_sub_le_of_norm_deriv_le
-    (fun x _ => hf.differentiable (by simp) x)
-    (fun x hx => (hC x hx).trans (le_max_right 0 C)) hconv ha had
-  have hx : hp.lift x = f (a + d) := by rw [← hadx]; rfl
-  have hy : hp.lift y = f a := by rw [← hay]; rfl
-  rw [hx, hy, hdist, dist_eq_norm]
-  simpa only [NNReal.coe_mk, add_sub_cancel_left, Real.norm_eq_abs] using hb
 
 private theorem relative_phase_glue {Q : Type*} {u : ℂ → Q} {γ : loopCircle → Q}
     {ρ : ℝ → ℝ} {δ R : loopCircle → ℝ}
@@ -74,8 +56,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] in
 private theorem relativeDiskAnnulus_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -189,8 +171,6 @@ private theorem exists_relative_phase_filling_of_radius
     exact relativeDiskAnnulus_eq_on_sector (diskExtension v) H (hsector t ht) hrpos hr.2
 
 omit [FiniteDimensional ℝ E] in
-/-- Construct the literal relative annulus and its continuous disk. The area
-identity is a separate change-of-variables theorem for this same construction. -/
 theorem exists_relative_phase_filling_data
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {v : C(closedDisk, M)} {γ : freeLoop M} {Ku : ℝ≥0}
@@ -225,8 +205,8 @@ theorem exists_relative_phase_filling_data
     ring
   let δ : loopCircle → ℝ := hper.lift
   have hδ (t : ℝ) : δ (t : loopCircle) = ρ t - t := hper.lift_coe t
-  obtain ⟨Lδ, hδL⟩ := periodic_smooth_displacement_lipschitz (hρ.sub contDiff_id) hper
-  obtain ⟨R, ⟨Kr, hR⟩, hbounds, hcompat, hsector⟩ := exists_relative_phase_radius hδ hε hlocal
+  obtain ⟨Lδ, hδL⟩ := periodic_smooth_lift_lipschitz (hρ.sub contDiff_id) hper
+  obtain ⟨R, ⟨Kr, hR⟩, hbounds, hcompat, hsector⟩ := DifferentialGeometry.Topology.LoopSpace.exists_relative_phase_radius hδ hε hlocal
   have hlo (θ : loopCircle) := (hbounds θ).1
   have hhi (θ : loopCircle) := (hbounds θ).2
   obtain ⟨Lγ, hγL⟩ := exists_riemannian_lipschitz_freeLoop_of_contMDiff g (hγ.of_le (by simp))
@@ -238,9 +218,6 @@ theorem exists_relative_phase_filling_data
   exact ⟨R, δ, Kr, Kh, dFill, K, hR, hlo, hhi, hδ, hH,
     cylinderArea_tracePhaseAnnulusStrip_eq_zero g hγ hρ hδ, hd, hF, ht, hrange, hLip, hsec⟩
 
-
-/-- Correct the whole boundary phase at zero area cost, using the same disk and
-original metric and retaining a genuine inward sector pointwise. -/
 theorem exists_relative_phase_correction
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {v : C(closedDisk, M)} {γ : freeLoop M} {Ku : ℝ≥0}

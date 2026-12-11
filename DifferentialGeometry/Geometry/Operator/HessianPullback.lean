@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Operator.MetricTracePullback
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TotalPullback
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+public import DifferentialGeometry.Geometry.Operator.MetricTracePullback
+
+public section
 
 set_option autoImplicit false
 
@@ -8,8 +12,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

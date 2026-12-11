@@ -1,46 +1,52 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryDifferential
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
 
-/-!+# Intrinsic boundary of the actual torus surgery quotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryDifferential
 
-The actual signed seams and interior patches lie in the intrinsic quotient interior. The free
-half collars meet the intrinsic boundary exactly at zero height, so the quotient boundary is
-precisely the image of the original retained tori. This ledger applies to both quotient models.
--/
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 open scoped Manifold ContDiff
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem surgeryHalfCollar_isBoundaryPoint_iff (p : Torus × EuclideanHalfSpace 1) :
     halfCollarModel.IsBoundaryPoint p ↔ p.2.val 0 = 0 := by
-  have hi : halfCollarModel.IsInteriorPoint p ↔ 0 < p.2.val 0 := by
-    change p ∈ halfCollarModel.interior (Torus × EuclideanHalfSpace 1) ↔ 0 < p.2.val 0
-    rw [ModelWithCorners.interior_prod]
+  have ht : ¬ torusModel.IsBoundaryPoint p.1 := by
+    intro hp
+    change p.1 ∈ torusModel.boundary Torus at hp
+    rw [ModelWithCorners.Boundaryless.boundary_eq_empty (I := torusModel) (M := Torus)] at hp
+    exact hp
+  have hh : (𝓡∂ 1).IsBoundaryPoint p.2 ↔ p.2.val 0 = 0 := by
+    have hi : (𝓡∂ 1).IsInteriorPoint p.2 ↔ 0 < p.2.val 0 := by
+      change (𝓡∂ 1) p.2 ∈ interior (range (𝓡∂ 1)) ↔ 0 < p.2.val 0
+      rw [interior_range_modelWithCornersEuclideanHalfSpace]
+      rfl
+    rw [(𝓡∂ 1).isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
+    exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
+  change (torusModel.prod (𝓡∂ 1)).IsBoundaryPoint p ↔ p.2.val 0 = 0
+  rw [show (torusModel.prod (𝓡∂ 1)).IsBoundaryPoint p ↔
+      torusModel.IsBoundaryPoint p.1 ∨ (𝓡∂ 1).IsBoundaryPoint p.2 from by
+    change p ∈ (torusModel.prod (𝓡∂ 1)).boundary (Torus × EuclideanHalfSpace 1) ↔ _
+    rw [ModelWithCorners.boundary_prod]
     constructor
-    · intro hp
-      have hh := hp.2
-      change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p.2 at hh
-      rw [ModelWithCorners.IsInteriorPoint,
-        interior_range_modelWithCornersEuclideanHalfSpace] at hh
-      exact hh
-    · intro hp
-      refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
-      change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p.2
-      rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
-      exact hp
-  rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
-  exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
+    · rintro (hp | hp)
+      · exact Or.inr hp.2
+      · exact Or.inl hp.1
+    · rintro (hp | hp)
+      · exact Or.inr ⟨hp, trivial⟩
+      · exact Or.inl ⟨trivial, hp⟩]
+  simp [ht, hh]
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.GraphManifold.TorusPairing
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing
 
 variable {C : CompactCarrier.{u}} (P : TorusPairing C) (D : C.Components) {n : ℕ}
   (E : BoundaryTori C n)
@@ -122,7 +128,7 @@ theorem surgeryQuotient_boundary :
       have h0 : p.2.val 0 = 0 :=
         (P.surgeryExternalDiffeomorphism_boundary_iff D E hd he hb hpatch j hp).mp (hSq.symm ▸ hq)
       have hp0 : p = (p.1, halfZero) :=
-        Prod.ext rfl (halfPoint_eq_self p.2 le_rfl h0.symm).symm
+        Prod.ext rfl ((DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 h0.symm).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl))
       refine ⟨E.torusMap j p.1, mem_iUnion.mpr ⟨j, ⟨p.1, rfl⟩⟩, ?_⟩
       rw [hp0] at hSq
       change P.surgeryExternalCollar E he j (p.1, halfZero) = q at hSq
@@ -132,4 +138,4 @@ theorem surgeryQuotient_boundary :
     obtain ⟨j, t, rfl⟩ := mem_iUnion.mp hx
     exact P.surgeryExternal_zero_boundary D E hd he hb hpatch j t
 
-end GC.GraphManifold.TorusPairing
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.TorusPairing

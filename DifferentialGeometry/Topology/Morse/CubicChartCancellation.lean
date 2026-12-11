@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.LocalizedCubicCancellation
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FunctionExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FunctionExtension
+public import DifferentialGeometry.Topology.Morse.LocalizedCubicCancellation
+
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology
@@ -45,7 +49,10 @@ theorem exists_regular_perturbation_of_cubic_chart
       (fun z hz => (hgs hz).1)
   let G : M → ℝ := f + h
   have hG : ContMDiff I 𝓘(ℝ, ℝ) ∞ G := hf.add hh
-  have hdiff : G - f = h := by ext x; change f x + h x - f x = h x; ring
+  have hdiff : G - f = h := by
+    ext x
+    change f x + h x - f x = h x
+    exact add_sub_cancel_left (f x) (h x)
   have hsupportV : tsupport h ⊆ V := by
     rw [hts]
     rintro x ⟨z, hz, rfl⟩
@@ -66,7 +73,7 @@ theorem exists_regular_perturbation_of_cubic_chart
     have hr : c (c.symm z) = z := c.right_inv hz
     rw [hnormal z hz, hv, hr]
     dsimp [k]
-    ring
+    rw [add_assoc, ← add_sub_assoc, add_sub_cancel_left]
   have hregular (x : M) (hx : x ∈ c.source) : ¬ IsCriticalPointAt I G x := by
     intro hc
     let z := c x
@@ -75,14 +82,13 @@ theorem exists_regular_perturbation_of_cubic_chart
       filter_upwards [c.open_target.mem_nhds hz] with q hq
       exact hcoordinates q hq
     have hzero : mfderiv I 𝓘(ℝ, ℝ) G (c.symm z) = 0 := by
-      let D : M → E →L[ℝ] ℝ := fun y => mfderiv I 𝓘(ℝ, ℝ) G y
-      change D (c.symm (c x)) = 0
-      have hl : c.symm (c x) = x := c.left_inv hx
+      have hl : c.symm z = x := c.left_inv hx
       rw [hl]
       exact hc
     have hcomp : mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) (G ∘ c.symm) z = 0 := by
-      rw [mfderiv_comp z (hG.mdifferentiable (by simp) _)
-        (c.symm.mdifferentiableAt (by simp) hz), hzero, ContinuousLinearMap.zero_comp]
+      have hchain := mfderiv_comp z (hG.mdifferentiable (by simp) (c.symm z))
+        (c.symm.mdifferentiableAt (by simp) hz)
+      rw [hchain, hzero, ContinuousLinearMap.zero_comp]
     have hD : fderiv ℝ (fun q => b + g q) z = 0 := by
       rw [heq.mfderiv_eq, mfderiv_eq_fderiv] at hcomp
       exact hcomp

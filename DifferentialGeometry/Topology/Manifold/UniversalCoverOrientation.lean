@@ -1,14 +1,25 @@
-import DifferentialGeometry.Bundle.Orientation.CompatibleSection
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.CompatibleSection
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.VectorBundle
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Topology.Orientation.VectorBundle
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -18,7 +29,6 @@ variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
 attribute [local instance] orientationTopology
-local instance universalOrientationDiscreteTopology : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem universalCover_tangent_trivialization (x y : UniversalCover M)
@@ -37,8 +47,8 @@ theorem universalCover_tangent_trivialization (x y : UniversalCover M)
     funext (UniversalCover.extChartAt_proj_eq (I := 𝓘(ℝ, E)) x)
   rw [heq]
   have hc := mfderiv_comp_apply y (mdifferentiableAt_extChartAt hb)
-    (UniversalCover.hasMFDerivAt_proj (I := 𝓘(ℝ, E)) y).mdifferentiableAt v
-  rw [(UniversalCover.hasMFDerivAt_proj (I := 𝓘(ℝ, E)) y).mfderiv] at hc
+    (UniversalCover.proj_hasMFDerivAt_id (I := 𝓘(ℝ, E)) y).mdifferentiableAt v
+  rw [(UniversalCover.proj_hasMFDerivAt_id (I := 𝓘(ℝ, E)) y).mfderiv] at hc
   exact hc
 
 def universalCoverOrientation
@@ -56,7 +66,7 @@ theorem universalCoverOrientation_projects
       (by decide) z).toLinearEquiv = LinearEquiv.refl ℝ E := by
     ext v
     exact congrArg (fun D : E →L[ℝ] E => D v)
-      (UniversalCover.hasMFDerivAt_proj (I := 𝓘(ℝ, E)) z).mfderiv
+      (UniversalCover.proj_hasMFDerivAt_id (I := 𝓘(ℝ, E)) z).mfderiv
   rw [hD]
   change Orientation.map (Fin n) (LinearEquiv.refl ℝ E)
     (o (UniversalCover.proj z) : Orientation ℝ E (Fin n)) = o (UniversalCover.proj z)

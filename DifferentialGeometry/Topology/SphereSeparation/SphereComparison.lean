@@ -1,6 +1,12 @@
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Topology.Homotopy.Contractible
-import DifferentialGeometry.Topology.SphereSeparation.SphereCohomology
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Topology.SphereSeparation.SphereCohomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionPrism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,9 +16,7 @@ open ZeroObject
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
-private noncomputable def dualHomotopyComponent
+noncomputable def dualHomotopyComponent
     {C D : ChainComplex (ModuleCat ℤ) ℕ} {f g : C ⟶ D}
     (h : _root_.Homotopy f g) (i j : ℕ) :
     (dualCochainComplex D).X i ⟶ (dualCochainComplex C).X j :=
@@ -127,48 +131,9 @@ noncomputable def dualCochainHomotopyEquiv
     exact (dualCochainHomotopy e.homotopyHomInvId).trans
       (_root_.Homotopy.ofEq (dualCochainMap_id _))
 
-
-
-private noncomputable abbrev comparisonSingularChainComplex (X : TopCat) :
-    ChainComplex (ModuleCat ℤ) ℕ :=
-  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-    (ModuleCat.of ℤ ℤ)).obj X
-
 noncomputable abbrev integerSingularChains (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
-  comparisonSingularChainComplex X
-
-noncomputable def singularChainHomotopyEquivOfHomotopyEquiv
-    {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    (e : ContinuousMap.HomotopyEquiv X Y) :
-    HomotopyEquiv (comparisonSingularChainComplex (TopCat.of X))
-      (comparisonSingularChainComplex (TopCat.of Y)) where
-  hom := ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-    (ModuleCat.of ℤ ℤ)).map (TopCat.ofHom e.toFun)
-  inv := ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-    (ModuleCat.of ℤ ℤ)).map (TopCat.ofHom e.invFun)
-  homotopyHomInvId := by
-    rw [← Functor.map_comp]
-    let H := Classical.choice e.left_inv
-    let H' : TopCat.Homotopy
-        (TopCat.ofHom e.toFun ≫ TopCat.ofHom e.invFun)
-        (𝟙 (TopCat.of X)) := H
-    exact (TopCat.Homotopy.singularChainComplexFunctorObjMap H'
-      (ModuleCat.of ℤ ℤ)).trans (_root_.Homotopy.ofEq
-        (CategoryTheory.Functor.map_id
-          ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-            (ModuleCat.of ℤ ℤ)) (TopCat.of X)))
-  homotopyInvHomId := by
-    rw [← Functor.map_comp]
-    let H := Classical.choice e.right_inv
-    let H' : TopCat.Homotopy
-        (TopCat.ofHom e.invFun ≫ TopCat.ofHom e.toFun)
-        (𝟙 (TopCat.of Y)) := H
-    exact (TopCat.Homotopy.singularChainComplexFunctorObjMap H'
-      (ModuleCat.of ℤ ℤ)).trans (_root_.Homotopy.ofEq
-        (CategoryTheory.Functor.map_id
-          ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-            (ModuleCat.of ℤ ℤ)) (TopCat.of Y)))
+  PrismChains X
 
 noncomputable def singularCochainHomotopyEquivOfHomotopyEquiv
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
@@ -191,7 +156,6 @@ noncomputable def singularCohomologyIsoOfChainComparison
     singularCohomology X n ≅ (dualCochainComplex C).homology n :=
   (dualCochainHomotopyEquiv comparison).symm.toHomologyIso n
 
-
 noncomputable def singularCohomologyUnitTwoIsoZero :
     singularCohomology (TopCat.of Unit) 2 ≅ 0 :=
   (singularCohomologyIsoOfHomeomorph
@@ -206,8 +170,6 @@ theorem isZero_singularCohomology_two_of_contractible
     ((singularCohomologyIsoOfHomotopyEquiv e 2).symm ≪≫
       singularCohomologyUnitTwoIsoZero)
 
-
-
 noncomputable def sphereTwoPunctureHomeomorph (p : SphereTwo) :
     ({p}ᶜ : Set SphereTwo) ≃ₜ EuclideanSpace ℝ (Fin 2) := by
   letI : Fact (Module.finrank ℝ EuclideanThree = 2 + 1) := ⟨by
@@ -218,17 +180,14 @@ noncomputable def sphereTwoPunctureHomeomorph (p : SphereTwo) :
         ((Homeomorph.setCongr (stereographic'_target (n := 2) p)).trans
           (Homeomorph.Set.univ _)))
 
-
 theorem sphereTwoPuncture_contractible (p : SphereTwo) :
     ContractibleSpace ({p}ᶜ : Set SphereTwo) :=
-  (sphereTwoPunctureHomeomorph p).contractibleSpace
+  DifferentialGeometry.Topology.spherePuncture_contractible p
 
 theorem isZero_singularCohomology_sphereTwoPuncture_two (p : SphereTwo) :
     IsZero (singularCohomology (TopCat.of ({p}ᶜ : Set SphereTwo)) 2) := by
   let _ := sphereTwoPuncture_contractible p
   exact isZero_singularCohomology_two_of_contractible _
-
-
 
 noncomputable def singularChainsPUnitHomotopyEquivSingleZero :
     HomotopyEquiv (integerSingularChains (TopCat.of PUnit))
@@ -261,8 +220,6 @@ noncomputable def singularChainsSphereTwoPunctureHomotopyEquivSingleZero
   let _ := sphereTwoPuncture_contractible p
   exact singularChainsHomotopyEquivSingleZeroOfContractible _
 
-
-
 def integerDualIntLinearEquiv :
     integerDual (ModuleCat.of ℤ ℤ) ≃ₗ[ℤ] ℤ where
   toFun f := f 1
@@ -284,7 +241,7 @@ noncomputable def sphereTwoCellularChainComplex :
     ((HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 2).obj
       (ModuleCat.of ℤ ℤ))
 
-private noncomputable def dualSingleCellDegreeIso (n i : ℕ) :
+noncomputable def dualSingleCellDegreeIso (n i : ℕ) :
     (dualCochainComplex
         ((HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) n).obj
           (ModuleCat.of ℤ ℤ))).X i ≅

@@ -1,29 +1,148 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
-import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+module
 
-/-!
-# Original radial splitting on complete Riemannian manifolds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
+public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
+public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 
-The LC70 binding discharges dimension by finite Riemannian volume on a compact exhaustion.
-No compactness of the whole manifold or replacement of its original radial function is used.
--/
+public section
 
 set_option autoImplicit false
 
 open Set Metric Bundle Manifold MeasureTheory
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace GC.MetricGeometry
+section SimultaneousOriginalRadialComparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open Set Metric Real Bundle Manifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open scoped Manifold ContDiff ENNReal Topology
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u v
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+
+theorem exists_simultaneous_original_radial_comparison {σ β : ℝ}
+    (hσ : 0 < σ) (hσone : σ < 1) (hβ : 0 < β) (hβone : β < 1) :
+    ∃ θ δstar Λstar : ℝ, 0 < θ ∧ θ ≤ 1 ∧ 0 < δstar ∧ 0 < Λstar ∧
+      δstar ≤ min (1 / 600 : ℝ) (min (1 / 60) ((1 - cos θ) / 600)) ∧
+      max (20 * σ⁻¹) (max ((1 / 60) / sqrt σ) 2) ≤ Λstar ∧
+      ∀ (M : Type u) [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+        [SigmaCompactSpace M] [CompleteSpace M] [ConnectedSpace M]
+        [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+        [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+        (g : SmoothRiemannianMetric I M), IsMetricNorm g → ∀ p : M,
+      (∀ y ∈ ball p 400, Comparison.SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
+      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
+      ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δstar →
+      ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
+      ∃ z : M, dist q z = dist p q ∧ 2 * dist p q - dist p z < 15 * δ ∧
+        ∀ (lam : ℝ) (hlam : 0 < lam), Λstar ≤ lam →
+        ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
+          ∃ (z₀ : Z) (F : @KleinerLottApprox M
+            (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
+            inferInstance q (WithLp.toLp 2 (0, z₀)) β),
+            (∀ x : M, (@KleinerLottApprox.toFun M
+              (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
+              inferInstance q (WithLp.toLp 2 (0, z₀)) β F x).fst = WithLp.toLp 2
+              (Function.const (Fin 1) (lam * (dist p x - dist p q)))) ∧
+            (∀ x : M, 0 < dist q x → dist q x + dist x z = dist q z →
+              lam * dist q x - 2 * (lam * dist q x) * (1 - cos θ) <
+                (@KleinerLottApprox.toFun M
+                  (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
+                  inferInstance q (WithLp.toLp 2 (0, z₀)) β F x).fst 0 ∧
+                (@KleinerLottApprox.toFun M
+                  (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
+                  inferInstance q (WithLp.toLp 2 (0, z₀)) β F x).fst 0 ≤ lam * dist q x) ∧
+            ∃ a b : M, dist q a = σ⁻¹ / lam ∧ dist q b = σ⁻¹ / lam ∧
+              dist q a + dist a p = dist q p ∧ dist q b + dist b z = dist q z ∧
+              Real.pi - σ < Comparison.comparisonAngleNegCurvature σ (lam * dist q a) (lam * dist q b)
+                (lam * dist a b)
+ := by
+  obtain ⟨θ, hθ, hθone, -, hannular⟩ :=
+    Comparison.exists_simultaneous_original_annular_strainers (I := I) hσ hσone
+  obtain ⟨δ₀, Λ₀, hδ₀, hΛ₀, hradial⟩ :=
+    Approximation.exists_original_radial_splitting_parameter_riemannian (I := I) hβ hβone
+  let δσ := min (1 / 600 : ℝ) (min (1 / 60) ((1 - cos θ) / 600))
+  let Λσ := max (20 * σ⁻¹) (max ((1 / 60) / sqrt σ) 2)
+  have hcos : 0 < 1 - cos θ := by
+    have h := cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [two_le_pi]) hθ
+    rw [cos_zero] at h
+    linarith
+  have hδσ : 0 < δσ := by dsimp [δσ]; positivity
+  refine ⟨θ, min δ₀ δσ, max Λ₀ Λσ, hθ, hθone,
+    lt_min hδ₀ hδσ, lt_max_of_lt_left hΛ₀, min_le_right _ _, le_max_right _ _, ?_⟩
+  intro M m cM sM scM cmM coM rM rmM crM g hEnorm p hsec C mC o H δ φ hδ q hq1 hq2
+  have hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b) := by
+    intro a b
+    rw [riemannianEDistOf_eq_riemannianEDist g hEnorm,
+      ← IsRiemannianManifold.out (I := I), edist_dist]
+  dsimp only at hannular
+  obtain ⟨z, hz, he, -, hpref, hanchors⟩ :=
+    hannular M g hEnorm p hsec C o H φ
+      (hδ.trans_le (min_le_right _ _)) q hq1 hq2
+  refine ⟨z, hz, he, ?_⟩
+  intro lam hlam hΛ
+  obtain ⟨Z, mZ, z₀, F, hcoord⟩ := hradial M g hmetric p hsec C o H φ
+    (hδ.trans_le (min_le_left _ _)) q hq1 hq2 lam hlam ((le_max_left _ _).trans hΛ)
+  let := mZ
+  refine ⟨Z, mZ, z₀, F, hcoord, ?_, ?_⟩
+  · intro x hx hxz
+    have heval : (@KleinerLottApprox.toFun M
+        (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
+        inferInstance q (WithLp.toLp 2 (0, z₀)) β F x).fst 0 =
+        lam * (dist p x - dist p q) := by rw [hcoord]; rfl
+    rw [heval]
+    have h := (hpref x hx hxz).2.2 lam hlam
+    simpa only [mul_sub, dist_comm q p] using h
+  · obtain ⟨-, -, hactualAnchors⟩ :=
+      hanchors lam ((le_max_right _ _).trans hΛ)
+    exact hactualAnchors
+
+end DifferentialGeometry.Geometry.Collapse
+
+end SimultaneousOriginalRadialComparison
+
+namespace DifferentialGeometry.MetricGeometry
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 universe u v uE uH
 
@@ -31,75 +150,4 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem dimH_univ_le_finrank_of_riemannian_distance
-    {M : Type u} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
-    dimH (univ : Set M) ≤ Module.finrank ℝ E := by
-  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : IsRiemannianManifold I M := ⟨fun a b => by
-    change edist a b = riemannianEDistOf g a b
-    rw [edist_dist, hmetric]⟩
-  have hEnorm : IsMetricNorm (I := I) g := isMetricNorm_of_riemannianBundle g
-  let : MeasurableSpace M := borel M
-  let : BorelSpace M := ⟨rfl⟩
-  have hmeasure := normalizedHausdorffMeasure_eq_riemannianVolumeMeasure g hEnorm
-  let := riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) g
-  have hdim (j : ℕ) : dimH (compactCovering M j) ≤ Module.finrank ℝ E := by
-    have hne : (normalizedHausdorffMeasure (Module.finrank ℝ E) : Measure M)
-        (compactCovering M j) ≠ ⊤ := by
-      rw [hmeasure]
-      exact (isCompact_compactCovering M j).measure_lt_top.ne
-    have hμ : μH[(Module.finrank ℝ E : ℝ)] (compactCovering M j) ≠ ⊤ := by
-      intro htop
-      apply hne
-      simp only [normalizedHausdorffMeasure, Measure.smul_apply]
-      rw [htop]
-      exact ENNReal.mul_top (by exact_mod_cast (euclideanHausdorffFactor_pos _).ne')
-    have hd := dimH_le_of_hausdorffMeasure_ne_top (d := (Module.finrank ℝ E : NNReal))
-      (s := compactCovering M j) (by simpa only [NNReal.coe_natCast] using hμ)
-    simpa only [ENNReal.coe_natCast] using hd
-  rw [← iUnion_compactCovering M, dimH_iUnion]
-  exact iSup_le hdim
-
-theorem exists_original_radial_splitting_parameter_riemannian
-    {β : ℝ} (hβ : 0 < β) (hβone : β < 1) :
-    ∃ δstar Λstar : ℝ, 0 < δstar ∧ 0 < Λstar ∧
-      ∀ (M : Type u) [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-        [SigmaCompactSpace M] [CompleteSpace M] [ConnectedSpace M]
-        (g : SmoothRiemannianMetric I M),
-      (∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) → ∀ p : M,
-      (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
-      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
-      ∀ {δ : ℝ}, KleinerLottApprox p o δ → δ < δstar →
-      ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
-      ∀ (lam : ℝ) (hlam : 0 < lam), Λstar ≤ lam →
-      ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
-        ∃ (z : Z) (F : @KleinerLottApprox M
-          (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
-          inferInstance q (WithLp.toLp 2 (0, z)) β),
-          ∀ x : M, (@KleinerLottApprox.toFun M
-            (WithLp 2 (EuclideanSpace ℝ (Fin 1) × Z)) (m.rescale lam hlam)
-            inferInstance q (WithLp.toLp 2 (0, z)) β F x).fst = WithLp.toLp 2
-            (Function.const (Fin 1) (lam * (dist p x - dist p q))) := by
-  have hn : 1 ≤ Module.finrank ℝ E := Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
-  obtain ⟨δstar, Λstar, hδstar, hΛstar, hproduce⟩ :=
-    exists_original_radial_splitting_parameter.{u, v} hn hβ hβone
-  refine ⟨δstar, Λstar, hδstar, hΛstar, ?_⟩
-  intro M m hcharts hmanifold hsigma hcomplete hconnected g hmetric p hsec C mC o H δ F hδ
-    q hqlo hqhi lam hlam hΛ
-  apply hproduce M
-    (DifferentialGeometry.Geometry.Collapse.segments_of_riemannianEDistOf_eq g hmetric)
-    (dimH_univ_le_finrank_of_riemannian_distance g hmetric) C p o H F hδ
-  · apply fourPointComparison_of_sectional_lower_bound_on_eight_ball g hmetric p
-      (by positivity)
-    intro y hy
-    exact hsec y (by change dist y p < 400; change dist y p < 8 * 21 at hy; linarith)
-  · exact hqlo
-  · exact hqhi
-  · exact hΛ
-
-end GC.MetricGeometry
+end DifferentialGeometry.MetricGeometry

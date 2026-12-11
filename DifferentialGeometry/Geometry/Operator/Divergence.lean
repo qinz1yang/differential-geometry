@@ -1,8 +1,11 @@
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import DifferentialGeometry.Bundle.Hom.Trace
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public section
 
 noncomputable section
 
@@ -42,15 +45,16 @@ theorem divergence_contMDiffAt_partial [T2Space M]
     ContMDiffAt (IP.prod I) 𝓘(ℝ) m (fun q => divergence cov (X q.1) q.2) p :=
   (hcov.contMDiffAt_partial hX hmn).trace_bundle
 
+omit [CompleteSpace E] in
 theorem leviCivita_divergence_contMDiff
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContMDiff I 𝓘(ℝ) ∞
       (divergence (I := I)
-        (Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) X) :=
+        (Geometry.Connection.leviCivitaConnection (I := I) g) X) :=
   divergence_contMDiff
-    (Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
-    (Geometry.Connection.leviCivitaConnectionOfMetric_contMDiffCovariantDerivative
+    (Geometry.Connection.leviCivitaConnection (I := I) g)
+    (Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative
       (I := I) g) X
 
 end Operator

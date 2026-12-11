@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Topology.Connected.LocallyConnected
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Manifold
@@ -9,34 +13,25 @@ open DifferentialGeometry.Topology.Morse
 noncomputable section
 namespace DifferentialGeometry.Manifold.RegularLevel
 
-private def insertZero (m : ℕ) (z : MorseModel m) : MorseModel (m + 1) :=
+def insertZero (m : ℕ) (z : MorseModel m) : MorseModel (m + 1) :=
   levelSetSplit m (z, 0)
 
-private theorem contDiff_insertZero (m : ℕ) : ContDiff ℝ ∞ (insertZero m) :=
+theorem contDiff_insertZero (m : ℕ) : ContDiff ℝ ∞ (insertZero m) :=
   (levelSetSplit m).toContinuousLinearEquiv.contDiff.comp (contDiff_id.prodMk contDiff_const)
-
-private theorem insertZero_fst {m : ℕ} {z : MorseModel (m + 1)}
-    (hz : z (Fin.last m) = 0) : insertZero m (levelSetSplitFst m z) = z := by
-  have h := (levelSetSplit m).apply_symm_apply z
-  change levelSetSplit m (levelSetSplitFst m z, z (Fin.last m)) = z at h
-  rwa [hz] at h
-
-private theorem fst_insertZero {m : ℕ} (z : MorseModel m) :
-    levelSetSplitFst m (insertZero m z) = z := levelSetSplitFst_split m z 0
 
 variable {m : ℕ} {H : Type*} [TopologicalSpace H]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M]
 
-private def levelCoordinates {f : M → ℝ} {a : ℝ}
+def levelCoordinates {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y = a}) :=
   (exists_coordinates_of_contMDiffOn I isOpen_univ hf.contMDiffOn
     (mem_univ (x : M)) (hr x x.2) a).choose
 
-private theorem levelCoordinates_spec {f : M → ℝ} {a : ℝ}
+theorem levelCoordinates_spec {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y = a}) :
@@ -47,16 +42,20 @@ private theorem levelCoordinates_spec {f : M → ℝ} {a : ℝ}
     (mem_univ (x : M)) (hr x x.2) a).choose_spec
   exact ⟨h.1, h.2.2⟩
 
-private theorem levelCoordinates_insert {f : M → ℝ} {a : ℝ}
+theorem levelCoordinates_insert {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x y : {y : M // f y = a}) (hy : (y : M) ∈ (levelCoordinates I hf hr x).source) :
     insertZero m (levelSetSplitFst m (levelCoordinates I hf hr x y)) =
       levelCoordinates I hf hr x y := by
-  apply insertZero_fst
-  rw [(levelCoordinates_spec I hf hr x).2 y hy, y.2, sub_self]
+  have hz : (levelCoordinates I hf hr x y) (Fin.last m) = 0 := by
+    rw [(levelCoordinates_spec I hf hr x).2 y hy, y.2, sub_self]
+  have h := (levelSetSplit m).apply_symm_apply (levelCoordinates I hf hr x y)
+  change levelSetSplit m (levelSetSplitFst m (levelCoordinates I hf hr x y),
+    (levelCoordinates I hf hr x y) (Fin.last m)) = levelCoordinates I hf hr x y at h
+  rwa [hz] at h
 
-private theorem levelCoordinates_inverse_mem {f : M → ℝ} {a : ℝ}
+theorem levelCoordinates_inverse_mem {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y = a}) {z : MorseModel m}
@@ -70,7 +69,7 @@ private theorem levelCoordinates_inverse_mem {f : M → ℝ} {a : ℝ}
   rw [hzero] at h
   linarith
 
-private def levelChart {f : M → ℝ} {a : ℝ}
+def levelChart {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y = a}) : OpenPartialHomeomorph ({y : M // f y = a}) (MorseModel m) := by
@@ -106,14 +105,14 @@ private def levelChart {f : M → ℝ} {a : ℝ}
       rw [dite_eq_left hz]
       change levelSetSplitFst m (Φ (Φ.symm (insertZero m z))) = z
       erw [Φ.right_inv hz]
-      exact fst_insertZero z
+      exact levelSetSplitFst_split m z 0
     open_source := Φ.open_source.preimage continuous_subtype_val
     open_target := Φ.open_target.preimage (contDiff_insertZero m).continuous
     continuousOn_toFun := (levelSetSplitFst m).continuous.comp_continuousOn
       (Φ.toOpenPartialHomeomorph.continuousOn.comp continuous_subtype_val.continuousOn
         (fun _ hx => hx))
     continuousOn_invFun := by
-      apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+      apply Topology.IsEmbedding.subtypeVal.isInducing.continuousOn_iff.mpr
       apply (Φ.symm.toOpenPartialHomeomorph.continuousOn.comp
         (contDiff_insertZero m).continuous.continuousOn (fun _ hz => hz)).congr
       intro z hz
@@ -140,7 +139,6 @@ def levelChartedSpace {f : M → ℝ} {a : ℝ}
   chartAt := levelChart I hf hr
   mem_chart_source x := (levelCoordinates_spec I hf hr x).1
   chart_mem_atlas x := ⟨x, rfl⟩
-
 
 theorem levelIsManifold {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

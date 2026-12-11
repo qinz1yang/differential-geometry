@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Topology.ContinuousMap.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -51,9 +55,5 @@ def circleIntegralCLM (c : ℂ) (r : ℝ) : C(sphere c |r|, E) →L[ℂ] E :=
 theorem circleIntegralCLM_apply (c : ℂ) (r : ℝ) {f : ℂ → E}
     (hf : ContinuousOn f (sphere c |r|)) :
     circleIntegralCLM c r ⟨fun z => f z, hf.domRestrict⟩ = ∮ z in C(c, r), f z := rfl
-
-theorem norm_circleIntegralCLM_le (c : ℂ) (r : ℝ) :
-    ‖circleIntegralCLM (E := E) c r‖ ≤ 2 * Real.pi * |r| :=
-  LinearMap.mkContinuous_norm_le _ (by positivity) _
 
 end ContinuousMap

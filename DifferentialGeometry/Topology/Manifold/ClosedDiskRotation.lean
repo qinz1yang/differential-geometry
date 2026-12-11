@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,12 +16,12 @@ namespace DifferentialGeometry.Topology.Manifold
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 attribute [local instance] finrank_real_complex_fact'
 
-private def diskRotationLinear (t : Circle) :
+def diskRotationLinear (t : Circle) :
     EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (Complex.orthonormalBasisOneI.repr.symm.trans (rotation t)).trans
     Complex.orthonormalBasisOneI.repr
 
-private theorem diskRotationLinear_closedBall (t : Circle) :
+theorem diskRotationLinear_closedBall (t : Circle) :
     diskRotationLinear t '' Metric.closedBall 0 1 = Metric.closedBall 0 1 := by
   ext y
   constructor
@@ -37,21 +41,18 @@ theorem closedDiskRotation_apply (t : Circle) (x : ClosedCell 2) :
     (closedDiskRotation t x).val = Complex.orthonormalBasisOneI.repr
       ((t : ℂ) * Complex.orthonormalBasisOneI.repr.symm x.val) := rfl
 
-theorem closedDiskRotation_complex (t : Circle) (x : ClosedCell 2) :
-    Complex.orthonormalBasisOneI.repr.symm (closedDiskRotation t x).val =
-      (t : ℂ) * Complex.orthonormalBasisOneI.repr.symm x.val := by
-  rw [closedDiskRotation_apply, LinearIsometryEquiv.symm_apply_apply]
-
 @[simp] theorem closedDiskRotation_one (x : ClosedCell 2) : closedDiskRotation 1 x = x := by
   apply Subtype.ext
   apply Complex.orthonormalBasisOneI.repr.symm.injective
-  simp only [closedDiskRotation_complex, Circle.coe_one, one_mul]
+  simp only [closedDiskRotation_apply, LinearIsometryEquiv.symm_apply_apply,
+    Circle.coe_one, one_mul]
 
 @[simp] theorem closedDiskRotation_mul (t s : Circle) (x : ClosedCell 2) :
     closedDiskRotation (t * s) x = closedDiskRotation t (closedDiskRotation s x) := by
   apply Subtype.ext
   apply Complex.orthonormalBasisOneI.repr.symm.injective
-  simp only [closedDiskRotation_complex, Circle.coe_mul, mul_assoc]
+  simp only [closedDiskRotation_apply, LinearIsometryEquiv.symm_apply_apply,
+    Circle.coe_mul, mul_assoc]
 
 @[simp] theorem closedDiskRotation_norm (t : Circle) (x : ClosedCell 2) :
     ‖(closedDiskRotation t x).val‖ = ‖x.val‖ :=
@@ -83,7 +84,7 @@ theorem closedDiskRotation_eq_self_iff (t : Circle) (x : ClosedCell 2) :
   · intro h
     have he := congrArg (fun y : ClosedCell 2 =>
       Complex.orthonormalBasisOneI.repr.symm y.val) h
-    rw [closedDiskRotation_complex] at he
+    rw [closedDiskRotation_apply, LinearIsometryEquiv.symm_apply_apply] at he
     by_cases hx : Complex.orthonormalBasisOneI.repr.symm x.val = 0
     · exact Or.inr (Complex.orthonormalBasisOneI.repr.symm.injective
         (hx.trans (map_zero _).symm))

@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Calculus.Monotone
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Calculus.Monotone
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+
+public section
 
 open Set Filter Asymptotics
 open scoped Topology
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Convex
 
 private theorem norm_sub_le_of_norm_deriv_right_le_uIcc
     {f g : ℝ → ℝ} {x y C : ℝ}
@@ -83,7 +87,6 @@ theorem isLittleO_sub_quadratic_of_hasDeriv_right
   have h := isLittleO_sub_sq_of_hasDeriv_right hU hRc hRd hx hgo
   simpa only [R, sub_self, mul_zero, zero_pow (by decide : 2 ≠ 0), sub_zero] using h
 
-
 theorem tendsto_second_central_difference_of_hasDeriv_right
     {U : Set ℝ} (hU : IsOpen U) {f g : ℝ → ℝ}
     (hf : ContinuousOn f U)
@@ -116,7 +119,7 @@ theorem tendsto_second_central_difference_of_hasDeriv_right
   field_simp
   ring
 
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Convex
 
 namespace ConvexOn
 
@@ -130,7 +133,7 @@ theorem ae_tendsto_second_central_difference (hf : ConvexOn ℝ U f) (hU : IsOpe
     simpa only [hU.interior_eq] using hf.monotoneOn_rightDeriv
   filter_upwards [hmono.ae_differentiableWithinAt_of_mem] with x hdx
   intro hx
-  apply DifferentialGeometry.Analysis.Calculus.tendsto_second_central_difference_of_hasDeriv_right
+  apply DifferentialGeometry.Analysis.Convex.tendsto_second_central_difference_of_hasDeriv_right
     hU (hf.continuousOn hU) (fun y hy =>
       (hf.hasDerivWithinAt_rightDeriv_of_mem_interior (by rwa [hU.interior_eq])).Ici_of_Ioi)
     hx
@@ -184,7 +187,7 @@ theorem ConcaveOn.locallyIntegrableOn_deriv_rightDeriv {f : ℝ → ℝ} {U : Se
     (fun x => -deriv (fun y => derivWithin (-f) (Ioi y) y) x) U at h
   simpa only [derivWithin.neg, deriv.fun_neg, neg_neg] using h
 
-namespace DifferentialGeometry.Analysis.Calculus
+namespace DifferentialGeometry.Analysis.Convex
 
 theorem ae_tendsto_second_central_difference_of_concave_sub_quadratic
     {U : Set ℝ} (hU : IsOpen U) {f : ℝ → ℝ} {C : ℝ}
@@ -201,12 +204,4 @@ theorem ae_tendsto_second_central_difference_of_concave_sub_quadratic
   field_simp
   ring
 
-theorem locallyIntegrableOn_second_derivative_of_concave_sub_quadratic
-    {U : Set ℝ} (hU : IsOpen U) {f : ℝ → ℝ} {C : ℝ}
-    (hf : ConcaveOn ℝ U (fun x => f x - C * x ^ 2 / 2)) :
-    MeasureTheory.LocallyIntegrableOn
-      (fun x => deriv (fun y => derivWithin (fun z => f z - C * z ^ 2 / 2) (Ioi y) y) x + C) U := by
-  exact (hf.locallyIntegrableOn_deriv_rightDeriv hU).add
-    (MeasureTheory.locallyIntegrableOn_const C)
-
-end DifferentialGeometry.Analysis.Calculus
+end DifferentialGeometry.Analysis.Convex

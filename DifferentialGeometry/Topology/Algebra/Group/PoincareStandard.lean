@@ -3,16 +3,19 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Algebra.Group.ULift
-import Mathlib.Logic.Equiv.Fin.Basic
-import DifferentialGeometry.Topology.Algebra.Group.FiniteFreeProductInduction
+module
+
+public import Mathlib.Algebra.Group.ULift
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import DifferentialGeometry.Topology.Algebra.Group.FiniteFreeProductInduction
+
+@[expose] public section
 
 set_option autoImplicit false
 
 universe u
 
 namespace DifferentialGeometry.Algebra.Group
-
 
 abbrev poincareStandardGroupFactors {a : ℕ} (Γ : Fin a → Type u) (b : ℕ) :
     Sum (Fin a) (Fin b) → Type u
@@ -23,7 +26,6 @@ instance poincareStandardGroupFactorsGroup {a : ℕ} (Γ : Fin a → Type u)
     [∀ j, Group (Γ j)] (b : ℕ) (i : Sum (Fin a) (Fin b)) :
     Group (poincareStandardGroupFactors Γ b i) := by
   cases i <;> simp only [poincareStandardGroupFactors] <;> infer_instance
-
 
 abbrev poincareStandardFreeProduct {a : ℕ} (Γ : Fin a → Type u)
     [∀ j, Group (Γ j)] (b : ℕ) :=

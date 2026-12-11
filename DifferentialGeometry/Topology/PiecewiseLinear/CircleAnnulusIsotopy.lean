@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.Homogeneity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.Homogeneity
+
+@[expose] public section
 
 open Set
 
@@ -386,7 +389,7 @@ theorem isPLPseudoIsotopicToId_of_arc_decomposition_of_ne [FiniteDimensional ℝ
       hu0 hu1
   · exact absurd h hswap
 
-theorem IsPLPseudoIsotopicToId.congr {P : Set E} {u v : E → E}
+protected theorem IsPLPseudoIsotopicToId.congr {P : Set E} {u v : E → E}
     (hu : IsPLPseudoIsotopicToId u P) (huv : EqOn v u P) : IsPLPseudoIsotopicToId v P := by
   obtain ⟨Φ, hΦ, hΦ0, hΦ1⟩ := hu
   exact ⟨Φ, hΦ, hΦ0, fun x hx => by rw [hΦ1 x hx, huv hx]⟩
@@ -560,18 +563,6 @@ theorem exists_arc_pair_interior_of_isPLSphere_one [FiniteDimensional ℝ E]
       exact hout p hpA₀
     · rw [hζ0, hζ1]
       exact hout p' hp'A₀
-
-theorem exists_isPLPseudoIsotopicToId_map_eq_of_isPLSphere_one [FiniteDimensional ℝ E]
-    {S : Set E} (hS : IsPLSphere 1 S) {p p' : E} (hp : p ∈ S) (hp' : p' ∈ S) :
-    ∃ r : E → E, IsPLHomeomorphOn r S S ∧ IsPLPseudoIsotopicToId r S ∧ r p' = p := by
-  by_cases hpp : p = p'
-  · exact ⟨id, hS.isPolyhedron.isPLHomeomorphOn_id,
-      isPLPseudoIsotopicToId_id hS.isPolyhedron, hpp.symm⟩
-  · obtain ⟨A, B, ε, ξ, hε, hξ, hunion, hinter, hpA, hp'A⟩ :=
-      exists_arc_pair_interior_of_isPLSphere_one hS hp hp' hpp
-    obtain ⟨r, hr, hrid, hrp, -⟩ := exists_isPLPseudoIsotopicToId_map_eq_of_arc hε
-      ((isPLBall_Icc zero_lt_one).of_isPLHomeomorphOn hξ).isPolyhedron hunion hinter hpA hp'A
-    exact ⟨r, hr, hrid, hrp⟩
 
 theorem isPLPseudoIsotopicToId_of_comp_left [FiniteDimensional ℝ E] {S : Set E} {u r : E → E}
     (hu : IsPLHomeomorphOn u S S) (hr : IsPLHomeomorphOn r S S)

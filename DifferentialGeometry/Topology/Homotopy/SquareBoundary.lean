@@ -1,6 +1,8 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+module
 
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 
+public section
 
 noncomputable section
 
@@ -10,8 +12,6 @@ open scoped Topology unitInterval
 namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X]
-
-
 
 theorem square_boundary_homotopic {a b c d : X}
     (bottom : Path a b) (top : Path c d) (left : Path a c) (right : Path b d)

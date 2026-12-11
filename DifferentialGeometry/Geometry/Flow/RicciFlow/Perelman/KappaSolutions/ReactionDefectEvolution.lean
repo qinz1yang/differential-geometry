@@ -1,16 +1,386 @@
-import DifferentialGeometry.Analysis.ODE.HamiltonIvey
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Analysis.Parabolic.Operator
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReactionDefectVanishing
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullSectionalRankRigidity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalRankKernelFrontier
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.NullSectionalRicciReactionRank
+public import DifferentialGeometry.Analysis.ODE.HamiltonIvey
+public import DifferentialGeometry.Analysis.Calculus.ExpBounds
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 
+section
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open DifferentialGeometry.Topology.Covering
+open scoped _root_.Manifold ContDiff
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+
+local instance terminalDefectTopology : TopologicalSpace F.M := F.topology
+local instance terminalDefectCharted : ChartedSpace H F.M := F.charted
+local instance terminalDefectSmooth : IsManifold I ∞ F.M := F.smooth
+local instance terminalDefectC1 : IsManifold I 1 F.M :=
+  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
+local instance terminalDefectC2 : IsManifold I 2 F.M :=
+  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
+local instance terminalDefectT2 : T2Space F.M := F.t2
+local instance terminalDefectSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+private def TerminalReactionDefectVanishing (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
+  ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0
+
+private theorem terminalReactionDefectVanishing_iff :
+    TerminalReactionDefectVanishing (I := I) F ↔
+      ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0 :=
+  Iff.rfl
+
+omit [I.Boundaryless] in
+private theorem terminalCurvatureImageAt_eq_metricRm04_form (x : F.M) :
+    terminalCurvatureImageAt (I := I) F x =
+      curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩ :=
+  congrArg (fun A : algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x =>
+      curvatureOperatorImageAt (I := I) (F.S.metric 0) x A)
+    (Subtype.ext (metricRm04_apply (I := I) (M := F.M) (F.S.metric 0) x))
+
+omit [I.Boundaryless] in
+private theorem terminalCurvatureRankAt_eq_finrank_metricRm04_form (x : F.M) :
+    terminalCurvatureRankAt (I := I) F x =
+      Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩) := by
+  refine congrArg
+    (fun s : Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) => Module.finrank ℝ s) ?_
+  exact terminalCurvatureImageAt_eq_metricRm04_form (I := I) F x
+
+omit [I.Boundaryless] in
+private theorem terminalCurvatureRankAt_of_finrank_metricRm04_form (x : F.M)
+    (h : Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩) = 0 ∨
+      Module.finrank ℝ (curvatureOperatorImageAt (I := I) (F.S.metric 0) x
+        ⟨metricRm04 (I := I) (F.S.metric 0) x,
+          metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.metric 0) x⟩) = 1) :
+    terminalCurvatureRankAt (I := I) F x = 0 ∨ terminalCurvatureRankAt (I := I) F x = 1 := by
+  rw [terminalCurvatureRankAt_eq_finrank_metricRm04_form (I := I) F x]
+  exact h
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+end
+
+section
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open scoped _root_.Manifold ContDiff
+
+section SliceKernel
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+
+local instance reactionDefectVanishingTopology : TopologicalSpace F.M := F.topology
+local instance reactionDefectVanishingCharted : ChartedSpace H F.M := F.charted
+local instance reactionDefectVanishingSmooth : IsManifold I ∞ F.M := F.smooth
+local instance reactionDefectVanishingC1 : IsManifold I 1 F.M :=
+  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
+local instance reactionDefectVanishingC2 : IsManifold I 2 F.M :=
+  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
+local instance reactionDefectVanishingT2 : T2Space F.M := F.t2
+local instance reactionDefectVanishingSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+private noncomputable abbrev terminalSliceCurvatureKernelAt (t : ℝ) (x : F.M) :
+    Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
+  curvatureOperatorKernelAt (I := I) (F.S.metric t) x
+    ⟨metricRm04At (I := I) (F.S.metric t) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (F.S.metric t) x⟩
+
+omit [I.Boundaryless] in
+private theorem terminalSliceCurvatureKernelAt_zero (x : F.M) :
+    terminalSliceCurvatureKernelAt (I := I) F 0 x = terminalCurvatureKernelAt (I := I) F x :=
+  rfl
+
+omit [I.Boundaryless] in
+private theorem not_exists_pastWindow_containing_zero_of_kLim {kappa : ℝ}
+    (hK : KLim (I := I) kappa F) :
+    ¬ ∃ a b : ℝ, b ≤ 0 ∧ Set.Ioo a b ⊆ D.regular ∧ (0 : ℝ) ∈ Set.Ioo a b := by
+  rintro ⟨a, b, _hb, hreg, h0⟩
+  have hmem : (0 : ℝ) ∈ Set.Iio (0 : ℝ) := by
+    simpa only [hK.regular_eq] using hreg h0
+  exact lt_irrefl 0 (Set.mem_Iio.mp hmem)
+
+private theorem terminalSliceCurvatureKernelAt_parallel_of_sliceConstantRank_of_past
+    {kappa : ℝ} (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
+    {a b t : ℝ} (hb : b ≤ 0) (hreg : Set.Ioo a b ⊆ D.regular) (ht : t ∈ Set.Ioo a b)
+    (q : ℕ)
+    (hrank : ∀ r ∈ Set.Ioo a b, ∀ x : F.M, terminalSliceCurvatureRankAt (I := I) F r x = q) :
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric t)
+      (fun x => terminalSliceCurvatureKernelAt (I := I) F t x) := by
+  have hR : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
+      (⟨metricRm04At (I := I) (F.S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (F.S.metric r) x⟩ :
+        algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
+          algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
+    intro r hr x
+    have hrc : r ∈ D.carrier := by
+      simpa only [hK.carrier_eq, Set.mem_Iic] using le_trans (le_of_lt hr.2) hb
+    apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
+    intro n c v w
+    have h := hK.nonnegativeCurvatureOperator r hrc x n c v w
+    simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
+      tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04_apply] using h
+  have hR' : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
+      (⟨metricRm04At (I := I) (F.S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (F.S.metric r) x⟩ :
+        algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
+          algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
+    intro r hr x
+    exact hR r hr x
+  exact DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
+    (I := I) (M := F.M) F.S F.isSolution hdim (t := t) ht hreg hR' q
+    (fun r hr x => hrank r hr x)
+
+private theorem terminalCurvatureKernelAt_parallel_of_sliceConstantRank_of_mem
+    (hdim : Module.finrank ℝ E = 3)
+    {a b : ℝ} (hreg : Set.Ioo a b ⊆ D.regular) (h0 : (0 : ℝ) ∈ Set.Ioo a b) (q : ℕ)
+    (hR : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
+      (⟨metricRm04At (I := I) (F.S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (F.S.metric r) x⟩ :
+        algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) ∈
+          algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M))
+    (hrank : ∀ r ∈ Set.Ioo a b, ∀ x : F.M,
+      terminalSliceCurvatureRankAt (I := I) F r x = q) :
+    IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
+      (fun x => terminalCurvatureKernelAt (I := I) F x) := by
+  have h : IsParallelContinuousAlternatingSubmoduleFamily (F.S.metric 0)
+      (fun x => terminalSliceCurvatureKernelAt (I := I) F 0 x) :=
+    DifferentialGeometry.RicciFlow.curvatureOperatorKernelAt_parallel_of_constant_rank
+      (I := I) (M := F.M) F.S F.isSolution hdim (t := 0) h0 hreg hR q
+      (fun r hr x => hrank r hr x)
+  simpa only [terminalSliceCurvatureKernelAt_zero, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using h
+
+end SliceKernel
+
+section DefectCompression
+
+universe u₂ uE₂ uH₂
+
+variable {E : Type uE₂} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH₂} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u₂, uE₂, uH₂} (I := I) D)
+
+local instance reactionDefectCompressionTopology : TopologicalSpace F.M := F.topology
+local instance reactionDefectCompressionCharted : ChartedSpace H F.M := F.charted
+local instance reactionDefectCompressionSmooth : IsManifold I ∞ F.M := F.smooth
+local instance reactionDefectCompressionC1 : IsManifold I 1 F.M :=
+  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
+local instance reactionDefectCompressionC2 : IsManifold I 2 F.M :=
+  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
+local instance reactionDefectCompressionT2 : T2Space F.M := F.t2
+local instance reactionDefectCompressionSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+local instance reactionDefectCompressionInhabited : Inhabited F.M := ⟨F.basepoint⟩
+
+local instance reactionDefectCompressionLocallyPathConnected : LocallyPathConnectedSpace F.M := by
+  let _ : LocallyPathConnectedSpace H :=
+    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
+  exact ChartedSpace.locallyPathConnectedSpace H F.M
+
+local instance reactionDefectCompressionSemilocallySimplyConnected :
+    SemilocallySimplyConnectedSpace F.M :=
+  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+
+private def NullPlaneReactionDefectVanishing (F : PointedFlowData.{u₂, uE₂, uH₂} (I := I) D) : Prop :=
+  ∀ x : F.M, ∀ a b : TangentSpace I x,
+    0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2 →
+      metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0 →
+        ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0
+
+private theorem nullPlaneReactionDefectVanishing_of_terminalReactionDefectVanishing
+    (h : TerminalReactionDefectVanishing (I := I) F) :
+    NullPlaneReactionDefectVanishing (I := I) F :=
+  fun x _ _ _ _ => h x
+
+private theorem terminalCurvatureRankAt_ne_two_of_null_plane_of_ricciReactionDefectAt_eq_zero
+    (hdim : Module.finrank ℝ E = 3)
+    {x : F.M} {a b : TangentSpace I x}
+    (hcone : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M))
+    (hdefect : ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0)
+    (hgram : 0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2)
+    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0) :
+    terminalCurvatureRankAt (I := I) F x ≠ 2 := by
+  have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 :=
+    (show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl).trans hdim
+  have hsub : (⟨metricRm04At (I := I) (F.S.metric 0) x,
+      metricRm04At_mem_algebraicCurvatureTensorSubmodule
+        (I := I) (F.S.metric 0) x⟩ :
+      algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x) =
+      ⟨metricRm04 (I := I) (F.S.metric 0) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule
+          (I := I) (F.S.metric 0) x⟩ :=
+    Subtype.ext (metricRm04_apply (I := I) (M := F.M) (F.S.metric 0) x).symm
+  have hne :=
+    finrank_curvatureOperatorImageAt_ne_two_of_null_sectional_of_ricciReactionDefect_eq_zero
+      (I := I) (M := F.M) (F.S.metric 0) x hdimx hcone hdefect hgram hsec
+  intro htwo
+  refine hne ?_
+  rw [← hsub]
+  exact htwo
+
+private theorem terminalCurvatureRankAt_ne_two_of_nullPlaneReactionDefectVanishing
+    (hdim : Module.finrank ℝ E = 3)
+    (hcone : ∀ x : F.M,
+      metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
+        algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M))
+    (hvan : NullPlaneReactionDefectVanishing (I := I) F)
+    {x : F.M} {a b : TangentSpace I x}
+    (hgram : 0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2)
+    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0) :
+    terminalCurvatureRankAt (I := I) F x ≠ 2 :=
+  terminalCurvatureRankAt_ne_two_of_null_plane_of_ricciReactionDefectAt_eq_zero
+    (I := I) F hdim (hcone x) (hvan x a b hgram hsec) hgram hsec
+
+private theorem terminalCurvatureRankAt_eq_zero_or_one_of_null_plane_of_ricciReactionDefectAt_eq_zero
+    (hdim : Module.finrank ℝ E = 3)
+    {x : F.M} {a b : TangentSpace I x}
+    (hcone : metricAlgebraicCurvatureTensorAt (I := I) (M := F.M) (F.S.metric 0) x ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M))
+    (hdefect : ricciReactionDefectAt (I := I) (F.S.metric 0) x = 0)
+    (hgram : 0 < (F.S.metric 0).inner x a a * (F.S.metric 0).inner x b b -
+        ((F.S.metric 0).inner x a b) ^ 2)
+    (hsec : metricRm04StandardAt (I := I) (M := F.M) (F.S.metric 0) x a b b a = 0) :
+    terminalCurvatureRankAt (I := I) F x = 0 ∨ terminalCurvatureRankAt (I := I) F x = 1 := by
+  have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 :=
+    (show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl).trans hdim
+  have h := metricCurvatureOperatorRankAt_eq_zero_or_one_of_null_sectional
+    (I := I) (M := F.M) (F.S.metric 0) x hdimx hcone hdefect hgram hsec
+  rw [metricCurvatureOperatorRankAt_eq_curvatureOperatorImageAt_finrank
+    (I := I) (M := F.M) (F.S.metric 0) x hdimx] at h
+  simpa only [terminalCurvatureRankAt, terminalCurvatureImageAt] using h
+
+private theorem terminalNullPlaneSplitting_of_constantRank_of_nullPlaneReactionDefectVanishing
+    {kappa : ℝ} (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
+    (hG3 : ∃ q : ℕ, ∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q)
+    (hvan : NullPlaneReactionDefectVanishing (I := I) F)
+    (hsplit : ∀ q : ℕ, (∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q) → q = 1 →
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) :
+    TerminalNullPlaneSplitting (I := I) F := by
+  intro x a b hgram hnull
+  obtain ⟨q, hq⟩ := hG3
+  have hcone := terminalCurvatureTensorAt_mem_nonnegativeCone (I := I) F hK
+  rcases terminalCurvatureRankAt_eq_zero_or_one_of_null_plane_of_ricciReactionDefectAt_eq_zero
+      (I := I) F hdim (hcone x) (hvan x a b hgram hnull) hgram hnull with h0 | h1
+  · refine Or.inl fun y => ?_
+    have hqx : q = 0 := (hq x).symm.trans h0
+    exact rmNormSq_eq_zero_of_terminalCurvatureRankAt_eq_zero
+      (I := I) F hdim y ((hq y).trans hqx)
+  · exact Or.inr (hsplit q hq ((hq x).symm.trans h1))
+
+private theorem klim_terminal_curvature_trichotomy_of_constantRank_of_nullPlaneReactionDefectVanishing
+    {kappa : ℝ} (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
+    (hG3 : ∃ q : ℕ, ∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q)
+    (hvan : NullPlaneReactionDefectVanishing (I := I) F)
+    (hsplit : ∀ q : ℕ, (∀ x : F.M, terminalCurvatureRankAt (I := I) F x = q) → q = 1 →
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0))) :
+    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.metric 0) ∨
+      (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
+      Nonempty (TerminalSurfaceProduct (I := I) (F.S.metric 0)) :=
+  klim_terminal_curvature_trichotomy_of_nullPlaneSplitting F
+    (terminalNullPlaneSplitting_of_constantRank_of_nullPlaneReactionDefectVanishing
+      (I := I) F hK hdim hG3 hvan hsplit) hK hdim
+
+end DefectCompression
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+end
+
+section
+noncomputable section
+
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
+
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -20,21 +390,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-theorem ricciReactionDefectAt_eq_curvatureReactionSumSquares3
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) g x basis)
-    (lambda mu nu : Real)
-    (hdiag : RicciDiagAt (I := I)
-      (metricRicciAt (I := I) (M := M) g x)
-      (metricScalarAt (I := I) (M := M) g x)
-      ((mu + nu) / 2) ((lambda + nu) / 2) ((lambda + mu) / 2) basis) :
-    ricciReactionDefectAt (I := I) g x =
-      curvatureReactionSumSquares3 lambda mu nu := by
-  rw [ricciReactionDefectAt_eq_curvatureReactionPolynomial3 (I := I) (M := M) g x basis horth
-    lambda mu nu hdiag, curvatureReactionPolynomial3_eq_sum_squares]
-
-noncomputable def curvatureReactionDefectDirectional3
+private noncomputable def curvatureReactionDefectDirectional3
     (lambda mu nu dlambda dmu dnu : Real) : Real :=
   ((2 * lambda * mu ^ 2 - 2 * lambda * mu * nu + 2 * lambda * nu ^ 2 -
       mu ^ 2 * nu - mu * nu ^ 2) / 4) * dlambda +
@@ -43,12 +399,12 @@ noncomputable def curvatureReactionDefectDirectional3
       ((2 * nu * lambda ^ 2 + 2 * nu * mu ^ 2 - lambda ^ 2 * mu -
         lambda * mu ^ 2 - 2 * lambda * mu * nu) / 4) * dnu
 
-noncomputable def curvatureReactionDefectRate3 (lambda mu nu : Real) : Real :=
+private noncomputable def curvatureReactionDefectRate3 (lambda mu nu : Real) : Real :=
   curvatureReactionDefectDirectional3 lambda mu nu
     (lambda + lambda ^ 2 + mu * nu) (mu + mu ^ 2 + lambda * nu)
     (nu + nu ^ 2 + lambda * mu)
 
-theorem curvatureReactionDefectDirectional3_eq_directional_derivative
+private theorem curvatureReactionDefectDirectional3_eq_directional_derivative
     (lambda mu nu dlambda dmu dnu : Real) :
     curvatureReactionDefectDirectional3 lambda mu nu dlambda dmu dnu =
       dlambda * ((2 * lambda * mu ^ 2 - 2 * lambda * mu * nu + 2 * lambda * nu ^ 2 -
@@ -60,19 +416,19 @@ theorem curvatureReactionDefectDirectional3_eq_directional_derivative
   unfold curvatureReactionDefectDirectional3
   ring
 
-theorem curvatureReactionDefectRate3_add_four_mul (lambda mu nu : Real) :
+private theorem curvatureReactionDefectRate3_add_four_mul (lambda mu nu : Real) :
     curvatureReactionDefectRate3 lambda mu nu =
-      4 * curvatureReactionSumSquares3 lambda mu nu +
+      4 * Curvature.curvatureReactionSumSquares3 lambda mu nu +
         (lambda * mu + lambda * nu + mu * nu) *
           (mu * (lambda - nu) ^ 2 + nu * (mu - lambda) ^ 2 +
             lambda * (nu - mu) ^ 2) / 4 := by
   unfold curvatureReactionDefectRate3 curvatureReactionDefectDirectional3
-    curvatureReactionSumSquares3
+    Curvature.curvatureReactionSumSquares3
   ring
 
-theorem four_mul_curvatureReactionSumSquares3_le_curvatureReactionDefectRate3
+private theorem four_mul_curvatureReactionSumSquares3_le_curvatureReactionDefectRate3
     {lambda mu nu : Real} (hl : 0 ≤ lambda) (hm : 0 ≤ mu) (hn : 0 ≤ nu) :
-    4 * curvatureReactionSumSquares3 lambda mu nu ≤
+    4 * Curvature.curvatureReactionSumSquares3 lambda mu nu ≤
       curvatureReactionDefectRate3 lambda mu nu := by
   rw [curvatureReactionDefectRate3_add_four_mul]
   have h1 : 0 ≤ lambda * mu + lambda * nu + mu * nu := by nlinarith
@@ -86,18 +442,18 @@ theorem four_mul_curvatureReactionSumSquares3_le_curvatureReactionDefectRate3
     div_nonneg (mul_nonneg h1 h2) (by norm_num)
   linarith
 
-theorem curvatureReactionDefectRate3_pos_of_sumSquares3_pos
+private theorem curvatureReactionDefectRate3_pos_of_sumSquares3_pos
     {lambda mu nu : Real} (hl : 0 ≤ lambda) (hm : 0 ≤ mu) (hn : 0 ≤ nu)
-    (hpos : 0 < curvatureReactionSumSquares3 lambda mu nu) :
+    (hpos : 0 < Curvature.curvatureReactionSumSquares3 lambda mu nu) :
     0 < curvatureReactionDefectRate3 lambda mu nu :=
   lt_of_lt_of_le (by linarith)
     (four_mul_curvatureReactionSumSquares3_le_curvatureReactionDefectRate3 hl hm hn)
 
-theorem curvatureReactionDefectRate3_eq_zero_of_sumSquares3_eq_zero
-    {lambda mu nu : Real} (h : curvatureReactionSumSquares3 lambda mu nu = 0) :
+private theorem curvatureReactionDefectRate3_eq_zero_of_sumSquares3_eq_zero
+    {lambda mu nu : Real} (h : Curvature.curvatureReactionSumSquares3 lambda mu nu = 0) :
     curvatureReactionDefectRate3 lambda mu nu = 0 := by
   have hcases :=
-    (curvatureReactionSumSquares3_eq_zero_iff_of_const_or_two_zero lambda mu nu).mp h
+    (Curvature.curvatureReactionSumSquares3_eq_zero_iff_of_const_or_two_zero lambda mu nu).mp h
   rw [curvatureReactionDefectRate3_add_four_mul, h, mul_zero, zero_add]
   rcases hcases with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
   · rw [h1, h2]
@@ -109,29 +465,29 @@ theorem curvatureReactionDefectRate3_eq_zero_of_sumSquares3_eq_zero
   · rw [h1, h2]
     ring
 
-theorem curvatureReactionDefectRate3_one_one_zero :
+private theorem curvatureReactionDefectRate3_one_one_zero :
     curvatureReactionDefectRate3 1 1 0 = 3 / 2 := by
   rw [curvatureReactionDefectRate3_add_four_mul]
-  norm_num [curvatureReactionSumSquares3]
+  norm_num [Curvature.curvatureReactionSumSquares3]
 
-theorem curvatureReactionDefectRate3_one_zero_zero :
+private theorem curvatureReactionDefectRate3_one_zero_zero :
     curvatureReactionDefectRate3 1 0 0 = 0 :=
   curvatureReactionDefectRate3_eq_zero_of_sumSquares3_eq_zero
-    (curvatureReactionSumSquares3_one_zero_zero)
+    (Curvature.curvatureReactionSumSquares3_one_zero_zero)
 
-theorem not_curvatureReactionDefectRate3_one_one_zero_add_mul_le_zero {c : Real}
+private theorem not_curvatureReactionDefectRate3_one_one_zero_add_mul_le_zero {c : Real}
     (hc : 0 ≤ c) :
     ¬ (curvatureReactionDefectRate3 1 1 0 +
-      c * curvatureReactionSumSquares3 1 1 0 ≤ 0) := by
-  rw [curvatureReactionDefectRate3_one_one_zero, curvatureReactionSumSquares3_one_one_zero]
+      c * Curvature.curvatureReactionSumSquares3 1 1 0 ≤ 0) := by
+  rw [curvatureReactionDefectRate3_one_one_zero, Curvature.curvatureReactionSumSquares3_one_one_zero]
   intro h
   nlinarith
 
-theorem hasDerivWithinAt_curvatureReactionSumSquares3_comp
+private theorem hasDerivWithinAt_curvatureReactionSumSquares3_comp
     {lambda mu nu : Real → Real} {J : Set Real} {t dlambda dmu dnu : Real}
     (hl : HasDerivWithinAt lambda dlambda J t) (hm : HasDerivWithinAt mu dmu J t)
     (hn : HasDerivWithinAt nu dnu J t) :
-    HasDerivWithinAt (fun s => curvatureReactionSumSquares3 (lambda s) (mu s) (nu s))
+    HasDerivWithinAt (fun s => Curvature.curvatureReactionSumSquares3 (lambda s) (mu s) (nu s))
       (curvatureReactionDefectDirectional3 (lambda t) (mu t) (nu t)
         dlambda dmu dnu) J t := by
   have hl1 : HasDerivWithinAt (fun s => lambda s) dlambda J t := hl
@@ -156,12 +512,12 @@ theorem hasDerivWithinAt_curvatureReactionSumSquares3_comp
                 nu t ^ 2 * (2 * (lambda t - mu t) * (dlambda - dmu)))) / 8) J t := by
     simpa only [Pi.pow_apply, Pi.add_apply, Pi.mul_apply, Pi.sub_apply, Pi.div_apply,
       Nat.reduceSub, Nat.cast_ofNat, pow_one] using h4
-  have hfun : (fun s => curvatureReactionSumSquares3 (lambda s) (mu s) (nu s)) =
+  have hfun : (fun s => Curvature.curvatureReactionSumSquares3 (lambda s) (mu s) (nu s)) =
       (fun x => (lambda x ^ 2 * (mu x - nu x) ^ 2 +
           mu x ^ 2 * (lambda x - nu x) ^ 2 +
             nu x ^ 2 * (lambda x - mu x) ^ 2) / 8) := by
     funext s
-    unfold curvatureReactionSumSquares3
+    unfold Curvature.curvatureReactionSumSquares3
     ring
   have hderiv :
       (2 * lambda t * dlambda * (mu t - nu t) ^ 2 +
@@ -176,22 +532,22 @@ theorem hasDerivWithinAt_curvatureReactionSumSquares3_comp
   rw [hfun]
   simpa [hderiv] using hnorm
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Analysis.ODE
 open scoped _root_.Matrix.Norms.Elementwise
 
-theorem hasDerivWithinAt_curvatureReactionSumSquares3_of_normalized_curvature_reaction_ode
+private theorem hasDerivWithinAt_curvatureReactionSumSquares3_of_normalized_curvature_reaction_ode
     {A : Real → Matrix (Fin 3) (Fin 3) Real} {J : Set Real} {t : Real}
-    (hA : IsIntegralCurveOn A (fun _ C => C + curvatureOperatorReaction3 C) J)
+    (hA : IsIntegralCurveOn A (fun _ C => C + Curvature.DimensionThree.curvatureOperatorReaction3 C) J)
     (ht : t ∈ J)
     (hdiag : A t = Matrix.diagonal ![A t 0 0, A t 1 1, A t 2 2]) :
     HasDerivWithinAt
       (fun s => DifferentialGeometry.Geometry.Curvature.curvatureReactionSumSquares3
         (A s 0 0) (A s 1 1) (A s 2 2))
-      (DifferentialGeometry.Geometry.Curvature.curvatureReactionDefectRate3
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.curvatureReactionDefectRate3
         (A t 0 0) (A t 1 1) (A t 2 2)) J t := by
   have h := hasDerivWithinAt_diagonal_of_normalized_curvature_reaction_ode hA ht hdiag
   have h0 : HasDerivWithinAt (fun s => A s 0 0)
@@ -203,60 +559,20 @@ theorem hasDerivWithinAt_curvatureReactionSumSquares3_of_normalized_curvature_re
   have h2 : HasDerivWithinAt (fun s => A s 2 2)
       (A t 2 2 + A t 2 2 ^ 2 + A t 0 0 * A t 1 1) J t := by
     simpa using h 2
-  exact DifferentialGeometry.Geometry.Curvature.hasDerivWithinAt_curvatureReactionSumSquares3_comp
+  exact DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.hasDerivWithinAt_curvatureReactionSumSquares3_comp
     h0 h1 h2
 
-end DifferentialGeometry.Geometry.Curvature.DimensionThree
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Operator
-open Bundle
-
-theorem le_zero_of_forall_exp_mul_le {u c B : ℝ} (hc : 0 < c)
-    (h : ∀ a : ℝ, a < 0 → u ≤ Real.exp (c * a) * B) : u ≤ 0 := by
-  refine le_of_forall_pos_le_add fun ε hε => ?_
-  by_cases hBε : B ≤ ε
-  · have h1 := h (-1) (by norm_num)
-    have hexp : Real.exp (c * (-1)) ≤ 1 := by
-      rw [Real.exp_le_one_iff]
-      linarith
-    have h2 : Real.exp (c * (-1)) * B ≤ ε := by
-      by_cases hB0 : B ≤ 0
-      · have h : Real.exp (c * (-1)) * B ≤ 0 :=
-          mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos (c * (-1))).le hB0
-        linarith
-      · have hB0' : 0 < B := lt_of_not_ge hB0
-        have h : Real.exp (c * (-1)) * B ≤ B :=
-          mul_le_of_le_one_left hB0'.le hexp
-        linarith
-    linarith
-  · have hεB : ε < B := lt_of_not_ge hBε
-    have hBpos : 0 < B := lt_trans hε hεB
-    have hratio : 0 < ε / B := div_pos hε hBpos
-    have hratio1 : ε / B < 1 := (div_lt_one hBpos).mpr hεB
-    have hlog : Real.log (ε / B) < 0 := Real.log_neg hratio hratio1
-    have haneq : Real.log (ε / B) / c - 1 < 0 := by
-      have hquot : Real.log (ε / B) / c < 0 := div_neg_of_neg_of_pos hlog hc
-      linarith
-    have hbound := h (Real.log (ε / B) / c - 1) haneq
-    have hval : Real.exp (c * (Real.log (ε / B) / c - 1)) * B = ε * Real.exp (-c) := by
-      have harg : c * (Real.log (ε / B) / c - 1) = Real.log (ε / B) - c := by
-        rw [mul_sub, mul_one, ← mul_div_assoc, mul_div_cancel_left₀ _ (ne_of_gt hc)]
-      rw [harg, Real.exp_sub, Real.exp_log hratio, Real.exp_neg]
-      field_simp
-    rw [hval] at hbound
-    have hlt : ε * Real.exp (-c) < ε := by
-      have hone : Real.exp (-c) < 1 := by
-        rw [Real.exp_lt_one_iff]
-        linarith
-      nlinarith
-    linarith
+open _root_.Bundle
 
 section ReactionDefectEvolution
 
@@ -265,7 +581,7 @@ universe u₁ uE₁ uH₁
 variable {E : Type uE₁} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
 variable {H : Type uH₁} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable {D : RealTimeInterval} (F : PointedFlowData.{u₁, uE₁, uH₁} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u₁, uE₁, uH₁} (I := I) D)
 
 local instance reactionDefectEvolutionTopology : TopologicalSpace F.M := F.topology
 local instance reactionDefectEvolutionCharted : ChartedSpace H F.M := F.charted
@@ -277,21 +593,21 @@ local instance reactionDefectEvolutionC2 : IsManifold I 2 F.M :=
 local instance reactionDefectEvolutionT2 : T2Space F.M := F.t2
 local instance reactionDefectEvolutionSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-noncomputable def reactionDefectAtTime (t : ℝ) (x : F.M) : ℝ :=
-  ricciReactionDefectAt (I := I) (F.S.base.metric t) x
+private noncomputable def reactionDefectAtTime (t : ℝ) (x : F.M) : ℝ :=
+  ricciReactionDefectAt (I := I) (F.S.metric t) x
 
-def FarPastReactionDefectComparison (c B : ℝ) : Prop :=
+private def FarPastReactionDefectComparison (c B : ℝ) : Prop :=
   ∀ ⦃a b : ℝ⦄, a ≤ b → b ≤ 0 → a ∈ D.regular → ∀ x : F.M,
     reactionDefectAtTime F b x ≤ Real.exp (c * (a - b)) * B
 
-noncomputable def ReactionDefectParabolicDecay (T c B : ℝ) : Prop :=
+private noncomputable def ReactionDefectParabolicDecay (T c B : ℝ) : Prop :=
   ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : F.M,
     -c * (Real.exp (-c * t) * B - reactionDefectAtTime F t x) ≤
-      parabolicOperatorWithDrift (I := I) (flowG (I := I) F.S) T
+      parabolicOperatorWithDrift (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) F.S) T
         (fun _ y => (0 : TangentSpace I y))
         (fun s y => Real.exp (-c * s) * B - reactionDefectAtTime F s y) t x
 
-theorem reactionDefectAtTime_le_exp_mul_of_parabolicDecay [CompactSpace F.M]
+private theorem reactionDefectAtTime_le_exp_mul_of_parabolicDecay [CompactSpace F.M]
     {T c B : ℝ} (hc : 0 ≤ c) (hdecay : ReactionDefectParabolicDecay F T c B)
     (hcont : ContinuousOn (fun p : ℝ × F.M =>
       Real.exp (-c * p.1) * B - reactionDefectAtTime F p.1 p.2)
@@ -306,13 +622,13 @@ theorem reactionDefectAtTime_le_exp_mul_of_parabolicDecay [CompactSpace F.M]
     (hgrad : ∀ t ∈ Set.Icc 0 T, ∀ x : F.M,
       MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun y : F.M => TotalSpace.mk' E y
-          (gradientFun (I := I) ((flowG (I := I) F.S).metric t)
+          (gradientFun (I := I) ((DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) F.S).metric t)
             (fun z : F.M => Real.exp (-c * t) * B - reactionDefectAtTime F t z) y)) x)
     (hinit : ∀ x : F.M, 0 ≤ B - reactionDefectAtTime F 0 x) :
     ∀ t ∈ Set.Icc 0 T, ∀ x : F.M,
       reactionDefectAtTime F t x ≤ Real.exp (-c * t) * B := by
   have h := scalar_weak_maximum_principle_supersolution_lower_bound (I := I) (M := F.M)
-    (flowG (I := I) F.S) T (fun _ y => (0 : TangentSpace I y))
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) F.S) T (fun _ y => (0 : TangentSpace I y))
     (fun s y => Real.exp (-c * s) * B - reactionDefectAtTime F s y) 0
     (by simpa using hcont) (by simpa using htime) (by simpa using hmdiff)
     (by simpa using hgrad) (by simpa using hinit) ?_
@@ -330,7 +646,7 @@ theorem reactionDefectAtTime_le_exp_mul_of_parabolicDecay [CompactSpace F.M]
         mul_nonneg_of_nonpos_of_nonpos (by linarith) hneg.le
       simpa only [sub_zero] using le_trans hnn hd
 
-theorem reactionDefectAtTime_terminal_eq_zero_of_farPastComparison
+private theorem reactionDefectAtTime_terminal_eq_zero_of_farPastComparison
     {c B : ℝ} (hc : 0 < c)
     (hreg : ∀ a : ℝ, a < 0 → a ∈ D.regular)
     (hcmp : FarPastReactionDefectComparison F c B)
@@ -338,11 +654,11 @@ theorem reactionDefectAtTime_terminal_eq_zero_of_farPastComparison
     ∀ x : F.M, reactionDefectAtTime F 0 x = 0 := by
   intro x
   refine le_antisymm ?_ (hnonneg x)
-  refine le_zero_of_forall_exp_mul_le (B := B) hc fun a ha => ?_
+  refine DifferentialGeometry.Analysis.Calculus.le_zero_of_forall_exp_mul_le (B := B) hc fun a ha => ?_
   have h := hcmp (a := a) (b := 0) (le_of_lt ha) le_rfl (hreg a ha) x
   simpa using h
 
-theorem terminalReactionDefectVanishing_of_kLim_farPastComparison
+private theorem terminalReactionDefectVanishing_of_kLim_farPastComparison
     {kappa c B : ℝ} (hK : KLim (I := I) kappa F) (hc : 0 < c)
     (hcmp : FarPastReactionDefectComparison F c B)
     (hnonneg : ∀ x : F.M, 0 ≤ reactionDefectAtTime F 0 x) :
@@ -361,7 +677,7 @@ universe u₂ uE₂ uH₂
 variable {E : Type uE₂} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
 variable {H : Type uH₂} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable {D : RealTimeInterval} (F : PointedFlowData.{u₂, uE₂, uH₂} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u₂, uE₂, uH₂} (I := I) D)
 
 local instance reactionDefectTerminalTopology : TopologicalSpace F.M := F.topology
 local instance reactionDefectTerminalCharted : ChartedSpace H F.M := F.charted
@@ -373,7 +689,7 @@ local instance reactionDefectTerminalC2 : IsManifold I 2 F.M :=
 local instance reactionDefectTerminalT2 : T2Space F.M := F.t2
 local instance reactionDefectTerminalSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-theorem nullPlaneReactionDefectVanishing_of_kLim_farPastComparison
+private theorem nullPlaneReactionDefectVanishing_of_kLim_farPastComparison
     {kappa c B : ℝ} (hK : KLim (I := I) kappa F) (hc : 0 < c)
     (hcmp : FarPastReactionDefectComparison (I := I) F c B)
     (hnonneg : ∀ x : F.M, 0 ≤ reactionDefectAtTime (I := I) F 0 x) :
@@ -383,6 +699,7 @@ theorem nullPlaneReactionDefectVanishing_of_kLim_farPastComparison
 
 end ReactionDefectTerminal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
+end
 end

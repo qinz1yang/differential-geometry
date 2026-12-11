@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZero
-import DifferentialGeometry.Topology.LocalDegree.CoordinateInvariance
-import DifferentialGeometry.Topology.LocalDegree.EuclideanLinearization
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.CoordinateInvariance
+public import DifferentialGeometry.Topology.LocalDegree.EuclideanLinearization
+public import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZero
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set
@@ -88,7 +92,6 @@ def indexChart (x : M) : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin 
   contMDiffOn_toFun := by simpa only [extChartAt_source] using contMDiffOn_extChartAt (I := I) (x := x)
   contMDiffOn_invFun := contMDiffOn_extChartAt_symm x
 
-
 @[simp]
 theorem indexChart_source (x : M) : (indexChart I x).source = (chartAt H x).source :=
   extChartAt_source I x
@@ -98,7 +101,6 @@ def index (V : ∀ x : M, TangentSpace I x) (x : M) (hV : HasContinuousIsolatedZ
     (_root_.VectorField.mpullback 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) I (indexChart I x).symm V)
     (indexChart I x x)
     (hV.in_coordinates I (indexChart I x) le_rfl (by simp))
-
 
 theorem index_eq_in_coordinates
     {V : ∀ x : M, TangentSpace I x} {x : M} (hV : HasContinuousIsolatedZero I V x)

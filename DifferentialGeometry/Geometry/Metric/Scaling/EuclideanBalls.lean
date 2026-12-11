@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Scaling.RiemannianBalls
-import DifferentialGeometry.Geometry.Metric.Conformal
-namespace GC.MetricGeometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Scaling.RiemannianBalls
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Metric.Scaling
 open DifferentialGeometry
 noncomputable section
 
 abbrev ThreeSpace := EuclideanSpace ℝ (Fin 3)
-def euclideanThreeMetric := Geometry.euclideanMetric ThreeSpace
+def euclideanThreeMetric := DifferentialGeometry.euclideanMetric (E := ThreeSpace)
 
 theorem euclideanThree_unit_normalization :
     riemannianClosedBallOf (scaleMetric (((2 : ℝ)⁻¹)^2)
@@ -23,4 +28,4 @@ theorem euclideanThree_buffer :
     (R := 3) (S := 4) (by norm_num)
 
 end
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Scaling

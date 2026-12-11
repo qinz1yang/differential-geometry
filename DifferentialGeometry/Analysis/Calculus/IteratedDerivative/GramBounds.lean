@@ -1,11 +1,18 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import Mathlib.Analysis.InnerProductSpace.LinearMap
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 
 namespace DifferentialGeometry
 
 open scoped ContDiff
+open scoped RealInnerProductSpace
 noncomputable section
 
 variable {D E F : Type*}
@@ -19,35 +26,31 @@ local instance formNormedAdd : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) 
 local instance formNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private noncomputable def realInnerCLM : F →L[ℝ] F →L[ℝ] ℝ :=
+noncomputable def realInnerCLM : F →L[ℝ] F →L[ℝ] ℝ :=
   (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)
 
-private noncomputable def gramLinear :
+@[simp] lemma realInnerCLM_apply (v w : F) : realInnerCLM (F := F) v w = inner ℝ v w := rfl
+
+noncomputable def gramLinear :
     (E →L[ℝ] F) →ₗ[ℝ] (E →L[ℝ] F) →ₗ[ℝ] (E →L[ℝ] E →L[ℝ] ℝ) :=
   LinearMap.mk₂ ℝ
     (fun A B => realInnerCLM.bilinearComp A B)
     (by
       intro A₁ A₂ B
       ext u v
-      change realInnerCLM ((A₁ + A₂) u) (B v) =
-        realInnerCLM (A₁ u) (B v) + realInnerCLM (A₂ u) (B v)
-      simp)
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM, add_apply, map_add])
     (by
       intro c A B
       ext u v
-      change realInnerCLM ((c • A) u) (B v) = c • realInnerCLM (A u) (B v)
-      simp)
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM, smul_apply, map_smul])
     (by
       intro A B₁ B₂
       ext u v
-      change realInnerCLM (A u) ((B₁ + B₂) v) =
-        realInnerCLM (A u) (B₁ v) + realInnerCLM (A u) (B₂ v)
-      simp)
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM, add_apply, map_add])
     (by
       intro c A B
       ext u v
-      change realInnerCLM (A u) ((c • B) v) = c • realInnerCLM (A u) (B v)
-      simp)
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM, smul_apply, map_smul])
 
 private theorem gramLinear_bound (A B : E →L[ℝ] F) :
     ‖gramLinear A B‖ ≤ ‖A‖ * ‖B‖ := by
@@ -61,10 +64,9 @@ private theorem gramLinear_bound (A B : E →L[ℝ] F) :
         ‖A u‖ * ‖B v‖ := by
       simpa only [realInnerCLM, innerSL_apply_apply] using!
         (norm_inner_le_norm (𝕜 := ℝ) (A u) (B v))
-    _ ≤ (‖A‖ * ‖u‖) * (‖B‖ * ‖v‖) := by
-      gcongr
-      · exact A.le_opNorm u
-      · exact B.le_opNorm v
+    _ ≤ (‖A‖ * ‖u‖) * (‖B‖ * ‖v‖) :=
+      mul_le_mul (A.le_opNorm u) (B.le_opNorm v) (norm_nonneg _)
+        (mul_nonneg (norm_nonneg A) (norm_nonneg u))
     _ = (‖A‖ * ‖B‖) * ‖u‖ * ‖v‖ := by ring
 
 noncomputable def gramBilinear :
@@ -87,13 +89,6 @@ theorem gram_jet_le {N : WithTop ℕ∞} {J : D → (E →L[ℝ] F)}
         (n.choose i : ℝ) * ‖iteratedFDeriv ℝ i J x‖ *
           ‖iteratedFDeriv ℝ (n - i) J x‖ :=
   by
-    let gramNorm :
-        Norm ((E →L[ℝ] F) →L[ℝ] (E →L[ℝ] F) →L[ℝ] (E →L[ℝ] E →L[ℝ] ℝ)) :=
-      ⟨fun T => ContinuousLinearMap.opNorm
-        (𝕜 := ℝ) (𝕜₂ := ℝ)
-        (E := E →L[ℝ] F)
-        (F := (E →L[ℝ] F) →L[ℝ] (E →L[ℝ] E →L[ℝ] ℝ))
-        (σ₁₂ := RingHom.id ℝ) T⟩
     have hGram : ‖gramBilinear (E := E) (F := F)‖ ≤ 1 := by
       exact ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one fun A B => by
         simpa only [one_mul] using!

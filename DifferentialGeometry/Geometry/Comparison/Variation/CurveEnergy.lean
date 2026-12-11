@@ -1,20 +1,22 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SpeedDerivative
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.ParametricIntervalIntegral
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function Filter Manifold Bundle MeasureTheory intervalIntegral
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -26,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 def firstEnergyDensity
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (s t : ℝ) : ℝ :=
-  fderiv ℝ (fun p : ℝ × ℝ => speedSq (I := I) g f p.1 p.2) (s, t) (1, 0)
+  fderiv ℝ (fun p : ℝ × ℝ => Curve.speedSq (I := I) g f p.1 p.2) (s, t) (1, 0)
 
 def secondEnergyDensity
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (s t : ℝ) : ℝ :=
@@ -37,23 +39,23 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma curveEnergy_slice_eq_integral_speedSq
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (s a b : ℝ) :
-    curveEnergy (I := I) g (fun t : ℝ => f s t) a b =
-      ∫ t in a..b, speedSq (I := I) g f s t := by
+    DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f s t) a b =
+      ∫ t in a..b, Curve.speedSq (I := I) g f s t := by
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma firstEnergyDensity_contDiff
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) :
     ContDiff ℝ (6 : ℕ)
       (fun p : ℝ × ℝ => firstEnergyDensity (I := I) g f p.1 p.2) := by
   have hspeed : ContDiff ℝ (7 : ℕ)
-      (fun p : ℝ × ℝ => speedSq (I := I) g f p.1 p.2) :=
-    speedSq_contDiff (I := I) (M := M) g f hf
+      (fun p : ℝ × ℝ => Curve.speedSq (I := I) g f p.1 p.2) :=
+    Curve.speedSq_contDiff (I := I) (M := M) g f hf
   have hfd : ContDiff ℝ (6 : ℕ)
       (fun p : ℝ × ℝ =>
-        fderiv ℝ (fun q : ℝ × ℝ => speedSq (I := I) g f q.1 q.2) p) :=
+        fderiv ℝ (fun q : ℝ × ℝ => Curve.speedSq (I := I) g f q.1 q.2) p) :=
     hspeed.fderiv_right (by norm_num)
   exact (ContinuousLinearMap.apply ℝ ℝ ((1, 0) : ℝ × ℝ)).contDiff.comp hfd
 
@@ -61,7 +63,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma secondEnergyDensity_contDiff
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) :
     ContDiff ℝ (5 : ℕ)
       (fun p : ℝ × ℝ => secondEnergyDensity (I := I) g f p.1 p.2) := by
   have hfirst : ContDiff ℝ (6 : ℕ)
@@ -84,7 +86,7 @@ lemma hasDerivAt_intervalIntegral_fst_of_contDiff
   have hslice : ∀ t : ℝ,
       HasDerivAt (fun u : ℝ => F (u, t)) (fderiv ℝ F (s, t) (1, 0)) s := by
     intro t
-    exact TwoParameterDerivative.hasDerivAt_slice_fst (fun u t : ℝ => F (u, t)) s t
+    exact Coordinates.hasDerivAt_slice_fst (fun u t : ℝ => F (u, t)) s t
       ((hF.differentiable (by norm_num)).differentiableAt)
   have hpartial_eq : ∀ t : ℝ,
       fderiv ℝ (fun u : ℝ => F (u, t)) s =
@@ -128,21 +130,21 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma firstEnergyDensity_hasDerivAt
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (s t : ℝ) :
-    HasDerivAt (fun u : ℝ => speedSq (I := I) g f u t)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (s t : ℝ) :
+    HasDerivAt (fun u : ℝ => Curve.speedSq (I := I) g f u t)
       (firstEnergyDensity (I := I) g f s t) s := by
-  exact TwoParameterDerivative.hasDerivAt_slice_fst
-    (fun u t : ℝ => speedSq (I := I) g f u t) s t
-    (((speedSq_contDiff (I := I) (M := M) g f hf).differentiable (by norm_num)).differentiableAt)
+  exact Coordinates.hasDerivAt_slice_fst
+    (fun u t : ℝ => Curve.speedSq (I := I) g f u t) s t
+    (((Curve.speedSq_contDiff (I := I) (M := M) g f hf).differentiable (by norm_num)).differentiableAt)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma secondEnergyDensity_hasDerivAt
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (s t : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (s t : ℝ) :
     HasDerivAt (fun u : ℝ => firstEnergyDensity (I := I) g f u t)
       (secondEnergyDensity (I := I) g f s t) s := by
-  exact TwoParameterDerivative.hasDerivAt_slice_fst
+  exact Coordinates.hasDerivAt_slice_fst
     (fun u t : ℝ => firstEnergyDensity (I := I) g f u t) s t
     (((firstEnergyDensity_contDiff (I := I) (M := M) g f hf).differentiable
       (by norm_num)).differentiableAt)
@@ -151,23 +153,23 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem curveEnergy_hasDerivAt
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (a b s : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (a b s : ℝ) :
     HasDerivAt
-      (fun u : ℝ => curveEnergy (I := I) g (fun t : ℝ => f u t) a b)
+      (fun u : ℝ => DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f u t) a b)
       (∫ t in a..b, firstEnergyDensity (I := I) g f s t) s := by
-  rw [show (fun u : ℝ => curveEnergy (I := I) g (fun t : ℝ => f u t) a b) =
-      (fun u : ℝ => ∫ t in a..b, speedSq (I := I) g f u t) by
+  rw [show (fun u : ℝ => DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f u t) a b) =
+      (fun u : ℝ => ∫ t in a..b, Curve.speedSq (I := I) g f u t) by
     funext u
     rfl]
   exact hasDerivAt_intervalIntegral_fst_of_contDiff
-    (fun p : ℝ × ℝ => speedSq (I := I) g f p.1 p.2)
-    ((speedSq_contDiff (I := I) (M := M) g f hf).of_le (by norm_num)) a b s
+    (fun p : ℝ × ℝ => Curve.speedSq (I := I) g f p.1 p.2)
+    ((Curve.speedSq_contDiff (I := I) (M := M) g f hf).of_le (by norm_num)) a b s
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem firstEnergyIntegral_hasDerivAt
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (a b s : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (a b s : ℝ) :
     HasDerivAt
       (fun u : ℝ => ∫ t in a..b, firstEnergyDensity (I := I) g f u t)
       (∫ t in a..b, secondEnergyDensity (I := I) g f s t) s := by
@@ -179,13 +181,13 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem curveEnergy_deriv_hasDerivAt
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (a b s : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (a b s : ℝ) :
     HasDerivAt
       (fun u : ℝ => deriv
-        (fun r : ℝ => curveEnergy (I := I) g (fun t : ℝ => f r t) a b) u)
+        (fun r : ℝ => DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f r t) a b) u)
       (∫ t in a..b, secondEnergyDensity (I := I) g f s t) s := by
   rw [show (fun u : ℝ => deriv
-      (fun r : ℝ => curveEnergy (I := I) g (fun t : ℝ => f r t) a b) u) =
+      (fun r : ℝ => DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f r t) a b) u) =
       (fun u : ℝ => ∫ t in a..b, firstEnergyDensity (I := I) g f u t) by
     funext u
     exact (curveEnergy_hasDerivAt (I := I) (M := M) g f hf a b u).deriv]
@@ -194,38 +196,38 @@ theorem curveEnergy_deriv_hasDerivAt
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma firstEnergyDensity_eq
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (s t : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (s t : ℝ) :
     firstEnergyDensity (I := I) g f s t =
       2 * g.inner (f s t)
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
           (I := I) g (fun r : ℝ => f r t)
           (fun r : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f r u) t (1 : ℝ)) s)
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) := by
   classical
-  open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
+  open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong in
   set fsh : ℝ → ℝ → M := fun a b : ℝ => f (s + a) b with hfsh
-  have hfshSmooth : IsSmoothVariation (I := I) fsh := by
+  have hfshSmooth : Coordinates.IsSmoothVariation (I := I) fsh := by
     have hshift : ContMDiff
         (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
         (fun q : ℝ × ℝ => (s + q.1, q.2)) :=
       (contMDiff_const.add contMDiff_fst).prodMk contMDiff_snd
     exact (hf : ContMDiff _ _ _ _).comp hshift
-  have hgeom := speedSq_hasDerivAt (I := I) g fsh t hfshSmooth
+  have hgeom := Curve.speedSq_hasDerivAt (I := I) g fsh t hfshSmooth
   have hshiftDeriv : HasDerivAt (fun a : ℝ => s + a) (1 : ℝ) 0 := by
     simpa using (hasDerivAt_id (0 : ℝ)).const_add s
-  have hbase : HasDerivAt (fun u : ℝ => speedSq (I := I) g f u t)
+  have hbase : HasDerivAt (fun u : ℝ => Curve.speedSq (I := I) g f u t)
       (firstEnergyDensity (I := I) g f s t) (s + 0) := by
     simpa using firstEnergyDensity_hasDerivAt (I := I) (M := M) g f hf s t
   have hraw := hbase.comp 0 hshiftDeriv
-  have hraw' : HasDerivAt (fun a : ℝ => speedSq (I := I) g fsh a t)
+  have hraw' : HasDerivAt (fun a : ℝ => Curve.speedSq (I := I) g fsh a t)
       (firstEnergyDensity (I := I) g f s t) 0 := by
-    have heq : (fun a : ℝ => speedSq (I := I) g fsh a t) =
-        (fun a : ℝ => speedSq (I := I) g f (s + a) t) := by
+    have heq : (fun a : ℝ => Curve.speedSq (I := I) g fsh a t) =
+        (fun a : ℝ => Curve.speedSq (I := I) g f (s + a) t) := by
       funext a
       rfl
     rw [heq]
-    rw [show ((fun u : ℝ => speedSq (I := I) g f u t) ∘ HAdd.hAdd s) =
-      (fun a : ℝ => speedSq (I := I) g f (s + a) t) by rfl, mul_one] at hraw
+    rw [show ((fun u : ℝ => Curve.speedSq (I := I) g f u t) ∘ HAdd.hAdd s) =
+      (fun a : ℝ => Curve.speedSq (I := I) g f (s + a) t) by rfl, mul_one] at hraw
     exact hraw
   have hvalue := hraw'.unique hgeom
   have hcovShift :
@@ -236,7 +238,7 @@ lemma firstEnergyDensity_eq
           (fun r : ℝ =>
             mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f r u) t (1 : ℝ)) s := by
     rw [hfsh]
-    exact covDerivAlong_const_add_shift (I := I) g (fun r : ℝ => f r t)
+    exact Variation.Covariant.covDerivAlong_const_add_shift (I := I) g (fun r : ℝ => f r t)
       (fun r : ℝ =>
         mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f r u) t (1 : ℝ)) s
   have hfoot : fsh 0 t = f s t := by
@@ -251,25 +253,25 @@ lemma firstEnergyDensity_eq
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma firstEnergyDensity_zero_eq
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (t : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (t : ℝ) :
     firstEnergyDensity (I := I) g f 0 t =
       2 * g.inner (f 0 t)
-        (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+        (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
           (I := I) g (fun s : ℝ => f s t)
           (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0)
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)) := by
   exact (firstEnergyDensity_hasDerivAt (I := I) (M := M) g f hf 0 t).unique
-    (speedSq_hasDerivAt (I := I) g f t hf)
+    (Curve.speedSq_hasDerivAt (I := I) g f t hf)
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 theorem firstVariation_curveEnergy
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
-    (hf : IsSmoothVariation (I := I) f) (a b : ℝ) :
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (a b : ℝ) :
     HasDerivAt
-      (fun s : ℝ => curveEnergy (I := I) g (fun t : ℝ => f s t) a b)
+      (fun s : ℝ => DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f s t) a b)
       (∫ t in a..b,
         2 * g.inner (f 0 t)
-          (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+          (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
             (I := I) g (fun s : ℝ => f s t)
             (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0)
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))) 0 := by
@@ -281,13 +283,13 @@ theorem firstVariation_curveEnergy
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 theorem firstVariation_curveEnergy_freeEndpoints_of_unitSpeed
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (f 0 t)
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f 0 u) t (1 : ℝ)) = 1) :
     HasDerivAt
-      (fun s : ℝ => curveEnergy (I := I) g (fun t : ℝ => f s t) 0 L)
+      (fun s : ℝ => DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f s t) 0 L)
       (2 *
         ((g.inner (f 0 L)
             (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u L) 0 (1 : ℝ))
@@ -298,12 +300,12 @@ theorem firstVariation_curveEnergy_freeEndpoints_of_unitSpeed
         - ∫ t in (0 : ℝ)..L,
           g.inner (f 0 t)
             (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u t) 0 (1 : ℝ))
-            (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
+            (DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong
               (I := I) g (fun v : ℝ => f 0 v)
               (fun v : ℝ =>
                 mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) v (1 : ℝ)) t))) 0 := by
   classical
-  open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
+  open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong in
   set A : ℝ → ℝ := fun t : ℝ =>
     g.inner (f 0 t)
       (covDerivAlong (I := I) g (fun s : ℝ => f s t)
@@ -324,29 +326,29 @@ theorem firstVariation_curveEnergy_freeEndpoints_of_unitSpeed
               mfderiv (𝓘(ℝ, ℝ)) I (fun w : ℝ => f 0 w) v (1 : ℝ)) t) with hD
   have henergy := firstVariation_curveEnergy (I := I) (M := M) g f hf 0 L
   have henergy' : HasDerivAt
-      (fun s : ℝ => curveEnergy (I := I) g (fun t : ℝ => f s t) 0 L)
+      (fun s : ℝ => _root_.DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f s t) 0 L)
       (2 * ∫ t in (0 : ℝ)..L, A t) 0 := by
     rw [← intervalIntegral.integral_const_mul]
     simpa only [hA] using henergy
   have hUnit' : ∀ t ∈ Set.Icc (0 : ℝ) L,
-      speedSq (I := I) g f 0 t = 1 := hUnit
-  have hspeed := speedIntegral_hasDerivAt (I := I) g f L hf hL hUnit'
+      Curve.speedSq (I := I) g f 0 t = 1 := hUnit
+  have hspeed := Curve.speedIntegral_hasDerivAt (I := I) g f L hf hL hUnit'
   have hspeedA : HasDerivAt
-      (fun s : ℝ => arcLength (I := I) g (fun t : ℝ => f s t) 0 L)
+      (fun s : ℝ => Curve.arcLength (I := I) g (fun t : ℝ => f s t) 0 L)
       (∫ t in (0 : ℝ)..L, A t) 0 := by
-    rw [show (fun s : ℝ => arcLength (I := I) g (fun t : ℝ => f s t) 0 L) =
+    rw [show (fun s : ℝ => Curve.arcLength (I := I) g (fun t : ℝ => f s t) 0 L) =
         (fun s : ℝ => ∫ t in (0 : ℝ)..L,
-          Real.sqrt (speedSq (I := I) g f s t)) by
+          Real.sqrt (Curve.speedSq (I := I) g f s t)) by
       funext s
       rfl]
     convert hspeed using 1
     apply intervalIntegral.integral_congr
     intro t ht
     rw [Set.uIcc_of_le (le_of_lt hL)] at ht
-    change A t = 2 * A t / (2 * Real.sqrt (speedSq (I := I) g f 0 t))
+    change A t = 2 * A t / (2 * Real.sqrt (Curve.speedSq (I := I) g f 0 t))
     rw [hUnit' t ht, Real.sqrt_one]
     ring
-  have harc := first_variation_of_arcLength_free_endpoints (I := I) g f L hf hL hUnit
+  have harc := FirstVariation.first_variation_of_arcLength_free_endpoints (I := I) g f L hf hL hUnit
   have hAD : (∫ t in (0 : ℝ)..L, A t) = D := by
     exact hspeedA.unique (by simpa only [hD] using harc)
   rw [hAD] at henergy'
@@ -355,7 +357,7 @@ theorem firstVariation_curveEnergy_freeEndpoints_of_unitSpeed
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 theorem firstVariation_curveEnergy_geodesic_fixedInitial
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (f : ℝ → ℝ → M) (L : ℝ)
-    (hf : IsSmoothVariation (I := I) f) (hL : 0 < L)
+    (hf : Coordinates.IsSmoothVariation (I := I) f) (hL : 0 < L)
     (hγ : IsGeodesicOn (I := I) g γ (Set.Icc 0 L))
     (hfc : ∀ t : ℝ, f 0 t = γ t)
     (hfix0 : ∀ s : ℝ, f s 0 = γ 0)
@@ -364,12 +366,12 @@ theorem firstVariation_curveEnergy_geodesic_fixedInitial
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
           (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)) = 1) :
     HasDerivAt
-      (fun s : ℝ => curveEnergy (I := I) g (fun t : ℝ => f s t) 0 L)
+      (fun s : ℝ => DifferentialGeometry.Geometry.Metric.Comparison.curveEnergy (I := I) g (fun t : ℝ => f s t) 0 L)
       (2 * g.inner (γ L)
         (mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u L) 0 (1 : ℝ))
         (mfderiv (𝓘(ℝ, ℝ)) I γ L (1 : ℝ))) 0 := by
   classical
-  open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
+  open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong in
   have hfγ : (fun t : ℝ => f 0 t) = γ := by
     funext t
     exact hfc t
@@ -391,7 +393,7 @@ theorem firstVariation_curveEnergy_geodesic_fixedInitial
     intro t ht
     have hzero : covDerivAlong (I := I) g γ
         (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I γ v (1 : ℝ)) t = 0 :=
-      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+      Connection.ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
         (I := I) g γ t
         (hγsmooth.contMDiffAt.of_le
           (by exact_mod_cast (by norm_num : (2 : ℕ) ≤ 8)))
@@ -432,7 +434,7 @@ theorem firstVariation_curveEnergy_geodesic_fixedInitial
   rw [hint0, hV0, ContinuousLinearMap.map_zero, zero_apply, hfc L, hfγ]
   ring
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation

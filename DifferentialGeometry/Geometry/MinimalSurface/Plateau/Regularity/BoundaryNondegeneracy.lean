@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryHopf
-import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
-import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.CircleLift
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryHopf
+public import DifferentialGeometry.Geometry.HarmonicMap.ConvexBarrier
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
+public import DifferentialGeometry.Topology.MetricSpace.AnnulusContainment
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,15 +15,11 @@ noncomputable section
 open Set Filter Metric InnerProductSpace
 open scoped Topology ContDiff
 
-
 open Manifold DifferentialGeometry.Topology DifferentialGeometry.Geometry.Operator
 open scoped Manifold
 
 namespace DifferentialGeometry.Geometry
 
-/-- A smooth conformal harmonic disk has injective boundary differential when a
-scalar function has nonnegative target Hessian on an annular collar, is negative
-on its inner circle, and vanishes on its outer circle. -/
 theorem SmoothDiskExtension.boundary_immersion_of_convex_collar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -84,9 +83,6 @@ theorem SmoothDiskExtension.boundary_immersion_of_convex_collar
     simpa using hinner.symm
   exact sub_eq_zero.mp (inner_self_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left hc))
 
-
-/-- The convex-collar boundary rank criterion for a smooth extension of the same
-Morrey disk. Harmonicity and boundary conformality come from that disk. -/
 theorem IsMorreyDisk.boundary_immersion_of_convex_collar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -113,36 +109,9 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry
 
-private theorem exists_annulus_mapsTo_of_boundary
-    {M : Type*} [TopologicalSpace M] (u : C(closedDisk, M))
-    {V : Set M} (hV : IsOpen V)
-    (hboundary : ∀ z : closedDisk, ‖(z : ℂ)‖ = 1 → u z ∈ V) :
-    ∃ r : ℝ, 0 < r ∧ r < 1 ∧
-      ∀ z : closedDisk, r ≤ ‖(z : ℂ)‖ → u z ∈ V := by
-  let K : Set closedDisk := (u ⁻¹' V)ᶜ
-  have hK : IsCompact K := (hV.preimage u.continuous).isClosed_compl.isCompact
-  by_cases hnonempty : K.Nonempty
-  · obtain ⟨z₀, hz₀, hmax⟩ := hK.exists_isMaxOn hnonempty
-      (continuous_norm.comp continuous_subtype_val).continuousOn
-    have hnorm : ‖(z₀ : ℂ)‖ < 1 := by
-      apply lt_of_le_of_ne (mem_closedBall_zero_iff.mp z₀.property)
-      intro heq
-      exact hz₀ (hboundary z₀ heq)
-    refine ⟨(‖(z₀ : ℂ)‖ + 1) / 2, by positivity, by linarith, ?_⟩
-    intro z hz
-    by_contra hnot
-    have hle : ‖(z : ℂ)‖ ≤ ‖(z₀ : ℂ)‖ := hmax hnot
-    linarith
-  · refine ⟨1 / 2, by norm_num, by norm_num, fun z _ => ?_⟩
-    by_contra hnot
-    exact hnonempty ⟨z, hnot⟩
-
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M]
 
-/-- An open target neighborhood of the boundary image contains the image of one
-closed annulus of the same disk extension. -/
 private theorem SmoothDiskExtension.exists_annulus_mapsTo
     {u : C(closedDisk, M)} {U : ℂ → M}
     (hU : SmoothDiskExtension (E := E) u U)
@@ -150,10 +119,11 @@ private theorem SmoothDiskExtension.exists_annulus_mapsTo
     (hboundary : ∀ z : closedDisk, ‖(z : ℂ)‖ = 1 → u z ∈ V) :
     ∃ r : ℝ, 0 < r ∧ r < 1 ∧
       MapsTo U (closedBall (0 : ℂ) 1 ∩ (ball (0 : ℂ) r)ᶜ) V := by
-  obtain ⟨r, hr, hr1, hrV⟩ := exists_annulus_mapsTo_of_boundary u hV hboundary
+  obtain ⟨r, hr, hr1, hrV⟩ :=
+    DifferentialGeometry.Topology.exists_annulus_mapsTo_of_boundary u hV hboundary
   refine ⟨r, hr, hr1, fun z hz => ?_⟩
   rw [hU.1 ⟨z, hz.1⟩]
-  apply hrV ⟨z, hz.1⟩
+  apply hrV
   exact not_lt.mp (fun hlt => hz.2 (mem_ball_zero_iff.mpr hlt))
 
 end DifferentialGeometry.Geometry
@@ -164,9 +134,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Strict confinement and a nonnegative original-metric Hessian in an open
-neighborhood of the boundary image give boundary rank for the same Morrey disk
-and its same smooth extension. The required annulus is derived by compactness. -/
 theorem IsMorreyDisk.boundary_immersion_of_hessian_nonneg_near_boundary
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u) {U : ℂ → M}
@@ -209,8 +176,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Boundary rank makes the supplied signed trace lift regular. The real lift is
-retained, as are the disk, its smooth extension and its circle phase. -/
 theorem SmoothDiskExtension.regular_signed_trace_lift
     {γ : freeLoop M} {u : C(closedDisk, M)} {U : ℂ → M}
     (hU : SmoothDiskExtension (E := E) u U) (hγ : IsSmoothEmbeddedLoop (E := E) γ)
@@ -225,11 +190,11 @@ theorem SmoothDiskExtension.regular_signed_trace_lift
     ContDiff ℝ ∞ ψ ∧
       ((Monotone ψ ∧ (∀ t, ψ (t + 1) = ψ t + 1) ∧ ∀ t, 0 < deriv ψ t) ∨
        (Antitone ψ ∧ (∀ t, ψ (t + 1) = ψ t - 1) ∧ ∀ t, deriv ψ t < 0)) := by
-  have hσ : IsWeaklyMonotoneOnce σ := ⟨ψ, hψc, hlift, hsign⟩
+  have hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ := ⟨ψ, hψc, hlift, hsign⟩
   obtain ⟨η, hη, hηlift, hηsign⟩ :=
     hU.exists_regular_signed_trace_lift hγ hσ htrace hrank
   have hderiv (t : ℝ) : deriv ψ t = deriv η t :=
-    deriv_eq_of_addCircle_coe_eventuallyEq hψc.continuousAt hη.continuous.continuousAt
+    Analysis.Calculus.Periodic.deriv_eq_of_addCircle_coe_eventuallyEq hψc.continuousAt hη.continuous.continuousAt
       (Filter.Eventually.of_forall fun s => (hlift s).trans (hηlift s).symm)
   have hne (t : ℝ) : deriv ψ t ≠ 0 := by
     rw [hderiv t]

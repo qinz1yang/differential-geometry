@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
-import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Bundle.Orientation.FrameTransport
+module
+
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+public import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,9 +26,6 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "Tube" => S2 × Interval
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
-
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def intervalBasis (t : Interval) : Basis (Fin 1) ℝ (TangentSpace (𝓡∂ 1) t) :=
   (Basis.singleton (Fin 1) ℝ).map
@@ -58,28 +59,11 @@ end DifferentialGeometry.Topology.SphericalTubeSystem
 
 namespace DifferentialGeometry.Topology.SphericalTubeSystem
 universe u
-local notation "Interval" => Set.Icc (-2 : ℝ) 2
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
-
-theorem continuous_intervalVector (r : ℝ) :
-    Continuous (fun t : Interval =>
-      (⟨t, (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc t).symm r⟩ :
-        TangentBundle (𝓡∂ 1) Interval)) := by
-  exact (DifferentialGeometry.Manifold.Interval.contMDiff_tangentCoordinateIcc_symm.continuous.comp
-    (continuous_id.prodMk continuous_const))
-
-end DifferentialGeometry.Topology.SphericalTubeSystem
-
-
-namespace DifferentialGeometry.Topology.SphericalTubeSystem
-universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Interval" => Set.Icc (-2 : ℝ) 2
 local notation "Tube" => S2 × Interval
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 
 theorem continuous_productVector (z : S2) (v : TangentSpace (𝓡 2) z) (r : ℝ) :
@@ -90,7 +74,9 @@ theorem continuous_productVector (z : S2) (v : TangentSpace (𝓡 2) z) (r : ℝ
       ((⟨z, v⟩ : TangentBundle (𝓡 2) S2),
         (⟨t, (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc t).symm r⟩ :
           TangentBundle (𝓡∂ 1) Interval))) :=
-    continuous_const.prodMk (continuous_intervalVector r)
+    continuous_const.prodMk
+      (DifferentialGeometry.Manifold.Interval.contMDiff_tangentCoordinateIcc_symm.continuous.comp
+        (continuous_id.prodMk continuous_const))
   have he := (contMDiff_equivTangentBundleProd_symm
     (I := 𝓡 2) (I' := 𝓡∂ 1) (M := S2) (M' := Interval) (n := (0 : WithTop ℕ∞))).continuous
   have hc := he.comp hpair
@@ -143,20 +129,18 @@ theorem continuous_tubeFrame (a : T.Index) (z : S2)
     (continuous_normalFirstModelBasis z b i)
   exact h.congr (fun _ => rfl)
 
-
 theorem tubeFrame_orientation_eq_iff (a : T.Index) (z : S2)
     (b : Basis (Fin 2) ℝ (TangentSpace (𝓡 2) z)) (t t' : Interval) :
     (T.tubeFrame a z b t).orientation = M.orientation.orientation (T.tube a (z, t)) ↔
       (T.tubeFrame a z b t').orientation = M.orientation.orientation (T.tube a (z, t')) := by
   let : PreconnectedSpace Interval := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
-  exact DifferentialGeometry.VectorBundle.frame_orientation_eq_iff
+  exact DifferentialGeometry.Topology.Orientation.VectorBundle.frame_orientation_eq_iff
     (tangentBundleCore (𝓡 3) M.Carrier) (by simp)
     (fun t : Interval => T.tube a (z, t))
     ((T.tube a).continuous.comp (continuous_const.prodMk continuous_id))
     M.orientation.orientation
     (DifferentialGeometry.Topology.Manifold.isCompatibleOrientation_of_manifoldOrientation M.orientation)
     (T.tubeFrame a z b) (T.continuous_tubeFrame a z b) t t'
-
 
 def boundaryFrame (a : T.Index) (z : S2)
     (b : Basis (Fin 2) ℝ (TangentSpace (𝓡 2) z)) (side : Bool) :
@@ -226,8 +210,6 @@ theorem boundaryFrame_orientation_opposite (a : T.Index) (z : S2)
         M.orientation.orientation (T.tube a (z, boundaryLevel true))
       rw [h, neg_neg]
 
-
-
 theorem boundaryFrame_zero (a : T.Index) (z : S2)
     (b : Basis (Fin 2) ℝ (TangentSpace (𝓡 2) z)) (side : Bool) :
     T.boundaryFrame a z b side 0 = T.outwardVector (a, side) z := by
@@ -239,7 +221,6 @@ theorem boundaryFrame_zero (a : T.Index) (z : S2)
       (Prod.ext rfl (one_smul ℝ (EuclideanSpace.single 0 (1 : ℝ))))
   · exact congrArg (mfderiv CI (𝓡 3) (T.tube a) (z, boundaryLevel true))
       (Prod.ext rfl (neg_one_smul ℝ (EuclideanSpace.single 0 (1 : ℝ))))
-
 
 theorem boundaryFrame_succ (a : T.Index) (z : S2)
     (b : Basis (Fin 2) ℝ (TangentSpace (𝓡 2) z)) (side : Bool) (i : Fin 2) :

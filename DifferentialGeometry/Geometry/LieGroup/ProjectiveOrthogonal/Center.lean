@@ -2,18 +2,25 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Tactic.Positivity
-import Mathlib.Topology.Metrizable.Urysohn
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Topology.Metrizable.Urysohn
+public import Mathlib.Dynamics.Ergodic.Action.Regular
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Tactic.Ext
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.FundamentalDomain
+
+@[expose] public section
+
 open MeasureTheory
 open scoped ENNReal Pointwise
 
-namespace DifferentialGeometry.ProjectiveOrthogonalGroup.Center
+namespace DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 variable {n : ℕ}
 
@@ -454,7 +461,7 @@ theorem not_compactSpace_unitary (hn : 1 ≤ n) : ¬ CompactSpace ↥(unitary M)
     linarith
   linarith
 
-theorem not_compactSpace_PO (hn : 1 ≤ n) : ¬ CompactSpace (PO n 1) := by
+theorem not_compactSpace (hn : 1 ≤ n) : ¬ CompactSpace (PO n 1) := by
   intro hcomp
   have hK : IsCompact (Set.univ : Set (PO n 1)) := isCompact_univ_iff.mpr hcomp
   set q : ↥(unitary M) → PO n 1 := QuotientGroup.mk with hqdef
@@ -541,62 +548,37 @@ theorem not_compactSpace_PO (hn : 1 ≤ n) : ¬ CompactSpace (PO n 1) := by
 theorem infinite_of_finite_covolume (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     [hfd : HasFundamentalDomain Γ (PO n 1)]
     (covol : covolume Γ (PO n 1) ≠ ⊤) : Infinite ↥Γ := by
-  have hnc : NoncompactSpace (PO n 1) :=
-    ⟨fun hc => not_compactSpace_PO hn (isCompact_univ_iff.mp hc)⟩
-  have huniv : (volume : Measure (PO n 1)) Set.univ = ⊤ :=
-    measure_univ_of_isMulLeftInvariant _
-  by_contra hinf
-  rw [not_infinite_iff_finite] at hinf
-  set 𝓕 := hfd.ExistsIsFundamentalDomain.choose with h𝓕def
-  have h𝓕 : IsFundamentalDomain Γ 𝓕 volume := hfd.ExistsIsFundamentalDomain.choose_spec
-  have hvol : volume 𝓕 ≠ ⊤ := by
-    have hcv : covolume Γ (PO n 1) = volume 𝓕 := by
-      unfold MeasureTheory.covolume
-      rw [dite_eq_left hfd]
-    rw [hcv] at covol
-    exact covol
-  have : Finite ↥Γ := hinf
-  let : Fintype ↥Γ := Fintype.ofFinite ↥Γ
-  have h1 : (Set.univ : Set (PO n 1)) =ᵐ[volume] ⋃ γ : ↥Γ, γ • 𝓕 := h𝓕.iUnion_smul_ae_eq.symm
-  have hle : (volume : Measure (PO n 1)) Set.univ ≤ Fintype.card ↥Γ • volume 𝓕 := by
-    rw [measure_congr h1]
-    calc (volume : Measure (PO n 1)) (⋃ γ : ↥Γ, γ • 𝓕) ≤ ∑' γ : ↥Γ, volume (γ • 𝓕) :=
-        measure_iUnion_le _
-      _ = ∑' γ : ↥Γ, volume 𝓕 := tsum_congr fun γ => MeasureTheory.measure_smul volume γ 𝓕
-      _ = Fintype.card ↥Γ • volume 𝓕 := by
-        rw [tsum_fintype, Finset.sum_const, Finset.card_univ]
-  have htop : (⊤ : ℝ≥0∞) ≤ Fintype.card ↥Γ • volume 𝓕 := huniv ▸ hle
-  have hfin : Fintype.card ↥Γ • volume 𝓕 ≠ ⊤ := by
-    rw [nsmul_eq_mul]
-    exact ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hvol
-  exact hfin (top_le_iff.mp htop)
+  let : NoncompactSpace (PO n 1) :=
+    ⟨fun hc => not_compactSpace hn (isCompact_univ_iff.mp hc)⟩
+  exact DifferentialGeometry.Analysis.Integration.Measure.infinite_of_finite_covolume volume
+    (measure_univ_of_isMulLeftInvariant volume) covol
 
-theorem t3Space_PO (hn : 1 ≤ n) : T3Space (PO n 1) := by
+theorem t3Space (hn : 1 ≤ n) : T3Space (PO n 1) := by
   have : IsClosed (SetLike.coe (Subgroup.center ↥(unitary M)) : Set ↥(unitary M)) :=
     (center_finite hn).isClosed
   infer_instance
 
-theorem t2Space_PO (hn : 1 ≤ n) : T2Space (PO n 1) := by
-  have := t3Space_PO hn
+theorem t2Space (hn : 1 ≤ n) : T2Space (PO n 1) := by
+  have := t3Space hn
   infer_instance
 
 theorem isClosed_of_discrete (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) : IsClosed (SetLike.coe Γ) := by
   have : DiscreteTopology ↥Γ := SetLike.isDiscrete_iff_discreteTopology.mp disc
-  have := t2Space_PO hn
+  have := t2Space hn
   exact Subgroup.isClosed_of_discreteTopology
 
 theorem properlyDiscontinuousSMul_of_discrete (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) : ProperlyDiscontinuousSMul Γ (PO n 1) := by
-  have := t2Space_PO hn
+  have := t2Space hn
   exact Subgroup.properlyDiscontinuousSMul_of_tendsto_cofinite Γ
     (Subgroup.tendsto_coe_cofinite_of_isDiscrete Γ disc)
 
 theorem t2Space_orbitQuotient (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) :
     T2Space (Quotient (MulAction.orbitRel Γ (PO n 1))) := by
-  have := t2Space_PO hn
+  have := t2Space hn
   have := properlyDiscontinuousSMul_of_discrete hn Γ disc
   infer_instance
 
-end DifferentialGeometry.ProjectiveOrthogonalGroup.Center
+end DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal

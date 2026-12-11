@@ -1,0 +1,200 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRatio
+public import DifferentialGeometry.Topology.ProperMap.SignedFunction
+public import DifferentialGeometry.Topology.Connected.DomainTrichotomy
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter Topology
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+
+theorem zeroRadius_pos
+    (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+      T V vs ζ Λz θ W g δn n B oM) (k : S.ZeroIdx) : 0 < S.zeroRadius k := by
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  let _ := S.family.instMetricN
+  let _ := S.family.instChartedN
+  let _ := S.family.instMetricC
+  exact (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
+
+namespace BoundaryStageChainWithBounds
+
+variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+    θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+
+theorem stageMap_one_zeroBlock (k : S.ZeroIdx) (p : W.Carrier) :
+    C.toChain.stageMap 1 p (Sum.inl (S.zeroTag k)) =
+      C.toChain.E p (Sum.inl (S.zeroTag k)) := by
+  change DifferentialGeometry.Geometry.Metric.blockRestrict ((actualSlots S).stageTagsAug 1) (C.toChain.E p)
+    (Sum.inl (S.zeroTag k)) = _
+  rw [BoundaryInteriorSlots.stageTagsAug,
+    DifferentialGeometry.Geometry.Metric.BlockMap.blockRestrict_disjSum_inl (zeroTag_mem_stageTags S 1 k)]
+
+private theorem interior_sublevel_iff_BG4 {α : Type*} [TopologicalSpace α]
+    {D F : Set α} {d : α → ℝ} (hdomain : D = {p | d p ≤ 0})
+    (hfrontier : frontier D = F) (hface : F = {p | d p = 0}) (hd : Continuous d)
+    (p : α) : p ∈ interior D ↔ d p < 0 := by
+  constructor
+  · intro hp
+    have hpD : p ∈ D := interior_subset hp
+    rw [hdomain] at hpD
+    have hle : d p ≤ 0 := hpD
+    rcases hle.lt_or_eq with hlt | heq
+    · exact hlt
+    · have hpF : p ∈ F := hface.symm ▸ heq
+      exact False.elim ((hfrontier.symm ▸ hpF).2 hp)
+  · intro hp
+    have hopen : IsOpen {q | d q < 0} := isOpen_lt hd continuous_const
+    have hsub : {q | d q < 0} ⊆ D := by
+      intro q hq
+      rw [hdomain]
+      exact le_of_lt (show d q < 0 from hq)
+    exact interior_maximal hsub hopen hp
+
+theorem exists_zeroFaceFun {Bs : Bases C.toChain}
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (k : S.ZeroIdx) :
+    ∃ h : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → ℝ,
+      ContinuousOn h (Bs.base 1) ∧
+      (∀ y ∈ Bs.base 1,
+        (h y < 0 ↔ Bs.fibre 1 y ⊆ interior (C.toChain.actualZeroDomain k)) ∧
+        (h y = 0 ↔ Bs.fibre 1 y ⊆ C.toChain.actualZeroFace k) ∧
+        (0 < h y ↔ Bs.fibre 1 y ⊆ (C.toChain.actualZeroDomain k)ᶜ)) ∧
+      (∀ y ∈ Bs.base 1, h y = 0 → ∃ O : Set (BoundaryAmbient S.IntTag
+        (Fin S.boundaryCollar.cusp.count)), IsOpen O ∧ y ∈ O ∧ ContDiffOn ℝ ∞ h O) ∧
+      (∀ p ∈ Bs.source 1, h (C.toChain.stageMap 1 p) = 0 →
+        ContMDiffAt W.model 𝓘(ℝ, ℝ) ∞ (fun q => h (C.toChain.stageMap 1 q)) p ∧
+        mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 ∧
+        (C.toChain.heightRatio p = 4 * Δ →
+          Surjective fun v : TangentSpace W.model p =>
+            (mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p v,
+              mvfderiv W.model C.toChain.heightRatio p v))) := by
+  classical
+  obtain ⟨O, hO, hfaceO, hOr⟩ := Z.ratio_near k
+  have hZc : IsClosed (C.toChain.actualZeroDomain k) := (Z.isCompact_domain k).isClosed
+  have hF : frontier (C.toChain.actualZeroDomain k) = C.toChain.actualZeroFace k :=
+    Z.frontier_eq k
+  have hunion : interior (C.toChain.actualZeroDomain k) ∪ C.toChain.actualZeroFace k =
+      C.toChain.actualZeroDomain k := by
+    rw [← hF, ← closure_eq_interior_union_frontier, hZc.closure_eq]
+  have hdisj : Disjoint (interior (C.toChain.actualZeroDomain k))
+      (C.toChain.actualZeroFace k) := by
+    rw [← hF]
+    exact Set.disjoint_left.mpr fun x hx hxf => hxf.2 hx
+  have hint_iff : ∀ p, p ∈ interior (C.toChain.actualZeroDomain k) ↔ Z.defFn k p < 0 :=
+    interior_sublevel_iff_BG4 (Z.domain_eq k) hF (Z.face_eq k) (Z.defFn_smooth k).continuous
+  have hface_iff : ∀ p, p ∈ C.toChain.actualZeroFace k ↔ Z.defFn k p = 0 := by
+    intro p
+    rw [Z.face_eq k]
+    rfl
+  have hdich : ∀ y ∈ Bs.base 1,
+      Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ interior (C.toChain.actualZeroDomain k) ∨
+      Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆ C.toChain.actualZeroFace k ∨
+      Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆
+        (interior (C.toChain.actualZeroDomain k) ∪ C.toChain.actualZeroFace k)ᶜ := by
+    intro y hy
+    apply IsPreconnected.subset_interior_or_frontier_or_compl hZc hF (C.isPreconnected_edgeFibre WF hy)
+    intro q hq hqf q' hq'
+    exact C.toChain.zeroFace_saturated (zeroTag_mem_stageTags S 1 k) hqf
+      (hq'.2.trans hq.2.symm)
+  have hR0 : 0 < S.zeroRadius k := zeroRadius_pos S k
+  have hΩ : IsOpen {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) |
+      (z (Sum.inl (S.zeroTag k))).snd ≠ 0} :=
+    isOpen_ne_fun (blockMarkerCLM (V := fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²)
+      (Sum.inl (S.zeroTag k))).continuous continuous_const
+  have hsameO : ∀ q ∈ O, zeroRatio S k (C.toChain.stageMap 1 q) = Z.defFn k q := by
+    intro q hq
+    have h1 := C.toChain.zero_base_function (zeroTag_mem_stageTags S 1 k) q
+    have h2 := (hOr q hq).2
+    unfold zeroRatio
+    rw [h1, h2]
+    rfl
+  have hΩO : ∀ q ∈ O, (C.toChain.stageMap 1 q (Sum.inl (S.zeroTag k))).snd ≠ 0 := by
+    intro q hq
+    rw [C.stageMap_one_zeroBlock k q]
+    have h1 := (hOr q hq).1
+    have h2 : 0 < C.toChain.zeroMarker k q := by nlinarith only [hR0, h1]
+    exact h2.ne'
+  have hf₂ : Continuous (C.toChain.stageMap 1) := (C.contMDiff_stageMap 1).continuous
+  obtain ⟨h, hcont, hsign, hsm⟩ := exists_continuous_signed_function_of_proper (X := Bs.source 1)
+    (f := C.toChain.stageMap 1) (B := Bs.base 1) hf₂.continuousOn (Bs.image_eq 1) (Bs.proper 1)
+    (R := interior (C.toChain.actualZeroDomain k)) (P := C.toChain.actualZeroFace k)
+    isOpen_interior (by rw [hunion]; exact hZc) hdisj hdich (O := O) hO
+    (fun p hp => hfaceO hp.1) (a := zeroRatio S k) (d := Z.defFn k) hΩ
+    (contDiffOn_zeroRatio S k).continuousOn (fun p hp => hΩO p hp.1)
+    (fun p hp => hsameO p hp.1) (fun p _ => hint_iff p) (fun p _ => hface_iff p)
+  rw [hunion] at hsign
+  refine ⟨h, hcont, hsign, ?_, ?_⟩
+  · intro y hy h0
+    obtain ⟨V, hVo, hyV, hVeq⟩ := hsm y hy ((hsign y hy).2.1.mp h0)
+    have hyΩ : y ∈ {z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) |
+        (z (Sum.inl (S.zeroTag k))).snd ≠ 0} := by
+      obtain ⟨p, hp⟩ : (Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y}).Nonempty := by
+        rw [← Bs.image_eq 1] at hy
+        obtain ⟨p, hp, rfl⟩ := hy
+        exact ⟨p, hp, rfl⟩
+      have hpf : p ∈ C.toChain.actualZeroFace k := ((hsign y hy).2.1.mp h0) hp
+      have := hΩO p (hfaceO hpf)
+      rwa [show C.toChain.stageMap 1 p = y from hp.2] at this
+    refine ⟨V ∩ {z | (z (Sum.inl (S.zeroTag k))).snd ≠ 0}, hVo.inter hΩ, ⟨hyV, hyΩ⟩, ?_⟩
+    exact ((contDiffOn_zeroRatio S k).mono inter_subset_right).congr
+      fun z hz => hVeq z hz.1
+  · intro p hp h0
+    have hy : C.toChain.stageMap 1 p ∈ Bs.base 1 := Bs.image_eq 1 ▸ mem_image_of_mem _ hp
+    have hfib : Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {C.toChain.stageMap 1 p} ⊆
+        C.toChain.actualZeroFace k := (hsign _ hy).2.1.mp h0
+    have hpf : p ∈ C.toChain.actualZeroFace k := hfib ⟨hp, rfl⟩
+    have hpO : p ∈ O := hfaceO hpf
+    obtain ⟨V, hVo, hyV, hVeq⟩ := hsm _ hy hfib
+    have hheq : (fun q => h (C.toChain.stageMap 1 q)) =ᶠ[𝓝 p] Z.defFn k := by
+      filter_upwards [(hVo.preimage hf₂).mem_nhds hyV, hO.mem_nhds hpO] with q hqV hqO
+      rw [hVeq _ hqV]
+      exact hsameO q hqO
+    have hdef0 : Z.defFn k p = 0 := (hface_iff p).mp hpf
+    have hreg : mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 := by
+      rw [DifferentialGeometry.Analysis.mvfderiv_congr_of_eventuallyEq hheq]
+      exact DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff.mpr (Z.defFn_regular k p hdef0)
+    refine ⟨(Z.defFn_smooth k p).congr_of_eventuallyEq hheq, hreg, fun hT => ?_⟩
+    have hyΩ : C.toChain.stageMap 1 p ∈ {z : BoundaryAmbient S.IntTag
+        (Fin S.boundaryCollar.cusp.count) | (z (Sum.inl (S.zeroTag k))).snd ≠ 0} := hΩO p hpO
+    have hca : ContDiffAt ℝ ∞ (zeroRatio S k) (C.toChain.stageMap 1 p) :=
+      (contDiffOn_zeroRatio S k).contDiffAt (hΩ.mem_nhds hyΩ)
+    have hhd : DifferentiableAt ℝ h (C.toChain.stageMap 1 p) :=
+      (hca.differentiableAt (by simp)).congr_of_eventuallyEq
+        (Filter.mem_of_superset (hVo.mem_nhds hyV) fun z hz => hVeq z hz)
+    exact C.surjective_comp_height (Bs.source_one_subset_edgeParent hp) hT hhd hreg
+
+end BoundaryStageChainWithBounds
+
+end DifferentialGeometry.Geometry.Collapse

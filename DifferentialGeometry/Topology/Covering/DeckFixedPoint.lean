@@ -1,6 +1,8 @@
-import Mathlib.Topology.Covering.Basic
+module
 
+public import Mathlib.Topology.Covering.Basic
 
+public section
 
 namespace DifferentialGeometry.Topology.Covering
 

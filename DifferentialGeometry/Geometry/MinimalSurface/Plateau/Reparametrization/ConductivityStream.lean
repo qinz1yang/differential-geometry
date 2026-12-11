@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackConductivity
-import DifferentialGeometry.Geometry.Measure.Area.Regularization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.RegularizedMetric
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
+public import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackConductivity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+
+public section
 
 section
 
@@ -13,7 +16,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -58,13 +61,15 @@ theorem SmoothDiskExtension.exists_regularized_metric_dirichlet_stream
   obtain ⟨η, hη, hsub⟩ := (isCompact_closedBall (0 : ℂ) 1).exists_cthickening_subset_open hN hDN
   have hball : Metric.closedBall (0 : ℂ) (η + 1) ⊆ N := by
     simpa only [cthickening_closedBall hη.le (zero_le_one' ℝ)] using hsub
-  have hr : 0 < η / 2 + 1 := by positivity
-  have hrR : η / 2 + 1 < η + 1 := by linarith
+  have hr1 : 1 < η / 2 + 1 := lt_add_of_pos_left 1 (half_pos hη)
+  have hr : 0 < η / 2 + 1 := zero_lt_one.trans hr1
+  have hrR : η / 2 + 1 < η + 1 := by
+    simpa only [add_comm] using (add_lt_add_right (half_lt_self hη) 1)
   have hh := exists_dirichlet_stream_pullbackConductivity g hN hQs hδ hr hrR hball
   have hz : Complex.orthonormalBasisOneI.repr (0 : ℂ) = 0 := map_zero _
   rw [hz] at hh
   obtain ⟨B, A, u, v, s, hAB, hBc, hA, hu, ht, hv, hs, huv, hds, hBel⟩ := hh
-  refine ⟨Ω, δ, η / 2 + 1, η + 1, h, B, A, u, v, s, hδ, by linarith,
+  refine ⟨Ω, δ, η / 2 + 1, η + 1, h, B, A, u, v, s, hδ, hr1,
     hrR, hball, hinner, hbound, ?_, hAB, hBc, hA, hu, ht, hv, hs, huv, hds, hBel⟩
   simpa only [riemannianDiskArea_eq_of_extension g q Q heq] using harea
 
@@ -83,7 +88,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -152,7 +157,7 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

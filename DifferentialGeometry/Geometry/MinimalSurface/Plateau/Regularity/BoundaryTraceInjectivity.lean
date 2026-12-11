@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import Mathlib.Order.Hom.Set
-import Mathlib.Topology.Order.MonotoneContinuity
+module
+
+public import Mathlib.Order.Hom.Set
+public import Mathlib.Topology.Order.MonotoneContinuity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
+public import DifferentialGeometry.Topology.Circle.Lift
+
+public section
 
 set_option autoImplicit false
 
@@ -13,38 +17,14 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private theorem injective_circleMap_of_strictMono_lift
-    {σ : C(loopCircle, loopCircle)} {a : ℝ → ℝ}
-    (ha : Continuous a) (hmono : StrictMono a)
-    (hperiod : ∀ t, a (t + 1) = a t + 1)
-    (hlift : ∀ t : ℝ, (a t : loopCircle) = σ (t : loopCircle)) :
-    Function.Injective σ := by
-  let f : CircleDeg1Lift :=
-    { toFun := a
-      monotone' := hmono.monotone
-      map_add_one' := hperiod }
-  have hsur : Function.Surjective a :=
-    (CircleDeg1Lift.continuous_iff_surjective f).mp ha
-  let F : ℝ ≃ₜ ℝ := (hmono.orderIsoOfSurjective a hsur).toHomeomorph
-  let H : loopCircle ≃ₜ loopCircle := affineCircleHomeomorph F hperiod
-  have hH (θ : loopCircle) : H θ = σ θ := by
-    obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
-    change (a t : loopCircle) = σ (t : loopCircle)
-    exact hlift t
-  intro θ η h
-  apply H.injective
-  rw [hH, hH, h]
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Boundary rank makes the original weakly monotone boundary phase injective.
-No global injectivity of the disk is assumed. -/
 theorem SmoothDiskExtension.injective_boundary_phase
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ)
-    {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
+    {σ : C(loopCircle, loopCircle)} (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ)
     (htrace : diskTrace q = γ.comp σ)
     (hrank : ∀ z ∈ sphere (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z)) :
@@ -68,14 +48,11 @@ theorem SmoothDiskExtension.injective_boundary_phase
     change -σ θ = -σ η
     exact congrArg Neg.neg h
 
-/-- Every boundary value has a singleton fiber when boundary rank holds and
-the interior misses the prescribed boundary curve. The disk and its phase
-are the supplied ones, with either orientation. -/
 theorem SmoothDiskExtension.boundary_fiber_eq
     {γ : freeLoop M} {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
     (hγ : IsSmoothEmbeddedLoop (E := E) γ)
-    {σ : C(loopCircle, loopCircle)} (hσ : IsWeaklyMonotoneOnce σ)
+    {σ : C(loopCircle, loopCircle)} (hσ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce σ)
     (htrace : diskTrace q = γ.comp σ)
     (hrank : ∀ z ∈ sphere (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z))

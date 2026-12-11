@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
-import DifferentialGeometry.Topology.VectorField.Transport
+module
+
+public import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
+public import DifferentialGeometry.Topology.VectorField.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Set
@@ -11,22 +15,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
 def patchOnOpen (U : TopologicalSpace.Opens M) (V : ∀ x : M, TangentSpace I x)
     (W : ∀ x : U, TangentSpace I x) (x : M) : TangentSpace I x := by
   classical
   exact if hx : x ∈ U then W ⟨x, hx⟩ else V x
 
-
 theorem patchOnOpen_of_mem (U : TopologicalSpace.Opens M)
     (V : ∀ x : M, TangentSpace I x) (W : ∀ x : U, TangentSpace I x)
     {x : M} (hx : x ∈ U) : patchOnOpen U V W x = W ⟨x, hx⟩ := dite_eq_left hx
 
-
 theorem patchOnOpen_of_not_mem (U : TopologicalSpace.Opens M)
     (V : ∀ x : M, TangentSpace I x) (W : ∀ x : U, TangentSpace I x)
     {x : M} (hx : x ∉ U) : patchOnOpen U V W x = V x := dite_eq_right hx
-
 
 theorem patchOnOpen_eq_self_off (U : TopologicalSpace.Opens M)
     (V : ∀ x : M, TangentSpace I x) (W : ∀ x : U, TangentSpace I x) {K : Set M}
@@ -35,7 +35,6 @@ theorem patchOnOpen_eq_self_off (U : TopologicalSpace.Opens M)
   by_cases hxU : x ∈ U
   · exact (patchOnOpen_of_mem U V W hxU).trans (hW ⟨x, hxU⟩ hx)
   · exact patchOnOpen_of_not_mem U V W hxU
-
 
 theorem patchOnOpen_eventuallyEq_self (U : TopologicalSpace.Opens M)
     (V : ∀ x : M, TangentSpace I x) (W : ∀ x : U, TangentSpace I x) {K : Set M}
@@ -57,7 +56,7 @@ theorem patchOnOpen_eventuallyEq_mpullback (U : TopologicalSpace.Opens M)
   filter_upwards [U.isOpen.mem_nhds hx] with y hy
   exact congrArg (fun v : TangentSpace I y ↦ (⟨y, v⟩ : TangentBundle I M))
     ((patchOnOpen_of_mem U V W hy).trans
-      (DifferentialGeometry.Manifold.mpullback_openSubtype_symm I U ⟨⟨x, hx⟩⟩ W hy).symm)
+      (DifferentialGeometry.Topology.VectorField.mpullback_openSubtype_symm I U ⟨⟨x, hx⟩⟩ W hy).symm)
 
 theorem contMDiffAt_patchOnOpen_of_mem [IsManifold I 1 M]
     (U : TopologicalSpace.Opens M) (V : ∀ x : M, TangentSpace I x)

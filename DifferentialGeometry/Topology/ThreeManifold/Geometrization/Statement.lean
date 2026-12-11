@@ -1,20 +1,24 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 structure GeometricDecomposition (P : ConnectedClosedOrientedManifold.{u} 3) where
   carrier : CompactCarrier.{u}
   components : carrier.Components
   boundary : TorusGluing carrier
-  assembly : SmoothAssembly boundary
-  reconstruction : assembly.Reconstruction P
-  incompressible : assembly.Incompressible reconstruction
+  smoothGluing : Smooth boundary
+  reconstruction : smoothGluing.Reconstruction P
+  incompressible : smoothGluing.Incompressible reconstruction
   leftPiece : Fin boundary.count → Fin components.count
   rightPiece : Fin boundary.count → Fin components.count
   left_owned : ∀ i, boundary.gluing.left i ⊆ components.piece (leftPiece i)
@@ -65,4 +69,4 @@ theorem geometrizes_of_orientedDiffeomorph
   obtain ⟨C⟩ := h
   exact ⟨C.transport f⟩
 
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold

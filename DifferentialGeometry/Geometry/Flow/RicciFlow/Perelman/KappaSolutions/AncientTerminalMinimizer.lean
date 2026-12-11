@@ -1,16 +1,35 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMinimizerInterior
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Naturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Naturality
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMinimizerInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Naturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Naturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood Set
 open scoped _root_.Manifold ContDiff
 
@@ -19,7 +38,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientTerminalMinimizerTopology : TopologicalSpace F.M := F.topology
 local instance ancientTerminalMinimizerCharted : ChartedSpace H F.M := F.charted
@@ -33,14 +52,14 @@ private theorem exists_lRegularized_minimizer_of_ancient_of_innerProductSpace
     ∃ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
       alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
-      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
+      IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
       lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
         lCost F.S 0 x (alpha (Real.sqrt tau)) tau := by
   obtain ⟨alpha, halpha, hgeo, ha0, hab, hact, _⟩ :=
     exists_lRegularizedMin_contMDiff_one_regularizedGeodesicOn_of_ancient F hF x y htau
   have hb : 0 < Real.sqrt tau := Real.sqrt_pos.mpr htau
-  have hregb : 0 - (Real.sqrt tau) ^ 2 ∈ ancientTimeInterval.regular := by
-    rw [ancientTimeInterval_regular, mem_Iio, zero_sub]
+  have hregb : 0 - (Real.sqrt tau) ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular := by
+    rw [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_regular, mem_Iio, zero_sub]
     exact neg_neg_of_pos (sq_pos_of_pos hb)
   obtain ⟨beta, hbeta, heq, hgeob⟩ :=
     exists_lRegularizedGeodesic_extension_Ioc_of_contMDiff_one
@@ -54,15 +73,15 @@ private theorem exists_lRegularized_minimizer_of_ancient_of_innerProductSpace
   rw [uIoo_of_le hb.le] at hs
   exact heq ⟨hs.1.le, hs.2.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood Set
 open scoped _root_.Manifold ContDiff
 
@@ -71,7 +90,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance ancientTerminalTopology : TopologicalSpace F.M := F.topology
 local instance ancientTerminalCharted : ChartedSpace H F.M := F.charted
@@ -85,7 +104,7 @@ theorem exists_lRegularized_minimizer_of_ancient
     ∃ alpha : ℝ → F.M,
       ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
       alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
-      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
+      IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
       lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
         lCost F.S 0 x (alpha (Real.sqrt tau)) tau := by
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := toEuclidean
@@ -103,6 +122,6 @@ theorem exists_lRegularized_minimizer_of_ancient
     exact (lRegularizedAction_pullback F.S Phi.symm 0 alpha 0 (Real.sqrt tau)).symm.trans
       (haction.trans (lCost_pullback F.S Phi.symm 0 x (alpha (Real.sqrt tau)) tau))
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

@@ -1,15 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+module
 
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace Chart
+namespace DifferentialGeometry.Analysis.Sobolev.Manifold.Measure
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -18,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
@@ -30,7 +33,7 @@ lemma image_extChartAt_compact_subset_target_of_subset
   refine ⟨?_, ?_⟩
   · have hsub : K ⊆ (extChartAt I α).source := by
       intro x hx
-      rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
         (I := I) (M := M)]
       exact hK_sub hx
     have hcont : ContinuousOn (extChartAt I α) K :=
@@ -38,18 +41,10 @@ lemma image_extChartAt_compact_subset_target_of_subset
     exact hK_compact.image_of_continuousOn hcont
   · rintro y ⟨x, hx, rfl⟩
     have hxsrc : x ∈ (extChartAt I α).source := by
-      rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+      rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
         (I := I) (M := M)]
       exact hK_sub hx
     exact (extChartAt I α).map_source hxsrc
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-lemma image_extChartAt_tsupport_subset_image_K
-    {u : M → ℝ} {K : Set M} {α : M}
-    (hu_support : tsupport u ⊆ K) :
-    (extChartAt I α) '' (tsupport u) ⊆ (extChartAt I α) '' K := by
-  rintro y ⟨x, hx, rfl⟩
-  exact ⟨x, hu_support hx, rfl⟩
 
 theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of_subset
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -59,13 +54,13 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of
     ∃ C : ℝ, 0 < C ∧
       ∀ {u : M → ℝ}, Measurable u → tsupport u ⊆ K →
         eLpNorm u p
-            (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M))
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M))
           ≤ ENNReal.ofReal C *
-              eLpNorm (chartPushedRaw I α u) p
+              eLpNorm (Integration.Measure.Chart.chartPushedRaw I α u) p
                 ((volume : Measure
                   (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-                  (chartTargetEuclid (I := I) (M := M) α)) := by
+                  (Chart.chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   by_cases hK_ne : K.Nonempty
   · obtain ⟨hK_E_compact, hK_E_sub_target⟩ :=
@@ -73,14 +68,13 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of
         (I := I) (M := M) (K := K) (α := α) hK_compact hK_sub
     have hK_E_ne : ((extChartAt I α) '' K).Nonempty := hK_ne.image _
     obtain ⟨C, hC_pos, hC_bnd⟩ :=
-      eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform
+      Integration.Measure.Chart.eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform
         (I := I) (M := M) g α hK_E_compact hK_E_ne hK_E_sub_target hp_one hp_top
     refine ⟨C, hC_pos, ?_⟩
     intro u hu_meas hu_support
     have hu_chart_support : tsupport u ⊆ (chartAt H α).source := hu_support.trans hK_sub
     have hu_K_E : (extChartAt I α) '' (tsupport u) ⊆ (extChartAt I α) '' K :=
-      image_extChartAt_tsupport_subset_image_K (I := I) (u := u) (K := K) (α := α)
-        hu_support
+      Set.image_mono hu_support
     exact hC_bnd hu_meas hu_chart_support hu_K_E
   · rw [Set.not_nonempty_iff_eq_empty] at hK_ne
     refine ⟨1, one_pos, ?_⟩
@@ -101,14 +95,14 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞)) :
     ∃ C : ℝ, 0 < C ∧
       ∀ {u : M → ℝ}, Measurable u → tsupport u ⊆ K →
-        eLpNorm (chartPushedRaw I α u) p
+        eLpNorm (Integration.Measure.Chart.chartPushedRaw I α u) p
             ((volume : Measure
               (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-              (chartTargetEuclid (I := I) (M := M) α))
+              (Chart.chartTargetEuclid (I := I) (M := M) α))
           ≤ ENNReal.ofReal C *
               eLpNorm u p
-                (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-                  (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) := by
+                (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+                  (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)) := by
   classical
   by_cases hK_ne : K.Nonempty
   · obtain ⟨hK_E_compact, hK_E_sub_target⟩ :=
@@ -116,14 +110,13 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of
         (I := I) (M := M) (K := K) (α := α) hK_compact hK_sub
     have hK_E_ne : ((extChartAt I α) '' K).Nonempty := hK_ne.image _
     obtain ⟨C, hC_pos, hC_bnd⟩ :=
-      eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform
+      Integration.Measure.Chart.eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform
         (I := I) (M := M) g α hK_E_compact hK_E_ne hK_E_sub_target hp_one hp_top
     refine ⟨C, hC_pos, ?_⟩
     intro u hu_meas hu_support
     have hu_chart_support : tsupport u ⊆ (chartAt H α).source := hu_support.trans hK_sub
     have hu_K_E : (extChartAt I α) '' (tsupport u) ⊆ (extChartAt I α) '' K :=
-      image_extChartAt_tsupport_subset_image_K (I := I) (u := u) (K := K) (α := α)
-        hu_support
+      Set.image_mono hu_support
     exact hC_bnd hu_meas hu_chart_support hu_K_E
   · rw [Set.not_nonempty_iff_eq_empty] at hK_ne
     refine ⟨1, one_pos, ?_⟩
@@ -135,18 +128,18 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of
       have hx_notsupp : x ∉ tsupport u := by rw [hu_support_eq]; simp
       exact image_eq_zero_of_notMem_tsupport hx_notsupp
     have hchartPushedRaw_zero :
-        chartPushedRaw I α u = (fun _ => (0 : ℝ)) := by
+        Integration.Measure.Chart.chartPushedRaw I α u = (fun _ => (0 : ℝ)) := by
       rw [hu_zero]
       funext y
       classical
-      by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-      · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α (0 : M → ℝ) hy]
+      by_cases hy : y ∈ Chart.chartTargetEuclid (I := I) (M := M) α
+      · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α (0 : M → ℝ) hy]
         rfl
-      · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α (0 : M → ℝ) hy]
+      · rw [Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α (0 : M → ℝ) hy]
     rw [hchartPushedRaw_zero, eLpNorm_fun_zero]
     exact zero_le
 
-end Chart
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Manifold.Measure

@@ -1,13 +1,16 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
+
+public section
 
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
-
 
 theorem exists_boundary_flow_collar_diffeomorph_height
     {n : ℕ} {M : Type*} [TopologicalSpace M]
@@ -34,7 +37,7 @@ theorem exists_boundary_flow_collar_diffeomorph_height
         ⟨{q | (q.2 : ℝ) < δ},
           isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const⟩
       ∃ Y : Opens M, (𝓡∂ (n + 1)).boundary M ⊆ Y ∧ Y ≤ N ∧
-        ∃ d : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ∃ d : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) S Y ∞,
           (∀ q : S, (d q : M) = F ((q.val.1 : M), (q.val.2 : ℝ))) ∧
           ∀ q : S, r (d q : M) = (q.val.2 : ℝ) := by
@@ -63,7 +66,6 @@ theorem exists_boundary_flow_collar_diffeomorph_height
   change r (F ((p : M),t)) = r (F ((p : M),0)) + 1*(t-0) at hh
   simpa only [hzero (p : M) (hKU p.property),hrzero p,one_mul,sub_zero,zero_add] using hh
 
-
 theorem exists_unit_height_boundary_collar
     {n : ℕ} {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]
@@ -84,7 +86,7 @@ theorem exists_unit_height_boundary_collar
           ⟨{q | (q.2 : ℝ) < δ},
             isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const⟩
         ∃ Y : Opens M, (𝓡∂ (n + 1)).boundary M ⊆ Y ∧ Y ≤ N ∧
-          ∃ d : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+          ∃ d : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
             (𝓡∂ (n + 1)) S Y ∞,
             (∀ p, (d ⟨(p, ⟨0, ⟨le_rfl, hε.le⟩⟩), hδ⟩ : M) =
               boundaryInclusion (𝓡∂ (n + 1)) M p) ∧

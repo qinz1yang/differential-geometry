@@ -3,8 +3,46 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderFrontierSides
+module
+
+public import DifferentialGeometry.Topology.Connected.FrontierLevel
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+
+public section
+
+section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology
+
+theorem continuous_cylinder_frontier_sides
+    {Y X : Type*} [TopologicalSpace Y] [ConnectedSpace Y] [TopologicalSpace X]
+    {f : Y × Icc (0 : ℝ) 1 → X} (hf : Continuous f) {D : Set X} (hD : IsClosed D)
+    {t : ℝ}
+    (hfront : ∀ p, f p ∈ frontier D ↔ (p.2 : ℝ) = t)
+    (hin : ∃ p, f p ∈ interior D) (hout : ∃ p, f p ∉ D) :
+    ((∀ p, f p ∈ interior D ↔ (p.2 : ℝ) < t) ∧
+      (∀ p, f p ∈ D ↔ (p.2 : ℝ) ≤ t)) ∨
+    ((∀ p, f p ∈ interior D ↔ t < (p.2 : ℝ)) ∧
+      ∀ p, f p ∈ D ↔ t ≤ (p.2 : ℝ)) := by
+  exact frontier_eq_level_sides isPreconnected_Icc hf hD hfront hin hout
+
+theorem isConnected_range_inter_and_sdiff_of_frontier_level
+    {Y X : Type*} [TopologicalSpace Y] [ConnectedSpace Y] [TopologicalSpace X]
+    {f : Y × Icc (0 : ℝ) 1 → X} (hf : Continuous f) {D : Set X} (hD : IsClosed D)
+    {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1)
+    (hfront : ∀ p, f p ∈ frontier D ↔ (p.2 : ℝ) = t)
+    (hin : ∃ p, f p ∈ interior D) (hout : ∃ p, f p ∉ D) :
+    IsConnected (range f ∩ D) ∧ IsConnected (range f \ D) := by
+  exact isConnected_inter_and_sdiff_of_frontier_level isPreconnected_Icc
+    (by rwa [interior_Icc]) hf hD hfront hin hout
+
+end DifferentialGeometry.Topology
+
+end
 
 open Set Topology
 
@@ -53,7 +91,7 @@ theorem exists_isAnnulusOn_with_frontier_sides
   have hA : IsAnnulusOn A A₀ A₁ := isAnnulusOn_of_homeomorph_stdSimplexBoundary_prod φ
   have hval (q : stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) : f (e.symm q) = (φ q : X) :=
     congrArg (fun z => (φ z : X)) (e.apply_symm_apply q)
-  rcases continuous_cylinder_frontier_sides hf hD ht hfFront hfi hfo with
+  rcases continuous_cylinder_frontier_sides hf hD hfFront hfi hfo with
     ⟨hlow, hlowD⟩ | ⟨hupp, huppD⟩
   · refine ⟨A₀, A₁, hA, ?_, ?_, hconn⟩
     · rintro x ⟨y, ⟨q, hq, rfl⟩, rfl⟩

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Algebra.Group.Subgroup.Actions
-import Mathlib.GroupTheory.OrderOfElement
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Algebra.Group.Subgroup.Actions
+public import Mathlib.GroupTheory.OrderOfElement
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
+
+@[expose] public section
 
 noncomputable section
 
@@ -63,7 +67,7 @@ theorem fixedPoints_nonempty_of_finite (G : Type*) [Group G] [Finite G]
   apply ext
   exact congrArg Prod.snd (h.symm.trans hc.symm)
 
-theorem isOfFinOrder_iff_eq_one (G : Type*) [Group G]
+protected theorem isOfFinOrder_iff_eq_one (G : Type*) [Group G]
     [MulAction G (Hyperboloid E)] [IsIsometricSMul G (Hyperboloid E)]
     [IsCancelSMul G (Hyperboloid E)] (g : G) : IsOfFinOrder g ↔ g = 1 := by
   constructor

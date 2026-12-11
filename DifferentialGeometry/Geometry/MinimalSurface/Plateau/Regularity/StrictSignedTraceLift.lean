@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoCollapsedBoundaryArc
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.NoCollapsedBoundaryArc
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,9 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- The actual smooth signed trace lift of the same Morrey disk is strict:
-equal lift values would collapse the boundary interval between them. The
-original lift, circle map, trace identity and orientation are retained. -/
 theorem IsMorreyDisk.exists_smooth_strict_signed_lift
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {a : C(closedDisk, M)} (ha : IsMorreyDisk g γ a)

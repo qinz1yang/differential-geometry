@@ -1,23 +1,37 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
+module
 
-/-!
-Actual capped-side data retains the original smooth maps and all coverage fields. The collar
-identity holds on a positive germ on each side, and its target width stays fixed.
--/
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSide
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   {T : SphericalTubeSystem Q.toClosedOrientedManifold} {N : ClosedOrientedManifold.{u} 3}
   (K : SphericalCapping Q.toClosedOrientedManifold N T) (a : T.Index)
@@ -32,21 +46,21 @@ structure SideDataGerm where
   port_false_ne_true : port false ≠ port true
   holonomy : Bool → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   solid : Bool → (discPlanarBase.{u} 1).surface.Carrier × Circle → N.Carrier
-  smooth : ∀ t, ContMDiff ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+  smooth : ∀ t, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
     (𝓡 3) ∞ (solid t)
   mfderiv_bijective : ∀ t q, Function.Bijective (mfderiv
-    ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
+    ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
   injective : ∀ t, Function.Injective (solid t)
   collar : ∀ t (p : Torus) (s : ℝ) (hs : 0 ≤ s), s < η t →
-    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs), p.2) =
-      SplitTube.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
+    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
+      Seifert.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
         (((holonomy t p).1 : ℂ), δ_star * s), (holonomy t p).2))
   cap_mem : ∀ t w, ∃ q, solid t q = K.cap (a, t) w
   core_mem : ∀ y : E.toTorus.cutCarrier.Carrier, E.InSplitRegion (j := j) (b := b) y →
-    E.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = SplitTube.coreMap K (E.toTorus.cutMap y)
+    E.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = Seifert.coreMap K (E.toTorus.cutMap y)
   image : ∀ t q, (∃ w, solid t q = K.cap (a, t) w) ∨ ∃ y : E.toTorus.cutCarrier.Carrier,
     E.InSplitRegion (j := j) (b := b) y ∧ E.toTorus.cutMap y ∈ T.core ∧
-      solid t q = SplitTube.coreMap K (E.toTorus.cutMap y)
+      solid t q = Seifert.coreMap K (E.toTorus.cutMap y)
   boundary_of_eq : ∀ q q', solid false q = solid true q' →
     OnSolidBoundary q ∧ OnSolidBoundary q'
 
@@ -55,12 +69,6 @@ namespace SideDataGerm
 variable {E h K a} (G : E.SideDataGerm h K a)
 
 def bound : ℝ := G.δ_star * min 1 (min (G.η false) (G.η true))
-
-theorem bound_pos : 0 < G.bound :=
-  mul_pos G.δ_star_pos (lt_min one_pos (lt_min (G.η_pos false) (G.η_pos true)))
-
-theorem ratio_pos {δ₂ : ℝ} (hδ₂ : 0 < δ₂) : 0 < δ₂ / G.δ_star :=
-  div_pos hδ₂ G.δ_star_pos
 
 theorem ratio_le_one {δ₂ : ℝ} (hδ₂ : δ₂ ≤ G.bound) : δ₂ / G.δ_star ≤ 1 := by
   apply (div_le_iff₀ G.δ_star_pos).mpr
@@ -80,9 +88,9 @@ theorem ratio_mul_lt {δ₂ s : ℝ} (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.
     cases t
     · exact min_le_left _ _
     · exact min_le_right _ _
-  exact (mul_lt_mul_of_pos_left hs (G.ratio_pos hδ₂)).trans_le
+  exact (mul_lt_mul_of_pos_left hs (div_pos hδ₂ G.δ_star_pos)).trans_le
     (by simpa using hr.trans he)
 
 end SideDataGerm
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

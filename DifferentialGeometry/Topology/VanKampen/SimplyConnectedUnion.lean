@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Algebra.Group.AmalgamatedProduct
-import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Algebra.Group.AmalgamatedProduct
+public import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
+
+public section
 
 set_option autoImplicit false
 
@@ -29,7 +33,9 @@ theorem simplyConnectedSpace_iff_fundamentalGroup_subsingleton
     have hySub : Subsingleton (FundamentalGroup Y y) :=
       ⟨fun a b => e.symm.injective (h.elim _ _)⟩
     rw [← Path.Homotopic.Quotient.eq]
-    exact hySub.elim _ _
+    exact congrArg FundamentalGroup.toPath
+      (hySub.elim (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ))
+        (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (Path.refl y))))
 
 theorem simplyConnectedSpace_of_open_cover
     {X : Type u} [TopologicalSpace X]

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiSlope
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+module
 
-/-!
-The rescaled Gram matrix of the actual pole Jacobi derivative converges to its initial Gram.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
+
+@[expose] public section
+
+section
 
 set_option autoImplicit false
 
@@ -11,16 +12,80 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+
+theorem boundaryPoleJacobiLinear_hasDerivAt_zero
+    (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (y v w : E) :
+    HasDerivAt (fun t => boundaryPoleJacobiLinear G y v t w) w 0 := by
+  let γ := boundaryPoleFlowFamily G y v
+  let J : ∀ t : ℝ, TangentSpace 𝓘(ℝ, E) (γ t) :=
+    fun t => boundaryPoleJacobiLinear G y v t w
+  have ht := G.mem_geodesicFlowDomain_zero (r := ⊤) le_top
+    (⟨y, v⟩ : TangentBundle 𝓘(ℝ, E) E)
+  have hfield : ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent 2
+      (fun t => (⟨γ t, J t⟩ : TangentBundle 𝓘(ℝ, E) E)) 0 :=
+    (boundaryPoleJacobiLinear_jacobi G y v w 0 ht).2.of_le (by norm_num)
+  have hrep : chartRepAt (I := 𝓘(ℝ, E)) γ J 0 =
+      (fun t => boundaryPoleJacobiLinear G y v t w) := by
+    funext t
+    rw [chartRepAt_apply, TangentBundle.continuousLinearMapAt_model_space]
+    rfl
+  have hdiff := Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two hfield
+  rw [hrep] at hdiff
+  have hinit := boundaryPoleJacobiLinear_initial G y v w
+  have hcoord := Connection.ParallelTransport.Derivative.covDerivAlong_chartCoord G γ J 0
+  rw [TangentBundle.continuousLinearMapAt_model_space] at hcoord
+  change (covDerivAlong G γ J 0 : E) = chartCovDerivAlong G (γ 0) γ
+    (chartRepAt (I := 𝓘(ℝ, E)) γ J 0) 0 at hcoord
+  rw [Connection.ParallelTransport.chartCovDerivAlong_def, hrep] at hcoord
+  dsimp only at hcoord
+  rw [hinit.1, Connection.ParallelTransport.contraction_zero_right, add_zero] at hcoord
+  have hcov : covDerivAlong G γ J 0 = w := hinit.2
+  rw [hcov] at hcoord
+  exact hdiff.hasDerivAt.congr_deriv hcoord.symm
+
+theorem boundaryPoleJacobiLinear_div_tendsto
+    (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (y v w : E) :
+    Tendsto (fun t : ℝ => t⁻¹ • boundaryPoleJacobiLinear G y v t w)
+      (𝓝[>] (0 : ℝ)) (𝓝 w) := by
+  have hs := (hasDerivAt_iff_tendsto_slope).mp
+    (boundaryPoleJacobiLinear_hasDerivAt_zero G y v w)
+  have hfun : slope (fun t => boundaryPoleJacobiLinear G y v t w) 0 =
+      (fun t : ℝ => t⁻¹ • boundaryPoleJacobiLinear G y v t w) := by
+    funext t
+    rw [slope_def_module, (boundaryPoleJacobiLinear_initial G y v w).1, sub_zero, sub_zero]
+  rw [hfun] at hs
+  exact hs.mono_left (nhdsWithin_mono 0 (fun x hx => ne_of_gt hx))
+
+end DifferentialGeometry.Geometry.Comparison.Volume
+
+end
+
+end
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Filter Manifold Set
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
 
 omit ambientFinite in
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem boundaryPole_inner_continuous
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
     Continuous (fun q : E × (E × E) => G.inner q.1 q.2.1 q.2.2) := by
@@ -121,7 +186,7 @@ theorem boundaryPoleJacobiLinear_density_div_sq_tendsto
     filter_upwards [self_mem_nhdsWithin] with t ht
     have htp : (0 : ℝ) < t := ht
     have habs : |t⁻¹| = t⁻¹ := abs_of_pos (inv_pos.mpr htp)
-    have hscale := curveDensity_smul G (boundaryPoleFlowFamily G y v)
+    have hscale := Variation.Jacobi.curveDensity_smul G (boundaryPoleFlowFamily G y v)
       (fun i s => boundaryPoleJacobiLinear (E := E) G y v s (e i)) t t⁻¹
     have hliteral : curveDensity G (boundaryPoleFlowFamily G y v)
         (fun i s => boundaryPoleScaledJacobi (E := E) G y v (e i) s) t =
@@ -138,4 +203,4 @@ theorem boundaryPoleJacobiLinear_density_div_sq_tendsto
         exact mul_comm _ _
   exact hs.congr' heq
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

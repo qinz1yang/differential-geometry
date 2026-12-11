@@ -1,0 +1,155 @@
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open scoped Manifold ContDiff Bundle ENNReal
+
+open DifferentialGeometry
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices (thickPart)
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
+  manifold_semilocallySimplyConnectedSpace)
+
+namespace DifferentialGeometry.Geometry.Hyperbolic
+
+universe u
+
+local notation "E₃" => EuclideanSpace ℝ (Fin 3)
+
+local instance ThickUniformization.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
+  LorentzModel.EquivariantMaps.subAction (Nat.le_add_left 1 2) Δ
+
+local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
+local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
+
+private theorem mglA_mem_thickPart_of_mem_finiteLocus (Γ : Subgroup (PO 3 1))
+    (htf : ∀ a : Γ, IsOfFinOrder a → a = 1) {r : ℝ} {x : HUpper 3}
+    (hx : x ∈ LorentzModel.Orbifolds.finiteLocus (Nat.le_add_left 1 2) Γ r) :
+    x ∈ thickPart (Nat.le_add_left 1 2) Γ r := by
+  intro γ hγ
+  by_contra hlt
+  let K := LorentzModel.Orbifolds.closedSmallSubgroup (Nat.le_add_left 1 2) Γ r x
+  let _ : Finite K := hx
+  have hmem : (γ : PO 3 1) ∈ K :=
+    Subgroup.subset_closure ⟨γ.2, by rw [dist_comm]; exact (not_le.mp hlt).le⟩
+  have hle : K ≤ Γ := LorentzModel.Orbifolds.closedSmallSubgroup_le (Nat.le_add_left 1 2) Γ r x
+  have hfin : IsOfFinOrder γ :=
+    (Subgroup.inclusion hle).isOfFinOrder (isOfFinOrder_of_finite (⟨γ, hmem⟩ : K))
+  exact hγ (htf γ hfin)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem exists_thick_uniformization :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ H : FiniteVolumeHyperbolicModel.{u},
+      ∃ (Γ : Subgroup (PO 3 1)) (_ : DiscreteTopology Γ) (_ : IsCancelSMul Γ (HUpper 3))
+        (e : Q[Γ] ≃ₜ H.Carrier),
+        IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[Γ]) ∧
+        (∀ (p : HUpper 3) (v w : TangentSpace (𝓡 3) p),
+          H.metric.inner ((e ∘ π[Γ]) p)
+              (mfderiv (𝓡 3) (𝓡 3) (e ∘ π[Γ]) p v)
+              (mfderiv (𝓡 3) (𝓡 3) (e ∘ π[Γ]) p w) =
+            4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
+              (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
+              (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w)) ∧
+        ∃ x : HUpper 3, x ∈ thickPart (Nat.le_add_left 1 2) Γ ε := by
+  have hmargulis :=
+    LorentzModel.Boundary.exists_margulis_geometry_constant (Nat.le_add_left 1 2)
+  obtain ⟨ε₀, hε₀, hgeom⟩ := hmargulis
+  refine ⟨ε₀ / 2, half_pos hε₀, fun H => ?_⟩
+  classical
+  have hκ : (-1 / 4 : ℝ) < 0 := by norm_num
+  let M := H.Carrier
+  let g := H.metric
+  let o := H.basepoint
+  let _ : Inhabited M := ⟨o⟩
+  let _ : LocallyPathConnectedSpace E₃ :=
+    (𝓡 3).toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
+  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace E₃ M
+  let _ : SemilocallySimplyConnectedSpace M :=
+    manifold_semilocallySimplyConnectedSpace (I := 𝓡 3)
+  let _ : SecondCountableTopology E₃ := ModelWithCorners.secondCountableTopology (𝓡 3)
+  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact E₃ M
+  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr hκ) g
+  let ĝ := UniversalCover.liftedMetric (I := 𝓡 3) gN
+  let hĝ : DifferentialGeometry.RiemannianMetricComplete ĝ :=
+    UniversalCover.liftedMetric_complete gN (H.complete.scaleMetric _ _)
+  let _ : IsManifold (𝓡 3) 1 (UniversalCover M) :=
+    IsManifold.of_le (I := 𝓡 3) (M := UniversalCover M) (n := ∞) (by decide)
+  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) :=
+    Manifold.metrizableSpace (𝓡 3) (UniversalCover M)
+  let _ : T3Space (UniversalCover M) := inferInstance
+  let _ : Bundle.RiemannianBundle (TangentSpace (𝓡 3) : UniversalCover M → Type _) :=
+    ⟨ĝ.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace (𝓡 3) : UniversalCover M → Type _) :=
+    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
+  let _ : EMetricSpace (UniversalCover M) :=
+    EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover M)
+  let _ : PseudoEMetricSpace (UniversalCover M) :=
+    (EMetricSpace.ofRiemannianMetric (𝓡 3) (UniversalCover M)).toPseudoEMetricSpace
+  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
+  let b : OrthonormalBasis (Fin 3) ℝ
+      (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := M))) :=
+    (stdOrthonormalBasis ℝ (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := M)))).reindex
+      (finCongr (show Module.finrank ℝ
+        (TangentSpace (𝓡 3) (UniversalCover.basePoint (X := M))) = 3 from
+          finrank_euclideanSpace_fin))
+  let i := b.repr.symm
+  have hsec := curvature_identity H
+  let ρ := normalizedUniversalCoverDeckRepresentation g H.complete (-1 / 4) hκ o hsec i
+  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
+    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
+  have hΓ : IsDiscrete (SetLike.coe σ.range) :=
+    (exists_normalizedUniversalCoverThinRegionCharts g H.complete (-1 / 4) hκ o hsec i).choose
+  let _ : DiscreteTopology σ.range := isDiscrete_iff_discreteTopology.mp hΓ
+  let _ : IsCancelSMul σ.range (HUpper 3) :=
+    isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
+      g H.complete (-1 / 4) hκ o hsec i
+  let e := normalizedUniversalCoverProjectiveQuotientHomeomorph g H.complete (-1 / 4) hκ o hsec i
+  have hproj : (e ∘ π[σ.range]) =
+      normalizedUniversalCoverProjection g H.complete (-1 / 4) hκ o hsec i :=
+    funext (normalizedUniversalCoverProjectiveQuotientHomeomorph_apply_mk
+      g H.complete (-1 / 4) hκ o hsec i)
+  have he : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (e ∘ π[σ.range]) :=
+    Eq.ndrec (motive := fun f : HUpper 3 → H.Carrier =>
+      IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f)
+      (normalizedUniversalCoverProjection_isLocalDiffeomorph g H.complete (-1 / 4) hκ o hsec i)
+      hproj.symm
+  have hmetric : ∀ (p : HUpper 3) (v w : TangentSpace (𝓡 3) p),
+      H.metric.inner ((e ∘ π[σ.range]) p)
+        (mfderiv (𝓡 3) (𝓡 3) (e ∘ π[σ.range]) p v)
+        (mfderiv (𝓡 3) (𝓡 3) (e ∘ π[σ.range]) p w) =
+      4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
+        (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
+        (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w) := by
+    intro p v w
+    have hinner :=
+      normalizedUniversalCoverProjection_inner g H.complete (-1 / 4) hκ o hsec i p v w
+    norm_num only at hinner
+    exact Eq.ndrec (motive := fun f : HUpper 3 → H.Carrier =>
+      H.metric.inner (f p)
+        (mfderiv (𝓡 3) (𝓡 3) f p v)
+        (mfderiv (𝓡 3) (𝓡 3) f p w) =
+      4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
+        (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
+        (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
+      hinner hproj.symm
+  have htf : ∀ a : σ.range, IsOfFinOrder a → a = 1 := fun a ha =>
+    (projective_range_normalizedUniversalCoverDeckRepresentation_isOfFinOrder_iff_eq_one
+      g H.complete (-1 / 4) hκ o hsec i a).mp ha
+  have hfinitelocus := LorentzModel.Orbifolds.finiteLocus_nonempty (Nat.le_add_left 1 2)
+    (by norm_num) σ.range hΓ (half_pos hε₀).le (half_lt_self hε₀) (hgeom σ.range hΓ)
+  obtain ⟨x, hx⟩ := hfinitelocus
+  exact ⟨σ.range, inferInstance, inferInstance, e, he, hmetric, x,
+    mglA_mem_thickPart_of_mem_finiteLocus σ.range htf hx⟩
+
+end DifferentialGeometry.Geometry.Hyperbolic

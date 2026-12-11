@@ -1,18 +1,24 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
-import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Recurrence
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Recurrence
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Analysis.Estimates.IteratedCovariant
 
 open scoped Manifold ContDiff BigOperators
 
@@ -382,20 +388,6 @@ theorem iter_cov_one_christoffel_change {r : ℕ}
   rw [cov_deriv_step_comp_christoffel_sub (frameDirectionalDerivatives (I := I) frame X y) (chrG y) (chrH y) (X y) n]
   rfl
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem cont_mdiff_on_finset_sum' {ι : Type*} {u : Set M} (t : Finset ι)
-    (f : ι → M → Real) (hf : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => f i y) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, f i y) u := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using (contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ => (0 : Real)) u)
-  | insert a t ha ih =>
-    rw [show (fun y => ∑ i ∈ insert a t, f i y) = fun y => f a y + ∑ i ∈ t, f i y from by
-      funext y; rw [Finset.sum_insert ha]]
-    exact (hf a (Finset.mem_insert_self a t)).add
-      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
 omit [DecidableEq Idx] in
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -406,7 +398,7 @@ theorem cont_mdiff_on_christoffel_correction_field {r : ℕ} {u : Set M}
     (hX : ∀ k : Fin r → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => X y k) u)
     (s : Fin r) (n : Fin (r + 1) → Idx) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => christoffelCorrectionField D X s y n) u :=
-  cont_mdiff_on_finset_sum' Finset.univ _ (fun p _ => (hD _ _ p).mul (hX _))
+  _root_.contMDiffOn_finsetSum (t := Finset.univ) (fun p _ => (hD _ _ p).mul (hX _))
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
@@ -454,13 +446,13 @@ theorem iter_cov_comp_finset_sum {ι : Type*} {r : ℕ} {u : Set M} (hu : IsOpen
     rw [hrw,
       iterCovComp_add hu frame chr (f b) (fun z k => ∑ i ∈ t, f i z k) hframe hchr
         (hf b (Finset.mem_insert_self b t))
-        (fun m => cont_mdiff_on_finset_sum' t _
+        (fun m => _root_.contMDiffOn_finsetSum (t := t)
           (fun i hi => hf i (Finset.mem_insert_of_mem hi) m)) a y hy n,
       ih (fun i hi m => hf i (Finset.mem_insert_of_mem hi) m) y hy n,
       Finset.sum_insert hb]
 
 omit [DecidableEq Idx] in
-private theorem component_l2_finset_sum_le {ι : Type*} {r : ℕ} (t : Finset ι)
+theorem component_l2_finset_sum_le {ι : Type*} {r : ℕ} (t : Finset ι)
     (f : ι → (Fin r → Idx) → Real) :
     compL2 (fun n : Fin r → Idx => ∑ i ∈ t, f i n) ≤ ∑ i ∈ t, compL2 (f i) := by
   classical
@@ -578,7 +570,7 @@ theorem mixed_one_step_le {r : ℕ} {u : Set M} (hu : IsOpen u)
     fun s m => cont_mdiff_on_christoffel_correction_field D hDsm X hX s m
   have hcorrSum_sm : ∀ m : Fin (r + 1) → Idx,
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ s : Fin r, christoffelCorrectionField D X s y m) u :=
-    fun m => cont_mdiff_on_finset_sum' Finset.univ _ (fun s _ => hcorr_sm s m)
+    fun m => _root_.contMDiffOn_finsetSum (t := Finset.univ) (fun s _ => hcorr_sm s m)
   have harr : iterCovComp (I := I) frame chrH
       (fun y => iterCovComp (I := I) frame chrG X 1 y) k x =
       fun n => iterCovComp (I := I) frame chrH
@@ -776,35 +768,35 @@ theorem christoffel_difference_contraction_eq_of_levi_civita {u : Set M} (hu : I
     contrTail
       (christoffelDifferenceField
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           frame hframe z)
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z) y)
       (frameComp0S (I := I) (metricTensorField (I := I) g) frame y) =
     fun idx : Fin 3 → Idx =>
       (1 / 2 : Real) * iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) 1 y
           (fun j => idx (Equiv.refl (Fin 3) j)) +
       ((1 / 2 : Real) * iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) 1 y
           (fun j => idx (Equiv.swap (0 : Fin 3) 1 j)) +
         (-(1 / 2) : Real) * iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) 1 y
           (fun j => idx ((finRotate 3).symm j))) := by
   classical
-  set covG := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g
+  set covG := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g
     with hcovG
-  set covH := DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef
+  set covH := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef
     with hcovH
   funext idx
   obtain ⟨Xa, hXa⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
@@ -912,17 +904,17 @@ theorem christoffel_difference_contraction_eq_of_levi_civita {u : Set M} (hu : I
           (fun z => christoffelSymbolInFrame covH frame hframe z)
           (frameComp0S (I := I) (metricTensorField (I := I) g) frame) 1 y
           (fun j => idx (P j)) =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 covH S
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 covH S
           (metricTensorField (I := I) g) y
           (fun q : Fin 2 => if q = 0 then frame (idx (P 1)) y else frame (idx (P 2)) y) := by
     intro P S hS
     rw [iterCovComp_eq_iterCov gRef (metricTensorField (I := I) g) frame hframe hu 1 hy
       (fun j => idx (P j))]
-    rw [show iterCov (I := I) gRef 2 (metricTensorField (I := I) g) 1 =
-        covStep (I := I) gRef 2 (metricTensorField (I := I) g) from rfl]
-    rw [covStep_apply]
+    rw [show Convergence.CovariantDerivative.iterCov (I := I) gRef 2 (metricTensorField (I := I) g) 1 =
+        Convergence.CovariantDerivative.covStep (I := I) gRef 2 (metricTensorField (I := I) g) from rfl]
+    rw [Convergence.CovariantDerivative.covStep_apply]
     rw [frameTuple_eq_cons, ← hS]
-    rw [totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    rw [TensorNabla.Iterated.totalNabla0SFun_apply_section (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       2 covH S (metricTensorField (I := I) g) y _]
     congr 1
     funext q
@@ -933,12 +925,12 @@ theorem christoffel_difference_contraction_eq_of_levi_civita {u : Set M} (hu : I
       have hq' : q' = 0 := Subsingleton.elim q' 0
       rw [hq']
       rfl
-  have hK := Tensor0SBundle.koszul_difference (I := I) covG covH g
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isMetricCompatible
+  have hK := LeviCivita.Koszul.koszul_difference (I := I) covG covH g
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
       (I := I) g)
-    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
       (I := I) g) y)
-    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_isTorsionFree
+    ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isTorsionFree
       (I := I) gRef) y)
     Xa Xb Xe
   rw [hXa, hXb, hXe] at hK
@@ -957,7 +949,7 @@ theorem christoffel_difference_contraction_eq_of_levi_civita {u : Set M} (hu : I
   have hsymmg := g.symm y (frame (idx 2) y)
     (((CovariantDerivative.difference covG covH y) (frame (idx 1) y)) (frame (idx 0) y))
   rw [hLHS, h1, h2, h3]
-  linarith [hK, hsymmg]
+  linarith only [hK, hsymmg]
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] in
 theorem iterated_covariant_contraction_bound_of_koszul {u : Set M} (hu : IsOpen u)
@@ -1175,11 +1167,11 @@ theorem iterated_covariant_derivative_comparison_bound {r₀ : ℕ} {u : Set M} 
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
     (hchrG : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         frame hframe y d i j) u)
     (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe y d i j) u)
     (hgsm : ∀ k : Fin (1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => frameComp0S (I := I) (metricTensorField (I := I) g) frame y k) u)
@@ -1196,17 +1188,17 @@ theorem iterated_covariant_derivative_comparison_bound {r₀ : ℕ} {u : Set M} 
     (hgK : ∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
       compL2 (iterCovComp (I := I) frame
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z)
         (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ L * eps) :
     ∀ x ∈ u, ∀ ρ : ℕ, 0 < ρ → ρ ≤ p →
       compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             frame hframe z) T ρ x) ≤
         compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z) T ρ x) +
         eps * iteratedRecurrenceConstant
           (fun c => inverseContractionRecurrenceConstant C0 (|(1 / 2 : Real)| + |(1 / 2 : Real)| + |-(1 / 2 : Real)|) L c)
@@ -1214,15 +1206,15 @@ theorem iterated_covariant_derivative_comparison_bound {r₀ : ℕ} {u : Set M} 
           ∑ j ∈ Finset.range ρ,
             compL2 (iterCovComp (I := I) frame
               (fun z => christoffelSymbolInFrame
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef)
                 frame hframe z) T j x) := by
   classical
   set chrG : M → Idx → Idx → Idx → Real := fun z => christoffelSymbolInFrame
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
     frame hframe z with hchrGdef
   set chrH : M → Idx → Idx → Idx → Real := fun z => christoffelSymbolInFrame
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
     frame hframe z with hchrHdef
   have hDsm : ∀ k : Fin (2 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelDifferenceField chrG chrH y k) u :=
@@ -1257,11 +1249,11 @@ theorem exists_iterated_covariant_derivative_comparison_bound {r₀ : ℕ} {u : 
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
     (hchrG : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         frame hframe y d i j) u)
     (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe y d i j) u)
     (hgsm : ∀ k : Fin (1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => frameComp0S (I := I) (metricTensorField (I := I) g) frame y k) u)
@@ -1278,23 +1270,23 @@ theorem exists_iterated_covariant_derivative_comparison_bound {r₀ : ℕ} {u : 
     (hgK : ∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
       compL2 (iterCovComp (I := I) frame
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z)
         (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ L * eps) :
     ∃ C : Real, 0 ≤ C ∧ ∀ x ∈ u, ∀ ρ : ℕ, 0 < ρ → ρ ≤ p →
       compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             frame hframe z) T ρ x) ≤
         compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z) T ρ x) +
         eps * C *
           ∑ j ∈ Finset.range ρ,
             compL2 (iterCovComp (I := I) frame
               (fun z => christoffelSymbolInFrame
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef)
                 frame hframe z) T j x) := by
   let B : ℕ → Real := fun c =>
@@ -1314,11 +1306,11 @@ theorem exists_iterated_covariant_derivative_comparison_bound_of_unit_metric_der
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
     (hchrG : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         frame hframe y d i j) u)
     (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
         frame hframe y d i j) u)
     (hgsm : ∀ k : Fin (1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun y => frameComp0S (I := I) (metricTensorField (I := I) g) frame y k) u)
@@ -1335,27 +1327,27 @@ theorem exists_iterated_covariant_derivative_comparison_bound_of_unit_metric_der
     (hgK : ∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ p →
       compL2 (iterCovComp (I := I) frame
         (fun z => christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
           frame hframe z)
         (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ eps) :
     ∃ C : Real, 0 ≤ C ∧ ∀ x ∈ u, ∀ ρ : ℕ, 0 < ρ → ρ ≤ p →
       compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
             frame hframe z) T ρ x) ≤
         compL2 (iterCovComp (I := I) frame
           (fun z => christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) gRef)
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
             frame hframe z) T ρ x) +
         eps * C *
           ∑ j ∈ Finset.range ρ,
             compL2 (iterCovComp (I := I) frame
               (fun z => christoffelSymbolInFrame
-                (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I)
+                (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
                   gRef)
                 frame hframe z) T j x) := by
   refine exists_iterated_covariant_derivative_comparison_bound hu g gRef frame hframe hframeS hchrG hchrH hgsm T hT Ginv hinv
     C0 1 eps zero_le_one heps0 heps1 hGinv p ?_
   simpa only [one_mul] using hgK
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

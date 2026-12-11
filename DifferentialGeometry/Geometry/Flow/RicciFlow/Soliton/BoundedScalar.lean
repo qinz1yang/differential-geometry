@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open Filter Set
 open DifferentialGeometry.Geometry
@@ -67,4 +70,4 @@ theorem metricScalarAt_eq_zero_of_canonicalMetricFamily_scalar_bounded
   have hzero : |metricScalarAt (I := I) g x| ≤ 0 := ge_of_tendsto hlim hsmall
   exact abs_eq_zero.mp (le_antisymm hzero (abs_nonneg _))
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

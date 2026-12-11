@@ -1,26 +1,104 @@
-import DifferentialGeometry.Geometry.Exponential.LocalAddition.Basic
-import DifferentialGeometry.Geometry.Metric.Completeness
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Bundle Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry
 
-private theorem component_range_subset
-    {X : Type*} [TopologicalSpace X]
-    {γ : ℝ → X} (hγ : Continuous γ) {p x : X}
-    (hx : x ∈ connectedComponent p) (hγ0 : γ 0 = x) :
-    ∀ t, γ t ∈ connectedComponent p := by
-  have hsub : range γ ⊆ connectedComponent x :=
-    (isPreconnected_range hγ).subset_connectedComponent ⟨0, hγ0⟩
-  intro t
-  rw [connectedComponent_eq hx]
-  exact hsub ⟨t, rfl⟩
+section ConnectedComponentFiniteness
+
+variable {E H M : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem riemannianEDistOf_ne_top_of_mem_connectedComponent
+    (g : SmoothRiemannianMetric I M) (x y : M)
+    (hy : y ∈ connectedComponent x) :
+    riemannianEDistOf g x y ≠ ⊤ := by
+  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle E (TangentSpace I : M → Type _) :=
+    ⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩
+  change riemannianEDist I x y ≠ ⊤
+  let S : Set M := {z | riemannianEDist I x z ≠ ⊤}
+  have hxS : x ∈ S := by
+    simp only [S, mem_ofPred_eq, riemannianEDist_self]
+    exact ENNReal.zero_ne_top
+  have hSopen : IsOpen S := by
+    rw [isOpen_iff_mem_nhds]
+    intro z₀ hz₀
+    have hfin : riemannianEDist I x z₀ ≠ ⊤ := hz₀
+    have hloc : ∀ᶠ z in 𝓝 z₀, riemannianEDist I z₀ z < (1 : ℝ≥0∞) :=
+      eventually_riemannianEDist_lt I z₀ one_pos
+    filter_upwards [hloc] with z hz
+    simp only [S, mem_ofPred_eq]
+    have htri : riemannianEDist I x z ≤
+        riemannianEDist I x z₀ + riemannianEDist I z₀ z :=
+      riemannianEDist_triangle
+    have hlt : riemannianEDist I x z < ⊤ :=
+      lt_of_le_of_lt htri (ENNReal.add_lt_top.mpr ⟨lt_of_le_of_ne le_top hfin,
+        lt_of_lt_of_le hz (by norm_num)⟩)
+    exact hlt.ne
+  have hScompl_open : IsOpen Sᶜ := by
+    rw [isOpen_iff_mem_nhds]
+    intro z₀ hz₀
+    have hinf : riemannianEDist I x z₀ = ⊤ := by
+      simpa only [S, Set.mem_compl_iff, mem_ofPred_eq, not_not] using hz₀
+    have hloc : ∀ᶠ z in 𝓝 z₀, riemannianEDist I z₀ z < (1 : ℝ≥0∞) :=
+      eventually_riemannianEDist_lt I z₀ one_pos
+    filter_upwards [hloc] with z hz
+    simp only [S, mem_ofPred_eq, Set.mem_compl_iff, not_not]
+    by_contra hxz
+    have hxz' : riemannianEDist I x z ≠ ⊤ := hxz
+    have htri : riemannianEDist I x z₀ ≤ riemannianEDist I x z + riemannianEDist I z z₀ :=
+      riemannianEDist_triangle
+    have hzz0 : riemannianEDist I z z₀ < ⊤ := by
+      rw [riemannianEDist_comm]
+      exact lt_of_lt_of_le hz (by norm_num)
+    have hfin' : riemannianEDist I x z₀ < ⊤ :=
+      lt_of_le_of_lt htri (ENNReal.add_lt_top.mpr ⟨lt_of_le_of_ne le_top hxz', hzz0⟩)
+    exact hfin'.ne hinf
+  have hSclosed : IsClosed S := isOpen_compl_iff.mp hScompl_open
+  have hSclopen : IsClopen S := ⟨hSclosed, hSopen⟩
+  exact hSclopen.connectedComponent_subset hxS hy
+
+end ConnectedComponentFiniteness
+
+end DifferentialGeometry
+
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,12 +115,13 @@ private theorem component_codRestrict_c1
     (P := ContDiffWithinAtProp 𝓘(ℝ) I 1)
     (fun s => (⟨γ s, hmem s⟩ : U)) univ t).mp (hγ t)
 
+
 section ActualMetricNorm
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem component_pathELength_subtypeVal
     (g : SmoothRiemannianMetric I M) (U : Opens M)
     {γ : ℝ → U} (hγ : ContMDiff 𝓘(ℝ) I 1 γ) (a b : ℝ) :
@@ -81,8 +160,8 @@ private theorem component_pathELength_subtypeVal
     SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem component_edistOf_ambient_le
     (g : SmoothRiemannianMetric I M) (U : Opens M) (x y : U) :
     riemannianEDistOf g (x : M) (y : M) ≤
@@ -107,8 +186,8 @@ private theorem component_edistOf_ambient_le
 
 variable [I.Boundaryless]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem edistOf_restrictOpen_connCompOpen
     (g : SmoothRiemannianMetric I M) (p : M)
     (x y : connectedComponentOpen (I := I) p) :
@@ -125,8 +204,13 @@ theorem edistOf_restrictOpen_connCompOpen
     obtain ⟨γ, hγ0, hγ1, hγ, hlen, _hflat0, _hflat1⟩ :=
       exists_lt_locally_constant_of_riemannianEDist_lt
         (lt_of_not_ge hnot) (a := (0 : ℝ)) (b := 1) zero_lt_one
-    have hmem : ∀ t, γ t ∈ C :=
-      component_range_subset hγ.continuous x.property hγ0
+    have hmem : ∀ t, γ t ∈ C := by
+      have hsub : range γ ⊆ connectedComponent x :=
+        (isPreconnected_range hγ.continuous).subset_connectedComponent ⟨0, hγ0⟩
+      intro t
+      change γ t ∈ connectedComponent p
+      rw [connectedComponent_eq x.property]
+      exact hsub ⟨t, rfl⟩
     let γC : ℝ → C := fun t => ⟨γ t, hmem t⟩
     have hγC : ContMDiff 𝓘(ℝ) I 1 γC := component_codRestrict_c1 C hγ hmem
     have hγC0 : γC 0 = x := Subtype.ext hγ0
@@ -141,8 +225,8 @@ theorem edistOf_restrictOpen_connCompOpen
   · exact component_edistOf_ambient_le g (connectedComponentOpen (I := I) p) x y
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem edistOf_ball_subset_connCompOpen
     (g : SmoothRiemannianMetric I M) (p : M) (r : ℝ) :
     {y : M | riemannianEDistOf g p y < ENNReal.ofReal r} ⊆
@@ -154,20 +238,20 @@ theorem edistOf_ball_subset_connCompOpen
   obtain ⟨γ, hγ0, hγ1, hγ, _hlen, _hflat0, _hflat1⟩ :=
     exists_lt_locally_constant_of_riemannianEDist_lt hy
       (a := (0 : ℝ)) (b := 1) zero_lt_one
-  have hyC := component_range_subset hγ.continuous
-    (p := p) mem_connectedComponent hγ0 1
+  have hyC : γ 1 ∈ connectedComponent p :=
+    (isPreconnected_range hγ.continuous).subset_connectedComponent ⟨0, hγ0⟩ ⟨1, rfl⟩
   change y ∈ connectedComponent p
   simpa only [hγ1] using hyC
 
 variable [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
-private local instance componentSigmaCompact (p : M) :
+local instance componentSigmaCompact (p : M) :
     SigmaCompactSpace (connectedComponentOpen (I := I) p) :=
   (isClosed_connectedComponent (x := p)).sigmaCompactSpace
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianMetricComplete_restrictOpen_connCompOpen
     (g : SmoothRiemannianMetric I M) (p : M)
     (hg : RiemannianMetricComplete g) :

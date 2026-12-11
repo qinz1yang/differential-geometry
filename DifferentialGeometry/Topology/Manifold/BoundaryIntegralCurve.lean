@@ -1,5 +1,10 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.ODE.ExistUnique
+
+public section
 
 open Set Filter Function Topology Manifold
 open scoped ContDiff
@@ -32,7 +37,8 @@ theorem exists_eqOn_initial_Icc_of_isMIntegralCurveOn
   have hboth : {t | γ t ∈ c.source ∩ c ⁻¹' S ∧ η t ∈ c.source ∩ c ⁻¹' S}
       ∈ 𝓝[Icc 0 T] 0 :=
     inter_mem ((hγ.continuousWithinAt ⟨le_rfl, hT.le⟩).preimage_mem_nhdsWithin hN)
-      ((hη.continuousWithinAt ⟨le_rfl, hT.le⟩).preimage_mem_nhdsWithin (hinit ▸ hN))
+      ((hη.continuousWithinAt ⟨le_rfl, hT.le⟩).preimage_mem_nhdsWithin
+        (hinit ▸ hN : c.source ∩ c ⁻¹' S ∈ 𝓝 (η 0)))
   obtain ⟨A, hA, hAboth⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hboth
   obtain ⟨r, hr, hrA⟩ := Metric.mem_nhds_iff.mp hA
   let δ := min (T / 2) (r / 2)
@@ -141,7 +147,7 @@ theorem isMIntegralCurveOn_Ioo_eqOn [T2Space M]
   apply isPreconnected_Ioo.subset_of_closure_inter_subset (s := Ioo a b) (u := s) _
     ⟨t₀, ⟨ht₀, ⟨h, ht₀⟩⟩⟩
   · rw [hs, inter_comm, ← Subtype.image_preimage_val, inter_comm, ← Subtype.image_preimage_val,
-      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
+      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq (p := fun t ↦ γ t = η t)]
     intro t ht
     rw [mem_preimage, ← closure_subtype] at ht
     revert ht t

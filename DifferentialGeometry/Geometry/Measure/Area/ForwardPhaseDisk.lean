@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseAnnulus
-import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
+public import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseAnnulus
+public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,11 +25,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Paste the actual alternate filling into the original disk through the
-forward phase annulus. The original metric, literal trace and both images
-are retained; no inverse bound for the boundary phase is required. -/
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_forwardPhase_pastedDisk
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q a : C(closedDisk, M))
     {Lq La : ℝ≥0}
@@ -39,7 +41,7 @@ theorem exists_forwardPhase_pastedDisk
     (hm : StrictMono φ) (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1)
     (htrace : ∀ t : ℝ, diskTrace a (t : loopCircle) =
       diskExtension q (r • (AddCircle.toCircle (φ t : loopCircle) : ℂ))) :
-    let H := ForwardPhaseAnnulus.map r b hφ hp
+    let H := Calculus.Interpolation.map r b hφ hp
     ∃ (F : C(closedDisk, M)) (KF : ℝ≥0),
       (∀ z : closedDisk, F z =
         if ‖(z : ℂ)‖ ≤ r then diskExtension a (r⁻¹ • (z : ℂ))
@@ -68,7 +70,7 @@ theorem exists_forwardPhase_pastedDisk
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
     ⟨G.inner, G.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : PseudoEMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
-  let H := ForwardPhaseAnnulus.map r b hφ hp
+  let H := Calculus.Interpolation.map r b hφ hp
   let U := diskExtension q
   let A := diskExtension a
   let S : ℂ →L[ℝ] ℂ := r⁻¹ • ContinuousLinearMap.id ℝ ℂ
@@ -84,9 +86,9 @@ theorem exists_forwardPhase_pastedDisk
     exact smul_inv_smul₀ hr.ne' z
   have hU : LipschitzWith Lq U := diskExtension_riemannian_lipschitz G hqLip
   have hA : LipschitzWith La A := diskExtension_riemannian_lipschitz G haLip
-  obtain ⟨KH, hKH⟩ := ForwardPhaseAnnulus.exists_lipschitzOnWith_map hr hφ hp (b := b)
+  obtain ⟨KH, hKH⟩ := Calculus.Interpolation.exists_lipschitzOnWith_map hr hφ hp (b := b)
   have hHself {z : ℂ} (hz : (r + b) / 2 ≤ ‖z‖) : H z = z :=
-    ForwardPhaseAnnulus.map_eq_self hrb hφ hp hz
+    Calculus.Interpolation.map_eq_self hrb hφ hp hz
   have hseam (z : ℂ) (hz : ‖z‖ = r) : A (S z) = U (H z) := by
     have hw : ‖S z‖ = 1 := by
       change ‖r⁻¹ • z‖ = 1
@@ -109,10 +111,10 @@ theorem exists_forwardPhase_pastedDisk
       _ = U (r • (AddCircle.toCircle (φ t : loopCircle) : ℂ)) := htrace t
       _ = U (H z) := by
         rw [hzt]
-        change U _ = U (ForwardPhaseAnnulus.map r b hφ hp _)
-        rw [ForwardPhaseAnnulus.map_pos_smul_toCircle r b hφ hp hr]
-        simp only [ForwardPhaseAnnulus.phaseLift,
-          ForwardPhaseAnnulus.cutoff_eq_one hrb le_rfl, sub_self, zero_mul,
+        change U _ = U (Calculus.Interpolation.map r b hφ hp _)
+        rw [Calculus.Interpolation.map_pos_smul_toCircle r b hφ hp hr]
+        simp only [Calculus.Interpolation.phaseLift,
+          Calculus.Interpolation.cutoff_eq_one hrb le_rfl, sub_self, zero_mul,
           one_mul, zero_add]
   let D : ℂ → M := fun z =>
     if ‖z‖ ≤ r then A (S z) else if ‖z‖ ≤ b then U (H z) else U z
@@ -218,7 +220,7 @@ theorem exists_forwardPhase_pastedDisk
         have hrz : r ≤ ‖(z : ℂ)‖ := (lt_of_not_ge hzr).le
         by_cases hzb : ‖(z : ℂ)‖ ≤ b
         · refine ⟨H z, ?_, (hDmiddle hrz hzb).symm⟩
-          simpa only [Set.mem_ofPred_eq, H, ForwardPhaseAnnulus.norm_map] using And.intro hrz hz
+          simpa only [Set.mem_ofPred_eq, H, Calculus.Interpolation.norm_map] using And.intro hrz hz
         · exact ⟨z, ⟨hrz, hz⟩,
             (hDouter (hcb.le.trans (lt_of_not_ge hzb).le)).symm⟩
     · rintro y (⟨w, rfl⟩ | ⟨z, ⟨hrz, hz⟩, rfl⟩)
@@ -236,7 +238,7 @@ theorem exists_forwardPhase_pastedDisk
           _ = A w := by rw [hST]
           _ = a w := diskExtension_coe a w
       · by_cases hzb : ‖z‖ ≤ b
-        · have hbij := ForwardPhaseAnnulus.bijOn_map_radial r b φ hφ hm hp (Icc r b)
+        · have hbij := Calculus.Interpolation.bijOn_map_radial r b φ hφ hm hp (Icc r b)
           obtain ⟨w, hw, heq⟩ := hbij.surjOn (show z ∈ {z : ℂ | ‖z‖ ∈ Icc r b} from ⟨hrz, hzb⟩)
           let wD : closedDisk := ⟨w, by
             simpa only [Metric.mem_closedBall, dist_zero_right] using hw.2.trans hb.le⟩
@@ -283,7 +285,6 @@ theorem exists_forwardPhase_pastedDisk
     filter_upwards [hnull] with z hz
     have hne : ‖z‖ ≠ b := by
       simpa only [Metric.mem_sphere, dist_zero_right] using hz
-    apply propext
     simp only [Set.mem_sdiff, Metric.mem_closedBall, dist_zero_right, annulus, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨hzb, hzr⟩
@@ -304,9 +305,9 @@ theorem exists_forwardPhase_pastedDisk
   have hqInt := integrable_riemannianDiskAreaDensity G hqLip
   have hFInt := integrable_riemannianDiskAreaDensity G hFLip
   have hbsub : Metric.closedBall (0 : ℂ) b ⊆ Metric.closedBall (0 : ℂ) 1 :=
-    Metric.closedBall_subset_closedBall hb.le
+    _root_.Metric.closedBall_subset_closedBall hb.le
   have hrsub : Metric.closedBall (0 : ℂ) r ⊆ Metric.closedBall (0 : ℂ) b :=
-    Metric.closedBall_subset_closedBall hrb.le
+    _root_.Metric.closedBall_subset_closedBall hrb.le
   have houterArea :
       riemannianArea G (diskExtension F)
         (Metric.closedBall (0 : ℂ) 1 \ Metric.closedBall (0 : ℂ) b) =

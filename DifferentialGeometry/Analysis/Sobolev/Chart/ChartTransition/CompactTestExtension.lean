@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+
+public section
+
+section
 
 open Set Manifold
 open scoped Manifold ContDiff
@@ -29,7 +33,7 @@ theorem tsupport_chartPullback_prod_subset_source [T2Space P] [T2Space M]
   obtain ⟨w, hw, rfl⟩ := tsupport_chartPullback_prod_subset α hφc ht hz
   refine ⟨(hφt hw).1, ?_⟩
   have hy := (hφt hw).2
-  rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α] at hy
+  rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α] at hy
   simpa only [extChartAt_source] using (extChartAt I α).map_target hy
 
 end TopologicalParameter
@@ -63,7 +67,7 @@ theorem exists_contMDiff_hasCompactSupport_chart_extension
   have hφs : tsupport φ ⊆ s ×ˢ chartTargetEuclid (I := I) α := by
     intro z hz
     refine ⟨(hφW hz).1, ?_⟩
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α]
+    rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M) α]
     exact hWt (hφW hz).2
   have hφt : tsupport φ ⊆ univ ×ˢ chartTargetEuclid (I := I) α :=
     fun z hz => ⟨mem_univ _, (hφs hz).2⟩

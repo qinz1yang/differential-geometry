@@ -1,21 +1,55 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.PartitionOfUnitySobolevRegularity
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.WeakPartials
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.PartitionOfUnitySobolevRegularity
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.WeakPartials
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Basic
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.MeasureTheory.Measure.CompleteLattice
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Spectral
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -23,13 +57,11 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
+open DifferentialGeometry.Analysis.Elliptic
   (one_div_densityOnEuclid_contDiffOn)
 
 private local instance : MeasurableSpace E := borel E
@@ -171,7 +203,7 @@ private lemma memWkp_smoothCoef_mul_aeZeroFactor
     (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae_eq).mp h_prod_memWkp
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma memWkp_of_weakPartial_of_memWkp_succ
+lemma memWkp_of_weakPartial_of_memWkp_succ
     {K : ℕ} {Ω : Set EuclN} (hΩ : IsOpen Ω)
     (k : Fin (Module.finrank ℝ E))
     {gpart u : EuclN → ℝ}
@@ -233,7 +265,7 @@ private lemma hasWeakPartialDeriv_ae_zero_off_of_ae_zero_off
     filter_upwards [h_lift, h_mem] with y hy hy_mem
     exact hy hy_mem.2
   have hu_w1p_V : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 u V :=
-    MemW1p.mono_set hV_open hV_sub hu_w1p
+    IteratedSobolevSpace.mono_set hV_open hV_sub hu_w1p
   have h_chosen_zero : chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k u V
       =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ)) :=
     chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := Module.finrank ℝ E)
@@ -271,80 +303,80 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 lemma eigenvectorCutoffChartComponent_memW1p
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s) :
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   refine ⟨Lp.memLp _, fun k => ?_⟩
-  refine ⟨((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+  refine ⟨((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
       g r s i α P k :
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ),
     Lp.memLp _, ?_⟩
-  exact eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
+  exact EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
     (I := I) (M := M) g r s i α P k
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 lemma cutoffPartialLpLimit_ae_zero_off_cutoffChartKernelEuclid
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)),
-      y ∉ cutoffChartKernelEuclid (I := I) (M := M) α →
-        ((cutoffPartialLpLimit (I := I) (M := M) g r s i α P k :
+      y ∉ EnergyBound.cutoffChartKernelEuclid (I := I) (M := M) α →
+        ((EigenvectorWeakSolution.Cross.cutoffPartialLpLimit (I := I) (M := M) g r s i α P k :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_smul : (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
+  have h_smul : (fun y => ((EigenvectorWeakSolution.Cross.cutoffPartialLpLimit (I := I) (M := M)
         g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict Ω]
       (fun y => i.fst.val •
-        ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+        ((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
           g r s i α P k :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
-    rw [cutoffPartialLpLimit]
+    rw [EigenvectorWeakSolution.Cross.cutoffPartialLpLimit]
     exact Lp.coeFn_smul i.fst.val _
   have h_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
-      ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+      ((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
           g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
+    EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
       (I := I) (M := M) g r s i α P k
   have h_comp_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
     eigenvectorCutoffChartComponent_memW1p (I := I) (M := M)
       g r s i α P
-  have h_comp_zero := tensorL2ChartComponentCutoff_ae_zero_off_cutoffChartKernelEuclid
+  have h_comp_zero := EnergyBound.tensorL2ChartComponentCutoff_ae_zero_off_cutoffChartKernelEuclid
     (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec (I := I) (M := M)
+    (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
       i) α P
   have h_partial_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
-      y ∉ cutoffChartKernelEuclid (I := I) (M := M) α →
-        ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+      y ∉ EnergyBound.cutoffChartKernelEuclid (I := I) (M := M) α →
+        ((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
             g r s i α P k :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 :=
     hasWeakPartialDeriv_ae_zero_off_of_ae_zero_off hΩ_open k
-      (cutoffChartKernelEuclid_isCompact (I := I) (M := M) α).isClosed
+      (EnergyBound.cutoffChartKernelEuclid_isCompact (I := I) (M := M) α).isClosed
       (Lp.memLp _) h_weak h_comp_memW1p
       (by rw [← chartLebesgueMeasure]; exact h_comp_zero)
   filter_upwards [h_smul, h_partial_zero] with y hy hy_zero hyK
@@ -438,195 +470,129 @@ private lemma memWkp_offKernelSmoothCoef_mul
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
-private lemma eigenvectorVec_pou_memWkp
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) (N : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
-      MemWkp (d := Module.finrank ℝ E) N 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
-            β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-        (chartTargetEuclid (I := I) (M := M) β))
-    (β : M) (Q : TensorCompIdx (E := E) r s) :
-    MemWkp (d := Module.finrank ℝ E) N 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
-            i) β Q :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-      (chartTargetEuclid (I := I) (M := M) β) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) β with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
-  have h_res : MemWkp (d := Module.finrank ℝ E) N 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-            (eigenvectorResolvent (I := I) (M := M) g r s i))
-          β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) Ω :=
-    h_pou β Q
-  have h_chart_eq := eigenvector_chartComponent_eq (I := I) (M := M)
-    g r s i β Q
-  have h_ae : (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-        (tensorResolventEigenbasisVec (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
-          i) β Q :
-        Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-      =ᵐ[(volume : Measure EuclN).restrict Ω]
-      (fun y => (i.fst.val)⁻¹ *
-        ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-            (eigenvectorResolvent (I := I) (M := M) g r s i))
-          β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) := by
-    have h_smul := Lp.coeFn_smul (i.fst.val)⁻¹
-      (tensorL2ChartComponent (I := I) (M := M) g r s
-        (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (eigenvectorResolvent (I := I) (M := M) g r s i)) β Q)
-    have h_smul' : (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
-            i) β Q :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-        =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
-        (fun y => (i.fst.val)⁻¹ •
-          ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
-            β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) := by
-      rw [h_chart_eq]
-      exact h_smul
-    filter_upwards [h_smul'] with y hy
-    rw [hy, smul_eq_mul]
-  exact (MemWkp_congr_ae (d := Module.finrank ℝ E)
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_ae).mpr
-    (MemWkp.const_smul (d := Module.finrank ℝ E)
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_res (i.fst.val)⁻¹)
-
-open DifferentialGeometry.Analysis.Spectral in
-omit [CompleteSpace E] in
 theorem eigenvectorChartComponentFun_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
       (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
   unfold eigenvectorChartComponentFun
-  exact (eigenvectorVec_pou_memWkp (I := I) (M := M) g r s i (K + 1)
+  exact (EigenvectorWeakSolution.CovariantDerivative.tensorResolventEigenbasisVec_memWkp (I := I) (M := M) g r s i (K + 1)
     h_pou α P₀).le_of_le (Nat.le_succ K)
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem crossLeftLimitComponent_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r (s + 1)) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r (s + 1)) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ((crossLeftLimitComponent (I := I) (M := M)
+      (fun y => ((EigenvectorWeakSolution.Cross.crossLeftLimitComponent (I := I) (M := M)
           g r s i α P :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  rw [crossLeftLimitComponent]
-  exact tensorL2ChartComponentCutoff_memWkp_of_pou (I := I) (M := M) g r (s + 1)
-    (tensorCovGradL2Compl (I := I) (M := M) g r s
-      (eigenvectorResolvent (I := I) (M := M) g r s i)) α P K
-    (fun β Q => eigenvectorCovGrad_pou_memWkp (I := I) (M := M)
+  rw [EigenvectorWeakSolution.Cross.crossLeftLimitComponent]
+  exact PouComponentBound.tensorL2ChartComponentCutoff_memWkp_of_pou (I := I) (M := M) g r (s + 1)
+    (Integration.L2.tensorCovGradL2Compl (I := I) (M := M) g r s
+      (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i)) α P K
+    (fun β Q => EigenvectorWeakSolution.CovariantDerivative.eigenvectorCovGrad_pou_memWkp (I := I) (M := M)
       g r s i K h_pou β Q)
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem crossRightLimitComponent_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ((crossRightLimitComponent (I := I) (M := M)
+      (fun y => ((EigenvectorWeakSolution.Cross.crossRightLimitComponent (I := I) (M := M)
           g r s i α P :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  rw [crossRightLimitComponent]
-  exact tensorL2ChartComponentCutoff_memWkp_of_pou (I := I) (M := M) g r s
-    (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-      (eigenvectorResolvent (I := I) (M := M) g r s i)) α P K
+  rw [EigenvectorWeakSolution.Cross.crossRightLimitComponent]
+  exact PouComponentBound.tensorL2ChartComponentCutoff_memWkp_of_pou (I := I) (M := M) g r s
+    (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+      (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i)) α P K
     (fun β Q => (h_pou β Q).le_of_le (Nat.le_succ K))
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 lemma componentLpLimit_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ((componentLpLimit (I := I) (M := M) g r s i α P :
+      (fun y => ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α P :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_comp : MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
     eigenvectorChartComponentFun_memWkp (I := I) (M := M)
       g r s i α P K h_pou
-  have h_ae : (fun y => ((componentLpLimit (I := I) (M := M)
+  have h_ae : (fun y => ((LowerOrder.componentLpLimit (I := I) (M := M)
         g r s i α P :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict Ω]
       (fun y => i.fst.val *
-        ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+        ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
     have h_smul := Lp.coeFn_smul i.fst.val
-      (tensorL2ChartComponent (I := I) (M := M) g r s
-        (tensorResolventEigenbasisVec (I := I) (M := M)
+      (Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+        (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           i) α P)
-    have h_smul' : (fun y => ((componentLpLimit (I := I) (M := M)
+    have h_smul' : (fun y => ((LowerOrder.componentLpLimit (I := I) (M := M)
           g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
         (fun y => i.fst.val •
-          ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (tensorResolventEigenbasisVec (I := I) (M := M)
+          ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
               i) α P :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
-      rw [componentLpLimit]
+      rw [LowerOrder.componentLpLimit]
       exact h_smul
     filter_upwards [h_smul'] with y hy
     rw [hy, smul_eq_mul]
@@ -639,28 +605,28 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 private lemma componentLpLimit_ae_zero_off_chartPouKernel
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s) :
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
     ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
       y ∉ chartPouKernel (I := I) (M := M) α →
-        ((componentLpLimit (I := I) (M := M) g r s i α P :
+        ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
   classical
-  have h_smul : (fun y => ((componentLpLimit (I := I) (M := M)
+  have h_smul : (fun y => ((LowerOrder.componentLpLimit (I := I) (M := M)
         g r s i α P :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       (fun y => i.fst.val •
-        ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+        ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
-    rw [componentLpLimit]
+    rw [LowerOrder.componentLpLimit]
     exact Lp.coeFn_smul i.fst.val _
-  have h_comp_zero := tensorL2ChartComponent_ae_zero_off_chartPouKernel
+  have h_comp_zero := EnergyBound.tensorL2ChartComponent_ae_zero_off_chartPouKernel
     (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec (I := I) (M := M)
+    (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
     α P
   filter_upwards [h_smul, h_comp_zero] with y hy hy_zero hyK
@@ -670,70 +636,70 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 lemma partialLpLimit_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ((partialLpLimit (I := I) (M := M) g r s i α P k :
+      (fun y => ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_comp_succ : MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    eigenvectorVec_pou_memWkp (I := I) (M := M) g r s i (K + 1)
+    EigenvectorWeakSolution.CovariantDerivative.tensorResolventEigenbasisVec_memWkp (I := I) (M := M) g r s i (K + 1)
       h_pou α P
   have h_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
-      (eigenvectorChartWeakPartial (I := I) (M := M)
+      (ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
         g r s i α P k)
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    eigenvectorChartWeakPartial_hasWeakPartialDeriv (I := I) (M := M)
+    ChartPartial.eigenvectorChartWeakPartial_hasWeakPartialDeriv (I := I) (M := M)
       g r s i α P k
   have h_weak_memLp : MemLp
-      (eigenvectorChartWeakPartial (I := I) (M := M)
+      (ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
         g r s i α P k) 2
       ((volume : Measure EuclN).restrict Ω) := by
-    rw [eigenvectorChartWeakPartial]
+    rw [ChartPartial.eigenvectorChartWeakPartial]
     exact Lp.memLp _
   have h_weak_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      (eigenvectorChartWeakPartial (I := I) (M := M)
+      (ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
         g r s i α P k)
       Ω :=
     memWkp_of_weakPartial_of_memWkp_succ hΩ_open k
       h_weak_memLp h_weak h_comp_succ
-  have h_ae : (fun y => ((partialLpLimit (I := I) (M := M)
+  have h_ae : (fun y => ((LowerOrder.partialLpLimit (I := I) (M := M)
         g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict Ω]
       (fun y => i.fst.val *
-        eigenvectorChartWeakPartial (I := I) (M := M)
+        ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
           g r s i α P k y) := by
     have h_smul := Lp.coeFn_smul i.fst.val
-      (eigenvectorChartPartialLp (I := I) (M := M) g r s i α P k)
-    have h_smul' : (fun y => ((partialLpLimit (I := I) (M := M)
+      (ChartPartial.eigenvectorChartPartialLp (I := I) (M := M) g r s i α P k)
+    have h_smul' : (fun y => ((LowerOrder.partialLpLimit (I := I) (M := M)
           g r s i α P k :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
         (fun y => i.fst.val •
-          eigenvectorChartWeakPartial (I := I) (M := M)
+          ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
             g r s i α P k y) := by
-      rw [partialLpLimit, eigenvectorChartWeakPartial]
+      rw [LowerOrder.partialLpLimit, ChartPartial.eigenvectorChartWeakPartial]
       exact h_smul
     filter_upwards [h_smul'] with y hy
     rw [hy, smul_eq_mul]
@@ -746,72 +712,72 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 private lemma partialLpLimit_ae_zero_off_chartPouKernel
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
       y ∉ chartPouKernel (I := I) (M := M) α →
-        ((partialLpLimit (I := I) (M := M) g r s i α P k :
+        ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_comp_w1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    (eigenvectorVec_pou_memWkp (I := I) (M := M) g r s i (K + 1)
+    (EigenvectorWeakSolution.CovariantDerivative.tensorResolventEigenbasisVec_memWkp (I := I) (M := M) g r s i (K + 1)
       h_pou α P).memW1p
   have h_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
-      (eigenvectorChartWeakPartial (I := I) (M := M)
+      (ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
         g r s i α P k)
-      (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+      (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    eigenvectorChartWeakPartial_hasWeakPartialDeriv (I := I) (M := M)
+    ChartPartial.eigenvectorChartWeakPartial_hasWeakPartialDeriv (I := I) (M := M)
       g r s i α P k
   have h_weak_memLp : MemLp
-      (eigenvectorChartWeakPartial (I := I) (M := M)
+      (ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
         g r s i α P k) 2
       ((volume : Measure EuclN).restrict Ω) := by
-    rw [eigenvectorChartWeakPartial]
+    rw [ChartPartial.eigenvectorChartWeakPartial]
     exact Lp.memLp _
-  have h_comp_zero := tensorL2ChartComponent_ae_zero_off_chartPouKernel
+  have h_comp_zero := EnergyBound.tensorL2ChartComponent_ae_zero_off_chartPouKernel
     (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec (I := I) (M := M)
+    (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
     α P
   have h_weak_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
       y ∉ chartPouKernel (I := I) (M := M) α →
-        eigenvectorChartWeakPartial (I := I) (M := M)
+        ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
           g r s i α P k y = 0 :=
     hasWeakPartialDeriv_ae_zero_off_of_ae_zero_off hΩ_open k
       (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
       h_weak_memLp h_weak h_comp_w1p
       (by rw [← chartLebesgueMeasure]; exact h_comp_zero)
-  have h_smul : (fun y => ((partialLpLimit (I := I) (M := M)
+  have h_smul : (fun y => ((LowerOrder.partialLpLimit (I := I) (M := M)
         g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       (fun y => i.fst.val •
-        eigenvectorChartWeakPartial (I := I) (M := M)
+        ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
           g r s i α P k y) := by
-    rw [partialLpLimit, eigenvectorChartWeakPartial]
+    rw [LowerOrder.partialLpLimit, ChartPartial.eigenvectorChartWeakPartial]
     exact Lp.coeFn_smul i.fst.val _
   have h_weak_zero' : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
       y ∉ chartPouKernel (I := I) (M := M) α →
-        eigenvectorChartWeakPartial (I := I) (M := M)
+        ChartPartial.eigenvectorChartWeakPartial (I := I) (M := M)
           g r s i α P k y = 0 := by
     rw [chartLebesgueMeasure]; exact h_weak_zero
   filter_upwards [h_smul, h_weak_zero'] with y hy hy_zero hyK
@@ -821,86 +787,86 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem cutoffPartialLpLimit_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
+      (fun y => ((EigenvectorWeakSolution.Cross.cutoffPartialLpLimit (I := I) (M := M)
         g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_pou_eigen : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+  have h_pou_eigen : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (tensorResolventEigenbasisVec (I := I) (M := M)
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
               i) β Q :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β) :=
-    fun β Q => eigenvectorVec_pou_memWkp (I := I) (M := M)
+    fun β Q => EigenvectorWeakSolution.CovariantDerivative.tensorResolventEigenbasisVec_memWkp (I := I) (M := M)
       g r s i (K + 1) h_pou β Q
   have h_cutoff_succ : MemWkp (d := Module.finrank ℝ E) (K + 1) 2
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    tensorL2ChartComponentCutoff_memWkp_of_pou (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec (I := I) (M := M)
+    PouComponentBound.tensorL2ChartComponentCutoff_memWkp_of_pou (I := I) (M := M) g r s
+      (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
       α P (K + 1) h_pou_eigen
   have h_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
-      ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+      ((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
           g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
+          (Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
+    EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
       (I := I) (M := M) g r s i α P k
   have h_weak_memLp : MemLp
-      ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+      ((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
           g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2
       ((volume : Measure EuclN).restrict Ω) := Lp.memLp _
   have h_weak_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+      ((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
           g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) Ω :=
     memWkp_of_weakPartial_of_memWkp_succ hΩ_open k
       h_weak_memLp h_weak h_cutoff_succ
-  have h_ae : (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
+  have h_ae : (fun y => ((EigenvectorWeakSolution.Cross.cutoffPartialLpLimit (I := I) (M := M)
         g r s i α P k :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict Ω]
       (fun y => i.fst.val *
-        ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+        ((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
           g r s i α P k :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
     have h_smul := Lp.coeFn_smul i.fst.val
-      (eigenvectorCutoffChartPartialLp (I := I) (M := M)
+      (EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
         g r s i α P k)
-    have h_smul' : (fun y => ((cutoffPartialLpLimit (I := I) (M := M)
+    have h_smul' : (fun y => ((EigenvectorWeakSolution.Cross.cutoffPartialLpLimit (I := I) (M := M)
           g r s i α P k :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
         (fun y => i.fst.val •
-          ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
+          ((EigenvectorWeakSolution.Cutoff.eigenvectorCutoffChartPartialLp (I := I) (M := M)
             g r s i α P k :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
-      rw [cutoffPartialLpLimit]
+      rw [EigenvectorWeakSolution.Cross.cutoffPartialLpLimit]
       exact h_smul
     filter_upwards [h_smul'] with y hy
     rw [hy, smul_eq_mul]
@@ -913,123 +879,123 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem weightedGradCoeffDivLimit_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     (l : Fin (Module.finrank ℝ E)) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
-      (weightedGradCoeffDivLimit (I := I) (M := M) g r s i α P₀ l)
+      (LowerOrder.weightedGradCoeffDivLimit (I := I) (M := M) g r s i α P₀ l)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  unfold weightedGradCoeffDivLimit
+  unfold LowerOrder.weightedGradCoeffDivLimit
   refine MemWkp.add (d := Module.finrank ℝ E) (by norm_num) hΩ_open ?_ ?_
-  · have h_leaf : ∀ (P Q : TensorCompIdx (E := E) r s)
-        (k : Fin (Module.finrank ℝ E)) (p : TensorCompIdx (E := E) r s),
+  · have h_leaf : ∀ (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+        (k : Fin (Module.finrank ℝ E)) (p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
         MemWkp (d := Module.finrank ℝ E) K 2
           (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (euclidPartial (E := E) l
-                (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p)) y *
-            ((componentLpLimit (I := I) (M := M) g r s i α p :
+              (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
+                (LowerOrder.weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p)) y *
+            ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
       fun P Q k p => memWkp_indicatorSmoothCoef_mul_aeZeroFactor
         (I := I) (M := M) α K
         (chartPouKernel_isCompact (I := I) (M := M) α)
         (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-        (euclidPartial_weightedGradFactor_contDiffOn (I := I) (M := M)
+        (LowerOrder.euclidPartial_weightedGradFactor_contDiffOn (I := I) (M := M)
           g r s α P₀ l P Q k p)
         (componentLpLimit_memWkp (I := I) (M := M)
           g r s i α p K h_pou)
         (componentLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
           g r s i α p)
     exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-      (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
-        ∑ k : Fin (Module.finrank ℝ E), ∑ p : TensorCompIdx (E := E) r s,
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
+      (fun P y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+        ∑ k : Fin (Module.finrank ℝ E), ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (euclidPartial (E := E) l
-                (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p)) y *
-            ((componentLpLimit (I := I) (M := M) g r s i α p :
+              (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
+                (LowerOrder.weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p)) y *
+            ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-        hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+        hΩ_open (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
         (fun Q y => ∑ k : Fin (Module.finrank ℝ E),
-          ∑ p : TensorCompIdx (E := E) r s,
+          ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (weightedGradFactor (I := I) (M := M)
+                (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
+                  (LowerOrder.weightedGradFactor (I := I) (M := M)
                     g r s α P₀ l P Q k p)) y *
-              ((componentLpLimit (I := I) (M := M) g r s i α p :
+              ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
         (fun Q _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
           hΩ_open (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-          (fun k y => ∑ p : TensorCompIdx (E := E) r s,
+          (fun k y => ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (weightedGradFactor (I := I) (M := M)
+                (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
+                  (LowerOrder.weightedGradFactor (I := I) (M := M)
                     g r s α P₀ l P Q k p)) y *
-              ((componentLpLimit (I := I) (M := M) g r s i α p :
+              ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
           (fun k _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-            hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+            hΩ_open (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
             (fun p y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (weightedGradFactor (I := I) (M := M)
+                (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
+                  (LowerOrder.weightedGradFactor (I := I) (M := M)
                     g r s α P₀ l P Q k p)) y *
-              ((componentLpLimit (I := I) (M := M) g r s i α p :
+              ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
             (fun p _ => h_leaf P Q k p))))
-  · have h_leaf : ∀ (P Q : TensorCompIdx (E := E) r s)
-        (k : Fin (Module.finrank ℝ E)) (p : TensorCompIdx (E := E) r s),
+  · have h_leaf : ∀ (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+        (k : Fin (Module.finrank ℝ E)) (p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
         MemWkp (d := Module.finrank ℝ E) K 2
           (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
-            ((partialLpLimit (I := I) (M := M) g r s i α p l :
+              (LowerOrder.weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
+            ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α p l :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
       fun P Q k p => memWkp_indicatorSmoothCoef_mul_aeZeroFactor
         (I := I) (M := M) α K
         (chartPouKernel_isCompact (I := I) (M := M) α)
         (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-        (weightedGradFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q k p)
+        (LowerOrder.weightedGradFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q k p)
         (partialLpLimit_memWkp (I := I) (M := M)
           g r s i α p l K h_pou)
         (partialLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
           g r s i α p l K h_pou)
     exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-      (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
-        ∑ k : Fin (Module.finrank ℝ E), ∑ p : TensorCompIdx (E := E) r s,
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
+      (fun P y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+        ∑ k : Fin (Module.finrank ℝ E), ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
           Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
-            ((partialLpLimit (I := I) (M := M) g r s i α p l :
+              (LowerOrder.weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
+            ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α p l :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-        hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+        hΩ_open (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
         (fun Q y => ∑ k : Fin (Module.finrank ℝ E),
-          ∑ p : TensorCompIdx (E := E) r s,
+          ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
-              ((partialLpLimit (I := I) (M := M) g r s i α p l :
+                (LowerOrder.weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
+              ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α p l :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
         (fun Q _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
           hΩ_open (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-          (fun k y => ∑ p : TensorCompIdx (E := E) r s,
+          (fun k y => ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
-              ((partialLpLimit (I := I) (M := M) g r s i α p l :
+                (LowerOrder.weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
+              ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α p l :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
           (fun k _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-            hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+            hΩ_open (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
             (fun p y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
-              ((partialLpLimit (I := I) (M := M) g r s i α p l :
+                (LowerOrder.weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
+              ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α p l :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
             (fun p _ => h_leaf P Q k p))))
 
@@ -1037,13 +1003,13 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem eigenvectorChartCrossLeftContraction_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
@@ -1054,49 +1020,49 @@ theorem eigenvectorChartCrossLeftContraction_memWkp
   unfold eigenvectorChartCrossLeftContraction
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_leaf : ∀ (P Q : TensorCompIdx (E := E) r (s + 1)),
+  have h_leaf : ∀ (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r (s + 1)),
       MemWkp (d := Module.finrank ℝ E) K 2
         (fun y => (covChartMetricGram (I := I) (M := M) g r (s + 1) α P Q y *
-            crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y) *
-          ((crossLeftLimitComponent (I := I) (M := M) g r s i α P :
+            VariationalIdentity.crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y) *
+          ((EigenvectorWeakSolution.Cross.crossLeftLimitComponent (I := I) (M := M) g r s i α P :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω := by
     intro P Q
     have h_factor : MemWkp (d := Module.finrank ℝ E) K 2
-        (fun y => ((crossLeftLimitComponent (I := I) (M := M)
+        (fun y => ((EigenvectorWeakSolution.Cross.crossLeftLimitComponent (I := I) (M := M)
             g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
       crossLeftLimitComponent_memWkp (I := I) (M := M)
         g r s i α P K h_pou
     have hcoef_chart : ContDiffOn ℝ (⊤ : ℕ∞)
         (fun y => covChartMetricGram (I := I) (M := M) g r (s + 1) α P Q y *
-          crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y) Ω :=
-      (covChartMetricGram_contDiffOn (I := I) (M := M) g r (s + 1) α P Q).mul
-        (crossLeftTestCoeff_contDiffOn (I := I) (M := M) g r s α P₀ Q)
+          VariationalIdentity.crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y) Ω :=
+      (Elliptic.TensorRegularity.CovDeriv.covChartMetricGram_contDiffOn (I := I) (M := M) g r (s + 1) α P Q).mul
+        (VariationalIdentity.crossLeftTestCoeff_contDiffOn (I := I) (M := M) g r s α P₀ Q)
     have h_factor_ae_zero : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
-        y ∉ cutoffChartKernelEuclid (I := I) (M := M) α →
-          ((crossLeftLimitComponent (I := I) (M := M) g r s i α P :
+        y ∉ EnergyBound.cutoffChartKernelEuclid (I := I) (M := M) α →
+          ((EigenvectorWeakSolution.Cross.crossLeftLimitComponent (I := I) (M := M) g r s i α P :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
-      rw [crossLeftLimitComponent]
-      exact tensorL2ChartComponentCutoff_ae_zero_off_cutoffChartKernelEuclid
+      rw [EigenvectorWeakSolution.Cross.crossLeftLimitComponent]
+      exact EnergyBound.tensorL2ChartComponentCutoff_ae_zero_off_cutoffChartKernelEuclid
         (I := I) (M := M) g r (s + 1)
-        (tensorCovGradL2Compl (I := I) (M := M) g r s
-          (eigenvectorResolvent (I := I) (M := M) g r s i)) α P
+        (Integration.L2.tensorCovGradL2Compl (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i)) α P
     exact memWkp_smoothCoef_mul_aeZeroFactor (I := I) (M := M) α K
-      (cutoffChartKernelEuclid_isCompact (I := I) (M := M) α)
-      (cutoffChartKernelEuclid_subset_chartTargetEuclid (I := I) (M := M) α)
+      (EnergyBound.cutoffChartKernelEuclid_isCompact (I := I) (M := M) α)
+      (EnergyBound.cutoffChartKernelEuclid_subset_chartTargetEuclid (I := I) (M := M) α)
       hcoef_chart h_factor h_factor_ae_zero
   exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-    (Finset.univ : Finset (TensorCompIdx (E := E) r (s + 1)))
-    (fun P y => ∑ Q : TensorCompIdx (E := E) r (s + 1),
+    (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r (s + 1)))
+    (fun P y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r (s + 1),
       (covChartMetricGram (I := I) (M := M) g r (s + 1) α P Q y *
-          crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y) *
-        ((crossLeftLimitComponent (I := I) (M := M) g r s i α P :
+          VariationalIdentity.crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y) *
+        ((EigenvectorWeakSolution.Cross.crossLeftLimitComponent (I := I) (M := M) g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
     (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-      (Finset.univ : Finset (TensorCompIdx (E := E) r (s + 1)))
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r (s + 1)))
       (fun Q y => (covChartMetricGram (I := I) (M := M) g r (s + 1) α P Q y *
-          crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y) *
-        ((crossLeftLimitComponent (I := I) (M := M) g r s i α P :
+          VariationalIdentity.crossLeftTestCoeff (I := I) (M := M) g r s α P₀ Q y) *
+        ((EigenvectorWeakSolution.Cross.crossLeftLimitComponent (I := I) (M := M) g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (fun Q _ => h_leaf P Q))
 
@@ -1104,13 +1070,13 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem eigenvectorChartCrossRightContraction_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
@@ -1121,49 +1087,49 @@ theorem eigenvectorChartCrossRightContraction_memWkp
   unfold eigenvectorChartCrossRightContraction
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_leaf : ∀ (P Q : TensorCompIdx (E := E) r s),
+  have h_leaf : ∀ (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) K 2
         (fun y => (covChartMetricGram (I := I) (M := M) g r s α P Q y *
-            crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y) *
-          ((crossRightLimitComponent (I := I) (M := M) g r s i α P :
+            VariationalIdentity.crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y) *
+          ((EigenvectorWeakSolution.Cross.crossRightLimitComponent (I := I) (M := M) g r s i α P :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω := by
     intro P Q
     have h_factor : MemWkp (d := Module.finrank ℝ E) K 2
-        (fun y => ((crossRightLimitComponent (I := I) (M := M)
+        (fun y => ((EigenvectorWeakSolution.Cross.crossRightLimitComponent (I := I) (M := M)
             g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
       crossRightLimitComponent_memWkp (I := I) (M := M)
         g r s i α P K h_pou
     have hcoef_chart : ContDiffOn ℝ (⊤ : ℕ∞)
         (fun y => covChartMetricGram (I := I) (M := M) g r s α P Q y *
-          crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y) Ω :=
-      (covChartMetricGram_contDiffOn (I := I) (M := M) g r s α P Q).mul
-        (crossRightTestValueCoeff_contDiffOn (I := I) (M := M) g r s α P₀ Q)
+          VariationalIdentity.crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y) Ω :=
+      (Elliptic.TensorRegularity.CovDeriv.covChartMetricGram_contDiffOn (I := I) (M := M) g r s α P Q).mul
+        (VariationalIdentity.crossRightTestValueCoeff_contDiffOn (I := I) (M := M) g r s α P₀ Q)
     have h_factor_ae_zero : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
-        y ∉ cutoffChartKernelEuclid (I := I) (M := M) α →
-          ((crossRightLimitComponent (I := I) (M := M) g r s i α P :
+        y ∉ EnergyBound.cutoffChartKernelEuclid (I := I) (M := M) α →
+          ((EigenvectorWeakSolution.Cross.crossRightLimitComponent (I := I) (M := M) g r s i α P :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
-      rw [crossRightLimitComponent]
-      exact tensorL2ChartComponentCutoff_ae_zero_off_cutoffChartKernelEuclid
+      rw [EigenvectorWeakSolution.Cross.crossRightLimitComponent]
+      exact EnergyBound.tensorL2ChartComponentCutoff_ae_zero_off_cutoffChartKernelEuclid
         (I := I) (M := M) g r s
-        (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (eigenvectorResolvent (I := I) (M := M) g r s i)) α P
+        (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+          (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i)) α P
     exact memWkp_smoothCoef_mul_aeZeroFactor (I := I) (M := M) α K
-      (cutoffChartKernelEuclid_isCompact (I := I) (M := M) α)
-      (cutoffChartKernelEuclid_subset_chartTargetEuclid (I := I) (M := M) α)
+      (EnergyBound.cutoffChartKernelEuclid_isCompact (I := I) (M := M) α)
+      (EnergyBound.cutoffChartKernelEuclid_subset_chartTargetEuclid (I := I) (M := M) α)
       hcoef_chart h_factor h_factor_ae_zero
   exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-    (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
+    (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
+    (fun P y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
       (covChartMetricGram (I := I) (M := M) g r s α P Q y *
-          crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y) *
-        ((crossRightLimitComponent (I := I) (M := M) g r s i α P :
+          VariationalIdentity.crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y) *
+        ((EigenvectorWeakSolution.Cross.crossRightLimitComponent (I := I) (M := M) g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
     (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
       (fun Q y => (covChartMetricGram (I := I) (M := M) g r s α P Q y *
-          crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y) *
-        ((crossRightLimitComponent (I := I) (M := M) g r s i α P :
+          VariationalIdentity.crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y) *
+        ((EigenvectorWeakSolution.Cross.crossRightLimitComponent (I := I) (M := M) g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (fun Q _ => h_leaf P Q))
 
@@ -1171,68 +1137,68 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem covPrincipalRotationCoeffLimit_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
-      (covPrincipalRotationCoeffLimit (I := I) (M := M)
+      (LowerOrder.covPrincipalRotationCoeffLimit (I := I) (M := M)
         g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  unfold covPrincipalRotationCoeffLimit
-  have h_leaf : ∀ (P Q : TensorCompIdx (E := E) r s)
+  unfold LowerOrder.covPrincipalRotationCoeffLimit
+  have h_leaf : ∀ (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
       (k l : Fin (Module.finrank ℝ E)),
       MemWkp (d := Module.finrank ℝ E) K 2
         (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-            (principalRotationFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
-          ((partialLpLimit (I := I) (M := M) g r s i α P k :
+            (LowerOrder.principalRotationFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
+          ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω := by
     intro P Q k l
     exact memWkp_indicatorSmoothCoef_mul_aeZeroFactor (I := I) (M := M) α K
       (chartPouKernel_isCompact (I := I) (M := M) α)
       (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-      (principalRotationFactor_contDiffOn (I := I) (M := M) g r s α P₀ P Q k l)
+      (LowerOrder.principalRotationFactor_contDiffOn (I := I) (M := M) g r s α P₀ P Q k l)
       (partialLpLimit_memWkp (I := I) (M := M) g r s i α P k K h_pou)
       (partialLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
         g r s i α P k K h_pou)
   exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-    (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-    (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
+    (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
+    (fun P y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
       ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
         Set.indicator (chartPouKernel (I := I) (M := M) α)
-            (principalRotationFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
-          ((partialLpLimit (I := I) (M := M) g r s i α P k :
+            (LowerOrder.principalRotationFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
+          ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
     (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
       (fun Q y => ∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (principalRotationFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
-            ((partialLpLimit (I := I) (M := M) g r s i α P k :
+              (LowerOrder.principalRotationFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
+            ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (fun Q _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
         hΩ_open (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
         (fun k y => ∑ l : Fin (Module.finrank ℝ E),
           Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (principalRotationFactor (I := I) (M := M)
+              (LowerOrder.principalRotationFactor (I := I) (M := M)
                 g r s α P₀ P Q k l) y *
-            ((partialLpLimit (I := I) (M := M) g r s i α P k :
+            ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
         (fun k _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
           hΩ_open (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
           (fun l y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (principalRotationFactor (I := I) (M := M)
+              (LowerOrder.principalRotationFactor (I := I) (M := M)
                 g r s α P₀ P Q k l) y *
-            ((partialLpLimit (I := I) (M := M) g r s i α P k :
+            ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
           (fun l _ => h_leaf P Q k l))))
 
@@ -1240,129 +1206,129 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem covLowerOrderRotationValueCoeffLimit_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
-      (covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
+      (LowerOrder.covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
         g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  unfold covLowerOrderRotationValueCoeffLimit
+  unfold LowerOrder.covLowerOrderRotationValueCoeffLimit
   refine MemWkp.add (d := Module.finrank ℝ E) (by norm_num) hΩ_open ?_ ?_
-  · have h_leaf : ∀ (P Q : TensorCompIdx (E := E) r s)
+  · have h_leaf : ∀ (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
         (k l : Fin (Module.finrank ℝ E)),
         MemWkp (d := Module.finrank ℝ E) K 2
           (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
-            ((partialLpLimit (I := I) (M := M) g r s i α P k :
+              (LowerOrder.valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
+            ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
       fun P Q k l => memWkp_indicatorSmoothCoef_mul_aeZeroFactor
         (I := I) (M := M) α K
         (chartPouKernel_isCompact (I := I) (M := M) α)
         (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-        (valuePartialFactor_contDiffOn (I := I) (M := M) g r s α P₀ P Q k l)
+        (LowerOrder.valuePartialFactor_contDiffOn (I := I) (M := M) g r s α P₀ P Q k l)
         (partialLpLimit_memWkp (I := I) (M := M)
           g r s i α P k K h_pou)
         (partialLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
           g r s i α P k K h_pou)
     exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-      (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
+      (fun P y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
           Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
-            ((partialLpLimit (I := I) (M := M) g r s i α P k :
+              (LowerOrder.valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
+            ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-        hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+        hΩ_open (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
         (fun Q y => ∑ k : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
-              ((partialLpLimit (I := I) (M := M) g r s i α P k :
+                (LowerOrder.valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
+              ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
         (fun Q _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
           hΩ_open (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
           (fun k y => ∑ l : Fin (Module.finrank ℝ E),
             Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
-              ((partialLpLimit (I := I) (M := M) g r s i α P k :
+                (LowerOrder.valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
+              ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
           (fun k _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
             hΩ_open (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
             (fun l y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
-              ((partialLpLimit (I := I) (M := M) g r s i α P k :
+                (LowerOrder.valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
+              ((LowerOrder.partialLpLimit (I := I) (M := M) g r s i α P k :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
             (fun l _ => h_leaf P Q k l))))
-  · have h_leaf : ∀ (P Q : TensorCompIdx (E := E) r s)
-        (k l : Fin (Module.finrank ℝ E)) (p : TensorCompIdx (E := E) r s),
+  · have h_leaf : ∀ (P Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
+        (k l : Fin (Module.finrank ℝ E)) (p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
         MemWkp (d := Module.finrank ℝ E) K 2
           (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (valueComponentFactor (I := I) (M := M) g r s α P₀ P Q k l p) y *
-            ((componentLpLimit (I := I) (M := M) g r s i α p :
+              (LowerOrder.valueComponentFactor (I := I) (M := M) g r s α P₀ P Q k l p) y *
+            ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
       fun P Q k l p => memWkp_indicatorSmoothCoef_mul_aeZeroFactor
         (I := I) (M := M) α K
         (chartPouKernel_isCompact (I := I) (M := M) α)
         (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-        (valueComponentFactor_contDiffOn (I := I) (M := M) g r s α P₀ P Q k l p)
+        (LowerOrder.valueComponentFactor_contDiffOn (I := I) (M := M) g r s α P₀ P Q k l p)
         (componentLpLimit_memWkp (I := I) (M := M)
           g r s i α p K h_pou)
         (componentLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
           g r s i α p)
     exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-      (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
+      (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
+      (fun P y => ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
         ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          ∑ p : TensorCompIdx (E := E) r s,
+          ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
             Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (valueComponentFactor (I := I) (M := M)
+                (LowerOrder.valueComponentFactor (I := I) (M := M)
                   g r s α P₀ P Q k l p) y *
-              ((componentLpLimit (I := I) (M := M) g r s i α p :
+              ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-        hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+        hΩ_open (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
         (fun Q y => ∑ k : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
-            ∑ p : TensorCompIdx (E := E) r s,
+            ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
               Set.indicator (chartPouKernel (I := I) (M := M) α)
-                  (valueComponentFactor (I := I) (M := M)
+                  (LowerOrder.valueComponentFactor (I := I) (M := M)
                     g r s α P₀ P Q k l p) y *
-                ((componentLpLimit (I := I) (M := M) g r s i α p :
+                ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
         (fun Q _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
           hΩ_open (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
           (fun k y => ∑ l : Fin (Module.finrank ℝ E),
-            ∑ p : TensorCompIdx (E := E) r s,
+            ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
               Set.indicator (chartPouKernel (I := I) (M := M) α)
-                  (valueComponentFactor (I := I) (M := M)
+                  (LowerOrder.valueComponentFactor (I := I) (M := M)
                     g r s α P₀ P Q k l p) y *
-                ((componentLpLimit (I := I) (M := M) g r s i α p :
+                ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
           (fun k _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
             hΩ_open (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-            (fun l y => ∑ p : TensorCompIdx (E := E) r s,
+            (fun l y => ∑ p : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
               Set.indicator (chartPouKernel (I := I) (M := M) α)
-                  (valueComponentFactor (I := I) (M := M)
+                  (LowerOrder.valueComponentFactor (I := I) (M := M)
                     g r s α P₀ P Q k l p) y *
-                ((componentLpLimit (I := I) (M := M) g r s i α p :
+                ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
             (fun l _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-              hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+              hΩ_open (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
               (fun p y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                  (valueComponentFactor (I := I) (M := M)
+                  (LowerOrder.valueComponentFactor (I := I) (M := M)
                     g r s α P₀ P Q k l p) y *
-                ((componentLpLimit (I := I) (M := M) g r s i α p :
+                ((LowerOrder.componentLpLimit (I := I) (M := M) g r s i α p :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
               (fun p _ => h_leaf P Q k l p)))))
 
@@ -1370,13 +1336,13 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem eigenvectorChartWeightedDivergence_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
@@ -1389,21 +1355,21 @@ theorem eigenvectorChartWeightedDivergence_memWkp
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_sum : MemWkp (d := Module.finrank ℝ E) K 2
       (fun y => ∑ l : Fin (Module.finrank ℝ E),
-        weightedGradCoeffDivLimit (I := I) (M := M)
+        LowerOrder.weightedGradCoeffDivLimit (I := I) (M := M)
           g r s i α P₀ l y) Ω :=
     memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
       (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-      (fun l y => weightedGradCoeffDivLimit (I := I) (M := M)
+      (fun l y => LowerOrder.weightedGradCoeffDivLimit (I := I) (M := M)
         g r s i α P₀ l y)
       (fun l _ => weightedGradCoeffDivLimit_memWkp (I := I) (M := M)
         g r s i α P₀ l K h_pou)
   have h_sum_ae_zero : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
       y ∉ chartPouKernel (I := I) (M := M) α →
         (∑ l : Fin (Module.finrank ℝ E),
-          weightedGradCoeffDivLimit (I := I) (M := M)
+          LowerOrder.weightedGradCoeffDivLimit (I := I) (M := M)
             g r s i α P₀ l y) = 0 :=
     Filter.Eventually.of_forall (fun y hy_imp => Finset.sum_eq_zero
-      (fun l _ => weightedGradCoeffDivLimit_eq_zero_off_chartPouKernel
+      (fun l _ => EnergyBound.weightedGradCoeffDivLimit_eq_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ l hy_imp))
   exact memWkp_smoothCoef_mul_aeZeroFactor (I := I) (M := M) α K
     (chartPouKernel_isCompact (I := I) (M := M) α)
@@ -1415,13 +1381,13 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem eigenvectorChartCrossRightDivergence_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
@@ -1432,150 +1398,72 @@ theorem eigenvectorChartCrossRightDivergence_memWkp
   unfold eigenvectorChartCrossRightDivergence
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+  have hK_compact := chartPouKernel_isCompact (I := I) (M := M) α
+  have hK_in := chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+  have h_sum : ∀ (F : Fin (Module.finrank ℝ E) →
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s → DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s → EuclN → ℝ),
+      (∀ l P Q, MemWkp (d := Module.finrank ℝ E) K 2 (F l P Q) Ω) →
+      MemWkp (d := Module.finrank ℝ E) K 2
+        (fun y => ∑ l, ∑ P, ∑ Q, F l P Q y) Ω := by
+    intro F hF
+    exact memWkp_finsetSum (d := Module.finrank ℝ E) hp hΩ_open
+      (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+      (fun l y => ∑ P, ∑ Q, F l P Q y)
+      (fun l _ => memWkp_finsetSum (d := Module.finrank ℝ E) hp hΩ_open
+        (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
+        (fun P y => ∑ Q, F l P Q y)
+        (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) hp hΩ_open
+          (Finset.univ : Finset (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s))
+          (fun Q => F l P Q) (fun Q _ => hF l P Q)))
+  have h_mul : ∀ {coef factor : EuclN → ℝ},
+      ContDiffOn ℝ (⊤ : ℕ∞) coef Ω →
+      (∀ y, y ∉ chartPouKernel (I := I) (M := M) α → coef y = 0) →
+      MemWkp (d := Module.finrank ℝ E) K 2 factor Ω →
+      MemWkp (d := Module.finrank ℝ E) K 2
+        (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) coef y *
+          factor y) Ω := by
+    intro coef factor hcoef hzero hfactor
+    have h_indic : Set.indicator (chartPouKernel (I := I) (M := M) α) coef =
+        coef := by
+      funext y
+      by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
+      · exact Set.indicator_of_mem hyK coef
+      · rw [Set.indicator_of_notMem hyK, hzero y hyK]
+    rw [h_indic]
+    exact memWkp_offKernelSmoothCoef_mul (I := I) (M := M) α K
+      hK_compact hK_in hcoef hzero hfactor
   have h_div : MemWkp (d := Module.finrank ℝ E) K 2
-      (crossRightGradCoeffDivLimit (I := I) (M := M)
+      (EigenvectorWeakSolution.Cross.crossRightGradCoeffDivLimit (I := I) (M := M)
         g r s i α P₀) Ω := by
-    unfold crossRightGradCoeffDivLimit
-    refine MemWkp.add (d := Module.finrank ℝ E) (by norm_num) hΩ_open ?_ ?_
-    · have h_leaf : ∀ (l : Fin (Module.finrank ℝ E))
-          (P Q : TensorCompIdx (E := E) r s),
-          MemWkp (d := Module.finrank ℝ E) K 2
-            (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (crossRightDivFactor (I := I) (M := M)
-                    g r s α P₀ l P Q)) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            Ω := by
-        intro l P Q
-        have h_indic : (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (euclidPartial (E := E) l
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q)) y *
-            ((crossRightLimitComponent (I := I) (M := M)
-              g r s i α P :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) =
-            (fun y => euclidPartial (E := E) l
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
-          funext y
-          by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
-          · rw [Set.indicator_of_mem hyK]
-          · rw [Set.indicator_of_notMem hyK,
-              euclidPartial_crossRightDivFactor_eq_zero_off_chartPouKernel
-                (I := I) (M := M) g r s α P₀ l P Q hyK]
-        rw [h_indic]
-        exact memWkp_offKernelSmoothCoef_mul (I := I) (M := M) α K
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-          (euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
-            g r s α P₀ l P Q)
-          (fun y hy => euclidPartial_crossRightDivFactor_eq_zero_off_chartPouKernel
-            (I := I) (M := M) g r s α P₀ l P Q hy)
-          (crossRightLimitComponent_memWkp (I := I) (M := M)
-            g r s i α P K h_pou)
-      exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-        (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-        (fun l y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (crossRightDivFactor (I := I) (M := M)
-                    g r s α P₀ l P Q)) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-        (fun l _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-          hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-          (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (crossRightDivFactor (I := I) (M := M)
-                    g r s α P₀ l P Q)) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-          (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-            hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-            (fun Q y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (euclidPartial (E := E) l
-                  (crossRightDivFactor (I := I) (M := M)
-                    g r s α P₀ l P Q)) y *
-              ((crossRightLimitComponent (I := I) (M := M)
-                g r s i α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            (fun Q _ => h_leaf l P Q)))
-    · have h_leaf : ∀ (l : Fin (Module.finrank ℝ E))
-          (P Q : TensorCompIdx (E := E) r s),
-          MemWkp (d := Module.finrank ℝ E) K 2
-            (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            Ω := by
-        intro l P Q
-        have h_indic : (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-              (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-            ((cutoffPartialLpLimit (I := I) (M := M)
-              g r s i α P l :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) =
-            (fun y => crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
-          funext y
-          by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
-          · rw [Set.indicator_of_mem hyK]
-          · rw [Set.indicator_of_notMem hyK,
-              crossRightDivFactor_eq_zero_off_chartPouKernel
-                (I := I) (M := M) g r s α P₀ l P Q hyK]
-        rw [h_indic]
-        exact memWkp_offKernelSmoothCoef_mul (I := I) (M := M) α K
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-          (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
-          (fun y hy => crossRightDivFactor_eq_zero_off_chartPouKernel
-            (I := I) (M := M) g r s α P₀ l P Q hy)
-          (cutoffPartialLpLimit_memWkp (I := I) (M := M)
-            g r s i α P l K h_pou)
-      exact memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num) hΩ_open
-        (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-        (fun l y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-        (fun l _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-          hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-          (fun P y => ∑ Q : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-          (fun P _ => memWkp_finsetSum (d := Module.finrank ℝ E) (by norm_num)
-            hΩ_open (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-            (fun Q y => Set.indicator (chartPouKernel (I := I) (M := M) α)
-                (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q) y *
-              ((cutoffPartialLpLimit (I := I) (M := M)
-                g r s i α P l :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            (fun Q _ => h_leaf l P Q)))
+    unfold EigenvectorWeakSolution.Cross.crossRightGradCoeffDivLimit
+    refine MemWkp.add (d := Module.finrank ℝ E) hp hΩ_open ?_ ?_
+    · refine h_sum _ ?_
+      intro l P Q
+      exact h_mul
+        (EigenvectorWeakSolution.Cross.euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
+          g r s α P₀ l P Q)
+        (fun y hy => EigenvectorWeakSolution.Cross.euclidPartial_crossRightDivFactor_eq_zero_off_chartPouKernel
+          (I := I) (M := M) g r s α P₀ l P Q hy)
+        (crossRightLimitComponent_memWkp (I := I) (M := M)
+          g r s i α P K h_pou)
+    · refine h_sum _ ?_
+      intro l P Q
+      exact h_mul
+        (EigenvectorWeakSolution.Cross.crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
+        (fun y hy => EigenvectorWeakSolution.Cross.crossRightDivFactor_eq_zero_off_chartPouKernel
+          (I := I) (M := M) g r s α P₀ l P Q hy)
+        (cutoffPartialLpLimit_memWkp (I := I) (M := M)
+          g r s i α P l K h_pou)
   have h_div_ae_zero : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
       y ∉ chartPouKernel (I := I) (M := M) α →
-        crossRightGradCoeffDivLimit (I := I) (M := M)
+        EigenvectorWeakSolution.Cross.crossRightGradCoeffDivLimit (I := I) (M := M)
           g r s i α P₀ y = 0 :=
     Filter.Eventually.of_forall (fun y hy_imp =>
       crossRightGradCoeffDivLimit_eq_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ hy_imp)
   exact memWkp_smoothCoef_mul_aeZeroFactor (I := I) (M := M) α K
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+    hK_compact hK_in
     (one_div_densityOnEuclid_contDiffOn (I := I) (M := M) g α)
     h_div h_div_ae_zero
 
@@ -1583,13 +1471,13 @@ open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHS_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) (K : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) (K : ℕ)
+    (h_pou : ∀ (β : M) (Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (K + 1) 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
-            (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-              (eigenvectorResolvent (I := I) (M := M) g r s i))
+        (fun y => ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
+            (Variational.H1Compl.TensorH1ComplToTensorL2 (I := I) (M := M) g r s
+              (ChartPartial.eigenvectorResolvent (I := I) (M := M) g r s i))
             β Q : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β)) :
     MemWkp (d := Module.finrank ℝ E) K 2
@@ -1614,12 +1502,12 @@ theorem eigenvectorChartRHS_memWkp
     eigenvectorChartCrossRightContraction_memWkp (I := I) (M := M)
       g r s i α P₀ K h_pou
   have h4 : MemWkp (d := Module.finrank ℝ E) K 2
-      (covPrincipalRotationCoeffLimit (I := I) (M := M)
+      (LowerOrder.covPrincipalRotationCoeffLimit (I := I) (M := M)
         g r s i α P₀) Ω :=
     covPrincipalRotationCoeffLimit_memWkp (I := I) (M := M)
       g r s i α P₀ K h_pou
   have h5 : MemWkp (d := Module.finrank ℝ E) K 2
-      (covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
+      (LowerOrder.covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
         g r s i α P₀) Ω :=
     covLowerOrderRotationValueCoeffLimit_memWkp (I := I) (M := M)
       g r s i α P₀ K h_pou
@@ -1652,9 +1540,9 @@ theorem eigenvectorChartRHS_memWkp
   simp only [eigenvectorChartRHS, eigenvectorChartRHSNumerator,
     Pi.add_apply, Pi.sub_apply]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart
 
 end

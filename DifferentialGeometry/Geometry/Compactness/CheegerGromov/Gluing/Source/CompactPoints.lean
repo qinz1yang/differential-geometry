@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
 
-open DifferentialGeometry.Geometry.Curvature
+public section
+
 
 set_option autoImplicit false
 
@@ -9,36 +11,35 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData
 
-open Filter Set Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open Filter Set _root_.Bundle _root_.Manifold
+open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Comparison
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] [T3Space M]
 
-namespace NetLimitData
+
 
 omit [FiniteDimensional ℝ E] in
 omit [CompleteSpace E] in
 theorem hatPointsOfCompact
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (pointsSeq :
       Nat -> Nat -> (X.obj (L.φ n)).M -> Fin (pb.A r) -> (X.obj (L.φ n)).M)
@@ -141,9 +142,9 @@ theorem hatPointsOfCompact
 omit [FiniteDimensional ℝ E] in
 theorem hatChartPoints
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M)
     (coordK : Fin (pb.A r) -> Set E)
@@ -251,30 +252,21 @@ theorem hatChartPoints
       (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
         (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
         Set (X.obj (L.φ n)).M)
-  have hSsource : ∀ x : (X.obj (L.φ n)).M, x ∈ S ->
-      x ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
-        (center gamma)).source := by
-    intro x hx
-    exact hsource gamma x hx.1 hx.2
-  have hScoord : ∀ x : (X.obj (L.φ n)).M, x ∈ S ->
-      (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
-        (center gamma)) x ∈ coordK gamma := by
-    intro x hx
-    exact hcoord gamma x hx.1 hx.2
   obtain ⟨N, hN⟩ :=
-    chartPointsConvergence (I := I) (g := (X.obj (L.φ n)).metric)
+    Gluing.Source.chartPointsConvergence (I := I) (g := (X.obj (L.φ n)).metric)
       (p := center gamma) (S := S) (K := coordK gamma)
-      (hK gamma) (hKtarget gamma) hSsource hScoord (F gamma)
+      (hK gamma) (hKtarget gamma)
+      (fun x hx => hsource gamma x hx.1 hx.2)
+      (fun x hx => hcoord gamma x hx.1 hx.2) (F gamma)
       (hclose gamma) eps heps
-  refine ⟨N, fun a ha b hb x hxsrc hxhat => ?_⟩
-  exact hN a ha b hb x ⟨hxsrc, hxhat⟩
+  exact ⟨N, fun a ha b hb x hxsrc hxhat => hN a ha b hb x ⟨hxsrc, hxhat⟩⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem hat_chart_points_converge_on_source_compact
     [FiniteDimensional Real E]
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (center : Fin (pb.A r) -> (X.obj (L.φ n)).M)
     (sourceK : Fin (pb.A r) -> Set (X.obj (L.φ n)).M)
@@ -370,14 +362,14 @@ theorem hat_chart_points_converge_on_source_compact
         (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
         Set (X.obj (L.φ n)).M)
   obtain ⟨N, hN⟩ :=
-    chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
+    Gluing.Source.chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
       (p := center gamma) (S := S) (Ksrc := sourceK gamma)
       (hKsrc gamma) (hSsub gamma) (hsrcK gamma) (F gamma)
       (hclose gamma) eps heps
   refine ⟨N, fun a ha b hb x hxsrc hxhat => ?_⟩
   exact hN a ha b hb x ⟨hxsrc, hxhat⟩
 
-end NetLimitData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData

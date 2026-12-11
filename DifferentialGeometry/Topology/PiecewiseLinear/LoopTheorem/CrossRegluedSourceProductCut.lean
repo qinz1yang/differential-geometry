@@ -3,17 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductBranch
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseOfCut
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseOfCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductBranch
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductNormal
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def placedStrip (a b : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def placedStrip (a b : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' (Icc a b ×ˢ Icc (0 : ℝ) 1)
 
-private def placedWall (a : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def placedWall (a : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' ({a} ×ˢ Icc (0 : ℝ) 1)
 
 private theorem mem_placedStrip {a b : ℝ} {z : EuclideanSpace ℝ (Fin 2)} :
@@ -711,7 +716,7 @@ theorem crossingProductCell_exists_crossReading {B : Set (EuclideanSpace ℝ (Fi
   rw [hchart]
   exact ⟨crossRegluedProductReading⟩
 
-private def placedHorizontal (t : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
+private noncomputable def placedHorizontal (t : ℝ) : Set (EuclideanSpace ℝ (Fin 2)) :=
   seamWitnessPlane '' (Icc (3 / 2 : ℝ) (7 / 2) ×ˢ {t})
 
 private theorem mem_placedHorizontal {t : ℝ} {z : EuclideanSpace ℝ (Fin 2)} :

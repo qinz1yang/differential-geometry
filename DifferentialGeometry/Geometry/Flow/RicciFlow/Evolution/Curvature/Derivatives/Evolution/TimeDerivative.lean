@@ -1,14 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.CovariantDerivativeFields
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff BigOperators
 
 section StepDeriv
 
@@ -93,8 +99,7 @@ end StepDeriv
 
 section Realized
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -107,13 +112,13 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem iteratedRmComp_one_hasDerivWithinAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (x₀ : M)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (x₀ : M)
     (rm04Dt : Real → M → (Fin 4 → CoordinateIdx (𝕜 := Real) E) → Real)
     (chrDt : Real → M →
       CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E →
       CoordinateIdx (𝕜 := Real) E → Real)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     (x : M)
     (n : Fin 5 → CoordinateIdx (𝕜 := Real) E)
     (hrm : ∀ m : Fin 4 → CoordinateIdx (𝕜 := Real) E,
@@ -166,4 +171,4 @@ theorem iteratedRmComp_one_hasDerivWithinAt
 
 end Realized
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
+
+public section
 
 set_option autoImplicit false
 

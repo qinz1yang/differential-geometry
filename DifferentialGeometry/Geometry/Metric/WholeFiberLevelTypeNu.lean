@@ -1,24 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.WholeFiberLevelType
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
 
-/-!
-# GAF07's fibre type with the source measured by a pointwise norm (`R_i⁻²g`)
+public import DifferentialGeometry.Geometry.Metric.WholeFiberLevelType
 
-Blueprint `master207B.tex`, GAF07 (B:6111–6137): the original coordinate `η_i` has a right inverse
-of bounded norm and `‖Dg_i − Dη_i‖ < c₃`, both "with source norm in `R_i⁻²g`" — a Riemannian norm on
-each tangent space, not the model-space norm of the charts. `WholeFiberLevelType.lean` states the
-straight-line argument with the model-space operator norm; this module states it for an arbitrary
-pointwise gauge `ν y : E → ℝ` (for instance `ν y v = √(R⁻²g_y(v, v))`), with a right inverse
-`ν(R w) ≤ K‖w‖` and `‖Dg v − Dη v‖ ≤ c ν(v)`, `cK < 1`. Only these two inequalities enter the
-perturbation argument, so nothing about `ν` (not even a norm property) is needed.
-
-* `surjective_of_right_inverse_perturbation_nu_GAFC`: the linear algebra.
-* `straightLine_slice_regular_nu_GAFC`: every slice of `h_τ = (1 − τ)η + τg` is a submersion.
-* `nonempty_homeomorph_level_of_straightLine_nu_GAFC`: FC34a — the whole level `{g = a}` is
-  homeomorphic to `{η = a}` (`‖a‖ < 4ℓ`, `‖g − η‖ < 1/800`, `{‖η‖ ≤ 4.01ℓ}` compact).
-* `nonempty_homeomorph_level_on_open_GAFC`: the same on an open subset `U` of a manifold `M`
-  (`η, g` smooth on `U`, the hypotheses on `U`), stated with subsets of `M`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,11 +10,9 @@ open Set Function
 open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
-/-- A perturbation of an operator with a right inverse stays surjective, measured by a pointwise
-gauge `ν` on the source: `ν(R w) ≤ K‖w‖`, `‖T' v − T v‖ ≤ c ν(v)`, `cK < 1`. -/
-theorem surjective_of_right_inverse_perturbation_nu_GAFC {E F : Type*} [NormedAddCommGroup E]
+theorem surjective_of_right_inverse_perturbation_nu {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (T T' : E →L[ℝ] F) (R : F →L[ℝ] E) (hTR : T.comp R = ContinuousLinearMap.id ℝ F)
     (ν : E → ℝ) {c K : ℝ} (hR : ∀ w, ν (R w) ≤ K * ‖w‖) (hd : ∀ v, ‖T' v - T v‖ ≤ c * ν v)
@@ -63,8 +45,7 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y]
 
-/-- Every slice of the straight-line family is a submersion, with the source gauge `ν`. -/
-theorem straightLine_slice_regular_nu_GAFC [FiniteDimensional ℝ F] {η g : Y → F}
+theorem straightLine_slice_regular_nu [FiniteDimensional ℝ F] {η g : Y → F}
     (hη : ContMDiff I 𝓘(ℝ, F) ∞ η) (hg : ContMDiff I 𝓘(ℝ, F) ∞ g) (ν : Y → E → ℝ) {c K : ℝ}
     (hc : 0 ≤ c) (hcK : c * K < 1)
     (hright : ∀ y, ∃ R : F →L[ℝ] E,
@@ -84,7 +65,7 @@ theorem straightLine_slice_regular_nu_GAFC [FiniteDimensional ℝ F] {η g : Y �
   obtain ⟨R, hR, hRn⟩ := hright y
   set Dη : E →L[ℝ] F := mfderiv I 𝓘(ℝ, F) η y
   set Dg : E →L[ℝ] F := mfderiv I 𝓘(ℝ, F) g y
-  refine surjective_of_right_inverse_perturbation_nu_GAFC Dη ((1 - τ) • Dη + τ • Dg) R hR (ν y)
+  refine surjective_of_right_inverse_perturbation_nu Dη ((1 - τ) • Dη + τ • Dg) R hR (ν y)
     hRn (fun v => ?_) hc hcK
   have hdiff : ((1 - τ) • Dη + τ • Dg) v - Dη v = τ • (Dg v - Dη v) := by
     have hap : ((1 - τ) • Dη + τ • Dg) v = (1 - τ) • Dη v + τ • Dg v := rfl
@@ -99,11 +80,7 @@ theorem straightLine_slice_regular_nu_GAFC [FiniteDimensional ℝ F] {η g : Y �
 variable [IsManifold I ∞ Y] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y]
 
-/-- **GAF07 fibre type, gauge form**: with `‖g − η‖ < 1/800`, a right inverse of `Dη` with
-`ν(R w) ≤ K‖w‖`, `‖Dg v − Dη v‖ ≤ cν(v)`, `cK < 1`, `‖a‖ < 4ℓ` and `{‖η‖ ≤ 4.01ℓ}` compact, the
-WHOLE adjusted level `{g = a}` is homeomorphic (FC34a: diffeomorphic) to the original level
-`{η = a}`. -/
-theorem nonempty_homeomorph_level_of_straightLine_nu_GAFC {η g : Y → F}
+theorem nonempty_homeomorph_level_of_straightLine_nu {η g : Y → F}
     (hη : ContMDiff I 𝓘(ℝ, F) ∞ η) (hg : ContMDiff I 𝓘(ℝ, F) ∞ g) {a : F} {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hgη : ∀ y, ‖g y - η y‖ < 1 / 800) (ν : Y → E → ℝ)
     {c K : ℝ} (hc : 0 ≤ c) (hcK : c * K < 1)
@@ -118,7 +95,7 @@ theorem nonempty_homeomorph_level_of_straightLine_nu_GAFC {η g : Y → F}
   have hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h := contMDiff_straightLine hη hg
   have hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a →
       Surjective (mfderiv I 𝓘(ℝ, F) (fun z => h (z, τ)) y) :=
-    fun τ hτ y _ => straightLine_slice_regular_nu_GAFC hη hg ν hc hcK hright hDg τ hτ y
+    fun τ hτ y _ => straightLine_slice_regular_nu hη hg ν hc hcK hright hDg τ hτ y
   have hloc : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → y ∈ {y | ‖η y‖ ≤ 401 / 100 * ℓ} :=
     fun τ hτ y hy => (norm_lt_of_level_of_straight_line hτ hℓ ha (hgη y) hy).le
   let _ := regularFiberChartedSpace (fun y => h (y, 0)) a (contMDiff_familySlice hh 0)
@@ -143,9 +120,7 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A level set inside an open set `U`, as a subset of `M` and as a level set of the restriction to
-the open subtype `U`. -/
-def levelOpenHomeomorph_GAFC (U : TopologicalSpace.Opens M) (f : M → F) (a : F) :
+def levelOpenHomeomorph (U : TopologicalSpace.Opens M) (f : M → F) (a : F) :
     {y | y ∈ U ∧ f y = a} ≃ₜ {y : U | f y = a} where
   toFun x := ⟨⟨x.1, x.2.1⟩, x.2.2⟩
   invFun y := ⟨y.1.1, y.1.2, y.2⟩
@@ -157,11 +132,7 @@ def levelOpenHomeomorph_GAFC (U : TopologicalSpace.Opens M) (f : M → F) (a : F
 variable [FiniteDimensional ℝ F] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [LocallyCompactSpace M] [SecondCountableTopology M]
 
-/-- **GAF07 fibre type on an open set, gauge form**: for `η, g` smooth on an open `U ⊆ M` with the
-hypotheses of `nonempty_homeomorph_level_of_straightLine_nu_GAFC` on `U` and the slab
-`{y ∈ U | ‖η y‖ ≤ 4.01ℓ}` compact, the whole adjusted level `{y ∈ U | g y = a}` is homeomorphic to
-the original level `{y ∈ U | η y = a}`. -/
-theorem nonempty_homeomorph_level_on_open_GAFC {U : Set M} (hU : IsOpen U) {η g : M → F}
+theorem nonempty_homeomorph_level_on_open {U : Set M} (hU : IsOpen U) {η g : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η U) (hg : ContMDiffOn I 𝓘(ℝ, F) ∞ g U) {a : F} {ℓ : ℝ}
     (hℓ : 1 ≤ ℓ) (ha : ‖a‖ < 4 * ℓ) (hgη : ∀ y ∈ U, ‖g y - η y‖ < 1 / 800) (ν : M → E → ℝ)
     {c K : ℝ} (hc : 0 ≤ c) (hcK : c * K < 1)
@@ -190,7 +161,7 @@ theorem nonempty_homeomorph_level_on_open_GAFC {U : Set M} (hU : IsOpen U) {η g
       exact ⟨y.2, hy⟩
     · rintro ⟨hx, hxη⟩
       exact ⟨⟨x, hx⟩, hxη, rfl⟩
-  obtain ⟨φ⟩ := nonempty_homeomorph_level_of_straightLine_nu_GAFC hηV hgV hℓ ha
+  obtain ⟨φ⟩ := nonempty_homeomorph_level_of_straightLine_nu hηV hgV hℓ ha
     (fun y => hgη y y.2) (fun y => ν y) hc hcK
     (fun y => by
       obtain ⟨R, hR, hRw⟩ := hright y y.2
@@ -200,9 +171,48 @@ theorem nonempty_homeomorph_level_on_open_GAFC {U : Set M} (hU : IsOpen U) {η g
     (fun y v => by
       rw [hder, hder]
       exact hDg y y.2 v) hQV
-  exact ⟨((levelOpenHomeomorph_GAFC V η a).trans φ).trans
-    (levelOpenHomeomorph_GAFC V g a).symm⟩
+  exact ⟨((levelOpenHomeomorph V η a).trans φ).trans
+    (levelOpenHomeomorph V g a).symm⟩
 
 end Open
+theorem surjective_mfderiv_straightLine_restrict {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (U : TopologicalSpace.Opens M)
+    (η f : M → ℝ) (y : U) {τ : ℝ}
+    (hτ : τ ∈ Icc (0 : ℝ) 1)
+    (hη : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) η y)
+    (hf : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) f y)
+    (ν : EuclideanSpace ℝ (Fin 3) → ℝ) {c K : ℝ} (hc : 0 ≤ c)
+    (hcK : c * K < 1)
+    (hR : ∃ R : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3),
+      (show EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ from
+        mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) η y).comp R =
+      ContinuousLinearMap.id ℝ ℝ ∧ ∀ w, ν (R w) ≤ K * ‖w‖)
+    (hD : ∀ v : EuclideanSpace ℝ (Fin 3),
+      ‖(show EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ from
+        mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) f y) v -
+      (show EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ from
+        mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) η y) v‖ ≤ c * ν v) :
+    Surjective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ)
+      (fun z : U => (1 - τ) • η z + τ • f z) y) := by
+  rw [DifferentialGeometry.mfderiv_restrict_open (fun x => (1 - τ) • η x + τ • f x) U y]
+  have hd := (hη.hasMFDerivAt.const_smul (1 - τ)).add (hf.hasMFDerivAt.const_smul τ)
+  rw [show (fun x => (1 - τ) • η x + τ • f x) = (1 - τ) • η + τ • f from rfl, hd.mfderiv]
+  obtain ⟨R, hRid, hRn⟩ := hR
+  set Dη : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ :=
+    mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) η y
+  set Df : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ :=
+    mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, ℝ) f y
+  refine surjective_of_right_inverse_perturbation_nu Dη ((1 - τ) • Dη + τ • Df) R hRid ν
+    hRn (fun v => ?_) hc hcK
+  have hdiff : ((1 - τ) • Dη + τ • Df) v - Dη v = τ • (Df v - Dη v) := by
+    have hap : ((1 - τ) • Dη + τ • Df) v = (1 - τ) • Dη v + τ • Df v := rfl
+    rw [hap, sub_smul, one_smul, smul_sub]
+    abel
+  rw [hdiff, norm_smul, Real.norm_eq_abs, abs_of_nonneg hτ.1]
+  have h1 := hD v
+  have h0 : 0 ≤ ‖Df v - Dη v‖ := norm_nonneg _
+  calc τ * ‖Df v - Dη v‖ ≤ 1 * ‖Df v - Dη v‖ := mul_le_mul_of_nonneg_right hτ.2 h0
+    _ ≤ c * ν v := by rw [one_mul]; exact h1
 
-end GC.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric

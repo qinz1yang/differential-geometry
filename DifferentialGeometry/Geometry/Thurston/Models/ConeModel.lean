@@ -1,38 +1,15 @@
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+module
 
-/-!
-# Fibred solid tori: screw quotients of rotationally symmetric connection metrics
+public import DifferentialGeometry.Geometry.Thurston.Descent
+public import DifferentialGeometry.Topology.Manifold.AffineAction
+public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Thurston.Homogeneous
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Models.RadialProfile
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 
-On `ModelCoordinates = ℝ² × ℝ`, a `RadialProfile` `(h, k, m)` gives the metric
-`h(r²) (dx² + dy²) + k(r²) (x dx + y dy)² + (dz + m(r²) (x dy - y dx))²` (`RadialProfile.metric`),
-positive definite as soon as `h > 0` and `h + k r² > 0`. `ScrewGroup θ ℓ` is `ℤ` acting by
-`n ↦ (rotation by n θ about the z-axis, translation by n ℓ)`: affine isometries of `E³`, free and
-properly discontinuous for `ℓ ≠ 0`, and isometries of every profile metric
-(`RadialProfile.metric_invariant`), so model atlases descend
-(`RadialProfile.hasThurstonAtlas_quotient`, via `HasThurstonAtlas.quotient`).
-
-`ConnectionModel.coneProfile` realises the six normal forms of `ConnectionMetrics.lean` by
-rotationally symmetric charts (`ConnectionModel.connectionAtlas_coneProfile`):
-* `flatProfile l`, gauge `-(l/2)(x dy - y dx)`: the shear `(x, y, z) ↦ (x, y, z - l x y / 2)`
-  (`shearChart`) identifies it with `flat`, `l • nil` (`E³` at `l = 0`, `Nil` at `l = 1`);
-* `roundProfile R l`, the stereographic sphere of radius `R` with `l (x dy - y dx) / (1 + r²)`:
-  literally `round R`, `l • hopf` (`S² × ℝ` at `(1, 0)`, `S³` at `(1/2, 1)`);
-* `hyperbolicProfile l`, the hyperboloid chart `(x, y) ↦ (x, y, √(1 + r²))` of `H²` with
-  `l (x dy - y dx) / (1 + √(1 + r²))`: the global diffeomorphism `hyperboloidChart l`,
-  `(x, y, z) ↦ (x e^{-y}, x² e^{-y} / 2 + sinh y, z + 2 l arctan (x / (e^y + 1)))`, identifies it
-  with `hyperbolic`, `l • universalSL2` (`H² × ℝ` at `l = 0`, `SL₂~` at `l = 1`).
-
-`FibredSolidTorus p q` is the quotient by `FibredSolidTorusGroup p q` (`θ = 2πq/p`, `ℓ = 1/p`), the
-open fibred solid torus `V(p, q)`. The z-axis is invariant (`ScrewGroup.smul_fibreShift`) and gives
-the core fibre; all stabilisers are trivial, so the quotient is a smooth manifold at the core
-(no orbifold point). `fibredSolidTorusAtlas m p q` is its model atlas for each of the six models.
-When `m.baseCurvature ≤ 0` the charts are global isometries onto complete models, so the metric is
-complete (`ConnectionModel.coneProfile_complete`) and `fibredSolidTorusGeometry` is a geometric
-structure; for `S² × ℝ` and `S³` the stereographic base omits a point and only the atlas is given.
-Coprimality of `p` and `q` is not needed here.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -40,83 +17,25 @@ noncomputable section
 open DifferentialGeometry Bundle Manifold
 open scoped Manifold ContDiff
 
-namespace GC.Geometry
-
-private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
-def planeDot (v w : ModelCoordinates) : ℝ := v 0 * w 0 + v 1 * w 1
-
-def planeCross (v w : ModelCoordinates) : ℝ := v 0 * w 1 - v 1 * w 0
+namespace DifferentialGeometry.Geometry
 
 theorem planeDot_comm (v w : ModelCoordinates) : planeDot v w = planeDot w v := by
   unfold planeDot; ring
-
-theorem planeDot_self_nonneg (v : ModelCoordinates) : 0 ≤ planeDot v v :=
-  add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
-
-theorem planeDot_sq_add_planeCross_sq (p v : ModelCoordinates) :
-    planeDot p v ^ 2 + planeCross p v ^ 2 = planeDot p p * planeDot v v := by
-  unfold planeDot planeCross; ring
-
-structure RadialProfile where
-  base : ℝ → ℝ
-  radial : ℝ → ℝ
-  twist : ℝ → ℝ
-  contDiffOn_base : ContDiffOn ℝ ∞ base (Set.Ioi (-1))
-  contDiffOn_radial : ContDiffOn ℝ ∞ radial (Set.Ioi (-1))
-  contDiffOn_twist : ContDiffOn ℝ ∞ twist (Set.Ioi (-1))
-  base_pos : ∀ s, 0 ≤ s → 0 < base s
-  base_add_radial_pos : ∀ s, 0 ≤ s → 0 < base s + radial s * s
 
 namespace RadialProfile
 
 variable (P : RadialProfile)
 
-def fibre (p v : ModelCoordinates) : ℝ := v 2 + P.twist (planeDot p p) * planeCross p v
-
-def inner (p v w : ModelCoordinates) : ℝ :=
-  P.base (planeDot p p) * planeDot v w +
-    P.radial (planeDot p p) * (planeDot p v * planeDot p w) + P.fibre p v * P.fibre p w
-
 theorem inner_symm (p v w : ModelCoordinates) : P.inner p v w = P.inner p w v := by
   unfold inner; rw [planeDot_comm v w]; ring
 
-theorem inner_pos (p v : ModelCoordinates) (hv : v ≠ 0) : 0 < P.inner p v v := by
-  have hs := planeDot_self_nonneg p
-  have hb := P.base_pos _ hs
-  have hbr := P.base_add_radial_pos _ hs
-  have hL := planeDot_sq_add_planeCross_sq p v
-  have hf := sq_nonneg (P.fibre p v)
-  have hc := sq_nonneg (planeCross p v)
-  unfold inner
-  rcases (planeDot_self_nonneg v).lt_or_eq with hvv | hvv
-  · rcases le_or_gt 0 (P.radial (planeDot p p)) with hr | hr
-    · have := mul_nonneg hr (sq_nonneg (planeDot p v))
-      nlinarith [mul_pos hb hvv]
-    · have h1 : P.radial (planeDot p p) * planeDot p v ^ 2 ≥
-          P.radial (planeDot p p) * (planeDot p p * planeDot v v) := by
-        rw [← hL]; nlinarith
-      nlinarith [mul_pos hbr hvv]
-  · have h0 : v 0 = 0 := by unfold planeDot at hvv; nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
-    have h1 : v 1 = 0 := by unfold planeDot at hvv; nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
-    have h2 : v 2 ≠ 0 := by
-      intro h2
-      apply hv
-      ext i
-      fin_cases i <;> simp [h0, h1, h2]
-    simp only [fibre, planeDot, planeCross, h0, h1]
-    have := pow_pos (abs_pos.mpr h2) 2
-    rw [sq_abs] at this
-    nlinarith
-
-def dotForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ := p 0 • coord 0 + p 1 • coord 1
+def dotForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ := p 0 • Thurston.Models.coord 0 + p 1 • Thurston.Models.coord 1
 
 def fibreForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ :=
-  coord 2 + P.twist (planeDot p p) • (p 0 • coord 1 - p 1 • coord 0)
+  Thurston.Models.coord 2 + P.twist (planeDot p p) • (p 0 • Thurston.Models.coord 1 - p 1 • Thurston.Models.coord 0)
 
 def planeForm : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ :=
-  (coord 0).smulRight (coord 0) + (coord 1).smulRight (coord 1)
+  (Thurston.Models.coord 0).smulRight (Thurston.Models.coord 0) + (Thurston.Models.coord 1).smulRight (Thurston.Models.coord 1)
 
 def bilinear (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ :=
   let B₀ : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ := P.base (planeDot p p) • planeForm
@@ -135,7 +54,7 @@ theorem bilinear_apply (p v w : ModelCoordinates) : P.bilinear p v w = P.inner p
 
 theorem contDiff_comp_planeDot {f : ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f (Set.Ioi (-1))) :
     ContDiff ℝ ∞ fun p : ModelCoordinates => f (planeDot p p) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (Thurston.Models.coord j).contDiff
   refine hf.comp_contDiff (f := fun p : ModelCoordinates => planeDot p p)
     (by unfold planeDot; fun_prop) fun p => ?_
   have := planeDot_self_nonneg p
@@ -143,14 +62,28 @@ theorem contDiff_comp_planeDot {f : ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f (Set
   linarith
 
 theorem contDiff_bilinear : ContDiff ℝ ∞ P.bilinear := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (Thurston.Models.coord j).contDiff
   have hb := contDiff_comp_planeDot P.contDiffOn_base
   have hr := contDiff_comp_planeDot P.contDiffOn_radial
   have ht := contDiff_comp_planeDot P.contDiffOn_twist
-  have hd : ContDiff ℝ ∞ dotForm := by unfold dotForm; fun_prop
-  have hf : ContDiff ℝ ∞ P.fibreForm := by unfold fibreForm; fun_prop
+  have hd : ContDiff ℝ ∞ dotForm := by
+    unfold dotForm
+    apply ContDiff.add
+    · exact (hc 0).smul contDiff_const
+    · exact (hc 1).smul contDiff_const
+  have hf : ContDiff ℝ ∞ P.fibreForm := by
+    unfold fibreForm
+    apply ContDiff.add contDiff_const
+    apply ht.smul
+    apply ContDiff.sub
+    · exact (hc 0).smul contDiff_const
+    · exact (hc 1).smul contDiff_const
   unfold bilinear
-  exact ((hb.smul contDiff_const).add (hr.smul (hd.smulRight hd))).add (hf.smulRight hf)
+  apply ContDiff.add
+  · apply ContDiff.add
+    · exact hb.smul contDiff_const
+    · exact hr.smul (hd.smulRight hd)
+  · exact hf.smulRight hf
 
 set_option backward.isDefEq.respectTransparency false in
 def metric : SmoothRiemannianMetric (𝓡 3) ModelCoordinates where
@@ -162,7 +95,7 @@ def metric : SmoothRiemannianMetric (𝓡 3) ModelCoordinates where
     (P.bilinear p) (fun v hv => (P.bilinear_apply p v v).symm ▸ P.inner_pos p v hv)
   contMDiff := by
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     convert! P.contDiff_bilinear.contMDiff.contMDiffAt using 1
     ext p v w
     simp [hom_trivializationAt_apply, ContinuousLinearMap.inCoordinates, TangentSpace]
@@ -320,23 +253,23 @@ theorem finite_norm_translationPart_le [Fact (ℓ ≠ 0)] (R : ℝ) :
   · exact_mod_cast h2
 
 instance [Fact (ℓ ≠ 0)] : ProperlyDiscontinuousSMul (ScrewGroup θ ℓ) ModelCoordinates :=
-  properlyDiscontinuousSMul_of_affine linearPart translationPart smul_def
+  DifferentialGeometry.Topology.Manifold.properlyDiscontinuousSMul_of_affine linearPart translationPart smul_def
     finite_norm_translationPart_le
 
 instance : ContinuousConstSMul (ScrewGroup θ ℓ) ModelCoordinates :=
-  continuousConstSMul_of_affine linearPart translationPart smul_def
+  DifferentialGeometry.Topology.Manifold.continuousConstSMul_of_affine linearPart translationPart smul_def
 
 instance : ContMDiffConstSMul (𝓡 3) ∞ (ScrewGroup θ ℓ) ModelCoordinates :=
-  contMDiffConstSMul_of_affine linearPart translationPart smul_def
+  DifferentialGeometry.Topology.Manifold.contMDiffConstSMul_of_affine linearPart translationPart smul_def
 
 instance [Fact (ℓ ≠ 0)] : IsCancelSMul (ScrewGroup θ ℓ) ModelCoordinates :=
-  isCancelSMul_of_free eq_one_of_smul_eq
+  isCancelSMul_iff_eq_one_of_smul_eq.mpr eq_one_of_smul_eq
 
 end ScrewGroup
 
-theorem RadialProfile.metric_invariant (P : RadialProfile) {θ ℓ : ℝ} [Fact (ℓ ≠ 0)]
+theorem RadialProfile.metric_invariant (P : RadialProfile) {θ ℓ : ℝ}
     (γ : ScrewGroup θ ℓ) :
-    Diffeomorph.pullbackMetric P.metric (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) γ) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric P.metric (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) γ) =
       P.metric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
@@ -347,7 +280,7 @@ theorem RadialProfile.metric_invariant (P : RadialProfile) {θ ℓ : ℝ} [Fact 
       (γ.linearPart : ModelCoordinates →L[ℝ] ModelCoordinates) := by
     rw [mfderiv_eq_fderiv, hfun]
     exact (γ.linearPart.toContinuousLinearEquiv.hasFDerivAt.add_const _).fderiv
-  rw [Diffeomorph.pullbackMetric_inner, hder, hfun]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, hder, hfun]
   exact P.inner_rotation _ _ x v w
 
 theorem RadialProfile.hasThurstonAtlas_quotient (P : RadialProfile) {k : ThurstonModel}
@@ -355,22 +288,18 @@ theorem RadialProfile.hasThurstonAtlas_quotient (P : RadialProfile) {k : Thursto
     HasThurstonAtlas (quotientMetric (ScrewGroup θ ℓ) P.metric P.metric_invariant) k :=
   hP.quotient P.metric_invariant
 
-private theorem hasFDerivAt_coord (p : ModelCoordinates) (i : Fin 3) :
-    HasFDerivAt (fun q : ModelCoordinates => q i) (coord i) p :=
-  PiLp.hasFDerivAt_apply 2 p i
-
 private theorem fderiv_apply_coord {f : ModelCoordinates → ModelCoordinates} {p : ModelCoordinates}
     (hf : DifferentiableAt ℝ f p) (v : ModelCoordinates) (i : Fin 3) :
     fderiv ℝ f p v i = fderiv ℝ (fun q => f q i) p v := by
-  have h := ((coord i).hasFDerivAt.comp p hf.hasFDerivAt).fderiv
-  rw [show (fun q => f q i) = (coord i) ∘ f from rfl, h]
+  have h := ((Thurston.Models.coord i).hasFDerivAt.comp p hf.hasFDerivAt).fderiv
+  rw [show (fun q => f q i) = (Thurston.Models.coord i) ∘ f from rfl, h]
   rfl
 
 def shearMap (l : ℝ) (p : ModelCoordinates) : ModelCoordinates :=
   !₂[p 0, p 1, p 2 - l / 2 * (p 0 * p 1)]
 
 theorem contDiff_shearMap (l : ℝ) : ContDiff ℝ ∞ (shearMap l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (Thurston.Models.coord j).contDiff
   refine contDiff_euclidean.2 fun i => ?_
   fin_cases i
   · exact hc 0
@@ -402,16 +331,16 @@ theorem fderiv_shearMap (l : ℝ) (p v : ModelCoordinates) :
   have hd := (contDiff_shearMap l).differentiable (by decide) p
   have e0 : fderiv ℝ (fun q => shearMap l q 0) p v = v 0 := by
     rw [show (fun q => shearMap l q 0) = fun q => q 0 from funext fun q => by simp [shearMap],
-      (hasFDerivAt_coord p 0).fderiv]
+      (show HasFDerivAt (fun q : ModelCoordinates => q 0) (Thurston.Models.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).fderiv]
     simp
   have e1 : fderiv ℝ (fun q => shearMap l q 1) p v = v 1 := by
     rw [show (fun q => shearMap l q 1) = fun q => q 1 from funext fun q => by simp [shearMap],
-      (hasFDerivAt_coord p 1).fderiv]
+      (show HasFDerivAt (fun q : ModelCoordinates => q 1) (Thurston.Models.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1).fderiv]
     simp
   have e2 : fderiv ℝ (fun q => shearMap l q 2) p v = v 2 - l / 2 * (v 0 * p 1 + p 0 * v 1) := by
     have h : HasFDerivAt (fun q : ModelCoordinates => q 2 - l / 2 * (q 0 * q 1)) _ p :=
-      (hasFDerivAt_coord p 2).sub (((hasFDerivAt_coord p 0).mul
-        (hasFDerivAt_coord p 1)).const_mul (l / 2))
+      (show HasFDerivAt (fun q : ModelCoordinates => q 2) (Thurston.Models.coord 2) p from PiLp.hasFDerivAt_apply 2 p 2).sub (((show HasFDerivAt (fun q : ModelCoordinates => q 0) (Thurston.Models.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).mul
+        (show HasFDerivAt (fun q : ModelCoordinates => q 1) (Thurston.Models.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1)).const_mul (l / 2))
     rw [show (fun q => shearMap l q 2) = fun q => q 2 - l / 2 * (q 0 * q 1) from
       funext fun q => by simp [shearMap], h.fderiv]
     simp
@@ -427,7 +356,7 @@ def hyperboloidMap (l : ℝ) (p : ModelCoordinates) : ModelCoordinates :=
     p 2 + 2 * l * Real.arctan (p 0 / (Real.exp (p 1) + 1))]
 
 theorem contDiff_hyperboloidMap (l : ℝ) : ContDiff ℝ ∞ (hyperboloidMap l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (Thurston.Models.coord j).contDiff
   refine contDiff_euclidean.2 fun i => ?_
   fin_cases i
   · change ContDiff ℝ ∞ (fun q : ModelCoordinates => q 0 * Real.exp (-q 1))
@@ -454,11 +383,11 @@ def hyperboloidInv (l : ℝ) (q : ModelCoordinates) : ModelCoordinates :=
     q 2 - 2 * l * Real.arctan (q 0 / (1 + (hyperboloidHeight q - q 1)))]
 
 theorem contDiff_hyperboloidHeight : ContDiff ℝ ∞ hyperboloidHeight := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (Thurston.Models.coord j).contDiff
   exact ContDiff.sqrt (by fun_prop) fun q => by positivity
 
 theorem contDiff_hyperboloidInv (l : ℝ) : ContDiff ℝ ∞ (hyperboloidInv l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (Thurston.Models.coord j).contDiff
   have hd : ContDiff ℝ ∞ (fun q : ModelCoordinates => hyperboloidHeight q - q 1) :=
     contDiff_hyperboloidHeight.sub (hc 1)
   have hne (q : ModelCoordinates) : hyperboloidHeight q - q 1 ≠ 0 :=
@@ -529,13 +458,13 @@ theorem fderiv_hyperboloidMap (l : ℝ) (p v : ModelCoordinates) :
         v 2 + 2 * l * ((v 0 * (Real.exp (p 1) + 1) - p 0 * Real.exp (p 1) * v 1) /
           ((Real.exp (p 1) + 1) ^ 2 + p 0 ^ 2))] := by
   have hd := (contDiff_hyperboloidMap l).differentiable (by decide) p
-  have h1 := hasFDerivAt_coord p 1
+  have h1 := show HasFDerivAt (fun q : ModelCoordinates => q 1) (Thurston.Models.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1
   have hE : HasFDerivAt (fun q : ModelCoordinates => Real.exp (-q 1)) _ p := h1.neg.exp
   have hE' : HasFDerivAt (fun q : ModelCoordinates => Real.exp (q 1)) _ p := h1.exp
   have e0 : fderiv ℝ (fun q => hyperboloidMap l q 0) p v =
       Real.exp (-p 1) * v 0 - p 0 * Real.exp (-p 1) * v 1 := by
     have h : HasFDerivAt (fun q : ModelCoordinates => q 0 * Real.exp (-q 1)) _ p :=
-      (hasFDerivAt_coord p 0).mul hE
+      (show HasFDerivAt (fun q : ModelCoordinates => q 0) (Thurston.Models.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).mul hE
     rw [show (fun q => hyperboloidMap l q 0) = fun q : ModelCoordinates =>
       q 0 * Real.exp (-q 1) from funext fun q => by simp [hyperboloidMap], h.fderiv]
     simp
@@ -545,7 +474,7 @@ theorem fderiv_hyperboloidMap (l : ℝ) (p v : ModelCoordinates) :
         (-(p 0 ^ 2 * Real.exp (-p 1)) + Real.exp (p 1) + Real.exp (-p 1)) / 2 * v 1 := by
     have h : HasFDerivAt (fun q : ModelCoordinates => 2⁻¹ * (q 0 ^ 2 * Real.exp (-q 1)) +
         2⁻¹ * (Real.exp (q 1) - Real.exp (-q 1))) _ p :=
-      ((((hasFDerivAt_coord p 0).pow 2).mul hE).const_mul 2⁻¹).add ((hE'.sub hE).const_mul 2⁻¹)
+      ((((show HasFDerivAt (fun q : ModelCoordinates => q 0) (Thurston.Models.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).pow 2).mul hE).const_mul 2⁻¹).add ((hE'.sub hE).const_mul 2⁻¹)
     rw [show (fun q => hyperboloidMap l q 1) = fun q : ModelCoordinates =>
       2⁻¹ * (q 0 ^ 2 * Real.exp (-q 1)) + 2⁻¹ * (Real.exp (q 1) - Real.exp (-q 1)) from
       funext fun q => by simp [hyperboloidMap]; ring, h.fderiv]
@@ -559,7 +488,7 @@ theorem fderiv_hyperboloidMap (l : ℝ) (p v : ModelCoordinates) :
       (hasDerivAt_inv hne).comp_hasFDerivAt p (hE'.add_const 1)
     have h : HasFDerivAt (fun q : ModelCoordinates =>
         q 2 + 2 * l * Real.arctan (q 0 * (Real.exp (q 1) + 1)⁻¹)) _ p :=
-      (hasFDerivAt_coord p 2).add (((hasFDerivAt_coord p 0).mul hden).arctan.const_mul (2 * l))
+      (show HasFDerivAt (fun q : ModelCoordinates => q 2) (Thurston.Models.coord 2) p from PiLp.hasFDerivAt_apply 2 p 2).add (((show HasFDerivAt (fun q : ModelCoordinates => q 0) (Thurston.Models.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).mul hden).arctan.const_mul (2 * l))
     rw [show (fun q => hyperboloidMap l q 2) = fun q : ModelCoordinates =>
       q 2 + 2 * l * Real.arctan (q 0 * (Real.exp (q 1) + 1)⁻¹) from
       funext fun q => by simp [hyperboloidMap, div_eq_mul_inv], h.fderiv]
@@ -791,7 +720,7 @@ theorem RadialProfile.metric_eq_pullbackMetricCross (P : RadialProfile)
     (Φ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates)
     (hΦ : ∀ p v w, P.inner (Φ.symm p) (fderiv ℝ Φ.symm p v) (fderiv ℝ Φ.symm p w) =
       h.inner p v w) :
-    P.metric = Diffeomorph.pullbackMetricCross h Φ := by
+    P.metric = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross h Φ := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have hd : Differentiable ℝ Φ :=
@@ -807,7 +736,7 @@ theorem RadialProfile.metric_eq_pullbackMetricCross (P : RadialProfile)
       P.inner x a b = h.inner (Φ x) (fderiv ℝ Φ x a) (fderiv ℝ Φ x b) := by
     have k := hΦ (Φ x) (fderiv ℝ Φ x a) (fderiv ℝ Φ x b)
     rwa [hid, hid, Φ.symm_apply_apply] at k
-  rw [Diffeomorph.pullbackMetricCross_inner, mfderiv_eq_fderiv]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, mfderiv_eq_fderiv]
   exact (P.metric_inner x v w).trans (key v w)
 
 theorem RadialProfile.complete_of_chart (P : RadialProfile)
@@ -897,4 +826,4 @@ theorem fibredSolidTorusGeometry_metric (m : ConnectionModel) (hm : m.baseCurvat
     (fibredSolidTorusGeometry m hm p q).metric = fibredSolidTorusMetric m p q :=
   rfl
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

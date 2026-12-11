@@ -1,21 +1,29 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSource
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uE uH
 
@@ -25,14 +33,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
 def pointedOpenBall
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) : Set Y.M := by
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) : Set Y.M := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
   exact {y | riemannianEDistOf (I := I) Y.metric Y.basepoint y < ENNReal.ofReal R}
 
 def pointedClosedBall
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) : Set Y.M := by
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (R : ℝ) : Set Y.M := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
@@ -40,8 +48,8 @@ def pointedClosedBall
 
 omit [CompleteSpace E] in
 theorem pointedClosedBall_isCompact_of_complete
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hY : MetricComplete (I := I) Y) (R : ℝ) :
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hY : Compactness.CheegerGromov.Pointed.MetricComplete (I := I) Y) (R : ℝ) :
     letI : TopologicalSpace Y.M := Y.topology
     IsCompact (pointedClosedBall (I := I) Y R) := by
   let : TopologicalSpace Y.M := Y.topology
@@ -52,14 +60,14 @@ theorem pointedClosedBall_isCompact_of_complete
   let : SigmaCompactSpace Y.M := Y.sigmaCompact
   have hMetric : RiemannianMetricComplete (I := I) Y.metric := by
     refine ⟨?_⟩
-    exact MetricComplete.complete (I := I) Y hY
+    exact Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hY
   exact RiemannianMetricComplete.closedEBall_isCompact
     (I := I) hMetric Y.basepoint R
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] in
 theorem pointedClosedBall_subset_pointedOpenBall
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     {s r : ℝ} (hs : 0 ≤ s) (hsr : s < r) :
     pointedClosedBall (I := I) Y s ⊆ pointedOpenBall (I := I) Y r := by
   let : TopologicalSpace Y.M := Y.topology
@@ -71,8 +79,8 @@ theorem pointedClosedBall_subset_pointedOpenBall
   exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hs).2 hsr)
 
 noncomputable def canonicalSourceReferenceMetric
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
     letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) :=
@@ -97,8 +105,8 @@ noncomputable def canonicalSourceReferenceMetric
   exact L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Φ k)
 
 noncomputable def canonicalMetricSourceData
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
     MetricSourceData (I := I) Φ k := by
@@ -108,14 +116,14 @@ noncomputable def canonicalMetricSourceData
   letI : IsManifold I ∞ L.M := L.smooth
   letI : SigmaCompactSpace L.M := L.sigmaCompact
   have hSigma : IsSigmaCompact (Φ.source k) :=
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Φ.source_open k)
+    DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (Φ.source_open k)
   exact MetricSourceData.ofRestrictPullback (I := I) hSigma
     (canonicalSourceReferenceMetric (I := I) Φ k)
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 theorem canonicalMetricSourceData_reference_eq_limit
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
     let D := canonicalMetricSourceData (I := I) Φ k
@@ -126,8 +134,8 @@ theorem canonicalMetricSourceData_reference_eq_limit
   rfl
 
 structure CanonicalPointedRiemannianCGConverges
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (subseq : ℕ → ℕ)
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) : Prop where
   converges :
@@ -141,31 +149,19 @@ structure CanonicalPointedRiemannianCGConverges
 namespace CanonicalPointedRiemannianCGConverges
 
 noncomputable def toPointedRiemannianCGConverges
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ) :
     PointedRiemannianConverges (I := I) X L subseq Φ :=
   PointedRiemannianConverges.ofDerivNormSupOn (I := I) Φ C.converges
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem eventually_source_contains
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : ℕ → ℕ}
-    {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
-    (_C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
-    {K : Set L.M}
-    (hK : letI : TopologicalSpace L.M := L.topology; IsCompact K) :
-    ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → K ⊆ Φ.source k :=
-  Φ.source_subset hK
-
 end CanonicalPointedRiemannianCGConverges
 
 def CapturesSourceBalls
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (subseq : ℕ → ℕ)
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) : Prop :=
   ∀ R : ℝ, 0 < R →
@@ -180,8 +176,8 @@ namespace CapturesSourceBalls
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] in
 theorem exists_compact_capture
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CapturesSourceBalls (I := I) X L subseq Φ)
@@ -196,8 +192,8 @@ theorem exists_compact_capture
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] in
 theorem eventually_closedBall_subset_target
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
     (C : CapturesSourceBalls (I := I) X L subseq Φ)
@@ -212,15 +208,13 @@ theorem eventually_closedBall_subset_target
 
 end CapturesSourceBalls
 
-
 def constantPointedRiemannianSeq
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
-    PointedRiemannianSeq.{u, uE, uH} (I := I) where
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) :
+    Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) where
   obj _ := Y
 
-
 noncomputable def constantPointedRiemannianCGMaps
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     PointedRiemannianConvergenceMaps (I := I)
       (constantPointedRiemannianSeq (I := I) Y) Y id := by
   letI : TopologicalSpace Y.M := Y.topology
@@ -229,21 +223,29 @@ noncomputable def constantPointedRiemannianCGMaps
   refine
     { partialDiffeomorph := fun _ =>
         (Diffeomorph.refl I Y.M (∞ : WithTop ℕ∞)).toPartialDiffeomorph
-      source_exhausts := ?_
-      base_mem := ?_
-      basepoint_map := ?_ }
-  · refine
-      { isOpen := fun _ => isOpen_univ
-        mono_step := fun _ => Subset.rfl
-        subset := fun K _ => ⟨0, fun _ _ => subset_univ K⟩ }
-  · intro k
-    exact mem_univ Y.basepoint
-  · intro k
-    rfl
+      source_exhausts := by
+        refine
+          { isOpen := fun _ => by
+              rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+              exact isOpen_univ
+            mono_step := fun _ => Subset.rfl
+            subset := fun K _ => ⟨0, fun _ _ => by
+              rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+              exact subset_univ K⟩ }
+      base_mem := by
+        intro k
+        dsimp only [constantPointedRiemannianSeq]
+        rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+        exact mem_univ Y.basepoint
+      basepoint_map := by
+        intro k
+        dsimp only [constantPointedRiemannianSeq]
+        rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+        rfl }
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 theorem canonicalMetricSourceData_constant_pullback_eq_limit
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (k : ℕ) :
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (k : ℕ) :
     let Φ := constantPointedRiemannianCGMaps (I := I) Y
     let D := canonicalMetricSourceData (I := I) Φ k
     letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
@@ -276,7 +278,7 @@ theorem canonicalMetricSourceData_constant_pullback_eq_limit
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem constantPointedRiemannianCGMaps_canonicalConverges
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     CanonicalPointedRiemannianCGConverges (I := I)
       (constantPointedRiemannianSeq (I := I) Y) Y id
       (constantPointedRiemannianCGMaps (I := I) Y) := by
@@ -290,21 +292,21 @@ theorem constantPointedRiemannianCGMaps_canonicalConverges
   let : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
   let : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := D.smooth
   let : SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) := D.sigmaCompact
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
       (metricSourceCompactSet (I := I) Φ k K) p
       D.pullbackMetric D.limitMetric D.referenceMetric < ε
   rw [canonicalMetricSourceData_constant_pullback_eq_limit (I := I) Y k]
   refine lt_of_le_of_lt
-    (metricDerivNormSupOn_le_of_forall (I := I)
+    (DifferentialGeometry.Geometry.Metric.Convergence.Time.metricDerivNormSupOn_le_of_forall (I := I)
       (metricSourceCompactSet (I := I) Φ k K) p
       D.limitMetric D.limitMetric D.referenceMetric 0 le_rfl ?_) hε
   intro a _ x _
-  rw [metricDerivNorm_self]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.metricDerivNorm_self]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] in
 theorem constantPointedRiemannianCGMaps_capturesSourceBalls
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Y : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcompact : ∀ R : ℝ, 0 < R →
       letI : TopologicalSpace Y.M := Y.topology
       IsCompact (pointedClosedBall (I := I) Y R)) :
@@ -319,14 +321,4 @@ theorem constantPointedRiemannianCGMaps_capturesSourceBalls
   · intro y hy
     exact ⟨y, hy, rfl⟩
 
-omit [CompleteSpace E] in
-theorem constantPointedRiemannianCGMaps_capturesSourceBalls_of_complete
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hY : MetricComplete (I := I) Y) :
-    CapturesSourceBalls (I := I)
-      (constantPointedRiemannianSeq (I := I) Y) Y id
-      (constantPointedRiemannianCGMaps (I := I) Y) :=
-  constantPointedRiemannianCGMaps_capturesSourceBalls (I := I) Y
-    (fun R _ => pointedClosedBall_isCompact_of_complete (I := I) Y hY R)
-
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

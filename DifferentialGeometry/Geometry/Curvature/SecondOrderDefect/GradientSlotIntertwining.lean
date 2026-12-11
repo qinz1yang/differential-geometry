@@ -1,24 +1,28 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
+
+@[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -28,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -42,29 +46,16 @@ theorem tensor0S_curry_covGradBundleEquiv_unit
     (v : TangentSpace I x) :
     tensor0SCurry (I := I) (M := M) 2 x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          covGradBundleEquiv (I := I) (M := M) 0 2 x Φ)
-          (unitZeroSec (I := I) (M := M) x)) v =
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 2 x Φ)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from Φ v)
-        (unitZeroSec (I := I) (M := M) x) := by
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) := by
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro u
-  rw [show Tensor0SSpace.toModel
-        (tensor0SCurry (I := I) (M := M) 2 x
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-            covGradBundleEquiv (I := I) (M := M) 0 2 x Φ)
-            (unitZeroSec (I := I) (M := M) x)) v) u =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          covGradBundleEquiv (I := I) (M := M) 0 2 x Φ)
-          (unitZeroSec (I := I) (M := M) x))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) u) from
-    (TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 2) (b := x)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-        covGradBundleEquiv (I := I) (M := M) 0 2 x Φ)
-        (unitZeroSec (I := I) (M := M) x)) v u)]
-  rw [covGradBundleEquiv_apply_toModel (I := I) (M := M) 0 2 x Φ
-    (unitZeroSec (I := I) (M := M) x)
+  rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)]
+  rw [Reindexing.covGradBundleEquiv_apply_toModel (I := I) (M := M) 0 2 x Φ
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)
     (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) u)]
   have hzero : (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
       ((Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) u : Fin 3 → E) 0) = v := by
@@ -76,24 +67,25 @@ theorem tensor0S_curry_covGradBundleEquiv_unit
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem covGradBundleEquiv_tensorCov_unit_curry_eq_abstractCovDeriv
     (g : SmoothRiemannianMetric I M)
     (σ : Cₛ^∞⟮I; TensorRSModel 0 2 ℝ E, (fun y : M => TensorRSSpace 0 2 I y)⟯)
     (x : M) (v : TangentSpace I x) :
     tensor0SCurry (I := I) (M := M) 2 x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          covGradBundleEquiv (I := I) (M := M) 0 2 x
-            (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)
+          Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) 0 2 x
+            (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)
               (fun y : M => σ y) x))
-          (unitZeroSec (I := I) (M := M) x)) v =
-      Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x)) v =
+      TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g)
         (fun y : M =>
           (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 2 I y from σ y)
-            (unitZeroSec (I := I) (M := M) y))
+            (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) y))
         x v := by
   rw [tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M) x
-    (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g) (fun y : M => σ y) x) v]
-  exact tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g 2 σ x v
+    (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g) (fun y : M => σ y) x) v]
+  exact DifferentialGeometry.Geometry.Curvature.covDeriv_unit_eval_eq (I := I) (M := M) g 2 σ x v
 
 end Curvature
 end Geometry

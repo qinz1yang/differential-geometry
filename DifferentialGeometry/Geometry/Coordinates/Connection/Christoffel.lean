@@ -1,13 +1,17 @@
-import Mathlib.Tactic
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Connection
 
 noncomputable section
 
@@ -29,7 +33,6 @@ def christoffelSymbolInFrame
     (hframe : IsLocalFrameOn I E 1 frame u)
     (x : M) (i j k : Idx) : 𝕜 :=
   hframe.coeff k x ((cov (frame j) x) (frame i x))
-
 
 def christoffelAlongInFrame
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -59,6 +62,21 @@ omit [CompleteSpace 𝕜] in
   rfl
 
 omit [CompleteSpace 𝕜] in
+theorem christoffelSymbolInFrame_congr
+    [NormedSpace ℝ E] {I : ModelWithCorners ℝ E H} [IsManifold I 1 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (frame : Idx → (y : M) → TangentSpace I y)
+    (hframe : IsLocalFrameOn I E 1 frame u)
+    (x : M) (i j k : Idx)
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (hj : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (frame j)) x) :
+    christoffelSymbolInFrame D frame hframe x i j k =
+      christoffelSymbolInFrame C frame hframe x i j k := by
+  unfold christoffelSymbolInFrame
+  rw [hDC (frame j) hj]
+
+omit [CompleteSpace 𝕜] in
 theorem christoffelAlongInFrame_frame
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -67,7 +85,6 @@ theorem christoffelAlongInFrame_frame
     christoffelAlongInFrame cov frame hframe x (frame i x) j k =
       christoffelSymbolInFrame cov frame hframe x i j k := by
   rfl
-
 
 omit [CompleteSpace 𝕜] in
 theorem christoffelAlongInFrame_eq_sum_coeff
@@ -95,7 +112,6 @@ theorem christoffelAlongInFrame_eq_sum_coeff
           hframe.coeff i x X *
             christoffelSymbolInFrame cov frame hframe x i j k := by
           simp [map_sum, map_smul, christoffelSymbolInFrame]
-
 
 omit [CompleteSpace 𝕜] in
 theorem covariantDerivative_eq_sum_christoffel
@@ -136,14 +152,12 @@ variable [FiniteDimensional 𝕜 E]
   [VectorBundle 𝕜 E (TangentSpace I : M -> Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I]
 
-
 def christoffelSymbolDifferenceInFrame
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (x : M) (i j k : Idx) : 𝕜 :=
   hframe.coeff k x (((CovariantDerivative.difference cov cov' x) (frame j x)) (frame i x))
-
 
 theorem christoffelSymbolDifference_expansion
     [Fintype Idx]
@@ -190,4 +204,4 @@ def ricciFlowChristoffelEvolutionRHSInFrame
 
 end
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Connection

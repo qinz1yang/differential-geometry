@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import Mathlib.Geometry.Manifold.Immersion
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.Instances.Real
+
+public section
 
 noncomputable section
 

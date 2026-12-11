@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.CenterOfMass.Basic
+module
+
+public import DifferentialGeometry.Geometry.CenterOfMass.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -6,15 +10,15 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.StrictDistance
 
-open Set Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open Set _root_.Bundle _root_.Manifold
+open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Comparison
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -26,7 +30,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [ConnectedSpace M] [T3Space M]
 
 structure StrictDistanceConvexity (g : SmoothRiemannianMetric I M)
-    {ι : Type} [Fintype ι] (points : ι → M)
+    {ι : Type} (points : ι → M)
     (join : M → M → ℝ → M) (p : M) (r : ℝ) : Prop where
   mid :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
@@ -63,5 +67,5 @@ structure StrictDistanceConvexity (g : SmoothRiemannianMetric I M)
         StrictConvexOn ℝ unitInterval
           (fun t : ℝ => CenterOfMass.halfSqDist (points i) (join a b t))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.StrictDistance

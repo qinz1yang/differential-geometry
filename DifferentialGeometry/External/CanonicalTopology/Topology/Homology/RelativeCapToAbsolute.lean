@@ -1,5 +1,24 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapProduct
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapProduct
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -13,7 +32,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-private local instance quotientIntegerModule (M : Type*) [AddCommGroup M]
+local instance RelativeCapToAbsolute.quotientIntegerModule (M : Type*) [AddCommGroup M]
     [Module ℤ M] (S : Submodule ℤ M) : Module ℤ (M ⧸ S) :=
   Submodule.Quotient.module S
 
@@ -24,7 +43,7 @@ private theorem relative_cochain_pullback_zero (A : Set X) (k : ℕ)
   exact congrArg (fun f : integralRelativeCochains A ⟶ integralSingularCochains A => f.f k φ)
     (integralRelativeCochainInclusion_comp A)
 
-private theorem relative_cochain_cap_ker (A : Set X) (k m : ℕ)
+theorem relative_cochain_cap_ker (A : Set X) (k m : ℕ)
     (φ : (integralRelativeCochains A).X k) :
     LinearMap.ker ((integralRelativeChainSequence A).g.f (k + m)).hom ≤
       LinearMap.ker (integralSingularCapProduct k m
@@ -43,7 +62,7 @@ private theorem relative_cochain_cap_ker (A : Set X) (k m : ℕ)
   rw [relative_cochain_pullback_zero, map_zero, LinearMap.zero_apply, map_zero] at h
   exact h.symm
 
-private def relativeCochainCapLinear (A : Set X) (k m : ℕ)
+def relativeCochainCapLinear (A : Set X) (k m : ℕ)
     (φ : (integralRelativeCochains A).X k) :
     (integralRelativeChains A).X (k + m) →ₗ[ℤ] (integralSingularChains X).X m :=
   (LinearMap.ker ((integralRelativeChainSequence A).g.f (k + m)).hom).liftQ

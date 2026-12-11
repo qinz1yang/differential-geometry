@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.TaylorIntegral
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ open Set Filter Bundle Manifold InnerProductSpace
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
-open Riemannian.Geodesic Riemannian.AlongCurve Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Geodesic.Equation DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -115,12 +119,11 @@ theorem chart_covDerivAlong_mfderiv_line [I.Boundaryless]
   have hβ : γ 0 ∈ (chartAt H a).source := by rw [hγ0]; exact hsrc z hz
   have hb : γ 0 ∈ (trivializationAt E (TangentSpace I) a).baseSet := by
     simpa only [TangentBundle.trivializationAt_baseSet] using hβ
-  have hcov := covDeriv_chartAt g γ V 0 a hγ hβ hVdiff
+  have hcov := Connection.ParallelTransport.Derivative.covDeriv_chartAt g γ V 0 a hγ hβ hVdiff
   change (trivializationAt E (TangentSpace I) a).continuousLinearMapAt ℝ (γ 0)
     (covDerivAlong g γ V 0) = _
   rw [← hcov, (trivializationAt E (TangentSpace I) a).continuousLinearMapAt_symmL (R := ℝ) hb,
-    chartCovDerivAlong_def, hderrep, hdercurve, hrep0, hcurve0]
-
+    Connection.ParallelTransport.chartCovDerivAlong_def, hderrep, hdercurve, hrep0, hcurve0]
 
 def planarCovDeriv (g : SmoothRiemannianMetric I M) (U : ℂ → M)
     (z v w : ℂ) : TangentSpace I (U z) := by
@@ -170,7 +173,6 @@ private theorem laplacian_chart_eq_of_tension_general [I.Boundaryless]
   apply eq_neg_iff_add_eq_zero.mpr
   rw [add_add_add_comm] at hzero
   exact hzero
-
 
 private def harmonicCoordinateForcing (g : SmoothRiemannianMetric I M) (a : M)
     (e : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) (p : E × (ℂ →L[ℝ] E)) : E :=
@@ -236,7 +238,6 @@ private theorem laplacian_coordinates_of_tension_eq_zero [I.Boundaryless]
   rw [(laplacian_congr_nhds hneari).eq_of_nhds, hcomp, hΔZ, hDZ]
   simp only [harmonicCoordinateForcing, ContinuousLinearMap.comp_apply, map_neg, hXZ z hz]
   rfl
-
 
 private theorem harmonicCoordinateForcing_smul (g : SmoothRiemannianMetric I M) (a : M)
     (e : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞)
@@ -309,7 +310,6 @@ private theorem exists_bound_harmonicCoordinateForcing
   rw [hrestore] at hh
   rw [hh, norm_smul, Real.norm_of_nonneg (mul_self_nonneg _)]
   exact (mul_le_mul_of_nonneg_left hb (mul_self_nonneg _)).trans_eq (by ring)
-
 
 theorem exists_quadratic_laplacian_coordinates [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (a : M) :

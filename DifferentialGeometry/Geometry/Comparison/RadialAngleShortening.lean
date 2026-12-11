@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleShortening
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
+module
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
+public import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
+
+public section
+
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem comparison_angle_lower_bound_of_radial_shortening {X : Type*} [MetricSpace X]
     {p a b ar br : X} {κ L r θ : ℝ}
@@ -36,4 +40,4 @@ theorem comparison_angle_lower_bound_of_radial_shortening {X : Type*} [MetricSpa
     (sin_half_comparison_angle_lower_bound_of_shortening hκ hr hrL dist_nonneg hcL
       dist_nonneg hdr htail hθ hangle)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -1,12 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.FDeriv.Pow
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -212,7 +217,6 @@ private theorem powerCoordinate_fderiv {F : ℂ → ℂ} {a z : ℂ} {n : ℕ} {
   field_simp [hw, hK]
   linear_combination hv'
 
-/-- The normalized positive-power quotient lies in the principal logarithm domain nearby. -/
 theorem exists_ball_normalized_complex_power_mem_slitPlane
     {F : ℂ → ℂ} {a : ℂ} {n : ℕ} {C R : ℝ}
     (hn : 0 < n) (hC : 0 ≤ C) (hR : 0 < R)
@@ -235,7 +239,6 @@ theorem exists_ball_normalized_complex_power_mem_slitPlane
   change powerQuotient F a n z ∈ Complex.slitPlane at hq
   simpa only [powerQuotient, ite_eq_right hza] using hq
 
-/-- Off the center, the literal principal-root coordinate inherits real regularity. -/
 theorem contDiffAt_complex_power_root_coordinate
     {F : ℂ → ℂ} {a z : ℂ} {n : ℕ} {k : WithTop ℕ∞}
     (hF : ContDiffAt ℝ k F z) (hza : z ≠ a)
@@ -248,7 +251,6 @@ theorem contDiffAt_complex_power_root_coordinate
     simpa only [powerQuotient, ite_eq_right hza] using hQ
   simpa only [powerCoordinate_eq] using powerCoordinate_contDiffAt hF hza hq
 
-/-- A first-order perturbation of a positive complex power admits its literal local root coordinate. -/
 theorem exists_c1_coordinate_of_complex_power_remainders
     {F : ℂ → ℂ} {a : ℂ} {n : ℕ} {Cv Cd R : ℝ}
     (hn : 0 < n) (hR : 0 < R) (hCv : 0 ≤ Cv) (hCd : 0 ≤ Cd)
@@ -383,7 +385,6 @@ theorem exists_c1_coordinate_of_complex_power_remainders
     rw [← hd]
     ring
 
-
 private theorem normalizedPowerDerivative_factor
     {F : ℂ → ℂ} {T : ℂ → (ℂ →L[ℝ] ℂ)} {a z : ℂ} {n : ℕ}
     (hza : z ≠ a)
@@ -422,7 +423,7 @@ private theorem root2_norm_fderiv_smul_le
   exact (norm_add_le _ _).trans
     (add_le_add (norm_smul_le _ _) (root2_norm_smulRight_le _ _))
 
-private theorem root2_norm_fderiv_clm_comp_le
+theorem norm_fderiv_clm_comp_le
     {A B : ℂ → (ℂ →L[ℝ] ℂ)} {z : ℂ}
     (hA : DifferentiableAt ℝ A z) (hB : DifferentiableAt ℝ B z) :
     ‖fderiv ℝ (fun w => (A w).comp (B w)) z‖ ≤
@@ -527,7 +528,7 @@ private theorem root2_normalizedPowerDerivative_derivative_bound
     _ ≤ ‖(c z)⁻¹‖ * (‖A z‖ * ‖fderiv ℝ B z‖ + ‖fderiv ℝ A z‖ * ‖B z‖) +
           ‖fderiv ℝ (fun w => (c w)⁻¹) z‖ * (‖A z‖ * ‖B z‖) := by
       exact add_le_add
-        (mul_le_mul_of_nonneg_left (root2_norm_fderiv_clm_comp_le hA hB) (norm_nonneg _))
+        (mul_le_mul_of_nonneg_left (norm_fderiv_clm_comp_le hA hB) (norm_nonneg _))
         (mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _))
     _ ≤ (‖z - a‖ ^ m)⁻¹ *
           ((C * ‖z - a‖) * ((m : ℝ) * ‖z - a‖ ^ m / ‖z - a‖) + C * ‖z - a‖ ^ m) +
@@ -601,8 +602,6 @@ private theorem root2_powerQuotient_derivative_bound
       gcongr
     _ = Cd + (n : ℝ) * Cv := by rw [pow_succ]; field_simp
 
-/-- The literal normalized root coordinate has bounded actual second derivative off the
-center when the original derivative has a `C¹` real-linear coefficient. -/
 theorem exists_bounded_second_fderiv_complex_power_root_coordinate
     {F : ℂ → ℂ} {T : ℂ → (ℂ →L[ℝ] ℂ)} {a : ℂ} {n : ℕ} {Cv Cd R : ℝ}
     (hn : 0 < n) (hR : 0 < R) (hCv : 0 ≤ Cv) (hCd : 0 ≤ Cd)

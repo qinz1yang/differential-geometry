@@ -3,17 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundaryUniqueness
-import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import Mathlib.Topology.Algebra.Group.Quotient
+module
+
+public import Mathlib.Topology.Algebra.Group.Quotient
+public import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundaryUniqueness
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientUniqueContinuation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+
+public section
 
 noncomputable section
 
 open Set Metric Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
@@ -298,7 +302,7 @@ private theorem not_constant_boundaryChart [T2Space M]
     rw [mem_ball_zero_iff]
     simpa only [z₀, norm_smul, Real.norm_eq_abs, abs_of_pos (half_pos hρ),
       Complex.norm_I, mul_one] using half_lt_self hρ
-  have hρsub : ball (0 : ℂ) ρ ⊆ ball (0 : ℂ) R := ball_subset_ball hρR.le
+  have hρsub : ball (0 : ℂ) ρ ⊆ ball (0 : ℂ) R := _root_.Metric.ball_subset_ball hρR.le
   have hz₀source := hsource z₀ (hρsub hz₀)
   have hin : ψ z₀ ∈ ball (0 : ℂ) 1 := mem_ball_zero_iff.mpr
     ((Complex.norm_diskBoundaryChart_lt_one_iff _ hp hz₀source).mpr hz₀im)
@@ -335,9 +339,6 @@ private theorem not_constant_boundaryChart [T2Space M]
   rw [hw, ContinuousLinearMap.comp_zero] at heq
   exact heq
 
-/-- The original Morrey disk cannot collapse any nonempty boundary parameter
-interval. Its supplied smooth extension is an extension of this same disk;
-no boundary rank, strict boundary phase, or replacement disk is assumed. -/
 theorem IsMorreyDisk.not_constant_boundary_interval [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {a : C(closedDisk, M)} (ha : IsMorreyDisk g γ a)

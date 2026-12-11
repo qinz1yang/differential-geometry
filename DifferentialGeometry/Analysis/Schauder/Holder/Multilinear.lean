@@ -1,15 +1,23 @@
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+module
 
-noncomputable section
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+
+public section
+
+section
+
 open Set
 open scoped NNReal
-namespace DifferentialGeometry.Analysis.Schauder
 
-private theorem exists_holderOnWith_pi
-    {X Y ι : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [Fintype ι]
-    {s : Set X} {f : X → ι → Y} {α : ℝ≥0}
+namespace DifferentialGeometry.Analysis.Schauder.Holder
+
+variable {X : Type*} [PseudoEMetricSpace X] {ι : Type*} [Fintype ι]
+  {Y : ι → Type*} [∀ i, PseudoEMetricSpace (Y i)] {s : Set X}
+  {f : X → (i : ι) → Y i} {α : ℝ≥0}
+
+theorem exists_holderOnWith_pi_of_components
     (hf : ∀ i, ∃ K : ℝ≥0, HolderOnWith K α (fun x => f x i) s) :
     ∃ K : ℝ≥0, HolderOnWith K α f s := by
   classical
@@ -21,6 +29,15 @@ private theorem exists_holderOnWith_pi
   exact (hK i x hx y hy).trans (by
     gcongr
     exact Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_univ i))
+
+end DifferentialGeometry.Analysis.Schauder.Holder
+
+end
+
+noncomputable section
+open Set
+open scoped NNReal
+namespace DifferentialGeometry.Analysis.Schauder
 
 private theorem exists_holderOnWith_clm_of_basis
     {𝕜 X E F ι : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -40,8 +57,9 @@ private theorem exists_holderOnWith_clm_of_basis
     congr 1
     change b.equivFun.symm (Pi.single i 1) = b i
     simp
-  obtain ⟨K, hK⟩ := exists_holderOnWith_pi (f := fun x => e (f x))
-    (fun i => by simpa only [he] using hf i)
+  obtain ⟨K, hK⟩ :=
+    DifferentialGeometry.Analysis.Schauder.Holder.exists_holderOnWith_pi_of_components
+      (f := fun x => e (f x)) (fun i => by simpa only [he] using hf i)
   refine ⟨‖e.symm.toContinuousLinearMap‖₊ * K, ?_⟩
   have hh := e.symm.lipschitzWith.holderWith.comp_holderOnWith hK
   intro x hx y hy

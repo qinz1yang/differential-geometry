@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Coefficients
+module
+
+public import DifferentialGeometry.Topology.Homology.Coefficients
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 open scoped Simplicial
@@ -11,16 +15,16 @@ namespace DifferentialGeometry.Homology
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k) (X : TopCat.{u}) (x y : X)
 
-private def pointDifferenceChain : R ⟶ (augmentedSingularChainComplex R X).X 1 :=
+def pointDifferenceChain : R ⟶ (augmentedSingularChainComplex R X).X 1 :=
   (TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm x) -
     (TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm y)
 
-private theorem pointDifferenceChain_augmentation :
+theorem pointDifferenceChain_augmentation :
     pointDifferenceChain R X x y ≫ (augmentedSingularChainComplex R X).d 1 0 = 0 := by
   change ((TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm x) -
     (TopCat.toSSet.obj X).ιChainComplex (TopCat.toSSetObj₀Equiv.symm y)) ≫
       singularAugmentation R X = 0
-  simp [Preadditive.sub_comp]
+  simp only [Preadditive.sub_comp, ι_singularAugmentation, sub_self]
 
 def reducedSingularPointDifference : R ⟶ reducedSingularHomology R X 0 :=
   (augmentedSingularChainComplex R X).liftCycles (i := 1)
@@ -56,7 +60,7 @@ theorem reducedSingularPointDifference_coordinates :
         Sigma.ι (fun _ : ZerothHomotopy X => R) (ZerothHomotopy.mk y) := by
   exact (reducedSingularPointDifference_zeroIso_assoc R X x y
     (TopCat.singularHomology₀Iso X R).hom).trans (by
-      simpa! only [Preadditive.sub_comp, Category.assoc] using
+      simpa only [pointDifferenceChain, Preadditive.sub_comp, Category.assoc] using
         congrArg₂ (· - ·) (point_projection R X x) (point_projection R X y))
 
 theorem reducedSingularPointDifference_injective (hxy : ¬ Joined x y) :
@@ -64,6 +68,7 @@ theorem reducedSingularPointDifference_injective (hxy : ¬ Joined x y) :
   classical
   have hcomponents : ZerothHomotopy.mk x ≠ ZerothHomotopy.mk y :=
     fun h => hxy (Quotient.exact h)
+  let : DecidableEq (ZerothHomotopy X) := Classical.decEq _
   let c : (∐ fun _ : ZerothHomotopy X => R) ⟶ R :=
     Sigma.desc (fun z => if z = ZerothHomotopy.mk x then 𝟙 R else 0)
   let g : reducedSingularHomology R X 0 ⟶ R :=

@@ -1,15 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.DistanceExponential
-import DifferentialGeometry.Geometry.Metric.Distance.ExponentialWeight
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.DistanceExponential
+public import DifferentialGeometry.Geometry.Metric.Distance.ExponentialWeight
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 open DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -22,8 +25,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_positive_smooth_exp_distance_weight_integrable_sq
     [ConnectedSpace M] (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g) (p : M)
@@ -35,11 +38,11 @@ theorem exists_positive_smooth_exp_distance_weight_integrable_sq
       (∀ x, 0 < η x) ∧
       (∀ x, Real.exp (-a * ((riemannianEDistOf (I := I) g p x).toReal + 1)) ≤ η x ∧
         η x ≤ Real.exp (-a * ((riemannianEDistOf (I := I) g p x).toReal - 1))) ∧
-      (∀ x, Tensor0SBundle.normSq0S g x 1
+      (∀ x, TensorInner.FiberMetric.normSq0S g x 1
         (Geometry.Operator.differential1FormFun η x) ≤ 9 * a ^ 2 * (η x) ^ 2) ∧
       Integrable (fun x => (η x) ^ 2) (riemannianVolumeMeasure (I := I) (M := M) g) := by
   have ha : 0 ≤ a := by
-    have hnonneg : 0 ≤ q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) + Module.finrank ℝ E := by positivity
+    have : 0 ≤ q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) + Module.finrank ℝ E := by positivity
     linarith
   obtain ⟨η, hηpos, hηbounds, hηgrad⟩ := exists_positive_smooth_exp_distance_weight g p ha
   refine ⟨η, hηpos, hηbounds, hηgrad, ?_⟩
@@ -50,4 +53,4 @@ theorem exists_positive_smooth_exp_distance_weight_integrable_sq
     rw [abs_of_pos (hηpos x)]
     exact (hηbounds x).2
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

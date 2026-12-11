@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Topology.Order.IntermediateValue
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Topology.Order.IntermediateValue
+
+public section
+
+section
 open Set
 
 namespace DifferentialGeometry.Analysis

@@ -1,29 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocityTower
+module
 
-/-!
-# Integrable metric velocity
+public import DifferentialGeometry.Geometry.Metric.Convergence.IntegrableVelocityTower
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactness
 
-A smooth family `k s` (`s ≥ s₀`) of Riemannian metrics on a fixed manifold with velocity
-`V s = ∂ₛ k s` whose intrinsic derivative norms `|∇_{k s}^q V s|_{k s}` are bounded by rates
-`a q s` with antiderivatives `α q` bounded above by `L q` (review 17, §5.3 step 3 and §5.4):
-
-* `metric_exp_bounds_of_integrable_velocity`: `k s` and `k s'` are equivalent with factor
-  `exp (α 0 s - α 0 s')`;
-* `exists_metric_limit_of_integrable_velocity` (compact manifold, background `h`): a uniform lower
-  bound, background bounds on every `∇_h^q (k s)`, the difference bounds
-  `|∇_h^q (k s - k s')|_h ≤ C Σ_{j ≤ N} (α j s - α j s')`, and a smooth limit metric `kInf` with
-  the tail rate `C Σ_{j ≤ N} (L j - α j s)`;
-* `exists_metric_limit_of_exp_decay_velocity`: the same for exponential rates, with an exponential
-  rate of convergence.
-
-The background derivatives of the velocity are controlled by the tower of
-`IntegrableVelocityTower.lean`, the time derivative commutes with the background covariant
-derivative (`hasDerivAt_metricCovDeriv_of_velocity`), and the limit is extracted with
-`exists_metric_subsequence_tendsto_on_compact`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -31,11 +11,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open scoped Manifold ContDiff Topology BigOperators RealInnerProductSpace
-open Bundle Filter Set
+
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators RealInnerProductSpace
+open _root_.Bundle Filter Set
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -140,13 +120,10 @@ theorem norm_le_mul_exp_of_norm_deriv_le_affine {F : Type*} [NormedAddCommGroup 
     _ ≤ (‖f s'‖ + c) * Real.exp (3 * K * (β s - β s')) :=
         mul_le_mul hsqrtΨ' hsqrtexp (Real.sqrt_nonneg _) (by positivity)
 
-local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
-
 omit [SigmaCompactSpace M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 theorem hasDerivAt_metricCovDeriv_of_velocity
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ)
     (hjoint : ∀ s, s₀ ≤ s → ∀ x : M,
@@ -156,47 +133,48 @@ theorem hasDerivAt_metricCovDeriv_of_velocity
     (hderiv : ∀ s, s₀ ≤ s → ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
       HasDerivAt (fun r => (k r).inner x (v 0) (v 1)) (V s x v) s)
     (p : ℕ) {t : ℝ} (ht : s₀ ≤ t) (x : M) (v : Fin (p + 2) → TangentSpace I x) :
-    HasDerivAt (fun r => metricCovDeriv (I := I) (k r) h p x v)
-      (tensor02CovDeriv (I := I) (V t) h p x v) t := by
+    HasDerivAt (fun r => Convergence.CovariantDerivative.metricCovDeriv (I := I) (k r) h p x v)
+      (Convergence.CovariantDerivative.Bounds.tensor02CovDeriv (I := I) (V t) h p x v) t := by
   have hbase : ∀ t ∈ Ici s₀, ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
-      HasDerivWithinAt (fun r : ℝ => (Tensor0SBundle.metricTensorField (I := I) (k r)) x v)
+      HasDerivWithinAt (fun r : ℝ => (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (k r)) x v)
         ((V t) x v) univ t := by
     intro t ht x v
-    simpa only [Tensor0SBundle.metricTensorField_apply, hasDerivWithinAt_univ] using
+    simpa only [Connection.MetricCompatibility.Tensor.metricTensorField_apply, hasDerivWithinAt_univ] using
       hderiv t ht x v
   have hsm : ∀ t ∈ Ici s₀, ∀ x : M,
       ∀ W : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _),
         ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
-          (fun q : ℝ × M => (Tensor0SBundle.metricTensorField (I := I) (k q.1)) q.2
+          (fun q : ℝ × M => (Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (k q.1)) q.2
             (fun a : Fin 2 => W a q.2)) (t, x) := by
     intro t ht x W
-    simpa only [Tensor0SBundle.metricTensorField_apply] using hjoint t ht x W
-  have hswap := covDerivOfField_swapRegularity (I := I) h
-    (fun r => Tensor0SBundle.metricTensorField (I := I) (k r)) V univ (Ici s₀)
+    simpa only [Connection.MetricCompatibility.Tensor.metricTensorField_apply] using hjoint t ht x W
+  have hswap := Convergence.CovariantDerivative.covDerivOfField_swapRegularity (I := I) h
+    (fun r => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (k r)) V univ (Ici s₀)
     (subset_univ _) (fun _ => Filter.univ_mem) p hbase
-    (fun q _ W t ht x => (covDerivOfField_eval_contMDiffAt (I := I) h
-      (fun r => Tensor0SBundle.metricTensorField (I := I) (k r)) (t := t) (x := x)
+    (fun q _ W t ht x => (Convergence.CovariantDerivative.covDerivOfField_eval_contMDiffAt (I := I) h
+      (fun r => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (k r)) (t := t) (x := x)
       (hsm t ht x) q W).of_le (by decide : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
-    (fun q _ W _ _ x => covDerivOfField_eval_mdiffAt (I := I) h _ q W x)
-    (fun q _ W _ _ x => covDerivOfField_eval_mdiffAt (I := I) h _ q W x)
-  have hd := covDerivOfField_eval_hasDerivWithinAt (I := I) h
-    (fun r => Tensor0SBundle.metricTensorField (I := I) (k r)) V univ (Ici s₀) p hbase hswap
+    (fun q _ W _ _ x => Convergence.CovariantDerivative.covDerivOfField_eval_mdiffAt (I := I) h _ q W x)
+    (fun q _ W _ _ x => Convergence.CovariantDerivative.covDerivOfField_eval_mdiffAt (I := I) h _ q W x)
+  have hd := Convergence.CovariantDerivative.covDerivOfField_eval_hasDerivWithinAt (I := I) h
+    (fun r => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (k r)) V univ (Ici s₀) p hbase hswap
     p le_rfl t ht x v
   rw [hasDerivWithinAt_univ] at hd
-  simpa only [metricCovDeriv_eq_covDerivOfField, tensor02_cov_deriv_eq_cov_deriv_of_field]
+  simpa only [Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField, Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field]
     using hd
 
 omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M] [T2Space M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+omit [IsManifold I 1 M] in
 theorem abs_tensor02_apply_le_norm_mul
     (g : SmoothRiemannianMetric I M) {x : M}
-    (A : Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
+    (A : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 x)
     (v : TangentSpace I x) :
-    |A ![v, v]| ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 A) * g.inner x v v := by
+    |A ![v, v]| ≤ Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g x 2 A) * g.inner x v v := by
   classical
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have h := Tensor0SBundle.abs_apply_le_sqrt_normSq0S (I := I) g x 2 basis hON A ![v, v]
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) g x
+  have h := TensorInner.Tensor0S.Coordinates.abs_apply_le_sqrt_normSq0S (I := I) g x 2 basis hON A ![v, v]
   have hvv : 0 ≤ g.inner x v v := by
     by_cases hv : v = 0
     · subst hv; simp
@@ -212,14 +190,14 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 theorem metric_exp_bounds_of_integrable_velocity
     (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ) (a α : ℝ → ℝ)
     (hderiv : ∀ s, s₀ ≤ s → ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
       HasDerivAt (fun r => (k r).inner x (v 0) (v 1)) (V s x v) s)
     (hα : ∀ s, s₀ ≤ s → HasDerivAt α (a s) s)
     (hV : ∀ s, s₀ ≤ s → ∀ x : M,
-      tensor02CovDerivNormWith (I := I) 0 (V s) (k s) (k s) x ≤ a s) :
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) 0 (V s) (k s) (k s) x ≤ a s) :
     ∀ s' s : ℝ, s₀ ≤ s' → s' ≤ s → ∀ x : M, ∀ v : TangentSpace I x,
       Real.exp (-(α s - α s')) * (k s').inner x v v ≤ (k s).inner x v v ∧
         (k s).inner x v v ≤ Real.exp (α s - α s') * (k s').inner x v v := by
@@ -246,12 +224,12 @@ theorem metric_exp_bounds_of_integrable_velocity
     (fun r hr => (neg_le_abs _).trans (hbnd r hr))
   have habs : |Real.log ((k s).inner x v v) - Real.log ((k s').inner x v v)| ≤ α s - α s' := by
     rw [abs_le]; constructor <;> linarith
-  exact exp_bounds_of_abs_log_sub_le (hpos s') (hpos s) habs
+  exact Variation.exp_bounds_of_abs_log_sub_le (hpos s') (hpos s) habs
 
 omit [SigmaCompactSpace M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 private theorem exists_curve_of_velocity
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ)
     (hjoint : ∀ s, s₀ ≤ s → ∀ x : M,
@@ -262,51 +240,51 @@ private theorem exists_curve_of_velocity
       HasDerivAt (fun r => (k r).inner x (v 0) (v 1)) (V s x v) s)
     (N : ℕ) (x : M) :
     ∃ X Y : ℝ → EuclideanSpace ℝ (Fin (N + 2) → Fin (Module.finrank ℝ (TangentSpace I x))),
-      (∀ r, ‖X r‖ = metricCovDerivNorm (I := I) N (k r) h x) ∧
-      (∀ r, ‖Y r‖ = tensor02CovDerivNormWith (I := I) N (V r) h h x) ∧
+      (∀ r, ‖X r‖ = Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) N (k r) h x) ∧
+      (∀ r, ‖Y r‖ = Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) N (V r) h h x) ∧
       (∀ r r', ‖X r - X r'‖ = metricDerivNorm (I := I) N (k r) (k r') h x) ∧
       (∀ r, s₀ ≤ r → HasDerivAt X (Y r) r) := by
   classical
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) h x
-  have hinv := Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) h basis hON
+  obtain ⟨basis, hON⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis (I := I) h x
+  have hinv := TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) h basis hON
   set e := PiLp.continuousLinearEquiv 2 ℝ
     (fun _ : Fin (N + 2) → Fin (Module.finrank ℝ (TangentSpace I x)) => ℝ) with he
-  have hnorm : ∀ A : Tensor0SBundle.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I)
+  have hnorm : ∀ A : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := E) (H := H) (I := I)
       (M := M) (N + 2) x,
-      ‖e.symm (fun I0 => Tensor0SBundle.component0S (I := I) basis A I0)‖ =
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x (N + 2) A) := by
+      ‖e.symm (fun I0 => TensorField.Coordinates.component0S (I := I) basis A I0)‖ =
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) h x (N + 2) A) := by
     intro A
     rw [EuclideanSpace.norm_eq,
-      Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) h x (N + 2) basis hinv A]
+      TensorInner.Tensor0S.Coordinates.normSq0S_identity_eq_sum_sq (I := I) h x (N + 2) basis hinv A]
     congr 1
     refine Finset.sum_congr rfl fun I0 _ => ?_
     rw [he, PiLp.continuousLinearEquiv_symm_apply, Real.norm_eq_abs, sq_abs]
-  refine ⟨fun r => e.symm (fun I0 => Tensor0SBundle.component0S (I := I) basis
-      (metricCovDeriv (I := I) (k r) h N x) I0),
-    fun r => e.symm (fun I0 => Tensor0SBundle.component0S (I := I) basis
-      (tensor02CovDeriv (I := I) (V r) h N x) I0), fun r => ?_, fun r => ?_,
+  refine ⟨fun r => e.symm (fun I0 => TensorField.Coordinates.component0S (I := I) basis
+      (Convergence.CovariantDerivative.metricCovDeriv (I := I) (k r) h N x) I0),
+    fun r => e.symm (fun I0 => TensorField.Coordinates.component0S (I := I) basis
+      (Convergence.CovariantDerivative.Bounds.tensor02CovDeriv (I := I) (V r) h N x) I0), fun r => ?_, fun r => ?_,
     fun r r' => ?_, fun r hr => ?_⟩
   · rw [hnorm]; rfl
   · rw [hnorm]; rfl
   · rw [← map_sub]
-    have hsub : (fun I0 => Tensor0SBundle.component0S (I := I) basis
-          (metricCovDeriv (I := I) (k r) h N x) I0) -
-        (fun I0 => Tensor0SBundle.component0S (I := I) basis
-          (metricCovDeriv (I := I) (k r') h N x) I0) =
-        fun I0 => Tensor0SBundle.component0S (I := I) basis
+    have hsub : (fun I0 => TensorField.Coordinates.component0S (I := I) basis
+          (Convergence.CovariantDerivative.metricCovDeriv (I := I) (k r) h N x) I0) -
+        (fun I0 => TensorField.Coordinates.component0S (I := I) basis
+          (Convergence.CovariantDerivative.metricCovDeriv (I := I) (k r') h N x) I0) =
+        fun I0 => TensorField.Coordinates.component0S (I := I) basis
           (metricDiffCovDerivAt (I := I) N (k r) (k r') h x) I0 := by
       funext I0
-      simp only [Pi.sub_apply, Tensor0SBundle.component0S_apply, metricDiffCovDerivAt,
+      simp only [Pi.sub_apply, TensorField.Coordinates.component0S_apply, metricDiffCovDerivAt,
         sub_apply]
     rw [hsub, hnorm]
     rfl
-  · have hg : HasDerivAt (fun ρ : ℝ => (fun I0 => Tensor0SBundle.component0S (I := I) basis
-        (metricCovDeriv (I := I) (k ρ) h N x) I0))
-        (fun I0 => Tensor0SBundle.component0S (I := I) basis
-          (tensor02CovDeriv (I := I) (V r) h N x) I0) r := by
+  · have hg : HasDerivAt (fun ρ : ℝ => (fun I0 => TensorField.Coordinates.component0S (I := I) basis
+        (Convergence.CovariantDerivative.metricCovDeriv (I := I) (k ρ) h N x) I0))
+        (fun I0 => TensorField.Coordinates.component0S (I := I) basis
+          (Convergence.CovariantDerivative.Bounds.tensor02CovDeriv (I := I) (V r) h N x) I0) r := by
       rw [hasDerivAt_pi]
       intro I0
-      simpa only [Tensor0SBundle.component0S_apply] using
+      simpa only [TensorField.Coordinates.component0S_apply] using
         hasDerivAt_metricCovDeriv_of_velocity (I := I) h k V s₀ hjoint hderiv N hr x
           (fun q => basis (I0 q))
     exact e.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt r hg
@@ -316,7 +294,7 @@ omit [SigmaCompactSpace M] [I.Boundaryless] [IsManifold I 2 M]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
 private theorem exists_uniform_equiv_of_velocity [CompactSpace M]
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ) (a α : ℝ → ℝ) (L : ℝ)
     (hderiv : ∀ s, s₀ ≤ s → ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
@@ -324,8 +302,8 @@ private theorem exists_uniform_equiv_of_velocity [CompactSpace M]
     (hα : ∀ s, s₀ ≤ s → HasDerivAt α (a s) s)
     (hαL : ∀ s, s₀ ≤ s → α s ≤ L)
     (hV : ∀ s, s₀ ≤ s → ∀ x : M,
-      tensor02CovDerivNormWith (I := I) 0 (V s) (k s) (k s) x ≤ a s) :
-    ∃ B : ℝ, 1 ≤ B ∧ ∀ r, s₀ ≤ r → MetricUniformEquivalentOn (I := I) Set.univ h (k r) B := by
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) 0 (V s) (k s) (k s) x ≤ a s) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∀ r, s₀ ≤ r → Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ h (k r) B := by
   obtain ⟨C₀, hC₀⟩ := metricUniformEquivalentOn_of_compact (I := I) h (k s₀)
   have hC₀1 : 1 ≤ C₀ := hC₀.1
   have hL0 : 0 ≤ L - α s₀ := sub_nonneg.2 (hαL s₀ le_rfl)
@@ -367,35 +345,35 @@ private theorem exists_uniform_equiv_of_velocity [CompactSpace M]
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem velocity_bound_of_tower
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ) (a : ℕ → ℝ → ℝ) (ha0 : ∀ j r, s₀ ≤ r → 0 ≤ a j r)
     (hV : ∀ q : ℕ, ∀ s, s₀ ≤ s → ∀ x : M,
-      tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ a q s)
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ a q s)
     (Bmax : ℝ) (hBmax1 : 1 ≤ Bmax)
-    (hequiv : ∀ r, s₀ ≤ r → MetricUniformEquivalentOn (I := I) Set.univ h (k r) Bmax)
+    (hequiv : ∀ r, s₀ ≤ r → Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ h (k r) Bmax)
     (q : ℕ) (Cg : ℕ → ℝ)
     (hCg : ∀ j : ℕ, 1 ≤ j → j < q → ∀ r, s₀ ≤ r → ∀ x : M,
-      metricCovDerivNorm (I := I) j (k r) h x ≤ Cg j) :
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (k r) h x ≤ Cg j) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ r, s₀ ≤ r → ∀ x : M,
-      tensor02CovDerivNormWith (I := I) q (V r) h h x ≤
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) q (V r) h h x ≤
         (∑ j ∈ Finset.range (q + 1), a j r) *
-          (K * (metricCovDerivNorm (I := I) q (k r) h x + 1)) := by
-  have hX0 : ∀ r x, 0 ≤ metricCovDerivNorm (I := I) q (k r) h x :=
+          (K * (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (k r) h x + 1)) := by
+  have hX0 : ∀ r x, 0 ≤ Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (k r) h x :=
     fun r x => Real.sqrt_nonneg _
   have hsum0 : ∀ r, s₀ ≤ r → 0 ≤ ∑ j ∈ Finset.range (q + 1), a j r :=
     fun r hr => Finset.sum_nonneg fun j _ => ha0 j r hr
   rcases Nat.eq_zero_or_pos q with rfl | hq
   · refine ⟨Bmax, by linarith, fun r hr x => ?_⟩
-    have hsymm := metricUniformEquivalentOn_symm (I := I) (hequiv r hr)
-    have hcmp := (Tensor0SBundle.normSq0S_le_of_metric_equiv (I := I) (k r) h x 2 hBmax1
+    have hsymm := Convergence.CovariantDerivative.metricUniformEquivalentOn_symm (I := I) (hequiv r hr)
+    have hcmp := (TensorInner.Tensor0S.Coordinates.normSq0S_le_of_metric_equiv (I := I) (k r) h x 2 hBmax1
       (fun v => hsymm.2 x (Set.mem_univ x) v) (V r x)).2
     have hV0 := hV 0 r hr x
-    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) (k r) x 2 (V r x)) ≤ a 0 r at hV0
-    change Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 2 (V r x)) ≤ _
+    change Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) (k r) x 2 (V r x)) ≤ a 0 r at hV0
+    change Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) h x 2 (V r x)) ≤ _
     have hB0 : 0 < Bmax := lt_of_lt_of_le one_pos hBmax1
-    have h1 : Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 2 (V r x)) ≤
-        Bmax * Real.sqrt (Tensor0SBundle.normSq0S (I := I) (k r) x 2 (V r x)) := by
+    have h1 : Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) h x 2 (V r x)) ≤
+        Bmax * Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) (k r) x 2 (V r x)) := by
       rw [show (Bmax : ℝ) = Real.sqrt (Bmax ^ 2) from (Real.sqrt_sq hB0.le).symm,
         ← Real.sqrt_mul (by positivity)]
       refine Real.sqrt_le_sqrt ?_
@@ -403,9 +381,9 @@ private theorem velocity_bound_of_tower
     have ha := ha0 0 r hr
     simp only [zero_add, Finset.range_one, Finset.sum_singleton]
     have hX := hX0 r x
-    calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 2 (V r x))
+    calc Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) h x 2 (V r x))
         ≤ Bmax * a 0 r := h1.trans (mul_le_mul_of_nonneg_left hV0 hB0.le)
-      _ ≤ a 0 r * (Bmax * (metricCovDerivNorm (I := I) 0 (k r) h x + 1)) := by
+      _ ≤ a 0 r * (Bmax * (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) 0 (k r) h x + 1)) := by
           nlinarith [mul_nonneg (mul_nonneg ha hB0.le) hX]
   · obtain ⟨hsl, hof⟩ := velCoeffs_nonneg (Module.finrank ℝ E) q Bmax Cg 1 hBmax1 zero_le_one
     refine ⟨(velTowerCoeffs (Module.finrank ℝ E) q Bmax Cg 1).slope +
@@ -424,7 +402,7 @@ private theorem velocity_bound_of_tower
 omit [SigmaCompactSpace M] in
 private theorem exists_covDerivNorm_bound_of_velocity [CompactSpace M]
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ) (a α : ℕ → ℝ → ℝ) (L : ℕ → ℝ)
     (hjoint : ∀ s, s₀ ≤ s → ∀ x : M,
@@ -436,15 +414,15 @@ private theorem exists_covDerivNorm_bound_of_velocity [CompactSpace M]
     (hα : ∀ q : ℕ, ∀ s, s₀ ≤ s → HasDerivAt (α q) (a q s) s)
     (hαL : ∀ q : ℕ, ∀ s, s₀ ≤ s → α q s ≤ L q)
     (hV : ∀ q : ℕ, ∀ s, s₀ ≤ s → ∀ x : M,
-      tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ a q s)
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ a q s)
     (ha0 : ∀ j r, s₀ ≤ r → 0 ≤ a j r) (Bmax : ℝ) (hBmax1 : 1 ≤ Bmax)
-    (hequiv : ∀ r, s₀ ≤ r → MetricUniformEquivalentOn (I := I) Set.univ h (k r) Bmax) :
-    ∀ N : ℕ, ∃ C : ℝ, ∀ r, s₀ ≤ r → ∀ x : M, metricCovDerivNorm (I := I) N (k r) h x ≤ C := by
+    (hequiv : ∀ r, s₀ ≤ r → Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ h (k r) Bmax) :
+    ∀ N : ℕ, ∃ C : ℝ, ∀ r, s₀ ≤ r → ∀ x : M, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) N (k r) h x ≤ C := by
   intro N
   induction N using Nat.strong_induction_on with
   | _ N ih =>
     have hex : ∀ j : ℕ, ∃ Cj : ℝ, j < N → ∀ r, s₀ ≤ r → ∀ x : M,
-        metricCovDerivNorm (I := I) j (k r) h x ≤ Cj := by
+        Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) j (k r) h x ≤ Cj := by
       intro j
       by_cases hj : j < N
       · obtain ⟨C, hC⟩ := ih j hj
@@ -453,7 +431,7 @@ private theorem exists_covDerivNorm_bound_of_velocity [CompactSpace M]
     choose Cg hCg using hex
     obtain ⟨K, hK0, hK⟩ := velocity_bound_of_tower (I := I) h k V s₀ a ha0 hV Bmax hBmax1
       hequiv N Cg (fun j _ hj r hr x => hCg j hj r hr x)
-    obtain ⟨C0, hC0⟩ := metricCovDerivNorm_bddOn (I := I) isCompact_univ N (k s₀) h
+    obtain ⟨C0, hC0⟩ := Convergence.CovariantDerivative.metricCovDerivNorm_bddOn (I := I) isCompact_univ N (k s₀) h
     refine ⟨(C0 + 1) * Real.exp (3 * K * (∑ j ∈ Finset.range (N + 1), L j -
       ∑ j ∈ Finset.range (N + 1), α j s₀)), fun r hr x => ?_⟩
     obtain ⟨X, Y, hX, hY, -, hXY⟩ := exists_curve_of_velocity (I := I) h k V s₀ hjoint hderiv N x
@@ -468,15 +446,15 @@ private theorem exists_covDerivNorm_bound_of_velocity [CompactSpace M]
     have hC0x := hC0 x (Set.mem_univ x)
     have hβ : ∑ j ∈ Finset.range (N + 1), α j r ≤ ∑ j ∈ Finset.range (N + 1), L j :=
       Finset.sum_le_sum fun j _ => hαL j r hr
-    have hn0 : 0 ≤ metricCovDerivNorm (I := I) N (k s₀) h x := Real.sqrt_nonneg _
+    have hn0 : 0 ≤ Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) N (k s₀) h x := Real.sqrt_nonneg _
     refine hg.trans (mul_le_mul (by linarith) (Real.exp_le_exp.2 ?_) (Real.exp_pos _).le
       (by linarith))
     exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
 omit [SigmaCompactSpace M] in
-private theorem exists_derivNorm_diff_bound_of_velocity [CompactSpace M]
+private theorem exists_derivNorm_diff_bound_of_velocity
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ) (a α : ℕ → ℝ → ℝ)
     (hjoint : ∀ s, s₀ ≤ s → ∀ x : M,
@@ -487,11 +465,11 @@ private theorem exists_derivNorm_diff_bound_of_velocity [CompactSpace M]
       HasDerivAt (fun r => (k r).inner x (v 0) (v 1)) (V s x v) s)
     (hα : ∀ q : ℕ, ∀ s, s₀ ≤ s → HasDerivAt (α q) (a q s) s)
     (hV : ∀ q : ℕ, ∀ s, s₀ ≤ s → ∀ x : M,
-      tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ a q s)
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ a q s)
     (ha0 : ∀ j r, s₀ ≤ r → 0 ≤ a j r) (Bmax : ℝ) (hBmax1 : 1 ≤ Bmax)
-    (hequiv : ∀ r, s₀ ≤ r → MetricUniformEquivalentOn (I := I) Set.univ h (k r) Bmax)
+    (hequiv : ∀ r, s₀ ≤ r → Convergence.CovariantDerivative.Bounds.MetricUniformEquivalentOn (I := I) Set.univ h (k r) Bmax)
     (hbound : ∀ N : ℕ, ∃ C : ℝ, ∀ r, s₀ ≤ r → ∀ x : M,
-      metricCovDerivNorm (I := I) N (k r) h x ≤ C) :
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) N (k r) h x ≤ C) :
     ∀ N : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ s' s : ℝ, s₀ ≤ s' → s' ≤ s → ∀ q : ℕ, q ≤ N → ∀ x : M,
       metricDerivNorm (I := I) q (k s) (k s') h x ≤
         C * ∑ j ∈ Finset.range (N + 1), (α j s - α j s') := by
@@ -518,11 +496,11 @@ private theorem exists_derivNorm_diff_bound_of_velocity [CompactSpace M]
       rw [hY]
       refine (hK q ρ hρ0 x).trans ?_
       have hX := hCb q ρ hρ0 x
-      have hXn : 0 ≤ metricCovDerivNorm (I := I) q (k ρ) h x := Real.sqrt_nonneg _
+      have hXn : 0 ≤ Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (k ρ) h x := Real.sqrt_nonneg _
       have hsum0 : 0 ≤ ∑ j ∈ Finset.range (q + 1), a j ρ :=
         Finset.sum_nonneg fun j _ => ha0 j ρ hρ0
       calc (∑ j ∈ Finset.range (q + 1), a j ρ) *
-            (K q * (metricCovDerivNorm (I := I) q (k ρ) h x + 1))
+            (K q * (Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (k ρ) h x + 1))
           ≤ (∑ j ∈ Finset.range (q + 1), a j ρ) * D q := by
             refine mul_le_mul_of_nonneg_left ?_ hsum0
             exact mul_le_mul_of_nonneg_left (by linarith [le_max_left (Cb q) 0]) (hK0 q)
@@ -544,7 +522,7 @@ private theorem exists_derivNorm_diff_bound_of_velocity [CompactSpace M]
 
 theorem exists_metric_limit_of_integrable_velocity [CompactSpace M]
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ) (a α : ℕ → ℝ → ℝ) (L : ℕ → ℝ)
     (hjoint : ∀ s, s₀ ≤ s → ∀ x : M,
@@ -556,13 +534,13 @@ theorem exists_metric_limit_of_integrable_velocity [CompactSpace M]
     (hα : ∀ q : ℕ, ∀ s, s₀ ≤ s → HasDerivAt (α q) (a q s) s)
     (hαL : ∀ q : ℕ, ∀ s, s₀ ≤ s → α q s ≤ L q)
     (hV : ∀ q : ℕ, ∀ s, s₀ ≤ s → ∀ x : M,
-      tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ a q s) :
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ a q s) :
     ∃ lam : ℝ, 0 < lam ∧ ∃ kInf : SmoothRiemannianMetric I M,
       (∀ s, s₀ ≤ s → ∀ x : M, ∀ v : TangentSpace I x,
         lam * h.inner x v v ≤ (k s).inner x v v) ∧
       (∀ x : M, ∀ v : TangentSpace I x, lam * h.inner x v v ≤ kInf.inner x v v) ∧
-      (∀ q : ℕ, ∃ C : ℝ, ∀ x : M, metricCovDerivNorm (I := I) q kInf h x ≤ C ∧
-        ∀ s, s₀ ≤ s → metricCovDerivNorm (I := I) q (k s) h x ≤ C) ∧
+      (∀ q : ℕ, ∃ C : ℝ, ∀ x : M, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q kInf h x ≤ C ∧
+        ∀ s, s₀ ≤ s → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (k s) h x ≤ C) ∧
       (∀ N : ℕ, ∃ C : ℝ, ∀ s' s : ℝ, s₀ ≤ s' → s' ≤ s → ∀ q : ℕ, q ≤ N → ∀ x : M,
         metricDerivNorm (I := I) q (k s) (k s') h x ≤
           C * ∑ j ∈ Finset.range (N + 1), (α j s - α j s')) ∧
@@ -590,7 +568,7 @@ theorem exists_metric_limit_of_integrable_velocity [CompactSpace M]
   set gSeq : ℕ → SmoothRiemannianMetric I M := fun m => k (s₀ + m) with hgSeq
   have hs₀m : ∀ m : ℕ, s₀ ≤ s₀ + m := fun m => le_add_of_nonneg_right (Nat.cast_nonneg m)
   have hbdd : ∀ q : ℕ, ∀ K' : Set M, IsCompact K' → ∃ C : ℝ, ∀ m : ℕ, ∀ z, z ∈ K' →
-      metricCovDerivNorm (I := I) q (gSeq m) h z ≤ C := by
+      Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq m) h z ≤ C := by
     intro q K' _
     obtain ⟨C, hC⟩ := hbound q
     exact ⟨C, fun m z _ => hC (s₀ + m) (hs₀m m) z⟩
@@ -615,7 +593,7 @@ theorem exists_metric_limit_of_integrable_velocity [CompactSpace M]
       C0 * |α 0 (s₀ + m) - α 0 (s₀ + l)| := by
     intro m l x
     rcases le_total (s₀ + (m : ℝ)) (s₀ + l) with hml | hml
-    · rw [metricDerivNorm_symm]
+    · rw [Convergence.CovariantDerivative.metricDerivNorm_symm]
       have h1 := hC0 _ _ (hs₀m m) hml 0 le_rfl x
       simp only [zero_add, Finset.range_one, Finset.sum_singleton] at h1
       refine h1.trans (mul_le_mul_of_nonneg_left ?_ hC00)
@@ -651,10 +629,10 @@ theorem exists_metric_limit_of_integrable_velocity [CompactSpace M]
       have h1 : (Nat.ceil (s - s₀) : ℝ) ≤ φ N m := by
         exact_mod_cast (le_max_right _ _).trans ((hφ N).id_le m)
       linarith [Nat.le_ceil (s - s₀)]
-    have htri := metricDerivNorm_triangle (I := I) q (k s) (gSeq (φ N m)) (gp 0) h x
+    have htri := Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) q (k s) (gSeq (φ N m)) (gp 0) h x
     have h1 : metricDerivNorm (I := I) q (k s) (gSeq (φ N m)) h x ≤
         C * ∑ j ∈ Finset.range (N + 1), (L j - α j s) := by
-      rw [metricDerivNorm_symm]
+      rw [Convergence.CovariantDerivative.metricDerivNorm_symm]
       refine (hC s _ hs hφm q hq x).trans (mul_le_mul_of_nonneg_left ?_ hC0')
       exact Finset.sum_le_sum fun j _ => by linarith [hαL j _ (hs₀m (φ N m))]
     have h2 := hm0 m (le_max_left _ _) q hq x (Set.mem_univ x)
@@ -673,8 +651,8 @@ theorem exists_metric_limit_of_integrable_velocity [CompactSpace M]
     refine ⟨max Cq (Cq + Cr * ∑ j ∈ Finset.range (q + 1), (L j - α j s₀)), fun x =>
       ⟨?_, fun s hs => (hCq s hs x).trans (le_max_left _ _)⟩⟩
     refine le_trans ?_ (le_max_right _ _)
-    have h1 := covNorm_le_add (I := I) q (gp 0) (k s₀) h x
-    rw [metricDerivNorm_symm] at h1
+    have h1 := Convergence.CovariantDerivative.covNorm_le_add (I := I) q (gp 0) (k s₀) h x
+    rw [Convergence.CovariantDerivative.metricDerivNorm_symm] at h1
     linarith [hCq s₀ le_rfl x, hCr s₀ le_rfl q le_rfl x]
   · obtain ⟨C, -, hC⟩ := hdiff N
     exact ⟨C, hC⟩
@@ -683,7 +661,7 @@ theorem exists_metric_limit_of_integrable_velocity [CompactSpace M]
 
 theorem exists_metric_limit_of_exp_decay_velocity [CompactSpace M]
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
-    (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (V : ℝ → TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)
     (s₀ : ℝ) (C γ : ℕ → ℝ) (hγ : ∀ q : ℕ, 0 < γ q)
     (hjoint : ∀ s, s₀ ≤ s → ∀ x : M,
@@ -693,13 +671,13 @@ theorem exists_metric_limit_of_exp_decay_velocity [CompactSpace M]
     (hderiv : ∀ s, s₀ ≤ s → ∀ x : M, ∀ v : Fin 2 → TangentSpace I x,
       HasDerivAt (fun r => (k r).inner x (v 0) (v 1)) (V s x v) s)
     (hV : ∀ q : ℕ, ∀ s, s₀ ≤ s → ∀ x : M,
-      tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ C q * Real.exp (-(γ q * s))) :
+      Convergence.CovariantDerivative.Bounds.tensor02CovDerivNormWith (I := I) q (V s) (k s) (k s) x ≤ C q * Real.exp (-(γ q * s))) :
     ∃ lam : ℝ, 0 < lam ∧ ∃ kInf : SmoothRiemannianMetric I M,
       (∀ s, s₀ ≤ s → ∀ x : M, ∀ v : TangentSpace I x,
         lam * h.inner x v v ≤ (k s).inner x v v) ∧
       (∀ x : M, ∀ v : TangentSpace I x, lam * h.inner x v v ≤ kInf.inner x v v) ∧
-      (∀ q : ℕ, ∃ B : ℝ, ∀ x : M, metricCovDerivNorm (I := I) q kInf h x ≤ B ∧
-        ∀ s, s₀ ≤ s → metricCovDerivNorm (I := I) q (k s) h x ≤ B) ∧
+      (∀ q : ℕ, ∃ B : ℝ, ∀ x : M, Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q kInf h x ≤ B ∧
+        ∀ s, s₀ ≤ s → Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (k s) h x ≤ B) ∧
       (∀ N : ℕ, ∃ B β : ℝ, 0 < β ∧ ∀ s, s₀ ≤ s → ∀ q : ℕ, q ≤ N → ∀ x : M,
         metricDerivNorm (I := I) q (k s) kInf h x ≤ B * Real.exp (-(β * s))) := by
   set c : ℕ → ℝ := fun q => max (C q) 0 with hc
@@ -749,5 +727,5 @@ theorem exists_metric_limit_of_exp_decay_velocity [CompactSpace M]
   have hgb := sub_nonneg.2 (hβle j hj)
   nlinarith [mul_le_mul_of_nonneg_left hs hgb]
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence

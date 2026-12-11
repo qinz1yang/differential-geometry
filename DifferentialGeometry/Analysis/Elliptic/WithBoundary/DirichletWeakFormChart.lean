@@ -1,30 +1,315 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalWeakForm
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDivergence
-import DifferentialGeometry.Analysis.Integration.Lp.Pairing
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDivergence
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+public import DifferentialGeometry.Analysis.Integration.Lp.Pairing
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.VossWeyl
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open Manifold MeasureTheory Set
+open scoped Manifold Topology ContDiff ENNReal
+
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+variable {n : ℕ} [NeZero n]
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
+local notation "EuN" => EuclideanSpace ℝ (Fin n)
+local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
+
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+
+theorem integral_chart_diffusion_eq_neg_sum_integral
+    (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
+    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
+    (u : H1ComplDirichlet q) {ψ : EuStd → ℝ}
+    (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) :
+    let e := toEuclidean (E := EuN)
+    let ρ := fun z => chartDensityOnE (I := I_hs) h α (e.symm z)
+    let C := fun i j z => ρ z * chartInvGramOnE (I := I_hs) h α i j (e.symm z)
+    (∫ z in Ω, H1ComplDirichletToLp q u ((extChartAt I_hs α).symm (e.symm z)) *
+      ∑ i, fderiv ℝ (fun y => ∑ j, C i j y * fderiv ℝ ψ y (EuclideanSpace.single j 1)) z
+        (EuclideanSpace.single i 1)) =
+      -∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u z *
+        ∑ j, C i j z * fderiv ℝ ψ z (EuclideanSpace.single j 1) := by
+  intro e ρ C
+  have hy {z : EuStd} (hz : z ∈ Ω) : e.symm z ∈ (extChartAt I_hs α).target := by
+    obtain ⟨y, hy, he⟩ := hΩs (subset_closure hz)
+    subst z
+    exact interior_subset (by simpa only [e, ContinuousLinearEquiv.symm_apply_apply] using hy)
+  have hC (i j : Fin (Module.finrank ℝ EuN)) :
+      ContDiffOn ℝ (⊤ : ℕ∞) (C i j) Ω := by
+    exact ((chartDensityOnE_contDiffOn (I := I_hs) h α).comp e.symm.contDiff.contDiffOn
+      (fun _ hz => hy hz)).mul
+        ((chartInvGramOnE_contDiffOn (I := I_hs) h α i j).comp e.symm.contDiff.contDiffOn
+          (fun _ hz => hy hz))
+  have hval : MemLp (fun z => H1ComplDirichletToLp q u
+      ((extChartAt I_hs α).symm (e.symm z))) 2 (volume.restrict Ω) := by
+    have ht := hΩs.trans (image_mono interior_subset)
+    exact (Lp.memLp (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc ht 2
+      (H1ComplDirichletToLp q u))).ae_eq
+      (Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc ht 2 (H1ComplDirichletToLp q u))
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_mul_sum_fderiv_mul_eq_neg_sum_integral
+    hΩ (hval.locallyIntegrable (by norm_num))
+    (fun i => hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u)
+    hC hψ hψc hψs
+
+theorem integral_chart_adjoint_eq_neg_sum_integral
+    (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
+    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
+    (X : Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯)
+    (u : H1ComplDirichlet q) {ψ : EuStd → ℝ}
+    (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) :
+    let e := toEuclidean (E := EuN)
+    let ρ := fun z => chartDensityOnE (I := I_hs) h α (e.symm z)
+    let A := fun i j z => chartInvGramOnE (I := I_hs) h α i j (e.symm z)
+    let B := fun i z => chartCoeffOnE (I := I_hs) α X i (e.symm z)
+    let v := fun z => H1ComplDirichletToLp q u ((extChartAt I_hs α).symm (e.symm z))
+    (∫ z in Ω, ρ z * v z *
+      ((∑ i, fderiv ℝ (fun y => (∑ j, A i j y *
+          fderiv ℝ ψ y (EuclideanSpace.single j 1)) * ρ y) z (EuclideanSpace.single i 1)) / ρ z -
+        (∑ i, B i z * fderiv ℝ ψ z (EuclideanSpace.single i 1)) -
+        localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm (e.symm z)) * ψ z)) =
+      -∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u z *
+        ((∑ j, A i j z * fderiv ℝ ψ z (EuclideanSpace.single j 1)) * ρ z -
+          B i z * ρ z * ψ z) := by
+  intro e ρ A B v
+  let C := fun i j z => A i j z * ρ z
+  let V := fun i z => B i z * ρ z
+  have hy {z : EuStd} (hz : z ∈ Ω) : e.symm z ∈ (extChartAt I_hs α).target := by
+    obtain ⟨y, hy, he⟩ := hΩs (subset_closure hz)
+    subst z
+    exact interior_subset (by simpa only [e, ContinuousLinearEquiv.symm_apply_apply] using hy)
+  have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ Ω :=
+    (chartDensityOnE_contDiffOn (I := I_hs) h α).comp e.symm.contDiff.contDiffOn (fun _ hz => hy hz)
+  have hC (i j : Fin (Module.finrank ℝ EuN)) :
+      ContDiffOn ℝ (⊤ : ℕ∞) (C i j) Ω :=
+    ((chartInvGramOnE_contDiffOn (I := I_hs) h α i j).comp e.symm.contDiff.contDiffOn
+      (fun _ hz => hy hz)).mul hρ
+  have hV (i : Fin (Module.finrank ℝ EuN)) : ContDiffOn ℝ (⊤ : ℕ∞) (V i) Ω :=
+    ((chartCoeffOnE_contDiffOn (I := I_hs) α X i).comp e.symm.contDiff.contDiffOn
+      (fun _ hz => hy hz)).mul hρ
+  have hval : MemLp v 2 (volume.restrict Ω) := by
+    have ht := hΩs.trans (image_mono interior_subset)
+    exact (Lp.memLp (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc ht 2
+      (H1ComplDirichletToLp q u))).ae_eq
+      (Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc ht 2 (H1ComplDirichletToLp q u))
+  have hP (i : Fin (Module.finrank ℝ EuN)) :
+      (fun y => (∑ j, A i j y * fderiv ℝ ψ y (EuclideanSpace.single j 1)) * ρ y) =
+        fun y => ∑ j, C i j y * fderiv ℝ ψ y (EuclideanSpace.single j 1) := by
+    funext y
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp only [C]
+    ring
+  have hdiv {z : EuStd} (hz : z ∈ Ω) :
+      localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm (e.symm z)) =
+        (∑ i, fderiv ℝ (V i) z (EuclideanSpace.single i 1)) / ρ z := by
+    simpa only [e, ContinuousLinearEquiv.apply_symm_apply] using
+      Integration.DivergenceTheorem.Local.localDivergence_eq_sum_fderiv h α X (hy hz)
+  have heq (z : EuStd) :
+      (∑ i, V i z * fderiv ℝ ψ z (EuclideanSpace.single i 1)) =
+        ρ z * ∑ i, B i z * fderiv ℝ ψ z (EuclideanSpace.single i 1) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp only [V]
+    ring
+  calc
+    _ = ∫ z in Ω, v z *
+        ((∑ i, fderiv ℝ (fun y => ∑ j, C i j y *
+            fderiv ℝ ψ y (EuclideanSpace.single j 1)) z (EuclideanSpace.single i 1)) -
+          (∑ i, V i z * fderiv ℝ ψ z (EuclideanSpace.single i 1)) -
+          (∑ i, fderiv ℝ (V i) z (EuclideanSpace.single i 1)) * ψ z) := by
+      apply setIntegral_congr_fun hΩ.measurableSet
+      intro z hz
+      have hn : ρ z ≠ 0 := by
+        apply ne_of_gt
+        apply chartDensity_pos (I := I_hs) h α
+        rw [trivializationAt_baseSet_eq_chartAt_source,
+          ← extChartAt_source_eq_chartAt_source (I := I_hs)]
+        exact (extChartAt I_hs α).map_target (hy hz)
+      simp only [hP, hdiv hz, heq z]
+      field_simp [hn]
+    _ = -∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u z *
+        ((∑ j, C i j z * fderiv ℝ ψ z (EuclideanSpace.single j 1)) - V i z * ψ z) :=
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_mul_sum_fderiv_sub_mul_eq_neg_sum_integral
+        hΩ (hval.locallyIntegrable (by norm_num))
+        (fun i => hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u)
+        hC hV hψ hψc hψs
+    _ = _ := by
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i _
+      apply integral_congr_ae
+      filter_upwards [] with z
+      rw [← congrFun (hP i) z]
+
+theorem integrable_chart_adjoint
+    (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
+    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
+    (X : Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯)
+    (u : H1ComplDirichlet q) {ψ : EuStd → ℝ}
+    (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) :
+    let e := toEuclidean (E := EuN)
+    let ρ := fun z => chartDensityOnE (I := I_hs) h α (e.symm z)
+    let A := fun i j z => chartInvGramOnE (I := I_hs) h α i j (e.symm z)
+    let B := fun i z => chartCoeffOnE (I := I_hs) α X i (e.symm z)
+    let v := fun z => H1ComplDirichletToLp q u ((extChartAt I_hs α).symm (e.symm z))
+    Integrable (fun z => ρ z * v z *
+      ((∑ i, fderiv ℝ (fun y => (∑ j, A i j y *
+          fderiv ℝ ψ y (EuclideanSpace.single j 1)) * ρ y) z (EuclideanSpace.single i 1)) / ρ z -
+        (∑ i, B i z * fderiv ℝ ψ z (EuclideanSpace.single i 1)) -
+        localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm (e.symm z)) * ψ z))
+      (volume.restrict Ω) := by
+  intro e ρ A B v
+  let C := fun i j z => A i j z * ρ z
+  let V := fun i z => B i z * ρ z
+  have hy {z : EuStd} (hz : z ∈ Ω) : e.symm z ∈ (extChartAt I_hs α).target := by
+    obtain ⟨y, hy, he⟩ := hΩs (subset_closure hz)
+    subst z
+    exact interior_subset (by simpa only [e, ContinuousLinearEquiv.symm_apply_apply] using hy)
+  have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ Ω :=
+    (chartDensityOnE_contDiffOn (I := I_hs) h α).comp e.symm.contDiff.contDiffOn (fun _ hz => hy hz)
+  have hC (i j : Fin (Module.finrank ℝ EuN)) :
+      ContDiffOn ℝ (⊤ : ℕ∞) (C i j) Ω :=
+    ((chartInvGramOnE_contDiffOn (I := I_hs) h α i j).comp e.symm.contDiff.contDiffOn
+      (fun _ hz => hy hz)).mul hρ
+  have hV (i : Fin (Module.finrank ℝ EuN)) : ContDiffOn ℝ (⊤ : ℕ∞) (V i) Ω :=
+    ((chartCoeffOnE_contDiffOn (I := I_hs) α X i).comp e.symm.contDiff.contDiffOn
+      (fun _ hz => hy hz)).mul hρ
+  have hval : MemLp v 2 (volume.restrict Ω) := by
+    have ht := hΩs.trans (image_mono interior_subset)
+    exact (Lp.memLp (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc ht 2
+      (H1ComplDirichletToLp q u))).ae_eq
+      (Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc ht 2 (H1ComplDirichletToLp q u))
+  have hP (i : Fin (Module.finrank ℝ EuN)) :
+      (fun y => (∑ j, A i j y * fderiv ℝ ψ y (EuclideanSpace.single j 1)) * ρ y) =
+        fun y => ∑ j, C i j y * fderiv ℝ ψ y (EuclideanSpace.single j 1) := by
+    funext y
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp only [C]
+    ring
+  have hdiv {z : EuStd} (hz : z ∈ Ω) :
+      localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm (e.symm z)) =
+        (∑ i, fderiv ℝ (V i) z (EuclideanSpace.single i 1)) / ρ z := by
+    simpa only [e, ContinuousLinearEquiv.apply_symm_apply] using
+      Integration.DivergenceTheorem.Local.localDivergence_eq_sum_fderiv h α X (hy hz)
+  have heq (z : EuStd) :
+      (∑ i, V i z * fderiv ℝ ψ z (EuclideanSpace.single i 1)) =
+        ρ z * ∑ i, B i z * fderiv ℝ ψ z (EuclideanSpace.single i 1) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp only [V]
+    ring
+  apply (DifferentialGeometry.Analysis.Sobolev.Euclidean.integrable_mul_sum_fderiv_sub_mul
+    hΩ (hval.locallyIntegrable (by norm_num)) hC hV hψ hψc hψs).congr
+  filter_upwards [ae_restrict_mem hΩ.measurableSet] with z hz
+  have hn : ρ z ≠ 0 := by
+    apply ne_of_gt
+    apply chartDensity_pos (I := I_hs) h α
+    rw [trivializationAt_baseSet_eq_chartAt_source,
+      ← extChartAt_source_eq_chartAt_source (I := I_hs)]
+    exact (extChartAt I_hs α).map_target (hy hz)
+  simp only [hP, hdiv hz, heq z]
+  field_simp [hn]
+
+theorem integral_chart_adjoint_sub_potential_eq_neg_sum_integral
+    (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
+    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
+    (X : Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯)
+    (u : H1ComplDirichlet q) {b ψ : EuStd → ℝ} (hb : ContinuousOn b Ω)
+    (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) :
+    let e := toEuclidean (E := EuN)
+    let ρ := fun z => chartDensityOnE (I := I_hs) h α (e.symm z)
+    let A := fun i j z => chartInvGramOnE (I := I_hs) h α i j (e.symm z)
+    let B := fun i z => chartCoeffOnE (I := I_hs) α X i (e.symm z)
+    let v := fun z => H1ComplDirichletToLp q u ((extChartAt I_hs α).symm (e.symm z))
+    (∫ z in Ω, ρ z * v z *
+      ((∑ i, fderiv ℝ (fun y => (∑ j, A i j y *
+          fderiv ℝ ψ y (EuclideanSpace.single j 1)) * ρ y) z (EuclideanSpace.single i 1)) / ρ z -
+        (∑ i, B i z * fderiv ℝ ψ z (EuclideanSpace.single i 1)) -
+        localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm (e.symm z)) * ψ z -
+        b z * ψ z)) =
+      -(∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u z *
+        ((∑ j, A i j z * fderiv ℝ ψ z (EuclideanSpace.single j 1)) * ρ z -
+          B i z * ρ z * ψ z)) -
+        ∫ z in Ω, ρ z * v z * (b z * ψ z) := by
+  intro e ρ A B v
+  have hy {z : EuStd} (hz : z ∈ Ω) : e.symm z ∈ (extChartAt I_hs α).target := by
+    obtain ⟨y, hy, he⟩ := hΩs (subset_closure hz)
+    subst z
+    exact interior_subset (by simpa only [e, ContinuousLinearEquiv.symm_apply_apply] using hy)
+  have hρ : ContinuousOn ρ Ω :=
+    ((chartDensityOnE_contDiffOn (I := I_hs) h α).comp
+      e.symm.contDiff.contDiffOn (fun _ hz => hy hz)).continuousOn
+  have hval : MemLp v 2 (volume.restrict Ω) := by
+    have ht := hΩs.trans (image_mono interior_subset)
+    exact (Lp.memLp (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc ht 2
+      (H1ComplDirichletToLp q u))).ae_eq
+      (Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc ht 2 (H1ComplDirichletToLp q u))
+  have hc : Continuous (fun z => (ρ z * b z) * ψ z) :=
+    ((hρ.mul hb).mul hψ.continuous.continuousOn).continuous_of_tsupport_subset
+      hΩ (tsupport_mul_subset_right.trans hψs)
+  have hp : Integrable (fun z => ρ z * v z * (b z * ψ z)) (volume.restrict Ω) := by
+    have hi := (hval.locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport
+      hc hψc.mul_left
+    convert hi using 1
+    funext z
+    simp only [smul_eq_mul]
+    ring
+  have hai := integrable_chart_adjoint q h α hΩ hΩc hΩs X u hψ hψc hψs
+  have ha := integral_chart_adjoint_eq_neg_sum_integral q h α hΩ hΩc hΩs X u hψ hψc hψs
+  rw [← ha, ← integral_sub hai hp]
+  apply integral_congr_ae
+  filter_upwards [] with z
+  exact mul_sub _ _ _
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
+end
+end
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator.WithBoundary
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 section
 
@@ -102,7 +387,7 @@ variable {M : Type*} [TopologicalSpace M]
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) := borel _
 private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
@@ -116,8 +401,8 @@ private theorem adjoint_test_eq_zero_of_notMem_tsupport
     (X : Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯)
     (a : ℝ) (v : SmoothScalarDirichlet q) {x : M} (hx : x ∉ tsupport v.toFun) :
     ΔGWithBoundary (I := I_hs) h v.smooth v.interior_support x -
-      tangentSectionAction (I := I_hs) X v.toFun x -
-      divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X x * v.toFun x -
+      DirectionalDerivative.tangentSectionAction (I := I_hs) X v.toFun x -
+      divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X x * v.toFun x -
       a * v.toFun x = 0 := by
   have hv := image_eq_zero_of_notMem_tsupport hx
   have hΔ := image_eq_zero_of_notMem_tsupport
@@ -125,7 +410,7 @@ private theorem adjoint_test_eq_zero_of_notMem_tsupport
   have hgrad : (gradGWithBoundarySection (I := I_hs) q v.smooth v.interior_support) x = 0 :=
     Function.notMem_support.mp
       (fun hxg => hx (support_grad_g_with_boundary_section_subset q v.smooth v.interior_support hxg))
-  have ha : tangentSectionAction (I := I_hs) X v.toFun x = 0 := by
+  have ha : DirectionalDerivative.tangentSectionAction (I := I_hs) X v.toFun x = 0 := by
     rw [tangentSectionAction_grad_g_with_boundary_eq_inner (I := I_hs) q X]
     change q.inner x (X x)
       ((gradGWithBoundarySection (I := I_hs) q v.smooth v.interior_support) x) = 0
@@ -151,13 +436,13 @@ theorem integral_adjoint_test_eq_integral_chart
     {q : SmoothRiemannianMetric I_hs M}
     (h : SmoothRiemannianMetric I_hs M) (α : M)
     (X : Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯)
-    (a : ℝ) (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+    (a : ℝ) (u : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
     (v : SmoothScalarDirichlet q) (hv : tsupport v.toFun ⊆ (chartAt (EuclideanHalfSpace n) α).source) :
     (∫ x, u x *
       (ΔGWithBoundary (I := I_hs) h v.smooth v.interior_support x -
-        tangentSectionAction (I := I_hs) X v.toFun x -
-        divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X x * v.toFun x -
-        a * v.toFun x) ∂(riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
+        DirectionalDerivative.tangentSectionAction (I := I_hs) X v.toFun x -
+        divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X x * v.toFun x -
+        a * v.toFun x) ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
       ∫ y in interior (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) h α y * u ((extChartAt I_hs α).symm y) *
           (chartVossWeylLaplacian (I := I_hs) h α v.toFun ((extChartAt I_hs α).symm y) -
@@ -167,26 +452,26 @@ theorem integral_adjoint_test_eq_integral_chart
               scalarOnE (I := I_hs) α v.toFun y - a * scalarOnE (I := I_hs) α v.toFun y)
         ∂(modelHaar (E := EuN)) := by
   let b : M → ℝ := fun x => ΔGWithBoundary (I := I_hs) h v.smooth v.interior_support x -
-    tangentSectionAction (I := I_hs) X v.toFun x -
-    divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X x * v.toFun x -
+    DirectionalDerivative.tangentSectionAction (I := I_hs) X v.toFun x -
+    divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X x * v.toFun x -
     a * v.toFun x
   have hb : Continuous b :=
     (((Δ_g_with_boundary_continuous (I := I_hs) h v.smooth v.interior_support).sub
       (tangentSectionAction_continuous_of_interior_support X v.smooth v.interior_support)).sub
         ((leviCivita_divergence_contMDiff h X).continuous.mul v.smooth.continuous)).sub
           (v.smooth.continuous.const_mul a)
-  change (∫ x, u x * b x ∂(riemannianVolumeMeasure (I := I_hs) (M := M) h)) = _
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.integral_eq_integral_chartDensity_of_support_in_chart
+  change (∫ x, u x * b x ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h)) = _
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.integral_eq_integral_chartDensity_of_support_in_chart
     h α (f := fun x => u x * b x) ((Lp.stronglyMeasurable u).measurable.mul hb.measurable) (fun x hx => by
       rw [show b x = 0 from adjoint_test_eq_zero_of_notMem_tsupport h X a v
         (fun hxs => hx (hv hxs)), mul_zero])]
   rw [setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-    (measurableSet_extChartAt_target (I := I_hs) α) interior_subset
+    (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I_hs) α) interior_subset
       (fun y hy => by
         rw [show b ((extChartAt I_hs α).symm y) = 0 from
           adjoint_test_eq_zero_of_notMem_tsupport h X a v
             (notMem_tsupport_of_mem_chart_target_sdiff_interior α v hy), mul_zero, mul_zero])]
-  apply setIntegral_congr_fun isOpen_interior.measurableSet
+  apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
   intro y hy
   have hsrc := (extChartAt I_hs α).map_target (interior_subset hy)
   rw [extChartAt_source_eq_chartAt_source (I := I_hs)] at hsrc
@@ -197,7 +482,7 @@ theorem integral_adjoint_test_eq_integral_chart
     change extChartAt I_hs α ((extChartAt I_hs α).symm y) ∈
       interior (extChartAt I_hs α).target
     rwa [hright]
-  have hdiv : divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X
+  have hdiv : divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X
         ((extChartAt I_hs α).symm y) =
       localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm y) := by
     rw [← divergence_g_eq_leviCivita_divergence_of_isInteriorPoint (I := I_hs) h X hi,
@@ -208,59 +493,30 @@ theorem integral_adjoint_test_eq_integral_chart
   rw [voss_weyl_laplacian_with_boundary_formula h α v.smooth v.interior_support hsrc hi,
     tangentSectionAction_chartLocal α X v.smooth hsrc (hright.symm ▸ hy), hdiv, hright]
   simp only [chartDensityOnE, scalarOnE, chartCoeffOnE]
-  ring
+  simp only [mul_assoc]
 
 theorem integral_mul_smooth_test_eq_integral_chart
     {q : SmoothRiemannianMetric I_hs M}
     (h : SmoothRiemannianMetric I_hs M) (α : M)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+    (u : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
     (v : SmoothScalarDirichlet q) (hv : tsupport v.toFun ⊆ (chartAt (EuclideanHalfSpace n) α).source)
     {c : M → ℝ} (hc : Measurable c) :
     (∫ x, c x * (u x * v.toFun x)
-      ∂(riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
+      ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
       ∫ y in interior (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) h α y *
           (c ((extChartAt I_hs α).symm y) *
             (u ((extChartAt I_hs α).symm y) * scalarOnE (I := I_hs) α v.toFun y))
         ∂(modelHaar (E := EuN)) := by
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.integral_eq_integral_chartDensity_of_support_in_chart
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.integral_eq_integral_chartDensity_of_support_in_chart
     h α (f := fun x => c x * (u x * v.toFun x)) (hc.mul ((Lp.stronglyMeasurable u).measurable.mul v.smooth.continuous.measurable))
       (fun x hx => by
         rw [image_eq_zero_of_notMem_tsupport (fun hxs => hx (hv hxs)), mul_zero, mul_zero])]
   exact setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-    (measurableSet_extChartAt_target (I := I_hs) α) interior_subset
+    (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I_hs) α) interior_subset
       (fun y hy => by
         rw [image_eq_zero_of_notMem_tsupport
           (notMem_tsupport_of_mem_chart_target_sdiff_interior α v hy), mul_zero, mul_zero, mul_zero])
-
-omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-private theorem scalarOnE_chartPullback_eq
-    (α : M) (ψ : EuStd → ℝ) {y : EuN}
-    (hy : y ∈ (extChartAt I_hs α).target) :
-    scalarOnE (I := I_hs) α
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ) y =
-      ψ (toEuclidean (E := EuN) y) := by
-  have hsrc := (extChartAt I_hs α).map_target hy
-  rw [extChartAt_source] at hsrc
-  rw [scalarOnE, DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback_apply_of_mem α ψ hsrc,
-    (extChartAt I_hs α).right_inv hy]
-
-omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-private theorem partialDeriv_scalarOnE_chartPullback
-    (α : M) (ψ : EuStd → ℝ) {y : EuN}
-    (hy : y ∈ interior (extChartAt I_hs α).target)
-    (i : Fin (Module.finrank ℝ EuN)) :
-    partialDeriv (E := EuN) i (scalarOnE (I := I_hs) α
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ)) y =
-      fderiv ℝ ψ (toEuclidean (E := EuN) y) (EuclideanSpace.single i 1) := by
-  have heq : scalarOnE (I := I_hs) α
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ) =ᶠ[𝓝 y]
-        ψ ∘ (toEuclidean (E := EuN)) := by
-    filter_upwards [isOpen_interior.mem_nhds hy] with z hz
-    exact scalarOnE_chartPullback_eq α ψ (interior_subset hz)
-  rw [partialDeriv, heq.fderiv_eq, (toEuclidean (E := EuN)).comp_right_fderiv,
-    ContinuousLinearMap.comp_apply, chartModelBasis_apply]
-  simp
 
 omit [T2Space M] [CompactSpace M] in
 private theorem chartVossWeylLaplacian_chartPullback
@@ -289,13 +545,13 @@ private theorem chartVossWeylLaplacian_chartPullback
   have heq : chartVossWeylIntegrand (I := I_hs) h α
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ) i =ᶠ[𝓝 y]
         F ∘ (toEuclidean (E := EuN)) := by
-    filter_upwards [isOpen_interior.mem_nhds hy] with z hz
+    filter_upwards [_root_.isOpen_interior.mem_nhds hy] with z hz
     simp only [chartVossWeylIntegrand, gradChartCoeffOnE, Function.comp_apply, F,
       ContinuousLinearEquiv.symm_apply_apply]
     congr 1
     apply Finset.sum_congr rfl
     intro j _
-    rw [partialDeriv_scalarOnE_chartPullback α ψ hz j]
+    rw [partialDeriv_scalarOnE_chartPullback_eq_fderiv α ψ hz j]
   rw [partialDeriv, heq.fderiv_eq, (toEuclidean (E := EuN)).comp_right_fderiv,
     ContinuousLinearMap.comp_apply, chartModelBasis_apply]
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
@@ -307,13 +563,13 @@ private local instance : MeasurableSpace EuStd :=
 theorem integral_mul_chartPullback_eq_integral_euclidean
     {q : SmoothRiemannianMetric I_hs M}
     (h : SmoothRiemannianMetric I_hs M) (α : M)
-    (U : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+    (U : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
     (v : SmoothScalarDirichlet q) (ψ : EuStd → ℝ)
     (hv : tsupport v.toFun ⊆ (chartAt (EuclideanHalfSpace n) α).source)
     (hveq : v.toFun = DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ)
     {c : M → ℝ} (hc : Measurable c) :
     (∫ x, c x * (U x * v.toFun x)
-      ∂(riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
+      ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
       ∫ z in toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) h α ((toEuclidean (E := EuN)).symm z) *
           (c ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) *
@@ -327,17 +583,17 @@ theorem integral_mul_chartPullback_eq_integral_euclidean
       (c ((extChartAt I_hs α).symm (e.symm z)) *
         (U ((extChartAt I_hs α).symm (e.symm z)) * ψ z)))
     (interior (extChartAt I_hs α).target)]
-  apply setIntegral_congr_fun isOpen_interior.measurableSet
+  apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
   intro y hy
   dsimp only
-  rw [hveq, scalarOnE_chartPullback_eq α ψ (interior_subset hy)]
+  rw [hveq, scalarOnE_chartPullback_eq_comp_toEuclidean α ψ (interior_subset hy)]
   simp only [e, ContinuousLinearEquiv.symm_apply_apply]
 
 theorem integral_adjoint_chartPullback_eq_integral_euclidean
     {q : SmoothRiemannianMetric I_hs M}
     (h : SmoothRiemannianMetric I_hs M) (α : M)
     (X : Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯) (a : ℝ)
-    (U : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+    (U : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
     (v : SmoothScalarDirichlet q) (ψ : EuStd → ℝ)
     (hv : tsupport v.toFun ⊆ (chartAt (EuclideanHalfSpace n) α).source)
     (hveq : v.toFun = DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ) :
@@ -348,9 +604,9 @@ theorem integral_adjoint_chartPullback_eq_integral_euclidean
     let B := fun i z => chartCoeffOnE (I := I_hs) α X i (e.symm z)
     (∫ x, U x *
       (ΔGWithBoundary (I := I_hs) h v.smooth v.interior_support x -
-        tangentSectionAction (I := I_hs) X v.toFun x -
-        divergence (I := I_hs) (leviCivitaConnectionOfMetric (I := I_hs) h) X x * v.toFun x -
-        a * v.toFun x) ∂(riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
+        DirectionalDerivative.tangentSectionAction (I := I_hs) X v.toFun x -
+        divergence (I := I_hs) (leviCivitaConnection (I := I_hs) h) X x * v.toFun x -
+        a * v.toFun x) ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h)) =
       ∫ z in e '' interior (extChartAt I_hs α).target,
         ρ z * U (x z) *
           ((∑ i : Fin (Module.finrank ℝ EuN),
@@ -376,12 +632,12 @@ theorem integral_adjoint_chartPullback_eq_integral_euclidean
           fderiv ℝ ψ z (EuclideanSpace.single i 1)) -
         localDivergence (I := I_hs) h α X (x z) * ψ z - a * ψ z))
     (interior (extChartAt I_hs α).target)]
-  apply setIntegral_congr_fun isOpen_interior.measurableSet
+  apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
   intro y hy
   dsimp only
   rw [hveq, chartVossWeylLaplacian_chartPullback h α ψ hy,
-    scalarOnE_chartPullback_eq α ψ (interior_subset hy)]
-  simp_rw [partialDeriv_scalarOnE_chartPullback α ψ hy]
+    scalarOnE_chartPullback_eq_comp_toEuclidean α ψ (interior_subset hy)]
+  simp_rw [partialDeriv_scalarOnE_chartPullback_eq_fderiv α ψ hy]
   simp only [e, x, ρ, A, B, ContinuousLinearEquiv.symm_apply_apply]
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
@@ -404,9 +660,9 @@ theorem integral_adjoint_chartPullback_eq_neg_sum_integral
       (hψs.trans (subset_closure.trans hΩs))
     (∫ x, H1ComplDirichletToLp q u x *
       (ΔGWithBoundary (I := I_hs) h test.smooth test.interior_support x -
-        tangentSectionAction (I := I_hs) X test.toFun x -
-        divergence (I := I_hs) (leviCivitaConnectionOfMetric h) X x * test.toFun x -
-        a * test.toFun x) ∂riemannianVolumeMeasure (I := I_hs) (M := M) h) =
+        DirectionalDerivative.tangentSectionAction (I := I_hs) X test.toFun x -
+        divergence (I := I_hs) (leviCivitaConnection h) X x * test.toFun x -
+        a * test.toFun x) ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h) =
       -(∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u z *
         ((∑ j, A i j z * fderiv ℝ ψ z (EuclideanSpace.single j 1)) * ρ z -
           B i z * ρ z * ψ z)) - ∫ z in Ω, ρ z * v z * (a * ψ z) := by
@@ -423,7 +679,7 @@ theorem integral_adjoint_chartPullback_eq_neg_sum_integral
   rw [integral_adjoint_chartPullback_eq_integral_euclidean h α X a
       (H1ComplDirichletToLp q u) test ψ hsrc rfl]
   refine (Sobolev.Euclidean.integral_adjoint_eq_integral_of_tsupport_subset
-    ((toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior).measurableSet
+    ((toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ _root_.isOpen_interior).measurableSet
       (subset_closure.trans hΩs) hψs v ρ
       (fun z => localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm (e.symm z)))
       (fun _ => a) A B).trans ?_
@@ -437,8 +693,8 @@ theorem integral_mul_laplacian_chartPullback_eq_neg_sum_integral
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (u : H1ComplDirichlet q) {ψ : EuStd → ℝ}
     (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) :
-    (∫ x, H1ComplDirichletToLp q u x * laplacian (leviCivitaConnectionOfMetric h) h
-      (chartPullback I_hs α ψ) x ∂riemannianVolumeMeasure (I := I_hs) (M := M) h) =
+    (∫ x, H1ComplDirichletToLp q u x * laplacian (leviCivitaConnection h) h
+      (chartPullback I_hs α ψ) x ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h) =
       -(∑ i, ∫ z in Ω, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i u z *
         ((∑ j, chartInvGramOnE (I := I_hs) h α i j ((toEuclidean (E := EuN)).symm z) *
           fderiv ℝ ψ z (EuclideanSpace.single j 1)) *
@@ -448,18 +704,18 @@ theorem integral_mul_laplacian_chartPullback_eq_neg_sum_integral
   have he := integral_adjoint_chartPullback_eq_neg_sum_integral h α hΩ hΩc hΩs 0 0 u
     hψ hψc hψs
   have hleft : (∫ x, H1ComplDirichletToLp q u x *
-      laplacian (leviCivitaConnectionOfMetric h) h (chartPullback I_hs α ψ) x
-      ∂riemannianVolumeMeasure (I := I_hs) (M := M) h) =
+      laplacian (leviCivitaConnection h) h (chartPullback I_hs α ψ) x
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h) =
       ∫ x, H1ComplDirichletToLp q u x *
         (ΔGWithBoundary (I := I_hs) h test.smooth test.interior_support x -
-          tangentSectionAction (I := I_hs) 0 test.toFun x -
-          divergence (I := I_hs) (leviCivitaConnectionOfMetric h)
+          DirectionalDerivative.tangentSectionAction (I := I_hs) 0 test.toFun x -
+          divergence (I := I_hs) (leviCivitaConnection h)
             (0 : Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯) x * test.toFun x -
-          0 * test.toFun x) ∂riemannianVolumeMeasure (I := I_hs) (M := M) h := by
+          0 * test.toFun x) ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h := by
     apply integral_congr_ae
     exact Eventually.of_forall fun x => by
       dsimp only
-      rw [tangentSectionAction_zero_of_X_zero (hx := by rfl)]
+      rw [Integration.DivergenceTheorem.Global.tangentSectionAction_zero_of_X_zero (hx := by rfl)]
       simp only [ContMDiffSection.coe_zero]
       rw [divergence_zero]
       simp only [zero_mul, sub_zero]
@@ -479,7 +735,7 @@ theorem integral_mul_laplacian_chartPullback_eq_neg_sum_integral
   have hb : chartCoeffOnE (I := I_hs) α 0 i ((toEuclidean (E := EuN)).symm z) = 0 := by
     rw [chartCoeffOnE, chartCoeff_def,
       (trivializationAt EuN (TangentSpace I_hs) α).apply_eq_prod_continuousLinearEquivAt ℝ _
-        (extChartAt_symm_mem_trivializationAt_baseSet α hzt)]
+        (DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet α hzt)]
     simp only [ContMDiffSection.coe_zero, Pi.zero_apply, map_zero, Finsupp.zero_apply]
   rw [hb]
   simp only [zero_mul, sub_zero]
@@ -495,8 +751,8 @@ theorem dirichletWeakFormCompl_apply_eq_integral_chart
     (hequiv : ∀ x : M, ∀ w : TangentSpace I_hs x,
       Cg⁻¹ * q.inner x w w ≤ h.inner x w w ∧ h.inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_hs) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+    (hvol : Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h ≤
+      Cv • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (u : H1ComplDirichlet q) {ψ : EuStd → ℝ}
     (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) :
     let e := toEuclidean (E := EuN)
@@ -513,7 +769,6 @@ theorem dirichletWeakFormCompl_apply_eq_integral_chart
   intro e ρ A B v
   rw [dirichletWeakFormCompl_apply_eq_integral_adjoint]
   exact integral_adjoint_chartPullback_eq_neg_sum_integral h α hΩ hΩc hΩs X a u hψ hψc hψs
-
 
 private theorem dirichletLocalWeakPartialLp_smooth_chartPullback_coeFn
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -538,15 +793,14 @@ private theorem chartRestrictionLp_smooth_chartPullback_coeFn
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     {ψ : EuStd → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) :
-    (chartRestrictionLp q α hΩ.measurableSet hΩc
+    (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q
         (smoothToH1ComplDirichlet q (smoothScalarDirichletChartPullback q α hψ hψc
           (hψs.trans (subset_closure.trans hΩs))))) : EuStd → ℝ) =ᵐ[volume.restrict Ω] ψ := by
   rw [← h1ComplDirichletChartPullback_eq_smoothToH1ComplDirichlet q α hΩ hΩc hΩs hψ hψc hψs]
-  exact (chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
+  exact (Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) 2 _).trans
       (chartInverse_h1ComplDirichletChartPullback_coeFn q α hΩ hΩc hΩs _ hψs)
-
 
 omit [T2Space M] [CompactSpace M] in
 private theorem chart_coefficients_continuousOn
@@ -576,7 +830,6 @@ private theorem chart_coefficients_continuousOn
     exact (((chartCoeffOnE_contDiffOn (I := I_hs) α X i).comp
       e.symm.contDiff.contDiffOn (fun _ hz => hy hz)).continuousOn).mul hρ
 
-
 private def dirichletChartWeakForm
     (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -588,13 +841,12 @@ private def dirichletChartWeakForm
   let A := fun i j z => chartInvGramOnE (I := I_hs) h α i j (e.symm z)
   let B := fun i z => chartCoeffOnE (I := I_hs) α X i (e.symm z)
   let D := dirichletLocalWeakPartialLp q α hΩ hΩc hΩs
-  let R := (chartRestrictionLp q α hΩ.measurableSet hΩc
+  let R := (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
   show ℝ from
     -(∑ i, ∑ j, ∫ z in Ω, D i u z * (ρ z * A i j z) * D j v z) +
     (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * R v z) -
       (∫ z in Ω, R u z * (ρ z * a) * R v z)
-
 
 private theorem continuous_dirichletChartWeakForm
     (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -604,7 +856,7 @@ private theorem continuous_dirichletChartWeakForm
     (u : H1ComplDirichlet q) : Continuous (dirichletChartWeakForm q h α hΩ hΩc hΩs X a u) := by
   obtain ⟨hρ, hA, hB⟩ := chart_coefficients_continuousOn h α hΩs X
   let D := dirichletLocalWeakPartialLp q α hΩ hΩc hΩs
-  let R := (chartRestrictionLp q α hΩ.measurableSet hΩc
+  let R := (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
   unfold dirichletChartWeakForm
   apply Continuous.sub
@@ -622,7 +874,6 @@ private theorem continuous_dirichletChartWeakForm
         R.continuous
   · exact (continuous_setIntegral_weight_mul_lp hΩ.measurableSet hΩc (hρ.mul continuousOn_const)
       (R u)).comp R.continuous
-
 
 private theorem dirichletChartWeakForm_smooth_chartPullback
     (q h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -646,7 +897,7 @@ private theorem dirichletChartWeakForm_smooth_chartPullback
   let test := smoothToH1ComplDirichlet q (smoothScalarDirichletChartPullback q α hψ hψc
     (hψs.trans (subset_closure.trans hΩs)))
   let D := dirichletLocalWeakPartialLp q α hΩ hΩc hΩs
-  let R := (chartRestrictionLp q α hΩ.measurableSet hΩc
+  let R := (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
   have hD (j) : (D j test : EuStd → ℝ) =ᵐ[volume.restrict Ω]
       fun z => fderiv ℝ ψ z (EuclideanSpace.single j 1) :=
@@ -654,14 +905,13 @@ private theorem dirichletChartWeakForm_smooth_chartPullback
   have hR : (R test : EuStd → ℝ) =ᵐ[volume.restrict Ω] ψ :=
     chartRestrictionLp_smooth_chartPullback_coeFn q α hΩ hΩc hΩs hψ hψc hψs
   have hRu : (R u : EuStd → ℝ) =ᵐ[volume.restrict Ω] v :=
-    chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) 2 _
+    Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) 2 _
   obtain ⟨hρ, hA, hB⟩ := chart_coefficients_continuousOn h α hΩs X
   exact integral_bilinear_eq_of_ae (volume.restrict Ω) ρ v ψ (R u) (R test) a
     (fun i => D i u) (fun j => D j test)
     (fun j z => fderiv ℝ ψ z (EuclideanSpace.single j 1)) B A hD hR hRu
     (fun i j => integrableOn_weight_mul_lp hΩ.measurableSet hΩc (hA i j) _ _)
     (fun i => integrableOn_weight_mul_lp hΩ.measurableSet hΩc (hB i) _ _)
-
 
 private theorem dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm
     {q : SmoothRiemannianMetric I_hs M}
@@ -674,8 +924,8 @@ private theorem dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm
     (hequiv : ∀ x : M, ∀ w : TangentSpace I_hs x,
       Cg⁻¹ * q.inner x w w ≤ h.inner x w w ∧ h.inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_hs) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+    (hvol : Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h ≤
+      Cv • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (u : H1ComplDirichlet q) {ψ : EuStd → ℝ}
     (hψ : Sobolev.Euclidean.MemWkp 1 2 ψ Ω) (hψs : tsupport ψ ⊆ Ω) :
     dirichletWeakFormCompl h X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u
@@ -697,10 +947,8 @@ private theorem dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm
         (hφ j) (hφc j) (hφs j)).symm
   apply tendsto_nhds_unique
     (((dirichletWeakFormCompl h X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u).continuous.tendsto _).comp ht)
-  convert ((continuous_dirichletChartWeakForm q h α hΩ hΩc hΩs X a u).tendsto _).comp ht using 1
-  funext j
-  exact hseq j
-
+  exact (((continuous_dirichletChartWeakForm q h α hΩ hΩc hΩs X a u).tendsto _).comp ht).congr'
+    (Eventually.of_forall fun j => (hseq j).symm)
 
 theorem dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_chart
     {q : SmoothRiemannianMetric I_hs M}
@@ -713,8 +961,8 @@ theorem dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_c
     (hequiv : ∀ x : M, ∀ w : TangentSpace I_hs x,
       Cg⁻¹ * q.inner x w w ≤ h.inner x w w ∧ h.inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_hs) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+    (hvol : Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) h ≤
+      Cv • Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (u : H1ComplDirichlet q) {ψ : EuStd → ℝ}
     (hψ : Sobolev.Euclidean.MemWkp 1 2 ψ Ω) (hψs : tsupport ψ ⊆ Ω) :
     let e := toEuclidean (E := EuN)
@@ -729,28 +977,33 @@ theorem dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_c
         (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * ψ z) -
           (∫ z in Ω, ρ z * U z * (a * ψ z)) := by
   intro e ρ A B U D w
-  rw [dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm]
-  let R := (chartRestrictionLp q α hΩ.measurableSet hΩc
+  refine (dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm h α hΩ hΩc hΩs
+    X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u hψ hψs).trans ?_
+  let R := (Integration.Measure.chartRestrictionLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
   have hRu : (R u : EuStd → ℝ) =ᵐ[volume.restrict Ω] U :=
-    chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) 2 _
+    Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) 2 _
   have hRw : (R w : EuStd → ℝ) =ᵐ[volume.restrict Ω] ψ :=
-    (chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
+    (Integration.Measure.chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2 _).trans
       (chartInverse_h1ComplDirichletChartPullback_coeFn q α hΩ hΩc hΩs hψ hψs)
   change -(∑ i, ∑ j, ∫ z in Ω, D i u z * (ρ z * A i j z) * D j w z) +
     (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * R w z) -
       (∫ z in Ω, R u z * (ρ z * a) * R w z) = _
-  congr 1
-  · congr 1
+  have hB : (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * R w z) =
+      (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * ψ z) := by
     apply Finset.sum_congr rfl
     intro i _
     apply integral_congr_ae
     filter_upwards [hRw] with z hz
     rw [hz]
-  · apply integral_congr_ae
+  have hmass : (∫ z in Ω, R u z * (ρ z * a) * R w z) =
+      (∫ z in Ω, ρ z * U z * (a * ψ z)) := by
+    apply integral_congr_ae
     filter_upwards [hRu, hRw] with z hzu hzw
     rw [hzu, hzw]
     ring
+  exact congrArg₂ (fun b m : ℝ =>
+    -(∑ i, ∑ j, ∫ z in Ω, D i u z * (ρ z * A i j z) * D j w z) + b - m) hB hmass
 
-end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

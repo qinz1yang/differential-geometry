@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
-import Mathlib.Analysis.ODE.Gronwall
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+
+public section
 
 open scoped ContDiff
 
@@ -23,13 +27,12 @@ private theorem iteratedDeriv_neg_mul (v q : ℝ → ℝ) (j : ℕ) (x : ℝ)
       ∑ i ∈ Finset.range j,
         (j.choose i : ℝ) * iteratedDeriv (j - i) q x * iteratedDeriv i v x := by
     apply Finset.sum_congr rfl
-    intro i hi
+    intro i _
     ring
   rw [hsum]
   ring
 
 end DifferentialGeometry.Analysis
-
 
 namespace DifferentialGeometry.Analysis
 
@@ -56,7 +59,6 @@ theorem hasDerivWithinAt_iteratedDeriv_of_derivWithin_eq_neg_mul
   exact hjet
 
 end DifferentialGeometry.Analysis
-
 
 namespace DifferentialGeometry.Analysis
 
@@ -138,7 +140,6 @@ theorem norm_iteratedDeriv_le_gronwallBound_of_deriv_eq_neg_mul
       apply add_le_add _ hsum
       simpa only [norm_mul, norm_neg] using mul_le_mul_of_nonneg_right hq0 (norm_nonneg (w r))
 
-
 theorem norm_iteratedDeriv_le_of_deriv_eq_neg_mul
     {v q : ℝ → ℝ → ℝ} {U V : Set ℝ}
     (hU : IsOpen U) (hV : IsOpen V)
@@ -173,7 +174,6 @@ theorem norm_iteratedDeriv_le_of_deriv_eq_neg_mul
 
 end DifferentialGeometry.Analysis
 
-
 namespace DifferentialGeometry.Analysis
 
 theorem exists_iteratedDeriv_bounds_of_weightedDeriv_and_deriv_eq_neg_mul
@@ -198,7 +198,7 @@ theorem exists_iteratedDeriv_bounds_of_weightedDeriv_and_deriv_eq_neg_mul
       (contDiffAt_id.prodMk contDiffAt_const)
   intro j
   induction j using Nat.strong_induction_on with
-  | h j ih =>
+  | ind j ih =>
     have hqderiv (i : ℕ) (hi : i ≤ j) :
         ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ U, ∀ t ∈ Ico s T,
           ‖iteratedDeriv i (fun y => q y t) x‖ ≤ C := by

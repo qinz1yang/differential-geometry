@@ -1,16 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfile
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.MeasureTheory.Integral.IntegrableOn
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfile
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
+public import DifferentialGeometry.Analysis.Calculus.RadialMapDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory
-open scoped Topology ContDiff
+open scoped Topology ContDiff InnerProductSpace
 
-namespace DifferentialGeometry.Topology.SphereUnitFilling
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 
 def capPrimitive (ρ : ℝ) : ℝ := ∫ s in (1 : ℝ)..ρ, capDensity s
 
@@ -103,8 +109,14 @@ lemma tendsto_capRadius_atTop : Tendsto capRadius atTop (𝓝 0) := by
   ring
 
 lemma capRadius_mapsTo : MapsTo capRadius (Ici 1) (Ioc 0 1) := by
-  intro ρ hρ
-  exact ⟨capRadius_pos ρ, capRadius_le_one hρ⟩
+  have h := (DifferentialGeometry.Analysis.strictAntiOn_exp_neg_intervalIntegral
+    (f := capDensity) (a := 1)
+    (contDiffOn_capDensity.continuousOn.mono (fun y hy => by
+      have hy' : (1 : ℝ) ≤ y := hy
+      change (0 : ℝ) < y
+      linarith))
+    (fun y _ => capDensity_pos' y)).2
+  exact h
 
 lemma capRadius_two_div_of_mem {s : ℝ} (h1 : 4 / 3 ≤ s) (h2 : s ≤ 2) :
     capRadius (2 / s) = 2 - 2 / s := by
@@ -129,39 +141,19 @@ lemma capRadius_two_div_of_le_eight_sevenths {s : ℝ} (hs : 0 < s) (h : s ≤ 8
   field_simp
 
 lemma capRadius_surjOn : SurjOn capRadius (Ici 1) (Ioc 0 1) := by
-  intro y hy
-  by_cases hy1 : y = 1
-  · exact ⟨(1 : ℝ), le_refl (1 : ℝ), by rw [hy1, capRadius_one]⟩
-  have hypos : 0 < y := hy.1
-  let C : ℝ := capRadius (7 / 4) * (7 / 4)
-  have hCpos : 0 < C := mul_pos (capRadius_pos (7 / 4)) (by norm_num)
-  have hden : 0 < C / y + 1 := by positivity
-  have hle : (1 : ℝ) ≤ max (7 / 4) (C / y + 1) :=
-    le_trans (by norm_num : (1 : ℝ) ≤ 7 / 4) (le_max_left _ _)
-  have hb : 7 / 4 ≤ max (7 / 4) (C / y + 1) := le_max_left _ _
-  have hsmall : capRadius (max (7 / 4) (C / y + 1)) < y := by
-    rw [capRadius_of_ge_seven_fourths hb]
-    have h2 : C / max (7 / 4) (C / y + 1) ≤ C / (C / y + 1) :=
-      div_le_div_of_nonneg_left (le_of_lt hCpos) hden (le_max_right _ _)
-    have h3 : C / (C / y + 1) < y := by
-      rw [div_lt_iff₀ hden]
-      rw [mul_add, mul_div_cancel₀ _ (ne_of_gt hypos), mul_one]
-      linarith
-    linarith
-  have hcont : ContinuousOn capRadius (Icc (1 : ℝ) (max (7 / 4) (C / y + 1))) :=
-    contDiffOn_capRadius.continuousOn.mono fun x hx => lt_of_lt_of_le (by norm_num) hx.1
-  have hmem : y ∈ Icc (capRadius (max (7 / 4) (C / y + 1))) (capRadius 1) :=
-    ⟨le_of_lt hsmall, by rw [capRadius_one]; exact hy.2⟩
-  have hsub : y ∈ capRadius '' Icc (1 : ℝ) (max (7 / 4) (C / y + 1)) :=
-    (intermediate_value_Icc' hle hcont) hmem
-  obtain ⟨ρ, hρ, hρy⟩ := hsub
-  exact ⟨ρ, hρ.1, hρy⟩
+  have h := StrictAntiOn.surjOn_Ioc_of_tendsto_atTop (f := capRadius) (a := 1)
+    (contDiffOn_capRadius.continuousOn.mono (fun y hy => by
+      have hy' : (1 : ℝ) ≤ y := hy
+      change (0 : ℝ) < y
+      linarith))
+    tendsto_capRadius_atTop
+  simpa only [capRadius_one] using h
 
-def capRadialScale (v : E3) : ℝ := capRadius (2 / ‖v‖) / ‖v‖
+def capRadialScale (v : SphereUnitFilling.E3) : ℝ := capRadius (2 / ‖v‖) / ‖v‖
 
-def capRadialMap (v : E3) : E3 := -(capRadialScale v) • v
+def capRadialMap (v : SphereUnitFilling.E3) : SphereUnitFilling.E3 := -(capRadialScale v) • v
 
-lemma capRadialMap_eqOn_closedBall {v : E3} (hv : ‖v‖ ≤ 8 / 7) :
+lemma capRadialMap_eqOn_closedBall {v : SphereUnitFilling.E3} (hv : ‖v‖ ≤ 8 / 7) :
     capRadialMap v = -(capRadius 2) • v := by
   rcases eq_or_lt_of_le (norm_nonneg v) with h0 | h0
   · have hv0 : v = 0 := norm_eq_zero.mp h0.symm
@@ -172,48 +164,73 @@ lemma capRadialMap_eqOn_closedBall {v : E3} (hv : ‖v‖ ≤ 8 / 7) :
       mul_div_cancel_right₀ _ (ne_of_gt h0)]
   rw [capRadialMap, hval]
 
-lemma contDiffAt_capRadialScale {v : E3} (hv : v ≠ 0) : ContDiffAt ℝ ∞ capRadialScale v := by
-  have hne : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
-  have hnorm : ContDiffAt ℝ ∞ (fun w : E3 => ‖w‖) v := contDiffAt_norm (𝕜 := ℝ) hv
-  have hpos : (0 : ℝ) < 2 / ‖v‖ := div_pos (by norm_num) (norm_pos_iff.mpr hv)
-  have hdiv := (contDiff_const (c := (2 : ℝ))).contDiffAt.div hnorm hne
-  exact ((contDiffAt_capRadius hpos).comp v hdiv).div hnorm hne
+def capRadialScaleFun (s : ℝ) : ℝ := -(capRadius (2 / s) / s)
+
+lemma capRadialMap_eq_smul (v : SphereUnitFilling.E3) : capRadialMap v = capRadialScaleFun ‖v‖ • v := by
+  rw [capRadialMap, capRadialScale, capRadialScaleFun]
+
+lemma contDiffOn_capRadialScaleFun : ContDiffOn ℝ ∞ capRadialScaleFun (Ioi 0) := by
+  have hcomp : ContDiffOn ℝ ∞ (fun s : ℝ => capRadius (2 / s)) (Ioi 0) := by
+    have hdiv : ContDiffOn ℝ ∞ (fun s : ℝ => 2 / s) (Ioi 0) :=
+      ContDiffOn.div (contDiffOn_const (c := (2 : ℝ))) contDiffOn_id
+        (fun s hs => ne_of_gt hs)
+    have h := contDiffOn_capRadius.comp hdiv (fun s hs => div_pos (by norm_num : (0 : ℝ) < 2) hs)
+    simpa only [Function.comp_def] using h
+  have h := (ContDiffOn.div hcomp contDiffOn_id (fun s hs => ne_of_gt hs)).neg
+  change ContDiffOn ℝ ∞ (fun s : ℝ => -(capRadius (2 / s) / s)) (Ioi 0) at h
+  exact h
+
+lemma eventually_capRadialScaleFun_eq :
+    ∀ᶠ s in 𝓝[>] (0 : ℝ), capRadialScaleFun s = -capRadius 2 := by
+  rw [eventually_nhdsWithin_iff]
+  filter_upwards [Iic_mem_nhds (by norm_num : (0 : ℝ) < 8 / 7)] with s hs hpos
+  rw [capRadialScaleFun, capRadius_two_div_of_le_eight_sevenths hpos hs,
+    mul_div_cancel_right₀ _ (ne_of_gt hpos)]
 
 lemma contDiff_capRadialMap : ContDiff ℝ ∞ capRadialMap := by
-  rw [contDiff_iff_contDiffAt]
-  intro v
-  by_cases hv : v = 0
-  · subst hv
-    have hev : capRadialMap =ᶠ[𝓝 (0 : E3)] (fun _ : E3 => -(capRadius 2)) • (id : E3 → E3) := by
-      filter_upwards [Metric.ball_mem_nhds (0 : E3) (by norm_num : (0 : ℝ) < 8 / 7)]
-        with w hw
-      rw [Metric.mem_ball, dist_zero_right] at hw
-      exact capRadialMap_eqOn_closedBall (le_of_lt hw)
-    exact (contDiffAt_const.smul contDiffAt_id).congr_of_eventuallyEq hev
-  · exact (contDiffAt_capRadialScale hv).neg.smul contDiffAt_id
+  have h := DifferentialGeometry.Analysis.contDiff_radialMap (E := SphereUnitFilling.E3)
+    (h := capRadialScaleFun) (c := -capRadius 2)
+    contDiffOn_capRadialScaleFun eventually_capRadialScaleFun_eq
+  have hfun : (fun v : SphereUnitFilling.E3 => capRadialScaleFun ‖v‖ • v) = capRadialMap := by
+    funext v
+    exact (capRadialMap_eq_smul v).symm
+  rwa [hfun] at h
 
-lemma norm_capRadialMap {v : E3} (hv : 0 < ‖v‖) :
+lemma contDiffAt_capRadialScale {v : SphereUnitFilling.E3} (hv : v ≠ 0) : ContDiffAt ℝ ∞ capRadialScale v := by
+  have hmap : ContDiffAt ℝ ∞ capRadialMap v := contDiff_capRadialMap.contDiffAt
+  have heq : capRadialScale =ᶠ[𝓝 v] fun w : SphereUnitFilling.E3 => -⟪w, capRadialMap w⟫_ℝ / ‖w‖ ^ 2 := by
+    filter_upwards [isOpen_ne.mem_nhds hv] with w hw
+    rw [capRadialMap, real_inner_smul_right, inner_self_eq_norm_sq_to_K]
+    field_simp [norm_ne_zero_iff.mpr hw]
+    norm_num
+  have hcont : ContDiffAt ℝ ∞ (fun w : SphereUnitFilling.E3 => -⟪w, capRadialMap w⟫_ℝ / ‖w‖ ^ 2) v := by
+    refine ContDiffAt.div ?_ ?_ (pow_ne_zero 2 (norm_ne_zero_iff.mpr hv))
+    · exact (contDiffAt_id.inner ℝ hmap).neg
+    · exact (contDiffAt_id.norm ℝ hv).pow 2
+  exact hcont.congr_of_eventuallyEq heq
+
+lemma norm_capRadialMap {v : SphereUnitFilling.E3} (hv : 0 < ‖v‖) :
     ‖capRadialMap v‖ = capRadius (2 / ‖v‖) := by
   have hc : 0 ≤ capRadius (2 / ‖v‖) / ‖v‖ :=
     div_nonneg (le_of_lt (capRadius_pos _)) (le_of_lt hv)
   rw [capRadialMap, capRadialScale, norm_smul, norm_neg, Real.norm_eq_abs, abs_of_nonneg hc]
   field_simp
 
-lemma norm_capRadialMap_le_one {v : E3} (hv : 0 < ‖v‖) (h2 : ‖v‖ ≤ 2) :
+lemma norm_capRadialMap_le_one {v : SphereUnitFilling.E3} (hv : 0 < ‖v‖) (h2 : ‖v‖ ≤ 2) :
     ‖capRadialMap v‖ ≤ 1 := by
   rw [norm_capRadialMap hv]
   refine capRadius_le_one ?_
   rw [le_div_iff₀ hv]
   linarith
 
-lemma capRadialMap_two_smul {z : E3} (hz : ‖z‖ = 1) : capRadialMap ((2 : ℝ) • z) = -z := by
+lemma capRadialMap_two_smul {z : SphereUnitFilling.E3} (hz : ‖z‖ = 1) : capRadialMap ((2 : ℝ) • z) = -z := by
   have hnorm : ‖(2 : ℝ) • z‖ = 2 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2), hz, mul_one]
   have htwo : (2 : ℝ) / 2 = 1 := by norm_num
   rw [capRadialMap, capRadialScale, hnorm, htwo, capRadius_one]
   module
 
-lemma capRadialMap_two_div_smul {z : E3} (hz : ‖z‖ = 1) {ρ : ℝ} (h1 : 1 ≤ ρ) :
+lemma capRadialMap_two_div_smul {z : SphereUnitFilling.E3} (hz : ‖z‖ = 1) {ρ : ℝ} (h1 : 1 ≤ ρ) :
     capRadialMap ((2 / ρ) • z) = -(capRadius ρ) • z := by
   have hpos : 0 < ρ := by linarith
   have hnorm : ‖(2 / ρ) • z‖ = 2 / ρ := by
@@ -225,14 +242,14 @@ lemma capRadialMap_two_div_smul {z : E3} (hz : ‖z‖ = 1) {ρ : ℝ} (h1 : 1 �
   congr 1
   field_simp
 
-lemma capRadialMap_two_div_smul_of_le {z : E3} (hz : ‖z‖ = 1) {ρ : ℝ} (h1 : 1 ≤ ρ)
+lemma capRadialMap_two_div_smul_of_le {z : SphereUnitFilling.E3} (hz : ‖z‖ = 1) {ρ : ℝ} (h1 : 1 ≤ ρ)
     (h2 : ρ ≤ 3 / 2) : capRadialMap ((2 / ρ) • z) = (ρ - 2) • z := by
   rw [capRadialMap_two_div_smul hz h1, capRadius_of_le h1 h2]
   congr 1
   ring
 
 lemma capRadialMap_surjOn :
-    SurjOn capRadialMap (Metric.closedBall (0 : E3) 2) (Metric.closedBall (0 : E3) 1) := by
+    SurjOn capRadialMap (Metric.closedBall (0 : SphereUnitFilling.E3) 2) (Metric.closedBall (0 : SphereUnitFilling.E3) 1) := by
   intro w hw
   rw [Metric.mem_closedBall, dist_zero_right] at hw
   rcases eq_or_lt_of_le (norm_nonneg w) with h0 | h0
@@ -256,7 +273,7 @@ lemma capRadialMap_surjOn :
     · rw [capRadialMap_two_div_smul hz hρ, hρw]
       rw [← neg_smul, smul_smul, neg_mul_neg, mul_inv_cancel₀ (ne_of_gt h0), one_smul]
 
-lemma capRadialMap_injOn : InjOn capRadialMap (Metric.closedBall (0 : E3) 2) := by
+lemma capRadialMap_injOn : InjOn capRadialMap (Metric.closedBall (0 : SphereUnitFilling.E3) 2) := by
   intro v hv v' hv' heq
   rw [Metric.mem_closedBall, dist_zero_right] at hv hv'
   rcases eq_or_lt_of_le (norm_nonneg v) with h0 | h0
@@ -273,7 +290,7 @@ lemma capRadialMap_injOn : InjOn capRadialMap (Metric.closedBall (0 : E3) 2) := 
       have hzero : ‖capRadialMap v‖ = 0 := by rw [heq]; simp [capRadialMap]
       rw [norm_capRadialMap h0] at hzero
       exact absurd hzero (ne_of_gt (capRadius_pos _))
-    · have hdec : ∀ u : E3, capRadialMap u = -(capRadius (2 / ‖u‖)) • (‖u‖⁻¹ • u) := by
+    · have hdec : ∀ u : SphereUnitFilling.E3, capRadialMap u = -(capRadius (2 / ‖u‖)) • (‖u‖⁻¹ • u) := by
         intro u
         rw [capRadialMap, capRadialScale, smul_smul]
         congr 1
@@ -293,7 +310,7 @@ lemma capRadialMap_injOn : InjOn capRadialMap (Metric.closedBall (0 : E3) 2) := 
           have h := heq
           rw [hdec v, hdec v', hnorm] at h
           exact h
-        exact smul_right_injective (M := E3)
+        exact smul_right_injective (M := SphereUnitFilling.E3)
           (neg_ne_zero.mpr (ne_of_gt (capRadius_pos _))) hkey
       calc v = ‖v‖ • (‖v‖⁻¹ • v) := by rw [smul_smul, mul_inv_cancel₀ (ne_of_gt h0), one_smul]
         _ = ‖v‖ • (‖v'‖⁻¹ • v') := by rw [hcancel]
@@ -301,7 +318,7 @@ lemma capRadialMap_injOn : InjOn capRadialMap (Metric.closedBall (0 : E3) 2) := 
         _ = v' := by rw [hs, mul_inv_cancel₀ (ne_of_gt h0'), one_smul]
 
 lemma capRadialMap_image_closedBall :
-    capRadialMap '' Metric.closedBall (0 : E3) 2 = Metric.closedBall (0 : E3) 1 := by
+    capRadialMap '' Metric.closedBall (0 : SphereUnitFilling.E3) 2 = Metric.closedBall (0 : SphereUnitFilling.E3) 1 := by
   refine Set.eq_of_subset_of_subset ?_ ?_
   · rintro w ⟨v, hv, rfl⟩
     rw [Metric.mem_closedBall, dist_zero_right] at hv ⊢
@@ -313,4 +330,4 @@ lemma capRadialMap_image_closedBall :
   · intro w hw
     exact capRadialMap_surjOn hw
 
-end DifferentialGeometry.Topology.SphereUnitFilling
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum

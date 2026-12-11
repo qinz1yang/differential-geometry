@@ -1,19 +1,24 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+module
 
-/-!
-# CM5.b with segment input (LFR21 G3 hinge part)
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-For a complete finite-regularity metric `g : C^{r+1}` (`2 ≤ r`) with `sec_g ≥ 0`, whose length
-distance is the ambient distance (`hnorm`):
-
-* `comparisonAngle_le_arccos_of_segments_finite`: two unit-speed metric segments `c₁ : [0, a] → M`,
-  `c₂ : [0, b] → M` from `o` are radial geodesics `t ↦ exp_o (t u)`, `t ↦ exp_o (t v)` with
-  `|u| = |v| = 1` (CM2.a, `exists_expMap_eq_of_segment`), and
-  `comparisonAngle a b d(c₁ a, c₂ b) ≤ arccos g_o(u, v)` (CM5.b);
-* `comparisonAngle_le_arccos_of_points_finite`: the same for three points `o, y, z`, with the
-  minimizing radial geodesics of CM2.b (`exists_unit_segment_expMap`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -22,7 +27,7 @@ noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -33,14 +38,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **CM5.b, segment input** (LFR21 G3 hinge part): two unit-speed metric segments from `o` are
-radial geodesics with unit initial directions `u, v`, and the Euclidean comparison angle of their
-endpoints is at most the Riemannian angle `arccos g_o(u, v)`. -/
 theorem comparisonAngle_le_arccos_of_segments_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -75,9 +77,6 @@ theorem comparisonAngle_le_arccos_of_segments_finite
   · rw [hA, hB]
     exact comparisonAngle_le_arccos_inner_finite g hr1 hnorm _ u v ha hb hu hv' hminA hminB hsec
 
-/-- **CM5.b for three points**: from `o` to `y ≠ o` and `z ≠ o` run minimizing radial geodesics
-with unit initial directions `u, v`, and the Euclidean comparison angle of the triangle at `o` is at
-most `arccos g_o(u, v)`. -/
 theorem comparisonAngle_le_arccos_of_points_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -100,4 +99,24 @@ theorem comparisonAngle_le_arccos_of_points_finite
   rw [hyu, hzv] at h
   exact ⟨u, v, hu, hv, hyu, hzv, h⟩
 
-end DifferentialGeometry.Geometry.FiniteComparison
+theorem inner_le_cos_comparisonAngle_of_points_of_three_le
+    (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    {o y z : M} (hy : y ≠ o) (hz : z ≠ o) :
+    ∃ u v : E, g.inner o u u = 1 ∧ g.inner o v v = 1 ∧
+      g.expMap (⟨o, dist o y • u⟩ : TangentBundle I M) = y ∧
+      g.expMap (⟨o, dist o z • v⟩ : TangentBundle I M) = z ∧
+      g.inner o u v ≤ Real.cos (comparisonAngle (dist o y) (dist o z) (dist y z)) := by
+  obtain ⟨u, v, hu, hv, hyu, hzv, h⟩ :=
+    comparisonAngle_le_arccos_of_points_finite (r := 2) g le_rfl hnorm hsec hy hz
+  refine ⟨u, v, hu, hv, hyu, hzv, ?_⟩
+  have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g o u v
+  rw [hu, hv, Real.sqrt_one, mul_one] at hcs
+  obtain ⟨hlo, hhi⟩ := abs_le.mp hcs
+  calc g.inner o u v = Real.cos (Real.arccos (g.inner o u v)) := (Real.cos_arccos hlo hhi).symm
+    _ ≤ Real.cos (comparisonAngle (dist o y) (dist o z) (dist y z)) :=
+      Real.cos_le_cos_of_nonneg_of_le_pi (comparisonAngle_mem_Icc _ _ _).1
+        (Real.arccos_le_pi _) h
+
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

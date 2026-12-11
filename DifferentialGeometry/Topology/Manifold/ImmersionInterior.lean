@@ -1,7 +1,23 @@
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -43,7 +59,7 @@ theorem isLocalDiffeomorphAt_of_isInteriorPoint_of_injective_mfderiv
       ((hg.contMDiffAt (c.open_target.mem_nhds (c.map_source hxc))).mdifferentiableAt
         (by simp)).hasMFDerivAt
   have hcomp := (c.isLocalDiffeomorphAt I 𝓘(ℝ, E) ∞ hxc).comp J M hloc
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := g ∘ c) _ hcomp
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := g ∘ c) _ hcomp
   filter_upwards [c.open_source.mem_nhds hxc] with y hy
   change f y = f (c.symm (c y))
   exact congrArg f (c.left_inv' hy).symm

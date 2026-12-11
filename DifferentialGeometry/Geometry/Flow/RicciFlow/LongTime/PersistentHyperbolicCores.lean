@@ -1,23 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology Set
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set
 open Manifold
 open scoped Manifold ContDiff ENNReal
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-
-structure PersistentModelPatch {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (α : ℝ → ℝ)
+structure PersistentModelPatch {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (T : ℝ) (α : ℝ → ℝ)
     (domain : ℝ → TopologicalSpace.Opens H.Carrier)
     (f : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier)
     (t₀ : ℝ) (x₀ : H.Carrier) where
@@ -53,8 +54,8 @@ structure PersistentModelPatch {P : OrientedThreeStage.{u}} {g : P.Metric}
     let v := mfderiv (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) track (t, x) (1, 0);
     (history.stageMetric (history.activeStage t) t).inner (track (t, x)) v v < α t ^ 2 / t
 
-structure PersistentHyperbolicCores {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) where
+structure PersistentHyperbolicCores {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) where
   count : ℕ
   model : Fin count → FiniteVolumeHyperbolicModel.{u}
   start : ℝ
@@ -85,16 +86,16 @@ structure PersistentHyperbolicCores {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ p ∈ riemannianBallOf h (model i).basepoint (accuracy t)⁻¹,
         tensor0SFiberNorm h p (2 + k) (iteratedMetricCovariantDerivative h 2 error k p) < accuracy t
   thick_covered : ∀ t (ht : start ≤ t) (p : (postStage F.observation t).Carrier) (r : ℝ),
-    0 < r → curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (start_pos.trans_le ht))
+    0 < r → CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (start_pos.trans_le ht))
       (postMetric F.observation t)) p = ENNReal.ofReal r →
-    ENNReal.ofReal (accuracy t * r ^ 3) ≤ ballVolume
+    ENNReal.ofReal (accuracy t * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume
       (scaleMetric t⁻¹ (inv_pos.mpr (start_pos.trans_le ht)) (postMetric F.observation t)) p r →
     ∃ i, p ∈ map i t ht '' riemannianBallOf (model i).metric (model i).basepoint (accuracy t)⁻¹
   static_patches : ∀ i t, start ≤ t → ∀ x, x ∈ domain i t →
     Nonempty (PersistentModelPatch F (model i) start accuracy (domain i) (map i) t x)
 
-def hasPersistentHyperbolicCores {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : GC.Interface.RawSurgery P g) (K : ℕ) : Prop :=
+def hasPersistentHyperbolicCores {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) : Prop :=
   Nonempty (PersistentHyperbolicCores F K)
 
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

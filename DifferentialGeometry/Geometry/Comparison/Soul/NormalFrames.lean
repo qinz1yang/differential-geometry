@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -6,14 +11,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold BigOperators
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Algebra
 
@@ -22,12 +26,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private instance tangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
-
 def normalSpace (g : SmoothRiemannianMetric I M) (S : Set M) (x : M) :
     Submodule ℝ (TangentSpace I x) :=
-  (sliceTangent I S x).dualAnnihilator.comap (metricFlatLinear (I := I) g x)
+  (sliceTangent I S x).dualAnnihilator.comap (DifferentialGeometry.Geometry.Metric.metricFlatLinear (I := I) g x)
 
 omit [FiniteDimensional ℝ E] in
 @[simp] theorem mem_normalSpace_iff (g : SmoothRiemannianMetric I M)
@@ -35,28 +36,28 @@ omit [FiniteDimensional ℝ E] in
     v ∈ normalSpace (I := I) g S x ↔
       ∀ w ∈ sliceTangent I S x, g.inner x v w = 0 := by
   simp only [normalSpace, Submodule.mem_comap, Submodule.mem_dualAnnihilator,
-    metricFlatLinear_apply]
+    DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
 
 def normalFlatEquiv (g : SmoothRiemannianMetric I M) (S : Set M) (x : M) :
     normalSpace (I := I) g S x ≃ₗ[ℝ] (sliceTangent I S x).dualAnnihilator where
-  toFun v := ⟨metricFlatMap (I := I) g x v, v.property⟩
-  invFun a := ⟨(metricFlatMap (I := I) g x).symm a, by
-    change metricFlatMap (I := I) g x ((metricFlatMap (I := I) g x).symm a) ∈
+  toFun v := ⟨DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x v, v.property⟩
+  invFun a := ⟨(DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x).symm a, by
+    change DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x ((DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x).symm a) ∈
       (sliceTangent I S x).dualAnnihilator
     simpa only [LinearEquiv.apply_symm_apply] using a.property⟩
   left_inv v := by
     apply Subtype.ext
-    exact (metricFlatMap (I := I) g x).symm_apply_apply v
+    exact (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x).symm_apply_apply v
   right_inv a := by
     apply Subtype.ext
-    exact (metricFlatMap (I := I) g x).apply_symm_apply a
+    exact (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x).apply_symm_apply a
   map_add' v w := by
     apply Subtype.ext
-    exact map_add (metricFlatMap (I := I) g x)
+    exact map_add (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x)
       (v : TangentSpace I x) (w : TangentSpace I x)
   map_smul' c v := by
     apply Subtype.ext
-    exact map_smul (metricFlatMap (I := I) g x) c (v : TangentSpace I x)
+    exact map_smul (DifferentialGeometry.Geometry.Metric.metricFlatMap (I := I) g x) c (v : TangentSpace I x)
 
 theorem finrank_sliceTangent_add_normalSpace (g : SmoothRiemannianMetric I M)
     (S : Set M) (x : M) :
@@ -88,14 +89,12 @@ theorem sliceTangent_inf_normalSpace (g : SmoothRiemannianMetric I M)
   intro v hv
   exact eq_zero_of_mem_sliceTangent_of_mem_normalSpace (I := I) g hv.1 hv.2
 
-
 theorem sliceTangent_sup_normalSpace (g : SmoothRiemannianMetric I M)
     (S : Set M) (x : M) :
     sliceTangent I S x ⊔ normalSpace (I := I) g S x = ⊤ := by
   apply Submodule.eq_top_of_disjoint
   · exact (finrank_sliceTangent_add_normalSpace (I := I) g S x).ge
   · rw [disjoint_iff, sliceTangent_inf_normalSpace (I := I) g S x]
-
 
 def normalFrameSynthesis (g : SmoothRiemannianMetric I M)
     {m : ℕ} (F : Fin m → M → ℝ) (x : M) :
@@ -106,12 +105,10 @@ def normalFrameSynthesis (g : SmoothRiemannianMetric I M)
   map_smul' a c := by
     simp only [Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum, RingHom.id_apply]
 
-
 @[simp] theorem normalFrameSynthesis_apply (g : SmoothRiemannianMetric I M)
     {m : ℕ} (F : Fin m → M → ℝ) (x : M) (c : Fin m → ℝ) :
     normalFrameSynthesis (I := I) g F x c =
       ∑ i, c i • gradFun (I := I) g (F i) x := rfl
-
 
 def normalFramePairing (g : SmoothRiemannianMetric I M)
     {m : ℕ} (F : Fin m → M → ℝ) (x : M) :
@@ -132,7 +129,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 theorem normalFramePairing_synthesis (g : SmoothRiemannianMetric I M)
     {m : ℕ} (F : Fin m → M → ℝ) (x : M) (c : Fin m → ℝ) :
@@ -155,8 +151,7 @@ namespace IsSliceDefiningFamilyOn
 variable {g : SmoothRiemannianMetric I M} {C : Set M} {m : ℕ}
   {F : Fin m → M → ℝ} {W : Set M}
 
-
-theorem synthesis_mem_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.synthesis_mem_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) (c : Fin m → ℝ) :
     normalFrameSynthesis (I := I) g F x c ∈
       normalSpace (I := I) g (maxSliceLocus I C) x := by
@@ -167,7 +162,7 @@ theorem synthesis_mem_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C F
   intro i _
   rw [map_smul, smul_eq_mul, g.symm, (hfam.mem_iff x hxW hxN w).mp hw i, mul_zero]
 
-theorem gram_injective (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.gram_injective (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) :
     Function.Injective (Matrix.toLin' (sliceGram (I := I) g F x)) := by
   rw [← LinearMap.ker_eq_bot]
@@ -185,21 +180,18 @@ theorem gram_injective (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     (hfam.synthesis_mem_normalSpace hxW hxN c)
   exact hfam.indep x hxW hxN c hz
 
-
-def gramEquiv (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+def _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.gramEquiv (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) :
     (Fin m → ℝ) ≃ₗ[ℝ] (Fin m → ℝ) :=
   LinearEquiv.ofBijective (Matrix.toLin' (sliceGram (I := I) g F x))
     ⟨hfam.gram_injective hxW hxN,
       LinearMap.injective_iff_surjective.1 (hfam.gram_injective hxW hxN)⟩
 
-
-@[simp] theorem gramEquiv_apply (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+@[simp] theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.gramEquiv_apply (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) (c : Fin m → ℝ) :
     hfam.gramEquiv hxW hxN c = Matrix.toLin' (sliceGram (I := I) g F x) c := rfl
 
-
-theorem synthesis_gramEquiv_symm_pairing
+theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.synthesis_gramEquiv_symm_pairing
     (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C)
     (v : normalSpace (I := I) g (maxSliceLocus I C) x) :
@@ -226,7 +218,7 @@ theorem synthesis_gramEquiv_symm_pairing
   exact (sub_eq_zero.mp
     (eq_zero_of_mem_sliceTangent_of_mem_normalSpace (I := I) g ht hn)).symm
 
-def normalEquiv (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+def _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.normalEquiv (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) :
     (Fin m → ℝ) ≃ₗ[ℝ] normalSpace (I := I) g (maxSliceLocus I C) x where
   toFun c := ⟨normalFrameSynthesis (I := I) g F x c,
@@ -247,29 +239,25 @@ def normalEquiv (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     apply Subtype.ext
     exact map_smul (normalFrameSynthesis (I := I) g F x) a c
 
-
-def normalBasis (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+def _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.normalBasis (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) :
     Module.Basis (Fin m) ℝ (normalSpace (I := I) g (maxSliceLocus I C) x) :=
   (Pi.basisFun ℝ (Fin m)).map (hfam.normalEquiv hxW hxN)
 
-
-@[simp] theorem normalBasis_coe (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+@[simp] theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.normalBasis_coe (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) (i : Fin m) :
     ((hfam.normalBasis hxW hxN i) : TangentSpace I x) =
       gradFun (I := I) g (F i) x := by
   classical
-  simp [normalBasis, normalEquiv, normalFrameSynthesis, Pi.basisFun_apply]
+  simp [IsSliceDefiningFamilyOn.normalBasis, IsSliceDefiningFamilyOn.normalEquiv, normalFrameSynthesis, Pi.basisFun_apply]
 
-
-theorem normalEquiv_symm_apply (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.normalEquiv_symm_apply (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C)
     (v : normalSpace (I := I) g (maxSliceLocus I C) x) :
     (hfam.normalEquiv hxW hxN).symm v =
       (hfam.gramEquiv hxW hxN).symm (normalFramePairing (I := I) g F x v) := rfl
 
-
-theorem card_eq_finrank_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.card_eq_finrank_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
     {x : M} (hxW : x ∈ W) (hxN : x ∈ maxSliceLocus I C) :
     m = Module.finrank ℝ (normalSpace (I := I) g (maxSliceLocus I C) x) := by
   simpa only [Fintype.card_fin] using
@@ -277,7 +265,7 @@ theorem card_eq_finrank_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C
 
 end IsSliceDefiningFamilyOn
 
-private def matrixContinuousMap (m : ℕ) :
+def matrixContinuousMap (m : ℕ) :
     (Fin m → Fin m → ℝ) →ₗ[ℝ] ((Fin m → ℝ) →L[ℝ] (Fin m → ℝ)) where
   toFun A := (Matrix.toLin' A).toContinuousLinearMap
   map_add' A B := by
@@ -300,7 +288,7 @@ def normalGramInverse (g : SmoothRiemannianMetric I M)
     (Fin m → ℝ) →L[ℝ] (Fin m → ℝ) :=
   ContinuousLinearMap.inverse (normalGramOperator (I := I) g F x)
 
-theorem IsSliceDefiningFamilyOn.normalGramInverse_apply
+theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.normalGramInverse_apply
     {g : SmoothRiemannianMetric I M} {C : Set M} {m : ℕ}
     {F : Fin m → M → ℝ} {W : Set M}
     (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
@@ -325,7 +313,7 @@ private theorem inner_contMDiff_of_sections
       (b := id) g.contMDiff hY hZ
   intro x
   have hx := happ x
-  rw [Bundle.contMDiffAt_totalSpace] at hx
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hx
   exact hx.2
 
 theorem normalGramOperator_contMDiff [I.Boundaryless]
@@ -335,17 +323,17 @@ theorem normalGramOperator_contMDiff [I.Boundaryless]
       (normalGramOperator (I := I) g F) := by
   have hgrad : ∀ i, ContMDiff I I.tangent ∞
       (T% fun x => gradFun (I := I) g (F i) x) :=
-    fun i => gradFun_contMDiff_total_section (I := I) g (hF i)
+    fun i => gradFun_contMDiff_total (I := I) g (hF i)
   have hG : ContMDiff I 𝓘(ℝ, Fin m → Fin m → ℝ) ∞
       (fun x i j => sliceGram (I := I) g F x i j) := by
-    apply contMDiff_pi_space.2
+    apply contMDiff_pi_module_iff.2
     intro i
-    apply contMDiff_pi_space.2
+    apply contMDiff_pi_module_iff.2
     intro j
     exact inner_contMDiff_of_sections (I := I) g (hgrad i) (hgrad j)
   exact (matrixContinuousMap m).toContinuousLinearMap.contMDiff.comp hG
 
-theorem IsSliceDefiningFamilyOn.normalGramInverse_contMDiffAt [I.Boundaryless]
+theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.normalGramInverse_contMDiffAt [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {C : Set M} {m : ℕ}
     {F : Fin m → M → ℝ} {W : Set M}
     (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
@@ -357,7 +345,7 @@ theorem IsSliceDefiningFamilyOn.normalGramInverse_contMDiffAt [I.Boundaryless]
   exact hinv.contDiffAt_map_inverse.contMDiffAt.comp x
     (normalGramOperator_contMDiff (I := I) g hfam.contMDiff x)
 
-theorem IsSliceDefiningFamilyOn.normalCoordinates_contMDiffAt [I.Boundaryless]
+theorem _root_.DifferentialGeometry.Geometry.Comparison.IsSliceDefiningFamilyOn.normalCoordinates_contMDiffAt [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {C : Set M} {m : ℕ}
     {F : Fin m → M → ℝ} {W : Set M}
     (hfam : IsSliceDefiningFamilyOn (I := I) g C F W)
@@ -368,10 +356,10 @@ theorem IsSliceDefiningFamilyOn.normalCoordinates_contMDiffAt [I.Boundaryless]
         (normalFramePairing (I := I) g F y (V y))) x := by
   have hp : ContMDiff I 𝓘(ℝ, Fin m → ℝ) ∞
       (fun y => normalFramePairing (I := I) g F y (V y)) := by
-    apply contMDiff_pi_space.2
+    apply contMDiff_pi_module_iff.2
     intro i
     exact inner_contMDiff_of_sections (I := I) g
-      (gradFun_contMDiff_total_section (I := I) g (hfam.contMDiff i)) hV
+      (gradFun_contMDiff_total (I := I) g (hfam.contMDiff i)) hV
   exact (hfam.normalGramInverse_contMDiffAt hxW hxN).clm_apply (hp x)
 
 end DefiningFamily
@@ -390,7 +378,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem exists_smooth_normal_frame
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    {S : Set M} (hconv : IsTotallyConvex (I := I) g S)
+    {S : Set M} (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S)
     (hboundary : relBoundary I S = ∅) {x : M} (hx : x ∈ S) :
     ∃ (m : ℕ) (F : Fin m → M → ℝ) (W : Set M),
       x ∈ W ∧ IsSliceDefiningFamilyOn (I := I) g S F W ∧
@@ -408,7 +396,7 @@ theorem exists_smooth_normal_frame
     (isEmbeddedSlice_of_relBoundary_eq_empty hEnorm hconv hboundary) hx] at hdim
   refine ⟨m, F, W, hxW, hfam, hdim, ?_, ?_⟩
   · intro i
-    exact gradFun_contMDiff_total_section (I := I) g (hfam.contMDiff i)
+    exact gradFun_contMDiff_total (I := I) g (hfam.contMDiff i)
   · intro y hyW hyS
     have hyN : y ∈ maxSliceLocus I S := by rwa [hN]
     have hb := hfam.normalBasis_coe hyW hyN
@@ -421,6 +409,6 @@ theorem exists_smooth_normal_frame
 
 end LocalSoulFrame
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

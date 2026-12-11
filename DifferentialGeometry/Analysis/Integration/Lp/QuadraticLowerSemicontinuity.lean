@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import Mathlib.Analysis.Normed.Module.DoubleDual
-import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,6 +32,40 @@ private theorem norm_bounded_of_tendsto_dual {Y : Type*}
     change ‖NormedSpace.inclusionInDoubleDualLi ℝ (u n)‖ ≤ D at hn
     simpa only [LinearIsometry.norm_map] using hn
   exact ⟨D, (norm_nonneg (u 0)).trans (hb 0), hb⟩
+
+private theorem integral_quadratic_sub_expand
+    (B : P → X →L[ℝ] X →L[ℝ] ℝ)
+    (hB : ∀ x y, AEStronglyMeasurable (fun t => B t x y) μ)
+    {C : ℝ} (hC : ∀ᵐ t ∂μ, ‖B t‖ ≤ C)
+    (u u₀ : Lp X 2 μ) :
+    ∫ t, B t ((u - u₀) t) ((u - u₀) t) ∂μ =
+      ∫ t, B t (u t) (u t) ∂μ -
+        ((∫ t, B t (u₀ t) (u t) ∂μ) +
+          (∫ t, B t (u t) (u₀ t) ∂μ) -
+          ∫ t, B t (u₀ t) (u₀ t) ∂μ) := by
+  have hi (v w : Lp X 2 μ) :
+      Integrable (fun t => B t (v t) (w t)) μ :=
+    integrable_bilinear_of_apply_aestronglyMeasurable B hB hC
+      (Lp.memLp v) (Lp.memLp w)
+  calc
+    ∫ t, B t ((u - u₀) t) ((u - u₀) t) ∂μ =
+        ∫ t, B t (u t) (u t) - B t (u₀ t) (u t) -
+          B t (u t) (u₀ t) + B t (u₀ t) (u₀ t) ∂μ := by
+      apply integral_congr_ae
+      filter_upwards [Lp.coeFn_sub u u₀] with t ht
+      simp only [ht, Pi.sub_apply, map_sub, sub_apply]
+      ring
+    _ = ∫ t, B t (u t) (u t) ∂μ -
+        ((∫ t, B t (u₀ t) (u t) ∂μ) +
+          (∫ t, B t (u t) (u₀ t) ∂μ) -
+          ∫ t, B t (u₀ t) (u₀ t) ∂μ) := by
+      have hab := integral_sub (hi u u) (hi u₀ u)
+      have habc := integral_sub ((hi u u).sub (hi u₀ u)) (hi u u₀)
+      have habcd := integral_add
+        (((hi u u).sub (hi u₀ u)).sub (hi u u₀)) (hi u₀ u₀)
+      simp only [Pi.sub_apply] at habc habcd
+      rw [habcd, habc, hab]
+      ring
 
 def integralBilinearLpRight (B : P → X →L[ℝ] X →L[ℝ] ℝ)
     (hB : ∀ x y, AEStronglyMeasurable (fun t => B t x y) μ)
@@ -94,8 +132,6 @@ theorem tendsto_integral_bilinear_of_weak
   simpa only [integralBilinearLpRight, ContinuousLinearMap.coe_mk',
     LinearMap.coe_mk, AddHom.coe_mk, sub_add_cancel, zero_add] using herr.add hfixed
 
-
-
 theorem isBoundedUnder_integral_quadratic_of_weak
     (B : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ)
     (hB : ∀ n x y, AEStronglyMeasurable (fun t => B n t x y) μ)
@@ -151,32 +187,11 @@ theorem integral_quadratic_le_liminf_of_weak
   have hr : Tendsto r atTop (𝓝 q₀) := by
     simpa only [ContinuousLinearMap.flip_apply, add_sub_cancel_left] using
       (hleft.add hright).sub hfixed
-  have hi (n) (v w : Lp X 2 μ) :=
-    integrable_bilinear_of_apply_aestronglyMeasurable (B n) (hB n) (hC n)
-      (Lp.memLp v) (Lp.memLp w)
   have hrq (n) : r n ≤ q n := by
     have hn : 0 ≤ ∫ t, B n t ((u n - u₀) t) ((u n - u₀) t) ∂μ :=
       integral_nonneg_of_ae ((hpos n).mono fun t ht => ht _)
-    have heq : (∫ t, B n t ((u n - u₀) t) ((u n - u₀) t) ∂μ) = q n - r n := by
-      calc
-        _ = ∫ t, B n t (u n t) (u n t) - B n t (u₀ t) (u n t) -
-            B n t (u n t) (u₀ t) + B n t (u₀ t) (u₀ t) ∂μ := by
-          apply integral_congr_ae
-          filter_upwards [Lp.coeFn_sub (u n) u₀] with t ht
-          simp only [ht, Pi.sub_apply, map_sub, sub_apply]
-          ring
-        _ = q n - r n := by
-          have hab := integral_sub (hi n (u n) (u n)) (hi n u₀ (u n))
-          have habc := integral_sub ((hi n (u n) (u n)).sub (hi n u₀ (u n)))
-            (hi n (u n) u₀)
-          have habcd := integral_add
-            (((hi n (u n) (u n)).sub (hi n u₀ (u n))).sub (hi n (u n) u₀))
-            (hi n u₀ u₀)
-          simp only [Pi.sub_apply] at habc habcd
-          rw [habcd, habc, hab]
-          dsimp only [q, r]
-          ring
-    rw [heq] at hn
+    rw [integral_quadratic_sub_expand (B n) (hB n) (hC n) (u n) u₀] at hn
+    dsimp only [q, r] at hn ⊢
     linarith
   have hbound : ∀ᶠ n in atTop, ∀ᵐ t ∂μ, ‖B n t‖ ≤ 1 + C₀ := by
     filter_upwards [hconv 1 zero_lt_one] with n hn
@@ -211,7 +226,6 @@ namespace MeasureTheory
 variable {P X : Type*} [MeasurableSpace P] {μ : Measure P}
   [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-
 private theorem norm_integral_dual_apply_le
     (W : Lp (X →L[ℝ] ℝ) 2 μ) (u : Lp X 2 μ) :
     ‖∫ t, W t (u t) ∂μ‖ ≤ ‖W‖ * ‖u‖ := by
@@ -225,7 +239,6 @@ private theorem norm_integral_dual_apply_le
     (fun _ _ => aestronglyMeasurable_const) zero_le_one
     (Eventually.of_forall fun _ => hB) W u
   simpa only [one_mul, B, ContinuousLinearMap.flip_apply, ContinuousLinearMap.apply_apply] using h
-
 
 theorem tendsto_integral_bilinear_of_weak_of_ae_tendsto
     (B : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ) (B₀ : P → X →L[ℝ] X →L[ℝ] ℝ)
@@ -291,7 +304,6 @@ theorem tendsto_integral_bilinear_of_weak_of_ae_tendsto
     LinearMap.coe_mk, AddHom.coe_mk,
     sub_add_cancel, zero_add] using herr.add hfixed
 
-
 theorem integral_quadratic_le_liminf_of_weak_of_ae_tendsto
     (B : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ) (B₀ : P → X →L[ℝ] X →L[ℝ] ℝ)
     (hB : ∀ n, AEStronglyMeasurable (B n) μ)
@@ -330,32 +342,11 @@ theorem integral_quadratic_le_liminf_of_weak_of_ae_tendsto
   have hr : Tendsto r atTop (𝓝 q₀) := by
     simpa only [ContinuousLinearMap.flip_apply, add_sub_cancel_left] using
       (hleft.add hright).sub hfixed
-  have hi (n) (v w : Lp X 2 μ) :=
-    integrable_bilinear_of_apply_aestronglyMeasurable (B n) (hBapply n) (hC n)
-      (Lp.memLp v) (Lp.memLp w)
   have hrq (n) : r n ≤ q n := by
     have hn : 0 ≤ ∫ t, B n t ((u n - u₀) t) ((u n - u₀) t) ∂μ :=
       integral_nonneg_of_ae ((hpos n).mono fun t ht => ht _)
-    have heq : (∫ t, B n t ((u n - u₀) t) ((u n - u₀) t) ∂μ) = q n - r n := by
-      calc
-        _ = ∫ t, B n t (u n t) (u n t) - B n t (u₀ t) (u n t) -
-            B n t (u n t) (u₀ t) + B n t (u₀ t) (u₀ t) ∂μ := by
-          apply integral_congr_ae
-          filter_upwards [Lp.coeFn_sub (u n) u₀] with t ht
-          simp only [ht, Pi.sub_apply, map_sub, sub_apply]
-          ring
-        _ = q n - r n := by
-          have hab := integral_sub (hi n (u n) (u n)) (hi n u₀ (u n))
-          have habc := integral_sub ((hi n (u n) (u n)).sub (hi n u₀ (u n)))
-            (hi n (u n) u₀)
-          have habcd := integral_add
-            (((hi n (u n) (u n)).sub (hi n u₀ (u n))).sub (hi n (u n) u₀))
-            (hi n u₀ u₀)
-          simp only [Pi.sub_apply] at habc habcd
-          rw [habcd, habc, hab]
-          dsimp only [q, r]
-          ring
-    rw [heq] at hn
+    rw [integral_quadratic_sub_expand (B n) (hBapply n) (hC n) (u n) u₀] at hn
+    dsimp only [q, r] at hn ⊢
     linarith
   obtain ⟨D, hD⟩ := isBoundedUnder_integral_quadratic_of_weak B hBapply
     (Eventually.of_forall hC) u u₀ hu

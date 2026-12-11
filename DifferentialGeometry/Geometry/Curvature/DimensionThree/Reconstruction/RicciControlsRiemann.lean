@@ -1,21 +1,19 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Calculus.CovariantDerivative
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNormBound
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -24,7 +22,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
-
 
 def ricciDiag3 (l1 l2 l3 : Real) (i j : Fin 3) : Real :=
   if i = j then
@@ -39,7 +36,6 @@ def standardRmDiag3 (l1 l2 l3 : Real)
     + delta3 j l * ricciDiag3 l1 l2 l3 i k
     - (1 / 2 : Real) * ricciEigenScalar3 l1 l2 l3 *
         (delta3 i k * delta3 j l - delta3 i l * delta3 j k)
-
 
 def standardRmNormSq3
     (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real) : Real :=
@@ -75,7 +71,7 @@ private theorem sum_fin_four_fun {α : Type*} [AddCommMonoid α]
       exact fin4SlotsEquiv.left_inv I0
     rw [hslot]
 
-private theorem prod_delta3_slots4_eq_ite
+theorem prod_delta3_eq_ite
     (I0 J0 : Fin 4 -> Fin 3) :
     (∏ a : Fin 4, delta3 (I0 a) (J0 a)) =
       if I0 = J0 then 1 else 0 := by
@@ -105,7 +101,7 @@ private theorem sum_delta3_slots4_contract
   classical
   apply Finset.sum_congr rfl
   intro I0 _
-  simp [prod_delta3_slots4_eq_ite, pow_two]
+  simp [prod_delta3_eq_ite, pow_two]
 
 def RicciDiagAt
     (Ric : Tensor02At (I := I) (M := M) x)
@@ -115,90 +111,7 @@ def RicciDiagAt
     forall i j : Fin 3,
       ricciCompAt (I := I) basis Ric i j = ricciDiag3 l1 l2 l3 i j
 
-theorem ricciEigen3
-    (g : SmoothRiemannianMetric I M)
-    (Ric : Tensor02At (I := I) (M := M) x)
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (hsymm : RicciSymAt (I := I) Ric) :
-    exists basis : Module.Basis (Fin 3) Real (TangentSpace I x),
-      exists l1 l2 l3 : Real,
-        OrthonormalBasisAt (I := I) g x basis /\
-        RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
-          l1 l2 l3 basis := by
-  classical
-  let D := (tangentMetricData (I := I) g x).metric
-  let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
-      D.toCore
-  let : InnerProductSpace Real (TangentSpace I x) :=
-    @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
-  let T := ricciEndAt (I := I) g Ric
-  have hT : T.IsSymmetric := by
-    intro X Y
-    rw [MetricFiberData.toCore_inner D (T X) Y,
-      MetricFiberData.toCore_inner D X (T Y)]
-    change g.inner x (T X) Y = g.inner x X (T Y)
-    calc
-      g.inner x (T X) Y = Ric (vec2 X Y) := by
-        exact ricciEnd_inner (I := I) g Ric X Y
-      _ = Ric (vec2 Y X) := hsymm X Y
-      _ = g.inner x (T Y) X := by
-        exact (ricciEnd_inner (I := I) g Ric Y X).symm
-      _ = g.inner x X (T Y) := by
-        exact g.symm x (T Y) X
-  let ob := hT.eigenvectorBasis hdim
-  let basis : Module.Basis (Fin 3) Real (TangentSpace I x) := ob.toBasis
-  let l1 : Real := hT.eigenvalues hdim 0
-  let l2 : Real := hT.eigenvalues hdim 1
-  let l3 : Real := hT.eigenvalues hdim 2
-  refine ⟨basis, l1, l2, l3, ?_, ?_⟩
-  · intro i j
-    have hinner :
-        Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
-    have hob := ob.inner_eq_ite i j
-    change g.inner x (basis i) (basis j) = delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
-      (basis i) (basis j)]
-    change D.inner (basis i) (basis j) = delta3 i j
-    change D.inner (ob i) (ob j) = delta3 i j
-    rw [← hinner]
-    simpa [delta3] using hob
-  · constructor
-    · rfl
-    · intro i j
-      have heig := hT.apply_eigenvectorBasis hdim i
-      have hcomp :
-          Ric (vec2 (basis i) (basis j)) =
-            hT.eigenvalues hdim i * delta3 i j := by
-        calc
-          Ric (vec2 (basis i) (basis j)) =
-              g.inner x (T (basis i)) (basis j) := by
-                exact (ricciEnd_inner (I := I) g Ric (basis i) (basis j)).symm
-          _ = g.inner x ((hT.eigenvalues hdim i) • basis i) (basis j) := by
-                change g.inner x (T (ob i)) (ob j) =
-                  g.inner x ((hT.eigenvalues hdim i) • ob i) (ob j)
-                rw [heig]
-                rfl
-          _ = hT.eigenvalues hdim i * delta3 i j := by
-                have horth :
-                    g.inner x (basis i) (basis j) = delta3 i j := by
-                  change g.inner x (ob i) (ob j) = delta3 i j
-                  have hinner :
-                      Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-                    MetricFiberData.toCore_inner D (ob i) (ob j)
-                  have hob := ob.inner_eq_ite i j
-                  rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
-                    (ob i) (ob j)]
-                  change D.inner (ob i) (ob j) = delta3 i j
-                  rw [← hinner]
-                  simpa [delta3] using hob
-                simp [horth]
-      fin_cases i <;> fin_cases j <;>
-        simpa [ricciCompAt_apply, ricciDiag3, l1, l2, l3, delta3] using hcomp
-
-theorem ricciEigen3_ordered
+private theorem ricciEigen3_core
     (g : SmoothRiemannianMetric I M)
     (Ric : Tensor02At (I := I) (M := M) x)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
@@ -210,7 +123,7 @@ theorem ricciEigen3_ordered
         RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
           l1 l2 l3 basis := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
@@ -220,8 +133,8 @@ theorem ricciEigen3_ordered
   let T := ricciEndAt (I := I) g Ric
   have hT : T.IsSymmetric := by
     intro X Y
-    rw [MetricFiberData.toCore_inner D (T X) Y,
-      MetricFiberData.toCore_inner D X (T Y)]
+    rw [DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (T X) Y,
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D X (T Y)]
     change g.inner x (T X) Y = g.inner x X (T Y)
     calc
       g.inner x (T X) Y = Ric (vec2 X Y) := by
@@ -240,10 +153,10 @@ theorem ricciEigen3_ordered
     intro i j
     have hinner :
         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
     have hob := ob.inner_eq_ite i j
     change g.inner x (basis i) (basis j) = delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x)
       (basis i) (basis j)]
     change D.inner (basis i) (basis j) = delta3 i j
     change D.inner (ob i) (ob j) = delta3 i j
@@ -273,10 +186,10 @@ theorem ricciEigen3_ordered
                   change g.inner x (ob i) (ob j) = delta3 i j
                   have hinner :
                       Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-                    MetricFiberData.toCore_inner D (ob i) (ob j)
+                    DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
                   have hob := ob.inner_eq_ite i j
-                  rw [← TangentMetricData.inner_eq
-                    (tangentMetricData (I := I) g x) (ob i) (ob j)]
+                  rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+                    (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) (ob i) (ob j)]
                   change D.inner (ob i) (ob j) = delta3 i j
                   rw [← hinner]
                   simpa [delta3] using hob
@@ -291,6 +204,33 @@ theorem ricciEigen3_ordered
     exact hT.eigenvalues_antitone hdim (by decide : (1 : Fin 3) <= 2)
   exact ⟨basis, l1, l2, l3, horth, h21, h32, hdiag⟩
 
+theorem ricciEigen3
+    (g : SmoothRiemannianMetric I M)
+    (Ric : Tensor02At (I := I) (M := M) x)
+    (hdim : Module.finrank Real (TangentSpace I x) = 3)
+    (hsymm : RicciSymAt (I := I) Ric) :
+    exists basis : Module.Basis (Fin 3) Real (TangentSpace I x),
+      exists l1 l2 l3 : Real,
+        OrthonormalBasisAt (I := I) g x basis /\
+        RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
+          l1 l2 l3 basis := by
+  rcases ricciEigen3_core (I := I) g Ric hdim hsymm with
+    ⟨basis, l1, l2, l3, horth, _h21, _h32, hdiag⟩
+  exact ⟨basis, l1, l2, l3, horth, hdiag⟩
+
+theorem ricciEigen3_ordered
+    (g : SmoothRiemannianMetric I M)
+    (Ric : Tensor02At (I := I) (M := M) x)
+    (hdim : Module.finrank Real (TangentSpace I x) = 3)
+    (hsymm : RicciSymAt (I := I) Ric) :
+    exists basis : Module.Basis (Fin 3) Real (TangentSpace I x),
+      exists l1 l2 l3 : Real,
+        OrthonormalBasisAt (I := I) g x basis /\
+        l2 <= l1 /\ l3 <= l2 /\
+        RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
+          l1 l2 l3 basis := by
+  exact ricciEigen3_core (I := I) g Ric hdim hsymm
+
 theorem ricciEigenBasis3
     (g : SmoothRiemannianMetric I M)
     (Ric : Tensor02At (I := I) (M := M) x)
@@ -303,198 +243,24 @@ theorem ricciEigenBasis3
         RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
           l1 l2 l3 basis /\
         0 <= l1 /\ 0 <= l2 /\ 0 <= l3 := by
-  classical
-  let D := (tangentMetricData (I := I) g x).metric
-  let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
-      D.toCore
-  let : InnerProductSpace Real (TangentSpace I x) :=
-    @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
-  let T := ricciEndAt (I := I) g Ric
-  have hT : T.IsSymmetric := by
-    intro X Y
-    rw [MetricFiberData.toCore_inner D (T X) Y,
-      MetricFiberData.toCore_inner D X (T Y)]
-    change g.inner x (T X) Y = g.inner x X (T Y)
-    calc
-      g.inner x (T X) Y = Ric (vec2 X Y) := by
-        exact ricciEnd_inner (I := I) g Ric X Y
-      _ = Ric (vec2 Y X) := hsymm X Y
-      _ = g.inner x (T Y) X := by
-        exact (ricciEnd_inner (I := I) g Ric Y X).symm
-      _ = g.inner x X (T Y) := by
-        exact g.symm x (T Y) X
-  let ob := hT.eigenvectorBasis hdim
-  let basis : Module.Basis (Fin 3) Real (TangentSpace I x) := ob.toBasis
-  let l1 : Real := hT.eigenvalues hdim 0
-  let l2 : Real := hT.eigenvalues hdim 1
-  let l3 : Real := hT.eigenvalues hdim 2
-  refine ⟨basis, l1, l2, l3, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i j
-    have hinner :
-        Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
-    have hob := ob.inner_eq_ite i j
-    change g.inner x (basis i) (basis j) = delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
-      (basis i) (basis j)]
-    change D.inner (basis i) (basis j) = delta3 i j
-    change D.inner (ob i) (ob j) = delta3 i j
-    rw [← hinner]
-    simpa [delta3] using hob
-  · constructor
-    · rfl
-    · intro i j
-      have heig := hT.apply_eigenvectorBasis hdim i
-      have hcomp :
-          Ric (vec2 (basis i) (basis j)) =
-            hT.eigenvalues hdim i * delta3 i j := by
-        calc
-          Ric (vec2 (basis i) (basis j)) =
-              g.inner x (T (basis i)) (basis j) := by
-                exact (ricciEnd_inner (I := I) g Ric (basis i) (basis j)).symm
-          _ = g.inner x ((hT.eigenvalues hdim i) • basis i) (basis j) := by
-                change g.inner x (T (ob i)) (ob j) =
-                  g.inner x ((hT.eigenvalues hdim i) • ob i) (ob j)
-                rw [heig]
-                rfl
-          _ = hT.eigenvalues hdim i * delta3 i j := by
-                have horth :
-                    g.inner x (basis i) (basis j) = delta3 i j := by
-                  change g.inner x (ob i) (ob j) = delta3 i j
-                  have hinner :
-                      Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-                    MetricFiberData.toCore_inner D (ob i) (ob j)
-                  have hob := ob.inner_eq_ite i j
-                  rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
-                    (ob i) (ob j)]
-                  change D.inner (ob i) (ob j) = delta3 i j
-                  rw [← hinner]
-                  simpa [delta3] using hob
-                simp [horth]
-      fin_cases i <;> fin_cases j <;>
-        simpa [ricciCompAt_apply, ricciDiag3, l1, l2, l3, delta3] using hcomp
-  · have hdiag :
-        RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
-          l1 l2 l3 basis := by
-      constructor
-      · rfl
-      · intro i j
-        have heig := hT.apply_eigenvectorBasis hdim i
-        have hcomp :
-            Ric (vec2 (basis i) (basis j)) =
-              hT.eigenvalues hdim i * delta3 i j := by
-          calc
-            Ric (vec2 (basis i) (basis j)) =
-                g.inner x (T (basis i)) (basis j) := by
-                  exact (ricciEnd_inner (I := I) g Ric (basis i) (basis j)).symm
-            _ = g.inner x ((hT.eigenvalues hdim i) • basis i) (basis j) := by
-                  change g.inner x (T (ob i)) (ob j) =
-                    g.inner x ((hT.eigenvalues hdim i) • ob i) (ob j)
-                  rw [heig]
-                  rfl
-            _ = hT.eigenvalues hdim i * delta3 i j := by
-                  have horth :
-                      g.inner x (basis i) (basis j) = delta3 i j := by
-                    change g.inner x (ob i) (ob j) = delta3 i j
-                    have hinner :
-                        Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-                      MetricFiberData.toCore_inner D (ob i) (ob j)
-                    have hob := ob.inner_eq_ite i j
-                    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
-                      (ob i) (ob j)]
-                    change D.inner (ob i) (ob j) = delta3 i j
-                    rw [← hinner]
-                    simpa [delta3] using hob
-                  simp [horth]
-        fin_cases i <;> fin_cases j <;>
-          simpa [ricciCompAt_apply, ricciDiag3, l1, l2, l3, delta3] using hcomp
-    have h00 := hdiag.2 0 0
+  rcases ricciEigen3_core (I := I) g Ric hdim hsymm with
+    ⟨basis, l1, l2, l3, horth, _h21, _h32, hdiag⟩
+  refine ⟨basis, l1, l2, l3, horth, hdiag, ?_, ?_, ?_⟩
+  · have h00 := hdiag.2 0 0
     have hnon := hnonneg (basis 0)
     rw [ricciCompAt_apply] at h00
     rw [h00] at hnon
-    simpa [ricciDiag3, l1] using hnon
-  · have hdiag :
-        RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
-          l1 l2 l3 basis := by
-      constructor
-      · rfl
-      · intro i j
-        have heig := hT.apply_eigenvectorBasis hdim i
-        have hcomp :
-            Ric (vec2 (basis i) (basis j)) =
-              hT.eigenvalues hdim i * delta3 i j := by
-          calc
-            Ric (vec2 (basis i) (basis j)) =
-                g.inner x (T (basis i)) (basis j) := by
-                  exact (ricciEnd_inner (I := I) g Ric (basis i) (basis j)).symm
-            _ = g.inner x ((hT.eigenvalues hdim i) • basis i) (basis j) := by
-                  change g.inner x (T (ob i)) (ob j) =
-                    g.inner x ((hT.eigenvalues hdim i) • ob i) (ob j)
-                  rw [heig]
-                  rfl
-            _ = hT.eigenvalues hdim i * delta3 i j := by
-                  have horth :
-                      g.inner x (basis i) (basis j) = delta3 i j := by
-                    change g.inner x (ob i) (ob j) = delta3 i j
-                    have hinner :
-                        Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-                      MetricFiberData.toCore_inner D (ob i) (ob j)
-                    have hob := ob.inner_eq_ite i j
-                    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
-                      (ob i) (ob j)]
-                    change D.inner (ob i) (ob j) = delta3 i j
-                    rw [← hinner]
-                    simpa [delta3] using hob
-                  simp [horth]
-        fin_cases i <;> fin_cases j <;>
-          simpa [ricciCompAt_apply, ricciDiag3, l1, l2, l3, delta3] using hcomp
+    simpa [ricciDiag3] using hnon
+  · have h11 := hdiag.2 1 1
     have hnon := hnonneg (basis 1)
-    have h11 := hdiag.2 1 1
     rw [ricciCompAt_apply] at h11
     rw [h11] at hnon
-    simpa [ricciDiag3, l2] using hnon
-  · have hdiag :
-        RicciDiagAt (I := I) Ric (ricciEigenScalar3 l1 l2 l3)
-          l1 l2 l3 basis := by
-      constructor
-      · rfl
-      · intro i j
-        have heig := hT.apply_eigenvectorBasis hdim i
-        have hcomp :
-            Ric (vec2 (basis i) (basis j)) =
-              hT.eigenvalues hdim i * delta3 i j := by
-          calc
-            Ric (vec2 (basis i) (basis j)) =
-                g.inner x (T (basis i)) (basis j) := by
-                  exact (ricciEnd_inner (I := I) g Ric (basis i) (basis j)).symm
-            _ = g.inner x ((hT.eigenvalues hdim i) • basis i) (basis j) := by
-                  change g.inner x (T (ob i)) (ob j) =
-                    g.inner x ((hT.eigenvalues hdim i) • ob i) (ob j)
-                  rw [heig]
-                  rfl
-            _ = hT.eigenvalues hdim i * delta3 i j := by
-                  have horth :
-                      g.inner x (basis i) (basis j) = delta3 i j := by
-                    change g.inner x (ob i) (ob j) = delta3 i j
-                    have hinner :
-                        Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-                      MetricFiberData.toCore_inner D (ob i) (ob j)
-                    have hob := ob.inner_eq_ite i j
-                    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
-                      (ob i) (ob j)]
-                    change D.inner (ob i) (ob j) = delta3 i j
-                    rw [← hinner]
-                    simpa [delta3] using hob
-                  simp [horth]
-        fin_cases i <;> fin_cases j <;>
-          simpa [ricciCompAt_apply, ricciDiag3, l1, l2, l3, delta3] using hcomp
+    simpa [ricciDiag3] using hnon
+  · have h22 := hdiag.2 2 2
     have hnon := hnonneg (basis 2)
-    have h22 := hdiag.2 2 2
     rw [ricciCompAt_apply] at h22
     rw [h22] at hnon
-    simpa [ricciDiag3, l3] using hnon
+    simpa [ricciDiag3] using hnon
 
 theorem exists_orthonormalBasisAt
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -513,26 +279,36 @@ theorem metricTrace_eq_ricciEnd
       LinearMap.trace Real (TangentSpace I x)
         (ricciEndAt (I := I) g Ric) := by
   classical
-  let basis : Module.Basis (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
-    Real
-      (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv :
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real := fun k l =>
-    DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-      (I := I) g x k l (extChartAt I x x)
-  have hinv :
-      MetricInverseInBasis (I := I) g x basis gInv := by
-    simpa [basis, gInv] using
-      Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
-        (I := I) g x
-  rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis (I := I) g basis
-    gInv hinv]
-  rw [linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis gInv hinv]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [ricciEnd_inner (I := I) g Ric (basis i) (basis j)]
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
+  let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
+      D.toCore
+  let : InnerProductSpace Real (TangentSpace I x) :=
+    @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
+  let b := stdOrthonormalBasis Real (TangentSpace I x)
+  have hinner (a c : TangentSpace I x) : inner Real a c = g.inner x a c := by
+    change D.inner a c = g.inner x a c
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x) a c
+  have horth : ∀ i j : Fin (Module.finrank Real (TangentSpace I x)),
+      g.inner x (b.toBasis i) (b.toBasis j) = if i = j then 1 else 0 := by
+    intro i j
+    rw [← hinner]
+    exact b.inner_eq_ite i j
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x b.toBasis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal (I := I) g b.toBasis horth
+  rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
+    (I := I) g b.toBasis
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) hinv]
+  rw [LinearMap.trace_eq_sum_inner (ricciEndAt (I := I) g Ric) b]
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.diagonalInvMetric, ite_mul, one_mul, zero_mul,
+    Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [hinner, g.symm x (b i) (ricciEndAt (I := I) g Ric (b i))]
+  simp only [OrthonormalBasis.coe_toBasis]
+  rw [ricciEnd_inner]
 
 theorem metricTrace_pos_of_posDef
     (g : SmoothRiemannianMetric I M)
@@ -542,7 +318,7 @@ theorem metricTrace_pos_of_posDef
       0 < Ric (vec2 (I := I) v v)) :
     0 < DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) g Ric := by
   classical
-  let D := (tangentMetricData (I := I) g x).metric
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g x).metric
   let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
   let : NormedAddCommGroup (TangentSpace I x) :=
     @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _
@@ -616,44 +392,11 @@ private theorem scalar_eq_of_trace_diag
       simp [standardScalar3, h00, h11, h22, ricciEigenScalar3]
     _ = scalar0 := hscalar0.symm
 
-
-omit [FiniteDimensional ℝ E] in
-theorem orthonormal_invBasis3
-    (g : SmoothRiemannianMetric I M)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : OrthonormalBasisAt (I := I) g x basis) :
-    MetricInverseInBasis (I := I) g x basis delta3 := by
-  have h00 : g.inner x (basis 0) (basis 0) = 1 := by
-    simpa [delta3] using horth 0 0
-  have h01 : g.inner x (basis 0) (basis 1) = 0 := by
-    simpa [delta3] using horth 0 1
-  have h02 : g.inner x (basis 0) (basis 2) = 0 := by
-    simpa [delta3] using horth 0 2
-  have h10 : g.inner x (basis 1) (basis 0) = 0 := by
-    simpa [delta3] using horth 1 0
-  have h11 : g.inner x (basis 1) (basis 1) = 1 := by
-    simpa [delta3] using horth 1 1
-  have h12 : g.inner x (basis 1) (basis 2) = 0 := by
-    simpa [delta3] using horth 1 2
-  have h20 : g.inner x (basis 2) (basis 0) = 0 := by
-    simpa [delta3] using horth 2 0
-  have h21 : g.inner x (basis 2) (basis 1) = 0 := by
-    simpa [delta3] using horth 2 1
-  have h22 : g.inner x (basis 2) (basis 2) = 1 := by
-    simpa [delta3] using horth 2 2
-  intro i j
-  constructor <;>
-    fin_cases i <;> fin_cases j <;>
-      simp [delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
-
-
 def sec12Ric3 (l1 l2 l3 : Real) : Real :=
   (l1 + l2 - l3) / 2
 
-
 def sec13Ric3 (l1 l2 l3 : Real) : Real :=
   (l1 + l3 - l2) / 2
-
 
 def sec23Ric3 (l1 l2 l3 : Real) : Real :=
   (l2 + l3 - l1) / 2
@@ -730,7 +473,7 @@ theorem standardRmNormSq3_at
   simp_rw [hcomp]
   exact standardRmNormSq3_diag l1 l2 l3
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem coordInner0S_four_delta3_eq_standardRmNormSq3
     {Rm04 : Tensor04At (I := I) (M := M) x}
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)} :
@@ -740,7 +483,7 @@ theorem coordInner0S_four_delta3_eq_standardRmNormSq3
   unfold coordInner0S
   rw [sum_delta3_slots4_contract]
   rw [sum_fin_four_fun]
-  unfold standardRmNormSq3 standardRmCompAt rm04CompAt component0S
+  unfold standardRmNormSq3 standardRmCompAt rm04CompAt TensorField.Coordinates.component0S
     tensor0SComponent DifferentialGeometry.Geometry.Curvature.slots4
   simp [Fin.sum_univ_three]
 
@@ -751,18 +494,11 @@ theorem normSq0S_four_eq_standardRmNormSq3
     (horth : OrthonormalBasisAt (I := I) g x basis) :
     normSq0S (I := I) g x 4 Rm04 =
       standardRmNormSq3 (standardRmCompAt (I := I) basis Rm04) := by
-  have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 :=
     orthonormal_invBasis3 (I := I) g basis horth
   rw [normSq0S_eq_coord (I := I) g x 4 basis delta3 hinv Rm04]
   exact coordInner0S_four_delta3_eq_standardRmNormSq3 (I := I)
 
-private theorem sq_le_of_abs_le {a b : Real} (h : |a| <= b) :
-    a ^ 2 <= b ^ 2 := by
-  rcases abs_le.mp h with ⟨hlo, hhi⟩
-  have hleft : 0 <= b + a := by linarith
-  have hright : 0 <= b - a := by linarith
-  have hprod : 0 <= (b + a) * (b - a) := mul_nonneg hleft hright
-  nlinarith
 
 theorem secAbsLe3
     (l1 l2 l3 : Real) (h1 : 0 <= l1) (h2 : 0 <= l2) (h3 : 0 <= l3) :
@@ -777,27 +513,23 @@ theorem secAbsLe3
   · apply abs_le.mpr
     constructor <;> unfold sec23Ric3 ricciEigenScalar3 <;> nlinarith
 
-theorem rmSqLe100ScalSq3
+theorem riemannNormSq_le_hundred_sq_scalar_sq
     (l1 l2 l3 : Real) (h1 : 0 <= l1) (h2 : 0 <= l2) (h3 : 0 <= l3) :
     rmSecNormSq3 (sec12Ric3 l1 l2 l3) (sec13Ric3 l1 l2 l3)
         (sec23Ric3 l1 l2 l3) <=
       (100 : Real) ^ 2 * ricciEigenScalar3 l1 l2 l3 ^ 2 := by
-  let R := ricciEigenScalar3 l1 l2 l3
-  rcases secAbsLe3 l1 l2 l3 h1 h2 h3 with ⟨h12, h13, h23⟩
-  have h12sq : sec12Ric3 l1 l2 l3 ^ 2 <= (R / 2) ^ 2 :=
-    sq_le_of_abs_le h12
-  have h13sq : sec13Ric3 l1 l2 l3 ^ 2 <= (R / 2) ^ 2 :=
-    sq_le_of_abs_le h13
-  have h23sq : sec23Ric3 l1 l2 l3 ^ 2 <= (R / 2) ^ 2 :=
-    sq_le_of_abs_le h23
-  have hsum :
-      rmSecNormSq3 (sec12Ric3 l1 l2 l3) (sec13Ric3 l1 l2 l3)
-          (sec23Ric3 l1 l2 l3) <= 4 * (3 * (R / 2) ^ 2) := by
-    unfold rmSecNormSq3
-    nlinarith
-  have hcoarse : 4 * (3 * (R / 2) ^ 2) <= (100 : Real) ^ 2 * R ^ 2 := by
-    nlinarith [sq_nonneg R]
-  exact le_trans hsum hcoarse
+  have hnorm : rmSecNormSq3 (sec12Ric3 l1 l2 l3) (sec13Ric3 l1 l2 l3)
+      (sec23Ric3 l1 l2 l3) =
+      (l1 + l2 - l3) ^ 2 + (l1 + l3 - l2) ^ 2 + (l2 + l3 - l1) ^ 2 := by
+    unfold rmSecNormSq3 sec12Ric3 sec13Ric3 sec23Ric3
+    ring
+  have hsharp := sectional_norm_sq_le_three_mul_scalar_sq l1 l2 l3 h1 h2 h3
+  have hconst : 3 * (l1 + l2 + l3) ^ 2 <=
+      (100 : Real) ^ 2 * (l1 + l2 + l3) ^ 2 := by
+    nlinarith [sq_nonneg (l1 + l2 + l3)]
+  rw [hnorm]
+  unfold ricciEigenScalar3
+  exact le_trans hsharp hconst
 
 omit [FiniteDimensional ℝ E] in
 theorem standardRmNormSq3_at_le
@@ -811,10 +543,28 @@ theorem standardRmNormSq3_at_le
     (hdiag : RicciDiagAt (I := I) Ric scalar l1 l2 l3 basis)
     (h1 : 0 <= l1) (h2 : 0 <= l2) (h3 : 0 <= l3) :
     standardRmNormSq3 (standardRmCompAt (I := I) basis Rm04) <= 100 ^ 2 * scalar ^ 2 := by
-  have hnorm := standardRmNormSq3_at (I := I) htrace hdiag
-  have hscalar : scalar = ricciEigenScalar3 l1 l2 l3 := hdiag.1
-  rw [hnorm, hscalar]
-  exact rmSqLe100ScalSq3 l1 l2 l3 h1 h2 h3
+  have hRic : ∀ i j : Fin 3, ricciDiag3 l1 l2 l3 i j =
+      standardRicci3 (standardRmCompAt (I := I) basis Rm04) i j := by
+    intro i j
+    rw [← hdiag.2 i j, htrace.ricci_trace i j]
+  have hS : ricciEigenScalar3 l1 l2 l3 =
+      standardScalar3 (standardRmCompAt (I := I) basis Rm04) := by
+    rw [← hdiag.1, htrace.scalar_trace]
+  have hpos : ∀ v : Fin 3 → Real, 0 ≤ ∑ i, ∑ j,
+      ricciDiag3 l1 l2 l3 i j * v i * v j := by
+    intro v
+    simp [ricciDiag3, Fin.sum_univ_three]
+    nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2)]
+  have hcomp := sum_sq_le_three_mul_scalar_sq_of_algebraic_curvature
+    htrace.curvature_symmetries (fun i j => ricciDiag3 l1 l2 l3 i j)
+    (ricciEigenScalar3 l1 l2 l3) hRic hS hpos
+  have hle : standardRmNormSq3 (standardRmCompAt (I := I) basis Rm04) ≤
+      3 * ricciEigenScalar3 l1 l2 l3 ^ 2 := by
+    simpa [standardRmNormSq3] using hcomp
+  have h100 : 3 * ricciEigenScalar3 l1 l2 l3 ^ 2 ≤ 100 ^ 2 * scalar ^ 2 := by
+    rw [← hdiag.1]
+    nlinarith [sq_nonneg scalar]
+  exact le_trans hle h100
 
 theorem normSq0S_four_at_le
     {g : SmoothRiemannianMetric I M}
@@ -853,8 +603,7 @@ theorem normSqLeOfRicNonneg
     exact ⟨hscalar, hric⟩
   exact normSq0S_four_at_le (I := I) htrace_basis hdiag h1 h2 h3
 
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem ricciDiagAt_neg
     {Ric : Tensor02At (I := I) (M := M) x}
     {scalar l1 l2 l3 : Real}
@@ -930,7 +679,7 @@ theorem normSqLeOfFirstTrace
   rw [normSq0S_four_eq_standardRmNormSq3 (I := I) htrace_basis.orthonormal]
   have hnorm := standardRmNormSq3_at (I := I) htrace_basis hnegdiag
   rw [hnorm, rmSecNormSq3_neg, hscalar]
-  exact rmSqLe100ScalSq3 l1 l2 l3 h1 h2 h3
+  exact riemannNormSq_le_hundred_sq_scalar_sq l1 l2 l3 h1 h2 h3
 
 theorem normSq_le_of_first_trace_realizations
     {g : SmoothRiemannianMetric I M}
@@ -955,4 +704,66 @@ theorem normSq_le_of_first_trace_realizations
   exact traceDataOfFirst (I := I) horth (hcurv basis horth)
     (hRic basis horth) (hScalar basis horth)
 
+
+theorem scalar_pos_of_ricci_posDef
+    (g0 : SmoothRiemannianMetric I M)
+    (hdim : Module.finrank Real E = 3)
+    (hpos : ∀ x : M, ∀ v : TangentSpace I x, v ≠ 0 →
+      0 < metricRicciAt (I := I) (M := M) g0 x
+        (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) v v)) :
+    ∀ x : M, 0 < metricScalarAt (I := I) (M := M) g0 x := by
+  intro x
+  have hdimx : Module.finrank Real (TangentSpace I x) = 3 := by
+    change Module.finrank Real E = 3
+    exact hdim
+  simpa [metricScalarAt, DifferentialGeometry.Geometry.Curvature.metricScalarAt] using
+    (DifferentialGeometry.Geometry.Curvature.metricTrace_pos_of_posDef
+      (I := I) (M := M) g0 (metricRicciAt (I := I) (M := M) g0 x)
+      hdimx (hpos x))
+
+theorem scalarRealizesRicciTraceAt_delta3 {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
+    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
+    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis) :
+    DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I)
+      (DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I) g Ric)
+      Ric DifferentialGeometry.Geometry.Curvature.delta3 basis := by
+  classical
+  have hinv :
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+        DifferentialGeometry.Geometry.Curvature.delta3 :=
+    DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
+  unfold DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt
+  rw [DifferentialGeometry.Geometry.Operator.metricTracePair0SAt_eq_sum_basis
+    (I := I) g basis DifferentialGeometry.Geometry.Curvature.delta3 hinv Ric]
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem scalar_eq_of_scalarRealizesRicciTraceAt_of_ricciDiagAt {x : M}
+    {Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x}
+    {scalar scalar0 l1 l2 l3 : Real}
+    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
+    (hScalar : DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt
+      (I := I) scalar Ric DifferentialGeometry.Geometry.Curvature.delta3 basis)
+    (hdiag : DifferentialGeometry.Geometry.Curvature.RicciDiagAt
+      (I := I) Ric scalar0 l1 l2 l3 basis) :
+    scalar = scalar0 := by
+  classical
+  rcases hdiag with ⟨hscalar0, hric⟩
+  have h00 :
+      Ric (DifferentialGeometry.Geometry.Curvature.vec2 (basis 0) (basis 0)) = l1 := by
+    simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply,
+      DifferentialGeometry.Geometry.Curvature.ricciDiag3] using hric 0 0
+  have h11 :
+      Ric (DifferentialGeometry.Geometry.Curvature.vec2 (basis 1) (basis 1)) = l2 := by
+    simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply,
+      DifferentialGeometry.Geometry.Curvature.ricciDiag3] using hric 1 1
+  have h22 :
+      Ric (DifferentialGeometry.Geometry.Curvature.vec2 (basis 2) (basis 2)) = l3 := by
+    simpa [DifferentialGeometry.Geometry.Curvature.ricciCompAt_apply,
+      DifferentialGeometry.Geometry.Curvature.ricciDiag3] using hric 2 2
+  rw [hScalar, hscalar0]
+  rw [Fin.sum_univ_three]
+  simp [DifferentialGeometry.Geometry.Curvature.delta3, h00, h11, h22,
+    DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3]
 end DifferentialGeometry.Geometry.Curvature

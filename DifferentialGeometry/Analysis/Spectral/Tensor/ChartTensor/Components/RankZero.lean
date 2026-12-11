@@ -1,20 +1,25 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SlotCorrectionComponent
-import DifferentialGeometry.Tensor.RSTensor.RankZero
-open DifferentialGeometry.Geometry.Curvature
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SlotCorrectionComponent
+public import DifferentialGeometry.Geometry.TensorField.RankZero
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+public section
+
+
+section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components
 
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -27,9 +32,9 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 theorem scalar0_raw_eq
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0)
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source) :
-    tensorChartComponentRaw (I := I) (M := M) g 0 0 S α
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g 0 0 S α
         Fin.elim0 Fin.elim0 x =
-      TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection x := by
+      Coordinates.Field.TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection x := by
   classical
   rw [tensorChartComponentRaw_eq_chartFrame (I := I) (M := M)
     g 0 0 S α hx Fin.elim0 Fin.elim0]
@@ -46,7 +51,7 @@ theorem scalar0_raw_eq
       ContinuousMultilinearMap.constOfIsEmpty_apply]
   rw [hunit]
   have hone :
-      Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
+      Coordinates.Field.Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
           (I := I) (M := M) (∞ : WithTop ℕ∞) x =
         (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 0 x).symm
           (ContinuousMultilinearMap.constOfIsEmpty ℝ
@@ -56,10 +61,10 @@ theorem scalar0_raw_eq
     intro v
     rw [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply,
       ContinuousLinearEquiv.apply_symm_apply, ContinuousMultilinearMap.constOfIsEmpty_apply]
-    exact Tensor0SField.one0_apply (𝕜 := ℝ) (E := E) (H := H)
+    exact Coordinates.Field.Tensor0SField.one0_apply (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) (∞ : WithTop ℕ∞) x v
-  rw [TensorRSField.scalar0, Tensor0SField.toScalarField,
-    TensorRSField.rs0_apply, hone, Tensor0SSpace.toModel,
+  rw [Coordinates.Field.TensorRSField.scalar0, Coordinates.Field.Tensor0SField.toScalarField,
+    Coordinates.Field.TensorRSField.rs0_apply, hone, Tensor0SSpace.toModel,
     tensor0SSpace_continuousLinearEquiv_apply]
   exact congrArg
     (S.toSection x
@@ -68,7 +73,7 @@ theorem scalar0_raw_eq
           (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))))
     (Subsingleton.elim _ _)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components

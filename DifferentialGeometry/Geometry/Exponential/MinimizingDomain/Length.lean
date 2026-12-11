@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+module
+
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff ENNReal Manifold
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
-open Variation Geodesic
+namespace DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve DifferentialGeometry.Geometry.Comparison.Variation.Curve
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -26,7 +29,7 @@ theorem arcLength_expMap_smul
     _ = ∫ _t in (0 : ℝ)..L, Real.sqrt (g.inner p u u) := by
       apply intervalIntegral.integral_congr
       intro t ht
-      exact congrArg Real.sqrt (inner_curveVelocity_expMap_smul (I := I) g p u (hseg t ht))
+      exact congrArg Real.sqrt (GaussLemma.inner_curveVelocity_expMap_smul (I := I) g p u (hseg t ht))
     _ = L * Real.sqrt (g.inner p u u) := by simp
 
 section
@@ -45,8 +48,8 @@ theorem arcLength_expMap_smul_le_of_le_riemannianEDist
     arcLength (I := I) g (fun t => expMap (I := I) g p (show TangentSpace I p from t • u)) 0 L ≤
       arcLength (I := I) g η 0 L := by
   let : (y : M) → ENormSMulClass ℝ (TangentSpace I y) := fun y => ⟨fun r v => by
-    rw [hEnorm, hEnorm, Real.enorm_eq_ofReal_abs]
-    rw [gInner_smul_self (I := I) g y r v, Real.sqrt_mul (sq_nonneg r),
+    rw [hEnorm, hEnorm, Real.eNorm_eq_ofReal_abs]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g y r v, Real.sqrt_mul (sq_nonneg r),
       Real.sqrt_sq_eq_abs, ENNReal.ofReal_mul (abs_nonneg r)]⟩
   have hd := riemannianEDist_le_arcLength_of_enorm_eq (I := I) g hL hη
     (fun t _ => hEnorm (η t) (mfderiv 𝓘(ℝ, ℝ) I η t (1 : ℝ)))
@@ -80,7 +83,7 @@ private local instance tangentSpaceNormedSpace
     (x : M) : NormedSpace ℝ (TangentSpace I x) := inferInstance
 
 theorem arcLength_expMap_smul_le_of_mem_minimizingDomain
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : E) {L : ℝ} (hL : 0 ≤ L)
     (hmin : L • u ∈ minimizingDomain (I := I) g p)
     {η : ℝ → M} (hη : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Icc 0 L))
@@ -88,7 +91,7 @@ theorem arcLength_expMap_smul_le_of_mem_minimizingDomain
     arcLength (I := I) g (fun t => expMap (I := I) g p (show TangentSpace I p from t • u)) 0 L ≤
       arcLength (I := I) g η 0 L := by
   exact arcLength_expMap_smul_le_of_le_riemannianEDist (I := I) g hEnorm p u hL
-    (minimizingDomain_subset_expDomain (I := I) g p hmin) hmin.le hη hη0 hηL
+    (Basic.minimizingDomain_subset_expDomain (I := I) g p hmin) hmin.le hη hη0 hηL
 end
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length

@@ -3,14 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Covering.EmbeddedProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
+module
+
+public import DifferentialGeometry.Topology.Covering.EmbeddedProjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
+
+public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-open Classical in
 theorem mapOfEq_loopRepresentativeAlong
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x : X} {y : Y} (h : f x = y)
@@ -21,6 +24,7 @@ theorem mapOfEq_loopRepresentativeAlong
   rw [FundamentalGroup.mapOfEq_apply]
   unfold loopRepresentativeAlong basedCircleFundamentalGroupClass
   rw [fundamentalGroupChangeBasepoint_apply, fundamentalGroupChangeBasepoint_apply]
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk
       (((q.trans (circleToPath ⟨γ, rfl⟩)).trans q.symm).map f.continuous) =
     Path.Homotopic.Quotient.mk
@@ -30,7 +34,6 @@ theorem mapOfEq_loopRepresentativeAlong
   rw [Path.map_trans, Path.map_trans, Path.map_symm]
   rfl
 
-open Classical in
 theorem normalSystemLoopConjugacyClass_map_avoids
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x : X} {y : Y} (h : f x = y)
@@ -62,7 +65,6 @@ theorem manifoldComplex_space_subset_ambient (S : NormalSystem E) :
   rw [S.manifold_space]
   exact derivedNeighborhood_space_subset S.ambientComplex S.imageComplex
 
-open Classical in
 theorem DoubleCoverDiagram.complexity_le {S : NormalSystem E} {T : NormalSystem F}
     (R : DoubleCoverDiagram S T) : T.complexity ≤ S.complexity := by
   let _ : Finite S.sourceComplex.faces := S.finite_source.to_subtype
@@ -81,7 +83,6 @@ theorem DoubleCoverDiagram.complexity_le {S : NormalSystem E} {T : NormalSystem 
     S.vertexMap T.vertexMap R.projection hfactor
   simpa only [R.sourceComplex_eq] using h
 
-open Classical in
 theorem DoubleCoverDiagram.exists_projected_disk_of_embedding
     {S : NormalSystem E} {T : NormalSystem F} (R : DoubleCoverDiagram S T)
     (D : NonsingularCell T) {g : EuclideanSpace ℝ (Fin 2) → F}

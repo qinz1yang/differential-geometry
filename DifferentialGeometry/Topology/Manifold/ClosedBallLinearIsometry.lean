@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -56,10 +60,6 @@ theorem mfderiv_closedBallLinearIsometryDiffeomorph_coe (A : E ≃ₗᵢ[ℝ] E)
     (h.contMDiff.mdifferentiable (by simp) _)]
   rw [mfderiv_eq_fderiv, A.toContinuousLinearEquiv.toContinuousLinearMap.fderiv]
   rfl
-
-theorem closedBallLinearIsometryDiffeomorph_isometry (A : E ≃ₗᵢ[ℝ] E) :
-    Isometry (closedBallLinearIsometryDiffeomorph I r h A) :=
-  fun x y => A.toLinearIsometry.isometry x.val y.val
 
 end DifferentialGeometry.Topology.Manifold
 

@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
+
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise
@@ -23,7 +27,7 @@ theorem IsPLBall.image_eq_of_image_frontier_eq {P : Set Plane}
     exact hP.interior_nonempty.image g
   exact (J.eq_closedRegion_of_isCompact_frontier_eq hcompact hboundary hinterior).trans hJ
 
-namespace TriangleMesh
+
 
 theorem isPLBall_triangleCarrier (M : TriangleMesh) (T : M.Triangle) :
     IsPLBall 2 (M.triangleCarrier T.1) := by
@@ -210,6 +214,6 @@ theorem exists_isPLHomeomorphOn_eraseTriangle_restrictTriangles
   rw [hregion]
   exact isPLBall_two_closedRegion J'
 
-end TriangleMesh
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

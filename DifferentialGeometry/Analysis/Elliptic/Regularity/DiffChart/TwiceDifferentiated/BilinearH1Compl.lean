@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.BilinearH1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,23 +10,18 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace DiffTwiceChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -164,7 +160,6 @@ lemma densitySecondDerivOnEuclid_bounded_on_compact
   exact h_max hy
 
 structure DiffTwiceChartBilinearH1ComplData
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) where
   base1 : DiffChartBilinearH1ComplData (I := I) (M := M) g α
   direction2 : Fin (Module.finrank ℝ E)
@@ -281,79 +276,7 @@ structure DiffTwiceChartBilinearH1ComplData
         ∂(volume : Measure EuclN))
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem twice_differentiated_chart_bilinear_identity
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
-    {g : SmoothRiemannianMetric I M} {α : M}
-    (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α)
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramOnEuclid (I := I) g α i j y *
-            D.weakPartialSecondDeriv i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.uChartSecondDeriv y * ψ y
-      ∂(volume : Measure EuclN)) =
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.fChartDeriv2 y * ψ y
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramDerivOnEuclid (I := I) g α i j D.direction2 y *
-            D.weakPartialDeriv2 i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityDerivOnEuclid (I := I) g α D.direction2 y *
-        D.uChartDeriv2 y * ψ y
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityDerivOnEuclid (I := I) g α D.direction2 y *
-        D.fChartDeriv2 y * ψ y
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramDerivOnEuclid (I := I) g α i j D.base1.direction y *
-            D.weakPartialDeriv2 i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramSecondDerivOnEuclid (I := I) g α i j
-              D.base1.direction D.direction2 y *
-            D.base1.base.weakPartial i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densitySecondDerivOnEuclid (I := I) g α
-          D.base1.direction D.direction2 y *
-        D.base1.base.uChart y * ψ y
-      ∂(volume : Measure EuclN)) -
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityDerivOnEuclid (I := I) g α D.base1.direction y *
-        D.base1.base.weakPartial D.direction2 y * ψ y
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densitySecondDerivOnEuclid (I := I) g α
-          D.base1.direction D.direction2 y *
-        D.base1.base.fChart y * ψ y
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityDerivOnEuclid (I := I) g α D.base1.direction y *
-        D.fChartDeriv2 y * ψ y
-      ∂(volume : Measure EuclN)) :=
-  D.twice_differentiated_variational_identity ψ hψ hψ_cs hψ_support
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem differentiated_chart_bilinear_identity_of_twice_differentiated
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -391,7 +314,6 @@ theorem differentiated_chart_bilinear_identity_of_twice_differentiated
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem base_chart_bilinear_identity_of_twice_differentiated
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -414,7 +336,6 @@ theorem base_chart_bilinear_identity_of_twice_differentiated
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem u_chart_second_deriv_isMixedWeakPartial
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α) :
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) D.direction2
@@ -428,7 +349,6 @@ theorem u_chart_second_deriv_isMixedWeakPartial
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weak_partial_second_deriv_isMixedWeakPartial
-    [I.Boundaryless] [T2Space M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α)
     (i : Fin (Module.finrank ℝ E)) :
@@ -467,8 +387,8 @@ noncomputable def chosenSecondPartialWeakPartialDeriv
     (d := Module.finrank ℝ E) 2 l₂ (D₁.weakPartialDeriv i)
     (chartTargetEuclid (I := I) (M := M) α)
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialUChartDeriv_isWeakPartial
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+lemma chosenSecondPartialUChartDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     (h_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
@@ -482,8 +402,8 @@ private lemma chosenSecondPartialUChartDeriv_isWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialFChartDeriv_isWeakPartial
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+lemma chosenSecondPartialFChartDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     (h_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
@@ -497,8 +417,8 @@ private lemma chosenSecondPartialFChartDeriv_isWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialWeakPartialDeriv_isWeakPartial
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+lemma chosenSecondPartialWeakPartialDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     {i : Fin (Module.finrank ℝ E)}
@@ -513,8 +433,8 @@ private lemma chosenSecondPartialWeakPartialDeriv_isWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialUChartDeriv_memLp
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+lemma chosenSecondPartialUChartDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     (h_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
@@ -527,8 +447,8 @@ private lemma chosenSecondPartialUChartDeriv_memLp
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialFChartDeriv_memLp
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+lemma chosenSecondPartialFChartDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     (h_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
@@ -541,8 +461,8 @@ private lemma chosenSecondPartialFChartDeriv_memLp
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialWeakPartialDeriv_memLp
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+lemma chosenSecondPartialWeakPartialDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     {i : Fin (Module.finrank ℝ E)}
@@ -556,25 +476,7 @@ private lemma chosenSecondPartialWeakPartialDeriv_memLp
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma memLp_restrict_of_memLp_chartTarget
-    (α : M)
-    {f : EuclN → ℝ}
-    (hf : MemLp f 2 ((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α)))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp f 2 ((volume : Measure EuclN).restrict K) := by
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have h_eq : ((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α)).restrict K =
-        (volume : Measure EuclN).restrict K := by
-    rw [Measure.restrict_restrict hK_meas]
-    congr 1
-    exact Set.inter_eq_self_of_subset_left hK_in
-  rw [← h_eq]
-  exact hf.restrict K
+
 
 noncomputable def diffTwiceChartBilinearH1ComplDataOfDiff
     {g : SmoothRiemannianMetric I M} {α : M}
@@ -678,34 +580,74 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfDiff
     chosenSecondPartialWeakPartialDeriv_isWeakPartial
       (I := I) (M := M) (h_wpDeriv_memW1p i) l₂
   u_chart_deriv2_locally_memLp := fun _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialUChartDeriv_memLp
-        (I := I) (M := M) h_uDeriv_memW1p l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialUChartDeriv_memLp
+        (I := I) (M := M) h_uDeriv_memW1p l₂).restrict _K
   f_chart_deriv2_locally_memLp := fun _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialFChartDeriv_memLp
-        (I := I) (M := M) h_fDeriv_memW1p l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialFChartDeriv_memLp
+        (I := I) (M := M) h_fDeriv_memW1p l₂).restrict _K
   u_chart_second_deriv_locally_memLp := fun _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialUChartDeriv_memLp
-        (I := I) (M := M) h_uDeriv_memW1p l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialUChartDeriv_memLp
+        (I := I) (M := M) h_uDeriv_memW1p l₂).restrict _K
   weak_partial_deriv2_locally_memLp := fun i _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialWeakPartialDeriv_memLp
-        (I := I) (M := M) (h_wpDeriv_memW1p i) l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialWeakPartialDeriv_memLp
+        (I := I) (M := M) (h_wpDeriv_memW1p i) l₂).restrict _K
   weak_partial_second_deriv_locally_memLp := fun i _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialWeakPartialDeriv_memLp
-        (I := I) (M := M) (h_wpDeriv_memW1p i) l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialWeakPartialDeriv_memLp
+        (I := I) (M := M) (h_wpDeriv_memW1p i) l₂).restrict _K
   twice_differentiated_variational_identity := h_identity
 
 noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
     (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    {u_h : H1Compl g} (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     (h_base_f_chart_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-        (laplacianDomainPow_succ_subset_laplacianDomain
+        (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1 hu_h)).fChart
       (chartTargetEuclid (I := I) (M := M) α))
     (h_once_identity :
@@ -715,54 +657,54 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramOnEuclid (I := I) g α i j y *
-                (chosenSecondPartialChartPushedU
+                (ResidualRegularity.chosenSecondPartialChartPushedU
                   (I := I) (M := M) g α u_h i l₁) y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
           ∂(volume : Measure EuclN)) +
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityOnEuclid (I := I) g α y *
             (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                 (I := I) (M := M) g 1 hu_h)).weakPartial l₁ y * ψ y
           ∂(volume : Measure EuclN)) =
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityOnEuclid (I := I) g α y *
-            chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
+            ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
           ∂(volume : Measure EuclN)) -
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
                 (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-                  (laplacianDomainPow_succ_subset_laplacianDomain
+                  (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                     (I := I) (M := M) g 1 hu_h)).weakPartial i y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
           ∂(volume : Measure EuclN)) -
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityDerivOnEuclid (I := I) g α l₁ y *
             (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                 (I := I) (M := M) g 1 hu_h)).uChart y * ψ y
           ∂(volume : Measure EuclN)) +
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityDerivOnEuclid (I := I) g α l₁ y *
             (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
                 (I := I) (M := M) g 1 hu_h)).fChart y * ψ y
           ∂(volume : Measure EuclN)))
     (h_uDeriv_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-      (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+      (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
         (I := I) (M := M) g α hu_h l₁
         h_base_f_chart_memW1p h_once_identity).uChartDeriv
       (chartTargetEuclid (I := I) (M := M) α))
     (h_fDeriv_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-      (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+      (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
         (I := I) (M := M) g α hu_h l₁
         h_base_f_chart_memW1p h_once_identity).fChartDeriv
       (chartTargetEuclid (I := I) (M := M) α))
     (h_wpDeriv_memW1p : ∀ i,
       DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-        ((diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+        ((ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
           (I := I) (M := M) g α hu_h l₁
           h_base_f_chart_memW1p h_once_identity).weakPartialDeriv i)
         (chartTargetEuclid (I := I) (M := M) α))
@@ -774,7 +716,7 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramOnEuclid (I := I) g α i j y *
                 (chosenSecondPartialWeakPartialDeriv (I := I) (M := M)
-                  (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+                  (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                     (I := I) (M := M) g α hu_h l₁
                     h_base_f_chart_memW1p h_once_identity) i l₂) y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
@@ -782,14 +724,14 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityOnEuclid (I := I) g α y *
             (chosenSecondPartialUChartDeriv (I := I) (M := M)
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity) l₂) y * ψ y
           ∂(volume : Measure EuclN)) =
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityOnEuclid (I := I) g α y *
             (chosenSecondPartialFChartDeriv (I := I) (M := M)
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity) l₂) y * ψ y
           ∂(volume : Measure EuclN)) -
@@ -798,7 +740,7 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
                 (chosenSecondPartialWeakPartialDeriv (I := I) (M := M)
-                  (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+                  (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                     (I := I) (M := M) g α hu_h l₁
                     h_base_f_chart_memW1p h_once_identity) i l₂) y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
@@ -806,14 +748,14 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityDerivOnEuclid (I := I) g α l₂ y *
             (chosenSecondPartialUChartDeriv (I := I) (M := M)
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity) l₂) y * ψ y
           ∂(volume : Measure EuclN)) +
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityDerivOnEuclid (I := I) g α l₂ y *
             (chosenSecondPartialFChartDeriv (I := I) (M := M)
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity) l₂) y * ψ y
           ∂(volume : Measure EuclN)) -
@@ -821,11 +763,11 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramDerivOnEuclid (I := I) g α i j
-                  (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+                  (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                     (I := I) (M := M) g α hu_h l₁
                     h_base_f_chart_memW1p h_once_identity).direction y *
                 (chosenSecondPartialWeakPartialDeriv (I := I) (M := M)
-                  (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+                  (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                     (I := I) (M := M) g α hu_h l₁
                     h_base_f_chart_memW1p h_once_identity) i l₂) y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
@@ -834,64 +776,64 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramSecondDerivOnEuclid (I := I) g α i j
-                  (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+                  (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                     (I := I) (M := M) g α hu_h l₁
                     h_base_f_chart_memW1p h_once_identity).direction l₂ y *
-                (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+                (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                   (I := I) (M := M) g α hu_h l₁
                   h_base_f_chart_memW1p h_once_identity).base.weakPartial i y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
           ∂(volume : Measure EuclN)) -
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densitySecondDerivOnEuclid (I := I) g α
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity).direction l₂ y *
-            (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+            (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
               (I := I) (M := M) g α hu_h l₁
               h_base_f_chart_memW1p h_once_identity).base.uChart y * ψ y
           ∂(volume : Measure EuclN)) -
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityDerivOnEuclid (I := I) g α
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity).direction y *
-            (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+            (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
               (I := I) (M := M) g α hu_h l₁
               h_base_f_chart_memW1p h_once_identity).base.weakPartial l₂ y *
             ψ y
           ∂(volume : Measure EuclN)) +
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densitySecondDerivOnEuclid (I := I) g α
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity).direction l₂ y *
-            (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+            (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
               (I := I) (M := M) g α hu_h l₁
               h_base_f_chart_memW1p h_once_identity).base.fChart y * ψ y
           ∂(volume : Measure EuclN)) +
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityDerivOnEuclid (I := I) g α
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity).direction y *
             (chosenSecondPartialFChartDeriv (I := I) (M := M)
-              (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+              (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
                 (I := I) (M := M) g α hu_h l₁
                 h_base_f_chart_memW1p h_once_identity) l₂) y * ψ y
           ∂(volume : Measure EuclN))) :
     DiffTwiceChartBilinearH1ComplData (I := I) (M := M) g α :=
   diffTwiceChartBilinearH1ComplDataOfDiff (I := I) (M := M)
-    (diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
+    (ResidualRegularity.diffChartBilinearH1ComplDataOfLaplacianDomainPowTwo
       (I := I) (M := M) g α hu_h l₁
       h_base_f_chart_memW1p h_once_identity)
     l₂
     h_uDeriv_memW1p h_fDeriv_memW1p h_wpDeriv_memW1p
     h_twice_identity
 
-end DiffTwiceChartBilinearH1Compl
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated
 
 end

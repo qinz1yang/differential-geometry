@@ -1,24 +1,72 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Complex.Convex
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-/-- A real-angular inward sector contains an ambient neighborhood of its marked
-circle point, after intersecting with the closed disk. The angle is centered at
-that same point, so there is no branch-cut or changed-phase choice. -/
 private theorem exists_neighborhood_in_radial_sector (s₀ : ℝ) {η : ℝ} (hη : 0 < η) :
     ∃ V : Set ℂ, IsOpen V ∧ (diskBoundary (s₀ : loopCircle) : ℂ) ∈ V ∧
       ∀ z ∈ V ∩ Metric.closedBall (0 : ℂ) 1,
@@ -84,7 +132,7 @@ private theorem seam_chart_image_ball_eq_interior
     interior_closedBall (0 : ℂ) one_ne_zero] at h
   exact h
 
-private theorem seam_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
+theorem uniqueMDiffOn_closedHalfDisk_zero_quarter : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
   apply UniqueDiffOn.uniqueMDiffOn
   apply uniqueDiffOn_convex
     ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) (1 / 4)))
@@ -104,8 +152,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- Rank at the original seam point gives an open regular neighborhood, also
-on the outside of the selected patch. -/
 private theorem exists_open_original_rank_neighborhood
     {Q : ℂ → M} (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q (Metric.ball 0 1))
     {a : ℂ} (ha : a ∈ Metric.ball (0 : ℂ) 1)
@@ -138,7 +184,7 @@ private theorem exists_open_original_rank_neighborhood
     exact hd
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-private theorem seam_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
+theorem seam_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
     (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
     (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H z) =
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) G H z) := by
@@ -147,11 +193,6 @@ private theorem seam_mfderivWithin_congr {F G : ℂ → M} {H : Set ℂ}
   simpa only [ContinuousLinearMap.comp_apply] using!
     congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
-/-- One scaled Cayley chart places the literal corrected inner sheet and the
-unchanged original outer sheet in a common regular half-disk. The same selected
-phase point and disk diffeomorphism are retained. Only a genuine preserved
-radial sector is used; the correction annulus is never asserted to be minimal.
--/
 theorem exists_regular_replacement_seam_chart
     (u d qAlt : C(closedDisk, M))
     (hU : DiskSmoothInterior (E := E) u)
@@ -274,7 +315,7 @@ theorem exists_regular_replacement_seam_chart
   have hψvalue {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
       ψ z = D (c (α • z)) := congrArg D (hinverse hz)
   have hHtwo : closedHalfDisk 0 (1 / 4) ⊆ Metric.closedBall (0 : ℂ) 2 :=
-    fun _ hz => Metric.closedBall_subset_closedBall (by norm_num) hz.2
+    fun _ hz => _root_.Metric.closedBall_subset_closedBall (by norm_num) hz.2
   have hHO : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=
     fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩
   have hcDisk {z : ℂ} (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
@@ -339,7 +380,7 @@ theorem exists_regular_replacement_seam_chart
     have hdψ := ψ.mdifferentiableAt (by simp) (hψsource (hHtwo hz))
     have hiComp : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
         (Q ∘ ψ) (closedHalfDisk 0 (1 / 4)) z) := by
-      rw [mfderivWithin_eq_mfderiv (seam_uniqueMDiff z hz) (hdQ.comp z hdψ),
+      rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz) (hdQ.comp z hdψ),
         mfderiv_comp z hdQ hdψ]
       exact (hiQ _ (hψmaps hz)).comp
         ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsource (hHtwo hz))).mfderivToContinuousLinearEquiv
@@ -358,7 +399,7 @@ theorem exists_regular_replacement_seam_chart
     have hdU := (hU.contMDiffAt (Metric.isOpen_ball.mem_nhds (hNin hχrN))).mdifferentiableAt
       (by simp)
     have hdχr := χr.mdifferentiableAt (by simp) (hχrsource (hHtwo hz))
-    rw [mfderivWithin_eq_mfderiv (seam_uniqueMDiff z hz) (hdU.comp z hdχr),
+    rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz) (hdU.comp z hdχr),
       mfderiv_comp z hdU hdχr]
     exact (hNrank _ hχrN).comp
       ((χr.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hχrsource (hHtwo hz))).mfderivToContinuousLinearEquiv
@@ -370,9 +411,9 @@ theorem exists_regular_replacement_seam_chart
   · change e (c (α • (0 : ℂ))) = e p
     rw [smul_zero, Complex.diskBoundaryChart_zero]
   · intro z hz
-    exact hχsource (Metric.closedBall_subset_closedBall (by norm_num) hz)
+    exact hχsource (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz)
   · rintro _ ⟨z, hz, rfl⟩
-    exact hNin (hbuffer (Metric.closedBall_subset_closedBall (by norm_num) hz)).2.1
+    exact hNin (hbuffer (_root_.Metric.closedBall_subset_closedBall (by norm_num) hz)).2.1
   · change ψ 0 = (diskBoundary (t₀ : loopCircle) : ℂ)
     rw [hψvalue hzero, smul_zero, Complex.diskBoundaryChart_zero]
     exact hDpoint

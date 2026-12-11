@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-import DifferentialGeometry.Topology.Manifold.OrientedBallChartMap
+module
+
+public import DifferentialGeometry.Topology.Manifold.OrientedBallChartMap
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
+
+public section
 
 set_option autoImplicit false
-noncomputable section
 
 namespace DifferentialGeometry.Topology
 

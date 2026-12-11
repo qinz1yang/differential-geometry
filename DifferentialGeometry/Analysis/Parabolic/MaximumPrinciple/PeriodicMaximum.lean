@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
+
+public section
 
 open Set Filter
 open scoped Topology
@@ -28,31 +32,29 @@ theorem periodic_le_of_nonpositive_maximum_derivative
         linarith [hmax_deriv x t ht hmax])
   exact fun x t ht => sub_nonneg.mp (h x t ht)
 
-theorem le_csSup_Icc_of_periodic {F : ℝ → ℝ} (hper : ∀ x, F (x + 1) = F x)
-    (hcont : ContinuousOn F (Icc 0 1)) (x : ℝ) :
-    F x ≤ sSup (F '' Icc 0 1) := by
-  have hstep : F x = F (x - ((⌊x⌋ : ℤ) : ℝ)) := by
-    have h := add_int_period (w := fun x _ => F x) (fun x t => hper x) ⌊x⌋
+private theorem periodic_floor_witness {F : ℝ → ℝ} (hper : ∀ x, F (x + 1) = F x)
+    (x : ℝ) :
+    F x = F (x - ((⌊x⌋ : ℤ) : ℝ)) ∧ x - ((⌊x⌋ : ℤ) : ℝ) ∈ Icc (0 : ℝ) 1 := by
+  constructor
+  · have h := add_int_period (w := fun x _ => F x) (fun x t => hper x) ⌊x⌋
       (x - ((⌊x⌋ : ℤ) : ℝ)) 0
     have h5 : x - ((⌊x⌋ : ℤ) : ℝ) + ((⌊x⌋ : ℤ) : ℝ) = x := by ring
     rw [h5] at h
     exact h
-  have hmem : x - ((⌊x⌋ : ℤ) : ℝ) ∈ Icc (0 : ℝ) 1 :=
-    ⟨sub_nonneg.mpr (Int.floor_le x), by have := Int.lt_floor_add_one x; linarith⟩
+  · exact ⟨sub_nonneg.mpr (Int.floor_le x),
+      by have := Int.lt_floor_add_one x; linarith⟩
+
+theorem le_csSup_Icc_of_periodic {F : ℝ → ℝ} (hper : ∀ x, F (x + 1) = F x)
+    (hcont : ContinuousOn F (Icc 0 1)) (x : ℝ) :
+    F x ≤ sSup (F '' Icc 0 1) := by
+  obtain ⟨hstep, hmem⟩ := periodic_floor_witness hper x
   rw [hstep]
   exact le_csSup (isCompact_Icc.image_of_continuousOn hcont).bddAbove ⟨_, hmem, rfl⟩
 
 theorem csInf_Icc_le_of_periodic {F : ℝ → ℝ} (hper : ∀ x, F (x + 1) = F x)
     (hcont : ContinuousOn F (Icc 0 1)) (x : ℝ) :
     sInf (F '' Icc 0 1) ≤ F x := by
-  have hstep : F x = F (x - ((⌊x⌋ : ℤ) : ℝ)) := by
-    have h := add_int_period (w := fun x _ => F x) (fun x t => hper x) ⌊x⌋
-      (x - ((⌊x⌋ : ℤ) : ℝ)) 0
-    have h5 : x - ((⌊x⌋ : ℤ) : ℝ) + ((⌊x⌋ : ℤ) : ℝ) = x := by ring
-    rw [h5] at h
-    exact h
-  have hmem : x - ((⌊x⌋ : ℤ) : ℝ) ∈ Icc (0 : ℝ) 1 :=
-    ⟨sub_nonneg.mpr (Int.floor_le x), by have := Int.lt_floor_add_one x; linarith⟩
+  obtain ⟨hstep, hmem⟩ := periodic_floor_witness hper x
   rw [hstep]
   exact csInf_le (isCompact_Icc.image_of_continuousOn hcont).bddBelow ⟨_, hmem, rfl⟩
 

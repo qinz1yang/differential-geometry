@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-open Set Metric Filter
+open _root_.Metric Filter
 open scoped Topology
 
 variable {X : Type*} {ι : Type*} [MetricSpace X] [Finite ι]
@@ -45,4 +49,4 @@ theorem exists_ball_strut_margin {q : X} {s θ cap : ℝ}
   · intro x hx
     exact hball (by exact (show dist x q < ρ from hx).trans hρr)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

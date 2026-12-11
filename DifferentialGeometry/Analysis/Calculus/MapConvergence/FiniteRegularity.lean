@@ -1,18 +1,23 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Topology Set
 open scoped ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.MapConvergence
 
 section
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem MapCPConvergenceOn.fderiv
+protected theorem MapCPConvergenceOn.fderiv
     {K : Set E} {p : ℕ} {f : ℕ → E → F} {g : E → F}
     (hconv : MapCPConvergenceOn K (p + 1) f g)
     (hf : ∀ᶠ n in atTop, ∀ x ∈ K, ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ (f n) y)
@@ -37,7 +42,6 @@ theorem MapCPConvergenceOn.fderiv
     exact hN n hn (r + 1) (Nat.add_le_add_right hr 1) x hx
   exact eventually_atTop.mp htail
 
-
 theorem finite_fderiv_convergence
     {U L : Set E} (hU : IsOpen U) (hLU : L ⊆ U) (n : ℕ)
     {f : ℕ → E → F} {g : E → F}
@@ -54,4 +58,4 @@ theorem finite_fderiv_convergence
 
 end
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.MapConvergence

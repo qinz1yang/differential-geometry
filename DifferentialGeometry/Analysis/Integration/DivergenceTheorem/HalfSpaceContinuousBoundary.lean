@@ -1,13 +1,17 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Topology.Piecewise
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
+
+public section
 
 set_option autoImplicit false
 
@@ -18,10 +22,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- A compactly supported stress field need only be continuous at the seam.
-Its interior divergence is supplied by an actual continuous extension `D`.
-The boundary flux identity is proved by truncating at positive heights and
-passing to the seam; no derivative regularity at the seam is assumed. -/
 theorem integral_divergence_eq_neg_boundary_of_continuous_extension
     (β : ℝ × ℝ → ℝ × ℝ) (D : ℝ × ℝ → ℝ)
     (hβ : ContinuousOn β (univ ×ˢ Ici 0))
@@ -43,7 +43,7 @@ theorem integral_divergence_eq_neg_boundary_of_continuous_extension
     (hDcont.mono inter_subset_right).integrableOn_compact
       (hβcs.inter_right (isClosed_univ.prod isClosed_Ici))
   have hIKind : IntegrableOn (K.indicator D) H := by
-    apply (integrableOn_indicator_iff hKm).mpr
+    apply (integrableOn_indicator_iff hKm.nullMeasurableSet).mpr
     apply hIK.mono_set
     intro p hp
     refine ⟨hp.1, hp.2.1, ?_⟩
@@ -77,7 +77,7 @@ theorem integral_divergence_eq_neg_boundary_of_continuous_extension
     apply continuousOn_integral_of_compact_support (k := Prod.fst '' K)
       (hβcs.image continuous_fst)
     · exact (hβ.comp (continuous_snd.prodMk continuous_fst).continuousOn
-        (fun p hp => ⟨mem_univ _, hp.1⟩)).snd
+        (fun p hp => by exact ⟨mem_univ _, hp.1⟩)).snd
     · intro a s ha hs
       have hp : (s, a) ∉ tsupport β := fun hp => hs ⟨(s, a), hp, rfl⟩
       rw [image_eq_zero_of_notMem_tsupport hp]

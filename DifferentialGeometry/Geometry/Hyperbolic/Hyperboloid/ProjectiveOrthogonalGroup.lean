@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.ContinuousAction
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,11 +15,11 @@ open scoped Matrix
 
 namespace DifferentialGeometry.Hyperboloid
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open DifferentialGeometry.Hyperbolic (LorVec HUpper lorB tc)
-open DifferentialGeometry.HyperbolicAction (LorGrp matOf poPermHom poMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (LorGrp matOf poPermHom poMulAction)
 
-private def lorentzCoordinates (n : ℕ) :
+def lorentzCoordinates (n : ℕ) :
     LorVec n ≃ₗ[ℝ] ℝ × EuclideanSpace ℝ (Fin n) where
   toFun z := (tc z, WithLp.toLp 2 (fun i => z (Sum.inl i)))
   invFun z := Sum.elim (fun i => z.2 i) (fun _ : Fin 1 => z.1)
@@ -61,13 +65,13 @@ private theorem lorentzCoordinates_upper (n : ℕ) (x : HUpper n) :
     intro i
     exact (hUpperIsometryEquiv_space_apply n x i).symm
 
-private def projectiveUpperIsometry (n : ℕ) (q : PO (n + 1) 1) :
+def projectiveUpperIsometry (n : ℕ) (q : PO (n + 1) 1) :
     HUpper (n + 1) ≃ᵢ HUpper (n + 1) where
   toEquiv := poPermHom (by omega : 1 ≤ n + 1) q
   isometry_toFun := Isometry.of_dist_eq
-    (DifferentialGeometry.HyperbolicAction.po_dist_smul (by omega : 1 ≤ n + 1) q)
+    (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.po_dist_smul (by omega : 1 ≤ n + 1) q)
 
-private def projectiveIsometryHom (n : ℕ) : PO (n + 1) 1 →*
+def projectiveIsometryHom (n : ℕ) : PO (n + 1) 1 →*
     (Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) where
   toFun q := ((hUpperIsometryEquiv (n + 1)).symm.trans
@@ -102,14 +106,14 @@ private theorem projectiveIsometryHom_injective (n : ℕ) :
     Function.Injective (projectiveIsometryHom n) := by
   apply (injective_iff_map_eq_one (projectiveIsometryHom n)).mpr
   intro q hq
-  apply DifferentialGeometry.HyperbolicFaithful.po_smul_eq_one (by omega : 1 ≤ n + 1)
+  apply DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.po_smul_eq_one (by omega : 1 ≤ n + 1)
   intro x
   apply (hUpperIsometryEquiv (n + 1)).injective
   have h := congrArg (fun F => F (hUpperIsometryEquiv (n + 1) x)) hq
   rw [projectiveIsometryHom_apply] at h
   exact h
 
-private theorem continuous_projectiveIsometryHom (n : ℕ) : Continuous (projectiveIsometryHom n) := by
+theorem continuous_projectiveIsometryHom (n : ℕ) : Continuous (projectiveIsometryHom n) := by
   apply IsometryEquiv.continuous_iff.mpr
   intro x
   have hpair : Continuous (fun q : PO (n + 1) 1 =>
@@ -117,14 +121,14 @@ private theorem continuous_projectiveIsometryHom (n : ℕ) : Continuous (project
   have h := (DifferentialGeometry.ContinuousAction.continuous_po_smul (by omega : 1 ≤ n + 1)).comp hpair
   exact (hUpperIsometryEquiv (n + 1)).continuous.comp h
 
-private def projectiveLorentzLinear (n : ℕ)
+def projectiveLorentzLinear (n : ℕ)
     (F : Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) :
     LorVec (n + 1) →ₗ[ℝ] LorVec (n + 1) :=
   (((lorentzCoordinates (n + 1)).trans (lorentzExtension F).toLinearEquiv).trans
     (lorentzCoordinates (n + 1)).symm).toLinearMap
 
-private def projectiveLorentzMatrix (n : ℕ)
+def projectiveLorentzMatrix (n : ℕ)
     (F : Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) :
     Matrix (Fin (n + 1) ⊕ Fin 1) (Fin (n + 1) ⊕ Fin 1) ℝ :=
@@ -145,22 +149,22 @@ private theorem projectiveLorentzMatrix_preserves (n : ℕ)
   rw [← lorentzCoordinates_form, projectiveLorentzMatrix_apply, projectiveLorentzMatrix_apply,
     (lorentzExtension F).map_app, lorentzCoordinates_form]
 
-private theorem projectiveLorentzMatrix_mem (n : ℕ)
+theorem projectiveLorentzMatrix_mem (n : ℕ)
     (F : Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) :
     MatrixSum.ofMatrix (projectiveLorentzMatrix n F) ∈
       unitary (MatrixSum (Fin (n + 1)) (Fin 1) ℝ) := by
-  obtain ⟨g, hg⟩ := DifferentialGeometry.MobiusBoundary.exists_lorGrp_of_lorB_preserving
+  obtain ⟨g, hg⟩ := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations.exists_lorGrp_of_lorB_preserving
     (projectiveLorentzMatrix n F) (projectiveLorentzMatrix_preserves n F)
   rw [← hg]
   exact g.property
 
-private def projectiveLorentzLift (n : ℕ)
+def projectiveLorentzLift (n : ℕ)
     (F : Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) : LorGrp (n + 1) :=
   ⟨MatrixSum.ofMatrix (projectiveLorentzMatrix n F), projectiveLorentzMatrix_mem n F⟩
 
-private def projectiveRepresentative (n : ℕ)
+def projectiveRepresentative (n : ℕ)
     (F : Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) : PO (n + 1) 1 :=
   QuotientGroup.mk' (Subgroup.center (LorGrp (n + 1))) (projectiveLorentzLift n F)
@@ -179,17 +183,17 @@ private theorem projectiveRepresentative_action (n : ℕ)
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) (x : HUpper (n + 1)) :
     (poMulAction (by omega : 1 ≤ n + 1)).smul (projectiveRepresentative n F) x =
       (hUpperIsometryEquiv (n + 1)).symm (F (hUpperIsometryEquiv (n + 1) x)) := by
-  have h := DifferentialGeometry.HyperbolicAction.po_smul_mk
+  have h := DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.po_smul_mk
     (by omega : 1 ≤ n + 1) (projectiveLorentzLift n F) x
   change (poMulAction (by omega : 1 ≤ n + 1)).smul (projectiveRepresentative n F) x = _ at h
   rw [h]
   apply DifferentialGeometry.Hyperbolic.HUpper.ext
-  rw [DifferentialGeometry.HyperbolicAction.smul_val]
-  change DifferentialGeometry.HyperbolicAction.upperize (projectiveLorentzMatrix n F *ᵥ x.val) = _
-  rw [projectiveLorentzMatrix_upper, DifferentialGeometry.HyperbolicAction.upperize,
+  rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.smul_val]
+  change DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.upperize (projectiveLorentzMatrix n F *ᵥ x.val) = _
+  rw [projectiveLorentzMatrix_upper, DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.upperize,
     ite_eq_left ((hUpperIsometryEquiv (n + 1)).symm (F (hUpperIsometryEquiv (n + 1) x))).future]
 
-private theorem projectiveIsometryHom_representative (n : ℕ)
+theorem projectiveIsometryHom_representative (n : ℕ)
     (F : Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ
       Hyperboloid (EuclideanSpace ℝ (Fin (n + 1)))) :
     projectiveIsometryHom n (projectiveRepresentative n F) = F := by
@@ -199,7 +203,7 @@ private theorem projectiveIsometryHom_representative (n : ℕ)
   rw [projectiveIsometryHom_apply, projectiveRepresentative_action,
     (hUpperIsometryEquiv (n + 1)).apply_symm_apply]
 
-private theorem projectiveRepresentative_isometryHom (n : ℕ) (q : PO (n + 1) 1) :
+theorem projectiveRepresentative_isometryHom (n : ℕ) (q : PO (n + 1) 1) :
     projectiveRepresentative n (projectiveIsometryHom n q) = q :=
   projectiveIsometryHom_injective n (projectiveIsometryHom_representative n _)
 
@@ -225,12 +229,12 @@ private theorem continuous_projectiveLorentzMatrix (n : ℕ) :
       (lorentzExtension F (lorentzCoordinates (n + 1) (Pi.single j (1 : ℝ)))).1)
     exact h.fst
 
-private theorem continuous_projectiveRepresentative (n : ℕ) :
+theorem continuous_projectiveRepresentative (n : ℕ) :
     Continuous (projectiveRepresentative n) := by
   have hM := (MatrixSum.continuous_ofMatrix (Fin (n + 1)) (Fin 1) ℝ).comp
     (continuous_projectiveLorentzMatrix n)
   have hL : Continuous (projectiveLorentzLift n) := hM.subtype_mk _
-  exact (DifferentialGeometry.StabilizerCompact.continuous_mk'_to_PO (n := n + 1)).comp hL
+  exact (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.continuous_quotientGroupMk'_to_projectiveOrthogonalGroup (n := n + 1)).comp hL
 
 def projectiveOrthogonalGroupEquiv (n : ℕ) :
     (Hyperboloid (EuclideanSpace ℝ (Fin (n + 1))) ≃ᵢ

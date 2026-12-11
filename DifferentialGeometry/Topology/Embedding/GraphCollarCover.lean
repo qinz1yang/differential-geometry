@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Connected.SeparatingCollarStrip
-import DifferentialGeometry.Topology.GraphBandChart
+module
+
+public import DifferentialGeometry.Topology.Connected.SeparatingCollarStrip
+public import DifferentialGeometry.Topology.GraphBand.GraphBandChart
+
+public section
 
 noncomputable section
 open Set Topology

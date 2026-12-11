@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeHypothesis
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.Homotopy.BasedMap
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeHypothesis
+
+public section
 
 noncomputable section
-
 
 universe u
 

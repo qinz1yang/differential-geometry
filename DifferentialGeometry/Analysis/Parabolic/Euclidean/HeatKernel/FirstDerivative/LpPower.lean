@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+public import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,13 +21,17 @@ variable {V : Type*}
 
 theorem baseD1Maj_sq_int :
     Integrable (fun x : V ↦ baseD1Maj x ^ 2) := by
-  have h := (gaussMoment_int (V := V) 2
-    (by positivity : (0 : ℝ) < (2 : ℝ)⁻¹)).const_mul
+  have : 0 < Module.finrank ℝ V := Module.finrank_pos
+  have h := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+    (V := V) (a := (2 : ℝ)⁻¹) (p := 2) (by positivity) (by norm_num)).const_mul
       ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹ ^ 2)
   have heq : (fun x : V ↦ baseD1Maj x ^ 2) = fun x : V ↦
       ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹ ^ 2) *
-        (‖x‖ ^ 2 * Real.exp (-(2 : ℝ)⁻¹ * ‖x‖ ^ 2)) := by
+        (Real.rpow ‖x‖ 2 * Real.exp (-(2 : ℝ)⁻¹ * ‖x‖ ^ 2)) := by
     funext x
+    change baseD1Maj x ^ 2 = ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹ ^ 2) *
+      (‖x‖ ^ (2 : ℝ) * Real.exp (-(2 : ℝ)⁻¹ * ‖x‖ ^ 2))
+    rw [Real.rpow_two]
     have hexp : (Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) ^ 2 =
         Real.exp (-(2 : ℝ)⁻¹ * ‖x‖ ^ 2) := by
       rw [pow_two, ← Real.exp_add]
@@ -36,7 +45,7 @@ theorem baseD1Maj_sq_int :
 
 theorem baseD1Maj_rpow {p : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2) :
     Integrable (fun x : V ↦ (baseD1Maj x) ^ p) := by
-  have hp0 : 0 ≤ p := zero_le_one.trans hp1
+  have : 0 ≤ p := zero_le_one.trans hp1
   have hmajor : Integrable (fun x : V ↦ baseD1Maj x + baseD1Maj x ^ 2) :=
     (baseD1Maj_int (V := V)).add (baseD1Maj_sq_int (V := V))
   refine hmajor.mono' ?_ ?_

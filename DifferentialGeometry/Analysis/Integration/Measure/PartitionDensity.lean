@@ -1,6 +1,10 @@
-import Mathlib.Topology.PartitionOfUnity
-import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.Topology.PartitionOfUnity
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+public section
 
 section
 
@@ -70,10 +74,10 @@ theorem integrable_tsum_of_summable_integral_norm
   let F : ι → Lp ℝ 1 μ := fun i => (hf i).toL1 (f i)
   have hnorm (i : ι) : ‖F i‖ = ∫ x, ‖f i x‖ ∂μ := by
     rw [show F i = (hf i).toL1 (f i) from rfl,
-      Integrable.norm_toL1_eq_lintegral_enorm,
-      integral_norm_eq_lintegral_enorm (hf i).aestronglyMeasurable]
+      Integrable.norm_toL1_eq_lintegral_eNorm,
+      integral_norm_eq_lintegral_eNorm (hf i).aestronglyMeasurable]
   have hsum : ∑' i, ‖F i‖ₑ ≠ ⊤ :=
-    tsum_enorm_ne_top_iff_summable_norm.mpr (by simpa only [hnorm] using hs)
+    tsum_eNorm_ne_top_iff_summable_norm.mpr (by simpa only [hnorm] using hs)
   have heq : (fun x => (∑' i, F i) x) =ᵐ[μ] (fun x => ∑' i, f i x) := by
     filter_upwards [Lp.coeFn_tsum hsum, ae_all_iff.mpr (fun i => (hf i).coeFn_toL1)] with x hx hi
     rw [hx]

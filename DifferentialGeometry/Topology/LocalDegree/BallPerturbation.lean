@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
-import DifferentialGeometry.Topology.Homotopy.NonzeroPerturbation
+module
+
+public import DifferentialGeometry.Topology.Homotopy.NonzeroPerturbation
+public import DifferentialGeometry.Topology.LocalDegree.BallBoundaryHomotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

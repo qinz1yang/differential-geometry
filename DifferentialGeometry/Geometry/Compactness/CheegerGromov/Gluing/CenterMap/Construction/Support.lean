@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.StableNet
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Equation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.StableNet
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.DiagonalSelection
+public import DifferentialGeometry.Topology.Filter.FiniteTail
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Equation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DiagonalInverse.DiagonalSelection
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -12,17 +15,16 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing
+namespace CenterMap.Construction
 
-open Filter Set Bundle Manifold
-open scoped ContDiff Manifold Topology
+open Filter Set _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -31,11 +33,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 def HasSupportedFiniteCenterMapConstruction
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -66,13 +68,13 @@ def HasSupportedFiniteCenterMapConstruction
       (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
   letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
   letI : CompleteSpace Y.M :=
-    MetricComplete.complete (I := I) Y (hcomplete.complete (L.φ n))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) Y (hcomplete.complete (L.φ n))
   letI : MetricSpace Y.M := HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   ∃ radSeq : LiveSlot L pb r → Nat → Nat → Y.M → Real,
     sourceBall ⊆ ⋃ alpha : LiveSlot L pb r, sourcePatch alpha ∧
     (∀ alpha, sourcePatch alpha ⊆
       L.hatBall hd D P pb r n alpha.1) ∧
-    (∀ alpha, centerAverage.WeightDataOn (sourcePatch alpha)
+    (∀ alpha, CenterOfMass.Average.centerAverage.WeightDataOn (sourcePatch alpha)
       (fun _ : Fin (pb.A r) => Set.univ) (mu alpha)) ∧
     (∀ alpha a b x, x ∈ sourcePatch alpha → 0 < radSeq alpha a b x) ∧
     (∀ alpha a b x, x ∈ sourcePatch alpha → ∀ gamma,
@@ -83,20 +85,20 @@ def HasSupportedFiniteCenterMapConstruction
         radSeq alpha a b x < epsilon) ∧
     ∃ N : Nat, ∀ a ≥ N, ∀ b ≥ N,
       ∀ alpha, ∀ x ∈ sourcePatch alpha,
-        let join := minJoin (I := I) Y.metric (normal_enorm (I := I) Y)
-        let points := centerAverage.activeFill (mu alpha) (pointsSeq alpha a b)
+        let join := Comparison.Convexity.minJoin (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
+        let points := CenterOfMass.Average.centerAverage.activeFill (mu alpha) (pointsSeq alpha a b)
           (fun y => y) x
-        ∃ hcm : CenterOfMassConditions (I := I) Y.metric (mu alpha x) points join x
+        ∃ hcm : CenterOfMass.CenterOfMassConditions (I := I) Y.metric (mu alpha x) points join x
             (radSeq alpha a b x),
-          HasHatStrictCenterOfMassSolutionAt (I := I) hd P L pb r n hcomplete hconn q δ alpha
+          Selection.HasHatStrictCenterOfMassSolutionAt (I := I) hd P L pb r n hcomplete hconn q δ alpha
             (mu alpha x) points join x (radSeq alpha a b x) hcm
 
 theorem HasSupportedFiniteCenterMapConstruction.subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
-    {P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j)}
-    {L : NetLimitData hd D P} {pb : hd.PackingBound D} {r : Real} {n : Nat}
-    {hcomplete : SeqMetricComplete (I := I) X}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real}
+    {P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {pb : hd.PackingBound D} {r : Real} {n : Nat}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     {hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M}
@@ -119,7 +121,7 @@ theorem HasSupportedFiniteCenterMapConstruction.subseq
   let radSeq' := fun alpha a b x ↦ radSeq alpha (ψ a) (ψ b) x
   refine ⟨radSeq', hcover, ?_, hweight, ?_, ?_, ?_, N, ?_⟩
   · intro alpha
-    rw [NetLimitData.hatBall_subseq]
+    rw [Covering.GoodCovering.Sequence.NetLimitData.hatBall_subseq]
     exact hhat alpha
   · intro alpha a b x hx
     exact hpos alpha (ψ a) (ψ b) x hx
@@ -136,12 +138,12 @@ theorem HasSupportedFiniteCenterMapConstruction.subseq
     with_unfolding_all exact hout
 
 def HasSupportedCenterMapConstruction
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData inp.decay inp.D P) (r : Real) (hr : 0 ≤ r)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (r : Real) (hr : 0 ≤ r)
     (phi : Nat → Nat) (hphi : StrictMono phi) (n : Nat)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -172,16 +174,16 @@ def HasSupportedCenterMapConstruction
       (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
   letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
   letI : CompleteSpace Y.M :=
-    MetricComplete.complete (I := I) Y (hcomplete.complete (Lphi.φ n))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) Y (hcomplete.complete (Lphi.φ n))
   letI : MetricSpace Y.M := HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   let beta := fun (k : Nat) (alpha : LiveSlot L inp.pack r) =>
     seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
   let weightInf := fun (alpha : LiveSlot L inp.pack r) (z : E)
       (gamma : Fin (inp.pack.A r)) =>
-    rawWeights
-      (cutRaw
-        (aInf alpha (baseIndex inp.decay inp.realizes inp.pack hr))
-        (aInf alpha) (baseIndex inp.decay inp.realizes inp.pack hr))
+    CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw
+        (aInf alpha (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hr))
+        (aInf alpha) (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hr))
       z gamma
   let chi := fun (alpha : LiveSlot L inp.pack r) =>
     NormalCoordinates.normalChartAt (I := I) Y.metric (beta n alpha)
@@ -192,25 +194,25 @@ def HasSupportedCenterMapConstruction
       (x : Y.M) (gamma : Fin (inp.pack.A r)) =>
     weightInf alpha (chi alpha x) gamma
   let pairPoints : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → Nat → Nat → Y.M → Y.M :=
+      Gluing.Transition.InterSlot L inp.pack r alpha → Nat → Nat → Y.M → Y.M :=
     fun alpha target a b x =>
       (chi alpha).symm
-        (normalTransition (I := I) (X.obj (Lphi.φ b))
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (Lphi.φ b))
           (beta b target.1) (beta b alpha)
-          (normalTransition (I := I) (X.obj (Lphi.φ a))
+          (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (Lphi.φ a))
             (beta a alpha) (beta a target.1) (chi alpha x)))
   let points := fun (alpha : LiveSlot L inp.pack r) a b x gamma =>
-    totalPoints (X := X) pairPoints alpha a b x gamma
-  HasCompactCover sourceBall sourcePatch ∧
+    Selection.totalPoints (X := X) pairPoints alpha a b x gamma
+  Convergence.HasCompactCover sourceBall sourcePatch ∧
     HasSupportedFiniteCenterMapConstruction (I := I) inp.decay P Lphi inp.pack r n
       hcomplete hconn q δ sourceBall sourcePatch localWeight points
 
 theorem HasSupportedCenterMapConstruction.subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {inp : MetricCompactnessAssumptions (I := I) X}
-    {P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j)}
-    {L : NetLimitData inp.decay inp.D P} {r : Real} {hr : 0 ≤ r} {n : Nat}
-    {hcomplete : SeqMetricComplete (I := I) X}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X}
+    {P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P} {r : Real} {hr : 0 ≤ r} {n : Nat}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     {hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M}
@@ -233,11 +235,11 @@ theorem HasSupportedCenterMapConstruction.subseq
     with_unfolding_all exact hsub
 
 def HasSourceFiniteCenterOfMassSolution
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j))
-    (L : NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
-    (hcomplete : SeqMetricComplete (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (pb : hd.PackingBound D) (r : Real) (n : Nat)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -268,7 +270,7 @@ def HasSourceFiniteCenterOfMassSolution
       (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
   letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
   letI : CompleteSpace Y.M :=
-    MetricComplete.complete (I := I) Y (hcomplete.complete (L.φ n))
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) Y (hcomplete.complete (L.φ n))
   letI : MetricSpace Y.M := HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   ∃ radSeq : LiveSlot L pb r → Nat → Nat → Y.M → Real,
     (∀ alpha a b x, x ∈ sourcePatch alpha → 0 < radSeq alpha a b x) ∧
@@ -281,20 +283,20 @@ def HasSourceFiniteCenterOfMassSolution
     ∃ N : Nat, ∀ a ≥ N, ∀ b ≥ N,
       ∀ x ∈ sourceBall,
         ∃ alpha : LiveSlot L pb r, x ∈ sourcePatch alpha ∧
-          let join := minJoin (I := I) Y.metric (normal_enorm (I := I) Y)
-          let points := centerAverage.activeFill (mu alpha) (pointsSeq alpha a b)
+          let join := Comparison.Convexity.minJoin (I := I) Y.metric (NormalCoordinates.Phase.normal_enorm (I := I) Y)
+          let points := CenterOfMass.Average.centerAverage.activeFill (mu alpha) (pointsSeq alpha a b)
             (fun y => y) x
-          ∃ hcm : CenterOfMassConditions (I := I) Y.metric (mu alpha x) points join x
+          ∃ hcm : CenterOfMass.CenterOfMassConditions (I := I) Y.metric (mu alpha x) points join x
               (radSeq alpha a b x),
-            HasHatStrictCenterOfMassSolutionAt (I := I) hd P L pb r n hcomplete hconn q δ alpha
+            Selection.HasHatStrictCenterOfMassSolutionAt (I := I) hd P L pb r n hcomplete hconn q δ alpha
               (mu alpha x) points join x (radSeq alpha a b x) hcm
 
 theorem HasSupportedFiniteCenterMapConstruction.toSource
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
-    {P : ∀ j : Nat, ProperMetricOn (I := I) (X.obj j)}
-    {L : NetLimitData hd D P} {pb : hd.PackingBound D} {r : Real} {n : Nat}
-    {hcomplete : SeqMetricComplete (I := I) X}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real}
+    {P : ∀ j : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj j)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {pb : hd.PackingBound D} {r : Real} {n : Nat}
+    {hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X}
     {hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M}
@@ -318,10 +320,10 @@ theorem HasSupportedFiniteCenterMapConstruction.toSource
   rcases Set.mem_iUnion.mp (hcover hx) with ⟨alpha, hxalpha⟩
   exact ⟨alpha, hxalpha, hN a ha b hb alpha x hxalpha⟩
 
-theorem MetricCompactBase.exists_supported_finite_center_of_mass
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactBase (I := I) X)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactBase.exists_supported_finite_center_of_mass
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (b : MetricCompactness.MetricCompactBase (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -331,41 +333,41 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
         (E × E) →L[Real] (E × E))‖₊
     let T : NNReal := N⁻¹
     ∃ (aMin : Real) (_haMin : 0 < aMin)
-        (inp : MetricCompactnessAssumptions (I := I) X)
-        (L : NetLimitData inp.decay inp.D
-          (properMetricsOfCompleteConnected (I := I) hcomplete hconn))
+        (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+        (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D
+          (MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn))
         (phi : Nat → Nat) (hphi : StrictMono phi)
         (U : LiveSlot L inp.pack r → Set E)
         (C0 C1 : LiveSlot L inp.pack r → Set E)
         (aInf : (alpha : LiveSlot L inp.pack r) →
           Fin (inp.pack.A r) → E → Real)
         (Jinf : (alpha : LiveSlot L inp.pack r) →
-          InterSlot L inp.pack r alpha → E → E)
+          Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
         (Jbarinf : (alpha : LiveSlot L inp.pack r) →
-          InterSlot L inp.pack r alpha → E → E)
+          Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
         (q : LiveSlot L inp.pack r → NNReal)
         (δ : LiveSlot L inp.pack r → Real),
-      let P := properMetricsOfCompleteConnected (I := I) hcomplete hconn
+      let P := MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn
       let Lphi := L.subseq hphi
       let beta := fun (n : Nat) (alpha : LiveSlot L inp.pack r) =>
         seqCenterD inp.decay P Lphi n (alpha.1 : Nat)
       let weightInf := fun (alpha : LiveSlot L inp.pack r) (z : E)
           (gamma : Fin (inp.pack.A r)) =>
-        rawWeights
-          (cutRaw
-            (aInf alpha (baseIndex inp.decay inp.realizes inp.pack hr))
-            (aInf alpha) (baseIndex inp.decay inp.realizes inp.pack hr))
+        CenterOfMass.Average.Weights.rawWeights
+          (CenterOfMass.Average.Weights.cutRaw
+            (aInf alpha (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hr))
+            (aInf alpha) (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hr))
           z gamma
-      HasSupportedCenterMapConvergence (I := I) inp P L r hr phi hphi U C0 C1 aInf Jinf Jbarinf ∧
+      Convergence.HasSupportedCenterMapConvergence (I := I) inp P L r hr phi hphi U C0 C1 aInf Jinf Jbarinf ∧
       (∀ a b : Nat,
         (∀ᶠ k in Filter.atTop,
-          BInter inp.decay inp.D P L.lamInf a b (L.φ k)) ∨
+          Covering.GoodCovering.Sequence.BInter inp.decay inp.D P L.lamInf a b (L.φ k)) ∨
         (∀ᶠ k in Filter.atTop,
-          ¬ BInter inp.decay inp.D P L.lamInf a b (L.φ k))) ∧
+          ¬ Covering.GoodCovering.Sequence.BInter inp.decay inp.D P L.lamInf a b (L.φ k))) ∧
       8 * Real.exp inp.decay.C < aMin * inp.D ∧
       (8 : Real) < inp.normalRadius.metricCoerciveRatio * inp.D ∧
-      2 * exponentialBallRadiusFactor inp.decay inp.D < inp.D ∧
-      2 * exponentialBallRadiusFactor inp.decay inp.D <
+      2 * Covering.exponentialBallRadiusFactor inp.decay inp.D < inp.D ∧
+      2 * Covering.exponentialBallRadiusFactor inp.decay inp.D <
         inp.normalRadius.ratio * inp.D ∧
       (∀ gamma : LiveSlot L inp.pack r,
         let Rgamma := L.rInf (gamma.1 : Nat) + 1
@@ -380,17 +382,17 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
           (2 / 3 : Real) * (q gamma : Real)) ∧
       (∀ gamma : LiveSlot L inp.pack r,
         PhaseFlow.phaseErr
-            (normalPhaseK inp.normalBounds (2 * q gamma)) < T) ∧
+            (NormalCoordinates.Phase.normalPhaseK inp.normalBounds (2 * q gamma)) < T) ∧
       (∀ gamma : LiveSlot L inp.pack r,
         N * (T - PhaseFlow.phaseErr
-              (normalPhaseK inp.normalBounds (2 * q gamma)))⁻¹ *
+              (NormalCoordinates.Phase.normalPhaseK inp.normalBounds (2 * q gamma)))⁻¹ *
             PhaseFlow.phaseErr
-              (normalPhaseK inp.normalBounds (2 * q gamma)) < 1 / 24) ∧
+              (NormalCoordinates.Phase.normalPhaseK inp.normalBounds (2 * q gamma)) < 1 / 24) ∧
       (∀ gamma : LiveSlot L inp.pack r,
         C1 gamma ⊆ Metric.ball 0 ((q gamma : Real) / 2)) ∧
       Filter.Eventually
-        (fun n ↦ HasControlledLiveNormalBranches (I := I) P Lphi inp.pack r n
-          hcomplete hconn aMin q δ)
+        (fun n ↦ CenterOfMass.Construction.HasControlledLiveNormalBranches (I := I) P Lphi inp.pack r n
+          hcomplete aMin q δ)
         Filter.atTop ∧
       (∀ᶠ n in Filter.atTop, ∀ gamma : LiveSlot L inp.pack r,
         let Rgamma := Lphi.rInf (gamma.1 : Nat) + 1
@@ -405,9 +407,9 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
         letI : T2Space (TangentBundle I (X.obj (Lphi.φ n)).M) :=
           (X.obj (Lphi.φ n)).t2TangentBundle
         Metric.ball (0 : E) rho ⊆
-            normalQuarter (I := I) (X.obj (Lphi.φ n)) x ∧
+            NormalCoordinates.Metric.normalQuarter (I := I) (X.obj (Lphi.φ n)) x ∧
           rho ≤ inp.normalBounds.radius (Lphi.φ n) x ∧
-          rho / 2 ≤ metricCoerciveExpRadius
+          rho / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius
             (I := I) (X.obj (Lphi.φ n)).metric x) ∧
       ∀ᶠ n in Filter.atTop,
         let Y := X.obj (Lphi.φ n)
@@ -431,7 +433,7 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
             (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
         letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
         letI : CompleteSpace Y.M :=
-          MetricComplete.complete (I := I) Y (hcomplete.complete (Lphi.φ n))
+          CheegerGromov.Pointed.MetricComplete.complete (I := I) Y (hcomplete.complete (Lphi.φ n))
         letI : MetricSpace Y.M :=
           HopfRinow.riemMetricSpace (I := I) (M := Y.M)
         let chi := fun (alpha : LiveSlot L inp.pack r) =>
@@ -443,42 +445,42 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
             (x : Y.M) (gamma : Fin (inp.pack.A r)) =>
           weightInf alpha (chi alpha x) gamma
         let pairPoints : (alpha : LiveSlot L inp.pack r) →
-            InterSlot L inp.pack r alpha → Nat → Nat → Y.M → Y.M :=
+            Gluing.Transition.InterSlot L inp.pack r alpha → Nat → Nat → Y.M → Y.M :=
           fun alpha target a b x =>
             (chi alpha).symm
-              (normalTransition (I := I) (X.obj (Lphi.φ b))
+              (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (Lphi.φ b))
                 (beta b target.1) (beta b alpha)
-                (normalTransition (I := I) (X.obj (Lphi.φ a))
+                (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (Lphi.φ a))
                   (beta a alpha) (beta a target.1) (chi alpha x)))
         let points := fun (alpha : LiveSlot L inp.pack r) =>
-          totalPoints (X := X) pairPoints alpha
-        HasCompactCover sourceBall sourcePatch ∧
+          Selection.totalPoints (X := X) pairPoints alpha
+        Convergence.HasCompactCover sourceBall sourcePatch ∧
           HasSupportedFiniteCenterMapConstruction (I := I) inp.decay P Lphi inp.pack r n
             hcomplete hconn q δ sourceBall sourcePatch localWeight points := by
   classical
   obtain ⟨aMin, haMin, hread⟩ :=
-    exists_hat_center_of_mass_min (I := I) b.normalRadius b.realizes
+    Selection.exists_hat_center_of_mass_min (I := I) b.normalRadius b.realizes
       hcomplete hconn
   let c0 :=
     (8 * Real.exp b.decay.C / aMin) * b.normalRadius.metricCoerciveRatio
   obtain ⟨D, hD_one, _hmuD, hc0, h8, _h16, hradD, hradRatio, hcap⟩ :=
     b.exists_large_divisor_for_exponential_scales c0
   have hD : 0 < D := zero_lt_one.trans hD_one
-  let inp := MetricCompactnessAssumptions.ofBase b D hD hcap
+  let inp := MetricCompactness.MetricCompactnessAssumptions.ofBase b D hD hcap
   have h8' : (8 : Real) < inp.normalRadius.metricCoerciveRatio * inp.D := by
-    simpa only [inp, MetricCompactnessAssumptions.ofBase] using h8
-  have hradD' : 2 * exponentialBallRadiusFactor inp.decay inp.D < inp.D := by
-    simpa only [inp, MetricCompactnessAssumptions.ofBase] using hradD
-  have hradRatio' : 2 * exponentialBallRadiusFactor inp.decay inp.D <
+    simpa only [inp, MetricCompactness.MetricCompactnessAssumptions.ofBase] using h8
+  have hradD' : 2 * Covering.exponentialBallRadiusFactor inp.decay inp.D < inp.D := by
+    simpa only [inp, MetricCompactness.MetricCompactnessAssumptions.ofBase] using hradD
+  have hradRatio' : 2 * Covering.exponentialBallRadiusFactor inp.decay inp.D <
       inp.normalRadius.ratio * inp.D := by
-    simpa only [inp, MetricCompactnessAssumptions.ofBase] using hradRatio
+    simpa only [inp, MetricCompactness.MetricCompactnessAssumptions.ofBase] using hradRatio
   have hc0' :
       (8 * Real.exp inp.decay.C / aMin) * inp.normalRadius.metricCoerciveRatio <
         inp.normalRadius.metricCoerciveRatio * inp.D := by
-    simpa only [inp, c0, MetricCompactnessAssumptions.ofBase] using hc0
+    simpa only [inp, c0, MetricCompactness.MetricCompactnessAssumptions.ofBase] using hc0
   have hphys : 8 * Real.exp inp.decay.C < aMin * inp.D :=
     inp.physScale_of_extra haMin hc0'
-  let P := properMetricsOfCompleteConnected (I := I) hcomplete hconn
+  let P := MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn
   obtain ⟨L, hstable⟩ := inp.exists_stable_net P
   obtain ⟨phi, hphi, U, C0, C1, aInf, Jinf, Jbarinf, hconv, hptsTail⟩ :=
     inp.exists_support_points_fin h8' hradRatio' P L hstable r hr hconn
@@ -502,16 +504,16 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
   have hqAcc0 := hqAcc
   have herr0 := herr
   have hinvErr0 := hinvErr
-  simp only [Lphi, NetLimitData.subseq] at hqAcc0 herr0 hinvErr0
+  simp only [Lphi, Covering.GoodCovering.Sequence.NetLimitData.subseq] at hqAcc0 herr0 hinvErr0
   refine ⟨hconv, hstable, hphys, h8', hradD', hradRatio', hqdata0, hqWide0,
     hqAcc0, herr0, hinvErr0,
     ?_, hbranchTail, hscaleTail, ?_⟩
   · intro gamma z hz
     have hconv0 := hconv
-    dsimp only [HasSupportedCenterMapConvergence] at hconv0
+    dsimp only [Convergence.HasSupportedCenterMapConvergence] at hconv0
     have hzBall := (hconv0.2.1 gamma)
       ((hconv0.2.2.2.2.2.1 gamma) hz)
-    have hlam := lamInf_lt_halfMin inp.decay inp.divisor_pos hphys P L
+    have hlam := Gluing.Source.lamInf_lt_halfMin inp.decay inp.divisor_pos hphys P L
       (gamma.1 : Nat)
     have hqGamma := hqdata0 gamma
     dsimp only at hqGamma
@@ -539,17 +541,17 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
         (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
     let : EMetricSpace Y.M := Y.emetricSpace (I := I)
     let : CompleteSpace Y.M :=
-      MetricComplete.complete (I := I) Y (hcomplete.complete (Lphi.φ n))
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) Y (hcomplete.complete (Lphi.φ n))
     let : MetricSpace Y.M :=
       HopfRinow.riemMetricSpace (I := I) (M := Y.M)
     let beta := fun (k : Nat) (alpha : LiveSlot L inp.pack r) =>
       seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
     let weightInf := fun (alpha : LiveSlot L inp.pack r) (z : E)
         (gamma : Fin (inp.pack.A r)) =>
-      rawWeights
-        (cutRaw
-          (aInf alpha (baseIndex inp.decay inp.realizes inp.pack hr))
-          (aInf alpha) (baseIndex inp.decay inp.realizes inp.pack hr))
+      CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
+          (aInf alpha (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hr))
+          (aInf alpha) (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hr))
         z gamma
     let chi := fun (alpha : LiveSlot L inp.pack r) =>
       NormalCoordinates.normalChartAt (I := I) Y.metric (beta n alpha)
@@ -560,18 +562,18 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
         (x : Y.M) (gamma : Fin (inp.pack.A r)) =>
       weightInf alpha (chi alpha x) gamma
     let pairPoints : (alpha : LiveSlot L inp.pack r) →
-        InterSlot L inp.pack r alpha → Nat → Nat → Y.M → Y.M :=
+        Gluing.Transition.InterSlot L inp.pack r alpha → Nat → Nat → Y.M → Y.M :=
       fun alpha target a b x =>
         (chi alpha).symm
-          (normalTransition (I := I) (X.obj (Lphi.φ b))
+          (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (Lphi.φ b))
             (beta b target.1) (beta b alpha)
-            (normalTransition (I := I) (X.obj (Lphi.φ a))
+            (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (Lphi.φ a))
               (beta a alpha) (beta a target.1) (chi alpha x)))
     let points := fun (alpha : LiveSlot L inp.pack r) =>
-      totalPoints (X := X) pairPoints alpha
+      Selection.totalPoints (X := X) pairPoints alpha
     dsimp only at hn hreadN
     rcases hn with ⟨hcompact, hcover, hhat, hweight, hpts⟩
-    change HasCompactCover sourceBall sourcePatch ∧
+    change Convergence.HasCompactCover sourceBall sourcePatch ∧
       HasSupportedFiniteCenterMapConstruction (I := I) inp.decay P Lphi inp.pack r n
         hcomplete hconn q δ sourceBall sourcePatch localWeight points
     refine ⟨hcompact, ?_⟩
@@ -585,15 +587,15 @@ theorem MetricCompactBase.exists_supported_finite_center_of_mass
       choose radSeq hpos hactive hsmall hcap using hlocal
       refine ⟨radSeq, hcover, hhat, hweight, hpos, hactive, ?_, ?_⟩
       · intro epsilon hepsilon
-        exact @finite_cover_two_tail (LiveSlot Lphi inp.pack r) Y.M liveFinite sourcePatch
+        exact @exists_forall_two_tail_of_finite (LiveSlot Lphi inp.pack r) Y.M liveFinite sourcePatch
           (fun alpha a b x => radSeq alpha a b x < epsilon)
           (fun alpha => hsmall alpha epsilon hepsilon)
-      · exact @finite_cover_two_tail (LiveSlot Lphi inp.pack r) Y.M liveFinite sourcePatch _ hcap
+      · exact @exists_forall_two_tail_of_finite (LiveSlot Lphi inp.pack r) Y.M liveFinite sourcePatch _ hcap
 
-theorem MetricCompactBase.exists_support_diag_fin
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactBase (I := I) X)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactBase.exists_support_diag_fin
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (b : MetricCompactness.MetricCompactBase (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -603,18 +605,18 @@ theorem MetricCompactBase.exists_support_diag_fin
         (E × E) →L[Real] (E × E))‖₊
     let T : NNReal := N⁻¹
     ∃ (aMin : Real) (_haMin : 0 < aMin)
-        (inp : MetricCompactnessAssumptions (I := I) X)
-        (L : NetLimitData inp.decay inp.D
-          (properMetricsOfCompleteConnected (I := I) hcomplete hconn))
+        (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+        (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D
+          (MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn))
         (theta : Nat → Nat) (htheta : StrictMono theta)
         (U : LiveSlot L inp.pack r → Set E)
         (C0 C1 : LiveSlot L inp.pack r → Set E)
         (aInf : (alpha : LiveSlot L inp.pack r) →
           Fin (inp.pack.A r) → E → Real)
         (Jinf : (alpha : LiveSlot L inp.pack r) →
-          InterSlot L inp.pack r alpha → E → E)
+          Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
         (Jbarinf : (alpha : LiveSlot L inp.pack r) →
-          InterSlot L inp.pack r alpha → E → E)
+          Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
         (q : LiveSlot L inp.pack r → NNReal)
         (δ : LiveSlot L inp.pack r → Real)
         (gInf : LiveSlot L inp.pack r →
@@ -624,23 +626,23 @@ theorem MetricCompactBase.exists_support_diag_fin
           Nat → OpenPartialHomeomorph (E × E) (E × E))
         (eInf : LiveSlot L inp.pack r →
           OpenPartialHomeomorph (E × E) (E × E)),
-      let P := properMetricsOfCompleteConnected (I := I) hcomplete hconn
+      let P := MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn
       let Ltheta := L.subseq htheta
       let index : Nat → Nat := fun n ↦ Ltheta.φ n
-      let Xtheta : PointedRiemannianSeq.{u, uE, uH} (I := I) := X.subseq index
+      let Xtheta : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) := X.subseq index
       let c : LiveSlot L inp.pack r → ∀ n : Nat, (Xtheta.obj n).M :=
         fun alpha n ↦ seqCenterD inp.decay P Ltheta n (alpha.1 : Nat)
-      HasSupportedCenterMapConvergence (I := I) inp P L r hr theta htheta U C0 C1
+      Convergence.HasSupportedCenterMapConvergence (I := I) inp P L r hr theta htheta U C0 C1
           aInf Jinf Jbarinf ∧
       (∀ a b : Nat,
         (∀ᶠ k in Filter.atTop,
-          BInter inp.decay inp.D P L.lamInf a b (L.φ k)) ∨
+          Covering.GoodCovering.Sequence.BInter inp.decay inp.D P L.lamInf a b (L.φ k)) ∨
         (∀ᶠ k in Filter.atTop,
-          ¬ BInter inp.decay inp.D P L.lamInf a b (L.φ k))) ∧
+          ¬ Covering.GoodCovering.Sequence.BInter inp.decay inp.D P L.lamInf a b (L.φ k))) ∧
       8 * Real.exp inp.decay.C < aMin * inp.D ∧
       (8 : Real) < inp.normalRadius.metricCoerciveRatio * inp.D ∧
-      2 * exponentialBallRadiusFactor inp.decay inp.D < inp.D ∧
-      2 * exponentialBallRadiusFactor inp.decay inp.D <
+      2 * Covering.exponentialBallRadiusFactor inp.decay inp.D < inp.D ∧
+      2 * Covering.exponentialBallRadiusFactor inp.decay inp.D <
         inp.normalRadius.ratio * inp.D ∧
       (∀ gamma : LiveSlot L inp.pack r,
         let Rgamma := L.rInf (gamma.1 : Nat) + 1
@@ -655,12 +657,12 @@ theorem MetricCompactBase.exists_support_diag_fin
           (2 / 3 : Real) * (q gamma : Real)) ∧
       (∀ gamma : LiveSlot L inp.pack r,
         PhaseFlow.phaseErr
-            (normalPhaseK inp.normalBounds (2 * q gamma)) < T) ∧
+            (NormalCoordinates.Phase.normalPhaseK inp.normalBounds (2 * q gamma)) < T) ∧
       (∀ gamma : LiveSlot L inp.pack r,
         N * (T - PhaseFlow.phaseErr
-              (normalPhaseK inp.normalBounds (2 * q gamma)))⁻¹ *
+              (NormalCoordinates.Phase.normalPhaseK inp.normalBounds (2 * q gamma)))⁻¹ *
             PhaseFlow.phaseErr
-              (normalPhaseK inp.normalBounds (2 * q gamma)) < 1 / 24) ∧
+              (NormalCoordinates.Phase.normalPhaseK inp.normalBounds (2 * q gamma)) < 1 / 24) ∧
       (∀ gamma : LiveSlot L inp.pack r,
         C1 gamma ⊆ Metric.ball 0 ((q gamma : Real) / 2)) ∧
       (∀ n (alpha : LiveSlot L inp.pack r),
@@ -672,15 +674,15 @@ theorem MetricCompactBase.exists_support_diag_fin
         let Ualpha := Metric.ball (0 : E)
           (inp.normalRadius.phaseRadius Ralpha)
         ContDiffOn Real (∞ : WithTop ℕ∞) (gInf alpha) Ualpha ∧
-        MapCInfConvergenceOnCompacts Ualpha
-          (fun n ↦ normalCoordMetric (I := I)
+        Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Ualpha
+          (fun n ↦ NormalCoordinates.Metric.normalCoordMetric (I := I)
             (X.obj (Ltheta.φ n)) (c alpha n))
           (gInf alpha) ∧
         ∀ z ∈ Ualpha, ∀ v : E,
           (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf alpha z v v ∧
             gInf alpha z v v ≤ 2 * ‖v‖ ^ 2) ∧
-      (∀ n, HasControlledLiveNormalBranches (I := I) P Ltheta inp.pack r n
-        hcomplete hconn aMin q δ) ∧
+      (∀ n, CenterOfMass.Construction.HasControlledLiveNormalBranches (I := I) P Ltheta inp.pack r n
+        hcomplete aMin q δ) ∧
       (∀ n (gamma : LiveSlot L inp.pack r),
         let Rgamma := Ltheta.rInf (gamma.1 : Nat) + 1
         let rho := aMin * inp.decay.mu Rgamma
@@ -694,16 +696,15 @@ theorem MetricCompactBase.exists_support_diag_fin
         letI : T2Space (TangentBundle I (X.obj (Ltheta.φ n)).M) :=
           (X.obj (Ltheta.φ n)).t2TangentBundle
         Metric.ball (0 : E) rho ⊆
-            normalQuarter (I := I) (X.obj (Ltheta.φ n)) x ∧
+            NormalCoordinates.Metric.normalQuarter (I := I) (X.obj (Ltheta.φ n)) x ∧
           rho ≤ inp.normalBounds.radius (Ltheta.φ n) x ∧
-          rho / 2 ≤ metricCoerciveExpRadius
+          rho / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius
             (I := I) (X.obj (Ltheta.φ n)).metric x) ∧
       (∀ alpha,
-        HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
+        NormalCoordinates.DiagonalInverse.HasDiagPairConvergence (I := I) (hcomplete.subseq index)
           (c alpha) (q alpha) (q alpha / 2)
           (δ alpha) (deltaInf alpha) (e alpha) (eInf alpha) ∧
-        ∀ n, NormalDiagFence (I := I) (Xtheta.obj n)
+        ∀ n, NormalCoordinates.Phase.NormalDiagFence (I := I) (Xtheta.obj n)
           (c alpha n) (q alpha) (e alpha n)) ∧
       ∀ n, HasSupportedCenterMapConstruction (I := I) inp P L r hr theta htheta n
         hcomplete hconn U aInf q δ := by
@@ -713,7 +714,7 @@ theorem MetricCompactBase.exists_support_diag_fin
       hqAcc, herr, hinvErr,
       hcore, hbranch, hscaleTail, hcapTail⟩ :=
     b.exists_supported_finite_center_of_mass hcomplete hconn r hr
-  let P := properMetricsOfCompleteConnected (I := I) hcomplete hconn
+  let P := MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn
   let Lphi := L.subseq hphi
   have hq : ∀ alpha : LiveSlot L inp.pack r, 0 < q alpha := by
     intro alpha
@@ -728,7 +729,7 @@ theorem MetricCompactBase.exists_support_diag_fin
   have hqWidePhi : ∀ alpha : LiveSlot L inp.pack r,
       6 * (q alpha : Real) < inp.normalRadius.phaseRadius
         (Lphi.rInf (alpha.1 : Nat) + 1) := by
-    simpa only [Lphi, NetLimitData.subseq] using hqWide
+    simpa only [Lphi, Covering.GoodCovering.Sequence.NetLimitData.subseq] using hqWide
   let ScaleAt : Nat → Prop := fun n ↦
     ∀ gamma : LiveSlot L inp.pack r,
       let Rgamma := Lphi.rInf (gamma.1 : Nat) + 1
@@ -743,9 +744,9 @@ theorem MetricCompactBase.exists_support_diag_fin
       letI : T2Space (TangentBundle I (X.obj (Lphi.φ n)).M) :=
         (X.obj (Lphi.φ n)).t2TangentBundle
       Metric.ball (0 : E) rho ⊆
-          normalQuarter (I := I) (X.obj (Lphi.φ n)) x ∧
+          NormalCoordinates.Metric.normalQuarter (I := I) (X.obj (Lphi.φ n)) x ∧
         rho ≤ inp.normalBounds.radius (Lphi.φ n) x ∧
-        rho / 2 ≤ metricCoerciveExpRadius
+        rho / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius
           (I := I) (X.obj (Lphi.φ n)).metric x
   let Q : Nat → Prop := fun n ↦
     HasSupportedCenterMapConstruction (I := I) inp P L r hr phi hphi n
@@ -762,10 +763,10 @@ theorem MetricCompactBase.exists_support_diag_fin
   have htheta : StrictMono theta := hphi.comp hpsi
   let Ltheta := L.subseq htheta
   have hconvTheta :
-      HasSupportedCenterMapConvergence (I := I) inp P L r hr theta htheta U C0 C1
+      Convergence.HasSupportedCenterMapConvergence (I := I) inp P L r hr theta htheta U C0 C1
         aInf Jinf Jbarinf := by
     simpa only [theta] using
-      HasSupportedCenterMapConvergence.subseq inp P L r hr hphi U C0 C1 aInf Jinf Jbarinf
+      Convergence.HasSupportedCenterMapConvergence.subseq inp P L r hr hphi U C0 C1 aInf Jinf Jbarinf
         hconv hpsi
   have hcenter : ∀ n (alpha : LiveSlot L inp.pack r),
       inp.decay.dist (Ltheta.φ n)
@@ -779,8 +780,8 @@ theorem MetricCompactBase.exists_support_diag_fin
       let Ualpha := Metric.ball (0 : E)
         (inp.normalRadius.phaseRadius Ralpha)
       ContDiffOn Real (∞ : WithTop ℕ∞) (gInf alpha) Ualpha ∧
-      MapCInfConvergenceOnCompacts Ualpha
-        (fun n ↦ normalCoordMetric (I := I)
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts Ualpha
+        (fun n ↦ NormalCoordinates.Metric.normalCoordMetric (I := I)
           (X.obj (Ltheta.φ n))
           (seqCenterD inp.decay P Ltheta n (alpha.1 : Nat)))
         (gInf alpha) ∧
@@ -790,8 +791,8 @@ theorem MetricCompactBase.exists_support_diag_fin
     intro alpha
     with_unfolding_all exact hmetric0 alpha
   have hbranchTheta : ∀ n,
-      HasControlledLiveNormalBranches (I := I) P Ltheta inp.pack r n
-        hcomplete hconn aMin q δ := by
+      CenterOfMass.Construction.HasControlledLiveNormalBranches (I := I) P Ltheta inp.pack r n
+        hcomplete aMin q δ := by
     intro n
     with_unfolding_all exact hbranchAll n
   have hscaleAll : ∀ n (gamma : LiveSlot L inp.pack r),
@@ -807,24 +808,23 @@ theorem MetricCompactBase.exists_support_diag_fin
       letI : T2Space (TangentBundle I (X.obj (Ltheta.φ n)).M) :=
         (X.obj (Ltheta.φ n)).t2TangentBundle
       Metric.ball (0 : E) rho ⊆
-          normalQuarter (I := I) (X.obj (Ltheta.φ n)) x ∧
+          NormalCoordinates.Metric.normalQuarter (I := I) (X.obj (Ltheta.φ n)) x ∧
         rho ≤ inp.normalBounds.radius (Ltheta.φ n) x ∧
-        rho / 2 ≤ metricCoerciveExpRadius
+        rho / 2 ≤ Exponential.GaussLemma.metricCoerciveExpRadius
           (I := I) (X.obj (Ltheta.φ n)).metric x := by
     intro n gamma
     have hn := hQAll n
     dsimp only [Q] at hn
     with_unfolding_all exact hn.2 gamma
   let index : Nat → Nat := fun n ↦ Ltheta.φ n
-  let Xtheta : PointedRiemannianSeq.{u, uE, uH} (I := I) := X.subseq index
+  let Xtheta : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I) := X.subseq index
   let c : LiveSlot L inp.pack r → ∀ n : Nat, (Xtheta.obj n).M :=
     fun alpha n ↦ seqCenterD inp.decay P Ltheta n (alpha.1 : Nat)
   have hpair : ∀ alpha,
-      HasDiagPairConvergence (I := I) (hcomplete.subseq index)
-          (PointedRiemannianSeq.connected_subseq hconn index)
+      NormalCoordinates.DiagonalInverse.HasDiagPairConvergence (I := I) (hcomplete.subseq index)
           (c alpha) (q alpha) (q alpha / 2)
           (δ alpha) (deltaInf alpha) (e alpha) (eInf alpha) ∧
-        ∀ n, NormalDiagFence (I := I) (Xtheta.obj n)
+        ∀ n, NormalCoordinates.Phase.NormalDiagFence (I := I) (Xtheta.obj n)
           (c alpha n) (q alpha) (e alpha n) := by
     intro alpha
     with_unfolding_all exact hpair0 alpha
@@ -843,34 +843,34 @@ theorem MetricCompactBase.exists_support_diag_fin
     herr, hinvErr, hcore,
     hcenter, hmetric, hbranchTheta, hscaleAll, hpair, hcapAll⟩
 
-theorem MetricCompactBase.exists_center_of_mass_on_source
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (b : MetricCompactBase (I := I) X)
-    (hcomplete : SeqMetricComplete (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.MetricCompactBase.exists_center_of_mass_on_source
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (b : MetricCompactness.MetricCompactBase (I := I) X)
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
     (r : Real) (hr : 0 ≤ r) :
     ∃ (aMin : Real) (_haMin : 0 < aMin)
-        (inp : MetricCompactnessAssumptions (I := I) X)
-        (L : NetLimitData inp.decay inp.D
-          (properMetricsOfCompleteConnected (I := I) hcomplete hconn))
+        (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+        (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D
+          (MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn))
         (phi : Nat → Nat) (hphi : StrictMono phi)
         (U : LiveSlot L inp.pack r → Set E)
         (aInf : (alpha : LiveSlot L inp.pack r) →
           Fin (inp.pack.A r) → E → Real)
         (q : LiveSlot L inp.pack r → NNReal)
         (δ : LiveSlot L inp.pack r → Real),
-      let P := properMetricsOfCompleteConnected (I := I) hcomplete hconn
+      let P := MetricCompactness.properMetricsOfCompleteConnected (I := I) hcomplete hconn
       let Lphi := L.subseq hphi
       let beta := fun (n : Nat) (alpha : LiveSlot L inp.pack r) =>
         seqCenterD inp.decay P Lphi n (alpha.1 : Nat)
       let weightInf := fun (alpha : LiveSlot L inp.pack r) (z : E)
           (gamma : Fin (inp.pack.A r)) =>
-        rawWeights
-          (cutRaw
-            (aInf alpha (baseIndex inp.decay inp.realizes inp.pack hr))
-            (aInf alpha) (baseIndex inp.decay inp.realizes inp.pack hr))
+        CenterOfMass.Average.Weights.rawWeights
+          (CenterOfMass.Average.Weights.cutRaw
+            (aInf alpha (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hr))
+            (aInf alpha) (AtomWeights.baseIndex inp.decay inp.realizes inp.pack hr))
           z gamma
       (∀ gamma : LiveSlot L inp.pack r,
         let Rgamma := L.rInf (gamma.1 : Nat) + 1
@@ -899,7 +899,7 @@ theorem MetricCompactBase.exists_center_of_mass_on_source
             (fun z : Y.M => TangentSpace I z) := Y.riemBundle_cont (I := I)
         letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
         letI : CompleteSpace Y.M :=
-          MetricComplete.complete (I := I) Y (hcomplete.complete (Lphi.φ n))
+          CheegerGromov.Pointed.MetricComplete.complete (I := I) Y (hcomplete.complete (Lphi.φ n))
         letI : MetricSpace Y.M :=
           HopfRinow.riemMetricSpace (I := I) (M := Y.M)
         let chi := fun (alpha : LiveSlot L inp.pack r) =>
@@ -911,15 +911,15 @@ theorem MetricCompactBase.exists_center_of_mass_on_source
             (x : Y.M) (gamma : Fin (inp.pack.A r)) =>
           weightInf alpha (chi alpha x) gamma
         let pairPoints : (alpha : LiveSlot L inp.pack r) →
-            InterSlot L inp.pack r alpha → Nat → Nat → Y.M → Y.M :=
+            Gluing.Transition.InterSlot L inp.pack r alpha → Nat → Nat → Y.M → Y.M :=
           fun alpha target a b x =>
             (chi alpha).symm
-              (normalTransition (I := I) (X.obj (Lphi.φ b))
+              (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (Lphi.φ b))
                 (beta b target.1) (beta b alpha)
-                (normalTransition (I := I) (X.obj (Lphi.φ a))
+                (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (Lphi.φ a))
                   (beta a alpha) (beta a target.1) (chi alpha x)))
         let points := fun (alpha : LiveSlot L inp.pack r) =>
-          totalPoints (X := X) pairPoints alpha
+          Selection.totalPoints (X := X) pairPoints alpha
         HasSourceFiniteCenterOfMassSolution (I := I) inp.decay P Lphi inp.pack r n
           hcomplete hconn q δ sourceBall sourcePatch localWeight points := by
   obtain ⟨aMin, haMin, inp, L, phi, hphi, U, _C0, _C1, aInf, _Jinf,
@@ -932,5 +932,5 @@ theorem MetricCompactBase.exists_center_of_mass_on_source
   filter_upwards [htail] with n hn
   exact hn.2.toSource
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end CenterMap.Construction
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing

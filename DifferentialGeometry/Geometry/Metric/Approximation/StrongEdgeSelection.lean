@@ -1,29 +1,20 @@
-import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
+module
 
-/-!
-# LFR44: a finite strong-edge family covering the nonslim stratum and the weak points
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSelection
 
-Blueprint 207A, LFR44 (`thm:collapse-strong-edge-density-cover`, A:28614–28752), finite-selection
-paragraph (A:28700–28720). From the two density items (every point of `N` is within `Δρ(q)` of some
-`q ∈ E`, every point of `W` within `ρ(q)`), a compact space with a positive `Λ`-Lipschitz scale,
-`ΛΔ ≤ 1/100`, has a finite family `q_i ∈ E` with pairwise disjoint `B(q_i, Δρ(q_i)/3)` whose balls
-`B(q_i, 2Δρ(q_i))` cover `N ∪ W` (the blueprint states radius `3Δρ(q_i)` and remarks that `2` holds)
-and whose balls `B(q_i, Δρ(q_i))` cover `E`. The selection is LC63's finite Vitali selection
-(`Metric.exists_finite_disjoint_lipschitz_scale_selection`), a valid alternative to the source's
-maximal-cardinality choice. An empty `E` gives the empty family.
--/
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X : Type*} [MetricSpace X]
 
-/-- **LFR44, finite selection.** -/
-theorem exists_finite_strong_edge_selection [CompactSpace X] {E N W : Set X} {ρ : X → ℝ}
-    {Λ : NNReal} {Δ : ℝ} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hΔ : 1 ≤ Δ)
+theorem exists_finite_strong_edge_selection_of_compact_envelope
+    {K E N W : Set X} (hK : IsCompact K) (hEK : E ⊆ K) {ρ : X → ℝ} {Λ : NNReal} {Δ : ℝ}
+    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hΔ : 1 ≤ Δ)
     (hsmall : (Λ : ℝ) * Δ ≤ 1 / 100)
     (hN : ∀ p ∈ N, ∃ q ∈ E, dist p q < Δ * ρ q) (hW : ∀ p ∈ W, ∃ q ∈ E, dist p q < ρ q) :
     ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
@@ -31,7 +22,8 @@ theorem exists_finite_strong_edge_selection [CompactSpace X] {E N W : Set X} {ρ
       ∀ q ∈ E, ∃ i ∈ I, dist q i < Δ * ρ i := by
   have hΔpos : 0 < Δ := by linarith
   obtain ⟨I, hIE, hfin, hdisj, hcov⟩ :=
-    exists_finite_disjoint_lipschitz_scale_selection E hρ hρpos hΔpos hsmall
+    Metric.exists_finite_disjoint_lipschitz_scale_selection_of_compact_envelope hK hEK hρ hρpos
+      hΔpos hsmall
   refine ⟨I, hIE, hfin, hdisj, ?_, ?_⟩
   · have hnear (p : X) (q : X) (hq : q ∈ E) (hpq : dist p q < Δ * ρ q) :
         ∃ i ∈ I, dist p i < 2 * Δ * ρ i := by
@@ -48,4 +40,15 @@ theorem exists_finite_strong_edge_selection [CompactSpace X] {E N W : Set X} {ρ
     have := mul_pos hΔpos (hρpos i)
     nlinarith
 
-end GC.MetricGeometry
+theorem exists_finite_strong_edge_selection [CompactSpace X] {E N W : Set X} {ρ : X → ℝ}
+    {Λ : NNReal} {Δ : ℝ} (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hΔ : 1 ≤ Δ)
+    (hsmall : (Λ : ℝ) * Δ ≤ 1 / 100)
+    (hN : ∀ p ∈ N, ∃ q ∈ E, dist p q < Δ * ρ q) (hW : ∀ p ∈ W, ∃ q ∈ E, dist p q < ρ q) :
+    ∃ I : Set X, I ⊆ E ∧ I.Finite ∧ I.PairwiseDisjoint (fun i => ball i (Δ * ρ i / 3)) ∧
+      (∀ p ∈ N ∪ W, ∃ i ∈ I, dist p i < 2 * Δ * ρ i) ∧
+      ∀ q ∈ E, ∃ i ∈ I, dist q i < Δ * ρ i := by
+  exact exists_finite_strong_edge_selection_of_compact_envelope
+    (K := univ) (E := E) (N := N) (W := W) isCompact_univ (subset_univ E) hρ hρpos hΔ hsmall
+    hN hW
+
+end DifferentialGeometry.Geometry.Metric.Approximation

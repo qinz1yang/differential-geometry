@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
-import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+public import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
+
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem exists_boundaryLevel_diffeomorph_of_product_chart
     {E H W F H' M G H'' N : Type*}

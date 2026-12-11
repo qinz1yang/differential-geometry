@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+
+public section
 
 noncomputable section
 namespace DifferentialGeometry.Geometry
-open Set Bundle Filter
+open Set _root_.Bundle Filter
 open scoped Manifold ContDiff Topology
 variable {F E H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

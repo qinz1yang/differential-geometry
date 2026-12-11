@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+public section
 
 set_option autoImplicit false
 
 open Metric Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {Z E X Y : Type*} [MetricSpace Z] [MetricSpace E] [MetricSpace X] [MetricSpace Y]
 
 private theorem factor_lift (p : Z) (u : E) (x₀ : X) {b R : ℝ}
-    (f : KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
+    (f : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
     (hR : R ≤ b⁻¹ - b) :
     ∃ a : X → Z, a x₀ = p ∧ ∀ x, dist x x₀ < R →
       dist (a x) p < dist x x₀ + 3 * b ∧
@@ -42,25 +46,16 @@ private theorem factor_lift (p : Z) (u : E) (x₀ : X) {b R : ℝ}
   choose a ha hb using hex
   exact ⟨a, ha x₀ rfl, hb⟩
 
-
-private theorem product_dist_le_sum {A B : Type*} [MetricSpace A] [MetricSpace B]
-    (x y : WithLp 2 (A × B)) :
-    dist x y ≤ dist x.fst y.fst + dist x.snd y.snd := by
-  nlinarith [WithLp.prod_dist_sq_eq_add_sq x y, dist_nonneg (x := x) (y := y),
-    dist_nonneg (x := x.fst) (y := y.fst), dist_nonneg (x := x.snd) (y := y.snd),
-    mul_nonneg (dist_nonneg (x := x.fst) (y := y.fst))
-      (dist_nonneg (x := x.snd) (y := y.snd))]
-
 theorem exists_factor_approximation_of_common_coordinate
     {L η θ : ℝ}
     (hL : 1 ≤ L) (hη : 0 < η) (hη1 : η < 1) (hθ : 0 < θ) :
     ∃ ε : ℝ, 0 < ε ∧
       ∀ {Z E X Y : Type*} [MetricSpace Z] [MetricSpace E] [MetricSpace X] [MetricSpace Y]
         (p : Z) (u : E) (x₀ : X) (y₀ : Y) (b e : ℝ), b < ε → e < ε →
-      ∀ (f : KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
-        (g : KleinerLottApprox p (WithLp.toLp 2 (u, y₀)) e),
+      ∀ (f : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, x₀)) b)
+        (g : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 (u, y₀)) e),
         (∀ z, (f.toFun z).fst = (g.toFun z).fst) →
-        ∃ G : KleinerLottApprox x₀ y₀ η, ∀ z ∈ ball p L,
+        ∃ G : KleinerLottApproximation.KleinerLottApprox x₀ y₀ η, ∀ z ∈ ball p L,
           dist (G.toFun (f.toFun z).snd) (g.toFun z).snd < θ := by
   classical
   let R := 4 * (L + η⁻¹ + 1)
@@ -115,7 +110,15 @@ theorem exists_factor_approximation_of_common_coordinate
       rw [← hcoord, ← hcoord]
       have := dist_triangle_right (f.toFun (a x)).fst (f.toFun (a x')).fst u
       linarith [hfirst x hx, hfirst x' hx']
-    have hu := product_dist_le_sum (g.toFun (a x)) (g.toFun (a x'))
+    have hu : dist (g.toFun (a x)) (g.toFun (a x')) ≤
+        dist (g.toFun (a x)).fst (g.toFun (a x')).fst +
+          dist (g.toFun (a x)).snd (g.toFun (a x')).snd := by
+      nlinarith [WithLp.prod_dist_sq_eq_add_sq (g.toFun (a x)) (g.toFun (a x')),
+        dist_nonneg (x := g.toFun (a x)) (y := g.toFun (a x')),
+        dist_nonneg (x := (g.toFun (a x)).fst) (y := (g.toFun (a x')).fst),
+        dist_nonneg (x := (g.toFun (a x)).snd) (y := (g.toFun (a x')).snd),
+        mul_nonneg (dist_nonneg (x := (g.toFun (a x)).fst) (y := (g.toFun (a x')).fst))
+          (dist_nonneg (x := (g.toFun (a x)).snd) (y := (g.toFun (a x')).snd))]
     have hl := WithLp.dist_snd_le (g.toFun (a x)) (g.toFun (a x'))
     change |dist (g.toFun (a x)).snd (g.toFun (a x')).snd - dist x x'| < _
     exact abs_lt.mpr ⟨by linarith [(ha x hx).2.1, (ha x' hx').2.1],
@@ -162,7 +165,7 @@ theorem exists_factor_approximation_of_common_coordinate
     refine ⟨x, hxi, ?_⟩
     change dist y (g.toFun (a x)).snd < η
     linarith
-  let F : KleinerLottApprox x₀ y₀ η :=
+  let F : KleinerLottApproximation.KleinerLottApprox x₀ y₀ η :=
     ⟨hη, hη1, G, hG0,
       fun x hx x' hx' => (hdist x x' (hx.trans hηR) (hx'.trans hηR)).le.trans (by linarith),
       fun y hy => by
@@ -181,7 +184,15 @@ theorem exists_factor_approximation_of_common_coordinate
     linarith
   have hxR : dist x x₀ < R := by dsimp [R]; linarith
   have hza : dist z (a x) < dist (f.toFun z).fst (f.toFun (a x)).fst + 3 * b := by
-    have hsum := product_dist_le_sum (f.toFun z) (f.toFun (a x))
+    have hsum : dist (f.toFun z) (f.toFun (a x)) ≤
+        dist (f.toFun z).fst (f.toFun (a x)).fst +
+          dist (f.toFun z).snd (f.toFun (a x)).snd := by
+      nlinarith [WithLp.prod_dist_sq_eq_add_sq (f.toFun z) (f.toFun (a x)),
+        dist_nonneg (x := f.toFun z) (y := f.toFun (a x)),
+        dist_nonneg (x := (f.toFun z).fst) (y := (f.toFun (a x)).fst),
+        dist_nonneg (x := (f.toFun z).snd) (y := (f.toFun (a x)).snd),
+        mul_nonneg (dist_nonneg (x := (f.toFun z).fst) (y := (f.toFun (a x)).fst))
+          (dist_nonneg (x := (f.toFun z).snd) (y := (f.toFun (a x)).snd))]
     have hs := WithLp.dist_snd_le (f.toFun (a x)) (WithLp.toLp 2 (u, x))
     have hd := (abs_le.mp (f.distortion z hzb (a x) (ha x hxR).2.2)).1
     rw [dist_comm (f.toFun (a x)).snd] at hs
@@ -199,20 +210,30 @@ theorem exists_factor_approximation_of_common_coordinate
     rw [hcoord, hcoord] at hza
     linarith
   have hsq := WithLp.prod_dist_sq_eq_add_sq (g.toFun z) (g.toFun (a x))
+  have hδ0 : 0 < e + 3 * b := by linarith only [he0, hb0]
   have hsmall : (2 * L + 8) * (e + 3 * b) < θ ^ 2 := by
-    have hp : 0 < 100 * (L + 1) := by linarith
+    have hp : 0 < 100 * (L + 1) := by linarith only [hL]
     have hbt := (lt_div_iff₀ hp).mp hbθ
     have het := (lt_div_iff₀ hp).mp heθ
-    nlinarith
+    have hcombined : 25 * (L + 1) * (e + 3 * b) < θ ^ 2 := by
+      nlinarith only [hbt, het]
+    have hcoef : 2 * L + 8 < 25 * (L + 1) := by linarith only [hL]
+    exact (mul_lt_mul_of_pos_right hcoef hδ0).trans hcombined
   rw [hcoord, hcoord] at hU
   have hd0 := dist_nonneg (x := (g.toFun z)) (y := g.toFun (a x))
   have hu0 := dist_nonneg (x := (g.toFun z).fst) (y := (g.toFun (a x)).fst)
   have hprodSq := (sq_lt_sq₀ hd0 (by positivity : 0 ≤
     dist (g.toFun z).fst (g.toFun (a x)).fst + (e + 3 * b))).mpr hprod
-  have hUbound := mul_lt_mul_of_pos_right hU (by linarith : 0 < e + 3 * b)
-  have herr : (e + 3 * b) ^ 2 < (e + 3 * b) := by nlinarith
+  have hUbound := mul_lt_mul_of_pos_right hU hδ0
+  have herr : (e + 3 * b) ^ 2 < (e + 3 * b) := by
+    have hδ1 : e + 3 * b < 1 := by linarith only [he1, hb1]
+    simpa only [pow_two, one_mul] using mul_lt_mul_of_pos_right hδ1 hδ0
+  have hgap : 0 < (7 - 6 * b) * (e + 3 * b) :=
+    mul_pos (by linarith only [hb1]) hδ0
+  have hsquare : dist (g.toFun z).snd (g.toFun (a x)).snd ^ 2 < θ ^ 2 := by
+    nlinarith only [hsq, hprodSq, hUbound, herr, hsmall, hgap]
   change dist (g.toFun (a x)).snd (g.toFun z).snd < θ
   rw [dist_comm]
-  nlinarith [sq_nonneg (dist (g.toFun z).snd (g.toFun (a x)).snd - θ)]
+  exact (sq_lt_sq₀ dist_nonneg hθ.le).mp hsquare
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

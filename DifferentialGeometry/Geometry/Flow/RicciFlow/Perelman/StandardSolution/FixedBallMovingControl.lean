@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.LocalMetricBallContainment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedSetVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedSetVolumeComparison
+public import DifferentialGeometry.Geometry.Metric.LocalMetricBallContainment
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open Bundle Manifold Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Noncollapsing
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section General
 
@@ -21,19 +25,19 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem fixed_ball_moving_rm_control
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : FlowMetricBall S time)
     (hslab : Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.carrier)
     (hreg : Ioc ((time : ℝ) - B.radius ^ 2) (time : ℝ) ⊆ D.regular)
     (hRm : ∀ s ∈ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ),
       ∀ z ∈ B.set, B.radius ^ 4 * FlowMetricBall.rmNormSq S s z ≤ 1)
     (y : M)
-    (hy : riemannianEDistOf (I := I) (S.base.metric (time : ℝ)) B.center y <
+    (hy : riemannianEDistOf (I := I) (S.metric (time : ℝ)) B.center y <
       ENNReal.ofReal (B.radius / 2))
-    (t : RealTimeInterval.FlowTime D)
+    (t : Analysis.TimeInterval.RealTimeInterval.FlowTime D)
     (ht : (t : ℝ) ∈ Icc ((time : ℝ) - B.radius ^ 2 / 2) (time : ℝ)) :
     ∃ C : FlowMetricBall S t,
       C.center = y ∧
@@ -110,18 +114,18 @@ theorem fixed_ball_moving_rm_control
     intro s hs z hz
     have hm := hmetric s (hwindow hs)
     have hlocal : ∀ q : M,
-        riemannianEDistOf (I := I) (S.base.metric (time : ℝ)) B.center q <
+        riemannianEDistOf (I := I) (S.metric (time : ℝ)) B.center q <
           ENNReal.ofReal B.radius →
         ∀ v : TangentSpace I q,
-          (S.base.metric (time : ℝ)).inner q v v ≤
-            Q * (S.base.metric s).inner q v v := by
+          (S.metric (time : ℝ)).inner q v v ≤
+            Q * (S.metric s).inner q v v := by
       intro q hq v
       exact (hm.2 q hq v).1
     have hsub := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_ball_subset_of_local_quad
-      (S.base.metric (time : ℝ)) (S.base.metric s) B.center y
+      (S.metric (time : ℝ)) (S.metric s) B.center y
       B.radius_pos hQ hy hlocal
     apply hsub
-    change riemannianEDistOf (I := I) (S.base.metric s) y z < ENNReal.ofReal R at hz
+    change riemannianEDistOf (I := I) (S.metric s) y z < ENNReal.ofReal R at hz
     exact hz.trans_le (ENNReal.ofReal_le_ofReal hRcompare)
   refine ⟨C, rfl, rfl, hregular, hcontain, ?_⟩
   constructor
@@ -129,12 +133,12 @@ theorem fixed_ball_moving_rm_control
   · intro s hs z hz
     have hcurv := hRm s (hlarge hs) z (hcontain s hs hz)
     have hRm0 : 0 ≤ FlowMetricBall.rmNormSq S s z :=
-      normSq0S_nonneg (I := I) (S.base.metric s) z 4 (S.base.rm04 s z)
+      normSq0S_nonneg (I := I) (S.metric s) z 4 (S.rm04 s z)
     have hpow : R ^ 4 ≤ B.radius ^ 4 := pow_le_pow_left₀ hR.le hRle 4
     exact (mul_le_mul_of_nonneg_right hpow hRm0).trans hcurv
 
 end General
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

@@ -1,10 +1,25 @@
-import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleOrientationClosure
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -71,7 +86,7 @@ theorem localDiffeomorph_orientation_comp
     change mfderiv (𝓡 n) (𝓡 n) (r ∘ f) x v = mfderiv (𝓡 n) (𝓡 n) r (f x)
       (mfderiv (𝓡 n) (𝓡 n) f x v)
     exact mfderiv_comp_apply x (r.mdifferentiable (by simp) _) (hf.mdifferentiable (by simp) _) v
-  rw [he, ← DifferentialGeometry.VectorBundle.map_orientation_trans_between, hfo]
+  rw [he, ← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between, hfo]
   exact hr (f x)
 
 theorem exists_orientationReversing_sphereTwoTimesCircleLift :

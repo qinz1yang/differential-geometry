@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeGraph
-import Mathlib.Combinatorics.SimpleGraph.Matching
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell.Defs
+
+public section
 
 open Set Topology
 
@@ -54,50 +57,11 @@ theorem mem_boundaryComplex_vertices_iff_edgeGraph_neighborSet_ncard_eq_one
     rw [← Set.ncard_eq_one, ← SimplicialComplex.ncard_neighborSet_edgeGraph]
     exact hdegree
 
-open Classical in
-structure NormalSingularSetTriangulation
-    {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    (D : SingularTwoCell M) (BdM : Set M) where
-  carrier : Set M
-  piece : PLPiece 3 M carrier
-  complex : Geometry.SimplicialComplex ℝ
-    (EuclideanSpace ℝ (Fin piece.ambientDim))
-  finite_faces : complex.faces.Finite
-  faces_subset : complex.faces ⊆ piece.piece.complex.faces
-  isManifoldWithBoundary : IsCombinatorialManifoldWithBoundary 1 complex
-  map_space : piece.piece.map '' complex.space = doublePointSet D D.domain
-  map_boundary : piece.piece.map '' (boundaryComplex 1 complex).space =
-    doublePointSet D D.domain ∩ BdM
-
-open Classical in
-structure NormalSingularCellData
-    {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    (D : SingularTwoCell M) (BdM B : Set M) where
-  locallyInjective : ∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, Set.InjOn D U
-  fiber_le_two : ∀ y, (D.domain ∩ D ⁻¹' {y}).encard ≤ 2
-  boundary_image_subset : Set.range D.boundary ⊆ B
-  image_inter_boundary : D '' D.domain ∩ BdM = Set.range D.boundary
-  singularSet : NormalSingularSetTriangulation D BdM
-  crossing : ∀ y ∈ doublePointSet D D.domain,
-    ∃ e ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e.source ∧
-      HasPLNormalDoubleCrossingAt (e ∘ D) (D.domain ∩ D ⁻¹' e.source)
-        (e '' (e.source ∩ BdM)) (e y)
-
 namespace NormalSingularSetTriangulation
 
 variable {M : Type u} [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   {D : SingularTwoCell M} {BdM : Set M}
-
-abbrev Branch (T : NormalSingularSetTriangulation D BdM) :=
-  (SimplicialComplex.edgeGraph T.complex).ConnectedComponent
-
-def IsBoundaryBranch (T : NormalSingularSetTriangulation D BdM)
-    (c : T.Branch) : Prop :=
-  ∃ v, v ∈ c.supp ∧
-    ((SimplicialComplex.edgeGraph T.complex).neighborSet v).ncard = 1
 
 open Classical in
 theorem neighborSet_ncard_eq_one_or_two
@@ -105,13 +69,8 @@ theorem neighborSet_ncard_eq_one_or_two
     ((SimplicialComplex.edgeGraph T.complex).neighborSet v).ncard = 1 ∨
       ((SimplicialComplex.edgeGraph T.complex).neighborSet v).ncard = 2 := by
   let _ : Finite T.complex.faces := T.finite_faces.to_subtype
-  obtain ⟨hcard, hneighbors⟩ :=
-    (isCombinatorialManifoldWithBoundary_one_iff T.complex).mp
-      T.isManifoldWithBoundary
-  rw [SimplicialComplex.ncard_neighborSet_edgeGraph]
-  rcases hneighbors v v.property with ⟨a, ha⟩ | ⟨a, b, hab, habset⟩
-  · exact Or.inl (by rw [ha, Set.ncard_singleton])
-  · exact Or.inr (by rw [habset, Set.ncard_pair hab])
+  exact IsCombinatorialManifoldWithBoundary.edgeGraph_neighborSet_ncard_eq_one_or_two
+    T.complex T.isManifoldWithBoundary v
 
 open Classical in
 theorem neighborSet_ncard_eq_two_of_not_isBoundaryBranch
@@ -132,18 +91,6 @@ theorem exists_degree_one_vertex_of_isBoundaryBranch
       ((SimplicialComplex.edgeGraph T.complex).neighborSet v).ncard = 1 := by
   obtain ⟨v, hv, hvb⟩ := hc
   exact ⟨v, hv, hvb⟩
-
-open Classical in
-noncomputable def closedBranchCount (T : NormalSingularSetTriangulation D BdM) : ℕ :=
-  Nat.card {c : T.Branch // ¬T.IsBoundaryBranch c}
-
-open Classical in
-noncomputable def boundaryBranchCount (T : NormalSingularSetTriangulation D BdM) : ℕ :=
-  Nat.card {c : T.Branch // T.IsBoundaryBranch c}
-
-open Classical in
-noncomputable def complexity (T : NormalSingularSetTriangulation D BdM) : ℕ :=
-  T.closedBranchCount + T.boundaryBranchCount
 
 theorem complex_space_eq_empty_iff (T : NormalSingularSetTriangulation D BdM) :
     T.complex.space = ∅ ↔ doublePointSet D D.domain = ∅ := by
@@ -235,16 +182,21 @@ variable {M : Type u} [TopologicalSpace M]
   {D : SingularTwoCell M} {BdM B : Set M}
 
 open Classical in
-theorem IsNormalSingularCell.exists_normalSingularCellData
-    (h : IsNormalSingularCell D BdM B) :
+theorem exists_normalSingularCellData
+    (hlocallyInjective : ∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, Set.InjOn D U)
+    (hfiber_le_two : ∀ y, (D.domain ∩ D ⁻¹' {y}).encard ≤ 2)
+    (hboundary_image_subset : Set.range D.boundary ⊆ B)
+    (himage_inter_boundary : D '' D.domain ∩ BdM = Set.range D.boundary)
+    (hdoublePointSet_triangulated : D.HasTriangulatedDoublePointSet BdM)
+    (hcrossing : D.HasNormalDoubleCrossings BdM) :
     Nonempty (NormalSingularCellData D BdM B) := by
-  obtain ⟨P, T, G, hfinite, hfaces, hmanifold, hspace, hboundary⟩ :=
-    h.doublePointSet_triangulated
+  obtain ⟨P, T, G, hfinite, hfaces, hmanifold, hspace, hmapBoundary⟩ :=
+    hdoublePointSet_triangulated
   exact ⟨{
-    locallyInjective := h.locallyInjective
-    fiber_le_two := h.fiber_le_two
-    boundary_image_subset := h.boundary_image_subset
-    image_inter_boundary := h.image_inter_boundary
+    locallyInjective := hlocallyInjective
+    fiber_le_two := hfiber_le_two
+    boundary_image_subset := hboundary_image_subset
+    image_inter_boundary := himage_inter_boundary
     singularSet := {
       carrier := P
       piece := T
@@ -253,8 +205,8 @@ theorem IsNormalSingularCell.exists_normalSingularCellData
       faces_subset := hfaces
       isManifoldWithBoundary := hmanifold
       map_space := hspace
-      map_boundary := hboundary }
-    crossing := h.crossing }⟩
+      map_boundary := hmapBoundary }
+    crossing := hcrossing }⟩
 
 namespace NormalSingularCellData
 

@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,7 +17,7 @@ def kochLammFluxWeight (d k : ℕ) : ℝ :=
   (5 * ((k + 1 : ℕ) : ℝ)) ^ d *
     Real.exp (-(8 : ℝ)⁻¹ * (k : ℝ) ^ 2)
 
-private def kochLammFluxLinWt (d k : ℕ) : ℝ :=
+def kochLammFluxLinWt (d k : ℕ) : ℝ :=
   (5 * ((k + 1 : ℕ) : ℝ)) ^ d *
     Real.exp (-(8 : ℝ)⁻¹ * (k : ℝ))
 
@@ -53,7 +57,7 @@ theorem kochLammFluxWeight_le (d k : ℕ) :
     · have hk1 : (1 : ℝ) ≤ (k : ℝ) := by
         exact_mod_cast Nat.one_le_iff_ne_zero.mpr hk0
       have hkpos : 0 ≤ (k : ℝ) := by positivity
-      have hkmul : 0 ≤ (k : ℝ) * ((k : ℝ) - 1) :=
+      have : 0 ≤ (k : ℝ) * ((k : ℝ) - 1) :=
         mul_nonneg hkpos (sub_nonneg.mpr hk1)
       nlinarith
   unfold kochLammFluxWeight kochLammFluxLinWt

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
-import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
+module
 
-namespace DifferentialGeometry.Topology.RoundedDouble
+public import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
+public import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
+
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.Double.Rounded
 
 open Set Metric _root_.Topology
 
@@ -83,4 +87,4 @@ theorem sphere_homeomorph_of_lower_disk {m : ℕ}
     exact ⟨fun h => le_antisymm h.2 h.1, fun h => ⟨h.ge, h.le⟩⟩
   · exact heboundary.trans hboundary.symm
 
-end DifferentialGeometry.Topology.RoundedDouble
+end DifferentialGeometry.Topology.Double.Rounded

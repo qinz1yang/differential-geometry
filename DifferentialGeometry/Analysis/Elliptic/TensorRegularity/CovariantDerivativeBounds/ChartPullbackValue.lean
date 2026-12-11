@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.FirstDerivative
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.IntrinsicFirstDerivative
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -14,11 +17,8 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -26,10 +26,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma trivToE_B_value_bound_on_pouTsupport
+lemma exists_bound_norm_trivToE_on_pouTsupport
     (α : M) (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {b : M},
@@ -74,8 +72,8 @@ private lemma trivToE_B_value_bound_on_pouTsupport
       ‖(chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
           (extChartAt I α b)‖) K_set :=
     hcont_u.comp hφ_cont hmaps
-  obtain ⟨Cu, hCu_mem⟩ := hK_compact.bddAbove_image hcont_u_M
-  refine ⟨max Cu 0, le_max_right _ _, ?_⟩
+  obtain ⟨C, hC⟩ := hK_compact.exists_bound_of_continuousOn hcont_u_M
+  refine ⟨max C 0, le_max_right _ _, ?_⟩
   intro b hb
   have hb_chart : b ∈ (chartAt H α).source := hK_sub hb
   have hb_extsrc : b ∈ (extChartAt I α).source := by
@@ -91,8 +89,10 @@ private lemma trivToE_B_value_bound_on_pouTsupport
     rw [hsymm_inv]
     rfl
   rw [h_eq]
-  have h1 := hCu_mem ⟨b, hb, rfl⟩
-  exact le_trans h1 (le_max_left _ _)
+  have h1 : ‖(chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
+      (extChartAt I α b)‖ ≤ C := by
+    simpa only [norm_norm] using hC b hb
+  exact h1.trans (le_max_left _ _)
 
 end Elliptic
 end Analysis

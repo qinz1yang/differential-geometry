@@ -1,22 +1,18 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.Algebra.Module.LocallyConvex
+module
 
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
-
-
-
-
+public section
 
 noncomputable section
 
 open Function
 
 namespace DifferentialGeometry.Topology
-
-
 
 theorem exists_real_homeomorphism_lift (ψ : loopCircle ≃ₜ loopCircle) :
     ∃ F : ℝ ≃ₜ ℝ, ∀ t : ℝ, (F t : loopCircle) = ψ (t : loopCircle) := by

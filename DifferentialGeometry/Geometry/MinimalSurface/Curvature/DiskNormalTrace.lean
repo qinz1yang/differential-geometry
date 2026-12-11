@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators
@@ -20,9 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The scalar trace of the actual induced second fundamental form in the
-original complex coordinates agrees with every induced orthonormal basis.
-The determinant is positive by immersion; no normality or conformality is needed. -/
 theorem normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
@@ -93,17 +94,42 @@ theorem normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
   have hq11 : q 1 1 = A / (A * C - B ^ 2) := rfl
   have hcancel : (A * C - B ^ 2) * (A * C - B ^ 2)⁻¹ = 1 :=
     mul_inv_cancel₀ (ne_of_gt hdet)
-  have hq : MetricInverseInBasis gN z c q := by
+  have hq : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis gN z c q := by
     intro i j
-    fin_cases i <;> fin_cases j <;> constructor <;>
-      simp [Fin.sum_univ_two, hq00, hq01, hq10, hq11,
-        hc0, hc1, h00, h01, h10, h11] <;>
-      ring_nf at hcancel ⊢ <;> linarith only [hcancel]
+    fin_cases i <;> fin_cases j
+    · constructor
+      · simp only [Fin.zero_eta, Fin.isValue, hc0, Fin.sum_univ_two, hq00, h00,
+          hq01, hc1, h10, ↓reduceIte]
+        linear_combination hcancel
+      · simp only [Fin.zero_eta, Fin.isValue, hc0, Fin.sum_univ_two, h00, hq00,
+          hc1, h01, hq10, ↓reduceIte]
+        linear_combination hcancel
+    · constructor
+      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, hc1, Fin.sum_univ_two,
+          hq00, hc0, h01, hq01, h11, zero_ne_one, ↓reduceIte]
+        ring
+      · simp only [Fin.zero_eta, Fin.isValue, hc0, Fin.mk_one, Fin.sum_univ_two,
+          h00, hq01, hc1, h01, hq11, zero_ne_one, ↓reduceIte]
+        ring
+    · constructor
+      · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, hc0, Fin.sum_univ_two,
+          hq10, h00, hq11, hc1, h10, one_ne_zero, ↓reduceIte]
+        ring
+      · simp only [Fin.mk_one, Fin.isValue, hc1, Fin.zero_eta, Fin.sum_univ_two,
+          hc0, h10, hq00, h11, hq10, one_ne_zero, ↓reduceIte]
+        ring
+    · constructor
+      · simp only [Fin.mk_one, Fin.isValue, hc1, Fin.sum_univ_two, hq10, hc0,
+          h01, hq11, h11, ↓reduceIte]
+        linear_combination hcancel
+      · simp only [Fin.mk_one, Fin.isValue, hc1, Fin.sum_univ_two, hc0, h10,
+          hq01, h11, hq11, ↓reduceIte]
+        linear_combination hcancel
   let Hν : TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ]
       TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] ℝ :=
     (ContinuousLinearMap.compL ℝ (TangentSpace 𝓘(ℝ, ℂ) z)
       (TangentSpace 𝓘(ℝ, E) (U z)) ℝ (g.inner (U z) ν)).comp II
-  let T : Tensor0SSpace (𝕜 := ℝ) (E := ℂ) (H := ℂ)
+  let T : TensorField.Tensor0SSpace (𝕜 := ℝ) (E := ℂ) (H := ℂ)
       (I := 𝓘(ℝ, ℂ)) (M := N) 2 z :=
     (((continuousMultilinearCurryFin1 ℝ (TangentSpace 𝓘(ℝ, ℂ) z) ℝ).symm.toContinuousLinearMap).comp
       Hν).uncurryLeft

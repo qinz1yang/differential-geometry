@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.Homotopy.Lifting
+module
+
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,25 +20,26 @@ variable {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)] [NeZero n]
 
 noncomputable instance instMulActionDeckGroup (D : RoundSphereQuotient E n) :
     MulAction D.Γ (sphere (0 : E) 1) where
-  smul γ q := sphereDiffeo (n := n) (D.ρ γ) q
+  smul γ q := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ) q
   one_smul q := by
     apply Subtype.ext
-    change (sphereDiffeo (n := n) (D.ρ 1)) q = (q : E)
-    simp only [sphereDiffeo_coe]
+    change (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ 1)) q = (q : E)
+    simp only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
     rw [map_one]
     rfl
   mul_smul γ δ q := by
     apply Subtype.ext
-    change ((sphereDiffeo (n := n) (D.ρ (γ * δ))) q : E)
-      = ((sphereDiffeo (n := n) (D.ρ γ)) ((sphereDiffeo (n := n) (D.ρ δ)) q) : E)
-    simp only [sphereDiffeo_coe]
+    change ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ (γ * δ))) q : E)
+      = ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)) ((DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ δ)) q) : E)
+    simp only [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe]
     rw [map_mul, LinearIsometryEquiv.coe_mul]
     rfl
 
 noncomputable instance instContinuousConstSMulDeckGroup (D : RoundSphereQuotient E n) :
     ContinuousConstSMul D.Γ (sphere (0 : E) 1) where
-  continuous_const_smul γ := (sphereDiffeo (n := n) (D.ρ γ)).contMDiff.continuous
+  continuous_const_smul γ := (DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := n) (D.ρ γ)).contMDiff.continuous
 
+omit [NeZero n] in
 theorem proj_eq_iff_mem_orbit (D : RoundSphereQuotient E n)
     {e₁ e₂ : sphere (0 : E) 1} :
     D.proj e₁ = D.proj e₂ ↔ e₁ ∈ MulAction.orbit D.Γ e₂ := by
@@ -48,6 +53,7 @@ theorem proj_eq_iff_mem_orbit (D : RoundSphereQuotient E n)
     rw [← hγ]
     exact D.proj_smul γ e₂
 
+omit [NeZero n] in
 theorem exists_nhds_smul_disjoint (D : RoundSphereQuotient E n)
     (e : sphere (0 : E) 1) :
     ∃ U ∈ 𝓝 e, ∀ γ : D.Γ, ((γ • ·) '' U ∩ U).Nonempty → γ = 1 := by
@@ -86,6 +92,7 @@ theorem exists_nhds_smul_disjoint (D : RoundSphereQuotient E n)
   have hzW : z ∈ W γ := Set.mem_iInter.mp hzU γ
   exact (Set.disjoint_left.mp (hWdisj γ hne)) ⟨y, hyW, hyz⟩ hzW
 
+omit [NeZero n] in
 theorem isOpen_of_isOpen_preimage_proj (D : RoundSphereQuotient E n) {s : Set D.Q}
     (hs : IsOpen (D.proj ⁻¹' s)) : IsOpen s := by
   rw [isOpen_iff_mem_nhds]
@@ -106,16 +113,19 @@ theorem isOpen_of_isOpen_preimage_proj (D : RoundSphereQuotient E n) {s : Set D.
   rw [S.toSphere_proj r] at hr
   exact hr
 
+omit [NeZero n] in
 theorem isQuotientMap_proj (D : RoundSphereQuotient E n) : Topology.IsQuotientMap D.proj :=
   ⟨Topology.isCoinducing_iff.mpr fun s =>
     ⟨fun hs => D.isOpen_of_isOpen_preimage_proj (s := s) hs, fun hs =>
       hs.preimage D.proj_smooth.continuous⟩, D.proj_surjective⟩
 
+omit [NeZero n] in
 theorem isQuotientCoveringMap_proj (D : RoundSphereQuotient E n) :
     IsQuotientCoveringMap D.proj D.Γ :=
   IsQuotientCoveringMap.mk D.isQuotientMap_proj (instContinuousConstSMulDeckGroup D)
     (fun {_ _} => D.proj_eq_iff_mem_orbit) D.exists_nhds_smul_disjoint
 
+omit [NeZero n] in
 theorem isCoveringMap_proj (D : RoundSphereQuotient E n) : IsCoveringMap D.proj :=
   D.isQuotientCoveringMap_proj.isCoveringMap
 
@@ -147,6 +157,7 @@ noncomputable def fundamentalGroupEquivDeckGroup (D : RoundSphereQuotient E n) (
     ⟨(D.sectionAt x₀).toSphere ⟨x₀, (D.sectionAt x₀).mem_baseNeighborhood⟩,
       (D.sectionAt x₀).toSphere_proj _⟩).trans (MulEquiv.inv' D.Γ).symm).symm
 
+omit [NeZero n] in
 theorem subsingleton_deckGroup_iff_subsingleton_fundamentalGroup
     (D : RoundSphereQuotient E n) (x₀ : D.Q) (hn : 1 < n) :
     Subsingleton D.Γ ↔ Subsingleton (FundamentalGroup D.Q x₀) := by
@@ -159,3 +170,16 @@ theorem subsingleton_deckGroup_iff_subsingleton_fundamentalGroup
       (Subsingleton.elim _ _)⟩
 
 end DifferentialGeometry.Geometry.RoundSphereQuotient
+
+namespace DifferentialGeometry.Geometry.Metric.Sphere.Quotient
+
+theorem subsingleton_fundamentalGroup_sphereThree
+    (x₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
+    Subsingleton (FundamentalGroup (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) x₀) := by
+  let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+  let : SimplyConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
+    DifferentialGeometry.Geometry.RoundSphereQuotient.simplyConnectedSpace_sphere_of_one_lt
+      (E := EuclideanSpace ℝ (Fin 4)) (n := 3) (by norm_num)
+  exact inferInstance
+
+end DifferentialGeometry.Geometry.Metric.Sphere.Quotient

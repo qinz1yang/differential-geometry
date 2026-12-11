@@ -3,11 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.ClosedBall.AnnulusImage
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.AnnulusImage
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Topology.Connected.SeparatingComponent
+public import DifferentialGeometry.Topology.Connected.SeparatorLocation
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+
+public section
 
 open Set
 
@@ -119,7 +130,7 @@ theorem IsSphericalShell.simplyConnectedSpace_interior
     (Homeomorph.setCongr (congrArg interior hrange))
   let c : Ioo (0 : ℝ) 1 := ⟨1 / 2, by constructor <;> norm_num⟩
   exact ContinuousMap.HomotopyEquiv.simplyConnectedSpace (e.symm.toHomotopyEquiv.trans
-    (DifferentialGeometry.HomotopyEquiv.productConvex SphereTwo (convex_Ioo 0 1) c))
+    (DifferentialGeometry.Topology.Homotopy.HomotopyEquiv.productConvex SphereTwo (convex_Ioo 0 1) c))
 
 theorem isSphericalShell_norm_band {a b : ℝ} (ha : 0 < a) (hab : a < b) :
     IsSphericalShell {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ∈ Icc a b}
@@ -189,7 +200,6 @@ theorem IsSphericalShell.exists_connected_separating_surface
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)
       h.isCompact_left h.isConnected_left h.isCompact_right.isClosed h.isConnected_right
       h.disjoint isOpen_univ (subset_univ _)
-  let _ := hfin.to_subtype
   refine ⟨L, hfin, hL, hc, ho, ht, ?_, hsep⟩
   exact h.subset_interior_of_separates hc.isPreconnected hsep
 
@@ -262,8 +272,8 @@ theorem exists_isSphericalShell_separating_frontiers
   obtain ⟨q, hq⟩ := hB
   obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp (isOpen_interior.mem_nhds hq)
   let a := δ / 2
-  have ha : 0 < a := by dsimp [a]; positivity
-  have haδ : a < δ := by dsimp [a]; linarith
+  have ha : 0 < a := half_pos hδ
+  have haδ : a < δ := half_lt_self hδ
   have hsmall : Metric.closedBall q a ⊆ interior B :=
     (Metric.closedBall_subset_ball haδ).trans hδsub
   obtain ⟨b, hab, hlarge⟩ := hN.isBounded.subset_ball_lt a q

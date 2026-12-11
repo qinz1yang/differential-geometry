@@ -1,16 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.UniversalCoverOrientation
-import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
+module
 
+public import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
+public import DifferentialGeometry.Topology.Manifold.UniversalCoverOrientation
 
+public section
 
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Covering
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.UniversalCover
 
 variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -35,4 +36,4 @@ theorem universalCover_deck_diffeomorph
   exact ⟨UniversalCover.deckDiffeo a, fun _ => rfl,
     UniversalCover.deck_inner g a, universalCoverDeck_preserves_orientation o a⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.UniversalCover

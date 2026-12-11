@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,8 +12,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle
-open Connection (LeviCivita)
+open _root_.Bundle
+open Connection (leviCivitaConnection)
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -18,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 def IsConformalVectorField (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : Prop :=
   ∃ φ : M → Real, ∀ (x : M) (v w : TangentSpace I x),
-    g.inner x ((LeviCivita g) X x v) w + g.inner x v ((LeviCivita g) X x w) =
+    g.inner x ((leviCivitaConnection g) X x v) w + g.inner x v ((leviCivitaConnection g) X x w) =
       φ x * g.inner x v w
 
 theorem isConformalVectorField_iff_lieDerivMetric [T2Space M] [BoundarylessManifold I M]
@@ -26,8 +31,8 @@ theorem isConformalVectorField_iff_lieDerivMetric [T2Space M] [BoundarylessManif
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     IsConformalVectorField g X ↔
       ∃ φ : M → Real, ∀ (x : M) (v w : TangentSpace I x),
-        PDE.DeTurck.lieDerivMetric g X x v w = φ x * g.inner x v w := by
-  simp only [IsConformalVectorField, PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+        DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric g X x v w = φ x * g.inner x v w := by
+  simp only [IsConformalVectorField, DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
 
 theorem isConformalVectorField_of_finrank_eq_zero
     (hn : Module.finrank Real E = 0) (g : SmoothRiemannianMetric I M)
@@ -38,8 +43,7 @@ theorem isConformalVectorField_of_finrank_eq_zero
   have hv : v = 0 := Subsingleton.elim (α := E) _ _
   simp only [hv, map_zero, zero_apply, add_zero, mul_zero]
 
-
-open DifferentialGeometry.Integral.DivergenceTheorem (divergenceG)
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula (divergenceG)
 
 variable [I.Boundaryless] [T2Space M]
 
@@ -47,23 +51,23 @@ theorem conformal_factor_mul_finrank_eq_two_mul_divergence
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) {φ : M → Real}
     (hX : ∀ (x : M) (v w : TangentSpace I x),
-      g.inner x ((LeviCivita g) X x v) w + g.inner x v ((LeviCivita g) X x w) =
+      g.inner x ((leviCivitaConnection g) X x v) w + g.inner x v ((leviCivitaConnection g) X x w) =
         φ x * g.inner x v w) (x : M) :
     φ x * Module.finrank Real E = 2 * divergenceG g X x := by
   classical
   let b : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x) :=
     Module.finBasis Real E
-  let q := Tensor0SBundle.basisInvMetric (I := I) g x b
-  have hq := Tensor0SBundle.basisInvMetric_isInverse (I := I) g x b
-  have hqs := Tensor0SBundle.basisInvMetric_symm (I := I) g x b
+  let q := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x b
+  have hq := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) g x b
+  have hqs := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_symm (I := I) g x b
   have hd : divergenceG g X x = ∑ i, ∑ j,
-      q i j * g.inner x ((LeviCivita g) X x (b i)) (b j) := by
+      q i j * g.inner x ((leviCivitaConnection g) X x (b i)) (b j) := by
     rw [← Connection.metricTracePair0SAt_nablaCov_eq_divergence,
       Operator.metricTracePair0SAt_eq_sum_basis g b q hq]
     simp only [Connection.nablaCovTensor_apply, Curvature.vec2]
     rfl
-  have ht : (∑ i, ∑ j, q i j * g.inner x (b i) ((LeviCivita g) X x (b j))) =
-      ∑ i, ∑ j, q i j * g.inner x ((LeviCivita g) X x (b i)) (b j) := by
+  have ht : (∑ i, ∑ j, q i j * g.inner x (b i) ((leviCivitaConnection g) X x (b j))) =
+      ∑ i, ∑ j, q i j * g.inner x ((leviCivitaConnection g) X x (b i)) (b j) := by
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i _
@@ -87,8 +91,8 @@ theorem conformal_factor_mul_finrank_eq_two_mul_divergence
       apply Finset.sum_congr rfl
       intro j _
       ring
-    _ = (∑ i, ∑ j, q i j * g.inner x ((LeviCivita g) X x (b i)) (b j)) +
-        ∑ i, ∑ j, q i j * g.inner x (b i) ((LeviCivita g) X x (b j)) := by
+    _ = (∑ i, ∑ j, q i j * g.inner x ((leviCivitaConnection g) X x (b i)) (b j)) +
+        ∑ i, ∑ j, q i j * g.inner x (b i) ((leviCivitaConnection g) X x (b j)) := by
       simp only [← hX x, mul_add, Finset.sum_add_distrib]
     _ = 2 * divergenceG g X x := by rw [ht, ← hd]; ring
 
@@ -96,7 +100,7 @@ theorem conformal_factor_eq_two_div_finrank_mul_divergence
     (hn : Module.finrank Real E ≠ 0) (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) {φ : M → Real}
     (hX : ∀ (x : M) (v w : TangentSpace I x),
-      g.inner x ((LeviCivita g) X x v) w + g.inner x v ((LeviCivita g) X x w) =
+      g.inner x ((leviCivitaConnection g) X x v) w + g.inner x v ((leviCivitaConnection g) X x w) =
         φ x * g.inner x v w) (x : M) :
     φ x = (2 / Module.finrank Real E) * divergenceG g X x := by
   have hn' : (Module.finrank Real E : Real) ≠ 0 := Nat.cast_ne_zero.mpr hn
@@ -110,7 +114,7 @@ theorem isConformalVectorField_iff_covariantDerivative_eq_divergence
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     IsConformalVectorField g X ↔
       ∀ (x : M) (v w : TangentSpace I x),
-        g.inner x ((LeviCivita g) X x v) w + g.inner x v ((LeviCivita g) X x w) =
+        g.inner x ((leviCivitaConnection g) X x v) w + g.inner x v ((leviCivitaConnection g) X x w) =
           (2 / Module.finrank Real E) * divergenceG g X x * g.inner x v w := by
   constructor
   · rintro ⟨φ, hφ⟩ x v w

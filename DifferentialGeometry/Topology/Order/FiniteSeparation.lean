@@ -1,16 +1,19 @@
-import Mathlib.Order.Interval.Set.Infinite
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Order.Interval.Set.Infinite
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function
 namespace DifferentialGeometry.Topology
-
 
 theorem exists_small_injective_add {n : ℕ} (a : Fin n → ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : Fin n → ℝ, ‖p‖ < ε ∧ Injective (fun i => a i + p i) := by

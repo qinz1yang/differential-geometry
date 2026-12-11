@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.OverlayGraph
-import DifferentialGeometry.External.Schoenflies.ModelCurve
-import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
-import DifferentialGeometry.External.Schoenflies.Graph.Redrawing
+module
+
+public import DifferentialGeometry.External.Schoenflies.OverlayGraph
+public import DifferentialGeometry.External.Schoenflies.ModelCurve
+public import DifferentialGeometry.External.Schoenflies.Graph.OuterFace
+public import DifferentialGeometry.External.Schoenflies.Graph.Redrawing
+
+@[expose] public section
 
 /-!
 # The anchored square mesh

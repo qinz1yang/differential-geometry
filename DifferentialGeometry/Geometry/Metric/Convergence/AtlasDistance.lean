@@ -1,17 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
-import DifferentialGeometry.Geometry.Metric.Isometry.LocalDistance
-import DifferentialGeometry.Geometry.Metric.LocalDistanceCompatibility
-import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.FiniteCoefficientDistance
+public import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
+public import DifferentialGeometry.Geometry.Metric.Isometry.LocalDistance
+public import DifferentialGeometry.Geometry.Metric.LocalDistanceCompatibility
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 
-
-
-
-
-
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -34,7 +30,7 @@ private def chartToOpen (e : OpenPartialHomeomorph X E)
     (he : e ∈ maximalAtlas 𝓘(ℝ, E) 1 X) (U : TopologicalSpace.Opens E) (hU : Nonempty U) :
     PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) X U 1 :=
   (chartDiffeomorph e he).trans
-    (DifferentialGeometry.PartialDiffeomorph.ofLE
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓘(ℝ, E)) U hU)
       (by simp : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))).symm
 
@@ -123,23 +119,6 @@ variable {α ι E F H X : Type*} {l : Filter ι} [l.NeBot]
   [∀ i, IsManifold I ∞ (M i)]
   [MetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
 
-private abbrev atlasDistanceBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private abbrev atlasDistanceBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-attribute [local instance] atlasDistanceBilinearGroup atlasDistanceBilinearSpace
-
-
-
-
-
-
-
-
-
-
-
-
 theorem isRiemannianManifold_of_atlas_metric_limits
     (hX : ∀ x y : X, Metric.intrinsicEDist x y = edist x y) (k : ℕ∞ω)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) k E (TangentSpace 𝓘(ℝ, E) : X → Type _))
@@ -170,7 +149,7 @@ theorem isRiemannianManifold_of_atlas_metric_limits
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (e a) x v)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (e a) x w))
     (o : ∀ i, M i) (p : X) {r ε : ι → ℝ}
-    (A : ∀ i, GC.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
+    (A : ∀ i, DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox (o i) p (r i) (ε i))
     (hε : Tendsto ε l (𝓝 0)) (L : α → E → X)
     (hdom : ∀ a, ∀ᶠ i in l, ∀ w ∈ Metric.closedBall (0 : E) (R a / 4),
       Φ a i w ∈ Metric.closedBall (o i) (r i))

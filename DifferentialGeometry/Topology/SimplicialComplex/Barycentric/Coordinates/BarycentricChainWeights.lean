@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
+
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates
 
 open Set
 
@@ -117,4 +121,4 @@ theorem isFaceChain.mem_of_faceWeightCoord_eq {C D : Finset (Finset ι)}
     rw [hC.mem_iff_le_faceWeightCoord ha hs has his hmin j, hlevel j, heq]
   exact hst.symm ▸ ht
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates

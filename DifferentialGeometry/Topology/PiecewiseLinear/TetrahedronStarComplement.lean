@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34VertexBallStar
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
+
+public section
 
 open Set Topology
 
@@ -135,7 +137,7 @@ theorem LocallyFinitePLPieceIn.isPreconnected_iUnion_closedStar_sdiff_convexHull
       have hzv : ({z} : Finset E) ∈ 𝒦.complex.faces :=
         𝒦.complex.down_closed hzins (Finset.singleton_subset_iff.mpr (Finset.mem_insert_self z _))
           (Finset.singleton_nonempty z)
-      have hzt' := mem_of_mem_convexHull_of_singleton_mem _ hzv ht hz
+      have hzt' := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := _) hzv ht).mp hz
       exact hzs (Finset.mem_erase.mpr ⟨hzd, hzt'⟩)
     have hzhull : z ∈ convexHull ℝ ((insert z (t.erase d) : Finset E) : Set E) :=
       subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_insert_self z _))
@@ -265,7 +267,7 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
     {G R : Set E}
     (hG : ∀ τ ∈ 𝒦.complex.faces, ∀ u ∈ τ, ∀ u' ∈ τ, u ∉ t → u' ∉ t → u ∈ G → u' ∈ G)
     (hR : ∀ z, z ∈ R ↔ z ∈ 𝒦.complex.space ∧
-      ∃ τ ∈ 𝒦.complex.faces, z ∈ openSimplex τ ∧ ∃ u ∈ τ, u ∉ t ∧ u ∈ G) :
+      ∃ τ ∈ 𝒦.complex.faces, z ∈ Analysis.Convex.openSimplex τ ∧ ∃ u ∈ τ, u ∉ t ∧ u ∈ G) :
     Disjoint R (convexHull ℝ (t : Set E)) ∧
       IsOpen ((Subtype.val : 𝒦.complex.space → E) ⁻¹' R) ∧
       IsOpen ((Subtype.val : 𝒦.complex.space → E) ⁻¹' (R ∪ convexHull ℝ (t : Set E))ᶜ) := by
@@ -281,17 +283,17 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
       IsOpen (⋂ v ∈ τ, (Subtype.val : 𝒦.complex.space → E) ⁻¹' openStar 𝒦.complex v) :=
     fun τ => isOpen_biInter_finset fun v _ => hstarOpen v
   have hmem : ∀ (z : 𝒦.complex.space) (τ : Finset E), τ ∈ 𝒦.complex.faces →
-      (z : E) ∈ openSimplex τ →
+      (z : E) ∈ Analysis.Convex.openSimplex τ →
       z ∈ ⋂ v ∈ τ, (Subtype.val : 𝒦.complex.space → E) ⁻¹' openStar 𝒦.complex v :=
     fun z τ hτ hz => mem_iInter₂.mpr fun v hv =>
       ⟨z.2, notMem_avoidingUnion_of_mem_openSimplex _ hτ hz hv⟩
   have hsup : ∀ (z : 𝒦.complex.space) (τ τ' : Finset E), τ' ∈ 𝒦.complex.faces →
       z ∈ (⋂ v ∈ τ, (Subtype.val : 𝒦.complex.space → E) ⁻¹' openStar 𝒦.complex v) →
-      (z : E) ∈ openSimplex τ' → τ ⊆ τ' := by
+      (z : E) ∈ Analysis.Convex.openSimplex τ' → τ ⊆ τ' := by
     intro z τ τ' hτ' hz hzτ' v hv
     by_contra hvτ'
     exact (mem_iInter₂.mp hz v hv).2
-      (mem_iUnion₂.mpr ⟨τ', ⟨hτ', hvτ'⟩, openSimplex_subset_convexHull τ' hzτ'⟩)
+      (mem_iUnion₂.mpr ⟨τ', ⟨hτ', hvτ'⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ' hzτ'⟩)
   have hdisj : Disjoint R (convexHull ℝ (t : Set E)) := by
     rw [Set.disjoint_left]
     intro z hz hzt
@@ -314,7 +316,7 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
       by_contra hcon
       apply hzt
       refine convexHull_mono (Finset.coe_subset.mpr fun u hu => ?_)
-        (openSimplex_subset_convexHull τ hzτ)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ)
       by_contra h
       exact hcon ⟨u, hu, h⟩
     have huG : u ∉ G := fun h => hzR ((hR z).mpr ⟨z.2, τ, hτ, hzτ, u, huτ, hut, h⟩)
@@ -325,7 +327,7 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
     rintro (h | h)
     · obtain ⟨-, τ'', hτ'', hz'τ'', u'', hu''τ'', hu''t, hu''G⟩ := (hR z').mp h
       have h1 := face_subset_of_mem_openSimplex_of_mem_convexHull _ hτ'' hτ' hz'τ''
-        (openSimplex_subset_convexHull τ' hz'τ')
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ' hz'τ')
       exact huG (hG τ' hτ' u'' (h1 hu''τ'') u (hττ' huτ) hu''t hut hu''G)
     · exact hut (face_subset_of_mem_openSimplex_of_mem_convexHull _ hτ' ht hz'τ' h (hττ' huτ))
 

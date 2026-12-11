@@ -1,31 +1,30 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInputRegularWindow
+module
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInputRegularWindow
+public import DifferentialGeometry.Analysis.Estimates.PolynomialAbsorption
+
+public section
+
+open DifferentialGeometry.Analysis.Parabolic
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter
 open DifferentialGeometry.Analysis
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
 section ScalarMonotonicity
-
-private theorem div_le_div_right_of_nonneg {u v c : Real} (h : u ≤ v) (hc : 0 ≤ c) :
-    u / c ≤ v / c := by
-  rw [div_eq_mul_inv, div_eq_mul_inv]
-  exact mul_le_mul_of_nonneg_right h (inv_nonneg.mpr hc)
 
 private theorem max_div_right_of_pos {a b c : Real} (hc : 0 < c) :
     max a b / c = max (a / c) (b / c) := by
   rcases le_total a b with h | h
-  · rw [max_eq_right h, max_eq_right (div_le_div_right_of_nonneg h hc.le)]
-  · rw [max_eq_left h, max_eq_left (div_le_div_right_of_nonneg h hc.le)]
+  · rw [max_eq_right h, max_eq_right (div_le_div_of_nonneg_right h hc.le)]
+  · rw [max_eq_left h, max_eq_left (div_le_div_of_nonneg_right h hc.le)]
 
 private theorem max_mul_right_of_nonneg {u v k : Real} (hk : 0 ≤ k) :
     max (u * k) (v * k) = max u v * k := by
@@ -46,22 +45,6 @@ private theorem sqrt_max_one_le (x : Real) :
     exact le_max_left _ _
   · rw [max_eq_right h]
     exact le_max_right _ _
-
-theorem polynomialAbsorptionBound_mono {a a' b b' c e e' : Real} (hc : 0 < c)
-    (ha : a ≤ a') (hb : b ≤ b') (he : e ≤ e') :
-    polynomialAbsorptionBound a b c e ≤ polynomialAbsorptionBound a' b' c e' := by
-  have hmono : ∀ u v : Real, u ≤ v → 4 * u / c ≤ 4 * v / c := by
-    intro u v huv
-    exact div_le_div_right_of_nonneg (by linarith) hc.le
-  have hinner : max 1 (max (4 * a / c) (max (4 * b / c) (4 * e / c))) ≤
-      max 1 (max (4 * a' / c) (max (4 * b' / c) (4 * e' / c))) :=
-    max_le_max le_rfl
-      (max_le_max (hmono a a' ha) (max_le_max (hmono b b' hb) (hmono e e' he)))
-  have h0 : (0 : Real) ≤ max 1 (max (4 * a / c) (max (4 * b / c) (4 * e / c))) :=
-    le_trans zero_le_one (le_max_left _ _)
-  unfold polynomialAbsorptionBound
-  rw [pow_two, pow_two]
-  exact mul_self_le_mul_self h0 hinner
 
 theorem bernsteinSelfCoupledBound_mono {c C C' A A' B B' Dc Dc' kappa kappa' T T' : Real}
     (hc : 0 < c) (hCC : C ≤ C') (hT : 0 ≤ T) (hTT : T ≤ T')
@@ -93,7 +76,6 @@ private theorem exp_window_mono (d : ℕ) (K : Real) {T T' : Real} (hTT : T ≤ 
     mul_nonneg hk (mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _))
   nlinarith
 
-
 private theorem shiInitialCutoffA_mono (d : ℕ) (K r₁ r₂ : Real) {T T' : Real} (hTT : T ≤ T') :
     shiInitialCutoffA d T K r₁ r₂ ≤ shiInitialCutoffA d T' K r₁ r₂ := by
   have hcoef : (0 : Real) ≤ shiCutoffDerivSqConst * (2 / (r₂ - r₁)) ^ 2 :=
@@ -105,15 +87,15 @@ private theorem shiInitialCutoffB_mono (d : ℕ) (K : Real) {r₁ r₂ : Real} (
     {T T' Clap Clap' : Real} (hTT : T ≤ T') (hC : Clap ≤ Clap') :
     shiInitialCutoffB d T K r₁ r₂ Clap ≤ shiInitialCutoffB d T' K r₁ r₂ Clap' := by
   have hk : (0 : Real) ≤ 2 / (r₂ - r₁) := div_nonneg (by norm_num) (by linarith)
-  have h1 : CutoffProfile.derivBound * (2 / (r₂ - r₁)) * Clap ≤
-      CutoffProfile.derivBound * (2 / (r₂ - r₁)) * Clap' :=
-    mul_le_mul_of_nonneg_left hC (mul_nonneg CutoffProfile.derivBound_nonneg hk)
-  have h2 : CutoffProfile.derivBound * (2 / (r₂ - r₁)) ^ 2 *
+  have h1 : Calculus.Cutoff.Profile.derivBound * (2 / (r₂ - r₁)) * Clap ≤
+      Calculus.Cutoff.Profile.derivBound * (2 / (r₂ - r₁)) * Clap' :=
+    mul_le_mul_of_nonneg_left hC (mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg hk)
+  have h2 : Calculus.Cutoff.Profile.derivBound * (2 / (r₂ - r₁)) ^ 2 *
         Real.exp (2 * ((d : Real) ^ 2 * Real.sqrt K) * T) ≤
-      CutoffProfile.derivBound * (2 / (r₂ - r₁)) ^ 2 *
+      Calculus.Cutoff.Profile.derivBound * (2 / (r₂ - r₁)) ^ 2 *
         Real.exp (2 * ((d : Real) ^ 2 * Real.sqrt K) * T') :=
     mul_le_mul_of_nonneg_left (exp_window_mono d K hTT 2 (by norm_num))
-      (mul_nonneg CutoffProfile.derivBound_nonneg (sq_nonneg _))
+      (mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg (sq_nonneg _))
   unfold shiInitialCutoffB
   linarith
 
@@ -134,11 +116,11 @@ private theorem shiFirstDerivativeLocalBound_mono (d : ℕ) {a : Real} (ha : 32 
     div_nonneg hcn (Real.sqrt_nonneg _)
   have hcoup : shiFirstDerivativeCoupling a cn ≤ shiFirstDerivativeCoupling a cn' := by
     unfold shiFirstDerivativeCoupling
-    exact div_le_div_right_of_nonneg hcncn (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right hcncn (Real.sqrt_nonneg _)
   have hb := bernsteinSelfCoupledBound_mono (shiFirstTimeCoeff_pos ha)
     (shiFirstTimeConst_mono d a hT hTT) hT hTT hD hDD hcoup0 hcoup hA hAA hB hBB
   unfold shiFirstDerivativeLocalBound
-  exact Real.sqrt_le_sqrt (div_le_div_right_of_nonneg hb hapos.le)
+  exact Real.sqrt_le_sqrt (div_le_div_of_nonneg_right hb hapos.le)
 
 theorem shiLocalFirstDerivativeConst_mono (d : ℕ) {T T' R Clap Clap' Cconn Cconn' : Real}
     (hR : 0 < R) (hT : 0 ≤ T) (hTT : T ≤ T') (hClap : 0 ≤ Clap) (hClapClap : Clap ≤ Clap')
@@ -173,11 +155,8 @@ theorem shiFixedCutoffError_mono (d : ℕ) {r₁ r₂ : Real} (hr : r₁ ≤ r�
   unfold shiFixedCutoffError
   exact max_le_max (shiInitialCutoffA_mono d 1 _ _ hTT) (by linarith)
 
-
-
 private theorem sq_le_sq_of_nonneg {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A') :
     A ^ 2 ≤ A' ^ 2 := by nlinarith
-
 
 private theorem shiShiftRatio_mono {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A') :
     (1 + 5 * A ^ 2) / (1 + 4 * A ^ 2) ≤ (1 + 5 * A' ^ 2) / (1 + 4 * A' ^ 2) := by
@@ -205,39 +184,39 @@ private theorem shiShiftQuartic_mono {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A
 
 private theorem shiHigherLYCoeff_mono (d m : ℕ) {T T' A A' : Real}
     (hTT : T ≤ T') (hA : 0 ≤ A) (hAA : A ≤ A') :
-    shiHigherLYCoeff d m T A ≤ shiHigherLYCoeff d m T' A' := by
+    shiHigherTopOrderReactionCoeff d m T A ≤ shiHigherTopOrderReactionCoeff d m T' A' := by
   have hc := rmTowerCost_nonneg d (m + 1)
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
   have hsq := sq_le_sq_of_nonneg hA hAA
   have h : rmTowerCost d (m + 1) * ((m : Real) + 2) * (T + A ^ 2 / 2) ≤
       rmTowerCost d (m + 1) * ((m : Real) + 2) * (T' + A' ^ 2 / 2) :=
     mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hc (by linarith))
-  unfold shiHigherLYCoeff
+  unfold shiHigherTopOrderReactionCoeff
   linarith
 
 private theorem shiHigherLXConst_mono (d m : ℕ) {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A') :
-    shiHigherLXConst d m A ≤ shiHigherLXConst d m A' := by
+    shiHigherLowerOrderReactionConst d m A ≤ shiHigherLowerOrderReactionConst d m A' := by
   have hc := rmTowerCost_nonneg d m
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
   have hA' : (0 : Real) ≤ A' := le_trans hA hAA
   have hcube : A ^ 3 ≤ A' ^ 3 := pow_le_pow_left₀ hA hAA 3
-  unfold shiHigherLXConst
+  unfold shiHigherLowerOrderReactionConst
   exact mul_le_mul_of_nonneg_left hcube (mul_nonneg hc (by linarith))
 
 private theorem shiHigherFConst_mono (d m : ℕ) {T T' A A' : Real}
     (hT : 0 ≤ T) (hTT : T ≤ T') (hA : 0 ≤ A) (hAA : A ≤ A') :
     shiHigherFConst d m T A ≤ shiHigherFConst d m T' A' := by
   have hLY := shiHigherLYCoeff_mono d m hTT hA hAA
-  have hLY0 := shiHigherLYCoeff_nonneg hT d m A
+  have hLY0 := shiHigherTopOrderReactionCoeff_nonneg hT d m A
   have hLX := shiHigherLXConst_mono d m hA hAA
-  have hLX0 := shiHigherLXConst_nonneg hA d m
+  have hLX0 := shiHigherLowerOrderReactionConst_nonneg hA d m
   have hsq := sq_le_sq_of_nonneg hA hAA
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
-  have h1 : (1 + 5 * A ^ 2) * shiHigherLYCoeff d m T A ≤
-      (1 + 5 * A' ^ 2) * shiHigherLYCoeff d m T' A' :=
+  have h1 : (1 + 5 * A ^ 2) * shiHigherTopOrderReactionCoeff d m T A ≤
+      (1 + 5 * A' ^ 2) * shiHigherTopOrderReactionCoeff d m T' A' :=
     mul_le_mul (by linarith) hLY hLY0 (by nlinarith [sq_nonneg A'])
   have h2 : (m : Real) * A ^ 2 ≤ (m : Real) * A' ^ 2 := mul_le_mul_of_nonneg_left hsq hm
-  have h3 : shiHigherLXConst d m A * T ≤ shiHigherLXConst d m A' * T' :=
+  have h3 : shiHigherLowerOrderReactionConst d m A * T ≤ shiHigherLowerOrderReactionConst d m A' * T' :=
     mul_le_mul hLX hTT hT (le_trans hLX0 hLX)
   unfold shiHigherFConst
   linarith
@@ -291,7 +270,7 @@ private theorem shiHigherStepBound_eq_max (d m : ℕ) {T A e : Real}
     field_simp
   have hnum : (4 : Real) * (3 * e * T) = 12 * (e * T) := by ring
   have hzero : (4 : Real) * 0 = 0 := by ring
-  unfold shiHigherStepBound bernsteinMaximumBound polynomialAbsorptionBound shiHigherShift
+  unfold shiHigherStepBound bernsteinMaximumBound DifferentialGeometry.Analysis.polynomialAbsorptionBound shiHigherShift
   rw [hzero, hnum]
   simp only [hdiv]
   rw [max_mul_right_of_nonneg hz.le, zero_mul,
@@ -348,7 +327,6 @@ theorem shiAllOrdersBound_mono (d : ℕ) {T T' : Real} {eps eps' : ℕ → Real}
       refine le_trans (Real.sqrt_le_sqrt hstep) ?_
       refine le_trans (sqrt_max_one_le _) ?_
       exact max_le (le_trans hprev1 (le_max_left _ _)) (le_max_right _ _)
-
 
 theorem shiLocalClap_mono (d : ℕ) {T T' R : Real} (hR : 0 < R) (hTT : T ≤ T') :
     shiLocalClap d T R ≤ shiLocalClap d T' R := by
@@ -407,21 +385,11 @@ theorem shiLocalUniformBound_mono (d m : ℕ) {T T' R : Real} (hR : 0 < R) (hT :
     (fun j => shiLocalCutoffError_nonneg d T R _ _ _ j)
     (fun j => shiLocalCutoffError_mono d hR hTT hClap hCconn0 hCconn hHb0 hHb j) m
 
-
 theorem shiHigherBernsteinConst_mono_time (d m : ℕ) (Astar : Real) (hA : 0 ≤ Astar) :
     MonotoneOn (fun T => shiHigherBernsteinConst d m T Astar) (Set.Ici 0) := by
   intro θ hθ T hT hθT
   exact shiHigherBernsteinConst_mono d m hθ hθT hA le_rfl
 
-theorem bernsteinMaximumBound_mono {c C C' eps eps' T T' : Real}
-    (hc : 0 < c) (hCC : C ≤ C') (hT : 0 ≤ T) (hTT : T ≤ T')
-    (heps : 0 ≤ eps) (heps' : eps ≤ eps') :
-    bernsteinMaximumBound c C eps T ≤ bernsteinMaximumBound c C' eps' T' := by
-  unfold bernsteinMaximumBound
-  apply polynomialAbsorptionBound_mono hc le_rfl _ hCC
-  exact mul_le_mul (mul_le_mul_of_nonneg_left heps' (by norm_num)) hTT hT
-    (mul_nonneg (by norm_num) (heps.trans heps'))
-
 end ScalarMonotonicity
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

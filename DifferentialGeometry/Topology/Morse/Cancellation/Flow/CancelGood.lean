@@ -1,14 +1,18 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowTools
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowFirstHit
+
+@[expose] public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -26,9 +30,9 @@ namespace IndexZeroCancellingPair
 variable [DecidableEq M] {a' b' : ℝ} {p q : M} (c : IndexZeroCancellingPair I f a' b' p q)
 
 theorem exists_theta_le_q : ∃ Kθ : ℝ, 0 ≤ Kθ ∧ ∀ y : Fin n → ℝ, morseNorm n y ^ 2 ≤ 3 * c.ε →
-    ModelField.theta c.d.r₀ y ≤ Kθ := by
+    Morse.Strip.Foundations.theta c.d.r₀ y ≤ Kθ := by
   obtain ⟨C, hC⟩ := (isCompact_morseNorm_le (Real.sqrt (3 * c.ε))).exists_bound_of_continuousOn
-    (ModelField.continuous_theta c.d.hr₀).continuousOn
+    (Morse.Strip.Foundations.continuous_theta c.d.hr₀).continuousOn
   refine ⟨max C 0, le_max_right _ _, fun y hy => ?_⟩
   have := hC y (Real.le_sqrt_of_sq_le hy)
   rw [Real.norm_eq_abs] at this
@@ -100,8 +104,6 @@ namespace Good
 variable {k}
 
 theorem δ''_pos (hk : k.Good) : 0 < hk.δ'' := k.δ'_pos.trans hk.hδ'δ''
-
-theorem δ'_lt_δ'' (hk : k.Good) : k.δ' < hk.δ'' := hk.hδ'δ''
 
 theorem uB_sq_add_two_ν_sq_lt (hk : k.Good) : c.uB ^ 2 + 2 * k.ν ^ 2 < 3 * c.ε := by
   rw [k.ν_sq]; have := hk.hδq; nlinarith
@@ -212,7 +214,7 @@ theorem sheetAxialDefect_smul_lt (hk : k.Good) {v : EuclideanSpace ℝ (Fin (n -
 theorem sheetAxialDefect_eq_axialDefect (hk : k.Good) {x : M} (hx : x ∈ c.pBall') (hT : x ∈ c.orientedChartTube)
     (hζ : ‖c.ζ x‖ < hk.δ'') : c.sheetAxialDefect (c.ζ x) = axialDefect c.e₁ (c.e.χ.symm x) := by
   obtain ⟨hv2, hH⟩ := hk.hHσ' hζ
-  have hHσ := c.flowedSheet_ζ hT hv2
+  have hHσ := c.flowedSheet_ζ hT
   obtain ⟨y, hy, rfl⟩ := hx
   have hyrm := c.morseNorm_lt_rmp_of_sq_lt hy
   rw [c.chart_p_symm_eq' hy]
@@ -223,7 +225,7 @@ theorem sheetAxialDefect_eq_axialDefect (hk : k.Good) {x : M} (hx : x ∈ c.pBal
     rw [hHσ, hl]
     have hy' : morseNorm n y ^ 2 < 3 * c.ε := hy
     have hly : morseNorm n (l • y) ^ 2 < 3 * c.ε := by
-      rw [ModelField.morseNorm_smul, abs_of_pos hl0, mul_pow]
+      rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos hl0, mul_pow]
       have hl2 : l ^ 2 ≤ 1 := by nlinarith
       nlinarith [mul_le_mul_of_nonneg_right hl2 (sq_nonneg (morseNorm n y))]
     rw [c.chart_p_symm_eq' hly, axialDefect_smul c.e₁ hl0]
@@ -238,7 +240,7 @@ theorem sheetAxialDefect_eq_axialDefect (hk : k.Good) {x : M} (hx : x ∈ c.pBal
     rw [hl] at hxz
     have hz' : morseNorm n z ^ 2 < 3 * c.ε := hz
     have hlz : morseNorm n (l • z) ^ 2 < 3 * c.ε := by
-      rw [ModelField.morseNorm_smul, abs_of_pos hl0, mul_pow]
+      rw [Morse.Cancellation.Setup.morseNorm_smul, abs_of_pos hl0, mul_pow]
       have hl2 : l ^ 2 ≤ 1 := by nlinarith
       nlinarith [mul_le_mul_of_nonneg_right hl2 (sq_nonneg (morseNorm n z))]
     have hyz : y = l • z := by
@@ -251,7 +253,7 @@ theorem closedFlowTube_subset_basin (hk : k.Good) : k.closedFlowTube ⊆ c.D.bas
   have hT := k.mem_orientedChartTube_of_mem_closedFlowTube hx
   have hζ : ‖c.ζ x‖ < hk.δ'' := (k.norm_ζ_le_of_mem_closedFlowTube hx).trans_lt hk.hδ'δ''
   obtain ⟨hv2, hH⟩ := hk.hHσ' hζ
-  have hHσ := c.flowedSheet_ζ hT hv2
+  have hHσ := c.flowedSheet_ζ hT
   rw [← flow_mem_basin_iff (D := c.D) c.hkp (f x - c.c₁), ← hHσ]
   exact ⟨0, le_rfl, by rw [c.D.flow_zero]; exact c.pBall'_subset_pBall hH⟩
 
@@ -268,7 +270,7 @@ theorem closedFlowTube_low_subset_pClosedBall (hk : k.Good) : k.closedFlowTube �
   have h1 := c.f_chart_p (hy'.le.trans (c.D.hrm p c.hp).2)
   have h2 := c.ρB_sq_eq
   have h3 : morseNorm n y ^ 2 ≤ c.ρB ^ 2 := by linarith
-  exact (pow_le_pow_iff_left₀ (ModelField.morseNorm_nonneg y) c.ρB_pos.le two_ne_zero).1 h3
+  exact (pow_le_pow_iff_left₀ (Morse.Strip.Foundations.morseNorm_nonneg y) c.ρB_pos.le two_ne_zero).1 h3
 
 theorem closedFlowTube_lo₂_radius (hk : k.Good) {x : M} (hx : x ∈ k.closedFlowTube) (hf : f x = c.lo₂) :
     x ∈ c.pBall' ∧ morseNorm n (c.e.χ.symm x) = c.ρB := by
@@ -280,7 +282,7 @@ theorem closedFlowTube_lo₂_radius (hk : k.Good) {x : M} (hx : x ∈ k.closedFl
   have h1 := c.f_chart_p (hy'.trans c.ρB_le_R)
   have h2 := c.ρB_sq_eq
   have h3 : morseNorm n y ^ 2 = c.ρB ^ 2 := by linarith
-  exact (pow_left_inj₀ (ModelField.morseNorm_nonneg y) c.ρB_pos.le two_ne_zero).1 h3
+  exact (pow_left_inj₀ (Morse.Strip.Foundations.morseNorm_nonneg y) c.ρB_pos.le two_ne_zero).1 h3
 
 end Good
 

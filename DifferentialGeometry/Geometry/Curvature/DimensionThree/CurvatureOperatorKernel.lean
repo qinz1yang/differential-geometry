@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,9 +14,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -20,12 +25,12 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-private def bivectorOrderEmbedding3 (i : Fin 3) : Fin 2 ↪o Fin 3 :=
+def bivectorOrderEmbedding3 (i : Fin 3) : Fin 2 ↪o Fin 3 :=
   if i = 0 then Fin.castSuccOrderEmb
   else if i = 1 then Fin.succAboveOrderEmb (1 : Fin 3)
   else Fin.succOrderEmb 2
 
-private def bivectorOrderEquiv3 : Fin 3 ≃ (Fin 2 ↪o Fin 3) :=
+def bivectorOrderEquiv3 : Fin 3 ≃ (Fin 2 ↪o Fin 3) :=
   Equiv.ofBijective bivectorOrderEmbedding3 (by
     rw [Fintype.bijective_iff_injective_and_card]
     constructor
@@ -82,213 +87,6 @@ private theorem curvatureKernel_sum_slots4
     change f s = f (curvatureKernelSlots4Equiv.symm (curvatureKernelSlots4Equiv s))
     rw [Equiv.symm_apply_apply]
 
-private theorem curvatureKernel_sum_fin3
-    {R : Type*} [AddCommMonoid R] (f : Fin 3 -> R) :
-    (∑ i : Fin 3, f i) = f 0 + f 1 + f 2 := by
-  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ]
-  simp [add_assoc]
-
-private theorem curvatureKernel_sum_four_by_pairs
-    (f : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)
-    (hij : forall i j k l : Fin 3, f i j k l = f j i k l)
-    (hkl : forall i j k l : Fin 3, f i j k l = f i j l k)
-    (hdi : forall i (_ : Fin 3) k l, f i i k l = 0)
-    (hdj : forall i j k (_ : Fin 3), f i j k k = 0) :
-    (∑ i, ∑ j, ∑ k, ∑ l, f i j k l) =
-      4 * (∑ p, ∑ q,
-        f (DimensionThree.bivectorIndex3 p).1
-          (DimensionThree.bivectorIndex3 p).2
-          (DimensionThree.bivectorIndex3 q).2
-          (DimensionThree.bivectorIndex3 q).1) := by
-  classical
-  have hkl2 : forall i j,
-      (∑ k, ∑ l, f i j k l) =
-        2 * (∑ q, f i j (DimensionThree.bivectorIndex3 q).1
-          (DimensionThree.bivectorIndex3 q).2) := by
-    intro i j
-    rw [curvatureKernel_sum_fin3 (fun k => ∑ l, f i j k l)]
-    rw [curvatureKernel_sum_fin3 (fun l => f i j 0 l),
-      curvatureKernel_sum_fin3 (fun l => f i j 1 l),
-      curvatureKernel_sum_fin3 (fun l => f i j 2 l)]
-    rw [curvatureKernel_sum_fin3 (fun q =>
-      f i j (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2)]
-    rw [hkl i j 1 0, hkl i j 2 0, hkl i j 2 1,
-      hdj i j 0 0, hdj i j 1 1, hdj i j 2 2]
-    simp [DimensionThree.bivectorIndex3]
-    ring
-  have hij2 : forall q,
-      (∑ i, ∑ j, f i j (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2) =
-        2 * (∑ p, f (DimensionThree.bivectorIndex3 p).1
-          (DimensionThree.bivectorIndex3 p).2
-          (DimensionThree.bivectorIndex3 q).1
-          (DimensionThree.bivectorIndex3 q).2) := by
-    intro q
-    rw [curvatureKernel_sum_fin3 (fun i => ∑ j,
-      f i j (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2)]
-    rw [curvatureKernel_sum_fin3 (fun j =>
-      f 0 j (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2),
-      curvatureKernel_sum_fin3 (fun j =>
-        f 1 j (DimensionThree.bivectorIndex3 q).1
-          (DimensionThree.bivectorIndex3 q).2),
-      curvatureKernel_sum_fin3 (fun j =>
-        f 2 j (DimensionThree.bivectorIndex3 q).1
-          (DimensionThree.bivectorIndex3 q).2)]
-    rw [curvatureKernel_sum_fin3 (fun p =>
-      f (DimensionThree.bivectorIndex3 p).1
-        (DimensionThree.bivectorIndex3 p).2
-        (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2)]
-    rw [hij 1 0 (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2,
-      hij 2 0 (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2,
-      hij 2 1 (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2,
-      hdi 0 0 (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2,
-      hdi 1 1 (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2,
-      hdi 2 2 (DimensionThree.bivectorIndex3 q).1
-        (DimensionThree.bivectorIndex3 q).2]
-    simp [DimensionThree.bivectorIndex3]
-    ring
-  calc
-    (∑ i, ∑ j, ∑ k, ∑ l, f i j k l) =
-        ∑ i, ∑ j, 2 * (∑ q,
-          f i j (DimensionThree.bivectorIndex3 q).1
-            (DimensionThree.bivectorIndex3 q).2) := by
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      exact hkl2 i j
-    _ = 2 * (∑ i, ∑ j, ∑ q,
-        f i j (DimensionThree.bivectorIndex3 q).1
-          (DimensionThree.bivectorIndex3 q).2) := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [Finset.mul_sum]
-    _ = 2 * (∑ q, ∑ i, ∑ j,
-        f i j (DimensionThree.bivectorIndex3 q).1
-          (DimensionThree.bivectorIndex3 q).2) := by
-      have h1 : (∑ i, ∑ j, ∑ q,
-          f i j (DimensionThree.bivectorIndex3 q).1
-            (DimensionThree.bivectorIndex3 q).2) =
-          ∑ i, ∑ q, ∑ j,
-            f i j (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2 := by
-        refine Finset.sum_congr rfl ?_
-        intro i _
-        simpa using (Finset.sum_comm :
-          (∑ j : Fin 3, ∑ q : Fin 3,
-            f i j (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2) =
-          ∑ q : Fin 3, ∑ j : Fin 3,
-            f i j (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2)
-      have h2 : (∑ i, ∑ q, ∑ j,
-          f i j (DimensionThree.bivectorIndex3 q).1
-            (DimensionThree.bivectorIndex3 q).2) =
-          ∑ q, ∑ i, ∑ j,
-            f i j (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2 := by
-        simpa using (Finset.sum_comm
-          (s := (Finset.univ : Finset (Fin 3)))
-          (t := (Finset.univ : Finset (Fin 3)))
-          (f := fun i q => ∑ j,
-            f i j (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2))
-      rw [h1, h2]
-    _ = 2 * (∑ q, 2 * (∑ p,
-        f (DimensionThree.bivectorIndex3 p).1
-          (DimensionThree.bivectorIndex3 p).2
-          (DimensionThree.bivectorIndex3 q).1
-          (DimensionThree.bivectorIndex3 q).2)) := by
-      congr 1
-      refine Finset.sum_congr rfl ?_
-      intro q _
-      exact hij2 q
-    _ = 4 * (∑ p, ∑ q,
-        f (DimensionThree.bivectorIndex3 p).1
-          (DimensionThree.bivectorIndex3 p).2
-          (DimensionThree.bivectorIndex3 q).1
-          (DimensionThree.bivectorIndex3 q).2) := by
-      calc
-        2 * (∑ q, 2 * (∑ p,
-            f (DimensionThree.bivectorIndex3 p).1
-              (DimensionThree.bivectorIndex3 p).2
-              (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2)) =
-            ∑ q, 2 * (2 * (∑ p,
-              f (DimensionThree.bivectorIndex3 p).1
-                (DimensionThree.bivectorIndex3 p).2
-                (DimensionThree.bivectorIndex3 q).1
-                (DimensionThree.bivectorIndex3 q).2)) := by
-          rw [Finset.mul_sum]
-        _ = ∑ q, 4 * (∑ p,
-            f (DimensionThree.bivectorIndex3 p).1
-              (DimensionThree.bivectorIndex3 p).2
-              (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2) := by
-          refine Finset.sum_congr rfl ?_
-          intro q _
-          ring
-        _ = ∑ q, ∑ p, 4 *
-            f (DimensionThree.bivectorIndex3 p).1
-              (DimensionThree.bivectorIndex3 p).2
-              (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2 := by
-          refine Finset.sum_congr rfl ?_
-          intro q _
-          rw [Finset.mul_sum]
-        _ = 4 * (∑ p, ∑ q,
-            f (DimensionThree.bivectorIndex3 p).1
-              (DimensionThree.bivectorIndex3 p).2
-              (DimensionThree.bivectorIndex3 q).1
-              (DimensionThree.bivectorIndex3 q).2) := by
-          calc
-            (∑ q, ∑ p, 4 *
-                f (DimensionThree.bivectorIndex3 p).1
-                  (DimensionThree.bivectorIndex3 p).2
-                  (DimensionThree.bivectorIndex3 q).1
-                  (DimensionThree.bivectorIndex3 q).2) =
-                ∑ q, 4 * (∑ p,
-                  f (DimensionThree.bivectorIndex3 p).1
-                    (DimensionThree.bivectorIndex3 p).2
-                    (DimensionThree.bivectorIndex3 q).1
-                    (DimensionThree.bivectorIndex3 q).2) := by
-              refine Finset.sum_congr rfl ?_
-              intro q _
-              rw [Finset.mul_sum]
-            _ = 4 * (∑ q, ∑ p,
-                f (DimensionThree.bivectorIndex3 p).1
-                  (DimensionThree.bivectorIndex3 p).2
-                  (DimensionThree.bivectorIndex3 q).1
-                  (DimensionThree.bivectorIndex3 q).2) := by
-              rw [← Finset.mul_sum]
-            _ = 4 * (∑ p, ∑ q,
-                f (DimensionThree.bivectorIndex3 p).1
-                  (DimensionThree.bivectorIndex3 p).2
-                  (DimensionThree.bivectorIndex3 q).1
-                  (DimensionThree.bivectorIndex3 q).2) := by
-              rw [Finset.sum_comm]
-    _ = 4 * (∑ p, ∑ q,
-        f (DimensionThree.bivectorIndex3 p).1
-          (DimensionThree.bivectorIndex3 p).2
-          (DimensionThree.bivectorIndex3 q).2
-          (DimensionThree.bivectorIndex3 q).1) := by
-      congr 1
-      apply Finset.sum_congr rfl
-      intro p _
-      apply Finset.sum_congr rfl
-      intro q _
-      exact hkl _ _ _ _
-
 omit [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
 private theorem curvatureTwoFormBasisAt_ordered_apply {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) (i p : Fin 3) :
@@ -317,43 +115,43 @@ omit [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
 private theorem curvatureTwoFormBasisAt_pair_apply {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) (i p : Fin 3) :
     (curvatureTwoFormBasisAt (I := I) basis i)
-        ![basis (DimensionThree.bivectorIndex3 p).1,
-          basis (DimensionThree.bivectorIndex3 p).2] =
+        ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+          basis (Analysis.LinearAlgebra.bivectorIndex3 p).2] =
       if i = p then 1 else 0 := by
   have hpair :
-      ![basis (DimensionThree.bivectorIndex3 p).1,
-        basis (DimensionThree.bivectorIndex3 p).2] =
+      ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Analysis.LinearAlgebra.bivectorIndex3 p).2] =
         basis ∘ bivectorOrderEmbedding3 p := by
     funext a
     fin_cases p <;> fin_cases a <;>
-      simp [bivectorOrderEmbedding3, DimensionThree.bivectorIndex3, Fin.succAbove]
+      simp [bivectorOrderEmbedding3, Analysis.LinearAlgebra.bivectorIndex3, Fin.succAbove]
   rw [hpair, curvatureTwoFormBasisAt_ordered_apply]
 
 omit [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
 private theorem curvatureTwoFormBasisAt_reversed_pair_apply {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) (i p : Fin 3) :
     (curvatureTwoFormBasisAt (I := I) basis i)
-        ![basis (DimensionThree.bivectorIndex3 p).2,
-          basis (DimensionThree.bivectorIndex3 p).1] =
+        ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).2,
+          basis (Analysis.LinearAlgebra.bivectorIndex3 p).1] =
       -(if i = p then 1 else 0) := by
   have hswap := (curvatureTwoFormBasisAt (I := I) basis i).map_swap
-    (v := ![basis (DimensionThree.bivectorIndex3 p).1,
-      basis (DimensionThree.bivectorIndex3 p).2])
+    (v := ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+      basis (Analysis.LinearAlgebra.bivectorIndex3 p).2])
     (i := (0 : Fin 2)) (j := 1) (by decide)
   have hvector :
-      (![basis (DimensionThree.bivectorIndex3 p).1,
-        basis (DimensionThree.bivectorIndex3 p).2] ∘ Equiv.swap 0 1) =
-        ![basis (DimensionThree.bivectorIndex3 p).2,
-          basis (DimensionThree.bivectorIndex3 p).1] := by
+      (![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Analysis.LinearAlgebra.bivectorIndex3 p).2] ∘ Equiv.swap 0 1) =
+        ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).2,
+          basis (Analysis.LinearAlgebra.bivectorIndex3 p).1] := by
     funext a
     fin_cases a <;> rfl
   rw [hvector] at hswap
   change (curvatureTwoFormBasisAt (I := I) basis i)
-      ![basis (DimensionThree.bivectorIndex3 p).2,
-        basis (DimensionThree.bivectorIndex3 p).1] =
+      ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).2,
+        basis (Analysis.LinearAlgebra.bivectorIndex3 p).1] =
     -(curvatureTwoFormBasisAt (I := I) basis i)
-      ![basis (DimensionThree.bivectorIndex3 p).1,
-        basis (DimensionThree.bivectorIndex3 p).2] at hswap
+      ![basis (Analysis.LinearAlgebra.bivectorIndex3 p).1,
+        basis (Analysis.LinearAlgebra.bivectorIndex3 p).2] at hswap
   rw [curvatureTwoFormBasisAt_pair_apply] at hswap
   exact hswap
 
@@ -371,7 +169,7 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
         (I := I) x basis A i j := by
   classical
   rw [curvatureOperatorPairingAt]
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 4 basis
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S_identity_eq_sum (I := I) g x 4 basis
     (orthonormal_invBasis3 (I := I) g basis horth)]
   rw [curvatureKernel_sum_slots4]
   rw [DimensionThree.traceNormalizedCurvatureOperatorMatrixAt_apply]
@@ -388,14 +186,14 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
           (A : Tensor04At (I := I) (M := M) x)
           (curvatureKernelSlots4 p q r s) *
         component0S (I := I) basis
-          (Tensor0SSpace.product (twoFormTensorAt (I := I) a)
+          (TensorField.Tensor0SSpace.product (twoFormTensorAt (I := I) a)
             (twoFormTensorAt (I := I) b))
           (curvatureKernelSlots4 p q r s) =
         f p q r s := by
     intro p q r s
     unfold f
-    simp only [component0S_apply, Tensor0SSpace.product_apply,
-      twoFormTensorAt_apply, tensor04StandardAt_apply]
+    simp only [component0S_apply, TensorField.Tensor0SSpace.product_apply,
+      twoFormTensorAt_apply, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
     have h4 : (fun z : Fin 4 => basis (curvatureKernelSlots4 p q r s z)) =
         ![basis p, basis q, basis r, basis s] := by
       funext z
@@ -423,7 +221,7 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
             (A : Tensor04At (I := I) (M := M) x)
             (curvatureKernelSlots4 p q r s) *
           component0S (I := I) basis
-            (Tensor0SSpace.product (twoFormTensorAt (I := I) a)
+            (TensorField.Tensor0SSpace.product (twoFormTensorAt (I := I) a)
               (twoFormTensorAt (I := I) b))
             (curvatureKernelSlots4 p q r s)) =
         ∑ p, ∑ q, ∑ r, ∑ s, f p q r s := by
@@ -442,12 +240,12 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
             (A : Tensor04At (I := I) (M := M) x)
             (curvatureKernelSlots4 p q r s) *
           component0S (I := I) basis
-            (Tensor0SSpace.product (twoFormTensorAt (I := I) a)
+            (TensorField.Tensor0SSpace.product (twoFormTensorAt (I := I) a)
               (twoFormTensorAt (I := I) b))
             (curvatureKernelSlots4 p q r s)) =
     2 * DimensionThree.curvatureOperatorMatrixAt (I := I) x basis A i j
   rw [hsum]
-  have hcollapse := curvatureKernel_sum_four_by_pairs f
+  have hcollapse := DimensionThree.sum_eq_four_mul_sum_bivectorIndex3 f
     (by
       intro p q r s
       have hcurv := hA.1 (basis p) (basis q) (basis r) (basis s)
@@ -486,11 +284,11 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
   unfold f a b
   simp_rw [curvatureTwoFormBasisAt_pair_apply,
     curvatureTwoFormBasisAt_reversed_pair_apply]
-  simp only [one_div, tensor04StandardAt_apply, mul_ite, mul_one, mul_zero, mul_neg,
+  simp only [one_div, DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply, mul_ite, mul_one, mul_zero, mul_neg,
     Finset.sum_neg_distrib, Finset.sum_ite_eq, Finset.mem_univ, reduceIte,
     neg_mul, neg_neg]
   unfold DimensionThree.curvatureOperatorMatrixAt
-  rw [tensor04StandardAt_apply]
+  rw [DifferentialGeometry.Geometry.Curvature.tensor04StandardAt_apply]
   ring
 
 omit [CompleteSpace E] [T2Space M] in
@@ -525,7 +323,7 @@ theorem curvatureTwoFormBasisAt_mem_curvatureOperatorKernelAt_iff
       ∀ j : Fin 3,
         DimensionThree.traceNormalizedCurvatureOperatorMatrixAt
           (I := I) x basis A i j = 0 := by
-  rw [mem_curvatureOperatorKernelAt_iff_basis]
+  rw [mem_curvatureOperatorKernelAt_iff_basis (basis := basis)]
   constructor
   · intro h j
     rw [← curvatureOperatorPairingAt_curvatureTwoFormBasisAt

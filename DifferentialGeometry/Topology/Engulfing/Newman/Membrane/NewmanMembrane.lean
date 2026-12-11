@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension
-import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+module
+
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension
+public import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

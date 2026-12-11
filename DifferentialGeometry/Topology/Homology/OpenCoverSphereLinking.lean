@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.HurewiczSphereGenerationCriterion
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczSphereGenerationCriterion
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,11 +12,11 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-private def hemisphereLastCoordinate (n : ℕ)
+def hemisphereLastCoordinate (n : ℕ)
     (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) : ℝ :=
   p.1 (Fin.last n)
 
-private def hemisphereBallProjection (n : ℕ)
+def hemisphereBallProjection (n : ℕ)
     (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) : EuclideanSpace ℝ (Fin n) :=
   WithLp.toLp 2 fun i => p.1 (Fin.castSucc i)
 
@@ -63,7 +67,7 @@ private theorem hemisphereBallProjection_mem_unit_sphere_of_lastCoordinate_eq_ze
     nlinarith [hsplit, norm_eq_one_of_mem_unit_sphere n p, hlast]
   nlinarith [hsq, norm_nonneg (hemisphereBallProjection n p)]
 
-private def hemisphereBall (n : ℕ) (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
+def hemisphereBall (n : ℕ) (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 :=
   ⟨hemisphereBallProjection n p, by
     rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]

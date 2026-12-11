@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.CoverRefinement
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData.Defs
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -10,23 +15,6 @@ open scoped _root_.Topology ContinuousMap
 section CompactControl
 
 variable {Z M : Type*} [TopologicalSpace Z] [PseudoMetricSpace M]
-
-theorem exists_perturbation_control (g : C(Z, M)) {A : Set Z} (hA : IsCompact A)
-    {V X : Set M} (hV : IsOpen V) (hX : IsClosed X)
-    (hgV : g '' A ⊆ V) (hgX : Disjoint (g '' A) X) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ f : Z → M, (∀ x ∈ A, dist (f x) (g x) < ε) →
-      f '' A ⊆ V ∧ Disjoint (f '' A) X := by
-  have hsub : g '' A ⊆ V ∩ Xᶜ := fun y hy =>
-    ⟨hgV hy, fun hyX => disjoint_left.mp hgX hy hyX⟩
-  obtain ⟨ε, hε, hthick⟩ := (hA.image g.continuous).exists_thickening_subset_open
-    (hV.inter hX.isOpen_compl) hsub
-  refine ⟨ε, hε, fun f hf => ?_⟩
-  have hnew : f '' A ⊆ V ∩ Xᶜ := by
-    rintro _ ⟨x, hx, rfl⟩
-    apply hthick
-    exact mem_thickening_iff.mpr ⟨g x, mem_image_of_mem g hx, hf x hx⟩
-  exact ⟨fun _ hy => (hnew hy).1,
-    disjoint_left.mpr (fun _ hy hyX => (hnew hy).2 hyX)⟩
 
 theorem exists_finite_perturbation_control {ι : Type*} (I : Finset ι) (g : C(Z, M))
     (A : ι → Set Z) (V X : ι → Set M)
@@ -39,10 +27,22 @@ theorem exists_finite_perturbation_control {ι : Type*} (I : Finset ι) (g : C(Z
   induction I using Finset.induction_on with
   | empty => exact ⟨1, zero_lt_one, fun _ _ _ hi => (Finset.notMem_empty _ hi).elim⟩
   | @insert i I hi ih =>
-    obtain ⟨δ, hδ, hδcontrol⟩ := exists_perturbation_control g
-      (hA i (Finset.mem_insert_self _ _)) (hV i (Finset.mem_insert_self _ _))
-      (hX i (Finset.mem_insert_self _ _)) (hgV i (Finset.mem_insert_self _ _))
-      (hgX i (Finset.mem_insert_self _ _))
+    have hsub : g '' A i ⊆ V i ∩ (X i)ᶜ := by
+      rintro _ ⟨x, hx, rfl⟩
+      exact ⟨hgV i (Finset.mem_insert_self _ _) ⟨x, hx, rfl⟩,
+        fun hxX => disjoint_left.mp (hgX i (Finset.mem_insert_self _ _))
+          ⟨x, hx, rfl⟩ hxX⟩
+    obtain ⟨δ, hδ, hthick⟩ := (hA i (Finset.mem_insert_self _ _)).image g.continuous |>.exists_thickening_subset_open
+      ((hV i (Finset.mem_insert_self _ _)).inter (hX i (Finset.mem_insert_self _ _)).isOpen_compl)
+      hsub
+    have hδcontrol : ∀ f : Z → M, (∀ x, dist (f x) (g x) < δ) →
+        f '' A i ⊆ V i ∧ Disjoint (f '' A i) (X i) := by
+      intro f hf
+      have hnew : f '' A i ⊆ V i ∩ (X i)ᶜ := by
+        rintro _ ⟨x, hx, rfl⟩
+        exact hthick (mem_thickening_iff.mpr ⟨g x, mem_image_of_mem g hx, hf x⟩)
+      exact ⟨fun _ hy => (hnew hy).1,
+        disjoint_left.mpr (fun _ hy hyX => (hnew hy).2 hyX)⟩
     obtain ⟨η, hη, hηcontrol⟩ := ih
       (fun j hj => hA j (Finset.mem_insert_of_mem hj))
       (fun j hj => hV j (Finset.mem_insert_of_mem hj))
@@ -51,8 +51,33 @@ theorem exists_finite_perturbation_control {ι : Type*} (I : Finset ι) (g : C(Z
       (fun j hj => hgX j (Finset.mem_insert_of_mem hj))
     refine ⟨min δ η, lt_min hδ hη, fun f hf j hj => ?_⟩
     rcases Finset.mem_insert.mp hj with rfl | hj
-    · exact hδcontrol f (fun x _ => (hf x).trans_le (min_le_left _ _))
+    · exact hδcontrol f (fun x => (hf x).trans_le (min_le_left _ _))
     · exact hηcontrol f (fun x => (hf x).trans_le (min_le_right _ _)) j hj
+
+theorem exists_perturbation_control (g : C(Z, M)) {A : Set Z} (hA : IsCompact A)
+    {V X : Set M} (hV : IsOpen V) (hX : IsClosed X)
+    (hgV : g '' A ⊆ V) (hgX : Disjoint (g '' A) X) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ f : Z → M, (∀ x ∈ A, dist (f x) (g x) < ε) →
+      f '' A ⊆ V ∧ Disjoint (f '' A) X := by
+  classical
+  obtain ⟨ε, hε, hcontrol⟩ := exists_finite_perturbation_control (Finset.univ : Finset Unit) g
+    (fun _ => A) (fun _ => V) (fun _ => X)
+    (fun _ _ => hA) (fun _ _ => hV) (fun _ _ => hX)
+    (fun _ _ => hgV) (fun _ _ => hgX)
+  refine ⟨ε, hε, fun f hf => ?_⟩
+  let f' : Z → M := fun x => if x ∈ A then f x else g x
+  have hf' : ∀ x, dist (f' x) (g x) < ε := by
+    intro x
+    by_cases hx : x ∈ A
+    · simpa only [f', hx, ite_true] using hf x hx
+    · simp only [f', hx, ite_false]
+      simpa using hε
+  have himage : f' '' A = f '' A := by
+    apply image_congr
+    intro x hx
+    simp only [f', hx, ite_true]
+  have h := hcontrol f' hf' () (Finset.mem_univ ())
+  rwa [himage] at h
 
 end CompactControl
 
@@ -60,18 +85,6 @@ section LocalData
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace M] {n p : ℕ}
-
-structure BufferedChart (M : Type*) [TopologicalSpace M] (n : ℕ) where
-  chart : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))
-  center : EuclideanSpace ℝ (Fin n)
-  innerRadius : ℝ
-  outerRadius : ℝ
-  inner_pos : 0 < innerRadius
-  radii_lt : innerRadius < outerRadius
-  outer_subset : closedBall center outerRadius ⊆ chart.target
-
-def BufferedChart.core (b : BufferedChart M n) : Set M :=
-  b.chart.source ∩ b.chart ⁻¹' ball b.center b.innerRadius
 
 theorem BufferedChart.isOpen_core (b : BufferedChart M n) : IsOpen b.core :=
   b.chart.isOpen_inter_preimage isOpen_ball
@@ -91,60 +104,6 @@ theorem exists_bufferedChart_at (e : OpenPartialHomeomorph M (EuclideanSpace ℝ
   refine ⟨b, rfl, hx, ?_⟩
   exact mem_ball_self b.inner_pos
 
-structure AdaptedPiecewiseLinearChart (K L : SimplicialComplex ℝ E) (g : C(K.space, M))
-    (X : Set M) (n p : ℕ) extends BufferedChart M n where
-  fixed_affine : ∀ s ∈ L.faces, ∃ A : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
-    ∀ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) → g x ∈ toBufferedChart.core →
-      chart (g x) = A x.1
-  fixed_injective : InjOn (fun x : K.space => chart (g x))
-    (Subtype.val ⁻¹' L.space ∩ g ⁻¹' toBufferedChart.core)
-  obstacle : SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n))
-  obstacle_finite : obstacle.faces.Finite
-  obstacle_dimension : ∀ s ∈ obstacle.faces, s.card ≤ p + 1
-  obstacle_contains : chart '' (X ∩ toBufferedChart.core) ⊆ obstacle.space
-
-structure FiniteAdaptedPiecewiseLinearCover (K L : SimplicialComplex ℝ E) (g : C(K.space, M))
-    (X : Set M) (n p : ℕ) where
-  count : ℕ
-  data : Fin count → AdaptedPiecewiseLinearChart K L g X n p
-  covers : ∀ x : K.space, ∃ i, g x ∈ (data i).toBufferedChart.core
-  obstacle_closed : IsClosed X
-
-def AdaptedPiecewiseLinearChart.withMap {K L : SimplicialComplex ℝ E} {g : C(K.space, M)} {X : Set M}
-    (b : AdaptedPiecewiseLinearChart K L g X n p) (f : C(K.space, M))
-    (hfix : ∀ x : K.space, x.1 ∈ L.space → f x = g x) : AdaptedPiecewiseLinearChart K L f X n p where
-  toBufferedChart := b.toBufferedChart
-  fixed_affine := by
-    intro s hs
-    obtain ⟨T, hT⟩ := b.fixed_affine s hs
-    refine ⟨T, fun x hx hsource => ?_⟩
-    have heq := hfix x (L.convexHull_subset_space hs hx)
-    rw [heq]
-    exact hT x hx (heq ▸ hsource)
-  fixed_injective := by
-    intro x hx y hy hxy
-    have hxfix := hfix x hx.1
-    have hyfix := hfix y hy.1
-    change b.chart (f x) = b.chart (f y) at hxy
-    rw [hxfix, hyfix] at hxy
-    have hxcore : g x ∈ b.toBufferedChart.core := by rw [← hxfix]; exact hx.2
-    have hycore : g y ∈ b.toBufferedChart.core := by rw [← hyfix]; exact hy.2
-    exact b.fixed_injective ⟨hx.1, hxcore⟩ ⟨hy.1, hycore⟩ hxy
-  obstacle := b.obstacle
-  obstacle_finite := b.obstacle_finite
-  obstacle_dimension := b.obstacle_dimension
-  obstacle_contains := b.obstacle_contains
-
-def FiniteAdaptedPiecewiseLinearCover.withMap {K L : SimplicialComplex ℝ E} {g : C(K.space, M)} {X : Set M}
-    (b : FiniteAdaptedPiecewiseLinearCover K L g X n p) (f : C(K.space, M))
-    (hfix : ∀ x : K.space, x.1 ∈ L.space → f x = g x)
-    (hcover : ∀ x : K.space, ∃ i, f x ∈ (b.data i).toBufferedChart.core) :
-    FiniteAdaptedPiecewiseLinearCover K L f X n p where
-  count := b.count
-  data i := (b.data i).withMap f hfix
-  covers := hcover
-  obstacle_closed := b.obstacle_closed
-
 end LocalData
 
 section ChartSubdivision
@@ -152,55 +111,19 @@ section ChartSubdivision
 variable {E M ι : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M]
 
-theorem exists_open_cover_edge_stellar_refinement
-    (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (g : C(K.space, M))
-    (U : ι → Set M) (hU : ∀ i, IsOpen (U i)) (hcover : ∀ x : K.space, ∃ i, g x ∈ U i)
-    {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
-    ∃ (P : SimplicialComplex ℝ E) (I : Finset ι),
-      P.faces.Finite ∧ P.space = K.space ∧ simplicialRefines P K ∧
-      (∀ s ∈ P.faces, s.card ≤ d + 1) ∧ EdgeStellarRefinement K P ∧
-      ∀ s ∈ P.faces, ∃ i ∈ I,
-        ∀ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) → g x ∈ U i := by
-  classical
-  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
-  let V : ι → Set K.space := fun i => g ⁻¹' U i
-  have hV : ∀ i, IsOpen (V i) := fun i => (hU i).preimage g.continuous
-  have hCov : (univ : Set K.space) ⊆ ⋃ i, V i :=
-    fun x _ => by obtain ⟨i, hi⟩ := hcover x; exact mem_iUnion.mpr ⟨i, hi⟩
-  obtain ⟨I, hI⟩ := isCompact_univ.elim_finite_subcover V hV hCov
-  have hCovI : (univ : Set K.space) ⊆ ⋃ i : I, V i := by
-    intro x hx
-    obtain ⟨i, hi⟩ := mem_iUnion.mp (hI hx)
-    obtain ⟨hiI, hxi⟩ := mem_iUnion.mp hi
-    exact mem_iUnion.mpr ⟨⟨i, hiI⟩, hxi⟩
-  obtain ⟨δ, hδ, hδcover⟩ := lebesgue_number_lemma_of_metric isCompact_univ
-    (fun i : I => hV i) hCovI
-  obtain ⟨P, hP, hspace, href, hdim, hmesh, hstellar⟩ :=
-    exists_fine_edge_stellar_refinement K hK hd hδ
-  refine ⟨P, I, hP, hspace, href, hdim, hstellar, ?_⟩
-  intro s hs
-  obtain ⟨a, ha⟩ := P.nonempty_of_mem_faces hs
-  have haK : a ∈ K.space := hspace ▸ P.subset_space hs ha
-  obtain ⟨i, hi⟩ := hδcover ⟨a, haK⟩ (mem_univ _)
-  refine ⟨i.1, i.2, fun x hx => hi ?_⟩
-  apply mem_ball.mpr
-  change dist x.1 a < δ
-  exact (dist_le_diam_of_mem (s.finite_toSet.isCompact_convexHull ℝ).isBounded
-    hx (subset_convexHull ℝ _ ha)).trans_lt (hmesh s hs)
-
 theorem exists_buffered_chart_edge_stellar_refinement {n : ℕ}
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (g : C(K.space, M))
     (b : ι → BufferedChart M n) (hcover : ∀ x : K.space, ∃ i, g x ∈ (b i).core)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ (P : SimplicialComplex ℝ E) (I : Finset ι),
-      P.faces.Finite ∧ P.space = K.space ∧ simplicialRefines P K ∧
-      (∀ s ∈ P.faces, s.card ≤ d + 1) ∧ EdgeStellarRefinement K P ∧
+      P.faces.Finite ∧ P.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧
+      (∀ s ∈ P.faces, s.card ≤ d + 1) ∧ DifferentialGeometry.Topology.SimplicialComplex.Stellar.EdgeStellarRefinement K P ∧
       ∀ s ∈ P.faces, ∃ i ∈ I,
         ∀ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) →
           g x ∈ (b i).chart.source ∧
             (b i).chart (g x) ∈ ball (b i).center (b i).innerRadius :=
-  exists_open_cover_edge_stellar_refinement K hK g (fun i => (b i).core)
-    (fun i => (b i).isOpen_core) hcover hd
+  DifferentialGeometry.Topology.SimplicialComplex.exists_edge_stellar_refinement_subordinate_to_open_cover
+    K hK g (fun i => (b i).core) (fun i => (b i).isOpen_core) hcover hd
 
 end ChartSubdivision
 
@@ -214,9 +137,9 @@ theorem exists_chart_refinement_preserving_expansions {n : ℕ}
     (b : ι → BufferedChart M n) (hcover : ∀ x : K.space, ∃ i, g x ∈ (b i).core)
     {d : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ (P : SimplicialComplex ℝ E) (I : Finset ι),
-      P.faces.Finite ∧ P.space = K.space ∧ simplicialRefines P K ∧
+      P.faces.Finite ∧ P.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧
       (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      (∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn P A C) ∧
+      (∀ A C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn P A C) ∧
       ∀ s ∈ P.faces, ∃ i ∈ I,
         ∀ x : K.space, x.1 ∈ convexHull ℝ (s : Set E) → g x ∈ (b i).core := by
   classical
@@ -224,7 +147,7 @@ theorem exists_chart_refinement_preserving_expansions {n : ℕ}
     exists_buffered_chart_edge_stellar_refinement K hK g b hcover hd
   refine ⟨P, I, hP, hspace, href, hdim, ?_, hcharts⟩
   intro A C hAC
-  exact hstellar.preserves (fun T => FiniteSimplexExpansionIn T A C)
+  exact hstellar.preserves (fun T => DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn T A C)
     (fun _ d h => d.preserves_finite_expansion h) hAC
 
 end Expansion
@@ -241,7 +164,7 @@ theorem FiniteAdaptedPiecewiseLinearCover.exists_reuse_tolerance
     ∃ ε : ℝ, 0 < ε ∧ ∀ f : C(K.space, M),
       (∀ x : K.space, x.1 ∈ L.space → f x = g x) →
       (∀ x, dist (f x) (g x) < ε) → Nonempty (FiniteAdaptedPiecewiseLinearCover K L f X n p) := by
-  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces K hK)
+  let : CompactSpace K.space := isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   let V : Set M := ⋃ i, (b.data i).toBufferedChart.core
   have hV : IsOpen V := isOpen_iUnion (fun i => (b.data i).toBufferedChart.isOpen_core)
   have hgV : g '' univ ⊆ V := by
@@ -254,33 +177,6 @@ theorem FiniteAdaptedPiecewiseLinearCover.exists_reuse_tolerance
   have hnew := (hcontrol f (fun x _ => hnear x)).1
   refine ⟨b.withMap f hfix (fun x => ?_)⟩
   exact mem_iUnion.mp (hnew (mem_image_of_mem f (mem_univ x)))
-
-structure LocalOptimalModel (K : SimplicialComplex ℝ E)
-    (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (G : C(K.space, M))
-    (A : Set E) (d : ℕ) where
-  source : SimplicialComplex ℝ E
-  source_finite : source.faces.Finite
-  source_refines : simplicialRefines source K
-  source_dimension : ∀ s ∈ source.faces, s.card ≤ d + 1
-  core_subset : A ⊆ source.space
-  inclusion : C(source.space, K.space)
-  inclusion_val : ∀ x, (inclusion x).1 = x.1
-  neighborhood : Set K.space
-  neighborhood_closed : IsClosed neighborhood
-  core_interior : (Subtype.val ⁻¹' A : Set K.space) ⊆ interior neighborhood
-  vertices : E → EuclideanSpace ℝ (Fin n)
-  correction : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)
-  general_position : ∀ s : Finset E, (s : Set E) ⊆ source.vertices → s.card ≤ n + 1 →
-    AffineIndependent ℝ (fun x : s => vertices x)
-  image_in_chart : ∀ x, G (inclusion x) ∈ e.source
-  eq_candidate : ∀ x, inclusion x ∈ neighborhood →
-    e (G (inclusion x)) = correctedInterpolant source source_finite vertices correction x
-  affine_refinement : ∃ Q : SimplicialComplex ℝ E, Q.faces.Finite ∧ Q.space = source.space ∧
-    simplicialRefines Q source ∧ (∀ s ∈ Q.faces, s.card ≤ d + 1) ∧
-    ∀ s ∈ Q.faces,
-      (∀ x : source.space, x.1 ∈ convexHull ℝ (s : Set E) → inclusion x ∈ neighborhood) →
-      ∃ T : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
-        ∀ x : source.space, x.1 ∈ convexHull ℝ (s : Set E) → e (G (inclusion x)) = T x.1
 
 theorem AdaptedPiecewiseLinearChart.exists_local_modification
     {K L : SimplicialComplex ℝ E} {g : C(K.space, M)} {X : Set M}
@@ -316,7 +212,8 @@ theorem AdaptedPiecewiseLinearChart.exists_local_modification
     exact b.fixed_injective ⟨hx.1, hUm x hx.2⟩ ⟨hy.1, hUm y hy.2⟩ hxy
   obtain ⟨G, P, hP, κ, B, w, H, href, hdim, hAP, -, hκ, hB, hAB,
     hgp, hGout, hGfix, hGnear, hGsource, hGcore, hPL⟩ :=
-    exists_local_optimal_approximation K hK L hLK hd b.chart g b.center b.radii_lt b.outer_subset hε
+    DifferentialGeometry.Topology.Engulfing.exists_local_optimal_approximation
+      K hK L hLK hd b.chart g b.center b.radii_lt b.outer_subset hε
       hA hAK hU hAU (fun x hx => (hUm x hx).1)
       (fun x hx => ball_subset_closedBall (hUm x hx).2) hfixed hinj
   refine ⟨G, fun x hx => hGout x (fun hxU => hx (hUm x hxU)), hGfix, hGnear, ?_⟩
@@ -355,9 +252,9 @@ theorem FiniteAdaptedPiecewiseLinearCover.exists_refinement_with_local_modificat
     (b : FiniteAdaptedPiecewiseLinearCover K L g X n p) (hK : K.faces.Finite) (hLK : L.faces ⊆ K.faces)
     (hd : ∀ s ∈ K.faces, s.card ≤ d + 1) :
     ∃ P : SimplicialComplex ℝ E,
-      P.faces.Finite ∧ P.space = K.space ∧ simplicialRefines P K ∧
+      P.faces.Finite ∧ P.space = K.space ∧ DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧
       (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
-      (∀ A C, FiniteSimplexExpansionIn K A C → FiniteSimplexExpansionIn P A C) ∧
+      (∀ A C, DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn K A C → DifferentialGeometry.Topology.SimplicialComplex.Expansion.FiniteSimplexExpansionIn P A C) ∧
       ∀ s ∈ P.faces, ∃ i : Fin b.count, ∀ ε : ℝ, 0 < ε →
         ∃ G : C(K.space, M),
           (∀ x, g x ∉ (b.data i).toBufferedChart.core → G x = g x) ∧

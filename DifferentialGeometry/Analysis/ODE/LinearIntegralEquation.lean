@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
+
+public section
 
 open MeasureTheory Set
 

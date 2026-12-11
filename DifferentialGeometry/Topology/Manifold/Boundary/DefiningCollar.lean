@@ -1,14 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
-import DifferentialGeometry.Topology.Manifold.Interval.ShorterStrip
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
+module
+
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
+public import DifferentialGeometry.Topology.Manifold.Interval.ShorterStrip
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold Topology TopologicalSpace
 open scoped ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 namespace DifferentialGeometry.Manifold.Boundary
 
 theorem exists_definingFunction_sublevel_collar
@@ -21,18 +24,18 @@ theorem exists_definingFunction_sublevel_collar
         let _ : Fact ((0 : ℝ) < a) := ⟨ha⟩
         ∃ c : C(BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a, M),
           IsClosedEmbedding c ∧
-          ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+          ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
             (𝓡∂ (n + 1)) ∞ c ∧
           (∀ p, c (p, ⟨0, ⟨le_rfl, ha.le⟩⟩) = p.val) ∧
           (∀ q, r (c q) = q.2.val) ∧ range c = {x | r x ≤ a} ∧
           let U : Opens (BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) a) :=
             ⟨{q | q.2.val < a}, isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const⟩
           ∃ Y : Opens M, (Y : Set M) = {x | r x < a} ∧
-            ∃ d : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+            ∃ d : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
               (𝓡∂ (n + 1)) U Y ∞, ∀ q : U, (d q).val = c q.val := by
   let I := 𝓡∂ (n + 1)
   let B := BoundaryManifold I M
-  let J := HasSmoothBoundary.boundaryModel I
+  let J := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I
   have hK : IsCompact (I.boundary M) := (I.isClosed_boundary (n := ∞) (by simp)).isCompact
   let _ : CompactSpace B := isCompact_iff_compactSpace.mp hK
   obtain ⟨r, W, hr, hrn, hrzero, _, hBW, V, hV, _, hunit, hpos⟩ :=

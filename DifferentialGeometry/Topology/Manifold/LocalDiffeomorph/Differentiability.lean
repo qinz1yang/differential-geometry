@@ -1,5 +1,8 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
 
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 noncomputable section
 

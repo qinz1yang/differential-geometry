@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Attachment.MappingCylinder
-import DifferentialGeometry.Topology.Collar.Rescaling
-import Mathlib.Topology.Piecewise
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Attachment.MappingCylinder
+public import DifferentialGeometry.Topology.Collar.Rescaling
+
+@[expose] public section
 
 open Set Function Topology
 set_option autoImplicit false
@@ -43,7 +47,6 @@ def attachmentSeam (f : C(B, X)) (c : C(B × Icc (0 : ℝ) ε, X))
     simp [ht]
   rw [hp, hn, hzero]
   exact mappingCylinder_seam f q.1
-
 
 theorem attachmentSeam_nonneg (f : C(B, X)) (c : C(B × Icc (0 : ℝ) ε, X))
     (a : Icc (0 : ℝ) ε)

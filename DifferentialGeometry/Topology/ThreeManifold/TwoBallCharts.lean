@@ -1,13 +1,49 @@
-import DifferentialGeometry.Topology.Manifold.StereographicChart
-import DifferentialGeometry.Topology.Manifold.StereographicClosedBall
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S3" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
@@ -17,25 +53,22 @@ private def stereographicInversePartial (p : S3) :
   toPartialEquiv := (stereographic' 3 p).symm.toPartialEquiv
   open_source := (stereographic' 3 p).symm.open_source
   open_target := (stereographic' 3 p).symm.open_target
-  contMDiffOn_toFun := (stereographicInverse_isLocalDiffeomorph p).contMDiff.contMDiffOn
-  contMDiffOn_invFun := (stereographic_isLocalDiffeomorphOn p).contMDiffOn
-
-private def doubleSpace : E3 ≃ₘ[ℝ] E3 :=
-  (LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph
+  contMDiffOn_toFun := (DifferentialGeometry.Topology.Manifold.stereographicInverse_isLocalDiffeomorph p).contMDiff.contMDiffOn
+  contMDiffOn_invFun := (DifferentialGeometry.Topology.Manifold.stereographic_isLocalDiffeomorphOn p).contMDiffOn
 
 private def standardHemisphereChart (p : S3) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) E3 S3 ∞ :=
-  doubleSpace.toPartialDiffeomorph.trans (stereographicInversePartial p)
+  ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph).toPartialDiffeomorph.trans (stereographicInversePartial p)
 
 private def oppositeHemisphereChart (p : S3) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) E3 S3 ∞ :=
   (standardHemisphereChart p).trans
-    (sphereAntipodalDiffeomorph (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).toPartialDiffeomorph
+    (DifferentialGeometry.Topology.Manifold.sphereAntipodalDiffeomorph (E := EuclideanSpace ℝ (Fin 4)) (n := 3)).toPartialDiffeomorph
 
 private theorem standardHemisphereChart_source (p : S3) :
     (standardHemisphereChart p).source = univ := by
   ext x
-  change (x ∈ (univ : Set E3) ∧ doubleSpace x ∈ (stereographic' 3 p).target) ↔ x ∈ univ
+  change (x ∈ (univ : Set E3) ∧ ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph) x ∈ (stereographic' 3 p).target) ↔ x ∈ univ
   rw [stereographic'_target]
   simp only [mem_univ, and_self]
 
@@ -47,7 +80,8 @@ private theorem oppositeHemisphereChart_source (p : S3) :
   rw [standardHemisphereChart_source]
   simp only [mem_univ, and_self]
 
-private theorem doubleSpace_image_ball : doubleSpace '' ball (0 : E3) 1 = ball 0 2 := by
+private theorem doubleSpace_image_ball :
+    ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph) '' ball (0 : E3) 1 = ball 0 2 := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -66,7 +100,7 @@ private theorem doubleSpace_image_ball : doubleSpace '' ball (0 : E3) 1 = ball 0
       norm_num
 
 private theorem doubleSpace_image_closedBall :
-    doubleSpace '' closedBall (0 : E3) 1 = closedBall 0 2 := by
+    ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph) '' closedBall (0 : E3) 1 = closedBall 0 2 := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -88,10 +122,10 @@ private theorem doubleSpace_image_closedBall :
 private theorem hemisphere_complement (p : S3) :
     (oppositeHemisphereChart p) '' closedBall (0 : E3) 1 =
       ((standardHemisphereChart p) '' ball (0 : E3) 1)ᶜ := by
-  have h := antipodal_image_stereographic_symm_closedBall (n := 3) p (by norm_num : (0 : ℝ) < 2)
+  have h := DifferentialGeometry.Topology.Manifold.antipodal_image_stereographic_symm_closedBall (n := 3) p (by norm_num : (0 : ℝ) < 2)
   norm_num only [show (4 : ℝ) / 2 = 2 by norm_num] at h
-  change (Neg.neg ∘ ((stereographic' 3 p).symm ∘ doubleSpace)) '' closedBall 0 1 =
-    (((stereographic' 3 p).symm ∘ doubleSpace) '' ball 0 1)ᶜ
+  change (Neg.neg ∘ ((stereographic' 3 p).symm ∘ ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph))) '' closedBall 0 1 =
+    (((stereographic' 3 p).symm ∘ ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph)) '' ball 0 1)ᶜ
   rw [image_comp, image_comp, image_comp, doubleSpace_image_closedBall, doubleSpace_image_ball]
   exact h
 
@@ -134,7 +168,7 @@ theorem exists_sphere_diffeomorph_of_complementary_ball_charts_eqOn_neighborhood
     change A (a.symm (a z)) = A z
     rw [hainv z]
   obtain ⟨e, heP, _, D, hD, heB, O, hO, hKO, hOP, heO⟩ :=
-    exists_diffeomorph_of_ball_complement_and_ball b P B
+    DifferentialGeometry.Topology.Manifold.exists_diffeomorph_of_ball_complement_and_ball b P B
       (hb ▸ subset_univ _) hKP hB hPU hcover
   have heA (z : E3) (hz : z ∈ closedBall (0 : E3) 1) : e (a z) = A z := by
     have he := heP (hcomp ▸ mem_image_of_mem a hz)
@@ -158,7 +192,6 @@ theorem exists_sphere_diffeomorph_of_complementary_ball_charts_eqOn_neighborhood
     rw [he,hAi]
     exact (a.right_inv (hOP hx).1).symm
 
-
 theorem exists_sphere_diffeomorph_of_complementary_ball_charts
     {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
     (A B : PartialDiffeomorph (𝓡 3) (𝓡 3) E3 M ∞)
@@ -177,4 +210,4 @@ theorem exists_sphere_diffeomorph_of_complementary_ball_charts
     exists_sphere_diffeomorph_of_complementary_ball_charts_eqOn_neighborhood A B hA hB hcover
   exact ⟨e,a,b,ha,hb,hab,heA,D,hD,heB⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold

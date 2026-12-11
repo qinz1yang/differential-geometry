@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSubcomplex
+
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise
@@ -147,7 +151,7 @@ theorem exists_isPLHomeomorphOn_eraseTriangleComplex_subcomplex
     exact (congrArg (fun Q : TriangleMesh => Q.toPlaneComplex.support)
       (triangleMeshOfSubcomplex_restrict_eraseTriangle K K L hLK r)).trans he
   obtain ⟨g, hg, hfix, hboundary, -, hMimage, hNimage, hNball⟩ :=
-    TriangleMesh.exists_isPLHomeomorphOn_eraseTriangle_restrictTriangles M p T k
+    PiecewiseLinear.exists_isPLHomeomorphOn_eraseTriangle_restrictTriangles M p T k
       (hNspace.symm ▸ hL) hfree hmore (fun u hu hpu => (hother u hu hpu).1)
       (fun u hu hpu => (hother u hu hpu).2) hU (hcarrier.trans_le htU)
   refine ⟨g, hg, hfix, ?_, ?_, ?_, hNerase ▸ hNball⟩

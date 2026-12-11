@@ -1,4 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -7,10 +15,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open scoped Manifold ContDiff
+
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -292,7 +300,7 @@ noncomputable def ofRestrictPullback
           (X.obj (subseq k)).metric (metricTargetOpenSubset (I := I) Φ k)
           targetT2
       exact
-        @Diffeomorph.pullbackMetric E inferInstance inferInstance inferInstance H inferInstance I
+        @DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric E inferInstance inferInstance inferInstance H inferInstance I
           (MetricSourceDomain (I := I) Φ k) (metricSourceDomainTopology (I := I) Φ k)
           (metricSourceDomainChartedSpace (I := I) Φ k) (metric_source_domain_smooth (I := I) Φ k)
           (MetricTargetDomain (I := I) Φ k) (metricTargetDomainTopology (I := I) Φ k)
@@ -315,7 +323,7 @@ noncomputable def ofRestrictPullback
         mfderiv_subtype_val_apply (I := I) (metricSourceOpenSubset (I := I) Φ k) x w
     rw [hvinc, hwinc]
   · intro x v w
-    rw [Diffeomorph.pullbackMetric_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     change (X.obj (subseq k)).metric.inner
         ((metricSourceTargetDiffeomorph (I := I) Φ k x : MetricTargetDomain (I := I) Φ k) :
           (X.obj (subseq k)).M)
@@ -418,7 +426,7 @@ noncomputable def derivNormSupOn
     change IsManifold I ∞ (MetricSourceDomain (I := I) Φ k)
     infer_instance
   letI : SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) := D.sigmaCompact
-  exact metricDerivNormSupOn (I := I)
+  exact DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Φ k K) p
     D.pullbackMetric D.limitMetric D.referenceMetric
 
@@ -444,8 +452,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 
 end MetricSourceData
 
-
 end MetricCompactnessCore
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

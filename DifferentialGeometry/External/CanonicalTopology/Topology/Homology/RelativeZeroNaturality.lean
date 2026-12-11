@@ -1,4 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+
+@[expose] public section
+
 noncomputable section
 
 open CategoryTheory ContinuousMap Module Set

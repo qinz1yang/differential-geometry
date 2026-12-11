@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+public section
 
 noncomputable section
 

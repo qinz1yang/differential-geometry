@@ -1,11 +1,13 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
-import DifferentialGeometry.Topology.Morse.Handle.Middle.MiddleStep
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Cancellation
+
+public section
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open Set
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
@@ -48,7 +50,7 @@ theorem product_of_middle_indices (I : ModelWithCorners ℝ (Fin n → ℝ) H) [
       exact hmem
     · obtain ⟨p₀, hp₀⟩ := Set.nonempty_iff_ne_empty.mpr hemp
       obtain ⟨g, hmod, hg, hcrit, p, hpf, hpc, hpg⟩ :=
-        exists_middle_cancel_step I h6 hf hidx hW hV₀ hV₁ hH hp₀
+        middle_target I h6 hf hidx hV₀ hV₁ hH hp₀
       have hsub : {x | g x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x} ⊆
           {x | f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x} := by
         intro x hx

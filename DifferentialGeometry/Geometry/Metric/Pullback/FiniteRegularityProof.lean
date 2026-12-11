@@ -1,26 +1,40 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+module
 
-/-!
-# Pullback of a finite-regularity Riemannian metric by a finite-regularity diffeomorphism
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Units.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.WithTop
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.VectorBundle.Constructions
 
-Blueprint LFR01, last assertion: if `g` is a `C^n` Riemannian metric on `N` and `f : M → N` is a
-`C^s` diffeomorphism with `m ≤ n` and `m + 1 ≤ s`, then
-`h_x(v, w) = g_{f x}(df_x v, df_x w)` is a `C^m` Riemannian metric on `M`.
-
-The smooth version `Diffeomorph.pullbackMetricCross` (in `Cross.lean`) tests the bilinear-form
-section against global smooth vector fields, which needs `[T2Space M]` (bump functions). Here the
-regularity is checked at each point `x₀` against the *local* frame
-`x ↦ (trivializationAt E (TangentSpace I) x₀).symmL ℝ x v`, so no separation axiom is used.
-
-Main results:
-* `DifferentialGeometry.Geometry.finitePullbackMetric`: the pulled-back metric, general orders
-  `m ≤ n`, `m + 1 ≤ s` in `WithTop ℕ∞`;
-* `DifferentialGeometry.Geometry.exists_pullback_metric_of_finite_diffeomorph_proved`: the exact
-  statement of `exists_pullback_metric_of_finite_diffeomorph` (`FiniteRegularity.lean`);
-* `finitePullbackMetric_refl_inner`, `finitePullbackMetric_refl`: pullback by the identity;
-* `finitePullbackMetric_eq_pullbackMetricCross`: agreement with the smooth pullback.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -38,21 +52,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 section LocalFrame
 
 omit [FiniteDimensional ℝ E] in
-/-- The local frame vector field `x ↦ e.symmL ℝ x v` of the tangent trivialization `e` at `x₀`
-is `C^n` at `x₀`, for every order `n`. -/
 theorem contMDiffAt_tangent_symmL_frame {n : WithTop ℕ∞} (x₀ : M) (v : E) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E)) n
       (fun x => TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) x
         ((trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x v)) x₀ := by
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   set e := trivializationAt E (TangentSpace I : M → Type _) x₀
   refine (contMDiffAt_const (c := v)).congr_of_eventuallyEq ?_
   filter_upwards [e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt E _ x₀)] with x hx
   rw [e.symmL_apply hx, e.apply_mk_symm hx]
 
-/-- A section `φ` of the bundle `TM →L V₂` is `C^n` at `x₀` as soon as its values on the local
-frame `x ↦ e.symmL ℝ x v` (`e` the tangent trivialization at `x₀`) are `C^n` at `x₀`.
-No separation axiom is needed: only the local frame at `x₀` is used. -/
 theorem contMDiffAt_tangent_clm_section_of_symmL_apply {n : WithTop ℕ∞}
     {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
     {V₂ : M → Type*} [∀ x, AddCommGroup (V₂ x)] [∀ x, Module ℝ (V₂ x)]
@@ -72,7 +81,7 @@ theorem contMDiffAt_tangent_clm_section_of_symmL_apply {n : WithTop ℕ∞}
   intro v
   let e₂ := trivializationAt F₂ V₂ x₀
   have he₂ : x₀ ∈ e₂.baseSet := mem_baseSet_trivializationAt F₂ V₂ x₀
-  have hv := (contMDiffAt_section (F := F₂) (E := V₂) x₀).mp (h v)
+  have hv := (contMDiffAt_section_iff (F := F₂) (E := V₂) x₀).mp (h v)
   refine hv.congr_of_eventuallyEq ?_
   filter_upwards [e₂.open_baseSet.mem_nhds he₂] with x hx
   change (e₂.continuousLinearMapAt ℝ x)
@@ -86,7 +95,6 @@ section Pullback
 
 variable {n s m : WithTop ℕ∞}
 
-/-- The pulled-back bilinear form `h_x(v, w) = g_{f x}(df_x v, df_x w)`. -/
 def finitePullbackInner
     (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N s) (x : M) :
@@ -110,47 +118,17 @@ theorem withTop_ne_zero_of_add_one_le (hms : m + 1 ≤ s) : s ≠ 0 := by
   exact one_ne_zero hms.2
 
 omit [FiniteDimensional ℝ F] in
-/-- The regularity of the pulled-back form: `C^m` at every point when `m ≤ n` and `m + 1 ≤ s`. -/
 theorem contMDiffAt_finitePullbackInner
     (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N s) (hmn : m ≤ n) (hms : m + 1 ≤ s) (x₀ : M) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) m
       (fun x => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) x (finitePullbackInner g f x)) x₀ := by
-  have hfm : ContMDiff I J m f := f.contMDiff.of_le (le_self_add.trans hms)
-  have hg : ContMDiff I (J.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) m
-      (fun x : M => TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ)
-        (E := fun b : N => TangentSpace J b →L[ℝ] TangentSpace J b →L[ℝ] ℝ)
-        (f x) (g.inner (f x))) :=
-    (g.contMDiff.of_le hmn).comp hfm
-  have hT : ContMDiff I.tangent J.tangent m (tangentMap I J f) :=
-    f.contMDiff.contMDiff_tangentMap hms
-  have hY : ∀ v : E, ContMDiffAt I (J.prod 𝓘(ℝ, F)) m
-      (fun x : M => TotalSpace.mk' F (E := (TangentSpace J : N → Type _)) (f x)
-        (mfderiv I J f x
-          ((trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x v))) x₀ :=
-    fun v => (hT _).comp x₀ (contMDiffAt_tangent_symmL_frame x₀ v)
-  apply contMDiffAt_tangent_clm_section_of_symmL_apply
-    (V₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
-    (φ := fun x : M => finitePullbackInner g f x)
-  intro v
-  apply contMDiffAt_tangent_clm_section_of_symmL_apply
-    (V₂ := fun _ : M => ℝ)
-    (φ := fun x : M => finitePullbackInner g f x
-      ((trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x v))
-  intro w
-  have h_total := ContMDiffAt.clm_bundle_apply₂
-    (E₁ := fun b : N => TangentSpace J b)
-    (E₂ := fun b : N => TangentSpace J b)
-    (E₃ := fun _ : N => ℝ)
-    (b := fun x : M => f x)
-    (ψ := fun x : M => g.inner (f x))
-    (hg x₀) (hY v) (hY w)
-  rw [contMDiffAt_totalSpace] at h_total
-  rw [contMDiffAt_section]
-  exact h_total.2
+  have hE : FiniteDimensional ℝ E := inferInstance
+  have h := DifferentialGeometry.Geometry.contMDiffAt_pullbackMetricCoefficients
+    (I := I) (J := J) (M := M) (N := N) (n := n) (s := s) (m := m)
+    g hmn hms (f.contMDiff.contMDiffAt (x := x₀))
+  simpa [finitePullbackInner, Bundle.ContMDiffRiemannianMetric.pullbackInner] using h
 
-/-- **Pullback of a `C^n` metric by a `C^s` diffeomorphism** (blueprint LFR01): for `m ≤ n` and
-`m + 1 ≤ s`, the form `h_x(v, w) = g_{f x}(df_x v, df_x w)` is a `C^m` Riemannian metric. -/
 def finitePullbackMetric
     (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N s) (hmn : m ≤ n) (hms : m + 1 ≤ s) :
@@ -188,8 +166,23 @@ theorem finitePullbackMetric_inner
       g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) :=
   rfl
 
+omit [FiniteDimensional ℝ F] in
+theorem finitePullbackMetric_eq_pullback
+    (g : ContMDiffRiemannianMetric J n F (TangentSpace J : N → Type _))
+    (f : Diffeomorph I J M N s) (hmn : m ≤ n) (hms : m + 1 ≤ s) :
+    finitePullbackMetric g f hmn hms =
+      Bundle.ContMDiffRiemannianMetric.pullback g f f.contMDiff
+        (fun x => by
+          have hs : s ≠ 0 := withTop_ne_zero_of_add_one_le hms
+          rw [← f.mfderivToContinuousLinearEquiv_coe hs]
+          exact (f.mfderivToContinuousLinearEquiv hs x).injective)
+        hmn hms := by
+  apply Bundle.ContMDiffRiemannianMetric.ext_inner
+  intro x v w
+  rw [finitePullbackMetric_inner,
+    Bundle.ContMDiffRiemannianMetric.pullback_inner]
+
 omit [FiniteDimensional ℝ E] in
-/-- Two `C^n` Riemannian metrics with the same scalar products are equal. -/
 theorem contMDiffRiemannianMetric_ext_inner
     {g h : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)}
     (hinner : ∀ (x : M) (v w : TangentSpace I x), g.inner x v w = h.inner x v w) :
@@ -203,30 +196,26 @@ theorem contMDiffRiemannianMetric_ext_inner
   subst hfield
   rfl
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- The differential of the identity diffeomorphism is the identity. -/
-theorem mfderiv_diffeomorph_refl (x : M) (v : TangentSpace I x) :
-    mfderiv I I (Diffeomorph.refl I M s) x v = v := by
-  have h : mfderiv I I (fun y : M => (Diffeomorph.refl I M s : M ≃ₘ^s⟮I, I⟯ M) y) x =
-      mfderiv I I (id : M → M) x := rfl
-  rw [h, mfderiv_id]
-  rfl
-
-/-- Pullback by the identity does not change the scalar products. -/
 theorem finitePullbackMetric_refl_inner
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hmn : m ≤ n) (hms : m + 1 ≤ s) (x : M) (v w : TangentSpace I x) :
     (finitePullbackMetric g (Diffeomorph.refl I M s) hmn hms).inner x v w = g.inner x v w := by
-  rw [finitePullbackMetric_inner, mfderiv_diffeomorph_refl, mfderiv_diffeomorph_refl]
+  rw [finitePullbackMetric_inner,
+    show mfderiv I I (Diffeomorph.refl I M s) x v = v from by
+      change mfderiv I I (id : M → M) x v = v
+      rw [mfderiv_id]
+      rfl,
+    show mfderiv I I (Diffeomorph.refl I M s) x w = w from by
+      change mfderiv I I (id : M → M) x w = w
+      rw [mfderiv_id]
+      rfl]
   rfl
 
-/-- Pullback by the identity, at the same order, is the same metric. -/
 theorem finitePullbackMetric_refl
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hns : n + 1 ≤ s) :
     finitePullbackMetric g (Diffeomorph.refl I M s) le_rfl hns = g :=
   contMDiffRiemannianMetric_ext_inner fun x v w => finitePullbackMetric_refl_inner g le_rfl hns x v w
 
-/-- Naturality: pulling back twice is pulling back by the composite (scalar products). -/
 theorem finitePullbackMetric_trans_inner
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {L : Type*} [TopologicalSpace L] {K : ModelWithCorners ℝ W L}
@@ -251,41 +240,41 @@ end Pullback
 section Smooth
 
 omit [FiniteDimensional ℝ F] in
-/-- The finite-order pullback of a smooth metric by a smooth diffeomorphism has the same scalar
-products as the smooth pullback `Diffeomorph.pullbackMetricCross`. -/
 theorem finitePullbackMetric_inner_eq_pullbackMetricCross_inner [T2Space M]
     {m : WithTop ℕ∞} (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (hmn : m ≤ ∞) (hms : m + 1 ≤ ∞) (x : M) (v w : TangentSpace I x) :
     (finitePullbackMetric g Φ hmn hms).inner x v w =
-      (Diffeomorph.pullbackMetricCross g Φ).inner x v w := by
-  rw [finitePullbackMetric_inner, Diffeomorph.pullbackMetricCross_inner]
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner x v w := by
+  rw [finitePullbackMetric_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
 
 omit [FiniteDimensional ℝ F] in
-/-- At order `∞` the finite-order pullback is the smooth pullback. -/
 theorem finitePullbackMetric_eq_pullbackMetricCross [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (hms : (∞ : WithTop ℕ∞) + 1 ≤ ∞) :
-    finitePullbackMetric g Φ le_rfl hms = Diffeomorph.pullbackMetricCross g Φ :=
+    finitePullbackMetric g Φ le_rfl hms = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ :=
   SmoothRiemannianMetric.ext_inner fun x v w =>
     finitePullbackMetric_inner_eq_pullbackMetricCross_inner g Φ le_rfl hms x v w
 
 end Smooth
 
--- The binder `[FiniteDimensional ℝ F]` is unused but kept (hence the `nolint`), so that the
--- binder list is identical to the target `exists_pullback_metric_of_finite_diffeomorph`.
-set_option linter.unusedSectionVars false in
-/-- The exact statement of `exists_pullback_metric_of_finite_diffeomorph`
-(`FiniteRegularity.lean`), proved: a `C^K` metric pulled back by a `C^s` diffeomorphism is
-`C^r` whenever `r ≤ K` and `r + 1 ≤ s`. -/
-@[nolint unusedArguments]
-theorem exists_pullback_metric_of_finite_diffeomorph_proved
+omit [FiniteDimensional ℝ F] in
+theorem exists_pullbackMetric_of_contMDiffDiffeomorph
     (K s r : ℕ) (hrK : r ≤ K) (hrs : r + 1 ≤ s)
     (g : ContMDiffRiemannianMetric J (K : WithTop ℕ∞) F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N (s : WithTop ℕ∞)) :
     ∃ h : ContMDiffRiemannianMetric I (r : WithTop ℕ∞)
         E (TangentSpace I : M → Type _),
       ∀ (x : M) (v w : TangentSpace I x),
-        h.inner x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) :=
-  ⟨finitePullbackMetric g f (by exact_mod_cast hrK) (by exact_mod_cast hrs),
-    fun _ _ _ => rfl⟩
+        h.inner x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
+  let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by simp)
+  let : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by simp)
+  have hs : (s : WithTop ℕ∞) ≠ 0 := by
+    exact_mod_cast Nat.ne_zero_of_lt ((Nat.succ_pos r).trans_le hrs)
+  exact ⟨Bundle.ContMDiffRiemannianMetric.pullback g f f.contMDiff
+      (fun x => by
+        rw [← f.mfderivToContinuousLinearEquiv_coe hs]
+        exact (f.mfderivToContinuousLinearEquiv hs x).injective)
+      (by exact_mod_cast hrK) (by exact_mod_cast hrs),
+    fun x v w => by
+      rw [Bundle.ContMDiffRiemannianMetric.pullback_inner]⟩
 
 end DifferentialGeometry.Geometry

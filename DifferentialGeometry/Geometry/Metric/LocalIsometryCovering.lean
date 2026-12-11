@@ -1,22 +1,59 @@
-import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+module
 
-/-!
-# Local isometries out of complete manifolds are coverings
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Topology.Covering.PathLiftingCriterion
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.OrderClosed
 
-* `exists_isPathLiftOn_of_isCompact`: along a local homeomorphism into a Hausdorff space, a
-  path lifts from a point of the fibre over its start as soon as all partial lifts end in a
-  fixed compact set.
-* `isCoveringMap_of_isLocalIsometry`: a local isometry `f : N → M` from a complete
-  Riemannian manifold `N` onto a connected Riemannian manifold `M` is a surjective covering
-  map. Partial lifts of a smooth path are smooth and have the length of the path below them
-  (`pathELength_comp_eq_of_enorm_mfderiv_eq`), so they stay in a closed metric ball of `N`,
-  compact by Hopf–Rinow (`RiemannianMetricComplete.closedEBall_isCompact`). Smooth chart
-  segments then show that the range of `f` is closed, and the covering criterion
-  `isCoveringMap_of_forall_smooth_path_lift` concludes.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -200,6 +237,28 @@ theorem IsPathLiftOn.contMDiffOn {f : N → M} (hf : IsLocalDiffeomorph J I ∞ 
     (heq.eq_of_nhdsWithin hs)
 
 omit [FiniteDimensional ℝ E] [IsManifold J ∞ N] [IsManifold I ∞ M] in
+protected theorem IsPathLiftOn.contMDiffOn_one {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)
+    {γ : ℝ → M} {z : N} {a t : ℝ} {η : ℝ → N}
+    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc a t)) (hη : IsPathLiftOn f γ z a t η) :
+    ContMDiffOn 𝓘(ℝ, ℝ) J 1 η (Icc a t) := by
+  intro s hs
+  obtain ⟨Φ, hsΦ, hfΦ⟩ := hf (η s)
+  have htarget : γ s ∈ Φ.target := by
+    rw [← hη.2.2 s hs, hfΦ hsΦ]
+    exact Φ.map_source hsΦ
+  have hsymm : ContMDiffAt I J 1 Φ.symm (γ s) :=
+    (Φ.contMDiffOn_invFun.contMDiffAt (Φ.open_target.mem_nhds htarget)).of_le (by simp)
+  have hev : ∀ᶠ r in 𝓝[Icc a t] s, η r ∈ Φ.source :=
+    (hη.1 s hs).preimage_mem_nhdsWithin (Φ.open_source.mem_nhds hsΦ)
+  have heq : η =ᶠ[𝓝[Icc a t] s] (Φ.symm ∘ γ) := by
+    filter_upwards [hev, self_mem_nhdsWithin] with r hr hrI
+    change η r = Φ.toPartialEquiv.symm (γ r)
+    rw [← hη.2.2 r hrI, hfΦ hr]
+    exact (Φ.toPartialEquiv.left_inv hr).symm
+  exact (hsymm.comp_contMDiffWithinAt s (hγ s hs)).congr_of_eventuallyEq heq
+    (heq.eq_of_nhdsWithin hs)
+
+omit [FiniteDimensional ℝ E] [IsManifold J ∞ N] [IsManifold I ∞ M] in
 theorem IsPathLiftOn.pathELength_eq [∀ x : N, ENorm (TangentSpace J x)]
     [∀ x : M, ENorm (TangentSpace I x)] {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)
     (hnorm : ∀ (x : N) (v : TangentSpace J x), ‖mfderiv J I f x v‖ₑ = ‖v‖ₑ) {γ : ℝ → M}
@@ -220,8 +279,8 @@ theorem IsPathLiftOn.pathELength_eq [∀ x : N, ENorm (TangentSpace J x)]
 variable [NeZero (Module.finrank ℝ E)] [J.Boundaryless] [T2Space N]
   [T2Space (TangentBundle J N)] [SigmaCompactSpace N] [I.Boundaryless] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 theorem forall_smooth_path_lift_of_isLocalIsometry (g : SmoothRiemannianMetric J N)
     (h : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g) {f : N → M}
@@ -233,16 +292,16 @@ theorem forall_smooth_path_lift_of_isLocalIsometry (g : SmoothRiemannianMetric J
   let rbN : RiemannianBundle (fun x : N => TangentSpace J x) := ⟨g.toRiemannianMetric⟩
   let rbM : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨h.toRiemannianMetric⟩
   have hgn : ∀ (x : N) (v : TangentSpace J x), ‖v‖ₑ = ENNReal.ofReal √(g.inner x v v) :=
-    fun x v => Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
   have hhn : ∀ (x : M) (v : TangentSpace I x), ‖v‖ₑ = ENNReal.ofReal √(h.inner x v v) :=
-    fun x v => Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm h x v
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm h x v
   have hnorm : ∀ (x : N) (v : TangentSpace J x), ‖mfderiv J I f x v‖ₑ = ‖v‖ₑ := by
     intro x v
     rw [hhn, hgn, hiso]
   have hγ1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) := hγ.of_le (by simp)
   have hfin : Manifold.pathELength I γ 0 1 ≠ ⊤ := by
-    rw [Geometry.Riemannian.Geodesic.pathELength_eq_arcLength_of_enorm_eq (I := I) h
-      zero_le_one ((Geometry.Riemannian.Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) h
+    rw [DifferentialGeometry.Geometry.Comparison.Variation.Curve.pathELength_eq_arcLength_of_enorm_eq (I := I) h
+      zero_le_one ((DifferentialGeometry.Geometry.Comparison.Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) h
         zero_le_one hγ1).mono_set Ioo_subset_Icc_self) (fun t ht => hhn (γ t) _)]
     exact ENNReal.ofReal_ne_top
   let L : ℝ := (Manifold.pathELength I γ 0 1).toReal
@@ -260,8 +319,8 @@ theorem forall_smooth_path_lift_of_isLocalIsometry (g : SmoothRiemannianMetric J
         _ = ENNReal.ofReal L := (ENNReal.ofReal_toReal hfin).symm)
   exact ⟨η, hη.1, hη.2.1, hη.2.2⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem surjective_of_isLocalIsometry [ConnectedSpace M] [Nonempty N]
     (g : SmoothRiemannianMetric J N) (h : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete g) {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)
@@ -301,8 +360,8 @@ theorem surjective_of_isLocalIsometry [ConnectedSpace M] [Nonempty N]
   obtain ⟨y⟩ := (inferInstance : Nonempty N)
   exact range_eq_univ.mp (hclopen.eq_univ ⟨f y, mem_range_self y⟩)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem isCoveringMap_of_isLocalIsometry [ConnectedSpace M] [Nonempty N]
     (g : SmoothRiemannianMetric J N) (h : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete g) {f : N → M} (hf : IsLocalDiffeomorph J I ∞ f)

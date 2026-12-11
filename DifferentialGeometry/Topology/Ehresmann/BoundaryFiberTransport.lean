@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
-import DifferentialGeometry.Topology.Ehresmann.CompletionFiber
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
+public import DifferentialGeometry.Topology.Ehresmann.CompletionFiber
+
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -7,8 +11,8 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 section Slice
 
@@ -65,7 +69,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
-theorem exists_boundary_interval_fiber_transport_by_flow
+private theorem exists_boundary_interval_fiber_transport_by_flow
     {u : M → ℝ} {a b : ℝ} (hab : a < b) (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (hreg : ∀ x, mfderiv I 𝓘(ℝ) u x ≠ 0)
     (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b)
@@ -112,13 +116,13 @@ theorem exists_boundary_interval_fiber_transport_by_flow
   let K := Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ
   obtain ⟨A, hA, D, hD, hD₀, hDadd, hDsymm, Θ, hΘ, hΘ₀, hforward, hreturn, _⟩ :=
     exists_boundary_interval_trivialization_by_flow hab hu hreg hboundary ha hb
-  obtain ⟨metric⟩ := DifferentialGeometry.Geometry.nonempty_smoothRiemannianMetric (I := I) (M := M)
+  obtain ⟨metric⟩ := DifferentialGeometry.Geometry.nonempty_contMDiffRiemannianMetric_of_sigmaCompact (I := I) (M := M)
   obtain ⟨C₀, hm, hi, hj, hf, hr⟩ := exists_smooth_intervalCompletion metric hab hu hreg hboundary ha hb
   let := C₀
   let := hm
   have hsurj (q : IntervalCompletionSpace u a b) :
       Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ) (intervalCompletionHeight u a b) q) := by
-    apply surjective_of_nonzero_of_finrank_eq_one (K := ℝ)
+    apply surjective_of_ne_zero_of_finrank_eq_one (K := ℝ)
       (f := (mfderiv 𝓘(ℝ, E) 𝓘(ℝ) (intervalCompletionHeight u a b) q).toLinearMap)
     · exact Module.finrank_self ℝ
     · intro hz

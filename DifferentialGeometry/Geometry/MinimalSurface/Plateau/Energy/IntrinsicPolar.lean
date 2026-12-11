@@ -1,13 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.MeasureTheory.Integral.Average
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+public import DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+
+public section
 
 section
 
@@ -25,24 +26,41 @@ theorem diskMapPartial_inner_self_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z v : ℂ) :
     g.inner (U z) (diskMapPartial U z v) (diskMapPartial U z v) ≤
       2 * ‖v‖ ^ 2 * diskMapEnergyDensity g U z := by
-  have hv : v = v.re • (1 : ℂ) + v.im • Complex.I := by
-    apply Complex.ext <;> simp [Complex.real_smul]
-  have hpartial : diskMapPartial (E := E) U z v =
-      v.re • diskMapPartial U z 1 + v.im • diskMapPartial U z Complex.I := by
-    unfold diskMapPartial
-    erw [← map_smul, ← map_smul, ← map_add]
-    exact congrArg (fun q : ℂ => (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z q : E)) hv
-  let w : TangentSpace 𝓘(ℝ, E) (U z) :=
-    v.im • diskMapPartial U z 1 - v.re • diskMapPartial U z Complex.I
-  have hsum :
-      g.inner (U z) (diskMapPartial U z v) (diskMapPartial U z v) +
-        g.inner (U z) w w = 2 * ‖v‖ ^ 2 * diskMapEnergyDensity g U z := by
-    rw [hpartial]
-    simp only [w, diskMapEnergyDensity, map_add, map_sub, map_smul,
-      add_apply, sub_apply, smul_apply, smul_eq_mul]
-    rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
-    ring
-  exact (le_add_of_nonneg_right (metric_inner_self_nonneg g (U z) w)).trans_eq hsum
+  classical
+  let D := g.toRiemannianMetric.toCore (U z)
+  have hc : ContinuousAt
+      (fun w : TangentSpace 𝓘(ℝ, E) (U z) => D.inner w w) 0 :=
+    g.toRiemannianMetric.continuousAt (U z)
+  have hb : Bornology.IsVonNBounded ℝ
+      {w : TangentSpace 𝓘(ℝ, E) (U z) | RCLike.re (D.inner w w) < 1} :=
+    g.toRiemannianMetric.isVonNBounded (U z)
+  refine
+    letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, E) (U z)) :=
+      D.toNormedAddCommGroupOfTopology hc hb
+    letI : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, E) (U z)) :=
+      InnerProductSpace.ofCoreOfTopology D hc hb
+    ?_
+  have hnorm : ∀ w : TangentSpace 𝓘(ℝ, E) (U z),
+      ‖w‖ = Real.sqrt (g.inner (U z) w w) := by
+    intro w
+    rw [norm_eq_sqrt_real_inner]
+    rfl
+  let L : ℂ →L[ℝ] TangentSpace 𝓘(ℝ, E) (U z) :=
+    mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
+  have hterm (w : ℂ) : ‖L w‖ ^ 2 =
+      g.inner (U z) (diskMapPartial U z w) (diskMapPartial U z w) := by
+    rw [hnorm, Real.sq_sqrt (metric_inner_self_nonneg g (U z) _)]
+    rfl
+  have hsum : (∑ i : Fin 2, ‖L (Complex.orthonormalBasisOneI i)‖ ^ 2) =
+      g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) +
+        g.inner (U z) (diskMapPartial U z Complex.I) (diskMapPartial U z Complex.I) := by
+    rw [Fin.sum_univ_two]
+    simp [Complex.coe_orthonormalBasisOneI, hterm]
+  have h := DifferentialGeometry.Analysis.norm_sq_apply_le_norm_sq_mul_sum_norm_sq L
+    Complex.orthonormalBasisOneI v
+  rw [hterm v, hsum] at h
+  rw [diskMapEnergyDensity]
+  nlinarith only [h]
 
 theorem riemannianCurveSpeed_sq_comp_le_diskMapEnergyDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {c : ℝ → ℂ} {t : ℝ}
@@ -267,7 +285,7 @@ theorem exists_radius_circle_energy_le_annular_disk_energy
   have hμ : μ ≠ 0 := by
     intro hz
     have h := hμreal
-    simp only [hz, Measure.real, Measure.coe_zero, Pi.zero_apply, ENNReal.toReal_zero] at h
+    simp only [hz, Measure.real, FunLike.coe_zero, Pi.zero_apply, ENNReal.toReal_zero] at h
     exact (sub_pos.mpr hrR).ne' h.symm
   let N : Set ℝ := {ρ | ¬ (ρ ∈ Icc r R ∧ IntegrableOn (fun t => (riemannianCurveSpeed g
     (fun s => u (circleMap 0 ρ (2 * Real.pi * s - Real.pi))) t) ^ 2) (Icc (0 : ℝ) 1))}

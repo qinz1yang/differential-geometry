@@ -1,5 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.Localization
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Vanishing
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Vanishing
+
+public section
 
 set_option autoImplicit false
 
@@ -8,14 +11,12 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Metric Set Topology
 open scoped ENNReal Manifold NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.Busemann.Line
 
-open Analysis.Laplacian.DistributionalSupersolution
-open Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Elliptic
 open Analysis.Sobolev
-open Analysis.Sobolev.IntrinsicLp
-open Geometry.Operator
-open BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,14 +29,14 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_metric_coefficient
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_metric_coefficient
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (α : M) :
     let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -50,7 +51,7 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_
             A.1.a y i j =
               s * weightedInvGramOnEuclid (I := I) g α i j y) ∧
           DeGiorgi.IsSolution A.1
-            (Chart.chartPushedRaw (I := I) (M := M) α
+            (Analysis.Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
               (busemann (I := I) γ)) := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -58,9 +59,9 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_
   let bn : M → ℝ := busemann (I := I) (fun t : ℝ ↦ γ (-t))
   let c : EuclN := toEuclidean (E := E) (extChartAt I α α)
   let bpE : EuclN → ℝ :=
-    Chart.chartPushedRaw (I := I) (M := M) α bp
+    Analysis.Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α bp
   let bnE : EuclN → ℝ :=
-    Chart.chartPushedRaw (I := I) (M := M) α bn
+    Analysis.Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α bn
   have hpos_lip : ∀ x y, edist (bp x) (bp y) ≤
       (1 : ENNReal) * riemannianEDistOf (I := I) g x y := by
     intro x y
@@ -79,7 +80,7 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_
     rw [hneg_eq]
     exact hpos_cont.neg
   obtain ⟨rW, hrW, hposW⟩ :=
-    Chart.exists_chartPushedRaw_memW1p_on_ball_of_lipschitz
+    Analysis.Sobolev.Manifold.exists_chartPushedRaw_memW1p_on_ball_of_lipschitz
       (I := I) (p := 2) g α hpos_lip
   have hc_target :
       c ∈ Chart.chartTargetEuclid (I := I) (M := M) α := by
@@ -109,20 +110,20 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_
     simpa only [bpE, c] using hposW
   have hposW_R : DeGiorgi.MemW1p 2 bpE (Metric.ball c R) :=
     ((DeGiorgi.MemW1p.someWitness hposW').restrict Metric.isOpen_ball
-      (Metric.ball_subset_ball hR_le_rW)).memW1p
+      (_root_.Metric.ball_subset_ball hR_le_rW)).memW1p
   have hraw_neg : bnE = fun z ↦ -bpE z := by
     funext z
     by_cases hz : z ∈ Chart.chartTargetEuclid (I := I) (M := M) α
     · dsimp only [bnE, bpE]
       rw [
-        Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α bn hz,
-        Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α bp hz]
+        Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α bn hz,
+        Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α bp hz]
       linarith [hpair ((extChartAt I α).symm
         ((toEuclidean (E := E)).symm z))]
     · dsimp only [bnE, bpE]
       rw [
-        Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α bn hz,
-        Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α bp hz,
+        Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α bn hz,
+        Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α bp hz,
         neg_zero]
   have hnegW_R : DeGiorgi.MemW1p 2 bnE (Metric.ball c R) := by
     rw [hraw_neg]
@@ -132,12 +133,12 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_
         (DeGiorgi.MemW1p.someWitness hposW_R).smul (-1)
     exact hneg_wit.memW1p
   have hd_lap : 0 < Module.finrank ℝ E - 1 := by omega
-  have hpos_lap : IsLaplacianLEDistributionalOn (I := I) g bp
+  have hpos_lap : WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g bp
       (fun _ : M ↦ 0) univ := by
     simpa only [bp] using
       busemann_isLaplacianLEDistributionalOn
         (I := I) g hEnorm hγ.positive_ray hd_lap hRic
-  have hneg_lap : IsLaplacianLEDistributionalOn (I := I) g bn
+  have hneg_lap : WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g bn
       (fun _ : M ↦ 0) univ := by
     simpa only [bn] using
       busemann_isLaplacianLEDistributionalOn
@@ -162,14 +163,14 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball_with_
   refine ⟨R, hR, A, s, hs, hA, ?_⟩
   exact ⟨hpos_sub, hpos_super⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem _root_.DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
-    (hγ : IsMinimizingLine (I := I) g γ)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hγ : Geodesic.Minimizing.Line.IsMinimizingLine (I := I) g γ)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (α : M) :
     let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -179,7 +180,7 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball
           (Metric.ball
             (toEuclidean (E := E) (extChartAt I α α)) r),
         DeGiorgi.IsSolution A.1
-          (Chart.chartPushedRaw (I := I) (M := M) α
+          (Analysis.Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α
             (busemann (I := I) γ)) := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   obtain ⟨r, hr, A, _s, _hs, _hA, hsol⟩ :=
@@ -187,4 +188,4 @@ theorem IsMinimizingLine.exists_busemann_chartPushedRaw_isSolution_on_ball
       (I := I) hEnorm hd hRic α
   exact ⟨r, hr, A, hsol⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison.Busemann.Line

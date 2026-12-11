@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,9 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
-
-private theorem mem_of_hasDerivAt_of_eventually {F : Type*} [NormedAddCommGroup F]
+theorem mem_of_hasDerivAt_of_eventually_sub_mem {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {p : Submodule ℝ F} (hp : IsClosed (p : Set F)) {γ : ℝ → F}
     {c : F} (hγ : HasDerivAt γ c 0)
     (h : ∀ᶠ t in 𝓝[>] (0 : ℝ), γ t - γ 0 ∈ p) : c ∈ p := by
@@ -33,8 +35,6 @@ private theorem mem_of_hasDerivAt_of_eventually {F : Type*} [NormedAddCommGroup 
     rw [slope_def_module]
   rw [hslope]
   exact p.smul_mem _ ht
-
-
 
 def IsSliceVelocity (I : ModelWithCorners ℝ E H) (S : Set M) (x : M)
     (v : TangentSpace I x) : Prop :=
@@ -53,16 +53,13 @@ theorem mem_sliceTangent_of_curve {S : Set M} {x : M} {f : ℝ → M} (h0 : f 0 
       TangentSpace I x) ∈ sliceTangent I S x :=
   Submodule.subset_span ⟨f, h0, hS, hf, rfl⟩
 
-
 theorem sliceTangent_mono {S T : Set M} (h : S ⊆ T) (x : M) :
     sliceTangent I S x ≤ sliceTangent I T x := by
   apply Submodule.span_mono
   rintro v ⟨f, h0, hS, hf, hv⟩
   exact ⟨f, h0, hS.mono fun t ht => h ht, hf, hv⟩
 
-
-
-private theorem mfderiv_symm_apply_mfderiv
+theorem mfderiv_symm_apply_mfderiv
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {x : M} (hxc : x ∈ c.source)
     (v : TangentSpace I x) :
     mfderiv 𝓘(ℝ, E) I c.symm (c x) (mfderiv I 𝓘(ℝ, E) c x v) = v := by
@@ -86,7 +83,7 @@ theorem sliceTangent_eq_comap {S : Set M} {x : M} (hx : x ∈ S)
     sliceTangent I S x = Submodule.comap (mfderiv I 𝓘(ℝ, E) c x).toLinearMap
       (show Submodule ℝ (TangentSpace 𝓘(ℝ, E) (c x)) from A.direction) := by
   have hfin : FiniteDimensional ℝ A.direction := hA
-  have hclosed : IsClosed (A.direction : Set E) := A.direction.closed_of_finiteDimensional
+  have hclosed : IsClosed (A.direction : Set E) := A.direction.isClosed_of_finiteDimensional
   have hcdiff : MDifferentiableAt I 𝓘(ℝ, E) c x := c.mdifferentiableAt (by simp) hxc
   have hxA : c x ∈ A := (himage.apply_mem_iff hxc).2 hx
   have hcx : c x ∈ c.target := c.toPartialEquiv.map_source hxc
@@ -119,7 +116,7 @@ theorem sliceTangent_eq_comap {S : Set M} {x : M} (hx : x ∈ S)
       filter_upwards [hS, hsrc.filter_mono nhdsWithin_le_nhds] with t htS htsrc
       have h2 : c (f 0) ∈ A := by rw [hxf]; exact hxA
       exact A.vsub_mem_direction ((himage.apply_mem_iff htsrc).2 htS) h2
-    have hres := mem_of_hasDerivAt_of_eventually hclosed hderiv hmem
+    have hres := mem_of_hasDerivAt_of_eventually_sub_mem hclosed hderiv hmem
     have hfm : fderiv ℝ (fun t : ℝ => c (f t)) 0 =
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => c (f t)) 0 := mfderiv_eq_fderiv.symm
     rw [hfm, hchain, hxf] at hres
@@ -220,13 +217,12 @@ theorem mfderiv_mem_of_eventually_mem {S : Set M} {x : M}
         rw [hxf]
         exact hxK
       exact K.sub_mem (htK htS) h2
-    have hres := mem_of_hasDerivAt_of_eventually hKclosed hderiv hmem
+    have hres := mem_of_hasDerivAt_of_eventually_sub_mem hKclosed hderiv hmem
     have hfm : fderiv ℝ (fun t : ℝ => c (f t)) 0 =
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => c (f t)) 0 := mfderiv_eq_fderiv.symm
     rw [hfm, hchain, hxf] at hres
     exact hres
   exact hle hv
-
 
 theorem mem_sliceTangent_chart_iff {S : Set M} {x : M} (hx : x ∈ S)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {A : AffineSubspace ℝ E}
@@ -248,8 +244,6 @@ theorem finrank_sliceTangent {S : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d S)
     Submodule.comap_equiv_eq_map_symm, LinearEquiv.finrank_map_eq]
   exact hdim
 
-
-
 section OpenInSubspace
 
 variable [FiniteDimensional ℝ E]
@@ -262,7 +256,7 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
     hS.exists_param hx
   have hL'fin' : FiniteDimensional ℝ L' := hL'fin
   have hxL : x ∈ L := hSL hx
-  have hLclosed : IsClosed (L : Set E) := L.closed_of_finiteDimensional
+  have hLclosed : IsClosed (L : Set E) := L.isClosed_of_finiteDimensional
   have hfat : ContDiffAt ℝ ∞ f 0 := hfC.contDiffAt (hUopen.mem_nhds h0U)
   have hfdiff : DifferentiableAt ℝ f 0 := hfat.differentiableAt (by simp)
   have hfd : HasFDerivAt f (fderiv ℝ f 0) 0 := hfdiff.hasFDerivAt
@@ -286,7 +280,7 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
     have hUev : ∀ᶠ t in 𝓝 (0 : ℝ), t • u ∈ U := by
       refine hcont.preimage_mem_nhds ?_
       simpa using hUopen.mem_nhds h0U
-    refine mem_of_hasDerivAt_of_eventually hLclosed hcurve ?_
+    refine mem_of_hasDerivAt_of_eventually_sub_mem hLclosed hcurve ?_
     filter_upwards [hUev.filter_mono nhdsWithin_le_nhds] with t ht
     have hb1 : f (t • u) ∈ L := hSL (hfU _ ht)
     have hb2 : f ((0 : ℝ) • u) ∈ L := by
@@ -321,7 +315,7 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
   have hgfd : HasFDerivAt (fun u : L' => πc (f u)) T 0 :=
     HasFDerivAt.comp (0 : L') (πc.hasFDerivAt) hfd
   have hstrict : HasStrictFDerivAt (fun u : L' => πc (f u)) (e : L' →L[ℝ] L) 0 := by
-    have h := hgC.hasStrictFDerivAt (by simp)
+    have h := hgC.hasStrictFDerivAt_fderiv (by simp)
     rwa [hgfd.fderiv, ← hecoe] at h
   have hmapnhds : Filter.map (fun u : L' => πc (f u)) (𝓝 0) = 𝓝 (πc (f 0)) :=
     hstrict.map_nhds_eq_of_equiv
@@ -339,7 +333,6 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
   change ((πc (f u) : L) : E) ∈ S
   rw [hval]
   exact hfuS
-
 
 theorem IsEmbeddedSlice.isOpen_preimage_val {L : Submodule ℝ E} {S : Set E} {d : ℕ}
     (hS : IsEmbeddedSlice 𝓘(ℝ, E) d S) (hSL : S ⊆ (L : Set E))

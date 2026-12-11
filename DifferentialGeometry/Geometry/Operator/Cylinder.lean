@@ -1,11 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.Cylinder
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Geometry.Connection.Cylinder
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff
 
@@ -49,7 +55,7 @@ theorem inner_gradFun_comp_height_cylinderMetric (g : SmoothRiemannianMetric I M
 
 private theorem cov_gradFun_comp_height (g : SmoothRiemannianMetric I M)
     (hf : ContDiff ℝ ∞ f) (x : M × ℝ) (v : TangentSpace (I.prod 𝓘(ℝ)) x) :
-    (LeviCivita (cylinderMetric g)).toFun
+    (leviCivitaConnection (cylinderMetric g)).toFun
       (fun y : M × ℝ => gradFun (cylinderMetric g) (fun p : M × ℝ => f p.2) y) x v =
         (deriv (deriv f) x.2 * v.2) • cylinderAxis x := by
   have hd := (contDiff_infty_iff_deriv.mp hf).2
@@ -62,12 +68,12 @@ private theorem cov_gradFun_comp_height (g : SmoothRiemannianMetric I M)
     funext (gradFun_comp_height_cylinderMetric g hf)
   rw [hgrad]
   have h := congrArg (fun L => L v)
-    ((LeviCivita (cylinderMetric g)).isCovariantDerivativeOnUniv.leibniz haxis hcoeff)
-  change (LeviCivita (cylinderMetric g)).toFun
+    ((leviCivitaConnection (cylinderMetric g)).isCovariantDerivativeOnUniv.leibniz haxis hcoeff)
+  change (leviCivitaConnection (cylinderMetric g)).toFun
       ((fun y : M × ℝ => deriv f y.2) • cylinderAxis) x v = _ at h
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply] at h
   change _ = deriv f x.2 •
-      leviCivitaConnectionOfMetric (cylinderMetric g) cylinderAxis x v +
+      leviCivitaConnection (cylinderMetric g) cylinderAxis x v +
         mvfderiv (I.prod 𝓘(ℝ)) (fun y : M × ℝ => deriv f y.2) x v • cylinderAxis x at h
   rw [leviCivita_cylinderAxis, smul_zero, zero_add, mvfderiv_comp_height hd] at h
   exact h
@@ -77,9 +83,10 @@ theorem hessFun_comp_height_cylinderMetric [I.Boundaryless]
     (v w : TangentSpace (I.prod 𝓘(ℝ)) x) :
     hessFun (cylinderMetric g) (fun y : M × ℝ => f y.2) x v w =
       deriv (deriv f) x.2 * v.2 * w.2 := by
-  apply (hessFun_eq_cov_grad (cylinderMetric g)
+  have hhess := hessFun_eq_cov_grad (cylinderMetric g)
     (show ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ (fun y : M × ℝ => f y.2)
-      from hf.contMDiff.comp contMDiff_snd) x v w).trans
+      from hf.contMDiff.comp contMDiff_snd) x v w
+  apply hhess.trans
   rw [cov_gradFun_comp_height g hf, map_smul, smul_apply, cylinderMetric_axis_inner]
   have hz : mvfderiv (I.prod 𝓘(ℝ)) Prod.snd x w = w.2 := by
     simpa using mvfderiv_comp_height (I := I) (f := id) contDiff_id x w
@@ -87,11 +94,11 @@ theorem hessFun_comp_height_cylinderMetric [I.Boundaryless]
   rfl
 
 private theorem laplacian_height (g : SmoothRiemannianMetric I M) (x : M × ℝ) :
-    laplacian (LeviCivita (cylinderMetric g)) (cylinderMetric g) Prod.snd x = 0 := by
+    laplacian (leviCivitaConnection (cylinderMetric g)) (cylinderMetric g) Prod.snd x = 0 := by
   have hgrad : gradientFun (cylinderMetric g) Prod.snd = cylinderAxis :=
     funext (gradFun_height_eq_cylinderAxis g)
   rw [laplacian, hgrad, divergence]
-  have hz : (LeviCivita (cylinderMetric g)).toFun cylinderAxis x = 0 := by
+  have hz : (leviCivitaConnection (cylinderMetric g)).toFun cylinderAxis x = 0 := by
     ext v
     exact leviCivita_cylinderAxis g x v
   rw [hz]
@@ -99,13 +106,13 @@ private theorem laplacian_height (g : SmoothRiemannianMetric I M) (x : M × ℝ)
 
 theorem laplacian_comp_height_cylinderMetric (g : SmoothRiemannianMetric I M)
     (hf : ContDiff ℝ ∞ f) (x : M × ℝ) :
-    laplacian (LeviCivita (cylinderMetric g)) (cylinderMetric g)
+    laplacian (leviCivitaConnection (cylinderMetric g)) (cylinderMetric g)
       (fun y : M × ℝ => f y.2) x = deriv (deriv f) x.2 := by
   have hd := (contDiff_infty_iff_deriv.mp hf).2
   have hs : MDiffAt (T% fun y : M × ℝ => gradientFun (cylinderMetric g) Prod.snd y) x := by
     simpa only [gradient_eq_gradFun, gradFun_height_eq_cylinderAxis] using
       (contMDiff_cylinderAxis (I := I) (M := M)).mdifferentiable (by simp) x
-  have h := laplacian_comp (LeviCivita (cylinderMetric g)) (cylinderMetric g)
+  have h := laplacian_comp (leviCivitaConnection (cylinderMetric g)) (cylinderMetric g)
     (hf.differentiable (by simp)) ((hd.differentiable (by simp)) x.2)
     (fun _ => mdifferentiableAt_snd) hs
   rw [laplacian_height, gradient_eq_gradFun, gradFun_height_eq_cylinderAxis,

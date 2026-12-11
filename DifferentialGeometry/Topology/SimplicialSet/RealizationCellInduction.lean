@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.SimplicialSet.CellAttachment
-import DifferentialGeometry.Topology.SimplicialSet.RelativeRealization
-import DifferentialGeometry.Topology.Homology.Algebra.QuasiIsoMiddle
-import Mathlib.CategoryTheory.Adhesive.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+module
+
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Topology.Homology.Algebra.QuasiIsoMiddle
+public import DifferentialGeometry.Topology.SimplicialSet.CellAttachment
+public import DifferentialGeometry.Topology.SimplicialSet.RelativeRealization
+
+public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology Simplicial
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 theorem isIso_realizationChainMap_of_isEmpty {k : Type u} [Ring k]
     (R : ModuleCat.{u} k) (X : _root_.SSet.{u}) [IsEmpty (_root_.SSet.toTop.obj X)] :
@@ -79,11 +83,11 @@ theorem quasiIso_realizationChainMap_of_cell
   have : IsIso (realizationToRange b) :=
     isIso_realizationToRange b (isClosedEmbedding_toTop_attachment h).isEmbedding
   have : QuasiIso (realizationChainMap X R) := hX
-  exact DifferentialGeometry.HomologicalComplex.quasiIso_middle (relativeRealizationShortComplexMap R b)
-    (DifferentialGeometry.HomologicalComplex.cokernelSequence_shortExact _)
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.quasiIso_middle (relativeRealizationShortComplexMap R b)
+    (DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.cokernelSequence_shortExact _)
     (DifferentialGeometry.Homology.relativeShortExact _ _ R)
     (quasiIso_comp (realizationChainMap X R)
       (((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).map (realizationToRange b)))
     (quasiIso_relativeRealizationChainMap_of_cell R h hBoundary)
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

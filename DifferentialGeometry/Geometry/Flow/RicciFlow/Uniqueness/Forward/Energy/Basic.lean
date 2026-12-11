@@ -1,21 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.DifferenceFields
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+module
 
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceNorm
+public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffAt metricDiffAt_apply metricDiffSq)
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open Bundle Manifold MeasureTheory Set DifferentialGeometry.Geometry.TensorField
+open scoped Manifold _root_.Topology ContDiff BigOperators
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -30,17 +37,17 @@ section MovingNorm
 
 def movingReact0S (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (Q : Tensor0SSpace 2 I x) (W : Tensor0SSpace s I x) : Real :=
-  metricVariationContract
-    (basisInvMetric (I := I) g x (Module.finBasis Real (TangentSpace I x)))
+  DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.metricVariationContract
+    (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) g x (Module.finBasis Real (TangentSpace I x)))
     (fun i j =>
       Q (fun a : Fin 2 =>
         if a = 0 then Module.finBasis Real (TangentSpace I x) i
         else Module.finBasis Real (TangentSpace I x) j))
     (fun I0 =>
-      tensor0SComponent (I := I) W
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) W
         (fun i => Module.finBasis Real (TangentSpace I x) i) I0)
     (fun J0 =>
-      tensor0SComponent (I := I) W
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) W
         (fun i => Module.finBasis Real (TangentSpace I x) i) J0)
 
 omit [T2Space M] in
@@ -53,9 +60,9 @@ theorem normSq0S_moving_deriv {s : Nat} {x : M} {t : Real}
         ((-2 : Real) * Q (fun a : Fin 2 => if a = 0 then X else Y)) t)
     (hT : ∀ v : Fin s → TangentSpace I x,
       HasDerivAt (fun r : Real => T r v) (Tdot v) t) :
-    HasDerivAt (fun r : Real => normSq0S (I := I) (g r) x s (T r))
+    HasDerivAt (fun r : Real => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (g r) x s (T r))
       (movingReact0S (I := I) (g t) x s Q (T t) +
-        2 * inner0S (I := I) (g t) x s Tdot (T t)) t := by
+        2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g t) x s Tdot (T t)) t := by
   classical
   let basis : Module.Basis
       (Fin (Module.finrank Real (TangentSpace I x))) Real (TangentSpace I x) :=
@@ -63,7 +70,7 @@ theorem normSq0S_moving_deriv {s : Nat} {x : M} {t : Real}
   let gInv : Real →
       Fin (Module.finrank Real (TangentSpace I x)) →
       Fin (Module.finrank Real (TangentSpace I x)) → Real := fun r =>
-    basisInvMetric (I := I) (g r) x basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.basisInvMetric (I := I) (g r) x basis
   let ric :
       Fin (Module.finrank Real (TangentSpace I x)) →
       Fin (Module.finrank Real (TangentSpace I x)) → Real := fun i j =>
@@ -73,23 +80,23 @@ theorem normSq0S_moving_deriv {s : Nat} {x : M} {t : Real}
       Fin (Module.finrank Real (TangentSpace I x)) → Real := fun i j =>
     -(∑ p, ∑ q, gInv t i p * ((-2 : Real) * ric p q) * gInv t q j)
   let Tdt : (Fin s → Fin (Module.finrank Real (TangentSpace I x))) → Real := fun I0 =>
-    tensor0SComponent (I := I) Tdot (fun i => basis i) I0
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) Tdot (fun i => basis i) I0
   have hinvAll (r : Real) :
-      MetricInverseInBasis (I := I) (g r) x basis (gInv r) := by
-    simpa [gInv] using basisInvMetric_isInverse (I := I) (g r) x basis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (g r) x basis (gInv r) := by
+    simpa [gInv] using DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_isInverse (I := I) (g r) x basis
   have hgInv (i j : Fin (Module.finrank Real (TangentSpace I x))) :
       HasDerivWithinAt (fun r : Real => gInv r i j) (gInvDt i j) Set.univ t := by
     simpa [gInv, gInvDt, ric] using
-      (hasDerivAt_basisInvMetric (I := I) g
+      (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.hasDerivAt_basisInvMetric (I := I) g
         (fun p q => (-2 : Real) * ric p q) basis
         (fun p q => by simpa [ric] using hg (basis p) (basis q)) i j)
   have hTcomp (I0 : Fin s → Fin (Module.finrank Real (TangentSpace I x))) :
       HasDerivWithinAt
-        (fun r : Real => tensor0SComponent (I := I) (T r) (fun i => basis i) I0)
+        (fun r : Real => DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) (T r) (fun i => basis i) I0)
         (Tdt I0) Set.univ t :=
     (hT fun a => basis (I0 a)).hasDerivWithinAt
   have hTdot (I0 : Fin s → Fin (Module.finrank Real (TangentSpace I x))) :
-      tensor0SComponent (I := I) Tdot (fun i => basis i) I0 = Tdt I0 := rfl
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SComponent (I := I) Tdot (fun i => basis i) I0 = Tdt I0 := rfl
   have hflow (i j : Fin (Module.finrank Real (TangentSpace I x))) :
       gInvDt i j = 2 * (∑ p, ∑ q, gInv t i p * gInv t j q * ric p q) := by
     have hterm :
@@ -98,7 +105,7 @@ theorem normSq0S_moving_deriv {s : Nat} {x : M} {t : Real}
       refine Finset.sum_congr rfl fun p _ => ?_
       refine Finset.sum_congr rfl fun q _ => ?_
       simp only [gInv]
-      rw [basisInvMetric_symm (I := I) (g t) x basis q j]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.basisInvMetric_symm (I := I) (g t) x basis q j]
       ring
     have hfactor :
         (∑ p, ∑ q, (-2 : Real) * (gInv t i p * gInv t j q * ric p q)) =
@@ -110,7 +117,7 @@ theorem normSq0S_moving_deriv {s : Nat} {x : M} {t : Real}
     rw [hterm, hfactor]
     ring
   have hbase :=
-    hasDerivWithinAt_normSq0S_of_metric_variation (I := I) (s := s) (u := Set.univ) (t := t)
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.hasDerivWithinAt_normSq0S_of_metric_variation (I := I) (s := s) (u := Set.univ) (t := t)
       g gInv gInvDt ric T Tdt Tdot basis hinvAll hgInv hTcomp hTdot hflow
   exact hbase.hasDerivAt (by simp)
 
@@ -199,15 +206,15 @@ def forwardUniqueDensityDot
     (t : Real) (x : M) : Real :=
   (movingReact0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x)
       (metricDiffAt (I := I) (g₁ t) (g₂ t) x) +
-    2 * inner0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x)
+    2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x)
       (metricDiffAt (I := I) (g₁ t) (g₂ t) x)) +
   (movingReact0S (I := I) (g₁ t) x 3 (metricRicciAt (I := I) (g₁ t) x)
       (connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) +
-    2 * inner0S (I := I) (g₁ t) x 3 (Adot t x)
+    2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g₁ t) x 3 (Adot t x)
       (connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x)) +
   (movingReact0S (I := I) (g₁ t) x 4 (metricRicciAt (I := I) (g₁ t) x)
       (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x) +
-    2 * inner0S (I := I) (g₁ t) x 4 (Sdot t x)
+    2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g₁ t) x 4 (Sdot t x)
       (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x))
 
 def forwardUniqueRate
@@ -257,7 +264,7 @@ theorem density_hasDerivAt
       HasDerivAt (fun r : Real => metricDiffSq (I := I) (g₁ r) (g₂ r) x)
         (movingReact0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₁ t) x)
             (metricDiffAt (I := I) (g₁ t) (g₂ t) x) +
-          2 * inner0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x)
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g₁ t) x 2 (metricDiffDot (I := I) g₁ g₂ t x)
             (metricDiffAt (I := I) (g₁ t) (g₂ t) x)) t :=
     normSq0S_moving_deriv (I := I) g₁ (metricRicciAt (I := I) (g₁ t) x)
       (fun r => metricDiffAt (I := I) (g₁ r) (g₂ r) x)
@@ -267,7 +274,7 @@ theorem density_hasDerivAt
       HasDerivAt (fun r : Real => connectionDifferenceSq (I := I) (g₁ r) (g₂ r) x)
         (movingReact0S (I := I) (g₁ t) x 3 (metricRicciAt (I := I) (g₁ t) x)
             (connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) +
-          2 * inner0S (I := I) (g₁ t) x 3 (Adot t x)
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g₁ t) x 3 (Adot t x)
             (connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x)) t :=
     normSq0S_moving_deriv (I := I) g₁ (metricRicciAt (I := I) (g₁ t) x)
       (fun r => connectionDifferenceLowAt (I := I) (g₁ r) (g₂ r) x) (Adot t x) hPDE₁ hA
@@ -275,7 +282,7 @@ theorem density_hasDerivAt
       HasDerivAt (fun r : Real => rmDiffSq (I := I) (g₁ r) (g₂ r) x)
         (movingReact0S (I := I) (g₁ t) x 4 (metricRicciAt (I := I) (g₁ t) x)
             (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x) +
-          2 * inner0S (I := I) (g₁ t) x 4 (Sdot t x)
+          2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S (I := I) (g₁ t) x 4 (Sdot t x)
             (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)) t :=
     normSq0S_moving_deriv (I := I) g₁ (metricRicciAt (I := I) (g₁ t) x)
       (fun r => rmDiffLowAt (I := I) (g₁ r) (g₂ r) x) (Sdot t x) hPDE₁ hS
@@ -288,7 +295,7 @@ theorem forwardUniqueEnergy_hasDerivAt
     {U : Set Real} {t : Real} (hU : IsOpen U) (ht : t ∈ U)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hdens : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun p : Real × M => forwardUniqueDensity (I := I) g₁ g₂ p.1 p.2)
@@ -325,6 +332,6 @@ theorem forwardUniqueEnergy_hasDerivAt
 
 end Energy
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

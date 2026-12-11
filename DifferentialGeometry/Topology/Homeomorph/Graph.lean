@@ -1,15 +1,19 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+public section
 
 open Set
 
 namespace Homeomorph
 
-private noncomputable def intervalShift (a c b d t : ℝ) : ℝ :=
+noncomputable def intervalShift (a c b d t : ℝ) : ℝ :=
   t + (d - c) * max 0 (min ((t - a) / (c - a)) ((b - t) / (b - c)))
 
 private theorem intervalShift_eq_self_of_le {a c b d t : ℝ}
@@ -140,7 +144,7 @@ theorem graphShift_eq_self_of_eq_zero {X : Type*} [TopologicalSpace X] {f : X �
   change intervalShift a 0 b (f p.1) p.2 = p.2
   simp [intervalShift, hp]
 
-theorem graphShift_eq_self_of_notMem_Ioo {X : Type*} [TopologicalSpace X] {f : X → ℝ}
+private theorem graphShift_eq_self_of_notMem_Ioo {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : Continuous f) {a b : ℝ} (ha : a < 0) (hb : 0 < b)
     (hab : ∀ x, f x ∈ Ioo a b) {p : X × ℝ} (hp : p.2 ∉ Ioo a b) :
     graphShift hf ha hb hab p = p := by

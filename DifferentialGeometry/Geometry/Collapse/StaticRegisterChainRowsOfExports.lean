@@ -1,0 +1,127 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageChainEdgeSublevel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkRelations
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
+public import DifferentialGeometry.Geometry.Collapse.ClosedChainRowsGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+universe u
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+theorem exists_rows_link_at_cut_of_geometric_exports_of_stageRowsLink {K : ℕ}
+    {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (Geometrization.GraphPresentation.BoundaryTori.empty W)) (D : CutChoice A),
+      CutGeometry A D →
+      ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), RowsDecompositionLink A D Rw)
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (G : ClosedGeometricExports S) :
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), ClosedRowsLinkAt S G.choice Rw := by
+  obtain ⟨Rw, L⟩ := hJ1 G.stages.A G.stages.cut
+    (G.stages.geometry G.slim G.edge G.remainder G.faces G.rims)
+  have hz : ZeroLink M.ψ.toEquiv Rw.zero S.zeroDomain S.zeroInnerBall S.zeroOuterBall
+      S.zero := by
+    exact Eq.mpr (congrArg (fun z => ZeroLink M.ψ.toEquiv z S.zeroDomain
+      S.zeroInnerBall S.zeroOuterBall S.zero) L.zeroSlim.zero_eq) G.zero.link
+  have hslim := slimLink_of_stage L.zeroSlim G.stages.slim_ident G.stages.cut_D₃
+    G.stages.comp G.stages.comp_eq
+  have hedge := edgeLinkU_of_stage L.edge G.stages.edge_ident G.stages.edge_height
+    G.stages.cut_edgeOpen G.stages.edge_level G.stages.cut_C₂ G.choice.edgeBaseOpen_sub
+    G.edge.edgeSet_eq
+  have hSset := slimSetW_of_stage (D := G.stages.cut) G.stages.slim_ident G.stages.cut_D₃
+  have hEset := (edgeSetU_of_stage (D := G.stages.cut) G.stages.edge_ident
+    G.stages.edge_height G.stages.edge_level G.stages.cut_C₂).trans
+    (congrArg _ G.edge.edgeSet_eq.symm)
+  have hzσ : ∃ σ : Fin G.stages.A.zero.count ≃ S.ZeroCentreIndex, ∀ i,
+      range (G.stages.A.zero.piece i).map = M.ψ '' S.zeroDomain (σ i) := by
+    obtain ⟨σ, hσ⟩ := G.zero.link
+    exact ⟨σ, fun i => (hσ i).1⟩
+  have hreg := regionsLink_of_stage (M₁c := S.chain.toStageChainWithPlanes.outsideZeroUnionInterior) M.ψ L.regions
+    hzσ hSset hEset rfl G.choice.M₂_eq G.choice.M₃_eq
+  have hM3 : G.choice.M₃ = S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' G.choice.C₁ := by
+    have h1 : M.ψ '' G.choice.M₃ = M.ψ '' (S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' G.choice.C₁) := by
+      have hD3 : G.stages.cut.M₃ = M.ψ '' G.choice.M₃ :=
+        L.regions.edgeExcisedRegion_eq.symm.trans hreg.2.2
+      have hcr : G.stages.cut.circleRegion =
+          M.ψ '' (S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' G.choice.C₁) := by
+        rw [← G.stages.cut_C₁]
+        exact stageSet G.stages.circle_ident G.stages.cut.C₁
+      exact hD3.symm.trans (G.remainder.facts.saturation.trans hcr)
+    exact M.ψ.toEquiv.injective.image_injective h1
+  exact ⟨Rw, ⟨hz, hslim, hedge,
+    circleLink_of_stage L.circle G.stages.circle_ident G.stages.cut_circleOpen
+      G.stages.cut_C₁ hM3, hreg⟩⟩
+
+theorem exists_rows_link_of_geometricExports {K : ℕ}
+    {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (G : ClosedGeometricExports S) :
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W), ClosedRowsLinkAt S G.choice Rw :=
+  exists_rows_link_at_cut_of_geometric_exports_of_stageRowsLink
+    (fun A D H => rows_of_smooth_stage_geometry74 A D H) S G
+
+theorem closed_strongCertificate_of_exports {K : ℕ}
+    {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (G : ClosedGeometricExports S) :
+    Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W)) := by
+  obtain ⟨Rw, -⟩ := exists_rows_link_of_geometricExports S G
+  exact exists_strongCertificate_of_rows Rw
+
+structure ClosedExitsOver {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
+    (choice : ClosedCutChoice S) where
+  zero : ZeroDomainExit S
+  stages : ClosedStageGeometry choice zero
+  slim : SlimCutExitWithCharts stages
+  edge : EdgeCutExitWithCharts stages
+  remainder : CircleCutExitWithCharts stages
+  faces : JunctionFaceExitWithCharts stages slim edge remainder
+  rims : JunctionRimExitWithCharts stages slim edge remainder faces
+
+def ClosedExitsOver.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    {S : ClosedChainOrientedRowsSource K R M δ εr Λz}
+    {choice : ClosedCutChoice S} (O : ClosedExitsOver choice) :
+    ClosedGeometricExports S :=
+  ⟨choice, O.zero, O.stages, O.slim, O.edge, O.remainder, O.faces, O.rims⟩
+
+structure RemainingRowExits {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+    (D : ClosedCutChoice S) : Prop where
+  exits : ClosedCutDecompositionFacts D → Nonempty (ClosedExitsOver D)
+
+end DifferentialGeometry.Geometry.Collapse

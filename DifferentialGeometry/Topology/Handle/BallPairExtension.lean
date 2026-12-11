@@ -1,9 +1,40 @@
-import DifferentialGeometry.Topology.Handle.AttachingDisk
-import DifferentialGeometry.Topology.Handle.SphereEmbedding
-import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
+public import DifferentialGeometry.Topology.Handle.AttachingDisk
+public import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -12,8 +43,7 @@ namespace PartialDiffeomorph
 
 variable (m : ℕ)
 
-private local instance :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin ((m + 1) + 1))) = (m + 1) + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem exists_diffeomorph_eqOn_of_boundary_disk_charts
     (F : PartialDiffeomorph (𝓡 ((m + 1) + 1)) (𝓡 ((m + 1) + 1))
@@ -164,7 +194,7 @@ private theorem exists_partialDiffeomorph_sphere_chart_comp
     apply F.injOn hx.2 hy.2
     exact (heq x hx).symm.trans ((congrArg Subtype.val hxy).trans (heq y hy))
   obtain ⟨ψ, hψs, _, hψ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hg hU hne hinj
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn hg hU hne hinj
   refine ⟨ψ, hψs, ?_⟩
   intro x hx
   change (ψ.toFun x).val = _

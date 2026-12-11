@@ -8,7 +8,11 @@ Adapted from exists_face_of_notMem_arc in Schoenflies/ArcComplement.lean,
 commit 05a43d29cde026618777db3d4e4316204ccca237.
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SquareCycle
+module
+
+public import DifferentialGeometry.External.Schoenflies.SquareCycle
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Coordinates.Connection
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -71,7 +74,7 @@ theorem covDerivStepComp_frameComp_eq {s : ℕ}
       (n := (∞ : WithTop ℕ∞)) s)
     (nablaA : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 1))
-    (hreal : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (hreal : TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov A nablaA)
     (frame : Idx → (x : M) → TangentSpace I x)
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u) (hu : IsOpen u)
@@ -100,7 +103,7 @@ theorem covDerivStepComp_frameComp_eq {s : ℕ}
     simpa [hV_def] using htop
   have heval :=
     (hreal X x (fun q : Fin s => V q x)).trans
-      (nabla0SFun_eval_C1_slots
+      (TensorNabla.Regularity.nabla0SFun_eval_C1_slots
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         cov X V A x hV_at)
   unfold covDerivStepComp
@@ -167,16 +170,5 @@ theorem covDerivStepComp_frameComp_eq {s : ℕ}
   exact Finset.sum_congr rfl fun q _ => (hslot q).symm
 
 end StepBridge
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem mvfderiv_eventuallyEq_congr
-    {f g : M → Real} {x : M} (V : TangentSpace I x)
-    (h : f =ᶠ[nhds x] g) :
-    mvfderiv (I := I) f x V = mvfderiv (I := I) g x V := by
-  rw [mvfderiv_real_eq_mfderiv (I := I) f x V,
-    mvfderiv_real_eq_mfderiv (I := I) g x V]
-  rw [Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h]
-  rfl
 
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Connection

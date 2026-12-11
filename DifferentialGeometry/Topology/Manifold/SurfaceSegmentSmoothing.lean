@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.SurfaceArcSmoothing
+module
+
+public import DifferentialGeometry.Topology.Manifold.SurfaceArcSmoothing
+
+public section
 
 open Set Metric Filter Topology
 open scoped ContDiff Manifold
@@ -62,7 +66,7 @@ theorem exists_smooth_segment_in_charts (h : M ≃ₜ N)
     have hVa : V ⊆ a.source := fun _ hv => hv.1.1
     have hVaopen : IsOpen (a '' V) :=
       a.toOpenPartialHomeomorph.isOpen_image_of_subset_source hV hVa
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hth
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hth
     filter_upwards [hVaopen.mem_nhds ⟨Plane.mk t 0, htV, rfl⟩] with y hy
     obtain ⟨v, hv, rfl⟩ := hy
     exact hgends v hv.1.1 hv.1.2 (hv.2.elim (fun h => Or.inl h.le) (fun h => Or.inr h.le))

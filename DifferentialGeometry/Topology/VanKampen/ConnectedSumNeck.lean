@@ -3,10 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Attachment.Basic
-import Mathlib.Topology.LocalAtTarget
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.VanKampen.CellAttachment
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.VanKampen.CellAttachment
+public import DifferentialGeometry.Topology.Attachment.MappingCylinder
+public import DifferentialGeometry.Topology.Attachment.Homeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,21 +20,16 @@ open scoped ContinuousMap unitInterval
 
 universe u
 
-namespace DifferentialGeometry.Topology.ThreeManifold
-
-open DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.CellAttachment
+namespace DifferentialGeometry.Topology.VanKampen
 
 
 abbrev ConnectedSumNeckCylinder :=
   CellBoundary 3 × unitInterval
 
-
 def connectedSumNeckBoundaryInclusion :
     CellBoundary 3 ⊕ CellBoundary 3 → ConnectedSumNeckCylinder
   | Sum.inl b => (b, 0)
   | Sum.inr b => (b, 1)
-
 
 theorem continuous_connectedSumNeckBoundaryInclusion :
     Continuous connectedSumNeckBoundaryInclusion := by
@@ -40,14 +40,12 @@ theorem continuous_connectedSumNeckBoundaryInclusion :
   · change Continuous fun b : CellBoundary 3 => (b, (1 : unitInterval))
     exact continuous_id.prodMk continuous_const
 
-
 def connectedSumNeckAttachingMap
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
     CellBoundary 3 ⊕ CellBoundary 3 → K ⊕ L
   | Sum.inl b => Sum.inl (leftBoundary b)
   | Sum.inr b => Sum.inr (rightBoundary (glue b))
-
 
 theorem continuous_connectedSumNeckAttachingMap
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -68,7 +66,6 @@ abbrev ConnectedSumNeck
   AdjunctionSpace connectedSumNeckBoundaryInclusion
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)
 
-
 def connectedSumNeckLeftInclusion
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
@@ -76,14 +73,12 @@ def connectedSumNeckLeftInclusion
   adjunctionLower
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue) ∘ Sum.inl
 
-
 def connectedSumNeckRightInclusion
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
     L → ConnectedSumNeck leftBoundary rightBoundary glue :=
   adjunctionLower
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue) ∘ Sum.inr
-
 
 theorem continuous_connectedSumNeckLeftInclusion
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -93,7 +88,6 @@ theorem continuous_connectedSumNeckLeftInclusion
   (continuous_adjunctionLower connectedSumNeckBoundaryInclusion
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)).comp continuous_inl
 
-
 theorem continuous_connectedSumNeckRightInclusion
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -101,7 +95,6 @@ theorem continuous_connectedSumNeckRightInclusion
     Continuous (connectedSumNeckRightInclusion leftBoundary rightBoundary glue) :=
   (continuous_adjunctionLower connectedSumNeckBoundaryInclusion
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)).comp continuous_inr
-
 
 theorem connectedSumNeckLeftInclusion_boundary
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
@@ -113,7 +106,6 @@ theorem connectedSumNeckLeftInclusion_boundary
   (adjunction_coherence connectedSumNeckBoundaryInclusion
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue) (Sum.inl b)).symm
 
-
 theorem connectedSumNeckRightInclusion_boundary
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3)
@@ -124,13 +116,11 @@ theorem connectedSumNeckRightInclusion_boundary
   (adjunction_coherence connectedSumNeckBoundaryInclusion
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue) (Sum.inr b)).symm
 
-
 def connectedSumNeckLeftRaw {K L : Type u} :
     ConnectedSumNeckCylinder ⊕ (K ⊕ L) → Prop
   | Sum.inl p => (p.2 : ℝ) < 2 / 3
   | Sum.inr (Sum.inl _) => True
   | Sum.inr (Sum.inr _) => False
-
 
 def connectedSumNeckRightRaw {K L : Type u} :
     ConnectedSumNeckCylinder ⊕ (K ⊕ L) → Prop
@@ -188,21 +178,19 @@ theorem connectedSumNeckRightRaw_eq_of_rel
         connectedSumNeckAttachingMap, connectedSumNeckRightRaw]
       norm_num
 
-
 def connectedSumNeckLeft
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
     Set (ConnectedSumNeck leftBoundary rightBoundary glue) :=
-  fun z => Quot.lift connectedSumNeckLeftRaw
-    (connectedSumNeckLeftRaw_eq_of_rel leftBoundary rightBoundary glue) z
-
+  {z | Quot.lift connectedSumNeckLeftRaw
+    (connectedSumNeckLeftRaw_eq_of_rel leftBoundary rightBoundary glue) z}
 
 def connectedSumNeckRight
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
     Set (ConnectedSumNeck leftBoundary rightBoundary glue) :=
-  fun z => Quot.lift connectedSumNeckRightRaw
-    (connectedSumNeckRightRaw_eq_of_rel leftBoundary rightBoundary glue) z
+  {z | Quot.lift connectedSumNeckRightRaw
+    (connectedSumNeckRightRaw_eq_of_rel leftBoundary rightBoundary glue) z}
 
 @[simp]
 theorem adjunctionMk_mem_connectedSumNeckLeft
@@ -226,7 +214,6 @@ theorem adjunctionMk_mem_connectedSumNeckRight
         connectedSumNeckRightRaw x :=
   Iff.rfl
 
-
 theorem isOpen_connectedSumNeckLeft
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -243,7 +230,6 @@ theorem isOpen_connectedSumNeckLeft
     rw [isOpen_sum_iff]
     exact ⟨isOpen_univ, isOpen_empty⟩
 
-
 theorem isOpen_connectedSumNeckRight
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -259,7 +245,6 @@ theorem isOpen_connectedSumNeckRight
   · change IsOpen {x : K ⊕ L | connectedSumNeckRightRaw (Sum.inr x)}
     rw [isOpen_sum_iff]
     exact ⟨isOpen_empty, isOpen_univ⟩
-
 
 theorem connectedSumNeckLeft_union_right
     {K L : Type u}
@@ -286,7 +271,6 @@ theorem connectedSumNeckLeft_union_right
   · exact Or.inl trivial
   · exact Or.inr trivial
 
-
 noncomputable def connectedSumNeckMidpoint
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3)
@@ -295,7 +279,6 @@ noncomputable def connectedSumNeckMidpoint
   adjunctionCell connectedSumNeckBoundaryInclusion
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)
     (b, ⟨1 / 2, by constructor <;> norm_num⟩)
-
 
 theorem connectedSumNeckMidpoint_mem_inter
     {K L : Type u}
@@ -310,10 +293,8 @@ theorem connectedSumNeckMidpoint_mem_inter
   · change (1 / 3 : ℝ) < 1 / 2
     norm_num
 
-
 abbrev ConnectedSumNeckMiddle :=
   CellBoundary 3 × Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)
-
 
 def connectedSumNeckMiddleCylinderInclusion :
     ConnectedSumNeckMiddle → ConnectedSumNeckCylinder :=
@@ -321,7 +302,6 @@ def connectedSumNeckMiddleCylinderInclusion :
     constructor
     · exact le_trans (by norm_num : (0 : ℝ) ≤ 1 / 3) p.2.2.1.le
     · exact le_trans p.2.2.2.le (by norm_num : (2 / 3 : ℝ) ≤ 1)⟩)
-
 
 theorem injective_connectedSumNeckMiddleCylinderInclusion :
     Function.Injective connectedSumNeckMiddleCylinderInclusion := by
@@ -331,7 +311,6 @@ theorem injective_connectedSumNeckMiddleCylinderInclusion :
   · apply Subtype.ext
     exact congrArg (fun z : ConnectedSumNeckCylinder => ((z.2 : unitInterval) : ℝ)) hpq
 
-
 def connectedSumNeckMiddleMap
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
@@ -339,7 +318,6 @@ def connectedSumNeckMiddleMap
   adjunctionCell connectedSumNeckBoundaryInclusion
       (connectedSumNeckAttachingMap leftBoundary rightBoundary glue) ∘
     connectedSumNeckMiddleCylinderInclusion
-
 
 theorem continuous_connectedSumNeckMiddleMap
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -412,7 +390,6 @@ theorem connectedSumNeckMiddleProjection_middleMap
   · rename_i hn
     exact (hn h).elim
 
-
 theorem injective_connectedSumNeckMiddleMap
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
@@ -449,14 +426,12 @@ theorem range_connectedSumNeckMiddleMap
     · exact False.elim hx.2
     · exact False.elim hx.1
 
-
 def connectedSumNeckMiddleIntervalInclusion :
     Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ) → unitInterval :=
   fun t ↦ ⟨t, by
     constructor
     · exact le_trans (by norm_num : (0 : ℝ) ≤ 1 / 3) t.2.1.le
     · exact le_trans t.2.2.le (by norm_num : (2 / 3 : ℝ) ≤ 1)⟩
-
 
 theorem isOpenEmbedding_connectedSumNeckMiddleIntervalInclusion :
     IsOpenEmbedding connectedSumNeckMiddleIntervalInclusion := by
@@ -467,11 +442,9 @@ theorem isOpenEmbedding_connectedSumNeckMiddleIntervalInclusion :
   apply Topology.IsOpenEmbedding.inclusion
   exact isOpen_Ioo.preimage continuous_subtype_val
 
-
 def connectedSumNeckMiddleRawMap {K L : Type u} :
     ConnectedSumNeckMiddle → ConnectedSumNeckCylinder ⊕ (K ⊕ L) :=
   Sum.inl ∘ connectedSumNeckMiddleCylinderInclusion
-
 
 theorem isOpenEmbedding_connectedSumNeckMiddleRawMap
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L] :
@@ -490,7 +463,6 @@ theorem isOpenEmbedding_connectedSumNeckMiddleRawMap
         isOpenEmbedding_connectedSumNeckMiddleIntervalInclusion)
   exact Topology.IsOpenEmbedding.inl.comp hcyl
 
-
 abbrev ConnectedSumNeckMiddlePrequotient
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :=
@@ -498,7 +470,6 @@ abbrev ConnectedSumNeckMiddlePrequotient
       (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)) ⁻¹'
     (connectedSumNeckLeft leftBoundary rightBoundary glue ∩
       connectedSumNeckRight leftBoundary rightBoundary glue)
-
 
 def connectedSumNeckMiddlePrequotientMap
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
@@ -528,7 +499,6 @@ theorem bijective_connectedSumNeckMiddlePrequotientMap
     · exact False.elim hx.2
     · exact False.elim hx.1
 
-
 noncomputable def connectedSumNeckMiddlePrequotientHomeomorph
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -546,7 +516,6 @@ noncomputable def connectedSumNeckMiddlePrequotientHomeomorph
     (bijective_connectedSumNeckMiddlePrequotientMap
       leftBoundary rightBoundary glue).2
 
-
 def connectedSumNeckMiddleQuotientMap
     {K L : Type u} (leftBoundary : CellBoundary 3 → K)
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
@@ -558,7 +527,6 @@ def connectedSumNeckMiddleQuotientMap
     (adjunctionMk connectedSumNeckBoundaryInclusion
       (connectedSumNeckAttachingMap leftBoundary rightBoundary glue))
 
-
 theorem isQuotientMap_connectedSumNeckMiddleQuotientMap
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -569,7 +537,6 @@ theorem isQuotientMap_connectedSumNeckMiddleQuotientMap
     (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)).restrictPreimage_isOpen
       ((isOpen_connectedSumNeckLeft leftBoundary rightBoundary glue).inter
         (isOpen_connectedSumNeckRight leftBoundary rightBoundary glue))
-
 
 theorem injective_connectedSumNeckMiddleQuotientMap
     {K L : Type u}
@@ -601,7 +568,6 @@ theorem injective_connectedSumNeckMiddleQuotientMap
   · exact False.elim hx.2
   · exact False.elim hx.1
 
-
 noncomputable def connectedSumNeckMiddleQuotientHomeomorph
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -615,7 +581,6 @@ noncomputable def connectedSumNeckMiddleQuotientHomeomorph
           leftBoundary rightBoundary glue,
         injective_connectedSumNeckMiddleQuotientMap
           leftBoundary rightBoundary glue⟩)
-
 
 noncomputable def connectedSumNeckMiddleHomeomorph
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -639,6 +604,102 @@ theorem connectedSumNeckMiddleHomeomorph_apply_coe
   rfl
 
 
+noncomputable def connectedSumNeckDoubleMappingCylinderHomeomorph
+    {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
+    (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
+    (glue : CellBoundary 3 ≃ₜ CellBoundary 3) :
+    DifferentialGeometry.Topology.DoubleMappingCylinder leftBoundary
+        (fun b => rightBoundary (glue b)) ≃ₜ
+      ConnectedSumNeck leftBoundary rightBoundary glue :=
+  adjunctionHomeomorph
+    (DifferentialGeometry.Topology.DoubleMappingCylinder.boundaryInclusion (CellBoundary 3))
+    (DifferentialGeometry.Topology.DoubleMappingCylinder.attachingMap leftBoundary
+      (fun b => rightBoundary (glue b)))
+    connectedSumNeckBoundaryInclusion
+    (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)
+    (Equiv.refl _) (Homeomorph.refl _) (Homeomorph.refl _)
+    (by
+      rintro (b | b) <;>
+        simp [DifferentialGeometry.Topology.DoubleMappingCylinder.boundaryInclusion,
+          connectedSumNeckBoundaryInclusion])
+    (by
+      rintro (b | b) <;>
+        simp [DifferentialGeometry.Topology.DoubleMappingCylinder.attachingMap,
+          connectedSumNeckAttachingMap])
+
+theorem connectedSumNeckDoubleMappingCylinderHomeomorph_mem_left
+    {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
+    (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
+    (glue : CellBoundary 3 ≃ₜ CellBoundary 3)
+    (z : DifferentialGeometry.Topology.DoubleMappingCylinder leftBoundary
+      (fun b => rightBoundary (glue b))) :
+    z ∈ DifferentialGeometry.Topology.DoubleMappingCylinder.leftPiece leftBoundary
+        (fun b => rightBoundary (glue b)) ↔
+      connectedSumNeckDoubleMappingCylinderHomeomorph leftBoundary rightBoundary glue z ∈
+        connectedSumNeckLeft leftBoundary rightBoundary glue := by
+  refine Quot.inductionOn z ?_
+  intro x
+  rcases x with p | (k | l)
+  · change DifferentialGeometry.Topology.DoubleMappingCylinder.leftRaw (K := K) (L := L) (Sum.inl p) ↔
+      connectedSumNeckLeftRaw (K := K) (L := L) (Sum.inl p)
+    rfl
+  · change DifferentialGeometry.Topology.DoubleMappingCylinder.leftRaw (K := K) (L := L)
+        (Sum.inr (Sum.inl k) : ConnectedSumNeckCylinder ⊕ (K ⊕ L)) ↔
+        connectedSumNeckLeftRaw (K := K) (L := L)
+          (Sum.inr (Sum.inl k) : ConnectedSumNeckCylinder ⊕ (K ⊕ L))
+    rfl
+  · change DifferentialGeometry.Topology.DoubleMappingCylinder.leftRaw (K := K) (L := L)
+        (Sum.inr (Sum.inr l) : ConnectedSumNeckCylinder ⊕ (K ⊕ L)) ↔
+        connectedSumNeckLeftRaw (K := K) (L := L)
+          (Sum.inr (Sum.inr l) : ConnectedSumNeckCylinder ⊕ (K ⊕ L))
+    rfl
+
+theorem connectedSumNeckDoubleMappingCylinderHomeomorph_mem_right
+    {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
+    (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
+    (glue : CellBoundary 3 ≃ₜ CellBoundary 3)
+    (z : DifferentialGeometry.Topology.DoubleMappingCylinder leftBoundary
+      (fun b => rightBoundary (glue b))) :
+    z ∈ DifferentialGeometry.Topology.DoubleMappingCylinder.rightPiece leftBoundary
+        (fun b => rightBoundary (glue b)) ↔
+      connectedSumNeckDoubleMappingCylinderHomeomorph leftBoundary rightBoundary glue z ∈
+        connectedSumNeckRight leftBoundary rightBoundary glue := by
+  refine Quot.inductionOn z ?_
+  intro x
+  rcases x with p | (k | l)
+  · change DifferentialGeometry.Topology.DoubleMappingCylinder.rightRaw (K := K) (L := L) (Sum.inl p) ↔
+      connectedSumNeckRightRaw (K := K) (L := L) (Sum.inl p)
+    rfl
+  · change DifferentialGeometry.Topology.DoubleMappingCylinder.rightRaw (K := K) (L := L)
+        (Sum.inr (Sum.inl k) : ConnectedSumNeckCylinder ⊕ (K ⊕ L)) ↔
+        connectedSumNeckRightRaw (K := K) (L := L)
+          (Sum.inr (Sum.inl k) : ConnectedSumNeckCylinder ⊕ (K ⊕ L))
+    rfl
+  · change DifferentialGeometry.Topology.DoubleMappingCylinder.rightRaw (K := K) (L := L)
+        (Sum.inr (Sum.inr l) : ConnectedSumNeckCylinder ⊕ (K ⊕ L)) ↔
+        connectedSumNeckRightRaw (K := K) (L := L)
+          (Sum.inr (Sum.inr l) : ConnectedSumNeckCylinder ⊕ (K ⊕ L))
+    rfl
+
+theorem connectedSumNeckDoubleMappingCylinderHomeomorph_mem_inter
+    {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
+    (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
+    (glue : CellBoundary 3 ≃ₜ CellBoundary 3)
+    (z : DifferentialGeometry.Topology.DoubleMappingCylinder leftBoundary
+      (fun b => rightBoundary (glue b))) :
+    z ∈ DifferentialGeometry.Topology.DoubleMappingCylinder.leftPiece leftBoundary
+          (fun b => rightBoundary (glue b)) ∩
+        DifferentialGeometry.Topology.DoubleMappingCylinder.rightPiece leftBoundary
+          (fun b => rightBoundary (glue b)) ↔
+      connectedSumNeckDoubleMappingCylinderHomeomorph leftBoundary rightBoundary glue z ∈
+        connectedSumNeckLeft leftBoundary rightBoundary glue ∩
+          connectedSumNeckRight leftBoundary rightBoundary glue :=
+  and_congr
+    (connectedSumNeckDoubleMappingCylinderHomeomorph_mem_left
+      leftBoundary rightBoundary glue z)
+    (connectedSumNeckDoubleMappingCylinderHomeomorph_mem_right
+      leftBoundary rightBoundary glue z)
+
 theorem simplyConnectedSpace_connectedSumNeck_inter
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
     (leftBoundary : CellBoundary 3 → K) (rightBoundary : CellBoundary 3 → L)
@@ -646,20 +707,23 @@ theorem simplyConnectedSpace_connectedSumNeck_inter
     SimplyConnectedSpace
       ↑(connectedSumNeckLeft leftBoundary rightBoundary glue ∩
         connectedSumNeckRight leftBoundary rightBoundary glue) := by
-  let hinterval : ContractibleSpace (Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)) :=
+  let _hinterval : ContractibleSpace (Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)) :=
     (convex_Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)).contractibleSpace
       ⟨(1 / 2 : ℝ), by norm_num⟩
-  let _ := hinterval
   let _ : SimplyConnectedSpace (CellBoundary 3) :=
     simplyConnectedSpace_cellBoundaryThree
   let e :
       ↑(connectedSumNeckLeft leftBoundary rightBoundary glue ∩
           connectedSumNeckRight leftBoundary rightBoundary glue) ≃ₕ
         CellBoundary 3 :=
-    (connectedSumNeckMiddleHomeomorph
-        leftBoundary rightBoundary glue).symm.toHomotopyEquiv |>.trans
-      (prodHomotopyEquivLeftOfContractible
-        (CellBoundary 3) (Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ)))
+    ((connectedSumNeckDoubleMappingCylinderHomeomorph
+        leftBoundary rightBoundary glue).subtype
+      (fun z => connectedSumNeckDoubleMappingCylinderHomeomorph_mem_inter
+        leftBoundary rightBoundary glue z)).symm.toHomotopyEquiv |>.trans
+      ((DoubleMappingCylinder.middleHomeomorph leftBoundary
+          (fun b => rightBoundary (glue b))).symm.toHomotopyEquiv |>.trans
+        (prodHomotopyEquivLeftOfContractible
+          (CellBoundary 3) (Set.Ioo (1 / 3 : ℝ) (2 / 3 : ℝ))))
   exact e.simplyConnectedSpace
 
-end DifferentialGeometry.Topology.ThreeManifold
+end DifferentialGeometry.Topology.VanKampen

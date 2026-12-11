@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
+
+public section
 
 noncomputable section
 
@@ -6,12 +10,6 @@ open MeasureTheory Filter
 open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-
-theorem timeL2_coeFn_ae_eq_of_eq
-    {T : ℝ} {X : Type*} [NormedAddCommGroup X] {f g : timeL2 X T} (h : f = g) :
-    ⇑f =ᵐ[timeMeasure T] ⇑g := by
-  cases h
-  exact Filter.EventuallyEq.rfl
 
 theorem timeL2_norm_le_of_ae_mixed_bound
     {T : ℝ} {X Y Z : Type*}
@@ -38,11 +36,11 @@ theorem timeL2_norm_le_of_ae_mixed_bound
   have hscaleP : eLpNorm (A • Pf) 2 (timeMeasure T) =
       ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) := by
     rw [eLpNorm_const_smul, eLpNorm_norm _ (Lp.aestronglyMeasurable p),
-      Real.enorm_eq_ofReal hA]
+      Real.eNorm_eq_ofReal hA]
   have hscaleQ : eLpNorm (B • Qf) 2 (timeMeasure T) =
       ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) := by
     rw [eLpNorm_const_smul, eLpNorm_norm _ (Lp.aestronglyMeasurable q),
-      Real.enorm_eq_ofReal hB]
+      Real.eNorm_eq_ofReal hB]
   have hfinal : eLpNorm (h : ℝ → X) 2 (timeMeasure T) ≤
       ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) +
         ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) := by

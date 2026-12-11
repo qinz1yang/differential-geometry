@@ -1,34 +1,27 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentComplete
+module
 
-/-!
-# The gradient bound and properness for the cone-fold descent
+public import DifferentialGeometry.Geometry.Thurston.Models
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+public import DifferentialGeometry.Geometry.Hyperbolic.CoordinateIsometries
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentComplete
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentReduce
 
-`exhaustFn` is smooth on the descent domain (`contDiffOn_exhaustFn`). Its derivative is bounded by
-the `.hyperbolicProduct` norm, `|D exhaustFn (p) v| ≤ C √g_p(v, v)` on the whole domain
-(`exists_bound_fderiv_exhaustFn`): a point is `FoldRel`-related to a point `p₀` over the triangle
-with fibre coordinate in `[0, 1)` by an isometry preserving `exhaustFn` near it; at `p₀` the
-exhaustion is `p 1` high in the outer cusp, `(S·p) 1` deep in the inner cusp (`S z = -1/z` an
-isometry), and the remaining points form the compact set `midSet` on which the derivative is
-bounded by continuity and the Euclidean norm by the metric. On the interior of the carrier the
-exhaustion `carrierExhaust = exhaust ∘ conePoint` is smooth (`contMDiff_carrierExhaust`) and proper
-(`isProperMap_carrierExhaust`): its sublevel sets are closed subsets of the compact sets
-`{x ∈ filledSet | ‖conePoint x‖ ≤ r, ‖conePoint x + 3/2‖ ≥ ρ}` with `r < 3`, `ρ > 1/2`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Hyperbolic
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
-private theorem norm_modelCoordinates_le (p : ModelCoordinates) : ‖p‖ ≤ |p 0| + |p 1| + |p 2| := by
+theorem norm_modelCoordinates_le_sum_abs_coordinates (p : ModelCoordinates) : ‖p‖ ≤ |p 0| + |p 1| + |p 2| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_three]
   simp only [Real.norm_eq_abs, sq_abs]
   rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |p 0| + |p 1| + |p 2|)]
@@ -64,7 +57,7 @@ theorem contDiffOn_exhaustFn (hσ : σ.θ₂ = 0) :
 theorem exhaustFn_comp_eventuallyEq {b : Bool} {y y' : ModelCoordinates}
     (h : D.FoldRel.{u} c hθ b y y') :
     ∃ γ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates,
-      Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) γ =
         coordinateModelMetric .hyperbolicProduct ∧ γ y = y' ∧
       (D.exhaustFn.{u} c ∘ γ) =ᶠ[𝓝 y] D.exhaustFn.{u} c := by
   obtain ⟨γ, hγ, hy, U, hU, hyU, -, -, hid⟩ := h
@@ -96,7 +89,7 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
   have hc (i : Fin 3) : Continuous fun p : ModelCoordinates => p i := (coord i).continuous
   have hKclosed : IsClosed Kmid :=
     ((((((((isClosed_le continuous_const (hc 0)).inter (isClosed_le (hc 0) continuous_const)).inter
-      (isClosed_le continuous_const ((σ.wallSide_continuous 2).comp hL))).inter
+      (isClosed_le continuous_const ((σ.continuous_wallSide 2).comp hL))).inter
       (isClosed_le continuous_const (hc 1))).inter (isClosed_le (hc 1) continuous_const)).inter
       (isClosed_le continuous_const continuous_cuspZeroHeight_logPoint)).inter
       (isClosed_le continuous_const (hc 2))).inter (isClosed_le (hc 2) continuous_const))
@@ -116,7 +109,7 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       abs_le.2 ⟨by linarith [neg_abs_le (Real.log yL), abs_nonneg (Real.log Yt)],
         by linarith [le_abs_self (Real.log Yt), abs_nonneg (Real.log yL)]⟩
     have e2 : |p 2| ≤ 1 := abs_le.2 ⟨by linarith, h7⟩
-    linarith [norm_modelCoordinates_le p]
+    linarith [norm_modelCoordinates_le_sum_abs_coordinates p]
   have hKc : IsCompact Kmid := Metric.isCompact_of_isClosed_isBounded hKclosed hKbdd
   have hKsub : Kmid ⊆ N := by
     intro p hp
@@ -128,10 +121,10 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       refine ⟨logPoint_im_pos p, fun i => ?_⟩
       fin_cases i
       · change 0 ≤ (logPoint p : ℂ).re
-        rw [logPoint_re_eq']
+        rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
         exact h0
       · change 0 ≤ σ.width - (logPoint p : ℂ).re
-        rw [logPoint_re_eq']
+        rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
         linarith
       · exact h2
     exact D.mem_descentDomain_of_patches c hθ (D.triangle_subset_patches c hθ hσ hT)
@@ -177,7 +170,16 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       change |(fderiv ℝ (mobiusLogMap S 0) p₀ w) 1| ≤ _
       have h := abs_one_le_sqrt_coordinateInner (mobiusLogMap S 0 p₀)
         (fderiv ℝ (mobiusLogMap S 0) p₀ w)
-      rw [mobiusLogMap_coordinateInner hS 0 p₀ w w] at h
+      have hcoord : coordinateInner .hyperbolicProduct (mobiusLogMap S 0 p₀)
+          (fderiv ℝ (mobiusLogMap S 0) p₀ w) (fderiv ℝ (mobiusLogMap S 0) p₀ w) =
+          coordinateInner .hyperbolicProduct p₀ w w := by
+        have hcoord' := mobiusLogMap_isometry hS 0 p₀
+          ((NormedSpace.fromTangentSpace p₀).symm w)
+          ((NormedSpace.fromTangentSpace p₀).symm w)
+        rw [mfderiv_eq_fderiv] at hcoord'
+        exact (coordinateModelMetric_inner _ _ _ _).symm.trans
+          (hcoord'.trans (coordinateModelMetric_inner _ _ _ _))
+      rw [hcoord] at h
       exact h.trans (le_mul_of_one_le_left (hQ _ _) (le_max_left _ _))
     · push Not at ha hb
       have him : (logPoint p₀ : ℂ).im = Real.exp (p₀ 1) := by rw [coe_logPoint']
@@ -186,12 +188,12 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       have hmem : p₀ ∈ Kmid := by
         refine ⟨⟨⟨⟨⟨⟨⟨?_, ?_⟩, hT.2 2⟩, ?_⟩, ?_⟩, hb⟩, h0⟩, h1⟩
         · change 0 ≤ p₀ 0
-          rw [← logPoint_re_eq']
+          rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq]
           exact hT.2 0
         · change p₀ 0 ≤ σ.width
           have := hT.2 1
           change 0 ≤ σ.width - (logPoint p₀ : ℂ).re at this
-          rw [logPoint_re_eq'] at this
+          rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape.FoldData.logPoint_re_eq] at this
           linarith
         · change Real.log yL ≤ p₀ 1
           rw [← Real.log_exp (p₀ 1)]
@@ -289,4 +291,4 @@ theorem isProperMap_carrierExhaust : IsProperMap (D.carrierExhaust.{u} c) := by
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialConeApproximation
-import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,6 +15,84 @@ open DifferentialGeometry.Geometry
 
 universe u
 
+section
+
+variable {X : Type*} [MetricSpace X] {ι : Type*} {z : X}
+  {L : ι → ℝ} {gamma : ι → ℝ → X}
+
+theorem exists_finset_radial_cone_approximation
+    (hrad : IsRadialFamily z L gamma) (hL : ∀ i, 0 < L i)
+    (hmin : ∀ i, ∀ s ∈ Ioc 0 (L i), ∀ t ∈ Ioc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|)
+    (hmono : ∀ i j, CoordinatewiseNonincreasingOn (L i) (L j) (radialComparisonAngle gamma i j))
+    (K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L gamma i j)
+    (htb : let _ := K.metricSpace; TotallyBounded (univ : Set (Quotient K.setoid)))
+    {a b eps : ℝ} (ha : 0 < a) (hab : a ≤ b) (heps : 0 < eps)
+    (P : Finset (ι × ℝ)) (hP : ∀ p ∈ P, p.2 ∈ Icc a b) :
+    let _ := K.metricSpace
+    ∃ S : Finset (ι × ℝ), P ⊆ S ∧ (∀ p ∈ S, p.2 ∈ Icc a b) ∧
+      (∀ r ∈ Icc a b, ∀ q : UniformSpace.Completion (Quotient K.setoid),
+        ∃ p ∈ S, Metric.coneDistance (r, q)
+          (p.2, (K.classOf p.1 : UniformSpace.Completion (Quotient K.setoid))) < eps) ∧
+      ∀ᶠ rho in 𝓝[>] (0 : ℝ),
+        (∀ p ∈ S, rho * p.2 ∈ Ioc 0 (L p.1)) ∧
+        (∀ i, ∀ r ∈ Icc a b, rho * r ≤ L i →
+          ∃ p ∈ S, dist (gamma i (rho * r)) (gamma p.1 (rho * p.2)) / rho < eps) ∧
+        (∀ p ∈ S, dist z (gamma p.1 (rho * p.2)) / rho = p.2) ∧
+        ∀ p ∈ S, ∀ q ∈ S,
+          |Metric.coneDistance (p.2, (K.classOf p.1 : UniformSpace.Completion (Quotient K.setoid)))
+            (q.2, (K.classOf q.1 : UniformSpace.Completion (Quotient K.setoid))) -
+            dist (gamma p.1 (rho * p.2)) (gamma q.1 (rho * q.2)) / rho| < eps := by
+  classical
+  let _ := K.metricSpace
+  change ∃ S : Finset (ι × ℝ), _
+  obtain ⟨S0, hS0, hcone, d, hd, hlen, hcover⟩ :=
+    exists_finset_radial_annulus_net hrad hL hmin K hK htb ha hab heps
+  let S := S0 ∪ P
+  have hS (p : ι × ℝ) (hp : p ∈ S) : p.2 ∈ Icc a b := by
+    rcases Finset.mem_union.mp hp with hp | hp
+    · exact hS0 p hp
+    · exact hP p hp
+  have hdomain (p : ι × ℝ) (hp : p ∈ S) : ∀ᶠ rho in 𝓝[>] (0 : ℝ),
+      rho * p.2 ∈ Ioc 0 (L p.1) := by
+    have hp0 : 0 < p.2 := ha.trans_le (hS p hp).1
+    filter_upwards [Ioc_mem_nhdsGT (div_pos (hL p.1) hp0)] with rho hrho
+    exact ⟨mul_pos hrho.1 hp0, (le_div_iff₀ hp0).mp hrho.2⟩
+  have hpair (p : ι × ℝ) (hp : p ∈ S) (q : ι × ℝ) (hq : q ∈ S) :
+      ∀ᶠ rho in 𝓝[>] (0 : ℝ),
+        |Metric.coneDistance (p.2, (K.classOf p.1 : UniformSpace.Completion (Quotient K.setoid)))
+          (q.2, (K.classOf q.1 : UniformSpace.Completion (Quotient K.setoid))) -
+          dist (gamma p.1 (rho * p.2)) (gamma q.1 (rho * q.2)) / rho| < eps := by
+    have hlim := tendsto_rescaled_radial_distance hrad (hL p.1) (hL q.1) (hmono p.1 q.1)
+      (ha.trans_le (hS p hp).1) (ha.trans_le (hS q hq).1)
+    have hdist : dist (K.classOf p.1 : UniformSpace.Completion (Quotient K.setoid))
+        (K.classOf q.1 : UniformSpace.Completion (Quotient K.setoid)) =
+        limitingRadialAngle L gamma p.1 q.1 := by
+      rw [UniformSpace.Completion.dist_eq]
+      exact hK p.1 q.1
+    have htheta := (limitingRadialAngle_mem_Icc gamma (hL p.1) (hL q.1)).2
+    have hlim' : Tendsto (fun rho : ℝ => dist (gamma p.1 (rho * p.2))
+        (gamma q.1 (rho * q.2)) / rho) (𝓝[>] (0 : ℝ))
+        (𝓝 (Metric.coneDistance (p.2, (K.classOf p.1 : UniformSpace.Completion (Quotient K.setoid)))
+          (q.2, (K.classOf q.1 : UniformSpace.Completion (Quotient K.setoid))))) := by
+      simpa only [Metric.coneDistance, hdist, min_eq_right htheta] using hlim
+    simpa only [Real.dist_eq, abs_sub_comm] using (Metric.tendsto_nhds.mp hlim') eps heps
+  have hdomains := (eventually_all_finset S).mpr hdomain
+  have hpairs := (eventually_all_finset S).mpr
+    (fun p hp => (eventually_all_finset S).mpr (hpair p hp))
+  refine ⟨S, Finset.subset_union_right, hS, ?_, ?_⟩
+  · intro r hr q
+    obtain ⟨p, hp, hnear⟩ := hcone r hr q
+    exact ⟨p, Finset.mem_union_left P hp, hnear⟩
+  · filter_upwards [Ioc_mem_nhdsGT hd, hdomains, hpairs] with rho hrho hdom hpair
+    refine ⟨hdom, ?_, ?_, hpair⟩
+    · intro i r hr hri
+      obtain ⟨p, hp, hnear⟩ := hcover rho hrho i r hr hri
+      exact ⟨p, Finset.mem_union_left P hp, hnear⟩
+    · intro p hp
+      rw [hrad p.1 (rho * p.2) (hdom p hp), mul_div_cancel_left₀ _ hrho.1.ne']
+
+end
+
 structure PuncturedConeApproximation {M : Type u} [MetricSpace M]
     (q : UniformSpace.Completion M) (r : ℝ) where
   radius_pos : 0 < r
@@ -19,7 +101,7 @@ structure PuncturedConeApproximation {M : Type u} [MetricSpace M]
   ray_end : ∀ i, ray i (dist (i.val : UniformSpace.Completion M) q) = (i.val : UniformSpace.Completion M)
   ray_minimizing : ∀ i, ∀ s ∈ Icc 0 (dist (i.val : UniformSpace.Completion M) q),
     ∀ t ∈ Icc 0 (dist (i.val : UniformSpace.Completion M) q), dist (ray i s) (ray i t) = |s - t|
-  angles : AngleKernel {x : M // dist (x : UniformSpace.Completion M) q ∈ Ioo 0 (r / 3)}
+  angles : DifferentialGeometry.Topology.MetricSpace.AngleKernel {x : M // dist (x : UniformSpace.Completion M) q ∈ Ioo 0 (r / 3)}
   angle_eq : ∀ i j, angles.angle i j = limitingRadialAngle
     (fun x => dist (x.val : UniformSpace.Completion M) q) (fun i => ray i) i j
   directions_totallyBounded : let _ := angles.metricSpace
@@ -69,7 +151,7 @@ private theorem exists_punctured_annulus_cone_approximation_data
     (hdir : ∀ {ι : Type u} (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
       (∀ i, 0 < L i) → (∀ i, L i < r / 3) → (∀ i, gamma i 0 = q) →
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) →
-      ∃ K : AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
+      ∃ K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
         let _ := K.metricSpace
         TotallyBounded (univ : Set (Quotient K.setoid))) :
     let P := {x : M // dist (x : UniformSpace.Completion M) q ∈ Ioo 0 (r / 3)}
@@ -77,7 +159,7 @@ private theorem exists_punctured_annulus_cone_approximation_data
     ∃ gamma : P → C(ℝ, UniformSpace.Completion M),
       (∀ i, gamma i 0 = q) ∧ (∀ i, gamma i (L i) = (i.val : UniformSpace.Completion M)) ∧
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) ∧
-      ∃ K : AngleKernel P,
+      ∃ K : DifferentialGeometry.Topology.MetricSpace.AngleKernel P,
         (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
         let _ := K.metricSpace
         TotallyBounded (univ : Set (Quotient K.setoid)) ∧
@@ -102,7 +184,7 @@ private theorem exists_punctured_annulus_cone_approximation_data
   let P := {x : M // dist (x : UniformSpace.Completion M) q ∈ Ioo 0 (r / 3)}
   let L (x : P) := dist (x.val : UniformSpace.Completion M) q
   change ∃ gamma : P → C(ℝ, UniformSpace.Completion M), _
-  have hseg (x : P) := exists_radial_segment_of_punctured_compact_ball g hmetric hcompact hcover
+  have hseg (x : P) := exists_radial_segment_of_isCompact_closedBall g hmetric hcompact
     x.val (x.property.2.trans (by linarith))
   choose gamma hzero hend hmin using hseg
   have hL (x : P) : 0 < L x := x.property.1
@@ -170,7 +252,7 @@ theorem exists_punctured_annulus_cone_approximation
     (hdir : ∀ {ι : Type u} (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
       (∀ i, 0 < L i) → (∀ i, L i < r / 3) → (∀ i, gamma i 0 = q) →
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) →
-      ∃ K : AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
+      ∃ K : DifferentialGeometry.Topology.MetricSpace.AngleKernel ι, (∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) ∧
         let _ := K.metricSpace
         TotallyBounded (univ : Set (Quotient K.setoid))) :
     Nonempty (PuncturedConeApproximation q r) := by

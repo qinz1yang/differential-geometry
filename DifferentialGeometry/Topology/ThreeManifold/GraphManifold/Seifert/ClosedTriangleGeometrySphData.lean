@@ -1,32 +1,62 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+module
 
-/-!
-# Closed triangle blocks with positive orbifold Euler characteristic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSpec
+public import DifferentialGeometry.Topology.Algebra.Group.TriangleArithmetic
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Int
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Int
+import all Mathlib.Algebra.Order.Ring.Rat
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Rat
+import all Mathlib.Algebra.Star.Rat
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Algebra.Order.Star.Int
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Rat.Cast.Defs
+import all Mathlib.Algebra.Order.Star.Rat
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
 
-Lane B3d (design `docs/geometrization/handoffs/20261004-design-b3d-spherical-row.md`, §0–§1).
-For a closed triangle block with `0 < orbChi` the model is `.spherical`
-(`closedConnectionModel_of_sph`) and the hole orders give CF's spherical shape `closedSphShape`
-(cone `j` at hole `j`, the outer cone third). The signed fibre step is
-`sphStep = π orbChi / e` (`e = euler ≠ 0`), so the closing equation `sphStep · e = π orbChi` holds
-(`sphStep_mul_euler`). The spherical triples are, up to order, `(2, 2, n)`, `(2, 3, 3)`,
-`(2, 3, 4)`, `(2, 3, 5)`; in each case `D = p₂p₃ + p₁p₃ + p₁p₂ - p₁p₂p₃` divides `2 pᵢ pⱼ`
-(`sph_dvd`), hence `2e/orbChi` is an integer and the Hopf fibre length is an integer multiple of the
-step:
-`2π = n · sphStep` with `n ≠ 0` (`exists_two_pi_eq_mul_sphStep`).
--/
+open DifferentialGeometry.Topology.Algebra.Group
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open GC.Geometry GC.Endpoint
+open DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace SeifertData
+namespace Data.SeifertData
 
 variable (d : SeifertData)
 
@@ -34,11 +64,11 @@ theorem closedConnectionModel_of_sph (hχ : 0 < d.orbChi) :
     d.closedConnectionModel = .spherical := by
   simp [closedConnectionModel, hχ]
 
-end SeifertData
+end Data.SeifertData
 
-namespace SeifertBlockCharts
+namespace BlockCharts.SeifertBlockCharts
 
-variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
 
 theorem one_lt_sum_inv_holeOrder_of_sph (hχ : 0 < d.orbChi) :
@@ -64,63 +94,13 @@ def closedSphShape (hχ : 0 < d.orbChi) : CompactShape where
 theorem closedSphShape_curv (hχ : 0 < d.orbChi) :
     (C.closedSphShape hc h3 hχ).curv = .spherical := rfl
 
-end SeifertBlockCharts
+end BlockCharts.SeifertBlockCharts
 
-namespace ClosedTriangle
 
-namespace Sph
 
-theorem sph_dvd_aux {b c : ℤ} (hb : 2 ≤ b) (hc : 2 ≤ c) (h : b * c < 2 * b + 2 * c) :
-    (2 * b + 2 * c - b * c) ∣ 2 * b * c ∧ (2 * b + 2 * c - b * c) ∣ 4 * c ∧
-      (2 * b + 2 * c - b * c) ∣ 4 * b := by
-  rcases eq_or_lt_of_le hb with rfl | hb3
-  · refine ⟨⟨c, by ring⟩, ⟨c, by ring⟩, ⟨2, by ring⟩⟩
-  rcases eq_or_lt_of_le hc with rfl | hc3
-  · refine ⟨⟨b, by ring⟩, ⟨2, by ring⟩, ⟨b, by ring⟩⟩
-  have hb5 : b ≤ 5 := by nlinarith
-  have hc5 : c ≤ 5 := by nlinarith
-  interval_cases b <;> interval_cases c <;> omega
 
-theorem sph_dvd {a b c : ℤ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
-    (h : a * b * c < b * c + a * c + a * b) :
-    (b * c + a * c + a * b - a * b * c) ∣ 2 * b * c ∧
-      (b * c + a * c + a * b - a * b * c) ∣ 2 * a * c ∧
-        (b * c + a * c + a * b - a * b * c) ∣ 2 * a * b := by
-  have htwo : a = 2 ∨ b = 2 ∨ c = 2 := by
-    by_cases ha2 : a = 2
-    · exact Or.inl ha2
-    by_cases hb2 : b = 2
-    · exact Or.inr (Or.inl hb2)
-    by_cases hc2 : c = 2
-    · exact Or.inr (Or.inr hc2)
-    exfalso
-    have ha3 : 3 ≤ a := by omega
-    have hb3 : 3 ≤ b := by omega
-    have hc3 : 3 ≤ c := by omega
-    nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.2 ha3) (by omega : (0 : ℤ) ≤ b))
-        (by omega : (0 : ℤ) ≤ c),
-      mul_nonneg (mul_nonneg (sub_nonneg.2 hb3) (by omega : (0 : ℤ) ≤ a))
-        (by omega : (0 : ℤ) ≤ c),
-      mul_nonneg (mul_nonneg (sub_nonneg.2 hc3) (by omega : (0 : ℤ) ≤ a))
-        (by omega : (0 : ℤ) ≤ b)]
-  rcases htwo with rfl | rfl | rfl
-  · obtain ⟨h1, h2, h3⟩ := sph_dvd_aux hb hc (by linarith)
-    have e : b * c + 2 * c + 2 * b - 2 * b * c = 2 * b + 2 * c - b * c := by ring
-    rw [e]
-    exact ⟨h1, by rw [show 2 * 2 * c = 4 * c by ring]; exact h2,
-      by rw [show 2 * 2 * b = 4 * b by ring]; exact h3⟩
-  · obtain ⟨h1, h2, h3⟩ := sph_dvd_aux ha hc (by linarith)
-    have e : 2 * c + a * c + a * 2 - a * 2 * c = 2 * a + 2 * c - a * c := by ring
-    rw [e]
-    exact ⟨by rw [show 2 * 2 * c = 4 * c by ring]; exact h2, h1,
-      by rw [show 2 * a * 2 = 4 * a by ring]; exact h3⟩
-  · obtain ⟨h1, h2, h3⟩ := sph_dvd_aux ha hb (by linarith)
-    have e : b * 2 + a * 2 + a * b - a * b * 2 = 2 * a + 2 * b - a * b := by ring
-    rw [e]
-    exact ⟨by rw [show 2 * b * 2 = 4 * b by ring]; exact h2,
-      by rw [show 2 * a * 2 = 4 * a by ring]; exact h3, h1⟩
 
-variable (d : SeifertData)
+variable (d : Seifert.Data.SeifertData)
 
 def sphStep : ℝ := Real.pi * (d.orbChi : ℝ) / (d.euler : ℝ)
 
@@ -140,7 +120,7 @@ theorem sphStep_ne_zero (hc : d.ports = 0) (h3 : d.cones.length = 3) (hχ : 0 < 
   rw [sphStep]
   exact div_ne_zero (mul_ne_zero Real.pi_pos.ne' hχ'.ne') (euler_ne_zero_of_sph hc h3 hχ)
 
-theorem exists_two_pi_eq_mul_sphStep {W : CompactCarrier.{u}} (C : SeifertBlockCharts W d)
+theorem exists_two_pi_eq_mul_sphStep {W : CompactCarrier.{u}} (C : BlockCharts.SeifertBlockCharts W d)
     (hc : d.ports = 0) (h3 : d.cones.length = 3) (hχ : 0 < d.orbChi) :
     ∃ n : ℤ, n ≠ 0 ∧ 2 * Real.pi = n * sphStep d := by
   set a : ℕ := C.holeOrder hc h3 0
@@ -175,7 +155,7 @@ theorem exists_two_pi_eq_mul_sphStep {W : CompactCarrier.{u}} (C : SeifertBlockC
       (div_pos_iff_of_pos_right (by positivity)).1 h1
     have h3 : ((a : ℤ) : ℝ) * b * c < b * c + a * c + a * b := by push_cast; linarith
     exact_mod_cast h3
-  obtain ⟨⟨k₀, hk₀⟩, ⟨k₁, hk₁⟩, ⟨k₂, hk₂⟩⟩ := sph_dvd (by omega : (2 : ℤ) ≤ a)
+  obtain ⟨⟨k₀, hk₀⟩, ⟨k₁, hk₁⟩, ⟨k₂, hk₂⟩⟩ := spherical_triple_dvd (by omega : (2 : ℤ) ≤ a)
     (by omega : (2 : ℤ) ≤ b) (by omega : (2 : ℤ) ≤ c) hlt
   set Dz : ℤ := b * c + a * c + a * b - a * b * c with hDz
   refine ⟨-(C.holeTwist hc h3 0 * k₀ + C.holeTwist hc h3 1 * k₁ + C.holeTwist hc h3 2 * k₂),
@@ -227,8 +207,8 @@ theorem exists_two_pi_eq_mul_sphStep {W : CompactCarrier.{u}} (C : SeifertBlockC
     push_cast
     linear_combination Real.pi * hkey'
 
-end Sph
 
-end ClosedTriangle
 
-end GC.Seifert
+
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

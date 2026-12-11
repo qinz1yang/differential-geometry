@@ -1,0 +1,109 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
+
+public section
+
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter TopologicalSpace
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
+open scoped Manifold NNReal Topology ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem scalar_stage_castSucc_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ)
+    (p' : (H.stage i.castSucc).Carrier) (x : (H.stage m).Carrier) (hx : HEq x p') :
+    metricScalarAt (H.stageMetric m v) x =
+      metricScalarAt ((H.event i).incoming.flow.metric v) p' := by
+  subst hm
+  obtain rfl := eq_of_heq hx
+  rw [stageMetric_castSucc_apply]
+
+theorem eventually_centerScalar_lt_of_regularCrossing (H : ObservedHistory.{u})
+    (i : Fin H.eventCount) {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier}
+    (hcross : (H.event i).RegularCrossing p' q) {C : ℝ}
+    (hC : metricScalarAt (H.event i).outputMetric q < C) :
+    ∀ᶠ t in 𝓝[<] H.time i.succ, ∀ (tt : Icc (0 : ℝ) H.horizon), (tt : ℝ) = t →
+      ∀ y' : (H.stageAt tt).Carrier, HEq y' p' →
+        metricScalarAt (H.stageMetric (H.activeStage tt) tt) y' < C := by
+  have hp : p' ∈ (H.event i).incoming.terminalRegularOpen :=
+    hcross.mem_terminalRegularRegion (H.event i)
+  have h := (H.event i).terminal.tendsto_metricScalarAt ⟨p', hp⟩
+  rw [MetricCutCapEvent.RegularCrossing.scalar_eq (H.event i) (p := ⟨p', hp⟩) hcross] at h
+  have hev := h.eventually (gt_mem_nhds hC)
+  have hIoo : Ioo (H.time i.castSucc) (H.time i.succ) ∈ 𝓝[<] H.time i.succ :=
+    Ioo_mem_nhdsLT (H.time_strictMono i.castSucc_lt_succ)
+  filter_upwards [hev, hIoo] with t ht hts
+  intro tt htt y' hy'
+  have hact : H.activeStage tt = i.castSucc :=
+    (H.mem_stageDomain_iff tt i.castSucc).mp (by
+      simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
+        (show (tt : ℝ) ∈ Ico (H.time i.castSucc) (H.time i.succ) from
+          ⟨htt ▸ hts.1.le, htt ▸ hts.2⟩))
+  rw [H.scalar_stage_castSucc_of_heq i hact.symm tt p' y' hy', htt]
+  exact ht
+
+theorem hanchor0_driver_of_kernel_comparable (Hs : ℕ → ObservedHistory.{u})
+    {K : ℕ → Surgery.Topology.RetainedCoreHistory.{u}} (hHs : Hs = fun n => (K n).toHistory)
+    (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon) (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier)
+    {j : ∀ n, Fin (K n).eventCount} {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
+    (hjt : ∀ n, (K n).time (j n).castSucc < (ts n : ℝ))
+    (htj : ∀ n, (ts n : ℝ) < (K n).time (j n).succ) (hyG : ∀ n, HEq (ys n) (yG n))
+    (Rc : ℕ → ℝ) (hRc : ∀ n, 0 < Rc n)
+    (hRcn : ∀ n, Rc n = ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n))
+    (R : ℕ → ℝ) (hR : ∀ n, 0 < R n) {C : ℝ} (hC : 0 < C)
+    (hle : ∀ᶠ n in atTop,
+      metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n) ≤ C * R n)
+    (hK : ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
+      ∀ z ∈ riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.metric (ts n))
+          (yG n)
+          (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n))),
+        ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) z ≤
+          Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (ts n) (yG n)) :
+    ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 2 ≤ Q ∧ ∀ᶠ n in atTop,
+      ∀ z ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
+          (A / Real.sqrt (R n)),
+        metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) z ≤ Q * R n := by
+  subst hHs
+  have h' := hanchor0_obs_of_kernel (t := fun n => (ts n : ℝ)) hjt htj ts (fun _ => rfl) ys yG
+    hyG Rc hRcn hK
+  refine hanchor0_rescale (H := fun n => (K n).toHistory) hR hRc hC ?_ h'
+  filter_upwards [hle] with n hn
+  have hact : (K n).toHistory.activeStage (ts n) = (j n).castSucc :=
+    (K n).activeStage_eq_of_mem_slab (j n) (ts n) (hjt n).le (htj n)
+  rw [(K n).scalar_of_incoming (j n) hact.symm (ts n) (yG n) (ys n) (hyG n), ← hRcn n] at hn
+  exact hn
+
+theorem exists_badTime_comparable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    (σ : Icc (0 : ℝ) H.horizon) (hσ : (σ : ℝ) = H.time i.succ) (y : (H.stageAt σ).Carrier)
+    {p' : (H.stage i.castSucc).Carrier} {q : (H.stage i.succ).Carrier} (hyq : HEq y q)
+    (hcross : (H.event i).RegularCrossing p' q)
+    (hRpos : 0 < metricScalarAt (H.stageMetric (H.activeStage σ) σ) y) {Bad : ℝ → Prop}
+    (hbad : ∃ᶠ t in 𝓝[<] H.time i.succ, Bad t) :
+    ∃ t : ℝ, Bad t ∧ ∀ (tt : Icc (0 : ℝ) H.horizon), (tt : ℝ) = t →
+      ∀ y' : (H.stageAt tt).Carrier, HEq y' p' →
+        metricScalarAt (H.stageMetric (H.activeStage tt) tt) y' <
+          2 * metricScalarAt (H.stageMetric (H.activeStage σ) σ) y := by
+  have hR := H.scalar_eq_of_heq i hσ hyq
+  rw [hR] at hRpos ⊢
+  have hlt : metricScalarAt (H.event i).outputMetric q <
+      2 * metricScalarAt (H.event i).outputMetric q := by linarith
+  exact (hbad.and_eventually
+    (H.eventually_centerScalar_lt_of_regularCrossing i hcross hlt)).exists
+
+
+
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

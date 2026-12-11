@@ -1,17 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierDensity
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierDensity
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Function Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -21,13 +23,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 theorem exists_contMDiff_one_lRegularizedAction_approximation_of_compatible_chartH1_pair_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T : Real) (t : Fin 3 → Real) (htmono : Monotone t)
     (p : Fin 2 → M)
     (v : (i : Fin 2) → timeH1 E (partitionIntervalLength t i))
@@ -195,6 +197,6 @@ theorem exists_contMDiff_one_lRegularizedAction_approximation_of_compatible_char
   exact ⟨gamma, hgamma, hsrc, hrep, hgamma_left, hgamma_right, alpha, w,
     halpha, halpha0, halphaL, hsrcA, hrepA, hw, huniform, hact⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

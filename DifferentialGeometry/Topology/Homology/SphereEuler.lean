@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.OpenCover
-import DifferentialGeometry.Topology.LocalDegree.SphereCover
+module
+
+public import DifferentialGeometry.Topology.Homology.OpenCover
+public import DifferentialGeometry.Topology.LocalDegree.SphereCover
+
+public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits Metric
@@ -53,7 +57,6 @@ private theorem sphere_finite_euler (n : ℕ) :
 theorem finiteHomologyType_euclideanSphere (n : ℕ) :
     finiteHomologyType k (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) :=
   (sphere_finite_euler k n).1
-
 
 theorem eulerChar_euclideanSphere (n : ℕ) :
     eulerChar k (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) =

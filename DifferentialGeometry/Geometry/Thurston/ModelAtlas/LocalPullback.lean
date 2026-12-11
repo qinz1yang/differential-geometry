@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Composition
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
+
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
 
-namespace GC.Geometry
+namespace DifferentialGeometry.Geometry
 
 variable {E F G H H' H'' M N P : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -52,12 +55,4 @@ theorem ModelAtlas.pullback_of_localDiffeomorph
     erw [hpoint]
     exact hmodel y hy.1 v w
 
-theorem ModelAtlas.localPullMetric [FiniteDimensional ℝ E] [T2Space M]
-    {h : SmoothRiemannianMetric J N} {k : SmoothRiemannianMetric K P}
-    (hh : ModelAtlas h k) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) :
-    ModelAtlas (DifferentialGeometry.localPullMetric h f hf) k := by
-  apply hh.pullback_of_localDiffeomorph hf
-  intro x v w
-  exact (localPullMetric_inner h f hf x v w).symm
-
-end GC.Geometry
+end DifferentialGeometry.Geometry

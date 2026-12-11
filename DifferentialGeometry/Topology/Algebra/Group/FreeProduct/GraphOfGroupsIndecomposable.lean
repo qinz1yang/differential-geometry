@@ -1,36 +1,15 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.GroupTheory.HNNExtension
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
 
-/-!
-# Graphs of groups with indecomposable vertex groups
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.GroupTheory.HNNExtension
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Tactic.Group
+public import DifferentialGeometry.External.GraphCoveringTheory.KuroshTheorem
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.Center
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteCoprodSupport
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.LargeFreeFactor
 
-The fundamental group of a connected graph of groups whose edge groups are nontrivial and inject
-into the vertex groups, and whose vertex groups are freely indecomposable and not cyclic, is
-freely indecomposable.
-
-A freely indecomposable, non-cyclic subgroup of a free product lies in a conjugate of one factor
-(`exists_le_conjugateSubgroup_of_freelyIndecomposable`): in the Bass-Serre form of the Kurosh
-theorem only one component survives, a free component of rank at most one is cyclic and a free
-component of rank at least two splits (`freeGroupEquivCoprodI`). Conjugates of factors are
-malnormal (`conjugateSubgroup_factor_malnormal`), by a reduced word count in `Monoid.CoprodI`.
-In a splitting of an amalgam `Monoid.PushoutI φ` (any nonempty index type, injective `φ i`,
-nontrivial base) all vertex images lie in conjugates of factors, which share the image of a
-nontrivial base element and therefore coincide; hence the whole group lies in one conjugate
-factor and the other factor is trivial (`freelyIndecomposable_pushoutI`; the two-vertex case
-`ι = Bool` is `freelyIndecomposable_pushout`). For an HNN extension the stable letter
-conjugates a nontrivial associated element back into the same conjugate factor
-(`freelyIndecomposable_hnnExtension`).
-
-Finite connected graphs of groups are presented by `IsIndecomposableGraphOfGroups`: vertex groups
-freely indecomposable and not cyclic; amalgams `Monoid.PushoutI φ` over a nontrivial `C` with
-injective `φ i` of assembled groups (a spanning tree, one edge at a time, uses `ι = Bool`);
-HNN extensions `HNNExtension G A B φ` of an assembled group with nontrivial `A` (the remaining
-edges); and isomorphic copies. Every such group is freely indecomposable and not cyclic
-(`IsIndecomposableGraphOfGroups.freelyIndecomposable_and_not_isCyclic`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,7 +17,7 @@ noncomputable section
 
 universe u v w
 
-namespace GC.Group
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 open GraphCoveringTheory.Kurosh Monoid.CoprodI
 
@@ -72,20 +51,6 @@ theorem FreelyIndecomposable.subsingleton_of_coprodI {G : Type u} [Group G]
     exact Monoid.CoprodI.of_injective (M := fun k : {k // k ≠ i} => M k.val)
       ⟨j, hij.symm⟩ (Subsingleton.elim _ _)
 
-theorem isCyclic_freeGroup_of_subsingleton (X : Type u) [Subsingleton X] :
-    IsCyclic (FreeGroup X) := by
-  rw [isCyclic_iff_exists_zpowers_eq_top]
-  rcases isEmpty_or_nonempty X with hX | ⟨⟨x⟩⟩
-  · refine ⟨1, top_unique ?_⟩
-    rw [← FreeGroup.closure_range_of, Subgroup.closure_le]
-    rintro _ ⟨y, rfl⟩
-    exact (IsEmpty.false y).elim
-  · refine ⟨FreeGroup.of x, top_unique ?_⟩
-    rw [← FreeGroup.closure_range_of, Subgroup.closure_le]
-    rintro _ ⟨y, rfl⟩
-    rw [Subsingleton.elim y x]
-    exact Subgroup.mem_zpowers _
-
 theorem FreelyIndecomposable.subsingleton_of_freeGroup {G : Type u} [Group G]
     (hG : FreelyIndecomposable G) {X : Type v} (e : G ≃* FreeGroup X) : Subsingleton X := by
   by_contra hX
@@ -98,7 +63,7 @@ theorem FreelyIndecomposable.isCyclic_of_isFreeGroup {G : Type u} [Group G]
     IsCyclic G := by
   let e' := e.trans (IsFreeGroup.toFreeGroup F)
   let := hG.subsingleton_of_freeGroup e'
-  exact e'.isCyclic.mpr (isCyclic_freeGroup_of_subsingleton _)
+  exact e'.isCyclic.mpr inferInstance
 
 theorem exists_le_conjugateSubgroup_of_freelyIndecomposable {ι : Type v} (M : ι → Type u)
     [∀ i, Group (M i)] (H : Subgroup (FreeProduct M)) (hH : FreelyIndecomposable H)
@@ -157,11 +122,6 @@ theorem exists_le_conjugateSubgroup_of_freelyIndecomposable {ι : Type v} (M : �
           rw [← heq, htop]; trivial
         exact hi.2
 
-private theorem neWord_fstIdx_toWord {ι : Type u} {M : ι → Type v} [∀ i, Monoid (M i)]
-    {i j : ι} (w : NeWord M i j) : w.toWord.fstIdx = some i := by
-  change w.toList.head?.map Sigma.fst = some i
-  simp
-
 private theorem neWord_toWord_eq_of_prod_eq {ι : Type u} {M : ι → Type v}
     [∀ i, Monoid (M i)] {i j k l : ι} (w₁ : NeWord M i j) (w₂ : NeWord M k l)
     (h : w₁.prod = w₂.prod) : w₁.toWord = w₂.toWord := by
@@ -178,67 +138,8 @@ theorem coprodI_index_eq_of_of_eq {ι : Type v} {M : ι → Type u} [∀ i, Grou
   have hw := neWord_toWord_eq_of_prod_eq (NeWord.singleton a ha) (NeWord.singleton b hb)
     (by rw [NeWord.prod_singleton, NeWord.prod_singleton, h])
   have hf := congrArg Word.fstIdx hw
-  rw [neWord_fstIdx_toWord, neWord_fstIdx_toWord] at hf
+  rw [neWord_toWord_fstIdx, neWord_toWord_fstIdx] at hf
   exact Option.some.inj hf
-
-theorem coprodI_mem_range_of_of_conj_eq {ι : Type v} {M : ι → Type u} [∀ i, Group (M i)]
-    {i j : ι} {a : M i} (ha : a ≠ 1) {b : M j} {m : Monoid.CoprodI M}
-    (h : m⁻¹ * of a * m = of b) : m ∈ (of : M i →* Monoid.CoprodI M).range := by
-  classical
-  by_contra hm
-  let p := Word.equivPair i (Word.equiv m)
-  have ht : p.tail.prod = of p.head⁻¹ * m := by
-    change (Word.equivPair i (Word.equiv m)).tail.prod = _
-    rw [Word.equivPair_tail_eq_inv_smul, Word.prod_smul, map_inv]
-    congr 1
-    exact (Word.equiv (M := M)).symm_apply_apply m
-  have hp : m = of p.head * p.tail.prod := by
-    rw [ht, map_inv, mul_inv_cancel_left]
-  have hne : p.tail ≠ Word.empty := by
-    intro he
-    apply hm
-    refine ⟨p.head, ?_⟩
-    rw [hp, he, Word.prod_empty, mul_one]
-  obtain ⟨k, l, w, hw⟩ := NeWord.of_word p.tail hne
-  have hk : k ≠ i := by
-    intro hki
-    apply p.fstIdx_ne
-    rw [← hw, neWord_fstIdx_toWord, hki]
-  have hwp : w.prod = p.tail.prod := by
-    change w.toWord.prod = _
-    rw [hw]
-  let a' := p.head⁻¹ * a * p.head
-  have ha' : a' ≠ 1 := by
-    intro h1
-    apply ha
-    have h2 : p.head * a' * p.head⁻¹ = a := by simp only [a']; group
-    rw [← h2, h1, mul_one, mul_inv_cancel]
-  let W := NeWord.append (NeWord.append w.inv hk (NeWord.singleton a' ha')) hk.symm w
-  have hW : W.prod = of b := by
-    rw [NeWord.append_prod, NeWord.append_prod, NeWord.inv_prod, NeWord.prod_singleton, ← h,
-      hp, hwp]
-    simp only [a', map_mul, map_inv, mul_inv_rev]
-    group
-  have hlen : 3 ≤ W.toList.length := by
-    have h1 := List.length_pos_of_ne_nil (NeWord.toList_ne_nil w.inv)
-    have h2 := List.length_pos_of_ne_nil (NeWord.toList_ne_nil w)
-    simp only [W, NeWord.toList, List.length_append, List.length_singleton]
-    omega
-  by_cases hb : b = 1
-  · have hW1 : W.toWord = Word.empty :=
-      (Word.equiv (M := M)).symm.injective (by
-        change W.prod = Word.empty.prod
-        rw [hW, hb, map_one, Word.prod_empty])
-    have hl := congrArg (fun z : Word M => z.toList.length) hW1
-    simp only [Word.empty] at hl
-    change W.toList.length = 0 at hl
-    omega
-  · have hW1 := neWord_toWord_eq_of_prod_eq W (NeWord.singleton b hb)
-      (by rw [hW, NeWord.prod_singleton])
-    have hl := congrArg (fun z : Word M => z.toList.length) hW1
-    change W.toList.length = (NeWord.singleton b hb).toList.length at hl
-    simp only [NeWord.toList, List.length_singleton] at hl
-    omega
 
 theorem conjugateSubgroup_factor_malnormal {ι : Type v} {M : ι → Type u}
     [∀ i, Group (M i)] {i j : ι} {g h x : FreeProduct M} (hx : x ≠ 1)
@@ -257,7 +158,63 @@ theorem conjugateSubgroup_factor_malnormal {ι : Type v} {M : ι → Type u}
   have hm : (g⁻¹ * h)⁻¹ * of a * (g⁻¹ * h) = of b := by
     rw [ha, hb]
     group
-  obtain ⟨c, hc⟩ := coprodI_mem_range_of_of_conj_eq ha1 hm
+  have hmrange : g⁻¹ * h ∈ (of : M i →* Monoid.CoprodI M).range := by
+    classical
+    by_contra hmnot
+    let p := Word.equivPair i (Word.equiv (g⁻¹ * h))
+    have ht : p.tail.prod = of p.head⁻¹ * (g⁻¹ * h) := by
+      change (Word.equivPair i (Word.equiv (g⁻¹ * h))).tail.prod = _
+      rw [Word.equivPair_tail_eq_inv_smul, Word.prod_smul, map_inv]
+      congr 1
+      exact (Word.equiv (M := M)).symm_apply_apply (g⁻¹ * h)
+    have hp : (g⁻¹ * h) = of p.head * p.tail.prod := by
+      rw [ht, map_inv, mul_inv_cancel_left]
+    have hne : p.tail ≠ Word.empty := by
+      intro he
+      apply hmnot
+      refine ⟨p.head, ?_⟩
+      rw [hp, he, Word.prod_empty, mul_one]
+    obtain ⟨k, l, w, hw⟩ := NeWord.of_word p.tail hne
+    have hk : k ≠ i := by
+      intro hki
+      apply p.fstIdx_ne
+      rw [← hw, neWord_toWord_fstIdx, hki]
+    have hwp : w.prod = p.tail.prod := by
+      change w.toWord.prod = _
+      rw [hw]
+    let a' := p.head⁻¹ * a * p.head
+    have ha' : a' ≠ 1 := by
+      intro h1
+      apply ha1
+      have h2 : p.head * a' * p.head⁻¹ = a := by simp only [a']; group
+      rw [← h2, h1, mul_one, mul_inv_cancel]
+    let W := NeWord.append (NeWord.append w.inv hk (NeWord.singleton a' ha')) hk.symm w
+    have hW : W.prod = of b := by
+      rw [NeWord.append_prod, NeWord.append_prod, NeWord.inv_prod, NeWord.prod_singleton, ← hm,
+        hp, hwp]
+      simp only [a', map_mul, map_inv, mul_inv_rev]
+      group
+    have hlen : 3 ≤ W.toList.length := by
+      have h1 := List.length_pos_of_ne_nil (NeWord.toList_ne_nil w.inv)
+      have h2 := List.length_pos_of_ne_nil (NeWord.toList_ne_nil w)
+      simp only [W, NeWord.toList, List.length_append, List.length_singleton]
+      omega
+    by_cases hb : b = 1
+    · have hW1 : W.toWord = Word.empty :=
+        (Word.equiv (M := M)).symm.injective (by
+          change W.prod = Word.empty.prod
+          rw [hW, hb, map_one, Word.prod_empty])
+      have hl := congrArg (fun z : Word M => z.toList.length) hW1
+      simp only [Word.empty] at hl
+      change W.toList.length = 0 at hl
+      omega
+    · have hW1 := neWord_toWord_eq_of_prod_eq W (NeWord.singleton b hb)
+        (by rw [hW, NeWord.prod_singleton])
+      have hl := congrArg (fun z : Word M => z.toList.length) hW1
+      change W.toList.length = (NeWord.singleton b hb).toList.length at hl
+      simp only [NeWord.toList, List.length_singleton] at hl
+      omega
+  obtain ⟨c, hc⟩ := hmrange
   have hc' : (of (c⁻¹ * a * c) : Monoid.CoprodI M) = of b := by
     rw [map_mul, map_mul, map_inv, hc, ← hm]
   have hca : c⁻¹ * a * c ≠ 1 := by
@@ -266,6 +223,23 @@ theorem conjugateSubgroup_factor_malnormal {ι : Type v} {M : ι → Type u}
     have h2 : a = c * (c⁻¹ * a * c) * c⁻¹ := by group
     rw [h2, h1, mul_one, mul_inv_cancel]
   exact ⟨coprodI_index_eq_of_of_eq hca hc', ⟨c, hc⟩⟩
+
+theorem coprodI_mem_range_of_of_conj_eq {ι : Type v} {M : ι → Type u} [∀ i, Group (M i)]
+    {i j : ι} {a : M i} (ha : a ≠ 1) {b : M j} {m : Monoid.CoprodI M}
+    (h : m⁻¹ * of a * m = of b) : m ∈ (of : M i →* Monoid.CoprodI M).range := by
+  classical
+  have hx : (of a : Monoid.CoprodI M) ≠ 1 := by
+    intro h0
+    exact ha (Monoid.CoprodI.of_injective i (h0.trans (map_one _).symm))
+  have h1 : (of a : Monoid.CoprodI M) ∈
+      conjugateSubgroup (MonoidHom.range (factorInclusion M i)) 1 := by
+    rw [mem_conjugateSubgroup_iff]
+    exact ⟨a, by simp⟩
+  have h2 : (of a : Monoid.CoprodI M) ∈
+      conjugateSubgroup (MonoidHom.range (factorInclusion M j)) m := by
+    rw [mem_conjugateSubgroup_iff, h]
+    exact ⟨b, rfl⟩
+  simpa using (conjugateSubgroup_factor_malnormal hx h1 h2).2
 
 theorem conjugateSubgroup_factor_eq_of_mem {ι : Type v} {M : ι → Type u}
     [∀ i, Group (M i)] {i j : ι} {g h x : FreeProduct M} (hx : x ≠ 1)
@@ -458,4 +432,4 @@ theorem IsIndecomposableGraphOfGroups.vertex_of_center (G : Type u) [Group G] (z
     IsIndecomposableGraphOfGroups G :=
   .vertex G (freelyIndecomposable_of_center_nontrivial G z hz hcen) hc
 
-end GC.Group
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

@@ -1,19 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.LocalExistence.Phase
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.LocalExistence.Phase
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction
 
 universe u uE uH
 
@@ -24,28 +26,28 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_lRegularizedCurve_at
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (T s0 : Real) (x : M) (A0 : TangentSpace I x)
     (hT : T - s0 ^ 2 ∈ D.regular) :
     ∃ (epsilon : Real) (_ : 0 < epsilon) (alpha : Real → M),
       alpha s0 = x ∧
-        lVelocity (I := I) alpha s0 = A0 ∧
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s0 = A0 ∧
         ∀ s ∈ Ioo (s0 - epsilon) (s0 + epsilon),
           MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s ∧
             DifferentiableAt Real
               (chartRepAt (I := I) alpha
-                (fun r : Real ↦ lVelocity (I := I) alpha r) s) s ∧
-            covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
-                (fun r : Real ↦ lVelocity (I := I) alpha r) s =
-              lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s) := by
+                (fun r : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s ∧
+            covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
+                (fun r : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
+              lRegularizedAccel S T s (alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
   let z0 : E × E :=
     (extChartAt I x x, trivToE (I := I) x x A0)
   have hz0pos : z0.1 ∈ interior (extChartAt I x).target := by
@@ -81,7 +83,7 @@ theorem exists_lRegularizedCurve_at
     apply hsmall
     rw [Real.dist_eq]
     exact abs_lt.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩
-  have hvel : EqOn (fun s ↦ lVelocity (I := I) alpha s) A
+  have hvel : EqOn (fun s ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) A
       (Ioo (s0 - epsilon) (s0 + epsilon)) := by
     intro s hs
     have hsdata := hdata s hs
@@ -97,12 +99,12 @@ theorem exists_lRegularizedCurve_at
     simp only [alpha, lPhaseCurve, hz0, z0]
     exact (extChartAt I x).left_inv (mem_extChartAt_source (I := I) x)
   refine ⟨epsilon, hepsilon, alpha, halpha0, ?_, ?_⟩
-  · have hvel0 : lVelocity (I := I) alpha s0 = A s0 := hvel hs0
+  · have hvel0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s0 = A s0 := hvel hs0
     rw [hvel0]
     change trivFromE (I := I) x (alpha s0) (z s0).2 = A0
     rw [halpha0, hz0]
     simp only [z0]
-    exact trivFromE_trivToE (I := I) x
+    exact (trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ)
       (FiberBundle.mem_baseSet_trivializationAt' x) A0
   · intro s hs
     have hsdata := hdata s hs
@@ -114,7 +116,7 @@ theorem exists_lRegularizedCurve_at
         (lPhaseField S T x s (z s)).2 s := by
       have h := hasFDerivAt_snd.comp_hasDerivAt s hzs
       simpa [Function.comp_def] using h
-    have hfield : (fun r ↦ lVelocity (I := I) alpha r) =ᶠ[nhds s] A :=
+    have hfield : (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) =ᶠ[nhds s] A :=
       hvel.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hs)
     have halpha : MDifferentiableAt
         (modelWithCornersSelf Real Real) I alpha s := by
@@ -126,23 +128,23 @@ theorem exists_lRegularizedCurve_at
         hq.differentiableAt hv.differentiableAt hsdata.2
     have hveldiff : DifferentiableAt Real
         (chartRepAt (I := I) alpha
-          (fun r : Real ↦ lVelocity (I := I) alpha r) s) s :=
+          (fun r : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s) s :=
       hAdiff.congr_of_eventuallyEq
         (chartRepAt_eventuallyEq_of_eventuallyEq (I := I) alpha hfield)
     refine ⟨halpha, hveldiff, ?_⟩
     calc
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
-          (fun r : Real ↦ lVelocity (I := I) alpha r) s =
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha A s :=
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha
+          (fun r : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) s =
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) alpha A s :=
           covDerivAlong_congr_of_eventuallyEq
-            (I := I) (S.base.metric (T - s ^ 2)) alpha hfield
+            (I := I) (S.metric (T - s ^ 2)) alpha hfield
       _ = lRegularizedAccel S T s (alpha s) (A s) := by
         simpa only [alpha, A] using
           lPhase_accel S T x z s hzs hsdata.2
       _ = lRegularizedAccel S T s (alpha s)
-          (lVelocity (I := I) alpha s) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) := by
         rw [hfield.eq_of_nhds]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactPointedLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalKappaConstant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedRoundRigidity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedRoundRigidity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalKappaConstant
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
@@ -21,7 +25,7 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
 local instance universalGapTopology : TopologicalSpace F.M := F.topology
 local instance universalGapCharted : ChartedSpace H F.M := F.charted
@@ -29,7 +33,6 @@ local instance universalGapSmooth : IsManifold I ∞ F.M := F.smooth
 local instance universalGapC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 local instance universalGapT2 : T2Space F.M := F.t2
 local instance universalGapSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
 
 theorem ancientKappaThree_universal_noncollapsed
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -45,40 +48,38 @@ theorem ancientKappaThree_universal_noncollapsed
     intro hround
     exact hnotround (round_of_curvatureNormalizedFlow_round F hdim hF.connected
       t Q hQ t.2 B.center hround)
-  let s : (parabolicInterval ancientTimeInterval t Q t.2).FlowTime :=
+  let s : (parabolicInterval DifferentialGeometry.Geometry.Neck.ancientTimeInterval t Q t.2).FlowTime :=
     ⟨0, by
       change parabolicTime t Q 0 ≤ 0
       rw [parabolicTime_zero]
       exact t.2⟩
-  let B0 : FlowMetricBall F.S (parabolicFlowTime t Q t.2 s) :=
+  let B0 : Noncollapsing.FlowMetricBall F.S (parabolicFlowTime t Q t.2 s) :=
     ⟨B.center, B.radius, B.radius_pos⟩
   have hRm0 : B0.IsSpatiallyRmControlled := by
-    simpa only [FlowMetricBall.IsSpatiallyRmControlled, FlowMetricBall.set,
-      FlowMetricBall.setAt, B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hRm
+    simpa only [Noncollapsing.FlowMetricBall.IsSpatiallyRmControlled, Noncollapsing.FlowMetricBall.set,
+      Noncollapsing.FlowMetricBall.setAt, B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hRm
   let Bhat := parabolicBall F.S t Q hQ t.2 s B0
   have hRmhat : Bhat.IsSpatiallyRmControlled :=
     parabolicBall_spatial_rm F.S t Q hQ t.2 s B0 hRm0
-  have hcontrol : ∀ x ∈ riemannianBallOf (G.S.base.metric 0) Bhat.center Bhat.radius,
+  have hcontrol : ∀ x ∈ riemannianBallOf (G.S.metric 0) Bhat.center Bhat.radius,
       Bhat.radius ^ 4 * G.rmNormSq (I := I) 0 x ≤ 1 := hRmhat
   have hvolume := ancientKappaThree_terminal_universal_noncollapsed G hG hdim
     hnotroundG Bhat.center Bhat.radius_pos hcontrol
   dsimp (config := { instances := true }) only [G, curvatureNormalizedFlow,
-    curvatureNormalizedSolution, SolutionOn.timeRestrict] at hvolume
+    curvatureNormalizedSolution] at hvolume
   have hscaled : Bhat.IsKappaNoncollapsed universalKappaConstant := by
     refine ⟨universalKappaConstant_pos, ?_⟩
     rw [hdim]
     simpa only [ENNReal.ofReal_mul universalKappaConstant_pos.le,
-      ENNReal.ofReal_pow Bhat.radius_pos.le, FlowMetricBall.volume,
-      volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionOn.family,
-      FlowMetricBall.set, FlowMetricBall.setAt, riemannianBallOf, s, G,
-      curvatureNormalizedFlow, curvatureNormalizedSolution,
-      SolutionOn.timeRestrict] using hvolume
+      ENNReal.ofReal_pow Bhat.radius_pos.le, Noncollapsing.FlowMetricBall.volume,
+      volumeMeasureOn, DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.metricAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
+      Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt, riemannianBallOf, s, G,
+      curvatureNormalizedFlow, curvatureNormalizedSolution] using hvolume
   have hback := (parabolicBall_kappa_iff F.S t Q hQ t.2 s B0 universalKappaConstant).mp hscaled
-  simpa only [FlowMetricBall.IsKappaNoncollapsed, FlowMetricBall.volume,
-    volumeMeasureOn, MetricConnectionFamilyOn.metricAt, SolutionOn.family,
-    FlowMetricBall.set, FlowMetricBall.setAt,
+  simpa only [Noncollapsing.FlowMetricBall.IsKappaNoncollapsed, Noncollapsing.FlowMetricBall.volume,
+    volumeMeasureOn, DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn.metricAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family,
+    Noncollapsing.FlowMetricBall.set, Noncollapsing.FlowMetricBall.setAt,
     B0, parabolicFlowTime_coe, s, parabolicTime_zero] using hback
-
 
 theorem ancientKappaThree_universal_kappa_gap
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3) :
@@ -96,7 +97,7 @@ theorem ancientKappaThree_universal_kappa_gap
         noncollapsed := ancientKappaThree_universal_noncollapsed F hF hdim hround
         notFlat := hF.notFlat }
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section
 set_option autoImplicit false
@@ -105,20 +106,20 @@ noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open CanonicalNeighborhood CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open CanonicalNeighborhood CanonicalNeighborhood
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-theorem IsAncientKappaSolution.universal_kappa_of_noncompact
-    (F : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval) {kappa : ℝ}
+theorem universal_kappa_of_noncompact
+    (F : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hnoncompact : NoncompactSpace F.M) :
     IsAncientKappaSolution universalKappaConstant F := by
   rcases ancientKappaThree_universal_kappa_gap F hF (by simp [ThreeSpace]) with hround | hgap
@@ -128,7 +129,7 @@ theorem IsAncientKappaSolution.universal_kappa_of_noncompact
     exact (hnoncompact.noncompact_univ hcompact.isCompact_univ).elim
   · exact hgap
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end
 

@@ -1,10 +1,112 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianSpatialDerivative
-import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeightedSpatialLp
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+module
+
+public import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianSpatialDerivative
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open MeasureTheory Set
+open scoped BigOperators ENNReal
+
+namespace DifferentialGeometry.Analysis.Parabolic.WeakEquation
+
+variable {d : ℕ}
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+theorem memLp_weighted_spatial_fderiv_of_locallyLipschitzOn
+    {a b : ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    {u : ℝ × E → ℝ} (hu : LocallyLipschitzOn (Icc a b ×ˢ closure Ω) u)
+    {c : Fin d → ℝ × E → ℝ}
+    (hc : ∀ i, ContinuousOn (c i) (Icc a b ×ˢ closure Ω)) (p : ℝ≥0∞) :
+    MemLp (fun q : ℝ × E => ∑ i, c i q *
+      fderiv ℝ (fun x => u (q.1, x)) q.2 (EuclideanSpace.single i 1)) p
+        ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) := by
+  apply memLp_finsetSum Finset.univ
+  intro i _
+  have hci : MemLp (c i) ∞
+      ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) := by
+    rw [Measure.prod_restrict]
+    exact (hc i).memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩc)
+      (measurableSet_Icc.prod hΩ.measurableSet) (prod_mono Subset.rfl subset_closure)
+  exact hci.fun_mul (r := p) (Sobolev.Euclidean.memLp_spatial_fderiv_of_locallyLipschitzOn hΩ hΩc hu p i)
+
+theorem integrable_weighted_fderiv_pairings_of_locallyLipschitzOn
+    {a b : ℝ} {Ω : Set E} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    {u w : ℝ × E → ℝ} {A : ℝ × E → Fin d → Fin d → ℝ}
+    (hu : LocallyLipschitzOn (Icc a b ×ˢ closure Ω) u)
+    (hw : ContinuousOn w (Icc a b ×ˢ closure Ω))
+    (hA : ∀ i j, ContinuousOn (fun q => A q i j) (Icc a b ×ˢ closure Ω))
+    {φ : ℝ × E → ℝ} (hφ : ContDiff ℝ 1 φ) :
+    Integrable (fun q => w q * u q * fderiv ℝ φ q (1, 0))
+      ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) ∧
+    ∀ j, Integrable (fun q =>
+      (∑ i, w q * A q i j *
+        fderiv ℝ (fun x => u (q.1, x)) q.2 (EuclideanSpace.single i 1)) *
+          fderiv ℝ φ q (0, EuclideanSpace.single j 1))
+      ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) := by
+  have htest (v : ℝ × E) : Continuous (fun q => fderiv ℝ φ q v) :=
+    (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
+  constructor
+  · have hc : ContinuousOn (fun q => w q * u q * fderiv ℝ φ q (1, 0))
+        (Icc a b ×ˢ closure Ω) :=
+      (hw.mul hu.continuousOn).mul (htest (1, 0)).continuousOn
+    rw [Measure.prod_restrict]
+    exact (hc.integrableOn_compact (isCompact_Icc.prod hΩc)).mono_set
+      (prod_mono Subset.rfl subset_closure)
+  · intro j
+    have hweighted : MemLp (fun q : ℝ × E => ∑ i, w q * A q i j *
+        fderiv ℝ (fun x => u (q.1, x)) q.2 (EuclideanSpace.single i 1)) 1
+        ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) :=
+      memLp_weighted_spatial_fderiv_of_locallyLipschitzOn hΩ hΩc hu
+        (fun i => hw.mul (hA i j)) 1
+    have htestMem : MemLp
+        (fun q : ℝ × E => fderiv ℝ φ q (0, EuclideanSpace.single j 1)) ∞
+        ((volume.restrict (Icc a b)).prod (volume.restrict Ω)) := by
+      rw [Measure.prod_restrict]
+      exact (htest (0, EuclideanSpace.single j 1)).continuousOn.memLp_top_of_subset_isCompact
+        (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
+        (prod_mono Subset.rfl subset_closure)
+    exact memLp_one_iff_integrable.mp (hweighted.fun_mul (r := 1) htestMem)
+
+end DifferentialGeometry.Analysis.Parabolic.WeakEquation
+
+end
+end
 
 noncomputable section
 
@@ -16,8 +118,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -25,7 +127,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpaceGaussianDensity : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "V" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
@@ -118,10 +220,9 @@ theorem integral_time_derivative_eq_weighted_flux_of_chartGaussianResidual_eq_ze
       (ae_all_iff.mpr hgradient) htime
       (by simpa only [weightedInvGramOnEuclid] using hflux) hresidual)
 
-
 theorem exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) (α : M)
+    (D : TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D g) (α : M)
     {a b : ℝ} (ha : 0 < a) (hreg : Icc a b ⊆ D.regular)
     {Ω : Set V} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩt : closure Ω ⊆ chartTargetEuclid (I := I) α)
@@ -155,26 +256,26 @@ theorem exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
   intro ν u uV hresidual
   let fV : ℝ × V → ℝ := fun q => f (q.1, (toEuclidean (E := E)).symm q.2)
   have hu : LocallyLipschitzOn (Icc a b ×ˢ closure Ω) uV :=
-    locallyLipschitzOn_exp_gaussian_normalization ha hf n
+    Calculus.locallyLipschitzOn_exp_gaussian_normalization ha hf n
   have hgradient (i : Fin (Module.finrank ℝ E)) :
       (fun q => fderiv ℝ (fun y => uV (q.1, y)) q.2
         (EuclideanSpace.single i 1)) =ᵐ[ν]
       fun q => -uV q * fderiv ℝ (fun y => fV (q.1, y)) q.2
         (EuclideanSpace.single i 1) :=
     spatial_fderiv_exp_gaussian_normalization_ae_of_locallyLipschitzOn ha hΩ hΩc hf n i
-  let G : MetricConnectionFamilyOn (I := I) (M := M) D :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D :=
     { metric := g
-      connection := fun t => leviCivitaConnectionOfMetric (g t)
-      metricCompatible := fun t => leviCivitaConnectionOfMetric_isMetricCompatible (g t) }
+      connection := fun t => leviCivitaConnection (g t)
+      metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   have hρ : ContinuousOn (fun q : ℝ × V => densityOnEuclid (g q.1) α q.2)
       (Icc a b ×ˢ closure Ω) :=
-    (densityOnEuclid_family_continuousOn (G := G) hg hreg α).mono
-      (prod_mono Subset.rfl hΩt)
+    (Dirichlet.densityOnEuclid_family_continuousOn (G := G) hg hreg α).mono
+      (_root_.Set.prod_mono Subset.rfl hΩt)
   have hA (i j : Fin (Module.finrank ℝ E)) :
       ContinuousOn (fun q : ℝ × V => invGramOnEuclid (g q.1) α i j q.2)
         (Icc a b ×ˢ closure Ω) :=
-    (invGramOnEuclid_family_continuousOn (G := G) hg hreg α i j).mono
-      (prod_mono Subset.rfl hΩt)
+    (Dirichlet.invGramOnEuclid_family_continuousOn (G := G) hg hreg α i j).mono
+      (_root_.Set.prod_mono Subset.rfl hΩt)
   obtain ⟨U, K, hU, hK, hspatial⟩ :=
     exists_lp_spatial_weak_derivatives_of_locallyLipschitzOn hΩ hΩc hu 2
   refine ⟨U, K, hU, hK, hspatial, ?_⟩
@@ -188,7 +289,7 @@ theorem exists_lp_weak_equation_exp_gaussian_of_chartResidual_eq_zero
     intro z hz
     exact hφs (tsupport_comp_subset_preimage φ T.continuous hz)
   obtain ⟨htime, hflux⟩ :=
-    integrable_weighted_fderiv_pairings_of_locallyLipschitzOn hΩ hΩc hu hρ hA
+    WeakEquation.integrable_weighted_fderiv_pairings_of_locallyLipschitzOn hΩ hΩc hu hρ hA
       (hφ.of_le (by simp))
   have hweak :=
     integral_time_derivative_eq_weighted_flux_of_chartGaussianResidual_eq_zero g α f u

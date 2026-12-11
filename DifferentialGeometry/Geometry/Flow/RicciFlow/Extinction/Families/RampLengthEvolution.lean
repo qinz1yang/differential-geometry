@@ -1,16 +1,22 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
+module
 
+public import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectionFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductLengthEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SlopeEstimateReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -18,13 +24,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
     [SigmaCompactSpace Q] [hT2 : T2Space Q] [hCompact : CompactSpace Q]
     [hConnected : ConnectedSpace Q] [hBoundary : I.Boundaryless]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 include hT2 hCompact hConnected hBoundary
 
 omit hCompact hConnected hBoundary in
 def RampLengthEvolution (B : RicciBackground (I := I) (M := Q) D a b) : Prop :=
-  ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+  ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
     c.IsSolutionOn B.family.metric lambda (Icc a b) →
     ∀ s t : ℝ, a ≤ s → s ≤ t → t ≤ b →
       ContinuousOn (c.length B.family.metric lambda) (Icc s t) ∧
@@ -39,7 +45,7 @@ def RampLengthEvolution (B : RicciBackground (I := I) (M := Q) D a b) : Prop :=
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rampLengthEvolution_of_hasDerivAt_length
     (B : RicciBackground (I := I) (M := Q) D a b)
-    (h : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (h : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       ∀ s t : ℝ, a ≤ s → s ≤ t → t ≤ b →
         ContinuousOn (c.length B.family.metric lambda) (Icc s t) ∧
@@ -56,7 +62,7 @@ theorem rampLengthEvolution_of_hasDerivAt_length
     h lambda hlambda hlambda_one c hsol s t has hst htb
   exact ⟨hcont, hint, hnn,
     DifferentialGeometry.Analysis.ODE.integral_le_exp_mul_of_hasDerivAt_sub B.B₀_nonneg hst
-      hcont hderiv hint hnn (productCurve_length_nonneg B.family.metric lambda t c),
+      hcont hderiv hint hnn (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.length_nonneg B.family.metric lambda t c),
     hgrowth⟩
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
@@ -85,12 +91,11 @@ theorem rfs_rampProductBounds_of_length_evolution
     henergy.trans (mul_le_mul_of_nonneg_left hlen hexp),
     htot_add⟩
 
-
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_goodWindows_energy_of_length_evolution
     (B : RicciBackground (I := I) (M := Q) D a b) (L₀ : ℝ)
     (hev : RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B) :
-    ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       IntegrableOn (c.energy B.family.metric lambda) (Icc a b) volume ∧
@@ -107,7 +112,7 @@ theorem rfs_finite_good_windows_of_length_evolution
     (B : RicciBackground (I := I) (M := Q) D a b)
     (L₀ Theta₀ : ℝ) (K : CurveShorteningRegularityInput B L₀ Theta₀)
     (hev : RampLengthEvolution (I := I) (Q := Q) (D := D) (a := a) (b := b) B)
-    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+    (hslice : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
       c.length B.family.metric lambda a ≤ L₀ →
       ∀ t ∈ Icc a b, c.SliceRegularity B.family.metric lambda t) :
@@ -119,7 +124,7 @@ theorem rfs_finite_good_windows_of_length_evolution
       let r := min r₀ (min (ell / 2) (delta ^ 2 / threshold))
       let d := delta * r ^ 2
       d < b - a →
-      ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : ProductCurve Q,
+      ∀ lambda : ℝ, 0 < lambda → lambda ≤ 1 → ∀ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         c.IsRampOn B.family.metric lambda (Icc a b) → c.degree = 1 →
         c.length B.family.metric lambda a ≤ L₀ →
@@ -136,4 +141,4 @@ theorem rfs_finite_good_windows_of_length_evolution
   rfs_finite_good_windows_of_energy_bound B L₀ Theta₀ K
     (rfs_goodWindows_energy_of_length_evolution B L₀ hev) hslice
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

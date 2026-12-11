@@ -1,14 +1,51 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
+
+public section
 
 set_option autoImplicit false
 noncomputable section
+
 open Bundle Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
+
+private theorem fullJacobi_scalar_identity (a b r s : ℝ)
+    (h : r + s = (b + s) / 2 - a / 2) :
+    a - b + r = a / 2 - (b + s) / 2 := by
+  linarith only [h]
+
+private theorem fullJacobi_scalar_upper_bound (a b s v : ℝ) (hs : 0 ≤ s)
+    (hv : v = a / 2 - (b + s) / 2) : v ≤ a / 2 - b / 2 := by
+  linarith only [hs, hv]
+
+private theorem fullJacobi_orthonormal_cons
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (B : E →L[ℝ] E →L[ℝ] ℝ) (n : E) (P : Fin 2 → E)
+    (hn : B n n = 1) (hnP : ∀ i, B n (P i) = 0)
+    (hPn : ∀ i, B (P i) n = 0)
+    (hP : ∀ i j, B (P i) (P j) = if i = j then 1 else 0) :
+    ∀ i j : Fin 3, B ((Fin.cons n P : Fin 3 → E) i) ((Fin.cons n P : Fin 3 → E) j) =
+      if i = j then 1 else 0 := by
+  intro i j
+  refine Fin.cases ?_ (fun i => ?_) i
+  · refine Fin.cases ?_ (fun j => ?_) j
+    · change B n n = if (0 : Fin 3) = 0 then 1 else 0
+      rw [ite_eq_left rfl]
+      exact hn
+    · change B n (P j) = if (0 : Fin 3) = j.succ then 1 else 0
+      rw [ite_eq_right (Fin.succ_ne_zero j).symm]
+      exact hnP j
+  · refine Fin.cases ?_ (fun j => ?_) j
+    · change B (P i) n = if i.succ = (0 : Fin 3) then 1 else 0
+      rw [ite_eq_right (Fin.succ_ne_zero i)]
+      exact hPn i
+    · change B (P i) (P j) = if i.succ = j.succ then 1 else 0
+      simpa only [Fin.succ_inj] using hP i j
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M] [T2Space M]
@@ -46,7 +83,7 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
               g.inner (U q) (II (b i) (b j)) (II (b i) (b j))) / 2) ∧
       ∀ q : N, VJ q ≤ scalarCurv gN q / 2 - scalarCurv g (U q) / 2 := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let gN := g.pullback (fun q : N => U q) hU hi
   have hRicSection := (ricciTensor_contMDiff g).comp hU
   have happ : ContMDiff 𝓘(ℝ, ℂ) ((𝓘(ℝ, E)).prod 𝓘(ℝ, ℝ)) ∞
@@ -58,7 +95,7 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
       (fun q : N => ricciTensor g (U q) (ν q) (ν q)) := by
     intro q
     have hq := happ q
-    rw [Bundle.contMDiffAt_totalSpace] at hq
+    rw [Bundle.contMDiffAt_totalSpace_iff] at hq
     exact hq.2
   let VJ : C^∞⟮𝓘(ℝ, ℂ), N; ℝ⟯ :=
     ⟨fun q => scalarCurv gN q - scalarCurv g (U q) +
@@ -80,27 +117,14 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
       secondFundamentalFormAmbientAt gN g (fun p : N => U p) q
     let S : ℝ := ∑ i : Fin 2, ∑ j : Fin 2,
       B (Q (b i) (b j)) (Q (b i) (b j))
-    let R : E →L[ℝ] E →L[ℝ] E →L[ℝ] E := riemannOp (LeviCivita g) (U q)
+    let R : E →L[ℝ] E →L[ℝ] E →L[ℝ] E := riemannOp (leviCivitaConnection g) (U q)
     let Ric : E →L[ℝ] E →L[ℝ] ℝ := ricciTensor g (U q)
     have hP (i j : Fin 2) : B (P i) (P j) = if i = j then 1 else 0 := hb i j
     let F : Fin 3 → E := Fin.cons n P
-    have hF : ∀ i j : Fin 3, B (F i) (F j) = if i = j then 1 else 0 := by
-      intro i j
-      refine Fin.cases ?_ (fun i => ?_) i
-      · refine Fin.cases ?_ (fun j => ?_) j
-        · change B n n = if (0 : Fin 3) = 0 then 1 else 0
-          rw [ite_eq_left rfl]
-          change g.inner (U q) (ν q) (ν q) = 1
-          exact hunit q
-        · change B n (P j) = if (0 : Fin 3) = j.succ then 1 else 0
-          rw [ite_eq_right (Fin.succ_ne_zero j).symm]
-          exact hnormal q (b j)
-      · refine Fin.cases ?_ (fun j => ?_) j
-        · change B (P i) n = if i.succ = (0 : Fin 3) then 1 else 0
-          rw [ite_eq_right (Fin.succ_ne_zero i)]
-          exact (g.symm (U q) (P i) (ν q)).trans (hnormal q (b i))
-        · change B (P i) (P j) = if i.succ = j.succ then 1 else 0
-          simpa only [Fin.succ_inj] using hP i j
+    have hF : ∀ i j : Fin 3, B (F i) (F j) = if i = j then 1 else 0 :=
+      fullJacobi_orthonormal_cons B n P (hunit q)
+        (fun i => hnormal q (b i))
+        (fun i => (g.symm (U q) (P i) (ν q)).trans (hnormal q (b i))) hP
     let F' : Fin (Module.finrank ℝ E) → E := fun i => F (Fin.cast hdim i)
     have hF' : ∀ i j : Fin (Module.finrank ℝ E),
         B (F' i) (F' j) = if i = j then 1 else 0 := by
@@ -109,20 +133,22 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
       simp only [Fin.cast_inj]
     have hRic : Ric n n = ∑ i : Fin 3, B (R (F i) n n) (F i) := by
       calc
-        Ric n n = ∑ i : Fin (Module.finrank ℝ E), B (R (F' i) n n) (F' i) :=
-          ricciTensor_eq_orthonormal_trace g (U q) (ν q) (ν q) F' hF'
+        Ric n n = ∑ i : Fin (Module.finrank ℝ E), B (R (F' i) n n) (F' i) := by
+          have htrace := ricciTensor_eq_orthonormal_trace g (U q) (ν q) (ν q) F' hF'
+          exact htrace
         _ = ∑ i : Fin 3, B (R (F i) n n) (F i) :=
           Fintype.sum_equiv (finCongr hdim)
             (fun i => B (R (F' i) n n) (F' i))
             (fun i => B (R (F i) n n) (F i)) (fun _ => rfl)
     have hzero : B (R n n n) n = 0 := by
-      have hs := riemannOp_swap (LeviCivita g) (U q) (ν q) (ν q) (ν q)
+      have hs := riemannOp_swap (leviCivitaConnection g) (U q) (ν q) (ν q) (ν q)
       have h := congrArg (fun v : E => B v n) hs
       change B (R n n n) n = B (-(R n n n)) n at h
       simp only [map_neg, _root_.neg_apply] at h
-      linarith
-    have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n :=
-      (riemannOp_inner_pair_symm g (U q) (ν q) (P i) (P i) (ν q)).symm
+      exact real_eq_zero_of_eq_neg_self _ h
+    have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n := by
+      have h := (riemannOp_inner_pair_symm g (U q) (ν q) (P i) (P i) (ν q)).symm
+      exact h
     have hnormalRic : Ric n n = ∑ i : Fin 2, B (R n (P i) (P i)) n := by
       rw [hRic, Fin.sum_univ_succ]
       change B (R n n n) n + (∑ i : Fin 2, B (R (P i) n n) (P i)) = _
@@ -140,10 +166,10 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
     change scalarCurv gN q - scalarCurv g (U q) + Ric n n =
       metricScalarAt gN q / 2 - (metricScalarAt g (U q) + S) / 2
     simp only [metricScalar_eq_scal] at hgauss ⊢
-    linarith
+    exact fullJacobi_scalar_identity _ _ _ _ hgauss
   refine ⟨VJ, fun _ => rfl, hcoeff, ?_⟩
   intro q
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gN q
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis gN q
   have hdimTwo : Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℂ) q) = 2 := by
     change Module.finrank ℝ ℂ = 2
     rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
@@ -164,6 +190,6 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
   have hc := hcoeff q b₂ hb₂
   dsimp only at hc
   simp only [metricScalar_eq_scal] at hc
-  linarith
+  exact fullJacobi_scalar_upper_bound _ _ _ _ hS hc
 
 end DifferentialGeometry.Geometry

@@ -1,10 +1,26 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
-import Mathlib.Topology.Connected.TotallyDisconnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+
+public section
 
 open scoped ContinuousMap
 
+open DifferentialGeometry.Topology.ThreeManifold
+
 namespace DifferentialGeometry.Topology
+
+universe u
 
 theorem subsingleton_pathHomotopicQuotient_of_totallyDisconnected
     {X : Type*} [TopologicalSpace X] [TotallyDisconnectedSpace X] (x y : X) :
@@ -42,5 +58,24 @@ theorem subsingleton_pathHomotopicQuotient_of_homotopyEquiv
     ((hY (e x) (e y)).elim
       (E.functor.map (X := FundamentalGroupoid.mk x) (Y := FundamentalGroupoid.mk y) p)
       (E.functor.map (X := FundamentalGroupoid.mk x) (Y := FundamentalGroupoid.mk y) q))⟩
+
+theorem simplyConnectedSpace_componentCarrier_of_connected {X : Type u} [TopologicalSpace X]
+    [ConnectedSpace X] [SimplyConnectedSpace X] (c : ConnectedComponents X) :
+    SimplyConnectedSpace (ComponentCarrier c) := by
+  have hmk : ∀ x : X, ConnectedComponents.mk x = c := by
+    intro x
+    obtain ⟨y, hy⟩ := ConnectedComponents.surjective_coe c
+    rw [← hy]
+    exact ConnectedComponents.coe_eq_coe'.mpr (by
+      rw [PreconnectedSpace.connectedComponent_eq_univ]
+      exact Set.mem_univ x)
+  let e : ComponentCarrier c ≃ₜ X :=
+    { toFun := Subtype.val
+      invFun := fun x => ⟨x, hmk x⟩
+      left_inv := fun y => Subtype.ext rfl
+      right_inv := fun x => rfl
+      continuous_toFun := continuous_subtype_val
+      continuous_invFun := continuous_id.subtype_mk fun x => hmk x }
+  exact e.toHomotopyEquiv.simplyConnectedSpace
 
 end DifferentialGeometry.Topology

@@ -1,21 +1,25 @@
-import DifferentialGeometry.Bundle.PartialMfderiv.TimeDerivative
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
+
+public section
 
 noncomputable section
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+  {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
 
 theorem contMDiffOn_inner_time_deriv
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g) :
@@ -97,7 +101,7 @@ theorem exists_inner_time_deriv_bound [CompactSpace M] [T2Space M]
       |deriv (fun s => (g s).inner x) t w w| ≤ max R 0 * q.inner x w w := by
     intro t ht
     have hunit : ∀ p : MetricUnitTangent (I := I) (M := M) q,
-        |quad02 (A t (MetricUnitTangent.base p)) (MetricUnitTangent.vec p)| ≤ max R 0 := by
+        |tensorQuadraticForm (A t (MetricUnitTangent.base p)) (MetricUnitTangent.vec p)| ≤ max R 0 := by
       intro p
       have h := hR (⟨t, ht⟩, p) (mem_univ _)
       rw [Real.norm_eq_abs] at h
@@ -115,4 +119,4 @@ theorem exists_inner_time_deriv_bound [CompactSpace M] [T2Space M]
   exact (hbound t ht x w).trans
     ((mul_le_mul_of_nonneg_left hqle (le_max_right R 0)).trans_eq (by ring))
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn

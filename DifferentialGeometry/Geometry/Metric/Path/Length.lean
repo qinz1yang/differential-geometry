@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Path.Regularity
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Topology.Manifold.Path.Regularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,7 +33,7 @@ theorem riemannianELength_refl
   have hzero : ‖(0 : TangentSpace I x)‖ₑ = 0 := by
     calc
       _ = ‖(0 : Real) • (0 : TangentSpace I x)‖ₑ := by rw [zero_smul]
-      _ = ‖(0 : Real)‖ₑ * ‖(0 : TangentSpace I x)‖ₑ := enorm_smul _ _
+      _ = ‖(0 : Real)‖ₑ * ‖(0 : TangentSpace I x)‖ₑ := eNorm_smul _ _
       _ = 0 := by simp
   simp only [mfderiv_const, zero_apply, hzero,
     MeasureTheory.lintegral_zero]

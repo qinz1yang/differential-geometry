@@ -1,16 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Invariance
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -18,87 +19,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private theorem metricDerivNorm_restrict_open
-    (A B gRef : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
-    (a : ℕ) (x : U) :
-    metricDerivNorm (I := I) a (A.restrictOpen U) (B.restrictOpen U)
-      (gRef.restrictOpen U) x = metricDerivNorm (I := I) a A B gRef (x : M) := by
-  let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-  let _ : IsManifold I 2 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-  let _ : IsManifold I 1 U := IsManifold.of_le (I := I) (M := U) (n := ∞) (by decide)
-  let _ : IsManifold I 2 U := IsManifold.of_le (I := I) (M := U) (n := ∞) (by decide)
-  have hcov (g : SmoothRiemannianMetric I M) :
-      metricCovDeriv (I := I) (g.restrictOpen U) (gRef.restrictOpen U) a x =
-        metricCovDeriv (I := I) g gRef a (x : M) := by
-    ext slots
-    rw [metricCovDeriv_eq_covDerivOfField, metricCovDeriv_eq_covDerivOfField]
-    exact covDerivOfField_restrictOpen (I := I) gRef U
-      (Tensor0SBundle.metricTensorField (I := I) (g.restrictOpen U))
-      (Tensor0SBundle.metricTensorField (I := I) g)
-      (by intro y v; rfl) a x slots
-  have hdiff : metricDiffCovDerivAt (I := I) a (A.restrictOpen U) (B.restrictOpen U)
-      (gRef.restrictOpen U) x = metricDiffCovDerivAt (I := I) a A B gRef (x : M) := by
-    unfold metricDiffCovDerivAt
-    rw [hcov A, hcov B]
-    rfl
-  unfold metricDerivNorm
-  rw [hdiff]
-  exact congrArg Real.sqrt
-    (Tensor0SBundle.normSq0S_restrictOpen_apply (I := I) gRef U (a + 2) x _)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private theorem metricDerivNorm_eq_of_partialDiffeomorph_inner
-    (Phi : PartialDiffeomorph I J M N ∞) {U : TopologicalSpace.Opens M}
-    [SigmaCompactSpace U] (hU : (U : Set M) ⊆ Phi.source)
-    (gk gInf gRef : SmoothRiemannianMetric J N)
-    (Gk GInf GRef : SmoothRiemannianMetric I U)
-    (hk : ∀ (y : U) (v w : TangentSpace I y),
-      Gk.inner y v w = gk.inner (Phi (y : M))
-        (mfderiv I J Phi (y : M) v) (mfderiv I J Phi (y : M) w))
-    (hInf : ∀ (y : U) (v w : TangentSpace I y),
-      GInf.inner y v w = gInf.inner (Phi (y : M))
-        (mfderiv I J Phi (y : M) v) (mfderiv I J Phi (y : M) w))
-    (hRef : ∀ (y : U) (v w : TangentSpace I y),
-      GRef.inner y v w = gRef.inner (Phi (y : M))
-        (mfderiv I J Phi (y : M) v) (mfderiv I J Phi (y : M) w))
-    (a : ℕ) (x : U) :
-    metricDerivNorm (I := I) a Gk GInf GRef x =
-      metricDerivNorm (I := J) a gk gInf gRef (Phi (x : M)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
-  let V : TopologicalSpace.Opens N :=
-    ⟨(Phi : M → N) '' (U : Set M), image_opens_isOpen Phi hU⟩
-  let D : U ≃ₘ⟮I, J⟯ V := PartialDiffeomorph.toOpensDiffeo Phi hU
-  let _ : IsManifold I 1 U := IsManifold.of_le (I := I) (M := U) (n := ∞) (by decide)
-  let _ : IsManifold I 2 U := IsManifold.of_le (I := I) (M := U) (n := ∞) (by decide)
-  let _ : IsManifold J 1 V := IsManifold.of_le (I := J) (M := V) (n := ∞) (by decide)
-  let _ : IsManifold J 2 V := IsManifold.of_le (I := J) (M := V) (n := ∞) (by decide)
-  have hmetric (A : SmoothRiemannianMetric I U) (g : SmoothRiemannianMetric J N)
-      (h : ∀ (y : U) (v w : TangentSpace I y),
-        A.inner y v w = g.inner (Phi (y : M))
-          (mfderiv I J Phi (y : M) v) (mfderiv I J Phi (y : M) w)) :
-      A = Diffeomorph.pullbackMetricCross (g.restrictOpen V) D := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro y v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner]
-    change A.inner y v w = g.inner (Phi (y : M))
-      (mfderiv I J (PartialDiffeomorph.toOpensDiffeo Phi hU) y v)
-      (mfderiv I J (PartialDiffeomorph.toOpensDiffeo Phi hU) y w)
-    rw [PartialDiffeomorph.mfderiv_toOpensDiffeo, PartialDiffeomorph.mfderiv_toOpensDiffeo]
-    exact h y v w
-  rw [hmetric Gk gk hk, hmetric GInf gInf hInf, hmetric GRef gRef hRef]
-  exact (metricDerivNorm_pullbackCross (I := I) (J := J)
-    (gk.restrictOpen V) (gInf.restrictOpen V) (gRef.restrictOpen V) D a x).trans
-      (metricDerivNorm_restrict_open (I := J) gk gInf gRef V a (D x))
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 
-end DifferentialGeometry.CheegerGromovCompactness
-
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm
 open Set Filter
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -132,14 +62,14 @@ theorem metricDerivNorm_relative_pullback
       metricDerivNorm (I := I) a GΨ GΦ GΦ x := by
   let W : TopologicalSpace.Opens M :=
     ⟨(Φ : Q → M) '' (U : Set Q), image_opens_isOpen Φ hΦ⟩
-  let e : Diffeomorph I J U W (∞ : WithTop ℕ∞) := PartialDiffeomorph.toOpensDiffeo Φ hΦ
-  let AΦ : SmoothRiemannianMetric I U := Diffeomorph.pullbackMetricCross (A.restrictOpen W) e
+  let e : Diffeomorph I J U W (∞ : WithTop ℕ∞) := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hΦ
+  let AΦ : SmoothRiemannianMetric I U := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (A.restrictOpen W) e
   have hAΦ : ∀ (z : U) (v w : TangentSpace I z),
       AΦ.inner z v w = A.inner ((Φ : Q → M) z)
         (mfderiv I J (Φ : Q → M) (z : Q) v) (mfderiv I J (Φ : Q → M) (z : Q) w) := by
     intro z v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo, PartialDiffeomorph.mfderiv_toOpensDiffeo]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo, DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo]
     rfl
   have hinner : ∀ᶠ z : U in nhds x, ∀ v w : TangentSpace I z,
       AΦ.inner z v w = GΨ.inner z v w := by
@@ -176,7 +106,7 @@ theorem metricDerivNorm_relative_pullback
   have heqnorm : metricDerivNorm (I := I) a AΦ GΦ GΦ x =
       metricDerivNorm (I := I) a GΨ GΦ GΦ x :=
     metricDerivNorm_eq_of_metric_eventuallyEq (I := I) a AΦ GΨ GΦ GΦ x hinner
-  have hnorm := metricDerivNorm_eq_of_partialDiffeomorph_inner Φ hΦ A g g AΦ GΦ GΦ hAΦ hGΦ hGΦ a x
+  have hnorm := Invariance.metricDerivNorm_eq_of_partialDiffeomorph_inner_of_sigmaCompact Φ hΦ A g g AΦ GΦ GΦ hAΦ hGΦ hGΦ a x
   exact hnorm.symm.trans heqnorm
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm

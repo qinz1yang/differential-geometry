@@ -1,0 +1,23 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPositionInDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.OrientableDoubleCoverReduction
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DescentStepOrientable
+
+public section
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+theorem spherical_shell_contains_separating_pl_sphere : SphericalShellContainsSeparatingPLSphere :=
+  spherical_shell_contains_separating_pl_sphere_of_general_position_buffered_and_descent generalPositionInDoubleBuffered
+    descentStepOrientableStatement
+
+theorem bicollared_nested_cells_contain_pl_ball : BicollaredNestedCellsContainPLBall :=
+  bicollared_nested_cells_contain_pl_ball_of_spherical_shell spherical_shell_contains_separating_pl_sphere
+
+end DifferentialGeometry.Topology.PiecewiseLinear

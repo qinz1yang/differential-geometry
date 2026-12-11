@@ -3,12 +3,16 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCoreBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleHomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
+
+public section
 
 open Set Topology
 
@@ -18,7 +22,7 @@ open Classical in
 theorem carriesFundamentalGroupOnto_derivedNeighborhood
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] (hLK : L.faces ⊆ K.faces) :
-    CarriesFundamentalGroupOnto L.space (derivedNeighborhood K L).space := by
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto L.space (derivedNeighborhood K L).space := by
   classical
   have hsub := subcomplex_space_subset_derivedNeighborhood hLK
   let H := derivedNeighborhoodHomotopyEquiv hLK
@@ -49,12 +53,12 @@ theorem IsPLSphere.not_isPLBall_between_derivedNeighborhood
   have hc := carriesFundamentalGroupOnto_derivedNeighborhood hLK
   obtain ⟨b, hb⟩ := hL.isConnected.nonempty
   have hNsc : SimplyConnectedSpace N := by
-    refine (simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hc.1 hb⟩ : N)).mpr ?_
+    refine (DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one (⟨b, hc.1 hb⟩ : N)).mpr ?_
     intro g
     obtain ⟨a, rfl⟩ := hc.2 hc.1 ⟨b, hb⟩ g
     let iLD : C(L.space, D) := ⟨inclusion hLD, continuous_inclusion hLD⟩
     let iDN : C(D, N) := ⟨inclusion hDN, continuous_inclusion hDN⟩
-    have he := DFunLike.congr_fun (fundamentalGroup_map_continuousMap_comp
+    have he := DFunLike.congr_fun (fundamentalGroup_map_comp
       iLD iDN ⟨b, hb⟩) a
     rw [MonoidHom.comp_apply, Subsingleton.elim (FundamentalGroup.map iLD _ a) 1,
       map_one] at he

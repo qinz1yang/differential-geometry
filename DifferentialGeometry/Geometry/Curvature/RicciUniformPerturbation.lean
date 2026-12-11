@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Curvature.RicciTraceEstimate
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciTraceEstimate
+public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 
 namespace DifferentialGeometry.Geometry.Curvature
 

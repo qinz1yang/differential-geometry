@@ -1,19 +1,23 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+public section
 
 noncomputable section
 
 open Matrix
 open scoped Matrix BigOperators
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Jacobian
+
+
 
 section Jacobi
 
@@ -203,14 +207,6 @@ theorem hasDerivAt_det_eq_trace_adjugate_mul
   rw [perm_sum_eq_trace_adjugate_mul (n := n) (G t) G'] at h
   exact h
 
-lemma adjugate_eq_det_smul_inv
-    {A : Matrix n n ℝ} (h : IsUnit A.det) :
-    adjugate A = A.det • A⁻¹ := by
-  rw [Matrix.inv_def]
-  rw [smul_smul]
-  rw [Ring.mul_inverse_cancel _ h]
-  rw [one_smul]
-
 theorem hasDerivAt_det_eq_det_mul_trace_inv_mul
     (G : ℝ → Matrix n n ℝ) (G' : Matrix n n ℝ) (t : ℝ)
     (hG : ∀ i j, HasDerivAt (fun t => G t i j) (G' i j) t)
@@ -218,7 +214,7 @@ theorem hasDerivAt_det_eq_det_mul_trace_inv_mul
     HasDerivAt (fun t => (G t).det)
       ((G t).det * trace ((G t)⁻¹ * G')) t := by
   have h := hasDerivAt_det_eq_trace_adjugate_mul (n := n) G G' t hG
-  have hadj := adjugate_eq_det_smul_inv (n := n) (A := G t) hunit
+  have hadj : adjugate (G t) = (G t).det • (G t)⁻¹ := by rw [Matrix.inv_def, smul_smul, Ring.mul_inverse_cancel _ hunit, one_smul]
   have hrewrite : trace (adjugate (G t) * G') = (G t).det * trace ((G t)⁻¹ * G') := by
     rw [hadj]
     rw [Matrix.smul_mul]
@@ -273,6 +269,6 @@ theorem hasDerivAt_sqrt_det_eq_half_trace_inv_mul
 
 end Jacobi
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Jacobian

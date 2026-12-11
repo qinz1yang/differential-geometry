@@ -1,9 +1,16 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatNirenbergEnergy
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalDivergence
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSecondDerivative
-import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSecondDerivative
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatNirenbergEnergy
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalDivergence
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+import all Mathlib.MeasureTheory.Function.L2Space
+
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,10 +19,9 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -30,8 +36,8 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_local_second_weak_derivative_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -40,14 +46,14 @@ theorem exists_local_second_weak_derivative_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (hΩ₀ : IsOpen Ω₀) (hΩ₀c : IsCompact (closure Ω₀)) (hΩ₀Ω : closure Ω₀ ⊆ Ω)
     {a b : ℝ} (ha : 0 < a) (hb : b < T)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
@@ -108,8 +114,8 @@ theorem exists_local_second_weak_derivative_of_heat_timeH1
       (fun z hz => hηone z (Metric.self_subset_cthickening _ (subset_closure hz))) hδ hroom hbound
 
 theorem exists_local_lp_divergence_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -118,14 +124,14 @@ theorem exists_local_lp_divergence_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (α : M) {Ω Ω₀ : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω)
     {a b : ℝ} (ha : 0 < a) (hb : b < T)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
@@ -136,7 +142,7 @@ theorem exists_local_lp_divergence_of_heat_timeH1
           inner ℝ (f t) (H1ComplDirichletToLp q z)) :
     let μ := (timeMeasure T).restrict (Icc a b)
     let A := fun i j (p : ℝ × EuStd) =>
-      Laplacian.MetricExtension.weightedInvGramOnEuclid (I := I_hs) (g p.1) α i j p.2
+      Analysis.Elliptic.weightedInvGramOnEuclid (I := I_hs) (g p.1) α i j p.2
     let V := fun i => dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs (timeMeasure T) i u
     ∃ F : Lp ℝ 2 (μ.prod (volume.restrict Ω₀)),
       ∀ (φ : ℝ × EuStd → ℝ), ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
@@ -155,8 +161,8 @@ theorem exists_local_lp_divergence_of_heat_timeH1
   exact ⟨F, hF⟩
 
 theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    {D : TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (q : SmoothRiemannianMetric I_hs M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
@@ -165,13 +171,13 @@ theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
         (g t).inner x w w ≤ Cg * q.inner x w w)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q)
+      Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+        Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)
     (α : M) {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
     {a b : ℝ} (ha : 0 < a) (hb : b < T)
     (u : timeL2 (H1ComplDirichlet q) T)
-    (f : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
+    (f : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T)
     (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
     (hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (H1ComplDirichletToLp q (u t)) (H1ComplDirichletToLp q z))
@@ -184,7 +190,7 @@ theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
     (hηs : tsupport η ⊆ Ω) (k : Fin (Module.finrank ℝ EuN)) :
     ∃ v : Lp (H1ComplDirichlet q) 2 ((timeMeasure T).restrict (Icc a b)),
       ∀ᵐ t ∂(timeMeasure T).restrict (Icc a b),
-        (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
+        (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q]
           Sobolev.Chart.chartPullback I_hs α
             (fun z => η z * dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) z) := by
   let μ := (timeMeasure T).restrict (Icc a b)
@@ -203,22 +209,32 @@ theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
   have hPae : ∀ᵐ t ∂μ, (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
       (A (u t) : EuStd → ℝ) := by
     filter_upwards [A.coeFn_compLpL uμ, MemLp.coeFn_toLp ((Lp.memLp u).mono_measure hμle)] with t ht hu_t
-    rw [show P t = A (uμ t) from ht, hu_t]
+    have h1 : (P t : EuStd → ℝ) = (A (uμ t) : EuStd → ℝ) :=
+      congrArg (fun x : Lp ℝ 2 (volume.restrict Ω₀) => (x : EuStd → ℝ)) ht
+    have h2 : (A (uμ t) : EuStd → ℝ) = (A (u t) : EuStd → ℝ) :=
+      congrArg (fun x : H1ComplDirichlet q => (A x : EuStd → ℝ)) hu_t
+    exact Eventually.of_forall (congrFun (h1.trans h2))
   have hgrad (t : ℝ) :
       (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
         dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k (u t) :=
     dirichletLocalWeakPartialLp_restrict_ae q α hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀s hsub k (u t)
-  have hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i (fun z => W i (t,z)) (P t) Ω₀ := by
+  let H := Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) P
+  have hH : ∀ᵐ t ∂μ, (fun z => H (t, z)) =ᵐ[volume.restrict Ω₀] (P t : EuStd → ℝ) :=
+    Lp.uncurry_coeFn (𝕜 := ℝ) (by norm_num) P
+  have hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
+      (fun z => W i (t, z)) (fun z => H (t, z)) Ω₀ := by
     intro i
-    filter_upwards [hdv k i, hPae] with t ht hp
-    exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-      hΩ₀ i ((hgrad t).trans hp.symm) ht
-  obtain ⟨v, hv⟩ := exists_lp_h1ComplDirichlet_chartPullback_mul_of_weak_partials
-    q α hΩ₀ hΩ₀c hΩ₀s hη hηc hKΩ₀ P W hweak
+    filter_upwards [hdv k i, hPae, hH] with t ht hp hHt
+    exact DeGiorgi.HasWeakPartialDeriv.congr_ae
+      (DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
+        i ((hgrad t).trans hp.symm) ht) hHt.symm Filter.EventuallyEq.rfl
+  obtain ⟨v, hv⟩ := exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
+    q α hΩ₀ hΩ₀c hΩ₀s hη hηc hKΩ₀ H W hweak
   refine ⟨v, ?_⟩
-  filter_upwards [hv, hPae] with t ht hp
-  have hfg : (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
-      dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) := hp.trans (hgrad t).symm
+  filter_upwards [hv, hPae, hH] with t ht hp hHt
+  have hfg : (fun z => H (t, z)) =ᵐ[volume.restrict Ω₀]
+      dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) :=
+    hHt.trans (hp.trans (hgrad t).symm)
   have hall := (ae_restrict_iff' hΩ₀.measurableSet).mp hfg
   apply ht.trans
   apply DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback_ae_eq_of_ae_eq q α
@@ -228,10 +244,33 @@ theorem exists_lp_h1_gradient_chartPullback_mul_of_heat_timeH1
   · have he : η z = 0 := image_eq_zero_of_notMem_tsupport hz'
     simp [he]
 
+private theorem eventually_eq_add_of_eventuallyEq
+    {ι B Z : Type*} {l : Filter ι} {P : ι → Prop}
+    (ev : B → Z → ℝ) {d : ι → Z → ℝ} {e : ∀ t, P t → Z → ℝ}
+    {b b' : ι → B}
+    (hd : ∀ᶠ t in l, ∀ ht : P t, ∀ z, d t z = e t ht z + ev (b t) z)
+    (hb : b =ᶠ[l] b') :
+    ∀ᶠ t in l, ∀ ht : P t, ∀ z, d t z = e t ht z + ev (b' t) z :=
+  (hd.and hb).mono fun t ht hp z =>
+    (ht.1 hp z).trans (congrArg (fun x => e t hp z + ev x z) ht.2)
+
+private theorem eventually_eq_add_inner_sub
+    {ι X Z : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    {l : Filter ι} {P : ι → Prop} (J : Z → X)
+    {d : ι → Z → ℝ} {e : ∀ t, P t → Z → ℝ} {f₀ A f : ι → X}
+    (hd : ∀ᶠ t in l, ∀ ht : P t, ∀ z,
+      d t z = e t ht z - inner ℝ (A t) (J z) + inner ℝ (f₀ t) (J z))
+    (hf : f =ᶠ[l] fun t => f₀ t - A t) :
+    ∀ᶠ t in l, ∀ ht : P t, ∀ z, d t z = e t ht z + inner ℝ (f t) (J z) := by
+  refine (hd.and hf).mono ?_
+  intro t ht hp z
+  rw [ht.1 hp z, ht.2, inner_sub_left]
+  exact (sub_add_eq_add_sub _ _ _).trans (add_sub_assoc _ _ _)
+
 theorem exists_local_dirichlet_heat_solution_with_interior_h2
-    {D : RealTimeInterval}
+    {D : TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I_hs M}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D g)
     (h0reg : (0 : ℝ) ∈ D.regular)
     (a : ℝ → C^∞⟮I_hs, M; ℝ⟯)
     (ha : ContinuousOn (fun p : ℝ × M => a p.1 p.2)
@@ -244,13 +283,13 @@ theorem exists_local_dirichlet_heat_solution_with_interior_h2
           (g t).inner x w w ≤ Cg * q.inner x w w,
       ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
       ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-        riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
-          Cv • riemannianVolumeMeasure (I := I_hs) (M := M) q,
-      ∀ (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
-        (f₀ : timeL2 (Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) T),
+        Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (g t) ≤
+          Cv • Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q,
+      ∀ (u₀ : Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
+        (f₀ : timeL2 (Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) T),
         ∃ (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
           (V : timeL2 (H1ComplDirichlet q) T)
-          (U : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)),
+          (U : ℝ → Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)),
           ContinuousOn U (Icc (0 : ℝ) T) ∧ U 0 = u₀ ∧
           (fun t => H1ComplDirichletToLp q (V t)) =ᵐ[timeMeasure T] U ∧
           (∀ t ∈ Icc (0 : ℝ) T, ∀ v : H1ComplDirichlet q,
@@ -260,7 +299,7 @@ theorem exists_local_dirichlet_heat_solution_with_interior_h2
               dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
                 hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (V t)
                 (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) v) -
-              inner ℝ (Laplacian.smoothMulLp q (a t) (U t)) (H1ComplDirichletToLp q v) +
+              inner ℝ (Elliptic.Regularity.SmoothScalar.smoothMulLp q (a t) (U t)) (H1ComplDirichletToLp q v) +
                 inner ℝ (f₀ t) (H1ComplDirichletToLp q v)) ∧
           ∀ (α : M) (Ω Ω₀ : Set EuStd) (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
             (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target),
@@ -280,7 +319,7 @@ theorem exists_local_dirichlet_heat_solution_with_interior_h2
   refine ⟨T, hT, hreg, Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, ?_⟩
   intro u₀ f₀
   let J := H1ComplDirichletToLp q
-  let Q : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q) →L[ℝ]
+  let Q : Lp ℝ 2 (Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q) →L[ℝ]
       H1ComplDirichlet q →L[ℝ] ℝ := (ContinuousLinearMap.precomp ℝ J).comp (innerSL ℝ)
   let β := Q.compLpL 2 (timeMeasure T) f₀
   obtain ⟨w, V, U, hcont, hinit, hfield, hpoint, heq⟩ := hsol u₀ β
@@ -289,33 +328,26 @@ theorem exists_local_dirichlet_heat_solution_with_interior_h2
       w.deriv t v = dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (V t)
         (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) v) -
-        inner ℝ (Laplacian.smoothMulLp q (a t) (U t)) (J v) + inner ℝ (f₀ t) (J v) := by
-    filter_upwards [heq, hβ] with t ht hβt
-    intro htm v
-    rw [ht htm v, hβt]
-    rfl
-  let A := fun t => Laplacian.smoothMulLp q (a t) (U t)
+        inner ℝ (Elliptic.Regularity.SmoothScalar.smoothMulLp q (a t) (U t)) (J v) + inner ℝ (f₀ t) (J v) := by
+    have h := eventually_eq_add_of_eventuallyEq
+      (fun (b : H1ComplDirichlet q →L[ℝ] ℝ) z => b z) heq hβ
+    exact h
+  let A := fun t => Elliptic.Regularity.SmoothScalar.smoothMulLp q (a t) (U t)
   have hA : MemLp A 2 (timeMeasure T) := memLp_of_continuousOn
-    (Laplacian.continuousOn_smoothMulLp_apply q a (ha.mono (prod_mono hreg Subset.rfl)) hcont)
+    (Elliptic.Regularity.SmoothScalar.continuousOn_smoothMulLp_apply q a (ha.mono (_root_.Set.prod_mono hreg Subset.rfl)) hcont)
   let f := f₀ - hA.toLp A
   have hf : ∀ᵐ t ∂timeMeasure T, f t = f₀ t - A t := by
-    filter_upwards [Lp.coeFn_sub f₀ (hA.toLp A), hA.coeFn_toLp] with t ht hAt
-    rw [ht, Pi.sub_apply, hAt]
+    exact (Lp.coeFn_sub f₀ (hA.toLp A)).trans (Filter.EventuallyEq.rfl.sub hA.coeFn_toLp)
   have hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (J (V t)) (J z) := by
-    filter_upwards [ae_restrict_mem measurableSet_Icc, hfield] with t ht hft
-    intro z
-    rw [hpoint t ht z, hft]
+    exact ((ae_restrict_mem measurableSet_Icc).and hfield).mono fun t ht z =>
+      (hpoint t ht.1 z).trans (congrArg (fun r => inner ℝ r (J z)) ht.2.symm)
   have hwderiv : ∀ᵐ t ∂timeMeasure T, ∀ ht : t ∈ Icc (0 : ℝ) T, ∀ z,
       w.deriv t z = dirichletWeakFormCompl (g t) 0 0 0 (by intro x; simp)
         hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) (V t)
         (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (g t) q) z) +
           inner ℝ (f t) (J z) := by
-    filter_upwards [heq', hf] with t ht hft
-    intro htm z
-    rw [ht htm z, hft, inner_sub_left]
-    change _ - inner ℝ (A t) (J z) + inner ℝ (f₀ t) (J z) = _
-    ring
+    exact eventually_eq_add_inner_sub (fun z => J z) heq' hf
   refine ⟨w, V, U, hcont, hinit, hfield, hpoint, heq', ?_⟩
   intro α Ω Ω₀ hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀Ω c d hc hd
   exact exists_local_second_weak_derivative_of_heat_timeH1 hG hT.le hreg q

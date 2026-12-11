@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralDiskRecognition
+
+public section
 
 open Set Topology Metric
 

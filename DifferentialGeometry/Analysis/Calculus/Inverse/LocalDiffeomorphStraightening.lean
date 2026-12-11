@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+module
 
-noncomputable section
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+public section
+
+section
 open Set Filter Topology Metric
 open scoped ContDiff Manifold
 
@@ -27,7 +31,7 @@ theorem exists_compact_diffeomorph_realizing_germ_up_to_derivative
   have h0W : (0 : E) ∈ W := by simp [W, h0U, h0V]
   let g : E → E := fun y ↦ f (A.symm y) - f 0
   have hg : ContDiffOn ℝ ∞ g W :=
-    (hf.comp A.symm.contDiff.contDiffOn (fun _ hy ↦ hy.1)).sub contDiffOn_const
+    (hf.comp A.symm.contDiff.contDiffOn (fun _ hy ↦ by exact hy.1)).sub contDiffOn_const
   have hg0 : g 0 = 0 := by simp [g]
   have hd : HasFDerivAt g (ContinuousLinearMap.id ℝ E) 0 := by
     have hA' : HasFDerivAt f (A : E →L[ℝ] E) (A.symm 0) := by simpa using hA
@@ -187,7 +191,7 @@ theorem exists_diffeomorph_eq_endpoint_germs
   obtain ⟨D₀, hm₀, hD₀, hfix₀⟩ := exists_diffeomorph_eq_germ_of_deriv_pos_at hU₀ haU hf₀ hfa hd₀ hr
   obtain ⟨D₁, hm₁, hD₁, hfix₁⟩ := exists_diffeomorph_eq_germ_of_deriv_pos_at hU₁ hbU hf₁ hfb hd₁ hr
   have hD₀a : D₀ a = a := hD₀.self_of_nhds.trans hfa
-  have hD₁b : D₁ b = b := hD₁.self_of_nhds.trans hfb
+  have : D₁ b = b := hD₁.self_of_nhds.trans hfb
   have ha : a ∉ closedBall b r := by
     rw [mem_closedBall, Real.dist_eq, abs_of_neg (sub_neg.mpr hab), not_le]
     dsimp only [r]
@@ -212,6 +216,5 @@ theorem exists_diffeomorph_eq_endpoint_germs
   refine ⟨D, hm, hg₀, hg₁, ?_⟩
   rw [D.continuous.continuousOn.image_Icc_of_monotoneOn hab.le (hm.monotone.monotoneOn _),
     hg₀.self_of_nhds.trans hfa, hg₁.self_of_nhds.trans hfb]
-
 
 end DifferentialGeometry.Analysis

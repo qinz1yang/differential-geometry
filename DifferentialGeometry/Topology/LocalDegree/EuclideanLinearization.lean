@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.LinearSphere
-import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
-import Mathlib.Algebra.Group.Int.Units
+module
+
+public import Mathlib.Algebra.Group.Int.Units
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+public import DifferentialGeometry.Topology.LocalDegree.LinearSphere
+public import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalDerivativeComparison
+
+public section
 
 set_option autoImplicit false
 open Metric Set
@@ -41,7 +46,6 @@ theorem euclideanLocalDegree_eq_linear_of_hasFDerivAt
   exact (euclideanSphereDegree_eq_of_homotopy H).trans
     (congrArg euclideanSphereDegree (sphereMap_linear_eq A R ⟨R, hR, le_rfl⟩))
 
-
 theorem euclideanLocalDegree_isUnit_of_hasFDerivAt
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))
     (hs : s ∈ 𝓝 x) (hf : ContinuousOn f s) (hz : f x = 0)
@@ -49,7 +53,6 @@ theorem euclideanLocalDegree_isUnit_of_hasFDerivAt
     IsUnit (euclideanLocalDegree f x h) := by
   rw [euclideanLocalDegree_eq_linear_of_hasFDerivAt A hs hf hz hd h]
   exact euclideanSphereDegree_isUnit (linearSphereHomeomorph A).toHomotopyEquiv
-
 
 theorem euclideanLocalDegree_eq_one_or_neg_one_of_hasFDerivAt
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))
@@ -59,3 +62,23 @@ theorem euclideanLocalDegree_eq_one_or_neg_one_of_hasFDerivAt
   Int.isUnit_iff.mp (euclideanLocalDegree_isUnit_of_hasFDerivAt A hs hf hz hd h)
 
 end DifferentialGeometry.LocalDegree
+
+namespace DifferentialGeometry.Topology
+
+universe u
+
+theorem relativeHomologyMap_eq_linear_of_hasFDerivAt
+    {E F : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E → F) (hfc : Continuous f) (A : E ≃L[ℝ] F)
+    (hf : HasFDerivAt f (A : E →L[ℝ] F) 0) (h0 : f 0 = 0)
+    (hpair : MapsTo f ({0}ᶜ : Set E) ({0}ᶜ : Set F)) :
+    integralRelativeHomologyMap (Module.finrank ℝ E) (⟨f, hfc⟩ : C(E, F)) hpair =
+      integralRelativeHomologyMap (Module.finrank ℝ E) (⟨A, A.continuous⟩ : C(E, F))
+        (show MapsTo (A : E → F) ({0}ᶜ : Set E) ({0}ᶜ : Set F) from by
+          intro x hx h
+          exact hx (A.injective (h.trans (map_zero A).symm))) :=
+  integralRelativeHomologyMap_eq_derivative (⟨f, hfc⟩ : C(E, F)) A h0 hf hpair
+    (Module.finrank ℝ E)
+
+end DifferentialGeometry.Topology

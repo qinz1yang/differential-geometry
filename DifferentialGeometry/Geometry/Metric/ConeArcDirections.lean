@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
+module
+
+public import DifferentialGeometry.Geometry.Metric.EuclideanCone
+
+public section
 
 set_option autoImplicit false
 
@@ -18,10 +22,15 @@ theorem dist_eq_of_dist_mk_sq_eq {r : ℝ≥0} (hr : 0 < (r : ℝ))
   have hs := coneDistance_sq (x := ((r : ℝ), a)) (y := ((r : ℝ), b)) hr.le hr.le
   rw [min_eq_right hab] at hs
   rw [dist_mk] at hd
-  have he : (2 * (r : ℝ) ^ 2) * (Real.cos (dist a b) - Real.cos θ) = 0 := by
-    nlinarith only [hs, hd]
-  have hc : Real.cos (dist a b) = Real.cos θ :=
-    sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_left (by positivity))
+  have hs' : coneDistance ((r : ℝ), a) ((r : ℝ), b) ^ 2 =
+      2 * (r : ℝ) ^ 2 * (1 - Real.cos (dist a b)) := by
+    rw [hs]
+    ring
+  have hA : (2 * (r : ℝ) ^ 2) ≠ 0 := by positivity
+  have hcos : 1 - Real.cos (dist a b) = 1 - Real.cos θ :=
+    mul_left_cancel₀ hA (hs'.symm.trans hd)
+  have hc : Real.cos (dist a b) = Real.cos θ := by
+    linarith
   exact Real.strictAntiOn_cos.injOn ⟨dist_nonneg, hab⟩ hθ hc
 
 theorem exists_base_segment_of_cone_arc (hdiam : ∀ a b : Y, dist a b ≤ Real.pi)
@@ -49,12 +58,13 @@ theorem exists_base_segment_of_cone_arc (hdiam : ∀ a b : Y, dist a b ≤ Real.
   choose g hg using hex
   have hi : Function.Injective (mk r : Y → EuclideanCone Y) := by
     intro u v huv
-    rw [mk_pos hr, mk_pos hr] at huv
+    rw [show mk r u = some (⟨r, hr⟩, u) from dite_eq_left hr,
+      show mk r v = some (⟨r, hr⟩, v) from dite_eq_left hr] at huv
     exact congrArg Prod.snd (Option.some.inj huv)
   have hdist : ∀ s t, dist (g s) (g t) = dist a b * dist s t := by
     intro s t
     apply dist_eq_of_dist_mk_sq_eq hr (hdiam _ _)
-    · refine ⟨by positivity, ?_⟩
+    · refine ⟨mul_nonneg dist_nonneg dist_nonneg, ?_⟩
       have hst : dist s t ≤ (1 : ℝ) := by
         rw [Subtype.dist_eq, Real.dist_eq, abs_le]
         constructor <;> linarith [s.property.1, s.property.2, t.property.1, t.property.2]

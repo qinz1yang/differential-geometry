@@ -1,20 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi.Defs
+
+public section
 
 
 set_option autoImplicit false
@@ -23,8 +13,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Topology Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open scoped _root_.Topology Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -37,10 +27,9 @@ private theorem mdifferentiableAt_tangentConstAt_of_mem
     (x₀ : M) (v : TangentSpace I x₀) {p : M}
     (hp : p ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     MDiffAt
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (q : M) -> TangentSpace I q)) p := by
-  unfold DifferentialGeometry.Geometry.Connection.tangentConstAt
-  exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+  exact Connection.TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
     (𝕜 := Real) (I := I) (x₀ := x₀) (p := p)
     ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) hp
 
@@ -48,7 +37,7 @@ omit [FiniteDimensional ℝ E] in
 private theorem contMDiffAt_tangentConstAt_self_minTwo
     (x₀ : M) (v : TangentSpace I x₀) :
     ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+      (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
         (p : M) -> TangentSpace I p)) x₀ := by
   let e := trivializationAt E (TangentSpace I) x₀
   have hx : x₀ ∈ e.baseSet :=
@@ -62,224 +51,14 @@ private theorem contMDiffAt_tangentConstAt_self_minTwo
     exact (inferInstance : IsManifold I 3 M)
   have h_on :
       ContMDiffOn I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-        (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
+        (T% (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
           (p : M) -> TangentSpace I p)) e.baseSet := by
-    simpa [e, DifferentialGeometry.Geometry.Connection.tangentConstAt] using
-      (TensorLieDeriv.tangentConstInChart_contMDiffOn_baseSet
+    simpa [e] using
+      (Connection.TensorNabla.tangentConstInChart_contMDiffOn_baseSet
         (𝕜 := Real) (I := I) (M := M)
         (n := (2 : ℕ∞)) x₀
         ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v))
   exact (h_on x₀ hx).contMDiffAt (e.open_baseSet.mem_nhds hx)
-
-private theorem contMDiffAt_tangentConstAt_mlieBracket_self_one
-    (x₀ : M) (v w : TangentSpace I x₀) :
-    ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : ℕ∞)
-      (T% (VectorField.mlieBracket I
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ w))) x₀ := by
-  have hv : ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v :
-        (p : M) -> TangentSpace I p)) x₀ :=
-    contMDiffAt_tangentConstAt_self_minTwo (I := I) x₀ v
-  have hw : ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
-      (T% (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ w :
-        (p : M) -> TangentSpace I p)) x₀ :=
-    contMDiffAt_tangentConstAt_self_minTwo (I := I) x₀ w
-  have : IsManifold I (minSmoothness Real 2) M := by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact (inferInstance : IsManifold I 2 M)
-  have : IsManifold I (((2 : ℕ∞) : WithTop ℕ∞) + 1) M := by
-    change IsManifold I (3 : WithTop ℕ∞) M
-    exact (inferInstance : IsManifold I 3 M)
-  exact
-    ContMDiffAt.mlieBracket_vectorField (I := I) (m := (1 : ℕ∞))
-      (n := (2 : ℕ∞)) hv hw (by
-        rw [minSmoothness_of_isRCLikeNormedField]
-        norm_num)
-
-private theorem mdifferentiableAt_tangentConstAt_mlieBracket_self
-    (x₀ : M) (v w : TangentSpace I x₀) :
-    MDiffAt (T% (VectorField.mlieBracket I
-      (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ v)
-      (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x₀ w))) x₀ :=
-  (contMDiffAt_tangentConstAt_mlieBracket_self_one (I := I) x₀ v w).mdifferentiableAt
-    (by norm_num : ((1 : ℕ∞) : WithTop ℕ∞) ≠ 0)
-
-private theorem tangentConst_torsion_derivative_eq_add
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (1 : WithTop ℕ∞))
-    (htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I) cov)
-    (x : M) (A B C : TangentSpace I x) :
-    (cov (fun p : M =>
-        (cov (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B) p)
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A p)) x)
-      (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C x) =
-      (cov (fun p : M =>
-          (cov (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A) p)
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B p)) x)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C x) +
-        (cov (VectorField.mlieBracket I
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A)
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B)) x)
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C x) := by
-  let Ac : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x A
-  let Bc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x B
-  let Cc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x C
-  let ABc : (p : M) -> TangentSpace I p := fun p => (cov Bc p) (Ac p)
-  let BAc : (p : M) -> TangentSpace I p := fun p => (cov Ac p) (Bc p)
-  let BrAB : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Ac Bc
-  have hAB : MDiffAt (T% ABc) x := by
-    have h := CovariantDerivative.tangentConst_cov_mdiffAt
-      (𝕜 := Real) (I := I) cov hcov (x := x) (v := A) (w := B)
-    change MDiffAt (T% ABc) x at h
-    exact h
-  have hBA : MDiffAt (T% BAc) x := by
-    have h := CovariantDerivative.tangentConst_cov_mdiffAt
-      (𝕜 := Real) (I := I) cov hcov (x := x) (v := B) (w := A)
-    change MDiffAt (T% BAc) x at h
-    exact h
-  have hBr : MDiffAt (T% BrAB) x := by
-    simpa [BrAB, Ac, Bc] using
-      mdifferentiableAt_tangentConstAt_mlieBracket_self (I := I) x A B
-  have hsum : MDiffAt (T% (BAc + BrAB)) x :=
-    mdifferentiableAt_add_section hBA hBr
-  have heq : ABc =ᶠ[𝓝 x] BAc + BrAB := by
-    let e := trivializationAt E (TangentSpace I) x
-    filter_upwards [e.open_baseSet.mem_nhds
-      (mem_baseSet_trivializationAt E (TangentSpace I) x)] with p hp
-    have hAp : MDiffAt (T% Ac) p := by
-      simpa [Ac] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x A
-        (by simpa [e] using hp)
-    have hBp : MDiffAt (T% Bc) p := by
-      simpa [Bc] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x B
-        (by simpa [e] using hp)
-    have hzero :=
-      congrArg
-        (fun T : TangentSpace I p →L[Real] TangentSpace I p →L[Real] TangentSpace I p =>
-          T (Ac p) (Bc p))
-        (htf p)
-    change cov.torsion p (Ac p) (Bc p) = 0 at hzero
-    rw [cov.torsion_apply hAp hBp] at hzero
-    have ht :
-        (cov Bc p) (Ac p) - (cov Ac p) (Bc p) =
-          VectorField.mlieBracket I Ac Bc p := by
-      exact sub_eq_zero.mp hzero
-    dsimp [ABc, BAc, BrAB] at ht ⊢
-    rw [← ht]
-    abel
-  have hcongr : cov ABc x = cov (BAc + BrAB) x :=
-    cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hAB hsum (by simp) heq
-  have happly :=
-    congrArg (fun L : TangentSpace I x →L[Real] TangentSpace I x => L (Cc x)) hcongr
-  rw [cov.isCovariantDerivativeOnUniv.add hBA hBr] at happly
-  simpa [Ac, Bc, Cc, ABc, BAc, BrAB, Pi.add_apply] using happly
-
-private theorem tangentConst_torsion_bracket_eq_add
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I) cov)
-    (x : M) (A B C : TangentSpace I x) :
-    (cov (VectorField.mlieBracket I
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B)) x)
-      (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C x) =
-      (cov (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C) x)
-        ((VectorField.mlieBracket I
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A)
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B)) x) +
-        VectorField.mlieBracket I
-          (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x C)
-          (VectorField.mlieBracket I
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x A)
-            (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x B)) x := by
-  let Ac : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x A
-  let Bc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x B
-  let Cc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x C
-  let BrAB : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Ac Bc
-  have hC : MDiffAt (T% Cc) x := by
-    simpa [Cc] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x C
-      (mem_baseSet_trivializationAt E (TangentSpace I) x)
-  have hBr : MDiffAt (T% BrAB) x := by
-    simpa [BrAB, Ac, Bc] using
-      mdifferentiableAt_tangentConstAt_mlieBracket_self (I := I) x A B
-  have hzero :=
-    congrArg
-      (fun T : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x =>
-        T (Cc x) (BrAB x))
-      (htf x)
-  change cov.torsion x (Cc x) (BrAB x) = 0 at hzero
-  rw [cov.torsion_apply hC hBr] at hzero
-  have ht :
-      (cov BrAB x) (Cc x) - (cov Cc x) (BrAB x) =
-        VectorField.mlieBracket I Cc BrAB x := by
-    exact sub_eq_zero.mp hzero
-  simpa [Ac, Bc, Cc, BrAB] using (sub_eq_iff_eq_add.mp ht).trans (by abel)
-
-private theorem tangentConst_mlieBracket_jacobi_cyclic
-    (x : M) (X Y Z : TangentSpace I x) :
-    let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-      (I := I) x X
-    let Yc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-      (I := I) x Y
-    let Zc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-      (I := I) x Z
-    let BrYZ : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Yc Zc
-    let BrZX : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Zc Xc
-    let BrXY : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Xc Yc
-    VectorField.mlieBracket I Xc BrYZ x +
-      VectorField.mlieBracket I Yc BrZX x +
-        VectorField.mlieBracket I Zc BrXY x = 0 := by
-  let Xc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x X
-  let Yc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x Y
-  let Zc : (p : M) -> TangentSpace I p := DifferentialGeometry.Geometry.Connection.tangentConstAt
-    (I := I) x Z
-  let BrYZ : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Yc Zc
-  let BrZX : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Zc Xc
-  let BrXY : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Xc Yc
-  have : IsManifold I (minSmoothness Real 3) M := by
-    rw [minSmoothness_of_isRCLikeNormedField]
-    exact (inferInstance : IsManifold I 3 M)
-  have h0 :
-      VectorField.mlieBracket I Xc BrYZ x =
-        VectorField.mlieBracket I BrXY Zc x +
-          VectorField.mlieBracket I Yc (VectorField.mlieBracket I Xc Zc) x := by
-    simpa [Xc, Yc, Zc, BrYZ, BrXY] using
-      (VectorField.leibniz_identity_mlieBracket_apply (I := I)
-        (U := Xc) (V := Yc) (W := Zc) (x := x)
-        (by
-          simpa [Xc, minSmoothness_of_isRCLikeNormedField] using
-            contMDiffAt_tangentConstAt_self_minTwo (I := I) x X)
-        (by
-          simpa [Yc, minSmoothness_of_isRCLikeNormedField] using
-            contMDiffAt_tangentConstAt_self_minTwo (I := I) x Y)
-        (by
-          simpa [Zc, minSmoothness_of_isRCLikeNormedField] using
-            contMDiffAt_tangentConstAt_self_minTwo (I := I) x Z))
-  rw [VectorField.mlieBracket_swap_apply (I := I) (V := BrXY) (W := Zc) (x := x)] at h0
-  have hZX_mdiff : MDiffAt (T% BrZX) x := by
-    simpa [BrZX, Zc, Xc] using
-      mdifferentiableAt_tangentConstAt_mlieBracket_self (I := I) x Z X
-  have hXZ : VectorField.mlieBracket I Xc Zc = (-1 : Real) • BrZX := by
-    funext p
-    simp [BrZX, VectorField.mlieBracket_swap_apply (I := I) (V := Xc) (W := Zc) (x := p)]
-  rw [hXZ] at h0
-  rw [VectorField.mlieBracket_const_smul_right (I := I) (c := (-1 : Real))
-    (V := Yc) (W := BrZX) hZX_mdiff] at h0
-  simp only [neg_smul, one_smul] at h0
-  change
-    VectorField.mlieBracket I Xc BrYZ x +
-      VectorField.mlieBracket I Yc BrZX x +
-        VectorField.mlieBracket I Zc BrXY x = 0
-  rw [h0]
-  abel
 
 private theorem mlieBracket_jacobi_cyclic
     (X Y Z :
@@ -348,29 +127,12 @@ private theorem mlieBracket_jacobi_cyclic
   rw [h0]
   abel
 
-def vec5 {x : M} (A B C D F : TangentSpace I x) :
-    Fin 5 -> TangentSpace I x :=
-  fun i =>
-    if i = 0 then A
-    else if i = 1 then B
-    else if i = 2 then C
-    else if i = 3 then D
-    else F
-
-def FirstBianchiAt {x : M} (Rm04 : Tensor04At (I := I) (M := M) x) : Prop :=
-  ∀ X Y Z W : TangentSpace I x,
-    Rm04 (vec4 X Y Z W) + Rm04 (vec4 Y Z X W) + Rm04 (vec4 Z X Y W) = 0
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem first_bianchi {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     (h : FirstBianchiAt (I := I) Rm04)
     (X Y Z W : TangentSpace I x) :
     Rm04 (vec4 X Y Z W) + Rm04 (vec4 Y Z X W) + Rm04 (vec4 Z X Y W) = 0 :=
   h X Y Z W
-
-
-def FirstBianchiSection (Rm04 : Tensor04Section (I := I) (M := M)) : Prop :=
-  ∀ x : M, FirstBianchiAt (I := I) (Rm04 x)
 
 theorem first_bianchi_apply
     (Rm04 : Tensor04Section (I := I) (M := M))
@@ -380,69 +142,178 @@ theorem first_bianchi_apply
       Rm04 x (vec4 Z X Y W) = 0 :=
   h x X Y Z W
 
-theorem connectionRiemannCurvatureField_tangentConst_first_bianchi_of_torsionFree
+theorem riemannSec_cyclic_sum_eq_zero_of_torsion_free
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (1 : WithTop ℕ∞))
-    (htf : DifferentialGeometry.Geometry.Connection.IsTorsionFree (I := I) cov)
-    (x : M) (X Y Z : TangentSpace I x) :
-    connectionRiemannCurvatureField (I := I) cov
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Z) x +
-      connectionRiemannCurvatureField (I := I) cov
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Z)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X) x +
-      connectionRiemannCurvatureField (I := I) cov
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Z)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X)
-        (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y) x = 0 := by
-  unfold DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x Y Z X]
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x Z X Y]
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x X Y Z]
-  rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x Y Z X]
-  rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x Z X Y]
-  rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x X Y Z]
-  have hJacobian := tangentConst_mlieBracket_jacobi_cyclic (I := I) x X Y Z
-  dsimp only at hJacobian
-  abel_nf
-  simpa [add_assoc] using hJacobian
-
-def curvCovDerivOpAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (X Y Z W :
-      ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (x : M) : TangentSpace I x :=
-  (cov (fun p : M =>
-      connectionRiemannCurvatureField (I := I) cov
-        (fun q : M => Y q) (fun q : M => Z q) (fun q : M => W q) p) x)
-      (X x) -
-    connectionRiemannCurvatureField (I := I) cov
-      (fun p : M => (cov (fun q : M => Y q) p) (X p))
-      (fun p : M => Z p) (fun p : M => W p) x -
-    connectionRiemannCurvatureField (I := I) cov
-      (fun p : M => Y p)
-      (fun p : M => (cov (fun q : M => Z q) p) (X p))
-      (fun p : M => W p) x -
-    connectionRiemannCurvatureField (I := I) cov
-      (fun p : M => Y p) (fun p : M => Z p)
-      (fun p : M => (cov (fun q : M => W q) p) (X p)) x
-
-
-def curvCommAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (X Y Z W :
-      ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (x : M) : TangentSpace I x :=
-  (cov (fun p : M =>
-      connectionRiemannCurvatureField (I := I) cov
-        (fun q : M => Y q) (fun q : M => Z q) (fun q : M => W q) p) x)
-      (X x) -
-    connectionRiemannCurvatureField (I := I) cov
-      (fun p : M => Y p) (fun p : M => Z p)
-      (fun p : M => (cov (fun q : M => W q) p) (X p)) x
+    (htor : cov.torsion = 0)
+    {X Y Z : Π b : M, TangentSpace I b} {x : M}
+    (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x)
+    (hXnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% X) b)
+    (hYnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% Y) b)
+    (hZnhd : ∀ᶠ b in 𝓝 x, MDiffAt (T% Z) b)
+    (hcXY : MDiffAt (T% (covApply cov X Y)) x)
+    (hcYX : MDiffAt (T% (covApply cov Y X)) x)
+    (hcXZ : MDiffAt (T% (covApply cov X Z)) x)
+    (hcZX : MDiffAt (T% (covApply cov Z X)) x)
+    (hcYZ : MDiffAt (T% (covApply cov Y Z)) x)
+    (hcZY : MDiffAt (T% (covApply cov Z Y)) x)
+    (hbrXY : MDiffAt (T% (VectorField.mlieBracket I X Y)) x)
+    (hbrYZ : MDiffAt (T% (VectorField.mlieBracket I Y Z)) x)
+    (hbrZX : MDiffAt (T% (VectorField.mlieBracket I Z X)) x)
+    (hX2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% X) x)
+    (hY2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% Y) x)
+    (hZ2 : ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2) (T% Z) x) :
+    riemannSec cov X Y Z x +
+      riemannSec cov Y Z X x +
+      riemannSec cov Z X Y x = 0 := by
+  classical
+  have : IsManifold I (minSmoothness ℝ 3) M := by
+    rw [minSmoothness_of_isRCLikeNormedField]
+    infer_instance
+  unfold riemannSec
+  have hpairX :
+      cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) =
+        cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := by
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hYnhd hZnhd hcYZ hcZY hbrYZ
+    have happ : (cov.toFun (covApply cov Y Z) x - cov.toFun (covApply cov Z Y) x) (X x) =
+        cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := by rw [this]
+    simp only [sub_apply] at happ
+    exact happ
+  have hpairY :
+      cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) =
+        cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := by
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hZnhd hXnhd hcZX hcXZ hbrZX
+    have happ : (cov.toFun (covApply cov Z X) x - cov.toFun (covApply cov X Z) x) (Y x) =
+        cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := by rw [this]
+    simp only [sub_apply] at happ
+    exact happ
+  have hpairZ :
+      cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) =
+        cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := by
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hXnhd hYnhd hcXY hcYX hbrXY
+    have happ : (cov.toFun (covApply cov X Y) x - cov.toFun (covApply cov Y X) x) (Z x) =
+        cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := by rw [this]
+    simp only [sub_apply] at happ
+    exact happ
+  have hJacobi := VectorField.leibniz_identity_mlieBracket_apply (I := I)
+    (U := X) (V := Y) (W := Z) (x := x) hX2 hY2 hZ2
+  have hJacobian_cyc :
+      VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x +
+        VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x +
+        VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x = 0 := by
+    have hbr_XZ : VectorField.mlieBracket I X Z =
+        - VectorField.mlieBracket I Z X :=
+      VectorField.mlieBracket_swap (V := X) (W := Z)
+    have hab1 : VectorField.mlieBracket I (VectorField.mlieBracket I X Y) Z x =
+        - VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x :=
+      VectorField.mlieBracket_swap_apply (V := VectorField.mlieBracket I X Y) (W := Z)
+    have hab2 : VectorField.mlieBracket I Y (VectorField.mlieBracket I X Z) x =
+        - VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x := by
+      conv_lhs => rw [hbr_XZ]
+      have hsmul : (-VectorField.mlieBracket I Z X) = (-1 : ℝ) • VectorField.mlieBracket I Z X := by
+        ext b; simp
+      rw [hsmul]
+      rw [VectorField.mlieBracket_const_smul_right (c := (-1 : ℝ)) (V := Y)
+        (W := VectorField.mlieBracket I Z X) (x := x) hbrZX]
+      simp
+    rw [hab1, hab2] at hJacobi
+    rw [hJacobi]; abel
+  have hpairXYZ :
+      cov.toFun (VectorField.mlieBracket I Y Z) x (X x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x) =
+      VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x := by
+    have htf : cov.toFun X x (VectorField.mlieBracket I Y Z x) -
+        cov.toFun (VectorField.mlieBracket I Y Z) x (X x) =
+        VectorField.mlieBracket I (VectorField.mlieBracket I Y Z) X x :=
+      (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hbrYZ hX
+    have hbr_swap :
+        VectorField.mlieBracket I (VectorField.mlieBracket I Y Z) X x =
+        - VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x :=
+      VectorField.mlieBracket_swap_apply
+        (V := VectorField.mlieBracket I Y Z) (W := X)
+    have : cov.toFun (VectorField.mlieBracket I Y Z) x (X x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x) =
+        - VectorField.mlieBracket I (VectorField.mlieBracket I Y Z) X x := by
+      rw [← htf]; abel
+    rw [this, hbr_swap]; abel
+  have hpairYZX :
+      cov.toFun (VectorField.mlieBracket I Z X) x (Y x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x) =
+      VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x := by
+    have htf : cov.toFun Y x (VectorField.mlieBracket I Z X x) -
+        cov.toFun (VectorField.mlieBracket I Z X) x (Y x) =
+        VectorField.mlieBracket I (VectorField.mlieBracket I Z X) Y x :=
+      (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hbrZX hY
+    have hbr_swap :
+        VectorField.mlieBracket I (VectorField.mlieBracket I Z X) Y x =
+        - VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x :=
+      VectorField.mlieBracket_swap_apply
+        (V := VectorField.mlieBracket I Z X) (W := Y)
+    have : cov.toFun (VectorField.mlieBracket I Z X) x (Y x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x) =
+        - VectorField.mlieBracket I (VectorField.mlieBracket I Z X) Y x := by
+      rw [← htf]; abel
+    rw [this, hbr_swap]; abel
+  have hpairZXY :
+      cov.toFun (VectorField.mlieBracket I X Y) x (Z x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x) =
+      VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x := by
+    have htf : cov.toFun Z x (VectorField.mlieBracket I X Y x) -
+        cov.toFun (VectorField.mlieBracket I X Y) x (Z x) =
+        VectorField.mlieBracket I (VectorField.mlieBracket I X Y) Z x :=
+      (CovariantDerivative.torsion_eq_zero_iff (cov := cov)).mp htor hbrXY hZ
+    have hbr_swap :
+        VectorField.mlieBracket I (VectorField.mlieBracket I X Y) Z x =
+        - VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x :=
+      VectorField.mlieBracket_swap_apply
+        (V := VectorField.mlieBracket I X Y) (W := Z)
+    have : cov.toFun (VectorField.mlieBracket I X Y) x (Z x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x) =
+        - VectorField.mlieBracket I (VectorField.mlieBracket I X Y) Z x := by
+      rw [← htf]; abel
+    rw [this, hbr_swap]; abel
+  have hgoal :
+      (cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov X Z) x (Y x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x)) +
+      (cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov Y X) x (Z x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x)) +
+      (cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Z Y) x (X x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x)) =
+      (VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x +
+        VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x +
+        VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x) := by
+    have e1 : cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) =
+        cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := hpairX
+    have e2 : cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) =
+        cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := hpairY
+    have e3 : cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) =
+        cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := hpairZ
+    have h1 : cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x) =
+        VectorField.mlieBracket I X (VectorField.mlieBracket I Y Z) x := by
+      rw [e1]; exact hpairXYZ
+    have h2 : cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x) =
+        VectorField.mlieBracket I Y (VectorField.mlieBracket I Z X) x := by
+      rw [e2]; exact hpairYZX
+    have h3 : cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x) =
+        VectorField.mlieBracket I Z (VectorField.mlieBracket I X Y) x := by
+      rw [e3]; exact hpairZXY
+    have hLHS : ((cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov X Z) x (Y x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x)) +
+      (cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov Y X) x (Z x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x)) +
+      (cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Z Y) x (X x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x))) =
+      (cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) -
+        cov.toFun X x (VectorField.mlieBracket I Y Z x)) +
+      (cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) -
+        cov.toFun Y x (VectorField.mlieBracket I Z X x)) +
+      (cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) -
+        cov.toFun Z x (VectorField.mlieBracket I X Y x)) := by abel
+    rw [hLHS, h1, h2, h3]
+  rw [hgoal]
+  exact hJacobian_cyc
 
 omit [FiniteDimensional ℝ E] in
 theorem curvComm_eq_deriv
@@ -927,16 +798,7 @@ theorem curvSecondBianchi
     S = S + T := by rw [hT, add_zero]
     _ = 0 := hsum
 
-def SecondBianchiAt {x : M}
-    (nablaRm04 :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
-    Prop :=
-  ∀ A X Y Z W : TangentSpace I x,
-    nablaRm04 (vec5 A X Y Z W) +
-      nablaRm04 (vec5 X Y A Z W) +
-        nablaRm04 (vec5 Y A X Z W) = 0
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem second_bianchi {x : M}
     (nablaRm04 :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
@@ -947,14 +809,7 @@ theorem second_bianchi {x : M}
         nablaRm04 (vec5 Y A X Z W) = 0 :=
   h A X Y Z W
 
-
-def SecondBianchiSection
-    (nablaRm04 : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
-    Prop :=
-  ∀ x : M, SecondBianchiAt (I := I) (nablaRm04 x)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem second_bianchi_apply
     (nablaRm04 : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
@@ -965,21 +820,7 @@ theorem second_bianchi_apply
         nablaRm04 x (vec5 Y A X Z W) = 0 :=
   h x A X Y Z W
 
-def ContractedBianchiAt
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ X : TangentSpace I x,
-    (∑ i : Idx, ∑ j : Idx,
-      gInv i j * nablaRic (vec3 (basis i) (basis j) X)) =
-        (1 / 2 : Real) * dScalar (fun _ : Fin 1 => X)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contracted_bianchi
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1001,7 +842,7 @@ theorem dR_zero_nablaEin3
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (gInv : Fin 3 -> Fin 3 -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (nablaRic :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (dScalar :
@@ -1013,14 +854,14 @@ theorem dR_zero_nablaEin3
     ∀ X : TangentSpace I x, dScalar (fun _ : Fin 1 => X) = 0 := by
   classical
   intro X
-  let α := cotangentToDual (I := I) dScalar
+  let α := DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) dScalar
   have hcoord :
       dScalar (fun _ : Fin 1 => X) =
         ∑ i : Fin 3, basis.repr X i *
           dScalar (fun _ : Fin 1 => basis i) := by
     calc
       dScalar (fun _ : Fin 1 => X) = α X := by
-        simp [α, cotangentToDual_apply]
+        simp [α, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
       _ = α (∑ i : Fin 3, basis.repr X i • basis i) := by
         rw [basis.sum_repr]
       _ = ∑ i : Fin 3, basis.repr X i *
@@ -1028,7 +869,7 @@ theorem dR_zero_nablaEin3
         rw [map_sum]
         apply Finset.sum_congr rfl
         intro i _hi
-        simp [α, cotangentToDual_apply, smul_eq_mul]
+        simp [α, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply, smul_eq_mul]
   have htrace :
       (∑ i : Fin 3, ∑ j : Fin 3,
         gInv i j * nablaRic (vec3 (I := I) (basis i) (basis j) X)) =
@@ -1062,7 +903,7 @@ theorem dR_zero_nablaEin3
             congr 1
             apply Finset.sum_congr rfl
             intro i _hi
-            rw [basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv X i]
+            rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.basis_repr_eq_sum_inv_inner (I := I) g x basis gInv hinv X i]
             rw [Finset.sum_mul]
   have hhalf :
       (1 / 2 : Real) * dScalar (fun _ : Fin 1 => X) =
@@ -1070,19 +911,7 @@ theorem dR_zero_nablaEin3
     rw [← hBianchi X, htrace]
   nlinarith
 
-def ContrBianchiSec
-    {Idx : Type*} [Fintype Idx]
-    (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
-    (gInv : (x : M) -> Idx -> Idx -> Real)
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ x : M,
-    ContractedBianchiAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contrBianchi_apply
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -1096,33 +925,7 @@ theorem contrBianchi_apply
     ContractedBianchiAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x) :=
   h x
 
-def DScalarTraceAt
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ X : TangentSpace I x,
-    dScalar (fun _ : Fin 1 => X) =
-      ∑ i : Idx, ∑ j : Idx,
-        gInv i j * nablaRic (vec3 X (basis i) (basis j))
-
-
-def DScalarTraceSec
-    {Idx : Type*} [Fintype Idx]
-    (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
-    (gInv : (x : M) -> Idx -> Idx -> Real)
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ x : M, DScalarTraceAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem dScalarTrace_apply
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -1136,33 +939,7 @@ theorem dScalarTrace_apply
     DScalarTraceAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x) :=
   h x
 
-def NablaRicTraceAt
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (nablaRm04 :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Prop :=
-  ∀ A B C : TangentSpace I x,
-    nablaRic (vec3 A B C) =
-      ∑ i : Idx, ∑ j : Idx,
-        gInv i j * nablaRm04 (vec5 A (basis i) B C (basis j))
-
-
-def NablaRicTraceSec
-    {Idx : Type*} [Fintype Idx]
-    (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
-    (gInv : (x : M) -> Idx -> Idx -> Real)
-    (nablaRm04 : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Prop :=
-  ∀ x : M, NablaRicTraceAt (I := I) (basis x) (gInv x) (nablaRm04 x) (nablaRic x)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nablaRicTrace_apply
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -1176,22 +953,7 @@ theorem nablaRicTrace_apply
     NablaRicTraceAt (I := I) (basis x) (gInv x) (nablaRm04 x) (nablaRic x) :=
   h x
 
-def NablaRicSymmAt
-    {x : M}
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Prop :=
-  ∀ A B C : TangentSpace I x,
-    nablaRic (vec3 A B C) = nablaRic (vec3 A C B)
-
-
-def NablaRicSymmSec
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Prop :=
-  ∀ x : M, NablaRicSymmAt (I := I) (nablaRic x)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nablaRicSymm_apply
     (nablaRic : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -1199,26 +961,7 @@ theorem nablaRicSymm_apply
     NablaRicSymmAt (I := I) (nablaRic x) :=
   h x
 
-def NablaRmSymmAt
-    {x : M}
-    (nablaRm04 :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
-    Prop :=
-  (∀ A X Y Z W : TangentSpace I x,
-      nablaRm04 (vec5 A X Y Z W) = -nablaRm04 (vec5 A X Y W Z)) ∧
-    (∀ A X Y Z W : TangentSpace I x,
-      nablaRm04 (vec5 A Y X Z W) = -nablaRm04 (vec5 A X Y Z W)) ∧
-      ∀ A X Y Z W : TangentSpace I x,
-        nablaRm04 (vec5 A X Y Z W) = nablaRm04 (vec5 A Z W X Y)
-
-
-def NablaRmSymmSec
-    (nablaRm04 : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
-    Prop :=
-  ∀ x : M, NablaRmSymmAt (I := I) (nablaRm04 x)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem nablaRmSymm_apply
     (nablaRm04 : (x : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
@@ -1244,7 +987,7 @@ private theorem trace_swap_symm
     _ = ∑ k : Idx, ∑ l : Idx, gInv k l * N k l := by
           rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contractTracesAt
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1298,37 +1041,7 @@ theorem contractTracesAt
             gInv k l * nablaRic (vec3 (basis a) (basis k) (basis l))) := by
             rw [hScalarA]
 
-def ContractedBianchiOfSecondAt
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (nablaRm04 :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  SecondBianchiAt (I := I) nablaRm04 ->
-    ContractedBianchiAt (I := I) basis gInv nablaRic dScalar
-
-
-def ContrOfSecondSec
-    {Idx : Type*} [Fintype Idx]
-    (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
-    (gInv : (x : M) -> Idx -> Idx -> Real)
-    (nablaRm04 : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ x : M,
-    ContractedBianchiOfSecondAt (I := I) (basis x) (gInv x)
-      (nablaRm04 x) (nablaRic x) (dScalar x)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contrOfSecond_apply
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
@@ -1500,7 +1213,7 @@ private theorem sum4_kjli
   rw [Fintype.sum_prod_type]
   rw [Fintype.sum_prod_type]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contractSum
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1624,7 +1337,7 @@ theorem contractSum
     linarith
   linarith
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contractOfSecond
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1672,7 +1385,7 @@ theorem contractOfSecond
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hRicTrace X (basis i) (basis j)]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contracted_bianchi_of_second
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -1689,7 +1402,7 @@ theorem contracted_bianchi_of_second
     ContractedBianchiAt (I := I) basis gInv nablaRic dScalar :=
   hcontract hsecond
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem contrOfSecond_sec
     {Idx : Type*} [Fintype Idx]
     (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))

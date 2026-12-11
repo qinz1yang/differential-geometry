@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PrescribedDifferential
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Topology.Manifold.PrescribedDifferential
+
+public section
 
 noncomputable section
 open Bundle
@@ -23,7 +27,7 @@ theorem mfderiv_mlieBracket_of_related
     (hY : ∀ x, mfderiv I J φ x (Y x) = Y' (φ x)) (x : M) :
     mfderiv I J φ x (VectorField.mlieBracket I X Y x) =
       VectorField.mlieBracket J X' Y' (φ x) := by
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have chain (f : N → ℝ) (hf : ContMDiff J 𝓘(ℝ) ∞ f)
       (Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
       (Z' : ContMDiffSection J F ∞ (TangentSpace J : N → Type _))

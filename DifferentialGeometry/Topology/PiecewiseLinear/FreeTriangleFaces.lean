@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
+
+public section
 
 open Set
 
@@ -67,15 +71,15 @@ theorem mem_boundaryComplex_erase_iff_of_boundary_trace
   have heK : t.erase v ∈ K.faces := K.down_closed ht (Finset.erase_subset _ _) hne
   have hx := centroid_mem_openSimplex hne
   have hxt := convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset v t))
-    (openSimplex_subset_convexHull _ hx)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx)
   constructor
   · intro he
     have hmem : (t.erase v).centroid ℝ id ∈
         ⋃ w ∈ s, convexHull ℝ ((t.erase w : Finset E) : Set E) :=
       htrace ▸ ⟨(boundaryComplex 2 K).convexHull_subset_space he
-        (openSimplex_subset_convexHull _ hx), hxt⟩
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx), hxt⟩
     obtain ⟨w, hw, hxw⟩ := mem_iUnion₂.mp hmem
-    have hsub := subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht)
+    have hsub := DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht)
       (Finset.erase_subset v t) (Finset.erase_subset w t) hx hxw
     have hwv : w = v := by
       by_contra hn
@@ -86,7 +90,7 @@ theorem mem_boundaryComplex_erase_iff_of_boundary_trace
       have : (t.erase v).centroid ℝ id ∈
           (boundaryComplex 2 K).space ∩ convexHull ℝ (t : Set E) := by
         rw [htrace]
-        exact mem_iUnion₂.mpr ⟨v, hvs, openSimplex_subset_convexHull _ hx⟩
+        exact mem_iUnion₂.mpr ⟨v, hvs, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx⟩
       exact this.1
     by_contra hnot
     exact notMem_space_of_notMem_faces (boundaryComplex_faces_subset 2 K) heK hnot hx hxB

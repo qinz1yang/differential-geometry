@@ -1,8 +1,25 @@
-import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothCurveGerm
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothCurveGerm
+
+public section
 
 set_option autoImplicit false
 
@@ -60,7 +77,7 @@ theorem exists_levelSet_inward_curve_of_gradient_ne_zero
         -gradientFun (I := I) g rho p := by
   let v : TangentSpace I p := -gradientFun (I := I) g rho p
   obtain ⟨gamma, hgamma_smooth, hgamma0, hgamma_deriv⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.exists_contMDiffAt_hasMFDerivAt_of_tangent
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.exists_contMDiffAt_hasMFDerivAt_of_tangent
       (I := I) p v
   have hgamma_mdiff :
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma 0 :=

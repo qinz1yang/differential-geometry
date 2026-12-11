@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module

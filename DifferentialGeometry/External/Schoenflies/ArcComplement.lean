@@ -6,11 +6,17 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
-import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
-import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
-import DifferentialGeometry.External.Schoenflies.OuterChainClosed
-import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
+public import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
+public import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
+public import DifferentialGeometry.External.Schoenflies.OuterChainClosed
+public import DifferentialGeometry.External.Schoenflies.AccessibleJoin
+
+@[expose] public section
 
 /-!
 # A simple arc does not separate the plane
@@ -213,7 +219,7 @@ theorem squareEdges_finite : (squareEdges pieces points c r).Finite :=
   (overlayPieces pieces points).finite_toSet.subset fun _ hQ => hQ.1
 
 theorem squareGraph_le : squareGraph pieces points c r ≤ overlayGraph pieces points :=
-  segGraph_mono fun _ hQ => hQ.1
+  segGraph_mono (T := {Q | Q ∈ overlayPieces pieces points}) fun _ hQ => hQ.1
 
 instance squareGraph_finite : Graph.Finite (squareGraph pieces points c r) :=
   segGraph_finite squareEdges_finite

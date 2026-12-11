@@ -1,29 +1,129 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentMap
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryIsometries
+module
 
-/-!
-# The isometries of the cone-fold descent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentMap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryIsometries
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-All deck isometries of the one-cone descent are composites of the flip `(x, y, s) ↦ (-x, y, -s)`
-(`foldFlip 0`, the lift of `σ₀`) and the maps `mobiusLogMap g t` (a Möbius map `g ∈ GL₂⁺(ℝ)` in
-the base and a translation by `t` in the fibre). `glOfDet A hA` turns a real matrix of positive
-determinant into an element of `GL₂(ℝ)` acting by `(a z + b)/(c z + d)` (`coe_glOfDet_smul`).
-The wall lifts are `wallOneLift = T_{2W} ∘ flip` with base map `σ₁` and fibre `s ↦ -s`, and
-`wallTwoLift t = M₂ ∘ flip` with `M₂ = [[1/4, 0], [1, 1/4]]`, base map `σ₂` when the second vertex
-is the cusp at `0` (centre `1/4`), and fibre `s ↦ t - s`; `fibreShift t` translates the fibre;
-`screwLift v β t` is the elliptic Möbius map about `v` with `coneDisc v ∘ R = e^{2iβ} coneDisc v`
-(`coneDisc_screwLift`), combined with the fibre translation `t`. Each is an isometry of the
-`.hyperbolicProduct` coordinate metric (`pullbackMetric_*`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set
-open DifferentialGeometry GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff ComplexConjugate MatrixGroups UpperHalfPlane
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def glOfDet (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero A hA.ne'
@@ -38,42 +138,33 @@ theorem coe_glOfDet_smul (A : Matrix (Fin 2) (Fin 2) ℝ) (hA : 0 < A.det) (z : 
   rfl
 
 theorem coe_logPoint_mobiusLogMap (g : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) :
-    (logPoint (mobiusLogMap g t p) : ℂ) = ((g • logPoint p : ℍ) : ℂ) := by
-  rw [mobiusLogMap, logPoint_logCoords]
+    (Hyperbolic.logPoint (Hyperbolic.mobiusLogMap g t p) : ℂ) = ((g • Hyperbolic.logPoint p : ℍ) : ℂ) := by
+  rw [Hyperbolic.mobiusLogMap, Hyperbolic.logPoint_logCoords]
 
 theorem mobiusLogMap_two (g : GL (Fin 2) ℝ) (t : ℝ) (p : ModelCoordinates) :
-    mobiusLogMap g t p 2 = p 2 + t :=
-  logCoords_two _ _
+    Hyperbolic.mobiusLogMap g t p 2 = p 2 + t :=
+  Hyperbolic.logCoords_two _ _
 
 theorem pullbackMetric_trans_of_isometry {Φ Ψ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates}
-    (hΦ : Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Φ =
+    (hΦ : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Φ =
       coordinateModelMetric .hyperbolicProduct)
-    (hΨ : Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Ψ =
+    (hΨ : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Ψ =
       coordinateModelMetric .hyperbolicProduct) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (Φ.trans Ψ) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (Φ.trans Ψ) =
       coordinateModelMetric .hyperbolicProduct := by
-  rw [← Diffeomorph.pullbackMetric_trans, hΨ, hΦ]
-
-theorem pullbackMetric_symm_of_isometry {Φ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates}
-    (hΦ : Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Φ =
-      coordinateModelMetric .hyperbolicProduct) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Φ.symm =
-      coordinateModelMetric .hyperbolicProduct := by
-  conv_lhs => rw [← hΦ]
-  rw [Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self,
-    Diffeomorph.pullbackMetric_refl]
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_trans, hΨ, hΦ]
 
 theorem foldFlip_zero_apply (p : ModelCoordinates) :
     foldFlip 0 p = ConeShape.FoldData.flipMap p := by
   rw [foldFlip_apply]
   ext i
   fin_cases i
-  · simp [GC.Seifert.flipMap_zero]
-  · simp [GC.Seifert.flipMap_one]
-  · simp [GC.Seifert.flipMap_two]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.flipMap_zero]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.flipMap_one]
+  · simp [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.flipMap_two]
 
 theorem coe_logPoint_foldFlip (p : ModelCoordinates) :
-    (logPoint (foldFlip 0 p) : ℂ) = -conj (logPoint p : ℂ) := by
+    (Hyperbolic.logPoint (foldFlip 0 p) : ℂ) = -conj (Hyperbolic.logPoint p : ℂ) := by
   rw [foldFlip_zero_apply, coe_logPoint', coe_logPoint']
   apply Complex.ext <;> simp
 
@@ -85,17 +176,17 @@ def fibreShift (t : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoor
   pairingDiffeo 1 (by simp) t
 
 theorem fibreShift_apply (t : ℝ) (p : ModelCoordinates) :
-    fibreShift t p = mobiusLogMap 1 t p := rfl
+    fibreShift t p = Hyperbolic.mobiusLogMap 1 t p := rfl
 
 theorem logPoint_fibreShift (t : ℝ) (p : ModelCoordinates) :
-    logPoint (fibreShift t p) = logPoint p := by
-  rw [fibreShift_apply, mobiusLogMap, logPoint_logCoords, one_smul]
+    Hyperbolic.logPoint (fibreShift t p) = Hyperbolic.logPoint p := by
+  rw [fibreShift_apply, Hyperbolic.mobiusLogMap, Hyperbolic.logPoint_logCoords, one_smul]
 
 theorem fibreShift_two (t : ℝ) (p : ModelCoordinates) : fibreShift t p 2 = p 2 + t :=
   mobiusLogMap_two _ _ _
 
 theorem pullbackMetric_fibreShift (t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (fibreShift t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (fibreShift t) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_pairingDiffeo _ _ _
 
@@ -114,15 +205,15 @@ def wallOneLift : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :
       (glOfDet_det_pos _ σ.wallOneMatrix_det) 0)
 
 theorem wallOneLift_apply (p : ModelCoordinates) :
-    σ.wallOneLift p = mobiusLogMap (glOfDet σ.wallOneMatrix σ.wallOneMatrix_det) 0
+    σ.wallOneLift p = Hyperbolic.mobiusLogMap (glOfDet σ.wallOneMatrix σ.wallOneMatrix_det) 0
       (foldFlip 0 p) := rfl
 
 theorem coe_logPoint_wallOneLift (p : ModelCoordinates) :
-    (logPoint (σ.wallOneLift p) : ℂ) = σ.refl 1 (logPoint p) := by
+    (Hyperbolic.logPoint (σ.wallOneLift p) : ℂ) = σ.refl 1 (Hyperbolic.logPoint p) := by
   rw [wallOneLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul, coe_logPoint_foldFlip]
   simp only [wallOneMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
-  simp only [refl]
+  simp only [ConeShape.refl]
   push_cast
   ring
 
@@ -130,7 +221,7 @@ theorem wallOneLift_two (p : ModelCoordinates) : σ.wallOneLift p 2 = -p 2 := by
   rw [wallOneLift_apply, mobiusLogMap_two, foldFlip_two, add_zero]
 
 theorem pullbackMetric_wallOneLift :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) σ.wallOneLift =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) σ.wallOneLift =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_trans_of_isometry (pullbackMetric_foldFlip 0) (pullbackMetric_pairingDiffeo _ _ _)
 
@@ -145,16 +236,16 @@ def wallTwoLift (t : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoo
       (glOfDet_det_pos _ wallTwoMatrix_det) t)
 
 theorem wallTwoLift_apply (t : ℝ) (p : ModelCoordinates) :
-    wallTwoLift t p = mobiusLogMap (glOfDet wallTwoMatrix wallTwoMatrix_det) t (foldFlip 0 p) :=
+    wallTwoLift t p = Hyperbolic.mobiusLogMap (glOfDet wallTwoMatrix wallTwoMatrix_det) t (foldFlip 0 p) :=
   rfl
 
 theorem coe_logPoint_wallTwoLift (hσ : σ.θ₂ = 0) (t : ℝ) (p : ModelCoordinates) :
-    (logPoint (wallTwoLift t p) : ℂ) = σ.refl 2 (logPoint p) := by
+    (Hyperbolic.logPoint (wallTwoLift t p) : ℂ) = σ.refl 2 (Hyperbolic.logPoint p) := by
   rw [wallTwoLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul, coe_logPoint_foldFlip]
   simp only [wallTwoMatrix, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
-  simp only [refl, σ.cusp_centre hσ]
-  set z : ℂ := (logPoint p : ℂ)
+  simp only [ConeShape.refl, σ.cusp_centre hσ]
+  set z : ℂ := (Hyperbolic.logPoint p : ℂ)
   have hz : 0 < z.im := logPoint_im_pos p
   have h1 : (1 : ℂ) * -conj z + 1 / 4 ≠ 0 := by
     intro h
@@ -182,7 +273,7 @@ theorem wallTwoLift_two (t : ℝ) (p : ModelCoordinates) : wallTwoLift t p 2 = t
   ring
 
 theorem pullbackMetric_wallTwoLift (t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (wallTwoLift t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (wallTwoLift t) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_trans_of_isometry (pullbackMetric_foldFlip 0) (pullbackMetric_pairingDiffeo _ _ _)
 
@@ -210,7 +301,7 @@ def screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) :
 
 theorem screwLift_apply (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinates) :
     screwLift v hv β t p =
-      mobiusLogMap (glOfDet (screwMatrix v β) (screwMatrix_det_pos hv β)) t p :=
+      Hyperbolic.mobiusLogMap (glOfDet (screwMatrix v β) (screwMatrix_det_pos hv β)) t p :=
   rfl
 
 theorem screwLift_two (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinates) :
@@ -218,15 +309,15 @@ theorem screwLift_two (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinat
   mobiusLogMap_two _ _ _
 
 theorem pullbackMetric_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (screwLift v hv β t) =
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) (screwLift v hv β t) =
       coordinateModelMetric .hyperbolicProduct :=
   pullbackMetric_pairingDiffeo _ _ _
 
 theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoordinates) :
-    coneDisc v (logPoint (screwLift v hv β t p)) =
-      exp (2 * (β : ℂ) * I) * coneDisc v (logPoint p) := by
+    Hyperbolic.coneDisc v (Hyperbolic.logPoint (screwLift v hv β t p)) =
+      exp (2 * (β : ℂ) * I) * Hyperbolic.coneDisc v (Hyperbolic.logPoint p) := by
   rw [screwLift_apply, coe_logPoint_mobiusLogMap, coe_glOfDet_smul]
-  set z : ℂ := (logPoint p : ℂ) with hzdef
+  set z : ℂ := (Hyperbolic.logPoint p : ℂ) with hzdef
   have hz : 0 < z.im := logPoint_im_pos p
   set a : ℝ := v.re
   set b : ℝ := v.im
@@ -241,14 +332,14 @@ theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoor
   have e10 : screwMatrix v β 1 0 = -(si / b) := rfl
   have e11 : screwMatrix v β 1 1 = a / b * si + co := rfl
   set Dn : ℂ := ((screwMatrix v β 1 0 : ℝ) : ℂ) * z + ((screwMatrix v β 1 1 : ℝ) : ℂ) with hDn
-  have hD : Dn ≠ 0 := UpperHalfPlane.denom_ne_zero g (logPoint p)
+  have hD : Dn ≠ 0 := UpperHalfPlane.denom_ne_zero g (Hyperbolic.logPoint p)
   set Nm : ℂ := ((screwMatrix v β 0 0 : ℝ) : ℂ) * z + ((screwMatrix v β 0 1 : ℝ) : ℂ) with hNm
   have he : exp ((β : ℂ) * I) = (co : ℂ) + si * I := by
     rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
   have hu : exp (2 * (β : ℂ) * I) = ((co : ℂ) + si * I) ^ 2 := by
     rw [show 2 * (β : ℂ) * I = (β : ℂ) * I + (β : ℂ) * I by ring, Complex.exp_add, he]
     ring
-  have hzv : z - conj v ≠ 0 := sub_conj_ne_zero hv hz
+  have hzv : z - conj v ≠ 0 := Hyperbolic.sub_conj_ne_zero hv hz
   have h1 : Nm - v * Dn = ((co : ℂ) + si * I) * (z - v) := by
     rw [hNm, hDn, e00, e01, e10, e11, hv']
     push_cast
@@ -266,7 +357,7 @@ theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoor
     have h2 : si = 0 := by simpa using congrArg Complex.im h
     rw [h1, h2] at hcs
     norm_num at hcs
-  unfold coneDisc
+  unfold Hyperbolic.coneDisc
   rw [show Nm / Dn - v = (Nm - v * Dn) / Dn by field_simp,
     show Nm / Dn - conj v = (Nm - conj v * Dn) / Dn by field_simp, h1, h2, hu]
   have hprod : ((co : ℂ) + si * I) * ((co : ℂ) - si * I) = 1 := by
@@ -280,4 +371,4 @@ theorem coneDisc_screwLift (v : ℂ) (hv : 0 < v.im) (β t : ℝ) (p : ModelCoor
   rw [div_eq_iff hcsi]
   linear_combination (-((co : ℂ) + si * I)) * hprod
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

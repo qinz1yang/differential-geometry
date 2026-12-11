@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
-import DifferentialGeometry.Topology.Embedding.ParametricVelocity
-import DifferentialGeometry.Topology.Embedding.IntervalExtension
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+public import DifferentialGeometry.Topology.Embedding.IntervalExtension
+public import DifferentialGeometry.Topology.Embedding.ParametricVelocity
+
+public section
 
 open scoped ContDiff Manifold
 
@@ -193,7 +197,7 @@ theorem exists_contDiff_compact_ambient_isotopy_halfspace_of_tsupport_image_subs
     (fun x => (he.comp (contMDiff_id.prodMk (contMDiff_const (c := x)))).contDiff)
     X hX hXc hXU hXe
 
-theorem exists_contDiff_compact_ambient_isotopy_halfspace
+private theorem exists_contDiff_compact_ambient_isotopy_halfspace
     {d : ℕ} {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace (d + 1)) M] [IsManifold (𝓡∂ (d + 1)) ∞ M]
     [CompactSpace M]

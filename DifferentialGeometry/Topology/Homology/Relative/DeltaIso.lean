@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
+module
+
+public import Mathlib.Data.Set.Function
+public import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
+public import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
+
+@[expose] public section
 
 open CategoryTheory Limits
 
@@ -7,7 +12,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Relative
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -69,7 +74,7 @@ theorem epi_inclMap_zero_of_pathConnected (X : TopCat.{u}) (A : Set X) [PathConn
     rw [← inclMap_ε, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   rw [h]
   have : Epi (ε R (TopCat.of A)) :=
-    IsSplitEpi.epi _ (hf := ⟨⟨⟨εSection R (TopCat.of A), εSection_ε R (TopCat.of A)⟩⟩⟩)
+    IsSplitEpi.epi _ (hf := ⟨⟨⟨Spheres.εSection R (TopCat.of A), Spheres.εSection_ε R (TopCat.of A)⟩⟩⟩)
   infer_instance
 
 theorem isZero_relativeHomology_zero_of_pathConnected (X : TopCat.{u}) (A : Set X) [PathConnectedSpace X]
@@ -83,25 +88,18 @@ lemma relativeHomologyMap_eq_of_eq {X Y : TopCat.{u}} {A : Set X} {B : Set Y} {f
     (hf : Set.MapsTo f A B) (n : ℕ) : relativeHomologyMap R f hf n = relativeHomologyMap R g (h ▸ hf) n := by
   subst h; rfl
 
-lemma mapsTo_id_of_subset {X : TopCat.{u}} {A A' : Set X} (h : A ⊆ A') :
-    Set.MapsTo (𝟙 X) A A' := fun x hx => by simpa using h hx
-
-lemma mapsTo_comp {X Y W : TopCat.{u}} {A : Set X} {B : Set Y} {D : Set W} {f : X ⟶ Y}
-    {g : Y ⟶ W} (hf : Set.MapsTo f A B) (hg : Set.MapsTo g B D) : Set.MapsTo (f ≫ g) A D :=
-  fun x hx => by simpa using hg (hf hx)
-
 lemma relativeHomologyMap_comp_id {X Y : TopCat.{u}} {A A' : Set X} {B B' : Set Y} (f : X ⟶ Y)
     (hf : Set.MapsTo f A B) (hf' : Set.MapsTo f A' B') (hA : Set.MapsTo (𝟙 X) A A')
     (hB : Set.MapsTo (𝟙 Y) B B') (n : ℕ) :
     relativeHomologyMap R f hf n ≫ relativeHomologyMap R (𝟙 Y) hB n = relativeHomologyMap R (𝟙 X) hA n ≫ relativeHomologyMap R f hf' n := by
-  rw [← relativeHomologyMap_comp R f (𝟙 Y) hf hB (mapsTo_comp hf hB) n,
-    ← relativeHomologyMap_comp R (𝟙 X) f hA hf' (mapsTo_comp hA hf') n]
+  rw [← relativeHomologyMap_comp R f (𝟙 Y) hf hB ((by simpa using Set.MapsTo.comp hB hf)) n,
+    ← relativeHomologyMap_comp R (𝟙 X) f hA hf' ((by simpa using Set.MapsTo.comp hf' hA)) n]
   exact relativeHomologyMap_eq_of_eq R (by simp) _ n
 
 def relativeHomologyIsoOfEq (X : TopCat.{u}) {A A' : Set X} (h : A = A') (n : ℕ) :
     relativeHomology R X A n ≅ relativeHomology R X A' n where
-  hom := relativeHomologyMap R (𝟙 X) (mapsTo_id_of_subset h.le) n
-  inv := relativeHomologyMap R (𝟙 X) (mapsTo_id_of_subset h.ge) n
+  hom := relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h.le)) n
+  inv := relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h.ge)) n
   hom_inv_id := by
     subst h
     rw [relativeHomologyMap_id, Category.id_comp]
@@ -145,11 +143,11 @@ def relativeHomologyIsoOfHomeomorphImage {A : Set X} {B : Set Y} (h : f '' A = B
   inv := relativeHomologyMap R (homeoHom f.symm) (mapsTo_homeoHom_symm f h) k
   hom_inv_id := by
     rw [← relativeHomologyMap_comp R _ _ _ _
-      (mapsTo_comp (mapsTo_homeoHom f h) (mapsTo_homeoHom_symm f h)) k]
+      ((by simpa using Set.MapsTo.comp (mapsTo_homeoHom_symm f h) (mapsTo_homeoHom f h))) k]
     exact (relativeHomologyMap_eq_of_eq R (homeoHom_comp_symm f) _ k).trans (relativeHomologyMap_id R _ _ _ k)
   inv_hom_id := by
     rw [← relativeHomologyMap_comp R _ _ _ _
-      (mapsTo_comp (mapsTo_homeoHom_symm f h) (mapsTo_homeoHom f h)) k]
+      ((by simpa using Set.MapsTo.comp (mapsTo_homeoHom f h) (mapsTo_homeoHom_symm f h))) k]
     exact (relativeHomologyMap_eq_of_eq R (symm_comp_homeoHom f) _ k).trans (relativeHomologyMap_id R _ _ _ k)
 
 lemma relativeHomologyIsoOfHomeomorphImage_hom {A : Set X} {B : Set Y} (h : f '' A = B) (k : ℕ) :
@@ -223,6 +221,6 @@ def relativeHomologyIsoOfSubtypeSubtype {B B' : Set X} (h : B ⊆ B') (A : Set X
 
 end nested
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Relative
 
 end

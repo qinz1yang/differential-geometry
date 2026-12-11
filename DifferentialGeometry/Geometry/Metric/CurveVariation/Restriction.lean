@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-import DifferentialGeometry.Topology.LocalLipschitzVariation
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzVariation
+
+public section
 
 noncomputable section
 open Set Filter MeasureTheory Bundle Manifold
@@ -14,8 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M] [RegularSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
  theorem riemannianCurveVariation_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
     (γ : ℝ → U) (a b : ℝ) (hγ : ContinuousOn γ (Icc a b)) :
@@ -64,8 +68,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
         riemannianEDistOf_le_restrictOpen g U x y) γ a b
     simpa only [ENNReal.coe_one, one_mul] using hbound
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_restrictOpen_le_of_lipschitz
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
     {s : Set ℝ} (hs : s.OrdConnected) {γ : s → U} {C : ℝ≥0}
@@ -112,7 +116,6 @@ theorem riemannianEDistOf_restrictOpen_le_of_lipschitz
     ring
   rw [he, ← hδa, ← hδb]
   exact hupper.trans hvar
-
 
 end DifferentialGeometry.Geometry
 

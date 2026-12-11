@@ -1,20 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientField
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Topology Manifold Metric
 open scoped ContDiff Manifold
-open DifferentialGeometry.Analysis (jet2 jetRm04 coefficientGram coefficientRm04
-  coefficientGram_apply contDiffOn_coefficientGram jet2_congr_of_eventuallyEq
-  jetRm04_eq_sectional_order)
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis chartBasisVecFiber)
+open DifferentialGeometry.Analysis (jet2)
+open DifferentialGeometry.Geometry.Metric.Convergence.Curvature (jetRm04 coefficientGram coefficientRm04 coefficientGram_apply contDiffOn_coefficientGram jet2_congr_of_eventuallyEq jetRm04_eq_sectional_order)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Geometry.Coordinates.Frame (chartBasisVecFiber)
 namespace DifferentialGeometry.Geometry.Curvature
 
 section
@@ -29,18 +30,18 @@ theorem sectionalCurvatureNumerator_eq_jetRm04
     (hG : DifferentiableAt ℝ (chartGramPi g α) (extChartAt I α α))
     (hG1 : ∀ᶠ y in 𝓝 (extChartAt I α α), DifferentiableAt ℝ (chartGramPi g α) y)
     (hG2 : DifferentiableAt ℝ (fun y => fderiv ℝ (chartGramPi g α) y) (extChartAt I α α)) :
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator g α v w =
+    DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvatureNumerator g α v w =
       jetRm04 (jet2 (chartGramPi g α) (extChartAt I α α)) v w w v := by
   have hlow (i j k l : Fin (Module.finrank ℝ E)) :
-      DifferentialGeometry.Geometry.Riemannian.chartRiemannLower g α i j k l (extChartAt I α α) =
+      DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.chartRiemannLower g α i j k l (extChartAt I α α) =
         ∑ m, (jet2 (chartGramPi g α) (extChartAt I α α)).1 l m *
-          DifferentialGeometry.Analysis.jetRiemann (chartModelBasis E)
+          DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.jetRiemann (chartModelBasis E)
             (jet2 (chartGramPi g α) (extChartAt I α α)) i j k m := by
-    refine (DifferentialGeometry.Geometry.Riemannian.chartRiemannLower_def g α i j k l _).trans ?_
+    refine (DifferentialGeometry.Geometry.Curvature.Riemann.chartRiemannLower_def g α i j k l _).trans ?_
     refine Finset.sum_congr rfl (fun m _ => ?_)
     exact congrArg (HMul.hMul _) (chartRiemann_eq_jet g α hy hG hG1 hG2 i j k m)
   have h1 := jetRm04_eq_sectional_order (jet2 (chartGramPi g α) (extChartAt I α α)) v w
-  have h2 := DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator_def g α v w
+  have h2 := DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureNumerator_def g α v w
   refine h2.trans (Eq.trans ?_ h1.symm)
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
     Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))))
@@ -90,34 +91,34 @@ private theorem sourceOpens_subset (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(�
 private def chartPullbackMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞) :
     SmoothRiemannianMetric 𝓘(ℝ, E) (sourceOpens Φ) :=
-  DifferentialGeometry.Diffeomorph.pullbackMetricCross
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (g.restrictOpen ⟨(Φ : E → M) '' ((sourceOpens Φ : TopologicalSpace.Opens E) : Set E),
       DifferentialGeometry.image_opens_isOpen Φ (sourceOpens_subset Φ)⟩)
-    (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ (sourceOpens_subset Φ))
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ (sourceOpens_subset Φ))
 
 private theorem chartPullbackMetric_inner (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞) (z : sourceOpens Φ) (v w : E) :
     (chartPullbackMetric g Φ).inner z v w =
       DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (z : E) v w := by
-  have h := DifferentialGeometry.Diffeomorph.pullbackMetricCross_inner
+  have h := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
     (g.restrictOpen ⟨(Φ : E → M) '' ((sourceOpens Φ : TopologicalSpace.Opens E) : Set E),
       DifferentialGeometry.image_opens_isOpen Φ (sourceOpens_subset Φ)⟩)
-    (DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ (sourceOpens_subset Φ)) z v w
-  have hv := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ (sourceOpens_subset Φ)) z v w
+  have hv := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ
     (sourceOpens_subset Φ) z v
-  have hw := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ
+  have hw := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ
     (sourceOpens_subset Φ) z w
   exact h.trans (congrArg₂ (fun v' w' => g.inner (Φ (z : E)) v' w') hv hw)
 
 private theorem chartGramMatrix_chartPullbackMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞) (α z : sourceOpens Φ)
     (l m : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (chartPullbackMetric g Φ) α z l m =
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (chartPullbackMetric g Φ) α z l m =
       DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ (z : E)
         (chartModelBasis E l) (chartModelBasis E m) := by
   have hl := chartBasisVecFiber_opens_model (sourceOpens Φ) α z l
   have hm := chartBasisVecFiber_opens_model (sourceOpens Φ) α z m
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, hl, hm]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, hl, hm]
   exact chartPullbackMetric_inner g Φ z _ _
 
 private theorem chartGramPi_chartPullbackMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -126,7 +127,7 @@ private theorem chartGramPi_chartPullbackMetric (g : SmoothRiemannianMetric 𝓘
     chartGramPi (chartPullbackMetric g Φ) α y =
       coefficientGram (DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ) y := by
   funext l m
-  rw [chartGramPi_apply, DifferentialGeometry.Geometry.Operator.chartGramOnE_def,
+  rw [chartGramPi_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def,
     chartGramMatrix_chartPullbackMetric g Φ α _ l m, extChartAt_opens_model_symm _ α hy,
     coefficientGram_apply]
 
@@ -137,28 +138,28 @@ private theorem metricRm04StandardAt_chartPullbackMetric
       metricRm04StandardAt g (Φ (α : E)) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (α : E) a)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (α : E) b) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (α : E) c)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (α : E) d) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : IsManifold 𝓘(ℝ, E) 1 M := IsManifold.of_le (n := ∞) (by decide)
   let V : TopologicalSpace.Opens M :=
     ⟨(Φ : E → M) '' ((sourceOpens Φ : TopologicalSpace.Opens E) : Set E),
       DifferentialGeometry.image_opens_isOpen Φ (sourceOpens_subset Φ)⟩
-  let Ψ := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ (sourceOpens_subset Φ)
+  let Ψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ (sourceOpens_subset Φ)
   have h1 := metricRm04Standard_pullbackCross (g.restrictOpen V) Ψ α a b c d
   have h2 := metricRm04StandardAt_restrictOpen g V (Ψ α) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ α a)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ α b) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ α c)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ α d)
   have ha := (DifferentialGeometry.mfderiv_subtype_val_apply (I := 𝓘(ℝ, E)) V (Ψ α)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ α a)).trans
-      (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ (sourceOpens_subset Φ) α a)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ (sourceOpens_subset Φ) α a)
   have hb := (DifferentialGeometry.mfderiv_subtype_val_apply (I := 𝓘(ℝ, E)) V (Ψ α)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ α b)).trans
-      (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ (sourceOpens_subset Φ) α b)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ (sourceOpens_subset Φ) α b)
   have hc := (DifferentialGeometry.mfderiv_subtype_val_apply (I := 𝓘(ℝ, E)) V (Ψ α)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ α c)).trans
-      (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ (sourceOpens_subset Φ) α c)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ (sourceOpens_subset Φ) α c)
   have hd := (DifferentialGeometry.mfderiv_subtype_val_apply (I := 𝓘(ℝ, E)) V (Ψ α)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Ψ α d)).trans
-      (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ (sourceOpens_subset Φ) α d)
+      (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ (sourceOpens_subset Φ) α d)
   have e : ∀ X X' Y Y' Z Z' W W' : E, X = X' → Y = Y' → Z = Z' → W = W' →
       metricRm04StandardAt g (Φ (α : E)) X Y Z W =
         metricRm04StandardAt g (Φ (α : E)) X' Y' Z' W' := by
@@ -170,7 +171,7 @@ private theorem metricRm04StandardAt_chartPullbackMetric
 private theorem sectionalCurvatureNumerator_chartPullbackMetric
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞)
     {w : E} (hw : w ∈ Φ.source) (v u : E) :
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator
+    DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.sectionalCurvatureNumerator
         (chartPullbackMetric g Φ) (⟨w, hw⟩ : sourceOpens Φ) v u =
       coefficientRm04 (DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ) w v u u v := by
   have htgt : (extChartAt 𝓘(ℝ, E) (⟨w, hw⟩ : sourceOpens Φ)).target ∈ 𝓝 w :=
@@ -224,7 +225,7 @@ theorem metricRm04StandardAt_partialDiffeomorph_eq_coefficientRm04
       coefficientRm04 (DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ) w v u u v := by
   have h1 := metricRm04StandardAt_chartPullbackMetric g Φ (⟨w, hw⟩ : sourceOpens Φ) v u u v
   have h2 :=
-    DifferentialGeometry.Geometry.Riemannian.sectionalCurvatureNumerator_eq_metricRm04StandardAt
+    DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvatureNumerator_eq_metricRm04StandardAt
       (chartPullbackMetric g Φ) (⟨w, hw⟩ : sourceOpens Φ) v u
   have h3 := sectionalCurvatureNumerator_chartPullbackMetric g Φ hw v u
   exact h1.symm.trans (h2.symm.trans h3)
@@ -232,7 +233,7 @@ theorem metricRm04StandardAt_partialDiffeomorph_eq_coefficientRm04
 theorem coefficientRm04_lower_bound_of_sectionalBoundedBelowAt
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞)
     {w : E} (hw : w ∈ Φ.source) {κ : ℝ}
-    (hsec : DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt g (Φ w) κ)
+    (hsec : DifferentialGeometry.Geometry.Comparison.SectionalBoundedBelowAt g (Φ w) κ)
     (v u : E) :
     κ * (DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ w v v *
         DifferentialGeometry.Geometry.pullbackMetricCoefficients g Φ w u u -

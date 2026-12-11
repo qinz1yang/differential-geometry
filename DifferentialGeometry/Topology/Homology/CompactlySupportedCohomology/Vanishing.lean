@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.MayerVietoris
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.DirectedUnion
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CohomologyVanishing
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CohomologyVanishing
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.DirectedUnion
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.MayerVietoris
+
+public section
 
 noncomputable section
 

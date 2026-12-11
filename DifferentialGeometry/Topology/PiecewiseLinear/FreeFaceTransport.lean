@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
+
+public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise (Plane)
@@ -28,8 +32,8 @@ theorem exists_isPLBall_eraseTriangleComplex_of_isGlueIso_planar
       (∀ u ∈ K.faces, u.card = 3 → ¬s ⊆ u →
         (u ∩ t).card ≤ 1 ∧ (s.card = 2 → u ∩ t ⊆ s)) ∧
       IsPLBall 2 (eraseTriangleComplex K t).space := by
-  have hdE : dE = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
-  have hdP : dP = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
+  have : dE = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
+  have : dP = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
   subst dE
   subst dP
   let _ : DecidableEq Plane := Classical.decEq _

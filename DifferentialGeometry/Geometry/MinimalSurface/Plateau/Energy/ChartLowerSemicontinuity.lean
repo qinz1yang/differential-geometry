@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedLowerSemicontinuity
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
-import Mathlib.Geometry.Manifold.Metrizable
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+public import DifferentialGeometry.Analysis.Integration.Integral.WeightedLowerSemicontinuity
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+public import DifferentialGeometry.Topology.Manifold.PartitionOfUnity
+
+public section
 
 section
 
@@ -23,8 +27,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] {M : Type u} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_chart_partition_energy_le_liminf
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -64,7 +69,7 @@ theorem exists_chart_partition_energy_le_liminf
       EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let χ₀ (p : M) : SmoothBumpFunction 𝓘(ℝ, E) p := Classical.choice inferInstance
   obtain ⟨ι, hι, center, ρ, hρc, hρsupport, _, _⟩ :=
-    exists_countable_compactly_supported_chart_partition χ₀
+    DifferentialGeometry.Topology.Manifold.exists_countable_compactly_supported_chart_partition χ₀
   let χ (i : ι) : SmoothBumpFunction 𝓘(ℝ, E) (center i) := χ₀ (center i)
   let Φ (i : ι) : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞ :=
     (extChartAtPartialDiffeomorph 𝓘(ℝ, E) ∞ (center i)).symm
@@ -153,8 +158,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] {M : Type u} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_chart_partition_energy_density_le_liminf
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -177,7 +183,7 @@ theorem exists_chart_partition_energy_density_le_liminf
       let e := Complex.orthonormalBasisOneI.repr.symm
       ∃ hw : ∀ i, ∀ k : Fin m,
           DeGiorgi.MemW1pWitness 2 (fun x => P i (v (e x)) k) (ball 0 1),
-        let D := chartPartitionEnergyDensity g L Φ (fun i => χ i)
+        let D := Analysis.Sobolev.Manifold.ChartEnergy.chartPartitionEnergyDensity g L Φ (fun i => χ i)
           ρ.toPartitionOfUnity (fun x => v (e x)) hw
         (∀ x, 0 ≤ D x) ∧ Integrable D (volume.restrict (ball 0 1)) ∧
           (∫ x in ball 0 1, D x) ≤ liminf (fun n => ∫ z in closedBall (0 : ℂ) 1,
@@ -217,34 +223,34 @@ theorem exists_chart_partition_energy_density_le_liminf
   have hρtarget (i : ι) : tsupport (ρ i : M → ℝ) ⊆ (Φ i).target :=
     fun p hp => (hρsupport i hp).2
   have hterm (i : ι) : (∫ x in ball 0 1,
-      ρ i (w x) * weakChartEnergyDensity g L (Φ i) (χ i) w (hw i) x) = a i := by
-    have hi := (weighted_chart_energy_density_nonneg_integrable g (Φ i) L (χ i) (ρ i)
+      ρ i (w x) * Analysis.Sobolev.Manifold.ChartEnergy.weakChartEnergyDensity g L (Φ i) (χ i) w (hw i) x) = a i := by
+    have hi := (Analysis.Sobolev.Manifold.ChartEnergy.weighted_chart_energy_density_nonneg_integrable g (Φ i) L (χ i) (ρ i)
       (ρ i).contMDiff.continuous (hρc i) (hρtarget i) (ρ.nonneg i) hwm (hw i)).2.2.2
     calc
-      (∫ x in ball 0 1, ρ i (w x) * weakChartEnergyDensity g L (Φ i) (χ i) w (hw i) x) =
+      (∫ x in ball 0 1, ρ i (w x) * Analysis.Sobolev.Manifold.ChartEnergy.weakChartEnergyDensity g L (Φ i) (χ i) w (hw i) x) =
           ∫ x in ball 0 1, (1 / 2 : ℝ) * ∑ j : Fin 2,
             B i (w x) (WithLp.toLp 2 (fun k => (hw i k).weakGrad x j))
               (WithLp.toLp 2 (fun k => (hw i k).weakGrad x j)) := by
         apply integral_congr_ae
         filter_upwards [] with x
-        simp only [weakChartEnergyDensity, B, ContinuousLinearMap.bilinearComp_apply,
+        simp only [Analysis.Sobolev.Manifold.ChartEnergy.weakChartEnergyDensity, B, ContinuousLinearMap.bilinearComp_apply,
           ContinuousLinearEquiv.coe_coe, smul_apply, smul_eq_mul]
         rw [← Finset.mul_sum]
         ring
       _ = a i := hi
   have hs : Summable (fun i => ∫ x in ball 0 1,
-      ρ i (w x) * weakChartEnergyDensity g L (Φ i) (χ i) w (hw i) x) := by
+      ρ i (w x) * Analysis.Sobolev.Manifold.ChartEnergy.weakChartEnergyDensity g L (Φ i) (χ i) w (hw i) x) := by
     simpa only [hterm] using hsummable
-  obtain ⟨hint, hintEq⟩ := integrable_chartPartitionEnergyDensity g L Φ (fun i => χ i)
+  obtain ⟨hint, hintEq⟩ := Analysis.Sobolev.Manifold.ChartEnergy.integrable_chartPartitionEnergyDensity g L Φ (fun i => χ i)
     ρ.toPartitionOfUnity hρc hρtarget hwm hw hs
   have hnonneg (x : EuclideanSpace ℝ (Fin 2)) :
-      0 ≤ chartPartitionEnergyDensity g L Φ (fun i => χ i) ρ.toPartitionOfUnity w hw x :=
+      0 ≤ Analysis.Sobolev.Manifold.ChartEnergy.chartPartitionEnergyDensity g L Φ (fun i => χ i) ρ.toPartitionOfUnity w hw x :=
     tsum_nonneg fun i => mul_nonneg (ρ.nonneg i _)
-      (weakChartEnergyDensity_nonneg g L (Φ i) (χ i) w (hw i) x)
+      (Analysis.Sobolev.Manifold.ChartEnergy.weakChartEnergyDensity_nonneg g L (Φ i) (χ i) w (hw i) x)
   refine ⟨ι, hι, center, χ, ρ, hρc, hρsupport, hw, hnonneg, hint, ?_⟩
   rw [hintEq]
   change (∑' i, ∫ x in ball 0 1,
-    ρ i (w x) * weakChartEnergyDensity g L (Φ i) (χ i) w (hw i) x) ≤ _
+    ρ i (w x) * Analysis.Sobolev.Manifold.ChartEnergy.weakChartEnergyDensity g L (Φ i) (χ i) w (hw i) x) ≤ _
   simpa only [hterm] using hbound
 
 end DifferentialGeometry.Geometry

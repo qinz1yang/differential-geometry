@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianWithinSign
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+public import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module
@@ -121,8 +125,8 @@ theorem det_sphereCylinderAnnulusEquiv_pos_iff (hrank : 1 < Module.rank ℝ E)
   let c := sphereCylinderAnnulusEquiv v Ψ
   obtain ⟨hf, hg⟩ := contDiffOn_sphereCylinderAnnulusEquiv v Ψ
   exact DifferentialGeometry.Analysis.det_fderivWithin_pos_iff_of_inverse
-    (DifferentialGeometry.Analysis.uniqueDiffOn_norm_band zero_lt_one (by norm_num))
-    (DifferentialGeometry.Analysis.isConnected_norm_band hrank zero_lt_one (by norm_num)).isPreconnected
+    (DifferentialGeometry.Topology.ClosedBall.uniqueDiffOn_norm_band zero_lt_one (by norm_num))
+    (DifferentialGeometry.Topology.ClosedBall.isConnected_norm_band hrank zero_lt_one (by norm_num)).isPreconnected
     c c.symm hf hg c.mapsTo (fun _ hz ↦ c.left_inv hz) hx hy
 
 end Smooth

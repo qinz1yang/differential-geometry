@@ -1,11 +1,15 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
-import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.CategoryTheory.Abelian.CommSq
-import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
-import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+public import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,9 +20,7 @@ open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
-private noncomputable def integerSimplicialChainsEvalIso (n : ℕ) :
+noncomputable def integerSimplicialChainsEvalIso (n : ℕ) :
     ((SSet.chainComplexFunctor (ModuleCat ℤ)).obj (ModuleCat.of ℤ ℤ) ⋙
         HomologicalComplex.eval (ModuleCat ℤ) (ComplexShape.down ℕ) n) ≅
       ((evaluation SimplexCategoryᵒᵖ Type).obj
@@ -68,13 +70,6 @@ theorem integerChains_isPushout_inf_sup
     ({ sup_eq := rfl, inf_eq := rfl } :
       SSet.Subcomplex.BicartSq (A ⊓ B) A B (A ⊔ B))
 
-theorem mono_integerSimplicialChainMap
-    {X Y : SSet} (f : X ⟶ Y) [Mono f] :
-    Mono (SSet.chainComplexMap f (ModuleCat.of ℤ ℤ)) := by
-  dsimp [SSet.chainComplexMap, SSet.chainComplexFunctor,
-    AlgebraicTopology.singularChainComplexFunctor]
-  apply +allowSynthFailures Functor.map_mono
-
 theorem integerChains_mayerVietoris_shortExact
     {X : SSet} (A B : X.Subcomplex) :
     (integerChains_isPushout_inf_sup A B).shortComplex.ShortExact := by
@@ -82,8 +77,10 @@ theorem integerChains_mayerVietoris_shortExact
   let _ : Mono
       (SSet.chainComplexMap
         (SSet.Subcomplex.homOfLE (inf_le_left : A ⊓ B ≤ A))
-        (ModuleCat.of ℤ ℤ)) :=
-    mono_integerSimplicialChainMap _
+        (ModuleCat.of ℤ ℤ)) := by
+    dsimp [SSet.chainComplexMap, SSet.chainComplexFunctor,
+      AlgebraicTopology.singularChainComplexFunctor]
+    apply +allowSynthFailures Functor.map_mono
   apply ShortComplex.ShortExact.mk'
   · exact h.exact_shortComplex
   · change Mono (biprod.lift
@@ -133,8 +130,6 @@ noncomputable def integerChainsRelativeUnionIso
           (ModuleCat.of ℤ ℤ)) := by
   let _ := isIso_integerChainsRelativeUnionComparison A B
   exact asIso (integerChainsRelativeUnionComparison A B)
-
-
 
 theorem mem_range_toSSet_subspace_iff
     {X : Type} [TopologicalSpace X] (A : Set X)
@@ -285,8 +280,10 @@ theorem integerSingularChains_mayerVietoris_shortExact_subspaces
   let iLeft := SSet.Subcomplex.homOfLE
     (inf_le_left : singularSubspaceRange (A := A) ⊓
       singularSubspaceRange (A := B) ≤ singularSubspaceRange (A := A))
-  let _ : Mono (SSet.chainComplexMap iLeft (ModuleCat.of ℤ ℤ)) :=
-    mono_integerSimplicialChainMap iLeft
+  let _ : Mono (SSet.chainComplexMap iLeft (ModuleCat.of ℤ ℤ)) := by
+    dsimp [SSet.chainComplexMap, SSet.chainComplexFunctor,
+      AlgebraicTopology.singularChainComplexFunctor]
+    apply +allowSynthFailures Functor.map_mono
   let _ : Mono (singularChainsIntersectionToLeft A B) := by
     dsimp [singularChainsIntersectionToLeft]
     infer_instance
@@ -299,13 +296,9 @@ theorem integerSingularChains_mayerVietoris_shortExact_subspaces
     infer_instance
   · exact h.epi_shortComplex_g
 
-
-
-
 theorem isOpen_sphereTwoPuncture (p : SphereTwo) :
     IsOpen ({p}ᶜ : Set SphereTwo) :=
   isClosed_singleton.isOpen_compl
-
 
 theorem sphereTwoPunctureCover
     {p q : SphereTwo} (hpq : p ≠ q) :

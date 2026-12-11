@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
+
+@[expose] public section
 
 noncomputable section
 

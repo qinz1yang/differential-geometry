@@ -1,0 +1,170 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledGraphNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonSlide
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionLeaf
+public import DifferentialGeometry.Topology.PiecewiseLinear.TraceNormalization
+
+@[expose] public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+universe u
+
+section Leaves
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
+  [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
+  {U : Set M₁} {h : M₁ → M₂} {η : M₁ → ℝ} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+  {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {H : Finset Ea → Set M₂}
+  {cr : VertexIndex 𝒦 𝒦' → Finset Ea} {f₁ : M₁ → M₂}
+
+omit [FiniteDimensional ℝ Ea] in
+theorem simplexBody_subset_of_mem_faces {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) :
+    simplexBody 𝒦 t ⊆ U := by
+  rintro _ ⟨x, hx, rfl⟩
+  exact 𝒦.bijOn.mapsTo (𝒦.complex.convexHull_subset_space ht hx)
+
+omit [FiniteDimensional ℝ Ea] in
+theorem graphSkeletonSpace_subset (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) :
+    graphSkeletonSpace 𝒦 ⊆ U := by
+  simp only [graphSkeletonSpace]
+  exact iUnion₂_subset fun _ ht => simplexBody_subset_of_mem_faces ht.1
+
+omit [FiniteDimensional ℝ Ea] in
+theorem nonempty_simplexRim {t : Finset Ea} (ht : 2 ≤ t.card) : (simplexRim 𝒦 t).Nonempty := by
+  obtain ⟨v, hv⟩ : ∃ v, v ∈ t := Finset.card_pos.mp (by omega)
+  have hne : ({v} : Finset Ea) ≠ t := by
+    intro hEq
+    have hcard := congrArg Finset.card hEq
+    simp only [Finset.card_singleton] at hcard
+    omega
+  refine ⟨𝒦.map v, ?_⟩
+  simp only [simplexRim, mem_iUnion₂]
+  exact ⟨{v}, lt_of_le_of_ne (Finset.singleton_subset_iff.mpr hv) hne,
+    ⟨v, subset_convexHull ℝ _ (by simp), rfl⟩⟩
+
+omit [FiniteDimensional ℝ Ea] in
+theorem nonempty_faceTorus
+    (hgraph : GraphFrame U U h η H 𝒦 𝒦' src cr f₁) (s : SimplexIndex 𝒦 3) :
+    (faceTorus (vertexBallImage src f₁) s).Nonempty := by
+  obtain ⟨-, -, -, -, -,
+    -, -, -, hrim, -,
+    -, -, -, -⟩ := id hgraph
+  have hcard : 2 ≤ s.1.card := by
+    have hc := s.2.2
+    omega
+  obtain ⟨x, hx⟩ := nonempty_simplexRim (𝒦 := 𝒦) hcard
+  exact ⟨h x, interior_subset (hrim s ⟨x, hx, rfl⟩)⟩
+
+end Leaves
+
+def NormalFamilyStatement : Prop :=
+  ∀ {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
+    [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] {U : Set M₁} {h : M₁ → M₂}
+    {η : M₁ → ℝ} [Nonempty M₁] [T2Space M₁] [SecondCountableTopology M₁]
+    [SecondCountableTopology M₂] [HasGroupoid M₁ (plGroupoid 3)]
+    [HasGroupoid M₂ (plGroupoid 3)], IsOpen U → Topology.IsEmbedding (U.domRestrict h) →
+    ContinuousOn η U → (∀ x ∈ U, 0 < η x) →
+    ∃ (N : ℕ) (𝒦 𝒦' : LocallyFinitePLPieceIn (EuclideanSpace ℝ (Fin N)) 3 M₁ U)
+      (src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁)
+      (H : Finset (EuclideanSpace ℝ (Fin N)) → Set M₂)
+      (cr : VertexIndex 𝒦 𝒦' → Finset (EuclideanSpace ℝ (Fin N))) (f₁ : M₁ → M₂)
+      (tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂)
+      (tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+      (fbl fblBd : SimplexIndex 𝒦 3 → Set M₂),
+      NormalPlus U h η 𝒦 𝒦' src srcBd H cr f₁ tgtV tgtVBd tgtE tgtEBd fbl fblBd
+
+theorem normalFamily (hP0 : ControlStatement.{u})
+    (h351 : ControlledGraphNeighborhoodStatement.{u}) : NormalFamilyStatement.{u} := by
+  intro M₁ M₂ _ _ _ _ U h η _ _ _ _ _ _ hU hh hηc hηpos
+  obtain ⟨N, 𝒦, H, hcm, hctrl⟩ := hP0 hU hh η hηc hηpos
+  obtain ⟨𝒦', src, srcBd, cr, f₁, hcut, hgraph⟩ :=
+    h351 hU hh (EuclideanSpace ℝ (Fin N)) 𝒦 hcm η H hctrl hU
+      (graphSkeletonSpace_subset 𝒦) Subset.rfl η hηc hηpos
+  obtain ⟨-, -, hpl, -, -,
+    -, -, -, -, -,
+    -, -, -, -⟩ := id hgraph
+  obtain ⟨-, -, -, hcell, hbd,
+    -, -, -, -, -,
+    -, -, -, -, -,
+    -, -, -, -, hsupT,
+    -, -, hends, -, -⟩ := id hcut
+  obtain ⟨hsup, -, -, -, -, -⟩ := id hctrl
+  obtain ⟨fbl₀, fblBd₀, hinv₀⟩ := exists_faceBalls hU hh hcut hctrl hgraph
+  obtain ⟨fbl, fblBd, hinv, hnc, hnb⟩ :=
+    exists_terminalFaceBalls hinv₀
+      (fun _ _ s hg hop => by
+        obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
+          exists_compression_of_faceBallInvariants hh hcut hctrl hgraph hg s hop
+        exact ⟨g', gBd', hinv', hoff, faceBallRank_lt_of_compression hc hp⟩)
+      (fun _ _ s hg hop => by
+        obtain ⟨g', gBd', hinv', hoff, hc, hp⟩ :=
+          exists_bigonSlide hh hcut hctrl hgraph hg s hop
+        exact ⟨g', gBd', hinv', hoff, faceBallRank_lt_of_bigonSlide hc hp⟩)
+  obtain ⟨hfblcell, -, hfblV, hfblfbl, -, -, -, -, -, hext⟩ := id hinv
+  have htrace := trace_of_noOperation hcut hgraph hinv hnc hnb
+  have hsubV : ∀ w : VertexIndex 𝒦 𝒦',
+      src (Label.vertexBall w) ⊆ cutNeighborhood src := by
+    intro w
+    simp only [cutNeighborhood]
+    exact subset_iUnion
+      (fun v : VertexIndex 𝒦 𝒦' => src (Label.vertexBall v)) w
+  have hsubE : ∀ e : EdgeIndex 𝒦 𝒦',
+      src (Label.splitDisk e) ⊆ cutNeighborhood src := by
+    intro e
+    obtain ⟨w, w', -, -, heq⟩ := hends e
+    rw [heq]
+    exact inter_subset_left.trans (hsubV w)
+  have hVcell : ∀ w, IsPLCellOn 3 (vertexBallImage src f₁ w)
+      (vertexBallImage srcBd f₁ w) := fun w =>
+    (hcell (Label.vertexBall w)).image
+      (hpl.mono_of_isPLCellOn (hcell (Label.vertexBall w)) (hsubV w))
+  have hEcell : ∀ e, IsPLCellOn 2 (splitDiskImage src f₁ e)
+      (splitDiskImage srcBd f₁ e) := fun e =>
+    (hcell (Label.splitDisk e)).image
+      (hpl.mono_of_isPLCellOn (hcell (Label.splitDisk e)) (hsubE e))
+  have hEV : ∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'),
+      src (Label.splitDisk e) ⊆ src (Label.vertexBall w) →
+        splitDiskImage src f₁ e ⊆ vertexBallImage srcBd f₁ w := by
+    intro e w hsube
+    simp only [splitDiskImage, vertexBallImage]
+    refine image_mono ?_
+    rw [hbd (Label.vertexBall w)]
+    exact subset_biUnion_of_mem (u := src)
+      (show Label.splitDisk e ∈
+        faceCellsInCarrier src (Label.vertexBall w) \ {Label.vertexBall w} from
+        ⟨hsube, by simp⟩)
+  have hVV : ∀ w w' : VertexIndex 𝒦 𝒦', w ≠ w' →
+      vertexBallImage src f₁ w ∩ vertexBallImage src f₁ w' ⊆
+        ⋃ e, splitDiskImage src f₁ e := by
+    intro w w' hww
+    simp only [vertexBallImage, splitDiskImage]
+    rintro y ⟨⟨a, ha, rfl⟩, b, hb, hab⟩
+    have hEq : b = a := hpl.injOn (hsubV w' hb) (hsubV w ha) hab
+    have hb' : a ∈ src (Label.vertexBall w') := hEq ▸ hb
+    obtain ⟨e, he⟩ := exists_splitDisk_src_eq_inter_vertexBall hcut hww ⟨a, ha, hb'⟩
+    exact mem_iUnion.mpr ⟨e, a, by rw [he]; exact ⟨ha, hb'⟩, rfl⟩
+  have htetraH : ∀ t : SimplexIndex 𝒦 4,
+      h '' src (Label.tetraBall t) ⊆ H t.1 := fun t =>
+    (image_mono (hsupT t)).trans ((hsup t.1 t.2.1).trans interior_subset)
+  exact ⟨N, 𝒦, 𝒦', src, srcBd, H, cr, f₁, vertexBallImage src f₁,
+    vertexBallImage srcBd f₁, splitDiskImage src f₁,
+    splitDiskImage srcBd f₁, fbl, fblBd, hcut, hctrl, hgraph, hext, htrace,
+    fun _ => rfl, fun _ => rfl, hVcell, hEcell, hEV, hVV, htetraH, hfblcell, hfblV, hfblfbl,
+    fun s w Dj Jd h1 h2 h3 h4 h5 h6 => hnc s ⟨w, Dj, Jd, h1, h2, h3, h4, h5, h6⟩,
+    fun s w e B B' Bb Dj Jd h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 =>
+      hnb s ⟨w, e, B, B', Bb, Dj, Jd, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩⟩
+
+theorem normalFamilyStatement : NormalFamilyStatement.{u} :=
+  normalFamily control controlledGraphNeighborhoodStatement
+
+end DifferentialGeometry.Topology.PiecewiseLinear

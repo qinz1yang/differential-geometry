@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+module
 
-/-!
-Interior points of a longer minimizing radial geodesic have a unique minimizing initial
-direction. Finite first variation forces every reverse minimizing velocity to oppose the
-forward velocity, and uniqueness of the actual finite geodesic flow recovers the initial data.
--/
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RayDistance
+
+public section
 
 set_option autoImplicit false
 
@@ -17,8 +14,8 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [groupE : NormedAddCommGroup E] [spaceE : NormedSpace ℝ E]
   [finiteE : FiniteDimensional ℝ E]

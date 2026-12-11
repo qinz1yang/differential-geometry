@@ -1,45 +1,58 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
 
-/-!
-# Synced seams between two product pieces
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-Lane P1W (P1 wiring), `docs/geometrization/handoffs/20261003-survey-p1-morse-decomposition.md` §2
-(synchronisation) and MD6 T2 (new seams `(t, s) ↦ Φ̃ (κ s) …`).
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
 
-Two product pieces `Φ_L : Q_L × S¹ → X`, `Φ_R : Q_R × S¹ → X` (smooth, injective, bijective
-differential) meet along the boundary circles `l_L`, `l_R`, and a flow `φ` of `X` synchronises
-both collars: `Φ_L (Q_L.collar l_L (t, s), v) = φ (-d s) (Φ_L (… (t, 0), v))` and
-`Φ_R (Q_R.collar l_R (t, s), v) = φ (d s) (Φ_R (… (t, 0), v))` for `0 ≤ s < 1`. If the two side tori
-`sideTorus` have the same image and the sweep `(t, s) ↦ φ (d s) (y_L t)` is injective on
-`T² × (-1, 1)`, then `exists_syncedSeam` gives the seam chart: a partial diffeomorphism with that
-formula, reading the left collar for `s ≤ 0` and, through a torus diffeomorphism `m` with
-`y_R ∘ m = y_L`, the right collar for `s ≥ 0`, with target in the interior.
-
-The sweep is a local diffeomorphism at every point of `T² × (-1, 1)`: near `(t, s)` it is
-`φ (d a) ∘ collarDepthMap ∘ (t, a - s)` with `a = (s + 1)/2`, where `collarDepthMap` is the left
-collar map read at depth `a - s ∈ (0, 1)`, a local diffeomorphism by the inverse function theorem
-at the interior points of `Q_L × S¹` (`isLocalDiffeomorphAt_collarDepthMap`). The matching is
-`m t = (P_R⁻¹ (φ (d/2) (y_L t))).1` for the partial diffeomorphism `P_R` of the right collar
-sweep on `T² × (0, 1)`, smooth because `P_R⁻¹` is; its inverse comes from the left side.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.Wiring
-
-theorem halfSpaceOneLift_eq_halfPoint {r : ℝ} (hr : 0 ≤ r) :
-    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift r = halfPoint r hr :=
-  (halfPoint_eq_self _ hr (max_eq_left hr).symm).symm
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def torusRealSwap : (Torus × ℝ) ≃ₘ⟮signedCollarModel, ((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)⟯
     ((Circle × ℝ) × Circle) where
@@ -66,8 +79,8 @@ def collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
 
 theorem isLocalDiffeomorphAt_collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     {Φ : Q.surface.Carrier × Circle → X}
-    (hΦ : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I ∞ Φ)
-    (hb : ∀ q, Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I Φ q))
+    (hΦ : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I ∞ Φ)
+    (hb : ∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I Φ q))
     (t : Torus) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     IsLocalDiffeomorphAt signedCollarModel I ∞ (collarDepthMap Q l Φ) (t, r) := by
   let lift := DifferentialGeometry.Topology.Manifold.halfSpaceOneInteriorDiffeomorph
@@ -81,18 +94,18 @@ theorem isLocalDiffeomorphAt_collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l 
   have hsrc : (t.1, lift r) ∈ (Q.collar l).source := by
     rw [Q.source_eq l]
     change (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift r).val 0 < 1
-    rw [halfSpaceOneLift_eq_halfPoint hr0.le]
+    rw [halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ hr0.le]
     exact hr1
   have h3 : IsLocalDiffeomorphAt (circleCollarModel.prod (𝓡 1))
-      ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) ∞ (Prod.map (Q.collar l) id)
+      ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) ∞ (Prod.map (Q.collar l) id)
       ((t.1, lift r), t.2) :=
     ((Q.collar l).isLocalDiffeomorphAt _ _ _ hsrc).prodMap
       ((Diffeomorph.refl (𝓡 1) Circle ∞).isLocalDiffeomorph t.2)
   have h123 := (h1.comp _ _ h2).comp _ _ h3
-  have hint : ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)).IsInteriorPoint
+  have hint : ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)).IsInteriorPoint
       (Q.collar l (t.1, lift r), t.2) :=
     (h123.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
-  have h4 := isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hΦ hint (hb _)
+  have h4 := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective hΦ hint (hb _)
   exact h123.comp _ _ h4
 
 def torusReflect (a : ℝ) : (Torus × ℝ) ≃ₘ⟮signedCollarModel, signedCollarModel⟯ (Torus × ℝ) where
@@ -110,12 +123,12 @@ def sideTorus {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k) (Φ : Q.surface.Carri
 omit [IsManifold I ∞ X] in
 theorem contMDiff_sideTorus {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     {Φ : Q.surface.Carrier × Circle → X}
-    (hΦ : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I ∞ Φ) :
+    (hΦ : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I ∞ Φ) :
     ContMDiff torusModel I ∞ (sideTorus Q l Φ) := by
   have h0 : ContMDiff torusModel circleCollarModel ∞
       (fun t : Torus => ((t.1, halfZero) : Circle × EuclideanHalfSpace 1)) :=
     contMDiff_fst.prodMk contMDiff_const
-  have h1 : ContMDiff torusModel (SurfaceModel.model Q.surface.kind) ∞
+  have h1 : ContMDiff torusModel (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind) ∞
       (fun t : Torus => Q.collar l (t.1, halfZero)) := by
     refine (Q.collar l).contMDiffOn.comp_contMDiff h0 fun t => ?_
     rw [Q.source_eq l]
@@ -139,8 +152,8 @@ theorem injective_sideTorus {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
 omit [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] in
 theorem collarDepthMap_eq {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     (Φ : Q.surface.Carrier × Circle → X) (z : Torus × ℝ) (hz : 0 ≤ z.2) :
-    collarDepthMap Q l Φ z = Φ (Q.collar l (z.1.1, halfPoint z.2 hz), z.1.2) := by
-  rw [collarDepthMap, halfSpaceOneLift_eq_halfPoint hz]
+    collarDepthMap Q l Φ z = Φ (Q.collar l (z.1.1, halfSpacePoint z.2 hz), z.1.2) := by
+  rw [collarDepthMap, halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ hz]
 
 omit [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] in
 theorem injOn_collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
@@ -150,7 +163,7 @@ theorem injOn_collarDepthMap {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
   rw [collarDepthMap_eq Q l Φ z hz.1.le, collarDepthMap_eq Q l Φ z' hz'.1.le] at h
   have h' := hi h
   have hs : ∀ (t : Circle) (r : ℝ) (h0 : 0 ≤ r), r < 1 →
-      (t, halfPoint r h0) ∈ (Q.collar l).source :=
+      (t, halfSpacePoint r h0) ∈ (Q.collar l).source :=
     fun t r h0 h1 => by
       rw [Q.source_eq l]
       exact h1
@@ -168,11 +181,11 @@ variable {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem isLocalDiffeomorphOn_flowSweep {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     {Φ : Q.surface.Carrier × Circle → X}
-    (hΦ : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I ∞ Φ)
-    (hb : ∀ q, Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I Φ q))
+    (hΦ : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I ∞ Φ)
+    (hb : ∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I Φ q))
     {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)} (hφadd : ∀ s t x, φ (s + t) x = φ s (φ t x)) {d : ℝ}
     (hs : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      Φ (Q.collar l (t, halfPoint s hs), v) = φ (-(d * s)) (Φ (Q.collar l (t, halfZero), v))) :
+      Φ (Q.collar l (t, halfSpacePoint s hs), v) = φ (-(d * s)) (Φ (Q.collar l (t, halfZero), v))) :
     IsLocalDiffeomorphOn signedCollarModel I ∞
       (fun y : Torus × ℝ => φ (d * y.2) (sideTorus Q l Φ y.1)) signedCollarSource := by
   rintro ⟨y, hy1, hy2⟩
@@ -185,7 +198,7 @@ theorem isLocalDiffeomorphOn_flowSweep {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin
   have h3 : IsLocalDiffeomorphAt I I ∞ (φ (d * a)) (collarDepthMap Q l Φ (torusReflect a y)) :=
     (φ (d * a)).isLocalDiffeomorph _
   have h := (h1.comp _ _ h2).comp _ _ h3
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h
   have hopen : IsOpen {z : Torus × ℝ | 0 < a - z.2 ∧ a - z.2 < 1} :=
     (isOpen_lt continuous_const (continuous_const.sub continuous_snd)).inter
       (isOpen_lt (continuous_const.sub continuous_snd) continuous_const)
@@ -194,22 +207,22 @@ theorem isLocalDiffeomorphOn_flowSweep {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin
     φ (d * a) (collarDepthMap Q l Φ (z.1, a - z.2))
   rw [collarDepthMap_eq Q l Φ (z.1, a - z.2) hz.1.le]
   change φ (d * z.2) (sideTorus Q l Φ z.1) =
-    φ (d * a) (Φ (Q.collar l (z.1.1, halfPoint (a - z.2) hz.1.le), z.1.2))
+    φ (d * a) (Φ (Q.collar l (z.1.1, halfSpacePoint (a - z.2) hz.1.le), z.1.2))
   rw [hs z.1.1 z.1.2 (a - z.2) hz.1.le hz.2, ← hφadd]
   congr 2
   ring
 
 theorem isLocalDiffeomorphOn_collarFlow {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     {Φ : Q.surface.Carrier × Circle → X}
-    (hΦ : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I ∞ Φ)
-    (hb : ∀ q, Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I Φ q))
+    (hΦ : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I ∞ Φ)
+    (hb : ∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind).prod (𝓡 1)) I Φ q))
     {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)} {e : ℝ}
     (hs : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      Φ (Q.collar l (t, halfPoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
+      Φ (Q.collar l (t, halfSpacePoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
     IsLocalDiffeomorphOn signedCollarModel I ∞
       (fun y : Torus × ℝ => φ (e * y.2) (sideTorus Q l Φ y.1)) {y | 0 < y.2 ∧ y.2 < 1} := by
   rintro ⟨y, hy0, hy1⟩
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     (isLocalDiffeomorphAt_collarDepthMap Q l hΦ hb y.1 hy0 hy1)
   have hopen : IsOpen {z : Torus × ℝ | 0 < z.2 ∧ z.2 < 1} :=
     (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
@@ -221,7 +234,7 @@ omit [IsManifold I ∞ X] in
 theorem injOn_collarFlow {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
     {Φ : Q.surface.Carrier × Circle → X} (hi : Injective Φ) {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)} {e : ℝ}
     (hs : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      Φ (Q.collar l (t, halfPoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
+      Φ (Q.collar l (t, halfSpacePoint s hs), v) = φ (e * s) (Φ (Q.collar l (t, halfZero), v))) :
     InjOn (fun y : Torus × ℝ => φ (e * y.2) (sideTorus Q l Φ y.1)) {y | 0 < y.2 ∧ y.2 < 1} := by
   intro z hz z' hz' h
   refine injOn_collarDepthMap Q l hi hz hz' ?_
@@ -232,16 +245,16 @@ theorem injOn_collarFlow {k : ℕ} (Q : PlanarBase.{u} k) (l : Fin k)
 theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBase.{u} kR)
     (lL : Fin kL) (lR : Fin kR) {ΦL : QL.surface.Carrier × Circle → X}
     {ΦR : QR.surface.Carrier × Circle → X}
-    (hΦL : ContMDiff ((SurfaceModel.model QL.surface.kind).prod (𝓡 1)) I ∞ ΦL)
-    (hΦR : ContMDiff ((SurfaceModel.model QR.surface.kind).prod (𝓡 1)) I ∞ ΦR)
-    (hbL : ∀ q, Bijective (mfderiv ((SurfaceModel.model QL.surface.kind).prod (𝓡 1)) I ΦL q))
-    (hbR : ∀ q, Bijective (mfderiv ((SurfaceModel.model QR.surface.kind).prod (𝓡 1)) I ΦR q))
+    (hΦL : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model QL.surface.kind).prod (𝓡 1)) I ∞ ΦL)
+    (hΦR : ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model QR.surface.kind).prod (𝓡 1)) I ∞ ΦR)
+    (hbL : ∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model QL.surface.kind).prod (𝓡 1)) I ΦL q))
+    (hbR : ∀ q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model QR.surface.kind).prod (𝓡 1)) I ΦR q))
     (hiL : Injective ΦL) (hiR : Injective ΦR) {φ : ℝ → (X ≃ₘ⟮I, I⟯ X)}
     (hφadd : ∀ s t x, φ (s + t) x = φ s (φ t x)) {d : ℝ}
     (hsL : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦL (QL.collar lL (t, halfPoint s hs), v) = φ (-(d * s)) (ΦL (QL.collar lL (t, halfZero), v)))
+      ΦL (QL.collar lL (t, halfSpacePoint s hs), v) = φ (-(d * s)) (ΦL (QL.collar lL (t, halfZero), v)))
     (hsR : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦR (QR.collar lR (t, halfPoint s hs), v) = φ (d * s) (ΦR (QR.collar lR (t, halfZero), v)))
+      ΦR (QR.collar lR (t, halfSpacePoint s hs), v) = φ (d * s) (ΦR (QR.collar lR (t, halfZero), v)))
     (hrange : range (sideTorus QL lL ΦL) = range (sideTorus QR lR ΦR))
     (hinj : InjOn (fun y : Torus × ℝ => φ (d * y.2) (sideTorus QL lL ΦL y.1))
       signedCollarSource) :
@@ -250,9 +263,9 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
       S.source = signedCollarSource ∧
       (∀ y, S y = φ (d * y.2) (sideTorus QL lL ΦL y.1)) ∧
       (∀ t s (hs : s ≤ 0), -1 < s →
-        S (t, s) = ΦL (QL.collar lL (t.1, halfPoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
+        S (t, s) = ΦL (QL.collar lL (t.1, halfSpacePoint (-s) (neg_nonneg.2 hs)), t.2)) ∧
       (∀ t s (hs : 0 ≤ s), s < 1 →
-        S (t, s) = ΦR (QR.collar lR ((m t).1, halfPoint s hs), (m t).2)) ∧
+        S (t, s) = ΦR (QR.collar lR ((m t).1, halfSpacePoint s hs), (m t).2)) ∧
       (∀ y ∈ S.target, I.IsInteriorPoint y) ∧
       ∀ t, sideTorus QR lR ΦR (m t) = sideTorus QL lL ΦL t := by
   set yL := sideTorus QL lL ΦL with hyL
@@ -261,7 +274,7 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
   have hne : (signedCollarSource : Set (Torus × ℝ)).Nonempty :=
     ⟨((1 : Torus), 0), by norm_num, by norm_num⟩
   obtain ⟨S, hSs, hSt, hSf⟩ :=
-    hsweep.exists_partialDiffeomorph_of_injOn isOpen_signedCollarSource' hne hinj
+    hsweep.exists_partialDiffeomorph_of_injOn ThreeManifold.isOpen_signedCollarSource hne hinj
   have hV : IsOpen {y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1} :=
     (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
   have hVne : ({y : Torus × ℝ | 0 < y.2 ∧ y.2 < 1}).Nonempty :=
@@ -270,7 +283,7 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
     (isLocalDiffeomorphOn_collarFlow QR lR hΦR hbR hsR).exists_partialDiffeomorph_of_injOn hV hVne
       (injOn_collarFlow QR lR hiR hsR)
   have hsL' : ∀ t v s (hs : 0 ≤ s), s < 1 →
-      ΦL (QL.collar lL (t, halfPoint s hs), v) =
+      ΦL (QL.collar lL (t, halfSpacePoint s hs), v) =
         φ ((-d) * s) (ΦL (QL.collar lL (t, halfZero), v)) :=
     fun t v s hs h1 => by rw [hsL t v s hs h1, neg_mul]
   obtain ⟨PL, hPLs, hPLt, hPLf⟩ :=
@@ -361,4 +374,4 @@ theorem exists_syncedSeam {kL kR : ℕ} (QL : PlanarBase.{u} kL) (QR : PlanarBas
 
 end Seam
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

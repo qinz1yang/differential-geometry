@@ -1,21 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Pairing
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
-open DifferentialGeometry.Tensor.Multilinear
-open DifferentialGeometry.Tensor.RicciIdentity
+module
+
+public import DifferentialGeometry.Geometry.TensorField.OutputLowering
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -24,9 +14,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Coordinates
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -34,259 +23,6 @@ variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
-def differential1FormFun (u : M -> Real) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-  dualToCotangent (I := I) (mvfderiv (I := I) u x).toLinearMap
-
-def duField (u : M -> Real) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-  differential1FormFun (I := I) u x
-
-
-def DuFieldRealizes (u : M -> Real)
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (∞ : WithTop ℕ∞) 1) : Prop :=
-  ∀ x : M, du x = duField (I := I) u x
-
-private theorem duFun_contMDiff
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u) :
-    letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
-      (M := M) 1
-    letI := TangentBundle.contMDiffVectorBundle (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞))
-    ContMDiff I (I.prod 𝓘(Real, Tensor0SModel 1 Real E)) (∞ : WithTop ℕ∞)
-      (fun p : M =>
-        (⟨p, differential1FormFun (I := I) u p⟩ :
-          TotalSpace (Tensor0SModel 1 Real E)
-            (fun p : M => Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
-              (I := I) (M := M) 1 p))) := by
-  let _ := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
-    (M := M) 1
-  let _ := TangentBundle.contMDiffVectorBundle (I := I) (M := M)
-    (n := (∞ : WithTop ℕ∞))
-  let d := Module.finrank Real E
-  let b : Module.Basis (Fin d) Real E := Module.finBasis Real E
-  let F : (p : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 p :=
-    fun p : M => differential1FormFun (I := I) u p
-  refine (contMDiff_multilinearSection_iff_coord (TangentSpace I)
-    (∞ : WithTop ℕ∞) b F).mpr ?_
-  intro σ x₀
-  let j : CoordinateIdx (𝕜 := Real) E := σ 0
-  have hframe :
-      ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
-        (fun p : M =>
-          (⟨p, coordinateFrameAt (I := I) x₀ j p⟩ :
-            TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
-    exact (coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffAt
-      (coordinateFrameSet_open (I := I) x₀)
-      (coordinateFrameAt_mem (I := I) x₀) j
-  have hderiv :
-      ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-        (fun p : M =>
-          mvfderiv (I := I) u p (coordinateFrameAt (I := I) x₀ j p)) x₀ :=
-    mvfderiv_apply_contMDiffAt_of_section (I := I)
-      (f := u) (X := coordinateFrameAt (I := I) x₀ j)
-      hu.contMDiffAt hframe
-  refine hderiv.congr_of_eventuallyEq ?_
-  filter_upwards
-    [(coordinateFrameSet_open (I := I) x₀).mem_nhds
-      (coordinateFrameAt_mem (I := I) x₀)] with p hp
-  have hslot :
-      (fun a : Fin 1 =>
-          (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p
-            (b (σ a))) =
-        fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ j p := by
-    funext a
-    fin_cases a
-    have hp_source : p ∈ (chartAt H x₀).source := by
-      simpa [coordinateFrameSet, coordinateTrivializationAt] using hp
-    rw [coordinateFrameAt_apply_of_mem (I := I) (x₀ := x₀) (x := p) hp j]
-    convert congrArg
-      (fun L : E →L[Real] TangentSpace I p => L (b j))
-      (TangentBundle.symmL_trivializationAt (I := I) (𝕜 := Real) hp_source) using 1
-    all_goals rfl
-  rw [continuousMultilinearMap_basis_repr]
-  change ((trivializationAt (Tensor0SModel 1 Real E)
-      (Bundle.continuousMultilinearMap Real 1 E (TangentSpace I : M -> Type _)) x₀
-      ⟨p, F p⟩).2)
-      (fun a : Fin 1 => b (σ a)) =
-    mvfderiv (I := I) u p (coordinateFrameAt (I := I) x₀ j p)
-  change (tensor0SSpaceFiberContinuousLinearEquiv
-      (I := I) (M := M) 1 p (F p)).compContinuousLinearMap
-      (fun _ : Fin 1 =>
-        (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p)
-      (fun a : Fin 1 => b (σ a)) =
-    mvfderiv (I := I) u p (coordinateFrameAt (I := I) x₀ j p)
-  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply, hslot]
-  simp [F, differential1FormFun, mvfderiv, NormedSpace.fromTangentSpace]
-  rfl
-
-noncomputable def duSec
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u) :
-    OneFormSection (I := I) (M := M) := by
-  letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I)
-    (M := M) 1
-  exact ⟨fun x : M => differential1FormFun (I := I) u x,
-    duFun_contMDiff (I := I) u hu⟩
-
-@[simp]
-theorem duSec_apply
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u)
-    (x : M) :
-    duSec (I := I) u hu x = differential1FormFun (I := I) u x := by
-  rfl
-
-
-theorem duSec_realizes
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u) :
-    DuFieldRealizes (I := I) u (duSec (I := I) u hu) := by
-  intro x
-  simp [duField]
-
-theorem differential1FormFun_apply_eq_mvfderiv
-    (u : M -> Real) (x : M) (v : TangentSpace I x) :
-    differential1FormFun (I := I) u x (fun _ : Fin 1 => v) =
-      mvfderiv (I := I) u x v := by
-  simp [differential1FormFun, mvfderiv, NormedSpace.fromTangentSpace]
-
-theorem dphi_apply_smooth
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u)
-    (Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _)) :
-    ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun p : M => mvfderiv (I := I) u p (Y p)) := by
-  let du : OneFormSection (I := I) (M := M) := duSec (I := I) u hu
-  let Slots : Fin 1 ->
-      ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
-    fun _ => Y
-  have hraw :=
-    TensorMultilinear.contMDiff_tensor0SField_apply (I := I) (M := M) du Slots
-  have hfun :
-      (fun p : M => du p (fun i : Fin 1 => Slots i p)) =
-        fun p : M => mvfderiv (I := I) u p (Y p) := by
-    funext p
-    rw [duSec_apply]
-    exact differential1FormFun_apply_eq_mvfderiv (I := I) u p (Y p)
-  simpa [hfun] using hraw
-
-theorem dphi_apply_mdiffAt
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u)
-    (Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (x : M) :
-    MDifferentiableAt I 𝓘(Real, Real)
-      (fun p : M => mvfderiv (I := I) u p (Y p)) x :=
-  (dphi_apply_smooth (I := I) u hu Y).contMDiffAt.mdifferentiableAt (by simp)
-
-
-theorem differential1FormFun_apply_eq_inner_gradientFun
-    (g : SmoothRiemannianMetric I M) (u : M -> Real)
-    (x : M) (v : TangentSpace I x) :
-    differential1FormFun (I := I) u x (fun _ : Fin 1 => v) =
-      g.inner x (gradientFun (I := I) g u x) v := by
-  rw [differential1FormFun_apply_eq_mvfderiv]
-  exact (inner_gradientFun (I := I) g u x v).symm
-
-noncomputable def nablaDuAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (∞ : WithTop ℕ∞) 1) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-  nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 cov X du x
-
-def hessianAt
-    (Hess : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-  Hess x
-
-def HessianRealizesNablaDuAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (∞ : WithTop ℕ∞) 1)
-    (Hess : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (x : M) : Prop :=
-  ∀ (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-      (Y : TangentSpace I x),
-    Hess x (vec2 (X x) Y) =
-      nablaDuAt (I := I) cov X du x (fun _ : Fin 1 => Y)
-
-theorem nablaDu_eq_hessian
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (∞ : WithTop ℕ∞) 1)
-    (Hess : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (x : M)
-    (hHess : HessianRealizesNablaDuAt (I := I) cov du Hess x)
-    (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (Y : TangentSpace I x) :
-    nablaDuAt (I := I) cov X du x (fun _ : Fin 1 => Y) =
-      Hess x (vec2 (X x) Y) :=
-  (hHess X Y).symm
-
-theorem hess_of_nabla
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (∞ : WithTop ℕ∞) 1)
-    (Hess : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (x : M)
-    (h : NablaOneFormRealizesAt (I := I) cov du Hess x) :
-    HessianRealizesNablaDuAt (I := I) cov du Hess x := by
-  intro X Y
-  simpa [nablaDuAt] using h X Y
-
-noncomputable def hessianSec
-    [T2Space M]
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (∞ : WithTop ℕ∞))
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u) :
-    TwoTensorSection (I := I) (M := M) :=
-  totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    1 cov (duSec (I := I) u hu)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 cov hcov (duSec (I := I) u hu))
-
-@[simp]
-theorem hessianSec_apply
-    [T2Space M]
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (∞ : WithTop ℕ∞))
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u)
-    (x : M) :
-    hessianSec (I := I) cov hcov u hu x =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        1 cov (duSec (I := I) u hu) x := by
-  rfl
-
-theorem hessianSec_nabla
-    [T2Space M]
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (∞ : WithTop ℕ∞))
-    (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u) :
-    NablaOneFormRealizes (I := I) cov (duSec (I := I) u hu)
-      (hessianSec (I := I) cov hcov u hu) := by
-  intro x X Y
-  have hreal :=
-    totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      1 cov (duSec (I := I) u hu)
-      (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-        1 cov hcov (duSec (I := I) u hu))
-  have h := TotalNabla0SRealizes.apply (I := I) hreal X x (fun _ : Fin 1 => Y)
-  have hslots :
-      Fin.cons (X x) (fun _ : Fin 1 => Y) = vec2 (I := I) (X x) Y := by
-    funext a
-    fin_cases a <;> rfl
-  rw [← hslots]
-  simpa [hessianSec, nablaDuAt] using h
 
 theorem hess_sub_conn
     [T2Space M]
@@ -305,7 +41,7 @@ theorem hess_sub_conn
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
   let X : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) :=
@@ -330,9 +66,9 @@ theorem hess_sub_conn
     funext a
     fin_cases a <;> simp [vec2, hX, hY]
   have hdiff :=
-    nabla0SFun_sub_cov (I := I) cov cov' X (fun _ : Fin 1 => Y)
+    Connection.TensorNabla.Iterated.nabla0SFun_sub_cov (I := I) cov cov' X (fun _ : Fin 1 => Y)
       (duSec (I := I) u hu) x
-  simp only [component0S_apply]
+  simp only [Coordinates.component0S_apply]
   rw [hslots]
   change
     hessianSec (I := I) cov hcov u hu x (vec2 (I := I) (X x) (Y x)) -
@@ -357,7 +93,6 @@ theorem hess_sub_conn
       (fun _ : Fin 1 => Y x)).symm
   · simp [vec2, hupdate, Tensor0SSpace.eval_eq]
 
-
 theorem hessianSec_realizesAt
     [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -371,90 +106,6 @@ theorem hessianSec_realizesAt
     (fun y : M => hessianSec (I := I) cov hcov u hu y) x
     ((hessianSec_nabla (I := I) cov hcov u hu) x)
 
-theorem hessSec_inner_cov
-    [T2Space M]
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (∞ : WithTop ℕ∞))
-    (g : SmoothRiemannianMetric I M)
-    (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible
-      (I := I) cov g)
-    (f : M -> Real) (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f)
-    (x : M) (v w : TangentSpace I x) :
-    hessianSec (I := I) cov hcov f hf x (vec2 (I := I) v w) =
-      g.inner x ((cov (fun y : M => gradientFun (I := I) g f y) x) v) w := by
-  let X : ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _) :=
-    (ContMDiffSection.exists_eq_at
-      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x v).choose
-  let Y : ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _) :=
-    (ContMDiffSection.exists_eq_at
-      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x w).choose
-  let G : (y : M) -> TangentSpace I y :=
-    fun y => gradientFun (I := I) g f y
-  have hX : X x = v :=
-    (ContMDiffSection.exists_eq_at
-      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x v).choose_spec
-  have hY : Y x = w :=
-    (ContMDiffSection.exists_eq_at
-      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x w).choose_spec
-  have hYm : MDiffAt (T% fun y : M => Y y) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hGm : MDiffAt (T% fun y : M => G y) x :=
-    gradientFun_mdiffAt (I := I) g hf x
-  have hmetric := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
-    (I := I) hmc (X x) hGm hYm
-  have hmetric_ext :
-      mvfderiv (I := I) (fun y : M => g.inner y (G y) (Y y)) x (X x) =
-        g.inner x (cov G x (X x)) (Y x) +
-          g.inner x (G x) (cov (fun y : M => Y y) x (X x)) := by
-    exact hmetric
-  have hnabla_eval :
-      nablaDuAt (I := I) cov X (duSec (I := I) f hf) x
-          (fun _ : Fin 1 => Y x) =
-        mvfderiv (I := I)
-            (fun y : M => duSec (I := I) f hf y (fun _ : Fin 1 => Y y)) x
-            (X x) -
-          duSec (I := I) f hf x
-            (fun _ : Fin 1 => (cov (fun y : M => Y y) x) (X x)) := by
-    simpa [nablaDuAt] using
-      nabla0SFun_one_eval_smooth_slots (I := I) cov X Y
-        (duSec (I := I) f hf) x
-  have hdu :
-      (fun y : M => duSec (I := I) f hf y (fun _ : Fin 1 => Y y)) =
-        fun y : M => g.inner y (G y) (Y y) := by
-    funext y
-    rw [duSec_apply]
-    exact differential1FormFun_apply_eq_inner_gradientFun (I := I) g f y (Y y)
-  have hcorr :
-      duSec (I := I) f hf x
-          (fun _ : Fin 1 => (cov (fun y : M => Y y) x) (X x)) =
-        g.inner x (G x) (cov (fun y : M => Y y) x (X x)) := by
-    rw [duSec_apply]
-    exact differential1FormFun_apply_eq_inner_gradientFun
-      (I := I) g f x ((cov (fun y : M => Y y) x) (X x))
-  calc
-    hessianSec (I := I) cov hcov f hf x (vec2 (I := I) v w) =
-        hessianSec (I := I) cov hcov f hf x
-          (vec2 (I := I) (X x) (Y x)) := by rw [hX, hY]
-    _ = nablaDuAt (I := I) cov X (duSec (I := I) f hf) x
-          (fun _ : Fin 1 => Y x) :=
-      (hessianSec_nabla (I := I) cov hcov f hf) x X (Y x)
-    _ = mvfderiv (I := I)
-          (fun y : M => duSec (I := I) f hf y (fun _ : Fin 1 => Y y)) x
-          (X x) -
-        duSec (I := I) f hf x
-          (fun _ : Fin 1 => (cov (fun y : M => Y y) x) (X x)) := hnabla_eval
-    _ = mvfderiv (I := I) (fun y : M => g.inner y (G y) (Y y)) x (X x) -
-        g.inner x (G x) (cov (fun y : M => Y y) x (X x)) := by
-      rw [hdu, hcorr]
-    _ = g.inner x (cov G x (X x)) (Y x) := by
-      rw [hmetric_ext]
-      ring
-    _ = g.inner x ((cov (fun y : M => gradientFun (I := I) g f y) x) v) w := by
-      rw [hX, hY]
-
 noncomputable def nablaHessSec
     [T2Space M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -462,9 +113,9 @@ noncomputable def nablaHessSec
       (∞ : WithTop ℕ∞))
     (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u) :
     Tensor0SSection (I := I) (M := M) 3 :=
-  totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+  Connection.TensorNabla.Iterated.totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     2 cov (hessianSec (I := I) cov hcov u hu)
-    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+    (Connection.TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
       2 cov hcov (hessianSec (I := I) cov hcov u hu))
 
 @[simp]
@@ -476,7 +127,7 @@ theorem nablaHess_apply
     (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u)
     (x : M) :
     nablaHessSec (I := I) cov hcov u hu x =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov (hessianSec (I := I) cov hcov u hu) x := by
   rfl
 
@@ -491,26 +142,57 @@ theorem nablaHess_realizes
       (hessianSec (I := I) cov hcov u hu) x
       (nablaHessSec (I := I) cov hcov u hu x) := by
   have h1 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov (duSec (I := I) u hu)
         (hessianSec (I := I) cov hcov u hu) := by
     simpa [hessianSec] using
-      (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (Connection.TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         1 cov (duSec (I := I) u hu)
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        (Connection.TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           1 cov hcov (duSec (I := I) u hu)))
   have h2 :
-      TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      Connection.TensorNabla.Iterated.TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov (hessianSec (I := I) cov hcov u hu)
         (nablaHessSec (I := I) cov hcov u hu) := by
     simpa [nablaHessSec] using
-      (totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (Connection.TensorNabla.Iterated.totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov (hessianSec (I := I) cov hcov u hu)
-        (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        (Connection.TensorNabla.Regularity.totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
           2 cov hcov (hessianSec (I := I) cov hcov u hu)))
   exact nabla2OneFormRealizesAt_of_totalNabla (I := I) cov
     (duSec (I := I) u hu) (hessianSec (I := I) cov hcov u hu)
     (nablaHessSec (I := I) cov hcov u hu) h1 h2 x
+
+theorem nablaHessSec_congr
+    [T2Space M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (x : M) :
+    nablaHessSec (I := I) D hD u hu x = nablaHessSec (I := I) C hC u hu x := by
+  have hHess : hessianSec (I := I) D hD u hu = hessianSec (I := I) C hC u hu := by
+    apply ContMDiffSection.ext
+    intro y
+    exact hessianSec_congr D C hD hC (fun σ hσ => hDC σ y hσ) u hu
+  have hΓ : DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL
+      (I := I) D x (extChartAt I x x) =
+      DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL
+        (I := I) C x (extChartAt I x x) := by
+    ext X v
+    rw [DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL_apply_of_mem
+      D x (mem_extChartAt_target x),
+      DifferentialGeometry.Geometry.Connection.TensorNabla.connectionEndomorphismInChartL_apply_of_mem
+        C x (mem_extChartAt_target x)]
+    rw [extChartAt_to_inv (I := I) x]
+    rw [hDC _ x (DifferentialGeometry.Geometry.Connection.TensorNabla.mdifferentiableAt_tangentConstInChart_of_mem
+      v (mem_baseSet_trivializationAt E (TangentSpace I) x))]
+  change Connection.TensorNabla.Iterated.totalNabla0SFun 2 D (hessianSec (I := I) D hD u hu) x =
+    Connection.TensorNabla.Iterated.totalNabla0SFun 2 C (hessianSec (I := I) C hC u hu) x
+  rw [hHess]
+  unfold Connection.TensorNabla.Iterated.totalNabla0SFun
+  rw [hΓ]
 
 theorem freezeFirst_elim0 {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
@@ -519,19 +201,18 @@ theorem freezeFirst_elim0 {x : M}
   let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
       (TangentSpace I x) :=
     Module.finBasis Real (TangentSpace I x)
-  apply ext0S_basis (I := I) basis
+  apply Coordinates.ext0S_basis (I := I) basis
   intro slots
   have hslots :
       (fun a : Fin 2 => basis (slots a)) =
         vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
     funext a
     fin_cases a <;> rfl
-  simp only [component0S_apply]
+  simp only [Coordinates.component0S_apply]
   rw [hslots, freezeFirstTwo0S_apply]
   congr 1
   funext a
   fin_cases a <;> rfl
-
 
 theorem traceFirstTwo_elim0
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -604,7 +285,6 @@ theorem scalar_laplacian_trace_of_hessian
     ScalarLaplacianRealizesTraceAt (I := I) cov g f hessF :=
   htrace
 
-
 theorem scalar_laplacian_trace_of_pair
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
@@ -655,9 +335,9 @@ theorem lapTrace_of_slots
     let basis : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
         (TangentSpace I x) :=
       Module.finBasis Real (TangentSpace I x)
-    apply ext0S_basis (I := I) basis
+    apply Coordinates.ext0S_basis (I := I) basis
     intro slots
-    simp only [component0S_apply]
+    simp only [Coordinates.component0S_apply]
     have hslot_vec :
         (fun a : Fin 2 => basis (slots a)) =
           vec2 (I := I) (basis (slots 0)) (basis (slots 1)) := by
@@ -672,14 +352,13 @@ theorem lapTrace_of_slots
   exact htrace.trans
     ((ScalarLaplacianRealizesTraceAt.eq_trace (I := I) cov g f hessF hlap).symm)
 
-
 theorem ScalarLaplacianRealizesTraceAt.toInBasis
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (f : M -> Real)
     (hessF :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -702,7 +381,7 @@ private theorem hessian_component_eq_inner_cov_gradient
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (f : M -> Real)
-    (duSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (duSec : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (∞ : WithTop ℕ∞) 1)
     (hessF : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
@@ -739,7 +418,7 @@ private theorem hessian_component_eq_inner_cov_gradient
             (X i x) -
           duSec x (fun _ : Fin 1 => (cov (fun y : M => X j y) x) (X i x)) := by
     simpa [nablaDuAt] using
-      nabla0SFun_one_eval_smooth_slots (I := I) cov (X i) (X j) duSec x
+      NablaComponents.OneForm.nabla0SFun_one_eval_smooth_slots (I := I) cov (X i) (X j) duSec x
   have hcorr :
       duSec x (fun _ : Fin 1 => (cov (fun y : M => X j y) x) (X i x)) =
         g.inner x (G x) (cov (fun y : M => X j y) x (X i x)) := by
@@ -774,9 +453,9 @@ theorem scalarLaplacianRealizesTraceAt_of_nablaDu
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (f : M -> Real)
-    (duSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (duSec : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (∞ : WithTop ℕ∞) 1)
     (hessF : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
@@ -792,7 +471,7 @@ theorem scalarLaplacianRealizesTraceAt_of_nablaDu
   rw [← metricTrace0S2InBasis_eq_metricTrace (I := I) g basis gInv hinv
     (hessF x) Fin.elim0]
   unfold laplacian divergence metricTrace0S2InBasis
-  rw [linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis gInv hinv
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis gInv hinv
     (cov (fun y : M => gradientFun (I := I) g f y) x).toLinearMap]
   apply Finset.sum_congr rfl
   intro i _
@@ -811,7 +490,6 @@ theorem scalarLaplacianRealizesTraceAt_of_nablaDu
     (I := I) cov g hmc basis f duSec hessF X hfields hdu hHess hgrad i j]
   rfl
 
-
 theorem scalarLapTraceAt_of_nablaDu
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -819,9 +497,9 @@ theorem scalarLapTraceAt_of_nablaDu
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv)
     (f : M -> Real)
-    (duSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (duSec : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (∞ : WithTop ℕ∞) 1)
     (hessF : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
@@ -850,36 +528,11 @@ theorem scalarLap_canon
     (hgrad : MDiffAt (T% fun y : M => gradientFun (I := I) g f y) x) :
     ScalarLaplacianRealizesTraceAt (I := I) cov g f
       (hessianSec (I := I) cov hcov f hf x) := by
-  classical
-  let basis :
-      Module.Basis (CoordinateIdx (𝕜 := Real) E) Real (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
-    fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent (I := I) g x k
-        l
-        (extChartAt I x x)
-  let X :
-      CoordinateIdx (𝕜 := Real) E ->
-        ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
-    fun i =>
-      (ContMDiffSection.exists_eq_at
-        (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
-        x (basis i)).choose
-  have hfields : SmoothBasisFieldsAt (I := I) basis X := by
-    intro i
-    dsimp [X]
-    exact
-      (ContMDiffSection.exists_eq_at
-        (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
-        x (basis i)).choose_spec
-  exact scalarLaplacianRealizesTraceAt_of_nablaDu (I := I) cov g hmc basis gInv
-    (inverseMetricFlatModelInChart_metricInverseInBasis_center
-      (I := I) g x)
-    f (duSec (I := I) f hf)
-    (fun y : M => hessianSec (I := I) cov hcov f hf y)
-    X hfields (duSec_realizes (I := I) f hf)
-    (hessianSec_realizesAt (I := I) cov hcov f hf x) hgrad
+  have : MDiffAt (T% fun y : M => gradientFun (I := I) g f y) x := hgrad
+  unfold ScalarLaplacianRealizesTraceAt
+  rw [laplacian_eq_metricTrace_hessian (I := I) cov hcov g hmc hf x]
+  exact (traceFirstTwo_elim0 (I := I) g
+    (hessianSec (I := I) cov hcov f hf x)).symm
 
 theorem scalarLap_smooth
     [T2Space M]
@@ -893,8 +546,10 @@ theorem scalarLap_smooth
     (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f) :
     ScalarLaplacianRealizesTraceAt (I := I) cov g f
       (hessianSec (I := I) cov hcov f hf x) := by
-  exact scalarLap_canon (I := I) cov hcov g hmc f hf
-    (gradientFun_mdiffAt (I := I) g hf x)
+  unfold ScalarLaplacianRealizesTraceAt
+  rw [laplacian_eq_metricTrace_hessian (I := I) cov hcov g hmc hf x]
+  exact (traceFirstTwo_elim0 (I := I) g
+    (hessianSec (I := I) cov hcov f hf x)).symm
 
 theorem lap_sub_conn
     [T2Space M]
@@ -945,8 +600,8 @@ theorem lap_sub_conn
             (CovariantDerivative.difference cov cov' x) (duSec (I := I) u hu x) := by
         abel
   rw [hlap, hlap', hHess]
-  simp only [scalarLapTraceAt, metricTracePair0SAt, inner0S,
-    MetricFiberData.inner, map_sub]
+  simp only [scalarLapTraceAt, metricTracePair0SAt, DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.inner0S,
+    DifferentialGeometry.Geometry.Metric.MetricFiberData.inner, map_sub]
   ring
 
 theorem lapTrace_nablaSec
@@ -955,7 +610,7 @@ theorem lapTrace_nablaSec
     (g : SmoothRiemannianMetric I M)
     (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
     (f : M -> Real)
-    (duSec : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    (duSec : Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (∞ : WithTop ℕ∞) 1)
     (hessF : (y : M) ->
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y)
@@ -969,10 +624,10 @@ theorem lapTrace_nablaSec
   classical
   let basis :
       Module.Basis (CoordinateIdx (𝕜 := Real) E) Real (TangentSpace I y) :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) y
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) y
   let gInv : CoordinateIdx (𝕜 := Real) E -> CoordinateIdx (𝕜 := Real) E -> Real :=
     fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent (I := I) g y k
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent (I := I) g y k
         l
         (extChartAt I y y)
   let X :
@@ -990,7 +645,7 @@ theorem lapTrace_nablaSec
         (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
         y (basis i)).choose_spec
   exact scalarLapTraceAt_of_nablaDu (I := I) cov g hmc basis gInv
-    (inverseMetricFlatModelInChart_metricInverseInBasis_center
+    (MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g y)
     f duSec hessF X hfields hdu (hHess y) (hgrad y)
 

@@ -3,19 +3,26 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
-import DifferentialGeometry.Topology.PiecewiseLinear.DoubleHalfSpaceChart
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryTraceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
+public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
+
+public section
 
 open Set Topology Metric
 open scoped Manifold
@@ -328,7 +335,7 @@ theorem exists_commonWallComplex {E : Type} [NormedAddCommGroup E] [NormedSpace 
       have hc₀ := centroid_mem_openSimplex hne
       have hc₀B : w.centroid ℝ id ∈ (PiecewiseLinear.boundaryComplex 3 Q').space := by
         rw [hQ'B]
-        exact hw.2 (openSimplex_subset_convexHull w hc₀)
+        exact hw.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull w hc₀)
       have hwB : w ∈ (PiecewiseLinear.boundaryComplex 3 Q').faces :=
         mem_faces_of_mem_openSimplex_of_mem_space
           (fun t ht => ((mem_boundaryComplex_faces_iff 3 Q').mp ht).1) hwQ' hc₀ hc₀B
@@ -388,7 +395,7 @@ theorem exists_commonWallComplex {E : Type} [NormedAddCommGroup E] [NormedSpace 
       have hc₀ := centroid_mem_openSimplex (Q.nonempty_of_mem_faces hs)
       have hc₀L : s.centroid ℝ id ∈ (restrict K' (L i).space).space := by
         rw [(hK'aff i).1]
-        exact hsL (openSimplex_subset_convexHull s hc₀)
+        exact hsL (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hc₀)
       obtain ⟨t, ht, hc₀t⟩ := (restrict K' (L i).space).mem_space_iff.mp hc₀L
       have hst : convexHull ℝ (s : Set (E × E × ℝ)) ⊆ convexHull ℝ (t : Set (E × E × ℝ)) :=
         hQ.convexHull_subset_of_mem_openSimplex ht.1 hs hc₀ hc₀t

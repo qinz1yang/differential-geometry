@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Exponential.Smoothness.Domain
-import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length
-import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
-import Mathlib.Analysis.Convex.PathConnected
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length
+public import DifferentialGeometry.Geometry.Metric.Path.Length
+public import DifferentialGeometry.Topology.Manifold.Path.Reparametrization
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 open scoped ContDiff ENNReal Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -19,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def radialPath (g : SmoothRiemannianMetric I M) (p : M) (v : TangentSpace I p)
     (hv : v ∈ expDomain g p) : Path p (expMap g p v) :=
   ((Path.segment (0 : E) (show E from v)).map'
-    ((contMDiffOn_expMap g p).continuousOn.mono (by
+    ((Smoothness.contMDiffOn_expMap g p).continuousOn.mono (by
       rw [Path.range_segment]
       exact (starConvex_expDomain g p).segment_subset hv))).cast
     (expMap_zero g p).symm rfl
@@ -52,7 +55,7 @@ theorem contMDiffOn_extend_radialPath (g : SmoothRiemannianMetric I M) (p : M)
   have hline : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => t • (show E from v)) := by
     rw [contMDiff_iff_contDiff]
     exact contDiff_id.smul contDiff_const
-  have h := (contMDiffOn_expMap g p).comp hline.contMDiffOn
+  have h := (Smoothness.contMDiffOn_expMap g p).comp hline.contMDiffOn
     (fun _ ht => smul_mem_expDomain hv ht)
   exact h.congr (eqOn_extend_radialPath g p v hv)
 
@@ -77,14 +80,14 @@ theorem riemannianELength_radialPath [(x : M) → ENorm (TangentSpace I x)]
       (eqOn_extend_radialPath g p v hv).symm
   rw [Path.riemannianELength,
     Manifold.pathELength_congr (eqOn_extend_radialPath g p v hv),
-    Geodesic.pathELength_eq_arcLength_of_enorm_eq g zero_le_one
-      ((Geodesic.speedSqrt_integrableOn_Icc_of_C1 g zero_le_one hγ).mono_set Ioo_subset_Icc_self)
+    Comparison.Variation.Curve.pathELength_eq_arcLength_of_enorm_eq g zero_le_one
+      ((Comparison.Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn g zero_le_one hγ).mono_set Ioo_subset_Icc_self)
       (fun t _ => hEnorm _ _)]
   have hdom : (show TangentSpace I p from (1 : ℝ) • (show E from v)) ∈ expDomain g p := by
     change (1 : ℝ) • (show E from v) ∈ expDomain g p
     rw [one_smul]
     exact hv
   simpa only [one_mul] using!
-    congrArg ENNReal.ofReal (arcLength_expMap_smul g p (show E from v) hdom)
+    congrArg ENNReal.ofReal (MinimizingDomain.Length.arcLength_expMap_smul g p (show E from v) hdom)
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential

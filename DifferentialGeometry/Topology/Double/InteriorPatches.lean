@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Double.Reflection
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.Double.ClosedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,6 @@ open Set Function Topology
 namespace DifferentialGeometry.Topology
 variable {X : Type*} [TopologicalSpace X]
   (B : Set X) (r : C(X, ℝ)) (hr : ∀ b : B, r b.val = 0) (hn : ∀ x, 0 ≤ r x)
-
 
 def doublePositivePatch : OpenPartialHomeomorph X (Double B) where
   toFun := doublePositive B
@@ -30,7 +33,6 @@ def doublePositivePatch : OpenPartialHomeomorph X (Double B) where
   open_target := isOpen_lt continuous_const (doubleHeight B r hr).continuous
   continuousOn_toFun := (doublePositive B).continuous.continuousOn
   continuousOn_invFun := (doubleFold B).continuous.continuousOn
-
 
 def doubleNegativePatch : OpenPartialHomeomorph X (Double B) where
   toFun := doubleNegative B

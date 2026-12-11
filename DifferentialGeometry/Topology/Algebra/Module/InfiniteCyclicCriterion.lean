@@ -1,6 +1,10 @@
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
+module
+
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+
+public section
 
 noncomputable section
 
@@ -88,8 +92,6 @@ theorem not_nonempty_linearEquiv_int_of_subsingleton [Subsingleton A] :
       _ = 0 := map_zero e
   exact one_ne_zero hone
 
-theorem nonempty_linearEquiv_int_int : Nonempty (ℤ ≃ₗ[ℤ] ℤ) := ⟨LinearEquiv.refl ℤ ℤ⟩
-
 theorem exists_surjective_linearMap_prod_int_int :
     ∃ g : (ℤ × ℤ) →ₗ[ℤ] ℤ, Function.Surjective g :=
   ⟨LinearMap.fst ℤ ℤ ℤ, fun y => ⟨(y, 0), rfl⟩⟩
@@ -121,7 +123,7 @@ theorem not_nonempty_linearEquiv_int_botSubmodule :
 
 end DifferentialGeometry.Algebra.Module
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Algebra.Module
 
 section ZsmulGenerator
 
@@ -159,7 +161,7 @@ theorem isUnit_apply_iff_isUnit_apply_of_linearEquiv_trans {B : Type*} [AddCommG
 
 end ZsmulGenerator
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Algebra.Module
 
 open Lean in
 run_cmd do
@@ -172,7 +174,6 @@ run_cmd do
       "nonempty_linearEquiv_int_iff_nontrivial_of_injective",
       "nonempty_linearEquiv_int_iff_exists_injective_and_exists_surjective",
       "not_nonempty_linearEquiv_int_of_subsingleton",
-      "nonempty_linearEquiv_int_int",
       "exists_surjective_linearMap_prod_int_int",
       "not_exists_injective_linearMap_prod_int_int",
       "not_nonempty_linearEquiv_int_prod_int_int",

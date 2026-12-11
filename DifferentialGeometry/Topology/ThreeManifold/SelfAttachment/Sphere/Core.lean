@@ -1,20 +1,25 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Interior
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Interior
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+
+open DifferentialGeometry.Topology.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev Core.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Core.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Core.S2 := Metric.sphere (0 : Core.E3) 1
+abbrev Core.S3 := Metric.sphere (0 : Core.E4) 1
 
-variable (P : S3)
+variable (P : Core.S3)
 
 theorem stereographicSmallBallChart_image_closedBall_one :
     (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 =
@@ -36,12 +41,12 @@ theorem stereographicSmallBallChart_image_closedBall_one :
     · rw [stereographicSmallBallChart_apply, smul_smul]
       norm_num
 
-private theorem cylinder_radius_norm (p : S2 × Icc (0 : ℝ) 1) :
+private theorem cylinder_radius_norm (p : Core.S2 × Icc (0 : ℝ) 1) :
     ‖((1 / 2 : ℝ) + (8 - 1 / 2) * p.2.val) • (-p.1).val‖ =
       1 / 2 + (8 - 1 / 2) * p.2.val := by
   rw [norm_smul, Real.norm_of_nonneg (by nlinarith [p.2.property.1]), norm_eq_of_mem_sphere, mul_one]
 
-theorem sphereDoublePuncturedHomeomorph_mem_first_closedBall (p : S2 × Icc (0 : ℝ) 1) :
+theorem sphereDoublePuncturedHomeomorph_mem_first_closedBall (p : Core.S2 × Icc (0 : ℝ) 1) :
     (sphereDoublePuncturedHomeomorph P p).val ∈
       (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ↔ p.2.val = 0 := by
   rw [stereographicSmallBallChart_image_closedBall_one, sphereDoublePuncturedHomeomorph_apply]
@@ -49,12 +54,17 @@ theorem sphereDoublePuncturedHomeomorph_mem_first_closedBall (p : S2 × Icc (0 :
     Metric.mem_closedBall, dist_zero_right, cylinder_radius_norm]
   constructor <;> intro h <;> nlinarith [p.2.property.1]
 
-theorem sphereDoublePuncturedHomeomorph_mem_second_closedBall (p : S2 × Icc (0 : ℝ) 1) :
+theorem sphereDoublePuncturedHomeomorph_mem_second_closedBall (p : Core.S2 × Icc (0 : ℝ) 1) :
     (sphereDoublePuncturedHomeomorph P p).val ∈
       (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ↔ p.2.val = 1 := by
-  rw [oppositeStereographicSmallBallChart_image, stereographicSmallBallChart_image_closedBall_one,
-    sphereDoublePuncturedHomeomorph_apply]
-  have hneg (x : S3) : x ∈ Neg.neg '' ((stereographic' 3 P).symm '' Metric.closedBall 0 (1 / 2)) ↔
+  rw [show (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1 =
+        Neg.neg '' ((stereographicSmallBallChart P).chart '' Metric.closedBall 0 1) from by
+      rw [show (oppositeStereographicSmallBallChart P).chart =
+          Neg.neg ∘ (stereographicSmallBallChart P).chart from
+        funext (oppositeStereographicSmallBallChart_apply P)]
+      exact Set.image_comp Neg.neg (stereographicSmallBallChart P).chart (Metric.closedBall 0 1),
+    stereographicSmallBallChart_image_closedBall_one, sphereDoublePuncturedHomeomorph_apply]
+  have hneg (x : Core.S3) : x ∈ Neg.neg '' ((stereographic' 3 P).symm '' Metric.closedBall 0 (1 / 2)) ↔
       -x ∈ (stereographic' 3 P).symm '' Metric.closedBall 0 (1 / 2) := by
     constructor
     · rintro ⟨y, hy, rfl⟩
@@ -73,7 +83,7 @@ variable (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
 
 include h0 h1 in
 theorem sphereDoublePuncturedInteriorImage_eq :
-    (sphereDoublePuncturedInteriorImage P D hI : Set S3) =
+    (sphereDoublePuncturedInteriorImage P D hI : Set Core.S3) =
       ((stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
         (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1)ᶜ := by
   ext x
@@ -107,11 +117,11 @@ theorem sphereDoublePuncturedInteriorImage_eq :
       intro he
       have he1 : p.2.val = 1 := ht.symm.trans (by rw [unitIntervalRestriction_apply, he, h1])
       exact hx (Or.inr (hp ▸ (sphereDoublePuncturedHomeomorph_mem_second_closedBall P p).mpr he1))
-    let q : DoubleCylinder.Interior := ⟨(p.1, t.val), mem_univ _,
+    let q : SelfAttachment.Interior := ⟨(p.1, t.val), mem_univ _,
       lt_of_le_of_ne t.property.1 (Ne.symm ht0), lt_of_le_of_ne t.property.2 ht1⟩
     refine ⟨q, ?_⟩
     change (sphereDoublePuncturedHomeomorph P (p.1, unitIntervalRestriction D hI t)).val = x
     rw [(unitIntervalRestriction D hI).apply_symm_apply]
     exact hp
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
-open DifferentialGeometry.Geometry.Operator
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+
+public section
+
 
 noncomputable section
 
@@ -18,8 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma christoffelCorrection_symm_cancel
@@ -32,10 +34,9 @@ lemma christoffelCorrection_symm_cancel
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun j _ => ?_)
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [chartChristoffel_symm (I := I) g α j i k (extChartAt I α x)]
+  rw [ChartBridge.chartChristoffel_symm (I := I) g α j i k (extChartAt I α x)]
   congr 1
   ring
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartLeviCivita_torsion_free_on (g : SmoothRiemannianMetric I M) (α : M) :

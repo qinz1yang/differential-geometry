@@ -1,17 +1,24 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.InteriorTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedVolumeLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.BallEstimate.UniformUpperBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.BallEstimate.UniformUpperBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.LowerBound.InteriorTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedVolumeLimit
+
+open DifferentialGeometry.Analysis.TimeInterval
+open DifferentialGeometry.RicciFlow.Noncollapsing
+open DifferentialGeometry.Geometry.Metric.SolutionBasic
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Set
-open scoped ContDiff Manifold
+open _root_.Bundle Set
+open scoped ContDiff _root_.Manifold
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open MeasureTheory
 
 universe u uE uH
@@ -32,18 +39,17 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem no_local_collapsing
     {omega : Real} (h0omega : 0 < omega)
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0omega))
-    (hS : IsSolutionOn (I := I) S)
+    (S : SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (RealTimeInterval.closedOpen 0 omega h0omega))
     {rho : Real} (hrho : 0 < rho) :
-    NoLocalCollapsing S rho := by
+    NoLocalCollapsing S (RealTimeInterval.closedOpen 0 omega h0omega) rho := by
   classical
   by_cases hdim : Module.finrank ℝ E = 0
   · let : Subsingleton E := Module.finrank_zero_iff.mp hdim
     let : Subsingleton H := I.injective.subsingleton
     let : DiscreteTopology M := ChartedSpace.discreteTopology H M
     let : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
-    let mu := riemannianVolumeMeasure (I := I) (M := M) (S.base.metric 0)
+    let mu := riemannianVolumeMeasure (I := I) (M := M) (S.metric 0)
     let : mu.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure _
     let : IsFiniteMeasure mu := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace _
     have hmu : 0 < mu Set.univ := isOpen_univ.measure_pos mu Set.univ_nonempty
@@ -58,29 +64,29 @@ theorem no_local_collapsing
     have hset : B.set = Set.univ := by
       apply Set.eq_univ_of_forall
       intro x
-      change riemannianEDistOf (S.base.metric (time : ℝ)) B.center x <
+      change riemannianEDistOf (S.metric (time : ℝ)) B.center x <
         ENNReal.ofReal B.radius
       rw [Subsingleton.elim x B.center, riemannianEDistOf_self]
       exact ENNReal.ofReal_pos.mpr B.radius_pos
     have hmeasure := volumeMeasure_le (I := I) (M := M)
-      (S.base.metric (time : ℝ)) (S.base.metric 0)
+      (S.metric (time : ℝ)) (S.metric 0)
       (Q := 1) zero_lt_one (fun x v => by rw [hv x v]; simp)
     rw [hdim, pow_zero, mul_one, ENNReal.ofReal_toReal hmutop]
     calc
       mu Set.univ ≤ riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric (time : ℝ)) Set.univ := by
-        simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_smul] using
+          (S.metric (time : ℝ)) Set.univ := by
+        simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_smul] using
           hmeasure Set.univ
       _ = B.volume := by
-        simp only [FlowMetricBall.volume, volumeMeasureOn_eq_metric,
-          SolutionOn.family_metric, hset]
+        simp only [FlowMetricBall.volume, Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric,
+          hset]
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : MetricSpace M := TopologicalSpace.metrizableSpaceMetric M
   let : T2Space (TangentBundle I M) := inferInstance
   obtain ⟨tauE, kappaE, htauE, htauEomega, hkappaE, hearly⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.VolumeComparison.family_vol_low
-      (I := I) (M := M) (rho := rho) h0omega S.family.metric hS.smoothMetric
+    DifferentialGeometry.Geometry.Comparison.Volume.Family.family_vol_low
+      (I := I) (M := M) (rho := rho) h0omega S.metric hS.smoothMetric
   let a₀ : Real := tauE / 4
   let a : Real := tauE / 2
   have ha₀a : a₀ < a := by
@@ -169,8 +175,8 @@ theorem no_local_collapsing
     have hvol' : ENNReal.ofReal kappaE *
         ENNReal.ofReal B.radius ^ Module.finrank Real E ≤ B.volume := by
       simpa only [FlowMetricBall.volume, FlowMetricBall.set,
-        FlowMetricBall.setAt, volumeMeasureOn_eq_metric,
-        SolutionOn.family_metric] using hvol
+        FlowMetricBall.setAt, Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric,
+        SolutionFamily.family_metric] using hvol
     exact (mul_le_mul'
       (ENNReal.ofReal_le_ofReal (min_le_left kappaE kappaL)) le_rfl).trans hvol'
   · have hat : a ≤ (t : Real) := le_of_not_ge ht
@@ -277,4 +283,4 @@ theorem no_local_collapsing
 
 end SmoothCapstone
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

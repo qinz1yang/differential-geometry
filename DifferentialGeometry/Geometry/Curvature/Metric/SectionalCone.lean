@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+
+public section
 
 set_option autoImplicit false
 
@@ -9,8 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Convex
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

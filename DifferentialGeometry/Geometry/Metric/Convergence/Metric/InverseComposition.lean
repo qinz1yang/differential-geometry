@@ -1,18 +1,60 @@
-import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MapDistance
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.MapDistance
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-  (crossModel_edist_le_of_metric_upper crossModel_toReal_transfer)
+open DifferentialGeometry.Geometry.Comparison (crossModel_edist_le_of_metric_upper crossModel_toReal_transfer)
 
 variable {E E' E'' H H' H'' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -24,8 +66,8 @@ variable {E E' E'' H H' H'' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section InnerBounds
 variable {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K ∞ P]
@@ -109,7 +151,7 @@ private theorem exists_distance_comparison_of_quadratic_bounds
   let r := s / 10
   have hr : 0 < r := by positivity
   have hc (t : ℝ) (hts : t ≤ 8 * s) : IsCompact (riemannianClosedBallOf g p t) :=
-    hcompact.of_isClosed_subset (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p) continuous_const)
+    hcompact.of_isClosed_subset (isClosed_le (Comparison.Distance.continuous_riemannianEDist g p) continuous_const)
       (riemannianClosedBallOf_mono _ _ hts)
   have hr2 : r ≤ 2 * s := by dsimp [r]; linarith
   have hsub : riemannianClosedBallOf g p r ⊆ riemannianClosedBallOf g p (2 * s) :=
@@ -117,7 +159,7 @@ private theorem exists_distance_comparison_of_quadratic_bounds
   refine ⟨r, hr, by dsimp [r]; linarith, hc r (by linarith), ?_, ?_⟩
   · filter_upwards [hsource, hmetricconv (1 / 4) (by norm_num)] with i hi hmi
     refine ⟨hsub.trans hi, ?_⟩
-    apply DifferentialGeometry.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
+    apply DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
       g (Hn i) (C i) p hr (by norm_num : 0 < (2 : ℝ)) (by linarith)
       (hc r (by linarith)) (hsub.trans hi)
     intro y hy v
@@ -226,7 +268,7 @@ private theorem exists_inverse_composition_domain_of_tendsto_marks
     have hyR : y ∈ riemannianClosedBallOf gInf p Rsrc :=
       riemannianClosedBallOf_mono gInf p hs2.le hy
     have hd : riemannianEDistOf (hSeq n) (A n p) (A n y) ≤ ENNReal.ofReal (4 * s) := by
-      have hb := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      have hb := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
         gInf (hSeq n) (A n) p y hRsrc (by norm_num : (0 : ℝ) < 2) hAs
         (fun z hz v => by
           rw [← hAm z hz v]
@@ -273,7 +315,6 @@ private theorem exists_inverse_composition_domain_of_tendsto_marks
   change riemannianEDistOf (hend n) (x n) (x n) ≤ _
   rw [riemannianEDistOf_self]
   exact bot_le
-
 
 theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
     (gInf gRef : SmoothRiemannianMetric I M) (gSeq : ℕ → SmoothRiemannianMetric I M)
@@ -358,7 +399,7 @@ theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
   · filter_upwards [hcaptureC, hdomain] with n hcap hn
     exact ⟨hcap.1, hcap.2, hn.2.2.2⟩
   have hdist : Tendsto (fun n => riemannianEDistOf gInf p (u n)) atTop (𝓝 0) := by
-    have hh := (Geometry.Riemannian.continuous_riemannianEDist gInf p).continuousAt.tendsto.comp hu
+    have hh := (Comparison.Distance.continuous_riemannianEDist gInf p).continuousAt.tendsto.comp hu
     change Tendsto (fun n => riemannianEDistOf gInf p (u n)) atTop
       (𝓝 (riemannianEDistOf gInf p p)) at hh
     simpa only [riemannianEDistOf_self] using hh
@@ -369,7 +410,7 @@ theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
       ENNReal.ofReal 2 * riemannianEDistOf gInf p (u n) := by
     filter_upwards [hdomain, hmetricC 1 zero_lt_one, hsmall] with n hn hmn hun
     rw [← hn.2.2.2]
-    apply PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    apply Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       gInf (hend n) (C n) p (u n) (by positivity) (by norm_num) hn.1 _ hun
     intro y hy v
     have hb := (hmn y hy v).2
@@ -382,14 +423,12 @@ theorem exists_inverse_composition_distance_comparison_of_tendsto_marks
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (Eventually.of_forall fun _ => bot_le) hbound
 
-end DifferentialGeometry.CheegerGromovCompactness
-
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 section
 open Manifold
 
 namespace DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Curvature
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -516,7 +555,7 @@ theorem exists_inverse_composition_of_localPullMetric
     have hn := metric_inner_self_nonneg gW z v
     nlinarith [(hbound z hz v).2]
   have hAsource (z : W) (hz : z ∈ riemannianClosedBallOf gW w (R / 4)) : A z ∈ B.source := by
-    have hd := PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.crossModel_edist_le_of_metric_upper
+    have hd := Comparison.crossModel_edist_le_of_metric_upper
       gW gN A w (L := 2) (by norm_num) (by positivity : 0 ≤ R / 4)
       (by linarith : 3 * (R / 4) < R) hsource hupper hw hz
     have hAz : A z ∈ riemannianClosedBallOf gN (f p) (r / 8) := by
@@ -531,14 +570,14 @@ theorem exists_inverse_composition_of_localPullMetric
     intro z hz
     exact ⟨hsource (hinner hz), hAsource z hz⟩
   have hcompact : IsCompact (riemannianClosedBallOf gW w (R / 4)) :=
-    hcpt.of_isClosed_subset (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gW w) continuous_const) hinner
+    hcpt.of_isClosed_subset (isClosed_le (Comparison.Distance.continuous_riemannianEDist gW w) continuous_const) hinner
   have hlower : ∀ z ∈ riemannianClosedBallOf gW w (R / 4), ∀ v : TangentSpace Iw z,
       gW.inner z v v ≤ (2 : ℝ)^2 *
         gN.inner (A z) (mfderiv Iw J A z v) (mfderiv Iw J A z v) := by
     intro z hz v
     have hn := metric_inner_self_nonneg gW z v
     nlinarith [(hbound z (hinner hz) v).1]
-  have hc := DifferentialGeometry.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
+  have hc := DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
     gW gN A w (by positivity : 0 < R / 4) (by norm_num : (0 : ℝ) < 2)
     (by linarith : R / 16 < (R / 4) / 2) hcompact (fun z hz => hsource (hinner hz)) hlower
   refine ⟨B,hBs,hBt,hBf,hfB,hBsymm,?_,hDsource,?_,?_⟩
@@ -567,7 +606,6 @@ theorem exists_inverse_composition_of_localPullMetric
     rw [hAv,hBf]
 
 end
-
 
 end DifferentialGeometry.Geometry.Metric
 

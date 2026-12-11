@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set MeasureTheory TopologicalSpace
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 variable {E F H H' M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -21,7 +24,7 @@ variable {E F H H' M N : Type*}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance PullbackPartial.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 private local instance (U : Opens M) : MeasurableSpace U := borel U
 private local instance (U : Opens M) : BorelSpace U := ⟨rfl⟩
@@ -35,21 +38,21 @@ theorem setLIntegral_image_partialDiffeomorph
     (hmetric : ∀ x ∈ U, ∀ v w : TangentSpace I x,
       g.inner x v w = h.inner (Phi x) (mfderiv I J Phi x v) (mfderiv I J Phi x w))
     {A : Set M} (hA : MeasurableSet A) (hAU : A ⊆ U) (f : N → ℝ≥0∞) :
-    ∫⁻ y in Phi '' A, f y ∂riemannianVolumeMeasure (I := J) (M := N) h =
-      ∫⁻ x in A, f (Phi x) ∂riemannianVolumeMeasure (I := I) (M := M) g := by
+    ∫⁻ y in Phi '' A, f y ∂Riemannian.riemannianVolumeMeasure (I := J) (M := N) h =
+      ∫⁻ x in A, f (Phi x) ∂Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
   let V : Opens N := ⟨Phi '' (U : Set M), image_opens_isOpen Phi hU⟩
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen J V.isOpen)
-  let e : U ≃ₘ⟮I, J⟯ V := PartialDiffeomorph.toOpensDiffeo Phi hU
-  have hpull : g.restrictOpen U = Diffeomorph.pullbackMetricCross (h.restrictOpen V) e := by
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen J V.isOpen)
+  let e : U ≃ₘ⟮I, J⟯ V := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Phi hU
+  have hpull : g.restrictOpen U = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen V) e := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner]
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
     change g.inner (x : M) v w = h.inner (Phi x) (mfderiv I J e x v) (mfderiv I J e x w)
-    rw [PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU]
+    rw [DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU]
     exact hmetric x x.property v w
   have himage : MeasurableSet (Phi '' A) := by
     have hv : MeasurableEmbedding (Subtype.val : V → N) :=
@@ -79,7 +82,7 @@ theorem setLIntegral_image_partialDiffeomorph
       exact hx
   have he : MeasurableEmbedding (e.symm : V → U) := e.symm.toHomeomorph.measurableEmbedding
   have hchange := he.lintegral_map
-    (μ := (riemannianVolumeMeasure (I := J) (M := V) (h.restrictOpen V)).restrict
+    (μ := (Riemannian.riemannianVolumeMeasure (I := J) (M := V) (h.restrictOpen V)).restrict
       (e.symm ⁻¹' (Subtype.val ⁻¹' A)))
     (fun x : U => f (Phi (x : M)))
   rw [← he.restrict_map,
@@ -91,4 +94,4 @@ theorem setLIntegral_image_partialDiffeomorph
   rw [Geometry.Measure.setLIntegral_restrictOpen h V himage (image_mono hAU) f] at hchange
   exact hchange.symm
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

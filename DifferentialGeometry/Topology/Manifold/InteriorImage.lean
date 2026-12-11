@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+module
+
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+
+public section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
@@ -37,5 +41,19 @@ theorem isOpen_image_interior_of_isImmersion
   rintro y ⟨x, hx, rfl⟩
   exact immersion_image_mem_nhds (hf.isImmersionAt x) hdim hx
     ((I.isOpen_interior (n := ∞) (by norm_num)).mem_nhds hx)
+
+theorem isOpen_image_of_isImmersion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I' : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I' ∞ M]
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ E' G}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+    {f : M → N} (hf : IsImmersion I' J ∞ f)
+    (hdim : Module.finrank ℝ E = Module.finrank ℝ E')
+    {W : Set M} (hW : IsOpen W) (hWi : W ⊆ I'.interior M) : IsOpen (f '' W) := by
+  rw [isOpen_iff_mem_nhds]
+  rintro y ⟨x, hxW, rfl⟩
+  exact immersion_image_mem_nhds (hf.isImmersionAt x) hdim (hWi hxW) (hW.mem_nhds hxW)
 
 end DifferentialGeometry.Topology.Manifold

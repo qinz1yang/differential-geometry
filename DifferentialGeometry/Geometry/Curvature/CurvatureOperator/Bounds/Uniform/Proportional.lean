@@ -1,29 +1,26 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.FrameEnergy
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import Mathlib.Topology.Order.Compact
+module
 
-open DifferentialGeometry.TensorMetric
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.FrameEnergy
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq
     riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-
 
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SBundle
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -32,16 +29,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma metric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
 
 omit [SigmaCompactSpace M] in
 theorem exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
@@ -58,7 +45,7 @@ theorem exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
   refine ⟨Ccurv, hCcurv_cont, hCcurv_nonneg, ?_⟩
   intro x v w T
   obtain ⟨n, e, horth, hrepr, hvw⟩ :=
-    riemannianFiberNormSq_riemannOp_tensorCovS_vw_factor_le (I := I) (M := M) g t x v w T
+    Tensor.riemannianFiberNormSq_riemannOp_tensorCovS_vw_factor_le (I := I) (M := M) g t x v w T
   have hvv_nonneg : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g x v
   have hww_nonneg : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) (M := M) g x w
   have hvw_nonneg : 0 ≤ g.inner x v v * g.inner x w w := mul_nonneg hvv_nonneg hww_nonneg
@@ -120,17 +107,17 @@ theorem riemannianFiberNormSq_riemannOp_covGrad_uniform_proportional_bound
           hCcurv_bound x v w ((covGrad (I := I) (M := M) g 0 s S).toSection x)
     _ = Ccurv x * (g.inner x v v * g.inner x w w *
             riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-              ((covGrad (I := I) (M := M) g 0 s S).toSection x)) := by ring
+              ((covGrad (I := I) (M := M) g 0 s S).toSection x)) := by simp only [mul_assoc]
     _ ≤ max C₀ 0 * (g.inner x v v * g.inner x w w *
             riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
               ((covGrad (I := I) (M := M) g 0 s S).toSection x)) :=
           mul_le_mul_of_nonneg_right hCcurv_le hfactor_nonneg
     _ = max C₀ 0 * g.inner x v v * g.inner x w w *
             riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-              ((covGrad (I := I) (M := M) g 0 s S).toSection x) := by ring
+              ((covGrad (I := I) (M := M) g 0 s S).toSection x) := by simp only [mul_assoc]
 
-end Elliptic
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform
 
 end

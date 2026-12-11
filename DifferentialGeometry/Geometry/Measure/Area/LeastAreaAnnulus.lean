@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
-import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
+public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
 
+public section
 
 noncomputable section
 
@@ -15,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M] [Nonempty M]
 
-
-
 theorem leastSpanningArea_le_add_annulus (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ₀ γ₁ : lipschitzContractibleLoop g) {K : ℝ≥0}
     (hH : ∀ p q, riemannianEDistOf g
@@ -29,8 +29,6 @@ theorem leastSpanningArea_le_add_annulus (g : SmoothRiemannianMetric 𝓘(ℝ, E
   obtain ⟨v, hv, hvarea⟩ := exists_competitor_attach_geodesicAnnulus g hH hu
   have hle := leastSpanningArea_le_competitor g γ₁ hv
   linarith
-
-
 
 theorem exists_leastSpanningArea_annulus_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ ρ C : ℝ≥0, 0 < ρ ∧ 0 < C ∧ ∀ γ₀ γ₁ : lipschitzContractibleLoop g,

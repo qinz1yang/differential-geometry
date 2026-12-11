@@ -1,44 +1,181 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
 
-/-!
-# A long collar across a product annulus piece
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.OrderClosed
 
-Lane N3b, for `MergedSolidTorus` of `Seifert/MoveAbsorb.lean`.
+@[expose] public section
 
-The planar annulus `planarSet 2` (`1/2 ≤ ‖z‖ ≤ 3`) carries for each boundary circle `n` the long
-collar `annulusLongCollar n`, `(t, s) ↦ (r_n ∓ s/4) τ_n t` for `0 ≤ s < 10`: the formula of
-`planarCollar 2 n` on a longer interval, whose image is everything but the opposite circle
-`n.rev` (`annulusLongCollar_or`). Near `s = 10` it is the short collar of `n.rev` read backwards
-with the circle coordinate inverted (`annulusLongCollar_near_end`). The depth
-`annulusDepth n z = ± (‖z‖ - r_n)` is `s/4` along the collar, and the two depths add up to `5/2`.
-
-A piece `P : ProductFibredPiece T i 2` is `Pₐ × S¹` for an abstract `PlanarBase 2`; the two
-smooth embeddings onto `planarModel 2` give a diffeomorphism `planarSet 2 ≅ Pₐ`
-(`annulusBaseDiffeomorph`, by `IsSmoothEmbedding.diffeomorphOfRangeEq`) carrying the planar
-boundary circles to those of `Pₐ`. Pushing a planar collar `κ` through it and the trivialization
-gives a half collar `annulusPieceCollar P κ` of the piece. The pushed long collar of the port `nf`
-agrees on the torus with the collar of the presentation at that port, and the pushed short collar
-of the other port `nn` with the collar at `nn`. Straightening twice
-(`exists_torusCollar_straightening`, in the piece as a compact carrier, supported in the disjoint
-open sets of depth `< 5/4` about either torus) gives `exists_annulus_longCollar`: a half collar
-`Λ` of the piece on `T² × [0, 10)` which is the presentation collar of `nf` near `0`, the
-presentation collar of `nn` read backwards (circle coordinate inverted) near `10`, and whose image
-together with the torus of `nn` is the whole piece.
--/
-
-set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem planarCenter_two (n : Fin 2) : planarCenter 2 n = 0 := by
   simp [planarCenter]
@@ -140,7 +277,7 @@ def annulusLongCollar (n : Fin 2) :
     unfold planarCollarInv
     rw [annulusLongMap_val n hp', hd, planarCollarFormula_sub, planarTwist_smul,
       planarTwist_planarTwist, unitOf_smul (annulusRadius_pos n hs0 hp'.le),
-      show 4 * (p.2.val 0 / 4) = p.2.val 0 by ring, halfSpaceOneLift_coord]
+      show 4 * (p.2.val 0 / 4) = p.2.val 0 by ring, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   right_inv' := by
     intro x hx
     have hx' : annulusDepth n x.val.down < 10 / 4 := hx
@@ -296,7 +433,7 @@ theorem annulusLongCollar_or {n n' : Fin 2} (h : n ≠ n') (x : planarSet.{u} 2)
         (((planarCollar.{u} 2 (Or.inl rfl) n').symm x).1, halfZero) := by
       refine Prod.ext rfl ?_
       change Manifold.halfSpaceOneLift (4 * annulusDepth n' x.val.down) = halfZero
-      rw [hd, mul_zero, ← halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+      rw [hd, mul_zero, ← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift 0 le_rfl]
       rfl
     change (planarCollar.{u} 2 (Or.inl rfl) n') ((planarCollar.{u} 2 (Or.inl rfl) n').symm x) =
       x at hinv
@@ -332,7 +469,7 @@ section Product
 variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {i : Fin T.components.count}
 
 def annulusBaseDiffeomorph (P : ProductFibredPiece T i 2) :
-    planarSet.{u} 2 ≃ₘ⟮𝓡∂ 2, SurfaceModel.model P.base.surface.kind⟯ P.base.surface.Carrier :=
+    planarSet.{u} 2 ≃ₘ⟮𝓡∂ 2, Geometrization.GraphPresentation.SurfaceModel.model P.base.surface.kind⟯ P.base.surface.Carrier :=
   (planarBase.{u} 2 (Or.inl rfl)).isSmoothEmbedding.diffeomorphOfRangeEq P.base.isSmoothEmbedding
     (by rw [(planarBase.{u} 2 (Or.inl rfl)).range_embedding, P.base.range_embedding])
 
@@ -362,7 +499,9 @@ theorem annulusPieceCollar_apply (P : ProductFibredPiece T i 2)
     (κ : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
       (planarSet.{u} 2) ∞) (p : Torus × EuclideanHalfSpace 1) :
     annulusPieceCollar P κ p =
-      P.trivialization (annulusBaseDiffeomorph P (κ (p.1.1, p.2)), p.1.2) :=
+      P.trivialization (annulusBaseDiffeomorph P (κ (p.1.1, p.2)), p.1.2) := by
+  change P.trivialization (annulusBaseDiffeomorph P (κ (p.1.1, p.2)), p.1.2) =
+      P.trivialization (annulusBaseDiffeomorph P (κ (p.1.1, p.2)), p.1.2)
   rfl
 
 theorem annulusPieceCollar_source (P : ProductFibredPiece T i 2)
@@ -426,7 +565,7 @@ theorem exists_piece_straightening
     ∃ δ > 0, ∃ Φ : (T.components.piece i) ≃ₘ⟮T.cutCarrier.model, T.cutCarrier.model⟯
       (T.components.piece i),
       (∀ p t, t.1 0 < δ → Φ (c₀ (p, t)) = c₁ (p, t)) ∧ EqOn Φ id Oᶜ :=
-  exists_torusCollar_straightening (C := GC.Topology.componentCarrier T.cutCarrier T.components i)
+  exists_torusCollar_straightening (C := DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i)
     c₀ c₁ hsrc h₀ hb hO hK
 
 private theorem diffeo_symm_fix {Φ : (T.components.piece i) ≃ₘ⟮T.cutCarrier.model,
@@ -597,4 +736,4 @@ theorem exists_annulus_longCollar (P : ProductFibredPiece T i 2) {nf nn : Fin 2}
 
 end Product
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

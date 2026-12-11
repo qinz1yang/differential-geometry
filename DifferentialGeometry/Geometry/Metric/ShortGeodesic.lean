@@ -1,13 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.SmoothLog
-import DifferentialGeometry.Geometry.Metric.ExponentialNeighborhood
-import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
+module
 
+public import DifferentialGeometry.Geometry.Metric.ExponentialNeighborhood
+public import DifferentialGeometry.Geometry.Metric.SmoothLog
 
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -18,26 +19,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [T2Space M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
 
-
 theorem minimizingLog_self (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (x : M) : minimizingLog g hg x x = 0 := by
   have h := (minimizingDiagLog_eventually_eq_branch g hg x).eq_of_nhds
-  rw [standardDiagonalInverseBranch_inv, diagExpInv_center] at h
+  rw [Exponential.DiagonalExponential.standardDiagonalInverseBranch_inv, Exponential.DiagonalExponential.diagExpInv_center] at h
   exact congrArg (fun u : TangentBundle I M => (u.2 : E)) h
-
-
 
 def shortGeodesic (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (x y : M) : ℝ → M :=
   intrinsicGeodesic (I := I) g hg x (minimizingLog g hg x y)
-
 
 theorem shortGeodesic_eq_exp (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (x y : M) (t : ℝ) :
@@ -59,9 +56,7 @@ theorem shortGeodesic_one (g : SmoothRiemannianMetric I M)
 theorem shortGeodesic_self (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (x : M) (t : ℝ) :
     shortGeodesic g hg x x t = x := by
-  rw [shortGeodesic_eq_exp, minimizingLog_self, smul_zero, expMapIntrinsic_zero]
-
-
+  rw [shortGeodesic_eq_exp, minimizingLog_self, smul_zero, Exponential.expMapIntrinsic_zero]
 
 theorem shortGeodesic_speed (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) {x y : M}
@@ -70,10 +65,8 @@ theorem shortGeodesic_speed (g : SmoothRiemannianMetric I M)
       (mfderiv 𝓘(ℝ, ℝ) I (shortGeodesic g hg x y) t 1)
       (mfderiv 𝓘(ℝ, ℝ) I (shortGeodesic g hg x y) t 1)) =
       (Manifold.riemannianEDist I x y).toReal := by
-  rw [shortGeodesic, intrinsicGeodesic_speedSq_eq]
+  rw [shortGeodesic, Exponential.intrinsicGeodesic_speedSq_eq]
   exact minimizingLog_norm g hg h
-
-
 
 theorem exists_smooth_shortGeodesic_neighborhood (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) :
@@ -102,8 +95,6 @@ theorem exists_smooth_shortGeodesic_neighborhood (g : SmoothRiemannianMetric I M
     intro p _
     exact shortGeodesic_eq_exp g hg p.2.1 p.2.2 p.1
 
-
-
 theorem exists_uniform_smooth_shortGeodesic (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) :
     ∃ (ρ : ℝ≥0) (W : Set (ℝ × (M × M))), 0 < ρ ∧ IsOpen W ∧
@@ -123,7 +114,7 @@ theorem exists_uniform_smooth_shortGeodesic (g : SmoothRiemannianMetric I M)
   obtain ⟨ρ, hρ, hρU⟩ : ∃ ρ : ℝ≥0, 0 < ρ ∧ ∀ x y,
       Manifold.riemannianEDist I x y ≤ (ρ : ℝ≥0∞) → (x, y) ∈ U := by
     let : PseudoEMetricSpace M := .ofRiemannianMetric I M
-    exact DifferentialGeometry.Analysis.exists_uniform_diagonal_radius hU
+    exact DifferentialGeometry.Topology.Compactness.exists_uniform_diagonal_radius hU
       (fun x => hdiagU (mem_range_self x))
   exact ⟨ρ, W, hρ, hW, fun t ht x y hxy => hAU ⟨htime ht, hρU x y hxy⟩, hs⟩
 

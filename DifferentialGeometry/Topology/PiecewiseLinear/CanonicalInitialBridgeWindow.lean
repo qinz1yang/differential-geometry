@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNormalization
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedComponent
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNormalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedComponent
+
+public section
 
 open Set Topology
 
@@ -30,7 +34,7 @@ theorem IsCanonicalTower.exists_initial_bridge_window [DecidableEq E3]
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (h286 : Moise286) (h314 : Moise314)
+    (h303 : SeparationPreservingAnnularSplit) (h286 : AnnularComponentBetweenPLSpheres) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk)
     (rows : Finset ℤ) {F : Set E3}
     (hFO : ∀ i ∈ towerWindowSeams rows, Disjoint F (interior (φ '' S (2 * i))))
     (hF : ∀ i ∈ rows, Disjoint F
@@ -58,7 +62,16 @@ theorem IsCanonicalTower.exists_initial_bridge_window [DecidableEq E3]
   obtain ⟨Y, hnorm⟩ := hX.exists_window_bridge_normalization ht hu hv huv he htw havoid
     h303 h286 h314 hmodel hwitness rows hFO hXF
   refine ⟨X, Y, hspace, ?_, hnorm⟩
-  rw [htw.initialSurface_eq_iUnion]
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := h '' D {u, v}, Dbdimg := h '' Dbd {u, v}, W := W,
+      I := interior (h '' C u ∪ h '' C v), P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hapart : dtw.apart :=
+    htw.apart
+  have hise : initialSurface S'' T'' P' = (⋃ i, T'' (2 * i) ∪ canonicalOddPiece S'' T'' i) ∪ {P'} :=
+    IsCanonicalTower.initialSurface_eq_iUnion dtw hconfig hapart
+  rw [hise]
   simp only [towerSurface, hspace]
 
 end DifferentialGeometry.Topology.PiecewiseLinear

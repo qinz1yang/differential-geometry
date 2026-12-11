@@ -1,19 +1,23 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+
+public section
 
 noncomputable section
 
 open Set Function Filter Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
+
+
 
 universe u
 
@@ -21,7 +25,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-namespace MFDerivAlongCurve
+
 
 theorem chartCoord_mfderiv_along_curve_eq_fderiv
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
@@ -260,10 +264,6 @@ theorem continuous_tangentMap_unitLift
     exact h_homeo.comp h_pair
   exact h_tan_cont.comp h_input_cont
 
-theorem mem_chartPullback_self {γ : ℝ → M} (t : ℝ) :
-    t ∈ γ ⁻¹' (chartAt H (γ t)).source := by
-  exact mem_chart_source H (γ t)
-
 omit [IsManifold I ∞ M] in
 theorem chartPullback_cover_compact
     {γ : ℝ → M} {s : Set ℝ} :
@@ -290,8 +290,8 @@ theorem exists_finite_chartPullback_subcover
     chartPullback_cover_compact (γ := γ)
   exact hs.elim_finite_subcover_image hopen hcover
 
-end MFDerivAlongCurve
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative

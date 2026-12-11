@@ -3,8 +3,124 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedDoubleInvolution
-import DifferentialGeometry.Topology.PiecewiseLinear.InvolutionTriangulation
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedDoubleInvolution
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+
+public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+theorem _root_.Convex.disjoint_image_affineInvolution
+    {E : Type*} [AddCommGroup E] [Module ℝ E] {C : Set E} (hC : Convex ℝ C)
+    (A : E →ᵃ[ℝ] E) (hA : Function.Involutive A)
+    (hfree : ∀ x ∈ C, A x ≠ x) : Disjoint C (A '' C) := by
+  rw [Set.disjoint_left]
+  rintro z hz ⟨y, hy, rfl⟩
+  have hmid : (1 / 2 : ℝ) • A y + (1 / 2 : ℝ) • y ∈ C :=
+    hC hz hy (by norm_num) (by norm_num) (by norm_num)
+  apply hfree _ hmid
+  rw [Convex.combo_affine_apply (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1), hA, add_comm]
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem IsPolyhedron.exists_simplicialComplex_affineInvolution_relative
+    {P : Set E} (hP : IsPolyhedron P) (A : E →ᵃ[ℝ] E)
+    (hA : Function.Involutive A) (hAP : MapsTo A P P)
+    {J : Type*} [Finite J] (C : J → Set E) (hC : ∀ j, IsPolyhedron (C j))
+    (hCP : ∀ j, C j ⊆ P) :
+    ∃ K : Geometry.SimplicialComplex ℝ E, K.faces.Finite ∧ K.space = P ∧
+      (∀ s ∈ K.faces, s.image A ∈ K.faces) ∧
+      ∀ j, (restrict K (C j)).space = C j := by
+  let Q : Option J → Set E := fun j => j.elim P C
+  have hQ : ∀ j, IsPolyhedron (Q j) := by
+    rintro (_ | j)
+    · exact hP
+    · exact hC j
+  obtain ⟨ι, _hι, l, hl⟩ := exists_isCellClosed_of_forall_isPolyhedron Q hQ
+  let m : ι ⊕ ι → E →ᵃ[ℝ] ℝ := Sum.elim l (fun i => (l i).comp A)
+  let r : (ι ⊕ ι → SignType) → (ι ⊕ ι → SignType) := fun σ => σ ∘ Sum.swap
+  have hrr (σ : ι ⊕ ι → SignType) : r (r σ) = σ := by
+    funext i
+    cases i <;> rfl
+  have hm (i : ι ⊕ ι) (x : E) : m i (A x) = m (Sum.swap i) x := by
+    cases i with
+    | inl i => rfl
+    | inr i => exact congrArg (l i) (hA x)
+  have hsign (x : E) : signVec m (A x) = r (signVec m x) := by
+    funext i
+    exact congrArg SignType.sign (hm i x)
+  have hopen {x : E} {σ : ι ⊕ ι → SignType} (hx : x ∈ openCell m σ) :
+      A x ∈ openCell m (r σ) := by
+    change signVec m (A x) = r σ
+    rw [hsign, hx]
+  have hcell {σ : ι ⊕ ι → SignType} (hσ : σ ∈ cellsOf m P) :
+      r σ ∈ cellsOf m P := by
+    obtain ⟨x, hx, rfl⟩ := hσ
+    exact ⟨A x, hAP hx, hsign x⟩
+  have hPm : IsCellClosed m P := (hl none).refine Sum.inl fun _ => rfl
+  have hCm (j : J) : IsCellClosed m (C j) :=
+    (hl (some j)).refine Sum.inl fun _ => rfl
+  let p (σ : ι ⊕ ι → SignType) : E :=
+    (1 / 2 : ℝ) • cellPt m P σ + (1 / 2 : ℝ) • A (cellPt m P (r σ))
+  have hp (σ : ι ⊕ ι → SignType) (hσ : σ ∈ cellsOf m P) :
+      p σ ∈ P ∧ p σ ∈ openCell m σ := by
+    have hsecond : A (cellPt m P (r σ)) ∈ openCell m σ := by
+      simpa only [hrr] using hopen (cellPt_spec m P (hcell hσ)).2
+    have hpoint : p σ ∈ openCell m σ :=
+      combo_mem_openCell m (cellPt_spec m P hσ).2 (openCell_subset_closedCell m σ hsecond)
+        (by norm_num) (by norm_num) (by norm_num)
+    exact ⟨closedCell_subset_of_isCellClosed m P hPm hσ
+      (openCell_subset_closedCell m σ hpoint), hpoint⟩
+  have hAp (σ : ι ⊕ ι → SignType) : A (p σ) = p (r σ) := by
+    dsimp only [p]
+    rw [Convex.combo_affine_apply (by norm_num : (1 / 2 : ℝ) + 1 / 2 = 1), hA, hrr, add_comm]
+  let c : CellCenters m P := ⟨p, hp⟩
+  let K := c.derived m P
+  have hfaces {s : Finset E} (hs : s ∈ K.faces) : s.image A ∈ K.faces := by
+    obtain ⟨d, hd, hne, rfl⟩ := (CellCenters.mem_derived_faces_iff m P c).mp hs
+    have hflag : IsCellFlag m P (d.image r) := by
+      refine ⟨fun τ hτ => ?_, fun τ hτ τ' hτ' => ?_⟩
+      · obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp hτ
+        exact hcell (hd.mem_cells hσ)
+      · obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp hτ
+        obtain ⟨σ', hσ', rfl⟩ := Finset.mem_image.mp hτ'
+        rcases hd.le_or_le hσ hσ' with h | h
+        · exact Or.inl fun i => h (Sum.swap i)
+        · exact Or.inr fun i => h (Sum.swap i)
+    rw [CellCenters.mem_derived_faces_iff]
+    refine ⟨d.image r, hflag, hne.image r, ?_⟩
+    rw [Finset.image_image, Finset.image_image]
+    exact Finset.image_congr fun σ _ => hAp σ
+  refine ⟨K, c.finite_derived_faces m P, c.space_derived m P hPm hP.isCompact,
+    fun _ hs => hfaces hs, fun j => ?_⟩
+  exact restrict_space_of_eq_biUnion K (C j)
+    (c.eq_biUnion_derived_faces m P hPm hP.isCompact (hCm j) (hCP j))
+
+open Classical in
+theorem IsPolyhedron.exists_simplicialComplex_affineInvolution
+    {P : Set E} (hP : IsPolyhedron P) (A : E →ᵃ[ℝ] E)
+    (hA : Function.Involutive A) (hAP : MapsTo A P P) :
+    ∃ K : Geometry.SimplicialComplex ℝ E, K.faces.Finite ∧ K.space = P ∧
+      ∀ s ∈ K.faces, s.image A ∈ K.faces := by
+  obtain ⟨K, hfin, hspace, hfaces, -⟩ :=
+    hP.exists_simplicialComplex_affineInvolution_relative A hA hAP
+      (fun j : Empty => j.elim) (fun j => j.elim) (fun j => j.elim)
+  exact ⟨K, hfin, hspace, hfaces⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
 
 open Set Topology
 
@@ -39,7 +155,7 @@ theorem IsPiecewiseAffineOn.exists_simplicialComplex_doublePointInvolution_relat
   let B (j : J) := Q ∩ (C j ×ˢ P)
   have hQ : IsPolyhedron Q := hf.isPolyhedron_doublePointRelation hP hloc
   obtain ⟨L, hLfin, hLQ, hLA, hLB⟩ :=
-    hQ.exists_simplicialComplex_affineInvolution_relative A hA hAQ B
+    hQ.exists_simplicialComplex_affineInvolution_relative (P := Q) A hA hAQ (J := J) B
       (fun j => hQ.inter ((hC j).prod hP)) (fun _ => inter_subset_left)
   have hLA' (s : Finset (E × E)) (hs : s ∈ L.faces) : s.image A ∈ L.faces := by
     convert hLA s hs using 2
@@ -84,7 +200,7 @@ theorem IsPiecewiseAffineOn.exists_simplicialComplex_doublePointInvolution_relat
       exact subset_convexHull ℝ _ hz
     let z : E × E := ∑ v ∈ t, weights t x v • (v, τ v)
     have hz : z ∈ convexHull ℝ (s : Set (E × E)) :=
-      (convex_convexHull ℝ _).sum_mem (fun _ hv => weights_nonneg hxt hv)
+      (convex_convexHull ℝ (s : Set (E × E))).sum_mem (fun _ hv => weights_nonneg hxt hv)
         (sum_weights hxt) hvertex
     have hz₁ : z.1 = x := by
       change (LinearMap.fst ℝ E E) z = x
@@ -103,7 +219,7 @@ theorem IsPiecewiseAffineOn.exists_simplicialComplex_doublePointInvolution_relat
     rw [hfaceImage s hs]
     refine ⟨(hKfaces _).mpr ⟨s.image A, hLA' s hs, rfl⟩, ?_⟩
     have hdisj := Convex.disjoint_image_affineInvolution
-      (convex_convexHull ℝ (s : Set (E × E))) A hA
+      (C := convexHull ℝ (s : Set (E × E))) (convex_convexHull ℝ (s : Set (E × E))) A hA
       (fun z hz => hfree z (hLQ ▸ L.convexHull_subset_space hs hz))
     rw [hHull, hHull, Finset.coe_image, ← A.image_convexHull]
     rw [Set.disjoint_left] at hdisj ⊢
@@ -152,6 +268,7 @@ theorem DoubleCoverDiagram.exists_projected_doublePointTriangulation
     R.exists_projected_map_of_embeddedDisk D
   obtain ⟨K, τ, hfin, hspace, hτ, hsimp, hspec, hfaces, hfront⟩ :=
     hf.exists_simplicialComplex_doublePointInvolution_relative
+      (P := D.domain) (J := Unit)
       D.isPLBall_domain.isPolyhedron hloc hcard (fun _ : Unit => frontier D.domain)
       (fun _ => D.isPLBall_domain.isPLSphere_frontier.isPolyhedron)
   refine ⟨K, τ, hfin, hspace, hτ, hsimp, fun x hx => ?_, ?_, ?_⟩

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,27 +1,28 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Matching
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
-import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroRealization
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.LaplacianDifferenceCore
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Potential.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.SeriesContinuity
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Parseval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Strong
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
-import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
+module
 
-open DifferentialGeometry.TensorMetric
-  (riemannianFiberNormSq
-   sq_unit_eval_le)
-open DifferentialGeometry.Tensor.RicciIdentity
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Matching
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
+public import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.DominatedConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Strong
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+public import DifferentialGeometry.Analysis.Parabolic.MassConservation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
+public import DifferentialGeometry.Geometry.Metric.Volume.ChartTraceFrame
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (sq_unit_eval_le)
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -31,17 +32,17 @@ noncomputable section
 open Bundle Filter MeasureTheory Set
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.RicciFlow.Evolution.Volume
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
+open DifferentialGeometry.Geometry.Metric.Volume
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -51,31 +52,29 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem rev_gram_smooth
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S) (T : Real) {U : Set Real}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) (T : Real) {U : Set Real}
     (hU : Set.MapsTo (fun r : Real => T - r) U D.regular)
     (x₀ : M) (i j : Fin (Module.finrank Real E)) :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun p : Real × M =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-          ((reverseFamily (I := I) (M := M) (flowG (I := I) S) T).metric p.1)
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+          ((reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric p.1)
           x₀ p.2 i j)
       (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
   let e := trivializationAt E (TangentSpace I) x₀
   change ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
     (fun p : Real × M =>
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-        ((reverseFamily (I := I) (M := M) (flowG (I := I) S) T).metric p.1)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I)
+        ((reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T).metric p.1)
         x₀ p.2 i j) (U ×ˢ e.baseSet)
   have hframe :
-      IsLocalFrameOn I E ∞ (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) e.baseSet :=
-    e.isLocalFrameOn_localFrame_baseSet I ∞ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+      IsLocalFrameOn I E ∞ (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) e.baseSet :=
+    e.isLocalFrameOn_localFrame_baseSet I ∞ (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
   have hrev : ContMDiff (𝓘(Real, Real).prod I) (𝓘(Real, Real).prod I) ∞
       (fun p : Real × M => (T - p.1, p.2)) :=
     (contMDiff_const.sub contMDiff_fst).prodMk contMDiff_snd
@@ -85,42 +84,42 @@ private theorem rev_gram_smooth
     exact ⟨hU hp.1, hp.2⟩
   have hcomp : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       ((fun q : Real × M =>
-        (S.family.metric q.1).inner q.2
-          (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i q.2)
-          (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j q.2)) ∘
+        (S.metric q.1).inner q.2
+          (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i q.2)
+          (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j q.2)) ∘
         fun p : Real × M => (T - p.1, p.2)) (U ×ˢ e.baseSet) :=
     (hS.smoothMetric.frameCompSmooth
-      (e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)) hframe i j).comp hrev.contMDiffOn hmap
+      (e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)) hframe i j).comp hrev.contMDiffOn hmap
   refine hcomp.congr ?_
   intro p hp
   have hx : p.2 ∈ e.baseSet := hp.2
-  simp only [Function.comp_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, reverse_metric]
-  rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx,
-    e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx]
+  simp only [Function.comp_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, reverse_metric]
+  rw [e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx,
+    e.localFrame_apply_of_mem_baseSet (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx]
   have hbasis (k : Fin (Module.finrank Real E)) :
-      e.basisAt (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) hx k = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k p.2 := by
-    unfold Bundle.Trivialization.basisAt DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
+      e.basisAt (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) hx k = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ k p.2 := by
+    unfold Bundle.Trivialization.basisAt DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber
     rw [Module.Basis.map_apply]
-    exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+    exact congrFun (e.symm_continuousLinearEquivAt_eq hx) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)
   rw [hbasis i, hbasis j]
-  have hmetric : (flowG (I := I) S).metric (T - p.1) =
-      S.family.metric (T - p.1) := by
+  have hmetric : (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S).metric (T - p.1) =
+      S.metric (T - p.1) := by
     rfl
   rw [hmetric]
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem rev_trace_eq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S) (T s : Real)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D) (T s : Real)
     (hs : T - s ∈ D.regular) (x : M) :
     traceTimeDerivMetricAt (I := I)
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) T) s x =
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T) s x =
         (2 : Real) * S.scalar (T - s) x := by
   classical
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
-  let Ric : RicciTensorField (I := I) (M := M) Real := fun r y X Y =>
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
+  let Ric : DifferentialGeometry.Geometry.Metric.Family.RicciTensorField (I := I) (M := M) Real := fun r y X Y =>
     -S.ricciAt (T - r) y (vec2 (I := I) X Y)
   let scalar : Real → M → Real := fun r y => -S.scalar (T - r) y
   have hsub : HasDerivAt (fun r : Real => T - r) (-1) s := by
@@ -130,10 +129,10 @@ private theorem rev_trace_eq
       rfl
     rw [hfun] at h
     simpa only [zero_sub] using h
-  have hEq : MetricVariationEquationDerivAt (I := I) G Ric s := by
+  have hEq : DifferentialGeometry.Geometry.Metric.Family.MetricVariationEquationDerivAt (I := I) G Ric s := by
     intro y X Y
     have hcomp := (metricDerivAt (I := I) S hS ⟨T - s, hs⟩ y X Y).comp s hsub
-    have hfun : ((fun r : Real => (S.family.metric r).inner y X Y) ∘
+    have hfun : ((fun r : Real => (S.metric r).inner y X Y) ∘
         fun r : Real => T - r) = fun r : Real => (G.metric r).inner y X Y := by
       funext r
       rfl
@@ -146,8 +145,8 @@ private theorem rev_trace_eq
     intro y
     have hy : y ∈ (trivializationAt E (TangentSpace I) y).baseSet := by
       exact mem_baseSet_trivializationAt E (TangentSpace I) y
-    let b := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) y hy
-    have hinv : MetricInverseInBasis (I := I) (G.metric s) y b
+    let b := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) y hy
+    have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (G.metric s) y b
         (fun i j => chartInvGramMatrix (I := I) (G.metric s) y y i j) := by
       simpa only [b] using
         chartInvGram_inverse (I := I) (G.metric s) y hy
@@ -158,15 +157,15 @@ private theorem rev_trace_eq
     change -S.scalar (T - s) y =
       ∑ i : Fin (Module.finrank Real E),
         ∑ j : Fin (Module.finrank Real E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric s) y y)⁻¹) i j *
+          ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric s) y y)⁻¹) i j *
             (-S.ricciAt (T - s) y
-              (vec2 (I := I) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y i y)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) y j y)))
-    rw [S.scalar_eq_metricTrace]
+              (vec2 (I := I) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) y i y)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) y j y)))
+    rw [S.scalar_apply]
     change -metricTracePair0SAt (I := I) (G.metric s)
       (S.ricciAt (T - s) y) = _
     rw [htrace]
-    simp only [b, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+    simp only [b, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
     rw [← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Finset.sum_neg_distrib]
@@ -174,8 +173,12 @@ private theorem rev_trace_eq
     simp only [chartInvGramMatrix]
     ring
   have htrace :=
-    traceTimeDerivMetricAt_eq_neg_two_scalar_of_metricDeriv
-      (I := I) (M := M) G Ric scalar hEq hScalar x
+    traceTimeDerivMetricAt_eq_neg_two_scalar (I := I) (M := M) G Ric scalar
+      (fun X Y => (hEq x X Y).deriv)
+      (DifferentialGeometry.Geometry.Curvature.scalar_eq_trace
+        (I := I) (M := M) (scalar s) (Ric s)
+        (volumeTraceInvMetricComponents (I := I) (M := M) (G.metric s))
+        (volumeTraceFrame (I := I) (M := M)) hScalar x)
   change traceTimeDerivMetricAt (I := I) G s x = _
   rw [htrace]
   dsimp only [scalar]
@@ -183,13 +186,13 @@ private theorem rev_trace_eq
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank Real E)] in
 theorem heatpot_mass_deriv
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {tau : Real} (htau : 0 ≤ tau) {u : Real → M → Real}
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-      (RealTimeInterval.closed 0 tau htau)
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 tau htau)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
       (fun r x =>
         (conjCoeff (I := I) (M := M) S ((T : Real) - r) : M → Real) x)
       u)
@@ -198,10 +201,10 @@ theorem heatpot_mass_deriv
     HasDerivAt
       (fun r : Real =>
         ∫ x, u r x ∂(volumeMeasureFamily (I := I) (M := M)
-          (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)) r))
+          (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) r))
       0 s := by
   classical
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
   let U : Set Real := Set.Ioo (0 : Real) tau ∩
     (fun r : Real => (T : Real) - r) ⁻¹' D.regular
   have hsub_cont : Continuous (fun r : Real => (T : Real) - r) :=
@@ -215,83 +218,73 @@ theorem heatpot_mass_deriv
   have hgram (x₀ : M) (i j : Fin (Module.finrank Real E)) :
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
         (U ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     simpa only [G] using
       rev_gram_smooth (I := I) (M := M) hS (T : Real) hUmap x₀ i j
   have hu_joint : ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
       (fun p : Real × M => u p.1 p.2) (U ×ˢ Set.univ) :=
     hu.jointSmooth.mono (Set.prod_mono Set.inter_subset_left Set.Subset.rfl)
-  have hvariation :
-      HasDerivAt
-        (fun r : Real => ∫ x, u r x ∂(volumeMeasureFamily (I := I) (M := M) G r))
-        (∫ x, (deriv (fun r : Real => u r x) s +
-              (1 / 2 : Real) * traceTimeDerivMetricAt (I := I) G s x * u s x)
-            ∂(volumeMeasureFamily (I := I) (M := M) G s)) s := by
-    simpa [volumeMeasureFamily, traceTimeDerivMetricAt] using
-      (first_var_joint (I := I) (M := M) hUopen hsU hgram hu_joint)
-  have hu_smooth : ContMDiff I 𝓘(Real, Real) ∞ (u s) :=
-    hu.sliceSmooth s ⟨hs.1.le, hs.2.le⟩
-  have hgreen :=
-    integral_smul_laplacian_sub_eq_zero_family
-      (I := I) (M := M) (fun r : Real => G.metric r)
-      (f := fun _ : M => (1 : Real)) (h := u s)
-      contMDiff_const hu_smooth s
-  have hlap :
-      ∫ x, ΔG (I := I) (G.metric s) ⟨_, hu_smooth⟩ x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s) = 0 := by
-    have hconst (x : M) :
-        ΔG (I := I) (G.metric s) ⟨fun _ : M => (1 : Real), contMDiff_const⟩ x = 0 := by
-      convert Δ_g_const (I := I) (G.metric s) 1 x
-      rfl
-    simp only [one_mul, hconst, mul_zero, sub_zero] at hgreen
-    change
-      (∫ (x : M), ΔG (I := I) (G.metric s) ⟨u s, hu_smooth⟩ x
-        ∂(riemannianMeasureFamily (I := I) (M := M) (fun r => G.metric r) s)) = 0
-    exact hgreen
-  have hmass :
-      ∫ x, (deriv (fun r : Real => u r x) s +
-            (1 / 2 : Real) * traceTimeDerivMetricAt (I := I) G s x * u s x)
+  refine DifferentialGeometry.Analysis.Parabolic.weighted_heat_equation_mass_deriv
+    (I := I) (M := M) (G := G) (u := u) hUopen hgram hu_joint hsU ?_ ?_
+  · intro x
+    exact (hu.equation s hs x).congr_deriv (by
+      rw [rev_trace_eq (I := I) (M := M) hS (T : Real) s hTs x]
+      simp only [conjCoeff_apply]
+      ring)
+  · have hu_smooth : ContMDiff I 𝓘(Real, Real) ∞ (u s) :=
+      hu.sliceSmooth s ⟨hs.1.le, hs.2.le⟩
+    have hgreen :=
+      integral_smul_laplacian_sub_eq_zero_family
+        (I := I) (M := M) (fun r : Real => G.metric r)
+        (f := fun _ : M => (1 : Real)) (h := u s)
+        contMDiff_const hu_smooth s
+    have hlap :
+        ∫ x, ΔG (I := I) (G.metric s) ⟨_, hu_smooth⟩ x
           ∂(volumeMeasureFamily (I := I) (M := M) G s) = 0 := by
+      have hconst (x : M) :
+          ΔG (I := I) (G.metric s) ⟨fun _ : M => (1 : Real), contMDiff_const⟩ x = 0 := by
+        convert Δ_g_const (I := I) (G.metric s) 1 x
+        rfl
+      simp only [one_mul, hconst, mul_zero, sub_zero] at hgreen
+      change
+        (∫ (x : M), ΔG (I := I) (G.metric s) ⟨u s, hu_smooth⟩ x
+          ∂(riemannianMeasureFamily (I := I) (M := M) (fun r => G.metric r) s)) = 0
+      exact hgreen
     calc
-      _ = ∫ x, ΔG (I := I) (G.metric s) ⟨_, hu_smooth⟩ x
+      (∫ x, Family.laplacianAt (I := I) G s (u s) x
+          ∂(volumeMeasureFamily (I := I) (M := M) G s)) =
+          ∫ x, ΔG (I := I) (G.metric s) ⟨_, hu_smooth⟩ x
             ∂(volumeMeasureFamily (I := I) (M := M) G s) := by
           apply integral_congr_ae
           filter_upwards with x
-          rw [(hu.equation s hs x).deriv]
-          rw [rev_trace_eq (I := I) (M := M) hS (T : Real) s hTs x]
           rw [laplacianAt_eq_delta (I := I) (M := M) G s hu_smooth (by rfl) x]
-          simp only [conjCoeff_apply]
-          ring
       _ = 0 := hlap
-  change HasDerivAt
-    (fun r : Real => ∫ x, u r x ∂(volumeMeasureFamily (I := I) (M := M) G r)) 0 s
-  exact hvariation.congr_deriv hmass
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank Real E)] in
 theorem heatpot_mass_eq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {tau : Real} (htau : 0 < tau) {u : Real → M → Real}
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-      (RealTimeInterval.closed 0 tau htau.le)
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 tau htau.le)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
       (fun r x =>
         (conjCoeff (I := I) (M := M) S ((T : Real) - r) : M → Real) x)
       u) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ tau ∧
       DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-        (RealTimeInterval.closed 0 tau' htau'.le)
-        (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
+        (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
         (fun r x =>
           (conjCoeff (I := I) (M := M) S ((T : Real) - r) : M → Real) x)
         u ∧
       ∀ s ∈ Set.Icc (0 : Real) tau',
         (∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M)
-          (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)) s)) =
+          (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) s)) =
         ∫ x, u 0 x ∂(volumeMeasureFamily (I := I) (M := M)
-          (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)) 0) := by
+          (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) 0) := by
   classical
   let W : Set Real := (fun r : Real => (T : Real) - r) ⁻¹' D.regular
   have hsub_cont : Continuous (fun r : Real => (T : Real) - r) :=
@@ -314,16 +307,16 @@ theorem heatpot_mass_eq
     exact lt_of_le_of_lt (hr.2.trans (min_le_right tau (w / 2)))
       (half_lt_self h0lw.2)
   have hu' := hu.mono
-    (D' := RealTimeInterval.closed 0 tau' htau'.le)
+    (D' := Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
     (Set.Icc_subset_Icc le_rfl htau'_tau)
     (Set.Ioo_subset_Ioo le_rfl htau'_tau)
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
   let mass : Real → Real := fun s =>
     ∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M) G s)
   have hmass_cont : ContinuousOn mass (Set.Icc (0 : Real) tau') := by
     have hgram (x₀ : M) (i j : Fin (Module.finrank Real E)) :
         ContinuousOn
-          (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
+          (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
           (Set.Icc (0 : Real) tau' ×ˢ
             (trivializationAt E (TangentSpace I) x₀).baseSet) := by
       exact (rev_gram_smooth (I := I) (M := M) hS (T : Real) hmap x₀ i j).continuousOn
@@ -334,39 +327,21 @@ theorem heatpot_mass_eq
     have hTr : (T : Real) - r ∈ D.regular := hmap ⟨hr.1.le, hr.2.le⟩
     simpa only [mass, G] using
       heatpot_mass_deriv (I := I) (M := M) S hS T htau'.le hu' hr hTr
-  have hdiff : DifferentiableOn Real mass (Set.Ioo (0 : Real) tau') := by
-    intro r hr
-    exact (hderiv r hr).differentiableAt.differentiableWithinAt
-  have hzero : Set.EqOn (deriv mass) 0 (Set.Ioo (0 : Real) tau') := by
-    intro r hr
-    exact (hderiv r hr).deriv
-  let mid : Real := tau' / 2
-  have hmid : mid ∈ Set.Ioo (0 : Real) tau' := by
-    exact ⟨half_pos htau', half_lt_self htau'⟩
-  have hinner : Set.EqOn mass (fun _ : Real => mass mid)
-      (Set.Ioo (0 : Real) tau') := by
-    intro r hr
-    exact isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
-      hdiff hzero hr hmid
-  have hclosed : Set.EqOn mass (fun _ : Real => mass mid)
-      (Set.Icc (0 : Real) tau') := by
-    apply hinner.of_subset_closure hmass_cont continuousOn_const
-      Set.Ioo_subset_Icc_self
-    rw [closure_Ioo htau'.ne]
   refine ⟨tau', htau', htau'_tau, hu', ?_⟩
   intro s hs
   change mass s = mass 0
-  exact (hclosed hs).trans (hclosed ⟨le_rfl, htau'.le⟩).symm
+  exact DifferentialGeometry.Analysis.Parabolic.weighted_heat_equation_mass_eq
+    htau' hmass_cont hderiv s hs
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank Real E)] in
 theorem heatpot_mass_on
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
     {tau : Real} (htau : 0 < tau) {u : Real → M → Real}
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-      (RealTimeInterval.closed 0 tau htau.le)
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 tau htau.le)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
       (fun r x =>
         (conjCoeff (I := I) (M := M) S ((T : Real) - r) : M → Real) x)
       u)
@@ -374,11 +349,11 @@ theorem heatpot_mass_on
       (T : Real) - r ∈ D.regular) :
     ∀ s ∈ Set.Icc (0 : Real) tau,
       (∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M)
-        (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)) s)) =
+        (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) s)) =
       ∫ x, u 0 x ∂(volumeMeasureFamily (I := I) (M := M)
-        (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)) 0) := by
+        (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) 0) := by
   classical
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real)
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
   let mass : Real → Real := fun s =>
     ∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M) G s)
   have hmap : Set.MapsTo (fun r : Real => (T : Real) - r)
@@ -388,7 +363,7 @@ theorem heatpot_mass_on
   have hmass_cont : ContinuousOn mass (Set.Icc (0 : Real) tau) := by
     have hgram (x₀ : M) (i j : Fin (Module.finrank Real E)) :
         ContinuousOn
-          (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
+          (fun p : Real × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
           (Set.Icc (0 : Real) tau ×ˢ
             (trivializationAt E (TangentSpace I) x₀).baseSet) := by
       exact (rev_gram_smooth (I := I) (M := M) hS (T : Real) hmap x₀ i j).continuousOn
@@ -400,148 +375,82 @@ theorem heatpot_mass_on
       hreg r ⟨hr.1.le, hr.2.le⟩
     simpa only [mass, G] using
       heatpot_mass_deriv (I := I) (M := M) S hS T htau.le hu hr hTr
-  have hdiff : DifferentiableOn Real mass (Set.Ioo (0 : Real) tau) := by
-    intro r hr
-    exact (hderiv r hr).differentiableAt.differentiableWithinAt
-  have hzero : Set.EqOn (deriv mass) 0 (Set.Ioo (0 : Real) tau) := by
-    intro r hr
-    exact (hderiv r hr).deriv
-  let mid : Real := tau / 2
-  have hmid : mid ∈ Set.Ioo (0 : Real) tau := by
-    exact ⟨half_pos htau, half_lt_self htau⟩
-  have hinner : Set.EqOn mass (fun _ : Real => mass mid)
-      (Set.Ioo (0 : Real) tau) := by
-    intro r hr
-    exact isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
-      hdiff hzero hr hmid
-  have hclosed : Set.EqOn mass (fun _ : Real => mass mid)
-      (Set.Icc (0 : Real) tau) := by
-    apply hinner.of_subset_closure hmass_cont continuousOn_const
-      Set.Ioo_subset_Icc_self
-    rw [closure_Ioo htau.ne]
   intro s hs
   change mass s = mass 0
-  exact (hclosed hs).trans (hclosed ⟨le_rfl, htau.le⟩).symm
+  exact DifferentialGeometry.Analysis.Parabolic.weighted_heat_equation_mass_eq
+    htau hmass_cont hderiv s hs
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimExt_coeff
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (m : Nat) {t : Real} (ht : t ∈ Icc (0 : Real) tau)
-    (i : TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0) :
     (galerkinLimExt hτ hlim m t).coeff i = ulim t i := by
   rw [galerkinLimExt_mem hτ hlim m ht]
   rfl
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLimExt_zero
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (m : Nat) :
     galerkinLimExt hτ hlim m 0 =
-      ccTensorToHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 (m : Real) u0 := by
-  apply TensorHs.ext
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M)
+        (S.metric (T : Real)) 0 (m : Real) u0 := by
+  apply Tensor.SobolevScale.TensorHs.ext
   funext i
   rw [galerkinLimExt_coeff hτ hlim m ⟨le_rfl, hτ⟩,
-    ccTensorToHs_coeff, hlim.lim_initial i]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem covGrad0_apply
-    (g : SmoothRiemannianMetric I M) (U : SmoothCcTensor g 0 0)
-    (x : M) (X : TangentSpace I x) :
-    Tensor0SSpace.eval
-        ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 1 I x from
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
-            (I := I) (M := M) g 0 0 U).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
-        (fun _ : Fin 1 => X) =
-      mvfderiv (I := I)
-        (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection) x X := by
-  let f := TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection
-  let hf := TensorRSField.scalar0_smooth
-    (n := (∞ : WithTop ℕ∞)) U.toSection
-  let A : Tensor0SField ∞ 0 (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) :=
-    Tensor0SField.fromScalarField ∞ f hf
-  have hunit (y : M) :
-      tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) y
-        (unitZeroSec (I := I) (M := M) y) = 1 := by
-    rw [Tensor0SSpace.evalScalar_apply, unitZeroSec_apply]
-    change ContinuousMultilinearMap.constOfIsEmpty Real (fun _ : Fin 0 => E) 1
-      Fin.elim0 = 1
-    rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
-  have hsection :
-      (fun y : M =>
-        (show Tensor0SSpace 0 I y →L[Real] Tensor0SSpace 0 I y from
-          U.toSection y) (unitZeroSec (I := I) (M := M) y)) =
-        fun y : M => A y := by
-    funext y
-    have hlift := TensorRSField.lift_scalar0
-      (n := (∞ : WithTop ℕ∞)) U.toSection
-    change U.toSection y (unitZeroSec (I := I) (M := M) y) = A y
-    rw [← hlift, Tensor0SField.toRS0_apply, hunit, one_smul]
-  have hscalar : Tensor0SNabla.scalarFn I M (fun y : M => A y) = f := by
-    funext y
-    rw [Tensor0SNabla.scalarFn_eq_apply_zero]
-    change Tensor0SField.toScalarField ∞ A y = f y
-    exact congrFun (Tensor0SField.toScalarField_fromScalarField ∞ f hf) y
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_toSection_apply_natural
-    (I := I) (M := M) g 0 0 U x
-    (unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorCovDerivAt_def,
-    tensorRSCovariantDerivative_zeroS_unit_eval, hsection,
-    Tensor0SNabla.tensor0SCovariantDerivative_apply_zero, hscalar]
-  change Tensor0SNabla.tensor0Iso I M x
-      ((Tensor0SNabla.tensor0Iso I M x).symm
-        (mvfderiv (I := I) f x X)) = _
-  rw [ContinuousLinearEquiv.apply_symm_apply]
+    TensorHilbert.CovariantJet.ccTensorToHs_coeff, hlim.lim_initial i]
 
 theorem galerkinLim_jet_mass
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
       ∀ ⦃a b : Real⦄, 0 < a → a ≤ b → b < tau' →
         (∀ i, ContDiffOn Real ∞ (fun t => ulim t i) (Icc a b)) ∧
         ∀ (j m : Nat),
-          ∃ B : TensorEigenIdx (I := I) (M := M)
-              (S.family.metric (T : Real)) 0 0 → Real,
+          ∃ B : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+              (S.metric (T : Real)) 0 0 → Real,
             Summable B ∧
             ∀ i, ∀ t ∈ Icc a b,
-              tensorSobolevWeight (I := I) (M := M) i (m : Real) *
+              Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : Real) *
                 (iteratedDeriv j (fun s => ulim s i) t) ^ 2 ≤ B i := by
   classical
   obtain ⟨tau', htau', htau'_tau, hsmooth⟩ :=
     galerkinLimExt_smooth (I := I) (M := M) hS hτ hlim
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   obtain ⟨p, _hp, hpsum⟩ := htail
@@ -550,10 +459,10 @@ theorem galerkinLim_jet_mass
   have hKsub : Icc a b ⊆ Ioo (0 : Real) tau' := by
     intro t ht
     exact ⟨ha.trans_le ht.1, ht.2.trans_lt hb⟩
-  have hcoeff_smooth (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
+  have hcoeff_smooth (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0) :
       ContDiffOn Real ∞ (fun t => ulim t i) (Icc a b) := by
     let L := tensorHsCoeffL (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
       (a := ((0 : Nat) : Real)) i
     have hcomp : ContDiffOn Real ∞
         (fun t => L (galerkinLimExt hτ.le hlim 0 t))
@@ -574,14 +483,14 @@ theorem galerkinLim_jet_mass
   have hmp : (m : Real) + p ≤ ((m + k : Nat) : Real) := by
     rw [Nat.cast_add]
     nlinarith
-  let J := tensorHsInclusion (I := I) (M := M)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
     (g := q) (r := 0) (s := 0) hmp
-  let U : Real → TensorHs (I := I) (M := M) q 0 0 ((m : Real) + p) :=
+  let U : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((m : Real) + p) :=
     fun t => J (galerkinLimExt hτ.le hlim (m + k) t)
   have hU : ContDiffOn Real ∞ U (Ioo (0 : Real) tau') := by
     with_unfolding_all
       exact J.contDiff.comp_contDiffOn (hsmooth (m + k))
-  let W : Real → TensorHs (I := I) (M := M) q 0 0 ((m : Real) + p) :=
+  let W : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((m : Real) + p) :=
     fun t => iteratedDeriv j U t
   have hWopen : ContinuousOn W (Ioo (0 : Real) tau') := by
     have hF : ContinuousOn (iteratedFDeriv Real j U)
@@ -590,13 +499,13 @@ theorem galerkinLim_jet_mass
         (by exact_mod_cast le_top)
     have hE :=
       (ContinuousMultilinearMap.piFieldEquiv Real (Fin j)
-        (TensorHs (I := I) (M := M) q 0 0 ((m : Real) + p))).symm.continuous
+        (Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((m : Real) + p))).symm.continuous
         |>.comp_continuousOn hF
     simpa only [W, iteratedDeriv_eq_equiv_comp, Function.comp_apply] using hE
   have hW : ContinuousOn W (Icc a b) := hWopen.mono hKsub
-  let jet : TensorEigenIdx (I := I) (M := M) q 0 0 → Real → Real :=
+  let jet : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0 → Real → Real :=
     fun i t => iteratedDeriv j (fun s => ulim s i) t
-  have hjet (i : TensorEigenIdx (I := I) (M := M) q 0 0)
+  have hjet (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0)
       (t : Real) (ht : t ∈ Icc a b) :
       (W t).coeff i = jet i t := by
     have htO : t ∈ Ioo (0 : Real) tau' := hKsub ht
@@ -606,7 +515,7 @@ theorem galerkinLim_jet_mass
         (Ioo (0 : Real) tau') := by
       intro z hz
       simpa only [L, U, J, q, tensorHsCoeffL_apply,
-        tensorHsInclusion_coeff_apply] using
+        Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply] using
         galerkinLimExt_coeff hτ.le hlim (m + k)
           ⟨hz.1.le, hz.2.le.trans htau'_tau⟩ i
     have hUt : ContDiffWithinAt Real j U (Ioo (0 : Real) tau') t :=
@@ -627,40 +536,41 @@ theorem galerkinLim_jet_mass
       _ = iteratedDeriv j (fun z => ulim z i) t :=
         iteratedDerivWithin_of_isOpen isOpen_Ioo htO
       _ = jet i t := rfl
-  have hneg : Summable (fun i : TensorEigenIdx (I := I) (M := M) q 0 0 =>
-      tensorSobolevWeight (I := I) (M := M) i
+  have hneg : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0 =>
+      Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i
         (-(((m : Real) + p) - (m : Real)))) := by
-    simpa only [tensorSobolevWeight, sub_self, add_sub_cancel_left,
+    simpa only [Tensor.SobolevScale.tensorSobolevWeight, sub_self, add_sub_cancel_left,
       neg_inj] using hpsum
   obtain ⟨B, hB, hB_le⟩ :=
-    mass_le_of_compact (I := I) (M := M) q hneg isCompact_Icc W hW jet
+    Tensor.SobolevScale.Regularity.mass_le_of_compact (I := I) (M := M) q hneg isCompact_Icc W hW jet
       (fun t ht i => hjet i t ht)
   refine ⟨B, hB, ?_⟩
   intro i t ht
   simpa only [jet] using hB_le i t ht
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_mass0
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∀ m : Nat,
-      ∃ B : TensorEigenIdx (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0 → Real,
+      ∃ B : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+          (S.metric (T : Real)) 0 0 → Real,
         Summable B ∧
         ∀ i, ∀ t ∈ Icc (0 : Real) tau,
-          tensorSobolevWeight (I := I) (M := M) i (m : Real) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : Real) *
             (ulim t i) ^ 2 ≤ B i := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   obtain ⟨p, _hp, hpsum⟩ := htail
@@ -669,101 +579,102 @@ theorem galerkinLim_mass0
   have hmp : (m : Real) + p ≤ ((m + k : Nat) : Real) := by
     rw [Nat.cast_add]
     nlinarith
-  let J := tensorHsInclusion (I := I) (M := M)
+  let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
     (g := q) (r := 0) (s := 0) hmp
-  let W : Real → TensorHs (I := I) (M := M) q 0 0 ((m : Real) + p) :=
+  let W : Real → Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((m : Real) + p) :=
     fun t => J (galerkinLimExt hτ.le hlim (m + k) t)
   have hW : Continuous W := by
     with_unfolding_all
-      exact J.continuous.comp (galerkinLimExt_cont hτ.le hlim (m + k))
+      exact J.continuous.comp (Continuous.Icc_extend' (galerkinLimPath_cont hlim (m + k)))
   have hcoeff : ∀ t ∈ Icc (0 : Real) tau, ∀ i,
       (W t).coeff i = ulim t i := by
     intro t ht i
-    simpa only [W, J, q, tensorHsInclusion_coeff_apply] using
+    simpa only [W, J, q, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply] using
       galerkinLimExt_coeff hτ.le hlim (m + k) ht i
   have hneg : Summable
-      (fun i : TensorEigenIdx (I := I) (M := M) q 0 0 =>
-        tensorSobolevWeight (I := I) (M := M) i
+      (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0 =>
+        Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i
           (-(((m : Real) + p) - (m : Real)))) := by
-    simpa only [tensorSobolevWeight, sub_self, add_sub_cancel_left,
+    simpa only [Tensor.SobolevScale.tensorSobolevWeight, sub_self, add_sub_cancel_left,
       neg_inj] using hpsum
-  exact mass_le_of_compact (I := I) (M := M) q hneg isCompact_Icc
+  exact Tensor.SobolevScale.Regularity.mass_le_of_compact (I := I) (M := M) q hneg isCompact_Icc
     W hW.continuousOn (fun i t => ulim t i) hcoeff
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_slice_cc
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     {t : Real} (ht : t ∈ Icc (0 : Real) tau) :
-    ∃ U : SmoothCcTensor (S.family.metric (T : Real)) 0 0,
+    ∃ U : SmoothCcTensor (S.metric (T : Real)) 0 0,
       (∀ m : Nat,
-        ccTensorToHs (I := I) (M := M)
-            (S.family.metric (T : Real)) 0 (m : Real) U =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M)
+            (S.metric (T : Real)) 0 (m : Real) U =
           galerkinLimExt hτ hlim m t) ∧
-      scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+      scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i s => ulim s i) t =
         TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection := by
   classical
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M)
-    (S.family.metric (T : Real)) 0 0
+    (S.metric (T : Real)) 0 0
   have h0 : 0 ≤ ((0 : Nat) : Real) := by positivity
-  let u : TensorL2 0 0 (S.family.metric (T : Real)) :=
-    tensorHsToL2 (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+  let u : Analysis.Integration.L2.Hilbert.TensorL2 0 0 (S.metric (T : Real)) :=
+    Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M)
+      (g := S.metric (T : Real)) (r := 0) (s := 0)
       hc h0 (galerkinLimExt hτ hlim 0 t)
   have htail : EigenvalueTailSummable (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 :=
-    scalar_eigen_tail (I := I) (M := M) (S.family.metric (T : Real))
+      (S.metric (T : Real)) 0 0 :=
+    scalar_eigen_tail (I := I) (M := M) (S.metric (T : Real))
   have hmem : ∀ σ : Real, ∀ hσ : 0 ≤ σ,
-      ∃ v : TensorHs (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 0 σ,
-        tensorHsToL2 (I := I) (M := M)
-            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+      ∃ v : Tensor.SobolevScale.TensorHs (I := I) (M := M)
+          (S.metric (T : Real)) 0 0 σ,
+        Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M)
+            (g := S.metric (T : Real)) (r := 0) (s := 0)
             hc hσ v = u := by
     intro σ hσ
     obtain ⟨m, hm⟩ := exists_nat_ge σ
-    let J := tensorHsInclusion (I := I) (M := M)
-      (g := S.family.metric (T : Real)) (r := 0) (s := 0) hm
+    let J := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
+      (g := S.metric (T : Real)) (r := 0) (s := 0) hm
     refine ⟨J (galerkinLimExt hτ hlim m t), ?_⟩
     let b :=
-      Analysis.Parabolic.TensorSpectral.tensorResolventHilbertEigenbasisSigma
+      Analysis.Spectral.Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
         (I := I) (M := M) hc
     apply b.repr.injective
     ext i
-    change tensorL2Coeff (I := I) (M := M) hc
-        (tensorHsToL2 (I := I) (M := M)
-          (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+    change Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc
+        (Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M)
+          (g := S.metric (T : Real)) (r := 0) (s := 0)
             hc hσ (J (galerkinLimExt hτ hlim m t))) i =
-      tensorL2Coeff (I := I) (M := M) hc u i
-    rw [tensorHsToL2_tensorL2Coeff, tensorHsInclusion_coeff_apply,
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc u i
+    rw [Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply,
       galerkinLimExt_coeff hτ hlim m ht,
-      show tensorL2Coeff (I := I) (M := M) hc u i = ulim t i by
+      show Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc u i = ulim t i by
         dsimp only [u]
-        rw [tensorHsToL2_tensorL2Coeff]
+        rw [Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff]
         exact galerkinLimExt_coeff hτ hlim 0 ht i]
   have hgate : SpectralSmoothRealizesAsSmooth (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 :=
-    spectralSmoothRealizesAsSmooth_of_eigenvalueTailSummable
-      (I := I) (M := M) (S.family.metric (T : Real)) 0 0 htail
+      (S.metric (T : Real)) 0 0 :=
+    Intrinsic.MetricRealization.Regularity.spectralSmoothRealizesAsSmooth_of_eigenvalueTailSummable
+      (I := I) (M := M) (S.metric (T : Real)) 0 0 htail
   obtain ⟨U, hU⟩ := hgate u hmem
   have hrealize (m : Nat) :
-      ccTensorToHs (I := I) (M := M)
-          (S.family.metric (T : Real)) 0 (m : Real) U =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M)
+          (S.metric (T : Real)) 0 (m : Real) U =
         galerkinLimExt hτ hlim m t := by
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    rw [ccTensorToHs_coeff, SmoothCcTensor.toL2_apply, hU]
+    rw [TensorHilbert.CovariantJet.ccTensorToHs_coeff, SmoothCcTensor.toL2_apply, hU]
     dsimp only [u]
-    rw [tensorHsToL2_tensorL2Coeff]
+    rw [Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff]
     calc
       (galerkinLimExt hτ hlim 0 t).coeff i = ulim t i :=
         galerkinLimExt_coeff hτ hlim 0 ht i
@@ -773,84 +684,86 @@ theorem galerkinLim_slice_cc
   · intro m
     exact hrealize m
   · calc
-      scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+      scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i s => ulim s i) t =
-        scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
-          (fun i _ => tensorL2Coeff (I := I) (M := M) hc
+        scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
+          (fun i _ => Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc
             (SmoothCcTensor.toL2 U) i) 0 := by
             funext x
             unfold scalarSpecSum
             apply tsum_congr
             intro i
-            have hcoeff : tensorL2Coeff (I := I) (M := M) hc
+            have hcoeff : Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc
                 (SmoothCcTensor.toL2 U) i = ulim t i := by
               rw [SmoothCcTensor.toL2_apply, hU]
               dsimp only [u]
-              rw [tensorHsToL2_tensorL2Coeff]
+              rw [Tensor.SobolevScale.tensorHsToL2_tensorL2Coeff]
               exact galerkinLimExt_coeff hτ hlim 0 ht i
             simp only [hcoeff]
       _ = TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) U.toSection := by
         simpa only [hc] using scalarSpec_cc (I := I) (M := M)
-          (S.family.metric (T : Real)) U
+          (S.metric (T : Real)) U
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_initial
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
         (fun i t => ulim t i) 0 =
       TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection := by
   calc
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
         (fun i t => ulim t i) 0 =
-      scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
-        (fun i _ => tensorL2Coeff (I := I) (M := M)
+      scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
+        (fun i _ => Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            (S.family.metric (T : Real)) 0 0)
+            (S.metric (T : Real)) 0 0)
           (SmoothCcTensor.toL2 u0) i) 0 := by
       funext x
       unfold scalarSpecSum
       apply tsum_congr
       intro i
       change ulim 0 i * _ =
-        tensorL2Coeff (I := I) (M := M)
+        Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            (S.family.metric (T : Real)) 0 0)
+            (S.metric (T : Real)) 0 0)
           (SmoothCcTensor.toL2 u0) i * _
       rw [hlim.lim_initial i]
     _ = TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection :=
-      scalarSpec_cc (I := I) (M := M) (S.family.metric (T : Real)) u0
+      scalarSpec_cc (I := I) (M := M) (S.metric (T : Real)) u0
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_d_zero
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) (x : M) (X : TangentSpace I x) :
     Tendsto
       (fun t => mvfderiv (I := I)
-        (scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        (scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i s => ulim s i) t) x X)
       (𝓝[Set.Icc (0 : Real) tau] 0)
       (𝓝 (mvfderiv (I := I)
         (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection) x X)) := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   let f : Real → M → Real := fun t =>
     scalarSpecSum (I := I) (M := M) q (fun i s => ulim s i) t
   let f0 : Real := mvfderiv (I := I)
@@ -863,7 +776,7 @@ theorem galerkinLim_d_zero
   have hN : Tendsto N (𝓝[Set.Icc (0 : Real) tau] 0) (𝓝 0) := by
     have hc : Continuous (fun t =>
         ‖galerkinLimExt hτ hlim D0 t - galerkinLimExt hτ hlim D0 0‖) :=
-      (galerkinLimExt_cont hτ hlim D0).sub continuous_const |>.norm
+      (Continuous.Icc_extend' (galerkinLimPath_cont hlim D0)).sub continuous_const |>.norm
     rw [nhdsWithin]
     simpa only [N, sub_self, norm_zero] using
       (hc.tendsto 0).mono_left inf_le_left
@@ -906,15 +819,15 @@ theorem galerkinLim_d_zero
       simp only [DU, SmoothCcTensor.toSection_sub, TensorRSField.scalar0_sub,
         Pi.sub_apply]
     have hpoint := sq_unit_eval_le (I := I) (M := M) q x
-      ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad
         (I := I) (M := M) q 0 0 DU).toSection x) X
-    rw [covGrad0_apply (I := I) (M := M) q DU x X] at hpoint
-    have hDU : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU =
+    rw [Tensor.SobolevScale.Parametric.covGrad_scalar0_apply_eq_mvfderiv (I := I) (M := M) q DU x X] at hpoint
+    have hDU : TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU =
         galerkinLimExt hτ hlim D0 t - galerkinLimExt hτ hlim D0 0 := by
-      have hU3 : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) U =
+      have hU3 : TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) U =
           galerkinLimExt hτ hlim D0 t := by
         simpa only [q] using hUall D0
-      have h03 : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) u0 =
+      have h03 : TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) u0 =
           galerkinLimExt hτ hlim D0 0 := by
         simpa only [q] using (galerkinLimExt_zero hτ hlim D0).symm
       dsimp only [DU]
@@ -926,10 +839,10 @@ theorem galerkinLim_d_zero
           (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) DU.toSection) x X) ^ 2
           ≤ q.inner x X X *
               riemannianFiberNormSq (I := I) (M := M) q 0 1 x
-                ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad
                   (I := I) (M := M) q 0 0 DU).toSection x) := hpoint
       _ ≤ q.inner x X X *
-          (C * ‖ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU‖) ^ 2 :=
+          (C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU‖) ^ 2 :=
         mul_le_mul_of_nonneg_left ((hgrad DU).1 x)
           (DifferentialGeometry.metric_inner_self_nonneg
             (I := I) (M := M) q x X)
@@ -944,33 +857,34 @@ theorem galerkinLim_d_zero
     (tendsto_zero_iff_abs_tendsto_zero _).2 habs
   simpa only [f, q, f0, sub_add_cancel, zero_add] using hzero.add_const f0
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_d_joint
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 ≤ tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim)
     (a : M) (i : Fin (Module.finrank Real E)) :
     ContinuousWithinAt
       (fun p : Real × M => mvfderiv (I := I)
-        (scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        (scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun k s => ulim s k) p.1) p.2
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a i p.2))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) a i p.2))
       (Set.Icc (0 : Real) tau ×ˢ
         (trivializationAt E (TangentSpace I) a).baseSet)
       ((0 : Real), a) := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   let e := trivializationAt E (TangentSpace I) a
   let Xf : (y : M) → TangentSpace I y := fun y =>
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a i y
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) a i y
   let f : Real → M → Real := fun t =>
     scalarSpecSum (I := I) (M := M) q (fun k s => ulim s k) t
   let f0 : M → Real :=
@@ -990,15 +904,15 @@ theorem galerkinLim_d_joint
   have hN0 : Tendsto N (𝓝 (0 : Real)) (𝓝 0) := by
     have hc : Continuous (fun t =>
         ‖galerkinLimExt hτ hlim D0 t - galerkinLimExt hτ hlim D0 0‖) :=
-      (galerkinLimExt_cont hτ hlim D0).sub continuous_const |>.norm
+      (Continuous.Icc_extend' (galerkinLimPath_cont hlim D0)).sub continuous_const |>.norm
     simpa only [N, sub_self, norm_zero] using hc.tendsto 0
   have hN : Tendsto (fun p : Real × M => N p.1)
       (𝓝[K] ((0 : Real), a)) (𝓝 0) :=
     hN0.comp (continuousAt_fst.mono_left inf_le_left)
   have hgram0 : ContinuousWithinAt
       (fun y : M => q.inner y (Xf y) (Xf y)) e.baseSet a := by
-    simpa only [q, Xf, e, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply] using
-      (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) q a i i).continuousOn a hae
+    simpa only [q, Xf, e, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply] using
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) q a i i).continuousOn a hae
   have hmap : Set.MapsTo (fun p : Real × M => p.2) K e.baseSet := by
     intro p hp
     exact hp.2
@@ -1054,15 +968,15 @@ theorem galerkinLim_d_joint
       simp only [DU, SmoothCcTensor.toSection_sub,
         TensorRSField.scalar0_sub, Pi.sub_apply]
     have hpoint := sq_unit_eval_le (I := I) (M := M) q p.2
-      ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
+      ((DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad
         (I := I) (M := M) q 0 0 DU).toSection p.2) (Xf p.2)
-    rw [covGrad0_apply (I := I) (M := M) q DU p.2 (Xf p.2)] at hpoint
-    have hDU : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU =
+    rw [Tensor.SobolevScale.Parametric.covGrad_scalar0_apply_eq_mvfderiv (I := I) (M := M) q DU p.2 (Xf p.2)] at hpoint
+    have hDU : TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU =
         galerkinLimExt hτ hlim D0 p.1 - galerkinLimExt hτ hlim D0 0 := by
-      have hU3 : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) U =
+      have hU3 : TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) U =
           galerkinLimExt hτ hlim D0 p.1 := by
         simpa only [q] using hUall D0
-      have h03 : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) u0 =
+      have h03 : TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) u0 =
           galerkinLimExt hτ hlim D0 0 := by
         simpa only [q] using (galerkinLimExt_zero hτ hlim D0).symm
       dsimp only [DU]
@@ -1075,10 +989,10 @@ theorem galerkinLim_d_joint
           p.2 (Xf p.2)) ^ 2
           ≤ q.inner p.2 (Xf p.2) (Xf p.2) *
               riemannianFiberNormSq (I := I) (M := M) q 0 1 p.2
-                ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
+                ((DifferentialGeometry.Geometry.Connection.CovariantGradient.covGrad
                   (I := I) (M := M) q 0 0 DU).toSection p.2) := hpoint
       _ ≤ q.inner p.2 (Xf p.2) (Xf p.2) *
-          (C * ‖ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU‖) ^ 2 :=
+          (C * ‖TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU‖) ^ 2 :=
         mul_le_mul_of_nonneg_left ((hgrad DU).1 p.2)
           (DifferentialGeometry.metric_inner_self_nonneg
             (I := I) (M := M) q p.2 (Xf p.2))
@@ -1101,7 +1015,7 @@ theorem galerkinLim_d_joint
     have hmem : (trivializationAt E (TangentSpace I) a).baseSet ∈ 𝓝 a :=
       (trivializationAt E (TangentSpace I) a).open_baseSet.mem_nhds
         (mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) a)
-    exact (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) a i).contMDiffAt
+    exact (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) a i).contMDiffAt
       hmem
   have hbase0 : ContinuousAt base a := by
     exact (mvfderiv_apply_contMDiffAt_of_section (I := I)
@@ -1122,17 +1036,18 @@ theorem galerkinLim_d_joint
   change Tendsto _ (𝓝[_] ((0 : Real), a)) (𝓝 _)
   simpa only [q, e, Xf, f, f0, base, K, hfzero] using hmain
 
+omit [BoundarylessManifold I M] in
 theorem galerkinLim_grad_zero
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau sigma : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D)
     (hτ : 0 ≤ tau)
     (hσ : 0 ≤ sigma) (hστ : sigma ≤ tau)
     (hmap : Set.MapsTo (fun r : Real => (T : Real) - r)
@@ -1142,29 +1057,29 @@ theorem galerkinLim_grad_zero
     ContinuousWithinAt
       (fun p : Real × M =>
         let g := (reverseFamily (I := I) (M := M)
-          (flowG (I := I) S) (T : Real)).metric p.1
+          (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)).metric p.1
         let u := scalarSpecSum (I := I) (M := M)
-          (S.family.metric (T : Real)) (fun k s => ulim s k) p.1
+          (S.metric (T : Real)) (fun k s => ulim s k) p.1
         g.inner p.2 (gradientFun (I := I) g u p.2)
           (gradientFun (I := I) g u p.2))
       (Set.Icc (0 : Real) sigma ×ˢ (Set.univ : Set M))
       ((0 : Real), a) := by
   classical
   let G := reverseFamily (I := I) (M := M)
-    (flowG (I := I) S) (T : Real)
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
   let e := trivializationAt E (TangentSpace I) a
   let f : Real → M → Real := fun t =>
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
       (fun k s => ulim s k) t
   let L : Set (Real × M) := Set.Icc (0 : Real) sigma ×ˢ (Set.univ : Set M)
   let O : Set (Real × M) := (Set.univ : Set Real) ×ˢ e.baseSet
   let K : Set (Real × M) := Set.Icc (0 : Real) sigma ×ˢ e.baseSet
   let Gm : Real × M → Matrix (Fin (Module.finrank Real E))
       (Fin (Module.finrank Real E)) Real := fun p =>
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric p.1) a p.2
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric p.1) a p.2
   let dF : Real × M → Fin (Module.finrank Real E) → Real := fun p i =>
     mvfderiv (I := I) (f p.1) p.2
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a i p.2)
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) a i p.2)
   let rhs : Real × M → Real := fun p =>
     ∑ i, ∑ j, (Gm p)⁻¹ i j * dF p i * dF p j
   have hae : a ∈ e.baseSet := by
@@ -1185,7 +1100,7 @@ theorem galerkinLim_grad_zero
         hmap a i j).continuousOn ((0 : Real), a) hp0
     exact hpi
   have hdet : (Gm ((0 : Real), a)).det ≠ 0 := by
-    exact ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (G.metric 0) a hae)
+    exact ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (G.metric 0) a hae)
   have hinvAt : ContinuousAt Inv.inv (Gm ((0 : Real), a)) := by
     apply continuousAt_matrix_inv
     rw [Ring.inverse_eq_inv']
@@ -1214,31 +1129,31 @@ theorem galerkinLim_grad_zero
       (G.metric p.1).inner p.2
           (gradientFun (I := I) (G.metric p.1) (f p.1) p.2)
           (gradientFun (I := I) (G.metric p.1) (f p.1) p.2) = rhs p := by
-    let df : Tensor0SSpace 1 I p.2 :=
+    let df : DifferentialGeometry.Geometry.TensorField.Tensor0SSpace 1 I p.2 :=
       differential1FormFun (I := I) (f p.1) p.2
     have hsharp :
-        cotangentSharp (I := I) (G.metric p.1) p.2 df =
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (G.metric p.1) p.2 df =
           gradientFun (I := I) (G.metric p.1) (f p.1) p.2 := by
-      apply tangentFlatLinear_injective (I := I) (G.metric p.1) p.2
+      apply DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentFlatLinear_injective (I := I) (G.metric p.1) p.2
       ext X
       change (G.metric p.1).inner p.2
-          (cotangentSharp (I := I) (G.metric p.1) p.2 df) X =
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp (I := I) (G.metric p.1) p.2 df) X =
         (G.metric p.1).inner p.2
           (gradientFun (I := I) (G.metric p.1) (f p.1) p.2) X
-      rw [cotangentSharp_inner, cotangentToDual_apply]
+      rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply]
       exact differential1FormFun_apply_eq_inner_gradientFun
         (I := I) (G.metric p.1) (f p.1) p.2 X
-    have hInv : MetricInverseInBasis (I := I) (G.metric p.1) p.2
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) a hp.2)
+    have hInv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (G.metric p.1) p.2
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) a hp.2)
         (fun i j => (Gm p)⁻¹ i j) := by
       intro i j
       have hunit : IsUnit (Gm p).det := isUnit_iff_ne_zero.2
-        (ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (G.metric p.1) a hp.2))
+        (ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (G.metric p.1) a hp.2))
       have hGb (i' j' : Fin (Module.finrank Real E)) :
           (G.metric p.1).inner p.2
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) a hp.2 i')
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) a hp.2 j') = Gm p i' j' := by
-        rw [DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) a hp.2 i')
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) a hp.2 j') = Gm p i' j' := by
+        rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
         rfl
       constructor
       · have hmul : (∑ k, (Gm p)⁻¹ i k * Gm p k j) =
@@ -1253,19 +1168,19 @@ theorem galerkinLim_grad_zero
       (G.metric p.1).inner p.2
           (gradientFun (I := I) (G.metric p.1) (f p.1) p.2)
           (gradientFun (I := I) (G.metric p.1) (f p.1) p.2) =
-          cotangentInner (I := I) (G.metric p.1) p.2 df df := by
-        rw [cotangentInner_eq_sharp, hsharp]
+          DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner (I := I) (G.metric p.1) p.2 df df := by
+        rw [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_sharp, hsharp]
       _ = ∑ i, ∑ j, (Gm p)⁻¹ i j *
-          cotangentToDual (I := I) df (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) a hp.2 i) *
-          cotangentToDual (I := I) df (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) a hp.2 j) :=
-        cotangentInner_eq_coord (I := I) (G.metric p.1) p.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) a hp.2) (fun i j => (Gm p)⁻¹ i j)
+          DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) df (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) a hp.2 i) *
+          DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) df (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) a hp.2 j) :=
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentInner_eq_coord (I := I) (G.metric p.1) p.2
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) a hp.2) (fun i j => (Gm p)⁻¹ i j)
           hInv df df
       _ = rhs p := by
         dsimp only [rhs]
         refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-        simp only [df, dF, cotangentToDual_apply,
-          differential1FormFun_apply_eq_mvfderiv, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply]
+        simp only [df, dF, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply,
+          differential1FormFun_apply_eq_mvfderiv, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply]
   have hlocal : ContinuousWithinAt
       (fun p : Real × M =>
         (G.metric p.1).inner p.2
@@ -1285,36 +1200,36 @@ theorem galerkinLim_grad_zero
   simpa only [G, f, L, reverse_metric] using hglobal
 
 theorem galerkinLim_joint_cont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ContinuousOn
       (fun q : Real × M =>
-        scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+        scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
           (fun i t => ulim t i) q.1 q.2)
       (Icc (0 : Real) tau ×ˢ (Set.univ : Set M)) := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
-  have hc : ∀ i : TensorEigenIdx (I := I) (M := M) q 0 0,
+  have hc : ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0,
       ContDiffOn Real (0 : Nat) (fun t => ulim t i) Set.univ := by
     intro i
     exact contDiffOn_zero.mpr (hlim.lim_cont i).continuousOn
   have hmass : ∀ j : Nat, j ≤ 0 → ∀ m : Nat,
-      ∃ B : TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
+      ∃ B : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
         Summable B ∧
         ∀ i t, t ∈ Icc (0 : Real) tau →
-          tensorSobolevWeight (I := I) (M := M) i (m : Real) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : Real) *
             (iteratedDeriv j (fun s => ulim s i) t) ^ 2 ≤ B i := by
     intro j hj m
     have hj0 : j = 0 := Nat.eq_zero_of_le_zero hj
@@ -1328,29 +1243,29 @@ theorem galerkinLim_joint_cont
     (fun i t => ulim t i) isOpen_univ (Set.subset_univ _) hc hmass).continuousOn
 
 theorem galerkinLim_joint_smooth
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
       ∀ ⦃a b : Real⦄, 0 < a → a < b → b < tau' → ∀ N : Nat,
         ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) (N : Nat)
           (fun q : Real × M =>
-            scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+            scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
               (fun i t => ulim t i) q.1 q.2)
           (Icc a b ×ˢ (Set.univ : Set M)) := by
   classical
   obtain ⟨tau', htau', htau'_tau, hjet⟩ :=
     galerkinLim_jet_mass (I := I) (M := M) hS hτ hlim
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   refine ⟨tau', htau', htau'_tau, ?_⟩
@@ -1382,22 +1297,22 @@ theorem galerkinLim_joint_smooth
     exact hB_le i t (Ioo_subset_Icc_self (hinner ht))
 
 theorem galerkinLim_joint_top
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
       ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real) ∞
         (fun q : Real × M =>
-          scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+          scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
             (fun i t => ulim t i) q.1 q.2)
         (Ioo (0 : Real) tau' ×ˢ (Set.univ : Set M)) := by
   obtain ⟨tau', htau', htau'_tau, hfin⟩ :=
@@ -1429,16 +1344,16 @@ theorem galerkinLim_joint_top
   exact ((hfin ha hab hb N) p hpab).contMDiffAt hnhds |>.contMDiffWithinAt
 
 theorem galerkinLim_grad_cont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D)
     (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
@@ -1446,9 +1361,9 @@ theorem galerkinLim_grad_cont
       ContinuousOn
         (fun p : Real × M =>
           let g := (reverseFamily (I := I) (M := M)
-            (flowG (I := I) S) (T : Real)).metric p.1
+            (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)).metric p.1
           let u := scalarSpecSum (I := I) (M := M)
-            (S.family.metric (T : Real)) (fun k s => ulim s k) p.1
+            (S.metric (T : Real)) (fun k s => ulim s k) p.1
           g.inner p.2 (gradientFun (I := I) g u p.2)
             (gradientFun (I := I) g u p.2))
         (Set.Icc (0 : Real) tau' ×ˢ (Set.univ : Set M)) := by
@@ -1490,9 +1405,9 @@ theorem galerkinLim_grad_cont
   have htau'_tau : tau' ≤ tau :=
     le_trans htau'_core.le htauCore_tau
   let G := reverseFamily (I := I) (M := M)
-    (flowG (I := I) S) (T : Real)
+    (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)
   let f : Real → M → Real := fun t =>
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
       (fun k s => ulim s k) t
   have hmapOpen : Set.MapsTo (fun r : Real => (T : Real) - r)
       (Set.Ioo (0 : Real) tauCore) D.regular := by
@@ -1522,22 +1437,22 @@ theorem galerkinLim_grad_cont
     exact ((hpos (t, x) hopen).contMDiffAt hnhds).continuousAt.continuousWithinAt
 
 theorem galerkinLim_slice_pos
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
       ∀ t ∈ Ioo (0 : Real) tau',
         ContMDiff I 𝓘(Real) ∞
-          (scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+          (scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
             (fun i s => ulim s i) t) := by
   obtain ⟨tau', htau', htau'_tau, htop⟩ :=
     galerkinLim_joint_top (I := I) (M := M) hS hτ hlim
@@ -1553,16 +1468,16 @@ theorem galerkinLim_slice_pos
   exact contMDiffOn_univ.mp (htop.comp harg hmaps)
 
 theorem galerkinLim_pde
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, 0 < tau' ∧ tau' ≤ tau ∧
@@ -1570,25 +1485,25 @@ theorem galerkinLim_pde
         HasDerivAt
           (fun s =>
             scalarSpecSum (I := I) (M := M)
-              (S.family.metric (T : Real))
+              (S.metric (T : Real))
               (fun i r => ulim r i) s x)
-          (laplacianAt (I := I) (flowG (I := I) S) ((T : Real) - t)
+          (Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) ((T : Real) - t)
               (scalarSpecSum (I := I) (M := M)
-                (S.family.metric (T : Real))
+                (S.metric (T : Real))
                 (fun i r => ulim r i) t) x +
             (conjCoeff (I := I) (M := M) S ((T : Real) - t) : M → Real) x *
               scalarSpecSum (I := I) (M := M)
-                (S.family.metric (T : Real))
+                (S.metric (T : Real))
                 (fun i r => ulim r i) t x) t := by
   classical
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q : SmoothRiemannianMetric I M := S.metric (T : Real)
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
   have htail : EigenvalueTailSummable (I := I) (M := M) q 0 0 :=
     scalar_eigen_tail (I := I) (M := M) q
   obtain ⟨tauJ, htauJ, htauJ_tau, hjet⟩ :=
     galerkinLim_jet_mass (I := I) (M := M) hS hτ hlim
   obtain ⟨tauD, htauD, _htauD_one, _hreg, hcore⟩ :=
-    exists_uniform_lapDiffHs_apply_ccTensorToHs (I := I) (M := M) S.family.metric hS.smoothMetric T
+    exists_uniform_lapDiffHs_apply_ccTensorToHs (I := I) (M := M) S.metric hS.smoothMetric T
   obtain ⟨tauV, htauV, _htauV_tau, hlift⟩ :=
     galerkinLimVelocity_lift (I := I) (M := M) hS hτ hlim
   obtain ⟨w, _hwcont, hw0, hwcan⟩ := hlift 0
@@ -1626,60 +1541,60 @@ theorem galerkinLim_pde
       scalarSpecSum (I := I) (M := M) q
           (fun i s => ulim s i) t = f := by
     simpa only [q, f] using hscalar
-  let h : SmoothRiemannianMetric I M := S.family.metric ((T : Real) - t)
+  let h : SmoothRiemannianMetric I M := S.metric ((T : Real) - t)
   let zeta : C^∞⟮I, M; Real⟯ :=
     conjCoeff (I := I) (M := M) S ((T : Real) - t)
   let W : SmoothCcTensor q 0 0 :=
-    rawTensorConnLapSmooth (I := I) q 0 0 U +
+    DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) q 0 0 U +
       scalarLapDiffCc (I := I) q h U +
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
+        DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.scalarSmul
           (I := I) (M := M) q 0 0 zeta U
-  let U3 : TensorHs (I := I) (M := M) q 0 0
+  let U3 : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0
       (((1 : Nat) : Real) + 2) :=
-    ccTensorToHs (I := I) (M := M) q 0 (((1 : Nat) : Real) + 2) U
-  let U1 : TensorHs (I := I) (M := M) q 0 0 ((1 : Nat) : Real) :=
-    ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real) U
-  let Ubar : TensorHs (I := I) (M := M) q 0 0
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 (((1 : Nat) : Real) + 2) U
+  let U1 : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((1 : Nat) : Real) :=
+    TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real) U
+  let Ubar : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0
       (((1 : Nat) : Real) + 2) :=
-    TensorHs.castEquiv (I := I) (M := M)
+    Tensor.SobolevScale.TensorHs.castEquiv (I := I) (M := M)
       (g := q) (r := 0) (s := 0)
       (by norm_num : ((1 + 2 : Nat) : Real) = ((1 : Nat) : Real) + 2)
       (galerkinLimExt hτ.le hlim (1 + 2) t)
-  let U1bar : TensorHs (I := I) (M := M) q 0 0 ((1 : Nat) : Real) :=
-    tensorHsInclusion (I := I) (M := M)
+  let U1bar : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((1 : Nat) : Real) :=
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
       (g := q) (r := 0) (s := 0)
       (by norm_num : ((1 : Nat) : Real) ≤ ((1 : Nat) : Real) + 2) Ubar
   have hUbar : Ubar = U3 := by
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    simp only [Ubar, TensorHs.castEquiv_coeff]
+    simp only [Ubar, Tensor.SobolevScale.TensorHs.castEquiv_coeff]
     have hi := congrArg
-      (fun v : TensorHs (I := I) (M := M) q 0 0
+      (fun v : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0
           (((1 + 2 : Nat) : Real)) => v.coeff i)
       (hUall (1 + 2))
-    simpa only [U3, q, ccTensorToHs_coeff] using hi.symm
+    simpa only [U3, q, TensorHilbert.CovariantJet.ccTensorToHs_coeff] using hi.symm
   have hU1bar : U1bar = U1 := by
-    apply TensorHs.ext
+    apply Tensor.SobolevScale.TensorHs.ext
     funext i
-    simp only [U1bar, tensorHsInclusion_coeff_apply]
+    simp only [U1bar, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply]
     rw [hUbar]
-    simp only [U3, U1, ccTensorToHs_coeff]
+    simp only [U3, U1, TensorHilbert.CovariantJet.ccTensorToHs_coeff]
   have hlapCore :
       tensorScaleLaplacian (I := I) (M := M)
           (g := q) (r := 0) (s := 0) ((1 : Nat) : Real) U3 =
-        ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
-          (rawTensorConnLapSmooth (I := I) q 0 0 U) := by
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) q 0 0 U) := by
     simpa only [U3] using
       tensorScaleLaplacian_apply_ccTensorToHs (I := I) (M := M) q ((1 : Nat) : Real) U
   have hdiffCore :
-      lapDiffHs (I := I) (M := M) q h 1 U3 =
-        ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
+      LaplacianDifference.lapDiffHs (I := I) (M := M) q h 1 U3 =
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
           (scalarLapDiffCc (I := I) q h U) := by
     simpa only [q, h, U3] using hcore (1 : Nat) t htD U
   have hpotCore :
       scalarPotHs (I := I) (M := M) q zeta 1 U1 =
-        ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
+        TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
+          (DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.scalarSmul
             (I := I) (M := M) q 0 0 zeta U) := by
     simpa only [U1] using
       scalarPotHs_apply_ccTensorToHs (I := I) (M := M) q zeta 1 U
@@ -1687,74 +1602,73 @@ theorem galerkinLim_pde
       galerkinLimVelocityHs hτ.le hlim 1 t =
         tensorScaleLaplacian (I := I) (M := M)
             (g := q) (r := 0) (s := 0) ((1 : Nat) : Real) Ubar +
-          lapDiffHs (I := I) (M := M) q h 1 Ubar +
+          LaplacianDifference.lapDiffHs (I := I) (M := M) q h 1 Ubar +
           scalarPotHs (I := I) (M := M) q zeta 1 U1bar := by
     rfl
   have hW1 :
-      ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real) W =
+      TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real) W =
         galerkinLimVelocityHs hτ.le hlim 1 t := by
     calc
-      _ = ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
-              (rawTensorConnLapSmooth (I := I) q 0 0 U) +
-            ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
+      _ = TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
+              (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) q 0 0 U) +
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
               (scalarLapDiffCc (I := I) q h U) +
-            ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
-              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
+            TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real)
+              (DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.scalarSmul
                 (I := I) (M := M) q 0 0 zeta U) := by
-              simp only [W, ccTensorToHs_add]
+              simp only [W, TensorHilbert.CovariantJet.ccTensorToHs_add]
       _ = tensorScaleLaplacian (I := I) (M := M)
               (g := q) (r := 0) (s := 0) ((1 : Nat) : Real) U3 +
-            lapDiffHs (I := I) (M := M) q h 1 U3 +
+            LaplacianDifference.lapDiffHs (I := I) (M := M) q h 1 U3 +
             scalarPotHs (I := I) (M := M) q zeta 1 U1 := by
               rw [← hlapCore, ← hdiffCore, ← hpotCore]
       _ = _ := by
         rw [← hUbar, ← hU1bar]
         exact hvelExpand.symm
-  let J10 := tensorHsInclusion (I := I) (M := M)
+  let J10 := Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (I := I) (M := M)
     (g := q) (r := 0) (s := 0)
     (by norm_num : ((0 : Nat) : Real) ≤ ((1 : Nat) : Real))
   have hcan :
-      J10 (ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real) W) =
+      J10 (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0 ((1 : Nat) : Real) W) =
         galerkinLimVelocityCan hτ.le hlim 0 t := by
     have hz := congrArg J10 hW1
     simpa only [J10, galerkinLimVelocityCan, q] using hz
   let tt : Icc (0 : Real) tauV := ⟨t, htV⟩
-  have hWcoeff (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
-      tensorL2Coeff (I := I) (M := M) hc
+  have hWcoeff (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0) :
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc
           (SmoothCcTensor.toL2 W) i =
         (galerkinLimVelocity hτ.le hlim t).coeff i := by
     have h1 := congrArg
-      (fun z : TensorHs (I := I) (M := M) q 0 0 ((0 : Nat) : Real) =>
+      (fun z : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((0 : Nat) : Real) =>
         z.coeff i) hcan
     have h2 := congrArg
-      (fun z : TensorHs (I := I) (M := M) q 0 0 ((0 : Nat) : Real) =>
+      (fun z : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 ((0 : Nat) : Real) =>
         z.coeff i) (hwcan tt)
     have h3 := congrArg
-      (fun z : TensorHs (I := I) (M := M) q 0 0 (0 : Real) =>
+      (fun z : Tensor.SobolevScale.TensorHs (I := I) (M := M) q 0 0 (0 : Real) =>
         z.coeff i) (hw0 tt)
     calc
-      _ = (ccTensorToHs (I := I) (M := M) q 0
+      _ = (TensorHilbert.CovariantJet.ccTensorToHs (I := I) (M := M) q 0
           ((1 : Nat) : Real) W).coeff i := by
         simpa only [hc] using
-          (ccTensorToHs_coeff (I := I) (M := M) q 0
+          (TensorHilbert.CovariantJet.ccTensorToHs_coeff (I := I) (M := M) q 0
             ((1 : Nat) : Real) W i).symm
       _ = (galerkinLimVelocityCan hτ.le hlim 0 t).coeff i := by
-        simpa only [J10, tensorHsInclusion_coeff_apply] using h1
+        simpa only [J10, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply] using h1
       _ = (w tt).coeff i := by
         simpa only [tt] using h2.symm
       _ = (galerkinLimVelocity hτ.le hlim t).coeff i := by
-        simpa only [tt, tensorHsInclusion_coeff_apply] using h3
+        simpa only [tt, Tensor.SobolevScale.Embedding.tensorHsInclusion_coeff_apply] using h3
   let a : Real := t / 2
   let b : Real := (t + tauJ) / 2
   have ha : 0 < a := by
-    dsimp only [a]
-    linarith [ht.1]
+    exact half_pos ht.1
   have hab : a < b := by
     dsimp only [a, b]
-    linarith [htJ]
+    linarith only [htauJ]
   have hb : b < tauJ := by
     dsimp only [b]
-    linarith [htJ]
+    linarith only [htJ]
   obtain ⟨_hcoeff, hmass⟩ := hjet ha hab.le hb
   have hIcc : Icc a b ⊆ Ioo (0 : Real) tau := by
     intro s hs
@@ -1762,18 +1676,17 @@ theorem galerkinLim_pde
     · exact ha.trans_le hs.1
     · exact hs.2.trans_lt (hb.trans_le htauJ_tau)
   have htIcc : t ∈ Icc a b := by
-    constructor <;> dsimp only [a, b] <;> linarith [ht.1, htJ]
+    constructor <;> dsimp only [a, b] <;> linarith only [ht.1, htJ]
   have hat : a < t := by
-    dsimp only [a]
-    linarith [ht.1]
+    exact half_lt_self ht.1
   have htb : t < b := by
     dsimp only [b]
-    linarith [htJ]
+    linarith only [htJ]
   have hmass1 : ∀ j : Nat, j ≤ 1 → ∀ m : Nat,
-      ∃ B : TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
+      ∃ B : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
         Summable B ∧
         ∀ i s, s ∈ Icc a b →
-          tensorSobolevWeight (I := I) (M := M) i (m : Real) *
+          Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : Real) *
             (iteratedDeriv j (fun r => ulim r i) s) ^ 2 ≤ B i := by
     intro j _hj m
     simpa only [q] using hmass j m
@@ -1804,13 +1717,13 @@ theorem galerkinLim_pde
         TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) W.toSection x := by
     calc
       _ = scalarSpecSum (I := I) (M := M) q
-          (fun i _ => tensorL2Coeff (I := I) (M := M) hc
+          (fun i _ => Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc
             (SmoothCcTensor.toL2 W) i) 0 x := by
               unfold scalarSpecSum
               apply tsum_congr
               intro i
               change (galerkinLimVelocity hτ.le hlim t).coeff i * _ =
-                tensorL2Coeff (I := I) (M := M) hc
+                Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M) hc
                   (SmoothCcTensor.toL2 W) i * _
               rw [hWcoeff i]
       _ = _ := congrFun (scalarSpec_cc (I := I) (M := M) q W) x
@@ -1828,40 +1741,40 @@ theorem galerkinLim_pde
       scalarLapDiff_eq (I := I) (M := M) q h U x,
       DifferentialGeometry.Analysis.Sobolev.scalar0_smul_cc
         (I := I) (M := M) q zeta U x, f]
-    ring
+    rw [← add_sub_assoc, add_sub_cancel_left]
   have hlap :
-      laplacianAt (I := I) (flowG (I := I) S) ((T : Real) - t) f x =
+      Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) ((T : Real) - t) f x =
         ΔG (I := I) h ⟨_, hf⟩ x := by
     with_unfolding_all
-      simpa only [h, flowG, SolutionOn.family] using
+      simpa only [h, DifferentialGeometry.Geometry.Metric.Family.flowG, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
         (laplacianAt_eq_delta (I := I) (M := M)
-          (flowG (I := I) S) ((T : Real) - t) hf (by rfl) x)
+          (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) ((T : Real) - t) hf (by rfl) x)
   refine htime.congr_deriv ?_
   rw [hscalar']
   rw [hlap]
   simpa only [zeta] using hWscalar
 
 theorem heatpot_of_gallim
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
+    {u0 : SmoothCcTensor (S.metric (T : Real)) 0 0}
+    {V : Nat → Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
     {phi : Nat → Nat}
-    {ulim : Real → TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hS : IsSolutionOn (I := I) S) (hτ : 0 < tau)
+    {ulim : Real → Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M)
+      (S.metric (T : Real)) 0 0 → Real}
+    (hS : IsSolutionOn (I := I) S D) (hτ : 0 < tau)
     (hlim : IsConjGalerkinSubseq (I := I) (M := M)
       S T tau u0 V phi ulim) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ tau ∧
       DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-        (RealTimeInterval.closed 0 tau' htau'.le)
-        (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
+        (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
         (fun s x =>
           (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
         (fun s x =>
-          scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+          scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
             (fun i r => ulim r i) s x) := by
   obtain ⟨tauP, htauP, htauP_tau, hpde⟩ :=
     galerkinLim_pde (I := I) (M := M) hS hτ hlim
@@ -1924,19 +1837,19 @@ theorem heatpot_of_gallim
     have hsP : s ∈ Ioo (0 : Real) tauP :=
       ⟨hs.1, hs.2.trans htau'P⟩
     with_unfolding_all
-      simpa only [laplacianAt, reverseFamily, flowG, SolutionOn.family] using hpde s hsP x
+      simpa only [Family.laplacianAt, reverseFamily, DifferentialGeometry.Geometry.Metric.Family.flowG, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using hpde s hsP x
 
 omit [SigmaCompactSpace M] in
 theorem exists_heat_potential
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0) :
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : SmoothCcTensor (S.metric (T : Real)) 0 0) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ 1 ∧
       ∃ u : Real → M → Real,
         DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-          (RealTimeInterval.closed 0 tau' htau'.le)
-          (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+          (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
+          (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
           (fun s x =>
             (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
           u ∧
@@ -1947,7 +1860,7 @@ theorem exists_heat_potential
   obtain ⟨tau', htau', htau'_tau, hpot⟩ :=
     heatpot_of_gallim (I := I) (M := M) hS htau hlim
   let u : Real → M → Real := fun s x =>
-    scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
+    scalarSpecSum (I := I) (M := M) (S.metric (T : Real))
       (fun i r => ulim r i) s x
   refine ⟨tau', htau', htau'_tau.trans htau_one, u, ?_, ?_⟩
   · simpa only [u] using hpot
@@ -1955,48 +1868,48 @@ theorem exists_heat_potential
 
 omit [SigmaCompactSpace M] in
 theorem exists_conjugate_heat_solution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0) :
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : SmoothCcTensor (S.metric (T : Real)) 0 0) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ 1 ∧
       ∃ u : Real → M → Real,
         IsConjHeatOn
-          (RealTimeInterval.closed 0 tau' htau'.le)
-          (flowG (I := I) S) S.scalar u (T : Real) ∧
+          (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
+          (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) S.scalar u (T : Real) ∧
         u (T : Real) =
           TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection := by
   obtain ⟨tau', htau', htau'_one, v, hv, hv0⟩ :=
     exists_heat_potential (I := I) (M := M) S hS T u0
   have hv' :
       DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-        (RealTimeInterval.closed 0 tau' htau'.le)
-        (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
+        (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
         (fun s x => -S.scalar ((T : Real) - s) x) v := by
     simpa only [conjCoeff_apply] using hv
   let u : Real → M → Real := reverseHeat (T : Real) v
   refine ⟨tau', htau', htau'_one, u, ?_, ?_⟩
   · simpa only [u] using
       conj_heat_of_pot (I := I) (M := M)
-        (RealTimeInterval.closed 0 tau' htau'.le)
-        (flowG (I := I) S) S.scalar v (T : Real) hv'
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
+        (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) S.scalar v (T : Real) hv'
   · change v ((T : Real) - (T : Real)) =
       TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection
     simpa only [sub_self] using hv0
 
 omit [SigmaCompactSpace M] in
 theorem gallim_nonneg
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : SmoothCcTensor (S.metric (T : Real)) 0 0)
     (hinit : ∀ x : M,
       0 ≤ TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection x) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ 1 ∧
       ∃ u : Real → M → Real,
         DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-          (RealTimeInterval.closed 0 tau' htau'.le)
-          (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+          (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
+          (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
           (fun s x =>
             (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
           u ∧
@@ -2013,13 +1926,13 @@ theorem gallim_nonneg
   have htau'_C : tau' ≤ tauC := min_le_right _ _
   have htau'_one : tau' ≤ 1 := htau'_H.trans htauH_one
   have hcarrier :
-      (RealTimeInterval.closed 0 tau' htau'.le).carrier ⊆
-        (RealTimeInterval.closed 0 tauH htauH.le).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le).carrier ⊆
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 tauH htauH.le).carrier := by
     change Set.Icc (0 : Real) tau' ⊆ Set.Icc (0 : Real) tauH
     exact Set.Icc_subset_Icc le_rfl htau'_H
   have hregular :
-      (RealTimeInterval.closed 0 tau' htau'.le).regular ⊆
-        (RealTimeInterval.closed 0 tauH htauH.le).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le).regular ⊆
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 tauH htauH.le).regular := by
     change Set.Ioo (0 : Real) tau' ⊆ Set.Ioo (0 : Real) tauH
     intro s hs
     exact ⟨hs.1, hs.2.trans_le htau'_H⟩
@@ -2037,7 +1950,7 @@ theorem gallim_nonneg
   have hnonneg :=
     DifferentialGeometry.Analysis.Parabolic.heat_pot_nonneg
       (I := I) (M := M)
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
       htau'.le
       (fun s x =>
         (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
@@ -2046,17 +1959,17 @@ theorem gallim_nonneg
 
 omit [SigmaCompactSpace M] in
 theorem gallim_pos
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime)
-    (u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime)
+    (u0 : SmoothCcTensor (S.metric (T : Real)) 0 0)
     (hinit : ∀ x : M,
       0 < TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) u0.toSection x) :
     ∃ tau' : Real, ∃ htau' : 0 < tau', tau' ≤ 1 ∧
       ∃ u : Real → M → Real,
         DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-          (RealTimeInterval.closed 0 tau' htau'.le)
-          (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+          (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le)
+          (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
           (fun s x =>
             (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
           u ∧
@@ -2073,13 +1986,13 @@ theorem gallim_pos
   have htau'_C : tau' ≤ tauC := min_le_right _ _
   have htau'_one : tau' ≤ 1 := htau'_H.trans htauH_one
   have hcarrier :
-      (RealTimeInterval.closed 0 tau' htau'.le).carrier ⊆
-        (RealTimeInterval.closed 0 tauH htauH.le).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le).carrier ⊆
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 tauH htauH.le).carrier := by
     change Set.Icc (0 : Real) tau' ⊆ Set.Icc (0 : Real) tauH
     exact Set.Icc_subset_Icc le_rfl htau'_H
   have hregular :
-      (RealTimeInterval.closed 0 tau' htau'.le).regular ⊆
-        (RealTimeInterval.closed 0 tauH htauH.le).regular := by
+      (Analysis.TimeInterval.RealTimeInterval.closed 0 tau' htau'.le).regular ⊆
+        (Analysis.TimeInterval.RealTimeInterval.closed 0 tauH htauH.le).regular := by
     change Set.Ioo (0 : Real) tau' ⊆ Set.Ioo (0 : Real) tauH
     intro s hs
     exact ⟨hs.1, hs.2.trans_le htau'_H⟩
@@ -2096,7 +2009,7 @@ theorem gallim_pos
   have hpos :=
     DifferentialGeometry.Analysis.Parabolic.heat_pot_pos
       (I := I) (M := M)
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
       htau'.le
       (fun s x =>
         (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
@@ -2104,15 +2017,15 @@ theorem gallim_pos
   exact ⟨tau', htau', htau'_one, u, hu', hu0, hpos⟩
 
 theorem gallim_unit_pos
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : D.RegularTime) :
     IsEmpty M ∨
       ∃ tau : Real, ∃ htau : 0 < tau, tau ≤ 1 ∧
         ∃ u : Real → M → Real,
           DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
-            (RealTimeInterval.closed 0 tau htau.le)
-            (reverseFamily (I := I) (M := M) (flowG (I := I) S) (T : Real))
+            (Analysis.TimeInterval.RealTimeInterval.closed 0 tau htau.le)
+            (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real))
             (fun s x =>
               (conjCoeff (I := I) (M := M) S ((T : Real) - s) : M → Real) x)
             u ∧
@@ -2120,9 +2033,9 @@ theorem gallim_unit_pos
           ∀ s ∈ Set.Icc (0 : Real) tau,
             (∫ x, u s x ∂(volumeMeasureFamily (I := I) (M := M)
               (reverseFamily (I := I) (M := M)
-                (flowG (I := I) S) (T : Real)) s)) = 1 := by
+                (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) s)) = 1 := by
   rcases unit_initial_or_empty (I := I) (M := M)
-      (S.family.metric (T : Real)) with hM | ⟨u0, hinit, hunit⟩
+      (S.metric (T : Real)) with hM | ⟨u0, hinit, hunit⟩
   · exact Or.inl hM
   · right
     obtain ⟨tau, htau, htau_one, u, hu, hu0, hpos⟩ :=
@@ -2135,12 +2048,12 @@ theorem gallim_unit_pos
     · have hmass0 :
           (∫ x, u 0 x ∂(volumeMeasureFamily (I := I) (M := M)
             (reverseFamily (I := I) (M := M)
-              (flowG (I := I) S) (T : Real)) 0)) = 1 := by
+              (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) (T : Real)) 0)) = 1 := by
         rw [hu0]
         with_unfolding_all
           simpa only [volumeMeasureFamily, metricFamilyForMeasure,
-            riemannianMeasureFamily, reverseFamily, flowG, SolutionOn.family, sub_zero] using hunit
+            riemannianMeasureFamily, reverseFamily, DifferentialGeometry.Geometry.Metric.Family.flowG, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family, sub_zero] using hunit
       intro s hs
       exact (hmass s hs).trans hmass0
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Homology.Algebra.Augment
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.Augment
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open CategoryTheory CategoryTheory.Limits
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {C : Type*} [Category* C] [Abelian C]
   {ι : Type*} {c : ComplexShape ι} {K L : HomologicalComplex C c}
   (f : K ⟶ L) (i j k : ι) (hi : c.prev j = i) (hk : c.next j = k)
@@ -17,19 +21,18 @@ private theorem homologyIsoSc'_naturality :
     𝟙 (K.homology j) ≫ _root_.HomologicalComplex.homologyMap f j
   simp only [Category.comp_id,Category.id_comp]
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 
-namespace DifferentialGeometry.ChainComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.ChainComplex
 variable {C : Type*} [Category* C] [Abelian C]
   {K L : ChainComplex C ℕ} {A B : C}
   {ε : K.X 0 ⟶ A} {η : L.X 0 ⟶ B}
   (hε : K.d 1 0 ≫ ε = 0) (hη : L.d 1 0 ≫ η = 0)
-private def augmentPositiveShortComplexIso (n : ℕ) :
+def augmentPositiveShortComplexIso (n : ℕ) :
     (K.augment ε hε).sc' (n + 3) (n + 2) (n + 1) ≅ K.sc' (n + 2) (n + 1) n :=
   ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (by change 𝟙 _ ≫ K.d _ _ = K.d _ _ ≫ 𝟙 _; simp)
     (by change 𝟙 _ ≫ K.d _ _ = K.d _ _ ≫ 𝟙 _; simp)
-
 
 def augmentHomologySuccIso (n : ℕ) :
     (K.augment ε hε).homology (n + 2) ≅ K.homology (n + 1) :=
@@ -50,7 +53,6 @@ private theorem augmentPositiveShortComplexIso_naturality (f : K ⟶ L) (a : A �
   · change f.f (n + 1) ≫ 𝟙 _ = 𝟙 _ ≫ f.f (n + 1); simp
   · change f.f n ≫ 𝟙 _ = 𝟙 _ ≫ f.f n; simp
 
-
 @[reassoc]
 theorem augmentHomologySuccIso_naturality (f : K ⟶ L) (a : A ⟶ B)
     (w : f.f 0 ≫ η = ε ≫ a) (n : ℕ) :
@@ -69,12 +71,12 @@ theorem augmentHomologySuccIso_naturality (f : K ⟶ L) (a : A ⟶ B)
       (L.homologyIsoSc' (n + 2) (n + 1) n (by simp) (by simp)).inv := by
     apply (cancel_epi (K.homologyIsoSc' (n + 2) (n + 1) n (by simp) (by simp)).hom).mp
     rw [Iso.hom_inv_id_assoc, ← Category.assoc,
-      ← DifferentialGeometry.HomologicalComplex.homologyIsoSc'_naturality, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+      ← DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.homologyIsoSc'_naturality, Category.assoc, Iso.hom_inv_id, Category.comp_id]
   dsimp only [augmentHomologySuccIso, Iso.trans_hom, Iso.symm_hom]
   simp only [ShortComplex.homologyMapIso_hom]
-  rw [← Category.assoc, DifferentialGeometry.HomologicalComplex.homologyIsoSc'_naturality]
+  rw [← Category.assoc, DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.homologyIsoSc'_naturality]
   simp only [Category.assoc]
   rw [← Category.assoc (ShortComplex.homologyMap _), hshort]
   simp only [Category.assoc]
   rw [← hinv]
-end DifferentialGeometry.ChainComplex
+end DifferentialGeometry.Topology.Homology.Algebra.ChainComplex

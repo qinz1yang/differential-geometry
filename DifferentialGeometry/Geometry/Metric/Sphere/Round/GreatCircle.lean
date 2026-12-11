@@ -1,26 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import Mathlib.Analysis.InnerProductSpace.LinearMap
+module
 
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
 open Bundle Manifold Set Metric Module
-open DifferentialGeometry.Integral
 
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold Topology ContDiff RealInnerProductSpace
 
 namespace DifferentialGeometry
 namespace Geometry
 
-open Riemannian.CovariantDerivativeAlong
-open Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Covariant
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -87,17 +86,7 @@ omit [FiniteDimensional ℝ E] in
 private noncomputable def rotCLM (p v : E) : E →L[ℝ] E :=
   InnerProductSpace.rankOne ℝ v p - InnerProductSpace.rankOne ℝ p v
 
-omit [FiniteDimensional ℝ E] in
-@[simp] private theorem rotCLM_apply (p v x : E) :
-    rotCLM p v x = ⟪p, x⟫ • v - ⟪v, x⟫ • p := by
-  simp only [rotCLM, sub_apply, InnerProductSpace.rankOne_apply]
-
 variable [NeZero n]
-
-private instance sphereModel_neZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
 
 private noncomputable def coordGrad (w : E) :
     Cₛ^∞⟮𝓡 n; EuclideanSpace ℝ (Fin n),
@@ -106,7 +95,7 @@ private noncomputable def coordGrad (w : E) :
     ⟨fun x => DifferentialGeometry.Geometry.Operator.gradFun
         (I := 𝓡 n) (roundMetric (E := E) (n := n))
       (innerCoordFun (E := E) (n := n) w) x,
-      DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+      DifferentialGeometry.Geometry.Operator.gradFun_contMDiff_total
         (I := 𝓡 n) (roundMetric (E := E) (n := n))
         (innerCoordFun (E := E) (n := n) w).contMDiff⟩
 
@@ -170,8 +159,10 @@ private theorem dIncl_rotField (p v : E)
   change dIncl (n := n) x
       (⟪p, (x : E)⟫ • coordGrad (E := E) (n := n) v x -
         ⟪v, (x : E)⟫ • coordGrad (E := E) (n := n) p x) = _
+  have hrot : ∀ y : E, rotCLM p v y = ⟪p, y⟫ • v - ⟪v, y⟫ • p := fun y => by
+    simp only [rotCLM, sub_apply, InnerProductSpace.rankOne_apply]
   rw [map_sub, map_smul, map_smul, dIncl_coordGrad, dIncl_coordGrad,
-    sphere_proj, sphere_proj, rotCLM_apply]
+    sphere_proj, sphere_proj, hrot]
   rw [real_inner_comm (x : E) v, real_inner_comm (x : E) p]
   module
 
@@ -212,7 +203,9 @@ private theorem rot_on_circle
     rw [real_inner_self_eq_norm_sq, hv, one_pow]
   have hvp : ⟪v, (p : E)⟫ = 0 :=
     (real_inner_comm (p : E) v).trans hpv
-  rw [greatCircle_val, rotCLM_apply, inner_add_right, inner_add_right,
+  have hrot : ∀ y : E, rotCLM (p : E) v y = ⟪(p : E), y⟫ • v - ⟪v, y⟫ • (p : E) := fun y => by
+    simp only [rotCLM, sub_apply, InnerProductSpace.rankOne_apply]
+  rw [greatCircle_val, hrot, inner_add_right, inner_add_right,
     real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
     real_inner_smul_right, hpp, hvv, hpv, hvp]
   module
@@ -224,7 +217,9 @@ private theorem rot_sq_circle
     rotCLM (p : E) v
         (rotCLM (p : E) v (greatCircle p v hv hpv t : E)) =
       -(greatCircle p v hv hpv t : E) := by
-  rw [rot_on_circle, greatCircle_val, rotCLM_apply]
+  have hrot : ∀ y : E, rotCLM (p : E) v y = ⟪(p : E), y⟫ • v - ⟪v, y⟫ • (p : E) := fun y => by
+    simp only [rotCLM, sub_apply, InnerProductSpace.rankOne_apply]
+  rw [rot_on_circle, greatCircle_val, hrot]
   have hpp : ⟪(p : E), (p : E)⟫ = 1 := by
     rw [real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere p, one_pow]
   have hvv : ⟪v, v⟫ = 1 := by
@@ -381,7 +376,7 @@ theorem greatCircle_geodesic
       (I := 𝓡 n) (g := roundMetric (E := E) (n := n))
       (γ := γ) (X := fun y => Y y) (r₀ := t) hγ hY
   have halong :
-      covDerivAlong (I := 𝓡 n) (roundMetric (E := E) (n := n)) γ
+      ParallelTransport.Derivative.CovariantDerivativeAlong.covDerivAlong (I := 𝓡 n) (roundMetric (E := E) (n := n)) γ
           (fun r => (mfderiv 𝓘(ℝ, ℝ) (𝓡 n) γ r) (1 : ℝ)) t = 0 := by
     have hvelocity : (fun r => (mfderiv 𝓘(ℝ, ℝ) (𝓡 n) γ r) (1 : ℝ)) =
         fun r => Y (γ r) := by
@@ -391,9 +386,10 @@ theorem greatCircle_geodesic
       exact velocity_eq_rot (n := n) p v hv hpv r
     rw [hvelocity]
     rw [hchain]
-    simpa [LeviCivita, DifferentialGeometry.Geometry.Curvature.metricCov] using hcov
+    simpa [leviCivitaConnection,
+      DifferentialGeometry.Geometry.Curvature.metricCov] using hcov
   exact
-    (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
+    (ParallelTransport.Derivative.covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
       (I := 𝓡 n) (roundMetric (E := E) (n := n)) γ t hγ).mp halong
 
 end Geometry

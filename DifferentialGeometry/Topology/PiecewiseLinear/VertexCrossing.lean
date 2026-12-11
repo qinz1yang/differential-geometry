@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkPair
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexLink
-import DifferentialGeometry.Topology.PiecewiseLinear.StarPair
-import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveredHeightSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSection
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
+
+public section
 
 open Set Topology
 
@@ -46,7 +50,7 @@ theorem hasPLCrossingAt_fiber_of_geometricLink_section
         rw [mem_singleton_iff] at hx
         subst x
         exact map_zero q.toLinearMap)
-  have h0T' : (0 : E) ∈ openSimplex T := h0T rfl
+  have h0T' : (0 : E) ∈ Analysis.Convex.openSimplex T := h0T rfl
   let P := LinearMap.ker q.toLinearMap
   have hP : Module.finrank ℝ P = 2 := by
     have hker := Module.Dual.finrank_ker_add_one_of_ne_zero hq'
@@ -68,7 +72,7 @@ theorem hasPLCrossingAt_fiber_of_geometricLink_section
     simplexComplex_space T hT (Finset.card_pos.mp (by omega))
   obtain ⟨M₁, hM₁, hM₁finite, h0M₁⟩ := exists_isSubdivision_singleton_mem M₀ (by
     rw [hM₀space]
-    exact openSimplex_subset_convexHull T h0T')
+    exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T h0T')
   let _ : Finite M₁.faces := hM₁finite.to_subtype
   obtain ⟨C, hC, -, -, -, hCnhds⟩ :=
     exists_affineIndependent_openSimplex_subset (n := 2) hdimE (0 : E) Filter.univ_mem

@@ -1,21 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.TwoPieceSplicing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.C1Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.NegativeDirection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.PiecewiseNonnegativity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.NegativeDirection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.PiecewiseNonnegativity
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Function MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -25,7 +25,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M] in
@@ -35,19 +35,19 @@ private theorem lVelocity_eq_of_eqOn
     (halpha : MDifferentiableAt (modelWithCornersSelf Real Real) I alpha s)
     (hbeta : MDifferentiableAt (modelWithCornersSelf Real Real) I beta s)
     (heq : EqOn alpha beta A) (hs : s ∈ A) :
-    lVelocity (I := I) alpha s = lVelocity (I := I) beta s := by
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s := by
   have hder := mfderivWithin_congr_of_mem
     (I := modelWithCornersSelf Real Real) (I' := I) heq hs
   rw [mfderivWithin_eq_mfderiv hA halpha,
     mfderivWithin_eq_mfderiv hA hbeta] at hder
-  unfold lVelocity
+  unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
   rw [hder]
   rfl
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
 private theorem lRegularizedLag_int_of_eqOn
-    (S : SolutionOn (I := I) (M := M) D) (T a b : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T a b : Real)
     (alpha beta : Real -> M)
     (heq : EqOn alpha beta (uIoo a b))
     (hbeta : IntervalIntegrable (lRegularizedLagrangian S T beta) volume a b) :
@@ -67,23 +67,23 @@ private theorem lRegularizedLag_int_of_eqOn
       mfderiv (modelWithCornersSelf Real Real) I alpha s =
         mfderiv (modelWithCornersSelf Real Real) I beta s :=
     hev.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I)
-  have hvel : lVelocity (I := I) alpha s = lVelocity (I := I) beta s := by
-    unfold lVelocity
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hmf]
     rfl
   simp only [lRegularizedLagrangian]
   rw [hval, hvel]
 
 theorem lMinimizingVector_unique_lt
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z W : TangentSpace I x} {sigma tau : Real}
-    (hZ : (Z, tau) ∈ lMinDomain S T x)
+    (hZ : (Z, tau) ∈ lMinDomain S D T x)
     (hsigma : 0 < sigma) (hlt : sigma < tau)
-    (hW : (W, sigma) ∈ lMinDomain S T x)
-    (hend : lExp S T x W sigma = lExp S T x Z sigma) :
+    (hW : (W, sigma) ∈ lMinDomain S D T x)
+    (hend : lExp S D T x W sigma = lExp S D T x Z sigma) :
     W = Z := by
   classical
-  have hZsigma : (Z, sigma) ∈ lMinDomain S T x :=
+  have hZsigma : (Z, sigma) ∈ lMinDomain S D T x :=
     lMinDomain_down S hS T x Z hZ hsigma hlt.le
   have hZvec := (mem_lMinDomain S T x Z tau).1 hZ
   have hZsigvec := (mem_lMinDomain S T x Z sigma).1 hZsigma
@@ -96,8 +96,8 @@ theorem lMinimizingVector_unique_lt
     ⟨_hsigmaW, _hsigmaW0, hcWDom⟩
   let c : Real := Real.sqrt sigma
   let b : Real := Real.sqrt tau
-  let gammaW : Real -> M := lRegularizedCurve S T x W
-  let gammaZ : Real -> M := lRegularizedCurve S T x Z
+  let gammaW : Real -> M := lRegularizedCurve S D T x W
+  let gammaZ : Real -> M := lRegularizedCurve S D T x Z
   have hc0 : 0 < c := by simpa only [c] using Real.sqrt_pos.2 hsigma
   have hcb : c < b := by
     simpa only [c, b] using Real.sqrt_lt_sqrt hsigma.le hlt
@@ -168,9 +168,9 @@ theorem lMinimizingVector_unique_lt
   have hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     simpa only [b] using lExpPosDom_regularity S T x Z hZvec.1 hs
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hWint := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hMet hSc T 0 c hc0.le gammaW hWc1
     (fun s hs => lExpPosDom_regularity S T x W hWvec.1 (by simpa only [c] using hs))
   have hZint0 := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hMet hSc T 0 c hc0.le gammaZ
@@ -193,19 +193,19 @@ theorem lMinimizingVector_unique_lt
   have hprefix : lRegularizedAction S T gammaW 0 c = lRegularizedAction S T gammaZ 0 c := by
     calc
       lRegularizedAction S T gammaW 0 c =
-          lLength S T (fun r : Real => lExp S T x W r) 0 sigma := by
+          lLength S T (fun r : Real => lExp S D T x W r) 0 sigma := by
         change _ = lLength S T
-          (fun r : Real ↦ lRegularizedCurve S T x W (Real.sqrt r)) 0 sigma
-        rw [show (fun r : Real ↦ lRegularizedCurve S T x W (Real.sqrt r)) =
+          (fun r : Real ↦ lRegularizedCurve S D T x W (Real.sqrt r)) 0 sigma
+        rw [show (fun r : Real ↦ lRegularizedCurve S D T x W (Real.sqrt r)) =
           squareRootReparametrization gammaW by rfl]
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gammaW sigma hsigma.le).symm
-      _ = lCost S T x (lExp S T x W sigma) sigma := hWvec.2
-      _ = lCost S T x (lExp S T x Z sigma) sigma := by rw [hend]
-      _ = lLength S T (fun r : Real => lExp S T x Z r) 0 sigma := hZsigvec.2.symm
+      _ = lCost S T x (lExp S D T x W sigma) sigma := hWvec.2
+      _ = lCost S T x (lExp S D T x Z sigma) sigma := by rw [hend]
+      _ = lLength S T (fun r : Real => lExp S D T x Z r) 0 sigma := hZsigvec.2.symm
       _ = lRegularizedAction S T gammaZ 0 c := by
         change lLength S T
-          (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) 0 sigma = _
-        rw [show (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) =
+          (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) 0 sigma = _
+        rw [show (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) =
           squareRootReparametrization gammaZ by rfl]
         exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gammaZ sigma hsigma.le
   have haction : lRegularizedAction S T gamma 0 b = lRegularizedAction S T gammaZ 0 b := by
@@ -223,16 +223,16 @@ theorem lMinimizingVector_unique_lt
       lRegularizedCostC1 S T 0 b x (gammaZ b) := by
     calc
       lRegularizedAction S T gammaZ 0 b =
-          lLength S T (fun r : Real => lExp S T x Z r) 0 tau := by
+          lLength S T (fun r : Real => lExp S D T x Z r) 0 tau := by
         change _ = lLength S T
-          (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) 0 tau
-        rw [show (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) =
+          (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) 0 tau
+        rw [show (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) =
           squareRootReparametrization gammaZ by rfl]
         exact (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T gammaZ tau htau.le).symm
-      _ = lCost S T x (lExp S T x Z tau) tau := hZvec.2
+      _ = lCost S T x (lExp S D T x Z tau) tau := hZvec.2
       _ = lRegularizedCostC1 S T 0 b x (gammaZ b) := by
         simpa only [gammaZ, b, lExp, squareRootReparametrization] using
-          lCost_eq_regularity (I := I) S T x (lExp S T x Z tau) tau htau.le
+          lCost_eq_regularity (I := I) S T x (lExp S D T x Z tau) tau htau.le
   have hback : ∀ s ∈ Icc (0 : Real) b,
       T - s ^ 2 ∈ Icc (T - tau) T := by
     intro s hs
@@ -314,19 +314,19 @@ theorem lMinimizingVector_unique_lt
       (contMDiff_const.prodMk contMDiff_id).contMDiffAt
     exact ((lRegularizedCurve_smooth S hS T x hcZDom).comp c hpair).mdifferentiableAt
       (by norm_num)
-  have hvelW : lVelocity (I := I) gammaW c = lVelocity (I := I) gamma c := by
+  have hvelW : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaW c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c := by
     apply lVelocity_eq_of_eqOn
       ((uniqueDiffOn_Icc hc0) c ⟨hc0.le, le_rfl⟩).uniqueMDiffWithinAt
       hWDiff hgammaDiff
     · exact fun s hs => (hgammaW hs).symm
     · exact ⟨hc0.le, le_rfl⟩
-  have hvelZ : lVelocity (I := I) gamma c = lVelocity (I := I) gammaZ c := by
+  have hvelZ : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaZ c := by
     apply lVelocity_eq_of_eqOn
       ((uniqueDiffOn_Icc hcb) c ⟨le_rfl, hcb.le⟩).uniqueMDiffWithinAt
       hgammaDiff hZDiff
     · exact hgammaZ
     · exact ⟨le_rfl, hcb.le⟩
-  have hnodeVelocity : lVelocity (I := I) gammaW c = lVelocity (I := I) gammaZ c :=
+  have hnodeVelocity : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaW c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaZ c :=
     hvelW.trans hvelZ
   obtain ⟨JW, hJWopen, hJWconn, h0JW, hcJW, hchosenW⟩ :=
     lRegularizedChosen_spec S T x W hcWDom
@@ -344,14 +344,14 @@ theorem lMinimizingVector_unique_lt
     exact heqZ hr
   have hposChosen : alphaW c = alphaZ c := by
     exact hWgerm.eq_of_nhds.symm.trans (hnode.trans hZgerm.eq_of_nhds)
-  have hvelChosen : lVelocity (I := I) alphaW c = lVelocity (I := I) alphaZ c := by
+  have hvelChosen : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaW c = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaZ c := by
     have hWval : alphaW c = gammaW c := hWgerm.eq_of_nhds.symm
     have hZval : alphaZ c = gammaZ c := hZgerm.eq_of_nhds.symm
     have hderW := hWgerm.symm.mfderiv_eq
       (I := modelWithCornersSelf Real Real) (I' := I)
     have hderZ := hZgerm.symm.mfderiv_eq
       (I := modelWithCornersSelf Real Real) (I' := I)
-    unfold lVelocity
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hWval, hZval]
     rw [hderW, hderZ]
     exact hnodeVelocity
@@ -360,28 +360,28 @@ theorem lMinimizingVector_unique_lt
   have heq0 : Filter.EventuallyEq (nhds (0 : Real)) alphaW alphaZ := by
     filter_upwards [(hJWopen.inter hJZopen).mem_nhds ⟨h0JW, h0JZ⟩] with r hr
     exact hsolEq hr
-  have hvel0 : lVelocity (I := I) alphaW 0 = lVelocity (I := I) alphaZ 0 := by
-    unfold lVelocity
+  have hvel0 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaW 0 = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaZ 0 := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [heq0.mfderiv_eq (I := modelWithCornersSelf Real Real) (I' := I)]
     rfl
-  have hW2 : lVelocity (I := I) alphaW 0 = (2 : Real) • W :=
+  have hW2 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaW 0 = (2 : Real) • W :=
     hchosenW.2.1.trans (Nat.cast_smul_eq_nsmul Real 2 W).symm
-  have hZ2 : lVelocity (I := I) alphaZ 0 = (2 : Real) • Z :=
+  have hZ2 : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alphaZ 0 = (2 : Real) • Z :=
     hchosenZ.2.1.trans (Nat.cast_smul_eq_nsmul Real 2 Z).symm
   apply smul_right_injective (TangentSpace I x) (by norm_num : (2 : Real) ≠ 0)
   exact hW2.symm.trans (hvel0.trans hZ2)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lMinimizingVector_nconj_lt
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real) (x : M)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real) (x : M)
     {Z : TangentSpace I x} {sigma tau : Real}
-    (hmin : (Z, tau) ∈ lMinDomain S T x)
-    (hlt : sigma < tau) : ¬ IsLConjugate S T x Z sigma := by
+    (hmin : (Z, tau) ∈ lMinDomain S D T x)
+    (hlt : sigma < tau) : ¬ IsLConjugate S D T x Z sigma := by
   intro hconj
-  have htau : (Z, tau) ∈ lExpPosDom S T x :=
+  have htau : (Z, tau) ∈ lExpPosDom S D T x :=
     ((mem_lMinDomain S T x Z tau).1 hmin).1
-  have hsdom : (Z, sigma) ∈ lExpPosDom S T x :=
+  have hsdom : (Z, sigma) ∈ lExpPosDom S D T x :=
     ((isLConjugate_iff_jacobian (I := I) S T x Z sigma).1 hconj).1
   have hspos : 0 < sigma :=
     ((mem_lExpPosDom (I := I) S T x Z sigma).1 hsdom).1
@@ -398,15 +398,15 @@ theorem lMinimizingVector_nconj_lt
       lRegularizedAction S T gamma 0 (Real.sqrt tau) ≤
         lRegularizedAction S T delta 0 (Real.sqrt tau) := by
     intro delta hdelta hd0 hdt
-    have hEq0 : gamma 0 = lRegularizedCurve S T x Z 0 :=
+    have hEq0 : gamma 0 = lRegularizedCurve S D T x Z 0 :=
       hEq ⟨le_rfl, Real.sqrt_nonneg tau⟩
     have hEqT : gamma (Real.sqrt tau) =
-        lRegularizedCurve S T x Z (Real.sqrt tau) :=
+        lRegularizedCurve S D T x Z (Real.sqrt tau) :=
       hEq ⟨Real.sqrt_nonneg tau, le_rfl⟩
     have hraw := lMinimizingVector_regularity_min (I := I) S hS T x hmin delta hdelta
       (hd0.trans hEq0) (hdt.trans hEqT)
     have haction : lRegularizedAction S T gamma 0 (Real.sqrt tau) =
-        lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) := by
+        lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) := by
       apply lRegularizedAction_congr (I := I) S T
       intro s hs
       have hs' : s ∈ Set.Ioo (0 : Real) (Real.sqrt tau) := by
@@ -419,6 +419,6 @@ theorem lMinimizingVector_nconj_lt
     Y0 Y1 hY0 hY1 hY0zero hY1zero hnode
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

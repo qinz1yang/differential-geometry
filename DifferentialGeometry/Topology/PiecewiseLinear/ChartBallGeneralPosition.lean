@@ -3,12 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
+
+public section
 
 open Set Topology
 
@@ -55,7 +54,7 @@ theorem exists_isPLBall_transverse_of_isPLBall {P A U : Set (EuclideanSpace ℝ 
       (frontier P' ∩ C.space).Finite ∧
       ∃ M N : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)), M.faces.Finite ∧
         N.faces ⊆ M.faces ∧ M.space = frontier P' ∧ N.space = frontier P' ∩ L.space ∧
-        ∀ σ ∈ M.faces, σ ∉ N.faces → Disjoint (openSimplex σ) L.space := by
+        ∀ σ ∈ M.faces, σ ∉ N.faces → Disjoint (Analysis.Convex.openSimplex σ) L.space := by
   classical
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
   have hS : IsPLSphere 2 (frontier P) := hP.isPLSphere_frontier
@@ -138,7 +137,7 @@ theorem exists_isPLBall_transverse_of_isPLBall {P A U : Set (EuclideanSpace ℝ 
       apply hσN
       have hxM : x ∈ M.space := by
         rw [← hM'M.space_eq]
-        exact M'.convexHull_subset_space hσ (openSimplex_subset_convexHull σ hxσ)
+        exact M'.convexHull_subset_space hσ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hxσ)
       have hxX : x ∈ M.space ∩ L.space := ⟨hxM, hxL⟩
       rw [hX] at hxX
       obtain ⟨τ, ⟨hτ, hτX⟩, hxτ⟩ := mem_iUnion₂.mp hxX

@@ -1,14 +1,19 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open scoped NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [MetricSpace X]
 
@@ -52,4 +57,4 @@ theorem radialConeKernel_bounds (p x y : X) :
   unfold radialConeKernel
   constructor <;> nlinarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

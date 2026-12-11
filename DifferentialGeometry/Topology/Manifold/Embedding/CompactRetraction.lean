@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Compact
-import DifferentialGeometry.Geometry.Metric.LocalCollapse
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
+public import DifferentialGeometry.Geometry.Metric.LocalCollapse
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+public section
 
 section
 
@@ -10,7 +14,7 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.Manifold.Embedding
 
 variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -25,7 +29,7 @@ theorem exists_smooth_neighborhood_retraction_of_isCompact {e : M → F}
       ContMDiffOn 𝓘(ℝ, F) I ∞ r U ∧ ∀ p, e p ∈ U → r (e p) = p := by
   classical
   choose Φ V hΦ hfix hV hpV hmap using
-    (fun p => exists_smooth_local_collapse he hemb p (hi p))
+    (fun p => DifferentialGeometry.Geometry.exists_smooth_local_collapse he hemb p (hi p))
   have hcover : e '' K ⊆ ⋃ p, V p := by
     rintro _ ⟨p, _, rfl⟩
     exact mem_iUnion.mpr ⟨p, hpV p⟩
@@ -43,7 +47,7 @@ theorem exists_smooth_neighborhood_retraction_of_isCompact {e : M → F}
   refine ⟨r, U, hU, hKU, ?_, hleft⟩
   intro z hz
   obtain ⟨r₀, W, hW, hpW, hr₀, hleft₀⟩ :=
-    exists_local_retraction_of_embedding he hemb (r z) (hi (r z))
+    DifferentialGeometry.Geometry.exists_local_retraction_of_embedding he hemb (r z) (hi (r z))
   have hRz : R z ∈ W := by rwa [her z hz] at hpW
   have hloc : r =ᶠ[𝓝 z] (r₀ ∘ R) := by
     filter_upwards [hU.mem_nhds hz, hR.continuous.continuousAt (hW.mem_nhds hRz)] with y hy hRy
@@ -54,7 +58,7 @@ theorem exists_smooth_neighborhood_retraction_of_isCompact {e : M → F}
     ((hr₀ (R z) hRz).contMDiffAt (hW.mem_nhds hRz)).comp z hR.contMDiff.contMDiffAt
   exact (hsm.congr_of_eventuallyEq hloc).contMDiffWithinAt
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.Manifold.Embedding
 
 end
 
@@ -67,7 +71,7 @@ noncomputable section
 open Set Filter Function Manifold
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Topology.Manifold.Embedding
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -114,7 +118,7 @@ theorem exists_contMDiff_embedding_retraction_near_isCompact {K : Set M}
   · intro x hx
     exact congrArg Subtype.val (hleft ⟨x, hx.1⟩ hx.2)
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Topology.Manifold.Embedding
 
 end
 

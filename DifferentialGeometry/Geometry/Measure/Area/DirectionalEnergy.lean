@@ -1,5 +1,30 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
+
+@[expose] public section
 
 section
 
@@ -20,8 +45,8 @@ private def chartDirectionalEnergy (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm ξ v)
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm ξ v)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem continuousOn_chartDirectionalEnergy (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (p : M) : ContinuousOn (fun q : E × E => chartDirectionalEnergy g p q.1 q.2)
       (Prod.fst ⁻¹' (chartAt E p).target) := by
@@ -31,7 +56,8 @@ private theorem continuousOn_chartDirectionalEnergy (g : SmoothRiemannianMetric 
   have hv : Continuous (fun q : E × E =>
       (TotalSpace.mk' E q.1 q.2 : TangentBundle 𝓘(ℝ, E) E)) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, E)).symm.continuous
-  have hcomp := ht.comp hv.continuousOn (fun q hq => hq)
+  have hcomp := ht.comp (s := Prod.fst ⁻¹' (chartAt E p).target) hv.continuousOn
+    (fun q hq => hq)
   have hd : ContinuousOn (fun q : E × E =>
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm q.1 q.2 :
         TotalSpace E (TangentSpace 𝓘(ℝ, E) : M → Type _)))

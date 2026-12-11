@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelFunction
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGoodExists
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancelFunction
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGoodExists
+
+public section
 
 open Set
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H}

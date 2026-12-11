@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
-import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
-import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,12 +18,12 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.Energy
 
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Elliptic.Regularity
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -94,13 +98,6 @@ omit [I.Boundaryless] [CompactSpace M] in
 theorem localizedDirichletEnergy_nonneg {g : SmoothRiemannianMetric I M}
     (cutoff u : SmoothScalar g) :
     0 ≤ localizedDirichletEnergy (I := I) (M := M) cutoff u := by
-  exact integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
-    (metric_inner_self_nonneg (I := I) (M := M) g x _))
-
-omit [I.Boundaryless] [CompactSpace M] in
-theorem cutoffGradientError_nonneg {g : SmoothRiemannianMetric I M}
-    (cutoff u : SmoothScalar g) :
-    0 ≤ cutoffGradientError (I := I) (M := M) cutoff u := by
   exact integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
     (metric_inner_self_nonneg (I := I) (M := M) g x _))
 
@@ -254,21 +251,21 @@ theorem contDiff_localizedDirichletEnergy
     dsimp only [μ]
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := fun _ => g
-      connection := fun _ => LeviCivita (I := I) g
+      connection := fun _ => leviCivitaConnection (I := I) g
       metricCompatible := fun _ => by
-        simpa [LeviCivita] using
-          (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) }
+        exact
+          (leviCivitaConnection_isMetricCompatible (I := I) g) }
   have hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (G.metric p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
-    have hspace := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
+    have hspace := DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g x₀ i j
     change ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      ((fun x => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x i j) ∘ Prod.snd)
+      ((fun x => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x₀ x i j) ∘ Prod.snd)
       (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)
     exact hspace.comp contMDiffOn_snd (fun p hp => hp.2)
   have hgrad_joint : ContMDiff (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -428,8 +425,8 @@ theorem timeCutoff_caccioppoli_rhs_le
     exact localizedL2Mass_nonneg (I := I) (M := M) cutoff
       (smoothScalarSlice (I := I) g u hu s)
   · intro s _
-    exact cutoffGradientError_nonneg (I := I) (M := M) cutoff
-      (smoothScalarSlice (I := I) g u hu s)
+    exact integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
+      (metric_inner_self_nonneg (I := I) (M := M) g x _))
   · intro s _
     exact localizedL2Mass_nonneg (I := I) (M := M) outer
       (smoothScalarSlice (I := I) g u hu s)

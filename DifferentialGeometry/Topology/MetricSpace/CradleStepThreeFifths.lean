@@ -1,8 +1,11 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
-
 
 open Set Metric
 
@@ -59,6 +62,5 @@ theorem exists_cradle_step_on_segment_three_fifths {X : Type*} [MetricSpace X]
     · change dist x' v < ℓ
       rw [hx'v]
       linarith
-
 
 end Metric

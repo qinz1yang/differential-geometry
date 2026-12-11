@@ -6,7 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Strip
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.Strip
+
+@[expose] public section
 
 /-!
 # The collar of a closed polygon is two-sided
@@ -293,10 +299,10 @@ variable {P : ClosedPolygon m} (D : StripData P) {i j : ZMod (m + 3)} {x : Plane
 
 /-- The left piece at index `i`: the left sector at vertex `i` glued to the left block of the
 edge leaving `i`. -/
-def pieceL (i : ZMod (m + 3)) : Set Plane := D.sectorL i ∪ D.blockL i
+noncomputable def pieceL (i : ZMod (m + 3)) : Set Plane := D.sectorL i ∪ D.blockL i
 
 /-- The right piece at index `i`. -/
-def pieceR (i : ZMod (m + 3)) : Set Plane := D.sectorR i ∪ D.blockR i
+noncomputable def pieceR (i : ZMod (m + 3)) : Set Plane := D.sectorR i ∪ D.blockR i
 
 theorem sideL_eq_iUnion : D.sideL = ⋃ i, D.pieceL i := rfl
 theorem sideR_eq_iUnion : D.sideR = ⋃ i, D.pieceR i := rfl
@@ -369,7 +375,7 @@ first vertex", "within `R` of the second", and "in the trimmed middle". -/
 
 /-- The full tube of edge `i`: the trimmed edge thickened by `rho` on both sides. It is the
 union of the two blocks with the piece of the edge between them. -/
-def tube (i : ZMod (m + 3)) : Set Plane :=
+noncomputable def tube (i : ZMod (m + 3)) : Set Plane :=
   strip (P.vertex i) (P.tang i) D.lam (P.len i - D.lam) (-D.rho) D.rho
 
 theorem isOpen_tube : IsOpen (D.tube i) := isOpen_strip _ _ _ _ _ _

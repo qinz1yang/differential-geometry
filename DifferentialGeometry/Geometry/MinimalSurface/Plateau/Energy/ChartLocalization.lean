@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+
+public section
 
 section
 
@@ -15,8 +19,9 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_centered_chart_cutoffs_of_continuous_ae_limit
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -82,9 +87,9 @@ theorem exists_centered_chart_cutoffs_of_continuous_ae_limit
     dsimp only [R]
     linarith
   · intro x hx
-    exact (hnearR (closedBall_subset_closedBall (min_le_left _ _) hx)).1
+    exact (hnearR (_root_.Metric.closedBall_subset_closedBall (min_le_left _ _) hx)).1
   · intro x hx
-    exact (hnearR (closedBall_subset_closedBall (min_le_left _ _) hx)).2
+    exact (hnearR (_root_.Metric.closedBall_subset_closedBall (min_le_left _ _) hx)).2
 
 end DifferentialGeometry.Geometry
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupLaw
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
+
+public section
 
 noncomputable section
 

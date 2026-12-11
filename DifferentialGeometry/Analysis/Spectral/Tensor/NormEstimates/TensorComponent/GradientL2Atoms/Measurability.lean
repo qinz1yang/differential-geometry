@@ -1,40 +1,26 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelL2BoundFromH1
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.CovL2BoundFromH1
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.Kernel
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberToModel
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
 
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 section AtomMeasurability
 
@@ -46,14 +32,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Measurability.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouTsupport_measurableSet_meas (α : M) :
-    MeasurableSet (tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (isClosed_tsupport _).measurableSet
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompactSpace M] in
@@ -64,19 +44,19 @@ private lemma scalarOnE_raw_eq_raw_on_pouTsupport_meas
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∈ tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :
-    scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+    DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
         (extChartAt I α b) =
-      tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
+      DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
   classical
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    pouTsupport_subset_baseSet (I := I) (M := M) α hb
+    ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
   have hb_chart : b ∈ (chartAt H α).source := hb_base
   have hb_ext : b ∈ (extChartAt I α).source := by
     rw [extChartAt_source_eq_chartAt_source (I := I)]
     exact hb_chart
-  exact scalarOnE_extChartAt (I := I) α
-    (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) hb_ext
+  exact DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE_extChartAt (I := I) α
+    (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) hb_ext
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompactSpace M] in
@@ -86,19 +66,19 @@ private lemma tensorChartComponentRaw_continuousOn_pouTsupport
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContinuousOn
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
       (tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) := by
   classical
   have h_on : ContinuousOn
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
       ((chartAt H α).source) :=
-    (tensorChartComponentRaw_contMDiffOn_chart_source
+    (DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentRaw_contMDiffOn_chart_source
       (I := I) (M := M) g r s S α Idx Jdx).continuousOn
   refine h_on.mono ?_
   intro b hb
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    pouTsupport_subset_baseSet (I := I) (M := M) α hb
+    ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
   exact hb_base
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -109,8 +89,8 @@ private lemma scalarOnE_raw_continuousOn_pouTsupport
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContinuousOn
-      (fun b : M => scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+      (fun b : M => DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
         (extChartAt I α b))
       (tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) := by
@@ -131,8 +111,8 @@ private lemma abs_scalarOnE_raw_continuousOn_pouTsupport
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContinuousOn
-      (fun b : M => |scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+      (fun b : M => |DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
         (extChartAt I α b)|)
       (tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) := by
@@ -148,8 +128,8 @@ private lemma abs_scalarOnE_raw_aestronglyMeasurable_restrict_pouTsupport
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     AEStronglyMeasurable
-      (fun b : M => |scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
+      (fun b : M => |DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α
+        (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
         (extChartAt I α b)|)
       ((riemannianVolumeMeasure (I := I) (M := M) g).restrict
         (tsupport (fun x : M =>
@@ -158,21 +138,21 @@ private lemma abs_scalarOnE_raw_aestronglyMeasurable_restrict_pouTsupport
   exact ContinuousOn.aestronglyMeasurable_of_isCompact
     (abs_scalarOnE_raw_continuousOn_pouTsupport
       (I := I) (M := M) g r s α S Idx Jdx)
-    (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_measurableSet_meas (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+    ((isClosed_tsupport _).measurableSet)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem aestronglyMeasurable_tsupport_indicator_abs_scalarOnE_raw
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensorH1 g r s)
+    (S : Variational.SmoothCcTensorH1 g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     AEStronglyMeasurable
       (fun b : M =>
         (tsupport (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).indicator
-          (fun b' : M => |scalarOnE (I := I) α
-            (tensorChartComponentRaw (I := I) (M := M)
+          (fun b' : M => |DifferentialGeometry.Geometry.Coordinates.Fields.scalarOnE (I := I) α
+            (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx)
             (extChartAt I α b')|) b)
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
@@ -180,7 +160,7 @@ theorem aestronglyMeasurable_tsupport_indicator_abs_scalarOnE_raw
   set ρSet : Set M := tsupport (fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hρSet_def
   have hρSet_meas : MeasurableSet ρSet :=
-    pouTsupport_measurableSet_meas (I := I) (M := M) α
+    (by rw [hρSet_def]; exact (isClosed_tsupport _).measurableSet)
   rw [aestronglyMeasurable_indicator_iff hρSet_meas]
   exact abs_scalarOnE_raw_aestronglyMeasurable_restrict_pouTsupport
     (I := I) (M := M) g r s α S.toCcTensor Idx Jdx
@@ -196,7 +176,7 @@ private def trivInput
   (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
     (chartTensorRSInputSlotCorrection (I := I) r s g α
-      (fun b' => T b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k)
+      (fun b' => T b') (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b k)
 
 private def trivOutput
     (T : Π b' : M, TensorRSSpace r s I b') (b : M) (l : Fin s) :
@@ -204,7 +184,7 @@ private def trivOutput
   (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
     (chartTensorRSOutputSlotCorrection (I := I) r s g α
-      (fun b' => T b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b l)
+      (fun b' => T b') (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b l)
 
 private def christoffelAtomIntegrand
     (T : Π b' : M, TensorRSSpace r s I b') (b : M) : ℝ :=
@@ -247,7 +227,7 @@ private lemma trivInput_continuousOn_chartSource (S : SmoothCcTensor g r s)
       ((chartAt H α).source) := by
   classical
   have h_trivImage :=
-    (chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_chartSource
+    (UniformChartBounds.chartTensorRSInputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_chartSource
       (I := I) (M := M) g r s α
       (fun b' : M => S.toSection b') S.toSection.contMDiff j k).continuousOn
   refine h_trivImage.congr ?_
@@ -255,7 +235,7 @@ private lemma trivInput_continuousOn_chartSource (S : SmoothCcTensor g r s)
   exact triv_continuousLinearMapAt_eq_triv_snd (I := I) (r := r) (s := s)
     (α := α) (b := b) hb
     (chartTensorRSInputSlotCorrection (I := I) r s g α
-      (fun b' => S.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k)
+      (fun b' => S.toSection b') (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b k)
 
 variable {g r s α j} in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
@@ -265,7 +245,7 @@ private lemma trivOutput_continuousOn_chartSource (S : SmoothCcTensor g r s)
       ((chartAt H α).source) := by
   classical
   have h_trivImage :=
-    (chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_chartSource
+    (UniformChartBounds.chartTensorRSOutputSlotCorrection_chartBasisVec_trivImage_contMDiffOn_chartSource
       (I := I) (M := M) g r s α
       (fun b' : M => S.toSection b') S.toSection.contMDiff j l).continuousOn
   refine h_trivImage.congr ?_
@@ -273,7 +253,7 @@ private lemma trivOutput_continuousOn_chartSource (S : SmoothCcTensor g r s)
   exact triv_continuousLinearMapAt_eq_triv_snd (I := I) (r := r) (s := s)
     (α := α) (b := b) hb
     (chartTensorRSOutputSlotCorrection (I := I) r s g α
-      (fun b' => S.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b l)
+      (fun b' => S.toSection b') (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b l)
 
 variable {g r s α j} in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -310,7 +290,7 @@ private lemma christoffelAtomIntegrand_continuousOn_pouTsupport
   classical
   refine (christoffelAtomIntegrand_continuousOn_chartSource (I := I) S).mono ?_
   intro b hb
-  exact pouTsupport_subset_baseSet (I := I) (M := M) α hb
+  exact ChartTensor.InnerBounds.pouTsupport_subset_baseSet (I := I) (M := M) α hb
 
 variable {g r s α j} in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -353,8 +333,8 @@ private lemma christoffelAtomIntegrand_aestronglyMeasurable_restrict_pouTsupport
   classical
   exact ContinuousOn.aestronglyMeasurable_of_isCompact
     (christoffelAtomIntegrand_continuousOn_pouTsupport (I := I) S)
-    (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_measurableSet_meas (I := I) (M := M) α)
+    (ChartTensor.InnerBounds.pouTsupport_isCompact (I := I) (M := M) α)
+    ((isClosed_tsupport _).measurableSet)
 
 end ChristoffelAtomMeasurability
 
@@ -362,7 +342,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem aestronglyMeasurable_pou_mul_sqrt_sum_christoffel_correction
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (j : Fin (Module.finrank ℝ E))
-    (S : SmoothCcTensorH1 g r s) :
+    (S : Variational.SmoothCcTensorH1 g r s) :
     AEStronglyMeasurable
       (fun b : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) b *
@@ -373,14 +353,14 @@ theorem aestronglyMeasurable_pou_mul_sqrt_sum_christoffel_correction
                       ℝ b
                   (chartTensorRSInputSlotCorrection (I := I) r s g α
                     (fun b' => S.toCcTensor.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k)‖ ^ 2) +
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b k)‖ ^ 2) +
               (∑ l : Fin s,
                 ‖(trivializationAt (TensorRSModel r s ℝ E)
                     (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
                       ℝ b
                   (chartTensorRSOutputSlotCorrection (I := I) r s g α
                     (fun b' => S.toCcTensor.toSection b')
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b l)‖ ^ 2)))
+                    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j) b l)‖ ^ 2)))
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   change AEStronglyMeasurable
@@ -389,15 +369,15 @@ theorem aestronglyMeasurable_pou_mul_sqrt_sum_christoffel_correction
   rw [christoffelAtomIntegrand_eq_indicator (I := I)
     (T := fun b' : M => S.toCcTensor.toSection b')]
   rw [aestronglyMeasurable_indicator_iff
-    (pouTsupport_measurableSet_meas (I := I) (M := M) α)]
+    ((isClosed_tsupport _).measurableSet)]
   exact christoffelAtomIntegrand_aestronglyMeasurable_restrict_pouTsupport
     (I := I) S.toCcTensor
 
 end AtomMeasurability
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms
 
 end

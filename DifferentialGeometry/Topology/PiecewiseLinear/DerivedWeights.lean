@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Derived
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexComplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
+
+@[expose] public section
 
 open Set
 
@@ -33,7 +37,7 @@ theorem weights_centroid [DecidableEq E] {T : Finset E}
   have hcard : (0 : ℝ) < s.card := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)
   have hmem : s.centroid ℝ id ∈ convexHull ℝ (T : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr hsT)
-      (openSimplex_subset_convexHull s (centroid_mem_openSimplex hs))
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s (centroid_mem_openSimplex hs))
   have h₁ : ∑ u ∈ T, (if u ∈ s then (s.card : ℝ)⁻¹ else 0) = 1 := by
     rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hsT, Finset.sum_const, nsmul_eq_mul,
       mul_inv_cancel₀ hcard.ne']
@@ -43,6 +47,18 @@ theorem weights_centroid [DecidableEq E] {T : Finset E}
     exact (centroid_eq_sum s hs).symm
   exact weights_eq hT hmem h₁ h₂ v hv
 
+theorem weights_centroid_of_mem {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
+    {f : Finset E} (hfT : f ⊆ T) (hf : f.Nonempty) {v : E} (hv : v ∈ f) :
+    weights T (f.centroid ℝ id) v = (f.card : ℝ)⁻¹ := by
+  classical
+  rw [weights_centroid hT hfT hf (hfT hv), ite_eq_left hv]
+
+theorem weights_centroid_of_notMem {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
+    {f : Finset E} (hfT : f ⊆ T) (hf : f.Nonempty) {v : E} (hv : v ∈ T) (hvf : v ∉ f) :
+    weights T (f.centroid ℝ id) v = 0 := by
+  classical
+  rw [weights_centroid hT hfT hf hv, ite_eq_right hvf]
+
 theorem weights_sum_centroid [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
     (hd : ∀ s ∈ d, s.Nonempty ∧ s ⊆ T) {μ : Finset E → ℝ} (hμ₀ : ∀ s ∈ d, 0 ≤ μ s)
@@ -51,7 +67,7 @@ theorem weights_sum_centroid [DecidableEq E] {T : Finset E}
       ∑ s ∈ d, if v ∈ s then μ s * (s.card : ℝ)⁻¹ else 0 := by
   have hp : ∀ s ∈ d, s.centroid ℝ id ∈ convexHull ℝ (T : Set E) := fun s hs =>
     convexHull_mono (Finset.coe_subset.mpr (hd s hs).2)
-      (openSimplex_subset_convexHull s (centroid_mem_openSimplex (hd s hs).1))
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s (centroid_mem_openSimplex (hd s hs).1))
   rw [weights_sum_smul hT d hp hμ₀ hμ₁ v hv]
   refine Finset.sum_congr rfl fun s hs => ?_
   rw [weights_centroid hT (hd s hs).2 (hd s hs).1 hv, mul_ite, mul_zero]
@@ -93,7 +109,7 @@ theorem weights_sum_centroid_lt_of_notMem_min {T : Finset E}
 theorem exists_weights_of_mem_openSimplex_image [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
     (hdf : IsFlag (simplexComplex T hT) d) {x : E}
-    (hx : x ∈ openSimplex (d.image fun s => s.centroid ℝ id)) :
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image fun s => s.centroid ℝ id)) :
     ∃ μ : Finset E → ℝ, (∀ s ∈ d, 0 < μ s) ∧ ∑ s ∈ d, μ s = 1 ∧
       ∑ s ∈ d, μ s • s.centroid ℝ id = x :=
   (mem_openSimplex_image_iff (hdf.injOn (simplexComplex T hT)
@@ -103,7 +119,7 @@ theorem weights_lt_of_notMem_min [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
     (hdf : IsFlag (simplexComplex T hT) d) {m : Finset E} (hm : m ∈ d)
     (hmin : ∀ s ∈ d, m ⊆ s) {x : E}
-    (hx : x ∈ openSimplex (d.image fun s => s.centroid ℝ id)) :
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image fun s => s.centroid ℝ id)) :
     ∀ v ∈ T, v ∉ m → ∀ v₀ ∈ m, weights T x v < weights T x v₀ := by
   obtain ⟨μ, hμ₀, hμ₁, hμx⟩ := exists_weights_of_mem_openSimplex_image hT hdf hx
   have hd : ∀ s ∈ d, s.Nonempty ∧ s ⊆ T := fun s hs =>
@@ -117,7 +133,7 @@ theorem weights_eq_of_mem_min [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
     (hdf : IsFlag (simplexComplex T hT) d) {m : Finset E} (hm : m ∈ d)
     (hmin : ∀ s ∈ d, m ⊆ s) {x : E}
-    (hx : x ∈ openSimplex (d.image fun s => s.centroid ℝ id)) :
+    (hx : x ∈ Analysis.Convex.openSimplex (d.image fun s => s.centroid ℝ id)) :
     ∀ v ∈ m, ∀ v₀ ∈ m, weights T x v = weights T x v₀ := by
   obtain ⟨μ, hμ₀, hμ₁, hμx⟩ := exists_weights_of_mem_openSimplex_image hT hdf hx
   have hd : ∀ s ∈ d, s.Nonempty ∧ s ⊆ T := fun s hs =>
@@ -230,6 +246,6 @@ theorem mem_faceNeighborhood_space_iff [DecidableEq E] {T : Finset E}
     refine (faceNeighborhood T hT f).mem_space_iff.mpr
       ⟨d.image fun s => s.centroid ℝ id, ⟨d, hd, hflag.2, hne, fun s hs =>
         ⟨v, Finset.mem_inter.mpr ⟨hmin s hs hvm, hvf⟩⟩, rfl⟩, ?_⟩
-    exact openSimplex_subset_convexHull _ hxu
+    exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu
 
 end DifferentialGeometry.Topology.PiecewiseLinear

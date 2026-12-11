@@ -1,4 +1,8 @@
-import Mathlib.LinearAlgebra.Orientation
+module
+
+public import Mathlib.LinearAlgebra.Orientation
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

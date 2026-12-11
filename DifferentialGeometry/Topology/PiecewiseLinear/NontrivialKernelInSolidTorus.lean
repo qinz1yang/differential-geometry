@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Torus
-import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.LoopSpace.BasedNaturality
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.FundamentalGroup.Torus
+public import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+public import Mathlib.Algebra.Ring.Fin
+public import DifferentialGeometry.Topology.FundamentalGroup.IntProdKernel
+
+public section
 
 open Set Topology
 
@@ -18,24 +22,41 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 theorem exists_ne_one_map_eq_one_of_multiplicative_intProd
     (f : Multiplicative ℤ × Multiplicative ℤ →* Multiplicative ℤ) :
     ∃ k, k ≠ 1 ∧ f k = 1 := by
-  let u : Multiplicative ℤ × Multiplicative ℤ := (Multiplicative.ofAdd 1, 1)
-  let w : Multiplicative ℤ × Multiplicative ℤ := (1, Multiplicative.ofAdd 1)
-  obtain ⟨a, ha⟩ : ∃ a : ℤ, f u = Multiplicative.ofAdd a := ⟨Multiplicative.toAdd (f u), rfl⟩
-  obtain ⟨b, hb⟩ : ∃ b : ℤ, f w = Multiplicative.ofAdd b := ⟨Multiplicative.toAdd (f w), rfl⟩
-  by_cases hab : a = 0 ∧ b = 0
-  · refine ⟨u, fun h => ?_, ?_⟩
-    · have h1 := congrArg (fun z => Multiplicative.toAdd z.1) h
-      simp [u] at h1
-    · rw [ha, hab.1]
-      rfl
-  · refine ⟨u ^ b * w ^ (-a), fun h => hab ?_, ?_⟩
-    · have h1 : b = 0 := by simpa [u, w] using congrArg (fun z => Multiplicative.toAdd z.1) h
-      have h2 : a = 0 := by simpa [u, w] using congrArg (fun z => Multiplicative.toAdd z.2) h
-      exact ⟨h2, h1⟩
-    · rw [map_mul, map_zpow, map_zpow, ha, hb]
-      apply Multiplicative.toAdd.injective
-      simp only [toAdd_mul, toAdd_zpow, toAdd_ofAdd, toAdd_one, smul_eq_mul]
-      ring
+  let e : (Fin 2 → ℤ) ≃+* ℤ × ℤ := RingEquiv.piFinTwo (fun _ => ℤ)
+  let g : ℤ × ℤ →+ ℤ :=
+    (AddEquiv.additiveMultiplicative (G := ℤ)).toAddMonoidHom.comp
+      (MonoidHom.toAdditiveRight
+        (f.comp (MulEquiv.prodMultiplicative (G := ℤ) (H := ℤ)).symm.toMonoidHom))
+  let h : (Fin 2 → ℤ) →+ ℤ := g.comp e.toAddMonoidHom
+  obtain ⟨x, hx, hx0⟩ :=
+    exists_ne_zero_of_addMonoidHom_fin_int (by norm_num : 2 ≤ 2) h
+  let k : Multiplicative ℤ × Multiplicative ℤ :=
+    (Multiplicative.ofAdd (e x).1, Multiplicative.ofAdd (e x).2)
+  refine ⟨k, ?_, ?_⟩
+  · intro hk
+    have h1 : (e x).1 = 0 := by
+      have := congrArg (fun z => Multiplicative.toAdd z.1) hk
+      simpa [k] using this
+    have h2 : (e x).2 = 0 := by
+      have := congrArg (fun z => Multiplicative.toAdd z.2) hk
+      simpa [k] using this
+    have hex : e x = 0 := Prod.ext h1 h2
+    exact hx (e.injective (by simpa using hex))
+  · have hx0' : g (e x) = 0 := by simpa [h] using hx0
+    have hprod :
+        (MulEquiv.prodMultiplicative (G := ℤ) (H := ℤ)).symm
+          (Multiplicative.ofAdd (e x)) = k := rfl
+    rw [← hprod]
+    change f ((MulEquiv.prodMultiplicative (G := ℤ) (H := ℤ)).symm
+      (Multiplicative.ofAdd (e x))) = 1
+    apply Multiplicative.toAdd.injective
+    change (f ((MulEquiv.prodMultiplicative (G := ℤ) (H := ℤ)).symm
+      (Multiplicative.ofAdd (e x)))).toAdd = 0
+    have hg_apply : g (e x) =
+        (f ((MulEquiv.prodMultiplicative (G := ℤ) (H := ℤ)).symm
+          (Multiplicative.ofAdd (e x)))).toAdd := rfl
+    rw [← hg_apply]
+    exact hx0'
 
 theorem mem_interior_of_homeomorph_closedBall_prod_sphere
     {S : Set (EuclideanSpace ℝ (Fin 3))}
@@ -51,8 +72,9 @@ theorem mem_interior_of_homeomorph_closedBall_prod_sphere
   let M := B × Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
   let e : H ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=
     ContinuousLinearEquiv.ofFinrankEq (by simp [H, Module.finrank_prod])
-  let _ : ChartedSpace H M := inferInstanceAs
-    (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 1))) M)
+  let _ : ChartedSpace H M :=
+    (inferInstance :
+      ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 1))) M)
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) H := e.symm.toHomeomorph.chartedSpace
   let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) M :=
     ChartedSpace.comp (EuclideanSpace ℝ (Fin 3)) H M
@@ -163,8 +185,12 @@ theorem IsPLTorus.exists_nontrivial_fundamentalGroup_kernel_in_solidTorus
     apply eC.injective
     rw [map_one]
     simpa using hfk
-  obtain ⟨p, hp⟩ := Path.Homotopic.Quotient.mk_surjective (eT.symm k)
-  rw [← hp] at hq ⊢
+  obtain ⟨p, hp⟩ := Path.Homotopic.Quotient.mk_surjective (eT.symm k).asHom
+  have hp' : eT.symm k = CategoryTheory.End.of (Path.Homotopic.Quotient.mk p) :=
+    CategoryTheory.End.ext hp.symm
+  rw [hp'] at hq ⊢
+  replace hq := congrArg CategoryTheory.End.asHom hq
+  apply CategoryTheory.End.ext
   apply Path.Homotopic.Quotient.eq.mpr
   apply (pathToCircle_nullhomotopic_iff (p.map i.continuous)).mp
   rw [pathToCircle_natural]

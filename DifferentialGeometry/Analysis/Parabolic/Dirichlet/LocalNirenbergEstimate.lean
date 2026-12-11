@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedDensityCoefficientBounds
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalNirenbergCoercivity
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalNirenbergCoercivity
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergEstimate
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedDensityCoefficientBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,10 +13,8 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
+open DifferentialGeometry.Analysis.Elliptic
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -26,12 +28,10 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_local_dirichlet_nirenberg_lower_bound
-    {T : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) T}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) T G.metric)
+    {T : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) T}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) T G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ T.regular)
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
 
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 
+public section
 
 noncomputable section
 
@@ -52,7 +54,6 @@ theorem exists_metric_mfderiv_bound_on_compact
       _ ≤ s * C := mul_le_mul_of_nonneg_left hwp hs.le
       _ = C * Real.sqrt (g.inner x v v) := mul_comm _ _
 
-alias exists_metric_mfderiv_bound_on_isCompact := exists_metric_mfderiv_bound_on_compact
 
 omit [CompactSpace M] in
 theorem exists_metric_mfderiv_bound_of_hasCompactSupport

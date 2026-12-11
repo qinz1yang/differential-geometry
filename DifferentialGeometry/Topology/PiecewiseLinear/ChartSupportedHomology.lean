@@ -3,9 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideEndpoint
-import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideChartForward
+public import DifferentialGeometry.Topology.Homology.HurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
+
+public section
 
 open Set Topology
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BallBoundaryCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallBoundaryCoordinates
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+
+public section
 
 noncomputable section
 
@@ -10,7 +14,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.BallChart
 
 variable {n : ℕ}
-
 
 variable {A M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M]
   (c : A → BallChart (n + 1) (𝓡 (n + 1)) M)
@@ -102,7 +105,6 @@ theorem exists_smoothBoundaryAtlas_ball_complement :
           (mem_sphere_union_iff_of_mem_radialBoundaryChart_source c hdisj a z hxs).symm
   choose φ hmem hiff hz using hcharts
   exact ⟨⟨φ, hmem, hiff⟩, hz⟩
-
 
 include hdisj in
 theorem exists_isManifold_ball_complement :

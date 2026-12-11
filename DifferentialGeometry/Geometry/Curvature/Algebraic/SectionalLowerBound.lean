@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+
+public section
 
 set_option autoImplicit false
 
@@ -16,7 +20,7 @@ private theorem smul_third (hA : IsAlgCurvForm A) (a : ℝ) (u v w z : V) :
     A u v (a • w) z = a * A u v w z := by
   rw [hA.pair_swap u v, hA.smul_left, hA.pair_swap w z]
 
-private theorem sectional_sub_smul (hA : IsAlgCurvForm A) (u v : V) (a : ℝ) :
+theorem sectional_sub_smul_self (hA : IsAlgCurvForm A) (u v : V) (a : ℝ) :
     A u (v - a • u) (v - a • u) u = A u v v u := by
   have hfirst (w z : V) : A u u w z = 0 := by
     have h := hA.anti_first u u w z
@@ -50,7 +54,7 @@ theorem sectional_lower_bound_of_orthogonal
       simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply,
         smul_eq_mul, hgsym v u]
       ring
-    have hcurv : A u w w u = A u v v u := sectional_sub_smul hA u v a
+    have hcurv : A u w w u = A u v v u := sectional_sub_smul_self hA u v a
     simpa only [hgram, hcurv] using h u w horth
 
 end DifferentialGeometry.Geometry.Curvature.IsAlgCurvForm

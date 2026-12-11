@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Diffeomorph.Collar
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Collar
+
+public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 open Set Filter Topology Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold
 
 theorem exists_relative_collar_isotopy
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -80,4 +84,4 @@ theorem exists_relative_collar_isotopy
     change G t ((H t).symm (Φ₀ (p, t))) = Φ₁ (p, t)
     rw [hHt, hGt]
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold

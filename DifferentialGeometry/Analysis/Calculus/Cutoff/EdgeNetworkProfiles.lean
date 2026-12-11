@@ -1,16 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
-import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+public import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set
 open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-noncomputable def edgeCoordinateProfile : ℝ → ℝ := intervalPlateauProfile (-9) (-8) 8 9
-noncomputable def edgeHeightProfile : ℝ → ℝ := descendingIntervalProfile 8 9
-noncomputable def jointHeightProfile : ℝ → ℝ := intervalPlateauProfile (1 / 5) (3 / 10) 8 9
-noncomputable def edgeSumProfile (x : ℝ) : ℝ := 1 - descendingIntervalProfile (1 / 2) 1 x
 
 theorem edgeProfiles_contDiff : ContDiff ℝ ∞ edgeCoordinateProfile ∧
     ContDiff ℝ ∞ edgeHeightProfile ∧ ContDiff ℝ ∞ jointHeightProfile ∧
@@ -95,5 +95,15 @@ theorem edgeProfiles_derivative_le {f : ℝ → ℝ}
     (∀ x, ‖fderiv ℝ f x‖ ≤ edgeProfileDerivativeBound) ∧
       ∀ x, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ edgeProfileDerivativeBound :=
   (Classical.choose_spec exists_edgeProfiles_derivative_bounds).2 f hf
+
+theorem abs_le_of_edgeCoordinateProfile_eq_one {y : ℝ} (h : edgeCoordinateProfile y = 1) :
+    |y| ≤ 8 := by
+  have h1 := descendingIntervalProfile_mem_Icc (-(-8)) (-(-9)) (-y)
+  have h2 := descendingIntervalProfile_mem_Icc 8 9 y
+  obtain ⟨hl, hr⟩ := eq_one_of_mul_eq_one h1 h2 h
+  have hl' := le_of_descendingIntervalProfile_eq_one (by norm_num) hl
+  have hr' := le_of_descendingIntervalProfile_eq_one (by norm_num) hr
+  rw [abs_le]
+  constructor <;> linarith
 
 end DifferentialGeometry.Analysis

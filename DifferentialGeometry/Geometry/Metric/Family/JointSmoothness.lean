@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Bundle.PartialMfderiv.Parameter
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Parameter
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+
+public section
 
 noncomputable section
 
-open Bundle
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Operator (chartGramOnE)
+open Bundle Set
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramOnE)
 open scoped Manifold ContDiff BigOperators
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -88,14 +91,14 @@ theorem chartGramMatrix_joint_contMDiffOn {n : ℕ∞}
     J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet ⊆ J ×ˢ Set.univ)
   have hsnd : ContMDiffOn (IP.prod I) I n (Prod.snd : P × M → M)
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := contMDiffOn_snd
-  have hv := ((chartBasisVec_contMDiffOn (I := I) x₀ i).of_le (WithTop.coe_le_coe.mpr le_top)).comp hsnd (fun p hp => hp.2)
-  have hw := ((chartBasisVec_contMDiffOn (I := I) x₀ j).of_le (WithTop.coe_le_coe.mpr le_top)).comp hsnd (fun p hp => hp.2)
+  have hv := ((Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ i).of_le (WithTop.coe_le_coe.mpr le_top)).comp hsnd (fun p hp => hp.2)
+  have hw := ((Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) x₀ j).of_le (WithTop.coe_le_coe.mpr le_top)).comp hsnd (fun p hp => hp.2)
   have happ := ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
     (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
     (E₃ := Bundle.Trivial M ℝ) (b := fun p : P × M => p.2) hmetric hv hw
   intro p hp
   have h := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at h
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at h
   exact h.2
 
 end Parameter
@@ -118,7 +121,7 @@ private theorem chartGramOnE_contDiffOn_of_chartGram {n : ℕ∞}
     contMDiffOn_fst.prodMk ((contMDiffOn_extChartAt_symm x).comp contMDiffOn_snd
       (fun p hp => hp.2))
   have hh := hgram.comp harg (fun p hp =>
-    ⟨hp.1, extChartAt_symm_mem_trivializationAt_baseSet x hp.2⟩)
+    ⟨hp.1, Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet x hp.2⟩)
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hh
   exact hh.contDiffOn
 
@@ -162,7 +165,7 @@ private theorem metric_coeff_contDiffOn {n : ℕ∞ω}
       (fun t : ℝ => (g t).inner x X Y) J := by
     intro t ht
     have hpt := happ t ht
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpt
     exact hpt.2
   exact hscalar.contDiffOn
 
@@ -191,11 +194,11 @@ private theorem metric_frame_contMDiffOn
     (E₃ := Bundle.Trivial M ℝ) (b := fun p : ℝ × M => p.2) hmetric hv hw
   intro p hp
   have hpt := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
+  rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hpt
   exact hpt.2
 
 theorem metricFamilySmoothOn_of_contMDiffOn
-    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
+    (D : Analysis.TimeInterval.RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (g p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
@@ -255,10 +258,10 @@ theorem chartGramMatrix_joint_contMDiffOn_of_parametric_pullback {n : ℕ∞}
   have hvec (k : Fin (Module.finrank ℝ F)) :
       ContMDiffOn (IP.prod J) (I.prod 𝓘(ℝ, E)) n
         (fun p : P × N => TotalSpace.mk' E (E := TangentSpace I)
-          (Y p.1 p.2) (mfderiv J I (Y p.1) p.2 (chartBasisVecFiber (I := J) x₀ k p.2)))
+          (Y p.1 p.2) (mfderiv J I (Y p.1) p.2 (Coordinates.Frame.chartBasisVecFiber (I := J) x₀ k p.2)))
         (A ×ˢ (trivializationAt F (TangentSpace J) x₀).baseSet) := by
     intro p hp
-    have hv := (chartBasisVec_contMDiffOn (I := J) x₀ k).contMDiffAt
+    have hv := (Coordinates.Frame.chartBasisVec_contMDiffOn (I := J) x₀ k).contMDiffAt
       ((trivializationAt F (TangentSpace J) x₀).open_baseSet.mem_nhds hp.2)
     exact (hY.contMDiffAt.partial_mfderiv_apply
       ((hv.of_le (WithTop.coe_le_coe.mpr le_top)).comp p contMDiffAt_snd) le_rfl).contMDiffWithinAt
@@ -266,17 +269,14 @@ theorem chartGramMatrix_joint_contMDiffOn_of_parametric_pullback {n : ℕ∞}
     (E₁ := TangentSpace I (M := M)) (E₂ := TangentSpace I (M := M))
     (E₃ := Bundle.Trivial M ℝ) (b := fun p : P × N => Y p.1 p.2)
     hmetric (hvec i) (hvec j)
-  intro p hp
-  have hs := happ p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hs
-  have heq : (fun q : P × N => chartGramMatrix (I := J) (h q.1) x₀ q.2 i j)
-      =ᶠ[nhdsWithin p (A ×ˢ (trivializationAt F (TangentSpace J) x₀).baseSet)]
-      (fun q : P × N => (g q.1).inner (Y q.1 q.2)
-        (mfderiv J I (Y q.1) q.2 (chartBasisVecFiber (I := J) x₀ i q.2))
-        (mfderiv J I (Y q.1) q.2 (chartBasisVecFiber (I := J) x₀ j q.2))) := by
-    filter_upwards [self_mem_nhdsWithin] with q hq
-    exact hinner q.1 hq.1 q.2 _ _
-  exact hs.2.congr_of_eventuallyEq heq (hinner p.1 hp.1 p.2 _ _)
+  have hscalar : ContMDiffOn (IP.prod J) 𝓘(ℝ) n
+      (fun p : P × N => (g p.1).inner (Y p.1 p.2)
+        (mfderiv J I (Y p.1) p.2 (Coordinates.Frame.chartBasisVecFiber (I := J) x₀ i p.2))
+        (mfderiv J I (Y p.1) p.2 (Coordinates.Frame.chartBasisVecFiber (I := J) x₀ j p.2)))
+      (A ×ˢ (trivializationAt F (TangentSpace J) x₀).baseSet) := by
+    intro p hp
+    exact (Bundle.contMDiffWithinAt_totalSpace_iff.mp (happ p hp)).2
+  exact hscalar.congr (fun p hp => hinner p.1 hp.1 p.2 _ _)
 
 omit [FiniteDimensional ℝ E] in
 theorem chartGramMatrix_pullback_joint_contMDiffOn [T2Space N] {n : ℕ∞}
@@ -291,11 +291,11 @@ theorem chartGramMatrix_pullback_joint_contMDiffOn [T2Space N] {n : ℕ∞}
     (x₀ : N) (i j : Fin (Module.finrank ℝ F)) :
     ContMDiffOn (IP.prod J) 𝓘(ℝ) n
       (fun p : P × N => chartGramMatrix (I := J)
-        (Diffeomorph.pullbackMetricCross (g p.1) (Y p.1)) x₀ p.2 i j)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g p.1) (Y p.1)) x₀ p.2 i j)
       (A ×ˢ (trivializationAt F (TangentSpace J) x₀).baseSet) :=
   chartGramMatrix_joint_contMDiffOn_of_parametric_pullback g A hg
-    (fun t => Diffeomorph.pullbackMetricCross (g t) (Y t)) (fun t => Y t) hY
-    (fun t _ x u v => Diffeomorph.pullbackMetricCross_inner (g t) (Y t) x u v) x₀ i j
+    (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) (Y t)) (fun t => Y t) hY
+    (fun t _ x u v => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g t) (Y t) x u v) x₀ i j
 
 end Parametric
 section NormedParameterPullback
@@ -315,14 +315,13 @@ theorem chartGramOnE_pullback_joint_contDiffOn [T2Space N] {n : ℕ∞}
     (x₀ : N) (i j : Fin (Module.finrank ℝ F)) :
     ContDiffOn ℝ n
       (fun p : P × F => chartGramOnE (I := J)
-        (Diffeomorph.pullbackMetricCross (g p.1) (Y p.1)) x₀ i j p.2)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g p.1) (Y p.1)) x₀ i j p.2)
       (A ×ˢ (extChartAt J x₀).target) :=
   chartGramOnE_contDiffOn_of_chartGram
-    (fun p => Diffeomorph.pullbackMetricCross (g p) (Y p)) A x₀ i j
+    (fun p => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g p) (Y p)) A x₀ i j
     (chartGramMatrix_pullback_joint_contMDiffOn g A hg Y hY x₀ i j)
 
 end NormedParameterPullback
-
 
 omit [FiniteDimensional ℝ E] in
 theorem chartGramMatrix_joint_contMDiffOn_of_pullback
@@ -373,19 +372,51 @@ theorem metricTensorField_contDiffOn_time {n : ℕ∞ω}
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (A ×ˢ Set.univ)) (x : M) :
-    ContDiffOn ℝ n (fun t => Tensor0SBundle.metricTensorField (g t) x) A := by
+    ContDiffOn ℝ n (fun t => Connection.MetricCompatibility.Tensor.metricTensorField (g t) x) A := by
   classical
   let b := Module.finBasis ℝ (TangentSpace I x)
   have hc (slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x))) :
       ContDiffOn ℝ n
-        (fun t => Tensor0SBundle.component0S b (Tensor0SBundle.metricTensorField (g t) x) slots) A :=
+        (fun t => TensorField.Coordinates.component0S b (Connection.MetricCompatibility.Tensor.metricTensorField (g t) x) slots) A :=
     metric_coeff_contDiffOn A g hg x (b (slots 0)) (b (slots 1))
   have hsum : ContDiffOn ℝ n
-      (fun t => ∑ slots, Tensor0SBundle.component0S b
-        (Tensor0SBundle.metricTensorField (g t) x) slots •
-          Tensor0SBundle.tensor0SBasis b 2 slots) A :=
+      (fun t => ∑ slots, TensorField.Coordinates.component0S b
+        (Connection.MetricCompatibility.Tensor.metricTensorField (g t) x) slots •
+          TensorField.Coordinates.tensor0SBasis b 2 slots) A :=
     ContDiffOn.sum fun slots _ => (hc slots).smul_const _
-  simpa only [← Tensor0SBundle.tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
+  simpa only [← TensorField.Coordinates.tensor0SBasis_repr, Module.Basis.sum_repr] using hsum
 
 
-end DifferentialGeometry.Geometry.Curvature
+theorem contMDiffOn_chartGramMatrix_of_closedWindow
+    (g : ℝ → SmoothRiemannianMetric I M) {a t : ℝ}
+    {B : Set M} (x₀ : M) (i k : Fin (Module.finrank ℝ E))
+    (hinner : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+      (fun q : ℝ × M => chartGramMatrix (g q.1) x₀ q.2 i k) (Ioo a t ×ˢ B))
+    (hleft : ∃ O : Set ℝ, IsOpen O ∧ a ∈ O ∧
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+        (fun q : ℝ × M => chartGramMatrix (g q.1) x₀ q.2 i k) ((Icc a t ∩ O) ×ˢ B))
+    (hright : ∃ O : Set ℝ, IsOpen O ∧ t ∈ O ∧
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+        (fun q : ℝ × M => chartGramMatrix (g q.1) x₀ q.2 i k) ((Icc a t ∩ O) ×ˢ B)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+      (fun q : ℝ × M => chartGramMatrix (g q.1) x₀ q.2 i k) (Icc a t ×ˢ B) := by
+  obtain ⟨Oa, hOa, haO, hLa⟩ := hleft
+  obtain ⟨Ot, hOt, htO, hRt⟩ := hright
+  intro q hq
+  rcases eq_or_lt_of_le hq.1.1 with hqa | hqa
+  · refine (hLa q ⟨⟨hq.1, hqa ▸ haO⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+    refine mem_nhdsWithin.2 ⟨Oa ×ˢ univ, hOa.prod isOpen_univ, ⟨hqa ▸ haO, mem_univ _⟩, ?_⟩
+    rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
+    exact ⟨⟨hrI, hrO⟩, hrB⟩
+  · rcases eq_or_lt_of_le hq.1.2 with hqt | hqt
+    · refine (hRt q ⟨⟨hq.1, hqt.symm ▸ htO⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+      refine mem_nhdsWithin.2 ⟨Ot ×ˢ univ, hOt.prod isOpen_univ, ⟨hqt.symm ▸ htO, mem_univ _⟩, ?_⟩
+      rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
+      exact ⟨⟨hrI, hrO⟩, hrB⟩
+    · refine (hinner q ⟨⟨hqa, hqt⟩, hq.2⟩).mono_of_mem_nhdsWithin ?_
+      refine mem_nhdsWithin.2 ⟨Ioo a t ×ˢ univ, isOpen_Ioo.prod isOpen_univ,
+        ⟨⟨hqa, hqt⟩, mem_univ _⟩, ?_⟩
+      rintro r ⟨⟨hrO, -⟩, hrI, hrB⟩
+      exact ⟨hrO, hrB⟩
+
+end DifferentialGeometry.Geometry.Metric.Family

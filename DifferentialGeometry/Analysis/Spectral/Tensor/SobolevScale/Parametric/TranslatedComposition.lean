@@ -1,24 +1,27 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeComposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.SimultaneousComposition
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ClosedBall
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ClosedBall
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.SimultaneousComposition
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
   [BoundarylessManifold 𝓘(ℝ, ℝ) M]
 
+omit [BoundarylessManifold 𝓘(ℝ, ℝ) M] in
 theorem exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBall
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)
-    (J : X →L[ℝ] PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (t₀ : ℝ) (f₀ : X)
+    (J : X →L[ℝ] PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) (t₀ : ℝ) (f₀ : X)
     (F : (Option ι → ℝ) → ℝ) (G : (Option ι → ℝ) → (Fin n → ℝ))
     {U : Set (Option ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hG : ContDiffOn ℝ ∞ G U)
     (hU : IsOpen U)
@@ -28,14 +31,14 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBa
       ∃ Ca Cb : ℝ≥0,
       r ≤ ε ∧ (Ca : ℝ) * r ≤ ε ∧ (Cb : ℝ) * r ≤ ε ∧
       ∃ alpha : Metric.closedBall f₀ δ → ℝ →
-        Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r → TensorHs g 0 0 1,
+        Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r → Tensor.SobolevScale.TensorHs g 0 0 1,
       ∃ reaction : Metric.closedBall f₀ δ → ℝ →
-        Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r →
-          PiLp 2 (fun _ : Fin n => TensorHs g 0 0 1),
+        Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r →
+          PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 1),
       (∀ f, LipschitzWith Ca (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r => alpha f p.1 p.2)) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r => alpha f p.1 p.2)) ∧
       (∀ f, LipschitzWith Cb (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r => reaction f p.1 p.2)) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r => reaction f p.1 p.2)) ∧
       (∀ f t, t ∈ Set.Icc (-r) r → ∀ v,
         ‖alpha f t v - alpha ⟨f₀, Metric.mem_closedBall_self hδ.le⟩ 0
           ⟨0, Metric.mem_closedBall_self hr.le⟩‖ ≤ (Ca : ℝ) * (2 * r)) ∧
@@ -47,7 +50,7 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBa
       (∀ f k t s v, ‖reaction f t v - reaction k s v‖ ≤
         (Cb : ℝ) * max |t - s| ‖J (f - k)‖) ∧
       (∀ (f : Metric.closedBall f₀ δ) t
-        (v : Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r),
+        (v : Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r),
         t ∈ Set.Icc (-r) r →
         Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t₀ + t, J f + v.val))) ⊆ U) ∧
       (∀ f t, t ∈ Set.Icc (-r) r → ∀ v x,
@@ -82,12 +85,12 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBa
     exact (J.le_opNorm _).trans
       ((mul_le_mul_of_nonneg_left hf (norm_nonneg J)).trans hJδ)
   let shift : Metric.closedBall f₀ δ →
-      Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r →
-      Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R :=
+      Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r →
+      Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R :=
     fun f => Metric.closedBallTranslate (J (f - f₀))
       ((add_le_add (hJf f) le_rfl).trans (by simpa only [two_mul] using hrR))
   have heq (f : Metric.closedBall f₀ δ) (v : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r) :
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r) :
       J f₀ + (shift f v).val = J f + v.val := by
     simp only [shift, Metric.closedBallTranslate_coe, map_sub]
     abel
@@ -196,11 +199,11 @@ theorem exists_scalar_vectorH1_time_composition_on_symmetric_translated_closedBa
             scalarH1ToContinuous g (J f i + v.val i) x
           rw [hpoint]
 
-
+omit [BoundarylessManifold 𝓘(ℝ, ℝ) M] in
 theorem exists_scalar_vectorH1_time_composition_on_translated_closedBall
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) (n : ℕ)
-    (J : X →L[ℝ] PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (f₀ : X)
+    (J : X →L[ℝ] PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) (f₀ : X)
     (F : (Option ι → ℝ) → ℝ) (G : (Option ι → ℝ) → (Fin n → ℝ))
     {U : Set (Option ι → ℝ)} (hF : ContDiffOn ℝ ∞ F U) (hG : ContDiffOn ℝ ∞ G U)
     (hU : IsOpen U)
@@ -210,14 +213,14 @@ theorem exists_scalar_vectorH1_time_composition_on_translated_closedBall
       ∃ Ca Cb : ℝ≥0,
       r ≤ ε ∧ (Ca : ℝ) * r ≤ ε ∧ (Cb : ℝ) * r ≤ ε ∧
       ∃ alpha : Metric.closedBall f₀ δ → ℝ →
-        Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r → TensorHs g 0 0 1,
+        Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r → Tensor.SobolevScale.TensorHs g 0 0 1,
       ∃ reaction : Metric.closedBall f₀ δ → ℝ →
-        Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r →
-          PiLp 2 (fun _ : Fin n => TensorHs g 0 0 1),
+        Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r →
+          PiLp 2 (fun _ : Fin n => Tensor.SobolevScale.TensorHs g 0 0 1),
       (∀ f, LipschitzWith Ca (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r => alpha f p.1 p.2)) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r => alpha f p.1 p.2)) ∧
       (∀ f, LipschitzWith Cb (fun p : ℝ × Metric.closedBall
-        (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r => reaction f p.1 p.2)) ∧
+        (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r => reaction f p.1 p.2)) ∧
       (∀ f t, t ∈ Set.Icc (0 : ℝ) r → ∀ v,
         ‖alpha f t v - alpha ⟨f₀, Metric.mem_closedBall_self hδ.le⟩ 0
           ⟨0, Metric.mem_closedBall_self hr.le⟩‖ ≤ (Ca : ℝ) * (2 * r)) ∧
@@ -226,7 +229,7 @@ theorem exists_scalar_vectorH1_time_composition_on_translated_closedBall
           ⟨0, Metric.mem_closedBall_self hr.le⟩‖ ≤ (Cb : ℝ) * (2 * r)) ∧
       (∀ f k t v, ‖alpha f t v - alpha k t v‖ ≤ (Ca : ℝ) * ‖J (f - k)‖) ∧
       (∀ f k t v, ‖reaction f t v - reaction k t v‖ ≤ (Cb : ℝ) * ‖J (f - k)‖) ∧
-      (∀ (f : Metric.closedBall f₀ δ) t (v : Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r),
+      (∀ (f : Metric.closedBall f₀ δ) t (v : Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r),
         t ∈ Set.Icc (0 : ℝ) r →
         Set.range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (t, J f + v.val))) ⊆ U) ∧
       (∀ f t, t ∈ Set.Icc (0 : ℝ) r → ∀ v x,
@@ -260,12 +263,12 @@ theorem exists_scalar_vectorH1_time_composition_on_translated_closedBall
     exact (J.le_opNorm _).trans
       ((mul_le_mul_of_nonneg_left hf (norm_nonneg J)).trans hJδ)
   let shift : Metric.closedBall f₀ δ →
-      Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r →
-      Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) R :=
+      Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r →
+      Metric.closedBall (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) R :=
     fun f => Metric.closedBallTranslate (J (f - f₀))
       ((add_le_add (hJf f) le_rfl).trans (by simpa only [two_mul] using hrR))
   have heq (f : Metric.closedBall f₀ δ) (v : Metric.closedBall
-      (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) r) :
+      (0 : PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) r) :
       J f₀ + (shift f v).val = J f + v.val := by
     simp only [shift, Metric.closedBallTranslate_coe, map_sub]
     abel
@@ -364,20 +367,17 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
 theorem exists_scalarH1TimeCoordinate_bounds_on_translated_closedBall
     {X Y : Type*} [SeminormedAddCommGroup X] [NormedSpace ℝ X]
     [SeminormedAddCommGroup Y] [NormedSpace ℝ Y]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
-    (P : X →L[ℝ] PiLp 2 (fun _ : ι => TensorHs g 0 0 1))
-    (J : Y →L[ℝ] PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) (f₀ : X)
+    (P : X →L[ℝ] PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1))
+    (J : Y →L[ℝ] PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1)) (f₀ : X)
     {S : Set (Option ι → ℝ)} (hS : IsOpen S)
     (hf₀ : range (scalarH1PiToContinuous g (scalarH1TimeCoordinate g (0, P f₀))) ⊆ S) :
     ∃ δ ρ : ℝ, 0 < δ ∧ 0 < ρ ∧
@@ -389,9 +389,9 @@ theorem exists_scalarH1TimeCoordinate_bounds_on_translated_closedBall
   let q₀ := scalarH1TimeCoordinate g (0, P f₀)
   obtain ⟨η, hη, Krange, hK, hKS, hrange⟩ :=
     exists_scalarH1Pi_ball_range_subset g q₀ hS hf₀
-  let A : X × Y →L[ℝ] PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+  let A : X × Y →L[ℝ] PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
     P.comp (ContinuousLinearMap.fst ℝ X Y) + J.comp (ContinuousLinearMap.snd ℝ X Y)
-  let B : ℝ × (X × Y) →L[ℝ] PiLp 2 (fun _ : Option ι => TensorHs g 0 0 1) :=
+  let B : ℝ × (X × Y) →L[ℝ] PiLp 2 (fun _ : Option ι => Tensor.SobolevScale.TensorHs g 0 0 1) :=
     (scalarH1TimeCoordinate g).comp ((ContinuousLinearMap.fst ℝ ℝ (X × Y)).prod
       (A.comp (ContinuousLinearMap.snd ℝ ℝ (X × Y))))
   obtain ⟨r, hr, _, hB⟩ := B.exists_pos_norm_mul_le (half_pos hη)

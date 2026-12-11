@@ -1,29 +1,34 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
 
 noncomputable section
+
 set_option backward.isDefEq.respectTransparency false
 
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,72 +37,26 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma trace42_apply
-    (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
-    (D : Tensor0SBundle.Tensor0SModel 4 ℝ E) (m : Fin 2 → E) :
-    combinedTrace42Model (E := E) L D m =
-      (1 / 2 : ℝ) *
-        (modelDoubleTrace (E := E) 2 L
-            (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D) m
-          + modelDoubleTrace (E := E) 2 L
-              (ContinuousMultilinearMap.domDomCongr koszulSlotPerm D)
-              (fun j : Fin 2 => m ((Equiv.swap (0 : Fin 2) 1) j))
-          - modelDoubleTrace (E := E) 2 L D m) := by
-  change ricciPrincipalCoefficientDoubleTraceModel (E := E) L D m = _
-  rw [ricciPrincipalCoefficientDoubleTraceModel, smul_apply,
-    smul_apply, smul_eq_mul]
-  congr 1
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 theorem ricci2_pcc_eq (g₀ g₁ : SmoothRiemannianMetric I M) :
-    (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-          - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)
-        + (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-          - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀) =
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-          (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁) koszulSlotPerm
-        + reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 4 2
+    (Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+          - Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)
+        + (Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+          - Tensor.CovGrad.RicciDeTurck.SectionDifference.ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀) =
+      DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (PrincipalCometric.deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁) Tensor.CovGrad.RicciDeTurck.SectionDifference.koszulSlotPerm
+        + DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 4 2
               (Equiv.swap (0 : Fin 2) 1)
-              (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁))
-            koszulSlotPerm
-        - deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁ := by
-  classical
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  refine tensorRSSpace_ext 4 2 x (fun w => ?_)
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  beta_reduce
-  rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-    add_apply, Tensor0SSpace.toModel_add,
-    add_apply]
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    sub_apply, Tensor0SSpace.toModel_sub,
-    sub_apply, ricciDeTurckPrincipalCoefficient_toSection,
-    ricciDeTurckPrincipalCoefficient_toSection, ricciDeTurckPrincipalCoefficientFiber_toModel,
-    ricciDeTurckPrincipalCoefficientFiber_toModel, trace42_apply, trace42_apply]
-  rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
-    ContMDiffSection.coe_sub, ContMDiffSection.coe_add, Pi.sub_apply, Pi.add_apply,
-    sub_apply, add_apply,
-    Tensor0SSpace.toModel_sub, Tensor0SSpace.toModel_add,
-    sub_apply, add_apply]
-  simp only [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply,
-    rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply,
-    deTurckPrincipalCometricCoeff_toSection_clm_eq,
-    cometricDoubleTraceFib_toModel,
-    Tensor0SSpace.toModel_ofModel, Tensor0SSpace.toModel_sub,
-    sub_apply, ContinuousMultilinearMap.domDomCongr_apply,
-    sub_apply]
-  ring_nf
+              (PrincipalCometric.deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁))
+            Tensor.CovGrad.RicciDeTurck.SectionDifference.koszulSlotPerm
+        - PrincipalCometric.deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁ := by
+  exact PrincipalCometric.ricciDeTurckPrincipalCoefficient_sub_add_self_eq_reindex_sum (I := I) (M := M) g₀ g₁
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.Measure.Area.LocalMetricComparison
-import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
-import Mathlib.Analysis.Calculus.ParametricIntegral
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import DifferentialGeometry.Geometry.Measure.Area.LocalMetricComparison
+public import DifferentialGeometry.Geometry.Metric.Family.CompactTimeBounds
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
+
+public section
 
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -17,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M]
 
 private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_compact_image
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hDs : Metric.closedBall 0 1 ⊆ s)
@@ -84,13 +88,10 @@ private theorem hasDerivAt_integral_diskMapAreaDensity_metric_of_compact_image
     ((ae_restrict_mem hB.measurableSet).mono
       (fun z hz => hasDerivAt_diskMapAreaDensity_metric hG ht₀ (hconf z hz)))
 
-/-- First metric variation of the actual area of a smoothly extended disk.
-Compactness of the disk image suffices; the ambient manifold need not be compact.
-Conformality is an explicit property of the supplied parametrization at contact. -/
 theorem SmoothDiskExtension.hasDerivAt_riemannianDiskArea_metric
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     (hconf : ∀ z ∈ Metric.closedBall 0 1, DiskMapConformalAt (G t₀) U z) :
     IntegrableOn (diskMapMetricVariationDensity G t₀ U) (Metric.closedBall 0 1) ∧
       HasDerivAt (fun t => riemannianDiskArea (G t) u)

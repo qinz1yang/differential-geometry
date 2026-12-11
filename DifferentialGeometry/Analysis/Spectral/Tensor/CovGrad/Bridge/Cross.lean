@@ -1,34 +1,32 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Logic.Equiv.Fin.Basic
+module
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise gramMatrixAt
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise gramMatrixAt
   lowerAllUpperIndices lowerAllUpperIndices_apply separableFormAt tensorInnerPointwise
   tensorInnerPointwise_0s_eq_sum)
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -44,19 +42,20 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def prependCovGradSlot (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) : SmoothCcTensor g r (s + 1) :=
-  covGrad (I := I) (M := M) g r s (scalarSmul (I := I) (M := M) g r s ζ S) -
-    scalarSmul (I := I) (M := M) g r (s + 1) ζ
-      (covGrad (I := I) (M := M) g r s S)
+  CovariantGradient.covGrad (I := I) (M := M) g r s (CovGrad.Product.scalarSmul (I := I) (M := M) g r s ζ S) -
+    CovGrad.Product.scalarSmul (I := I) (M := M) g r (s + 1) ζ
+      (CovariantGradient.covGrad (I := I) (M := M) g r s S)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 lemma prependCovGradSlot_toSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) :
     (prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection =
-      (covGrad (I := I) (M := M) g r s
-          (scalarSmul (I := I) (M := M) g r s ζ S)).toSection -
-        (scalarSmul (I := I) (M := M) g r (s + 1) ζ
-          (covGrad (I := I) (M := M) g r s S)).toSection := rfl
+      (CovariantGradient.covGrad (I := I) (M := M) g r s
+          (CovGrad.Product.scalarSmul (I := I) (M := M) g r s ζ S)).toSection -
+        (CovGrad.Product.scalarSmul (I := I) (M := M) g r (s + 1) ζ
+          (CovariantGradient.covGrad (I := I) (M := M) g r s S)).toSection := rfl
 
 private noncomputable def prependGradCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -80,7 +79,7 @@ private lemma smulRight_add_right (r s : ℕ) {x : M}
     (φ : TangentSpace I x →L[ℝ] ℝ) (t₁ t₂ : TensorRSSpace r s I x) :
     φ.smulRight (t₁ + t₂) = φ.smulRight t₁ + φ.smulRight t₂ := by
   apply ContinuousLinearMap.ext
-  intro v
+  intro
   rw [add_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smulRight_apply,
     smul_add]
@@ -91,63 +90,64 @@ private lemma smulRight_smul_right (r s : ℕ) {x : M}
     (φ : TangentSpace I x →L[ℝ] ℝ) (c : ℝ) (t : TensorRSSpace r s I x) :
     φ.smulRight (c • t) = c • φ.smulRight t := by
   apply ContinuousLinearMap.ext
-  intro v
+  intro
   rw [smul_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.smulRight_apply, smul_comm]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma prependGradCLM_eq_sub
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M) :
     prependGradCLM (I := I) (M := M) g r s ζ S x =
-      tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
-          (fun y : M => (scalarSmul (I := I) (M := M) g r s ζ S).toSection y) x -
+      tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+          (fun y : M => (CovGrad.Product.scalarSmul (I := I) (M := M) g r s ζ S).toSection y) x -
         (ζ : M → ℝ) x •
-          tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+          tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
             (fun y : M => S.toSection y) x := by
   apply ContinuousLinearMap.ext
   intro v
   rw [sub_apply, smul_apply,
     prependGradCLM_apply]
   have hweighted :
-      tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
-          (fun y : M => (scalarSmul (I := I) (M := M) g r s ζ S).toSection y) x v =
-        tensorCovDerivAt (I := I) (M := M) g r s
-          (scalarSmul (I := I) (M := M) g r s ζ S) x
+      tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
+          (fun y : M => (CovGrad.Product.scalarSmul (I := I) (M := M) g r s ζ S).toSection y) x v =
+        CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s
+          (CovGrad.Product.scalarSmul (I := I) (M := M) g r s ζ S) x
             (tangentSpaceModelContinuousLinearEquiv (I := I) x v) := rfl
   have hplain :
-      tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
+      tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
           (fun y : M => S.toSection y) x v =
-        tensorCovDerivAt (I := I) (M := M) g r s S x
+        CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S x
           (tangentSpaceModelContinuousLinearEquiv (I := I) x v) := rfl
   rw [hweighted, hplain]
-  rw [tensorCovDerivAt_scalarSmul (I := I) (M := M) g r s ζ S x
+  rw [CovGrad.Product.tensorCovDerivAt_scalarSmul (I := I) (M := M) g r s ζ S x
     (tangentSpaceModelContinuousLinearEquiv (I := I) x v)]
   rw [add_sub_cancel_left,
     (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem prependCovGradSlot_toSection_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M) :
     (prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x =
-      covGradBundleEquiv (I := I) (M := M) r s x
+      Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x
         ((mvfderiv (I := I) (ζ : M → ℝ) x).smulRight (S.toSection x)) := by
   rw [prependCovGradSlot_toSection]
-  rw [show ((covGrad (I := I) (M := M) g r s
-          (scalarSmul (I := I) (M := M) g r s ζ S)).toSection -
-        (scalarSmul (I := I) (M := M) g r (s + 1) ζ
-          (covGrad (I := I) (M := M) g r s S)).toSection) x =
-      (covGrad (I := I) (M := M) g r s
-          (scalarSmul (I := I) (M := M) g r s ζ S)).toSection x -
-        (scalarSmul (I := I) (M := M) g r (s + 1) ζ
-          (covGrad (I := I) (M := M) g r s S)).toSection x from rfl]
-  rw [covGrad_toSection_apply, scalarSmul_toSection_apply, covGrad_toSection_apply]
-  rw [← map_smul (covGradBundleEquiv (I := I) (M := M) r s x), ← map_sub]
+  rw [show ((CovariantGradient.covGrad (I := I) (M := M) g r s
+          (CovGrad.Product.scalarSmul (I := I) (M := M) g r s ζ S)).toSection -
+        (CovGrad.Product.scalarSmul (I := I) (M := M) g r (s + 1) ζ
+          (CovariantGradient.covGrad (I := I) (M := M) g r s S)).toSection) x =
+      (CovariantGradient.covGrad (I := I) (M := M) g r s
+          (CovGrad.Product.scalarSmul (I := I) (M := M) g r s ζ S)).toSection x -
+        (CovGrad.Product.scalarSmul (I := I) (M := M) g r (s + 1) ζ
+          (CovariantGradient.covGrad (I := I) (M := M) g r s S)).toSection x from rfl]
+  rw [CovariantGradient.covGrad_toSection_apply, CovGrad.Product.scalarSmul_toSection_apply, CovariantGradient.covGrad_toSection_apply]
+  rw [← map_smul (Reindexing.CovariantSlot.covGradBundleEquiv (I := I) (M := M) r s x), ← map_sub]
   rw [← prependGradCLM_eq_sub (I := I) (M := M) g r s ζ S x]
   rw [prependGradCLM]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem prependCovGradSlot_toSection_apply_eval
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M)
@@ -162,11 +162,11 @@ theorem prependCovGradSlot_toSection_apply_eval
               S.toSection x) D)
         (Matrix.vecTail v) := by
   rw [prependCovGradSlot_toSection_apply]
-  rw [covGradBundleEquiv_apply_toModel (I := I) (M := M) r s x
+  rw [Reindexing.covGradBundleEquiv_apply_toModel (I := I) (M := M) r s x
     ((mvfderiv (I := I) (ζ : M → ℝ) x).smulRight (S.toSection x)) D v]
   rw [ContinuousLinearMap.smulRight_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem prependCovGradSlot_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S₁ S₂ : SmoothCcTensor g r s) :
@@ -185,7 +185,7 @@ theorem prependCovGradSlot_add
   rw [show ((S₁ + S₂).toSection x) = S₁.toSection x + S₂.toSection x from rfl,
     smulRight_add_right (I := I) r s, map_add]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem prependCovGradSlot_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (c : ℝ) (S : SmoothCcTensor g r s) :
@@ -200,7 +200,7 @@ theorem prependCovGradSlot_smul
   rw [show ((c • S).toSection x) = c • S.toSection x from rfl,
     smulRight_smul_right (I := I) r s, map_smul]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 @[simp] theorem prependCovGradSlot_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) :
@@ -208,39 +208,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
   have h := prependCovGradSlot_smul (I := I) (M := M) g r s ζ (0 : ℝ) 0
   rwa [zero_smul, zero_smul] at h
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma crossLeft_tensorRSSpace_toModel_apply
-    (r s : ℕ) (x : M) (T : TensorRSSpace r s I x)
-    (Dm : Tensor0SModel r ℝ E) :
-    (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E from
-        TensorRSSpace.toModel T) Dm =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T)
-          (Tensor0SSpace.ofModel Dm)) :=
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma crossLeft_covGrad_toModel_apply
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (w : SmoothCcTensor g r s) (x : M)
-    (Dm : Tensor0SModel r ℝ E) (v : Fin (s + 1) → E) :
-    (TensorRSSpace.toModel
-        ((covGrad (I := I) (M := M) g r s w).toSection x)) Dm v =
-      (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s w x (v 0)))
-        Dm (Matrix.vecTail v) := by
-  change (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel (s + 1) ℝ E from
-      TensorRSSpace.toModel
-        ((covGrad (I := I) (M := M) g r s w).toSection x)) Dm v = _
-  rw [crossLeft_tensorRSSpace_toModel_apply (I := I) r (s + 1) x
-        ((covGrad (I := I) (M := M) g r s w).toSection x) Dm]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g r s w x
-        (Tensor0SSpace.ofModel Dm) v]
-  rw [crossLeft_tensorRSSpace_toModel_apply (I := I) r s x
-        (tensorCovDerivAt (I := I) (M := M) g r s w x (v 0)) Dm]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma crossLeft_prependCovGradSlot_toModel_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M)
@@ -253,7 +221,7 @@ private lemma crossLeft_prependCovGradSlot_toModel_apply
   change (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel (s + 1) ℝ E from
       TensorRSSpace.toModel
         ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x)) Dm v = _
-  rw [crossLeft_tensorRSSpace_toModel_apply (I := I) r (s + 1) x
+  rw [tensorRSSpace_toModel_apply (I := I) r (s + 1) x
         ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x) Dm]
   rw [prependCovGradSlot_toSection_apply_eval (I := I) (M := M) g r s ζ S x
         (Tensor0SSpace.ofModel Dm) v]
@@ -267,7 +235,7 @@ private lemma crossLeft_prependCovGradSlot_toModel_apply
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
             S.toSection x) (Tensor0SSpace.ofModel Dm)) from rfl]
   rw [Tensor0SSpace.toModel_smul]
-  rw [crossLeft_tensorRSSpace_toModel_apply (I := I) r s x (S.toSection x) Dm]
+  rw [tensorRSSpace_toModel_apply (I := I) r s x (S.toSection x) Dm]
   rfl
 
 private def crossDiffSlot (r s : ℕ) : Fin (r + (s + 1)) :=
@@ -302,7 +270,7 @@ private lemma crossDiffSlot_succAbove_natAdd (r s : ℕ) (a : Fin s) :
   simp only [Fin.val_succ, Fin.val_natAdd]
   omega
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma crossLeft_lower_covGrad_insertNth_basis
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (w : SmoothCcTensor g r s) (x : M)
@@ -310,45 +278,45 @@ private lemma crossLeft_lower_covGrad_insertNth_basis
     (i : Fin (r + s) → Fin (Module.finrank ℝ E)) :
     lowerAllUpperIndices (I := I) (M := M) g r (s + 1) x
         (TensorRSSpace.toModel
-          ((covGrad (I := I) (M := M) g r s w).toSection x))
-        (fun a : Fin (r + (s + 1)) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+          ((CovariantGradient.covGrad (I := I) (M := M) g r s w).toSection x))
+        (fun a : Fin (r + (s + 1)) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
           ((Fin.insertNth (crossDiffSlot r s) k i : Fin (r + (s + 1)) →
             Fin (Module.finrank ℝ E)) a)) =
       lowerAllUpperIndices (I := I) (M := M) g r s x
         (TensorRSSpace.toModel
-          (tensorCovDerivAt (I := I) (M := M) g r s w x
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))
-        (fun a : Fin (r + s) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i a)) := by
+          (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+            ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))
+        (fun a : Fin (r + s) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i a)) := by
   classical
   set I' : Fin (r + (s + 1)) → Fin (Module.finrank ℝ E) :=
     Fin.insertNth (crossDiffSlot r s) k i with hI'
   rw [lowerAllUpperIndices_apply, lowerAllUpperIndices_apply]
-  have hdir : (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r (0 : Fin (s + 1)))) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+  have hdir : (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (I' (Fin.natAdd r (0 : Fin (s + 1)))) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
     rw [crossLeft_natAdd_zero_eq_diffSlot, hI', Fin.insertNth_apply_same]
   have hupper : (fun a : Fin r =>
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.castAdd (s + 1) a))) =
-      (fun a : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i (Fin.castAdd s a))) := by
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (I' (Fin.castAdd (s + 1) a))) =
+      (fun a : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i (Fin.castAdd s a))) := by
     funext a
-    show (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.castAdd (s + 1) a)) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i (Fin.castAdd s a))
+    show (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (I' (Fin.castAdd (s + 1) a)) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i (Fin.castAdd s a))
     rw [← crossDiffSlot_succAbove_castAdd r s a, hI',
       Fin.insertNth_apply_succAbove]
   have hcov : Matrix.vecTail
-        (fun j : Fin (s + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r j))) =
-      (fun a : Fin s => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i (Fin.natAdd r a))) := by
+        (fun j : Fin (s + 1) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (I' (Fin.natAdd r j))) =
+      (fun a : Fin s => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i (Fin.natAdd r a))) := by
     funext a
-    change (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r (Fin.succ a))) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i (Fin.natAdd r a))
+    change (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (I' (Fin.natAdd r (Fin.succ a))) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i (Fin.natAdd r a))
     rw [← crossDiffSlot_succAbove_natAdd r s a, hI',
       Fin.insertNth_apply_succAbove]
-  rw [crossLeft_covGrad_toModel_apply (I := I) (M := M) g r s w x
+  rw [covGrad_toModel_apply (I := I) (M := M) g r s w x
         (separableFormAt (I := I) (M := M) g x r
-          (fun a : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.castAdd (s + 1) a))))
-        (fun j : Fin (s + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r j)))]
+          (fun a : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (I' (Fin.castAdd (s + 1) a))))
+        (fun j : Fin (s + 1) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (I' (Fin.natAdd r j)))]
   rw [hdir, hupper, hcov]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma crossLeft_lower_prependCovGradSlot_insertNth_basis
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (S : SmoothCcTensor g r s) (x : M)
@@ -357,42 +325,42 @@ private lemma crossLeft_lower_prependCovGradSlot_insertNth_basis
     lowerAllUpperIndices (I := I) (M := M) g r (s + 1) x
         (TensorRSSpace.toModel
           ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x))
-        (fun a : Fin (r + (s + 1)) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+        (fun a : Fin (r + (s + 1)) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
           ((Fin.insertNth (crossDiffSlot r s) l j : Fin (r + (s + 1)) →
             Fin (Module.finrank ℝ E)) a)) =
       (mvfderiv (I := I) (ζ : M → ℝ) x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))) *
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l))) *
         lowerAllUpperIndices (I := I) (M := M) g r s x
           (TensorRSSpace.toModel (S.toSection x))
-          (fun a : Fin (r + s) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j a)) := by
+          (fun a : Fin (r + s) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j a)) := by
   classical
   set J' : Fin (r + (s + 1)) → Fin (Module.finrank ℝ E) :=
     Fin.insertNth (crossDiffSlot r s) l j with hJ'
   rw [lowerAllUpperIndices_apply, lowerAllUpperIndices_apply]
-  have hdir : (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J' (Fin.natAdd r (0 : Fin (s + 1)))) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l := by
+  have hdir : (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J' (Fin.natAdd r (0 : Fin (s + 1)))) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l := by
     rw [crossLeft_natAdd_zero_eq_diffSlot, hJ', Fin.insertNth_apply_same]
   have hupper : (fun a : Fin r =>
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J' (Fin.castAdd (s + 1) a))) =
-      (fun a : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j (Fin.castAdd s a))) := by
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J' (Fin.castAdd (s + 1) a))) =
+      (fun a : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j (Fin.castAdd s a))) := by
     funext a
-    show (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J' (Fin.castAdd (s + 1) a)) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j (Fin.castAdd s a))
+    show (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J' (Fin.castAdd (s + 1) a)) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j (Fin.castAdd s a))
     rw [← crossDiffSlot_succAbove_castAdd r s a, hJ',
       Fin.insertNth_apply_succAbove]
   have hcov : Matrix.vecTail
-        (fun a : Fin (s + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J' (Fin.natAdd r a))) =
-      (fun a : Fin s => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j (Fin.natAdd r a))) := by
+        (fun a : Fin (s + 1) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J' (Fin.natAdd r a))) =
+      (fun a : Fin s => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j (Fin.natAdd r a))) := by
     funext a
-    change (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J' (Fin.natAdd r (Fin.succ a))) =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j (Fin.natAdd r a))
+    change (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J' (Fin.natAdd r (Fin.succ a))) =
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j (Fin.natAdd r a))
     rw [← crossDiffSlot_succAbove_natAdd r s a, hJ',
       Fin.insertNth_apply_succAbove]
   rw [crossLeft_prependCovGradSlot_toModel_apply (I := I) (M := M) g r s ζ S x
         (separableFormAt (I := I) (M := M) g x r
-          (fun a : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J' (Fin.castAdd (s + 1) a))))
-        (fun a : Fin (s + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J' (Fin.natAdd r a)))]
+          (fun a : Fin r => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J' (Fin.castAdd (s + 1) a))))
+        (fun a : Fin (s + 1) => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (J' (Fin.natAdd r a)))]
   rw [hdir, hupper, hcov, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -449,14 +417,14 @@ private lemma crossLeft_sum_reindex_diffSlot (r s : ℕ)
         (crossDiffSlot r s)) F).symm
   rw [h1, Fintype.sum_prod_type]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ζ : C^∞⟮I, M; ℝ⟯) (w S : SmoothCcTensor g r s) (x : M) :
-    tensorCovDerivCrossLeft (I := I) (M := M) g r s ζ w S x =
+    CovGrad.Product.tensorCovDerivCrossLeft (I := I) (M := M) g r s ζ w S x =
       tensorInnerPointwise (I := I) (M := M) g r (s + 1) x
         (TensorRSSpace.toModel
-          ((covGrad (I := I) (M := M) g r s w).toSection x))
+          ((CovariantGradient.covGrad (I := I) (M := M) g r s w).toSection x))
         (TensorRSSpace.toModel
           ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x)) := by
   classical
@@ -465,7 +433,7 @@ theorem tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad
       ContinuousMultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ :=
     fun k => lowerAllUpperIndices (I := I) (M := M) g r s x
       (TensorRSSpace.toModel
-        (tensorCovDerivAt (I := I) (M := M) g r s w x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))
+        (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))
     with hlowW_def
   set lowS : ContinuousMultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ :=
     lowerAllUpperIndices (I := I) (M := M) g r s x
@@ -478,39 +446,39 @@ theorem tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad
           ∑ j : Fin (r + s) → Fin (Module.finrank ℝ E),
             Ginv k l *
               ((∏ a : Fin (r + s), Ginv (i a) (j a)) *
-                (lowW k) (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i a)) *
+                (lowW k) (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i a)) *
                   ((mvfderiv (I := I) (ζ : M → ℝ) x
                       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))) *
-                    lowS (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j a))))
+                        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l))) *
+                    lowS (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j a))))
     with hcommon_def
-  have hLHS : tensorCovDerivCrossLeft (I := I) (M := M) g r s ζ w S x =
+  have hLHS : CovGrad.Product.tensorCovDerivCrossLeft (I := I) (M := M) g r s ζ w S x =
       common := by
-    rw [tensorCovDerivCrossLeft_def]
+    rw [CovGrad.Product.tensorCovDerivCrossLeft_def]
     have hexpand : ∀ k l : Fin (Module.finrank ℝ E),
         Ginv k l *
             (mvfderiv (I := I) (ζ : M → ℝ) x
                 ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l)) *
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l)) *
               tensorInnerPointwise (I := I) (M := M) g r s x
                 (TensorRSSpace.toModel
-                  (tensorCovDerivAt (I := I) (M := M) g r s w x
-                    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))
+                  (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))
                 (S.toFun x)) =
           ∑ i : Fin (r + s) → Fin (Module.finrank ℝ E),
             ∑ j : Fin (r + s) → Fin (Module.finrank ℝ E),
               Ginv k l *
                 ((∏ a : Fin (r + s), Ginv (i a) (j a)) *
-                  (lowW k) (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i a)) *
+                  (lowW k) (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (i a)) *
                     ((mvfderiv (I := I) (ζ : M → ℝ) x
                         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) l))) *
-                      lowS (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (j a)))) := by
+                          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) l))) *
+                      lowS (fun a => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (j a)))) := by
       intro k l
       rw [show tensorInnerPointwise (I := I) (M := M) g r s x
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s w x
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))
+                (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s w x
+                  ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k)))
               (S.toFun x) =
             covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
               (lowW k) lowS from by
@@ -529,19 +497,19 @@ theorem tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad
     rw [Finset.sum_comm]
   have hRHS : tensorInnerPointwise (I := I) (M := M) g r (s + 1) x
         (TensorRSSpace.toModel
-          ((covGrad (I := I) (M := M) g r s w).toSection x))
+          ((CovariantGradient.covGrad (I := I) (M := M) g r s w).toSection x))
         (TensorRSSpace.toModel
           ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x)) =
       common := by
     rw [show tensorInnerPointwise (I := I) (M := M) g r (s + 1) x
             (TensorRSSpace.toModel
-              ((covGrad (I := I) (M := M) g r s w).toSection x))
+              ((CovariantGradient.covGrad (I := I) (M := M) g r s w).toSection x))
             (TensorRSSpace.toModel
               ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x)) =
           covariantTensorInnerPointwise (I := I) (M := M) (r + (s + 1)) g x
             (lowerAllUpperIndices (I := I) (M := M) g r (s + 1) x
               (TensorRSSpace.toModel
-                ((covGrad (I := I) (M := M) g r s w).toSection x)))
+                ((CovariantGradient.covGrad (I := I) (M := M) g r s w).toSection x)))
             (lowerAllUpperIndices (I := I) (M := M) g r (s + 1) x
               (TensorRSSpace.toModel
                 ((prependCovGradSlot (I := I) (M := M) g r s ζ S).toSection x)))
@@ -562,9 +530,9 @@ theorem tensorCovDerivCrossLeft_eq_tensorInnerPointwise_grad
     ring
   rw [hLHS, hRHS]
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge
 
 end

@@ -1,13 +1,19 @@
-import DifferentialGeometry.Geometry.Geodesic.Local
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Local
+
+open DifferentialGeometry.Geometry.Geodesic.Equation
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry
 
@@ -21,7 +27,7 @@ private theorem isGeodesicAt_zero_of_equation
     (hU : U ∈ 𝓝 (0 : ℝ)) (hgeo : IsGeodesicOn (I := I) g γ U)
     (hcont : ContinuousOn γ U) : IsGeodesicAt (I := I) g γ 0 := by
   obtain ⟨η, f, hfzero, hηf, hηzero, hf, hη⟩ :=
-    exists_geodesic_with_initial_velocity_at g (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1)
+    Geodesic.Local.exists_geodesic_with_initial_velocity_at g (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1)
   have hvel : (mfderiv 𝓘(ℝ, ℝ) I η 0 1 : E) = mfderiv 𝓘(ℝ, ℝ) I γ 0 1 := by
     have hh := hf.mfderiv_proj_one (by rw [hfzero]; exact mem_chart_source H (γ 0))
     rw [hηf]

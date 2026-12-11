@@ -1,21 +1,63 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalChartJets
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
+module
 
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TerminalJetLimits
+public import DifferentialGeometry.Analysis.Calculus.UniformCauchy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TerminalTimeLipschitz
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.Tensor.Coordinates
-open Bundle Filter Set
+open DifferentialGeometry.RicciFlow.Compactness.Metric
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open _root_.Bundle Filter Set
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators NNReal
-open DifferentialGeometry.Analysis DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open CanonicalNeighborhood
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.RicciFlow.Compactness.Metric
 
 export DifferentialGeometry.Analysis (spatial_iteratedFDeriv_contDiffOn)
 
@@ -27,40 +69,37 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance spatialTimeC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance spatialTimeC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 omit [SigmaCompactSpace M] in
-theorem solution_chartGram_jets_tendsto_regular {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+theorem solution_chartGram_jets_tendsto_regular {D : TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t : ℝ} (ht : t ∈ D.regular) (p : M) {K : Set E} (hK : IsCompact K)
     (hKt : K ⊆ (extChartAt I p).target) (r : ℕ) (i j : Fin (Module.finrank ℝ E)) :
     TendstoUniformlyOn (fun s => iteratedFDeriv ℝ r
-      (chartGramOnE (I := I) (S.base.metric s) p i j))
-      (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.base.metric t) p i j)) (𝓝 t) K := by
-  have hG := MetricFamilySmoothOn.chartGramOnE_contDiffOn (I := I)
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric s) p i j))
+      (iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) p i j)) (𝓝 t) K := by
+  have hG := DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn.chartGramOnE_contDiffOn (I := I)
     hS.smoothMetric (J := D.regular) (fun _ h => h) p i j
   have h := hG.tendstoUniformlyOn_iteratedFDeriv_snd
-    (G := fun s y => chartGramOnE (I := I) (S.base.metric s) p i j y) isOpen_interior hK
+    (G := fun s y => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric s) p i j y) isOpen_interior hK
     (fun y hy => (isOpen_extChartAt_target (I := I) p).interior_eq.symm ▸ hKt hy) r
     (by exact_mod_cast le_top) ht
   simpa only [nhdsWithin_eq_nhds.mpr (D.regular_isOpen.mem_nhds ht)] using h
 
 variable [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
 
-
 theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioo a b ⊆ D.regular) (p x : M)
     (hx : x ∈ (extChartAt I p).source) :
     ∃ W : Set E, IsOpen W ∧ extChartAt I p x ∈ W ∧ W ⊆ (extChartAt I p).target ∧
       ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ E),
         TendstoUniformlyOn (fun t => iteratedFDeriv ℝ r
-          (chartGramOnE (I := I) (S.base.metric t) p i j))
-          (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.base.metric b) p i j)) (𝓝[<] b) W := by
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) p i j))
+          (iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric b) p i j)) (𝓝[<] b) W := by
   classical
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I
   obtain ⟨V, c, L, hV, hpV, _hVc, _hac, hcb, hL, hlip⟩ :=
@@ -81,11 +120,11 @@ theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
   refine ⟨W, hW, hpW, fun _ hx => hx.1, ?_⟩
   intro r i j
   have hcauchy (q : ℕ) : UniformCauchySeqOn (fun t => iteratedFDeriv ℝ q
-      (chartGramOnE (I := I) (S.base.metric t) p i j)) (𝓝[<] b) W := by
-    obtain ⟨C, hC, hchart⟩ := chartJet_sub_le (I := I) (S.base.metric c) p hK hKchart q
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) p i j)) (𝓝[<] b) W := by
+    obtain ⟨C, hC, hchart⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Compactness.chartJet_sub_le (I := I) (S.metric c) p hK hKchart q
     let B : ℝ≥0 := ⟨C * ∑ k ∈ Finset.range (q + 1), L k,
       mul_nonneg hC (Finset.sum_nonneg fun k _ => hL k)⟩
-    apply uniformCauchySeqOn_nhdsLT_of_lipschitzOnWith hcb _ W B
+    apply DifferentialGeometry.Analysis.uniformCauchySeqOn_nhdsLT_of_lipschitzOnWith hcb _ W B
     intro y hy
     apply LipschitzOnWith.of_dist_le_mul
     intro s hs t ht
@@ -94,42 +133,41 @@ theorem solution_chartGram_jets_tendsto_terminal_at_chart_point
     have hxy : extChartAt I p x = y := (extChartAt I p).right_inv hy.1
     rw [dist_eq_norm, Real.dist_eq]
     have hsum : (∑ k ∈ Finset.range (q + 1),
-        metricDerivNorm (I := I) k (S.base.metric s) (S.base.metric t) (S.base.metric c) x)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) k (S.metric s) (S.metric t) (S.metric c) x)
         ≤ (∑ k ∈ Finset.range (q + 1), L k) * |s - t| := by
       rw [Finset.sum_mul]
       exact Finset.sum_le_sum fun k _ => hlip k s ⟨hs.1.le, hs.2⟩
         t ⟨ht.1.le, ht.2⟩ x (subset_closure (hKV hxK).1)
-    have hh := (hchart (S.base.metric s) (S.base.metric t) x hxK i j).trans
+    have hh := (hchart (S.metric s) (S.metric t) x hxK i j).trans
       (mul_le_mul_of_nonneg_left hsum hC)
     change _ ≤ (C * ∑ k ∈ Finset.range (q + 1), L k) * |s - t|
     simpa only [hxy, mul_assoc] using hh
-  apply tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn hW
-    (fun t => chartGramOnE (I := I) (S.base.metric t) p i j)
-    (chartGramOnE (I := I) (S.base.metric b) p i j) r
-    (fun t => (chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j).mono
+  apply DifferentialGeometry.Analysis.tendstoUniformlyOn_iteratedFDeriv_of_uniformCauchySeqOn hW
+    (fun t => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) p i j)
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric b) p i j) r
+    (fun t => (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (S.metric t) p i j).mono
       (fun _ hy => hy.1)) (fun q _ => hcauchy q) ?_ r le_rfl
   intro y _hy
   have hnear : ∀ᶠ t in 𝓝[<] b, t ∈ Set.Ioo a b := Ioo_mem_nhdsLT hab
   have htime : Tendsto (fun t : ℝ => t) (𝓝[<] b) (𝓝[D.carrier] b) :=
     tendsto_nhdsWithin_iff.mpr ⟨nhdsWithin_le_nhds,
       hnear.mono fun t ht => hslab ⟨ht.1.le, ht.2.le⟩⟩
-  simpa only [chartGramOnE, chartGramMatrix_apply, Function.comp_def, SolutionOn.family] using
+  simpa only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, Function.comp_def, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
     (hS.smoothMetric.coeff_cont ((extChartAt I p).symm y)
       (chartBasisVecFiber (I := I) p i ((extChartAt I p).symm y))
       (chartBasisVecFiber (I := I) p j ((extChartAt I p).symm y))
       b
       (hslab ⟨hab.le, le_rfl⟩)).tendsto.comp htime
 
-
-theorem solution_chartGram_jets_tendsto_on_ancient_carrier {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+theorem solution_chartGram_jets_tendsto_on_ancient_carrier {D : TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (p x : M) (hx : x ∈ (extChartAt I p).source) :
     ∃ W : Set E, IsOpen W ∧ extChartAt I p x ∈ W ∧ W ⊆ (extChartAt I p).target ∧
       ∀ r : ℕ, ∀ i j : Fin (Module.finrank ℝ E), ∀ K : Set E, IsCompact K → K ⊆ W →
         TendstoUniformlyOn (fun s => iteratedFDeriv ℝ r
-          (chartGramOnE (I := I) (S.base.metric s) p i j))
-          (iteratedFDeriv ℝ r (chartGramOnE (I := I) (S.base.metric t) p i j)) (𝓝[Iic b] t) K := by
+          (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric s) p i j))
+          (iteratedFDeriv ℝ r (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) p i j)) (𝓝[Iic b] t) K := by
   rcases ht.lt_or_eq with htb | htb
   · refine ⟨(extChartAt I p).target, isOpen_extChartAt_target p,
       (extChartAt I p).map_source hx, subset_rfl, ?_⟩
@@ -145,33 +183,32 @@ theorem solution_chartGram_jets_tendsto_on_ancient_carrier {D : RealTimeInterval
     intro r i j K _hK hKW
     rw [Metric.tendstoUniformlyOn_iff]
     intro ε hε
-    rw [← Iio_insert, nhdsWithin_insert, eventually_sup, eventually_pure]
+    rw [← insert_Iio, nhdsWithin_insert, eventually_sup, eventually_pure]
     constructor
     · exact fun y _hy => by simpa only [dist_self] using hε
     · exact (Metric.tendstoUniformlyOn_iff.mp ((htime r i j).mono hKW)) ε hε
 
-
-theorem solution_chartGram_mapCInf_of_time_tendsto {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+theorem solution_chartGram_mapCInf_of_time_tendsto {D : TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
     (ht : t ≤ b) (p x : M) (hx : x ∈ (extChartAt I p).source) :
     ∃ W : Set E, IsOpen W ∧ extChartAt I p x ∈ W ∧ W ⊆ (extChartAt I p).target ∧
       ∀ τ : ℕ → ℝ, (∀ n, τ n ≤ b) → Tendsto τ atTop (𝓝 t) →
       ∀ i j : Fin (Module.finrank ℝ E), MapCInfConvergenceOnCompacts W
-        (fun n => chartGramOnE (I := I) (S.base.metric (τ n)) p i j)
-        (chartGramOnE (I := I) (S.base.metric t) p i j) := by
+        (fun n => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric (τ n)) p i j)
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (S.metric t) p i j) := by
   obtain ⟨W, hW, hpW, hWt, htime⟩ :=
     solution_chartGram_jets_tendsto_on_ancient_carrier S hS hcarrier hregular ht p x hx
   refine ⟨W, hW, hpW, hWt, ?_⟩
   intro τ hτ hτt i j K hK hKW m
   apply mapCPConvergenceOn_of_tendstoUniformlyOn hW hKW
-    (fun n => ((chartGramOnE_contDiffOn (I := I) (S.base.metric (τ n)) p i j).mono hWt).of_le
+    (fun n => ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (S.metric (τ n)) p i j).mono hWt).of_le
       (by exact_mod_cast le_top))
-    (((chartGramOnE_contDiffOn (I := I) (S.base.metric t) p i j).mono hWt).of_le
+    (((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_contDiffOn (I := I) (S.metric t) p i j).mono hWt).of_le
       (by exact_mod_cast le_top))
   intro r _hr
   exact (htime r i j K hK hKW).seq_tendstoUniformlyOn τ
     (tendsto_nhdsWithin_iff.mpr ⟨hτt, Filter.Eventually.of_forall hτ⟩)
 
 end Geometry
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ClosedCover
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedCover
+
+public section
 
 noncomputable section
 

@@ -1,12 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+module
 
-/-!
-# Tangent splitting along the actual zero section
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-The derivatives of fibre inclusions and the zero section give the vertical and base tangent
-summands. Native bundle charts verify their bijectivity and continuity along continuous vectors.
--/
+public section
 
 set_option autoImplicit false
 
@@ -72,7 +69,7 @@ private theorem contMDiff_fibreInclusion (y : B) :
     ContMDiff 𝓘(ℝ, V y) (IB.prod 𝓘(ℝ, F)) ∞
       (fun v : V y => (⟨y, v⟩ : TotalSpace F V)) := by
   intro v
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_const, ?_⟩
   have he : y ∈ (trivializationAt F V y).baseSet := mem_baseSet_trivializationAt F V y
   have hf : (fun w : V y => (trivializationAt F V y ⟨y, w⟩).2) =
@@ -113,7 +110,7 @@ theorem zeroSectionVerticalDerivative_chart (b y : B) (v : V y)
   exact hval.symm
 
 omit [FiniteDimensional ℝ F] [IB.Boundaryless] in
-theorem zeroSectionDerivative_chart (b y : B) (w : TangentSpace IB y)
+private theorem zeroSectionDerivative_chart (b y : B) (w : TangentSpace IB y)
     (he : y ∈ (trivializationAt F V b).baseSet) (hc : y ∈ (chartAt HB b).source) :
     mfderiv (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, EB × F)
       (extChartAt (IB.prod 𝓘(ℝ, F)) (zeroSection F V b)) (zeroSection F V y)
@@ -173,7 +170,7 @@ theorem zeroSectionTangentSplit_chart (b y : B) (v : V y) (w : TangentSpace IB y
   exact Prod.ext (zero_add _) (add_zero _)
 
 omit [FiniteDimensional ℝ F] [IB.Boundaryless] in
-theorem zeroSectionTangentSplit_apply (b : B) (v : V b) (w : TangentSpace IB b) :
+private theorem zeroSectionTangentSplit_apply (b : B) (v : V b) (w : TangentSpace IB b) :
     zeroSectionTangentSplit (F := F) (IB := IB) (V := V) b (v, w) =
       (w, (trivializationAt F V b).continuousLinearMapAt ℝ b v) := by
   have h := zeroSectionTangentSplit_chart b b v w

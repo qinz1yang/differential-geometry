@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -39,10 +43,10 @@ theorem koszulCov_eq_warpedPairing {F : Type*} [NormedAddCommGroup F] [NormedSpa
     (hD : ∀ X Y Z, D X Y Z =
       2 * f * fp * X.1 * h Y.2 Z.2)
     (X Y Z : Real × F) :
-    MetricKoszul.koszulCov D X Y Z =
+    Geodesic.Equation.koszulCov D X Y Z =
       warpedPairing f (fun x y => h x y) (warpedConnectionDifference f fp
         (fun x y => h x y) X Y) Z := by
-  rw [MetricKoszul.koszul_cov_apply, hD X Y Z, hD Y X Z, hD Z X Y]
+  rw [Geodesic.Equation.koszul_cov_apply, hD X Y Z, hD Y X Z, hD Z X Y]
   rcases X with ⟨a, u⟩
   rcases Y with ⟨b, v⟩
   rcases Z with ⟨c, w⟩

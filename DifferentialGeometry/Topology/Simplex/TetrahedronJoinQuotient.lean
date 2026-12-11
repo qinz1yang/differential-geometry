@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.Simplex.CubeParametrization
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,49 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivativeLift
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedRange
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Perturbation
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedRange
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Perturbation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivativeLift
+import all DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivativeLift
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.MeasureTheory.Function.LpSpace.Complete
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.ProperAction.Basic
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.Instances.ZMultiples
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,20 +52,17 @@ open scoped Manifold ContDiff
 namespace AddCircle
 
 open DifferentialGeometry DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+abbrev HsPi (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (ι : Type*) (n : ℕ) := PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 (n : ℝ))
 
-private abbrev HsPi (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (ι : Type*) (n : ℕ) := PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))
-
-private def inclusionPi
+def inclusionPi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n m : ℕ} (h : n ≤ m) : HsPi g ι m →L[ℝ] HsPi g ι n :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0) (by exact_mod_cast h))
+    Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0) (by exact_mod_cast h))
 
-private def derivativePi
+def derivativePi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n m : ℕ) : HsPi g ι (n + m) →L[ℝ] HsPi g ι n :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι => iteratedParameterDerivativeHs g n m)
@@ -34,9 +73,9 @@ private theorem inclusionPi_injective
   intro x y hxy
   apply PiLp.ext
   intro i
-  exact tensorHsInclusion_injective (by exact_mod_cast h) (congrArg (fun z => z i) hxy)
+  exact Tensor.SobolevScale.Embedding.tensorHsInclusion_injective (by exact_mod_cast h) (congrArg (fun z => z i) hxy)
 
-private theorem derivativePi_comp_inclusionPi
+theorem derivativePi_comp_inclusionPi
     {ι : Type*} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n m : ℕ) :
     (derivativePi (ι := ι) g (n + 1) m).comp
@@ -65,7 +104,7 @@ private theorem exists_derivativePi_lift
       (fun _ => y) (fun _ => z) continuousOn_const continuousOn_const (by
         intro t ht i
         simpa only [derivativePi, inclusionPi, ContinuousLinearMap.piLpMap_apply,
-          tensorHsInclusion_refl_apply] using congrArg (fun v => v i) hyz)
+          Tensor.SobolevScale.Embedding.tensorHsInclusion_refl_apply] using congrArg (fun v => v i) hyz)
   have hwJ : inclusionPi g (show n + 1 + m ≤ n + 2 + m by omega) (w ()) = y :=
     hw () (Set.mem_univ ())
   refine ⟨w (), hwJ, ?_⟩
@@ -82,10 +121,10 @@ theorem exists_norm_piLp_le_max_of_iteratedParameterDerivativeHs
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ) :
     ∃ C ≥ (0 : ℝ), ∀ x : PiLp 2 (fun _ : ι =>
-        TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)),
+        Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)),
       ‖x‖ ≤ C * max
         ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
               ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ))) x‖
         ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -150,42 +189,35 @@ private theorem exists_derivativePi_timeL2_lift
   let QL := derivativePi (ι := ι) g (n + 1) m
   let K := inclusionPi (ι := ι) g (show n + 1 ≤ n + 2 by omega)
   have hcompat : ∀ᵐ t ∂timeMeasure T, ∀ i : ι,
-      tensorHsInclusion (le_refl (((n + 1 : ℕ) : ℝ)))
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (le_refl (((n + 1 : ℕ) : ℝ)))
           (iteratedParameterDerivativeHs g (n + 1) m (y t i)) =
-        tensorHsInclusion
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion
           (by exact_mod_cast (show n + 1 ≤ n + 2 by omega) :
             ((n + 1 : ℕ) : ℝ) ≤ ((n + 2 : ℕ) : ℝ)) (z t i) := by
-    have hQL := QL.coeFn_compLpL y
-    have hK := K.coeFn_compLpL z
-    change QL.compLpL 2 (timeMeasure T) y = K.compLpL 2 (timeMeasure T) z at hyz
-    rw [hyz] at hQL
-    filter_upwards [hQL, hK] with t hQt hKt
+    filter_upwards [QL.coeFn_compLpL y, K.coeFn_compLpL z] with t hQt hKt
+    have ht : QL (y t) = K (z t) :=
+      hQt.symm.trans
+        ((congrArg (fun v : timeL2 (HsPi g ι (n + 1)) T => v t) hyz).trans hKt)
     intro i
     simpa only [QL, K, derivativePi, inclusionPi, ContinuousLinearMap.piLpMap_apply,
-      tensorHsInclusion_refl_apply] using congrArg (fun v => v i) (hQt.symm.trans hKt)
+      Tensor.SobolevScale.Embedding.tensorHsInclusion_refl_apply] using congrArg (fun v => v i) ht
   obtain ⟨x, hx⟩ := exists_timeL2_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
-    g n m (σ := ((n + 1 : ℕ) : ℝ)) le_rfl y z hcompat
+    (ι := ι) g n m (T := T) (σ := ((n + 1 : ℕ) : ℝ)) le_rfl y z hcompat
   have hxJ : (inclusionPi g (show n + 1 + m ≤ n + 2 + m by omega)).compLpL
       2 (timeMeasure T) x = y := hx
   refine ⟨x, hxJ, ?_⟩
   apply inclusionPi_compLpL_injective g (show n + 1 ≤ n + 2 by omega) T
-  have hcomm := DFunLike.congr_fun (derivativePi_compLpL_inclusionPi g n m T) x
-  change (derivativePi g (n + 1) m).compLpL 2 (timeMeasure T)
-      ((inclusionPi g (show n + 1 + m ≤ n + 2 + m by omega)).compLpL
-        2 (timeMeasure T) x) =
-    (inclusionPi g (show n + 1 ≤ n + 2 by omega)).compLpL 2 (timeMeasure T)
-      ((derivativePi g (n + 2) m).compLpL 2 (timeMeasure T) x) at hcomm
-  rw [hxJ] at hcomm
-  exact hcomm.symm.trans hyz
+  exact (DFunLike.congr_fun (derivativePi_compLpL_inclusionPi g n m T) x).symm.trans
+    ((congrArg (QL.compLpL 2 (timeMeasure T)) hxJ).trans hyz)
 
 theorem exists_norm_timeL2_le_max_of_iteratedParameterDerivativeHs
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ) (T : ℝ) :
     ∃ C ≥ (0 : ℝ), ∀ x : timeL2 (PiLp 2 (fun _ : ι =>
-        TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T,
+        Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T,
       ‖x‖ ≤ C * max
         ‖(ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0)
+          Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
               ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))).compLpL
                 2 (timeMeasure T) x‖
@@ -215,13 +247,46 @@ private theorem tendsto_of_fixed_graph_estimate
   ContinuousLinearMap.tendsto_of_tendsto_apply_of_norm_le_max
     J D (fun _ : P => D) x₀ x hC hb tendsto_const_nhds hJ hD
 
+private theorem tendstoUniformlyOn_of_fixed_graph_estimate
+    {X Y Z P Q : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {l : Filter P} {s : Set Q} (J : X →L[ℝ] Y) (D : X →L[ℝ] Z)
+    (x₀ : Q → X) (x : P → Q → X) {C : ℝ} (hC : 0 ≤ C)
+    (hb : ∀ v, ‖v‖ ≤ C * max ‖J v‖ ‖D v‖)
+    (hJ : TendstoUniformlyOn (fun p q => J (x p q)) (fun q => J (x₀ q)) l s)
+    (hD : TendstoUniformlyOn (fun p q => D (x p q)) (fun q => D (x₀ q)) l s) :
+    TendstoUniformlyOn x x₀ l s := by
+  apply Metric.tendstoUniformlyOn_iff.mpr
+  intro ε hε
+  have hC1 : 0 < C + 1 := add_pos_of_nonneg_of_pos hC zero_lt_one
+  have hδ : 0 < ε / (C + 1) := div_pos hε hC1
+  filter_upwards [Metric.tendstoUniformlyOn_iff.mp hJ _ hδ,
+    Metric.tendstoUniformlyOn_iff.mp hD _ hδ] with p hp hq
+  intro q hqmem
+  have hj : ‖J (x₀ q - x p q)‖ < ε / (C + 1) := by
+    simpa only [map_sub, dist_eq_norm] using hp q hqmem
+  have hd : ‖D (x₀ q - x p q)‖ < ε / (C + 1) := by
+    simpa only [map_sub, dist_eq_norm] using hq q hqmem
+  have hmax : max ‖J (x₀ q - x p q)‖ ‖D (x₀ q - x p q)‖ < ε / (C + 1) :=
+    max_lt hj hd
+  have hnonneg : 0 ≤ max ‖J (x₀ q - x p q)‖ ‖D (x₀ q - x p q)‖ :=
+    le_trans (norm_nonneg _) (le_max_left _ _)
+  have hsmall : (C + 1) * max ‖J (x₀ q - x p q)‖ ‖D (x₀ q - x p q)‖ < ε := by
+    calc
+      _ < (C + 1) * (ε / (C + 1)) := mul_lt_mul_of_pos_left hmax hC1
+      _ = ε := mul_div_cancel₀ ε hC1.ne'
+  rw [dist_eq_norm]
+  exact (hb (x₀ q - x p q)).trans_lt
+    ((mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hnonneg).trans_lt
+      hsmall)
+
 theorem tendsto_timeL2_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
     {ι P : Type*} [Fintype ι] {l : Filter P}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ) (T : ℝ)
-    (W₀ : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T)
-    (W : P → timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T) :
+    (W₀ : timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T)
+    (W : P → timeL2 (PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ))) T) :
     let J := (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
+      Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
           ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))).compLpL 2 (timeMeasure T)
     let D := (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -238,15 +303,15 @@ theorem tendsto_timeL2_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
 theorem tendstoUniformlyOn_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
     {ι P X : Type*} [Finite ι] {l : Filter P} {s : Set X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ)
-    (W₀ : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)))
-    (W : P → X → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)))
+    (W₀ : X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)))
+    (W : P → X → PiLp 2 (fun _ : ι => Tensor.SobolevScale.TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)))
     (hJ : TendstoUniformlyOn (fun p x =>
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
             ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))) (W p x))
       (fun x => (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
+        Tensor.SobolevScale.Embedding.Inclusion.tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
             ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))) (W₀ x)) l s)
     (hD : TendstoUniformlyOn (fun p x =>
@@ -256,40 +321,11 @@ theorem tendstoUniformlyOn_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
         iteratedParameterDerivativeHs g (n + 2) m)) (W₀ x)) l s) :
     TendstoUniformlyOn W W₀ l s := by
   let _ := Fintype.ofFinite ι
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
-        ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))
-  let D := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    iteratedParameterDerivativeHs g (n + 2) m)
+  let J := inclusionPi (ι := ι) g (show n + 1 + m ≤ n + 2 + m by omega)
+  let D := derivativePi (ι := ι) g (n + 2) m
   obtain ⟨C, hC, hbound⟩ :=
     exists_norm_piLp_le_max_of_iteratedParameterDerivativeHs (ι := ι) g n m
-  change TendstoUniformlyOn (fun p x => J (W p x)) (fun x => J (W₀ x)) l s at hJ
-  change TendstoUniformlyOn (fun p x => D (W p x)) (fun x => D (W₀ x)) l s at hD
-  apply Metric.tendstoUniformlyOn_iff.mpr
-  intro ε hε
-  have hC1 : 0 < C + 1 := by linarith
-  have hδ : 0 < ε / (C + 1) := div_pos hε hC1
-  filter_upwards [Metric.tendstoUniformlyOn_iff.mp hJ _ hδ,
-    Metric.tendstoUniformlyOn_iff.mp hD _ hδ] with p hp hq
-  intro x hx
-  have hj : ‖J (W₀ x - W p x)‖ < ε / (C + 1) := by
-    simpa only [map_sub, dist_eq_norm] using hp x hx
-  have hd : ‖D (W₀ x - W p x)‖ < ε / (C + 1) := by
-    simpa only [map_sub, dist_eq_norm] using hq x hx
-  have hmax : max ‖J (W₀ x - W p x)‖ ‖D (W₀ x - W p x)‖ < ε / (C + 1) :=
-    max_lt hj hd
-  have hnonneg : 0 ≤ max ‖J (W₀ x - W p x)‖ ‖D (W₀ x - W p x)‖ :=
-    le_trans (norm_nonneg _) (le_max_left _ _)
-  have hsmall :
-      (C + 1) * max ‖J (W₀ x - W p x)‖ ‖D (W₀ x - W p x)‖ < ε := by
-    calc
-      _ < (C + 1) * (ε / (C + 1)) := mul_lt_mul_of_pos_left hmax hC1
-      _ = ε := mul_div_cancel₀ ε hC1.ne'
-  rw [dist_eq_norm]
-  exact (hbound (W₀ x - W p x)).trans_lt
-    ((mul_le_mul_of_nonneg_right (by linarith : C ≤ C + 1) hnonneg).trans_lt hsmall)
-
+  exact tendstoUniformlyOn_of_fixed_graph_estimate J D W₀ W hC hbound hJ hD
 
 end AddCircle
 

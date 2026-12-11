@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectionalConcavity
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientAlgebra
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectionalConcavity
+public import DifferentialGeometry.Analysis.Convex.SuperadditiveGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,13 +11,13 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -67,7 +70,7 @@ theorem existsUnique_intrinsicGeneralizedGradient
     apply LipschitzWith.of_dist_le_mul
     intro v w
     simpa only [Real.dist_eq, dist_eq_norm, Real.norm_eq_abs, hnorm] using hbound v w
-  obtain ⟨G, hG, huniq⟩ := existsUnique_superadditive_gradient hD hzero hsmul hadd
+  obtain ⟨G, hG, huniq⟩ := Analysis.Convex.existsUnique_superadditive_gradient hD hzero hsmul hadd
   refine ⟨G, ⟨?_, ?_⟩, ?_⟩
   · intro v
     simpa only [hinner] using hG.1 v
@@ -141,7 +144,7 @@ theorem intrinsicRightDerivative_le_gradient_norm_mul
   have hnorm (w : TangentSpace I p) : ‖w‖ = Real.sqrt (g.inner p w w) :=
     norm_eq_sqrt_real_inner w
   have hs' : ∀ w : TangentSpace I p, D w ≤ inner ℝ G w := hs
-  simpa only [hnorm] using superadditive_gradient_le_norm_mul hs' v
+  simpa only [hnorm] using Analysis.Convex.superadditive_gradient_le_norm_mul hs' v
 
 theorem intrinsicGeneralizedGradient_norm_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
@@ -220,7 +223,7 @@ theorem intrinsicGeneralizedGradient_unit_maximizer
     norm_eq_sqrt_real_inner v
   have hs' : ∀ v : TangentSpace I p, D v ≤ inner ℝ G v := hs
   have hc' : D G = ‖G‖ ^ 2 := hc.trans (real_inner_self_eq_norm_sq G)
-  simpa only [hnorm] using superadditive_gradient_unit_maximizer hsmul hs' hc' hG
+  simpa only [hnorm] using Analysis.Convex.superadditive_gradient_unit_maximizer hsmul hs' hc' hG
 
 theorem exists_minimizing_intrinsic_directional_secant
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
@@ -231,7 +234,7 @@ theorem exists_minimizing_intrinsic_directional_secant
     ∃ v : TangentSpace I p, expMapIntrinsic g hEnorm p v = q ∧
       Real.sqrt (g.inner p v v) = dist p q ∧
       F q - F p ≤ intrinsicRightDerivative g hEnorm F p v := by
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm p q (by
+  obtain ⟨v, hv, hlen⟩ := Exponential.minExp_of_ne_top g hEnorm p q (by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top p q)
   rw [← IsRiemannianManifold.out (I := I), edist_dist,
@@ -291,4 +294,4 @@ theorem intrinsicGeneralizedGradient_norm_pos_le_of_lt
     intrinsicGeneralizedGradient_norm_le g hEnorm hF hconc p⟩
   exact intrinsicGeneralizedGradient_ne_zero_of_lt g hEnorm hF hconc hpq
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

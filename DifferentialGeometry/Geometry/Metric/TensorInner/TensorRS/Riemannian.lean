@@ -1,28 +1,26 @@
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.VectorBundle.Riemannian
+module
 
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap Bornology
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Tensor
-namespace TensorRSRiemannian
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+
+
 
 open DifferentialGeometry (SmoothRiemannianMetric)
-open DifferentialGeometry.TensorMetric
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -34,46 +32,8 @@ noncomputable def loweredCompose
     (T : TensorRSModel r s ℝ E) : Tensor0SModel (r + s) ℝ E :=
   (lowerAllUpperIndices (I := I) (M := M) g r s b T).compContinuousLinearMap
     (fun _ : Fin (r + s) =>
-      DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
         (I := I) (M := M) α b)
-
-@[simp] lemma loweredCompose_apply
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
-    (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
-    loweredCompose (I := I) (M := M) g r s α b T v =
-      lowerAllUpperIndices (I := I) (M := M) g r s b T
-        (fun i =>
-          DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
-            (I := I) (M := M) α b (v i)) := by
-  unfold loweredCompose
-  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-
-lemma loweredCompose_add
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
-    (T₁ T₂ : TensorRSModel r s ℝ E) :
-    loweredCompose (I := I) (M := M) g r s α b (T₁ + T₂) =
-      loweredCompose (I := I) (M := M) g r s α b T₁ +
-        loweredCompose (I := I) (M := M) g r s α b T₂ := by
-  unfold loweredCompose
-  rw [ContinuousLinearMap.map_add]
-  rfl
-
-lemma loweredCompose_smul
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
-    (c : ℝ) (T : TensorRSModel r s ℝ E) :
-    loweredCompose (I := I) (M := M) g r s α b (c • T) =
-      c • loweredCompose (I := I) (M := M) g r s α b T := by
-  unfold loweredCompose
-  rw [ContinuousLinearMap.map_smul]
-  rfl
-
-lemma loweredCompose_zero
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
-    loweredCompose (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E) =
-      (0 : Tensor0SModel (r + s) ℝ E) := by
-  unfold loweredCompose
-  rw [ContinuousLinearMap.map_zero]
-  rfl
 
 noncomputable def chartTensorInnerPointwise
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ) (b : M)
@@ -97,7 +57,14 @@ lemma chartTensorInnerPointwise_add_left
       chartTensorInnerPointwise (I := I) (M := M) g α r s b T₁ S +
         chartTensorInnerPointwise (I := I) (M := M) g α r s b T₂ S := by
   rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply,
-    chartTensorInnerPointwise_apply, loweredCompose_add]
+    chartTensorInnerPointwise_apply]
+  have h : loweredCompose (I := I) (M := M) g r s α b (T₁ + T₂) =
+      loweredCompose (I := I) (M := M) g r s α b T₁ +
+        loweredCompose (I := I) (M := M) g r s α b T₂ := by
+    unfold loweredCompose
+    rw [ContinuousLinearMap.map_add]
+    rfl
+  rw [h]
   exact chartTensorInnerPointwise_0s_add_left
     (I := I) (M := M) g α b (r + s) _ _ _
 
@@ -108,7 +75,14 @@ lemma chartTensorInnerPointwise_add_right
       chartTensorInnerPointwise (I := I) (M := M) g α r s b T S₁ +
         chartTensorInnerPointwise (I := I) (M := M) g α r s b T S₂ := by
   rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply,
-    chartTensorInnerPointwise_apply, loweredCompose_add]
+    chartTensorInnerPointwise_apply]
+  have h : loweredCompose (I := I) (M := M) g r s α b (S₁ + S₂) =
+      loweredCompose (I := I) (M := M) g r s α b S₁ +
+        loweredCompose (I := I) (M := M) g r s α b S₂ := by
+    unfold loweredCompose
+    rw [ContinuousLinearMap.map_add]
+    rfl
+  rw [h]
   exact chartTensorInnerPointwise_0s_add_right
     (I := I) (M := M) g α b (r + s) _ _ _
 
@@ -117,8 +91,13 @@ lemma chartTensorInnerPointwise_smul_left
     (c : ℝ) (T S : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwise (I := I) (M := M) g α r s b (c • T) S =
       c * chartTensorInnerPointwise (I := I) (M := M) g α r s b T S := by
-  rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply,
-    loweredCompose_smul]
+  rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply]
+  have h : loweredCompose (I := I) (M := M) g r s α b (c • T) =
+      c • loweredCompose (I := I) (M := M) g r s α b T := by
+    unfold loweredCompose
+    rw [ContinuousLinearMap.map_smul]
+    rfl
+  rw [h]
   exact chartTensorInnerPointwise_0s_smul_left
     (I := I) (M := M) g α b (r + s) c _ _
 
@@ -127,8 +106,13 @@ lemma chartTensorInnerPointwise_smul_right
     (c : ℝ) (T S : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwise (I := I) (M := M) g α r s b T (c • S) =
       c * chartTensorInnerPointwise (I := I) (M := M) g α r s b T S := by
-  rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply,
-    loweredCompose_smul]
+  rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply]
+  have h : loweredCompose (I := I) (M := M) g r s α b (c • S) =
+      c • loweredCompose (I := I) (M := M) g r s α b S := by
+    unfold loweredCompose
+    rw [ContinuousLinearMap.map_smul]
+    rfl
+  rw [h]
   exact chartTensorInnerPointwise_0s_smul_right
     (I := I) (M := M) g α b (r + s) c _ _
 
@@ -136,7 +120,8 @@ lemma chartTensorInnerPointwise_zero_left
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ) (b : M)
     (S : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwise (I := I) (M := M) g α r s b 0 S = 0 := by
-  rw [chartTensorInnerPointwise_apply, loweredCompose_zero]
+  have hz : loweredCompose (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E) = (0 : Tensor0SModel (r + s) ℝ E) := by unfold loweredCompose; rw [ContinuousLinearMap.map_zero]; rfl
+  rw [chartTensorInnerPointwise_apply, hz]
   have h := chartTensorInnerPointwise_0s_add_left
     (I := I) (M := M) g α b (r + s) (0 : Tensor0SModel (r + s) ℝ E) 0
     (loweredCompose (I := I) (M := M) g r s α b S)
@@ -148,7 +133,8 @@ lemma chartTensorInnerPointwise_zero_right
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ) (b : M)
     (T : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwise (I := I) (M := M) g α r s b T 0 = 0 := by
-  rw [chartTensorInnerPointwise_apply, loweredCompose_zero]
+  have hz : loweredCompose (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E) = (0 : Tensor0SModel (r + s) ℝ E) := by unfold loweredCompose; rw [ContinuousLinearMap.map_zero]; rfl
+  rw [chartTensorInnerPointwise_apply, hz]
   have h := chartTensorInnerPointwise_0s_add_right
     (I := I) (M := M) g α b (r + s)
     (loweredCompose (I := I) (M := M) g r s α b T)
@@ -164,7 +150,7 @@ theorem tensorInnerPointwise_bridge_identity
     tensorInnerPointwise (I := I) (M := M) g r s b T S =
       chartTensorInnerPointwise (I := I) (M := M) g α r s b T S := by
   unfold tensorInnerPointwise chartTensorInnerPointwise loweredCompose
-  exact tensorInnerPointwise_0s_bridge_identity
+  exact Tensor0S.Coordinates.tensorInnerPointwise_0s_bridge_identity
     (I := I) (M := M) g α (r + s) hb _ _
 
 lemma chartTensorInnerPointwise_symm
@@ -196,7 +182,7 @@ theorem chartTensorInnerPointwise_continuousOn
           (loweredCompose (I := I) (M := M) g r s α b (T b))
           (loweredCompose (I := I) (M := M) g r s α b (S b)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartTensorInnerPointwise_0s_continuousOn_smooth_args
+    Tensor0S.Bundle.chartTensorInnerPointwise_0s_continuousOn_smooth_args
       (I := I) (M := M) g α (r + s)
       (fun b => loweredCompose (I := I) (M := M) g r s α b (T b))
       (fun b => loweredCompose (I := I) (M := M) g r s α b (S b)) hT hS
@@ -256,16 +242,15 @@ theorem chartLocal_continuous_inner_of_smooth_sections
         (S b))
     hTα hSα
 
-end TensorRSRiemannian
-end Tensor
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
 
 namespace TensorRSBundle
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.TensorRSRiemannian
+open DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry (SmoothRiemannianMetric)
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -276,13 +261,13 @@ theorem continuous_inner_of_smooth_sections
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T S : ∀ y : M, TensorRSSpace r s I y)
     (hT_charts : ∀ α : M, ContinuousOn
-      (fun b : M => loweredCompose (I := I) (M := M) g r s α b
+      (fun b : M => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
           (T b)))
       (trivializationAt E (TangentSpace I) α).baseSet)
     (hS_charts : ∀ α : M, ContinuousOn
-      (fun b : M => loweredCompose (I := I) (M := M) g r s α b
+      (fun b : M => DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
           (S b)))
@@ -302,7 +287,7 @@ theorem continuous_inner_of_smooth_sections
   have hOpen : IsOpen (trivializationAt E (TangentSpace I) b).baseSet :=
     (trivializationAt E (TangentSpace I) b).open_baseSet
   have hLocal :=
-    DifferentialGeometry.Tensor.TensorRSRiemannian.chartLocal_continuous_inner_of_smooth_sections
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.chartLocal_continuous_inner_of_smooth_sections
       (I := I) (M := M) g r s T S b (hT_charts b) (hS_charts b)
   exact hLocal.continuousAt (hOpen.mem_nhds hb_base)
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Estimates.GaussianSeries
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+module
+
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import DifferentialGeometry.Analysis.Estimates.GaussianSeries
+
+@[expose] public section
 
 section
 
@@ -10,7 +14,7 @@ noncomputable section
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 def gaussianShell (d : ℕ) (decay : ℝ) (k : ℕ) : ℝ :=
   (((k + 1 : ℕ) : ℝ) ^ d) *
@@ -154,14 +158,13 @@ theorem lintegral_gaussian_le_of_ball_growth {X : Type*} [PseudoMetricSpace X]
       lintegral_iUnion_le _ _
     _ ≤ ∑' k : ℕ,
         C * ENNReal.ofReal (gaussianShell d decay (N + k)) :=
-      ENNReal.tsum_le_tsum fun k =>
+      tsum_le_tsum fun k =>
         lintegral_gaussian_unitAnnulus_le μ q d N k C hdecay hball
     _ = C * gaussianTail d decay N := by
       rw [ENNReal.tsum_mul_left]
       unfold gaussianTail
       congr 1
       exact tsum_congr fun k => by rw [Nat.add_comm N k]
-
 
 theorem lintegral_gaussian_lt_top_of_exponential_ball_growth
     {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
@@ -212,7 +215,7 @@ theorem lintegral_gaussian_lt_top_of_exponential_ball_growth
         ENNReal.ofReal (Real.exp (-decay * dist q x ^ 2)) ∂μ := lintegral_iUnion_le _ _
     _ ≤ ∑' k : ℕ, C * ENNReal.ofReal (Real.exp growth) *
         ENNReal.ofReal (Real.exp (-decay * (k : ℝ) ^ 2 + growth * k)) :=
-      ENNReal.tsum_le_tsum hterm
+      tsum_le_tsum hterm
     _ = (C * ENNReal.ofReal (Real.exp growth)) *
         ∑' k : ℕ, ENNReal.ofReal (Real.exp (-decay * (k : ℝ) ^ 2 + growth * k)) :=
       ENNReal.tsum_mul_left
@@ -251,21 +254,20 @@ theorem integrable_mul_gaussian_of_exponential_ball_growth
   apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
   exact hx.trans (by simpa only [Real.norm_eq_abs] using le_abs_self K)
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 end
 
 end
 
-section
 
-namespace DifferentialGeometry.Analysis.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Estimates
 
 theorem antitone_gaussianTail_decay (d N : ℕ) :
     Antitone (fun decay : ℝ => gaussianTail d decay N) := by
   intro a b hab
   unfold gaussianTail
-  apply ENNReal.tsum_le_tsum
+  apply tsum_le_tsum
   intro k
   apply ENNReal.ofReal_le_ofReal
   unfold gaussianShell
@@ -273,6 +275,74 @@ theorem antitone_gaussianTail_decay (d N : ℕ) :
   exact Real.exp_le_exp.mpr
     (mul_le_mul_of_nonneg_right (neg_le_neg hab) (sq_nonneg _))
 
-end DifferentialGeometry.Analysis.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Estimates
+
+
+section
+
+noncomputable section
+
+open Filter MeasureTheory Set
+open scoped ENNReal Topology
+
+namespace DifferentialGeometry.Analysis.Integration.Measure
+
+
+universe u
+
+theorem exists_uniform_gaussian_tail_of_ball_growth (n : ℕ) (epsilon : ℝ≥0∞)
+    (hepsilon : 0 < epsilon) (C : ℝ≥0∞) (hC : C ≠ ⊤) {decay : ℝ} (hdecay : 0 < decay)
+    (A B : ℝ) (hA : 0 ≤ A) :
+    ∃ N : ℕ, ∀ (X : Type u) [PseudoMetricSpace X] [MeasurableSpace X]
+      (mu : Measure X) (p : X) (ell : X → ℝ),
+      (∀ r : ℝ, 1 ≤ r → mu (Metric.ball p r) ≤ C * ENNReal.ofReal (r ^ n)) →
+      (∀ x, decay * dist p x ^ 2 - B ≤ ell x) →
+      ∫⁻ x in {x | (N : ℝ) ≤ dist p x},
+          ENNReal.ofReal (A * Real.exp (-ell x)) ∂mu < epsilon := by
+  let K : ℝ≥0∞ := ENNReal.ofReal (A * Real.exp B)
+  have hK : K ≠ ⊤ := ENNReal.ofReal_ne_top
+  have hKC : K * C ≠ ⊤ := ENNReal.mul_ne_top hK hC
+  have hlim : Tendsto (fun N : ℕ => K * (C * Estimates.gaussianTail n decay N)) atTop (nhds 0) := by
+    have h := ENNReal.Tendsto.const_mul
+      (Estimates.tendsto_gaussianTail n hdecay) (Or.inr hKC)
+    simpa only [mul_zero, mul_assoc] using h
+  obtain ⟨N, hN⟩ := (hlim.eventually (Iio_mem_nhds hepsilon)).exists
+  refine ⟨N, ?_⟩
+  intro X _ _ mu p ell hball hEll
+  have hfin := Estimates.lintegral_gaussian_le_of_ball_growth (μ := mu) (q := p) (d := n)
+    (C := C) hdecay hball N
+  have htail : (Metric.ball p (N : ℝ))ᶜ = {x : X | (N : ℝ) ≤ dist p x} := by
+    ext x
+    simp only [mem_compl_iff, Metric.mem_ball, mem_ofPred_eq, not_lt]
+    rw [dist_comm]
+  rw [htail] at hfin
+  have hpoint (x : X) :
+      ENNReal.ofReal (A * Real.exp (-ell x)) ≤
+        ENNReal.ofReal (A * Real.exp B) *
+          ENNReal.ofReal (Real.exp (-decay * dist p x ^ 2)) := by
+    rw [← ENNReal.ofReal_mul (mul_nonneg hA (Real.exp_pos B).le)]
+    apply ENNReal.ofReal_le_ofReal
+    rw [mul_assoc, ← Real.exp_add]
+    apply mul_le_mul_of_nonneg_left _ hA
+    exact Real.exp_le_exp.mpr (by linarith [hEll x])
+  calc
+    (∫⁻ x in {x : X | (N : ℝ) ≤ dist p x},
+        ENNReal.ofReal (A * Real.exp (-ell x)) ∂mu) ≤
+        ∫⁻ x in {x : X | (N : ℝ) ≤ dist p x},
+          ENNReal.ofReal (A * Real.exp B) *
+            ENNReal.ofReal (Real.exp (-decay * dist p x ^ 2)) ∂mu :=
+      lintegral_mono hpoint
+    _ = ENNReal.ofReal (A * Real.exp B) *
+        ∫⁻ x in {x : X | (N : ℝ) ≤ dist p x},
+          ENNReal.ofReal (Real.exp (-decay * dist p x ^ 2)) ∂mu :=
+      lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+    _ ≤ ENNReal.ofReal (A * Real.exp B) * (C * Estimates.gaussianTail n decay N) :=
+      mul_le_mul_right hfin _
+    _ = K * (C * Estimates.gaussianTail n decay N) := rfl
+    _ < epsilon := hN
+
+end DifferentialGeometry.Analysis.Integration.Measure
+
+end
 
 end

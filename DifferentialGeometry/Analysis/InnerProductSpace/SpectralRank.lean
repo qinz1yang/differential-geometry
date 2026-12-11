@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.Matrix.Spectrum
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.Matrix.Spectrum
+
+public section
 
 set_option autoImplicit false
 
@@ -105,31 +109,26 @@ namespace Matrix
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
-private theorem rank_eq_finrank_range_toEuclideanLin
-    (A : Matrix ι ι 𝕜) :
-    A.rank = Module.finrank 𝕜 A.toEuclideanLin.range :=
-  Matrix.rank_eq_finrank_range_toLin A (PiLp.basisFun 2 𝕜 ι) (PiLp.basisFun 2 𝕜 ι)
-
 theorem PosSemidef.eigenvalues₀_of_rank_eq_one
     [Nonempty ι] {A : Matrix ι ι 𝕜} (hA : A.PosSemidef) (hrank : A.rank = 1) :
     0 < hA.isHermitian.eigenvalues₀ 0 ∧
       ∀ i : Fin (Fintype.card ι), i ≠ 0 → hA.isHermitian.eigenvalues₀ i = 0 := by
   have hpos : A.toEuclideanLin.IsPositive := Matrix.isPositive_toEuclideanLin_iff.mpr hA
   exact hpos.eigenvalues_of_finrank_range_eq_one finrank_euclideanSpace
-    ((rank_eq_finrank_range_toEuclideanLin A).symm.trans hrank)
+    ((Matrix.rank_eq_finrank_range_toLin A (PiLp.basisFun 2 𝕜 ι) (PiLp.basisFun 2 𝕜 ι)).symm.trans hrank)
 
 theorem PosSemidef.eigenvalues₀_pos_of_rank_eq_card
     {A : Matrix ι ι 𝕜} (hA : A.PosSemidef) (hrank : A.rank = Fintype.card ι)
     (i : Fin (Fintype.card ι)) : 0 < hA.isHermitian.eigenvalues₀ i := by
   have hpos : A.toEuclideanLin.IsPositive := Matrix.isPositive_toEuclideanLin_iff.mpr hA
   exact hpos.eigenvalues_pos_of_finrank_range_eq finrank_euclideanSpace
-    ((rank_eq_finrank_range_toEuclideanLin A).symm.trans hrank) i
+    ((Matrix.rank_eq_finrank_range_toLin A (PiLp.basisFun 2 𝕜 ι) (PiLp.basisFun 2 𝕜 ι)).symm.trans hrank) i
 
 theorem IsHermitian.eigenvalues₀_eq_zero_of_rank_eq_zero
     {A : Matrix ι ι 𝕜} (hA : A.IsHermitian) (hrank : A.rank = 0)
     (i : Fin (Fintype.card ι)) : hA.eigenvalues₀ i = 0 := by
   have hsym : A.toEuclideanLin.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
   exact hsym.eigenvalues_eq_zero_of_finrank_range_eq_zero finrank_euclideanSpace
-    ((rank_eq_finrank_range_toEuclideanLin A).symm.trans hrank) i
+    ((Matrix.rank_eq_finrank_range_toLin A (PiLp.basisFun 2 𝕜 ι) (PiLp.basisFun 2 𝕜 ι)).symm.trans hrank) i
 
 end Matrix

@@ -1,7 +1,30 @@
-import DifferentialGeometry.Geometry.Metric.BundleMultilinear
-import DifferentialGeometry.Geometry.Metric.ExteriorPower
-import DifferentialGeometry.Tensor.Alternating.BundleMaps
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+module
+
+public import DifferentialGeometry.Geometry.Metric.BundleMultilinear
+public import DifferentialGeometry.Geometry.Metric.ExteriorPower
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.InnerProductSpace.ExteriorPower
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,15 +38,15 @@ variable {B : Type*} [TopologicalSpace B]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-private def alternatingToMultilinear (k : ℕ) (x : B) :
+def alternatingToMultilinear (k : ℕ) (x : B) :
     (V x [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] Bundle.continuousMultilinearMap ℝ k F V x :=
   (Bundle.continuousMultilinearMap.fiberContinuousLinearEquiv (F := F) k x).symm.toContinuousLinearMap.comp
     (ContinuousAlternatingMap.toContinuousMultilinearMapCLM ℝ)
 
 def alternatingRiemannianMetric (k : ℕ) :
-    RiemannianMetric (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) where
+    RiemannianMetric (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) where
   inner x := (ContinuousLinearMap.precomp ℝ (alternatingToMultilinear V k x)).comp
-    (((multilinearRiemannianMetric V k).inner x).comp (alternatingToMultilinear V k x))
+    (((multilinearRiemannianMetric V k).inner x).comp (alternatingToMultilinear (F := F) V k x))
   symm x a b := (multilinearRiemannianMetric V k).symm x _ _
   pos x a ha := (multilinearRiemannianMetric V k).pos x _ (by
     intro h
@@ -105,16 +128,15 @@ theorem contMDiff_alternatingRiemannianMetric_inner (k : ℕ) :
     (F₄ := F [⋀^Fin k]→L[ℝ] ℝ) (F₅ := F [⋀^Fin k]→L[ℝ] ℝ)
     (U₁ := Bundle.continuousMultilinearMap ℝ k F V)
     (U₂ := Bundle.continuousMultilinearMap ℝ k F V) (U₃ := Bundle.Trivial B ℝ)
-    (U₄ := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ))
-    (U₅ := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) hi hi
+    (U₄ := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ))
+    (U₅ := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) hi hi
   exact h.congr fun x => by
     apply TotalSpace.mk_inj.mpr
-    ext a b
-    rfl
+    exact ContinuousLinearMap.ext fun a => ContinuousLinearMap.ext fun b => rfl
 
 def alternatingContMDiffRiemannianMetric (k : ℕ) :
     ContMDiffRiemannianMetric IB n (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) where
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) where
   inner := (alternatingRiemannianMetric V k).inner
   symm := (alternatingRiemannianMetric V k).symm
   pos := (alternatingRiemannianMetric V k).pos
@@ -124,6 +146,6 @@ def alternatingContMDiffRiemannianMetric (k : ℕ) :
 @[simp]
 theorem alternatingContMDiffRiemannianMetric_toRiemannianMetric (k : ℕ) :
     (alternatingContMDiffRiemannianMetric (IB := IB) (n := n) (F := F) V k).toRiemannianMetric =
-      alternatingRiemannianMetric V k := rfl
+      alternatingRiemannianMetric (F := F) V k := rfl
 
 end Bundle

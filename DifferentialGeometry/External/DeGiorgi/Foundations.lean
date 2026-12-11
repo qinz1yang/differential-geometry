@@ -1,5 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Common
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Common
+
+@[expose] public section
 
 /-!
 # Chapter 01: Foundations

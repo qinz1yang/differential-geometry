@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.MetricSpace.Contracting
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.MetricSpace.Contracting
+
+public section
 
 open scoped NNReal
 

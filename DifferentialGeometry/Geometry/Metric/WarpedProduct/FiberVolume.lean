@@ -1,22 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
+module
 
-/-!
-Scaling the two-dimensional fibre of an actual warped metric multiplies its volume by the
-square of the scale, also after the same three-dimensional immersion pullback.
--/
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Geometry.Metric.WarpedProduct
 
-open Bundle Manifold MeasureTheory
+open _root_.Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff
 
 variable {E F H G M N : Type*}
@@ -34,16 +32,16 @@ private theorem gram_det_conjugate (g h : SmoothRiemannianMetric I M)
     (p : M) {x : M} (hx : x ∈ (trivializationAt E (TangentSpace I) p).baseSet)
     (A : TangentSpace I x →ₗ[ℝ] TangentSpace I x)
     (hinner : ∀ v w, h.inner x v w = g.inner x (A v) (A w)) :
-    (Tensor.Coordinates.chartGramMatrix h p x).det =
-      A.det ^ 2 * (Tensor.Coordinates.chartGramMatrix g p x).det := by
+    (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix h p x).det =
+      A.det ^ 2 * (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g p x).det := by
   classical
-  let b := Tensor.Coordinates.chartBasisFamily (I := I) p hx
+  let b := Coordinates.Frame.chartBasisFamily (I := I) p hx
   have hmat (q : SmoothRiemannianMetric I M) :
-      Tensor.Coordinates.chartGramMatrix q p x = LinearMap.toMatrix₂ b b (q.inner x).toBilinForm :=
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix q p x = LinearMap.toMatrix₂ b b (q.inner x).toBilinForm :=
     by
       ext i j
-      simp only [Tensor.Coordinates.chartGramMatrix_apply, LinearMap.toMatrix₂_apply,
-        ContinuousLinearMap.toBilinForm_apply, b, Tensor.Coordinates.chartBasisFamily_apply]
+      simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, LinearMap.toMatrix₂_apply,
+        ContinuousLinearMap.toBilinForm_apply, b, Coordinates.Frame.chartBasisFamily_apply]
   have hb : (h.inner x).toBilinForm = (g.inner x).toBilinForm.compl₁₂ A A := by
     ext v w
     exact hinner v w
@@ -51,7 +49,7 @@ private theorem gram_det_conjugate (g h : SmoothRiemannianMetric I M)
     Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, LinearMap.det_toMatrix, ← hmat g]
   ring
 
-omit sM in
+omit hM sM in
 private theorem warped_pullback_density (hF : Module.finrank ℝ F = 2)
     (hE : Module.finrank ℝ E = 3) (h : SmoothRiemannianMetric J N)
     (w : ℝ → ℝ) (hw : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ w)
@@ -60,10 +58,10 @@ private theorem warped_pullback_density (hF : Module.finrank ℝ F = 2)
     (himm : ∀ x, Function.Injective (mfderiv I (𝓘(ℝ, ℝ).prod J) f x))
     (a : ℝ) (ha : 0 < a) (p : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) p).baseSet) :
-    chartDensity (I := I)
+    Analysis.Integration.Measure.Chart.chartDensity (I := I)
       (((euclideanMetric (E := ℝ)).warpedProduct h (fun r => a * w r)
         (contMDiff_const.mul hw) (fun r => mul_pos ha (hpos r))).pullback f hf himm) p x =
-      a ^ 2 * chartDensity (I := I)
+      a ^ 2 * Analysis.Integration.Measure.Chart.chartDensity (I := I)
         (((euclideanMetric (E := ℝ)).warpedProduct h w hw hpos).pullback f hf himm) p x := by
   let L : TangentSpace I x →ₗ[ℝ] ℝ × F :=
     (mfderiv I (𝓘(ℝ, ℝ).prod J) f x).toLinearMap
@@ -114,21 +112,21 @@ theorem volume_warped_fiber_scale_pullback (hF : Module.finrank ℝ F = 2)
     (hf : ContMDiff I (𝓘(ℝ, ℝ).prod J) ∞ f)
     (himm : ∀ x, Function.Injective (mfderiv I (𝓘(ℝ, ℝ).prod J) f x))
     (a : ℝ) (ha : 0 < a) :
-    riemannianVolumeMeasure I M
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M
       (((euclideanMetric (E := ℝ)).warpedProduct h (fun r => a * w r)
         (contMDiff_const.mul hw) (fun r => mul_pos ha (hpos r))).pullback f hf himm) =
-      ENNReal.ofReal (a ^ 2) • riemannianVolumeMeasure I M
+      ENNReal.ofReal (a ^ 2) • Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M
         (((euclideanMetric (E := ℝ)).warpedProduct h w hw hpos).pullback f hf himm) := by
   let q := ((euclideanMetric (E := ℝ)).warpedProduct h w hw hpos).pullback f hf himm
   let qa := ((euclideanMetric (E := ℝ)).warpedProduct h (fun r => a * w r)
     (contMDiff_const.mul hw) (fun r => mul_pos ha (hpos r))).pullback f hf himm
-  have hr : riemannianVolumeDensity q qa = fun x => a ^ 2 := by
+  have hr : Analysis.Integration.Measure.riemannianVolumeDensity q qa = fun x => a ^ 2 := by
     funext x
-    rw [riemannianVolumeDensity_apply_of_mem_chart_source q qa x (mem_chart_source H x)]
+    rw [Analysis.Integration.Measure.riemannianVolumeDensity_apply_of_mem_chart_source q qa x (mem_chart_source H x)]
     rw [warped_pullback_density hF hE h w hw hpos f hf himm a ha x
       (mem_chart_source H x)]
-    exact mul_div_cancel_right₀ _ (ne_of_gt (chartDensity_pos q x (mem_chart_source H x)))
-  change riemannianVolumeMeasure I M qa = _
-  rw [riemannianVolumeMeasure_eq_withDensity q qa, hr, withDensity_const]
+    exact mul_div_cancel_right₀ _ (ne_of_gt (Analysis.Integration.Measure.Chart.chartDensity_pos q x (mem_chart_source H x)))
+  change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M qa = _
+  rw [Analysis.Integration.Measure.riemannianVolumeMeasure_eq_withDensity q qa, hr, withDensity_const]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Geometry.Metric.WarpedProduct

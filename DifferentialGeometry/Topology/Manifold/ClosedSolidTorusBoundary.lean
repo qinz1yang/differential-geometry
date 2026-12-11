@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusTwist
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusTwist
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -27,11 +31,6 @@ theorem closedDiskBoundary_contMDiff : ContMDiff (𝓡 1) (𝓡∂ 2) ∞ closed
   apply (ContMDiff.iff_comp_isImmersion
     (isSmoothEmbedding_closedCell_inclusion 1).isImmersion).mpr
   exact ⟨h.continuous.subtype_mk _, h⟩
-
-theorem closedDiskBoundary_injective : Function.Injective closedDiskBoundary := by
-  intro z w h
-  apply Subtype.ext
-  exact Complex.orthonormalBasisOneI.repr.injective (congrArg Subtype.val h)
 
 theorem range_closedDiskBoundary : Set.range closedDiskBoundary = {x | ‖x.val‖ = 1} := by
   ext x
@@ -62,8 +61,12 @@ theorem closedSolidTorusBoundary_isClosedEmbedding :
     Topology.IsClosedEmbedding closedSolidTorusBoundary :=
   closedSolidTorusBoundary_contMDiff.continuous.isClosedEmbedding (by
     intro z w h
+    have hb : Function.Injective closedDiskBoundary := by
+      intro z w h
+      apply Subtype.ext
+      exact Complex.orthonormalBasisOneI.repr.injective (congrArg Subtype.val h)
     apply Prod.ext
-    · exact closedDiskBoundary_injective (congrArg Prod.fst h)
+    · exact hb (congrArg Prod.fst h)
     · exact congrArg (fun x : ClosedCell 2 × Circle => x.2) h)
 
 theorem range_closedSolidTorusBoundary :

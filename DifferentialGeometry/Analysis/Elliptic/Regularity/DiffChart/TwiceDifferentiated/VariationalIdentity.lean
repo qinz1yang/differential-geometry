@@ -1,17 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CanonicalDerivedData
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.VariationalIdentity
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.ThirdMixedPartial
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.EffectiveSource
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.ResidualMemW1p
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.TestFunctionCalculus
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.BaseLocalIntegrability
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.IntegrationByParts
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.Support
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CanonicalDerivedData
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.EffectiveSource
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.IntegrationByParts
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.TestFunctionCalculus
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -19,39 +16,580 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TwiceDifferentiatedVariationalIdentity
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated
+
+
+
+
+section SharedPreamble
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientH1LipschitzBound
-open DifferentialGeometry.Analysis.Laplacian.H1ComplWeakPartialLimit
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DiffTwiceChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DifferentiatedCrossTermIBP
-open DifferentialGeometry.Analysis.Laplacian.DifferentiatedVariationalIdentity
-open DifferentialGeometry.Analysis.Laplacian.ChosenThirdMixedPartialChartPushed
-open DifferentialGeometry.Analysis.Laplacian.DiffChartSecondOrderEffectiveSource
-open DifferentialGeometry.Analysis.Laplacian.FChartResidualMemW1p
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
+
+section TwiceDifferentiatedSupport
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+private abbrev K_α (α : M) : Set EuclN :=
+  Sobolev.Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private lemma K_α_compact (α : M) : IsCompact (K_α (I := I) (M := M) α) :=
+  Sobolev.Approximation.Density.chartImagePOUTsupport_isCompact (I := I) (M := M) α
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private lemma K_α_meas (α : M) : MeasurableSet (K_α (I := I) (M := M) α) :=
+  (K_α_compact (I := I) (M := M) α).isClosed.measurableSet
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+private lemma K_α_subset_target (α : M) :
+    K_α (I := I) (M := M) α ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
+  Sobolev.Approximation.Density.chartImagePOUTsupport_subset_target (I := I) (M := M) α
+
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma chartTarget_diff_K_α_isOpen (α : M) :
+    IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) :=
+  (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).sdiff
+    (K_α_compact (I := I) (M := M) α).isClosed
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+private lemma chartTarget_diff_K_α_subset_target (α : M) :
+    Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α ⊆
+      Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := fun _ hy => hy.1
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+lemma chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω V : Set EuclN}
+    (_hΩ : IsOpen Ω) (hV : IsOpen V) (hV_sub : V ⊆ Ω)
+    {u : EuclN → ℝ}
+    (hu : DeGiorgi.MemW1p (d := Module.finrank ℝ E) p u Ω)
+    (hu_ae_zero_V : u =ᵐ[(volume : Measure EuclN).restrict V] (fun _ => (0 : ℝ)))
+    (i : Fin (Module.finrank ℝ E)) :
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+        (d := Module.finrank ℝ E) p i u Ω
+      =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ)) := by
+  exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open (d := Module.finrank ℝ E)
+    _hΩ hV hV_sub (i := i)
+    (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem hu i)
+    (locallyIntegrableOn_of_locallyIntegrable_restrict
+      (((DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hu i).mono_measure
+        (MeasureTheory.Measure.restrict_mono_set volume hV_sub)).locallyIntegrable hp))
+    hu_ae_zero_V
+
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma chartPushed_u_h_ae_zero_off_K_α
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (u_h : H1Compl (I := I) (M := M) g) :
+    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
+        (I := I) (M := M) (chartAtlasPOU I M) α
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)
+      =ᵐ[(volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)]
+        (fun _ : EuclN => (0 : ℝ)) := by
+  have h_diff_meas : MeasurableSet
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) :=
+    (chartTarget_diff_K_α_isOpen (I := I) (M := M) α).measurableSet
+  refine (ae_restrict_iff' h_diff_meas).mpr ?_
+  refine Filter.Eventually.of_forall ?_
+  intro y hy
+  exact DifferentialGeometry.Analysis.Sobolev.Approximation.Density.chartPushed_eq_zero_off_chartImagePOUTsupport
+    (I := I) (M := M) α _ hy.1 hy.2
+
+private lemma chosenWeakPartial_chartPushed_u_h_ae_zero_off_K_α
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
+    (i : Fin (Module.finrank ℝ E)) :
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+        (d := Module.finrank ℝ E) 2 i
+        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
+          (I := I) (M := M) (chartAtlasPOU I M) α
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
+            Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
+      =ᵐ[(volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)]
+        (fun _ : EuclN => (0 : ℝ)) := by
+  have h_w1p :=
+    Regularity.DiffChart.ResidualRegularity.chartPushed_memW1p_of_laplacianDomainPow_two
+      (I := I) (M := M) g α hu_h
+  exact chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
+    (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
+    (chartTarget_diff_K_α_isOpen (I := I) (M := M) α)
+    (chartTarget_diff_K_α_subset_target (I := I) (M := M) α)
+    h_w1p (chartPushed_u_h_ae_zero_off_K_α (I := I) (M := M) g α u_h) i
+
+private lemma chosenSecond_ae_zero_off_K_α
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
+    (i l : Fin (Module.finrank ℝ E)) :
+    ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l
+      =ᵐ[(volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)]
+        (fun _ : EuclN => (0 : ℝ)) := by
+  classical
+  have hΩ_open : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  set g_i : EuclN → ℝ :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+      (d := Module.finrank ℝ E) 2 i
+      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
+        (I := I) (M := M) (chartAtlasPOU I M) α
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) with hg_i_def
+  have h_pair := Iterated.Bootstrap.laplacianDomainPow_two_h2_plus_rhs_h2 (I := I) (M := M) g hu_h
+  have h_memWkp_2 :
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
+        (d := Module.finrank ℝ E) 2 2
+        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
+          (I := I) (M := M) (chartAtlasPOU I M) α
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
+            Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := h_pair.1.1 α
+  have h_g_i_memW1p :
+      DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 g_i
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
+    have h_step := h_memWkp_2.chosenWeakPartial_mem i
+    rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
+      at h_step
+    exact h_step
+  have h_unfold : ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l =
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+        (d := Module.finrank ℝ E) 2 l g_i
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := rfl
+  rw [h_unfold]
+  have h_g_i_ae :=
+    chosenWeakPartial_chartPushed_u_h_ae_zero_off_K_α
+      (I := I) (M := M) g α hu_h i
+  exact chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
+    (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open
+    (chartTarget_diff_K_α_isOpen (I := I) (M := M) α)
+    (chartTarget_diff_K_α_subset_target (I := I) (M := M) α)
+    h_g_i_memW1p h_g_i_ae l
+
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma locallyIntegrableOn_of_locally_memLp_two_chart
+    (α : M)
+    {f : EuclN → ℝ}
+    (hf : ∀ K : Set EuclN, IsCompact K →
+      K ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α →
+      MemLp f 2 ((volume : Measure EuclN).restrict K)) :
+    LocallyIntegrableOn f
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)
+      (volume : Measure EuclN) := by
+  classical
+  intro x hx
+  have hU_open := chartTarget_diff_K_α_isOpen (I := I) (M := M) α
+  obtain ⟨r, hr_pos, hr_subset⟩ := Metric.isOpen_iff.mp hU_open x hx
+  set B : Set EuclN := Metric.closedBall x (r / 2)
+  have hB_compact : IsCompact B := isCompact_closedBall _ _
+  have hB_subset : B ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \
+      K_α (I := I) (M := M) α := by
+    intro y hy; apply hr_subset
+    rw [Metric.mem_ball]; rw [Metric.mem_closedBall] at hy; linarith [hr_pos]
+  have hB_subset_Ω : B ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
+    fun y hy => (hB_subset hy).1
+  have hf_K : MemLp f 2 ((volume : Measure EuclN).restrict B) :=
+    hf B hB_compact hB_subset_Ω
+  have hB_finite : (volume : Measure EuclN) B < ⊤ := hB_compact.measure_lt_top
+  have : IsFiniteMeasure ((volume : Measure EuclN).restrict B) := by
+    refine ⟨?_⟩
+    rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
+    exact hB_finite
+  have h_int : IntegrableOn f B (volume : Measure EuclN) :=
+    hf_K.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+  refine ⟨B, ?_, h_int⟩
+  refine Filter.mem_inf_of_left ?_
+  apply Filter.mem_of_superset (Metric.ball_mem_nhds x
+    (by linarith : 0 < r / 2))
+  exact Metric.ball_subset_closedBall
+
+private lemma chosenThird_ae_zero_off_K_α
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
+    (i l j : Fin (Module.finrank ℝ E)) :
+    ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l j y = 0 := by
+  classical
+  have hΩ_open : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hU_open := chartTarget_diff_K_α_isOpen (I := I) (M := M) α
+  have hU_sub := chartTarget_diff_K_α_subset_target (I := I) (M := M) α
+  have h_isWeak :=
+    chosenThirdMixedPartialChartPushedU_isWeakPartial
+      (I := I) (M := M) g α hu_h i l j
+  have hf_ae := chosenSecond_ae_zero_off_K_α (I := I) (M := M) g α hu_h i l
+  have hw_li : LocallyIntegrableOn
+      (chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l j)
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)
+      (volume : Measure EuclN) :=
+    locallyIntegrableOn_of_locally_memLp_two_chart (I := I) (M := M) α
+      (fun K hK hK_in =>
+        chosenThirdMixedPartialChartPushedU_locally_memLp
+          (I := I) (M := M) g α hu_h i l j hK hK_in)
+  refine DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open
+    hΩ_open hU_open hU_sub (i := j) h_isWeak hw_li ?_
+  exact hf_ae
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
+private lemma vol_restrict_chart_target_absCont_weighted (α : M)
+    (g : SmoothRiemannianMetric I M) :
+    (volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) ≪
+      (chartPulledWeightedMeasure (I := I) g α).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
+  have h_chart_meas : MeasurableSet (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
+  intro A hA
+  unfold chartPulledWeightedMeasure at hA
+  rw [show ((volume : Measure EuclN).withDensity
+      (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y))).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) =
+      ((volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)).withDensity
+        (fun y => ENNReal.ofReal (densityOnEuclid (I := I) g α y))
+    from MeasureTheory.restrict_withDensity h_chart_meas _] at hA
+  rw [MeasureTheory.withDensity_apply_eq_zero'
+    (μ := (volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
+    (f := fun y : EuclN => ENNReal.ofReal (densityOnEuclid (I := I) g α y))
+    (ENNReal.measurable_ofReal.comp_aemeasurable
+      ((ChartBilinear.densityOnEuclid_continuousOn (I := I) g α).aemeasurable h_chart_meas))] at hA
+  rw [Measure.restrict_apply' h_chart_meas]
+  rw [Measure.restrict_apply' h_chart_meas] at hA
+  refine MeasureTheory.measure_mono_null ?_ hA
+  intro y ⟨hy_A, hy_chart⟩
+  refine ⟨⟨?_, hy_A⟩, hy_chart⟩
+  have h_pos : 0 < densityOnEuclid (I := I) g α y :=
+    densityOnEuclid_pos (I := I) g α hy_chart
+  exact (ENNReal.ofReal_pos.mpr h_pos).ne'
+
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma base_u_chart_ae_zero_off_K_α
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ Operator.laplacianDomain (I := I) (M := M) g) :
+    ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
+        hu_h).uChart y = 0 := by
+  classical
+  have h_aeEq := Differentiated.uChart_ae_eq_chartPushed (I := I) (M := M) g α hu_h
+  have h_abs : (volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) ≪
+      (volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    MeasureTheory.Measure.absolutelyContinuous_of_le
+      (MeasureTheory.Measure.restrict_mono
+        (chartTarget_diff_K_α_subset_target (I := I) (M := M) α) le_rfl)
+  have h_aeEq_restrict := h_abs.ae_le h_aeEq
+  have h_diff_meas : MeasurableSet
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) :=
+    (chartTarget_diff_K_α_isOpen (I := I) (M := M) α).measurableSet
+  refine (ae_restrict_iff' h_diff_meas).mpr ?_
+  filter_upwards [(ae_restrict_iff' h_diff_meas).mp h_aeEq_restrict]
+    with y hy hy_diff
+  rw [hy hy_diff]
+  exact DifferentialGeometry.Analysis.Sobolev.Approximation.Density.chartPushed_eq_zero_off_chartImagePOUTsupport
+    (I := I) (M := M) α _ hy_diff.1 hy_diff.2
+
+
+private lemma chosenFChartDeriv_ae_zero_off_K_α
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
+    (l : Fin (Module.finrank ℝ E)) :
+    ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l y = 0 := by
+  classical
+  have hΩ_open := Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hU_open := chartTarget_diff_K_α_isOpen (I := I) (M := M) α
+  have hU_sub := chartTarget_diff_K_α_subset_target (I := I) (M := M) α
+  have h_memW1p :=
+    ResidualRegularity.base_f_chart_memW1p_from_residual_memW1p (I := I) (M := M) g α hu_h
+      (fChartResidual_memW1p (I := I) (M := M) g α hu_h)
+  have h_base_fc_ae := base_f_chart_ae_zero_off_chart_image_pou_tsupport (I := I) (M := M) g α
+    (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
+  exact chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
+    (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hU_open hU_sub
+    h_memW1p h_base_fc_ae l
+
+private lemma fChartDeriv2_ae_zero_off_K_α
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
+    (l₁ l₂ : Fin (Module.finrank ℝ E))
+    (h_chosenFChartDeriv_memW1p :
+      DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
+        (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
+    ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂ y = 0 := by
+  classical
+  have hΩ_open := Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hU_open := chartTarget_diff_K_α_isOpen (I := I) (M := M) α
+  have hU_sub := chartTarget_diff_K_α_subset_target (I := I) (M := M) α
+  have h_chosenFC_ae := chosenFChartDeriv_ae_zero_off_K_α
+    (I := I) (M := M) g α hu_h l₁
+  have h_chosen :
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+        (d := Module.finrank ℝ E) 2 l₂
+        (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)
+      =ᵐ[(volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)]
+        (fun _ : EuclN => (0 : ℝ)) :=
+    chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
+      (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hU_open hU_sub
+      h_chosenFChartDeriv_memW1p h_chosenFC_ae l₂
+  change ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+        (d := Module.finrank ℝ E) 2 l₂
+        (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) y = 0
+  exact h_chosen
+
+private lemma fChartEffectiveTwiceNumerator_ae_zero_off_K_α
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
+    (l₁ l₂ : Fin (Module.finrank ℝ E))
+    (h_chosenFChartDeriv_memW1p :
+      DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
+        (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) :
+    ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h y = 0 := by
+  classical
+  have h_uc := base_u_chart_ae_zero_off_K_α (I := I) (M := M) g α
+    (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
+  have h_fc := base_f_chart_ae_zero_off_chart_image_pou_tsupport (I := I) (M := M) g α
+    (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
+  have h_wp_each : ∀ i : Fin (Module.finrank ℝ E),
+      ∀ᵐ y ∂((volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
+        (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
+          (I := I) (M := M) g 1 hu_h)).weakPartial i y = 0 := fun i =>
+    base_weak_partial_ae_zero_off_chart_image_pou_tsupport (I := I) (M := M) g α
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
+        (I := I) (M := M) g 1 hu_h) i
+  have h_sec_each : ∀ i j : Fin (Module.finrank ℝ E),
+      ∀ᵐ y ∂((volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y = 0 := by
+    intro i j
+    exact chosenSecond_ae_zero_off_K_α (I := I) (M := M) g α hu_h i j
+  have h_third_each : ∀ i l j : Fin (Module.finrank ℝ E),
+      ∀ᵐ y ∂((volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l j y = 0 := by
+    intro i l j
+    exact chosenThird_ae_zero_off_K_α (I := I) (M := M) g α hu_h i l j
+  have h_fcDeriv : ∀ l : Fin (Module.finrank ℝ E),
+      ∀ᵐ y ∂((volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l y = 0 := fun l =>
+    chosenFChartDeriv_ae_zero_off_K_α (I := I) (M := M) g α hu_h l
+  have h_fcDeriv2 :
+      ∀ᵐ y ∂((volume : Measure EuclN).restrict
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂ y = 0 :=
+    fChartDeriv2_ae_zero_off_K_α (I := I) (M := M) g α hu_h l₁ l₂
+      h_chosenFChartDeriv_memW1p
+  have hU_meas : MeasurableSet
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) :=
+    (chartTarget_diff_K_α_isOpen (I := I) (M := M) α).measurableSet
+  have h_wp_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      ∀ i, (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
+        (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
+          (I := I) (M := M) g 1 hu_h)).weakPartial i y = 0 := by
+    rw [ae_all_iff]; exact h_wp_each
+  have h_sec_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      ∀ i j, ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y = 0 := by
+    rw [ae_all_iff]; intro i; rw [ae_all_iff]; exact h_sec_each i
+  have h_third_l1_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      ∀ i j, chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l₁ j y = 0 := by
+    rw [ae_all_iff]; intro i; rw [ae_all_iff]; intro j; exact h_third_each i l₁ j
+  have h_third_l2_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      ∀ i j, chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l₂ j y = 0 := by
+    rw [ae_all_iff]; intro i; rw [ae_all_iff]; intro j; exact h_third_each i l₂ j
+  filter_upwards [h_uc, h_fc, h_wp_all, h_sec_all, h_third_l1_all, h_third_l2_all,
+    h_fcDeriv l₁, h_fcDeriv l₂, h_fcDeriv2]
+    with y hy_uc hy_fc hy_wp hy_sec hy_third1 hy_third2 hy_fcD1 hy_fcD2 hy_fcD12
+  unfold effectiveSourceChartSecondOrderNumerator
+  have h_A1_zero :
+      (∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
+              (EuclideanSpace.single j 1) *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y) = 0 := by
+    refine Finset.sum_eq_zero ?_; intro i _
+    refine Finset.sum_eq_zero ?_; intro _ _
+    rw [hy_sec i l₁]; ring
+  have h_A2_zero :
+      (∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
+            chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l₁ j y) = 0 := by
+    refine Finset.sum_eq_zero ?_; intro i _
+    refine Finset.sum_eq_zero ?_; intro j _
+    rw [hy_third1 i j]; ring
+  have h_C1_zero :
+      (∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          (fderiv ℝ (weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂) y)
+              (EuclideanSpace.single j 1) *
+            (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
+                (I := I) (M := M) g 1 hu_h)).weakPartial i y) = 0 := by
+    refine Finset.sum_eq_zero ?_; intro i _
+    refine Finset.sum_eq_zero ?_; intro _ _
+    rw [hy_wp i]; ring
+  have h_C2_zero :
+      (∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y) = 0 := by
+    refine Finset.sum_eq_zero ?_; intro i _
+    refine Finset.sum_eq_zero ?_; intro j _
+    rw [hy_sec i j]; ring
+  have h_C3_zero :
+      (∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
+              (EuclideanSpace.single j 1) *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y) = 0 := by
+    refine Finset.sum_eq_zero ?_; intro i _
+    refine Finset.sum_eq_zero ?_; intro _ _
+    rw [hy_sec i l₂]; ring
+  have h_C4_zero :
+      (∑ i : Fin (Module.finrank ℝ E),
+        ∑ j : Fin (Module.finrank ℝ E),
+          weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
+            chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l₂ j y) = 0 := by
+    refine Finset.sum_eq_zero ?_; intro i _
+    refine Finset.sum_eq_zero ?_; intro j _
+    rw [hy_third2 i j]; ring
+  rw [h_A1_zero, h_A2_zero, h_C1_zero, h_C2_zero, h_C3_zero, h_C4_zero,
+      hy_wp l₁, hy_wp l₂, hy_fcD1, hy_fcD2, hy_fcD12, hy_uc, hy_fc]
+  ring
+
+lemma integral_fChartEffectiveTwiceNumerator_eq_integral_density_fChartEffectiveTwice
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
+    (l₁ l₂ : Fin (Module.finrank ℝ E))
+    (h_chosenFChartDeriv_memW1p :
+      DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
+        (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
+    (ψ : EuclN → ℝ) :
+    ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
+        effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y
+        ∂(volume : Measure EuclN) =
+      ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
+        densityOnEuclid (I := I) g α y *
+          effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y
+        ∂(volume : Measure EuclN) := by
+  classical
+  set Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
+  have hΩ_meas : MeasurableSet Ω :=
+    (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
+  have hU_meas : MeasurableSet (Ω \ K_α (I := I) (M := M) α) :=
+    hΩ_meas.diff (K_α_meas (I := I) (M := M) α)
+  have h_ae_eq : (fun y : EuclN =>
+      effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y) =ᵐ[
+      (volume : Measure EuclN).restrict Ω]
+      (fun y : EuclN => densityOnEuclid (I := I) g α y *
+        effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y) := by
+    have h_numer_off := fChartEffectiveTwiceNumerator_ae_zero_off_K_α
+      (I := I) (M := M) g α hu_h l₁ l₂ h_chosenFChartDeriv_memW1p
+    refine (ae_restrict_iff' hΩ_meas).mpr ?_
+    have h_off_vol : ∀ᵐ y ∂(volume : Measure EuclN),
+        y ∈ Ω \ K_α (I := I) (M := M) α →
+        effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h y = 0 := by
+      rw [← ae_restrict_iff' hU_meas]; exact h_numer_off
+    filter_upwards [h_off_vol] with y hy hy_Ω
+    by_cases hy_K : y ∈ K_α (I := I) (M := M) α
+    · have h_pt := density_mul_fChartEffectiveTwice_eq_indicator_numerator
+        (I := I) (M := M) g α l₁ l₂ hu_h y hy_Ω
+      rw [Set.indicator_of_mem hy_K] at h_pt
+      rw [h_pt]
+    · have hy_diff : y ∈ Ω \ K_α (I := I) (M := M) α := ⟨hy_Ω, hy_K⟩
+      have h_pt := density_mul_fChartEffectiveTwice_eq_indicator_numerator
+        (I := I) (M := M) g α l₁ l₂ hu_h y hy_Ω
+      rw [Set.indicator_of_notMem hy_K] at h_pt
+      rw [hy hy_diff]
+      have h_rhs_zero :
+          densityOnEuclid (I := I) g α y *
+          effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y = 0 := by
+        rw [show densityOnEuclid (I := I) g α y *
+            effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y =
+            (densityOnEuclid (I := I) g α y *
+              effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h y) * ψ y from rfl]
+        rw [h_pt]; ring
+      linarith
+  exact MeasureTheory.integral_congr_ae h_ae_eq
+
+end TwiceDifferentiatedSupport
+
+section TwiceDifferentiatedVariationalIdentityHost
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+open DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
@@ -181,10 +719,11 @@ private lemma integral_add_thirteen {α : Type*} [MeasurableSpace α]
     MeasureTheory.integral_add hs2 h3,
     MeasureTheory.integral_add h1 h2]
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma numerator_secondOrder_decomp
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {ψ : EuclN → ℝ}
     (Ω K : Set EuclN)
@@ -195,16 +734,16 @@ private lemma numerator_secondOrder_decomp
     (hΩ_open : IsOpen Ω)
     (h_base_wp_int : ∀ i : Fin (Module.finrank ℝ E),
       IntegrableOn ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-      (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).weakPartial i) K
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).weakPartial i) K
         (volume : Measure EuclN))
     (h_base_uc_int : IntegrableOn (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-      (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).uChart K
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).uChart K
         (volume : Measure EuclN))
     (h_base_fc_int : IntegrableOn (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-      (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).fChart K
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).fChart K
         (volume : Measure EuclN))
     (h_chosenFChartDeriv_int : ∀ l : Fin (Module.finrank ℝ E),
-      IntegrableOn (chosenFChartDeriv (I := I) (M := M) g α hu_h l)
+      IntegrableOn (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l)
         K (volume : Measure EuclN))
     (h_fChartDeriv2_int :
       IntegrableOn (fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂)
@@ -218,17 +757,17 @@ private lemma numerator_secondOrder_decomp
       Integrable (fun y => (fderiv ℝ (weightedInvGramSecondDerivOnEuclid
             (I := I) g α i j l₁ l₂) y) (EuclideanSpace.single j 1) *
           (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-      (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).weakPartial i y
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).weakPartial i y
         * ψ y)
         ((volume : Measure EuclN).restrict Ω))
     (h_int_C2_pair : ∀ i j,
       Integrable (fun y => weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y)
+          ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y)
         ((volume : Measure EuclN).restrict Ω))
     (h_int_C3_pair : ∀ i j,
       Integrable (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid
             (I := I) g α i j l₁) y) (EuclideanSpace.single j 1) *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y)
+          ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y)
         ((volume : Measure EuclN).restrict Ω))
     (h_int_C4_pair : ∀ i j,
       Integrable (fun y => weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
@@ -237,7 +776,7 @@ private lemma numerator_secondOrder_decomp
     (h_int_X1_named : ∀ i j,
       Integrable (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid
             (I := I) g α i j l₂) y) (EuclideanSpace.single j 1) *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y * ψ y)
+          ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y * ψ y)
         ((volume : Measure EuclN).restrict Ω))
     (h_int_X2_named : ∀ i j,
       Integrable (fun y => weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
@@ -250,7 +789,7 @@ private lemma numerator_secondOrder_decomp
             ∫ y in Ω,
               (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
                 (EuclideanSpace.single j 1) *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
               ψ y
               ∂(volume : Measure EuclN)) +
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
@@ -262,11 +801,11 @@ private lemma numerator_secondOrder_decomp
          ∫ y in Ω,
             (fderiv ℝ (densityOnEuclid (I := I) g α) y) (EuclideanSpace.single l₂ 1) *
             (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1
                 hu_h)).weakPartial l₁ y * ψ y ∂(volume : Measure EuclN)) +
      ∫ y in Ω,
      (fderiv ℝ (densityOnEuclid (I := I) g α) y) (EuclideanSpace.single l₂ 1) *
-     chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
+     ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
      ∂(volume : Measure EuclN) +
      ∫ y in Ω, densityOnEuclid (I := I) g α y *
      fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂ y * ψ y
@@ -276,18 +815,18 @@ private lemma numerator_secondOrder_decomp
               (fderiv ℝ (weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂) y)
                 (EuclideanSpace.single j 1) *
               (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1
                 hu_h)).weakPartial i y * ψ y
               ∂(volume : Measure EuclN)) +
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∫ y in Ω, weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y
               ∂(volume : Measure EuclN)) +
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∫ y in Ω,
               (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
                 (EuclideanSpace.single j 1) *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y
               ∂(volume : Measure EuclN)) +
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
@@ -297,24 +836,24 @@ private lemma numerator_secondOrder_decomp
          ∫ y in Ω,
             (fderiv ℝ (densityDerivOnEuclid (I := I) g α l₁) y) (EuclideanSpace.single l₂ 1) *
             (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).uChart y
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).uChart y
                 * ψ y ∂(volume : Measure EuclN)) +
       (-
          ∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y *
             (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-              (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1
+              (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1
                 hu_h)).weakPartial l₂ y * ψ y ∂(volume : Measure EuclN)) +
      ∫ y in Ω,
      (fderiv ℝ (densityDerivOnEuclid (I := I) g α l₁) y) (EuclideanSpace.single l₂ 1) *
      (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-       (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).fChart y * ψ y
+       (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)).fChart y * ψ y
          ∂(volume : Measure EuclN) +
      ∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y *
-     chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
+     ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
      ∂(volume : Measure EuclN) := by
   let D_base : ChartBilinearH1ComplData (I := I) (M := M) g α :=
     chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-      (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
   let I_num : ℝ := ∫ y in Ω,
     effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y
     ∂(volume : Measure EuclN)
@@ -322,7 +861,7 @@ private lemma numerator_secondOrder_decomp
     ∫ y in Ω,
       (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
         (EuclideanSpace.single j 1) *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
       ψ y
       ∂(volume : Measure EuclN)
   let X2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
@@ -335,7 +874,7 @@ private lemma numerator_secondOrder_decomp
     D_base.weakPartial l₁ y * ψ y ∂(volume : Measure EuclN)
   let N_B1 : ℝ := ∫ y in Ω,
     (fderiv ℝ (densityOnEuclid (I := I) g α) y) (EuclideanSpace.single l₂ 1) *
-    chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
+    ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
     ∂(volume : Measure EuclN)
   let N_B2 : ℝ := ∫ y in Ω, densityOnEuclid (I := I) g α y *
     fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂ y * ψ y
@@ -348,13 +887,13 @@ private lemma numerator_secondOrder_decomp
       ∂(volume : Measure EuclN)
   let C2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
     ∫ y in Ω, weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y
       ∂(volume : Measure EuclN)
   let C3 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
     ∫ y in Ω,
       (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
         (EuclideanSpace.single j 1) *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y
       ∂(volume : Measure EuclN)
   let C4 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
     ∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
@@ -369,7 +908,7 @@ private lemma numerator_secondOrder_decomp
     (fderiv ℝ (densityDerivOnEuclid (I := I) g α l₁) y) (EuclideanSpace.single l₂ 1) *
     D_base.fChart y * ψ y ∂(volume : Measure EuclN)
   let N_E2 : ℝ := ∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y *
-    chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
+    ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
     ∂(volume : Measure EuclN)
   classical
   change (∫ y in Ω,
@@ -381,7 +920,7 @@ private lemma numerator_secondOrder_decomp
         ∑ j : Fin (Module.finrank ℝ E),
           (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
               (EuclideanSpace.single j 1) *
-            chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
             ψ y) +
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
@@ -392,7 +931,7 @@ private lemma numerator_secondOrder_decomp
       (- (densityDerivOnEuclid (I := I) g α l₂ y *
             D_base.weakPartial l₁ y * ψ y)) +
       densityDerivOnEuclid (I := I) g α l₂ y *
-        chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y +
+        ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y +
       densityOnEuclid (I := I) g α y *
         fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂ y * ψ y +
       (∑ i : Fin (Module.finrank ℝ E),
@@ -403,13 +942,13 @@ private lemma numerator_secondOrder_decomp
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-            chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y *
             ψ y) +
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
               (EuclideanSpace.single j 1) *
-            chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
             ψ y) +
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
@@ -423,7 +962,7 @@ private lemma numerator_secondOrder_decomp
             D_base.weakPartial l₂ y * ψ y)) +
       densitySecondDerivOnEuclid (I := I) g α l₁ l₂ y * D_base.fChart y * ψ y +
       densityDerivOnEuclid (I := I) g α l₁ y *
-        chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y := by
+        ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y := by
     intro y
     unfold effectiveSourceChartSecondOrderNumerator
     simp only [add_mul, sub_mul, Finset.sum_mul]
@@ -433,7 +972,7 @@ private lemma numerator_secondOrder_decomp
     ∑ j : Fin (Module.finrank ℝ E),
       (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
           (EuclideanSpace.single j 1) *
-        chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+        ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
         ψ y
   let int_A2 : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
@@ -445,7 +984,7 @@ private lemma numerator_secondOrder_decomp
         D_base.weakPartial l₁ y * ψ y)
   let int_B1 : EuclN → ℝ := fun y =>
     densityDerivOnEuclid (I := I) g α l₂ y *
-      chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
+      ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
   let int_B2 : EuclN → ℝ := fun y =>
     densityOnEuclid (I := I) g α y *
       fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂ y * ψ y
@@ -457,13 +996,13 @@ private lemma numerator_secondOrder_decomp
   let int_C2 : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
       weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-        chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y *
+        ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y *
         ψ y
   let int_C3 : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
       (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
           (EuclideanSpace.single j 1) *
-        chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
+        ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
         ψ y
   let int_C4 : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
@@ -481,7 +1020,7 @@ private lemma numerator_secondOrder_decomp
       D_base.fChart y * ψ y
   let int_E2 : EuclN → ℝ := fun y =>
     densityDerivOnEuclid (I := I) g α l₁ y *
-      chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
+      ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
   have hint_A1 : Integrable int_A1 ((volume : Measure EuclN).restrict Ω) :=
     integrable_finsetSum _ (fun i _ =>
       integrable_finsetSum _ (fun j _ => h_int_X1_named i j))
@@ -524,7 +1063,7 @@ private lemma numerator_secondOrder_decomp
           ∑ j : Fin (Module.finrank ℝ E),
             (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
                 (EuclideanSpace.single j 1) *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
               ψ y
         ∂(volume : Measure EuclN)) =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -583,7 +1122,7 @@ private lemma numerator_secondOrder_decomp
         ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
             weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y *
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y *
               ψ y
         ∂(volume : Measure EuclN)) =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -600,7 +1139,7 @@ private lemma numerator_secondOrder_decomp
           ∑ j : Fin (Module.finrank ℝ E),
             (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
                 (EuclideanSpace.single j 1) *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
               ψ y
         ∂(volume : Measure EuclN)) =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -643,49 +1182,61 @@ private lemma numerator_secondOrder_decomp
   rw [h_int_split, eq_intA1, eq_intA2, eq_intA3, eq_intB1, eq_intB2,
     eq_intC1, eq_intC2, eq_intC3, eq_intC4, eq_intD1, eq_intD2, eq_intE1, eq_intE2]
 
+private lemma sum_sum_neg_add {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (f g : ι → κ → ℝ) :
+    (∑ i, ∑ j, -(f i j + g i j)) = -((∑ i, ∑ j, f i j) + (∑ i, ∑ j, g i j)) := by
+  simp only [Finset.sum_neg_distrib, Finset.sum_add_distrib]
+
+private lemma integral_sum_sum {α ι κ : Type*} [MeasurableSpace α]
+    [Fintype ι] [Fintype κ] {μ : Measure α} (f : ι → κ → α → ℝ)
+    (hf : ∀ i j, Integrable (f i j) μ) :
+    (∫ y, ∑ i, ∑ j, f i j y ∂μ) = ∑ i, ∑ j, ∫ y, f i j y ∂μ := by
+  rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hf i j))]
+  exact Finset.sum_congr rfl (fun i _ => integral_finsetSum _ (fun j _ => hf i j))
+
 theorem twice_differentiated_variational_identity_holds
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hu_h : u_h ∈ Iterated.laplacianDomainPow (I := I) (M := M) g 2)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     (h_chosenFChartDeriv_memW1p :
       DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
-        (chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
-        (chartTargetEuclid (I := I) (M := M) α))
+        (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁)
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
     {ψ : EuclN → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           weightedInvGramOnEuclid (I := I) g α i j y *
             chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l₁ l₂ y *
             (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
       ∂(volume : Measure EuclN))
-    + (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    + (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l₁ l₂ y * ψ y
+          ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l₁ l₂ y * ψ y
         ∂(volume : Measure EuclN)) =
-    ∫ y in chartTargetEuclid (I := I) (M := M) α,
+    ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y *
         effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y
       ∂(volume : Measure EuclN) := by
   classical
-  let Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  let Ω : Set EuclN := Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
+  have hΩ_open : IsOpen Ω := Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   let D_base := chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M)
-    g α (laplacianDomainPow_succ_subset_laplacianDomain
+    g α (Iterated.laplacianDomainPow_succ_subset_laplacianDomain
       (I := I) (M := M) g 1 hu_h)
   have h_base_f_chart_memW1p :=
-    base_f_chart_memW1p_from_residual_memW1p (I := I) (M := M) g α hu_h
+    ResidualRegularity.base_f_chart_memW1p_from_residual_memW1p (I := I) (M := M) g α hu_h
       (fChartResidual_memW1p (I := I) (M := M) g α hu_h)
   let ψl₂ : EuclN → ℝ := fun y => (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1)
   have hψl₂_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl₂ :=
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l₂
+    Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l₂
   have hψl₂_cs : HasCompactSupport ψl₂ :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l₂
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l₂ 1)
   have hψl₂_support : tsupport ψl₂ ⊆ Ω :=
-    (tsupport_fderiv_apply_single_subset ψ l₂).trans hψ_support
+    (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.tsupport_fderiv_apply_single_subset ψ l₂).trans hψ_support
   have h_once := differentiated_variational_identity_holds
     (I := I) (M := M) g α hu_h l₁ hψl₂_smooth hψl₂_cs hψl₂_support
   have h_schwarz_A1 : ∀ y : EuclN, ∀ i j : Fin (Module.finrank ℝ E),
@@ -695,90 +1246,35 @@ theorem twice_differentiated_variational_identity_holds
     intro y _ j
     change (fderiv ℝ (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single l₂ 1)) y)
         (EuclideanSpace.single j 1) = _
-    exact fderiv_apply_single_swap (ψ := ψ) hψ_smooth y j l₂
+    exact Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.fderiv_apply_single_swap (ψ := ψ) hψ_smooth y j l₂
   let ψj : Fin (Module.finrank ℝ E) → EuclN → ℝ :=
     fun j y => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
   have hψj_smooth : ∀ j, ContDiff ℝ (⊤ : ℕ∞) (ψj j) := fun j =>
-    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
+    Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψj_cs : ∀ j, HasCompactSupport (ψj j) := fun j =>
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   have hψj_support : ∀ j, tsupport (ψj j) ⊆ Ω := fun j =>
-    (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
+    (Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_aij_contDiffOn : ∀ i j : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ (⊤ : ℕ∞) (weightedInvGramOnEuclid (I := I) g α i j) Ω :=
     fun i j => weightedInvGramOnEuclid_contDiffOn (I := I) g α i j
-  have h_pair_A1 : ∀ i j : Fin (Module.finrank ℝ E),
-      (∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-          (fderiv ℝ (ψj j) y) (EuclideanSpace.single l₂ 1)
-          ∂(volume : Measure EuclN))
-        = -((∫ y in Ω,
-              (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
-                (EuclideanSpace.single l₂ 1) *
-                chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-                ψj j y
-              ∂(volume : Measure EuclN))
-          + (∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
-                chosenThirdMixedPartialChartPushedU
-                  (I := I) (M := M) g α u_h i l₁ l₂ y *
-                ψj j y
-              ∂(volume : Measure EuclN))) := fun i j =>
-    per_pair_ibp_chosenSecond (I := I) (M := M) g α hu_h i l₁ l₂
+  have h_pair_A1 := fun (i j : Fin (Module.finrank ℝ E)) =>
+    cross_derivative_term_ibp_second_order_single (I := I) (M := M) g α hu_h i l₁ l₂
       (h_aij_contDiffOn i j) (hψj_smooth j) (hψj_cs j) (hψj_support j)
   have h_daij_contDiffOn : ∀ i j : Fin (Module.finrank ℝ E),
       ContDiffOn ℝ (⊤ : ℕ∞)
         (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) Ω :=
     fun i j => weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α i j l₂
-  have h_pair_A1_inner : ∀ i j : Fin (Module.finrank ℝ E),
-      (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-          ∂(volume : Measure EuclN))
-        = -((∫ y in Ω,
-              (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
-                (EuclideanSpace.single j 1) *
-                chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-                ψ y
-              ∂(volume : Measure EuclN))
-          + (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
-                chosenThirdMixedPartialChartPushedU
-                  (I := I) (M := M) g α u_h i l₁ j y *
-                ψ y
-              ∂(volume : Measure EuclN))) := fun i j =>
-    per_pair_ibp_chosenSecond (I := I) (M := M) g α hu_h i l₁ j
+  have h_pair_A1_inner := fun (i j : Fin (Module.finrank ℝ E)) =>
+    cross_derivative_term_ibp_second_order_single (I := I) (M := M) g α hu_h i l₁ j
       (h_daij_contDiffOn i j) hψ_smooth hψ_cs hψ_support
   have h_density_contDiffOn : ContDiffOn ℝ (⊤ : ℕ∞)
       (densityOnEuclid (I := I) g α) Ω :=
     densityOnEuclid_contDiffOn (I := I) g α
-  have h_A2 :
-      (∫ y in Ω, densityOnEuclid (I := I) g α y *
-          D_base.weakPartial l₁ y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1)
-          ∂(volume : Measure EuclN))
-        = -((∫ y in Ω,
-              (fderiv ℝ (densityOnEuclid (I := I) g α) y)
-                (EuclideanSpace.single l₂ 1) *
-                D_base.weakPartial l₁ y * ψ y
-              ∂(volume : Measure EuclN))
-          + (∫ y in Ω, densityOnEuclid (I := I) g α y *
-                chosenSecondPartialChartPushedU
-                  (I := I) (M := M) g α u_h l₁ l₂ y * ψ y
-              ∂(volume : Measure EuclN))) :=
+  have h_A2 :=
     per_pair_ibp_base_weak_partial (I := I) (M := M) g α hu_h l₁ l₂
       h_density_contDiffOn hψ_smooth hψ_cs hψ_support
-  have h_B :
-      (∫ y in Ω, densityOnEuclid (I := I) g α y *
-          chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1)
-          ∂(volume : Measure EuclN))
-        = -((∫ y in Ω,
-              (fderiv ℝ (densityOnEuclid (I := I) g α) y)
-                (EuclideanSpace.single l₂ 1) *
-                chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
-              ∂(volume : Measure EuclN))
-          + (∫ y in Ω, densityOnEuclid (I := I) g α y *
-                fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂ y * ψ y
-              ∂(volume : Measure EuclN))) :=
+  have h_B :=
     per_pair_ibp_chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ l₂
       h_chosenFChartDeriv_memW1p h_density_contDiffOn
       hψ_smooth hψ_cs hψ_support
@@ -786,67 +1282,27 @@ theorem twice_differentiated_variational_identity_holds
       ContDiffOn ℝ (⊤ : ℕ∞)
         (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) Ω :=
     fun i j => weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α i j l₁
-  have h_pair_C : ∀ i j : Fin (Module.finrank ℝ E),
-      (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-          D_base.weakPartial i y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1)
-          ∂(volume : Measure EuclN))
-        = -((∫ y in Ω,
-              (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
-                (EuclideanSpace.single l₂ 1) *
-                D_base.weakPartial i y * ψ y
-              ∂(volume : Measure EuclN))
-          + (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-                chosenSecondPartialChartPushedU
-                  (I := I) (M := M) g α u_h i l₂ y * ψ y
-              ∂(volume : Measure EuclN))) := fun i j =>
-    per_pair_ibp_base_weak_partial (I := I) (M := M) g α hu_h i l₂
-      (h_daij_l₁_contDiffOn i j) hψ_smooth hψ_cs hψ_support
   have h_dc_l₁_contDiffOn :
       ContDiffOn ℝ (⊤ : ℕ∞) (densityDerivOnEuclid (I := I) g α l₁) Ω :=
     densityDerivOnEuclid_contDiffOn (I := I) g α l₁
-  have h_D :
-      (∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y *
-          D_base.uChart y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1)
-          ∂(volume : Measure EuclN))
-        = -((∫ y in Ω,
-              (fderiv ℝ (densityDerivOnEuclid (I := I) g α l₁) y)
-                (EuclideanSpace.single l₂ 1) *
-                D_base.uChart y * ψ y
-              ∂(volume : Measure EuclN))
-          + (∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y *
-                D_base.weakPartial l₂ y * ψ y
-              ∂(volume : Measure EuclN))) :=
+  have h_D :=
     per_pair_ibp_base_u_chart (I := I) (M := M) g α hu_h l₂
       h_dc_l₁_contDiffOn hψ_smooth hψ_cs hψ_support
-  have h_E :
-      (∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y *
-          D_base.fChart y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1)
-          ∂(volume : Measure EuclN))
-        = -((∫ y in Ω,
-              (fderiv ℝ (densityDerivOnEuclid (I := I) g α l₁) y)
-                (EuclideanSpace.single l₂ 1) *
-                D_base.fChart y * ψ y
-              ∂(volume : Measure EuclN))
-          + (∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y *
-                chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
-              ∂(volume : Measure EuclN))) :=
+  have h_E :=
     per_pair_ibp_base_f_chart (I := I) (M := M) g α hu_h l₂
       h_dc_l₁_contDiffOn hψ_smooth hψ_cs hψ_support
   have hA1_Schwarz : (∫ y in Ω,
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           weightedInvGramOnEuclid (I := I) g α i j y *
-            chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
             (fderiv ℝ ψl₂ y) (EuclideanSpace.single j 1))
       ∂(volume : Measure EuclN)) =
       (∫ y in Ω,
         (∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
             weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
               (fderiv ℝ (ψj j) y) (EuclideanSpace.single l₂ 1))
         ∂(volume : Measure EuclN)) := by
     refine setIntegral_congr_fun hΩ_open.measurableSet (fun y _ => ?_)
@@ -886,11 +1342,6 @@ theorem twice_differentiated_variational_identity_holds
       Continuous (fun y : EuclN => (fderiv ℝ (ψj j) y) (EuclideanSpace.single k 1)) :=
     fun j k => ((hψj_smooth j).continuous_fderiv (by simp)).clm_apply
       continuous_const
-  have hψ_fderiv_cont : ∀ j : Fin (Module.finrank ℝ E),
-      Continuous (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
-    fun j => (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-  have h_fderiv_zero_outside_K_ψ : ∀ z ∉ K, fderiv ℝ ψ z = 0 :=
-    fun z hz => fderiv_zero_outside_tsupport ψ z hz
   have h_fderiv_zero_outside_K_ψj : ∀ j, ∀ z ∉ K, fderiv ℝ (ψj j) z = 0 :=
     fun j z hz => fderiv_partial_zero_outside_tsupport (ψ := ψ) z hz j
   have h_aij_cont_on : ∀ i j, ContinuousOn (weightedInvGramOnEuclid
@@ -902,19 +1353,6 @@ theorem twice_differentiated_variational_identity_holds
   have h_daij_l₁_cont_on : ∀ i j, ContinuousOn (weightedInvGramDerivOnEuclid
       (I := I) g α i j l₁) Ω :=
     fun i j => (h_daij_l₁_contDiffOn i j).continuousOn
-  have h_aij_fderiv_l₂_cont_on : ∀ i j, ContinuousOn (fun y =>
-      (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
-        (EuclideanSpace.single l₂ 1)) Ω := fun i j => by
-    change ContinuousOn (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) Ω
-    exact h_daij_cont_on i j
-  have h_daij_l₂_fderiv_j_cont_on : ∀ i j, ContinuousOn (fun y =>
-      (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
-        (EuclideanSpace.single j 1)) Ω := fun i j =>
-    weightedInvGramSecondDerivOnEuclid_continuousOn (I := I) g α i j l₂ j
-  have h_daij_l₁_fderiv_l₂_cont_on : ∀ i j, ContinuousOn (fun y =>
-      (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
-        (EuclideanSpace.single l₂ 1)) Ω := fun i j =>
-    weightedInvGramSecondDerivOnEuclid_continuousOn (I := I) g α i j l₁ l₂
   have integrable_triple :
       ∀ {a : EuclN → ℝ} (ha_cont_on : ContinuousOn a Ω)
         {u : EuclN → ℝ} (hu_int : IntegrableOn u K (volume : Measure EuclN))
@@ -925,25 +1363,20 @@ theorem twice_differentiated_variational_identity_holds
     intro a ha_cont_on u hu_int h₁ hh₁_cont hh₁_support
     exact integrable_mul_triple_of_tsupport hΩ_open hK_in hK_compact
       (isClosed_tsupport ψ) hK_meas ha_cont_on hu_int hh₁_cont hh₁_support
-  have h_chosenSecond_int : ∀ i l : Fin (Module.finrank ℝ E),
-      IntegrableOn (chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l)
-        K (volume : Measure EuclN) :=
-    fun i l => (chosenSecondPartialChartPushedU_locally_memLp
+  have h_chosenSecond_int :=
+    fun (i l : Fin (Module.finrank ℝ E)) => (ResidualRegularity.chosenSecondPartialChartPushedU_locally_memLp
       (I := I) (M := M) g α hu_h i l hK_compact hK_in).integrable
       (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_chosenThird_int : ∀ i l j : Fin (Module.finrank ℝ E),
-      IntegrableOn (chosenThirdMixedPartialChartPushedU
-        (I := I) (M := M) g α u_h i l j) K (volume : Measure EuclN) :=
-    fun i l j => (chosenThirdMixedPartialChartPushedU_locally_memLp
+  have h_chosenThird_int :=
+    fun (i l j : Fin (Module.finrank ℝ E)) => (chosenThirdMixedPartialChartPushedU_locally_memLp
       (I := I) (M := M) g α hu_h i l j hK_compact hK_in).integrable
       (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_base_wp_int : ∀ i : Fin (Module.finrank ℝ E),
-      IntegrableOn (D_base.weakPartial i) K (volume : Measure EuclN) :=
-    fun i => (D_base.weak_partial_locally_memLp i K hK_compact hK_in).integrable
+  have h_base_wp_int :=
+    fun (i : Fin (Module.finrank ℝ E)) => (D_base.weak_partial_locally_memLp i K hK_compact hK_in).integrable
       (by norm_num : (1 : ℝ≥0∞) ≤ 2)
   have h_int_A1_pair : ∀ i j,
       Integrable (fun y => weightedInvGramOnEuclid (I := I) g α i j y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+          ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
           (fderiv ℝ (ψj j) y) (EuclideanSpace.single l₂ 1))
         ((volume : Measure EuclN).restrict Ω) := fun i j => by
     let h₁ : EuclN → ℝ := fun y =>
@@ -956,22 +1389,6 @@ theorem twice_differentiated_variational_identity_holds
         rw [h_fderiv_zero_outside_K_ψj j y hy_notin]; simp
       exact hy this
     exact integrable_triple (h_aij_cont_on i j) (h_chosenSecond_int i l₁)
-      hh₁_cont hh₁_support
-  have h_int_A1_inner_pair : ∀ i j,
-      Integrable (fun y => weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-        ((volume : Measure EuclN).restrict Ω) := fun i j => by
-    let h₁ : EuclN → ℝ := fun y =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-    have hh₁_cont : Continuous h₁ := hψ_fderiv_cont j
-    have hh₁_support : tsupport h₁ ⊆ K := by
-      refine closure_minimal (fun y hy => ?_) (isClosed_tsupport ψ)
-      by_contra hy_notin
-      have : (fderiv ℝ ψ y) (EuclideanSpace.single j 1) = 0 := by
-        rw [h_fderiv_zero_outside_K_ψ y hy_notin]; simp
-      exact hy this
-    exact integrable_triple (h_daij_cont_on i j) (h_chosenSecond_int i l₁)
       hh₁_cont hh₁_support
   have h_int_C_pair : ∀ i j,
       Integrable (fun y => weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
@@ -994,20 +1411,16 @@ theorem twice_differentiated_variational_identity_holds
         (∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
             weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
               (fderiv ℝ (ψj j) y) (EuclideanSpace.single l₂ 1))
         ∂(volume : Measure EuclN) =
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
-            chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
             (fderiv ℝ (ψj j) y) (EuclideanSpace.single l₂ 1)
             ∂(volume : Measure EuclN) := by
-    rw [integral_finsetSum _ (fun i _ =>
-      (integrable_finsetSum _ (fun j _ => h_int_A1_pair i j)))]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [integral_finsetSum _ (fun j _ => h_int_A1_pair i j)]
+    exact integral_sum_sum _ h_int_A1_pair
   have sum_swap_C :
       ∫ y in Ω,
         (∑ i : Fin (Module.finrank ℝ E),
@@ -1022,17 +1435,12 @@ theorem twice_differentiated_variational_identity_holds
             D_base.weakPartial i y *
             (fderiv ℝ (ψj j) y) (EuclideanSpace.single l₂ 1)
             ∂(volume : Measure EuclN) := by
-    rw [integral_finsetSum _ (fun i _ =>
-      (integrable_finsetSum _ (fun j _ => h_int_C_pair i j)))]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [integral_finsetSum _ (fun j _ => h_int_C_pair i j)]
-  rw [hA1_Schwarz, hC_Schwarz, sum_swap_LHS_A1, sum_swap_C] at h_once
+    exact integral_sum_sum _ h_int_C_pair
   have h_LHS_A1_after_IBP :
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
-            chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+            ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
             (fderiv ℝ (ψj j) y) (EuclideanSpace.single l₂ 1)
             ∂(volume : Measure EuclN)
         =
@@ -1041,7 +1449,7 @@ theorem twice_differentiated_variational_identity_holds
           (-((∫ y in Ω,
                 (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
                   (EuclideanSpace.single l₂ 1) *
-                  chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+                  ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
                   ψj j y
                 ∂(volume : Measure EuclN))
             + (∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
@@ -1068,45 +1476,22 @@ theorem twice_differentiated_variational_identity_holds
                   D_base.weakPartial i y * ψj j y
                 ∂(volume : Measure EuclN))
             + (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-                  chosenSecondPartialChartPushedU
+                  ResidualRegularity.chosenSecondPartialChartPushedU
                     (I := I) (M := M) g α u_h i l₂ y * ψj j y
                 ∂(volume : Measure EuclN)))) := by
     refine Finset.sum_congr rfl ?_; intro i _
     refine Finset.sum_congr rfl ?_; intro j _
     exact per_pair_ibp_base_weak_partial (I := I) (M := M) g α hu_h i l₂
       (h_daij_l₁_contDiffOn i j) (hψj_smooth j) (hψj_cs j) (hψj_support j)
-  rw [h_LHS_A1_after_IBP, h_C_after_IBP, h_A2, h_B, h_D, h_E] at h_once
-  have h_fderiv_aij_eq : ∀ y : EuclN, ∀ i j : Fin (Module.finrank ℝ E),
-      (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
-        (EuclideanSpace.single l₂ 1) =
-      weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y :=
-    fun _ _ _ => rfl
-  have h_fderiv_daij_l₁_eq : ∀ y : EuclN, ∀ i j : Fin (Module.finrank ℝ E),
-      (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
-        (EuclideanSpace.single l₂ 1) =
-      weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y :=
-    fun _ _ _ => rfl
-  have h_fderiv_c_eq : ∀ y : EuclN,
-      (fderiv ℝ (densityOnEuclid (I := I) g α) y)
-        (EuclideanSpace.single l₂ 1) =
-      densityDerivOnEuclid (I := I) g α l₂ y :=
-    fun _ => rfl
-  have h_fderiv_dc_l₁_eq : ∀ y : EuclN,
-      (fderiv ℝ (densityDerivOnEuclid (I := I) g α l₁) y)
-        (EuclideanSpace.single l₂ 1) =
-      densitySecondDerivOnEuclid (I := I) g α l₁ l₂ y :=
-    fun _ => rfl
-  have h_ψj_eq : ∀ j : Fin (Module.finrank ℝ E), ∀ y : EuclN,
-      ψj j y = (fderiv ℝ ψ y) (EuclideanSpace.single j 1) := fun _ _ => rfl
   let h_pair_A1_inner_ext : ∀ i j : Fin (Module.finrank ℝ E),
       (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+          ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
           (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
           ∂(volume : Measure EuclN))
         = -((∫ y in Ω,
               (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
                 (EuclideanSpace.single j 1) *
-                chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+                ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
                 ψ y
               ∂(volume : Measure EuclN))
           + (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
@@ -1114,17 +1499,6 @@ theorem twice_differentiated_variational_identity_holds
                   (I := I) (M := M) g α u_h i l₁ j y *
                 ψ y
               ∂(volume : Measure EuclN))) := h_pair_A1_inner
-  have h_int_X1_ij : ∀ i j,
-      Integrable (fun y => (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
-            (EuclideanSpace.single l₂ 1) *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-          ψj j y)
-        ((volume : Measure EuclN).restrict Ω) := fun i j => by
-    have hh₁_cont : Continuous (ψj j) := (hψj_smooth j).continuous
-    have hh₁_support : tsupport (ψj j) ⊆ K :=
-      tsupport_fderiv_apply_single_subset ψ j
-    exact integrable_triple (h_aij_fderiv_l₂_cont_on i j) (h_chosenSecond_int i l₁)
-      hh₁_cont hh₁_support
   have h_int_Y1_ij : ∀ i j,
       Integrable (fun y => weightedInvGramOnEuclid (I := I) g α i j y *
           chosenThirdMixedPartialChartPushedU
@@ -1133,29 +1507,8 @@ theorem twice_differentiated_variational_identity_holds
         ((volume : Measure EuclN).restrict Ω) := fun i j => by
     have hh₁_cont : Continuous (ψj j) := (hψj_smooth j).continuous
     have hh₁_support : tsupport (ψj j) ⊆ K :=
-      tsupport_fderiv_apply_single_subset ψ j
+      Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.tsupport_fderiv_apply_single_subset ψ j
     exact integrable_triple (h_aij_cont_on i j) (h_chosenThird_int i l₁ l₂)
-      hh₁_cont hh₁_support
-  have h_int_X2_ij : ∀ i j,
-      Integrable (fun y =>
-          (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
-            (EuclideanSpace.single l₂ 1) *
-          D_base.weakPartial i y * ψj j y)
-        ((volume : Measure EuclN).restrict Ω) := fun i j => by
-    have hh₁_cont : Continuous (ψj j) := (hψj_smooth j).continuous
-    have hh₁_support : tsupport (ψj j) ⊆ K :=
-      tsupport_fderiv_apply_single_subset ψ j
-    exact integrable_triple (h_daij_l₁_fderiv_l₂_cont_on i j) (h_base_wp_int i)
-      hh₁_cont hh₁_support
-  have h_int_Y2_ij : ∀ i j,
-      Integrable (fun y => weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
-          ψj j y)
-        ((volume : Measure EuclN).restrict Ω) := fun i j => by
-    have hh₁_cont : Continuous (ψj j) := (hψj_smooth j).continuous
-    have hh₁_support : tsupport (ψj j) ⊆ K :=
-      tsupport_fderiv_apply_single_subset ψ j
-    exact integrable_triple (h_daij_l₁_cont_on i j) (h_chosenSecond_int i l₂)
       hh₁_cont hh₁_support
   have h_sum_distrib_LHS_A1 :
       ∑ i : Fin (Module.finrank ℝ E),
@@ -1163,7 +1516,7 @@ theorem twice_differentiated_variational_identity_holds
           (-((∫ y in Ω,
                 (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
                   (EuclideanSpace.single l₂ 1) *
-                  chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+                  ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
                   ψj j y
                 ∂(volume : Measure EuclN))
             + (∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
@@ -1176,7 +1529,7 @@ theorem twice_differentiated_variational_identity_holds
               ∫ y in Ω,
                 (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
                   (EuclideanSpace.single l₂ 1) *
-                  chosenSecondPartialChartPushedU
+                  ResidualRegularity.chosenSecondPartialChartPushedU
                     (I := I) (M := M) g α u_h i l₁ y *
                   ψj j y
                 ∂(volume : Measure EuclN))
@@ -1187,36 +1540,7 @@ theorem twice_differentiated_variational_identity_holds
                   (I := I) (M := M) g α u_h i l₁ l₂ y *
                 ψj j y
               ∂(volume : Measure EuclN))) := by
-    simp_rw [neg_add]
-    have h_inner : ∀ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          (-(∫ y in Ω,
-              (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
-                (EuclideanSpace.single l₂ 1) *
-              chosenSecondPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ y * ψj j y
-              ∂(volume : Measure EuclN))
-            + -(∫ y in Ω,
-                weightedInvGramOnEuclid (I := I) g α i j y *
-                chosenThirdMixedPartialChartPushedU
-                  (I := I) (M := M) g α u_h i l₁ l₂ y * ψj j y
-              ∂(volume : Measure EuclN))) =
-        (∑ j : Fin (Module.finrank ℝ E),
-          -(∫ y in Ω,
-              (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
-                (EuclideanSpace.single l₂ 1) *
-              chosenSecondPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ y * ψj j y
-              ∂(volume : Measure EuclN))) +
-        (∑ j : Fin (Module.finrank ℝ E),
-          -(∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenThirdMixedPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ l₂ y * ψj j y
-              ∂(volume : Measure EuclN))) := fun _ => Finset.sum_add_distrib
-    rw [Finset.sum_congr rfl (fun i _ => h_inner i)]
-    rw [Finset.sum_add_distrib]
-    simp_rw [Finset.sum_neg_distrib (s :=
-      (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
+    exact sum_sum_neg_add _ _
   have h_sum_distrib_C :
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
@@ -1226,7 +1550,7 @@ theorem twice_differentiated_variational_identity_holds
                   D_base.weakPartial i y * ψj j y
                 ∂(volume : Measure EuclN))
             + (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-                  chosenSecondPartialChartPushedU
+                  ResidualRegularity.chosenSecondPartialChartPushedU
                     (I := I) (M := M) g α u_h i l₂ y * ψj j y
                 ∂(volume : Measure EuclN))))
       = - ((∑ i : Fin (Module.finrank ℝ E),
@@ -1239,42 +1563,19 @@ theorem twice_differentiated_variational_identity_holds
           + (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               ∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-                chosenSecondPartialChartPushedU
+                ResidualRegularity.chosenSecondPartialChartPushedU
                   (I := I) (M := M) g α u_h i l₂ y * ψj j y
               ∂(volume : Measure EuclN))) := by
-    simp_rw [neg_add]
-    have h_inner : ∀ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          (-(∫ y in Ω,
-              (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
-                (EuclideanSpace.single l₂ 1) *
-              D_base.weakPartial i y * ψj j y
-              ∂(volume : Measure EuclN))
-            + -(∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-                chosenSecondPartialChartPushedU
-                  (I := I) (M := M) g α u_h i l₂ y * ψj j y
-              ∂(volume : Measure EuclN))) =
-        (∑ j : Fin (Module.finrank ℝ E),
-          -(∫ y in Ω,
-              (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
-                (EuclideanSpace.single l₂ 1) *
-              D_base.weakPartial i y * ψj j y
-              ∂(volume : Measure EuclN))) +
-        (∑ j : Fin (Module.finrank ℝ E),
-          -(∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-              chosenSecondPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₂ y * ψj j y
-              ∂(volume : Measure EuclN))) := fun _ => Finset.sum_add_distrib
-    rw [Finset.sum_congr rfl (fun i _ => h_inner i)]
-    rw [Finset.sum_add_distrib]
-    simp_rw [Finset.sum_neg_distrib (s :=
-      (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
-  rw [h_sum_distrib_LHS_A1, h_sum_distrib_C] at h_once
+    exact sum_sum_neg_add _ _
+  rw [hA1_Schwarz.trans (sum_swap_LHS_A1.trans
+      (h_LHS_A1_after_IBP.trans h_sum_distrib_LHS_A1)),
+    hC_Schwarz.trans (sum_swap_C.trans (h_C_after_IBP.trans h_sum_distrib_C)),
+    h_A2, h_B, h_D, h_E] at h_once
   let α1_sub1 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
     ∫ y in Ω,
       (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
         (EuclideanSpace.single l₂ 1) *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
       ψj j y
       ∂(volume : Measure EuclN)
   let α1_sub2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
@@ -1290,14 +1591,14 @@ theorem twice_differentiated_variational_identity_holds
       ∂(volume : Measure EuclN)
   let γ_sub2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
     ∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
       ψj j y
       ∂(volume : Measure EuclN)
   have hα1_sub1_inner_IBP_form : ∀ i j : Fin (Module.finrank ℝ E),
       α1_sub1 i j = -((∫ y in Ω,
             (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
               (EuclideanSpace.single j 1) *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+              ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
               ψ y
             ∂(volume : Measure EuclN))
           + (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
@@ -1305,24 +1606,7 @@ theorem twice_differentiated_variational_identity_holds
                 (I := I) (M := M) g α u_h i l₁ j y *
               ψ y
             ∂(volume : Measure EuclN))) := by
-    intro i j
-    have : α1_sub1 i j =
-        ∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-          ∂(volume : Measure EuclN) := by
-      change (∫ y in Ω,
-          (fderiv ℝ (weightedInvGramOnEuclid (I := I) g α i j) y)
-            (EuclideanSpace.single l₂ 1) *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-          ψj j y
-          ∂(volume : Measure EuclN)) = _
-      refine setIntegral_congr_fun hΩ_open.measurableSet (fun y _ => ?_)
-      have := h_fderiv_aij_eq y i j
-      rw [show ψj j y = (fderiv ℝ ψ y) (EuclideanSpace.single j 1) from rfl]
-      rw [this]
-    rw [this]
-    exact h_pair_A1_inner i j
+    exact h_pair_A1_inner
   have h_sum_α1_sub1_IBP :
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E), α1_sub1 i j =
@@ -1331,7 +1615,7 @@ theorem twice_differentiated_variational_identity_holds
           (-((∫ y in Ω,
                 (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
                   (EuclideanSpace.single j 1) *
-                chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+                ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
                 ψ y
                 ∂(volume : Measure EuclN))
             + (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
@@ -1348,7 +1632,7 @@ theorem twice_differentiated_variational_identity_holds
           (-((∫ y in Ω,
                 (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
                   (EuclideanSpace.single j 1) *
-                chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+                ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
                 ψ y
                 ∂(volume : Measure EuclN))
             + (∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
@@ -1361,7 +1645,7 @@ theorem twice_differentiated_variational_identity_holds
               ∫ y in Ω,
                 (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
                   (EuclideanSpace.single j 1) *
-                chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+                ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
                 ψ y
                 ∂(volume : Measure EuclN))
           + (∑ i : Fin (Module.finrank ℝ E),
@@ -1371,37 +1655,7 @@ theorem twice_differentiated_variational_identity_holds
                   (I := I) (M := M) g α u_h i l₁ j y *
                 ψ y
                 ∂(volume : Measure EuclN))) := by
-    simp_rw [neg_add]
-    have h_inner : ∀ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          (-(∫ y in Ω,
-              (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
-                (EuclideanSpace.single j 1) *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-              ψ y
-              ∂(volume : Measure EuclN))
-            + -(∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
-                chosenThirdMixedPartialChartPushedU
-                  (I := I) (M := M) g α u_h i l₁ j y *
-                ψ y
-              ∂(volume : Measure EuclN))) =
-        (∑ j : Fin (Module.finrank ℝ E),
-          -(∫ y in Ω,
-              (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
-                (EuclideanSpace.single j 1) *
-              chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
-              ψ y
-              ∂(volume : Measure EuclN))) +
-        (∑ j : Fin (Module.finrank ℝ E),
-          -(∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
-              chosenThirdMixedPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ j y *
-              ψ y
-              ∂(volume : Measure EuclN))) := fun _ => Finset.sum_add_distrib
-    rw [Finset.sum_congr rfl (fun i _ => h_inner i)]
-    rw [Finset.sum_add_distrib]
-    simp_rw [Finset.sum_neg_distrib (s :=
-      (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
+    exact sum_sum_neg_add _ _
   have hSum_α1_sub1_final :
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E), α1_sub1 i j =
@@ -1410,7 +1664,7 @@ theorem twice_differentiated_variational_identity_holds
               ∫ y in Ω,
                 (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
                   (EuclideanSpace.single j 1) *
-                chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+                ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
                 ψ y
                 ∂(volume : Measure EuclN))
           + (∑ i : Fin (Module.finrank ℝ E),
@@ -1421,64 +1675,6 @@ theorem twice_differentiated_variational_identity_holds
                 ψ y
                 ∂(volume : Measure EuclN))) := by
     rw [h_sum_α1_sub1_IBP, h_sum_α1_sub1_split]
-  have hSwap_LHS1 :
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          ∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
-            chosenThirdMixedPartialChartPushedU
-              (I := I) (M := M) g α u_h i l₁ l₂ y *
-            ψj j y
-            ∂(volume : Measure EuclN) =
-      ∫ y in Ω,
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenThirdMixedPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ l₂ y *
-              ψj j y)
-        ∂(volume : Measure EuclN) := by
-    rw [integral_finsetSum _ (fun i _ =>
-      (integrable_finsetSum _ (fun j _ => h_int_Y1_ij i j)))]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [integral_finsetSum _ (fun j _ => h_int_Y1_ij i j)]
-  have hψj_consolidate_LHS1 :
-      ∫ y in Ω,
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenThirdMixedPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ l₂ y *
-              ψj j y)
-        ∂(volume : Measure EuclN) =
-      ∫ y in Ω,
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenThirdMixedPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ l₂ y *
-              (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-        ∂(volume : Measure EuclN) := rfl
-  have h_LHS1_eq :
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E), α1_sub2 i j) =
-      ∫ y in Ω,
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenThirdMixedPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ l₂ y *
-              (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-        ∂(volume : Measure EuclN) := by
-    rw [show (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        α1_sub2 i j) = (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            ∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenThirdMixedPartialChartPushedU
-                (I := I) (M := M) g α u_h i l₁ l₂ y *
-              ψj j y
-              ∂(volume : Measure EuclN)) from rfl]
-    rw [hSwap_LHS1]
   let I_lhs1_target : ℝ :=
     ∫ y in Ω,
       (∑ i : Fin (Module.finrank ℝ E),
@@ -1490,7 +1686,7 @@ theorem twice_differentiated_variational_identity_holds
       ∂(volume : Measure EuclN)
   let I_lhs2_target : ℝ :=
     ∫ y in Ω, densityOnEuclid (I := I) g α y *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l₁ l₂ y * ψ y
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l₁ l₂ y * ψ y
       ∂(volume : Measure EuclN)
   let I_rhs_target : ℝ :=
     ∫ y in Ω, densityOnEuclid (I := I) g α y *
@@ -1500,7 +1696,7 @@ theorem twice_differentiated_variational_identity_holds
     ∫ y in Ω,
       (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
         (EuclideanSpace.single j 1) *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y *
       ψ y
       ∂(volume : Measure EuclN)
   let X2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
@@ -1516,13 +1712,13 @@ theorem twice_differentiated_variational_identity_holds
       ∂(volume : Measure EuclN)
   let C2 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
     ∫ y in Ω, weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y
       ∂(volume : Measure EuclN)
   let C3 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
     ∫ y in Ω,
       (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
         (EuclideanSpace.single j 1) *
-      chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y
+      ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y
       ∂(volume : Measure EuclN)
   let C4 : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun i j =>
     ∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
@@ -1535,87 +1731,25 @@ theorem twice_differentiated_variational_identity_holds
   have h_γ_sub1_IBP : ∀ i j : Fin (Module.finrank ℝ E),
       γ_sub1 i j = -(C1 i j + C2 i j) := by
     intro i j
-    have h_rewrite : γ_sub1 i j =
-        ∫ y in Ω, weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-          D_base.weakPartial i y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-          ∂(volume : Measure EuclN) := by
-      change (∫ y in Ω,
-          (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
-            (EuclideanSpace.single l₂ 1) *
-          D_base.weakPartial i y * ψj j y
-          ∂(volume : Measure EuclN)) = _
-      rfl
-    rw [h_rewrite]
     exact per_pair_ibp_base_weak_partial (I := I) (M := M) g α hu_h i j
       (h_d2aij_contDiffOn i j) hψ_smooth hψ_cs hψ_support
   have h_γ_sub2_IBP : ∀ i j : Fin (Module.finrank ℝ E),
       γ_sub2 i j = -(C3 i j + C4 i j) := by
     intro i j
-    have h_rewrite : γ_sub2 i j =
-        ∫ y in Ω, weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-          ∂(volume : Measure EuclN) := by
-      change (∫ y in Ω,
-          weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y *
-          ψj j y
-          ∂(volume : Measure EuclN)) = _
-      rfl
-    rw [h_rewrite]
-    exact per_pair_ibp_chosenSecond (I := I) (M := M) g α hu_h i l₂ j
+    exact cross_derivative_term_ibp_second_order_single (I := I) (M := M) g α hu_h i l₂ j
       (h_daij_l₁_contDiffOn i j) hψ_smooth hψ_cs hψ_support
   have h_sumγ_sub1 :
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E), γ_sub1 i j =
       - (∑ i, ∑ j, C1 i j) - (∑ i, ∑ j, C2 i j) := by
-    calc ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E), γ_sub1 i j
-        = ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E), -(C1 i j + C2 i j) := by
-          refine Finset.sum_congr rfl ?_; intro i _
-          refine Finset.sum_congr rfl ?_; intro j _
-          exact h_γ_sub1_IBP i j
-      _ = ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E), (-C1 i j + -C2 i j) := by
-          refine Finset.sum_congr rfl ?_; intro i _
-          refine Finset.sum_congr rfl ?_; intro j _
-          ring
-      _ = ∑ i : Fin (Module.finrank ℝ E),
-          ((∑ j, -C1 i j) + (∑ j, -C2 i j)) := by
-          refine Finset.sum_congr rfl ?_; intro i _
-          exact Finset.sum_add_distrib
-      _ = (∑ i, ∑ j, -C1 i j) + (∑ i, ∑ j, -C2 i j) := Finset.sum_add_distrib
-      _ = - (∑ i, ∑ j, C1 i j) - (∑ i, ∑ j, C2 i j) := by
-          simp_rw [Finset.sum_neg_distrib (s :=
-            (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
-          ring
+    simp only [h_γ_sub1_IBP, Finset.sum_neg_distrib, Finset.sum_add_distrib,
+      neg_add, sub_eq_add_neg]
   have h_sumγ_sub2 :
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E), γ_sub2 i j =
       - (∑ i, ∑ j, C3 i j) - (∑ i, ∑ j, C4 i j) := by
-    calc ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E), γ_sub2 i j
-        = ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E), -(C3 i j + C4 i j) := by
-          refine Finset.sum_congr rfl ?_; intro i _
-          refine Finset.sum_congr rfl ?_; intro j _
-          exact h_γ_sub2_IBP i j
-      _ = ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E), (-C3 i j + -C4 i j) := by
-          refine Finset.sum_congr rfl ?_; intro i _
-          refine Finset.sum_congr rfl ?_; intro j _
-          ring
-      _ = ∑ i : Fin (Module.finrank ℝ E),
-          ((∑ j, -C3 i j) + (∑ j, -C4 i j)) := by
-          refine Finset.sum_congr rfl ?_; intro i _
-          exact Finset.sum_add_distrib
-      _ = (∑ i, ∑ j, -C3 i j) + (∑ i, ∑ j, -C4 i j) := Finset.sum_add_distrib
-      _ = - (∑ i, ∑ j, C3 i j) - (∑ i, ∑ j, C4 i j) := by
-          simp_rw [Finset.sum_neg_distrib (s :=
-            (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
-          ring
+    simp only [h_γ_sub2_IBP, Finset.sum_neg_distrib, Finset.sum_add_distrib,
+      neg_add, sub_eq_add_neg]
   have h_α1_sub2_eq : α1_sub2 = fun i j =>
     ∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
       chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l₁ l₂ y *
@@ -1631,26 +1765,7 @@ theorem twice_differentiated_variational_identity_holds
             (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
             ∂(volume : Measure EuclN)) =
       I_lhs1_target := by
-    change (∑ i : Fin (Module.finrank ℝ E),
-      ∑ j : Fin (Module.finrank ℝ E),
-        ∫ y in Ω, weightedInvGramOnEuclid (I := I) g α i j y *
-          chosenThirdMixedPartialChartPushedU
-            (I := I) (M := M) g α u_h i l₁ l₂ y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-          ∂(volume : Measure EuclN)) =
-        ∫ y in Ω,
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g α i j y *
-                chosenThirdMixedPartialChartPushedU
-                  (I := I) (M := M) g α u_h i l₁ l₂ y *
-                (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-          ∂(volume : Measure EuclN)
-    rw [integral_finsetSum _ (fun i _ =>
-      (integrable_finsetSum _ (fun j _ => h_int_Y1_ij i j)))]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [integral_finsetSum _ (fun j _ => h_int_Y1_ij i j)]
+    exact (integral_sum_sum _ h_int_Y1_ij).symm
   have h_α1_sub2_to_lhs1 :
       (∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E), α1_sub2 i j) = I_lhs1_target := by
@@ -1660,7 +1775,7 @@ theorem twice_differentiated_variational_identity_holds
     D_base.weakPartial l₁ y * ψ y ∂(volume : Measure EuclN)
   let N_B1 : ℝ := ∫ y in Ω,
     (fderiv ℝ (densityOnEuclid (I := I) g α) y) (EuclideanSpace.single l₂ 1) *
-    chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
+    ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y * ψ y
     ∂(volume : Measure EuclN)
   let N_B2 : ℝ := ∫ y in Ω, densityOnEuclid (I := I) g α y *
     fChartDeriv2 (I := I) (M := M) g α hu_h l₁ l₂ y * ψ y
@@ -1674,40 +1789,23 @@ theorem twice_differentiated_variational_identity_holds
     (fderiv ℝ (densityDerivOnEuclid (I := I) g α l₁) y) (EuclideanSpace.single l₂ 1) *
     D_base.fChart y * ψ y ∂(volume : Measure EuclN)
   let N_E2 : ℝ := ∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y *
-    chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
+    ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₂ y * ψ y
     ∂(volume : Measure EuclN)
-  have h_A2_named :
-      (∫ y in Ω, densityOnEuclid (I := I) g α y * D_base.weakPartial l₁ y *
-        (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1) ∂(volume : Measure EuclN))
-      = -(N_A3 + I_lhs2_target) := h_A2
-  have h_B_named :
-      (∫ y in Ω, densityOnEuclid (I := I) g α y *
-        chosenFChartDeriv (I := I) (M := M) g α hu_h l₁ y *
-        (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1) ∂(volume : Measure EuclN))
-      = -(N_B1 + N_B2) := h_B
-  have h_D_named :
-      (∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y * D_base.uChart y *
-        (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1) ∂(volume : Measure EuclN))
-      = -(N_D1 + N_D2) := h_D
-  have h_E_named :
-      (∫ y in Ω, densityDerivOnEuclid (I := I) g α l₁ y * D_base.fChart y *
-        (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1) ∂(volume : Measure EuclN))
-      = -(N_E1 + N_E2) := h_E
   let I_num : ℝ := ∫ y in Ω,
     effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y
     ∂(volume : Measure EuclN)
   have h_psi_cont : Continuous ψ := hψ_smooth.continuous
   have h_psi_support : tsupport ψ ⊆ K := le_refl _
-  have h_base_uc_int : IntegrableOn D_base.uChart K (volume : Measure EuclN) :=
+  have h_base_uc_int :=
     (base_u_chart_locally_memLp (I := I) (M := M) g α
-      (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
       hK_compact hK_meas hK_in).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_base_fc_int : IntegrableOn D_base.fChart K (volume : Measure EuclN) :=
+  have h_base_fc_int :=
     (base_f_chart_locally_memLp (I := I) (M := M) g α
-      (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
+      (Iterated.laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
       hK_compact hK_meas hK_in).integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
   have h_chosenFChartDeriv_int : ∀ l : Fin (Module.finrank ℝ E),
-      IntegrableOn (chosenFChartDeriv (I := I) (M := M) g α hu_h l)
+      IntegrableOn (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l)
         K (volume : Measure EuclN) := fun l => by
     have h_global :=
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
@@ -1716,7 +1814,7 @@ theorem twice_differentiated_variational_identity_holds
         (volume : Measure EuclN).restrict K := by
       rw [Measure.restrict_restrict hK_meas]
       congr 1; exact Set.inter_eq_self_of_subset_left hK_in
-    have h_memLp_K : MemLp (chosenFChartDeriv (I := I) (M := M) g α hu_h l) 2
+    have h_memLp_K : MemLp (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l) 2
         ((volume : Measure EuclN).restrict K) := by
       change MemLp (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) 2 l D_base.fChart Ω) 2 _
@@ -1736,7 +1834,7 @@ theorem twice_differentiated_variational_identity_holds
         ((volume : Measure EuclN).restrict K) := by
       change MemLp (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) 2 l₂
-        (chosenFChartDeriv (I := I) (M := M) g α hu_h l₁) Ω) 2 _
+        (ResidualRegularity.chosenFChartDeriv (I := I) (M := M) g α hu_h l₁) Ω) 2 _
       rw [← h_K_eq]; exact h_global.restrict K
     exact h_memLp_K.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
   have h_c_cont_on : ContinuousOn (densityOnEuclid (I := I) g α) Ω :=
@@ -1758,12 +1856,6 @@ theorem twice_differentiated_variational_identity_holds
           ((volume : Measure EuclN).restrict Ω) := by
     intro a ha u hu_int
     exact integrable_triple ha hu_int h_psi_cont h_psi_support
-  have integrable_double_psi :
-      ∀ {a : EuclN → ℝ}, ContinuousOn a Ω →
-        ∀ {u : EuclN → ℝ}, IntegrableOn u K (volume : Measure EuclN) →
-        Integrable (fun y => a y * u y * ψ y)
-          ((volume : Measure EuclN).restrict Ω) :=
-    @integrable_triple_psi
   have h_int_C1_pair : ∀ i j,
       Integrable (fun y => (fderiv ℝ (weightedInvGramSecondDerivOnEuclid
             (I := I) g α i j l₁ l₂) y) (EuclideanSpace.single j 1) *
@@ -1772,40 +1864,31 @@ theorem twice_differentiated_variational_identity_holds
     have h_ai_cont_on := fderiv_apply_continuousOn_of_contDiffOn hΩ_open
       (h_d2aij_contDiffOn i j) (EuclideanSpace.single j (1 : ℝ))
     exact integrable_triple_psi h_ai_cont_on (h_base_wp_int i)
-  have h_int_C2_pair : ∀ i j,
-      Integrable (fun y => weightedInvGramSecondDerivOnEuclid (I := I) g α i j l₁ l₂ y *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y)
-        ((volume : Measure EuclN).restrict Ω) := fun i j =>
+  have h_int_C2_pair := fun (i j : Fin (Module.finrank ℝ E)) =>
     integrable_triple_psi (h_d2aij_cont_on i j) (h_chosenSecond_int i j)
   have h_int_C3_pair : ∀ i j,
       Integrable (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid
             (I := I) g α i j l₁) y) (EuclideanSpace.single j 1) *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y)
+          ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₂ y * ψ y)
         ((volume : Measure EuclN).restrict Ω) := fun i j => by
     have h_ai_cont_on : ContinuousOn (fun y =>
         (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₁) y)
           (EuclideanSpace.single j 1)) Ω :=
       weightedInvGramSecondDerivOnEuclid_continuousOn (I := I) g α i j l₁ j
     exact integrable_triple_psi h_ai_cont_on (h_chosenSecond_int i l₂)
-  have h_int_C4_pair : ∀ i j,
-      Integrable (fun y => weightedInvGramDerivOnEuclid (I := I) g α i j l₁ y *
-          chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l₂ j y * ψ y)
-        ((volume : Measure EuclN).restrict Ω) := fun i j =>
+  have h_int_C4_pair := fun (i j : Fin (Module.finrank ℝ E)) =>
     integrable_triple_psi (h_daij_l₁_cont_on i j) (h_chosenThird_int i l₂ j)
   have h_int_X1_named : ∀ i j,
       Integrable (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid
             (I := I) g α i j l₂) y) (EuclideanSpace.single j 1) *
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y * ψ y)
+          ResidualRegularity.chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l₁ y * ψ y)
         ((volume : Measure EuclN).restrict Ω) := fun i j => by
     have h_ai_cont_on : ContinuousOn (fun y =>
         (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l₂) y)
           (EuclideanSpace.single j 1)) Ω :=
       weightedInvGramSecondDerivOnEuclid_continuousOn (I := I) g α i j l₂ j
     exact integrable_triple_psi h_ai_cont_on (h_chosenSecond_int i l₁)
-  have h_int_X2_named : ∀ i j,
-      Integrable (fun y => weightedInvGramDerivOnEuclid (I := I) g α i j l₂ y *
-          chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l₁ j y * ψ y)
-        ((volume : Measure EuclN).restrict Ω) := fun i j =>
+  have h_int_X2_named := fun (i j : Fin (Module.finrank ℝ E)) =>
     integrable_triple_psi (h_daij_cont_on i j) (h_chosenThird_int i l₁ j)
   have h_I_num_decomp : I_num =
       (∑ i : Fin (Module.finrank ℝ E),
@@ -1830,23 +1913,31 @@ theorem twice_differentiated_variational_identity_holds
   have h_I_num_eq_rhs :=
     integral_fChartEffectiveTwiceNumerator_eq_integral_density_fChartEffectiveTwice
       (I := I) (M := M) g α hu_h l₁ l₂ h_chosenFChartDeriv_memW1p ψ
-  rw [show I_num = ∫ y in chartTargetEuclid (I := I) (M := M) α,
+  rw [show I_num = ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         effectiveSourceChartSecondOrderNumerator (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y
         ∂(volume : Measure EuclN) from rfl] at h_I_num_decomp
   change I_lhs1_target + I_lhs2_target = I_rhs_target
+  change -((∑ i, ∑ j, α1_sub1 i j) + (∑ i, ∑ j, α1_sub2 i j)) +
+      -(N_A3 + I_lhs2_target) = -(N_B1 + N_B2) -
+      -((∑ i, ∑ j, γ_sub1 i j) + (∑ i, ∑ j, γ_sub2 i j)) -
+      (-(N_D1 + N_D2)) + -(N_E1 + N_E2) at h_once
   rw [hSum_α1_sub1_final, h_sumγ_sub1, h_sumγ_sub2, h_α1_sub2_to_lhs1] at h_once
   change I_lhs1_target + I_lhs2_target =
-      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+      ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
           effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y
         ∂(volume : Measure EuclN)
   rw [← h_I_num_eq_rhs]
   rw [h_I_num_decomp]
-  linarith
+  linarith only [h_once]
 
-end TwiceDifferentiatedVariationalIdentity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+end TwiceDifferentiatedVariationalIdentityHost
+
+end SharedPreamble
+
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated
 
 end

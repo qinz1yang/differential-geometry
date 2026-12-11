@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.BoundaryGluing
-import Mathlib.Topology.Homotopy.Basic
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import DifferentialGeometry.Topology.Simplex.BoundaryGluing
+
+@[expose] public section
 
 noncomputable section
 

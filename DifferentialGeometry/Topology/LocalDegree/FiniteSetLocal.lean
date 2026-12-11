@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.Relative
-import DifferentialGeometry.Topology.Homology.Local.NeighborhoodGenerator
-import DifferentialGeometry.Topology.Homology.Local.FiniteSetDecomposition
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.FiniteSetDecomposition
+public import DifferentialGeometry.Topology.Homology.Local.NeighborhoodGenerator
+public import DifferentialGeometry.Topology.LocalDegree.Relative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -92,7 +96,6 @@ theorem IsolatingRadius.finitePunctureHomologyMap_generator_self :
   have he := congrArg (fun g => g (euclideanBallLocalGenerator p r hr.pos))
     (hr.finitePunctureHomologyMap_projection_self (ModuleCat.of ℤ ℤ) (d + 1))
   exact he.trans (euclideanBallLocalGenerator_inclusion p r hr.pos)
-
 
 theorem IsolatingRadius.finitePunctureHomologyMap_generator_ne
     (q : {x | f x = 0}) (hpq : p ≠ q.val) :

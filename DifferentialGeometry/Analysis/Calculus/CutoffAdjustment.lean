@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+
+public section
 
 set_option autoImplicit false
 
@@ -26,7 +30,7 @@ theorem cutoff_adjustment_value_derivative_le {f : E → H} {ψ : H → ℝ} {v 
   dsimp
   constructor
   · rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg hcutoff.1]
-    have hh := mul_le_mul_of_nonneg_right hcutoff.2 (norm_nonneg (v (f x)))
+    have := mul_le_mul_of_nonneg_right hcutoff.2 (norm_nonneg (v (f x)))
     nlinarith
   · change ‖fderiv ℝ (f + (ψ ∘ f) • (v ∘ f)) x - fderiv ℝ f x‖ ≤ _
     rw [hg.fderiv, add_sub_cancel_left]

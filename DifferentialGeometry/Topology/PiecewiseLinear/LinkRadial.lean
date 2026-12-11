@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Derived
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Cone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+
+public section
 
 open Set
 
@@ -54,10 +57,10 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isConeBase [FiniteDimensional �
       ∃ s : ℝ, 0 < s ∧ u + s • (w - u) ∈ convexHull ℝ (τ : Set E) := by
     intro σ hσ
     obtain ⟨hσne, huσ, hins⟩ := (SimplicialComplex.mem_geometricLink_singleton K' u σ).mp hσ
-    obtain ⟨x, hx⟩ : ∃ x, x ∈ openSimplex (insert u σ) :=
+    obtain ⟨x, hx⟩ : ∃ x, x ∈ Analysis.Convex.openSimplex (insert u σ) :=
       ⟨_, centroid_mem_openSimplex (Finset.insert_nonempty u σ)⟩
     have hxconv : x ∈ convexHull ℝ ((insert u σ : Finset E) : Set E) :=
-      openSimplex_subset_convexHull _ hx
+      DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx
     have hxu : x ≠ u := by
       intro hxu
       have hsub := face_subset_of_mem_openSimplex_of_mem_convexHull K' hins hu' hx

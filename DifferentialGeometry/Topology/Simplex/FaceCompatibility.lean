@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.Face
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.Face
+
+public section
 
 namespace Convexity.StdSimplex
 

@@ -1,5 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
+
+open DifferentialGeometry.Analysis.TimeInterval
+open DifferentialGeometry.Geometry.Metric.Family
+open DifferentialGeometry.Geometry.Operator.Family
+
+public section
 
 set_option autoImplicit false
 
@@ -7,12 +15,11 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH uF
 
@@ -103,7 +110,7 @@ theorem parallelProperCone_mem_dualZeroFace_of_terminal_eq_zero_of_metricFamilyS
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
     {x₁ : M}

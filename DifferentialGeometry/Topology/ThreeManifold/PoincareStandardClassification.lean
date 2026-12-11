@@ -1,12 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
-import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOriented
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+
+@[expose] public section
 
 noncomputable section
 
@@ -99,3 +97,65 @@ theorem poincareStandardSumClosed_iff_connectedSumClosed :
     poincareStandardSumClosed_of_connectedSumClosed⟩
 
 end DifferentialGeometry.Topology
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Topology
+
+universe u
+
+theorem isStandardConnectedSum_connectedSum_of_standardFactor
+    (M N : ConnectedClosedOrientedManifold.{u} 3)
+    (hM : isStandardFactor M) (hN : isStandardFactor N) :
+    isStandardConnectedSum (connectedSum M N).Carrier :=
+  isPoincareStandard_connectedSum_of_standardFactor M N hM hN
+
+end DifferentialGeometry.Topology
+
+end
+
+end
+
+section PoincareStandardModels
+
+noncomputable section
+
+namespace DifferentialGeometry.Topology
+
+universe u
+
+theorem isStandardFactor_sphereTwoTimesCircleLift :
+    isStandardFactor sphereTwoTimesCircleLift :=
+  isStandardFactor_of_isSphereTwoTimesCircleFactor
+    isSphereTwoTimesCircleFactor_sphereTwoTimesCircleLift
+
+theorem isPoincareStandard_sphereTwoTimesCircleLift :
+    isPoincareStandard sphereTwoTimesCircleLift.Carrier :=
+  isPoincareStandard_of_standard_factor sphereTwoTimesCircleLift
+    isStandardFactor_sphereTwoTimesCircleLift
+
+theorem isPoincareStandard_finiteConnectedSum_sphereTwoTimesCircleLift :
+    isPoincareStandard (finiteConnectedSum [sphereTwoTimesCircleLift]).Carrier := by
+  refine isPoincareStandard_finite_sum [sphereTwoTimesCircleLift] ?_
+  intro F hF
+  rw [List.mem_singleton] at hF
+  subst hF
+  exact isStandardFactor_sphereTwoTimesCircleLift
+
+theorem nonempty_sphereTwoTimesCircleLift : Nonempty sphereTwoTimesCircleLift.Carrier :=
+  inferInstance
+
+theorem nonempty_finiteConnectedSum
+    (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
+    Nonempty (finiteConnectedSum L).Carrier :=
+  inferInstance
+
+end DifferentialGeometry.Topology
+end
+end PoincareStandardModels

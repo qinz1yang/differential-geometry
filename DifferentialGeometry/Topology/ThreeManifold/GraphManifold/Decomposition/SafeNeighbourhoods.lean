@@ -1,0 +1,102 @@
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+universe u
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : Geometrization.GraphPresentation.BoundaryTori W n}
+
+theorem exists_sharedSafe (Rw : Rows W E) :
+    ∃ N : Rw.SharedFace → TopologicalSpace.Opens W.Carrier, SharedSafe Rw N := by
+  have := Rw.finite_sharedFace
+  have hB : IsClosed (Rw.edge.edgePiece ∪ Rw.circle.region ∪
+      ⋃ i, closure (E.collar i).target) :=
+    ((Rw.edge.proper Rw.edge.cbase Rw.edge.cbase_compact).isClosed.union
+      Rw.isClosed_region).union
+      (isClosed_iUnion_of_finite fun _ => isClosed_closure)
+  obtain ⟨U, hU, hKU, hdisj, hUB⟩ := exists_closure_separation (fun σ => Rw.sharedSet σ)
+    (fun σ => (Rw.isCompact_sharedSet σ).isClosed) Rw.sharedSet_pairwise_disjoint hB
+    (fun σ => Disjoint.union_right
+      (Disjoint.union_right (Rw.sharedSet_disjoint_edgePiece σ)
+        (Rw.sharedSet_disjoint_region σ))
+      (disjoint_iUnion_right.2 fun i => Rw.sharedSet_disjoint_closure_collar σ i))
+  refine ⟨fun σ => ⟨U σ, hU σ⟩, ?_⟩
+  exact
+    { face_subset := hKU
+      closure_disjoint := hdisj
+      off_edge := fun σ => (hUB σ).mono_right (subset_union_left.trans subset_union_left)
+      off_region := fun σ => (hUB σ).mono_right (subset_union_right.trans subset_union_left)
+      off_external := fun σ i => (hUB σ).mono_right (subset_closure.trans
+        ((subset_iUnion (fun i => closure (E.collar i).target) i).trans subset_union_right)) }
+
+theorem exists_safeNeighbourhoods (Rw : Rows W E) :
+    Nonempty (SafeNeighbourhoods Rw) := by
+  obtain ⟨N, hN⟩ := exists_sharedSafe Rw
+  have := Rw.finite_edgeEnd
+  have := Rw.finite_sharedFace
+  let pt : Rw.edge.EdgeEnd → Rw.circle.Base := fun e => Rw.junctions.rimBase e.1
+  obtain ⟨D, hD, hDdisj⟩ := Set.Finite.t2_separation (Set.finite_range pt)
+  have hO : IsOpen ((⋃ σ, closure (N σ : Set W.Carrier)) ∪
+      ⋃ i, closure (E.collar i).target)ᶜ :=
+    ((isClosed_iUnion_of_finite fun _ => isClosed_closure).union
+      (isClosed_iUnion_of_finite fun _ => isClosed_closure)).isOpen_compl
+  have hfib : ∀ e, Rw.circle.fibre (pt e) ⊆
+      ((⋃ σ, closure (N σ : Set W.Carrier)) ∪ ⋃ i, closure (E.collar i).target)ᶜ := by
+    intro e x hx hxO
+    rcases hxO with h | h
+    · obtain ⟨σ, hσ⟩ := mem_iUnion.1 h
+      have hc := Rw.edge.mem_cbase_of_edgeEnd e
+      have hxr : x ∈ Rw.edge.rim e.1 := by
+        rw [Rw.junctions.rim_fibre e.1 hc]
+        exact hx
+      exact Set.disjoint_left.1 (hN.off_edge σ) hσ
+        (Rw.edge.disk_subset_edgePiece hc (Rw.edge.rim_subset_disk _ hxr))
+    · obtain ⟨i, hi⟩ := mem_iUnion.1 h
+      exact Set.disjoint_left.1 (Rw.fibre_rimBase_disjoint_closure_collar e i) hx hi
+  have hV : ∀ e, ∃ V : Set Rw.circle.Base, IsOpen V ∧ pt e ∈ V ∧
+      V ⊆ D (pt e) ∩ Rw.labelledTubes.base e ∧
+      closure (Rw.circle.tube V) ⊆
+        ((⋃ σ, closure (N σ : Set W.Carrier)) ∪ ⋃ i, closure (E.collar i).target)ᶜ ∩
+          Rw.circle.tube (D (pt e) ∩ Rw.labelledTubes.base e) := fun e =>
+    Rw.circle.exists_tube_closure_subset (pt e) hO (hfib e)
+      ((hD (pt e)).2.inter (Rw.labelledTubes.base e).isOpen)
+      ⟨(hD (pt e)).1, Rw.labelledTubes.rimBase_mem e⟩
+  choose V hVo hVm hVsub hVcl using hV
+  refine ⟨
+    { shared := N
+      shared_safe := hN
+      cornerBase := fun e => ⟨V e, hVo e⟩
+      cornerBase_sub := fun e => (hVsub e).trans inter_subset_right
+      rimBase_mem := hVm
+      corner_closure_disjoint := ?_
+      corner_off_external := ?_
+      corner_off_shared := ?_ }⟩
+  · intro e e' hee
+    have hpt : pt e ≠ pt e' := fun h => hee (Rw.rimBase_injective h)
+    have hDD : Disjoint (D (pt e)) (D (pt e')) :=
+      hDdisj (mem_range_self e) (mem_range_self e') hpt
+    exact (Rw.circle.tube_disjoint hDD).mono
+      ((hVcl e).trans (inter_subset_right.trans (Rw.circle.tube_mono inter_subset_left)))
+      ((hVcl e').trans (inter_subset_right.trans (Rw.circle.tube_mono inter_subset_left)))
+  · intro e i
+    refine Set.disjoint_left.2 fun x hx hxi => ?_
+    exact (hVcl e hx).1 (Or.inr (mem_iUnion.2 ⟨i, subset_closure hxi⟩))
+  · intro e σ
+    refine Set.disjoint_left.2 fun x hx hxσ => ?_
+    exact (hVcl e hx).1 (Or.inl (mem_iUnion.2 ⟨σ, hxσ⟩))
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

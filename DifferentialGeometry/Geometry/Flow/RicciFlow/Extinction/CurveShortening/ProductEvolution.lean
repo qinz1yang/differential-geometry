@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+module
+
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductEvolution
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBackground
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductSolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+
+@[expose] public section
 
 section
 
@@ -10,56 +15,18 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b s u : ℝ}
-
-omit [SigmaCompactSpace M] in
-theorem map_ricciTangent_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
-    (G : SolutionFamily (I := I) (M := M)) (lambda : ℝ) (hlambda : 0 < lambda)
-    {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (x t : ℝ) (ht : t ∈ J) :
-    letI := A.charts
-    letI := A.smoothManifold
-    c.map.ricciTangent (quotientProductFamily A G lambda hlambda) x t =
-      c.ricciTangent G lambda x t := by
-  let _ := A.charts
-  let _ := A.smoothManifold
-  have hricci := quotientProduct_iterCov_ricci_apply A (G.metric t) lambda hlambda 0
-    (c.coverLift x t) (fun _ => c.unitTangent G.metric lambda x t)
-  dsimp only [CurveMap.ricciTangent, ProductCurve.ricciTangent, quotientProductFamily,
-    SolutionFamily.ricciAt]
-  rw [c.map_unitTangent_eq A G.metric lambda hlambda hc x t ht]
-  have hricci' :
-      (metricRicciAt (quotientProductMetric A (G.metric t) lambda hlambda)
-        (productCoverProjection (M := M) (c.coverLift x t)))
-          (fun _ => mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
-            (productCoverProjection (M := M)) (c.coverLift x t)
-            (c.unitTangent G.metric lambda x t)) =
-      (metricRicciAt (G.metric t) (c.projection.lift x t))
-        (fun _ => (c.unitTangent G.metric lambda x t).1) := by
-    simpa only [iterCov, Nat.rec_zero, Nat.add_zero, metricRicci_apply,
-      ProductCurve.coverLift] using! hricci
-  have he (v : E × ℝ) :
-      (metricRicciAt (quotientProductMetric A (G.metric t) lambda hlambda)
-        (productCoverProjection (M := M) (c.coverLift x t))) (fun _ => v) =
-      (metricRicciAt (quotientProductMetric A (G.metric t) lambda hlambda)
-        (c.map.lift x t)) (fun _ => v) :=
-    congrArg (fun q => (metricRicciAt
-      (quotientProductMetric A (G.metric t) lambda hlambda) q) (fun _ => v))
-      (c.coverProjection_lift x t)
-  convert (he _).symm.trans hricci' using 1 <;>
-    congr 1 <;> funext i <;> fin_cases i <;> rfl
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 theorem hasDerivWithinAt_speed
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc s u))
@@ -70,7 +37,7 @@ theorem hasDerivWithinAt_speed
   let A : QuotientProductAtlas I M := quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
-  obtain ⟨D', _, _, hB⟩ := exists_quotientProduct_ricciBackground_on_regular A B
+  obtain ⟨D', _, _, hB⟩ := RicciFlow.Extinction.CurveShortening.exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hf, _, _, _, _⟩ := hB lambda hlambda
   have hm : Bhat.family.metric =
       fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
@@ -94,7 +61,7 @@ theorem hasDerivWithinAt_speed
   rw [CurveMap.q, hk, hr, he t ht] at hs
   exact hs.congr_of_mem (fun τ hτ => (he τ hτ).symm) ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 end
 end
@@ -104,10 +71,9 @@ section
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -171,12 +137,11 @@ private theorem hasDerivWithinAt_angle_of_speed (c : ProductCurve M)
   field_simp [hv]
   ring
 
-
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-    {D : RealTimeInterval} {a b s u : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 theorem hasDerivWithinAt_angle
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc s u))
@@ -194,7 +159,7 @@ theorem hasDerivWithinAt_angle
     (c.speed_pos_of_immersedOn B.family.metric lambda hlambda hc.immersed x t ht).ne'
     (hasDerivWithinAt_speed B c lambda hlambda hsu hwindow hc x t ht)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 end
 end
@@ -205,21 +170,16 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-noncomputable def regularizedCurvature (c : ProductCurve M)
-    (g : ℝ → SmoothRiemannianMetric I M) (lambda ε x t : ℝ) : ℝ :=
-  Real.sqrt (c.curvatureSq g lambda x t + ε ^ 2)
-
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-  {D : RealTimeInterval} {a b s u : ℝ}
+  {D : Analysis.TimeInterval.RealTimeInterval} {a b s u : ℝ}
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 private theorem ds_congr (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -246,7 +206,7 @@ private theorem regularized_curvature_periodic (c : CurveMap M)
   simp only [CurveMap.regularizedCurvature, heq]
 
 theorem regularized_curvature_evolution
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc s u))
@@ -271,7 +231,7 @@ theorem regularized_curvature_evolution
   let A : QuotientProductAtlas I M := quotientProductAtlas
   let _ := A.charts
   let _ := A.smoothManifold
-  obtain ⟨D', _, _, hB⟩ := exists_quotientProduct_ricciBackground_on_regular A B
+  obtain ⟨D', _, _, hB⟩ := RicciFlow.Extinction.CurveShortening.exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hf, _, _, _, hC⟩ := hB lambda hlambda
   have hm : Bhat.family.metric =
       fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
@@ -291,7 +251,7 @@ theorem regularized_curvature_evolution
       c.map.ds Bhat.family.metric f x t = c.ds B.family.metric lambda f x t := by
     rw [hm]
     exact map_ds_eq c A B.family.metric lambda hlambda hc.smooth f x t ht
-  obtain ⟨hreg, herr, hpde⟩ := rfs_csf_regularized_curvature Bhat hsu hwindow c.map hsol ε hε
+  obtain ⟨hreg, herr, hpde⟩ := RicciFlow.Extinction.CurveShortening.rfs_csf_regularized_curvature Bhat hsu hwindow c.map hsol ε hε
   refine ⟨hreg.congr (fun p hp => (he p.1 p.2 hp.2).symm), ?_, ?_, ?_⟩
   · intro t ht x
     change c.regularizedCurvature B.family.metric lambda ε (x + 1) t =
@@ -317,7 +277,7 @@ theorem regularized_curvature_evolution
       exact ds_congr c B.family.metric lambda _ _ y t (fun z => he z t ht)
     simpa only [hd, hss, hk x t ht, he x t ht, hC] using hpde x t ht
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 end
 end

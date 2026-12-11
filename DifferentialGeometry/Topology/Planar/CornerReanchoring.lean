@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Planar.CornerNormalization
-import DifferentialGeometry.Analysis.Convex.SegmentGerm
-import DifferentialGeometry.Topology.Planar.PolygonCorners
+module
+
+public import DifferentialGeometry.Analysis.Convex.SegmentGerm
+public import DifferentialGeometry.Topology.Planar.CornerNormalization
+public import DifferentialGeometry.Topology.Planar.PolygonCorners
+
+@[expose] public section
 
 open Set
 
@@ -120,7 +124,7 @@ theorem exists_reanchored_affine_corner_chart
           ℓ * ((e p) 1 - Real.smoothMax ε ((e p) 0) 0) := by
   have hmap (x y : Plane) (s : ℝ) (h : x - c = s • (y - c)) : e x = s • e y := by
     have hv (q : Plane) : e.linear (q - c) = e q := by
-      have hv' : e.linear (q - c) = e q - e c := e.toAffineMap.linearMap_vsub q c
+      have hv' : e.linear (q - c) = e q - e c := e.toAffineMap.linear_apply_vsub q c
       simpa only [hc, sub_zero] using hv'
     rw [← hv, h, map_smul, hv]
   obtain ⟨f, ρ, ℓ, hρ, hℓ, hfc, hfa, hfb, hform⟩ :
@@ -169,7 +173,6 @@ theorem exists_reanchored_affine_corner_chart
       exact (corner_profiles_smul hℓ (e p)).2 ε
     · rw [h p, (corner_profiles_smul hℓ (cornerSwap (e p))).2 ε,
         (cornerSwap_profiles (e p)).2 ε hε]
-
 
 theorem PrePolygon.sameRay_incident_edges_of_local_graph
     {m : ℕ} (P : PrePolygon m) (i : ZMod (m + 3)) (e : Plane ≃ᵃ[ℝ] Plane)
@@ -256,7 +259,7 @@ theorem PrePolygon.exists_affine_corner_chart_of_local_graph
     (d := 1) (fun p hp hpP => by simpa only [one_mul] using hgraph p hp hpP)
   have hmap (x : Plane) : e.linear (x - P.vertex i) = e x := by
     have h : e.linear (x - P.vertex i) = e x - e (P.vertex i) :=
-      e.toAffineMap.linearMap_vsub x (P.vertex i)
+      e.toAffineMap.linear_apply_vsub x (P.vertex i)
     simpa only [hec, sub_zero] using h
   have hpositive (x : Plane) (hx : x ≠ P.vertex i)
       (hray : SameRay ℝ (x - P.vertex i) (a - P.vertex i) ∨
@@ -337,7 +340,7 @@ private theorem PrePolygon.det_eq_zero_of_centered_local_line
   apply h
   have hmap (x : Plane) : e.linear (x - P.vertex i) = e x := by
     have hh : e.linear (x - P.vertex i) = e x - e (P.vertex i) :=
-      e.toAffineMap.linearMap_vsub x (P.vertex i)
+      e.toAffineMap.linear_apply_vsub x (P.vertex i)
     simpa only [hec, sub_zero] using hh
   have hneg : e.symm (Plane.mk 1 0) - P.vertex i =
       (-1 : ℝ) • (e.symm (Plane.mk (-1) 0) - P.vertex i) := by

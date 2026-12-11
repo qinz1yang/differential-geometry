@@ -1,27 +1,29 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.Supremum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MetricConstant
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Real
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
+
 universe u uE uH
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-
 
 
 def witnessLambda (eps : ℝ) : ℝ := (1 - eps)⁻¹
@@ -45,12 +47,12 @@ theorem one_add_le_witnessLambda {eps : ℝ} (h0 : 0 ≤ eps) (h1 : eps < 1) :
   rw [hdiv, le_div_iff₀ hpos]
   nlinarith [h0]
 
-def witnessRiemannC (eps : ℝ) : ℝ := riemannDiffC (witnessLambda eps) eps eps
+def witnessRiemannC (eps : ℝ) : ℝ := Bounds.riemannDiffC (witnessLambda eps) eps eps
 
 theorem witnessRiemannC_nonneg {eps : ℝ} (h0 : 0 ≤ eps) (h1 : eps < 1) :
     0 ≤ witnessRiemannC eps := by
   have hL : (0 : ℝ) ≤ witnessLambda eps := le_trans zero_le_one (one_le_witnessLambda h0 h1)
-  unfold witnessRiemannC riemannDiffC
+  unfold witnessRiemannC Bounds.riemannDiffC
   positivity
 
 theorem witnessRiemannC_le {eps : ℝ} (h0 : 0 ≤ eps) (h1 : eps ≤ 1 / 4) :
@@ -65,7 +67,7 @@ theorem witnessRiemannC_le {eps : ℝ} (h0 : 0 ≤ eps) (h1 : eps ≤ 1 / 4) :
   have hexp : witnessRiemannC eps =
       3 * witnessLambda eps ^ 4 * eps + 3 * witnessLambda eps ^ 5 * eps ^ 2 +
         9 / 2 * witnessLambda eps ^ 6 * eps ^ 2 := by
-    unfold witnessRiemannC riemannDiffC
+    unfold witnessRiemannC Bounds.riemannDiffC
     ring
   rw [hexp]
   have t1 : 3 * witnessLambda eps ^ 4 * eps ≤ 3 * (4 / 3 : ℝ) ^ 4 * eps := by nlinarith
@@ -81,10 +83,10 @@ theorem witnessRiemannC_tendsto :
     refine ContinuousAt.inv₀ ?_ (by norm_num)
     exact continuousAt_const.sub continuousAt_id
   have hcont : ContinuousAt witnessRiemannC 0 := by
-    unfold witnessRiemannC riemannDiffC witnessLambda
+    unfold witnessRiemannC Bounds.riemannDiffC witnessLambda
     fun_prop (disch := norm_num)
   have hval : witnessRiemannC 0 = 0 := by
-    unfold witnessRiemannC riemannDiffC witnessLambda
+    unfold witnessRiemannC Bounds.riemannDiffC witnessLambda
     norm_num
   have := hcont.tendsto
   rw [hval] at this
@@ -101,11 +103,6 @@ variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 variable [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-
-
-
 def sourceOpen (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) :
     TopologicalSpace.Opens N :=
   ⟨F.source, F.open_source⟩
@@ -114,10 +111,7 @@ def openPullbackMetric
     (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source)
     (g : SmoothRiemannianMetric I M) : SmoothRiemannianMetric I U :=
-  Diffeomorph.pullbackMetric (I := I)
-    (g.restrictOpen (I := I)
-      (⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ : TopologicalSpace.Opens M))
-    (PartialDiffeomorph.toOpensDiffeo F hU)
+  DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn F U hU g
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -129,31 +123,7 @@ theorem openPullbackMetric_inner
       g.inner ((F : N → M) (y : N))
         (mfderiv I I (F : N → M) (y : N) v)
         (mfderiv I I (F : N → M) (y : N) w) := by
-  rw [openPullbackMetric, Diffeomorph.pullbackMetric_inner,
-    SmoothRiemannianMetric.restrictOpen_inner,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y v,
-    PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y w]
-  rfl
-
-
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
-  [BoundarylessManifold I N] in
-theorem metricCovDeriv_self_eq_zero (g : SmoothRiemannianMetric I N) (a : ℕ) :
-    metricCovDeriv (I := I) g g (a + 1) = 0 := by
-  rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov, iterCov_metric_zero,
-    Tensor0SField.domDomCongr_zero]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
-  [BoundarylessManifold I N] in
-theorem tensor02CovDeriv_sub_metricTensorField
-    (g : SmoothRiemannianMetric I N)
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) 2) (a : ℕ) :
-    tensor02CovDeriv (I := I) (A - Tensor0SBundle.metricTensorField (I := I) g) g (a + 1) =
-      tensor02CovDeriv (I := I) A g (a + 1) := by
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_sub,
-    ← metricCovDeriv_eq_covDerivOfField, metricCovDeriv_self_eq_zero, sub_zero]
+  exact DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.pullbackMetricOn_inner F U hU g y v w
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -161,7 +131,7 @@ theorem openPullback_metricCovDerivNorm
     (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source)
     (gRef : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (P : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
+    (P : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := N) (n := (∞ : WithTop ℕ∞)) 2)
     (hP : ∀ y : U, ∀ slots : Fin 2 → TangentSpace I (y : N),
       P (y : N) slots =
@@ -173,38 +143,28 @@ theorem openPullback_metricCovDerivNorm
         (gRef.restrictOpen (I := I) U) y =
       tensor02CovDerivNormWith (I := I) a P gRef gRef (y : N) := by
   have hbase : ∀ (z : U) (slots : Fin 2 → TangentSpace I z),
-      Tensor0SBundle.metricTensorField (I := I)
+      MetricCompatibility.Tensor.metricTensorField (I := I)
           (openPullbackMetric (I := I) F U hU g) z slots = P (z : N) slots := by
     intro z slots
-    rw [Tensor0SBundle.metricTensorField_apply, openPullbackMetric_inner]
+    rw [MetricCompatibility.Tensor.metricTensorField_apply, openPullbackMetric_inner]
     exact (hP z slots).symm
-  have htower := covDerivOfField_restrictOpen (I := I) gRef U
-    (Tensor0SBundle.metricTensorField (I := I) (openPullbackMetric (I := I) F U hU g))
+  have htower := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField_restrictOpen (I := I) gRef U
+    (MetricCompatibility.Tensor.metricTensorField (I := I) (openPullbackMetric (I := I) F U hU g))
     P hbase a y
-  have hT : metricCovDeriv (I := I) (openPullbackMetric (I := I) F U hU g)
-      (gRef.restrictOpen (I := I) U) a y = covDerivOfField (I := I) gRef P a (y : N) := by
-    rw [metricCovDeriv_eq_covDerivOfField]
+  have hT : DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv (I := I) (openPullbackMetric (I := I) F U hU g)
+      (gRef.restrictOpen (I := I) U) a y = DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covDerivOfField (I := I) gRef P a (y : N) := by
+    rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricCovDeriv_eq_covDerivOfField]
     exact ContinuousMultilinearMap.ext htower
   unfold metricCovDerivNorm tensor02CovDerivNormWith
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, hT]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02_cov_deriv_eq_cov_deriv_of_field, hT]
   congr 1
   exact normSq0S_restrictOpen_apply (I := I) gRef U (a + 2) y _
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
-  [BoundarylessManifold I N] [FiniteDimensional ℝ E] in
-private theorem metricSelfNonneg {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M']
-    [IsManifold I ∞ M'] (g : SmoothRiemannianMetric I M') (y : M') (v : TangentSpace I y) :
-    0 ≤ g.inner y v v := by
-  rcases eq_or_ne v 0 with rfl | hv
-  · simp
-  · exact (g.pos y v hv).le
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [IsManifold I ∞ N] [T2Space N] in
 theorem sourceOpen_subset (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) :
     (sourceOpen (I := I) F : Set N) ⊆ F.source := subset_rfl
-
 
 def witnessModelMetric (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞))
     (h : ℝ → SmoothRiemannianMetric I N) (s : ℝ) :
@@ -219,8 +179,6 @@ def witnessPullbackMetric (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)
 def witnessWindow (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) (eps : ℝ)
     (h : ℝ → SmoothRiemannianMetric I N) (p : N) : Set (sourceOpen (I := I) F) :=
   Subtype.val ⁻¹' riemannianClosedBallOf (I := I) (h 0) p (modelRadius eps)
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -243,7 +201,7 @@ theorem modelComparison_metricUniformEquivalentOn
     exact (C.pullback_apply s (y : N) y.2 (fun _ => v)).symm
   have href : (witnessModelMetric (I := I) F h s).inner y v v =
       (h s).inner (y : N) v v := rfl
-  have hnn : 0 ≤ (h s).inner (y : N) v v := metricSelfNonneg (I := I) (h s) (y : N) v
+  have hnn : 0 ≤ (h s).inner (y : N) v v := DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.localInner_self_nonneg (I := I) (h s) (y : N) v
   have hinv : (witnessLambda eps)⁻¹ = 1 - eps := by
     rw [witnessLambda, inv_inv]
   refine ⟨?_, ?_⟩
@@ -259,15 +217,15 @@ theorem modelComparison_jet_zero_eq
     {eps : ℝ} {h : ℝ → SmoothRiemannianMetric I N} {ghat : ℝ → SmoothRiemannianMetric I M}
     {p : N} {x : M} {F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)}
     (C : ModelComparison (I := I) eps h ghat p x F) (s : ℝ) :
-    C.jet 0 s = C.pullback s - Tensor0SBundle.metricTensorField (I := I) (h s) := by
+    C.jet 0 s = C.pullback s - MetricCompatibility.Tensor.metricTensorField (I := I) (h s) := by
   refine DFunLike.ext _ _ (fun z => ?_)
-  have hz : (C.pullback s - Tensor0SBundle.metricTensorField (I := I) (h s)) z =
-      C.pullback s z - Tensor0SBundle.metricTensorField (I := I) (h s) z := by
+  have hz : (C.pullback s - MetricCompatibility.Tensor.metricTensorField (I := I) (h s)) z =
+      C.pullback s z - MetricCompatibility.Tensor.metricTensorField (I := I) (h s) z := by
     simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
   rw [hz]
-  refine tensor0SSpace_ext 2 z (fun slots => ?_)
-  rw [C.jet_zero s z slots, Tensor0SBundle.Tensor0SSpace.sub_apply,
-    Tensor0SBundle.metricTensorField_apply]
+  refine DifferentialGeometry.Geometry.TensorField.tensor0SSpace_ext 2 z (fun slots => ?_)
+  rw [C.jet_zero s z slots, DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.sub_apply,
+    MetricCompatibility.Tensor.metricTensorField_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -293,23 +251,11 @@ theorem modelComparison_metricCovDerivOrderBoundOn
       (sourceOpen_subset F) (h s) (ghat s) (C.pullback s) hP (b + 1) y]
   have hfield : tensor02CovDeriv (I := I) (C.pullback s) (h s) (b + 1) =
       tensor02CovDeriv (I := I) (C.jet 0 s) (h s) (b + 1) := by
-    rw [modelComparison_jet_zero_eq C s, tensor02CovDeriv_sub_metricTensorField]
+    rw [modelComparison_jet_zero_eq C s, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.tensor02CovDeriv_sub_metricTensorField]
   have hclose := C.cm_close (b + 1) 0 (by simpa using ha) s hs (y : N) hmem
   unfold tensor02CovDerivNormWith
   rw [hfield]
   exact hclose
-
-
-
-private theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
-    Real.sqrt A ≤ F * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
-  have hprod : F ^ 2 * a * b * c = (F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
-    rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb, Real.sq_sqrt hc]
-  calc Real.sqrt A ≤ Real.sqrt ((F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2) := by
-        rw [← hprod]
-        exact Real.sqrt_le_sqrt hA
-    _ = F * Real.sqrt a * Real.sqrt b * Real.sqrt c := Real.sqrt_sq (by positivity)
 
 theorem three_le_modelOrder {eps : ℝ} (h0 : 0 < eps) (h1 : eps ≤ 1 / 2) :
     3 ≤ modelOrder eps := by
@@ -342,12 +288,12 @@ theorem modelComparison_riemannOp_sub_sq_le
     {y : sourceOpen (I := I) F} (hy : y ∈ witnessWindow (I := I) F eps h p)
     (v w u : TangentSpace I y) :
     (witnessModelMetric (I := I) F h s).inner y
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessPullbackMetric (I := I) F ghat s))
             y v w u -
-          riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s)) y v w u)
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+          riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessModelMetric (I := I) F h s)) y v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessPullbackMetric (I := I) F ghat s))
             y v w u -
-          riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
+          riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessModelMetric (I := I) F h s))
             y v w u) ≤
       witnessRiemannC eps ^ 2 *
         (witnessModelMetric (I := I) F h s).inner y v v *
@@ -359,7 +305,7 @@ theorem modelComparison_riemannOp_sub_sq_le
     (a := 1) le_rfl (by omega)
   have hJet2 := modelComparison_metricCovDerivOrderBoundOn (I := I) C hs
     (a := 2) (by omega) (by omega)
-  exact riemannDiff_gJet_le (I := I) _ _ hEq hJet1 hJet2 hy v w u
+  exact Bounds.riemannDiff_gJet_le (I := I) _ _ hEq hJet1 hJet2 hy v w u
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] in
@@ -372,21 +318,48 @@ theorem modelComparison_riemannOp_sub_norm_le
     {y : sourceOpen (I := I) F} (hy : y ∈ witnessWindow (I := I) F eps h p)
     (v w u : TangentSpace I y) :
     Real.sqrt ((witnessModelMetric (I := I) F h s).inner y
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessPullbackMetric (I := I) F ghat s))
             y v w u -
-          riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s)) y v w u)
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+          riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessModelMetric (I := I) F h s)) y v w u)
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessPullbackMetric (I := I) F ghat s))
             y v w u -
-          riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
+          riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessModelMetric (I := I) F h s))
             y v w u)) ≤
       witnessRiemannC eps *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y v v) *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y w w) *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y u u) :=
-  sqrt_le_of_sq_bound (witnessRiemannC_nonneg heps0.le (by linarith))
-    (metricSelfNonneg (I := I) _ _ _) (metricSelfNonneg (I := I) _ _ _)
-    (metricSelfNonneg (I := I) _ _ _)
+  sqrt_le_mul_sqrt_of_le_sq_mul (witnessRiemannC_nonneg heps0.le (by linarith))
+    (DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.localInner_self_nonneg (I := I) _ _ _) (DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.localInner_self_nonneg (I := I) _ _ _)
+    (DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.localInner_self_nonneg (I := I) _ _ _)
     (modelComparison_riemannOp_sub_sq_le (I := I) heps0 heps1 C hs hy v w u)
+
+private theorem sqrt_scale_triple_le
+    {L C D A B T v w u v' w' u' : ℝ}
+    (hL : 0 ≤ L) (hCD : 0 ≤ C + D)
+    (hT : T ≤ A + B) (hA : A ≤ C * v * w * u) (hB : B ≤ D * v * w * u)
+    (hv : v ≤ Real.sqrt L * v') (hw : w ≤ Real.sqrt L * w')
+    (hu : u ≤ Real.sqrt L * u')
+    (hw0 : 0 ≤ w) (hu0 : 0 ≤ u) (hv'0 : 0 ≤ v') (hw'0 : 0 ≤ w') :
+    Real.sqrt L * T ≤ L ^ 2 * (C + D) * v' * w' * u' := by
+  have hsum : T ≤ (C + D) * (v * w * u) := by
+    calc T ≤ A + B := hT
+      _ ≤ C * v * w * u + D * v * w * u := add_le_add hA hB
+      _ = (C + D) * (v * w * u) := by ring
+  have hprod : v * w * u ≤
+      (Real.sqrt L * v') * (Real.sqrt L * w') * (Real.sqrt L * u') :=
+    mul_le_mul (mul_le_mul hv hw hw0 (by positivity)) hu hu0 (by positivity)
+  have hr4 : Real.sqrt L ^ 4 = L ^ 2 := by
+    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, Real.sq_sqrt hL]
+  calc Real.sqrt L * T ≤ Real.sqrt L * ((C + D) * (v * w * u)) :=
+        mul_le_mul_of_nonneg_left hsum (Real.sqrt_nonneg L)
+    _ ≤ Real.sqrt L * ((C + D) *
+        ((Real.sqrt L * v') * (Real.sqrt L * w') * (Real.sqrt L * u'))) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hprod hCD)
+          (Real.sqrt_nonneg L)
+    _ = L ^ 2 * (C + D) * v' * w' * u' := by
+        rw [← hr4]
+        ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] in
@@ -400,17 +373,17 @@ theorem modelComparison_riemannOp_norm_le
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ a b c : TangentSpace I y,
       (witnessModelMetric (I := I) F h s).inner y
-          (riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s)) y a b c)
-          (riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
+          (riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessModelMetric (I := I) F h s)) y a b c)
+          (riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessModelMetric (I := I) F h s))
             y a b c) ≤
         Kb * (witnessModelMetric (I := I) F h s).inner y a a *
           (witnessModelMetric (I := I) F h s).inner y b b *
           (witnessModelMetric (I := I) F h s).inner y c c)
     (v w u : TangentSpace I y) :
     Real.sqrt ((witnessPullbackMetric (I := I) F ghat s).inner y
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessPullbackMetric (I := I) F ghat s))
           y v w u)
-        (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
+        (riemannOp (cov := leviCivitaConnection (I := I) (witnessPullbackMetric (I := I) F ghat s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessPullbackMetric (I := I) F ghat s))
           y v w u)) ≤
       witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt Kb) *
         Real.sqrt ((witnessPullbackMetric (I := I) F ghat s).inner y v v) *
@@ -439,59 +412,25 @@ theorem modelComparison_riemannOp_norm_le
       exact hmul
     calc Real.sqrt (hU.inner y t t) ≤ Real.sqrt (L * pb.inner y t t) := Real.sqrt_le_sqrt hup
       _ = Real.sqrt L * Real.sqrt (pb.inner y t t) := Real.sqrt_mul hL0 _
-  set R := riemannOp (cov := LeviCivita (I := I) pb) y v w u with hRdef
-  set Rh := riemannOp (cov := LeviCivita (I := I) hU) y v w u with hRhdef
+  set R := riemannOp (cov := leviCivitaConnection (I := I) pb) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) pb) y v w u with hRdef
+  set Rh := riemannOp (cov := leviCivitaConnection (I := I) hU) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) hU) y v w u with hRhdef
   have htri : Real.sqrt (hU.inner y R R) ≤
       Real.sqrt (hU.inner y (R - Rh) (R - Rh)) + Real.sqrt (hU.inner y Rh Rh) := by
-    have h := Geometry.Riemannian.sqrt_inner_add_le (I := I) hU y (R - Rh) Rh
+    have h := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le (I := I) hU y (R - Rh) Rh
     rwa [sub_add_cancel] at h
   have hDb := modelComparison_riemannOp_sub_norm_le (I := I) heps0 heps1 C hs hy v w u
   have hRhb : Real.sqrt (hU.inner y Rh Rh) ≤
       Real.sqrt Kb * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
         Real.sqrt (hU.inner y u u) := by
-    refine sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb) (metricSelfNonneg (I := I) _ _ _)
-      (metricSelfNonneg (I := I) _ _ _) (metricSelfNonneg (I := I) _ _ _) ?_
+    refine sqrt_le_mul_sqrt_of_le_sq_mul (Real.sqrt_nonneg Kb) (DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.localInner_self_nonneg (I := I) _ _ _)
+      (DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.localInner_self_nonneg (I := I) _ _ _) (DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.localInner_self_nonneg (I := I) _ _ _) ?_
     rw [Real.sq_sqrt hKb0]
     exact hKb v w u
-  have hsum : Real.sqrt (hU.inner y R R) ≤
-      (witnessRiemannC eps + Real.sqrt Kb) *
-        (Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-          Real.sqrt (hU.inner y u u)) := by
-    have := add_le_add hDb hRhb
-    calc Real.sqrt (hU.inner y R R) ≤
-          Real.sqrt (hU.inner y (R - Rh) (R - Rh)) + Real.sqrt (hU.inner y Rh Rh) := htri
-      _ ≤ witnessRiemannC eps * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-            Real.sqrt (hU.inner y u u) +
-          Real.sqrt Kb * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-            Real.sqrt (hU.inner y u u) := this
-      _ = (witnessRiemannC eps + Real.sqrt Kb) *
-            (Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-              Real.sqrt (hU.inner y u u)) := by ring
   have hCsum0 : 0 ≤ witnessRiemannC eps + Real.sqrt Kb :=
     add_nonneg (witnessRiemannC_nonneg heps0.le (by linarith)) (Real.sqrt_nonneg Kb)
-  have hr4 : Real.sqrt L ^ 4 = L ^ 2 := by
-    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, Real.sq_sqrt hL0]
-  calc Real.sqrt (pb.inner y R R) ≤ Real.sqrt L * Real.sqrt (hU.inner y R R) := hA R
-    _ ≤ Real.sqrt L * ((witnessRiemannC eps + Real.sqrt Kb) *
-          (Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-            Real.sqrt (hU.inner y u u))) :=
-        mul_le_mul_of_nonneg_left hsum (Real.sqrt_nonneg L)
-    _ ≤ Real.sqrt L * ((witnessRiemannC eps + Real.sqrt Kb) *
-          ((Real.sqrt L * Real.sqrt (pb.inner y v v)) *
-            (Real.sqrt L * Real.sqrt (pb.inner y w w)) *
-            (Real.sqrt L * Real.sqrt (pb.inner y u u)))) := by
-        refine mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left ?_ hCsum0) (Real.sqrt_nonneg L)
-        exact mul_le_mul
-          (mul_le_mul (hB v) (hB w) (Real.sqrt_nonneg _) (by positivity)) (hB u)
-          (Real.sqrt_nonneg _) (by positivity)
-    _ = L ^ 2 * (witnessRiemannC eps + Real.sqrt Kb) *
-          Real.sqrt (pb.inner y v v) * Real.sqrt (pb.inner y w w) *
-          Real.sqrt (pb.inner y u u) := by
-        rw [← hr4]
-        ring
-
-
+  exact (hA R).trans (sqrt_scale_triple_le hL0 hCsum0 htri hDb hRhb
+    (hB v) (hB w) (hB u) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N] in
 theorem openPullbackMetric_scalar
@@ -503,10 +442,16 @@ theorem openPullbackMetric_scalar
   let _ : SigmaCompactSpace
       (⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ : TopologicalSpace.Opens M) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I
         (⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ :
           TopologicalSpace.Opens M).isOpen)
-  rw [openPullbackMetric, metricScalarAt_pullback, metricScalarAt_restrictOpen]
+  rw [show openPullbackMetric (I := I) F U hU g =
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
+        (g.restrictOpen (I := I)
+          (⟨(F : N → M) '' (U : Set N), image_opens_isOpen F hU⟩ :
+            TopologicalSpace.Opens M))
+        (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo F hU) from rfl,
+    DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricScalarAt_pullback, RicciRestriction.metricScalarAt_restrictOpen]
   rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M]
@@ -551,8 +496,8 @@ theorem modelComparison_ricciTensor_sub_le
         witnessRiemannC eps * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) := by
     intro i
     have hval : (ricciEndo (I := I) pb y v w - ricciEndo (I := I) hU y v w) (B i) =
-        riemannOp (cov := LeviCivita (I := I) pb) y (B i) v w -
-          riemannOp (cov := LeviCivita (I := I) hU) y (B i) v w := rfl
+        riemannOp (cov := leviCivitaConnection (I := I) pb) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) pb) y (B i) v w -
+          riemannOp (cov := leviCivitaConnection (I := I) hU) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) hU) y (B i) v w := rfl
     have hnorm := modelComparison_riemannOp_sub_norm_le (I := I) heps0 heps1 C hs hy (B i) v w
     rw [← hUdef, ← hpbdef] at hnorm
     rw [hBii i, Real.sqrt_one, mul_one] at hnorm
@@ -583,8 +528,6 @@ theorem modelComparison_ricciTensor_sub_le
           Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -697,4 +640,4 @@ end Transport
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

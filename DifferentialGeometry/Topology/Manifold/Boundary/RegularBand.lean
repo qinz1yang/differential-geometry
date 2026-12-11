@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Topology.Order.Compact
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,6 @@ namespace DifferentialGeometry.Manifold.Boundary
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] [CompactSpace M]
   {I : ModelWithCorners ℝ E H}
-
 
 theorem exists_regular_boundary_band {r : M → ℝ} (hr : Continuous r)
     (hpositive : ∀ x, I.IsInteriorPoint x → 0 < r x)

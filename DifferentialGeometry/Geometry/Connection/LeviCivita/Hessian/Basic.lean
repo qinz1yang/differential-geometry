@@ -1,25 +1,25 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Pairing
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.ConnectionProduct
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TwoTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TwoTensor
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+public import DifferentialGeometry.Geometry.Connection.Hessian
+
+public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,7 +28,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
-
 
 omit [CompleteSpace E] in
 private theorem nabla0SFun_one_eval_smooth_slots
@@ -45,7 +44,7 @@ private theorem nabla0SFun_one_eval_smooth_slots
       (TangentSpace I : M -> Type _) := fun _ => Y
   have hpair : MDifferentiableAt I 𝓘(Real, Real)
       (fun p : M => α p (fun a : Fin 1 => V a p)) x := by
-    have hEval := TensorMultilinear.contMDiff_tensor0SField_apply
+    have hEval := TensorField.Multilinear.Bundle.contMDiff_tensor0SField_apply
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := 1)
       α Ysec
     exact (by
@@ -55,23 +54,23 @@ private theorem nabla0SFun_one_eval_smooth_slots
     exact Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
   have hVmodel : ∀ a : Fin 1,
       DifferentiableWithinAt Real
-        (TensorLieDeriv.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a))
+        (TensorNabla.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a))
         (Set.range I) (extChartAt I x x) := by
     intro a
     exact
-      tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
+      Regularity.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
         (I := I) (V a) x Y.contMDiff.contMDiffAt
   have hcoord : ∀ a : Fin 1, ∀ i : Fin (Module.finrank Real E),
       MDifferentiableAt I 𝓘(Real, Real)
         (fun p : M =>
           (Module.finBasis Real E).coord i
-            (TensorLieDeriv.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a)
+            (TensorNabla.tangentFieldModelInChart (𝕜 := Real) (I := I) x (V a)
               (extChartAt I x p))) x := by
     intro a i
     exact
-      tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
+      Regularity.tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
         (I := I) (V a) x Y.contMDiff.contMDiffAt i
-  have h := Tensor0SBundle.nabla0SFun_eval_coordFrame_moving
+  have h := Regularity.nabla0SFun_eval_coordFrame_moving
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (s := 1) cov X V α x hpair hV hVmodel hcoord
   have hupdate (w : TangentSpace I x) :
@@ -82,21 +81,20 @@ private theorem nabla0SFun_one_eval_smooth_slots
     simp
   simpa [V, hupdate] using h
 
-
-private theorem leviCivita_nablaDuSec_pointwise_symm_direct
+theorem leviCivita_nablaDuSec_symm
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (u : M -> Real)
     (hu : ContMDiff I 𝓘(Real, Real) ∞ u)
     (duSec : OneFormSection (I := I) (M := M))
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     (hnabla : NablaOneFormRealizes (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) duSec nablaDuSec)
+      (leviCivitaConnection (I := I) g) duSec nablaDuSec)
     (hdu : DuFieldRealizes (I := I) u duSec)
     (x : M) (U V : TangentSpace I x) :
     nablaDuSec x (vec2 (I := I) U V) =
       nablaDuSec x (vec2 (I := I) V U) := by
   classical
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   obtain ⟨X, hXx⟩ :=
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x U
@@ -168,9 +166,9 @@ private theorem leviCivita_nablaDuSec_pointwise_symm_direct
           mvfderiv (I := I) (fun p : M => duSec p (fun _ : Fin 1 => X p)) x (Y x) =
         mvfderiv (I := I) u x bracket := by
     rw [hduY_fun, hduX_fun]
-    exact (mvfderiv_apply_mlieBracket
+    exact (DifferentialGeometry.mvfderiv_apply_mlieBracket
       (I := I) (fun p : M => X p) (fun p : M => Y p) u x hX2 hY2 hu2).symm
-  have htf := leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+  have htf := leviCivitaConnection_isTorsionFree (I := I) g
   have htorsion :
       covYX - covXY = bracket := by
     simpa [cov, covYX, covXY, bracket] using
@@ -187,81 +185,31 @@ private theorem leviCivita_nablaDuSec_pointwise_symm_direct
   rw [hleft, hright, hleft_eval, hright_eval]
   linarith
 
-private theorem leviCivita_nablaDuSec_coordFrame_symm
-    [T2Space M]
-    (g : SmoothRiemannianMetric I M) (u : M -> Real)
-    (hu : ContMDiff I 𝓘(Real, Real) ∞ u)
-    (duSec : OneFormSection (I := I) (M := M))
-    (nablaDuSec : TwoTensorSection (I := I) (M := M))
-    (hnabla : NablaOneFormRealizes (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) duSec nablaDuSec)
-    (hdu : DuFieldRealizes (I := I) u duSec)
-    (x : M) (i j : CoordinateIdx (𝕜 := Real) E) :
-    nablaDuSec x (vec2
-        (coordinateFrameAtToBasis (I := I) x i)
-        (coordinateFrameAtToBasis (I := I) x j)) =
-    nablaDuSec x (vec2
-        (coordinateFrameAtToBasis (I := I) x j)
-        (coordinateFrameAtToBasis (I := I) x i)) := by
-  exact leviCivita_nablaDuSec_pointwise_symm_direct
-    (I := I) g u hu duSec nablaDuSec hnabla hdu x
-    (coordinateFrameAtToBasis (I := I) x i)
-    (coordinateFrameAtToBasis (I := I) x j)
-
-private theorem leviCivita_nablaDuSec_pointwise_symm
-    [T2Space M]
-    (g : SmoothRiemannianMetric I M) (u : M -> Real)
-    (hu : ContMDiff I 𝓘(Real, Real) ∞ u)
-    (duSec : OneFormSection (I := I) (M := M))
-    (nablaDuSec : TwoTensorSection (I := I) (M := M))
-    (hnabla : NablaOneFormRealizes (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) duSec nablaDuSec)
-    (hdu : DuFieldRealizes (I := I) u duSec)
-    (x : M) :
-    ∀ U V : TangentSpace I x,
-      nablaDuSec x (vec2 U V) = nablaDuSec x (vec2 V U) := by
-  intro U V
-  have hsymm := DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
-    (I := I) (coordinateFrameAtToBasis (I := I) x) (nablaDuSec x) ?_
-  · exact hsymm U V
-  intro i j
-  have h := leviCivita_nablaDuSec_coordFrame_symm
-    (I := I) g u hu duSec nablaDuSec hnabla hdu x i j
-  rw [coordinateFrameAt_toBasis_apply, coordinateFrameAt_toBasis_apply] at h
-  change nablaDuSec x
-      (fun q : Fin 2 => if q = 0 then coordinateFrameAt x i x else coordinateFrameAt x j x) =
-    nablaDuSec x
-      (fun q : Fin 2 => if q = 0 then coordinateFrameAt x j x else coordinateFrameAt x i x) at h
-  rw [coordinateFrameAt_toBasis_apply, coordinateFrameAt_toBasis_apply]
-  exact h
-
 theorem hessSymm
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (u : M -> Real)
     (hu : ContMDiff I 𝓘(Real, Real) ∞ u)
     {x : M} (U V : TangentSpace I x) :
-    let cov := leviCivitaConnectionOfMetric (I := I) g
+    let cov := leviCivitaConnection (I := I) g
     let hcov :=
-      leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+      leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (M := M) g
     let Hess := hessianSec (I := I) cov hcov u hu
     Hess x (vec2 (I := I) U V) = Hess x (vec2 (I := I) V U) := by
-  classical
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   let hcov :=
-    leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
-  let du := duSec (I := I) u hu
   let Hess := hessianSec (I := I) cov hcov u hu
-  have hnabla :
-      NablaOneFormRealizes (I := I) cov du Hess := by
-    simpa [cov, hcov, du, Hess] using
-      hessianSec_nabla (I := I) cov hcov u hu
-  have hdu : DuFieldRealizes (I := I) u du := by
-    simpa [du] using duSec_realizes (I := I) u hu
-  simpa [cov, hcov, du, Hess] using
-    leviCivita_nablaDuSec_pointwise_symm
-      (I := I) g u hu du Hess hnabla hdu x U V
+  have htf : IsTorsionFree (I := I) cov :=
+    leviCivitaConnection_isTorsionFree (I := I) g
+  have h1 : IsManifold I 1 M := by assumption
+  have h2 : IsManifold I 2 M := by assumption
+  have h := hessian_symm_of_torsionFree (I := I) (h1 := h1) (h2 := h2) cov htf hu U V
+  have hsec := hessianSec_apply (I := I) cov hcov u hu x
+  dsimp only [Hess]
+  rw [hsec]
+  exact h
 
 theorem oneFormLastTwoSymmAt_of_leviCivita_du
     [T2Space M]
@@ -271,23 +219,44 @@ theorem oneFormLastTwoSymmAt_of_leviCivita_du
     (nablaDuSec : TwoTensorSection (I := I) (M := M))
     {x : M}
     (nabla2Du :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
+      TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
     (hdu : DuFieldRealizes (I := I) u duSec)
     (hnabla2 : Nabla2OneFormRealizesAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) duSec nablaDuSec x nabla2Du) :
+      (leviCivitaConnection (I := I) g) duSec nablaDuSec x nabla2Du) :
     OneFormLastTwoSymmAt (I := I) nabla2Du := by
   classical
   have hnabla := nabla2OneFormRealizesAt_first
-    (I := I) (leviCivitaConnectionOfMetric (I := I) g)
+    (I := I) (leviCivitaConnection (I := I) g)
     duSec nablaDuSec x nabla2Du hnabla2
+  let cov := leviCivitaConnection (I := I) g
+  have htf : IsTorsionFree (I := I) cov :=
+    leviCivitaConnection_isTorsionFree (I := I) g
+  have hdu_eq : duSec = DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu := by
+    ext y v
+    exact congrArg (fun L => L v) ((hdu y).trans
+      (DifferentialGeometry.Geometry.Operator.duSec_apply (I := I) u hu y).symm)
   have hsymm : ∀ y : M, ∀ U V : TangentSpace I y,
       nablaDuSec y (vec2 (I := I) U V) =
-        nablaDuSec y (vec2 (I := I) V U) :=
-    fun y U V =>
-      leviCivita_nablaDuSec_pointwise_symm
-        (I := I) g u hu duSec nablaDuSec hnabla hdu y U V
+        nablaDuSec y (vec2 (I := I) V U) := by
+    intro y U V
+    obtain ⟨S, hS⟩ :=
+      ContMDiffSection.exists_eq_at
+        (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) y U
+    obtain ⟨T, hT⟩ :=
+      ContMDiffSection.exists_eq_at
+        (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) y V
+    have hcanon := hessian_symm_apply_of_torsionFree (I := I) cov htf hu (x := y) S T
+    rw [← hdu_eq] at hcanon
+    have hvecUV : vec2 (I := I) U V = vec2 (I := I) (S y) (T y) := by
+      funext i
+      fin_cases i <;> simp [vec2, hS, hT]
+    have hvecVU : vec2 (I := I) V U = vec2 (I := I) (T y) (S y) := by
+      funext i
+      fin_cases i <;> simp [vec2, hS, hT]
+    rw [hvecUV, hvecVU, hnabla y S (T y), hnabla y T (S y)]
+    exact hcanon
   intro X Y Z
-  let cov := leviCivitaConnectionOfMetric (I := I) g
+  let cov := leviCivitaConnection (I := I) g
   obtain ⟨S, hSx⟩ :=
     ContMDiffSection.exists_eq_at
       (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
@@ -296,7 +265,7 @@ theorem oneFormLastTwoSymmAt_of_leviCivita_du
   have hright := nabla2OneFormRealizesAt_apply
     (I := I) cov duSec nablaDuSec x nabla2Du hnabla2 S Z Y
   have hs :=
-    DifferentialGeometry.Tensor.Coordinates.nabla0SFun_two_symm_of_symm
+    DifferentialGeometry.Geometry.Coordinates.NablaComponents.nabla0SFun_two_symm_of_symm
       (I := I) cov S nablaDuSec x hsymm Y Z
   rw [← hSx]
   rw [hleft, hright]

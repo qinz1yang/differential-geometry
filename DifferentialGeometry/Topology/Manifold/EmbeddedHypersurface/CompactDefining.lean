@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Coorientation
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.Coorientation
+
+public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

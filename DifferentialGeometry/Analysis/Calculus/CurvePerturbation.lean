@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Sard
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Calculus.Sard
+
+public section
 
 noncomputable section
 
@@ -48,16 +52,6 @@ theorem hasCompactSupport_curve_perturbation_sub
   funext p
   simp only [Pi.neg_apply]
   abel
-
-theorem contDiffOn_curve_spacetime_perturbation
-    {c : ℝ × ℝ → F} {ρ : ℝ × ℝ → ℝ} {O : Set (ℝ × ℝ)}
-    (hc : ContDiffOn ℝ ∞ c O) (hρ : ContDiffOn ℝ ∞ ρ O) :
-    ContDiffOn ℝ ∞ (fun q : F × (ℝ × ℝ) =>
-      (q.2.1, c q.2 - ρ q.2 • q.1)) (univ ×ˢ O) :=
-  (contDiff_fst.comp contDiff_snd).contDiffOn.prodMk
-    ((hc.comp contDiffOn_snd (fun _ h => h.2)).sub
-      ((hρ.comp contDiffOn_snd (fun _ h => h.2)).smul contDiffOn_fst))
-
 
 theorem exists_pos_curve_perturbation_mem_open
     {c : ℝ × ℝ → F} {p₀ : ℝ × ℝ}

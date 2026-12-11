@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Monotonicity
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -6,12 +10,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation
 
-open scoped Manifold ContDiff Topology BigOperators ENNReal
-open Bundle Manifold
-open DifferentialGeometry.Tensor0SBundle
+
+open scoped Manifold ContDiff _root_.Topology BigOperators ENNReal
+open _root_.Bundle Manifold
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -26,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsMan
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [T2Space N] [IsManifold I ∞ N]
   [SigmaCompactSpace N]
 
-noncomputable def MapMetricApproximationOn.congr {K : Set M} {ε : Real} {p : Nat} {F F' : M → N}
+protected noncomputable def MapMetricApproximationOn.congr {K : Set M} {ε : Real} {p : Nat} {F F' : M → N}
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
     (hdata : MapMetricApproximationOn (I := I) K ε p F g h)
     (hev : ∀ x ∈ K, F' =ᶠ[nhds x] F) :
@@ -48,7 +51,7 @@ noncomputable def MapMetricApproximationOn.congrEq {K : Set M} {ε : ℝ} {p : �
     MapMetricApproximationOn (I := I) K ε p F' g h :=
   D.congr (fun _ _ => Filter.EventuallyEq.of_eq hEq)
 
-noncomputable def MapMetricApproximationBoundsOn.congr {K : Set M} {c0 cov : ℝ} {p : ℕ} {F F' : M → N}
+protected noncomputable def MapMetricApproximationBoundsOn.congr {K : Set M} {c0 cov : ℝ} {p : ℕ} {F F' : M → N}
     {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric I N}
     (D : MapMetricApproximationBoundsOn (I := I) K c0 cov p F g h)
     (hev : ∀ x ∈ K, F' =ᶠ[nhds x] F) :
@@ -109,5 +112,5 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.congrSet {K K' : S
 
 end DataTransport
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation

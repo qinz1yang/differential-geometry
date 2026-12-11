@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductScalarRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampAnglePotential
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductEvolution
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ProductScalarRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampAngleEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampAnglePotential
+
+public section
 
 noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Parabolic
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 private theorem periodic_nonneg_on_interval
     {w : ℝ → ℝ → ℝ} {s v : ℝ} (hsv : s < v)
@@ -49,13 +52,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {D : RealTimeInterval} {a b s v : ℝ}
+  [T2Space M] {D : Analysis.TimeInterval.RealTimeInterval} {a b s v : ℝ}
 
 private theorem angle_lower_bound_of_evolution
     (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda)
     (hwindow : Icc s v ⊆ Icc a b)
-    (c : ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
     (hramp : c.IsRampOn B.family.metric lambda (Icc s v))
     (u₀ : ℝ) (hinit : ∀ x, u₀ ≤ c.angle B.family.metric lambda x s)
     (hper : ∀ x t, t ∈ Icc s v → c.angle B.family.metric lambda (x + 1) t =
@@ -118,15 +121,15 @@ private theorem angle_lower_bound_of_evolution
           hramp.2 x τ ⟨hτ.1.le, hτ.2.le⟩
         have hchain : 0 ≤ c.ds B.family.metric lambda
             (c.ds B.family.metric lambda (c.angle B.family.metric lambda)) x τ :=
-          le_zero_ds_ds_of_isLocalMin c B.family.metric lambda (c.angle B.family.metric lambda) x τ
+          DifferentialGeometry.Geometry.Flow.CurveShortening.le_zero_ds_ds_of_isLocalMin c B.family.metric lambda (c.angle B.family.metric lambda) x τ
             (hsdiff x τ hτ)
-            (ProductCurve.speed_pos_of_immersed c B.family.metric lambda hlambda hc.immersed x τ
+            (DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.speed_pos_of_immersed c B.family.metric lambda hlambda hc.immersed x τ
               ⟨hτ.1.le, hτ.2.le⟩)
             (hxdiff x τ hτ)
             (hxxdiff x τ hτ) hangle_min
         have hQ : 0 ≤ c.curvatureSq B.family.metric lambda x τ +
             c.ricciTangent B.family lambda x τ + B.B₀ := by
-          have h1 := ProductCurve.curvatureSq_add_ricciTangent_lower_bound
+          have h1 := DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.curvatureSq_add_ricciTangent_lower_bound
             B lambda x τ (hwindow ⟨hτ.1.le, hτ.2.le⟩) c
           linarith
         have hpde := hpde x τ ⟨hτ.1.le, hτ.2.le⟩
@@ -192,11 +195,10 @@ private theorem angle_lower_bound_of_evolution
           (Real.exp (B.B₀ * (t - s)) * Real.exp (-B.B₀ * (t - s))) := by ring
     _ = c.angle B.family.metric lambda x t := by rw [h4, mul_one]
 
-
-theorem ProductCurve.angle_lower_bound_of_isRampOn
+theorem _root_.DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.angle_lower_bound_of_isRampOn
     [SigmaCompactSpace M] [I.Boundaryless]
     (B : RicciBackground (I := I) (M := M) D a b)
-    (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
+    (c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
     (hsv : s < v) (hwindow : Icc s v ⊆ Icc a b)
     (hc : c.IsSolutionOn B.family.metric lambda (Icc s v))
     (hramp : c.IsRampOn B.family.metric lambda (Icc s v))
@@ -228,5 +230,4 @@ theorem ProductCurve.angle_lower_bound_of_isRampOn
   · intro y τ hτ
     exact (hpde y τ hτ).derivWithin ((uniqueDiffOn_Icc hsv) τ hτ)
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

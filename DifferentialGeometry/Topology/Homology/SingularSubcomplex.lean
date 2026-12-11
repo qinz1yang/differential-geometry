@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
+module
+
+public import DifferentialGeometry.Topology.Homology.SingularPair
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex Simplicial
 
@@ -6,7 +11,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology
 
 variable (X : TopCat.{u})
 
@@ -56,13 +61,13 @@ lemma singSub_eq_top_iff (A : Set X) : singSub X A = ⊤ ↔ A = Set.univ := by
   · rintro rfl
     exact singSub_univ X
 
-lemma singSub_iInf {ι : Sort*} [Nonempty ι] (A : ι → Set X) :
+lemma singSub_iInf {ι : Sort*} (A : ι → Set X) :
     singSub X (⋂ i, A i) = ⨅ i, singSub X (A i) := by
   ext n σ
   rw [mem_singSub_iff, Subfunctor.iInf_obj, Set.mem_iInter, Set.subset_iInter_iff]
   simp only [mem_singSub_iff]
 
-lemma singSub_empty [Nonempty X] : singSub X ∅ = ⊥ := by
+lemma singSub_empty : singSub X ∅ = ⊥ := by
   ext n σ
   rw [mem_singSub_iff]
   simp only [Set.subset_empty_iff, Set.range_eq_empty_iff, Subfunctor.bot_obj,
@@ -91,15 +96,9 @@ lemma mem_small_iff {ι : Type*} (U : ι → Set X) {n : SimplexCategoryᵒᵖ}
 lemma singSub_le_small {ι : Type*} (U : ι → Set X) (i : ι) : singSub X (U i) ≤ small X U :=
   le_iSup (fun i ↦ singSub X (U i)) i
 
-lemma small_le_iff {ι : Type*} (U : ι → Set X) (S : (TopCat.toSSet.obj X).Subcomplex) :
-    small X U ≤ S ↔ ∀ i, singSub X (U i) ≤ S :=
-  iSup_le_iff
-
-lemma small_le_top {ι : Type*} (U : ι → Set X) : small X U ≤ ⊤ := le_top
-
 lemma small_le_singSub_iUnion {ι : Type*} (U : ι → Set X) :
     small X U ≤ singSub X (⋃ i, U i) :=
-  (small_le_iff U _).2 fun i ↦ singSub_mono X (Set.subset_iUnion U i)
+  iSup_le_iff.2 fun i ↦ singSub_mono X (Set.subset_iUnion U i)
 
 lemma small_mono {ι : Type*} {U V : ι → Set X} (h : ∀ i, U i ⊆ V i) :
     small X U ≤ small X V :=
@@ -107,7 +106,7 @@ lemma small_mono {ι : Type*} {U V : ι → Set X} (h : ∀ i, U i ⊆ V i) :
 
 lemma small_mono_of_forall_exists {ι κ : Type*} {U : ι → Set X} {V : κ → Set X}
     (h : ∀ i, ∃ j, U i ⊆ V j) : small X U ≤ small X V := by
-  rw [small_le_iff]
+  rw [small, iSup_le_iff]
   intro i
   obtain ⟨j, hj⟩ := h i
   exact (singSub_mono X hj).trans (singSub_le_small V j)
@@ -126,7 +125,7 @@ lemma small_fin_two (U V : Set X) :
   exact sup_le (le_iSup (fun i ↦ singSub X (![U, V] i)) 0)
     (le_iSup (fun i ↦ singSub X (![U, V] i)) 1)
 
-lemma small_pair (U V : Set X) :
+protected lemma small_pair (U V : Set X) :
     small X (fun b : Bool ↦ bif b then U else V) = singSub X U ⊔ singSub X V := by
   simp [small_bool]
 
@@ -251,20 +250,9 @@ def singularSubcomplexRelativeHomologyIso (A : Set X) (n : ℕ) : (singSub X A).
 lemma singularSubcomplexRelativeHomologyIso_hom (A : Set X) (n : ℕ) :
     (singularSubcomplexRelativeHomologyIso X R A n).hom = SSetPair.homologyMap (singSubPairIso X A).hom R n := rfl
 
-lemma chainComplexMap_chainComplexπ {P P' : SSetPair.{u}} (f : P ⟶ P') :
-    SSet.chainComplexMap f.right R ≫ P'.chainComplexπ R =
-      P.chainComplexπ R ≫ SSetPair.chainComplexMap f R :=
-  ((SSetPair.chainComplexFunctorπ.{u} (ModuleCat.{u} ℤ)).app R).naturality f
-
-lemma homologyMap_homologyπ {P P' : SSetPair.{u}} (f : P ⟶ P') (n : ℕ) :
-    SSet.homologyMap f.right R n ≫ P'.homologyπ R n =
-      P.homologyπ R n ≫ SSetPair.homologyMap f R n := by
-  simp only [SSet.homologyMap, SSetPair.homologyπ, SSetPair.homologyMap, ← homologyMap_comp,
-    chainComplexMap_chainComplexπ]
-
 lemma homologyπ_singularSubcomplexRelativeHomologyIso_hom (A : Set X) (n : ℕ) :
     (singSub X A).pair.homologyπ R n ≫ (singularSubcomplexRelativeHomologyIso X R A n).hom = relπ R X A n := by
-  rw [singularSubcomplexRelativeHomologyIso_hom, ← homologyMap_homologyπ, singSubPairIso_hom_right]
+  rw [singularSubcomplexRelativeHomologyIso_hom, ← DifferentialGeometry.Topology.Homology.MayerVietoris.homologyMap_right_homologyπ, singSubPairIso_hom_right]
   exact (SSet.homologyMap_id _ R n).symm ▸ Category.id_comp _
 
 section embedding
@@ -303,23 +291,15 @@ def inclOfLE {A B : Set X} (h : A ⊆ B) : TopCat.of A ⟶ TopCat.of B :=
 @[reassoc (attr := simp)]
 lemma inclOfLE_incl {A B : Set X} (h : A ⊆ B) : inclOfLE h ≫ incl X B = incl X A := rfl
 
-lemma inclOfLE_inclOfLE {A B D : Set X} (h : A ⊆ B) (h' : B ⊆ D) :
-    inclOfLE h ≫ inclOfLE h' = inclOfLE (h.trans h') := rfl
-
 lemma inclOfLE_refl (A : Set X) : inclOfLE (le_refl A) = 𝟙 _ := rfl
 
 instance {A B : Set X} (h : A ⊆ B) : Mono (inclOfLE h) := mono_of_mono_fac (inclOfLE_incl h)
-
-lemma isEmbedding_incl (A : Set X) : _root_.Topology.IsEmbedding (incl X A) :=
-  _root_.Topology.IsEmbedding.subtypeVal
-
-lemma range_incl (A : Set X) : Set.range (incl X A) = A := Subtype.range_val
 
 abbrev inclRestrict (A B : Set X) : TopCat.of (Subtype.val ⁻¹' B : Set (TopCat.of A)) ⟶ X :=
   incl (TopCat.of A) (Subtype.val ⁻¹' B) ≫ incl X A
 
 lemma isEmbedding_inclRestrict (A B : Set X) : _root_.Topology.IsEmbedding (inclRestrict A B) :=
-  (isEmbedding_incl A).comp (isEmbedding_incl (X := TopCat.of A) _)
+  _root_.Topology.IsEmbedding.subtypeVal.comp _root_.Topology.IsEmbedding.subtypeVal
 
 lemma range_inclRestrict (A B : Set X) : Set.range (inclRestrict A B) = A ∩ B := by
   change Set.range (Subtype.val ∘ Subtype.val) = A ∩ B
@@ -402,4 +382,4 @@ lemma map_mem_singSub (A : Set X) {m n : SimplexCategoryᵒᵖ} (f : n ⟶ m)
     (TopCat.toSSet.obj X).map f σ ∈ (singSub X A).obj m :=
   (singSub X A).map f hσ
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology

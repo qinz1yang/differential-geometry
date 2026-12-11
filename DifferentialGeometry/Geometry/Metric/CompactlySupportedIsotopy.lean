@@ -1,0 +1,84 @@
+module
+
+public import DifferentialGeometry.Geometry.Metric.Isotopy.NearIdentity
+
+public section
+
+open DifferentialGeometry.Geometry.Exponential
+
+set_option autoImplicit false
+
+noncomputable section
+open scoped Manifold ContDiff Topology ENNReal
+open Set Function Bundle Filter Metric
+
+namespace DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+  DifferentialGeometry.Geometry.Exponential DifferentialGeometry.Geometry.Hyperbolic
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+section Generic1
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
+  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
+
+variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
+
+end Generic1
+
+section Generic2
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+  [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
+  [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold 𝓘(ℝ, E) M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)] [LocallyCompactSpace M]
+
+variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
+
+end Generic2
+
+universe u
+
+theorem exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
+    (A : CkAtlas (𝓡 3) Hm.Carrier) {D D1 D2 V : Set Hm.Carrier}
+    (hD1 : IsCompact D1) (hD2 : IsCompact D2)
+    (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (hV : IsOpen V)
+    (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k) :
+    withHyperbolicModelInstances% Hm as hE,
+    ∃ O : Set Hm.Carrier, IsOpen O ∧ D2 ⊆ O ∧ O ⊆ V ∧ ∃ ρ : ℝ, 0 < ρ ∧
+      ∀ ε : ℝ, 0 < ε → ∃ ε' : ℝ, 0 < ε' ∧
+        ∀ Φ : Hm.Carrier → Hm.Carrier, ContMDiffOn (𝓡 3) (𝓡 3) ∞ Φ O →
+          (∀ p ∈ O, riemannianEDistOf Hm.metric p (Φ p) < ENNReal.ofReal ρ) →
+          CkCloseInAtlas A D2 k ε' Φ →
+          ∃ (X : ∀ p : Hm.Carrier, TangentSpace (𝓡 3) p) (Ψ : ℝ → ℝ → Hm.Carrier → Hm.Carrier)
+            (C : Set Hm.Carrier),
+            ContMDiff (𝓡 3) (𝓡 3).tangent ∞ (secBundle X) ∧ CkSmall Hm.metric A X k ε ∧
+            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, Intrinsic.Geodesic.expMapIntrinsic Hm.metric hE p (X p) = Φ p) ∧
+            IsCompact C ∧ ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
+              (fun q : (ℝ × ℝ) × Hm.Carrier => Ψ q.1.1 q.1.2 q.2) ∧
+            (∀ s y, Ψ s s y = y) ∧ (∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y) ∧
+            (∀ s t y, y ∉ C → Ψ s t y = y) ∧
+            (∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ D, Ψ 0 t x = scaledExp Hm.metric hE X t x) ∧
+            (∀ x ∈ D, Ψ 0 1 x = Φ x) ∧
+            C ⊆ V ∧
+            (∀ t ∈ Icc (0 : ℝ) 1, ∀ x : Hm.Carrier, Ψ 0 t x = scaledExp Hm.metric hE X t x) ∧
+            (∀ t ∈ Icc (0 : ℝ) 1, CkCloseInAtlas A D2 k ε (scaledExp Hm.metric hE X t)) ∧
+            (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : Hm.Carrier,
+              let v := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) (fun r => Ψ r 0 p) μ
+                ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
+              Hm.metric.inner (Ψ μ 0 p) v v ≤ ε ^ 2) ∧
+            (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : Hm.Carrier,
+              riemannianEDistOf Hm.metric p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) :=
+  withHyperbolicModelInstances% Hm as hE,
+    DifferentialGeometry.Geometry.Metric.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
+      Hm.metric hE A hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
+
+
+end DifferentialGeometry.Geometry.Metric

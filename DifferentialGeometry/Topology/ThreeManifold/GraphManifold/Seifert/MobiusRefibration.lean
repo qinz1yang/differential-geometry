@@ -1,62 +1,25 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+module
 
-/-!
-# The Möbius circle bundle refibred over `D²(2, 2)`
+public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
+public import DifferentialGeometry.Analysis.Complex.CircleFourthRoot
+public import DifferentialGeometry.Analysis.Complex.SquareDifference
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
-Packet RG02 of the P1 survey, parts 1 and 2 and the pants coordinates of part 3. The orientable
-circle bundle over the Möbius band (the twisted `I`-bundle over the Klein bottle) is the survey's
-`N = (S¹ × A) / ((z, u) ∼ (-z, u⁻¹))`, `A = J⁻¹ (closedBall 0 3)`, `J u = (3/4) (u + u⁻¹)`. It is
-realized here, without a new quotient construction, inside the lens space `L(4, -1)`, the quotient
-of `S³` by `σ : (w₁, w₂) ↦ (i w₁, -i w₂)` (`mobiusLensGroup = lensSpaceFormGroup 4 (-1)`; `lensPair`
-are the coordinates of `lensCoordinates`, the group acts by `lensUnitAction ε`, `ε ^ 4 = 1`).
-
-Model. With `a = w₁²`, `b = w₂²` the invariant quartic `bundleQuartic = ‖a + b‖² - 4 ‖a - b‖²`
-descends (`lensDescend`) to `L(4, -1)`; its zero level is regular (`mfderiv_sphereQuartic_ne_zero`:
-the Euler identity `dQ(w) w = 4 Q(w)` and the explicit direction `bundleDirection` with
-`dQ = ‖bundleGradient‖²`), so `mobiusBundleSet = {Q ≤ 0}` in the universe lift `mobiusLens` is a
-regular sublevel set and `mobiusBundleCarrier` is a compact carrier, oriented by `L(4, -1)`, whose
-boundary is `{Q = 0}` (`mobiusBundleCarrier_boundary`), the preimage of the circle `‖J‖ = 3`
-(`mobiusBundleSet_isBoundaryPoint_iff_base`). On `{Q ≤ 0}` one has `a ≠ b`.
-The survey's coordinates are `modelPoint = (z, u)`, `z = (a - b) / ‖a - b‖`,
-`u = -(w₁ + w₂) / (w₁ - w₂)`: `joukowski u` is the base point, `σ` acts by
-`modelDeck (z, u) = (-z, u⁻¹)` and `-1 = σ²` trivially, and two points of `{Q ≤ 0} ⊆ S³` have
-the same image in `L(4, -1)` iff their model points agree or differ by `modelDeck`
-(`projection_eq_iff_modelPoint`), and every `(z, u) ∈ S¹ × A` with `u ≠ 0` is a model point
-(`exists_sphere_modelPoint`). So `mobiusBundleSet` is `N` as a set, with the smooth structure of
-`L(4, -1)`.
-
-Seifert structure. The Hopf rotation `ν • (w₁, w₂) = (ν w₁, ν w₂)` commutes with `σ` and descends
-to smooth maps `bundleRotate ν` of `L(4, -1)` and `mobiusBundleRotate ν` of `N`. The base map
-`mobiusBundleBase = J = -(3/2) (a + b) / (a - b)` is smooth (`contMDiff_mobiusBundleBase`; local
-smoothness of descended functions is `contMDiffAt_lensDescend`), takes values in `closedBall 0 3`,
-is onto it (`exists_mobiusBundleBase_eq`), is invariant, and its fibres are the orbits
-(`exists_mobiusBundleRotate_eq`). The stabilizer of a point is `{ν² = 1}` off `J = ±3/2`
-(`mobiusBundleRotate_eq_self_iff`) and `{ν⁴ = 1}` over the cone points `±3/2`, the hole centres of
-`planarModel 3` (`mobiusBundleRotate_eq_self_iff_of_cone`): the two exceptional fibres have
-multiplicity `2`. They are `w₁ = 0` (`J = 3/2`, `u = 1`) and `w₂ = 0` (`J = -3/2`, `u = -1`)
-(`bundleBasePoint_eq_iff_fst`, `modelAnnulusPoint_eq_one_iff` and the `snd`/`neg_one` versions).
-
-Pants coordinates. The fibre coordinate `pantsFibrePoint = w₁ w₂ / ‖w₁ w₂‖` is `σ`-invariant and
-is multiplied by `ν²` under the rotation. On `mobiusPants = {J ∈ planarModel 3}` the map
-`(J, w₁ w₂ / ‖w₁ w₂‖)` is a bijection onto `planarModel 3 × S¹` (`mobiusPantsEquiv`) intertwining
-the rotation with `(ζ, μ) ↦ (ζ, ν² μ)` (`mobiusPantsCoordinates_rotate`); its second coordinate is
-smooth off the exceptional fibres (`contMDiffAt_mobiusBundleFibre`). Smoothness of the inverse, the
-solid-torus charts, the seam slopes `(2, ±1)` and the `TwistedIBundle` assembly are not done here.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open scoped Manifold ContDiff Topology ComplexConjugate
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open scoped Manifold ContDiff Topology ComplexConjugate EuclideanSpace
 
 universe u
 
-namespace GC.Seifert
-
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def lensPair : EuclideanSpace ℝ (Fin 4) ≃L[ℝ] ℂ × ℂ :=
   lensCoordinates.toContinuousLinearEquiv.trans (WithLp.prodContinuousLinearEquiv 2 ℝ ℂ ℂ)
@@ -127,10 +90,10 @@ theorem projection_eq_projection_iff (x y : sphere (0 : EuclideanSpace ℝ (Fin 
   · rintro ⟨γ, hγ⟩
     obtain ⟨ε, hε, h⟩ := exists_lensUnit_of_group γ
     refine ⟨ε, hε, ?_⟩
-    rw [← hγ, Geometry.sphereDiffeo_coe, h]
+    rw [← hγ, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, h]
   · rintro ⟨ε, hε, h⟩
     obtain ⟨γ, hγ⟩ := exists_group_of_pow_four hε
-    exact ⟨γ, Subtype.ext (lensPair.injective (by rw [Geometry.sphereDiffeo_coe, hγ, h]))⟩
+    exact ⟨γ, Subtype.ext (lensPair.injective (by rw [DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, hγ, h]))⟩
 
 def lensDescend {α : Type*} (f : ℂ × ℂ → α)
     (hf : ∀ ε : Circle, ε ^ 4 = 1 → ∀ p, f (lensUnitAction ε p) = f p) :
@@ -169,11 +132,6 @@ theorem lensUnitAction_sq {ε : Circle} (hε : ε ^ 4 = 1) (p : ℂ × ℂ) :
 def bundleQuartic (p : ℂ × ℂ) : ℝ :=
   ‖p.1 ^ 2 + p.2 ^ 2‖ ^ 2 - 4 * ‖p.1 ^ 2 - p.2 ^ 2‖ ^ 2
 
-theorem bundleQuartic_lensUnitAction {ε : Circle} (hε : ε ^ 4 = 1) (p : ℂ × ℂ) :
-    bundleQuartic (lensUnitAction ε p) = bundleQuartic p := by
-  obtain ⟨h1, h2⟩ := lensUnitAction_sq hε p
-  have hn : ‖(ε : ℂ) ^ 2‖ = 1 := by rw [norm_pow, Circle.norm_coe, one_pow]
-  simp only [bundleQuartic, h1, h2, ← mul_add, ← mul_sub, norm_mul, hn, one_mul]
 
 theorem contDiff_bundleQuartic : ContDiff ℝ ∞ bundleQuartic :=
   ((contDiff_norm_sq ℝ).comp ((contDiff_fst.pow 2).add (contDiff_snd.pow 2))).sub
@@ -357,7 +315,11 @@ instance mobiusLens_secondCountable : SecondCountableTopology mobiusLens.{u}.Car
 
 theorem bundleQuartic_invariant :
     ∀ ε : Circle, ε ^ 4 = 1 → ∀ p, bundleQuartic (lensUnitAction ε p) = bundleQuartic p :=
-  fun _ hε p => bundleQuartic_lensUnitAction hε p
+  by
+    intro ε hε p
+    obtain ⟨h1, h2⟩ := lensUnitAction_sq hε p
+    have hn : ‖(ε : ℂ) ^ 2‖ = 1 := by rw [norm_pow, Circle.norm_coe, one_pow]
+    simp only [bundleQuartic, h1, h2, ← mul_add, ← mul_sub, norm_mul, hn, one_mul]
 
 def lensUp (q : mobiusLensGroup.Orbit) : mobiusLens.{u}.Carrier :=
   ClosedOrientedManifold.uliftDiffeomorph.{0, u}
@@ -392,7 +354,7 @@ theorem mobiusBundleFunction_regular (y : mobiusLens.{u}.Carrier)
   have hyx : y = lensUp (mobiusLensGroup.projection x) := by
     rw [hx, lensUp_lensDown]
   subst hyx
-  exact mfderiv_ne_zero_of_comp (J := 𝓡 3)
+  exact DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓡 3)
     (s := fun z : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 =>
       lensUp.{u} (mobiusLensGroup.projection z)) (y := x)
     (contMDiff_mobiusBundleFunction.mdifferentiableAt (by simp))
@@ -461,11 +423,11 @@ theorem lensUnitAction_rotatePair (ε ν : Circle) (p : ℂ × ℂ) :
 
 def lensRotation (ν : Circle) : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯
     sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
-  Geometry.sphereDiffeo (lensPairRotation ν ν)
+  DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (lensPairRotation ν ν)
 
 theorem lensPair_lensRotation (ν : Circle) (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     lensPair (lensRotation ν x : EuclideanSpace ℝ (Fin 4)) = rotatePair ν (lensPair x) := by
-  rw [lensRotation, Geometry.sphereDiffeo_coe, lensPair_lensPairRotation]
+  rw [lensRotation, DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo_coe, lensPair_lensPairRotation]
   rfl
 
 def bundleRotate (ν : Circle) : mobiusLensGroup.Orbit → mobiusLensGroup.Orbit :=
@@ -542,27 +504,6 @@ theorem circleI_pow_four : circleI ^ 4 = 1 := by
   rw [Circle.coe_pow, coe_circleI, Circle.coe_one]
   exact Complex.I_pow_four
 
-theorem exists_circle_sq_eq {k : ℂ} (hk : ‖k‖ = 1) : ∃ κ : Circle, (κ : ℂ) ^ 2 = k := by
-  refine ⟨Circle.exp (Complex.arg k / 2), ?_⟩
-  have h := Complex.norm_mul_exp_arg_mul_I k
-  rw [hk, Complex.ofReal_one, one_mul] at h
-  rw [Circle.coe_exp, ← Complex.exp_nat_mul]
-  convert h using 2
-  push_cast
-  ring
-
-theorem exists_scalar_of_cross {a b c d : ℂ} (hab : a ≠ 0 ∨ b ≠ 0) (h : c * b = a * d) :
-    ∃ k, c = k * a ∧ d = k * b := by
-  by_cases ha : a = 0
-  · have hb : b ≠ 0 := hab.resolve_left (not_not.mpr ha)
-    refine ⟨d / b, ?_, by field_simp⟩
-    rw [ha, zero_mul] at h
-    rw [ha, mul_zero]
-    exact (mul_eq_zero.mp h).resolve_right hb
-  · refine ⟨c / a, by field_simp, ?_⟩
-    field_simp
-    linear_combination -h
-
 theorem exists_rotate_of_bundleBasePoint_eq {p q : ℂ × ℂ}
     (hpn : ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2 = 1) (hqn : ‖q.1‖ ^ 2 + ‖q.2‖ ^ 2 = 1)
     (hp : p.1 ^ 2 - p.2 ^ 2 ≠ 0) (hq : q.1 ^ 2 - q.2 ^ 2 ≠ 0)
@@ -574,13 +515,13 @@ theorem exists_rotate_of_bundleBasePoint_eq {p q : ℂ × ℂ}
     by_contra hcon
     rw [not_or, not_not, not_not] at hcon
     exact hp (by rw [hcon.1, hcon.2, sub_zero])
-  obtain ⟨k, hk1, hk2⟩ := exists_scalar_of_cross hp0 hc
+  obtain ⟨k, hk1, hk2⟩ := DifferentialGeometry.Analysis.Complex.exists_mul_eq_of_cross_eq hp0 hc
   have hnorm : ‖k‖ = 1 := by
     have e1 : ‖q.1‖ ^ 2 = ‖k‖ * ‖p.1‖ ^ 2 := by rw [← norm_pow, hk1, norm_mul, norm_pow]
     have e2 : ‖q.2‖ ^ 2 = ‖k‖ * ‖p.2‖ ^ 2 := by rw [← norm_pow, hk2, norm_mul, norm_pow]
     have h3 : ‖k‖ * (‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) = 1 := by rw [mul_add, ← e1, ← e2, hqn]
     rwa [hpn, mul_one] at h3
-  obtain ⟨κ, hκ⟩ := exists_circle_sq_eq hnorm
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.Analysis.Complex.exists_circle_sq_eq_of_norm_eq_one hnorm
   have hs1 : q.1 = κ * p.1 ∨ q.1 = -(κ * p.1) :=
     sq_eq_sq_iff_eq_or_eq_neg.mp (by rw [hk1, mul_pow, hκ])
   have hs2 : q.2 = κ * p.2 ∨ q.2 = -(κ * p.2) :=
@@ -837,9 +778,7 @@ def modelPoint (p : ℂ × ℂ) : ℂ × ℂ := (modelFibrePoint p, modelAnnulus
 
 def modelDeck (q : ℂ × ℂ) : ℂ × ℂ := (-q.1, q.2⁻¹)
 
-theorem sub_ne_zero_of_sq_sub_sq_ne_zero {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
-    p.1 - p.2 ≠ 0 ∧ p.1 + p.2 ≠ 0 :=
-  ⟨fun h => hab (by rw [sq_sub_sq, h, mul_zero]), fun h => hab (by rw [sq_sub_sq, h, zero_mul])⟩
+export Complex (sub_ne_zero_of_sq_sub_sq_ne_zero)
 
 theorem joukowski_modelAnnulusPoint {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
     joukowski (modelAnnulusPoint p) = bundleBasePoint p := by
@@ -900,11 +839,7 @@ theorem modelPoint_lensUnitAction_of_sq_eq_neg_one {ε : Circle} (hε : (ε : �
     rw [inv_div, div_neg, neg_div, neg_mul, sub_neg_eq_add, ← sub_eq_add_neg, ← mul_add,
       ← mul_sub, mul_div_mul_left _ _ hne]
 
-theorem sq_eq_one_or_neg_one {ε : Circle} (hε : ε ^ 4 = 1) :
-    (ε : ℂ) ^ 2 = 1 ∨ (ε : ℂ) ^ 2 = -1 := by
-  have h4 : ((ε : ℂ) ^ 2) ^ 2 = 1 ^ 2 := by
-    rw [← pow_mul, one_pow, ← Circle.coe_pow, hε, Circle.coe_one]
-  exact sq_eq_sq_iff_eq_or_eq_neg.mp h4
+export _root_.Circle (sq_eq_one_or_neg_one)
 
 theorem eq_or_eq_neg_of_modelPoint_eq {p q : ℂ × ℂ}
     (hpn : ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2 = 1) (hqn : ‖q.1‖ ^ 2 + ‖q.2‖ ^ 2 = 1)
@@ -921,7 +856,7 @@ theorem eq_or_eq_neg_of_modelPoint_eq {p q : ℂ × ℂ}
     by_contra hcon
     rw [not_or, not_not, not_not] at hcon
     exact hp (by rw [hcon.1, hcon.2]; ring)
-  obtain ⟨k, hk1, hk2⟩ := exists_scalar_of_cross hp0 hc
+  obtain ⟨k, hk1, hk2⟩ := DifferentialGeometry.Analysis.Complex.exists_mul_eq_of_cross_eq hp0 hc
   have hk : ‖k‖ ^ 2 = 1 := by
     have h3 : ‖k‖ ^ 2 * (‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) = 1 := by
       rw [← hqn, hk1, hk2, norm_mul, norm_mul, mul_pow, mul_pow, mul_add]
@@ -933,7 +868,7 @@ theorem eq_or_eq_neg_of_modelPoint_eq {p q : ℂ × ℂ}
     simp only [modelPoint, modelFibrePoint] at hf
     rw [hd, norm_mul, norm_pow, hk, one_mul] at hf
     have hn : (‖p.1 ^ 2 - p.2 ^ 2‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hp)
-    rw [div_left_inj' hn] at hf
+    rw [div_left_inj₀ hn] at hf
     exact mul_right_cancel₀ hp (by rw [hf, one_mul])
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp (hk2'.trans (one_pow 2).symm) with hk' | hk'
   · left
@@ -964,7 +899,7 @@ theorem projection_eq_iff_modelPoint (x y : sphere (0 : EuclideanSpace ℝ (Fin 
         simp only [lensUnitAction, norm_mul, Circle.norm_coe, one_mul]
         exact norm_sq_lensPair_sphere x
       have hq : bundleQuartic (lensUnitAction ε (lensPair x)) ≤ 0 := by
-        rwa [bundleQuartic_lensUnitAction hε]
+        rwa [bundleQuartic_invariant ε hε]
       rcases eq_or_eq_neg_of_modelPoint_eq hn (norm_sq_lensPair_sphere y)
           (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos
             (fun h0 => lensPair_ne_zero x (by
@@ -1068,7 +1003,7 @@ theorem exists_mobiusBundle_base_fibre (ζ μ : ℂ) (hζ : ‖ζ‖ ≤ 3) (h1 
     intro h0
     rw [h0, norm_zero] at hn
     exact zero_ne_one hn
-  obtain ⟨ν, hν⟩ := exists_circle_sq_eq (k := μ / mobiusBundleFibre y)
+  obtain ⟨ν, hν⟩ := DifferentialGeometry.Analysis.Complex.exists_circle_sq_eq_of_norm_eq_one (k := μ / mobiusBundleFibre y)
     (by rw [norm_div, hμ, hn, div_one])
   refine ⟨mobiusBundleRotate ν y, by rw [mobiusBundleBase_rotate, hy], ?_⟩
   rw [mobiusBundleFibre_rotate, hν, div_mul_cancel₀ _ hne]
@@ -1138,7 +1073,7 @@ theorem exists_sphere_modelPoint (z u : ℂ) (hz : ‖z‖ = 1) (hu : u ≠ 0)
   have hr2 : r ^ 2 * (‖u - 1‖ ^ 2 + ‖u + 1‖ ^ 2) = 1 := by
     rw [hrdef, inv_pow, Real.sq_sqrt hsum.le, inv_mul_cancel₀ hsum.ne']
   have hun : ‖u‖ ≠ 0 := norm_ne_zero_iff.mpr hu
-  obtain ⟨κ, hκ⟩ := exists_circle_sq_eq (k := -z * conj u / ‖u‖) (by
+  obtain ⟨κ, hκ⟩ := DifferentialGeometry.Analysis.Complex.exists_circle_sq_eq_of_norm_eq_one (k := -z * conj u / ‖u‖) (by
     rw [norm_div, norm_mul, norm_neg, hz, Complex.norm_conj, one_mul, Complex.norm_real,
       Real.norm_of_nonneg (norm_nonneg _), div_self hun])
   obtain ⟨c, hcdef⟩ : ∃ c : ℂ, c = (r : ℂ) * κ := ⟨_, rfl⟩
@@ -1271,4 +1206,4 @@ theorem mobiusBundleSet_isBoundaryPoint_iff_base (y : mobiusBundleSet.{u}) :
   exact bundleQuartic_eq_zero_iff
     (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos (lensPair_ne_zero x) hq)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

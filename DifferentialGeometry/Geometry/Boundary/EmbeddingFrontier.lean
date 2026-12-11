@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -10,7 +14,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H W F H' M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -39,7 +43,7 @@ theorem mem_interior_range_of_injective_mfderiv
   have hd : HasFDerivAt g (A : E →L[ℝ] F) (p w) :=
     (hι.mdifferentiableAt (by decide)).hasMFDerivAt.2.hasFDerivAt hmodel
   have hmap : Filter.map g (𝓝 (p w)) = 𝓝 (q (ι w)) := by
-    rw [(hg.hasStrictFDerivAt' hd (by simp)).map_nhds_eq_of_equiv]
+    rw [(hg.hasStrictFDerivAt hd (by simp)).map_nhds_eq_of_equiv]
     simp only [g, p, Function.comp_apply, extChartAt_to_inv]
   let U := p.target ∩ (ι ∘ p.symm) ⁻¹' q.source
   have hU : U ∈ 𝓝 (p w) := by

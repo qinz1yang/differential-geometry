@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Bundle.Section
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Metric
 section General
@@ -24,8 +27,8 @@ private theorem metricCovDeriv_eq_on_open
         metricCovDeriv k gRef m (x : M) slots := by
     simpa only [metricCovDeriv_eq_covDerivOfField] using
       covDerivOfField_restrictOpen gRef U
-        (Tensor0SBundle.metricTensorField (k.restrictOpen U))
-        (Tensor0SBundle.metricTensorField k) (fun y slots => rfl) m x slots
+        (Connection.MetricCompatibility.Tensor.metricTensorField (k.restrictOpen U))
+        (Connection.MetricCompatibility.Tensor.metricTensorField k) (fun y slots => rfl) m x slots
   ext slots
   rw [← hres h₁ slots, ← hres h₂ slots, heq]
 
@@ -48,7 +51,7 @@ theorem metricCovDeriv_eq_of_eqOn_open_closure
       Continuous (fun y : M => metricCovDeriv k gRef m y (fun i => W i y)) := by
     have hd : ContMDiff I 𝓘(ℝ) ∞
         (fun y : M => metricCovDeriv k gRef m y (fun i => W i y)) := fun y =>
-      Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+      Connection.TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
         (metricCovDeriv k gRef m) W y
     exact hd.continuous
   have hvals : EqOn
@@ -64,13 +67,13 @@ end General
 section Cylinder
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev Cyl := Metric.sphere (0 : E) 1 × ℝ
+abbrev JoinJets.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
+abbrev Cyl := Metric.sphere (0 : E) 1 × ℝ
 
 theorem metricCovDeriv_eq_at_height_zero_of_eq_on_negative
     (U : TopologicalSpace.Opens (Cyl (E := E)))
-    (h₁ h₂ gRef : SmoothRiemannianMetric IC U)
-    (heq : ∀ y : U, (y : Cyl (E := E)).2 < 0 → ∀ v w : TangentSpace IC y,
+    (h₁ h₂ gRef : SmoothRiemannianMetric JoinJets.CylinderModel U)
+    (heq : ∀ y : U, (y : Cyl (E := E)).2 < 0 → ∀ v w : TangentSpace JoinJets.CylinderModel y,
       h₁.inner y v w = h₂.inner y v w)
     (x : U) (hx : (x : Cyl (E := E)).2 = 0) (m : ℕ) :
     metricCovDeriv h₁ gRef m x = metricCovDeriv h₂ gRef m x := by

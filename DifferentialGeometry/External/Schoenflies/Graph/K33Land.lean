@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.PrePolygonArc
-import DifferentialGeometry.External.Schoenflies.Graph.K33Closed
+module
+
+public import DifferentialGeometry.External.Schoenflies.PrePolygonArc
+public import DifferentialGeometry.External.Schoenflies.Graph.K33Closed
+
+@[expose] public section
 
 /-!
 # `lem:k33` and `cor:k33-subdivision`, with nothing assumed

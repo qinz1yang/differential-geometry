@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLengthPartition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampLength
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampLength
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLengthPartition
+
+public section
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -25,8 +29,8 @@ theorem polygonVertex_distance_sum_le_loopLength (g : SmoothRiemannianMetric I Q
   have h := DifferentialGeometry.sum_toReal_riemannianEDistOf_le_arcLength g
     γ.contMDiff_lift (fun i : ℕ => (i : ℝ) / N) hmono N
   rw [Nat.cast_zero, zero_div, div_self hNR.ne'] at h
-  have hlen : DifferentialGeometry.Geometry.Riemannian.Variation.arcLength g
-      (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 1 =
+  have hlen : DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength g
+      (fun t : ℝ => γ.toContinuousLoop (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) 0 1 =
       loopLength g γ.toContinuousLoop := by
     rw [loopLength, ← restrict_Ioc_eq_restrict_Icc,
       ← intervalIntegral.integral_of_le zero_le_one]
@@ -62,4 +66,4 @@ theorem initialRamp_flatPolygon_length_le (g : SmoothRiemannianMetric I Q)
   (initialRamp_length_le g c lambda t).trans
     (add_le_add_left (flatPolygon_loopLength_le g P hN γ c hc hseg) _)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

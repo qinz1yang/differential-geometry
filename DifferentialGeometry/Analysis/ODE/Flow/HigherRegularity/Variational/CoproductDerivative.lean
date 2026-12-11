@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderSmoothness
+module
 
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.OrbitComparison
+
+public section
 
 noncomputable section
 
@@ -12,8 +15,6 @@ namespace ODE
 namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-
-attribute [local instance] variationalAugmentedEndNormedAddCommGroup
 
 section VariationalLinearMapCongr
 
@@ -40,7 +41,7 @@ theorem variationalLinearMapAt_congr_of_eqOn
     have hα_eq : α₁ s = α₂ s := h_eq hs
     rw [hα_eq]
     exact h_dw
-  have h_eq_y := IsVariationalSolutionOn.unique_Icc hT hA_cont_1 h_solution_1 h_solution_2_as_1
+  have h_eq_y := C1Regularity.unique_Icc hT hA_cont_1 h_solution_1 h_solution_2_as_1
   rw [variationalLinearMapAt_apply, variationalLinearMapAt_apply]
   exact h_eq_y ht
 
@@ -310,9 +311,9 @@ theorem exists_fderiv_eq_fromAugmentedFlow_coprod_timePieceFn
       have h_pre : ‖fderiv ℝ (f τ) z‖ ≤ K_pre :=
         hK_pre_bd ((τ, z) : ℝ × E) hp_in
       have h_le_K_orig : ‖fderiv ℝ (f τ) z‖ ≤ K_orig := by rw [hK_orig_def]; linarith
-      rw [← NNReal.coe_le_coe, coe_nnnorm, hK_origN_eq]
+      rw [← NNReal.coe_le_coe, coe_nnNorm, hK_origN_eq]
       exact h_le_K_orig
-    exact (convex_closedBall x₀ r₀_lip).lipschitzOnWith_of_nnnorm_fderiv_le
+    exact (convex_closedBall x₀ r₀_lip).lipschitzOnWith_of_nnNorm_fderiv_le
       (f := f τ) (C := K_origN) (fun z _ => hf_τ_diff_at z) hbound
   have ht₀_Ioo_final : t₀ ∈ Ioo (t₀ - T_final) (t₀ + T_final) :=
     ⟨by linarith, by linarith⟩
@@ -471,7 +472,7 @@ theorem exists_fderiv_eq_fromAugmentedFlow_coprod_timePieceFn
         (sub_le_sub_left (le_of_lt hT_final_lt_mid) t₀)
         (add_le_add_right (le_of_lt hT_final_lt_mid) t₀)
     have h_solution_mid_restricted := h_solution_mid.mono hsub_final_mid
-    have h_eq_y := IsVariationalSolutionOn.unique_Icc hT_final_pos hA_cont_orbit_Φ
+    have h_eq_y := C1Regularity.unique_Icc hT_final_pos hA_cont_orbit_Φ
       h_solution_mid_restricted h_solution_final
     rw [variationalLinearMapAt_apply, variationalLinearMapAt_apply]
     exact h_eq_y ht_Icc_final

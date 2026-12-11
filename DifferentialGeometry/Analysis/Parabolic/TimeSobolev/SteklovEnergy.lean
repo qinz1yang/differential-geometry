@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
+
+public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ theorem timeL2.tendsto_integral_bilinear_steklovAverage
     {C : ℝ} (hC : ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ C)
     (u : timeL2 X T) (v : timeL2 Y T) :
     Tendsto (fun h => ∫ t, A t (u t)
-        (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage h
+        (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage h
           ((Icc (0 : ℝ) T).indicator v) t) ∂timeMeasure T)
       (𝓝[≠] 0) (𝓝 (∫ t, A t (u t) (v t) ∂timeMeasure T)) := by
   have h := ((MeasureTheory.continuous_integral_bilinear_lp_right A hA hC u).tendsto v).comp
@@ -75,10 +79,10 @@ theorem timeL2.integral_bilinear_le_of_cutoff_steklov_identity
     {ζ : ℝ → ℝ} (hζ : MemLp ζ ∞ volume) (hζpos : ∀ᵐ t ∂volume, 0 ≤ ζ t)
     {K : ℝ≥0} (hζlip : LipschitzWith K ζ)
     (htest : ∀ s : ℝ, 0 < s →
-      (∫ t, A t (u t) (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s
+      (∫ t, A t (u t) (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s
           ((Icc (0 : ℝ) T).indicator u) t)
         ∂timeMeasure T) =
-        (∫ t, D t (u t) (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s
+        (∫ t, D t (u t) (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s
           ((Icc (0 : ℝ) T).indicator u) t)
           ∂timeMeasure T) +
           ∫ t, ζ t * B (u t)
@@ -96,9 +100,9 @@ theorem timeL2.integral_bilinear_le_of_cutoff_steklov_identity
   filter_upwards [self_mem_nhdsWithin] with s hs
   rw [htest s hs]
   have hU : MemLp ((Icc (0 : ℝ) T).indicator u) 2 volume :=
-    (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
+    (memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
   have hζ' : MemLp ζ ∞ volume := hζ
-  have henergy := integral_mul_bilinear_diffQuot_le B hB hBpos hU hζ' hζpos hζlip
+  have henergy := Integration.Lp.integral_mul_bilinear_diffQuot_le B hB hBpos hU hζ' hζpos hζlip
     hs
   rw [← integral_timeL2_indicator_bilinear_diag B u,
     ← integral_timeL2_indicator_weight_diffQuot B ζ u s] at henergy
@@ -121,16 +125,16 @@ theorem timeL2.integral_mul_bilinear_le_of_forced_cutoff_steklov_identity
     {K : ℝ≥0} (hζlip : LipschitzWith K ζ)
     (htest : ∀ s : ℝ, 0 < s →
       (∫ t, ζ t * F t (u t)
-          (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s
+          (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s
             ((Icc (0 : ℝ) T).indicator u) t) ∂timeMeasure T) =
         (∫ t, _root_.deriv ζ t * B (u t)
-          (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s
+          (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s
             ((Icc (0 : ℝ) T).indicator u) t) ∂timeMeasure T) +
           (∫ t, ζ t * B (u t)
             (s⁻¹ • ((Icc (0 : ℝ) T).indicator u (t + s) -
               (Icc (0 : ℝ) T).indicator u t)) ∂timeMeasure T) +
           ∫ t, ζ t * ℓ t
-            (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s
+            (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s
               ((Icc (0 : ℝ) T).indicator u) t) ∂timeMeasure T) :
     (∫ t, ζ t * F t (u t) (u t) ∂timeMeasure T) ≤
       (3 * (K : ℝ) / 2) * ∫ t, B (u t) (u t) ∂timeMeasure T +
@@ -185,12 +189,12 @@ theorem timeL2.integral_mul_bilinear_le_of_forced_cutoff_steklov_identity
     apply le_of_tendsto_of_tendsto hleft hright
     filter_upwards [self_mem_nhdsWithin] with s hs
     change (∫ t, ζ t * F t (u t)
-      (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s
+      (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s
         ((Icc (0 : ℝ) T).indicator u) t) ∂timeMeasure T) ≤ _
     rw [htest s hs]
     have hU : MemLp ((Icc (0 : ℝ) T).indicator u) 2 volume :=
-      (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
-    have henergy := integral_mul_bilinear_diffQuot_le B hB hBpos hU hζ hζpos hζlip hs
+      (memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp u)
+    have henergy := Integration.Lp.integral_mul_bilinear_diffQuot_le B hB hBpos hU hζ hζpos hζlip hs
     rw [← integral_timeL2_indicator_bilinear_diag B u,
       ← integral_timeL2_indicator_weight_diffQuot B ζ u s] at henergy
     exact add_le_add_left (add_le_add_right henergy _) _
@@ -229,10 +233,10 @@ theorem timeL2.integral_mul_bilinear_le_of_cutoff_steklov_identity
     {K : ℝ≥0} (hζlip : LipschitzWith K ζ)
     (htest : ∀ s : ℝ, 0 < s →
       (∫ t, ζ t * F t (u t)
-          (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s
+          (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s
             ((Icc (0 : ℝ) T).indicator u) t) ∂timeMeasure T) =
         (∫ t, _root_.deriv ζ t * B (u t)
-          (DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage s
+          (DifferentialGeometry.Analysis.Integration.Lp.steklovAverage s
             ((Icc (0 : ℝ) T).indicator u) t) ∂timeMeasure T) +
           ∫ t, ζ t * B (u t)
             (s⁻¹ • ((Icc (0 : ℝ) T).indicator u (t + s) -

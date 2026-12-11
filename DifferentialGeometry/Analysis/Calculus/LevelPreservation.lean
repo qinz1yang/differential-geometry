@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Order.IntermediateValue
+
+public section
 
 open Set
 

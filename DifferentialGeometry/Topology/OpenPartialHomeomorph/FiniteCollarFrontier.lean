@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.CylinderBoundarySide
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+module
+
+public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CylinderBoundarySide
+
+public section
 
 set_option autoImplicit false
 

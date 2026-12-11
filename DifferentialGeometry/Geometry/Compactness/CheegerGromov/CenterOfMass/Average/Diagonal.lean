@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.TwoParameterConvergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Bump
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Bump
+
+public section
 
 set_option autoImplicit false
 
@@ -7,11 +10,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average
 
-open Bundle
-open scoped Manifold ContDiff Topology
+
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -21,14 +24,14 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 section Diagonal
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Comparison
 
 variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
   [T2Space M'] [T2Space (TangentBundle I M')] [SigmaCompactSpace M']
   [ConnectedSpace M'] [T3Space M']
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [CompleteSpace E] in
 theorem centerOfMass_diag
     [Module.Finite ℝ E]
@@ -46,8 +49,8 @@ theorem centerOfMass_diag
   rw [mul_zero] at hd
   exact dist_le_zero.mp hd
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] in
 theorem normalChartCenterOfMass_diag
     [Module.Finite ℝ E]
@@ -63,8 +66,8 @@ theorem normalChartCenterOfMass_diag
     ((NormalCoordinates.normalChartAt (I := I) g p).symm z) (fun _ => rfl)]
   exact NormalCoordinates.normalChartAt_right_inv (I := I) g p hz
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [CompleteSpace E] in
 theorem centerOfMass_delta
     [Module.Finite ℝ E]
@@ -95,8 +98,8 @@ theorem centerOfMass_delta
   exact ((centerOfMass.unique (I := I) (g := g) (μ := μ) (points := points) (join := join)
     (p := p) (r := r) h) (points i0) hmin).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] in
 theorem diagEventuallyEqId
     [Module.Finite ℝ E]
@@ -116,8 +119,8 @@ theorem diagEventuallyEqId
   filter_upwards [hV.mem_nhds hxV] with z hz
   rw [hagree z hz, normalChartCenterOfMass_diag (I := I) g (μfun z) join p r z (hVtgt hz) (H z hz)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] in
 omit [CompleteSpace E] in
 theorem centerOfMass_eq_point_of_bump_weights
@@ -129,21 +132,21 @@ theorem centerOfMass_eq_point_of_bump_weights
     (hfar : ∀ j, j ≠ i0 → (f j).rOut ≤ ‖J j x₀‖)
     (hmem0 : ‖J i0 x₀‖ ≤ (f i0).rIn)
     (H : CenterOfMassConditions (I := I) g
-      (fun i => normWeights (bumpNum χ (fun i' => ⇑(f i')) J i0) i x₀) points join p r) :
+      (fun i => Weights.normWeights (Weights.bumpNum χ (fun i' => ⇑(f i')) J i0) i x₀) points join p r) :
     centerOfMass (I := I) g
-      (fun i => normWeights (bumpNum χ (fun i' => ⇑(f i')) J i0) i x₀) points join p r H
+      (fun i => Weights.normWeights (Weights.bumpNum χ (fun i' => ⇑(f i')) J i0) i x₀) points join p r H
       = points i0 := by
-  obtain ⟨hkill, hbase⟩ := bumpNumDeltaOfNorm (χ := χ) f (J := J) hfar
+  obtain ⟨hkill, hbase⟩ := Weights.bumpNumDeltaOfNorm (χ := χ) f (J := J) hfar
   have hone : f i0 (J i0 x₀) = 1 :=
     (f i0).one_of_mem_closedBall
       (by rw [Metric.mem_closedBall, dist_zero_right]; exact hmem0)
-  have hne : bumpNum χ (fun i' => ⇑(f i')) J i0 i0 x₀ ≠ 0 := by
+  have hne : Weights.bumpNum χ (fun i' => ⇑(f i')) J i0 i0 x₀ ≠ 0 := by
     rw [hbase, hone]; exact one_ne_zero
-  obtain ⟨hw1, hw0⟩ := normWeights_delta (num := bumpNum χ (fun i' => ⇑(f i')) J i0)
+  obtain ⟨hw1, hw0⟩ := Weights.normWeights_delta (num := Weights.bumpNum χ (fun i' => ⇑(f i')) J i0)
     (z := x₀) i0 hkill hne
   exact centerOfMass_delta (I := I) g _ points join p r H i0 (fun j hj => hw0 j hj)
 
 end Diagonal
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average

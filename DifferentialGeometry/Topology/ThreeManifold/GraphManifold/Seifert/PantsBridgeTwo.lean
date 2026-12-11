@@ -1,21 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCollars
+module
 
-/-!
-# The bridge between the cusps `0` and `1/2` of the pants map
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+public import DifferentialGeometry.Analysis.Complex.ArctanDerivative
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCollars
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 
-Packet K16f, tier 3. Properties of `bridgeTwo` and `angleTwoHole` from
-`Seifert/PantsBridges.lean` on the upper half-plane. Both are smooth where `Im z > 0`
-(`contDiffAt_bridgeTwo`, `contDiffAt_angleTwoHole`): the radicand `bridgeQ2` is positive and
-`3/2 - bridgeRe2` does not vanish. The mirror `z ↦ 1/2 - z̄` fixes `wallTwo` and `bridgeQ2` and
-reverses `bridgeRe2` (`bridgeTwo_mirror`). The reflection in the semicircle wall preserves the
-heights of the cusps `0` and `1/2` and reverses the sign of `wallTwo`, so it conjugates the
-bridge (`bridgeTwo_wallReflection`) and reflects the angle (`angleTwoHole_wallReflection`).
-`bridgeTwo z - 3/2` has modulus `bridgeSigma (heightOne z.re z.im)` and argument `angleTwoHole`
-(`bridgeTwo_sub_eq_polar`). Along the horocycle `t ↦ (holeInvRe t Y, holeInvIm t Y)` of the
-cusp `0` this modulus is constant and the angle strictly decreases
-(`exists_hasDerivAt_angleTwoHole`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -24,53 +15,53 @@ noncomputable section
 open UpperHalfPlane
 open scoped ContDiff
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeTwo
 
 section Smooth
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem contDiffAt_bridgeSigma_comp {f : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z) :
-    ContDiffAt ℝ ∞ (fun w => bridgeSigma (f w)) z := by
-  unfold bridgeSigma
+    ContDiffAt ℝ ∞ (fun w => PantsBridges.bridgeSigma (f w)) z := by
+  unfold PantsBridges.bridgeSigma
   fun_prop (disch := positivity)
 
 private theorem contDiffAt_heightOne_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
-    ContDiffAt ℝ ∞ (fun w => heightOne (f w) (g w)) z := by
-  unfold heightOne
+    ContDiffAt ℝ ∞ (fun w => PantsBridges.heightOne (f w) (g w)) z := by
+  unfold PantsBridges.heightOne
   fun_prop (disch := positivity)
 
 private theorem contDiffAt_sigmaPair_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
-    ContDiffAt ℝ ∞ (fun w => bridgeSigma (heightOne (1 / 2 - f w) (g w))) z ∧
-      ContDiffAt ℝ ∞ (fun w => bridgeSigma (heightOne (f w) (g w))) z :=
+    ContDiffAt ℝ ∞ (fun w => PantsBridges.bridgeSigma (PantsBridges.heightOne (1 / 2 - f w) (g w))) z ∧
+      ContDiffAt ℝ ∞ (fun w => PantsBridges.bridgeSigma (PantsBridges.heightOne (f w) (g w))) z :=
   ⟨contDiffAt_bridgeSigma_comp (contDiffAt_heightOne_comp (by fun_prop) hg hz),
     contDiffAt_bridgeSigma_comp (contDiffAt_heightOne_comp hf hg hz)⟩
 
 private theorem contDiffAt_bridgeRe2_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
-    ContDiffAt ℝ ∞ (fun w => bridgeRe2 (f w) (g w)) z := by
+    ContDiffAt ℝ ∞ (fun w => PantsBridges.bridgeRe2 (f w) (g w)) z := by
   obtain ⟨h1, h2⟩ := contDiffAt_sigmaPair_comp hf hg hz
-  unfold bridgeRe2
+  unfold PantsBridges.bridgeRe2
   fun_prop
 
 private theorem contDiffAt_bridgeQ2_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
-    ContDiffAt ℝ ∞ (fun w => bridgeQ2 (f w) (g w)) z := by
+    ContDiffAt ℝ ∞ (fun w => PantsBridges.bridgeTwoImagSq (f w) (g w)) z := by
   obtain ⟨h1, h2⟩ := contDiffAt_sigmaPair_comp hf hg hz
-  have h0 : ContDiffAt ℝ ∞ (fun w => bridgeP2 (f w) (g w)) z := by
-    unfold bridgeP2
+  have h0 : ContDiffAt ℝ ∞ (fun w => PantsBridges.bridgeTwoRadialFactor (f w) (g w)) z := by
+    unfold PantsBridges.bridgeTwoRadialFactor
     fun_prop (disch := positivity)
-  unfold bridgeQ2
+  unfold PantsBridges.bridgeTwoImagSq
   fun_prop
 
 private theorem contDiffAt_bridgeIm2_comp {f g : E → ℝ} {z : E} (hf : ContDiffAt ℝ ∞ f z)
     (hg : ContDiffAt ℝ ∞ g z) (hz : 0 < g z) :
-    ContDiffAt ℝ ∞ (fun w => bridgeIm2 (f w) (g w)) z := by
-  have hq := (contDiffAt_bridgeQ2_comp hf hg hz).sqrt (bridgeQ2_pos hz).ne'
-  have hw : ContDiffAt ℝ ∞ (fun w => wallTwo (f w) (g w)) z := by
-    unfold wallTwo
+    ContDiffAt ℝ ∞ (fun w => PantsBridges.bridgeIm2 (f w) (g w)) z := by
+  have hq := (contDiffAt_bridgeQ2_comp hf hg hz).sqrt (PantsBridges.bridgeTwoImagSq_pos hz).ne'
+  have hw : ContDiffAt ℝ ∞ (fun w => PantsBridges.wallTwo (f w) (g w)) z := by
+    unfold PantsBridges.wallTwo
     fun_prop
   exact hw.mul hq
 
@@ -83,123 +74,123 @@ private theorem contDiffAt_im {z : ℂ} : ContDiffAt ℝ ∞ (fun w : ℂ => w.i
   Complex.imCLM.contDiff.contDiffAt
 
 theorem contDiffAt_bridgeRe2 {z : ℂ} (hz : 0 < z.im) :
-    ContDiffAt ℝ ∞ (fun w : ℂ => bridgeRe2 w.re w.im) z :=
+    ContDiffAt ℝ ∞ (fun w : ℂ => PantsBridges.bridgeRe2 w.re w.im) z :=
   contDiffAt_bridgeRe2_comp contDiffAt_re contDiffAt_im hz
 
 theorem contDiffAt_bridgeIm2 {z : ℂ} (hz : 0 < z.im) :
-    ContDiffAt ℝ ∞ (fun w : ℂ => bridgeIm2 w.re w.im) z :=
+    ContDiffAt ℝ ∞ (fun w : ℂ => PantsBridges.bridgeIm2 w.re w.im) z :=
   contDiffAt_bridgeIm2_comp contDiffAt_re contDiffAt_im hz
 
-theorem contDiffAt_bridgeTwo {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ bridgeTwo z := by
-  have h : bridgeTwo = fun w : ℂ =>
-      Complex.equivRealProdCLM.symm (bridgeRe2 w.re w.im, bridgeIm2 w.re w.im) := by
+theorem contDiffAt_bridgeTwo {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ PantsBridges.bridgeTwo z := by
+  have h : PantsBridges.bridgeTwo = fun w : ℂ =>
+      Complex.equivRealProdCLM.symm (PantsBridges.bridgeRe2 w.re w.im, PantsBridges.bridgeIm2 w.re w.im) := by
     funext w
-    apply Complex.ext <;> simp [bridgeTwo_re, bridgeTwo_im]
+    apply Complex.ext <;> simp [PantsBridges.bridgeTwo_re, PantsBridges.bridgeTwo_im]
   rw [h]
   exact Complex.equivRealProdCLM.symm.contDiff.contDiffAt.comp z
     ((contDiffAt_bridgeRe2 hz).prodMk (contDiffAt_bridgeIm2 hz))
 
-private theorem bridgeRe2_half_sub (x y : ℝ) : bridgeRe2 (1 / 2 - x) y = -bridgeRe2 x y := by
-  unfold bridgeRe2
+private theorem bridgeRe2_half_sub (x y : ℝ) : PantsBridges.bridgeRe2 (1 / 2 - x) y = -PantsBridges.bridgeRe2 x y := by
+  unfold PantsBridges.bridgeRe2
   rw [sub_sub_cancel]
   ring
 
-private theorem bridgeIm2_half_sub (x y : ℝ) : bridgeIm2 (1 / 2 - x) y = bridgeIm2 x y := by
-  have hP : bridgeP2 (1 / 2 - x) y = bridgeP2 x y := by
-    unfold bridgeP2
+private theorem bridgeIm2_half_sub (x y : ℝ) : PantsBridges.bridgeIm2 (1 / 2 - x) y = PantsBridges.bridgeIm2 x y := by
+  have hP : PantsBridges.bridgeTwoRadialFactor (1 / 2 - x) y = PantsBridges.bridgeTwoRadialFactor x y := by
+    unfold PantsBridges.bridgeTwoRadialFactor
     rw [sub_sub_cancel]
     ring
-  have hW : wallTwo (1 / 2 - x) y = wallTwo x y := by
-    unfold wallTwo
+  have hW : PantsBridges.wallTwo (1 / 2 - x) y = PantsBridges.wallTwo x y := by
+    unfold PantsBridges.wallTwo
     ring
-  unfold bridgeIm2 bridgeQ2
+  unfold PantsBridges.bridgeIm2 PantsBridges.bridgeTwoImagSq
   rw [hP, hW, sub_sub_cancel]
   ring_nf
 
 theorem bridgeTwo_mirror (z : ℂ) :
-    bridgeTwo (1 / 2 - (starRingEnd ℂ) z) = -(starRingEnd ℂ) (bridgeTwo z) := by
+    PantsBridges.bridgeTwo (1 / 2 - (starRingEnd ℂ) z) = -(starRingEnd ℂ) (PantsBridges.bridgeTwo z) := by
   have hre : (1 / 2 - (starRingEnd ℂ) z).re = 1 / 2 - z.re := by simp
   have him : (1 / 2 - (starRingEnd ℂ) z).im = z.im := by simp
   apply Complex.ext
-  · rw [bridgeTwo_re, hre, him, bridgeRe2_half_sub]
-    simp [bridgeTwo_re]
-  · rw [bridgeTwo_im, hre, him, bridgeIm2_half_sub]
-    simp [bridgeTwo_im]
+  · rw [PantsBridges.bridgeTwo_re, hre, him, bridgeRe2_half_sub]
+    simp [PantsBridges.bridgeTwo_re]
+  · rw [PantsBridges.bridgeTwo_im, hre, him, bridgeIm2_half_sub]
+    simp [PantsBridges.bridgeTwo_im]
 
 theorem bridgeTwo_wallReflection (z : ℍ) :
-    bridgeTwo ((wallReflection 2 • z : ℍ) : ℂ) = (starRingEnd ℂ) (bridgeTwo z) := by
-  have hw := (wallReflection 2 • z).im_pos
+    PantsBridges.bridgeTwo ((Geometry.Hyperbolic.wallReflection 2 • z : ℍ) : ℂ) = (starRingEnd ℂ) (PantsBridges.bridgeTwo z) := by
+  have hw := (Geometry.Hyperbolic.wallReflection 2 • z).im_pos
   have hz := z.im_pos
-  have h1 : heightOne (wallReflection 2 • z).re (wallReflection 2 • z).im =
-      heightOne z.re z.im := by
+  have h1 : PantsBridges.heightOne (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
+      PantsBridges.heightOne z.re z.im := by
     have h := cuspHeight_wallReflection (i := 2) (j := 1) (by decide) z
     rw [cuspHeight_one_eq, cuspHeight_one_eq] at h
     exact h
-  have h0 : heightOne (1 / 2 - (wallReflection 2 • z).re) (wallReflection 2 • z).im =
-      heightOne (1 / 2 - z.re) z.im := by
+  have h0 : PantsBridges.heightOne (1 / 2 - (Geometry.Hyperbolic.wallReflection 2 • z).re) (Geometry.Hyperbolic.wallReflection 2 • z).im =
+      PantsBridges.heightOne (1 / 2 - z.re) z.im := by
     have h := cuspHeight_wallReflection (i := 2) (j := 0) (by decide) z
     rw [cuspHeight_zero_eq, cuspHeight_zero_eq] at h
-    unfold heightOne
+    unfold PantsBridges.heightOne
     convert h using 3 <;> simp only [coe_re, coe_im] <;> ring
-  have hRe : bridgeRe2 (wallReflection 2 • z).re (wallReflection 2 • z).im =
-      bridgeRe2 z.re z.im := by
-    unfold bridgeRe2
+  have hRe : PantsBridges.bridgeRe2 (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
+      PantsBridges.bridgeRe2 z.re z.im := by
+    unfold PantsBridges.bridgeRe2
     rw [h0, h1]
-  have hsq : bridgeIm2 (wallReflection 2 • z).re (wallReflection 2 • z).im ^ 2 =
-      bridgeIm2 z.re z.im ^ 2 := by
-    have a := bridgeRe2_sub_sq_add_bridgeIm2_sq (x := (wallReflection 2 • z).re) hw
-    have b := bridgeRe2_sub_sq_add_bridgeIm2_sq (x := z.re) hz
+  have hsq : PantsBridges.bridgeIm2 (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im ^ 2 =
+      PantsBridges.bridgeIm2 z.re z.im ^ 2 := by
+    have a := PantsBridges.bridgeRe2_sub_sq_add_bridgeIm2_sq (x := (Geometry.Hyperbolic.wallReflection 2 • z).re) hw
+    have b := PantsBridges.bridgeRe2_sub_sq_add_bridgeIm2_sq (x := z.re) hz
     rw [hRe, h1] at a
     linarith
-  obtain ⟨c, hc, hW⟩ := wallSide_wallReflection_smul 2 z
-  rw [wallSide_two, wallSide_two] at hW
-  have hWw : wallTwo (wallReflection 2 • z).re (wallReflection 2 • z).im =
-      -(c * wallTwo z.re z.im) := hW
-  have hIm : bridgeIm2 (wallReflection 2 • z).re (wallReflection 2 • z).im =
-      -bridgeIm2 z.re z.im := by
-    have qw := Real.sqrt_pos.2 (bridgeQ2_pos (x := (wallReflection 2 • z).re) hw)
-    have qz := Real.sqrt_pos.2 (bridgeQ2_pos (x := z.re) hz)
-    unfold bridgeIm2 at hsq ⊢
+  obtain ⟨c, hc, hW⟩ := Geometry.Hyperbolic.wallSide_wallReflection_smul 2 z
+  rw [Geometry.Hyperbolic.wallSide_two, Geometry.Hyperbolic.wallSide_two] at hW
+  have hWw : PantsBridges.wallTwo (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
+      -(c * PantsBridges.wallTwo z.re z.im) := hW
+  have hIm : PantsBridges.bridgeIm2 (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
+      -PantsBridges.bridgeIm2 z.re z.im := by
+    have qw := Real.sqrt_pos.2 (PantsBridges.bridgeTwoImagSq_pos (x := (Geometry.Hyperbolic.wallReflection 2 • z).re) hw)
+    have qz := Real.sqrt_pos.2 (PantsBridges.bridgeTwoImagSq_pos (x := z.re) hz)
+    unfold PantsBridges.bridgeIm2 at hsq ⊢
     rw [hWw] at hsq ⊢
-    rcases eq_or_ne (wallTwo z.re z.im) 0 with ha | ha
+    rcases eq_or_ne (PantsBridges.wallTwo z.re z.im) 0 with ha | ha
     · simp [ha]
-    · have hm : (c * Real.sqrt (bridgeQ2 (wallReflection 2 • z).re (wallReflection 2 • z).im) -
-          Real.sqrt (bridgeQ2 z.re z.im)) *
-          (c * Real.sqrt (bridgeQ2 (wallReflection 2 • z).re (wallReflection 2 • z).im) +
-          Real.sqrt (bridgeQ2 z.re z.im)) = 0 := by
-        have h2 : wallTwo z.re z.im ^ 2 *
-            ((c * Real.sqrt (bridgeQ2 (wallReflection 2 • z).re (wallReflection 2 • z).im) -
-              Real.sqrt (bridgeQ2 z.re z.im)) *
-            (c * Real.sqrt (bridgeQ2 (wallReflection 2 • z).re (wallReflection 2 • z).im) +
-              Real.sqrt (bridgeQ2 z.re z.im))) = 0 := by
+    · have hm : (c * Real.sqrt (PantsBridges.bridgeTwoImagSq (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im) -
+          Real.sqrt (PantsBridges.bridgeTwoImagSq z.re z.im)) *
+          (c * Real.sqrt (PantsBridges.bridgeTwoImagSq (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im) +
+          Real.sqrt (PantsBridges.bridgeTwoImagSq z.re z.im)) = 0 := by
+        have h2 : PantsBridges.wallTwo z.re z.im ^ 2 *
+            ((c * Real.sqrt (PantsBridges.bridgeTwoImagSq (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im) -
+              Real.sqrt (PantsBridges.bridgeTwoImagSq z.re z.im)) *
+            (c * Real.sqrt (PantsBridges.bridgeTwoImagSq (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im) +
+              Real.sqrt (PantsBridges.bridgeTwoImagSq z.re z.im))) = 0 := by
           linear_combination hsq
         exact (mul_eq_zero.1 h2).resolve_left (pow_ne_zero 2 ha)
       have hcs := (mul_eq_zero.1 hm).resolve_right (by positivity)
-      linear_combination (-wallTwo z.re z.im) * hcs
+      linear_combination (-PantsBridges.wallTwo z.re z.im) * hcs
   apply Complex.ext
-  · simp only [bridgeTwo_re, Complex.conj_re, coe_re, coe_im]
+  · simp only [PantsBridges.bridgeTwo_re, Complex.conj_re, coe_re, coe_im]
     exact hRe
-  · simp only [bridgeTwo_im, Complex.conj_im, coe_re, coe_im]
+  · simp only [PantsBridges.bridgeTwo_im, Complex.conj_im, coe_re, coe_im]
     exact hIm
 
 theorem angleTwoHole_wallReflection (z : ℍ) :
-    angleTwoHole (wallReflection 2 • z).re (wallReflection 2 • z).im =
-      2 * Real.pi - angleTwoHole z.re z.im := by
+    PantsBridges.angleTwoHole (Geometry.Hyperbolic.wallReflection 2 • z).re (Geometry.Hyperbolic.wallReflection 2 • z).im =
+      2 * Real.pi - PantsBridges.angleTwoHole z.re z.im := by
   have h := bridgeTwo_wallReflection z
   have hre := congrArg Complex.re h
   have him := congrArg Complex.im h
-  simp only [bridgeTwo_re, bridgeTwo_im, Complex.conj_re, Complex.conj_im, coe_re,
+  simp only [PantsBridges.bridgeTwo_re, PantsBridges.bridgeTwo_im, Complex.conj_re, Complex.conj_im, coe_re,
     coe_im] at hre him
-  unfold angleTwoHole
+  unfold PantsBridges.angleTwoHole
   rw [hre, him, neg_div, Real.arctan_neg]
   ring
 
 theorem contDiffAt_angleTwoHole {z : ℂ} (hz : 0 < z.im) :
-    ContDiffAt ℝ ∞ (fun w : ℂ => angleTwoHole w.re w.im) z := by
+    ContDiffAt ℝ ∞ (fun w : ℂ => PantsBridges.angleTwoHole w.re w.im) z := by
   have h1 := contDiffAt_bridgeRe2 hz
   have h2 := contDiffAt_bridgeIm2 hz
-  have hne : 3 / 2 - bridgeRe2 z.re z.im ≠ 0 := by linarith [bridgeRe2_lt z.re z.im]
-  unfold angleTwoHole
+  have hne : 3 / 2 - PantsBridges.bridgeRe2 z.re z.im ≠ 0 := by linarith [PantsBridges.bridgeRe2_lt z.re z.im]
+  unfold PantsBridges.angleTwoHole
   exact contDiffAt_const.sub ((h2.div (contDiffAt_const.sub h1) hne).arctan)
 
 private theorem eq_polar_of_re_neg {a b r : ℝ} (hr : 0 < r) (ha : 0 < a)
@@ -210,23 +201,23 @@ private theorem eq_polar_of_re_neg {a b r : ℝ} (hr : 0 < r) (ha : 0 < a)
     rw [show 1 + (b / a) ^ 2 = (r / a) ^ 2 by field_simp; linarith]
     exact Real.sqrt_sq (by positivity)
   apply Complex.ext
-  · simp [Complex.exp_re, Real.cos_arctan, hs]
+  · simp [-Complex.ofReal_arctan, Complex.exp_re, Real.cos_arctan, hs]
     field_simp
-  · simp [Complex.exp_im, Real.sin_arctan, hs]
+  · simp [-Complex.ofReal_arctan, Complex.exp_im, Real.sin_arctan, hs]
     field_simp
 
 theorem bridgeTwo_sub_eq_polar {z : ℂ} (hz : 0 < z.im) :
-    bridgeTwo z - 3 / 2 = (bridgeSigma (heightOne z.re z.im) : ℂ) *
-      Complex.exp (Complex.I * (angleTwoHole z.re z.im : ℂ)) := by
-  have he : bridgeTwo z - 3 / 2 = ⟨-(3 / 2 - bridgeRe2 z.re z.im), bridgeIm2 z.re z.im⟩ := by
-    apply Complex.ext <;> simp [bridgeTwo_re, bridgeTwo_im]
+    PantsBridges.bridgeTwo z - 3 / 2 = (PantsBridges.bridgeSigma (PantsBridges.heightOne z.re z.im) : ℂ) *
+      Complex.exp (Complex.I * (PantsBridges.angleTwoHole z.re z.im : ℂ)) := by
+  have he : PantsBridges.bridgeTwo z - 3 / 2 = ⟨-(3 / 2 - PantsBridges.bridgeRe2 z.re z.im), PantsBridges.bridgeIm2 z.re z.im⟩ := by
+    apply Complex.ext <;> simp [PantsBridges.bridgeTwo_re, PantsBridges.bridgeTwo_im]
   rw [he]
-  exact eq_polar_of_re_neg (by linarith [half_lt_bridgeSigma (heightOne z.re z.im)])
-    (by linarith [bridgeRe2_lt z.re z.im])
-    (by rw [← bridgeRe2_sub_sq_add_bridgeIm2_sq hz]; ring)
+  exact eq_polar_of_re_neg (by linarith [PantsBridges.half_lt_bridgeSigma (PantsBridges.heightOne z.re z.im)])
+    (by linarith [PantsBridges.bridgeRe2_lt z.re z.im])
+    (by rw [← PantsBridges.bridgeRe2_sub_sq_add_bridgeIm2_sq hz]; ring)
 
 private theorem hasDerivAt_bridgeSigma (s : ℝ) :
-    HasDerivAt bridgeSigma (-(16 * s) / (1 + 4 * s ^ 2) ^ 2) s := by
+    HasDerivAt PantsBridges.bridgeSigma (-(16 * s) / (1 + 4 * s ^ 2) ^ 2) s := by
   have h1 : HasDerivAt (fun s : ℝ => 1 + 4 * s ^ 2) (8 * s) s := by
     convert ((hasDerivAt_pow 2 s).const_mul 4).const_add 1 using 1
     push_cast
@@ -239,22 +230,22 @@ private theorem hasDerivAt_bridgeSigma (s : ℝ) :
   ring
 
 private theorem heightOne_half_sub_holeInv {t Y : ℝ} (hY : 0 < Y) :
-    heightOne (1 / 2 - holeInvRe t Y) (holeInvIm t Y) = Y / ((1 + 2 * t) ^ 2 + 4 * Y ^ 2) := by
+    PantsBridges.heightOne (1 / 2 - PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y) = Y / ((1 + 2 * t) ^ 2 + 4 * Y ^ 2) := by
   have hs : 0 < t ^ 2 + Y ^ 2 := by positivity
   have hd : 0 < (1 + 2 * t) ^ 2 + 4 * Y ^ 2 := by positivity
-  unfold heightOne holeInvRe holeInvIm
+  unfold PantsBridges.heightOne PantsBridges.holeInvRe PantsBridges.holeInvIm
   field_simp
   ring
 
 private theorem wallTwo_holeInv {t Y : ℝ} (hY : 0 < Y) :
-    wallTwo (holeInvRe t Y) (holeInvIm t Y) = (1 + 2 * t) / (16 * (t ^ 2 + Y ^ 2)) := by
+    PantsBridges.wallTwo (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y) = (1 + 2 * t) / (16 * (t ^ 2 + Y ^ 2)) := by
   have hs : 0 < t ^ 2 + Y ^ 2 := by positivity
-  unfold wallTwo holeInvRe holeInvIm
+  unfold PantsBridges.wallTwo PantsBridges.holeInvRe PantsBridges.holeInvIm
   field_simp
   ring
 
 theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
-    ∃ D : ℝ, D < 0 ∧ HasDerivAt (fun t => angleTwoHole (holeInvRe t Y) (holeInvIm t Y)) D X := by
+    ∃ D : ℝ, D < 0 ∧ HasDerivAt (fun t => PantsBridges.angleTwoHole (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y)) D X := by
   have hDp : 0 < (1 + 2 * X) ^ 2 + 4 * Y ^ 2 := by positivity
   have hS : 0 < X ^ 2 + Y ^ 2 := by positivity
   have hY0 : HasDerivAt (fun t => Y / ((1 + 2 * t) ^ 2 + 4 * Y ^ 2))
@@ -268,38 +259,38 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
     field_simp
     ring
   have hy0p : 0 < Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2) := by positivity
-  have hσ : 0 < bridgeSigma (Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2)) := by
-    linarith [half_lt_bridgeSigma (Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2))]
-  obtain ⟨k, hk⟩ : ∃ k : ℝ, k = bridgeSigma (Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2)) *
+  have hσ : 0 < PantsBridges.bridgeSigma (Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2)) := by
+    linarith [PantsBridges.half_lt_bridgeSigma (Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2))]
+  obtain ⟨k, hk⟩ : ∃ k : ℝ, k = PantsBridges.bridgeSigma (Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2)) *
       (16 * (Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2)) /
         (1 + 4 * (Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2)) ^ 2) ^ 2) *
       (4 * Y / ((1 + 2 * X) ^ 2 + 4 * Y ^ 2) ^ 2) / 3 := ⟨_, rfl⟩
   have hkp : 0 < k := by
     rw [hk]
     positivity
-  have hR : HasDerivAt (fun t => 3 / 2 - bridgeRe2 (holeInvRe t Y) (holeInvIm t Y))
+  have hR : HasDerivAt (fun t => 3 / 2 - PantsBridges.bridgeRe2 (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y))
       (-(k * (1 + 2 * X))) X := by
-    have e : (fun t => 3 / 2 - bridgeRe2 (holeInvRe t Y) (holeInvIm t Y)) = fun t =>
-        3 / 2 - (bridgeSigma (Y / ((1 + 2 * t) ^ 2 + 4 * Y ^ 2)) ^ 2 - bridgeSigma Y ^ 2) / 6 := by
+    have e : (fun t => 3 / 2 - PantsBridges.bridgeRe2 (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y)) = fun t =>
+        3 / 2 - (PantsBridges.bridgeSigma (Y / ((1 + 2 * t) ^ 2 + 4 * Y ^ 2)) ^ 2 - PantsBridges.bridgeSigma Y ^ 2) / 6 := by
       funext t
-      rw [bridgeRe2, heightOne_half_sub_holeInv hY, heightOne_holeInv hY]
+      rw [PantsBridges.bridgeRe2, heightOne_half_sub_holeInv hY, PantsBridges.heightOne_holeInv hY]
     rw [e]
     have h := ((((hasDerivAt_bridgeSigma _).comp X hY0).fun_pow 2).sub_const
-      (bridgeSigma Y ^ 2)).div_const 6 |>.const_sub (3 / 2)
+      (PantsBridges.bridgeSigma Y ^ 2)).div_const 6 |>.const_sub (3 / 2)
     simp only [Function.comp_def] at h
     convert h using 1
     rw [hk]
     push_cast
     ring
-  have hfr : ContDiffAt ℝ ∞ (fun t => holeInvRe t Y) X := by
-    unfold holeInvRe
+  have hfr : ContDiffAt ℝ ∞ (fun t => PantsBridges.holeInvRe t Y) X := by
+    unfold PantsBridges.holeInvRe
     fun_prop (disch := positivity)
-  have hfi : ContDiffAt ℝ ∞ (fun t => holeInvIm t Y) X := by
-    unfold holeInvIm
+  have hfi : ContDiffAt ℝ ∞ (fun t => PantsBridges.holeInvIm t Y) X := by
+    unfold PantsBridges.holeInvIm
     fun_prop (disch := positivity)
-  have hqd : DifferentiableAt ℝ (fun t => Real.sqrt (bridgeQ2 (holeInvRe t Y) (holeInvIm t Y))) X :=
-    ((contDiffAt_bridgeQ2_comp hfr hfi (holeInvIm_pos hY)).sqrt
-      (bridgeQ2_pos (holeInvIm_pos hY)).ne').differentiableAt (by simp)
+  have hqd : DifferentiableAt ℝ (fun t => Real.sqrt (PantsBridges.bridgeTwoImagSq (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y))) X :=
+    ((contDiffAt_bridgeQ2_comp hfr hfi (PantsBridges.holeInvIm_pos hY)).sqrt
+      (PantsBridges.bridgeTwoImagSq_pos (PantsBridges.holeInvIm_pos hY)).ne').differentiableAt (by simp)
   have hW : HasDerivAt (fun t => (1 + 2 * t) / (16 * (t ^ 2 + Y ^ 2)))
       ((2 * (16 * (X ^ 2 + Y ^ 2)) - (1 + 2 * X) * (32 * X)) / (16 * (X ^ 2 + Y ^ 2)) ^ 2) X := by
     have h1 : HasDerivAt (fun t : ℝ => 1 + 2 * t) 2 X := by
@@ -309,27 +300,27 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
       push_cast
       ring
     convert h1.div h2 (by positivity) using 1
-  have eI : (fun t => bridgeIm2 (holeInvRe t Y) (holeInvIm t Y)) = fun t =>
+  have eI : (fun t => PantsBridges.bridgeIm2 (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y)) = fun t =>
       (1 + 2 * t) / (16 * (t ^ 2 + Y ^ 2)) *
-        Real.sqrt (bridgeQ2 (holeInvRe t Y) (holeInvIm t Y)) := by
+        Real.sqrt (PantsBridges.bridgeTwoImagSq (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y)) := by
     funext t
-    rw [bridgeIm2, wallTwo_holeInv hY]
-  have hI : HasDerivAt (fun t => bridgeIm2 (holeInvRe t Y) (holeInvIm t Y))
+    rw [PantsBridges.bridgeIm2, wallTwo_holeInv hY]
+  have hI : HasDerivAt (fun t => PantsBridges.bridgeIm2 (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y))
       ((2 * (16 * (X ^ 2 + Y ^ 2)) - (1 + 2 * X) * (32 * X)) / (16 * (X ^ 2 + Y ^ 2)) ^ 2 *
-          Real.sqrt (bridgeQ2 (holeInvRe X Y) (holeInvIm X Y)) +
+          Real.sqrt (PantsBridges.bridgeTwoImagSq (PantsBridges.holeInvRe X Y) (PantsBridges.holeInvIm X Y)) +
         (1 + 2 * X) / (16 * (X ^ 2 + Y ^ 2)) *
-          deriv (fun t => Real.sqrt (bridgeQ2 (holeInvRe t Y) (holeInvIm t Y))) X) X := by
+          deriv (fun t => Real.sqrt (PantsBridges.bridgeTwoImagSq (PantsBridges.holeInvRe t Y) (PantsBridges.holeInvIm t Y))) X) X := by
     rw [eI]
     exact hW.mul hqd.hasDerivAt
-  have hRp : 0 < 3 / 2 - bridgeRe2 (holeInvRe X Y) (holeInvIm X Y) :=
-    sub_pos.2 (bridgeRe2_lt _ _)
-  have hqp : 0 < Real.sqrt (bridgeQ2 (holeInvRe X Y) (holeInvIm X Y)) :=
-    Real.sqrt_pos.2 (bridgeQ2_pos (holeInvIm_pos hY))
-  refine ⟨_, ?_, (hasDerivAt_arctan_div hR hI hRp.ne').const_sub Real.pi⟩
+  have hRp : 0 < 3 / 2 - PantsBridges.bridgeRe2 (PantsBridges.holeInvRe X Y) (PantsBridges.holeInvIm X Y) :=
+    sub_pos.2 (PantsBridges.bridgeRe2_lt _ _)
+  have hqp : 0 < Real.sqrt (PantsBridges.bridgeTwoImagSq (PantsBridges.holeInvRe X Y) (PantsBridges.holeInvIm X Y)) :=
+    Real.sqrt_pos.2 (PantsBridges.bridgeTwoImagSq_pos (PantsBridges.holeInvIm_pos hY))
+  refine ⟨_, ?_, (DifferentialGeometry.Analysis.hasDerivAt_arctan_div hR hI hRp.ne').const_sub Real.pi⟩
   rw [neg_lt_zero]
   rcases eq_or_ne (1 + 2 * X) 0 with hx | hx
-  · have hI0 : bridgeIm2 (holeInvRe X Y) (holeInvIm X Y) = 0 := by
-      rw [bridgeIm2, wallTwo_holeInv hY, hx, zero_div, zero_mul]
+  · have hI0 : PantsBridges.bridgeIm2 (PantsBridges.holeInvRe X Y) (PantsBridges.holeInvIm X Y) = 0 := by
+      rw [PantsBridges.bridgeIm2, wallTwo_holeInv hY, hx, zero_div, zero_mul]
     rw [hI0, hx]
     have hX : X = -1 / 2 := by linarith
     subst hX
@@ -339,20 +330,20 @@ theorem exists_hasDerivAt_angleTwoHole {X Y : ℝ} (hY : 0 < Y) :
     apply mul_pos _ hqp
     apply div_pos _ (by positivity)
     nlinarith
-  · have hK : ∀ s, (3 / 2 - bridgeRe2 (holeInvRe s Y) (holeInvIm s Y)) ^ 2 +
-        bridgeIm2 (holeInvRe s Y) (holeInvIm s Y) ^ 2 = bridgeSigma Y ^ 2 := by
+  · have hK : ∀ s, (3 / 2 - PantsBridges.bridgeRe2 (PantsBridges.holeInvRe s Y) (PantsBridges.holeInvIm s Y)) ^ 2 +
+        PantsBridges.bridgeIm2 (PantsBridges.holeInvRe s Y) (PantsBridges.holeInvIm s Y) ^ 2 = PantsBridges.bridgeSigma Y ^ 2 := by
       intro s
-      have h := bridgeRe2_sub_sq_add_bridgeIm2_sq (x := holeInvRe s Y) (holeInvIm_pos (X := s) hY)
-      rw [heightOne_holeInv hY] at h
+      have h := PantsBridges.bridgeRe2_sub_sq_add_bridgeIm2_sq (x := PantsBridges.holeInvRe s Y) (PantsBridges.holeInvIm_pos (X := s) hY)
+      rw [PantsBridges.heightOne_holeInv hY] at h
       linear_combination h
-    have hI0 : bridgeIm2 (holeInvRe X Y) (holeInvIm X Y) ≠ 0 := by
-      rw [bridgeIm2, wallTwo_holeInv hY]
+    have hI0 : PantsBridges.bridgeIm2 (PantsBridges.holeInvRe X Y) (PantsBridges.holeInvIm X Y) ≠ 0 := by
+      rw [PantsBridges.bridgeIm2, wallTwo_holeInv hY]
       exact mul_ne_zero (div_ne_zero hx (by positivity)) hqp.ne'
-    rw [arctan_div_deriv_eq hR hI hK hI0, bridgeIm2, wallTwo_holeInv hY, neg_neg]
+    rw [DifferentialGeometry.Analysis.arctan_div_deriv_eq hR hI hK hI0, PantsBridges.bridgeIm2, wallTwo_holeInv hY, neg_neg]
     rw [show k * (1 + 2 * X) / ((1 + 2 * X) / (16 * (X ^ 2 + Y ^ 2)) *
-        Real.sqrt (bridgeQ2 (holeInvRe X Y) (holeInvIm X Y))) =
-        16 * (X ^ 2 + Y ^ 2) * k / Real.sqrt (bridgeQ2 (holeInvRe X Y) (holeInvIm X Y)) by
+        Real.sqrt (PantsBridges.bridgeTwoImagSq (PantsBridges.holeInvRe X Y) (PantsBridges.holeInvIm X Y))) =
+        16 * (X ^ 2 + Y ^ 2) * k / Real.sqrt (PantsBridges.bridgeTwoImagSq (PantsBridges.holeInvRe X Y) (PantsBridges.holeInvIm X Y)) by
       field_simp]
     positivity
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeTwo

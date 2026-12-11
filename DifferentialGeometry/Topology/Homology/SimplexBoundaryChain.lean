@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.BoundaryGluing
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
-import DifferentialGeometry.Topology.Homology.LiftedSphere
+module
+
+public import DifferentialGeometry.Topology.Homology.LiftedSphere
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
+public import DifferentialGeometry.Topology.Simplex.BoundaryGluing
+
+@[expose] public section
 
 noncomputable section
 

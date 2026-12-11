@@ -1,0 +1,104 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+
+public section
+
+set_option autoImplicit false
+noncomputable section
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff
+namespace DifferentialGeometry.RicciFlow.LongTime
+universe u
+
+
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
+
+theorem PersistentHyperbolicCores.abs_pullback_inner_sub_le
+    (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
+    (ht : cores.start ≤ t) {p : (cores.model i).Carrier}
+    (hp : p ∈ riemannianBallOf (cores.model i).metric (cores.model i).basepoint
+      (cores.accuracy t)⁻¹) (v w : TangentSpace (𝓡 3) p) :
+    |t⁻¹ * (postMetric F.observation t).inner (cores.map i t ht p)
+        (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v)
+        (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p w) -
+      (cores.model i).metric.inner p v w| ≤
+      cores.accuracy t * Real.sqrt ((cores.model i).metric.inner p v v) *
+        Real.sqrt ((cores.model i).metric.inner p w w) := by
+  have h0 := cores.metric_error i t ht 0 (Nat.zero_le _) p hp
+  have hA := _root_.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.abs_apply_le_of_tensor0SFiberNorm_lt (I := 𝓡 3) (cores.model i).metric p
+    ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (cores.map i t ht) p -
+      (cores.model i).metric.inner p) (cores.accuracy t) h0 v w
+  simpa [localPullInner_apply] using hA
+
+theorem PersistentHyperbolicCores.inner_comparison_of_metric_error
+    (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
+    (ht : cores.start ≤ t) {p : (cores.model i).Carrier}
+    (hp : p ∈ riemannianBallOf (cores.model i).metric (cores.model i).basepoint
+      (cores.accuracy t)⁻¹) (v : TangentSpace (𝓡 3) p) :
+    (1 - cores.accuracy t) * (cores.model i).metric.inner p v v ≤
+        t⁻¹ * (postMetric F.observation t).inner (cores.map i t ht p)
+          (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v)
+          (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v) ∧
+      t⁻¹ * (postMetric F.observation t).inner (cores.map i t ht p)
+          (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v)
+          (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v) ≤
+        (1 + cores.accuracy t) * (cores.model i).metric.inner p v v := by
+  have h := cores.abs_pullback_inner_sub_le i t ht hp v v
+  rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at h
+  obtain ⟨h1, h2⟩ := abs_le.mp h
+  exact ⟨by linarith, by linarith⟩
+
+theorem PersistentHyperbolicCores.pullback_inner_le
+    (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
+    (ht : cores.start ≤ t) {p : (cores.model i).Carrier}
+    (hp : p ∈ riemannianBallOf (cores.model i).metric (cores.model i).basepoint
+      (cores.accuracy t)⁻¹) (v : TangentSpace (𝓡 3) p) :
+    (postMetric F.observation t).inner (cores.map i t ht p)
+        (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v)
+        (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v) ≤
+      t * ((1 + cores.accuracy t) * (cores.model i).metric.inner p v v) := by
+  have htpos : 0 < t := cores.start_pos.trans_le ht
+  have h := (cores.inner_comparison_of_metric_error i t ht hp v).2
+  exact (inv_mul_le_iff₀ htpos).mp h
+
+theorem PersistentHyperbolicCores.sqrt_pullback_inner_le
+    (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
+    (ht : cores.start ≤ t) {p : (cores.model i).Carrier}
+    (hp : p ∈ riemannianBallOf (cores.model i).metric (cores.model i).basepoint
+      (cores.accuracy t)⁻¹) (v : TangentSpace (𝓡 3) p) :
+    Real.sqrt ((postMetric F.observation t).inner (cores.map i t ht p)
+        (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v)
+        (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v)) ≤
+      Real.sqrt (t * (1 + cores.accuracy t)) *
+        Real.sqrt ((cores.model i).metric.inner p v v) := by
+  have htpos : 0 < t := cores.start_pos.trans_le ht
+  have hacc := cores.accuracy_pos t ht
+  rw [← Real.sqrt_mul (mul_nonneg htpos.le (by linarith))]
+  refine Real.sqrt_le_sqrt ?_
+  have := cores.pullback_inner_le i t ht hp v
+  rw [mul_assoc]
+  exact this
+
+theorem PersistentHyperbolicCores.pullback_inner_pos
+    (cores : PersistentHyperbolicCores F K) (i : Fin cores.count) (t : ℝ)
+    (ht : cores.start ≤ t) (hacc : cores.accuracy t < 1) {p : (cores.model i).Carrier}
+    (hp : p ∈ riemannianBallOf (cores.model i).metric (cores.model i).basepoint
+      (cores.accuracy t)⁻¹) (v : TangentSpace (𝓡 3) p) (hv : v ≠ 0) :
+    0 < (postMetric F.observation t).inner (cores.map i t ht p)
+        (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v)
+        (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v) := by
+  have htpos : 0 < t := cores.start_pos.trans_le ht
+  have h1 := (cores.inner_comparison_of_metric_error i t ht hp v).1
+  have hpos : 0 < (cores.model i).metric.inner p v v := (cores.model i).metric.pos p v hv
+  have hlow : 0 < (1 - cores.accuracy t) * (cores.model i).metric.inner p v v :=
+    mul_pos (by linarith) hpos
+  have : 0 < t⁻¹ * (postMetric F.observation t).inner (cores.map i t ht p)
+      (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v)
+      (mfderiv (𝓡 3) (𝓡 3) (cores.map i t ht) p v) := lt_of_lt_of_le hlow h1
+  exact (mul_pos_iff_of_pos_left (inv_pos.mpr htpos)).mp this
+
+end DifferentialGeometry.RicciFlow.LongTime

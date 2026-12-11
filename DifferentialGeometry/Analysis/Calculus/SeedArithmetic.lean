@@ -1,0 +1,71 @@
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic
+
+public section
+
+
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+theorem seed_threshold_constants (Kb : ℝ) :
+    0 < max 4 (2 * Kb) ∧ 3 < max 4 (2 * Kb) ∧
+      Kb ≤ max 4 (2 * Kb) / 2 := by
+  have : (4 : ℝ) ≤ max 4 (2 * Kb) := le_max_left _ _
+  have : 2 * Kb ≤ max 4 (2 * Kb) := le_max_right _ _
+  constructor
+  · linarith
+  constructor <;> linarith
+
+theorem seed_threshold_bounds (Kb : ℝ) {r : ℝ} (hr : 0 < r) :
+    0 < max 4 (2 * Kb) * (r ^ 2)⁻¹ ∧
+      3 * (r ^ 2)⁻¹ < max 4 (2 * Kb) * (r ^ 2)⁻¹ ∧
+      Kb * (r ^ 2)⁻¹ ≤ (max 4 (2 * Kb) / 2) * (r ^ 2)⁻¹ ∧
+      (max 4 (2 * Kb) / 2) * (r ^ 2)⁻¹ <
+        max 4 (2 * Kb) * (r ^ 2)⁻¹ := by
+  obtain ⟨hH, h3, hKb⟩ := seed_threshold_constants Kb
+  have hi : 0 < (r ^ 2)⁻¹ := inv_pos.mpr (pow_pos hr 2)
+  refine ⟨mul_pos hH hi, mul_lt_mul_of_pos_right h3 hi,
+    mul_le_mul_of_nonneg_right hKb hi.le, ?_⟩
+  exact mul_lt_mul_of_pos_right (half_lt_self hH) hi
+
+theorem sqrt_seed_scale {H r : ℝ} (hH : 0 < H) (hr : 0 < r) :
+    Real.sqrt (H * (r ^ 2)⁻¹) = Real.sqrt H / r := by
+  rw [Real.sqrt_mul hH.le, Real.sqrt_inv, Real.sqrt_sq hr.le, div_eq_mul_inv]
+
+theorem seed_distance_normalization (A : ℝ) {H r : ℝ}
+    (hH : 0 < H) (hr : 0 < r) :
+    (2 * A * Real.sqrt H) / Real.sqrt (H * (r ^ 2)⁻¹) = 2 * (A * r) := by
+  rw [sqrt_seed_scale hH hr]
+  field_simp [(Real.sqrt_pos.mpr hH).ne', hr.ne']
+
+theorem seed_tail_length_lt_normalized {A H r ℓ : ℝ}
+    (hA : 0 < A) (hH : 0 < H) (hr : 0 < r) (hℓ : ℓ < A * r) :
+    ℓ < (2 * A * Real.sqrt H) / Real.sqrt (H * (r ^ 2)⁻¹) := by
+  rw [seed_distance_normalization A hH hr]
+  have : 0 < A * r := mul_pos hA hr
+  linarith
+
+theorem claim2_output_constants (C C2 : ℝ) :
+    0 < max 1 (max C (10 * max C2 1 + 1)) ∧
+      C ≤ max 1 (max C (10 * max C2 1 + 1)) ∧
+      10 * C2 < max 1 (max C (10 * max C2 1 + 1)) := by
+  have : (1 : ℝ) ≤ max 1 (max C (10 * max C2 1 + 1)) := le_max_left _ _
+  have hC : C ≤ max 1 (max C (10 * max C2 1 + 1)) :=
+    (le_max_left _ _).trans (le_max_right _ _)
+  have : C2 ≤ max C2 1 := le_max_left _ _
+  have : 10 * max C2 1 + 1 ≤ max 1 (max C (10 * max C2 1 + 1)) :=
+    (le_max_right _ _).trans (le_max_right _ _)
+  exact ⟨by linarith, hC, by linarith⟩
+
+theorem scalar_le_seed_product {R H C r : ℝ}
+    (hR : R ≤ C * (H * (r ^ 2)⁻¹)) :
+    R ≤ (H * C) * (r ^ 2)⁻¹ := by
+  calc
+    R ≤ C * (H * (r ^ 2)⁻¹) := hR
+    _ = (H * C) * (r ^ 2)⁻¹ := by ring
+
+end DifferentialGeometry.Analysis.Calculus

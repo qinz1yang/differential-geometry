@@ -1,58 +1,88 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
-import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.LineDeriv.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.Defs
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-export DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+export DifferentialGeometry.Analysis.Integration.Measure.Chart
   (chartDensityOnE chartDensityOnE_contDiffOn)
-export DifferentialGeometry.Tensor.Coordinates
-  (chartCoeff chartCoeff_contMDiffOn chartCoeff_def chartCoeff_recompose
-    chartCoeffOnE chartCoeffOnE_contDiffOn)
-
-def localDivergence (g : SmoothRiemannianMetric I M)
-    (α : M) (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    M → ℝ := fun x =>
-  (∑ i : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-        (fun y => chartCoeffOnE (I := I) α X i y * chartDensityOnE (I := I) g α y)
-        (extChartAt I α x))
-    / chartDensity (I := I) g α x
+export DifferentialGeometry.Geometry.Coordinates.Fields.Vector (chartCoeff chartCoeffOnE)
+export DifferentialGeometry.Geometry.Coordinates.Fields (chartCoeff_contMDiffOn chartCoeff_def chartCoeff_recompose chartCoeffOnE_contDiffOn)
 
 @[simp] lemma localDivergence_def
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    localDivergence (I := I) g α X x =
+    Formula.localDivergence (I := I) g α X x =
       (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y => chartCoeffOnE (I := I) α X i y *
                 chartDensityOnE (I := I) g α y)
             (extChartAt I α x))
@@ -62,14 +92,14 @@ theorem localDivergence_eq_sum_fderiv
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {y : E} (hy : y ∈ (extChartAt I α).target) :
-    localDivergence (I := I) g α X ((extChartAt I α).symm y) =
+    Formula.localDivergence (I := I) g α X ((extChartAt I α).symm y) =
       (∑ i : Fin (Module.finrank ℝ E),
         fderiv ℝ (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
           chartCoeffOnE (I := I) α X i ((toEuclidean (E := E)).symm z) *
             chartDensityOnE (I := I) g α ((toEuclidean (E := E)).symm z))
           (toEuclidean (E := E) y) (EuclideanSpace.single i 1)) /
         chartDensityOnE (I := I) g α y := by
-  rw [localDivergence, (extChartAt I α).right_inv hy]
+  rw [Formula.localDivergence, (extChartAt I α).right_inv hy]
   congr 1
   apply Finset.sum_congr rfl
   intro i _
@@ -80,9 +110,9 @@ theorem localDivergence_eq_sum_fderiv
       chartDensityOnE (I := I) g α y) = F ∘ toEuclidean (E := E) := by
     ext z
     simp only [Function.comp_apply, F, ContinuousLinearEquiv.symm_apply_apply]
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, heq,
+  rw [DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv, heq,
     (toEuclidean (E := E)).comp_right_fderiv, ContinuousLinearMap.comp_apply,
-    DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis_apply]
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
   rfl
 
@@ -100,12 +130,12 @@ lemma chartCoeffOnE_mul_chartDensityOnE_contDiffOn
 private lemma partialDeriv_contDiffOn_interior
     (i : Fin (Module.finrank ℝ E)) {u : E → ℝ} {s : Set E}
     (hu : ContDiffOn ℝ ∞ u s) :
-    ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u) (interior s) := by
+    ContDiffOn ℝ ∞ (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i u) (interior s) := by
   have hu_int : ContDiffOn ℝ ∞ u (interior s) := hu.mono interior_subset
   have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ u) (interior s) :=
     hu_int.fderiv_of_isOpen isOpen_interior
       (by rw [ENat.coe_top_add_one])
-  have hconst : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  have hconst : ContDiffOn ℝ ∞ (fun _ : E => (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
       (interior s) := contDiffOn_const
   exact hfderiv.clm_apply hconst
 
@@ -115,7 +145,7 @@ lemma partialDeriv_chartCoeffOnE_mul_chartDensityOnE_contDiffOn
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (fun y : E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E =>
             chartCoeffOnE (I := I) α X i z *
               chartDensityOnE (I := I) g α z) y)
@@ -132,8 +162,8 @@ private lemma localDivergenceDomain_subset_baseSet (α : M) :
     localDivergenceDomain (I := I) α ⊆
       (trivializationAt E (TangentSpace I) α).baseSet := by
   intro x hx
-  rw [trivializationAt_baseSet_eq_chartAt_source (I := I)]
-  rw [← extChartAt_source_eq_chartAt_source (I := I)]
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source (I := I)]
+  rw [← DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
   exact hx.1
 
 private lemma localDivergence_summand_contMDiffOn
@@ -142,7 +172,7 @@ private lemma localDivergence_summand_contMDiffOn
     (i : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun y : E =>
             chartCoeffOnE (I := I) α X i y *
               chartDensityOnE (I := I) g α y)
@@ -150,7 +180,7 @@ private lemma localDivergence_summand_contMDiffOn
       (localDivergenceDomain (I := I) α) := by
   have hpartial : ContDiffOn ℝ ∞
       (fun y : E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E =>
             chartCoeffOnE (I := I) α X i z *
               chartDensityOnE (I := I) g α z) y)
@@ -158,7 +188,7 @@ private lemma localDivergence_summand_contMDiffOn
     partialDeriv_chartCoeffOnE_mul_chartDensityOnE_contDiffOn (I := I) g α X i
   have hpartialM : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
       (fun y : E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun z : E =>
             chartCoeffOnE (I := I) α X i z *
               chartDensityOnE (I := I) g α z) y)
@@ -170,7 +200,7 @@ private lemma localDivergence_summand_contMDiffOn
     refine hchart.mono ?_
     intro x hx
     have h1 : x ∈ (extChartAt I α).source := hx.1
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at h1
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)] at h1
     exact h1
   have hsubset : localDivergenceDomain (I := I) α ⊆
       (extChartAt I α : M → E) ⁻¹' interior (extChartAt I α).target :=
@@ -194,13 +224,13 @@ private lemma chartDensity_ne_zero_on_localDivergenceDomain
 theorem localDivergence_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ContMDiffOn I 𝓘(ℝ) ∞ (localDivergence (I := I) g α X)
+    ContMDiffOn I 𝓘(ℝ) ∞ (Formula.localDivergence (I := I) g α X)
       ((extChartAt I α).source ∩
         (extChartAt I α) ⁻¹' interior (extChartAt I α).target) := by
   have hnum : ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M =>
         ∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y : E =>
               chartCoeffOnE (I := I) α X i y *
                 chartDensityOnE (I := I) g α y)
@@ -215,39 +245,35 @@ theorem localDivergence_contMDiffOn
   exact hnum.div₀ hden
     (chartDensity_ne_zero_on_localDivergenceDomain (I := I) g α)
 
-def divergenceG (g : SmoothRiemannianMetric I M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : M → ℝ :=
-  fun x => localDivergence (I := I) g x X x
-
 @[simp] lemma divergence_g_def
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergenceG (I := I) g X x = localDivergence (I := I) g x X x := rfl
+    Formula.divergenceG (I := I) g X x = Formula.localDivergence (I := I) g x X x := rfl
 
 theorem divergence_g_chart_product
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergenceG (I := I) g X x =
+    Formula.divergenceG (I := I) g X x =
       (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (chartCoeffOnE (I := I) x X i) (extChartAt I x x)) +
         (∑ i : Fin (Module.finrank ℝ E),
           chartCoeffOnE (I := I) x X i (extChartAt I x x) *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
               (chartDensityOnE (I := I) g x) (extChartAt I x x)) /
           chartDensity (I := I) g x x := by
   classical
   set y₀ : E := extChartAt I x x with hy₀_def
   have hxsrc : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]
     exact mem_chart_source H x
   have hy₀_target : y₀ ∈ (extChartAt I x).target := by
     simp [hy₀_def]
   have htarget_nhd : (extChartAt I x).target ∈ 𝓝 y₀ :=
     (isOpen_extChartAt_target (I := I) x).mem_nhds hy₀_target
   have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source]
     exact mem_chart_source H x
   have hρ_pos : 0 < chartDensity (I := I) g x x :=
     chartDensity_pos (I := I) g x hbase
@@ -277,16 +303,16 @@ theorem divergence_g_chart_product
       (by simp)
   have hprod :
       ∀ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun y : E =>
             chartCoeffOnE (I := I) x X i y *
               chartDensityOnE (I := I) g x y) y₀ =
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x X i) y₀ *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x X i) y₀ *
             chartDensityOnE (I := I) g x y₀ +
           chartCoeffOnE (I := I) x X i y₀ *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartDensityOnE (I := I) g x) y₀ := by
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartDensityOnE (I := I) g x) y₀ := by
     intro i
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     have hmul : fderiv ℝ
         (fun y : E =>
           chartCoeffOnE (I := I) x X i y *
@@ -304,38 +330,38 @@ theorem divergence_g_chart_product
   rw [divergence_g_def, localDivergence_def]
   change
     (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun y : E =>
             chartCoeffOnE (I := I) x X i y *
               chartDensityOnE (I := I) g x y) y₀) /
       chartDensity (I := I) g x x = _
   rw [show
       (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (fun y : E =>
             chartCoeffOnE (I := I) x X i y *
               chartDensityOnE (I := I) g x y) y₀) =
         ∑ i : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x X i) y₀ *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x X i) y₀ *
             chartDensityOnE (I := I) g x y₀ +
           chartCoeffOnE (I := I) x X i y₀ *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartDensityOnE (I := I) g x) y₀) by
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartDensityOnE (I := I) g x) y₀) by
       refine Finset.sum_congr rfl ?_
       intro i _
       exact hprod i]
   rw [Finset.sum_add_distrib]
   rw [show
       (∑ i : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x X i) y₀ *
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x X i) y₀ *
           chartDensityOnE (I := I) g x y₀) =
         (∑ i : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x X i) y₀) *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartCoeffOnE (I := I) x X i) y₀) *
           chartDensityOnE (I := I) g x y₀ by
       rw [Finset.sum_mul]]
   rw [hρOnE]
   rw [add_div]
   rw [mul_div_assoc, div_self hρ_ne, mul_one]
 
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local

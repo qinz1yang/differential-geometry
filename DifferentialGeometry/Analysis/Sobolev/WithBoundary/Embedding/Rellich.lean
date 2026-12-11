@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
-import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.HigherOrder
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
+public import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+public import DifferentialGeometry.Topology.Sequences.Diagonal
+import all DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,14 +39,14 @@ theorem allChartsInteriorSupport_of_tsupport_subset_interior
   unfold chartSmoothExtInteriorSupport
   rintro y ⟨x, hx, rfl⟩
   have hx_pou : x ∈ tsupport
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+      ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
         : C^∞⟮I_hs, M; ℝ⟯) : M → ℝ) :=
     tsupport_mul_subset_left hx
   have hx_src : x ∈ (chartAt (EuclideanHalfSpace n) α).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M α hx_pou
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I_hs M α hx_pou
   have hx_u : x ∈ tsupport u := tsupport_mul_subset_right hx
   have hy_int : extChartAt I_hs α x ∈ interior (extChartAt I_hs α).target :=
-    DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.extChartAt_mem_interior_target_of_isInteriorPoint
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.extChartAt_mem_interior_target_of_isInteriorPoint
       α hx_src (hu hx_u)
   have hy_range : extChartAt I_hs α x ∈ interior (Set.range I_hs) :=
     interior_mono (extChartAt_target_subset_range α) hy_int
@@ -62,7 +66,7 @@ private lemma exists_chart_rellich_subseq
         (∀ k, tsupport
           (chartSmoothExt (n := n) (M := M) α
             (fun x : M =>
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
                 : C^∞⟮I_hs, M; ℝ⟯) x * u (ψ (σ k)) x)) ⊆
           Metric.ball (0 : EuN) R) ∧
         ∃ w : EuN → ℝ,
@@ -71,7 +75,7 @@ private lemma exists_chart_rellich_subseq
             (fun k => eLpNorm
               (fun z => chartSmoothExt (n := n) (M := M) α
                   (fun x : M =>
-                    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+                    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
                       : C^∞⟮I_hs, M; ℝ⟯) x * u (ψ (σ k)) x) z - w z)
               2 (volume.restrict (Metric.ball (0 : EuN) R)))
             atTop (𝓝 0) := by
@@ -81,7 +85,7 @@ private lemma exists_chart_rellich_subseq
   let v : ℕ → EuN → ℝ := fun k =>
     chartSmoothExt (n := n) (M := M) α
       (fun x : M =>
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
           : C^∞⟮I_hs, M; ℝ⟯) x * u (ψ k) x)
   have hv_control : ∀ k,
       ContDiff ℝ ∞ (v k) ∧ HasCompactSupport (v k) ∧
@@ -115,8 +119,8 @@ private lemma exists_chart_rellich_subseq
           (volume.restrict (Metric.ball (0 : EuN) R))) ≤
         ENNReal.ofReal C := fun k =>
     (hv_control k).2.2.2.2.trans (hu_bdd (ψ k))
-  rcases DifferentialGeometry.Analysis.Sobolev.Euclidean.rellich_kondrachov_W01p_seq_smooth
-    (d := n) Metric.isOpen_ball Metric.isBounded_ball hv_smooth hv_supp hv_sub hv_fun hv_grad
+  rcases DifferentialGeometry.Analysis.Sobolev.Euclidean.smooth_extract_of_sequence
+    (d := n) Metric.isOpen_ball Metric.isBounded_ball v hv_smooth hv_supp hv_sub hv_fun hv_grad
     with ⟨σ, hσ, w, hw, hconv⟩
   exact ⟨σ, hσ, R, hR, fun k => hv_sub (σ k), w, hw, hconv⟩
 
@@ -135,7 +139,7 @@ private lemma exists_diagonal_chart_rellich_subseq
           (∀ k, tsupport
             (chartSmoothExt (n := n) (M := M) α
               (fun x : M =>
-                (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+                (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
                   : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)) ⊆
             Metric.ball (0 : EuN) R) ∧
           ∃ w : EuN → ℝ,
@@ -144,32 +148,50 @@ private lemma exists_diagonal_chart_rellich_subseq
               (fun k => eLpNorm
                 (fun z => chartSmoothExt (n := n) (M := M) α
                     (fun x : M =>
-                      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+                      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
                         : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x) z - w z)
                 2 (volume.restrict (Metric.ball (0 : EuN) R)))
               atTop (𝓝 0) := by
   classical
-  induction S using Finset.induction_on with
-  | empty =>
-      exact ⟨id, strictMono_id, fun α hα => absurd hα (Finset.notMem_empty α)⟩
-  | insert a S ha ih =>
-      rcases ih with ⟨φ, hφ, hprev⟩
-      rcases exists_chart_rellich_subseq (n := n) (M := M) g hu_smooth hu_int hu_bdd a φ with
-        ⟨σ, hσ, R, hR, hsupp, w, hw, hconv⟩
-      refine ⟨φ ∘ σ, hφ.comp hσ, ?_⟩
-      intro α hα
-      rcases Finset.mem_insert.mp hα with rfl | hα
-      · exact ⟨R, hR, hsupp, w, hw, hconv⟩
-      · rcases hprev α hα with ⟨Rα, hRα, hsuppα, wα, hwα, hconvα⟩
-        refine ⟨Rα, hRα, fun k => hsuppα (σ k), wα, hwα, ?_⟩
-        exact hconvα.comp
-          (tendsto_atTop_atTop_of_monotone hσ.monotone
-            (fun k => ⟨k, hσ.id_le k⟩))
+  let P : M → (ℕ → ℕ) → Prop := fun α φ =>
+    ∃ R : ℝ, 0 < R ∧
+      (∀ k, tsupport
+        (chartSmoothExt (n := n) (M := M) α
+          (fun x : M =>
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
+              : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)) ⊆
+        Metric.ball (0 : EuN) R) ∧
+      ∃ w : EuN → ℝ,
+        MemLp w 2 (volume.restrict (Metric.ball (0 : EuN) R)) ∧
+        Tendsto
+          (fun k => eLpNorm
+            (fun z => chartSmoothExt (n := n) (M := M) α
+                (fun x : M =>
+                  (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
+                    : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x) z - w z)
+            2 (volume.restrict (Metric.ball (0 : EuN) R)))
+          atTop (𝓝 0)
+  have hsub : ∀ α (φ σ : ℕ → ℕ), StrictMono σ → P α φ → P α (φ ∘ σ) := by
+    intro α φ σ hσ hP
+    obtain ⟨R, hR, hsupp, w, hw, hconv⟩ := hP
+    exact ⟨R, hR, fun k => hsupp (σ k), w, hw,
+      hconv.comp (tendsto_atTop_atTop_of_monotone hσ.monotone
+        (fun k => ⟨k, hσ.id_le k⟩))⟩
+  have hext : ∀ α (φ : ℕ → ℕ), StrictMono φ →
+      ∃ σ : ℕ → ℕ, StrictMono σ ∧ P α (φ ∘ σ) := by
+    intro α φ hφ
+    obtain ⟨σ, hσ, R, hR, hsupp, w, hw, hconv⟩ :=
+      exists_chart_rellich_subseq (n := n) (M := M) g hu_smooth hu_int hu_bdd α φ
+    exact ⟨σ, hσ, R, hR, hsupp, w, hw, hconv⟩
+  obtain ⟨φ, hφ, hP⟩ :=
+    DifferentialGeometry.Topology.exists_strictMono_forall_of_forall_subseq S
+      (fun α _ => hsub α) (fun α _ => hext α)
+  exact ⟨φ, hφ, fun α hα => hP α hα⟩
 
 omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in
-private lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
+lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
     (α : M) (f : M → ℝ) :
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw
         (I := I_hs) (M := M) α f =
       fun y => chartSmoothExt (n := n) (M := M) α f
         ((toEuclidean (E := EuN)).symm y) := by
@@ -186,11 +208,11 @@ private lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
       exact ⟨(toEuclidean (E := EuN)).symm y, hy,
         (toEuclidean (E := EuN)).apply_symm_apply y⟩
   by_cases hy : (toEuclidean (E := EuN)).symm y ∈ (extChartAt I_hs α).target
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+  · rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem
       (I := I_hs) (M := M) α f (hy_iff.mpr hy)]
     unfold chartSmoothExt
     rw [ite_eq_left hy]
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
+  · rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_notMem
       (I := I_hs) (M := M) α f (hy_iff.not.mpr hy)]
     unfold chartSmoothExt
     rw [ite_eq_right hy]
@@ -203,7 +225,7 @@ private lemma exists_eLpNorm_chartPushedRaw_le_const_mul_chartSmoothExt
         tsupport (chartSmoothExt (n := n) (M := M) α f) ⊆
             Metric.ball (0 : EuN) R →
           eLpNorm
-              (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
+              (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw
                 (I := I_hs) (M := M) α f)
               2
               ((volume : Measure
@@ -231,7 +253,7 @@ private lemma exists_eLpNorm_chartPushedRaw_le_const_mul_chartSmoothExt
     positivity
   intro f R hsupp
   let raw : EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN)) → ℝ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw
       (I := I_hs) (M := M) α f
   let ext : EuN → ℝ := chartSmoothExt (n := n) (M := M) α f
   have hraw : raw = fun y => ext (e.symm y) := by
@@ -269,7 +291,7 @@ private lemma exists_eLpNorm_chartPushedRaw_le_const_mul_chartSmoothExt
           eLpNorm ((Metric.ball (0 : EuN) R).indicator ext) 2 volume := by
         rw [← heq]
       _ = eLpNorm ext 2 (volume.restrict (Metric.ball (0 : EuN) R)) :=
-        eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_ball
+        eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_ball.nullMeasurableSet
   refine (eLpNorm_mono_measure raw Measure.restrict_le_self).trans ?_
   rw [hfull, hμe, eLpNorm_smul_measure_of_ne_zero' hc, hrestrict]
   rfl
@@ -284,42 +306,29 @@ private lemma chartSmoothExt_sub (α : M) (f h : M → ℝ) :
   unfold chartSmoothExt
   split_ifs <;> ring
 
-private lemma tsupport_sub_subset_union
-    {X : Type*} [TopologicalSpace X] (f h : X → ℝ) :
-    tsupport (fun x => f x - h x) ⊆ tsupport f ∪ tsupport h := by
-  rw [tsupport]
-  refine ((isClosed_tsupport f).union (isClosed_tsupport h)).closure_subset_iff.mpr ?_
-  intro x hx
-  by_contra hx_union
-  rw [Set.mem_union, not_or] at hx_union
-  apply hx
-  change f x - h x = 0
-  rw [image_eq_zero_of_notMem_tsupport hx_union.1,
-    image_eq_zero_of_notMem_tsupport hx_union.2, sub_zero]
-
 private lemma tsupport_pou_mul_sub_subset_tsupport_pou
     (α : M) (f h : M → ℝ) :
     tsupport (fun x =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
           : C^∞⟮I_hs, M; ℝ⟯) x * f x -
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
           : C^∞⟮I_hs, M; ℝ⟯) x * h x) ⊆
       tsupport
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+        ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
           : C^∞⟮I_hs, M; ℝ⟯) : M → ℝ) := by
-  refine (tsupport_sub_subset_union
+  refine (tsupport_sub
     (fun x =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
         : C^∞⟮I_hs, M; ℝ⟯) x * f x)
     (fun x =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
         : C^∞⟮I_hs, M; ℝ⟯) x * h x)).trans ?_
   exact union_subset
     (tsupport_mul_subset_left (f :=
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+      ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
         : C^∞⟮I_hs, M; ℝ⟯) : M → ℝ)) (g := f))
     (tsupport_mul_subset_left (f :=
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+      ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
         : C^∞⟮I_hs, M; ℝ⟯) : M → ℝ)) (g := h))
 
 private lemma eLpNorm_sub_cauchy_of_tendsto_zero
@@ -373,7 +382,7 @@ private lemma eLpNorm_pou_mul_sub_cauchy_of_chart_tendsto
     (hsupp : ∀ k, tsupport
       (chartSmoothExt (n := n) (M := M) α
         (fun x : M =>
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
             : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)) ⊆
       Metric.ball (0 : EuN) R)
     {w : EuN → ℝ}
@@ -381,7 +390,7 @@ private lemma eLpNorm_pou_mul_sub_cauchy_of_chart_tendsto
       (fun k => eLpNorm
         (fun z => chartSmoothExt (n := n) (M := M) α
             (fun x : M =>
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
                 : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x) z - w z)
         2 (volume.restrict (Metric.ball (0 : EuN) R)))
       atTop (𝓝 0)) :
@@ -389,27 +398,27 @@ private lemma eLpNorm_pou_mul_sub_cauchy_of_chart_tendsto
       ∃ N : ℕ, ∀ j ≥ N, ∀ k ≥ N,
         eLpNorm
           (fun x : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
                 : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x -
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
                 : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)
           2
-          (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I_hs) g
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)) ≤
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I_hs) g
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M)) ≤
           ENNReal.ofReal ε := by
   classical
   let v : ℕ → EuN → ℝ := fun k =>
     chartSmoothExt (n := n) (M := M) α
       (fun x : M =>
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
           : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)
   obtain ⟨C, hC_pos, hC_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of_subset
+    DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of_subset
       (I := I_hs) (M := M) g α
       (isClosed_tsupport
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+        ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
           : C^∞⟮I_hs, M; ℝ⟯) : M → ℝ)).isCompact
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M α)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I_hs M α)
       (p := 2) (by norm_num) (by norm_num)
   obtain ⟨A, hA_pos, hA_top, hA_bound⟩ :=
     exists_eLpNorm_chartPushedRaw_le_const_mul_chartSmoothExt
@@ -422,17 +431,17 @@ private lemma eLpNorm_pou_mul_sub_cauchy_of_chart_tendsto
       (ε / D) (div_pos hε hD_pos) with ⟨N, hN⟩
   refine ⟨N, fun j hj k hk => ?_⟩
   let f : M → ℝ := fun x =>
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
       : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x
   let h : M → ℝ := fun x =>
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
       : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x
   have hf_meas : Measurable f :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
       : C^∞⟮I_hs, M; ℝ⟯).contMDiff.continuous.measurable.mul
       (hu_smooth (φ j)).continuous.measurable
   have hh_meas : Measurable h :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
       : C^∞⟮I_hs, M; ℝ⟯).contMDiff.continuous.measurable.mul
       (hu_smooth (φ k)).continuous.measurable
   have hglobal := hC_bound (hf_meas.sub hh_meas)
@@ -442,7 +451,7 @@ private lemma eLpNorm_pou_mul_sub_cauchy_of_chart_tendsto
       (chartSmoothExt (n := n) (M := M) α (fun x => f x - h x)) ⊆
         Metric.ball (0 : EuN) R := by
     rw [chartSmoothExt_sub (n := n) (M := M)]
-    exact (tsupport_sub_subset_union (v j) (v k)).trans
+    exact (tsupport_sub (v j) (v k)).trans
       (union_subset (hsupp j) (hsupp k))
   have hraw := hA_bound (fun x => f x - h x) hext_supp
   rw [chartSmoothExt_sub (n := n) (M := M)] at hraw
@@ -452,11 +461,11 @@ private lemma eLpNorm_pou_mul_sub_cauchy_of_chart_tendsto
     rw [ENNReal.ofReal_mul hC_pos.le, ENNReal.ofReal_toReal hA_top]
   calc
     eLpNorm (fun x => f x - h x) 2
-        (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I_hs) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)) ≤
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I_hs) g
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M)) ≤
       ENNReal.ofReal C *
         eLpNorm
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
+          (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw
             (I := I_hs) (M := M) α (fun x => f x - h x))
           2
           ((volume : Measure
@@ -489,24 +498,24 @@ theorem rellich_kondrachov_chart_seq_of_tsupport_subset_interior
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
       ∃ u_lim : M → ℝ,
         MemLp u_lim 2
-          (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
             (I := I_hs) (M := M) g) ∧
         Tendsto
           (fun k => eLpNorm (fun x => u (φ k) x - u_lim x) 2
-            (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure
               (I := I_hs) (M := M) g))
           atTop (𝓝 0) := by
   classical
   let μg : Measure M :=
-    DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I_hs) g
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I_hs) g
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M)
   let _ : IsFiniteMeasure μg :=
-    DifferentialGeometry.Integral.Measure.riemannianMeasure_isFiniteMeasure_of_compactSpace
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure_isFiniteMeasure_of_compactSpace
       (I := I_hs) (M := M) g
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M)
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I_hs M)
   let S : Finset M :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset (I := I_hs) (M := M)
+    DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset (I := I_hs) (M := M)
   rcases exists_diagonal_chart_rellich_subseq
       (n := n) (M := M) g hu_smooth hu_int hu_bdd S with
     ⟨φ, hφ, hcharts⟩
@@ -536,9 +545,9 @@ theorem rellich_kondrachov_chart_seq_of_tsupport_subset_interior
         ∃ N : ℕ, ∀ j ≥ N, ∀ k ≥ N,
           eLpNorm
             (fun x : M =>
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
                   : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x -
-                (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+                (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
                   : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)
             2 μg ≤ ENNReal.ofReal δ := by
       intro α
@@ -555,56 +564,56 @@ theorem rellich_kondrachov_chart_seq_of_tsupport_subset_interior
       le_trans (Finset.le_sup (f := N) hα) hjk.2
     have hdiff_eq : (fun x : M => u (φ j) x - u (φ k) x) =
         fun x => ∑ α ∈ S.attach,
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
               : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x -
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
               : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x) := by
       funext x
       rw [Finset.sum_sub_distrib]
       have hsum_j :
           ∑ α ∈ S.attach,
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
                 : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x = u (φ j) x := by
         have h_attach := Finset.sum_attach S
           (f := fun α : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
               : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x)
         rw [h_attach, ← Finset.sum_mul]
         change (∑ α ∈ S,
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
             : M → ℝ) x) * u (φ j) x = u (φ j) x
         rw [show S =
-          DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+          DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
             (I := I_hs) (M := M) from rfl]
-        rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one,
+        rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one,
           one_mul]
       have hsum_k :
           ∑ α ∈ S.attach,
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
                 : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x = u (φ k) x := by
         have h_attach := Finset.sum_attach S
           (f := fun α : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
               : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)
         rw [h_attach, ← Finset.sum_mul]
         change (∑ α ∈ S,
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α
             : M → ℝ) x) * u (φ k) x = u (φ k) x
         rw [show S =
-          DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+          DifferentialGeometry.Analysis.Integration.Measure.Family.chartAtlasPOUFinset
             (I := I_hs) (M := M) from rfl]
-        rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one,
+        rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one,
           one_mul]
       rw [hsum_j, hsum_k]
     have hsum_fun : (fun x : M => ∑ α ∈ S.attach,
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
               : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x -
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
               : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)) =
         ∑ α ∈ S.attach, fun x : M =>
-          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+          ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
               : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x -
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
               : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x) := by
       funext x
       rw [Finset.sum_apply]
@@ -614,9 +623,9 @@ theorem rellich_kondrachov_chart_seq_of_tsupport_subset_interior
     have hterm : ∀ α ∈ S.attach,
         eLpNorm
           (fun x : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+            (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
                 : C^∞⟮I_hs, M; ℝ⟯) x * u (φ j) x -
-              (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α.1
+              (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I_hs M α.1
                 : C^∞⟮I_hs, M; ℝ⟯) x * u (φ k) x)
           2 μg ≤ ENNReal.ofReal δ := fun α _ =>
       hN α j (hj_ge α (Finset.mem_attach S α)) k
@@ -635,9 +644,9 @@ theorem rellich_kondrachov_chart_seq_of_tsupport_subset_interior
       (μ := μg) (p := 2) (by norm_num) (by norm_num) hf_memLp hf_cauchy with
     ⟨u_lim, hu_lim, hlim⟩
   refine ⟨φ, hφ, u_lim, ?_, ?_⟩
-  · simpa [μg, DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_def]
+  · simpa [μg, DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_def]
       using hu_lim
-  · rw [DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_def]
+  · rw [DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_def]
     change Tendsto
       (fun k => eLpNorm (fun x => u (φ k) x - u_lim x) 2 μg) atTop (𝓝 0)
     have heq : (fun k => eLpNorm (fSeq k - u_lim) 2 μg) =

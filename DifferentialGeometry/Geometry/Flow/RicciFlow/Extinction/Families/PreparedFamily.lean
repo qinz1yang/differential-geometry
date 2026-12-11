@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonArea
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonHomotopy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamilyFrontier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonArea
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonHomotopy
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.Homotopy.LoopModel DifferentialGeometry.Topology.LoopSpace CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -26,17 +29,17 @@ theorem rfs_prepared_family (g : SmoothRiemannianMetric I Q) {d : ℕ}
         (∀ p z, (prepared p).1 z = flatPolygon g P N (Γ p).1 z) ∧
         HasContinuousSmoothLoopJets e prepared ∧
         ContinuousMap.Homotopic prepared Γ ∧
-        (∀ p, |regularLeastArea g (prepared p) - regularLeastArea g (Γ p)| < eta) ∧
+        (∀ p, |DifferentialGeometry.Geometry.Measure.Area.regularLeastArea g (prepared p) - DifferentialGeometry.Geometry.Measure.Area.regularLeastArea g (Γ p)| < eta) ∧
         let L₀ := 1 + sSup (Set.range (fun p => loopLength g (Γ p).1.toContinuousLoop))
         let Theta₀ := (N : ℝ) * Real.pi
-        let Ainit := familyMaximum g Γ + eta
+        let Ainit := DifferentialGeometry.Geometry.MinimalSurface.Width.familyMaximum g Γ + eta
         0 ≤ L₀ ∧ 0 ≤ Theta₀ ∧ 0 ≤ Ainit ∧
           ∀ p (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
             (initialRamp (prepared p).1).SmoothOn (I := I) univ ∧
             (initialRamp (prepared p).1).IsRampOn (fun _ => g) lambda univ ∧
             (initialRamp (prepared p).1).length (fun _ => g) lambda 0 ≤ L₀ ∧
             (initialRamp (prepared p).1).totalCurvature (fun _ => g) lambda 0 ≤ Theta₀ ∧
-            regularLeastArea g (prepared p) ≤ Ainit := by
+            DifferentialGeometry.Geometry.Measure.Area.regularLeastArea g (prepared p) ≤ Ainit := by
   let P : FlatteningProfile := Classical.choice flatteningProfile_exists
   obtain ⟨radius, hradius, hbound, hjets⟩ := rfs_flat_polygon_bounds g P e
   obtain ⟨rho, hrho, hshort, _, _⟩ := shortSegment_neighborhood g
@@ -64,11 +67,11 @@ theorem rfs_prepared_family (g : SmoothRiemannianMetric I Q) {d : ℕ}
     exact (hshort _ _ ((hedges N h0 p i).trans_le
       (ENNReal.ofReal_le_ofReal (min_le_right _ _)))).1
   have hcd : ∀ p, ContMDiff 𝓘(ℝ, ℝ) I ∞
-      (fun t : ℝ => flatPolygon g P N (Γ p).1 (t : Surgery.Topology.Circle)) := by
+      (fun t : ℝ => flatPolygon g P N (Γ p).1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) := by
     intro p
     obtain ⟨c, hc, hcs, _⟩ := hbound N hN (Γ p).1 (hedge p)
     have hl : loopLift c.toContinuousLoop =
-        fun t : ℝ => flatPolygon g P N (Γ p).1 (t : Surgery.Topology.Circle) :=
+        fun t : ℝ => flatPolygon g P N (Γ p).1 (t : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle) :=
       funext fun t => hc _
     rwa [hl] at hcs
   have hvertices : ∀ i : Fin N, Continuous (fun p => polygonVertex (Γ p).1 N i.val) := by
@@ -97,13 +100,13 @@ theorem rfs_prepared_family (g : SmoothRiemannianMetric I Q) {d : ℕ}
       (fun _ _ => rfl) }
   · intro p lambda hlambda hlambda1
     obtain ⟨c, hc, _, _, _, _, hramps⟩ := hbound N hN (Γ p).1 (hedge p)
-    have heq : (c : Surgery.Topology.Circle → Q) = flatPolygon g P N (Γ p).1 := funext hc
+    have heq : (c : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) = flatPolygon g P N (Γ p).1 := funext hc
     have h := (hramps lambda hlambda hlambda1).2.2.1
     rwa [heq] at h
   · intro p lambda hlambda hlambda1
     obtain ⟨c, hc, _, _, _, _, hramps⟩ := hbound N hN (Γ p).1 (hedge p)
-    have heq : (c : Surgery.Topology.Circle → Q) = flatPolygon g P N (Γ p).1 := funext hc
+    have heq : (c : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q) = flatPolygon g P N (Γ p).1 := funext hc
     have h := (hramps lambda hlambda hlambda1).2.2.2
     rwa [heq] at h
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

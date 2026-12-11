@@ -1,4 +1,8 @@
-import Mathlib.Topology.SeparatedMap
+module
+
+public import Mathlib.Topology.SeparatedMap
+
+public section
 
 open Filter
 open scoped Topology

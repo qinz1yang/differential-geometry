@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+public import DifferentialGeometry.Geometry.Connection.Hessian.Metric
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
+
+@[expose] public section
+
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -23,8 +26,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -36,7 +37,7 @@ theorem ricci_identity_vector
       riemannSec cov X Y V x :=
   (riemannSec_def cov X Y V x).symm
 
-private noncomputable def iterCotangentCov
+noncomputable def iterCotangentCov
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (θ : Π b : M, TangentSpace I b →L[ℝ] ℝ)
     (X Y W : Π b : M, TangentSpace I b) (x : M) : ℝ :=
@@ -285,17 +286,17 @@ theorem ricciTensor_gradFun_eq_frame_sum_riemannSec [I.Boundaryless]
     (hw : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% w))
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (hB : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)))
-    (x : M) (hBx : ∀ i, B i x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) :
+    (x : M) (hBx : ∀ i, B i x = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) :
     ricciTensor (I := I) g x (gradFun (I := I) g f x) (w x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-          (riemannSec (LeviCivita (I := I) g) (B i) w
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+          (riemannSec (leviCivitaConnection (I := I) g) (B i) w
             (fun y => gradFun (I := I) g f y) x) i := by
   classical
   have h_grad_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
         (gradFun (I := I) g f y)) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    gradFun_contMDiff_total (I := I) g hf
   have hbasisSum := ricciTensor_apply_smooth_basisSum (I := I) g
     (Y := w) (Z := fun y => gradFun (I := I) g f y)
     (B := B) hw h_grad_smooth hB x hBx
@@ -305,7 +306,7 @@ theorem ricciTensor_gradFun_eq_frame_sum_riemannSec [I.Boundaryless]
 noncomputable def ricciSharpVec
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
     TangentSpace I x :=
-  metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap)
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -314,7 +315,7 @@ lemma inner_ricciSharpVec
     (v w : TangentSpace I x) :
     g.inner x (ricciSharpVec (I := I) g x v) w = ricciTensor (I := I) g x v w := by
   unfold ricciSharpVec
-  exact inner_metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap) w
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap) w
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -333,9 +334,9 @@ lemma ricciSharpVec_unique
     (hW : ∀ w : TangentSpace I x,
       g.inner x W w = ricciTensor (I := I) g x v w) :
     W = ricciSharpVec (I := I) g x v := by
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext w
-  rw [metricFlatLinear_apply, metricFlatLinear_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
   rw [hW w]
   exact (inner_ricciSharpVec (I := I) g x v w).symm
 
@@ -411,61 +412,27 @@ theorem inner_ricciSharp_right
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem inner_cov_gradFun_eq_abstractHessian [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {X Y : Π b : M, TangentSpace I b} {x : M}
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
       abstractHessian (I := I) g f x (X x) (Y x) := by
-  classical
-  set cov := LeviCivita (I := I) g with hcov
-  set θ : Π b : M, TangentSpace I b →L[ℝ] ℝ := mvfderiv (I := I) f with hθ_def
-  have h_grad_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y : M => TotalSpace.mk' E (E := TangentSpace I) y
-        (gradFun (I := I) g f y)) :=
-    gradFun_contMDiff_total_section (I := I) g hf
-  have h_grad_at : MDiffAt (T% (fun b => gradFun (I := I) g f b)) x :=
-    (h_grad_smooth x).mdifferentiableAt (by simp)
-  have hY_at : MDiffAt (T% Y) x := (hY x).mdifferentiableAt (by simp)
-  have hθ_at : MDiffAtCotangent θ x := by
-    have hext_smooth :=
-      cotangentCov_mvfderiv_smooth (I := I) hf
-    exact (hext_smooth x).mdifferentiableAt (by simp)
-  have hpair := cotangentCov_dualPairing cov hθ_at h_grad_at (X x)
-  have hpair' := cotangentCov_dualPairing cov hθ_at hY_at (X x)
-  have h_eq_fn : (fun b : M => mvfderiv (I := I) f b (Y b)) =
-      (fun b : M => g.inner b (gradFun (I := I) g f b) (Y b)) := by
-    funext b
-    exact (gradFun_metricDual_mvfderiv (I := I) g f b (Y b)).symm
-  have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply h_grad_at hY_at (X x)
-  have hmc' : mvfderiv (I := I) (fun b => g.inner b (gradFun (I := I) g f b) (Y b)) x (X x) =
-      g.inner x (cov.toFun (fun b => gradFun (I := I) g f b) x (X x)) (Y x) +
-        g.inner x (gradFun (I := I) g f x) (cov.toFun Y x (X x)) := by
-    have hext_eq : mvfderiv (I := I) (fun b => g.inner b (gradFun (I := I) g f b) (Y b)) x (X x)
-      =
-        (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (gradFun (I := I) g f b) (Y b)) x) (X x) := rfl
-    rw [hext_eq, hmc]
-  have h_lhs_eq : mvfderiv (I := I) (fun b : M => θ b (Y b)) x (X x) =
-      mvfderiv (I := I) (fun b : M => g.inner b (gradFun (I := I) g f b) (Y b)) x (X x) := by
-    have h_eq : (fun b : M => θ b (Y b)) =
-        (fun b : M => g.inner b (gradFun (I := I) g f b) (Y b)) := h_eq_fn
-    rw [h_eq]
-  rw [h_lhs_eq] at hpair'
-  have h_grad_inner : g.inner x (gradFun (I := I) g f x) (cov.toFun Y x (X x)) =
-      θ x (cov.toFun Y x (X x)) := by
-    rw [gradFun_metricDual_mvfderiv (I := I) g f x (cov.toFun Y x (X x))]
-  have hkey : g.inner x (cov.toFun (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
-      ((cotangentCov cov).toFun θ x (X x)) (Y x) := by
-    have hlhs : mvfderiv (I := I) (fun b => g.inner b (gradFun (I := I) g f b) (Y b)) x (X x) =
-        g.inner x (cov.toFun (fun b => gradFun (I := I) g f b) x (X x)) (Y x) +
-          g.inner x (gradFun (I := I) g f x) (cov.toFun Y x (X x)) := hmc'
-    rw [h_grad_inner] at hlhs
-    have h := hlhs.symm.trans hpair'
-    linarith [h]
-  rw [hkey]
-  rfl
+  have : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y) := hY
+  have hbridge :
+      abstractHessian (I := I) g f x =
+        (CovariantDerivative.trivial I M ℝ).hessian
+          (leviCivitaConnection (I := I) g) f x := by
+    rw [CovariantDerivative.hessian_trivial_eq_cotangentCov (I := I)
+      (leviCivitaConnection (I := I) g) (hf.contMDiffAt.of_le (by norm_num))]
+    rfl
+  rw [hbridge]
+  exact (CovariantDerivative.hessian_eq_inner_cov_gradient_of_metricCompatible
+    (I := I) g (leviCivitaConnection (I := I) g) (leviCivitaConnection_isMetricCompatible (I := I) g)
+    hf x (X x) (Y x)).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -475,9 +442,9 @@ theorem inner_cov_gradFun_symm [I.Boundaryless]
     {X Y : Π b : M, TangentSpace I b} {x : M}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    g.inner x ((LeviCivita (I := I) g).toFun
+    g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x (X x)) (Y x) =
-      g.inner x ((LeviCivita (I := I) g).toFun
+      g.inner x ((leviCivitaConnection (I := I) g).toFun
                   (fun b => gradFun (I := I) g f b) x (Y x)) (X x) := by
   classical
   rw [inner_cov_gradFun_eq_abstractHessian (I := I) g hf hY,
@@ -495,28 +462,27 @@ theorem inner_cov_gradFun_symm_globally [I.Boundaryless]
     {X Y : Π b : M, TangentSpace I b}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    (fun b : M => g.inner b ((LeviCivita (I := I) g).toFun
+    (fun b : M => g.inner b ((leviCivitaConnection (I := I) g).toFun
                   (fun b' => gradFun (I := I) g f b') b (X b)) (Y b)) =
-      (fun b : M => g.inner b ((LeviCivita (I := I) g).toFun
+      (fun b : M => g.inner b ((leviCivitaConnection (I := I) g).toFun
                   (fun b' => gradFun (I := I) g f b') b (Y b)) (X b)) := by
   funext b
   exact inner_cov_gradFun_symm (I := I) g hf hX hY
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 theorem inner_riemannSec_gradFun_skew_symm [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {B w : Π b : M, TangentSpace I b} {x : M}
     (hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B))
     (hw : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% w)) :
-    g.inner x (riemannSec (LeviCivita (I := I) g) B w
+    g.inner x (riemannSec (leviCivitaConnection (I := I) g) B w
                 (fun b => gradFun (I := I) g f b) x) (B x) =
       - g.inner x (gradFun (I := I) g f x)
-          (riemannSec (LeviCivita (I := I) g) B w B x) := by
+          (riemannSec (leviCivitaConnection (I := I) g) B w B x) := by
   have h := riemannSec_metric_skew (I := I) g (X := B) (Y := w)
     (Z := fun b => gradFun (I := I) g f b) (W := B) (x := x) hB hw
-    (gradFun_contMDiff_total_section (I := I) g hf) hB
+    (gradFun_contMDiff_total (I := I) g hf) hB
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -526,9 +492,9 @@ lemma vector_eq_iff_inner_eq
     (LHS RHS : TangentSpace I x) :
     LHS = RHS ↔ ∀ w : TangentSpace I x, g.inner x LHS w = g.inner x RHS w := by
   refine ⟨fun h _ => by rw [h], fun h => ?_⟩
-  apply metricFlatLinear_injective (I := I) g x
+  apply DifferentialGeometry.Geometry.Metric.metricFlatLinear_injective (I := I) g x
   ext w
-  rw [metricFlatLinear_apply, metricFlatLinear_apply]
+  rw [DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply, DifferentialGeometry.Geometry.Metric.metricFlatLinear_apply]
   exact h w
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -539,24 +505,24 @@ lemma localConnLap_vector_grad_inner_eq_hessian_diff
     {w : Π b : M, TangentSpace I b}
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (x : M) :
-    g.inner x (localConnLapVector (LeviCivita (I := I) g) B
+    g.inner x (localConnLapVector (leviCivitaConnection (I := I) g) B
                   (fun b => gradFun (I := I) g f b) x) (w x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        (g.inner x ((LeviCivita (I := I) g).toFun
-                    (covApply (LeviCivita (I := I) g) (B i)
+        (g.inner x ((leviCivitaConnection (I := I) g).toFun
+                    (covApply (leviCivitaConnection (I := I) g) (B i)
                       (fun b => gradFun (I := I) g f b)) x (B i x)) (w x) -
-          g.inner x ((LeviCivita (I := I) g).toFun
+          g.inner x ((leviCivitaConnection (I := I) g).toFun
                       (fun b => gradFun (I := I) g f b) x
-                      ((LeviCivita (I := I) g).toFun (B i) x (B i x))) (w x)) := by
+                      ((leviCivitaConnection (I := I) g).toFun (B i) x (B i x))) (w x)) := by
   classical
   unfold localConnLapVector
   set u : Fin (Module.finrank ℝ E) → TangentSpace I x := fun i =>
-    (LeviCivita (I := I) g).toFun
-        (covApply (LeviCivita (I := I) g) (B i)
+    (leviCivitaConnection (I := I) g).toFun
+        (covApply (leviCivitaConnection (I := I) g) (B i)
           (fun b => gradFun (I := I) g f b)) x (B i x) -
-      (LeviCivita (I := I) g).toFun
+      (leviCivitaConnection (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x
-        ((LeviCivita (I := I) g).toFun (B i) x (B i x)) with hu_def
+        ((leviCivitaConnection (I := I) g).toFun (B i) x (B i x)) with hu_def
   have h1 : g.inner x (∑ i : Fin (Module.finrank ℝ E), u i) =
       ∑ i : Fin (Module.finrank ℝ E), g.inner x (u i) := map_sum _ _ _
   have h2 : ∀ S : Finset (Fin (Module.finrank ℝ E)),
@@ -581,11 +547,11 @@ theorem localConnLap_vector_eq_bochnerFormula_of_inner_form [I.Boundaryless]
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (x : M)
     (hInner : ∀ w : TangentSpace I x,
-      g.inner x (localConnLapVector (LeviCivita (I := I) g) B
+      g.inner x (localConnLapVector (leviCivitaConnection (I := I) g) B
                   (fun b => gradFun (I := I) g f b) x) w =
         g.inner x (gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x) w +
           g.inner x (ricciSharp (I := I) g x (gradFun (I := I) g f x)) w) :
-    localConnLapVector (LeviCivita (I := I) g) B
+    localConnLapVector (leviCivitaConnection (I := I) g) B
         (fun b => gradFun (I := I) g f b) x =
       gradFun (I := I) g (ΔG (I := I) g ⟨_, hf⟩) x +
         ricciSharp (I := I) g x (gradFun (I := I) g f x) := by

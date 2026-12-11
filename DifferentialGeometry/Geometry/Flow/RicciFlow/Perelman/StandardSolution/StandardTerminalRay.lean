@@ -1,29 +1,32 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarEscape
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Curves
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Connected
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedCurvatureOperator
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardTerminalGeometry
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLimit
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+
+private theorem quadratic_upper_bound_of_sub_le {a b D : ℝ}
+    (h : a - b ≤ (D ^ 2 - 1) * b) : a ≤ D ^ 2 * b := by
+  calc
+    a ≤ (D ^ 2 - 1) * b + b := sub_le_iff_le_add.mp h
+    _ = D ^ 2 * b := by rw [sub_mul, one_mul, sub_add_cancel]
 
 theorem exists_standard_terminal_isometric_segment_of_scalar_escape
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → (EuclideanSpace ℝ (Fin 3)))
     {tau rho : ℝ} (htau : 0 < tau) (hrho : 0 < rho)
     (htime : ∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     (hscalar : ∀ r : ℝ, 0 < r → r < rho → ∃ A : ℝ, ∀ᶠ i in atTop,
@@ -37,8 +40,8 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
     ∃ f : ℕ → ℕ, StrictMono f ∧ ∃ radius : ℕ → ℝ,
       (∀ k, 0 < radius k ∧ radius k < rho) ∧ Tendsto radius atTop (𝓝 rho) ∧
       ∃ L : PointedRiemannianManifold (𝓡 3), ∃ _ : PathConnectedSpace L.M,
-      ∃ maps : PointedRiemannianConvergenceMaps X L f,
-      ∃ C : PointedRiemannianConverges X L f maps,
+      ∃ maps : Convergence.PointedRiemannianConvergenceMaps X L f,
+      ∃ C : Convergence.PointedRiemannianConverges X L f maps,
         (∀ k, C.metrics.domain k = CanonicalMetricCompactness.canonicalSourceData maps k) ∧
         (∀ k, maps.target k = riemannianBallOf ((S (f k)).metric (time (f k)))
           (point (f k)) (radius k)) ∧
@@ -60,7 +63,7 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
         let _ : EMetricSpace L.M := L.emetricSpace
         let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
           (fun x z => riemannianEDistOf_ne_top L.metric x z)
-        ∃ (phi : ℕ → ℕ) (gamma : ℕ → ℝ → E3) (g : C(Ico 0 rho, L.M)),
+        ∃ (phi : ℕ → ℕ) (gamma : ℕ → ℝ → (EuclideanSpace ℝ (Fin 3))) (g : C(Ico 0 rho, L.M)),
           StrictMono phi ∧ Isometry g ∧ g ⟨0, le_rfl, hrho⟩ = L.basepoint ∧
           (∀ n,
             let ell := (riemannianEDistOf ((S (f (phi n))).metric (time (f (phi n))))
@@ -101,7 +104,7 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
   let _ : PathConnectedSpace L.M := hL
   have hoperator : ∀ x : L.M, metricAlgebraicCurvatureTensorAt L.metric x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) := by
-    apply Perelman.KappaSolutions.curvatureOperator_nonnegative_of_canonical_metricCGConvergence
+    apply Geometry.Curvature.curvatureOperator_nonnegative_of_canonical_metricCGConvergence
       C.metrics hcanonical
     intro K hK
     exact Eventually.of_forall fun k z _ _ =>
@@ -128,27 +131,22 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
           (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v)
           (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v) ≤ D ^ 2 * L.metric.inner x v v := by
     intro K hK D hD
-    obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control C.metrics
-      (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
+    obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control C.metrics
+      (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v
-    have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
-    change ((S (f n)).metric (time (f n))).inner (maps.partialDiffeomorph n x)
-      (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v)
-      (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v) - L.metric.inner x v v ≤
-        (D ^ 2 - 1) * L.metric.inner x v v at hh
-    nlinarith
+    exact quadratic_upper_bound_of_sub_le (D := D) (abs_le.mp ((hN n hn).2 x hx v)).2
   let _ : EMetricSpace L.M := L.emetricSpace
   let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
     (fun x z => riemannianEDistOf_ne_top L.metric x z)
   obtain ⟨gamma, hgamma, phi, g, hphi, hg, hgbase, hconv, hescape, hmissing⟩ :=
     maps.exists_isometric_segment_subseq_limit_with_missing_endpoint_of_complete
       (fun n => (S (f n)).complete (time (f n)) (htime (f n)).1)
-      (fun _ => by change PreconnectedSpace E3; infer_instance)
+      (fun _ => by change PreconnectedSpace (EuclideanSpace ℝ (Fin 3)); infer_instance)
       hrho radius (fun n => (hradius n).1) hradiusconv (fun n => y (f n))
       (hdistance.comp hf.tendsto_atTop) (fun n => (htargets n).symm.subset)
       hlower hupper hcompact hradial
-  change ℕ → ℝ → E3 at gamma
+  change ℕ → ℝ → (EuclideanSpace ℝ (Fin 3)) at gamma
   let ell (n : ℕ) := (riemannianEDistOf ((S (f n)).metric (time (f n)))
     (point (f n)) (y (f n))).toReal
   have hell : Tendsto ell atTop (𝓝 rho) := hdistance.comp hf.tendsto_atTop
@@ -179,7 +177,7 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
   have hlimit (t : Ico 0 rho) : Tendsto
       (fun n => metricScalarAt ((S (f (phi n))).metric (time (f (phi n)))) (gamma (phi n) t))
       atTop (𝓝 (metricScalarAt L.metric (g t))) :=
-    pointedScalar_tendsto_of_inverse_tendsto (C.metrics.compSubseq phi hphi) hcanonical'
+    Convergence.pointedScalar_tendsto_of_inverse_tendsto (C.metrics.compSubseq phi hphi) hcanonical'
       (fun n => gamma (phi n) t) (hstay t)
       ((hconv {t} isCompact_singleton).tendsto_at (mem_singleton t))
   have hdistend (t : Ico 0 rho) : ∀ᶠ n in atTop,
@@ -197,9 +195,9 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
       (Eventually.of_forall fun n => htime (f (phi n))) rho (ell ∘ phi)
       (hell.comp hphi.tendsto_atTop) (fun n => gamma (phi n)) ?_ hdistend _ hlimit
     have hh := hblowup.comp (hf.comp hphi).tendsto_atTop
-    convert hh using 1
-    funext n
-    exact congrArg (metricScalarAt ((S (f (phi n))).metric (time (f (phi n))))) (hend (phi n))
+    exact hh.congr' (Eventually.of_forall fun n =>
+      (congrArg (metricScalarAt ((S (f (phi n))).metric (time (f (phi n)))))
+        (hend (phi n))).symm)
   refine ⟨f, hf, radius, hradius, hradiusconv, L, hL, maps, C, hcanonical, htargets,
     hradial, hmetrics, hcompact, hsec, phi, (fun n => gamma (phi n)), g,
     hphi, hg, hgbase, (fun n => hgamma (phi n)), hconv, hstay, hlimit,
@@ -209,4 +207,4 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
     exact hradial x
   exact hg.exists_completion_right_endpoint_not_mem_range hrho hbound
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

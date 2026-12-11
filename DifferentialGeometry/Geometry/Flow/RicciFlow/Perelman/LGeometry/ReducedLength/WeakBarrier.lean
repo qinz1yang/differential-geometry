@@ -1,28 +1,28 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.RegularizedRepresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Joining
-import DifferentialGeometry.Geometry.Metric.Path.Length
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompleteManifoldExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HamiltonBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.AdaptedFrame
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompleteManifoldExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.RegularizedRepresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Joining
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.AdaptedFrame
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HamiltonBound
+public import DifferentialGeometry.Geometry.Metric.Path.Length
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function Manifold MeasureTheory Set
-open scoped ContDiff Manifold _root_.Topology
+open _root_.Bundle Filter Function _root_.Manifold MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -32,7 +32,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [PseudoMetricSpace M] [T2Space M] [SigmaCompactSpace M] in
 private theorem isOpen_germ_eq (f g : Real → M) :
@@ -100,11 +100,50 @@ private theorem exists_tail_cut
   obtain ⟨a, haerr, ha⟩ := Filter.Eventually.exists hall
   exact ⟨a, ha.1, ha.2, by simpa only [err] using haerr⟩
 
+private theorem normalized_action_quotient_deriv (b q A : Real) (hb : b ≠ 0) :
+    (q / (2 * b) * (2 * b) - A * (1 / b)) / (2 * b) ^ 2 =
+      q / (4 * b ^ 2) - A / (4 * b ^ 3) := by
+  field_simp [hb]
+  ring
+
+private theorem normalized_action_energy_identity (b speed R A : Real) (hb : b ≠ 0) :
+    (((1 / 2 : Real) * speed + 2 * b ^ 2 * R) - speed) / (4 * b ^ 2) -
+        A / (4 * b ^ 3) =
+      R - (A / (2 * b)) / b ^ 2 +
+        ((A - b * ((1 / 2 : Real) * speed + 2 * b ^ 2 * R)) / 2) / (2 * b ^ 3) := by
+  field_simp [hb]
+  ring
+
+private theorem normalized_action_laplacian_bound (b a n R k : Real)
+    (hb : b ≠ 0) (hba : b - a ≠ 0) :
+    (1 / (2 * b)) * (n / (b - a) - 2 * b * R - k / (b - a) ^ 2) =
+      n / (2 * b * (b - a)) - R - k / (2 * b * (b - a) ^ 2) := by
+  field_simp [hb, hba]
+
+private theorem normalized_action_trace_combine (R p k n tail L : Real)
+    (h : L ≤ n - R - tail) :
+    R - p + k + L ≤ n - p + k - tail := by
+  linarith only [h]
+
+private theorem normalized_action_tail_error_bound (n₁ n₀ k tail p eps : Real)
+    (h : n₁ - n₀ + k - tail < eps) :
+    n₁ - p + k - tail ≤ n₀ - p + eps := by
+  linarith only [h]
+
+omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] in
+private theorem normalized_action_parameter_comp (f : E →L[Real] Real) (c : Real) :
+    (f.comp (ContinuousLinearMap.fst Real E Real) +
+        c • ContinuousLinearMap.snd Real E Real).comp
+      ((0 : Real →L[Real] E).prod (ContinuousLinearMap.id Real Real)) =
+        c • ContinuousLinearMap.id Real Real := by
+  ext
+  simp
+
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_endpoint_action_branch_of_minimal
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (x : M) (η : ℝ → M) (hη : ContMDiff 𝓘(ℝ, ℝ) I 1 η) (hstart : η 0 = x)
@@ -125,8 +164,8 @@ theorem exists_endpoint_action_branch_of_minimal
         lRegularizedAction S T η 0 (Real.sqrt tau) / (2 * Real.sqrt tau) ∧
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun z => Phi z tau) U ∧
       HasDerivAt (Phi (η (Real.sqrt tau))) d tau ∧
-      d + laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-        (S.base.metric (T - tau)) (fun z => Phi z tau) (η (Real.sqrt tau)) ≤
+      d + laplacian (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+        (S.metric (T - tau)) (fun z => Phi z tau) (η (Real.sqrt tau)) ≤
         ((Module.finrank ℝ E : ℝ) / 2 -
           lRegularizedAction S T η 0 (Real.sqrt tau) / (2 * Real.sqrt tau)) / tau + eps := by
   classical
@@ -139,18 +178,19 @@ theorem exists_endpoint_action_branch_of_minimal
     exact hreg ⟨(sub_le_sub_left htausigma.le T).trans hq.1, hq.2⟩
   have hregBack : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.regular := by
     intro s hs
-    exact hregTau ⟨by nlinarith [pow_le_pow_left₀ hs.1 hs.2 2], sub_le_self _ (sq_nonneg s)⟩
+    exact hregTau ⟨sub_le_sub_left
+      ((pow_le_pow_left₀ hs.1 hs.2 2).trans_eq hbSq) T, sub_le_self _ (sq_nonneg s)⟩
   have hvec := exists_lMinimizingVector_of_minimal
     S hS T hb hregBack η hη
       hmin
   rw [hstart, hbSq] at hvec
   obtain ⟨Z, hZmin, hZend, hZeq, hZaction⟩ := hvec
-  have hbdom : b ∈ lRegularizedDomain S T x Z := by
-    have hpos : (Z, tau) ∈ lExpPosDom S T x :=
+  have hbdom : b ∈ lRegularizedDomain S D T x Z := by
+    have hpos : (Z, tau) ∈ lExpPosDom S D T x :=
       ((mem_lMinDomain S T x Z tau).1 hZmin).1
-    simpa only [b] using
+    exact
       ((mem_lExpPosDom S T x Z tau).1 hpos).2.2
-  let gamma : Real → M := lRegularizedCurve S T x Z
+  let gamma : Real → M := lRegularizedCurve S D T x Z
   have hminGamma : ∀ delta : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 delta →
       delta 0 = gamma 0 → delta b = gamma b →
       lRegularizedAction S T gamma 0 b ≤ lRegularizedAction S T delta 0 b := by
@@ -162,13 +202,13 @@ theorem exists_endpoint_action_branch_of_minimal
   obtain ⟨a, ha0, hab, herr⟩ :=
     exists_tail_cut (Module.finrank Real E : Real) b kval eps hb heps
       (fun a ↦ lKTail S T gamma a b)
-      (by simpa only [gamma, kval] using lKTail_tendsto S hS T x Z hb hbdom)
+      (by exact lKTail_tendsto S hS T x Z hb hbdom)
   obtain ⟨V, hVopen, hA0V, Ktime, hKopen, hKconn, h0K, haK, hbK,
       alpha, halpha, hcurves, hinj⟩ :=
     exists_lRegularizedGeodesicFamily_with_injective_endpoint_mfderiv_of_minimal
       (E := E) (I := I) S hS T x hb hbdom hminGamma ha0 hab
   let x0 : M := gamma a
-  let A0 : TangentSpace I x0 := lVelocity (I := I) gamma a
+  let A0 : TangentSpace I x0 := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma a
   have hstart : ∀ A ∈ V, alpha (A, a) = alpha (A0, a) := by
     intro A hAV
     rw [(hcurves A hAV).1, (hcurves A0 hA0V).1]
@@ -176,39 +216,39 @@ theorem exists_endpoint_action_branch_of_minimal
     intro q hq
     exact ((hcurves q.1 hq.1).2.2 q.2 hq.2).1
   have hEulerFamily : ∀ A ∈ V, ∀ s ∈ Ktime,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s) := by
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s) := by
     intro A hAV s hs
     exact ((hcurves A hAV).2.2 s hs).2.2.2
-  let Rdom : Set Real := lRegularizedDomain S T x Z
+  let Rdom : Set Real := lRegularizedDomain S D T x Z
   have hRdomOpen : IsOpen Rdom := by
-    simpa only [Rdom] using lRegularizedDomain_isOpen S T x Z
+    exact lRegularizedDomain_isOpen S T x Z
   have hRdomConn : IsPreconnected Rdom := by
-    simpa only [Rdom] using lRegularizedDomain_preconn S T x Z
+    exact lRegularizedDomain_preconn S T x Z
   have h0Rdom : 0 ∈ Rdom := by
-    simpa only [Rdom] using lRegularizedDomain_segment S T x Z hbdom le_rfl hb.le
+    exact lRegularizedDomain_segment S T x Z hbdom le_rfl hb.le
   have haRdom : a ∈ Rdom := by
-    simpa only [Rdom] using lRegularizedDomain_segment S T x Z hbdom ha0.le hab.le
-  have hbRdom : b ∈ Rdom := by simpa only [Rdom] using hbdom
+    exact lRegularizedDomain_segment S T x Z hbdom ha0.le hab.le
+  have hbRdom : b ∈ Rdom := by exact hbdom
   have hgamma : ∀ r ∈ Rdom,
       T - r ^ 2 ∈ D.regular ∧
         MDifferentiableAt 𝓘(Real, Real) I gamma r ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun q : Real ↦ lVelocity (I := I) gamma q) r) r ∧
-        covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) gamma
-            (fun q : Real ↦ lVelocity (I := I) gamma q) r =
-          lRegularizedAccel S T r (gamma r) (lVelocity (I := I) gamma r) := by
+            (fun q : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma q) r) r ∧
+        covDerivAlong (I := I) (S.metric (T - r ^ 2)) gamma
+            (fun q : Real ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma q) r =
+          lRegularizedAccel S T r (gamma r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) := by
     intro r hr
-    have hrdom : r ∈ lRegularizedDomain S T x Z := by simpa only [Rdom] using hr
+    have hrdom : r ∈ lRegularizedDomain S D T x Z := by exact hr
     obtain ⟨L, hLopen, hLconn, h0L, hrL, hchosen⟩ :=
       lRegularizedChosen_spec S T x Z hrdom
     have heqOn : Set.EqOn gamma (lRegularizedChosen S T x Z hrdom) L := by
-      simpa only [gamma] using
+      exact
         lRegularizedCurve_eqOn S hS T hLopen hLconn h0L hchosen
     have heq : gamma =ᶠ[nhds r] lRegularizedChosen S T x Z hrdom :=
       heqOn.eventuallyEq_of_mem (hLopen.mem_nhds hrL)
@@ -217,8 +257,8 @@ theorem exists_endpoint_action_branch_of_minimal
       (Ktime ∩ Rdom) :=
     lRegularizedSolution_eqOn S hS T hKopen hKconn haK hRdomOpen hRdomConn haRdom
       (hcurves A0 hA0V).2.2 hgamma
-      (by simpa only [x0] using (hcurves A0 hA0V).1)
-      (by simpa only [A0] using (hcurves A0 hA0V).2.1)
+      (by exact (hcurves A0 hA0V).1)
+      (by exact (hcurves A0 hA0V).2.1)
   have hsegK : Icc (0 : Real) b ⊆ Ktime :=
     hKconn.ordConnected.out h0K hbK
   have hsegR : Icc (0 : Real) b ⊆ Rdom :=
@@ -232,11 +272,18 @@ theorem exists_endpoint_action_branch_of_minimal
     calc
       alpha (A0, b) = gamma b :=
         (hcenter b ⟨hb.le, le_rfl⟩).self_of_nhds
-      _ = lExp S T x Z tau := by simp only [gamma, b, lExp]
+      _ = lExp S D T x Z tau := by rfl
       _ = y := hZend
   obtain ⟨P0, Omega0, hOmega0, hOmega0segment, hP0sm, hP0ode, hP0ON⟩ :=
     exists_lRegularizedCurve_adaptedFrame (I := I) S hS T x hb hbdom
   let beta : Real → M := fun s ↦ alpha (A0, s)
+  have hvelocity : ∀ s ∈ Icc (0 : Real) b,
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s := by
+    intro s hs
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
+    change ((mfderiv 𝓘(Real, Real) I (fun r : Real ↦ alpha (A0, r)) s) 1) = _
+    rw [(hcenter s hs).mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
+    rfl
   let P : Fin (Module.finrank Real E) →
       ∀ s, TangentSpace I (beta s) := fun i s ↦ (P0 i s : E)
   let Omega : Set Real :=
@@ -247,7 +294,7 @@ theorem exists_endpoint_action_branch_of_minimal
     intro s hs
     refine ⟨?_, hOmega0segment hs⟩
     change beta =ᶠ[nhds s] gamma
-    simpa only [beta] using hcenter s hs
+    exact hcenter s hs
   have hPsm : ∀ i, ContMDiffOn 𝓘(Real, Real) I.tangent ∞
       (fun s : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
@@ -262,8 +309,8 @@ theorem exists_endpoint_action_branch_of_minimal
       TotalSpace.mk' E (gamma r) (P0 i r)
     rw [hr]
   have hPode : ∀ i s, s ∈ Icc a b →
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) beta (P i) s =
-        (-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2)) beta (P i) s =
+        (-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
           (beta s) (P i s) := by
     intro i s hs
     have hs0b : s ∈ Icc (0 : Real) b := ⟨ha0.le.trans hs.1, hs.2⟩
@@ -273,28 +320,28 @@ theorem exists_endpoint_action_branch_of_minimal
       intro r
       rfl
     have hcov :=
-      DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
-        (I := I) (S.base.metric (T - s ^ 2)) (P i) (P0 i) heq hfield
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
+        (I := I) (S.metric (T - s ^ 2)) (P i) (P0 i) heq hfield
     have hbase := heq.self_of_nhds
-    change (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+    change (covDerivAlong (I := I) (S.metric (T - s ^ 2))
       beta (P i) s : E) =
-        ((-2 * s) • ricciSharp (I := I) (S.base.metric (T - s ^ 2))
+        ((-2 * s) • ricciSharp (I := I) (S.metric (T - s ^ 2))
           (beta s) (P i s) : E)
     rw [hcov]
-    have hbeta : beta s = gamma s := by simpa only [beta] using hbase
+    have hbeta : beta s = gamma s := by exact hbase
     rw [hbeta]
-    simpa only [P] using congrArg
+    exact congrArg
       (fun v : TangentSpace I (gamma s) ↦ (v : E))
       (hP0ode i s (hOmega0segment hs0b))
   have hPON : ∀ i j,
-      (S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
+      (S.metric (T - b ^ 2)).inner (alpha (A0, b))
           (P i b) (P j b) = if i = j then 1 else 0 := by
     intro i j
     rw [show alpha (A0, b) = gamma b from
       (hcenter b ⟨hb.le, le_rfl⟩).self_of_nhds]
-    simpa only [P] using hP0ON i j
-  let htime := Coordinates.isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective hVopen hA0V hKopen hbK halpha hinj
-  let hfixed := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+    exact hP0ON i j
+  let htime := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_parameter_graph_of_slice_mfderiv_injective hVopen hA0V hKopen hbK halpha hinj
+  let hfixed := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   let head : Real := lRegularizedAction S T gamma 0 a
   let joint : M × Real → Real := fun q ↦
     lRegularizedAction S T
@@ -309,7 +356,7 @@ theorem exists_endpoint_action_branch_of_minimal
     exact htime.localInverse_left_inv htime.localInverse_mem_target
   have hfixed0 : hfixed.localInverse y = A0 := by
     rw [← hcenterB]
-    simpa only [hfixed] using
+    exact
       hfixed.localInverse_left_inv hfixed.localInverse_mem_target
   have hgoodOpen : IsOpen
       (htime.localInverse.source ∩ htime.localInverse ⁻¹' (V ×ˢ Ktime)) :=
@@ -318,7 +365,7 @@ theorem exists_endpoint_action_branch_of_minimal
   have hgood : (y, b) ∈
       htime.localInverse.source ∩ htime.localInverse ⁻¹' (V ×ˢ Ktime) := by
     have hsource : (alpha (A0, b), b) ∈ htime.localInverse.source := by
-      simpa only [htime, A0, b] using htime.localInverse_mem_source
+      exact htime.localInverse_mem_source
     rw [hcenterB] at hsource
     refine ⟨hsource, ?_⟩
     change htime.localInverse (y, b) ∈ V ×ˢ Ktime
@@ -334,12 +381,12 @@ theorem exists_endpoint_action_branch_of_minimal
     exact (hgoodOpen.preimage hrawCont).inter (isOpen_univ.prod isOpen_Ioo)
   have haSqTau : a ^ 2 < tau := by
     rw [← hbSq]
-    nlinarith [ha0, hab]
+    exact (sq_lt_sq₀ ha0.le hb.le).2 hab
   have hNmem : (y, tau) ∈ N := by
     refine ⟨?_, Set.mem_prod.2 ⟨Set.mem_univ _, haSqTau, htausigma⟩⟩
     change (y, Real.sqrt tau) ∈
       htime.localInverse.source ∩ htime.localInverse ⁻¹' (V ×ˢ Ktime)
-    simpa only [b] using hgood
+    exact hgood
   obtain ⟨U, J, hUopen, hyU, hJopen, htauJ, hprod⟩ :=
     mem_nhds_prod_iff'.mp (hNopen.mem_nhds hNmem)
   have hJsub : J ⊆ Ioo (0 : Real) sigma := by
@@ -358,8 +405,8 @@ theorem exists_endpoint_action_branch_of_minimal
     have hrange := hN.2.2
     have hrho0 : 0 < rho := (hJsub hrho).1
     let c : Real := Real.sqrt rho
-    have hc : 0 < c := by simpa only [c] using Real.sqrt_pos.2 hrho0
-    have hcSq : c ^ 2 = rho := by simpa only [c] using Real.sq_sqrt hrho0.le
+    have hc : 0 < c := by exact Real.sqrt_pos.2 hrho0
+    have hcSq : c ^ 2 = rho := by exact Real.sq_sqrt hrho0.le
     have hac : a < c := by
       rw [← sq_lt_sq₀ ha0.le hc.le]
       simpa only [hcSq] using hrange.1
@@ -367,9 +414,9 @@ theorem exists_endpoint_action_branch_of_minimal
     have hpVK : p ∈ V ×ˢ Ktime := by
       have hpVK' : htime.localInverse (z, Real.sqrt rho) ∈ V ×ˢ Ktime :=
         hqgood.2
-      simpa only [c, p] using hpVK'
+      exact hpVK'
     have hright : (alpha p, p.2) = (z, c) := by
-      simpa only [htime, p] using htime.localInverse_right_inv hqgood.1
+      exact htime.localInverse_right_inv hqgood.1
     have hp2 : p.2 = c := congrArg Prod.snd hright
     have hend : alpha (p.1, c) = z := by
       have hfirst := congrArg Prod.fst hright
@@ -377,7 +424,7 @@ theorem exists_endpoint_action_branch_of_minimal
       calc
         alpha (p.1, c) = alpha p :=
           congrArg alpha (Prod.ext rfl hp2.symm)
-        _ = z := by simpa only [Prod.fst] using hfirst
+        _ = z := by exact hfirst
     have hsegC : Icc (0 : Real) c ⊆ Ktime := by
       have hcK : c ∈ Ktime := by rw [← hp2]; exact hpVK.2
       exact hKconn.ordConnected.out h0K hcK
@@ -387,7 +434,7 @@ theorem exists_endpoint_action_branch_of_minimal
       have hpair : ContMDiff 𝓘(Real, Real)
           (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
           (fun s : Real ↦ (p.1, s)) := contMDiff_const.prodMk contMDiff_id
-      exact (halpha.comp hpair.contMDiffOn (fun s hs ↦
+      exact (halpha.comp hpair.contMDiffOn (fun s (hs : s ∈ Icc a c) ↦
         ⟨hpVK.1, hsegC ⟨ha0.le.trans hs.1, hs.2⟩⟩)).of_le (by norm_num)
     have hnode : gamma a = delta a := by
       change gamma a = alpha (p.1, a)
@@ -399,10 +446,12 @@ theorem exists_endpoint_action_branch_of_minimal
       rw [uIoo_of_le ha0.le] at hs
       exact hZeq ⟨hs.1.le, hs.2.le.trans hab.le⟩
     refine ⟨delta, htailC1, hnode.symm.trans (hZeq ⟨ha0.le, hab.le⟩), hend, ?_⟩
-    simp only [Phi, joint, p, hp2, delta, head, hheadEta, c]
+    change (head + lRegularizedAction S T delta a p.2) / (2 * c) =
+      (lRegularizedAction S T η 0 a + lRegularizedAction S T delta a c) / (2 * c)
+    rw [hp2, show head = lRegularizedAction S T η 0 a from hheadEta]
   have hfull : lRegularizedAction S T gamma 0 b = lRegularizedAction S T (η) 0 b := hZaction
   have hheadTail : head + fixed y = lRegularizedAction S T gamma 0 b := by
-    have hheadInt := lRayLag_int S hS T x Z hb hbdom
+    have hheadInt := intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom
     have hheadInt' : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume 0 a :=
       hheadInt.mono_set (by
         simpa only [uIcc_of_le hb.le, uIcc_of_le ha0.le] using
@@ -423,7 +472,7 @@ theorem exists_endpoint_action_branch_of_minimal
       exact hcenterEq ⟨hsegK ⟨ha0.le.trans hs'.1.le, hs'.2.le⟩,
         hsegR ⟨ha0.le.trans hs'.1.le, hs'.2.le⟩⟩
     rw [htailEq]
-    simpa only [head] using hadd
+    exact hadd
   have hjoint0 : joint (y, b) = fixed y := by
     simp only [joint, fixed, htime0, hfixed0]
   have htouch : Phi y tau = lRegularizedAction S T (η) 0 (Real.sqrt tau) / (2 * Real.sqrt tau) := by
@@ -436,15 +485,15 @@ theorem exists_endpoint_action_branch_of_minimal
       haK hbK halpha hregFamily hinj
   have hyUfixY : y ∈ Ufix := by
     rw [← hcenterB]
-    simpa only [A0, b] using hyUfix
+    exact hyUfix
   have hfixedSmoothOn : ContMDiffOn I 𝓘(Real, Real) ∞ fixed Ufix :=
     hFfixSmooth.congr (fun z hz ↦ (hFfixEq z hz).symm)
   have hslice : (fun z : M ↦ (htime.localInverse (z, b)).1) =ᶠ[nhds y]
       hfixed.localInverse := by
     have hsliceRaw : (fun z : M ↦ (htime.localInverse (z, b)).1)
         =ᶠ[nhds (alpha (A0, b))] hfixed.localInverse := by
-      simpa only [htime, hfixed, A0, b, gamma] using
-        Coordinates.eventuallyEq_fst_localInverse_parameter_graph_slice hVopen hA0V hKopen hbK halpha hinj
+      exact
+        DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.eventuallyEq_fst_localInverse_parameter_graph_slice hVopen hA0V hKopen hbK halpha hinj
     rw [hcenterB] at hsliceRaw
     exact hsliceRaw
   have hPhiFixed : (fun z : M ↦ Phi z tau) =ᶠ[nhds y]
@@ -455,7 +504,7 @@ theorem exists_endpoint_action_branch_of_minimal
       apply hpair.preimage_mem_nhds
       have hmem : htime.localInverse.source ∈
           nhds (alpha (A0, b), b) := by
-        simpa only [htime, A0, b] using
+        exact
           htime.localInverse_open_source.mem_nhds htime.localInverse_mem_source
       simpa only [hcenterB] using hmem
     filter_upwards [hslice, hsrc] with z hz hzs
@@ -475,19 +524,19 @@ theorem exists_endpoint_action_branch_of_minimal
       (fun z : M ↦ Phi z tau) y :=
     hPsiSmoothAt.congr_of_eventuallyEq hPhiFixed
   let velocity : TangentSpace I (alpha (A0, b)) :=
-    lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A0, s)) b
   let lag : Real := lRegularizedLagrangian S T (fun s : Real ↦ alpha (A0, s)) b
   let action : Real := lRegularizedAction S T gamma 0 b
-  let d : Real := (lag - (S.base.metric (T - b ^ 2)).inner
+  let d : Real := (lag - (S.metric (T - b ^ 2)).inner
       (alpha (A0, b)) velocity velocity) / (4 * b ^ 2) - action / (4 * b ^ 3)
   have hjointM := hasMFDerivAt_lRegularizedAction_endpointBranch
     S hS T a b hab hVopen hA0V hKopen
     hKconn haK hbK hstart halpha hregFamily
     (fun s hs ↦ hEulerFamily A0 hA0V s (hsegK ⟨ha0.le.trans hs.1, hs.2⟩)) hinj
-  let ctime : Real := lag - (S.base.metric (T - b ^ 2)).inner
+  let ctime : Real := lag - (S.metric (T - b ^ 2)).inner
     (alpha (A0, b)) velocity velocity
   let Lj : E × Real →L[Real] Real :=
-    ((S.base.metric (T - b ^ 2)).inner (alpha (A0, b)) velocity).comp
+    ((S.metric (T - b ^ 2)).inner (alpha (A0, b)) velocity).comp
         (ContinuousLinearMap.fst Real E Real) +
       ctime • ContinuousLinearMap.snd Real E Real
   let Lid := ContinuousLinearMap.id Real
@@ -500,7 +549,7 @@ theorem exists_endpoint_action_branch_of_minimal
   have hjointMY : HasMFDerivAt (I.prod 𝓘(Real, Real)) 𝓘(Real, Real)
       joint (y, b) Lj := by
     rw [← hcenterB]
-    simpa only [joint, htime, Lj, ctime, lag, velocity, A0, gamma] using hjointM
+    exact hjointM
   have hline : HasMFDerivAt 𝓘(Real, Real)
       (I.prod 𝓘(Real, Real)) (fun r : Real ↦ (y, r)) b Lq := by
     change HasMFDerivAt 𝓘(Real, Real) (I.prod 𝓘(Real, Real))
@@ -508,25 +557,8 @@ theorem exists_endpoint_action_branch_of_minimal
     exact (hasMFDerivAt_const (c := y) (x := b)).prodMk
       (hasMFDerivAt_id b)
   have hLcomp : Lj.comp Lq = Lstd := by
-    ext
-    have hfst : (ContinuousLinearMap.fst Real E Real)
-        ((0 : TangentSpace I (alpha (A0, b))), (1 : Real)) = 0 := rfl
-    have hsnd : (ContinuousLinearMap.snd Real E Real)
-        ((0 : TangentSpace I (alpha (A0, b))), (1 : Real)) = 1 := rfl
-    simp only [Lj, Lq, Lid]
-    calc
-      _ = (S.base.metric (T - b ^ 2)).inner (alpha (A0, b)) velocity
-            (0 : TangentSpace I (alpha (A0, b))) + ctime * 1 :=
-        congrArg₂ (· + ·)
-          (congrArg (fun v : TangentSpace I (alpha (A0, b)) ↦
-            (S.base.metric (T - b ^ 2)).inner (alpha (A0, b)) velocity v) hfst)
-          (congrArg (fun r : Real ↦ ctime * r) hsnd)
-      _ = _ := by
-        rw [map_zero, zero_add, mul_one]
-        have hLstd : Lstd 1 = ctime := by
-          change ctime * 1 = ctime
-          ring
-        exact hLstd.symm
+    exact normalized_action_parameter_comp (E := E)
+      ((S.metric (T - b ^ 2)).inner (alpha (A0, b)) velocity) ctime
   have hjointTime : HasDerivAt (fun r : Real ↦ joint (y, r))
       ctime b := by
     have hcomp := hjointMY.comp b hline
@@ -534,7 +566,7 @@ theorem exists_endpoint_action_branch_of_minimal
     have hrawF := hcomp'.hasFDerivAt
     have hLstd : Lstd 1 = ctime := by
       change ctime * 1 = ctime
-      ring
+      exact mul_one ctime
     have hmap : Lstd = ContinuousLinearMap.toSpanSingleton Real ctime := by
       rw [← ContinuousLinearMap.toSpanSingleton_apply_map_one (R₁ := Real) Lstd, hLstd]
     have hrawF' := hrawF.congr_fderiv hmap
@@ -546,14 +578,14 @@ theorem exists_endpoint_action_branch_of_minimal
     unfold HasFDerivAt at hrawF'
     exact hrawF'
   have hjointDeriv : HasDerivAt (fun rho : Real ↦ joint (y, Real.sqrt rho))
-      ((lag - (S.base.metric (T - b ^ 2)).inner
+      ((lag - (S.metric (T - b ^ 2)).inner
         (alpha (A0, b)) velocity velocity) / (2 * b)) tau := by
     have hcomp := hjointTime.comp tau (Real.hasDerivAt_sqrt htau.ne')
     change HasDerivAt (fun rho : Real ↦ joint (y, Real.sqrt rho))
       (ctime / (2 * b)) tau
     have hcoef : ctime * (1 / (2 * Real.sqrt tau)) = ctime / (2 * b) := by
       change ctime * (1 / (2 * b)) = ctime / (2 * b)
-      field_simp [hb.ne']
+      simp only [div_eq_mul_inv, one_mul]
     have hcomp' := hcomp.congr_deriv hcoef
     have heq : (fun r : Real ↦ joint (y, r)) ∘ Real.sqrt =
         fun rho : Real ↦ joint (y, Real.sqrt rho) := by
@@ -564,7 +596,7 @@ theorem exists_endpoint_action_branch_of_minimal
     exact hcomp'
   have hnum : HasDerivAt
       (fun rho : Real ↦ head + joint (y, Real.sqrt rho))
-      ((lag - (S.base.metric (T - b ^ 2)).inner
+      ((lag - (S.metric (T - b ^ 2)).inner
         (alpha (A0, b)) velocity velocity) / (2 * b)) tau :=
     hjointDeriv.const_add head
   have hden : HasDerivAt (fun rho : Real ↦ 2 * Real.sqrt rho)
@@ -583,8 +615,7 @@ theorem exists_endpoint_action_branch_of_minimal
       exact hheadTail
     simp only [d]
     rw [hnumAt]
-    field_simp [hb.ne']
-    ring
+    exact normalized_action_quotient_deriv b _ action hb.ne'
   have hlapRaw := laplacian_lRegularizedAction_endpointBranch_le_hamilton
     (I := I) S hS T a b ha0 hab x Z hbdom
     hminGamma
@@ -599,58 +630,47 @@ theorem exists_endpoint_action_branch_of_minimal
     intro s hs
     have hs' : s ∈ Icc a b := by simpa only [uIcc_of_le hab.le] using hs
     have heq := hcenter s ⟨ha0.le.trans hs'.1, hs'.2⟩
-    have hvel : lVelocity (I := I) beta s =
-        lVelocity (I := I) gamma s := by
-      unfold lVelocity
-      change ((mfderiv 𝓘(Real, Real) I (fun r : Real ↦ alpha (A0, r)) s) 1) = _
-      rw [heq.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
-      rfl
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s := hvelocity s ⟨ha0.le.trans hs'.1, hs'.2⟩
     have hpt := heq.self_of_nhds
-    have hptBeta : beta s = gamma s := by simpa only [beta] using hpt
+    have hptBeta : beta s = gamma s := by exact hpt
     unfold lHamSq
     dsimp only
     rw [hptBeta]
     rw [hvel]
-  have hlapFixedBeta : laplacian (I := I) (LeviCivita (I := I)
-        (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2))
+  have hlapFixedBeta : laplacian (I := I) (leviCivitaConnection (I := I)
+        (S.metric (T - b ^ 2))) (S.metric (T - b ^ 2))
         fixed y ≤
       (Module.finrank Real E : Real) / (b - a) -
         2 * b * S.scalar (T - b ^ 2) y -
         lKTail S T beta a b / (b - a) ^ 2 := by
     rw [← hcenterB]
-    simpa only [fixed, hfixed, beta] using hlapRaw
-  have hlapFixed : laplacian (I := I) (LeviCivita (I := I)
-        (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2))
+    exact hlapRaw
+  have hlapFixed : laplacian (I := I) (leviCivitaConnection (I := I)
+        (S.metric (T - b ^ 2))) (S.metric (T - b ^ 2))
         fixed y ≤
       (Module.finrank Real E : Real) / (b - a) -
         2 * b * S.scalar (T - b ^ 2) y -
         lKTail S T gamma a b / (b - a) ^ 2 := by
     rw [hKtail] at hlapFixedBeta
     exact hlapFixedBeta
-  have hPhiLap : laplacian (I := I) (LeviCivita (I := I)
-        (S.base.metric (T - tau))) (S.base.metric (T - tau))
+  have hPhiLap : laplacian (I := I) (leviCivitaConnection (I := I)
+        (S.metric (T - tau))) (S.metric (T - tau))
         (fun z : M ↦ Phi z tau) y =
-      (1 / (2 * b)) * laplacian (I := I) (LeviCivita (I := I)
-        (S.base.metric (T - b ^ 2))) (S.base.metric (T - b ^ 2)) fixed y := by
-    rw [← hbSq]
-    have hPhiSmoothB : ContMDiffAt I 𝓘(Real, Real) ∞
-        (fun z : M ↦ Phi z (b ^ 2)) y := by
-      simpa only [hbSq] using hPhiSmoothAt
-    have hPhiFixedB : (fun z : M ↦ Phi z (b ^ 2)) =ᶠ[nhds y]
-        (fun z : M ↦ (head + fixed z) / (2 * b)) := by
-      simpa only [hbSq] using hPhiFixed
+      (1 / (2 * b)) * laplacian (I := I) (leviCivitaConnection (I := I)
+        (S.metric (T - b ^ 2))) (S.metric (T - b ^ 2)) fixed y := by
     have hcongr := laplacian_congr_of_eventuallyEq (I := I)
-      (LeviCivita (I := I) (S.base.metric (T - b ^ 2)))
-      (S.base.metric (T - b ^ 2))
-      (f := fun z : M ↦ Phi z (b ^ 2))
+      (leviCivitaConnection (I := I) (S.metric (T - tau)))
+      (S.metric (T - tau))
+      (f := fun z : M ↦ Phi z tau)
       (h := fun z : M ↦ (head + fixed z) / (2 * b)) (x := y)
-      hPhiSmoothB hPsiSmoothAt hPhiFixedB
+      hPhiSmoothAt hPsiSmoothAt hPhiFixed
     rw [hcongr]
     have hnorm : (fun z : M ↦ (head + fixed z) / (2 * b)) =
         (1 / (2 * b)) • (fun z : M ↦ head + fixed z) := by
       funext z
-      simp only [Pi.smul_apply, smul_eq_mul, div_eq_mul_inv]
-      ring
+      simp only [Pi.smul_apply, smul_eq_mul, div_eq_mul_inv, one_mul]
+      exact mul_comm (head + fixed z) ((2 * b)⁻¹)
     rw [hnorm]
     have hfixedMD : ∀ᶠ z in nhds y,
         MDifferentiableAt I 𝓘(Real, Real) fixed z := by
@@ -658,7 +678,7 @@ theorem exists_endpoint_action_branch_of_minimal
       exact (hfixedSmoothOn.contMDiffAt
         (hUfixOpen.mem_nhds hz)).mdifferentiableAt (by simp)
     have hfixedGrad := gradientFun_mdiffOn (E := E) (I := I) (M := M)
-      (U := Ufix) (f := fixed) (x := y) (S.base.metric (T - b ^ 2))
+      (U := Ufix) (f := fixed) (x := y) (S.metric (T - tau))
       hUfixOpen hfixedSmoothOn hyUfixY
     have haddMD : ∀ᶠ z in nhds y,
         MDifferentiableAt I 𝓘(Real, Real) (fun w : M ↦ head + fixed w) z := by
@@ -669,42 +689,35 @@ theorem exists_endpoint_action_branch_of_minimal
       contMDiffOn_const.add hfixedSmoothOn
     have haddGrad := gradientFun_mdiffOn (E := E) (I := I) (M := M)
       (U := Ufix) (f := fun z : M ↦ head + fixed z) (x := y)
-      (S.base.metric (T - b ^ 2)) hUfixOpen haddSmoothOn hyUfixY
+      (S.metric (T - tau)) hUfixOpen haddSmoothOn hyUfixY
     rw [laplacian_smul_at (I := I) _ _ _ haddMD haddGrad]
     rw [laplacian_add_const (I := I) _ _ head hfixedMD hfixedGrad]
+    rw [hbSq]
   have henergy := lK_ray_energy S hS T x Z hb hbdom
   have hlagEq : lag = lRegularizedLagrangian S T gamma b := by
     have heq := hcenter b ⟨hb.le, le_rfl⟩
     have hptBeta : beta b = gamma b := by
-      simpa only [beta] using heq.self_of_nhds
-    have hvelEq : lVelocity (I := I) beta b =
-        lVelocity (I := I) gamma b := by
-      unfold lVelocity
-      change ((mfderiv 𝓘(Real, Real) I (fun r : Real ↦ alpha (A0, r)) b) 1) = _
-      rw [heq.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
-      rfl
+      exact heq.self_of_nhds
+    have hvelEq : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b := hvelocity b ⟨hb.le, le_rfl⟩
     unfold lag
     change lRegularizedLagrangian S T beta b = lRegularizedLagrangian S T gamma b
     dsimp only [lRegularizedLagrangian]
     rw [hptBeta]
-    rw [show lVelocity (I := I) beta b = lVelocity (I := I) gamma b from hvelEq]
-  have hvelEq : (S.base.metric (T - b ^ 2)).inner
+    rw [show DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b from hvelEq]
+  have hvelEq : (S.metric (T - b ^ 2)).inner
       (alpha (A0, b)) velocity velocity =
-      (S.base.metric (T - b ^ 2)).inner (gamma b)
-        (lVelocity (I := I) gamma b) (lVelocity (I := I) gamma b) := by
+      (S.metric (T - b ^ 2)).inner (gamma b)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b) := by
     have heq := hcenter b ⟨hb.le, le_rfl⟩
-    have hv : lVelocity (I := I) beta b =
-        lVelocity (I := I) gamma b := by
-      unfold lVelocity
-      change ((mfderiv 𝓘(Real, Real) I (fun r : Real ↦ alpha (A0, r)) b) 1) = _
-      rw [heq.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
-      rfl
+    have hv : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta b =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b := hvelocity b ⟨hb.le, le_rfl⟩
     rw [show alpha (A0, b) = gamma b from heq.self_of_nhds]
-    simpa only [velocity, beta] using congrArg
+    exact congrArg
       (fun v : TangentSpace I (gamma b) ↦
-        (S.base.metric (T - b ^ 2)).inner (gamma b) v v) hv
-  have hpre : d + laplacian (I := I) (LeviCivita (I := I)
-        (S.base.metric (T - tau))) (S.base.metric (T - tau))
+        (S.metric (T - b ^ 2)).inner (gamma b) v v) hv
+  have hpre : d + laplacian (I := I) (leviCivitaConnection (I := I)
+        (S.metric (T - tau))) (S.metric (T - tau))
         (fun z : M ↦ Phi z tau) y ≤
       (Module.finrank Real E : Real) / (2 * b * (b - a)) -
         Phi y tau / b ^ 2 + kval / (2 * b ^ 3) -
@@ -714,11 +727,11 @@ theorem exists_endpoint_action_branch_of_minimal
       rw [htouch, hfull]
     have hbaseEq : alpha (A0, b) = gamma b :=
       (hcenter b ⟨hb.le, le_rfl⟩).self_of_nhds
-    let speed : Real := (S.base.metric (T - b ^ 2)).inner (gamma b)
-      (lVelocity (I := I) gamma b) (lVelocity (I := I) gamma b)
-    have hspeed : (S.base.metric (T - b ^ 2)).inner
+    let speed : Real := (S.metric (T - b ^ 2)).inner (gamma b)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma b)
+    have hspeed : (S.metric (T - b ^ 2)).inner
         (alpha (A0, b)) velocity velocity = speed := by
-      simpa only [speed] using hvelEq
+      exact hvelEq
     have hgammaB : gamma b = y := hbaseEq.symm.trans hcenterB
     have hlagShape : lag = (1 / 2 : Real) * speed +
         2 * b ^ 2 * S.scalar (T - b ^ 2) y := by
@@ -728,17 +741,16 @@ theorem exists_endpoint_action_branch_of_minimal
       rw [hgammaB]
     have henergy' : kval = (action - b * lag) / 2 := by
       rw [hlagEq]
-      simpa only [kval, action, gamma] using henergy
+      exact henergy
     have hdNorm : d = S.scalar (T - b ^ 2) y - Phi y tau / b ^ 2 +
         kval / (2 * b ^ 3) := by
       unfold d
       rw [hspeed, hPhiAction, henergy', hlagShape]
-      field_simp [hb.ne']
-      ring
+      exact normalized_action_energy_identity b speed _ action hb.ne'
     have hbma : 0 < b - a := sub_pos.mpr hab
     have hscale' : (1 / (2 * b)) * laplacian (I := I)
-          (LeviCivita (I := I) (S.base.metric (T - b ^ 2)))
-          (S.base.metric (T - b ^ 2)) fixed y ≤
+          (leviCivitaConnection (I := I) (S.metric (T - b ^ 2)))
+          (S.metric (T - b ^ 2)) fixed y ≤
         (Module.finrank Real E : Real) / (2 * b * (b - a)) -
           S.scalar (T - b ^ 2) y -
           lKTail S T gamma a b / (2 * b * (b - a) ^ 2) := by
@@ -749,12 +761,11 @@ theorem exists_endpoint_action_branch_of_minimal
               lKTail S T gamma a b / (b - a) ^ 2) :=
           mul_le_mul_of_nonneg_left hlapFixed
             (by positivity : 0 ≤ 1 / (2 * b))
-        _ = _ := by
-          field_simp [hb.ne', hbma.ne']
+        _ = _ := normalized_action_laplacian_bound b a _ _ _ hb.ne' hbma.ne'
     rw [hdNorm]
-    linarith [hscale']
-  have hfinal : d + laplacian (I := I) (LeviCivita (I := I)
-        (S.base.metric (T - tau))) (S.base.metric (T - tau))
+    exact normalized_action_trace_combine _ _ _ _ _ _ hscale'
+  have hfinal : d + laplacian (I := I) (leviCivitaConnection (I := I)
+        (S.metric (T - tau))) (S.metric (T - tau))
         (fun z : M ↦ Phi z tau) y ≤
       ((Module.finrank Real E : Real) / 2 - lRegularizedAction S T (η) 0 (Real.sqrt tau) / (2 * Real.sqrt tau)) / tau + eps := by
     calc
@@ -762,11 +773,12 @@ theorem exists_endpoint_action_branch_of_minimal
           Phi y tau / b ^ 2 + kval / (2 * b ^ 3) -
           lKTail S T gamma a b / (2 * b * (b - a) ^ 2) := hpre
       _ ≤ (Module.finrank Real E : Real) / (2 * b ^ 2) -
-          Phi y tau / b ^ 2 + eps := by linarith [herr]
+          Phi y tau / b ^ 2 + eps :=
+        normalized_action_tail_error_bound _ _ _ _ _ _ herr
       _ = ((Module.finrank Real E : Real) / 2 -
           lRegularizedAction S T (η) 0 (Real.sqrt tau) / (2 * Real.sqrt tau)) / tau + eps := by
         rw [htouch, hbSq]
-        field_simp [htau.ne']
+        simp only [sub_div, div_div]
   have hPhiEqMem : {z : M |
       Phi z tau = (head + fixed z) / (2 * b)} ∈ nhds y := by
     change ∀ᶠ z in nhds y, Phi z tau = (head + fixed z) / (2 * b)
@@ -796,17 +808,16 @@ theorem exists_endpoint_action_branch_of_minimal
   intro z hz rho hrho
   exact hsupport z hz.1.1 rho hrho
 
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_redWeak_sup [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma tau : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x y : M) (eps : Real) (heps : 0 < eps) :
     ∃ (U : Set M) (J : Set Real) (Phi : M → Real → Real) (d : Real),
       IsOpen U ∧ y ∈ U ∧ IsOpen J ∧ tau ∈ J ∧
@@ -816,8 +827,8 @@ theorem exists_redWeak_sup [ConnectedSpace M]
       Phi y tau = redLength S T x y tau ∧
       ContMDiffOn I 𝓘(Real, Real) ∞ (fun z : M ↦ Phi z tau) U ∧
       HasDerivAt (Phi y) d tau ∧
-      d + laplacian (I := I) (LeviCivita (I := I)
-          (S.base.metric (T - tau))) (S.base.metric (T - tau))
+      d + laplacian (I := I) (leviCivitaConnection (I := I)
+          (S.metric (T - tau))) (S.metric (T - tau))
           (fun z : M ↦ Phi z tau) y ≤
         ((Module.finrank Real E : Real) / 2 - redLength S T x y tau) / tau + eps := by
   classical
@@ -832,7 +843,7 @@ theorem exists_redWeak_sup [ConnectedSpace M]
     · linarith [hq.1, htausigma]
     · exact hq.2
   have hRmTau : ∀ q ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     intro q hq z
     exact hRm q (by
       constructor
@@ -841,7 +852,7 @@ theorem exists_redWeak_sup [ConnectedSpace M]
   obtain ⟨alpha0, halpha0, halpha00, halpha0b⟩ :
       ∃ alpha0 : Real → M, ContMDiff 𝓘(Real, Real) I 1 alpha0 ∧
         alpha0 0 = x ∧ alpha0 (Real.sqrt tau) = y := by
-    let g := S.base.metric T
+    let g := S.metric T
     let : RiemannianBundle (TangentSpace I : M → Type _) :=
       ⟨g.toRiemannianMetric⟩
     let : IsContinuousRiemannianBundle E
@@ -849,7 +860,7 @@ theorem exists_redWeak_sup [ConnectedSpace M]
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
     have hxy : Manifold.riemannianEDist I x y < (⊤ : ENNReal) :=
       lt_of_le_of_ne le_top
-        (DifferentialGeometry.Geometry.Riemannian.Exponential.riemannianEDist_ne_top
+        (DifferentialGeometry.Geometry.Exponential.riemannianEDist_ne_top
           (I := I) x y)
     obtain ⟨path, hpath, _hlen⟩ :=
       Manifold.exists_path_isContMDiffWithSittingInstants_of_riemannianEDist_lt
@@ -902,7 +913,7 @@ theorem exists_redWeak_sup [ConnectedSpace M]
     rw [Real.sq_sqrt hrho0.le] at ht
     exact ⟨(sub_le_sub_left (hJpos hrho).2.le T).trans ht.1, ht.2⟩
   have hRmC : ∀ t ∈ Icc (T - (Real.sqrt rho) ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K := by
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ K := by
     intro t ht z
     rw [Real.sq_sqrt hrho0.le] at ht
     exact hRm t ⟨(sub_le_sub_left (hJpos hrho).2.le T).trans ht.1, ht.2⟩ z
@@ -916,12 +927,11 @@ theorem exists_redWeak_sup [ConnectedSpace M]
   rw [hPhi]
   exact div_le_div_of_nonneg_right hh (mul_pos (by norm_num) hsqrt).le
 
-
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_upper_support_of_free_endpoint_minimizers_on
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (V : Set ℝ) (hV : IsOpen V) (htauV : tau ∈ V)
     (hVsub : V ⊆ Ioo 0 sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -942,8 +952,8 @@ theorem exists_upper_support_of_free_endpoint_minimizers_on
         lRegularizedAction S T (η tau) 0 (Real.sqrt tau) / (2 * Real.sqrt tau) ∧
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun z => Phi z tau) U ∧
       HasDerivAt (Phi (η tau (Real.sqrt tau))) d tau ∧
-      d + laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-        (S.base.metric (T - tau)) (fun z => Phi z tau) (η tau (Real.sqrt tau)) ≤
+      d + laplacian (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+        (S.metric (T - tau)) (fun z => Phi z tau) (η tau (Real.sqrt tau)) ≤
         ((Module.finrank ℝ E : ℝ) / 2 -
           lRegularizedAction S T (η tau) 0 (Real.sqrt tau) / (2 * Real.sqrt tau)) / tau + eps := by
   have htau := (hVsub htauV).1
@@ -980,12 +990,11 @@ theorem exists_upper_support_of_free_endpoint_minimizers_on
   rw [hPhi]
   exact div_le_div_of_nonneg_right hle (mul_pos (by norm_num) hsqrt).le
 
-
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_upper_support_of_free_endpoint_minimizers
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M)
@@ -1005,20 +1014,19 @@ theorem exists_upper_support_of_free_endpoint_minimizers
         lRegularizedAction S T (η tau) 0 (Real.sqrt tau) / (2 * Real.sqrt tau) ∧
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun z => Phi z tau) U ∧
       HasDerivAt (Phi (η tau (Real.sqrt tau))) d tau ∧
-      d + laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-        (S.base.metric (T - tau)) (fun z => Phi z tau) (η tau (Real.sqrt tau)) ≤
+      d + laplacian (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+        (S.metric (T - tau)) (fun z => Phi z tau) (η tau (Real.sqrt tau)) ≤
         ((Module.finrank ℝ E : ℝ) / 2 -
           lRegularizedAction S T (η tau) 0 (Real.sqrt tau) / (2 * Real.sqrt tau)) / tau + eps := by
   exact exists_upper_support_of_free_endpoint_minimizers_on S hS T sigma tau (Ioo 0 sigma)
     isOpen_Ioo ⟨htau, htausigma⟩ Subset.rfl hreg x η
     hη hstart hmin eps heps
 
-
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers_on
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (V : Set ℝ) (hV : IsOpen V) (htauV : tau ∈ V)
     (hVsub : V ⊆ Ioo 0 sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -1039,8 +1047,8 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers_on
         2 * Real.sqrt tau * lRegularizedAction S T (η tau) 0 (Real.sqrt tau) ∧
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun z => F z tau) U ∧
       HasDerivAt (F (η tau (Real.sqrt tau))) d tau ∧
-      d + laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-        (S.base.metric (T - tau)) (fun z => F z tau) (η tau (Real.sqrt tau)) ≤
+      d + laplacian (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+        (S.metric (T - tau)) (fun z => F z tau) (η tau (Real.sqrt tau)) ≤
           2 * (Module.finrank ℝ E : ℝ) + eps := by
   have htau := (hVsub htauV).1
   obtain ⟨U, J, Phi, d, hU, hyU, hJ, htJ, hJsub, hbound, hcontact, hsm, hderiv, htrace⟩ :=
@@ -1063,12 +1071,12 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers_on
     filter_upwards [hU.mem_nhds hyU] with z hz
     exact (hsm.contMDiffAt (hU.mem_nhds hz)).mdifferentiableAt (by simp)
   have hGrad := gradientFun_mdiffOn (E := E) (I := I) (M := M)
-    (U := U) (f := fun z => Phi z tau) (x := y) (S.base.metric (T - tau)) hU hsm hyU
-  have hFlap : laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-      (S.base.metric (T - tau)) (fun z => F z tau) y =
-      4 * tau * laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-        (S.base.metric (T - tau)) (fun z => Phi z tau) y := by
-    change laplacian (LeviCivita (S.base.metric (T - tau))) (S.base.metric (T - tau))
+    (U := U) (f := fun z => Phi z tau) (x := y) (S.metric (T - tau)) hU hsm hyU
+  have hFlap : laplacian (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+      (S.metric (T - tau)) (fun z => F z tau) y =
+      4 * tau * laplacian (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+        (S.metric (T - tau)) (fun z => Phi z tau) y := by
+    change laplacian (leviCivitaConnection (S.metric (T - tau))) (S.metric (T - tau))
       ((4 * tau) • (fun z => Phi z tau)) y = _
     exact laplacian_smul_at (I := I) _ _ _ hMD hGrad
   refine ⟨U, J, F, 4 * Phi y tau + 4 * tau * d, hU, hyU, hJ, htJ, hJsub, ?_, ?_, hFsmooth, hFderiv, ?_⟩
@@ -1093,12 +1101,11 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers_on
     rw [hcancel] at hh
     linarith
 
-
 omit [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M)
@@ -1118,22 +1125,21 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers
         2 * Real.sqrt tau * lRegularizedAction S T (η tau) 0 (Real.sqrt tau) ∧
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun z => F z tau) U ∧
       HasDerivAt (F (η tau (Real.sqrt tau))) d tau ∧
-      d + laplacian (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-        (S.base.metric (T - tau)) (fun z => F z tau) (η tau (Real.sqrt tau)) ≤
+      d + laplacian (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+        (S.metric (T - tau)) (fun z => F z tau) (η tau (Real.sqrt tau)) ≤
           2 * (Module.finrank ℝ E : ℝ) + eps := by
   exact exists_scaled_action_upper_support_of_free_endpoint_minimizers_on S hS T sigma tau (Ioo 0 sigma)
     isOpen_Ioo ⟨htau, htausigma⟩ Subset.rfl hreg x η
     hη hstart hmin eps heps
 
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 open Set Filter
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -1142,12 +1148,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_time_upper_support_of_free_endpoint_minimizers_on
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (V : Set ℝ) (hV : IsOpen V) (htauV : tau ∈ V)
     (hVsub : V ⊆ Ioo 0 sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
@@ -1177,14 +1183,14 @@ theorem exists_time_upper_support_of_free_endpoint_minimizers_on
     filter_upwards [hU.mem_nhds hyU] with z hz
     exact (hsm.contMDiffAt (hU.mem_nhds hz)).mdifferentiableAt (by simp)
   have hgrad := gradientFun_mdiffOn (E := E) (I := I) (M := M)
-    (S.base.metric (T - tau)) hU hsm hyU
-  have hmc : IsMetricCompatible (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-      (S.base.metric (T - tau)) := by
-    simpa only [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (S.base.metric (T - tau)))
+    (S.metric (T - tau)) hU hsm hyU
+  have hmc : IsMetricCompatible (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+      (S.metric (T - tau)) := by
+    exact
+      (leviCivitaConnection_isMetricCompatible (I := I) (S.metric (T - tau)))
   have hlap := laplacian_nonneg_at_spatial_min_of_metricCompatible
-    (I := I) (LeviCivita (I := I) (S.base.metric (T - tau)))
-    (S.base.metric (T - tau)) hmc hFmin hMD hMDnear hgrad
+    (I := I) (leviCivitaConnection (I := I) (S.metric (T - tau)))
+    (S.metric (T - tau)) hmc hFmin hMD hMDnear hgrad
   refine ⟨fun rho => F y rho - 2 * (Module.finrank ℝ E : ℝ) * rho,
     d - 2 * (Module.finrank ℝ E : ℝ), ?_, ?_, ?_, ?_⟩
   · filter_upwards [hJ.mem_nhds htJ] with rho hrho
@@ -1196,11 +1202,10 @@ theorem exists_time_upper_support_of_free_endpoint_minimizers_on
     convert hderiv.sub hdlin using 1
   · linarith
 
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_time_upper_support_of_free_endpoint_minimizers
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (T sigma tau : ℝ) (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (x : M) (η : ℝ → ℝ → M)
@@ -1219,6 +1224,6 @@ theorem exists_time_upper_support_of_free_endpoint_minimizers
     isOpen_Ioo ⟨htau, htausigma⟩ Subset.rfl hreg x η
     hη hstart hmin eps heps
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

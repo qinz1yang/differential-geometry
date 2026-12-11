@@ -1,11 +1,14 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function Manifold ContinuousMap
-open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Topology

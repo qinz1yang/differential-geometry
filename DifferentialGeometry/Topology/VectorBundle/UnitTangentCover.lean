@@ -1,18 +1,14 @@
-import DifferentialGeometry.Topology.VectorBundle.ZeroSectionSplit
-import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
-import DifferentialGeometry.Topology.VectorBundle.LineSection
-import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+module
 
-/-!
-# Unit vectors identify the actual tangent orientation double cover
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+public import DifferentialGeometry.Topology.VectorBundle.ZeroSectionSplit
 
-The derivative of the zero section and the vertical derivative split the actual total tangent
-space. An orientation of that space and a unit normal induce a base tangent orientation. Local
-vector-bundle coordinates prove continuity, while reversing the normal reverses the orientation.
-Compactness turns the resulting bijection into a homeomorphism over the original base.
--/
+public section
 
 set_option autoImplicit false
 
@@ -37,7 +33,7 @@ variable {EB F : Type*} [baseNormGroup : NormedAddCommGroup EB] [baseNormSpace :
   [fibreBundle : FiberBundle F V] [vectorBundle : VectorBundle ℝ F V] [smoothBundle :
     ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)]
 
-private def unitLineEquiv (h1 : finrank ℝ F = 1) (b : B) (u : {u : V b // ‖u‖ = 1}) :
+def unitLineEquiv (h1 : finrank ℝ F = 1) (b : B) (u : {u : V b // ‖u‖ = 1}) :
     ℝ ≃L[ℝ] V b := by
   let fibreFinite : FiniteDimensional ℝ (V b) :=
     ((trivializationAt F V b).continuousLinearEquivAt ℝ b
@@ -69,7 +65,7 @@ private theorem unitLineEquiv_apply (h1 : finrank ℝ F = 1) (b : B)
     unitLineEquiv h1 b u a = unitLineEquiv h1 b u (a • (1 : ℝ)) := by simp
     _ = a • u.val := by rw [map_smul, he]
 
-private def unitSplitEquiv (h1 : finrank ℝ F = 1) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
+def unitSplitEquiv (h1 : finrank ℝ F = 1) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     (ℝ × EB) ≃L[ℝ] (EB × F) := by
   let fibreFinite : FiniteDimensional ℝ (V z.val.proj) :=
     ((trivializationAt F V z.val.proj).continuousLinearEquivAt ℝ z.val.proj
@@ -89,7 +85,7 @@ private theorem unitSplitEquiv_apply (h1 : finrank ℝ F = 1)
     (unitLineEquiv h1 z.val.proj ⟨z.val.2, z.property⟩ a, w) = _
   rw [unitLineEquiv_apply]
 
-private def zeroAmbientOrientation
+def zeroAmbientOrientation
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) (b : B) :
     Orientation ℝ (EB × F) (Fin 3) := o.orientation (zeroSection F V b)
 
@@ -119,8 +115,7 @@ theorem unitTangentOrientation_neg (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F
   rw [he]
   exact normalFirstOrientation_reflect_normal _ _ _
 
-
-def unitTangentCoverMap (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
+@[expose] def unitTangentCoverMap (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) : tangentOrientationCover (M := B) h2 :=
   ⟨z.val.proj, unitTangentOrientation (EB := EB) h2 h1 o z⟩
@@ -160,7 +155,6 @@ theorem unitTangentCoverMap_bijective (h2 : finrank ℝ EB = 2) (h1 : finrank �
         (unitTangentOrientation_neg h2 h1 o z).trans hh.symm
       exact ⟨zn, congrArg (fun r : Orientation ℝ EB (Fin 2) =>
         (⟨b, r⟩ : tangentOrientationCover (M := B) h2)) hneg⟩
-
 
 private def unitChartDomain (c : B) : Opens {z : TotalSpace F V // ‖z.2‖ = 1} :=
   ⟨{z | z.val.proj ∈ (chartAt EB c).source ∧
@@ -290,7 +284,7 @@ private theorem unitChartOrientation_eq (h2 : finrank ℝ EB = 2) (h1 : finrank 
     (zeroAmbientOrientation o z.val.val.proj)
   exact hb.symm.trans hm.symm
 
-attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
+attribute [local instance] DifferentialGeometry.Topology.Orientation.VectorBundle.orientationTopology
 
 private theorem unitChartOrientation_locallyConstant
     (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
@@ -311,7 +305,7 @@ private theorem unitTangentCoverMap_chart (h2 : finrank ℝ EB = 2)
     (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) (c : B)
     (z : unitChartDomain (EB := EB) (F := F) (V := V) c) :
-    let Z := DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
+    let Z := DifferentialGeometry.Topology.Orientation.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
     (Z.localTriv (achart EB c) (unitTangentCoverMap (EB := EB) h2 h1 o z.val)).2 =
       Orientation.map (Fin 2)
         (preferredChartTangentEquiv 𝓘(ℝ, EB) c z.val.val.proj z.property.1).toLinearEquiv
@@ -335,7 +329,7 @@ theorem unitTangentCoverMap_continuous (h2 : finrank ℝ EB = 2) (h1 : finrank �
   let U := unitChartDomain (EB := EB) (F := F) (V := V) c
   have hx : x ∈ U := ⟨mem_chart_source EB c, mem_baseSet_trivializationAt F V c,
     mem_chart_source (ModelProd EB F) (zeroSection F V c)⟩
-  let Z := DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
+  let Z := DifferentialGeometry.Topology.Orientation.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, EB) B) h2
   let t := Z.localTriv (achart EB c)
   have htx : unitTangentCoverMap (EB := EB) h2 h1 o x ∈ t.source := mem_chart_source EB c
   apply (t.tendsto_nhds_iff htx).mpr
@@ -359,7 +353,7 @@ theorem unitTangentCoverMap_continuous (h2 : finrank ℝ EB = 2) (h1 : finrank �
 variable [baseCompact : CompactSpace B] [baseT2 : T2Space B] [continuousMetric :
     IsContinuousRiemannianBundle F V]
 
-def unitTangentCoverHomeomorph (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
+@[expose] def unitTangentCoverHomeomorph (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) :
     {z : TotalSpace F V // ‖z.2‖ = 1} ≃ₜ tangentOrientationCover (M := B) h2 := by
   let sphereCompact : CompactSpace {z : TotalSpace F V // ‖z.2‖ = 1} :=

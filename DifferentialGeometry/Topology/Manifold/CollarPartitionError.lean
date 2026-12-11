@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.CollarPartitionPatch
+module
+
+public import DifferentialGeometry.Topology.Manifold.CollarPartitionPatch
+
+public section
 
 noncomputable section
 open Set

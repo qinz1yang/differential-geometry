@@ -1,24 +1,27 @@
-import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
-import DifferentialGeometry.Geometry.Hyperbolic.Quotient
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
-import Mathlib.Topology.DiscreteSubset
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import Mathlib.Topology.DiscreteSubset
+public import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
+public import DifferentialGeometry.Geometry.Hyperbolic.Quotient
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff Bundle ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
-open DifferentialGeometry.ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
-open DifferentialGeometry.Geometry.Topology (endCount endCount_homeomorph)
+open DifferentialGeometry.Topology.Ends (endCount endCount_homeomorph)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
-
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -27,8 +30,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem endCount_eq_cuspCount_normalized_universal_cover (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -58,7 +61,7 @@ theorem endCount_eq_cuspCount_normalized_universal_cover (g : SmoothRiemannianMe
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
       let ρ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2).toMulEquiv.toMonoidHom.comp
         (normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i)
-      endCount M = CuspCorrespondence.cuspCount (by decide : 1 ≤ 3) ρ.range := by
+      endCount M = LorentzModel.Cusps.cuspCount (by decide : 1 ≤ 3) ρ.range := by
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
@@ -93,15 +96,14 @@ theorem endCount_eq_cuspCount_normalized_universal_cover (g : SmoothRiemannianMe
     rw [MonoidHom.range_comp]
     exact (SetLike.isDiscrete_iff_discreteTopology.mpr
       (inferInstance : DiscreteTopology ρ.range)).image Φ.toHomeomorph.isInducing
-  obtain ⟨hfd, hcv⟩ :=
+  obtain ⟨_hfd, hcv⟩ :=
     hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover g hg κ hκ x₀ hsec hvol i
-  let _ := hfd
   exact (endCount_homeomorph (q.trans p)).symm.trans
-    (CuspCorrespondence.endCount_quotient_eq_cuspCount (by decide) (by decide)
+    (LorentzModel.Cusps.endCount_quotient_eq_cuspCount (by decide) (by decide)
       σ.range hdisc hcv)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem endCount_lt_top_of_finite_volume (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),
@@ -145,10 +147,9 @@ theorem endCount_lt_top_of_finite_volume (g : SmoothRiemannianMetric I M)
     rw [MonoidHom.range_comp]
     exact (SetLike.isDiscrete_iff_discreteTopology.mpr
       (inferInstance : DiscreteTopology ρ.range)).image Φ.toHomeomorph.isInducing
-  obtain ⟨hfd, hcv⟩ :=
+  obtain ⟨_hfd, hcv⟩ :=
     hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover g hg κ hκ x₀ hsec hvol i
-  let _ := hfd
   rw [endCount_eq_cuspCount_normalized_universal_cover g hg κ hκ x₀ hsec hvol i]
-  exact CuspCorrespondence.cuspCount_lt_top (by decide) (by decide) σ.range hdisc hcv
+  exact LorentzModel.Cusps.cuspCount_lt_top (by decide) (by decide) σ.range hdisc hcv
 
 end DifferentialGeometry.Geometry.Hyperbolic

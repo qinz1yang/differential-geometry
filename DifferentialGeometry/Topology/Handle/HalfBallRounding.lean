@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.SphereDirection
-import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Analysis.Calculus.SmoothMax
+public import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
+public import DifferentialGeometry.Topology.Manifold.SphereDirection
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -169,7 +173,6 @@ noncomputable def halfBallCorner (r : ℝ) (v : sphere (0 : E) 1) :
       OpenPartialHomeomorph.halfBallCorner r v := rfl
 
 end PartialDiffeomorph
-
 
 namespace DifferentialGeometry.Topology.Handle
 

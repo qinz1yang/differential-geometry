@@ -1,10 +1,36 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.ProductIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
-import DifferentialGeometry.Geometry.Metric.Family.Product
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Product
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.ProductIsometry
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.VectorBundle.Constructions
+
+public section
 
 noncomputable section
 
@@ -19,22 +45,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private theorem Diffeomorph.pullbackMetricCross_conjugate_eq_iff
+private theorem Geometry.Flow.RicciFlow.Solution.Diffeomorph.pullbackMetricCross_conjugate_eq_iff
     (g : SmoothRiemannianMetric I M) (F : M ≃ₘ⟮I, J⟯ N) (Γ : N ≃ₘ⟮J, J⟯ N) :
-    Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross g F.symm) Γ =
-        Diffeomorph.pullbackMetricCross g F.symm ↔
-      Diffeomorph.pullbackMetricCross g ((F.trans Γ).trans F.symm) = g := by
-  rw [eq_comm, Diffeomorph.pullbackMetricCross_symm_eq_iff]
-  change Diffeomorph.pullbackMetricCross
-    (Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross g F.symm) Γ) F = g ↔ _
-  rw [Diffeomorph.pullbackMetricCross_trans, Diffeomorph.pullbackMetricCross_trans]
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g F.symm) Γ =
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g F.symm ↔
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g ((F.trans Γ).trans F.symm) = g := by
+  rw [eq_comm, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff]
+  change DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g F.symm) Γ) F = g ↔ _
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans, DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_trans]
 
 end DifferentialGeometry
 
 open Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section
 
@@ -62,21 +88,20 @@ private theorem ricci_flow_prod_real_conjugate_pullback_eq_of_initial_isometry
         (-2 * ricciTensor (g t) x v w) (Ici a) t)
     (F : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), J⟯ U)
     (Γ : U ≃ₘ⟮J, J⟯ U)
-    (hinit : Diffeomorph.pullbackMetricCross
-        (Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) Γ =
-      Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
+    (hinit : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) Γ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
     ∀ t ∈ Ico a b,
-      Diffeomorph.pullbackMetricCross
-        (Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm) Γ =
-      Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm := by
-  have hΨ := (Diffeomorph.pullbackMetricCross_conjugate_eq_iff
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm) Γ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm := by
+  have hΨ := (DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Diffeomorph.pullbackMetricCross_conjugate_eq_iff
     ((g a).prod (euclideanMetric (E := ℝ))) F Γ).mp hinit
   have hpersist := ricci_flow_prod_real_pullback_eq_of_initial_isometry
     g hab hdim hscalar hjoint hpde ((F.trans Γ).trans F.symm) hΨ
   intro t ht
-  exact (Diffeomorph.pullbackMetricCross_conjugate_eq_iff
+  exact (DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Diffeomorph.pullbackMetricCross_conjugate_eq_iff
     ((g t).prod (euclideanMetric (E := ℝ))) F Γ).mpr (hpersist t ht)
-
 
 variable {B : Type*} [TopologicalSpace B] [ChartedSpace G B] [IsManifold J ∞ B]
 
@@ -97,9 +122,9 @@ private theorem metricFiberCompatible_prod_real_flow_of_initial_localPullMetric
     (h₀ : SmoothRiemannianMetric J B) (f : U → B)
     (hf : IsLocalDiffeomorph J J ∞ f) (hcover : IsCoveringMap f)
     (hinit : localPullMetric h₀ f hf =
-      Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
     ∀ t ∈ Ico a b, metricFiberCompatible
-      (Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm) f hf := by
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm) f hf := by
   intro t ht
   apply metricFiberCompatible_of_coveringDeckGroup_invariant _ f hf hcover
   intro γ
@@ -107,12 +132,12 @@ private theorem metricFiberCompatible_prod_real_flow_of_initial_localPullMetric
   have hcomp : f ∘ (Γ : U → U) = f := by
     funext z
     exact coveringDeckGroup_map γ z
-  have hΓ : Diffeomorph.pullbackMetric
-      (Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) Γ =
-      Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm := by
+  have hΓ : DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) Γ =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm := by
     rw [← hinit]
     exact pullbackMetric_localPullMetric_of_comp_eq h₀ f hf Γ hcomp
-  rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric] at hΓ ⊢
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric] at hΓ ⊢
   exact ricci_flow_prod_real_conjugate_pullback_eq_of_initial_isometry
     g hab hdim hscalar hjoint hpde F Γ hΓ t ht
 
@@ -120,7 +145,7 @@ end
 
 section
 
-open DifferentialGeometry.Geometry.Connection (LeviCivita)
+open DifferentialGeometry.Geometry.Connection (leviCivitaConnection)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -139,7 +164,7 @@ private theorem metricCLMSection_jointContMDiffOn_prod_real_pullback
     (F : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), J⟯ U) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod J) (J.prod 𝓘(ℝ, V →L[ℝ] V →L[ℝ] ℝ)) ∞
       (fun p : ℝ × U => (⟨p.2,
-        (Diffeomorph.pullbackMetricCross ((g p.1).prod (euclideanMetric (E := ℝ))) F.symm).inner p.2⟩ :
+        (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g p.1).prod (euclideanMetric (E := ℝ))) F.symm).inner p.2⟩ :
         TotalSpace (V →L[ℝ] V →L[ℝ] ℝ)
           (fun x => TangentSpace J x →L[ℝ] TangentSpace J x →L[ℝ] ℝ)))
       (A ×ˢ (Set.univ : Set U)) := by
@@ -150,15 +175,15 @@ private theorem metricCLMSection_jointContMDiffOn_prod_real_pullback
           (fun x => TangentSpace 𝓘(ℝ, ℝ) x →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) x →L[ℝ] ℝ)))
       (A ×ˢ (Set.univ : Set ℝ)) :=
     ((euclideanMetric (E := ℝ)).contMDiff.comp contMDiff_snd).contMDiffOn
-  have hp := metricCLMSection_jointContMDiffOn_prod g
+  have hp := DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_prod g
     (fun _ => euclideanMetric (E := ℝ)) A hg he
-  apply metricCLMSection_jointContMDiffOn_of_chartGram_on
-    (fun t => Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm) A
-  exact chartGramMatrix_joint_contMDiffOn_of_pullback
+  apply DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_chartGram_on
+    (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm) A
+  exact DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback
     (fun t => (g t).prod (euclideanMetric (E := ℝ))) A hp
-    (fun t => Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm)
+    (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm)
     F.symm F.symm.contMDiff
-    (fun t _ x u v => Diffeomorph.pullbackMetricCross_inner
+    (fun t _ x u v => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       ((g t).prod (euclideanMetric (E := ℝ))) F.symm x u v)
 
 variable [I.Boundaryless] [BoundarylessManifold J U]
@@ -171,9 +196,9 @@ private theorem hasDerivWithinAt_ricciFlow_prod_real_pullback
     (F : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), J⟯ U)
     (x : U) (u v : TangentSpace J x) :
     HasDerivWithinAt
-      (fun s => (Diffeomorph.pullbackMetricCross
+      (fun s => (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         ((g s).prod (euclideanMetric (E := ℝ))) F.symm).inner x u v)
-      (-2 * ricciTensor (Diffeomorph.pullbackMetricCross
+      (-2 * ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         ((g t).prod (euclideanMetric (E := ℝ))) F.symm) x u v) A t := by
   have he : ∀ y : ℝ, ∀ u v : TangentSpace 𝓘(ℝ, ℝ) y,
       HasDerivWithinAt (fun _ : ℝ => (euclideanMetric (E := ℝ)).inner y u v)
@@ -184,7 +209,11 @@ private theorem hasDerivWithinAt_ricciFlow_prod_real_pullback
       have hz : ricciEndo (euclideanMetric (E := ℝ)) y u v = 0 := by
         apply LinearMap.ext
         intro z
-        exact riemannOp_eq_zero_of_finrank_le_one (LeviCivita (euclideanMetric (E := ℝ)))
+        have : CovariantDerivative.ContMDiffCovariantDerivative
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ))) ∞ := by
+          exact
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)))
+        exact riemannOp_eq_zero_of_finrank_le_one (leviCivitaConnection (euclideanMetric (E := ℝ)))
           (by simp) y z u v
       rw [hz, map_zero]
     rw [hric, mul_zero]
@@ -192,8 +221,8 @@ private theorem hasDerivWithinAt_ricciFlow_prod_real_pullback
   have hp := hasDerivWithinAt_ricciFlow_prod g (fun _ => euclideanMetric (E := ℝ)) hg he
     (F.symm x) (mfderiv J (I.prod 𝓘(ℝ, ℝ)) F.symm x u)
       (mfderiv J (I.prod 𝓘(ℝ, ℝ)) F.symm x v)
-  simpa only [Diffeomorph.pullbackMetricCross_inner,
-    DifferentialGeometry.CheegerGromovCompactness.ricciTensor_cross] using hp
+  simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
+    DifferentialGeometry.Geometry.Metric.Convergence.Naturality.ricciTensor_cross] using hp
 
 end
 
@@ -229,7 +258,7 @@ theorem exists_ricciFlow_of_prod_real_initial_localPullMetric
     (hf : IsLocalDiffeomorph J J ∞ f) (hcover : IsCoveringMap f)
     (hsurj : Function.Surjective f)
     (hinit : localPullMetric h₀ f hf =
-      Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
     ∃ h : ℝ → SmoothRiemannianMetric J B,
       h a = h₀ ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod J) (J.prod 𝓘(ℝ, V →L[ℝ] V →L[ℝ] ℝ)) ∞
@@ -241,7 +270,7 @@ theorem exists_ricciFlow_of_prod_real_initial_localPullMetric
         HasDerivWithinAt (fun s : ℝ => (h s).inner x v w)
           (-2 * ricciTensor (h t) x v w) (Ici a) t) ∧
       ∀ t ∈ Ico a b, localPullMetric (h t) f hf =
-        Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm := by
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm := by
   let _ : LocallyPathConnectedSpace G := J.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace U := ChartedSpace.locallyPathConnectedSpace G U
   have hsurjM : Function.Surjective (fun x : U => (F.symm x).1) := by
@@ -250,14 +279,14 @@ theorem exists_ricciFlow_of_prod_real_initial_localPullMetric
   let _ : ConnectedSpace M := hsurjM.connectedSpace
     (continuous_fst.comp F.symm.toHomeomorph.continuous)
   let _ : SigmaCompactSpace U := F.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
-  apply exists_ricciFlow_of_metricFiberCompatible
-    (fun t => Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm)
+  exact exists_ricciFlow_of_metricFiberCompatible
+    (fun t => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm)
     hab
     (metricCLMSection_jointContMDiffOn_prod_real_pullback g (Ico a b) hjoint F)
     (fun t ht => hasDerivWithinAt_ricciFlow_prod_real_pullback g (hpde t ht) F)
     h₀ f hf hsurj hinit
-  exact metricFiberCompatible_prod_real_flow_of_initial_localPullMetric
-    g hab hdim hscalar hjoint hpde F h₀ f hf hcover hinit
+    (metricFiberCompatible_prod_real_flow_of_initial_localPullMetric
+      g hab hdim hscalar hjoint hpde F h₀ f hf hcover hinit)
 end
 
 section CompactComparison
@@ -275,7 +304,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [ConnectedSpace N] [LocallyPathConnectedSpace U] in
 theorem localPullMetric_eq_prod_real_of_initial_of_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := J) (M := B) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := B)) (hS : IsSolutionOn S D)
     (g : ℝ → SmoothRiemannianMetric I N) {a b : ℝ} (hab : a < b)
     (hreg : Ico a b ⊆ D.regular)
     (hdim : Module.finrank ℝ E = 2)
@@ -291,15 +320,15 @@ theorem localPullMetric_eq_prod_real_of_initial_of_compact
     (F : (N × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ, ℝ), J⟯ U)
     (f : U → B) (hf : IsLocalDiffeomorph J J ∞ f)
     (hcover : IsCoveringMap f) (hsurj : Function.Surjective f)
-    (hinit : localPullMetric (S.family.metric a) f hf =
-      Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
-    ∀ t ∈ Ico a b, localPullMetric (S.family.metric t) f hf =
-      Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm := by
+    (hinit : localPullMetric (S.metric a) f hf =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g a).prod (euclideanMetric (E := ℝ))) F.symm) :
+    ∀ t ∈ Ico a b, localPullMetric (S.metric t) f hf =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((g t).prod (euclideanMetric (E := ℝ))) F.symm := by
   obtain ⟨h, hinit', hjoint', hpde', hpull⟩ :=
     exists_ricciFlow_of_prod_real_initial_localPullMetric g hab hdim hscalar hjoint hpde
-      F (S.family.metric a) f hf hcover hsurj hinit
+      F (S.metric a) f hf hcover hsurj hinit
   have hSjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod J) (J.prod 𝓘(ℝ, V →L[ℝ] V →L[ℝ] ℝ)) ∞
-      (fun p : ℝ × B => (⟨p.2, (S.family.metric p.1).inner p.2⟩ :
+      (fun p : ℝ × B => (⟨p.2, (S.metric p.1).inner p.2⟩ :
         TotalSpace (V →L[ℝ] V →L[ℝ] ℝ)
           (fun x => TangentSpace J x →L[ℝ] TangentSpace J x →L[ℝ] ℝ)))
       (Ico a b ×ˢ (Set.univ : Set B)) := by
@@ -307,18 +336,18 @@ theorem localPullMetric_eq_prod_real_of_initial_of_compact
     exact (hS.smoothMetric.metricCLMSmoothAt
       (D.regular_isOpen.mem_nhds (hreg hp.1))).contMDiffWithinAt
   have hSpde : ∀ t ∈ Ico a b, ∀ x : B, ∀ v w : TangentSpace J x,
-      HasDerivWithinAt (fun s => (S.family.metric s).inner x v w)
-        (-2 * ricciTensor (S.family.metric t) x v w) (Ici a) t := by
+      HasDerivWithinAt (fun s => (S.metric s).inner x v w)
+        (-2 * ricciTensor (S.metric t) x v w) (Ici a) t := by
     intro t ht x v w
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
-      metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+      metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       (metricDerivAt S hS ⟨t, hreg ht⟩ x v w).hasDerivWithinAt (s := Ici a)
   have heq := ricci_flow_forward_unique_of_joint_contMDiffOn
-    h S.family.metric hab hjoint' hSjoint hpde' hSpde hinit'
+    h S.metric hab hjoint' hSjoint hpde' hSpde hinit'
   intro t ht
   rw [← heq t ht]
   exact hpull t ht
 
 end CompactComparison
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

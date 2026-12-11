@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+
+@[expose] public section
 
 open scoped Manifold
 
@@ -29,9 +33,6 @@ theorem isManifold_transHomeomorph [IsManifold I n M] (e : H ≃ₜ H')
       exact ⟨e.symm x, by simpa only [e.apply_symm_apply] using (h (e.symm x)).symm⟩
     · rintro ⟨x, rfl⟩
       exact ⟨e x, h x⟩
-  have hsymm (y : E) (hy : y ∈ Set.range J) : e.symm (J.symm y) = I.symm y := by
-    apply I.injective
-    rw [← h, e.apply_symm_apply, J.right_inv hy, I.right_inv (hrange ▸ hy)]
   let := transHomeomorph (M := M) e
   apply isManifold_of_contDiffOn J n M
   rintro _ _ ⟨c, hc, rfl⟩ ⟨c', hc', rfl⟩
@@ -39,7 +40,11 @@ theorem isManifold_transHomeomorph [IsManifold I n M] (e : H ≃ₜ H')
   apply hd.congr_mono
   · intro y hy
     change J (e (c' (c.symm (e.symm (J.symm y))))) = I (c' (c.symm (I.symm y)))
-    rw [h, hsymm y hy.2]
+    have hsymm : e.symm (J.symm y) = I.symm y := by
+      apply I.injective
+      rw [← h, e.apply_symm_apply, J.right_inv hy.2,
+        I.right_inv (hrange ▸ hy.2)]
+    rw [h, hsymm]
   · intro y hy
     change I.symm y ∈ (c.symm ≫ₕ c').source ∧ y ∈ Set.range I
     refine ⟨?_, hrange ▸ hy.2⟩
@@ -47,7 +52,11 @@ theorem isManifold_transHomeomorph [IsManifold I n M] (e : H ≃ₜ H')
     have hys := hy.1
     change e.symm (J.symm y) ∈ c.target ∧
       c.symm (e.symm (J.symm y)) ∈ c'.source at hys
-    rw [hsymm y hyr] at hys
+    have hsymm : e.symm (J.symm y) = I.symm y := by
+      apply I.injective
+      rw [← h, e.apply_symm_apply, J.right_inv hyr,
+        I.right_inv (hrange ▸ hyr)]
+    rw [hsymm] at hys
     exact hys
 
 end ChartedSpace
@@ -72,15 +81,16 @@ theorem contMDiffAt_transHomeomorph_left (e : H ≃ₜ H')
       exact ⟨e.symm x, by simpa only [e.apply_symm_apply] using (h (e.symm x)).symm⟩
     · rintro ⟨x, rfl⟩
       exact ⟨e x, h x⟩
-  have hsymm (y : E) (hy : y ∈ Set.range J) : e.symm (J.symm y) = I.symm y := by
-    apply I.injective
-    rw [← h, e.apply_symm_apply, J.right_inv hy, I.right_inv (hrange ▸ hy)]
   let := transHomeomorph (M := M) e
   have hext : extChartAt J x x = extChartAt I x x := h _
   have hchart (y : E) (hy : y ∈ Set.range I) :
       (extChartAt J x).symm y = (extChartAt I x).symm y := by
     change (chartAt H x).symm (e.symm (J.symm y)) = (chartAt H x).symm (I.symm y)
-    rw [hsymm y (hrange.symm ▸ hy)]
+    have hsymm : e.symm (J.symm y) = I.symm y := by
+      apply I.injective
+      rw [← h, e.apply_symm_apply, J.right_inv (hrange.symm ▸ hy),
+        I.right_inv (hrange.symm ▸ (hrange ▸ hy))]
+    rw [hsymm]
   simp only [contMDiffAt_iff, hrange, hext]
   apply and_congr_right
   intro _

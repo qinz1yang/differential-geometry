@@ -1,42 +1,36 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorThirdOrderBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CenteredTopOrderH5Bounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CenteredTopOrderH5Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
+public import DifferentialGeometry.Analysis.Estimates.EnergyPairing
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.LaplacianPairing
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 open DifferentialGeometry.Analysis.Sobolev
   (ccTensorToHs_norm_three_sq_le_norm_two_mul_norm_four covariantJetNormSq
     covariantJetNormSq_add_le)
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
-open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply ccTensorToHs ccToHs_norm_mono covsum_hs_three
-    deTurckMetricPrincipalDefectTotal h3CovsumC h3CovsumC_nonneg hs2_fiber_sq_action
-    hs2FibreActionC hs2FibreAct_nonneg hsJet_le hs_le_jet norm_ccHs_eq_smoothHs oneMinusConnLapSmooth
-    oneMinusConnLapSmoothIter metricPrincipalDefectCurvCoeff smoothCcToTensorHs
-    smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap smoothCcToTensorHs_coeff
-    tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
-    tensorL2Inner_eq_tsum_l2Coeff_cross tensorResolventL2_isCompactOperator)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (iteratedCovGrad)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (operatorFieldApply)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs ccToHs_norm_mono iteratedCovGrad_sum_le_spectralNorm spectralNorm_le_iteratedCovGrad_sum)
+open DifferentialGeometry.Analysis.Spectral (covsum_hs_three deTurckMetricPrincipalDefectTotal h3CovsumC h3CovsumC_nonneg hs2_fiber_sq_action hs2FibreActionC hs2FibreAct_nonneg norm_ccHs_eq_smoothHs oneMinusConnLapSmooth oneMinusConnLapSmoothIter metricPrincipalDefectCurvCoeff smoothCcToTensorHs smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap smoothCcToTensorHs_coeff tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter tensorL2Inner_eq_tsum_l2Coeff_cross tensorResolventL2_isCompactOperator)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -46,81 +40,74 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-theorem oneMinusConnLapSmooth_pair_h5_h3
-    (g : SmoothRiemannianMetric I M)
-    (T Y : SmoothCcTensor g 0 2) :
-    |tensorL2Inner (I := I) (M := M) g 0 2
-        (oneMinusConnLapSmooth (I := I) g 0 2
-          (oneMinusConnLapSmooth (I := I) g 0 2
-            (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
-        (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-      ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ *
-        ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ := by
-  classical
-  let LT := oneMinusConnLapSmooth (I := I) g 0 2 T
-  let L2T := oneMinusConnLapSmooth (I := I) g 0 2 LT
-  let L3T := oneMinusConnLapSmooth (I := I) g 0 2 L2T
-  let LY := oneMinusConnLapSmooth (I := I) g 0 2 Y
-  have hL2iter : L2T = oneMinusConnLapSmoothIter (I := I) g 0 2 2 T := by
-    simp only [L2T, LT, oneMinusConnLapSmoothIter]
-  have hL3iter : L3T = oneMinusConnLapSmoothIter (I := I) g 0 2 3 T := by
-    simp only [L3T, L2T, LT, oneMinusConnLapSmoothIter]
-  have hLYiter : LY = oneMinusConnLapSmoothIter (I := I) g 0 2 1 Y := by
-    simp only [LY, oneMinusConnLapSmoothIter]
-  have hinner :
-      tensorL2Inner (I := I) (M := M) g 0 2 L3T.toFun LY.toFun =
-        (inner ℝ
-          (smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) L2T)
-          (smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) LY) : ℝ) := by
-    rw [tensorL2Inner_eq_tsum_l2Coeff_cross
-      (I := I) (M := M) g 2 L3T LY,
-      TensorHs.inner_def]
-    refine tsum_congr (fun i => ?_)
-    rw [smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff,
-      hL2iter, hLYiter, hL3iter,
-      tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
-        (I := I) (M := M) g
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) T i 2,
-      tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
-        (I := I) (M := M) g
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) Y i 1,
-      tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
-        (I := I) (M := M) g
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) T i 3]
-    unfold tensorSobolevWeight
-    rw [Real.rpow_natCast]
-    ring
-  have hTnorm :
-      ‖smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) L2T‖ =
-        ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ := by
-    rw [norm_ccHs_eq_smoothHs]
-    have h5 := smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 3 T
-    have h3 := smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 1 LT
-    have h5' :
-        ‖smoothCcToTensorHs (I := I) (M := M) g (5 : ℝ) T‖ =
-          ‖smoothCcToTensorHs (I := I) (M := M) g (3 : ℝ) LT‖ := by
-      simpa only [Nat.reduceAdd, Nat.cast_ofNat, Nat.cast_one] using h5
-    have h3' :
-        ‖smoothCcToTensorHs (I := I) (M := M) g (3 : ℝ) LT‖ =
-          ‖smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) L2T‖ := by
-      simpa only [L2T, Nat.reduceAdd, Nat.cast_ofNat, Nat.cast_one] using h3
-    exact (h5'.trans h3').symm
-  have hYnorm :
-      ‖smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) LY‖ =
-        ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ := by
-    rw [norm_ccHs_eq_smoothHs]
-    have h3 := smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 1 Y
-    have h3' :
-        ‖smoothCcToTensorHs (I := I) (M := M) g (3 : ℝ) Y‖ =
-          ‖smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) LY‖ := by
-      simpa only [LY, Nat.reduceAdd, Nat.cast_ofNat, Nat.cast_one] using h3
-    exact h3'.symm
-  change |tensorL2Inner (I := I) (M := M) g 0 2 L3T.toFun LY.toFun| ≤ _
-  rw [hinner, ← hTnorm, ← hYnorm]
-  exact abs_real_inner_le_norm _ _
+private theorem path_h3_jet_growth (k0 k2 c d y q : ℝ)
+    (hk0 : 0 ≤ k0) (hk2 : 0 ≤ k2) :
+    (k0 + k2 * (c * y) ^ 2) * (1 + (d * q) ^ 2) ≤
+      ((k0 + k2 * c ^ 2) * (1 + d ^ 2)) * (1 + y ^ 2) * (1 + q ^ 2) := by
+  have hfirst : k0 + k2 * (c * y) ^ 2 ≤
+      (k0 + k2 * c ^ 2) * (1 + y ^ 2) := by
+    nlinarith only [mul_nonneg hk2 (sq_nonneg c), mul_nonneg hk0 (sq_nonneg y)]
+  have hsecond : 1 + (d * q) ^ 2 ≤ (1 + d ^ 2) * (1 + q ^ 2) := by
+    nlinarith only [sq_nonneg d, sq_nonneg q]
+  calc
+    _ ≤ ((k0 + k2 * c ^ 2) * (1 + y ^ 2)) *
+        ((1 + d ^ 2) * (1 + q ^ 2)) :=
+      mul_le_mul hfirst hsecond
+        (add_nonneg (by norm_num) (sq_nonneg (d * q)))
+        (mul_nonneg (add_nonneg hk0 (mul_nonneg hk2 (sq_nonneg c)))
+          (add_nonneg (by norm_num) (sq_nonneg y)))
+    _ = _ := by ring
+
+private theorem path_h3_composition_bound (Ca Ct Cm Cj B2 B3 x y q JA JT : ℝ)
+    (hCa : 0 ≤ Ca) (hB2 : 0 ≤ B2)
+    (hJA : JA ≤ B3 * (1 + y ^ 2) * (1 + q ^ 2))
+    (hJT : JT ≤ (Cj * y) ^ 2) :
+    Ca * ((Ct * x) ^ 2 * JA + (Cm * Real.sqrt B2 * (1 + y ^ 2)) ^ 2 * JT) ≤
+      (Ca * Ct ^ 2 * B3) * (x ^ 2 * (1 + y ^ 2) * (1 + q ^ 2)) +
+        (Ca * Cm ^ 2 * B2 * Cj ^ 2) * (y ^ 2 * (1 + y ^ 2) ^ 2) := by
+  calc
+    _ ≤ Ca * ((Ct * x) ^ 2 * (B3 * (1 + y ^ 2) * (1 + q ^ 2)) +
+        (Cm * Real.sqrt B2 * (1 + y ^ 2)) ^ 2 * (Cj * y) ^ 2) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add (mul_le_mul_of_nonneg_left hJA (sq_nonneg (Ct * x)))
+          (mul_le_mul_of_nonneg_left hJT
+            (sq_nonneg (Cm * Real.sqrt B2 * (1 + y ^ 2))))) hCa
+    _ = _ := by
+      simp only [mul_pow, Real.sq_sqrt hB2]
+      ring
+
+private theorem path_h3_core3 (x y q : ℝ)
+    (hxy : x ^ 2 ≤ y ^ 2) (hxone : x ^ 2 ≤ 1) :
+    x ^ 2 * (1 + y ^ 2) * (1 + q ^ 2) ≤
+      2 * (y ^ 2 + (x * q) ^ 2 + (x * y * q) ^ 2) := by
+  have h : x ^ 2 * y ^ 2 ≤ y ^ 2 := by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hxone (sq_nonneg y)
+  nlinarith only [hxy, h, sq_nonneg (x * q), sq_nonneg (x * y * q)]
+
+private theorem path_h3_core2 (x y q : ℝ)
+    (hy4 : y ^ 4 ≤ (x * q) ^ 2) (hy6 : y ^ 6 ≤ (x * y * q) ^ 2) :
+    y ^ 2 * (1 + y ^ 2) ^ 2 ≤
+      2 * (y ^ 2 + (x * q) ^ 2 + (x * y * q) ^ 2) := by
+  nlinarith only [hy4, hy6, sq_nonneg y, sq_nonneg (x * q), sq_nonneg (x * y * q)]
+
+private theorem path_h3_combine (k3 k2 r3 r2 p : ℝ)
+    (hk3 : 0 ≤ k3) (hk2 : 0 ≤ k2) (h3 : r3 ≤ 2 * p) (h2 : r2 ≤ 2 * p) :
+    k3 * r3 + k2 * r2 ≤ 2 * (k3 + k2) * p := by
+  have h := add_le_add (mul_le_mul_of_nonneg_left h3 hk3)
+    (mul_le_mul_of_nonneg_left h2 hk2)
+  nlinarith only [h]
+
+private theorem path_h3_sum_squares (a b c : ℝ)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
+    a ^ 2 + b ^ 2 + c ^ 2 ≤ (a + b + c) ^ 2 := by
+  nlinarith only [mul_nonneg ha hb, mul_nonneg ha hc, mul_nonneg hb hc]
+
+private theorem path_h3_of_sq_le_four (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (h : a ^ 2 ≤ 4 * b ^ 2) : a ≤ 2 * b := by
+  apply (sq_le_sq₀ ha (mul_nonneg (by norm_num) hb)).mp
+  calc
+    a ^ 2 ≤ 4 * b ^ 2 := h
+    _ = (2 * b) ^ 2 := by ring
 
 theorem ricciDeTurck_low_order_path_action_h3_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -136,15 +123,15 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
             ccTensorBilin (I := I) g T x u v =
               ccTensorBilin (I := I) g T x v u)
           {delta : ℝ}, delta ≤ 1 / 3 → 0 ≤ delta →
-          ∀ (hdelta : gFibreOpBound (I := I) (M := M) g
+          ∀ (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g T) delta)
-            (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+            (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g
                 (0 : SmoothCcTensor g 0 2)) delta)
             {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
           ∀ {R : ℝ}, R ≤ 1 →
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
-          let A := RicciDeTurckLowOrder.pathIntegrand
+          let A := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
               (I := I) (M := M) g gBase T hdelta hdeltaZ s +
             metricPrincipalDefectCurvCoeff (I := I) g g
           ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
@@ -157,13 +144,14 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
                   ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
                   ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖) := by
   obtain ⟨Ca, hCa, happ⟩ :=
-    operatorFieldComposition_h3_sup_uniform_bound (I := I) (M := M) gBase Lambda 0 2 2
+    DifferentialGeometry.Analysis.Sobolev.operatorFieldComposition_h3_sup_uniform_bound
+      (I := I) (M := M) gBase Lambda 0 2 2
   obtain ⟨Cm0, hCm0, hmor0⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 2
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 2
   obtain ⟨Cm2, hCm2, hmor2⟩ :=
-    morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 2 2
+    DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 2 2
   obtain ⟨Kcurv, hKcurv⟩ :=
-    exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
+    DifferentialGeometry.Analysis.Spectral.exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
   let Ct : ℝ := hs2FibreActionC Cm0 Kcurv.rankTwo
   let Cj : ℝ := h3CovsumC Kcurv.rankTwo Kcurv.rankThree
   have hCt : 0 ≤ Ct := by
@@ -175,10 +163,10 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
   intro g hEq hjet
   obtain ⟨hact2, hact3⟩ := hKcurv.bounds g hEq hjet
   obtain ⟨K0, K2, hK0, hK2, hself⟩ :=
-    selfLowJetQBackground (I := I) (M := M) hDim g gBase
-  obtain ⟨C3, hC3, hjet3⟩ := hsJet_le (I := I) (M := M) g 2 3
-  obtain ⟨C4, hC4, hjet4⟩ := hsJet_le (I := I) (M := M) g 2 4
-  obtain ⟨Ch, hCh, hhs⟩ := hs_le_jet (I := I) (M := M) g 2 3
+    Coefficients.selfLowJetQBackground (I := I) (M := M) hDim g gBase
+  obtain ⟨C3, hC3, hjet3⟩ := Analysis.Sobolev.TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 3
+  obtain ⟨C4, hC4, hjet4⟩ := Analysis.Sobolev.TensorHilbert.CovariantJet.iteratedCovGrad_sum_le_spectralNorm (I := I) (M := M) g 2 4
+  obtain ⟨Ch, hCh, hhs⟩ := Analysis.Sobolev.TensorHilbert.CovariantJet.spectralNorm_le_iteratedCovGrad_sum (I := I) (M := M) g 2 3
   let A3 : ℝ := (K0 3 + K2 3 * C3 ^ 2) * (1 + C4 ^ 2)
   let A2 : ℝ := (K0 2 + K2 2 * C3 ^ 2) * (1 + C3 ^ 2)
   let Jc3 : ℝ := covariantJetNormSq (I := I) (M := M) g 3
@@ -205,8 +193,9 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
   have hJc2 : 0 ≤ Jc2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hB3 : 0 ≤ B3 := mul_nonneg (by norm_num) (add_nonneg hA3 hJc3)
   have hB2 : 0 ≤ B2 := mul_nonneg (by norm_num) (add_nonneg hA2 hJc2)
-  have hK3 : 0 ≤ K3 := by dsimp only [K3]; positivity
-  have hK2a : 0 ≤ K2a := by dsimp only [K2a]; positivity
+  have hK3 : 0 ≤ K3 := mul_nonneg (mul_nonneg hCa (sq_nonneg Ct)) hB3
+  have hK2a : 0 ≤ K2a :=
+    mul_nonneg (mul_nonneg (mul_nonneg hCa (sq_nonneg Cm2)) hB2) (sq_nonneg Cj)
   have hK : 0 ≤ K := by
     dsimp only [K]
     exact mul_nonneg (by norm_num) (add_nonneg hK3 hK2a)
@@ -219,8 +208,10 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
   let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
   let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
   let q : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
-  let S : SmoothCcTensor g 2 2 := RicciDeTurckLowOrder.pathIntegrand
+  let S : SmoothCcTensor g 2 2 := DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand
     (I := I) (M := M) g gBase T hdelta hdeltaZ s
+  have hpath : S = DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.pathIntegrand (I := I) (M := M) g gBase T hdelta hdeltaZ s := by
+    rfl
   let C : SmoothCcTensor g 2 2 := metricPrincipalDefectCurvCoeff (I := I) g g
   let A : SmoothCcTensor g 2 2 := S + C
   let Y : SmoothCcTensor g 0 2 := operatorFieldApply (I := I) (M := M) g 2 2 A T
@@ -272,7 +263,7 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
           ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 by
       simp only [Finset.sum_range_succ, Finset.sum_range_zero,
         zero_add, Nat.reduceAdd]
-      nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 0 T‖]).trans hsq4
+      linarith only [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 0 T‖]).trans hsq4
   have hS3 : covariantJetNormSq (I := I) (M := M) g 3 S ≤
       A3 * (1 + y ^ 2) * (1 + q ^ 2) := by
     have hraw := hself T hTsymm hdelta0 hdelta_le hdelta hdeltaZ 3 s hs
@@ -287,42 +278,17 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
     have hfirst : K0 3 + K2 3 * U ≤ K0 3 + K2 3 * (C3 * y) ^ 2 :=
       add_le_add le_rfl (mul_le_mul_of_nonneg_left hU (hK2 3))
     have hsecond : 1 + V ≤ 1 + (C4 * q) ^ 2 := add_le_add le_rfl hV
-    have hfactor1 : K0 3 + K2 3 * (C3 * y) ^ 2 ≤
-        (K0 3 + K2 3 * C3 ^ 2) * (1 + y ^ 2) := by
-      calc
-        _ ≤ (K0 3 + K2 3 * (C3 * y) ^ 2) +
-            (K2 3 * C3 ^ 2 + K0 3 * y ^ 2) :=
-          le_add_of_nonneg_right (add_nonneg
-            (mul_nonneg (hK2 3) (sq_nonneg C3))
-            (mul_nonneg (hK0 3) (sq_nonneg y)))
-        _ = _ := by ring
-    have hfactor2 : 1 + (C4 * q) ^ 2 ≤
-        (1 + C4 ^ 2) * (1 + q ^ 2) := by
-      calc
-        _ ≤ (1 + (C4 * q) ^ 2) + (C4 ^ 2 + q ^ 2) :=
-          le_add_of_nonneg_right (add_nonneg (sq_nonneg C4) (sq_nonneg q))
-        _ = _ := by ring
     calc
       covariantJetNormSq (I := I) (M := M) g 3 S ≤
           (K0 3 + K2 3 * U) * (1 + V) := by
-        simpa only [S, U, V, Nat.reduceAdd] using hraw
+        simpa only [hpath, U, V, Nat.reduceAdd] using hraw
       _ ≤ (K0 3 + K2 3 * (C3 * y) ^ 2) *
           (1 + (C4 * q) ^ 2) :=
         mul_le_mul hfirst hsecond (add_nonneg (by norm_num) hV0)
           (add_nonneg (hK0 3)
             (mul_nonneg (hK2 3) (sq_nonneg (C3 * y))))
-      _ ≤ A3 * (1 + y ^ 2) * (1 + q ^ 2) := by
-        calc
-          _ ≤ ((K0 3 + K2 3 * C3 ^ 2) * (1 + y ^ 2)) *
-              ((1 + C4 ^ 2) * (1 + q ^ 2)) :=
-            mul_le_mul hfactor1 hfactor2
-              (add_nonneg (by norm_num) (sq_nonneg (C4 * q)))
-              (mul_nonneg
-                (add_nonneg (hK0 3) (mul_nonneg (hK2 3) (sq_nonneg C3)))
-                (add_nonneg (by norm_num) (sq_nonneg y)))
-          _ = A3 * (1 + y ^ 2) * (1 + q ^ 2) := by
-            dsimp only [A3]
-            ring
+      _ ≤ A3 * (1 + y ^ 2) * (1 + q ^ 2) :=
+        path_h3_jet_growth (K0 3) (K2 3) C3 C4 y q (hK0 3) (hK2 3)
   have hS2 : covariantJetNormSq (I := I) (M := M) g 2 S ≤
       A2 * (1 + y ^ 2) ^ 2 := by
     have hraw := hself T hTsymm hdelta0 hdelta_le hdelta hdeltaZ 2 s hs
@@ -336,42 +302,18 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
     have hfirst : K0 2 + K2 2 * U ≤ K0 2 + K2 2 * (C3 * y) ^ 2 :=
       add_le_add le_rfl (mul_le_mul_of_nonneg_left hU (hK2 2))
     have hsecond : 1 + V ≤ 1 + (C3 * y) ^ 2 := add_le_add le_rfl hV
-    have hfactor1 : K0 2 + K2 2 * (C3 * y) ^ 2 ≤
-        (K0 2 + K2 2 * C3 ^ 2) * (1 + y ^ 2) := by
-      calc
-        _ ≤ (K0 2 + K2 2 * (C3 * y) ^ 2) +
-            (K2 2 * C3 ^ 2 + K0 2 * y ^ 2) :=
-          le_add_of_nonneg_right (add_nonneg
-            (mul_nonneg (hK2 2) (sq_nonneg C3))
-            (mul_nonneg (hK0 2) (sq_nonneg y)))
-        _ = _ := by ring
-    have hfactor2 : 1 + (C3 * y) ^ 2 ≤
-        (1 + C3 ^ 2) * (1 + y ^ 2) := by
-      calc
-        _ ≤ (1 + (C3 * y) ^ 2) + (C3 ^ 2 + y ^ 2) :=
-          le_add_of_nonneg_right (add_nonneg (sq_nonneg C3) (sq_nonneg y))
-        _ = _ := by ring
     calc
       covariantJetNormSq (I := I) (M := M) g 2 S ≤
           (K0 2 + K2 2 * U) * (1 + V) := by
-        simpa only [S, U, V, Nat.reduceAdd] using hraw
+        simpa only [hpath, U, V, Nat.reduceAdd] using hraw
       _ ≤ (K0 2 + K2 2 * (C3 * y) ^ 2) *
           (1 + (C3 * y) ^ 2) :=
         mul_le_mul hfirst hsecond (add_nonneg (by norm_num) hV0)
           (add_nonneg (hK0 2)
             (mul_nonneg (hK2 2) (sq_nonneg (C3 * y))))
       _ ≤ A2 * (1 + y ^ 2) ^ 2 := by
-        calc
-          _ ≤ ((K0 2 + K2 2 * C3 ^ 2) * (1 + y ^ 2)) *
-              ((1 + C3 ^ 2) * (1 + y ^ 2)) :=
-            mul_le_mul hfactor1 hfactor2
-              (add_nonneg (by norm_num) (sq_nonneg (C3 * y)))
-              (mul_nonneg
-                (add_nonneg (hK0 2) (mul_nonneg (hK2 2) (sq_nonneg C3)))
-                (add_nonneg (by norm_num) (sq_nonneg y)))
-          _ = A2 * (1 + y ^ 2) ^ 2 := by
-            dsimp only [A2]
-            ring
+        simpa only [A2, pow_two, mul_assoc] using
+          path_h3_jet_growth (K0 2) (K2 2) C3 C3 y y (hK0 2) (hK2 2)
   have hF3one : 1 ≤ (1 + y ^ 2) * (1 + q ^ 2) := by
     calc
       1 = 1 * 1 := by ring
@@ -403,7 +345,8 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
               mul_le_mul_of_nonneg_left hF3one hJc3
       _ = B3 * (1 + y ^ 2) * (1 + q ^ 2) := by
         dsimp only [B3]
-        ring
+        rw [← add_mul]
+        simp only [mul_assoc]
   have hAjet2 : covariantJetNormSq (I := I) (M := M) g 2 A ≤
       B2 * (1 + y ^ 2) ^ 2 := by
     calc
@@ -418,9 +361,12 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
             mul_le_mul_of_nonneg_left hF2one hJc2
       _ = B2 * (1 + y ^ 2) ^ 2 := by
         dsimp only [B2]
-        ring
+        rw [← add_mul]
+        simp only [mul_assoc]
   let Ap : ℝ := Cm2 * Real.sqrt B2 * (1 + y ^ 2)
-  have hAp : 0 ≤ Ap := by dsimp only [Ap]; positivity
+  have hAp : 0 ≤ Ap :=
+    mul_nonneg (mul_nonneg hCm2 (Real.sqrt_nonneg B2))
+      (add_nonneg (by norm_num) (sq_nonneg y))
   have hApt : ∀ z : M,
       riemannianFiberNormSq (I := I) (M := M) g 2 2 z (A.toSection z) ≤
         Ap ^ 2 := by
@@ -432,11 +378,7 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
       _ ≤ Cm2 ^ 2 * (B2 * (1 + y ^ 2) ^ 2) :=
         mul_le_mul_of_nonneg_left hAjet2 (sq_nonneg Cm2)
       _ = Ap ^ 2 := by
-        dsimp only [Ap]
-        rw [show (Cm2 * Real.sqrt B2 * (1 + y ^ 2)) ^ 2 =
-            Cm2 ^ 2 * (Real.sqrt B2) ^ 2 * (1 + y ^ 2) ^ 2 by ring,
-          Real.sq_sqrt hB2]
-        ring
+        simp only [Ap, mul_pow, Real.sq_sqrt hB2, mul_assoc]
   have hmor0' : ∀ (U : SmoothCcTensor g 0 2) (z : M),
       riemannianFiberNormSq (I := I) (M := M) g 0 2 z (U.toSection z) ≤
         Cm0 ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
@@ -453,7 +395,7 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
       _ ≤ Ct ^ 2 * x ^ 2 := by
         simpa only [Ct, x] using
           hs2_fiber_sq_action (I := I) (M := M) hDim g hact2 hmor0' T z
-      _ = (Ct * x) ^ 2 := by ring
+      _ = (Ct * x) ^ 2 := (mul_pow Ct x 2).symm
   have hTjet :
       ∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 ≤ (Cj * y) ^ 2 := by
@@ -481,15 +423,10 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
       y ^ 6 = y ^ 2 * y ^ 4 := by ring
       _ ≤ y ^ 2 * (x * q) ^ 2 := h
       _ = (x * y * q) ^ 2 := by ring
-  have hcore3 : x ^ 2 * (1 + y ^ 2) * (1 + q ^ 2) ≤ 2 * P2 := by
-    dsimp only [P2]
-    nlinarith only [hx2y2,
-      mul_nonneg (sq_nonneg y) (sub_nonneg.mpr hx2one),
-      sq_nonneg (x * q), sq_nonneg (x * y * q)]
-  have hcore2 : y ^ 2 * (1 + y ^ 2) ^ 2 ≤ 2 * P2 := by
-    dsimp only [P2]
-    nlinarith only [hy4, hy6, sq_nonneg y, sq_nonneg (x * q),
-      sq_nonneg (x * y * q)]
+  have hcore3 : x ^ 2 * (1 + y ^ 2) * (1 + q ^ 2) ≤ 2 * P2 :=
+    path_h3_core3 x y q hx2y2 hx2one
+  have hcore2 : y ^ 2 * (1 + y ^ 2) ^ 2 ≤ 2 * P2 :=
+    path_h3_core2 x y q hy4 hy6
   have hYjet : covariantJetNormSq (I := I) (M := M) g 3 Y ≤ K * P2 := by
     have happRaw := happ g hEq A T Ap (Ct * x)
       hAp (mul_nonneg hCt hx) hApt hTpt
@@ -502,49 +439,15 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
           Ap ^ 2 * ∑ j ∈ Finset.range 4,
             ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤
           K3 * (x ^ 2 * (1 + y ^ 2) * (1 + q ^ 2)) +
-            K2a * (y ^ 2 * (1 + y ^ 2) ^ 2) := by
-        rw [show K3 * (x ^ 2 * (1 + y ^ 2) * (1 + q ^ 2)) +
-            K2a * (y ^ 2 * (1 + y ^ 2) ^ 2) =
-          Ca * (Ct ^ 2 * x ^ 2 *
-              (B3 * (1 + y ^ 2) * (1 + q ^ 2)) +
-            (Cm2 ^ 2 * B2 * (1 + y ^ 2) ^ 2) *
-              (Cj ^ 2 * y ^ 2)) by
-          dsimp only [K3, K2a]
-          ring]
-        apply mul_le_mul_of_nonneg_left _ hCa
-        apply add_le_add
-        · calc
-            (Ct * x) ^ 2 * ∑ j ∈ Finset.range 4,
-                ‖iteratedCovGrad (I := I) g 2 2 j A‖ ^ 2 ≤
-                (Ct * x) ^ 2 *
-                  (B3 * (1 + y ^ 2) * (1 + q ^ 2)) :=
-              mul_le_mul_of_nonneg_left hAjet3 (sq_nonneg (Ct * x))
-            _ = Ct ^ 2 * x ^ 2 *
-                (B3 * (1 + y ^ 2) * (1 + q ^ 2)) := by ring
-        · calc
-            Ap ^ 2 * ∑ j ∈ Finset.range 4,
-                ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 ≤
-                Ap ^ 2 * (Cj * y) ^ 2 :=
-              mul_le_mul_of_nonneg_left hTjet (sq_nonneg Ap)
-            _ = (Cm2 ^ 2 * B2 * (1 + y ^ 2) ^ 2) *
-                (Cj ^ 2 * y ^ 2) := by
-              dsimp only [Ap]
-              rw [show (Cm2 * Real.sqrt B2 * (1 + y ^ 2)) ^ 2 =
-                  Cm2 ^ 2 * (Real.sqrt B2) ^ 2 * (1 + y ^ 2) ^ 2 by ring,
-                Real.sq_sqrt hB2]
-              ring
-      _ ≤ K * P2 := by
-        have h3 := mul_le_mul_of_nonneg_left hcore3 hK3
-        have h2 := mul_le_mul_of_nonneg_left hcore2 hK2a
-        dsimp only [K]
-        nlinarith only [h3, h2]
+            K2a * (y ^ 2 * (1 + y ^ 2) ^ 2) :=
+        path_h3_composition_bound Ca Ct Cm2 Cj B2 B3 x y q _ _ hCa hB2 hAjet3 hTjet
+      _ ≤ K * P2 :=
+        path_h3_combine K3 K2a _ _ P2 hK3 hK2a hcore3 hcore2
   let P : ℝ := y + x * q + x * y * q
   have hP : 0 ≤ P := by dsimp only [P]; positivity
-  have hP2P : P2 ≤ P ^ 2 := by
-    dsimp only [P2, P]
-    nlinarith only [mul_nonneg hy (mul_nonneg hx hq),
-      mul_nonneg hy (mul_nonneg (mul_nonneg hx hy) hq),
-      mul_nonneg (mul_nonneg hx hq) (mul_nonneg (mul_nonneg hx hy) hq)]
+  have hP2P : P2 ≤ P ^ 2 :=
+    path_h3_sum_squares y (x * q) (x * y * q) hy
+      (mul_nonneg hx hq) (mul_nonneg (mul_nonneg hx hy) hq)
   have hYjet' : covariantJetNormSq (I := I) (M := M) g 3 Y ≤
       (Real.sqrt K * P) ^ 2 := by
     rw [mul_pow, Real.sq_sqrt hK]
@@ -558,10 +461,10 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
       (f := fun j => ‖iteratedCovGrad (I := I) g 0 2 j Y‖)
     simpa only [JY, Finset.card_range, Nat.cast_ofNat, covariantJetNormSq,
       Nat.reduceAdd] using h
-  have hJY : JY ≤ 2 * (Real.sqrt K * P) := by
-    nlinarith only [hJYsq.trans
-      (mul_le_mul_of_nonneg_left hYjet' (by norm_num)), hJY0,
-      mul_nonneg (Real.sqrt_nonneg K) hP]
+  have hJY : JY ≤ 2 * (Real.sqrt K * P) :=
+    path_h3_of_sq_le_four JY (Real.sqrt K * P) hJY0
+      (mul_nonneg (Real.sqrt_nonneg K) hP)
+      (hJYsq.trans (mul_le_mul_of_nonneg_left hYjet' (by norm_num)))
   change ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ ≤ D * P
   calc
     _ ≤ Ch * JY := by
@@ -570,105 +473,6 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
       mul_le_mul_of_nonneg_left hJY hCh
     _ = D * P := by
       dsimp only [D]
-      ring
-
-theorem fifth_order_energy_pairing_bound_of_h3_action_bound
-    (g : SmoothRiemannianMetric I M)
-    (T Y : SmoothCcTensor g 0 2) {eta D : ℝ}
-    (heta : 0 < eta)
-    (hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1)
-    (hY : ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖ ≤
-      D *
-        (‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ +
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-            ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ +
-          ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ *
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
-            ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖)) :
-    2 * |tensorL2Inner (I := I) (M := M) g 0 2
-        (oneMinusConnLapSmooth (I := I) g 0 2
-          (oneMinusConnLapSmooth (I := I) g 0 2
-            (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
-        (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-      eta * ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ^ 2 +
-        8 * eta⁻¹ * D ^ 2 *
-          (‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 *
-              ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2) := by
-  let x : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
-  let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
-  let q : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
-  let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖
-  let P : ℝ := y + x * q + x * y * q
-  have hx : 0 ≤ x := norm_nonneg _
-  have hy : 0 ≤ y := norm_nonneg _
-  have hq : 0 ≤ q := norm_nonneg _
-  have hz : 0 ≤ z := norm_nonneg _
-  have hxone : x ≤ 1 := by simpa only [x] using hT2
-  have hyq : y ≤ q := by
-    dsimp only [y, q]
-    exact ccToHs_norm_mono (I := I) (M := M) g 2 (by norm_num) T
-  have hPsmall : P ≤ 2 * q + y * q := by
-    dsimp only [P]
-    have hxq : x * q ≤ q := by
-      simpa only [one_mul] using mul_le_mul_of_nonneg_right hxone hq
-    have hxyq : x * y * q ≤ y * q := by
-      have hxy : x * y ≤ y := by
-        simpa only [one_mul] using mul_le_mul_of_nonneg_right hxone hy
-      exact mul_le_mul_of_nonneg_right hxy hq
-    linarith
-  have hP2 : P ^ 2 ≤ 8 * (q ^ 2 + y ^ 2 * q ^ 2) := by
-    have hP0 : 0 ≤ P := by dsimp only [P]; positivity
-    have hs := pow_le_pow_left₀ hP0 hPsmall 2
-    nlinarith [hs, sq_nonneg (2 * q - y * q),
-      mul_nonneg (sq_nonneg y) (sq_nonneg q)]
-  have hpair := oneMinusConnLapSmooth_pair_h5_h3
-    (I := I) (M := M) g T Y
-  have hraw :
-      2 * |tensorL2Inner (I := I) (M := M) g 0 2
-          (oneMinusConnLapSmooth (I := I) g 0 2
-            (oneMinusConnLapSmooth (I := I) g 0 2
-              (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
-          (oneMinusConnLapSmooth (I := I) g 0 2 Y).toFun| ≤
-        2 * z * (D * P) := by
-    calc
-      _ ≤ 2 * (z *
-          ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖) :=
-        mul_le_mul_of_nonneg_left (by simpa only [z] using hpair) (by norm_num)
-      _ ≤ 2 * (z * (D * P)) := by
-        exact mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left (by simpa only [P, x, y, q] using hY) hz)
-          (by norm_num)
-      _ = 2 * z * (D * P) := by ring
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hDP2 : (D * P) ^ 2 ≤
-      8 * D ^ 2 * (q ^ 2 + y ^ 2 * q ^ 2) := by
-    calc
-      (D * P) ^ 2 = D ^ 2 * P ^ 2 := by ring
-      _ ≤ D ^ 2 * (8 * (q ^ 2 + y ^ 2 * q ^ 2)) :=
-        mul_le_mul_of_nonneg_left hP2 (sq_nonneg D)
-      _ = 8 * D ^ 2 * (q ^ 2 + y ^ 2 * q ^ 2) := by ring
-  have hyoung : 2 * z * (D * P) ≤
-      eta * z ^ 2 + eta⁻¹ * (D * P) ^ 2 := by
-    have hs := mul_nonneg hinv (sq_nonneg (eta * z - D * P))
-    have hexpand : eta⁻¹ * (eta * z - D * P) ^ 2 =
-        eta * z ^ 2 - 2 * z * (D * P) + eta⁻¹ * (D * P) ^ 2 := by
-      field_simp [ne_of_gt heta]
-      ring
-    rw [hexpand] at hs
-    linarith
-  calc
-    _ ≤ 2 * z * (D * P) := hraw
-    _ ≤ eta * z ^ 2 + eta⁻¹ * (D * P) ^ 2 := hyoung
-    _ ≤ eta * z ^ 2 +
-        eta⁻¹ * (8 * D ^ 2 * (q ^ 2 + y ^ 2 * q ^ 2)) :=
-      add_le_add le_rfl (mul_le_mul_of_nonneg_left hDP2 hinv)
-    _ = eta * ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ^ 2 +
-        8 * eta⁻¹ * D ^ 2 *
-          (‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2 +
-            ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 *
-              ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ^ 2) := by
-      dsimp only [z, y, q]
       ring
 
 theorem ricciDeTurck_remainder_pairing_h5_uniform_bound
@@ -688,24 +492,24 @@ theorem ricciDeTurck_remainder_pairing_h5_uniform_bound
                 ccTensorBilin (I := I) g T x u v =
                   ccTensorBilin (I := I) g T x v u)
               {delta : ℝ}, delta ≤ delta2 → 0 ≤ delta →
-              ∀ (hdelta : gFibreOpBound (I := I) (M := M) g
+              ∀ (hdelta : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                   (ccTensorBilinSymm (I := I) g T) delta)
-                (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+                (hdeltaZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
                   (ccTensorBilinSymm (I := I) g
                     (0 : SmoothCcTensor g 0 2)) delta)
                 {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
               ∀ {R : ℝ}, 0 ≤ R → R ≤ R2 →
               ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
               let gs := metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s
-              let R0 := rhsDecomposition0 (I := I) (M := M) g gBase T
+              let R0 := Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.rhsDecomposition0 (I := I) (M := M) g gBase T
                 hdelta hdeltaZ s
               let K0 := metricPrincipalDefectCurvCoeff (I := I) g g
               let LT := oneMinusConnLapSmooth (I := I) g 0 2 T
               let HT := iteratedCovGrad (I := I) g 0 2 2 T
               let HLT := iteratedCovGrad (I := I) g 0 2 2 LT
               let Q : SmoothCcTensor g 0 2 → SmoothCcTensor g 2 2 := fun U =>
-                ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-                  ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps s
+                Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
+                  Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.ricciDecompositionPairedPermutations Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionQ Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.lieDecompositionEps s
               let Z := operatorFieldApply (I := I) (M := M) g 2 2 (Q T) T
               let Cross :=
                 operatorFieldApply (I := I) (M := M) g 2 2 (Q LT) T +
@@ -726,7 +530,7 @@ theorem ricciDeTurck_remainder_pairing_h5_uniform_bound
                     operatorFieldApply (I := I) (M := M) g 4 2 C HLT) - Z
               let V := oneMinusConnLapSmooth (I := I) g 0 2
                 (oneMinusConnLapSmooth (I := I) g 0 2 LT)
-              2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
+              2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
                     (J + Cross).toFun| ≤
                 eta * ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ^ 2 +
                   G *
@@ -756,7 +560,7 @@ theorem ricciDeTurck_remainder_pairing_h5_uniform_bound
   intro T hTsymm delta hdelta_le hdelta0 hdelta hdeltaZ s hs
     R hR hRle hT2
   let A : SmoothCcTensor g 2 2 :=
-    RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.pathIntegrand (I := I) (M := M)
         g gBase T hdelta hdeltaZ s +
       metricPrincipalDefectCurvCoeff (I := I) g g
   let Y : SmoothCcTensor g 0 2 :=
@@ -767,11 +571,11 @@ theorem ricciDeTurck_remainder_pairing_h5_uniform_bound
   have hRone : R ≤ 1 := hRle.trans hR2one
   have hY := hcarrier T hTsymm hdelta_third hdelta0
     hdelta hdeltaZ hs hRone hT2
-  have hpair := fifth_order_energy_pairing_bound_of_h3_action_bound
+  have hpair := DifferentialGeometry.Analysis.Estimates.fifth_order_energy_pairing_bound_of_h3_action_bound
     (I := I) (M := M) g T Y (eta := e) he (hT2.trans hRone) (by
       simpa only [A, Y] using hY)
   have hpair' :
-      2 * |tensorL2Inner (I := I) (M := M) g 0 2
+      2 * |Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
           (oneMinusConnLapSmooth (I := I) g 0 2
             (oneMinusConnLapSmooth (I := I) g 0 2
               (oneMinusConnLapSmooth (I := I) g 0 2 T))).toFun
@@ -798,6 +602,6 @@ theorem ricciDeTurck_remainder_pairing_h5_uniform_bound
       dsimp only [G]
       nlinarith [mul_nonneg hGc hy4]
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing
 
 end

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Moise352Producer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionReconstruction
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionReconstruction
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Manifold
+
+public section
 
 set_option autoImplicit false
 
@@ -17,10 +19,10 @@ theorem smooth_poincare_conjecture
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [T2Space M] [CompactSpace M] [SimplyConnectedSpace M] :
     Nonempty (M ≃ₘ⟮𝓡 3, 𝓡 3⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := by
-  obtain ⟨g⟩ := Geometry.nonempty_smoothRiemannianMetric (I := 𝓡 3) (M := M)
+  obtain ⟨g⟩ := Geometry.nonempty_contMDiffRiemannianMetric_of_sigmaCompact (I := 𝓡 3) (M := M)
   obtain ⟨o⟩ := Manifold.exists_manifoldOrientation_of_simply_connected
     (E := EuclideanSpace ℝ (Fin 3)) (M := M) (n := 3) (by simp)
-  obtain ⟨W⟩ := PDE.RicciFlow.Surgery.exists_poincare_controlled_extinction
+  obtain ⟨W⟩ := DifferentialGeometry.RicciFlow.Surgery.exists_poincare_controlled_extinction
     { Carrier := M, orientation := o } g
   exact W.nonempty_diffeomorph_sphere
 

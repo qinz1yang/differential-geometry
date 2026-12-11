@@ -1,38 +1,139 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+module
 
-/-!
-# The pants with one filled hole as a regular sublevel set
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Algebra.Order.Star.Int
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-Chapter 6, packet K06c, second part. A `ConeFilling` is `p ≥ 1` with integers `q, a, b`,
-`p b - a q = 1`. In `PlaneLift × S¹` with coordinates `(z, w)` the base point is
-`conePoint (z, w) = 3/2 + (z/3)^p w^(-a) / 2`, constant along the circle action
-`λ (z, w) = (λ^a z, λ^p w)`; the fibre `z = 0` is the cone fibre over `3/2`. The carrier
-`filledCarrier` is the regular sublevel set `filledFunction (conePoint x) ≤ 0`, where
-`filledFunction` cuts out the disc of radius `3` minus the hole about `-3/2`, so its preimage is the
-pants with the hole about `3/2` filled. The value `0` is regular because `conePoint` is a
-submersion off `z = 0` (`filledFunction_conePoint_regular`).
-
-The lift `coneLift (ζ, λ) = (seamRadius p (4 ‖ζ - 3/2‖ - 2) T₁, T₂)`,
-`T = linearTorusMap !![b, a; q, p] (unit (ζ - 3/2), λ)`, and the chart
-`coneChart (z, w) = (conePoint (z, w), (linearTorusMap !![p, -a; -q, b] (unit z, w)).2)` are
-inverse (`coneLiftPartialDiffeomorph`, from `ζ ≠ 3/2` to `z ≠ 0`), and `conePoint ∘ coneLift` is the
-first projection. The fold `filledFold` is `coneLift` on the pants `productSet 3` and the
-inclusion on the solid torus `solidSet = {‖z‖ ≤ 3}`; it is smooth with bijective differential,
-and the cut carrier `filledCutCarrier = productSet 3 ⊕ solidSet` is oriented by pulling back the
-orientation of the filled carrier along it.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure ConeFilling where
   p : ℕ
@@ -81,7 +182,7 @@ theorem contMDiff_conePoint : ContMDiff PlaneCircleModel 𝓘(ℝ, ℂ) ∞ c.co
   have h1 : ContMDiff PlaneCircleModel 𝓘(ℝ, ℂ × ℂ) ∞
       (fun x : PlaneLift.{u} × Circle => (x.1.down, ((x.2 ^ (-c.a) : Circle) : ℂ))) :=
     (contMDiff_planeLift_down.comp contMDiff_fst).prodMk_space
-      (contMDiff_circle_coe.comp ((contMDiff_circle_zpow _).comp contMDiff_snd))
+      (contMDiff_circle_coe.comp ((Circle.contMDiff_zpow _).comp contMDiff_snd))
   have hf : ContDiff ℝ ∞ (fun y : ℂ × ℂ => y.1) := contDiff_fst
   have hs : ContDiff ℝ ∞ (fun y : ℂ × ℂ => y.2) := contDiff_snd
   have h2 : ContDiff ℝ ∞ (fun y : ℂ × ℂ => (y.1 / 3) ^ c.p) := (hf.div_const _).pow c.p
@@ -262,13 +363,13 @@ theorem contDiff_filledFunction : ContDiff ℝ ∞ filledFunction :=
 
 theorem norm_add_three_halves_ge (ζ : ℂ) :
     3 - ‖ζ - ((3 / 2 : ℝ) : ℂ)‖ ≤ ‖ζ - ((-(3 / 2) : ℝ) : ℂ)‖ := by
-  have := le_norm_sub_planarCenter ζ (3 / 2) (-(3 / 2))
+  have := DifferentialGeometry.Analysis.Complex.abs_sub_sub_norm_le_norm_sub ζ (3 / 2) (-(3 / 2))
   rw [show |(3 / 2 : ℝ) - -(3 / 2)| = 3 by norm_num] at this
   linarith
 
 theorem filledFunction_nonpos_iff (ζ : ℂ) :
     filledFunction ζ ≤ 0 ↔ ‖ζ‖ ≤ 3 ∧ 1 / 2 ≤ ‖ζ - ((-(3 / 2) : ℝ) : ℂ)‖ := by
-  have hc := norm_sub_real_bounds ζ (-(3 / 2))
+  have hc := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds ζ (-(3 / 2))
   rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hc
   have h0 := norm_nonneg ζ
   have hc0 := norm_nonneg (ζ - ((-(3 / 2) : ℝ) : ℂ))
@@ -291,7 +392,7 @@ theorem filledFunction_nonpos_iff (ζ : ℂ) :
 
 theorem filledFunction_neg_of_near {ζ : ℂ} (h : ‖ζ - ((3 / 2 : ℝ) : ℂ)‖ < 1) :
     filledFunction ζ < 0 := by
-  have hb := norm_sub_real_bounds ζ (3 / 2)
+  have hb := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds ζ (3 / 2)
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hb
   have h2 := norm_add_three_halves_ge ζ
   have h0 := norm_nonneg ζ
@@ -307,7 +408,7 @@ theorem filledFunction_regular {ζ : ℂ} (hz : filledFunction ζ = 0) :
     fderiv ℝ filledFunction ζ ≠ 0 := by
   have hd (c : ℂ) (ρ : ℝ) : DifferentiableAt ℝ (sqDist c ρ) ζ :=
     (contDiff_sqDist c ρ).differentiable (by simp) ζ
-  have hc := norm_sub_real_bounds ζ (-(3 / 2))
+  have hc := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds ζ (-(3 / 2))
   rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hc
   have h0 := norm_nonneg ζ
   have hc0 := norm_nonneg (ζ - ((-(3 / 2) : ℝ) : ℂ))
@@ -327,7 +428,7 @@ theorem filledFunction_regular {ζ : ℂ} (hz : filledFunction ζ = 0) :
     simp only [sqDist, sub_zero]
     nlinarith
 
-theorem comp_mul_ne_zero {L : ℂ →L[ℝ] ℝ} (hL : L ≠ 0) {d : ℂ} (hd : d ≠ 0) :
+private theorem comp_mul_ne_zero {L : ℂ →L[ℝ] ℝ} (hL : L ≠ 0) {d : ℂ} (hd : d ≠ 0) :
     L.comp (((1 : ℂ →L[ℂ] ℂ).smulRight d).restrictScalars ℝ) ≠ 0 := by
   intro h
   apply hL
@@ -352,7 +453,7 @@ theorem filledFunction_conePoint_regular (x : PlaneLift.{u} × Circle)
   have hG : ContMDiff PlaneCircleModel 𝓘(ℝ, ℝ) ∞
       (fun x : PlaneLift.{u} × Circle => filledFunction (c.conePoint x)) :=
     contDiff_filledFunction.contMDiff.comp c.contMDiff_conePoint
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
+  refine DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
     (s := fun w : ℂ => ((ULift.up w : PlaneLift.{u}), x.2)) (y := x.1.down)
     (hG.mdifferentiableAt (by simp))
     ((contMDiff_planeLift_up.prodMk contMDiff_const).mdifferentiableAt (by simp)) ?_
@@ -385,7 +486,7 @@ theorem contMDiff_filledFunction_conePoint : ContMDiff PlaneCircleModel 𝓘(ℝ
   contDiff_filledFunction.contMDiff.comp c.contMDiff_conePoint
 
 def filledAtlas : SmoothBoundaryAtlas PlaneCircleModel 3 c.filledSet.{u} :=
-  SmoothBoundaryAtlas.regularSublevel PlaneCircleModel (n := 2) finrank_planeCircleModel
+  SmoothBoundaryAtlas.regularSublevel PlaneCircleModel (n := 2) EuclideanSpace.finrank_complex_prod_euclideanOne
     c.contMDiff_filledFunction_conePoint.{u} 0 c.filledFunction_conePoint_regular
 
 instance : ChartedSpace (EuclideanHalfSpace 3) c.filledSet.{u} := c.filledAtlas.toChartedSpace
@@ -395,13 +496,13 @@ instance : IsManifold (𝓡∂ 3) ∞ c.filledSet.{u} := c.filledAtlas.isManifol
 theorem filledSet_isBoundaryPoint_iff (y : c.filledSet.{u}) :
     (𝓡∂ 3).IsBoundaryPoint y ↔ filledFunction (c.conePoint y.val) = 0 :=
   SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff PlaneCircleModel (n := 2)
-    finrank_planeCircleModel c.contMDiff_filledFunction_conePoint 0
+    EuclideanSpace.finrank_complex_prod_euclideanOne c.contMDiff_filledFunction_conePoint 0
     c.filledFunction_conePoint_regular y
 
 theorem filledSet_isInteriorPoint_iff (y : c.filledSet.{u}) :
     (𝓡∂ 3).IsInteriorPoint y ↔ filledFunction (c.conePoint y.val) < 0 :=
   SmoothBoundaryAtlas.regularSublevel_isInteriorPoint_iff PlaneCircleModel (n := 2)
-    finrank_planeCircleModel c.contMDiff_filledFunction_conePoint 0
+    EuclideanSpace.finrank_complex_prod_euclideanOne c.contMDiff_filledFunction_conePoint 0
     c.filledFunction_conePoint_regular y
 
 theorem norm_le_of_mem_filledSet {x : PlaneLift.{u} × Circle} (hx : x ∈ c.filledSet) :
@@ -477,33 +578,10 @@ theorem contMDiff_solidFold : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ c.solidFold.
 theorem contMDiff_filledFold : ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ c.filledFold.{u} :=
   ContMDiff.sumElim c.contMDiff_productFold c.contMDiff_solidFold
 
-theorem bijective_mfderiv_of_comp {E H M F G N E' H' M' : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
-    [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
-    {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    {K : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
-    {f : M → N} {g : N → M'} {x : M} (hg : MDifferentiableAt J K g (f x))
-    (hf : MDifferentiableAt I J f x) (hgb : Bijective (mfderiv J K g (f x)))
-    (hb : Bijective (mfderiv I K (g ∘ f) x)) : Bijective (mfderiv I J f x) := by
-  rw [mfderiv_comp x hg hf, ContinuousLinearMap.coe_comp] at hb
-  refine ⟨hb.injective.of_comp, fun y => ?_⟩
-  obtain ⟨v, hv⟩ := hb.surjective (mfderiv J K g (f x) y)
-  exact ⟨v, hgb.injective hv⟩
-
-theorem bijective_mfderiv_of_isLocalDiffeomorphAt {E H M F G N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
-    [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
-    {J : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]
-    {f : M → N} {x : M} (h : IsLocalDiffeomorphAt I J ∞ f x) :
-    Bijective (mfderiv I J f x) := by
-  rw [← h.mfderivToContinuousLinearEquiv_coe (by simp)]
-  exact (h.mfderivToContinuousLinearEquiv (by simp)).bijective
-
 theorem mfderiv_productFold_bijective (x : productSet.{u} 3) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) c.productFold x) := by
   have hx := ne_three_halves_of_mem_productSet x
-  refine bijective_mfderiv_of_comp (g := Subtype.val) (K := PlaneCircleModel)
+  refine DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_comp (g := Subtype.val) (K := PlaneCircleModel)
     (c.filledAtlas.contMDiff_subtype_val.mdifferentiableAt (by simp))
     (c.contMDiff_productFold.mdifferentiableAt (by simp))
     (c.filledAtlas.mfderiv_subtypeVal_bijective _) ?_
@@ -514,12 +592,12 @@ theorem mfderiv_productFold_bijective (x : productSet.{u} 3) :
   change Bijective (mfderiv (𝓡∂ 3) PlaneCircleModel (c.coneLift ∘ Subtype.val) x)
   rw [mfderiv_comp x hlift hval, ContinuousLinearMap.coe_comp]
   refine Bijective.comp ?_ ((productAtlas.{u} 3).mfderiv_subtypeVal_bijective x)
-  exact bijective_mfderiv_of_isLocalDiffeomorphAt
+  exact DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv
     (c.coneLiftPartialDiffeomorph.isLocalDiffeomorphAt PlaneCircleModel PlaneCircleModel ∞ hx)
 
 theorem mfderiv_solidFold_bijective (x : solidSet.{u}) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡∂ 3) c.solidFold x) :=
-  bijective_mfderiv_of_comp (g := Subtype.val) (K := PlaneCircleModel)
+  DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_comp (g := Subtype.val) (K := PlaneCircleModel)
     (c.filledAtlas.contMDiff_subtype_val.mdifferentiableAt (by simp))
     (c.contMDiff_solidFold.mdifferentiableAt (by simp))
     (c.filledAtlas.mfderiv_subtypeVal_bijective _) (solidAtlas.mfderiv_subtypeVal_bijective x)
@@ -573,4 +651,4 @@ abbrev filledCutCarrier : CompactCarrier.{u} where
 
 end ConeFilling
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

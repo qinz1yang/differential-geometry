@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativePush
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
+public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+
+public section
 
 open Set
 

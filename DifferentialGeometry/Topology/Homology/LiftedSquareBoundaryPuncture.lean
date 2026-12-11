@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.SquareBoundaryPunctured
+module
+
+public import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
+public import DifferentialGeometry.Topology.Homology.SquareBoundaryPunctured
+
+@[expose] public section
 
 noncomputable section
 

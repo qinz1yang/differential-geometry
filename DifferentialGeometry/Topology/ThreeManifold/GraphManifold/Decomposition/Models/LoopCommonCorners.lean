@@ -1,0 +1,170 @@
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCapGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleDefining
+
+public section
+
+set_option autoImplicit false
+noncomputable section
+open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+open scoped EuclideanSpace
+
+theorem loopHandleBall_common_time (z : loopCircleBase)
+    (hh : loopHandleDefining z = 0) (hb : loopBallDefining z = 0) :
+    0 ≤ (loopHandleChart.symm (loopCircleSection z)).2 ∧
+    (loopHandleChart.symm (loopCircleSection z)).2 ≤ 1 := by
+  let x := loopHandleChart.symm (loopCircleSection z)
+  have hbd := loopHandleDefining_zero_bounds hh
+  have ht := (loopHandleDefining_zero.mp hh).1
+  have hxv : loopHandleChart x = loopCircleSection z := loopHandleChart.right_inv ht
+  have hd : loopHandleChart x ∈ loopCircleDomain := by
+    rw [hxv]
+    exact loopCircleSection_domain z
+  have hzproj : loopCircleProjection ⟨loopHandleChart x, hd⟩ = z := by
+    have he : (⟨loopHandleChart x, hd⟩ : loopCircleDomain) =
+        ⟨loopCircleSection z, loopCircleSection_domain z⟩ := Subtype.ext hxv
+    rw [he, loopCircleSection_projection]
+  constructor
+  · by_contra hn
+    have hdf : loopHandleChart (neckFlip false x) ∈ loopCircleDomain := by
+      rw [neckFlip_false]
+      exact hd
+    have hg := loopCapGhost_ballDefining false hbd.1 ⟨hbd.2.1,lt_of_not_ge hn⟩ hdf
+    have he : (⟨loopHandleChart (neckFlip false x), hdf⟩ : loopCircleDomain) =
+        ⟨loopHandleChart x, hd⟩ := Subtype.ext (by
+          change loopHandleChart (neckFlip false x) = loopHandleChart x
+          rw [neckFlip_false])
+    rw [he,hzproj, hb] at hg
+    exact lt_irrefl _ hg
+  · by_contra hn
+    let q : ModelSpace := (x.1, 1 - x.2)
+    have heq : neckFlip true q = x := by
+      rw [neckFlip_true]
+      apply Prod.ext
+      · rfl
+      · change 1 - (1 - x.2) = x.2
+        ring
+    have hdq : loopHandleChart (neckFlip true q) ∈ loopCircleDomain := by
+      rw [heq]
+      exact hd
+    have hqt : -3 / 16 < q.2 ∧ q.2 < 0 := by
+      dsimp only [q]
+      constructor <;> linarith only [hn, hbd.2.2]
+    have hg := loopCapGhost_ballDefining true (show ‖q.1‖ ≤ 1 from hbd.1) hqt hdq
+    have he : (⟨loopHandleChart (neckFlip true q), hdq⟩ : loopCircleDomain) =
+        ⟨loopHandleChart x, hd⟩ := Subtype.ext (congrArg loopHandleChart heq)
+    rw [he,hzproj, hb] at hg
+    exact lt_irrefl _ hg
+
+theorem loopHandleBall_common_radius (z : loopCircleBase)
+    (hh : loopHandleDefining z = 0) (hb : loopBallDefining z = 0) :
+    ‖(loopHandleChart.symm (loopCircleSection z)).1‖ = 1 := by
+  have ht := loopHandleBall_common_time z hh hb
+  have hs := (loopHandleDefining_zero_bounds hh).1
+  have hg := (loopHandleDefining_zero.mp hh).2
+  rw [loopHandleProfile_middle (hs.trans (by norm_num : (1 : ℝ) ≤ 9 / 8))
+    ⟨(by norm_num : (-1 / 8 : ℝ) ≤ 0).trans ht.1,
+      ht.2.trans (by norm_num : (1 : ℝ) ≤ 9 / 8)⟩] at hg
+  linarith only [hg, hs]
+
+theorem loopHandleBall_common_ranges (z : loopCircleBase)
+    (hh : loopHandleDefining z = 0) (hb : loopBallDefining z = 0) : loopCircleSection z ∈
+    Set.range (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map ∩
+    Set.range (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map := by
+  have hht := (loopHandleDefining_zero.mp hh).1
+  have hhn := (loopHandleDefining_zero_bounds hh).1
+  have htime := loopHandleBall_common_time z hh hb
+  let y := loopHandleChart.symm (loopCircleSection z)
+  let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨y.1, hhn⟩,⟨y.2, htime⟩)
+  have hhv : loopHandleChart y = loopCircleSection z := loopHandleChart.right_inv hht
+  have hhtmap := loopHandleChart_handle yh
+  have hbt := (loopBallDefining_zero.mp hb).1
+  have hbn := (loopBallDefining_zero.mp hb).2
+  let x := loopBallChart.symm (loopCircleSection z)
+  let xb : ClosedCell 3 := ⟨x, hbn.le⟩
+  have hbv : loopBallChart x = loopCircleSection z := loopBallChart.right_inv hbt
+  have hbtmap := loopBallChart_ball xb
+  exact ⟨⟨yh, hhtmap.symm.trans hhv⟩,⟨xb, hbtmap.symm.trans hbv⟩⟩
+
+theorem loopHandleBall_common_end (z : loopCircleBase)
+    (hh : loopHandleDefining z = 0) (hb : loopBallDefining z = 0) :
+    ∃ b : Bool, (loopHandleChart.symm (loopCircleSection z)).2 = (iccEnd b).val := by
+  let k : Fin standardLoopBallHandleCycle.len := ⟨0, standardLoopBallHandleCycle.len_pos⟩
+  have hi := loopHandleBall_common_ranges z hh hb
+  change loopCircleSection z ∈ Set.range (standardLoopBallHandleCycle.handle k).map ∩
+    Set.range (standardLoopBallHandleCycle.ball k).map at hi
+  rw [standardLoopBallHandleCycle.handle_ball_inter k k] at hi
+  have he : ∃ b : Bool, loopCircleSection z ∈ (standardLoopBallHandleCycle.handle k).endDisk b := by
+    rcases hi with hstart | hend
+    · refine ⟨false, ?_⟩
+      split_ifs at hstart with hcond
+      · exact hstart
+      · exact False.elim hstart
+    · refine ⟨true, ?_⟩
+      split_ifs at hend with hcond
+      · exact hend
+      · exact False.elim hend
+  obtain ⟨b, he⟩ := he
+  change ∃ w : ClosedCell 2, (standardLoopBallHandleCycle.handle k).map (w, iccEnd b) =
+    loopCircleSection z at he
+  obtain ⟨w, hw⟩ := he
+  have ht := (loopHandleDefining_zero.mp hh).1
+  have hn := (loopHandleDefining_zero_bounds hh).1
+  have htime := loopHandleBall_common_time z hh hb
+  let y := loopHandleChart.symm (loopCircleSection z)
+  let yh : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨y.1, hn⟩,⟨y.2, htime⟩)
+  have hyv : loopHandleChart y = loopCircleSection z := loopHandleChart.right_inv ht
+  have hym : (standardLoopBallHandleCycle.handle k).map yh = loopCircleSection z :=
+    (loopHandleChart_handle yh).symm.trans hyv
+  have hyeq := (standardLoopBallHandleCycle.handle k).injective (hym.trans hw.symm)
+  have hval := congrArg (fun v : ClosedCell 2 × Set.Icc (0 : ℝ) 1 => v.2.val) hyeq
+  exact ⟨b, hval⟩
+
+theorem loopHandleBall_common_center (z : loopCircleBase)
+    (hh : loopHandleDefining z = 0) (hb : loopBallDefining z = 0) :
+    ∃ b : Bool, z = loopBaseCorner b (0, 0) := by
+  obtain ⟨b, htime⟩ := loopHandleBall_common_end z hh hb
+  have hrad := loopHandleBall_common_radius z hh hb
+  have ht := (loopHandleDefining_zero.mp hh).1
+  let y := loopHandleChart.symm (loopCircleSection z)
+  have hy : y ∈ loopHandleChart.source := loopHandleChart.symm.map_source ht
+  have hyv : loopHandleChart y = loopCircleSection z := loopHandleChart.right_inv ht
+  have hd : loopHandleChart y ∈ loopCircleDomain := by
+    rw [hyv]
+    exact loopCircleSection_domain z
+  have hzproj : loopCircleProjection ⟨loopHandleChart y, hd⟩ = z := by
+    have he : (⟨loopHandleChart y, hd⟩ : loopCircleDomain) =
+        ⟨loopCircleSection z, loopCircleSection_domain z⟩ := Subtype.ext hyv
+    rw [he, loopCircleSection_projection]
+  have hsec := loopHandleRotation_section hy hd
+  rw [hzproj] at hsec
+  have hradY : ‖y.1‖ = 1 := hrad
+  have htimeY : y.2 = (iccEnd b).val := htime
+  have heval : loopHandleRotation y 1 = neckFlip b (neckRim (1 / 16) ((1 : Circle),(0, 0))) := by
+    apply Prod.ext
+    · cases b <;> change ‖y.1‖ • planeOfCircle 1 = (1+(1 / 16 : ℝ)*0) • planeOfCircle 1
+      all_goals rw [hradY]; simp only [one_smul, mul_zero, add_zero]
+    · change y.2 = (neckFlip b (neckRim (1 / 16) ((1 : Circle),(0, 0)))).2
+      rw [htimeY]
+      cases b <;> norm_num [iccEnd, neckFlip_false, neckFlip_true, neckRim]
+  rw [heval] at hsec
+  have hzero : (0, 0) ∈ rimBox 2 := by constructor <;> norm_num
+  have hr : loopHandleChart (neckFlip b (neckRim (1 / 16) ((1 : Circle),(0, 0)))) =
+      standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b
+        (1, (0, 0)) := by
+    rw [← loopHandleChart_inverse_rim b 1 hzero]
+    exact loopHandleChart.right_inv (loopHandleChart_rim b 1 hzero)
+  have hpoint := hsec.trans hr
+  have he : (⟨loopCircleSection z, loopCircleSection_domain z⟩ : loopCircleDomain) =
+      ⟨standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (1,(0, 0)),
+        loopRegionRim_domain b 1 (0, 0) hzero⟩ := Subtype.ext hpoint
+  have hproj := congrArg loopCircleProjection he
+  rw [loopCircleSection_projection, loopRegionRim_projection b 1 (0, 0) hzero] at hproj
+  exact ⟨b, hproj⟩
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -1,20 +1,129 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspTruncation
-import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
-import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+module
 
-/-!
-The fixed height 200 cusp truncation has two actual boundary collars. Their tensor errors
-and compact torus diameters have a common positive bound, without a small bound claim.
--/
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspTruncation
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
+public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Bundle DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Tensor0SBundle
-open GC.Endpoint GC.Seifert GC.GraphManifold
+open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -28,23 +137,9 @@ def cuspBoundaryReflection : (productSet.{u} 2) ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯
 def cuspTruncationUpperCollar : CuspHalfSpace → (productSet.{u} 2) :=
   cuspBoundaryReflection.{u} ∘ cuspTruncationCollar.{u}
 
-private def cuspWindow : TopologicalSpace.Opens CuspHalfSpace :=
+def cuspWindow : TopologicalSpace.Opens CuspHalfSpace :=
   ⟨{p | p.2.val 0 < 150}, isOpen_lt
     (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd) continuous_const⟩
-
-local instance boundaryCircleHausdorff : T2Space Circle := inferInstance
-
-local instance boundaryTorusHausdorff : T2Space Torus :=
-  inferInstanceAs (T2Space (Circle × Circle))
-
-local instance boundaryHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
-  inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
-
-local instance cuspHalfSpaceHausdorff : T2Space CuspHalfSpace :=
-  inferInstanceAs (T2Space (Torus × EuclideanHalfSpace 1))
-
-local instance cuspWindowHausdorff : T2Space cuspWindow :=
-  inferInstanceAs (T2Space {p : CuspHalfSpace | p.2.val 0 < 150})
 
 private theorem lowerCollar_window_smooth :
     ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ cuspTruncationCollar.{u} cuspWindow := by
@@ -118,15 +213,6 @@ private theorem upperCollar_boundary_preimage {p : CuspHalfSpace} (hp : p ∈ cu
     (cuspTruncationCollar.{u} p)).isBoundaryPoint_iff (by simp)).symm.trans
       (standardCuspTruncation.{u}.boundary_preimage hp)
 
-private theorem truncationMap_smooth :
-    ContMDiff (𝓡∂ 3) halfCollarModel ∞ cuspTruncationMap.{u} := by
-  have ht : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞
-      (fun r : unitInterval => halfSpaceOneLift (200 * r.val)) :=
-    contMDiffOn_halfSpaceOneLift.comp_contMDiff
-      (contMDiff_const.mul contMDiff_subtypeVal_Icc)
-      (fun r => mul_nonneg (by norm_num) r.property.1)
-  exact (contMDiff_id.prodMap ht).comp torusMonodromyPolarDiffeomorph.{u}.contMDiff
-
 private theorem window_leftInverse {p : CuspHalfSpace} (hp : p ∈ cuspWindow) :
     cuspTruncationMap.{u} (cuspTruncationCollar.{u} p) = p := by
   have hm : p.2.val 0 / 200 ∈ Icc (0 : ℝ) 1 := by
@@ -154,7 +240,7 @@ private theorem lowerWindow_derivative (p : CuspHalfSpace) (hp : p ∈ cuspWindo
     filter_upwards [cuspWindow.isOpen.mem_nhds hp] with q hq
     exact window_leftInverse.{u} hq
   have hd := he.mfderiv_eq (I := halfCollarModel) (I' := halfCollarModel)
-  have hc := mfderiv_comp p (truncationMap_smooth.{u}.mdifferentiableAt (by simp))
+  have hc := mfderiv_comp p (cuspTruncationMap_smooth.{u}.mdifferentiableAt (by simp))
     ((lowerCollar_window_smooth.{u}.contMDiffAt
       (cuspWindow.isOpen.mem_nhds hp)).mdifferentiableAt (by simp))
   rw [mfderiv_id] at hd
@@ -195,7 +281,7 @@ private def upperWindowMetric : SmoothRiemannianMetric halfCollarModel cuspWindo
     (fun q : cuspWindow => cuspTruncationUpperCollar.{u} q.val)
     upperWindow_smooth.{u} upperWindow_immersion.{u}
 
-private def upperWindowTensor : Tensor0SField (I := halfCollarModel)
+private def upperWindowTensor : TensorField.Coordinates.Field.Tensor0SField (I := halfCollarModel)
     (M := cuspWindow) ∞ 2 :=
   metricTensorField upperWindowMetric.{u} -
     metricTensorField (standardHyperbolicCusp.metric.restrictOpen cuspWindow)
@@ -218,7 +304,7 @@ private theorem upperWindowTensor_error (q : cuspWindow) :
   exact congrArg (fun r : ℝ => r -
     standardHyperbolicCusp.metric.inner q.val (v 0) (v 1)) hI
 
-private def compactWindowMap (q : Torus × Icc (0 : ℝ) 100) : cuspWindow :=
+private def compactWindowMap (q : Topology.Torus × Icc (0 : ℝ) 100) : cuspWindow :=
   ⟨(q.1, halfSpaceOneLift q.2.val), by
     change max q.2.val 0 < 150
     rw [max_eq_left q.2.property.1]
@@ -244,19 +330,19 @@ private theorem compactWindow_contains (p : CuspHalfSpace) (hp : p ∈ cuspDomai
     exact max_eq_left p.2.property
 
 private theorem upperError_bound : ∃ C : ℝ, 0 < C ∧ ∀ p ∈ cuspDomain,
-    tensor0SFiberNorm standardHyperbolicCusp.metric p 2
+    DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.tensor0SFiberNorm standardHyperbolicCusp.metric p 2
       (cuspMetricError (W := annulusCircleCarrier.{u}) cuspTruncationMetric.{u}
         standardHyperbolicCusp cuspTruncationUpperCollar.{u} p) ≤ C := by
-  obtain ⟨C, hC, hb⟩ := DifferentialGeometry.Geometry.Tensor.exists_pos_bound_norm_on_compact
+  obtain ⟨C, hC, hb⟩ := DifferentialGeometry.Geometry.Metric.Tensor.exists_pos_bound_norm_on_compact
     (standardHyperbolicCusp.metric.restrictOpen cuspWindow) upperWindowTensor.{u}
     (isCompact_range compactWindowMap_continuous)
   refine ⟨C, hC, fun p hp => ?_⟩
   have hh := hb ⟨p, window_subset p hp⟩ (compactWindow_contains p hp)
-  rw [normSq0S_restrictOpen_apply, upperWindowTensor_error.{u}] at hh
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.normSq0S_restrictOpen_apply, upperWindowTensor_error.{u}] at hh
   exact hh
 
 private theorem upperCollar_boundary_image :
-    Set.range (fun t : Torus => cuspTruncationUpperCollar.{u} (t, halfZero)) =
+    Set.range (fun t : Topology.Torus => cuspTruncationUpperCollar.{u} (t, halfZero)) =
       torusMonodromyEnd.{u} 1 := by
   have h10 : torusMonodromyIntervalReflection 1 = 0 := by
     apply Subtype.ext
@@ -300,7 +386,7 @@ theorem exists_cuspTruncationUpperCollar : ∃ C : ℝ, 0 < C ∧ Nonempty
   subst k
   exact hb p hp
 
-private def endParam (a : unitInterval) : C(Torus, productSet.{u} 2) where
+private def endParam (a : unitInterval) : C(Topology.Torus, productSet.{u} 2) where
   toFun t := (torusMonodromyEndParam.{u} a t).val
   continuous_toFun := continuous_subtype_val.comp (torusMonodromyEndParam.{u} a).continuous
 
@@ -360,7 +446,7 @@ private theorem components_disjoint : Pairwise
 
 theorem cuspTruncationBoundaryComponent_cover :
     ⋃ i, cuspTruncationBoundaryComponent.{u} i = (𝓡∂ 3).boundary (productSet.{u} 2) := by
-  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Torus ∞)]
+  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Topology.Torus ∞)]
   change (⋃ i, cuspTruncationBoundaryComponent.{u} i) =
     ⋃ i : Fin 1, (torusMonodromyEnd.{u} 1 ∪ torusMonodromyEnd.{u} 0)
   ext x
@@ -406,22 +492,18 @@ theorem cuspTruncationUpperCollar_polar (p : CuspHalfSpace) (hp : p ∈ cuspDoma
   have hm : p.2.val 0 / 200 ∈ Icc (0 : ℝ) 1 := by
     change p.2.val 0 < 100 at hp
     exact ⟨div_nonneg p.2.property (by norm_num), by linarith⟩
-  change (torusMonodromyPolarDiffeomorph.{u}
-    (cuspBoundaryReflection.{u} (cuspTruncationCollar.{u} p))).1 = p.1 ∧
-    (torusMonodromyPolarDiffeomorph.{u}
-      (cuspBoundaryReflection.{u} (cuspTruncationCollar.{u} p))).2.val = 1 - p.2.val 0 / 200
-  simp only [reflection_polar]
-  change (torusMonodromyCylinderReflection
-    (torusMonodromyPolarDiffeomorph.{u} (torusMonodromyPolarDiffeomorph.{u}.symm
-      (p.1, Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200))))).1 = p.1 ∧
-    (torusMonodromyCylinderReflection
-      (torusMonodromyPolarDiffeomorph.{u} (torusMonodromyPolarDiffeomorph.{u}.symm
-        (p.1, Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200))))).2.val = 1 - p.2.val 0 / 200
-  rw [Diffeomorph.apply_symm_apply]
-  change p.1 = p.1 ∧ 1 - (Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200)).val =
-    1 - p.2.val 0 / 200
-  rw [Set.projIcc_of_mem (by norm_num) hm]
-  exact ⟨rfl, rfl⟩
+  let q : Topology.Torus × unitInterval :=
+    (p.1, Set.projIcc 0 1 (by norm_num) (p.2.val 0 / 200))
+  have hL : torusMonodromyPolarDiffeomorph.{u} (cuspTruncationCollar.{u} p) = q :=
+    torusMonodromyPolarDiffeomorph.{u}.apply_symm_apply q
+  have hU : torusMonodromyPolarDiffeomorph.{u} (cuspTruncationUpperCollar.{u} p) =
+      torusMonodromyCylinderReflection q :=
+    (reflection_polar.{u} (cuspTruncationCollar.{u} p)).trans
+      (congrArg torusMonodromyCylinderReflection hL)
+  have hq : q.2.val = p.2.val 0 / 200 :=
+    congrArg Subtype.val (Set.projIcc_of_mem (by norm_num) hm)
+  exact ⟨congrArg Prod.fst hU,
+    (congrArg (fun x : Topology.Torus × unitInterval => x.2.val) hU).trans
+      (congrArg (fun r : ℝ => 1 - r) hq)⟩
 
 end DifferentialGeometry.Geometry.Collapse
-

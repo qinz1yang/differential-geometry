@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
-import DifferentialGeometry.Analysis.Integration.Lp.MovingBall
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Integration.Lp.MovingBall
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
+
+public section
 
 noncomputable section
 
@@ -29,7 +33,7 @@ private theorem sum_integral_quadratic_lp_columns_eq
   let μ := volume.restrict (Metric.closedBall (0 : ℂ) b)
   have hrestrict : μ.restrict (Metric.closedBall (0 : ℂ) ρ) =
       volume.restrict (Metric.closedBall (0 : ℂ) ρ) :=
-    Measure.restrict_restrict_of_subset (Metric.closedBall_subset_closedBall hρb)
+    Measure.restrict_restrict_of_subset (_root_.Metric.closedBall_subset_closedBall hρb)
   have hbil (j : Fin 2) : Integrable (fun z => A z (G j z) (G j z)) μ :=
     integrable_bilinear_of_apply_aestronglyMeasurable A
       (fun x y => (hA.apply_continuousLinearMap x).apply_continuousLinearMap y)
@@ -75,7 +79,7 @@ theorem exists_pullback_quadratic_weak_limit_comparison
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
     {γ : freeLoop M} (τ : ℕ → C(loopCircle, loopCircle))
-    (hτ : ∀ n, IsWeaklyMonotoneOnce (τ n))
+    (hτ : ∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ n))
     (u v : ℕ → ℂ → F) (Ku Kv : ℕ → ℝ≥0)
     (hu : ∀ n, LipschitzWith (Ku n) (u n)) (hv : ∀ n, LipschitzWith (Kv n) (v n))
     {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb1 : b ≤ 1)
@@ -131,7 +135,7 @@ theorem exists_pullback_quadratic_weak_limit_comparison
     hnorm.comp_continuousOn (hAc.mono hΦU)
   obtain ⟨C, hC⟩ := ((isCompact_range hΦ).image_of_continuousOn hnormA).bddAbove
   have huKb (n : ℕ) : MapsTo (u n) (Metric.closedBall (0 : ℂ) b) (range Φ) :=
-    (huK n).mono_left (Metric.closedBall_subset_closedBall hb1)
+    (huK n).mono_left (_root_.Metric.closedBall_subset_closedBall hb1)
   have hAu (n : ℕ) : AEStronglyMeasurable (fun z => A (u n z)) μ :=
     (hAc.comp (hu n).continuous.continuousOn (fun z hz => hΦU (huKb n hz))).aestronglyMeasurable
       measurableSet_closedBall
@@ -194,7 +198,7 @@ theorem exists_pullback_quadratic_weak_limit_comparison
     (fun n => 2 * ε (σ n)) (by simpa using (hε.comp hσlim).const_mul 2) hcomp
   have hrestrict : μ.restrict (Metric.closedBall (0 : ℂ) ρ₀) =
       volume.restrict (Metric.closedBall (0 : ℂ) ρ₀) :=
-    Measure.restrict_restrict_of_subset (Metric.closedBall_subset_closedBall hρ₀.2)
+    Measure.restrict_restrict_of_subset (_root_.Metric.closedBall_subset_closedBall hρ₀.2)
   simpa only [hrestrict, A] using hout
 
 end DifferentialGeometry.Geometry

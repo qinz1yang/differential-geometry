@@ -1,11 +1,24 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
 
-namespace DifferentialGeometry.Integral.Measure
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.MeasureTheory.Measure.AEMeasurable
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
 
-open Manifold Set MeasureTheory
-open scoped Manifold ContDiff ENNReal
+@[expose] public section
+
+namespace DifferentialGeometry.Analysis.Integration.Measure
+
+open _root_.Manifold Set MeasureTheory
+open scoped _root_.Manifold ContDiff ENNReal
 
 noncomputable section
 
@@ -13,9 +26,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance (U : TopologicalSpace.Opens M) : MeasurableSpace U := borel U
+local instance borelMeasurableSpaceOpens
+    (U : TopologicalSpace.Opens M) : MeasurableSpace U := borel U
 private local instance (U : TopologicalSpace.Opens M) : BorelSpace U := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
@@ -39,13 +53,13 @@ theorem map_riemannianVolumeMeasure_restrictOpen
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) :
     letI : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
     Measure.map (Subtype.val : U → M)
-      (riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U)) =
-      (riemannianVolumeMeasure (I := I) (M := M) g).restrict U := by
+      (Riemannian.riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U)) =
+      (Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict U := by
   classical
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   by_cases hU : Nonempty U
   · let Φ := openSubtypePartialDiffeomorphOne (I := I) U hU
     have hm : ∀ x ∈ Φ.source, ∀ v w, (g.restrictOpen U).inner x v w =
@@ -59,15 +73,15 @@ theorem map_riemannianVolumeMeasure_restrictOpen
     have hs : Φ.source = Set.univ := rfl
     have ht : Φ.target = U := by simp [Φ, openSubtypePartialDiffeomorphOne]
     rw [hs, Measure.restrict_univ, ht] at hv
-    have hi : AEMeasurable Φ.symm ((riemannianVolumeMeasure (I := I) (M := M) g).restrict U) := by
+    have hi : AEMeasurable Φ.symm ((Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict U) := by
       have hi' : AEMeasurable Φ.symm
-          ((riemannianVolumeMeasure (I := I) (M := M) g).restrict Φ.target) :=
+          ((Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict Φ.target) :=
         Φ.contMDiffOn_invFun.continuousOn.aemeasurable Φ.open_target.measurableSet
       rwa [ht] at hi'
     rw [hv, AEMeasurable.map_map_of_aemeasurable
       continuous_subtype_val.measurable.aemeasurable hi]
     calc
-      _ = Measure.map id ((riemannianVolumeMeasure (I := I) (M := M) g).restrict U) := by
+      _ = Measure.map id ((Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict U) := by
         apply Measure.map_congr
         filter_upwards [ae_restrict_mem U.isOpen.measurableSet] with y hy
         exact Φ.toPartialEquiv.right_inv (by simpa only [ht] using hy)
@@ -76,12 +90,12 @@ theorem map_riemannianVolumeMeasure_restrictOpen
     have hUe : (U : Set M) = ∅ := by
       ext x
       exact ⟨fun hx => isEmptyElim (⟨x, hx⟩ : U), fun hx => hx.elim⟩
-    have hz : riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) = 0 :=
+    have hz : Riemannian.riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) = 0 :=
       Subsingleton.elim _ _
     rw [hz, Measure.map_zero]
-    exact (show (riemannianVolumeMeasure (I := I) (M := M) g).restrict U = 0 by
+    exact (show (Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict U = 0 by
       rw [hUe, Measure.restrict_empty]).symm
 
 end
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

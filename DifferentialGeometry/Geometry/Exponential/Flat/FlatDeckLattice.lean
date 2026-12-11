@@ -1,14 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeckCover
-import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
-import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
+module
 
-/-!
-# The actual translation lattice of the original flat manifold
+public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanDeckCover
+public import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
 
-The normalized covering of the original Euclidean geometric structure produces its affine
-isometric deck group. Its actual covering supplies freeness, discreteness and cocompactness,
-so the proved first Bieberbach theorem supplies a full lattice and finite quotient.
--/
+public section
 
 set_option autoImplicit false
 
@@ -18,14 +14,14 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open Module Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_euclideanDeckLattice (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
     ∃ p : E3 → P.Carrier,
       IsCoveringMap p ∧ Function.Surjective p ∧ IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p ∧
       ∃ hIso : ∀ γ : coveringDeckGroup p, Isometry (γ.1 : E3 → E3),
@@ -48,4 +44,4 @@ theorem exists_euclideanDeckLattice (P : ConnectedClosedOrientedManifold.{u} 3)
   exact ⟨p, hp, hs, hl, hIso, b.reindex e, hb', hf,
     fun x y => isometricDeckAffineGroup_fibres hIso hp⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

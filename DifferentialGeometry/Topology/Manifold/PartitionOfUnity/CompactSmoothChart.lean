@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open scoped Topology Manifold ContDiff
 
 universe uM
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Topology.Manifold.PartitionOfUnity
 
 theorem exists_countable_compact_smooth_chart_partition
     {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -40,4 +44,4 @@ theorem exists_countable_compact_smooth_chart_partition
     exact (b i).hasCompactSupport.isCompact.of_isClosed_subset (isClosed_tsupport _)
       ((hρ i).trans subset_closure)
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Topology.Manifold.PartitionOfUnity

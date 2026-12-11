@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+public section
+
 noncomputable section
 open Bundle TopologicalSpace
 open scoped Manifold ContDiff Topology
@@ -38,17 +41,17 @@ theorem exists_concurrent_field_of_partialDiffeomorph
           metricCov (g.restrictOpen W) ZM y v = v := by
   let W : Opens M := ⟨Φ '' (V : Set N), image_opens_isOpen Φ hV⟩
   let Ψ : Diffeomorph I J V W ∞ :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ hV
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hV
   let ZV : ContMDiffSection I E ∞ (TangentSpace I : V → Type _) :=
     ⟨restrictOpenTangentField V Z, contMDiff_restrictOpen_section V Z⟩
   have hd (y : V) (v : TangentSpace I y) : mfderiv I J Ψ y v =
       mfderiv I J Φ (y : N) v :=
-    DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hV y v
-  have hg : gE.restrictOpen V = Diffeomorph.pullbackMetricCross (g.restrictOpen W) Ψ := by
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hV y v
+  have hg : gE.restrictOpen V = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen W) Ψ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     erw [SmoothRiemannianMetric.restrictOpen_inner,
-      Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       hd, hd]
     exact hmetric y y.2 v w
   refine ⟨W, rfl, pushFwdSectionCross Ψ ZV, ?_⟩

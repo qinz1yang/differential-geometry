@@ -1,48 +1,25 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePieceAssembly
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryFlat
+module
 
-/-!
-# Mixed refinements and the initial mixed stage
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
 
-Lane BR, tier R6, assembly (review 26 §2.2, §5.1). A `LocalDatum T i` is a cut system of the
-component carrier `i` of a torus presentation `T`, with pieces modelled with boundary, and its port
-bijection whose external half collars are the port collars of `T` on the whole collar
-(`ofElementary` for an elementary presentation of the component, `ofPiece` for the component
-itself). A `MixedRefinement T` chooses one for every piece, a set of frozen pieces whose local
-systems have no seam and carry, piece by piece, an interior hyperbolic geometry on a compact
-carrier diffeomorphic to the native piece, and product certificates on all other pieces.
-
-Its splice (MD6's `Refinement.splice`) is a mixed stage of `Q` when `T` presents
-`NoCuts.carrier Q` (`MixedRefinement.toMixedStage`): the protected seams are the old seams of `T`,
-the frozen pieces are those coming from frozen components, their geometry is transported along the
-native piece diffeomorphisms, the product structures come from the certificates piece by piece
-(`pieceOfCertificateData`), and every inserted seam lies in a non-frozen component, so all sides
-of frozen pieces are protected. The old seams are kept exactly (`toMixedStage_seam`): the splice
-seam of the old index is the old seam, so the protected-seam ledger is the identity
-(`toMixedStage_protEquiv`).
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {W : CompactCarrier.{u}} {k : CarrierModel}
 
 def pieceOfCertificateData (S : EmbeddedCutSystem W k) (j : Fin S.count)
     (base : PlanarBase.{u} (S.torusCount j))
-    (triv : (base.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model base.surface.kind).prod (𝓡 1),
+    (triv : (base.surface.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model base.surface.kind).prod (𝓡 1),
       k.model⟯ S.Piece j)
     (hcol : ∀ l p, p ∈ halfCollarSource →
       S.collar j l p = triv (base.collar l (p.1.1, p.2), p.1.2)) :
@@ -54,14 +31,14 @@ def pieceOfCertificateData (S : EmbeddedCutSystem W k) (j : Fin S.count)
     apply Subtype.ext
     refine (TorusPresentation.pieceCollar_apply S.toTorusPresentation j (S.port j l) hp).trans ?_
     rw [S.sideCollar_eq, S.sideOf_port, S.sideCollar_apply, hcol l p hp]
-    rfl
+    exact (S.pieceDiffeomorph_apply j _).symm
 
 def nativeHyperbolicGeometry (S : EmbeddedCutSystem W k) (j : Fin S.count)
     {C : CompactCarrier.{u}}
     (e : C.Carrier ≃ₘ⟮C.model, k.model⟯ S.Piece j)
     (g : C.InteriorGeometry ⊤) : S.cutCarrier.InteriorGeometry (S.components.piece j) :=
   transportInteriorGeometry (pieceInteriorCongr
-    ((topOpensDiffeomorph (I := C.model) C.Carrier).trans
+    ((Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
       (e.trans (S.pieceDiffeomorph j)))).symm g
 
 structure LocalDatum (T : TorusPresentation W) (k : CarrierModel)
@@ -149,7 +126,7 @@ end MixedRefinement
 
 namespace MixedRefinement
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} {T : TorusPresentation (NoCuts.carrier Q)}
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} {T : TorusPresentation (Geometrization.carrier Q)}
   (R : MixedRefinement T k)
 
 def oldSeam (d : Fin T.pairing.count) : Fin R.splice.pairing.count :=
@@ -199,21 +176,21 @@ theorem toMixedStage_seam (d : Fin T.pairing.count) :
     R.toMixedStage.toTorus.seam (R.oldSeam d) = T.seam d :=
   R.splice_seam_old d
 
-def toMixedStage_protEquiv : Fin T.pairing.count ≃ R.toMixedStage.ProtSeam :=
+def toMixedStageProtectedSeamEquiv : Fin T.pairing.count ≃ R.toMixedStage.ProtSeam :=
   Equiv.ofBijective (fun d => ⟨R.oldSeam d, Finset.mem_image_of_mem _ (Finset.mem_univ d)⟩)
     ⟨fun d d' h => R.oldSeam_injective (congrArg Subtype.val h), fun c => by
       obtain ⟨d, -, hd⟩ := Finset.mem_image.mp c.2
       exact ⟨d, Subtype.ext hd⟩⟩
 
-theorem toMixedStage_protEquiv_val (d : Fin T.pairing.count) :
-    (R.toMixedStage_protEquiv d).val = R.oldSeam d := rfl
+theorem toMixedStageProtectedSeamEquiv_val (d : Fin T.pairing.count) :
+    (R.toMixedStageProtectedSeamEquiv d).val = R.oldSeam d := rfl
 
 theorem toMixedStage_collarLedger (d : Fin T.pairing.count) :
     Nonempty (CollarLedger Eq (T.seam d)
-      (R.toMixedStage.toTorus.seam (R.toMixedStage_protEquiv d).1)) := by
-  rw [toMixedStage_protEquiv_val, toMixedStage_seam]
+      (R.toMixedStage.toTorus.seam (R.toMixedStageProtectedSeamEquiv d).1)) := by
+  rw [toMixedStageProtectedSeamEquiv_val, toMixedStage_seam]
   exact ⟨CollarLedger.refl _⟩
 
 end MixedRefinement
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -3,8 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CocycleWalkLift
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonNeighborhoodOrientation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonNeighborhoodOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+
+public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -12,10 +19,6 @@ open SimpleGraph
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] {n : ℕ}
-
-local instance finite_faceStarComplex_faces_contractiblePolygon
-    (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces] (s : Finset E) :
-    Finite (faceStarComplex L s).faces := (faceStarComplex_faces_finite L s).to_subtype
 
 open Classical in
 theorem isOrientable_of_nullHomotopic_polygon

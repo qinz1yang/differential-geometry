@@ -1,18 +1,38 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold MeasureTheory Bundle TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Parametric
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.Geometry.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-private local instance : MeasurableSpace E := borel E
+local instance OpenRestriction.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance (U : Opens E) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
 
 private def openParam (U : Opens E) (x : U) : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E U 1 where
   toPartialEquiv := (chartAt E x).symm.toPartialEquiv
@@ -57,17 +77,17 @@ private theorem openParam_density (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
   ext i j
   simp only [paramGramMatrix_apply, SmoothRiemannianMetric.restrictOpen_inner]
   erw [openParam_mfderiv U x hw, openParam_val U x hw]
-  change g.inner w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-    g.inner w (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) id w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) id w ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+  change g.inner w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+    g.inner w (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) id w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) id w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
   rw [mfderiv_id]
   rfl
 
 theorem riemannianVolumeMeasure_restrictOpen_preimage
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (U : Opens E)
     {K : Set E} (hK : MeasurableSet K) (hKU : K ⊆ U) :
-    riemannianVolumeMeasure 𝓘(ℝ, E) U (g.restrictOpen U) (Subtype.val ⁻¹' K) =
-      riemannianVolumeMeasure 𝓘(ℝ, E) E g K := by
+    Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E) U (g.restrictOpen U) (Subtype.val ⁻¹' K) =
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E) E g K := by
   rcases K.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
   · simp only [preimage_empty, measure_empty]
   let xU : U := ⟨x, hKU hx⟩
@@ -84,7 +104,7 @@ theorem riemannianVolumeMeasure_restrictOpen_preimage
     hK (by simpa only [openParam_source] using hKU)]
   have hid := riemannianVolumeMeasure_image_param_eq g (identityParam (E := E)) hK
     (fun _ _ => mem_univ _)
-  change riemannianVolumeMeasure 𝓘(ℝ, E) E g (id '' K) = _ at hid
+  change Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure 𝓘(ℝ, E) E g (id '' K) = _ at hid
   rw [image_id] at hid
   rw [hid]
   apply setLIntegral_congr_fun hK

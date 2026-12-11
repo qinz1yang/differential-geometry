@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,8 +12,8 @@ noncomputable section
 open Manifold Set TopologicalSpace
 open scoped ContDiff
 
-namespace DifferentialGeometry
-namespace PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -106,5 +110,5 @@ theorem continuous_mfderiv_apply
   rw [mfderivWithin_of_isOpen (I := I) (I' := J)
     (f := (Φ : M → N)) Φ.open_source (hsource p)]
 
-end PartialDiffeomorph
-end DifferentialGeometry
+
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+
+public section
 
 set_option autoImplicit false
 
@@ -73,7 +77,7 @@ theorem exists_uniform_injective_radius_of_deriv_close
   · intro r hz
     have hh := hclose r
     rw [hz, (hderiv p r).deriv, zero_sub, norm_neg] at hh
-    have hb := hbound (p, (r : AddCircle T)) (mem_univ _)
+    have := hbound (p, (r : AddCircle T)) (mem_univ _)
     linarith
   intro z w hzw heq
   obtain ⟨x, hx⟩ := QuotientAddGroup.mk_surjective z

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Convex.ProperConeFace
+module
+
+public import DifferentialGeometry.Analysis.Convex.ProperConeFace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ open scoped RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 
-noncomputable section
+section
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -80,10 +84,10 @@ theorem ProperCone.innerDualZeroFace_map_linearIsometryEquiv
         (C.map e.toContinuousLinearEquiv.toContinuousLinearMap) (e y) := by
   apply ProperCone.ext
   intro z
-  rw [ProperCone.mem_map_continuousLinearEquiv_iff]
+  rw [Analysis.Convex.ProperCone.mem_map_continuousLinearEquiv_iff]
   rw [ProperCone.mem_innerDualZeroFace]
   rw [ProperCone.mem_innerDualZeroFace]
-  rw [ProperCone.mem_map_continuousLinearEquiv_iff]
+  rw [Analysis.Convex.ProperCone.mem_map_continuousLinearEquiv_iff]
   constructor
   · rintro ⟨hzC, hzy⟩
     refine ⟨hzC, ?_⟩

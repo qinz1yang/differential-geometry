@@ -1,17 +1,18 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
-import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
+public import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
+public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+
+public section
 
 noncomputable section
 open Set Filter MeasureTheory
 open scoped ENNReal InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 variable {d : ℕ} [NeZero d] {ι : Type*} [Fintype ι]
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -113,7 +114,7 @@ theorem integral_bilinear_weakGrad_eq_zero_of_harmonic [Finite ι]
     exact Finset.sum_const_zero
   simp only [heq, Finset.sum_const_zero]
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 end
 
@@ -121,7 +122,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 variable {d : ℕ} {ι : Type*} [Fintype ι]
 local notation "E" => EuclideanSpace ℝ (Fin d)
@@ -164,8 +165,7 @@ theorem integral_weakGrad_difference_sq_le_of_harmonic_comparison
         (WithLp.toLp 2 (fun i => (hz i).weakGrad x j))) ≤
       ∑ j : Fin d, ∫ x in Ω, B (h x)
         (WithLp.toLp 2 (fun i => (hh i).weakGrad x j))
-        (WithLp.toLp 2 (fun i => (hh i).weakGrad x j)))
-:
+        (WithLp.toLp 2 (fun i => (hh i).weakGrad x j))) :
     (∑ i : ι, ∫ x in Ω, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤
       (2 * ε / lam) * ∑ i : ι, ∫ x in Ω, ‖(hz i).weakGrad x‖ ^ 2 := by
   let diff := fun x => z x - h x
@@ -210,11 +210,11 @@ theorem integral_weakGrad_difference_sq_le_of_harmonic_comparison
       exact hLp
     have hEq : DeGiorgi.gradLpOfWitness (hz i) =
         DeGiorgi.gradLpOfWitness (hd i) + DeGiorgi.gradLpOfWitness (hh i) :=
-      gradLpOfWitness_eq_add_of_sub hΩ (hz i) (hh i) (hd i)
-    rw [← norm_gradLpOfWitness_sq_eq_integral (hh i),
-      ← norm_gradLpOfWitness_sq_eq_integral (hz i),
+      Sobolev.Euclidean.gradLpOfWitness_eq_add_of_sub hΩ (hz i) (hh i) (hd i)
+    rw [← Sobolev.Euclidean.norm_gradLpOfWitness_sq_eq_integral (hh i),
+      ← Sobolev.Euclidean.norm_gradLpOfWitness_sq_eq_integral (hz i),
       hEq, norm_add_sq_real, hLp']
-    nlinarith [sq_nonneg ‖DeGiorgi.gradLpOfWitness (hd i)‖]
+    linarith only [sq_nonneg ‖DeGiorgi.gradLpOfWitness (hd i)‖]
   let G (j : Fin d) (x : E) : F := WithLp.toLp 2 (fun i => (hz i).weakGrad x j)
   let H (j : Fin d) (x : E) : F := WithLp.toLp 2 (fun i => (hh i).weakGrad x j)
   have hG (j : Fin d) : MemLp (G j) 2 (volume.restrict Ω) :=
@@ -250,7 +250,7 @@ theorem integral_weakGrad_difference_sq_le_of_harmonic_comparison
   rw [hdiff, sum_integral_weakGrad_norm_sq_eq_sum_columns hz]
   exact hc
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 end
 
@@ -258,7 +258,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 variable {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin 2)
@@ -272,8 +272,7 @@ theorem integral_weakGrad_sq_le_of_harmonic_comparison_error
     (hEuler : ∀ i (φ : V → ℝ), DeGiorgi.IsSmoothTestOn (Metric.ball b R) φ →
       (∫ x in Metric.ball b R, inner ℝ ((hh i).weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0)
     (herror : (∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤
-      δ * ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2)
-:
+      δ * ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2) :
     (∑ i : ι, ∫ x in Metric.ball b r, ‖(hz i).weakGrad x‖ ^ 2) ≤
       (256 * (1 + δ) * (r / R) ^ 2 + 2 * δ) *
         ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2 := by
@@ -289,7 +288,8 @@ theorem integral_weakGrad_sq_le_of_harmonic_comparison_error
       (Metric.ball b R) := ((hz i).weakGrad_memLp.sub (hh i).weakGrad_memLp).norm.integrable_sq
   have hpoint (v w : V) : ‖v‖ ^ 2 ≤ 2 * ‖v - w‖ ^ 2 + 2 * ‖w‖ ^ 2 := by
     have hnorm : ‖v‖ ≤ ‖v - w‖ + ‖w‖ := by simpa only [sub_add_cancel] using norm_add_le (v - w) w
-    nlinarith [sq_nonneg (‖v - w‖ - ‖w‖), norm_nonneg v, norm_nonneg (v - w), norm_nonneg w]
+    nlinarith only [hnorm, sq_nonneg (‖v - w‖ - ‖w‖),
+      norm_nonneg v, norm_nonneg (v - w), norm_nonneg w]
   have hsplit (i : ι) : Ei i r ≤ 2 * Di i r + 2 * Hi i r := by
     rw [← integral_const_mul, ← integral_const_mul,
       ← integral_add ((hdi i).mono_set hsub |>.const_mul 2) ((hhi i).mono_set hsub |>.const_mul 2)]
@@ -314,13 +314,14 @@ theorem integral_weakGrad_sq_le_of_harmonic_comparison_error
   have hreverseSum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hreverse i)
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hreverseSum
   change (∑ i, Di i R) ≤ δ * ∑ i, Ei i R at herror
-  have henergy : (∑ i, Hi i R) ≤ 2 * (1 + δ) * ∑ i, Ei i R := by linarith
+  have henergy : (∑ i, Hi i R) ≤ 2 * (1 + δ) * ∑ i, Ei i R := by
+    linarith only [hreverseSum, herror]
   have h1 := mul_le_mul_of_nonneg_left herror (by norm_num : (0 : ℝ) ≤ 2)
   have h2 := mul_le_mul_of_nonneg_left henergy (by positivity : 0 ≤ 128 * (r / R) ^ 2)
   change (∑ i, Ei i r) ≤ _
-  nlinarith
+  linarith only [hsum, h1, h2]
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 end
 
@@ -328,7 +329,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 variable {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin 2)
@@ -362,8 +363,8 @@ theorem integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison
     apply (hzHolder x hx).trans
     exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (norm_nonneg _)
       (by simpa only [Metric.mem_ball, dist_eq_norm] using (Metric.mem_ball.mp hx).le) hα) hLz
-  have hhBound := ae_norm_sub_le_of_weakly_harmonic_of_memW01p_sub
-    (by norm_num : 2 ≤ 2) Metric.isOpen_ball Metric.isBounded_ball hz hh htrace hEuler (z b) hzBound
+  have hhBound := Sobolev.Euclidean.ae_norm_sub_le_of_weakly_harmonic_of_memW01p_sub
+    (by norm_num : 2 ≤ 2) Metric.isOpen_ball Metric.isBounded_ball hh htrace hEuler (z b) hzBound
   let ε := (L : ℝ) * (Fintype.card ι + 1) * Lz * R ^ α
   have hε : 0 ≤ ε := by dsimp only [ε]; positivity
   have hzClose : ∀ᵐ x ∂volume.restrict (Metric.ball b R), ‖B (z x) - B (z b)‖ ≤ ε := by
@@ -373,7 +374,7 @@ theorem integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison
       dsimp only [ε]
       have hN := Nat.cast_nonneg (α := ℝ) (Fintype.card ι)
       have ht : 0 ≤ (L : ℝ) * Lz * R ^ α := by positivity
-      nlinarith
+      linarith only [mul_nonneg hN ht]
     exact hh.trans he
   have hhClose : ∀ᵐ x ∂volume.restrict (Metric.ball b R), ‖B (h x) - B (z b)‖ ≤ ε := by
     filter_upwards [hhK, hhBound] with x hxK hxB
@@ -381,7 +382,7 @@ theorem integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison
     have he : (L : ℝ) * (Fintype.card ι * (Lz * R ^ α)) ≤ ε := by
       dsimp only [ε]
       have ht : 0 ≤ (L : ℝ) * Lz * R ^ α := by positivity
-      nlinarith
+      linarith only [ht]
     exact hh.trans he
   classical
   have hBm : Measurable (K.piecewise B 0) :=
@@ -403,7 +404,7 @@ theorem integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison
   rw [heq] at herr
   exact herr
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 end
 
@@ -411,7 +412,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 variable {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin 2)
@@ -463,10 +464,119 @@ theorem integral_weakGrad_sub_average_sq_le_of_harmonic_comparison
     rw [hrevereq] at hreverse
     have hmult := mul_le_mul_of_nonneg_left hreverse (by positivity : 0 ≤ 4096 * (r / R) ^ 4)
     have hresult := hmin.trans hsplit
-    nlinarith
+    linarith only [hresult, ha, hmult, hdiff]
   have hs := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hcomponent i)
   simpa only [Finset.sum_add_distrib, ← Finset.mul_sum] using hs
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
 
 end
+
+section EnergyDecaySource
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter MeasureTheory Metric
+open scoped Topology ENNReal
+
+namespace DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
+
+variable {ι : Type*} [Fintype ι]
+local notation "V" => EuclideanSpace ℝ (Fin 2)
+local notation "F" => EuclideanSpace ℝ ι
+
+theorem exists_weak_energy_power_bound_of_arbitrarily_small_harmonic_error
+    {z : V → F} {R : ℝ}
+    (hz : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => z x i) (ball (0 : V) R))
+    (happrox : ∀ δ : ℝ, 0 < δ → ∃ r : ℝ, 0 < r ∧ r < R ∧
+      ∀ (c : V) (s : ℝ), 0 < s → ‖c‖ + s < r →
+        ∃ (h : V → F) (hh : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => h x i) (ball c s)),
+          (∀ i (φ : V → ℝ), DeGiorgi.IsSmoothTestOn (ball c s) φ →
+            (∫ x in ball c s, inner ℝ ((hh i).weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0) ∧
+          (∑ i, ∫ x in ball c s, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤
+            δ * ∑ i, ∫ x in ball c s, ‖(hz i).weakGrad x‖ ^ 2)
+    {q : ℝ} (hq : 0 < q) (hq2 : q < 2) :
+    ∃ σ K : ℝ, 0 < σ ∧ σ < R ∧ 0 ≤ K ∧
+      ∀ c ∈ ball (0 : V) σ, ∀ s : ℝ, 0 < s → s ≤ σ →
+        (∑ i, ∫ x in ball c s, ‖(hz i).weakGrad x‖ ^ 2) ≤ K * s ^ q := by
+  obtain ⟨θ, hθ, hθ4, hθsmall⟩ := Real.exists_pos_lt_mul_rpow_lt_mul_rpow
+    (A := (512 : ℝ)) (p := (2 : ℝ)) (q := q) hq2
+    (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (0 : ℝ) < 1 / 4)
+  have hθ1 : θ < 1 := by linarith
+  have hθq : 0 < θ ^ q := Real.rpow_pos_of_pos hθ q
+  let δ := min 1 (θ ^ q / 4)
+  have hδ : 0 < δ := lt_min zero_lt_one (by positivity)
+  have hδ1 : δ ≤ 1 := min_le_left _ _
+  have hδq : 2 * δ ≤ θ ^ q / 2 := by
+    have h := min_le_right (1 : ℝ) (θ ^ q / 4)
+    dsimp only [δ]
+    linarith
+  have hcontract : 256 * (1 + δ) * θ ^ 2 + 2 * δ ≤ θ ^ q := by
+    rw [Real.rpow_two] at hθsmall
+    have h := mul_le_mul_of_nonneg_right hδ1 (sq_nonneg θ)
+    nlinarith
+  obtain ⟨r, hr, hrR, hcomp⟩ := happrox δ hδ
+  let σ := r / 3
+  have hσ : 0 < σ := div_pos hr (by norm_num)
+  have hσR : σ < R := by dsimp only [σ]; linarith
+  let M := ∑ i, ∫ x in ball (0 : V) R, ‖(hz i).weakGrad x‖ ^ 2
+  have hM : 0 ≤ M := Finset.sum_nonneg fun i _ => integral_nonneg fun _ => sq_nonneg _
+  let K := M / (θ * σ) ^ q
+  have hK : 0 ≤ K := by dsimp only [K]; positivity
+  refine ⟨σ, K, hσ, hσR, hK, ?_⟩
+  intro c hc s hs hsσ
+  have hcr : ‖c‖ + σ < r := by
+    have hcn := mem_ball_zero_iff.mp hc
+    dsimp only [σ] at hcn ⊢
+    linarith
+  have hball : ball c σ ⊆ ball (0 : V) R := by
+    intro x hx
+    have hn : ‖x‖ ≤ dist x c + ‖c‖ := by
+      simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (x - c) c
+    exact mem_ball_zero_iff.mpr (by have hd := mem_ball.mp hx; linarith)
+  let En (t : ℝ) := ∑ i, ∫ x in ball c t, ‖(hz i).weakGrad x‖ ^ 2
+  have hmono : MonotoneOn En (Ioc (0 : ℝ) σ) := by
+    intro a ha b hb hab
+    apply Finset.sum_le_sum
+    intro i hi
+    have hbR : ball c b ⊆ ball (0 : V) R := (ball_subset_ball hb.2).trans hball
+    have hi : IntegrableOn (fun x => ‖(hz i).weakGrad x‖ ^ 2) (ball (0 : V) R) :=
+      (hz i).weakGrad_memLp.norm.integrable_sq
+    exact setIntegral_mono_set (hi.mono_set hbR)
+      (Eventually.of_forall fun _ => sq_nonneg _) (Eventually.of_forall (ball_subset_ball hab))
+  have hstep (t : ℝ) (ht : 0 < t) (htσ : t ≤ σ) : En (θ * t) ≤ θ ^ q * En t := by
+    have htR : ball c t ⊆ ball (0 : V) R := (ball_subset_ball htσ).trans hball
+    obtain ⟨h, hh, hEuler, herr⟩ := hcomp c t ht (by linarith)
+    let hzt (i : ι) := (hz i).restrict isOpen_ball htR
+    have hdec := integral_weakGrad_sq_le_of_harmonic_comparison_error ht
+      (mul_nonneg hθ.le ht.le) (by nlinarith : θ * t ≤ t / 4) hzt hh hEuler herr
+    rw [mul_div_cancel_right₀ θ ht.ne'] at hdec
+    exact hdec.trans (mul_le_mul_of_nonneg_right hcontract
+      (Finset.sum_nonneg fun i _ => integral_nonneg fun _ => sq_nonneg _))
+  have hgeom (n : ℕ) : En (θ ^ n * σ) ≤ (θ ^ q) ^ n * M := by
+    have hnpos (k : ℕ) : 0 < θ ^ k * σ := mul_pos (pow_pos hθ k) hσ
+    have hnle (k : ℕ) : θ ^ k * σ ≤ σ :=
+      mul_le_of_le_one_left hσ.le (pow_le_one₀ hθ.le hθ1.le)
+    have h := le_geom (u := fun k => En (θ ^ k * σ)) hθq.le n (fun k _ => by
+      have ht := hstep (θ ^ k * σ) (hnpos k) (hnle k)
+      have he : θ ^ (k + 1) * σ = θ * (θ ^ k * σ) := by rw [pow_succ]; ring
+      rwa [he])
+    have hbase : En σ ≤ M := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact setIntegral_mono_set (hz i).weakGrad_memLp.norm.integrable_sq
+        (Eventually.of_forall fun _ => sq_nonneg _) (Eventually.of_forall hball)
+    simp only [pow_zero, one_mul] at h
+    exact h.trans (mul_le_mul_of_nonneg_left hbase (pow_nonneg hθq.le n))
+  exact DifferentialGeometry.Analysis.radius_power_bound_of_geometric_decay hθ hθ1 hσ hq.le hM
+    hmono hgeom s ⟨hs, hsσ⟩
+
+end DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic
+
+end
+
+end
+end EnergyDecaySource

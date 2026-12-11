@@ -1,13 +1,15 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
 open Set Metric _root_.Geometry _root_.Topology
 open scoped ContinuousMap
-
-set_option linter.unusedSectionVars false
 
 variable {E M : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MetricSpace M]
@@ -113,9 +115,9 @@ theorem exists_uncoveredFaces_avoidance_tolerance (G H : SimplicialComplex ℝ E
       Disjoint (g '' (Subtype.val ⁻¹' (uncoveredFaces G H f U).space)) X := by
   classical
   let : CompactSpace G.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces G hG)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces G hG)
   have hcompact : IsCompact (Subtype.val ⁻¹' (uncoveredFaces G H f U).space : Set G.space) :=
-    ((isCompact_space_of_finite_faces _
+    ((PiecewiseLinear.Approximation.isCompact_space_of_finite_faces _
       (hH.subset (uncoveredFaces_faces_subset G H f U))).isClosed.preimage
         continuous_subtype_val).isCompact
   obtain ⟨δ, hδ, hcontrol⟩ := exists_perturbation_control f hcompact isOpen_univ hX
@@ -125,12 +127,12 @@ theorem exists_uncoveredFaces_avoidance_tolerance (G H : SimplicialComplex ℝ E
 theorem exists_barycentric_subdivision_separating [FiniteDimensional ℝ E]
     (G : SimplicialComplex ℝ E) (hG : G.faces.Finite) (f : C(G.space, M))
     {U X : Set M} (hU : IsOpen U) (hX : IsClosed X) (hXU : X ⊆ U) :
-    ∃ N : ℕ, ∀ s ∈ (barycentricSubdivisionIter G N).faces,
+    ∃ N : ℕ, ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter G N).faces,
       (∀ x : G.space, x.1 ∈ convexHull ℝ (s : Set E) → f x ∈ U) ∨
       Disjoint (f '' (Subtype.val ⁻¹' convexHull ℝ (s : Set E))) X := by
   classical
   let : CompactSpace G.space :=
-    isCompact_iff_compactSpace.mp (isCompact_space_of_finite_faces G hG)
+    isCompact_iff_compactSpace.mp (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces G hG)
   let V : Bool → Set G.space := fun b => f ⁻¹' (if b then U else Xᶜ)
   have hV : ∀ b, IsOpen (V b) := by
     intro b
@@ -143,16 +145,16 @@ theorem exists_barycentric_subdivision_separating [FiniteDimensional ℝ E]
     · exact mem_iUnion.mpr ⟨true, hx⟩
     · exact mem_iUnion.mpr ⟨false, fun hxX => hx (hXU hxX)⟩
   obtain ⟨δ, hδ, hδcover⟩ := lebesgue_number_lemma_of_metric isCompact_univ hV hcover
-  obtain ⟨D, hD, hmesh⟩ := exists_mesh_bound G hG
-  obtain ⟨N, hN⟩ := exists_barycentric_mesh_bound_lt (Module.finrank ℝ E) D hδ
-  have hsmall : ∀ s ∈ (barycentricSubdivisionIter G N).faces,
+  obtain ⟨D, hD, hmesh⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.exists_mesh_bound G hG
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.exists_barycentric_mesh_bound_lt (Module.finrank ℝ E) D hδ
+  have hsmall : ∀ s ∈ (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter G N).faces,
       diam (convexHull ℝ (s : Set E)) < δ :=
     fun s hs => (hmesh.barycentricSubdivisionIter hD N s hs).trans_lt (hN N le_rfl)
   refine ⟨N, fun s hs => ?_⟩
-  obtain ⟨a, ha⟩ := (barycentricSubdivisionIter G N).nonempty_of_mem_faces hs
+  obtain ⟨a, ha⟩ := (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter G N).nonempty_of_mem_faces hs
   have haG : a ∈ G.space := by
-    rw [← barycentricSubdivisionIter_space G N]
-    exact (barycentricSubdivisionIter G N).subset_space hs ha
+    rw [← DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space G N]
+    exact (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter G N).subset_space hs ha
   obtain ⟨b, hb⟩ := hδcover ⟨a, haG⟩ (mem_univ _)
   have hface : ∀ x : G.space, x.1 ∈ convexHull ℝ (s : Set E) → x ∈ V b := by
     intro x hx
@@ -171,19 +173,19 @@ theorem exists_barycentric_subdivision_separating [FiniteDimensional ℝ E]
 theorem engulfingDecomposition.subdivide
     {G H : SimplicialComplex ℝ E} {f : C(G.space, M)} {U : Set M} {q : ℕ}
     (h : engulfingDecomposition G H f U q) (N : ℕ)
-    (g : C((barycentricSubdivisionIter G N).space, M))
-    (hg : ∀ x, g x = f ⟨x.1, (barycentricSubdivisionIter_space G N) ▸ x.2⟩) :
-    engulfingDecomposition (barycentricSubdivisionIter G N)
-      (barycentricSubdivisionIter H N) g U q := by
+    (g : C((DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter G N).space, M))
+    (hg : ∀ x, g x = f ⟨x.1, (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space G N) ▸ x.2⟩) :
+    engulfingDecomposition (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter G N)
+      (DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter H N) g U q := by
   obtain ⟨R, Q, hRH, hQH, hfaces, hdim, hR⟩ := h
-  refine ⟨barycentricSubdivisionIter R N, barycentricSubdivisionIter Q N,
-    barycentricSubdivisionIter_faces_subset hRH N,
-    barycentricSubdivisionIter_faces_subset hQH N,
-    barycentricSubdivisionIter_faces_union H R Q hfaces N,
-    barycentricSubdivisionIter_face_card_le_nat Q hdim N, ?_⟩
+  refine ⟨DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter R N, DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter Q N,
+    DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_faces_subset hRH N,
+    DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_faces_subset hQH N,
+    DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_faces_union H R Q hfaces N,
+    DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_face_card_le_nat Q hdim N, ?_⟩
   intro x hx
   rw [hg]
   apply hR
-  simpa only [barycentricSubdivisionIter_space] using hx
+  simpa only [DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricSubdivisionIter_space] using hx
 
 end DifferentialGeometry.Topology.Engulfing

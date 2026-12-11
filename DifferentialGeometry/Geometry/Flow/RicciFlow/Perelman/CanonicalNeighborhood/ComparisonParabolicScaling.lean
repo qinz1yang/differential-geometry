@@ -1,27 +1,34 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
+public import DifferentialGeometry.Topology.LocalHomeomorph.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck.MetricComparisonOn
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.RicciFlow
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
-  {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric I3 M}
+  {h : ℝ → SmoothRiemannianMetric I N} {g : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
   {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
 
-def MetricComparisonOn.parabolicRescale
+def parabolicRescale
     (C : MetricComparisonOn h g F U times order eps)
     (tau c : ℝ) (hc : 0 < c) (p : ℕ) (hp : p ≤ order) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
     (hmap : MapsTo (parabolicTime tau c) J times)
@@ -62,7 +69,7 @@ def MetricComparisonOn.parabolicRescale
     have hh := C.equivalence _ (hmap hs) y hy v
     have hlo := mul_le_mul_of_nonneg_left hh.1 hc.le
     have hhi := mul_le_mul_of_nonneg_left hh.2 hc.le
-    have hv := inner_self_nonneg (h (parabolicTime tau c s)) y v
+    have hv := Compactness.CheegerGromov.Pointed.Bounds.HasCurvDerivBound.inner_self_nonneg (h (parabolicTime tau c s)) y v
     have hloss := mul_nonneg (sub_nonneg.mpr hle) (mul_nonneg hc.le hv)
     simp only [scaleMetric_inner, ContMDiffSection.coe_smul, Pi.smul_apply,
       Tensor0SSpace.smul_apply, smul_eq_mul]
@@ -89,11 +96,11 @@ def MetricComparisonOn.parabolicRescale
       abs_of_nonneg hcoeff]
     calc
       _ = (Real.sqrt c)⁻¹ ^ (a + 2 * b) *
-          tensor02CovDerivNormWith a (C.jet b (parabolicTime tau c s))
+          Bounds.tensor02CovDerivNormWith a (C.jet b (parabolicTime tau c s))
             (h (parabolicTime tau c s)) (h (parabolicTime tau c s)) y := by
         rw [← mul_assoc, mul_comm (c * c⁻¹ ^ b), hfactor]
       _ ≤ (Real.sqrt c)⁻¹ ^ (a + 2 * b) * eps :=
         mul_le_mul_of_nonneg_left (C.close a b (hab.trans hp) _ (hmap hs) y hy) (by positivity)
       _ ≤ _ := mul_le_mul_of_nonneg_right hweight heps
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck.MetricComparisonOn

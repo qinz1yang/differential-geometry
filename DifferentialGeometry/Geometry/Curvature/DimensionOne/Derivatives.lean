@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+
+public section
 
 noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Curvature.DimensionOne
 
-open DifferentialGeometry.Geometry.Curvature
+
 open scoped _root_.Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -28,22 +30,22 @@ private theorem metricRm04_eq_zero_of_finrank_le_one (g : SmoothRiemannianMetric
 omit [SigmaCompactSpace M] in
 theorem curvCovDeriv_eq_zero_of_finrank_le_one (g : SmoothRiemannianMetric I M)
     (hE : Module.finrank ℝ E ≤ 1) (k : ℕ) :
-    curvCovDeriv (I := I) (M := M) g k = 0 := by
+    CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := M) g k = 0 := by
   induction k with
   | zero => exact metricRm04_eq_zero_of_finrank_le_one (I := I) g hE
-  | succ k ih => rw [curvCovDeriv_succ, ih, curvStep_eq_covStep, covStep_zero]
+  | succ k ih => rw [CurvatureOperator.Derivatives.curvCovDeriv_succ, ih, CurvatureOperator.Derivatives.curvStep_eq_covStep, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep_zero]
 
 omit [SigmaCompactSpace M] in
 theorem curvDerivNorm_eq_zero_of_finrank_le_one (g : SmoothRiemannianMetric I M)
     (hE : Module.finrank ℝ E ≤ 1) (k : ℕ) (x : M) :
-    curvDerivNorm (I := I) k g x = 0 := by
-  rw [curvDerivNorm, curvDerivNormSq]
-  have hcomp : curvCovDeriv (I := I) (M := M) g k x = 0 := by
+    CurvatureOperator.Derivatives.curvDerivNorm (I := I) k g x = 0 := by
+  rw [CurvatureOperator.Derivatives.curvDerivNorm, CurvatureOperator.Derivatives.curvDerivNormSq]
+  have hcomp : CurvatureOperator.Derivatives.curvCovDeriv (I := I) (M := M) g k x = 0 := by
     rw [curvCovDeriv_eq_zero_of_finrank_le_one (I := I) g hE k]
     rfl
-  rw [hcomp, (Tensor0SBundle.normSq0S_eq_zero_iff (I := I) g x (k + 4) 0).mpr rfl,
+  rw [hcomp, (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_eq_zero_iff (I := I) g x (k + 4) 0).mpr rfl,
     Real.sqrt_zero]
 
-end CheegerGromovCompactness
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.DimensionOne

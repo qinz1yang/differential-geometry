@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
-import Mathlib.MeasureTheory.Integral.Bochner.Set
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityRegularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,13 +12,6 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -30,12 +25,37 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
+private theorem sum_integral_mul_eq_of_ae_eq
+    {X ι : Type*} [MeasurableSpace X] [Fintype ι] (μ : Measure X)
+    (A : ι → ι → X → ℝ) (V K : ι → X → ℝ) (ψ : ι → X → ℝ)
+    (hV : ∀ i, V i =ᵐ[μ] K i)
+    (hint : ∀ i j, Integrable (fun p => A i j p * V i p * ψ j p) μ) :
+    (∑ j, ∫ p, (∑ i, A i j p * K i p) * ψ j p ∂μ) =
+      ∑ i, ∑ j, ∫ p, A i j p * V i p * ψ j p ∂μ := by
+  classical
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  calc
+    _ = ∫ p, ∑ i, A i j p * V i p * ψ j p ∂μ := by
+      apply integral_congr_ae
+      filter_upwards [ae_all_iff.mpr hV] with p hp
+      simp only [hp, Finset.sum_mul]
+    _ = _ := integral_finsetSum _ (fun i _ => hint i j)
+
+private theorem eq_neg_integral_add_mul_of_integral_eq_neg
+    {X : Type*} [MeasurableSpace X] {μ : Measure X} (D F φ : X → ℝ)
+    (hD : Integrable (fun p => D p * φ p) μ)
+    (hF : Integrable (fun p => F p * φ p) μ)
+    {x y : ℝ} (hweak : x = y - ∫ p, F p * φ p ∂μ)
+    (hdiv : (∫ p, D p * φ p ∂μ) = -y) :
+    x = -∫ p, (D p + F p) * φ p ∂μ := by
+  simp_rw [add_mul]
+  rw [integral_add hD hF, hweak, hdiv, neg_add, neg_neg, sub_eq_add_neg]
 
 theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
-    {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
     {a b : ℝ} (hab : a < b) (hreg : Icc a b ⊆ D.regular)
     (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -48,9 +68,9 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
     (hweak : ∀ φ : ℝ × EuStd → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω →
-      (∫ p, MetricExtension.densityOnEuclid (G.metric p.1) α p.2 * U p *
+      (∫ p, Elliptic.densityOnEuclid (G.metric p.1) α p.2 * U p *
         fderiv ℝ φ p (1, 0) ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) =
-        (∑ j, ∫ p, (∑ i, MetricExtension.weightedInvGramOnEuclid
+        (∑ j, ∫ p, (∑ i, Elliptic.weightedInvGramOnEuclid
             (G.metric p.1) α i j p.2 * K i p) *
           fderiv ℝ φ p (0, EuclideanSpace.single j 1)
             ∂(volume.restrict (Icc a b)).prod (volume.restrict Ω)) -
@@ -58,9 +78,9 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
     {c d : ℝ} (hac : a < c) (hdb : d < b)
     {Ω₀ : Set EuStd} (hΩ₀ : IsOpen Ω₀) (hΩ₀Ω : closure Ω₀ ⊆ Ω) :
     let ν := (volume.restrict (Icc c d)).prod (volume.restrict Ω₀)
-    let ρ := fun p : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric p.1) α p.2
+    let ρ := fun p : ℝ × EuStd => Elliptic.densityOnEuclid (G.metric p.1) α p.2
     let A := fun i j (p : ℝ × EuStd) =>
-      MetricExtension.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
+      Elliptic.weightedInvGramOnEuclid (G.metric p.1) α i j p.2
     ∃ H : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) → Lp ℝ 2 ν,
       ∃ R : Lp ℝ 2 ν,
         (∀ i j, ∀ᵐ t ∂volume.restrict (Icc c d),
@@ -100,13 +120,13 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
   have hHV (i j) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv j
       (fun x => H i j (t, x)) (fun x => V i (t, x)) Ω₀ := by
     filter_upwards [hH i j, Measure.ae_ae_of_ae_prod (hV i)] with t ht hVt
-    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae hΩ₀ j (Filter.EventuallyEq.symm hVt) ht
+    exact Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae j (Filter.EventuallyEq.symm hVt) ht
   let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
-  have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+  have hOt : O ⊆ Elliptic.chartTargetEuclid (I := I_hs) α :=
     image_mono interior_subset
   have hA (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
-    MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
+    Dirichlet.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
   have hlift (f : ℝ × EuStd → ℝ) (hf : ContinuousOn f (D.regular ×ˢ O)) : MemLp f ∞ ν := by
     have hm := (hf.mono (Set.prod_mono hreg₀ hΩ₀s)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩ₀c) (measurableSet_Icc.prod hΩ₀.measurableSet)
@@ -124,7 +144,7 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
     exact (hA i j).comp (contDiff_const.prodMk contDiff_id).contDiffOn
       (fun x hx => ⟨hreg₀ ht, hΩ₀s (subset_closure hx)⟩)
   obtain ⟨Div, hDiv, hDivtest⟩ := Sobolev.Euclidean.exists_lp_divergence_of_weakPartials
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ₀ V H hAmem hDA hAsmooth hHV
+    (one_le_two : (1 : ℝ≥0∞) ≤ 2) hΩ₀ V H hAmem hDA hAsmooth hHV
   have hDivK : Div =ᵐ[ν] fun p => ∑ i, ∑ j,
       (A i j p * H i j p +
         fderiv ℝ (fun x => A i j (p.1, x)) p.2 (EuclideanSpace.single j 1) * K i p) := by
@@ -166,41 +186,31 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
     have hint (i j) : Integrable (fun p => A i j p * V i p *
         fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ν :=
       (((hAmem i j).fun_mul (r := 2) (Lp.memLp (V i))).locallyIntegrable
-        (by norm_num)).integrable_smul_right_of_hasCompactSupport
+        one_le_two).integrable_smul_right_of_hasCompactSupport
           ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const)
           (hφc.fderiv_apply ℝ (0, EuclideanSpace.single j 1))
     have hflux : (∑ j, ∫ p, (∑ i, A i j p * K i p) *
         fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) =
         ∑ i, ∑ j, ∫ p, A i j p * V i p *
           fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν := by
-      rw [Finset.sum_comm]
-      apply Finset.sum_congr rfl
-      intro j _
-      calc
-        _ = ∫ p, ∑ i, A i j p * V i p *
-            fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν := by
-          apply integral_congr_ae
-          filter_upwards [ae_all_iff.mpr hV] with p hp
-          simp only [hp, Finset.sum_mul]
-        _ = _ := integral_finsetSum _ (fun i _ => hint i j)
+      exact sum_integral_mul_eq_of_ae_eq ν A (fun i p => V i p) (fun i p => K i p)
+        (fun j p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) hV hint
     have hD := hDivtest φ hφ hφc (hφs.trans (Set.prod_mono (subset_univ _) Subset.rfl))
     have he := hweakInner φ hφ hφc hφs
     rw [hflux] at he
     have hDi : Integrable (fun p => Div p * φ p) ν :=
-      ((Lp.memLp Div).locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport
+      ((Lp.memLp Div).locallyIntegrable one_le_two).integrable_smul_right_of_hasCompactSupport
         hφ.continuous hφc
     have hFi : Integrable (fun p => F p * φ p) ν :=
-      (hF.locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport
+      (hF.locallyIntegrable one_le_two).integrable_smul_right_of_hasCompactSupport
         hφ.continuous hφc
-    dsimp only [Source]
-    simp_rw [add_mul]
-    rw [integral_add hDi hFi]
-    linarith only [hD, he]
+    exact eq_neg_integral_add_mul_of_integral_eq_neg (μ := ν)
+      (fun p => Div p) (fun p => F p) φ hDi hFi he hD
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
-    (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+    (Dirichlet.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl hOt)
   have hρne (p : ℝ × EuStd) (hp : p.2 ∈ O) : ρ p ≠ 0 :=
-    (MetricExtension.densityOnEuclid_pos (G.metric p.1) α (hOt hp)).ne'
+    (Elliptic.densityOnEuclid_pos (G.metric p.1) α (hOt hp)).ne'
   have hρinv : MemLp (fun p => (ρ p)⁻¹) ∞ ν :=
     hlift _ (hρ.inv (fun p hp => hρne p hp.2)).continuousOn
   have hρt : MemLp (fun p => fderiv ℝ ρ p (1, 0)) ∞ ν :=
@@ -215,13 +225,13 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
     rw [hp]
     dsimp only [T, Source]
     rw [hDp]
-    ring
+    rw [mul_sub, mul_assoc]
   · intro φ hφ hφc hφs
     have hdomain : Ioo c d ×ˢ Ω₀ ⊆ D.regular ×ˢ O :=
       Set.prod_mono (Ioo_subset_Icc_self.trans hreg₀) (subset_closure.trans hΩ₀s)
     have he := Sobolev.integral_fderiv_eq_neg_of_weighted_identity
       (μ := ν) (isOpen_Ioo.prod hΩ₀) (1, 0)
-      (hU.locallyIntegrable (by norm_num)) (hSource.locallyIntegrable (by norm_num))
+      (hU.locallyIntegrable one_le_two) (hSource.locallyIntegrable one_le_two)
       (hρ.mono hdomain) (fun p hp => hρne p (hdomain hp).2)
       hweighted hφ hφc hφs
     apply he.trans

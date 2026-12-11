@@ -1,15 +1,17 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LogarithmicBarrier
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.EndomorphismReaction
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LocalizedEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LocalizedEigenvalue
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LogarithmicBarrier
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.EndomorphismReaction
+
+public section
 
 noncomputable section
 
 open Bundle CovariantDerivative Filter Set
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology InnerProductSpace
 
@@ -61,19 +63,19 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
 
 theorem cutoff_negative_minimum_eigenvalue_reaction_inequality_at_spacetime_max
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     {t : ℝ} (ht : 0 < t)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (x : M) (hx : I.IsInteriorPoint x)
     (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hdim : Module.finrank ℝ (V x) = 3)
     (hPDE : letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
       HasDerivWithinAt (fun s => A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
             (fun y => A t y) x (X t x) +
           (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap)
         (Icc 0 t) t)
@@ -93,8 +95,8 @@ theorem cutoff_negative_minimum_eigenvalue_reaction_inequality_at_spacetime_max
     let ν := ⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w
     φ t x ^ 2 * (ν ^ 2 + hA.eigenvalues hdim 0 * hA.eigenvalues hdim 1) +
       ν * φ t x * parabolicOperatorWithDrift (I := I) G t X φ t x +
-      2 * ν * (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
-        (gradientAt (I := I) G t (φ t) x) ≤ 0 := by
+      2 * ν * (G.metric t).inner x (Family.gradientAt (I := I) G t (φ t) x)
+        (Family.gradientAt (I := I) G t (φ t) x) ≤ 0 := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
   obtain ⟨v, _, hunit, heigen, hineq⟩ :=
     exists_cutoff_negative_minimum_eigenvalue_parabolic_inequality_at_spacetime_max
@@ -104,11 +106,11 @@ theorem cutoff_negative_minimum_eigenvalue_reaction_inequality_at_spacetime_max
   rw [hder] at hineq
   have hres :
       rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
             (fun y => A t y) x (X t x) +
           (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap -
         rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x -
-        HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+        HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
           (fun y => A t y) x (X t x) =
       (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap := by
     abel
@@ -121,23 +123,22 @@ theorem cutoff_negative_minimum_eigenvalue_reaction_inequality_at_spacetime_max
   rw [hreact] at hineq
   exact hineq
 
-
 theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
     [BoundarylessManifold I M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     {T : ℝ} (hT : 0 < T) {t : ℝ} (ht : t ∈ Icc 0 T)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (v : Cₛ^∞⟮I; F, V⟯) (x : M)
     (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hdim : Module.finrank ℝ (V x) = 3)
     (hPDE : letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
       HasDerivWithinAt (fun s => A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
             (fun y => A t y) x (X t x) +
           (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap)
         (Icc 0 T) t)
@@ -159,12 +160,12 @@ theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
   have hder := hPDE.derivWithin ((uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht)
   have hres : derivWithin (fun s => A s x) (Icc 0 T) t -
       rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x -
-      HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+      HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
         (fun y => A t y) x (X t x) = Q := by
     rw [hder]
     change _ + _ + Q - _ - _ = Q
     abel
-  have htrace := parabolicOperatorWithDrift_trace G cov hcov inferInstance hT ht A x X
+  have htrace := parabolicOperatorWithDrift_trace G cov inferInstance hT ht A x X
     hGconn hPDE.differentiableWithinAt
   rw [hres] at htrace
   have hunit' : ∀ᶠ y in 𝓝 x, inner ℝ (v y) (v y) = 1 := by
@@ -193,22 +194,21 @@ theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
   change _ ≤ LinearMap.trace ℝ (V x) Q.toLinearMap + b * inner ℝ (Q (v x)) (v x) at halg
   linarith
 
-
 theorem cutoff_hamilton_ivey_bound_at_time_and_space_min
     [BoundarylessManifold I M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     {t : ℝ} (ht : 0 < t)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (x : M) (X : ℝ → (y : M) → TangentSpace I y)
-    (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (hdim : Module.finrank ℝ (V x) = 3)
     (hPDE : letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
       HasDerivWithinAt (fun s => A s x)
         (rawBundleEndomorphismConnLap (I := I) (G.metric t) cov (fun y => A t y) x +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V cov cov
             (fun y => A t y) x (X t x) +
           (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap)
         (Icc 0 t) t)
@@ -240,7 +240,7 @@ theorem cutoff_hamilton_ivey_bound_at_time_and_space_min
     {δ ε : ℝ}
     (hφpar : parabolicOperatorWithDrift (I := I) G t X φ t x ≤ δ)
     (hφsq : (G.metric t).inner x
-      (gradientAt (I := I) G t (φ t) x) (gradientAt (I := I) G t (φ t) x) ≤ ε * φ t x) :
+      (Family.gradientAt (I := I) G t (φ t) x) (Family.gradientAt (I := I) G t (φ t) x) ≤ ε * φ t x) :
     φ t x * (-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w)) ≤
       δ + 2 * ε + φ t x * derivWithin c (Icc 0 t) t := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x

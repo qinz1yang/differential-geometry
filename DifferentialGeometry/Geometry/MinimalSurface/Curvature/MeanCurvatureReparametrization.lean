@@ -1,9 +1,42 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
-import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Composition
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.Module
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+
+public section
 
 set_option autoImplicit false
 
@@ -19,8 +52,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- A source local isometry contributes no second fundamental form; the
-composition identity is obtained from actual smooth curves and their velocities. -/
 private theorem secondFundamentalForm_comp_diagonal
     (N P : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -84,8 +115,6 @@ private theorem secondFundamentalForm_comp_diagonal
     Q q.1 q.2 q.2 = R (ψ q.1) (D q.1 q.2) (D q.1 q.2)) hv
   exact htransport.mp hraw
 
-/-- Pull an actual zero-trace orthonormal frame back through the source
-coordinate differential. No conformality of the new coordinates is required. -/
 private theorem exists_zero_trace_frame_reparametrized
     (N P : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -133,9 +162,6 @@ private theorem exists_zero_trace_frame_reparametrized
       exact h
     exact (Finset.sum_congr rfl (fun i _ => hdiag i)).trans htrace
 
-/- The following finite-dimensional trace calculation originates in cusp_05's
-stationarity scratch, with the explicit-basis and nonrecursive rewriting repairs
-independently checked in cusp_13's acceleration-trace scratch. -/
 private theorem bilinear_trace_eq_inverse_gram
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -195,26 +221,19 @@ private theorem bilinear_trace_eq_inverse_gram
     Complex.real_smul, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
     Complex.ofReal_im, zero_mul, add_zero, sub_zero, Complex.one_re,
     Complex.one_im, Complex.I_re, Complex.I_im] at hr1 hi1 hrI hiI
-  have h00 : a * xx + d * xy = 1 := by dsimp only [xx, xy]; nlinarith only [hr1]
-  have h01 : a * xy + d * yy = 0 := by dsimp only [xy, yy]; nlinarith only [hi1]
-  have h10 : d * xx + c * xy = 0 := by dsimp only [xx, xy]; nlinarith only [hrI]
-  have h11 : d * xy + c * yy = 1 := by dsimp only [xy, yy]; nlinarith only [hiI]
-  have ha : 0 < a := gN.pos z (1 : ℂ) (show (1 : ℂ) ≠ 0 from one_ne_zero)
-  let w : ℂ := Complex.I - (d / a) • (1 : ℂ)
-  have hw : w ≠ 0 := by
-    intro h
-    have hi := congrArg Complex.im h
-    simp [w, Complex.real_smul] at hi
-  have hdet : a * G w w = Δ := by
-    simp only [w, map_sub, sub_apply, map_smul, smul_apply, smul_eq_mul, hd]
-    change a * (c - d / a * d - d / a * (d - d / a * a)) = a * c - d ^ 2
-    field_simp [ne_of_gt ha]
-    ring
-  have hΔ : 0 < Δ := hdet ▸ mul_pos ha (gN.pos z w hw)
+  have h00 : a * xx + d * xy = 1 := by dsimp only [xx, xy]; linear_combination hr1
+  have h01 : a * xy + d * yy = 0 := by dsimp only [xy, yy]; linear_combination hi1
+  have h10 : d * xx + c * xy = 0 := by dsimp only [xx, xy]; linear_combination hrI
+  have h11 : d * xy + c * yy = 1 := by dsimp only [xy, yy]; linear_combination hiI
   have hxxmul : Δ * xx = c := by
     calc
       _ = c * (a * xx + d * xy) - d * (d * xx + c * xy) := by dsimp only [Δ]; ring
       _ = c := by rw [h00, h10]; ring
+  have hc : 0 < c := gN.pos z Complex.I Complex.I_ne_zero
+  have hΔ : Δ ≠ 0 := by
+    intro h
+    rw [h, zero_mul] at hxxmul
+    exact (ne_of_gt hc) hxxmul.symm
   have hyymul : Δ * yy = a := by
     calc
       _ = a * (d * xy + c * yy) - d * (a * xy + d * yy) := by dsimp only [Δ]; ring
@@ -225,15 +244,15 @@ private theorem bilinear_trace_eq_inverse_gram
       _ = -d := by rw [h01, h11]; ring
   have hxx : xx = Δ⁻¹ * c := by
     calc
-      xx = Δ⁻¹ * (Δ * xx) := by rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hΔ), one_mul]
+      xx = Δ⁻¹ * (Δ * xx) := by rw [← mul_assoc, inv_mul_cancel₀ hΔ, one_mul]
       _ = Δ⁻¹ * c := congrArg (fun r => Δ⁻¹ * r) hxxmul
   have hyy : yy = Δ⁻¹ * a := by
     calc
-      yy = Δ⁻¹ * (Δ * yy) := by rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hΔ), one_mul]
+      yy = Δ⁻¹ * (Δ * yy) := by rw [← mul_assoc, inv_mul_cancel₀ hΔ, one_mul]
       _ = Δ⁻¹ * a := congrArg (fun r => Δ⁻¹ * r) hyymul
   have hxy : xy = Δ⁻¹ * (-d) := by
     calc
-      xy = Δ⁻¹ * (Δ * xy) := by rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hΔ), one_mul]
+      xy = Δ⁻¹ * (Δ * xy) := by rw [← mul_assoc, inv_mul_cancel₀ hΔ, one_mul]
       _ = Δ⁻¹ * (-d) := congrArg (fun r => Δ⁻¹ * r) hxymul
   have hQ (v : ℂ) : Q v v =
       v.re ^ 2 • Q 1 1 + v.im ^ 2 • Q Complex.I Complex.I +
@@ -254,8 +273,6 @@ private theorem bilinear_trace_eq_inverse_gram
     Δ⁻¹ • (c • Q 1 1 + a • Q Complex.I Complex.I - (2 * d) • Q 1 Complex.I)
   module
 
-/-- The sheet rank and the actual source-coordinate rank locate the image in
-an open immersion locus of the original map. Rank away from this image is unused. -/
 private theorem exists_original_immersion_locus
     (N : TopologicalSpace.Opens ℂ) (U F : ℂ → M) (ψ : ℂ → ℂ)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (Metric.ball 0 1))
@@ -288,23 +305,40 @@ private theorem exists_original_immersion_locus
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB q : ℂ →L[ℝ] ℂ) := by
     rw [hcomp]
     exact mfderiv_comp q (hUB.mdifferentiable (by simp) _) (hψB.mdifferentiable (by simp) _)
+  have hFsm : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => F q) := by
+    rw [hcomp]
+    exact hUB.comp hψB
   have hirank (q : N) : Function.Injective
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UB (ψB q) : ℂ →L[ℝ] E) := by
-    let D : ℂ →L[ℝ] ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB q
-    have hD : Function.Surjective D := by
-      change Function.Surjective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB q : ℂ →L[ℝ] ℂ)
-      rw [hdψ]
-      exact hsurj q
-    intro v w hvw
-    obtain ⟨a, ha⟩ := hD v
-    obtain ⟨b, hb⟩ := hD w
-    have hab : a = b := hiF q (by
-      rw [hdf]
-      change (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UB (ψB q) : ℂ →L[ℝ] E) (D a) =
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UB (ψB q) : ℂ →L[ℝ] E) (D b)
-      rw [ha, hb]
-      exact hvw)
-    exact ha.symm.trans ((congrArg D hab).trans hb)
+    have hψInv (y : N) : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y).IsInvertible := by
+      let D : ℂ →L[ℝ] ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y
+      have hD : Function.Surjective D := by
+        change Function.Surjective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y : ℂ →L[ℝ] ℂ)
+        rw [hdψ]
+        exact hsurj y
+      have hDinj : Function.Injective D :=
+        (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by rfl)).mpr hD
+      have hker : D.ker = ⊥ := LinearMap.ker_eq_bot.mpr hDinj
+      have hrange : D.range = ⊤ := LinearMap.range_eq_top.mpr hD
+      let A : ℂ ≃L[ℝ] ℂ := ContinuousLinearEquiv.ofBijective D hker hrange
+      exact ⟨A, rfl⟩
+    have hloc : IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ ψB q := by
+      obtain ⟨Φ, hxΦ, -, hEqΦ⟩ :=
+        DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
+          (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, ℂ)) (f := ψB) (U := univ)
+          isOpen_univ (mem_univ q) hψB.contMDiffOn (fun y _ => by
+            have hmdiff : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψB y :=
+              hψB.mdifferentiableAt (by simp)
+            rw [← fderivWithin_univ, ← (𝓘(ℝ, ℂ)).range_eq_univ,
+              ← hmdiff.mfderiv_abuse]
+            exact hψInv y)
+      exact ⟨Φ, hxΦ, hEqΦ⟩
+    have himmF : IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => F q) q :=
+      DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
+        (by simp) hFsm q (hiF q)
+    have himm : IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (UB ∘ ψB) q := by
+      simpa only [hcomp] using himmF
+    exact (IsImmersionAt.of_comp_isLocalDiffeomorphAt hloc himm).mfderiv_injective (by simp)
   let A : Set B := {p | _root_.Manifold.IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ UB p}
   have hA : IsOpen A := IsOpen.isImmersionAt
   let P : TopologicalSpace.Opens ℂ :=
@@ -332,10 +366,6 @@ private theorem exists_original_immersion_locus
   exact DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
     (by simp) hUB (ψB ⟨q, hq⟩) (hirank ⟨q, hq⟩)
 
-/-- A genuine change of source coordinates preserves the zero induced mean
-trace of the original harmonic conformal disk. The original map may branch
-outside the image of the sheet. The conclusion is the full, unaveraged
-inverse-Gram trace for the same `F` and its canonical pullback metric. -/
 theorem inverseGram_secondFundamental_trace_eq_zero_of_harmonic_reparametrization
     (N : TopologicalSpace.Opens ℂ)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U F : ℂ → M) (ψ : ℂ → ℂ)

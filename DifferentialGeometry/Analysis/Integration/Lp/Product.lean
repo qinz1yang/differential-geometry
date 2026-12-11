@@ -1,8 +1,52 @@
-import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+module
+
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Subgroup
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.MeasureTheory.Function.LpSpace.Complete
+import all Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import all Mathlib.MeasureTheory.Group.Arithmetic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.ProperSpace.Real
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Metrizable.Real
+import all Mathlib.Topology.Order.Real
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Sequences
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,11 +71,11 @@ theorem aestronglyMeasurable_eLpNorm_prodMk_left {f : A × B → E}
     refine (aestronglyMeasurable_const (b := (0 : ℝ≥0∞))).congr ?_
     filter_upwards [hf.prodMk_left] with a ha
     exact (eLpNorm_exponent_zero ha).symm
-  have hm := ((hf.enorm.pow_const p.toReal).lintegral_prod_right').pow_const
+  have hm := ((hf.eNorm.pow_const p.toReal).lintegral_prod_right').pow_const
     (1 / p.toReal)
   refine hm.aestronglyMeasurable.congr ?_
   filter_upwards [hf.prodMk_left] with a ha
-  exact (eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp ha).symm
+  exact (eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp ha).symm
 
 theorem eLpNorm_eLpNorm {f : A × B → E}
     (hp : p ≠ (⊤ : ℝ≥0∞)) (hf : AEStronglyMeasurable f (μ.prod ν)) :
@@ -42,13 +86,13 @@ theorem eLpNorm_eLpNorm {f : A × B → E}
   · subst p
     rw [eLpNorm_exponent_zero hf, eLpNorm_exponent_zero hm]
   have hp' : p.toReal ≠ 0 := (ENNReal.toReal_pos hp₀ hp).ne'
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp hm,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp hf,
-    lintegral_prod _ (hf.enorm.pow_const p.toReal)]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp hm,
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp hf,
+    lintegral_prod _ (hf.eNorm.pow_const p.toReal)]
   congr 1
   apply lintegral_congr_ae
   filter_upwards [hf.prodMk_left] with a ha
-  rw [enorm_eq_self, eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp ha,
+  rw [eNorm_eq_self, eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp ha,
     ← ENNReal.rpow_mul, one_div, inv_mul_cancel₀ hp', ENNReal.rpow_one]
 
 theorem MemLp.prodMk_left {f : A × B → E}
@@ -62,7 +106,7 @@ theorem MemLp.prodMk_left {f : A × B → E}
   have hnorm := eLpNorm_eLpNorm hp hf.aestronglyMeasurable
   have hfinite : (∫⁻ a, (eLpNorm (fun b => f (a, b)) p ν) ^ p.toReal ∂μ) < ⊤ := by
     apply (ENNReal.rpow_lt_top_iff_of_pos (one_div_pos.mpr (ENNReal.toReal_pos hp₀ hp))).mp
-    simpa only [eLpNorm_eq_lintegral_rpow_enorm_toReal hp₀ hp hm, enorm_eq_self] using
+    simpa only [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp₀ hp hm, eNorm_eq_self] using
       (hnorm.trans_lt hf)
   have hmeas := hm.aemeasurable.pow_const p.toReal
   filter_upwards [ae_lt_top' hmeas hfinite.ne] with a ha
@@ -79,7 +123,7 @@ theorem MemLp.prodMk_left_top {f : A × B → E}
     exact ae_le_eLpNormEssSup
   filter_upwards [hf.aestronglyMeasurable.prodMk_left,
     Measure.ae_ae_of_ae_prod hbound] with a ha hb
-  exact memLp_top_of_bound_enorm ha _ hb
+  exact memLp_top_of_bound_eNorm ha _ hb
 
 theorem eLpNorm_eLpNorm_toReal {f : A × B → E}
     (hf : MemLp f p (μ.prod ν)) (hp : p ≠ (⊤ : ℝ≥0∞)) :
@@ -87,9 +131,9 @@ theorem eLpNorm_eLpNorm_toReal {f : A × B → E}
       eLpNorm f p (μ.prod ν) := by
   have hm := aestronglyMeasurable_eLpNorm_prodMk_left hp hf.aestronglyMeasurable
   rw [← eLpNorm_eLpNorm hp hf.aestronglyMeasurable]
-  apply eLpNorm_congr_enorm_ae hm.aemeasurable.ennreal_toReal.aestronglyMeasurable hm
+  apply eLpNorm_congr_eNorm_ae hm.aemeasurable.ennreal_toReal.aestronglyMeasurable hm
   filter_upwards [hf.prodMk_left hp] with a ha
-  rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg, ENNReal.ofReal_toReal ha.ne, enorm_eq_self]
+  rw [← ofReal_norm, Real.norm_eq_abs, abs_of_nonneg ENNReal.toReal_nonneg, ENNReal.ofReal_toReal ha.ne, eNorm_eq_self]
 
 theorem MemLp.eLpNorm_toReal {f : A × B → E}
     (hf : MemLp f p (μ.prod ν)) (hp : p ≠ (⊤ : ℝ≥0∞)) :
@@ -109,7 +153,7 @@ theorem Lp.ext_curry {f g : Lp E p (μ.prod ν)}
 
 variable [Fact (1 ≤ p)]
 
-private def uncurrySimple (f : SimpleFunc A (Lp E p ν)) : A × B → E :=
+def uncurrySimple (f : SimpleFunc A (Lp E p ν)) : A × B → E :=
   fun z => f z.1 z.2
 
 omit [SFinite ν] [Fact (1 ≤ p)] in
@@ -137,16 +181,16 @@ private theorem eLpNorm_uncurrySimple (f : SimpleFunc A (Lp E p ν))
     eLpNorm (uncurrySimple f) p (μ.prod ν) = eLpNorm f p μ := by
   rw [← eLpNorm_eLpNorm hp (stronglyMeasurable_uncurrySimple f).aestronglyMeasurable]
   change eLpNorm (fun a => eLpNorm (f a) p ν) p μ = _
-  simp_rw [← Lp.enorm_def]
-  exact eLpNorm_enorm f f.aestronglyMeasurable
+  simp_rw [← Lp.eNorm_def]
+  exact eLpNorm_eNorm f f.aestronglyMeasurable
 
-private theorem memLp_uncurrySimple {f : SimpleFunc A (Lp E p ν)}
+theorem memLp_uncurrySimple {f : SimpleFunc A (Lp E p ν)}
     (hf : MemLp f p μ) (hp : p ≠ (⊤ : ℝ≥0∞)) :
     MemLp (uncurrySimple f) p (μ.prod ν) := by
   rw [memLp_iff, eLpNorm_uncurrySimple f hp]
   exact hf
 
-private def uncurrySimpleLp (hp : p ≠ (⊤ : ℝ≥0∞))
+def uncurrySimpleLp (hp : p ≠ (⊤ : ℝ≥0∞))
     (f : Lp.simpleFunc (Lp E p ν) p μ) : Lp E p (μ.prod ν) :=
   (memLp_uncurrySimple (Lp.simpleFunc.memLp f) hp).toLp _
 
@@ -160,7 +204,7 @@ private theorem uncurrySimpleLp_coeFn (hp : p ≠ (⊤ : ℝ≥0∞))
   filter_upwards [ha₁] with b hb
   exact hb.trans (congrArg (fun v : Lp E p ν => v b) ha₂)
 
-private theorem norm_uncurrySimpleLp (hp : p ≠ (⊤ : ℝ≥0∞))
+theorem norm_uncurrySimpleLp (hp : p ≠ (⊤ : ℝ≥0∞))
     (f : Lp.simpleFunc (Lp E p ν) p μ) :
     ‖uncurrySimpleLp hp f‖ = ‖f‖ := by
   rw [uncurrySimpleLp, Lp.norm_toLp, eLpNorm_uncurrySimple _ hp]
@@ -192,7 +236,7 @@ variable {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E]
 
 attribute [local instance] Lp.simpleFunc.module Lp.simpleFunc.normedSpace
 
-private def uncurrySimpleLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
+def uncurrySimpleLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
     Lp.simpleFunc (Lp E p ν) p μ →ₗ[𝕜] Lp E p (μ.prod ν) where
   toFun := uncurrySimpleLp hp
   map_add' f g := by
@@ -229,23 +273,17 @@ private def uncurrySimpleLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
       _ = c • uncurrySimpleLp hp f (a, b) := by rw [hf']
       _ = (c • uncurrySimpleLp hp f) (a, b) := hprod'.symm
 
-private def uncurrySimpleIsometry (hp : p ≠ (⊤ : ℝ≥0∞)) :
+def uncurrySimpleIsometry (hp : p ≠ (⊤ : ℝ≥0∞)) :
     Lp.simpleFunc (Lp E p ν) p μ →ₗᵢ[𝕜] Lp E p (μ.prod ν) where
   toLinearMap := uncurrySimpleLinear hp
   norm_map' := norm_uncurrySimpleLp hp
 
 variable [CompleteSpace E]
 
-private def uncurryLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
+def uncurryLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
     Lp (Lp E p ν) p μ →L[𝕜] Lp E p (μ.prod ν) :=
   (uncurrySimpleIsometry (𝕜 := 𝕜) hp).toContinuousLinearMap.extend
     (Lp.simpleFunc.coeToLp A (Lp E p ν) 𝕜)
-
-private theorem uncurryLinear_simple (hp : p ≠ (⊤ : ℝ≥0∞))
-    (f : Lp.simpleFunc (Lp E p ν) p μ) :
-    uncurryLinear (𝕜 := 𝕜) hp (f : Lp (Lp E p ν) p μ) = uncurrySimpleLp hp f := by
-  exact ContinuousLinearMap.extend_eq _ (Lp.simpleFunc.denseRange hp)
-    Lp.simpleFunc.isUniformInducing f
 
 variable (𝕜) in
 def Lp.uncurry (hp : p ≠ (⊤ : ℝ≥0∞)) :
@@ -258,7 +296,10 @@ def Lp.uncurry (hp : p ≠ (⊤ : ℝ≥0∞)) :
     · exact isClosed_eq (uncurryLinear (𝕜 := 𝕜) hp).continuous.norm continuous_norm
     · intro s
       change ‖uncurryLinear (𝕜 := 𝕜) hp (s : Lp (Lp E p ν) p μ)‖ = _
-      rw [uncurryLinear_simple hp]
+      have h : uncurryLinear (𝕜 := 𝕜) hp (s : Lp (Lp E p ν) p μ) = uncurrySimpleLp hp s :=
+        ContinuousLinearMap.extend_eq _ (Lp.simpleFunc.denseRange hp)
+          Lp.simpleFunc.isUniformInducing s
+      rw [h]
       exact norm_uncurrySimpleLp hp s
 
 private theorem uncurry_simple_coeFn (hp : p ≠ (⊤ : ℝ≥0∞))
@@ -267,7 +308,10 @@ private theorem uncurry_simple_coeFn (hp : p ≠ (⊤ : ℝ≥0∞))
       ((f : Lp (Lp E p ν) p μ) a : B → E) := by
   change ∀ᵐ a ∂μ, (fun b => uncurryLinear (𝕜 := 𝕜) hp
     (f : Lp (Lp E p ν) p μ) (a, b)) =ᵐ[ν] _
-  rw [uncurryLinear_simple hp]
+  have h : uncurryLinear (𝕜 := 𝕜) hp (f : Lp (Lp E p ν) p μ) = uncurrySimpleLp hp f :=
+    ContinuousLinearMap.extend_eq _ (Lp.simpleFunc.denseRange hp)
+      Lp.simpleFunc.isUniformInducing f
+  rw [h]
   exact uncurrySimpleLp_coeFn hp f
 
 theorem Lp.uncurry_coeFn (hp : p ≠ (⊤ : ℝ≥0∞)) (f : Lp (Lp E p ν) p μ) :

@@ -1,17 +1,21 @@
-import DifferentialGeometry.Topology.LoopSpace.RadialExtension
-import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+public import DifferentialGeometry.Topology.LoopSpace.RadialExtension
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory Set Filter
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open scoped Topology NNReal ENNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Complex
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -86,6 +90,6 @@ theorem radial_quadratic_variation_eq_sum (ψ : ℝ → ℝ) (z : ℂ)
     Matrix.cons_val_zero, Matrix.cons_val_one, Complex.I_mul_re, Complex.I_mul_im]
   ring
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Complex
 
 end

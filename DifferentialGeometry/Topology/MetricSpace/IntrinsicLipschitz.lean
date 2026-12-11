@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
-import DifferentialGeometry.Topology.LocalLipschitzVariation
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzVariation
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
+
+public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -48,7 +51,6 @@ def stdSimplexCoordinateHomeomorph (n : ℕ) :
         (continuous_apply j).comp continuous_subtype_val))
     · exact (continuous_apply j).comp continuous_subtype_val
 
-
 @[simp]
 theorem stdSimplexCoordinateHomeomorph_apply (n : ℕ)
     (x : coordinateSet ℝ (Fin (n + 1))) (i : Fin n) :
@@ -58,19 +60,16 @@ theorem stdSimplexCoordinateHomeomorph_apply (n : ℕ)
 theorem stdSimplexCoordinateHomeomorph_symm_apply_zero (n : ℕ) (x : coordinateSimplex n) :
     ((stdSimplexCoordinateHomeomorph n).symm x).val 0 = 1 - ∑ i, x.val i := rfl
 
-
 @[simp]
 theorem stdSimplexCoordinateHomeomorph_symm_apply_succ (n : ℕ)
     (x : coordinateSimplex n) (i : Fin n) :
     ((stdSimplexCoordinateHomeomorph n).symm x).val i.succ = x.val i := rfl
-
 
 theorem isCompact_coordinateSimplex (n : ℕ) : IsCompact (coordinateSimplex n) := by
   have : CompactSpace (coordinateSimplex n) :=
     (stdSimplexCoordinateHomeomorph n).surjective.compactSpace
       (stdSimplexCoordinateHomeomorph n).continuous
   exact isCompact_iff_compactSpace.mpr this
-
 
 theorem convex_coordinateSimplex (n : ℕ) : Convex ℝ (coordinateSimplex n) := by
   intro x hx y hy a b ha hb hab
@@ -111,7 +110,6 @@ theorem interior_coordinateSimplex (n : ℕ) :
   simp_rw [heval]
   ext x
   simp
-
 
 theorem interior_coordinateSimplex_nonempty (n : ℕ) :
     (interior (coordinateSimplex n)).Nonempty := by

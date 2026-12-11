@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 universe u uE uH
 
@@ -46,7 +50,7 @@ def PointedRiemannianSeq.scaleMetric
 variable {X : PointedRiemannianSeq.{u, uE, uH} I}
   {L : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}
 
-def PointedRiemannianConvergenceMaps.scaleMetric
+def Convergence.PointedRiemannianConvergenceMaps.scaleMetric
     (Phi : PointedRiemannianConvergenceMaps X L f) (c : ℝ) (hc : 0 < c) :
     PointedRiemannianConvergenceMaps (X.scaleMetric c hc) (L.scaleMetric c hc) f where
   partialDiffeomorph := Phi.partialDiffeomorph
@@ -54,25 +58,25 @@ def PointedRiemannianConvergenceMaps.scaleMetric
   base_mem := Phi.base_mem
   basepoint_map := Phi.basepoint_map
 
-@[simp] theorem PointedRiemannianConvergenceMaps.scaleMetric_partialDiffeomorph
+@[simp] theorem Convergence.PointedRiemannianConvergenceMaps.scaleMetric_partialDiffeomorph
     (Phi : PointedRiemannianConvergenceMaps X L f) (c : ℝ) (hc : 0 < c) (k : ℕ) :
     (Phi.scaleMetric c hc).partialDiffeomorph k = Phi.partialDiffeomorph k := rfl
 
-@[simp] theorem PointedRiemannianConvergenceMaps.scaleMetric_source
+@[simp] theorem Convergence.PointedRiemannianConvergenceMaps.scaleMetric_source
     (Phi : PointedRiemannianConvergenceMaps X L f) (c : ℝ) (hc : 0 < c) (k : ℕ) :
     (Phi.scaleMetric c hc).source k = Phi.source k := rfl
 
-@[simp] theorem PointedRiemannianConvergenceMaps.scaleMetric_target
+@[simp] theorem Convergence.PointedRiemannianConvergenceMaps.scaleMetric_target
     (Phi : PointedRiemannianConvergenceMaps X L f) (c : ℝ) (hc : 0 < c) (k : ℕ) :
     (Phi.scaleMetric c hc).target k = Phi.target k := rfl
 
-@[simp] theorem PointedRiemannianConvergenceMaps.scaleMetric_map
+@[simp] theorem Convergence.PointedRiemannianConvergenceMaps.scaleMetric_map
     (Phi : PointedRiemannianConvergenceMaps X L f) (c : ℝ) (hc : 0 < c) (k : ℕ) :
     (Phi.scaleMetric c hc).map k = Phi.map k := rfl
 
 variable [FiniteDimensional ℝ E]
 
-def MetricSourceData.scaleMetric
+def Convergence.MetricSourceData.scaleMetric
     {Phi : PointedRiemannianConvergenceMaps X L f} {k : ℕ}
     (D : MetricSourceData Phi k) (c : ℝ) (hc : 0 < c) :
     MetricSourceData (Phi.scaleMetric c hc) k where
@@ -95,32 +99,27 @@ def MetricSourceData.scaleMetric
     intro x v w
     exact congrArg (c * ·) (D.pullback_inner x v w)
 
-private theorem MetricSourceData.scaleMetric_derivNormSupOn_le
+private theorem Convergence.MetricSourceData.scaleMetric_derivNormSupOn_le
     {Phi : PointedRiemannianConvergenceMaps X L f} {k : ℕ}
     (D : MetricSourceData Phi k) (c : ℝ) (hc : 0 < c)
     {K : Set L.M} (hK : IsCompact K) (hKsrc : K ⊆ Phi.source k) (p : ℕ) :
     (D.scaleMetric c hc).derivNormSupOn K p ≤
-      metricJetScaleLoss c p * D.derivNormSupOn K p := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : TopologicalSpace (MetricSourceDomain Phi k) := D.topology
-  let : ChartedSpace H (MetricSourceDomain Phi k) := D.charted
-  let : IsManifold I ∞ (MetricSourceDomain Phi k) := D.smooth
-  let : T2Space (MetricSourceDomain Phi k) := D.t2
-  exact @metricDerivNormSupOn_scale_all_le E _ _ _ H _ I (MetricSourceDomain Phi k)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricJetScaleLoss c p * D.derivNormSupOn K p := by
+  exact @DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn_scale_all_le E _ _ _ H _ I (MetricSourceDomain Phi k)
     D.topology D.charted D.smooth D.t2 c hc (metricSourceCompactSet Phi k K)
     (D.compact_preimage K hK hKsrc) p D.pullbackMetric D.limitMetric D.referenceMetric
 
-def MetricConvergenceData.scaleMetric
+def Convergence.MetricConvergenceData.scaleMetric
     {Phi : PointedRiemannianConvergenceMaps X L f}
     (C : MetricConvergenceData Phi) (c : ℝ) (hc : 0 < c) :
     MetricConvergenceData (Phi.scaleMetric c hc) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact {
     domain k := (C.domain k).scaleMetric c hc
     converges := by
       intro K hK p epsilon hepsilon
-      have hA := metricJetScaleLoss_pos c p
-      obtain ⟨N, hN⟩ := C.converges K hK p (epsilon / metricJetScaleLoss c p)
+      have hA := DifferentialGeometry.Geometry.Metric.Convergence.metricJetScaleLoss_pos c p
+      obtain ⟨N, hN⟩ := C.converges K hK p (epsilon / DifferentialGeometry.Geometry.Metric.Convergence.metricJetScaleLoss c p)
         (div_pos hepsilon hA)
       refine ⟨N, fun k hk => ?_⟩
       obtain ⟨hsource, hnorm⟩ := hN k hk
@@ -129,7 +128,7 @@ def MetricConvergenceData.scaleMetric
       exact hbound.trans_lt ((mul_lt_mul_of_pos_left hnorm hA).trans_eq
         (mul_div_cancel₀ epsilon hA.ne')) }
 
-def PointedRiemannianConverges.scaleMetric
+def Convergence.PointedRiemannianConverges.scaleMetric
     {Phi : PointedRiemannianConvergenceMaps X L f}
     (C : PointedRiemannianConverges X L f Phi) (c : ℝ) (hc : 0 < c) :
     PointedRiemannianConverges (X.scaleMetric c hc) (L.scaleMetric c hc) f
@@ -137,14 +136,14 @@ def PointedRiemannianConverges.scaleMetric
   metrics := C.metrics.scaleMetric c hc
 
 theorem CanonicalMetricCompactness.canonicalSourceData_scaleMetric
-    (Phi : PointedRiemannianConvergenceMaps X L f) (c : ℝ) (hc : 0 < c) (k : ℕ) :
+    (Phi : Convergence.PointedRiemannianConvergenceMaps X L f) (c : ℝ) (hc : 0 < c) (k : ℕ) :
     (canonicalSourceData Phi k).scaleMetric c hc =
       canonicalSourceData (Phi.scaleMetric c hc) k := by
-  unfold canonicalSourceData MetricSourceData.ofRestrictPullback
-    MetricSourceData.ofCanonical MetricSourceData.scaleMetric
+  unfold canonicalSourceData Convergence.MetricSourceData.ofRestrictPullback
+    Convergence.MetricSourceData.ofCanonical Convergence.MetricSourceData.scaleMetric
   congr 1
 
-theorem MetricConvergenceData.scaleMetric_domain_eq_canonical
+theorem Convergence.MetricConvergenceData.scaleMetric_domain_eq_canonical
     {Phi : PointedRiemannianConvergenceMaps X L f}
     (C : MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
@@ -154,4 +153,4 @@ theorem MetricConvergenceData.scaleMetric_domain_eq_canonical
   change (C.domain k).scaleMetric c hc = _
   rw [hcanonical k, CanonicalMetricCompactness.canonicalSourceData_scaleMetric]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed

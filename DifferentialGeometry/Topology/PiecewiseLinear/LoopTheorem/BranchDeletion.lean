@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
+public import DifferentialGeometry.Topology.Connected.FinitePartitions
+
+@[expose] public section
 
 open Set Topology
 
@@ -58,37 +61,9 @@ theorem exists_equiv_of_isClosed_isConnected_partition {X : Type*} [TopologicalS
     (hfdisjoint : Pairwise fun a a' => Disjoint (f a) (f a'))
     (hgdisjoint : Pairwise fun b b' => Disjoint (g b) (g b'))
     (hunion : ⋃ a, f a = ⋃ b, g b) :
-    ∃ e : α ≃ β, ∀ a, f a = g (e a) := by
-  have hfsub : ∀ a, f a ⊆ ⋃ b, g b := by
-    intro a
-    rw [← hunion]
-    exact subset_iUnion f a
-  have hgsub : ∀ b, g b ⊆ ⋃ a, f a := by
-    intro b
-    rw [hunion]
-    exact subset_iUnion g b
-  have hfg : ∀ a, ∃ b, f a ⊆ g b := fun a =>
-    subset_of_isPreconnected_of_iUnion_isClosed hgclosed hgdisjoint (hfconn a).isPreconnected
-      (hfconn a).nonempty (hfsub a)
-  have hgf : ∀ b, ∃ a, g b ⊆ f a := fun b =>
-    subset_of_isPreconnected_of_iUnion_isClosed hfclosed hfdisjoint (hgconn b).isPreconnected
-      (hgconn b).nonempty (hgsub b)
-  choose F hF using hfg
-  choose G hG using hgf
-  have hGF : ∀ a, G (F a) = a := by
-    intro a
-    by_contra hne
-    obtain ⟨y, hy⟩ := (hfconn a).nonempty
-    exact Set.disjoint_left.mp (hfdisjoint hne) (hG (F a) (hF a hy)) hy
-  have hFG : ∀ b, F (G b) = b := by
-    intro b
-    by_contra hne
-    obtain ⟨y, hy⟩ := (hgconn b).nonempty
-    exact Set.disjoint_left.mp (hgdisjoint hne) (hF (G b) (hG b hy)) hy
-  refine ⟨⟨F, G, hGF, hFG⟩, fun a => Subset.antisymm (hF a) ?_⟩
-  have h := hG (F a)
-  rw [hGF a] at h
-  exact h
+    ∃ e : α ≃ β, ∀ a, f a = g (e a) :=
+  finite_connected_partitions_equiv f g hfconn hgconn hfclosed hgclosed
+    hfdisjoint hgdisjoint hunion
 
 section Saturated
 
@@ -312,26 +287,15 @@ noncomputable def deletedBranchTriangulation (T : NormalSingularSetTriangulation
     rw [hD']
     exact T.map_boundaryComplex_deletedBranchComplex_space c _
 
-theorem deletedBranchTriangulation_complex (T : NormalSingularSetTriangulation D BdM)
-    (c : T.Branch)
-    (hD' : doublePointSet D' D'.domain = doublePointSet D D.domain \ T.branchCarrier c) :
-    (T.deletedBranchTriangulation c hD').complex = T.deletedBranchComplex c :=
-  rfl
-
 theorem nonempty_of_doublePointSet_eq_sdiff_branchCarrier
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch)
     (hD' : doublePointSet D' D'.domain = doublePointSet D D.domain \ T.branchCarrier c) :
     Nonempty (NormalSingularSetTriangulation D' BdM) :=
   ⟨T.deletedBranchTriangulation c hD'⟩
 
-theorem isCompact_branchCarrier (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
-    IsCompact (T.branchCarrier c) :=
-  (T.isCompact_branchComplex_space c).image_of_continuousOn
-    (T.piece.piece.continuousOn.mono (T.branchComplex_space_subset_piece c))
-
 theorem isClosed_branchCarrier [T2Space M] (T : NormalSingularSetTriangulation D BdM)
     (c : T.Branch) : IsClosed (T.branchCarrier c) :=
-  (T.isCompact_branchCarrier c).isClosed
+  (T.branchCarrier_isCompact c).isClosed
 
 theorem iUnion_branchCarrier_ne (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
     ⋃ b : {b : T.Branch // b ≠ c}, T.branchCarrier b.1 =

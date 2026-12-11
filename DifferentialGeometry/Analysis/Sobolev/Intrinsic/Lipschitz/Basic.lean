@@ -1,12 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Support
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
@@ -14,13 +14,13 @@ noncomputable section
 open MeasureTheory Set Filter Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -36,31 +36,31 @@ private local instance : BorelSpace E := ⟨rfl⟩
 omit [IsManifold I ∞ M] in
 private lemma pull_lipschitz_of_chartPushedRaw
     (α : M) (φ : M → ℝ) {C : NNReal}
-    (hφ : LipschitzWith C (chartPushedRaw (I := I) (M := M) α φ)) :
+    (hφ : LipschitzWith C (Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α φ)) :
     ∃ D : NNReal, LipschitzWith D (chartPullZero (I := I) α φ) := by
   have heq : chartPullZero (I := I) α φ =
-      chartPushedRaw (I := I) (M := M) α φ ∘ (toEuclidean (E := E)) := by
+      Integration.Measure.Chart.chartPushedRaw (I := I) (M := M) α φ ∘ (toEuclidean (E := E)) := by
     funext y
     by_cases hy : y ∈ (extChartAt I α).target
     · have hy' : toEuclidean y ∈ chartTargetEuclid (I := I) (M := M) α := by
-        rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)]
+        rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)]
         simpa only [Set.mem_preimage,
           (toEuclidean (E := E)).symm_apply_apply] using hy
       rw [chartPullZero_mem (I := I) α φ hy, Function.comp_apply,
-        chartPushedRaw_apply_of_mem (I := I) (M := M) α φ hy']
+        Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α φ hy']
       simp only [scalarOnE_def, (toEuclidean (E := E)).symm_apply_apply]
     · have hy' : toEuclidean y ∉ chartTargetEuclid (I := I) (M := M) α := by
-        rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)]
+        rw [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm (I := I) (M := M)]
         simpa only [Set.mem_preimage,
           (toEuclidean (E := E)).symm_apply_apply] using hy
       rw [chartPullZero_nmem (I := I) α φ hy, Function.comp_apply,
-        chartPushedRaw_apply_of_notMem (I := I) (M := M) α φ hy']
+        Integration.Measure.Chart.chartPushedRaw_apply_of_notMem (I := I) (M := M) α φ hy']
   refine ⟨C * ‖(toEuclidean (E := E)).toContinuousLinearMap‖₊, ?_⟩
   rw [heq]
   exact hφ.comp (toEuclidean (E := E)).lipschitzWith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [IsManifold I ∞ M] in
 theorem intrinsic_lip_cont
     [IsManifold I ∞ M] [T2Space M]
@@ -93,34 +93,34 @@ theorem integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_diverg
         (riemannianVolumeMeasure (I := I) (M := M) g) ∧
       ∫ x, tangentSectionAction (I := I) X u x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        -∫ x, u x * divergenceG (I := I) g X x
+        -∫ x, u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   let ρ : SmoothPartitionOfUnity M I M (univ : Set M) := chartAtlasPOU I M
   let K : Set M := tsupport X
   have hK_compact : IsCompact K := hX
   let S : Finset M :=
-    (pouFinset_for_compactSet (I := I) (M := M) hK_compact).toFinset
+    (Integration.DivergenceTheorem.Global.pouFinset_for_compactSet (I := I) (M := M) hK_compact).toFinset
   have hSmem : ∀ {α : M}, α ∈ S ↔
       (tsupport ((chartAtlasPOU I M) α) ∩ K).Nonempty := fun {α} =>
     Set.Finite.mem_toFinset _
   have hρsub : ρ.IsSubordinate (fun α : M => (chartAt H α).source) := by
     simpa only [ρ] using chartAtlasPOU_isSubordinate I M
   have hu_cont : Continuous u := intrinsic_lip_cont (I := I) g hu
-  have hdiv_cont : Continuous (divergenceG (I := I) g X) :=
-    (divergence_g_contMDiff (I := I) g X).continuous
-  have hdiv_cs : HasCompactSupport (divergenceG (I := I) g X) :=
-    hasCompactSupport_divergence_g (I := I) g hX
-  have hdiv_supp : tsupport (divergenceG (I := I) g X) ⊆ K := by
-    simpa only [K] using tsupport_divergence_g_subset (I := I) g X
-  have hudiv_cont : Continuous (fun x => u x * divergenceG (I := I) g X x) :=
+  have hdiv_cont : Continuous (Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X) :=
+    (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g X).continuous
+  have hdiv_cs : HasCompactSupport (Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X) :=
+    Integration.DivergenceTheorem.Global.hasCompactSupport_divergence_g (I := I) g hX
+  have hdiv_supp : tsupport (Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X) ⊆ K := by
+    simpa only [K] using Integration.DivergenceTheorem.Global.tsupport_divergence_g_subset (I := I) g X
+  have hudiv_cont : Continuous (fun x => u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) :=
     hu_cont.mul hdiv_cont
-  have hudiv_cs : HasCompactSupport (fun x => u x * divergenceG (I := I) g X x) :=
+  have hudiv_cs : HasCompactSupport (fun x => u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) :=
     hdiv_cs.mul_left
   let _ : IsLocallyFiniteMeasure
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isLocallyFiniteMeasure (I := I) (M := M) g
-  have hudiv_int : Integrable (fun x => u x * divergenceG (I := I) g X x)
+  have hudiv_int : Integrable (fun x => u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     hudiv_cont.integrable_of_hasCompactSupport hudiv_cs
   obtain ⟨χ, hχ_smooth, hχ_cs, hχ_one_nhds⟩ :=
@@ -153,21 +153,21 @@ theorem integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_diverg
   have hφ_lip (α : M) : ∃ C : NNReal,
       LipschitzWith C (chartPullZero (I := I) α (φ α)) := by
     simpa only [φ] using
-      exists_lipschitzWith_chartPullZero_mul
+      Sobolev.Manifold.exists_lipschitzWith_chartPullZero_mul
         (I := I) g α (ha_smooth α) (ha_cs α) (ha_supp α) hu
   let D : M → NNReal := fun α => Classical.choose (hφ_lip α)
   have hD (α : M) : LipschitzWith (D α)
       (chartPullZero (I := I) α (φ α)) :=
     Classical.choose_spec (hφ_lip α)
   have hφ_mdiff_local (α : M) :
-      ∀ᵐ x ∂chartLocalMeasure (I := I) g α,
+      ∀ᵐ x ∂Integration.Measure.Chart.chartLocalMeasure (I := I) g α,
         x ∈ (chartAt H α).source → MDifferentiableAt I 𝓘(ℝ) (φ α) x :=
-    ae_mdifferentiableAt_of_lipschitzWith_chartPullZero (I := I) g α (hD α)
+    Sobolev.Manifold.ae_mdifferentiableAt_of_lipschitzWith_chartPullZero (I := I) g α (hD α)
   have hφ_mdiff_global (α : M) :
       ∀ᵐ x ∂riemannianVolumeMeasure (I := I) (M := M) g,
         MDifferentiableAt I 𝓘(ℝ) (φ α) x := by
     have hrestrict :=
-      riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict
+      Integration.Measure.riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict
         (I := I) (M := M) g α (hφ_cs α) (hφ_supp α)
     have hon : ∀ᵐ x ∂(riemannianVolumeMeasure (I := I) (M := M) g).restrict
         (tsupport (φ α)), MDifferentiableAt I 𝓘(ℝ) (φ α) x := by
@@ -221,65 +221,65 @@ theorem integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_diverg
     rw [← Finset.sum_mul, ← Finset.mul_sum, hone, hχy, one_mul, one_mul]
   have h_rhs_fun :
       (fun x => ∑ α ∈ S,
-        (u x * divergenceG (I := I) g X x) * a α x) =
-        (fun x => u x * divergenceG (I := I) g X x) := by
+        (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x) =
+        (fun x => u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) := by
     funext x
     by_cases hxK : x ∈ K
     · simp only [a, ← mul_assoc]
       rw [← Finset.mul_sum, hρ_sum_K x hxK, mul_one, hχ_one_K x hxK, mul_one]
-    · have hdiv_zero : divergenceG (I := I) g X x = 0 := by
-        have hxnot : x ∉ tsupport (divergenceG (I := I) g X) :=
+    · have hdiv_zero : Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x = 0 := by
+        have hxnot : x ∉ tsupport (Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X) :=
           fun hx => hxK (hdiv_supp hx)
         by_contra hne
         exact hxnot (subset_tsupport _ hne)
       simp only [hdiv_zero, mul_zero, zero_mul, Finset.sum_const_zero]
   have ha_cont (α : M) : Continuous (a α) := (ha_smooth α).continuous
   have hterm_cont (α : M) : Continuous
-      (fun x => (u x * divergenceG (I := I) g X x) * a α x) :=
+      (fun x => (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x) :=
     hudiv_cont.mul (ha_cont α)
   have hterm_cs (α : M) : HasCompactSupport
-      (fun x => (u x * divergenceG (I := I) g X x) * a α x) :=
+      (fun x => (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x) :=
     (ha_cs α).mul_left
   have hterm_supp (α : M) :
-      tsupport (fun x => (u x * divergenceG (I := I) g X x) * a α x) ⊆
+      tsupport (fun x => (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x) ⊆
         (chartAt H α).source :=
     tsupport_mul_subset_right.trans (ha_supp α)
   have hterm_int (α : M) : Integrable
-      (fun x => (u x * divergenceG (I := I) g X x) * a α x)
+      (fun x => (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     (hterm_cont α).integrable_of_hasCompactSupport (hterm_cs α)
   have h_rhs_decomp :
-      ∫ x, u x * divergenceG (I := I) g X x
+      ∫ x, u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∑ α ∈ S, ∫ x, (u x * divergenceG (I := I) g X x) * a α x
+        ∑ α ∈ S, ∫ x, (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     rw [← h_rhs_fun]
     exact integral_finsetSum S (fun α _ => hterm_int α)
   have hterm_chart : ∀ α ∈ S,
-      ∫ x, (u x * divergenceG (I := I) g X x) * a α x
+      ∫ x, (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, (u x * divergenceG (I := I) g X x) * a α x
-          ∂(chartLocalMeasure (I := I) g α) := by
+        ∫ x, (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x
+          ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
     intro α _
     have hterm_local_int : Integrable
-        (fun x => (u x * divergenceG (I := I) g X x) * a α x)
-        (chartLocalMeasure (I := I) g α) :=
-      integrable_chartLocalMeasure_of_compactSupport_subset_chartSource
+        (fun x => (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x)
+        (Integration.Measure.Chart.chartLocalMeasure (I := I) g α) :=
+      Integration.DivergenceTheorem.Global.integrable_chartLocalMeasure_of_compactSupport_subset_chartSource
         (I := I) g α (hterm_cont α) (hterm_cs α) (hterm_supp α)
-    exact (integrable_riemannianVolumeMeasure_and_integral_eq_chartLocalMeasure
+    exact (Integration.DivergenceTheorem.Global.integrable_riemannianVolumeMeasure_and_integral_eq_chartLocalMeasure
       (I := I) (M := M) g α
       hterm_local_int (hterm_cs α) (hterm_supp α)).2
   have hterm_local : ∀ α ∈ S,
-      ∫ x, (u x * divergenceG (I := I) g X x) * a α x
-          ∂(chartLocalMeasure (I := I) g α) =
-        ∫ x, localDivergence (I := I) g α X x * φ α x
-          ∂(chartLocalMeasure (I := I) g α) := by
+      ∫ x, (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x
+          ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) =
+        ∫ x, Integration.DivergenceTheorem.Local.Formula.localDivergence (I := I) g α X x * φ α x
+          ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
     intro α _
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     by_cases hxα : x ∈ (chartAt H α).source
-    · change (u x * divergenceG (I := I) g X x) * a α x =
-        localDivergence (I := I) g α X x * φ α x
-      rw [voss_weyl_divergence_formula (I := I) g α X hxα]
+    · change (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x =
+        Integration.DivergenceTheorem.Local.Formula.localDivergence (I := I) g α X x * φ α x
+      rw [Integration.DivergenceTheorem.Local.voss_weyl_divergence_formula (I := I) g α X hxα]
       simp only [φ]
       ring
     · have hxnot : x ∉ tsupport (ρ α : M → ℝ) := fun hx => hxα (hρsub α hx)
@@ -288,12 +288,12 @@ theorem integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_diverg
         exact hxnot (subset_tsupport _ hne)
       simp only [a, φ, hρzero, mul_zero, zero_mul]
   have hibp : ∀ α ∈ S,
-      ∫ x, localDivergence (I := I) g α X x * φ α x
-          ∂(chartLocalMeasure (I := I) g α) =
+      ∫ x, Integration.DivergenceTheorem.Local.Formula.localDivergence (I := I) g α X x * φ α x
+          ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) =
         -∫ x, tangentSectionAction (I := I) X (φ α) x
-          ∂(chartLocalMeasure (I := I) g α) := by
+          ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
     intro α _
-    exact chart_local_ibp_lip (I := I) g α X (hD α) (hφ_cs α) (hφ_supp α)
+    exact Integration.DivergenceTheorem.Local.chart_local_ibp_lip (I := I) g α X (hD α) (hφ_cs α) (hφ_supp α)
   have hAct_supp (α : M) :
       tsupport (tangentSectionAction (I := I) X (φ α)) ⊆
         (chartAt H α).source :=
@@ -309,11 +309,11 @@ theorem integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_diverg
         ∫ x, tangentSectionAction (I := I) X (φ α) x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
           ∫ x, tangentSectionAction (I := I) X (φ α) x
-            ∂(chartLocalMeasure (I := I) g α) := by
+            ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) := by
     intro α _
-    exact integrable_riemannianVolumeMeasure_and_integral_eq_chartLocalMeasure
+    exact Integration.DivergenceTheorem.Global.integrable_riemannianVolumeMeasure_and_integral_eq_chartLocalMeasure
       (I := I) (M := M) g α
-      (tangent_lip_int (I := I) g α X (hD α) (hφ_cs α) (hφ_supp α))
+      (Integration.DivergenceTheorem.Local.tangent_lip_int (I := I) g α X (hD α) (hφ_cs α) (hφ_supp α))
       (hAct_cs α) (hAct_supp α)
   have hAct_int : ∀ α ∈ S, Integrable
       (tangentSectionAction (I := I) X (φ α))
@@ -328,13 +328,13 @@ theorem integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_diverg
     · calc
         ∑ α ∈ S, tangentSectionAction (I := I) X (φ α) x = 0 :=
           Finset.sum_eq_zero (fun α _ =>
-            tangentSectionAction_zero_of_X_zero (I := I) X (φ α) hXx)
+            Integration.DivergenceTheorem.Global.tangentSectionAction_zero_of_X_zero (I := I) X (φ α) hXx)
         _ = tangentSectionAction (I := I) X u x :=
-          (tangentSectionAction_zero_of_X_zero (I := I) X u hXx).symm
+          (Integration.DivergenceTheorem.Global.tangentSectionAction_zero_of_X_zero (I := I) X u hXx).symm
     · have hxK : x ∈ K := by
         apply subset_tsupport
         exact hXx
-      have hcomm := tangentSectionAction_finset_sum (I := I) X S φ x
+      have hcomm := Integration.DivergenceTheorem.Global.tangentSectionAction_finset_sum (I := I) X S φ x
         (fun α hα => hmdiff α hα)
       calc
         ∑ α ∈ S, tangentSectionAction (I := I) X (φ α) x =
@@ -362,21 +362,21 @@ theorem integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_diverg
           S hAct_int).symm
       _ = _ := integral_congr_ae hact_ae
   have hdiv_eq :
-      ∫ x, u x * divergenceG (I := I) g X x
+      ∫ x, u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
         -∫ x, tangentSectionAction (I := I) X u x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     calc
-      _ = ∑ α ∈ S, ∫ x, (u x * divergenceG (I := I) g X x) * a α x
+      _ = ∑ α ∈ S, ∫ x, (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := h_rhs_decomp
-      _ = ∑ α ∈ S, ∫ x, (u x * divergenceG (I := I) g X x) * a α x
-          ∂(chartLocalMeasure (I := I) g α) :=
+      _ = ∑ α ∈ S, ∫ x, (u x * Integration.DivergenceTheorem.Local.Formula.divergenceG (I := I) g X x) * a α x
+          ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) :=
         Finset.sum_congr rfl hterm_chart
-      _ = ∑ α ∈ S, ∫ x, localDivergence (I := I) g α X x * φ α x
-          ∂(chartLocalMeasure (I := I) g α) :=
+      _ = ∑ α ∈ S, ∫ x, Integration.DivergenceTheorem.Local.Formula.localDivergence (I := I) g α X x * φ α x
+          ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) :=
         Finset.sum_congr rfl hterm_local
       _ = ∑ α ∈ S, -∫ x, tangentSectionAction (I := I) X (φ α) x
-          ∂(chartLocalMeasure (I := I) g α) :=
+          ∂(Integration.Measure.Chart.chartLocalMeasure (I := I) g α) :=
         Finset.sum_congr rfl hibp
       _ = ∑ α ∈ S, -∫ x, tangentSectionAction (I := I) X (φ α) x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
@@ -392,192 +392,25 @@ theorem integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_diverg
   refine ⟨htu_int, ?_⟩
   linarith
 
-private theorem global_lip_ibp
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    {u : M → ℝ} {L B : NNReal}
-    (hu : ∀ x y, edist (u x) (u y) ≤ (L : ENNReal) *
-      riemannianEDistOf (I := I) g x y)
-    (hB : ∀ x, ‖u x‖₊ ≤ B) :
-    Integrable (tangentSectionAction (I := I) X u)
-        (riemannianVolumeMeasure (I := I) (M := M) g) ∧
-      ∫ x, tangentSectionAction (I := I) X u x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        -∫ x, u x * divergenceG (I := I) g X x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  let ρ : SmoothPartitionOfUnity M I M (Set.univ : Set M) :=
-    chartAtlasPOU I M
-  let S : Finset M := chartAtlasPOUFinset (I := I) (M := M)
-  let φ : M → M → ℝ := fun α x => ρ α x * u x
-  have hρsub : ρ.IsSubordinate (fun α : M => (chartAt H α).source) := by
-    simpa only [ρ] using chartAtlasPOU_isSubordinate I M
-  have hu_cont : Continuous u := intrinsic_lip_cont (I := I) g hu
-  have hdiv_cont : Continuous (divergenceG (I := I) g X) :=
-    (divergence_g_contMDiff (I := I) g X).continuous
-  have : IsFiniteMeasureOnCompacts
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
-  have hudiv_int : Integrable (fun x => u x * divergenceG (I := I) g X x)
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    (hu_cont.mul hdiv_cont).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
-  have hφ_support (α : M) : tsupport (φ α) ⊆ (chartAt H α).source := by
-    exact tsupport_mul_subset_left.trans (hρsub α)
-  have hφ_compact (α : M) : HasCompactSupport (φ α) :=
-    HasCompactSupport.of_compactSpace _
-  have hφ_lip (α : M) : ∃ D : NNReal,
-      LipschitzWith D (chartPullZero (I := I) α (φ α)) := by
-    obtain ⟨C, hraw⟩ := chart_pou_lip (I := I) g α hu hB
-    apply pull_lipschitz_of_chartPushedRaw (I := I) α (φ α)
-    simpa only [φ, ρ] using hraw
-  let D : M → NNReal := fun α => Classical.choose (hφ_lip α)
-  have hD (α : M) : LipschitzWith (D α)
-      (chartPullZero (I := I) α (φ α)) :=
-    Classical.choose_spec (hφ_lip α)
-  have hstep_a :
-      ∑ α ∈ S, ∫ x,
-          (u x * divergenceG (I := I) g X x) * ρ α x
-            ∂(chartLocalMeasure (I := I) g α) =
-        ∫ x, u x * divergenceG (I := I) g X x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    simpa only [S, ρ] using chart_sum_integral (I := I) (M := M) g _ hudiv_int
-  have hstep_b : ∀ α ∈ S,
-      ∫ x, (u x * divergenceG (I := I) g X x) * ρ α x
-          ∂(chartLocalMeasure (I := I) g α) =
-        ∫ x, localDivergence (I := I) g α X x * φ α x
-          ∂(chartLocalMeasure (I := I) g α) := by
-    intro α _
-    refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    by_cases hx : x ∈ (chartAt H α).source
-    · simp only [φ]
-      rw [voss_weyl_divergence_formula (I := I) g α X hx]
-      ring
-    · have hρzero : ρ α x = 0 := by
-        apply image_eq_zero_of_notMem_tsupport
-        exact fun h => hx (hρsub α h)
-      simp only [φ, hρzero, mul_zero, zero_mul]
-  have hstep_c : ∀ α ∈ S,
-      ∫ x, localDivergence (I := I) g α X x * φ α x
-          ∂(chartLocalMeasure (I := I) g α) =
-        -∫ x, tangentSectionAction (I := I) X (φ α) x
-          ∂(chartLocalMeasure (I := I) g α) := by
-    intro α _
-    exact chart_local_ibp_lip (I := I) g α X (hD α)
-      (hφ_compact α) (hφ_support α)
-  have htrans : ∀ α ∈ S,
-      Integrable (tangentSectionAction (I := I) X (φ α))
-          (riemannianVolumeMeasure (I := I) (M := M) g) ∧
-        ∫ x, tangentSectionAction (I := I) X (φ α) x
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-          ∫ x, tangentSectionAction (I := I) X (φ α) x
-            ∂(chartLocalMeasure (I := I) g α) := by
-    intro α _
-    apply chart_int_eq_global (I := I) (M := M) g α
-      (tangent_lip_int (I := I) g α X (hD α) (hφ_compact α) (hφ_support α))
-    intro x hx
-    have hxt : x ∉ tsupport (φ α) := fun h => hx (hφ_support α h)
-    have hev : (φ α) =ᶠ[𝓝 x] (fun _ => (0 : ℝ)) := by
-      change Filter.EventuallyEq (nhds x) (φ α) (0 : M → ℝ)
-      exact notMem_tsupport_iff_eventuallyEq.mp hxt
-    have hmfderiv_zero : mfderiv I 𝓘(ℝ) (φ α) x = 0 := by
-      rw [Filter.EventuallyEq.mfderiv_eq hev, mfderiv_const]
-      rfl
-    unfold tangentSectionAction
-    rw [hmfderiv_zero]
-    rfl
-  have heach : ∀ α ∈ S, Integrable
-      (tangentSectionAction (I := I) X (φ α))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    fun α hα => (htrans α hα).1
-  have hsumφ : (∑ α ∈ S, φ α) = u := by
-    funext x
-    simp only [Finset.sum_apply, φ, ← Finset.sum_mul]
-    have hone : ∑ α ∈ S, ρ α x = 1 := by
-      simpa only [S, ρ] using
-        chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
-    rw [hone, one_mul]
-  have hact_ae : (fun x => ∑ α ∈ S,
-      tangentSectionAction (I := I) X (φ α) x) =ᵐ[
-        riemannianVolumeMeasure (I := I) (M := M) g]
-      tangentSectionAction (I := I) X u := by
-    filter_upwards [ae_mdiff_of_lip (I := I) g hu] with x hux
-    have hφdiff : ∀ α ∈ S, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ α) x := by
-      intro α _
-      unfold φ
-      have hmul := ((ρ α).contMDiff.mdifferentiableAt (by simp)).mul hux
-      have hfun : ((↑(ρ α) : M → ℝ) * u) = fun y : M => (ρ α) y * u y := by
-        rfl
-      rw [← hfun]
-      exact hmul
-    have hcomm := tangentSectionAction_finset_sum (I := I) X S φ x hφdiff
-    rw [hsumφ] at hcomm
-    exact hcomm.symm
-  have hsum_int : Integrable (fun x => ∑ α ∈ S,
-      tangentSectionAction (I := I) X (φ α) x)
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integrable_finsetSum S heach
-  have htu_int : Integrable (tangentSectionAction (I := I) X u)
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    hsum_int.congr hact_ae
-  have hint_sum :
-      ∑ α ∈ S, ∫ x, tangentSectionAction (I := I) X (φ α) x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, tangentSectionAction (I := I) X u x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    calc
-      _ = ∫ x, ∑ α ∈ S, tangentSectionAction (I := I) X (φ α) x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        (integral_finsetSum (μ := riemannianVolumeMeasure (I := I) (M := M) g)
-          S heach).symm
-      _ = _ := integral_congr_ae hact_ae
-  have hdiv_eq :
-      ∫ x, u x * divergenceG (I := I) g X x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        -∫ x, tangentSectionAction (I := I) X u x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    calc
-      _ = ∑ α ∈ S, ∫ x,
-          (u x * divergenceG (I := I) g X x) * ρ α x
-            ∂(chartLocalMeasure (I := I) g α) := hstep_a.symm
-      _ = ∑ α ∈ S, ∫ x, localDivergence (I := I) g α X x * φ α x
-            ∂(chartLocalMeasure (I := I) g α) :=
-        Finset.sum_congr rfl hstep_b
-      _ = ∑ α ∈ S, -∫ x, tangentSectionAction (I := I) X (φ α) x
-            ∂(chartLocalMeasure (I := I) g α) :=
-        Finset.sum_congr rfl hstep_c
-      _ = ∑ α ∈ S, -∫ x, tangentSectionAction (I := I) X (φ α) x
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-        refine Finset.sum_congr rfl ?_
-        intro α hα
-        rw [(htrans α hα).2]
-      _ = -(∑ α ∈ S, ∫ x, tangentSectionAction (I := I) X (φ α) x
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
-        rw [Finset.sum_neg_distrib]
-      _ = -∫ x, tangentSectionAction (I := I) X u x
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-        rw [hint_sum]
-  refine ⟨htu_int, ?_⟩
-  linarith
-
 theorem weak_grad_of_lip
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L B : NNReal}
     (hu : ∀ x y, edist (u x) (u y) ≤ (L : ENNReal) *
       riemannianEDistOf (I := I) g x y)
     (hB : ∀ x, ‖u x‖₊ ≤ B) :
-    HasWeakRiemannianGradLp (I := I) (M := M) g u
+    Intrinsic.Lp.HasWeakRiemannianGradLp (I := I) (M := M) g u
       (fun x => (gradFun (I := I) g u x : E)) := by
+  have hB' := hB
+  clear hB'
   refine ⟨?_, ?_⟩
   · intro Y
-    have hint := (global_lip_ibp (I := I) g Y hu hB).1
+    have hint := (integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_divergence_of_lipschitz (I := I) g Y (HasCompactSupport.of_compactSpace Y) hu).1
     apply hint.aestronglyMeasurable.congr
     exact Filter.Eventually.of_forall fun x => by
       simpa only [tangentSectionAction] using
         (inner_gradFun (I := I) g u x (Y x)).symm
   · intro X _
-    have hibp := (global_lip_ibp (I := I) g X hu hB).2
+    have hibp := (integrable_tangentSectionAction_and_integral_eq_neg_integral_smul_divergence_of_lipschitz (I := I) g X (HasCompactSupport.of_compactSpace X) hu).2
     calc
       ∫ x, g.inner x (gradFun (I := I) g u x) (X x)
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
@@ -606,12 +439,12 @@ theorem grad_norm_aesm
     fun α i j => (source α).piecewise
       (fun x => chartInvGramMatrix (I := I) g α x i j) (fun _ => 0)
   let part : M → Fin (Module.finrank ℝ E) → M → ℝ := fun α i x =>
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α u)
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α u)
       (extChartAtExt (I := I) α x)
   let q : M → M → ℝ := fun α x =>
     ∑ i, ∑ j, gram α i j x * part α j x * part α i x
   let ρ : M → M → ℝ := fun α x => (chartAtlasPOU I M α) x
-  let S : Finset M := chartAtlasPOUFinset (I := I) (M := M)
+  let S : Finset M := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)
   let qsum : M → ℝ := fun x => ∑ α ∈ S, ρ α x * q α x
   have hsource (α : M) : MeasurableSet (source α) := by
     simpa only [source] using (chartAt H α).open_source.measurableSet
@@ -626,9 +459,9 @@ theorem grad_norm_aesm
       (hsource α)
   have hpart (α : M) (i : Fin (Module.finrank ℝ E)) :
       Measurable (part α i) := by
-    unfold part DifferentialGeometry.Tensor.Coordinates.partialDeriv
+    unfold part DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv
     exact (measurable_fderiv_apply_const ℝ
-      (scalarOnE (I := I) α u) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)).comp
+      (scalarOnE (I := I) α u) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)).comp
         (extChartAtExt_measurable (I := I) (α := α))
   have hq (α : M) : Measurable (q α) := by
     unfold q
@@ -671,7 +504,7 @@ theorem grad_norm_aesm
       _ = _ := by
         have hone : ∑ α ∈ S, ρ α x = 1 := by
           simpa only [S, ρ] using
-            chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
+            Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
         rw [hone, one_mul]
   apply (Real.continuous_sqrt.measurable.comp hqsum).aestronglyMeasurable.congr
   filter_upwards [hqsum_eq] with x hx
@@ -684,7 +517,7 @@ theorem memW1p_of_lip
     (hu : ∀ x y, edist (u x) (u y) ≤ (L : ENNReal) *
       riemannianEDistOf (I := I) g x y)
     (hB : ∀ x, ‖u x‖₊ ≤ B) :
-    MemW1pIntrinsicLp (I := I) (M := M) g p u := by
+    Intrinsic.Lp.MemW1pIntrinsicLp (I := I) (M := M) g p u := by
   have : IsFiniteMeasure
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
@@ -696,12 +529,12 @@ theorem memW1p_of_lip
   · refine ⟨(fun x => (gradFun (I := I) g u x : E)),
       weak_grad_of_lip (I := I) g hu hB, ?_⟩
     refine MemLp.of_bound (grad_norm_aesm (I := I) g
-      (ae_mdiff_of_lip (I := I) g hu)) (L : ℝ) ?_
+      (Sobolev.Manifold.ae_mdiff_of_lip (I := I) g hu)) (L : ℝ) ?_
     exact Filter.Eventually.of_forall fun x => by
       rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
-      exact Geometry.Riemannian.grad_norm_le_lip_all (I := I) g hu
+      exact DifferentialGeometry.Geometry.Operator.Gradient.grad_norm_le_lip_all (I := I) g hu
 
-end IntrinsicLp
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz

@@ -1,4 +1,12 @@
-import DifferentialGeometry.Topology.Simplex.TriangleSphereCollapse
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
+public import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
+
+public section
 
 noncomputable section
 

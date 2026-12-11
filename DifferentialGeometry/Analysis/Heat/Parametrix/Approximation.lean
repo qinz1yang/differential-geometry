@@ -1,17 +1,20 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
-import DifferentialGeometry.Analysis.Heat.Kernel.GaussianApproximation
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
-import DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
-import DifferentialGeometry.Geometry.Exponential.NormalChartCompatibility
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
+module
+
+public import DifferentialGeometry.Analysis.Heat.Kernel.GaussianApproximation
+public import DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+import all DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
+import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -40,7 +43,7 @@ private theorem param_measurableEmbedding [T2Space M]
       rintro _ ⟨w, _, rfl⟩
       exact hB_source w.2
     simpa only [Function.comp_apply, Set.image_image] using
-      measurableSet_image_param_global (I := I) Ψ hcoeC hsource
+      Integration.Measure.Parametric.measurableSet_image_param_global (I := I) Ψ hcoeC hsource
 
 private theorem map_paramDensity_eq_restrict
     [T2Space M] [SigmaCompactSpace M]
@@ -49,11 +52,11 @@ private theorem map_paramDensity_eq_restrict
     {B : Set E} (hB : MeasurableSet B) (hB_source : B ⊆ Ψ.source) :
     Measure.map (fun w : B => Ψ (w : E))
         (Measure.comap ((↑) : B → E)
-          ((modelHaar (E := E)).withDensity
-            (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w)))) =
-      (riemannianVolumeMeasure (I := I) (M := M) g).restrict (Ψ '' B) := by
-  let ν : Measure E := (modelHaar (E := E)).withDensity
-    (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))
+          ((Integration.Measure.Chart.modelHaar (E := E)).withDensity
+            (fun w => ENNReal.ofReal (Integration.Measure.Parametric.paramDensity (I := I) g Ψ w)))) =
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict (Ψ '' B) := by
+  let ν : Measure E := (Integration.Measure.Chart.modelHaar (E := E)).withDensity
+    (fun w => ENNReal.ofReal (Integration.Measure.Parametric.paramDensity (I := I) g Ψ w))
   have hΨB := param_measurableEmbedding Ψ hB hB_source
   apply Measure.ext_of_lintegral
   intro F hF
@@ -61,13 +64,13 @@ private theorem map_paramDensity_eq_restrict
   rw [← (MeasurableEmbedding.subtype_coe hB).lintegral_map
     (μ := Measure.comap ((↑) : B → E) ν) (fun w : E => F (Ψ w))]
   rw [map_comap_subtype_coe hB]
-  have hd : AEMeasurable (fun w => ENNReal.ofReal (paramDensity g Ψ w))
-      ((modelHaar (E := E)).restrict B) :=
+  have hd : AEMeasurable (fun w => ENNReal.ofReal (Integration.Measure.Parametric.paramDensity g Ψ w))
+      ((Integration.Measure.Chart.modelHaar (E := E)).restrict B) :=
     ENNReal.measurable_ofReal.comp_aemeasurable
-      (((paramDensity_contOn g Ψ).mono hB_source).aemeasurable hB)
-  rw [riemVol_param_lint g Ψ F hB hB_source]
+      (((Integration.Measure.Parametric.paramDensity_contOn g Ψ).mono hB_source).aemeasurable hB)
+  rw [Integration.Measure.Parametric.riemVol_param_lint g Ψ F hB hB_source]
   exact setLIntegral_withDensity_eq_setLIntegral_mul_non_measurable₀
-    (modelHaar (E := E)) hd (fun w => F (Ψ w)) hB
+    (Integration.Measure.Chart.modelHaar (E := E)) hd (fun w => F (Ψ w)) hB
     (Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top))
 
 private theorem integral_image_param_eq
@@ -77,34 +80,34 @@ private theorem integral_image_param_eq
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
     (f : M → V) {B : Set E} (hB : MeasurableSet B)
     (hB_source : B ⊆ Ψ.source) :
-    ∫ y in Ψ '' B, f y ∂riemannianVolumeMeasure (I := I) (M := M) g =
-      ∫ w in B, paramDensity (I := I) g Ψ w • f (Ψ w)
-        ∂modelHaar (E := E) := by
-  let ν : Measure E := (modelHaar (E := E)).withDensity
-    (fun w => ENNReal.ofReal (paramDensity (I := I) g Ψ w))
+    ∫ y in Ψ '' B, f y ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g =
+      ∫ w in B, Integration.Measure.Parametric.paramDensity (I := I) g Ψ w • f (Ψ w)
+        ∂Integration.Measure.Chart.modelHaar (E := E) := by
+  let ν : Measure E := (Integration.Measure.Chart.modelHaar (E := E)).withDensity
+    (fun w => ENNReal.ofReal (Integration.Measure.Parametric.paramDensity (I := I) g Ψ w))
   have hΨB := param_measurableEmbedding Ψ hB hB_source
   rw [← map_paramDensity_eq_restrict g Ψ hB hB_source, hΨB.integral_map]
   rw [← (MeasurableEmbedding.subtype_coe hB).integral_map
     (μ := Measure.comap ((↑) : B → E) ν) (fun w : E => f (Ψ w))]
   rw [map_comap_subtype_coe hB]
-  have hd : AEMeasurable (fun w => ENNReal.ofReal (paramDensity g Ψ w))
-      ((modelHaar (E := E)).restrict B) :=
+  have hd : AEMeasurable (fun w => ENNReal.ofReal (Integration.Measure.Parametric.paramDensity g Ψ w))
+      ((Integration.Measure.Chart.modelHaar (E := E)).restrict B) :=
     ENNReal.measurable_ofReal.comp_aemeasurable
-      (((paramDensity_contOn g Ψ).mono hB_source).aemeasurable hB)
+      (((Integration.Measure.Parametric.paramDensity_contOn g Ψ).mono hB_source).aemeasurable hB)
   rw [setIntegral_withDensity_eq_setIntegral_toReal_smul₀ hd
     (Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top)) _ hB]
   apply setIntegral_congr_fun hB
   intro w hw
   dsimp only
-  rw [ENNReal.toReal_ofReal (paramDensity_pos g Ψ (hB_source hw)).le]
+  rw [ENNReal.toReal_ofReal (Integration.Measure.Parametric.paramDensity_pos g Ψ (hB_source hw)).le]
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Heat.Parametrix
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
+open DifferentialGeometry.Geometry.Comparison.Volume.Bishop
 open Filter
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -122,7 +125,7 @@ private theorem integral_image_framed_eq_volume
     (g : SmoothRiemannianMetric I M) (p : M) (f : M → ℝ)
     {B : Set E} (hB : MeasurableSet B)
     (hBs : B ⊆ (framedExpDiffeo g p).source) :
-    ∫ y in framedExpDiffeo g p '' B, f y ∂riemannianVolumeMeasure (I := I) (M := M) g =
+    ∫ y in framedExpDiffeo g p '' B, f y ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g =
       ∫ z in B, (paramDensity g (framedExpDiffeo g p) z /
         paramDensity g (framedExpDiffeo g p) 0) * f (framedExpDiffeo g p z) := by
   have hd : 0 < paramDensity g (framedExpDiffeo g p) 0 :=
@@ -193,7 +196,7 @@ private theorem tendsto_integral_framed_gaussian_polynomial
       χ ((framedExpDiffeo g p).symm y) *
         Parabolic.Euclidean.heatKernel t (-((framedExpDiffeo g p).symm y)) *
         (∑ k ∈ Finset.range (N + 1), t ^ k * a k y) * f y
-      ∂riemannianVolumeMeasure (I := I) (M := M) g)
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
       (𝓝[>] 0) (𝓝 (a 0 p * f p)) := by
   let Ψ := framedExpDiffeo g p
   let d := paramDensity g Ψ
@@ -207,7 +210,7 @@ private theorem tendsto_integral_framed_gaussian_polynomial
       (Ψ.open_source.mem_nhds (hχs hz))
     exact ((hdz.div_const (d 0)).mul ((ha k hk z hz).comp hΨ)).mul
       (hf.continuousAt.comp hΨ)
-  have hlim := Parabolic.Euclidean.tendsto_integral_heatKernel_smul_cutoff_polynomial
+  have hlim := Heat.Kernel.tendsto_integral_heatKernel_smul_cutoff_polynomial
     N χ A (0 : E) hχ hχc hχ0 hA
   have hA0 : A 0 0 = a 0 p * f p := by
     simp only [A, Ψ, framedExp_zero]
@@ -254,7 +257,7 @@ private theorem tendsto_integral_gaussian_polynomial_manifold_cutoff
     Tendsto (fun t : ℝ => ∫ y,
       χ y * Parabolic.Euclidean.heatKernel t (-((framedExpDiffeo g p).symm y)) *
         (∑ k ∈ Finset.range (N + 1), t ^ k * a k y) * f y
-      ∂riemannianVolumeMeasure (I := I) (M := M) g)
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
       (𝓝[>] 0) (𝓝 (a 0 p * f p)) := by
   classical
   let Ψ := framedExpDiffeo g p
@@ -279,7 +282,7 @@ private theorem tendsto_integral_gaussian_polynomial_manifold_cutoff
     _ = ∫ y in Ψ.target, χ y *
         Parabolic.Euclidean.heatKernel t (-(Ψ.symm y)) *
           (∑ k ∈ Finset.range (N + 1), t ^ k * a k y) * f y
-        ∂riemannianVolumeMeasure (I := I) (M := M) g := by
+        ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g := by
       apply setIntegral_congr_fun Ψ.open_target.measurableSet
       intro y hy
       dsimp only
@@ -293,19 +296,19 @@ private theorem tendsto_integral_gaussian_polynomial_manifold_cutoff
         exact hy (hχs (subset_closure hn))
       simp only [hyχ, zero_mul]
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix
 
-namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private theorem heatKernel_eq_rpow {t : ℝ} (ht : 0 < t) (z : E) :
-    heatKernel t z = (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
+    Parabolic.Euclidean.heatKernel t z = (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
       Real.exp (-‖z‖ ^ 2 / (4 * t)) := by
   have hsqrt : (Real.sqrt t) ^ Module.finrank ℝ E =
       t ^ ((Module.finrank ℝ E : ℝ) / 2) := by
     rw [Real.rpow_div_two_eq_sqrt _ ht.le, Real.rpow_natCast]
-  unfold heatKernel heatScale baseHeat baseHeatMass
+  unfold Parabolic.Euclidean.heatKernel Parabolic.Euclidean.heatScale Parabolic.Euclidean.baseHeat Parabolic.Euclidean.baseHeatMass
   rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, inv_pow,
     Real.sq_sqrt ht.le, hsqrt]
   have he : -(4 : ℝ)⁻¹ * (t⁻¹ * ‖z‖ ^ 2) = -‖z‖ ^ 2 / (4 * t) := by ring
@@ -316,12 +319,13 @@ private theorem heatKernel_eq_rpow {t : ℝ} (ht : 0 < t) (z : E) :
   rw [neg_div, Real.rpow_neg (by positivity), Real.mul_rpow (by positivity) ht.le,
     mul_inv_rev]
 
-end DifferentialGeometry.Analysis.Parabolic.Euclidean
+end DifferentialGeometry.Analysis.Heat.Parametrix
 
-namespace DifferentialGeometry.Analysis.HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Parametrix
 
-open Geometry.Riemannian (IsMetricNorm expMapC2Radius mem_expMapDiffeo_source_of_norm_lt_radius)
-open Geometry.Riemannian.Exponential Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent (IsMetricNorm)
+open DifferentialGeometry.Geometry.Exponential.GaussLemma (expMapC2Radius mem_expMapDiffeo_source_of_norm_lt_radius)
+open DifferentialGeometry.Geometry.Exponential.Inverse.Branch DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -329,8 +333,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -340,13 +344,13 @@ private theorem branch_inv_eq_normalChart_of_norm_lt
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {q : M} (hq : q ∈ B.dom)
     (hsmall : ‖B.inv q‖ < expMapC2Radius g p) :
-    B.inv q = normalChartAt g p q := by
+    B.inv q = DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p q := by
   have hs := mem_expMapDiffeo_source_of_norm_lt_radius g p hsmall
-  have hexp : expMapDiffeo g p (B.inv q) = q :=
-    (expMapDiffeo_apply_eq g p hs).trans
-      ((congrFun (expMap_eq_expMapIntrinsic g hEnorm p) _).trans (B.right_inv hq))
-  have hinv : normalChartAt g p (expMapDiffeo g p (B.inv q)) = B.inv q :=
-    (expMapDiffeo g p).left_inv hs
+  have hexp : DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo g p (B.inv q) = q :=
+    (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo_apply_eq g p hs).trans
+      ((congrFun (DifferentialGeometry.Geometry.Exponential.Intrinsic.expMap_eq_expMapIntrinsic g hEnorm p) _).trans (B.right_inv hq))
+  have hinv : DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo g p (B.inv q)) = B.inv q :=
+    (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo g p).left_inv hs
   rw [hexp] at hinv
   exact hinv.symm
 
@@ -354,17 +358,17 @@ private theorem branchEnergy_eq_framed_norm_sq
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {q : M} (hq : q ∈ B.dom)
     (hsmall : ‖B.inv q‖ < expMapC2Radius g p) :
-    branchEnergy g B q = ‖(framedExpDiffeo g p).symm q‖ ^ 2 / 2 := by
-  rw [branchEnergy, branch_inv_eq_normalChart_of_norm_lt B hq hsmall]
+    DifferentialGeometry.Geometry.Exponential.Inverse.branchEnergy g B q = ‖(framedExpDiffeo g p).symm q‖ ^ 2 / 2 := by
+  rw [DifferentialGeometry.Geometry.Exponential.Inverse.branchEnergy, branch_inv_eq_normalChart_of_norm_lt B hq hsmall]
   change (1 / 2 : ℝ) * g.inner p
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (normalChartAt g p q))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (normalChartAt g p q)) = _
+      ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p q))
+      ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p q)) = _
   have hf := normalFrame_normSq g p ((framedExpDiffeo g p).symm q)
   change g.inner p
       ((normalFrame g p) ((normalFrame g p).symm
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (normalChartAt g p q))))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p q))))
       ((normalFrame g p) ((normalFrame g p).symm
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (normalChartAt g p q)))) = _ at hf
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p q)))) = _ at hf
   rw [ContinuousLinearEquiv.apply_symm_apply] at hf
   rw [hf]
   ring
@@ -376,14 +380,14 @@ theorem heatParametrix_eq_framed_gaussian_polynomial
     heatParametrix g B N t q =
       Parabolic.Euclidean.heatKernel t (-((framedExpDiffeo g p).symm q)) *
         ∑ k ∈ Finset.range (N + 1), t ^ k * heatParametrixCoefficient g p k q := by
-  rw [heatParametrix, Parabolic.Euclidean.heatKernel_eq_rpow ht, norm_neg,
+  rw [heatParametrix, Heat.Parametrix.heatKernel_eq_rpow ht, norm_neg,
     branchEnergy_eq_framed_norm_sq B hq hsmall]
   have he : -((‖(framedExpDiffeo g p).symm q‖ ^ 2 / 2)) / (2 * t) =
       -‖(framedExpDiffeo g p).symm q‖ ^ 2 / (4 * t) := by ring
   rw [he]
 
 open MeasureTheory Filter
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -398,24 +402,24 @@ theorem tendsto_integral_cutoffHeatParametrix_mul
     (hsmall : ∀ q ∈ tsupport χ, ‖B.inv q‖ < expMapC2Radius g p)
     (hf : Continuous f) :
     Tendsto (fun t : ℝ => ∫ y, cutoffHeatParametrix g B χ N t y * f y
-      ∂riemannianVolumeMeasure (I := I) (M := M) g)
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g)
       (𝓝[>] 0) (𝓝 (f p)) := by
-  have hC (y : M) (hy : y ∈ tsupport χ) : y ∈ (normalChartAt g p).source ∩
-      (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p) := by
+  have hC (y : M) (hy : y ∈ tsupport χ) : y ∈ (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p).source ∩
+      (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p) := by
     have hs := mem_expMapDiffeo_source_of_norm_lt_radius g p (hsmall y hy)
-    have hexp : expMapDiffeo g p (B.inv y) = y :=
-      (expMapDiffeo_apply_eq g p hs).trans
-        ((congrFun (expMap_eq_expMapIntrinsic g hEnorm p) _).trans (B.right_inv (hχs hy)))
+    have hexp : DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo g p (B.inv y) = y :=
+      (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo_apply_eq g p hs).trans
+        ((congrFun (DifferentialGeometry.Geometry.Exponential.Intrinsic.expMap_eq_expMapIntrinsic g hEnorm p) _).trans (B.right_inv (hχs hy)))
     refine ⟨?_, ?_⟩
     · rw [← hexp]
-      exact (expMapDiffeo g p).map_source hs
-    · change normalChartAt g p y ∈ Metric.ball (0 : E) (expMapC2Radius g p)
+      exact (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo g p).map_source hs
+    · change DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p y ∈ Metric.ball (0 : E) (expMapC2Radius g p)
       rw [← branch_inv_eq_normalChart_of_norm_lt B (hχs hy) (hsmall y hy)]
       simpa only [Metric.mem_ball, dist_zero_right] using hsmall y hy
-  have hV : IsOpen ((normalChartAt g p).source ∩
-      (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
-      (normalChartAt g p).open_source Metric.isOpen_ball
+  have hV : IsOpen ((DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p).source ∩
+      (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
+    ((DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
+      (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p).open_source Metric.isOpen_ball
   have hA : ∀ k ≤ N, ∀ y ∈ tsupport χ, ContinuousAt (heatParametrixCoefficient g p k) y := by
     intro k hk y hy
     exact ((contMDiffOn_heatParametrixCoefficient g p k y (hC y hy)).contMDiffAt
@@ -442,29 +446,29 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
     (hχs : tsupport χ ⊆ B.dom)
     (hsmall : ∀ q ∈ tsupport χ, ‖B.inv q‖ < expMapC2Radius g p) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), ∫ y, ‖cutoffHeatParametrix g B χ N t y‖
-      ∂riemannianVolumeMeasure (I := I) (M := M) g ≤ 2 := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let a := heatParametrixCoefficient g p
-  let Ψ := framedExpDiffeo g p
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g ≤ 2 := by
+  let μ : Measure M := Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g
+  let a : ℕ → M → ℝ := heatParametrixCoefficient g p
+  let Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 := framedExpDiffeo g p
   let G : ℝ → M → ℝ := fun t y => ‖χ y‖ *
     Parabolic.Euclidean.heatKernel t (-(Ψ.symm y)) *
       (∑ k ∈ Finset.range (N + 1), t ^ k * ‖a k y‖)
-  have hC (y : M) (hy : y ∈ tsupport χ) : y ∈ (normalChartAt g p).source ∩
-      (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p) := by
+  have hC (y : M) (hy : y ∈ tsupport χ) : y ∈ (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p).source ∩
+      (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p) := by
     have hs := mem_expMapDiffeo_source_of_norm_lt_radius g p (hsmall y hy)
-    have hexp : expMapDiffeo g p (B.inv y) = y :=
-      (expMapDiffeo_apply_eq g p hs).trans
-        ((congrFun (expMap_eq_expMapIntrinsic g hEnorm p) _).trans (B.right_inv (hχs hy)))
+    have hexp : DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo g p (B.inv y) = y :=
+      (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo_apply_eq g p hs).trans
+        ((congrFun (DifferentialGeometry.Geometry.Exponential.Intrinsic.expMap_eq_expMapIntrinsic g hEnorm p) _).trans (B.right_inv (hχs hy)))
     refine ⟨?_, ?_⟩
     · rw [← hexp]
-      exact (expMapDiffeo g p).map_source hs
-    · change normalChartAt g p y ∈ Metric.ball (0 : E) (expMapC2Radius g p)
+      exact (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.expMapDiffeo g p).map_source hs
+    · change DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p y ∈ Metric.ball (0 : E) (expMapC2Radius g p)
       rw [← branch_inv_eq_normalChart_of_norm_lt B (hχs hy) (hsmall y hy)]
       simpa only [Metric.mem_ball, dist_zero_right] using hsmall y hy
-  have hV : IsOpen ((normalChartAt g p).source ∩
-      (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
-      (normalChartAt g p).open_source Metric.isOpen_ball
+  have hV : IsOpen ((DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p).source ∩
+      (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
+    ((DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
+      (DifferentialGeometry.Geometry.Comparison.NormalCoordinates.normalChartAt g p).open_source Metric.isOpen_ball
   have ha : ∀ k, ∀ y ∈ tsupport χ, ContinuousAt (a k) y := by
     intro k y hy
     exact ((contMDiffOn_heatParametrixCoefficient g p k y (hC y hy)).contMDiffAt
@@ -495,23 +499,22 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
     have hyχ : y ∈ tsupport χ := by
       have hh := tsupport_mul_subset_left (tsupport_mul_subset_left hy)
       rwa [hsχ] at hh
-    have hcoord := Ψ.contMDiffOn_invFun.continuousOn.continuousAt
+    have hcoord : ContinuousAt (fun z : M => Ψ.symm z) y :=
+      Ψ.contMDiffOn_invFun.continuousOn.continuousAt
       (Ψ.open_target.mem_nhds (hC y hyχ).1)
     have hker : ContinuousAt
         (fun y => Parabolic.Euclidean.heatKernel t (-(Ψ.symm y))) y := by
-      have heq : (fun y => Parabolic.Euclidean.heatKernel t (-(Ψ.symm y))) =
-          (fun y => (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
-            Real.exp (-‖Ψ.symm y‖ ^ 2 / (4 * t))) := by
-        funext z
-        rw [Parabolic.Euclidean.heatKernel_eq_rpow htpos, norm_neg]
-      rw [heq]
-      exact continuousAt_const.mul (Real.continuous_exp.continuousAt.comp
-        ((hcoord.norm.pow 2).neg.div_const (4 * t)))
+      have hgauss : ContinuousAt
+          (fun z : M => (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
+            Real.exp (-‖Ψ.symm z‖ ^ 2 / (4 * t))) y :=
+        continuousAt_const.mul (Real.continuous_exp.continuousAt.comp
+          ((hcoord.norm.pow 2).neg.div_const (4 * t)))
+      simpa only [Heat.Parametrix.heatKernel_eq_rpow htpos, norm_neg] using hgauss
     exact (hχ.continuousAt.norm.mul hker).mul
       (tendsto_finsetSum _ (fun k hk => continuousAt_const.mul (ha k y hyχ).norm))
   have hcG : HasCompactSupport (G t) := (hχc.norm.mul_right).mul_right
   have hiG : Integrable (G t) μ :=
-    DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       g hcont hcG
   have hle (y : M) : ‖cutoffHeatParametrix g B χ N t y‖ ≤ G t y := by
     by_cases hy : y ∈ tsupport χ
@@ -531,4 +534,4 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
   exact (integral_mono_of_nonneg (Filter.Eventually.of_forall fun y => norm_nonneg _)
     hiG (Filter.Eventually.of_forall hle)).trans ht.le
 
-end DifferentialGeometry.Analysis.HeatEquation
+end DifferentialGeometry.Analysis.Heat.Parametrix

@@ -1,129 +1,64 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
-import DifferentialGeometry.Topology.Manifold.HalfLine
+module
 
-/-!
-# Linear seams
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Matrix.Unimodular
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Int
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Int
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Algebra.Order.Star.Int
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-Lane LS, for the normalization moves of `Seifert/Normalize.lean`. A seam `j` of an elementary
-presentation is linear (`IsLinearSeam`) when its matching, the gluing map in the collar
-coordinates of the two sides, is `linearTorusDiffeomorph` of its own `torusUnit`;
-`HasLinearSeams` asks this of every seam.
-
-Literal facts (tier 1). `crossMap j b` carries the port coordinates of side `b` to those of side
-`!b` (the matching or its inverse), with matrix `crossUnit j b`, and `fillingDistance j b` is
-`|crossUnit j b 0 0|` (`delta_smul_meridianSlope`). For the solid torus on side `b`,
-`meridianCircle j b w` is the boundary circle of the meridian disc at fibre coordinate `w` and
-`hostFibre j b s` the fibre of the host over the boundary point of its base at `s`, both in `W`.
-For a linear seam at distance `0` each meridian circle is exactly one host fibre and each host
-fibre is exactly one meridian circle (`IsLinearSeam.meridianCircle_eq_hostFibre`,
-`exists_hostFibre_eq_meridianCircle`); at distance `1` a meridian circle meets every host fibre
-in exactly one point (`existsUnique_mem_hostFibre`).
-
-Linearization (tier 2). By `TorusMappingClassLinear` the matching `f` is isotopic to its linear
-map `L` through `F` (`linearIsotopy`). With the cutoff `seamCut` (`0` below `1/4`, `1` above
-`1/2`) the right half collar of the seam is reparametrized by
-`(y, s) ↦ (F (seamCut s) (L⁻¹ y), s)` (`collarSlice`), which is `f ∘ L⁻¹` near the torus and the
-identity from height `1/2` on; the seam chart is precomposed with the matching slice
-diffeomorphism `seamSlice`. The cut carrier, its pieces, the gluing, the reconstruction of `W`,
-the left collars, the external collars and the seam regions are unchanged
-(`linearPresentation`); the new matching is `L`. The product structure of each piece is
-corrected by a diffeomorphism of the piece supported in the collars of its right seam sides
-(`exists_chartTwist`, `exists_multiTwist`, from `exists_diffeomorph_family_extension`), so the
-bases and ports stay the same (`linearPiece`). `ElementaryPresentation.linearize` therefore
-has linear seams, the same count, pieces, kinds, slopes, filling distances and move
-predicates (`isSplitSeam_linearize`, `isMergeSeam_linearize`, `isMoveFree_linearize`), and
-`exists_hasLinearSeams` packages this.
-
-The split sphere (tier 3, partial). `IsLinearSeam.seam_junction`: at distance `0` the collar of
-the meridian disc at fibre `w` and the host band over the collar line through `s₀ = w ^ B₀₁`
-are the two halves of one seam-chart annulus `seam j '' (C × (-1, 1))`, `C` a linear circle of
-`T²`; this is where `D_a ∪ γ × S¹ ∪ D_b` is smooth across the seam. Not built: an arc `γ` of the
-pants base with collar-line ends separating the other two boundary circles, a parametrization of
-the disc base compatible with its collar, and the assembly of the three pieces into a smooth
-embedding of the round sphere for `exists_sphereSurgery`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
-
-section Twist
-
-variable {E F H G M N : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-  [TopologicalSpace H] [TopologicalSpace G]
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
-  [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
-  [TopologicalSpace N] [ChartedSpace G N]
-
-theorem exists_chartTwist (e : PartialDiffeomorph J I N M ∞) (D : N ≃ₘ⟮J, J⟯ N) {K : Set N}
-    (hK : IsCompact K) (hKs : K ⊆ e.source) (hfix : ∀ z, z ∉ K → D z = z) :
-    ∃ Θ : M ≃ₘ⟮I, I⟯ M, (∀ z, z ∈ e.source → Θ (e z) = e (D z)) ∧
-      ∀ x, x ∉ e '' K → Θ x = x := by
-  obtain ⟨Fam, -, -, heq, -, -, hfam⟩ := e.exists_diffeomorph_family_extension (IP := 𝓘(ℝ))
-    (fun _ : ℝ => D) (D.contMDiff.comp contMDiff_snd) (D.symm.contMDiff.comp contMDiff_snd)
-    hK hKs (fun _ z hz => hfix z hz)
-  refine ⟨Fam 0, fun z hz => ?_, fun x hx => (hfam 0 x hx).1⟩
-  classical
-  rw [(heq 0 (e z)).1, OpenPartialHomeomorph.extendById]
-  change (if e z ∈ e.target then e (D (e.symm (e z))) else e z) = e (D z)
-  have h1 : e.symm.toPartialEquiv (e.toPartialEquiv z) = z := e.toPartialEquiv.left_inv hz
-  rw [ite_eq_left (e.map_source hz), h1]
-
-theorem exists_multiTwist {k : ℕ} (e : Fin k → PartialDiffeomorph J I N M ∞) {S K : Set N}
-    (hsrc : ∀ m, (e m).source = S)
-    (hdisj : Pairwise fun m m' => Disjoint (e m).target (e m').target)
-    (D : Fin k → N ≃ₘ⟮J, J⟯ N) (hK : IsCompact K) (hKS : K ⊆ S)
-    (hfix : ∀ m z, z ∉ K → D m z = z) (hS : ∀ m z, z ∈ S → D m z ∈ S) :
-    ∃ Θ : M ≃ₘ⟮I, I⟯ M, ∀ m z, z ∈ S → Θ (e m z) = e m (D m z) := by
-  classical
-  have key : ∀ l : List (Fin k), l.Nodup → ∃ Θ : M ≃ₘ⟮I, I⟯ M,
-      ∀ m z, z ∈ S → Θ (e m z) = if m ∈ l then e m (D m z) else e m z := by
-    intro l
-    induction l with
-    | nil => exact fun _ => ⟨Diffeomorph.refl I M ∞, fun m z _ => by simp⟩
-    | cons a l ih =>
-      intro hl
-      obtain ⟨Θ, hΘ⟩ := ih (List.nodup_cons.mp hl).2
-      obtain ⟨τ, hτ, hτfix⟩ := exists_chartTwist (e a) (D a) hK ((hsrc a).symm ▸ hKS) (hfix a)
-      refine ⟨τ.trans Θ, fun m z hz => ?_⟩
-      rw [Diffeomorph.coe_trans, Function.comp_apply]
-      by_cases hma : m = a
-      · subst hma
-        rw [hτ z ((hsrc m).symm ▸ hz), hΘ m _ (hS m z hz), ite_eq_right (List.nodup_cons.mp hl).1,
-          ite_eq_left List.mem_cons_self]
-      · have hne : e m z ∉ e a '' K := by
-          rintro ⟨y, hy, hya⟩
-          exact Set.disjoint_left.mp (hdisj hma) ((e m).map_source ((hsrc m).symm ▸ hz))
-            (hya ▸ (e a).map_source ((hsrc a).symm ▸ hKS hy))
-        rw [hτfix _ hne, hΘ m z hz]
-        simp only [List.mem_cons, hma, false_or]
-  obtain ⟨Θ, hΘ⟩ := key (List.finRange k) (List.nodup_finRange k)
-  exact ⟨Θ, fun m z hz => by rw [hΘ m z hz, ite_eq_left (List.mem_finRange m)]⟩
-
-omit [T2Space M] in
-theorem toPartialDiffeomorph_trans_source (D : N ≃ₘ⟮J, J⟯ N) (e : PartialDiffeomorph J I N M ∞) :
-    (D.toPartialDiffeomorph.trans e).source = D ⁻¹' e.source := by
-  rw [PartialDiffeomorph.trans_source]
-  exact Set.univ_inter _
-
-omit [T2Space M] in
-theorem toPartialDiffeomorph_trans_target (D : N ≃ₘ⟮J, J⟯ N) (e : PartialDiffeomorph J I N M ∞) :
-    (D.toPartialDiffeomorph.trans e).target = e.target := by
-  change (D.toPartialDiffeomorph.toPartialEquiv.trans e.toPartialEquiv).target = e.target
-  rw [PartialEquiv.trans_target]
-  exact Set.inter_univ _
-
-end Twist
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Slice
 
@@ -273,28 +208,11 @@ theorem isOpen_halfCollar_lt (a : ℝ) :
     IsOpen {p : Torus × EuclideanHalfSpace 1 | p.2.1 0 < a} :=
   isOpen_lt (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd) continuous_const
 
-private theorem halfSpaceOneLift_val (h : EuclideanHalfSpace 1) : halfSpaceOneLift (h.1 0) = h := by
-  rw [halfSpaceOneLift_eq]
-  have he : (⟨max 0 (h.1 0), mem_Ici.mpr (le_max_left _ _)⟩ : Ici (0 : ℝ)) =
-      halfSpaceOneHomeomorph h :=
-    Subtype.ext (max_eq_right h.2)
-  rw [he]
-  exact halfSpaceOneHomeomorph.symm_apply_apply h
-
-theorem isCompact_halfCollar_half :
-    IsCompact {q : Torus × EuclideanHalfSpace 1 | q.2.1 0 ≤ 1 / 2} := by
-  have hc : IsCompact ((univ : Set Torus) ×ˢ (halfSpaceOneLift '' Icc 0 (1 / 2))) :=
-    isCompact_univ.prod (isCompact_Icc.image_of_continuousOn
-      (contMDiffOn_halfSpaceOneLift.continuousOn.mono Icc_subset_Ici_self))
-  exact hc.of_isClosed_subset (isClosed_le (contMDiff_halfSpaceOneCoordinate.continuous.comp
-    continuous_snd) continuous_const) fun q hq =>
-      ⟨mem_univ _, q.2.1 0, ⟨q.2.2, hq⟩, halfSpaceOneLift_val q.2⟩
-
 section Linearize
 
 variable (hL : TorusMappingClassLinear)
 
-def linearPairing {C : CompactCarrier.{u}} (P : TorusPairing C) : TorusPairing C where
+def linearPairing {C : CompactCarrier.{u}} (P : Geometrization.GraphPresentation.TorusPairing C) : Geometrization.GraphPresentation.TorusPairing C where
   count := P.count
   gluing := P.gluing
   leftParam := P.leftParam
@@ -308,10 +226,13 @@ def linearPairing {C : CompactCarrier.{u}} (P : TorusPairing C) : TorusPairing C
   rightCollar j := (collarSlice hL (P.matching j)).toPartialDiffeomorph.trans (P.rightCollar j)
   left_source := P.left_source
   right_source j := by
-    rw [toPartialDiffeomorph_trans_source, P.right_source j]
-    rfl
+    rw [PartialDiffeomorph.trans_source, P.right_source j]
+    exact Set.univ_inter _
   left_zero := P.left_zero
-  right_zero j t := P.right_zero j _
+  right_zero j t := by
+    rw [PartialDiffeomorph.trans_apply, Diffeomorph.toPartialDiffeomorph.eq_1]
+    simpa [collarSlice_apply, halfZero_coord] using
+      P.right_zero j ((collarTwist hL (P.matching j) 0 t))
   reversing j := reversesBoundaryOrientation_congr (P.reversing j) fun t => by
     filter_upwards [(isOpen_halfCollar_lt (1 / 4)).mem_nhds
       (show (t, halfZero).2.1 0 < 1 / 4 by change (0 : ℝ) < 1 / 4; norm_num)] with p hp
@@ -340,8 +261,8 @@ def linearPresentation (T : TorusPresentation W) : TorusPresentation W where
   interior_map := T.interior_map
   seam j := (seamSlice hL (T.pairing.matching j)).toPartialDiffeomorph.trans (T.seam j)
   seam_source j := by
-    rw [toPartialDiffeomorph_trans_source, T.seam_source j]
-    rfl
+    rw [PartialDiffeomorph.trans_source, T.seam_source j]
+    exact Set.univ_inter _
   seam_zero j t := by
     change T.seam j (seamTwist hL (T.pairing.matching j) 0 t, 0) = _
     rw [seamTwist_of_le hL _ (by norm_num)]
@@ -350,18 +271,18 @@ def linearPresentation (T : TorusPresentation W) : TorusPresentation W where
     change T.seam j (seamTwist hL (T.pairing.matching j) s t, s) =
       T.reconstruction (T.pairing.quotientMap (T.pairing.rightCollar j
         (collarTwist hL (T.pairing.matching j) s
-          (linearTorusDiffeomorph (torusUnit (T.pairing.matching j)) t), halfPoint s hs)))
+          (linearTorusDiffeomorph (torusUnit (T.pairing.matching j)) t), halfSpacePoint s hs)))
     rw [T.seam_positive j _ s hs hs1, apply_seamTwist]
   seam_negative j t s hs hs1 := by
     change T.seam j (seamTwist hL (T.pairing.matching j) s t, s) = _
     rw [seamTwist_of_le hL _ (by linarith)]
     exact T.seam_negative j t s hs hs1
-  seam_interior j := (le_of_eq (toPartialDiffeomorph_trans_target _ _)).trans (T.seam_interior j)
-  seam_disjoint i j hij := Disjoint.mono (le_of_eq (toPartialDiffeomorph_trans_target _ _))
-    (le_of_eq (toPartialDiffeomorph_trans_target _ _)) (T.seam_disjoint hij)
+  seam_interior j := (le_of_eq (Diffeomorph.toPartialDiffeomorph_trans_target _ _)).trans (T.seam_interior j)
+  seam_disjoint i j hij := Disjoint.mono (le_of_eq (Diffeomorph.toPartialDiffeomorph_trans_target _ _))
+    (le_of_eq (Diffeomorph.toPartialDiffeomorph_trans_target _ _)) (T.seam_disjoint hij)
   marked_collar := T.marked_collar
   external_seam_disjoint i j := Disjoint.mono le_rfl
-    (le_of_eq (toPartialDiffeomorph_trans_target _ _)) (T.external_seam_disjoint i j)
+    (le_of_eq (Diffeomorph.toPartialDiffeomorph_trans_target _ _)) (T.external_seam_disjoint i j)
   leftPiece := T.leftPiece
   rightPiece := T.rightPiece
   left_owned := T.left_owned
@@ -401,11 +322,11 @@ theorem exists_pieceTwist (T : TorusPresentation W) (i : Fin T.components.count)
     ∃ Θ : T.components.piece i ≃ₘ⟮T.cutCarrier.model, T.cutCarrier.model⟯ T.components.piece i,
       ∀ m z, z ∈ halfCollarSource →
         Θ (T.pieceCollar i (port m) z) = T.pieceCollar i (port m) (sideTwist hL T (port m).1 z) :=
-  exists_multiTwist (fun m => T.pieceCollar i (port m)) (fun m => T.pieceCollar_source i _)
+  PartialDiffeomorph.exists_diffeomorph_extend_family_of_compact_support (fun m => T.pieceCollar i (port m)) (fun m => T.pieceCollar_source i _)
     (fun m m' hm => Disjoint.mono (le_of_eq (T.pieceCollar_target i _))
       (le_of_eq (T.pieceCollar_target i _))
       ((T.sideCollar_disjoint fun h => hm (port.injective (Subtype.ext h))).preimage _))
-    (fun m => sideTwist hL T (port m).1) isCompact_halfCollar_half
+    (fun m => sideTwist hL T (port m).1) DifferentialGeometry.Topology.ThreeManifold.Geometrization.isCompact_halfCollar_le
     (fun z hz => show z.2.1 0 < 1 from lt_of_le_of_lt hz (by norm_num))
     (fun m z hz => sideTwist_of_half_lt hL T _ z (lt_of_not_ge hz))
     (fun m z hz => by
@@ -520,7 +441,7 @@ theorem isMoveFree_linearize : (E.linearize hL).IsMoveFree ↔ E.IsMoveFree := b
 
 theorem seam_target_linearize (j : Fin E.toTorus.pairing.count) :
     ((E.linearize hL).toTorus.seam j).target = (E.toTorus.seam j).target :=
-  toPartialDiffeomorph_trans_target _ _
+  Diffeomorph.toPartialDiffeomorph_trans_target _ _
 
 end ElementaryPresentation
 
@@ -528,7 +449,7 @@ namespace ElementaryPresentation
 
 variable {W : CompactCarrier.{u}}
 
-theorem exists_hasLinearSeams (E : ElementaryPresentation W) (hL : TorusMappingClassLinear) :
+theorem exists_hasLinearSeams_of_torusMappingClassLinear (E : ElementaryPresentation W) (hL : TorusMappingClassLinear) :
     ∃ (E' : ElementaryPresentation W)
       (hc : E'.toTorus.pairing.count = E.toTorus.pairing.count)
       (hp : E'.toTorus.components.count = E.toTorus.components.count),
@@ -549,31 +470,11 @@ end ElementaryPresentation
 
 section LinearSlopes
 
-theorem zpow_zpow_of_unit {n : ℤ} (hn : n = 1 ∨ n = -1) (z : Circle) : (z ^ n) ^ n = z := by
-  rcases hn with rfl | rfl <;> simp
-
 theorem delta_smul_meridianSlope (B : GL (Fin 2) ℤ) :
-    PrimitiveSlope.delta (B • meridianSlope) fiberSlope =
+    DehnFilling.PrimitiveSlope.delta (B • meridianSlope) fiberSlope =
       ((B : Matrix (Fin 2) (Fin 2) ℤ) 0 0).natAbs := by
-  rw [meridianSlope, fiberSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.delta_mk]
-  simp [slopeDet, smulVec]
-
-theorem units_entries_of_zero (B : GL (Fin 2) ℤ) (h : (B : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = 0) :
-    ((B : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 1 ∨ (B : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = -1) ∧
-      ((B : Matrix (Fin 2) (Fin 2) ℤ) 0 1 = 1 ∨ (B : Matrix (Fin 2) (Fin 2) ℤ) 0 1 = -1) := by
-  have hd := Int.isUnit_iff.mp (Matrix.isUnits_det_units B)
-  rw [Matrix.det_fin_two, h, zero_mul, zero_sub] at hd
-  rcases hd with hd | hd
-  · have hm : (B : Matrix (Fin 2) (Fin 2) ℤ) 0 1 * (B : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = -1 := by
-      linarith
-    rcases Int.eq_one_or_neg_one_of_mul_eq_neg_one' hm with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact ⟨Or.inr h2, Or.inl h1⟩
-    · exact ⟨Or.inl h2, Or.inr h1⟩
-  · have hm : (B : Matrix (Fin 2) (Fin 2) ℤ) 0 1 * (B : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 1 := by
-      linarith
-    rcases Int.eq_one_or_neg_one_of_mul_eq_one' hm with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact ⟨Or.inl h2, Or.inl h1⟩
-    · exact ⟨Or.inr h2, Or.inr h1⟩
+  rw [meridianSlope, fiberSlope, DehnFilling.PrimitiveSlope.smul_mk, DehnFilling.PrimitiveSlope.delta_mk]
+  simp [DifferentialGeometry.Topology.FundamentalGroup.slopeDet, DehnFilling.smulVec]
 
 theorem range_linearTorusMap_eq_fiber (B : Matrix (Fin 2) (Fin 2) ℤ) (h0 : B 0 0 = 0)
     (h1 : B 1 0 = 1 ∨ B 1 0 = -1) (w : Circle) :
@@ -588,16 +489,16 @@ theorem range_linearTorusMap_eq_fiber (B : Matrix (Fin 2) (Fin 2) ℤ) (h0 : B 0
   · rintro ⟨v, hv⟩
     refine ⟨(v * (w ^ B 1 1)⁻¹) ^ B 1 0, ?_⟩
     rw [← hv]
-    simp only [linearTorusMap, h0, zpow_zero, one_mul, zpow_zpow_of_unit h1, inv_mul_cancel_right]
+    simp only [linearTorusMap, h0, zpow_zero, one_mul, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign h1, inv_mul_cancel_right]
 
 theorem existsUnique_linearTorusMap_fst (B : Matrix (Fin 2) (Fin 2) ℤ)
     (h : B 0 0 = 1 ∨ B 0 0 = -1) (w s : Circle) :
     ∃! z : Circle, (linearTorusMap B (z, w)).1 = s := by
   refine ⟨(s * (w ^ B 0 1)⁻¹) ^ B 0 0, ?_, fun z hz => ?_⟩
   · change ((s * (w ^ B 0 1)⁻¹) ^ B 0 0) ^ B 0 0 * w ^ B 0 1 = s
-    rw [zpow_zpow_of_unit h, inv_mul_cancel_right]
+    rw [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign h, inv_mul_cancel_right]
   · change z ^ B 0 0 * w ^ B 0 1 = s at hz
-    rw [← hz, mul_inv_cancel_right, zpow_zpow_of_unit h]
+    rw [← hz, mul_inv_cancel_right, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign h]
 
 end LinearSlopes
 
@@ -615,7 +516,7 @@ def crossUnit (j : Fin E.toTorus.pairing.count) : Bool → GL (Fin 2) ℤ
   | false => (torusUnit (E.toTorus.pairing.matching j))⁻¹
 
 theorem fillingDistance_eq_crossUnit (j : Fin E.toTorus.pairing.count) :
-    ∀ b, E.fillingDistance j b = PrimitiveSlope.delta (E.crossUnit j b • meridianSlope) fiberSlope
+    ∀ b, E.fillingDistance j b = DehnFilling.PrimitiveSlope.delta (E.crossUnit j b • meridianSlope) fiberSlope
   | true => rfl
   | false => E.fillingDistance_false j
 
@@ -738,10 +639,11 @@ theorem IsLinearSeam.meridianCircle_eq_hostFibre {j : Fin E.toTorus.pairing.coun
     (hlin : E.IsLinearSeam j) {b : Bool} (h0 : E.fillingDistance j b = 0) (w : Circle) :
     E.meridianCircle j b w =
       E.hostFibre j b (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1) := by
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
   rw [meridianCircle_eq_image, hostFibre_eq_image]
   congr 1
-  rw [← range_linearTorusMap_eq_fiber _ h0 (units_entries_of_zero _ h0).1]
+  rw [← range_linearTorusMap_eq_fiber _ h0
+    (DifferentialGeometry.Analysis.Matrix.units_entries_of_zero_top_left _ h0).1]
   exact congrArg range (funext fun z => hlin.crossMap_apply b (z, w))
 
 theorem IsLinearSeam.exists_meridianCircle_eq_hostFibre {j : Fin E.toTorus.pairing.count}
@@ -753,16 +655,18 @@ theorem IsLinearSeam.exists_hostFibre_eq_meridianCircle {j : Fin E.toTorus.pairi
     (hlin : E.IsLinearSeam j) {b : Bool} (h0 : E.fillingDistance j b = 0) (s : Circle) :
     ∃ w, E.meridianCircle j b w = E.hostFibre j b s := by
   have h0' := h0
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0'
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0'
   refine ⟨s ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, ?_⟩
-  rw [hlin.meridianCircle_eq_hostFibre h0, zpow_zpow_of_unit (units_entries_of_zero _ h0').2]
+  rw [hlin.meridianCircle_eq_hostFibre h0,
+    DifferentialGeometry.Analysis.circle_zpow_involution_of_sign
+      (DifferentialGeometry.Analysis.Matrix.units_entries_of_zero_top_left _ h0').2]
 
 theorem IsLinearSeam.existsUnique_mem_hostFibre {j : Fin E.toTorus.pairing.count}
     (hlin : E.IsLinearSeam j) {b : Bool} (h1 : E.fillingDistance j b = 1) (w s : Circle) :
     ∃! z : Circle, E.toTorus.cutMap ((E.piece (E.seamPiece j b)).trivialization
       ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfZero), w) :
         E.toTorus.cutCarrier.Carrier) ∈ E.hostFibre j b s := by
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_iff] at h1
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_iff] at h1
   have hB : (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = 1 ∨
       (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = -1 := by exact_mod_cast h1
   have key : ∀ z : Circle, E.toTorus.cutMap ((E.piece (E.seamPiece j b)).trivialization
@@ -812,10 +716,10 @@ theorem leftOfSide_not_crossMap (j : Fin E.toTorus.pairing.count) :
 
 theorem cutMap_sideCollar_eq_seam (j : Fin E.toTorus.pairing.count) :
     ∀ (b : Bool) (t : Torus) (s : ℝ) (hs : 0 ≤ s), s < 1 →
-      E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j b) (t, halfPoint s hs)) =
+      E.toTorus.cutMap (E.toTorus.sideCollar (E.seamSide j b) (t, halfSpacePoint s hs)) =
         E.toTorus.seam j (E.leftOfSide j b t, sideHeight b s)
-  | true, t, s, hs, hs1 => E.toTorus.cutMap_leftCollar j (p := (t, halfPoint s hs)) hs1
-  | false, t, s, hs, hs1 => E.toTorus.cutMap_rightCollar j (p := (t, halfPoint s hs)) hs1
+  | true, t, s, hs, hs1 => E.toTorus.cutMap_leftCollar j (p := (t, halfSpacePoint s hs)) hs1
+  | false, t, s, hs, hs1 => E.toTorus.cutMap_rightCollar j (p := (t, halfSpacePoint s hs)) hs1
 
 variable {E}
 
@@ -826,19 +730,20 @@ theorem IsLinearSeam.seam_junction {j : Fin E.toTorus.pairing.count} (hlin : E.I
       range (fun z : Circle => E.leftOfSide j b (z, w)) ∧
     (∀ (z : Circle) (s : ℝ) (hs : 0 ≤ s), s < 1 →
       E.toTorus.cutMap ((E.piece (E.seamPiece j b)).trivialization
-        ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfPoint s hs), w) :
+        ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfSpacePoint s hs), w) :
           E.toTorus.cutCarrier.Carrier) =
         E.toTorus.seam j (E.leftOfSide j b (z, w), sideHeight b s)) ∧
     ∀ (v : Circle) (s : ℝ) (hs : 0 ≤ s), s < 1 →
       E.toTorus.cutMap ((E.piece (E.hostPiece j b)).trivialization
         ((E.piece (E.hostPiece j b)).base.collar (E.hostPort j b)
-          (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, halfPoint s hs), v) :
+          (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, halfSpacePoint s hs), v) :
             E.toTorus.cutCarrier.Carrier) =
         E.toTorus.seam j (E.leftOfSide j (!b)
           ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v)), -sideHeight b s) := by
-  rw [fillingDistance_eq_crossUnit, delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
+  rw [fillingDistance_eq_crossUnit, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.delta_smul_meridianSlope, Int.natAbs_eq_zero] at h0
   refine ⟨?_, fun z s hs hs1 => ?_, fun v s hs hs1 => ?_⟩
-  · have hr := range_linearTorusMap_eq_fiber _ h0 (units_entries_of_zero _ h0).1 w
+  · have hr := range_linearTorusMap_eq_fiber _ h0
+      (DifferentialGeometry.Analysis.Matrix.units_entries_of_zero_top_left _ h0).1 w
     calc range (fun v : Circle =>
           E.leftOfSide j (!b) ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v)))
         = E.leftOfSide j (!b) '' range (fun v : Circle =>
@@ -853,25 +758,25 @@ theorem IsLinearSeam.seam_junction {j : Fin E.toTorus.pairing.count} (hlin : E.I
           congrArg range (funext fun z => by
             rw [← hlin.crossMap_apply b, E.leftOfSide_not_crossMap])
   · have e1 : ((E.piece (E.seamPiece j b)).trivialization
-        ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfPoint s hs), w) :
+        ((E.piece (E.seamPiece j b)).base.collar (E.solidPort j b) (z, halfSpacePoint s hs), w) :
           E.toTorus.cutCarrier.Carrier) =
-        E.toTorus.sideCollar (E.seamSide j b) ((z, w), halfPoint s hs) :=
+        E.toTorus.sideCollar (E.seamSide j b) ((z, w), halfSpacePoint s hs) :=
       (E.sideCollar_eq_trivialization _ ⟨E.seamSide j b, E.sidePiece_seamSide j b⟩
-        (p := ((z, w), halfPoint s hs)) hs1).symm
+        (p := ((z, w), halfSpacePoint s hs)) hs1).symm
     rw [e1]
     exact E.cutMap_sideCollar_eq_seam j b (z, w) s hs hs1
   · have e1 : ((E.piece (E.hostPiece j b)).trivialization
         ((E.piece (E.hostPiece j b)).base.collar (E.hostPort j b)
-          (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, halfPoint s hs), v) :
+          (w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, halfSpacePoint s hs), v) :
             E.toTorus.cutCarrier.Carrier) =
         E.toTorus.sideCollar (E.seamSide j !b)
-          ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v), halfPoint s hs) :=
+          ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v), halfSpacePoint s hs) :=
       (E.sideCollar_eq_trivialization _ ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩
-        (p := ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v), halfPoint s hs))
+        (p := ((w ^ (E.crossUnit j b : Matrix (Fin 2) (Fin 2) ℤ) 0 1, v), halfSpacePoint s hs))
         hs1).symm
     rw [e1, ← sideHeight_not]
     exact E.cutMap_sideCollar_eq_seam j (!b) _ s hs hs1
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,0 +1,80 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCorners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageExits
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+namespace ClosedChainOrientedRowsSource
+
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+
+section At
+
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+
+def edgeExitAt
+    (facts : EdgeCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (hE : (S.goodCut hT hεr).edgeSet =
+      gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 1 ∩
+        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut hT hεr).C₂ ∩
+          {p | S.toE.toRowsSource.height p ≤ R.edgeLevel})) :
+    EdgeCutExitWithCharts (S.closedStagesAt hT hεr A zero) :=
+  ⟨facts, (stageEdgeBundle_models _ _ facts).some, hE⟩
+
+theorem closed_rows_gate
+    (X : SlimExit (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (facts : EdgeCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (hE : (S.goodCut hT hεr).edgeSet =
+      gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas 1 ∩
+        (S.chain.toStageChainWithPlanes.cutQ 1 ⁻¹' (S.goodCut hT hεr).C₂ ∩
+          {p | S.toE.toRowsSource.height p ≤ R.edgeLevel}))
+    (cf : CircleCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt hT hεr A zero)
+      (S.slimCutExit hT hεr A zero X) (S.edgeExitAt hT hεr A zero facts hE)
+      (S.circleCutExitOfFacts hT hεr A zero (S.edgeExitAt hT hεr A zero facts hE)
+        cf))
+    (rims : JunctionRimFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut
+      ((S.closedStagesAt hT hεr A zero).rows (S.slimCutExit hT hεr A zero X)
+        (S.edgeExitAt hT hεr A zero facts hE)
+        (S.circleCutExitOfFacts hT hεr A zero
+          (S.edgeExitAt hT hεr A zero facts hE) cf)))
+    (hdesc : ∀ e, CornerDescent faces.facts rims e)
+    (hrank : ∀ e, ∃ K : CornerRank faces.facts rims e, Nonempty (CornerDescended K)) :
+    ∃ Rw : Rows W (Geometrization.GraphPresentation.BoundaryTori.empty W),
+      ClosedRowsLinkAt S (S.goodCut hT hεr) Rw ∧
+      Nonempty (StrongCertificate W (Geometrization.GraphPresentation.BoundaryTori.empty W)) := by
+  obtain ⟨Rw, L⟩ := S.closed_rows_of_stage_exits hT hεr A zero _ _ _ faces
+    (JunctionRimExitWithCharts.ofCornerData faces rims hdesc hrank)
+  exact ⟨Rw, L, exists_strongCertificate_of_rows Rw⟩
+
+end At
+
+end ClosedChainOrientedRowsSource
+
+end DifferentialGeometry.Geometry.Collapse

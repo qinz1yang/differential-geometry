@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Metric Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -14,8 +18,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The actual complex coordinate gradient vanishes precisely where the map's
-manifold differential vanishes. This does not require conformality or immersion. -/
 theorem chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
     {U : ℂ → M} {z : ℂ} (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 U z)
     {p : M} (hsrc : U z ∈ (chartAt E p).source) :
@@ -52,9 +54,9 @@ theorem chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
         simpa only [extChartAt_source] using hsrc)).injective
   have hseparate (v : E) (hv : ∀ k : Fin (Module.finrank ℝ E),
       chartCoordCLM E k v = 0) : v = 0 := by
-    apply (chartModelBasis E).equivFun.injective
+    apply (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.injective
     ext k
-    simpa only [← chartCoordCLM_apply, map_zero] using hv k
+    simpa only [← DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply, map_zero] using hv k
   constructor
   · intro hzero
     have hparts (k : Fin (Module.finrank ℝ E)) :
@@ -94,8 +96,6 @@ theorem chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
     simp
     rfl
 
-/-- For the original Morrey disk, chart-gradient zeros are exactly zeros of the
-original disk extension's differential, including at possible branch points. -/
 theorem IsMorreyDisk.chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)

@@ -1,13 +1,20 @@
-import DifferentialGeometry.Topology.Homology.Algebra.ExactSequenceEuler
+module
+
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u v
 
-namespace DifferentialGeometry.ShortComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra
 variable {k : Type u} [Field k]
-
 
 theorem finiteDimensional_of_exact (S : CategoryTheory.ShortComplex (ModuleCat.{v} k))
     (hS : S.Exact) [FiniteDimensional k S.X₁] [FiniteDimensional k S.X₃] :
@@ -20,11 +27,10 @@ theorem finiteDimensional_of_exact (S : CategoryTheory.ShortComplex (ModuleCat.{
   rw [Submodule.comap_top] at ht
   exact (Submodule.topEquiv : (⊤ : Submodule k S.X₂) ≃ₗ[k] S.X₂).finiteDimensional
 
-end DifferentialGeometry.ShortComplex
+end DifferentialGeometry.Topology.Homology.Algebra
 
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {k : Type u} [Field k]
-
 
 def finiteHomologyType (K : ChainComplex (ModuleCat.{v} k) ℕ) : Prop :=
   (∀ n : ℕ, FiniteDimensional k (K.homology n)) ∧
@@ -35,7 +41,6 @@ variable (S : CategoryTheory.ShortComplex (ChainComplex (ModuleCat.{v} k) ℕ))
 
 include hS
 
-
 theorem finiteHomologyType_middle
     (h₁ : finiteHomologyType S.X₁) (h₃ : finiteHomologyType S.X₃) :
     finiteHomologyType S.X₂ := by
@@ -43,14 +48,13 @@ theorem finiteHomologyType_middle
   · intro n
     have := h₁.1 n
     have := h₃.1 n
-    exact DifferentialGeometry.ShortComplex.finiteDimensional_of_exact _ (hS.homology_exact₂ n)
+    exact DifferentialGeometry.Topology.Homology.Algebra.finiteDimensional_of_exact _ (hS.homology_exact₂ n)
   · obtain ⟨N₁, h₁⟩ := h₁.2
     obtain ⟨N₃, h₃⟩ := h₃.2
     refine ⟨max N₁ N₃, fun n hn ↦ ?_⟩
     exact (hS.homology_exact₂ n).isZero_of_both_isZero
       (h₁ n (lt_of_le_of_lt (le_max_left _ _) hn))
       (h₃ n (lt_of_le_of_lt (le_max_right _ _) hn))
-
 
 theorem finiteHomologyType_first
     (h₂ : finiteHomologyType S.X₂) (h₃ : finiteHomologyType S.X₃) :
@@ -59,14 +63,13 @@ theorem finiteHomologyType_first
   · intro n
     have := h₂.1 n
     have := h₃.1 (n + 1)
-    exact DifferentialGeometry.ShortComplex.finiteDimensional_of_exact _ (hS.homology_exact₁ (n + 1) n rfl)
+    exact DifferentialGeometry.Topology.Homology.Algebra.finiteDimensional_of_exact _ (hS.homology_exact₁ (n + 1) n rfl)
   · obtain ⟨N₂, h₂⟩ := h₂.2
     obtain ⟨N₃, h₃⟩ := h₃.2
     refine ⟨max N₂ N₃, fun n hn ↦ ?_⟩
     exact (hS.homology_exact₁ (n + 1) n rfl).isZero_of_both_isZero
       (h₃ (n + 1) (lt_of_le_of_lt (le_max_right _ _) (hn.trans (Nat.lt_succ_self n))))
       (h₂ n (lt_of_le_of_lt (le_max_left _ _) hn))
-
 
 theorem finiteHomologyType_last
     (h₁ : finiteHomologyType S.X₁) (h₂ : finiteHomologyType S.X₂) :
@@ -86,7 +89,7 @@ theorem finiteHomologyType_last
     | succ n =>
       have := h₁.1 n
       have := h₂.1 (n + 1)
-      exact DifferentialGeometry.ShortComplex.finiteDimensional_of_exact _ (hS.homology_exact₃ (n + 1) n rfl)
+      exact DifferentialGeometry.Topology.Homology.Algebra.finiteDimensional_of_exact _ (hS.homology_exact₃ (n + 1) n rfl)
   · obtain ⟨N₁, h₁⟩ := h₁.2
     obtain ⟨N₂, h₂⟩ := h₂.2
     refine ⟨max N₁ N₂ + 1, fun n hn ↦ ?_⟩
@@ -96,4 +99,4 @@ theorem finiteHomologyType_last
       exact (hS.homology_exact₃ (n + 1) n rfl).isZero_of_both_isZero
         (h₂ (n + 1) (by omega)) (h₁ n (by omega))
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

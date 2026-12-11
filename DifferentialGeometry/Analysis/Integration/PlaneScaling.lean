@@ -1,16 +1,20 @@
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Integration.Measure.Affine
+
+public section
 
 section
 
@@ -114,8 +118,6 @@ noncomputable section
 open Set MeasureTheory
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem preimage_smul_ball_zero_plane {a : ℝ} (ha : 0 < a) (R : ℝ) :
     (fun x : EuclideanSpace ℝ (Fin 2) => a • x) ⁻¹' Metric.ball 0 R =

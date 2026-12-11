@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PDE
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+
+@[expose] public section
 
 noncomputable section
 
@@ -79,7 +83,7 @@ theorem baseD3Maj_nonneg (x : V) : 0 ≤ baseD3Maj x := by
     (add_nonneg
       (mul_nonneg (by positivity) (pow_nonneg (norm_nonneg x) _))
       (mul_nonneg (by positivity) (norm_nonneg x)))
-    (baseHeat_nonneg x)
+    (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 theorem baseD3_bound (u v w x : V) :
@@ -135,15 +139,15 @@ theorem baseD3_bound (u v w x : V) :
         gcongr
       _ = (3 / 4 : ℝ) * ‖x‖ * (‖u‖ * ‖v‖ * ‖w‖) := by ring
   unfold baseD3 baseD3Maj
-  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (baseHeat_nonneg x)]
+  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
   calc
     |A + B| * baseHeat x ≤ (|A| + |B|) * baseHeat x := by
-      exact mul_le_mul_of_nonneg_right (abs_add_le A B) (baseHeat_nonneg x)
+      exact mul_le_mul_of_nonneg_right (abs_add_le A B) (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
     _ ≤ ((8 : ℝ)⁻¹ * (‖x‖ * ‖u‖) * (‖x‖ * ‖v‖) *
           (‖x‖ * ‖w‖) +
           (3 / 4 : ℝ) * ‖x‖ * (‖u‖ * ‖v‖ * ‖w‖)) *
           baseHeat x := by
-      exact mul_le_mul_of_nonneg_right (add_le_add hA hB) (baseHeat_nonneg x)
+      exact mul_le_mul_of_nonneg_right (add_le_add hA hB) (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
     _ = ‖u‖ * ‖v‖ * ‖w‖ *
         (((8 : ℝ)⁻¹ * ‖x‖ ^ 3 + (3 / 4 : ℝ) * ‖x‖) *
           baseHeat x) := by ring
@@ -299,7 +303,7 @@ theorem integral_heatD3Maj {t : ℝ} (ht : 0 < t) :
       field_simp [hr.ne']
     _ = t⁻¹ * (heatScale t)⁻¹ * ∫ x : V, baseD3Maj x := by rw [hscale]
 
-theorem integral_norm_D3 {t : ℝ} (ht : 0 < t) (u v w : V) :
+theorem integral_norm_heatD3_le {t : ℝ} (ht : 0 < t) (u v w : V) :
     (∫ x : V, ‖heatD3 t u v w x‖) ≤
       ‖u‖ * ‖v‖ * ‖w‖ * t⁻¹ * (heatScale t)⁻¹ * heatC3 V := by
   have hker : Integrable (fun x : V => ‖heatD3 t u v w x‖) := by
@@ -546,7 +550,7 @@ theorem integral_heatD2DtMaj {t : ℝ} (ht : 0 < t) :
   simp only [smul_eq_mul]
   field_simp [hr.ne']
 
-theorem integral_norm_D2Dt {t : ℝ} (ht : 0 < t) (v w : V) :
+theorem integral_norm_heatD2Dt_le {t : ℝ} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2Dt t v w x‖) ≤
       ‖v‖ * ‖w‖ * (t ^ 2)⁻¹ * heatC2Dt V := by
   have hker : Integrable (fun x : V => ‖heatD2Dt t v w x‖) := by

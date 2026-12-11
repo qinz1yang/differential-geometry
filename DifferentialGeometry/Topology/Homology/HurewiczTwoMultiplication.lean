@@ -1,7 +1,14 @@
-import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
-import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+public import DifferentialGeometry.Topology.Homology.SphereHurewicz
+public import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
+
+@[expose] public section
 
 noncomputable section
 
@@ -150,7 +157,6 @@ theorem integralSingularHomologyMap_integralHomologyClass (n : ℕ) (f : C(X, Y)
   exact integralHomologyClassOf_congr
     (integralChainHom_comp_map (n + 1) ((integralSingularChainMap f).f (n + 1)) c)
 
-
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
@@ -159,27 +165,22 @@ variable {X : Type u} [TopologicalSpace X]
 variable {Y : Type v} [TopologicalSpace Y]
 variable {Z : Type w} [TopologicalSpace Z]
 
-def singularSimplexImageGen (n : ℕ) (f : C(X, Y)) (σ : integralSingularSimplex n X) :
-    integralSingularSimplex n Y :=
-  ((TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌)).symm
-    (f.comp ((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌) σ))
-
 @[simp] theorem singularSimplexImageGen_val (n : ℕ) (f : C(X, Y))
     (σ : integralSingularSimplex n X) :
-    (TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌) (singularSimplexImageGen n f σ) =
+    (TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌) (singularSimplexImage n f σ) =
       f.comp ((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌) σ) :=
   Equiv.apply_symm_apply _ _
 
 theorem singularSimplexImageGen_apply_val (n : ℕ) (f : C(X, Y))
     (σ : integralSingularSimplex n X) :
-    integralSingularSimplexEquiv n Y (singularSimplexImageGen n f σ) =
+    integralSingularSimplexEquiv n Y (singularSimplexImage n f σ) =
       f.comp (integralSingularSimplexEquiv n X σ) :=
   singularSimplexImageGen_val n f σ
 
 theorem singularSimplexImageGen_face (n : ℕ) (f : C(X, Y))
     (σ : integralSingularSimplex (n + 1) X) (i : Fin (n + 2)) :
-    singularSimplexImageGen n f ((TopCat.toSSet.obj (TopCat.of X)).δ i σ) =
-      (TopCat.toSSet.obj (TopCat.of Y)).δ i (singularSimplexImageGen (n + 1) f σ) := by
+    singularSimplexImage n f ((TopCat.toSSet.obj (TopCat.of X)).δ i σ) =
+      (TopCat.toSSet.obj (TopCat.of Y)).δ i (singularSimplexImage (n + 1) f σ) := by
   apply ((TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌)).injective
   rw [singularSimplexImageGen_val]
   ext t
@@ -190,12 +191,12 @@ theorem singularSimplexImageGen_face (n : ℕ) (f : C(X, Y))
 def singularChainImageGen (n : ℕ) (f : C(X, Y)) :
     (integralSingularChains X).X n →ₗ[ℤ] (integralSingularChains Y).X n :=
   (integralSingularChainBasis n X).constr (M' := (integralSingularChains Y).X n) ℕ
-    (fun σ => integralSimplexChain n (singularSimplexImageGen n f σ))
+    (fun σ => integralSimplexChain n (singularSimplexImage n f σ))
 
 theorem singularChainImageGen_simplex (n : ℕ) (f : C(X, Y))
     (σ : integralSingularSimplex n X) :
     singularChainImageGen n f (integralSimplexChain n σ) =
-      integralSimplexChain n (singularSimplexImageGen n f σ) := by
+      integralSimplexChain n (singularSimplexImage n f σ) := by
   rw [← integralSingularChainBasis_apply]
   exact (integralSingularChainBasis n X).constr_basis ℕ _ σ
 
@@ -220,8 +221,8 @@ theorem singularChainImageGen_d_eq (n : ℕ) (f : C(X, Y))
 
 theorem singularSimplexImageGen_comp (n : ℕ) (f : C(X, Y)) (g : C(Y, Z))
     (σ : integralSingularSimplex n X) :
-    singularSimplexImageGen n (g.comp f) σ =
-      singularSimplexImageGen n g (singularSimplexImageGen n f σ) := by
+    singularSimplexImage n (g.comp f) σ =
+      singularSimplexImage n g (singularSimplexImage n f σ) := by
   apply ((TopCat.of Z).toSSetObjEquiv (Opposite.op ⦋n⦌)).injective
   rw [singularSimplexImageGen_val, singularSimplexImageGen_val, singularSimplexImageGen_val,
     ContinuousMap.comp_assoc]
@@ -237,7 +238,7 @@ theorem singularChainImageGen_comp (n : ℕ) (f : C(X, Y)) (g : C(Y, Z)) :
 theorem singularSimplexImageGen_eq_simplexMap {X : Type u} [TopologicalSpace X]
     {Y : Type u} [TopologicalSpace Y] (n : ℕ) (f : C(X, Y))
     (σ : integralSingularSimplex n X) :
-    singularSimplexImageGen n f σ = integralSingularSimplexMap n f σ := by
+    singularSimplexImage n f σ = integralSingularSimplexMap n f σ := by
   apply ((TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌)).injective
   rw [singularSimplexImageGen_val]
   change f.comp (integralSingularSimplexEquiv n X σ) =
@@ -445,7 +446,7 @@ theorem squareRightScaling_squareNorth : squareRightScaling squareNorth = square
 theorem singularSimplexImageGen_squareAffineSimplex (n : ℕ) (f : C(Square, Square))
     (v : Fin (n + 1) → Square)
     (hf : f.comp (squareAffineMap n v) = squareAffineMap n (fun j => f (v j))) :
-    singularSimplexImageGen n f (squareAffineSimplex n v) =
+    singularSimplexImage n f (squareAffineSimplex n v) =
       squareAffineSimplex n (fun j => f (v j)) := by
   apply (integralSingularSimplexEquiv n Square).injective
   exact hf
@@ -486,7 +487,6 @@ theorem singularChainImageGen_squareRightScaling_fundamentalChain :
   rw [squareRightScaling_squareOrigin, squareRightScaling_squareEast,
     squareRightScaling_squareNorthEast, squareRightScaling_squareNorth]
 
-
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
@@ -503,10 +503,6 @@ def integralConstChain (n : ℕ) (y : Y) : (integralSingularChains Y).X n :=
 theorem genLoop_boundary_property {N : Type*} {X : Type u} [TopologicalSpace X] {x : X}
     (Γ : GenLoop N X x) : ∀ t ∈ Cube.boundary N, Γ.val t = x :=
   Γ.property
-
-theorem squareAffineSimplex_coe (n : ℕ) (v : Fin (n + 1) → Square) :
-    integralSingularSimplexEquiv n Square (squareAffineSimplex n v) = squareAffineMap n v :=
-  squareAffineSimplex_val n v
 
 theorem squareAffineMap_mem_boundary_of_coord (n : ℕ) {v : Fin (n + 1) → Square} {i : Fin 2}
     {c : unitInterval} (hc : c = 0 ∨ c = 1) (hv : ∀ j, v j i = c)
@@ -537,8 +533,8 @@ theorem singularChainImageGen_squareTriangleChain_eq_const (f : C(Square, Y)) (y
   rw [squareTriangleChain, singularChainImageGen_simplex]
   congr 1
   apply (integralSingularSimplexEquiv 2 Y).injective
-  rw [singularSimplexImageGen_apply_val, squareAffineSimplex_coe, integralConstSimplex,
-    Equiv.apply_symm_apply]
+  rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
+    Equiv.apply_symm_apply, integralConstSimplex, Equiv.apply_symm_apply]
   exact ContinuousMap.ext (fun t => hf _ (hv t))
 
 theorem singularChainImageGen_squareSegmentChain_eq_const (f : C(Square, Y)) (y : Y)
@@ -549,8 +545,8 @@ theorem singularChainImageGen_squareSegmentChain_eq_const (f : C(Square, Y)) (y 
   rw [squareSegmentChain, singularChainImageGen_simplex]
   congr 1
   apply (integralSingularSimplexEquiv 1 Y).injective
-  rw [singularSimplexImageGen_apply_val, squareAffineSimplex_coe, integralConstSimplex,
-    Equiv.apply_symm_apply]
+  rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
+    Equiv.apply_symm_apply, integralConstSimplex, Equiv.apply_symm_apply]
   exact ContinuousMap.ext (fun t => hf _ (hv t))
 
 theorem squareAffineMap_boundary_east_northEast (t : Convexity.StdSimplex ℝ (Fin 2)) :

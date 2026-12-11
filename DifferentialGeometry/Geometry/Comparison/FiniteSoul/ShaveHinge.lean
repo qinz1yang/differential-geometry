@@ -1,22 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
+module
 
-/-!
-# S-SHAVE: hinge and foot-point toolkit for the boundary concavity (finite metric)
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+public import DifferentialGeometry.Topology.MetricSpace.InfDist
 
-Lane CMS-B. Helpers for `ShaveConcavity.lean`, for a complete metric `g` of class `C^{r+1}`
-(`2 ≤ r`, `hnorm`):
-
-* algebra of `g_x` on model vectors (`shaveInner_*`), stated on `E` so that they rewrite terms built
-  from model vectors;
-* `dist_sq_le_hinge_finite`: the Euclidean hinge in squared-distance form, both legs minimizing, from
-  CM5.b `comparisonAngle_le_arccos_inner_finite` (`sec ≥ 0`);
-* `exists_radial_dist_eq`: short radial geodesics are segments (`d(x, exp_x (s e)) = s`, CM1.d);
-* `dist_infDist_expMap_smul_of_foot`: along the unit geodesic from `x` to a nearest point of a set
-  `B`, `d(x, ·) = t` and `d(·, B) = d(x, B) - t`;
-* `inner_eq_zero_of_isLocalMin_dist`: at an interior local minimum of `s ↦ d(z, exp_o (s V))` the
-  minimizing direction from `o` to `z` is `g_o`-orthogonal to `V` (via the hinge).
--/
+public section
 
 set_option autoImplicit false
 
@@ -25,7 +13,7 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -35,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -67,7 +55,6 @@ theorem shaveInner_symm (a b : E) : g.inner x a b = g.inner x b a := g.symm x a 
 
 end Algebra
 
-/-- **Hinge comparison, squared-distance form** (CM5.b with both legs minimizing). -/
 theorem dist_sq_le_hinge_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -81,13 +68,13 @@ theorem dist_sq_le_hinge_finite [NeZero (Module.finrank ℝ E)]
       a ^ 2 + b ^ 2 - 2 * a * b * g.inner o u v := by
   have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
   have : SigmaCompactSpace M := inferInstance
-  have h := DifferentialGeometry.Geometry.FiniteComparison.comparisonAngle_le_arccos_inner_finite g
+  have h := DifferentialGeometry.Geometry.Comparison.FiniteMetric.comparisonAngle_le_arccos_inner_finite g
     (one_le_two.trans hr) hnorm o u v ha hb hu hv hminA hminB hsec
   set A := g.expMap (⟨o, a • u⟩ : TangentBundle I M) with hA
   set B := g.expMap (⟨o, b • v⟩ : TangentBundle I M) with hB
   set D := dist A B with hD
   set c := g.inner o u v with hc
-  have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g o u v
+  have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g o u v
   rw [hu, hv, Real.sqrt_one, mul_one] at hcs
   obtain ⟨hlo, hhi⟩ := abs_le.mp hcs
   have hupper : D ≤ a + b := by
@@ -105,7 +92,6 @@ theorem dist_sq_le_hinge_finite [NeZero (Module.finrank ℝ E)]
   linarith
 
 omit [CompleteSpace M] in
-/-- **Short radial geodesics are segments**: `d(x, exp_x (s e)) = s` for unit `e` and `0 ≤ s < ρ`. -/
 theorem exists_radial_dist_eq
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -126,9 +112,6 @@ theorem exists_radial_dist_eq
   have h2 : dist x (φ (s • e)) = s := by rw [hdist _ hmem, hsm, Real.sqrt_sq hs.1]
   exact (congrArg (dist x) (hexp _ hmem).2).symm.trans h2
 
-/-- **Along a segment to a nearest point of `B`.** If the unit geodesic from `x` in direction `u`
-reaches `B` at time `d(x, B)`, then for `t ∈ [0, d(x, B)]`: `d(x, exp_x (t u)) = t`,
-`d(exp_x (t u), B) = d(x, B) - t`, and the geodesic is a segment on `[0, d(x, B)]`. -/
 theorem dist_infDist_expMap_smul_of_foot
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -155,18 +138,15 @@ theorem dist_infDist_expMap_smul_of_foot
     have h := hlip 0 l
     rwa [h0, sub_zero, abs_of_nonneg hl0] at h
   obtain ⟨hrad, hseg⟩ := g.dist_expMap_smul_eq_of_dist_eq hr1 hnorm hu hmin
-  refine ⟨hseg, fun t ht => ⟨hrad t ht, le_antisymm ?_ ?_⟩⟩
-  · have h1 := infDist_le_dist_of_mem (x := g.expMap (⟨x, t • u⟩ : TangentBundle I M)) hfoot
-    rw [hseg t ht l ⟨hl0, le_rfl⟩, abs_of_nonpos (by linarith [ht.2])] at h1
-    linarith
-  · have h1 : infDist x B ≤ infDist (g.expMap (⟨x, t • u⟩ : TangentBundle I M)) B +
-        dist x (g.expMap (⟨x, t • u⟩ : TangentBundle I M)) := infDist_le_infDist_add_dist
-    rw [hrad t ht] at h1
-    linarith
+  refine ⟨hseg, fun t ht => ⟨hrad t ht, ?_⟩⟩
+  have h0 : g.expMap (⟨x, (0 : ℝ) • u⟩ : TangentBundle I M) = x := by
+    rw [zero_smul]
+    exact g.expMap_zero hr1 x
+  have hsub := Metric.infDist_sub_of_isGeodesicOn (B := B)
+    (γ := fun s => g.expMap (⟨x, s • u⟩ : TangentBundle I M)) hl0 hseg hfoot ?_
+  · exact hsub t ht
+  · simpa only [h0] using hmin
 
-/-- **First-order condition at an interior local minimum of the distance** (via the hinge): if `W`
-is the unit initial vector of a segment of length `d > 0` from `o` to `z`, and
-`s ↦ d(z, exp_o (s V))` has a local minimum at `0`, then `g_o(W, V) = 0`. -/
 theorem inner_eq_zero_of_isLocalMin_dist [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -217,6 +197,6 @@ theorem inner_eq_zero_of_isLocalMin_dist [NeZero (Module.finrank ℝ E)]
   rw [shaveInner_smul_right] at h2
   linarith
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 end

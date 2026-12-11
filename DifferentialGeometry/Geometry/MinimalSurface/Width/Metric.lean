@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Composition
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.Composition
 
+public section
 
 noncomputable section
 
@@ -15,8 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
 
-
-
 theorem classWidth_metric_upper
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {c : ℝ} (hc : 0 < c)
     (hgh : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ c * g.inner x v v)
@@ -29,11 +29,9 @@ theorem classWidth_metric_upper
       c * classWidth g e (he.of_le (by exact_mod_cast le_top)) hemb ξ := by
   have hw := classWidth_postcompose_le g h e he hemb hi e he hemb hi id
     (metric_upper_lipschitz g h hc hgh) ξ
-  change classWidth h e _ hemb (LoopFamily.postcompose (.id M) ξ) ≤
+  change classWidth h e _ hemb (DifferentialGeometry.Topology.LoopSpace.postcompose (.id M) ξ) ≤
     (Real.sqrt c) ^ 2 * classWidth g e _ hemb ξ at hw
-  simpa only [LoopFamily.postcompose_id, Real.sq_sqrt hc.le] using hw
-
-
+  simpa only [DifferentialGeometry.Topology.LoopSpace.postcompose_id, Real.sq_sqrt hc.le] using hw
 
 theorem classWidth_metric_bounds
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
@@ -53,8 +51,6 @@ theorem classWidth_metric_bounds
     (metric_lower_inverse_upper g h (sq_pos_of_pos ha) hlo) e he hemb hi ξ
   rw [← div_eq_inv_mul] at hl
   simpa only [mul_comm] using (le_div_iff₀ (sq_pos_of_pos ha)).mp hl
-
-
 
 theorem classWidth_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (c : ℝ) (hc : 0 < c)

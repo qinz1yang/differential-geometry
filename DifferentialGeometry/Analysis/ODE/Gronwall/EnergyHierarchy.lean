@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
+
+public section
 
 open Set Real Filter
 
@@ -121,7 +125,7 @@ private theorem hierarchy_zero_first
       have hCq : 0 ≤ C / q := div_nonneg hC hq.le
       have hm := congrArg (fun z : ℝ => C / q * z) hshift'
       have hcancel : C / q * q = C := div_mul_cancel₀ C hq.ne'
-      have hCZ := mul_nonneg hCq hzero
+      have := mul_nonneg hCq hzero
       rw [← mul_assoc, hcancel] at hm
       have ht : C / q * (q ^ N * q * u (N + 1) t) = C * q ^ N * u (N + 1) t := by
         calc _ = (C / q * q) * (q ^ N * u (N + 1) t) := by ring

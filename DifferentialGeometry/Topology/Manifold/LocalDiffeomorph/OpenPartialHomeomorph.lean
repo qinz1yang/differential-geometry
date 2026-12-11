@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +27,7 @@ def toPartialDiffeomorph (e : OpenPartialHomeomorph M N)
   contMDiffOn_invFun := by
     by_cases hne : e.source.Nonempty
     · obtain ⟨Φ, hs, ht, hf⟩ :=
-        DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+        DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
           he e.open_source hne e.injOn
       have htarget : Φ.target = e.target := ht.trans e.image_source_eq_target
       rw [← htarget]
@@ -53,5 +57,25 @@ def toPartialDiffeomorph (e : OpenPartialHomeomorph M N)
 @[simp] theorem toPartialDiffeomorph_symm_apply (e : OpenPartialHomeomorph M N)
     (he : IsLocalDiffeomorphOn I J r e e.source) (y : N) :
     (e.toPartialDiffeomorph he).symm y = e.symm y := rfl
+
+def localInverse {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (ι : X → Y) (hι : Continuous ι) (hinj : Function.Injective ι) {U : Set Y}
+    (hU : IsOpen U) {g : Y → X} (hg : ContinuousOn g U) (hιg : ∀ y ∈ U, ι (g y) = y) :
+    OpenPartialHomeomorph X Y where
+  toFun := ι
+  invFun := g
+  source := ι ⁻¹' U
+  target := U
+  map_source' _ hz := hz
+  map_target' y hy := by
+    change ι (g y) ∈ U
+    rw [hιg y hy]
+    exact hy
+  left_inv' z hz := hinj (hιg (ι z) hz)
+  right_inv' y hy := hιg y hy
+  open_source := hU.preimage hι
+  open_target := hU
+  continuousOn_toFun := hι.continuousOn
+  continuousOn_invFun := hg
 
 end OpenPartialHomeomorph

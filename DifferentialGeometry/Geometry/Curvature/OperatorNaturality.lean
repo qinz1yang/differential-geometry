@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
@@ -18,8 +21,7 @@ variable {E F H H' M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 theorem curvatureOperatorLowerBoundAt_iff_of_metricRm04StdAt_equiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -71,17 +73,17 @@ theorem leastCurvatureOperatorEigenvalueAt_eq_of_metricRm04StdAt_equiv
 
 theorem leastCurvatureOperatorEigenvalueAt_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
-    leastCurvatureOperatorEigenvalueAt (Diffeomorph.pullbackMetricCross g Φ) x
-        (metricAlgebraicCurvatureTensorAt (Diffeomorph.pullbackMetricCross g Φ) x) =
+    leastCurvatureOperatorEigenvalueAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x
+        (metricAlgebraicCurvatureTensorAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) x) =
       leastCurvatureOperatorEigenvalueAt g (Φ x) (metricAlgebraicCurvatureTensorAt g (Φ x)) := by
   let e := (Φ.mfderivToContinuousLinearEquiv (by decide : (∞ : ℕ∞ω) ≠ 0) x).toLinearEquiv
   have he (v : TangentSpace I x) : e v = mfderiv I J Φ x v := by
     exact congrArg (fun D : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) => D v)
       (Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) (by decide))
   apply leastCurvatureOperatorEigenvalueAt_eq_of_metricRm04StdAt_equiv
-    (Diffeomorph.pullbackMetricCross g Φ) g x (Φ x) e
+    (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) g x (Φ x) e
   · intro u v
-    simpa only [he] using Diffeomorph.pullbackMetricCross_inner g Φ x u v
+    simpa only [he] using DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Φ x u v
   · intro u v w z
     simpa only [he] using metricRm04Standard_pullbackCross g Φ x u v w z
 

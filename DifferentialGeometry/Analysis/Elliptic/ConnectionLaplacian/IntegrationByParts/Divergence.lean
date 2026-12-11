@@ -1,14 +1,15 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.SlotCurryLeibniz
+module
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise fiberNormSqComponent
-  tensor00Scalar tensor00Scalar_apply tensor0SAsRS_apply tensor0SToTensorRS tensorInnerPointwise
-  tensorInnerPointwise_0s_eq_diag_sum_orthoFrame tensorInnerPointwise_add_right
-  tensorInnerPointwise_eq_sum_componentS_mul tensorInnerPointwise_smul_right
-  tensorInnerPointwise_zero_left tensorInnerPointwise_zero_right)
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
+public import DifferentialGeometry.Geometry.Operator.TensorSlotCurryLeibniz
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise tensorInnerPointwise tensorInnerPointwise_add_right tensorInnerPointwise_smul_right tensorInnerPointwise_zero_left tensorInnerPointwise_zero_right)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent tensorInnerPointwise_0s_eq_diag_sum_orthoFrame tensorInnerPointwise_eq_sum_componentS_mul)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (tensor00Scalar tensor00Scalar_apply)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry (tensor0SAsRS_apply tensor0SToTensorRS)
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -18,7 +19,7 @@ open DifferentialGeometry.Geometry.Operator
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
@@ -26,13 +27,12 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
-    DifferentialGeometry.TensorMetricLowering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -42,20 +42,20 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance tensorCovDivergenceModelNormedAddCommGroup (r s : ℕ) :
+local instance tensorCovDivergenceModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedAddCommGroup r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedAddCommGroup r s
 
-private local instance tensorCovDivergenceModelNormedSpace (r s : ℕ) :
+local instance tensorCovDivergenceModelNormedSpace (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-  Tensor0SBundle.tensorRSModelNormedSpace r s
+  DifferentialGeometry.Geometry.TensorField.tensorRSModelNormedSpace r s
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -126,17 +126,17 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 lemma contract_covariant_smul_left (s : ℕ) (x : M) (c : ℝ) (v : TangentSpace I x)
     (A : TensorRSSpace 0 (s + 1) I x) :
-    contractCovariant 0 s x (c • v) A =
-      c • contractCovariant 0 s x v A := by
+    DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (c • v) A =
+      c • DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x v A := by
   classical
-  unfold contractCovariant
+  unfold DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
   change (tensorRSSpaceContinuousLinearEquiv (I := I) 0 s x).symm
-      (modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
+      (DifferentialGeometry.Geometry.TensorField.Algebra.modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (c • v))
         (tensorRSSpaceContinuousLinearEquiv (I := I) 0 (s + 1) x A)) =
     c • (tensorRSSpaceContinuousLinearEquiv (I := I) 0 s x).symm
-      (modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
+      (DifferentialGeometry.Geometry.TensorField.Algebra.modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
         (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
         (tensorRSSpaceContinuousLinearEquiv (I := I) 0 (s + 1) x A))
   rw [map_smul, map_smul, smul_apply, map_smul]
@@ -145,21 +145,21 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 lemma contract_covariant_add_left (s : ℕ) (x : M) (v w : TangentSpace I x)
     (A : TensorRSSpace 0 (s + 1) I x) :
-    contractCovariant 0 s x (v + w) A =
-      contractCovariant 0 s x v A + contractCovariant 0 s x w A := by
+    DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (v + w) A =
+      DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x v A + DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x w A := by
   classical
-  unfold contractCovariant
+  unfold DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
   change (tensorRSSpaceContinuousLinearEquiv (I := I) 0 s x).symm
-      (modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
+      (DifferentialGeometry.Geometry.TensorField.Algebra.modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (v + w))
         (tensorRSSpaceContinuousLinearEquiv (I := I) 0 (s + 1) x A)) =
     (tensorRSSpaceContinuousLinearEquiv (I := I) 0 s x).symm
-        (modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
+        (DifferentialGeometry.Geometry.TensorField.Algebra.modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
           (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
           (tensorRSSpaceContinuousLinearEquiv (I := I) 0 (s + 1) x A)) +
       (tensorRSSpaceContinuousLinearEquiv (I := I) 0 s x).symm
-        (modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
+        (DifferentialGeometry.Geometry.TensorField.Algebra.modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
           (tangentSpaceModelContinuousLinearEquiv (I := I) x w)
           (tensorRSSpaceContinuousLinearEquiv (I := I) 0 (s + 1) x A))
   rw [map_add, map_add, add_apply, map_add]
@@ -167,67 +167,70 @@ lemma contract_covariant_add_left (s : ℕ) (x : M) (v w : TangentSpace I x)
 noncomputable def covDivergenceBilinear
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (y : M) :
     TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TensorRSSpace 0 s I y :=
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   TensorialAt.mkHom₂
     (I := I) (F := E) (F' := E)
     (V := (TangentSpace I : M → Type _))
     (V' := (TangentSpace I : M → Type _))
     (A := TensorRSSpace 0 s I y)
     (Φ := fun (X Y : Π b : M, TangentSpace I b) =>
-      contractCovariant 0 s y (Y y)
-        ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-            (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)))
+      DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+        ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+            (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)))
     y
     (fun Y _hY => by
       refine ⟨?_, ?_⟩
       · intro f X _hf _hX
         have hsmul : (f • X : Π b : M, TangentSpace I b) y = f y • X y := rfl
-        change contractCovariant 0 s y (Y y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y ((f • X) y)) =
-          f y • contractCovariant 0 s y (Y y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
+        change DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y ((f • X) y)) =
+          f y • DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
         rw [hsmul, ContinuousLinearMap.map_smul, ContinuousLinearMap.map_smul]
       · intro X X' _hX _hX'
         have hadd : (X + X' : Π b : M, TangentSpace I b) y = X y + X' y := rfl
-        change contractCovariant 0 s y (Y y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y ((X + X') y)) =
-          contractCovariant 0 s y (Y y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) +
-          contractCovariant 0 s y (Y y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X' y))
+        change DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y ((X + X') y)) =
+          DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) +
+          DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X' y))
         rw [hadd, ContinuousLinearMap.map_add, ContinuousLinearMap.map_add])
     (fun X _hX => by
       refine ⟨?_, ?_⟩
       · intro f Y _hf _hY
         have hsmul : (f • Y : Π b : M, TangentSpace I b) y = f y • Y y := rfl
-        change contractCovariant 0 s y ((f • Y) y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) =
-          f y • contractCovariant 0 s y (Y y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
+        change DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y ((f • Y) y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) =
+          f y • DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
         rw [hsmul]
         exact contract_covariant_smul_left s y (f y) (Y y) _
       · intro Y Y' _hY _hY'
         have hadd : (Y + Y' : Π b : M, TangentSpace I b) y = Y y + Y' y := rfl
-        change contractCovariant 0 s y ((Y + Y') y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) =
-          contractCovariant 0 s y (Y y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) +
-          contractCovariant 0 s y (Y' y)
-            ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-              (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
+        change DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y ((Y + Y') y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) =
+          DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) +
+          DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y' y)
+            ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+              (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y))
         rw [hadd]
         exact contract_covariant_add_left s y (Y y) (Y' y) _)
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem codiffPsi_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (y : M)
     {X Y : Π b : M, TangentSpace I b}
@@ -236,9 +239,9 @@ theorem codiffPsi_apply
     (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun z : M => TotalSpace.mk' E (E := fun w : M => TangentSpace I w) z (Y z)) y) :
     covDivergenceBilinear (I := I) (M := M) g s V y (X y) (Y y) =
-      contractCovariant 0 s y (Y y)
-        ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-            (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) := by
+      DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (Y y)
+        ((TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+            (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) y (X y)) := by
   classical
   unfold covDivergenceBilinear
   exact TensorialAt.mkHom₂_apply _ _ hX hY
@@ -255,22 +258,26 @@ def covDivergenceFixedFrame
     (B : Fin (Module.finrank ℝ E) → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :
     TensorRSSpace 0 s I b :=
   ∑ i : Fin (Module.finrank ℝ E),
-    contractCovariant 0 s b (B i b)
+    DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (B i b)
       (tensorCovDerivAt (I := I) (M := M) g 0 (s + 1) V b (B i b))
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma covDivergenceFixedFrame_eq_sum_section
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1))
     (B : Fin (Module.finrank ℝ E) → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :
     covDivergenceFixedFrame (I := I) (M := M) g s V B b =
       ∑ i : Fin (Module.finrank ℝ E),
-        (contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
+        (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
           (covDerivAlongVFSectionRS (I := I) (M := M) g 0 (s + 1) V.toSection (B i)) (B i)) b :=
   rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma covDivergenceFixedFrame_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1))
     (B : Fin (Module.finrank ℝ E) → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -283,11 +290,11 @@ lemma covDivergenceFixedFrame_contMDiff
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 s ℝ E)) ∞
         (fun b : M => TotalSpace.mk' (TensorRSModel 0 s ℝ E)
           (E := fun z : M => TensorRSSpace 0 s I z) b
-          ((contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
+          ((DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
             (covDerivAlongVFSectionRS (I := I) (M := M) g 0 (s + 1) V.toSection (B i))
             (B i)) b)) :=
     fun i =>
-      (contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
+      (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
         (covDerivAlongVFSectionRS (I := I) (M := M) g 0 (s + 1) V.toSection (B i)) (B i)).contMDiff
   have heq : (fun b : M => TotalSpace.mk' (TensorRSModel 0 s ℝ E)
         (E := fun z : M => TensorRSSpace 0 s I z) b
@@ -295,7 +302,7 @@ lemma covDivergenceFixedFrame_contMDiff
       (fun b : M => TotalSpace.mk' (TensorRSModel 0 s ℝ E)
         (E := fun z : M => TensorRSSpace 0 s I z) b
         (∑ i : Fin (Module.finrank ℝ E),
-          (contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
+          (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
             (covDerivAlongVFSectionRS (I := I) (M := M) g 0 (s + 1) V.toSection (B i))
             (B i)) b)) := by
     funext b
@@ -315,6 +322,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactS
       smoothOrthoFrame (I := I) g x₀ i b := rfl
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma covDivergenceRaw_eq_codiffPsi_smoothOrthoFrame_trace
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (b : M)
     (B : Fin (Module.finrank ℝ E) → TangentSpace I b)
@@ -339,6 +347,8 @@ lemma covDivergenceRaw_eq_codiffPsi_smoothOrthoFrame_trace
   rw [covDivergenceRaw, hcentral_trace, ← hB_trace]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 lemma covDivergenceRaw_eq_fixedFrame_on_neighborhood
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (x₀ : M)
     {b : M} (hb : b ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
@@ -361,6 +371,8 @@ lemma covDivergenceRaw_eq_fixedFrame_on_neighborhood
   rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 theorem covDivergenceRaw_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 s ℝ E)) ∞
@@ -392,6 +404,8 @@ theorem covDivergenceRaw_contMDiff
   exact h_fixed_at.congr_of_eventuallyEq h_eventuallyEq
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma covDivergenceRaw_eq_zero_off_tsupport
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1))
     {b : M} (hb : b ∉ tsupport V.toFun) :
@@ -399,8 +413,8 @@ lemma covDivergenceRaw_eq_zero_off_tsupport
   classical
   rw [covDivergenceRaw]
   refine Finset.sum_eq_zero (fun i _ => ?_)
-  have hzero : (TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-      (LeviCivita (I := I) g)).toFun (fun z : M => V.toSection z) b
+  have hzero : (TensorNabla.TensorRS.tensorRSCovariantDerivative I M 0 (s + 1)
+      (leviCivitaConnection (I := I) g)).toFun (fun z : M => V.toSection z) b
         (smoothOrthoFrame (I := I) g b i b) = 0 := by
     have := tensorCovDerivAt_eq_zero_off_tsupport (I := I) (M := M) g 0 (s + 1) V hb
       (smoothOrthoFrame (I := I) g b i b)
@@ -414,6 +428,8 @@ lemma covDivergenceRaw_eq_zero_off_tsupport
   exact ContinuousLinearMap.map_zero _
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 lemma covDivergenceRaw_toModel_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) :
     HasCompactSupport
@@ -436,12 +452,16 @@ noncomputable def covDivergence
   hasCompactSupport := covDivergenceRaw_toModel_hasCompactSupport (I := I) (M := M) g s V
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 @[simp] lemma covDivergence_toSection_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (b : M) :
     (covDivergence (I := I) (M := M) g s V).toSection b =
       covDivergenceRaw (I := I) (M := M) g s V b := rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
+omit [I.Boundaryless] in
 @[simp] lemma covDivergence_toFun_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (b : M) :
     (covDivergence (I := I) (M := M) g s V).toFun b =
@@ -453,7 +473,7 @@ def oneSidedDirichletForm
     TangentSpace I b →ₗ[ℝ] ℝ where
   toFun X := tensorInnerPointwise (I := I) (M := M) g 0 s b
     (TensorRSSpace.toModel (T.toSection b))
-    (TensorRSSpace.toModel (contractCovariant 0 s b X (V.toSection b)))
+    (TensorRSSpace.toModel (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b X (V.toSection b)))
   map_add' X Y := by
     rw [contract_covariant_add_left (I := I) (M := M) s b X Y (V.toSection b),
       TensorRSSpace.toModel_add, tensorInnerPointwise_add_right]
@@ -470,13 +490,13 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     oneSidedDirichletForm (I := I) (M := M) g s T V b X =
       tensorInnerPointwise (I := I) (M := M) g 0 s b
         (TensorRSSpace.toModel (T.toSection b))
-        (TensorRSSpace.toModel (contractCovariant 0 s b X (V.toSection b))) := rfl
+        (TensorRSSpace.toModel (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b X (V.toSection b))) := rfl
 
 def oneSidedDirichletVF
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T : SmoothCcTensor g 0 s)
     (V : SmoothCcTensor g 0 (s + 1)) (b : M) :
     TangentSpace I b :=
-  metricSharp (I := I) g b (oneSidedDirichletForm (I := I) (M := M) g s T V b)
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g b (oneSidedDirichletForm (I := I) (M := M) g s T V b)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -486,7 +506,7 @@ lemma inner_oneSidedDirichletVF
     g.inner b (oneSidedDirichletVF (I := I) (M := M) g s T V b) X =
       oneSidedDirichletForm (I := I) (M := M) g s T V b X := by
   rw [oneSidedDirichletVF]
-  exact inner_metricSharp (I := I) g b (oneSidedDirichletForm (I := I) (M := M) g s T V b) X
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g b (oneSidedDirichletForm (I := I) (M := M) g s T V b) X
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -495,9 +515,9 @@ private theorem modelContractCovariantBilinear_contMDiffAt
     (hX : ContMDiffAt I 𝓘(ℝ, E) ∞ X x)
     (hA : ContMDiffAt I 𝓘(ℝ, TensorRSModel 0 (s + 1) ℝ E) ∞ A x) :
     ContMDiffAt I 𝓘(ℝ, TensorRSModel 0 s ℝ E) ∞
-      (fun y => modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s (X y) (A y)) x :=
+      (fun y => DifferentialGeometry.Geometry.TensorField.Algebra.modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s (X y) (A y)) x :=
   ((contMDiffAt_const
-    (c := modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s)).clm_apply hX).clm_apply hA
+    (c := DifferentialGeometry.Geometry.TensorField.Algebra.modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s)).clm_apply hX).clm_apply hA
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -507,7 +527,7 @@ lemma contract_chartBasis_contMDiffOn
     ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel 0 s ℝ E)) ∞
       (fun b : M => TotalSpace.mk' (TensorRSModel 0 s ℝ E)
         (E := fun y : M => TensorRSSpace 0 s I y) b
-        (contractCovariant 0 s b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (V.toSection b)))
+        (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) (V.toSection b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
   classical
   let := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 0 (s + 1)
@@ -522,25 +542,25 @@ lemma contract_chartBasis_contMDiffOn
     V.toSection.contMDiff.contMDiffOn
   have hX_on : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α j
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α j
   intro x₀ hx₀
   refine ContMDiffWithinAt.mono ?_ (Set.subset_univ _)
   refine ContMDiffAt.contMDiffWithinAt ?_
-  rw [Bundle.contMDiffAt_section (F := TensorRSModel 0 s ℝ E)
+  rw [Bundle.contMDiffAt_section_iff (F := TensorRSModel 0 s ℝ E)
     (E := fun z : M => TensorRSSpace 0 s I z)]
   have hV_at := (hV_on x₀ hx₀).contMDiffAt
     ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hx₀)
   have hX_at := (hX_on x₀ hx₀).contMDiffAt
     ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hx₀)
-  have hV' := (Bundle.contMDiffAt_section (F := TensorRSModel 0 (s + 1) ℝ E)
+  have hV' := (Bundle.contMDiffAt_section_iff (F := TensorRSModel 0 (s + 1) ℝ E)
     (E := fun z : M => TensorRSSpace 0 (s + 1) I z) x₀).mp hV_at
-  have hX' := (Bundle.contMDiffAt_section (F := E) (E := TangentSpace I) x₀).mp hX_at
+  have hX' := (Bundle.contMDiffAt_section_iff (F := E) (E := TangentSpace I) x₀).mp hX_at
   have h_combine :
       ContMDiffAt I 𝓘(ℝ, TensorRSModel 0 s ℝ E) ∞
-        (fun b : M => modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
-          ((trivializationAt E (TangentSpace I) x₀ ⟨b, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b⟩).2)
+        (fun b : M => DifferentialGeometry.Geometry.TensorField.Algebra.modelContractCovariantBilinear (𝕜 := ℝ) (E := E) 0 s
+          ((trivializationAt E (TangentSpace I) x₀ ⟨b, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b⟩).2)
           ((trivializationAt (TensorRSModel 0 (s + 1) ℝ E)
             (fun z : M => TensorRSSpace 0 (s + 1) I z) x₀ ⟨b, V.toSection b⟩).2)) x₀ :=
     modelContractCovariantBilinear_contMDiffAt (I := I) (M := M) s x₀ _ _ hX' hV'
@@ -552,7 +572,7 @@ lemma contract_chartBasis_contMDiffOn
   refine ContinuousMultilinearMap.ext fun w => ?_
   set sL := (trivializationAt E (TangentSpace I) x₀).symmL ℝ b with hsL
   set Xtilde : E := (trivializationAt E (TangentSpace I) x₀
-    ⟨b, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b⟩).2
+    ⟨b, DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b⟩).2
     with hXtilde
   set gtilde : Tensor0SSpace 0 I b :=
     (trivializationAt (Tensor0SModel 0 ℝ E) (fun z : M => Tensor0SSpace 0 I z) x₀).symmL ℝ b γ
@@ -585,23 +605,23 @@ lemma contract_chartBasis_contMDiffOn
       (fun z : M => Tensor0SSpace s I z) x₀).continuousLinearMapAt ℝ b
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s b
         ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (s + 1) I b from V.toSection b) gtilde)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) w =
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) w =
     (trivializationAt (Tensor0SModel (s + 1) ℝ E)
       (fun z : M => Tensor0SSpace (s + 1) I z) x₀).continuousLinearMapAt ℝ b
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (s + 1) I b from V.toSection b) gtilde)
       (Fin.cons Xtilde w)
   rw [h_cLMAt_s, h_cLMAt_s1]
-  rw [TensorMultilinear.tensor0S_curry_apply_eval]
+  rw [Multilinear.Bundle.tensor0S_curry_apply_eval]
   congr 1
   funext i
   refine Fin.cases ?_ ?_ i
-  · change (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b : E) = sL Xtilde
+  · change (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b : E) = sL Xtilde
     have h := (trivializationAt E (TangentSpace I) x₀).symmL_continuousLinearMapAt
-      (R := ℝ) hb (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)
+      (R := ℝ) hb (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)
     have hcl : (trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt ℝ b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) = Xtilde := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) = Xtilde := by
       change (trivializationAt E (TangentSpace I) x₀).linearMapAt ℝ b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) = _
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) = _
       rw [(trivializationAt E (TangentSpace I) x₀).coe_linearMapAt_of_mem (R := ℝ) hb]
     rw [hcl] at h
     exact h.symm
@@ -615,38 +635,38 @@ lemma oneSidedDirichletForm_chartBasis_component_contMDiffOn
     (V : SmoothCcTensor g 0 (s + 1)) (α : M) (j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M => oneSidedDirichletForm (I := I) (M := M) g s T V b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (chartAt H α).source := by
   classical
   have hT_lowered : ContMDiffOn I 𝓘(ℝ, Tensor0SModel (0 + s) ℝ E) ∞
       (fun b : M => loweredCompose (I := I) (M := M) g 0 s α b
         (TensorRSSpace.toModel (T.toSection b)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    TensorMetricLowering.contMDiffOn_loweredCompose (I := I) (M := M) g 0 s T.toSection α
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose (I := I) (M := M) g 0 s T.toSection α
   have hcontract_lowered : ContMDiffOn I 𝓘(ℝ, Tensor0SModel (0 + s) ℝ E) ∞
       (fun b : M => loweredCompose (I := I) (M := M) g 0 s α b
         (TensorRSSpace.toModel
-          (contractCovariant 0 s b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (V.toSection b))))
+          (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) (V.toSection b))))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    TensorMetricLowering.contMDiffOn_loweredCompose_of_section_contMDiffOn
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose_of_section_contMDiffOn
       (I := I) (M := M) g 0 s
-      (fun b : M => contractCovariant 0 s b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (V.toSection b))
+      (fun b : M => DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) (V.toSection b))
       α (contract_chartBasis_contMDiffOn (I := I) (M := M) g s V α j)
   have hinner : ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
         tensorInnerPointwise (I := I) (M := M) g 0 s b
           (TensorRSSpace.toModel (T.toSection b))
           (TensorRSSpace.toModel
-            (contractCovariant 0 s b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (V.toSection b))))
+            (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) (V.toSection b))))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.TensorRSRiemannian.chartLocal_contMDiff_inner_of_smooth_sections
+    DifferentialGeometry.Tensor.chartLocal_contMDiff_inner_of_smooth_sections
       (I := I) (M := M) g 0 s
       (fun b : M => T.toSection b)
-      (fun b : M => contractCovariant 0 s b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) (V.toSection b))
+      (fun b : M => DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b) (V.toSection b))
       α hT_lowered hcontract_lowered
   have hbase_eq : (trivializationAt E (TangentSpace I) α).baseSet =
       (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source
+    DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source
       (I := I) α
   rw [hbase_eq] at hinner
   refine hinner.congr ?_
@@ -683,11 +703,11 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma contract_toModel_apply (s : ℕ) (x : M) (v : TangentSpace I x)
+lemma contractCovariant_toModel_apply (s : ℕ) (x : M) (v : TangentSpace I x)
     (A : TensorRSSpace 0 (s + 1) I x) (D : Tensor0SSpace 0 I x) (m : Fin s → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-          contractCovariant 0 s x v A) D) m =
+          DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x v A) D) m =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s+1) I x from A) D)
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m) := rfl
@@ -699,7 +719,7 @@ private lemma contract_eval (s : ℕ) (x : M) (v : TangentSpace I x)
     (m : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-          contractCovariant 0 s x v A) D) m =
+          DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x v A) D) m =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s+1) I x from A) D)
         (Fin.cons v m) := rfl
@@ -725,17 +745,17 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma contract_eq_tensor0SAsRS_curry (s : ℕ) (x : M) (v : TangentSpace I x)
     (A : TensorRSSpace 0 (s + 1) I x) :
-    contractCovariant 0 s x v A =
+    DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x v A =
       tensor0SToTensorRS (I := I) (M := M) x
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s+1) I x from A)
             (unitZeroSec (I := I) (M := M) x)) v) := by
-  apply tensorRSSpace_ext 0 s x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [contract_toModel_apply (I := I) (M := M) s x v A D m]
+  rw [contractCovariant_toModel_apply (I := I) (M := M) s x v A D m]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         tensor0SToTensorRS (I := I) (M := M) x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
@@ -760,7 +780,7 @@ private lemma contract_eq_tensor0SAsRS_curry (s : ℕ) (x : M) (v : TangentSpace
           (unitZeroSec (I := I) (M := M) x)))
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m) = _
   rw [Tensor0SSpace.toModel_smul, smul_apply]
-  have hcurry := TensorMultilinear.tensor0S_curry_toModel_apply
+  have hcurry := Multilinear.Bundle.tensor0S_curry_toModel_apply
     (I := I) (M := M)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from A)
       (unitZeroSec (I := I) (M := M) x))
@@ -774,7 +794,7 @@ private lemma rs_zero_recover (s : ℕ) (x : M) (Φ : TensorRSSpace 0 s I x) :
     Φ = tensor0SToTensorRS (I := I) (M := M) x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Φ)
         (unitZeroSec (I := I) (M := M) x)) := by
-  apply tensorRSSpace_ext 0 s x
+  apply ContinuousLinearMap.ext
   intro D
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         tensor0SToTensorRS (I := I) (M := M) x
@@ -802,6 +822,7 @@ private lemma tensor0SAsRS_add (s : ℕ) (x : M) (C D : Tensor0SSpace s I x) :
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma contract_covariant_leibniz
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1))
     {W X : Π b:M, TangentSpace I b}
@@ -810,14 +831,14 @@ private lemma contract_covariant_leibniz
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => (⟨b, X b⟩ : TotalSpace E (TangentSpace I))))
     (x : M) :
-    (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)).toFun
-        (fun y : M => contractCovariant 0 s y (X y) (V.toSection y)) x (W x) =
-      contractCovariant 0 s x (X x)
-          ((tensorRSCovariantDerivative I M 0 (s+1) (LeviCivita (I := I) g)).toFun
+    (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)).toFun
+        (fun y : M => DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (X y) (V.toSection y)) x (W x) =
+      DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (X x)
+          ((tensorRSCovariantDerivative I M 0 (s+1) (leviCivitaConnection (I := I) g)).toFun
             (fun y : M => V.toSection y) x (W x))
-        + contractCovariant 0 s x ((LeviCivita (I := I) g).toFun X x (W x)) (V.toSection x) := by
+        + DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x ((leviCivitaConnection (I := I) g).toFun X x (W x)) (V.toSection x) := by
   classical
-  have hsec : (fun y : M => contractCovariant 0 s y (X y) (V.toSection y)) =
+  have hsec : (fun y : M => DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (X y) (V.toSection y)) =
       (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s+1) I y from V.toSection y)
@@ -826,12 +847,12 @@ private lemma contract_covariant_leibniz
     exact contract_eq_tensor0SAsRS_curry (I := I) (M := M) s y (X y) (V.toSection y)
   rw [hsec]
   rw [contract_eq_tensor0SAsRS_curry (I := I) (M := M) s x (X x)
-    ((tensorRSCovariantDerivative I M 0 (s+1) (LeviCivita (I := I) g)).toFun
+    ((tensorRSCovariantDerivative I M 0 (s+1) (leviCivitaConnection (I := I) g)).toFun
       (fun y : M => V.toSection y) x (W x))]
   rw [contract_eq_tensor0SAsRS_curry (I := I) (M := M) s x
-    ((LeviCivita (I := I) g).toFun X x (W x)) (V.toSection x)]
+    ((leviCivitaConnection (I := I) g).toFun X x (W x)) (V.toSection x)]
   rw [rs_zero_recover (I := I) (M := M) s x
-    ((tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)).toFun
+    ((tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)).toFun
       (fun y : M => tensor0SToTensorRS (I := I) (M := M) y
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s+1) I y from V.toSection y)
@@ -842,20 +863,19 @@ private lemma contract_covariant_leibniz
   rw [eq_sub_iff_add_eq] at hleib
   exact hleib.symm
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma contract_covGrad_eq_covDeriv
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T : SmoothCcTensor g 0 s) (x : M)
     (v : TangentSpace I x) :
-    contractCovariant 0 s x v ((covGrad (I := I) (M := M) g 0 s T).toSection x) =
+    DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x v ((covGrad (I := I) (M := M) g 0 s T).toSection x) =
       tensorCovDerivAt (I := I) (M := M) g 0 s T x
         (tangentSpaceModelContinuousLinearEquiv (I := I) x v) := by
-  apply tensorRSSpace_ext 0 s x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [contract_toModel_apply (I := I) (M := M) s x v _ D m]
+  rw [contractCovariant_toModel_apply (I := I) (M := M) s x v _ D m]
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 s T x D
     (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m)]
   rw [Fin.cons_zero, Matrix.vecTail,
@@ -869,7 +889,7 @@ private lemma fiberNormSqComponent_contract (g : SmoothRiemannianMetric I M) (s 
     (n : ℕ) (e : Fin n → TangentSpace I x) (i : Fin n)
     (A : TensorRSSpace 0 (s + 1) I x) (J : Fin s → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g x 0 s
-        (contractCovariant 0 s x (e i) A) n e (fun k => k.elim0) J =
+        (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (e i) A) n e (fun k => k.elim0) J =
       fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1) A n e (fun k => k.elim0)
         (Fin.cons i J) := by
   unfold fiberNormSqComponent
@@ -893,16 +913,16 @@ private lemma tensorInnerPointwise_succ_eq_sum_contract_orthoFrame
         (TensorRSSpace.toModel A) (TensorRSSpace.toModel B) =
       ∑ i : Fin n,
         tensorInnerPointwise (I := I) (M := M) g 0 s x
-          (TensorRSSpace.toModel (contractCovariant 0 s x (e i) A))
-          (TensorRSSpace.toModel (contractCovariant 0 s x (e i) B)) := by
+          (TensorRSSpace.toModel (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (e i) A))
+          (TensorRSSpace.toModel (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (e i) B)) := by
   classical
   rw [tensorInnerPointwise_eq_sum_componentS_mul (I := I) (M := M) g 0 (s + 1) x
     e bse hn hbse horth A B]
   rw [Finset.sum_eq_single (fun k : Fin 0 => k.elim0)]
   · rw [show (∑ i : Fin n,
           tensorInnerPointwise (I := I) (M := M) g 0 s x
-            (TensorRSSpace.toModel (contractCovariant 0 s x (e i) A))
-            (TensorRSSpace.toModel (contractCovariant 0 s x (e i) B))) =
+            (TensorRSSpace.toModel (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (e i) A))
+            (TensorRSSpace.toModel (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (e i) B))) =
         ∑ i : Fin n, ∑ J : Fin s → Fin n,
           fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1) A n e (fun k => k.elim0)
             (Fin.cons i J) *
@@ -921,7 +941,7 @@ private lemma tensorInnerPointwise_succ_eq_sum_contract_orthoFrame
       rw [Fintype.sum_prod_type]
     · refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [tensorInnerPointwise_eq_sum_componentS_mul (I := I) (M := M) g 0 s x
-        e bse hn hbse horth (contractCovariant 0 s x (e i) A) (contractCovariant 0 s x (e i) B)]
+        e bse hn hbse horth (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (e i) A) (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s x (e i) B)]
       rw [Finset.sum_eq_single (fun k : Fin 0 => k.elim0)]
       · refine Finset.sum_congr rfl (fun J _ => ?_)
         rw [fiberNormSqComponent_contract (I := I) (M := M) g s x n e i A J,
@@ -935,7 +955,7 @@ private def contractFrameSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (b : M)
     (i : Fin (Module.finrank ℝ E)) :
     Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun x : M => TensorRSSpace 0 s I x)⟯ :=
-  contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
+  DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariantField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := ∞) 0 s
     V.toSection (smoothOrthoFrameSection (I := I) (M := M) g b i)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -943,15 +963,15 @@ private lemma contractFrameSection_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g 0 (s + 1)) (b : M)
     (i : Fin (Module.finrank ℝ E)) (y : M) :
     contractFrameSection (I := I) (M := M) g s V b i y =
-      contractCovariant 0 s y (smoothOrthoFrame (I := I) g b i y) (V.toSection y) := rfl
+      DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s y (smoothOrthoFrame (I := I) g b i y) (V.toSection y) := rfl
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma divergence_oneSidedVF_summand_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : SmoothCcTensor g 0 s) (V : SmoothCcTensor g 0 (s + 1)) (b : M)
     (i : Fin (Module.finrank ℝ E)) :
     g.inner b
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (oneSidedDirichletVFSection (I := I) (M := M) g s T V).toFun b
           (smoothOrthoFrame (I := I) g b i b))
         (smoothOrthoFrame (I := I) g b i b) =
@@ -961,23 +981,19 @@ private lemma divergence_oneSidedVF_summand_eq
               (tangentSpaceModelContinuousLinearEquiv (I := I) b
                 (smoothOrthoFrame (I := I) g b i b))))
           (TensorRSSpace.toModel
-            (contractCovariant 0 s b (smoothOrthoFrame (I := I) g b i b)
+            (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (smoothOrthoFrame (I := I) g b i b)
               (V.toSection b)))
         + tensorInnerPointwise (I := I) (M := M) g 0 s b
           (TensorRSSpace.toModel (T.toSection b))
           (TensorRSSpace.toModel
-            (contractCovariant 0 s b (smoothOrthoFrame (I := I) g b i b)
-              ((tensorRSCovariantDerivative I M 0 (s + 1) (LeviCivita (I := I) g)).toFun
+            (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (smoothOrthoFrame (I := I) g b i b)
+              ((tensorRSCovariantDerivative I M 0 (s + 1) (leviCivitaConnection (I := I) g)).toFun
                 (fun y : M => V.toSection y) b
                 (smoothOrthoFrame (I := I) g b i b)))) := by
   classical
-  set B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨fun y : M => smoothOrthoFrame (I := I) g b i y,
-      smoothOrthoFrame_smooth (I := I) g b i⟩ with hB_def
-  set Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    oneSidedDirichletVFSection (I := I) (M := M) g s T V with hZ_def
-  set C : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun x : M => TensorRSSpace 0 s I x)⟯ :=
-    contractFrameSection (I := I) (M := M) g s V b i with hC_def
+  let B := smoothOrthoFrameSection (I := I) (M := M) g b i
+  let Z := oneSidedDirichletVFSection (I := I) (M := M) g s T V
+  let C := contractFrameSection (I := I) (M := M) g s V b i
   have hBb : (B : ∀ y, TangentSpace I y) b = smoothOrthoFrame (I := I) g b i b := rfl
   have hleib := leibniz_inner (I := I) g
     (V := fun y : M => Z y) (W := fun y : M => B y)
@@ -986,10 +1002,11 @@ private lemma divergence_oneSidedVF_summand_eq
   have hfun : (fun y : M => g.inner y (Z y) (B y)) =
       tensorInnerScalar (I := I) (M := M) g 0 s T.toSection C := by
     funext y
-    rw [hZ_def, oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
+    dsimp only [Z]
+    rw [oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
       oneSidedDirichletForm_apply, tensorInnerScalar_apply]
     rfl
-  have hprod : tangentSectionAction (I := I) B
+  have hprod : DirectionalDerivative.tangentSectionAction (I := I) B
         (fun y : M => g.inner y (Z y) (B y)) b =
       tensorInnerPointwise (I := I) (M := M) g 0 s b
           (TensorRSSpace.toModel
@@ -1000,11 +1017,7 @@ private lemma divergence_oneSidedVF_summand_eq
           (TensorRSSpace.toModel
             (covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b)) := by
     have hint := loweringIntertwiner (I := I) (M := M) g s
-    rw [show tangentSectionAction (I := I) B
-            (fun y : M => g.inner y (Z y) (B y)) =
-          tangentSectionAction (I := I) B
-            (tensorInnerScalar (I := I) (M := M) g 0 s T.toSection C) from by rw [hfun]]
-    rw [tangentSectionAction_tensorInnerScalar (I := I) (M := M) g 0 s
+    rw [hfun, tangentSectionAction_tensorInnerScalar (I := I) (M := M) g 0 s
       T.toSection C B b]
     congr 1
     · rw [tensorInnerPointwise_eq_liftedTensorSection_inner (I := I) (M := M) g 0 s
@@ -1016,41 +1029,33 @@ private lemma divergence_oneSidedVF_summand_eq
       rw [toModel_liftedTensorSection_covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s hint
         C B b]
   have haccel : g.inner b (Z b)
-        ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
           ((B : ∀ y, TangentSpace I y) b)) =
       tensorInnerPointwise (I := I) (M := M) g 0 s b
         (TensorRSSpace.toModel (T.toSection b))
         (TensorRSSpace.toModel
-          (contractCovariant 0 s b
-            ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+          (DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b
+            ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
               ((B : ∀ y, TangentSpace I y) b)) (V.toSection b))) := by
-    rw [hZ_def, oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
+    dsimp only [Z]
+    rw [oneSidedDirichletVFSection_apply, inner_oneSidedDirichletVF,
       oneSidedDirichletForm_apply]
-  have hCleib : covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b =
-      contractCovariant 0 s b ((B : ∀ y, TangentSpace I y) b)
-          ((tensorRSCovariantDerivative I M 0 (s + 1) (LeviCivita (I := I) g)).toFun
-            (fun y : M => V.toSection y) b ((B : ∀ y, TangentSpace I y) b))
-        + contractCovariant 0 s b
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b ((B : ∀ y, TangentSpace I y) b))
-          (V.toSection b) := by
-    rw [show covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b =
-          (tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)).toFun
-            (fun y : M => C y) b ((B : ∀ y, TangentSpace I y) b) from rfl]
-    rw [hC_def]
-    exact contract_covariant_leibniz (I := I) (M := M) g s V
-      (W := fun y : M => B y) (X := fun y : M => B y) B.contMDiff B.contMDiff b
+  have hCleib := contract_covariant_leibniz (I := I) (M := M) g s V
+    (W := fun y : M => B y) (X := fun y : M => B y) B.contMDiff B.contMDiff b
+  change covDerivAlongVFSectionCovariantTensor (I := I) (M := M) g s C B b = _ at hCleib
   have hsummand : g.inner b
-        ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
           ((B : ∀ y, TangentSpace I y) b))
         ((B : ∀ y, TangentSpace I y) b) =
-      tangentSectionAction (I := I) B (fun y : M => g.inner y (Z y) (B y)) b
+      DirectionalDerivative.tangentSectionAction (I := I) B (fun y : M => g.inner y (Z y) (B y)) b
         - g.inner b (Z b)
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
     rw [tangentSectionAction_def]
-    rw [hleib]; ring
+    rw [hleib]
+    exact (add_sub_cancel_right _ _).symm
   change g.inner b
-      ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
+      ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
         ((B : ∀ y, TangentSpace I y) b))
       ((B : ∀ y, TangentSpace I y) b) = _
   rw [hsummand, hprod, haccel]
@@ -1061,11 +1066,12 @@ private lemma divergence_oneSidedVF_summand_eq
             ((B : ∀ y, TangentSpace I y) b)) from by
       rw [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply]
       rfl]
-  rw [hC_def, contractFrameSection_apply]
+  dsimp only [C]
+  rw [contractFrameSection_apply]
   rw [hBb]
   rw [show (fun y : M => (B : ∀ z : M, TangentSpace I z) y) =
         (fun y : M => smoothOrthoFrame (I := I) g b i y) from rfl]
-  ring
+  rw [← add_assoc, add_sub_cancel_right]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -1143,7 +1149,7 @@ private lemma tip_sum_right
       rw [Finset.sum_insert ha, Finset.sum_insert ha,
         tensorInnerPointwise_add_right, ih]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem divergence_oneSidedVF_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : SmoothCcTensor g 0 s) (V : SmoothCcTensor g 0 (s + 1)) (b : M) :
@@ -1199,8 +1205,8 @@ theorem divergence_oneSidedVF_eq
     refine Finset.sum_congr rfl (fun i _ => ?_)
     have hcodiff : covDivergenceBilinear (I := I) (M := M) g s V b
           (smoothOrthoFrame (I := I) g b i b) (smoothOrthoFrame (I := I) g b i b) =
-        contractCovariant 0 s b (smoothOrthoFrame (I := I) g b i b)
-          ((tensorRSCovariantDerivative I M 0 (s + 1) (LeviCivita (I := I) g)).toFun
+        DifferentialGeometry.Geometry.TensorField.Algebra.contractCovariant 0 s b (smoothOrthoFrame (I := I) g b i b)
+          ((tensorRSCovariantDerivative I M 0 (s + 1) (leviCivitaConnection (I := I) g)).toFun
             (fun y : M => V.toSection y) b (smoothOrthoFrame (I := I) g b i b)) := by
       have hSmooth_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
           (fun z : M => TotalSpace.mk' E (E := fun w : M => TangentSpace I w) z
@@ -1209,13 +1215,13 @@ theorem divergence_oneSidedVF_eq
       rw [codiffPsi_apply (I := I) (M := M) g s V b hSmooth_at hSmooth_at]
     rw [hcodiff]
 
-omit [CompactSpace M] in
+omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : SmoothCcTensor g 0 s) (V : SmoothCcTensor g 0 (s + 1)) :
-    tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s T).toFun V.toFun =
-      - tensorL2Inner (I := I) (M := M) g 0 s
+      - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 s
           T.toFun (covDivergence (I := I) (M := M) g s V).toFun := by
   classical
   set μ := riemannianVolumeMeasure (I := I) (M := M) g with hμ_def
@@ -1236,7 +1242,7 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
       rw [hTb, tensorInnerPointwise_zero_left]
     linarith
   have hdiv_zero : ∫ b, divergenceG (I := I) g Z b ∂μ = 0 :=
-    integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Z hZ_cs
+    Integration.DivergenceTheorem.Global.integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Z hZ_cs
   have hpt : ∀ b : M, divergenceG (I := I) g Z b =
       tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) b
           (TensorRSSpace.toModel ((covGrad (I := I) (M := M) g 0 s T).toSection b))
@@ -1271,34 +1277,34 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_covDivergence
       (fun b : M => tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) b
           (TensorRSSpace.toModel ((covGrad (I := I) (M := M) g 0 s T).toSection b))
           (TensorRSSpace.toModel (V.toSection b))) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hcross_cont
       ((covGrad (I := I) (M := M) g 0 s T).hasCompactSupport_inner_cross V)
   have hsecond_int : Integrable
       (fun b : M => tensorInnerPointwise (I := I) (M := M) g 0 s b
           (TensorRSSpace.toModel (T.toSection b))
           (TensorRSSpace.toModel (covDivergenceRaw (I := I) (M := M) g s V b))) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hsecond_cont (by
         simpa only [SmoothCcTensor.toFun_apply, covDivergence_toSection_apply] using
           T.hasCompactSupport_inner_cross (covDivergence (I := I) (M := M) g s V))
   rw [integral_add hcross_int hsecond_int] at hdiv_zero
-  rw [show tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+  rw [show Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (covGrad (I := I) (M := M) g 0 s T).toFun V.toFun =
       ∫ b, tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) b
           (TensorRSSpace.toModel ((covGrad (I := I) (M := M) g 0 s T).toSection b))
           (TensorRSSpace.toModel (V.toSection b)) ∂μ from ?_]
-  · rw [show tensorL2Inner (I := I) (M := M) g 0 s
+  · rw [show Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 s
           T.toFun (covDivergence (I := I) (M := M) g s V).toFun =
         ∫ b, tensorInnerPointwise (I := I) (M := M) g 0 s b
             (TensorRSSpace.toModel (T.toSection b))
             (TensorRSSpace.toModel (covDivergenceRaw (I := I) (M := M) g s V b)) ∂μ from ?_]
     · linarith [hdiv_zero]
-    · unfold tensorL2Inner
+    · unfold Integration.L2.Pairing.tensorL2Inner
       rw [← hμ_def]
       refine integral_congr_ae (Filter.Eventually.of_forall (fun b => ?_))
       simp only [SmoothCcTensor.toFun_apply, covDivergence_toSection_apply]
-  · unfold tensorL2Inner
+  · unfold Integration.L2.Pairing.tensorL2Inner
     rw [← hμ_def]
     refine integral_congr_ae (Filter.Eventually.of_forall (fun b => ?_))
     simp only [SmoothCcTensor.toFun_apply]

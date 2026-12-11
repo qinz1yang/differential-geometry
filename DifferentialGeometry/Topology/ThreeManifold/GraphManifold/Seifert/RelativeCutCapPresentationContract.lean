@@ -1,23 +1,18 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
+module
 
-/-!
-# Exact retained data for selected contraction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongPresentation
 
-The actual selected contraction indexes every omitted seam by its original seam index.
-Its signed collar and matching are unchanged. External collars agree on their
-whole original source, and reconstruction commutes with the actual map of original cut points.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -45,8 +40,6 @@ theorem contractAlong_retained_matching (a : T.AlongUnpairedSeam K) :
     ((Fintype.equivFin (T.AlongUnpairedSeam K)) a)).val = T.pairing.matching a.val
   rw [Equiv.symm_apply_apply]
 
-theorem contractAlong_retained_externalCount :
-    (T.contractAlong S K hK hext hk hconn).externalCount = T.externalCount := rfl
 
 theorem contractAlong_retained_external_collar (r : Fin T.externalCount)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
@@ -60,11 +53,5 @@ theorem contractAlong_retained_external_collar (r : Fin T.externalCount)
   exact (T.alongGeometryFinite_map_collar S K hK hext hk hc
     (T.alongLedgerSideSum K (.inr r)) hp).trans (T.marked_collar r p hp)
 
-theorem contractAlong_retained_reconstruction (x : T.cutCarrier.Carrier) :
-    (T.contractAlong S K hK hext hk hconn).reconstruction
-      ((T.contractAlong S K hK hext hk hconn).pairing.quotientMap
-        (T.contractAlongMap S K hK hext hk hconn x)) =
-      T.reconstruction (T.pairing.quotientMap x) :=
-  T.contractAlong_reconstruction_eq S K hK hext hk hconn x
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

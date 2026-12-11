@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
-import DifferentialGeometry.Geometry.Metric.Approximation.OpenBallApproximation
-import Mathlib.Order.Filter.AtTopBot.Basic
+module
 
-namespace GC.MetricGeometry
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.OpenBallApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 open Filter
 
@@ -99,4 +102,4 @@ theorem iff_eventually_open_approx [CompleteSpace Y] :
 
 end PointedGHConverges
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

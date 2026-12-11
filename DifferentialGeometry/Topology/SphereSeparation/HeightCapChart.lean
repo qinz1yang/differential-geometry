@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Diffeomorph.IsotopyInterpolation
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapRegion
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapSaddleIsotopy
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapExtension
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.IsotopyInterpolation
+public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapExtension
+public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+public import DifferentialGeometry.Topology.SphereSeparation.HeightCapRegion
+public import DifferentialGeometry.Topology.SphereSeparation.HeightCapSaddleIsotopy
+
+public section
 
 open Set Metric Manifold
 open Schoenflies (Plane)

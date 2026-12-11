@@ -1,46 +1,48 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.DistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Metric.Family.Comparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.DistanceComparison
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+namespace DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-variable {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
 
 variable [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem inner_exp_bounds
-    (hS : IsSolutionOn S) {time : RealTimeInterval.FlowTime D}
+    (hS : IsSolutionOn S D) {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {s t : ℝ} (hst : s ≤ t) (hreg : Ioo s t ⊆ D.regular)
     (hstB : Icc s t ⊆ Icc ((time : ℝ) - B.radius ^ 2) (time : ℝ))
-    (hcomplete : RiemannianMetricComplete (S.base.metric t))
+    (hcomplete : RiemannianMetricComplete (S.metric t))
     {x : M}
     (hx : ENNReal.ofReal (Real.exp
       (((Module.finrank ℝ E : ℝ) ^ 2 / B.radius ^ 2) * (t - s))) *
-        riemannianEDistOf (S.base.metric t) B.center x < ENNReal.ofReal B.radius)
+        riemannianEDistOf (S.metric t) B.center x < ENNReal.ofReal B.radius)
     (v : TangentSpace I x) :
     Real.exp (-(2 * ((Module.finrank ℝ E : ℝ) ^ 2 / B.radius ^ 2) * (t - s))) *
-        (S.base.metric t).inner x v v ≤ (S.base.metric s).inner x v v ∧
-      (S.base.metric s).inner x v v ≤
+        (S.metric t).inner x v v ≤ (S.metric s).inner x v v ∧
+      (S.metric s).inner x v v ≤
         Real.exp (2 * ((Module.finrank ℝ E : ℝ) ^ 2 / B.radius ^ 2) * (t - s)) *
-          (S.base.metric t).inner x v v := by
+          (S.metric t).inner x v v := by
   let K : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 / B.radius ^ 2
   have hK : 0 ≤ K := div_nonneg (sq_nonneg _) (sq_nonneg _)
   have hmem : ∀ q ∈ Icc s t, x ∈ B.setAt q := by
     intro q hq
     have hscaled : ENNReal.ofReal (Real.exp (K * (t - q))) *
-        riemannianEDistOf (S.base.metric t) B.center x < ENNReal.ofReal B.radius := by
+        riemannianEDistOf (S.metric t) B.center x < ENNReal.ofReal B.radius := by
       refine (mul_le_mul_left (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_)) _).trans_lt hx
       change K * (t - q) ≤ K * (t - s)
       exact mul_le_mul_of_nonneg_left (sub_le_sub_left hq.1 t) hK
@@ -54,57 +56,57 @@ theorem inner_exp_bounds
     rw [show 1 / (B.radius ^ 2) ^ 2 = (1 / B.radius ^ 2) ^ 2 by field_simp]
     rw [Real.sqrt_sq_eq_abs, abs_of_pos (one_div_pos.mpr hr)]
   have hderiv : ∀ q ∈ Icc s t,
-      ∃ d : ℝ, HasDerivWithinAt (fun u => (S.base.metric u).inner x v v) d (Icc s t) q ∧
-        |d| ≤ (2 * K) * (S.base.metric q).inner x v v := by
+      ∃ d : ℝ, HasDerivWithinAt (fun u => (S.metric u).inner x v v) d (Icc s t) q ∧
+        |d| ≤ (2 * K) * (S.metric q).inner x v v := by
     intro q hq
-    have hr := ricci_abs_of_rm B hB (hstB hq) (hmem q hq) v
+    have hr := Perelman.ricci_abs_of_rm B hB (hstB hq) (hmem q hq) v
     rw [hsqrt] at hr
-    have hr' : |ricciTensor (S.base.metric q) x v v| ≤
-        K * (S.base.metric q).inner x v v := by
+    have hr' : |ricciTensor (S.metric q) x v v| ≤
+        K * (S.metric q).inner x v v := by
       simpa only [K, div_eq_mul_inv, one_mul] using hr
     refine ⟨_, metricPDE_Icc S hS (fun _ hu => hB.1 (hstB hu))
       hreg q hq x v v, ?_⟩
     rw [abs_mul]
     norm_num
     nlinarith [hr']
-  have hf := inner_le_exp_mul_inner_of_abs_deriv_le S.base.metric x v hderiv
+  have hf := inner_le_exp_mul_inner_of_abs_deriv_le S.metric x v hderiv
     (right_mem_Icc.mpr hst) (left_mem_Icc.mpr hst)
-  have hb := inner_le_exp_mul_inner_of_abs_deriv_le S.base.metric x v hderiv
+  have hb := inner_le_exp_mul_inner_of_abs_deriv_le S.metric x v hderiv
     (left_mem_Icc.mpr hst) (right_mem_Icc.mpr hst)
   rw [abs_of_nonneg (sub_nonneg.mpr hst)] at hf
   rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hst)] at hb
   refine ⟨?_, hb⟩
   calc
     _ ≤ Real.exp (-(2 * K * (t - s))) *
-        (Real.exp (2 * K * (t - s)) * (S.base.metric s).inner x v v) :=
+        (Real.exp (2 * K * (t - s)) * (S.metric s).inner x v v) :=
       mul_le_mul_of_nonneg_left hf (Real.exp_pos _).le
-    _ = (S.base.metric s).inner x v v := by
+    _ = (S.metric s).inner x v v := by
       rw [← mul_assoc, ← Real.exp_add]
       simp only [neg_add_cancel, Real.exp_zero, one_mul]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_inner_exp_bounds_on_terminal_ball :
     ∃ eps₀ : Real, 0 < eps₀ ∧
-      ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-        IsSolutionOn (I := I) S →
-        ∀ {time : RealTimeInterval.FlowTime D}
+      ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
+        IsSolutionOn (I := I) S D →
+        ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D}
           (B : FlowMetricBall S time), B.IsRmControlled →
           Set.Ioo ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
-          RiemannianMetricComplete (I := I) (S.base.metric (time : Real)) →
+          RiemannianMetricComplete (I := I) (S.metric (time : Real)) →
           ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
             ∀ t ∈ Set.Icc
               ((time : Real) - eps * B.radius ^ 2) (time : Real),
               ∀ x : M,
-                riemannianEDistOf (I := I) (S.base.metric (time : Real))
+                riemannianEDistOf (I := I) (S.metric (time : Real))
                     B.center x ≤ ENNReal.ofReal (B.radius / 32) →
                 ∀ v : TangentSpace I x,
                   Real.exp (-(2 * (Module.finrank Real E : Real) ^ 2 * eps)) *
-                      (S.base.metric (time : Real)).inner x v v ≤
-                        (S.base.metric t).inner x v v ∧
-                    (S.base.metric t).inner x v v ≤
+                      (S.metric (time : Real)).inner x v v ≤
+                        (S.metric t).inner x v v ∧
+                    (S.metric t).inner x v v ≤
                       Real.exp (2 * (Module.finrank Real E : Real) ^ 2 * eps) *
-                        (S.base.metric (time : Real)).inner x v v := by
+                        (S.metric (time : Real)).inner x v v := by
   let n : Real := Module.finrank Real E
   let eps₀ : Real := Real.log 2 / (4 * (n ^ 2 + 1))
   have hn0 : 0 ≤ n ^ 2 := sq_nonneg n
@@ -152,11 +154,11 @@ theorem exists_pos_inner_exp_bounds_on_terminal_ball :
       _ = 2 := Real.exp_log (by norm_num)
   have hscaled : ENNReal.ofReal (Real.exp
         (n ^ 2 / B.radius ^ 2 * ((time : Real) - t))) *
-      riemannianEDistOf (S.base.metric (time : Real)) B.center x <
+      riemannianEDistOf (S.metric (time : Real)) B.center x <
         ENNReal.ofReal B.radius := by
     calc
       _ ≤ ENNReal.ofReal 2 *
-          riemannianEDistOf (S.base.metric (time : Real)) B.center x :=
+          riemannianEDistOf (S.metric (time : Real)) B.center x :=
         mul_le_mul_left (ENNReal.ofReal_le_ofReal hexp) _
       _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal (B.radius / 32) :=
         mul_le_mul_right hx _
@@ -167,22 +169,22 @@ theorem exists_pos_inner_exp_bounds_on_terminal_ball :
       _ < ENNReal.ofReal B.radius :=
         (ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 (by nlinarith [B.radius_pos])
   have hpair := inner_exp_bounds hS B hB ht.2 hregSmall htBig hcomplete hscaled v
-  have hnn : 0 ≤ (S.base.metric (time : Real)).inner x v v := by
+  have hnn : 0 ≤ (S.metric (time : Real)).inner x v v := by
     by_cases hv : v = 0
     · subst v
       simp
-    · exact ((S.base.metric (time : Real)).pos x v hv).le
+    · exact ((S.metric (time : Real)).pos x v hv).le
   constructor
   · calc
       _ ≤ Real.exp (-(2 * (n ^ 2 / B.radius ^ 2) * ((time : Real) - t))) *
-          (S.base.metric (time : Real)).inner x v v :=
+          (S.metric (time : Real)).inner x v v :=
         mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (by nlinarith [harg])) hnn
-      _ ≤ (S.base.metric t).inner x v v := hpair.1
+      _ ≤ (S.metric t).inner x v v := hpair.1
   · calc
-      (S.base.metric t).inner x v v ≤
+      (S.metric t).inner x v v ≤
           Real.exp (2 * (n ^ 2 / B.radius ^ 2) * ((time : Real) - t)) *
-            (S.base.metric (time : Real)).inner x v v := hpair.2
-      _ ≤ Real.exp (2 * n ^ 2 * eps) * (S.base.metric (time : Real)).inner x v v :=
+            (S.metric (time : Real)).inner x v v := hpair.2
+      _ ≤ Real.exp (2 * n ^ 2 * eps) * (S.metric (time : Real)).inner x v v :=
         mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (by nlinarith [harg])) hnn
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall

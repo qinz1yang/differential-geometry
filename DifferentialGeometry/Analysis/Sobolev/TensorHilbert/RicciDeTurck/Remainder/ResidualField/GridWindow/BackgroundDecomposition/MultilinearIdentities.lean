@@ -1,33 +1,27 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
-import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.InverseMetricQuadraticResidual
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
-open DifferentialGeometry.Analysis.Sobolev
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.InverseMetricQuadraticResidual
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,124 +30,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 section bgrConversion
 
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
 variable (g₀ g₁ : SmoothRiemannianMetric I M)
-
-omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma toModel_cons_sum_smul {n : ℕ}
-    (Zm : Tensor0SModel (n + 1) ℝ E) (d : ℕ) (t : Fin d → ℝ)
-    (u : Fin d → E) (rest : Fin n → E) :
-    Zm (Fin.cons (∑ c, t c • u c) rest) =
-      ∑ c, t c * Zm (Fin.cons (u c) rest) := by
-  classical
-  have h1 : ∀ v : E, (Fin.cons v rest : Fin (n + 1) → E) =
-      Function.update (Fin.cons (0 : E) rest) 0 v := by
-    intro v
-    rw [Fin.update_cons_zero]
-  have hgen : ∀ ss : Finset (Fin d),
-      Zm (Function.update (Fin.cons (0 : E) rest) 0 (∑ c ∈ ss, t c • u c)) =
-        ∑ c ∈ ss, t c * Zm (Function.update (Fin.cons (0 : E) rest) 0 (u c)) := by
-    intro ss
-    induction ss using Finset.induction_on with
-    | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty]
-        rw [show (0 : E) = ((0 : ℝ) • (0 : E)) from (zero_smul ℝ (0 : E)).symm]
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [zero_smul]
-    | @insert a ss ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha]
-        rw [ContinuousMultilinearMap.map_update_add]
-        rw [ih]
-        congr 1
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [smul_eq_mul]
-  have h2 := hgen Finset.univ
-  rw [h1, h2]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [← h1 (u c)]
-
-omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma toModel_cons_cons_sum_smul {n : ℕ}
-    (Zm : Tensor0SModel (n + 2) ℝ E) (aa : E) (d : ℕ) (t : Fin d → ℝ)
-    (u : Fin d → E) (rest : Fin n → E) :
-    Zm (Fin.cons aa (Fin.cons (∑ c, t c • u c) rest)) =
-      ∑ c, t c * Zm (Fin.cons aa (Fin.cons (u c) rest)) := by
-  classical
-  have h1 : ∀ v : E, (Fin.cons aa (Fin.cons v rest) : Fin (n + 2) → E) =
-      Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 v := by
-    intro v
-    rw [show (1 : Fin (n + 2)) = Fin.succ 0 from rfl]
-    rw [← Fin.cons_update]
-    rw [Fin.update_cons_zero]
-  have hgen : ∀ ss : Finset (Fin d),
-      Zm (Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 (∑ c ∈ ss, t c • u c)) =
-        ∑ c ∈ ss, t c * Zm (Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 (u c)) := by
-    intro ss
-    induction ss using Finset.induction_on with
-    | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty]
-        rw [show (0 : E) = ((0 : ℝ) • (0 : E)) from (zero_smul ℝ (0 : E)).symm]
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [zero_smul]
-    | @insert a ss ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha]
-        rw [ContinuousMultilinearMap.map_update_add]
-        rw [ih]
-        congr 1
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [smul_eq_mul]
-  have h2 := hgen Finset.univ
-  rw [h1, h2]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [← h1 (u c)]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma unitModel_eq_ccTensorBilin_pt (S : SmoothCcTensor g₀ 0 2) (b : M)
-    (u w : TangentSpace I b) :
-    unitModel (I := I) (M := M) g₀ 2 S b ![u, w] = smoothCcTensorBilinForm (I := I) g₀ S b u w := by
-  rw [ccTensorBilin_apply (I := I) g₀ S b u w, ccTensorModel]
-  rw [show ccTensorMultilinear (I := I) g₀ S b =
-      (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from S.toSection b)
-        (unitZeroSec (I := I) (M := M) b) from rfl]
-  rw [unitModel]
-  refine congrArg _ ?_
-  funext k
-  fin_cases k <;> rfl
-
-set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma reindexCoefficientInputSlots_one_eq (r s : ℕ) (R : SmoothCcTensor g₀ r s) :
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ r s R 1 = R := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((reindexCoefficientInputSlots (I := I) (M := M) g₀ r s R 1).toSection x) D =
-      reindexCoefficientInputSlotsFiber (I := I) r s 1 x
-        (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from R.toSection x) D from rfl]
-  rw [reindexCoefficientInputSlotsFiber_apply]
-  refine congrArg _ ?_
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro v
-  beta_reduce
-  rw [Tensor0SSpace.toModel_ofModel, ContinuousMultilinearMap.domDomCongr_apply]
-  rfl
-
-def ricciContractionRemainderSlotPerm : Equiv.Perm (Fin 6) :=
-  ⟨fun i => (![1, 3, 4, 5, 0, 2] : Fin 6 → Fin 6) i,
-   fun i => (![4, 0, 5, 1, 2, 3] : Fin 6 → Fin 6) i,
-   by decide, by decide⟩
 
 def ricciContractionWeightBPerm : Equiv.Perm (Fin 6) :=
   ⟨fun i => (![5, 0, 2, 1, 4, 3] : Fin 6 → Fin 6) i,
@@ -180,61 +62,6 @@ def sharpGradKoszulKernelNegativeKoszulSwapPermutation : Equiv.Perm (Fin 6) :=
    fun i => (![2, 3, 4, 5, 1, 0] : Fin 6 → Fin 6) i,
    by decide, by decide⟩
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma tangent_eq_sum_inner_smoothOrthoFrame (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) :
-    v = ∑ i : Fin (Module.finrank ℝ E),
-      g.inner x (smoothOrthoFrame (I := I) g x i x) v • smoothOrthoFrame (I := I) g x i x := by
-  classical
-  have : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  have : Nonempty (Fin (Module.finrank ℝ E)) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  set B : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun i => smoothOrthoFrame (I := I) g x i x with hB_def
-  have horth : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
-  have hlin : LinearIndependent ℝ B := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc j
-    have hpair : g.inner x (∑ i, c i • B i) (B j) = 0 := by
-      rw [hc]
-      simp
-    rw [map_sum, sum_apply] at hpair
-    have hsimp : ∀ i, g.inner x (c i • B i) (B j) = c i * (if i = j then (1 : ℝ) else 0) := by
-      intro i
-      rw [map_smul, smul_apply, smul_eq_mul, horth i j]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)] at hpair
-    have hcol : (∑ i, c i * (if i = j then (1 : ℝ) else 0)) = c j := by simp
-    rw [hcol] at hpair
-    exact hpair
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
-      Module.finrank ℝ (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  set bB : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank hlin hcard with hbB_def
-  have hbB_coe : ∀ i, bB i = B i := by
-    intro i
-    rw [hbB_def]
-    change (basisOfLinearIndependentOfCardEqFinrank hlin hcard :
-        Fin (Module.finrank ℝ E) → TangentSpace I x) i = B i
-    rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-  have hrepr : ∀ (w : TangentSpace I x) (j : Fin (Module.finrank ℝ E)),
-      bB.repr w j = g.inner x (B j) w := by
-    intro w j
-    conv_rhs => rw [← bB.sum_repr w]
-    rw [map_sum]
-    have hsimp : ∀ i, g.inner x (B j) (bB.repr w i • bB i) =
-        bB.repr w i * (if j = i then (1 : ℝ) else 0) := by
-      intro i
-      rw [map_smul, smul_eq_mul, hbB_coe i, horth j i]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)]
-    simp
-  conv_lhs => rw [← bB.sum_repr v]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hrepr v i, hbB_coe i]
-
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -242,16 +69,16 @@ lemma slotExtend_toModel_cons (r s : ℕ) (Φ : SmoothCcTensor g₀ r s) (x : M)
     (D : Tensor0SSpace (r + 1) I x) (v0 : TangentSpace I x) (vs : Fin s → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          (slotExtend (I := I) (M := M) g₀ r s Φ).toSection x) D)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ r s Φ).toSection x) D)
         (Fin.cons (show E from v0) vs) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x D v0)) vs := by
   rw [show ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-      (slotExtend (I := I) (M := M) g₀ r s Φ).toSection x) D) =
-      slotExtendPointwise (I := I) (M := M) r s x
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ r s Φ).toSection x) D) =
+      OperatorField.Defs.Spectral.slotExtendPointwise (I := I) (M := M) r s x
         (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x) D from rfl]
-  exact slotExtendFib_apply_eval (I := I) (M := M) r s x
+  exact OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) r s x
     (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x) D
     (show E from v0) vs
 
@@ -262,9 +89,9 @@ lemma slotExtendIter_two_toModel (X : SmoothCcTensor g₀ 0 4) (x : M)
     (D : Tensor0SSpace 2 I x) (u : Fin 6 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D) u =
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D) u =
       Tensor0SSpace.toModel D ![u 0, u 1] *
-        unitModel (I := I) (M := M) g₀ 4 X x (fun k : Fin 4 => u (Fin.natAdd 2 k)) := by
+        Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 4 X x (fun k : Fin 4 => u (Fin.natAdd 2 k)) := by
   have hu : (fun k : Fin 6 => (u k : E)) =
       Fin.cons (show E from u 0)
         (Fin.cons (show E from u 1) (fun k : Fin 4 => (u (Fin.natAdd 2 k) : E))) := by
@@ -276,42 +103,42 @@ lemma slotExtendIter_two_toModel (X : SmoothCcTensor g₀ 0 4) (x : M)
     exact Fin.ext (by simp [Fin.succ, Fin.natAdd]; omega)
   rw [show (Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D) u) =
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D) u) =
       (Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtend (I := I) (M := M) g₀ 1 5
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X)).toSection x) D)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 5
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 1 X)).toSection x) D)
         (fun k : Fin 6 => (u k : E))) from rfl]
   rw [hu]
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtend (I := I) (M := M) g₀ 1 5
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X)).toSection x) D)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 5
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 1 X)).toSection x) D)
       (Fin.cons (show E from u 0)
         (Fin.cons (show E from u 1)
           (fun k : Fin 4 => (u (Fin.natAdd 2 k) : E)))) = _
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtend (I := I) (M := M) g₀ 1 5
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X)).toSection x) D)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 5
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 1 X)).toSection x) D)
       (Fin.cons (show E from u 0)
         (Fin.cons (show E from u 1)
           (fun k : Fin 4 => (u (Fin.natAdd 2 k) : E)))) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x)
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x)
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)))
         (Fin.cons (show E from u 1)
           (fun k : Fin 4 => (u (Fin.natAdd 2 k) : E))) from by
       convert! slotExtend_toModel_cons (I := I) (M := M) g₀ 1 5
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X) x D (u 0)
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 1 X) x D (u 0)
         (vs := Fin.cons (show E from u 1)
           (fun k : Fin 4 => (u (Fin.natAdd 2 k) : E))) using 1]
   rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0))) =
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
-        (slotExtend (I := I) (M := M) g₀ 0 4 X).toSection x)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 4 X).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0))) from rfl]
   rw [slotExtend_toModel_cons (I := I) (M := M) g₀ 0 4 X x
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)) (u 1)
@@ -322,11 +149,11 @@ lemma slotExtendIter_two_toModel (X : SmoothCcTensor g₀ 0 4) (x : M)
   have htval : Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0) =
       Tensor0SSpace.toModel D ![u 0, u 1] := by
     rw [ht_def]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 0)
       (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0))
       (v0 := u 1) (vs := fun i : Fin 0 => i.elim0)]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 1) (T := D) (v0 := u 0)
       (vs := Fin.cons
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 1))
@@ -335,7 +162,7 @@ lemma slotExtendIter_two_toModel (X : SmoothCcTensor g₀ 0 4) (x : M)
     funext k
     refine Fin.cases rfl (fun i => ?_) k
     refine Fin.cases rfl (fun i2 => i2.elim0) i
-  have hdecomp := tensor0S_rank0_eq_smul_unit (I := I) (M := M) x t
+  have hdecomp := tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   with_unfolding_all rfl
@@ -347,9 +174,9 @@ lemma slotExtendIter_three_toModel (X : SmoothCcTensor g₀ 0 3) (x : M)
     (D : Tensor0SSpace 3 I x) (u : Fin 6 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 X).toSection x) D) u =
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 3 X).toSection x) D) u =
       Tensor0SSpace.toModel D ![u 0, u 1, u 2] *
-        unitModel (I := I) (M := M) g₀ 3 X x (fun k : Fin 3 => u (Fin.natAdd 3 k)) := by
+        Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 3 X x (fun k : Fin 3 => u (Fin.natAdd 3 k)) := by
   have hu : (fun k : Fin 6 => (u k : E)) =
       Fin.cons (show E from u 0)
         (Fin.cons (show E from u 1)
@@ -363,43 +190,43 @@ lemma slotExtendIter_three_toModel (X : SmoothCcTensor g₀ 0 3) (x : M)
     exact Fin.ext (by simp [Fin.succ, Fin.natAdd]; omega)
   rw [show (Tensor0SSpace.toModel
       ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtendIter (I := I) (M := M) g₀ 0 3 3 X).toSection x) D) u) =
+        (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 3 X).toSection x) D) u) =
       (Tensor0SSpace.toModel
         ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtend (I := I) (M := M) g₀ 2 5
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 2 X)).toSection x) D)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 5
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 2 X)).toSection x) D)
         (fun k : Fin 6 => (u k : E))) from rfl]
   rw [hu]
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtend (I := I) (M := M) g₀ 2 5
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 2 X)).toSection x) D)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 5
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 2 X)).toSection x) D)
       (Fin.cons (show E from u 0)
         (Fin.cons (show E from u 1)
           (Fin.cons (show E from u 2)
             (fun k : Fin 3 => (u (Fin.natAdd 3 k) : E))))) = _
   with_unfolding_all
     rw [slotExtend_toModel_cons (I := I) (M := M) g₀ 2 5
-      (slotExtendIter (I := I) (M := M) g₀ 0 3 2 X) x D (u 0)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 2 X) x D (u 0)
       (vs := Fin.cons (show E from u 1)
         (Fin.cons (show E from u 2)
           (fun k : Fin 3 => (u (Fin.natAdd 3 k) : E))))]
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 3 2 X).toSection x)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 2 X).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D (u 0))) =
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-        (slotExtend (I := I) (M := M) g₀ 1 4
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 1 X)).toSection x)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 4
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 1 X)).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D (u 0))) from rfl]
   rw [slotExtend_toModel_cons (I := I) (M := M) g₀ 1 4
-    (slotExtendIter (I := I) (M := M) g₀ 0 3 1 X) x
+    (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 1 X) x
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D (u 0)) (u 1)]
   rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 3 1 X).toSection x)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 3 1 X).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D (u 0)) (u 1))) =
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (slotExtend (I := I) (M := M) g₀ 0 3 X).toSection x)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 3 X).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D (u 0)) (u 1))) from rfl]
   rw [slotExtend_toModel_cons (I := I) (M := M) g₀ 0 3 X x
@@ -413,19 +240,19 @@ lemma slotExtendIter_three_toModel (X : SmoothCcTensor g₀ 0 3) (x : M)
   have htval : Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0) =
       Tensor0SSpace.toModel D ![u 0, u 1, u 2] := by
     rw [ht_def]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 0)
       (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D (u 0)) (u 1))
       (v0 := u 2) (vs := fun i : Fin 0 => i.elim0)]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 1)
       (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D (u 0))
       (v0 := u 1)
       (vs := Fin.cons
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 2))
         (fun i : Fin 0 => i.elim0))]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 2) (T := D) (v0 := u 0)
       (vs := Fin.cons
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 1))
@@ -436,7 +263,7 @@ lemma slotExtendIter_three_toModel (X : SmoothCcTensor g₀ 0 3) (x : M)
     refine Fin.cases rfl (fun i => ?_) k
     refine Fin.cases rfl (fun i2 => ?_) i
     refine Fin.cases rfl (fun i3 => i3.elim0) i2
-  have hdecomp := tensor0S_rank0_eq_smul_unit (I := I) (M := M) x t
+  have hdecomp := tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   with_unfolding_all rfl
@@ -448,9 +275,9 @@ lemma slotExtendIter_four_toModel (S : SmoothCcTensor g₀ 0 2) (x : M)
     (G : Tensor0SSpace 4 I x) (u : Fin 6 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 2 4 S).toSection x) G) u =
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 4 S).toSection x) G) u =
       Tensor0SSpace.toModel G ![u 0, u 1, u 2, u 3] *
-        unitModel (I := I) (M := M) g₀ 2 S x (fun k : Fin 2 => u (Fin.natAdd 4 k)) := by
+        Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 S x (fun k : Fin 2 => u (Fin.natAdd 4 k)) := by
   have hu : (fun k : Fin 6 => (u k : E)) =
       Fin.cons (show E from u 0)
         (Fin.cons (show E from u 1)
@@ -461,15 +288,15 @@ lemma slotExtendIter_four_toModel (S : SmoothCcTensor g₀ 0 2) (x : M)
     fin_cases k <;> rfl
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtend (I := I) (M := M) g₀ 3 5
-          (slotExtendIter (I := I) (M := M) g₀ 0 2 3 S)).toSection x) G)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 3 5
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 3 S)).toSection x) G)
       (fun k : Fin 6 => (u k : E)) = _
   rw [hu]
   with_unfolding_all
     change Tensor0SSpace.toModel
       ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtend (I := I) (M := M) g₀ 3 5
-          (slotExtendIter (I := I) (M := M) g₀ 0 2 3 S)).toSection x) G)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 3 5
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 3 S)).toSection x) G)
       (Fin.cons (show E from u 0)
         (Fin.cons (show E from u 1)
           (Fin.cons (show E from u 2)
@@ -477,41 +304,41 @@ lemma slotExtendIter_four_toModel (S : SmoothCcTensor g₀ 0 2) (x : M)
               (fun k : Fin 2 => (u (Fin.natAdd 4 k) : E)))))) = _
   with_unfolding_all
     rw [slotExtend_toModel_cons (I := I) (M := M) g₀ 3 5
-      (slotExtendIter (I := I) (M := M) g₀ 0 2 3 S) x G (u 0)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 3 S) x G (u 0)
       (vs := Fin.cons (show E from u 1)
         (Fin.cons (show E from u 2)
           (Fin.cons (show E from u 3)
             (fun k : Fin 2 => (u (Fin.natAdd 4 k) : E)))))]
   rw [show ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 5 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 2 3 S).toSection x)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 3 S).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0))) =
       ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 5 I x from
-        (slotExtend (I := I) (M := M) g₀ 2 4
-          (slotExtendIter (I := I) (M := M) g₀ 0 2 2 S)).toSection x)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 4
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 2 S)).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0))) from rfl]
   rw [slotExtend_toModel_cons (I := I) (M := M) g₀ 2 4
-    (slotExtendIter (I := I) (M := M) g₀ 0 2 2 S) x
+    (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 2 S) x
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0)) (u 1)]
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 2 2 S).toSection x)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 2 S).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0)) (u 1))) =
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (slotExtend (I := I) (M := M) g₀ 1 3
-          (slotExtendIter (I := I) (M := M) g₀ 0 2 1 S)).toSection x)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 3
+          (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 1 S)).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0)) (u 1))) from rfl]
   rw [slotExtend_toModel_cons (I := I) (M := M) g₀ 1 3
-    (slotExtendIter (I := I) (M := M) g₀ 0 2 1 S) x
+    (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 1 S) x
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0)) (u 1)) (u 2)]
   rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 2 1 S).toSection x)
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 2 1 S).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0)) (u 1)) (u 2))) =
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (slotExtend (I := I) (M := M) g₀ 0 2 S).toSection x)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 2 S).toSection x)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x
             (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0)) (u 1)) (u 2))) from rfl]
@@ -528,27 +355,27 @@ lemma slotExtendIter_four_toModel (S : SmoothCcTensor g₀ 0 2) (x : M)
   have htval : Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0) =
       Tensor0SSpace.toModel G ![u 0, u 1, u 2, u 3] := by
     rw [ht_def]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 0)
       (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0)) (u 1)) (u 2))
       (v0 := u 3) (vs := fun i : Fin 0 => i.elim0)]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 1)
       (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0)) (u 1))
       (v0 := u 2)
       (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 3))
         (fun i : Fin 0 => i.elim0))]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 2)
       (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 3 x G (u 0))
       (v0 := u 1)
       (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 2))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 3))
           (fun i : Fin 0 => i.elim0)))]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
       (I := I) (M := M) (n := 3) (T := G) (v0 := u 0)
       (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 1))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 2))
@@ -557,7 +384,7 @@ lemma slotExtendIter_four_toModel (S : SmoothCcTensor g₀ 0 2) (x : M)
     refine congrArg _ ?_
     funext k
     fin_cases k <;> rfl
-  have hdecomp := tensor0S_rank0_eq_smul_unit (I := I) (M := M) x t
+  have hdecomp := tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   with_unfolding_all rfl
@@ -567,17 +394,17 @@ omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma metricCcTensor_unitModel_apply (g : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (metricCcTensor (I := I) (M := M) g₀ g) x m =
+    Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 (Parabolic.RicciLinearization.ResidualCoefficient.metricCcTensor (I := I) (M := M) g₀ g) x m =
       g.inner x (m 0) (m 1) := by
-  have hbase : unitModel (I := I) (M := M) g₀ 2 (metricCcTensor (I := I) (M := M) g₀ g) x =
-      Tensor0SSpace.toModel (metricCcTensorFib (I := I) g x) := by
-    rw [unitModel]
+  have hbase : Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ 2 (Parabolic.RicciLinearization.ResidualCoefficient.metricCcTensor (I := I) (M := M) g₀ g) x =
+      Tensor0SSpace.toModel (Parabolic.RicciLinearization.ResidualCoefficient.metricCcTensorFib (I := I) g x) := by
+    rw [Tensor.CovGrad.UnitModel.unitModel]
     change Tensor0SSpace.toModel
         ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
-          (metricCcTensorFib (I := I) g x)
+          (Parabolic.RicciLinearization.ResidualCoefficient.metricCcTensorFib (I := I) g x)
           (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x)
             (1 : ℝ))) =
-      Tensor0SSpace.toModel (metricCcTensorFib (I := I) g x)
+      Tensor0SSpace.toModel (Parabolic.RicciLinearization.ResidualCoefficient.metricCcTensorFib (I := I) g x)
     rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
       ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
   rw [hbase]
@@ -677,9 +504,9 @@ lemma toModel_vec3_slot2_sum_smul
 
 end bgrConversion
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition
 
 end

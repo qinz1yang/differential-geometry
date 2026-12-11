@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BufferedCanonical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckDiameter
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BufferedCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckDiameter
+
+public section
 
 section
 set_option autoImplicit false
@@ -9,25 +13,25 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem exists_common_buffer_constant_of_cap_collar
     (A C : ℝ) (hC : 1 ≤ C) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D)
-      (eps alpha H : ℝ) (p v : M) (t : ℝ) (K : CanonicalWitness S eps A C p t),
-      eps < alpha → ∀ cap : LocalCap S eps p t K.domain.carrier,
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M))
+      (eps alpha H : ℝ) (p v : M) (t : ℝ) (K : CanonicalWitness S D eps A C p t),
+      eps < alpha → ∀ cap : LocalCap S D eps p t K.domain.carrier,
       (∃ depth, K.alternative = CanonicalAlternative.cap cap depth) →
-      ∀ neck : StrongNeck S alpha v t, v ∈ cap.tube →
+      ∀ neck : StrongNeck S D alpha v t, v ∈ cap.tube →
       (∀ y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)),
-        H / Real.sqrt (S.scalar t p) ≤ metricDistance (S.base.metric t) p y) →
-      ∃ out : BufferedCanonical S alpha B H p t,
+        H / Real.sqrt (S.scalar t p) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) p y) →
+      ∃ out : BufferedCanonical S D alpha B H p t,
         out.tolerance = eps ∧ out.witness.domain.carrier = K.domain.carrier ∧ out.witness.radius = K.radius ∧
         ∃ cap' depth, out.witness.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by
   obtain ⟨Cd, hCd, hdiam⟩ := metricDistance_core_le_of_neckCoreDiameterBound.{u} neckCoreDiameterBound_holds
@@ -62,7 +66,7 @@ theorem exists_common_buffer_constant_of_cap_collar
     exact ⟨hz.1, by rw [hz0]; norm_num⟩
   have hdiam' (y : M) (hy : y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)))
       (z : M) (hz : z ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ))) :
-      metricDistance (S.base.metric t) y z ≤ (max A C0 + 1) / Real.sqrt (S.scalar t p) := by
+      DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) y z ≤ (max A C0 + 1) / Real.sqrt (S.scalar t p) := by
     have hh := hdiam M D S alpha v t neck y (hcentral hy) z (hcentral hz)
     have hratio : Cd / Real.sqrt (S.scalar t v) ≤ (Cd * Real.sqrt C) / Real.sqrt (S.scalar t p) := by
       apply (div_le_div_iff₀ (Real.sqrt_pos.mpr neck.Q_pos) (Real.sqrt_pos.mpr K.Q_pos)).mpr
@@ -78,7 +82,7 @@ theorem exists_common_buffer_constant_of_cap_collar
     change K0.alternative.monoConstant (zero_lt_one.trans_le K0.one_le_comparison_constant) hCfinal0.le K0.Q_pos.le = _
     rw [hdepth]
     rfl
-  let B : BufferedCanonical S alpha (max A C0 + 1) H p t := {
+  let B : BufferedCanonical S D alpha (max A C0 + 1) H p t := {
     tolerance := eps
     tolerance_pos := K.eps_pos
     tolerance_lt := heps
@@ -107,7 +111,7 @@ theorem exists_common_buffer_constant_of_cap_collar
   obtain ⟨depth, halt⟩ := hKfinalCap
   exact ⟨B, rfl, rfl, rfl, cap, depth, halt, HEq.rfl⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
@@ -118,26 +122,26 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)}
   {eps A C alpha H : ℝ} {p v : M} {t : ℝ}
 
 theorem CanonicalWitness.exists_bufferedCanonical_of_cap_collar
-    (K : CanonicalWitness S eps A C p t) (heps : eps < alpha)
-    (cap : LocalCap S eps p t K.domain.carrier)
+    (K : CanonicalWitness S D eps A C p t) (heps : eps < alpha)
+    (cap : LocalCap S D eps p t K.domain.carrier)
     (hcap : ∃ depth, K.alternative = CanonicalAlternative.cap cap depth)
-    (neck : StrongNeck S alpha v t) (hv : v ∈ cap.tube)
+    (neck : StrongNeck S D alpha v t) (hv : v ∈ cap.tube)
     (hfar : ∀ y ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)),
-      H / Real.sqrt (S.scalar t p) ≤ metricDistance (S.base.metric t) p y) :
-    ∃ C' : ℝ, 1 ≤ C' ∧ ∃ B : BufferedCanonical S alpha C' H p t,
+      H / Real.sqrt (S.scalar t p) ≤ DifferentialGeometry.Geometry.Neck.metricDistance (S.metric t) p y) :
+    ∃ C' : ℝ, 1 ≤ C' ∧ ∃ B : BufferedCanonical S D alpha C' H p t,
       B.tolerance = eps ∧ B.witness.domain.carrier = K.domain.carrier ∧ B.witness.radius = K.radius ∧
       ∃ cap' depth, B.witness.alternative = CanonicalAlternative.cap cap' depth ∧ HEq cap' cap := by
   obtain ⟨C', hC', hbuffer⟩ := exists_common_buffer_constant_of_cap_collar.{u}
@@ -146,6 +150,6 @@ theorem CanonicalWitness.exists_bufferedCanonical_of_cap_collar
     hbuffer M D S eps alpha H p v t K heps cap hcap neck hv hfar
   exact ⟨C', hC', B, hBeps, hBdomain, hBradius, hBcap⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

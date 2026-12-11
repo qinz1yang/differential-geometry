@@ -1,9 +1,12 @@
-import DifferentialGeometry.Tensor.Alternating.BundleComp
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Tensor.Alternating.BundleMaps
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleComp
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def alternating (cov : CovariantDerivative I F V) (k : ℕ) :
     CovariantDerivative I (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) where
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) where
   toFun a x := ContinuousMultilinearMap.alternatizationCLM.comp
     ((Bundle.continuousMultilinearMap.fiberContinuousLinearEquiv (F := F) k x).toContinuousLinearMap.comp
       (multilinear cov k (fun y => (a y).toContinuousMultilinearMap) x))
@@ -66,7 +69,7 @@ private theorem multilinear_map_eq_zero_of_eq
     {a : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) (v : Fin k → V x) (i j : Fin k)
     (hv : v i = v j) (hij : i ≠ j) :
     multilinear cov k (fun y => (a y).toContinuousMultilinearMap) x X v = 0 := by
@@ -130,7 +133,7 @@ theorem alternating_toMultilinear
     {a : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     (alternating cov k a x X).toContinuousMultilinearMap =
       multilinear cov k (fun y => (a y).toContinuousMultilinearMap) x X := by
@@ -145,7 +148,7 @@ theorem alternating_apply_of_mdifferentiableAt
     {a : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ} (Y : Fin k → ∀ x, V x) {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x)
     (hY : ∀ i, MDifferentiableAt I (I.prod 𝓘(ℝ, F))
       (fun y => (⟨y, Y i y⟩ : TotalSpace F V)) x)
     (X : TangentSpace I x) :
@@ -162,7 +165,7 @@ instance alternating_contMDiff (cov : CovariantDerivative I F V)
   contMDiff := by
     constructor
     intro a ha
-    let : CompleteSpace E := FiniteDimensional.complete ℝ E
+    let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
     let : FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
       (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
         (Module.finBasis ℝ F)).finiteDimensional_of_finite
@@ -204,7 +207,7 @@ theorem alternating_pullbackFiberwiseLinearEquiv
     {a : ∀ x, V₂ x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F₂ [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F₂ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₂ (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     alternating
       (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov) k
@@ -232,7 +235,7 @@ theorem alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv
       (I.prod 𝓘(ℝ, F₂ [⋀^Fin k]→L[ℝ] ℝ)) 2
       (fun y => (⟨y, T y⟩ : TotalSpace
         (F₂ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₂ (Bundle.Trivial M ℝ)))) x)
     {Y : ∀ y, TangentSpace I y}
     (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% Y) x)
     (X : TangentSpace I x) :
@@ -255,35 +258,25 @@ theorem alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv
   have hW := (hTc.mdifferentiableAt (by norm_num)).clm_bundle_apply hY
   have hφx := (hφ x).mdifferentiableAt (by norm_num)
   have hPW := hW.alternating_bundle_comp hφx
-  have hTnear : ∀ᶠ y in 𝓝 x, MDifferentiableAt I
-      (I.prod 𝓘(ℝ, F₂ [⋀^Fin k]→L[ℝ] ℝ))
-      (fun z => (⟨z, T z⟩ : TotalSpace
-        (F₂ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ)))) y :=
+  have hTnear :=
     ((contMDiffAt_iff_contMDiffAt_nhds (n := 1) (by simp)).mp
       (hT.of_le (by norm_num))).mono (fun _ hy => hy.mdifferentiableAt (by simp))
   have heq : ∀ᶠ y in 𝓝 x, D U y (Y y) =
       (W y).compContinuousLinearMap (φ y).toContinuousLinearMap := by
     filter_upwards [hTnear] with y hy
     exact alternating_pullbackFiberwiseLinearEquiv φ hφ cov k hy (Y y)
-  have hleft : MDifferentiableAt I
-      (I.prod 𝓘(ℝ, F₁ [⋀^Fin k]→L[ℝ] ℝ))
-      (fun y => (⟨y, D U y (Y y)⟩ : TotalSpace
-        (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) x := by
-    apply hPW.congr_of_eventuallyEq
-    filter_upwards [heq] with y hy
-    exact congrArg (fun v => (⟨y, v⟩ : TotalSpace
+  have hleft := hPW.congr_of_eventuallyEq (heq.mono (fun y hy =>
+    congrArg (fun v => (⟨y, v⟩ : TotalSpace
       (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) hy
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ)))) hy))
   have houter := D.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     hleft hPW Filter.univ_mem heq
   change D (fun y => D U y (Y y)) x X - D U x (base Y x X) = _
-  rw [houter, alternating_pullbackFiberwiseLinearEquiv φ hφ cov k hW X,
-    alternating_pullbackFiberwiseLinearEquiv φ hφ cov k
-      (hT.mdifferentiableAt (by norm_num)) (base Y x X)]
-  rfl
-
+  exact congrArg₂ (fun A B => A - B)
+    ((congrArg (fun A => A X)
+      houter).trans (alternating_pullbackFiberwiseLinearEquiv φ hφ cov k hW X))
+    (alternating_pullbackFiberwiseLinearEquiv φ hφ cov k
+      (hT.mdifferentiableAt (by norm_num)) (base Y x X))
 
 end CovariantDerivative
 
@@ -308,22 +301,22 @@ def alternatingCovariantDerivative
     ContinuousLinearMap.comp
       ContinuousMultilinearMap.alternatizationCLM
       (ContinuousLinearMap.comp
-        (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv
+        (TensorField.tensor0SSpaceFiberContinuousLinearEquiv
           (I := I) s x).toContinuousLinearMap
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M s cov)
+        ((TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov)
           (fun y ↦ (a y).toContinuousMultilinearMap) x))
   isCovariantDerivativeOnUniv := by
     have heq : (fun a x =>
         ContinuousLinearMap.comp
           ContinuousMultilinearMap.alternatizationCLM
           (ContinuousLinearMap.comp
-            (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv
+            (TensorField.tensor0SSpaceFiberContinuousLinearEquiv
               (I := I) s x).toContinuousLinearMap
-            ((Tensor0SNabla.tensor0SCovariantDerivative I M s cov)
+            ((TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov)
               (fun y ↦ (a y).toContinuousMultilinearMap) x))
         ) = (cov.alternating s).toFun := by
       funext a x
-      rw [Tensor0SNabla.tensor0SCovariantDerivative_eq_multilinear]
+      rw [TensorNabla.Tensor0S.tensor0SCovariantDerivative_eq_multilinear]
       rfl
     rw [heq]
     exact (cov.alternating s).isCovariantDerivativeOnUniv
@@ -335,9 +328,9 @@ theorem alternatingCovariantDerivative_eq_alternating
     alternatingCovariantDerivative (I := I) s cov = cov.alternating s := by
   ext a x X v
   change ContinuousMultilinearMap.alternatizationCLM
-    (Tensor0SNabla.tensor0SCovariantDerivative I M s cov
+    (TensorNabla.Tensor0S.tensor0SCovariantDerivative I M s cov
       (fun y => (a y).toContinuousMultilinearMap) x X) v = _
-  rw [Tensor0SNabla.tensor0SCovariantDerivative_eq_multilinear]
+  rw [TensorNabla.Tensor0S.tensor0SCovariantDerivative_eq_multilinear]
   rfl
 
 noncomputable instance alternatingCovariantDerivative_contMDiff

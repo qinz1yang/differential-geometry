@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
-import DifferentialGeometry.Geometry.Connection.ParsevalFrameField
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
+
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -15,8 +19,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,27 +28,25 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-private abbrev TensorSmooth (s : ℕ) (A : Π b : M, Tensor0SSpace s I b) : Prop :=
-  ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
-    (fun b => TotalSpace.mk' (Tensor0SModel s ℝ E)
-      (E := fun z : M => Tensor0SSpace s I z) b (A b))
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_add_left
     (g : SmoothRiemannianMetric I M)
     (X X' Y Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    nablaCurvSec (LeviCivita (I := I) g) (fun b => (X + X') b) (fun b => Y b) (fun b => Z b)
+    nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => (X + X') b) (fun b => Y b) (fun b => Z b)
         (fun b => W b) x =
-      nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
+      nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
           (fun b => W b) x
-        + nablaCurvSec (LeviCivita (I := I) g) (fun b => X' b) (fun b => Y b) (fun b => Z b)
+        + nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X' b) (fun b => Y b) (fun b => Z b)
             (fun b => W b) x := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   have hX := X.contMDiff; have hX' := X'.contMDiff; have hY := Y.contMDiff
   have hZ := Z.contMDiff; have hW := W.contMDiff
   have hXX' : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (fun b => (X + X') b)) := (X + X').contMDiff
@@ -122,12 +123,12 @@ omit [SigmaCompactSpace M] in
 private lemma nablaCurvSec_smul_left
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (X Y Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    nablaCurvSec (LeviCivita (I := I) g) (f • fun b => X b) (fun b => Y b) (fun b => Z b)
+    nablaCurvSec (leviCivitaConnection (I := I) g) (f • fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => W b) x =
-      f x • nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
+      f x • nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => W b) x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   have hX := X.contMDiff; have hY := Y.contMDiff
   have hZ := Z.contMDiff; have hW := W.contMDiff
   have hfx : MDiffAt f x := (hf x).mdifferentiableAt (by simp)
@@ -195,17 +196,20 @@ private lemma nablaCurvSec_smul_left
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_add_right
     (g : SmoothRiemannianMetric I M)
     (X Y Y' Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => (Y + Y') b) (fun b => Z b)
+    nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => (Y + Y') b) (fun b => Z b)
         (fun b => W b) x =
-      nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
+      nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
           (fun b => W b) x
-        + nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y' b) (fun b => Z b)
+        + nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y' b) (fun b => Z b)
             (fun b => W b) x := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   have hX := X.contMDiff; have hY := Y.contMDiff; have hY' := Y'.contMDiff
   have hZ := Z.contMDiff; have hW := W.contMDiff
   rw [nablaCurvSec_def, nablaCurvSec_def, nablaCurvSec_def]
@@ -314,15 +318,18 @@ private lemma mvfderiv_apply_smooth
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_smul_right
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (X Y Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (f • fun b => Y b) (fun b => Z b)
+    nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (f • fun b => Y b) (fun b => Z b)
         (fun b => W b) x =
-      f x • nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
+      f x • nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => W b) x := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   have hX := X.contMDiff; have hY := Y.contMDiff
   have hZ := Z.contMDiff; have hW := W.contMDiff
   have hfx : MDiffAt f x := (hf x).mdifferentiableAt (by simp)
@@ -397,6 +404,7 @@ private lemma nablaCurvSec_smul_right
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma nablaBaseSlotCurv_add_left
     (g : SmoothRiemannianMetric I M)
     (X X' Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
@@ -428,6 +436,7 @@ lemma nablaBaseSlotCurv_smul_left
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma nablaBaseSlotCurv_smul_right
     (g : SmoothRiemannianMetric I M) (c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
@@ -445,6 +454,7 @@ lemma nablaBaseSlotCurv_smul_right
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 lemma nablaBaseSlotCurv_add_right
     (g : SmoothRiemannianMetric I M)
     (X Y Y' Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (u : TangentSpace I x) :
@@ -459,10 +469,11 @@ lemma nablaBaseSlotCurv_add_right
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_zero_right
     (g : SmoothRiemannianMetric I M)
     (X Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    nablaCurvSec (LeviCivita (I := I) g) (fun b => X b)
+    nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b)
         (fun b => (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) b) (fun b => Z b)
         (fun b => W b) x = 0 := by
   have h := nablaCurvSec_add_right (g := g) X
@@ -478,14 +489,15 @@ private lemma nablaCurvSec_zero_right
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 lemma nablaCurvSec_finsetSum_right
     (g : SmoothRiemannianMetric I M) {ι : Type*} (s : Finset ι)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (Y : ι → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    nablaCurvSec (LeviCivita (I := I) g) (fun b => X b)
+    nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b)
         (fun b => (∑ i ∈ s, Y i) b) (fun b => Z b) (fun b => W b) x =
-      ∑ i ∈ s, nablaCurvSec (LeviCivita (I := I) g) (fun b => X b)
+      ∑ i ∈ s, nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b)
         (fun b => Y i b) (fun b => Z b) (fun b => W b) x := by
   classical
   induction s using Finset.induction_on with
@@ -541,6 +553,7 @@ private lemma riemannSec_eq_of_X_eventuallyEq
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] in
 private lemma nablaCurvSec_eq_of_Y_eventuallyEq
     (g : SmoothRiemannianMetric I M)
     {X Y Y' Z W : Π b : M, TangentSpace I b} {x : M}
@@ -550,10 +563,12 @@ private lemma nablaCurvSec_eq_of_Y_eventuallyEq
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     (hYY' : ∀ᶠ b in 𝓝 x, Y b = Y' b) :
-    nablaCurvSec (LeviCivita (I := I) g) X Y Z W x =
-      nablaCurvSec (LeviCivita (I := I) g) X Y' Z W x := by
+    nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x =
+      nablaCurvSec (leviCivitaConnection (I := I) g) X Y' Z W x := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   rw [nablaCurvSec_def, nablaCurvSec_def]
   have hsec_ev : ∀ᶠ b in 𝓝 x,
       riemannSec cov Y Z W b = riemannSec cov Y' Z W b := by
@@ -602,44 +617,17 @@ private lemma nablaCurvSec_eq_of_Y_eventuallyEq
       (covApply_contMDiff (cov := cov) hX hW) hYY'
   rw [hT4]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma exists_global_smooth_eqOn_nhd_scalar
-    {f : M → ℝ} {U : Set M} {x : M} (hU : IsOpen U) (hxU : x ∈ U)
-    (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) :
-    ∃ F : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ F ∧ F =ᶠ[𝓝 x] f := by
-  classical
-  obtain ⟨χ, -, hχ⟩ :=
-    (SmoothBumpFunction.nhds_basis_tsupport (I := I) x).mem_iff.mp (hU.mem_nhds hxU)
-  refine ⟨fun b => χ b * f b, ?_, ?_⟩
-  · have hχ_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => (χ : M → ℝ) b) :=
-      χ.contMDiff.of_le (by exact_mod_cast le_top)
-    have hU_part : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b => χ b * f b) U :=
-      (hχ_smooth.contMDiffOn).mul hf
-    have hcompl_part : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b => χ b * f b) (tsupport χ)ᶜ := by
-      apply (contMDiffOn_const (c := (0 : ℝ))).congr
-      intro b hb
-      rw [image_eq_zero_of_notMem_tsupport hb, zero_mul]
-    refine contMDiff_of_contMDiffOn_union_of_isOpen hU_part hcompl_part ?_ hU
-      (isOpen_compl_iff.mpr (isClosed_tsupport χ))
-    rw [Set.eq_univ_iff_forall]
-    intro b
-    by_cases hb : b ∈ tsupport χ
-    · exact Or.inl (hχ hb)
-    · exact Or.inr hb
-  · filter_upwards [χ.eventuallyEq_one] with b hb
-    rw [hb, Pi.one_apply, one_mul]
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma nablaCurvSec_vanish_secondSlot
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {Δ : Π b : M, TangentSpace I b}
     (Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) {x : M}
     (hΔ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Δ)) (hΔx : Δ x = 0) :
-    nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) Δ (fun b => Z b) (fun b => W b) x = 0 := by
+    nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) Δ (fun b => Z b) (fun b => W b) x = 0 := by
   classical
   set e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I) → M) :=
     trivializationAt E (TangentSpace I) x with he_def
@@ -662,7 +650,7 @@ private lemma nablaCurvSec_vanish_secondSlot
     (V := fun z : M => TangentSpace I z) (n := (⊤ : ℕ∞)) (s := sLocal)
     (fun i => (hsLocal_on i).of_le (by exact_mod_cast le_top)) hbase_open hx_base
   have hfglob : ∀ i, ∃ F : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ F ∧ F =ᶠ[𝓝 x] cLocal i :=
-    fun i => exists_global_smooth_eqOn_nhd_scalar hbase_open hx_base (hcLocal_on i)
+    fun i => exists_smooth_germ hbase_open hx_base (hcLocal_on i)
   choose fglob hfglob_smooth hfglob_eq using hfglob
   set Ssec : Module.Basis.ofVectorSpaceIndex ℝ E → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     fun i => Sglob i with hSsec_def
@@ -697,13 +685,14 @@ private lemma nablaCurvSec_vanish_secondSlot
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma nablaCurvSec_eq_of_secondSlot_eq
     (g : SmoothRiemannianMetric I M)
     (X Y Y' Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
     (hYY' : (Y : Π b : M, TangentSpace I b) x = Y' x) :
-    nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
+    nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => W b) x =
-      nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y' b) (fun b => Z b)
+      nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y' b) (fun b => Z b)
         (fun b => W b) x := by
   classical
   have hsplit := nablaCurvSec_add_right (g := g) X Y' (Y - Y') Z W x
@@ -712,7 +701,7 @@ private lemma nablaCurvSec_eq_of_secondSlot_eq
     simp only [ContMDiffSection.coe_add, ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply]
     abel
   rw [hfun] at hsplit
-  have hvanish : nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => (Y - Y') b)
+  have hvanish : nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => (Y - Y') b)
       (fun b => Z b) (fun b => W b) x = 0 := by
     refine nablaCurvSec_vanish_secondSlot (g := g) X Z W (Δ := fun b => (Y - Y') b)
       (Y - Y').contMDiff ?_
@@ -726,12 +715,12 @@ private lemma nablaCurvSec_eq_of_firstSlot_eq
     (g : SmoothRiemannianMetric I M)
     (X X' Y Z W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
     (hXX' : (X : Π b : M, TangentSpace I b) x = X' x) :
-    nablaCurvSec (LeviCivita (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
+    nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X b) (fun b => Y b) (fun b => Z b)
         (fun b => W b) x =
-      nablaCurvSec (LeviCivita (I := I) g) (fun b => X' b) (fun b => Y b) (fun b => Z b)
+      nablaCurvSec (leviCivitaConnection (I := I) g) (fun b => X' b) (fun b => Y b) (fun b => Z b)
         (fun b => W b) x := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   rw [nablaCurvSec_def, nablaCurvSec_def]
   rw [show (X : Π b : M, TangentSpace I b) x = X' x from hXX']
   have hcov_eq : ∀ (V : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
@@ -790,7 +779,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_eq_of_pointwise_eq_leftMid
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X X' Y Y' Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A)
     (x : M) (hX_eq : X x = X' x) (hY_eq : Y x = Y' x) :
     nablaTensor0SCurv (I := I) g s X Y Z A x = nablaTensor0SCurv (I := I) g s X' Y' Z A x := by
   classical
@@ -798,17 +787,18 @@ theorem nablaTensor0SCurv_eq_of_pointwise_eq_leftMid
   intro u
   change Tensor0SSpace.eval (nablaTensor0SCurv (I := I) g s X Y Z A x) u =
     Tensor0SSpace.eval (nablaTensor0SCurv (I := I) g s X' Y' Z A x) u
-  rw [nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X' Y' Z A hA x u]
+  rw [nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X' Y' Z A hA x u]
   refine congrArg Neg.neg (Finset.sum_congr rfl (fun k _ => ?_))
   rw [nablaBaseSlotCurv_eq_of_leftMid (I := I) g X X' Y Y' Z x hX_eq hY_eq (u k)]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_add_left
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X X' Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         (X + X') Y Z A x =
       nablaTensor0SCurv (I := I) g s X Y Z A x + nablaTensor0SCurv (I := I) g s X' Y Z A x := by
@@ -821,9 +811,9 @@ theorem nablaTensor0SCurv_add_left
       (nablaTensor0SCurv (I := I) g s X Y Z A x +
         nablaTensor0SCurv (I := I) g s X' Y Z A x) u
   rw [Tensor0SSpace.eval_add,
-      nablaTensorCov_baseSlot_eval (I := I) g s (X + X') Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X' Y Z A hA x u]
+      nablaTensor0SCurv_apply_eval (I := I) g s (X + X') Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X' Y Z A hA x u]
   rw [← neg_add, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -837,7 +827,7 @@ omit [SigmaCompactSpace M] in
 theorem nablaTensor0SCurv_smul_left
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         (c • X) Y Z A x =
       c • nablaTensor0SCurv (I := I) g s X Y Z A x := by
@@ -848,8 +838,8 @@ theorem nablaTensor0SCurv_smul_left
       (nablaTensor0SCurv (I := I) g s (c • X) Y Z A x) u =
     Tensor0SSpace.eval (c • nablaTensor0SCurv (I := I) g s X Y Z A x) u
   rw [Tensor0SSpace.eval_smul,
-      nablaTensorCov_baseSlot_eval (I := I) g s (c • X) Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u]
+      nablaTensor0SCurv_apply_eval (I := I) g s (c • X) Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u]
   rw [smul_neg, Finset.smul_sum]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -859,10 +849,11 @@ theorem nablaTensor0SCurv_smul_left
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_add_mid
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Y' Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         X (Y + Y') Z A x =
       nablaTensor0SCurv (I := I) g s X Y Z A x + nablaTensor0SCurv (I := I) g s X Y' Z A x := by
@@ -875,9 +866,9 @@ theorem nablaTensor0SCurv_add_mid
       (nablaTensor0SCurv (I := I) g s X Y Z A x +
         nablaTensor0SCurv (I := I) g s X Y' Z A x) u
   rw [Tensor0SSpace.eval_add,
-      nablaTensorCov_baseSlot_eval (I := I) g s X (Y + Y') Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y' Z A hA x u]
+      nablaTensor0SCurv_apply_eval (I := I) g s X (Y + Y') Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y' Z A hA x u]
   rw [← neg_add, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -888,10 +879,11 @@ theorem nablaTensor0SCurv_add_mid
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem nablaTensor0SCurv_smul_mid
     (g : SmoothRiemannianMetric I M) (s : ℕ) (c : ℝ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurv (I := I) g s
         X (c • Y) Z A x =
       c • nablaTensor0SCurv (I := I) g s X Y Z A x := by
@@ -902,8 +894,8 @@ theorem nablaTensor0SCurv_smul_mid
       (nablaTensor0SCurv (I := I) g s X (c • Y) Z A x) u =
     Tensor0SSpace.eval (c • nablaTensor0SCurv (I := I) g s X Y Z A x) u
   rw [Tensor0SSpace.eval_smul,
-      nablaTensorCov_baseSlot_eval (I := I) g s X (c • Y) Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u]
+      nablaTensor0SCurv_apply_eval (I := I) g s X (c • Y) Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u]
   rw [smul_neg, Finset.smul_sum]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -914,7 +906,7 @@ theorem nablaTensor0SCurv_smul_mid
 def nablaTensor0SCurvBilin
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] Tensor0SSpace s I x :=
   LinearMap.mk₂ ℝ
     (fun v w => nablaTensor0SCurv (I := I) g s
@@ -1003,7 +995,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem nablaTensor0SCurvBilin_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M)
     (v w : TangentSpace I x) :
     nablaTensor0SCurvBilin (I := I) g s Z A hA x v w =
       nablaTensor0SCurv (I := I) g s
@@ -1016,7 +1008,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem nablaTensor0SCurvBilin_apply_smooth
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A) (x : M) :
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A) (x : M) :
     nablaTensor0SCurvBilin (I := I) g s Z A hA x (X x) (Y x) =
       nablaTensor0SCurv (I := I) g s X Y Z A x := by
   rw [nablaTensor0SCurvBilin_apply]
@@ -1033,7 +1025,7 @@ omit [SigmaCompactSpace M] in
 theorem parsevalFrame_eq_orthoFrame_diag_nablaTensor0SCurv
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (A : Π b : M, Tensor0SSpace s I b) (hA : TensorSmooth (I := I) s A)
+    (A : Π b : M, Tensor0SSpace s I b) (hA : CurvatureOperator.Derivatives.TensorSmooth (I := I) s A)
     {N : ℕ} (V : Fin N → Π b : M, TangentSpace I b)
     (hV : ∀ a, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun b : M => (⟨b, V a b⟩ : TotalSpace E (TangentSpace I))))
@@ -1048,7 +1040,7 @@ theorem parsevalFrame_eq_orthoFrame_diag_nablaTensor0SCurv
           (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
             (smoothOrthoFrame_smooth (I := I) g x i)) Z A x := by
   classical
-  have hconv := parseval_family_sum_bilin_eq (I := I) (M := M) g x
+  have hconv := DifferentialGeometry.Geometry.Metric.OrthonormalFrame.parseval_family_sum_bilin_eq (I := I) (M := M) g x
     (W := fun a : Fin N => V a x) (hW := fun u => hPar x u)
     (e := fun i : Fin (Module.finrank ℝ E) => smoothOrthoFrame (I := I) g x i x)
     (horth := fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j)

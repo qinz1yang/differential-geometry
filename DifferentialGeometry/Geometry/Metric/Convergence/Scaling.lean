@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open Bundle Filter Set
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -16,9 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance metricJetComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance metricJetC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance metricJetC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 private local instance metricJetCInfSucc : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
@@ -30,35 +31,35 @@ private theorem metricJet_tensorField_scale (c : ℝ) (hc : 0 < c)
     metricTensorField (I := I) (scaleMetric c hc g) = c • metricTensorField (I := I) g := by
   apply DFunLike.ext
   intro x
-  apply Tensor0SBundle.tensor0SSpace_ext
+  apply TensorField.tensor0SSpace_ext
   intro v
   simp only [metricTensorField_apply, scaleMetric_inner,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+    ContMDiffSection.coe_smul, Pi.smul_apply, TensorField.Tensor0SSpace.smul_apply, smul_eq_mul]
 
 variable [T2Space M]
 
 private theorem metricJet_covDeriv_scale_reference (c : ℝ) (hc : 0 < c)
     (g gRef : SmoothRiemannianMetric I M) (a : ℕ) :
-    metricCovDeriv (I := I) g (scaleMetric c hc gRef) a =
-      metricCovDeriv (I := I) g gRef a := by
+    Convergence.CovariantDerivative.metricCovDeriv (I := I) g (scaleMetric c hc gRef) a =
+      Convergence.CovariantDerivative.metricCovDeriv (I := I) g gRef a := by
   induction a with
   | zero => rfl
   | succ a ih =>
-      rw [metricCovDeriv_succ, metricCovDeriv_succ, ih, metricCovDerivStep_scaleMetric]
+      rw [Convergence.CovariantDerivative.metricCovDeriv_succ, Convergence.CovariantDerivative.metricCovDeriv_succ, ih, Convergence.CovariantDerivative.metricCovDerivStep_scaleMetric]
 
 private theorem metricJet_covDeriv_scale_metric (c : ℝ) (hc : 0 < c)
     (g gRef : SmoothRiemannianMetric I M) (a : ℕ) :
-    metricCovDeriv (I := I) (scaleMetric c hc g) gRef a =
-      c • metricCovDeriv (I := I) g gRef a := by
+    Convergence.CovariantDerivative.metricCovDeriv (I := I) (scaleMetric c hc g) gRef a =
+      c • Convergence.CovariantDerivative.metricCovDeriv (I := I) g gRef a := by
   induction a with
   | zero => exact metricJet_tensorField_scale c hc g
   | succ a ih =>
-      rw [metricCovDeriv_succ, metricCovDeriv_succ, ih, metricCovDerivStep_smul]
+      rw [Convergence.CovariantDerivative.metricCovDeriv_succ, Convergence.CovariantDerivative.metricCovDeriv_succ, ih, Convergence.CovariantDerivative.metricCovDerivStep_smul]
 
 theorem metricCovDeriv_scale_all (c : ℝ) (hc : 0 < c)
     (g gRef : SmoothRiemannianMetric I M) (a : ℕ) :
-    metricCovDeriv (I := I) (scaleMetric c hc g) (scaleMetric c hc gRef) a =
-      c • metricCovDeriv (I := I) g gRef a := by
+    Convergence.CovariantDerivative.metricCovDeriv (I := I) (scaleMetric c hc g) (scaleMetric c hc gRef) a =
+      c • Convergence.CovariantDerivative.metricCovDeriv (I := I) g gRef a := by
   rw [metricJet_covDeriv_scale_reference, metricJet_covDeriv_scale_metric]
 
 theorem metricDiffCovDerivAt_scale_all (c : ℝ) (hc : 0 < c)
@@ -82,7 +83,7 @@ theorem metricDerivNorm_scale_all (c : ℝ) (hc : 0 < c)
         ring
       _ = (c⁻¹) ^ a := by rw [inv_mul_cancel₀ hc.ne']; simp only [one_pow, mul_one]
   unfold metricDerivNorm
-  rw [metricDiffCovDerivAt_scale_all, normSq0S_scale, normSq0S_smul,
+  rw [metricDiffCovDerivAt_scale_all, TensorInner.Tensor0S.normSq0S_scale, TensorInner.Tensor0S.normSq0S_smul,
     ← mul_assoc, hweight, Real.sqrt_mul (pow_nonneg (inv_nonneg.mpr hc.le) a)]
 
 def metricJetScaleLoss (c : ℝ) (p : ℕ) : ℝ :=
@@ -120,7 +121,7 @@ theorem metricDerivNormSupOn_scale_all_le (c : ℝ) (hc : 0 < c)
       rw [metricDerivNorm_scale_all]
       exact (mul_le_mul_of_nonneg_right (metricJet_weight_le_loss c hap)
         (Real.sqrt_nonneg _)).trans
-        (mul_le_mul_of_nonneg_left (derivNorm_le_sup hK hap gk gInf gRef hx)
+        (mul_le_mul_of_nonneg_left (Convergence.CovariantDerivative.derivNorm_le_sup hK hap gk gInf gRef hx)
           (metricJetScaleLoss_pos c p).le)
 
 theorem metricCPConvOn_scale_all (c : ℝ) (hc : 0 < c)
@@ -150,6 +151,6 @@ theorem metricCInfConvOnCompacts_scale_all (c : ℝ) (hc : 0 < c)
   intro K hK p
   exact metricCPConvOn_scale_all c hc hK p gSeq gInf gRef (hconv K hK p)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
 end

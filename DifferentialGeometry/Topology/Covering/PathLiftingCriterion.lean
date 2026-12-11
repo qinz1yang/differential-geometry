@@ -1,21 +1,13 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.SeparatedMap
-import Mathlib.Topology.IsLocalHomeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Analysis.Normed.Module.Convex
+module
 
-/-!
-# Covering maps from lifting of smooth paths
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.SeparatedMap
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
-* `continuousOn_lift_family`: if `F : X → Y` is a local homeomorphism with `X` Hausdorff and
-  every path `t ↦ G (a, t)`, `a ∈ S`, of a continuous family has a lift `t ↦ β (a, t)` on
-  `[0, 1]` starting at a fixed point, then `β` is jointly continuous on `S × [0, 1]`.
-* `isCoveringMap_of_forall_smooth_path_lift`: a surjective local homeomorphism `F : X → M`
-  onto a boundaryless manifold, with `X` Hausdorff, along which every smooth path `[0, 1] → M`
-  lifts from every point of the fibre over its start, is a covering map. The evenly covered
-  neighbourhood of `x` is a chart ball; its sheets are the images of the sections obtained by
-  lifting the straight segments of the chart from `x`.
--/
+public section
 
 set_option autoImplicit false
 

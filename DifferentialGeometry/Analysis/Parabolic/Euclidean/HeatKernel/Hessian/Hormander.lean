@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.Basic
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.Prod
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.Basic
+public import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,24 +29,26 @@ variable {V : Type*}
 def baseD2One (x : V) : ℝ :=
   ‖x‖ * baseD2Maj x
 
-omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-omit [FiniteDimensional ℝ V] in
-theorem baseD2One_nonneg (x : V) : 0 ≤ baseD2One x :=
-  mul_nonneg (norm_nonneg x) (baseD2Maj_nonneg x)
-
 theorem baseD2One_int : Integrable (baseD2One : V → ℝ) := by
-  have h3 := (gaussMoment_int (V := V) 3
-    (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul
+  have hdim : 0 < Module.finrank ℝ V := Module.finrank_pos
+  have h3 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+    (V := V) (a := (4 : ℝ)⁻¹) (p := 3) (by positivity) (by norm_num)).const_mul
       ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹)
-  have h1 := (gaussMoment_int (V := V) 1
-    (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul
+  have h1 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
+    (V := V) (a := (4 : ℝ)⁻¹) (p := 1) (by positivity) (by norm_num)).const_mul
       ((2 : ℝ)⁻¹ * (baseHeatMass V)⁻¹)
   have heq : baseD2One = fun x : V =>
       ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹) *
-          (‖x‖ ^ 3 * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) +
+          (Real.rpow ‖x‖ 3 * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) +
         ((2 : ℝ)⁻¹ * (baseHeatMass V)⁻¹) *
-          (‖x‖ ^ 1 * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) := by
+          (Real.rpow ‖x‖ 1 * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) := by
     funext x
+    change baseD2One x =
+      ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ (3 : ℝ) * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)) +
+        ((2 : ℝ)⁻¹ * (baseHeatMass V)⁻¹) *
+          (‖x‖ ^ (1 : ℝ) * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2))
+    rw [Real.rpow_ofNat, Real.rpow_one]
     unfold baseD2One baseD2Maj baseHeat
     ring
   rw [heq]
@@ -54,7 +60,7 @@ def heatC2One (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 omit [Nontrivial V] in
 theorem heatC2One_nonneg : 0 ≤ heatC2One V :=
-  integral_nonneg baseD2One_nonneg
+  integral_nonneg (fun x => mul_nonneg (norm_nonneg x) (baseD2Maj_nonneg x))
 
 def heatD2One (t : ℝ) (x : V) : ℝ :=
   ((heatScale t) ^ Module.finrank ℝ V)⁻¹ * (heatScale t)⁻¹ *
@@ -69,7 +75,7 @@ theorem heatD2One_nonneg {t : ℝ} (ht : 0 < t) (x : V) :
     (mul_nonneg
       (inv_nonneg.mpr (pow_nonneg (heatScale_pos ht).le _))
       (inv_nonneg.mpr (heatScale_pos ht).le))
-    (baseD2One_nonneg _)
+    (mul_nonneg (norm_nonneg _) (baseD2Maj_nonneg _))
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
@@ -114,7 +120,7 @@ theorem heatD2_one_bound {t : ℝ} (ht : 0 < t) (v w x : V) :
       mul_le_mul_of_nonneg_right (heatD2_bound ht v w x) (norm_nonneg x)
     _ = ‖v‖ * ‖w‖ * (‖x‖ * heatD2Maj t x) := by ring
 
-theorem integral_oneD2 {t : ℝ} (ht : 0 < t) (v w : V) :
+theorem integral_heatD2_norm_mul_norm_le {t : ℝ} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2 t v w x‖ * ‖x‖) ≤
       ‖v‖ * ‖w‖ * (heatScale t)⁻¹ * heatC2One V := by
   have hmajor : Integrable
@@ -149,10 +155,6 @@ variable {V : Type*}
 def d2TailSet (R : ℝ) : Set V :=
   {x | R ≤ ‖x‖}
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V] in
-theorem d2TailSet_meas (R : ℝ) : MeasurableSet (d2TailSet (V := V) R) := by
-  exact measurableSet_le measurable_const continuous_norm.measurable
-
 theorem heatD2_tail {t R : ℝ} (ht : 0 < t) (hR : 0 < R) (v w : V) :
     (∫ x : V in d2TailSet R, ‖heatD2 t v w x‖) ≤
       R⁻¹ * ‖v‖ * ‖w‖ * (heatScale t)⁻¹ * heatC2One V := by
@@ -166,7 +168,7 @@ theorem heatD2_tail {t R : ℝ} (ht : 0 < t) (hR : 0 < R) (v w : V) :
   have hpoint : (fun x : V => ‖heatD2 t v w x‖) ≤ᵐ[
       (volume : Measure V).restrict (d2TailSet R)]
       (fun x : V => A * heatD2One t x) := by
-    filter_upwards [ae_restrict_mem (d2TailSet_meas (V := V) R)] with x hx
+    filter_upwards [ae_restrict_mem (measurableSet_le measurable_const continuous_norm.measurable)] with x hx
     have hxR : R ≤ ‖x‖ := hx
     calc
       ‖heatD2 t v w x‖ = R⁻¹ * (R * ‖heatD2 t v w x‖) := by
@@ -208,19 +210,19 @@ theorem heatD2_tail_time {T R : ℝ} (hT : 0 < T) (hR : 0 < R) (v w : V) :
   let F : ℝ × V → ℝ := fun z => ‖heatD2 z.1 v w z.2‖
   let μ : Measure ℝ := volume.restrict (Set.Ioc 0 T)
   let ν : Measure V := volume.restrict (d2TailSet R)
-  have hpow : IntervalIntegrable heatScale12 volume 0 T := by
-    unfold heatScale12
+  have hpow : IntervalIntegrable heatScaleHalfInv volume 0 T := by
+    unfold heatScaleHalfInv
     exact intervalIntegral.intervalIntegrable_rpow' (by norm_num)
-  have hpow' : Integrable heatScale12 μ := by
+  have hpow' : Integrable heatScaleHalfInv μ := by
     exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hT.le).1 hpow
-  have hscale : ∫ t : ℝ in 0..T, heatScale12 t =
+  have hscale : ∫ t : ℝ in 0..T, heatScaleHalfInv t =
       2 * T ^ (1 / 2 : ℝ) := by
-    unfold heatScale12
+    unfold heatScaleHalfInv
     rw [integral_rpow (Or.inl (by norm_num))]
     have hexp : -(1 : ℝ) / 2 + 1 = 1 / 2 := by ring
     rw [hexp, Real.zero_rpow (by norm_num : (1 / 2 : ℝ) ≠ 0)]
     ring
-  have hmajor : Integrable (fun t : ℝ => A * heatScale12 t) μ :=
+  have hmajor : Integrable (fun t : ℝ => A * heatScaleHalfInv t) μ :=
     hpow'.const_mul A
   have hFmeas : AEStronglyMeasurable F (μ.prod ν) := by
     apply Measurable.aestronglyMeasurable
@@ -242,8 +244,8 @@ theorem heatD2_tail_time {T R : ℝ} (hT : 0 < T) (hR : 0 < R) (v w : V) :
         rfl
       _ ≤ R⁻¹ * ‖v‖ * ‖w‖ * (heatScale t)⁻¹ * heatC2One V :=
         heatD2_tail ht0 hR v w
-      _ = A * heatScale12 t := by
-        rw [heatScale12_eq ht0]
+      _ = A * heatScaleHalfInv t := by
+        rw [heatScaleHalfInv_eq ht0]
         simp only [A]
         ring
   calc
@@ -251,16 +253,16 @@ theorem heatD2_tail_time {T R : ℝ} (hT : 0 < T) (hR : 0 < R) (v w : V) :
         ∫ x : V in d2TailSet R, ‖heatD2 t v w x‖) =
         ∫ t : ℝ, (∫ x : V, F (t, x) ∂ν) ∂μ := by
       rfl
-    _ ≤ ∫ t : ℝ, A * heatScale12 t ∂μ :=
+    _ ≤ ∫ t : ℝ, A * heatScaleHalfInv t ∂μ :=
       integral_mono_ae hleft hmajor (by
         filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
         exact heatD2_tail ht.1 hR v w |>.trans_eq (by
-          rw [heatScale12_eq ht.1]
+          rw [heatScaleHalfInv_eq ht.1]
           simp only [A]
           ring))
     _ = A * (2 * T ^ (1 / 2 : ℝ)) := by
       rw [MeasureTheory.integral_const_mul]
-      change A * (∫ t : ℝ in Set.Ioc 0 T, heatScale12 t) = _
+      change A * (∫ t : ℝ in Set.Ioc 0 T, heatScaleHalfInv t) = _
       rw [← intervalIntegral.integral_of_le hT.le, hscale]
     _ = 2 * R⁻¹ * ‖v‖ * ‖w‖ * T ^ (1 / 2 : ℝ) * heatC2One V := by
       simp only [A]
@@ -398,7 +400,7 @@ theorem heatD2_space_diff {t : ℝ} (ht : 0 < t) (h v w : V) :
       simp only [μ, setIntegral_const]
       rw [Real.volume_real_Ioc_of_le (by norm_num), sub_zero, one_smul]
     _ ≤ ‖h‖ * ‖v‖ * ‖w‖ * t⁻¹ * (heatScale t)⁻¹ * heatC3 V :=
-      integral_norm_D3 ht h v w
+      integral_norm_heatD3_le ht h v w
 
 end FarSpace
 
@@ -520,7 +522,7 @@ theorem heatD2_time_diff {t a : ℝ} (hta : |a| < t) (v w : V) :
       _ ≤ |a| *
           (‖v‖ * ‖w‖ * ((t - s * a) ^ 2)⁻¹ * heatC2Dt V) := by
         exact mul_le_mul_of_nonneg_left
-          (integral_norm_D2Dt (hslice_pos s hs) v w) (abs_nonneg a)
+          (integral_norm_heatD2Dt_le (hslice_pos s hs) v w) (abs_nonneg a)
       _ ≤ |a| * (‖v‖ * ‖w‖ * (d ^ 2)⁻¹ * heatC2Dt V) := by
         gcongr
         exact heatC2Dt_nonneg

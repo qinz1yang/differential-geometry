@@ -1,11 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
+module
 
-/-!
-A nonidentity oriented orthogonal involution in dimension three has trace minus one.
-For any finite orthogonal representation, averaging its actual matrices has nonnegative
-trace: the square norm of the average is its cardinal multiple. These kernels bound an
-actual involutive three-dimensional point group without a classification premise.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
+
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +11,7 @@ noncomputable section
 open Polynomial
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem orthogonal_nontrivial_involution_trace (A : Matrix (Fin 3) (Fin 3) ℝ)
     (ho : A.transpose * A = 1) (hd : A.det = 1) (hp : A ^ 2 = 1) (hne : A ≠ 1) :
@@ -61,4 +58,4 @@ theorem finite_orthogonal_trace_sum_nonneg {K : Type*} [instGroup : Group K]
   have htrace : 0 ≤ S.trace := (mul_nonneg_iff_of_pos_left hcard).mp hnonneg
   simpa only [S, Matrix.trace_sum] using htrace
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

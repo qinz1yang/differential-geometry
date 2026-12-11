@@ -1,11 +1,13 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
 namespace Metric
 
-open Set
 
 variable {D : Type*} [MetricSpace D]
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPresentation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+
+public section
 
 set_option autoImplicit false
 
@@ -7,16 +10,16 @@ noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 private theorem regularCrossing_iff_of_samePresentation
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    {E F : EventData.MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
     (p : P.Carrier) (q : Q.Carrier) : E.RegularCrossing p q ↔ F.RegularCrossing p q := by
   cases E
   cases F
@@ -29,9 +32,9 @@ private theorem regularCrossing_iff_of_samePresentation
   rfl
 
 private theorem curvature_normSq_eq_of_open_eq
-    {P : OrientedThreeStage.{u}} {U V : TopologicalSpace.Opens P.Carrier}
-    (hUV : U = V) (gU : SmoothRiemannianMetric ThreeModel U)
-    (gV : SmoothRiemannianMetric ThreeModel V) (hg : HEq gU gV)
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {U V : TopologicalSpace.Opens P.Carrier}
+    (hUV : U = V) (gU : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel U)
+    (gV : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel V) (hg : HEq gU gV)
     (p : P.Carrier) (hpU : p ∈ U) (hpV : p ∈ V) :
     normSq0S gU ⟨p, hpU⟩ 4 (metricRm04At gU ⟨p, hpU⟩) =
       normSq0S gV ⟨p, hpV⟩ 4 (metricRm04At gV ⟨p, hpV⟩) := by
@@ -39,9 +42,9 @@ private theorem curvature_normSq_eq_of_open_eq
   cases eq_of_heq hg
   rfl
 
-private theorem terminal_curvature_normSq_eq_of_samePresentation
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
+theorem terminal_curvature_normSq_eq_of_samePresentation
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+    {E F : EventData.MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
     (p : P.Carrier) (hpE : p ∈ E.incoming.terminalRegularOpen)
     (hpF : p ∈ F.incoming.terminalRegularOpen) :
     normSq0S E.terminal.metric ⟨p, hpE⟩ 4
@@ -51,7 +54,7 @@ private theorem terminal_curvature_normSq_eq_of_samePresentation
   curvature_normSq_eq_of_open_eq (eq_of_heq R.terminalRegion_heq)
     E.terminal.metric F.terminal.metric R.terminalMetric_heq p hpE hpF
 
-private theorem noncollapsedBefore_of_samePresentation
+theorem noncollapsedBefore_of_samePresentation
     {H K : RetainedCoreHistory.{u}} (R : H.toHistory.SamePresentation K.toHistory)
     {κ ρ t₀ : ℝ} (hnc : H.NoncollapsedBefore κ ρ t₀) :
     K.NoncollapsedBefore κ ρ t₀ := by
@@ -135,4 +138,4 @@ theorem noncollapsedBefore_iff_of_samePresentation
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

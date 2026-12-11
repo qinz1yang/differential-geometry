@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Lp.PiLp
-import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+module
+
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import DifferentialGeometry.Analysis.Normed.OpenImageDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -50,7 +54,10 @@ theorem card_le_dimH_of_distanceCoordinates_image_has_interior
     (Fintype.card ι : ℝ≥0∞) ≤ dimH s := by
   have hfin : Module.finrank ℝ (PiLp p (fun _ : ι => ℝ)) = Fintype.card ι :=
     (WithLp.linearEquiv p ℝ (ι → ℝ)).finrank_eq.trans (Module.finrank_pi ℝ)
-  simpa only [hfin] using (lipschitzWith_distanceCoordinates p a).lipschitzOnWith.finrank_le_dimH_of_image_has_interior himage
+  have hle : (Module.finrank ℝ (PiLp p (fun _ : ι => ℝ)) : ℝ≥0∞) ≤ dimH s := by
+    rw [← Real.dimH_of_nonempty_interior himage]
+    exact (lipschitzWith_distanceCoordinates p a).lipschitzOnWith.dimH_image_le
+  simpa only [hfin] using hle
 
 theorem card_le_of_distanceCoordinates_image_contains_ball
     (p : ℝ≥0∞) [Fact (1 ≤ p)] (a : ι → X) {s : Set X}

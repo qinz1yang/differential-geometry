@@ -8,10 +8,17 @@ Modified from PolygonalPolyhedron.lean at e3c7230fe78d7b056a415d9ecae6f77887046b
 use local PrePolygon/inside/outside and a private canonical Mathlib adapter;
 remove the duplicate upstream polygonal Jordan dependency. See MODIFICATIONS.md.
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
-import DifferentialGeometry.External.Schoenflies.PrePolygonSep
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
+public import DifferentialGeometry.External.Schoenflies.PrePolygonSep
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.Convex.StrictConvexBetween
+
+@[expose] public section
 
 /-! Pre Polygon Triangulation. -/
 
@@ -264,7 +271,7 @@ private theorem closedRegion_subset_arrangementMesh_support :
   rw [P.arrangementMesh_support]
   exact P.closedRegion_subset_enclosingMesh_support
 
-private def arrangementTriangleCarrier (t : Finset P.arrangementMesh.Vertex) : Set Plane :=
+private noncomputable def arrangementTriangleCarrier (t : Finset P.arrangementMesh.Vertex) : Set Plane :=
   convexHull ℝ (P.arrangementMesh.position '' (t : Set _))
 
 private theorem convex_arrangementTriangleCarrier (t : Finset P.arrangementMesh.Vertex) :

@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.Geometry.Riemannian.Topology
-open DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff
+open DifferentialGeometry.Topology.Covering
+open DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open scoped _root_.Manifold ContDiff
 
 section UniversalCoverLift
 
@@ -31,13 +35,13 @@ theorem curvDerivNorm_liftedMetric
       localPullMetric g UniversalCover.proj hf := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [localPullMetric_inner, (UniversalCover.hasMFDerivAt_proj (I := I) y).mfderiv]
+    rw [localPullMetric_inner, (UniversalCover.proj_hasMFDerivAt_id (I := I) y).mfderiv]
     rfl
   rw [hmetric]
   exact curvDerivNorm_localPullMetric g UniversalCover.proj hf m x'
 
 end UniversalCoverLift
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric
 
 end

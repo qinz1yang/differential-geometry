@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import Mathlib.Algebra.Homology.HomologySequence
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+
+@[expose] public section
 
 /-! # Actual relative integral singular chains and the homology sequence
 

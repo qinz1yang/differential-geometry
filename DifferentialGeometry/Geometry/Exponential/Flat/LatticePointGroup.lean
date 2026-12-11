@@ -1,14 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.PlaneIsometry
-import Mathlib.Data.Set.Finite.Powerset
+module
 
-/-!
-# Finite point groups of full Euclidean lattices
+public import Mathlib.Data.Set.Finite.Powerset
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
 
-The image of each basis vector under a lattice-preserving linear isometry lies in a bounded
-finite subset of the actual integer lattice. Evaluation on the basis determines the isometry,
-so the whole collection is finite. This result accepts an actual full basis; it does not prove
-that the translation subgroup of a cocompact Euclidean deck group spans the ambient space.
--/
+public section
 
 set_option autoImplicit false
 
@@ -16,7 +13,7 @@ noncomputable section
 
 open Set Module Submodule
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V] [instFD : FiniteDimensional ℝ V]
@@ -53,4 +50,4 @@ theorem finite_standard_three_pointGroup :
         (Submodule.span ℤ (Set.range (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis))} :=
   finite_lattice_pointGroup (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

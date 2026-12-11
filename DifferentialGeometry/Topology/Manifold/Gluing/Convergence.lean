@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.Gluing.EventualAgreement
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
-import DifferentialGeometry.Topology.Maps.OpenCoordinateAgreement
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
+public import DifferentialGeometry.Topology.Manifold.Gluing.EventualAgreement
+public import DifferentialGeometry.Topology.Maps.OpenCoordinateAgreement
+
+public section
 
 section
 
@@ -8,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Topology.Manifold.Gluing
 
 variable {ι Q E G H : Type*}
   [TopologicalSpace Q] [LocallyCompactSpace Q] [RegularSpace Q]
@@ -30,7 +34,7 @@ theorem exists_contMDiffOn_mapCInfConvergenceOnCompacts_of_open_coordinate_cover
     (c : ι → ∀ k, M k → E) (T : ι → ∀ k, Set (M k))
     (hsmooth : ∀ a, ∀ᶠ k in atTop,
       ContMDiffOn (modelWithCornersSelf ℝ E) J ∞ (f a k) (W a))
-    (hconv : ∀ a, MapCInfConvergenceOnCompacts (W a)
+    (hconv : ∀ a, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (W a)
       (fun k z => c a.1 k (f a k z)) id)
     (hmem : ∀ a (K : Set E), IsCompact K → K ⊆ W a →
       ∀ᶠ k in atTop, MapsTo (f a k) K (T a.1 k))
@@ -45,7 +49,7 @@ theorem exists_contMDiffOn_mapCInfConvergenceOnCompacts_of_open_coordinate_cover
     ∃ F : ∀ k, Q → M k,
       (∀ k, ContMDiffOn (modelWithCornersSelf ℝ E) J ∞ (F k) V) ∧
       (∀ᶠ k in atTop, F k (inc a₀.1 a₀.2) = b k) ∧
-      (∀ i, MapCInfConvergenceOnCompacts (Subtype.val '' ((inc i) ⁻¹' (V : Set Q)))
+      (∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (Subtype.val '' ((inc i) ⁻¹' (V : Set Q)))
         (fun k z => @dite E (z ∈ U) (Classical.propDecidable _)
           (fun hz => c i k (F k (inc i ⟨z, hz⟩))) (fun _ => 0)) id) ∧
       (∀ i (K : Set E), IsCompact K →
@@ -62,7 +66,7 @@ theorem exists_contMDiffOn_mapCInfConvergenceOnCompacts_of_open_coordinate_cover
     filter_upwards [hFagree a₀ _ isCompact_singleton hsingle, hanchor] with k hk ha
     exact (hk (mem_singleton _)).trans ((hinj a₀.1).extend_apply _ _ a₀.2 |>.trans ha)
   · intro i
-    exact MapCInfConvergenceOnCompacts.of_compact_agreement_in_open_coordinates
+    exact Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.of_compact_agreement_in_open_coordinates
       U (inc i) (hinj i) (hinc i).contMDiff.continuous V V.isOpen
       (fun a => W (i, a)) (fun a => hW (i, a)) (fun a => hcenter (i, a))
       (fun a => f (i, a)) b (c i) F id (fun a => hconv (i, a))
@@ -74,7 +78,7 @@ theorem exists_contMDiffOn_mapCInfConvergenceOnCompacts_of_open_coordinate_cover
       (fun a => f (i, a)) b F (T i) (fun a => hmem (i, a))
       (fun a => hFagree (i, a)) K hK hKD
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Topology.Manifold.Gluing
 
 end
 

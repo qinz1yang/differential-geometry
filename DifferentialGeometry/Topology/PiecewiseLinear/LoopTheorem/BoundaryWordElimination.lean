@@ -3,22 +3,26 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Tactic.Group
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
+module
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordElimination
+public import Mathlib.Tactic.Group
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
+
+public section
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem
 
 variable {G : Type*} [Group G]
 
 theorem boundaryWord_caseThree (σ τ ν φ : G) :
     σ * τ * ν * φ =
       σ * ν⁻¹ * ((σ * φ)⁻¹ * (σ * φ * ν * τ * (σ * ν⁻¹)⁻¹) * (σ * φ)) := by
-  group
+  simp only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left]
 
 theorem boundaryWord_caseFour (σ τ ν φ : G) :
     σ * τ * ν * φ =
       σ * ν * (φ⁻¹ * ((σ * τ⁻¹ * ν * φ⁻¹)⁻¹ * (σ * ν)) * φ) := by
-  group
+  simp only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left, inv_mul_cancel_left]
 
 theorem boundaryWord_mem_of_caseThree_mem {N : Subgroup G} [N.Normal] {σ τ ν φ : G}
     (h₁ : σ * ν⁻¹ ∈ N) (h₂ : σ * φ * ν * τ ∈ N) : σ * τ * ν * φ ∈ N := by
@@ -32,13 +36,13 @@ theorem boundaryWord_mem_of_caseFour_mem {N : Subgroup G} [N.Normal] {σ τ ν �
 
 theorem boundaryWord_mem_normalClosure_caseThree (σ τ ν φ : G) :
     σ * τ * ν * φ ∈ Subgroup.normalClosure {σ * ν⁻¹, σ * φ * ν * τ} :=
-  boundaryWord_mem_of_caseThree_mem (Subgroup.subset_normalClosure (by simp))
-    (Subgroup.subset_normalClosure (by simp))
+  boundaryWord_mem_of_caseThree_mem (Subgroup.subset_normalClosure (Set.mem_insert_iff.mpr (Or.inl rfl)))
+    (Subgroup.subset_normalClosure (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))))
 
 theorem boundaryWord_mem_normalClosure_caseFour (σ τ ν φ : G) :
     σ * τ * ν * φ ∈ Subgroup.normalClosure {σ * ν, σ * τ⁻¹ * ν * φ⁻¹} :=
-  boundaryWord_mem_of_caseFour_mem (Subgroup.subset_normalClosure (by simp))
-    (Subgroup.subset_normalClosure (by simp))
+  boundaryWord_mem_of_caseFour_mem (Subgroup.subset_normalClosure (Set.mem_insert_iff.mpr (Or.inl rfl)))
+    (Subgroup.subset_normalClosure (Set.mem_insert_iff.mpr (Or.inr (Set.mem_singleton_iff.mpr rfl))))
 
 theorem notMem_or_notMem_of_caseThree {N : Subgroup G} [N.Normal] {σ τ ν φ : G}
     (h : σ * τ * ν * φ ∉ N) : σ * ν⁻¹ ∉ N ∨ σ * φ * ν * τ ∉ N := by
@@ -113,4 +117,4 @@ theorem exists_descends_and_not_conjugacyClassMeets {α : Type*} {N : Subgroup G
     (fun hm => hw ((hmk w).mpr hm))
   exact ⟨c, hc, fun hmeet => hcn ((hmk (word c)).mp hmeet)⟩
 
-end DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordElimination
+end DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem

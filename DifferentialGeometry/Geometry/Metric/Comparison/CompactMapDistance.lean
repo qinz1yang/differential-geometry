@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PathLength
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Topology.EMetricSpace.Convergence
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Compactness.LocallyCompact
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Topology.EMetricSpace.Convergence
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open Bundle Manifold
 open scoped Manifold ContDiff ENNReal
@@ -31,7 +35,6 @@ private theorem le_of_tendsto_of_eventually_le_mul
       (Or.inl (by simp : (1 : ℝ≥0∞) ≠ 0))
   have hev : ∀ᶠ L : ℝ in 𝓝[>] 1, 1 < L := self_mem_nhdsWithin
   exact ge_of_tendsto hlim (hev.mono fun L h => hL L h)
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -282,16 +285,15 @@ theorem tendsto_dist_of_compact_map_distance_convergence
       filter_upwards [hbound C hC] with n hn
       exact hn.trans_lt hCb
 
-
 end CompactDistanceLimit
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Comparison
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Comparison
 
 open Bundle Manifold Filter MeasureTheory Set
 open scoped Manifold ContDiff ENNReal _root_.Topology
@@ -354,4 +356,4 @@ theorem eventually_riemannianEDist_map_lt
     _ = ENNReal.ofReal (L * s) := (ENNReal.ofReal_mul hLpos.le).symm
     _ < ENNReal.ofReal r := (ENNReal.ofReal_lt_ofReal_iff hr).mpr hLs
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Comparison

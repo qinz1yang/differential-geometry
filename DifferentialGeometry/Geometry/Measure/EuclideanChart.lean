@@ -1,11 +1,30 @@
-import DifferentialGeometry.Geometry.Measure.ChartVolume
-import DifferentialGeometry.Geometry.Metric.EuclideanChart
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.ChartVolume
+public import DifferentialGeometry.Geometry.Metric.EuclideanChart
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter DifferentialGeometry
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric
 open scoped Manifold Topology ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Measure
 
@@ -13,14 +32,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpaceEuclideanChart : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def euclideanChartHaar (g : SmoothRiemannianMetric I M) (p : M) :
     MeasureTheory.Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-  (modelHaar (E := E)).map (metricChartEuclideanEquiv g p)
+  (Analysis.Integration.Measure.Chart.modelHaar (E := E)).map (metricChartEuclideanEquiv g p)
 
 instance euclideanChartHaar_isAddHaarMeasure (g : SmoothRiemannianMetric I M) (p : M) :
     (euclideanChartHaar g p).IsAddHaarMeasure :=
@@ -40,7 +59,7 @@ theorem ae_euclideanChart_symm_of_riemannianVolumeMeasure
     intro y hy
     simpa only [A, ContinuousLinearEquiv.symm_apply_apply] using hs (A y) hy
   have hraw := ae_restrict_of_ae_restrict_of_subset hsub
-    (ae_extChartAt_symm_of_riemannianVolumeMeasure g p hP)
+    (Analysis.Integration.Chart.Measure.ae_extChartAt_symm_of_riemannianVolumeMeasure g p hP)
   simpa only [A, ContinuousLinearEquiv.symm_apply_apply] using hraw
 
 variable {F H' N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

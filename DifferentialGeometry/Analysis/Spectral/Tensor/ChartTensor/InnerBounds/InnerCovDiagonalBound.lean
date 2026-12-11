@@ -1,28 +1,29 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.InverseGramLowerBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
-open DifferentialGeometry.TensorMetric
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Manifold.InverseGramBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner
   (tensorInnerPointwise
     tensorInnerPointwise_nonneg)
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
+section
 
-noncomputable section
-
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -38,6 +39,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInner_on_compact
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {K_M : Set M} (hK_M_compact : IsCompact K_M)
@@ -49,15 +51,15 @@ theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInne
         ∑ i : Fin (Module.finrank ℝ E),
             tensorInnerPointwise (I := I) (M := M) g r s b
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))) ≤
-          C * tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))) ≤
+          C * Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
   classical
   obtain ⟨c, hc_pos, hc_bound⟩ :=
-    exists_chartInvGramMatrix_quadForm_lower_bound_on_compact
+    Calculus.Manifold.exists_chartInvGramMatrix_quadForm_lower_bound_on_compact
       (I := I) (M := M) g α hK_M_compact hK_M_sub_baseSet
   refine ⟨c⁻¹, inv_nonneg.mpr hc_pos.le, ?_⟩
   intro S b hb
@@ -66,11 +68,11 @@ theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInne
     chartInvGramMatrix (I := I) g α b with hA_def
   have hA_herm : A.IsHermitian := by
     rw [hA_def]; unfold chartInvGramMatrix
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α b).inv
+    exact (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_isHermitian (I := I) g α b).inv
   set cov : Fin n → TensorRSModel r s ℝ E := fun i =>
     TensorRSSpace.toModel
-      (tensorCovDerivAt (I := I) (M := M) g r s S b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)) with hcov_def
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)) with hcov_def
   set U : Matrix (Fin n) (Fin n) ℝ :=
     (hA_herm.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ) with hU_def
   set μ : Fin n → ℝ := hA_herm.eigenvalues with hμ_def
@@ -176,10 +178,10 @@ theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInne
         ∑ i : Fin n, ∑ j : Fin n, U i k * U j k * tip (cov i) (cov j) := by
     intro k
     rw [hw_def, htip_def,
-        tensorInnerPointwise_sum_left (I := I) (M := M) g r s b
+        Variational.tensorInnerPointwise_sum_left (I := I) (M := M) g r s b
           Finset.univ cov (fun i => U i k) _]
     refine Finset.sum_congr rfl ?_; intro i _
-    rw [tensorInnerPointwise_sum_right (I := I) (M := M) g r s b
+    rw [Variational.tensorInnerPointwise_sum_right (I := I) (M := M) g r s b
           Finset.univ _ cov (fun j => U j k), Finset.mul_sum]
     refine Finset.sum_congr rfl ?_; intro j _; ring
   have hquad_eq : ∑ i : Fin n, ∑ j : Fin n,
@@ -251,17 +253,18 @@ theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInne
     hK_M_sub_baseSet hb
   have hcov_quad_eq :
       ∑ i : Fin n, ∑ j : Fin n, A i j * tip (cov i) (cov j) =
-        tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
-    rw [← chartTensorCovDerivPointwiseInner_eq_tensorCovDerivPointwiseInner
+        Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b := by
+    rw [← Variational.chartTensorCovDerivPointwiseInner_eq_tensorCovDerivPointwiseInner
       (I := I) (M := M) g α r s S S hb_baseSet]
     rw [htip_def]
-    unfold chartTensorCovDerivPointwiseInner
+    unfold Variational.chartTensorCovDerivPointwiseInner
     rw [hA_def, hcov_def]
     unfold DifferentialGeometry.Geometry.Operator.chartInvGramMatrix
     rfl
   rw [hdiag_eq, ← hcov_quad_eq, hquad_eq]
   exact hsum_bound
 
+omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInner_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
@@ -272,20 +275,20 @@ theorem exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInne
         ∑ i : Fin (Module.finrank ℝ E),
             tensorInnerPointwise (I := I) (M := M) g r s b
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b)))
               (TensorRSSpace.toModel
-                (tensorCovDerivAt (I := I) (M := M) g r s S b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))) ≤
-          C * tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b :=
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.tensorCovDerivAt (I := I) (M := M) g r s S b
+                  (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i b))) ≤
+          C * Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S b :=
   exists_sum_tensorInner_cov_chartBasis_diagonal_le_const_mul_covDerivInner_on_compact
     (I := I) (M := M) g r s α
     (pouTsupport_isCompact (I := I) (M := M) α)
     (pouTsupport_subset_baseSet (I := I) (M := M) α)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds
 
 end

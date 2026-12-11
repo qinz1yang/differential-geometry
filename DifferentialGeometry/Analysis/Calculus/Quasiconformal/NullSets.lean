@@ -2,17 +2,21 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.AbsoluteContinuityOnLines
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.DirectionalEnergy
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.AbsoluteContinuityOnLines
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.DirectionalEnergy
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Metric MeasureTheory MeasureTheory.Measure
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.QuasiconformalNull
+namespace DifferentialGeometry.Analysis.Calculus.Quasiconformal
 
-open MetricDifferentiability QuasiconformalACL CurveAbsoluteContinuity DirectionalEnergy
+open MetricDifferentiability DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous DirectionalEnergy
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
@@ -75,7 +79,7 @@ theorem image_closedBall_subset_endpoint_ball
     change dist y (z, t) ≤ r at hy
     rw [hd, pow_one]
     linarith
-  have hb := radius_comparison_pow_two hH hf 1 (w, t - r / 2) y (w, t + r / 2) hy'
+  have hb := dist_le_mul_dist_of_dist_le_two_pow_mul hH hf 1 (w, t - r / 2) y (w, t + r / 2) hy'
   simpa only [mem_closedBall, pow_one, dist_comm (f (w, t + r / 2))] using hb
 
 omit [Nontrivial V] in
@@ -238,7 +242,7 @@ theorem imageMeasure_absolutelyContinuous (ρ : Measure V) [IsAddHaarMeasure ρ]
     imageMeasure (ρ.prod volume) f ≪ ρ.prod volume := by
   obtain ⟨H, hH, hcomp⟩ := hf
   exact (Measure.absolutelyContinuous_of_le (imageMeasure_le_energy ρ f hH hcomp)).trans
-    ((energyMeasure_absolutelyContinuous (ρ.prod volume) f vertical).smul_left _)
+    ((show energyMeasure (ρ.prod volume) f vertical ≪ (ρ.prod volume) from withDensity_absolutelyContinuous (ρ.prod volume) (density f vertical)).smul_left _)
 
 theorem image_null (ρ : Measure V) [IsAddHaarMeasure ρ]
     (f : (V × ℝ) ≃ₜ (V × ℝ)) (hf : HasGlobalDistortion f)
@@ -279,15 +283,15 @@ theorem image_null_in_linear_coordinates
   rw [he]
   exact hnull
 
-end DifferentialGeometry.QuasiconformalNull
+end DifferentialGeometry.Analysis.Calculus.Quasiconformal
 
-namespace DifferentialGeometry.MetricDifferentiability
+namespace DifferentialGeometry.Analysis.Calculus.Quasiconformal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-theorem HasGlobalDistortion.image_null (μ : Measure E) [IsAddHaarMeasure μ]
-    (f : E ≃ₜ E) (hf : HasGlobalDistortion f) (hdim : 2 ≤ Module.finrank ℝ E)
+theorem _root_.DifferentialGeometry.MetricDifferentiability.HasGlobalDistortion.image_null (μ : Measure E) [IsAddHaarMeasure μ]
+    (f : E ≃ₜ E) (hf : MetricDifferentiability.HasGlobalDistortion f) (hdim : 2 ≤ Module.finrank ℝ E)
     {s : Set E} (hs : μ s = 0) : μ (f '' s) = 0 := by
   obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero
     (by omega : Module.finrank ℝ E ≠ 0)
@@ -298,24 +302,24 @@ theorem HasGlobalDistortion.image_null (μ : Measure E) [IsAddHaarMeasure μ]
   have P' : ((Fin k → ℝ) × ℝ) ≃L[ℝ] (Fin (Module.finrank ℝ E) → ℝ) :=
     hk.symm ▸ P
   let e := P'.trans (Module.finBasis ℝ E).equivFunL.symm
-  exact QuasiconformalNull.image_null_in_linear_coordinates volume μ e f hf hs
+  exact Quasiconformal.image_null_in_linear_coordinates volume μ e f hf hs
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem quasiMeasurePreserving_symm_of_image_null (μ : Measure E) (f : E ≃ₜ E)
     (hN : ∀ s : Set E, μ s = 0 → μ (f '' s) = 0) :
-    QuasiMeasurePreserving f.symm μ μ where
-  measurable := f.symm.continuous.measurable
-  absolutelyContinuous := Measure.AbsolutelyContinuous.mk fun s hs hnull => by
-    rw [Measure.map_apply f.symm.continuous.measurable hs]
-    have he : f.symm ⁻¹' s = f '' s := by
-      ext x
-      constructor
-      · intro hx
-        exact ⟨f.symm x, hx, f.apply_symm_apply x⟩
-      · rintro ⟨y, hy, rfl⟩
-        simpa using hy
-    rw [he]
-    exact hN s hnull
+    Measurable f.symm ∧ QuasiMeasurePreserving f.symm μ μ := by
+  refine ⟨f.symm.continuous.measurable, f.symm.continuous.measurable.aemeasurable,
+    Measure.AbsolutelyContinuous.mk fun s hs hnull => ?_⟩
+  rw [Measure.map_apply f.symm.continuous.measurable hs]
+  have he : f.symm ⁻¹' s = f '' s := by
+    ext x
+    constructor
+    · intro hx
+      exact ⟨f.symm x, hx, f.apply_symm_apply x⟩
+    · rintro ⟨y, hy, rfl⟩
+      simpa using hy
+  rw [he]
+  exact hN s hnull
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem ae_inverse_fderiv_comp (μ : Measure E) (f : E ≃ₜ E)
@@ -335,4 +339,4 @@ theorem ae_inverse_fderiv_comp (μ : Measure E) (f : E ≃ₜ E)
     have hd := hx'.comp (f x) hy.hasFDerivAt
     simpa only [Function.comp_def, Homeomorph.apply_symm_apply, hid] using hd.fderiv.symm
 
-end DifferentialGeometry.MetricDifferentiability
+end DifferentialGeometry.Analysis.Calculus.Quasiconformal

@@ -2,18 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.StabilizerCompactness
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.StabilizerCompactness
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Defs
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 namespace DifferentialGeometry.ContinuousAction
 
 open DifferentialGeometry.Hyperbolic
 open DifferentialGeometry.Hyperbolic.HUpper
-open DifferentialGeometry.HyperbolicAction
-open DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary
-open DifferentialGeometry.StabilizerCompact
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 open Matrix
 open scoped Topology
 
@@ -78,7 +84,7 @@ theorem continuousAt_actH (x₀ : HUpper n) (A₀ : LorGrp n) :
     rw [hsign A hA] at h
     exact h
   have hFcont : Continuous F :=
-    (continuous_lorB_pair.comp (hcont.prodMk continuous_const)).neg
+    (DifferentialGeometry.ContinuousAction.continuous_lorB_pair.comp (hcont.prodMk continuous_const)).neg
   have hF0 : F A₀ = 1 := by
     change - lorB (matOf A₀ *ᵥ x₀.val) (matOf A₀ *ᵥ x₀.val) = 1
     rw [lorB_matOf_mulVec]
@@ -126,7 +132,7 @@ theorem continuous_actH :
         dist_triangle _ _ _
     _ = dist p.2 x₀ + dist (actH p.1 x₀) (actH A₀ x₀) := by
         rw [show dist (actH p.1 p.2) (actH p.1 x₀) = dist (p.1 • p.2) (p.1 • x₀) from rfl]
-        rw [dist_smul]
+        rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.dist_smul]
     _ < ε / 2 + ε / 2 := add_lt_add hp2 hp1
     _ = ε := by ring
 

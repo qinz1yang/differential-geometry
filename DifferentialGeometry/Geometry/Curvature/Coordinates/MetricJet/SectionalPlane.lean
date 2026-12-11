@@ -1,15 +1,22 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientSectional
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.KoszulIdentification
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPlane
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open scoped Topology
-open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 theorem jetRiemann_swap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
     (e : Fin n → E) (p : MatJet E n) (i j k l : Fin n) :
@@ -26,8 +33,8 @@ private theorem sum_jetRiemann_swap {E : Type*} [NormedAddCommGroup E] [NormedSp
 
 theorem coefficientRm04_swap_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (x X Y Z W : E) :
-    coefficientRm04 b x Y X Z W = -coefficientRm04 b x X Y Z W := by
-  rw [coefficientRm04_eq_sum, coefficientRm04_eq_sum, Finset.sum_comm, ← Finset.sum_neg_distrib]
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x Y X Z W = -DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z W := by
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, Finset.sum_comm, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -41,10 +48,10 @@ theorem coefficientRm04_swap_left {E : Type*} [NormedAddCommGroup E] [NormedSpac
 theorem metric_compat_of_koszul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {B : E →L[ℝ] E →L[ℝ] ℝ} {D : E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ} {G : E →L[ℝ] E →L[ℝ] E}
     (hB : ∀ u v : E, B u v = B v u) (hD : ∀ w u v : E, D w u v = D w v u)
-    (hK : ∀ u v t : E, B (G u v) t = MetricKoszul.koszulCov D u v t) (w u v : E) :
+    (hK : ∀ u v t : E, B (G u v) t = Geodesic.Equation.koszulCov D u v t) (w u v : E) :
     D w u v = B (G w u) v + B u (G w v) := by
-  rw [hB u (G w v), hK w u v, hK w v u, MetricKoszul.koszul_cov_apply,
-    MetricKoszul.koszul_cov_apply, hD w v u]
+  rw [hB u (G w v), hK w u v, hK w v u, Geodesic.Equation.koszul_cov_apply,
+    Geodesic.Equation.koszul_cov_apply, hD w v u]
   ring
 
 theorem eventually_metric_compat_raisedKoszulOp {E : Type*} [NormedAddCommGroup E]
@@ -52,8 +59,8 @@ theorem eventually_metric_compat_raisedKoszulOp {E : Type*} [NormedAddCommGroup 
     {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 1 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x)) :
     ∀ᶠ y in 𝓝 x, ∀ w u v : E, fderiv ℝ b y w u v =
-      b y (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) w u) v +
-        b y u (MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y) w v) := by
+      b y (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) w u) v +
+        b y u (Geodesic.Equation.MetricSpray.raisedKoszulOp (b y) (fderiv ℝ b y) w v) := by
   have hbd : ∀ᶠ y in 𝓝 x, DifferentiableAt ℝ b y :=
     (hb.eventually (by norm_num)).mono fun y hy => hy.differentiableAt (by norm_num)
   filter_upwards [hsymm, eventually_fderiv_symm hbd hsymm,
@@ -66,7 +73,7 @@ theorem fderiv_fderiv_eq_of_koszul {E : Type*} [NormedAddCommGroup E] [NormedSpa
     (hbd : DifferentiableAt ℝ b x) (hb2 : DifferentiableAt ℝ (fderiv ℝ b) x)
     (hΓ : DifferentiableAt ℝ Γ x)
     (hK : ∀ᶠ y in 𝓝 x, ∀ u v t : E,
-      b y (Γ y u v) t = MetricKoszul.koszulCov (fderiv ℝ b y) u v t)
+      b y (Γ y u v) t = Geodesic.Equation.koszulCov (fderiv ℝ b y) u v t)
     (hsx : ∀ u v : E, b x u v = b x v u)
     (hdsx : ∀ w u v : E, fderiv ℝ b x w u v = fderiv ℝ b x w v u)
     (hd2 : ∀ m w u v : E, fderiv ℝ (fderiv ℝ b) x m w u v = fderiv ℝ (fderiv ℝ b) x m w v u)
@@ -76,21 +83,9 @@ theorem fderiv_fderiv_eq_of_koszul {E : Type*} [NormedAddCommGroup E] [NormedSpa
         fderiv ℝ b x m u (Γ x w v) + b x u (fderiv ℝ Γ x m w v) := by
   have h1 := apply_fderiv_eq_koszulCov_sub hbd hb2 hΓ hK m w u v
   have h2 := apply_fderiv_eq_koszulCov_sub hbd hb2 hΓ hK m w v u
-  rw [MetricKoszul.koszul_cov_apply] at h1 h2
+  rw [Geodesic.Equation.koszul_cov_apply] at h1 h2
   rw [hsx u (fderiv ℝ Γ x m w v), hdsx m u (Γ x w v)]
   linarith [hd2 m w v u]
-
-private theorem lower_connectionFormCurvature_fst {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) (Γ : E → E →L[ℝ] E →L[ℝ] E) (x a c d t : E) :
-    B (Geometry.Connection.connectionFormCurvature Γ x a c d) t =
-      B (fderiv ℝ Γ x a c d) t - B (fderiv ℝ Γ x c a d) t + B (Γ x a (Γ x c d)) t -
-        B (Γ x c (Γ x a d)) t := by
-  unfold Geometry.Connection.connectionFormCurvature
-  rw [map_sub B, map_add B, map_sub B,
-    _root_.sub_apply (B (fderiv ℝ Γ x a c d) - B (fderiv ℝ Γ x c a d) + B (Γ x a (Γ x c d)))
-      (B (Γ x c (Γ x a d))) t,
-    _root_.add_apply (B (fderiv ℝ Γ x a c d) - B (fderiv ℝ Γ x c a d)) (B (Γ x a (Γ x c d))) t,
-    _root_.sub_apply (B (fderiv ℝ Γ x a c d)) (B (fderiv ℝ Γ x c a d)) t]
 
 private theorem lower_connectionFormCurvature_snd {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) (Γ : E → E →L[ℝ] E →L[ℝ] E) (x a c d t : E) :
@@ -105,7 +100,7 @@ theorem apply_connectionFormCurvature_add_of_koszul {E : Type*} [NormedAddCommGr
     (hb : ContDiffAt ℝ 2 b x) (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u)
     (hΓ : DifferentiableAt ℝ Γ x)
     (hK : ∀ᶠ y in 𝓝 x, ∀ u v t : E,
-      b y (Γ y u v) t = MetricKoszul.koszulCov (fderiv ℝ b y) u v t)
+      b y (Γ y u v) t = Geodesic.Equation.koszulCov (fderiv ℝ b y) u v t)
     (X Y Z W : E) :
     b x (Geometry.Connection.connectionFormCurvature Γ x X Y Z) W +
       b x Z (Geometry.Connection.connectionFormCurvature Γ x X Y W) = 0 := by
@@ -121,7 +116,7 @@ theorem apply_connectionFormCurvature_add_of_koszul {E : Type*} [NormedAddCommGr
     (fderiv_fderiv_symm hbd hb2 hsymm)
   have hS : fderiv ℝ (fderiv ℝ b) x X Y Z W = fderiv ℝ (fderiv ℝ b) x Y X Z W :=
     DFunLike.congr_fun (DFunLike.congr_fun ((hb.isSymmSndFDerivAt (by norm_num)).eq X Y) Z) W
-  rw [lower_connectionFormCurvature_fst, lower_connectionFormCurvature_snd]
+  rw [connectionFormCurvature_apply_eq, lower_connectionFormCurvature_snd]
   linarith [hdc X Y Z W, hdc Y X Z W, hS, hc X (Γ x Y Z) W, hc X Z (Γ x Y W),
     hc Y (Γ x X Z) W, hc Y Z (Γ x X W)]
 
@@ -129,7 +124,7 @@ theorem coefficientRm04_swap_right {E : Type*} [NormedAddCommGroup E] [NormedSpa
     [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x))
     (X Y Z W : E) :
-    coefficientRm04 b x X Y W Z = -coefficientRm04 b x X Y Z W := by
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y W Z = -DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z W := by
   let _ : ContinuousDualEquiv E := IsCoercive.continuousDualEquivOfFiniteDimensional
   have hsx : ∀ u v : E, b x u v = b x v u := hsymm.self_of_nhds
   have h := apply_connectionFormCurvature_add_of_koszul hb hsymm
@@ -154,9 +149,9 @@ private theorem sum4_add_mul {n : ℕ} (f g : Fin n → Fin n → Fin n → Fin 
 
 private theorem coefficientRm04_combo_fst {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E) (a c : ℝ) (p q Y Z W : E) :
-    coefficientRm04 b x (a • p + c • q) Y Z W =
-      a * coefficientRm04 b x p Y Z W + c * coefficientRm04 b x q Y Z W := by
-  rw [coefficientRm04_eq_sum, coefficientRm04_eq_sum, coefficientRm04_eq_sum, ← sum4_add_mul]
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x (a • p + c • q) Y Z W =
+      a * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x p Y Z W + c * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x q Y Z W := by
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, ← sum4_add_mul]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
   rw [repr_add_smul]
@@ -164,9 +159,9 @@ private theorem coefficientRm04_combo_fst {E : Type*} [NormedAddCommGroup E] [No
 
 private theorem coefficientRm04_combo_snd {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E) (a c : ℝ) (p q X Z W : E) :
-    coefficientRm04 b x X (a • p + c • q) Z W =
-      a * coefficientRm04 b x X p Z W + c * coefficientRm04 b x X q Z W := by
-  rw [coefficientRm04_eq_sum, coefficientRm04_eq_sum, coefficientRm04_eq_sum, ← sum4_add_mul]
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X (a • p + c • q) Z W =
+      a * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X p Z W + c * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X q Z W := by
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, ← sum4_add_mul]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
   rw [repr_add_smul]
@@ -174,9 +169,9 @@ private theorem coefficientRm04_combo_snd {E : Type*} [NormedAddCommGroup E] [No
 
 private theorem coefficientRm04_combo_thd {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E) (a c : ℝ) (p q X Y W : E) :
-    coefficientRm04 b x X Y (a • p + c • q) W =
-      a * coefficientRm04 b x X Y p W + c * coefficientRm04 b x X Y q W := by
-  rw [coefficientRm04_eq_sum, coefficientRm04_eq_sum, coefficientRm04_eq_sum, ← sum4_add_mul]
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y (a • p + c • q) W =
+      a * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y p W + c * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y q W := by
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, ← sum4_add_mul]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
   rw [repr_add_smul]
@@ -184,46 +179,21 @@ private theorem coefficientRm04_combo_thd {E : Type*} [NormedAddCommGroup E] [No
 
 private theorem coefficientRm04_combo_fth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (b : E → E →L[ℝ] E →L[ℝ] ℝ) (x : E) (a c : ℝ) (p q X Y Z : E) :
-    coefficientRm04 b x X Y Z (a • p + c • q) =
-      a * coefficientRm04 b x X Y Z p + c * coefficientRm04 b x X Y Z q := by
-  rw [coefficientRm04_eq_sum, coefficientRm04_eq_sum, coefficientRm04_eq_sum, ← sum4_add_mul]
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z (a • p + c • q) =
+      a * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z p + c * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x X Y Z q := by
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04_eq_sum, ← sum4_add_mul]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
   rw [repr_add_smul]
-  ring
-
-private theorem sq_det_of_antisymm {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (N : E → E → E → E → ℝ)
-    (h1 : ∀ (a c : ℝ) (p q Y Z W : E), N (a • p + c • q) Y Z W = a * N p Y Z W + c * N q Y Z W)
-    (h2 : ∀ (a c : ℝ) (p q X Z W : E), N X (a • p + c • q) Z W = a * N X p Z W + c * N X q Z W)
-    (h3 : ∀ (a c : ℝ) (p q X Y W : E), N X Y (a • p + c • q) W = a * N X Y p W + c * N X Y q W)
-    (h4 : ∀ (a c : ℝ) (p q X Y Z : E), N X Y Z (a • p + c • q) = a * N X Y Z p + c * N X Y Z q)
-    (hA : ∀ X Y Z W : E, N Y X Z W = -N X Y Z W) (hB : ∀ X Y Z W : E, N X Y W Z = -N X Y Z W)
-    (α β γ δ : ℝ) (v u : E) :
-    N (α • v + β • u) (γ • v + δ • u) (γ • v + δ • u) (α • v + β • u) =
-      (α * δ - β * γ) ^ 2 * N v u u v := by
-  have s1 : ∀ Z W : E,
-      N (α • v + β • u) (γ • v + δ • u) Z W = (α * δ - β * γ) * N v u Z W := by
-    intro Z W
-    have hvv : N v v Z W = 0 := by linarith [hA v v Z W]
-    have huu : N u u Z W = 0 := by linarith [hA u u Z W]
-    rw [h1, h2, h2, hvv, huu, hA v u Z W]
-    ring
-  have s2 : N v u (γ • v + δ • u) (α • v + β • u) = (α * δ - β * γ) * N v u u v := by
-    have hvv : N v u v v = 0 := by linarith [hB v u v v]
-    have huu : N v u u u = 0 := by linarith [hB v u u u]
-    rw [h3, h4, h4, hvv, huu, hB v u u v]
-    ring
-  rw [s1, s2]
   ring
 
 theorem coefficientRm04_change_of_basis {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
     (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b x))
     (α β γ δ : ℝ) (v u : E) :
-    coefficientRm04 b x (α • v + β • u) (γ • v + δ • u) (γ • v + δ • u) (α • v + β • u) =
-      (α * δ - β * γ) ^ 2 * coefficientRm04 b x v u u v :=
-  sq_det_of_antisymm (coefficientRm04 b x) (coefficientRm04_combo_fst b x)
+    DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x (α • v + β • u) (γ • v + δ • u) (γ • v + δ • u) (α • v + β • u) =
+      (α * δ - β * γ) ^ 2 * DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x v u u v :=
+  DifferentialGeometry.Geometry.Curvature.sq_det_of_antisymm (DifferentialGeometry.Geometry.Metric.Convergence.Curvature.coefficientRm04 b x) (coefficientRm04_combo_fst b x)
     (coefficientRm04_combo_snd b x) (coefficientRm04_combo_thd b x)
     (coefficientRm04_combo_fth b x) (coefficientRm04_swap_left b x)
     (coefficientRm04_swap_right hb hsymm hco) α β γ δ v u
@@ -280,4 +250,4 @@ theorem coefficientSectional_eq_of_span_eq {E : Type*}
     coefficientRm04_change_of_basis hb hsymm hco, bilin_gram_change_of_basis hsx]
   exact mul_div_mul_left _ _ hD
 
-end DifferentialGeometry.Analysis
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet

@@ -1,11 +1,21 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
-import DifferentialGeometry.Bundle.TangentCoordChange
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.Normed
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Bundle.TangentCoordChange
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Topology.MetricSpace.CompactUniformity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,10 +24,8 @@ noncomputable section
 open Filter Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Operator.Family.Gram
 
-open Analysis.Parabolic.TensorSpectral
-open Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
@@ -26,29 +34,29 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M]
 
-noncomputable def chartGramOp {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
+noncomputable def chartGramOp {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
     (p : Real × E) : E →L[Real] E :=
   IsCoercive.gramCLM (F := E)
-    (DifferentialGeometry.Tensor.Coordinates.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
+    (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
     ((extChartAt I alpha).symm p.2))
 
-theorem chartGramOp_inner {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
+theorem chartGramOp_inner {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
     (p : Real × E) (v w : E) :
     inner Real (chartGramOp (I := I) G alpha p v) w =
       (G.metric p.1).inner ((extChartAt I alpha).symm p.2)
-        (Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
           (I := I) (M := M) alpha ((extChartAt I alpha).symm p.2) v)
-        (Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+        (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
           (I := I) (M := M) alpha ((extChartAt I alpha).symm p.2) w) := by
   rw [chartGramOp, IsCoercive.gramCLM_apply,
     InnerProductSpace.continuousLinearMapOfBilin_apply]
-  exact DifferentialGeometry.Tensor.Coordinates.chartGramBilin_eq_innerJinv (I := I) (M := M)
+  exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramBilin_eq_innerJinv (I := I) (M := M)
     (G.metric p.1) alpha ((extChartAt I alpha).symm p.2) v w
 
-theorem chartGramOp_change {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) {p q x : M}
+theorem chartGramOp_change {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) {p q x : M}
     (hp : x ∈ (extChartAt I p).source) (hq : x ∈ (extChartAt I q).source)
     (t : Real) (v w : E) :
     inner Real (chartGramOp (I := I) G p (t, extChartAt I p x) v) w =
@@ -58,11 +66,11 @@ theorem chartGramOp_change {D : RealTimeInterval}
         (tangentCoordChange I p q x w) := by
   rw [chartGramOp_inner, chartGramOp_inner,
     (extChartAt I p).left_inv hp, (extChartAt I q).left_inv hq]
-  simp only [Tensor.Tensor0SRiemannian.chartJinv_apply,
+  simp only [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.chartJinv_apply,
     symmL_coordChange hp hq]
 
-theorem chartGramOp_self {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
+theorem chartGramOp_self {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
     (p : Real × E) : IsSelfAdjoint (chartGramOp (I := I) G alpha p) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
   intro v w
@@ -73,12 +81,12 @@ theorem chartGramOp_self {D : RealTimeInterval}
     chartGramOp_inner]
   exact (G.metric p.1).symm ((extChartAt I alpha).symm p.2) _ _
 
-theorem chartGramOp_nonneg {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
+theorem chartGramOp_nonneg {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
     (p : Real × E) (v : E) :
     0 ≤ inner Real (chartGramOp (I := I) G alpha p v) v := by
   rw [chartGramOp_inner]
-  let w := Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+  let w := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
     (I := I) (M := M) alpha ((extChartAt I alpha).symm p.2) v
   change 0 ≤ (G.metric p.1).inner ((extChartAt I alpha).symm p.2) w w
   by_cases hw : w = 0
@@ -91,30 +99,30 @@ theorem chartGramOp_nonneg {D : RealTimeInterval}
       _ = (G.metric p.1).inner ((extChartAt I alpha).symm p.2) 0 0 := hzero.symm
   · exact ((G.metric p.1).pos ((extChartAt I alpha).symm p.2) w hw).le
 
-theorem continuousOn_chartGramOp {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
+theorem continuousOn_chartGramOp {D : Analysis.TimeInterval.RealTimeInterval}
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D) (alpha : M)
     {S : Set (Real × E)}
     (hentry : ∀ i j : Fin (Module.finrank Real E),
       ContinuousOn
-        (fun p : Real × E => chartGramOnE (I := I) (G.metric p.1) alpha i j p.2) S) :
+        (fun p : Real × E => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric p.1) alpha i j p.2) S) :
     ContinuousOn (chartGramOp (I := I) G alpha) S := by
   classical
   have hbilin : ContinuousOn
       (fun p : Real × E =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
+        DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartGramBilin (E := E) (I := I) (M := M) (G.metric p.1) alpha
           ((extChartAt I alpha).symm p.2)) S := by
     change ContinuousOn
       (fun p : Real × E =>
         ∑ j : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
-          chartGramOnE (I := I) (G.metric p.1) alpha j k p.2 •
-            (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E j).smulRight (DifferentialGeometry.Tensor.Coordinates.chartCoordCLM E k)) S
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (G.metric p.1) alpha j k p.2 •
+            (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E j).smulRight (DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.chartCoordCLM E k)) S
     exact continuousOn_finsetSum _ fun j _ =>
       continuousOn_finsetSum _ fun k _ => (hentry j k).smul continuousOn_const
   exact (IsCoercive.gramCLM (F := E)).continuous.comp_continuousOn hbilin
 
-theorem chartGramOp_cont {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_cont {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJ : J ⊆ D.regular) (alpha : M) {K : Set E}
     (hK : K ⊆ interior (extChartAt I alpha).target) :
     ContinuousOn (chartGramOp (I := I) G alpha) (J ×ˢ K) := by
@@ -123,9 +131,9 @@ theorem chartGramOp_cont {D : RealTimeInterval}
   exact (hG.chartGramOnE_contDiffOn hJ alpha i j).continuousOn.mono
     (prod_mono_right hK)
 
-theorem chartGramOp_uniform {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_uniform {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJc : IsCompact J)
     (alpha : M) {K : Set E} (hKchart : K ⊆ interior (extChartAt I alpha).target)
     (hKc : IsCompact K) {P idx : Type*}
@@ -157,9 +165,9 @@ theorem chartGramOp_uniform {D : RealTimeInterval}
   · exact fun p => ⟨htau p, hlimK p⟩
   · exact hpair
 
-theorem chartGramOp_bound {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_bound {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJc : IsCompact J)
     (alpha : M) {K : Set E} (hKchart : K ⊆ interior (extChartAt I alpha).target)
     (hKc : IsCompact K) :
@@ -171,9 +179,9 @@ theorem chartGramOp_bound {D : RealTimeInterval}
   change ‖chartGramOp (I := I) G alpha p‖ ≤ max C 0
   exact (hC ⟨p, hp, rfl⟩).trans (le_max_left C 0)
 
-theorem chartGramOp_lower {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+theorem chartGramOp_lower {D : Analysis.TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := M) D}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set Real} (hJreg : J ⊆ D.regular) (hJc : IsCompact J)
     (alpha : M) {K : Set E} (hKchart : K ⊆ interior (extChartAt I alpha).target)
     (hKc : IsCompact K) :
@@ -219,10 +227,10 @@ theorem chartGramOp_lower {D : RealTimeInterval}
         rw [extChartAt_source] at hsrc
         exact hsrc
       have hq₀triv :
-          Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
+          DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.chartTrivializationLinearMapSymm
               (I := I) (M := M) alpha ((extChartAt I alpha).symm q₀.1.2) q₀.2 ≠ 0 := by
         intro hz
-        have hleft := Tensor.Tensor0SRiemannian.chartJ_chartJinv
+        have hleft := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.chartJ_chartJinv
           (I := I) (M := M) alpha hq₀base q₀.2
         rw [hz, map_zero] at hleft
         exact hq₀v hleft.symm
@@ -261,4 +269,4 @@ theorem chartGramOp_lower {D : RealTimeInterval}
     subst hv
     simp
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Operator.Family.Gram

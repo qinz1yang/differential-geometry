@@ -1,24 +1,24 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq)
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature
 
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 
@@ -28,8 +28,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -75,7 +73,7 @@ private lemma sfOne_eval
         (Fin.cons u (Fin.cons w m)) =
       -Tensor0SSpace.toModel A
         (Function.update m 0
-          (riemannOp (LeviCivita (I := I) g) x u w (m 0))) := by
+          (riemannOp (leviCivitaConnection (I := I) g) x u w (m 0))) := by
   rw [slotFreeOpCc_apply]
   change Tensor0SSpace.toModel
       (curvatureOperatorOnTensorFib (I := I) (M := M) g 1 x A)
@@ -91,42 +89,42 @@ private lemma sfOne_cov_eval
     (m : Fin 1 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (covGrad (I := I) (M := M) g 1 3
+          (CovariantGradient.covGrad (I := I) (M := M) g 1 3
             (slotFreeOpCc (I := I) (M := M) g 1)).toSection x) A)
         (Fin.cons d (Fin.cons u (Fin.cons w m))) =
       -Tensor0SSpace.toModel A
         (Function.update m 0
           (nablaRiemannOp (I := I) g x d u w (m 0))) := by
-  have h := covGrad_toSection_apply_eval (I := I) (M := M) g 1 3
+  have h := CovariantGradient.covGrad_toSection_apply_eval (I := I) (M := M) g 1 3
     (slotFreeOpCc (I := I) (M := M) g 1) x A
     (Fin.cons d (Fin.cons u (Fin.cons w m)))
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (covGrad (I := I) (M := M) g 1 3
+        (CovariantGradient.covGrad (I := I) (M := M) g 1 3
           (slotFreeOpCc (I := I) (M := M) g 1)).toSection x) A)
       (Fin.cons d (Fin.cons u (Fin.cons w m))) =
     Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        tensorCovDerivAt (I := I) (M := M) g 1 3
+        CovariantGradient.tensorCovDerivAt (I := I) (M := M) g 1 3
           (slotFreeOpCc (I := I) (M := M) g 1) x d) A)
       (Fin.cons u (Fin.cons w m)) at h
   rw [h]
   change Tensor0SSpace.toModel
       (TensorRSSpace.toCLM
-        (tensorCovDerivAt (I := I) (M := M) g 1 3
+        (CovariantGradient.tensorCovDerivAt (I := I) (M := M) g 1 3
           (slotFreeOpCc (I := I) (M := M) g 1) x (show E from d)) A)
       (Fin.cons u (Fin.cons w m)) = _
-  rw [tensorCovDerivAt_def]
+  rw [CovariantGradient.tensorCovDerivAt_def]
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        TensorRSNabla.tensorRSCovariantDerivative I M 1 3
-          (LeviCivita (I := I) g)
+        TensorNabla.TensorRS.tensorRSCovariantDerivative I M 1 3
+          (leviCivitaConnection (I := I) g)
           (slotFreeOpCc (I := I) (M := M) g 1).toSection x d) A)
       (Fin.cons u (Fin.cons w m)) = _
   change Tensor0SSpace.eval
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        TensorRSNabla.tensorRSCovariantDerivative I M 1 3
-          (LeviCivita (I := I) g)
+        TensorNabla.TensorRS.tensorRSCovariantDerivative I M 1 3
+          (leviCivitaConnection (I := I) g)
           (slotFreeOpCc (I := I) (M := M) g 1).toSection x d) A)
       (Fin.cons u (Fin.cons w m)) =
     -Tensor0SSpace.eval A
@@ -143,8 +141,8 @@ private lemma sfOne_comp0_le
     (K : Fin 1 → Fin n) (J : Fin 3 → Fin n)
     {C : ℝ} (hC : 0 ≤ C)
     (hR : ∀ (v w u : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v w u)
-          (riemannOp (LeviCivita (I := I) g) x v w u) ≤
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) g) x v w u) ≤
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u) :
     |fiberNormSqComponent (I := I) (M := M) g x 1 3
         (show TensorRSSpace 1 3 I x from
@@ -183,9 +181,9 @@ private lemma sfOne_comp0_le
   rw [hunit 0, hunit 1, hm, mul_one, mul_one, mul_one] at hb
   calc
     Real.sqrt (g.inner x
-        (riemannOp (LeviCivita (I := I) g) x
+        (riemannOp (leviCivitaConnection (I := I) g) x
           (e (J 0)) (e (J 1)) (m 0))
-        (riemannOp (LeviCivita (I := I) g) x
+        (riemannOp (leviCivitaConnection (I := I) g) x
           (e (J 0)) (e (J 1)) (m 0))) ≤
         Real.sqrt (C ^ 2) := Real.sqrt_le_sqrt hb
     _ = C := Real.sqrt_sq hC
@@ -208,7 +206,7 @@ private lemma sfOne_comp1_le
           Real.sqrt (g.inner x Z Z)) :
     |fiberNormSqComponent (I := I) (M := M) g x 1 4
         (show TensorRSSpace 1 4 I x from
-          (covGrad (I := I) (M := M) g 1 3
+          (CovariantGradient.covGrad (I := I) (M := M) g 1 3
             (slotFreeOpCc (I := I) (M := M) g 1)).toSection x)
         n e K J| ≤ C := by
   let A : Tensor0SSpace 1 I x := coframeS (I := I) (M := M) g x 1 e K
@@ -220,12 +218,12 @@ private lemma sfOne_comp1_le
     fin_cases a <;> rfl
   have hcomp : fiberNormSqComponent (I := I) (M := M) g x 1 4
         (show TensorRSSpace 1 4 I x from
-          (covGrad (I := I) (M := M) g 1 3
+          (CovariantGradient.covGrad (I := I) (M := M) g 1 3
             (slotFreeOpCc (I := I) (M := M) g 1)).toSection x)
         n e K J =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (covGrad (I := I) (M := M) g 1 3
+          (CovariantGradient.covGrad (I := I) (M := M) g 1 3
             (slotFreeOpCc (I := I) (M := M) g 1)).toSection x) A)
         (fun a : Fin 4 ↦ e (J a)) := by
     unfold fiberNormSqComponent A coframeS
@@ -233,7 +231,7 @@ private lemma sfOne_comp1_le
   rw [hcomp, htuple]
   change |Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (covGrad (I := I) (M := M) g 1 3
+        (CovariantGradient.covGrad (I := I) (M := M) g 1 3
           (slotFreeOpCc (I := I) (M := M) g 1)).toSection x) A)
       (Fin.cons (e (J 0))
         (Fin.cons (e (J 1)) (Fin.cons (e (J 2)) m)))| ≤ C
@@ -253,8 +251,8 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem sfOne_riemannianFiberNormSq_zero
     (g : SmoothRiemannianMetric I M) {C : ℝ} (hC : 0 ≤ C)
     (hR : ∀ (x : M) (v w u : TangentSpace I x),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x v w u)
-          (riemannOp (LeviCivita (I := I) g) x v w u) ≤
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w u)
+          (riemannOp (leviCivitaConnection (I := I) g) x v w u) ≤
         C ^ 2 * g.inner x v v * g.inner x w w * g.inner x u u) :
     ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 1 3 x
@@ -265,7 +263,7 @@ theorem sfOne_riemannianFiberNormSq_zero
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hexpand, _hrepr⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_rs_eq_sum_componentSq_of_basis (I := I) (M := M) g 1 3 x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 1 3 x
     (show TensorRSSpace 1 3 I x from
       (slotFreeOpCc (I := I) (M := M) g 1).toSection x)
     e bse hnE hbse horth]
@@ -301,7 +299,7 @@ theorem sfOne_riemannianFiberNormSq_one
           Real.sqrt (g.inner x Z Z)) :
     ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 1 4 x
-          ((covGrad (I := I) (M := M) g 1 3
+          ((CovariantGradient.covGrad (I := I) (M := M) g 1 3
             (slotFreeOpCc (I := I) (M := M) g 1)).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ 5 * C ^ 2 := by
   classical
@@ -309,16 +307,16 @@ theorem sfOne_riemannianFiberNormSq_one
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hexpand, _hrepr⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_rs_eq_sum_componentSq_of_basis (I := I) (M := M) g 1 4 x
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g 1 4 x
     (show TensorRSSpace 1 4 I x from
-      (covGrad (I := I) (M := M) g 1 3
+      (CovariantGradient.covGrad (I := I) (M := M) g 1 3
         (slotFreeOpCc (I := I) (M := M) g 1)).toSection x)
     e bse hnE hbse horth]
   calc
     (∑ K : Fin 1 → Fin n, ∑ J : Fin 4 → Fin n,
         (fiberNormSqComponent (I := I) (M := M) g x 1 4
           (show TensorRSSpace 1 4 I x from
-            (covGrad (I := I) (M := M) g 1 3
+            (CovariantGradient.covGrad (I := I) (M := M) g 1 3
               (slotFreeOpCc (I := I) (M := M) g 1)).toSection x)
           n e K J) ^ 2) ≤
         ∑ _K : Fin 1 → Fin n, ∑ _J : Fin 4 → Fin n, C ^ 2 := by
@@ -334,6 +332,6 @@ theorem sfOne_riemannianFiberNormSq_one
       push_cast
       ring
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature
 
 end

@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import Mathlib.Topology.MetricSpace.UniformConvergence
+module
+
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
 
 noncomputable section
 
 namespace DifferentialGeometry.SmoothRiemannianMetric
 
-open scoped Manifold ContDiff Topology
-open CheegerGromovCompactness
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -86,9 +91,9 @@ theorem tendstoUniformlyOn_inner_of_isCompact
 
 end DifferentialGeometry.SmoothRiemannianMetric
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 open Set Filter
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -104,7 +109,7 @@ theorem MetricCPConvergenceOn.tendsto_inner
   intro e he
   obtain ⟨N, hN⟩ := hconv (e / (B + 1)) (by positivity)
   refine ⟨N, fun n hn => ?_⟩
-  have hd := (derivNorm_le_sup hK (Nat.zero_le p) (G n) g R hx).trans_lt (hN n hn)
+  have hd := (Convergence.CovariantDerivative.derivNorm_le_sup hK (Nat.zero_le p) (G n) g R hx).trans_lt (hN n hn)
   have hbound := metricDifference_abs_le (G n) g R x v w
   rw [Real.dist_eq]
   have hprod : metricDerivNorm 0 (G n) g R x * (B + 1) < e :=
@@ -126,22 +131,22 @@ theorem metricCPConvergenceOn_of_uniform_approximation_of_lipschitz
     {t : ℕ → A} {a : A} (ht : ∀ᶠ i in atTop, t i ∈ U) (ha : a ∈ U)
     (hlim : Tendsto t atTop (𝓝 a)) :
     MetricCPConvergenceOn K p (fun i => G i (t i)) (g a) R := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro ε hε
   obtain ⟨N, hN⟩ := hconv (ε / 3) (by positivity)
   obtain ⟨N', hN'⟩ := Metric.tendsto_atTop.mp hlim (ε / (3 * (L + 1))) (by positivity)
   obtain ⟨N'', hN''⟩ := eventually_atTop.mp ht
   refine ⟨max N (max N' N''), fun i hi => ?_⟩
   have hti := hN'' i ((le_max_right N' N'').trans ((le_max_right _ _).trans hi))
-  apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K p _ _ R (2 * ε / 3)
+  apply lt_of_le_of_lt (Convergence.Time.metricDerivNormSupOn_le_of_forall K p _ _ R (2 * ε / 3)
     (by positivity) ?_) (by linarith)
   intro q hq x hx
-  have hsmall := (derivNorm_le_sup hK hq (G i (t i)) (g (t i)) R hx).trans_lt
+  have hsmall := (Convergence.CovariantDerivative.derivNorm_le_sup hK hq (G i (t i)) (g (t i)) R hx).trans_lt
     (hN i ((le_max_left _ _).trans hi) (t i) hti)
   have hdist := (lt_div_iff₀ (by positivity : 0 < 3 * (L + 1))).mp
     (hN' i ((le_max_left N' N'').trans ((le_max_right _ _).trans hi)))
   have htime := hlip (t i) hti a ha q hq x hx
-  have htri := metricDerivNorm_triangle q (G i (t i)) (g (t i)) (g a) R x
+  have htri := Convergence.CovariantDerivative.metricDerivNorm_triangle q (G i (t i)) (g (t i)) (g a) R x
   nlinarith [dist_nonneg (x := t i) (y := a)]
 
 theorem metricCPConvergenceOn_at_terminal_times_of_time_lipschitz
@@ -156,7 +161,7 @@ theorem metricCPConvergenceOn_at_terminal_times_of_time_lipschitz
       ∀ q : ℕ, q ≤ p → ∀ x ∈ K,
         metricDerivNorm q (G i s) (G i t) R x ≤ L * |s - t|) :
     MetricCPConvergenceOn K p (fun i => G i (time i)) (g b) R := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro ε hε
   let δ := ε / (3 * (2 * L + L' + 1))
   have hden : 0 < 3 * (2 * L + L' + 1) := by positivity
@@ -181,19 +186,18 @@ theorem metricCPConvergenceOn_at_terminal_times_of_time_lipschitz
   have hic : time i - c ≤ 2 * δ := by
     have hh := le_abs_self (time i - b)
     linarith only [hh, hdist, hbc]
-  apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K p _ _ R (2 * ε / 3)
+  apply lt_of_le_of_lt (Convergence.Time.metricDerivNormSupOn_le_of_forall K p _ _ R (2 * ε / 3)
     (by positivity) ?_) (by linarith)
   intro q hq x hx
-  have hmid := (derivNorm_le_sup hK hq (G i c) (g c) R hx).trans_lt (hN₀ i hi₀)
+  have hmid := (Convergence.CovariantDerivative.derivNorm_le_sup hK hq (G i c) (g c) R hx).trans_lt (hN₀ i hi₀)
   have hfirst := (hN₂ i hi₂).1 (time i) ⟨hac.trans hci.le, le_rfl⟩ c ⟨hac, hci.le⟩ q hq x hx
   rw [abs_of_nonneg (sub_nonneg.mpr hci.le)] at hfirst
   have hlast := hlip c ⟨hac, hcb.le⟩ b ⟨hab.le, le_rfl⟩ q hq x hx
   rw [abs_of_nonpos (sub_nonpos.mpr hcb.le), neg_sub] at hlast
   have hbfirst := hfirst.trans (mul_le_mul_of_nonneg_left hic hL)
   have hblast := hlast.trans (mul_le_mul_of_nonneg_left hbc hL')
-  have htri := metricDerivNorm_triangle q (G i (time i)) (G i c) (g b) R x
-  have htri' := metricDerivNorm_triangle q (G i c) (g c) (g b) R x
+  have htri := Convergence.CovariantDerivative.metricDerivNorm_triangle q (G i (time i)) (G i c) (g b) R x
+  have htri' := Convergence.CovariantDerivative.metricDerivNorm_triangle q (G i c) (g c) (g b) R x
   nlinarith only [htri, htri', hmid, hbfirst, hblast, hbudget, hδ]
 
-
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

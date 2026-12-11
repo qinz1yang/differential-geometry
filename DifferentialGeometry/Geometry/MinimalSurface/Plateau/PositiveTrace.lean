@@ -1,14 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
-import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
+module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -21,20 +16,16 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-
-
-
 omit [T3Space M] in
 theorem IsMorreyDisk.exists_conformal_minimizing_disk
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (hd : Module.finrank ℝ E = 3) {γ : freeLoop M}
+    {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)}
     (hu : IsMorreyDisk g γ u) (hboundary : ∃ U : ℂ → M, SmoothDiskExtension (E := E) u U) :
     ∃ (v : C(closedDisk, M)) (σ : C(loopCircle, loopCircle)) (U : ℂ → M),
       (v = u ∨ v = u.comp ⟨diskReflection, diskReflection.continuous⟩) ∧
       riemannianDiskArea g v = riemannianDiskArea g u ∧
       IsConformalMinimizingDisk g γ v σ U := by
-  let _ := hd
   obtain ⟨U₀, hU₀⟩ := hboundary
   have hb : ∃ U : ℂ → M, SmoothDiskExtension (E := E) u U := ⟨U₀, hU₀⟩
   obtain ⟨σ, ψ, hψ, hlift, htrace, hsign⟩ :=

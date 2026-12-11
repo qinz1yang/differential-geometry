@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.FiniteInteriorCharts
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Manifold.FiniteInteriorCharts
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+public section
 
 set_option autoImplicit false
 noncomputable section

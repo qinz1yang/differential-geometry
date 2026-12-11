@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+
+public section
 
 open Set
 
@@ -26,7 +30,7 @@ theorem exists_isPLHomeomorphOn_cap_replacement {L L' Δ A B G J : Set E3}
   obtain ⟨q, hq, hqJ, hΔJ⟩ := hAnn.exists_disk_union hr hrG hAΔ
   have hGA : G ⊆ A := hAΔ.symm.subset.trans inter_subset_left
   have hJDA : J ⊆ Δ ∪ A := hqJ ▸
-    (image_mono (fun _ hx => hx.1)).trans hq.image_eq.subset
+    (image_mono (fun _ hx => by exact hx.1)).trans hq.image_eq.subset
   have hJA : J ⊆ A := fun x hx => (hJDA hx).resolve_left
     (fun hxΔ => disjoint_left.mp hΔJ hxΔ hx)
   have hJL : J ⊆ L := hJA.trans hAL

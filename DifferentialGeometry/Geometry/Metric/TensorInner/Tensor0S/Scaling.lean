@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S
+
 
 noncomputable section
 
@@ -23,8 +27,8 @@ theorem metricInvBasis_scale
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv) :
-    MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
+    (hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv) :
+    TensorInner.Cotangent.MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
       (fun i j => c⁻¹ * gInv i j) := by
   intro i k
   have hc0 : c ≠ 0 := ne_of_gt hc
@@ -50,10 +54,10 @@ theorem metricInvBasis_scale
 
 theorem normSq0S_smul
     (g : SmoothRiemannianMetric I M) {x : M} {s : Nat}
-    (c : Real) (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    (c : Real) (A : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s x) :
-    normSq0S (I := I) g x s (c • A) = c ^ 2 * normSq0S (I := I) g x s A := by
-  let D := tensor0SMetricData (I := I) g x s
+    FiberMetric.normSq0S (I := I) g x s (c • A) = c ^ 2 * FiberMetric.normSq0S (I := I) g x s A := by
+  let D := FiberMetric.tensor0SMetricData (I := I) g x s
   change D.flat (c • A) (c • A) = c ^ 2 * D.flat A A
   calc
     D.flat (c • A) (c • A) = (c • D.flat A) (c • A) := by
@@ -66,40 +70,40 @@ theorem sqrt_normSq0S_smul
     (gRef : SmoothRiemannianMetric I M) (x : M) (s : Nat)
     (c : Real)
     (A :
-      Tensor0SSpace
+      TensorField.Tensor0SSpace
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x) :
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x s (c • A)) =
-      |c| * Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x s A) := by
-  rw [Tensor0SBundle.normSq0S_smul]
+    Real.sqrt (FiberMetric.normSq0S (I := I) gRef x s (c • A)) =
+      |c| * Real.sqrt (FiberMetric.normSq0S (I := I) gRef x s A) := by
+  rw [Tensor0S.normSq0S_smul]
   rw [Real.sqrt_mul (sq_nonneg c)]
   rw [Real.sqrt_sq_eq_abs]
 
 theorem normSq0S_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    {x : M} (s : Nat) (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    {x : M} (s : Nat) (A : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) s x) :
-    normSq0S (I := I) (scaleMetric (I := I) c hc g) x s A =
-      (c⁻¹) ^ s * normSq0S (I := I) g x s A := by
+    FiberMetric.normSq0S (I := I) (scaleMetric (I := I) c hc g) x s A =
+      (c⁻¹) ^ s * FiberMetric.normSq0S (I := I) g x s A := by
   classical
-  let basis : Module.Basis (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx
+  let basis : Module.Basis (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx
       (𝕜 := Real) E) Real (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
         (I := I) g x k l (extChartAt I x x)
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv :=
-    Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv :=
+    Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g x
   have hinvScale :
-      MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
         (fun i j => c⁻¹ * gInv i j) :=
     metricInvBasis_scale (I := I) c hc g basis gInv hinv
-  rw [normSq0S_eq_coord (I := I) (scaleMetric (I := I) c hc g) x s basis
+  rw [FiberMetric.normSq0S_eq_coord (I := I) (scaleMetric (I := I) c hc g) x s basis
       (fun i j => c⁻¹ * gInv i j) hinvScale A,
-    normSq0S_eq_coord (I := I) g x s basis gInv hinv A]
-  unfold coordInner0S
+    FiberMetric.normSq0S_eq_coord (I := I) g x s basis gInv hinv A]
+  unfold FiberMetric.coordInner0S
   simp only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin, Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -110,29 +114,29 @@ theorem normSq0S_scale
 
 theorem normSq0S_two_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    {x : M} (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
+    {x : M} (A : TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 x) :
-    normSq0S (I := I) (scaleMetric (I := I) c hc g) x 2 A =
-      c⁻¹ * c⁻¹ * normSq0S (I := I) g x 2 A := by
+    FiberMetric.normSq0S (I := I) (scaleMetric (I := I) c hc g) x 2 A =
+      c⁻¹ * c⁻¹ * FiberMetric.normSq0S (I := I) g x 2 A := by
   classical
-  let basis : Module.Basis (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
+  let basis : Module.Basis (DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E)
       Real (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
+    DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real :=
     fun k l =>
-      DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
         (I := I) g x k l (extChartAt I x x)
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv :=
-    Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+  have hinv : TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis gInv :=
+    Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
       (I := I) g x
   have hinvScale :
-      MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) (scaleMetric (I := I) c hc g) x basis
         (fun i j => c⁻¹ * gInv i j) :=
     metricInvBasis_scale (I := I) c hc g basis gInv hinv
-  rw [normSq0S_two_eq_coord (I := I) (scaleMetric (I := I) c hc g) x basis
+  rw [FiberMetric.normSq0S_two_eq_coord (I := I) (scaleMetric (I := I) c hc g) x basis
       (fun i j => c⁻¹ * gInv i j) hinvScale A,
-    normSq0S_two_eq_coord (I := I) g x basis gInv hinv A]
+    FiberMetric.normSq0S_two_eq_coord (I := I) g x basis gInv hinv A]
   simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _hi
@@ -146,5 +150,5 @@ theorem normSq0S_two_scale
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S

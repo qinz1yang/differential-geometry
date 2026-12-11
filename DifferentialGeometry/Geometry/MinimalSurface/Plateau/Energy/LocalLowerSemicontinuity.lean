@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
+
+public section
 
 section
 
@@ -97,8 +97,9 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_chart_energy_le_liminf_on_ball
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -253,8 +254,9 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem chart_energy_le_liminf_disk_energy_on_ball
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -392,8 +394,9 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem translated_chart_energy_le_liminf_disk_energy
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -466,7 +469,7 @@ theorem translated_chart_energy_le_liminf_disk_energy
       pullbackMetricCoefficients g ψ (z x) = B (v (e (b + x))) := by
     have hxR : b + x ∈ ball b R := by
       simpa only [mem_ball, dist_eq_norm, add_sub_cancel_left, sub_zero] using
-        ball_subset_ball hrR hx
+        _root_.Metric.ball_subset_ball hrR hx
     have hp := (hone (b + x) hxR).2
     have hsrc : Φ.symm (v (e (b + x))) ∈ Φ.source := Φ.toOpenPartialHomeomorph.map_target hp
     have hD : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 𝓘(ℝ, E) ψ (z x) =
@@ -502,7 +505,7 @@ theorem translated_chart_energy_le_liminf_disk_energy
       B (v (e (b + x))) (WithLp.toLp 2 (fun i => (hw i).weakGrad (b + x) j))
         (WithLp.toLp 2 (fun i => (hw i).weakGrad (b + x) j))
     · apply integral_congr_ae
-      filter_upwards [ae_restrict_of_ae_restrict_of_subset (ball_subset_ball hrR)
+      filter_upwards [ae_restrict_of_ae_restrict_of_subset (_root_.Metric.ball_subset_ball hrR)
         (ae_all_iff.mpr hgr), ae_restrict_mem measurableSet_ball] with x hx hxB
       have hG : (WithLp.toLp 2 (fun i => (hz i).weakGrad x j) : EuclideanSpace ℝ (Fin m)) =
           WithLp.toLp 2 (fun i => (hw i).weakGrad (b + x) j) := by
@@ -520,8 +523,8 @@ theorem translated_chart_energy_le_liminf_disk_energy
       exact h
   have hls := chart_energy_le_liminf_disk_energy_on_ball g L Φ χ ρ hχ hχc hχsupport
     hρsmooth hρc hρnonneg hρ u v hLip hae henergy hw b hr (by linarith) hρle
-    (fun x hx => hρone x (ball_subset_ball hrR hx))
-    (fun i => (hz₀ i).restrict isOpen_ball (ball_subset_ball hrR))
+    (fun x hx => hρone x (_root_.Metric.ball_subset_ball hrR hx))
+    (fun i => (hz₀ i).restrict isOpen_ball (_root_.Metric.ball_subset_ball hrR))
   change (1 / 2 : ℝ) * (∑ j : Fin 2, ∫ x in ball 0 r,
     pullbackMetricCoefficients g ψ (z x)
       (WithLp.toLp 2 (fun i => (hz i).weakGrad x j))

@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
+module
 
-/-!
-The fixed compact double cusp metric has two actual depth 100 end collars. The reference
-flat torus carries the actual fibre scale, and both collars have zero metric error.
--/
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivative.ZeroOnOpen
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,8 +13,8 @@ noncomputable section
 
 open Set Function DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold.Interval
-open GC.Endpoint GC.Seifert GC.GraphManifold Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.TensorLieDeriv DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Connection
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -57,7 +57,7 @@ theorem doubleCuspCollar_smooth (i : Fin 2) :
       ((doubleCuspInterval_smooth i).comp contMDiff_snd.contMDiffOn
         (fun p hp => show p.2.val 0 < 100 from hp)))
 
-def doubleCuspEndCoordinate (i : Fin 2) (p : CuspHalfSpace) : ℝ × Torus :=
+def doubleCuspEndCoordinate (i : Fin 2) (p : CuspHalfSpace) : ℝ × Topology.Torus :=
   (if i = 0 then p.2.val 0 else 240 - p.2.val 0, p.1)
 
 theorem doubleCuspEndCoordinate_smooth (i : Fin 2) :
@@ -152,9 +152,6 @@ theorem doubleCuspEndCoordinate_derivative (i : Fin 2) (p : CuspHalfSpace)
     change (0 - v.2 0, v.1) = (-v.2 0, v.1)
     simp only [zero_sub]
 
-private theorem doubleCuspDomain_open : IsOpen cuspDomain :=
-  isOpen_lt (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd) continuous_const
-
 theorem doubleCuspCoordinate_collar_derivative (i : Fin 2) {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) (v : TangentSpace halfCollarModel p) :
     mfderiv (𝓡∂ 3) (𝓘(ℝ, ℝ).prod torusModel) doubleCuspCoordinate.{u}
@@ -163,12 +160,12 @@ theorem doubleCuspCoordinate_collar_derivative (i : Fin 2) {p : CuspHalfSpace}
         (if i = 0 then v.2 0 else -v.2 0, v.1) := by
   have he : doubleCuspCoordinate.{u} ∘ doubleCuspCollar.{u} i =ᶠ[𝓝 p]
       doubleCuspEndCoordinate i := by
-    filter_upwards [doubleCuspDomain_open.mem_nhds hp] with q hq
+    filter_upwards [isOpen_cuspDomain.mem_nhds hp] with q hq
     exact doubleCuspCoordinate_collar i hq
   have h := he.mfderiv_eq (I := halfCollarModel) (I' := 𝓘(ℝ, ℝ).prod torusModel)
   rw [mfderiv_comp p (doubleCuspCoordinate_smooth.{u}.mdifferentiableAt (by simp))
     (((doubleCuspCollar_smooth.{u} i).contMDiffAt
-      (doubleCuspDomain_open.mem_nhds hp)).mdifferentiableAt (by simp))] at h
+      (isOpen_cuspDomain.mem_nhds hp)).mdifferentiableAt (by simp))] at h
   exact (congrArg (fun L => L v) h).trans (doubleCuspEndCoordinate_derivative i p v)
 
 theorem doubleCuspCollar_immersion (i : Fin 2) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
@@ -230,16 +227,14 @@ theorem doubleCuspCollar_inner (a : ℝ) (ha : 0 < a) (i : Fin 2) {p : CuspHalfS
       (a ^ 2 * standardCuspTorusMetric.inner p.1 v.1 w.1)
   split_ifs <;> ring
 
-def doubleCuspBoundary (i : Fin 2) : Set (productSet.{u} 2) :=
-  torusMonodromyEnd.{u} (if i = 0 then 0 else 1)
 
 theorem doubleCuspCollar_boundary_image (i : Fin 2) :
-    Set.range (fun t : Torus => doubleCuspCollar.{u} i (t, halfZero)) =
-      doubleCuspBoundary.{u} i := by
+    Set.range (fun t : Topology.Torus => doubleCuspCollar.{u} i (t, halfZero)) =
+      cuspTruncationBoundaryComponent.{u} i := by
   have hz : doubleCuspInterval i halfZero = (if i = 0 then 0 else 1) := by
     apply Subtype.ext
     rw [doubleCuspInterval_val i (by change (0 : ℝ) < 100; norm_num)]
-    split_ifs <;> norm_num [halfZero, halfPoint]
+    split_ifs <;> norm_num [halfZero, halfSpacePoint]
   ext x
   change (∃ t, torusMonodromyPolarDiffeomorph.{u}.symm
     (t, doubleCuspInterval i halfZero) = x) ↔
@@ -258,7 +253,7 @@ theorem doubleCuspCollar_boundary_image (i : Fin 2) :
 theorem doubleCuspCollar_boundary_preimage {i : Fin 2} {p : CuspHalfSpace}
     (hp : p ∈ cuspDomain) :
     (doubleCuspCollar.{u} i p ∈ (𝓡∂ 3).boundary (productSet.{u} 2) ↔ p.2.val 0 = 0) := by
-  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Torus ∞)]
+  rw [torusMonodromyGluing_boundary (Diffeomorph.refl torusModel Topology.Torus ∞)]
   change (doubleCuspCollar.{u} i p ∈
     ⋃ j : Fin 1, (torusMonodromyEnd.{u} 1 ∪ torusMonodromyEnd.{u} 0)) ↔ _
   simp only [Set.mem_iUnion, Fin.exists_fin_one]
@@ -299,66 +294,21 @@ theorem doubleCuspCollar_boundary_preimage {i : Fin 2} {p : CuspHalfSpace}
 
 private theorem doubleCusp_nabla_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)
-    (T : (p : CuspHalfSpace) → Tensor0SSpace s halfCollarModel p)
+    (T : (p : CuspHalfSpace) → TensorField.Tensor0SSpace s halfCollarModel p)
     {U : Set CuspHalfSpace} (hU : IsOpen U) (hT : ∀ p ∈ U, T p = 0)
     {p : CuspHalfSpace} (hp : p ∈ U) : metricCovariantDerivative g s T p = 0 := by
-  let tensorTopology := tensor0SBundleTopology (𝕜 := ℝ) (I := halfCollarModel)
-    (M := CuspHalfSpace) (s + 1)
-  have he : tensor0SModelInChart (I := halfCollarModel) s p T =ᶠ[
-      𝓝 (extChartAt halfCollarModel p p)] (fun y => 0) := by
-    have hu : ∀ᶠ y in 𝓝 (extChartAt halfCollarModel p p),
-        (extChartAt halfCollarModel p).symm y ∈ U := by
-      apply (continuousAt_extChartAt_symm p).eventually
-      change U ∈ 𝓝 ((extChartAt halfCollarModel p).symm
-        (extChartAt halfCollarModel p p))
-      rw [extChartAt_to_inv]
-      exact hU.mem_nhds hp
-    filter_upwards [hu] with y hy
-    ext slots
-    rw [tensor0SModelInChart_apply, hT _ hy]
-    rfl
-  have hd : fderivWithin ℝ (tensor0SModelInChart (I := halfCollarModel) s p T)
-      (range halfCollarModel) (extChartAt halfCollarModel p p) = 0 := by
-    rw [he.fderivWithin_eq_of_nhds]
-    erw [fderivWithin_const]
-    rfl
-  have h0 : tensor0SModelAt (I := halfCollarModel) s p p (T p) = 0 := by
-    ext slots
-    rw [tensor0SModelAt_apply, hT p hp]
-    rfl
-  have hz : ∀ Γ, totalCovDerivTensor0SModelAt (𝕜 := ℝ)
-      (E := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
-        EuclideanSpace ℝ (Fin 1)) s 0 Γ 0 = 0 := by
-    intro Γ
-    ext slots
-    have hslot : slots = Fin.cons (slots 0) (fun j => slots j.succ) := by
-      exact (Fin.cons_self_tail slots).symm
-    rw [hslot, totalCovDeriv_tensor0SModelAt_apply_cons]
-    simp [covariantDerivTensor0SModelAt, lieDerivCorrection, substituteArg]
-  unfold metricCovariantDerivative
-  rw [hd, h0, hz]
-  let e := trivializationAt (Tensor0SModel (s + 1) ℝ
-    ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)))
-    (fun q : CuspHalfSpace => Tensor0SSpace (s + 1) halfCollarModel q) p
-  change e.symm p 0 = 0
-  have hb : p ∈ e.baseSet := mem_baseSet_trivializationAt
-    (Tensor0SModel (s + 1) ℝ
-      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)))
-    (fun q : CuspHalfSpace => Tensor0SSpace (s + 1) halfCollarModel q) p
-  rw [← e.symmL_apply (R := ℝ) hb]
-  exact map_zero _
+  have h :=
+    DifferentialGeometry.Geometry.Connection.iteratedMetricCovariantDerivative_eq_zero_of_eq_zero_on_open
+      g s T hU hT 1 p hp
+  simpa only [iteratedMetricCovariantDerivative, Nat.add_zero] using h
 
 private theorem doubleCusp_iterated_zero_on_open
     (g : SmoothRiemannianMetric halfCollarModel CuspHalfSpace) (s : ℕ)
-    (T : (p : CuspHalfSpace) → Tensor0SSpace s halfCollarModel p)
+    (T : (p : CuspHalfSpace) → TensorField.Tensor0SSpace s halfCollarModel p)
     {U : Set CuspHalfSpace} (hU : IsOpen U) (hT : ∀ p ∈ U, T p = 0) (k : ℕ) :
-    ∀ p ∈ U, iteratedMetricCovariantDerivative g s T k p = 0 := by
-  induction k with
-  | zero => exact hT
-  | succ k hk =>
-    intro p hp
-    exact doubleCusp_nabla_zero_on_open g (s + k)
-      (iteratedMetricCovariantDerivative g s T k) hU hk hp
+    ∀ p ∈ U, iteratedMetricCovariantDerivative g s T k p = 0 :=
+  DifferentialGeometry.Geometry.Connection.iteratedMetricCovariantDerivative_eq_zero_of_eq_zero_on_open
+    g s T hU hT k
 
 theorem doubleCuspMetricError_zero (a : ℝ) (ha : 0 < a) (i : Fin 2)
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :
@@ -375,16 +325,15 @@ theorem doubleCuspMetricError_iterated_zero (a : ℝ) (ha : 0 < a) (i : Fin 2)
     iteratedMetricCovariantDerivative (doubleCuspReference a ha).metric 2
       (cuspMetricError (W := annulusCircleCarrier.{u}) (doubleCuspMetric.{u} a ha)
         (doubleCuspReference a ha) (doubleCuspCollar.{u} i)) k p = 0 :=
-  doubleCusp_iterated_zero_on_open (doubleCuspReference a ha).metric 2
+  DifferentialGeometry.Geometry.Connection.iteratedMetricCovariantDerivative_eq_zero_of_eq_zero_on_open
+    (doubleCuspReference a ha).metric 2
     (cuspMetricError (W := annulusCircleCarrier.{u}) (doubleCuspMetric.{u} a ha)
-      (doubleCuspReference a ha) (doubleCuspCollar.{u} i)) doubleCuspDomain_open
-    (fun q hq => show cuspMetricError (W := annulusCircleCarrier.{u})
-      (doubleCuspMetric.{u} a ha) (doubleCuspReference a ha)
-      (doubleCuspCollar.{u} i) q = 0 from doubleCuspMetricError_zero a ha i hq) k p hp
+      (doubleCuspReference a ha) (doubleCuspCollar.{u} i)) isOpen_cuspDomain
+    (fun _ hq => doubleCuspMetricError_zero a ha i hq) k p hp
 
 def doubleCuspEmbedding (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     CuspEmbedding annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K 0
-      (doubleCuspBoundary.{u} i) where
+      (cuspTruncationBoundaryComponent.{u} i) where
   cusp := doubleCuspReference a ha
   toFun := doubleCuspCollar.{u} i
   contMDiffOn := (doubleCuspCollar_smooth.{u} i).of_le (by simp)
@@ -394,7 +343,7 @@ def doubleCuspEmbedding (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
   boundary_preimage := doubleCuspCollar_boundary_preimage.{u} (i := i)
   metric_error k hk p hp := by
     rw [doubleCuspMetricError_iterated_zero a ha i k hp]
-    simp [tensor0SFiberNorm, normSq0S, inner0S, MetricFiberData.inner]
+    simp [tensor0SFiberNorm, normSq0S, inner0S, DifferentialGeometry.Geometry.Metric.MetricFiberData.inner]
 
 theorem doubleCuspEmbedding_torusMetric (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     (doubleCuspEmbedding.{u} a ha K i).cusp.torusMetric =
@@ -404,19 +353,19 @@ theorem doubleCuspEmbedding_apply (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2)
     (p : CuspHalfSpace) : (doubleCuspEmbedding.{u} a ha K i).toFun p =
       torusMonodromyPolarDiffeomorph.{u}.symm (p.1, doubleCuspInterval i p.2) := rfl
 
-theorem doubleCuspBoundary_connected (i : Fin 2) : IsConnected (doubleCuspBoundary.{u} i) := by
+theorem doubleCuspBoundary_connected (i : Fin 2) : IsConnected (cuspTruncationBoundaryComponent.{u} i) := by
   apply isConnected_iff_connectedSpace.mpr
   exact (torusMonodromyEndParam.{u} (if i = 0 then 0 else 1)).connectedSpace_iff.mp
     inferInstance
 
-theorem doubleCuspBoundary_closed (i : Fin 2) : IsClosed (doubleCuspBoundary.{u} i) := by
+theorem doubleCuspBoundary_closed (i : Fin 2) : IsClosed (cuspTruncationBoundaryComponent.{u} i) := by
   change IsClosed {x : productSet.{u} 2 |
     (torusMonodromyPolarDiffeomorph x).2 = if i = 0 then 0 else 1}
   exact isClosed_eq (continuous_snd.comp torusMonodromyPolarDiffeomorph.continuous)
     continuous_const
 
 theorem doubleCuspBoundary_disjoint : Pairwise
-    (fun i j : Fin 2 => Disjoint (doubleCuspBoundary.{u} i) (doubleCuspBoundary.{u} j)) := by
+    (fun i j : Fin 2 => Disjoint (cuspTruncationBoundaryComponent.{u} i) (cuspTruncationBoundaryComponent.{u} j)) := by
   intro i j hij
   apply Set.disjoint_left.mpr
   intro x hx hy
@@ -431,9 +380,5 @@ theorem doubleCuspBoundary_disjoint : Pairwise
   · have hh' := congrArg Subtype.val hh
     norm_num at hh'
   · exact hij rfl
-
-theorem doubleCuspBoundary_cover :
-    ⋃ i, doubleCuspBoundary.{u} i = (𝓡∂ 3).boundary (productSet.{u} 2) :=
-  cuspTruncationBoundaryComponent_cover.{u}
 
 end DifferentialGeometry.Geometry.Collapse

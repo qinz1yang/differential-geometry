@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLaws
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLawsAssembly
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
+
+public section
 
 set_option autoImplicit false
 
@@ -25,13 +28,6 @@ theorem finiteConnectedSum_append_orientedDiffeomorph
       (finiteConnectedSum (L ++ K)).toClosedOrientedManifold
       (connectedSum (finiteConnectedSum L) (finiteConnectedSum K)).toClosedOrientedManifold) :=
   finiteConnectedSum_append_of_connectedSumLaws connectedSumLaws_holds L K
-
-theorem finiteConnectedSum_perm_orientedDiffeomorph
-    {L K : List (ConnectedClosedOrientedManifold.{u} 3)} (hp : L.Perm K) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum L).toClosedOrientedManifold
-      (finiteConnectedSum K).toClosedOrientedManifold) :=
-  finiteConnectedSum_perm_of_connectedSumLaws connectedSumLaws_holds hp
 
 theorem finiteConnectedSum_unique
     (f : List (ConnectedClosedOrientedManifold.{u} 3) → ConnectedClosedOrientedManifold.{u} 3)

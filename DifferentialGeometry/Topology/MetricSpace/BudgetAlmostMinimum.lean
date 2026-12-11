@@ -1,9 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
-
 
 open Set Filter Metric Topology
 

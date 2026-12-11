@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Morse.CriticalPoint
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 
-open scoped Manifold
+open scoped _root_.Manifold
 
 noncomputable section
 
@@ -60,7 +64,7 @@ def manifoldSublevelBoundaryHomeomorph (f : M → ℝ) (a : ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (⊤ : ℕ∞) f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelChartedSpace I f a hf hreg
-    Integral.DivergenceTheorem.WithBoundary.BoundaryManifold
+    DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold
       (morseModelWithCornersHalfSpace m) (SublevelSpace f a) ≃ₜ LevelSetSpace f a := by
   letI := manifoldSublevelChartedSpace I f a hf hreg
   exact

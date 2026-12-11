@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedTube
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedTube
+
+@[expose] public section
 
 open Set Topology
 
@@ -76,7 +79,7 @@ private noncomputable def twistedTubeAffine :
 
 private theorem twistedTubeAffine_apply (p : (ℝ × ℝ) × ℝ) :
     twistedTubeAffine p = twistedTubeLift p := by
-  ext <;> dsimp [twistedTubeAffine, twistedTubeLift] <;> ring
+  ext <;> simp [twistedTubeAffine, twistedTubeLift] <;> ring
 
 noncomputable def twistedTubePlacement : ((ℝ × ℝ) × ℝ) ≃ₜ EuclideanSpace ℝ (Fin 3) :=
   twistedTubeLift.trans spliceEmbedding.toHomeomorph

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
+
+public section
 
 namespace DifferentialGeometry.Hyperboloid
 
@@ -41,7 +45,7 @@ private theorem lorentz_backward_nonpos (x y : Hyperboloid E) (v w : ℝ × E)
   rw [norm_space_sub_eq_time_sub x v hv ho, norm_space_sub_eq_time_sub y w hw how] at h
   exact sub_nonpos.mpr h
 
-theorem dist_geodesicLine_le_of_forward_endpoint_eq
+theorem dist_geodesicLine_le_of_common_future_endpoint
     (x y : Hyperboloid E) (v w : ℝ × E)
     (hv : lorentzForm E v v = 1) (ho : lorentzForm E (x.time, x.space) v = 0)
     (hw : lorentzForm E w w = 1) (how : lorentzForm E (y.time, y.space) w = 0)

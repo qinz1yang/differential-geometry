@@ -1,47 +1,30 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthTensorBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RicciDerivativeBounds
-import DifferentialGeometry.Analysis.ODE.ScalarParameterDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParameterDerivatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+module
+
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ParameterSpeedBounds
+public import DifferentialGeometry.Analysis.ODE.ScalarParameterDerivatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ArcLengthBounds
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ArcLengthTensorBounds
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ParameterDerivatives
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RicciDerivativeBounds
+
+public section
 
 open Set
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
 
-omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] in
-private theorem iterated_ds_add_eq (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
-    {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (f h : ℝ → ℝ → ℝ) (t : ℝ) (ht : t ∈ J)
-    (hf : ContDiff ℝ ∞ (fun x => f x t)) (hh : ContDiff ℝ ∞ (fun x => h x t))
-    (m : ℕ) (x : ℝ) :
-    (c.ds g)^[m] (fun y τ => f y τ + h y τ) x t =
-      (c.ds g)^[m] f x t + (c.ds g)^[m] h x t := by
-  induction m generalizing x with
-  | zero => rfl
-  | succ m ih =>
-    simp only [Function.iterate_succ_apply']
-    change (c.speed g x t)⁻¹ * deriv (fun y => (c.ds g)^[m] (fun z τ => f z τ + h z τ) y t) x = _
-    rw [funext ih, deriv_fun_add
-      ((c.iterated_ds_contDiff g hc hi f t ht hf m).differentiable (by simp) x)
-      ((c.iterated_ds_contDiff g hc hi h t ht hh m).differentiable (by simp) x), mul_add]
-    rfl
-
-variable [CompactSpace M] {D : RealTimeInterval} {a b : ℝ}
+variable [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_iterated_ds_q_bounds_on_Ico_of_curvature_le
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ}
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ}
     (haT : a < T) (hTb : T ≤ b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Ico a T)) {K : ℝ}
     (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K)
@@ -72,27 +55,27 @@ theorem exists_iterated_ds_q_bounds_on_Ico_of_curvature_le
         hsm (c.unitTangent B.family.metric) (c.unitTangent B.family.metric) y t ht hTs hTs)
   change |(c.ds B.family.metric)^[m]
     (fun y τ => c.curvatureSq B.family.metric y τ + c.ricciTangent B.family y τ) x t| ≤ _
-  rw [iterated_ds_add_eq c B.family.metric hsm him _ _ t ht
+  rw [iterated_ds_add c B.family.metric hsm him _ _ t ht
     (c.curvatureSq_contDiff B.family.metric (Ico s T) hsm him t ht) hRs m x]
   exact ((abs_add_le _ _).trans (add_le_add (hCH x t ht) (hbR x t ht))).trans
     (le_max_right _ _)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-variable {D : RealTimeInterval} {a b T : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b T : ℝ}
 
-namespace CurveMap
 
-theorem deriv_speed_Ioo (B : RicciBackground (I := I) (M := M) D a b)
+
+theorem deriv_speed_Ioo (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (hTb : T ≤ b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Ico a T)) {t : ℝ} (ht : t ∈ Ioo a T) (x : ℝ) :
     deriv (c.speed B.family.metric x) t =
@@ -102,21 +85,10 @@ theorem deriv_speed_Ioo (B : RicciBackground (I := I) (M := M) D a b)
   have hsub : Icc a u ⊆ Ico a T := fun r hr => ⟨hr.1, hr.2.trans_lt huT⟩
   have hc' : c.IsSolutionOn B.family.metric (Icc a u) :=
     hc.mono hsub (fun r hr => ((uniqueDiffOn_Icc hau) r hr).uniqueMDiffWithinAt)
-  have heq := (rfs_csf_speed B hau (Icc_subset_Icc le_rfl (huT.le.trans hTb))
+  have heq := (RicciFlow.Extinction.CurveShortening.rfs_csf_speed B hau (Icc_subset_Icc le_rfl (huT.le.trans hTb))
     c hc' x t ⟨ht.1.le, htu.le⟩).1
   rw [derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 htu)] at heq
   simpa only [neg_mul] using heq
-
-omit [SigmaCompactSpace M] in
-theorem contDiff_q_slice (G : SolutionFamily (I := I) (M := M)) (c : CurveMap M)
-    {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    {t : ℝ} (ht : t ∈ J) : ContDiff ℝ ∞ (fun x => c.q G x t) := by
-  have hT := c.unitTangent_contMDiff G.metric J hc hi t ht
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  exact ((c.curvatureSq_contDiff G.metric J hc hi t ht).contDiffAt).add
-    (contDiffWithinAt_univ.mp (c.contDiffWithinAt_ricciTangent_slice (G.metric t) J hc
-      (c.unitTangent G.metric) (c.unitTangent G.metric) x t ht hT hT))
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
   [I.Boundaryless] in
@@ -139,7 +111,7 @@ private theorem exists_iteratedDeriv_speed_bound (c : CurveMap M)
     (hsp.continuous_iteratedDeriv n (by exact_mod_cast le_top)) hpern
 
 theorem exists_iteratedDeriv_speed_bounds_of_iterate_ds_q_bounds
-    (B : RicciBackground (I := I) (M := M) D a b)
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b)
     (hTb : T ≤ b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Ico a T)) {s : ℝ} (has : a < s)
     (hqb : ∀ j, ∃ C : ℝ, 0 ≤ C ∧ ∀ x t, t ∈ Ico s T →
@@ -173,20 +145,19 @@ theorem exists_iteratedDeriv_speed_bounds_of_iterate_ds_q_bounds
       exact ⟨C, hC, fun x t ht => hbound x (mem_univ x) t ht⟩
   · exact fun j => ⟨0, le_rfl, fun x t ht => (hsT (ht.1.trans_lt ht.2)).elim⟩
 
-end CurveMap
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
 
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_iteratedDeriv_speed_bounds_on_Ico_of_curvature_le
-    (B : RicciBackground (I := I) (M := M) D a b) {T : ℝ}
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) {T : ℝ}
     (haT : a < T) (hTb : T ≤ b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Ico a T)) {K : ℝ}
     (hcurv : ∀ x t, t ∈ Ico a T → c.curvature B.family.metric x t ≤ K)
@@ -199,4 +170,4 @@ theorem exists_iteratedDeriv_speed_bounds_on_Ico_of_curvature_le
     B haT hTb hc hcurv s has j
   exact ⟨C, hC.le, fun x t ht => by simpa only [Real.norm_eq_abs] using hb x t ht⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

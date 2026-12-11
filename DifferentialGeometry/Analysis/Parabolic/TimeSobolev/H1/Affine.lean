@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+public section
 
 noncomputable section
 
@@ -63,18 +67,13 @@ namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1
 
 variable {X : Type*} [NormedAddCommGroup X] {T : ℝ}
 
-@[simp] theorem norm_mk_zero (x : X) : ‖mk x (0 : timeL2 X T)‖ = ‖x‖ :=
-  WithLp.norm_toLp_fst 2 X (timeL2 X T) x
-
-theorem isometry_mk_zero : Isometry (fun x : X => mk x (0 : timeL2 X T)) :=
-  fun x y => WithLp.edist_toLp_fst 2 X (timeL2 X T) x y
-
 theorem lipschitzWith_mk_zero_add {P : Type*} [PseudoEMetricSpace P]
     {f : P → X} {u : P → timeH1 X T} {Kf Ku : ℝ≥0}
     (hf : LipschitzWith Kf f) (hu : LipschitzWith Ku u) :
     LipschitzWith (Kf + Ku) (fun p => mk (f p) 0 + u p) := by
   have hc : LipschitzWith Kf (fun p => mk (f p) (0 : timeL2 X T)) := by
-    simpa only [one_mul, Function.comp_def] using (isometry_mk_zero (X := X) (T := T)).lipschitzWith.comp hf
+    intro p q
+    exact (WithLp.edist_toLp_fst 2 X (timeL2 X T) (f p) (f q)).trans_le (hf p q)
   exact hc.add hu
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1

@@ -1,32 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SpectralGarding
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.HigherOrderTame
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
-import DifferentialGeometry.Analysis.Convex.LogConvexSequence
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScale
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.ConnectionLaplacian.CommutatorCoefficientTame
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.ChartSobolevBound
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedCovariantTensor
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.ResolventFactorization
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedMixedTensor
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.Pointwise
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.HomFieldJetDecomposition
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CurvatureCommutatorJetTower
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+module
 
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CurvatureCommutatorJetTower
+
+public section
+
+open DifferentialGeometry.Analysis.Sobolev
 
 noncomputable section
 
@@ -38,13 +16,11 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -56,17 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
-
-private lemma smoothCcToTensorHs_norm_mono_local (g₀ : SmoothRiemannianMetric I M)
-    {σ τ : ℝ} (hστ : σ ≤ τ) (w : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ w‖ ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ τ w‖ := by
-  have hbσ : smoothCcToTensorHs (I := I) (M := M) g₀ σ w =
-      ccSpectralEmbed (I := I) (M := M) g₀ σ w := TensorHs.ext (funext fun i => rfl)
-  have hbτ : smoothCcToTensorHs (I := I) (M := M) g₀ τ w =
-      ccSpectralEmbed (I := I) (M := M) g₀ τ w := TensorHs.ext (funext fun i => rfl)
-  rw [hbσ, hbτ]
-  exact ccSpectralEmbed_norm_mono (I := I) (M := M) g₀ hστ w
 
 lemma exists_iteratedCovGrad_succ_le_tensorHs_add_mul_tensorHs (g₀ : SmoothRiemannianMetric I M)
     (n : ℕ) :
@@ -88,52 +53,9 @@ lemma exists_iteratedCovGrad_succ_le_tensorHs_add_mul_tensorHs (g₀ : SmoothRie
   have hs : Real.sqrt Cgap ^ 2 = Cgap := Real.sq_sqrt hCgap_nn
   nlinarith [h, mul_nonneg (mul_nonneg hA_nn (Real.sqrt_nonneg Cgap)) hB_nn]
 
-private lemma smoothCcToTensorHs_norm_logConvex (g₀ : SmoothRiemannianMetric I M)
-    (T₀ : SmoothCcTensor g₀ 0 2) (k : ℕ) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) T₀‖ ^ 2 ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) T₀‖ *
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖ := by
-  have hv := DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorHsInclusion_norm_sq_le
-    (I := I) (M := M) (g := g₀) (r := 0) (s := 2) (a := (k : ℝ))
-    (smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℝ) + 2) T₀)
-  rw [tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
-        (show (k : ℝ) + 1 ≤ (k : ℝ) + 2 by linarith) T₀,
-      tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
-        (show (k : ℝ) ≤ (k : ℝ) + 2 by linarith) T₀] at hv
-  rw [smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
-        (show ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 by push_cast; ring) T₀,
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
-        (show ((k + 2 : ℕ) : ℝ) = (k : ℝ) + 2 by push_cast; ring) T₀]
-  exact hv
-
-private lemma logConvex_extreme_product_le {f : ℕ → ℝ} (hf_nn : ∀ k, 0 ≤ f k)
-    (hlc : ∀ k, f (k + 1) ^ 2 ≤ f (k + 2) * f k)
-    (hmono : ∀ {k k' : ℕ}, k ≤ k' → f k ≤ f k')
-    {B : ℝ} {m₀ : ℕ} (hB : ∀ k, k ≤ m₀ → f k ≤ B)
-    {α β γ : ℕ} (hαγ : α ≤ γ) (hβγ : β ≤ γ) (hsum : α + β ≤ m₀ + γ) :
-    f α * f β ≤ B * f γ := by
-  have hkey : ∀ σ₁ σ₂ : ℕ, σ₁ ≤ σ₂ → σ₁ ≤ γ → σ₂ ≤ γ → σ₁ + σ₂ ≤ m₀ + γ →
-      f σ₁ * f σ₂ ≤ B * f γ := by
-    intro σ₁ σ₂ hle h1γ h2γ hs
-    by_cases hge : γ ≤ σ₁ + σ₂
-    · have hex := DifferentialGeometry.Analysis.Convex.logConvex_extreme_pair
-        hf_nn hlc (σ₁ := σ₁) (σ₂ := σ₂) (τ₁ := σ₁ + σ₂ - γ) (τ₂ := γ)
-        (by omega) hle (by omega)
-      have hlowB : f (σ₁ + σ₂ - γ) ≤ B := hB _ (by omega)
-      exact le_trans hex (mul_le_mul_of_nonneg_right hlowB (hf_nn γ))
-    · have hex := DifferentialGeometry.Analysis.Convex.logConvex_extreme_pair
-        hf_nn hlc (σ₁ := σ₁) (σ₂ := σ₂) (τ₁ := 0) (τ₂ := σ₁ + σ₂)
-        (Nat.zero_le _) hle (by omega)
-      have hf0B : f 0 ≤ B := hB 0 (Nat.zero_le _)
-      have hαβγ : f (σ₁ + σ₂) ≤ f γ := hmono (by omega)
-      exact le_trans hex (mul_le_mul hf0B hαβγ (hf_nn _) (le_trans (hf_nn 0) hf0B))
-  rcases le_total α β with hab | hab
-  · exact hkey α β hab hαγ hβγ hsum
-  · rw [mul_comm]; exact hkey β α hab hβγ hαγ (by omega)
-
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sqrt_norm_covGrad_sum_le (g₀ : SmoothRiemannianMetric I M) (n : ℕ)
     (F : ℕ → SmoothCcTensor g₀ 0 2) :
     Real.sqrt (‖∑ i ∈ Finset.range n, F i‖ ^ 2 +
@@ -171,6 +93,7 @@ private lemma sqrt_norm_covGrad_sum_le (g₀ : SmoothRiemannianMetric I M) (n : 
     refine le_trans hm (le_trans hp2 ?_)
     exact add_le_add ih (le_refl _)
 
+omit [BoundarylessManifold I M] in
 lemma tensorHs_norm_mul_le_ball_mul_tensorHs (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R₀ : ℝ}
     (hR₀ : 0 ≤ R₀)
     (T₀ : SmoothCcTensor g₀ 0 2)
@@ -184,18 +107,18 @@ lemma tensorHs_norm_mul_le_ball_mul_tensorHs (g₀ : SmoothRiemannianMetric I M)
   have hf_nn : ∀ k, 0 ≤ f k := fun k => norm_nonneg _
   have hf_mono : ∀ {k k' : ℕ}, k ≤ k' → f k ≤ f k' := by
     intro k k' hk
-    exact smoothCcToTensorHs_norm_mono_local (I := I) (M := M) g₀ (by exact_mod_cast hk) T₀
+    exact smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀ (by exact_mod_cast hk) T₀
   have hf_lc : ∀ k, f (k + 1) ^ 2 ≤ f (k + 2) * f k := fun k =>
-    smoothCcToTensorHs_norm_logConvex (I := I) (M := M) g₀ T₀ k
+    hs_logConvex (I := I) (M := M) g₀ T₀ k
   have hf_ball : ∀ k, k ≤ a + 2 → f k ≤ R₀ := by
     intro k hk
     have h1 : f k ≤ f (a + 2) := hf_mono hk
     have h2 : f (a + 2) = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [h2] at h1
     exact le_trans h1 hball
   rcases hu with huγ | hua
-  · exact logConvex_extreme_product_le hf_nn hf_lc (fun {k k'} h => hf_mono h) hf_ball
+  · exact hs_extreme_interp hf_nn hf_lc (fun {k k'} h => hf_mono h) hf_ball
       huγ hv hsum
   · have h1 : f u ≤ R₀ := hf_ball u hua
     have h2 : f v ≤ f γ := hf_mono hv
@@ -205,6 +128,7 @@ lemma tensorHs_norm_mul_le_ball_mul_tensorHs (g₀ : SmoothRiemannianMetric I M)
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 lemma iteratedCovGrad_le_of_sq_envelope_bound (g₀ : SmoothRiemannianMetric I M)
     (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i) (εa : ℝ) (hεa_nn : 0 ≤ εa)
     (C₀ : SmoothCcTensor g₀ 2 2) (T₀ : SmoothCcTensor g₀ 0 2)
@@ -229,7 +153,7 @@ lemma iteratedCovGrad_le_of_sq_envelope_bound (g₀ : SmoothRiemannianMetric I M
   refine le_of_sq_le_sq ?_ hrhs_nn
   have hsq_sum : ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 ≤
       (∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖) ^ 2 :=
-    DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg _ (fun j => norm_nonneg _)
+    Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
   have hKsq : Real.sqrt (Kc i) ^ 2 = Kc i := Real.sq_sqrt (hKc_nn i)
   have h := henv i
   nlinarith [h, hsq_sum, hKc_nn i, hS_nn, Real.sqrt_nonneg (Kc i), hεa_nn,
@@ -273,14 +197,14 @@ lemma tensorL2NormSq_le_of_pointwise_fiberNormSq_le_two_sum (g : SmoothRiemannia
   have hint1 : ∀ i ∈ Finset.range n1, MeasureTheory.Integrable
       (fun x => c1 i * riemannianFiberNormSq (I := I) (M := M) g (rw1 i) (sw1 i) x
         ((F1 i).toSection x))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g) :=
-    fun i _ => (integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) :=
+    fun i _ => (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g
       (rw1 i) (sw1 i) (F1 i)).const_mul _
   have hint2 : ∀ i ∈ Finset.range n2, MeasureTheory.Integrable
       (fun x => c2 i * riemannianFiberNormSq (I := I) (M := M) g (rw2 i) (sw2 i) x
         ((F2 i).toSection x))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g) :=
-    fun i _ => (integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) :=
+    fun i _ => (Integration.L2.Tensor.integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g
       (rw2 i) (sw2 i) (F2 i)).const_mul _
   have hint : MeasureTheory.Integrable
       (fun x =>
@@ -290,10 +214,10 @@ lemma tensorL2NormSq_le_of_pointwise_fiberNormSq_le_two_sum (g : SmoothRiemannia
         ∑ i ∈ Finset.range n2,
           c2 i * riemannianFiberNormSq (I := I) (M := M) g (rw2 i) (sw2 i) x
             ((F2 i).toSection x))
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g) :=
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) :=
     ((MeasureTheory.integrable_finsetSum _ hint1).add
       (MeasureTheory.integrable_finsetSum _ hint2))
-  have h1 := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g rz sz
+  have h1 := Integration.L2.Tensor.normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g rz sz
     Z _ hint hpt
   rw [MeasureTheory.integral_add (MeasureTheory.integrable_finsetSum _ hint1)
     (MeasureTheory.integrable_finsetSum _ hint2),
@@ -303,19 +227,20 @@ lemma tensorL2NormSq_le_of_pointwise_fiberNormSq_le_two_sum (g : SmoothRiemannia
   congr 1
   · refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [MeasureTheory.integral_const_mul, SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g
         (rw1 i) (sw1 i)]
   · refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [MeasureTheory.integral_const_mul, SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g
+      Integration.L2.Tensor.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g
         (rw2 i) (sw2 i)]
 
+omit [BoundarylessManifold I M] in
 lemma smoothCcToTensorHs_norm_mono_of_le (g₀ : SmoothRiemannianMetric I M)
     (T₀ : SmoothCcTensor g₀ 0 2)
     {j k : ℕ} (hjk : j ≤ k) :
     ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j : ℕ) : ℝ) T₀‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k : ℕ) : ℝ) T₀‖ :=
-  smoothCcToTensorHs_norm_mono_local (I := I) (M := M) g₀ (by exact_mod_cast hjk) T₀
+  smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀ (by exact_mod_cast hjk) T₀
 
 lemma exists_iteratedCovGrad_oneMinusConnLapSmoothIter_le_mul_tensorHs
     (g₀ : SmoothRiemannianMetric I M)
@@ -436,7 +361,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_oneMinusConnLapSmoothIter_le_sq_tens
           (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q C₀))‖ =
         ‖iteratedCovGrad (I := I) g₀ 2 2 (γ + t)
           (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q C₀)‖ :=
-      norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g₀ 2 2 γ t
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g₀ (r := 2) 2 γ t
         (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q C₀)
     rw [hcomp]
     have hb := hCC C₀ T₀ henv (γ + t) q
@@ -457,7 +382,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_oneMinusConnLapSmoothIter_le_sq_tens
       ((∑ t ∈ Finset.range w, CC (γ + t) q) * (1 + fT)) ^ 2 := by
     have h1 : ∑ t ∈ Finset.range w, (CC (γ + t) q * (1 + fT)) ^ 2 ≤
         (∑ t ∈ Finset.range w, CC (γ + t) q * (1 + fT)) ^ 2 :=
-      DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg _ (fun t => mul_nonneg (hCC_nn (γ + t) q) (by linarith))
+      Finset.sum_sq_le_sq_sum_of_nonneg (fun t _ => mul_nonneg (hCC_nn (γ + t) q) (by linarith))
     rw [← Finset.sum_mul] at h1
     exact h1
   calc Csh γ ^ 2 * ∑ t ∈ Finset.range w, (CC (γ + t) q * (1 + fT)) ^ 2
@@ -470,7 +395,7 @@ lemma exists_iteratedCovGrad_rawTensorConnLapSmooth_le_mul_tensorHs
     ∃ CDL : ℕ → ℝ, (∀ l, 0 ≤ CDL l) ∧
       ∀ (T₀ : SmoothCcTensor g₀ 0 2) (l : ℕ),
         ‖iteratedCovGrad (I := I) g₀ 0 2 l
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ ≤
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ ≤
           CDL l * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((l + 2 : ℕ) : ℝ) T₀‖ := by
   classical
   obtain ⟨cL, hcL_nn, hcL⟩ := exists_iteratedCovGrad_rawTensorConnLapSmooth_window_le (I := I)
@@ -503,7 +428,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_rawTensorConnLapSmooth_le_sq_tensorH
       ∀ (T₀ : SmoothCcTensor g₀ 0 2) (l : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l
-              (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)).toSection x) ≤
+              (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)).toSection x) ≤
           (CDS l * ‖smoothCcToTensorHs (I := I) (M := M) g₀
             ((l + (Module.finrank ℝ E / 2 + 2) + 1 : ℕ) : ℝ) T₀‖) ^ 2 := by
   classical
@@ -522,22 +447,22 @@ lemma riemannianFiberNormSq_iteratedCovGrad_rawTensorConnLapSmooth_le_sq_tensorH
     with hfT_def
   have hfT_nn : 0 ≤ fT := norm_nonneg _
   have h := hCsh l (iteratedCovGrad (I := I) g₀ 0 2 l
-    (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)) x
+    (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)) x
   refine le_trans h ?_
   have hterm : ∀ t ∈ Finset.range w,
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + l) t
           (iteratedCovGrad (I := I) g₀ 0 2 l
-            (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀))‖ ^ 2 ≤
+            (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀))‖ ^ 2 ≤
         (CDL (l + t) * fT) ^ 2 := by
     intro t ht
     have htw := Finset.mem_range.mp ht
     have hcomp : ‖iteratedCovGrad (I := I) g₀ 0 (2 + l) t
         (iteratedCovGrad (I := I) g₀ 0 2 l
-          (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀))‖ =
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀))‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (l + t)
-          (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ :=
-      norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g₀ 0 2 l t
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ :=
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g₀ (r := 0) 2 l t
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)
     rw [hcomp]
     have hb := hCDL T₀ (l + t)
     have hmono : ‖smoothCcToTensorHs (I := I) (M := M) g₀
@@ -545,7 +470,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_rawTensorConnLapSmooth_le_sq_tensorH
       rw [hfT_def]
       exact smoothCcToTensorHs_norm_mono_of_le (I := I) (M := M) g₀ T₀ (by omega)
     have hle : ‖iteratedCovGrad (I := I) g₀ 0 2 (l + t)
-        (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ ≤ CDL (l + t) * fT := by
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ ≤ CDL (l + t) * fT := by
       refine le_trans hb ?_
       exact mul_le_mul_of_nonneg_left hmono (hCDL_nn (l + t))
     exact pow_le_pow_left₀ (norm_nonneg _) hle 2
@@ -555,7 +480,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_rawTensorConnLapSmooth_le_sq_tensorH
       ((∑ t ∈ Finset.range w, CDL (l + t)) * fT) ^ 2 := by
     have h1 : ∑ t ∈ Finset.range w, (CDL (l + t) * fT) ^ 2 ≤
         (∑ t ∈ Finset.range w, CDL (l + t) * fT) ^ 2 :=
-      DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg _ (fun t => mul_nonneg (hCDL_nn (l + t)) hfT_nn)
+      Finset.sum_sq_le_sq_sum_of_nonneg (fun t _ => mul_nonneg (hCDL_nn (l + t)) hfT_nn)
     rw [← Finset.sum_mul] at h1
     exact h1
   calc Csh l ^ 2 * ∑ t ∈ Finset.range w, (CDL (l + t) * fT) ^ 2
@@ -594,7 +519,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_le_sq_tensorHs (g₀ : SmoothRiemann
     have hcomp : ‖iteratedCovGrad (I := I) g₀ 0 (2 + β) t
         (iteratedCovGrad (I := I) g₀ 0 2 β T₀)‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (β + t) T₀‖ :=
-      norm_iteratedCovGrad_iteratedCovGrad_eq (I := I) (M := M) g₀ 0 2 β t T₀
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g₀ (r := 0) 2 β t T₀
     rw [hcomp]
     have hb := hCJ (β + t) T₀
     have hmono : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((β + t : ℕ) : ℝ) T₀‖ ≤ fT := by
@@ -609,7 +534,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_le_sq_tensorHs (g₀ : SmoothRiemann
       ((∑ t ∈ Finset.range w, CJ (β + t)) * fT) ^ 2 := by
     have h1 : ∑ t ∈ Finset.range w, (CJ (β + t) * fT) ^ 2 ≤
         (∑ t ∈ Finset.range w, CJ (β + t) * fT) ^ 2 :=
-      DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg _ (fun t => mul_nonneg (hCJ_nn (β + t)) hfT_nn)
+      Finset.sum_sq_le_sq_sum_of_nonneg (fun t _ => mul_nonneg (hCJ_nn (β + t)) hfT_nn)
     rw [← Finset.sum_mul] at h1
     exact h1
   calc Csh β ^ 2 * ∑ t ∈ Finset.range w, (CJ (β + t) * fT) ^ 2

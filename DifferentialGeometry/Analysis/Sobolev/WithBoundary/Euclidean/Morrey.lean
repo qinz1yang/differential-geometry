@@ -1,33 +1,23 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+
+public section
 
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function
 open scoped ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Sobolev
-namespace EuclideanMorrey
+namespace DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean
+
+
+
 
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-theorem ball_inter_closedHalfSpace_subset_ball
-    {x₀ : E} {r : ℝ} :
-    Metric.ball x₀ r ∩
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace ⊆
-      Metric.ball x₀ r :=
-  inter_subset_left
-
-theorem ball_inter_closedHalfSpace_subset_closedHalfSpace
-    {x₀ : E} {r : ℝ} :
-    Metric.ball x₀ r ∩
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace ⊆
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace :=
-  inter_subset_right
 
 theorem smooth_morrey_pair_bound_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -42,11 +32,11 @@ theorem smooth_morrey_pair_bound_halfSpace
           ‖u x - u y‖ ≤ C * (dist x y) ^ (1 - (d : ℝ) / p) *
             (eLpNorm (fun z => ‖fderiv ℝ u z‖) (ENNReal.ofReal p)
               (volume.restrict (Metric.ball x₀ R))).toReal := by
-  obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_pair_bound (d := d) hp hR hu
+  obtain ⟨C, hC_nn, hbound⟩ := Sobolev.Euclidean.Embedding.Morrey.smooth_morrey_pair_bound (d := d) hp hR hu
   refine ⟨C, hC_nn, ?_⟩
   intro x y hx hy
-  exact hbound (ball_inter_closedHalfSpace_subset_ball hx)
-    (ball_inter_closedHalfSpace_subset_ball hy)
+  exact hbound (inter_subset_left hx)
+    (inter_subset_left hy)
 
 theorem smooth_morrey_sup_bound_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -59,10 +49,10 @@ theorem smooth_morrey_sup_bound_halfSpace
           (eLpNorm u (ENNReal.ofReal p) (volume.restrict (Metric.ball x₀ R))).toReal +
           (eLpNorm (fun z => ‖fderiv ℝ u z‖) (ENNReal.ofReal p)
             (volume.restrict (Metric.ball x₀ R))).toReal) := by
-  obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_sup_bound (d := d) hp hR hu
+  obtain ⟨C, hC_nn, hbound⟩ := Sobolev.Euclidean.Embedding.Morrey.smooth_morrey_sup_bound (d := d) hp hR hu
   refine ⟨C, hC_nn, ?_⟩
   intro x hx
-  exact hbound x (ball_inter_closedHalfSpace_subset_ball hx)
+  exact hbound x (inter_subset_left hx)
 
 theorem smooth_morrey_holder_modulus_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -75,11 +65,11 @@ theorem smooth_morrey_holder_modulus_halfSpace
         y ∈ Metric.ball x₀ (R / 2) ∩
             DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace →
           ‖u x - u y‖ ≤ C * (dist x y) ^ (1 - (d : ℝ) / p) := by
-  obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_holder_modulus (d := d) hp hR hu
+  obtain ⟨C, hC_nn, hbound⟩ := Sobolev.Euclidean.Embedding.Morrey.smooth_morrey_holder_modulus (d := d) hp hR hu
   refine ⟨C, hC_nn, ?_⟩
   intro x y hx hy
-  exact hbound (ball_inter_closedHalfSpace_subset_ball hx)
-    (ball_inter_closedHalfSpace_subset_ball hy)
+  exact hbound (inter_subset_left hx)
+    (inter_subset_left hy)
 
 theorem smooth_morrey_pair_bound_uniform_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -94,11 +84,11 @@ theorem smooth_morrey_pair_bound_uniform_halfSpace
             ‖u x - u y‖ ≤ C * (dist x y) ^ (1 - (d : ℝ) / p) *
               (eLpNorm (fun z => ‖fderiv ℝ u z‖) (ENNReal.ofReal p)
                 (volume.restrict (Metric.ball x₀ R))).toReal := by
-  obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_pair_bound_uniform (d := d) hp hR
+  obtain ⟨C, hC_nn, hbound⟩ := Sobolev.Euclidean.Embedding.Morrey.smooth_morrey_pair_bound_uniform (d := d) hp hR
   refine ⟨C, hC_nn, ?_⟩
   intro u hu x y hx hy
-  exact hbound hu (ball_inter_closedHalfSpace_subset_ball hx)
-    (ball_inter_closedHalfSpace_subset_ball hy)
+  exact hbound hu (inter_subset_left hx)
+    (inter_subset_left hy)
 
 theorem smooth_morrey_sup_bound_uniform_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -112,10 +102,10 @@ theorem smooth_morrey_sup_bound_uniform_halfSpace
                 (volume.restrict (Metric.ball x₀ R))).toReal +
              (eLpNorm (fun z => ‖fderiv ℝ u z‖) (ENNReal.ofReal p)
                 (volume.restrict (Metric.ball x₀ R))).toReal) := by
-  obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_sup_bound_uniform (d := d) hp hR
+  obtain ⟨C, hC_nn, hbound⟩ := Sobolev.Euclidean.Embedding.Morrey.smooth_morrey_sup_bound_uniform (d := d) hp hR
   refine ⟨C, hC_nn, ?_⟩
   intro u hu x hx
-  exact hbound hu x (ball_inter_closedHalfSpace_subset_ball hx)
+  exact hbound hu x (inter_subset_left hx)
 
 theorem ball_subset_openHalfSpace_of_dist_pos
     {x₀ : E} {R : ℝ}
@@ -167,7 +157,6 @@ theorem morrey_holder_representative_halfSpace_interior
     {x₀ : E} {R : ℝ} (hR : 0 < R)
     (hx₀ : R ≤ x₀ 0)
     {Ω : Set E}
-    (hΩ : DifferentialGeometry.Analysis.Sobolev.Euclidean.IsHalfSpaceRelOpen Ω)
     (h_ball_sub : Metric.ball x₀ R ⊆ Ω)
     {u : E → ℝ}
     (hu : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
@@ -181,7 +170,6 @@ theorem morrey_holder_representative_halfSpace_interior
             DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace,
         ‖ũ x - ũ y‖ ≤ C * (dist x y) ^ (1 - (d : ℝ) / p) * G) := by
   classical
-  have _ := hΩ
   have h_ball_sub_int :
       Metric.ball x₀ R ⊆
         DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω :=
@@ -201,7 +189,7 @@ theorem morrey_holder_representative_halfSpace_interior
   let hw_ball : DeGiorgi.MemW1pWitness (ENNReal.ofReal p) u (Metric.ball x₀ R) :=
     DeGiorgi.MemW1pWitness.restrict h_ball_open h_ball_sub_int hw_int
   obtain ⟨ũ, CHolder, hũ_cont, hC_nn, h_ae, h_holder⟩ :=
-    morrey_holder_representative (d := d) hp hR hw_ball
+    Sobolev.Euclidean.Embedding.Morrey.morrey_holder_representative (d := d) hp hR hw_ball
   set G : ℝ := (eLpNorm (fun z => ‖hw_ball.weakGrad z‖) (ENNReal.ofReal p)
     (volume.restrict (Metric.ball x₀ R))).toReal with hG_def
   have hG_nn : 0 ≤ G := ENNReal.toReal_nonneg
@@ -214,7 +202,6 @@ theorem morrey_sup_bound_halfSpace_interior
     {x₀ : E} {R : ℝ} (hR : 0 < R)
     (hx₀ : R ≤ x₀ 0)
     {Ω : Set E}
-    (hΩ : DifferentialGeometry.Analysis.Sobolev.Euclidean.IsHalfSpaceRelOpen Ω)
     (h_ball_sub : Metric.ball x₀ R ⊆ Ω)
     {u : E → ℝ}
     (hu : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
@@ -226,7 +213,6 @@ theorem morrey_sup_bound_halfSpace_interior
             DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace,
         ‖ũ x‖ ≤ C * (Nu + G)) := by
   classical
-  have _ := hΩ
   have h_ball_sub_int :
       Metric.ball x₀ R ⊆
         DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω :=
@@ -246,7 +232,7 @@ theorem morrey_sup_bound_halfSpace_interior
   let hw_ball : DeGiorgi.MemW1pWitness (ENNReal.ofReal p) u (Metric.ball x₀ R) :=
     DeGiorgi.MemW1pWitness.restrict h_ball_open h_ball_sub_int hw_int
   obtain ⟨ũ, CSup, hũ_cont, hC_nn, h_ae, h_sup⟩ :=
-    morrey_sup_bound (d := d) hp hR hw_ball
+    Sobolev.Euclidean.Embedding.Morrey.morrey_sup_bound (d := d) hp hR hw_ball
   set Nu : ℝ := (eLpNorm u (ENNReal.ofReal p)
     (volume.restrict (Metric.ball x₀ R))).toReal with hNu_def
   set G : ℝ := (eLpNorm (fun z => ‖hw_ball.weakGrad z‖) (ENNReal.ofReal p)
@@ -268,7 +254,7 @@ theorem morrey_sup_bound_halfSpace_interior
   rw [h_sum_eq] at h_initial
   exact h_initial
 
-end EuclideanMorrey
-end Sobolev
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean

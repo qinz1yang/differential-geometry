@@ -1,25 +1,25 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.ChartInvariance
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
 
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.ChartInvariance
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 def divergenceGWithBoundary
     (g : SmoothRiemannianMetric I M)
@@ -46,9 +46,9 @@ theorem divergence_g_with_boundary_eq_divergence_g_of_isInteriorPoint
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     {x : M} (hx_int : x ∈ I.interior M) :
-    divergenceGWithBoundary (I := I) g X x = divergenceG (I := I) g X x := by
+    divergenceGWithBoundary (I := I) g X x = Local.Formula.divergenceG (I := I) g X x := by
   unfold divergenceGWithBoundary
-  rw [divergence_g_def]
+  rw [Local.divergence_g_def]
   exact localDivergenceWithin_eq_localDivergence_of_isInteriorPoint
     (I := I) g x X (mem_chart_source H x) hx_int
 
@@ -63,22 +63,13 @@ theorem divergence_g_with_boundary_contMDiff [T2Space M]
   filter_upwards [hx] with y hy
   exact voss_weyl_divergence_with_boundary_formula g x X hy
 
-
-theorem divergence_g_with_boundary_contMDiffOn_interior [T2Space M]
-    (g : SmoothRiemannianMetric I M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ContMDiffOn I 𝓘(ℝ) ∞ (divergenceGWithBoundary (I := I) g X)
-      (I.interior M) :=
-  (divergence_g_with_boundary_contMDiff g X).contMDiffOn
-
-
 theorem divergence_g_with_boundary_continuousOn_interior [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
-  (divergence_g_with_boundary_contMDiffOn_interior (I := I) g X).continuousOn
+  (divergence_g_with_boundary_contMDiff g X).contMDiffOn.continuousOn
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence

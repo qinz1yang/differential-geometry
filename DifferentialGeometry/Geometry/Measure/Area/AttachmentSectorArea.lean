@@ -1,14 +1,16 @@
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
-import DifferentialGeometry.Geometry.Measure.Area.CylinderArea
-import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
-import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.CylinderArea
+public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+public import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
+public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
 
+public section
 
 noncomputable section
 
 open Manifold Set DifferentialGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -16,9 +18,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
-
-
-
 
 theorem attachDiskAnnulus_sector_area (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : ℂ → M) (H : ℝ × loopCircle → M) {K : ℝ≥0}

@@ -3,14 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.IsomorphicSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSectors
+
+@[expose] public section
 
 open Set Topology Metric
 
@@ -21,11 +19,6 @@ def crossQuarter (i : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
 
 def crossQuarterTriangle (r : ℝ) (i : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
   {p | ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ r ∧ p = (a • fourSpokeModelLeaf i, b)}
-
-theorem fourSpokeModelLeaf_dot_self (i : Fin 4) :
-    (fourSpokeModelLeaf i).1 * (fourSpokeModelLeaf i).1 +
-      (fourSpokeModelLeaf i).2 * (fourSpokeModelLeaf i).2 = 1 := by
-  rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;> norm_num [fourSpokeModelLeaf]
 
 theorem norm_fourSpokeModelLeaf (i : Fin 4) : ‖fourSpokeModelLeaf i‖ = 1 := by
   rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;>
@@ -128,7 +121,7 @@ theorem exists_isPLHomeomorphOn_Icc_geometricLink_crossQuarterTriangle
           β 1 ∈ G '' {p | ∃ a : ℝ, 0 < a ∧ p = (a • fourSpokeModelLeaf i, 0)} := by
   classical
   set l := fourSpokeModelLeaf i with hldef
-  have hl : l.1 * l.1 + l.2 * l.2 = 1 := fourSpokeModelLeaf_dot_self i
+  have hl : l.1 * l.1 + l.2 * l.2 = 1 := fourSpokeModelLeaf_norm i
   have hG0 : G 0 = 0 := by simpa using hhom 0 0 le_rfl
   set Ginv := Function.invFunOn G univ with hGinvdef
   have hGinvG : ∀ q, Ginv (G q) = q := fun q => hG.bijOn.invOn_invFunOn.1 (mem_univ q)
@@ -355,7 +348,7 @@ theorem exists_quarterLink_complex {G : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × 
     rintro i _ ⟨q, hq, rfl⟩
     rw [hK₀space]
     exact hrball (crossQuarterTriangle_subset_closedBall i hq)
-  have h0K₀ : (0 : (ℝ × ℝ) × ℝ) ∈ K₀.space := hK₀space ▸ openSimplex_subset_convexHull T h0T
+  have h0K₀ : (0 : (ℝ × ℝ) × ℝ) ∈ K₀.space := hK₀space ▸ DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T h0T
   obtain ⟨K₁, hK₁, hK₁fin, h0K₁⟩ := exists_isSubdivision_singleton_mem K₀ h0K₀
   have : Finite K₁.faces := hK₁fin.to_subtype
   obtain ⟨K₂, hK₂, hK₂fin, hK₂Q⟩ := exists_isSubdivision_subcomplexes K₁

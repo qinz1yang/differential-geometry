@@ -1,18 +1,22 @@
-import DifferentialGeometry.Topology.Handle.Manifold
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Topology.Handle.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Manifold IsManifold
 open scoped Manifold Topology
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
+open DifferentialGeometry.Topology.Handle
 
 namespace DifferentialGeometry.Topology.Manifold
 
 noncomputable section
 
-private local instance (m : ℕ) : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
+local instance ClosedBall.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
 private local instance (m : ℕ) : IsManifold (𝓡∂ (m + 1)) (⊤ : ℕ∞) (ClosedCell (m + 1)) :=
@@ -45,7 +49,7 @@ private theorem boundaryForward_contDiff (m : ℕ) (e : Fin (m + 1) ≃ Fin (m +
     ContDiff ℝ (⊤ : ℕ∞) (boundaryForward m e) :=
   closedCellCons_contDiff.comp
     ((contDiff_const.sub (contDiff_norm_sq ℝ)).prodMk
-      ((closedCellTail_contDiff (m := m)).comp (closedCellPermute_contDiff e)))
+      ((closedCellTail_contDiff (m := m)).comp ((closedCellPermute e).contDiff)))
 
 private theorem boundaryForward_radicand (m : ℕ) (e : Fin (m + 1) ≃ Fin (m + 1))
     (x : EuclideanSpace ℝ (Fin (m + 1))) :

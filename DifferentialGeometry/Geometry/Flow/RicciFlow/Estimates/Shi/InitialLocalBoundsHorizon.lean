@@ -1,92 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.ConstantMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.BernsteinMaximum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.ConstantMonotonicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalBounds
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open Set Bundle
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem shifted_curvature_norm {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (a t : ℝ) (k : ℕ) (x : M) :
-    nablaKRm04NormSqIntrinsic (S.timeShift a) k t x =
-      nablaKRm04NormSqIntrinsic S k (t + a) x := by
-  unfold nablaKRm04NormSqIntrinsic
-  rw [nablaKRm_eq_iterCov, nablaKRm_eq_iterCov]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
-private theorem shifted_parabolic_operator {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (F : ℝ → M → ℝ)
-    {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)
-    (hF : ∀ x : M, DifferentiableAt ℝ (fun s => F s x) (t + η)) (x : M) :
-    parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0)
-        (fun s y => F (s + η) y) t x =
-      parabolicOperatorWithDrift (flowG (S.timeShift (-η))) (T + η)
-        (fun _ _ => 0) F (t + η) x := by
-  have hTf : 0 < T + η := add_pos_of_pos_of_nonneg hT hη
-  have htc : t ∈ Icc 0 T := ⟨ht.1.le, ht.2⟩
-  have htη : t + η ∈ Icc 0 (T + η) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  have hd := (hF x).hasDerivAt.comp t ((hasDerivAt_id t).add_const η)
-  have hd' : HasDerivAt (fun s => F (s + η) x) (deriv (fun s => F s x) (t + η)) t := by
-    simpa only [mul_one, id_eq, Function.comp_def] using hd
-  rw [parabolicOperatorWithDrift_eq, parabolicOperatorWithDrift_eq,
-    hd'.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hT) t htc),
-    (hF x).hasDerivAt.hasDerivWithinAt.derivWithin ((uniqueDiffOn_Icc hTf) (t + η) htη)]
-  congr 1
-  simp only [heatOperatorWithDrift, laplacianAt, driftTerm, flowG,
-    SolutionOn.timeShift, SolutionFamily.timeShift, SolutionFamily.connection,
-    add_neg_cancel_right, map_zero, zero_apply, add_zero]
-
-private theorem shifted_bernstein_reaction
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    {T η Astar : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (hAstar : 1 ≤ Astar)
-    (m : ℕ) {t : ℝ} (ht : t ∈ Ioc 0 T) (hreg : t ∈ D.regular) (x : M)
-    (hu0 : nablaKRm04NormSqIntrinsic S 0 t x ≤ 1)
-    (hIH : ∀ j : ℕ, 1 ≤ j → j ≤ m →
-      (t + η) ^ j * nablaKRm04NormSqIntrinsic S j t x ≤ Astar ^ 2) :
-    let F := fun s y =>
-      shiHigherBernsteinQuantity (S.timeShift (-η)) m (shiHigherShift Astar) (s + η) y
-    parabolicOperatorWithDrift (flowG S) T (fun _ _ => 0) F t x ≤
-      -(shiHigherBernsteinCoeff Astar / (t + η)) * F t x ^ 2 +
-        shiHigherBernsteinConst (Module.finrank ℝ E) m (T + η) Astar / (t + η) := by
-  have hreg' : t + η ∈ (D.timeShift (-η)).regular := by
-    change t + η + -η ∈ D.regular
-    simpa only [add_neg_cancel_right] using hreg
-  let F := shiHigherBernsteinQuantity (S.timeShift (-η)) m (shiHigherShift Astar)
-  have hd : ∀ y : M, DifferentiableAt ℝ (fun s => F s y) (t + η) :=
-    fun y => differentiableAt_shiHigherBernsteinQuantity (S.timeShift (-η))
-      (isSolutionOn_timeShift hS (-η)) m (shiHigherShift Astar) hreg' y
-  dsimp only
-  rw [shifted_parabolic_operator S F hT hη ht hd x]
-  apply parabolicOperatorWithDrift_shiHigherBernsteinQuantity_sq_le
-    (S.timeShift (-η)) (isSolutionOn_timeShift hS (-η))
-    (add_pos_of_pos_of_nonneg hT hη) hAstar m
-    (show t + η ∈ Icc 0 (T + η) from ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-    (by linarith [ht.1]) hreg' x
-  · simpa only [shifted_curvature_norm, add_neg_cancel_right] using hu0
-  · intro j hj hjm
-    simpa only [shifted_curvature_norm, add_neg_cancel_right] using hIH j hj hjm
-
 private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {T η Astar eps A : ℝ} (hT : 0 < T) (hη : 0 < η) (hAstar : 1 ≤ Astar)
-    (m : ℕ) (cut : ShiFixedCutoff (flowG S) T eps)
+    (m : ℕ) (cut : ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) T eps)
     (hreg : Ioc 0 T ⊆ D.regular)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (S.base.metric p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
+          (S.metric p.1) x₀ p.2 i j)
         (Icc 0 T ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {Ω Ω' : Set M} (hsupp : cut.support ⊆ Ω)
     (hone : ∀ t ∈ Icc 0 T, ∀ x ∈ Ω', cut.chi t x = 1)
@@ -107,7 +48,7 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
       (a + (t + η) ^ m * nablaKRm04NormSqIntrinsic S m t x) *
         ((t + η) ^ (m + 1) * nablaKRm04NormSqIntrinsic S (m + 1) t x) := by
     simp only [F, shiHigherBernsteinQuantity, shiWeightedNormSq,
-      shifted_curvature_norm, add_neg_cancel_right]
+      nablaKRm04NormSqIntrinsic_timeShift, add_neg_cancel_right]
   have hnonneg : ∀ t ∈ Icc 0 T, ∀ x : M, 0 ≤ F t x := by
     intro t ht x
     exact shiHigherBernsteinQuantity_nonneg (S.timeShift (-η)) m
@@ -143,13 +84,13 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
   have hcont : ContinuousOn (fun p : ℝ × M => F p.1 p.2) (spacetimeSlab (M := M) T) := by
     have hn (j : ℕ) : ContinuousOn (fun p : ℝ × M => nablaKRm04NormSqIntrinsic S j p.1 p.2)
         (Icc 0 T ×ˢ univ) := by
-      have hh := (covariantRiemannNormSq_contMDiffOn S.base.metric (Icc 0 T)
+      have hh := (covariantRiemannNormSq_contMDiffOn S.metric (Icc 0 T)
         (uniqueDiffOn_Icc hT) hgram j).continuousOn
       apply hh.congr
       intro p _
       dsimp only
       unfold nablaKRm04NormSqIntrinsic
-      rw [nablaKRm_eq_iterCov]
+      rw [DifferentialGeometry.Geometry.Metric.Family.nablaKRm_eq_iterCov]
       rfl
     have hw : ContinuousOn (fun p : ℝ × M => p.1 + η) (Icc 0 T ×ˢ univ) :=
       continuous_fst.continuousOn.add continuousOn_const
@@ -173,8 +114,8 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
       (zero_le_one.trans hAstar) (Module.finrank ℝ E) m) hη.le
     hnonneg hinitF hcont hd
     (fun t _ _ x => (hspace t).contMDiffAt.mdifferentiableAt (by simp))
-    (fun t _ _ x => gradientFun_mdiffAt ((flowG S).metric t) (hspace t) x)
-    (fun t ht hp x hx => shifted_bernstein_reaction S hS hT hη.le hAstar m
+    (fun t _ _ x => gradientFun_mdiffAt ((DifferentialGeometry.Geometry.Metric.Family.flowG S).metric t) (hspace t) x)
+    (fun t ht hp x hx => parabolicOperatorWithDrift_shiHigherBernsteinQuantity_timeShift_le S hS hT hη.le hAstar m
       ⟨hp, ht.2⟩ (hreg ⟨hp, ht.2⟩) x (hu0 t ht x (hmem t ht x hx))
       (fun j hj hjm => hIH j hj hjm t ht x (hmem t ht x hx)))
   intro t ht x hx
@@ -199,15 +140,15 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
     (N : ℕ) (T : ℝ) (eps : Fin N → ℝ) (A : ℕ → ℝ)
     (hA : ∀ j, 1 ≤ j → j ≤ N → 0 ≤ A j) :
     ∃ B : ℝ, 1 ≤ B ∧ ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
-      [IsManifold I ∞ X] [T2Space X], ∀ (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := X) D), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S →
+      [IsManifold I ∞ X] [T2Space X], ∀ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)), ∀ θ : ℝ, 0 < θ → θ ≤ T → IsSolutionOn S D →
       Ioc 0 θ ⊆ D.regular →
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (S.base.metric p.1) x₀ p.2 i j)
+          (fun p : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
+            (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) →
-      ∀ (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)),
+      ∀ (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) θ (eps k)),
       (∀ k, k < N → Ω (k + 1) ⊆ Ω k) →
       (∀ k : Fin N, (fc k).support ⊆ Ω k.val) →
       (∀ k : Fin N, ∀ t ∈ Icc 0 θ, ∀ x ∈ Ω (k.val + 1), (fc k).chi t x = 1) →
@@ -217,14 +158,14 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
         nablaKRm04NormSqIntrinsic S k t x ≤ B := by
   classical
   let Good := fun (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
-      [IsManifold I ∞ X] [T2Space X] (D : RealTimeInterval)
-      (S : SolutionOn (I := I) (M := X) D) (θ : ℝ)
-      (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)) =>
-    IsSolutionOn S ∧ Ioc 0 θ ⊆ D.regular ∧
+      [IsManifold I ∞ X] [T2Space X] (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X)) (θ : ℝ)
+      (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) θ (eps k)) =>
+    IsSolutionOn S D ∧ Ioc 0 θ ⊆ D.regular ∧
       (∀ (x₀ : X) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-          (fun p : ℝ × X => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (S.base.metric p.1) x₀ p.2 i j)
+          (fun p : ℝ × X => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
+            (S.metric p.1) x₀ p.2 i j)
           (Icc 0 θ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ k, k < N → Ω (k + 1) ⊆ Ω k) ∧
       (∀ k : Fin N, (fc k).support ⊆ Ω k.val) ∧
@@ -233,8 +174,8 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
       (∀ k, 1 ≤ k → k ≤ N → ∀ x ∈ Ω 0, nablaKRm04NormSqIntrinsic S k 0 x ≤ A k)
   have hb : ∀ m : ℕ, m ≤ N → ∃ B : ℝ, 1 ≤ B ∧
       ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
-      [IsManifold I ∞ X] [T2Space X], ∀ (D : RealTimeInterval) (S : SolutionOn (I := I) (M := X) D)
-        (θ : ℝ) (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (flowG S) θ (eps k)),
+      [IsManifold I ∞ X] [T2Space X], ∀ (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := X))
+        (θ : ℝ) (Ω : ℕ → Set X) (fc : ∀ k : Fin N, ShiFixedCutoff (DifferentialGeometry.Geometry.Metric.Family.flowG S) θ (eps k)),
       0 < θ → θ ≤ T → Good X D S θ Ω fc → ∀ k ≤ m, ∀ t ∈ Icc 0 θ, ∀ x ∈ Ω m,
         (t + 1) ^ k * nablaKRm04NormSqIntrinsic S k t x ≤ B ^ 2 := by
     intro m
@@ -311,4 +252,4 @@ theorem exists_uniform_curvature_derivative_bound_of_bounded_horizon_fixedCutoff
   have hw : 1 ≤ (t+1)^k := one_le_pow₀ (by linarith [ht.1])
   exact (le_mul_of_one_le_left (nablaKRm04NormSqIntrinsic_nonneg S k t x) hw).trans hh
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

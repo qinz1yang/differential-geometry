@@ -2,19 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.FixedPoints
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.FixedPoints
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.BoundaryStabilizer
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology AsymptoticRays Busemann BusemannCocycle
-open ElementaryGroups BoundaryFixedPoints
+open DifferentialGeometry.Hyperbolic
+open AsymptoticRays DifferentialGeometry.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
+open ElementaryGroups
 
 variable {n : ℕ}
 
@@ -82,14 +87,17 @@ theorem exists_positive_boundary_lift (hn : 1 ≤ n) (g : PO n 1) (ξ : Boundary
   · refine ⟨A, rfl, ?_⟩
     change matOf A *ᵥ ξ.val = |tc (matOf A *ᵥ ξ.val)| • ξ.val
     rwa [abs_of_nonneg hpos]
-  · refine ⟨-A, BoundaryExtension.mk'_neg_eq_mk' A, ?_⟩
+  · refine ⟨-A, LorentzModel.Boundary.mk'_neg_eq_mk' A, ?_⟩
     have hmat : matOf (-A) = -matOf A := by
       change MatrixSum.ofMatrix.symm (-A : LorGrp n).val = -MatrixSum.ofMatrix.symm A.val
       rw [Unitary.coe_neg]
       exact map_neg _ _
     change matOf (-A) *ᵥ ξ.val = |tc (matOf A *ᵥ ξ.val)| • ξ.val
     rw [hmat, Matrix.neg_mulVec, he]
-    simp only [tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    simp only [hsmul, ξ.tc_eq, mul_one]
     rw [abs_of_nonpos (le_of_not_ge hpos), neg_smul]
 
 theorem dirTo_boundaryPairPoint (ξ η : BoundaryH n) (hne : ξ ≠ η) :
@@ -131,7 +139,7 @@ theorem rayTo_boundaryPairPoint_val (ξ η : BoundaryH n) (hne : ξ ≠ η) (t :
   have hplus : Real.exp t = Real.cosh t + Real.sinh t := by
     rw [Real.cosh_eq, Real.sinh_eq]
     ring
-  have hminus : Real.exp (-t) = Real.cosh t - Real.sinh t := (cosh_sub_sinh t).symm
+  have hminus : Real.exp (-t) = Real.cosh t - Real.sinh t := (Real.cosh_sub_sinh t).symm
   rw [hplus, hminus]
   change Real.cosh t • ((Real.sqrt (-2 * lorB ξ.val η.val))⁻¹ • (ξ.val + η.val)) +
     Real.sinh t • ((Real.sqrt (-2 * lorB ξ.val η.val))⁻¹ • (ξ.val - η.val)) = _
@@ -149,7 +157,10 @@ theorem smul_axis_ray (hn : 1 ≤ n) (g : PO n 1) (ξ η : BoundaryH n)
     rw [← hA] at hη
     exact (po_boundary_smul_mk hn A η).symm.trans hη
   have hcA : tc (matOf A *ᵥ ξ.val) = c := by
-    rw [hAξ, tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hAξ, hsmul, ξ.tc_eq, mul_one]
   have hmul := boundary_eigenvalue_mul A hne (boundary_fixed_of_eigen A ξ hc.ne' hAξ) hAη
   rw [hcA] at hmul
   have hcη : tc (matOf A *ᵥ η.val) = c⁻¹ := by
@@ -236,7 +247,7 @@ theorem exists_ray_displacement_bound (hn : 1 ≤ n) (g : PO n 1) (ξ : Boundary
     ((lorB p'.val ξ.val / lorB p.val ξ.val + lorB p.val ξ.val / lorB p'.val ξ.val) / 2)),
     fun t ht => ?_⟩
   change dist (g • rayTo p ξ t) (rayTo p ξ t) ≤ _
-  have he := BoundaryExtension.po_smul_rayTo hn g p ξ t
+  have he := LorentzModel.Boundary.po_smul_rayTo hn g p ξ t
   rw [hξ] at he
   rw [he]
   exact dist_rayTo_rayTo_le p' p ξ ht
@@ -268,7 +279,7 @@ theorem finite_conjugates_of_scale_gt_one (hn : 1 ≤ n)
         = dist p (((((g ^ k)⁻¹ * h * g ^ k : Γ) : PO n 1)) • p) := dist_comm _ _
     _ = dist (((g : PO n 1) ^ k) • p)
         ((h : PO n 1) • (((g : PO n 1) ^ k) • p)) :=
-      (LatticeCompactness.displacement_conj hn ((g : PO n 1) ^ k) h p).symm
+      (Lattices.displacement_conj hn ((g : PO n 1) ^ k) h p).symm
     _ = dist ((h : PO n 1) •
         rayTo p ξ ((k : ℝ) * Real.log (poConfFactor hn (g : PO n 1) ξ)))
         (rayTo p ξ ((k : ℝ) * Real.log (poConfFactor hn (g : PO n 1) ξ))) := by
@@ -348,7 +359,7 @@ theorem elementary_geometry (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
   rcases finite_or_infinite Γ with hfinite | hinfinite
   · let := hfinite
     let := Fintype.ofFinite Γ
-    obtain ⟨p, hp, _⟩ := EquivariantMap.exists_fixed_point_of_finite_subgroup hn Γ
+    obtain ⟨p, hp, _⟩ := EquivariantMaps.exists_fixed_point_of_finite_subgroup hn Γ
     exact Or.inl ⟨hfinite, p, fun γ => hp γ γ.property⟩
   · let := hinfinite
     rcases helem with ⟨hfinite, _⟩ | ⟨ξ, hξfin, _⟩
@@ -400,4 +411,4 @@ theorem busemann_smul_on_parabolic_stabilizer (hn : 1 ≤ n)
   rwa [hh, poConfFactor_eq_one_on_parabolic_stabilizer hn Γ hΓ g ξ hg hunique h hh,
     Real.log_one, sub_zero] at he
 
-end DifferentialGeometry.BoundaryStabilizer
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

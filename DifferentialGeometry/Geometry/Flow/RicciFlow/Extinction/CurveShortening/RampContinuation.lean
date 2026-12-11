@@ -1,11 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
+module
+
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.RampContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
+
+@[expose] public section
 
 noncomputable section
+
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -14,73 +20,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace ProductCurve.IsSolutionOn
 
-omit [CompleteSpace E] in
-theorem mono {g : ℝ → SmoothRiemannianMetric I M} {lambda : ℝ} {J K : Set ℝ}
-    {c : ProductCurve M} (hK : K ⊆ J)
-    (huniq : ∀ t ∈ K, UniqueMDiffWithinAt 𝓘(ℝ, ℝ) K t)
-    (h : c.IsSolutionOn g lambda J) :
-    c.IsSolutionOn g lambda K where
-  smooth := ⟨h.smooth.1.mono (Set.prod_mono Subset.rfl hK),
-    h.smooth.2.mono (Set.prod_mono Subset.rfl hK)⟩
-  immersed := fun x t ht => h.immersed x t (hK ht)
-  equation := by
-    intro x t ht
-    have hy : DifferentiableWithinAt ℝ (c.y x) J t := by
-      have hz : ContDiffWithinAt ℝ ∞ (fun s : ℝ => ((x, s) : ℝ × ℝ)) J t := by fun_prop
-      exact ((h.smooth.2 (x, t) ⟨mem_univ x, hK ht⟩).comp t hz
-        (fun s hs' => ⟨mem_univ x, hs'⟩)).differentiableWithinAt (by simp)
-    have hMD : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => c.projection.lift x s) J t :=
-      (c.projection.time_slice_contMDiffWithinAt (I := I) J h.smooth.1 x t
-        (hK ht)).mdifferentiableWithinAt (by simp)
-    have hmem : J ∈ 𝓝[K] t := Filter.mem_of_superset self_mem_nhdsWithin hK
-    have h1 : mfderivWithin 𝓘(ℝ, ℝ) I (fun s : ℝ => c.projection.lift x s) K t
-        = mfderivWithin 𝓘(ℝ, ℝ) I (fun s : ℝ => c.projection.lift x s) J t :=
-      hMD.mfderivWithin_mono_of_mem_nhdsWithin (huniq t ht) hmem
-    have h2 : derivWithin (c.y x) K t = derivWithin (c.y x) J t :=
-      derivWithin_subset hK (huniq t ht).uniqueDiffWithinAt hy
-    have hvel : c.velocity (I := I) K x t = c.velocity (I := I) J x t := by
-      simp only [ProductCurve.velocity, CurveMap.velocity, h1, h2]
-    rw [hvel]
-    exact h.equation x t (hK ht)
-
-omit [CompleteSpace E] in
-theorem mono_Icc {g : ℝ → SmoothRiemannianMetric I M} {lambda : ℝ} {a a' b' b : ℝ}
-    (ha : a ≤ a') (hb : b' ≤ b) (hab : a' < b') {c : ProductCurve M}
-    (h : c.IsSolutionOn g lambda (Icc a b)) :
-    c.IsSolutionOn g lambda (Icc a' b') :=
-  mono (Icc_subset_Icc ha hb)
-    (fun t ht => ((uniqueDiffOn_Icc hab) t ht).uniqueMDiffWithinAt) h
-
 end ProductCurve.IsSolutionOn
 
 namespace ProductCurve.IsRampOn
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem mono {g : ℝ → SmoothRiemannianMetric I M} {lambda : ℝ} {J K : Set ℝ}
-    {c : ProductCurve M} (hK : K ⊆ J) (h : c.IsRampOn g lambda J) :
-    c.IsRampOn g lambda K :=
-  ⟨fun x t ht => h.1 x t (hK ht), fun x t ht => h.2 x t (hK ht)⟩
 
 end ProductCurve.IsRampOn
 
 variable [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
 
-variable {D : RealTimeInterval} {a b : ℝ}
+variable {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 structure RampUniformExtension
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) where
   localTime : ℝ
   local_time_pos : 0 < localTime
-  exists_from_start : ∀ c₀ : ProductCurve M, c₀.SmoothOn (I := I) {a} →
+  exists_from_start : ∀ c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M, c₀.SmoothOn (I := I) {a} →
     c₀.IsRampOn B.family.metric lambda {a} →
-    ∃ c : ProductCurve M,
+    ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c.IsSolutionOn B.family.metric lambda (Icc a (a + localTime)) ∧
       c.IsRampOn B.family.metric lambda (Icc a (a + localTime)) ∧
       (∀ z, c.map z a = c₀.map z a) ∧
       ∀ x t, t ∈ Icc a (min b (a + localTime)) →
         c.curvature B.family.metric lambda x t ≤
           c₀.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t
-  extend : ∀ (T : ℝ) (c c₀ : ProductCurve M),
+  extend : ∀ (T : ℝ) (c c₀ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M),
     a ≤ T → T < b → c₀.SmoothOn (I := I) {a} →
     c₀.IsRampOn B.family.metric lambda {a} →
     (∀ z, c.map z a = c₀.map z a) →
@@ -89,7 +52,7 @@ structure RampUniformExtension
     (∀ x t, t ∈ Icc a T →
       c.curvature B.family.metric lambda x t ≤
         c₀.curvatureEnvelope B.family.metric lambda B.B₀ B.C a b t) →
-    ∃ c' : ProductCurve M,
+    ∃ c' : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c'.IsSolutionOn B.family.metric lambda (Icc a (T + localTime)) ∧
       c'.IsRampOn B.family.metric lambda (Icc a (T + localTime)) ∧
       (∀ z t, t ∈ Icc a T → c'.map z t = c.map z t) ∧
@@ -100,7 +63,7 @@ structure RampUniformExtension
 def RampLocalUniqueness
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ) : Prop :=
   ∀ (s t₁ t₂ : ℝ), a ≤ s → s < t₁ → s < t₂ → t₁ ≤ b → t₂ ≤ b →
-    ∀ c₁ c₂ : ProductCurve M,
+    ∀ c₁ c₂ : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
       c₁.IsSolutionOn B.family.metric lambda (Icc s t₁) →
       c₂.IsSolutionOn B.family.metric lambda (Icc s t₂) →
       (∀ z, c₁.map z s = c₂.map z s) →
@@ -108,12 +71,7 @@ def RampLocalUniqueness
 
 namespace RampExistenceInput
 
-private theorem min_eq_right_of_lt (b x : ℝ) (h : min b x < b) : min b x = x := by
-  rcases le_total b x with hbx | hxb
-  · rw [min_eq_left hbx] at h
-    exact absurd h (lt_irrefl b)
-  · exact min_eq_right hxb
-
+omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem of_uniformExtension_and_localUniqueness
     (B : RicciBackground (I := I) (M := M) D a b) (lambda : ℝ)
     (H : RampUniformExtension (I := I) (M := M) (D := D) (a := a) (b := b) B lambda)
@@ -122,7 +80,7 @@ theorem of_uniformExtension_and_localUniqueness
   refine ⟨?_, ?_⟩
   · intro c₀ hsmooth hramp₀
     have hτ : 0 < H.localTime := H.local_time_pos
-    have key : ∀ n : ℕ, 1 ≤ n → ∃ c : ProductCurve M,
+    have key : ∀ n : ℕ, 1 ≤ n → ∃ c : DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve M,
         c.IsSolutionOn B.family.metric lambda (Icc a (min b (a + (n : ℝ) * H.localTime))) ∧
         c.IsRampOn B.family.metric lambda (Icc a (min b (a + (n : ℝ) * H.localTime))) ∧
         (∀ z, c.map z a = c₀.map z a) ∧
@@ -137,7 +95,7 @@ theorem of_uniformExtension_and_localUniqueness
           norm_num
         rw [hgoal]
         exact ⟨c,
-          ProductCurve.IsSolutionOn.mono_Icc le_rfl (min_le_right _ _)
+          DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.IsSolutionOn.mono_Icc le_rfl (min_le_right _ _)
             (lt_min B.lt (by linarith)) hsol,
           hramp.mono (Icc_subset_Icc le_rfl (min_le_right _ _)),
           hdat,
@@ -165,7 +123,9 @@ theorem of_uniformExtension_and_localUniqueness
             mul_nonneg (Nat.cast_nonneg n) hτ.le
           have hle : a ≤ min b (a + (n : ℝ) * H.localTime) := le_min B.lt.le (by linarith)
           have heq : min b (a + (n : ℝ) * H.localTime) = a + (n : ℝ) * H.localTime :=
-            min_eq_right_of_lt b _ hlt
+            min_eq_right_of_lt (lt_of_not_ge fun hxb => by
+              rw [min_eq_left hxb] at hlt
+              exact absurd hlt (lt_irrefl b))
           obtain ⟨c', hsol', hramp', hagree, hcurv'⟩ :=
             H.extend (min b (a + (n : ℝ) * H.localTime)) c c₀ hle hlt hsmooth hramp₀
               hdat hsol hramp hcurv
@@ -182,7 +142,7 @@ theorem of_uniformExtension_and_localUniqueness
           have hpos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) * H.localTime :=
             mul_pos (Nat.cast_pos.mpr (Nat.succ_pos n)) hτ
           refine ⟨c',
-            ProductCurve.IsSolutionOn.mono_Icc le_rfl hle' (lt_min B.lt (by linarith)) hsol',
+            DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve.IsSolutionOn.mono_Icc le_rfl hle' (lt_min B.lt (by linarith)) hsol',
             hramp'.mono (Icc_subset_Icc le_rfl hle'), ?_, ?_⟩
           · intro z
             rw [hagree z a ⟨le_rfl, hle⟩]
@@ -206,4 +166,4 @@ theorem of_uniformExtension_and_localUniqueness
 
 end RampExistenceInput
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.RicciFlow.Extinction.CurveShortening

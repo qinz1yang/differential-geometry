@@ -1,4 +1,13 @@
-import DifferentialGeometry.Topology.SphereSeparation.TopologicalRelativeUnion
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.Order.SuccPred.Fin
+public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+public import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -151,7 +160,6 @@ theorem reducedSingularH0IsoInt_of_relativeH1
       (reducedSingularH0 (TopCat.of A) ≅ ModuleCat.of ℤ ℤ) := by
   obtain ⟨e⟩ := hrel
   exact ⟨(relativeH1IsoReducedH0 A hH1).symm ≪≫ e⟩
-
 
 theorem isZero_integerSingularHomology_one_of_contractible
     (X : Type) [TopologicalSpace X] [ContractibleSpace X] :

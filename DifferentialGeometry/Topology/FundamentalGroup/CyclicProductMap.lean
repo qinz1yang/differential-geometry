@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
-import DifferentialGeometry.Topology.FundamentalGroup.Product
-import Mathlib.Algebra.Group.Equiv.TypeTags
+module
+
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
+public import DifferentialGeometry.Topology.FundamentalGroup.Product
+
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -57,14 +61,21 @@ theorem surjective_fundamentalGroup_snd_of_nullhomotopic_fiber
   have hleft (a : FundamentalGroup M p.1) :
       e.symm (a, 1) = FundamentalGroup.map l p.1 a := by
     rw [fundamentalGroupProdEquiv_symm_apply]
+    obtain ⟨a⟩ := a
+    change Path.Homotopic.Quotient p.1 p.1 at a
     induction a using Path.Homotopic.Quotient.ind with
     | mk a =>
+      apply CategoryTheory.End.ext
       change Path.Homotopic.Quotient.mk (a.prod (Path.refl p.2)) =
         Path.Homotopic.Quotient.mk (a.map l.continuous)
       congr 1
   have hkill (a : FundamentalGroup M p.1) : F (e.symm (a, 1)) = 1 := by
     rw [hleft]
-    exact (Path.Homotopic.Quotient.map_comp).symm.trans
+    have hmap : F (FundamentalGroup.map l p.1 a) = FundamentalGroup.map (f.comp l) p.1 a := by
+      apply CategoryTheory.End.ext
+      change (a.toPath.map l).map f = a.toPath.map (f.comp l)
+      exact Path.Homotopic.Quotient.map_comp.symm
+    exact hmap.trans
       (fundamentalGroup_map_eq_one_of_nullhomotopic (f.comp l) hnull p.1 a)
   have hfactor (a : FundamentalGroup (M × Q) p) :
       F a = L (FundamentalGroup.map ContinuousMap.snd p a) := by
@@ -79,9 +90,16 @@ theorem surjective_fundamentalGroup_snd_of_nullhomotopic_fiber
   have hcomp (a : FundamentalGroup X x) :
       FundamentalGroup.map (f.comp g) x a =
         L (FundamentalGroup.map (ContinuousMap.snd.comp g) x a) := by
-    exact Path.Homotopic.Quotient.map_comp.trans
-      ((hfactor (FundamentalGroup.map g x a)).trans
-        (congrArg L Path.Homotopic.Quotient.map_comp.symm))
+    have h₁ : FundamentalGroup.map (f.comp g) x a = F (FundamentalGroup.map g x a) := by
+      apply CategoryTheory.End.ext
+      change a.toPath.map (f.comp g) = (a.toPath.map g).map f
+      exact Path.Homotopic.Quotient.map_comp
+    have h₂ : FundamentalGroup.map ContinuousMap.snd p (FundamentalGroup.map g x a) =
+        FundamentalGroup.map (ContinuousMap.snd.comp g) x a := by
+      apply CategoryTheory.End.ext
+      change (a.toPath.map g).map ContinuousMap.snd = a.toPath.map (ContinuousMap.snd.comp g)
+      exact Path.Homotopic.Quotient.map_comp.symm
+    exact h₁.trans ((hfactor (FundamentalGroup.map g x a)).trans (congrArg L h₂))
   have hL : Function.Surjective L := by
     intro a
     obtain ⟨b, hb⟩ := honto a

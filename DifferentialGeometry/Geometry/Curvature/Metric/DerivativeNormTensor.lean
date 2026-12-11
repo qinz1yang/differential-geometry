@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -16,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem iteratedCurvatureTensor_eq_iterCov (g : SmoothRiemannianMetric I M)
     (k : ℕ) :

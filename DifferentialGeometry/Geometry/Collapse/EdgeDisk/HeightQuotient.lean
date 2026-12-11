@@ -1,32 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
 
-/-!
-# EDP03 kernel: the full height quotient estimate (and EDP02's height arithmetic)
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-Frozen blueprint master207B, lemma `lem:fibration-edge-original-buffer-and-height` (EDP03, lines
-6837–6947) and lemma `lem:fibration-actual-edge-height-localization` (EDP02, lines 6748–6835).
-
-In `R_i` units put `q = ρ/R_i`, `p = P/R_i` (so the original height is `t = p/q`), `S = s/R_i` and
-`B = A/R_i` (so the actual height is `T = B/S`). With `κ = C_ρΛ` and `ϑ = κΔ`:
-
-* `edgeHeight_quotient_hasFDerivAt`: the FULL quotient rule
-  `D(T - t) = (DB - Dp)/S + (1/S - 1/q) Dp - (T/S) DS + (t/q) Dq`;
-* `edgeHeight_quotient_value_lt`: `|T - t| < 2c₃ + 10ϑ`;
-* `edgeHeight_quotient_deriv_lt`: the norm of that derivative is `< 2c₃ + 20ϑ`;
-* `edgeHeight_EH`: both are `< h_* = 50(c₃ + ϑ) < 1/1000` (EH);
-* `edgeHeight_low_band_lt`: on `t < .3Δ`, `T < .31Δ`;
-* EDP02's arithmetic: `edgeBeta_lt` (`β = (1 + 2P₀)·5c₃/4 < 1/1000`),
-  `edgeHeight_high_branch_lt` (`t(1 - β) < 4Δ(1 + c₃) + c₃ ⇒ t < 4.01Δ`),
-  `edgeHeight_low_branch_lt` (`(.35Δ + c₃)/(1 - c₃) < 4Δ`, also with `3.5Δ`);
-* (EDist) arithmetic: `edgeDist_enclosure_lt` (`a ≤ 5 ⇒ < 8`, `a ≤ 4.2 ⇒ < 6`).
-
-The hypotheses are the normalized forms of (SD) (EDP01), (AE) (GAF02) and the Lipschitz bound of the
-physical smoothing, used as in the blueprint, except that `‖Dq‖ ≤ Λ` is weakened to `‖Dq‖ ≤ κ`
-(`C_ρ ≥ 1`). The binding to the actual `P` (LFR27), `A` (GAF02) and the enclosure (LFR28) is not in
-the tree.
--/
+public section
 
 set_option autoImplicit false
 
@@ -37,34 +17,10 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
 
-/-- The full quotient rule for `T - t = B/S - p/q`. -/
-theorem edgeHeight_quotient_hasFDerivAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {p q S B : E → ℝ} {x : E} {dp dq dS dB : E →L[ℝ] ℝ} (hp : HasFDerivAt p dp x)
-    (hq : HasFDerivAt q dq x) (hS : HasFDerivAt S dS x) (hB : HasFDerivAt B dB x)
-    (hq0 : q x ≠ 0) (hS0 : S x ≠ 0) :
-    HasFDerivAt (fun y => B y / S y - p y / q y)
-      ((S x)⁻¹ • (dB - dp) + ((S x)⁻¹ - (q x)⁻¹) • dp - (B x / S x / S x) • dS +
-        (p x / q x / q x) • dq) x := by
-  have hSi : HasFDerivAt (fun y => (S y)⁻¹) ((-(S x ^ 2)⁻¹) • dS) x :=
-    (hasDerivAt_inv hS0).comp_hasFDerivAt x hS
-  have hqi : HasFDerivAt (fun y => (q y)⁻¹) ((-(q x ^ 2)⁻¹) • dq) x :=
-    (hasDerivAt_inv hq0).comp_hasFDerivAt x hq
-  have h := (hB.mul hSi).sub (hp.mul hqi)
-  have hfun : (fun y => B y / S y - p y / q y) = (fun y => B y * (S y)⁻¹ - p y * (q y)⁻¹) := by
-    funext y
-    rw [div_eq_mul_inv, div_eq_mul_inv]
-  rw [hfun]
-  convert h using 1
-  ext v
-  simp
-  field_simp
-  ring
-
 section Estimates
 
 variable {p q S B c₃ κ Δ : ℝ}
 
-/-- Common consequences of the normalized hypotheses. -/
 theorem edgeHeight_aux (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * q) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ)
     (hϑ : κ * Δ < 1 / 1000000) :
     κ < 1 / 1000000 ∧ q * (1 - κ) ≤ S ∧ 98 / 100 < S := by
@@ -75,7 +31,6 @@ theorem edgeHeight_aux (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * q) (hΔ : 1 �
   refine ⟨hκ1, hSlow, ?_⟩
   nlinarith
 
-/-- (EH), value: `|T - t| < 2c₃ + 10ϑ`. -/
 theorem edgeHeight_quotient_value_lt (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * q)
     (hB : |B - p| < c₃ * q) (ht0 : 0 ≤ p / q) (ht : p / q < 5 * Δ) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ)
     (hϑ : κ * Δ < 1 / 1000000) :
@@ -108,7 +63,6 @@ theorem edgeHeight_quotient_value_lt (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * 
     nlinarith
   linarith
 
-/-- (EH), derivative: the norm of the derivative of `T - t` is `< 2c₃ + 20ϑ`. -/
 theorem edgeHeight_quotient_deriv_lt {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {dp dq dS dB : V} (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * q) (hB : |B - p| < c₃ * q)
     (ht0 : 0 ≤ p / q) (ht : p / q < 5 * Δ) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ)
@@ -123,7 +77,6 @@ theorem edgeHeight_quotient_deriv_lt {V : Type*} [NormedAddCommGroup V] [NormedS
   have hc₃0 : 0 < c₃ := by
     have := abs_nonneg (B - p)
     nlinarith
-  -- reciprocal bounds
   have hSi : S⁻¹ < 103 / 100 := by
     rw [inv_lt_comm₀ hS0 (by norm_num)]
     linarith
@@ -132,12 +85,10 @@ theorem edgeHeight_quotient_deriv_lt {V : Type*} [NormedAddCommGroup V] [NormedS
     linarith
   have hSi0 : 0 < S⁻¹ := inv_pos.mpr hS0
   have hqi0 : 0 < q⁻¹ := inv_pos.mpr hq0
-  -- |T| < 6Δ
   have hT : |B / S| < 6 * Δ := by
     have := abs_sub_abs_le_abs_sub (B / S) (p / q)
     rw [abs_of_nonneg ht0] at this
     nlinarith
-  -- the four terms
   have t1 : ‖S⁻¹ • (dB - dp)‖ ≤ c₃ * (103 / 100) := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hSi0, mul_comm]
     exact mul_le_mul hdB.le hSi.le hSi0.le hc₃0.le
@@ -177,9 +128,7 @@ theorem edgeHeight_quotient_deriv_lt {V : Type*} [NormedAddCommGroup V] [NormedS
       5 * Δ * (102 / 100) * κ < 2 * c₃ + 20 * (κ * Δ) := by nlinarith
   linarith
 
-/-- **(EH) of EDP03.** On the band, both `|T - t|` and the norm of `D(T - t)` are less than
-`h_* = 50(c₃ + ϑ)`, and `h_* < 1/1000`. -/
-theorem edgeHeight_EH {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+theorem edgeHeight {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {dp dq dS dB : V} (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * q) (hB : |B - p| < c₃ * q)
     (ht0 : 0 ≤ p / q) (ht : p / q < 5 * Δ) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ)
     (hϑ : κ * Δ < 1 / 1000000) (hc₃ : c₃ < 1 / 100000) (hdS : ‖dS‖ ≤ κ) (hdq : ‖dq‖ ≤ κ)
@@ -195,8 +144,6 @@ theorem edgeHeight_EH {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   have hϑ0 : 0 ≤ κ * Δ := mul_nonneg hκ (by linarith)
   refine ⟨by linarith, by linarith, by linarith⟩
 
-/-- EDP03, low band: if `t < .3Δ` then `T < .31Δ`. Only the upper value bound `B < p + c₃q` is used
-(the original auxiliary vector lies between zero and `ρt`). -/
 theorem edgeHeight_low_band_lt (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * q) (hB : B - p < c₃ * q)
     (ht : p / q < 3 / 10 * Δ) (hΔ : 1 ≤ Δ) (hκ : 0 ≤ κ) (hϑ : κ * Δ < 1 / 1000000)
     (hc₃ : c₃ < 1 / 100000) :
@@ -216,13 +163,11 @@ theorem edgeHeight_low_band_lt (hq : 99 / 100 < q) (hS : |S - q| ≤ κ * q) (hB
 
 end Estimates
 
-/-- EDP02, (EZ): `β = (1 + 2P₀)·(5c₃/4) < 1/1000` under (SE)'s `c₃ < [10⁵(P₀ + 1)]⁻¹`. -/
 theorem edgeBeta_lt {P₀ c₃ : ℝ} (hc : 0 ≤ c₃)
     (hcP : c₃ * (100000 * (P₀ + 1)) < 1) :
     (1 + 2 * P₀) * (5 * c₃ / 4) < 1 / 1000 := by
   nlinarith
 
-/-- EDP02, high branch: `t(1 - β) < 4Δ(1 + c₃) + c₃` forces `t < 4.01Δ`. -/
 theorem edgeHeight_high_branch_lt {t β c₃ Δ : ℝ} (hβ : β < 1 / 1000)
     (hc : c₃ < 1 / 100000) (hΔ : 1 ≤ Δ)
     (h : t * (1 - β) < 4 * Δ * (1 + c₃) + c₃) :
@@ -233,7 +178,6 @@ theorem edgeHeight_high_branch_lt {t β c₃ Δ : ℝ} (hβ : β < 1 / 1000)
     mul_le_mul_of_nonneg_right hcon (by linarith)
   nlinarith
 
-/-- EDP02, low branch and interior: `(.35Δ + c₃)/(1 - c₃) < 4Δ` and `(3.5Δ + c₃)/(1 - c₃) < 4Δ`. -/
 theorem edgeHeight_low_branch_lt {c₃ Δ : ℝ} (hc : c₃ < 1 / 100000)
     (hΔ : 1 ≤ Δ) :
     (35 / 100 * Δ + c₃) / (1 - c₃) < 4 * Δ ∧ (7 / 2 * Δ + c₃) / (1 - c₃) < 4 * Δ := by
@@ -244,8 +188,6 @@ theorem edgeHeight_low_branch_lt {c₃ Δ : ℝ} (hc : c₃ < 1 / 100000)
   · rw [div_lt_iff₀ h1]
     nlinarith
 
-/-- (EDist) arithmetic of EDP03: with all original errors at most `10⁻⁸`, the enclosure radius
-`√((a + μ)² + (a(1 + λ) + μ + 2τ)²) + τ` is `< 8` for `a ≤ 5` and `< 6` for `a ≤ 4.2`. -/
 theorem edgeDist_enclosure_lt {a lam μ τ : ℝ} (ha : 0 ≤ a) (hl0 : 0 ≤ lam)
     (hl : lam ≤ 1 / 100000000) (hμ0 : 0 ≤ μ) (hμ : μ ≤ 1 / 100000000) (hτ0 : 0 ≤ τ)
     (hτ : τ ≤ 1 / 100000000) :
@@ -265,5 +207,22 @@ theorem edgeDist_enclosure_lt {a lam μ τ : ℝ} (ha : 0 ≤ a) (hl0 : 0 ≤ la
       have hx : a * lam ≤ 5 / 100000000 := by nlinarith
       nlinarith
     linarith
+
+end DifferentialGeometry.Geometry.Collapse.EdgeDisk
+
+namespace DifferentialGeometry.Geometry.Collapse.EdgeDisk
+
+theorem adjustedScale_constant_le {L b N c S : ℝ} (hL : 0 ≤ L) (hb : 0 ≤ b) (hN : 0 ≤ N)
+    (hc : 0 ≤ c) (hS : 0 < S) :
+    80 / 3 ≤ 100 * (L + 1) * (1 + b + N * c / S) ∧
+      1 + 80 * N * c * L / (3 * S) + 80 / 3 * (b * L) ≤
+        100 * (L + 1) * (1 + b + N * c / S) := by
+  have hq : 0 ≤ N * c / S := div_nonneg (mul_nonneg hN hc) hS.le
+  have hrw : 80 * N * c * L / (3 * S) = 80 / 3 * L * (N * c / S) := by
+    field_simp
+  rw [hrw]
+  constructor
+  · nlinarith [mul_nonneg hL hb, mul_nonneg hL hq]
+  · nlinarith [mul_nonneg hL hb, mul_nonneg hL hq]
 
 end DifferentialGeometry.Geometry.Collapse.EdgeDisk

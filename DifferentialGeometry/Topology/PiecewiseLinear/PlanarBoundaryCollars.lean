@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskBoundary
+
+public section
 
 open Set Topology
 
@@ -26,7 +29,6 @@ theorem IsPLHomeomorphOn.exists_disk_boundary_collar
       A ∈ 𝓝ˢ[D] (r '' stdSimplexBoundary 2) ∧
       MapsTo ρ ((r '' stdSimplexBoundary 2) ×ˢ Ico (0 : ℝ) 1)
         (D \ (r '' stdSimplexBoundary 2)) := by
-  classical
   let _ : DecidableEq (Fin 3 → ℝ) := Classical.decEq _
   let Δ : Set (Fin 3 → ℝ) := Convexity.StdSimplex.coordinateSet ℝ (Fin 3)
   let C : Set (Fin 3 → ℝ) := stdSimplexBoundary 2

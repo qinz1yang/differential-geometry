@@ -1,8 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 
+public section
+
+section
 
 open Filter Set Topology
 open scoped NNReal
@@ -75,7 +81,7 @@ theorem arzela_ascoli_subseq_tendsto_locally_uniformly_of_locally_holderOnWith
   have hequi : Equicontinuous f :=
     equicontinuous_of_locally_holderOnWith f hr hholder
   let fc : Nat → C(X, F) := fun n => ⟨f n, hequi.continuous n⟩
-  rcases arzela_ascoli_subseq_tendsto_locally_uniformly fc hequi hbdd with
+  rcases DifferentialGeometry.Analysis.Calculus.Compactness.arzelaAscoli_subseq_vec fc hequi hbdd with
     ⟨phi, g, hphi, hconv⟩
   refine ⟨phi, g, hphi, g.continuous, ?_⟩
   intro K hK

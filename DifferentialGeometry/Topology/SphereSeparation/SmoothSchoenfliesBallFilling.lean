@@ -1,12 +1,33 @@
-import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
-import DifferentialGeometry.Topology.SphereSeparation.Schoenflies
-import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
-import DifferentialGeometry.Topology.Embedding.Sphere
+module
+
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
+public import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Function Set Metric Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 noncomputable section
 
@@ -15,10 +36,7 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 local notation "E³" => EuclideanThree
 local notation "S²" => sphere (0 : E³) 1
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [Module.finrank_fin_fun]⟩
-
-private theorem isSmoothEmbedding_coe_sphereThree :
+theorem isSmoothEmbedding_coe_sphereThree :
     IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (fun x : S² => (x : E³)) :=
   isSmoothEmbedding_coe_sphere (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
@@ -86,9 +104,8 @@ theorem exists_diffeomorph_image_ball_of_diffeomorph_comp_coe (Φ : E³ ≃ₘ[�
       (isSmoothEmbedding_coe_sphereThree.postcomp_diffeomorph Φ)
       (Diffeomorph.refl 𝓘(ℝ, E³) E³ ∞)).toSphereSides
     d₀.compactSide d₀.endSide d₀.isOpen_compactSide d₀.isOpen_endSide
-    d₀.isConnected_compactSide d₀.isConnected_endSide d₀.disjoint
+    d₀.isConnected_compactSide d₀.disjoint
     (by rw [hidx]; simpa only [Diffeomorph.coe_toHomeomorph] using d₀.union_eq_compl)
-    d₀.isCompact_closure_compactSide
-    d₀.not_isCompact_closure_endSide).1
+    d₀.isCompact_closure_compactSide).1
 
 end DifferentialGeometry.Topology.SphereSeparation

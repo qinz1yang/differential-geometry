@@ -1,16 +1,22 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
-import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
+module
 
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
+public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Geometry.Connection.MetricTrace
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -19,14 +25,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 theorem normSq_hessian_metricTrace_le
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
     normSq0S g x 2
-      (hessianSec (I := I) (leviCivitaConnectionOfMetric g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g)
+      (hessianSec (I := I) (leviCivitaConnection g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally g)
         (fun y => metricTracePair0SAt g (A y)) (trace02_smooth g A) x) ≤
       (Module.finrank ℝ E : ℝ) ^ 4 * normSq0S g x 4 (iterCov g 2 A 2 x) := by
   let B := metricTraceFirstTwoField g A
@@ -45,10 +49,10 @@ theorem normSq_hessian_metricTrace_le
 
 theorem sqrt_normSq_hessian_metricTrace_le
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) ∞ 2) (x : M) :
     Real.sqrt (normSq0S g x 2
-      (hessianSec (I := I) (leviCivitaConnectionOfMetric g)
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally g)
+      (hessianSec (I := I) (leviCivitaConnection g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally g)
         (fun y => metricTracePair0SAt g (A y)) (trace02_smooth g A) x)) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         Real.sqrt (normSq0S g x 4 (iterCov g 2 A 2 x)) := by

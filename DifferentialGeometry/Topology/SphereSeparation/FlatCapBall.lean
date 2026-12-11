@@ -1,9 +1,53 @@
-import DifferentialGeometry.Topology.Embedding.FlatCap
-import DifferentialGeometry.Topology.SphereSeparation.FlatCapCollar
-import DifferentialGeometry.Topology.SphereSeparation.FlatCapCorner
-import DifferentialGeometry.Topology.Handle.FlatCapCollarRounding
-import DifferentialGeometry.Topology.SphereSeparation.FlatCapRoundedRegions
-import DifferentialGeometry.Topology.Handle.HalfBallComparison
+module
+
+public import DifferentialGeometry.Topology.Handle.FlatCapCollarRounding
+public import DifferentialGeometry.Topology.Handle.HalfBallComparison
+public import DifferentialGeometry.Topology.SphereSeparation.FlatCapCollar
+public import DifferentialGeometry.Topology.SphereSeparation.FlatCapCorner
+public import DifferentialGeometry.Topology.SphereSeparation.FlatCapRoundedRegions
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Separation.GDelta
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -12,7 +56,7 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 variable (m : ℕ)
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1))) = m + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_diffeomorph_halfBall_flat_cap
     {X : Type*} {e f g : X → EuclideanSpace ℝ (Fin ((m + 1) + 1))}
@@ -95,7 +139,7 @@ theorem exists_diffeomorph_halfBall_flat_cap
       have hcoord := congrArg Prod.snd (hkcoord p)
       change (k.toOpenPartialHomeomorph (Ψ p)).2 = _ at hcoord
       rwa [hpq, k.toOpenPartialHomeomorph.right_inv hq] at hcoord
-    rw [← hpq, hside p ⟨ball_subset_ball hRR'.le hp.1.1, hp.1.2⟩, hqcoord]
+    rw [← hpq, hside p ⟨_root_.Metric.ball_subset_ball hRR'.le hp.1.1, hp.1.2⟩, hqcoord]
     apply and_congr_left
     intro _
     constructor <;> intro h <;> nlinarith [norm_nonneg p.1]
@@ -120,7 +164,7 @@ theorem exists_diffeomorph_halfBall_flat_cap
       0 ≤ q.2.1 ∧ 0 ≤ q.2.2 ∧ q.2.1 + q.2.2 ≤ ε} ⊆ k.target := hkstrip ε hερ hεb
   obtain ⟨Φ, hΦ, _⟩ := exists_diffeomorph_flat_cap_rounding_closure df dg Ψ χ
     k.toOpenPartialHomeomorph hR' ha hab hε hε1 hεb hερ hσ hχS hcap hflat hfix hgfix
-    (fun p hp => hret p ⟨ball_subset_ball hRR'.le hp.1, hp.2⟩) hks
+    (fun p hp => hret p ⟨_root_.Metric.ball_subset_ball hRR'.le hp.1, hp.2⟩) hks
     (fun p _ _ => congrArg Prod.snd (hkcoord p)) hraw hstripe
   let C := L.toDiffeomorph.toPartialDiffeomorph.trans c
   let k₀ := OpenPartialHomeomorph.halfBallCorner 1 v

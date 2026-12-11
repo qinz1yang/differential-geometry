@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.ChartTangent
-import DifferentialGeometry.Geometry.Boundary.LevelComponents
+module
+
+public import DifferentialGeometry.Geometry.Boundary.LevelComponents
+public import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
+
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold
@@ -7,19 +11,11 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
-
-theorem boundary_extChartAt_eq_projE (x y : BoundaryManifold I M)
-    (hy : y.1 ∈ (chartAt H x.1).source) :
-    extChartAt hI.boundaryI x y = hI.projE (extChartAt I x.1 y.1) := by
-  rw [← modelBoundaryParam_extChartAt_boundary x y hy]
-  change _ = hI.projE (I (hI.inclH (hI.boundaryI.symm (extChartAt hI.boundaryI x y))))
-  rw [hI.proj_inclH_compat]
-  exact (hI.boundaryI.toHomeomorph.right_inv _).symm
+  {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 variable {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace G] [TopologicalSpace N] [ChartedSpace G N]
@@ -41,10 +37,10 @@ theorem contMDiffWithinAt_boundaryInclusion_comp_iff
     refine ⟨hc, hp.congr_of_eventuallyEq ?_ ?_⟩
     · filter_upwards [hf.continuousWithinAt.preimage_mem_nhdsWithin
         ((chartAt H (f x).1).open_source.mem_nhds (mem_chart_source H (f x).1))] with y hy
-      exact boundary_extChartAt_eq_projE (f x) (f y) hy
-    · exact boundary_extChartAt_eq_projE (f x) (f x) (mem_chart_source H (f x).1)
+      exact Manifold.Boundary.extChartAt_boundary_eq_proj (f x) (f y) hy
+    · exact Manifold.Boundary.extChartAt_boundary_eq_proj (f x) (f x) (mem_chart_source H (f x).1)
   · intro hf
-    exact boundaryInclusion_contMDiff.contMDiffAt.comp_contMDiffWithinAt x hf
+    exact DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff.contMDiffAt.comp_contMDiffWithinAt x hf
 
 theorem contMDiff_boundaryInclusion_comp_iff {f : N → BoundaryManifold I M} :
     ContMDiff J I ∞ (boundaryInclusion I M ∘ f) ↔ ContMDiff J hI.boundaryI ∞ f := by

@@ -1,18 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
+module
 
-/-!
-# The radial profile of the dihedral model of `RP³ # RP³`
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
-Chapter 7, packet P8c. With `ω = 3π/4` the profile
-`μ s = 2 cos (ω (s + 1/4)) / cos (ω (s - 1/4))` is smooth, positive and strictly decreasing on
-`(-5/12, 5/12)`, satisfies the inversion identity `μ s * μ (-s) = 4` and, with
-`κ = 2 cos (3π/8) = μ (1/4)`, the neck identity `μ s + μ (1/2 - s) = 2κ`. In stereographic
-coordinates `w ↦ π (σ⁻¹ (μ s • w))` the first identity is the antipodal map and the second one is
-the affine collar gluing `r ↦ 2 - r` of the connected sum.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +12,7 @@ noncomputable section
 open Real Set
 open scoped ContDiff
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 def dihedralFrequency : ℝ := 3 * π / 4
 
@@ -69,11 +60,9 @@ theorem dihedralProfile_mul_neg {s : ℝ} (hs : s ∈ dihedralDomain) :
   rw [e1, e2, cos_neg, cos_neg, div_mul_div_comm, div_eq_iff (mul_ne_zero hb ha)]
   ring
 
-theorem cos_three_pi_div_eight_pos : 0 < cos (3 * π / 8) := by
-  apply cos_pos_of_mem_Ioo
-  constructor <;> linarith [pi_pos]
-
-theorem dihedralNeck_pos : 0 < dihedralNeck := mul_pos two_pos cos_three_pi_div_eight_pos
+theorem dihedralNeck_pos : 0 < dihedralNeck :=
+  mul_pos two_pos (cos_pos_of_mem_Ioo (x := 3 * π / 8)
+    ⟨by linarith [pi_pos], by linarith [pi_pos]⟩)
 
 theorem dihedralNeck_lt_one : dihedralNeck < 1 := by
   have h : cos (3 * π / 8) < cos (π / 3) :=
@@ -89,7 +78,8 @@ theorem dihedralProfile_quarter : dihedralProfile (1 / 4) = dihedralNeck := by
     show 3 * π / 4 * (1 / 4 - 1 / 4 : ℝ) = 0 by ring, cos_zero, div_one]
 
 theorem dihedralProfile_neg_quarter : dihedralProfile (-(1 / 4)) = 4 / dihedralNeck := by
-  have hc := cos_three_pi_div_eight_pos.ne'
+  have hc : cos (3 * π / 8) ≠ 0 :=
+    (cos_pos_of_mem_Ioo (x := 3 * π / 8) ⟨by linarith [pi_pos], by linarith [pi_pos]⟩).ne'
   unfold dihedralProfile dihedralNeck dihedralFrequency
   rw [show 3 * π / 4 * (-(1 / 4) + 1 / 4) = 0 by ring,
     show 3 * π / 4 * (-(1 / 4) - 1 / 4 : ℝ) = -(3 * π / 8) by ring, cos_zero, cos_neg]
@@ -183,4 +173,4 @@ theorem lt_dihedralProfile_iff {t : ℝ} (ht : t ∈ dihedralDomain) :
   exact strictAntiOn_dihedralProfile.lt_iff_gt (Icc_subset_dihedralDomain ⟨le_rfl,
     by norm_num⟩) ht
 
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

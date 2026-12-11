@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NonconstantCoefficient
-import DifferentialGeometry.Analysis.Integration.Measure.SmoothDensity
-import DifferentialGeometry.Geometry.Curvature.DiskRegularizer
+module
 
+public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDensity
+public import DifferentialGeometry.Geometry.Conformal.DiskRegularizer
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NonconstantCoefficient
 
+public section
 
 noncomputable section
 
@@ -15,9 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
-
-
-
 
 theorem SmoothDiskExtension.exists_curvature_density
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)} {U : ℂ → M}
@@ -35,9 +34,6 @@ theorem SmoothDiskExtension.exists_curvature_density
   exact exists_smooth_nonneg_density
     (hc.isOpen_inter_preimage Metric.isOpen_ball isOpen_Ioi) ⟨z, hz, hpos⟩
     (mul_pos (by norm_num) Real.pi_pos)
-
-
-
 
 theorem SmoothDiskExtension.exists_curvature_regularizer
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)} {U : ℂ → M}

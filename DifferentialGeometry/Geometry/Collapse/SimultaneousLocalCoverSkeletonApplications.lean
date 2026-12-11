@@ -1,16 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
+module
 
-/-!
-# Consumer: the three nonzero families cover the complement of the zero stratum, with ONE early
-# multiplicity bound
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousLocalCoverSkeleton
 
-LPA06 (A:30645–30652): "Choose the integer bound strictly larger than the last number; it depends
-on the fixed numerical C only, NOT on Δ, w′ or the late manifold. Sum three such bounds for the three
-families." From `eventually_simultaneous_local_cover`: on one tail and one scale, the circle, slim
-and strong-edge families cover every point outside the zero stratum, and at every point the number
-of their support balls (`B(j, 2·10⁶ρ(j))`, resp. `B(j, 2·10⁶Δρ(j))`) is at most
-`2 N₀ + N₁`, a number fixed before `Δ`, `w′` and the manifold.
--/
+public section
 
 set_option autoImplicit false
 
@@ -18,22 +10,20 @@ noncomputable section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian
-open GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+open DifferentialGeometry.Geometry.Comparison.Volume.Model
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe uE uH u
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-/-- **The nonzero families of LPA06 with their summed early multiplicity.** -/
 theorem eventually_nonzero_families_cover_with_multiplicity (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
       ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ →
@@ -49,8 +39,8 @@ theorem eventually_nonzero_families_cover_with_multiplicity (hdim : Module.finra
         (g : ∀ i, SmoothRiemannianMetric I (X i)),
         (∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b)) →
         ∀ (α : ℕ → ℝ), Tendsto α atTop atTop →
-        (∀ i (p : X i), ENNReal.ofReal (α i * firstVolumeScale (g i) p (α i)⁻¹) ≤
-          curvatureRadius (g i) p) →
+        (∀ i (p : X i), ENNReal.ofReal (α i * Comparison.Volume.firstVolumeScale (g i) p (α i)⁻¹) ≤
+          Curvature.CurvatureRadius.curvatureRadius (g i) p) →
       ∀ᶠ i in atTop, ∃ ρ : X i → ℝ, ∃ hρpos : ∀ p, 0 < ρ p, ∃ J Js Je : Set (X i),
         J.Finite ∧ Js.Finite ∧ Je.Finite ∧
         (∀ x : X i, x ∈ scaledSplittingStratum.{u, 0} ρ hρpos β 0 ∨
@@ -82,6 +72,6 @@ theorem eventually_nonzero_families_cover_with_multiplicity (hdim : Module.finra
   obtain ⟨ρ, hρpos, -, -, -, -, -, -, -, -, -, J, hJfin, -, -, -, hJmult, Js, Je, hJsfin, -, -, -,
     hJsmult, hJefin, -, -, -, -, hJemult, hcov, -⟩ := hi
   refine ⟨ρ, hρpos, J, Js, Je, hJfin, hJsfin, hJefin, hcov, fun x => ?_⟩
-  linarith [hJmult x, hJsmult x, hJemult x]
+  linarith only [hJmult x, hJsmult x, hJemult x]
 
 end DifferentialGeometry.Geometry.Collapse

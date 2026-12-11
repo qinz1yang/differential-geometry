@@ -1,23 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductBackground
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Bernstein
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CurvatureBound
+
+public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-    {D : RealTimeInterval} {a b : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
 
 theorem exists_uniform_curvatureDerivative_bound_of_curvatureSq_le_div
-    (B : RicciBackground (I := I) (M := M) D a b) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) :
     ∃ C : ℝ, B.C ≤ C ∧ ∀ lambda : ℝ, 0 < lambda → ∀ c : ProductCurve M,
       ∀ J : Set ℝ, UniqueDiffOn ℝ J → c.IsSolutionOn B.family.metric lambda J →
       ∀ s u K : ℝ, s < u → Icc s u ⊆ Icc a b → Icc s u ⊆ J → 1 ≤ K → u - s ≤ 1 →
@@ -31,7 +31,7 @@ theorem exists_uniform_curvatureDerivative_bound_of_curvatureSq_le_div
   intro lambda hlambda c J hJ hc s u K hsu hwindow hinterval hK hlen hk
   let _ := A.charts
   let _ := A.smoothManifold
-  obtain ⟨D', _, _, hBG⟩ := exists_quotientProduct_ricciBackground_on_regular A B
+  obtain ⟨D', _, _, hBG⟩ := RicciFlow.Extinction.CurveShortening.exists_quotientProduct_ricciBackground_on_regular A B
   obtain ⟨Bhat, hfamily, _, _, _, hBC⟩ := hBG lambda hlambda
   have hm : Bhat.family.metric = fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda :=
     congrArg (fun G => G.metric) hfamily
@@ -45,14 +45,14 @@ theorem exists_uniform_curvatureDerivative_bound_of_curvatureSq_le_div
     exact c.map_curvatureSq_eq A B.family.metric lambda hlambda hc.smooth hc.immersed x t (hinterval ht)
   have hC' : Bhat.C ≤ C := hBC.trans_le hC
   have hDR (x t : ℝ) (ht : t ∈ Icc s u) :
-      DifferentialGeometry.Tensor0SBundle.normSq0S (Bhat.family.metric t) (c.map.lift x t) 5
-        (DifferentialGeometry.Tensor0SBundle.totalNabla0SFun 4 (Bhat.family.connection t) (Bhat.family.rm04 t) (c.map.lift x t)) ≤ C ^ 2 := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (Bhat.family.metric t) (c.map.lift x t) 5
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 4 (Bhat.family.connection t) (Bhat.family.rm04 t) (c.map.lift x t)) ≤ C ^ 2 := by
     rw [hfamily]
     exact (hprod lambda hlambda t (hwindow ht) (c.map.lift x t)).1
   have hDDRic (x t : ℝ) (ht : t ∈ Icc s u) :
-      DifferentialGeometry.Tensor0SBundle.normSq0S (Bhat.family.metric t) (c.map.lift x t) 4
-        (DifferentialGeometry.Tensor0SBundle.totalNabla0SFun 3 (Bhat.family.connection t)
-          (DifferentialGeometry.CheegerGromovCompactness.covStep (Bhat.family.metric t) 2 (Bhat.family.ricci t)) (c.map.lift x t)) ≤ C ^ 2 := by
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (Bhat.family.metric t) (c.map.lift x t) 4
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.totalNabla0SFun 3 (Bhat.family.connection t)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep (Bhat.family.metric t) 2 (Bhat.family.ricci t)) (c.map.lift x t)) ≤ C ^ 2 := by
     rw [hfamily]
     exact (hprod lambda hlambda t (hwindow ht) (c.map.lift x t)).2
   have hh := c.map.curvatureDerivative_bernstein_bound_of_curvatureSq_le_div Bhat hsu hwindow
@@ -67,7 +67,7 @@ theorem exists_uniform_curvatureDerivative_bound_of_curvatureSq_le_div
   rwa [htransport] at hresult
 
 theorem exists_uniform_curvature_and_derivative_bounds
-    (B : RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
+    (B : RicciFlow.Extinction.CurveShortening.RicciBackground (I := I) (M := M) D a b) (L₀ Θ₀ : ℝ) (hL₀ : 0 ≤ L₀) (hΘ₀ : 0 ≤ Θ₀) :
     ∃ δ r₀ A₁ : ℝ, 0 < δ ∧ δ < 1 ∧ 0 < r₀ ∧ r₀ ≤ 1 ∧ 0 < A₁ ∧
       ∀ lambda : ℝ, 0 < lambda → ∀ c : ProductCurve M, ∀ J : Set ℝ,
       UniqueDiffOn ℝ J → c.IsSolutionOn B.family.metric lambda J →
@@ -87,7 +87,7 @@ theorem exists_uniform_curvature_and_derivative_bounds
     have h0 := B.B₀_nonneg
     have h1 := B.B₁_nonneg
     have h2 := B.B₂_nonneg
-    dsimp only [RicciBackground.C] at hC
+    dsimp only [RicciFlow.Extinction.CurveShortening.RicciBackground.C] at hC
     linarith only [hC, h0, h1, h2]
   refine ⟨δ, r₀, 256 * (1 + 64 * (1 + C)) ^ 2, hδ, hδ1, hr₀, hr₀1, by positivity, ?_⟩
   intro lambda hlambda c J hJ hc hlen₀ htotal₀ s u r has hsu hub hinterval hr hrr₀ hlen htime hsmall x
@@ -106,4 +106,4 @@ theorem exists_uniform_curvature_and_derivative_bounds
     (by norm_num) htime1 hk x
   exact hh.trans_eq (by rw [div_pow]; ring)
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.ProductCurve
+end DifferentialGeometry.Geometry.Flow.CurveShortening.ProductCurve

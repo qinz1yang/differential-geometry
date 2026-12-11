@@ -1,91 +1,30 @@
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Construction
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalPositivity
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Topology.VectorBundle.Hom
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace Topology
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian Bundle
+open DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+open Bundle
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {A : E → E → E → E → ℝ}
-
-private theorem smul_two (hA : IsAlgCurvForm A) (c : ℝ) (u v w z : E) :
-    A u (c • v) w z = c * A u v w z := by
-  rw [hA.anti_first u, hA.smul_left, hA.anti_first v]
-  ring
-
-private theorem smul_three (hA : IsAlgCurvForm A) (c : ℝ) (u v w z : E) :
-    A u v (c • w) z = c * A u v w z := by
-  rw [hA.pair_swap u v, hA.smul_left, hA.pair_swap w z]
-
-private theorem smul_four (hA : IsAlgCurvForm A) (c : ℝ) (u v w z : E) :
-    A u v w (c • z) = c * A u v w z := by
-  rw [hA.anti_last u v, smul_three hA, hA.anti_last u v z]
-  ring
-
-private theorem sectional_sub_smul (hA : IsAlgCurvForm A) (u v : E) (c : ℝ) :
-    A u (v - c • u) (v - c • u) u = A u v v u := by
-  have hz₁ (w z : E) : A u u w z = 0 := by
-    have h := hA.anti_first u u w z
-    linarith
-  have hz₂ (w z : E) : A w z u u = 0 := by
-    have h := hA.anti_last w z u u
-    linarith
-  simp only [sub_eq_add_neg, ← neg_smul, hA.add_two, hA.add_three,
-    smul_two hA, smul_three hA, hz₁, hz₂, mul_zero, add_zero]
-
-private theorem pos_of_unit_orthogonal (hA : IsAlgCurvForm A)
-    (hpos : ∀ u v : E, ‖u‖ = 1 → ‖v‖ = 1 → ⟪u, v⟫_ℝ = 0 → 0 < A u v v u)
-    (u v : E) (hplane : 0 < ‖u‖ ^ 2 * ‖v‖ ^ 2 - ⟪u, v⟫_ℝ ^ 2) :
-    0 < A u v v u := by
-  have hu : u ≠ 0 := by
-    intro hu
-    simp [hu] at hplane
-  let c : ℝ := ⟪u, v⟫_ℝ / ‖u‖ ^ 2
-  let w : E := v - c • u
-  have horth : ⟪u, w⟫_ℝ = 0 := by
-    dsimp [w, c]
-    rw [inner_sub_right, real_inner_smul_right, real_inner_self_eq_norm_sq]
-    field_simp
-    ring
-  have hw : w ≠ 0 := by
-    intro hw
-    have hv : v = c • u := sub_eq_zero.mp hw
-    have he : ‖u‖ ^ 2 * ‖v‖ ^ 2 - ⟪u, v⟫_ℝ ^ 2 = 0 := by
-      rw [hv, norm_smul, real_inner_smul_right, real_inner_self_eq_norm_sq,
-        Real.norm_eq_abs, mul_pow, sq_abs]
-      ring
-    rw [he] at hplane
-    exact (lt_irrefl 0) hplane
-  have hnorth : ⟪NormedSpace.normalize u, NormedSpace.normalize w⟫_ℝ = 0 := by
-    simp only [NormedSpace.normalize, real_inner_smul_left, real_inner_smul_right, horth, mul_zero]
-  have hp := hpos (NormedSpace.normalize u) (NormedSpace.normalize w)
-    (NormedSpace.norm_normalize hu) (NormedSpace.norm_normalize hw) hnorth
-  have he : A u w w u = ‖u‖ ^ 2 * ‖w‖ ^ 2 *
-      A (NormedSpace.normalize u) (NormedSpace.normalize w)
-        (NormedSpace.normalize w) (NormedSpace.normalize u) := by
-    calc
-      A u w w u = A (‖u‖ • NormedSpace.normalize u) (‖w‖ • NormedSpace.normalize w)
-          (‖w‖ • NormedSpace.normalize w) (‖u‖ • NormedSpace.normalize u) := by
-        rw [NormedSpace.norm_smul_normalize, NormedSpace.norm_smul_normalize]
-      _ = _ := by rw [hA.smul_left, smul_two hA, smul_three hA, smul_four hA]; ring
-  have hscaled : 0 < A u w w u := by
-    rw [he]
-    exact mul_pos (mul_pos (sq_pos_of_pos (norm_pos_iff.mpr hu))
-      (sq_pos_of_pos (norm_pos_iff.mpr hw))) hp
-  exact (sectional_sub_smul hA u v c) ▸ hscaled
 
 private theorem euclidean_gram_pos_of_bilinear_gram_ne_zero
     (B : E →L[ℝ] E →L[ℝ] ℝ) (u v : E)
@@ -144,6 +83,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
+
 private theorem lowered_curvature_error
     (g G : SmoothRiemannianMetric I M) (x : M) (ε C : ℝ)
     (hε : ε ≤ 1 / 2) (hC : 0 ≤ C)
@@ -151,7 +91,7 @@ private theorem lowered_curvature_error
     (u v : TangentSpace I x)
     (hu : Real.sqrt (G.inner x u u) ≤ C)
     (hv : Real.sqrt (G.inner x v v) ≤ C)
-    (hR : let R := riemannOp (LeviCivita G) x u v v;
+    (hR : let R := riemannOp (leviCivitaConnection G) x u v v;
       Real.sqrt (G.inner x R R) ≤ C) :
     |metricRm04StandardAt g x u v v u - metricRm04StandardAt G x u v v u| ≤
       ε * (360 * C ^ 4 + C ^ 2) := by
@@ -177,10 +117,11 @@ private local instance : NormedAddCommGroup (E →L[ℝ] ℝ) := ContinuousLinea
 private local instance : NormedSpace ℝ (E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
 private local instance : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
 private local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
+
 set_option backward.isDefEq.respectTransparency false in
 private theorem continuous_riemannOp_model (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) :
-    Continuous (fun x : E => (show E →L[ℝ] E →L[ℝ] E →L[ℝ] E from by exact riemannOp (LeviCivita g) x)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+    Continuous (fun x : E => (show E →L[ℝ] E →L[ℝ] E →L[ℝ] E from by exact riemannOp (leviCivitaConnection g) x)) := by
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply continuous_iff_continuousAt.mpr
   intro x
   have h := (FiberBundle.continuousAt_section (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)
@@ -204,22 +145,26 @@ private theorem exists_compact_frame_bounds
       ‖u‖ = 1 → ‖v‖ = 1 → ⟪u, v⟫_ℝ = 0 →
       a ≤ metricRm04StandardAt G x u v v u ∧
       Real.sqrt (G.inner x u u) ≤ C ∧ Real.sqrt (G.inner x v v) ≤ C ∧
-      (let R := riemannOp (LeviCivita G) x u v v; Real.sqrt (G.inner x R R) ≤ C) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+      (let R := riemannOp (leviCivitaConnection G) x u v v; Real.sqrt (G.inner x R R) ≤ C) := by
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let S : Set (E × E) := {p | ‖p.1‖ = 1 ∧ ‖p.2‖ = 1 ∧ ⟪p.1, p.2⟫_ℝ = 0}
   have hS : IsCompact S := by
     have hprod := (isCompact_sphere (0 : E) 1).prod (isCompact_sphere (0 : E) 1)
     apply hprod.of_isClosed_subset
-    · exact (isClosed_eq (continuous_fst.norm) continuous_const).inter
-        ((isClosed_eq (continuous_snd.norm) continuous_const).inter
-          (isClosed_eq (continuous_fst.inner continuous_snd) continuous_const))
+    · have h1 : IsClosed {p : E × E | ‖p.1‖ = 1} :=
+        isClosed_eq continuous_fst.norm continuous_const
+      have h2 : IsClosed {p : E × E | ‖p.2‖ = 1} :=
+        isClosed_eq continuous_snd.norm continuous_const
+      have h3 : IsClosed {p : E × E | ⟪p.1, p.2⟫_ℝ = 0} :=
+        isClosed_eq (continuous_fst.inner continuous_snd) continuous_const
+      exact h1.inter (h2.inter h3)
     · intro p hp
       exact ⟨by simpa using hp.1, by simpa using hp.2.1⟩
   let T : Set (E × (E × E)) := K ×ˢ S
   have hT : IsCompact T := hK.prod hS
-  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun x => by exact G.inner x
-  let R : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => by exact riemannOp (LeviCivita G) x
-  have hB : Continuous B := (DifferentialGeometry.Geometry.Riemannian.contDiff_metric_inner G).continuous
+  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun x => G.inner x
+  let R : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (I := 𝓘(ℝ, E)) (leviCivitaConnection G) x
+  have hB : Continuous B := (DifferentialGeometry.Geometry.Metric.Euclidean.contDiff_metric_inner G).continuous
   have hR : Continuous R := continuous_riemannOp_model G
   let f (p : E × (E × E)) := B p.1 p.2.1 (R p.1 p.2.1 p.2.2 p.2.2)
   let F (p : E × (E × E)) := max (Real.sqrt (B p.1 p.2.1 p.2.1))
@@ -253,10 +198,13 @@ private theorem exists_compact_frame_bounds
     have hplane : 0 < ‖u‖ ^ 2 * ‖v‖ ^ 2 - ⟪u, v⟫_ℝ ^ 2 := by rw [hu, hv, huv]; norm_num
     have hgram := bilinear_gram_pos_of_euclidean_gram_pos (B x) (G.symm x) (G.pos x) u v hplane
     have hs := hpos x hx u v (ne_of_gt hgram)
-    rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div] at hs
+    rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div] at hs
     have hnum := (div_pos_iff.mp hs).resolve_right (fun h => (not_lt_of_ge hgram.le) h.2)
-    change 0 < G.inner x u (riemannOp (LeviCivita G) x u v v)
-    rw [← metricRm04StandardAt_eq_inner_riemannOp]
+    change 0 < G.inner x u (riemannOp (leviCivitaConnection G) x u v v)
+    have hstd : metricRm04StandardAt (I := 𝓘(ℝ, E)) G x u v v u =
+        G.inner x u (riemannOp (leviCivitaConnection G) x u v v) :=
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp (I := 𝓘(ℝ, E)) G x u v v u
+    rw [← hstd]
     exact hnum.1
   by_cases hne : T.Nonempty
   · obtain ⟨p, hp, hpmin⟩ := hT.exists_isMinOn hne hf.continuousOn
@@ -267,9 +215,9 @@ private theorem exists_compact_frame_bounds
     have hc : |F (x, u, v)| ≤ C := by simpa only [Real.norm_eq_abs] using hC _ hm
     have hb : F (x, u, v) ≤ max 1 C :=
       (le_abs_self _).trans (hc.trans (le_max_right _ _))
-    have hh := hpmin hm
-    change f p ≤ G.inner x u (riemannOp (LeviCivita G) x u v v) at hh
-    rw [← metricRm04StandardAt_eq_inner_riemannOp] at hh
+    have hh : f p ≤ metricRm04StandardAt G x u v v u := by
+      rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metricRm04StandardAt_eq_inner_riemannOp]
+      exact hpmin hm
     exact ⟨hh, (le_max_left _ _).trans hb,
       (le_max_left _ _).trans ((le_max_right _ _).trans hb),
       (le_max_right _ _).trans ((le_max_right _ _).trans hb)⟩
@@ -290,7 +238,7 @@ theorem exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn
       ∀ x : O, (x : E) ∈ K → ∀ u v : TangentSpace 𝓘(ℝ, E) x,
         g.inner x u u * g.inner x v v - g.inner x u v ^ 2 ≠ 0 →
         0 < sectionalCurvature g x u v := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : ProperSpace E := FiniteDimensional.proper ℝ E
   obtain ⟨a, C, ha, hC, hbounds⟩ := exists_compact_frame_bounds G hK hpos
   let D := 360 * C ^ 4 + C ^ 2 + 1
@@ -314,10 +262,10 @@ theorem exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn
   have hunit : ∀ u v : E, ‖u‖ = 1 → ‖v‖ = 1 → ⟪u, v⟫_ℝ = 0 → 0 < A u v v u := by
     intro U V hU hV hUV
     obtain ⟨hm, hU', hV', hR⟩ := hbounds (x : E) hx U V hU hV hUV
-    have hReq : riemannOp (LeviCivita (G.restrictOpen O)) x U V V =
-        riemannOp (LeviCivita G) (x : E) U V V := by
+    have hReq : riemannOp (leviCivitaConnection (G.restrictOpen O)) x U V V =
+        riemannOp (leviCivitaConnection G) (x : E) U V V := by
       simpa only [mfderiv_subtype_val_apply] using riemannOp_restrictOpen G O x U V V
-    have hR' : let R := riemannOp (LeviCivita (G.restrictOpen O)) x U V V;
+    have hR' : let R := riemannOp (leviCivitaConnection (G.restrictOpen O)) x U V V;
         Real.sqrt ((G.restrictOpen O).inner x R R) ≤ C := by
       dsimp only
       rw [hReq, SmoothRiemannianMetric.restrictOpen_inner]
@@ -334,9 +282,9 @@ theorem exists_pos_sectionalCurvature_of_small_metricDerivENormSupOn
   have hEuclid : 0 < ‖(show E from u)‖ ^ 2 * ‖(show E from v)‖ ^ 2 -
       ⟪(show E from u), (show E from v)⟫_ℝ ^ 2 :=
     euclidean_gram_pos_of_bilinear_gram_ne_zero B u v hplane
-  have hnum := pos_of_unit_orthogonal hA hunit u v hEuclid
+  have hnum := sectionalCurvature_pos_of_pos_on_orthonormal A hA hunit hEuclid
   have hden := bilinear_gram_pos_of_euclidean_gram_pos B (g.symm x) (g.pos x) u v hEuclid
-  rw [DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
+  rw [DifferentialGeometry.Geometry.Curvature.Riemann.sectionalCurvature_eq_metricRm04StandardAt_div]
   exact div_pos hnum hden
 
 end DifferentialGeometry.Geometry.Curvature

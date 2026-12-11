@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalDefining
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalDefining
+
+public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

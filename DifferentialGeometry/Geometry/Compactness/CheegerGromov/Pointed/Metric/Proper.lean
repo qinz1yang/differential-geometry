@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,11 +12,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric
 
-open Bundle
-open scoped Manifold ContDiff ENNReal
+
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
@@ -127,8 +130,8 @@ theorem ProperMetricOn.isRiemannianManifold {I : ModelWithCorners Real E H}
   rw [edist_dist, ← hreal]
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
 theorem exists_proper_metric_on {I : ModelWithCorners Real E H}
     [I.Boundaryless]
@@ -156,7 +159,7 @@ theorem exists_proper_metric_on {I : ModelWithCorners Real E H}
       (letI : EMetricSpace Y.M := EMetricSpace.ofRiemannianMetric I Y.M
        CompleteSpace Y.M) := by
     simpa [MetricComplete] using hc
-  let ms := DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetricSpace
+  let ms := DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetricSpace
     (I := I) (M := Y.M)
   have hreal : ∀ x y : Y.M,
       (letI : EMetricSpace Y.M := Y.emetricSpace
@@ -164,28 +167,28 @@ theorem exists_proper_metric_on {I : ModelWithCorners Real E H}
       ENNReal.ofReal (letI : MetricSpace Y.M := ms
         dist x y) := by
     intro x y
-    have h := DifferentialGeometry.Geometry.Riemannian.HopfRinow.riemMetric_realizes
+    have h := DifferentialGeometry.Geometry.Comparison.HopfRinow.riemMetric_realizes
       (I := I) (M := Y.M) x y
     simpa [PointedRiemannianManifold.emetricSpace, ms] using h
   have hproper :
       letI : MetricSpace Y.M := ms
       ProperSpace Y.M := by
-    have h := DifferentialGeometry.Geometry.Riemannian.HopfRinow.properSpace_riemMetric
+    have h := DifferentialGeometry.Geometry.Comparison.HopfRinow.properSpace_riemMetric
       (I := I) (M := Y.M) hcomplete Y.metric (by
         intro x v
         exact
-          (DifferentialGeometry.Geometry.Riemannian.isMetricNorm_of_riemannianBundle
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle
             (I := I) Y.metric) x v)
     simpa [ms] using h
   have hhint :
       letI : MetricSpace Y.M := ms
       ∀ p : Y.M, ∀ t : ℝ, 0 ≤ t → t ≤ dist p Y.basepoint →
         ∃ q : Y.M, dist q Y.basepoint = t := by
-    have h := DifferentialGeometry.Geometry.Riemannian.HopfRinow.intermediateDist_riemMetric
+    have h := DifferentialGeometry.Geometry.Comparison.HopfRinow.intermediateDist_riemMetric
       (I := I) (M := Y.M) hcomplete Y.metric (by
         intro x v
         exact
-          (DifferentialGeometry.Geometry.Riemannian.isMetricNorm_of_riemannianBundle
+          (DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.isMetricNorm_of_riemannianBundle
             (I := I) Y.metric) x v) Y.basepoint
     simpa [ms] using h
   exact ⟨⟨ms, hreal, hproper, hhint⟩⟩
@@ -250,5 +253,5 @@ theorem ProperMetricOn.openBall_nonempty {I : ModelWithCorners Real E H}
   let : TopologicalSpace Y.M := Y.topology
   exact P.ball_nonempty Y x hr
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric

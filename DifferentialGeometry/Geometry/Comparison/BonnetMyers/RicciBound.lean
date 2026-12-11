@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+module
 
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -9,12 +11,11 @@ noncomputable section
 
 open Bundle Manifold
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.Measure
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace BonnetMyers
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,54 +33,95 @@ omit [SigmaCompactSpace M] in
 theorem ricciLower_of_rm
     (g : SmoothRiemannianMetric I M) {Rm : ℝ}
     (hRm : ∀ x : M,
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 4
         (metricRm04At (I := I) (M := M) g x)) ≤ Rm) :
     RicciBoundedBelow (I := I) g
       (-((Module.finrank ℝ E : ℝ) ^ 2 * Rm)) := by
-  classical
   intro x v
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  let A : ℝ := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 4
-    (metricRm04At (I := I) (M := M) g x))
-  have hfinrank : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := by
-    have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
-      rw [TangentBundle.trivializationAt_baseSet]
-      exact mem_chart_source H x
-    exact ((trivializationAt E (TangentSpace I) x).linearEquivAt ℝ x hx).finrank_eq
-  have hcomp : ∀ i j,
-      |metricRicciAt (I := I) (M := M) g x
-          (vec2 (I := I) (basis i) (basis j))| ≤
-        (Module.finrank ℝ E : ℝ) * A := by
-    intro i j
-    simpa [A, hfinrank] using metricRicciComp_le (I := I) g basis hON i j
-  have hunit : ∀ u : TangentSpace I x, g.inner x u u = 1 →
-      |metricRicciAt (I := I) (M := M) g x (vec2 (I := I) u u)| ≤
-        (Module.finrank ℝ E : ℝ) ^ 2 * A := by
-    intro u hu
-    have h := ricci_unitSphere_le_of_componentBound
-      (I := I) g (metricRicciAt (I := I) (M := M) g x) basis hON
-      (mul_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)) hcomp u hu
-    simpa [A, hfinrank, pow_two, mul_assoc] using h
-  have hquad := tensor02_quadForm_abs_le_of_unit_bound
-    (I := I) g (metricRicciAt (I := I) (M := M) g x) hunit v
-  rw [metricRicciAt_apply_eq_ricciTensor (I := I) g x v v] at hquad
-  have hinner : 0 ≤ g.inner x v v := by
-    rcases eq_or_ne v 0 with hv | hv
-    · subst v
-      simp
-    · exact (g.pos x v hv).le
-  have hcoef :
-      (Module.finrank ℝ E : ℝ) ^ 2 * A ≤
-        (Module.finrank ℝ E : ℝ) ^ 2 * Rm :=
-    mul_le_mul_of_nonneg_left (hRm x) (sq_nonneg _)
-  have habs : |ricciTensor (I := I) g x v v| ≤
-      ((Module.finrank ℝ E : ℝ) ^ 2 * Rm) * g.inner x v v :=
-    hquad.trans (mul_le_mul_of_nonneg_right hcoef hinner)
-  simpa only [neg_mul] using (abs_le.mp habs).1
+  have h := abs_ricciTensor_le_of_riemann_tensor_norm_le (I := I) g hRm x v
+  simpa [neg_mul] using (abs_le.mp h).1
 
-end BonnetMyers
-end Riemannian
-end Geometry
-end DifferentialGeometry
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem ricciBoundedBelow_of_open_restrictions
+    (g : SmoothRiemannianMetric I M) {κ : ℝ}
+    (h : ∀ x : M, ∃ U : TopologicalSpace.Opens M, x ∈ U ∧
+      RicciBoundedBelow (I := I) (g.restrictOpen U) κ) :
+    RicciBoundedBelow (I := I) g κ := by
+  intro x v
+  obtain ⟨U, hxU, hU⟩ := h x
+  let vU : TangentSpace I (⟨x, hxU⟩ : U) := v
+  have hpoint := hU ⟨x, hxU⟩ vU
+  have hinner : (((g.restrictOpen U).inner ⟨x, hxU⟩) vU) vU = ((g.inner x) v) v :=
+    SmoothRiemannianMetric.restrictOpen_inner g U ⟨x, hxU⟩ vU vU
+  have hric : (((ricciTensor (g.restrictOpen U) ⟨x, hxU⟩)) vU) vU =
+      ((ricciTensor g x) v) v := by
+    rw [ricciTensor_restrictOpen,
+      DifferentialGeometry.mfderiv_subtype_val (I := I) U ⟨x, hxU⟩]
+    rfl
+  rw [hinner, hric] at hpoint
+  exact hpoint
 
+
+
+
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
+end
+
+section
+
+noncomputable section
+
+open Bundle Manifold Set
+open scoped ContDiff Manifold
+
+namespace DifferentialGeometry.Geometry.Comparison.BonnetMyers
+
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+def ricciBoundedBelowOn (g : SmoothRiemannianMetric I M) (s : Set M) (κ : ℝ) : Prop :=
+  ∀ x ∈ s, ∀ v : TangentSpace I x,
+    κ * (g.inner x v v : ℝ) ≤ ricciTensor (I := I) g x v v
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem ricciBoundedBelowOn_mono {g : SmoothRiemannianMetric I M}
+    {s t : Set M} {κ : ℝ} (hst : s ⊆ t) (h : ricciBoundedBelowOn g t κ) :
+    ricciBoundedBelowOn g s κ := by
+  intro x hx v
+  exact h x (hst hx) v
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem ricciBoundedBelowOn_of_global {g : SmoothRiemannianMetric I M}
+    {s : Set M} {κ : ℝ}
+    (h : BonnetMyers.RicciBoundedBelow (I := I) g κ) :
+    ricciBoundedBelowOn g s κ := by
+  intro x _ v
+  exact h x v
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem ricciBoundedBelowOn_univ_iff {g : SmoothRiemannianMetric I M} {κ : ℝ} :
+    ricciBoundedBelowOn g Set.univ κ ↔
+      BonnetMyers.RicciBoundedBelow (I := I) g κ := by
+  constructor
+  · intro h x v
+    exact h x (Set.mem_univ x) v
+  · exact ricciBoundedBelowOn_of_global
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem ricciBoundedBelowOn_apply {g : SmoothRiemannianMetric I M}
+    {s : Set M} {κ : ℝ} (h : ricciBoundedBelowOn g s κ)
+    {x : M} (hx : x ∈ s) (v : TangentSpace I x) :
+    κ * (g.inner x v v : ℝ) ≤ ricciTensor (I := I) g x v v :=
+  h x hx v
+
+end DifferentialGeometry.Geometry.Comparison.BonnetMyers
+end
 end

@@ -1,22 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointGradientEnergy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointWeakHamiltonJacobi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthIntegralConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarIntegralConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointGradientIntegrability
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointGradientEnergy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointGradientIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthIntegralConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarIntegralConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointWeakHamiltonJacobi
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set TopologicalSpace MeasureTheory
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -25,11 +27,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -37,46 +41,28 @@ private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpacePoleEndpointWeakHamiltonJacobiLimit : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorBilinNormedAddCommGroup :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorBilinNormedSpace :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
+attribute [local instance] covectorNormedAddCommGroup covectorNormedSpace
 
 namespace HalfLineMetricConvergenceData
 
-theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_redLength_limit_weak_hamilton_jacobi
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
@@ -95,7 +81,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
     {a' c' : ℝ} (haa : a < a') (hcc : c' < c)
     (ψ : E × ℝ → ℝ) (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
     (hψC : tsupport ψ ⊆ K ×ˢ Icc a' c') :
-    let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
+    let ν := (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)).prod
       (volume : Measure ℝ)
     let f := fun z : E × ℝ => ell ((extChartAt I x).symm z.1, z.2)
     let d := fun z => (fderiv ℝ f z).comp (ContinuousLinearMap.inl ℝ E ℝ)
@@ -108,10 +94,10 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
       ∫ z in K ×ˢ Icc a' c', ψ z / (2 * z.2) * f z ∂ν := by
   let _ : NeZero (Module.finrank ℝ E) := ⟨by
     obtain ⟨t, ht, y, hy⟩ := (hF 0).notFlat
-    exact DifferentialGeometry.Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (((U).term 0).S.base.metric t) y (by norm_num : 0 < 4)
-      (((U).term 0).S.base.rm04 t y) hy⟩
-  let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (((U).term 0).S.metric t) y (by norm_num : 0 < 4)
+      (((U).term 0).S.rm04 t y) hy⟩
+  let ν := (DifferentialGeometry.Analysis.Integration.Measure.Chart.modelHaar (E := E)).prod
     (volume : Measure ℝ)
   let C : Set (E × ℝ) := K ×ˢ Icc a' c'
   let _ : IsFiniteMeasure (ν.restrict C) := isFiniteMeasure_restrict.mpr
@@ -123,7 +109,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
   let d := fun k z => (fderiv ℝ (f k) z).comp (ContinuousLinearMap.inl ℝ E ℝ)
   let d₀ := fun z => (fderiv ℝ f₀ z).comp (ContinuousLinearMap.inl ℝ E ℝ)
   let Q := fun k z => chartGradientBilin
-    (gSeqExt Phi R bf hsrc htgt (co.φ (rho k)) (1 - z.2)) x
+    (Compactness.Fields.gSeqExt Phi R bf hsrc (co.φ (rho k)) (1 - z.2)) x
       ((extChartAt I x).symm z.1) (d k z) (d k z)
   let Q₀ := fun z => chartGradientBilin (co.gInf (1 - z.2)) x
     ((extChartAt I x).symm z.1) (d₀ z) (d₀ z)
@@ -148,36 +134,36 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
       exact mul_ne_zero (by norm_num) (ha'pos.trans_le hz.2.1).ne')
   have hlinear : Tendsto (fun k => ∫ z in C, dψ z * f k z ∂ν) atTop
       (𝓝 (∫ z in C, dψ z * f₀ z ∂ν)) :=
-    tendsto_integral_poleEndpoint_redLength_chart
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_integral_poleEndpoint_redLength_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha'pos hbase
       rho hrho ell hconv' x hK hKt hKJ dψ hdψ
   have hzero : Tendsto (fun k => ∫ z in C, V z * f k z ∂ν) atTop
       (𝓝 (∫ z in C, V z * f₀ z ∂ν)) :=
-    tendsto_integral_poleEndpoint_redLength_chart
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_integral_poleEndpoint_redLength_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha'pos hbase
       rho hrho ell hconv' x hK hKt hKJ V hV
   have hscalar : Tendsto (fun k => ∫ z in C, ψ z * S k z ∂ν) atTop
       (𝓝 (∫ z in C, ψ z * S₀ z ∂ν)) :=
-    tendsto_integral_poleEndpoint_scalar_chart
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_integral_poleEndpoint_scalar_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R co ha' rho hrho x hK hKt ψ hψon
   have henergy : Tendsto (fun k => ∫ z in C, ψ z * Q k z ∂ν) atTop
       (𝓝 (∫ z in C, ψ z * Q₀ z ∂ν)) := by
-    have he := tendsto_integral_poleEndpoint_redLength_gradient_quadratic_unweighted
+    have he := Compactness.Fields.Open.HalfLineMetricConvergenceData.tendsto_integral_poleEndpoint_redLength_gradient_quadratic_unweighted
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
       kappa hF p hJ ha hbase rho hrho ell hconv x hW hK hKW hWt hWJ haa hcc ψ hψon
     simpa only [smul_apply, smul_eq_mul] using he
   have hzeroInt : ∀ᶠ k in atTop, IntegrableOn (fun z => V z * f k z) C ν :=
-    hrho.eventually (eventually_integrableOn_poleEndpoint_redLength_chart
-      F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha'pos hbase
+    hrho.eventually (Compactness.Fields.Open.HalfLineMetricConvergenceData.eventually_integrableOn_poleEndpoint_redLength_chart
+      F hcar hreg b hbmem tau q hsigma Phi R co kappa hF p hJ ha'pos hbase
       x hK hKt hKJ V hV)
   have hscalarInt : ∀ᶠ k in atTop, IntegrableOn (fun z => ψ z * S k z) C ν := by
-    have hc := PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
+    have hc := Compactness.Foundations.PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
       F hcar hreg b hbmem tau q hsigma Phi (co.φ ∘ rho)
       (co.strictMono.tendsto_atTop.comp hrho) x hK hKt (c := c') ha'
     filter_upwards [hc] with k hk
     exact (hψon.mul hk).integrableOn_compact (hK.prod isCompact_Icc)
   have henergyInt : ∀ᶠ k in atTop, IntegrableOn (fun z => ψ z * Q k z) C ν := by
-    have hi := eventually_integrableOn_poleEndpoint_redLength_gradient_quadratic
+    have hi := Compactness.Fields.Open.HalfLineMetricConvergenceData.eventually_integrableOn_poleEndpoint_redLength_gradient_quadratic (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ (c := c') ha' hbase
       rho hrho x hW hK hKW hWt hWJ ν ψ hψon
     simpa only [smul_apply, smul_eq_mul] using hi
@@ -185,7 +171,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
     intro z hz
     obtain ⟨hzK, hzT⟩ := hψC hz
     exact ⟨hKW hzK, haa.trans_le hzT.1, hzT.2.trans_lt hcc⟩
-  have hhj := hrho.eventually (eventually_poleEndpoint_redLength_weak_hamilton_jacobi
+  have hhj := hrho.eventually (Compactness.Fields.Open.HalfLineMetricConvergenceData.eventually_poleEndpoint_redLength_weak_hamilton_jacobi (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ (c := c) ha.le hbase
     x hW hWt hWJ ψ hψ hψc hψW)
   have hid : ∀ᶠ k in atTop,
@@ -197,7 +183,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
     have hscalarEq (z : E × ℝ) :
         ((Y).term (phi (co.φ (rho k)))).S.scalar (1 - z.2)
           (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1)) = S k z := by
-      change metricScalarAt (((Y).term (phi (co.φ (rho k)))).S.base.metric (1 - z.2))
+      change metricScalarAt (((Y).term (phi (co.φ (rho k)))).S.metric (1 - z.2))
           (Phi.map (co.φ (rho k)) ((extChartAt I x).symm z.1)) = _
       rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
       have ht : 1 - z.2 - 1 = -z.2 := by ring
@@ -251,4 +237,4 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions

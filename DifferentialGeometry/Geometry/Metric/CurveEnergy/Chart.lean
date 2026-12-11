@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric
-import DifferentialGeometry.Geometry.Metric.LipschitzCurves
+module
+
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+
+public section
 
 section
 
@@ -18,8 +21,8 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_lipschitzOnWith_comp_of_contMDiffOn_of_isCompact
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : M → F} {U : Set M}
     (hU : IsOpen U) (hf : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, F) 1 f U)

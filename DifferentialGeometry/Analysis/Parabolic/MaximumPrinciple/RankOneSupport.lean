@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+
+public section
 
 set_option autoImplicit false
 
@@ -12,15 +16,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff
 
-structure FirstNull
-    {Z : Type*} (q : Real -> Z -> Real) (a b : Real) where
-  time : Real
-  direction : Z
-  time_mem : time ∈ Set.Ioc a b
-  nonnegative_until :
-    forall t, t ∈ Set.Icc a time -> forall z, 0 <= q t z
-  null : q time direction = 0
-
 theorem exists_first_null
     {Z : Type*} [TopologicalSpace Z]
     (q : Real -> Z -> Real) (a b : Real) (K : Set Z)
@@ -30,7 +25,9 @@ theorem exists_first_null
     (hinit : forall z, 0 < q a z)
     (hout : forall t, t ∈ Set.Icc a b -> forall z, z ∉ K -> 0 < q t z)
     (hfail : exists t, t ∈ Set.Icc a b ∧ exists z, q t z <= 0) :
-    Nonempty (FirstNull q a b) := by
+    exists (t : Real) (z : Z), t ∈ Set.Ioc a b ∧
+      (forall s, s ∈ Set.Icc a t -> forall w, 0 <= q s w) ∧
+      q t z = 0 := by
   classical
   let slab : Set (Real × Z) := Set.Icc a b ×ˢ K
   let bad : Set (Real × Z) :=
@@ -76,7 +73,7 @@ theorem exists_first_null
           let hwcont : ContinuousOn (fun u : Real => q u w) (Set.Icc a b) :=
             hcont.comp (continuous_id.prodMk continuous_const).continuousOn
               (fun _u hu => ⟨hu, hwK⟩)
-          DifferentialGeometry.PDE.RicciFlow.exists_left_neg_of_continuousOn
+          DifferentialGeometry.Analysis.Parabolic.exists_left_neg_of_continuousOn
             (a := a) (b := t) (c := b) hat ht.2
             hwcont hneg
         have hrbad : (r, w) ∈ bad :=
@@ -85,12 +82,8 @@ theorem exists_first_null
         exact (not_lt_of_ge htr) hrt
     · exact (hout s ⟨hs.1, hs.2.trans ht.2⟩ w hwK).le
   have hqnonneg : 0 <= q t z := hnonnegative t ⟨le_of_lt hat, le_rfl⟩ z
-  refine Nonempty.intro
-    { time := t
-      direction := z
-      time_mem := ⟨hat, ht.2⟩
-      nonnegative_until := hnonnegative
-      null := le_antisymm hqnonpos hqnonneg }
+  exact ⟨t, z, ⟨hat, ht.2⟩, hnonnegative,
+    le_antisymm hqnonpos hqnonneg⟩
 
 theorem exists_first_null_of_compact_representatives
     {Z : Type*} [TopologicalSpace Z]
@@ -102,66 +95,44 @@ theorem exists_first_null_of_compact_representatives
     (hrepresent : forall t, t ∈ Set.Icc a b -> forall z, q t z <= 0 ->
       exists w, w ∈ K ∧ q t w <= 0 ∧ (q t z < 0 -> q t w < 0))
     (hfail : exists t, t ∈ Set.Icc a b ∧ exists z, q t z <= 0) :
-    Nonempty (FirstNull q a b) := by
+    exists (t : Real) (z : Z), t ∈ Set.Ioc a b ∧
+      (forall s, s ∈ Set.Icc a t -> forall w, 0 <= q s w) ∧
+      q t z = 0 := by
   classical
-  let slab : Set (Real × Z) := Set.Icc a b ×ˢ K
-  let bad : Set (Real × Z) :=
-    slab ∩ (fun p : Real × Z => q p.1 p.2) ⁻¹' Set.Iic 0
-  have hslab : IsCompact slab := isCompact_Icc.prod hK
-  have hcontSlab : ContinuousOn (fun p : Real × Z => q p.1 p.2) slab := by
-    simpa [slab] using hcont
-  have hbadCompact : IsCompact bad := by
-    simpa [bad] using
-      hcontSlab.lowerSemicontinuousOn.isCompact_inter_preimage_Iic hslab 0
-  obtain ⟨tbad, htbad, zbad, hzbad⟩ := hfail
-  obtain ⟨wbad, hwbadK, hwbadNonpos, _⟩ :=
-    hrepresent tbad htbad zbad hzbad
-  have hbadNonempty : bad.Nonempty :=
-    ⟨(tbad, wbad), ⟨⟨htbad, hwbadK⟩, hwbadNonpos⟩⟩
-  obtain ⟨p, hpbad, hpmin⟩ :=
-    hbadCompact.exists_isMinOn hbadNonempty continuous_fst.continuousOn
-  let t := p.1
-  let z := p.2
-  have ht : t ∈ Set.Icc a b := hpbad.1.1
-  have hqnonpos : q t z <= 0 := hpbad.2
-  have hta : t ≠ a := by
-    intro h
-    have := hinit z
-    rw [h] at hqnonpos
-    linarith
-  have hat : a < t := lt_of_le_of_ne ht.1 (Ne.symm hta)
-  have hnonnegative :
-      forall s, s ∈ Set.Icc a t -> forall w, 0 <= q s w := by
-    intro s hs w
+  let q' : Real -> Z -> Real := fun t z => if z ∈ K then q t z else 1
+  have hcont' : ContinuousOn (fun p : Real × Z => q' p.1 p.2)
+      (Set.Icc a b ×ˢ K) := by
+    refine hcont.congr ?_
+    intro p hp
+    simp [q', hp.2]
+  have hinit' : forall z, 0 < q' a z := by
+    intro z
+    by_cases hz : z ∈ K
+    · simpa [q', hz] using hinit z
+    · simp [q', hz]
+  have hout' : forall t, t ∈ Set.Icc a b -> forall z, z ∉ K -> 0 < q' t z := by
+    intro t ht z hz
+    simp [q', hz]
+  have hfail' : exists t, t ∈ Set.Icc a b ∧ exists z, q' t z <= 0 := by
+    obtain ⟨t, ht, z, hz⟩ := hfail
+    obtain ⟨w, hwK, hwNonpos, _⟩ := hrepresent t ht z hz
+    exact ⟨t, ht, w, by simpa [q', hwK] using hwNonpos⟩
+  obtain ⟨t0, z0, ht0, hnonneg0, hnull0⟩ :=
+    exists_first_null q' a b K hK hcont' hinit' hout' hfail'
+  have hdirK : z0 ∈ K := by
+    by_contra hz
+    simp [q', hz] at hnull0
+  refine ⟨t0, z0, ht0, ?_, ?_⟩
+  · intro s hs w
     by_contra hnot
     have hneg : q s w < 0 := lt_of_not_ge hnot
-    have hsab : s ∈ Set.Icc a b := ⟨hs.1, hs.2.trans ht.2⟩
-    obtain ⟨w', hw'K, _, hw'neg⟩ :=
-      hrepresent s hsab w (le_of_lt hneg)
+    have hsab : s ∈ Set.Icc a b := ⟨hs.1, hs.2.trans ht0.2⟩
+    obtain ⟨w', hw'K, _, hw'neg⟩ := hrepresent s hsab w (le_of_lt hneg)
     have hneg' : q s w' < 0 := hw'neg hneg
-    rcases lt_or_eq_of_le hs.2 with hst | rfl
-    · have hswbad : (s, w') ∈ bad :=
-        ⟨⟨hsab, hw'K⟩, le_of_lt hneg'⟩
-      have hts : t <= s := hpmin hswbad
-      exact (not_lt_of_ge hts) hst
-    · obtain ⟨r, hrab, hrt, hrneg⟩ :=
-        let hwcont : ContinuousOn (fun u : Real => q u w') (Set.Icc a b) :=
-          hcont.comp (continuous_id.prodMk continuous_const).continuousOn
-            (fun _u hu => ⟨hu, hw'K⟩)
-        DifferentialGeometry.PDE.RicciFlow.exists_left_neg_of_continuousOn
-          (a := a) (b := t) (c := b) hat ht.2 hwcont hneg'
-      have hrbad : (r, w') ∈ bad :=
-        ⟨⟨hrab, hw'K⟩, le_of_lt hrneg⟩
-      have htr : t <= r := hpmin hrbad
-      exact (not_lt_of_ge htr) hrt
-  have hqnonneg : 0 <= q t z :=
-    hnonnegative t ⟨le_of_lt hat, le_rfl⟩ z
-  refine Nonempty.intro
-    { time := t
-      direction := z
-      time_mem := ⟨hat, ht.2⟩
-      nonnegative_until := hnonnegative
-      null := le_antisymm hqnonpos hqnonneg }
+    have hnonneg' := hnonneg0 s hs w'
+    simp [q', hw'K] at hnonneg'
+    linarith
+  · simpa [q', hdirK] using hnull0
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -254,73 +225,74 @@ theorem strict_rank_one_support_of_compact_representatives
           (qTotal s w < 0 -> qTotal s w' < 0) := by
     intro s hs w hw
     exact hrepresent s hs w hw
-  obtain ⟨d⟩ := exists_first_null_of_compact_representatives
-    qTotal (a + eta) b K hK hcontTotal hinit hrepresentTotal hfail
-  have hnonnegative : forall y w, 0 <= q d.time y w := by
+  obtain ⟨t0, z0, ht0, hnonneg0, hnull0⟩ :=
+    exists_first_null_of_compact_representatives
+      qTotal (a + eta) b K hK hcontTotal hinit hrepresentTotal hfail
+  have hnonnegative : forall y w, 0 <= q t0 y w := by
     intro y w
-    exact d.nonnegative_until d.time
-      ⟨le_of_lt d.time_mem.1, le_rfl⟩
+    exact hnonneg0 t0
+      ⟨le_of_lt ht0.1, le_rfl⟩
       (Bundle.TotalSpace.mk' ZModel y w)
-  have hnull : q d.time d.direction.proj d.direction.2 = 0 := by
-    exact d.null
+  have hnull : q t0 z0.proj z0.2 = 0 := by
+    exact hnull0
   obtain ⟨extension, f, dt, hextension, hvalue, hupper, htime,
       hdiff, hdiffNear, hgrad, hstrict⟩ :=
-    hsupport d.time d.time_mem hnonnegative d.direction.proj d.direction.2 hnull
-  have hzero : f d.time d.direction.proj = 0 := by
+    hsupport t0 ht0 hnonnegative z0.proj z0.2 hnull
+  have hzero : f t0 z0.proj = 0 := by
     rw [hvalue, hextension]
     exact hnull
   have hupperTime :
-      ∀ᶠ s in nhdsWithin d.time (Set.Ioc a b),
-        q s d.direction.proj (extension s d.direction.proj) <=
-          f s d.direction.proj := by
+      ∀ᶠ s in nhdsWithin t0 (Set.Ioc a b),
+        q s z0.proj (extension s z0.proj) <=
+          f s z0.proj := by
     have hmap : Filter.Tendsto
-        (fun s : Real => (s, d.direction.proj))
-        (nhdsWithin d.time (Set.Ioc a b))
-        (nhdsWithin (d.time, d.direction.proj)
+        (fun s : Real => (s, z0.proj))
+        (nhdsWithin t0 (Set.Ioc a b))
+        (nhdsWithin (t0, z0.proj)
           (Set.Ioc a b ×ˢ Set.univ)) := by
       rw [nhdsWithin_prod_eq, nhdsWithin_univ]
       exact Filter.Tendsto.prodMk Filter.tendsto_id tendsto_const_nhds
     exact hmap hupper
   have htimeMin :
-      IsLocalMinOn (fun s : Real => f s d.direction.proj)
-        (Set.Icc (a + eta) d.time) d.time := by
-    have hsubset : Set.Icc (a + eta) d.time ⊆ Set.Ioc a b := by
+      IsLocalMinOn (fun s : Real => f s z0.proj)
+        (Set.Icc (a + eta) t0) t0 := by
+    have hsubset : Set.Icc (a + eta) t0 ⊆ Set.Ioc a b := by
       intro s hs
-      exact ⟨hac.trans_le hs.1, hs.2.trans d.time_mem.2⟩
+      exact ⟨hac.trans_le hs.1, hs.2.trans ht0.2⟩
     unfold IsLocalMinOn IsMinFilter
     filter_upwards [hupperTime.filter_mono
-        (nhdsWithin_mono d.time hsubset),
+        (nhdsWithin_mono t0 hsubset),
         self_mem_nhdsWithin] with s hupperS hs
     rw [hzero]
-    have hqnonnegative := d.nonnegative_until s hs
-      (Bundle.TotalSpace.mk' ZModel d.direction.proj
-        (extension s d.direction.proj))
+    have hqnonnegative := hnonneg0 s hs
+      (Bundle.TotalSpace.mk' ZModel z0.proj
+        (extension s z0.proj))
     exact hqnonnegative.trans hupperS
   have hdt : dt <= 0 :=
-    timeDeriv_nonpos hac d.time_mem.1 d.time_mem.2 htimeMin htime
+    timeDeriv_nonpos hac ht0.1 ht0.2 htimeMin htime
   have hupperSpace :
-      ∀ᶠ y in nhds d.direction.proj,
-        q d.time y (extension d.time y) <= f d.time y := by
-    have htDomain : d.time ∈ Set.Ioc a b :=
-      ⟨hac.trans d.time_mem.1, d.time_mem.2⟩
+      ∀ᶠ y in nhds z0.proj,
+        q t0 y (extension t0 y) <= f t0 y := by
+    have htDomain : t0 ∈ Set.Ioc a b :=
+      ⟨hac.trans ht0.1, ht0.2⟩
     have hmap : Filter.Tendsto
-        (fun y : M => (d.time, y))
-        (nhds d.direction.proj)
-        (nhdsWithin (d.time, d.direction.proj)
+        (fun y : M => (t0, y))
+        (nhds z0.proj)
+        (nhdsWithin (t0, z0.proj)
           (Set.Ioc a b ×ˢ Set.univ)) := by
       rw [nhdsWithin_prod_eq, nhdsWithin_univ]
       exact Filter.Tendsto.prodMk
         (tendsto_const_nhdsWithin htDomain) Filter.tendsto_id
     exact hmap hupper
-  have hmin : IsLocalMin (f d.time) d.direction.proj := by
+  have hmin : IsLocalMin (f t0) z0.proj := by
     unfold IsLocalMin IsMinFilter
     filter_upwards [hupperSpace] with y hupperY
     rw [hzero]
-    exact (hnonnegative y (extension d.time y)).trans hupperY
-  have hlap : 0 <= laplacian (I := I) (cov d.time) (G d.time)
-      (f d.time) d.direction.proj :=
+    exact (hnonnegative y (extension t0 y)).trans hupperY
+  have hlap : 0 <= laplacian (I := I) (cov t0) (G t0)
+      (f t0) z0.proj :=
     laplacian_nonneg_at_spatial_min_of_metricCompatible
-      (I := I) (cov d.time) (G d.time) (hmc d.time)
+      (I := I) (cov t0) (G t0) (hmc t0)
       hmin hdiff hdiffNear hgrad
   linarith
 

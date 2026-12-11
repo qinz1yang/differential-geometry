@@ -1,24 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPrefix
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalEnergy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPrefix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.EnergyComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open Bundle Set MeasureTheory
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open _root_.Bundle Set MeasureTheory
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+local instance AncientReducedLengthTimeComparison.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientReducedLengthTimeComparison.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance AncientReducedLengthTimeComparison.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -32,16 +35,16 @@ private theorem time_length_nonneg
   intro t ht y
   simpa only [zero_sub] using (hB (-t) (neg_nonpos.mpr ht.1) y).1
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem curveEnergy_le_length_mul_action
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
-    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
-    curveEnergy (F.S.base.metric (-(a ^ 2))) alpha a b ≤
+    (hgeo : IsLRegularizedGeodesicOn F.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval 0 alpha (Ioo 0 b)) :
+    curveEnergy (F.S.metric (-(a ^ 2))) alpha a b ≤
       (b - a) * (6 * lRegularizedAction F.S 0 alpha 0 b / a) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hscalar (r : ℝ) : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
     exact (hC _ (by change (0 : ℝ) - r ^ 2 ≤ 0; nlinarith [sq_nonneg r]) _).1
@@ -58,29 +61,31 @@ private theorem curveEnergy_le_length_mul_action
     nlinarith [sq_nonneg r]
   have hLag : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume 0 b :=
     hcont.intervalIntegrable_of_Icc (ha.le.trans hab)
-  have hEint : IntervalIntegrable (fun r => (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-      (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume a b := by
+  have hEint : IntervalIntegrable (fun r => (F.S.metric (-(a ^ 2))).inner (alpha r)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r)) volume a b := by
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
-    exact integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (F.S.base.metric (-(a ^ 2))) alpha halpha a b
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.metric (-(a ^ 2))) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
   have hpoint : ∀ r ∈ Icc a b,
-      (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
+      (F.S.metric (-(a ^ 2))).inner (alpha r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) ≤
       2 * lRegularizedLagrangian F.S 0 alpha r := by
     intro r hr
-    have hm := ancientModel_metric_inner_antitoneOn F hF (alpha r) (lVelocity alpha r)
+    have hm := ancientModel_metric_inner_antitoneOn F hF (alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha r)
       (neg_nonpos.mpr (sq_nonneg r)) (neg_nonpos.mpr (sq_nonneg a))
       (neg_le_neg ((sq_le_sq₀ ha.le (ha.le.trans hr.1)).mpr hr.1))
-    change (F.S.base.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
+    change (F.S.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
       2 * ((1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
         2 * r ^ 2 * F.S.scalar (0 - r ^ 2) (alpha r))
-    have hm' : (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity alpha r) (lVelocity alpha r) ≤ lRegularizedSpeedSq F.S 0 alpha r := by
+    have hm' : (F.S.metric (-(a ^ 2))).inner (alpha r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity alpha r) ≤ lRegularizedSpeedSq F.S 0 alpha r := by
       simpa only [lRegularizedSpeedSq, zero_sub] using hm
     nlinarith [mul_nonneg (sq_nonneg r) (hscalar r)]
   have hupper : ∀ r ∈ Icc a b,
-      (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
+      (F.S.metric (-(a ^ 2))).inner (alpha r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha r) ≤
       6 * lRegularizedAction F.S 0 alpha 0 b / a := by
     intro r hr
     have hr0 := ha.le.trans hr.1
@@ -96,10 +101,10 @@ private theorem curveEnergy_le_length_mul_action
     nlinarith
   have hint := intervalIntegral.integral_mono_on hab hEint
     (intervalIntegrable_const (c := 6 * lRegularizedAction F.S 0 alpha 0 b / a)) hupper
-  simpa only [intervalIntegral.integral_const, smul_eq_mul, curveEnergy, lVelocity] using hint
+  simpa only [intervalIntegral.integral_const, smul_eq_mul, curveEnergy, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hint
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem sqrt_redLength_le_of_backward_time_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {s tau A : ℝ} (hs : 0 < s) (hst : s ≤ tau)
@@ -108,11 +113,11 @@ theorem sqrt_redLength_le_of_backward_time_le
       Real.sqrt tau / Real.sqrt s * Real.sqrt A +
         Real.sqrt 3 / (2 * Real.sqrt s) *
           ((Real.sqrt tau - Real.sqrt s) * Real.sqrt (12 * Real.sqrt tau * A / Real.sqrt s)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   have htau := hs.trans_le hst
   have hnonneg (r : ℝ) (hr : 0 < r) : 0 ≤ redLength F.S 0 p q r :=
     time_length_nonneg F hF p q hr
@@ -140,7 +145,7 @@ theorem sqrt_redLength_le_of_backward_time_le
     change lCost F.S 0 p q tau ≤ A * (2 * b) at hbound
     rw [hcost, hend]
     nlinarith
-  have henergy : curveEnergy (F.S.base.metric (-s)) alpha a b ≤
+  have henergy : curveEnergy (F.S.metric (-s)) alpha a b ≤
       (b - a) * (12 * b * A / a) := by
     have h := curveEnergy_le_length_mul_action F hF alpha halpha ha hab
       (fun r hr => hgeo r ⟨hr.1, hr.2.le⟩)
@@ -149,10 +154,13 @@ theorem sqrt_redLength_le_of_backward_time_le
     apply mul_le_mul_of_nonneg_left _ (sub_nonneg.mpr hab)
     apply div_le_div_of_nonneg_right _ ha.le
     nlinarith only [hfull]
-  have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (F.S.base.metric (-s)) alpha halpha a b
-  have hdist := edistOf_le_budget (F.S.base.metric (-s)) hab halpha.contMDiffOn hE henergy
-  have hreal : (riemannianEDistOf (F.S.base.metric (-s)) (alpha a) q).toReal ≤
+  have hE := by
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.metric (-s)) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
+  have hdist := edistOf_le_budget (F.S.metric (-s)) hab halpha.contMDiffOn hE henergy
+  have hreal : (riemannianEDistOf (F.S.metric (-s)) (alpha a) q).toReal ≤
       (b - a) * Real.sqrt (12 * b * A / a) := by
     have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdist
     rw [ENNReal.toReal_ofReal (by positivity), hend] at h
@@ -164,72 +172,49 @@ theorem sqrt_redLength_le_of_backward_time_le
   exact hroot.trans (add_le_add hrootPrefix
     (mul_le_mul_of_nonneg_left hreal (by positivity)))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 private theorem curveEnergy_le_action
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
     {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
-    curveEnergy (F.S.base.metric (-(a ^ 2))) alpha a b ≤
+    curveEnergy (F.S.metric (-(a ^ 2))) alpha a b ≤
       2 * lRegularizedAction F.S 0 alpha 0 b := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hscalar (r : ℝ) : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) := by
-    obtain ⟨C, hC⟩ := hF.globalScalarBound
-    exact (hC _ (by change (0 : ℝ) - r ^ 2 ≤ 0; nlinarith [sq_nonneg r]) _).1
-  have hlag (r : ℝ) : 0 ≤ lRegularizedLagrangian F.S 0 alpha r := by
-    change 0 ≤ (1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
-      2 * r ^ 2 * F.S.scalar (0 - r ^ 2) (alpha r)
-    exact add_nonneg (mul_nonneg (by norm_num) (lRegularizedSpeedSq_nonneg F.S 0 alpha r))
-      (mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg r)) (hscalar r))
-  have hcont : ContinuousOn (lRegularizedLagrangian F.S 0 alpha) (Icc 0 b) := by
-    apply (lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha).comp
-      (continuous_const.prodMk continuous_id).continuousOn
-    intro r _
-    change (0 : ℝ) - r ^ 2 ≤ 0
-    nlinarith [sq_nonneg r]
-  have hLag : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume 0 b :=
-    hcont.intervalIntegrable_of_Icc (ha.trans hab)
-  have hLagTail : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume a b :=
-    (hcont.mono (Icc_subset_Icc ha le_rfl)).intervalIntegrable_of_Icc hab
-  have hEint : IntervalIntegrable (fun r => (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-      (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r)) volume a b := by
-    rw [intervalIntegrable_iff_integrableOn_Icc_of_le hab]
-    exact integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-      (F.S.base.metric (-(a ^ 2))) alpha halpha a b
-  have hpoint : ∀ r ∈ Icc a b,
-      (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity (I := I) alpha r) (lVelocity (I := I) alpha r) ≤
-      2 * lRegularizedLagrangian F.S 0 alpha r := by
-    intro r hr
-    have hm := ancientModel_metric_inner_antitoneOn F hF (alpha r) (lVelocity alpha r)
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  obtain ⟨C, hC⟩ := hF.globalScalarBound
+  have hscalar : ∀ r ∈ Icc 0 b, ∀ x : F.M, 0 ≤ F.S.scalar (0 - r ^ 2) x := by
+    intro r _hr x
+    exact (hC (0 - r ^ 2) (by
+      simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+        neg_nonpos.mpr (sq_nonneg r)) x).1
+  have hmono : ∀ r ∈ Icc a b, ∀ (x : F.M) (v : TangentSpace I x),
+      (F.S.metric (-(a ^ 2))).inner x v v ≤
+        (F.S.metric (-(r ^ 2))).inner x v v := by
+    intro r hr x v
+    exact ancientModel_metric_inner_antitoneOn F hF x v
       (neg_nonpos.mpr (sq_nonneg r)) (neg_nonpos.mpr (sq_nonneg a))
       (neg_le_neg ((sq_le_sq₀ ha (ha.trans hr.1)).mpr hr.1))
-    change (F.S.base.metric (-(a ^ 2))).inner (alpha r) _ _ ≤
-      2 * ((1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
-        2 * r ^ 2 * F.S.scalar (0 - r ^ 2) (alpha r))
-    have hm' : (F.S.base.metric (-(a ^ 2))).inner (alpha r)
-        (lVelocity alpha r) (lVelocity alpha r) ≤ lRegularizedSpeedSq F.S 0 alpha r := by
-      simpa only [lRegularizedSpeedSq, zero_sub] using hm
-    nlinarith [mul_nonneg (sq_nonneg r) (hscalar r)]
-  have hint := intervalIntegral.integral_mono_on hab hEint (hLagTail.const_mul 2) hpoint
-  rw [intervalIntegral.integral_const_mul] at hint
-  have haction : lRegularizedAction F.S 0 alpha a b ≤ lRegularizedAction F.S 0 alpha 0 b :=
-    intervalIntegral.integral_mono_interval ha hab le_rfl (Filter.Eventually.of_forall hlag) hLag
-  exact hint.trans (mul_le_mul_of_nonneg_left haction (by norm_num))
+  have hdom : ∀ r ∈ Icc 0 b, (0 : ℝ) - r ^ 2 ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    intro r _hr
+    change (0 : ℝ) - r ^ 2 ≤ 0
+    nlinarith [sq_nonneg r]
+  exact DifferentialGeometry.RicciFlow.Perelman.curveEnergy_le_two_mul_lRegularizedAction
+    F.S F.isSolution alpha halpha ha hab hdom hmono (by
+      simpa only [zero_sub] using hscalar)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem redLength_le_of_backward_time_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {s tau A : ℝ} (hs : 0 < s) (hst : s ≤ tau)
     (hbase : redLength F.S 0 p q tau ≤ A) :
     redLength F.S 0 p q s ≤ (1 + Real.sqrt 3) ^ 2 * (tau / s) * A := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : NeZero (Module.finrank ℝ E) := by
     obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
-    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
-      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+    exact ⟨DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.finrank_ne_zero_of_normSq0S_ne_zero
+      (F.S.metric t) z (by norm_num : 0 < 4) _ hz⟩
   have htau := hs.trans_le hst
   have hnonneg (r : ℝ) (hr : 0 < r) : 0 ≤ redLength F.S 0 p q r := by
     obtain ⟨C, hC⟩ := hF.globalScalarBound
@@ -262,13 +247,16 @@ theorem redLength_le_of_backward_time_le
     change lCost F.S 0 p q tau ≤ A * (2 * b) at hbound
     rw [hcost, hend]
     nlinarith
-  have henergy : curveEnergy (F.S.base.metric (-s)) alpha a b ≤ 4 * b * A := by
+  have henergy : curveEnergy (F.S.metric (-s)) alpha a b ≤ 4 * b * A := by
     have h := (curveEnergy_le_action F hF alpha halpha ha.le hab).trans
       (mul_le_mul_of_nonneg_left hfull (by norm_num : (0 : ℝ) ≤ 2))
     simpa only [ha2] using h.trans_eq (by ring)
-  have hE := integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one
-    (F.S.base.metric (-s)) alpha halpha a b
-  have hdist := edistOf_le_budget (F.S.base.metric (-s)) hab halpha.contMDiffOn hE henergy
+  have hE := by
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
+        (g := F.S.metric (-s)) (gamma := alpha) (a := a) (b := b)
+        (hgamma := halpha.contMDiffOn)
+  have hdist := edistOf_le_budget (F.S.metric (-s)) hab halpha.contMDiffOn hE henergy
   have hbudget : Real.sqrt (b - a) * Real.sqrt (4 * b * A) ≤ 2 * b * Real.sqrt A := by
     calc
       _ ≤ Real.sqrt b * Real.sqrt (4 * b * A) :=
@@ -279,7 +267,7 @@ theorem redLength_le_of_backward_time_le
           Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
         norm_num
         ring
-  have hreal : (riemannianEDistOf (F.S.base.metric (-s)) (alpha a) q).toReal ≤
+  have hreal : (riemannianEDistOf (F.S.metric (-s)) (alpha a) q).toReal ≤
       2 * b * Real.sqrt A := by
     have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top
       (hdist.trans (ENNReal.ofReal_le_ofReal hbudget))
@@ -319,21 +307,21 @@ theorem scalar_le_on_past_of_redLength_le
       mul_le_mul_of_nonneg_left hlength (by positivity)
     _ = 3 * (1 + Real.sqrt 3) ^ 2 * tau * A := by field_simp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Set Filter MeasureTheory
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+local instance instTopologicalSpaceAncientReducedLengthTimeComparison : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceAncientReducedLengthTimeComparison : ChartedSpace H F.M := F.charted
+local instance instIsManifoldAncientReducedLengthTimeComparison : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -377,10 +365,10 @@ private theorem redLength_le_of_backward_time_ge_of_innerProductSpace
       (ancientKappa_scalar_monotoneOn F hF q (neg_nonpos.mpr (sq_nonneg r))
         (neg_nonpos.mpr hs.le) (neg_le_neg hrs)).trans hR
     have heq : lRegularizedLagrangian F.S 0 alpha r = 2 * r ^ 2 * F.S.scalar (-(r ^ 2)) q := by
-      simp only [lRegularizedLagrangian, lVelocity, alpha, mfderiv_const, zero_sub]
-      have hz : (F.S.base.metric (-(r ^ 2))).inner q
-          (0 : TangentSpace I q) 0 = 0 := ((F.S.base.metric (-(r ^ 2))).inner q 0).map_zero
-      change (1 / 2 : ℝ) * (F.S.base.metric (-(r ^ 2))).inner q 0 0 +
+      simp only [lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.Defs.lVelocity, alpha, mfderiv_const, zero_sub]
+      have hz : (F.S.metric (-(r ^ 2))).inner q
+          (0 : TangentSpace I q) 0 = 0 := ((F.S.metric (-(r ^ 2))).inner q 0).map_zero
+      change (1 / 2 : ℝ) * (F.S.metric (-(r ^ 2))).inner q 0 0 +
         2 * r ^ 2 * F.S.scalar (-(r ^ 2)) q = _
       rw [hz, mul_zero, zero_add]
     rw [heq]
@@ -406,19 +394,19 @@ private theorem redLength_le_of_backward_time_ge_of_innerProductSpace
       rw [← hb2]
       field_simp
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+local instance instTopologicalSpaceAncientReducedLengthTimeComparison2 : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceAncientReducedLengthTimeComparison2 : ChartedSpace H F.M := F.charted
+local instance instIsManifoldAncientReducedLengthTimeComparison2 : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -515,6 +503,89 @@ private theorem redLength_rescaled_time_le
   (redLength_le_mul_on_rescaled_time_interval F hF p q htau ht).trans
     (mul_le_mul_of_nonneg_left (hbase.trans (le_max_left A 0)) (by positivity))
 
+private theorem abs_sub_le_of_rescaled_time_comparisons
+    {T L X Y a b d : ℝ} (hT : 1 ≤ T) (ha : 0 < a) (hb : 0 < b)
+    (hab : a ≤ b) (hd : 0 ≤ d) (hL : 0 ≤ L) (hX0 : 0 ≤ X) (hY0 : 0 ≤ Y)
+    (hXL : X ≤ L) (hYL : Y ≤ L)
+    (hr : 1 ≤ b / a ∧ b / a ≤ T ∧ b / a - 1 ≤ d)
+    (hf : Y ≤ (a / b + 3 * b * (b - a) / a ^ 2) * X)
+    (hback : Real.sqrt X ≤ b / a * Real.sqrt Y +
+      Real.sqrt 3 / (2 * a) * ((b - a) * Real.sqrt (12 * b * Y / a))) :
+    |Y - X| ≤ (2 + 6 * T) * L * d := by
+  have hT0 : 0 ≤ T := zero_le_one.trans hT
+  have hgap0 : 0 ≤ b / a - 1 := sub_nonneg.mpr hr.1
+  have hforward : Y - X ≤ (2 + 6 * T) * L * d := by
+    have hfirst : a / b ≤ 1 := (div_le_iff₀ hb).mpr (by simpa using hab)
+    have heq : 3 * b * (b - a) / a ^ 2 = 3 * (b / a) * (b / a - 1) := by
+      field_simp
+    have hprod := mul_le_mul hr.2.1 hr.2.2 hgap0 hT0
+    have hcoef : a / b + 3 * b * (b - a) / a ^ 2 ≤ 1 + 3 * T * d := by
+      rw [heq]
+      nlinarith only [hfirst, hprod]
+    have hf' := hf.trans (mul_le_mul_of_nonneg_right hcoef hX0)
+    have hmul := mul_le_mul_of_nonneg_left hXL
+      (show 0 ≤ 3 * T * d by positivity)
+    have hcoeff : 3 * T * L ≤ (2 + 6 * T) * L :=
+      mul_le_mul_of_nonneg_right (by linarith only [hT0]) hL
+    have hlast := mul_le_mul_of_nonneg_right hcoeff hd
+    calc
+      Y - X ≤ (1 + 3 * T * d) * X - X := sub_le_sub_right hf' X
+      _ = (3 * T * d) * X := by ring
+      _ ≤ (3 * T * d) * L := hmul
+      _ = (3 * T * L) * d := by ring
+      _ ≤ _ := hlast
+  have hsqrtL : Real.sqrt L ^ 2 = L := Real.sq_sqrt hL
+  have hsqrt3 : Real.sqrt (3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hspeed : Real.sqrt (12 * b * Y / a) ≤ 2 * Real.sqrt 3 * T * Real.sqrt L := by
+    apply Real.sqrt_le_iff.mpr
+    refine ⟨by positivity, ?_⟩
+    have hprod := mul_le_mul hr.2.1 hYL hY0 hT0
+    have hT2 : T ≤ T ^ 2 := by nlinarith only [hT]
+    have hmul := mul_le_mul_of_nonneg_right hT2 hL
+    have heq : 12 * b * Y / a = 12 * (b / a * Y) := by ring
+    rw [heq, mul_pow, mul_pow, mul_pow, hsqrt3, hsqrtL]
+    calc
+      12 * (b / a * Y) ≤ 12 * (T * L) :=
+        mul_le_mul_of_nonneg_left hprod (by norm_num)
+      _ ≤ 12 * (T ^ 2 * L) := mul_le_mul_of_nonneg_left hmul (by norm_num)
+      _ = _ := by ring
+  have hterm : Real.sqrt 3 / (2 * a) * ((b - a) * Real.sqrt (12 * b * Y / a)) ≤
+      3 * T * Real.sqrt L * (b / a - 1) := by
+    calc
+      _ ≤ Real.sqrt 3 / (2 * a) * ((b - a) * (2 * Real.sqrt 3 * T * Real.sqrt L)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hspeed (sub_nonneg.mpr hab))
+          (by positivity)
+      _ = (Real.sqrt 3 * Real.sqrt 3) * T * Real.sqrt L * (b / a - 1) := by
+        field_simp
+      _ = _ := by rw [Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+  have hroot : Real.sqrt X - Real.sqrt Y ≤ (1 + 3 * T) * Real.sqrt L * d := by
+    have hback' := hback.trans (add_le_add le_rfl hterm)
+    have hYs := mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hYL) hgap0
+    have hlast := mul_le_mul_of_nonneg_left hr.2.2
+      (show 0 ≤ (1 + 3 * T) * Real.sqrt L by positivity)
+    calc
+      Real.sqrt X - Real.sqrt Y ≤
+          (b / a * Real.sqrt Y + 3 * T * Real.sqrt L * (b / a - 1)) - Real.sqrt Y :=
+        sub_le_sub_right hback' (Real.sqrt Y)
+      _ = (b / a - 1) * Real.sqrt Y + 3 * T * Real.sqrt L * (b / a - 1) := by ring
+      _ ≤ (b / a - 1) * Real.sqrt L + 3 * T * Real.sqrt L * (b / a - 1) :=
+        add_le_add hYs le_rfl
+      _ = (1 + 3 * T) * Real.sqrt L * (b / a - 1) := by ring
+      _ ≤ _ := hlast
+  have hsum : Real.sqrt X + Real.sqrt Y ≤ 2 * Real.sqrt L := by
+    simpa only [two_mul] using add_le_add (Real.sqrt_le_sqrt hXL) (Real.sqrt_le_sqrt hYL)
+  have hreverse : X - Y ≤ (2 + 6 * T) * L * d := by
+    calc
+      X - Y = (Real.sqrt X - Real.sqrt Y) * (Real.sqrt X + Real.sqrt Y) := by
+        nlinarith only [Real.sq_sqrt hX0, Real.sq_sqrt hY0]
+      _ ≤ ((1 + 3 * T) * Real.sqrt L * d) * (Real.sqrt X + Real.sqrt Y) :=
+        mul_le_mul_of_nonneg_right hroot (by positivity)
+      _ ≤ ((1 + 3 * T) * Real.sqrt L * d) * (2 * Real.sqrt L) :=
+        mul_le_mul_of_nonneg_left hsum (by positivity)
+      _ = (2 + 6 * T) * (Real.sqrt L ^ 2) * d := by ring
+      _ = _ := by rw [hsqrtL]
+  exact abs_le.mpr ⟨by linarith only [hreverse], hforward⟩
+
 private theorem abs_redLength_sub_le_on_rescaled_time_interval
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q : F.M) {tau T A s t : ℝ} (htau : 0 < tau)
@@ -528,7 +599,6 @@ private theorem abs_redLength_sub_le_on_rescaled_time_interval
   let a := Real.sqrt (tau * s)
   let b := Real.sqrt (tau * t)
   have hT : 1 ≤ T := hs.1.trans hs.2
-  have hT0 : 0 ≤ T := zero_le_one.trans hT
   have hs0 : 0 < tau * s := mul_pos htau (lt_of_lt_of_le zero_lt_one hs.1)
   have ht0 : 0 < tau * t := mul_pos htau (lt_of_lt_of_le zero_lt_one ht.1)
   have ha : 0 < a := Real.sqrt_pos.mpr hs0
@@ -543,70 +613,15 @@ private theorem abs_redLength_sub_le_on_rescaled_time_interval
   have hYL : Y ≤ L := redLength_rescaled_time_le F hF p q htau ht hbase
   have hr := sqrt_ratio_bounds htau hs.1 hst ht.2
   change 1 ≤ b / a ∧ b / a ≤ T ∧ b / a - 1 ≤ t - s at hr
-  have hr0 : 0 ≤ b / a := zero_le_one.trans hr.1
-  have hgap0 : 0 ≤ b / a - 1 := sub_nonneg.mpr hr.1
-  have hforward : Y - X ≤ (2 + 6 * T) * L * (t - s) := by
-    have hf := redLength_le_of_backward_time_ge F hF p q hs0
-      (mul_le_mul_of_nonneg_left hst htau.le)
-    change Y ≤ (a / b + 3 * b * (b - a) / (tau * s)) * X at hf
-    have hfirst : a / b ≤ 1 := (div_le_iff₀ hb).mpr (by simpa using hab)
-    have heq : 3 * b * (b - a) / (tau * s) = 3 * (b / a) * (b / a - 1) := by
-      rw [← ha2]
-      field_simp
-    have hprod := mul_le_mul hr.2.1 hr.2.2 hgap0 hT0
-    have hcoef : a / b + 3 * b * (b - a) / (tau * s) ≤ 1 + 3 * T * (t - s) := by
-      rw [heq]
-      nlinarith only [hfirst, hprod]
-    have hf' := hf.trans (mul_le_mul_of_nonneg_right hcoef hX0)
-    have hmul := mul_le_mul_of_nonneg_left hXL
-      (show 0 ≤ 3 * T * (t - s) by positivity)
-    have hcoeff : 3 * T * L ≤ (2 + 6 * T) * L :=
-      mul_le_mul_of_nonneg_right (by linarith) hL
-    have hlast := mul_le_mul_of_nonneg_right hcoeff hdelta
-    nlinarith only [hf', hmul, hlast]
-  have hsqrtL : Real.sqrt L ^ 2 = L := Real.sq_sqrt hL
-  have hsqrt3 : Real.sqrt (3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
-  have hspeed : Real.sqrt (12 * b * Y / a) ≤ 2 * Real.sqrt 3 * T * Real.sqrt L := by
-    apply Real.sqrt_le_iff.mpr
-    refine ⟨by positivity, ?_⟩
-    have hprod := mul_le_mul hr.2.1 hYL hY0 hT0
-    have hT2 : T ≤ T ^ 2 := by nlinarith only [hT]
-    have hmul := mul_le_mul_of_nonneg_right hT2 hL
-    have heq : 12 * b * Y / a = 12 * (b / a * Y) := by ring
-    rw [heq, mul_pow, mul_pow, mul_pow, hsqrt3, hsqrtL]
-    nlinarith only [hprod, hmul]
+  have hf := redLength_le_of_backward_time_ge F hF p q hs0
+    (mul_le_mul_of_nonneg_left hst htau.le)
+  change Y ≤ (a / b + 3 * b * (b - a) / (tau * s)) * X at hf
+  rw [← ha2] at hf
   have hback := sqrt_redLength_le_of_backward_time_le F hF p q hs0
     (mul_le_mul_of_nonneg_left hst htau.le) (A := Y) le_rfl
   change Real.sqrt X ≤ b / a * Real.sqrt Y +
     Real.sqrt 3 / (2 * a) * ((b - a) * Real.sqrt (12 * b * Y / a)) at hback
-  have hterm : Real.sqrt 3 / (2 * a) * ((b - a) * Real.sqrt (12 * b * Y / a)) ≤
-      3 * T * Real.sqrt L * (b / a - 1) := by
-    calc
-      _ ≤ Real.sqrt 3 / (2 * a) * ((b - a) * (2 * Real.sqrt 3 * T * Real.sqrt L)) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hspeed (sub_nonneg.mpr hab))
-          (by positivity)
-      _ = (Real.sqrt 3 * Real.sqrt 3) * T * Real.sqrt L * (b / a - 1) := by
-        field_simp
-      _ = _ := by rw [Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
-  have hroot : Real.sqrt X - Real.sqrt Y ≤ (1 + 3 * T) * Real.sqrt L * (t - s) := by
-    have hback' := hback.trans (add_le_add le_rfl hterm)
-    have hYs := mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hYL) hgap0
-    have hlast := mul_le_mul_of_nonneg_left hr.2.2
-      (show 0 ≤ (1 + 3 * T) * Real.sqrt L by positivity)
-    nlinarith only [hback', hYs, hlast]
-  have hsum : Real.sqrt X + Real.sqrt Y ≤ 2 * Real.sqrt L := by
-    linarith only [Real.sqrt_le_sqrt hXL, Real.sqrt_le_sqrt hYL]
-  have hreverse : X - Y ≤ (2 + 6 * T) * L * (t - s) := by
-    calc
-      X - Y = (Real.sqrt X - Real.sqrt Y) * (Real.sqrt X + Real.sqrt Y) := by
-        nlinarith only [Real.sq_sqrt hX0, Real.sq_sqrt hY0]
-      _ ≤ ((1 + 3 * T) * Real.sqrt L * (t - s)) * (Real.sqrt X + Real.sqrt Y) :=
-        mul_le_mul_of_nonneg_right hroot (by positivity)
-      _ ≤ ((1 + 3 * T) * Real.sqrt L * (t - s)) * (2 * Real.sqrt L) :=
-        mul_le_mul_of_nonneg_left hsum (by positivity)
-      _ = (2 + 6 * T) * (Real.sqrt L ^ 2) * (t - s) := by ring
-      _ = _ := by rw [hsqrtL]
-  exact abs_le.mpr ⟨by linarith only [hreverse], hforward⟩
+  exact abs_sub_le_of_rescaled_time_comparisons hT ha hb hab hdelta hL hX0 hY0 hXL hYL hr hf hback
 
 theorem exists_lipschitzOnWith_redLength_rescaled_time
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -626,4 +641,4 @@ theorem exists_lipschitzOnWith_redLength_rescaled_time
   · rw [abs_of_nonneg (sub_nonneg.mpr hts)]
     exact abs_redLength_sub_le_on_rescaled_time_interval F hF p q htau ht hs hts hbase
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

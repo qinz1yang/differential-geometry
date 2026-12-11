@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.JointSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-open DifferentialGeometry.Analysis.Sobolev.CSupTensor
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.RemainderDifferenceBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.JointSmoothness
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+
+@[expose] public section
 
 
 noncomputable section
@@ -17,13 +17,9 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -75,40 +71,41 @@ theorem ccTensorBilinSymm_toSection_congr
     (x : M) (v w : TangentSpace I x) :
     ccTensorBilinSymm (I := I) g₁ S₁ x v w = ccTensorBilinSymm (I := I) g₂ S₂ x v w := by
   have hmodel : ∀ (a b : TangentSpace I x),
-      ccTensorModel (I := I) g₁ S₁ x ![a, b] = ccTensorModel (I := I) g₂ S₂ x ![a, b] := by
+      Intrinsic.MetricRealization.Reconstruction.ccTensorModel (I := I) g₁ S₁ x ![a, b] = Intrinsic.MetricRealization.Reconstruction.ccTensorModel (I := I) g₂ S₂ x ![a, b] := by
     intro a b
-    unfold ccTensorModel
-    rw [ccTensorMultilinear_apply, ccTensorMultilinear_apply, hsec]
+    unfold Intrinsic.MetricRealization.Reconstruction.ccTensorModel
+    rw [DifferentialGeometry.Geometry.TensorField.Mixed.ccTensorMultilinear_apply, DifferentialGeometry.Geometry.TensorField.Mixed.ccTensorMultilinear_apply, hsec]
   rw [ccTensorBilinSymm_apply, ccTensorBilinSymm_apply,
-    ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply,
+    Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply,
     hmodel v w, hmodel w v]
 
 def eigenBilinScalar (g : SmoothRiemannianMetric I M)
     (x : M) (v w : TangentSpace I x)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ :=
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ :=
   ccTensorBilinSymm (I := I) g (eigenSmooth (I := I) (M := M) g i) x v w
 
+omit [BoundarylessManifold I M] in
 theorem norm_smoothCcToTensorHs_eigenSmooth (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2) :
     ‖smoothCcToTensorHs (I := I) (M := M) g σ (eigenSmooth (I := I) (M := M) g i)‖ =
-      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) := by
+      Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i σ) := by
   classical
   have heq : smoothCcToTensorHs (I := I) (M := M) g σ (eigenSmooth (I := I) (M := M) g i) =
-      tensorHsBasisVec (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i := by
-    refine TensorHs.ext ?_
+      Tensor.SobolevScale.tensorHsBasisVec (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i := by
+    refine Tensor.SobolevScale.TensorHs.ext ?_
     funext j
-    rw [smoothCcToTensorHs_coeff, tensorHsBasisVec_coeff,
+    rw [smoothCcToTensorHs_coeff, Tensor.SobolevScale.tensorHsBasisVec_coeff,
       show SmoothCcTensor.toL2 (eigenSmooth (I := I) (M := M) g i) =
-          (eigenSmooth (I := I) (M := M) g i : TensorL2 0 2 g) from SmoothCcTensor.toL2_apply _,
+          (eigenSmooth (I := I) (M := M) g i : Integration.L2.Hilbert.TensorL2 0 2 g) from SmoothCcTensor.toL2_apply _,
       tensorL2Coeff_ofCompact_eigenSmooth (I := I) (M := M) g j i]
   rw [heq, norm_tensorHsBasisVec (I := I) (M := M) i]
 
 theorem abs_eigenBilinScalar_le (g : SmoothRiemannianMetric I M) (m : ℕ)
     (h_lossy : 2 * Module.finrank ℝ E + 4 ≤ m)
     (x : M) (v w : TangentSpace I x) :
-    ∃ C : ℝ, 0 < C ∧ ∀ i : TensorEigenIdx (I := I) (M := M) g 0 2,
+    ∃ C : ℝ, 0 < C ∧ ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2,
       |eigenBilinScalar (I := I) g x v w i| ≤
-        C * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
+        C * Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
           (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) := by
   obtain ⟨C, hC_pos, hC⟩ :=
     ccTensorBilinSymm_metricCauchySchwarzBound_le_sobolevHsNorm_lossy_order (I := I) (M := M) g m
@@ -118,16 +115,16 @@ theorem abs_eigenBilinScalar_le (g : SmoothRiemannianMetric I M) (m : ℕ)
   rw [norm_smoothCcToTensorHs_eigenSmooth (I := I) (M := M) g (m : ℝ) i] at hb
   calc |eigenBilinScalar (I := I) g x v w i|
       = |ccTensorBilinSymm (I := I) g (eigenSmooth (I := I) (M := M) g i) x v w| := rfl
-    _ ≤ C * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
+    _ ≤ C * Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
           Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := hb
-    _ = C * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
+    _ = C * Real.sqrt (Tensor.SobolevScale.tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
           (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) := by ring
 
 omit [BoundarylessManifold I M] in
 theorem ccTensorBilinSymm_finiteEigenCombo_eq_sum_eigenBilinScalar
     (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (x : M) (v w : TangentSpace I x) :
     ccTensorBilinSymm (I := I) g (finiteEigenCombo (I := I) (M := M) g F c) x v w =
       ∑ i ∈ F, c i * eigenBilinScalar (I := I) g x v w i := by
@@ -138,134 +135,54 @@ theorem ccTensorBilinSymm_finiteEigenCombo_eq_sum_eigenBilinScalar
       simp only [Finset.sum_empty]
       have h0 : (0 : SmoothCcTensor g 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g 0 2) := by
         rw [zero_smul]
-      rw [h0, ccTensorBilinSymm_smul, zero_mul]
+      rw [h0, Intrinsic.MetricRealization.Reconstruction.ccTensorBilinSymm_smul, zero_mul]
   | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha, ccTensorBilinSymm_add,
-        ccTensorBilinSymm_smul, ih]
+      rw [Finset.sum_insert ha, Finset.sum_insert ha, Parabolic.RicciLinearization.MetricPerturbationPath.ccTensorBilinSymm_add,
+        Intrinsic.MetricRealization.Reconstruction.ccTensorBilinSymm_smul, ih]
       rfl
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in
-open DifferentialGeometry.Analysis.Sobolev.Chart in
-theorem spectralPartialSum_ccTensorBilinSymm_tendsto_of_representative
-    (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
-    (hu : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
-      ∃ vH : TensorHs (I := I) (M := M) g 0 2 σ,
-        tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) hσ vH = u)
-    (Trep : SmoothCcTensor g 0 2)
-    (hTrep : (Trep : TensorL2 0 2 g) = u)
-    (x : M) (v w : TangentSpace I x) :
-    Filter.Tendsto
-      (fun n => ccTensorBilinSymm (I := I) g
-          (spectralPartialSum (I := I) (M := M) g u n) x v w)
-      Filter.atTop
-      (𝓝 (ccTensorBilinSymm (I := I) g Trep x v w)) := by
-  classical
-  set F : ℕ → SmoothCcTensor g 0 2 :=
-    fun n => spectralPartialSum (I := I) (M := M) g u n with hF_def
-  have hcauchy : ∀ k : ℕ, CauchySeq (fun n =>
-      SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (2 * k) (F n)) :=
-    fun k => spectralPartialSum_toHs_cauchy (I := I) (M := M) g u hu (2 * k)
-  have hF_L2 : Tendsto (fun n => (F n : TensorL2 0 2 g)) atTop (𝓝 u) :=
-    spectralPartialSum_toL2_tendsto (I := I) (M := M) g u
-  have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
-  have hexists : ∃ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-      0 < ((chartAtlasPOU I M) β : C^∞⟮I, M; ℝ⟯) x := by
-    by_contra hcon
-    push Not at hcon
-    have hzero : ∀ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ((chartAtlasPOU I M) β : M → ℝ) x = 0 := by
-      intro β hβ
-      have hle := hcon β hβ
-      have hnn := (chartAtlasPOU I M).nonneg β x
-      linarith
-    rw [Finset.sum_congr rfl hzero, Finset.sum_const_zero] at hsum
-    exact absurd hsum (by norm_num)
-  obtain ⟨β, _hβmem, hβpos⟩ := hexists
-  set ρ : ℝ := ((chartAtlasPOU I M) β : C^∞⟮I, M; ℝ⟯) x with hρ_def
-  have hx_source : x ∈ (chartAt H β).source := by
-    have hsub := chartAtlasPOU_isSubordinate (I := I) (M := M) β
-    apply hsub
-    exact subset_tsupport _ (Function.mem_support.mpr (ne_of_gt hβpos))
-  set yx : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-    toEuclidean (extChartAt I β x) with hyx_def
-  have hyx_mem : yx ∈ chartTargetEuclid (I := I) (M := M) β :=
-    toEuclidean_extChartAt_mem_chartTargetEuclid (I := I) (M := M) β hx_source
-  have hround : (extChartAt I β).symm (toEuclidean.symm yx) = x := by
-    rw [hyx_def, ContinuousLinearEquiv.symm_apply_apply]
-    exact (extChartAt I β).left_inv (by rw [extChartAt_source (I := I)]; exact hx_source)
-  have hcomp_eq : ∀ (Z : SmoothCcTensor g 0 2) (Q : CompIdx E 0 2),
-      tensorChartComponent (I := I) (M := M) g 0 2 Z β Q.1 Q.2 yx =
-        ρ * tensorChartComponentRaw (I := I) (M := M) g 0 2 Z β Q.1 Q.2 x := by
-    intro Z Q
-    rw [tensorChartComponent_def,
-      chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hyx_mem, hround]
-    rfl
-  have hraw_tendsto : ∀ Q : CompIdx E 0 2,
-      Tendsto (fun n => tensorChartComponentRaw (I := I) (M := M) g 0 2 (F n) β Q.1 Q.2 x)
-        atTop (𝓝 (tensorChartComponentRaw (I := I) (M := M) g 0 2 Trep β Q.1 Q.2 x)) := by
-    intro Q
-    have hct := spectralChartComponent_tendsto (I := I) (M := M) g u hcauchy hF_L2 Trep hTrep
-      β Q hyx_mem
-    simp only [hcomp_eq] at hct
-    have hρne : ρ ≠ 0 := ne_of_gt hβpos
-    have hscaled := hct.const_mul ρ⁻¹
-    simp only [← mul_assoc, inv_mul_cancel₀ hρne, one_mul] at hscaled
-    exact hscaled
-  rw [ccTensorBilinSymm_eq_sum_chartBasis (I := I) (M := M) g Trep β hx_source v w]
-  have hrw : (fun n => ccTensorBilinSymm (I := I) g (F n) x v w) =
-      fun n => ∑ Q : CompIdx E 0 2,
-        tensorChartComponentRaw (I := I) (M := M) g 0 2 (F n) β Q.1 Q.2 x *
-          fibreSymmBilinForm (I := I) x
-            (chartBasisFiberSection (I := I) (M := M) 0 2 β Q x) v w := by
-    funext n
-    exact ccTensorBilinSymm_eq_sum_chartBasis (I := I) (M := M) g (F n) β hx_source v w
-  rw [hrw]
-  refine tendsto_finsetSum _ (fun Q _ => ?_)
-  exact (hraw_tendsto Q).mul_const _
-
 theorem ccTensorBilinSymm_eigenSeries_eq
-    (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
+    (g : SmoothRiemannianMetric I M) (u : Integration.L2.Hilbert.TensorL2 0 2 g)
     (hu : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
-      ∃ vH : TensorHs (I := I) (M := M) g 0 2 σ,
-        tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
+      ∃ vH : Tensor.SobolevScale.TensorHs (I := I) (M := M) g 0 2 σ,
+        Tensor.SobolevScale.tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) hσ vH = u)
-    (Trep : SmoothCcTensor g 0 2) (hTrep : (Trep : TensorL2 0 2 g) = u)
+    (Trep : SmoothCcTensor g 0 2) (hTrep : (Trep : Integration.L2.Hilbert.TensorL2 0 2 g) = u)
     (x : M) (v w : TangentSpace I x)
-    (hsummable : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
-      tensorL2Coeff (I := I) (M := M)
+    (hsummable : Summable (fun i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g 0 2 =>
+      Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i *
         eigenBilinScalar (I := I) g x v w i)) :
     ccTensorBilinSymm (I := I) g Trep x v w =
-      ∑' i, tensorL2Coeff (I := I) (M := M)
+      ∑' i, Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i *
         eigenBilinScalar (I := I) g x v w i := by
   classical
   have hpartial : ∀ n,
       ccTensorBilinSymm (I := I) g (spectralPartialSum (I := I) (M := M) g u n) x v w =
         ∑ i ∈ eigenIdxFinset (I := I) (M := M) g n,
-          tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i *
             eigenBilinScalar (I := I) g x v w i := by
     intro n
     rw [spectralPartialSum, ccTensorBilinSymm_finiteEigenCombo_eq_sum_eigenBilinScalar]
   have htend_lhs : Filter.Tendsto
       (fun n => ∑ i ∈ eigenIdxFinset (I := I) (M := M) g n,
-          tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i *
             eigenBilinScalar (I := I) g x v w i)
       Filter.atTop
       (𝓝 (ccTensorBilinSymm (I := I) g Trep x v w)) := by
-    have h := spectralPartialSum_ccTensorBilinSymm_tendsto_of_representative
+    have h := tendsto_ccTensorBilinSymm_spectralPartialSum
       (I := I) (M := M) g u hu Trep hTrep x v w
     exact h.congr (fun n => hpartial n)
   have htend_tsum : Filter.Tendsto
       (fun n => ∑ i ∈ eigenIdxFinset (I := I) (M := M) g n,
-          tensorL2Coeff (I := I) (M := M)
+          Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i *
             eigenBilinScalar (I := I) g x v w i)
       Filter.atTop
-      (𝓝 (∑' i, tensorL2Coeff (I := I) (M := M)
+      (𝓝 (∑' i, Tensor.SobolevScale.tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) u i *
         eigenBilinScalar (I := I) g x v w i)) :=
     hsummable.hasSum.comp (tendsto_eigenIdxFinset_atTop (I := I) (M := M) g)

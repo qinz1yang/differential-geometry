@@ -1,14 +1,19 @@
-import Mathlib.Algebra.Category.ModuleCat.Kernels
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.DirectSum.Finsupp
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.LinearAlgebra.Finsupp.LSum
-import Mathlib.Topology.Connected.LocallyPathConnected
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Kernels
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.DirectSum.Finsupp
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.LinearAlgebra.Finsupp.LSum
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import DifferentialGeometry.Topology.Homology.ReducedH0
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -78,17 +83,19 @@ theorem nonempty_equiv_fin_two_of_augmentedFinsuppKernel_equiv_int
   let e : LinearMap.ker (finsuppAugmentation ι) ≃ₗ[ℤ] ℤ := Classical.choice h
   have hrankKer : Module.rank ℤ (LinearMap.ker (finsuppAugmentation ι)) = 1 := by
     simpa [CommSemiring.rank_self] using e.lift_rank_eq
-  have hrank :=
-    (finsuppAugmentation ι).lift_rank_eq_of_surjective
-      (finsuppAugmentation_surjective (ι := ι))
+  have hrank' : Module.rank ℤ (LinearMap.ker (finsuppAugmentation ι)) + 1 =
+      Module.rank ℤ (ι →₀ ℤ) := by
+    convert DifferentialGeometry.Topology.rank_ker_finsuppAugmentation_add_one
+      (ι := ι) using 2
+    rfl
   have hrankSource : Module.rank ℤ (ι →₀ ℤ) = #ι := by
     simp
-  have hrankLift : Cardinal.lift.{0} (Module.rank ℤ (ι →₀ ℤ)) = 2 := by
-    simpa [CommSemiring.rank_self, hrankKer, one_add_one_eq_two] using hrank
+  have hrankTwo : Module.rank ℤ (ι →₀ ℤ) = 2 := by
+    rw [← hrank', hrankKer, one_add_one_eq_two]
   have hcard : #ι = 2 := by
     calc
       #ι = Module.rank ℤ (ι →₀ ℤ) := hrankSource.symm
-      _ = 2 := by simpa using hrankLift
+      _ = 2 := hrankTwo
   exact Cardinal.mk_eq_nat_iff.mp hcard
 
 theorem zerothHomotopy_equiv_fin_two_of_reducedSingularH0_iso_int

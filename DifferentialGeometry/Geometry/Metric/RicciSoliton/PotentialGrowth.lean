@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,8 +18,8 @@ open scoped ContDiff ENNReal Interval Manifold Topology
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open Riemannian
-open Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.Coordinates
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -64,11 +66,6 @@ private theorem endpointExponentialWeight_hasDerivAt (L t : Real) :
     (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
   · simp only [Pi.mul_apply]
   · ring
-
-private theorem endpointExponentialWeight_deriv (L t : Real) :
-    deriv (endpointExponentialWeight L) t =
-      endpointExponentialWeightDeriv L t :=
-  (endpointExponentialWeight_hasDerivAt L t).deriv
 
 @[simp] private theorem endpointExponentialWeight_zero (L : Real) :
     endpointExponentialWeight L 0 = 0 := by
@@ -683,8 +680,8 @@ private theorem endpointExponentialWeight_second_deriv_integral_le
         ∫ t in L / 2..L, q t := hq_split
     _ ≤ Real.sqrt (u 0) + Real.sqrt (u L) + 1 := by linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem normalizedGradientRicciSoliton_potential_le_sq_distance
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
@@ -779,7 +776,7 @@ theorem normalizedGradientRicciSoliton_potential_le_sq_distance
     let K : NNReal := 1
     have hu_lip : ∀ y z : M, edist (u y) (u z) ≤
         (K : ENNReal) * riemannianEDistOf (I := I) g y z := by
-      apply lip_of_grad_norm_le (I := I) g h.1 hu_smooth
+      apply DifferentialGeometry.Geometry.lipschitzWith_of_norm_grad_le (I := I) g h.1 hu_smooth
       intro y
       simpa only [K, NNReal.coe_one] using hgrad_u_bound y
     have hfin : riemannianEDistOf (I := I) g p x ≠ (∞ : ENNReal) :=
@@ -842,8 +839,8 @@ theorem normalizedGradientRicciSoliton_potential_le_sq_distance
     exact Filter.Eventually.of_forall fun n => hε _ (by positivity)
   simpa only [d] using hlim
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem sqrt_potential_two_point
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -865,8 +862,8 @@ private theorem sqrt_potential_two_point
   let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := h.1.complete
-  let hEnorm : IsMetricNorm (I := I) (M := M) g :=
-    fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
+  let hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g :=
+    fun x v => DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   obtain ⟨gamma, L, hL, hgamma_zero, hgamma_end, hgamma_smooth,
       hgamma_geo, hgamma_unit, hgamma_min, hdist⟩ :=
     exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
@@ -878,8 +875,8 @@ private theorem sqrt_potential_two_point
       ContMDiffOn 𝓘(Real, Real) I 1 gamma (Set.Icc a b) :=
     hgamma_smooth.contMDiffOn.of_le (by simp)
   have hgamma_length (a b : Real) :
-      Riemannian.Variation.arcLength (I := I) g gamma a b = b - a := by
-    unfold Riemannian.Variation.arcLength
+      Comparison.Variation.Curve.arcLength (I := I) g gamma a b = b - a := by
+    unfold Comparison.Variation.Curve.arcLength
     calc
       (∫ t in a..b,
           Real.sqrt (g.inner (gamma t)
@@ -895,7 +892,7 @@ private theorem sqrt_potential_two_point
       _ = b - a := by simp
   have hdist_left {t : Real} (ht : t ∈ Set.Icc (0 : Real) L) :
       (riemannianEDistOf (I := I) g p (gamma t)).toReal ≤ t := by
-    have hed := Riemannian.Geodesic.riemannianEDist_le_arcLength
+    have hed := Comparison.Variation.Curve.riemannianEDist_le_arcLength
       (I := I) g ht.1 (hgamma_C1 0 t)
         (fun s _ => hEnorm (gamma s) _)
     rw [hgamma_zero, hgamma_length] at hed
@@ -904,7 +901,7 @@ private theorem sqrt_potential_two_point
       using hreal
   have hdist_right {t : Real} (ht : t ∈ Set.Icc (0 : Real) L) :
       (riemannianEDistOf (I := I) g q (gamma t)).toReal ≤ L - t := by
-    have hed := Riemannian.Geodesic.riemannianEDist_le_arcLength
+    have hed := Comparison.Variation.Curve.riemannianEDist_le_arcLength
       (I := I) g ht.2 (hgamma_C1 t L)
         (fun s _ => hEnorm (gamma s) _)
     rw [hgamma_end, hgamma_length, riemannianEDist_comm] at hed
@@ -923,7 +920,7 @@ private theorem sqrt_potential_two_point
   have hu_nonneg (t : Real) : 0 ≤ u t :=
     normalizedGradientRicciSoliton_potential_nonneg (I := I) h (gamma t)
   have hderiv_le (t : Real) : |deriv u t| ≤ Real.sqrt (u t) := by
-    have hderiv := deriv_comp_eq_inner_grad_velocity
+    have hderiv := Comparison.Hessian.deriv_comp_eq_inner_grad_velocity
       (I := I) g f.contMDiff hgamma_smooth t
     have hcs := abs_inner_le_sqrt_mul_sqrt (I := I) g (gamma t)
       (gradFun (I := I) g f (gamma t))
@@ -1000,8 +997,8 @@ private theorem sqrt_potential_two_point
     fun_prop
   have hphi_zero : phi 0 = 0 := endpointExponentialWeight_zero L
   have hphi_end : phi L = 0 := endpointExponentialWeight_self L
-  have hRic := Riemannian.Variation.weighted_ricci_integral_le_of_minimising_geodesic
-    (I := I) g h.1 gamma hL hgamma_smooth
+  have hRic := Comparison.Variation.weighted_ricci_integral_le_of_minimising_geodesic
+    (I := I) g gamma hL hgamma_smooth
       (hgamma_geo.isGeodesicOn (Set.Icc 0 L)) hgamma_min
       (fun t _ => hgamma_unit t) phi hphi hphi_zero hphi_end
   have hn_one : 0 ≤ (Module.finrank Real E : Real) - 1 := by
@@ -1015,7 +1012,7 @@ private theorem sqrt_potential_two_point
     intro t _
     change deriv phi t ^ 2 = endpointExponentialWeightDeriv L t ^ 2
     rw [show deriv phi t = endpointExponentialWeightDeriv L t by
-      simpa only [phi] using endpointExponentialWeight_deriv L t]
+      simpa only [phi] using (endpointExponentialWeight_hasDerivAt L t).deriv]
   have hRic_upper :
       (∫ t in (0 : Real)..L, phi t ^ 2 *
         ricciTensor (I := I) g (gamma t)
@@ -1035,7 +1032,7 @@ private theorem sqrt_potential_two_point
         (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
         (mfderiv 𝓘(Real, Real) I gamma t (1 : Real)) := by
     change (deriv^[2] ((f : M → Real) ∘ gamma)) t = _
-    exact deriv2_comp_geo_at (I := I) g f.contMDiff hgamma_smooth
+    exact Comparison.Hessian.deriv2_comp_geo_at (I := I) g f.contMDiff hgamma_smooth
       (hgamma_geo t)
   have hRic_point (t : Real) :
       ricciTensor (I := I) g (gamma t)
@@ -1098,8 +1095,8 @@ private theorem sqrt_potential_two_point
   rw [← hL_dist]
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_potential_tendsto_cocompact_atTop
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f) :
@@ -1119,9 +1116,9 @@ theorem normalizedGradientRicciSoliton_potential_tendsto_cocompact_atTop
   let _ : PseudoEMetricSpace M := inferInstance
   let _ : CompleteSpace M := h.1.complete
   let _ : MetricSpace M :=
-    Riemannian.HopfRinow.riemMetricSpace (I := I) (M := M)
+    Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   let _ : ProperSpace M :=
-    Riemannian.HopfRinow.properSpace_riemMetric_of_complete_metric
+    Comparison.HopfRinow.properSpace_riemMetric_of_complete_metric
       (I := I) (M := M) g h.1
   let p : M := Classical.choice (inferInstance : Nonempty M)
   let d : M → Real := fun x =>
@@ -1130,7 +1127,7 @@ theorem normalizedGradientRicciSoliton_potential_tendsto_cocompact_atTop
     have heq : d = dist p := by
       funext x
       change (riemannianEDist I p x).toReal = dist p x
-      exact (Riemannian.HopfRinow.riemMetric_dist_eq
+      exact (Comparison.HopfRinow.riemMetric_dist_eq
         (I := I) (M := M) p x).symm
     rw [heq]
     exact tendsto_dist_left_cocompact_atTop p
@@ -1196,7 +1193,7 @@ theorem normalizedGradientRicciSoliton_potential_eq_scalar_of_isLocalMin
     (ho : IsLocalMin (f : M → Real) o) :
     f o = metricScalarAt (I := I) g o := by
   have hgrad : gradFun (I := I) g f o = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g ho
+    gradientFun_eq_zero_of_isLocalMin (I := I) g ho
       ((f.contMDiff o).mdifferentiableAt (by simp))
   have hpot := normalizedGradientRicciSoliton_potential_equation (I := I) h o
   rw [hgrad] at hpot
@@ -1219,13 +1216,13 @@ theorem normalizedGradientRicciSoliton_potential_le_finrank_div_two_of_isLocalMi
     (gradientFun_contMDiffAt (I := I) g (f.contMDiff o)).mdifferentiableAt
       (by simp)
   have hmetric : IsMetricCompatible (I := I)
-      (LeviCivita (I := I) g) g := by
-    simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+      (leviCivitaConnection (I := I) g) g := by
+    simpa [leviCivitaConnection] using
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hlap : 0 ≤ ΔG (I := I) g f o := by
-    have hlap' : 0 ≤ laplacian (I := I) (LeviCivita (I := I) g) g f o :=
+    have hlap' : 0 ≤ laplacian (I := I) (leviCivitaConnection (I := I) g) g f o :=
       laplacian_nonneg_at_spatial_min_of_metricCompatible
-        (I := I) (LeviCivita (I := I) g) g hmetric
+        (I := I) (leviCivitaConnection (I := I) g) g hmetric
           ho hf_mdiff hf_eventually hgrad
     rw [laplacian_levi_eq (I := I) g f.contMDiff o] at hlap'
     exact hlap'
@@ -1236,8 +1233,8 @@ theorem normalizedGradientRicciSoliton_potential_le_finrank_div_two_of_isLocalMi
   rw [hfo]
   linarith
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 theorem normalizedGradientRicciSoliton_potential_le_sq_distance_of_isMinOn
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}

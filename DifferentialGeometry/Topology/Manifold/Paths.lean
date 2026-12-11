@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Topology.Homotopy.Lifting
+module
+
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Geometry.Manifold.ChartedSpace
+
+public section
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -11,9 +15,5 @@ include E in
 theorem pathConnectedSpace_of_connected [ConnectedSpace M] : PathConnectedSpace M := by
   let : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace E M
   exact pathConnectedSpace_iff_connectedSpace.mpr inferInstance
-
-theorem paths_homotopicRel [SimplyConnectedSpace M] {x y : M} (γ δ : Path x y) :
-    γ.toContinuousMap.HomotopicRel δ.toContinuousMap {0, 1} :=
-  SimplyConnectedSpace.paths_homotopic γ δ
 
 end DifferentialGeometry.Topology.Manifold

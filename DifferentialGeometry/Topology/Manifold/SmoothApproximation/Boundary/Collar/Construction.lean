@@ -1,22 +1,35 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Helpers
-import DifferentialGeometry.Topology.VectorField.CollarExtension
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
 
-/-!
-# The collar straightening map and its regularity
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 
-`collarPush cB ret X h rA δ' x` is `cB (ret (X x).1, projIcc (X x).2)` on the collar `{rA < δ'}`
-and `h x` elsewhere: `X : A → F × ℝ` is a map in "collar coordinates of `B`" (a point of an
-ambient vector space `F ⊇ ∂B` and a height), pushed into `B` by the retraction `ret : F → ∂B` and
-the collar `cB` of `B`.
-
-* `contMDiff_collarPush`: if `X` is `C¹` on the collar, smooth on a smaller collar, stays where
-  `ret` is smooth and in `[0, aB]`, and reproduces `h` on an outer annulus, then the pushed map is
-  `C¹`, smooth on the smaller collar, and equal to `h` off a neighbourhood of `∂A`.
-* `straightenModel`, `straightenBlend`: the first-order model `(e (Φ (πA x)), 0) + rA x • w (πA x)`
-  and its blend with `g` by `collarTransition (rA / δ)`; `straightenBlend_eq_model`,
-  `straightenBlend_eq_target`, `contMDiffOn_straightenBlend`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +37,7 @@ noncomputable section
 
 open Set Function Filter
 open scoped Manifold Topology ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.VectorField
 
 namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
@@ -35,7 +48,6 @@ variable {n : ℕ}
   [IsManifold (𝓡∂ (n + 1)) ∞ B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Push a map in collar coordinates of `B` into `B` on the collar `{rA < δ'}`, `h` elsewhere. -/
 def collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     (cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B)
     (ret : F → BoundaryManifold (𝓡∂ (n + 1)) B) (X : A → F × ℝ) (h : A → B) (rA : A → ℝ)
@@ -44,15 +56,15 @@ def collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
 
 theorem contMDiffOn_collarPush_aux {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     {cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
-    (hcB : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (hcB : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ cB)
     {ret : F → BoundaryManifold (𝓡∂ (n + 1)) B} {U : Set F}
-    (hret : ContMDiffOn 𝓘(ℝ, F) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
+    (hret : ContMDiffOn 𝓘(ℝ, F) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
     {X : A → F × ℝ} {m : ℕ∞} {s : Set A} (hX : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, F × ℝ) m X s)
     (hXU : ∀ x ∈ s, (X x).1 ∈ U) (hX2 : ∀ x ∈ s, (X x).2 ∈ Icc 0 aB) :
     ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) m
       (fun x => cB (ret (X x).1, projIcc 0 aB (Fact.out : (0 : ℝ) < aB).le (X x).2)) s := by
-  have h1 : ContMDiffOn (𝓡∂ (n + 1)) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) m
+  have h1 : ContMDiffOn (𝓡∂ (n + 1)) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) m
       (fun x => ret (X x).1) s :=
     (hret.of_le (by exact_mod_cast le_top)).comp (contDiff_fst.contMDiff.comp_contMDiffOn hX) hXU
   have h2 : ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ 1) m
@@ -60,13 +72,12 @@ theorem contMDiffOn_collarPush_aux {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     contMDiffOn_projIcc.comp (contDiff_snd.contMDiff.comp_contMDiffOn hX) hX2
   exact (hcB.of_le (by exact_mod_cast le_top)).comp_contMDiffOn (h1.prodMk h2)
 
-/-- **Regularity of the pushed map.** -/
 theorem contMDiff_collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
     {cB : BoundaryManifold (𝓡∂ (n + 1)) B × Icc (0 : ℝ) aB → B}
-    (hcB : ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+    (hcB : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
       (𝓡∂ (n + 1)) ∞ cB)
     {ret : F → BoundaryManifold (𝓡∂ (n + 1)) B} {U : Set F}
-    (hret : ContMDiffOn 𝓘(ℝ, F) (HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
+    (hret : ContMDiffOn 𝓘(ℝ, F) (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))) ∞ ret U)
     {X : A → F × ℝ} {h : A → B} (hh : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) 1 h)
     {rA : A → ℝ} (hrA : Continuous rA) {δ₀ δ₁ δ' : ℝ} (hδ₁ : δ₁ < δ')
     (hX1 : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ, F × ℝ) 1 X {x | rA x < δ'})
@@ -104,7 +115,6 @@ theorem contMDiff_collarPush {aB : ℝ} [Fact ((0 : ℝ) < aB)]
       (hXinf.mono fun x (hx : rA x < min δ₀ δ') => (lt_of_lt_of_le hx (min_le_left _ _) :
         rA x < δ₀))
 
-/-- The blend `M + collarTransition (rA / δ) • (g - M)` of a model `M` with a target `g`. -/
 def straightenBlend (rA : A → ℝ) (δ : ℝ) (M g : A → F × ℝ) (x : A) : F × ℝ :=
   M x + collarTransition (rA x / δ) • (g x - M x)
 

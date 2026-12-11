@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -12,14 +16,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def subcomplexPair (K A B : SimplicialComplex ℝ E)
     (hAK : A.faces ⊆ K.faces) (hBK : B.faces ⊆ K.faces) : SimplicialComplex ℝ E :=
-  subcomplexUnion K (fun b : Bool => if b then A else B)
+  DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion K (fun b : Bool => if b then A else B)
     (fun b => by cases b <;> assumption)
 
 theorem subcomplexPair_faces (K A B : SimplicialComplex ℝ E)
     (hAK : A.faces ⊆ K.faces) (hBK : B.faces ⊆ K.faces) :
     (subcomplexPair K A B hAK hBK).faces = A.faces ∪ B.faces := by
   ext s
-  simp only [subcomplexPair, subcomplexUnion, mem_iUnion, Bool.exists_bool,
+  simp only [subcomplexPair, DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion, mem_iUnion, Bool.exists_bool,
     Bool.false_eq_true, ite_false, ite_true, mem_union]
   exact or_comm
 
@@ -32,7 +36,7 @@ theorem subcomplexPair_faces_subset (K A B : SimplicialComplex ℝ E)
 theorem subcomplexPair_space (K A B : SimplicialComplex ℝ E)
     (hAK : A.faces ⊆ K.faces) (hBK : B.faces ⊆ K.faces) :
     (subcomplexPair K A B hAK hBK).space = A.space ∪ B.space := by
-  rw [subcomplexPair, subcomplexUnion_space]
+  rw [subcomplexPair, DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_space]
   ext x
   simp only [mem_iUnion, Bool.exists_bool, Bool.false_eq_true, ite_false, ite_true, mem_union]
   exact or_comm
@@ -84,10 +88,10 @@ theorem exists_newman_quotient_data
         (Subtype.val ⁻¹' LQ.space = q '' (Subtype.val ⁻¹' (L.space ∪ D.space))) ∧
         (Subtype.val ⁻¹' DQ.space = q '' (Subtype.val ⁻¹' (R.space ∪ P.space))) ∧
         InjOn G (Subtype.val ⁻¹' LQ.space) ∧ engulfingDecomposition Q DQ G V k ∧
-        hasFacewiseAffineSections K (subcomplexPair K L D hLK hDK) Q LQ q := by
+        PiecewiseLinear.Polyhedral.Quotient.hasFacewiseAffineSections K (subcomplexPair K L D hLK hDK) Q LQ q := by
   classical
   obtain ⟨m, Q, q, G, hQ, hQdim, hq, hrel, hfactor, -, himage, -⟩ :=
-    exists_local_geometric_polyhedral_quotient K D hK hDK f hf hinj hd F₀ hF
+    PiecewiseLinear.Polyhedral.Quotient.exists_local_geometric_polyhedral_quotient K D hK hDK f hf hinj hd F₀ hF
   let J := subcomplexPair K L D hLK hDK
   obtain ⟨LQ, hLQ, hLQspace, -, hsections⟩ := himage J (subcomplexPair_faces_subset _ _ _ _ _)
   obtain ⟨RQ, hRQ, hRQspace, hRQdim, -⟩ := himage R hRK

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskPatchPush
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellInnermostTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskPatchPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellInnermostTrace
+
+public section
 
 open Set
 
@@ -32,7 +36,7 @@ theorem IsPseudoCell.exists_reduced_disk_of_finite_trace
       q '' stdSimplexBoundary 2 = J ∧ Δ' ⊆ Ω ∧ Δ' ∩ Ec = J := by
   classical
   induction n using Nat.strong_induction_on generalizing Δ r with
-  | h n ih =>
+  | ind n ih =>
     have hGΔ : ∀ i, G i ⊆ Δ := by
       intro i x hx
       have hxtr : x ∈ Δ ∩ Ec := htrace.symm ▸ mem_iUnion.mpr ⟨i, hx⟩
@@ -79,9 +83,9 @@ theorem IsPseudoCell.exists_reduced_disk_of_finite_trace
     have hp : IsPLHomeomorphOn (F ∘ r) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Γ := hr.trans hF
     have hpbd : (F ∘ r) '' stdSimplexBoundary 2 = J := by
       rw [image_comp, (hFid.mono hbdR).image_eq, image_id, hrim]
-    have hDΓ : D ⊆ (F ∘ r) '' openSimplex (stdVertices 1) := by
+    have hDΓ : D ⊆ (F ∘ r) '' Analysis.Convex.openSimplex (stdVertices 1) := by
       rw [hp.image_openSimplex_stdVertices, hpbd]
-      exact subset_inter subset_union_right (disjoint_left.mp hDJ)
+      exact subset_sdiff.mpr ⟨subset_union_right, hDJ⟩
     let T := ⋃ i : {i : Fin n | i ≠ j}, G i.1
     have hT : IsClosed T := isClosed_iUnion_of_finite fun i => (hG i.1).isPolyhedron.isClosed
     have hDT : Disjoint D T := by

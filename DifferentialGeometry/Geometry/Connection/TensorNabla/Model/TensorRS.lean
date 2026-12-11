@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
-open DifferentialGeometry.Tensor.Multilinear
+module
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.Tensor0S
+
+public section
+
+open DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.Model
+
 
 noncomputable section
 
-
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -91,12 +94,12 @@ theorem covariantDeriv_tensorRSModelWithin_eval_derivation {r s : ℕ}
         (covariantDerivTensor0SModelWithin (𝕜 := 𝕜) (E := E)
           r X ΓX β u y)) (fun a : Fin s => V a y) =
         ((T y) (fderivWithin 𝕜 β u y (X y))) (fun a : Fin s => V a y) -
-          ((T y) ((lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r (ΓX y)) (β y)))
+          ((T y) ((LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r (ΓX y)) (β y)))
             (fun a : Fin s => V a y) := by
     simp [covariantDerivTensor0SModelWithin, covariantDerivTensor0SModelAt,
-      lieDeriv_correctionL_apply]
+      LieDerivative.lieDeriv_correctionL_apply]
   have hCorrectionS :
-      ((lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)) ((T y) (β y)))
+      ((LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s (ΓX y)) ((T y) (β y)))
           (fun a : Fin s => V a y) =
         ∑ a : Fin s,
           ((T y) (β y))
@@ -129,141 +132,12 @@ theorem covariantDeriv_tensorRSModelWithin_eval_derivation {r s : ℕ}
 
 section ChristoffelModelRS
 
-omit [CompleteSpace 𝕜] in
-private theorem tensor0SModel_eval_update_basis_sum_modelRS {d s : ℕ}
-    (basis : Module.Basis (Fin d) 𝕜 E)
-    (α : Tensor0SModel (𝕜 := 𝕜) (E := E) s)
-    (v : Fin s → E) (i : Fin s) (w : E) :
-    α (Function.update v i w) =
-      ∑ k : Fin d, basis.coord k w *
-        α (Function.update v i (basis k)) := by
-  classical
-  have hw : w = ∑ k : Fin d, basis.coord k w • basis k := by
-    exact (basis.sum_repr w).symm
-  calc
-    α (Function.update v i w) =
-        α (Function.update v i (∑ k : Fin d, basis.coord k w • basis k)) := by
-      exact congrArg (fun z => α (Function.update v i z)) hw
-    _ = ∑ k : Fin d,
-        α (Function.update v i (basis.coord k w • basis k)) := by
-      have h := α.toMultilinearMap.map_update_sum
-        (Finset.univ : Finset (Fin d)) i (fun k : Fin d => basis.coord k w • basis k) v
-      simpa using h
-    _ = ∑ k : Fin d, basis.coord k w *
-        α (Function.update v i (basis k)) := by
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [α.map_update_smul]
-      simp [smul_eq_mul]
-
-private theorem continuousMultilinearMap_basis_apply_basis {d s : ℕ}
-    (basis : Module.Basis (Fin d) 𝕜 E)
-    (upper lower : Fin s → Fin d) :
-    ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis s) upper)
-        (fun b : Fin s => basis (lower b)) =
-      if upper = lower then 1 else 0 := by
-  have h := continuousMultilinearMap_basis_repr
-    (𝕜 := 𝕜) (F := E) basis s
-    ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis s) upper)
-    lower
-  simpa [Module.Basis.repr_self, Finsupp.single_apply] using h.symm
-
-omit [FiniteDimensional 𝕜 E] [CompleteSpace 𝕜] in
-private theorem basis_coord_update_sum_comm {d r : ℕ}
-    (basis : Module.Basis (Fin d) 𝕜 E)
-    (ΓX : E →L[𝕜] E)
-    (upper lower : Fin r → Fin d)
-    (a : Fin r) :
-    (∑ k : Fin d,
-        basis.coord k (ΓX (basis (lower a))) *
-          (if upper = Function.update lower a k then (1 : 𝕜) else 0)) =
-      ∑ k : Fin d,
-        basis.coord (upper a) (ΓX (basis k)) *
-          (if Function.update upper a k = lower then (1 : 𝕜) else 0) := by
-  classical
-  by_cases hout : ∀ b : Fin r, b ≠ a → upper b = lower b
-  · have hleft_update : upper = Function.update lower a (upper a) := by
-      funext b
-      by_cases hb : b = a
-      · subst hb
-        simp
-      · simp [Function.update, hb, hout b hb]
-    have hright_update : Function.update upper a (lower a) = lower := by
-      funext b
-      by_cases hb : b = a
-      · subst hb
-        simp
-      · simp [Function.update, hb, hout b hb]
-    have hleft :
-        (∑ k : Fin d,
-          basis.coord k (ΓX (basis (lower a))) *
-            (if upper = Function.update lower a k then (1 : 𝕜) else 0)) =
-          basis.coord (upper a) (ΓX (basis (lower a))) := by
-      rw [Finset.sum_eq_single (upper a)]
-      · rw [ite_eq_left hleft_update]
-        simp
-      · intro k _ hk
-        have hne : upper ≠ Function.update lower a k := by
-          intro h
-          have ha := congrFun h a
-          simp at ha
-          exact hk ha.symm
-        rw [ite_eq_right hne]
-        simp
-      · intro hnot
-        exact False.elim (hnot (Finset.mem_univ _))
-    have hright :
-        (∑ k : Fin d,
-          basis.coord (upper a) (ΓX (basis k)) *
-            (if Function.update upper a k = lower then (1 : 𝕜) else 0)) =
-          basis.coord (upper a) (ΓX (basis (lower a))) := by
-      rw [Finset.sum_eq_single (lower a)]
-      · rw [ite_eq_left hright_update]
-        simp
-      · intro k _ hk
-        have hne : Function.update upper a k ≠ lower := by
-          intro h
-          have ha : k = lower a := by
-            simpa using congrFun h a
-          exact hk ha
-        rw [ite_eq_right hne]
-        simp
-      · intro hnot
-        exact False.elim (hnot (Finset.mem_univ _))
-    rw [hleft, hright]
-  · push Not at hout
-    rcases hout with ⟨b, hb, hneq⟩
-    have hleft_zero :
-        (∑ k : Fin d,
-          basis.coord k (ΓX (basis (lower a))) *
-            (if upper = Function.update lower a k then (1 : 𝕜) else 0)) = 0 := by
-      apply Finset.sum_eq_zero
-      intro k _
-      have hne : upper ≠ Function.update lower a k := by
-        intro h
-        have hb_eq : upper b = lower b := by
-          simpa [Function.update, hb] using congrFun h b
-        exact hneq hb_eq
-      simp [hne]
-    have hright_zero :
-        (∑ k : Fin d,
-          basis.coord (upper a) (ΓX (basis k)) *
-            (if Function.update upper a k = lower then (1 : 𝕜) else 0)) = 0 := by
-      apply Finset.sum_eq_zero
-      intro k _
-      have hne : Function.update upper a k ≠ lower := by
-        intro h
-        have hb_eq : upper b = lower b := by
-          simpa [Function.update, hb] using congrFun h b
-        exact hneq hb_eq
-      simp [hne]
-    rw [hleft_zero, hright_zero]
-
 theorem lieDeriv_correctionL_apply_basis_slots_expanded {d s : ℕ}
     (basis : Module.Basis (Fin d) 𝕜 E)
     (ΓX : E →L[𝕜] E)
     (α : Tensor0SModel (𝕜 := 𝕜) (E := E) s)
     (lower : Fin s → Fin d) :
-    ((lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX α)
+    ((LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) s ΓX α)
         (fun b : Fin s => basis (lower b))) =
       ∑ b : Fin s, ∑ k : Fin d,
         connectionEndomorphismCoeff basis ΓX (lower b) k *
@@ -274,15 +148,43 @@ theorem lieDeriv_correctionL_apply_basis_slots_expanded {d s : ℕ}
   classical
   rw [lieDeriv_correctionL_apply_slots]
   refine Finset.sum_congr rfl fun b _ => ?_
-  rw [tensor0SModel_eval_update_basis_sum_modelRS basis α
-    (fun c : Fin s => basis (lower c)) b (ΓX (basis (lower b)))]
+  have hb :
+      α (Function.update (fun c : Fin s => basis (lower c)) b
+          (ΓX (basis (lower b)))) =
+        ∑ k : Fin d, basis.coord k (ΓX (basis (lower b))) *
+          α (Function.update (fun c : Fin s => basis (lower c)) b (basis k)) := by
+    classical
+    have hw : ΓX (basis (lower b)) =
+        ∑ k : Fin d, basis.coord k (ΓX (basis (lower b))) • basis k := by
+      exact (basis.sum_repr (ΓX (basis (lower b)))).symm
+    calc
+      α (Function.update (fun c : Fin s => basis (lower c)) b
+          (ΓX (basis (lower b)))) =
+          α (Function.update (fun c : Fin s => basis (lower c)) b
+            (∑ k : Fin d, basis.coord k (ΓX (basis (lower b))) • basis k)) := by
+        exact congrArg
+          (fun z => α (Function.update (fun c : Fin s => basis (lower c)) b z)) hw
+      _ = ∑ k : Fin d,
+          α (Function.update (fun c : Fin s => basis (lower c)) b
+            (basis.coord k (ΓX (basis (lower b))) • basis k)) := by
+        have h := α.toMultilinearMap.map_update_sum
+          (Finset.univ : Finset (Fin d)) b
+          (fun k : Fin d => basis.coord k (ΓX (basis (lower b))) • basis k)
+          (fun c : Fin s => basis (lower c))
+        simpa using h
+      _ = ∑ k : Fin d, basis.coord k (ΓX (basis (lower b))) *
+          α (Function.update (fun c : Fin s => basis (lower c)) b (basis k)) := by
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [α.map_update_smul]
+        simp [smul_eq_mul]
+  rw [hb]
   simp [connectionEndomorphismCoeff]
 
 theorem lieDeriv_correctionL_apply_basisTensor0S {d r : ℕ}
     (basis : Module.Basis (Fin d) 𝕜 E)
     (ΓX : E →L[𝕜] E)
     (upper : Fin r → Fin d) :
-    lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX
+    LieDerivative.lieDerivCorrectionL (𝕜 := 𝕜) (E := E) r ΓX
       ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
     =
       ∑ a : Fin r, ∑ k : Fin d,
@@ -306,9 +208,42 @@ theorem lieDeriv_correctionL_apply_basisTensor0S {d r : ℕ}
         connectionEndomorphismCoeff basis ΓX k (upper a) *
           (if Function.update upper a k = lower then (1 : 𝕜) else 0)
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [tensor0SModel_eval_update_basis_sum_modelRS basis
-    ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
-    (fun b : Fin r => basis (lower b)) a (ΓX (basis (lower a)))]
+  have hb :
+      ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+          (Function.update (fun b : Fin r => basis (lower b)) a (ΓX (basis (lower a)))) =
+        ∑ k : Fin d, basis.coord k (ΓX (basis (lower a))) *
+          ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+            (Function.update (fun b : Fin r => basis (lower b)) a (basis k)) := by
+    classical
+    have hw : ΓX (basis (lower a)) =
+        ∑ k : Fin d, basis.coord k (ΓX (basis (lower a))) • basis k := by
+      exact (basis.sum_repr (ΓX (basis (lower a)))).symm
+    calc
+      ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+          (Function.update (fun b : Fin r => basis (lower b)) a
+            (ΓX (basis (lower a)))) =
+          ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+            (Function.update (fun b : Fin r => basis (lower b)) a
+              (∑ k : Fin d, basis.coord k (ΓX (basis (lower a))) • basis k)) := by
+        exact congrArg
+          (fun z => ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+            (Function.update (fun b : Fin r => basis (lower b)) a z)) hw
+      _ = ∑ k : Fin d,
+          ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+            (Function.update (fun b : Fin r => basis (lower b)) a
+              (basis.coord k (ΓX (basis (lower a))) • basis k)) := by
+        have h := (((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)).toMultilinearMap.map_update_sum
+          (Finset.univ : Finset (Fin d)) a
+          (fun k : Fin d => basis.coord k (ΓX (basis (lower a))) • basis k)
+          (fun b : Fin r => basis (lower b))
+        simpa using h
+      _ = ∑ k : Fin d, basis.coord k (ΓX (basis (lower a))) *
+          ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+            (Function.update (fun b : Fin r => basis (lower b)) a (basis k)) := by
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [ContinuousMultilinearMap.map_update_smul]
+        simp [smul_eq_mul]
+  rw [hb]
   simp only [connectionEndomorphismCoeff]
   trans
       ∑ k : Fin d,
@@ -325,8 +260,102 @@ theorem lieDeriv_correctionL_apply_basisTensor0S {d r : ℕ}
       · subst hb
         simp
       · simp [Function.update, hb]
-    rw [hslots, continuousMultilinearMap_basis_apply_basis]
-  · exact basis_coord_update_sum_comm basis ΓX upper lower a
+    have hbasis :
+        ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+            (fun b : Fin r => basis (Function.update lower a k b)) =
+          if upper = Function.update lower a k then (1 : 𝕜) else 0 := by
+      have h := continuousMultilinearMap_basis_repr
+        (𝕜 := 𝕜) (F := E) basis r
+        ((continuousMultilinearMapBasis (𝕜 := 𝕜) (F := E) basis r) upper)
+        (Function.update lower a k)
+      simpa [Module.Basis.repr_self, Finsupp.single_apply] using h.symm
+    rw [hslots, hbasis]
+  · have hcomm :
+        (∑ k : Fin d,
+          basis.coord k (ΓX (basis (lower a))) *
+            (if upper = Function.update lower a k then (1 : 𝕜) else 0)) =
+        ∑ k : Fin d,
+          basis.coord (upper a) (ΓX (basis k)) *
+            (if Function.update upper a k = lower then (1 : 𝕜) else 0) := by
+      classical
+      by_cases hout : ∀ b : Fin r, b ≠ a → upper b = lower b
+      · have hleft_update : upper = Function.update lower a (upper a) := by
+          funext b
+          by_cases hb : b = a
+          · subst hb
+            simp
+          · simp [Function.update, hb, hout b hb]
+        have hright_update : Function.update upper a (lower a) = lower := by
+          funext b
+          by_cases hb : b = a
+          · subst hb
+            simp
+          · simp [Function.update, hb, hout b hb]
+        have hleft :
+            (∑ k : Fin d,
+              basis.coord k (ΓX (basis (lower a))) *
+                (if upper = Function.update lower a k then (1 : 𝕜) else 0)) =
+              basis.coord (upper a) (ΓX (basis (lower a))) := by
+          rw [Finset.sum_eq_single (upper a)]
+          · rw [ite_eq_left hleft_update]
+            simp
+          · intro k _ hk
+            have hne : upper ≠ Function.update lower a k := by
+              intro h
+              have ha := congrFun h a
+              simp at ha
+              exact hk ha.symm
+            rw [ite_eq_right hne]
+            simp
+          · intro hnot
+            exact False.elim (hnot (Finset.mem_univ _))
+        have hright :
+            (∑ k : Fin d,
+              basis.coord (upper a) (ΓX (basis k)) *
+                (if Function.update upper a k = lower then (1 : 𝕜) else 0)) =
+              basis.coord (upper a) (ΓX (basis (lower a))) := by
+          rw [Finset.sum_eq_single (lower a)]
+          · rw [ite_eq_left hright_update]
+            simp
+          · intro k _ hk
+            have hne : Function.update upper a k ≠ lower := by
+              intro h
+              have ha : k = lower a := by
+                simpa using congrFun h a
+              exact hk ha
+            rw [ite_eq_right hne]
+            simp
+          · intro hnot
+            exact False.elim (hnot (Finset.mem_univ _))
+        rw [hleft, hright]
+      · push Not at hout
+        rcases hout with ⟨b, hb, hneq⟩
+        have hleft_zero :
+            (∑ k : Fin d,
+              basis.coord k (ΓX (basis (lower a))) *
+                (if upper = Function.update lower a k then (1 : 𝕜) else 0)) = 0 := by
+          apply Finset.sum_eq_zero
+          intro k _
+          have hne : upper ≠ Function.update lower a k := by
+            intro h
+            have hb_eq : upper b = lower b := by
+              simpa [Function.update, hb] using congrFun h b
+            exact hneq hb_eq
+          simp [hne]
+        have hright_zero :
+            (∑ k : Fin d,
+              basis.coord (upper a) (ΓX (basis k)) *
+                (if Function.update upper a k = lower then (1 : 𝕜) else 0)) = 0 := by
+          apply Finset.sum_eq_zero
+          intro k _
+          have hne : Function.update upper a k ≠ lower := by
+            intro h
+            have hb_eq : upper b = lower b := by
+              simpa [Function.update, hb] using congrFun h b
+            exact hneq hb_eq
+          simp [hne]
+        rw [hleft_zero, hright_zero]
+    exact hcomm
 
 theorem covariantDeriv_tensorRSModelAt_apply_basis_slots {d r s : ℕ}
     (basis : Module.Basis (Fin d) 𝕜 E)
@@ -466,5 +495,5 @@ end ModelCovariantDerivative
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.Model

@@ -1,4 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+
+public section
 
 set_option autoImplicit false
 open scoped InnerProductSpace

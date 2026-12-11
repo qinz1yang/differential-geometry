@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
+
+public section
 
 noncomputable section
 
@@ -145,7 +149,7 @@ section LeibnizQuant
 variable [NeZero d]
 
 theorem wkpNorm_smul_smooth_bounded_le
-    (k : ℕ) {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
+    (k : ℕ) {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {Ω : Set E} (hΩ_open : IsOpen Ω)
     {η : E → ℝ}
     (hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η)
@@ -158,7 +162,7 @@ theorem wkpNorm_smul_smooth_bounded_le
   induction k generalizing η with
   | zero =>
       exact wkpNorm_smul_smooth_bounded_le_one (k := 0) (Nat.zero_le _)
-        hp_one hp_top hΩ_open hη_smooth hC_nonneg hη_bound
+        hp_one hΩ_open hη_smooth hC_nonneg hη_bound
   | succ k ih =>
       have hη_bound_k : ∀ j ≤ k, ∀ x ∈ Ω, ‖iteratedFDeriv ℝ j η x‖ ≤ C :=
         fun j hj x hx => hη_bound j (hj.trans (Nat.le_succ _)) x hx

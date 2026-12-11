@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+
+@[expose] public section
 
 noncomputable section
 
@@ -54,7 +58,7 @@ private theorem timeH1_deriv_eq_timeOp_add
   rw [hwt, hsum, Pi.add_apply, hAt, hAu, hut]
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-private theorem time_coefficients_bounded
+theorem time_coefficients_bounded
     {A : ℝ → X →L[ℝ] Y} (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T)) :
     AEStronglyMeasurable A (timeMeasure T) ∧
       ∃ C : NNReal, ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : ℝ) := by
@@ -69,7 +73,7 @@ private theorem time_coefficients_bounded
   exact (hK t ht).trans (le_max_left _ _)
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-private theorem time_deriv_coefficients_bounded
+theorem time_deriv_coefficients_bounded
     {A : ℝ → X →L[ℝ] Y} (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T)) :
     AEStronglyMeasurable (_root_.deriv A) (timeMeasure T) ∧
       ∃ C : NNReal, ∀ᵐ t ∂timeMeasure T, ‖_root_.deriv A t‖ ≤ (C : ℝ) := by
@@ -91,7 +95,7 @@ private theorem time_deriv_coefficients_bounded
   · rw [timeMeasure_eq_zero_of_nonpos (le_of_not_gt hT)]
     exact ⟨aestronglyMeasurable_zero_measure _, 0, by simp⟩
 
-private def timeOpH1Aux
+def timeOpH1Aux
     (A : ℝ → X →L[ℝ] Y)
     (hA : AEStronglyMeasurable A (timeMeasure T))
     (hA' : AEStronglyMeasurable (_root_.deriv A) (timeMeasure T))
@@ -127,7 +131,6 @@ private theorem timeOpH1Aux_spec
   rw [heq]
   exact ⟨hwi, hw, hwd⟩
 
-
 def timeOpH1 (A : ℝ → X →L[ℝ] Y)
     (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T)) : timeH1 X T →L[ℝ] timeH1 Y T :=
   timeOpH1Aux A (time_coefficients_bounded hA).1 (time_deriv_coefficients_bounded hA).1
@@ -135,7 +138,7 @@ def timeOpH1 (A : ℝ → X →L[ℝ] Y)
     (time_coefficients_bounded hA).2.choose_spec
     (time_deriv_coefficients_bounded hA).2.choose_spec
 
-omit [CompleteSpace Y] in
+omit [CompleteSpace Y] [CompleteSpace X] in
 @[simp] theorem timeOpH1_initial (A : ℝ → X →L[ℝ] Y)
     (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T)) (u : timeH1 X T) :
     (timeOpH1 A hA u).initial = A 0 u.initial := rfl
@@ -150,7 +153,7 @@ theorem timeOpH1_toFun (A : ℝ → X →L[ℝ] Y)
     (time_coefficients_bounded hA).2.choose_spec
     (time_deriv_coefficients_bounded hA).2.choose_spec u).2.1 t ht
 
-omit [CompleteSpace Y] in
+omit [CompleteSpace Y] [CompleteSpace X] in
 theorem timeOpH1_deriv_ae (A : ℝ → X →L[ℝ] Y)
     (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T)) (u : timeH1 X T) :
     (timeOpH1 A hA u).deriv =ᵐ[timeMeasure T]
@@ -182,7 +185,7 @@ theorem toTimeL2_comp_timeOpH1 (A : ℝ → X →L[ℝ] Y)
   exact timeH1_toFunL2_eq_timeOp A hAm C hC u (timeOpH1 A hA u)
     (fun _ ht => timeOpH1_toFun A hA u ht)
 
-omit [CompleteSpace Y] in
+omit [CompleteSpace Y] [CompleteSpace X] in
 theorem timeDeriv_comp_timeOpH1 (A : ℝ → X →L[ℝ] Y)
     (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T))
     (hAm : AEStronglyMeasurable A (timeMeasure T))
@@ -198,7 +201,7 @@ theorem timeDeriv_comp_timeOpH1 (A : ℝ → X →L[ℝ] Y)
   exact timeH1_deriv_eq_timeOp_add A (_root_.deriv A) hAm hA'm C C' hC hC'
     u (timeOpH1 A hA u) (timeOpH1_deriv_ae A hA u)
 
-omit [CompleteSpace Y] in
+omit [CompleteSpace Y] [CompleteSpace X] in
 theorem timeOpH1_norm_le (A : ℝ → X →L[ℝ] Y)
     (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T))
     (C C' : NNReal)

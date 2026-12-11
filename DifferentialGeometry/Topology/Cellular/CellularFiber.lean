@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Cellular.Cellular
-import DifferentialGeometry.Topology.Cellular.RestoreFiber
-import DifferentialGeometry.Topology.Schoenflies.SaturatedImage
-import DifferentialGeometry.Topology.Schoenflies.SphereCompression
+module
+
+public import DifferentialGeometry.Topology.Cellular.Cellular
+public import DifferentialGeometry.Topology.Cellular.RestoreFiber
+public import DifferentialGeometry.Topology.Schoenflies.SaturatedImage
+public import DifferentialGeometry.Topology.Schoenflies.SphereCompression
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

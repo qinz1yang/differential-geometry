@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
+public import Mathlib.Order.CompletePartialOrder
+
+public section
 
 set_option autoImplicit false
 
@@ -9,8 +13,8 @@ noncomputable section
 namespace DifferentialGeometry.SmoothSeqSystem
 
 open Filter Set
-open CheegerGromovCompactness
-open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Metric.Convergence
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Smallness
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.EndpointInverse
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.QuantitativeInverse
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Smallness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -14,11 +17,10 @@ universe u uE uH
 open Filter Set Topology
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace NormalCoordinates.Phase
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential.NormalBall
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -31,41 +33,41 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 namespace NormalRadiusProfile
 
-def phaseRadius
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) (R : Real) : Real :=
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) (R : Real) : Real :=
   h.ratio * hd.mu R / 4
 
-theorem phaseRadius_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) (R : Real) : 0 < h.phaseRadius R := by
-  dsimp only [phaseRadius]
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius_pos
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) (R : Real) : 0 < h.phaseRadius R := by
+  dsimp only [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius]
   exact div_pos (h.floor_pos R) (by norm_num)
 
-theorem phaseRadius_metric
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius_metric
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
     (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
     Metric.ball (0 : E) (h.phaseRadius R) ⊆
       Metric.ball (0 : E) (hb.radius k x) := by
-  apply Metric.ball_subset_ball
+  apply _root_.Metric.ball_subset_ball
   calc
     h.phaseRadius R ≤ h.ratio * hd.mu R := by
-      dsimp only [phaseRadius]
+      dsimp only [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius]
       nlinarith [h.floor_pos R]
     _ ≤ hb.radius k x := h.floor_le_radius hx
 
-theorem phaseRadius_exp
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius_exp
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) {k : Nat} {x : (X.obj k).M} {R : Real}
     (hx : hd.dist k x (X.obj k).basepoint ≤ R) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -73,30 +75,30 @@ theorem phaseRadius_exp
     letI : T2Space (TangentBundle I (X.obj k).M) :=
       (X.obj k).t2TangentBundle
     Metric.ball (0 : E) (h.phaseRadius R) ⊆ Metric.ball (0 : E)
-      (Geometry.Riemannian.expMapC2Radius (I := I) (X.obj k).metric x / 4) := by
+      (Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj k).metric x / 4) := by
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
   let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
   let : T2Space (TangentBundle I (X.obj k).M) :=
     (X.obj k).t2TangentBundle
-  apply Metric.ball_subset_ball
-  dsimp only [phaseRadius]
+  apply _root_.Metric.ball_subset_ball
+  dsimp only [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius]
   exact div_le_div_of_nonneg_right (h.floor_le_exp hx) (by norm_num)
 
 end NormalRadiusProfile
 
 omit [NeZero (Module.finrank Real E)] in
 @[simp] theorem normalPhaseK_zero
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) : normalPhaseK h 0 = 0 := by
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) : normalPhaseK h 0 = 0 := by
   apply NNReal.eq
   simp [normalPhaseK]
   rfl
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalPhaseK_cont
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) :
     Continuous (normalPhaseK h) := by
   unfold normalPhaseK
   apply Continuous.subtype_mk
@@ -104,8 +106,8 @@ theorem normalPhaseK_cont
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalPhaseK_lim
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) :
     Tendsto (normalPhaseK h) (nhds 0) (nhds 0) := by
   have hcont : Tendsto (normalPhaseK h) (nhds (0 : NNReal))
       (nhds (normalPhaseK h 0)) := (normalPhaseK_cont h).continuousAt
@@ -113,97 +115,66 @@ theorem normalPhaseK_lim
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalPhaseErr_lim
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X) :
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X) :
     Tendsto (fun R ↦ PhaseFlow.phaseErr (normalPhaseK h R))
       (nhds 0) (nhds 0) :=
   PhaseFlow.phaseErr_tendsto.comp (normalPhaseK_lim h)
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalPhaseErr_lt_ev
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     {eps : NNReal} (heps : 0 < eps) :
     ∀ᶠ R in nhds 0, PhaseFlow.phaseErr (normalPhaseK h R) < eps :=
   normalPhaseErr_lim h (Iio_mem_nhds heps)
 
 omit [NeZero (Module.finrank Real E)] in
 theorem exists_normal_q_lt
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : NormalCoordMetricBounds (I := I) X)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (h : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     {r : Real} (hr : 0 < r) {eps : NNReal} (heps : 0 < eps) :
     ∃ q : NNReal, 0 < q ∧
       4 * (q : Real) < r ∧
       3 * h.metricC 1 * (2 * (q : Real)) ^ 2 ≤ (q : Real) ∧
       PhaseFlow.phaseErr (normalPhaseK h (2 * q)) < eps := by
-  have htwo : Tendsto (fun q : NNReal ↦ 2 * q) (nhds 0) (nhds 0) := by
-    have hcont : Continuous (fun q : NNReal ↦ 2 * q) :=
-      continuous_const.mul continuous_id
-    have hAt : Tendsto (fun q : NNReal ↦ 2 * q) (nhds (0 : NNReal))
-        (nhds ((fun q : NNReal ↦ 2 * q) 0)) := hcont.continuousAt
-    simpa using hAt
-  have herrEv : ∀ᶠ q : NNReal in nhds 0,
-      PhaseFlow.phaseErr (normalPhaseK h (2 * q)) < eps :=
-    htwo (normalPhaseErr_lt_ev (I := I) h heps)
-  obtain ⟨δ, hδ, herr⟩ := Metric.eventually_nhds_iff_ball.mp herrEv
-  let C : Real := h.metricC 1
-  have hC : 0 ≤ C := h.metricC_nonneg 1
-  let accelBound : Real := 1 / (24 * (C + 1))
-  have hden : 0 < 24 * (C + 1) := mul_pos (by norm_num) (by linarith)
-  have haccelBound : 0 < accelBound := one_div_pos.mpr hden
-  let qReal : Real := min (δ / 4) (min (r / 8) accelBound)
-  have hqReal : 0 < qReal := by
-    dsimp only [qReal]
-    exact lt_min (div_pos hδ (by norm_num))
-      (lt_min (div_pos hr (by norm_num)) haccelBound)
-  let q : NNReal := ⟨qReal, hqReal.le⟩
-  have hqδ : qReal ≤ δ / 4 := min_le_left _ _
-  have hqRadius : qReal ≤ r / 8 :=
-    (min_le_right _ _).trans (min_le_left _ _)
-  have hqAccel : qReal ≤ accelBound :=
-    (min_le_right _ _).trans (min_le_right _ _)
-  have hqBall : q ∈ Metric.ball (0 : NNReal) δ := by
-    rw [Metric.mem_ball, NNReal.dist_eq]
-    change |qReal - 0| < δ
-    rw [sub_zero, abs_of_pos hqReal]
-    exact hqδ.trans_lt (div_lt_self hδ (by norm_num))
-  have herrQ : PhaseFlow.phaseErr (normalPhaseK h (2 * q)) < eps :=
-    herr q hqBall
-  have hqRadius' : 4 * qReal < r := by
-    nlinarith
-  have hqProd : qReal * (24 * (C + 1)) ≤ 1 := by
-    apply (le_div_iff₀ hden).mp
-    simpa only [accelBound, one_div] using hqAccel
-  have hlinear : 12 * C * qReal ≤ 1 := by
-    nlinarith
-  have hmul : 0 ≤ qReal * (1 - 12 * C * qReal) :=
-    mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
-  refine ⟨q, ?_, ?_, ?_, herrQ⟩
-  · exact_mod_cast hqReal
-  · change 4 * qReal < r
-    exact hqRadius'
-  · change 3 * C * (2 * qReal) ^ 2 ≤ qReal
-    nlinarith
+  obtain ⟨q, hq, hqWide, hqAccel, herr⟩ :=
+    PhaseFlow.exists_small_phase_radius (K := normalPhaseK h)
+      (normalPhaseK_zero h) (normalPhaseK_cont h).continuousAt
+      (h.metricC_nonneg 1) hr heps
+  have hq0 : (0 : Real) < q := by exact_mod_cast hq
+  refine ⟨q, hq, ?_, ?_, herr⟩
+  · linarith
+  · nlinarith [hqAccel, hq0.le]
+
 
 namespace NormalRadiusProfile
 
-theorem exists_phase_q
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) (R : Real)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.exists_phase_q
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) (R : Real)
     {eps : NNReal} (heps : 0 < eps) :
     ∃ q : NNReal, 0 < q ∧
       4 * (q : Real) < h.phaseRadius R ∧
       3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤ (q : Real) ∧
-      PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < eps :=
-  exists_normal_q_lt (I := I) hb (h.phaseRadius_pos R) heps
+      PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < eps := by
+  obtain ⟨q, hq, hqWide, hqAccel, herr⟩ :=
+    PhaseFlow.exists_small_phase_radius (K := normalPhaseK hb)
+      (normalPhaseK_zero hb) (normalPhaseK_cont hb).continuousAt
+      (hb.metricC_nonneg 1) (h.phaseRadius_pos R) heps
+  have hq0 : (0 : Real) < q := by exact_mod_cast hq
+  refine ⟨q, hq, ?_, ?_, herr⟩
+  · linarith
+  · nlinarith [hqAccel, hq0.le]
 
-theorem exists_phase_scale
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X}
-    {hb : NormalCoordMetricBounds (I := I) X}
-    (h : NormalRadiusProfile hd hb) :
+
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.NormalRadiusProfile.exists_phase_scale
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
+    {hb : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X}
+    (h : BoundedGeometry.NormalCoordinates.NormalRadiusProfile hd hb) :
     let N : NNReal :=
       ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
         (E × E) →L[Real] (E × E))‖₊
@@ -248,7 +219,7 @@ theorem exists_phase_scale
   have hC : 0 ≤ C := hb.metricC_nonneg 1
   have hμ0 : 0 < hd.mu 0 := hd.mu_pos 0
   let accelBound : Real := 1 / (36 * (C + 1))
-  have hden : 0 < 36 * (C + 1) := mul_pos (by norm_num) (by linarith)
+  have hden : 0 < 36 * (C + 1) := mul_pos (by norm_num) (by linarith only [hC])
   have haccel : 0 < accelBound := one_div_pos.mpr hden
   let aq : Real := min (h.ratio / 48)
     (min (eps / (2 * hd.mu 0)) (accelBound / hd.mu 0))
@@ -309,7 +280,7 @@ theorem exists_phase_scale
     herrQ.trans_le heps_le
   have hqRadius : 6 * (q : Real) < h.phaseRadius R := by
     have haRatio : 6 * aq < h.ratio / 4 := by
-      nlinarith [h.ratio_pos]
+      nlinarith only [haqRatio, h.ratio_pos]
     calc
       6 * (q : Real) = (6 * aq) * hd.mu R := by
         change 6 * qReal = _
@@ -317,7 +288,7 @@ theorem exists_phase_scale
         ring
       _ < (h.ratio / 4) * hd.mu R := mul_lt_mul_of_pos_right haRatio hμR
       _ = h.phaseRadius R := by
-        dsimp only [phaseRadius]
+        dsimp only [BoundedGeometry.NormalCoordinates.NormalRadiusProfile.phaseRadius]
         ring
   have hqProd : qReal * (36 * (C + 1)) ≤ 1 := by
     calc
@@ -327,13 +298,13 @@ theorem exists_phase_scale
         dsimp only [accelBound]
         field_simp [ne_of_gt hden]
   have hlinear : 18 * C * qReal ≤ 1 := by
-    nlinarith [mul_nonneg hC hqReal.le]
+    nlinarith only [hqProd, hqReal.le, mul_nonneg hC hqReal.le]
   have hmul : 0 ≤ qReal * (1 - 18 * C * qReal) :=
     mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
   have hqAcc : 3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real) := by
     change 3 * C * (2 * qReal) ^ 2 ≤ (2 / 3 : Real) * qReal
-    nlinarith
+    nlinarith only [hmul]
   have herrOut : PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < T := by
     calc
       PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < T / 2 := herrHalf
@@ -348,7 +319,7 @@ theorem exists_phase_scale
       apply (lt_div_iff₀ hdenInv).mp
       simpa only [c, epsInv] using herrQ
     have hfac : 24 * N + 1 ≤ 48 * (N + 1) := by
-      nlinarith [N.2]
+      nlinarith only [N.2]
     have hcFac : c * (24 * N + 1) < T :=
       (mul_le_mul_of_nonneg_left hfac c.2).trans_lt hsmall
     have honeFac : (1 : NNReal) ≤ 24 * N + 1 := by
@@ -378,7 +349,7 @@ theorem exists_phase_scale
   have hmargin : (T : Real) / 2 ≤
       ((T - PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) : NNReal) : Real) := by
     rw [NNReal.coe_sub herrOut.le]
-    linarith
+    linarith only [herrReal]
   have hδlower : aδ * hd.mu R ≤
       ((T - PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) := by
@@ -453,23 +424,18 @@ omit [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem chartPhaseErr_lt_ev
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [hSigma : SigmaCompactSpace M] [hT2 : T2Space M]
-    [hTangentT2 : T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {eps : NNReal} (heps : 0 < eps) :
     ∀ᶠ R in nhds 0, PhaseFlow.phaseErr (chartPhaseK g b R) < eps := by
-  let _ := hSigma
-  let _ := hT2
-  let _ := hTangentT2
   exact chartPhaseErr_lim g b (Iio_mem_nhds heps)
 
 omit [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem exists_chart_q_lt
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {r : Real} (hr : 0 < r) {eps : NNReal} (heps : 0 < eps) :
@@ -477,61 +443,21 @@ theorem exists_chart_q_lt
       4 * (q : Real) < r ∧
       3 * b.C 1 * (2 * (q : Real)) ^ 2 ≤ (q : Real) ∧
       PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps := by
-  have htwo : Tendsto (fun q : NNReal ↦ 2 * q) (nhds 0) (nhds 0) := by
-    have hcont : Continuous (fun q : NNReal ↦ 2 * q) :=
-      continuous_const.mul continuous_id
-    have hAt : Tendsto (fun q : NNReal ↦ 2 * q) (nhds (0 : NNReal))
-        (nhds ((fun q : NNReal ↦ 2 * q) 0)) := hcont.continuousAt
-    simpa using hAt
-  have herrEv : ∀ᶠ q : NNReal in nhds 0,
-      PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps :=
-    htwo (chartPhaseErr_lt_ev g b heps)
-  obtain ⟨δ, hδ, herr⟩ := Metric.eventually_nhds_iff_ball.mp herrEv
-  let C : Real := b.C 1
-  have hC : 0 ≤ C := b.C_nonneg 1
-  let accelBound : Real := 1 / (24 * (C + 1))
-  have hden : 0 < 24 * (C + 1) := mul_pos (by norm_num) (by linarith)
-  have haccelBound : 0 < accelBound := one_div_pos.mpr hden
-  let qReal : Real := min (δ / 4) (min (r / 8) accelBound)
-  have hqReal : 0 < qReal := by
-    dsimp only [qReal]
-    exact lt_min (div_pos hδ (by norm_num))
-      (lt_min (div_pos hr (by norm_num)) haccelBound)
-  let q : NNReal := ⟨qReal, hqReal.le⟩
-  have hqδ : qReal ≤ δ / 4 := min_le_left _ _
-  have hqRadius : qReal ≤ r / 8 :=
-    (min_le_right _ _).trans (min_le_left _ _)
-  have hqAccel : qReal ≤ accelBound :=
-    (min_le_right _ _).trans (min_le_right _ _)
-  have hqBall : q ∈ Metric.ball (0 : NNReal) δ := by
-    rw [Metric.mem_ball, NNReal.dist_eq]
-    change |qReal - 0| < δ
-    rw [sub_zero, abs_of_pos hqReal]
-    exact hqδ.trans_lt (div_lt_self hδ (by norm_num))
-  have herrQ : PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps :=
-    herr q hqBall
-  have hqRadius' : 4 * qReal < r := by
-    nlinarith
-  have hqProd : qReal * (24 * (C + 1)) ≤ 1 := by
-    apply (le_div_iff₀ hden).mp
-    simpa only [accelBound, one_div] using hqAccel
-  have hlinear : 12 * C * qReal ≤ 1 := by
-    nlinarith
-  have hmul : 0 ≤ qReal * (1 - 12 * C * qReal) :=
-    mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
-  refine ⟨q, ?_, ?_, ?_, herrQ⟩
-  · exact_mod_cast hqReal
-  · change 4 * qReal < r
-    exact hqRadius'
-  · change 3 * C * (2 * qReal) ^ 2 ≤ qReal
-    nlinarith
+  obtain ⟨q, hq, hqWide, hqAccel, herr⟩ :=
+    PhaseFlow.exists_small_phase_radius (K := chartPhaseK g b)
+      (chartPhaseK_zero g b) (chartPhaseK_cont g b).continuousAt
+      (b.C_nonneg 1) hr heps
+  have hq0 : (0 : Real) < q := by exact_mod_cast hq
+  refine ⟨q, hq, ?_, ?_, herr⟩
+  · linarith
+  · nlinarith [hqAccel, hq0.le]
+
 
 omit [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem exists_chart_biq_lt
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {r : Real} (hr : 0 < r) {eps : NNReal} (heps : 0 < eps) :
@@ -540,64 +466,15 @@ theorem exists_chart_biq_lt
       3 * b.C 1 * (2 * (q : Real)) ^ 2 ≤
         (2 / 3 : Real) * (q : Real) ∧
       PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps := by
-  have htwo : Tendsto (fun q : NNReal ↦ 2 * q) (nhds 0) (nhds 0) := by
-    have hcont : Continuous (fun q : NNReal ↦ 2 * q) :=
-      continuous_const.mul continuous_id
-    have hAt : Tendsto (fun q : NNReal ↦ 2 * q) (nhds (0 : NNReal))
-        (nhds ((fun q : NNReal ↦ 2 * q) 0)) := hcont.continuousAt
-    simpa using hAt
-  have herrEv : ∀ᶠ q : NNReal in nhds 0,
-      PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps :=
-    htwo (chartPhaseErr_lt_ev g b heps)
-  obtain ⟨epsBall, hepsBall, herr⟩ :=
-    Metric.eventually_nhds_iff_ball.mp herrEv
-  let C : Real := b.C 1
-  have hC : 0 ≤ C := b.C_nonneg 1
-  let accelBound : Real := 1 / (18 * (C + 1))
-  have hden : 0 < 18 * (C + 1) := mul_pos (by norm_num) (by linarith)
-  have haccelBound : 0 < accelBound := one_div_pos.mpr hden
-  let qReal : Real := min (epsBall / 4) (min (r / 12) accelBound)
-  have hqReal : 0 < qReal := by
-    dsimp only [qReal]
-    exact lt_min (div_pos hepsBall (by norm_num))
-      (lt_min (div_pos hr (by norm_num)) haccelBound)
-  let q : NNReal := ⟨qReal, hqReal.le⟩
-  have hqEps : qReal ≤ epsBall / 4 := min_le_left _ _
-  have hqRadius : qReal ≤ r / 12 :=
-    (min_le_right _ _).trans (min_le_left _ _)
-  have hqAccel : qReal ≤ accelBound :=
-    (min_le_right _ _).trans (min_le_right _ _)
-  have hqBall : q ∈ Metric.ball (0 : NNReal) epsBall := by
-    rw [Metric.mem_ball, NNReal.dist_eq]
-    change |qReal - 0| < epsBall
-    rw [sub_zero, abs_of_pos hqReal]
-    exact hqEps.trans_lt (div_lt_self hepsBall (by norm_num))
-  have herrQ : PhaseFlow.phaseErr (chartPhaseK g b (2 * q)) < eps :=
-    herr q hqBall
-  have hqRadius' : 6 * qReal < r := by
-    nlinarith
-  have hqProd : qReal * (18 * (C + 1)) ≤ 1 := by
-    apply (le_div_iff₀ hden).mp
-    simpa only [accelBound, one_div] using hqAccel
-  have hlinear : 18 * C * qReal ≤ 1 := by
-    nlinarith
-  have hcoef : 12 * C * qReal ≤ (2 / 3 : Real) := by
-    nlinarith
-  have hmul : 0 ≤ qReal * ((2 / 3 : Real) - 12 * C * qReal) :=
-    mul_nonneg hqReal.le (sub_nonneg.mpr hcoef)
-  refine ⟨q, ?_, ?_, ?_, ?_⟩
-  · exact_mod_cast hqReal
-  · change 6 * qReal < r
-    exact hqRadius'
-  · change 3 * C * (2 * qReal) ^ 2 ≤ (2 / 3 : Real) * qReal
-    nlinarith
-  · exact herrQ
+  exact PhaseFlow.exists_small_phase_radius (K := chartPhaseK g b)
+    (chartPhaseK_zero g b) (chartPhaseK_cont g b).continuousAt
+    (b.C_nonneg 1) hr heps
+
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [I.Boundaryless] in
 theorem exists_chart_biq
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {r : Real} (hr : 0 < r) :
@@ -616,8 +493,7 @@ theorem exists_chart_biq
 omit [FiniteDimensional Real E] [CompleteSpace E] [I.Boundaryless] in
 theorem exists_chart_biq_inv
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {r : Real} (hr : 0 < r) :
@@ -700,5 +576,5 @@ theorem exists_chart_biq_inv
 
 end ControlledPhaseSmallness
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end NormalCoordinates.Phase
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

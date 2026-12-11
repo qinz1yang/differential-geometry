@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,18 +11,16 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChartBilinearH1Compl
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -34,7 +36,7 @@ private lemma sq_eLpNorm_two_eq_ofReal_integral_sq
   classical
   have h_sq_lintegral :
       (eLpNorm v 2 μ) ^ 2 = ∫⁻ x, (‖v x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
       hv.aestronglyMeasurable]
     have h2 : (2 : ℝ≥0∞).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
@@ -49,8 +51,8 @@ private lemma sq_eLpNorm_two_eq_ofReal_integral_sq
   rw [h_sq_lintegral]
   have h_pt : ∀ x : α, (‖v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (v x ^ 2) := by
     intro x
-    rw [← Real.enorm_eq_ofReal (sq_nonneg _)]
-    rw [show v x ^ 2 = v x * v x from by ring, enorm_mul]
+    rw [← Real.eNorm_eq_ofReal (sq_nonneg _)]
+    rw [show v x ^ 2 = v x * v x from by ring, eNorm_mul]
     rw [show (‖v x‖ₑ : ℝ≥0∞) ^ 2 = ‖v x‖ₑ * ‖v x‖ₑ from by ring]
   rw [lintegral_congr (fun x => h_pt x)]
   have h_sq_int : Integrable (fun x => v x ^ 2) μ := by
@@ -59,20 +61,6 @@ private lemma sq_eLpNorm_two_eq_ofReal_integral_sq
   have h_sq_nn : 0 ≤ᵐ[μ] fun x => v x ^ 2 :=
     Filter.Eventually.of_forall (fun x => sq_nonneg _)
   exact (ofReal_integral_eq_lintegral_ofReal h_sq_int h_sq_nn).symm
-
-private lemma integral_sq_eq_eLpNorm_two_toReal_sq
-    {α : Type*} [MeasurableSpace α] {μ : Measure α} {v : α → ℝ}
-    (hv : MemLp v 2 μ) :
-    ∫ x, v x ^ 2 ∂μ = (eLpNorm v 2 μ).toReal ^ 2 := by
-  have h_sq := sq_eLpNorm_two_eq_ofReal_integral_sq (μ := μ) hv
-  have h_int_nn : 0 ≤ ∫ x, v x ^ 2 ∂μ :=
-    integral_nonneg (fun x => sq_nonneg _)
-  have h_toReal :
-      ((eLpNorm v 2 μ) ^ 2).toReal = (eLpNorm v 2 μ).toReal ^ 2 :=
-    ENNReal.toReal_pow _ 2
-  rw [h_sq] at h_toReal
-  rw [ENNReal.toReal_ofReal h_int_nn] at h_toReal
-  exact h_toReal
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma sq_cutoffPartial_le
@@ -111,22 +99,8 @@ private lemma sq_cutoffPartial_le
     _ ≤ 2 * (M_dχ ^ 2 * (u x) ^ 2) + 2 * (M_χ ^ 2 * (w x) ^ 2) := by gcongr
     _ = 2 * M_dχ ^ 2 * (u x) ^ 2 + 2 * M_χ ^ 2 * (w x) ^ 2 := by ring
 
-private lemma memLp_cutoff_mul
-    {α : Type*} [MeasurableSpace α] {μ : Measure α}
-    {χ v : α → ℝ} {M_χ : ℝ} (hM_χ_nn : 0 ≤ M_χ)
-    (hM_χ_bd : ∀ x : α, |χ x| ≤ M_χ)
-    (hχ_aesm : AEStronglyMeasurable χ μ)
-    (hv : MemLp v 2 μ) :
-    MemLp (fun x => χ x * v x) 2 μ := by
-  have h_pt_le : ∀ᵐ x ∂μ, ‖χ x * v x‖ ≤ ‖M_χ * v x‖ := by
-    refine Filter.Eventually.of_forall (fun x => ?_)
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul,
-      abs_of_nonneg hM_χ_nn]
-    exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _)
-  exact MemLp.mono (hv.const_mul M_χ) (hχ_aesm.mul hv.aestronglyMeasurable) h_pt_le
-
 theorem cutoff_energy_le_data_eLpNorm_sq
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {α : M}
     {χ : EuclN → ℝ} (hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ)
     {M_χ M_dχ : ℝ}
@@ -138,7 +112,7 @@ theorem cutoff_energy_le_data_eLpNorm_sq
     (hΩ'_closure_in : closure Ω' ⊆ chartTargetEuclid (I := I) (M := M) α)
     {fSource : EuclN → ℝ}
     (hfSource : MemLp fSource 2 ((volume : Measure EuclN).restrict (closure Ω')))
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α) :
+    (D : H1Compl.ChartBilinearH1ComplData (I := I) (M := M) g α) :
     (∫ x in Ω', ∑ l : Fin (Module.finrank ℝ E),
         ((fderiv ℝ χ x) (EuclideanSpace.single l 1) * D.uChart x +
           χ x * D.weakPartial l x) ^ 2
@@ -196,22 +170,30 @@ theorem cutoff_energy_le_data_eLpNorm_sq
   have hu_int_closure :
       ∫ x in closure Ω', (D.uChart x) ^ 2 ∂(volume : Measure EuclN) = Su := by
     rw [hSu_def]
-    exact integral_sq_eq_eLpNorm_two_toReal_sq hu_l2
+    exact Integration.integral_sq_eq_l2 hu_l2
   have hf_int_closure :
       ∫ x in closure Ω', (fSource x) ^ 2 ∂(volume : Measure EuclN) = Sf := by
     rw [hSf_def]
-    exact integral_sq_eq_eLpNorm_two_toReal_sq hf_l2
+    exact Integration.integral_sq_eq_l2 hf_l2
   have hwp_int_closure : ∀ l : Fin (Module.finrank ℝ E),
       ∫ x in closure Ω', (D.weakPartial l x) ^ 2 ∂(volume : Measure EuclN) =
         (eLpNorm (D.weakPartial l) 2
           ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2 := fun l =>
-    integral_sq_eq_eLpNorm_two_toReal_sq (hwp_l2 l)
+    Integration.integral_sq_eq_l2 (hwp_l2 l)
   have hug_l2 : MemLp (fun x => χ x * D.uChart x) 2
       ((volume : Measure EuclN).restrict (closure Ω')) :=
-    memLp_cutoff_mul hM_χ_nn hM_χ_bd hχ_aesm hu_l2
+    MemLp.of_le_mul (c := |M_χ|) hu_l2
+      (hχ_aesm.mul hu_l2.aestronglyMeasurable) (by
+        filter_upwards with x
+        rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
+        exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _))
   have hfg_l2 : MemLp (fun x => χ x * fSource x) 2
       ((volume : Measure EuclN).restrict (closure Ω')) :=
-    memLp_cutoff_mul hM_χ_nn hM_χ_bd hχ_aesm hf_l2
+    MemLp.of_le_mul (c := |M_χ|) hf_l2
+      (hχ_aesm.mul hf_l2.aestronglyMeasurable) (by
+        filter_upwards with x
+        rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
+        exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _))
   have hgg_l2 : ∀ l : Fin (Module.finrank ℝ E), MemLp (fun x =>
       (fderiv ℝ χ x) (EuclideanSpace.single l 1) * D.uChart x +
         χ x * D.weakPartial l x) 2
@@ -220,10 +202,18 @@ theorem cutoff_energy_le_data_eLpNorm_sq
     have h_term1 : MemLp (fun x =>
         (fderiv ℝ χ x) (EuclideanSpace.single l 1) * D.uChart x) 2
         ((volume : Measure EuclN).restrict (closure Ω')) :=
-      memLp_cutoff_mul hM_dχ_nn (hM_dχ_bd l) (hχ_partial_aesm l) hu_l2
+      MemLp.of_le_mul (c := |M_dχ|) hu_l2
+        ((hχ_partial_aesm l).mul hu_l2.aestronglyMeasurable) (by
+          filter_upwards with x
+          rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_dχ_nn]
+          exact mul_le_mul_of_nonneg_right ((hM_dχ_bd l) x) (abs_nonneg _))
     have h_term2 : MemLp (fun x => χ x * D.weakPartial l x) 2
         ((volume : Measure EuclN).restrict (closure Ω')) :=
-      memLp_cutoff_mul hM_χ_nn hM_χ_bd hχ_aesm (hwp_l2 l)
+      MemLp.of_le_mul (c := |M_χ|) (hwp_l2 l)
+        (hχ_aesm.mul (hwp_l2 l).aestronglyMeasurable) (by
+          filter_upwards with x
+          rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
+          exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _))
     exact h_term1.add h_term2
   have h_each_gg_int : ∀ l : Fin (Module.finrank ℝ E), IntegrableOn (fun x =>
       ((fderiv ℝ χ x) (EuclideanSpace.single l 1) * D.uChart x +
@@ -518,8 +508,8 @@ theorem cutoff_energy_le_data_eLpNorm_sq
     _ = (2 * ((Module.finrank ℝ E : ℝ) + 1) * (M_χ ^ 2 + M_dχ ^ 2 + 1)) *
           (Sw + Su + Sf) := by rw [hCχ_def]
 
-end ChartBilinearH1Compl
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain

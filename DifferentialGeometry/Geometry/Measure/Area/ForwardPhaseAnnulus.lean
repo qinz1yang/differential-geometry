@@ -1,5 +1,30 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.ForwardPhaseAnnulus
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.ForwardPhaseAnnulus
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+public import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
+public import DifferentialGeometry.Geometry.Measure.Area.RegionCongruence
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,9 +38,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The actual forward phase annulus preserves the area of the same smooth
-original disk in the same metric. Its inverse need not be Lipschitz near the
-inner circle. This is the annular term needed by the MY-2 splice. -/
 theorem riemannianArea_forwardPhaseAnnulus
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : C(closedDisk, M))
     (hq : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension q)
@@ -23,19 +45,19 @@ theorem riemannianArea_forwardPhaseAnnulus
     {r b : ℝ} (hr : 0 < r) (hb : b < 1)
     (φ : ℝ ≃ₜ ℝ) (hφ : ContDiff ℝ ∞ (fun t : ℝ => φ t))
     (hm : StrictMono φ) (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) :
-    riemannianArea g (diskExtension q ∘ ForwardPhaseAnnulus.map r b hφ hp)
+    riemannianArea g (diskExtension q ∘ Calculus.Interpolation.map r b hφ hp)
         {z : ℂ | r < ‖z‖ ∧ ‖z‖ < b} =
       riemannianArea g (diskExtension q) {z : ℂ | r < ‖z‖ ∧ ‖z‖ < b} := by
   let A : Set ℂ := {z : ℂ | r < ‖z‖ ∧ ‖z‖ < b}
-  let H := ForwardPhaseAnnulus.map r b hφ hp
+  let H := Calculus.Interpolation.map r b hφ hp
   have hA : IsOpen A :=
     (isOpen_lt continuous_const continuous_norm).inter
       (isOpen_lt continuous_norm continuous_const)
-  obtain ⟨K, hK⟩ := ForwardPhaseAnnulus.exists_lipschitzOnWith_map hr hφ hp (b := b)
+  obtain ⟨K, hK⟩ := Calculus.Interpolation.exists_lipschitzOnWith_map hr hφ hp (b := b)
   have hKA : LipschitzOnWith K H A := hK.mono (fun z hz => ⟨hz.1.le, hz.2.le⟩)
   obtain ⟨Φ, hΦ, heΦ⟩ := hKA.extend_finite_dimension
   have hBij : BijOn H A A :=
-    ForwardPhaseAnnulus.bijOn_map_radial r b φ hφ hm hp (Ioo r b)
+    Calculus.Interpolation.bijOn_map_radial r b φ hφ hm hp (Ioo r b)
   have hΦinj : InjOn Φ A := by
     intro x hx y hy heq
     exact hBij.injOn hx hy ((heΦ hx).trans (heq.trans (heΦ hy).symm))

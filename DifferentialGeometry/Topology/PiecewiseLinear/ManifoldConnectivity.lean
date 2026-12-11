@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
+
+@[expose] public section
 
 open Set
 
@@ -74,7 +78,8 @@ theorem dualGraph_preconnected_of_common_vertex
     (dualGraph n K).Preconnected := by
   classical
   let T := {s : Finset E // s ∈ K.faces ∧ s.card = n + 1}
-  let _ : Finite T := ((Set.toFinite K.faces).subset (fun _ h => h.1)).to_subtype
+  let _ : Finite T := ((Set.toFinite K.faces).subset
+    (t := {s : Finset E | s ∈ K.faces ∧ s.card = n + 1}) (fun _ h => h.1)).to_subtype
   intro s t
   by_contra hst
   let P : Set E := ⋃ u : {u : T // (dualGraph n K).Reachable s u},
@@ -210,5 +215,14 @@ theorem IsCombinatorialManifoldWithBoundary.dualGraph_preconnected
         · exact hs.isConnected.isPreconnected
         · exact hb.isConnected.isPreconnected
       exact dualGraph_reachable_of_geometricLink_preconnected (ih hL hLc) s t hvs hvt
+
+variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem IsCombinatorialManifold.exists_face_superset_card_eq {n : ℕ}
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsCombinatorialManifold n K) {s : Finset E} (hs : s ∈ K.faces) :
+    ∃ t ∈ K.faces, s ⊆ t ∧ t.card = n + 1 :=
+  hK.isCombinatorialManifoldWithBoundary.exists_face_superset_card_eq hs
 
 end DifferentialGeometry.Topology.PiecewiseLinear

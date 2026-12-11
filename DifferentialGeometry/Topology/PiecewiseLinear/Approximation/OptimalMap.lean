@@ -1,7 +1,140 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralIntersection
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
+public import DifferentialGeometry.Geometry.Affine.AffineSpan
+
+public section
+
+section
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
+
+open Set Metric _root_.Topology
+open Module
+
+variable {n : ℕ} {ι : Type*} [DecidableEq ι]
+    {w : ι → EuclideanSpace ℝ (Fin n)} {u s t : Finset ι}
+
+theorem convexHull_inter_of_affineIndependent_union
+    (hw : AffineIndependent ℝ (fun i : (s ∪ t : Finset ι) => w i)) :
+    convexHull ℝ (w '' (s : Set ι)) ∩ convexHull ℝ (w '' (t : Set ι)) =
+      convexHull ℝ (w '' ((s ∩ t : Finset ι) : Set ι)) := by
+  classical
+  have hinj : Set.InjOn w ((s ∪ t : Finset ι) : Set ι) := by
+    intro x hx y hy hxy
+    exact congrArg Subtype.val (hw.injective (show w (⟨x, hx⟩ : (s ∪ t : Finset ι)) =
+      w (⟨y, hy⟩ : (s ∪ t : Finset ι)) from hxy))
+  have himage : AffineIndependent ℝ
+      ((↑) : ((s ∪ t).image w : Finset (EuclideanSpace ℝ (Fin n))) →
+        EuclideanSpace ℝ (Fin n)) := by
+    have h := hw.range
+    have heq : range (fun i : (s ∪ t : Finset ι) => w i) =
+        ((s ∪ t).image w : Set (EuclideanSpace ℝ (Fin n))) := by
+      ext x
+      constructor
+      · rintro ⟨i, rfl⟩
+        exact Finset.mem_image.mpr ⟨i, i.2, rfl⟩
+      · intro hx
+        obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
+        exact ⟨⟨i, hi⟩, rfl⟩
+    rw [heq] at h
+    exact h
+  have hconv := himage.convexHull_inter
+    (Finset.image_subset_image Finset.subset_union_left)
+    (Finset.image_subset_image Finset.subset_union_right)
+  have heq : w '' ((s : Set ι) ∩ (t : Set ι)) = w '' (s : Set ι) ∩ w '' (t : Set ι) :=
+    Set.image_inter_on (fun x hx y hy => hinj (Finset.mem_union.mpr (Or.inr hx))
+      (Finset.mem_union.mpr (Or.inl hy)))
+  simpa only [Finset.coe_image, Finset.coe_inter, ← heq] using hconv.symm
+
+theorem _root_.DifferentialGeometry.Analysis.Convex.inGeneralPositionOn.convexHull_inter (hw : Analysis.Convex.inGeneralPositionOn u w)
+    (hs : s ⊆ u) (ht : t ⊆ u) (hcard : (s ∪ t).card ≤ n + 1) :
+    convexHull ℝ (w '' (s : Set ι)) ∩ convexHull ℝ (w '' (t : Set ι)) =
+      convexHull ℝ (w '' ((s ∩ t : Finset ι) : Set ι)) :=
+  convexHull_inter_of_affineIndependent_union (hw (s ∪ t) (Finset.union_subset hs ht) hcard)
+
+omit [DecidableEq ι] in
+theorem _root_.DifferentialGeometry.Analysis.Convex.inGeneralPositionOn.affineSpan_eq_top (hw : Analysis.Convex.inGeneralPositionOn u w)
+    (hs : s ⊆ u) (hcard : n + 1 ≤ s.card) : affineSpan ℝ (w '' (s : Set ι)) = ⊤ := by
+  obtain ⟨r, hrs, hrcard⟩ := Finset.exists_subset_card_eq hcard
+  have hr := hw r (hrs.trans hs) hrcard.le
+  have hrspan : affineSpan ℝ (w '' (r : Set ι)) = ⊤ := by
+    rw [Set.image_eq_range]
+    apply hr.affineSpan_eq_top_iff_card_eq_finrank_add_one.mpr
+    simpa using hrcard
+  apply top_unique
+  rw [← hrspan]
+  exact affineSpan_mono ℝ (image_mono hrs)
+
+omit [DecidableEq ι] in
+theorem finrank_direction_affineSpan_add_one
+    (hw : AffineIndependent ℝ (fun i : s => w i)) (hs : s.Nonempty) :
+    finrank ℝ (affineSpan ℝ (w '' (s : Set ι))).direction + 1 = s.card := by
+  have : Nonempty s := hs.to_subtype
+  rw [direction_affineSpan, Set.image_eq_range]
+  simpa using hw.finrank_vectorSpan_add_one
+
+theorem _root_.DifferentialGeometry.Analysis.Convex.inGeneralPositionOn.finrank_affineSpan_inf_add_eq
+    (hw : Analysis.Convex.inGeneralPositionOn u w) (hs : s ⊆ u) (ht : t ⊆ u)
+    (hscard : s.card ≤ n + 1) (htcard : t.card ≤ n + 1)
+    (hlarge : n + 1 ≤ (s ∪ t).card)
+    (hmeet : ((affineSpan ℝ (w '' (s : Set ι)) : Set (EuclideanSpace ℝ (Fin n))) ∩
+      (affineSpan ℝ (w '' (t : Set ι)) : Set (EuclideanSpace ℝ (Fin n)))).Nonempty) :
+    finrank ℝ ((affineSpan ℝ (w '' (s : Set ι))) ⊓
+      (affineSpan ℝ (w '' (t : Set ι)))).direction + n + 2 = s.card + t.card := by
+  obtain ⟨p, hps, hpt⟩ := hmeet
+  have hsne : s.Nonempty := by
+    have h := (affineSpan_nonempty (k := ℝ)).mp ⟨p, hps⟩
+    obtain ⟨_, ⟨i, hi, rfl⟩⟩ := h
+    exact ⟨i, hi⟩
+  have htne : t.Nonempty := by
+    have h := (affineSpan_nonempty (k := ℝ)).mp ⟨p, hpt⟩
+    obtain ⟨_, ⟨i, hi, rfl⟩⟩ := h
+    exact ⟨i, hi⟩
+  have hsdim := finrank_direction_affineSpan_add_one (hw s hs hscard) hsne
+  have htdim := finrank_direction_affineSpan_add_one (hw t ht htcard) htne
+  have hsup : affineSpan ℝ (w '' (s : Set ι)) ⊔ affineSpan ℝ (w '' (t : Set ι)) = ⊤ := by
+    rw [← AffineSubspace.span_union, ← image_union, ← Finset.coe_union]
+    exact hw.affineSpan_eq_top (Finset.union_subset hs ht) hlarge
+  have hdir : (affineSpan ℝ (w '' (s : Set ι))).direction ⊔
+      (affineSpan ℝ (w '' (t : Set ι))).direction = ⊤ := by
+    rw [← AffineSubspace.direction_sup_eq_sup_direction hps hpt, hsup,
+      AffineSubspace.direction_top]
+  have hdim := Submodule.finrank_sup_add_finrank_inf_eq
+    (affineSpan ℝ (w '' (s : Set ι))).direction
+    (affineSpan ℝ (w '' (t : Set ι))).direction
+  rw [hdir, finrank_top, finrank_euclideanSpace_fin] at hdim
+  rw [AffineSubspace.direction_inf_of_mem hps hpt]
+  omega
+
+theorem _root_.DifferentialGeometry.Analysis.Convex.inGeneralPositionOn.exists_affineSubspace_convexHull_inter
+    (hw : Analysis.Convex.inGeneralPositionOn u w) (hs : s ⊆ u) (ht : t ⊆ u)
+    (hscard : s.card ≤ n + 1) (htcard : t.card ≤ n + 1)
+    (hlarge : n + 1 ≤ (s ∪ t).card)
+    (hmeet : (convexHull ℝ (w '' (s : Set ι)) ∩
+      convexHull ℝ (w '' (t : Set ι))).Nonempty) :
+    ∃ P : AffineSubspace ℝ (EuclideanSpace ℝ (Fin n)),
+      convexHull ℝ (w '' (s : Set ι)) ∩ convexHull ℝ (w '' (t : Set ι)) ⊆ P ∧
+        finrank ℝ P.direction + n + 2 = s.card + t.card := by
+  have hsub : convexHull ℝ (w '' (s : Set ι)) ∩ convexHull ℝ (w '' (t : Set ι)) ⊆
+      (affineSpan ℝ (w '' (s : Set ι)) : Set (EuclideanSpace ℝ (Fin n))) ∩
+      (affineSpan ℝ (w '' (t : Set ι)) : Set (EuclideanSpace ℝ (Fin n))) :=
+    fun _ hx => ⟨convexHull_subset_affineSpan _ hx.1, convexHull_subset_affineSpan _ hx.2⟩
+  exact ⟨affineSpan ℝ (w '' (s : Set ι)) ⊓ affineSpan ℝ (w '' (t : Set ι)), hsub,
+    hw.finrank_affineSpan_inf_add_eq hs ht hscard htcard hlarge (hmeet.mono hsub)⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation
+
+end
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 
 open Set _root_.Topology _root_.Geometry
 
@@ -10,28 +143,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem affineMap_injOn_affineSpan_of_independent {s : Finset E} (hs : s.Nonempty)
     (A : E →ᵃ[ℝ] F) (hA : AffineIndependent ℝ (fun v : s => A v)) :
-    Set.InjOn A (affineSpan ℝ (s : Set E)) := by
-  classical
-  let : Nonempty s := hs.to_subtype
-  let p : s → F := fun v => A v
-  have himage : AffineIndependent ℝ ((↑) : s.image A → F) := by
-    have heq : range p = (s.image A : Set F) := by
-      ext y
-      simp only [p, mem_range, Finset.mem_coe, Finset.mem_image]
-      exact ⟨fun ⟨v, hv⟩ => ⟨v.1, v.2, hv⟩, fun ⟨v, hv, h⟩ => ⟨⟨v, hv⟩, h⟩⟩
-    have hh : AffineIndependent ℝ ((↑) : range p → F) := hA.range
-    rw [heq] at hh
-    exact hh
-  obtain ⟨B, hB⟩ := exists_affineMap_of_affineIndependent himage
-    (fun y => (Function.invFun p y).1)
-  have hBA (v : E) (hv : v ∈ s) : B (A v) = v := by
-    rw [hB _ (Finset.mem_image.mpr ⟨v, hv, rfl⟩)]
-    have hi := Function.leftInverse_invFun hA.injective (⟨v, hv⟩ : s)
-    exact congrArg Subtype.val hi
-  have hid : Set.EqOn (B.comp A) (AffineMap.id ℝ E) (affineSpan ℝ (s : Set E)) :=
-    AffineMap.eqOn_affineSpan hBA
-  intro x hx y hy hxy
-  exact (hid hx).symm.trans ((congrArg B hxy).trans (hid hy))
+    Set.InjOn A (affineSpan ℝ (s : Set E)) :=
+  DifferentialGeometry.Geometry.Affine.affineMap_injOn_affineSpan_of_independent hs A hA
 
 variable [FiniteDimensional ℝ E]
 
@@ -89,7 +202,7 @@ theorem exists_generalPosition_interpolant {n : ℕ} (K : SimplicialComplex ℝ 
   let v : E → EuclideanSpace ℝ (Fin n) :=
     fun x => if hx : x ∈ K.space then g ⟨x, hx⟩ else 0
   have hv (x : K.space) : v x.1 = g x := dite_eq_left x.2
-  obtain ⟨w, hw, -, hgp⟩ := exists_generalPositionOn hV.toFinset v (fun _ => ε)
+  obtain ⟨w, hw, -, hgp⟩ := Analysis.Convex.exists_generalPositionOn hV.toFinset v (fun _ => ε)
     (fun _ _ => hε)
   refine ⟨w, ?_, ?_⟩
   · intro s hs hcard
@@ -112,7 +225,7 @@ theorem interpolateVertices_optimal_intersection {n : ℕ} (K : SimplicialComple
   classical
   dsimp only
   rw [interpolateVertices_image_face, interpolateVertices_image_face]
-  have hu : inGeneralPositionOn (s.1 ∪ t.1) w := by
+  have hu : Analysis.Convex.inGeneralPositionOn (s.1 ∪ t.1) w := by
     intro r hr hc
     apply hgp r _ hc
     intro v hv
@@ -138,4 +251,4 @@ theorem interpolateVertices_optimal_intersection {n : ℕ} (K : SimplicialComple
       rw [hz]
       omega
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Approximation

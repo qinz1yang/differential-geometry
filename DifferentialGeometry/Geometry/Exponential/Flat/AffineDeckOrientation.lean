@@ -1,15 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
-import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
-import Mathlib.Analysis.Calculus.FDeriv.Affine
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+module
 
-/-!
-# Orientation of actual affine deck isometries
+public import Mathlib.Analysis.Calculus.FDeriv.Affine
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import DifferentialGeometry.Geometry.Exponential.Flat.DeckTranslation
+public import DifferentialGeometry.Geometry.Exponential.Flat.IsometricDeckAction
 
-An affine isometry commuting with a local diffeomorphism into an oriented three-manifold
-has positive linear determinant. The same statement applies to every member of the actual
-isometric deck affine group, using its original deck-map square.
--/
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +14,7 @@ noncomputable section
 open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -51,4 +47,4 @@ theorem isometricDeckAffineGroup_det_pos (o : ManifoldOrientation (𝓡 3) Y 3)
   rw [← hγ]
   exact coveringDeckGroup_map γ x
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

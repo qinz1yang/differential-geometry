@@ -6,11 +6,15 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Subdivide
-import DifferentialGeometry.External.Schoenflies.SegmentOrder
-import DifferentialGeometry.External.Schoenflies.SegmentMeet
-import DifferentialGeometry.External.Schoenflies.Polygonal
-import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+module
+
+public import DifferentialGeometry.External.Schoenflies.Subdivide
+public import DifferentialGeometry.External.Schoenflies.SegmentOrder
+public import DifferentialGeometry.External.Schoenflies.SegmentMeet
+public import DifferentialGeometry.External.Schoenflies.Polygonal
+public import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+
+@[expose] public section
 
 /-!
 # The polygonal overlay

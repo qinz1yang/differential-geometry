@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.VelocityAtNodes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.PiecewiseC1
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.FiniteManifoldC1Gluing
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.FiniteManifoldC1Gluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.VelocityAtNodes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Regularity.PiecewiseC1
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Function Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Function Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -23,11 +26,11 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [CompactSpace M] in
 private theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_aux
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 3) → Real)
     (ht0 : t 0 = a) (htlast : t (Fin.last (m + 2)) = b)
     (p : Fin (m + 2) → M) (gamma : Real → M) (hgamma : Continuous gamma)
@@ -202,7 +205,7 @@ private theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_
 
 omit [CompactSpace M] in
 theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
     (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
     (p : Fin m → M) (gamma : Real → M) (hgamma : Continuous gamma)
@@ -243,6 +246,6 @@ theorem lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition
           exact lRegularizedAction_minimizer_contMDiffOn_one_of_chart_partition_aux (I := I) S hS T a b t ht0 htlast p gamma
             hgamma u hpos hsrc hrep hreg hmin
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

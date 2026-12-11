@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeFace
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeFace
+
+@[expose] public section
 
 open Set
 open DifferentialGeometry.Analysis.Convex
@@ -52,10 +56,7 @@ theorem ofBasepoint_transport_apply
     (ofBasepoint V x₀ e).transport x y v = e y ((e x).symm v) :=
   rfl
 
-@[simp]
-theorem transport_self (P : LinearIsometricTransport V) (x : X) :
-    P.transport x x = LinearIsometryEquiv.refl ℝ (V x) :=
-  P.transport_refl x
+attribute [simp] DifferentialGeometry.Geometry.Connection.LinearIsometricTransport.transport_refl
 
 @[simp]
 theorem transport_trans_apply (P : LinearIsometricTransport V) (x y z : X) (v : V x) :
@@ -94,7 +95,7 @@ theorem IsParallelProperConeFamily.image_transport
     P.transport x y '' (C x : Set (V x)) =
         ((C x).map
           (P.transport x y).toContinuousLinearEquiv.toContinuousLinearMap : Set (V y)) :=
-      (DifferentialGeometry.Analysis.InnerProductSpace.ProperCone.coe_map_continuousLinearEquiv
+      (DifferentialGeometry.Analysis.Convex.ProperCone.coe_map_continuousLinearEquiv
         (C x) (P.transport x y).toContinuousLinearEquiv).symm
     _ = (C y : Set (V y)) := congrArg SetLike.coe (h x y)
 
@@ -103,7 +104,7 @@ theorem IsParallelProperConeFamily.transport_mem_iff
     (h : IsParallelProperConeFamily V P C) (x y : X) (v : V x) :
     P.transport x y v ∈ C y ↔ v ∈ C x := by
   rw [← h x y]
-  rw [DifferentialGeometry.Analysis.InnerProductSpace.ProperCone.mem_map_continuousLinearEquiv_iff]
+  rw [DifferentialGeometry.Analysis.Convex.ProperCone.mem_map_continuousLinearEquiv_iff]
   simp
 
 theorem IsParallelProperConeFamily.mapsTo_transport
@@ -122,7 +123,7 @@ theorem IsParallelProperConeFamily.innerDual
   change (ProperCone.innerDual (C x : Set (V x))).map
       (P.transport x y).toContinuousLinearEquiv.toContinuousLinearMap =
     ProperCone.innerDual (C y : Set (V y))
-  rw [← DifferentialGeometry.Analysis.InnerProductSpace.ProperCone.innerDual_map_linearIsometryEquiv]
+  rw [← DifferentialGeometry.Analysis.Convex.ProperCone.innerDual_map_linearIsometryEquiv]
   rw [h x y]
 
 theorem IsParallelProperConeFamily.innerDualZeroFace_map_transport

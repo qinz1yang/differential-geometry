@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.OpenCoverInduction
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapCover
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapDirectedUnion
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapHomeomorph
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapCover
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapDirectedUnion
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapHomeomorph
+public import DifferentialGeometry.Topology.OpenCover.OpenCoverInduction
+
+public section
 
 noncomputable section
 
@@ -40,7 +44,6 @@ private theorem compact_support_cap_bijective_preimage_subtypeVal
     (show T ⊆ range (Subtype.val : S → X) from fun x hx => ⟨⟨x, hTS hx⟩, rfl⟩)
   exact integralCompactlySupportedCohomology_cap_bijective_of_homeomorph
     k m e.symm c hc hp hTcap D hD
-
 
 private theorem compact_support_cap_bijective_of_directed_sUnion
     {X : Type} [TopologicalSpace X] [T2Space X]
@@ -88,8 +91,6 @@ private theorem compact_support_cap_bijective_of_directed_sUnion
       (by simpa only [Subtype.range_val] using subset_sUnion_of_mem i.property)
   exact integralCompactlySupportedCohomology_cap_bijective_of_homeomorph
     k m e.symm ci hi hgi (hlocal i i.property) Di hDi
-
-
 
 theorem integralCompactlySupportedCohomology_cap_bijective_of_basis
     {X : Type} [TopologicalSpace X] [T2Space X]

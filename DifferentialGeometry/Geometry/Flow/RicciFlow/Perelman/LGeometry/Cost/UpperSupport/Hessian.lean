@@ -1,28 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.PiecewiseNonnegativity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.AffineParameter
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothCurveGerm
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointHessian
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 universe u uE uH
 
@@ -33,13 +29,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -50,36 +46,36 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ Icc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
     (hinj : Function.Injective fun B : E ↦
       mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, b)) A0 B)
     (y : M)
     (hySource : y ∈
-      (Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse.source)
-    (hyV : (Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse y ∈ V) :
+      (DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse.source)
+    (hyV : (DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse y ∈ V) :
     HasMFDerivAt I 𝓘(Real, Real)
       (fun q : M ↦ lRegularizedAction S T
         (fun s ↦ alpha
-          ((Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse q, s))
+          ((DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse q, s))
         a b) y
-      ((S.base.metric (T - b ^ 2)).inner y
-        (lVelocity (I := I)
+      ((S.metric (T - b ^ 2)).inner y
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
           (fun s : Real ↦ alpha
-            ((Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse y, s))
+            ((DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse y, s))
           b)) := by
-  let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+  let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   let A : E := hloc.localInverse y
   let endMap : E → M := fun B ↦ alpha (B, b)
   let act : E → Real := fun B ↦
     lRegularizedAction S T (fun s ↦ alpha (B, s)) a b
   let flat : TangentSpace I (alpha (A, b)) →L[Real] Real :=
-    (S.base.metric (T - b ^ 2)).inner (alpha (A, b))
-      (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)
+    (S.metric (T - b ^ 2)).inner (alpha (A, b))
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)
   have hright : endMap A = y := hloc.localInverse_right_inv hySource
   have hstartA : ∀ B ∈ V, alpha (B, a) = alpha (A, a) := by
     intro B hBV
@@ -132,8 +128,8 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
   have hderiv :
       (flat.comp (mfderiv 𝓘(Real, E) I endMap A)).comp
           (mfderiv I 𝓘(Real, E) hloc.localInverse y) =
-        (S.base.metric (T - b ^ 2)).inner y
-          (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b) := by
+        (S.metric (T - b ^ 2)).inner y
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b) := by
     apply ContinuousLinearMap.ext
     intro Y
     have hc := congrArg
@@ -141,10 +137,10 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
     change flat
         (mfderiv 𝓘(Real, E) I endMap A
           (mfderiv I 𝓘(Real, E) hloc.localInverse y Y)) =
-      (S.base.metric (T - b ^ 2)).inner y
-        (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b) Y
-    change (S.base.metric (T - b ^ 2)).inner (alpha (A, b))
-        (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)
+      (S.metric (T - b ^ 2)).inner y
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b) Y
+    change (S.metric (T - b ^ 2)).inner (alpha (A, b))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)
         (mfderiv 𝓘(Real, E) I endMap A
           (mfderiv I 𝓘(Real, E) hloc.localInverse y Y)) = _
     change mfderiv 𝓘(Real, E) I endMap A
@@ -152,24 +148,24 @@ private theorem hasMFDerivAt_lRegularizedAction_endpointBranch_at
     change alpha (A, b) = y at hright
     rw [hright]
     exact congrArg
-      ((S.base.metric (T - b ^ 2)).inner y
-        (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)) hc
+      ((S.metric (T - b ^ 2)).inner y
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)) hc
   have hout := hcomp.congr_mfderiv hderiv
   change HasMFDerivAt I 𝓘(Real, Real)
     (act ∘ hloc.localInverse) y
-    ((S.base.metric (T - b ^ 2)).inner y
-      (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)) at hout
+    ((S.metric (T - b ^ 2)).inner y
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b)) at hout
   change HasMFDerivAt I 𝓘(Real, Real)
     (act ∘ hloc.localInverse) y
-    ((S.base.metric (T - b ^ 2)).inner y
-      (lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b))
+    ((S.metric (T - b ^ 2)).inner y
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (A, s)) b))
   exact hout
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 private theorem exists_gradient_lRegularizedAction_endpointBranch
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -180,30 +176,30 @@ private theorem exists_gradient_lRegularizedAction_endpointBranch
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ Icc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
     (hinj : Function.Injective fun B : E ↦
       mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, b)) A0 B) :
-    let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+    let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
     ∃ U : Set M, IsOpen U ∧ alpha (A0, b) ∈ U ∧
       ContMDiffOn I 𝓘(Real, Real) ∞ branch U ∧
       (∀ y ∈ U, y ∈ hloc.localInverse.source) ∧
       (∀ y ∈ U, hloc.localInverse y ∈ V) ∧
-      ∀ y ∈ U, gradientFun (I := I) (S.base.metric (T - b ^ 2))
-        branch y = lVelocity (I := I)
+      ∀ y ∈ U, gradientFun (I := I) (S.metric (T - b ^ 2))
+        branch y = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
           (fun s : Real ↦ alpha (hloc.localInverse y, s)) b := by
   dsimp only
   obtain ⟨W, hWopen, hA0W, hWV, hact⟩ :=
     exists_contDiffOn_lRegularizedAction_family
       S hS T a b hab hVopen hA0V hKopen hKconn
       haK hbK halpha hreg
-  let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+  let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   let branch : M → Real := fun y ↦
     lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
   let U : Set M := hloc.localInverse.source ∩ hloc.localInverse ⁻¹' W
@@ -243,27 +239,27 @@ private theorem exists_gradient_lRegularizedAction_endpointBranch
   have hd' := congrArg
     (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y)) hd
   let velocity : TangentSpace I y :=
-    lVelocity (I := I) (fun s : Real ↦ alpha (hloc.localInverse y, s)) b
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (hloc.localInverse y, s)) b
   have hcast :
-      ((S.base.metric (T - b ^ 2)).inner y velocity) Y =
+      ((S.metric (T - b ^ 2)).inner y velocity) Y =
         (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y)).symm
-          (metricFlatEquiv (I := I) (S.base.metric (T - b ^ 2)) y velocity Y) := by
+          (metricFlatEquiv (I := I) (S.metric (T - b ^ 2)) y velocity Y) := by
     rfl
   calc
     _ = (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y))
-        (((S.base.metric (T - b ^ 2)).inner y velocity) Y) := hd'
+        (((S.metric (T - b ^ 2)).inner y velocity) Y) := hd'
     _ = (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y))
         ((NormedSpace.fromTangentSpace (𝕜 := Real) (branch y)).symm
-          (metricFlatEquiv (I := I) (S.base.metric (T - b ^ 2)) y velocity Y)) :=
+          (metricFlatEquiv (I := I) (S.metric (T - b ^ 2)) y velocity Y)) :=
       congrArg (NormedSpace.fromTangentSpace (𝕜 := Real) (branch y)) hcast
     _ = _ := ContinuousLinearEquiv.apply_symm_apply _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -274,30 +270,30 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ Icc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
     (hinj : Function.Injective fun B : E ↦
       mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, b)) A0 B)
     (Y : TangentSpace I (alpha (A0, b))) :
-    let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+    let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let W := mfderiv I 𝓘(Real, E) hloc.localInverse (alpha (A0, b)) Y
     let J : ∀ s, TangentSpace I (alpha (A0, s)) := fun s ↦
       mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, s)) A0 W
-    (LeviCivita (I := I) (S.base.metric (T - b ^ 2))).toFun
-        (fun y ↦ gradientFun (I := I) (S.base.metric (T - b ^ 2))
+    (leviCivitaConnection (I := I) (S.metric (T - b ^ 2))).toFun
+        (fun y ↦ gradientFun (I := I) (S.metric (T - b ^ 2))
           (fun q : M ↦ lRegularizedAction S T
             (fun s ↦ alpha (hloc.localInverse q, s)) a b) y)
         (alpha (A0, b)) Y =
-      covDerivAlong (I := I) (S.base.metric (T - b ^ 2))
+      covDerivAlong (I := I) (S.metric (T - b ^ 2))
         (fun s ↦ alpha (A0, s)) J b := by
   dsimp only
-  let g := S.base.metric (T - b ^ 2)
+  let g := S.metric (T - b ^ 2)
   let y : M := alpha (A0, b)
-  let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+  let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   let branch : M → Real := fun q ↦
     lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse q, s)) a b
   let W : E := mfderiv I 𝓘(Real, E) hloc.localInverse y Y
@@ -349,10 +345,10 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
       (𝓘(Real, E).prod 𝓘(Real, Real)) ∞
       (fun p : Real × Real ↦ (zeta p.1, rho p.2)) :=
     (hzeta.comp contMDiff_fst).prodMk (hrhoM.comp contMDiff_snd)
-  have hF : IsSmoothVariation (I := I) F := by
+  have hF : DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.IsSmoothVariation (I := I) F := by
     have h8inf : (↑(8 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat) :=
       WithTop.coe_le_coe.mpr le_top
-    unfold IsSmoothVariation
+    unfold DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.IsSmoothVariation
     rw [← contMDiffOn_univ]
     change ContMDiffOn
       (𝓘(Real, Real).prod 𝓘(Real, Real)) I 8
@@ -370,18 +366,18 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
     rw [hrhob]
     exact hloc.localInverse_right_inv (hsource (eta u) (hetaU u))
   let Vterm : ∀ u, TangentSpace I (eta u) := fun u ↦
-    lVelocity (I := I) (fun s : Real ↦ alpha (zeta u, s)) b
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (zeta u, s)) b
   have hgradEv :
       (fun u ↦ gradientFun (I := I) g branch (eta u)) =ᶠ[nhds 0]
         Vterm := by
     exact Filter.Eventually.of_forall fun u ↦ by
       change gradientFun (I := I) g branch (eta u) =
-        lVelocity (I := I) (fun s : Real ↦ alpha (zeta u, s)) b
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (zeta u, s)) b
       have hu := hgrad (eta u) (hetaU u)
       change gradientFun (I := I) g branch (eta u) =
-        lVelocity (I := I) (fun s : Real ↦ alpha (zeta u, s)) b at hu
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s : Real ↦ alpha (zeta u, s)) b at hu
       exact hu
-  have hcovGrad := covDerivAlong_congr_of_eventuallyEq
+  have hcovGrad := ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq
     (I := I) g eta hgradEv
   obtain ⟨f₀, hf₀, hf₀eq⟩ :=
     DifferentialGeometry.exists_smooth_germ (I := I) hUopen hyU hsmooth
@@ -408,7 +404,7 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
       simp [tangentSpaceCast]
     exact congrArg
       (fun L : TangentSpace I q →ₗ[Real] Real ↦
-        TotalSpace.mk' E q (metricSharp (I := I) g q L)) hmv
+        TotalSpace.mk' E q (DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g q L)) hmv
   have hgradAt : MDifferentiableAt I
       (I.prod 𝓘(Real, E))
       (fun q ↦ TotalSpace.mk' E q
@@ -416,20 +412,20 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
     have hs := gradientFun_smooth (I := I) g hf₀
     exact (hs.contMDiffAt.congr_of_eventuallyEq hgradEq.symm).mdifferentiableAt
       (by simp)
-  have hchain := covDerivAlong_restrict_eq_leviCivita
+  have hchain := DifferentialGeometry.Geometry.Comparison.Variation.Covariant.covDerivAlong_restrict_eq_leviCivita
     (I := I) g eta (fun q ↦ gradientFun (I := I) g branch q) 0 heta
       (by simpa only [heta0] using hgradAt)
   have hchain' :
       covDerivAlong (I := I) g eta
           (fun u ↦ gradientFun (I := I) g branch (eta u)) 0 =
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun q ↦ gradientFun (I := I) g branch q) y Y := by
     rw [heta0] at hchain
     exact hchain.trans (congrArg
       (fun Q : TangentSpace I y ↦
-        (LeviCivita (I := I) g).toFun
+        (leviCivitaConnection (I := I) g).toFun
           (fun q ↦ gradientFun (I := I) g branch q) y Q) hetaVelocity)
-  have hcomm := commute_ds_dt_intrinsic (I := I) g F hF b
+  have hcomm := DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.commute_ds_dt_intrinsic (I := I) g F hF b
   have hbase : (fun s : Real ↦ F 0 s) =ᶠ[nhds b]
       (fun s : Real ↦ alpha (A0, s)) := by
     filter_upwards [isOpen_Ioo.mem_nhds ⟨hloa.trans hab, hbhi⟩] with s hs
@@ -470,7 +466,7 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
   have hcomm' : covDerivAlong (I := I) g eta Vterm 0 =
       covDerivAlong (I := I) g (fun s ↦ alpha (A0, s)) J b := by
     have hendVelocity : (fun u : Real ↦
-        lVelocity (I := I) (fun s ↦ F u s) b) = Vterm := by
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F u s) b) = Vterm := by
       funext u
       have heq : (fun s ↦ F u s) =ᶠ[nhds b]
           (fun s ↦ alpha (zeta u, s)) := by
@@ -479,23 +475,23 @@ private theorem covDerivAlong_gradient_lRegularizedAction_endpointBranch
         change alpha (zeta u, rho s) = alpha (zeta u, s)
         exact congrArg (fun r ↦ alpha (zeta u, r))
           (by simpa only [id_eq] using hrhoId ⟨hs.1.le, hs.2.le⟩)
-      unfold lVelocity
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       exact congrArg (fun L ↦ L (1 : Real))
         (heq.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I))
     change covDerivAlong (I := I) g (fun u ↦ F u b)
-        (fun u ↦ lVelocity (I := I) (fun s ↦ F u s) b) 0 = _ at hcomm
+        (fun u ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F u s) b) 0 = _ at hcomm
     rw [hend, hendVelocity] at hcomm
-    have hc := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
+    have hc := DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve
       (I := I) g _ _ hbase hfield
     exact hcomm.trans (by simpa using hc)
   exact hchain'.symm.trans (hcovGrad.trans hcomm')
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
 omit [SigmaCompactSpace M] in
 theorem hessFun_lRegularizedAction_endpointBranch
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (hab : a < b)
     {alpha : E × Real → M} {V : Set E} {K : Set Real} {A0 : E}
     (hVopen : IsOpen V) (hA0V : A0 ∈ V)
@@ -506,49 +502,47 @@ theorem hessFun_lRegularizedAction_endpointBranch
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ Icc a b,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
     (hinj : Function.Injective fun B : E ↦
       mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, b)) A0 B)
     (Y Z : TangentSpace I (alpha (A0, b))) :
-    let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+    let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
     let W := mfderiv I 𝓘(Real, E) hloc.localInverse (alpha (A0, b)) Y
     let J : ∀ s, TangentSpace I (alpha (A0, s)) := fun s ↦
       mfderiv 𝓘(Real, E) I (fun A : E ↦ alpha (A, s)) A0 W
-    hessFun (I := I) (S.base.metric (T - b ^ 2)) branch
+    hessFun (I := I) (S.metric (T - b ^ 2)) branch
         (alpha (A0, b)) Y Z =
-      (S.base.metric (T - b ^ 2)).inner (alpha (A0, b))
-        (covDerivAlong (I := I) (S.base.metric (T - b ^ 2))
+      (S.metric (T - b ^ 2)).inner (alpha (A0, b))
+        (covDerivAlong (I := I) (S.metric (T - b ^ 2))
           (fun s ↦ alpha (A0, s)) J b) Z := by
   dsimp only
-  obtain ⟨U, hUopen, hyU, hsmooth, _hsource, _hparam, _hgrad⟩ :=
+  let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+  let branch : M → Real := fun y ↦
+    lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
+  obtain ⟨U, hUopen, hyU, hsmooth, hsource, hparam, hgrad⟩ :=
     exists_gradient_lRegularizedAction_endpointBranch
       S hS T a b hab hVopen hA0V hKopen hKconn
       haK hbK hstart halpha hreg hEuler hinj
-  have hhess := hessFun_eq_cov_local (I := I)
-    (S.base.metric (T - b ^ 2)) hUopen hsmooth hyU Y Z
-  have hcov := covDerivAlong_gradient_lRegularizedAction_endpointBranch
-    S hS T a b hab hVopen hA0V hKopen
-    hKconn haK hbK hstart halpha hreg hEuler hinj Y
-  simp only [gradient_eq_gradFun] at hcov
-  exact hhess.trans (congrArg
-    (fun Q : TangentSpace I (alpha (A0, b)) ↦
-      (S.base.metric (T - b ^ 2)).inner (alpha (A0, b)) Q Z) hcov)
+  exact DifferentialGeometry.Geometry.Comparison.Variation.hess_endpointAction_eq_covDeriv (I := I) (S.metric (T - b ^ 2))
+    hVopen hA0V hKopen hKconn haK hbK hab halpha hloc branch U hUopen hyU hsmooth
+    hsource hparam (fun y hy => by simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hgrad y hy) Y Z
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hessFun_lRegularizedAction_endpointBranch_le_index
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T a b : Real) (ha0 : 0 < a) (hab : a < b)
     {gamma : Real → M} {x : M} {Z : TangentSpace I x}
-    (hgeo : IsLRegularizedCurveOn S T gamma (uIcc (0 : Real) b) x Z)
+    (hgeo : IsLRegularizedCurveOn S D T gamma (uIcc (0 : Real) b) x Z)
     (hmin : ∀ delta : Real → M,
       ContMDiff 𝓘(Real, Real) I 1 delta →
       delta 0 = gamma 0 → delta b = gamma b →
@@ -562,12 +556,12 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hreg : ∀ q ∈ V ×ˢ K, T - q.2 ^ 2 ∈ D.regular)
     (hEuler : ∀ A ∈ V, ∀ s ∈ K,
-      covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
+      covDerivAlong (I := I) (S.metric (T - s ^ 2))
           (fun r : Real ↦ alpha (A, r))
           (fun r : Real ↦
-            lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun z : Real ↦ alpha (A, z)) r) s =
         lRegularizedAccel S T s (alpha (A, s))
-          (lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun r : Real ↦ alpha (A, r)) s))
     (hcenter : ∀ s ∈ Icc (0 : Real) b,
       (fun r ↦ alpha (A0, r)) =ᶠ[nhds s] gamma)
     (hinj : Function.Injective fun B : E ↦
@@ -581,22 +575,22 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (alpha (A0, s)) (W s) : TangentBundle I M)) Omega)
     (hWa : W a = 0) (hWb : W b = Y) :
-    let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+    let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
     let branch : M → Real := fun y ↦
       lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse y, s)) a b
-    hessFun (I := I) (S.base.metric (T - b ^ 2)) branch
+    hessFun (I := I) (S.metric (T - b ^ 2)) branch
         (alpha (A0, b)) Y Y ≤
       2 * lRegularizedIndex S T (fun s ↦ alpha (A0, s)) W W a b := by
   dsimp only
   let beta : Real → M := fun s ↦ alpha (A0, s)
   let y : M := beta b
-  let g := S.base.metric (T - b ^ 2)
-  let hloc := Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
+  let g := S.metric (T - b ^ 2)
+  let hloc := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj
   let branch : M → Real := fun q ↦
     lRegularizedAction S T (fun s ↦ alpha (hloc.localInverse q, s)) a b
   let B : E := mfderiv I 𝓘(Real, E) hloc.localInverse y Y
   let J : (s : Real) → TangentSpace I (beta s) := fun s ↦
-    lVelocity (I := I) (fun u : Real ↦ alpha (A0 + u • B, s)) 0
+    DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ alpha (A0 + u • B, s)) 0
   let Q : (s : Real) → TangentSpace I (beta s) := fun s ↦ W s - J s
   have hb0 : 0 < b := ha0.trans hab
   have hsegK : Icc (0 : Real) b ⊆ K :=
@@ -606,7 +600,7 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
       (fun s : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (beta s) (J s) : TangentBundle I M)) K := by
-    simpa only [beta, J, lVelocity] using
+    simpa only [beta, J, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
       contMDiffOn_affine_variationField (I := I) (B := B)
         hVopen hA0V hKopen halpha
   have hlineJacobian := isLRegularizedJacobi_affine_parameter (I := I) (B := B) S T (beta a)
@@ -615,7 +609,7 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
   have hJacobianK : IsLRegularizedJacobi S T beta J K := by
     simpa only [beta, J] using hlineJacobian.1
   have hJa : J a = 0 := by
-    change lVelocity (I := I)
+    change DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
       (fun u : Real ↦ alpha (A0 + u • B, a)) 0 =
         (0 : TangentSpace I (beta a))
     rw [show beta a = alpha (A0 + 0 • B, a) by
@@ -629,12 +623,12 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
     have hline := mfderiv_affine_parameter (I := I) A0 B b halphaB
     have hright :=
       (hloc.mfderivToContinuousLinearEquiv (by simp)).right_inv Y
-    change lVelocity (I := I)
+    change DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
         (fun u : Real ↦ alpha (A0 + u • B, b)) 0 = Y
-    have hline' : lVelocity (I := I)
+    have hline' : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I)
         (fun u : Real ↦ alpha (A0 + u • B, b)) 0 =
       mfderiv 𝓘(Real, E) I (fun W : E ↦ alpha (W, b)) A0 B := by
-      simpa only [lVelocity, zero_smul, add_zero] using hline
+      simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, zero_smul, add_zero] using hline
     rw [hline']
     change mfderiv 𝓘(Real, E) I (fun W : E ↦ alpha (W, b)) A0
       (mfderiv I 𝓘(Real, E) hloc.localInverse (alpha (A0, b)) Y) = Y at hright
@@ -725,13 +719,13 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
     have hneg := (contMDiff_const (c := (-1 : Real))).smul_bundle hJg8
     simpa only [Qg, Pi.sub_apply, neg_one_smul, sub_eq_add_neg] using
       hWg8.add_bundle hneg
-  have hgeoG : IsLRegularizedCurveOn S T gammaG (uIcc (0 : Real) b) x Z := by
+  have hgeoG : IsLRegularizedCurveOn S D T gammaG (uIcc (0 : Real) b) x Z := by
     have h0Icc : (0 : Real) ∈ Icc (0 : Real) b := ⟨le_rfl, hb0.le⟩
     have h0germ := hGGerm 0 h0Icc
     refine ⟨(h0germ.self_of_nhds).trans hgeo.1, ?_, ?_⟩
-    · have hvel : lVelocity (I := I) gammaG 0 =
-          lVelocity (I := I) gamma 0 := by
-        unfold lVelocity
+    · have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gammaG 0 =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma 0 := by
+        unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
         rw [h0germ.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
         rfl
       exact hvel.trans hgeo.2.1
@@ -778,7 +772,7 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
     exact hz
   have hnonneg := lRegularizedIndex_piecewise_nonneg (E := E) (I := I) S hS T gammaG
     0 a b ha0 hab x Z hgeoG hminG Zg Qg hZg8 hQg8
-    (by dsimp only [Zg]; change (0 : Real) • (Jg 0 : E) = 0; module)
+    (by change (0 : Real) • (Jg 0 : E) = 0; exact zero_smul Real _)
     hQgb (by
       dsimp only [Zg]
       change (0 : Real) • (Jg a : E) = (Qg a : E)
@@ -897,11 +891,11 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
     exact hBetaAt.mdifferentiableAt (by simp)
   have hA : ∀ s ∈ uIcc a b, DifferentiableAt Real
       (chartRepAt (I := I) beta
-        (fun r ↦ lVelocity (I := I) beta r) s) s := by
+        (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta r) s) s := by
     intro s hs
     have hs' : s ∈ Icc a b := by
       simpa only [uIcc_of_le hab.le] using hs
-    simpa only [lVelocity] using
+    simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
       velocity_rep_diffAt (I := I) beta s (hbetaAt s hs')
   have hJacobianTail : IsLRegularizedJacobi S T beta J (uIcc a b) := by
     intro s hs
@@ -912,7 +906,7 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
   have hWdiff : ∀ s ∈ uIcc a b,
       DifferentiableAt Real (chartRepAt (I := I) beta W s) s := by
     intro s hs
-    apply differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
+    apply ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
     exact (hW.of_le (by norm_num)).contMDiffAt
       (hOmega.mem_nhds (htailInter hs).2)
   have hQdiff : ∀ s ∈ uIcc a b,
@@ -923,11 +917,10 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
           chartRepAt (I := I) beta J s r := by
       rw [show Q = fun r ↦ W r + (-1 : Real) • J r by
         funext r
-        dsimp only [Q]
-        module]
-      rw [chartRepAt_add, chartRepAt_smul]
+        simp only [Q, neg_one_smul, sub_eq_add_neg]]
+      rw [ParallelTransport.Derivative.chartRepAt_add, ParallelTransport.Derivative.chartRepAt_smul]
       funext r
-      module
+      simp only [neg_one_smul, sub_eq_add_neg]
     rw [hrep]
     exact (hWdiff s hs).sub (hJdiff s hs)
   have hJQzero : lRegularizedIndex S T beta J Q a b = 0 := by
@@ -939,8 +932,8 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
     hJdiff hQdiff hJJInt hJQInt hQQInt
   have hfield : (fun s ↦ J s + (1 : Real) • Q s) = W := by
     funext s
-    dsimp only [Q]
-    module
+    change J s + (1 : Real) • (W s - J s) = W s
+    rw [one_smul, add_comm (J s), sub_add_cancel]
   rw [hfield] at hsquare
   have hdecomp : lRegularizedIndex S T beta W W a b =
       lRegularizedIndex S T beta J J a b + lRegularizedIndex S T beta Q Q a b := by
@@ -949,7 +942,7 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
   have hJleW : lRegularizedIndex S T beta J J a b ≤
       lRegularizedIndex S T beta W W a b := by
     rw [hdecomp]
-    linarith
+    exact le_add_of_nonneg_right hQQNonneg
   have hgreenJJ := lRegularizedIndex_eq_half_boundary_of_isLRegularizedJacobi (I := I) S hS T beta J J a b
     hregTail hBetaMdiff hA hJacobianTail hJdiff hJJInt
   have hJJend : 2 * lRegularizedIndex S T beta J J a b =
@@ -965,11 +958,11 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
       ((hVopen.prod hKopen).mem_nhds ⟨hA0V, hs⟩)
     change mfderiv 𝓘(Real, E) I
         (fun A : E ↦ alpha (A, s)) A0 B =
-      lVelocity (I := I) (fun u : Real ↦ alpha (A0 + u • B, s)) 0
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun u : Real ↦ alpha (A0 + u • B, s)) 0
     exact (mfderiv_affine_parameter (I := I) A0 B s hAlphaAt).symm
   have hcovEq : covDerivAlong (I := I) g beta Jm b =
       covDerivAlong (I := I) g beta J b :=
-    covDerivAlong_congr_of_eventuallyEq (I := I) g beta hJmEq
+    ParallelTransport.Construction.covDerivAlong_congr_of_eventuallyEq (I := I) g beta hJmEq
   have hbranch : hessFun (I := I) g branch y Y Y =
       g.inner y (covDerivAlong (I := I) g beta J b) Y := by
     have hh := hessFun_lRegularizedAction_endpointBranch
@@ -977,18 +970,23 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
       hKconn haK hbK hstart halpha hreg
       (fun A hA s hs ↦ hEuler A hA s
         (hsegK ⟨ha0.le.trans hs.1, hs.2⟩)) hinj Y Y
-    simpa only [g, branch, y, beta, hloc, B, Jm, hcovEq] using hh
-  calc
-    hessFun (I := I) (S.base.metric (T - b ^ 2))
-        (fun q ↦ lRegularizedAction S T
-          (fun s ↦ alpha
-            ((Coordinates.isLocalDiffeomorphAt_slice_of_mfderiv_injective hVopen hA0V hbK halpha hinj).localInverse q, s))
-          a b) (alpha (A0, b)) Y Y =
-      hessFun (I := I) g branch y Y Y := rfl
-    _ = g.inner y (covDerivAlong (I := I) g beta J b) Y := hbranch
-    _ = 2 * lRegularizedIndex S T beta J J a b := hJJend.symm
-    _ ≤ 2 * lRegularizedIndex S T beta W W a b :=
-      mul_le_mul_of_nonneg_left hJleW (by norm_num)
-    _ = 2 * lRegularizedIndex S T (fun s ↦ alpha (A0, s)) W W a b := rfl
+    change hessFun (I := I) g branch y Y Y =
+      g.inner y (covDerivAlong (I := I) g beta Jm b) Y at hh
+    exact hh.trans (congrArg
+      (fun U : TangentSpace I y ↦ g.inner y U Y) hcovEq)
+  have hgreen : g.inner y (covDerivAlong (I := I) g beta J b) (W b) =
+      2 * lRegularizedIndex S T beta J J a b := by
+    rw [hWb]
+    exact hJJend.symm
+  have hbranchW : hessFun (I := I) g branch (beta b) (W b) (W b) =
+      g.inner (beta b) (covDerivAlong (I := I) g beta J b) (W b) := by
+    rw [hWb]
+    exact hbranch
+  have hmain := DifferentialGeometry.Geometry.Comparison.Variation.hess_endpointAction_le_two_index (I := I) g
+    (branch := branch) (gamma := beta) (W := W) (J := J) (Q := Q) (b := b)
+    (fun A B => lRegularizedIndex S T beta A B a b)
+    hbranchW hgreen hdecomp hQQNonneg
+  simpa only [y, g, branch, beta, hWb] using hmain
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+
+end DifferentialGeometry.RicciFlow.Perelman

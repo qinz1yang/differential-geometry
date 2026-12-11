@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open Curvature Operator
+open Operator
 open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -20,30 +23,21 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
-    [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
-private theorem contMDiff_rpow_of_pos
-    {f : C^∞⟮I, M; Real⟯} {p : Real} (hpos : ∀ y : M, 0 < f y) :
-    ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => f y ^ p) := by
-  intro y
-  exact (Real.contDiffAt_rpow_const_of_ne (p := p) (hpos y).ne').comp_contMDiffAt
-    (f.contMDiff.contMDiffAt)
-
 noncomputable def reciprocalPotentialBarrier
     (f : C^∞⟮I, M; Real⟯) (hpos : ∀ y : M, 0 < f y) :
     C^∞⟮I, M; Real⟯ :=
   ⟨fun y : M => f y ^ (-1 : Real) +
       (Module.finrank Real E : Real) * f y ^ (-2 : Real),
-    (contMDiff_rpow_of_pos (I := I) (p := (-1 : Real)) hpos).add
+    (contMDiff_rpow_const_of_pos (I := I) (p := (-1 : Real)) hpos).add
       (contMDiff_const.mul
-        (contMDiff_rpow_of_pos (I := I) (p := (-2 : Real)) hpos))⟩
+        (contMDiff_rpow_const_of_pos (I := I) (p := (-2 : Real)) hpos))⟩
 
 omit [NeZero (Module.finrank Real E)] in
 theorem normalizedGradientRicciSoliton_weightedLaplacian_rpow_at
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
     (p : Real) {x : M} (hx : 0 < f x) :
-    laplacian (I := I) (LeviCivita (I := I) g) g (fun y => f y ^ p) x -
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => f y ^ p) x -
         g.inner x (gradientFun (I := I) g f x)
           (gradientFun (I := I) g (fun y => f y ^ p) x) =
       (p * f x ^ (p - 1)) * ((Module.finrank Real E : Real) / 2 - f x) +
@@ -55,11 +49,11 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_rpow_at
   have hgrad : MDiffAt (T% fun y : M => gradientFun (I := I) g f y) x :=
     (gradientFun_contMDiffAt (I := I) g (f.contMDiff x)).mdifferentiableAt (by simp)
   have hpotential := normalizedGradientRicciSoliton_weightedLaplacian_potential h x
-  have hbridge : laplacian (I := I) (LeviCivita (I := I) g) g f x = ΔG g f x :=
+  have hbridge : laplacian (I := I) (leviCivitaConnection (I := I) g) g f x = ΔG g f x :=
     laplacian_levi_eq (I := I) g f.contMDiff x
   rw [weightedLaplacian_apply, ← hbridge,
     ← Connection.gradient_eq_gradFun] at hpotential
-  rw [laplacian_rpow_at (I := I) (LeviCivita (I := I) g) g p
+  rw [laplacian_rpow_at (I := I) (leviCivitaConnection (I := I) g) g p
       (Filter.Eventually.of_forall hf) hx hgrad,
     gradientFun_rpow (I := I) g p (hf x) hx]
   simp only [map_smul, smul_eq_mul]
@@ -71,7 +65,7 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_inv_at
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
     {x : M} (hx : 0 < f x) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y => f y ^ (-1 : Real)) x -
         g.inner x (gradientFun (I := I) g f x)
           (gradientFun (I := I) g (fun y => f y ^ (-1 : Real)) x) =
@@ -95,7 +89,7 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_inv_sq_at
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
     {x : M} (hx : 0 < f x) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g
         (fun y => f y ^ (-2 : Real)) x -
         g.inner x (gradientFun (I := I) g f x)
           (gradientFun (I := I) g (fun y => f y ^ (-2 : Real)) x) =
@@ -121,7 +115,7 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarr
     {x : M} (hx : 0 < f x) :
     let B : M → Real := fun y =>
       f y ^ (-1 : Real) + (Module.finrank Real E : Real) * f y ^ (-2 : Real)
-    laplacian (I := I) (LeviCivita (I := I) g) g B x -
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g B x -
         g.inner x (gradientFun (I := I) g f x) (gradientFun (I := I) g B x) =
       B x + (Module.finrank Real E : Real) * f x ^ (-3 : Real) *
           (f x / 2 - (Module.finrank Real E : Real)) +
@@ -161,20 +155,20 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarr
     (gradientFun_contMDiffAt (I := I) g (contMDiffAt_const.mul hvs)).mdifferentiableAt
       (by simp)
   have hlinear :
-      laplacian (I := I) (LeviCivita (I := I) g) g (fun y => u y + (n • v) y) x -
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => u y + (n • v) y) x -
           g.inner x (gradientFun (I := I) g f x)
             (gradientFun (I := I) g (fun y => u y + (n • v) y) x) =
-        (laplacian (I := I) (LeviCivita (I := I) g) g u x -
+        (laplacian (I := I) (leviCivitaConnection (I := I) g) g u x -
           g.inner x (gradientFun (I := I) g f x) (gradientFun (I := I) g u x)) +
-        n * (laplacian (I := I) (LeviCivita (I := I) g) g v x -
+        n * (laplacian (I := I) (leviCivitaConnection (I := I) g) g v x -
           g.inner x (gradientFun (I := I) g f x) (gradientFun (I := I) g v x)) := by
-    rw [laplacian_add_at (I := I) (LeviCivita (I := I) g) g hu hw hgu hgw,
-      laplacian_smul_at (I := I) (LeviCivita (I := I) g) g n hv hgv,
+    rw [laplacian_add_at (I := I) (leviCivitaConnection (I := I) g) g hu hw hgu hgw,
+      laplacian_smul_at (I := I) (leviCivitaConnection (I := I) g) g n hv hgv,
       gradientFun_add (I := I) g hu.self_of_nhds hw.self_of_nhds,
       gradientFun_const_smul (I := I) g n hv.self_of_nhds]
     simp only [map_add, map_smul, smul_eq_mul]
     ring
-  change laplacian (I := I) (LeviCivita (I := I) g) g (fun y => u y + (n • v) y) x -
+  change laplacian (I := I) (leviCivitaConnection (I := I) g) g (fun y => u y + (n • v) y) x -
     g.inner x (gradientFun (I := I) g f x)
       (gradientFun (I := I) g (fun y => u y + (n • v) y) x) = _
   rw [hlinear,
@@ -196,7 +190,7 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarr
     {x : M} (hx : 0 < f x) (hlarge : 2 * (Module.finrank Real E : Real) ≤ f x) :
     let B : M → Real := fun y =>
       f y ^ (-1 : Real) + (Module.finrank Real E : Real) * f y ^ (-2 : Real)
-    B x ≤ laplacian (I := I) (LeviCivita (I := I) g) g B x -
+    B x ≤ laplacian (I := I) (leviCivitaConnection (I := I) g) g B x -
       g.inner x (gradientFun (I := I) g f x) (gradientFun (I := I) g B x) := by
   change _ ≤ _
   rw [normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarrier_at h hx]
@@ -223,15 +217,15 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_inv
     (h : normalizedGradientRicciSoliton (I := I) g f)
     (hpos : ∀ y : M, 0 < f y) (x : M) :
     let u : C^∞⟮I, M; 𝓘(Real, Real), Real⟯ :=
-      ⟨fun y : M => f y ^ (-1 : Real), contMDiff_rpow_of_pos (I := I) hpos⟩
+      ⟨fun y : M => f y ^ (-1 : Real), contMDiff_rpow_const_of_pos (I := I) hpos⟩
     weightedLaplacian (I := I) g f u x =
       f x ^ (-1 : Real) - (Module.finrank Real E : Real) / 2 * f x ^ (-2 : Real) +
         2 * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) *
           f x ^ (-3 : Real) := by
   let u : C^∞⟮I, M; 𝓘(Real, Real), Real⟯ :=
-    ⟨fun y : M => f y ^ (-1 : Real), contMDiff_rpow_of_pos (I := I) hpos⟩
+    ⟨fun y : M => f y ^ (-1 : Real), contMDiff_rpow_const_of_pos (I := I) hpos⟩
   change weightedLaplacian (I := I) g f u x = _
-  have hbridge : laplacian (I := I) (LeviCivita (I := I) g) g u x = ΔG g u x :=
+  have hbridge : laplacian (I := I) (leviCivitaConnection (I := I) g) g u x = ΔG g u x :=
     laplacian_levi_eq (I := I) g u.contMDiff x
   rw [weightedLaplacian_apply, ← hbridge]
   simpa only [u, ContMDiffMap.coeFn_mk, Connection.gradient_eq_gradFun] using
@@ -243,15 +237,15 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_inv_sq
     (h : normalizedGradientRicciSoliton (I := I) g f)
     (hpos : ∀ y : M, 0 < f y) (x : M) :
     let u : C^∞⟮I, M; 𝓘(Real, Real), Real⟯ :=
-      ⟨fun y : M => f y ^ (-2 : Real), contMDiff_rpow_of_pos (I := I) hpos⟩
+      ⟨fun y : M => f y ^ (-2 : Real), contMDiff_rpow_const_of_pos (I := I) hpos⟩
     weightedLaplacian (I := I) g f u x =
       2 * f x ^ (-2 : Real) - (Module.finrank Real E : Real) * f x ^ (-3 : Real) +
         6 * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) *
           f x ^ (-4 : Real) := by
   let u : C^∞⟮I, M; 𝓘(Real, Real), Real⟯ :=
-    ⟨fun y : M => f y ^ (-2 : Real), contMDiff_rpow_of_pos (I := I) hpos⟩
+    ⟨fun y : M => f y ^ (-2 : Real), contMDiff_rpow_const_of_pos (I := I) hpos⟩
   change weightedLaplacian (I := I) g f u x = _
-  have hbridge : laplacian (I := I) (LeviCivita (I := I) g) g u x = ΔG g u x :=
+  have hbridge : laplacian (I := I) (leviCivitaConnection (I := I) g) g u x = ΔG g u x :=
     laplacian_levi_eq (I := I) g u.contMDiff x
   rw [weightedLaplacian_apply, ← hbridge]
   simpa only [u, ContMDiffMap.coeFn_mk, Connection.gradient_eq_gradFun] using
@@ -273,7 +267,7 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarr
           g.inner x (gradFun (I := I) g f x)
             (gradFun (I := I) g f x) * f x ^ (-4 : Real) := by
   have hbridge :
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (reciprocalPotentialBarrier (I := I) f hpos) x =
         ΔG g (reciprocalPotentialBarrier (I := I) f hpos) x :=
     laplacian_levi_eq (I := I) g (reciprocalPotentialBarrier (I := I) f hpos).contMDiff x
@@ -292,7 +286,7 @@ theorem normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarr
       weightedLaplacian (I := I) g f
         (reciprocalPotentialBarrier (I := I) f hpos) x := by
   have hbridge :
-      laplacian (I := I) (LeviCivita (I := I) g) g
+      laplacian (I := I) (leviCivitaConnection (I := I) g) g
           (reciprocalPotentialBarrier (I := I) f hpos) x =
         ΔG g (reciprocalPotentialBarrier (I := I) f hpos) x :=
     laplacian_levi_eq (I := I) g (reciprocalPotentialBarrier (I := I) f hpos).contMDiff x

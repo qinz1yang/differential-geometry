@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FullProductLimit
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FullProductLimit
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w z v' w'
 variable {T : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -16,13 +20,12 @@ variable [MetricSpace Y] [ProperSpace E] [ProperSpace F] [ProperSpace Y]
 variable {o : ∀ i, T i} {a : E} {c : F} {q : Y} {b : ∀ i, Z i} {d : ∀ i, U i}
 variable {δ ν R ε : ℕ → ℝ}
 
-
 theorem exists_two_full_product_limits_of_approximate_products_with_given_maps
     (f : ∀ i, PointedBallApprox (o i) q (R i) (ε i))
     (hR : Tendsto R atTop atTop) (hε : Tendsto ε atTop (𝓝 0))
-    (Φ : ∀ i, KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0))
-    (Ψ : ∀ i, KleinerLottApprox (o i) (WithLp.toLp 2 (c, d i)) (ν i))
+    (Ψ : ∀ i, KleinerLottApproximation.KleinerLottApprox (o i) (WithLp.toLp 2 (c, d i)) (ν i))
     (hν : Tendsto ν atTop (𝓝 0)) :
     ∃ (W : Type) (mW : MetricSpace W), letI := mW
       ∃ (V : Type) (mV : MetricSpace V), letI := mV
@@ -75,4 +78,4 @@ theorem exists_two_full_product_limits_of_approximate_products_with_given_maps
     hcontrolB S ζ hζ] with i hiA hiB
   exact ⟨hiA.1, fun x hx => ⟨hiA.2 x hx, hiB.2 x hx⟩⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

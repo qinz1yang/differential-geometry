@@ -1,18 +1,17 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+public section
+
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 open Filter Set
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
@@ -29,7 +28,74 @@ attribute [local instance] PointedRiemannianManifold.topology
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_on_closed_ball
+omit [I.Boundaryless] in
+theorem eventually_edist_map_le_of_isCompact_closedBall
+    (F : PointedRiemannianConvergenceMaps X P phi)
+    (C : MetricConvergenceData F)
+    (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
+    (p : P.M) {r R L : ℝ} (hr : 0 ≤ r) (hbuf : 3 * r < R) (hL : 1 < L)
+    (hK : IsCompact (riemannianClosedBallOf P.metric p R)) :
+    ∀ᶠ i in atTop, riemannianClosedBallOf P.metric p R ⊆ F.source i ∧
+      ∀ x ∈ riemannianClosedBallOf P.metric p r,
+        ∀ y ∈ riemannianClosedBallOf P.metric p r,
+          riemannianEDistOf (X.obj (phi i)).metric (F.map i x) (F.map i y) ≤
+            ENNReal.ofReal L * riemannianEDistOf P.metric x y := by
+  have heps : 0 < L ^ 2 - 1 := by nlinarith
+  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control C href
+    (riemannianClosedBallOf P.metric p R) hK (L ^ 2 - 1) heps
+  filter_upwards [eventually_ge_atTop N] with i hi
+  refine ⟨(hN i hi).1, fun x hx y hy => ?_⟩
+  have hupper : ∀ z ∈ riemannianClosedBallOf P.metric p R, ∀ v : TangentSpace I z,
+      (X.obj (phi i)).metric.inner (F.map i z)
+          (mfderiv I I (F.map i) z v) (mfderiv I I (F.map i) z v) ≤
+        L ^ 2 * P.metric.inner z v v := by
+    intro z hz v
+    have herr := (abs_le.mp ((hN i hi).2 z hz v)).2
+    nlinarith
+  exact Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
+    P.metric (X.obj (phi i)).metric (F.partialDiffeomorph i) p x y hr hbuf
+    (by linarith : 0 < L) (hN i hi).1 hupper hx hy
+
+omit [I.Boundaryless] in
+theorem eventually_ball_subset_image_of_isCompact_closedBall
+    (F : PointedRiemannianConvergenceMaps X P phi)
+    (C : MetricConvergenceData F)
+    (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
+    (p : P.M) {A R L : ℝ}
+    (hL : 1 < L) (hmargin : L * A < R)
+    (hK : IsCompact (riemannianClosedBallOf P.metric p R)) :
+    ∀ᶠ i in atTop, riemannianClosedBallOf P.metric p R ⊆ F.source i ∧
+      riemannianBallOf (X.obj (phi i)).metric (F.map i p) A ⊆
+        F.map i '' riemannianClosedBallOf P.metric p R := by
+  let _ : TopologicalSpace.MetrizableSpace P.M := _root_.Manifold.metrizableSpace I P.M
+  have hLsq : 0 < L ^ 2 := sq_pos_of_pos (by linarith)
+  have heps : 0 < 1 - (L ^ 2)⁻¹ :=
+    sub_pos.mpr ((inv_lt_one₀ hLsq).mpr (by nlinarith))
+  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control C href
+    (riemannianClosedBallOf P.metric p R) hK (1 - (L ^ 2)⁻¹) heps
+  filter_upwards [eventually_ge_atTop N] with i hi
+  let _ : TopologicalSpace.MetrizableSpace (X.obj (phi i)).M :=
+    _root_.Manifold.metrizableSpace I (X.obj (phi i)).M
+  refine ⟨(hN i hi).1, ?_⟩
+  apply DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
+    P.metric (X.obj (phi i)).metric (F.partialDiffeomorph i)
+    (r := (R - L * A) / 2) (C := L) (by linarith) hK (hN i hi).1
+  · intro z hz v
+    have hh := (abs_le.mp ((hN i hi).2 z hz v)).1
+    have hquad : (L ^ 2)⁻¹ * P.metric.inner z v v ≤
+        (X.obj (phi i)).metric.inner (F.map i z)
+          (mfderiv I I (F.map i) z v) (mfderiv I I (F.map i) z v) := by
+      linarith
+    calc
+      _ = L ^ 2 * ((L ^ 2)⁻¹ * P.metric.inner z v v) := by
+        rw [← mul_assoc, mul_inv_cancel₀ hLsq.ne', one_mul]
+      _ ≤ _ := mul_le_mul_of_nonneg_left hquad (sq_nonneg L)
+  · change riemannianEDistOf P.metric p p < ENNReal.ofReal ((R - L * A) / 2)
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr (by linarith)
+  · linarith
+
+theorem eventually_edist_map_le_on_closed_ball
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -40,30 +106,15 @@ theorem PointedRiemannianConvergenceMaps.eventually_edist_map_le_on_closed_ball
         ∀ y ∈ riemannianClosedBallOf P.metric p A,
           riemannianEDistOf (X.obj (phi i)).metric (F.map i x) (F.map i y) ≤
             ENNReal.ofReal L * riemannianEDistOf P.metric x y := by
-  have hmetricComplete : RiemannianMetricComplete (I := I) P.metric :=
+  have hc : RiemannianMetricComplete (I := I) P.metric :=
     ⟨MetricComplete.complete P hcomplete⟩
-  let K := riemannianClosedBallOf (I := I) P.metric p (3 * A + 1)
-  have hK : IsCompact K := hmetricComplete.closedEBall_isCompact p (3 * A + 1)
-  have heps : 0 < L ^ 2 - 1 := by nlinarith
-  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control C href K hK
-    (L ^ 2 - 1) heps
-  filter_upwards [eventually_ge_atTop N] with i hi
-  have hin : riemannianClosedBallOf (I := I) P.metric p A ⊆ K :=
-    fun _ hx => hx.trans (ENNReal.ofReal_le_ofReal (by linarith))
-  refine ⟨hin.trans (hN i hi).1, fun x hx y hy => ?_⟩
-  have hupper : ∀ z ∈ K, ∀ v : TangentSpace I z,
-      (X.obj (phi i)).metric.inner (F.map i z)
-          (mfderiv I I (F.map i) z v) (mfderiv I I (F.map i) z v) ≤
-        L ^ 2 * P.metric.inner z v v := by
-    intro z hz v
-    have herr := (abs_le.mp ((hN i hi).2 z hz v)).2
-    nlinarith
-  exact edistOf_map_le_of_metric_upper_on_buffered_ball
-    P.metric (X.obj (phi i)).metric (F.partialDiffeomorph i) p x y hA
-    (by linarith : 3 * A < 3 * A + 1) (by linarith : 0 < L)
-    (hN i hi).1 hupper hx hy
+  filter_upwards [F.eventually_edist_map_le_of_isCompact_closedBall C href p hA
+    (by linarith : 3 * A < 3 * A + 1) hL
+    (hc.closedEBall_isCompact p (3 * A + 1))] with i hi
+  exact ⟨(riemannianClosedBallOf_mono P.metric p (by linarith : A ≤ 3 * A + 1)).trans hi.1,
+    hi.2⟩
 
-theorem PointedRiemannianConvergenceMaps.eventually_image_closed_ball_subset
+theorem eventually_image_closed_ball_subset
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -85,9 +136,8 @@ theorem PointedRiemannianConvergenceMaps.eventually_image_closed_ball_subset
     _ ≤ ENNReal.ofReal L * ENNReal.ofReal A := mul_le_mul' le_rfl hx
     _ = ENNReal.ofReal (L * A) := (ENNReal.ofReal_mul (by linarith : 0 ≤ L)).symm
 
-
 omit [CompleteSpace E] in
-theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_ball_of_metric_upper
+theorem exists_eventually_image_compact_subset_ball_of_metric_upper
     [PreconnectedSpace P.M]
     (F : PointedRiemannianConvergenceMaps X P phi)
     (hcomplete : MetricComplete P) {L : ℝ} (hL : 0 < L)
@@ -106,7 +156,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
     intro x
     exact (ENNReal.continuousAt_toReal
       (riemannianEDistOf_ne_top P.metric P.basepoint x)).comp
-      (Geometry.Riemannian.continuous_riemannianEDist P.metric P.basepoint).continuousAt
+      (Comparison.Distance.continuous_riemannianEDist P.metric P.basepoint).continuousAt
   obtain ⟨B, hB⟩ := hK.bddAbove_image hcont.continuousOn
   let R := max B 0 + 1
   have hR : 0 < R := by dsimp only [R]; linarith [le_max_right B 0]
@@ -130,7 +180,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
     change riemannianEDistOf P.metric P.basepoint P.basepoint ≤ ENNReal.ofReal R
     rw [riemannianEDistOf_self]
     exact bot_le
-  have hdist := edistOf_map_le_of_metric_upper_on_buffered_ball
+  have hdist := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
     P.metric (X.obj (phi i)).metric (F.partialDiffeomorph i) P.basepoint
     P.basepoint y hR.le (by linarith : 3 * R < 3 * R + 1) hL (hN i hNi) hi hp (hKR hy)
   change riemannianEDistOf (X.obj (phi i)).metric (X.obj (phi i)).basepoint (F.map i y) ≤ _
@@ -138,7 +188,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
   exact hdist.trans ((mul_le_mul' le_rfl (hKR hy)).trans_eq
     (ENNReal.ofReal_mul hL.le).symm)
 
-theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_ball
+theorem exists_eventually_image_compact_subset_ball
     [PreconnectedSpace P.M]
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
@@ -157,7 +207,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
   have herr := (abs_le.mp ((hN i hi).2 z hz v)).2
   nlinarith
 
-theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_closed_ball
+theorem eventually_ball_subset_image_closed_ball
     (F : PointedRiemannianConvergenceMaps X P phi)
     (C : MetricConvergenceData F)
     (href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric)
@@ -166,41 +216,13 @@ theorem PointedRiemannianConvergenceMaps.eventually_ball_subset_image_closed_bal
     ∀ᶠ i in atTop, riemannianClosedBallOf P.metric p R ⊆ F.source i ∧
       riemannianBallOf (X.obj (phi i)).metric (F.map i p) A ⊆
         F.map i '' riemannianClosedBallOf P.metric p R := by
-  let _ : TopologicalSpace.MetrizableSpace P.M := _root_.Manifold.metrizableSpace I P.M
   have hc : RiemannianMetricComplete (I := I) P.metric :=
     ⟨MetricComplete.complete P hcomplete⟩
-  let K := riemannianClosedBallOf P.metric p R
-  have hK : IsCompact K := hc.closedEBall_isCompact p R
-  have hLsq : 0 < L ^ 2 := sq_pos_of_pos (by linarith)
-  have heps : 0 < 1 - (L ^ 2)⁻¹ :=
-    sub_pos.mpr ((inv_lt_one₀ hLsq).mpr (by nlinarith))
-  obtain ⟨N, hN⟩ := exists_pointed_full_ambient_quadratic_control C href K hK
-    (1 - (L ^ 2)⁻¹) heps
-  filter_upwards [eventually_ge_atTop N] with i hi
-  let _ : TopologicalSpace.MetrizableSpace (X.obj (phi i)).M :=
-    _root_.Manifold.metrizableSpace I (X.obj (phi i)).M
-  refine ⟨(hN i hi).1, ?_⟩
-  apply PartialDiffeomorph.riemannianBallOf_subset_image_of_metric_lower
-    P.metric (X.obj (phi i)).metric (F.partialDiffeomorph i)
-    (r := (R - L * A) / 2) (C := L) (by linarith) hK (hN i hi).1
-  · intro z hz v
-    have hh := (abs_le.mp ((hN i hi).2 z hz v)).1
-    have hquad : (L ^ 2)⁻¹ * P.metric.inner z v v ≤
-        (X.obj (phi i)).metric.inner (F.map i z)
-          (mfderiv I I (F.map i) z v) (mfderiv I I (F.map i) z v) := by
-      linarith
-    calc
-      _ = L ^ 2 * ((L ^ 2)⁻¹ * P.metric.inner z v v) := by
-        rw [← mul_assoc, mul_inv_cancel₀ hLsq.ne', one_mul]
-      _ ≤ _ := mul_le_mul_of_nonneg_left hquad (sq_nonneg L)
-  · change riemannianEDistOf P.metric p p < ENNReal.ofReal ((R - L * A) / 2)
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr (by linarith)
-  · linarith
-
+  exact F.eventually_ball_subset_image_of_isCompact_closedBall C href p hL hmargin
+    (hc.closedEBall_isCompact p R)
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
-theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_inner_ball
+theorem exists_eventually_image_compact_subset_inner_ball
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {L : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X L f) {rho : ℝ} (hrho : 0 < rho)
@@ -219,7 +241,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
     apply continuous_iff_continuousAt.mpr
     intro x
     exact (ENNReal.continuousAt_toReal (hdistfinite x)).comp
-      (Geometry.Riemannian.continuous_riemannianEDist L.metric L.basepoint).continuousAt
+      (Comparison.Distance.continuous_riemannianEDist L.metric L.basepoint).continuousAt
   have hnear : ∃ r : ℝ, 0 < r ∧ r < rho ∧ K ⊆ riemannianBallOf L.metric L.basepoint r := by
     rcases K.eq_empty_or_nonempty with rfl | hne
     · exact ⟨rho / 2, half_pos hrho, half_lt_self hrho, empty_subset _⟩
@@ -251,7 +273,7 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
   refine ⟨hKsource, ?_⟩
   rintro _ ⟨x, hx, rfl⟩
   have hdx : riemannianEDistOf L.metric L.basepoint x < ENNReal.ofReal r := hKr hx
-  have hd := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+  have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
     L.metric (X.obj (f i)).metric (F.partialDiffeomorph i) L.basepoint x hB (zero_lt_one.trans hC)
     hsource hi (hdx.trans_le (ENNReal.ofReal_le_ofReal hrB.le))
   rw [F.basepoint_map i] at hd
@@ -264,5 +286,4 @@ theorem PointedRiemannianConvergenceMaps.exists_eventually_image_compact_subset_
     _ = ENNReal.ofReal R := by rw [← ENNReal.ofReal_mul (zero_lt_one.trans hC).le]; congr 1; exact div_mul_cancel₀ R hr.ne'
 
 
-
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

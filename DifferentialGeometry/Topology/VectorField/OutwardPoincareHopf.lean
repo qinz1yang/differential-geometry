@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.BoundarySplice
-import DifferentialGeometry.Topology.VectorField.MorseReferenceIndexSum
+module
+
+public import DifferentialGeometry.Topology.VectorField.BoundarySplice
+public import DifferentialGeometry.Topology.VectorField.MorseReferenceIndexSum
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -54,7 +58,8 @@ theorem eulerChar_eq_zero_of_nonzero_outward
       (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin (n + 1))) (V x) < 0)
     (hn : ∀ x, V x ≠ 0) (K : Type) [Field K] :
     DifferentialGeometry.Homology.eulerChar K (TopCat.of M) = 0 := by
-  have hfinite : {x | V x = 0}.Finite := (Set.eq_empty_of_forall_notMem hn) ▸ finite_empty
+  have hfinite : {x | V x = 0}.Finite :=
+    (Set.eq_empty_of_forall_notMem (s := {x | V x = 0}) hn) ▸ finite_empty
   have hi (x : M) (hx : V x = 0) : HasContinuousIsolatedZero (𝓡∂ (n + 1)) V x :=
     (hn x hx).elim
   have hint (x : M) (hx : V x = 0) : (𝓡∂ (n + 1)).IsInteriorPoint x := (hn x hx).elim

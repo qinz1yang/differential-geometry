@@ -1,12 +1,47 @@
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
+public import DifferentialGeometry.Topology.Morse.QuadraticSublevel
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.QuadraticForm.Signature
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Pseudo.Pi
+
+public section
 
 open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Topology.Morse
 
-open Set CellAttachment
+open Set DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 
 variable {n : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (MorseModel n) H} [I.Boundaryless]
@@ -30,13 +65,13 @@ private theorem minimum_morse_index_eq_zero (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   have hsqrt : Real.sqrt (2 * (R ^ 2 / 2)) = R := by
     rw [show 2 * (R ^ 2 / 2) = R ^ 2 by ring, Real.sqrt_sq hR.le]
   have hbound : morseNorm n (cellMap R u) ≤ R := by
-    have h := norm_cellMap_le hk (R ^ 2 / 2) R (hsqrt.le) u hu.le
+    have h := Attachment.norm_cellMap_le hk (R ^ 2 / 2) R (hsqrt.le) u hu.le
     rw [hsqrt] at h
     exact h
   have heq := hnormal (cellMap R u) hbound
-  rw [morseNormalForm_cellMap, hu] at heq
+  rw [Attachment.morseNormalForm_cellMap, hu] at heq
   have hle := hmin (Φ (cellMap R u))
-  nlinarith [sq_pos_of_pos hR]
+  linarith only [hle, heq, sq_pos_of_pos hR]
 
 private theorem exists_minimum_morse_chart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hnd : IsNondegenerateCriticalPointAt I f p) (hmin : ∀ x, f p ≤ f x) :
@@ -85,25 +120,6 @@ private theorem exists_minimum_morse_chart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ 
     rw [hsum] at heq
     simpa [div_eq_mul_inv, mul_comm] using heq
 
-private theorem exists_sublevel_subset_of_unique_minimum [CompactSpace M]
-    (hf : Continuous f) (hmin : ∀ x, x ≠ p → f p < f x)
-    {U : Set M} (hU : IsOpen U) (hp : p ∈ U) :
-    ∃ ε : ℝ, 0 < ε ∧ sublevel f (f p + ε) ⊆ U := by
-  classical
-  by_cases hne : Uᶜ.Nonempty
-  · obtain ⟨q, hq, hqmin⟩ := hU.isClosed_compl.isCompact.exists_isMinOn hne hf.continuousOn
-    have hqp : q ≠ p := fun heq => hq (heq ▸ hp)
-    refine ⟨(f q - f p) / 2, by linarith [hmin q hqp], ?_⟩
-    intro x hx
-    by_contra hxU
-    have hle : f q ≤ f x := hqmin hxU
-    change f x ≤ f p + (f q - f p) / 2 at hx
-    linarith [hmin q hqp]
-  · refine ⟨1, zero_lt_one, ?_⟩
-    intro x _
-    by_contra hx
-    exact hne ⟨x, hx⟩
-
 theorem exists_sublevel_closedBall_chart_of_unique_minimum [CompactSpace M]
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hnd : IsNondegenerateCriticalPointAt I f p)
     (hmin : ∀ x, x ≠ p → f p < f x) :
@@ -120,40 +136,36 @@ theorem exists_sublevel_closedBall_chart_of_unique_minimum [CompactSpace M]
     · exact hx ▸ le_rfl
     · exact (hmin x hx).le
   obtain ⟨R, hR, Φ, hsource, hΦ0, hnormal⟩ := exists_minimum_morse_chart hf hnd hle
-  have hp : p ∈ Φ.target := hΦ0 ▸ Φ.map_source' (hsource ▸ Metric.mem_ball_self hR)
-  obtain ⟨ε, hε, hlow⟩ := exists_sublevel_subset_of_unique_minimum
-    hf.continuous hmin Φ.open_target hp
-  refine ⟨min R (Real.sqrt (2 * ε)), lt_min hR (Real.sqrt_pos.2 (by positivity)),
-    Φ, ?_, hΦ0, hnormal, ?_⟩
-  · rw [hsource]
-    exact Metric.ball_subset_ball (min_le_left _ _)
+  let χ := Φ.toOpenPartialHomeomorph
+  have hχ0 : χ 0 = p := by
+    simpa only [χ, PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] using hΦ0
+  have hzero : (0 : EuclideanSpace ℝ (Fin n)) ∈ χ.source := by
+    change (0 : EuclideanSpace ℝ (Fin n)) ∈ Φ.source
+    rw [hsource]
+    exact Metric.mem_ball_self hR
+  have hnormal' : ∀ y ∈ χ.source, f (χ y) = f (χ 0) + (1 : ℝ) / 2 * ‖y‖ ^ 2 := by
+    intro y hy
+    have h := hnormal y hy
+    rw [hχ0]
+    calc
+      f (χ y) = f p + ‖y‖ ^ 2 / 2 := by
+        simpa only [χ, PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] using h
+      _ = f p + (1 : ℝ) / 2 * ‖y‖ ^ 2 := by ring
+  have hmin' : ∀ x, x ≠ χ 0 → f (χ 0) < f x := by
+    intro x hx
+    rw [hχ0] at hx ⊢
+    exact hmin x hx
+  obtain ⟨R', hR', hsource', hlevels⟩ :=
+    χ.exists_closedBall_image_sublevel_of_unique_minimum hzero hf.continuous
+      (by norm_num : (0 : ℝ) < 1) hnormal' hmin'
+  refine ⟨R', hR', Φ, ?_, hΦ0, hnormal, ?_⟩
+  · exact (Metric.ball_subset_closedBall).trans hsource'
   · intro r hr hrR
-    have hrR' : r < R := hrR.trans_le (min_le_left _ _)
-    have hsq : r ^ 2 / 2 ≤ ε := by
-      have hlt : r < Real.sqrt (2 * ε) := hrR.trans_le (min_le_right _ _)
-      have hltSq := (sq_lt_sq₀ hr (Real.sqrt_nonneg (2 * ε))).2 hlt
-      rw [Real.sq_sqrt (by positivity)] at hltSq
-      linarith
-    have hball : Metric.closedBall 0 r ⊆ Φ.source := by
-      rw [hsource]
-      exact Metric.closedBall_subset_ball hrR'
-    apply Subset.antisymm
-    · rintro x ⟨y, hy, rfl⟩
-      change f (Φ y) ≤ f p + r ^ 2 / 2
-      rw [hnormal y (hball hy)]
-      have hyn : ‖y‖ ≤ r := by simpa only [Metric.mem_closedBall, dist_zero_right] using hy
-      have hsq' := (sq_le_sq₀ (norm_nonneg y) hr).2 hyn
-      linarith
-    · intro x hx
-      have hxt : x ∈ Φ.target := hlow (by
-        change f x ≤ f p + ε
-        exact hx.trans (by linarith))
-      refine ⟨Φ.invFun x, ?_, Φ.right_inv' hxt⟩
-      rw [Metric.mem_closedBall, dist_zero_right]
-      have heq := hnormal (Φ.invFun x) (Φ.map_target' hxt)
-      rw [Φ.right_inv' hxt] at heq
-      apply (sq_le_sq₀ (norm_nonneg _) hr).1
-      change f x ≤ f p + r ^ 2 / 2 at hx
-      linarith
+    have hlevel : f (χ 0) + (1 : ℝ) / 2 * r ^ 2 = f p + r ^ 2 / 2 := by
+      rw [hχ0]
+      ring
+    have h := (hlevels r hr hrR.le).1
+    rw [hlevel] at h
+    simpa only [χ, sublevel, PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] using h
 
 end DifferentialGeometry.Topology.Morse

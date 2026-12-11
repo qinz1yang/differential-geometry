@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,10 +14,10 @@ universe u uE uH
 open Bundle Manifold Set TopologicalSpace
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
+
+
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
@@ -21,13 +25,13 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-namespace NormalBallChart
+
 
 noncomputable def tangentHome {p : M}
     (c : NormalBallChart (I := I) p) :
     OpenPartialHomeomorph (E × E) (TangentBundle I M) :=
   (tangentBundleModelSpaceHomeomorph 𝓘(Real, E)).symm.toOpenPartialHomeomorph.trans
-    (PartialDiffeomorph.tangentHome c.restrictBall (by simp))
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentHome c.restrictBall (by simp))
 
 noncomputable def pairHome {p : M}
     (c : NormalBallChart (I := I) p) :
@@ -67,7 +71,7 @@ theorem tangentHome_source {p : M}
   ext z
   simp only [tangentHome, OpenPartialHomeomorph.trans_source,
     Homeomorph.toOpenPartialHomeomorph_source,
-    PartialDiffeomorph.tangentHome]
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentHome]
   constructor
   · rintro ⟨_, hz⟩
     exact hz
@@ -81,7 +85,7 @@ theorem tangentHome_target {p : M}
   ext v
   simp only [tangentHome, OpenPartialHomeomorph.trans_target,
     Homeomorph.toOpenPartialHomeomorph_target,
-    PartialDiffeomorph.tangentHome, Set.mem_inter_iff, Set.mem_preimage]
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentHome, Set.mem_inter_iff, Set.mem_preimage]
   simp
 
 theorem tangentHome_symm_apply {p : M}
@@ -118,7 +122,7 @@ theorem tangentHome_contMDiffOn {p : M}
   let Φ := c.restrictBall
   let m : OpenPartialHomeomorph (E × E) (TangentBundle 𝓘(Real, E) E) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(Real, E)).symm.toOpenPartialHomeomorph
-  let t := PartialDiffeomorph.tangentHome Φ (by simp)
+  let t := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentHome Φ (by simp)
   have hm : ContMDiff (𝓘(Real, E).prod 𝓘(Real, E)) 𝓘(Real, E).tangent ∞
       (m : E × E → TangentBundle 𝓘(Real, E) E) := by
     have hm0 := contMDiff_tangentBundleModelSpaceHomeomorph_symm
@@ -149,7 +153,7 @@ theorem tangentHome_symm_contMDiffOn {p : M}
   let Φ := c.restrictBall
   let m : OpenPartialHomeomorph (E × E) (TangentBundle 𝓘(Real, E) E) :=
     (tangentBundleModelSpaceHomeomorph 𝓘(Real, E)).symm.toOpenPartialHomeomorph
-  let t := PartialDiffeomorph.tangentHome Φ (by simp)
+  let t := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.tangentHome Φ (by simp)
   have hm : ContMDiff 𝓘(Real, E).tangent
       (𝓘(Real, E).prod 𝓘(Real, E)) ∞
       (m.symm : TangentBundle 𝓘(Real, E) E → E × E) := by
@@ -193,8 +197,8 @@ theorem pairHome_symm_contMDiffOn {p : M}
     c.restrictBall.contMDiffOn_invFun
   convert! h using 1
 
-end NormalBallChart
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart

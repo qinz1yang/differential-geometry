@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Choose
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Choose
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
+
+public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped Topology NNReal
 
 universe u v
@@ -148,4 +152,4 @@ theorem PointedGHConverges.nonempty_radialConeData
   exact nonempty_radialConeData_of_pointed_approximations
     (fun i => Classical.choice (hf i)) hr hezero (fun i => H (β i))
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

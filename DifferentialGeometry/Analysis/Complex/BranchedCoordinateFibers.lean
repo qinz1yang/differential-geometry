@@ -1,17 +1,19 @@
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 
 namespace DifferentialGeometry.Analysis
 
-/-- A literal nonzero-order power coordinate gives finite fibers of the
-original map, including at the branch value. Only the coordinate is injective. -/
 theorem finite_fiber_of_normalized_power_coordinate
     {M : Type*} {U : ℂ → M} {π : M → ℂ}
     {e : OpenPartialHomeomorph ℂ ℂ} {m : ℕ} {c : ℂ}

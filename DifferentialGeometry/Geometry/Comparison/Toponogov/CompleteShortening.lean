@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -22,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -41,7 +42,7 @@ theorem unit_intrinsic_subsegment_dist
     intrinsicGeodesic_smul (I := I) g hEnorm p u a
   have hlen : Real.sqrt (g.inner p v v) = a := by
     dsimp only [v]
-    rw [sqrt_gInner_smul_self (I := I) g p ha.le, hu, Real.sqrt_one, mul_one]
+    rw [Exponential.sqrt_gInner_smul_self (I := I) g p ha.le, hu, Real.sqrt_one, mul_one]
   have hfin : riemannianEDist I p (intrinsicGeodesic (I := I) g hEnorm p u a) ≠ ⊤ := by
     intro htop
     rw [htop, ENNReal.toReal_top] at hmin

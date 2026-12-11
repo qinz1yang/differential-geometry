@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+module
+
+public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Metric Manifold
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -29,10 +33,6 @@ private theorem normalized_projection_power_hasFDerivAt (c w : ℂ) (m : ℕ) :
   change w ^ m * v = v * w ^ m
   exact mul_comm _ _
 
-/-- The derivative of an actual original-chart inverse-germ graph equals the
-normalized derivative of the same height in its supplied root coordinate.
-The literal power relation determines the normalization, with no equation or
-regularity assumption at the branch center. -/
 theorem chartLeadingPlaneProjection_graph_fderiv_eq_normalized_gradient
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

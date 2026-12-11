@@ -1,25 +1,32 @@
-import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.LocalPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-import DifferentialGeometry.Topology.Manifold.SmoothInterval
-import Mathlib.Algebra.BigOperators.Fin
-import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SpatialMinimum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SpatialMinimum
+public import DifferentialGeometry.Analysis.Calculus.Variation.AdditiveCost
+public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
+public import DifferentialGeometry.Analysis.Integration.Integral.WeightedFamilyLimit
+public import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
+public import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
+public import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothSurvivorJoins
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.InterleavedJointAction.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
+public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Comparison.Variation.Coordinates
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u v z uSmoothJoin uPositiveStages uStageSmooth
@@ -28,15 +35,15 @@ private theorem exists_three_piece_stage_curve
     (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) (T : ℝ)
     (alpha beta gamma : ℝ → (H.stage j).Carrier) {a b c d : ℝ}
     (hab : a ≤ b) (hbc : b ≤ c) (hcd : c ≤ d)
-    (ha : Manifold.absolutelyContinuousOnInterval ThreeModel alpha a b)
-    (hb : Manifold.absolutelyContinuousOnInterval ThreeModel beta b c)
-    (hc : Manifold.absolutelyContinuousOnInterval ThreeModel gamma c d)
+    (ha : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel alpha a b)
+    (hb : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel beta b c)
+    (hc : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel gamma c d)
     (hia : IntervalIntegrable (H.stageRegularizedLagrangian j T alpha) volume a b)
     (hib : IntervalIntegrable (H.stageRegularizedLagrangian j T beta) volume b c)
     (hic : IntervalIntegrable (H.stageRegularizedLagrangian j T gamma) volume c d)
     (habc : alpha b = beta b) (hbcd : beta c = gamma c) :
     ∃ delta : ℝ → (H.stage j).Carrier,
-      Manifold.absolutelyContinuousOnInterval ThreeModel delta a d ∧
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel delta a d ∧
       IntervalIntegrable (H.stageRegularizedLagrangian j T delta) volume a d ∧
       EqOn delta alpha (Icc a b) ∧ EqOn delta beta (Icc b c) ∧
       EqOn delta gamma (Icc c d) ∧
@@ -175,10 +182,10 @@ private theorem exists_stage_family_of_collar_pieces
     ∀ (lo hi : J → ℝ) (left middle right : (j : J) → ℝ → (H.stage j.val).Carrier),
       (∀ j, H.regularizedStageStart T 0 j.val ≤ lo j ∧ lo j ≤ hi j ∧
         hi j ≤ H.regularizedStageEnd T v j.val) →
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (left j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (left j)
         (H.regularizedStageStart T 0 j.val) (lo j)) →
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (middle j) (lo j) (hi j)) →
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (right j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (middle j) (lo j) (hi j)) →
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (right j)
         (hi j) (H.regularizedStageEnd T v j.val)) →
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (left j)) volume
         (H.regularizedStageStart T 0 j.val) (lo j)) →
@@ -189,10 +196,9 @@ private theorem exists_stage_family_of_collar_pieces
       (∀ j, left j (lo j) = middle j (lo j)) →
       (∀ j, middle j (hi j) = right j (hi j)) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (F : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (D : E → RealTimeInterval)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (D i))
+      (S : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (F i z.val)) →
       (∀ i, left (jo i) (Real.sqrt (T - H.time i.val.succ)) =
@@ -205,7 +211,7 @@ private theorem exists_stage_family_of_collar_pieces
         H.stageRegularizedAction i.val.castSucc T (left (jo i))
           (Real.sqrt (T - H.time i.val.succ)) (lo (jo i))) →
     ∃ delta : (j : J) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (delta j)) volume
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) ∧
@@ -233,7 +239,7 @@ private theorem exists_stage_family_of_collar_pieces
           (hi ⟨first, le_rfl, hle⟩) v := by
   classical
   intro J E jo jn lo hi left middle right hbounds hleftAC hmidAC hrightAC
-    hleftInt hmidInt hrightInt hmatchL hmatchR W F D S eta hcross hnodeL hnodeR hseam
+    hleftInt hmidInt hrightInt hmatchL hmatchR W F S eta hcross hnodeL hnodeR hseam
   have hpieces (j : J) := H.exists_three_piece_stage_curve j.val T
     (left j) (middle j) (right j) (hbounds j).1 (hbounds j).2.1 (hbounds j).2.2
     (hleftAC j) (hmidAC j) (hrightAC j) (hleftInt j) (hmidInt j) (hrightInt j)
@@ -304,7 +310,7 @@ private theorem extend_stage_family_by_zero_pole_stage
     (hf : first ≤ i.castSucc) (v : ℝ)
     (gamma : (j : H.StageInterval first i.succ) → ℝ → (H.stage j.val).Carrier)
     (delta : (j : H.StageInterval first i.castSucc) → ℝ → (H.stage j.val).Carrier)
-    (hAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+    (hAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
       (H.regularizedStageStart (H.time i.succ) 0 j.val)
       (H.regularizedStageEnd (H.time i.succ) v j.val))
     (hint : ∀ j, IntervalIntegrable
@@ -323,7 +329,7 @@ private theorem extend_stage_family_by_zero_pole_stage
       z.val.val = gamma ⟨i.castSucc, hf, i.castSucc_le_succ⟩ 0 ∧
       (H.event i).oldOutput z = gamma ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0) :
     ∃ beta : (j : H.StageInterval first i.succ) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (beta j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (beta j)
         (H.regularizedStageStart (H.time i.succ) 0 j.val)
         (H.regularizedStageEnd (H.time i.succ) v j.val)) ∧
       (∀ j, IntervalIntegrable
@@ -375,7 +381,7 @@ private theorem extend_stage_family_by_zero_pole_stage
     change j.val.val = i.val + 1
     omega
   have hbetaAC (j : H.StageInterval first i.succ) :
-      Manifold.absolutelyContinuousOnInterval ThreeModel (beta j)
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (beta j)
         (H.regularizedStageStart (H.time i.succ) 0 j.val)
         (H.regularizedStageEnd (H.time i.succ) v j.val) := by
     by_cases hj : j.val ≤ i.castSucc
@@ -449,18 +455,18 @@ private theorem extend_stage_family_by_zero_pole_stage
 
 private theorem smooth_curve_projected_action
     (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
-    {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (f : X → (H.stage j).Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
-    (T c d : ℝ) (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta)
+    {X : Type v} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X))
+    (f : X → (H.stage j).Carrier) (hf : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f)
+    (T c d : ℝ) (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 eta)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T eta) volume c d)
-    (hmetric : ∀ r ∈ uIoo c d, S.base.metric (T - r ^ 2) =
+    (hmetric : ∀ r ∈ uIoo c d, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric j (T - r ^ 2)) f hf) :
-    Manifold.absolutelyContinuousOnInterval ThreeModel (f ∘ eta) c d ∧
+    Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (f ∘ eta) c d ∧
       IntervalIntegrable (H.stageRegularizedLagrangian j T (f ∘ eta)) volume c d ∧
       H.stageRegularizedAction j T (f ∘ eta) c d = lRegularizedAction S T eta c d := by
-  have hcomp : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (f ∘ eta) :=
+  have hcomp : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (f ∘ eta) :=
     (hf.contMDiff.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)).comp heta
   have heq : EqOn (lRegularizedLagrangian S T eta)
       (H.stageRegularizedLagrangian j T (f ∘ eta)) (uIoo c d) := by
@@ -473,24 +479,24 @@ private theorem smooth_curve_projected_action
 
 private theorem smooth_survivor_curve_projected_actions
     (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
-    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D)
-    (hS : IsSolutionOn S)
+    {X : Type v} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+    [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X]
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := X))
+    (hS : IsSolutionOn S D)
     (oldMap : X → (H.stage i.castSucc).Carrier)
     (newMap : X → (H.stage i.succ).Carrier)
-    (hold : IsLocalDiffeomorph ThreeModel ThreeModel ∞ oldMap)
-    (hnew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ newMap)
+    (hold : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ oldMap)
+    (hnew : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ newMap)
     (hcross : ∀ x, (H.event i).RegularCrossing (oldMap x) (newMap x))
     (T : ℝ) {c w d : ℝ} (hcw : c ≤ w) (hwd : w ≤ d)
     (hclock : ∀ r ∈ Icc c d, T - r ^ 2 ∈ D.carrier)
-    (hmetricOld : ∀ r ∈ Ioo w d, S.base.metric (T - r ^ 2) =
+    (hmetricOld : ∀ r ∈ Ioo w d, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric i.castSucc (T - r ^ 2)) oldMap hold)
-    (hmetricNew : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
+    (hmetricNew : ∀ r ∈ Ioo c w, S.metric (T - r ^ 2) =
       localPullMetric (H.stageMetric i.succ (T - r ^ 2)) newMap hnew)
-    (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta) :
-    Manifold.absolutelyContinuousOnInterval ThreeModel (newMap ∘ eta) c w ∧
-      Manifold.absolutelyContinuousOnInterval ThreeModel (oldMap ∘ eta) w d ∧
+    (eta : ℝ → X) (heta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 eta) :
+    Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (newMap ∘ eta) c w ∧
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (oldMap ∘ eta) w d ∧
       IntervalIntegrable (H.stageRegularizedLagrangian i.succ T (newMap ∘ eta)) volume c w ∧
       IntervalIntegrable (H.stageRegularizedLagrangian i.castSucc T (oldMap ∘ eta)) volume w d ∧
       (∃ z : (H.event i).old, z.val.val = oldMap (eta w) ∧
@@ -547,7 +553,7 @@ private theorem isLocalMin_collar_action_of_action_minimum
         EqOn (right 0 j) (gamma j)
           (Icc (hi j) (H.regularizedStageEnd T v j.val))) →
       (∀ delta : (j : J) → ℝ → (H.stage j.val).Carrier,
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
         (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (delta j)) volume
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
@@ -563,31 +569,31 @@ private theorem isLocalMin_collar_action_of_action_minimum
         (∑ j : J, H.stageRegularizedAction j.val T (delta j)
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (F : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (D : E → RealTimeInterval)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (D i))
-      (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞
+      (D : E → Analysis.TimeInterval.RealTimeInterval)
+      (S : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (hold : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun z : W i => z.val.val))
-      (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞
+      (hnew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
         (fun z : W i => F i z.val))
       (eta : ℝ → (i : E) → ℝ → W i),
-      (∀ i, IsSolutionOn (S i)) →
+      (∀ i, IsSolutionOn (S i) (D i)) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (F i z.val)) →
       (∀ i, ∀ r ∈ Icc (hi (jn i)) (lo (jo i)), T - r ^ 2 ∈ (D i).carrier) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (S i).base.metric (T - r ^ 2) =
+        (S i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (S i).base.metric (T - r ^ 2) =
+        (S i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => F i z.val) (hnew i)) →
       (∀ᶠ e in 𝓝 (0 : ℝ),
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (left e j)
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (left e j)
           (H.regularizedStageStart T 0 j.val) (lo j)) ∧
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (middle e j) (lo j) (hi j)) ∧
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (right e j)
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (middle e j) (lo j) (hi j)) ∧
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (right e j)
           (hi j) (H.regularizedStageEnd T v j.val)) ∧
         (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (left e j)) volume
           (H.regularizedStageStart T 0 j.val) (lo j)) ∧
@@ -598,7 +604,7 @@ private theorem isLocalMin_collar_action_of_action_minimum
         (∀ j, left e j (lo j) = middle e j (lo j)) ∧
         (∀ j, middle e j (hi j) = right e j (hi j)) ∧
         EqOn (left e jl) (gamma jl) (Icc 0 (lo jl)) ∧
-        (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (eta e i)) ∧
+        (∀ i, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (eta e i)) ∧
         (∀ i, EqOn (left e (jo i)) (fun r => (eta e i r).val.val)
           (Icc (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)))) ∧
         (∀ i, EqOn (right e (jn i)) (fun r => F i (eta e i r).val)
@@ -631,7 +637,7 @@ private theorem isLocalMin_collar_action_of_action_minimum
     H.stageRegularizedAction first T (right e jf) (hi jf) v
   have hproduce : ∀ᶠ e in 𝓝 (0 : ℝ),
       ∃ delta : (j : J) → ℝ → (H.stage j.val).Carrier,
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) ∧
         (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (delta j)) volume
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) ∧
@@ -675,7 +681,7 @@ private theorem isLocalMin_collar_action_of_action_minimum
     obtain ⟨delta, hAC, hint, hpieces, _, hrecent, _, hnodes, hsum⟩ :=
       H.exists_stage_family_of_collar_pieces first last hle hv hupper hpast
         lo hi (left e) (middle e) (right e) hbounds hleftAC hmidAC hrightAC
-        hleftInt hmidInt hrightInt hmatchL hmatchR W F D S (eta e) hcross
+        hleftInt hmidInt hrightInt hmatchL hmatchR W F S (eta e) hcross
         (fun i => hprojOld i ⟨le_rfl, hwd i⟩)
         (fun i => hprojNew i ⟨hcw i, le_rfl⟩) hseam
     have hlo0 : 0 ≤ lo jl := by simpa only [jl, hstart] using (hbounds jl).1
@@ -733,10 +739,10 @@ private theorem isLocalMin_smooth_piece_action_of_action_minimum
     ∀ (gamma : (j : J) → ℝ → (H.stage j.val).Carrier) (lo hi : J → ℝ),
       (∀ j, H.regularizedStageStart T 0 j.val ≤ lo j ∧ lo j ≤ hi j ∧
         hi j ≤ H.regularizedStageEnd T v j.val) →
-      Manifold.absolutelyContinuousOnInterval ThreeModel (gamma jl) 0 (lo jl) →
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma jl) 0 (lo jl) →
       IntervalIntegrable (H.stageRegularizedLagrangian last T (gamma jl)) volume 0 (lo jl) →
       (∀ delta : (j : J) → ℝ → (H.stage j.val).Carrier,
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
         (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (delta j)) volume
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
@@ -752,34 +758,34 @@ private theorem isLocalMin_smooth_piece_action_of_action_minimum
         (∑ j : J, H.stageRegularizedAction j.val T (delta j)
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (F : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (DO : J → RealTimeInterval) (DS : E → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : J) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
-      (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
+      (DO : J → Analysis.TimeInterval.RealTimeInterval) (DS : E → Analysis.TimeInterval.RealTimeInterval) (DT : Analysis.TimeInterval.RealTimeInterval)
+      (SO : (j : J) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
+      (hold : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hnew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => F i z.val))
       (ordinary : (j : J) → ℝ → ℝ → (H.stage j.val).Carrier)
       (survivor : (i : E) → ℝ → ℝ → W i) (tail : ℝ → ℝ → (H.stage first).Carrier),
-      (∀ j, IsSolutionOn (SO j)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ j, IsSolutionOn (SO j) (DO j)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ j, ∀ r ∈ Icc (lo j) (hi j), T - r ^ 2 ∈ (DO j).carrier) →
       (∀ r ∈ Icc (hi jf) v, T - r ^ 2 ∈ DT.carrier) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (F i z.val)) →
       (∀ i, ∀ r ∈ Icc (hi (jn i)) (lo (jo i)), T - r ^ 2 ∈ (DS i).carrier) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => F i z.val) (hnew i)) →
-      (∀ j, IsSmoothVariation (I := ThreeModel) (ordinary j)) →
-      (∀ i, IsSmoothVariation (I := ThreeModel) (survivor i)) →
-      IsSmoothVariation (I := ThreeModel) tail →
+      (∀ j, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ordinary j)) →
+      (∀ i, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (survivor i)) →
+      IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) tail →
       (∀ j, EqOn (ordinary j 0) (gamma j) (Icc (lo j) (hi j))) →
       EqOn (tail 0) (gamma jf) (Icc (hi jf) v) →
       (∀ i, EqOn (fun r => (survivor i 0 r).val.val) (gamma (jo i))
@@ -911,25 +917,25 @@ private theorem isLocalMin_smooth_piece_action_of_action_minimum
   have hrightFirst (epsilon : ℝ) : right epsilon jf = tail epsilon := congrFun hRfirst epsilon
   have hrightNew (epsilon : ℝ) (i : E) :
       right epsilon (jn i) = fun r => F i (survivor i epsilon r).val := congrFun (hRnew i) epsilon
-  have hslice {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-      [IsManifold ThreeModel ∞ X] [T2Space X] (f : ℝ → ℝ → X)
-      (hf : IsSmoothVariation (I := ThreeModel) f) (epsilon : ℝ) :
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (f epsilon) := by
+  have hslice {X : Type u} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X]
+      [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X] [T2Space X] (f : ℝ → ℝ → X)
+      (hf : IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) f) (epsilon : ℝ) :
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (f epsilon) := by
     have hp : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (8 : ℕ)
         (fun r : ℝ => (epsilon, r)) := contMDiff_const.prodMk contMDiff_id
     exact ((hf : ContMDiff _ _ (8 : ℕ) _).comp hp).of_le (by norm_num)
-  have hpiece (j : J) {D : RealTimeInterval}
-      (S : SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) D)
-      (hS : IsSolutionOn S) (hmetric : ∀ t, S.base.metric t = H.stageMetric j.val t)
-      (eta : ℝ → (H.stage j.val).Carrier) (heta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 eta)
+  have hpiece (j : J) {D : Analysis.TimeInterval.RealTimeInterval}
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier))
+      (hS : IsSolutionOn S D) (hmetric : ∀ t, S.metric t = H.stageMetric j.val t)
+      (eta : ℝ → (H.stage j.val).Carrier) (heta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 eta)
       {a b : ℝ} (hab : a ≤ b) (hclock : ∀ r ∈ Icc a b, T - r ^ 2 ∈ D.carrier) :
-      Manifold.absolutelyContinuousOnInterval ThreeModel eta a b ∧
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel eta a b ∧
         IntervalIntegrable (H.stageRegularizedLagrangian j.val T eta) volume a b ∧
         H.stageRegularizedAction j.val T eta a b = lRegularizedAction S T eta a b := by
     have hlag : H.stageRegularizedLagrangian j.val T eta = lRegularizedLagrangian S T eta := by
       funext r
       simp only [stageRegularizedLagrangian, lRegularizedLagrangian,
-        SolutionOn.scalar, SolutionFamily.scalar, hmetric]
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hmetric]
     have hc := lRegularizedLagrangian_continuousOn_carrier S hS eta heta
     have hcont := hc.comp (s := Icc a b) (f := fun r : ℝ => (T, r))
       (continuous_const.prodMk continuous_id).continuousOn (fun r hr => hclock r hr)
@@ -965,10 +971,10 @@ private theorem isLocalMin_smooth_piece_action_of_action_minimum
       · rw [hrightNew]
         simpa only [jn, hn i] using hcenterNew i
   have hlocal : ∀ᶠ epsilon in 𝓝 (0 : ℝ),
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (left epsilon j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (left epsilon j)
         (H.regularizedStageStart T 0 j.val) (lo j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (ordinary j epsilon) (lo j) (hi j)) ∧
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (right epsilon j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (ordinary j epsilon) (lo j) (hi j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (right epsilon j)
         (hi j) (H.regularizedStageEnd T v j.val)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (left epsilon j)) volume
         (H.regularizedStageStart T 0 j.val) (lo j)) ∧
@@ -979,7 +985,7 @@ private theorem isLocalMin_smooth_piece_action_of_action_minimum
       (∀ j, left epsilon j (lo j) = ordinary j epsilon (lo j)) ∧
       (∀ j, ordinary j epsilon (hi j) = right epsilon j (hi j)) ∧
       EqOn (left epsilon jl) (gamma jl) (Icc 0 (lo jl)) ∧
-      (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (survivor i epsilon)) ∧
+      (∀ i, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (survivor i epsilon)) ∧
       (∀ i, EqOn (left epsilon (jo i)) (fun r => (survivor i epsilon r).val.val)
         (Icc (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)))) ∧
       (∀ i, EqOn (right epsilon (jn i)) (fun r => F i (survivor i epsilon r).val)
@@ -1050,34 +1056,8 @@ private theorem isLocalMin_smooth_piece_action_of_action_minimum
   filter_upwards [hmin] with epsilon he
   exact (haction 0).symm.le.trans (he.trans (haction epsilon).le)
 
-private def interleavedPieceEquiv (N : ℕ) :
-    (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) ≃ Fin (2 * N + 2) := by
-  let f : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Fin (2 * N + 2)
-    | .inl k => ⟨2 * k.val, by omega⟩
-    | .inr (.inl k) => ⟨2 * k.val + 1, by omega⟩
-    | .inr (.inr _) => ⟨2 * N + 1, by omega⟩
-  apply Equiv.ofBijective f
-  constructor
-  · intro x y h
-    have hv := congrArg Fin.val h
-    rcases x with k | (k | k) <;> rcases y with l | (l | l)
-    all_goals simp only [f] at hv
-    all_goals simp only [Sum.inl.injEq, Sum.inr.injEq, Sum.inl_ne_inr, Sum.inr_ne_inl]
-    all_goals first | apply Fin.ext; omega | exact Subsingleton.elim _ _ | omega
-  · intro i
-    by_cases hi : i.val = 2 * N + 1
-    · exact ⟨.inr (.inr 0), Fin.ext hi.symm⟩
-    · rcases Nat.mod_two_eq_zero_or_one i.val with h | h
-      · refine ⟨.inl ⟨i.val / 2, by omega⟩, ?_⟩
-        apply Fin.ext
-        dsimp only [f]
-        omega
-      · refine ⟨.inr (.inl ⟨i.val / 2, by omega⟩), ?_⟩
-        apply Fin.ext
-        dsimp only [f]
-        omega
 
-private theorem interleavedPieceEquiv_values (N : ℕ) :
+private theorem interleavedPieceEquiv_values_local (N : ℕ) :
     (∀ k : Fin (N + 1), interleavedPieceEquiv N (.inl k) =
       ⟨2 * k.val, by omega⟩) ∧
     (∀ k : Fin N, interleavedPieceEquiv N (.inr (.inl k)) =
@@ -1092,68 +1072,64 @@ variable (j : Fin (N + 1) ≃ H.StageInterval first last)
 variable (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
 variable (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
 
-private abbrev ActualPieceCarrier : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Type u :=
-  Sum.elim (fun k => (H.stage (j k).val).Carrier)
-    (Sum.elim (fun k => W k) (fun _ => (H.stage first).Carrier))
+instance IndexEstimate.actualPieceTop (k) : TopologicalSpace (PieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [PieceCarrier, Sum.elim] <;> infer_instance
 
-private instance actualPieceTop (k) : TopologicalSpace (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, Sum.elim] <;> infer_instance
-
-private instance actualPieceChart (k) : ChartedSpace ThreeSpace
-    (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, actualPieceTop, Sum.elim] <;>
+instance IndexEstimate.actualPieceChart (k) : ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace
+    (PieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [PieceCarrier, IndexEstimate.actualPieceTop, Sum.elim] <;>
     infer_instance
 
-private instance actualPieceManifold (k) : IsManifold ThreeModel ∞
-    (ActualPieceCarrier H first last j e W k) := by
+instance IndexEstimate.actualPieceManifold (k) : IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞
+    (PieceCarrier H first last j e W k) := by
   rcases k with k | (k | k) <;>
-    dsimp only [ActualPieceCarrier, actualPieceTop, actualPieceChart, Sum.elim] <;> infer_instance
+    dsimp only [PieceCarrier, IndexEstimate.actualPieceTop, IndexEstimate.actualPieceChart, Sum.elim] <;> infer_instance
 
-private instance actualPieceT2 (k) : T2Space (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, actualPieceTop, Sum.elim] <;>
+instance IndexEstimate.actualPieceT2 (k) : T2Space (PieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [PieceCarrier, IndexEstimate.actualPieceTop, Sum.elim] <;>
     infer_instance
 
 end Carrier
 
-private theorem interleaved_actual_flow_variations
+theorem interleaved_flow_variations
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) {N : ℕ}
     (j : Fin (N + 1) ≃ H.StageInterval first last)
     (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
     (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
-    (DO : Fin (N + 1) → RealTimeInterval) (DS : Fin N → RealTimeInterval)
-    (DT : RealTimeInterval)
+    (DO : Fin (N + 1) → Analysis.TimeInterval.RealTimeInterval) (DS : Fin N → Analysis.TimeInterval.RealTimeInterval)
+    (DT : Analysis.TimeInterval.RealTimeInterval)
     (SO : (k : Fin (N + 1)) →
-      SolutionOn (I := ThreeModel) (M := (H.stage (j k).val).Carrier) (DO k))
-    (SS : (k : Fin N) → SolutionOn (I := ThreeModel) (M := W k) (DS k))
-    (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
-    (hSO : ∀ k, IsSolutionOn (SO k)) (hSS : ∀ k, IsSolutionOn (SS k)) (hST : IsSolutionOn ST)
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage (j k).val).Carrier))
+    (SS : (k : Fin N) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k))
+    (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
+    (hSO : ∀ k, IsSolutionOn (SO k) (DO k)) (hSS : ∀ k, IsSolutionOn (SS k) (DS k)) (hST : IsSolutionOn ST DT)
     (alphaO : (k : Fin (N + 1)) → ℝ → (H.stage (j k).val).Carrier)
     (alphaS : (k : Fin N) → ℝ → W k) (alphaT : ℝ → (H.stage first).Carrier)
     (T : ℝ) (s : Fin (2 * N + 3) → ℝ) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : K → Type u := ActualPieceCarrier H first last j e W;
-    let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
-    let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
+    let M0 : K → Type u := PieceCarrier H first last j e W;
+    let D0 : K → Analysis.TimeInterval.RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
+    let S0 : (k : K) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
     let alpha0 : (k : K) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO k) (Sum.rec (fun k => alphaS k) (fun _ => alphaT));
     let q := interleavedPieceEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i);
-    let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+    let D : Fin (2 * N + 2) → Analysis.TimeInterval.RealTimeInterval := fun i => D0 (q.symm i);
+    let S : (i : Fin (2 * N + 2)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M i) :=
       fun i => S0 (q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (q.symm i);
-    (∀ i, IsSolutionOn (S i)) ∧
+    (∀ i, IsSolutionOn (S i) (D i)) ∧
     (∀ k, HEq (S (q (.inl k))) (SO k)) ∧
     (∀ k, HEq (S (q (.inr (.inl k)))) (SS k)) ∧
     HEq (S (Fin.last (2 * N + 1))) ST ∧
     ∀ f : (i : Fin (2 * N + 2)) → ℝ → ℝ → M i,
       let g := (Equiv.piCongrLeft' (fun k => ℝ → ℝ → M0 k) q).symm f;
       (∀ i epsilon r, f i epsilon r = g (q.symm i) epsilon r) ∧
-      ((∀ i, IsSmoothVariation (I := ThreeModel) (f i)) →
-        (∀ k, IsSmoothVariation (I := ThreeModel) (g (.inl k))) ∧
-        (∀ k, IsSmoothVariation (I := ThreeModel) (g (.inr (.inl k)))) ∧
-        IsSmoothVariation (I := ThreeModel) (g (.inr (.inr 0)))) ∧
+      ((∀ i, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (f i)) →
+        (∀ k, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g (.inl k))) ∧
+        (∀ k, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g (.inr (.inl k)))) ∧
+        IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g (.inr (.inr 0)))) ∧
       ((∀ i r, r ∈ Icc (s i.castSucc) (s i.succ) → f i 0 =ᶠ[𝓝 r] alpha i) →
         (∀ k r, r ∈ Icc (s (q (.inl k)).castSucc) (s (q (.inl k)).succ) →
           g (.inl k) 0 =ᶠ[𝓝 r] alphaO k) ∧
@@ -1179,7 +1155,7 @@ private theorem interleaved_actual_flow_variations
         lRegularizedAction ST T (g (.inr (.inr 0)) epsilon)
           (s ⟨2 * N + 1, by omega⟩) (s (Fin.last (2 * N + 2)))) := by
   intro K M0 D0 S0 alpha0 q M D S alpha
-  have hS0 (k : K) : IsSolutionOn (S0 k) := by
+  have hS0 (k : K) : IsSolutionOn (S0 k) (D0 k) := by
     rcases k with k | (k | k)
     · exact hSO k
     · exact hSS k
@@ -1187,7 +1163,7 @@ private theorem interleaved_actual_flow_variations
   have hflow (k : K) : HEq (S (q k)) (S0 k) :=
     congr_arg_heq S0 (q.symm_apply_apply k)
   have hlast : q (.inr (.inr 0)) = Fin.last (2 * N + 1) :=
-    (interleavedPieceEquiv_values N).2.2
+    (interleavedPieceEquiv_values_local N).2.2
   have hlastLeft : (Fin.last (2 * N + 1)).castSucc =
       (⟨2 * N + 1, by omega⟩ : Fin (2 * N + 3)) := rfl
   have hlastRight : (Fin.last (2 * N + 1)).succ = Fin.last (2 * N + 2) := rfl
@@ -1211,7 +1187,7 @@ private theorem interleaved_actual_flow_variations
     simpa only [A, Fintype.sum_sum_type, Fin.sum_univ_one, hlast, add_assoc] using hsplit
   refine ⟨fun i epsilon r => congrFun (congrFun (hg i).symm epsilon) r, ?_, ?_, ?_, ?_⟩
   · intro hf
-    have hgSmooth (k : K) : IsSmoothVariation (I := ThreeModel) (g k) := by
+    have hgSmooth (k : K) : IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (g k) := by
       obtain ⟨i, rfl⟩ := q.symm.surjective k
       rw [hg]
       exact hf i
@@ -1250,7 +1226,7 @@ private def interleavedJoinEquiv (N : ℕ) :
     rcases x with k | (k | k) <;> rcases y with l | (l | l)
     all_goals simp only [f] at hv
     all_goals simp only [Sum.inl.injEq, Sum.inr.injEq, Sum.inl_ne_inr, Sum.inr_ne_inl]
-    all_goals first | apply Fin.ext; omega | exact Subsingleton.elim _ _ | omega
+    all_goals first | apply Fin.ext; omega | omega
   · intro i
     by_cases hi : i.val = 2 * N
     · exact ⟨.inr (.inr 0), Fin.ext hi.symm⟩
@@ -1290,32 +1266,31 @@ private theorem interleavedJoinEquiv_values (N : ℕ) :
 
 private theorem exists_stage_identity_join
     (H : ObservedHistory.{u}) (j k : Fin (H.eventCount + 1)) (hjk : j = k)
-    {DJ DK : RealTimeInterval}
-    (SJ : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) DJ)
-    (SK : SolutionOn (I := ThreeModel) (M := (H.stage k).Carrier) DK)
-    (hJ : ∀ t, SJ.base.metric t = H.stageMetric j t)
-    (hK : ∀ t, SK.base.metric t = H.stageMetric k t)
+    (SJ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j).Carrier))
+    (SK : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage k).Carrier))
+    (hJ : ∀ t, SJ.metric t = H.stageMetric j t)
+    (hK : ∀ t, SK.metric t = H.stageMetric k t)
     (alpha : ℝ → (H.stage j).Carrier) (beta : ℝ → (H.stage k).Carrier)
     (T r : ℝ) (hcurve : (hjk ▸ alpha) =ᶠ[𝓝 r] beta) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel (H.stage j).Carrier (H.stage k).Carrier ∞,
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier (H.stage k).Carrier ∞,
       F.source = univ ∧ (∀ x, HEq (F x) x) ∧
       alpha r ∈ F.source ∧ F (alpha r) = beta r ∧ F ∘ alpha =ᶠ[𝓝 r] beta ∧
-      (∀ x ∈ F.source, ∀ V W : TangentSpace ThreeModel x,
-        (SJ.base.metric (T - r ^ 2)).inner x V W =
-          (SK.base.metric (T - r ^ 2)).inner (F x)
-            (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x V)
-            (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x W)) ∧
-      (mfderiv ThreeModel ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) (alpha r)
-        (lVelocity (I := ThreeModel) alpha r) : ThreeSpace) = lVelocity (I := ThreeModel) beta r ∧
+      (∀ x ∈ F.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        (SJ.metric (T - r ^ 2)).inner x V W =
+          (SK.metric (T - r ^ 2)).inner (F x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : (H.stage j).Carrier → (H.stage k).Carrier) (alpha r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) alpha r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r ∧
       SJ.scalar (T - r ^ 2) (alpha r) = SK.scalar (T - r ^ 2) (beta r) ∧
       lRegularizedLagrangian SJ T alpha r = lRegularizedLagrangian SK T beta r := by
   subst k
   change alpha =ᶠ[𝓝 r] beta at hcurve
-  let F := (Diffeomorph.refl ThreeModel (H.stage j).Carrier ∞).toPartialDiffeomorph
+  let F := (Diffeomorph.refl DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.stage j).Carrier ∞).toPartialDiffeomorph
   have hcoe : (F : (H.stage j).Carrier → (H.stage j).Carrier) = id := rfl
-  have hmetric (t : ℝ) : SJ.base.metric t = SK.base.metric t := (hJ t).trans (hK t).symm
-  have hvel : lVelocity (I := ThreeModel) alpha r = lVelocity (I := ThreeModel) beta r := by
-    unfold lVelocity
+  have hmetric (t : ℝ) : SJ.metric t = SK.metric t := (hJ t).trans (hK t).symm
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) alpha r = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hcurve.mfderiv_eq]
     rfl
   refine ⟨F, rfl, fun _ => HEq.rfl, mem_univ _, hcurve.self_of_nhds, ?_, ?_, ?_, ?_, ?_⟩
@@ -1326,15 +1301,15 @@ private theorem exists_stage_identity_join
       congrArg (fun g => g.inner x V W) (hmetric (T - r ^ 2))
   · rw [hcoe, mfderiv_id]
     exact hvel
-  · change metricScalarAt (SJ.base.metric (T - r ^ 2)) (alpha r) =
-      metricScalarAt (SK.base.metric (T - r ^ 2)) (beta r)
+  · change metricScalarAt (SJ.metric (T - r ^ 2)) (alpha r) =
+      metricScalarAt (SK.metric (T - r ^ 2)) (beta r)
     rw [hmetric, hcurve.self_of_nhds]
-  · simp only [lRegularizedLagrangian, SolutionOn.scalar, SolutionFamily.scalar,
+  · simp only [lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar,
       hmetric, hvel, hcurve.self_of_nhds]
     exact congrArg (fun x =>
-      (1 / 2 : ℝ) * (SK.base.metric (T - r ^ 2)).inner x
-        (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
-      2 * r ^ 2 * metricScalarAt (SK.base.metric (T - r ^ 2)) (beta r)) hcurve.self_of_nhds
+      (1 / 2 : ℝ) * (SK.metric (T - r ^ 2)).inner x
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r) +
+      2 * r ^ 2 * metricScalarAt (SK.metric (T - r ^ 2)) (beta r)) hcurve.self_of_nhds
 
 private theorem exists_interleaved_actual_joins
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) {N : ℕ}
@@ -1342,20 +1317,18 @@ private theorem exists_interleaved_actual_joins
     (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
     (hfirst : (j (Fin.last N)).val = first)
     (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
-    (DO : Fin (N + 1) → RealTimeInterval) (DS : Fin N → RealTimeInterval)
-    (DT : RealTimeInterval)
     (SO : (k : Fin (N + 1)) →
-      SolutionOn (I := ThreeModel) (M := (H.stage (j k).val).Carrier) (DO k))
-    (SS : (k : Fin N) → SolutionOn (I := ThreeModel) (M := W k) (DS k))
-    (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
-    (hmetricO : ∀ t, (SO (Fin.last N)).base.metric t = H.stageMetric (j (Fin.last N)).val t)
-    (hmetricT : ∀ t, ST.base.metric t = H.stageMetric first t)
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage (j k).val).Carrier))
+    (SS : (k : Fin N) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W k))
+    (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
+    (hmetricO : ∀ t, (SO (Fin.last N)).metric t = H.stageMetric (j (Fin.last N)).val t)
+    (hmetricT : ∀ t, ST.metric t = H.stageMetric first t)
     (alphaO : (k : Fin (N + 1)) → ℝ → (H.stage (j k).val).Carrier)
     (alphaS : (k : Fin N) → ℝ → W k) (alphaT : ℝ → (H.stage first).Carrier)
     (T : ℝ) (s : Fin (2 * N + 3) → ℝ)
-    (Fn : (k : Fin N) → PartialDiffeomorph ThreeModel ThreeModel (W k)
+    (Fn : (k : Fin N) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k)
       (H.stage (j k.castSucc).val).Carrier ∞)
-    (Fo : (k : Fin N) → PartialDiffeomorph ThreeModel ThreeModel (W k)
+    (Fo : (k : Fin N) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W k)
       (H.stage (j k.succ).val).Carrier ∞)
     (newProjection : (k : Fin N) → W k → (H.stage (j k.castSucc).val).Carrier)
     (oldProjection : (k : Fin N) → W k → (H.stage (j k.succ).val).Carrier)
@@ -1366,64 +1339,62 @@ private theorem exists_interleaved_actual_joins
       let c := s ⟨2 * k.val + 1, by omega⟩;
       (alphaO k.castSucc) c ∈ (Fn k).symm.source ∧
       ((Fn k).symm : _ → _) ∘ (alphaO k.castSucc) =ᶠ[𝓝 c] (alphaS k) ∧
-      (∀ x ∈ (Fn k).symm.source, ∀ V W : TangentSpace ThreeModel x,
-        ((SO k.castSucc).base.metric (T - c ^ 2)).inner x V W =
-          ((SS k).base.metric (T - c ^ 2)).inner ((Fn k).symm x)
-            (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) ((alphaO k.castSucc) c)
-        (lVelocity (I := ThreeModel) (alphaO k.castSucc) c) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alphaS k) c ∧
+      (∀ x ∈ (Fn k).symm.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((SO k.castSucc).metric (T - c ^ 2)).inner x V W =
+          ((SS k).metric (T - c ^ 2)).inner ((Fn k).symm x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) ((alphaO k.castSucc) c)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaO k.castSucc) c) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaS k) c ∧
       (SO k.castSucc).scalar (T - c ^ 2) ((alphaO k.castSucc) c) = (SS k).scalar (T - c ^ 2) ((alphaS k) c) ∧
       lRegularizedLagrangian (SO k.castSucc) T (alphaO k.castSucc) c = lRegularizedLagrangian (SS k) T (alphaS k) c)
     (hold : ∀ k : Fin N,
       let d := s ⟨2 * k.val + 2, by omega⟩;
       (alphaS k) d ∈ (Fo k).source ∧
       ((Fo k) : _ → _) ∘ (alphaS k) =ᶠ[𝓝 d] (alphaO k.succ) ∧
-      (∀ x ∈ (Fo k).source, ∀ V W : TangentSpace ThreeModel x,
-        ((SS k).base.metric (T - d ^ 2)).inner x V W =
-          ((SO k.succ).base.metric (T - d ^ 2)).inner ((Fo k) x)
-            (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) ((alphaS k) d)
-        (lVelocity (I := ThreeModel) (alphaS k) d) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alphaO k.succ) d ∧
+      (∀ x ∈ (Fo k).source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((SS k).metric (T - d ^ 2)).inner x V W =
+          ((SO k.succ).metric (T - d ^ 2)).inner ((Fo k) x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) ((alphaS k) d)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaS k) d) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaO k.succ) d ∧
       (SS k).scalar (T - d ^ 2) ((alphaS k) d) = (SO k.succ).scalar (T - d ^ 2) ((alphaO k.succ) d) ∧
       lRegularizedLagrangian (SS k) T (alphaS k) d = lRegularizedLagrangian (SO k.succ) T (alphaO k.succ) d) :
     let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1);
-    let M0 : K → Type u := ActualPieceCarrier H first last j e W;
-    let D0 : K → RealTimeInterval := Sum.elim DO (Sum.elim DS (fun _ => DT));
-    let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
+    let M0 : K → Type u := PieceCarrier H first last j e W;
+    let S0 : (k : K) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M0 k) :=
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
     let alpha0 : (k : K) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO k) (Sum.rec (fun k => alphaS k) (fun _ => alphaT));
     let q := interleavedPieceEquiv N;
     let z := interleavedJoinEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i);
-    let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (q.symm i);
-    let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+    let S : (i : Fin (2 * N + 2)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M i) :=
       fun i => S0 (q.symm i);
     let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (q.symm i);
     ∃ F : (i : Fin (2 * N + 1)) →
-      PartialDiffeomorph ThreeModel ThreeModel (M i.castSucc) (M i.succ) ∞,
+      PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M i.castSucc) (M i.succ) ∞,
       (∀ i : Fin (2 * N + 1),
         let r := s i.castSucc.succ;
         (alpha i.castSucc) r ∈ (F i).source ∧
       (F i) ((alpha i.castSucc) r) = (alpha i.succ) r ∧
       ((F i) : _ → _) ∘ (alpha i.castSucc) =ᶠ[𝓝 r] (alpha i.succ) ∧
-      (∀ x ∈ (F i).source, ∀ V W : TangentSpace ThreeModel x,
-        ((S i.castSucc).base.metric (T - r ^ 2)).inner x V W =
-          ((S i.succ).base.metric (T - r ^ 2)).inner ((F i) x)
-            (mfderiv ThreeModel ThreeModel ((F i) : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((F i) : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((F i) : _ → _) ((alpha i.castSucc) r)
-        (lVelocity (I := ThreeModel) (alpha i.castSucc) r) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alpha i.succ) r ∧
+      (∀ x ∈ (F i).source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((S i.castSucc).metric (T - r ^ 2)).inner x V W =
+          ((S i.succ).metric (T - r ^ 2)).inner ((F i) x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F i) : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F i) : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F i) : _ → _) ((alpha i.castSucc) r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha i.castSucc) r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha i.succ) r ∧
       (S i.castSucc).scalar (T - r ^ 2) ((alpha i.castSucc) r) = (S i.succ).scalar (T - r ^ 2) ((alpha i.succ) r) ∧
       lRegularizedLagrangian (S i.castSucc) T (alpha i.castSucc) r = lRegularizedLagrangian (S i.succ) T (alpha i.succ) r) ∧
       (∀ k, HEq (F (z (.inl k))) (Fn k).symm) ∧
       (∀ k, HEq (F (z (.inr (.inl k)))) (Fo k)) ∧
-      (∃ FT : PartialDiffeomorph ThreeModel ThreeModel
+      (∃ FT : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
           (H.stage (j (Fin.last N)).val).Carrier (H.stage first).Carrier ∞,
         FT.source = univ ∧ (∀ x, HEq (FT x) x) ∧ HEq (F (Fin.last (2 * N))) FT) ∧
       (∀ f : (i : Fin (2 * N + 2)) → ℝ → ℝ → M i,
@@ -1441,7 +1412,7 @@ private theorem exists_interleaved_actual_joins
             g (.inl k.succ) epsilon (s ⟨2 * k.val + 2, by omega⟩)) ∧
         HEq (g (.inl (Fin.last N)) epsilon (s ⟨2 * N + 1, by omega⟩))
           (g (.inr (.inr 0)) epsilon (s ⟨2 * N + 1, by omega⟩))) := by
-  intro K M0 D0 S0 alpha0 q z M D S alpha
+  intro K M0 S0 alpha0 q z M S alpha
   let J := Fin N ⊕ (Fin N ⊕ Fin 1)
   let b := s ⟨2 * N + 1, by omega⟩
   obtain ⟨FT, hFTsource, hFTid, hFTmem, hFTpoint, hFTcenter, hFTmetric,
@@ -1452,7 +1423,7 @@ private theorem exists_interleaved_actual_joins
     (Sum.elim (fun k => .inr (.inl k)) (fun _ => .inl (Fin.last N)))
   let R : J → K := Sum.elim (fun k => .inr (.inl k))
     (Sum.elim (fun k => .inl k.succ) (fun k => .inr (.inr k)))
-  let F0 : (k : J) → PartialDiffeomorph ThreeModel ThreeModel (M0 (L k)) (M0 (R k)) ∞ :=
+  let F0 : (k : J) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M0 (L k)) (M0 (R k)) ∞ :=
     Sum.rec (fun k => (Fn k).symm) (Sum.rec (fun k => Fo k) (fun _ => FT))
   let rho (k : J) := s (z k).castSucc.succ
   have hL (k : J) : q (L k) = (z k).castSucc := (interleavedJoinEquiv_values N).2.2.2.1 k
@@ -1466,14 +1437,14 @@ private theorem exists_interleaved_actual_joins
   have h0 (k : J) :
       (alpha0 (L k)) (rho k) ∈ (F0 k).source ∧
       ((F0 k) : _ → _) ∘ (alpha0 (L k)) =ᶠ[𝓝 (rho k)] (alpha0 (R k)) ∧
-      (∀ x ∈ (F0 k).source, ∀ V W : TangentSpace ThreeModel x,
-        ((S0 (L k)).base.metric (T - (rho k) ^ 2)).inner x V W =
-          ((S0 (R k)).base.metric (T - (rho k) ^ 2)).inner ((F0 k) x)
-            (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((F0 k) : _ → _) ((alpha0 (L k)) (rho k))
-        (lVelocity (I := ThreeModel) (alpha0 (L k)) (rho k)) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alpha0 (R k)) (rho k) ∧
+      (∀ x ∈ (F0 k).source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((S0 (L k)).metric (T - (rho k) ^ 2)).inner x V W =
+          ((S0 (R k)).metric (T - (rho k) ^ 2)).inner ((F0 k) x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F0 k) : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F0 k) : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((F0 k) : _ → _) ((alpha0 (L k)) (rho k))
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 (L k)) (rho k)) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 (R k)) (rho k) ∧
       (S0 (L k)).scalar (T - (rho k) ^ 2) ((alpha0 (L k)) (rho k)) = (S0 (R k)).scalar (T - (rho k) ^ 2) ((alpha0 (R k)) (rho k)) ∧
       lRegularizedLagrangian (S0 (L k)) T (alpha0 (L k)) (rho k) = lRegularizedLagrangian (S0 (R k)) T (alpha0 (R k)) (rho k) := by
     rcases k with k | (k | k)
@@ -1482,37 +1453,37 @@ private theorem exists_interleaved_actual_joins
     · fin_cases k
       exact ⟨hFTmem, hFTcenter, hFTmetric, hFTvelocity, hFTscalar, hFTlag⟩
   have hex (i : Fin (2 * N + 1)) :
-      ∃ Fi : PartialDiffeomorph ThreeModel ThreeModel (M i.castSucc) (M i.succ) ∞,
+      ∃ Fi : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M i.castSucc) (M i.succ) ∞,
         HEq Fi (F0 (z.symm i)) ∧
         (let r := s i.castSucc.succ;
           (alpha i.castSucc) r ∈ Fi.source ∧
       Fi ((alpha i.castSucc) r) = (alpha i.succ) r ∧
       (Fi : _ → _) ∘ (alpha i.castSucc) =ᶠ[𝓝 r] (alpha i.succ) ∧
-      (∀ x ∈ Fi.source, ∀ V W : TangentSpace ThreeModel x,
-        ((S i.castSucc).base.metric (T - r ^ 2)).inner x V W =
-          ((S i.succ).base.metric (T - r ^ 2)).inner (Fi x)
-            (mfderiv ThreeModel ThreeModel (Fi : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel (Fi : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel (Fi : _ → _) ((alpha i.castSucc) r)
-        (lVelocity (I := ThreeModel) (alpha i.castSucc) r) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alpha i.succ) r ∧
+      (∀ x ∈ Fi.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((S i.castSucc).metric (T - r ^ 2)).inner x V W =
+          ((S i.succ).metric (T - r ^ 2)).inner (Fi x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) ((alpha i.castSucc) r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha i.castSucc) r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha i.succ) r ∧
       (S i.castSucc).scalar (T - r ^ 2) ((alpha i.castSucc) r) = (S i.succ).scalar (T - r ^ 2) ((alpha i.succ) r) ∧
       lRegularizedLagrangian (S i.castSucc) T (alpha i.castSucc) r = lRegularizedLagrangian (S i.succ) T (alpha i.succ) r) := by
     have htransport (kl kr : K) (hl : kl = L (z.symm i)) (hr : kr = R (z.symm i)) :
-      ∃ Fi : PartialDiffeomorph ThreeModel ThreeModel (M0 kl) (M0 kr) ∞,
+      ∃ Fi : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M0 kl) (M0 kr) ∞,
         HEq Fi (F0 (z.symm i)) ∧
         (let r := s i.castSucc.succ;
           (alpha0 kl) r ∈ Fi.source ∧
       Fi ((alpha0 kl) r) = (alpha0 kr) r ∧
       (Fi : _ → _) ∘ (alpha0 kl) =ᶠ[𝓝 r] (alpha0 kr) ∧
-      (∀ x ∈ Fi.source, ∀ V W : TangentSpace ThreeModel x,
-        ((S0 kl).base.metric (T - r ^ 2)).inner x V W =
-          ((S0 kr).base.metric (T - r ^ 2)).inner (Fi x)
-            (mfderiv ThreeModel ThreeModel (Fi : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel (Fi : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel (Fi : _ → _) ((alpha0 kl) r)
-        (lVelocity (I := ThreeModel) (alpha0 kl) r) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alpha0 kr) r ∧
+      (∀ x ∈ Fi.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((S0 kl).metric (T - r ^ 2)).inner x V W =
+          ((S0 kr).metric (T - r ^ 2)).inner (Fi x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (Fi : _ → _) ((alpha0 kl) r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 kl) r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 kr) r ∧
       (S0 kl).scalar (T - r ^ 2) ((alpha0 kl) r) = (S0 kr).scalar (T - r ^ 2) ((alpha0 kr) r) ∧
       lRegularizedLagrangian (S0 kl) T (alpha0 kl) r = lRegularizedLagrangian (S0 kr) T (alpha0 kr) r) := by
       subst kl
@@ -1544,7 +1515,7 @@ private theorem exists_interleaved_actual_joins
         g (L k) epsilon (rho k) ∈ (F0 k).source ∧
         F0 k (g (L k) epsilon (rho k)) = g (R k) epsilon (rho k) := by
       have htransport (kl kr : K) (hl : kl = L k) (hr : kr = R k)
-          (G : PartialDiffeomorph ThreeModel ThreeModel (M0 kl) (M0 kr) ∞)
+          (G : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (M0 kl) (M0 kr) ∞)
           (hG : HEq G (F0 k))
           (hmem : g kl epsilon (rho k) ∈ G.source)
           (hpoint : G (g kl epsilon (rho k)) = g kr epsilon (rho k)) :
@@ -1589,10 +1560,10 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
     ∀ (gamma : (j : J) → ℝ → (H.stage j.val).Carrier) (lo hi : J → ℝ),
       (∀ j, H.regularizedStageStart T 0 j.val ≤ lo j ∧ lo j ≤ hi j ∧
         hi j ≤ H.regularizedStageEnd T v j.val) →
-      Manifold.absolutelyContinuousOnInterval ThreeModel (gamma jl) 0 (lo jl) →
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma jl) 0 (lo jl) →
       IntervalIntegrable (H.stageRegularizedLagrangian last T (gamma jl)) volume 0 (lo jl) →
       (∀ delta : (j : J) → ℝ → (H.stage j.val).Carrier,
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
         (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (delta j)) volume
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
@@ -1612,42 +1583,42 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
       (hjn : ∀ k : Fin N, j k.castSucc = jn (e k))
       (hjo : ∀ k : Fin N, j k.succ = jo (e k))
       (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (FC : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (FC : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (DO : J → RealTimeInterval) (DS : E → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (x : J) → SolutionOn (I := ThreeModel) (M := (H.stage x.val).Carrier) (DO x))
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
-      (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
+      (DO : J → Analysis.TimeInterval.RealTimeInterval) (DS : E → Analysis.TimeInterval.RealTimeInterval) (DT : Analysis.TimeInterval.RealTimeInterval)
+      (SO : (x : J) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage x.val).Carrier))
+      (SS : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
+      (hold : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hnew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => FC i z.val))
       (alphaO : (x : J) → ℝ → (H.stage x.val).Carrier)
       (alphaS : (i : E) → ℝ → W i) (alphaT : ℝ → (H.stage first).Carrier)
       (s : Fin (2 * N + 3) → ℝ),
-      (∀ x, IsSolutionOn (SO x)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ x t, (SO x).base.metric t = H.stageMetric x.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ x, IsSolutionOn (SO x) (DO x)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ x t, (SO x).metric t = H.stageMetric x.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (FC i z.val)) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => FC i z.val) (hnew i)) →
-      (∀ x, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alphaO x)) →
-      (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alphaS i)) →
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ alphaT →
-      (∀ x, IsLRegularizedGeodesicOn (SO x) T (alphaO x) (Icc (lo x) (hi x))) →
-      (∀ i, IsLRegularizedGeodesicOn (SS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i)))) →
-      IsLRegularizedGeodesicOn ST T alphaT (Icc (hi jf) v) →
+      (∀ x, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alphaO x)) →
+      (∀ i, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alphaS i)) →
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ alphaT →
+      (∀ x, IsLRegularizedGeodesicOn (SO x) (DO x) T (alphaO x) (Icc (lo x) (hi x))) →
+      (∀ i, IsLRegularizedGeodesicOn (SS i) (DS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i)))) →
+      IsLRegularizedGeodesicOn ST DT T alphaT (Icc (hi jf) v) →
       (∀ x, EqOn (alphaO x) (gamma x) (Icc (lo x) (hi x))) →
       EqOn alphaT (gamma jf) (Icc (hi jf) v) →
       (∀ i, EqOn (fun r => (alphaS i r).val.val) (gamma (jo i))
         (Icc (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)))) →
       (∀ i, EqOn (fun r => FC i (alphaS i r).val) (gamma (jn i))
         (Icc (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)))) →
-      lVelocity (I := ThreeModel) alphaT v = 0 →
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) alphaT v = 0 →
       StrictMono s → 0 < s 0 →
     ∀ (_ : ∀ k, s (interleavedPieceEquiv N (.inl k)).castSucc = lo (j k))
       (_ : ∀ k, s (interleavedPieceEquiv N (.inl k)).succ = hi (j k))
@@ -1662,9 +1633,9 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
       (∀ (x : J) (r : ℝ), r ∈ Ioo (lowO x) (highO x) → T - r ^ 2 ∈ (DO x).regular) →
       (∀ (i : E) (r : ℝ), r ∈ Ioo (lowS i) (highS i) → T - r ^ 2 ∈ (DS i).regular) →
       (∀ (r : ℝ), r ∈ Ioo lowT highT → T - r ^ 2 ∈ DT.regular) →
-    ∀ (Fn : (k : Fin N) → PartialDiffeomorph ThreeModel ThreeModel (W (e k))
+    ∀ (Fn : (k : Fin N) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W (e k))
         (H.stage (j k.castSucc).val).Carrier ∞)
-      (Fo : (k : Fin N) → PartialDiffeomorph ThreeModel ThreeModel (W (e k))
+      (Fo : (k : Fin N) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W (e k))
         (H.stage (j k.succ).val).Carrier ∞),
       (∀ k, EqOn (fun z : W (e k) => cast (congrArg (fun x : J => (H.stage x.val).Carrier) (hjn k).symm) (FC (e k) z.val)) (Fn k) (Fn k).source) →
       (∀ k, EqOn (fun z : W (e k) => cast (congrArg (fun x : J => (H.stage x.val).Carrier) (hjo k).symm) z.val.val) (Fo k) (Fo k).source) →
@@ -1673,28 +1644,28 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
       let c := s (interleavedPieceEquiv N (.inr (.inl k))).castSucc;
       (alphaO (j k.castSucc)) c ∈ (Fn k).symm.source ∧
       ((Fn k).symm : _ → _) ∘ (alphaO (j k.castSucc)) =ᶠ[𝓝 c] (alphaS (e k)) ∧
-      (∀ x ∈ (Fn k).symm.source, ∀ V W : TangentSpace ThreeModel x,
-        ((SO (j k.castSucc)).base.metric (T - c ^ 2)).inner x V W =
-          ((SS (e k)).base.metric (T - c ^ 2)).inner ((Fn k).symm x)
-            (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((Fn k).symm : _ → _) ((alphaO (j k.castSucc)) c)
-        (lVelocity (I := ThreeModel) (alphaO (j k.castSucc)) c) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alphaS (e k)) c ∧
+      (∀ x ∈ (Fn k).symm.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((SO (j k.castSucc)).metric (T - c ^ 2)).inner x V W =
+          ((SS (e k)).metric (T - c ^ 2)).inner ((Fn k).symm x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fn k).symm : _ → _) ((alphaO (j k.castSucc)) c)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaO (j k.castSucc)) c) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaS (e k)) c ∧
       (SO (j k.castSucc)).scalar (T - c ^ 2) ((alphaO (j k.castSucc)) c) = (SS (e k)).scalar (T - c ^ 2) ((alphaS (e k)) c) ∧
       lRegularizedLagrangian (SO (j k.castSucc)) T (alphaO (j k.castSucc)) c = lRegularizedLagrangian (SS (e k)) T (alphaS (e k)) c)
     (_ : ∀ k : Fin N,
       let d := s (interleavedPieceEquiv N (.inr (.inl k))).succ;
       (alphaS (e k)) d ∈ (Fo k).source ∧
       ((Fo k) : _ → _) ∘ (alphaS (e k)) =ᶠ[𝓝 d] (alphaO (j k.succ)) ∧
-      (∀ x ∈ (Fo k).source, ∀ V W : TangentSpace ThreeModel x,
-        ((SS (e k)).base.metric (T - d ^ 2)).inner x V W =
-          ((SO (j k.succ)).base.metric (T - d ^ 2)).inner ((Fo k) x)
-            (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) x V)
-            (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) x W)) ∧
-      (mfderiv ThreeModel ThreeModel ((Fo k) : _ → _) ((alphaS (e k)) d)
-        (lVelocity (I := ThreeModel) (alphaS (e k)) d) : ThreeSpace) =
-          lVelocity (I := ThreeModel) (alphaO (j k.succ)) d ∧
+      (∀ x ∈ (Fo k).source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((SS (e k)).metric (T - d ^ 2)).inner x V W =
+          ((SO (j k.succ)).metric (T - d ^ 2)).inner ((Fo k) x)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) x V)
+            (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) x W)) ∧
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ((Fo k) : _ → _) ((alphaS (e k)) d)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaS (e k)) d) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaO (j k.succ)) d ∧
       (SS (e k)).scalar (T - d ^ 2) ((alphaS (e k)) d) = (SO (j k.succ)).scalar (T - d ^ 2) ((alphaO (j k.succ)) d) ∧
       lRegularizedLagrangian (SS (e k)) T (alphaS (e k)) d = lRegularizedLagrangian (SO (j k.succ)) T (alphaO (j k.succ)) d),
       (∑ x : J, ∫ r in lo x..hi x,
@@ -1722,26 +1693,26 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
   let oldProjection (k : Fin N) (z : W (e k)) : (H.stage (j k.succ).val).Carrier :=
       cast (congrArg (fun x : J => (H.stage x.val).Carrier) (hjo k).symm) z.val.val
   let K := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)
-  let M0 : K → Type u := ActualPieceCarrier H first last j e (fun k => W (e k))
-  let D0 : K → RealTimeInterval :=
+  let M0 : K → Type u := PieceCarrier H first last j e (fun k => W (e k))
+  let D0 : K → Analysis.TimeInterval.RealTimeInterval :=
     Sum.elim (fun k => DO (j k)) (Sum.elim (fun k => DS (e k)) (fun _ => DT))
-  let S0 : (k : K) → SolutionOn (I := ThreeModel) (M := M0 k) (D0 k) :=
+  let S0 : (k : K) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M0 k) :=
     Sum.rec (fun k => SO (j k)) (Sum.rec (fun k => SS (e k)) (fun _ => ST))
   let alpha0 : (k : K) → ℝ → M0 k :=
     Sum.rec (fun k => alphaO (j k)) (Sum.rec (fun k => alphaS (e k)) (fun _ => alphaT))
   let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i)
-  let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (q.symm i)
-  let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
+  let D : Fin (2 * N + 2) → Analysis.TimeInterval.RealTimeInterval := fun i => D0 (q.symm i)
+  let S : (i : Fin (2 * N + 2)) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := M i) :=
     fun i => S0 (q.symm i)
   let alpha : (i : Fin (2 * N + 2)) → ℝ → M i := fun i => alpha0 (q.symm i)
-  have hcarrier := H.interleaved_actual_flow_variations first last j e (fun k => W (e k))
+  have hcarrier := H.interleaved_flow_variations first last j e (fun k => W (e k))
     (fun k => DO (j k)) (fun k => DS (e k)) DT
     (fun k => SO (j k)) (fun k => SS (e k)) ST
     (fun k => hSO (j k)) (fun k => hSS (e k)) hST
     (fun k => alphaO (j k)) (fun k => alphaS (e k)) alphaT T s
   have hjfirst : (j (Fin.last N)).val = first := congrArg Subtype.val hfirst
   obtain ⟨F, hF, _, _, _, hcompat⟩ := H.exists_interleaved_actual_joins first last
-    j e hjfirst (fun k => W (e k)) (fun k => DO (j k)) (fun k => DS (e k)) DT
+    j e hjfirst (fun k => W (e k))
     (fun k => SO (j k)) (fun k => SS (e k)) ST (hmetricO (j (Fin.last N))) hmetricT
     (fun k => alphaO (j k)) (fun k => alphaS (e k)) alphaT T s Fn Fo
     newProjection oldProjection hnewMap holdMap
@@ -1751,13 +1722,13 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
       rw [eq_of_heq heq]
       simpa only [hTLlit] using htail) hgeomNew hgeomOld
   have hqTail : q (.inr (.inr 0)) = Fin.last (2 * N + 1) :=
-    (interleavedPieceEquiv_values N).2.2
+    (interleavedPieceEquiv_values_local N).2.2
   have hqZero : q (.inl 0) = 0 := rfl
   let low0 : K → ℝ := Sum.elim (fun k => lowO (j k))
     (Sum.elim (fun k => lowS (e k)) (fun _ => lowT))
   let high0 : K → ℝ := Sum.elim (fun k => highO (j k))
     (Sum.elim (fun k => highS (e k)) (fun _ => highT))
-  have hsm0 (k : K) : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alpha0 k) := by
+  have hsm0 (k : K) : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alpha0 k) := by
     rcases k with k | (k | k)
     · exact hsmO (j k)
     · exact hsmS (e k)
@@ -1783,7 +1754,7 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
     · exact hregO (j k)
     · exact hregS (e k)
     · exact hregT
-  have hgeo0 (k : K) : IsLRegularizedGeodesicOn (S0 k) T (alpha0 k)
+  have hgeo0 (k : K) : IsLRegularizedGeodesicOn (S0 k) (D0 k) T (alpha0 k)
       (Icc (s (q k).castSucc) (s (q k).succ)) := by
     rcases k with k | (k | k)
     · intro r hr
@@ -1793,24 +1764,24 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
       rw [hSL, hSR] at hr
       exact hgeoS (e k) r hr
     · fin_cases k
-      change IsLRegularizedGeodesicOn ST T alphaT
+      change IsLRegularizedGeodesicOn ST DT T alphaT
         (Icc (s (q (.inr (.inr 0))).castSucc) (s (q (.inr (.inr 0))).succ))
       rw [hqTail, hTL, Fin.succ_last, hEnd]
       exact hgeoT
-  have hsmFlat (i) : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alpha i) := hsm0 (q.symm i)
+  have hsmFlat (i) : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alpha i) := hsm0 (q.symm i)
   have hloFlat (i) : low0 (q.symm i) < s i.castSucc := by
     simpa only [q.apply_symm_apply] using hlo0 (q.symm i)
   have hhiFlat (i) : s i.succ < high0 (q.symm i) := by
     simpa only [q.apply_symm_apply] using hhi0 (q.symm i)
-  have hgeoFlat (i) : IsLRegularizedGeodesicOn (S i) T (alpha i)
+  have hgeoFlat (i) : IsLRegularizedGeodesicOn (S i) (D i) T (alpha i)
       (Icc (s i.castSucc) (s i.succ)) := by
     simpa only [q.apply_symm_apply] using hgeo0 (q.symm i)
   have htailIndex : q.symm (Fin.last (2 * N + 1)) = .inr (.inr 0) := by
     rw [← hqTail, q.symm_apply_apply]
-  have hfinalFlat : lVelocity (I := ThreeModel) (alpha (Fin.last (2 * N + 1)))
-      (s (Fin.last (2 * N + 2))) = (0 : ThreeSpace) := by
+  have hfinalFlat : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha (Fin.last (2 * N + 1)))
+      (s (Fin.last (2 * N + 2))) = (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
     have hvalue (k : K) (hk : k = .inr (.inr 0)) :
-        (lVelocity (I := ThreeModel) (alpha0 k) v : ThreeSpace) = (0 : ThreeSpace) := by
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha0 k) v : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = (0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := by
       subst k
       exact hfinal
     rw [hEnd]
@@ -1828,7 +1799,7 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
   have hwd (i : E) : Real.sqrt (T - H.time i.val.succ) ≤ lo (jo i) := by
     simpa only [jo, ho i] using (hbounds (jo i)).1
   have hminFlat (f : (i : Fin (2 * N + 2)) → ℝ → ℝ → M i)
-      (hf : ∀ i, IsSmoothVariation (I := ThreeModel) (f i))
+      (hf : ∀ i, IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (f i))
       (hcenter : ∀ i r, r ∈ Icc (s i.castSucc) (s i.succ) → f i 0 =ᶠ[𝓝 r] alpha i)
       (hfix : ∀ᶠ epsilon in 𝓝 (0 : ℝ), f 0 epsilon (s 0) = alpha 0 (s 0))
       (hjoin : ∀ᶠ epsilon in 𝓝 (0 : ℝ), ∀ i : Fin (2 * N + 1),
@@ -1849,11 +1820,11 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
       Equiv.piCongrLeft'_symm_apply_apply _ _ _ _
     have hSeq (k) : survivor (e k) = g (.inr (.inl k)) :=
       Equiv.piCongrLeft'_symm_apply_apply _ _ _ _
-    have hOSmooth (x) : IsSmoothVariation (I := ThreeModel) (ordinary x) := by
+    have hOSmooth (x) : IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (ordinary x) := by
       obtain ⟨k, rfl⟩ := j.surjective x
       rw [hOeq]
       exact hgsm.1 k
-    have hSSmooth (i) : IsSmoothVariation (I := ThreeModel) (survivor i) := by
+    have hSSmooth (i) : IsSmoothVariation (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (survivor i) := by
       obtain ⟨k, rfl⟩ := e.surjective i
       rw [hSeq]
       exact hgsm.2.1 k
@@ -1996,268 +1967,7 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
     (alpha0 (q.symm (Fin.last (2 * N + 1))) v) * (v - s 0) ^ 2 ≤ _ at htrace
   rw [hscalarTail _ htailIndex] at htrace
   simpa only [
-    show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], Nat.cast_ofNat, show (2 : ℝ) * 3 = 6 by norm_num] using htrace
-
-private theorem exists_directed_local_joins_of_pullback_germ
-    {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
-    {Y : Type z} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
-    [IsManifold ThreeModel ∞ Y] [T2Space Y]
-    {DX DY : RealTimeInterval}
-    (A : SolutionOn (I := ThreeModel) (M := X) DX)
-    (B : SolutionOn (I := ThreeModel) (M := Y) DY)
-    (f : X → Y) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
-    (T r : ℝ) (alpha : ℝ → X) (beta : ℝ → Y)
-    (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel alpha r)
-    (hcurve : f ∘ alpha =ᶠ[𝓝 r] beta)
-    (hmetric : A.base.metric (T - r ^ 2) =
-      localPullMetric (B.base.metric (T - r ^ 2)) f hf) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel X Y ∞,
-      EqOn f F F.source ∧ alpha r ∈ F.source ∧ beta r ∈ F.symm.source ∧
-      F (alpha r) = beta r ∧ F.symm (beta r) = alpha r ∧
-      F ∘ alpha =ᶠ[𝓝 r] beta ∧ F.symm ∘ beta =ᶠ[𝓝 r] alpha ∧
-      (∀ x ∈ F.source, ∀ V W : TangentSpace ThreeModel x,
-        (A.base.metric (T - r ^ 2)).inner x V W =
-          (B.base.metric (T - r ^ 2)).inner (F x)
-            (mfderiv ThreeModel ThreeModel (F : X → Y) x V)
-            (mfderiv ThreeModel ThreeModel (F : X → Y) x W)) ∧
-      (∀ y ∈ F.symm.source, ∀ V W : TangentSpace ThreeModel y,
-        (B.base.metric (T - r ^ 2)).inner y V W =
-          (A.base.metric (T - r ^ 2)).inner (F.symm y)
-            (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y V)
-            (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y W)) ∧
-      (mfderiv ThreeModel ThreeModel (F : X → Y) (alpha r)
-        (lVelocity (I := ThreeModel) alpha r) : ThreeSpace) = lVelocity (I := ThreeModel) beta r ∧
-      (mfderiv ThreeModel ThreeModel (F.symm : Y → X) (beta r)
-        (lVelocity (I := ThreeModel) beta r) : ThreeSpace) = lVelocity (I := ThreeModel) alpha r ∧
-      A.scalar (T - r ^ 2) (alpha r) = B.scalar (T - r ^ 2) (beta r) ∧
-      lRegularizedLagrangian A T alpha r = lRegularizedLagrangian B T beta r := by
-  obtain ⟨F, hsource, hEq⟩ := hf (alpha r)
-  have hstay : ∀ᶠ t in 𝓝 r, alpha t ∈ F.source :=
-    halpha.continuousAt.preimage_mem_nhds (F.open_source.mem_nhds hsource)
-  have hcenter : F ∘ alpha =ᶠ[𝓝 r] beta := by
-    filter_upwards [hstay, hcurve] with t ht hct
-    exact (hEq ht).symm.trans hct
-  have hpoint : F (alpha r) = beta r := hcenter.self_of_nhds
-  have htarget : beta r ∈ F.symm.source := hpoint ▸ F.map_source hsource
-  have hpointInv : F.symm (beta r) = alpha r := by
-    rw [← hpoint]
-    exact F.left_inv hsource
-  have hcenterInv : F.symm ∘ beta =ᶠ[𝓝 r] alpha := by
-    filter_upwards [hstay, hcenter] with t ht hct
-    change F.symm (beta t) = alpha t
-    rw [← hct]
-    exact F.left_inv ht
-  have hderiv (x : X) (hx : x ∈ F.source) :
-      (mfderiv ThreeModel ThreeModel f x : ThreeSpace →L[ℝ] ThreeSpace) =
-        mfderiv ThreeModel ThreeModel (F : X → Y) x := by
-    exact (Filter.eventuallyEq_of_mem (F.open_source.mem_nhds hx) hEq).mfderiv_eq
-  have hforward (x : X) (hx : x ∈ F.source) (V W : TangentSpace ThreeModel x) :
-      (A.base.metric (T - r ^ 2)).inner x V W =
-        (B.base.metric (T - r ^ 2)).inner (F x)
-          (mfderiv ThreeModel ThreeModel (F : X → Y) x V)
-          (mfderiv ThreeModel ThreeModel (F : X → Y) x W) := by
-    rw [hmetric, localPullMetric_inner, hderiv x hx]
-    exact congrArg (fun y : Y => (B.base.metric (T - r ^ 2)).inner y
-      (mfderiv ThreeModel ThreeModel (F : X → Y) x V)
-      (mfderiv ThreeModel ThreeModel (F : X → Y) x W)) (hEq hx)
-  have hinverse (y : Y) (hy : y ∈ F.symm.source) (V W : TangentSpace ThreeModel y) :
-      (B.base.metric (T - r ^ 2)).inner y V W =
-        (A.base.metric (T - r ^ 2)).inner (F.symm y)
-          (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y V)
-          (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y W) := by
-    have hright : (F : X → Y) ∘ (F.symm : Y → X) =ᶠ[𝓝 y] id := by
-      filter_upwards [F.symm.open_source.mem_nhds hy] with z hz
-      exact F.right_inv hz
-    have hcomp (Z : TangentSpace ThreeModel y) :
-        mfderiv ThreeModel ThreeModel (F : X → Y) (F.symm y)
-          (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y Z) = Z := by
-      have hh := mfderiv_comp_apply y
-        (F.mdifferentiableAt (by simp) (F.symm.map_source hy))
-        (F.symm.mdifferentiableAt (by simp) hy) Z
-      rw [hright.mfderiv_eq, mfderiv_id] at hh
-      exact hh.symm
-    have hm := hforward (F.symm y) (F.symm.map_source hy)
-      (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y V)
-      (mfderiv ThreeModel ThreeModel (F.symm : Y → X) y W)
-    rw [hcomp, hcomp] at hm
-    exact (congrArg (fun z : Y => (B.base.metric (T - r ^ 2)).inner z V W)
-      (F.right_inv hy)).symm.trans hm.symm
-  have hvel : (mfderiv ThreeModel ThreeModel (F : X → Y) (alpha r)
-      (lVelocity (I := ThreeModel) alpha r) : ThreeSpace) = lVelocity (I := ThreeModel) beta r := by
-    let one : TangentSpace 𝓘(ℝ, ℝ) r :=
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ) r).symm (1 : ℝ)
-    have hcomp := mfderiv_comp_apply r (F.mdifferentiableAt (by simp) hsource) halpha one
-    have hmf := hcenter.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
-    have hm := congrArg
-      (fun D : TangentSpace 𝓘(ℝ, ℝ) r →L[ℝ] TangentSpace ThreeModel ((F ∘ alpha) r) =>
-        DifferentialGeometry.tangentSpaceModelContinuousLinearEquiv
-          (I := ThreeModel) ((F ∘ alpha) r) (D one)) hmf
-    dsimp only [Function.comp_apply] at hm
-    rw [hpoint] at hm
-    have hvelEq : (lVelocity (I := ThreeModel) (F ∘ alpha) r : ThreeSpace) =
-        lVelocity (I := ThreeModel) beta r := by
-      simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-        tangentSpaceCast] using! hm
-    exact (show (mfderiv ThreeModel ThreeModel (F : X → Y) (alpha r)
-      (lVelocity (I := ThreeModel) alpha r) : ThreeSpace) =
-        lVelocity (I := ThreeModel) (F ∘ alpha) r from by
-      simpa only [lVelocity] using! hcomp.symm).trans hvelEq
-  have hbeta : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel beta r :=
-    ((F.mdifferentiableAt (by simp) hsource).comp r halpha).congr_of_eventuallyEq hcenter.symm
-  have hvelInv : (mfderiv ThreeModel ThreeModel (F.symm : Y → X) (beta r)
-      (lVelocity (I := ThreeModel) beta r) : ThreeSpace) = lVelocity (I := ThreeModel) alpha r := by
-    let one : TangentSpace 𝓘(ℝ, ℝ) r :=
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ) r).symm (1 : ℝ)
-    have hcomp := mfderiv_comp_apply r (F.symm.mdifferentiableAt (by simp) htarget) hbeta one
-    have hmf := hcenterInv.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
-    have hm := congrArg
-      (fun D : TangentSpace 𝓘(ℝ, ℝ) r →L[ℝ] TangentSpace ThreeModel ((F.symm ∘ beta) r) =>
-        DifferentialGeometry.tangentSpaceModelContinuousLinearEquiv
-          (I := ThreeModel) ((F.symm ∘ beta) r) (D one)) hmf
-    dsimp only [Function.comp_apply] at hm
-    rw [hpointInv] at hm
-    have hvelEq : (lVelocity (I := ThreeModel) (F.symm ∘ beta) r : ThreeSpace) =
-        lVelocity (I := ThreeModel) alpha r := by
-      simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-        tangentSpaceCast] using! hm
-    exact (show (mfderiv ThreeModel ThreeModel (F.symm : Y → X) (beta r)
-      (lVelocity (I := ThreeModel) beta r) : ThreeSpace) =
-        lVelocity (I := ThreeModel) (F.symm ∘ beta) r from by
-      simpa only [lVelocity] using! hcomp.symm).trans hvelEq
-  have hscalar : A.scalar (T - r ^ 2) (alpha r) = B.scalar (T - r ^ 2) (beta r) := by
-    change metricScalarAt (A.base.metric (T - r ^ 2)) (alpha r) =
-      metricScalarAt (B.base.metric (T - r ^ 2)) (beta r)
-    rw [hmetric, metricScalarAt_localPull]
-    exact congrArg (metricScalarAt (B.base.metric (T - r ^ 2))) hcurve.self_of_nhds
-  have hLag : lRegularizedLagrangian A T alpha r = lRegularizedLagrangian B T beta r := by
-    calc
-      lRegularizedLagrangian A T alpha r =
-          lRegularizedLagrangian (B.localPullback f hf) T alpha r := by
-        simp only [lRegularizedLagrangian, SolutionOn.scalar, SolutionFamily.scalar,
-          SolutionOn.localPullback_metric, hmetric]
-      _ = lRegularizedLagrangian B T (f ∘ alpha) r :=
-        lRegularizedLagrangian_localPullback B f hf T halpha
-      _ = lRegularizedLagrangian B T beta r := by
-        simp only [lRegularizedLagrangian, lVelocity, hcurve.mfderiv_eq, hcurve.self_of_nhds]
-        exact congrArg (fun y : Y =>
-          (1 / 2 : ℝ) * (B.base.metric (T - r ^ 2)).inner y
-            (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
-          2 * r ^ 2 * B.scalar (T - r ^ 2) (beta r)) hcurve.self_of_nhds
-  exact ⟨F, hEq, hsource, htarget, hpoint, hpointInv, hcenter, hcenterInv,
-    hforward, hinverse, hvel, hvelInv, hscalar, hLag⟩
-
-private theorem survivor_pullback_at_strict_join_clocks
-    (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-    [IsManifold ThreeModel ∞ X] [T2Space X]
-    {DS : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) DS)
-    (oldMap : X → (H.stage i.castSucc).Carrier)
-    (newMap : X → (H.stage i.succ).Carrier)
-    (hold : IsLocalDiffeomorph ThreeModel ThreeModel ∞ oldMap)
-    (hnew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ newMap)
-    (C D T c w d : ℝ) (hc : 0 ≤ c) (hcw : c < w) (hwd : w < d)
-    (hwclock : T - w ^ 2 = H.time i.succ)
-    (hcclock : T - c ^ 2 ∈ Ioo C D) (hdclock : T - d ^ 2 ∈ Ioo C D)
-    (hOld : ∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
-      localPullMetric (H.stageMetric i.castSucc t) oldMap hold)
-    (hNew : ∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
-      localPullMetric (H.stageMetric i.succ t) newMap hnew) :
-    T - c ^ 2 ∈ Ioo (H.time i.succ) D ∧
-      T - d ^ 2 ∈ Ioo C (H.time i.succ) ∧
-      S.base.metric (T - c ^ 2) =
-        localPullMetric (H.stageMetric i.succ (T - c ^ 2)) newMap hnew ∧
-      S.base.metric (T - d ^ 2) =
-        localPullMetric (H.stageMetric i.castSucc (T - d ^ 2)) oldMap hold := by
-  have hw : 0 ≤ w := hc.trans hcw.le
-  have hdc : H.time i.succ < T - c ^ 2 := by
-    have hs := (sq_lt_sq₀ hc hw).mpr hcw
-    linarith only [hs, hwclock]
-  have hdd : T - d ^ 2 < H.time i.succ := by
-    have hs := (sq_lt_sq₀ hw (hw.trans hwd.le)).mpr hwd
-    linarith only [hs, hwclock]
-  exact ⟨⟨hdc, hcclock.2⟩, ⟨hdclock.1, hdd⟩,
-    hNew _ ⟨hdc.le, hcclock.2.le⟩, hOld _ ⟨hdclock.1.le, hdd⟩⟩
-
-private theorem exists_smooth_survivor_directed_joins
-    (H : ObservedHistory.{uSmoothJoin}) (i : Fin H.eventCount)
-    {C D T c d : ℝ} (hiT : H.time i.succ ≤ T) (hc : 0 ≤ c)
-    (hcw : c < Real.sqrt (T - H.time i.succ))
-    (hwd : Real.sqrt (T - H.time i.succ) < d)
-    (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
-    (FC : PartialDiffeomorph ThreeModel ThreeModel
-      (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-    {DS DN DO : RealTimeInterval}
-    (SS : SolutionOn (I := ThreeModel) (M := W) DS)
-    (SN : SolutionOn (I := ThreeModel) (M := (H.stage i.succ).Carrier) DN)
-    (SO : SolutionOn (I := ThreeModel) (M := (H.stage i.castSucc).Carrier) DO)
-    (hold : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
-    (hnew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => FC z.val))
-    (hMN : ∀ t, SN.base.metric t = H.stageMetric i.succ t)
-    (hMO : ∀ t, SO.base.metric t = H.stageMetric i.castSucc t)
-    (hOld : ∀ t ∈ Ico C (H.time i.succ), SS.base.metric t =
-      localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hold)
-    (hNew : ∀ t ∈ Icc (H.time i.succ) D, SS.base.metric t =
-      localPullMetric (H.stageMetric i.succ t) (fun z : W => FC z.val) hnew)
-    (hclockc : T - c ^ 2 ∈ Ioo C D) (hclockd : T - d ^ 2 ∈ Ioo C D)
-    (eta : ℝ → W) (alphaN gammaN : ℝ → (H.stage i.succ).Carrier)
-    (alphaO gammaO : ℝ → (H.stage i.castSucc).Carrier)
-    (hmdc : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel eta c)
-    (hmdd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel eta d)
-    (hGermN : ((fun z : W => FC z.val) ∘ eta) =ᶠ[𝓝 c] gammaN)
-    (hGermO : ((fun z : W => z.val.val) ∘ eta) =ᶠ[𝓝 d] gammaO)
-    (hOrdN : alphaN =ᶠ[𝓝 c] gammaN) (hOrdO : alphaO =ᶠ[𝓝 d] gammaO) :
-    ∃ (Fn : PartialDiffeomorph ThreeModel ThreeModel W (H.stage i.succ).Carrier ∞)
-      (Fo : PartialDiffeomorph ThreeModel ThreeModel W (H.stage i.castSucc).Carrier ∞),
-      EqOn (fun z : W => FC z.val) Fn Fn.source ∧
-      EqOn (fun z : W => z.val.val) Fo Fo.source ∧
-      (alphaN c ∈ Fn.symm.source ∧
-        (Fn.symm : _ → _) ∘ alphaN =ᶠ[𝓝 c] eta ∧
-        (∀ y ∈ Fn.symm.source, ∀ V W : TangentSpace ThreeModel y,
-          (SN.base.metric (T - c ^ 2)).inner y V W =
-            (SS.base.metric (T - c ^ 2)).inner (Fn.symm y)
-              (mfderiv ThreeModel ThreeModel (Fn.symm : _ → _) y V)
-              (mfderiv ThreeModel ThreeModel (Fn.symm : _ → _) y W)) ∧
-        (mfderiv ThreeModel ThreeModel (Fn.symm : _ → _) (alphaN c)
-          (lVelocity (I := ThreeModel) alphaN c) : ThreeSpace) =
-            lVelocity (I := ThreeModel) eta c ∧
-        SN.scalar (T - c ^ 2) (alphaN c) = SS.scalar (T - c ^ 2) (eta c) ∧
-        lRegularizedLagrangian SN T alphaN c = lRegularizedLagrangian SS T eta c) ∧
-      (eta d ∈ Fo.source ∧
-        (Fo : _ → _) ∘ eta =ᶠ[𝓝 d] alphaO ∧
-        (∀ y ∈ Fo.source, ∀ V W : TangentSpace ThreeModel y,
-          (SS.base.metric (T - d ^ 2)).inner y V W =
-            (SO.base.metric (T - d ^ 2)).inner (Fo y)
-              (mfderiv ThreeModel ThreeModel (Fo : _ → _) y V)
-              (mfderiv ThreeModel ThreeModel (Fo : _ → _) y W)) ∧
-        (mfderiv ThreeModel ThreeModel (Fo : _ → _) (eta d)
-          (lVelocity (I := ThreeModel) eta d) : ThreeSpace) =
-            lVelocity (I := ThreeModel) alphaO d ∧
-        SS.scalar (T - d ^ 2) (eta d) = SO.scalar (T - d ^ 2) (alphaO d) ∧
-        lRegularizedLagrangian SS T eta d = lRegularizedLagrangian SO T alphaO d) := by
-  have hwclock : T - (Real.sqrt (T - H.time i.succ)) ^ 2 = H.time i.succ := by
-    rw [Real.sq_sqrt (sub_nonneg.mpr hiT)]
-    ring
-  have hclocks := H.survivor_pullback_at_strict_join_clocks i SS
-    (fun z : W => z.val.val) (fun z : W => FC z.val) hold hnew
-    C D T c (Real.sqrt (T - H.time i.succ)) d hc hcw hwd hwclock hclockc hclockd hOld hNew
-  have hmN : SS.base.metric (T - c ^ 2) =
-      localPullMetric (SN.base.metric (T - c ^ 2)) (fun z : W => FC z.val) hnew := by
-    rw [hMN]
-    exact hclocks.2.2.1
-  have hmO : SS.base.metric (T - d ^ 2) =
-      localPullMetric (SO.base.metric (T - d ^ 2)) (fun z : W => z.val.val) hold := by
-    rw [hMO]
-    exact hclocks.2.2.2
-  obtain ⟨Fn, hEqN, _, hTarget, _, _, _, hInv, _, hInvMetric, _, hInvVel, hScalarN, hLagN⟩ :=
-    exists_directed_local_joins_of_pullback_germ SS SN (fun z : W => FC z.val) hnew T c
-      eta alphaN hmdc (hGermN.trans hOrdN.symm) hmN
-  obtain ⟨Fo, hEqO, hSource, _, _, _, hForward, _, hMetric, _, hVel, _, hScalarO, hLagO⟩ :=
-    exists_directed_local_joins_of_pullback_germ SS SO (fun z : W => z.val.val) hold T d
-      eta alphaO hmdd (hGermO.trans hOrdO.symm) hmO
-  exact ⟨Fn, Fo, hEqN, hEqO,
-    ⟨hTarget, hInv, hInvMetric, hInvVel, hScalarN.symm, hLagN.symm⟩,
-    ⟨hSource, hForward, hMetric, hVel, hScalarO, hLagO⟩⟩
+    show Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace], Nat.cast_ofNat, show (2 : ℝ) * 3 = 6 by norm_num] using htrace
 
 private theorem smooth_collar_weighted_trace_bound_of_action_minimum
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -2275,10 +1985,10 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
     ∀ (gamma : (j : J) → ℝ → (H.stage j.val).Carrier) (lo hi : J → ℝ),
       (∀ j, H.regularizedStageStart T 0 j.val ≤ lo j ∧ lo j ≤ hi j ∧
         hi j ≤ H.regularizedStageEnd T v j.val) →
-      Manifold.absolutelyContinuousOnInterval ThreeModel (gamma jl) 0 (lo jl) →
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma jl) 0 (lo jl) →
       IntervalIntegrable (H.stageRegularizedLagrangian last T (gamma jl)) volume 0 (lo jl) →
       (∀ delta : (j : J) → ℝ → (H.stage j.val).Carrier,
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
         (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (delta j)) volume
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
@@ -2298,37 +2008,37 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
       (_ : ∀ k : Fin N, j k.castSucc = jn (e k))
       (_ : ∀ k : Fin N, j k.succ = jo (e k))
       (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (FC : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (FC : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
       (C D : E → ℝ)
-      (DO : J → RealTimeInterval) (DS : E → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (x : J) → SolutionOn (I := ThreeModel) (M := (H.stage x.val).Carrier) (DO x))
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
-      (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
+      (DO : J → Analysis.TimeInterval.RealTimeInterval) (DS : E → Analysis.TimeInterval.RealTimeInterval) (DT : Analysis.TimeInterval.RealTimeInterval)
+      (SO : (x : J) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage x.val).Carrier))
+      (SS : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
+      (hold : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hnew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => FC i z.val))
       (alphaO : (x : J) → ℝ → (H.stage x.val).Carrier)
       (alphaS : (i : E) → ℝ → W i) (alphaT : ℝ → (H.stage first).Carrier)
       (s : Fin (2 * N + 3) → ℝ),
-      (∀ x, IsSolutionOn (SO x)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
-      (∀ x t, (SO x).base.metric t = H.stageMetric x.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ x, IsSolutionOn (SO x) (DO x)) → (∀ i, IsSolutionOn (SS i) (DS i)) → IsSolutionOn ST DT →
+      (∀ x t, (SO x).metric t = H.stageMetric x.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (FC i z.val)) →
       (∀ i, ∀ t ∈ Ico (C i) (H.time i.val.succ),
-        (SS i).base.metric t = localPullMetric (H.stageMetric i.val.castSucc t)
+        (SS i).metric t = localPullMetric (H.stageMetric i.val.castSucc t)
           (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ t ∈ Icc (H.time i.val.succ) (D i),
-        (SS i).base.metric t = localPullMetric (H.stageMetric i.val.succ t)
+        (SS i).metric t = localPullMetric (H.stageMetric i.val.succ t)
           (fun z : W i => FC i z.val) (hnew i)) →
       (∀ i, hi (jn i) < Real.sqrt (T - H.time i.val.succ) ∧
         Real.sqrt (T - H.time i.val.succ) < lo (jo i)) →
       (∀ i, ∀ r ∈ Icc (hi (jn i)) (lo (jo i)), T - r ^ 2 ∈ Ioo (C i) (D i)) →
-      (∀ x, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alphaO x)) →
-      (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alphaS i)) →
-      ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ alphaT →
-      (∀ x, IsLRegularizedGeodesicOn (SO x) T (alphaO x) (Icc (lo x) (hi x))) →
-      (∀ i, IsLRegularizedGeodesicOn (SS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i)))) →
-      IsLRegularizedGeodesicOn ST T alphaT (Icc (hi jf) v) →
+      (∀ x, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alphaO x)) →
+      (∀ i, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alphaS i)) →
+      ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ alphaT →
+      (∀ x, IsLRegularizedGeodesicOn (SO x) (DO x) T (alphaO x) (Icc (lo x) (hi x))) →
+      (∀ i, IsLRegularizedGeodesicOn (SS i) (DS i) T (alphaS i) (Icc (hi (jn i)) (lo (jo i)))) →
+      IsLRegularizedGeodesicOn ST DT T alphaT (Icc (hi jf) v) →
       (∀ x, ∀ r ∈ Icc (lo x) (hi x), alphaO x =ᶠ[𝓝 r] gamma x) →
       EqOn alphaT (gamma jf) (Icc (hi jf) v) →
       alphaT =ᶠ[𝓝 (hi jf)] gamma jf →
@@ -2338,7 +2048,7 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
         (Icc (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)))) →
       (∀ i, ((fun z : W i => z.val.val) ∘ alphaS i) =ᶠ[𝓝 (lo (jo i))] gamma (jo i)) →
       (∀ i, ((fun z : W i => FC i z.val) ∘ alphaS i) =ᶠ[𝓝 (hi (jn i))] gamma (jn i)) →
-      lVelocity (I := ThreeModel) alphaT v = 0 →
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) alphaT v = 0 →
       StrictMono s → 0 < s 0 →
     ∀ (_ : ∀ k, s (interleavedPieceEquiv N (.inl k)).castSucc = lo (j k))
       (_ : ∀ k, s (interleavedPieceEquiv N (.inl k)).succ = hi (j k))
@@ -2374,7 +2084,7 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
     ring
   have hOldHalf (i : E) (r : ℝ)
       (hr : r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i))) :
-      (SS i).base.metric (T - r ^ 2) =
+      (SS i).metric (T - r ^ 2) =
         localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
           (fun z : W i => z.val.val) (hold i) := by
     have hpr := hphysical i r ⟨((hstrict i).1.trans hr.1).le, hr.2.le⟩
@@ -2383,7 +2093,7 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
     exact hmetricOld i _ ⟨hpr.1.le, ht⟩
   have hNewHalf (i : E) (r : ℝ)
       (hr : r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ))) :
-      (SS i).base.metric (T - r ^ 2) =
+      (SS i).metric (T - r ^ 2) =
         localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
           (fun z : W i => FC i z.val) (hnew i) := by
     have hpr := hphysical i r ⟨hr.1.le, (hr.2.trans (hstrict i).2).le⟩
@@ -2403,19 +2113,19 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
       (hGermO (jn i) _ ⟨(hbounds (jn i)).2.1, le_rfl⟩)
       (hGermO (jo i) _ ⟨le_rfl, (hbounds (jo i)).2.1⟩)
   have hN (i : E) (x : J) (hx : x = jn i) (r : ℝ) (hr : r = hi (jn i)) :
-      ∃ F : PartialDiffeomorph ThreeModel ThreeModel (W i) (H.stage x.val).Carrier ∞,
+      ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W i) (H.stage x.val).Carrier ∞,
         EqOn (fun z : W i => cast (congrArg (fun x : J => (H.stage x.val).Carrier) hx.symm)
           (FC i z.val)) F F.source ∧
         (alphaO x) r ∈ F.symm.source ∧
         (F.symm : _ → _) ∘ (alphaO x) =ᶠ[𝓝 r] (alphaS i) ∧
-        (∀ y ∈ F.symm.source, ∀ V W : TangentSpace ThreeModel y,
-          ((SO x).base.metric (T - r ^ 2)).inner y V W =
-            ((SS i).base.metric (T - r ^ 2)).inner (F.symm y)
-              (mfderiv ThreeModel ThreeModel (F.symm : _ → _) y V)
-              (mfderiv ThreeModel ThreeModel (F.symm : _ → _) y W)) ∧
-        (mfderiv ThreeModel ThreeModel (F.symm : _ → _) ((alphaO x) r)
-          (lVelocity (I := ThreeModel) (alphaO x) r) : ThreeSpace) =
-            lVelocity (I := ThreeModel) (alphaS i) r ∧
+        (∀ y ∈ F.symm.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          ((SO x).metric (T - r ^ 2)).inner y V W =
+            ((SS i).metric (T - r ^ 2)).inner (F.symm y)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.symm : _ → _) y V)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.symm : _ → _) y W)) ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F.symm : _ → _) ((alphaO x) r)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaO x) r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaS i) r ∧
         (SO x).scalar (T - r ^ 2) ((alphaO x) r) =
           (SS i).scalar (T - r ^ 2) ((alphaS i) r) ∧
         lRegularizedLagrangian (SO x) T (alphaO x) r =
@@ -2424,19 +2134,19 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
     subst r
     exact ⟨Fn0 i, hEqN0 i, hgeomN0 i⟩
   have hO (i : E) (x : J) (hx : x = jo i) (r : ℝ) (hr : r = lo (jo i)) :
-      ∃ F : PartialDiffeomorph ThreeModel ThreeModel (W i) (H.stage x.val).Carrier ∞,
+      ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (W i) (H.stage x.val).Carrier ∞,
         EqOn (fun z : W i => cast (congrArg (fun x : J => (H.stage x.val).Carrier) hx.symm)
           z.val.val) F F.source ∧
         (alphaS i) r ∈ F.source ∧
         (F : _ → _) ∘ (alphaS i) =ᶠ[𝓝 r] (alphaO x) ∧
-        (∀ y ∈ F.source, ∀ V W : TangentSpace ThreeModel y,
-          ((SS i).base.metric (T - r ^ 2)).inner y V W =
-            ((SO x).base.metric (T - r ^ 2)).inner (F y)
-              (mfderiv ThreeModel ThreeModel (F : _ → _) y V)
-              (mfderiv ThreeModel ThreeModel (F : _ → _) y W)) ∧
-        (mfderiv ThreeModel ThreeModel (F : _ → _) ((alphaS i) r)
-          (lVelocity (I := ThreeModel) (alphaS i) r) : ThreeSpace) =
-            lVelocity (I := ThreeModel) (alphaO x) r ∧
+        (∀ y ∈ F.source, ∀ V W : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+          ((SS i).metric (T - r ^ 2)).inner y V W =
+            ((SO x).metric (T - r ^ 2)).inner (F y)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y V)
+              (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y W)) ∧
+        (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) ((alphaS i) r)
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaS i) r) : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alphaO x) r ∧
         (SS i).scalar (T - r ^ 2) ((alphaS i) r) =
           (SO x).scalar (T - r ^ 2) ((alphaO x) r) ∧
         lRegularizedLagrangian (SS i) T (alphaS i) r =
@@ -2465,7 +2175,7 @@ private theorem restriction_action_minimal_at_zero_pole_of_spatial_cost_minimum
     (hf : first ≤ i.castSucc) {B v : ℝ} (hv : 0 ≤ v)
     (hpast : H.time i.succ - v ^ 2 ∈ H.stageDomain first)
     (gamma : (j : H.StageInterval first i.succ) → ℝ → (H.stage j.val).Carrier)
-    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart (H.time i.succ) 0 j.val)
       (H.regularizedStageEnd (H.time i.succ) v j.val))
     (hgammaInt : ∀ j, IntervalIntegrable
@@ -2507,7 +2217,7 @@ private theorem restriction_action_minimal_at_zero_pole_of_spatial_cost_minimum
           (H.regularizedStageStart (H.time i.succ) 0 j.val)
           (H.regularizedStageEnd (H.time i.succ) v j.val)) ∧
     ∀ delta : (j : H.StageInterval first i.castSucc) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+      (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
         (H.regularizedStageStart (H.time i.succ) 0 j.val)
         (H.regularizedStageEnd (H.time i.succ) v j.val)) →
       (∀ j, IntervalIntegrable
@@ -2586,7 +2296,43 @@ private theorem restriction_action_minimal_at_zero_pole_of_spatial_cost_minimum
       filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
       exact hscalar j r hr (beta j r))] at hh
   have hreal := WithTop.coe_le_coe.mp hh
-  rwa [hfullEq, hsum] at hreal
+  let C : (PUnit → ℝ → ℝ × ℝ) → ℝ := fun f => (f () 0).1
+  let Cprefix : (PUnit → ℝ → ℝ × ℝ) → ℝ := fun f => (f () 0).2
+  let Csuffix : (PUnit → ℝ → ℝ × ℝ) → ℝ := fun f => (f () 0).1 - (f () 0).2
+  let gamma' : PUnit → ℝ → ℝ × ℝ := fun _ _ =>
+    ((∑ j : H.StageInterval first i.succ,
+      H.stageRegularizedAction j.val (H.time i.succ) (gamma j)
+        (H.regularizedStageStart (H.time i.succ) 0 j.val)
+        (H.regularizedStageEnd (H.time i.succ) v j.val)),
+     (∑ j : H.StageInterval first i.castSucc,
+      H.stageRegularizedAction j.val (H.time i.succ) (gammaOld j)
+        (H.regularizedStageStart (H.time i.succ) 0 j.val)
+        (H.regularizedStageEnd (H.time i.succ) v j.val)))
+  let delta' : PUnit → ℝ → ℝ × ℝ := fun _ _ =>
+    ((∑ j : H.StageInterval first i.succ,
+      H.stageRegularizedAction j.val (H.time i.succ) (beta j)
+        (H.regularizedStageStart (H.time i.succ) 0 j.val)
+        (H.regularizedStageEnd (H.time i.succ) v j.val)),
+     (∑ j : H.StageInterval first i.castSucc,
+      H.stageRegularizedAction j.val (H.time i.succ) (delta j)
+        (H.regularizedStageStart (H.time i.succ) 0 j.val)
+        (H.regularizedStageEnd (H.time i.succ) v j.val)))
+  have hgammaEq : C gamma' = Cprefix gamma' + Csuffix gamma' := by
+    simp only [C, Cprefix, Csuffix, gamma']
+    ring
+  have hdeltaEq : C delta' = Cprefix delta' + Csuffix delta' := by
+    simp only [C, Cprefix, Csuffix, delta']
+    ring
+  have hsuffix : Csuffix delta' = Csuffix gamma' := by
+    simp only [Csuffix, delta', gamma']
+    rw [hsum, hfullEq]
+    ring
+  have hmin : C gamma' ≤ C delta' := by
+    simpa only [C, gamma', delta'] using hreal
+  have hpref := DifferentialGeometry.prefix_le_of_additiveCost_le
+    (C := C) (Cprefix := Cprefix) (Csuffix := Csuffix)
+    (γ := gamma') (δ := delta') hgammaEq hdeltaEq hsuffix hmin
+  simpa only [Cprefix, gamma', delta'] using hpref
 
 private theorem exists_positive_regularized_stage_interval
     (H : ObservedHistory.{uPositiveStages})
@@ -2608,27 +2354,57 @@ private theorem exists_positive_regularized_stage_interval
         (0 < Real.sqrt (T - H.time i.succ) ↔ i.succ ≤ lastPos)) := by
   have hfirstT : H.time first < T :=
     hpast.1.trans_le (sub_le_self _ (sq_nonneg v))
-  obtain ⟨lastPos, hfirstPos, hposLast, hcharacter, hcases⟩ :
-      ∃ lastPos : Fin (H.eventCount + 1), first ≤ lastPos ∧ lastPos ≤ last ∧
-        (∀ j : Fin (H.eventCount + 1), j ≤ last →
-          (j ≤ lastPos ↔ H.time j < T)) ∧
-        (lastPos = last ∨ ∃ i : Fin H.eventCount,
-          last = i.succ ∧ lastPos = i.castSucc ∧ T = H.time last) := by
+  let t' : Fin (last.val + 1) → ℝ :=
+    fun i => H.time ⟨i.val, by omega⟩
+  have ht' : StrictMono t' := by
+    intro i j hij
+    exact H.time_strictMono (by change i.val < j.val; exact hij)
+  have h0T : t' 0 < T :=
+    (H.time_strictMono.monotone (Fin.zero_le first)).trans_lt hfirstT
+  obtain ⟨k, hk⟩ := DifferentialGeometry.FinInterval.exists_prefix_lt (m := last.val) ht' h0T
+  let lastPos : Fin (H.eventCount + 1) :=
+    ⟨k.val, by have hklt := k.isLt; have hl := last.isLt; omega⟩
+  have hposLast : lastPos ≤ last := by
+    change lastPos.val ≤ last.val
+    have hklt := k.isLt
+    dsimp only [lastPos]
+    omega
+  let first' : Fin (last.val + 1) := ⟨first.val, by omega⟩
+  have hfirst' : t' first' < T := by
+    simpa [t', first'] using hfirstT
+  have hfirstPos : first ≤ lastPos := by
+    change first.val ≤ lastPos.val
+    exact (hk first').mpr hfirst'
+  have hcharacter : ∀ j : Fin (H.eventCount + 1), j ≤ last →
+      (j ≤ lastPos ↔ H.time j < T) := by
+    intro j hj
+    let j' : Fin (last.val + 1) := ⟨j.val, by have hjv : j.val ≤ last.val := hj; omega⟩
+    have h := hk j'
+    change j.val ≤ lastPos.val ↔ H.time j < T
+    have htime : t' j' = H.time j := rfl
+    rw [← htime]
+    exact h
+  have hcases : lastPos = last ∨ ∃ i : Fin H.eventCount,
+      last = i.succ ∧ lastPos = i.castSucc ∧ T = H.time last := by
     by_cases hpole : T = H.time last
     · have hfirstLast : first < last :=
         H.time_strictMono.lt_iff_lt.mp (hfirstT.trans_eq hpole)
       cases last using Fin.cases with
       | zero => exact False.elim ((not_lt_of_ge (Fin.zero_le first)) hfirstLast)
       | succ i =>
-        refine ⟨i.castSucc, Fin.le_castSucc_iff.mpr hfirstLast, i.castSucc_le_succ, ?_,
-          Or.inr ⟨i, rfl, rfl, hpole⟩⟩
-        intro j _
-        rw [hpole, H.time_strictMono.lt_iff_lt]
-        exact Fin.le_castSucc_iff
+        have hnot : ¬H.time i.succ < T := by
+          rw [← hpole]
+          exact lt_irrefl _
+        have hne : lastPos ≠ i.succ := by
+          intro heq
+          exact hnot ((hcharacter i.succ le_rfl).mp (by rw [heq]))
+        have hlt : lastPos < i.succ := lt_of_le_of_ne hposLast hne
+        have hleCast : lastPos ≤ i.castSucc := Fin.le_castSucc_iff.mpr hlt
+        refine Or.inr ⟨i, rfl, le_antisymm hleCast ?_, hpole⟩
+        exact (hcharacter i.castSucc i.castSucc_le_succ).mpr
+          (by simpa only [hpole] using H.time_strictMono i.castSucc_lt_succ)
     · have hlastT : H.time last < T := lt_of_le_of_ne hupper.1 (Ne.symm hpole)
-      refine ⟨last, hle, le_rfl, ?_, Or.inl rfl⟩
-      intro j hj
-      exact iff_of_true hj ((H.time_strictMono.monotone hj).trans_lt hlastT)
+      exact Or.inl (le_antisymm hposLast ((hcharacter last le_rfl).mpr hlastT))
   have hposT : H.time lastPos < T := (hcharacter lastPos hposLast).mp le_rfl
   have hlastStart : H.regularizedStageStart T 0 last = 0 :=
     H.regularizedStageStart_eq_of_mem_Icc (show (0 : ℝ) ≤ 0 from le_rfl)
@@ -2690,7 +2466,7 @@ private theorem exists_positive_prefix_action_minimum_of_spatial_minimum
     (hupper : T ∈ Icc (H.time last) (H.stageEndTime last))
     (hpast : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+    (hAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hInt : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
@@ -2720,7 +2496,7 @@ private theorem exists_positive_prefix_action_minimum_of_spatial_minimum
       let gammaCut : (j : H.StageInterval first cut) → ℝ → (H.stage j.val).Carrier :=
         fun j => gamma ⟨j.val, j.property.1, j.property.2.trans hcl⟩;
       ∀ delta : (j : H.StageInterval first cut) → ℝ → (H.stage j.val).Carrier,
-        (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (delta j)
+        (∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (delta j)
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
         (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (delta j)) volume
           (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
@@ -2800,7 +2576,7 @@ private theorem exists_smooth_terminal_stage_piece
       ∀ r ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ x : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - r ^ 2)) x)
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hgammaInt : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
@@ -2813,11 +2589,11 @@ private theorem exists_smooth_terminal_stage_piece
     (hmin : H.regularizedExtendedAction first last T B 0 v gamma =
       H.regularizedCost first last hle T B 0 v
         (gamma ⟨last, hle, le_rfl⟩ 0) (gamma ⟨first, le_rfl, hle⟩ v))
-    (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel 1 (gamma ⟨first, le_rfl, hle⟩) v) :
-    ∃ (D : RealTimeInterval)
-      (S : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) D),
-      IsSolutionOn S ∧
-      (∀ t, S.base.metric t = H.stageMetric first t) ∧
+    (hC1 : ContMDiffAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma ⟨first, le_rfl, hle⟩) v) :
+    ∃ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier)),
+      IsSolutionOn S D ∧
+      (∀ t, S.metric t = H.stageMetric first t) ∧
       (∀ (eta : ℝ → (H.stage first).Carrier) (r : ℝ),
         H.stageRegularizedLagrangian first T eta r = lRegularizedLagrangian S T eta r) ∧
       (∀ (eta : ℝ → (H.stage first).Carrier) (c d : ℝ),
@@ -2830,13 +2606,13 @@ private theorem exists_smooth_terminal_stage_piece
         lo < b ∧ v < hi ∧
         (∀ r ∈ Ioo lo hi, T - r ^ 2 ∈ D.regular) ∧
         ∃ beta : ℝ → (H.stage first).Carrier,
-          ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ beta ∧
-          IsLRegularizedGeodesicOn S T beta (Icc b v) ∧
+          ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ beta ∧
+          IsLRegularizedGeodesicOn S D T beta (Icc b v) ∧
           EqOn beta (gamma ⟨first, le_rfl, hle⟩) (Icc b v) ∧
           beta =ᶠ[𝓝 b] gamma ⟨first, le_rfl, hle⟩ ∧
           beta v = gamma ⟨first, le_rfl, hle⟩ v ∧
-          lVelocity (I := ThreeModel) beta v =
-            lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v ∧
+          DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta v =
+            DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v ∧
           lRegularizedAction S T beta b v =
             H.stageRegularizedAction first T (gamma ⟨first, le_rfl, hle⟩) b v := by
   have hpastD := H.mem_stageDomain_of_mem_Ioo hpast
@@ -2853,14 +2629,14 @@ private theorem exists_smooth_terminal_stage_piece
     simpa only [regularizedStageStart, zero_pow two_ne_zero, sub_zero,
       Real.sqrt_sq_eq_abs, abs_of_pos hv] using hs
   obtain ⟨D, S, hS, hmetric, hlag, hregv, hgeo⟩ :
-      ∃ (D : RealTimeInterval)
-        (S : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) D),
-        IsSolutionOn S ∧
-        (∀ t, S.base.metric t = H.stageMetric first t) ∧
+      ∃ (D : Analysis.TimeInterval.RealTimeInterval)
+        (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier)),
+        IsSolutionOn S D ∧
+        (∀ t, S.metric t = H.stageMetric first t) ∧
         (∀ (eta : ℝ → (H.stage first).Carrier) (r : ℝ),
           H.stageRegularizedLagrangian first T eta r = lRegularizedLagrangian S T eta r) ∧
         T - v ^ 2 ∈ D.regular ∧
-        IsLRegularizedGeodesicOn S T (gamma ⟨first, le_rfl, hle⟩)
+        IsLRegularizedGeodesicOn S D T (gamma ⟨first, le_rfl, hle⟩)
           (Ioo (H.regularizedStageStart T 0 first) (H.regularizedStageEnd T v first)) := by
     cases first using Fin.lastCases with
     | last =>
@@ -2872,9 +2648,9 @@ private theorem exists_smooth_terminal_stage_piece
         H.stageRegularizedLagrangian_last hfinal T, ?_, ?_⟩
       · intro t
         simp only [stageMetric, Fin.lastCases_last, dite_eq_left hfinal]
-      · simpa only [RealTimeInterval.closed, RealTimeInterval.regular,
+      · simpa only [Analysis.TimeInterval.RealTimeInterval.closed, Analysis.TimeInterval.RealTimeInterval.regular,
           H.stageEndTime_last] using hpast
-      · exact H.regularizedGeodesicOn_final_stage_of_regularizedExtendedAction_eq_regularizedCost
+      · exact H.regularizedGeodesicOn_stage_of_regularizedExtendedAction_eq_regularizedCost
           (Fin.last H.eventCount) hfinal le_rfl hv.le
           (by simpa only [H.stageEndTime_last] using hupper0) hpastD hscalar gamma
           hgammaAC hgammaInt (fun i hf => hgammaNodes i hf (Fin.le_last _)) hmin
@@ -2883,7 +2659,7 @@ private theorem exists_smooth_terminal_stage_piece
         H.stageRegularizedLagrangian_castSucc i T, ?_, ?_⟩
       · intro t
         simp only [stageMetric, Fin.lastCases_castSucc]
-      · simpa only [RealTimeInterval.closedOpen, RealTimeInterval.regular,
+      · simpa only [Analysis.TimeInterval.RealTimeInterval.closedOpen, Analysis.TimeInterval.RealTimeInterval.regular,
           H.stageEndTime_castSucc] using hpast
       · exact H.regularizedGeodesicOn_incoming_stage_of_regularizedExtendedAction_eq_regularizedCost
           i.castSucc last hle le_rfl hv.le hupper0 hpastD hscalar gamma hgammaAC hgammaInt
@@ -2894,7 +2670,7 @@ private theorem exists_smooth_terminal_stage_piece
     exact intervalIntegral.integral_congr (fun r _ => hlag eta r)
   rw [hend] at hgeo
   obtain ⟨cTail, hcTail, U, hU, hsub, xi, hxi, hxiGeo, hxiEq, hxiVel⟩ :=
-    exists_lRegularizedGeodesic_smooth_tail_on_Ioo_of_contMDiffAt_one
+    exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
       S hS T hstartV hC1 hregv hgeo
   let m := (H.regularizedStageStart T 0 first + H.regularizedStageEnd T v first) / 2
   have hmV : m < v := by dsimp only [m]; rw [hend]; linarith
@@ -2911,13 +2687,13 @@ private theorem exists_smooth_terminal_stage_piece
     intro t ht
     apply hsub
     exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  have htranslated : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (fun t => xi (b + t)) V :=
+  have htranslated : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun t => xi (b + t)) V :=
     hxi.comp (contMDiff_const.add contMDiff_id).contMDiffOn (fun _ ht => ht)
   obtain ⟨eta, heta, hetaEq⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_global_smooth_curve_eq_near_interval
       (sub_nonneg.mpr hbV.le) hV hseg htranslated
   let beta : ℝ → (H.stage first).Carrier := fun t => eta (t - b)
-  have hbeta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ beta :=
+  have hbeta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ beta :=
     heta.comp (contMDiff_id.sub contMDiff_const)
   have hbetaXi (r : ℝ) (hr : r ∈ Icc b v) : beta =ᶠ[𝓝 r] xi := by
     have heq := (hetaEq (r - b) ⟨by linarith [hr.1], by linarith [hr.2]⟩).comp_tendsto
@@ -2925,19 +2701,19 @@ private theorem exists_smooth_terminal_stage_piece
     filter_upwards [heq] with t ht
     change eta (t - b) = xi (b + (t - b)) at ht
     simpa only [beta, show b + (t - b) = t by ring] using ht
-  have hxiGeoClosed : IsLRegularizedGeodesicOn S T xi (Icc b v) :=
+  have hxiGeoClosed : IsLRegularizedGeodesicOn S D T xi (Icc b v) :=
     fun r hr => hxiGeo r (hsub ⟨hcTailb.le.trans hr.1, hr.2⟩)
-  have hbetaGeo : IsLRegularizedGeodesicOn S T beta (Icc b v) :=
+  have hbetaGeo : IsLRegularizedGeodesicOn S D T beta (Icc b v) :=
     hxiGeoClosed.congr_of_eventuallyEq hbetaXi
   have hbetaEq : EqOn beta (gamma ⟨first, le_rfl, hle⟩) (Icc b v) :=
     fun r hr => (hbetaXi r hr).self_of_nhds.trans (hxiEq ⟨hcTailb.le.trans hr.1, hr.2⟩)
   have hxiGerm : xi =ᶠ[𝓝 b] gamma ⟨first, le_rfl, hle⟩ := by
     filter_upwards [Ioo_mem_nhds hcTailb hbV] with r hr
     exact hxiEq (Ioo_subset_Icc_self hr)
-  have hvel : lVelocity (I := ThreeModel) beta v =
-      lVelocity (I := ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v := by
-    have hm := (hbetaXi v ⟨hbV.le, le_rfl⟩).mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
-    have hbx : lVelocity (I := ThreeModel) beta v = lVelocity (I := ThreeModel) xi v := by
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta v =
+      DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma ⟨first, le_rfl, hle⟩) v := by
+    have hm := (hbetaXi v ⟨hbV.le, le_rfl⟩).mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    have hbx : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta v = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) xi v := by
       exact congrArg (fun A => A (1 : ℝ)) hm
     exact hbx.trans hxiVel
   obtain ⟨epsilon, hepsilon, hepsilonU⟩ :=
@@ -3106,7 +2882,7 @@ private theorem exists_positive_prefix_survivor_collars
       ∀ r ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ x : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - r ^ 2)) x)
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hgammaInt : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
@@ -3137,31 +2913,30 @@ private theorem exists_positive_prefix_survivor_collars
     ∃ (C D : E → ℝ) (hCs : ∀ i, C i < H.time i.val.succ)
       (hsD : ∀ i, H.time i.val.succ < D i)
       (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (F : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i)
-        (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le))
-      (hlocalOld : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hlocalNew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
+      (S : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (hlocalOld : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hlocalNew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => F i z.val))
       (c0 d0 : E → ℝ) (eta : (i : E) → ℝ → W i),
       (∀ i, 0 < Real.sqrt (T - H.time i.val.succ) ∧
         Real.sqrt (T - H.time i.val.succ) < v ∧
         H.time i.val.castSucc < C i ∧ D i < H.stageEndTime i.val.succ ∧
-        (F i).source = W i ∧ IsSolutionOn (S i) ∧
+        (F i).source = W i ∧ IsSolutionOn (S i) (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) ∧
         (∀ z : W i, (H.event i.val).RegularCrossing z.val.val (F i z.val)) ∧
-        (∀ t ∈ Ico (C i) (H.time i.val.succ), (S i).base.metric t =
+        (∀ t ∈ Ico (C i) (H.time i.val.succ), (S i).metric t =
           localPullMetric (H.stageMetric i.val.castSucc t) (fun z : W i => z.val.val) (hlocalOld i)) ∧
-        (∀ t ∈ Icc (H.time i.val.succ) (D i), (S i).base.metric t =
+        (∀ t ∈ Icc (H.time i.val.succ) (D i), (S i).metric t =
           localPullMetric (H.stageMetric i.val.succ t) (fun z : W i => F i z.val) (hlocalNew i)) ∧
-        (S i).base.metric (H.time i.val.succ) = (H.event i.val).terminal.metric.restrictOpen (W i) ∧
+        (S i).metric (H.time i.val.succ) = (H.event i.val).terminal.metric.restrictOpen (W i) ∧
         0 < c0 i ∧ c0 i < Real.sqrt (T - H.time i.val.succ) ∧
         Real.sqrt (T - H.time i.val.succ) < d0 i ∧ d0 i < v ∧
         H.regularizedStageStart T 0 i.val.succ < c0 i ∧
         d0 i < H.regularizedStageEnd T v i.val.castSucc ∧
         (∀ r ∈ Icc (c0 i) (d0 i), T - r ^ 2 ∈ Ioo (C i) (D i)) ∧
-        Manifold.absolutelyContinuousOnInterval ThreeModel (eta i) (c0 i) (d0 i) ∧
-        ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (eta i) (Icc (c0 i) (d0 i)) ∧
-        IsLRegularizedGeodesicOn (S i) T (eta i) (Ioo (c0 i) (d0 i)) ∧
+        Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (eta i) (c0 i) (d0 i) ∧
+        ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (eta i) (Icc (c0 i) (d0 i)) ∧
+        IsLRegularizedGeodesicOn (S i) (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (eta i) (Ioo (c0 i) (d0 i)) ∧
         EqOn ((fun z : W i => F i z.val) ∘ eta i) (gamma (jn i))
           (Icc (c0 i) (Real.sqrt (T - H.time i.val.succ))) ∧
         EqOn ((fun z : W i => z.val.val) ∘ eta i) (gamma (jo i))
@@ -3252,17 +3027,8 @@ private theorem action_scalar_bound_of_finite_weighted_action_bounds
       (∑ i, ∫ t in max a (l i)..r i, (1 - a ^ 2 / t ^ 2) * L i t) +
         2 * v * R * (v - a) ^ 2 ≤ 2 * n * (v - a)) :
     (∑ i, ∫ t in l i..r i, L i t) + 2 * v ^ 3 * R ≤ 2 * n * v := by
-  have hsum := tendsto_finsetSum Finset.univ
-    (fun i _ => intervalIntegral.tendsto_integral_one_sub_sq_div_sq_mul (hl i) (hlr i) (hL i))
-  have hid : Tendsto (fun a : ℝ => a) (𝓝[>] (0 : ℝ)) (𝓝 (0 : ℝ)) :=
-    tendsto_id.mono_left nhdsWithin_le_nhds
-  have hden : Tendsto (fun a : ℝ => v - a) (𝓝[>] (0 : ℝ)) (𝓝 v) := by
-    simpa only [sub_zero] using tendsto_const_nhds.sub hid
-  have hleft := hsum.add ((hden.pow 2).const_mul (2 * v * R))
-  have hright := hden.const_mul (2 * n)
-  have h := le_of_tendsto_of_tendsto hleft hright hbound
-  have heq : (2 * v * R) * v ^ 2 = 2 * v ^ 3 * R := by ring
-  simpa only [heq] using h
+  exact DifferentialGeometry.Analysis.Integration.intervalIntegral.sum_integral_le_of_weighted_bound
+    L l r hl hlr hL hbound
 
 private theorem regularizedStageStart_eq_max_zero
     (H : ObservedHistory) (T : ℝ) {a : ℝ} (ha : 0 ≤ a)
@@ -3371,79 +3137,7 @@ private theorem exists_reverse_stage_event_equivs
       (∀ F : H.StageInterval first last → ℝ, (∑ x, F x) = ∑ k, F (j k)) ∧
       (∀ F : E → ℝ, (∑ x, F x) = ∑ k, F (e k)) := by
   intro N E
-  have hfl : first.val ≤ last.val := hle
-  let j : Fin (N + 1) ≃ H.StageInterval first last :=
-    { toFun := fun k => ⟨⟨last.val - k.val, by omega⟩, by
-        have hk := k.isLt
-        change first.val ≤ last.val - k.val ∧ last.val - k.val ≤ last.val
-        dsimp only [N] at hk
-        omega⟩
-      invFun := fun x => ⟨last.val - x.val.val, by
-        have hl := x.property.1
-        have hr := x.property.2
-        dsimp only [N]
-        omega⟩
-      left_inv := fun k => by
-        apply Fin.ext
-        change last.val - (last.val - k.val) = k.val
-        have hk := k.isLt
-        dsimp only [N] at hk
-        omega
-      right_inv := fun x => by
-        apply Subtype.ext
-        apply Fin.ext
-        change last.val - (last.val - x.val.val) = x.val.val
-        have hx := x.property.2
-        omega }
-  let e : Fin N ≃ E :=
-    { toFun := fun k => ⟨⟨last.val - (k.val + 1), by
-        have hk := k.isLt
-        have hl := last.isLt
-        dsimp only [N] at hk
-        omega⟩, by
-        have hk := k.isLt
-        change first.val ≤ last.val - (k.val + 1) ∧ last.val - (k.val + 1) + 1 ≤ last.val
-        dsimp only [N] at hk
-        omega⟩
-      invFun := fun i => ⟨last.val - (i.val.val + 1), by
-        have hf := i.property.1
-        have hl := i.property.2
-        change first.val ≤ i.val.val at hf
-        change i.val.val + 1 ≤ last.val at hl
-        dsimp only [N]
-        omega⟩
-      left_inv := fun k => by
-        apply Fin.ext
-        change last.val - (last.val - (k.val + 1) + 1) = k.val
-        have hk := k.isLt
-        dsimp only [N] at hk
-        omega
-      right_inv := fun i => by
-        apply Subtype.ext
-        apply Fin.ext
-        change last.val - (last.val - (i.val.val + 1) + 1) = i.val.val
-        have hl := i.property.2
-        change i.val.val + 1 ≤ last.val at hl
-        omega }
-  refine ⟨j, e, fun _ => rfl, fun _ => rfl, ?_, ?_, ?_, ?_, ?_⟩
-  · apply Fin.ext
-    change last.val - 0 = last.val
-    omega
-  · apply Fin.ext
-    change last.val - N = first.val
-    dsimp only [N]
-    omega
-  · intro k
-    have hk := k.isLt
-    dsimp only [N] at hk
-    constructor <;> apply Fin.ext
-    · change last.val - (k.val + 1) + 1 = last.val - k.val
-      omega
-    · rfl
-  · intro F
-    exact (j.sum_comp F).symm
-  · intro F
-    exact (e.sum_comp F).symm
+  exact DifferentialGeometry.exists_reverse_fin_interval_equivs first last hle
 
 private theorem exists_strict_collar_endpoint_list
     {N : ℕ} (a b v : ℝ) (c d : Fin N → ℝ)
@@ -3456,75 +3150,7 @@ private theorem exists_strict_collar_endpoint_list
       (∀ k : Fin N,
         s ⟨2 * k.val + 1, by omega⟩ = c k ∧
         s ⟨2 * k.val + 2, by omega⟩ = d k) := by
-  let s (i : Fin (2 * N + 3)) : ℝ :=
-    if hzero : i.val = 0 then a else
-    if hmid : i.val < 2 * N + 1 then
-      if hodd : i.val % 2 = 1 then c ⟨i.val / 2, by omega⟩
-      else d ⟨i.val / 2 - 1, by omega⟩
-    else if i.val = 2 * N + 1 then b else v
-  have hs0 : s 0 = a := by simp [s]
-  have hsv : s (Fin.last (2 * N + 2)) = v := by
-    simp only [s, Fin.val_last, dite_eq_right (by omega : 2 * N + 2 ≠ 0),
-      dite_eq_right (by omega : ¬2 * N + 2 < 2 * N + 1),
-      ite_eq_right (by omega : 2 * N + 2 ≠ 2 * N + 1)]
-  have hsb : s ⟨2 * N + 1, by omega⟩ = b := by
-    simp [s]
-  have hsc (k : Fin N) : s ⟨2 * k.val + 1, by omega⟩ = c k := by
-    have hk := k.isLt
-    simp only [s, dite_eq_right (by omega : 2 * k.val + 1 ≠ 0),
-      dite_eq_left (by omega : 2 * k.val + 1 < 2 * N + 1),
-      dite_eq_left (by omega : (2 * k.val + 1) % 2 = 1)]
-    congr 1
-    apply Fin.ext
-    dsimp only
-    omega
-  have hsd (k : Fin N) : s ⟨2 * k.val + 2, by omega⟩ = d k := by
-    have hk := k.isLt
-    simp only [s, dite_eq_right (by omega : 2 * k.val + 2 ≠ 0),
-      dite_eq_left (by omega : 2 * k.val + 2 < 2 * N + 1),
-      dite_eq_right (by omega : ¬(2 * k.val + 2) % 2 = 1)]
-    congr 1
-    apply Fin.ext
-    dsimp only
-    omega
-  refine ⟨s, ?_, hs0, hsv, hsb, fun k => ⟨hsc k, hsd k⟩⟩
-  apply Fin.strictMono_iff_lt_succ.mpr
-  intro i
-  have hi := i.isLt
-  by_cases hi0 : i.val = 0
-  · have hzero : i.castSucc = 0 := Fin.ext hi0
-    rw [hzero, hs0]
-    by_cases hN : N = 0
-    · have his : i.succ = ⟨2 * N + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; omega)
-      rw [his, hsb]
-      exact hab
-    · let k : Fin N := ⟨0, by omega⟩
-      have his : i.succ = ⟨2 * k.val + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k]; omega)
-      rw [his, hsc]
-      exact hac k
-  · by_cases hilast : i.val = 2 * N + 1
-    · have hic : i.castSucc = ⟨2 * N + 1, by omega⟩ := Fin.ext hilast
-      have his : i.succ = Fin.last (2 * N + 2) := Fin.ext (by simpa only [Fin.val_succ, Fin.val_last] using congrArg (fun n => n + 1) hilast)
-      rw [hic, his, hsb, hsv]
-      exact hbv
-    · have himid : i.val < 2 * N + 1 := by omega
-      by_cases hodd : i.val % 2 = 1
-      · let k : Fin N := ⟨i.val / 2, by omega⟩
-        have hic : i.castSucc = ⟨2 * k.val + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_castSucc]; dsimp only [k]; omega)
-        have his : i.succ = ⟨2 * k.val + 2, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k]; omega)
-        rw [hic, his, hsc, hsd]
-        exact hcd k
-      · let k : Fin N := ⟨i.val / 2 - 1, by omega⟩
-        have hic : i.castSucc = ⟨2 * k.val + 2, by omega⟩ := Fin.ext (by simp only [Fin.val_castSucc]; dsimp only [k]; omega)
-        rw [hic, hsd]
-        by_cases hk : k.val + 1 < N
-        · let l : Fin N := ⟨k.val + 1, hk⟩
-          have his : i.succ = ⟨2 * l.val + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k, l]; omega)
-          rw [his, hsc]
-          exact hsep k l (by change k.val < k.val + 1; omega)
-        · have his : i.succ = ⟨2 * N + 1, by omega⟩ := Fin.ext (by simp only [Fin.val_succ]; dsimp only [k] at hk; omega)
-          rw [his, hsb]
-          exact hdb k
+  exact DifferentialGeometry.exists_strictMono_fin_interleaving hab hbv hac hcd hsep hdb
 
 private theorem exists_ordered_positive_stage_pieces
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -3781,7 +3407,7 @@ private theorem exists_global_smooth_stage_representative_of_regularizedExtended
       ∀ t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
       ∀ x : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - t ^ 2)) x)
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))
     (hgammaInt : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
       (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))
@@ -3797,30 +3423,30 @@ private theorem exists_global_smooth_stage_representative_of_regularizedExtended
     (j : H.StageInterval first last) {a b : ℝ} (hab : a ≤ b)
     (hleft : H.regularizedStageStart T u j.val < a)
     (hright : b < H.regularizedStageEnd T v j.val) :
-    ∃ (D : RealTimeInterval)
-      (S : SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) D),
-      IsSolutionOn S ∧
-      (∀ t, S.base.metric t = H.stageMetric j.val t) ∧
+    ∃ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier)),
+      IsSolutionOn S D ∧
+      (∀ t, S.metric t = H.stageMetric j.val t) ∧
       (∀ (eta : ℝ → (H.stage j.val).Carrier) (r : ℝ),
         H.stageRegularizedLagrangian j.val T eta r = lRegularizedLagrangian S T eta r) ∧
       (∀ (eta : ℝ → (H.stage j.val).Carrier) (c d : ℝ),
         H.stageRegularizedAction j.val T eta c d = lRegularizedAction S T eta c d) ∧
       (∀ r ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val),
         T - r ^ 2 ∈ D.regular) ∧
-      ∃ beta : ℝ → (H.stage j.val).Carrier, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ beta ∧
+      ∃ beta : ℝ → (H.stage j.val).Carrier, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ beta ∧
         (∀ r ∈ Icc a b, beta =ᶠ[𝓝 r] gamma j) ∧
-        IsLRegularizedGeodesicOn S T beta (Icc a b) ∧
+        IsLRegularizedGeodesicOn S D T beta (Icc a b) ∧
         lRegularizedAction S T beta a b = H.stageRegularizedAction j.val T (gamma j) a b := by
   have hsub : Icc a b ⊆ Ioo (H.regularizedStageStart T u j.val)
       (H.regularizedStageEnd T v j.val) :=
     fun _ hr => ⟨hleft.trans_le hr.1, hr.2.trans_lt hright⟩
-  have hflow : ∃ (D : RealTimeInterval)
-      (S : SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) D),
-      IsSolutionOn S ∧
-      (∀ t, S.base.metric t = H.stageMetric j.val t) ∧
+  have hflow : ∃ (D : Analysis.TimeInterval.RealTimeInterval)
+      (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier)),
+      IsSolutionOn S D ∧
+      (∀ t, S.metric t = H.stageMetric j.val t) ∧
       (∀ (eta : ℝ → (H.stage j.val).Carrier) (r : ℝ),
         H.stageRegularizedLagrangian j.val T eta r = lRegularizedLagrangian S T eta r) ∧
-      IsLRegularizedGeodesicOn S T (gamma j)
+      IsLRegularizedGeodesicOn S D T (gamma j)
         (Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) := by
     rcases j with ⟨k, hk⟩
     cases k using Fin.lastCases with
@@ -3836,7 +3462,7 @@ private theorem exists_global_smooth_stage_representative_of_regularizedExtended
         H.stageRegularizedLagrangian_last hfinal T, ?_⟩
       · intro t
         simp only [stageMetric, Fin.lastCases_last, dite_eq_left hfinal]
-      · exact H.regularizedGeodesicOn_final_stage_of_regularizedExtendedAction_eq_regularizedCost
+      · exact H.regularizedGeodesicOn_stage_of_regularizedExtendedAction_eq_regularizedCost
           first hfinal hu huv (by simpa only [H.stageEndTime_last] using hupper)
           hpast hscalar gamma hgammaAC hgammaInt (fun i hf => hgammaNodes i hf (Fin.le_last _)) hmin
     | cast i =>
@@ -3859,7 +3485,7 @@ private theorem exists_global_smooth_stage_representative_of_regularizedExtended
   let U := (fun t : ℝ => a + t) ⁻¹'
     Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)
   have hU : IsOpen U := isOpen_Ioo.preimage (continuous_const.add continuous_id)
-  have hLU : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (fun t => gamma j (a + t)) U :=
+  have hLU : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun t => gamma j (a + t)) U :=
     hsmooth.comp (contMDiff_const.add contMDiff_id).contMDiffOn (fun _ ht => ht)
   have hseg : Icc (0 : ℝ) (b - a) ⊆ U := by
     intro t ht
@@ -3868,7 +3494,7 @@ private theorem exists_global_smooth_stage_representative_of_regularizedExtended
     DifferentialGeometry.Topology.Manifold.exists_global_smooth_curve_eq_near_interval
       (sub_nonneg.mpr hab) hU hseg hLU
   let beta : ℝ → (H.stage j.val).Carrier := fun t => eta (t - a)
-  have hbeta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ beta :=
+  have hbeta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ beta :=
     heta.comp (contMDiff_id.sub contMDiff_const)
   have hbetaEq (r : ℝ) (hr : r ∈ Icc a b) : beta =ᶠ[𝓝 r] gamma j := by
     have heq := (hgerm (r - a) ⟨by linarith [hr.1], by linarith [hr.2]⟩).comp_tendsto
@@ -3876,7 +3502,7 @@ private theorem exists_global_smooth_stage_representative_of_regularizedExtended
     filter_upwards [heq] with t ht
     have hsum : a + (t - a) = t := by ring
     simpa only [beta, Function.comp_apply, Pi.sub_apply, id_eq, hsum] using ht
-  have hgeoAB : IsLRegularizedGeodesicOn S T (gamma j) (Icc a b) :=
+  have hgeoAB : IsLRegularizedGeodesicOn S D T (gamma j) (Icc a b) :=
     fun r hr => hgeo r (hsub hr)
   refine ⟨D, S, hS, hmetric, hlag, haction, hclock, beta, hbeta, hbetaEq,
     hgeoAB.congr_of_eventuallyEq hbetaEq, ?_⟩
@@ -3890,18 +3516,18 @@ private theorem survivor_lift_weighted_action_on_shrunk_collar
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
-    {C D T c0 d0 c d : ℝ} (hCs : C < H.time i.succ) (hsD : H.time i.succ < D)
+    {C D T c0 d0 c d : ℝ}
     (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
-    (F : PartialDiffeomorph ThreeModel ThreeModel
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-    (S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closed C D (hCs.trans hsD).le))
-    (hlocalOld : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
-    (hlocalNew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val))
-    (hmetricOld : ∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W))
+    (hlocalOld : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W => z.val.val))
+    (hlocalNew : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W => F z.val))
+    (hmetricOld : ∀ t ∈ Ico C (H.time i.succ), S.metric t =
       localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hlocalOld)
-    (hmetricNew : ∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
+    (hmetricNew : ∀ t ∈ Icc (H.time i.succ) D, S.metric t =
       localPullMetric (H.stageMetric i.succ t) (fun z : W => F z.val) hlocalNew)
-    (eta : ℝ → W) (hAC : Manifold.absolutelyContinuousOnInterval ThreeModel eta c0 d0)
+    (eta : ℝ → W) (hAC : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel eta c0 d0)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T eta) volume c0 d0)
     (hnew : EqOn ((fun z : W => F z.val) ∘ eta)
       (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩)
@@ -3943,11 +3569,11 @@ private theorem survivor_lift_weighted_action_on_shrunk_collar
       simpa only [uIcc_of_le hlr, uIcc_of_le h0] using
         Icc_subset_Icc (hc0.le.trans hcl) (hrd.trans hd0.le))
   have htransfer (j : Fin (H.eventCount + 1))
-      (f : W → (H.stage j).Carrier) (hlocal : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
+      (f : W → (H.stage j).Carrier) (hlocal : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f)
       (alpha : ℝ → (H.stage j).Carrier) {l r : ℝ}
       (hlr : l ≤ r) (hcl : c ≤ l) (hrd : r ≤ d)
       (hproj : EqOn (f ∘ eta) alpha (Ioo l r))
-      (hmet : ∀ q ∈ Ioo l r, S.base.metric (T - q ^ 2) =
+      (hmet : ∀ q ∈ Ioo l r, S.metric (T - q ^ 2) =
         localPullMetric (H.stageMetric j (T - q ^ 2)) f hlocal) :
       lRegularizedLagrangian S T eta =ᵐ[volume.restrict (Ι l r)]
         H.stageRegularizedLagrangian j T alpha := by
@@ -3964,8 +3590,8 @@ private theorem survivor_lift_weighted_action_on_shrunk_collar
     have hlag := H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j S f hlocal T
       hqdiff (hmet q hq)
     rw [← hlag]
-    have hv := heq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
-    unfold stageRegularizedLagrangian lVelocity
+    have hv := heq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel)
+    unfold stageRegularizedLagrangian DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hv, heq.self_of_nhds]
     rfl
   have hleft := htransfer i.succ (fun z : W => F z.val) hlocalNew
@@ -4007,19 +3633,19 @@ private theorem exists_smooth_survivor_piece
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
     {C D T c0 d0 c d : ℝ} (hCs : C < H.time i.succ) (hsD : H.time i.succ < D)
     (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
-    (F : PartialDiffeomorph ThreeModel ThreeModel
+    (F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
-    (S : SolutionOn (I := ThreeModel) (M := W) (RealTimeInterval.closed C D (hCs.trans hsD).le))
-    (hS : IsSolutionOn S)
-    (hlocalOld : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => z.val.val))
-    (hlocalNew : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W => F z.val))
-    (hmetricOld : ∀ t ∈ Ico C (H.time i.succ), S.base.metric t =
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W))
+    (hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le))
+    (hlocalOld : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W => z.val.val))
+    (hlocalNew : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W => F z.val))
+    (hmetricOld : ∀ t ∈ Ico C (H.time i.succ), S.metric t =
       localPullMetric (H.stageMetric i.castSucc t) (fun z : W => z.val.val) hlocalOld)
-    (hmetricNew : ∀ t ∈ Icc (H.time i.succ) D, S.base.metric t =
+    (hmetricNew : ∀ t ∈ Icc (H.time i.succ) D, S.metric t =
       localPullMetric (H.stageMetric i.succ t) (fun z : W => F z.val) hlocalNew)
-    (eta : ℝ → W) (hAC : Manifold.absolutelyContinuousOnInterval ThreeModel eta c0 d0)
+    (eta : ℝ → W) (hAC : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel eta c0 d0)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T eta) volume c0 d0)
-    (hgeo : IsLRegularizedGeodesicOn S T eta (Ioo c0 d0))
+    (hgeo : IsLRegularizedGeodesicOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le) T eta (Ioo c0 d0))
     (hnew : EqOn ((fun z : W => F z.val) ∘ eta)
       (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩)
       (Icc c0 (Real.sqrt (T - H.time i.succ))))
@@ -4032,11 +3658,11 @@ private theorem exists_smooth_survivor_piece
     (hclock : ∀ r ∈ Icc c0 d0, T - r ^ 2 ∈ Ioo C D)
     : ∃ lo hi : ℝ, lo < c ∧ d < hi ∧
       (∀ r ∈ Ioo lo hi,
-        T - r ^ 2 ∈ (RealTimeInterval.closed C D (hCs.trans hsD).le).regular) ∧
+        T - r ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le).regular) ∧
       ∃ beta : ℝ → W,
-        ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ beta ∧
+        ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ beta ∧
         (∀ r ∈ Icc c d, beta =ᶠ[𝓝 r] eta) ∧
-        IsLRegularizedGeodesicOn S T beta (Icc c d) ∧
+        IsLRegularizedGeodesicOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le) T beta (Icc c d) ∧
         EqOn ((fun z : W => F z.val) ∘ beta)
           (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩)
           (Icc c (Real.sqrt (T - H.time i.succ))) ∧
@@ -4079,7 +3705,7 @@ private theorem exists_smooth_survivor_piece
   obtain ⟨rho, lo, hi, hlo, hhi, hrho, hrhoId, _, hrange⟩ :=
     DifferentialGeometry.exists_smooth_time_clamp_range_subset isOpen_Ioo hcd hsub
   let beta : ℝ → W := eta ∘ rho
-  have hbeta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ beta :=
+  have hbeta : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ beta :=
     hsmooth.comp_contMDiff hrho.contMDiff hrange
   have hgerm (r : ℝ) (hr : r ∈ Icc c d) : beta =ᶠ[𝓝 r] eta := by
     filter_upwards [Icc_mem_nhds (hlo.trans_le hr.1) (hr.2.trans_lt hhi)] with t ht
@@ -4087,12 +3713,12 @@ private theorem exists_smooth_survivor_piece
     rw [hrhoId ht]
     rfl
   have hclockMargin (r : ℝ) (hr : r ∈ Ioo lo hi) :
-      T - r ^ 2 ∈ (RealTimeInterval.closed C D (hCs.trans hsD).le).regular := by
+      T - r ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le).regular := by
     have hrr := hrange r
     rw [hrhoId (Ioo_subset_Icc_self hr)] at hrr
     exact hclock r (Ioo_subset_Icc_self hrr)
-  have hbetaGeo : IsLRegularizedGeodesicOn S T beta (Icc c d) :=
-    (show IsLRegularizedGeodesicOn S T eta (Icc c d) from
+  have hbetaGeo : IsLRegularizedGeodesicOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le) T beta (Icc c d) :=
+    (show IsLRegularizedGeodesicOn S (Analysis.TimeInterval.RealTimeInterval.closed C D (hCs.trans hsD).le) T eta (Icc c d) from
       fun r hr => hgeo r (hsub hr)).congr_of_eventuallyEq hgerm
   have hnewBeta : EqOn ((fun z : W => F z.val) ∘ beta)
       (gamma ⟨i.succ, hf.trans i.castSucc_lt_succ.le, hl⟩)
@@ -4124,14 +3750,14 @@ private theorem exists_smooth_survivor_piece
       (lRegularizedLagrangian S T eta) (Icc c d) := by
     intro r hr
     have heq := hgerm r hr
-    have hvel : lVelocity (I := ThreeModel) beta r = lVelocity (I := ThreeModel) eta r := by
-      unfold lVelocity
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) eta r := by
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       rw [heq.mfderiv_eq]
       rfl
     unfold lRegularizedLagrangian
     rw [hvel, heq.self_of_nhds]
   have hweighted (weight : ℝ → ℝ) (hweight : ContinuousOn weight (Icc c d)) :=
-    H.survivor_lift_weighted_action_on_shrunk_collar first last gamma i hf hl hCs hsD W F S
+    H.survivor_lift_weighted_action_on_shrunk_collar first last gamma i hf hl W F S
       hlocalOld hlocalNew hmetricOld hmetricNew eta hAC hint hnew hold hc hcw hwd hsub hclock
       weight hweight
   have hweightedBeta (weight : ℝ → ℝ) (hweight : ContinuousOn weight (Icc c d)) :
@@ -4179,7 +3805,7 @@ private theorem exists_smooth_prefix_stage_representatives
       ∀ r ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val),
       ∀ x : (H.stage j.val).Carrier, -B ≤ metricScalarAt (H.stageMetric j.val (T - r ^ 2)) x)
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hgammaInt : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
@@ -4199,15 +3825,15 @@ private theorem exists_smooth_prefix_stage_representatives
     ∀ lo hi : J → ℝ,
       (∀ x, H.regularizedStageStart T 0 x.val < lo x ∧ lo x ≤ hi x ∧
         hi x < H.regularizedStageEnd T v x.val) →
-    ∃ (DO : J → RealTimeInterval)
-      (SO : (x : J) → SolutionOn (I := ThreeModel) (M := (H.stage x.val).Carrier) (DO x))
+    ∃ (DO : J → Analysis.TimeInterval.RealTimeInterval)
+      (SO : (x : J) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage x.val).Carrier))
       (alpha : (x : J) → ℝ → (H.stage x.val).Carrier) (low high : J → ℝ),
-      (∀ x, IsSolutionOn (SO x)) ∧
-      (∀ x t, (SO x).base.metric t = H.stageMetric x.val t) ∧
-      (∀ x, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alpha x)) ∧
+      (∀ x, IsSolutionOn (SO x) (DO x)) ∧
+      (∀ x t, (SO x).metric t = H.stageMetric x.val t) ∧
+      (∀ x, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alpha x)) ∧
       (∀ x, ∀ r ∈ Icc (lo x) (hi x), alpha x =ᶠ[𝓝 r] gammaCut x) ∧
       (∀ x, EqOn (alpha x) (gammaCut x) (Icc (lo x) (hi x))) ∧
-      (∀ x, IsLRegularizedGeodesicOn (SO x) T (alpha x) (Icc (lo x) (hi x))) ∧
+      (∀ x, IsLRegularizedGeodesicOn (SO x) (DO x) T (alpha x) (Icc (lo x) (hi x))) ∧
       (∀ x, low x < lo x ∧ hi x < high x) ∧
       (∀ x, ∀ r ∈ Ioo (low x) (high x), T - r ^ 2 ∈ (DO x).regular) ∧
       (∀ x, EqOn (lRegularizedLagrangian (SO x) T (alpha x))
@@ -4242,8 +3868,8 @@ private theorem exists_smooth_prefix_stage_representatives
     intro r hr
     rw [hlag x]
     have heq := hgerm x r hr
-    have hvel : lVelocity (I := ThreeModel) (alpha x) r = lVelocity (I := ThreeModel) (gammaCut x) r := by
-      unfold lVelocity
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (alpha x) r = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gammaCut x) r := by
+      unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
       rw [heq.mfderiv_eq]
       rfl
     unfold lRegularizedLagrangian
@@ -4267,21 +3893,20 @@ private theorem exists_smooth_prefix_survivor_representatives
     ∀ (C D : E → ℝ) (hCs : ∀ i, C i < H.time i.val.succ)
       (hsD : ∀ i, H.time i.val.succ < D i)
       (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (F : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i)
-        (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le))
-      (hlocalOld : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hlocalNew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
+      (S : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (hlocalOld : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hlocalNew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => F i z.val))
       (c0 d0 c d : E → ℝ) (eta : (i : E) → ℝ → W i),
-      (∀ i, IsSolutionOn (S i)) →
-      (∀ i, ∀ t ∈ Ico (C i) (H.time i.val.succ), (S i).base.metric t =
+      (∀ i, IsSolutionOn (S i) (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le)) →
+      (∀ i, ∀ t ∈ Ico (C i) (H.time i.val.succ), (S i).metric t =
         localPullMetric (H.stageMetric i.val.castSucc t) (fun z : W i => z.val.val) (hlocalOld i)) →
-      (∀ i, ∀ t ∈ Icc (H.time i.val.succ) (D i), (S i).base.metric t =
+      (∀ i, ∀ t ∈ Icc (H.time i.val.succ) (D i), (S i).metric t =
         localPullMetric (H.stageMetric i.val.succ t) (fun z : W i => F i z.val) (hlocalNew i)) →
-      (∀ i, Manifold.absolutelyContinuousOnInterval ThreeModel (eta i) (c0 i) (d0 i)) →
+      (∀ i, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (eta i) (c0 i) (d0 i)) →
       (∀ i, IntervalIntegrable (lRegularizedLagrangian (S i) T (eta i)) volume (c0 i) (d0 i)) →
-      (∀ i, IsLRegularizedGeodesicOn (S i) T (eta i) (Ioo (c0 i) (d0 i))) →
+      (∀ i, IsLRegularizedGeodesicOn (S i) (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (eta i) (Ioo (c0 i) (d0 i))) →
       (∀ i, EqOn ((fun z : W i => F i z.val) ∘ eta i) (gamma (jn i))
         (Icc (c0 i) (Real.sqrt (T - H.time i.val.succ)))) →
       (∀ i, EqOn ((fun z : W i => z.val.val) ∘ eta i) (gamma (jo i))
@@ -4292,10 +3917,10 @@ private theorem exists_smooth_prefix_survivor_representatives
     ∃ (low high : E → ℝ) (alpha : (i : E) → ℝ → W i),
       (∀ i, low i < c i ∧ d i < high i) ∧
       (∀ i, ∀ r ∈ Ioo (low i) (high i),
-        T - r ^ 2 ∈ (RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le).regular) ∧
-      (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞ (alpha i)) ∧
+        T - r ^ 2 ∈ (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le).regular) ∧
+      (∀ i, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (alpha i)) ∧
       (∀ i, ∀ r ∈ Icc (c i) (d i), alpha i =ᶠ[𝓝 r] eta i) ∧
-      (∀ i, IsLRegularizedGeodesicOn (S i) T (alpha i) (Icc (c i) (d i))) ∧
+      (∀ i, IsLRegularizedGeodesicOn (S i) (Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le) T (alpha i) (Icc (c i) (d i))) ∧
       (∀ i, EqOn ((fun z : W i => F i z.val) ∘ alpha i) (gamma (jn i))
         (Icc (c i) (Real.sqrt (T - H.time i.val.succ)))) ∧
       (∀ i, EqOn ((fun z : W i => z.val.val) ∘ alpha i) (gamma (jo i))
@@ -4354,8 +3979,7 @@ private theorem sum_weighted_stage_action_eq_collar_action
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
     ∀ (w : ℝ → ℝ), ContinuousOn w (Icc a v) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (D : E → RealTimeInterval)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (D i))
+      (S : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i,
         (∫ r in hi (jn i)..lo (jo i), w r * lRegularizedLagrangian (S i) T (eta i) r) =
@@ -4373,7 +3997,7 @@ private theorem sum_weighted_stage_action_eq_collar_action
         (∫ r in hi ⟨first, le_rfl, hle⟩..v,
           w r * H.stageRegularizedLagrangian first T (gamma ⟨first, le_rfl, hle⟩) r) := by
   classical
-  intro J E jo jn lo hi gamma hbounds hlo hInt w hw W D S eta hseam
+  intro J E jo jn lo hi gamma hbounds hlo hInt w hw W S eta hseam
   have hstart : H.regularizedStageStart T a last = a :=
     H.regularizedStageStart_eq_of_mem_Icc ha hupper
   have hend : H.regularizedStageEnd T v first = v :=
@@ -4441,26 +4065,26 @@ private theorem sum_weighted_stage_action_eq_collar_action
 
 private theorem weighted_integral_eq_stage_of_eqOn
     (H : ObservedHistory) (j : Fin (H.eventCount + 1))
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j).Carrier))
     (T a b : ℝ) (beta gamma : ℝ → (H.stage j).Carrier) (w : ℝ → ℝ)
-    (hmetric : ∀ r ∈ uIoo a b, S.base.metric (T - r ^ 2) = H.stageMetric j (T - r ^ 2))
+    (hmetric : ∀ r ∈ uIoo a b, S.metric (T - r ^ 2) = H.stageMetric j (T - r ^ 2))
     (heq : EqOn beta gamma (uIoo a b)) :
     (∫ r in a..b, w r * lRegularizedLagrangian S T beta r) =
       ∫ r in a..b, w r * H.stageRegularizedLagrangian j T gamma r := by
   apply intervalIntegral.integral_congr_uIoo
   intro r hr
+  apply congrArg (fun z => w r * z)
   have hev : beta =ᶠ[𝓝 r] gamma := heq.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hr)
-  have hvel : lVelocity (I := ThreeModel) beta r = lVelocity (I := ThreeModel) gamma r := by
-    unfold lVelocity
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gamma r := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hev.mfderiv_eq]
     rfl
-  change w r * ((1 / 2 : ℝ) *
-      (S.base.metric (T - r ^ 2)).inner (beta r)
-        (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
-      2 * r ^ 2 * metricScalarAt (S.base.metric (T - r ^ 2)) (beta r)) =
-    w r * ((1 / 2 : ℝ) * (H.stageMetric j (T - r ^ 2)).inner (gamma r)
-        (lVelocity (I := ThreeModel) gamma r) (lVelocity (I := ThreeModel) gamma r) +
+  change ((1 / 2 : ℝ) *
+      (S.metric (T - r ^ 2)).inner (beta r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r) +
+      2 * r ^ 2 * metricScalarAt (S.metric (T - r ^ 2)) (beta r)) =
+    ((1 / 2 : ℝ) * (H.stageMetric j (T - r ^ 2)).inner (gamma r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gamma r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gamma r) +
       2 * r ^ 2 * metricScalarAt (H.stageMetric j (T - r ^ 2)) (gamma r))
   rw [hmetric r hr, hvel, hev.self_of_nhds]
 
@@ -4483,8 +4107,7 @@ private theorem sum_weighted_stage_action_eq_smooth_collar_action
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
     ∀ (w : ℝ → ℝ), ContinuousOn w (Icc a v) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (DS : E → RealTimeInterval)
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
+      (SS : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i,
         (∫ r in hi (jn i)..lo (jo i), w r * lRegularizedLagrangian (SS i) T (eta i) r) =
@@ -4492,14 +4115,13 @@ private theorem sum_weighted_stage_action_eq_smooth_collar_action
             w r * H.stageRegularizedLagrangian i.val.succ T (gamma (jn i)) r) +
           (∫ r in Real.sqrt (T - H.time i.val.succ)..lo (jo i),
             w r * H.stageRegularizedLagrangian i.val.castSucc T (gamma (jo i)) r)) →
-    ∀ (DO : J → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : J) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+    ∀ (SO : (j : J) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier))
+      (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
       (beta : (j : J) → ℝ → (H.stage j.val).Carrier) (tail : ℝ → (H.stage first).Carrier),
       (∀ j, ∀ r ∈ uIoo (lo j) (hi j),
-        (SO j).base.metric (T - r ^ 2) = H.stageMetric j.val (T - r ^ 2)) →
+        (SO j).metric (T - r ^ 2) = H.stageMetric j.val (T - r ^ 2)) →
       (∀ r ∈ uIoo (hi ⟨first, le_rfl, hle⟩) v,
-        ST.base.metric (T - r ^ 2) = H.stageMetric first (T - r ^ 2)) →
+        ST.metric (T - r ^ 2) = H.stageMetric first (T - r ^ 2)) →
       (∀ j, EqOn (beta j) (gamma j) (uIoo (lo j) (hi j))) →
       EqOn tail (gamma ⟨first, le_rfl, hle⟩) (uIoo (hi ⟨first, le_rfl, hle⟩) v) →
       (∑ j : J,
@@ -4508,10 +4130,10 @@ private theorem sum_weighted_stage_action_eq_smooth_collar_action
         (∑ j : J, ∫ r in lo j..hi j, w r * lRegularizedLagrangian (SO j) T (beta j) r) +
         (∑ i : E, ∫ r in hi (jn i)..lo (jo i), w r * lRegularizedLagrangian (SS i) T (eta i) r) +
         (∫ r in hi ⟨first, le_rfl, hle⟩..v, w r * lRegularizedLagrangian ST T tail r) := by
-  intro J E jo jn lo hi gamma hbounds hlo hInt w hw W DS SS eta hseam
-    DO DT SO ST beta tail hmetricO hmetricT hbeta htail
+  intro J E jo jn lo hi gamma hbounds hlo hInt w hw W SS eta hseam
+    SO ST beta tail hmetricO hmetricT hbeta htail
   rw [H.sum_weighted_stage_action_eq_collar_action first last hle ha hav hupper hpast
-    lo hi gamma hbounds hlo hInt w hw W DS SS eta hseam]
+    lo hi gamma hbounds hlo hInt w hw W SS eta hseam]
   have hO : (∑ j : J, ∫ r in lo j..hi j,
       w r * H.stageRegularizedLagrangian j.val T (gamma j) r) =
       ∑ j : J, ∫ r in lo j..hi j, w r * lRegularizedLagrangian (SO j) T (beta j) r := by
@@ -4527,9 +4149,9 @@ theorem sum_action_scalar_bound_of_spatial_minimum
     (hupper : T ∈ Icc (H.time last) (H.stageEndTime last))
     (hpast : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
     (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
-    (hAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+    (hAC : ∀ j, Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (gamma j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
-    (hFirst : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma ⟨first, le_rfl, hle⟩))
+    (hFirst : ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (gamma ⟨first, le_rfl, hle⟩))
     (hInt : ∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
     (hNodes : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
@@ -4579,7 +4201,7 @@ theorem sum_action_scalar_bound_of_spatial_minimum
       hAC hInt hNodes hcost (hFirst v)
   have hmb : (H.regularizedStageStart T 0 first + H.regularizedStageEnd T v first) / 2 < b :=
     (le_max_right _ _).trans_lt hmbTail
-  have hfinal : lVelocity (I := ThreeModel) alphaT v = 0 := hvelocityT.trans hstation
+  have hfinal : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) alphaT v = 0 := hvelocityT.trans hstation
   have hcrossCut (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ cut) :=
     hcross i hf (hl.trans hcl) (Real.sqrt_pos.mpr (sub_pos.mpr
       ((H.time_strictMono.monotone hl).trans_lt hcut.1)))
@@ -4638,7 +4260,7 @@ theorem sum_action_scalar_bound_of_spatial_minimum
       exact Icc_subset_Icc le_rfl (by
         rw [← hlo]
         exact ((hGaps ⟨cut, hfc, le_rfl⟩).2.1).le.trans ((hGaps ⟨cut, hfc, le_rfl⟩).2.2).le)
-    have hprefixAC : Manifold.absolutelyContinuousOnInterval ThreeModel
+    have hprefixAC : Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (gammaCut ⟨cut, hfc, le_rfl⟩) 0 (lo ⟨cut, hfc, le_rfl⟩) :=
       Manifold.absolutelyContinuousOnInterval_mono (hAC ⟨cut, hfc, hcl⟩) hheadSubset
     have hprefixInt : IntervalIntegrable
@@ -4649,8 +4271,8 @@ theorem sum_action_scalar_bound_of_spatial_minimum
       H.exists_smooth_prefix_stage_representatives first last hle hv hupper hpast hscalar
         gamma hAC hInt hNodes hcost cut hcl lo hi
         (fun x => ⟨(hGaps x).1, (hGaps x).2.1.le, (hGaps x).2.2⟩)
-    let DS : E → RealTimeInterval := fun i =>
-      RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le
+    let DS : E → Analysis.TimeInterval.RealTimeInterval := fun i =>
+      Analysis.TimeInterval.RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le
     let weight : ℝ → ℝ := fun r => 1 - a ^ 2 / r ^ 2
     have hw : ContinuousOn weight (Icc a v) :=
       continuousOn_const.sub (continuousOn_const.div (continuousOn_id.pow 2)
@@ -4673,13 +4295,13 @@ theorem sum_action_scalar_bound_of_spatial_minimum
     have hpartition := H.sum_weighted_stage_action_eq_smooth_collar_action first cut hfc
       ha0'.le hav.le hupperA hpastD lo hi gammaCut hBoundsA hlo
       (fun x => hInt ⟨x.val, x.property.1, x.property.2.trans hcl⟩)
-      weight hw W DS SS alphaS hweightedSeam DO DT SO ST alphaO alphaT
+      weight hw W SS alphaS hweightedSeam SO ST alphaO alphaT
       (fun x r _ => hmetricO x _) (fun r _ => hMT _)
       (fun x r hr => hcenterO x (Ioo_subset_Icc_self (by
         simpa only [uIoo_of_le (hGaps x).2.1.le] using hr)))
       (by simpa only [hhi, uIoo_of_le hbv.le] using hcenterT.mono Ioo_subset_Icc_self)
     have hscalarT : ST.scalar (T - v ^ 2) (alphaT v) = R := by
-      simp only [SolutionOn.scalar, SolutionFamily.scalar, hMT, hvalueT, R]
+      simp only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hMT, hvalueT, R]
     rw [hpartition]
     have htrace := H.smooth_collar_weighted_trace_bound_of_action_minimum first cut hfc
       hv.le ⟨hcut.1.le, hcut.2⟩ hpastD gammaCut lo hi
@@ -4713,4 +4335,4 @@ theorem sum_action_scalar_bound_of_spatial_minimum
     T v R 3 gamma hpos hcollapsed hInt hbound
   simpa only [R, show (2 : ℝ) * 3 = 6 by norm_num] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

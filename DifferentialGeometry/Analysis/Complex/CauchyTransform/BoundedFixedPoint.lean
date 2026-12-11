@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedData
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.UniformSpace.CompactConvergence
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedData
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,12 +13,12 @@ noncomputable section
 open Set Filter Metric MeasureTheory
 open scoped Topology NNReal
 
-namespace DifferentialGeometry.Analysis.CauchyTransform
+namespace DifferentialGeometry.Analysis.Complex.CauchyTransform
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
 omit [CompleteSpace V] in
-private theorem ae_norm_coefficient_mul_le {a : ℂ} {R B : ℝ}
+theorem ae_norm_coefficient_mul_le {a : ℂ} {R B : ℝ}
     (A : closedBall a R → V →L[ℂ] V) (hB : 0 ≤ B)
     (hbound : ∀ᵐ w : closedBall a R ∂(volume.comap ((↑) : closedBall a R → ℂ)),
       ‖A w‖ ≤ B)
@@ -25,8 +29,6 @@ private theorem ae_norm_coefficient_mul_le {a : ℂ} {R B : ℝ}
   exact (norm_mul_le _ _).trans
     (mul_le_mul hw (P.norm_coe_le_norm w) (norm_nonneg _) hB)
 
-/-- Apply the literal disk Cauchy integral to a fixed bounded measurable coefficient
-times a continuous matrix field. The coefficient is unchanged. -/
 def boundedCoefficientCauchyTransform {a : ℂ} {R B : ℝ} (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
     (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -39,7 +41,6 @@ def boundedCoefficientCauchyTransform {a : ℂ} {R B : ℝ} (hR : 0 < R)
     (mul_nonneg hB (norm_nonneg P)) (ae_norm_coefficient_mul_le A hB hbound P)
 
 omit [CompleteSpace V] in
-/-- The coefficient transform uses the same coefficient and the explicit disk integral. -/
 theorem boundedCoefficientCauchyTransform_apply {a : ℂ} {R B : ℝ} (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
     (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -52,8 +53,6 @@ theorem boundedCoefficientCauchyTransform_apply {a : ℂ} {R B : ℝ} (hR : 0 < 
         ((z : ℂ) - (w : ℂ))⁻¹ • (A w * P w)
         ∂(volume.comap ((↑) : closedBall a R → ℂ)) := rfl
 
-/-- Banach contraction constructs a continuous integral solution for the same bounded
-measurable complex-linear coefficient, without a differentiability hypothesis. -/
 theorem exists_bounded_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
     (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -125,8 +124,6 @@ theorem exists_bounded_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
   simpa only [T, ContinuousMap.add_apply, ContinuousMap.one_apply,
     boundedCoefficientCauchyTransform_apply] using hz
 
-/-- Smallness constructs pointwise units of the continuous gauge, including at all
-disk points where the coefficient's almost-everywhere bound need not hold. -/
 theorem exists_unit_bounded_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
     (A : closedBall a R → V →L[ℂ] V)
     (hA : AEStronglyMeasurable A (volume.comap ((↑) : closedBall a R → ℂ)))
@@ -153,4 +150,69 @@ theorem exists_unit_bounded_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
     exact ((P - 1).norm_coe_le_norm z).trans_lt (hn.trans_lt hb)
   simpa only [sub_sub_cancel] using isUnit_one_sub_of_norm_lt_one hz
 
-end DifferentialGeometry.Analysis.CauchyTransform
+end DifferentialGeometry.Analysis.Complex.CauchyTransform
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter Metric MeasureTheory
+open scoped Topology NNReal
+
+namespace DifferentialGeometry.Analysis.Complex.CauchyTransform
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
+
+theorem exists_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
+    (A : C(closedBall a R, V →L[ℂ] V)) (hk : 4 * R * ‖A‖ < 1) :
+    ∃ P : C(closedBall a R, V →L[ℂ] V),
+      P = 1 + diskCauchyTransform a R hR (A * P) ∧
+      ‖P - 1‖ ≤ (4 * R * ‖A‖) / (1 - 4 * R * ‖A‖) ∧
+      ∀ z : closedBall a R, P z = 1 + (Real.pi : ℂ)⁻¹ •
+        ∫ w : closedBall a R, ((z : ℂ) - (w : ℂ))⁻¹ • (A w * P w)
+          ∂(volume.comap ((↑) : closedBall a R → ℂ)) := by
+  have hcoef (P : C(closedBall a R, V →L[ℂ] V)) :
+      boundedCoefficientCauchyTransform hR A
+        A.continuous.stronglyMeasurable.aestronglyMeasurable (norm_nonneg A)
+        (Eventually.of_forall fun w => A.norm_coe_le_norm w) P =
+      diskCauchyTransform a R hR (A * P) := by
+    ext z
+    simp only [boundedCoefficientCauchyTransform_apply, diskCauchyTransform_apply,
+      ContinuousMap.mul_apply]
+  obtain ⟨P, hP, hn, hi⟩ :=
+    exists_bounded_integral_fixedPoint a R hR A
+      A.continuous.stronglyMeasurable.aestronglyMeasurable ‖A‖ (norm_nonneg A)
+      (Eventually.of_forall fun w => A.norm_coe_le_norm w) hk
+  refine ⟨P, ?_, hn, ?_⟩
+  · simpa only [hcoef P] using hP
+  · exact hi
+
+theorem exists_unit_integral_fixedPoint (a : ℂ) (R : ℝ) (hR : 0 < R)
+    (A : C(closedBall a R, V →L[ℂ] V)) (hk : 4 * R * ‖A‖ < 1 / 2) :
+    ∃ P : C(closedBall a R, V →L[ℂ] V),
+      P = 1 + diskCauchyTransform a R hR (A * P) ∧
+      ‖P - 1‖ ≤ (4 * R * ‖A‖) / (1 - 4 * R * ‖A‖) ∧
+      (∀ z : closedBall a R, IsUnit (P z)) ∧
+      ∀ z : closedBall a R, P z = 1 + (Real.pi : ℂ)⁻¹ •
+        ∫ w : closedBall a R, ((z : ℂ) - (w : ℂ))⁻¹ • (A w * P w)
+          ∂(volume.comap ((↑) : closedBall a R → ℂ)) := by
+  have hcoef (P : C(closedBall a R, V →L[ℂ] V)) :
+      boundedCoefficientCauchyTransform hR A
+        A.continuous.stronglyMeasurable.aestronglyMeasurable (norm_nonneg A)
+        (Eventually.of_forall fun w => A.norm_coe_le_norm w) P =
+      diskCauchyTransform a R hR (A * P) := by
+    ext z
+    simp only [boundedCoefficientCauchyTransform_apply, diskCauchyTransform_apply,
+      ContinuousMap.mul_apply]
+  obtain ⟨P, hP, hn, hunit, hi⟩ :=
+    exists_unit_bounded_integral_fixedPoint a R hR A
+      A.continuous.stronglyMeasurable.aestronglyMeasurable ‖A‖ (norm_nonneg A)
+      (Eventually.of_forall fun w => A.norm_coe_le_norm w) hk
+  refine ⟨P, ?_, hn, hunit, ?_⟩
+  · simpa only [hcoef P] using hP
+  · exact hi
+
+end DifferentialGeometry.Analysis.Complex.CauchyTransform
+end
+end

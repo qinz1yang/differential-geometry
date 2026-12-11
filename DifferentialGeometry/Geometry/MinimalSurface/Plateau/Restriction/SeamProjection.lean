@@ -1,23 +1,39 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Geometry.HarmonicMap.RegularLeadingPlane
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.RegularLeadingPlane
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold ComplexConjugate
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The original Morrey disk supplies a normalized original-metric projection
-and graph splitting for the actual reflected seam chart. Conformality is used
-only for the original smooth extension inside the disk. The derivative of the
-arbitrary seam chart is handled by the chain rule, not by a conformality claim. -/
-theorem IMS03Embeddedness.actual_morrey_seam_projection_and_split
+theorem DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.morrey_seam_projection_and_split
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (QOriginal : ℂ → M) (hQ : SmoothDiskExtension (E := E) u QOriginal)
@@ -30,7 +46,7 @@ theorem IMS03Embeddedness.actual_morrey_seam_projection_and_split
     let b : Fin (Module.finrank ℝ E) → ℂ := fun i => chartComplexGradient p QOriginal i (χ 0)
     let Q := chartGramBilin g p (QOriginal (χ 0))
     let proj := chartLeadingPlaneProjection g p (QOriginal (χ 0)) b
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     (proj.comp (fderiv ℝ
       (fun z => extChartAt 𝓘(ℝ, E) p (QOriginal (χ (conj z)))) 0)).IsInvertible ∧

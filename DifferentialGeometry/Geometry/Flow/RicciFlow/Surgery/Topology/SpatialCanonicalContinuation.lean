@@ -1,55 +1,60 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Topology.Connected.IntervalContinuation
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem canonicalBefore_of_threshold_le {ε C1 C2 q q' τmin t₀ : ℝ} (hq : q ≤ q')
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.canonicalBefore_of_threshold_le {ε C1 C2 q q' τmin t₀ : ℝ} (hq : q ≤ q')
     (hG : G.CanonicalBefore ε C1 C2 q τmin t₀) : G.CanonicalBefore ε C1 C2 q' τmin t₀ :=
   fun y t ht hR hτ => hG y t ht (hq.trans_lt hR) hτ
 
-theorem derivativeBoundBefore_of_threshold_le {Ctime : ℝ≥0} {q q' t₀ : ℝ} (hq : q ≤ q')
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundBefore_of_threshold_le {Ctime : ℝ≥0} {q q' t₀ : ℝ} (hq : q ≤ q')
     (hG : G.DerivativeBoundBefore Ctime q t₀) : G.DerivativeBoundBefore Ctime q' t₀ :=
   fun y t ht hR => hG y t ht (hq.trans_lt hR)
 
-theorem gradientBoundBefore_of_threshold_le {Cgrad : ℝ≥0} {q q' t₀ : ℝ} (hq : q ≤ q')
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.gradientBoundBefore_of_threshold_le {Cgrad : ℝ≥0} {q q' t₀ : ℝ} (hq : q ≤ q')
     (hG : G.GradientBoundBefore Cgrad q t₀) : G.GradientBoundBefore Cgrad q' t₀ :=
   fun y t ht hR => hG y t ht (hq.trans_lt hR)
 
-theorem spatiallyCanonicalBefore_of_threshold_le {ε C1 C2 q q' t₀ : ℝ} (hq : q ≤ q')
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.spatiallyCanonicalBefore_of_threshold_le {ε C1 C2 q q' t₀ : ℝ} (hq : q ≤ q')
     (hG : G.SpatiallyCanonicalBefore ε C1 C2 q t₀) : G.SpatiallyCanonicalBefore ε C1 C2 q' t₀ :=
   fun y t ht hR => hG y t ht (hq.trans_lt hR)
 
-theorem derivativeBoundOn_mono {Ctime : ℝ≥0} {qcan t₀ η₁ η₂ : ℝ} (h : η₁ ≤ η₂)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.derivativeBoundOn_mono {Ctime : ℝ≥0} {qcan t₀ η₁ η₂ : ℝ} (h : η₁ ≤ η₂)
     (hG : G.DerivativeBoundOn Ctime qcan t₀ η₂) : G.DerivativeBoundOn Ctime qcan t₀ η₁ :=
   fun y t hat ht₀ htη hts hR => hG y t hat ht₀ (htη.trans_le (by linarith)) hts hR
 
-theorem gradientBoundOn_mono {Cgrad : ℝ≥0} {qcan t₀ η₁ η₂ : ℝ} (h : η₁ ≤ η₂)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.gradientBoundOn_mono {Cgrad : ℝ≥0} {qcan t₀ η₁ η₂ : ℝ} (h : η₁ ≤ η₂)
     (hG : G.GradientBoundOn Cgrad qcan t₀ η₂) : G.GradientBoundOn Cgrad qcan t₀ η₁ :=
   fun y t hat ht₀ htη hts hR => hG y t hat ht₀ (htη.trans_le (by linarith)) hts hR
 
-theorem canonicalOn_mono {ε C1 C2 qcan τmin t₀ η₁ η₂ : ℝ} (h : η₁ ≤ η₂)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.canonicalOn_mono {ε C1 C2 qcan τmin t₀ η₁ η₂ : ℝ} (h : η₁ ≤ η₂)
     (hG : G.CanonicalOn ε C1 C2 qcan τmin t₀ η₂) : G.CanonicalOn ε C1 C2 qcan τmin t₀ η₁ :=
   fun y t hat ht₀ htη hts hR hτ => hG y t hat ht₀ (htη.trans_le (by linarith)) hts hR hτ
 
-theorem spatiallyCanonicalOn_mono {ε C1 C2 qcan t₀ η₁ η₂ : ℝ} (h : η₁ ≤ η₂)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.spatiallyCanonicalOn_mono {ε C1 C2 qcan t₀ η₁ η₂ : ℝ} (h : η₁ ≤ η₂)
     (hG : G.SpatiallyCanonicalOn ε C1 C2 qcan t₀ η₂) :
     G.SpatiallyCanonicalOn ε C1 C2 qcan t₀ η₁ :=
   fun y t hat ht₀ htη hts hR => hG y t hat ht₀ (htη.trans_le (by linarith)) hts hR
 
-theorem exists_boundsOn_spatiallyCanonicalOn {ε C1 C2 C1s C2s qcan qs τmin t₀ : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_boundsOn_spatiallyCanonicalOn {ε C1 C2 C1s C2s qcan qs τmin t₀ : ℝ}
     {Ctime Cgrad : ℝ≥0}
     (h₁ : ∃ η : ℝ, 0 < η ∧ G.DerivativeBoundOn Ctime qcan t₀ η ∧
       G.GradientBoundOn Cgrad qcan t₀ η ∧ G.CanonicalOn ε C1 C2 qcan τmin t₀ η)
@@ -62,7 +67,7 @@ theorem exists_boundsOn_spatiallyCanonicalOn {ε C1 C2 C1s C2s qcan qs τmin t�
     G.gradientBoundOn_mono (min_le_left _ _) hg, G.canonicalOn_mono (min_le_left _ _) hc,
     G.spatiallyCanonicalOn_mono (min_le_right _ _) hs⟩
 
-theorem canonicalBefore_end_of_continuation_spatial {ε C1 C2 C1s C2s qcan qs τmin : ℝ}
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.canonicalBefore_end_of_continuation_spatial {ε C1 C2 C1s C2s qcan qs τmin : ℝ}
     {Ctime Cgrad : ℝ≥0} (N : ℝ → Prop)
     (hN : ∀ t₀ ∈ Ioo a s, G.CanonicalBefore ε C1 C2 qcan τmin t₀ →
       G.DerivativeBoundBefore Ctime qcan t₀ → G.GradientBoundBefore Cgrad qcan t₀ →
@@ -75,78 +80,69 @@ theorem canonicalBefore_end_of_continuation_spatial {ε C1 C2 C1s C2s qcan qs τ
         G.CanonicalOn ε C1 C2 qcan τmin t₀ η ∧ G.SpatiallyCanonicalOn ε C1s C2s qs t₀ η) :
     G.CanonicalBefore ε C1 C2 qcan τmin s ∧ G.DerivativeBoundBefore Ctime qcan s ∧
       G.GradientBoundBefore Cgrad qcan s ∧ G.SpatiallyCanonicalBefore ε C1s C2s qs s := by
-  set A : Set ℝ := {τ | τ ∈ Icc a s ∧ G.CanonicalBefore ε C1 C2 qcan τmin τ ∧
-    G.DerivativeBoundBefore Ctime qcan τ ∧ G.GradientBoundBefore Cgrad qcan τ ∧
-    G.SpatiallyCanonicalBefore ε C1s C2s qs τ}
-  have hmemA : a ∈ A :=
-    ⟨⟨le_rfl, G.lt.le⟩, G.canonicalBefore_start ε C1 C2 qcan τmin,
-      G.derivativeBoundBefore_start Ctime qcan, G.gradientBoundBefore_start Cgrad qcan,
-      G.spatiallyCanonicalBefore_start ε C1s C2s qs⟩
-  have hne : A.Nonempty := ⟨_, hmemA⟩
-  have hbdd : BddAbove A := ⟨s, fun τ hτ => hτ.1.2⟩
-  have hTa : a ≤ sSup A := le_csSup hbdd hmemA
-  have hTs : sSup A ≤ s := csSup_le hne fun τ hτ => hτ.1.2
-  have hcanT : G.CanonicalBefore ε C1 C2 qcan τmin (sSup A) := by
-    intro y t ht hR hτ
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.1 y t ⟨ht.1, htτ⟩ hR hτ
-  have hderT : G.DerivativeBoundBefore Ctime qcan (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.1 y t ⟨ht.1, htτ⟩ hR
-  have hgradT : G.GradientBoundBefore Cgrad qcan (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.2.1 y t ⟨ht.1, htτ⟩ hR
-  have hspatT : G.SpatiallyCanonicalBefore ε C1s C2s qs (sSup A) := by
-    intro y t ht hR
-    obtain ⟨τ, hτA, htτ⟩ := exists_lt_of_lt_csSup hne ht.2
-    exact hτA.2.2.2.2 y t ⟨ht.1, htτ⟩ hR
-  rcases hTs.lt_or_eq with hlt | heq
-  · exfalso
-    have hNT : N (sSup A) := by
-      rcases hTa.lt_or_eq with hlt' | heq'
-      · exact hN (sSup A) ⟨hlt', hlt⟩ hcanT hderT hgradT hspatT
-      · rw [← heq']
+  let P : ℝ → Prop := fun t =>
+    G.CanonicalBefore ε C1 C2 qcan τmin t ∧ G.DerivativeBoundBefore Ctime qcan t ∧
+      G.GradientBoundBefore Cgrad qcan t ∧ G.SpatiallyCanonicalBefore ε C1s C2s qs t
+  have hclosed : ∀ t ∈ Icc a s, (∀ u ∈ Ico a t, P u) → P t := by
+    intro t _ hprev
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro y v hv hR hτ
+      obtain ⟨u, hvu, hut⟩ := exists_between hv.2
+      exact (hprev u ⟨(hv.1.trans hvu).le, hut⟩).1 y v ⟨hv.1, hvu⟩ hR hτ
+    · intro y v hv hR
+      obtain ⟨u, hvu, hut⟩ := exists_between hv.2
+      exact (hprev u ⟨(hv.1.trans hvu).le, hut⟩).2.1 y v ⟨hv.1, hvu⟩ hR
+    · intro y v hv hR w
+      obtain ⟨u, hvu, hut⟩ := exists_between hv.2
+      exact (hprev u ⟨(hv.1.trans hvu).le, hut⟩).2.2.1 y v ⟨hv.1, hvu⟩ hR w
+    · intro y v hv hR
+      obtain ⟨u, hvu, hut⟩ := exists_between hv.2
+      exact (hprev u ⟨(hv.1.trans hvu).le, hut⟩).2.2.2 y v ⟨hv.1, hvu⟩ hR
+  have hlocal : ∀ t ∈ Ico a s, P t →
+      ∃ ε > 0, ∀ u ∈ Icc t (min s (t + ε)), P u := by
+    intro t ht hPt
+    have hNt : N t := by
+      rcases lt_or_eq_of_le ht.1 with hat | heq
+      · exact hN t ⟨hat, ht.2⟩ hPt.1 hPt.2.1 hPt.2.2.1 hPt.2.2.2
+      · rw [← heq]
         exact hNa
     obtain ⟨η, hη, hder, hgrad, hcan, hspat⟩ :=
-      hcont (sSup A) ⟨hTa, hlt⟩ hcanT hderT hgradT hspatT hNT
-    have hmem : min (sSup A + η) s ∈ A := by
-      refine ⟨⟨le_min (by linarith) G.lt.le, min_le_right _ _⟩, ?_, ?_, ?_, ?_⟩
-      · intro y t ht hR hτ
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hcanT y t ⟨ht.1, htT⟩ hR hτ
-        · exact hcan y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR hτ
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hderT y t ⟨ht.1, htT⟩ hR
-        · exact hder y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hgradT y t ⟨ht.1, htT⟩ hR
-        · exact hgrad y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-      · intro y t ht hR
-        rcases lt_or_ge t (sSup A) with htT | hTt
-        · exact hspatT y t ⟨ht.1, htT⟩ hR
-        · exact hspat y t ht.1 hTt (lt_of_lt_of_le ht.2 (min_le_left _ _))
-            (lt_of_lt_of_le ht.2 (min_le_right _ _)) hR
-    have hle : min (sSup A + η) s ≤ sSup A := le_csSup hbdd hmem
-    have hgt : sSup A < min (sSup A + η) s := lt_min (by linarith) hlt
-    exact absurd hle (not_le.mpr hgt)
-  · rw [heq] at hcanT hderT hgradT hspatT
-    exact ⟨hcanT, hderT, hgradT, hspatT⟩
+      hcont t ht hPt.1 hPt.2.1 hPt.2.2.1 hPt.2.2.2 hNt
+    refine ⟨η, hη, ?_⟩
+    intro u hu
+    have hltη : u ≤ t + η := hu.2.trans (min_le_right _ _)
+    have hlts : u ≤ s := hu.2.trans (min_le_left _ _)
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro y v hv hR hτ
+      rcases lt_or_ge v t with hvt | htv
+      · exact hPt.1 y v ⟨hv.1, hvt⟩ hR hτ
+      · exact hcan y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
+          (lt_of_lt_of_le hv.2 hlts) hR hτ
+    · intro y v hv hR
+      rcases lt_or_ge v t with hvt | htv
+      · exact hPt.2.1 y v ⟨hv.1, hvt⟩ hR
+      · exact hder y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
+          (lt_of_lt_of_le hv.2 hlts) hR
+    · intro y v hv hR w
+      rcases lt_or_ge v t with hvt | htv
+      · exact hPt.2.2.1 y v ⟨hv.1, hvt⟩ hR w
+      · exact hgrad y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
+          (lt_of_lt_of_le hv.2 hlts) hR w
+    · intro y v hv hR
+      rcases lt_or_ge v t with hvt | htv
+      · exact hPt.2.2.2 y v ⟨hv.1, hvt⟩ hR
+      · exact hspat y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
+          (lt_of_lt_of_le hv.2 hlts) hR
+  exact DifferentialGeometry.Topology.continuation_on_Icc (P := P) G.lt.le hclosed hlocal
 
 end OrientedThreeStage.IncomingSlab
 
-def SpatialCanonicalContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
+def SpatialCanonicalContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) : Prop :=
   ∃ εbar : ℝ, 0 < εbar ∧
   ∀ (B ε : ℝ), 0 < B → 0 < ε → ε < 1 / 11 → ε ≤ εbar →
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), 1 ≤ C1 → 1 ≤ C2 → 0 < τmin →
   ∃ C1s C2s Cs : ℝ, 1 ≤ C1s ∧ 1 ≤ C2s ∧ 1 ≤ Cs ∧
-  ∀ (κ : ℝ) (phi : ℝ → ℝ), 0 < κ → Perelman.AdmissiblePinchingFunction phi →
+  ∀ (κ : ℝ) (phi : ℝ → ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi →
   ∃ q₄ : ℝ, 0 < q₄ ∧
   ∀ qcan : ℝ, q₄ ≤ qcan →
   ∃ (qs δmax ρmax εcap Dcap : ℝ) (mcap : ℕ),
@@ -191,6 +187,6 @@ def SpatialCanonicalContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Me
             G.GradientBoundOn Cgrad qcan t₀ η ∧ G.CanonicalOn ε C1 C2 qcan τmin t₀ η) →
           ∃ η : ℝ, 0 < η ∧ G.SpatiallyCanonicalOn ε C1s C2s qs t₀ η
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

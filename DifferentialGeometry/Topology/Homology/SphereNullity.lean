@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Homology.TriangleSphereFacePairing
-import DifferentialGeometry.Topology.Simplex.TetrahedronFill
-import DifferentialGeometry.Topology.Simplex.BoundarySphereFilling
+module
+
+public import DifferentialGeometry.Topology.Homology.SphereConeNormalization
+public import DifferentialGeometry.Topology.Homology.TriangleSphereFacePairing
+public import DifferentialGeometry.Topology.Simplex.BoundarySphereFilling
+public import DifferentialGeometry.Topology.Simplex.TetrahedronFill
+
+public section
 
 noncomputable section
 

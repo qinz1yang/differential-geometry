@@ -1,6 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CGHSubsequenceClosure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SameManifoldSlabWindowLink
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedMaps
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import DifferentialGeometry.Topology.Exhaustion.Constant
+public import DifferentialGeometry.Topology.FiberBundle.Separation
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+public import DifferentialGeometry.Geometry.Curvature.CompactPositive
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,8 +19,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -41,7 +52,7 @@ namespace PointedCGHMaps
 def ofSeqSubseq
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     (f : Nat -> Nat)
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {inner : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) (X.subseq f) P inner) :
     PointedCGHMaps (I := I) X P (f ∘ inner) where
@@ -53,7 +64,7 @@ def ofSeqSubseq
 def ofSubseq
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     (f : Nat -> Nat)
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     (Φ : PointedCGHMaps (I := I) (X.subseq f) P id) :
     PointedCGHMaps (I := I) X P f :=
   Φ.ofSeqSubseq f
@@ -61,7 +72,7 @@ def ofSubseq
 @[simp] theorem ofSeqSubseq_source
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     (f : Nat -> Nat)
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {inner : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) (X.subseq f) P inner) (k : Nat) :
     (Φ.ofSeqSubseq f).source k = Φ.source k := rfl
@@ -69,7 +80,7 @@ def ofSubseq
 @[simp] theorem ofSeqSubseq_map
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     (f : Nat -> Nat)
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {inner : Nat -> Nat}
     (Φ : PointedCGHMaps (I := I) (X.subseq f) P inner) (k : Nat) :
     (Φ.ofSeqSubseq f).map k = Φ.map k := rfl
@@ -77,140 +88,25 @@ def ofSubseq
 @[simp] theorem ofSubseq_source
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     (f : Nat -> Nat)
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     (Φ : PointedCGHMaps (I := I) (X.subseq f) P id) (k : Nat) :
     (Φ.ofSubseq f).source k = Φ.source k := rfl
 
 @[simp] theorem ofSubseq_map
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     (f : Nat -> Nat)
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     (Φ : PointedCGHMaps (I := I) (X.subseq f) P id) (k : Nat) :
     (Φ.ofSubseq f).map k = Φ.map k := rfl
 
 end PointedCGHMaps
 
-namespace MetricInnerPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
-    {gInf : letI : TopologicalSpace P.M := P.topology
-      letI : ChartedSpace H P.M := P.charted
-      letI : IsManifold I ∞ P.M := P.smooth
-      Real -> SmoothRiemannianMetric I P.M}
-    (h : MetricInnerPullbackTendsto (I := I) Φ gInf) :
-    MetricInnerPullbackTendsto (I := I) (Φ.ofSeqSubseq f) gInf := by
-  intro t ht x v w
-  refine Filter.Tendsto.congr' ?_ (h t ht x v w)
-  filter_upwards with k
-  rfl
-
-end MetricInnerPullbackTendsto
-
-namespace MetricPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) (L.atTime 0) inner}
-    (h : MetricPullbackTendsto (I := I) Φ) :
-    MetricPullbackTendsto (I := I) (Φ.ofSeqSubseq f) :=
-  MetricInnerPullbackTendsto.ofSeqSubseq (I := I) f h
-
-end MetricPullbackTendsto
-
-namespace MetricRicciPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
-    {gInf : letI : TopologicalSpace P.M := P.topology
-      letI : ChartedSpace H P.M := P.charted
-      letI : IsManifold I ∞ P.M := P.smooth
-      Real -> SmoothRiemannianMetric I P.M}
-    (h : MetricRicciPullbackTendsto (I := I) Φ gInf) :
-    MetricRicciPullbackTendsto (I := I) (Φ.ofSeqSubseq f) gInf := by
-  intro t ht x v w
-  refine Filter.Tendsto.congr' ?_ (h t ht x v w)
-  filter_upwards with k
-  rfl
-
-end MetricRicciPullbackTendsto
-
-namespace RicciPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) (L.atTime 0) inner}
-    (h : RicciPullbackTendsto (I := I) Φ) :
-    RicciPullbackTendsto (I := I) (Φ.ofSeqSubseq f) :=
-  MetricRicciPullbackTendsto.ofSeqSubseq (I := I) f h
-
-end RicciPullbackTendsto
-
-namespace FunctionPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
-    {uSeq : forall k : Nat, Real -> ((X.subseq f).term (inner k)).M -> Real}
-    {uInf : Real -> P.M -> Real}
-    (h : FunctionPullbackTendsto (I := I) Φ uSeq uInf) :
-    FunctionPullbackTendsto (I := I) (Φ.ofSeqSubseq f) uSeq uInf := by
-  intro t ht x
-  refine Filter.Tendsto.congr' ?_ (h t ht x)
-  filter_upwards with k
-  rfl
-
-end FunctionPullbackTendsto
-
-namespace ScalarPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) (L.atTime 0) inner}
-    (h : ScalarPullbackTendsto (I := I) Φ) :
-    ScalarPullbackTendsto (I := I) (Φ.ofSeqSubseq f) := by
-  intro t ht x
-  refine Filter.Tendsto.congr' ?_ (h t ht x)
-  filter_upwards with k
-  rfl
-
-end ScalarPullbackTendsto
-
-namespace RicNormPullback
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) (L.atTime 0) inner}
-    (h : RicNormPullback (I := I) Φ) :
-    RicNormPullback (I := I) (Φ.ofSeqSubseq f) := by
-  intro t ht x
-  refine Filter.Tendsto.congr' ?_ (h t ht x)
-  filter_upwards with k
-  rfl
-
-end RicNormPullback
 
 namespace SourceDomainMetricData
 
 def ofSeqSubseq
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {inner : Nat -> Nat} (f : Nat -> Nat)
     {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
     (k : Nat) (D : SourceDomainMetricData (I := I) Φ k) :
@@ -230,7 +126,7 @@ def ofSeqSubseq
 
 @[simp] theorem ofSeqSubseq_derivNormSupOn
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {inner : Nat -> Nat} (f : Nat -> Nat)
     {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
     (k : Nat) (D : SourceDomainMetricData (I := I) Φ k)
@@ -244,7 +140,7 @@ namespace SourceMetricConvergenceData
 
 def ofSeqSubseq
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {inner : Nat -> Nat} (f : Nat -> Nat)
     {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
     (Cd : SourceMetricConvergenceData (I := I) Φ) :
@@ -263,7 +159,7 @@ namespace SourceSpacetimeConvergenceData
 
 theorem ofSeqSubseq
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {inner : Nat -> Nat} (f : Nat -> Nat)
     {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
     {D : forall k : Nat, SourceDomainMetricData (I := I) Φ k}
@@ -309,10 +205,26 @@ def ofSeqSubseq
     (h : SmoothCGHConverges (I := I) (X.subseq f) L inner) :
     SmoothCGHConverges (I := I) X L (f ∘ inner) where
   spatial := h.spatial.ofSeqSubseq f
-  metric_converges := h.metric_converges.ofSeqSubseq f
-  scalar_converges := h.scalar_converges.ofSeqSubseq f
-  ricci_converges := h.ricci_converges.ofSeqSubseq f
-  ricciNorm_converges := h.ricciNorm_converges.ofSeqSubseq f
+  metric_converges := by
+    intro t ht x v w
+    refine Filter.Tendsto.congr' ?_ (h.metric_converges t ht x v w)
+    filter_upwards with k
+    rfl
+  scalar_converges := by
+    intro t ht x
+    refine Filter.Tendsto.congr' ?_ (h.scalar_converges t ht x)
+    filter_upwards with k
+    rfl
+  ricci_converges := by
+    intro t ht x v w
+    refine Filter.Tendsto.congr' ?_ (h.ricci_converges t ht x v w)
+    filter_upwards with k
+    rfl
+  ricciNorm_converges := by
+    intro t ht x
+    refine Filter.Tendsto.congr' ?_ (h.ricciNorm_converges t ht x)
+    filter_upwards with k
+    rfl
   spacetime := h.spacetime.ofSeqSubseq f
 
 def ofSubseq
@@ -329,7 +241,7 @@ namespace SourceMetricCPConvergenceOnWindow
 
 theorem mono
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {D : forall k : Nat, SourceDomainMetricData (I := I) Φ k}
@@ -347,7 +259,7 @@ namespace SourceSpacetimeConvergenceData
 
 theorem of_exhausting_windows
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : Nat -> Nat}
     {Φ : PointedCGHMaps (I := I) X P subseq}
     {D : forall k : Nat, SourceDomainMetricData (I := I) Φ k}
@@ -368,47 +280,23 @@ end SourceSpacetimeConvergenceData
 
 namespace PointedCGHMaps
 
-theorem atTimeSlice_compSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {subseq : Nat -> Nat}
-    (Φ : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
-    (φ : Nat -> Nat) (hφ : StrictMono φ) (t : Real) :
-    (Φ.compSubseq φ hφ).atTimeSlice (I := I) t =
-      (Φ.atTimeSlice (I := I) t).compSubseq φ hφ := rfl
-
 end PointedCGHMaps
-
-theorem metricDerivNorm_self_eq_zero
-    {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
-    [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M) (a : Nat) (x : M) :
-    metricDerivNorm (I := I) a g g g x = 0 := by
-  rw [metricDerivNorm, metricDiffCovDerivAt, sub_self]
-  simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S, Tensor0SBundle.MetricFiberData.inner]
-
-theorem metricDerivNormSupOn_self_le_zero
-    {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
-    [IsManifold I ∞ M]
-    (K : Set M) (p : Nat) (g : SmoothRiemannianMetric I M) :
-    metricDerivNormSupOn (I := I) K p g g g ≤ 0 :=
-  metricDerivNormSupOn_le_of_forall (I := I) K p g g g 0 le_rfl
-    fun a _ x _ => by rw [metricDerivNorm_self_eq_zero]
 
 namespace PointedFlowData
 
-noncomputable def staticEuclideanLine (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) :
+noncomputable def staticEuclideanLine (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) :
     PointedFlowData.{0, 0, 0} (I := 𝓘(Real, Real)) D where
   M := Real
   basepoint := 0
-  S := PDE.RicciFlow.SolutionOn.const (euclideanMetric (E := Real)) D
-  isSolution := PDE.RicciFlow.isSolutionOn_const_euclidean_real D
+  S := DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.const (euclideanMetric (E := Real))
+  isSolution := DifferentialGeometry.RicciFlow.isSolutionOn_const_euclidean_real D
 
 end PointedFlowData
 
 namespace PointedFlowSeq
 
 noncomputable def const
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) :
     PointedFlowSeq.{u, uE, uH} (I := I) where
   D := D
@@ -419,39 +307,39 @@ end PointedFlowSeq
 namespace PointedCGHMaps
 
 noncomputable def staticEuclideanLine
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) :
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) :
     PointedCGHMaps (I := 𝓘(Real, Real))
       (PointedFlowSeq.const (PointedFlowData.staticEuclideanLine D))
       ((PointedFlowData.staticEuclideanLine D).atTime (I := 𝓘(Real, Real)) 0) id where
-  partialDiffeomorph _ := PartialDiffeomorph.refl (I := 𝓘(Real, Real)) Real
+  partialDiffeomorph _ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := 𝓘(Real, Real)) Real
   source_exhausts := by
     have hfun :
-        (fun _ : Nat => (PartialDiffeomorph.refl (I := 𝓘(Real, Real)) Real).source) =
+        (fun _ : Nat => (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl (I := 𝓘(Real, Real)) Real).source) =
           (fun _ : Nat => (Set.univ : Set Real)) := by
       funext _
       rfl
     rw [hfun]
-    exact ExhaustsByOpen.univ Real
+    exact DifferentialGeometry.Topology.ExhaustsByOpen.univ Real
   base_mem _ := Set.mem_univ _
   basepoint_map _ := rfl
 
 end PointedCGHMaps
 @[simp] theorem PointedCGHMaps.staticEuclideanLine_source
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (k : Nat) :
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (k : Nat) :
     (PointedCGHMaps.staticEuclideanLine D).source (I := 𝓘(Real, Real)) k =
       (Set.univ : Set Real) := rfl
 
 @[simp] theorem PointedCGHMaps.staticEuclideanLine_map
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (k : Nat) (x : Real) :
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) (k : Nat) (x : Real) :
     (PointedCGHMaps.staticEuclideanLine D).map (I := 𝓘(Real, Real)) k x = x := rfl
 
 @[simp] theorem PointedFlowSeq.const_subseq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) (f : Nat -> Nat) :
     (PointedFlowSeq.const F).subseq f = PointedFlowSeq.const F := rfl
 
 noncomputable def PointedCGHMaps.staticEuclideanLineOfSubseq
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) :
+    (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval) :
     PointedCGHMaps (I := 𝓘(Real, Real))
       (PointedFlowSeq.const (PointedFlowData.staticEuclideanLine D))
       ((PointedFlowData.staticEuclideanLine D).atTime (I := 𝓘(Real, Real)) 0) id :=
@@ -460,5 +348,5 @@ noncomputable def PointedCGHMaps.staticEuclideanLineOfSubseq
       ((PointedFlowData.staticEuclideanLine D).atTime (I := 𝓘(Real, Real)) 0) id from
     PointedCGHMaps.staticEuclideanLine D).ofSubseq id
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations

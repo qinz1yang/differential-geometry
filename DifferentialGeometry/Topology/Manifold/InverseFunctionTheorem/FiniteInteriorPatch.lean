@@ -1,14 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
 
-/-!
-# Finite-order inverse patches at intrinsic interior points
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 
-Actual interior charts reduce the derivative criterion to the existing finite-order inverse
-function theorem, allowing different model spaces of the same finite dimension.
--/
+public section
 
 set_option autoImplicit false
 
@@ -90,7 +86,7 @@ theorem exists_finiteInteriorPatch {n : ℕ} (hn : 1 ≤ n)
       (extChartAt 𝓘(ℝ, E) (c x) (c x))).IsInvertible :=
     (hga.mdifferentiableAt hn0).isInvertible_mfderiv_iff.mp hinv
   obtain ⟨ψ, hcxψ, hψV, hψg⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn
       hnorder hnfinite hVo hcxV hg hcoord
   let Φ := (c.trans ψ).trans d.symm
   have hEq : EqOn f Φ Φ.source := by

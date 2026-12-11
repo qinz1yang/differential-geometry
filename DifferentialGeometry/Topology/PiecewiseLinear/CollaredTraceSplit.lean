@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDiskPair
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapHomeomorph
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDiskPair
+
+public section
 
 open Set Topology
 
@@ -16,7 +20,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem HasFiniteCollaredTrace.exists_split_reducing_nullTraceCount_with_cap
     {I H K R T L O F : Set E3} (h : HasFiniteCollaredTrace L T) (hT : IsPLTorus T)
-    (h303 : Moise303) (hI : IsOpen I) (hIc : IsConnected I)
+    (h303 : SeparationPreservingAnnularSplit) (hI : IsOpen I) (hIc : IsConnected I)
     (hHI : H ⊆ I) (hKI : K ⊆ I) (hHK : Disjoint H K)
     (hH : IsClosed (((↑) : I → E3) ⁻¹' H)) (hK : IsClosed (((↑) : I → E3) ⁻¹' K))
     (hCI : R ∪ (T ∪ L) ⊆ I) (hC : IsSeparatorIn I (R ∪ (T ∪ L)) H K)
@@ -130,7 +134,7 @@ theorem HasFiniteCollaredTrace.exists_split_reducing_nullTraceCount_with_cap
 
 theorem HasFiniteCollaredTrace.exists_split_reducing_nullTraceCount
     {I H K R T L O F : Set E3} (h : HasFiniteCollaredTrace L T) (hT : IsPLTorus T)
-    (h303 : Moise303) (hI : IsOpen I) (hIc : IsConnected I)
+    (h303 : SeparationPreservingAnnularSplit) (hI : IsOpen I) (hIc : IsConnected I)
     (hHI : H ⊆ I) (hKI : K ⊆ I) (hHK : Disjoint H K)
     (hH : IsClosed (((↑) : I → E3) ⁻¹' H)) (hK : IsClosed (((↑) : I → E3) ⁻¹' K))
     (hCI : R ∪ (T ∪ L) ⊆ I) (hC : IsSeparatorIn I (R ∪ (T ∪ L)) H K)

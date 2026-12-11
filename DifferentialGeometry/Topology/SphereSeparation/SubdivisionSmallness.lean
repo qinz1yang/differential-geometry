@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.SubdivisionOperator
-import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
-import DifferentialGeometry.Topology.SphereSeparation.LocallyNilpotentHomotopy
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Topology.SphereSeparation.LocallyNilpotentHomotopy
+public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+public import DifferentialGeometry.Topology.SphereSeparation.SubdivisionOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,9 +16,6 @@ open Simplicial
 open scoped Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
-
-
-
 
 abbrev BarycentricWord (n k : ℕ) :=
   Fin k → Equiv.Perm (Fin (n + 1))
@@ -50,15 +51,14 @@ theorem range_iteratedBarycentricSimplexMap_succ_subset
   rintro _ ⟨x, rfl⟩
   exact ⟨barycentricPermutationSimplexMap (w (Fin.last k)) x, rfl⟩
 
-
 noncomputable def singularSimplexIteratedBarycentricPiece
     {X : Type} [TopologicalSpace X] {n k : ℕ}
     (s : C(Convexity.StdSimplex ℝ (Fin (n + 1)), X))
     (w : BarycentricWord n k) :
     C(Convexity.StdSimplex ℝ (Fin (n + 1)), X) :=
-  s.comp ((toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
+  s.comp ((ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1))).symm).comp
     ((iteratedBarycentricSimplexMap n k w).comp
-      (toContinuousMap (coordinateHomeomorph ℝ (Fin (n + 1))))))
+      (ContinuousMap.ofClass (coordinateHomeomorph ℝ (Fin (n + 1))))))
 
 theorem range_singularSimplexIteratedBarycentricPiece_subset
     {X : Type} [TopologicalSpace X] {n k : ℕ}
@@ -80,8 +80,6 @@ theorem singularSimplexIteratedBarycentricPiece_smallFor_twoSets
   hs.imp
     ((range_singularSimplexIteratedBarycentricPiece_subset s w).trans)
     ((range_singularSimplexIteratedBarycentricPiece_subset s w).trans)
-
-
 
 noncomputable def barycentricResidual {n : ℕ} (hn : 0 < n)
     (σ : Equiv.Perm (Fin (n + 1))) (k : Fin (n + 1)) :
@@ -259,7 +257,6 @@ theorem affineStandardSimplexMap_comp
       intro j _
       ring
 
-
 theorem affineStandardSimplexMap_vertex_eq_id
     {ι : Type} [Fintype ι] [DecidableEq ι] :
     affineStandardSimplexMap
@@ -276,7 +273,6 @@ theorem affineStandardSimplexMap_vertex_eq_id
   · intro b _ hba
     simp [Ne.symm hba]
   · simp
-
 
 theorem exists_affineStandardSimplexMap_eq_iterated
     (n k : ℕ) (w : BarycentricWord n k) :
@@ -396,7 +392,7 @@ theorem subset_openCover_of_diam_lt_lebesgueNumber
     {Y : Type} [PseudoMetricSpace Y] {ι : Sort*}
     (U : ι → Set Y) {K : Set Y} (hK : K.Nonempty)
     (hKbounded : Bornology.IsBounded K)
-    {δ : ℝ} (_hδ : 0 < δ)
+    {δ : ℝ}
     (hball : ∀ x ∈ K, ∃ i, Metric.ball x δ ⊆ U i)
     (hdiam : Metric.diam K < δ) :
     ∃ i, K ⊆ U i := by
@@ -407,7 +403,6 @@ theorem subset_openCover_of_diam_lt_lebesgueNumber
   rw [dist_comm]
   exact (Metric.dist_le_diam_of_mem hKbounded hx hy).trans_lt hdiam
 
-
 theorem isCompact_range_iteratedBarycentricSimplexMap
     (n k : ℕ) (w : BarycentricWord n k) :
     IsCompact (Set.range (iteratedBarycentricSimplexMap n k w)) :=
@@ -416,7 +411,7 @@ theorem isCompact_range_iteratedBarycentricSimplexMap
 theorem iteratedBarycentricSimplexMap_subordinate_of_diam_lt
     {n k : ℕ} {ι : Sort*}
     (U : ι → Set (coordinateSet ℝ (Fin (n + 1))))
-    (w : BarycentricWord n k) {δ : ℝ} (_hδ : 0 < δ)
+    (w : BarycentricWord n k) {δ : ℝ}
     (hball : ∀ x : coordinateSet ℝ (Fin (n + 1)),
       ∃ i, Metric.ball x δ ⊆ U i)
     (hdiam : Metric.diam
@@ -426,7 +421,7 @@ theorem iteratedBarycentricSimplexMap_subordinate_of_diam_lt
     (K := Set.range (iteratedBarycentricSimplexMap n k w)) U
     ⟨_, ⟨coordinateSingle (0 : Fin (n + 1)), rfl⟩⟩
     (isCompact_range_iteratedBarycentricSimplexMap n k w).isBounded
-    _hδ (fun x _ ↦ hball x) hdiam
+    (fun x _ ↦ hball x) hdiam
 
 theorem singularSimplexIteratedBarycentricPiece_subordinate_of_diam_lt
     {X : Type} [TopologicalSpace X] {n : ℕ} {ι : Sort*}
@@ -447,7 +442,7 @@ theorem singularSimplexIteratedBarycentricPiece_subordinate_of_diam_lt
   refine ⟨δ, hδ, fun k w hdiam ↦ ?_⟩
   obtain ⟨i, hi⟩ := iteratedBarycentricSimplexMap_subordinate_of_diam_lt
     (fun i ↦ (fun x => s ((coordinateHomeomorph ℝ (Fin (n + 1))).symm x)) ⁻¹' U i)
-    w hδ hball hdiam
+    w hball hdiam
   refine ⟨i, ?_⟩
   rintro _ ⟨x, rfl⟩
   exact hi ⟨coordinateHomeomorph ℝ (Fin (n + 1)) x, rfl⟩
@@ -494,23 +489,12 @@ theorem exists_iterate_singularSimplex_smallFor_twoSetCover
   · exact Or.inl hi
   · exact Or.inr hi
 
-
-
 noncomputable def iteratedBarycentricPieceOfSingularSimplex
     (X : TopCat) {n k : ℕ}
     (s : (TopCat.toSSet.obj X) _⦋n⦌) (w : BarycentricWord n k) :
     (TopCat.toSSet.obj X) _⦋n⦌ :=
   (X.toSSetObjEquiv _).symm
     (singularSimplexIteratedBarycentricPiece (X.toSSetObjEquiv _ s) w)
-
-@[simp]
-theorem toSSetObjEquiv_iteratedBarycentricPieceOfSingularSimplex
-    (X : TopCat) {n k : ℕ}
-    (s : (TopCat.toSSet.obj X) _⦋n⦌) (w : BarycentricWord n k) :
-    X.toSSetObjEquiv _
-        (iteratedBarycentricPieceOfSingularSimplex X s w) =
-      singularSimplexIteratedBarycentricPiece (X.toSSetObjEquiv _ s) w :=
-  Equiv.apply_symm_apply _ _
 
 @[simp]
 theorem iteratedBarycentricPieceOfSingularSimplex_zero
@@ -662,7 +646,7 @@ noncomputable def smallIteratedBarycentricSimplex
     (smallSingularSubcomplex X V W : SSet) _⦋n⦌ :=
   ⟨iteratedBarycentricPieceOfSingularSimplex X s w,
     mem_smallSingularSubcomplex_of_smallFor X V W _ (by
-      simpa only [toSSetObjEquiv_iteratedBarycentricPieceOfSingularSimplex]
+      simpa only [iteratedBarycentricPieceOfSingularSimplex, Equiv.apply_symm_apply]
         using hw)⟩
 
 noncomputable def smallChainLiftOfSubdivisionGenerator
@@ -807,8 +791,6 @@ theorem singularBarycentricSubdivisionIterate_f_apply
             ((singularBarycentricSubdivisionIterate X k).f n x) = _
       rw [Function.iterate_succ_apply', ih]
 
-
-
 theorem kernel_persists_under_iterate
     {M Q : ModuleCat ℤ} (f : M ⟶ M) (q : M ⟶ Q)
     (hstable : ∀ x : M, q x = 0 → q (f x) = 0) :
@@ -823,21 +805,6 @@ theorem kernel_persists_under_iterate
       rw [Function.iterate_succ_apply']
       exact hstable _ (ih x hx)
 
-theorem ModuleEndomorphism.iterate_zsmul
-    {M : ModuleCat ℤ} (f : M ⟶ M) (k : ℕ) (r : ℤ) (x : M) :
-    (f^[k]) (r • x) = r • (f^[k]) x := by
-  induction k generalizing x with
-  | zero => rfl
-  | succ k ih =>
-      calc
-        (f^[k + 1]) (r • x) = f ((f^[k]) (r • x)) :=
-          Function.iterate_succ_apply' f k (r • x)
-        _ = f (r • (f^[k]) x) := congrArg (fun y ↦ f y) (ih x)
-        _ = r • f ((f^[k]) x) :=
-          f.hom.toAddMonoidHom.map_zsmul r _
-        _ = r • (f^[k + 1]) x := congrArg (fun y ↦ r • y)
-          (Function.iterate_succ_apply' f k x).symm
-
 def eventuallyKernelSubmodule
     {M Q : ModuleCat ℤ} (f : M ⟶ M) (q : M ⟶ Q)
     (hstable : ∀ x : M, q x = 0 → q (f x) = 0) :
@@ -850,7 +817,10 @@ def eventuallyKernelSubmodule
     obtain ⟨k, hk⟩ := hx
     obtain ⟨l, hl⟩ := hy
     refine ⟨k + l, ?_⟩
-    rw [ModuleEndomorphism.iterate_add, map_add]
+    have hadd : (f^[k + l]) (x + y) =
+        (f^[k + l]) x + (f^[k + l]) y :=
+      iterate_map_add (f.hom.toAddMonoidHom) (k + l) x y
+    rw [hadd, map_add]
     have hx' : q ((f^[k + l]) x) = 0 := by
       rw [Nat.add_comm, Function.iterate_add_apply]
       exact kernel_persists_under_iterate f q hstable l _ hk
@@ -861,7 +831,8 @@ def eventuallyKernelSubmodule
   smul_mem' r x hx := by
     obtain ⟨k, hk⟩ := hx
     refine ⟨k, ?_⟩
-    have hiter := ModuleEndomorphism.iterate_zsmul f k r x
+    have hiter : (f^[k]) (r • x) = r • (f^[k]) x :=
+      iterate_map_zsmul (f.hom.toAddMonoidHom) k x r
     have hz : q ((f^[k]) (r • x)) = 0 := by
       calc
         q ((f^[k]) (r • x)) = q (r • (f^[k]) x) :=

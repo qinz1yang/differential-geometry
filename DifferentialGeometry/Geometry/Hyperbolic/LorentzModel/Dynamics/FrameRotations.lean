@@ -2,56 +2,59 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Conformal.Euclidean.BoundaryRealization
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Generation
+module
+
+public import DifferentialGeometry.Geometry.Conformal.Euclidean.BoundaryRealization
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Generation
+
+@[expose] public section
 
 noncomputable section
 
 open Set Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
 open scoped Topology
 
 namespace DifferentialGeometry.FrameRotations
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary BoundaryTopology
-open Horospherical EuclideanBoundary MobiusBoundary GeodesicFlow
-open LorentzGenerators TransverseGeneration BoundaryChartAction
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations GeodesicFlow
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartAction
 
 variable {m : ℕ}
 
 local instance : MulAction (IsometryGroup m) (BoundaryH (m + 1)) :=
   poBoundaryMulAction (by omega)
 
-def rotation (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) : IsometryGroup m :=
-  QuotientGroup.mk' _ (rotLor (DifferentialGeometry.LiouvilleBoundary.conformalMatrix_orthogonal R.toLinearIsometry))
+protected def rotation (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) : IsometryGroup m :=
+  QuotientGroup.mk' _ (rotLor (DifferentialGeometry.Geometry.Conformal.Euclidean.conformalMatrix_orthogonal R.toLinearIsometry))
 
 theorem rotation_embed (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) (x : Horizontal m) :
-    rotation R • embed x = embed (R x) := by
+    FrameRotations.rotation R • embed x = embed (R x) := by
   change (QuotientGroup.mk' _ (rotLor _) : IsometryGroup m) •
-    horo (DifferentialGeometry.LiouvilleBoundary.eucEquiv x) = horo (DifferentialGeometry.LiouvilleBoundary.eucEquiv (R x))
+    horo (DifferentialGeometry.Geometry.Conformal.Euclidean.eucEquiv x) = horo (DifferentialGeometry.Geometry.Conformal.Euclidean.eucEquiv (R x))
   calc
-    _ = horo (DifferentialGeometry.LiouvilleBoundary.conformalMatrix R.toLinearIsometry *ᵥ
-        DifferentialGeometry.LiouvilleBoundary.eucEquiv x) :=
-      rot_po_smul_horo (DifferentialGeometry.LiouvilleBoundary.conformalMatrix_orthogonal R.toLinearIsometry) _
+    _ = horo (DifferentialGeometry.Geometry.Conformal.Euclidean.conformalMatrix R.toLinearIsometry *ᵥ
+        DifferentialGeometry.Geometry.Conformal.Euclidean.eucEquiv x) :=
+      rot_po_smul_horo (DifferentialGeometry.Geometry.Conformal.Euclidean.conformalMatrix_orthogonal R.toLinearIsometry) _
     _ = _ := by
-      rw [← DifferentialGeometry.LiouvilleBoundary.transLinear_eq_mulVec, DifferentialGeometry.LiouvilleBoundary.transLinear_apply,
+      rw [← DifferentialGeometry.Geometry.Conformal.Euclidean.transLinear_eq_mulVec, DifferentialGeometry.Geometry.Conformal.Euclidean.transLinear_apply,
         ContinuousLinearEquiv.symm_apply_apply]
       rfl
 
 theorem rotation_infty (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) :
-    rotation R • (ptInfty : BoundaryH (m + 1)) = ptInfty := by
+    FrameRotations.rotation R • (ptInfty : BoundaryH (m + 1)) = ptInfty := by
   by_contra h
-  have he : rotation R • embed (R.symm (coords (rotation R • ptInfty))) =
-      rotation R • ptInfty := by
+  have he : FrameRotations.rotation R • embed (R.symm (coords (FrameRotations.rotation R • ptInfty))) =
+      FrameRotations.rotation R • ptInfty := by
     rw [rotation_embed, R.apply_symm_apply, embed_coords h]
-  exact embed_ne_infty _ (MulAction.injective (rotation R) he)
+  exact embed_ne_infty _ (MulAction.injective (FrameRotations.rotation R) he)
 
 variable [Nonempty (Fin m)]
 
 theorem eq_of_embed {g h : IsometryGroup m}
     (he : ∀ x : Horizontal m, g • embed x = h • embed x) : g = h := by
-  apply LorentzGenerators.eq_of_horo (by
+  apply DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.eq_of_horo (by
     have h : 0 < m := by
       simpa using Fintype.card_pos_iff.mpr (inferInstance : Nonempty (Fin m))
     omega)
@@ -59,29 +62,29 @@ theorem eq_of_embed {g h : IsometryGroup m}
   exact he ((EuclideanSpace.equiv (Fin m) ℝ).symm x)
 
 theorem rotation_mul (R S : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) :
-    rotation (R * S) = rotation R * rotation S := by
+    FrameRotations.rotation (R * S) = FrameRotations.rotation R * FrameRotations.rotation S := by
   apply eq_of_embed
   intro x
   simp only [mul_smul, rotation_embed, LinearIsometryEquiv.coe_mul, Function.comp_def]
 
-theorem rotation_one : rotation (1 : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) = 1 := by
+theorem rotation_one : FrameRotations.rotation (1 : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) = 1 := by
   apply eq_of_embed
   intro x
   rw [rotation_embed, one_smul]
   rfl
 
 theorem rotation_inv (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) :
-    rotation R⁻¹ = (rotation R)⁻¹ := by
+    FrameRotations.rotation R⁻¹ = (FrameRotations.rotation R)⁻¹ := by
   apply eq_inv_of_mul_eq_one_right
   rw [← rotation_mul, mul_inv_cancel, rotation_one]
 
 theorem rotation_translation (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) (b : Horizontal m) :
-    rotation R * translation (fun i => b i) * (rotation R)⁻¹ =
+    FrameRotations.rotation R * translation (fun i => b i) * (FrameRotations.rotation R)⁻¹ =
       translation (fun i => R b i) := by
   apply eq_of_embed
   intro x
   rw [← rotation_inv]
-  simp only [mul_smul, rotation_embed, BoundaryMeasure.translation_embed,
+  simp only [mul_smul, rotation_embed, DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Measure.translation_embed,
     map_add, LinearIsometryEquiv.coe_inv, R.apply_symm_apply]
 
 omit [Nonempty (Fin m)] in
@@ -103,7 +106,7 @@ theorem inversion_embed {x : Horizontal m} (hx : x ≠ 0) :
     _ = _ := by rw [normSq_horizontal]; rfl
 
 theorem rotation_inversion (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) :
-    rotation R * (inversion : IsometryGroup m) = inversion * rotation R := by
+    FrameRotations.rotation R * (inversion : IsometryGroup m) = inversion * FrameRotations.rotation R := by
   apply eq_of_embed
   intro x
   by_cases hx : x = 0
@@ -114,17 +117,17 @@ theorem rotation_inversion (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) :
       map_smul, R.norm_map]
 
 theorem rotation_conjugate_inversion (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) :
-    rotation R * (inversion : IsometryGroup m) * (rotation R)⁻¹ = inversion := by
+    FrameRotations.rotation R * (inversion : IsometryGroup m) * (FrameRotations.rotation R)⁻¹ = inversion := by
   rw [rotation_inversion, mul_inv_cancel_right]
 
 theorem rotation_oppositeTranslation (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m)
     (b : Horizontal m) :
-    rotation R * oppositeTranslation (fun i => b i) * (rotation R)⁻¹ =
+    FrameRotations.rotation R * oppositeTranslation (fun i => b i) * (FrameRotations.rotation R)⁻¹ =
       oppositeTranslation (fun i => R b i) := by
   calc
-    _ = (rotation R * inversion * (rotation R)⁻¹) *
-        (rotation R * translation (fun i => b i) * (rotation R)⁻¹) *
-        (rotation R * inversion * (rotation R)⁻¹) := by
+    _ = (FrameRotations.rotation R * inversion * (FrameRotations.rotation R)⁻¹) *
+        (FrameRotations.rotation R * translation (fun i => b i) * (FrameRotations.rotation R)⁻¹) *
+        (FrameRotations.rotation R * inversion * (FrameRotations.rotation R)⁻¹) := by
       simp only [oppositeTranslation]
       group
     _ = _ := by rw [rotation_conjugate_inversion, rotation_translation]; rfl
@@ -167,9 +170,9 @@ theorem mirror_basis_apply (i : Fin m) (x : Horizontal m) (j : Fin m) :
   · ring
 
 theorem rotation_mirror_basis (i : Fin m) :
-    rotation (mirror (basisVector i)) = reflection i := by
+    FrameRotations.rotation (mirror (basisVector i)) = reflection i := by
   have hd (x : Horizontal m) : denominator (reflectionLor i) x = 1 := by
-    change vHeight (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat i.castSucc *ᵥ horoVec (fun j => x j)) = 1
+    change vHeight (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat i.castSucc *ᵥ horoVec (fun j => x j)) = 1
     simpa only [vHeight, tc, signMat_mulVec_apply, Sum.elim_inr, Sum.elim_inl,
       ite_eq_right (Fin.castSucc_ne_last i).symm, one_mul] using vHeight_horoVec (fun j => x j)
   have hf (x : Horizontal m) : x ∈ chartDomain (reflection i) :=
@@ -178,7 +181,7 @@ theorem rotation_mirror_basis (i : Fin m) :
     ext j
     rw [show reflection i = QuotientGroup.mk' _ (reflectionLor i) from rfl,
       chartAction_mk_apply, hd, div_one, mirror_basis_apply]
-    change (DifferentialGeometry.ProjectiveOrthogonalGroup.Center.signMat i.castSucc *ᵥ horoVec (fun k => x k)) (Sum.inl j.castSucc) = _
+    change (DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.signMat i.castSucc *ᵥ horoVec (fun k => x k)) (Sum.inl j.castSucc) = _
     simp only [signMat_mulVec_apply, Sum.elim_inl, Fin.castSucc_inj, horoVec_castSucc]
     split_ifs <;> simp
   apply eq_of_embed
@@ -186,11 +189,11 @@ theorem rotation_mirror_basis (i : Fin m) :
   rw [rotation_embed, ← embed_chartAction (reflection i) (hf x), hc]
 
 theorem rotation_conjugate_weyl (R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m) (v : Horizontal m) :
-    rotation R * (rotation (mirror v) * inversion) * (rotation R)⁻¹ =
-      rotation (mirror (R v)) * inversion := by
+    FrameRotations.rotation R * (FrameRotations.rotation (mirror v) * inversion) * (FrameRotations.rotation R)⁻¹ =
+      FrameRotations.rotation (mirror (R v)) * inversion := by
   calc
-    _ = (rotation R * rotation (mirror v) * (rotation R)⁻¹) *
-        (rotation R * inversion * (rotation R)⁻¹) := by group
+    _ = (FrameRotations.rotation R * FrameRotations.rotation (mirror v) * (FrameRotations.rotation R)⁻¹) *
+        (FrameRotations.rotation R * inversion * (FrameRotations.rotation R)⁻¹) := by group
     _ = _ := by
       rw [rotation_conjugate_inversion, ← rotation_inv, ← rotation_mul, ← rotation_mul,
         ← mirror_map]
@@ -203,7 +206,7 @@ theorem weyl_mirror_mem (H : Subgroup (IsometryGroup m))
     (hT : ∀ b : Fin m → ℝ, translation b ∈ H)
     (hO : ∀ b : Fin m → ℝ, oppositeTranslation b ∈ H)
     {v : Horizontal m} (hv : v ≠ 0) :
-    rotation (mirror v) * inversion ∈ H := by
+    FrameRotations.rotation (mirror v) * inversion ∈ H := by
   classical
   let i : Fin m := Classical.choice inferInstance
   let u : Horizontal m := ‖v‖⁻¹ • v
@@ -211,23 +214,23 @@ theorem weyl_mirror_mem (H : Subgroup (IsometryGroup m))
   let R : Horizontal m ≃ₗᵢ[ℝ] Horizontal m := mirror (basisVector i - u)
   have hR : R (basisVector i) = u :=
     Submodule.reflection_sub (by rw [norm_basisVector, hu])
-  let H' : Subgroup (IsometryGroup m) := H.comap (MulAut.conj (rotation R)).toMonoidHom
+  let H' : Subgroup (IsometryGroup m) := H.comap (MulAut.conj (FrameRotations.rotation R)).toMonoidHom
   have hT' (b : Fin m → ℝ) : translation b ∈ H' := by
-    change rotation R * translation b * (rotation R)⁻¹ ∈ H
+    change FrameRotations.rotation R * translation b * (FrameRotations.rotation R)⁻¹ ∈ H
     have he := rotation_translation R ((EuclideanSpace.equiv (Fin m) ℝ).symm b)
-    change rotation R * translation b * (rotation R)⁻¹ = _ at he
+    change FrameRotations.rotation R * translation b * (FrameRotations.rotation R)⁻¹ = _ at he
     rw [he]
     exact hT _
   have hO' (b : Fin m → ℝ) : oppositeTranslation b ∈ H' := by
-    change rotation R * oppositeTranslation b * (rotation R)⁻¹ ∈ H
+    change FrameRotations.rotation R * oppositeTranslation b * (FrameRotations.rotation R)⁻¹ ∈ H
     have he := rotation_oppositeTranslation R ((EuclideanSpace.equiv (Fin m) ℝ).symm b)
-    change rotation R * oppositeTranslation b * (rotation R)⁻¹ = _ at he
+    change FrameRotations.rotation R * oppositeTranslation b * (FrameRotations.rotation R)⁻¹ = _ at he
     rw [he]
     exact hO _
   have hw := H'.mul_mem (H'.mul_mem (hT' (Pi.single i 1)) (hO' (Pi.single i (-1))))
     (hT' (Pi.single i 1))
   rw [three_unipotents] at hw
-  change rotation R * (reflection i * inversion) * (rotation R)⁻¹ ∈ H at hw
+  change FrameRotations.rotation R * (reflection i * inversion) * (FrameRotations.rotation R)⁻¹ ∈ H at hw
   rw [← rotation_mirror_basis, rotation_conjugate_weyl, hR] at hw
   have hm : mirror u = mirror v := mirror_smul (inv_ne_zero (norm_ne_zero_iff.mpr hv)) v
   rwa [hm] at hw
@@ -236,15 +239,15 @@ theorem rotation_mirror_pair_mem (H : Subgroup (IsometryGroup m))
     (hT : ∀ b : Fin m → ℝ, translation b ∈ H)
     (hO : ∀ b : Fin m → ℝ, oppositeTranslation b ∈ H)
     {v w : Horizontal m} (hv : v ≠ 0) (hw : w ≠ 0) :
-    rotation (mirror v * mirror w) ∈ H := by
+    FrameRotations.rotation (mirror v * mirror w) ∈ H := by
   have h := H.mul_mem (weyl_mirror_mem H hT hO hv) (weyl_mirror_mem H hT hO hw)
-  have he : (rotation (mirror v) * inversion) * (rotation (mirror w) * inversion) =
-      rotation (mirror v * mirror w) := by
+  have he : (FrameRotations.rotation (mirror v) * inversion) * (FrameRotations.rotation (mirror w) * inversion) =
+      FrameRotations.rotation (mirror v * mirror w) := by
     calc
-      _ = rotation (mirror v) * (inversion * rotation (mirror w)) * inversion := by group
-      _ = rotation (mirror v) * (rotation (mirror w) * inversion) * inversion := by
+      _ = FrameRotations.rotation (mirror v) * (inversion * FrameRotations.rotation (mirror w)) * inversion := by group
+      _ = FrameRotations.rotation (mirror v) * (FrameRotations.rotation (mirror w) * inversion) * inversion := by
         rw [← rotation_inversion]
-      _ = (rotation (mirror v) * rotation (mirror w)) * (inversion * inversion) := by group
+      _ = (FrameRotations.rotation (mirror v) * FrameRotations.rotation (mirror w)) * (inversion * inversion) := by group
       _ = _ := by rw [inversion_sq, mul_one, ← rotation_mul]
   rwa [he] at h
 
@@ -262,7 +265,7 @@ theorem basisVector_sub_ne_zero {i j : Fin m} (hij : i ≠ j) :
 theorem quarterTurn_mem (H : Subgroup (IsometryGroup m))
     (hT : ∀ b : Fin m → ℝ, translation b ∈ H)
     (hO : ∀ b : Fin m → ℝ, oppositeTranslation b ∈ H)
-    {i j : Fin m} (hij : i ≠ j) : rotation (quarterTurn i j) ∈ H :=
+    {i j : Fin m} (hij : i ≠ j) : FrameRotations.rotation (quarterTurn i j) ∈ H :=
   rotation_mirror_pair_mem H hT hO (basisVector_sub_ne_zero hij)
     (norm_ne_zero_iff.mp (by rw [norm_basisVector]; exact one_ne_zero))
 

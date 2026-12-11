@@ -1,13 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.UhlenbeckReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.HeatCommutator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PEvolution
+module
+
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PEvolution
+public import DifferentialGeometry.Analysis.Estimates.WeightedSums
+public import DifferentialGeometry.Geometry.Curvature.HamiltonPIdentities
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Estimates
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open scoped BigOperators
 
@@ -23,20 +29,6 @@ def hamiltonCurvatureCommutatorComponent
   ∑ p : Idx,
     (R c d p i * R p j k l + R c d p j * R i p k l +
       R c d p k * R i j p l + R c d p l * R i j k p)
-
-private theorem sum_cycle_four
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d) =
-      ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, ∑ a : Idx, F a b c d := by
-  calc
-    (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d) =
-        ∑ b : Idx, ∑ a : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d :=
-      Finset.sum_comm
-    _ = ∑ b : Idx, ∑ c : Idx, ∑ a : Idx, ∑ d : Idx, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => Finset.sum_comm
-    _ = ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, ∑ a : Idx, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => ?_
-      refine Finset.sum_congr rfl fun c _ => Finset.sum_comm
 
 theorem hamiltonCurvatureCommutator_contraction
     (R : Idx -> Idx -> Idx -> Idx -> Real)
@@ -64,7 +56,7 @@ theorem hamiltonCurvatureCommutator_contraction
           Ric d e * (R c d p c * R p a e b)) =
           ∑ d : Idx, ∑ e : Idx, ∑ p : Idx, ∑ c : Idx,
             Ric d e * (R c d p c * R p a e b) :=
-        sum_cycle_four (fun c d e p => Ric d e * (R c d p c * R p a e b))
+        sum_four_rotate (fun c d e p => Ric d e * (R c d p c * R p a e b))
       _ = ∑ d : Idx, ∑ e : Idx, ∑ p : Idx,
           Ric d e * Ric d p * R p a e b := by
         refine Finset.sum_congr rfl fun d _ => ?_
@@ -85,7 +77,7 @@ theorem hamiltonCurvatureCommutator_contraction
         refine Finset.sum_congr rfl fun d _ => ?_
         refine Finset.sum_congr rfl fun e _ => ?_
         refine Finset.sum_congr rfl fun p _ => ?_
-        rw [hRm.swap12 p a e b]
+        rw [hRm.antisymm12 p a e b]
         ring_nf
       _ = -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
           Ric c d * Ric c e * R a d e b) := by
@@ -110,7 +102,7 @@ theorem hamiltonCurvatureCommutator_contraction
       have hBianchi (u v : Idx) :
           R b u e v - R e u b v = -R e b u v := by
         have h := hRm.bianchi b u e v
-        rw [hRm.swap12 e u b v]
+        rw [hRm.antisymm12 e u b v]
         linarith
       calc
         (∑ c : Idx, ∑ p : Idx, R c d p a * R c p e b) =
@@ -118,9 +110,9 @@ theorem hamiltonCurvatureCommutator_contraction
               -(R a p d c * R e b p c) := by
           refine Finset.sum_congr rfl fun c _ => ?_
           refine Finset.sum_congr rfl fun p _ => ?_
-          rw [hRm.pair c d p a, hRm.swap12 p a c d,
-            hRm.swap34 a p c d, hRm.pair c p e b,
-            hRm.swap34 e b c p]
+          rw [hRm.pair c d p a, hRm.antisymm12 p a c d,
+            hRm.antisymm34 a p c d, hRm.pair c p e b,
+            hRm.antisymm34 e b c p]
           ring_nf
         _ = -(∑ u : Idx, ∑ v : Idx,
             R a u d v * R e b u v) := by
@@ -178,8 +170,8 @@ theorem hamiltonCurvatureCommutator_contraction
           ∑ u : Idx, ∑ v : Idx, R a u b v * R d u e v := by
       refine Finset.sum_congr rfl fun c _ => ?_
       refine Finset.sum_congr rfl fun p _ => ?_
-      rw [hRm.swap12 c d p e, hRm.swap34 d c p e,
-        hRm.swap12 c a p b, hRm.swap34 a c p b]
+      rw [hRm.antisymm12 c d p e, hRm.antisymm34 d c p e,
+        hRm.antisymm12 c a p b, hRm.antisymm34 a c p b]
       ring_nf
     calc
       (∑ c : Idx, ∑ d : Idx, ∑ e : Idx, ∑ p : Idx,
@@ -228,8 +220,8 @@ theorem hamiltonCurvatureCommutator_contraction
               -(R a c e p * R d c b p) := by
           refine Finset.sum_congr rfl fun c _ => ?_
           refine Finset.sum_congr rfl fun p _ => ?_
-          rw [hRm.swap12 c d p b, hRm.swap34 d c p b,
-            hRm.swap12 c a e p]
+          rw [hRm.antisymm12 c d p b, hRm.antisymm34 d c p b,
+            hRm.antisymm12 c a e p]
           ring_nf
         _ = _ := by simp only [Finset.sum_neg_distrib]
     calc
@@ -320,7 +312,7 @@ theorem hamilton_contracted_nabla2_curvature
       (fun slots : Fin 4 -> Idx => R (slots 0) (slots 1) (slots 2) (slots 3))
       (fun c d (slots : Fin 4 -> Idx) =>
         nabla2R c d (slots 0) (slots 1) (slots 2) (slots 3))
-      hComm hRm.swap34 c d
+      hComm hRm.antisymm34 c d
       (fun q : Fin 4 =>
         if q = 0 then i else if q = 1 then j else if q = 2 then k else l)
     simpa [Fin.sum_univ_four, hamiltonCurvatureCommutatorComponent,
@@ -589,137 +581,6 @@ theorem hamilton_divP_gradient_reaction_regroup
   simp only [P] at hFirst hSecond hGradient
   linear_combination (norm := ring_nf) hFirst + hSecond + 2 * hGradient
 
-theorem hamilton_divP_nablaP_reaction_regroup
-    (R : Idx -> Idx -> Idx -> Idx -> Real)
-    (Ric divP : Idx -> Idx -> Real)
-    (nablaP : Idx -> Idx -> Idx -> Idx -> Real)
-    (hRm : Rm04Symm R)
-    (hTrace : forall a d, (∑ e : Idx, R e a d e) = Ric a d)
-    (hDivP : forall a b, (∑ c : Idx, nablaP c c a b) = divP a b)
-    (a b : Idx) :
-    2 * ((∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-        R c d e a * nablaP c d e b) +
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-        R c d e b * nablaP c d a e) +
-      ∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-        R a d e b * nablaP c c d e) +
-      (∑ c : Idx,
-        curvatureSlotActionContraction R
-          (fun e (slots : Fin 3 -> Idx) =>
-            nablaP e (slots 0) (slots 1) (slots 2)) c
-          (fun q : Fin 3 => if q = 0 then c else if q = 1 then a else b)) =
-      2 * ∑ c : Idx, ∑ d : Idx, R a c d b * divP c d +
-      2 * ∑ c : Idx, ∑ d : Idx, Ric c d * nablaP c d a b := by
-  classical
-  have hCancelA :
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-          R c d e a * nablaP c d e b) +
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-          R c e d a * nablaP e c d b) = 0 := by
-    have hswap :
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d a * nablaP e c d b) =
-          -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-            R c d e a * nablaP c d e b) := by
-      calc
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d a * nablaP e c d b) =
-          ∑ e : Idx, ∑ c : Idx, ∑ d : Idx,
-            R c e d a * nablaP e c d b := Finset.sum_comm
-        _ = ∑ e : Idx, ∑ c : Idx, ∑ d : Idx,
-            -(R e c d a * nablaP e c d b) := by
-          refine Finset.sum_congr rfl fun e _ => ?_
-          refine Finset.sum_congr rfl fun c _ => ?_
-          refine Finset.sum_congr rfl fun d _ => ?_
-          rw [hRm.swap12 e c d a]
-          ring_nf
-        _ = -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-            R c d e a * nablaP c d e b) := by
-          simp only [Finset.sum_neg_distrib]
-    rw [hswap]
-    ring_nf
-  have hCancelB :
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-          R c d e b * nablaP c d a e) +
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-          R c e d b * nablaP e c a d) = 0 := by
-    have hswap :
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d b * nablaP e c a d) =
-          -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-            R c d e b * nablaP c d a e) := by
-      calc
-        (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d b * nablaP e c a d) =
-          ∑ e : Idx, ∑ c : Idx, ∑ d : Idx,
-            R c e d b * nablaP e c a d := Finset.sum_comm
-        _ = ∑ e : Idx, ∑ c : Idx, ∑ d : Idx,
-            -(R e c d b * nablaP e c a d) := by
-          refine Finset.sum_congr rfl fun e _ => ?_
-          refine Finset.sum_congr rfl fun c _ => ?_
-          refine Finset.sum_congr rfl fun d _ => ?_
-          rw [hRm.swap12 e c d b]
-          ring_nf
-        _ = -(∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-            R c d e b * nablaP c d a e) := by
-          simp only [Finset.sum_neg_distrib]
-    rw [hswap]
-    ring_nf
-  have hTraceTerm :
-      (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-          R c e d c * nablaP e d a b) =
-        ∑ c : Idx, ∑ d : Idx, Ric c d * nablaP c d a b := by
-    calc
-      (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-          R c e d c * nablaP e d a b) =
-        ∑ e : Idx, ∑ d : Idx,
-          (∑ c : Idx, R c e d c) * nablaP e d a b := by
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun e _ => ?_
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun d _ => ?_
-            rw [Finset.sum_mul]
-      _ = _ := by
-        refine Finset.sum_congr rfl fun e _ => ?_
-        refine Finset.sum_congr rfl fun d _ => ?_
-        rw [hTrace e d]
-  have hDivTerm :
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-          R a d e b * nablaP c c d e) =
-        ∑ c : Idx, ∑ d : Idx, R a c d b * divP c d := by
-    calc
-      (∑ c : Idx, ∑ d : Idx, ∑ e : Idx,
-          R a d e b * nablaP c c d e) =
-        ∑ d : Idx, ∑ e : Idx,
-          R a d e b * (∑ c : Idx, nablaP c c d e) := by
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun d _ => ?_
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun e _ => ?_
-            rw [Finset.mul_sum]
-      _ = _ := by
-        refine Finset.sum_congr rfl fun d _ => ?_
-        refine Finset.sum_congr rfl fun e _ => ?_
-        rw [hDivP d e]
-  have hSlots :
-      (∑ c : Idx,
-          curvatureSlotActionContraction R
-            (fun e (slots : Fin 3 -> Idx) =>
-              nablaP e (slots 0) (slots 1) (slots 2)) c
-            (fun q : Fin 3 => if q = 0 then c else if q = 1 then a else b)) =
-        2 * ((∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d c * nablaP e d a b) +
-          (∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d a * nablaP e c d b) +
-          ∑ c : Idx, ∑ e : Idx, ∑ d : Idx,
-            R c e d b * nablaP e c a d) := by
-    simp only [curvatureSlotActionContraction, Fin.sum_univ_three,
-      Function.update_apply]
-    simp
-    simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-  rw [hSlots, hDivTerm, hTraceTerm]
-  linear_combination (norm := ring_nf) 2 * hCancelA + 2 * hCancelB
-
 def hamiltonNablaPEvolutionReactionComponent
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
@@ -933,7 +794,7 @@ theorem hamiltonDivP_evolution
         nablaDtP e (slots 0) (slots 1) (slots 2))
       (fun e f d (slots : Fin 3 -> Idx) =>
         nabla3P e f d (slots 0) (slots 1) (slots 2))
-      hdiff hgrad hcontract hRm.swap12 hRm.swap34 hTrace c
+      hdiff hgrad hcontract hRm.antisymm12 hRm.antisymm34 hTrace c
       (fun q : Fin 3 => if q = 0 then c else if q = 1 then a else b)
     change
       uhlenbeckHeatNablaPComponent Ric nablaRic nablaP nablaDtP nabla3P c c a b -
@@ -1092,21 +953,21 @@ theorem hamiltonCurvatureRicci_evolution
   ring_nf
 
 def hamiltonMComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric divP : Idx -> Idx -> Real) (a b : Idx) : Real :=
   divP a b + hamiltonCurvatureRicciComponent R Ric a b +
     (1 / (2 * clock.elapsed)) * Ric a b
 
 def hamiltonShiftedRicciHeatComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real) (a b : Idx) : Real :=
   (1 / (2 * clock.elapsed)) * hamiltonRicciReactionComponent R Ric a b -
     (1 / (2 * clock.elapsed ^ 2)) * Ric a b
 
 def hamiltonShiftedRicciEvolutionComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric divP : Idx -> Idx -> Real) (a b : Idx) : Real :=
   2 * ∑ c : Idx, ∑ d : Idx,
@@ -1116,7 +977,7 @@ def hamiltonShiftedRicciEvolutionComponent
     (1 / (2 * clock.elapsed ^ 2)) * Ric a b
 
 theorem hamiltonShiftedRicci_evolution
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric divP : Idx -> Idx -> Real) (a b : Idx) :
     hamiltonShiftedRicciHeatComponent clock R Ric a b =
@@ -1159,7 +1020,7 @@ theorem hamiltonShiftedRicci_evolution
     hinside, hscale]
 
 def hamiltonMHeatComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -1173,7 +1034,7 @@ def hamiltonMHeatComponent
     hamiltonShiftedRicciHeatComponent clock R Ric a b
 
 def hamiltonMEvolutionReactionComponent
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaRic : Idx -> Idx -> Idx -> Real)
@@ -1197,7 +1058,7 @@ section
 variable [DecidableEq Idx]
 
 theorem hamiltonM_evolution
-    (clock : HarnackClock)
+    (clock : Analysis.Multilinear.Alternating.HarnackClock)
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
     (nablaR : Idx -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -1302,4 +1163,4 @@ theorem hamiltonM_evolution
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

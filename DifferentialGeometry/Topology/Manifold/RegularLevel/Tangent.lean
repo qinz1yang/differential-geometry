@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Embedding.TangentLift
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import DifferentialGeometry.Topology.Embedding.TangentLift
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+
+public section
 
 open Manifold
 open scoped ContDiff

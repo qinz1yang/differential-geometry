@@ -1,32 +1,29 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
-import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
+module
 
-/-!
-# Euclidean geometry for whole solid-torus blocks
+public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
+import DifferentialGeometry.Analysis.Complex.UnitCircle
+import DifferentialGeometry.Analysis.Estimates.Continuity
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryPantsPermutation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
+import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Complex.Circle
 
-Whole interior identifications use the covering chart package and preserve the actual interior
-carrier. Compact product collar permutations and normal absorption reduce two fillings to one
-on the same carrier before transport to a fibred solid torus.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-theorem solidTorusShape_counts (d : SeifertData) (h : d.IsSolidTorus) :
+theorem solidTorusShape_counts (d : Seifert.Data.SeifertData) (h : d.IsSolidTorus) :
     (d.k = 1 ∧ d.cones.length = 0 ∧ d.normals.length = 0) ∨
       (d.k = 2 ∧ d.cones.length = 0 ∧ d.normals.length = 1) ∨
       (d.k = 2 ∧ d.cones.length = 1 ∧ d.normals.length = 0) ∨
@@ -37,28 +34,16 @@ theorem solidTorusShape_counts (d : SeifertData) (h : d.IsSolidTorus) :
   rcases h with ⟨hp, hc⟩
   omega
 
-theorem SeifertBlockCharts.productRegion_eq_wholeInterior
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
-    (h : d.fillingCount = 0) : C.productRegion = W.pieceInterior ⊤ := by
-  apply TopologicalSpace.Opens.ext
-  ext x
-  constructor
-  · intro hx
-    exact ⟨trivial, C.productRegion_interior hx⟩
-  · intro hx
-    rcases C.covers x hx.2 with hp | ⟨m, hm⟩
-    · exact hp
-    · exact Fin.elim0 (Fin.cast h m)
 
-def SeifertBlockCharts.unfilledWholeInteriorDiffeomorph
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.unfilledWholeInteriorDiffeomorph
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
     (h : d.fillingCount = 0) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, PlaneCircleModel⟯ planarOpen d.k × Circle where
   toFun x := C.product.symm ⟨x.val, by
-    rw [C.productRegion_eq_wholeInterior h]
+    rw [unfilled_productRegion_eq C h]
     exact x.property⟩
   invFun y := ⟨C.product y, by
-    rw [← C.productRegion_eq_wholeInterior h]
+    rw [← unfilled_productRegion_eq C h]
     exact (C.product y).property⟩
   left_inv x := by
     apply Subtype.ext
@@ -73,13 +58,13 @@ def SeifertBlockCharts.unfilledWholeInteriorDiffeomorph
     change ContMDiff PlaneCircleModel W.model ∞ (fun y => (C.product y).val)
     exact contMDiff_subtype_val.comp C.product.contMDiff
 
-theorem planarOpen_one_iff (z : ℂ) : z ∈ planarOpen 1 ↔ ‖z‖ < 3 := by
+theorem planarOpen_one_iff (z : ℂ) : z ∈ BlockCharts.planarOpen 1 ↔ ‖z‖ < 3 := by
   change z ∈ interior (planarModel 1) ↔ _
   rw [planarModel_one, interior_closedBall (0 : ℂ) (by norm_num : (3 : ℝ) ≠ 0),
     Metric.mem_ball, dist_zero_right]
 
 def planarOpenDiscDiffeomorph :
-    planarOpen 1 ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ openUnitDisc where
+    BlockCharts.planarOpen 1 ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ openUnitDisc where
   toFun x := ⟨x.val / 3, by
     apply mem_openUnitDisc.mpr
     rw [norm_div]
@@ -104,12 +89,12 @@ def planarOpenDiscDiffeomorph :
     have hs : ContDiff ℝ ∞ (fun z : ℂ => z / 3) := contDiff_id.div_const 3
     exact hs.contMDiff.comp contMDiff_subtype_val
   contMDiff_invFun := by
-    apply (ContMDiff.subtypeVal_comp_iff (planarOpen 1) _).mp
+    apply (ContMDiff.subtypeVal_comp_iff (BlockCharts.planarOpen 1) _).mp
     have hs : ContDiff ℝ ∞ (fun z : ℂ => 3 * z) := contDiff_const.mul contDiff_id
     exact hs.contMDiff.comp contMDiff_subtype_val
 
-def SeifertBlockCharts.unfilledSolidTorusDiffeomorph
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.unfilledSolidTorusDiffeomorph
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
     (h : d.IsSolidTorus) (hn : d.fillingCount = 0) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, 𝓡 3⟯ FibredSolidTorus 1 0 := by
   have hk : d.k = 1 := by
@@ -124,19 +109,19 @@ def SeifertBlockCharts.unfilledSolidTorusDiffeomorph
   exact (C.unfilledWholeInteriorDiffeomorph hn).trans
     (ep.trans (solidTorusDiffeo 1 0).symm)
 
-def solidTorusShapeGeometry_of_unfilled {W : CompactCarrier.{u}} {d : SeifertData}
-    (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hn : d.fillingCount = 0) :
+def solidTorusShapeGeometryOfUnfilled {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
+    (C : BlockCharts.SeifertBlockCharts W d) (h : d.IsSolidTorus) (hn : d.fillingCount = 0) :
     W.InteriorGeometry ⊤ :=
   interiorGeometryOfDiffeomorph
     (fibredSolidTorusGeometry .euclidean (by norm_num [ConnectionModel.baseCurvature]) 1 0)
     W ⊤ (C.unfilledSolidTorusDiffeomorph h hn)
 
-theorem solidTorusShapeGeometry_of_unfilled_model
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+theorem solidTorusShapeGeometryOfUnfilled_model
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
     (h : d.IsSolidTorus) (hn : d.fillingCount = 0) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (solidTorusShapeGeometry_of_unfilled C h hn).model = .euclidean :=
+    (solidTorusShapeGeometryOfUnfilled C h hn).model = .euclidean :=
   rfl
 
 def solidAnnulusDepthDiffeomorph (j : Fin 2) :
@@ -171,18 +156,18 @@ def solidAnnulusDepthDiffeomorph (j : Fin 2) :
       exact contDiff_const.add (contDiff_const.mul contDiff_id)
 
 def solidAnnulusTorusFlip (j : Fin 2) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where
-  toFun t := (chartCircleFlip (decide (j.val ≠ 0)) t.1, t.2)
-  invFun t := (chartCircleFlip (decide (j.val ≠ 0)) t.1, t.2)
-  left_inv t := Prod.ext (chartCircleFlip_involutive _ t.1) rfl
-  right_inv t := Prod.ext (chartCircleFlip_involutive _ t.1) rfl
-  contMDiff_toFun := (contMDiff_chartCircleFlip _).comp contMDiff_fst |>.prodMk contMDiff_snd
-  contMDiff_invFun := (contMDiff_chartCircleFlip _).comp contMDiff_fst |>.prodMk contMDiff_snd
+  toFun t := (BlockCharts.chartCircleFlip (decide (j.val ≠ 0)) t.1, t.2)
+  invFun t := (BlockCharts.chartCircleFlip (decide (j.val ≠ 0)) t.1, t.2)
+  left_inv t := Prod.ext (BlockCharts.chartCircleFlip_involutive _ t.1) rfl
+  right_inv t := Prod.ext (BlockCharts.chartCircleFlip_involutive _ t.1) rfl
+  contMDiff_toFun := (BlockCharts.contMDiff_chartCircleFlip _).comp contMDiff_fst |>.prodMk contMDiff_snd
+  contMDiff_invFun := (BlockCharts.contMDiff_chartCircleFlip _).comp contMDiff_fst |>.prodMk contMDiff_snd
 
 def solidAnnulusRawSeam (p : ℕ) [NeZero p] (j : Fin 2) (A : GL (Fin 2) ℤ) :
     PartialDiffeomorph PlaneCircleModel PlaneCircleModel (ℂ × Circle) (ℂ × Circle) ∞ :=
-  ((chartPolar p).trans
+  ((BlockCharts.chartPolar p).trans
     (((linearTorusDiffeomorph A).trans (solidAnnulusTorusFlip j)).prodCongr
-      (solidAnnulusDepthDiffeomorph j)).toPartialDiffeomorph).trans (chartPolar 1).symm
+      (solidAnnulusDepthDiffeomorph j)).toPartialDiffeomorph).trans (BlockCharts.chartPolar 1).symm
 
 theorem solidAnnulusRawSeam_apply (p : ℕ) [NeZero p] (j : Fin 2)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) :
@@ -196,12 +181,12 @@ theorem solidAnnulusRawSeam_apply (p : ℕ) [NeZero p] (j : Fin 2)
   change ((seamRadius 1
     (if j.val = 0 then 4 - seamDepth p ‖3 * y.1‖ / 2
       else -1 + seamDepth p ‖3 * y.1‖ / 2) / 3) •
-      (chartCircleFlip (decide (j.val ≠ 0))
+      (BlockCharts.chartCircleFlip (decide (j.val ≠ 0))
         (linearTorusMap A (unitOf y.1, y.2)).1 : ℂ),
     (linearTorusMap A (unitOf y.1, y.2)).2) = _
   rw [hr]
   by_cases hj : j.val = 0
-  · simp only [hj, ite_true, ne_eq, not_true_eq_false, decide_false, chartCircleFlip,
+  · simp only [hj, ite_true, ne_eq, not_true_eq_false, decide_false, BlockCharts.chartCircleFlip,
       Bool.false_eq_true, ite_false, planarRadius]
     have he : 1 + (4 - seamDepth p ‖3 * y.1‖ / 2) / 2 =
         3 - (‖y.1‖ ^ p - 1) / 2 := by
@@ -212,7 +197,7 @@ theorem solidAnnulusRawSeam_apply (p : ℕ) [NeZero p] (j : Fin 2)
     congr 2
     push_cast
     ring
-  · simp only [hj, ite_false, ne_eq, not_false_eq_true, decide_true, chartCircleFlip,
+  · simp only [hj, ite_false, ne_eq, not_false_eq_true, decide_true, BlockCharts.chartCircleFlip,
       ite_true, planarRadius]
     have he : 1 + (-1 + seamDepth p ‖3 * y.1‖ / 2) / 2 =
         1 / 2 + (‖y.1‖ ^ p - 1) / 2 := by
@@ -225,12 +210,12 @@ theorem solidAnnulusRawSeam_apply (p : ℕ) [NeZero p] (j : Fin 2)
     ring
 
 theorem planarOpen_two_iff (z : ℂ) :
-    z ∈ planarOpen 2 ↔ 1 / 2 < ‖z‖ ∧ ‖z‖ < 3 := by
+    z ∈ BlockCharts.planarOpen 2 ↔ 1 / 2 < ‖z‖ ∧ ‖z‖ < 3 := by
   constructor
   · intro hz
-    refine ⟨?_, chartPlanarInterior_lt hz⟩
+    refine ⟨?_, BlockCharts.chartPlanarInterior_lt hz⟩
     simpa [planarCenter] using
-      chartPlanarInterior_hole_lt hz (1 : Fin 2) (by decide)
+      BlockCharts.chartPlanarInterior_hole_lt hz (1 : Fin 2) (by decide)
   · intro hz
     have ho : IsOpen {w : ℂ | 1 / 2 < ‖w‖ ∧ ‖w‖ < 3} :=
       (isOpen_lt continuous_const continuous_norm).inter
@@ -263,7 +248,7 @@ theorem solidAnnulusRawSeam_source (p : ℕ) [NeZero p] (j : Fin 2)
     linarith [hy.1]
 
 theorem solidAnnulusRawSeam_target (p : ℕ) [NeZero p] (j : Fin 2)
-    (A : GL (Fin 2) ℤ) (z : ℂ × Circle) (hz : z.1 ∈ planarOpen 2) :
+    (A : GL (Fin 2) ℤ) (z : ℂ × Circle) (hz : z.1 ∈ BlockCharts.planarOpen 2) :
     z ∈ (solidAnnulusRawSeam p j A).target := by
   have hb := (planarOpen_two_iff z.1).mp hz
   have hn : ‖3 * z.1‖ / 3 = ‖z.1‖ := by simp
@@ -304,14 +289,14 @@ theorem solidAnnulusRawSeam_norm (p : ℕ) [NeZero p] (j : Fin 2)
 theorem solidAnnulusRawSeam_mem_planarOpen (p : ℕ) [NeZero p] (j : Fin 2)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle)
     (hy : 1 < ‖y.1‖ ^ p ∧ ‖y.1‖ ^ p < 6) :
-    (solidAnnulusRawSeam p j A y).1 ∈ planarOpen 2 := by
+    (solidAnnulusRawSeam p j A y).1 ∈ BlockCharts.planarOpen 2 := by
   rw [planarOpen_two_iff, solidAnnulusRawSeam_norm p j A y hy]
   by_cases hj : j.val = 0 <;> simp only [hj, ite_true, ite_false]
   · constructor <;> linarith [hy.1, hy.2]
   · constructor <;> linarith [hy.1, hy.2]
 
 theorem solidAnnulusRawSeam_symm_norm_pow (p : ℕ) [NeZero p] (j : Fin 2)
-    (A : GL (Fin 2) ℤ) (z : ℂ × Circle) (hz : z.1 ∈ planarOpen 2) :
+    (A : GL (Fin 2) ℤ) (z : ℂ × Circle) (hz : z.1 ∈ BlockCharts.planarOpen 2) :
     ‖((solidAnnulusRawSeam p j A).symm z).1‖ ^ p =
       if j.val = 0 then 7 - 2 * ‖z.1‖ else 2 * ‖z.1‖ := by
   have hb := (planarOpen_two_iff z.1).mp hz
@@ -335,7 +320,7 @@ theorem solidAnnulusRawSeam_symm_norm_pow (p : ℕ) [NeZero p] (j : Fin 2)
   by_cases hj : j.val = 0 <;> simp only [hj, ite_true, ite_false, pow_one] <;> ring
 
 theorem solidAnnulusRawSeam_symm_bounds (p : ℕ) [NeZero p] (j : Fin 2)
-    (A : GL (Fin 2) ℤ) (z : ℂ × Circle) (hz : z.1 ∈ planarOpen 2) :
+    (A : GL (Fin 2) ℤ) (z : ℂ × Circle) (hz : z.1 ∈ BlockCharts.planarOpen 2) :
     1 < ‖((solidAnnulusRawSeam p j A).symm z).1‖ ^ p ∧
       ‖((solidAnnulusRawSeam p j A).symm z).1‖ ^ p < 6 := by
   have hb := (planarOpen_two_iff z.1).mp hz
@@ -354,21 +339,21 @@ theorem solidOpenCongrDiffeomorph_apply (U V : TopologicalSpace.Opens ℂ) (h : 
   subst V
   rfl
 
-def SeifertBlockCharts.annulusProduct {W : CompactCarrier.{u}} {d : SeifertData}
+def BlockCharts.SeifertBlockCharts.annulusProduct {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (hk : d.k = 2) :
     (planarOpen 2 × Circle) ≃ₘ⟮PlaneCircleModel, W.model⟯ C.productRegion :=
   ((solidOpenCongrDiffeomorph (planarOpen 2) (planarOpen d.k)
     (congrArg planarOpen hk).symm).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans C.product
 
-theorem solidPlanarOpenTwo_nonempty : Nonempty (planarOpen 2) :=
+theorem solidPlanarOpenTwo_nonempty : Nonempty (BlockCharts.planarOpen 2) :=
   ⟨⟨1, (planarOpen_two_iff 1).mpr (by norm_num)⟩⟩
 
-theorem SeifertBlockCharts.annulusRegion_nonempty {W : CompactCarrier.{u}}
-    {d : SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2) :
+theorem BlockCharts.SeifertBlockCharts.annulusRegion_nonempty {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2) :
     Nonempty C.productRegion :=
   ⟨C.annulusProduct hk (Classical.choice solidPlanarOpenTwo_nonempty, 1)⟩
 
-def SeifertBlockCharts.solidProductPatch {W : CompactCarrier.{u}} {d : SeifertData}
+def BlockCharts.SeifertBlockCharts.solidProductPatch {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (hk : d.k = 2) (p : ℕ) [NeZero p]
     (j : Fin 2) (A : GL (Fin 2) ℤ) :
     PartialDiffeomorph W.model PlaneCircleModel W.Carrier (ℂ × Circle) ∞ :=
@@ -381,8 +366,8 @@ def SeifertBlockCharts.solidProductPatch {W : CompactCarrier.{u}} {d : SeifertDa
       (Diffeomorph.refl (𝓡 1) Circle ∞).toPartialDiffeomorph).trans
         (solidAnnulusRawSeam p j A).symm)
 
-theorem SeifertBlockCharts.solidProductPatch_source {W : CompactCarrier.{u}}
-    {d : SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
+theorem BlockCharts.SeifertBlockCharts.solidProductPatch_source {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
     (p : ℕ) [NeZero p] (j : Fin 2) (A : GL (Fin 2) ℤ) (x : W.Carrier) :
     x ∈ (C.solidProductPatch hk p j A).source ↔ x ∈ C.productRegion := by
   let z := (C.annulusProduct hk).symm
@@ -396,8 +381,8 @@ theorem SeifertBlockCharts.solidProductPatch_source {W : CompactCarrier.{u}}
     ⟨⟨h, trivial⟩, ⟨⟨trivial, trivial⟩,
       solidAnnulusRawSeam_target p j A (z.1.val, z.2) z.1.property⟩⟩⟩
 
-theorem SeifertBlockCharts.solidProductPatch_apply {W : CompactCarrier.{u}}
-    {d : SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
+theorem BlockCharts.SeifertBlockCharts.solidProductPatch_apply {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
     (p : ℕ) [NeZero p] (j : Fin 2) (A : GL (Fin 2) ℤ) (x : W.Carrier)
     (hx : x ∈ C.productRegion) :
     C.solidProductPatch hk p j A x =
@@ -423,8 +408,8 @@ theorem SeifertBlockCharts.solidProductPatch_apply {W : CompactCarrier.{u}}
         C.productRegion (C.annulusRegion_nonempty hk)).symm x)).2) = _
   rw [he]
 
-theorem SeifertBlockCharts.solidProductPatch_target {W : CompactCarrier.{u}}
-    {d : SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
+theorem BlockCharts.SeifertBlockCharts.solidProductPatch_target {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
     (p : ℕ) [NeZero p] (j : Fin 2) (A : GL (Fin 2) ℤ) (y : ℂ × Circle) :
     y ∈ (C.solidProductPatch hk p j A).target ↔
       1 < ‖y.1‖ ^ p ∧ ‖y.1‖ ^ p < 6 := by
@@ -533,7 +518,7 @@ theorem solidAnnulusRawSeam_norm_boundary (p : ℕ) [NeZero p] (j : Fin 2)
     simp only [hj, ite_true, ite_false, planarRadius, norm_mul, Complex.norm_conj,
       Circle.norm_coe, mul_one] <;> rw [hn] <;> norm_num
 
-theorem SeifertBlockCharts.solidAnnulusSeam_eq {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.solidAnnulusSeam_eq {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (hk : d.k = 2) (m : Fin d.fillingCount) (y : ℂ × Circle) :
     solidAnnulusRawSeam (d.fillingSlope m).1.natAbs (Fin.cast hk (C.port (.inr m)))
       (C.matrix m) y = seamModel d m (C.port (.inr m)) (C.matrix m) y := by
@@ -544,7 +529,7 @@ theorem SeifertBlockCharts.solidAnnulusSeam_eq {W : CompactCarrier.{u}} {d : Sei
   simp only [Complex.ofReal_zero, zero_add]
   rfl
 
-theorem SeifertBlockCharts.solidTubeWidth_bound {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.solidTubeWidth_bound {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (hk : d.k = 2) (m : Fin d.fillingCount) :
     1 + C.ε ≤ solidWholeRadius (d.fillingSlope m).1.natAbs := by
   let p := (d.fillingSlope m).1.natAbs
@@ -570,15 +555,15 @@ theorem SeifertBlockCharts.solidTubeWidth_bound {W : CompactCarrier.{u}} {d : Se
   · linarith [hb.1]
   · linarith [hb.2]
 
-theorem SeifertBlockCharts.solidTube_source_bound {W : CompactCarrier.{u}}
-    {d : SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
+theorem BlockCharts.SeifertBlockCharts.solidTube_source_bound {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
     (m : Fin d.fillingCount) (y : ℂ × Circle) (hy : y ∈ (C.tube m).source) :
     ‖y.1‖ ^ (d.fillingSlope m).1.natAbs < 6 := by
   rw [C.tube_source] at hy
   apply (solidWholeRadius_norm_iff _ _).mpr
   exact hy.trans_le (C.solidTubeWidth_bound hk m)
 
-theorem SeifertBlockCharts.annulusProduct_val {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.annulusProduct_val {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (hk : d.k = 2) (z : ℂ × Circle)
     (hz : z.1 ∈ planarOpen 2) :
     (C.annulusProduct hk (⟨z.1, hz⟩, z.2)).val =
@@ -591,8 +576,8 @@ theorem SeifertBlockCharts.annulusProduct_val {W : CompactCarrier.{u}} {d : Seif
       (congrArg planarOpen hk).symm ⟨z.1, hz⟩
   · rfl
 
-theorem SeifertBlockCharts.solidProductPatch_symm_apply {W : CompactCarrier.{u}}
-    {d : SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
+theorem BlockCharts.SeifertBlockCharts.solidProductPatch_symm_apply {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
     (p : ℕ) [NeZero p] (j : Fin 2) (A : GL (Fin 2) ℤ) (y : ℂ × Circle)
     (hy : 1 < ‖y.1‖ ^ p ∧ ‖y.1‖ ^ p < 6) :
     (C.solidProductPatch hk p j A).symm y =
@@ -613,8 +598,8 @@ theorem SeifertBlockCharts.solidProductPatch_symm_apply {W : CompactCarrier.{u}}
   rw [← he]
   exact (C.solidProductPatch hk p j A).left_inv hx
 
-theorem SeifertBlockCharts.solidTransition_bounds {W : CompactCarrier.{u}}
-    {d : SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
+theorem BlockCharts.SeifertBlockCharts.solidTransition_bounds {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
     (m : Fin d.fillingCount) (y : ℂ × Circle) (hy : y ∈ C.transitionDomain) :
     1 < ‖y.1‖ ^ (d.fillingSlope m).1.natAbs ∧
       ‖y.1‖ ^ (d.fillingSlope m).1.natAbs < 6 := by
@@ -625,8 +610,8 @@ theorem SeifertBlockCharts.solidTransition_bounds {W : CompactCarrier.{u}}
   · apply (solidWholeRadius_norm_iff _ _).mpr
     exact hy.2.trans_le (C.solidTubeWidth_bound hk m)
 
-theorem SeifertBlockCharts.solidProductPatch_transition {W : CompactCarrier.{u}}
-    {d : SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
+theorem BlockCharts.SeifertBlockCharts.solidProductPatch_transition {W : CompactCarrier.{u}}
+    {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d) (hk : d.k = 2)
     (m : Fin d.fillingCount) (y : ℂ × Circle) (hy : y ∈ C.transitionDomain) :
     (C.solidProductPatch hk (d.fillingSlope m).1.natAbs
       (Fin.cast hk (C.port (.inr m))) (C.matrix m)).symm y = C.tube m y := by
@@ -636,8 +621,8 @@ theorem SeifertBlockCharts.solidProductPatch_transition {W : CompactCarrier.{u}}
   simp only [he]
   exact (C.transition m y hy).symm
 
-theorem SeifertBlockCharts.solidProductPatch_forward_compatibility
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidProductPatch_forward_compatibility
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
     (hk : d.k = 2) (m : Fin d.fillingCount) (x : W.Carrier)
     (hp : x ∈ (C.solidProductPatch hk (d.fillingSlope m).1.natAbs
       (Fin.cast hk (C.port (.inr m))) (C.matrix m)).source)
@@ -673,8 +658,8 @@ theorem SeifertBlockCharts.solidProductPatch_forward_compatibility
       rw [← he]
       exact ((C.tube m).left_inv hyTube).symm
 
-theorem SeifertBlockCharts.solidProductPatch_backward_compatibility
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidProductPatch_backward_compatibility
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
     (hk : d.k = 2) (m : Fin d.fillingCount) (y : ℂ × Circle)
     (hp : y ∈ (C.solidProductPatch hk (d.fillingSlope m).1.natAbs
       (Fin.cast hk (C.port (.inr m))) (C.matrix m)).target)
@@ -691,14 +676,14 @@ theorem SeifertBlockCharts.solidProductPatch_backward_compatibility
   rw [C.tube_source] at ht
   exact ⟨hn, ht⟩
 
-def SeifertBlockCharts.solidWholePatchFamily {W : CompactCarrier.{u}} {d : SeifertData}
+def BlockCharts.SeifertBlockCharts.solidWholePatchFamily {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (hk : d.k = 2) (m : Fin d.fillingCount) (b : Bool) :
     PartialDiffeomorph W.model PlaneCircleModel W.Carrier (ℂ × Circle) ∞ :=
   if b then C.solidProductPatch hk (d.fillingSlope m).1.natAbs
     (Fin.cast hk (C.port (.inr m))) (C.matrix m) else (C.tube m).symm
 
-def SeifertBlockCharts.singleFilledWholeInteriorDiffeomorph
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.singleFilledWholeInteriorDiffeomorph
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
     (hk : d.k = 2) (hf : d.fillingCount = 1) (m : Fin d.fillingCount) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, PlaneCircleModel⟯
       solidWholeInterior (d.fillingSlope m).1.natAbs := by
@@ -707,7 +692,7 @@ def SeifertBlockCharts.singleFilledWholeInteriorDiffeomorph
   have hU : Nonempty (W.pieceInterior ⊤) := by
     obtain ⟨x⟩ := C.annulusRegion_nonempty hk
     exact ⟨⟨x, trivial, C.productRegion_interior x.property⟩⟩
-  refine gluePartialDiffeomorphsOnOpens patches (W.pieceInterior ⊤) (solidWholeInterior p)
+  refine Manifold.gluePartialDiffeomorphsOnOpens patches (W.pieceInterior ⊤) (solidWholeInterior p)
     hU (solidWholeInterior_nonempty p) ?_ ?_ ?_ ?_ ?_ ?_
   · intro b x hx
     cases b
@@ -751,14 +736,14 @@ def SeifertBlockCharts.singleFilledWholeInteriorDiffeomorph
     · exact C.solidProductPatch_backward_compatibility hk m y hb hc
     · rfl
 
-def SeifertData.solidGeometryMultiplicity (d : SeifertData) (m : Fin d.fillingCount) : ℕ+ :=
+def Data.SeifertData.solidGeometryMultiplicity (d : SeifertData) (m : Fin d.fillingCount) : ℕ+ :=
   ⟨(d.fillingSlope m).1.natAbs, Nat.pos_of_ne_zero (NeZero.ne _)⟩
 
-instance SeifertData.solidGeometryLengthNeZero (d : SeifertData) (m : Fin d.fillingCount) :
+instance Data.SeifertData.solidGeometryLengthNeZero (d : SeifertData) (m : Fin d.fillingCount) :
     Fact ((1 : ℝ) / (d.solidGeometryMultiplicity m : ℝ) ≠ 0) := ⟨by positivity⟩
 
-def SeifertBlockCharts.singleFilledSolidTorusDiffeomorph
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.singleFilledSolidTorusDiffeomorph
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : SeifertBlockCharts W d)
     (hk : d.k = 2) (hf : d.fillingCount = 1) (m : Fin d.fillingCount) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, 𝓡 3⟯
       FibredSolidTorus (d.solidGeometryMultiplicity m) (-C.a m) :=
@@ -767,8 +752,8 @@ def SeifertBlockCharts.singleFilledSolidTorusDiffeomorph
       (solidTorusDiffeo
         (d.solidGeometryMultiplicity m) (-C.a m)).symm)
 
-def solidTorusShapeGeometry_of_one_filling {W : CompactCarrier.{u}} {d : SeifertData}
-    (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 2) :
+def solidTorusShapeGeometryOfOneFilling {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
+    (C : BlockCharts.SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 2) :
     W.InteriorGeometry ⊤ := by
   have hf : d.fillingCount = 1 := by
     have he := d.ports_add_length_add_length
@@ -781,60 +766,55 @@ def solidTorusShapeGeometry_of_one_filling {W : CompactCarrier.{u}} {d : Seifert
       (d.solidGeometryMultiplicity m) (-C.a m))
     W ⊤ (C.singleFilledSolidTorusDiffeomorph hk hf m)
 
-theorem solidTorusShapeGeometry_of_one_filling_model
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+theorem solidTorusShapeGeometryOfOneFilling_model
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
     (h : d.IsSolidTorus) (hk : d.k = 2) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (solidTorusShapeGeometry_of_one_filling C h hk).model = .euclidean :=
+    (solidTorusShapeGeometryOfOneFilling C h hk).model = .euclidean :=
   rfl
 
-def solidTorusShapeGeometry_of_k_le_two {W : CompactCarrier.{u}} {d : SeifertData}
-    (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k ≤ 2) :
+def solidTorusShapeGeometryOfKLeTwo {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
+    (C : BlockCharts.SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k ≤ 2) :
     W.InteriorGeometry ⊤ :=
-  if hn : d.fillingCount = 0 then solidTorusShapeGeometry_of_unfilled C h hn
-  else solidTorusShapeGeometry_of_one_filling C h (by
+  if hn : d.fillingCount = 0 then solidTorusShapeGeometryOfUnfilled C h hn
+  else solidTorusShapeGeometryOfOneFilling C h (by
     have hp := h.1
     have he := d.ports_add_length_add_length
     have hf : d.cones.length + d.normals.length ≠ 0 := hn
     omega)
 
-theorem solidTorusShapeGeometry_of_k_le_two_model
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
+theorem solidTorusShapeGeometryOfKLeTwo_model
+    {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (C : BlockCharts.SeifertBlockCharts W d)
     (h : d.IsSolidTorus) (hk : d.k ≤ 2) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (solidTorusShapeGeometry_of_k_le_two C h hk).model = .euclidean := by
+    (solidTorusShapeGeometryOfKLeTwo C h hk).model = .euclidean := by
   by_cases hn : d.fillingCount = 0
-  · rw [solidTorusShapeGeometry_of_k_le_two, dite_eq_left hn]
-    exact solidTorusShapeGeometry_of_unfilled_model C h hn
-  · rw [solidTorusShapeGeometry_of_k_le_two, dite_eq_right hn]
-    exact solidTorusShapeGeometry_of_one_filling_model C h _
+  · rw [solidTorusShapeGeometryOfKLeTwo, dite_eq_left hn]
+    exact solidTorusShapeGeometryOfUnfilled_model C h hn
+  · rw [solidTorusShapeGeometryOfKLeTwo, dite_eq_right hn]
+    exact solidTorusShapeGeometryOfOneFilling_model C h _
 
-theorem solidTorusShape_normal_of_three (d : SeifertData) (h : d.IsSolidTorus)
+theorem solidTorusShape_normal_of_three (d : Seifert.Data.SeifertData) (h : d.IsSolidTorus)
     (hk : d.k = 3) : 0 < d.normals.length := by
   have hp := h.1
   have hc := h.2
   have he := d.ports_add_length_add_length
   omega
 
-
 section AbsorbedTubeLedger
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-def SeifertBlockCharts.solidAbsorbedRegion (C : SeifertBlockCharts W d)
-    (m : Fin d.fillingCount) : TopologicalSpace.Opens W.Carrier :=
-  C.productRegion ⊔ ⟨(C.tube m).target, (C.tube m).open_target⟩
-
-def SeifertBlockCharts.solidRetainedTube (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.solidRetainedTube (C : SeifertBlockCharts W d)
     (n : Fin d.fillingCount) (η : ℝ) :
     PartialDiffeomorph PlaneCircleModel W.model (ℂ × Circle) W.Carrier ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict (C.tube n)
     {y : ℂ × Circle | ‖y.1‖ < 1 + η}
     (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const)
 
-theorem SeifertBlockCharts.solidRetainedTube_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidRetainedTube_source (C : SeifertBlockCharts W d)
     (n : Fin d.fillingCount) {η : ℝ} (hη : η ≤ C.ε) :
     (C.solidRetainedTube n η).source = {y : ℂ × Circle | ‖y.1‖ < 1 + η} := by
   ext y
@@ -842,18 +822,18 @@ theorem SeifertBlockCharts.solidRetainedTube_source (C : SeifertBlockCharts W d)
   rw [C.tube_source]
   exact ⟨fun hy => hy.2, fun hy => ⟨lt_of_lt_of_le hy (by linarith), hy⟩⟩
 
-theorem SeifertBlockCharts.solidRetainedTube_target (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidRetainedTube_target (C : SeifertBlockCharts W d)
     (n : Fin d.fillingCount) (η : ℝ) (x : W.Carrier) :
     x ∈ (C.solidRetainedTube n η).target ↔
       x ∈ (C.tube n).target ∧ ‖((C.tube n).symm x).1‖ < 1 + η := Iff.rfl
 
-theorem SeifertBlockCharts.solidRetainedTube_apply (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidRetainedTube_apply (C : SeifertBlockCharts W d)
     (n : Fin d.fillingCount) (η : ℝ) (y : ℂ × Circle) :
     C.solidRetainedTube n η y = C.tube n y := rfl
 
-theorem SeifertBlockCharts.solidRetainedTube_overlap (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidRetainedTube_overlap (C : SeifertBlockCharts W d)
     (m n : Fin d.fillingCount) (hmn : m ≠ n) {η : ℝ} (hη : η ≤ C.ε) :
-    (C.solidRetainedTube n η).target ∩ (C.solidAbsorbedRegion m : Set W.Carrier) =
+    (C.solidRetainedTube n η).target ∩ (C.selectedFilledRegion m : Set W.Carrier) =
       C.solidRetainedTube n η '' {y : ℂ × Circle | 1 < ‖y.1‖ ∧ ‖y.1‖ < 1 + η} := by
   ext x
   constructor
@@ -886,10 +866,10 @@ theorem SeifertBlockCharts.solidRetainedTube_overlap (C : SeifertBlockCharts W d
       exact hmem.2
     exact he ▸ hproduct
 
-theorem SeifertBlockCharts.solidRetainedTube_covers (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidRetainedTube_covers (C : SeifertBlockCharts W d)
     (hf : d.fillingCount = 2) (m n : Fin d.fillingCount) (hmn : m ≠ n)
     {η : ℝ} (hη0 : 0 < η) (x : W.Carrier) (hx : x ∈ W.interior) :
-    x ∈ C.solidAbsorbedRegion m ∨ x ∈ (C.solidRetainedTube n η).target := by
+    x ∈ C.selectedFilledRegion m ∨ x ∈ (C.solidRetainedTube n η).target := by
   rcases C.covers x hx with hp | ⟨a, ha⟩
   · exact Or.inl (Or.inl hp)
   · have hamn : a = m ∨ a = n := by
@@ -915,28 +895,12 @@ theorem SeifertBlockCharts.solidRetainedTube_covers (C : SeifertBlockCharts W d)
         rw [← C.tube_product_overlap n] at hmem
         exact Or.inl (Or.inl hmem.2)
 
-
 end AbsorbedTubeLedger
 
 section AbsorptionRadius
 
-theorem exists_solidAbsorptionWidth (p : ℕ) {ε δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) :
-    ∃ η > (0 : ℝ), η ≤ ε ∧ ∀ r : ℝ, 1 < r → r < 1 + η →
-      2 * (r ^ p - 1) < δ := by
-  have hf : ContinuousAt (fun r : ℝ => 2 * (r ^ p - 1)) 1 :=
-    continuousAt_const.mul ((continuousAt_id.pow p).sub continuousAt_const)
-  obtain ⟨ρ, hρ, hclose⟩ := Metric.continuousAt_iff.mp hf δ hδ
-  refine ⟨min ε ρ, lt_min hε hρ, min_le_left _ _, ?_⟩
-  intro r hr hsmall
-  have hd : dist r 1 < ρ := by
-    rw [Real.dist_eq, abs_of_pos (by linarith : 0 < r - 1)]
-    exact lt_of_lt_of_le (by linarith) (min_le_right ε ρ)
-  have hh := hclose hd
-  simp only [one_pow, sub_self, mul_zero, dist_zero_right, Real.norm_eq_abs] at hh
-  exact lt_of_le_of_lt (le_abs_self (2 * (r ^ p - 1))) hh
-
-def solidRetainedSlopeDatum (s : ℤ × ℤ) (hp : 0 < s.1) (hg : IsPrimitive s) :
-    SeifertData where
+def solidRetainedSlopeDatum (s : ℤ × ℤ) (hp : 0 < s.1) (hg : DehnFilling.IsPrimitive s) :
+    Seifert.Data.SeifertData where
   k := 2
   ports := 1
   cones := if s.1 = 1 then [] else [(s.1.natAbs, s.2)]
@@ -962,20 +926,20 @@ def solidRetainedSlopeDatum (s : ℤ × ℤ) (hp : 0 < s.1) (hg : IsPrimitive s)
   ports_add_length_add_length := by
     by_cases hs : s.1 = 1 <;> simp [hs]
 
-theorem solidRetainedSlopeDatum_solid (s : ℤ × ℤ) (hp : 0 < s.1) (hg : IsPrimitive s) :
+theorem solidRetainedSlopeDatum_solid (s : ℤ × ℤ) (hp : 0 < s.1) (hg : DehnFilling.IsPrimitive s) :
     (solidRetainedSlopeDatum s hp hg).IsSolidTorus := by
   constructor
   · rfl
   · by_cases hs : s.1 = 1 <;> simp [solidRetainedSlopeDatum, hs]
 
 theorem solidRetainedSlopeDatum_fillingCount (s : ℤ × ℤ) (hp : 0 < s.1)
-    (hg : IsPrimitive s) : (solidRetainedSlopeDatum s hp hg).fillingCount = 1 := by
-  by_cases hs : s.1 = 1 <;> simp [solidRetainedSlopeDatum, SeifertData.fillingCount, hs]
+    (hg : DehnFilling.IsPrimitive s) : (solidRetainedSlopeDatum s hp hg).fillingCount = 1 := by
+  by_cases hs : s.1 = 1 <;> simp [solidRetainedSlopeDatum, Seifert.Data.SeifertData.fillingCount, hs]
 
 theorem solidRetainedSlopeDatum_fillingSlope (s : ℤ × ℤ) (hp : 0 < s.1)
-    (hg : IsPrimitive s) (n : Fin (solidRetainedSlopeDatum s hp hg).fillingCount) :
+    (hg : DehnFilling.IsPrimitive s) (n : Fin (solidRetainedSlopeDatum s hp hg).fillingCount) :
     (solidRetainedSlopeDatum s hp hg).fillingSlope n = s := by
-  unfold SeifertData.fillingSlope
+  unfold Seifert.Data.SeifertData.fillingSlope
   induction n using Fin.addCases with
   | left j =>
     rw [Fin.append_left]
@@ -1001,11 +965,10 @@ theorem solidRetainedSlopeDatum_fillingSlope (s : ℤ × ℤ) (hp : 0 < s.1)
     · have hj : j.val < 0 := by simpa [solidRetainedSlopeDatum, hs] using j.isLt
       omega
 
-
 end AbsorptionRadius
 
 def solidAnnulusFlatProduct :
-    (planarOpen 2 × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯ flatImage where
+    (BlockCharts.planarOpen 2 × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯ flatImage where
   toFun z := ⟨(z.1.val, z.2),
     mem_flatImage.mpr (planarOpen_two_iff z.1.val |>.mp z.1.property)⟩
   invFun z := (⟨z.val.1, (planarOpen_two_iff z.val.1).mpr (mem_flatImage.mp z.property)⟩, z.val.2)
@@ -1016,32 +979,28 @@ def solidAnnulusFlatProduct :
     exact (contMDiff_subtype_val.comp contMDiff_fst).prodMk contMDiff_snd
   contMDiff_invFun := by
     apply ContMDiff.prodMk
-    · apply (ContMDiff.subtypeVal_comp_iff (planarOpen 2) _).mp
+    · apply (ContMDiff.subtypeVal_comp_iff (BlockCharts.planarOpen 2) _).mp
       exact contMDiff_fst.comp contMDiff_subtype_val
     · exact contMDiff_snd.comp contMDiff_subtype_val
 
 def solidAnnulusInteriorProduct :
-    (planarOpen 2 × Circle) ≃ₘ⟮PlaneCircleModel, annulusCircleCarrier.{u}.model⟯
+    (BlockCharts.planarOpen 2 × Circle) ≃ₘ⟮PlaneCircleModel, annulusCircleCarrier.{u}.model⟯
       annulusCircleCarrier.{u}.pieceInterior ⊤ :=
   solidAnnulusFlatProduct.trans annulusInteriorEquiv
 
-theorem solidAnnulusInteriorProduct_val (z : planarOpen 2 × Circle) :
+theorem solidAnnulusInteriorProduct_val (z : BlockCharts.planarOpen 2 × Circle) :
     (solidAnnulusInteriorProduct.{u} z).val.val = (ULift.up z.1.val, z.2) := rfl
 
 def solidNormalInnerPort : Fin 2 ⊕ Fin 1 ≃ Fin 3 :=
   (finSumFinEquiv : Fin 2 ⊕ Fin 1 ≃ Fin 3).trans (Equiv.swap (1 : Fin 3) 2)
 
-theorem solidNormalInnerPort_filled : solidNormalInnerPort (.inr 0) = 1 := by
-  change Equiv.swap (1 : Fin 3) 2 (2 : Fin 3) = 1
-  simp
-
 theorem solidNormalInnerPort_retained : solidNormalInnerPort (.inl 1) = 2 := by
   change Equiv.swap (1 : Fin 3) 2 (1 : Fin 3) = 2
   simp
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
-def SeifertBlockCharts.solidNormalReference (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.solidNormalReference (C : SeifertBlockCharts W d)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1) : ConeFilling where
   p := 1
   q := (d.fillingSlope m).2
@@ -1053,7 +1012,7 @@ def SeifertBlockCharts.solidNormalReference (C : SeifertBlockCharts W d)
     rw [hn] at hb
     simpa using hb
 
-theorem SeifertBlockCharts.solidNormalReference_matrix (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidNormalReference_matrix (C : SeifertBlockCharts W d)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1) :
     C.matrix m = (C.solidNormalReference m hn).matchingUnit := by
   apply Units.ext
@@ -1065,20 +1024,22 @@ theorem SeifertBlockCharts.solidNormalReference_matrix (C : SeifertBlockCharts W
     simp [ConeFilling.matchingMatrix, ConeFilling.reflectMatrix, ConeFilling.chartMatrix,
       solidNormalReference, Matrix.mul_apply, Fin.sum_univ_two]
 
-def SeifertBlockCharts.solidNormalReferenceCharts (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.solidNormalReferenceCharts (C : SeifertBlockCharts W d)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1) :
     SeifertBlockCharts (C.solidNormalReference m hn).filledCarrier.{u}
       (normalT2IntervalDatum (d.fillingSlope m).2) :=
   (C.solidNormalReference m hn).normalInnerReferenceCharts rfl
-    solidNormalInnerPort solidNormalInnerPort_filled
+    solidNormalInnerPort (by
+      change Equiv.swap (1 : Fin 3) 2 (2 : Fin 3) = 1
+      exact Equiv.swap_apply_right _ _)
 
-theorem SeifertBlockCharts.solidNormalReferenceCharts_matrix
+theorem BlockCharts.SeifertBlockCharts.solidNormalReferenceCharts_matrix
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount)
     (hn : (d.fillingSlope m).1 = 1) :
     C.matrix m = (C.solidNormalReferenceCharts m hn).matrix 0 := by
   exact C.solidNormalReference_matrix m hn
 
-def SeifertBlockCharts.solidInnerNormalRegionDiffeomorph
+def BlockCharts.SeifertBlockCharts.solidInnerNormalRegionDiffeomorph
     (C : SeifertBlockCharts W d) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) = (1 : Fin 3)) :
@@ -1091,12 +1052,14 @@ def SeifertBlockCharts.solidInnerNormalRegionDiffeomorph
     exact Prod.ext hn rfl
   have hp : Fin.cast hk (C.port (.inr m)) = D.port (.inr 0) := by
     change Fin.cast hk (C.port (.inr m)) = solidNormalInnerPort (.inr 0)
-    rw [solidNormalInnerPort_filled]
+    rw [show solidNormalInnerPort (.inr 0) = 1 from by
+      change Equiv.swap (1 : Fin 3) 2 (2 : Fin 3) = 1
+      exact Equiv.swap_apply_right _ _]
     exact hport
   exact C.compareSelectedFillingInterior D hk m 0 hs hp
     (C.solidNormalReferenceCharts_matrix m hn) rfl
 
-theorem SeifertBlockCharts.solidInnerNormalRegionDiffeomorph_product
+theorem BlockCharts.SeifertBlockCharts.solidInnerNormalRegionDiffeomorph_product
     (C : SeifertBlockCharts W d) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) = (1 : Fin 3))
@@ -1111,32 +1074,34 @@ theorem SeifertBlockCharts.solidInnerNormalRegionDiffeomorph_product
     exact Prod.ext hn rfl
   have hp : Fin.cast hk (C.port (.inr m)) = D.port (.inr 0) := by
     change Fin.cast hk (C.port (.inr m)) = solidNormalInnerPort (.inr 0)
-    rw [solidNormalInnerPort_filled]
+    rw [show solidNormalInnerPort (.inr 0) = 1 from by
+      change Equiv.swap (1 : Fin 3) 2 (2 : Fin 3) = 1
+      exact Equiv.swap_apply_right _ _]
     exact hport
   exact C.compareSelectedFillingInterior_product D hk m 0 hs hp
     (C.solidNormalReferenceCharts_matrix m hn) rfl z
 
-def solidRemainingCollarHeight (d : SeifertData) (n : Fin d.fillingCount)
+def solidRemainingCollarHeight (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (y : ℂ × Circle) : ℝ := 2 * (‖y.1‖ ^ (d.fillingSlope n).1.natAbs - 1)
 
-def solidRemainingCollarParam (d : SeifertData) (n : Fin d.fillingCount)
+def solidRemainingCollarParam (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) : Torus × EuclideanHalfSpace 1 :=
   (linearTorusMap A (unitOf y.1, y.2),
     Manifold.halfSpaceOneLift (solidRemainingCollarHeight d n y))
 
-theorem solidRemainingCollarHeight_pos (d : SeifertData) (n : Fin d.fillingCount)
+theorem solidRemainingCollarHeight_pos (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (y : ℂ × Circle) (hy : 1 < ‖y.1‖) : 0 < solidRemainingCollarHeight d n y := by
   have hp := one_lt_pow₀ hy (NeZero.ne (d.fillingSlope n).1.natAbs)
   dsimp [solidRemainingCollarHeight]
   linarith
 
-theorem solidRemainingCollarParam_height (d : SeifertData) (n : Fin d.fillingCount)
+theorem solidRemainingCollarParam_height (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (hy : 1 < ‖y.1‖) :
     (solidRemainingCollarParam d n A y).2.val 0 = solidRemainingCollarHeight d n y := by
   change max (solidRemainingCollarHeight d n y) 0 = solidRemainingCollarHeight d n y
   exact max_eq_left (solidRemainingCollarHeight_pos d n y hy).le
 
-theorem solidRemainingCollarParam_source (d : SeifertData) (n : Fin d.fillingCount)
+theorem solidRemainingCollarParam_source (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     (hs : solidRemainingCollarHeight d n y < 1) :
     solidRemainingCollarParam d n A y ∈ halfCollarSource := by
@@ -1144,11 +1109,11 @@ theorem solidRemainingCollarParam_source (d : SeifertData) (n : Fin d.fillingCou
   rw [solidRemainingCollarParam_height d n A y hy]
   exact hs
 
-theorem solidRemainingInnerSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
+theorem solidRemainingInnerSeam_collar (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (hk : d.k = 3) (j : Fin d.k) (hj : Fin.cast hk j = (2 : Fin 3))
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     (hs : solidRemainingCollarHeight d n y < 1) :
-    seamModel d n j A y =
+    BlockCharts.seamModel d n j A y =
       ((planarCollar.{u} 3 (Or.inr rfl) 2
         ((solidRemainingCollarParam d n A y).1.1,
           (solidRemainingCollarParam d n A y).2)).val.down,
@@ -1159,7 +1124,7 @@ theorem solidRemainingInnerSeam_collar (d : SeifertData) (n : Fin d.fillingCount
       (solidRemainingCollarParam d n A y).2) ∈ circleCollarSource := hsource
   rw [planarCollar_apply_val (Or.inr rfl) 2 hbase]
   apply Prod.ext
-  · simp only [seamModel, planarCollarFormula, planarCenter, planarRadius, planarSign,
+  · simp only [BlockCharts.seamModel, planarCollarFormula, planarCenter, planarRadius, planarSign,
       planarTwist, hk, hjv, Fin.val_two, Nat.reduceEqDiff, ite_false, ite_true]
     rw [solidRemainingCollarParam_height d n A y hy]
     simp only [solidRemainingCollarHeight, solidRemainingCollarParam, Complex.real_smul]
@@ -1167,7 +1132,7 @@ theorem solidRemainingInnerSeam_collar (d : SeifertData) (n : Fin d.fillingCount
     ring
   · rfl
 
-def SeifertBlockCharts.solidInnerAbsorbedProduct
+def BlockCharts.SeifertBlockCharts.solidInnerAbsorbedProduct
     (C : SeifertBlockCharts W d) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) = (1 : Fin 3))
@@ -1179,7 +1144,7 @@ def SeifertBlockCharts.solidInnerAbsorbedProduct
     ((normalCarrierInteriorDiffeomorph e).symm.trans
       (C.solidInnerNormalRegionDiffeomorph hk m hn hport).symm)
 
-theorem solidReferenceProduct_collar (c : ConeFilling) (z : planarOpen 3 × Circle)
+theorem solidReferenceProduct_collar (c : ConeFilling) (z : BlockCharts.planarOpen 3 × Circle)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource)
     (hz : (z.1.val, z.2) =
       ((planarCollar.{u} 3 (Or.inr rfl) 2 (p.1.1, p.2)).val.down, p.1.2)) :
@@ -1195,7 +1160,7 @@ theorem solidReferenceProduct_collar (c : ConeFilling) (z : planarOpen 3 × Circ
   · change z.2 = p.1.2
     exact congrArg Prod.snd hz
 
-theorem SeifertBlockCharts.solidSelectedFilledRegion_interior
+theorem BlockCharts.SeifertBlockCharts.solidSelectedFilledRegion_interior
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount) :
     (C.selectedFilledRegion m : Set W.Carrier) ⊆ W.interior := by
   intro x hx
@@ -1203,7 +1168,7 @@ theorem SeifertBlockCharts.solidSelectedFilledRegion_interior
   · exact C.productRegion_interior hp
   · exact C.tube_interior m ht
 
-theorem SeifertBlockCharts.solidInnerAbsorbedProduct_transition_inner
+theorem BlockCharts.SeifertBlockCharts.solidInnerAbsorbedProduct_transition_inner
     (C : SeifertBlockCharts W d) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) = (1 : Fin 3))
@@ -1277,12 +1242,12 @@ theorem SeifertBlockCharts.solidInnerAbsorbedProduct_transition_inner
     exact P.symm_apply_apply x
   exact (congrArg Subtype.val hQ).trans hx
 
-theorem solidRetainedSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
+theorem solidRetainedSeam_collar (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (a : Fin (solidRetainedSlopeDatum (d.fillingSlope n)
       (d.fillingSlope_fst_pos n) (d.isPrimitive_fillingSlope n)).fillingCount)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     (hs : solidRemainingCollarHeight d n y < 1) :
-    seamModel (solidRetainedSlopeDatum (d.fillingSlope n)
+    BlockCharts.seamModel (solidRetainedSlopeDatum (d.fillingSlope n)
       (d.fillingSlope_fst_pos n) (d.isPrimitive_fillingSlope n)) a (1 : Fin 2) A y =
       ((planarCollar.{u} 2 (Or.inl rfl) 1
         ((solidRemainingCollarParam d n A y).1.1,
@@ -1293,7 +1258,7 @@ theorem solidRetainedSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
       (solidRemainingCollarParam d n A y).2) ∈ circleCollarSource := hsource
   rw [planarCollar_apply_val (Or.inl rfl) 1 hbase]
   apply Prod.ext
-  · simp only [seamModel]
+  · simp only [BlockCharts.seamModel]
     rw [solidRetainedSlopeDatum_fillingSlope]
     simp only [solidRetainedSlopeDatum, planarCollarFormula, planarCenter, planarRadius,
       planarSign, planarTwist,
@@ -1304,12 +1269,12 @@ theorem solidRetainedSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
     ring
   · rfl
 
-theorem SeifertBlockCharts.exists_solidInnerAbsorbedCharts
+theorem BlockCharts.SeifertBlockCharts.exists_solidInnerAbsorbedCharts
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) = (1 : Fin 3))
     (n : Fin d.fillingCount) (hother : Fin.cast hk (C.port (.inr n)) = (2 : Fin 3)) :
-    ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
+    ∃ d' : Seifert.Data.SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
   let c := C.solidNormalReference m hn
   obtain ⟨δ, hδ, e, hgerm, hfix⟩ := exists_normalConeAnnulus_inner_standard_germ.{u} c rfl
   let Q := C.solidInnerAbsorbedProduct hk m hn hport e
@@ -1334,7 +1299,7 @@ theorem SeifertBlockCharts.exists_solidInnerAbsorbedCharts
     have hd := d.ports_add_fillingCount
     rw [h.1, hk] at hd
     omega
-  obtain ⟨η, hη0, hη, hsmall⟩ := exists_solidAbsorptionWidth
+  obtain ⟨η, hη0, hη, hsmall⟩ := DifferentialGeometry.Analysis.exists_eta_le_of_pow_sub_lt
     (d.fillingSlope n).1.natAbs C.ε_pos (lt_min hδ (by norm_num : (0 : ℝ) < 1))
   let U := C.selectedFilledRegion m
   let T := C.solidRetainedTube n η
@@ -1407,7 +1372,7 @@ theorem SeifertBlockCharts.exists_solidInnerAbsorbedCharts
 
 section SolidOuterGerm
 
-open Set Metric
+open Set _root_.Metric
 
 open ElementaryPresentation
 
@@ -1418,17 +1383,16 @@ def retainedOuterAngleInverse (t : Circle) : Circle :=
   unitOf ((3 : ℂ) * (t : ℂ) + (3 / 2 : ℂ))
 
 theorem retainedOuterAngleInverse_ne (t : Circle) :
-    (3 : ℂ) * (t : ℂ) + (3 / 2 : ℂ) ≠ 0 := by
-  intro he
-  have h : (3 : ℂ) * (t : ℂ) = -(3 / 2 : ℂ) := by linear_combination he
-  have hn := congrArg norm h
-  rw [norm_mul, Circle.norm_coe, norm_neg] at hn
-  norm_num at hn
+    (3 : ℂ) * (t : ℂ) + (3 / 2 : ℂ) ≠ 0 :=
+  DifferentialGeometry.Analysis.circle_mul_add_ne_zero (by norm_num) t
 
 theorem retainedOuterAngle_point (t : Circle) :
     (3 : ℂ) * (retainedOuterAngle t : ℂ) =
       cappingPolarPoint (cappingOuterRadius t) t := by
-  have h := coe_norm_mul_unitOf (cappingPolarPoint (cappingOuterRadius t) t)
+  have h : ((‖cappingPolarPoint (cappingOuterRadius t) t‖ : ℝ) : ℂ) *
+      (unitOf (cappingPolarPoint (cappingOuterRadius t) t) : ℂ) =
+      cappingPolarPoint (cappingOuterRadius t) t :=
+    Complex.norm_mul_unitOf _
   rw [cappingPolarPoint_outer] at h
   exact h
 
@@ -1516,11 +1480,6 @@ def retainedOuterAngleDiffeomorph : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle whe
   contMDiff_toFun := retainedOuterAngle_smooth
   contMDiff_invFun := retainedOuterAngleInverse_smooth
 
-theorem annulusPoint_ne (x : planarSet.{u} 2) : x.val.down ≠ 0 := by
-  have hx := ((mem_planarModel_two x.val.down).mp
-    ((mem_planarSet_iff (Or.inl rfl) x.val).mp x.property)).2
-  exact norm_pos_iff.mp (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1 / 2) hx)
-
 def annulusAngularMap (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (x : planarSet.{u} 2) : planarSet.{u} 2 :=
   ⟨ULift.up (‖x.val.down‖ • (ψ (unitOf x.val.down) : ℂ)), by
@@ -1538,7 +1497,7 @@ theorem annulusAngularMap_norm (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
 theorem annulusAngularMap_unitOf (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (x : planarSet.{u} 2) : unitOf (annulusAngularMap ψ x).val.down =
       ψ (unitOf x.val.down) :=
-  unitOf_smul (norm_pos_iff.mpr (annulusPoint_ne x)) _
+  unitOf_smul (norm_pos_iff.mpr (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.annulus_down_ne_zero x)) _
 
 theorem annulusAngularMap_inverse (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
     (x : planarSet.{u} 2) : annulusAngularMap ψ.symm (annulusAngularMap ψ x) = x := by
@@ -1555,8 +1514,8 @@ theorem annulusAngularMap_smooth (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
   intro x
   have hd := (contMDiff_planarSet_down 2).contMDiffAt (x := x)
   have hu := (contMDiffOn_unitOf.contMDiffAt
-    (isOpen_ne.mem_nhds (annulusPoint_ne x))).comp x hd
-  have hn := (contDiffAt_norm ℝ (annulusPoint_ne x)).contMDiffAt.comp x hd
+    (isOpen_ne.mem_nhds (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.annulus_down_ne_zero x))).comp x hd
+  have hn := (contDiffAt_norm ℝ (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.annulus_down_ne_zero x)).contMDiffAt.comp x hd
   exact contMDiff_planeLift_up.contMDiffAt.comp x
     (hn.smul (contMDiff_circle_coe.contMDiffAt.comp x (ψ.contMDiffAt.comp x hu)))
 
@@ -1594,15 +1553,13 @@ def retainedOuterFibrePhase (q : ℤ) (t : Circle) : Circle :=
 
 theorem retainedOuterFibrePhase_ne (t : Circle) :
     (3 : ℂ) * (t : ℂ) - (3 / 2 : ℂ) ≠ 0 := by
-  intro he
-  have h : (3 : ℂ) * (t : ℂ) = (3 / 2 : ℂ) := by linear_combination he
-  have hn := congrArg norm h
-  rw [norm_mul, Circle.norm_coe] at hn
-  norm_num at hn
+  simpa only [sub_eq_add_neg] using
+    DifferentialGeometry.Analysis.circle_mul_add_ne_zero (a := (3 : ℂ)) (b := -(3 / 2 : ℂ))
+      (by norm_num) t
 
 theorem retainedOuterFibrePhase_smooth (q : ℤ) :
     ContMDiff (𝓡 1) (𝓡 1) ∞ (retainedOuterFibrePhase q) := by
-  exact (contMDiff_circle_zpow q).comp
+  exact (Circle.contMDiff_zpow q).comp
     (contMDiffOn_unitOf.comp_contMDiff
       (((contDiff_const.mul contDiff_id).contMDiff.comp contMDiff_circle_coe).sub
         contMDiff_const) retainedOuterFibrePhase_ne)
@@ -1613,7 +1570,7 @@ def annulusOuterPhase (q : ℤ) (x : planarSet.{u} 2) : Circle :=
 theorem annulusOuterPhase_smooth (q : ℤ) :
     ContMDiff (𝓡∂ 2) (𝓡 1) ∞ (annulusOuterPhase.{u} q) :=
   (retainedOuterFibrePhase_smooth q).comp
-    (contMDiffOn_unitOf.comp_contMDiff (contMDiff_planarSet_down 2) annulusPoint_ne)
+    (contMDiffOn_unitOf.comp_contMDiff (contMDiff_planarSet_down 2) DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.annulus_down_ne_zero)
 
 def annulusOuterUntwist (q : ℤ) :
     (planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), (𝓡∂ 2).prod (𝓡 1)⟯
@@ -1639,36 +1596,36 @@ theorem annulusOuterPhase_zero (q : ℤ) (t : Circle) :
 theorem normalConeFilledDiffeomorph_outer_zero (c : ConeFilling) (hp : c.p = 1)
     (t : Torus) :
     normalConeFilledDiffeomorph c hp (c.externalCollar.{u} 0 (t, halfZero)) =
-      (Merge.sectionFilling 0).externalCollar.{u} 0
+      (Seifert.sectionFilling 0).externalCollar.{u} 0
         ((t.1, retainedOuterFibrePhase c.q t.1 * t.2), halfZero) := by
   apply Subtype.ext
   apply Prod.ext
   · apply ULift.ext
     have he := normalConePoint_basis c hp (c.externalCollar.{u} 0 (t, halfZero)).val
-    rw [c.conePoint_externalCollar_zero, Merge.conePoint_sectionFilling] at he
-    have ht := (Merge.sectionFilling 0).conePoint_externalCollar_zero.{u} 0
+    rw [c.conePoint_externalCollar_zero, Seifert.conePoint_sectionFilling] at he
+    have ht := (Seifert.sectionFilling 0).conePoint_externalCollar_zero.{u} 0
       (t.1, retainedOuterFibrePhase c.q t.1 * t.2)
-    rw [Merge.conePoint_sectionFilling] at ht
-    change (solidBasisLift false false (-c.a)
+    rw [Seifert.conePoint_sectionFilling] at ht
+    change (BlockCharts.solidBasisLift false false (-c.a)
       (c.externalCollar.{u} 0 (t, halfZero)).val).1.down =
-        ((Merge.sectionFilling 0).externalCollar.{u} 0
+        ((Seifert.sectionFilling 0).externalCollar.{u} 0
           ((t.1, retainedOuterFibrePhase c.q t.1 * t.2), halfZero)).val.1.down
     change ((3 / 2 : ℝ) : ℂ) +
-      ((Merge.sectionFilling 0).externalCollar.{u} 0
+      ((Seifert.sectionFilling 0).externalCollar.{u} 0
         ((t.1, retainedOuterFibrePhase c.q t.1 * t.2), halfZero)).val.1.down / 6 =
           planarCircleMap 3 (ConeFilling.externalPort 0) t.1 at ht
     linear_combination (6 : ℂ) * he - (6 : ℂ) * ht
   · change (c.externalCollar.{u} 0 (t, halfZero)).val.2 =
-      ((Merge.sectionFilling 0).externalCollar.{u} 0
+      ((Seifert.sectionFilling 0).externalCollar.{u} 0
         ((t.1, retainedOuterFibrePhase c.q t.1 * t.2), halfZero)).val.2
     rw [c.externalCollar_apply_val 0 (zero_mem_halfCollarSource t),
-      (Merge.sectionFilling 0).externalCollar_apply_val 0
+      (Seifert.sectionFilling 0).externalCollar_apply_val 0
         (zero_mem_halfCollarSource (t.1, retainedOuterFibrePhase c.q t.1 * t.2))]
     have hs (x : PlaneLift.{u} × Circle) : (c.coneLift x).2 =
         unitOf (x.1.down - (3 / 2 : ℂ)) ^ c.q * x.2 := by
       simp [ConeFilling.coneLift, ConeFilling.coneTorus, ConeFilling.liftMatrix,
         linearTorusMap, hp]
-    rw [hs, Merge.coneLift_snd_sectionFilling]
+    rw [hs, Seifert.coneLift_snd_sectionFilling]
     simp only [zpow_zero, one_mul]
     change unitOf ((planarCollar.{u} 3 (Or.inr rfl) 0
       (t.1, halfZero)).val.down - (3 / 2 : ℂ)) ^ c.q * t.2 =
@@ -1679,7 +1636,7 @@ theorem normalConeFilledDiffeomorph_outer_zero (c : ConeFilling) (hp : c.p = 1)
 theorem sectionCappingAnnulusProductDiffeomorph_outer_zero (t : Torus) :
     sectionCappingAnnulusProductDiffeomorph.{u} 0
       (planarCollar 2 (Or.inl rfl) 0 (t.1, halfZero), t.2) =
-        (Merge.sectionFilling 0).externalCollar.{u} 0
+        (Seifert.sectionFilling 0).externalCollar.{u} 0
           ((retainedOuterAngle t.1, t.2), halfZero) := by
   apply (sectionCappingDiffeomorph 0).symm.injective
   change (sectionCappingDiffeomorph 0).symm
@@ -1804,10 +1761,9 @@ theorem exists_normalConeAnnulus_outer_standard_germ (c : ConeFilling) (hp : c.p
   intro p hsource hsmall
   exact hagree p.1 p.2 hsmall
 
-
 end SolidOuterGerm
 
-theorem solidReferenceProduct_outer_collar (c : ConeFilling) (z : planarOpen 3 × Circle)
+theorem solidReferenceProduct_outer_collar (c : ConeFilling) (z : BlockCharts.planarOpen 3 × Circle)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource)
     (hz : (z.1.val, z.2) =
       ((planarCollar.{u} 3 (Or.inr rfl) 0 (p.1.1, p.2)).val.down, p.1.2)) :
@@ -1823,12 +1779,11 @@ theorem solidReferenceProduct_outer_collar (c : ConeFilling) (z : planarOpen 3 �
   · change z.2 = p.1.2
     exact congrArg Prod.snd hz
 
-
-theorem solidRemainingOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
+theorem solidRemainingOuterSeam_collar (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (hk : d.k = 3) (j : Fin d.k) (hj : Fin.cast hk j = (0 : Fin 3))
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     (hs : solidRemainingCollarHeight d n y < 1) :
-    seamModel d n j A y =
+    BlockCharts.seamModel d n j A y =
       ((planarCollar.{u} 3 (Or.inr rfl) 0
         ((solidRemainingCollarParam d n A y).1.1,
           (solidRemainingCollarParam d n A y).2)).val.down,
@@ -1839,7 +1794,7 @@ theorem solidRemainingOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount
       (solidRemainingCollarParam d n A y).2) ∈ circleCollarSource := hsource
   rw [planarCollar_apply_val (Or.inr rfl) 0 hbase]
   apply Prod.ext
-  · simp only [seamModel, planarCollarFormula, planarCenter, planarRadius, planarSign,
+  · simp only [BlockCharts.seamModel, planarCollarFormula, planarCenter, planarRadius, planarSign,
       planarTwist, hk, hjv, Fin.val_zero, Nat.reduceEqDiff, ite_false, ite_true]
     rw [solidRemainingCollarParam_height d n A y hy]
     simp only [solidRemainingCollarHeight, solidRemainingCollarParam, Complex.real_smul]
@@ -1847,8 +1802,7 @@ theorem solidRemainingOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount
     ring
   · rfl
 
-
-theorem SeifertBlockCharts.solidInnerAbsorbedProduct_transition_outer
+theorem BlockCharts.SeifertBlockCharts.solidInnerAbsorbedProduct_transition_outer
     (C : SeifertBlockCharts W d) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) = (1 : Fin 3))
@@ -1922,13 +1876,12 @@ theorem SeifertBlockCharts.solidInnerAbsorbedProduct_transition_outer
     exact P.symm_apply_apply x
   exact (congrArg Subtype.val hQ).trans hx
 
-
-theorem solidRetainedOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
+theorem solidRetainedOuterSeam_collar (d : Seifert.Data.SeifertData) (n : Fin d.fillingCount)
     (a : Fin (solidRetainedSlopeDatum (d.fillingSlope n)
       (d.fillingSlope_fst_pos n) (d.isPrimitive_fillingSlope n)).fillingCount)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     (hs : solidRemainingCollarHeight d n y < 1) :
-    seamModel (solidRetainedSlopeDatum (d.fillingSlope n)
+    BlockCharts.seamModel (solidRetainedSlopeDatum (d.fillingSlope n)
       (d.fillingSlope_fst_pos n) (d.isPrimitive_fillingSlope n)) a (0 : Fin 2) A y =
       ((planarCollar.{u} 2 (Or.inl rfl) 0
         ((solidRemainingCollarParam d n A y).1.1,
@@ -1939,7 +1892,7 @@ theorem solidRetainedOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
       (solidRemainingCollarParam d n A y).2) ∈ circleCollarSource := hsource
   rw [planarCollar_apply_val (Or.inl rfl) 0 hbase]
   apply Prod.ext
-  · simp only [seamModel]
+  · simp only [BlockCharts.seamModel]
     rw [solidRetainedSlopeDatum_fillingSlope]
     simp only [solidRetainedSlopeDatum, planarCollarFormula, planarCenter, planarRadius,
       planarSign, planarTwist,
@@ -1950,13 +1903,12 @@ theorem solidRetainedOuterSeam_collar (d : SeifertData) (n : Fin d.fillingCount)
     ring
   · rfl
 
-
-theorem SeifertBlockCharts.exists_solidInnerOuterAbsorbedCharts
+theorem BlockCharts.SeifertBlockCharts.exists_solidInnerOuterAbsorbedCharts
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) = (1 : Fin 3))
     (n : Fin d.fillingCount) (hother : Fin.cast hk (C.port (.inr n)) = (0 : Fin 3)) :
-    ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
+    ∃ d' : Seifert.Data.SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
   let c := C.solidNormalReference m hn
   obtain ⟨δ, hδ, e, hgerm⟩ := exists_normalConeAnnulus_outer_standard_germ.{u} c rfl
   let Q := C.solidInnerAbsorbedProduct hk m hn hport e
@@ -1986,7 +1938,7 @@ theorem SeifertBlockCharts.exists_solidInnerOuterAbsorbedCharts
     have hd := d.ports_add_fillingCount
     rw [h.1, hk] at hd
     omega
-  obtain ⟨η, hη0, hη, hsmall⟩ := exists_solidAbsorptionWidth
+  obtain ⟨η, hη0, hη, hsmall⟩ := DifferentialGeometry.Analysis.exists_eta_le_of_pow_sub_lt
     (d.fillingSlope n).1.natAbs C.ε_pos (lt_min hδ (by norm_num : (0 : ℝ) < 1))
   let U := C.selectedFilledRegion m
   let T := C.solidRetainedTube n η
@@ -2057,49 +2009,49 @@ theorem SeifertBlockCharts.exists_solidInnerOuterAbsorbedCharts
         · exact Or.inr ⟨⟨0, by omega⟩, hT⟩ }
   exact ⟨R, rfl, solidRetainedSlopeDatum_solid _ _ _, ⟨D⟩⟩
 
-
 def solidPantsSwap (hk : d.k = 3) : Fin d.k ≃ Fin d.k :=
   (finCongr hk).trans ((Equiv.swap (1 : Fin 3) 2).trans (finCongr hk).symm)
 
 theorem solidPantsSwap_cast (hk : d.k = 3) (j : Fin d.k) :
     Fin.cast hk (solidPantsSwap hk j) = Equiv.swap (1 : Fin 3) 2 (Fin.cast hk j) := rfl
 
-theorem solidPantsOpen_neg_mem (hk : d.k = 3) {z : ℂ} (hz : z ∈ planarOpen d.k) :
-    -z ∈ planarOpen d.k := by
+theorem solidPantsOpen_neg_mem (hk : d.k = 3) {z : ℂ} (hz : z ∈ BlockCharts.planarOpen d.k) :
+    -z ∈ BlockCharts.planarOpen d.k := by
   rw [hk] at hz ⊢
   exact normalPantsOpen_neg_mem hz
 
 def solidPantsOpenNeg (hk : d.k = 3) :
-    planarOpen d.k ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ planarOpen d.k where
+    BlockCharts.planarOpen d.k ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ BlockCharts.planarOpen d.k where
   toFun z := ⟨-z.val, solidPantsOpen_neg_mem hk z.property⟩
   invFun z := ⟨-z.val, solidPantsOpen_neg_mem hk z.property⟩
   left_inv z := Subtype.ext (neg_neg z.val)
   right_inv z := Subtype.ext (neg_neg z.val)
   contMDiff_toFun :=
-    (ContMDiff.subtypeVal_comp_iff (planarOpen d.k) _).mp (contMDiff_subtype_val.neg)
+    (ContMDiff.subtypeVal_comp_iff (BlockCharts.planarOpen d.k) _).mp (contMDiff_subtype_val.neg)
   contMDiff_invFun :=
-    (ContMDiff.subtypeVal_comp_iff (planarOpen d.k) _).mp (contMDiff_subtype_val.neg)
+    (ContMDiff.subtypeVal_comp_iff (BlockCharts.planarOpen d.k) _).mp (contMDiff_subtype_val.neg)
 
 def solidPantsProductNeg (hk : d.k = 3) :
-    (planarOpen d.k × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
-      (planarOpen d.k × Circle) :=
+    (BlockCharts.planarOpen d.k × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
+      (BlockCharts.planarOpen d.k × Circle) :=
   (solidPantsOpenNeg hk).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)
 
-theorem solidPantsProductNeg_val (hk : d.k = 3) (z : planarOpen d.k × Circle) :
+theorem solidPantsProductNeg_val (hk : d.k = 3) (z : BlockCharts.planarOpen d.k × Circle) :
     ((solidPantsProductNeg hk z).1.val, (solidPantsProductNeg hk z).2) =
       (-z.1.val, z.2) := rfl
 
 theorem solidPantsSeamNeg (hk : d.k = 3) (m : Fin d.fillingCount) (j : Fin d.k)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (hy : y.1 ≠ 0) :
-    (-(seamModel d m (solidPantsSwap hk j) A y).1,
-      (seamModel d m (solidPantsSwap hk j) A y).2) =
-      seamModel d m j A (normalTubeTranslation (normalPantsTubeNegation A) y) := by
+    (-(BlockCharts.seamModel d m (solidPantsSwap hk j) A y).1,
+      (BlockCharts.seamModel d m (solidPantsSwap hk j) A y).2) =
+      BlockCharts.seamModel d m j A (normalTubeTranslation (normalPantsTubeNegation A) y) := by
   let v := normalPantsTubeNegation A
   have ht : linearTorusMap A
       (unitOf (normalTubeTranslation v y).1, (normalTubeTranslation v y).2) =
         (circleI ^ 2, 1) * linearTorusMap A (unitOf y.1, y.2) := by
     change linearTorusMap A (unitOf ((v.1 : ℂ) * y.1), v.2 * y.2) = _
-    rw [unitOf_mul (Circle.coe_ne_zero v.1) hy, unitOf_circle]
+    rw [show unitOf ((v.1 : ℂ) * y.1) = unitOf (v.1 : ℂ) * unitOf y.1 from
+      Complex.unitOf_mul (Circle.coe_ne_zero v.1) hy, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
     change linearTorusMap A (v * (unitOf y.1, y.2)) = _
     rw [normalLinearTorusMap_mul_point, normalPantsTubeNegation_image]
   have hjlt : j.val < 3 := hk ▸ j.isLt
@@ -2115,7 +2067,7 @@ theorem solidPantsSeamNeg (hk : d.k = 3) (m : Fin d.fillingCount) (j : Fin d.k)
     norm_num [Equiv.swap_apply_of_ne_of_ne (by decide : (0 : Fin 3) ≠ 1)
       (by decide : (0 : Fin 3) ≠ 2)] at hsval
     dsimp only [v] at ht
-    simp only [seamModel, normalTubeTranslation_norm, ht, Prod.fst_mul,
+    simp only [BlockCharts.seamModel, normalTubeTranslation_norm, ht, Prod.fst_mul,
       Prod.snd_mul, one_mul, planarCenter, planarRadius, hk, hj, hsval,
       Nat.reduceEqDiff, ite_true, ite_false, Circle.coe_mul, circleI_sq_coe,
       neg_one_mul, map_neg]
@@ -2124,13 +2076,13 @@ theorem solidPantsSeamNeg (hk : d.k = 3) (m : Fin d.fillingCount) (j : Fin d.k)
       ring
     · rfl
 
-def SeifertBlockCharts.solidPantsTranslatedTube (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.solidPantsTranslatedTube (C : SeifertBlockCharts W d)
     (m : Fin d.fillingCount) :
     PartialDiffeomorph PlaneCircleModel W.model (ℂ × Circle) W.Carrier ∞ :=
   (normalTubeTranslation (normalPantsTubeNegation (C.matrix m))).toPartialDiffeomorph.trans
     (C.tube m)
 
-theorem SeifertBlockCharts.solidPantsTranslatedTube_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidPantsTranslatedTube_source (C : SeifertBlockCharts W d)
     (m : Fin d.fillingCount) :
     (C.solidPantsTranslatedTube m).source = {y : ℂ × Circle | ‖y.1‖ < 1 + C.ε} := by
   ext y
@@ -2139,13 +2091,13 @@ theorem SeifertBlockCharts.solidPantsTranslatedTube_source (C : SeifertBlockChar
   rw [C.tube_source]
   simp only [Set.mem_univ, true_and, Set.mem_ofPred_eq, normalTubeTranslation_norm]
 
-theorem SeifertBlockCharts.solidPantsTranslatedTube_target (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidPantsTranslatedTube_target (C : SeifertBlockCharts W d)
     (m : Fin d.fillingCount) : (C.solidPantsTranslatedTube m).target = (C.tube m).target := by
   ext x
   change (x ∈ (C.tube m).target ∧ (C.tube m).symm x ∈ Set.univ) ↔ _
   simp only [Set.mem_univ, and_true]
 
-def SeifertBlockCharts.solidPantsReflected (C : SeifertBlockCharts W d) (hk : d.k = 3) :
+def BlockCharts.SeifertBlockCharts.solidPantsReflected (C : SeifertBlockCharts W d) (hk : d.k = 3) :
     SeifertBlockCharts W d where
   port := C.port.trans (solidPantsSwap hk)
   matrix := C.matrix
@@ -2236,18 +2188,17 @@ def SeifertBlockCharts.solidPantsReflected (C : SeifertBlockCharts W d) (hk : d.
     · exact Or.inl hp
     · exact Or.inr ⟨m, C.solidPantsTranslatedTube_target m ▸ hm⟩
 
-
-theorem SeifertBlockCharts.solidPantsReflected_port_cast (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.solidPantsReflected_port_cast (C : SeifertBlockCharts W d)
     (hk : d.k = 3) (m : Fin d.fillingCount) :
     Fin.cast hk ((C.solidPantsReflected hk).port (.inr m)) =
       Equiv.swap (1 : Fin 3) 2 (Fin.cast hk (C.port (.inr m))) :=
   solidPantsSwap_cast hk (C.port (.inr m))
 
-theorem SeifertBlockCharts.exists_solidInnerOneAbsorbedCharts
+theorem BlockCharts.SeifertBlockCharts.exists_solidInnerOneAbsorbedCharts
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) = (1 : Fin 3)) :
-    ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
+    ∃ d' : Seifert.Data.SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
   have hf : d.fillingCount = 2 := by
     have hd := d.ports_add_fillingCount
     rw [h.1, hk] at hd
@@ -2278,11 +2229,11 @@ theorem SeifertBlockCharts.exists_solidInnerOneAbsorbedCharts
   · exact C.exists_solidInnerOuterAbsorbedCharts h hk m hn hport n hp
   · exact C.exists_solidInnerAbsorbedCharts h hk m hn hport n hp
 
-theorem SeifertBlockCharts.exists_solidInnerNormalAbsorbedCharts
+theorem BlockCharts.SeifertBlockCharts.exists_solidInnerNormalAbsorbedCharts
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) ≠ (0 : Fin 3)) :
-    ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
+    ∃ d' : Seifert.Data.SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
   have hv := (Fin.cast hk (C.port (.inr m))).isLt
   have hvne : (C.port (.inr m)).val ≠ 0 := by
     intro he
@@ -2300,45 +2251,45 @@ theorem SeifertBlockCharts.exists_solidInnerNormalAbsorbedCharts
     exact D.exists_solidInnerOneAbsorbedCharts h hk m hn hD
 
 def solidTorusShapeGeometryOfReduction
-    (H : ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧
-      Nonempty (SeifertBlockCharts W d')) : W.InteriorGeometry ⊤ :=
+    (H : ∃ d' : Seifert.Data.SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧
+      Nonempty (BlockCharts.SeifertBlockCharts W d')) : W.InteriorGeometry ⊤ :=
   let d' := Classical.choose H
   let h' := Classical.choose_spec H
-  let D : SeifertBlockCharts W d' := Classical.choice h'.2.2
-  solidTorusShapeGeometry_of_k_le_two D h'.2.1 (Nat.le_of_eq h'.1)
+  let D : BlockCharts.SeifertBlockCharts W d' := Classical.choice h'.2.2
+  solidTorusShapeGeometryOfKLeTwo D h'.2.1 (Nat.le_of_eq h'.1)
 
 theorem solidTorusShapeGeometryOfReduction_model
-    (H : ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧
-      Nonempty (SeifertBlockCharts W d')) :
+    (H : ∃ d' : Seifert.Data.SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧
+      Nonempty (BlockCharts.SeifertBlockCharts W d')) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (solidTorusShapeGeometryOfReduction H).model = .euclidean :=
-  solidTorusShapeGeometry_of_k_le_two_model
+  solidTorusShapeGeometryOfKLeTwo_model
     (Classical.choice (Classical.choose_spec H).2.2)
     (Classical.choose_spec H).2.1 (Nat.le_of_eq (Classical.choose_spec H).1)
 
-def solidTorusShapeGeometry_of_inner_normal
-    (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
+def solidTorusShapeGeometryOfInnerNormal
+    (C : BlockCharts.SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) ≠ (0 : Fin 3)) : W.InteriorGeometry ⊤ :=
   solidTorusShapeGeometryOfReduction
     (C.exists_solidInnerNormalAbsorbedCharts h hk m hn hport)
 
-theorem solidTorusShapeGeometry_of_inner_normal_model
-    (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
+theorem solidTorusShapeGeometryOfInnerNormal_model
+    (C : BlockCharts.SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3)
     (m : Fin d.fillingCount) (hn : (d.fillingSlope m).1 = 1)
     (hport : Fin.cast hk (C.port (.inr m)) ≠ (0 : Fin 3)) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (solidTorusShapeGeometry_of_inner_normal C h hk m hn hport).model = .euclidean :=
+    (solidTorusShapeGeometryOfInnerNormal C h hk m hn hport).model = .euclidean :=
   solidTorusShapeGeometryOfReduction_model _
 
 def solidPantsInteriorProduct :
-    (planarOpen 3 × Circle) ≃ₘ⟮PlaneCircleModel, (productCarrier.{u} 3 (Or.inr rfl)).model⟯
+    (BlockCharts.planarOpen 3 × Circle) ≃ₘ⟮PlaneCircleModel, (productCarrier.{u} 3 (Or.inr rfl)).model⟯
       (productCarrier.{u} 3 (Or.inr rfl)).pieceInterior ⊤ :=
   (productFibredPiece.{u} 3 (Or.inr rfl)).chartPieceInteriorDiffeomorph
 
-theorem solidPantsInteriorProduct_val (z : planarOpen 3 × Circle) :
+theorem solidPantsInteriorProduct_val (z : BlockCharts.planarOpen 3 × Circle) :
     (solidPantsInteriorProduct.{u} z).val.val = (ULift.up z.1.val, z.2) := by
   let F := productFibredPiece.{u} 3 (Or.inr rfl)
   let x := F.base.chartInteriorDiffeomorph.symm z.1
@@ -2353,13 +2304,11 @@ theorem solidPantsInteriorProduct_val (z : planarOpen 3 × Circle) :
   rw [hval] at hraw
   exact hraw
 
-
-
 def solidPantsInteriorPermutation
     (P : (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) :
-    (planarOpen 3 × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
-      (planarOpen 3 × Circle) :=
+    (BlockCharts.planarOpen 3 × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
+      (BlockCharts.planarOpen 3 × Circle) :=
   solidPantsInteriorProduct.trans
     ((normalCarrierInteriorDiffeomorph
       (W := productCarrier.{u} 3 (Or.inr rfl)) (V := productCarrier.{u} 3 (Or.inr rfl))
@@ -2368,7 +2317,7 @@ def solidPantsInteriorPermutation
 
 theorem solidPantsInteriorPermutation_compact
     (P : (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
-      (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) (z : planarOpen 3 × Circle) :
+      (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) (z : BlockCharts.planarOpen 3 × Circle) :
     (productDiffeomorph 3).symm
       (solidPantsInteriorProduct (solidPantsInteriorPermutation P z)).val =
         P ((productDiffeomorph 3).symm (solidPantsInteriorProduct z).val) := by
@@ -2392,7 +2341,7 @@ theorem solidPantsInteriorPermutation_collar
       P (planarCollar.{u} 3 (Or.inr rfl) j (p.1.1, p.2), p.1.2) =
         (planarCollar.{u} 3 (Or.inr rfl) (ρ j) (p.1.1, p.2), p.1.2))
     (j : Fin 3) (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource)
-    (hs : p.2.val 0 < δ) (z : planarOpen 3 × Circle)
+    (hs : p.2.val 0 < δ) (z : BlockCharts.planarOpen 3 × Circle)
     (hz : (z.1.val, z.2) =
       ((planarCollar.{u} 3 (Or.inr rfl) j (p.1.1, p.2)).val.down, p.1.2)) :
     ((solidPantsInteriorPermutation P z).1.val, (solidPantsInteriorPermutation P z).2) =
@@ -2416,7 +2365,7 @@ theorem solidPantsInteriorPermutation_collar
 theorem solidPantsSeam_collar (hk : d.k = 3) (m : Fin d.fillingCount) (j : Fin d.k)
     (A : GL (Fin 2) ℤ) (y : ℂ × Circle) (hy : 1 < ‖y.1‖)
     (hs : solidRemainingCollarHeight d m y < 1) :
-    seamModel d m j A y =
+    BlockCharts.seamModel d m j A y =
       ((planarCollar.{u} 3 (Or.inr rfl) (Fin.cast hk j)
         ((solidRemainingCollarParam d m A y).1.1,
           (solidRemainingCollarParam d m A y).2)).val.down,
@@ -2426,44 +2375,47 @@ theorem solidPantsSeam_collar (hk : d.k = 3) (m : Fin d.fillingCount) (j : Fin d
       (solidRemainingCollarParam d m A y).2) ∈ circleCollarSource := hsource
   rw [planarCollar_apply_val (Or.inr rfl) (Fin.cast hk j) hbase]
   apply Prod.ext
-  · simp only [seamModel, planarCollarFormula, planarCenter, planarRadius,
+  · simp only [BlockCharts.seamModel, planarCollarFormula, planarCenter, planarRadius,
       planarSign, planarTwist, hk, Fin.val_cast]
     rw [solidRemainingCollarParam_height d m A y hy]
     simp only [solidRemainingCollarHeight, solidRemainingCollarParam, Complex.real_smul]
     split_ifs <;> push_cast <;> ring
   · rfl
 
-
-theorem SeifertBlockCharts.solidRetainedTube_product_overlap
+theorem BlockCharts.SeifertBlockCharts.solidRetainedTube_product_overlap
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount) {η : ℝ} (hη : η ≤ C.ε) :
     (C.solidRetainedTube m η).target ∩ (C.productRegion : Set W.Carrier) =
       C.solidRetainedTube m η '' {y : ℂ × Circle | 1 < ‖y.1‖ ∧ ‖y.1‖ < 1 + η} := by
   ext x
   constructor
   · rintro ⟨hx, hp⟩
-    rw [C.solidRetainedTube_target] at hx
+    obtain ⟨hxT, hsmall⟩ := (C.solidRetainedTube_target m η x).mp hx
     have himage : x ∈ C.tube m '' C.transitionDomain :=
-      C.tube_product_overlap m ▸ ⟨hx.1, hp⟩
+      C.tube_product_overlap m ▸ ⟨hxT, hp⟩
     obtain ⟨y, hy, he⟩ := himage
     have hsrc : y ∈ (C.tube m).source := by
       rw [C.tube_source]
       exact (C.transitionDomain_eq ▸ hy).2
-    have hsmall : ‖y.1‖ < 1 + η := by
-      rw [← he, (C.tube m).symm_apply_apply hsrc] at hx
-      exact hx.2
-    exact ⟨y, ⟨(C.transitionDomain_eq ▸ hy).1, hsmall⟩, he⟩
-  · rintro ⟨y, hy, he⟩
-    have hsrc : y ∈ (C.solidRetainedTube m η).source :=
-      C.solidRetainedTube_source m hη ▸ hy.2
-    refine ⟨he ▸ (C.solidRetainedTube m η).map_source hsrc, ?_⟩
+    rw [← he, (C.tube m).symm_apply_apply hsrc] at hsmall
+    exact ⟨y, ⟨(C.transitionDomain_eq ▸ hy).1, hsmall⟩,
+      (SeifertBlockCharts.solidRetainedTube_apply C m η y).trans he⟩
+  · rintro ⟨y, hy, rfl⟩
+    have hbound : ‖y.1‖ < 1 + C.ε :=
+      lt_of_lt_of_le hy.2 (add_le_add (le_refl (1 : ℝ)) hη)
     have htrans : y ∈ C.transitionDomain := by
       rw [C.transitionDomain_eq]
-      exact ⟨hy.1, lt_of_lt_of_le hy.2 (by linarith)⟩
+      exact ⟨hy.1, hbound⟩
     have hmem : C.tube m y ∈ C.tube m '' C.transitionDomain := ⟨y, htrans, rfl⟩
     rw [← C.tube_product_overlap m] at hmem
-    exact he ▸ hmem.2
+    have hsrc : y ∈ (C.tube m).source := C.tube_source m ▸ hbound
+    have hnorm : ‖((C.tube m).symm ((⇑(C.solidRetainedTube m η)) y)).1‖ < 1 + η := by
+      rw [SeifertBlockCharts.solidRetainedTube_apply, (C.tube m).symm_apply_apply hsrc]
+      exact hy.2
+    exact ⟨(C.solidRetainedTube_target m η _).mpr
+        ⟨(SeifertBlockCharts.solidRetainedTube_apply C m η y) ▸ hmem.1, hnorm⟩,
+      (SeifertBlockCharts.solidRetainedTube_apply C m η y) ▸ hmem.2⟩
 
-def SeifertBlockCharts.shrinkTubeWidth (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.shrinkTubeWidth (C : SeifertBlockCharts W d)
     {η : ℝ} (hη0 : 0 < η) (hη : η ≤ C.ε) : SeifertBlockCharts W d where
   port := C.port
   matrix := C.matrix
@@ -2508,8 +2460,7 @@ def SeifertBlockCharts.shrinkTubeWidth (C : SeifertBlockCharts W d)
         rw [← C.tube_product_overlap m] at hmem
         exact Or.inl hmem.2
 
-
-def SeifertBlockCharts.reindexPantsProduct (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.reindexPantsProduct (C : SeifertBlockCharts W d)
     (Q : (planarOpen d.k × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
       (planarOpen d.k × Circle)) (σ : Fin d.k ≃ Fin d.k)
     (hcompat : ∀ m y (hy : y ∈ C.transitionDomain),
@@ -2562,21 +2513,21 @@ def solidPantsPortReindex (hk : d.k = 3) (ρ : Fin 3 ≃ Fin 3) : Fin d.k ≃ Fi
   (finCongr hk).trans (ρ.trans (finCongr hk).symm)
 
 def solidPantsCastProduct (hk : d.k = 3) :
-    (planarOpen d.k × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
-      (planarOpen 3 × Circle) :=
+    (BlockCharts.planarOpen d.k × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
+      (BlockCharts.planarOpen 3 × Circle) :=
   (selectedPlanarOpenCast hk).prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)
 
 def solidPantsInteriorPermutationCast (hk : d.k = 3)
     (P : (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) :
-    (planarOpen d.k × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
-      (planarOpen d.k × Circle) :=
+    (BlockCharts.planarOpen d.k × Circle) ≃ₘ⟮PlaneCircleModel, PlaneCircleModel⟯
+      (BlockCharts.planarOpen d.k × Circle) :=
   (solidPantsCastProduct hk).trans
     ((solidPantsInteriorPermutation P).trans (solidPantsCastProduct hk).symm)
 
 theorem solidPantsInteriorPermutationCast_val (hk : d.k = 3)
     (P : (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
-      (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) (z : planarOpen d.k × Circle) :
+      (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) (z : BlockCharts.planarOpen d.k × Circle) :
     ((solidPantsInteriorPermutationCast hk P z).1.val,
       (solidPantsInteriorPermutationCast hk P z).2) =
         ((solidPantsInteriorPermutation P (solidPantsCastProduct hk z)).1.val,
@@ -2586,7 +2537,7 @@ theorem solidPantsInteriorPermutationCast_val (hk : d.k = 3)
   rw [selectedPlanarOpenCast_symm, selectedPlanarOpenCast_val]
   rfl
 
-theorem solidPantsInteriorPermutationCast_seam (C : SeifertBlockCharts W d)
+theorem solidPantsInteriorPermutationCast_seam (C : BlockCharts.SeifertBlockCharts W d)
     (hk : d.k = 3)
     (P : (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) {δ : ℝ} {ρ : Fin 3 ≃ Fin 3}
@@ -2595,12 +2546,12 @@ theorem solidPantsInteriorPermutationCast_seam (C : SeifertBlockCharts W d)
         (planarCollar.{u} 3 (Or.inr rfl) (ρ j) (p.1.1, p.2), p.1.2))
     (m : Fin d.fillingCount) (y : ℂ × Circle) (hy : y ∈ C.transitionDomain)
     (hs : solidRemainingCollarHeight d m y < min δ 1) :
-    let z : planarOpen d.k × Circle :=
-      (⟨(seamModel d m (C.port (.inr m)) (C.matrix m) y).1, C.transition_domain m hy⟩,
-        (seamModel d m (C.port (.inr m)) (C.matrix m) y).2)
+    let z : BlockCharts.planarOpen d.k × Circle :=
+      (⟨(BlockCharts.seamModel d m (C.port (.inr m)) (C.matrix m) y).1, C.transition_domain m hy⟩,
+        (BlockCharts.seamModel d m (C.port (.inr m)) (C.matrix m) y).2)
     ((solidPantsInteriorPermutationCast hk P z).1.val,
       (solidPantsInteriorPermutationCast hk P z).2) =
-        seamModel d m (solidPantsPortReindex hk ρ (C.port (.inr m))) (C.matrix m) y := by
+        BlockCharts.seamModel d m (solidPantsPortReindex hk ρ (C.port (.inr m))) (C.matrix m) y := by
   intro z
   let p := solidRemainingCollarParam d m (C.matrix m) y
   have hy1 : 1 < ‖y.1‖ := (C.transitionDomain_eq ▸ hy).1
@@ -2620,8 +2571,7 @@ theorem solidPantsInteriorPermutationCast_seam (C : SeifertBlockCharts W d)
   exact (solidPantsSeam_collar.{u} hk m (solidPantsPortReindex hk ρ (C.port (.inr m)))
     (C.matrix m) y hy1 hs1).symm
 
-
-theorem SeifertBlockCharts.exists_reindexedPantsCharts
+theorem BlockCharts.SeifertBlockCharts.exists_reindexedPantsCharts
     (C : SeifertBlockCharts W d) (hk : d.k = 3) {δ : ℝ} (hδ : 0 < δ)
     (P : (planarSet.{u} 3 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       (𝓡∂ 2).prod (𝓡 1)⟯ (planarSet.{u} 3 × Circle)) (ρ : Fin 3 ≃ Fin 3)
@@ -2631,7 +2581,7 @@ theorem SeifertBlockCharts.exists_reindexedPantsCharts
     ∃ D : SeifertBlockCharts W d,
       D.port = C.port.trans (solidPantsPortReindex hk ρ) ∧ D.matrix = C.matrix := by
   let p : ℕ := Finset.univ.sup (fun m : Fin d.fillingCount => (d.fillingSlope m).1.natAbs)
-  obtain ⟨η, hη0, hη, hsmall⟩ := exists_solidAbsorptionWidth p C.ε_pos
+  obtain ⟨η, hη0, hη, hsmall⟩ := DifferentialGeometry.Analysis.exists_eta_le_of_pow_sub_lt p C.ε_pos
     (lt_min hδ (by norm_num : (0 : ℝ) < 1))
   let D := C.shrinkTubeWidth hη0 hη
   let Q := solidPantsInteriorPermutationCast hk P
@@ -2655,14 +2605,14 @@ theorem SeifertBlockCharts.exists_reindexedPantsCharts
     linarith
   exact ⟨D.reindexPantsProduct Q σ hcompat, rfl, rfl⟩
 
-theorem SeifertBlockCharts.exists_pantsReindexedCharts
+theorem BlockCharts.SeifertBlockCharts.exists_pantsReindexedCharts
     (C : SeifertBlockCharts W d) (hk : d.k = 3) (ρ : Fin 3 ≃ Fin 3) :
     ∃ D : SeifertBlockCharts W d,
       D.port = C.port.trans (solidPantsPortReindex hk ρ) ∧ D.matrix = C.matrix := by
   obtain ⟨δ, hδ, P, hgerm⟩ := exists_pantsIdentityGermPermutation.{u} ρ
   exact C.exists_reindexedPantsCharts hk hδ P ρ hgerm
 
-theorem SeifertBlockCharts.exists_pantsOuterHoleReindexedCharts
+theorem BlockCharts.SeifertBlockCharts.exists_pantsOuterHoleReindexedCharts
     (C : SeifertBlockCharts W d) (hk : d.k = 3) :
     ∃ D : SeifertBlockCharts W d,
       D.port = C.port.trans (solidPantsPortReindex hk (Equiv.swap 0 1)) ∧
@@ -2670,14 +2620,13 @@ theorem SeifertBlockCharts.exists_pantsOuterHoleReindexedCharts
   obtain ⟨δ, hδ, P, hgerm⟩ := exists_pantsOuterHoleIdentityGermPermutation.{u}
   exact C.exists_reindexedPantsCharts hk hδ P (Equiv.swap 0 1) hgerm
 
-
-theorem SeifertBlockCharts.exists_solidThreeAbsorbedCharts
+theorem BlockCharts.SeifertBlockCharts.exists_solidThreeAbsorbedCharts
     (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) (hk : d.k = 3) :
-    ∃ d' : SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
+    ∃ d' : Seifert.Data.SeifertData, d'.k = 2 ∧ d'.IsSolidTorus ∧ Nonempty (SeifertBlockCharts W d') := by
   have hn0 := solidTorusShape_normal_of_three d h hk
   let m : Fin d.fillingCount := Fin.natAdd d.cones.length ⟨0, hn0⟩
   have hn : (d.fillingSlope m).1 = 1 := by
-    simp only [m, SeifertData.fillingSlope, Fin.append_right]
+    simp only [m, Seifert.Data.SeifertData.fillingSlope, Fin.append_right]
   by_cases hp : Fin.cast hk (C.port (.inr m)) = (0 : Fin 3)
   · obtain ⟨D, hDport, hDmatrix⟩ := C.exists_pantsOuterHoleReindexedCharts hk
     have hport : Fin.cast hk (D.port (.inr m)) = (1 : Fin 3) := by
@@ -2687,21 +2636,20 @@ theorem SeifertBlockCharts.exists_solidThreeAbsorbedCharts
     exact D.exists_solidInnerOneAbsorbedCharts h hk m hn hport
   · exact C.exists_solidInnerNormalAbsorbedCharts h hk m hn hp
 
-def solidTorusShapeGeometry (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) :
+def solidTorusShapeGeometry (C : BlockCharts.SeifertBlockCharts W d) (h : d.IsSolidTorus) :
     W.InteriorGeometry ⊤ :=
-  if hk : d.k ≤ 2 then solidTorusShapeGeometry_of_k_le_two C h hk
+  if hk : d.k ≤ 2 then solidTorusShapeGeometryOfKLeTwo C h hk
   else solidTorusShapeGeometryOfReduction
     (C.exists_solidThreeAbsorbedCharts h (by have hd := d.k_le_three; omega))
 
-theorem solidTorusShapeGeometry_model (C : SeifertBlockCharts W d) (h : d.IsSolidTorus) :
+theorem solidTorusShapeGeometry_model (C : BlockCharts.SeifertBlockCharts W d) (h : d.IsSolidTorus) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (solidTorusShapeGeometry C h).model = .euclidean := by
   by_cases hk : d.k ≤ 2
   · rw [solidTorusShapeGeometry, dite_eq_left hk]
-    exact solidTorusShapeGeometry_of_k_le_two_model C h hk
+    exact solidTorusShapeGeometryOfKLeTwo_model C h hk
   · rw [solidTorusShapeGeometry, dite_eq_right hk]
     exact solidTorusShapeGeometryOfReduction_model _
 
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

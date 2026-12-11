@@ -1,19 +1,17 @@
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Geometry.Metric.Pullback.FinitePatchCurvature
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
+module
 
-/-!
-# Actual finite inverse patches inside a cusp collar
+public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePatchCurvature
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomain
 
-Positive height and the original boundary-preimage ledger give intrinsic interior points.
-The finite inverse patch is selected directly from the original cusp embedding.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Filter GC.Endpoint Set
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic Filter DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -50,32 +48,41 @@ theorem CuspEmbedding.exists_finiteInteriorPatch {W : CompactCarrier.{u}}
     isOpen_cuspDomain e.contMDiffOn hp (cusp_isInteriorPoint_of_height_pos hz) heI
     (by simp) (e.immersion p hp)
 
-theorem cusp_isInteriorPoint_iff_height_pos {p : CuspHalfSpace} :
-    halfCollarModel.IsInteriorPoint p ↔ 0 < p.2.val 0 := by
-  refine ⟨fun hp => ?_, cusp_isInteriorPoint_of_height_pos⟩
-  change p ∈ halfCollarModel.interior CuspHalfSpace at hp
-  rw [ModelWithCorners.interior_prod] at hp
-  have hhalf := hp.2
-  change extChartAt (𝓡∂ 1) p.2 p.2 ∈ interior (Set.range (𝓡∂ 1)) at hhalf
-  rw [interior_range_modelWithCornersEuclideanHalfSpace] at hhalf
-  simpa using hhalf
-
 theorem CuspEmbedding.isOpen_image_positive_cuspDomain {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}
     {X : Set W.Carrier} (e : CuspEmbedding W g K δ X) :
     IsOpen (e.toFun '' {p | p ∈ cuspDomain ∧ 0 < p.2.val 0}) := by
-  rw [isOpen_iff_mem_nhds]
-  rintro y ⟨p, ⟨hp, hz⟩, rfl⟩
-  obtain ⟨Φ, hpΦ, hΦU, heq, hΦI, _hΦT⟩ := e.exists_finiteInteriorPatch hp hz
-  have htarget : e.toFun p ∈ Φ.target := by
-    rw [heq hpΦ]
-    exact Φ.map_source hpΦ
-  apply Filter.mem_of_superset (Φ.open_target.mem_nhds htarget)
-  intro z hzΦ
-  have hsource := Φ.map_target hzΦ
-  refine ⟨Φ.symm z, ⟨hΦU hsource,
-    cusp_isInteriorPoint_iff_height_pos.mp (hΦI hsource)⟩, ?_⟩
-  exact (heq hsource).trans (Φ.right_inv' hzΦ)
+  let U : Set CuspHalfSpace := {p | p ∈ cuspDomain ∧ 0 < p.2.val 0}
+  have hU : IsOpen U := by
+    change IsOpen ((fun p : CuspHalfSpace => p.2.val 0) ⁻¹' Iio cuspDepth ∩
+      (fun p : CuspHalfSpace => p.2.val 0) ⁻¹' Ioi 0)
+    exact (isOpen_Iio.preimage (by fun_prop)).inter (isOpen_Ioi.preimage (by fun_prop))
+  have hUint : U ⊆ halfCollarModel.interior CuspHalfSpace := by
+    intro p hp
+    exact cusp_isInteriorPoint_of_height_pos hp.2
+  have hf : ContMDiffOn halfCollarModel W.model 1 e.toFun U := by
+    refine (e.contMDiffOn.of_le ?_).mono ?_
+    · exact_mod_cast Nat.le_add_left 1 K
+    · intro p hp
+      exact hp.1
+  have hinj : InjOn e.toFun U := by
+    intro p hp q hq hpq
+    have hsub : (⟨p, hp.1⟩ : cuspDomain) = ⟨q, hq.1⟩ :=
+      e.isEmbedding.injective (a₁ := ⟨p, hp.1⟩) (a₂ := ⟨q, hq.1⟩) hpq
+    exact congrArg Subtype.val hsub
+  have himm : ∀ p ∈ U, Function.Injective (mfderiv halfCollarModel W.model e.toFun p) :=
+    fun p hp => e.immersion p hp.1
+  have hint : ∀ p ∈ U, W.model.IsInteriorPoint (e.toFun p) := by
+    intro p hp
+    rw [W.model.isInteriorPoint_iff_not_isBoundaryPoint]
+    intro hb
+    exact hp.2.ne' ((e.boundary_preimage hp.1).mp hb)
+  have hdim : Module.finrank ℝ
+      ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
+      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+    simp [Module.finrank_prod]
+  exact DifferentialGeometry.Topology.Manifold.image_of_injective_immersion
+    hU hUint hf hinj himm hdim
 
 theorem CuspEmbedding.exists_finitePullbackPatch {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ}

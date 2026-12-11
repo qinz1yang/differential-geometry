@@ -3,11 +3,60 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSurface
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldBallInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.CategoryTheory.Adhesive.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+
+public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem IsCombinatorialManifold.not_subset_of_isPLBall {n : ℕ}
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsCombinatorialManifold (n + 1) K) (hne : K.space.Nonempty)
+    {B : Set E} (hB : IsPLBall (n + 1) B) : ¬ K.space ⊆ B := by
+  classical
+  intro hKB
+  obtain ⟨T, hT, hcard, -, -, -⟩ := exists_affineIndependent_openSimplex_subset
+    (n := n) (by simp) (0 : EuclideanSpace ℝ (Fin (n + 1))) Filter.univ_mem
+  obtain ⟨p, hp⟩ := isPLBall_convexHull_of_affineIndependent T hT hcard
+  obtain ⟨q, hq⟩ := hB
+  let f := p ∘ Function.invFunOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)))
+  have hf : IsPLHomeomorphOn f B (convexHull ℝ (T : Set (EuclideanSpace ℝ (Fin (n + 1))))) :=
+    hq.symm.trans hp
+  let _ := combinatorialChartedSpace K hK
+  let _ : CompactSpace K.space := isCompact_iff_compactSpace.mp (isPolyhedron_space K).isCompact
+  let _ : Nonempty K.space := hne.to_subtype
+  let g : K.space → EuclideanSpace ℝ (Fin (n + 1)) := fun x => f x
+  have hg : Continuous g := (hf.isPiecewiseAffineOn.continuousOn.mono hKB).domRestrict
+  have hinj : Function.Injective g := fun x y hxy =>
+    Subtype.ext (hf.bijOn.injOn (hKB x.property) (hKB y.property) hxy)
+  have hsurj := surjective_of_continuous_injective (E := EuclideanSpace ℝ (Fin (n + 1))) hg hinj
+  exact (isCompact_range hg).ne_univ (Set.range_eq_univ.mpr hsurj)
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+end
 
 open Set
 
@@ -81,13 +130,13 @@ theorem IsCylindricalDiagram.frontier_subset_image_side_union_bottom
   exact hz.2 (interior_mono hCS hintC)
 
 open Classical in
-theorem IsCylindricalDiagram.image_side_eq_boundaryComplex
+theorem IsCylindricalDiagram.frontier_eq_image_side
     (D : Geometry.SimplicialComplex ℝ E) (M : Geometry.SimplicialComplex ℝ F)
     [Finite D.faces] [Finite M.faces] (hD : IsPLBall 2 D.space)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     {f : E × ℝ → F} (hf : IsCylindricalDiagram f D.space M.space)
     (hdim : Module.finrank ℝ F = 3) :
-    f '' ((boundaryComplex 2 D).space ×ˢ Icc (0 : ℝ) 1) = (boundaryComplex 3 M).space := by
+    frontier M.space = f '' ((boundaryComplex 2 D).space ×ˢ Icc (0 : ℝ) 1) := by
   let _ : Finite (boundaryComplex 3 M).faces := (boundaryComplex_faces_finite 3 M).to_subtype
   have hL := isCombinatorialManifold_boundaryComplex M hM
   have hJ := isPLSphere_boundaryComplex_space_of_isPLBall D hD
@@ -126,23 +175,27 @@ theorem IsCylindricalDiagram.image_side_eq_boundaryComplex
     apply eq_empty_iff_forall_notMem.mpr
     intro x hx
     exact hRclosed.not_subset_of_isPLBall R ⟨x, hx⟩ hbottom hRbottom
-  apply Subset.antisymm (hf.image_side_subset_boundaryComplex D M hD hM)
-  intro x hx
-  by_contra hxnot
-  have hxR : x ∈ R.space := hRsp.symm ▸ subset_closure ⟨hx, fun hxK => hxnot (hKsp.subset hxK)⟩
-  rw [hRempty] at hxR
-  exact hxR
+  apply Subset.antisymm
+  · intro x hx
+    have hxbd : x ∈ (boundaryComplex 3 M).space := by
+      rwa [frontier_space_eq_boundaryComplex_space_of_finrank hdim M hM] at hx
+    by_contra hxnot
+    have hxR : x ∈ R.space := hRsp.symm ▸ subset_closure ⟨hxbd, fun hxK => hxnot (hKsp.subset hxK)⟩
+    rw [hRempty] at hxR
+    exact hxR
+  · intro x hx
+    rw [frontier_space_eq_boundaryComplex_space_of_finrank hdim M hM]
+    exact hf.image_side_subset_boundaryComplex D M hD hM hx
 
 open Classical in
-theorem IsCylindricalDiagram.frontier_eq_image_side
+theorem IsCylindricalDiagram.image_side_eq_boundaryComplex
     (D : Geometry.SimplicialComplex ℝ E) (M : Geometry.SimplicialComplex ℝ F)
     [Finite D.faces] [Finite M.faces] (hD : IsPLBall 2 D.space)
     (hM : IsCombinatorialManifoldWithBoundary 3 M)
     {f : E × ℝ → F} (hf : IsCylindricalDiagram f D.space M.space)
     (hdim : Module.finrank ℝ F = 3) :
-    frontier M.space = f '' ((boundaryComplex 2 D).space ×ˢ Icc (0 : ℝ) 1) := by
-  classical
-  rw [frontier_space_eq_boundaryComplex_space_of_finrank hdim M hM]
-  exact (hf.image_side_eq_boundaryComplex D M hD hM hdim).symm
+    f '' ((boundaryComplex 2 D).space ×ˢ Icc (0 : ℝ) 1) = (boundaryComplex 3 M).space := by
+  rw [← frontier_space_eq_boundaryComplex_space_of_finrank hdim M hM]
+  exact (hf.frontier_eq_image_side D M hD hM hdim).symm
 
 end DifferentialGeometry.Topology.PiecewiseLinear

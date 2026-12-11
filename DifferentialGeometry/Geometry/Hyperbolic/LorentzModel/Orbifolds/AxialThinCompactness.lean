@@ -2,67 +2,27 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Normal
+public import DifferentialGeometry.Topology.Frontier
+
+public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.AxialThinCompactness
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary HyperbolicFaithful
-open HyperbolicConvexity AxisGeometry BoundaryStabilizer
-open OrbifoldStrata ElementaryEnds OrbifoldThinRegions CuspCrossSections
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds ElementaryEnds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
 variable {n : ℕ}
-
-theorem axisFoot_normal_geod (ξ η : BoundaryH n) (hne : ξ ≠ η)
-    (y : HUpper n) (hy : axisFoot ξ η hne y ≠ y) (t : ℝ) :
-    axisFoot ξ η hne (geodFromTo (axisFoot ξ η hne y) y hy t) = axisFoot ξ η hne y := by
-  apply Eq.symm
-  apply eq_axisFoot_of_dist_le ξ η hne _ _ (axisFoot_mem ξ η hne y)
-  apply (Real.cosh_strictMonoOn.le_iff_le dist_nonneg dist_nonneg).mp
-  rw [cosh_dist_normal_geod ξ η hne y hy _ (axisFoot_mem ξ η hne y),
-    cosh_dist_normal_geod ξ η hne y hy _ (axisFoot_mem ξ η hne _),
-    dist_self, Real.cosh_zero, mul_one]
-  exact le_mul_of_one_le_right (Real.cosh_pos _).le (Real.one_le_cosh _)
-
-theorem dist_normal_axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η)
-    (y : HUpper n) (hy : axisFoot ξ η hne y ≠ y) (t : ℝ) :
-    dist (geodFromTo (axisFoot ξ η hne y) y hy t)
-      (axisFoot ξ η hne (geodFromTo (axisFoot ξ η hne y) y hy t)) = |t| := by
-  rw [axisFoot_normal_geod]
-  simpa only [geodFromTo_zero, sub_zero] using dist_geodFromTo hy t 0
-
-theorem exists_frontier_ge_of_eventually_notMem
-    {X : Type*} [TopologicalSpace X] {Z : Set X} (hZ : IsClosed Z)
-    {q : ℝ → X} (hq : Continuous q) {s : ℝ} (hs : q s ∈ Z)
-    (hexit : ∀ᶠ t : ℝ in atTop, q t ∉ Z) :
-    ∃ t : ℝ, s ≤ t ∧ q t ∈ frontier Z := by
-  let A : Set ℝ := q ⁻¹' Z ∩ Ici s
-  have hA : IsClosed A := (hZ.preimage hq).inter isClosed_Ici
-  have hAne : A.Nonempty := ⟨s, hs, by simp⟩
-  obtain ⟨T, hT⟩ := eventually_atTop.mp hexit
-  have hAb : BddAbove A := ⟨T, fun t ht =>
-    le_of_not_ge (fun h => hT t h ht.1)⟩
-  let t := sSup A
-  have htA : t ∈ A := hA.csSup_mem hAne hAb
-  refine ⟨t, htA.2, subset_closure htA.1, ?_⟩
-  intro hint
-  obtain ⟨d, hd, hball⟩ := Metric.mem_nhds_iff.mp
-    (hq.continuousAt.preimage_mem_nhds (isOpen_interior.mem_nhds hint))
-  have htd : t + d / 2 ∈ Metric.ball t d := by
-    rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos (half_pos hd)]
-    linarith
-  have hqt : q (t + d / 2) ∈ Z :=
-    interior_subset (show q (t + d / 2) ∈ interior Z from hball htd)
-  have hst : s ≤ t := htA.2
-  have hm : t + d / 2 ∈ A :=
-    ⟨hqt, by change s ≤ t + d / 2; linarith⟩
-  have hle : t + d / 2 ≤ t := le_csSup hAb hm
-  linarith
 
 theorem pair_of_image_eq (hn : 1 ≤ n) (g : PO n 1) (ξ η : BoundaryH n)
     (he : (fun ζ : BoundaryH n => (poBoundaryMulAction hn).smul g ζ) '' {ξ, η} = {ξ, η}) :
@@ -85,14 +45,14 @@ theorem exists_frontier_on_normal (hn : 1 ≤ n)
       (poBoundaryMulAction hn).smul (g : PO n 1) η ∈ ({ξ, η} : Set (BoundaryH n)) :=
     pair_of_image_eq hn g ξ η ((mem_setStabilizer hn _ _).mp g.property.2)
   have he := thinRegion_eq_stabilizer_infiniteLocus hn Γ hΓ r hgeom ⟨y, hyT⟩
-  have hfinite := ElementaryThickPoint.eventually_finite_axial hn P
+  have hfinite := Lattices.eventually_finite_axial hn P
     (hΓ.mono inf_le_left) hr ξ η hne hpair y hy
   have hexit : ∀ᶠ t : ℝ in atTop,
       geodFromTo (axisFoot ξ η hne y) y hy t ∉ thinRegion hn Γ r {ξ, η} := by
     filter_upwards [hfinite] with t ht
     rw [he]
     exact fun h => h ht
-  exact exists_frontier_ge_of_eventually_notMem
+  exact DifferentialGeometry.Topology.exists_mem_frontier_of_eventually_notMem
     (isClosed_thinRegion hn Γ hΓ r hgeom {ξ, η}) (continuous_geodFromTo (hd := hy))
       (by simpa only [geodFromTo_dist] using hyT) hexit
 
@@ -123,7 +83,7 @@ theorem exists_frontier_dist_le (hn : 1 ≤ n) (hdim : 2 ≤ n)
     ∃ q ∈ frontier (thinRegion hn Γ r {ξ, η}), dist y q ≤ B + 1 := by
   by_cases hyint : y ∈ interior (thinRegion hn Γ r {ξ, η})
   · have hdense : Dense (axis ξ η)ᶜ :=
-      interior_eq_empty_iff_dense_compl.mp (StratumMaximum.interior_axis_eq_empty hdim ξ η)
+      interior_eq_empty_iff_dense_compl.mp (Orbifolds.interior_axis_eq_empty hdim ξ η)
     obtain ⟨z, hz, hzaxis⟩ := mem_closure_iff_nhds.mp (hdense y) _
       (inter_mem (mem_interior_iff_mem_nhds.mp hyint) (Metric.ball_mem_nhds y zero_lt_one))
     have hzT : z ∈ thinRegion hn Γ r {ξ, η} := hz.1

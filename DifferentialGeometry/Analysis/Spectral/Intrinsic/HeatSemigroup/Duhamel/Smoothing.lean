@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.Smoothing
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
+module
 
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.Smoothing
+
+open DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set Filter intervalIntegral
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -16,56 +20,12 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-section Scalar
-
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-
-abbrev duhamelKernelSqIntegral :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral
-
-theorem two_lambda_mul_duhamelKernelSqIntegral (lam t : ℝ) :
-    (2 * lam) * duhamelKernelSqIntegral lam t = 1 - Real.exp (-(2 * lam * t)) :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.two_lambda_mul_duhamelKernelSqIntegral
-    lam t
-
-theorem duhamelKernelSqIntegral_nonneg {lam t : ℝ} (ht : 0 ≤ t) :
-    0 ≤ duhamelKernelSqIntegral lam t :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral_nonneg ht
-
-theorem duhamelKernelSqIntegral_le_t {lam t : ℝ} (hlam : 0 ≤ lam) (ht : 0 ≤ t) :
-    duhamelKernelSqIntegral lam t ≤ t :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral_le_t hlam ht
-
-theorem one_add_lambda_mul_duhamel_kernel_sq_integral_le {lam t : ℝ}
-    (hlam : 0 ≤ lam) (ht : 0 ≤ t) :
-    (1 + lam) * duhamelKernelSqIntegral lam t ≤ t + 1 / 2 :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.one_add_lambda_mul_duhamel_kernel_sq_integral_le
-    hlam ht
-
-variable {f : ℝ → ℝ}
-
-theorem perModeConvolution_endpoint_sq_le (lam : ℝ) (hf : Continuous f) {t : ℝ}
-    (ht : 0 ≤ t) :
-    (perModeConvolution lam f t) ^ 2
-      ≤ duhamelKernelSqIntegral lam t * ∫ s in (0 : ℝ)..t, f s ^ 2 :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.perModeConvolution_endpoint_sq_le lam hf ht
-
-theorem one_add_lambda_mul_perModeConvolution_endpoint_sq_le (lam : ℝ)
-    (hlam : 0 ≤ lam) (hf : Continuous f) {t : ℝ} (ht : 0 ≤ t) :
-    (1 + lam) * (perModeConvolution lam f t) ^ 2
-      ≤ (t + 1 / 2) * ∫ s in (0 : ℝ)..t, f s ^ 2 :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.one_add_lambda_mul_perModeConvolution_endpoint_sq_le
-    lam hlam hf ht
-
-end Scalar
-
 section
 
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -157,7 +117,7 @@ theorem duhamel_endpoint_value_summable_sq
 omit [NeZero (Module.finrank ℝ E)] in
 theorem duhamel_into_all_tensorHs {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {t : ℝ} (ht : 0 ≤ t)
-    (h_compact : IsCompactOperator (tensorResolventL2
+    (h_compact : IsCompactOperator (Tensor.Spectrum.tensorResolventL2
       (I := I) (M := M) g r s))
     (φ : TensorEigenIdx (I := I) (M := M) g r s → ℝ → ℝ)
     (hφ : ∀ i, Continuous (φ i))
@@ -173,7 +133,7 @@ theorem duhamel_into_all_tensorHs {g : SmoothRiemannianMetric I M} {r s : ℕ}
           tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
               h_compact hσ v = u := by
   classical
-  set bsis := tensorResolventHilbertEigenbasisSigma
+  set bsis := Tensor.Spectrum.tensorResolventHilbertEigenbasisSigma
     (I := I) (M := M) h_compact with hbsis_def
   have hval_summable :
       Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
@@ -246,7 +206,7 @@ theorem exists_smooth_tensor_representative_of_duhamel_smoothing
       Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
         tensorSobolevWeight (I := I) (M := M) i c *
           ∫ q in (0 : ℝ)..t, (φ i q) ^ 2)) :
-    ∃ T : SmoothCcTensor g r s,
+    ∃ T : Integration.L2.SmoothSections.SmoothCcTensor g r s,
       ∀ i, tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
           (T : TensorL2 r s g) i =

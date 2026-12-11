@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold

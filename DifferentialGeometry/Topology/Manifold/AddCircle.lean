@@ -1,11 +1,18 @@
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
-import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanHomotopy
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
+open Set
 open scoped Manifold ContDiff
 
 namespace AddCircle
@@ -35,19 +42,11 @@ instance instIsManifoldRealUnitAddCircle : IsManifold 𝓘(ℝ, ℝ) ∞ (AddCir
     euclideanSpaceFinOneHomeomorphReal euclideanSpaceFinOneContinuousLinearEquivReal
     (fun _ => rfl)
 
-
-private lemma homeomorphCircle_coe (t : ℝ) :
-    homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ))
-      = Circle.exp (2 * Real.pi * t) := by
-  rw [AddCircle.homeomorphCircle_apply, AddCircle.toCircle_apply_mk]
-  congr 1
-  ring
-
 theorem contMDiff_coe :
     ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : ℝ => (t : AddCircle (1 : ℝ))) := by
   have hGt : ∀ t : ℝ,
       homeomorphCircle (T := (1 : ℝ)) one_ne_zero (t : AddCircle (1 : ℝ))
-        = Circle.exp (2 * Real.pi * t) := fun t => homeomorphCircle_coe t
+        = Circle.exp (2 * Real.pi * t) := fun t => DifferentialGeometry.Topology.coe_mk_eq_exp t
   have hf : ContMDiff (𝓡 1) (𝓡 1) ∞
       ((homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm : Circle → AddCircle (1 : ℝ)) :=
     DifferentialGeometry.Manifold.contMDiff_homeomorphChartedSpace (𝓡 1)
@@ -67,7 +66,8 @@ theorem contMDiff_coe :
     (I := 𝓡 1) (J := 𝓘(ℝ, ℝ)) euclideanSpaceFinOneHomeomorphReal
     euclideanSpaceFinOneContinuousLinearEquivReal (fun _ => rfl) (I₀ := 𝓘(ℝ, ℝ))).mpr hsphere
 
-private lemma bijective_mfderiv_circleExp [Fact (Module.finrank ℝ ℂ = 1 + 1)] (t : ℝ) :
+attribute [local instance] finrank_real_complex_fact' in
+private lemma bijective_mfderiv_circleExp (t : ℝ) :
     Function.Bijective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1)
       (fun s : ℝ => (Circle.exp (2 * Real.pi * s) : Metric.sphere (0 : ℂ) 1)) t) := by
   set w : Metric.sphere (0 : ℂ) 1 := Circle.exp (2 * Real.pi * t) with hw
@@ -130,13 +130,17 @@ private lemma bijective_mfderiv_circleExp [Fact (Module.finrank ℝ ℂ = 1 + 1)
     (inferInstanceAs (FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 1))))
     hfin (f := B.toLinearMap)).mp hBinj⟩
 
+theorem pow_re_of_eq_one_or_neg_one (e : ℤ) (he : e = 1 ∨ e = -1) (ν : Circle) :
+    ((ν ^ e : Circle) : ℂ).re = (ν : ℂ).re := by
+  rcases he with rfl | rfl <;> simp
+
 theorem bijective_mfderiv_coe (t : ℝ) :
     Function.Bijective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
       (fun s : ℝ => (s : AddCircle (1 : ℝ))) t) := by
   let _ := (Complex.finrank_real_complex_fact : Fact (Module.finrank ℝ ℂ = 1 + 1))
   let G : AddCircle (1 : ℝ) ≃ₜ Circle := homeomorphCircle (T := (1 : ℝ)) one_ne_zero
   have hGt : ∀ s : ℝ, G (s : AddCircle (1 : ℝ)) = Circle.exp (2 * Real.pi * s) :=
-    fun s => homeomorphCircle_coe s
+    fun s => DifferentialGeometry.Topology.coe_mk_eq_exp s
   have hB : Function.Bijective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1)
       (fun s : ℝ => (Circle.exp (2 * Real.pi * s) : Metric.sphere (0 : ℂ) 1)) t) :=
     bijective_mfderiv_circleExp t
@@ -166,6 +170,22 @@ theorem bijective_mfderiv_coe (t : ℝ) :
     (I := 𝓡 1) (J := 𝓘(ℝ, ℝ)) euclideanSpaceFinOneHomeomorphReal
     euclideanSpaceFinOneContinuousLinearEquivReal (fun _ => rfl) (I₀ := 𝓘(ℝ, ℝ))
     (f := fun s : ℝ => (s : AddCircle (1 : ℝ))) (x := t)).mpr hX
+
+theorem sub_lt_one_of_injOn_mod_one {c : ℝ → ℝ} {γ : ℝ → AddCircle (1 : ℝ)} {T : ℝ}
+    (hc : ContinuousOn c (Icc (-T) T)) (hT : 0 ≤ T)
+    (hl : ∀ t ∈ Icc (-T) T, (c t : AddCircle (1 : ℝ)) = γ t)
+    (hinj : Set.InjOn γ (Icc (-T) T)) :
+    c T - c (-T) < 1 := by
+  by_contra hge
+  push Not at hge
+  have hle : -T ≤ T := by linarith
+  obtain ⟨t, ht, hct⟩ := intermediate_value_Icc hle hc
+    (show c (-T) + 1 ∈ Icc (c (-T)) (c T) from ⟨by linarith, by linarith⟩)
+  have h1 : γ t = γ (-T) := by
+    rw [← hl t ht, ← hl (-T) ⟨le_rfl, hle⟩, hct, AddCircle.coe_add, AddCircle.coe_period,
+      add_zero]
+  rw [hinj ht ⟨le_rfl, hle⟩ h1] at hct
+  linarith
 
 end AddCircle
 

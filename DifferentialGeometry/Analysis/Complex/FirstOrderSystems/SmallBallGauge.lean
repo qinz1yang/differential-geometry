@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.FixedPoint
-import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Operator.Mul
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Operator.Mul
+public import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-open Set Metric MeasureTheory
+open Set Filter Metric MeasureTheory
 open scoped Topology ContDiff NNReal
 
 namespace DifferentialGeometry.Analysis
@@ -35,8 +39,6 @@ private theorem holderWith_half_of_norm_sub_le
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [CompleteSpace V]
 
-/-- A locally `C¹` coefficient gives a unit integral gauge on a buffered smaller disk.
-The Hölder estimate and ambient integral representative use the same constructed gauge. -/
 theorem exists_small_ball_unit_integral_gauge
     {s : Set ℂ} (hs : IsOpen s) {a : ℂ} (ha : a ∈ s)
     (A : ℂ → V →L[ℂ] V) (hA : ContDiffOn ℝ 1 A s) :
@@ -87,8 +89,23 @@ theorem exists_small_ball_unit_integral_gauge
   have hk : 4 * R * ‖A_R‖ < (1 / 4 : ℝ) := by
     have hle := mul_le_mul_of_nonneg_left hnormA (by positivity : 0 ≤ 4 * R)
     nlinarith
-  obtain ⟨P, hP, hnear, hunit, hintegral⟩ :=
-    CauchyTransform.exists_unit_integral_fixedPoint a R hR A_R (by linarith)
+  have hAmeas : AEStronglyMeasurable A_R
+      (volume.comap ((↑) : closedBall a R → ℂ)) :=
+    A_R.continuous.stronglyMeasurable.aestronglyMeasurable
+  have hAnorm : ∀ᵐ w : closedBall a R ∂(volume.comap ((↑) : closedBall a R → ℂ)),
+      ‖A_R w‖ ≤ ‖A_R‖ :=
+    Eventually.of_forall fun w => A_R.norm_coe_le_norm w
+  obtain ⟨P, hPfix, hnear, hunit, hintegral⟩ :=
+    Analysis.Complex.CauchyTransform.exists_unit_bounded_integral_fixedPoint a R hR A_R hAmeas
+      ‖A_R‖ (norm_nonneg A_R) hAnorm (by linarith)
+  have hcoef (Q : C(closedBall a R, V →L[ℂ] V)) :
+      Analysis.Complex.CauchyTransform.boundedCoefficientCauchyTransform hR A_R hAmeas (norm_nonneg A_R) hAnorm Q =
+        diskCauchyTransform a R hR (A_R * Q) := by
+    ext z
+    simp only [Analysis.Complex.CauchyTransform.boundedCoefficientCauchyTransform_apply,
+      diskCauchyTransform_apply, ContinuousMap.mul_apply]
+  have hP : P = 1 + diskCauchyTransform a R hR (A_R * P) := by
+    simpa only [hcoef P] using hPfix
   have hI : ‖(1 : C(closedBall a R, V →L[ℂ] V))‖ ≤ 1 := by
     apply (ContinuousMap.norm_le _ zero_le_one).mpr
     intro z

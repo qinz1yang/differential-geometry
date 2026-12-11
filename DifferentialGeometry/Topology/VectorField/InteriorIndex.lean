@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.VectorField.Index
-import DifferentialGeometry.Topology.LocalDegree.Negation
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Negation
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.VectorField.Index
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set
@@ -30,7 +34,6 @@ theorem interiorIndex_eq_in_coordinates
       (hV.in_coordinates I c le_rfl hcx) :=
   localDegree_in_coordinates_eq I hV (DifferentialGeometry.Manifold.interiorChart I 1 x) c
     ((DifferentialGeometry.Manifold.mem_interiorChart_source_iff I 1 x).mpr hx) hcx
-
 
 theorem interiorIndex_eq_index [I.Boundaryless]
     {V : ∀ x : M, TangentSpace I x} {x : M}

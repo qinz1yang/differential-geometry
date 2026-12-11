@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelCoordinates
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.ChristoffelAlgebra
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -79,13 +83,12 @@ theorem ricciVariationFromConnectionRHSInFrame_nablaGammaDtFromNabla2Ric
     nablaGammaDtFromNabla2RicInFrame, ricciVariationExpandedRHSInFrame]
 
 def RicciVariationExpandedRHSEqEvolutionRHS
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     ricciVariationExpandedRHSInFrame (M := M) gInv nabla2Ric
         (t : Real) x i j =
@@ -136,11 +139,11 @@ def contractedNabla2RicTraceRightNaturalInFrame
     gInv t x k l * nabla2Ric t x j k i l
 
 def ContractedBianchiTraceInFrameOnLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nablaRic : Real -> M -> Idx -> Idx -> Idx -> Real)
     (u : Set M) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall j : Idx,
       (∑ k : Idx, ∑ l : Idx,
@@ -155,10 +158,10 @@ def ContractedBianchiTraceInFrameOnLocal
             gInv (t : Real) x k l * nablaRic (t : Real) x j k l)
 
 def DifferentiatedContractedBianchiInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     contractedNabla2RicTraceAInFrame (M := M) gInv nabla2Ric
         (t : Real) x i j =
@@ -172,10 +175,10 @@ def DifferentiatedContractedBianchiInFrame
           (t : Real) x i j
 
 def ScalarHessianFromNabla2RicSymmetricInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     scalarHessianFromNabla2RicInFrame (M := M) gInv nabla2Ric
         (t : Real) x i j =
@@ -184,14 +187,14 @@ def ScalarHessianFromNabla2RicSymmetricInFrame
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem contractedNabla2RicTraceRightNatural_eq_traceB
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (hbianchi : DifferentiatedContractedBianchiInFrame
       (D := D) (M := M) gInv nabla2Ric)
     (hHessSymm : ScalarHessianFromNabla2RicSymmetricInFrame
       (D := D) (M := M) gInv nabla2Ric)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
       (i j : Idx) :
     contractedNabla2RicTraceRightNaturalInFrame (M := M) gInv nabla2Ric
         (t : Real) x i j =
@@ -214,11 +217,11 @@ theorem contractedNabla2RicTraceRightNatural_eq_traceB
           (t : Real) x i j := hB.symm
 
 def DifferentiatedContractedBianchiInFrameOnLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (u : Set M) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall (i j : Idx),
       contractedNabla2RicTraceAInFrame (M := M) gInv nabla2Ric
@@ -233,11 +236,11 @@ def DifferentiatedContractedBianchiInFrameOnLocal
             (t : Real) x i j
 
 def HessSymmLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (u : Set M) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall (i j : Idx),
       scalarHessianFromNabla2RicInFrame (M := M) gInv nabla2Ric
@@ -247,14 +250,14 @@ def HessSymmLocal
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem traceRightNatLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (u : Set M)
     (hbianchi : DifferentiatedContractedBianchiInFrameOnLocal
       (D := D) (M := M) gInv nabla2Ric u)
     (hHess : HessSymmLocal (D := D) (M := M) gInv nabla2Ric u)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+    (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
       (hx : x ∈ u)
     (i j : Idx) :
     contractedNabla2RicTraceRightNaturalInFrame (M := M) gInv nabla2Ric
@@ -279,7 +282,7 @@ theorem traceRightNatLocal
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem DifferentiatedContractedBianchiInFrame.of_local_cover
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
@@ -293,10 +296,10 @@ theorem DifferentiatedContractedBianchiInFrame.of_local_cover
   exact h t x (hcover x) i j
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     {u : Set M}
@@ -305,26 +308,26 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
     (nablaRic : Real -> M -> Idx -> Idx -> Idx -> Real)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (hginv_mdiff :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
         ->
         ∀ a b : Idx,
           MDifferentiableAt I 𝓘(Real, Real)
             (fun y : M => gInv (t : Real) y a b) x)
     (hN_mdiff :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
         ->
         ∀ a b c : Idx,
           MDifferentiableAt I 𝓘(Real, Real)
             (fun y : M => nablaRic (t : Real) y a b c) x)
     (hginv_zero :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
         ->
         ∀ d k l : Idx,
           inverseMetricCovDerivCompInFrame (I := I) gInv
-            (S.family.connection (t : Real)) frame hframe
+            (S.connection (t : Real)) frame hframe
             (t : Real) x d k l = 0)
     (hnabla2_at :
-      ∀ t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
+      ∀ t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D, ∀ x : M, x ∈ u
         ->
         ∀ d a i j : Idx,
           nabla2Ric (t : Real) x d a i j =
@@ -347,8 +350,8 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
     ∑ k : Idx, ∑ l : Idx,
       gInv (t : Real) y k l * nablaRic (t : Real) y l k j
   let Γj : Idx -> Real := fun a =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-      (S.family.connection (t : Real)) frame hframe x i j a
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
+      (S.connection (t : Real)) frame hframe x i j a
   have hginv_mdiff :
       ∀ a b : Idx,
         MDifferentiableAt I 𝓘(Real, Real)
@@ -364,7 +367,7 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
   have hginv_zero :
       ∀ k l : Idx,
         inverseMetricCovDerivCompInFrame (I := I) gInv
-          (S.family.connection (t : Real)) frame hframe
+          (S.connection (t : Real)) frame hframe
           (t : Real) x i k l = 0 := by
     intro k l
     exact hginv_zero t x hx i k l
@@ -372,24 +375,24 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
   have hscalar_mdiff :
       MDifferentiableAt I 𝓘(Real, Real) scalarTrace x := by
     dsimp [scalarTrace]
-    exact contractedTrace23_mdiffAt
+    exact contractedTraceSecondThird_mdiffAt
       (I := I) gInv nablaRic (t : Real) (x := x) j hginv_mdiff hN_mdiff
   have hhalf_deriv :
       mvfderiv (I := I) (fun y : M => (1 / 2 : Real) * scalarTrace y)
           x (frame i x) =
         (1 / 2 : Real) * mvfderiv (I := I) scalarTrace x (frame i x) := by
-    rw [ricci_mvfderiv_mul (I := I) (v := frame i x)
-      (f := fun _ : M => (1 / 2 : Real)) (g := scalarTrace)
+    rw [Geometry.Operator.mvfderiv_mul (I := I) (v := frame i x)
+      (f := fun _ : M => (1 / 2 : Real)) (h := scalarTrace)
       (mdifferentiableAt_const
         (I := I) (I' := 𝓘(Real, Real)) (c := (1 / 2 : Real)) (x := x))
       hscalar_mdiff]
     rw [_root_.mvfderiv_const, zero_apply, zero_mul, add_zero]
   have hscalar_cov :=
-    contractedTrace23CovDeriv_eq_nabla2RicTrace
+    contractedTraceSecondThird_covDeriv_eq_nabla2RicTrace
       (I := I) S gInv frame hframe nablaRic (t : Real) x i j
       hginv_mdiff hN_mdiff hginv_zero
   have htraceA_cov :=
-    contractedTrace13CovDeriv_eq_nabla2RicTrace
+    contractedTraceFirstThird_covDeriv_eq_nabla2RicTrace
       (I := I) S gInv frame hframe nablaRic (t : Real) x i j
       hginv_mdiff hN_mdiff hginv_zero
   have htraceB_cov :=
@@ -483,10 +486,10 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
     filter_upwards [hu.mem_nhds hx] with y hy
     exact (hbianchi t y hy j).2
   have hA_deriv :=
-    ricci_mvfderiv_congr_eventually (I := I) (x := x)
+    deriv_congr_nhds (I := I) (x := x)
       (v := frame i x) hA_event
   have hB_deriv :=
-    ricci_mvfderiv_congr_eventually (I := I) (x := x)
+    deriv_congr_nhds (I := I) (x := x)
       (v := frame i x) hB_event
   have hA_correction :
       (∑ a : Idx, Γj a *
@@ -551,13 +554,12 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
   exact ⟨hA, hB⟩
 
 def RicciSecondDerivativeCommutatorsInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     contractedNabla2RicLeftInFrame (M := M) gInv nabla2Ric (t : Real) x i j =
         contractedNabla2RicTraceAInFrame (M := M) gInv nabla2Ric
@@ -574,14 +576,13 @@ def RicciSecondDerivativeCommutatorsInFrame
         ricciQuadraticCompInFrame (I := I) S gInv frame (t : Real) x i j
 
 def RicciSecCommLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (u : Set M)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall (i j : Idx),
       contractedNabla2RicLeftInFrame (M := M) gInv nabla2Ric (t : Real) x i j =
@@ -599,13 +600,12 @@ def RicciSecCommLocal
           ricciQuadraticCompInFrame (I := I) S gInv frame (t : Real) x i j
 
 def RicciCurvatureCommutatorsInFrame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nabla2Ric : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     contractedNabla2RicLeftInFrame (M := M) gInv nabla2Ric (t : Real) x i j =
         (1 / 2 : Real) *
@@ -626,8 +626,8 @@ def RicciCurvatureCommutatorsInFrame
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem RicciCurvatureCommutatorsInFrame_of_differentiatedBianchi_and_secondCommutators
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -637,9 +637,9 @@ theorem RicciCurvatureCommutatorsInFrame_of_differentiatedBianchi_and_secondComm
     (hHessSymm : ScalarHessianFromNabla2RicSymmetricInFrame
       (D := D) (M := M) gInv nabla2Ric)
     (hsecond : RicciSecondDerivativeCommutatorsInFrame
-      (I := I) S Rm04 gInv frame nabla2Ric) :
+      (I := I) S D Rm04 gInv frame nabla2Ric) :
     RicciCurvatureCommutatorsInFrame
-      (I := I) S Rm04 gInv frame nabla2Ric := by
+      (I := I) S D Rm04 gInv frame nabla2Ric := by
   intro t x i j
   have hleft := (hsecond t x i j).1
   have hright := (hsecond t x i j).2
@@ -653,4 +653,4 @@ theorem RicciCurvatureCommutatorsInFrame_of_differentiatedBianchi_and_secondComm
 
 end Components
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

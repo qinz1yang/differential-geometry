@@ -1,33 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
-import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+module
 
-/-!
-# Curvature transfer across different model spaces (lane CMS3-CARRIER, group G4a)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
 
-LFR47 adaptation (review §13, disposition D9): the tree's `TransportedCarrier.metric` already allows
-the carrier `X` to have a model `EX` different from the model `E` of `N`, but its curvature theorem
-(`TransportedCarrier.metric_sectionalCurvature`) is stated for the same model only. For the soul
-carrier `X = TotalSpace F V` the model is `EB × F`. Here, as a SEPARATE lemma:
-
-* `sectionalCurvature_eq_of_diffeomorph_cross`: for a `C³` diffeomorphism `f : X → N` between
-  manifolds with possibly different (finite-dimensional, boundaryless) models and metrics with
-  `h = f^* g`, `sec_h (p; v, w) = sec_g (f p; df v, df w)`. Proof: read both sectional curvatures in
-  extended charts (`sectionalCurvature_eq_coefficientSectional`) and apply F7-LFR11b's
-  `coefficientSectional_transition_cross` to the chart transition `φ ∘ f ∘ φ_X⁻¹ : EX → E`;
-* `TransportedCarrier.metric_sectionalCurvature_cross` and `..._nonneg_cross`: the carrier version,
-  so `sec ≥ 0` survives the carrier change whatever the model of the carrier.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Function
+open Bundle Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Topology (TransportedCarrier)
 
@@ -38,7 +23,6 @@ variable {EX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [FiniteDimens
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-/-- **Sectional curvature is natural under `C³` diffeomorphisms between different models.** -/
 theorem sectionalCurvature_eq_of_diffeomorph_cross {mX n : ℕ∞ω}
     (h : ContMDiffRiemannianMetric IX mX EX (TangentSpace IX : X → Type _))
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
@@ -49,8 +33,8 @@ theorem sectionalCurvature_eq_of_diffeomorph_cross {mX n : ℕ∞ω}
     h.sectionalCurvature p v w =
       g.sectionalCurvature (f p) (mfderiv IX I f p v) (mfderiv IX I f p w) := by
   have h30 : (3 : ℕ∞ω) ≠ 0 := by norm_num
-  set φX := DifferentialGeometry.PartialDiffeomorph.extChartAt IX 3 p with hφX
-  set φ := DifferentialGeometry.PartialDiffeomorph.extChartAt I 3 (f p) with hφ
+  set φX := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt IX 3 p with hφX
+  set φ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I 3 (f p) with hφ
   have hp : p ∈ φX.source := mem_extChartAt_source p
   have hfp : f p ∈ φ.source := mem_extChartAt_source (f p)
   rw [h.sectionalCurvature_eq_coefficientSectional hm φX hp,
@@ -105,7 +89,7 @@ theorem sectionalCurvature_eq_of_diffeomorph_cross {mX n : ℕ∞ω}
       (((f.isLocalDiffeomorph (φX.symm y)).isInvertible_mfderiv h30).comp
         ((φX.symm.isLocalDiffeomorphAt 𝓘(ℝ, EX) IX 3 hy.1).isInvertible_mfderiv h30))
   have hΦW : MapsTo Φ U φ.target := fun y hy => φ.toPartialEquiv.map_source hy.2
-  have hcross := DifferentialGeometry.Analysis.coefficientSectional_transition_cross hUo
+  have hcross := DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.coefficientSectional_transition_cross hUo
     φ.open_target (contDiffOn_sliceCoeffFinite g hn (by norm_num) φ)
     (fun z _ u u' => sliceCoeffFinite_symm g φ z u u')
     (fun z hz => isCoercive_sliceCoeffFinite h30 g hz) hΦd hΦW hinv hpull hpU
@@ -129,14 +113,11 @@ theorem sectionalCurvature_eq_of_diffeomorph_cross {mX n : ℕ∞ω}
 
 variable {r : ℕ∞}
 
-/-- **LFR47 curvature across models**: the sectional curvature of the transported metric is the
-sectional curvature of `g` on the corresponding plane, whatever the model of the carrier
-(`3 ≤ r`, both metrics of order at least two). -/
-theorem TransportedCarrier.metric_sectionalCurvature_cross (F : X ≃ₘ^r⟮IX, I⟯ N)
+theorem metric_sectionalCurvature_cross (F : X ≃ₘ^r⟮IX, I⟯ N)
     {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hmn : m ≤ n) (hmr : m + 1 ≤ r) (hr : 3 ≤ r) (hm : 2 ≤ m) (hn : 2 ≤ n)
     (y : TransportedCarrier F.toHomeomorph) (v w : TangentSpace IX y) :
-    (TransportedCarrier.metric F g hmn hmr).sectionalCurvature y v w =
+    (DifferentialGeometry.Geometry.Metric.Pullback.metric F g hmn hmr).sectionalCurvature y v w =
       g.sectionalCurvature y.point (mfderiv IX I (TransportedCarrier.identity F) y v)
         (mfderiv IX I (TransportedCarrier.identity F) y w) := by
   let f3 : TransportedCarrier F.toHomeomorph ≃ₘ^3⟮IX, I⟯ N :=
@@ -145,17 +126,16 @@ theorem TransportedCarrier.metric_sectionalCurvature_cross (F : X ≃ₘ^r⟮IX,
         (TransportedCarrier.identity F).contMDiff.of_le (WithTop.coe_le_coe.mpr hr)
       contMDiff_invFun :=
         (TransportedCarrier.identity F).symm.contMDiff.of_le (WithTop.coe_le_coe.mpr hr) }
-  exact sectionalCurvature_eq_of_diffeomorph_cross (TransportedCarrier.metric F g hmn hmr) g hm hn
+  exact sectionalCurvature_eq_of_diffeomorph_cross (DifferentialGeometry.Geometry.Metric.Pullback.metric F g hmn hmr) g hm hn
     f3 (fun _ _ _ => rfl) y v w
 
-/-- **`sec ≥ 0` survives the carrier change across models.** -/
-theorem TransportedCarrier.metric_sectionalCurvature_nonneg_cross (F : X ≃ₘ^r⟮IX, I⟯ N)
+theorem metric_sectionalCurvature_nonneg_cross (F : X ≃ₘ^r⟮IX, I⟯ N)
     {m n : WithTop ℕ∞} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : N → Type _))
     (hmn : m ≤ n) (hmr : m + 1 ≤ r) (hr : 3 ≤ r) (hm : 2 ≤ m) (hn : 2 ≤ n)
     (hsec : ∀ (x : N) (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w)
     (y : TransportedCarrier F.toHomeomorph) (v w : TangentSpace IX y) :
-    0 ≤ (TransportedCarrier.metric F g hmn hmr).sectionalCurvature y v w := by
-  rw [TransportedCarrier.metric_sectionalCurvature_cross F g hmn hmr hr hm hn]
+    0 ≤ (DifferentialGeometry.Geometry.Metric.Pullback.metric F g hmn hmr).sectionalCurvature y v w := by
+  rw [FiniteSoul.metric_sectionalCurvature_cross F g hmn hmr hr hm hn]
   exact hsec _ _ _
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

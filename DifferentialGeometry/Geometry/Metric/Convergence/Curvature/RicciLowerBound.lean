@@ -1,27 +1,31 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
-import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+
+public section
 
 noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Curvature
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-theorem MetricCPConvergenceOn.eventually_ricciTensor_lower_bound
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.eventually_ricciTensor_lower_bound
     {G : ℕ → SmoothRiemannianMetric I M} {g R : SmoothRiemannianMetric I M}
     {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)
     {κ : ℝ} (hκ : 0 < κ)
     (hRic : ∀ x ∈ K, ∀ v : TangentSpace I x, κ * g.inner x v v ≤ ricciTensor g x v v) :
     ∀ᶠ k in atTop, ∀ x ∈ K, ∀ v : TangentSpace I x,
       (κ / 2) * (G k).inner x v v ≤ ricciTensor (G k) x v v := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
   let ε := min (1 / 2 : ℝ) (κ / (κ + 480 * n))
@@ -35,7 +39,7 @@ theorem MetricCPConvergenceOn.eventually_ricciTensor_lower_bound
   intro x hx v
   exact ricciTensor_lower_bound_of_small_metric_derivatives (G k) g x
     (min_le_left _ _) (by positivity)
-    (fun a ha => (derivNorm_le_sup hK ha (G k) g g hx).trans (hN k hk).le)
+    (fun a ha => (Convergence.CovariantDerivative.derivNorm_le_sup hK ha (G k) g g hx).trans (hN k hk).le)
     (hRic x hx) hbudget v
 
 variable {A : Type*} [PseudoMetricSpace A]
@@ -68,4 +72,4 @@ theorem eventually_ricciTensor_lower_bound_of_uniform_metric_approximation
   obtain ⟨i, hi⟩ := (hcp.eventually_ricciTensor_lower_bound hK hκ (hRic a ha)).exists
   exact (not_lt_of_ge (hi (x (rho i)) (hx (rho i)) (v (rho i)))) (hbad (rho i))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Curvature

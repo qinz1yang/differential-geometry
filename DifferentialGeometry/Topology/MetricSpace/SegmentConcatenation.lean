@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+
+public section
 
 set_option autoImplicit false
 

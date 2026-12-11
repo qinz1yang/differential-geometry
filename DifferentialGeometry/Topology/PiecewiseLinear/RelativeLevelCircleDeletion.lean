@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
+
+public section
 
 open Set Topology
 
@@ -22,10 +26,9 @@ theorem eventually_exists_vertexMap_eq_height_off_fixed
       (∀ v ∈ R.vertices, dist (φ v) v < δ) ∧
       ∀ v ∈ R.vertices, ℓ v = ℓ p → v ∉ B → f (φ v) = f p := by
   classical
-  have hdir : ∃ d : E, ℓ d ≠ 0 := by
-    by_contra! h
-    exact hℓ (by ext d; exact h d)
-  obtain ⟨d, hd⟩ := hdir
+  obtain ⟨d, hd⟩ : ∃ d : E, ℓ d ≠ 0 := by
+    by_contra h
+    exact hℓ (by ext d; exact not_not.mp fun hd => h ⟨d, hd⟩)
   let P : (E →L[ℝ] ℝ) → E → E → Prop := fun f v y =>
     dist y v < δ ∧ (v ∈ B → y = v) ∧ (ℓ v ≠ ℓ p → y = v) ∧
       (ℓ v = ℓ p → v ∉ B → f y = f p)
@@ -44,8 +47,7 @@ theorem eventually_exists_vertexMap_eq_height_off_fixed
       · exact Filter.Eventually.of_forall fun _ =>
           ⟨v, by simpa only [dist_self] using hδ, fun h => (hvB h).elim, fun _ => rfl,
             fun h => (hvlevel h).elim⟩
-  have hvertices : R.vertices.Finite :=
-    Set.Finite.preimage Finset.singleton_injective.injOn (Set.toFinite R.faces)
+  have hvertices : R.vertices.Finite := SimplicialComplex.finite_vertices R
   let _ : Finite R.vertices := hvertices.to_subtype
   have hall : ∀ᶠ f : E →L[ℝ] ℝ in 𝓝 ℓ, ∀ v : R.vertices, ∃ y, P f v y :=
     Filter.eventually_all.mpr hpoint
@@ -58,13 +60,9 @@ theorem eventually_exists_vertexMap_eq_height_off_fixed
   have hfix : ∀ v ∉ R.vertices, φ v = v := fun v hv => dite_eq_right hv
   refine ⟨φ, ?_, ?_, fun v hv => (hφ v hv).1, fun v hv => (hφ v hv).2.2.2⟩
   · intro v hvB
-    by_cases hvR : v ∈ R.vertices
-    · exact (hφ v hvR).2.1 hvB
-    · exact hfix v hvR
+    exact if hvR : v ∈ R.vertices then (hφ v hvR).2.1 hvB else hfix v hvR
   · intro v hvlevel
-    by_cases hvR : v ∈ R.vertices
-    · exact (hφ v hvR).2.2.1 hvlevel
-    · exact hfix v hvR
+    exact if hvR : v ∈ R.vertices then (hφ v hvR).2.2.1 hvlevel else hfix v hvR
 
 theorem eventually_exists_isPLHomeomorphOn_move_level_vertices_off_subcomplex
     (R N : Geometry.SimplicialComplex ℝ E) [Finite R.faces]
@@ -88,16 +86,14 @@ theorem eventually_exists_isPLHomeomorphOn_move_level_vertices_off_subcomplex
   · intro x hx
     obtain ⟨s, hs, hxs⟩ := N.mem_space_iff.mp hx
     have hxR : x ∈ R.space := R.convexHull_subset_space (hNR hs) hxs
+    have hsum : ∑ v ∈ s, weights s x v • φ v = ∑ v ∈ s, weights s x v • v := by
+      apply Finset.sum_congr rfl
+      intro v hv
+      rw [hφN (N.down_closed hs (Finset.singleton_subset_iff.mpr hv)
+        (Finset.singleton_nonempty v))]
+      rfl
     change h x = x
-    rw [hhφ hxR, simplicialMap_eq_of_mem R φ (hNR hs) hxs]
-    calc
-      ∑ v ∈ s, weights s x v • φ v = ∑ v ∈ s, weights s x v • v := by
-        apply Finset.sum_congr rfl
-        intro v hv
-        rw [hφN (N.down_closed hs (Finset.singleton_subset_iff.mpr hv)
-          (Finset.singleton_nonempty v))]
-        rfl
-      _ = x := sum_weights_smul hxs
+    rw [hhφ hxR, simplicialMap_eq_of_mem R φ (hNR hs) hxs, hsum, sum_weights_smul hxs]
   · intro v hv
     exact (hvertices hv.1).trans (hφlevel hv.2)
   · intro v hv hvlevel hvN
@@ -114,19 +110,17 @@ theorem convexHull_subset_subcomplex_of_level_face_boundary_germ
     (hslevel : ∀ v ∈ s, ℓ v = ℓ p) {v : E} (hv : v ∈ s)
     (hlocal : ∀ᶠ x in 𝓝 v, x ∈ B.space ↔ x ∈ M.space ∧ ℓ x = ℓ p) :
     convexHull ℝ (s : Set E) ⊆ B.space := by
-  have hslevel' : convexHull ℝ (s : Set E) ⊆ {x | ℓ x = ℓ p} := by
-    apply convexHull_min
-    · exact hslevel
-    · exact (convex_singleton (ℓ p)).linear_preimage ℓ.toLinearMap
-  have hvcl : v ∈ closure (openSimplex s) :=
+  have hslevel' : convexHull ℝ (s : Set E) ⊆ {x | ℓ x = ℓ p} :=
+    convexHull_min hslevel ((convex_singleton (ℓ p)).linear_preimage ℓ.toLinearMap)
+  have hvcl : v ∈ closure (Analysis.Convex.openSimplex s) :=
     convexHull_subset_closure_openSimplex (M.nonempty_of_mem_faces hs)
       (subset_convexHull ℝ (s : Set E) hv)
   obtain ⟨y, hys, hylocal⟩ :=
     ((mem_closure_iff_frequently.mp hvcl).and_eventually hlocal).exists
   have hyM : y ∈ M.space :=
-    M.convexHull_subset_space hs (openSimplex_subset_convexHull s hys)
+    M.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hys)
   have hyB : y ∈ B.space :=
-    hylocal.mpr ⟨hyM, hslevel' (openSimplex_subset_convexHull s hys)⟩
+    hylocal.mpr ⟨hyM, hslevel' (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hys)⟩
   obtain ⟨t, ht, hyt⟩ := B.mem_space_iff.mp hyB
   have hst : s ⊆ t :=
     face_subset_of_mem_openSimplex_of_mem_convexHull M hs (hBM ht) hys hyt
@@ -157,30 +151,27 @@ theorem eq_height_iff_of_move_level_vertices_off_subcomplex
   have hav : ∀ v ∈ s, a v = h v := fun v hv =>
     (ha (subset_convexHull ℝ (s : Set E) hv)).symm
   let b : E →ᵃ[ℝ] ℝ := f.toLinearMap.toAffineMap.comp a
+  have hcongr : (∀ v ∈ s, b v = f p) ↔ ∀ v ∈ s, f (h v) = f p := by
+    apply forall₂_congr
+    intro v hv
+    change f (a v) = f p ↔ f (h v) = f p
+    rw [hav v hv]
   have hnew : f (h x) = f p ↔ ∀ v ∈ s, f (h v) = f p := by
-    rw [ha (openSimplex_subset_convexHull s hxs)]
+    rw [ha (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)]
     change b x = f p ↔ ∀ v ∈ s, f (h v) = f p
     rcases hside s hs with hle | hge
-    · have hb : ∀ v ∈ s, b v ≤ f p := by
-        intro v hv
+    · have hb : ∀ v ∈ s, b v ≤ f p := fun v hv => by
         change f (a v) ≤ f p
         rw [hav v hv]
         exact hle.2 v hv
       rw [affineMap_eq_iff_of_mem_openSimplex_of_le b hxs hb]
-      apply forall₂_congr
-      intro v hv
-      change f (a v) = f p ↔ f (h v) = f p
-      rw [hav v hv]
-    · have hb : ∀ v ∈ s, f p ≤ b v := by
-        intro v hv
+      exact hcongr
+    · have hb : ∀ v ∈ s, f p ≤ b v := fun v hv => by
         change f p ≤ f (a v)
         rw [hav v hv]
         exact hge.2 v hv
       rw [affineMap_eq_iff_of_mem_openSimplex_of_ge b hxs hb]
-      apply forall₂_congr
-      intro v hv
-      change f (a v) = f p ↔ f (h v) = f p
-      rw [hav v hv]
+      exact hcongr
   have hold : ℓ x = ℓ p ↔ ∀ v ∈ s, ℓ v = ℓ p := by
     rcases hside s hs with hle | hge
     · exact affineMap_eq_iff_of_mem_openSimplex_of_le ℓ.toLinearMap.toAffineMap hxs
@@ -198,16 +189,12 @@ theorem eq_height_iff_of_move_level_vertices_off_subcomplex
     obtain ⟨t, ht, hxt⟩ := N.mem_space_iff.mp hxN
     have hst : s ⊆ t :=
       face_subset_of_mem_openSimplex_of_mem_convexHull R hsR (hNR ht) hxs hxt
-    have hsp : (s : Set E) ⊆ {p} := by
-      intro v hv
-      have hvN : v ∈ N.vertices :=
-        N.down_closed ht (Finset.singleton_subset_iff.mpr (hst hv))
-          (Finset.singleton_nonempty v)
-      exact ((heqvertices v (hvsM v hv)).mp (hsnew v hv)).2.resolve_left (not_not.mpr hvN)
-    have hxp' : x = p := by
-      have : x ∈ ({p} : Set E) :=
-        convexHull_min hsp (convex_singleton p) (openSimplex_subset_convexHull s hxs)
-      simpa only [mem_singleton_iff] using this
+    have hsp : (s : Set E) ⊆ {p} := fun v hv =>
+      ((heqvertices v (hvsM v hv)).mp (hsnew v hv)).2.resolve_left
+        (not_not.mpr (N.down_closed ht (Finset.singleton_subset_iff.mpr (hst hv))
+          (Finset.singleton_nonempty v)))
+    have hxp' : x ∈ ({p} : Set E) :=
+      convexHull_min hsp (convex_singleton p) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     exact hxp (by simpa only [mem_singleton_iff] using hxp')
   · rintro ⟨hxold, hxnot⟩
     have hsold := hold.mp hxold
@@ -221,7 +208,7 @@ theorem eq_height_iff_of_move_level_vertices_off_subcomplex
       · exact hvp
       rcases hzero s hs hsold v hv hvN with hvp' | hsJ
       · exact (hvp hvp').elim
-      · have hxJ : x ∈ J := hsJ (openSimplex_subset_convexHull s hxs)
+      · have hxJ : x ∈ J := hsJ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
         have hxp : x = p := by
           by_contra hxp
           exact hxnot ⟨hxJ, by simpa only [mem_singleton_iff] using hxp⟩

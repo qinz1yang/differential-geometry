@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+module
+
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+
+public section
 
 noncomputable section
 

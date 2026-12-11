@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.SmoothAttachment
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.SmoothAttachment
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+
+public section
 
 open Set Function Manifold Topology
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
@@ -19,7 +23,7 @@ theorem exists_boundaryAttachment_smooth_atlas
       ∃ d : Diffeomorph (𝓡∂ (n + 1)) (𝓡∂ (n + 1))
           (BoundaryAttachment (M := M) (𝓡∂ (n + 1))) M ∞,
         ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) ∞ (attachmentOriginal (M := M) (𝓡∂ (n + 1))) ∧
-        ContMDiff ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) ∞ (attachmentProduct (M := M) (𝓡∂ (n + 1))) ∧
         (∀ p : BoundaryManifold (𝓡∂ (n + 1)) M,
           d (attachmentProduct (𝓡∂ (n + 1)) (p, 1)) = boundaryInclusion (𝓡∂ (n + 1)) M p) ∧
@@ -37,7 +41,7 @@ theorem exists_boundaryAttachment_smooth_atlas
     apply hh.congr
     intro x
     exact (h.symm_apply_apply (attachmentOriginal I x)).symm
-  have hProd : ContMDiff ((HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)) I ∞
+  have hProd : ContMDiff ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)) I ∞
       (attachmentProduct (M := M) I) := by
     have hh := d.symm.contMDiff.comp hPs
     apply hh.congr

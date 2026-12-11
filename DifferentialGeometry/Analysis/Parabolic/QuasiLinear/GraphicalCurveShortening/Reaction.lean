@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
+
+@[expose] public section
 
 open Filter
 open scoped ContDiff InnerProductSpace Topology
@@ -40,17 +44,17 @@ theorem graphDerivativeReaction_sub_norm_le_of_norm_le
     (hr : ‖r‖ ≤ S) (hs : ‖s‖ ≤ S) :
     ‖graphDerivativeReaction p r - graphDerivativeReaction q s‖ ≤
       4 * R * S * ‖r - s‖ + (2 + 8 * R ^ 2) * S ^ 2 * ‖p - q‖ := by
-  have hR : 0 ≤ R := (norm_nonneg p).trans hp
+  have : 0 ≤ R := (norm_nonneg p).trans hp
   have hS : 0 ≤ S := (norm_nonneg r).trans hr
   refine (graphDerivativeReaction_sub_norm_le p q r s).trans ?_
-  have hsum : ‖r‖ + ‖s‖ ≤ 2 * S := by linarith
+  have : ‖r‖ + ‖s‖ ≤ 2 * S := by linarith
   have hmul : (‖p‖ + ‖q‖) * ‖q‖ ≤ 2 * R ^ 2 := by
     have h := mul_le_mul (show ‖p‖ + ‖q‖ ≤ 2 * R by linarith) hq
       (norm_nonneg q) (by positivity : (0 : ℝ) ≤ 2 * R)
     nlinarith only [h]
-  have hcoef : 2 + 4 * (‖p‖ + ‖q‖) * ‖q‖ ≤ 2 + 8 * R ^ 2 := by
+  have : 2 + 4 * (‖p‖ + ‖q‖) * ‖q‖ ≤ 2 + 8 * R ^ 2 := by
     nlinarith only [hmul]
-  have hsq : ‖s‖ ^ 2 ≤ S ^ 2 := by nlinarith only [hs, norm_nonneg s, hS]
+  have : ‖s‖ ^ 2 ≤ S ^ 2 := by nlinarith only [hs, norm_nonneg s, hS]
   calc
     _ ≤ 2 * R * (2 * S) * ‖r - s‖ +
         (2 + 8 * R ^ 2) * ‖p - q‖ * S ^ 2 := by

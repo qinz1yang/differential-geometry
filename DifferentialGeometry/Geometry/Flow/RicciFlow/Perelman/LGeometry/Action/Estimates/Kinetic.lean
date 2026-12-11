@@ -1,16 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.CompactCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Coercivity
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Coercivity
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Set MeasureTheory
-open scoped Manifold ContDiff Topology
+open _root_.Bundle Set MeasureTheory
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -21,12 +27,12 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedKinetic_le
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (a b A C : Real) (hab : a ≤ b)
     (hpot : ∀ s ∈ Set.Icc a b,
       C ≤ 2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s))
@@ -60,8 +66,8 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedKinetic_bound
     [CompactSpace M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b A : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier) :
     ∃ C : Real, ∀ alpha : Real → M,
@@ -80,4 +86,4 @@ theorem lRegularizedKinetic_bound
       simpa only [Set.uIcc_of_le hab] using hs) (alpha s))
     hkin hLag hA
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

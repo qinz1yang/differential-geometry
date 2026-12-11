@@ -1,17 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter MeasureTheory Set
-open scoped Manifold ContDiff Topology
+open _root_.Bundle Filter MeasureTheory Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 
 universe u uE uH
 
@@ -21,10 +22,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem two_mul_sqrt_mul_arcLength_le_lLength
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (T : Real) (gamma : Real → M)
     (gRef : SmoothRiemannianMetric I M)
     (a b c Q : Real)
@@ -35,17 +36,17 @@ theorem two_mul_sqrt_mul_arcLength_le_lLength
       Q ≤ S.scalar (T - tau) (gamma tau))
     (hmetric : ∀ᵐ tau ∂volume.restrict (Icc a b),
       c * gRef.inner (gamma tau)
-          (lVelocity (I := I) gamma tau) (lVelocity (I := I) gamma tau) ≤
+          (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau) ≤
         lSpeedSq S T gamma tau) :
-    2 * Real.sqrt (a * c * Q) * Variation.arcLength (I := I) gRef gamma a b ≤
+    2 * Real.sqrt (a * c * Q) * DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) gRef gamma a b ≤
       lLength S T gamma a b := by
   let speedRef : Real → Real := fun tau ↦
     Real.sqrt (gRef.inner (gamma tau)
-      (lVelocity (I := I) gamma tau) (lVelocity (I := I) gamma tau))
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau))
   let K : Real := 2 * Real.sqrt (a * c * Q)
   have hrefOn : IntegrableOn speedRef (Icc a b) := by
-    simpa only [speedRef, lVelocity] using
-      Geodesic.speedSqrt_integrableOn_Icc_of_C1
+    simpa only [speedRef, DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using
+      DifferentialGeometry.Geometry.Comparison.Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
         (I := I) gRef hab hgamma
   have href : IntervalIntegrable speedRef volume a b := by
     apply IntegrableOn.intervalIntegrable
@@ -56,7 +57,7 @@ theorem two_mul_sqrt_mul_arcLength_le_lLength
     refine intervalIntegral.integral_mono_ae_restrict hab (href.const_mul K) hden ?_
     filter_upwards [ae_restrict_mem measurableSet_Icc, hscalar, hmetric]
       with tau htau hscalarTau hmetricTau
-    let v := lVelocity (I := I) gamma tau
+    let v := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma tau
     let q := gRef.inner (gamma tau) v v
     have hq : 0 ≤ q := by
       rcases eq_or_ne v 0 with hv | hv
@@ -76,7 +77,7 @@ theorem two_mul_sqrt_mul_arcLength_le_lLength
       rw [mul_pow, Real.sq_sqrt hc, Real.sq_sqrt hq]
     have hamgm :
         2 * Real.sqrt Q * (Real.sqrt c * Real.sqrt q) ≤ Q + c * q := by
-      nlinarith [sq_nonneg (Real.sqrt Q - Real.sqrt c * Real.sqrt q),
+      nlinarith only [sq_nonneg (Real.sqrt Q - Real.sqrt c * Real.sqrt q),
         Real.sq_sqrt hQ, hcq]
     have hroot :
         Real.sqrt (a * c * Q) =
@@ -100,10 +101,10 @@ theorem two_mul_sqrt_mul_arcLength_le_lLength
           (S.scalar (T - tau) (gamma tau) + lSpeedSq S T gamma tau) :=
         mul_le_mul_of_nonneg_left hsum (Real.sqrt_nonneg _)
   calc
-    2 * Real.sqrt (a * c * Q) * Variation.arcLength (I := I) gRef gamma a b =
+    2 * Real.sqrt (a * c * Q) * DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) gRef gamma a b =
         ∫ tau in a..b, K * speedRef tau := by
-      simp only [K, Variation.arcLength, speedRef, lVelocity,
+      simp only [K, DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength, speedRef, DifferentialGeometry.Geometry.Metric.Defs.lVelocity,
         intervalIntegral.integral_const_mul]
     _ ≤ lLength S T gamma a b := hmono
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

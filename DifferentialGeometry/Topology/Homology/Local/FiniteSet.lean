@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homology.Relative.DisjointExcision
-import DifferentialGeometry.Topology.Homology.Local.Neighborhood
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.Homology.Relative.MapZero
-import Mathlib.Algebra.Category.ModuleCat.Products
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import DifferentialGeometry.Topology.Homology.Local.Neighborhood
+public import DifferentialGeometry.Topology.Homology.Relative.DisjointExcision
+public import DifferentialGeometry.Topology.Homology.Relative.MapZero
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -51,7 +55,6 @@ private def finitePunctureHomologyIsoOfNeighborhoods [T1Space X] (hZ : Z.Finite)
   exact Sigma.mapIso (fun p => (finitePuncture_neighborhoodIso X Z U hp hd R hU n p).symm) ≪≫
     disjointRelativeHomologyIso X U Zᶜ R hU hd hZ.isClosed.isOpen_compl
       (finitePuncture_cover X Z U hp) n
-
 
 def finitePunctureProjection (p : Z) (n : ℕ) :
     relativeHomology X Zᶜ R n ⟶ relativeHomology X ({p.val}ᶜ : Set X) R n :=
@@ -128,12 +131,10 @@ private theorem finitePunctureHomologyIsoOfNeighborhoods_ι_projection_ne [T1Spa
   change x.val = q.val at he
   exact Set.disjoint_left.mp (hd hpq) (he ▸ x.property) (hp q)
 
-
 def finitePunctureProductMap (n : ℕ) :
     relativeHomology X Zᶜ R n ⟶
       ∏ᶜ fun p : Z => relativeHomology X ({p.val}ᶜ : Set X) R n :=
   Pi.lift (fun p => finitePunctureProjection X Z R p n)
-
 
 theorem isIso_finitePunctureProductMap [T2Space X] (hZ : Z.Finite) (n : ℕ) :
     IsIso (finitePunctureProductMap X Z R n) := by
@@ -168,13 +169,11 @@ theorem isIso_finitePunctureProductMap [T2Space X] (hZ : Z.Finite) (n : ℕ) :
   rw [heq]
   infer_instance
 
-
 def finitePunctureHomologyIso [T2Space X] (hZ : Z.Finite) (n : ℕ) :
     relativeHomology X Zᶜ R n ≅
       ∏ᶜ fun p : Z => relativeHomology X ({p.val}ᶜ : Set X) R n := by
   letI := isIso_finitePunctureProductMap X Z R hZ n
   exact asIso (finitePunctureProductMap X Z R n)
-
 
 @[reassoc (attr := simp)]
 theorem finitePunctureHomologyIso_hom_π [T2Space X] (hZ : Z.Finite) (n : ℕ) (p : Z) :
@@ -182,13 +181,11 @@ theorem finitePunctureHomologyIso_hom_π [T2Space X] (hZ : Z.Finite) (n : ℕ) (
       Pi.π (fun p : Z => relativeHomology X ({p.val}ᶜ : Set X) R n) p =
         finitePunctureProjection X Z R p n := Pi.lift_comp_π _ _
 
-
 def finitePunctureHomologyLinearEquiv [T2Space X] (hZ : Z.Finite) (n : ℕ) :
     relativeHomology X Zᶜ R n ≃ₗ[k]
       ∀ p : Z, relativeHomology X ({p.val}ᶜ : Set X) R n :=
   (finitePunctureHomologyIso X Z R hZ n ≪≫
     ModuleCat.piIsoPi (fun p : Z => relativeHomology X ({p.val}ᶜ : Set X) R n)).toLinearEquiv
-
 
 @[simp]
 theorem finitePunctureHomologyLinearEquiv_apply [T2Space X] (hZ : Z.Finite) (n : ℕ)
@@ -202,7 +199,6 @@ theorem finitePunctureHomologyLinearEquiv_apply [T2Space X] (hZ : Z.Finite) (n :
     rw [Category.assoc, ModuleCat.piIsoPi_hom_ker_subtype,
       finitePunctureHomologyIso_hom_π]
   exact congrArg (fun f => f.hom z) hm
-
 
 theorem isZero_relativeHomology_finitePuncture [T2Space X] (hZ : Z.Finite) (n : ℕ)
     (h : ∀ p : Z, IsZero (relativeHomology X ({p.val}ᶜ : Set X) R n)) :

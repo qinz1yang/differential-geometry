@@ -1,12 +1,31 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.GraphSumGluingReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricEvent
+module
+
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Complex.CoveringMap
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery
+namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
@@ -87,13 +106,13 @@ noncomputable def toFiniteSurgeryHistory (E : MetricCutCapEvent M Q 0 s) :
   time_strictMono := by
     intro i j hij
     fin_cases i <;> fin_cases j
-    · simp_all
-    · simpa using E.incoming.lt
-    · simp_all
-    · simp_all
+    · exact absurd hij (by decide)
+    · exact E.incoming.lt
+    · exact absurd hij (by decide)
+    · exact absurd hij (by decide)
   time_zero := rfl
   stage := Fin.cases M (fun _ => Q)
-  initialMetric := Fin.cases (E.incoming.flow.base.metric 0) (fun _ => E.outputMetric)
+  initialMetric := Fin.cases (E.incoming.flow.metric 0) (fun _ => E.outputMetric)
   event := fun i => Fin.cases E (fun j => Fin.elim0 j) i
   event_initial := by
     intro i
@@ -140,4 +159,4 @@ theorem componentConnectedSumDecomposition_of_eventSphericalGraphSumRealization
 
 end FiniteSurgeryHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery
+end DifferentialGeometry.RicciFlow.Surgery

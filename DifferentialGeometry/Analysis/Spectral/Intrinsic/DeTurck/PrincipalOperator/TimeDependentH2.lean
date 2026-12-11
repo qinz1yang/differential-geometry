@@ -1,19 +1,21 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local.Defs
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral (metricH2)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -22,15 +24,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
-
-private abbrev rank2H4 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
-
-private abbrev rank2H2 (g : SmoothRiemannianMetric I M) :=
-  TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
 def principalOperatorDomainBall (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
     Set (metricH2 (I := I) (M := M) g) :=
@@ -46,8 +39,8 @@ theorem principalOperatorDomainBall_zero (g : SmoothRiemannianMetric I M)
 
 def principalOperatorOnBall (g : SmoothRiemannianMetric I M) (ρ : ℝ) :
     principalOperatorDomainBall (I := I) (M := M) g ρ →
-      (rank2H4 (I := I) (M := M) g →L[ℝ]
-        rank2H2 (I := I) (M := M) g) :=
+      (PrincipalOperator.rank2H4 (I := I) (M := M) g →L[ℝ]
+        metricH2 (I := I) (M := M) g) :=
   fun T => lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T.1
 
 theorem exists_principal_operator_ball_bounds
@@ -142,13 +135,13 @@ theorem principalOperatorOnBall_continuous
             principalOperatorOnBall (I := I) (M := M) g ρ T)
         (𝓝 T) (𝓝 0) := by
     refine (ContinuousLinearMap.hasBasis_nhds_zero_of_basis
-      (E := rank2H4 (I := I) (M := M) g)
-      (F := rank2H2 (I := I) (M := M) g)
+      (E := PrincipalOperator.rank2H4 (I := I) (M := M) g)
+      (F := metricH2 (I := I) (M := M) g)
       Metric.nhds_basis_closedBall).tendsto_right_iff.mpr ?_
     rintro ⟨S, ε⟩ ⟨hS, hε⟩
     obtain ⟨r, hr⟩ :=
       (NormedSpace.isVonNBounded_iff'
-        (E := rank2H4 (I := I) (M := M) g) ℝ).mp hS
+        (E := PrincipalOperator.rank2H4 (I := I) (M := M) g) ℝ).mp hS
     let B : ℝ := max r 0
     let D : ℝ := (C : ℝ) * B + 1
     have hB : 0 ≤ B := le_max_right r 0
@@ -206,8 +199,8 @@ theorem principalOperatorOnBall_continuous
 def timeDependentPrincipalOperatorH2 (g : SmoothRiemannianMetric I M) {ρ : ℝ}
     (hρ : 0 ≤ ρ) {T : ℝ}
     (f : timeL2 (metricH2 (I := I) (M := M) g) T) :
-    ℝ → (rank2H4 (I := I) (M := M) g →L[ℝ]
-      rank2H2 (I := I) (M := M) g) :=
+    ℝ → (PrincipalOperator.rank2H4 (I := I) (M := M) g →L[ℝ]
+      metricH2 (I := I) (M := M) g) :=
   fun t => principalOperatorOnBall (I := I) (M := M) g ρ
     (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hρ) f t)
 
@@ -304,6 +297,6 @@ theorem exists_timeDependentPrincipalOperatorH2_bounds
     timeDependentPrincipalOperatorH2_ae_norm_bound (I := I) (M := M) g hR hboundR f,
     timeDependentPrincipalOperatorH2_ae_eq (I := I) (M := M) g hR f hf⟩
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator
 
 end

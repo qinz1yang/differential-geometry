@@ -3,21 +3,25 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
+
+public section
 
 open Set Function
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem mapsTo_of_eqOn_compl {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
+theorem mapsTo_of_eqOn_compl {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
     {S : Set X} (hfix : EqOn f id Sᶜ) : MapsTo f S S := by
   intro x hx
   by_contra hnot
   have heq : f x = x := f.injective (hfix hnot)
   exact hnot (heq.symm ▸ hx)
 
-private theorem image_eq_of_eqOn_compl {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
+theorem image_eq_of_eqOn_compl {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
     {S : Set X} (hfix : EqOn f id Sᶜ) : f '' S = S := by
   refine Subset.antisymm (mapsTo_of_eqOn_compl f hfix).image_subset ?_
   intro y hy

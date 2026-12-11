@@ -1,41 +1,44 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseApproximation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticRescalingComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedScalarCompactControl
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonStaticScaling
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseApproximation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseMetric
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonStaticScaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Comparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
+public import DifferentialGeometry.Geometry.Metric.Convergence.StaticRescalingComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {L : PointedRiemannianManifold.{u, 0, 0} I3} {subseq : ℕ → ℕ}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
 theorem eventually_scalar_normalized_inverse_comparison
     (C : MetricConvergenceData Phi)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
+    (hcanonical : ∀ k, C.domain k = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k)
     (K : Set L.M) (hK : IsCompact K) (order : ℕ) {eps : ℝ} (heps : 0 < eps) :
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧
       ∀ x ∈ K, ∀ hscalar : 2 ≤ metricScalarAt L.metric x,
         ∃ hq : 0 < metricScalarAt (X.obj (subseq k)).metric (Phi.map k x),
-          ∀ A : Set L.M, A ⊆ interior K → Nonempty (MetricComparisonOn
+          ∀ A : Set L.M, A ⊆ interior K → Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn
             (fun _ => scaleMetric (metricScalarAt (X.obj (subseq k)).metric (Phi.map k x))
               hq (X.obj (subseq k)).metric)
             (fun _ => scaleMetric (metricScalarAt L.metric x)
@@ -61,7 +64,7 @@ theorem eventually_scalar_normalized_inverse_comparison
     linarith
   let gamma := min (1 / 2) eta
   have hgamma : 0 < gamma := lt_min (by norm_num) heta
-  obtain ⟨i0, hi0⟩ := KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains
+  obtain ⟨i0, hi0⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.pointedScalar_uniform_on_compact_of_canonical_domains
     C hcanonical K hK gamma hgamma
   filter_upwards [C.eventually_inverse_map_metric_approximation hcanonical K hK
     order hbeta hbeta1, eventually_ge_atTop i0] with k hInv hk
@@ -85,54 +88,48 @@ theorem eventually_scalar_normalized_inverse_comparison
   refine ⟨zero_lt_one.trans_le hq1, ?_⟩
   intro A hA
   obtain ⟨D⟩ := hInv.2 A hA
-  exact ⟨(MetricComparisonOn.ofMapMetricApproximation D ({0} : Set ℝ)).staticRescaleOfOneLe (t := 0)
+  exact ⟨(DifferentialGeometry.Geometry.Neck.MetricComparisonOn.ofMapMetricApproximation D ({0} : Set ℝ)).staticRescaleOfOneLe (t := 0)
     (by simp) q c hq1 hc hbeta.le hratio hbudget⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-open Bundle Filter Set
-open DifferentialGeometry.CheegerGromovCompactness
+
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u
 
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {L : PointedRiemannianManifold.{u, 0, 0} I3} {subseq : ℕ → ℕ}
+variable {X : Compactness.CheegerGromov.Pointed.PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {L : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps X L subseq}
 
-private local instance inverseComparisonLimitTopology : TopologicalSpace L.M := L.topology
-private local instance inverseComparisonLimitCharted : ChartedSpace ThreeSpace L.M := L.charted
-private local instance inverseComparisonLimitSmooth : IsManifold I3 ∞ L.M := L.smooth
+local instance inverseComparisonLimitTopology : TopologicalSpace L.M := L.topology
+local instance inverseComparisonLimitCharted : ChartedSpace ThreeSpace L.M := L.charted
+local instance inverseComparisonLimitSmooth : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ L.M := L.smooth
 private local instance inverseComparisonLimitT2 : T2Space L.M := L.t2
 private local instance inverseComparisonLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-private local instance inverseComparisonOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P] : IsManifold I3 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance inverseComparisonTwo {P : Type*} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P] : IsManifold I3 2 P :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 theorem eventually_inverse_metricComparisonOn_on_compact
     (C : MetricConvergenceData Phi)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
+    (hcanonical : ∀ k, C.domain k = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k)
     (K : Set L.M) (hK : IsCompact K) (order : ℕ) {epsilon : ℝ} (hepsilon : 0 < epsilon)
     (times : Set ℝ) :
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧
       (let _ : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
        let _ : ChartedSpace ThreeSpace (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-       let _ : IsManifold I3 ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+       let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
        let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
        let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
-       Nonempty (MetricComparisonOn (fun _ => (X.obj (subseq k)).metric)
+       Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => (X.obj (subseq k)).metric)
          (fun _ => L.metric) (Phi.partialDiffeomorph k).symm
          ((Phi.partialDiffeomorph k) '' K) times order epsilon)) := by
   obtain ⟨N, hN⟩ := exists_pointed_inverse_metric_control C hcanonical K hK order hepsilon
@@ -141,57 +138,52 @@ theorem eventually_inverse_metricComparisonOn_on_compact
   refine ⟨hsource, ?_⟩
   let _ : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
   let _ : ChartedSpace ThreeSpace (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-  let _ : IsManifold I3 ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
   let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
   let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
   let U := metricTargetOpenSubset Phi k
   let V := metricSourceOpenSubset Phi k
-  let D := CanonicalMetricCompactness.canonicalSourceData Phi k
+  let D := Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k
   let _ : TopologicalSpace (MetricSourceDomain Phi k) := D.topology
   let _ : ChartedSpace ThreeSpace (MetricSourceDomain Phi k) := D.charted
-  let _ : IsManifold I3 ∞ (MetricSourceDomain Phi k) := D.smooth
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (MetricSourceDomain Phi k) := D.smooth
   let _ : T2Space (MetricSourceDomain Phi k) := D.t2
   let _ : SigmaCompactSpace (MetricSourceDomain Phi k) := D.sigmaCompact
   let _ : TopologicalSpace (MetricTargetDomain Phi k) := metricTargetDomainTopology Phi k
   let _ : ChartedSpace ThreeSpace (MetricTargetDomain Phi k) := metricTargetDomainChartedSpace Phi k
-  let _ : IsManifold I3 ∞ (MetricTargetDomain Phi k) := metric_target_domain_smooth Phi k
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (MetricTargetDomain Phi k) := metric_target_domain_smooth Phi k
   let _ : T2Space (MetricTargetDomain Phi k) := metric_target_domain_t2 Phi k
   let _ : SigmaCompactSpace (MetricTargetDomain Phi k) :=
     metric_target_domain_sigma_compact Phi k (Phi.isSigmaCompact_target k)
   let F := metricSourceTargetDiffeomorph Phi k
   let e := Phi.partialDiffeomorph k
-  let G := Diffeomorph.pullbackMetricCross D.limitMetric F.symm
+  let G := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross D.limitMetric F.symm
   let h := (X.obj (subseq k)).metric
-  have hG (y : U) (v w : TangentSpace I3 y) :
+  have hG (y : U) (v w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y) :
       G.inner y v w = L.metric.inner (e.symm (y : (X.obj (subseq k)).M))
-        (mfderiv I3 I3 e.symm (y : (X.obj (subseq k)).M) v)
-        (mfderiv I3 I3 e.symm (y : (X.obj (subseq k)).M) w) := by
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e.symm (y : (X.obj (subseq k)).M) v)
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel e.symm (y : (X.obj (subseq k)).M) w) := by
     have hUV : e.symm '' (U : Set (X.obj (subseq k)).M) ⊆ (V : Set L.M) := by
       rintro z ⟨y, hy, rfl⟩
       exact e.symm.map_source hy
-    have hF : (F.symm : U → V) = DifferentialGeometry.PartialDiffeomorph.opensMap e.symm hUV := by
-      funext z
-      rfl
-    have hv := DifferentialGeometry.PartialDiffeomorph.opensMap_mfderiv e.symm
+    have hF : (F.symm : U → V) = DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap e.symm hUV := rfl
+    have hv := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_mfderiv e.symm
       (show (U : Set (X.obj (subseq k)).M) ⊆ e.symm.source from subset_rfl) hUV y v
-    have hw := DifferentialGeometry.PartialDiffeomorph.opensMap_mfderiv e.symm
+    have hw := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.opensMap_mfderiv e.symm
       (show (U : Set (X.obj (subseq k)).M) ⊆ e.symm.source from subset_rfl) hUV y w
-    change (Diffeomorph.pullbackMetricCross D.limitMetric F.symm).inner y v w = _
-    erw [Diffeomorph.pullbackMetricCross_inner]
     change L.metric.inner (F.symm y : L.M)
-      (mfderiv I3 I3 F.symm y v) (mfderiv I3 I3 F.symm y w) = _
+      (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F.symm y v) (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel F.symm y w) = _
     rw [hF]
-    erw [hv, hw]
-    rfl
-  have hpull : Diffeomorph.pullbackMetricCross (h.restrictOpen U) F = D.pullbackMetric := rfl
-  have hinverse : Diffeomorph.pullbackMetricCross D.pullbackMetric F.symm = h.restrictOpen U :=
-    Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hpull
+    exact congrArg₂ (fun v' w' => L.metric.inner (e.symm (y : (X.obj (subseq k)).M)) v' w') hv hw
+  have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (h.restrictOpen U) F = D.pullbackMetric := rfl
+  have hinverse : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross D.pullbackMetric F.symm = h.restrictOpen U :=
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hpull
   have hcompact : IsCompact (e '' K) :=
     hK.image_of_continuousOn (e.contMDiffOn_toFun.continuousOn.mono hsource)
   have htarget : e '' K ⊆ (U : Set (X.obj (subseq k)).M) := by
     rintro y ⟨z, hz, rfl⟩
     exact e.map_source (hsource hz)
-  apply exists_static_metricComparisonOn_of_local_metric h L.metric e.symm U G hG
+  apply DifferentialGeometry.Geometry.Metric.exists_metricComparisonOn_of_pullback_close h L.metric e.symm U G hG
     (e '' K) hcompact htarget order hepsilon.le _ times
   intro y hy a ha
   have hyK : ((F.symm y : V) : L.M) ∈ K := by
@@ -199,24 +191,23 @@ theorem eventually_inverse_metricComparisonOn_on_compact
     change e.symm (y : (X.obj (subseq k)).M) ∈ K
     rw [← heq]
     exact (show e.symm (e z) = z from e.left_inv' (hsource hz)).symm ▸ hz
-  have hnorm := metricDerivNorm_pullbackCross D.limitMetric D.pullbackMetric D.pullbackMetric
+  have hnorm := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricDerivNorm_pullbackCross D.limitMetric D.pullbackMetric D.pullbackMetric
     F.symm a y
-  rw [hinverse] at hnorm
-  exact hnorm.trans_le (hbound (F.symm y) hyK a ha)
+  exact (hinverse ▸ hnorm).trans_le (hbound (F.symm y) hyK a ha)
 
 theorem eventually_rescaled_inverse_metricComparisonOn_on_compact
     (C : MetricConvergenceData Phi)
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
+    (hcanonical : ∀ k, C.domain k = Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData Phi k)
     (K : Set L.M) (hK : IsCompact K) (order : ℕ) {epsilon : ℝ} (hepsilon : 0 < epsilon)
     (c d : ℕ → ℝ) {Q : ℝ} (hQ : 0 < Q)
     (hc : Tendsto c atTop (𝓝 Q)) (hd : Tendsto d atTop (𝓝 Q)) (times : Set ℝ) :
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧ ∃ hc' : 0 < c k, ∃ hd' : 0 < d k,
       (let _ : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
        let _ : ChartedSpace ThreeSpace (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-       let _ : IsManifold I3 ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+       let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
        let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
        let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
-       Nonempty (MetricComparisonOn (fun _ => scaleMetric (c k) hc' (X.obj (subseq k)).metric)
+       Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn (fun _ => scaleMetric (c k) hc' (X.obj (subseq k)).metric)
          (fun _ => scaleMetric (d k) hd' L.metric) (Phi.partialDiffeomorph k).symm
          ((Phi.partialDiffeomorph k) '' K) times order epsilon)) := by
   let B := (max 1 (Real.sqrt Q)⁻¹) ^ (order + 2)
@@ -242,12 +233,12 @@ theorem eventually_rescaled_inverse_metricComparisonOn_on_compact
   refine ⟨hk.1, hck, hdk, ?_⟩
   let _ : TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
   let _ : ChartedSpace ThreeSpace (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-  let _ : IsManifold I3 ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+  let _ : IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
   let _ : T2Space (X.obj (subseq k)).M := (X.obj (subseq k)).t2
   let _ : SigmaCompactSpace (X.obj (subseq k)).M := (X.obj (subseq k)).sigmaCompact
   obtain ⟨Ck⟩ := hk.2
   exact ⟨(Ck.rescaleStatic (t := 0) (by simp) hdelta.le (c k) (d k) hck hdk times).mono
     subset_rfl le_rfl herror.le⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 end

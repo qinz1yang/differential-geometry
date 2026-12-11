@@ -2,7 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.MetricDifferentiability
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,7 +40,7 @@ theorem ae_norm_fderiv_pow_le_density (μ : Measure E) [IsAddHaarMeasure μ]
   have hh : 0 < h := hpos
   have hc : 0 < (μ (ball (0 : E) 1)).toReal :=
     ENNReal.toReal_pos (measure_ball_pos μ 0 zero_lt_one).ne' measure_ball_lt_top.ne
-  have hb := displacement_pow_le_imageMeasure μ f hH hf x (x + h • v) hh (by
+  have hb := displacement_pow_le_imageMeasure μ f hH hf x (x + h • v) (r := h) (by
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos hh]
     exact mul_le_of_le_one_right hh.le hv)
   have hdiv := div_le_div_of_nonneg_right hb
@@ -62,11 +66,6 @@ theorem measurable_density (f : E → E) (v : E) : Measurable (density f v) :=
 
 def energyMeasure (μ : Measure E) (f : E → E) (v : E) : Measure E :=
   μ.withDensity (density f v)
-
-omit [FiniteDimensional ℝ E] [BorelSpace E] [Nontrivial E] in
-theorem energyMeasure_absolutelyContinuous (μ : Measure E) (f : E → E) (v : E) :
-    energyMeasure μ f v ≪ μ :=
-  withDensity_absolutelyContinuous μ (density f v)
 
 theorem energyMeasure_le_imageMeasure (μ : Measure E) [IsAddHaarMeasure μ]
     (f : E ≃ₜ E) {H : ℝ} (hH : 0 < H)

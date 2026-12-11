@@ -1,0 +1,420 @@
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleGram
+public import DifferentialGeometry.Geometry.Collapse.Fibration.RawAlignment
+public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
+public import DifferentialGeometry.Geometry.Collapse.Fibration.ComparisonGeometry
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X]
+
+theorem exists_scaled_minimizing_dir (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+    (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {x y : X}
+    (hxy : x ≠ y) :
+    ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧ ∀ (R : ℝ) (hR : 0 < R),
+      let hMc : CompleteSpace X := complete_of_compact
+      letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
+      letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
+      letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
+      letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
+        radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
+      letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+      let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
+        scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
+      have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
+      intrinsicGeodesic gR hnR x (R • w₀) (dist x y) = y := by
+  let : CompleteSpace X := complete_of_compact
+  obtain ⟨w, hw, hgeo⟩ :=
+    DifferentialGeometry.Geometry.exists_forall_radial_scale_geodesic
+      (I := 𝓘(ℝ, E3)) (M := X) g hmetric x y hxy
+  exact ⟨w, hw, hgeo⟩
+
+variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
+  LocalChartAtlas.instMetricC
+
+theorem circle_tests_common_dir
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {x z : X} (hxz : x ≠ z) :
+    ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧
+      ∀ j (hj : j ∈ P.circle.centres), x ∈ ball j (200 * ρ j) →
+        z ∈ ball j (201 * 10000 * ρ j) → 201 * ρ j < dist x z →
+        ‖ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀ -
+          (ρ j / dist x z) • (circleRaw P j z - circleRaw P j x)‖ < γ := by
+  obtain ⟨w₀, hw₀, hgeo⟩ := exists_scaled_minimizing_dir g hmetric hxz
+  refine ⟨w₀, hw₀, fun j hj hx hz hd => ?_⟩
+  have hrj := hρ j
+  have hc := P.circle.chart_center j hj
+  let A := P.circleAdapted j hj
+  have htest := A.test
+  have hgj := hgeo (ρ j) hrj
+  have hxR : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball hrj hx
+  have hzR : (ρ j)⁻¹ * dist z j < 201 * 10000 := by
+    have := inv_mul_dist_lt_of_mem_ball hrj hz
+    linarith
+  have hdR : 201 < (ρ j)⁻¹ * dist x z := by
+    rw [lt_inv_mul_iff₀ hrj]
+    linarith
+  have hunit : (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner x (ρ j • w₀)
+      (ρ j • w₀) = 1 := by
+    rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
+    field_simp
+  have hT := htest x hxR z hzR hdR (ρ j • w₀) hunit hgj
+  rw [circleRaw_eq_fst_split P hj, circleRaw_eq_fst_split P hj]
+  have hlin : mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x (ρ j • w₀) =
+      ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀ := map_smul _ _ _
+  have hinv : ((ρ j)⁻¹ * dist x z)⁻¹ = ρ j / dist x z := by
+    rw [mul_inv, inv_inv, div_eq_mul_inv]
+  change ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x (ρ j • w₀) -
+    ((ρ j)⁻¹ * dist x z)⁻¹ • _‖ < γ at hT
+  rw [hlin, hinv] at hT
+  exact hT
+
+theorem listed_component_vector {k : ℕ}
+    (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin k))
+    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) (a : Fin k)
+    {ξ : EuclideanSpace ℝ (Fin 2)} (hAξ : A ξ = EuclideanSpace.single a 1)
+    {Uy Ux c v : EuclideanSpace ℝ (Fin k)} {Wy Wx : EuclideanSpace ℝ (Fin 2)} {s q γ E₀ β : ℝ}
+    (hy : ‖s • Uy - A Wy - c‖ < E₀) (hx : ‖s • Ux - A Wx - c‖ < E₀)
+    (hl : ‖Wy - Wx - (400 : ℝ) • ξ‖ < 2 * β) (ht : ‖v - (q * s) • (Uy - Ux)‖ < γ) :
+    ∃ r : ℝ, |r| ≤ 2 * E₀ + 2 * β ∧ |v a - q * (400 + r)| ≤ γ := by
+  set R : EuclideanSpace ℝ (Fin k) := s • (Uy - Ux) - (400 : ℝ) • EuclideanSpace.single a 1
+    with hR
+  have hdecomp : R = ((s • Uy - A Wy - c) - (s • Ux - A Wx - c)) + A (Wy - Wx - (400 : ℝ) • ξ) := by
+    rw [hR, map_sub, map_sub, map_smul, hAξ, smul_sub]
+    abel
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
+  have h3 : ‖A (Wy - Wx - (400 : ℝ) • ξ)‖ ≤ ‖Wy - Wx - (400 : ℝ) • ξ‖ := by
+    have := A.le_opNorm (Wy - Wx - (400 : ℝ) • ξ)
+    nlinarith [norm_nonneg (Wy - Wx - (400 : ℝ) • ξ)]
+  have hRn : ‖R‖ ≤ 2 * E₀ + 2 * β := by
+    rw [hdecomp]
+    calc _ ≤ ‖(s • Uy - A Wy - c) - (s • Ux - A Wx - c)‖ + ‖A (Wy - Wx - (400 : ℝ) • ξ)‖ :=
+          norm_add_le _ _
+      _ ≤ (‖s • Uy - A Wy - c‖ + ‖s • Ux - A Wx - c‖) + ‖Wy - Wx - (400 : ℝ) • ξ‖ := by
+          gcongr; exact norm_sub_le _ _
+      _ ≤ 2 * E₀ + 2 * β := by linarith
+  refine ⟨R a, (PiLp.norm_apply_le R a).trans hRn, ?_⟩
+  have hkey : (q * s) • (Uy - Ux) = q • ((400 : ℝ) • EuclideanSpace.single a 1 + R) := by
+    rw [hR, add_sub_cancel, smul_smul]
+  rw [hkey] at ht
+  have h := PiLp.norm_apply_le (v - q • ((400 : ℝ) • EuclideanSpace.single a 1 + R)) a
+  have hc : (v - q • ((400 : ℝ) • EuclideanSpace.single a 1 + R) : EuclideanSpace ℝ (Fin k)) a =
+      v a - q * (400 + R a) := by
+    simp
+    ring
+  rw [hc] at h
+  exact h.trans ht.le
+
+theorem circle_component_saturation
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
+    (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) (hdij : dist j i ≤ 214 * ρ i)
+    {x : X} (hx : x ∈ ball i (10 * ρ i)) (hxj : x ∈ ball j (200 * ρ j))
+    (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) (A : ℝ² →L[ℝ] ℝ²)
+    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
+    (hTR : ∀ z, dist z i < 1000 * ρ i →
+      ‖(ρ j / ρ i) • circleRaw P j z - A (circleRaw P i z) -
+        (ρ j / ρ i) • circleRaw P j i‖ < E₀)
+    (a : Fin 2) :
+    ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧
+      1 - (γ + E₀ + β 2) ≤
+        (ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀) a ∧
+      1 - (γ + E₀ + β 2) ≤
+        A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀) a := by
+  have hri := hρ i
+  have hrj := hρ j
+  obtain ⟨hs1, hs2⟩ := hs
+  have hrj1 : ρ j < 101 / 100 * ρ i := by rwa [div_lt_iff₀ hri] at hs2
+  have hrj2 : 99 / 100 * ρ i < ρ j := by rwa [lt_div_iff₀ hri] at hs1
+  obtain ⟨hξ, hAξ, hcomp⟩ := ContinuousLinearMap.coisometry_adjoint_single A hA a
+  let _ := (P.circleAdapted i hi).instY
+  have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
+    _ _ _ _ (P.circleAdapted i hi).split
+  obtain ⟨y, hD1, hD2, hyi, hlift⟩ := circle_reference_lift P hi hx hβ _ hξ
+  have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
+  have hDpos : 0 < dist x y := by linarith
+  have hxy : x ≠ y := fun h => by rw [h, dist_self] at hDpos; exact lt_irrefl _ hDpos
+  obtain ⟨w₀, hw₀, htests⟩ := circle_tests_common_dir P hxy
+  have hE0 : 0 ≤ E₀ := by
+    have := hTR i (by rw [dist_self]; positivity)
+    exact (norm_nonneg _).trans this.le
+  have hq : 1 / (400 + 3 * β 2) ≤ ρ i / dist x y := by
+    rw [div_le_div_iff₀ (by linarith) hDpos]
+    linarith
+  refine ⟨w₀, hw₀, ?_, ?_⟩
+  · have hyj : y ∈ ball j (201 * 10000 * ρ j) := by
+      rw [mem_ball]
+      have := dist_triangle y i j
+      rw [dist_comm i j] at this
+      linarith
+    have hT := htests j hj hxj hyj (by linarith)
+    have hqs : ρ j / dist x y = ρ i / dist x y * (ρ j / ρ i) := by
+      field_simp
+    rw [hqs] at hT
+    obtain ⟨r, hr, hc⟩ := listed_component_vector A hA a hAξ (hTR y (by linarith))
+      (hTR x (by linarith)) hlift hT
+    exact saturation_scalar hq hβpos.le hβ hE0 hE hr hc
+  · have hxi2 : x ∈ ball i (200 * ρ i) := by rw [mem_ball]; linarith
+    have hyi2 : y ∈ ball i (201 * 10000 * ρ i) := by rw [mem_ball]; linarith
+    have hT := htests i hi hxi2 hyi2 (by linarith)
+    obtain ⟨r, hr, hc⟩ := reference_component_vector hξ hlift hT
+    rw [hcomp]
+    exact saturation_scalar hq hβpos.le hβ hE0 hE (by linarith) hc
+
+theorem circle_derivative_comparison
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
+    (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) (hdij : dist j i ≤ 214 * ρ i)
+    {x : X} (hx : x ∈ ball i (10 * ρ i)) (hxj : x ∈ ball j (200 * ρ j))
+    (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) (A : ℝ² →L[ℝ] ℝ²)
+    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
+    (hTR : ∀ z, dist z i < 1000 * ρ i →
+      ‖(ρ j / ρ i) • circleRaw P j z - A (circleRaw P i z) -
+        (ρ j / ρ i) • circleRaw P j i‖ < E₀)
+    (w : TangentSpace 𝓘(ℝ, E3) x) :
+    ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w -
+        A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
+      2 * Real.sqrt (2 * (4 * (γ + E₀ + β 2) + (γ + E₀ + β 2) ^ 2)) *
+        Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
+  have hri := hρ i
+  have hrj := hρ j
+  let _ := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
+  have hnorm : ∀ v : TangentSpace 𝓘(ℝ, E3) x, ‖v‖ = Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) :=
+    norm_tangent_radialScaled g hri x
+  have hE0 : 0 ≤ E₀ := by
+    have := hTR i (by rw [dist_self]; positivity)
+    exact (norm_nonneg _).trans this.le
+  let _ := (P.circleAdapted i hi).instY
+  have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
+    _ _ _ _ (P.circleAdapted i hi).split
+  set ε' := γ + E₀ + β 2 with hε'
+  have hε0 : 0 ≤ ε' := add_nonneg (add_nonneg hγ hE0) hβpos.le
+  have hγε : 1 + γ ≤ 1 + ε' := by linarith only [hE0, hβpos]
+  have hxi : x ∈ ball i (200 * ρ i) := by
+    rw [mem_ball]
+    linarith only [mem_ball.mp hx, hri]
+  set f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
+    (ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x with hfdef
+  set gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
+    mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x with hgdef
+  have hsq : ∀ v : TangentSpace 𝓘(ℝ, E3) x, (ρ j / ρ i) * Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x v v) =
+      Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := fun v => by
+    rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_mul (sq_nonneg _),
+      Real.sqrt_sq (inv_pos.mpr hrj).le, Real.sqrt_sq (inv_pos.mpr hri).le]
+    rw [div_eq_mul_inv, mul_comm (ρ j) (ρ i)⁻¹, mul_assoc,
+      ← mul_assoc (ρ j) (ρ j)⁻¹ _, mul_inv_cancel₀ hrj.ne', one_mul]
+  have hfb : ‖f‖ ≤ 1 + ε' := by
+    refine ContinuousLinearMap.opNorm_le_bound _ (add_nonneg zero_le_one hε0) fun v => ?_
+    have h := circleAdapted_gram_upper P hγ hj hxj v
+    change ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x v‖ ≤ _
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos hrj hri), hnorm v, ← hsq v]
+    have hs0 : 0 ≤ ρ j / ρ i := (div_pos hrj hri).le
+    have hv0 := Real.sqrt_nonneg ((ρ j)⁻¹ ^ 2 * g.inner x v v)
+    calc ρ j / ρ i * ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x v‖
+        ≤ ρ j / ρ i * ((1 + γ) * Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x v v)) :=
+          mul_le_mul_of_nonneg_left h hs0
+      _ ≤ (1 + ε') * (ρ j / ρ i * Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x v v)) := by
+          rw [mul_left_comm]
+          exact mul_le_mul_of_nonneg_right hγε (mul_nonneg hs0 hv0)
+  have hgb : ‖gg‖ ≤ 1 + ε' := by
+    refine ContinuousLinearMap.opNorm_le_bound _ (add_nonneg zero_le_one hε0) fun v => ?_
+    have h := circleAdapted_gram_upper P hγ hi hxi v
+    rw [hnorm v]
+    have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
+    calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
+      _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
+          exact mul_le_mul_of_nonneg_right hγε hv0
+  have hrows : ∀ a : Fin 2, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ²).comp f‖ ≤ 1 + ε' := by
+    intro a
+    refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
+    have hp : ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ²)‖ ≤ 1 := by
+      apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+      intro y
+      change ‖y a‖ ≤ 1 * ‖y‖
+      simpa only [one_mul] using PiLp.norm_apply_le y a
+    calc _ ≤ 1 * (1 + ε') := mul_le_mul hp hfb (norm_nonneg _) zero_le_one
+      _ = 1 + ε' := one_mul _
+  have htests : ∀ a : Fin 2, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
+      ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
+    intro a
+    obtain ⟨w₀, hw₀, h1, h2⟩ := circle_component_saturation P hi hj hs hdij hx hxj hβ hE A hA
+      hTR a
+    refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
+    · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
+      have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by
+        rw [mul_one, ← mul_pow, inv_mul_cancel₀ hri.ne', one_pow]
+      rw [this, Real.sqrt_one]
+    · have hfe : f (ρ i • w₀) =
+          ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀ := by
+        rw [hfdef, smul_apply, map_smul, smul_smul]
+        congr 1
+        exact div_mul_cancel₀ (ρ j) hri.ne'
+      rw [hfe]
+      exact h1
+    · have hge : gg (ρ i • w₀) =
+          ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀ := map_smul _ _ _
+      rw [hge]
+      exact h2
+  have hR := DifferentialGeometry.Analysis.norm_sub_le_of_common_directions f gg A hA
+    hε0 hrows hgb htests
+  have hw := (f - A.comp gg).le_opNorm w
+  rw [hnorm w] at hw
+  norm_num only [Nat.cast_ofNat] at hR
+  calc ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w -
+        A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ =
+        ‖(f - A.comp gg) w‖ := rfl
+    _ ≤ ‖f - A.comp gg‖ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := hw
+    _ ≤ _ := mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _)
+
+theorem circle_value_comparison
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
+    {x : X} (hx : x ∈ ball i (10 * ρ i)) (hxj : x ∈ ball j (200 * ρ j)) {E₀ : ℝ}
+    (A : ℝ² →L[ℝ] ℝ²) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
+    (hTR : ‖(ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+        (ρ j / ρ i) • circleRaw P j i‖ < E₀) :
+    ‖(ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj x -
+        A (cgpCircleCoord P.toLocalChartFamily i hi x) - (ρ j / ρ i) • circleRaw P j i‖ <
+      ρ j / ρ i * γ + E₀ + γ := by
+  have hxi : x ∈ ball i (200 * ρ i) := by
+    rw [mem_ball]; have := mem_ball.mp hx; have := hρ i; linarith
+  have hvj : ‖cgpCircleCoord P.toLocalChartFamily j hj x - circleRaw P j x‖ < γ := by
+    have h := (circleAdapted_physical P hγ hj).1 x hxj
+    rw [circleRaw_eq_fst_split P hj]
+    exact h
+  have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x‖ < γ := by
+    have h := (circleAdapted_physical P hγ hi).1 x hxi
+    rw [circleRaw_eq_fst_split P hi]
+    exact h
+  have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
+  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
+  have hdec : (ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj x -
+      A (cgpCircleCoord P.toLocalChartFamily i hi x) - (ρ j / ρ i) • circleRaw P j i =
+      (ρ j / ρ i) • (cgpCircleCoord P.toLocalChartFamily j hj x - circleRaw P j x) +
+        ((ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+          (ρ j / ρ i) • circleRaw P j i) -
+        A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x) := by
+    rw [map_sub, smul_sub]
+    abel
+  rw [hdec]
+  have h3 : ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)‖ < γ := by
+    refine lt_of_le_of_lt ?_ hvi
+    have := A.le_opNorm (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)
+    nlinarith [norm_nonneg (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)]
+  have h1 : ‖(ρ j / ρ i) • (cgpCircleCoord P.toLocalChartFamily j hj x - circleRaw P j x)‖ ≤
+      ρ j / ρ i * γ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0]
+    exact mul_le_mul_of_nonneg_left hvj.le hs0.le
+  calc _ ≤ ‖(ρ j / ρ i) • (cgpCircleCoord P.toLocalChartFamily j hj x - circleRaw P j x) +
+        ((ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+          (ρ j / ρ i) • circleRaw P j i)‖ +
+        ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)‖ := norm_sub_le _ _
+    _ ≤ (‖(ρ j / ρ i) • (cgpCircleCoord P.toLocalChartFamily j hj x - circleRaw P j x)‖ +
+        ‖(ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+          (ρ j / ρ i) • circleRaw P j i‖) +
+        ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)‖ := by
+        gcongr; exact norm_add_le _ _
+    _ < ρ j / ρ i * γ + E₀ + γ := by linarith
+
+theorem circle_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+    ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧
+    ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+      [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+      {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+      {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+      {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+      (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+        V),
+      0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → 1000000 * Δ * Λ < 1 / 100000 →
+      4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
+      3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → γ ≤ γ₀ → σ⁻¹ ≤ Lmax →
+      ∀ i (hi : i ∈ P.circle.centres) j (hj : j ∈ P.circle.centres),
+        (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
+        ∃ A : ℝ² →L[ℝ] ℝ², A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
+          (∀ x, dist x i < 1000 * ρ i →
+            ‖(ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+              (ρ j / ρ i) • circleRaw P j i‖ < θ ^ 2 / 1000) ∧
+          ∀ x ∈ ball i (10 * ρ i),
+            ‖(ρ j / ρ i) • cgpCircleCoord P.toLocalChartFamily j hj x -
+                A (cgpCircleCoord P.toLocalChartFamily i hi x) -
+                (ρ j / ρ i) • circleRaw P j i‖ ≤ θ / 2 ∧
+            ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+              ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w -
+                  A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ ≤
+                θ / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
+  have hE₀ : (0 : ℝ) < θ ^ 2 / 1000 := by positivity
+  obtain ⟨σ₂, hσ₂, hσ₂1, h2⟩ := pair hE₀ hν hν1 (j := 2) one_le_two le_rfl
+  obtain ⟨η, hη, hk2⟩ := h2 214 (by norm_num)
+  refine ⟨σ₂, hσ₂, hσ₂1, min η (θ ^ 2 / 1000), lt_min hη hE₀, θ ^ 2 / 1000, hE₀, ?_⟩
+  intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hΛ hΔ
+    hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hγ hσL i hi j hj hmeet
+  have hγ0 := circle_quality_nonneg P hi
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
+  have hβθ : β 2 ≤ θ ^ 2 / 1000 := hβ2.trans (min_le_right _ _)
+  have hβ1000 : β 2 ≤ 1 / 1000 := by linarith only [hβθ, hθ2, hθ1]
+  have hsec₂ := sectional P hσ₂ (by linarith) hσL i
+  have hno := circle_no_three P.circle hi hν3 hβ3
+  obtain ⟨-, hcirc, -, -, -, -⟩ := localChartFamily_support_bounds P hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  obtain ⟨hratio, hdist, hsub1, hsub2, -⟩ := hcirc j hj hmeet
+  have hdist' : dist j i ≤ 214 * ρ i := by linarith
+  obtain ⟨-, hC1, -⟩ := exists_comparison_list_of_circle_centre P hΛ hΔ hμ hτ hLΛ hLmax he hT hγ0 hi
+  obtain ⟨hs, -⟩ := hC1 j hj hmeet
+  let Ai := P.circleAdapted i hi
+  let Aj := P.circleAdapted j hj
+  obtain ⟨A, hA, hal⟩ := @hk2 X mX _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j) hratio.1
+    hratio.2 (by rw [dist_comm]; linarith) hsec₂ hno Aj.Y Ai.Y Aj.instY Ai.instY Aj.a Ai.a (β 2)
+    (β 2) (hβ2.trans (min_le_left _ _)) hβ2σ Aj.split Ai.split
+  have hTR : ∀ x, dist x i < 1000 * ρ i →
+      ‖(ρ j / ρ i) • circleRaw P j x - A (circleRaw P i x) -
+        (ρ j / ρ i) • circleRaw P j i‖ < θ ^ 2 / 1000 := by
+    intro x hx
+    rw [circleRaw_eq_fst_split P hj, circleRaw_eq_fst_split P hi, circleRaw_eq_fst_split P hj]
+    exact hal x hx
+  refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
+  · have hxj : x ∈ ball j (200 * ρ j) := hsub2 (hsub1 hx)
+    have hv := circle_value_comparison P hγ0 hi hj hx hxj A hA
+      (hTR x (by linarith only [mem_ball.mp hx, hρ i]))
+    have hs2 : ρ j / ρ i < 101 / 100 := hs.2
+    have : ρ j / ρ i * γ ≤ 101 / 100 * (θ ^ 2 / 1000) :=
+      mul_le_mul hs2.le hγ hγ0 (by norm_num)
+    linarith only [hv, this, hγ, hθ2, hθ]
+  · have hxj : x ∈ ball j (200 * ρ j) := hsub2 (hsub1 hx)
+    have hd := circle_derivative_comparison P hγ0 hi hj hs hdist' hx hxj hβ1000
+      (E₀ := θ ^ 2 / 1000) (by linarith only [hθ2, hθ1]) A hA hTR w
+    let _ := Ai.instY
+    have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _
+      (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ _ _ _ Ai.split
+    have hb := riesz_sqrt_two_budget hθ hθ1 (ε := γ + θ ^ 2 / 1000 + β 2)
+      (by linarith only [hγ0, hE₀, hβpos]) (by linarith only [hγ, hβθ])
+    exact hd.trans (mul_le_mul_of_nonneg_right hb (Real.sqrt_nonneg _))
+
+end DifferentialGeometry.Geometry.Collapse

@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyAxis
-import DifferentialGeometry.Geometry.Exponential.Flat.LineHolonomySubgroup
+module
 
-/-!
-The actual eight-element point subgroup has a cyclic normal four-element axis stabilizer
-of index two. The internally constructed unoriented line bounds the index, and actual
-crystallographic generator orders exclude a cyclic eight-element stabilizer.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.EightHolonomyAxis
+public import DifferentialGeometry.Geometry.Exponential.Flat.FixedAxisCyclic
+
+public section
 
 set_option autoImplicit false
 
@@ -13,14 +11,13 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private theorem faithful_cyclic_holonomy_card_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
-    (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
     (A : Type*) [instA : Group A] [instC : IsCyclic A]
     (rho : A →* (affineLinearHom.comp G.subtype).range) (hrho : Function.Injective rho) :
@@ -34,7 +31,7 @@ private theorem faithful_cyclic_holonomy_card_cases (G : Subgroup (E3 ≃ᵃⁱ[
   have hord : orderOf γ.val.linearIsometryEquiv = Nat.card A := by
     rw [hγ]
     exact (orderOf_injective f hf a).trans ha
-  have hcases := affineFree_linear_order_cases G b hb hfree γ (hpos γ)
+  have hcases := affineFree_linear_order_cases G b hb γ (hpos γ)
   rw [hord] at hcases
   exact hcases
 
@@ -102,7 +99,7 @@ theorem affineFree_eight_subgroup_cyclicIndexTwo (G : Subgroup (E3 ≃ᵃⁱ[ℝ
   let rhoS : S →* H := K.subtype.comp S.subtype
   have hrhoS : Function.Injective rhoS :=
     Subtype.val_injective.comp Subtype.val_injective
-  have hcards := faithful_cyclic_holonomy_card_cases G b hb hfree hpos S rhoS hrhoS
+  have hcards := faithful_cyclic_holonomy_card_cases G b hb hpos S rhoS hrhoS
   have hmul := S.card_mul_index
   rw [hc] at hmul
   have hi : S.index ≠ 0 := S.index_ne_zero_of_finite
@@ -115,4 +112,4 @@ theorem affineFree_eight_subgroup_cyclicIndexTwo (G : Subgroup (E3 ≃ᵃⁱ[ℝ
   have hcard : Nat.card S = 4 := by rw [htwo] at hmul; omega
   exact ⟨q, S, hq, instCyclicS, hnormal, hcard, htwo, hS⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

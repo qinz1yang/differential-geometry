@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Bundle.TangentSpace
+module
+
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+
+public section
 
 noncomputable section
 
 namespace DifferentialGeometry.Geometry
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -24,7 +27,7 @@ theorem mfderiv_comp_mul_apply_one
         (x := s) (y := c * s) (A := c • ContinuousLinearMap.id Real Real)
     have hscaleM : HasMFDerivAt (modelWithCornersSelf Real Real)
         (modelWithCornersSelf Real Real) (fun r : Real => c * r) s A := by
-      exact HasFDerivAt.hasMFDerivAt_model
+      exact DifferentialGeometry.Geometry.Bundle.HasFDerivAt.hasMFDerivAt_model
         ((hasFDerivAt_id s).const_mul c)
     have hcomp := halpha.hasMFDerivAt.comp s hscaleM
     have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
@@ -67,6 +70,5 @@ theorem mfderiv_comp_mul_apply_one
       mfderiv_zero_of_not_mdifferentiableAt halpha]
     change (0 : E) = c • (0 : E)
     simp
-
 
 end DifferentialGeometry.Geometry

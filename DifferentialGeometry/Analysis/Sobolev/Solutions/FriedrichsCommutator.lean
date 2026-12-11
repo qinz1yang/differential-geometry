@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
-import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+
+@[expose] public section
 
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open scoped ENNReal NNReal Convolution Pointwise
 
-namespace DifferentialGeometry.Analysis.Sobolev.FriedrichsCommutator
+namespace DifferentialGeometry.Analysis.Sobolev.Solutions
 
 variable {d : ℕ} [NeZero d]
 
@@ -17,48 +21,6 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 def commutatorPointwise (a u φ : E → ℝ) (x : E) : ℝ :=
   a x * (u ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] φ) x -
     ((fun y => a y * u y) ⋆[ContinuousLinearMap.lsmul ℝ ℝ, (volume : Measure E)] φ) x
-
-omit [NeZero d] in
-private lemma exists_sup_bound_nonneg
-    {φ : E → ℝ} (hφ_cont : Continuous φ) (hφ_compact : HasCompactSupport φ) :
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ y, |φ y| ≤ M := by
-  rcases hφ_cont.bounded_above_of_compact_support hφ_compact with ⟨M, hM⟩
-  refine ⟨max M 0, le_max_right _ _, fun y => ?_⟩
-  exact (hM y).trans (le_max_left _ _)
-
-omit [NeZero d] in
-private lemma memLp_smul_of_bound
-    {a u : E → ℝ}
-    (ha_meas : AEStronglyMeasurable a (volume : Measure E))
-    {Λ : ℝ} (ha_bd : ∀ x, |a x| ≤ Λ)
-    (hu : MemLp u 2 (volume : Measure E)) :
-    MemLp (fun x => a x * u x) 2 (volume : Measure E) := by
-  have hΛ_nn : 0 ≤ Λ := (abs_nonneg (a 0)).trans (ha_bd 0)
-  refine MemLp.of_le (g := fun x => Λ * |u x|) ?_ ?_ ?_
-  · have h_norm : MemLp (fun x => |u x|) 2 (volume : Measure E) := by
-      have := hu.norm; simpa [Real.norm_eq_abs] using this
-    have := h_norm.const_mul Λ
-    simpa using this
-  · exact ha_meas.mul hu.aestronglyMeasurable
-  · refine Eventually.of_forall fun x => ?_
-    have h_lhs : ‖a x * u x‖ = |a x| * |u x| := by
-      rw [Real.norm_eq_abs, abs_mul]
-    have h_rhs : ‖Λ * |u x|‖ = Λ * |u x| := by
-      rw [Real.norm_eq_abs]
-      exact abs_of_nonneg (mul_nonneg hΛ_nn (abs_nonneg _))
-    rw [h_lhs, h_rhs]
-    exact mul_le_mul_of_nonneg_right (ha_bd x) (abs_nonneg _)
-
-omit [NeZero d] in
-private lemma measurePreserving_constSub' (x : E) :
-    MeasurePreserving (fun t : E => x - t) volume volume := by
-  have h_neg : MeasurePreserving (fun t : E => -t) volume volume :=
-    Measure.measurePreserving_neg volume
-  have h_addL : MeasurePreserving (fun t : E => x + t) volume volume :=
-    measurePreserving_add_left volume x
-  have heq : (fun t : E => x - t) = (fun t : E => x + (-t)) := by
-    funext t; rw [sub_eq_add_neg]
-  rw [heq]; exact h_addL.comp h_neg
 
 omit [NeZero d] in
 private lemma hasCompactSupport_translateSub
@@ -73,10 +35,10 @@ private lemma integrable_convergence_integrand
     (hφ_cont : Continuous φ) (hφ_compact : HasCompactSupport φ) (x : E) :
     Integrable (fun t : E => u t * φ (x - t)) (volume : Measure E) := by
   classical
-  rcases exists_sup_bound_nonneg hφ_cont hφ_compact with ⟨M, hM_nn, hM_bnd⟩
+  rcases Nirenberg.CrossTermBoundsNonSmooth.exists_bound_of_continuous_compactSupport hφ_cont hφ_compact with ⟨M, hM_nn, hM_bnd⟩
   have hφ_meas_sub : AEStronglyMeasurable (fun t : E => φ (x - t)) volume :=
     hφ_cont.aestronglyMeasurable.comp_measurePreserving
-      (measurePreserving_constSub' x)
+      ((volume : Measure E).measurePreserving_sub_left x)
   have hum : AEStronglyMeasurable u volume := hu.aestronglyMeasurable
   have h_meas : AEStronglyMeasurable (fun t => u t * φ (x - t)) volume :=
     hum.mul hφ_meas_sub
@@ -139,7 +101,7 @@ lemma commutatorPointwise_eq_integral
   have h_int_u : Integrable (fun t : E => u t * φ (x - t)) volume :=
     integrable_convergence_integrand hu hφ_cont hφ_compact x
   have h_au_memLp : MemLp (fun t => a t * u t) 2 volume :=
-    memLp_smul_of_bound ha_cont.aestronglyMeasurable ha_bd hu
+    Nirenberg.CrossTermBoundsNonSmooth.memLp_bounded_mul ha_cont.aestronglyMeasurable ha_bd hu
   have h_int_au : Integrable (fun t : E => (a t * u t) * φ (x - t)) volume :=
     integrable_convergence_integrand h_au_memLp hφ_cont hφ_compact x
   rw [commutatorPointwise]
@@ -225,7 +187,7 @@ private lemma lintegral_constSub
     (x : E) (f : E → ℝ≥0∞) :
     ∫⁻ t, f (x - t) ∂(volume : Measure E) =
       ∫⁻ t, f t ∂(volume : Measure E) := by
-  have hMP := measurePreserving_constSub' (d := d) x
+  have hMP := (volume : Measure E).measurePreserving_sub_left x
   exact hMP.lintegral_comp_emb (Homeomorph.subLeft x).measurableEmbedding f
 
 omit [NeZero d] in
@@ -261,7 +223,7 @@ private lemma enorm_commutatorPointwise_le_lintegral
     Eventually.of_forall fun t => mul_nonneg (hφ_nn _) (abs_nonneg _)
   have hen_lhs : ‖commutatorPointwise a u φ x‖ₑ
             = ENNReal.ofReal |commutatorPointwise a u φ x| :=
-    Real.enorm_eq_ofReal_abs _
+    Real.eNorm_eq_ofReal_abs _
   rw [hen_lhs]
   refine (ENNReal.ofReal_le_ofReal h1).trans ?_
   rw [ENNReal.ofReal_mul hΛε_nn]
@@ -271,7 +233,7 @@ private lemma enorm_commutatorPointwise_le_lintegral
       ofReal_integral_eq_lintegral_ofReal h_int_abs' h_int_nn]
   refine lintegral_mono fun t => ?_
   rw [ENNReal.ofReal_mul (hφ_nn _)]
-  exact le_of_eq (by rw [Real.enorm_eq_ofReal_abs])
+  exact le_of_eq (by rw [Real.eNorm_eq_ofReal_abs])
 
 omit [NeZero d] in
 private lemma lintegral_phi_norm_u_sq_le
@@ -294,7 +256,7 @@ private lemma lintegral_phi_norm_u_sq_le
   have hf_meas : AEMeasurable f volume :=
     (hΦ_meas.aemeasurable).pow_const ((1 : ℝ) / 2)
   have hg_meas : AEMeasurable g volume := by
-    refine AEMeasurable.mul ?_ hu_meas.enorm
+    refine AEMeasurable.mul ?_ hu_meas.eNorm
     exact (hΦ_meas.aemeasurable).pow_const ((1 : ℝ) / 2)
   have hpq : (2 : ℝ).HolderConjugate 2 := Real.HolderConjugate.two_two
   have hHolder :
@@ -349,14 +311,8 @@ private lemma lintegral_ofReal_phi_lt_top
     h_int.hasFiniteIntegral
   refine lt_of_le_of_lt ?_ h_finint
   refine lintegral_mono fun y => ?_
-  rw [Real.enorm_eq_ofReal_abs]
+  rw [Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal (le_abs_self _)
-
-omit [NeZero d] in
-private lemma aemeasurable_enorm_sq
-    {u : E → ℝ} (hu : MemLp u 2 (volume : Measure E)) :
-    AEMeasurable (fun t : E => ‖u t‖ₑ ^ (2 : ℝ)) (volume : Measure E) :=
-  ((hu.aestronglyMeasurable.aemeasurable.enorm).pow_const _)
 
 omit [NeZero d] in
 private lemma eLpNorm_commutatorPointwise_sq_le
@@ -380,7 +336,7 @@ private lemma eLpNorm_commutatorPointwise_sq_le
     hu.aestronglyMeasurable.aemeasurable
   have hcomm_cont : Continuous (commutatorPointwise a u φ) := by
     have h_au_memLp : MemLp (fun x => a x * u x) 2 volume :=
-      memLp_smul_of_bound ha_cont.aestronglyMeasurable ha_bd hu
+      Nirenberg.CrossTermBoundsNonSmooth.memLp_bounded_mul ha_cont.aestronglyMeasurable ha_bd hu
     exact (ha_cont.mul (convolution_continuous_of_compact_support
       (hu.locallyIntegrable (by norm_num)) hφ_cont hφ_compact)).sub
       (convolution_continuous_of_compact_support
@@ -389,7 +345,7 @@ private lemma eLpNorm_commutatorPointwise_sq_le
       eLpNorm (commutatorPointwise a u φ) 2 (volume : Measure E) ^ (2 : ℝ)
         = ∫⁻ x, ‖commutatorPointwise a u φ x‖ₑ ^ (2 : ℝ)
           ∂(volume : Measure E) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (p := (2 : ℝ≥0∞)) (μ := (volume : Measure E))
       (f := commutatorPointwise a u φ)
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
@@ -456,7 +412,7 @@ private lemma eLpNorm_commutatorPointwise_sq_le
     refine AEMeasurable.mul ?_ ?_
     · exact (ENNReal.measurable_ofReal.comp (hφ_cont.measurable.comp
         (measurable_fst.sub measurable_snd))).aemeasurable
-    · have := (hu_meas.enorm).pow_const (2 : ℝ)
+    · have := (hu_meas.eNorm).pow_const (2 : ℝ)
       exact this.comp_quasiMeasurePreserving
         (Measure.quasiMeasurePreserving_snd
           (μ := (volume : Measure E)) (ν := (volume : Measure E)))
@@ -484,7 +440,7 @@ private lemma eLpNorm_commutatorPointwise_sq_le
   rw [lintegral_mul_const' _ _ (lintegral_ofReal_phi_lt_top hφ_cont hφ_compact).ne]
   have h_u_sq : ∫⁻ t, ‖u t‖ₑ ^ (2 : ℝ) ∂(volume : Measure E)
       = eLpNorm u 2 (volume : Measure E) ^ (2 : ℝ) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal
       (p := (2 : ℝ≥0∞)) (μ := (volume : Measure E)) (f := u)
       (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
       hu.aestronglyMeasurable]
@@ -587,9 +543,9 @@ theorem friedrichsCommutator_tendsto_zero
   have h_grad_bd_nn : ∀ x : E, ‖fderiv ℝ a x‖₊ ≤ NNReal.mk Λ hΛ_nn := by
     intro x
     have := h_grad_bd x
-    rwa [← NNReal.coe_le_coe, coe_nnnorm]
+    rwa [← NNReal.coe_le_coe, coe_nnNorm]
   have hLip : LipschitzWith (NNReal.mk Λ hΛ_nn) a :=
-    lipschitzWith_of_nnnorm_fderiv_le ha_diff h_grad_bd_nn
+    lipschitzWith_of_nnNorm_fderiv_le ha_diff h_grad_bd_nn
   have ha_lip : ∀ x y : E, |a x - a y| ≤ Λ * ‖x - y‖ := by
     intro x y
     have h_dist := hLip.dist_le_mul x y
@@ -670,4 +626,4 @@ theorem friedrichsCommutator_tendsto_zero
   refine le_of_lt (h_lt.trans_le ?_)
   rw [div_mul_cancel₀ _ (ne_of_gt h_factor_pos)]
 
-end DifferentialGeometry.Analysis.Sobolev.FriedrichsCommutator
+end DifferentialGeometry.Analysis.Sobolev.Solutions

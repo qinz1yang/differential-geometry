@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+module
 
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
 
+public section
 
 noncomputable section
 
@@ -9,14 +11,12 @@ open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Covariant
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 theorem contMDiff_covDerivAlong (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {V : ∀ t, TangentSpace I (γ t)}

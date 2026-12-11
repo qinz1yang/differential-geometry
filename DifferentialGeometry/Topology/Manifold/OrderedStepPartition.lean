@@ -1,20 +1,17 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Topology.Manifold
-
-private theorem sum_consecutive_sub {n : ℕ} (f : Fin (n + 2) → ℝ) :
-    (∑ i : Fin (n + 1), (f i.castSucc - f i.succ)) = f 0 - f (Fin.last (n + 1)) := by
-  rw [Finset.sum_sub_distrib]
-  have hfirst := Fin.sum_univ_succ f
-  have hlast := Fin.sum_univ_castSucc f
-  linarith only [hfirst, hlast]
 
 variable {n : ℕ} {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -30,10 +27,22 @@ def orderedStepPartition (θ : Fin (n + 2) → C^∞⟮I, M; 𝓘(ℝ), ℝ⟯)
   nonneg' i x := sub_nonneg.mpr (horder x (Fin.le_def.mpr (Nat.le_succ _)))
   sum_eq_one' x _ := by
     rw [finsum_eq_sum_of_fintype]
-    exact (sum_consecutive_sub (fun i ↦ θ i x)).trans (by rw [hfirst, hlast, sub_zero])
+    have hsum : (∑ i : Fin (n + 1), (θ i.castSucc x - θ i.succ x)) =
+        θ 0 x - θ (Fin.last (n + 1)) x := by
+      rw [Finset.sum_sub_distrib]
+      have hfirst' := Fin.sum_univ_succ (fun i ↦ θ i x)
+      have hlast' := Fin.sum_univ_castSucc (fun i ↦ θ i x)
+      linarith only [hfirst', hlast']
+    exact hsum.trans (by rw [hfirst, hlast, sub_zero])
   sum_le_one' x := by
     rw [finsum_eq_sum_of_fintype]
-    exact le_of_eq ((sum_consecutive_sub (fun i ↦ θ i x)).trans (by rw [hfirst, hlast, sub_zero]))
+    have hsum : (∑ i : Fin (n + 1), (θ i.castSucc x - θ i.succ x)) =
+        θ 0 x - θ (Fin.last (n + 1)) x := by
+      rw [Finset.sum_sub_distrib]
+      have hfirst' := Fin.sum_univ_succ (fun i ↦ θ i x)
+      have hlast' := Fin.sum_univ_castSucc (fun i ↦ θ i x)
+      linarith only [hfirst', hlast']
+    exact le_of_eq (hsum.trans (by rw [hfirst, hlast, sub_zero]))
 
 @[simp] theorem orderedStepPartition_apply (θ : Fin (n + 2) → C^∞⟮I, M; 𝓘(ℝ), ℝ⟯)
     (horder : ∀ x, Antitone (fun i ↦ θ i x))

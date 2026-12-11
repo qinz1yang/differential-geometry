@@ -1,19 +1,42 @@
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Function Filter Bundle Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConnectedComponentInjectivity
 
 section RawExponential
 
@@ -24,8 +47,8 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem expMapIntrinsic_restrictOpen_subtypeVal
     (U : Opens M) [SigmaCompactSpace U]
     [RiemannianBundle (TangentSpace I : M → Type _)]
@@ -49,7 +72,7 @@ theorem expMapIntrinsic_restrictOpen_subtypeVal
   have hgeoU : IsGeodesic (g.restrictOpen U) γU :=
     intrinsicGeodesic_isGeodesic (I := I) (M := U) (g.restrictOpen U) hnormU x v
   have hgeoProj : IsGeodesic g (fun t => (γU t : M)) :=
-    (geodesic_open_iff g U γU).mp hgeoU
+    (Geodesic.Naturality.geodesic_open_iff g U γU).mp hgeoU
   have hcontU : Continuous γU :=
     intrinsicGeodesic_continuous (I := I) (M := U) (g.restrictOpen U) hnormU x v
   have hc1U : ContMDiff 𝓘(ℝ) I 1 γU := by
@@ -97,11 +120,10 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E]
   [IsManifold I ∞ M] [T2Space M] in
-private local instance componentSigmaCompact (p : M) :
+local instance componentSigmaCompact (p : M) :
     SigmaCompactSpace (connectedComponentOpen (I := I) p) :=
   (isClosed_connectedComponent (x := p)).sigmaCompactSpace
 
@@ -136,8 +158,8 @@ private theorem component_normalFrame_isometry
   rw [mfderiv_subtype_val_apply]
   exact hframe z
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicInjectivityRadiusOf_le_restrictOpen_connCompOpen
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete g)
     (p : M) (x : connectedComponentOpen (I := I) p) :
@@ -172,21 +194,21 @@ theorem intrinsicInjectivityRadiusOf_le_restrictOpen_connCompOpen
   have hnormC : ∀ (q : C) (v : TangentSpace I q),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gC.inner q v v)) :=
     fun q v => tensor0SBundle_enorm_eq_riemannianBundle_enorm gC q v
-  change intrinsicInjRadius g hnormM (x : M) ≤ intrinsicInjRadius gC hnormC x
+  change Comparison.InjectivityRadius.intrinsicInjRadius g hnormM (x : M) ≤ Comparison.InjectivityRadius.intrinsicInjRadius gC hnormC x
   obtain ⟨A, hA⟩ := component_normalFrame_isometry g C x
-  have hmap (z : E) : (intrinsicFramedExp (M := C) gC hnormC x z : M) =
-      intrinsicFramedExp g hnormM (x : M) (A z) := by
-    rw [intrinsicFrame_apply, intrinsicFrame_apply, hA]
+  have hmap (z : E) : (Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp (M := C) gC hnormC x z : M) =
+      Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp g hnormM (x : M) (A z) := by
+    rw [Exponential.Intrinsic.Framed.intrinsicFrame_apply, Exponential.Intrinsic.Framed.intrinsicFrame_apply, hA]
     exact expMapIntrinsic_restrictOpen_subtypeVal C g hnormM hnormC x
       (normalFrame gC x z)
   have hAedist (z : E) : edist (A z) (0 : E) = edist z 0 := by
     simpa only [A.map_zero] using A.isometry.edist_eq z (0 : E)
-  change sSup (intrinsicInjRadiusSet g hnormM (x : M)) ≤
-    sSup (intrinsicInjRadiusSet gC hnormC x)
+  change sSup (Comparison.InjectivityRadius.intrinsicInjRadiusSet g hnormM (x : M)) ≤
+    sSup (Comparison.InjectivityRadius.intrinsicInjRadiusSet gC hnormC x)
   apply sSup_le_sSup
   intro r hr
-  change InjOn (intrinsicFramedExp g hnormM (x : M)) (Metric.eball (0 : E) r) at hr
-  change InjOn (intrinsicFramedExp gC hnormC x) (Metric.eball (0 : E) r)
+  change InjOn (Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp g hnormM (x : M)) (Metric.eball (0 : E) r) at hr
+  change InjOn (Exponential.Intrinsic.Framed.Coordinates.intrinsicFramedExp gC hnormC x) (Metric.eball (0 : E) r)
   intro z hz w hw heq
   apply A.injective
   apply hr
@@ -197,6 +219,6 @@ theorem intrinsicInjectivityRadiusOf_le_restrictOpen_connCompOpen
 
 end ComponentRadius
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConnectedComponentInjectivity
 
 end

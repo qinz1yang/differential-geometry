@@ -1,6 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,8 +23,8 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -23,9 +35,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
 private local instance sourceC1 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-private local instance targetC1 : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance : TopologicalSpace
+local instance instTopologicalSpaceFiniteInnerRegularity : TopologicalSpace
     (TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)) :=
   tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
 
@@ -58,8 +69,6 @@ private theorem localPullInner_inCoordinates
   rw [localPullInner_apply, hD, hD]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- A map of class `C^(n+1)` gives a raw pullback bilinear field of class `C^n`
-at the same point. No immersion or infinitely smooth map is assumed. -/
 theorem contMDiffAt_localPullInner_of_contMDiffAt
     (g : SmoothRiemannianMetric J N) {f : M → N} {x : M} {n : ℕ}
     (hf : ContMDiffAt I J (n + 1) f x) :
@@ -130,11 +139,11 @@ private theorem contMDiffAt_tensor02_of_bilinear {n : ℕ} {x : M}
             (fun y : M => Tensor0SSpace 2 I y))) x := by
   let L₁ := (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap
   let L₂ := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap
-  have hcoeff := (contMDiffAt_section (F := E →L[ℝ] E →L[ℝ] ℝ)
+  have hcoeff := (contMDiffAt_section_iff (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x).mp hA
   have hcurried := (contMDiffAt_const (c := L₁)).clm_comp hcoeff
   have hconverted := L₂.contMDiffAt.comp x hcurried
-  apply (contMDiffAt_section (F := Tensor0SModel 2 ℝ E)
+  apply (contMDiffAt_section_iff (F := Tensor0SModel 2 ℝ E)
     (E := fun y : M => Tensor0SSpace 2 I y) x).mpr
   apply hconverted.congr_of_eventuallyEq
   filter_upwards [(trivializationAt E (TangentSpace I) x).open_baseSet.mem_nhds
@@ -142,9 +151,6 @@ private theorem contMDiffAt_tensor02_of_bilinear {n : ℕ} {x : M}
   exact tensor02_trivialization_eq (A y) hy
 
 omit [FiniteDimensional ℝ F] in
-/-- The actual raw pullback error against a smooth reference metric has the
-finite regularity supplied by the original map. This is the tensor used in
-the finite cusp metric-error hypothesis. -/
 theorem contMDiffAt_localPullMetricError_of_contMDiffAt
     (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M)
     {f : M → N} {x : M} {n : ℕ} (hf : ContMDiffAt I J (n + 1) f x) :

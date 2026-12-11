@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Mathlib.Tactic.Abel
+public import Mathlib.Topology.MetricSpace.Contracting
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -31,7 +36,7 @@ theorem approximatesLinearOn_id_add {E : Type*} [NormedAddCommGroup E] [NormedSp
     exact key
   exact key'
 
-private theorem subsingleton_or_lt_inv_nnnorm_refl_symm {E : Type*} [NormedAddCommGroup E]
+theorem subsingleton_or_lt_inv_nnnorm_refl_symm {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {c : ℝ≥0} (hc : c < 1) :
     Subsingleton E ∨
       c < ‖(((ContinuousLinearEquiv.refl ℝ E).symm : E ≃L[ℝ] E) : E →L[ℝ] E)‖₊⁻¹ := by
@@ -39,7 +44,7 @@ private theorem subsingleton_or_lt_inv_nnnorm_refl_symm {E : Type*} [NormedAddCo
   · exact Or.inl inferInstance
   · refine Or.inr ?_
     rw [ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.coe_refl,
-      ContinuousLinearMap.nnnorm_id, inv_one]
+      ContinuousLinearMap.nnNorm_id, inv_one]
     exact hc
 
 def lipschitzPerturbationHomeomorph {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -101,7 +106,7 @@ theorem hasStrictFDerivAt_lipschitzPerturbationHomeomorph {E : Type*} [NormedAdd
     (hηn : ContDiff ℝ n η) (x : E) :
     HasStrictFDerivAt ⇑(lipschitzPerturbationHomeomorph η hη hc hbound)
       ((idAddEquiv (fderiv ℝ η x) ((hbound x).trans_lt hc) : E ≃L[ℝ] E) : E →L[ℝ] E) x :=
-  (contDiff_lipschitzPerturbationHomeomorph η hη hc hbound hηn).contDiffAt.hasStrictFDerivAt'
+  (contDiff_lipschitzPerturbationHomeomorph η hη hc hbound hηn).contDiffAt.hasStrictFDerivAt
     (hasFDerivAt_lipschitzPerturbationHomeomorph η hη hc hbound x) hn
 
 theorem contDiff_symm_lipschitzPerturbationHomeomorph {E : Type*} [NormedAddCommGroup E]
@@ -179,5 +184,55 @@ theorem exists_homeomorph_add_of_norm_fderiv_le {E : Type*} [NormedAddCommGroup 
       hasStrictFDerivAt_lipschitzPerturbationHomeomorph η hd hc hbound hr0 hη x⟩
   · exact ⟨image_lipschitzPerturbationHomeomorph η hd hc hbound hW,
       fun _ hx => symm_apply_lipschitzPerturbationHomeomorph_of_notMem η hd hc hbound hW hx⟩
+
+theorem homeomorph_id_add_of_lipschitzWith {E : Type*} [NormedAddCommGroup E]
+    [CompleteSpace E] {f : E → E} {k : NNReal} (hf : LipschitzWith k f) (hk : k < 1) :
+    ∃ e : E ≃ₜ E, (⇑e = fun x => x + f x) ∧
+      LipschitzWith ⟨1 / (1 - (k : ℝ)),
+        div_nonneg zero_le_one (sub_nonneg.mpr (by exact_mod_cast hk.le))⟩ e.symm := by
+  have hcon : ∀ y : E, ContractingWith k (fun x => y - f x) := by
+    intro y
+    refine ⟨hk, LipschitzWith.of_dist_le_mul fun x z => ?_⟩
+    have heq : (y - f x) - (y - f z) = -(f x - f z) := by abel
+    rw [dist_eq_norm, heq, norm_neg]
+    simpa only [dist_eq_norm] using hf.dist_le_mul x z
+  have hbij : Function.Bijective (fun x => x + f x) := by
+    constructor
+    · intro x y hxy
+      change x + f x = y + f y at hxy
+      apply (hcon (x + f x)).fixedPoint_unique'
+      · change x + f x - f x = x
+        abel
+      · change x + f x - f y = y
+        rw [hxy]
+        abel
+    · intro y
+      let x := ContractingWith.fixedPoint (fun z => y - f z) (hcon y)
+      refine ⟨x, ?_⟩
+      exact eq_sub_iff_add_eq.mp (hcon y).fixedPoint_isFixedPt.symm
+  let g := Equiv.ofBijective (fun x => x + f x) hbij
+  have hkpos : (0 : ℝ) < 1 - k := sub_pos.mpr hk
+  have hginv : LipschitzWith (⟨1 / (1 - k), by positivity⟩ : NNReal) g.symm := by
+    apply LipschitzWith.of_dist_le_mul
+    intro y z
+    have hy : g.symm y + f (g.symm y) = y := g.apply_symm_apply y
+    have hz : g.symm z + f (g.symm z) = z := g.apply_symm_apply z
+    have heq : g.symm y - g.symm z = (y - z) - (f (g.symm y) - f (g.symm z)) := by
+      calc g.symm y - g.symm z =
+          ((g.symm y + f (g.symm y)) - (g.symm z + f (g.symm z))) -
+            (f (g.symm y) - f (g.symm z)) := by abel
+        _ = (y - z) - (f (g.symm y) - f (g.symm z)) := by rw [hy, hz]
+    have htriangle := norm_sub_le (y - z) (f (g.symm y) - f (g.symm z))
+    rw [← heq] at htriangle
+    have hfbound := hf.dist_le_mul (g.symm y) (g.symm z)
+    simp only [dist_eq_norm] at hfbound ⊢
+    change ‖g.symm y - g.symm z‖ ≤ 1 / (1 - (k : ℝ)) * ‖y - z‖
+    calc ‖g.symm y - g.symm z‖ ≤ ‖y - z‖ / (1 - k) := (le_div_iff₀ hkpos).mpr (by nlinarith)
+      _ = 1 / (1 - (k : ℝ)) * ‖y - z‖ := by ring
+  let e : E ≃ₜ E :=
+    { toEquiv := g
+      continuous_toFun := continuous_id.add hf.continuous
+      continuous_invFun := hginv.continuous }
+  exact ⟨e, rfl, hginv⟩
 
 end DifferentialGeometry.Analysis

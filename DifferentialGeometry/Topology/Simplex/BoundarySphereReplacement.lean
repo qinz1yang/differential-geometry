@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.Sphere
-import DifferentialGeometry.Topology.Simplex.BoundaryHomotopy
-import DifferentialGeometry.Topology.Simplex.VertexContraction
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryHomotopy
+public import DifferentialGeometry.Topology.Simplex.Sphere
+public import DifferentialGeometry.Topology.Simplex.VertexContraction
+
+public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
-import Mathlib.GroupTheory.Index
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.Homotopy.Lifting
+module
+
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+
+public section
 
 noncomputable section
 
@@ -48,34 +52,36 @@ theorem exists_unique_lift_of_isPLBall (hp : IsCoveringMap p)
 
 theorem injective_fundamentalGroup_map (hp : IsCoveringMap p) (e : X') :
     Function.Injective (FundamentalGroup.map ⟨p, hp.continuous⟩ e) := by
-  exact hp.injective_path_homotopic_map e e
+  intro a b hab
+  apply CategoryTheory.End.ext
+  exact hp.injective_path_homotopic_map e e (congrArg CategoryTheory.End.asHom hab)
 
 theorem fundamentalGroup_stabilizer_eq_range (hp : IsCoveringMap p) (e : X') :
     @MulAction.stabilizer (FundamentalGroup X (p e)) (p ⁻¹' {p e}) inferInstance
         (hp.fundamentalGroupMulAction (p e)) (⟨e, rfl⟩ : p ⁻¹' {p e}) =
       (FundamentalGroup.map ⟨p, hp.continuous⟩ e).range := by
   ext γ
-  change hp.monodromy γ (⟨e, rfl⟩ : p ⁻¹' {p e}) = ⟨e, rfl⟩ ↔ _
+  change hp.monodromy γ.toPath (⟨e, rfl⟩ : p ⁻¹' {p e}) = ⟨e, rfl⟩ ↔ _
   constructor
   · intro h
-    refine ⟨(hp.liftPathQuotient γ (⟨e, rfl⟩ : p ⁻¹' {p e})).cast
-      rfl congr($h.symm), ?_⟩
+    refine ⟨FundamentalGroup.fromPath ((hp.liftPathQuotient γ.toPath
+      (⟨e, rfl⟩ : p ⁻¹' {p e})).cast rfl congr($h.symm)), ?_⟩
+    apply CategoryTheory.End.ext
     change
-      (((hp.liftPathQuotient γ (⟨e, rfl⟩ : p ⁻¹' {p e})).cast
-        rfl congr($h.symm)).map ⟨p, hp.continuous⟩) = γ
+      (((hp.liftPathQuotient γ.toPath (⟨e, rfl⟩ : p ⁻¹' {p e})).cast
+        rfl congr($h.symm)).map ⟨p, hp.continuous⟩) = γ.toPath
     rw [Path.Homotopic.Quotient.map_cast, hp.map_liftPathQuotient]
     exact eq_of_heq ((Path.Homotopic.Quotient.cast_heq _ _).trans
       (Path.Homotopic.Quotient.cast_heq _ _))
   · rintro ⟨Γ, hΓ⟩
     apply hp.monodromy_eq_of_map_eq (FundamentalGroup.toPath Γ)
-    have hmap : (FundamentalGroup.toPath Γ).map ⟨p, hp.continuous⟩ = γ := by
-      rw [← FundamentalGroup.map_apply]
-      exact hΓ
+    have hmap : (FundamentalGroup.toPath Γ).map ⟨p, hp.continuous⟩ = γ.toPath :=
+      congrArg CategoryTheory.End.asHom hΓ
     simpa only [Path.Homotopic.Quotient.cast_rfl_rfl] using hmap
 
 theorem monodromy_eq_iff_mem_range (hp : IsCoveringMap p) (e : X')
     (γ : FundamentalGroup X (p e)) :
-    hp.monodromy γ (⟨e, rfl⟩ : p ⁻¹' {p e}) = ⟨e, rfl⟩ ↔
+    hp.monodromy γ.toPath (⟨e, rfl⟩ : p ⁻¹' {p e}) = ⟨e, rfl⟩ ↔
       γ ∈ (FundamentalGroup.map ⟨p, hp.continuous⟩ e).range := by
   rw [← hp.fundamentalGroup_stabilizer_eq_range e]
   rfl
@@ -103,9 +109,9 @@ theorem fundamentalGroupMulAction_isPretransitive [PathConnectedSpace X']
   let Γ : Path.Homotopic.Quotient (e₀ : X') e₁ :=
     .mk (PathConnectedSpace.somePath (e₀ : X') e₁)
   let γ : FundamentalGroup X x :=
-    (Γ.map ⟨p, hp.continuous⟩).cast e₀.2.symm e₁.2.symm
+    FundamentalGroup.fromPath ((Γ.map ⟨p, hp.continuous⟩).cast e₀.2.symm e₁.2.symm)
   refine ⟨γ, ?_⟩
-  change hp.monodromy γ e₀ = e₁
+  change hp.monodromy γ.toPath e₀ = e₁
   apply hp.monodromy_eq_of_map_eq Γ
   change Γ.map ⟨p, hp.continuous⟩ =
     ((Γ.map ⟨p, hp.continuous⟩).cast e₀.2.symm e₁.2.symm).cast e₀.2 e₁.2

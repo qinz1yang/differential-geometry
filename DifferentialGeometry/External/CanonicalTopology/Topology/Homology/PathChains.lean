@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
+
+@[expose] public section
 
 /-! # The original paths as actual integral singular chains -/
 

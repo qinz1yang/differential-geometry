@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.SmoothingHomeomorph
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.SmoothingHomeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -108,20 +112,6 @@ theorem contDiffOn_symm_trans_self {E X : Type*} [NormedAddCommGroup E] [NormedS
   have hy1' : y ∈ θ.target := hy1
   exact θ.right_inv hy1'
 
-theorem trans_homeomorph_source {E X : Type*} [NormedAddCommGroup E]
-    [TopologicalSpace X] (p : OpenPartialHomeomorph X E) (g : E ≃ₜ E) :
-    (p.trans g.toOpenPartialHomeomorph).source = p.source := by
-  rw [OpenPartialHomeomorph.trans_source]
-  exact inter_eq_left.mpr fun _ _ => trivial
-
-theorem trans_homeomorph_target {E X : Type*} [NormedAddCommGroup E]
-    [TopologicalSpace X] (p : OpenPartialHomeomorph X E) (g : E ≃ₜ E)
-    (hg : g '' p.target = p.target) :
-    (p.trans g.toOpenPartialHomeomorph).target = p.target := by
-  rw [OpenPartialHomeomorph.trans_target]
-  change univ ∩ ⇑g.symm ⁻¹' p.target = p.target
-  rw [univ_inter, Homeomorph.preimage_symm, hg]
-
 def SmoothingGood {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace X]
     (φ : ℕ → OpenPartialHomeomorph X E) (r n : ℕ) (G : ℕ → E ≃ₜ E) : Prop :=
   (∀ j, j < n → ContDiff ℝ r (G j) ∧ ContDiff ℝ r (G j).symm) ∧
@@ -136,7 +126,7 @@ def smoothingStepCharts {E X : Type*} [NormedAddCommGroup E]
     (j : Fin n) : OpenPartialHomeomorph E E :=
   (φ n).symm.trans ((φ j).trans (G j).toOpenPartialHomeomorph)
 
-private def SmoothingStepSpec {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*}
+def SmoothingStepSpec {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*}
     (r : ℕ) (χ : ι → OpenPartialHomeomorph E E) (g : E ≃ₜ E) : Prop :=
   (ContDiff ℝ r g ∧ ContDiff ℝ r g.symm) ∧
     (∀ x, x ∉ ⋃ a, (χ a).source → g x = x ∧ g.symm x = x) ∧
@@ -191,7 +181,7 @@ theorem smoothingStepCharts_transition {E X : Type*} [NormedAddCommGroup E] [Nor
   contDiffOn_symm_trans_symm_trans (φ n) ((φ a).trans (G a).toOpenPartialHomeomorph)
     ((φ b).trans (G b).toOpenPartialHomeomorph) (hG.2 a b a.isLt b.isLt)
 
-private theorem exists_smoothingStep {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem exists_smoothingStep {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {X : Type*} [TopologicalSpace X] {r : ℕ} (hr : 1 ≤ r)
     (φ : ℕ → OpenPartialHomeomorph X E)
     (hφ : ∀ i j, ContDiffOn ℝ r ((φ i).symm.trans (φ j)) ((φ i).symm.trans (φ j)).source)
@@ -334,7 +324,13 @@ theorem exists_smoothing_homeomorphs_of_contDiff_atlas
       fun x hx => (hfix k x hx).1
   refine ⟨smoothingSeq hr φ hφ, hreg, fun k x hx => (hfix k x hx).1,
     fun k x hx => (hfix k x hx).2, himg,
-    fun k => ⟨trans_homeomorph_source (φ k) _, trans_homeomorph_target (φ k) _ (himg k)⟩,
+    fun k => ⟨by
+      rw [OpenPartialHomeomorph.trans_source]
+      exact inter_eq_left.mpr fun _ _ => trivial,
+    by
+      rw [OpenPartialHomeomorph.trans_target]
+      change univ ∩ ⇑(smoothingSeq hr φ hφ k).symm ⁻¹' (φ k).target = (φ k).target
+      rw [univ_inter, Homeomorph.preimage_symm, himg k]⟩,
     fun i j => (hgood (max i j + 1)).2 i j (Nat.lt_succ_of_le (le_max_left i j))
       (Nat.lt_succ_of_le (le_max_right i j)),
     fun i j => ⟨contDiffOn_symm_trans_trans_homeomorph (φ i) (φ j) _ (hφ i j) (hreg j).1,
@@ -366,7 +362,13 @@ theorem exists_smoothCompatibleAtlas_of_homeomorphs {E : Type*} [NormedAddCommGr
       fun x hx => (hfix i x hx).1
   exact ⟨⟨fun i => (φ i).trans (g i).toOpenPartialHomeomorph,
       fun x => (hcover x).imp fun _ hi => ⟨hi, trivial⟩, htr⟩,
-    fun i => ⟨trans_homeomorph_source (φ i) (g i), trans_homeomorph_target (φ i) (g i) (himg i)⟩,
+    fun i => ⟨by
+      rw [OpenPartialHomeomorph.trans_source]
+      exact inter_eq_left.mpr fun _ _ => trivial,
+    by
+      rw [OpenPartialHomeomorph.trans_target]
+      change univ ∩ ⇑(g i).symm ⁻¹' (φ i).target = (φ i).target
+      rw [univ_inter, Homeomorph.preimage_symm, himg i]⟩,
     fun i j => ⟨contDiffOn_symm_trans_trans_homeomorph (φ i) (φ j) (g j) (hφ i j) (hreg j).1,
       contDiffOn_trans_homeomorph_symm_trans (φ j) (φ i) (g j) (hφ j i) (hreg j).2⟩,
     g, fun _ => rfl, hreg, hfix, hdet⟩

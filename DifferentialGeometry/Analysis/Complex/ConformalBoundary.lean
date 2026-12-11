@@ -1,11 +1,16 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+
+public section
+
+section
 open Set Filter
 open scoped Topology ContDiff
 

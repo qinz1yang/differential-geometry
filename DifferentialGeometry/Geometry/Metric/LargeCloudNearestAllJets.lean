@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestSubmersion
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionAllJets
+module
 
-/-! Uniform all-order jets attached to the unchanged cloud, target, charts and nearest map. -/
+public import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionAllJets
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestSubmersion
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 def nearestAmbientExtension {H : Type*} [TopologicalSpace H] [Zero H]
@@ -166,4 +169,4 @@ theorem exists_uniform_large_cloud_nearest_all_jets
     (fun t ht => ((hg x).2.1 t (hsmallLarge ht)).2) hsheet hnear
   exact hjets j z hz
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

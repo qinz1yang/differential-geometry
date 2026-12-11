@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalClassificationReduction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalToleranceMonotone
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalKappaConstant.Defs
+public import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,31 +14,30 @@ open scoped Manifold ContDiff ENNReal Topology
 
 universe u
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+  PointedFlowData.t2TangentBundle DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 def windowedCanonicalPullback : Prop :=
   ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
     ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
       ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-          (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-          IsSolutionOn S → ∀ (x : M) (t : ℝ),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+          (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+          IsSolutionOn S D → ∀ (x : M) (t : ℝ),
           Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-          WindowedModelWitness delta kappa S x t →
-            Nonempty (CanonicalWitness S eps C1 C2 x t)
+          WindowedModelWitness delta kappa S D x t →
+            Nonempty (CanonicalWitness S D eps C1 C2 x t)
 
 theorem kappaUniformCanonicalClassification_of_windowedCanonicalPullback
     (hpullback : windowedCanonicalPullback.{u}) :
@@ -54,12 +60,12 @@ theorem kappaUniformCanonicalClassification_iff_scaled_tolerance {c : ℝ}
         ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
           ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
             ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-              [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-              (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-              IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+              [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+              (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+              IsSolutionOn S D → ∀ (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x : M) (t : ℝ),
               Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-              OrientedWitness S o delta kappa x t →
-                Nonempty (CanonicalWitness S (c * eps) C1 C2 x t)) := by
+              OrientedWitness S D o delta kappa x t →
+                Nonempty (CanonicalWitness S D (c * eps) C1 C2 x t)) := by
   constructor
   · intro hclass eps heps heps44
     have hpos : 0 < min eps (2 * (c * eps)) := lt_min heps (by positivity)
@@ -91,12 +97,12 @@ theorem kappaUniformCanonicalClassification_iff_lt_two_elevenths :
         ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
           ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
             ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-              [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-              (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-              IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+              [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+              (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+              IsSolutionOn S D → ∀ (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x : M) (t : ℝ),
               Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-              OrientedWitness S o delta kappa x t →
-                Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) := by
+              OrientedWitness S D o delta kappa x t →
+                Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) := by
   constructor
   · intro hclass eps heps heps11
     have hpos : 0 < min eps (1 / 44) := lt_min heps (by norm_num)
@@ -114,42 +120,42 @@ theorem kappaUniformCanonicalClassification_iff_lt_two_elevenths :
 theorem halfWindow_transfer_of_transfer {eps C1 C2 kappa : ℝ}
     (htransfer : ∀ (delta : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness delta kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) :
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness delta kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) :
     ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t) :=
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t) :=
   fun M _ _ _ _ _ D S hS x t hreg W hw => htransfer (1 / 2) M D S hS x t hreg W hw
 
 theorem kappaUniformCanonicalClassification_of_ancientModelClassification_halfWindow
     (hgap : ∀ (kappa : ℝ), 0 < kappa →
-      ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-        IsAncientKappaSolution (I := I3) kappa P →
-          IsShrinkingSphericalSpaceFormFlow (I := I3) P ∨
-            IsAncientKappaSolution (I := I3) universalKappaConstant P)
+      ∀ P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
+        IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa P →
+          IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P ∨
+            IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant P)
     (hclass : ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 44 →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-        ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-          (IsShrinkingSphericalSpaceFormFlow (I := I3) P ∨
-            IsAncientKappaSolution (I := I3) universalKappaConstant P) →
-          PointedFlowScalarAtBase (I := I3) P 1 →
-            Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0))
+        ∀ P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
+          (IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P ∨
+            IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant P) →
+          PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P 1 →
+            Nonempty (CanonicalWitness P.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval (eps / 2) C1 C2 P.basepoint 0))
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) :
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) :
     kappaUniformCanonicalClassification.{u} := by
   intro eps heps heps44
   obtain ⟨C1, C2, hC1, hC2, hmain⟩ := hclass eps heps heps44
@@ -161,37 +167,37 @@ theorem kappaUniformCanonicalClassification_of_ancientModelClassification_halfWi
 
 theorem buffered_canonical_pullback_of_ancientModelClassification_halfWindow
     (hgap : ∀ (kappa : ℝ), 0 < kappa →
-      ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-        IsAncientKappaSolution (I := I3) kappa P →
-          IsShrinkingSphericalSpaceFormFlow (I := I3) P ∨
-            IsAncientKappaSolution (I := I3) universalKappaConstant P)
+      ∀ P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
+        IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) kappa P →
+          IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P ∨
+            IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant P)
     (hclass : ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 44 →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧
-        ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-          (IsShrinkingSphericalSpaceFormFlow (I := I3) P ∨
-            IsAncientKappaSolution (I := I3) universalKappaConstant P) →
-          PointedFlowScalarAtBase (I := I3) P 1 →
-            Nonempty (CanonicalWitness P.S (eps / 2) C1 C2 P.basepoint 0))
+        ∀ P : PointedFlowData.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Geometry.Neck.ancientTimeInterval,
+          (IsShrinkingSphericalSpaceFormFlow (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P ∨
+            IsAncientKappaSolution (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) universalKappaConstant P) →
+          PointedFlowScalarAtBase (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) P 1 →
+            Nonempty (CanonicalWitness P.S DifferentialGeometry.Geometry.Neck.ancientTimeInterval (eps / 2) C1 C2 P.basepoint 0))
     (htransfer : ∀ (eps C1 C2 kappa : ℝ)
       (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-      [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-      (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-      IsSolutionOn S → ∀ (x : M) (t : ℝ),
-      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S x t),
-      Nonempty (CanonicalWitness W.model.S (eps / 2) C1 C2 W.model.basepoint 0) →
-        Nonempty (CanonicalWitness S (eps / 2) C1 C2 x t)) :
+      [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+      (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+      IsSolutionOn S D → ∀ (x : M) (t : ℝ),
+      Set.Ioo (t - ((1 / 2) * S.scalar t x)⁻¹) t ⊆ D.regular → ∀ (W : WindowedModelWitness (1 / 2) kappa S D x t),
+      Nonempty (CanonicalWitness W.model.S (DifferentialGeometry.Geometry.Neck.ancientTimeInterval) (eps / 2) C1 C2 W.model.basepoint 0) →
+        Nonempty (CanonicalWitness S D (eps / 2) C1 C2 x t)) :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
         ∃ delta : ℝ, 0 < delta ∧ delta < 1 ∧
           ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-            [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-            (D : RealTimeInterval) (S : SolutionOn (I := I3) (M := M) D),
-            IsSolutionOn S → ∀ (o : TangentOrientationSection M) (x : M) (t : ℝ),
+            [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+            (D : Analysis.TimeInterval.RealTimeInterval) (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (M := M)),
+            IsSolutionOn S D → ∀ (o : DifferentialGeometry.Topology.Manifold.Background.TangentOrientationSection M) (x : M) (t : ℝ),
             Set.Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
-            OrientedWitness S o delta kappa x t →
-              Nonempty (CanonicalWitness S eps C1 C2 x t) :=
+            OrientedWitness S D o delta kappa x t →
+              Nonempty (CanonicalWitness S D eps C1 C2 x t) :=
   buffered_canonical_pullback_of_classification
     (kappaUniformCanonicalClassification_of_ancientModelClassification_halfWindow
       hgap hclass htransfer)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

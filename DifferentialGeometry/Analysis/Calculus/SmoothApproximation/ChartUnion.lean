@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.CompactSmoothChart
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+public import DifferentialGeometry.Topology.Manifold.PartitionOfUnity.CompactSmoothChart
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ theorem mem_chartUnionOpens {E : Type*} [TopologicalSpace E] {ι : Type*}
   change x ∈ ⋃ a, (χ a).source ↔ ∃ a, x ∈ (χ a).source
   exact Set.mem_iUnion
 
-private theorem chartUnion_mem_source {E : Type*} [TopologicalSpace E] {ι : Type*}
+theorem chartUnion_mem_source {E : Type*} [TopologicalSpace E] {ι : Type*}
     (χ : ι → OpenPartialHomeomorph E E) (hne : Nonempty (chartUnionOpens χ))
     (z : chartUnionOpens χ) : ∃ a, z ∈ ((χ a).subtypeRestr hne).source := by
   obtain ⟨a, ha⟩ := mem_chartUnionOpens.mp z.2
@@ -40,15 +44,6 @@ private theorem chartUnion_target {E : Type*} [TopologicalSpace E] {ι : Type*}
   rw [OpenPartialHomeomorph.subtypeRestr_def, OpenPartialHomeomorph.trans_target,
     TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
   exact ⟨hy, mem_chartUnionOpens.mpr ⟨b, (χ b).map_target hy⟩⟩
-
-theorem chartUnion_symm_apply {E : Type*} [TopologicalSpace E] {ι : Type*}
-    (χ : ι → OpenPartialHomeomorph E E) (hne : Nonempty (chartUnionOpens χ)) {b : ι} {y : E}
-    (hy : y ∈ (χ b).target) :
-    (((χ b).subtypeRestr hne).symm y : E) = (χ b).symm y := by
-  have hy' : y ∈ ((χ b).subtypeRestr hne).target := by
-    rw [chartUnion_target χ hne b]
-    exact hy
-  exact (χ b).subtypeRestr_symm_apply hne hy'
 
 @[instance_reducible]
 def chartUnionChartedSpace {E : Type*} [NormedAddCommGroup E] {ι : Type*}
@@ -145,7 +140,7 @@ theorem exists_chartUnion_partition {E : Type u} [NormedAddCommGroup E] [NormedS
   have : LocallyCompactSpace (chartUnionOpens χ) :=
     (chartUnionOpens χ).isOpen.locallyCompactSpace
   obtain ⟨κ, hκ, c, U, ρ, hUo, hUlf, _, hUsub, hρ, hρc⟩ :=
-    exists_countable_compact_smooth_chart_partition 𝓘(ℝ, E) (M := chartUnionOpens χ)
+    DifferentialGeometry.Topology.Manifold.PartitionOfUnity.exists_countable_compact_smooth_chart_partition 𝓘(ℝ, E) (M := chartUnionOpens χ)
       (fun _ => univ) (fun _ => univ_mem)
   refine ⟨κ, hκ, fun i => (chartUnion_mem_source χ hne (c i)).choose, U, ρ, hUo, hUlf, hρ,
     hρc, fun i z hz => ?_⟩

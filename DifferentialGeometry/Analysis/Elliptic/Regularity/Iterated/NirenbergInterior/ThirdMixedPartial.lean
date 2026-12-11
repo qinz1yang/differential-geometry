@@ -1,10 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThreeSmooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThreeSmooth
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -12,29 +11,21 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace ChosenThirdMixedPartialChartPushed
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientH1LipschitzBound
-open DifferentialGeometry.Analysis.Laplacian.H1ComplWeakPartialLimit
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedMemWkpThreeSmooth
-open DifferentialGeometry.Analysis.Laplacian.DifferentiatedCrossTermIBP
-open DifferentialGeometry.Analysis.Sobolev.Chart
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThreeSmooth
+open DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -69,7 +60,7 @@ theorem chosenSecondPartialChartPushedU_memW1p_two_of_laplacianDomainPow_two
       (d := Module.finrank ℝ E) 3 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
         (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h :
+        ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α) :=
@@ -81,7 +72,7 @@ theorem chosenSecondPartialChartPushedU_memW1p_two_of_laplacianDomainPow_two
         (d := Module.finrank ℝ E) 2 i
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
           (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+          ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α))
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -94,7 +85,7 @@ theorem chosenSecondPartialChartPushedU_memW1p_two_of_laplacianDomainPow_two
           (d := Module.finrank ℝ E) 2 i
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
             (I := I) (M := M) (chartAtlasPOU I M) α
-            ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+            ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α))
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -109,7 +100,7 @@ theorem chosenSecondPartialChartPushedU_memW1p_two_of_laplacianDomainPow_two
             (d := Module.finrank ℝ E) 2 i
             (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
               (I := I) (M := M) (chartAtlasPOU I M) α
-              ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
+              ((LaplacianDomain.H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
             (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
               (I := I) (M := M) α))
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -698,9 +689,9 @@ theorem cross_derivative_term_ibp_second_order
   rw [hLHS_neg]
   exact h_distribute
 
-end ChosenThirdMixedPartialChartPushed
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior
 
 end

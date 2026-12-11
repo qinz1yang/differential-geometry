@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.UniformFirstDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
+
+@[expose] public section
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
@@ -16,13 +21,10 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.Perturbation
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,7 +49,7 @@ structure HasUniformZeroOrderNonlinearityBound
         ‖smoothCcToTensorHs (I := I) (M := M) g
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
           gFibreOpBound (I := I) (M := M) g
-            (ccTensorBilinSymm (I := I) g T) δ)
+            (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ)
       (_hcore : Continuous
         (deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ hreal)),
       ‖deTurckRemainderOnLowerState (I := I) (M := M) g gBase hR hδ hreal
@@ -71,14 +73,16 @@ theorem has_uniform_zero_order_nonlinearity_bound
       MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g gBase Λ →
       ∀ j : ℕ, j ≤ 1 → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g 0 2 j
-            (deTurckRHSSection (I := I) gBase g)).toSection x) ≤ Ksup ^ 2) :
+          ((CovariantGradient.iteratedCovGrad (I := I) g 0 2 j
+            (DeTurckRicci.RHS.deTurckRHSSection (I := I) gBase g)).toSection x) ≤ Ksup ^ 2) :
     HasUniformZeroOrderNonlinearityBound (I := I) (M := M) gBase Λ
       (zeroOrderNonlinearityParameters (I := I) (M := M) gBase Λ Ksup) := by
   refine ⟨?_, ?_⟩
-  · exact nZeroC_nonneg hKsup Λ
+  · change 0 ≤ zeroStateRemainderBound Ksup Λ
       ((riemannianVolumeMeasure (I := I) (M := M) gBase).real Set.univ)
       (Module.finrank ℝ E)
+    unfold zeroStateRemainderBound
+    positivity
   · intro g hEq hjet R δ hR hδ hreal hcore
     have hcomp : ∀ (x : M) (v : TangentSpace I x),
         Λ⁻¹ * gBase.inner x v v ≤ g.inner x v v ∧
@@ -94,7 +98,7 @@ theorem exists_uniform_zero_order_nonlinearity_parameters
     ∃ Z : ZeroOrderNonlinearityParameters,
       HasUniformZeroOrderNonlinearityBound (I := I) (M := M) gBase Λ Z := by
   obtain ⟨Ksup, hKsup, hsup⟩ :=
-    uniformKsupLeOne (I := I) (M := M) gBase hΛ
+    DeTurckRicci.RHS.uniformKsupLeOne (I := I) (M := M) gBase hΛ
   exact ⟨zeroOrderNonlinearityParameters (I := I) (M := M) gBase Λ Ksup,
     has_uniform_zero_order_nonlinearity_bound (I := I) (M := M) gBase hKsup hsup⟩
 
@@ -110,18 +114,18 @@ theorem zero_order_nonlinearity_bound_of_uniform_parameters
     (hreal : ∀ T : SmoothCcTensor g 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
+          (Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev.ccTensorBilinSymm (I := I) g T) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ
-      (lowRegularityMetricRealization (I := I) (M := M) g
+      (Bounds.lowRegularityMetricRealization (I := I) (M := M) g
         (Ctop := Ctop) (B1 := B1) (ρ := ρ) hP.le hreal))) :
-    ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase hδ hCtop hB1 hρ hP hreal
+    ‖Bounds.boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase hδ hCtop hB1 hρ hP hreal
       ⟨0, zero_mem_lowerState (I := I) (M := M) g 1
-        (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le⟩‖ ≤ Z.zeroBd := by
-  simpa only [boundedDeTurckRemainderOnLowerState] using hZ.zero g hEq hjet
-    (lowRegularityStateRadius_pos hCtop hB1 hρ hP) hδ
-    (lowRegularityMetricRealization (I := I) (M := M) g
+        (Bounds.lowRegularityStateRadius_pos hCtop hB1 hρ hP).le⟩‖ ≤ Z.zeroBd := by
+  simpa only [Bounds.boundedDeTurckRemainderOnLowerState] using hZ.zero g hEq hjet
+    (Bounds.lowRegularityStateRadius_pos hCtop hB1 hρ hP) hδ
+    (Bounds.lowRegularityMetricRealization (I := I) (M := M) g
       (Ctop := Ctop) (B1 := B1) (ρ := ρ) hP.le hreal) hcore
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder
 
 end

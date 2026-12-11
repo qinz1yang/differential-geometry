@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.VectorField.RelativePoincareHopfOne
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+module
+
+public import DifferentialGeometry.Topology.VectorField.RelativePoincareHopfOne
+
+public section
 
 set_option autoImplicit false
 noncomputable section

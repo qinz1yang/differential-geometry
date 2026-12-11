@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Variation
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+module
 
-/-!
-Actual smooth seed variations of incomplete geodesic flow construct Jacobi fields.
-The equation holds at each existing base-flow time, with no completeness or Jacobi input.
--/
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.FlowVariation
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,11 +15,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -38,70 +39,9 @@ theorem boundaryFlowJacobiAt (g : SmoothRiemannianMetric I N)
     (t₀ : ℝ) (ht₀ : (σ 0, t₀) ∈ g.geodesicFlowDomain) :
     IsJacobiAt g (fun t => boundaryFlowVariation g σ 0 t)
       (boundaryFlowJacobiField g σ) t₀ := by
-  let F := boundaryFlowVariation g σ
-  let D : Set (ℝ × ℝ) := {q | (σ q.1, q.2) ∈ g.geodesicFlowDomain}
-  have hphase : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) (I.tangent.prod 𝓘(ℝ)) ∞
-      (fun q : ℝ × ℝ => (σ q.1, q.2)) :=
-    (hσ.comp contMDiff_fst).prodMk contMDiff_snd
-  have hopen := g.isOpen_geodesicFlowDomain (r := ⊤) le_top
-  have hDopen : IsOpen D := hopen.preimage hphase.continuous
-  have hDzero : (0, t₀) ∈ D := ht₀
-  obtain ⟨φ, ψ, hφ, hψ, hφid, hψid, hrange⟩ :=
-    DifferentialGeometry.exists_contDiff_prodMap_range_subset (hDopen.mem_nhds hDzero)
-  let Fhat : ℝ → ℝ → N := fun s t => F (φ s) (ψ t)
-  have hψtime : ψ t₀ = t₀ := hψid.eq_of_nhds
-  have hphaseHat : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) (I.tangent.prod 𝓘(ℝ)) ∞
-      (fun q : ℝ × ℝ => (σ (φ q.1), ψ q.2)) :=
-    (hσ.comp (hφ.contMDiff.comp contMDiff_fst)).prodMk
-      (hψ.contMDiff.comp contMDiff_snd)
-  have hproj : ContMDiff I.tangent I ∞ (TotalSpace.proj : TangentBundle I N → N) :=
-    contMDiff_proj (TangentSpace I : N → Type _)
-  have hfoot := hproj.comp_contMDiffOn (g.contMDiffOn_geodesicFlow (r := ⊤) le_top)
-  have hFhat : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) I ∞
-      (fun q : ℝ × ℝ => Fhat q.1 q.2) := by
-    intro q
-    have hq : (σ (φ q.1), ψ q.2) ∈ g.geodesicFlowDomain := hrange ⟨q, rfl⟩
-    exact (hfoot.contMDiffAt (hopen.mem_nhds hq)).comp
-      (f := fun z : ℝ × ℝ => (σ (φ z.1), ψ z.2)) q hphaseHat.contMDiffAt
-  have hvariation : IsSmoothVariation Fhat := hFhat.of_le ENat.LEInfty.out
-  have hzero : ∀ s : ℝ, covDerivAlong g (fun t => Fhat s t)
-      (fun t => mfderiv 𝓘(ℝ) I (fun u => Fhat s u) t 1) t₀ = 0 := by
-    intro s
-    have hdom : (σ (φ s), t₀) ∈ g.geodesicFlowDomain := by
-      have hd : (σ (φ s), ψ t₀) ∈ g.geodesicFlowDomain := hrange ⟨(s, t₀), rfl⟩
-      rwa [hψtime] at hd
-    have hnative : HasGeodesicEquationAt g
-        (fun t => (g.geodesicFlow (σ (φ s)) t).proj) t₀ := by
-      let z := σ (φ s)
-      have hi := Bundle.ContMDiffRiemannianMetric.isGeodesicOnWithInitial_geodesicFlow
-        g z.proj z.snd
-      exact (hi.isGeodesicAt
-        (isOpen_maximalIntegralCurveInterval.mem_nhds hdom)).hasGeodesicEquationAt
-    have hev : (fun t => Fhat s t) =ᶠ[𝓝 t₀]
-        (fun t => (g.geodesicFlow (σ (φ s)) t).proj) := by
-      filter_upwards [hψid] with t ht
-      simp only [Fhat, F, boundaryFlowVariation, ht, id_eq]
-    have hgeo := HasGeodesicEquationAt.congr_of_eventuallyEq_at
-      hev.eq_of_nhds hev hnative
-    have hslice : ContMDiffAt 𝓘(ℝ) I 2 (fun t => Fhat s t) t₀ :=
-      (hFhat.comp (contMDiff_const.prodMk contMDiff_id)).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g _ t₀ hslice hgeo
-  have hjac := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
-    g Fhat hvariation t₀ hzero
-  have hfield : (fun t => (⟨Fhat 0 t,
-      mfderiv 𝓘(ℝ) I (fun s => Fhat s t) 0 1⟩ : TangentBundle I N)) =ᶠ[𝓝 t₀]
-      (fun t => (⟨F 0 t, boundaryFlowJacobiField g σ t⟩ : TangentBundle I N)) := by
-    filter_upwards [hψid] with t ht
-    have hspatial : (fun s => Fhat s t) =ᶠ[𝓝 (0 : ℝ)] (fun s => F s t) := by
-      filter_upwards [hφid] with s hs
-      simp only [Fhat, hs, ht, id_eq]
-    have hder : mfderiv 𝓘(ℝ) I (fun s => Fhat s t) 0 =
-        mfderiv 𝓘(ℝ) I (fun s => F s t) 0 := hspatial.mfderiv_eq
-    have happ := congrArg (fun A : ℝ →L[ℝ] E => A 1) hder
-    apply TotalSpace.ext
-    · exact hspatial.eq_of_nhds
-    · exact heq_of_eq happ
-  exact hjac.congr_of_eventuallyEq hfield
+  change IsJacobiAt g (fun t => (g.geodesicFlow (σ 0) t).proj)
+    (fun t => mfderiv 𝓘(ℝ) I (fun s => (g.geodesicFlow (σ s) t).proj) 0 1) t₀
+  exact isJacobiAt_geodesicFlowVariation g σ hσ t₀ ht₀
 
 theorem boundaryFlowJacobi_fiber (g : SmoothRiemannianMetric I N) (p : N)
     (u w : TangentSpace I p) (t₀ : ℝ)
@@ -133,4 +73,93 @@ theorem boundaryFlowJacobi_fiber_zero (g : SmoothRiemannianMetric I N) (p : N)
     rfl
   exact hvalue.trans hconstant
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Connection
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem boundary_normal_hessian
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (u a : E → ℝ)
+    (ν : ∀ x : E, TangentSpace 𝓘(ℝ, E) x) (p : E)
+    (hu : ContDiff ℝ ∞ u) (ha : ContDiff ℝ ∞ a)
+    (hν : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
+      (fun x => (⟨x, ν x⟩ : TangentBundle 𝓘(ℝ, E) E)) p)
+    (hdual : ∀ᶠ x in 𝓝 p, mvfderiv 𝓘(ℝ, E) u x = (-a x) • metricFlat g ν x)
+    (v w : E) :
+    abstractHessian g u p v w =
+      -mvfderiv 𝓘(ℝ, E) a p v * g.inner p (ν p) w -
+        a p * g.inner p (leviCivitaConnection g ν p v) w := by
+  let D := cotangentCov (leviCivitaConnection g)
+  have hdu : MDiffAtCotangent (mvfderiv 𝓘(ℝ, E) u) p :=
+    (cotangentCov_mvfderiv_smooth hu.contMDiff p).mdifferentiableAt (by simp)
+  have hflat : MDiffAtCotangent (metricFlat g ν) p := metricFlat_mdiff g hν
+  have hna : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) (fun x => -a x) p :=
+    ha.neg.contMDiff.mdifferentiableAt (by simp)
+  have hscaled : MDiffAtCotangent ((fun x => -a x) • metricFlat g ν) p :=
+    hna.smul_section hflat
+  have hcongr := D.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hdu hscaled
+    Filter.univ_mem hdual
+  have hD := D.isCovariantDerivativeOnUniv.leibniz hflat hna
+  have hda : mvfderiv 𝓘(ℝ, E) (fun x => -a x) p = -mvfderiv 𝓘(ℝ, E) a p :=
+    mvfderiv_neg
+  let vT : TangentSpace 𝓘(ℝ, E) p := v
+  let wT : TangentSpace 𝓘(ℝ, E) p := w
+  have hcalc := congrArg
+    (fun B : TangentSpace 𝓘(ℝ, E) p →L[ℝ] TangentSpace 𝓘(ℝ, E) p →L[ℝ] ℝ => B vT wT)
+    (hcongr.trans hD)
+  rw [hda] at hcalc
+  simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
+    neg_apply, smul_eq_mul, metricFlat_apply] at hcalc
+  have hduality := cotangentCov_metricDuality g hν vT wT
+  change D (metricFlat g ν) p vT wT = _ at hduality
+  rw [hduality] at hcalc
+  exact hcalc.trans (by dsimp only [vT, wT]; ring)
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem boundary_hessian_negative_of_normal_derivative
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) E) (u a : E → ℝ)
+    (ν : ∀ x : E, TangentSpace 𝓘(ℝ, E) x) (p : E)
+    (hu : ContDiff ℝ ∞ u) (ha : ContDiff ℝ ∞ a)
+    (hν : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
+      (fun x => (⟨x, ν x⟩ : TangentBundle 𝓘(ℝ, E) E)) p)
+    (hdual : ∀ᶠ x in 𝓝 p, mvfderiv 𝓘(ℝ, E) u x = (-a x) • metricFlat g ν x)
+    (hapos : 0 < a p)
+    (hII : ∀ v : E, fderiv ℝ u p v = 0 → v ≠ 0 →
+      0 < g.inner p (leviCivitaConnection g ν p v) v) :
+    ∀ v : E, fderiv ℝ u p v = 0 → v ≠ 0 → abstractHessian g u p v v < 0 := by
+  intro v htangent hv
+  have hmv : mvfderiv 𝓘(ℝ, E) u p v = fderiv ℝ u p v := by
+    unfold mvfderiv
+    rw [mfderiv_eq_fderiv]
+    rfl
+  have hpdual : mvfderiv 𝓘(ℝ, E) u p = (-a p) • metricFlat g ν p :=
+    Filter.Eventually.self_of_nhds
+      (p := fun x : E => mvfderiv 𝓘(ℝ, E) u x = (-a x) • metricFlat g ν x) (x := p) hdual
+  have hpair := congrArg (fun B : TangentSpace 𝓘(ℝ, E) p →L[ℝ] ℝ => B v) hpdual
+  have horth : g.inner p (ν p) v = 0 := by
+    change mvfderiv 𝓘(ℝ, E) u p v = -a p * g.inner p (ν p) v at hpair
+    rw [hmv, htangent] at hpair
+    exact (mul_eq_zero.mp hpair.symm).resolve_left (neg_ne_zero.mpr hapos.ne')
+  have hformula := boundary_normal_hessian g u a ν p hu ha hν hdual v v
+  rw [horth, mul_zero, zero_sub] at hformula
+  rw [hformula]
+  exact neg_neg_of_pos (mul_pos hapos (hII v htangent hv))
+
+end DifferentialGeometry.Geometry.Comparison.Volume
+end
+end

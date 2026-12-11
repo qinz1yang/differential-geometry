@@ -1,10 +1,25 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Operator.Divergence
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Bundle Curvature Connection
+open _root_.Bundle Curvature
 open scoped Manifold ContDiff
 
 noncomputable section
@@ -19,12 +34,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem divergence_metricCov_pullbackCross [T2Space M]
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergence (metricCov (Diffeomorph.pullbackMetricCross g Φ)) X x =
+    divergence (metricCov (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ)) X x =
       divergence (metricCov g) (pushFwdSectionCross Φ X) (Φ x) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let e := Φ.mfderivToContinuousLinearEquiv (by simp : (∞ : WithTop ℕ∞) ≠ 0) x
-  let A := (metricCov (Diffeomorph.pullbackMetricCross g Φ) X x).toLinearMap
+  let A := (metricCov (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) X x).toLinearMap
   let B := (metricCov g (pushFwdSectionCross Φ X) (Φ x)).toLinearMap
   have he : B = e.toLinearEquiv.conj A := by
     ext v
@@ -40,7 +55,7 @@ theorem divergence_metricCov_restrictOpen [T2Space M]
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : U) :
     divergence (metricCov (g.restrictOpen U)) (restrictOpenTangentSection U X) x =
       divergence (metricCov g) X x.1 := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have he : metricCov (g.restrictOpen U) (restrictOpenTangentSection U X) x = metricCov g X x.1 := by
     ext v
     exact metricCov_restrictOpen_globalSection g U X x v

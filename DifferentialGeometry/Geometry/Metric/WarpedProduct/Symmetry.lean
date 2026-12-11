@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Product.VerticalCoefficient
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.ProductSlice
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+module
+
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Product.VerticalCoefficient
+public import DifferentialGeometry.Geometry.Metric.ProductSlice
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +14,6 @@ noncomputable section
 namespace DifferentialGeometry
 
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Curvature
 
 private theorem bilinear_prod_eq_of_reflection
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -48,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem SmoothRiemannianMetric.inner_eq_sliceFst_add_vertical_of_translation_reflection
+private theorem inner_eq_sliceFst_add_vertical_core
     (G : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
     (htranslate : ∀ (x : M) (r c : ℝ) (v w : E × ℝ),
       G.inner (x, r + c) v w = G.inner (x, r) v w)
@@ -82,15 +84,36 @@ theorem SmoothRiemannianMetric.eq_warpedProduct_of_translation_reflection
       G.inner (x, -r) (v.1, -v.2) (w.1, -w.2) = G.inner (x, r) v w) :
     G = (G.sliceFst 0).warpedProduct (euclideanMetric (E := ℝ))
       (fun x => Real.sqrt (G.inner (x, 0) (0, 1) (0, 1)))
-      (G.contMDiff_sqrt_vertical_inner 0) (fun x => G.sqrt_vertical_inner_pos x 0) := by
+      (G.contMDiff_sqrt_vertical_inner 0) (fun x => Real.sqrt_pos.mpr (G.vertical_inner_pos x 0)) := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨x, r⟩ v w
   change E × ℝ at v w
-  erw [G.inner_eq_sliceFst_add_vertical_of_translation_reflection htranslate hreflect,
+  erw [inner_eq_sliceFst_add_vertical_core G htranslate hreflect,
     SmoothRiemannianMetric.warpedProduct_inner,
     Real.sq_sqrt (G.vertical_inner_pos x 0).le]
   change _ = _ + _ * (w.2 * v.2)
   ring
+
+theorem SmoothRiemannianMetric.inner_eq_sliceFst_add_vertical_of_translation_reflection
+    (G : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
+    (htranslate : ∀ (x : M) (r c : ℝ) (v w : E × ℝ),
+      G.inner (x, r + c) v w = G.inner (x, r) v w)
+    (hreflect : ∀ (x : M) (r : ℝ) (v w : E × ℝ),
+      G.inner (x, -r) (v.1, -v.2) (w.1, -w.2) = G.inner (x, r) v w)
+    (x : M) (r : ℝ) (v w : E × ℝ) :
+    G.inner (x, r) v w = (G.sliceFst 0).inner x v.1 w.1 +
+      v.2 * w.2 * G.inner (x, 0) (0, 1) (0, 1) := by
+  have h := congrArg (fun g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) =>
+    g.inner (x, r) v w)
+    (G.eq_warpedProduct_of_translation_reflection htranslate hreflect)
+  erw [SmoothRiemannianMetric.warpedProduct_inner,
+    Real.sq_sqrt (G.vertical_inner_pos x 0).le] at h
+  change G.inner (x, r) v w =
+    (G.sliceFst 0).inner x v.1 w.1 +
+      G.inner (x, 0) (0, 1) (0, 1) * (w.2 * v.2) at h
+  rw [show G.inner (x, 0) (0, 1) (0, 1) * (w.2 * v.2) =
+      v.2 * w.2 * G.inner (x, 0) (0, 1) (0, 1) by ring] at h
+  exact h
 
 end DifferentialGeometry
 
@@ -138,19 +161,19 @@ private theorem mfderiv_prod_reflection (p : M × ℝ) (v : E × ℝ) :
 theorem SmoothRiemannianMetric.eq_warpedProduct_of_pullback_translation_reflection
     (G : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
     (htranslate : ∀ c : ℝ,
-      Diffeomorph.pullbackMetricCross G
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G
         ((Diffeomorph.refl I M ∞).prodCongr (Topology.translateDiffeomorph c)) = G)
-    (hreflect : Diffeomorph.pullbackMetricCross G
+    (hreflect : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross G
       ((Diffeomorph.refl I M ∞).prodCongr
         (LinearIsometryEquiv.neg ℝ : ℝ ≃ₗᵢ[ℝ] ℝ).toContinuousLinearEquiv.toDiffeomorph) = G) :
     G = (G.sliceFst 0).warpedProduct (euclideanMetric (E := ℝ))
       (fun x => Real.sqrt (G.inner (x, 0) (0, 1) (0, 1)))
-      (G.contMDiff_sqrt_vertical_inner 0) (fun x => G.sqrt_vertical_inner_pos x 0) := by
+      (G.contMDiff_sqrt_vertical_inner 0) (fun x => Real.sqrt_pos.mpr (G.vertical_inner_pos x 0)) := by
   apply G.eq_warpedProduct_of_translation_reflection
   · intro x r c v w
     have h := congrArg (fun g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) =>
       g.inner (x, r) v w) (htranslate c)
-    erw [Diffeomorph.pullbackMetricCross_inner] at h
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at h
     change G.inner (x, r + c)
       (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
         (fun z : M × ℝ => (z.1, z.2 + c)) (x, r) v)
@@ -161,7 +184,7 @@ theorem SmoothRiemannianMetric.eq_warpedProduct_of_pullback_translation_reflecti
   · intro x r v w
     have h := congrArg (fun g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) =>
       g.inner (x, r) v w) hreflect
-    erw [Diffeomorph.pullbackMetricCross_inner] at h
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at h
     change G.inner (x, -r)
       (mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ))
         (fun z : M × ℝ => (z.1, -z.2)) (x, r) v)

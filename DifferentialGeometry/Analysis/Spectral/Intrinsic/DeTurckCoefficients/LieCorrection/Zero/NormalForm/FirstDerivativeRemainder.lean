@@ -1,73 +1,21 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
+
+@[expose] public section
 
 noncomputable section
 
-
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm
 
-private lemma nf_D1R_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
+private lemma nf_D1R_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
-    (i j : Fin n) :
-    (∑ b0, ∑ b3, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 i b3 * f b3 j)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s b i a, hfs a j]
-  try ring
-private lemma nf_D1R_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b0, ∑ b3, ∑ b1, ∑ b2, ig b1 b2 * gbg b1 b2 b0 * (ga0 b0 i b3 * f b3 j)) =
       (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * gbg c d b * ig c d) := by
@@ -76,66 +24,18 @@ private lemma nf_D1R_h2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s b i a, hfs a j]
-  try ring
-private lemma nf_D1R_h3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  ring
+private lemma nf_D1R_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (hfs : ∀ a b, f a b = f b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
-    (∑ b0, ∑ b4, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 j b4 * f i b4)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s b j a]
-  try ring
-private lemma nf_D1R_h4 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+    (∑ b0, ∑ b3, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 i b3 * f b3 j)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d) :=
+  nf_D1R_h2 ig f ga0 ga1 hfs hga0s i j
+private lemma nf_D1R_h4 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b0, ∑ b4, ∑ b1, ∑ b2, ig b1 b2 * gbg b1 b2 b0 * (ga0 b0 j b4 * f i b4)) =
       (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * gbg c d b * ig c d) := by
@@ -144,32 +44,18 @@ private lemma nf_D1R_h4 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s b j a]
-  try ring
-private lemma nf_D1R_h5' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  ring
+private lemma nf_D1R_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
+    (i j : Fin n) :
+    (∑ b0, ∑ b4, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 j b4 * f i b4)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d) :=
+  nf_D1R_h4 ig f ga0 ga1 hga0s i j
+private lemma nf_D1R_h5' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b7, ∑ b8, ∑ b11, ∑ b9, ig b7 b8 * ga0 i b8 b9 * f b9 b11 * ga1 b7 j b11) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga1 j d b * ig c d) := by
@@ -186,32 +72,13 @@ private lemma nf_D1R_h5' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga1s d j b]
-  try ring
+  ring
 private lemma nf_D1R_h5 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b5, ∑ b6, ∑ b7, ∑ b8, ∑ b11, ∑ b9, ig b5 b6 *
       (ig b7 b8 * (ga0 i b8 b9 * f b9 b6 * (ga1 b7 j b11 * cg b11 b5)))) =
@@ -247,37 +114,14 @@ private lemma nf_D1R_h5 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b7 b8 * (ga0 i b8 b9 * f b9 b6 * (ga1 b7 j b11 * cg b11 b5)))) =
       (∑ b6, ∑ b5, cg b5 b11 * ig b5 b6 * (ig b7 b8 * ga0 i b8 b9 * f b9 b6 * ga1 b7 j b11)) from
       Finset.sum_congr rfl (fun b6 _ => Finset.sum_congr rfl
-      (fun b5 _ => by rw [hcgs b11 b5]; try ring))]
+      (fun b5 _ => by rw [hcgs b11 b5]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b6 => ig b7 b8 * ga0 i b8 b9 * f b9 b6 * ga1 b7 j b11) b11
   rw [hstep]
-  exact nf_D1R_h5' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s
-    hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe
-    i j
-private lemma nf_D1R_h6' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h5' ig f ga0 ga1 higs hga1s i j
+private lemma nf_D1R_h6' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b7, ∑ b8, ∑ b11, ∑ b9, ig b7 b8 * ga0 i b8 b9 * f b9 b11 * ga0 b7 j b11) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga0 j d b * ig c d) := by
@@ -294,32 +138,13 @@ private lemma nf_D1R_h6' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga0s d j b]
-  try ring
+  ring
 private lemma nf_D1R_h6 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b5, ∑ b6, ∑ b7, ∑ b8, ∑ b11, ∑ b9, ig b5 b6 *
       (ig b7 b8 * (ga0 i b8 b9 * f b9 b6 * (ga0 b7 j b11 * cg b11 b5)))) =
@@ -355,37 +180,15 @@ private lemma nf_D1R_h6 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b7 b8 * (ga0 i b8 b9 * f b9 b6 * (ga0 b7 j b11 * cg b11 b5)))) =
       (∑ b6, ∑ b5, cg b5 b11 * ig b5 b6 * (ig b7 b8 * ga0 i b8 b9 * f b9 b6 * ga0 b7 j b11)) from
       Finset.sum_congr rfl (fun b6 _ => Finset.sum_congr rfl
-      (fun b5 _ => by rw [hcgs b11 b5]; try ring))]
+      (fun b5 _ => by rw [hcgs b11 b5]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b6 => ig b7 b8 * ga0 i b8 b9 * f b9 b6 * ga0 b7 j b11) b11
   rw [hstep]
-  exact nf_D1R_h6' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s
-    hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe
-    i j
-private lemma nf_D1R_h7' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h6' ig f ga0 higs hga0s i j
+private lemma nf_D1R_h7' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b7, ∑ b8, ∑ b11, ∑ b10, ig b7 b8 * ga0 i b11 b10 * f b8 b10 * ga1 b7 j b11) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga1 j d c * ig b d) := by
@@ -400,32 +203,14 @@ private lemma nf_D1R_h7' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d b, hfs b a, hga1s d j c]
-  try ring
+  ring
 private lemma nf_D1R_h7 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b5, ∑ b6, ∑ b7, ∑ b8, ∑ b11, ∑ b10, ig b5 b6 *
       (ig b7 b8 * (ga0 i b6 b10 * f b8 b10 * (ga1 b7 j b11 * cg b11 b5)))) =
@@ -461,37 +246,15 @@ private lemma nf_D1R_h7 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b7 b8 * (ga0 i b6 b10 * f b8 b10 * (ga1 b7 j b11 * cg b11 b5)))) =
       (∑ b6, ∑ b5, cg b5 b11 * ig b5 b6 * (ig b7 b8 * ga0 i b6 b10 * f b8 b10 * ga1 b7 j b11)) from
       Finset.sum_congr rfl (fun b6 _ => Finset.sum_congr rfl
-      (fun b5 _ => by rw [hcgs b11 b5]; try ring))]
+      (fun b5 _ => by rw [hcgs b11 b5]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b6 => ig b7 b8 * ga0 i b6 b10 * f b8 b10 * ga1 b7 j b11) b11
   rw [hstep]
-  exact nf_D1R_h7' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s
-    hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe
-    i j
-private lemma nf_D1R_h8' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h7' ig f ga0 ga1 higs hfs hga1s i j
+private lemma nf_D1R_h8' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b7, ∑ b8, ∑ b11, ∑ b10, ig b7 b8 * ga0 i b11 b10 * f b8 b10 * ga0 b7 j b11) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga0 j d c * ig b d) := by
@@ -506,32 +269,14 @@ private lemma nf_D1R_h8' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d b, hfs b a, hga0s d j c]
-  try ring
+  ring
 private lemma nf_D1R_h8 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b5, ∑ b6, ∑ b7, ∑ b8, ∑ b11, ∑ b10, ig b5 b6 *
       (ig b7 b8 * (ga0 i b6 b10 * f b8 b10 * (ga0 b7 j b11 * cg b11 b5)))) =
@@ -567,99 +312,14 @@ private lemma nf_D1R_h8 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b7 b8 * (ga0 i b6 b10 * f b8 b10 * (ga0 b7 j b11 * cg b11 b5)))) =
       (∑ b6, ∑ b5, cg b5 b11 * ig b5 b6 * (ig b7 b8 * ga0 i b6 b10 * f b8 b10 * ga0 b7 j b11)) from
       Finset.sum_congr rfl (fun b6 _ => Finset.sum_congr rfl
-      (fun b5 _ => by rw [hcgs b11 b5]; try ring))]
+      (fun b5 _ => by rw [hcgs b11 b5]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b6 => ig b7 b8 * ga0 i b6 b10 * f b8 b10 * ga0 b7 j b11) b11
   rw [hstep]
-  exact nf_D1R_h8' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s
-    hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe
-    i j
-private lemma nf_D1R_h9 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
-    (hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
-    (i j : Fin n) :
-    (∑ b12, ∑ b13, ∑ b14, ∑ b15, ∑ b18, ∑ b16, ig b12 b13 *
-      (ig b14 b15 * (ga0 i b15 b16 * f b16 b13 * (ga1 b12 b14 b18 * cg b18 j)))) =
-      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg j a * f b c * ga0 i d b * ga1 e r a * ig c e * ig d r) := by
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_comm]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl
-    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl
-    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl
-    (fun c _ => Finset.sum_congr rfl
-    (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
-  rw [higs e c, higs r d, hcgs a j]
-  try ring
+  exact nf_D1R_h8' ig f ga0 higs hfs hga0s i j
 private lemma nf_D1R_h10 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b12, ∑ b13, ∑ b14, ∑ b15, ∑ b18, ∑ b16, ig b12 b13 *
       (ig b14 b15 * (ga0 i b15 b16 * f b16 b13 * (gbg b12 b14 b18 * cg b18 j)))) =
@@ -696,32 +356,22 @@ private lemma nf_D1R_h10 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e c, higs r d, hcgs a j]
-  try ring
+  ring
+private lemma nf_D1R_h9 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (higs : ∀ a b, ig a b = ig b a)
+    (hcgs : ∀ a b, cg a b = cg b a)
+    (i j : Fin n) :
+    (∑ b12, ∑ b13, ∑ b14, ∑ b15, ∑ b18, ∑ b16, ig b12 b13 *
+      (ig b14 b15 * (ga0 i b15 b16 * f b16 b13 * (ga1 b12 b14 b18 * cg b18 j)))) =
+      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg j a * f b c * ga0 i d b * ga1 e r a * ig c e * ig d r) :=
+  nf_D1R_h10 ig cg f ga0 ga1 higs hcgs i j
 private lemma nf_D1R_h11 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b12, ∑ b13, ∑ b14, ∑ b15, ∑ b18, ∑ b17, ig b12 b13 *
       (ig b14 b15 * (ga0 i b13 b17 * f b15 b17 * (ga1 b12 b14 b18 * cg b18 j)))) =
@@ -765,32 +415,13 @@ private lemma nf_D1R_h11 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r d, higs e c, hfs c b, hga1s r e a, hcgs a j]
-  try ring
+  ring
 private lemma nf_D1R_h12 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b12, ∑ b13, ∑ b14, ∑ b15, ∑ b18, ∑ b17, ig b12 b13 *
       (ig b14 b15 * (ga0 i b13 b17 * f b15 b17 * (gbg b12 b14 b18 * cg b18 j)))) =
@@ -834,164 +465,44 @@ private lemma nf_D1R_h12 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r d, higs e c, hfs c b, hgbgs r e a, hcgs a j]
-  try ring
-private lemma nf_D1R_h13 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
+  ring
+private lemma nf_D1R_h13 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
-    (∑ b19, ∑ b22, ∑ b20, ∑ b21, ig b20 b21 * ga1 b20 b21 b19 * (ga0 i j b22 * f b22 b19)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d) := by
+    (∑ b19, ∑ b22, ∑ b20, ∑ b21, ig b20 b21 * gbg b20 b21 b19 * (ga0 i j b22 * f b22 b19)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * gbg c d b * ig c d) := by
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   ring
-private lemma nf_D1R_h14 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
+private lemma nf_D1R_h14 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
     (∑ b19, ∑ b22, ∑ b20, ∑ b21, ig b20 b21 * ga0 b20 b21 b19 * (ga0 i j b22 * f b22 b19)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
-private lemma nf_D1R_h15 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) :=
+  nf_D1R_h13 ig f ga0 ga0 i j
+private lemma nf_D1R_h15 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
-    (∑ b19, ∑ b23, ∑ b20, ∑ b21, ig b20 b21 * ga1 b20 b21 b19 * (ga0 i b19 b23 * f j b23)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d) := by
+    (∑ b19, ∑ b23, ∑ b20, ∑ b21, ig b20 b21 * gbg b20 b21 b19 * (ga0 i b19 b23 * f j b23)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * gbg c d b * ig c d) := by
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   ring
-private lemma nf_D1R_h16 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
+private lemma nf_D1R_h16 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
     (∑ b19, ∑ b23, ∑ b20, ∑ b21, ig b20 b21 * ga0 b20 b21 b19 * (ga0 i b19 b23 * f j b23)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga0 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
-private lemma nf_D1R_h17' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga0 c d b * ig c d) :=
+  nf_D1R_h15 ig f ga0 ga0 i j
+private lemma nf_D1R_h17' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b24, ∑ b25, ∑ b30, ∑ b28, ig b24 b25 * ga0 b30 j b28 * f b28 b25 * ga1 b24 i b30) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 j c a * ga1 i d c * ig b d) := by
@@ -1006,32 +517,14 @@ private lemma nf_D1R_h17' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d b, hga0s c j a, hga1s d i c]
-  try ring
+  ring
 private lemma nf_D1R_h17 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b24, ∑ b25, ∑ b26, ∑ b27, ∑ b30, ∑ b28, ig b24 b25 *
       (ig b26 b27 * (ga0 b27 j b28 * f b28 b25 * (ga1 b24 i b30 * cg b30 b26)))) =
@@ -1062,38 +555,15 @@ private lemma nf_D1R_h17 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b26 b27 * (ga0 b27 j b28 * f b28 b25 * (ga1 b24 i b30 * cg b30 b26)))) =
       (∑ b27, ∑ b26, cg b26 b30 * ig b26 b27 *
       (ig b24 b25 * ga0 b27 j b28 * f b28 b25 * ga1 b24 i b30)) from Finset.sum_congr rfl
-      (fun b27 _ => Finset.sum_congr rfl (fun b26 _ => by rw [hcgs b30 b26]; try ring))]
+      (fun b27 _ => Finset.sum_congr rfl (fun b26 _ => by rw [hcgs b30 b26]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b27 => ig b24 b25 * ga0 b27 j b28 * f b28 b25 * ga1 b24 i b30)
       b30
   rw [hstep]
-  exact nf_D1R_h17' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h18' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h17' ig f ga0 ga1 higs hga0s hga1s i j
+private lemma nf_D1R_h18' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b24, ∑ b25, ∑ b30, ∑ b28, ig b24 b25 * ga0 b30 j b28 * f b28 b25 * ga0 b24 i b30) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c d * ga0 j d a * ig b c) := by
@@ -1106,32 +576,13 @@ private lemma nf_D1R_h18' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs c b, hga0s d j a, hga0s c i d]
-  try ring
+  ring
 private lemma nf_D1R_h18 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b24, ∑ b25, ∑ b26, ∑ b27, ∑ b30, ∑ b28, ig b24 b25 *
       (ig b26 b27 * (ga0 b27 j b28 * f b28 b25 * (ga0 b24 i b30 * cg b30 b26)))) =
@@ -1162,38 +613,15 @@ private lemma nf_D1R_h18 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b26 b27 * (ga0 b27 j b28 * f b28 b25 * (ga0 b24 i b30 * cg b30 b26)))) =
       (∑ b27, ∑ b26, cg b26 b30 * ig b26 b27 *
       (ig b24 b25 * ga0 b27 j b28 * f b28 b25 * ga0 b24 i b30)) from Finset.sum_congr rfl
-      (fun b27 _ => Finset.sum_congr rfl (fun b26 _ => by rw [hcgs b30 b26]; try ring))]
+      (fun b27 _ => Finset.sum_congr rfl (fun b26 _ => by rw [hcgs b30 b26]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b27 => ig b24 b25 * ga0 b27 j b28 * f b28 b25 * ga0 b24 i b30)
       b30
   rw [hstep]
-  exact nf_D1R_h18' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h19' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h18' ig f ga0 higs hga0s i j
+private lemma nf_D1R_h19' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b24, ∑ b25, ∑ b30, ∑ b29, ig b24 b25 * ga0 b30 b25 b29 * f j b29 * ga1 b24 i b30) =
       (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 b c a * ga1 i d b * ig c d) := by
@@ -1210,32 +638,13 @@ private lemma nf_D1R_h19' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga1s d i b]
-  try ring
+  ring
 private lemma nf_D1R_h19 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b24, ∑ b25, ∑ b26, ∑ b27, ∑ b30, ∑ b29, ig b24 b25 *
       (ig b26 b27 * (ga0 b27 b25 b29 * f j b29 * (ga1 b24 i b30 * cg b30 b26)))) =
@@ -1266,38 +675,14 @@ private lemma nf_D1R_h19 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b26 b27 * (ga0 b27 b25 b29 * f j b29 * (ga1 b24 i b30 * cg b30 b26)))) =
       (∑ b27, ∑ b26, cg b26 b30 * ig b26 b27 *
       (ig b24 b25 * ga0 b27 b25 b29 * f j b29 * ga1 b24 i b30)) from Finset.sum_congr rfl
-      (fun b27 _ => Finset.sum_congr rfl (fun b26 _ => by rw [hcgs b30 b26]; try ring))]
+      (fun b27 _ => Finset.sum_congr rfl (fun b26 _ => by rw [hcgs b30 b26]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b27 => ig b24 b25 * ga0 b27 b25 b29 * f j b29 * ga1 b24 i b30)
       b30
   rw [hstep]
-  exact nf_D1R_h19' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h20' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  exact nf_D1R_h19' ig f ga0 ga1 higs hga1s i j
+private lemma nf_D1R_h20' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b24, ∑ b25, ∑ b30, ∑ b29, ig b24 b25 * ga0 b30 b25 b29 * f j b29 * ga0 b24 i b30) =
       (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b c * ga0 c d a * ig b d) := by
@@ -1311,32 +696,12 @@ private lemma nf_D1R_h20' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s b i c]
-  try ring
+  ring
 private lemma nf_D1R_h20 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b24, ∑ b25, ∑ b26, ∑ b27, ∑ b30, ∑ b29, ig b24 b25 *
       (ig b26 b27 * (ga0 b27 b25 b29 * f j b29 * (ga0 b24 i b30 * cg b30 b26)))) =
@@ -1367,38 +732,15 @@ private lemma nf_D1R_h20 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b26 b27 * (ga0 b27 b25 b29 * f j b29 * (ga0 b24 i b30 * cg b30 b26)))) =
       (∑ b27, ∑ b26, cg b26 b30 * ig b26 b27 *
       (ig b24 b25 * ga0 b27 b25 b29 * f j b29 * ga0 b24 i b30)) from Finset.sum_congr rfl
-      (fun b27 _ => Finset.sum_congr rfl (fun b26 _ => by rw [hcgs b30 b26]; try ring))]
+      (fun b27 _ => Finset.sum_congr rfl (fun b26 _ => by rw [hcgs b30 b26]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b27 => ig b24 b25 * ga0 b27 b25 b29 * f j b29 * ga0 b24 i b30)
       b30
   rw [hstep]
-  exact nf_D1R_h20' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h21 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  exact nf_D1R_h20' ig f ga0 hga0s i j
+private lemma nf_D1R_h21 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b31, ∑ b32, ∑ b33, ∑ b34, ig b31 b32 * (ga1 j i b33 * (ga0 b32 b33 b34 * f b34 b31))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j c * ig b d) := by
@@ -1412,32 +754,10 @@ private lemma nf_D1R_h21 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga1s j i c, hga0s d c a]
-  try ring
-private lemma nf_D1R_h22 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  ring
+private lemma nf_D1R_h22 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b31, ∑ b32, ∑ b33, ∑ b34, ig b31 b32 * (ga0 j i b33 * (ga0 b32 b33 b34 * f b34 b31))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j c * ga0 c d a * ig b d) := by
@@ -1451,32 +771,12 @@ private lemma nf_D1R_h22 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s j i c, hga0s d c a]
-  try ring
-private lemma nf_D1R_h23 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
+  ring
+private lemma nf_D1R_h23 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b31, ∑ b32, ∑ b33, ∑ b35, ig b31 b32 * (ga1 j i b33 * (ga0 b32 b31 b35 * f b33 b35))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j b * ig c d) := by
@@ -1491,32 +791,10 @@ private lemma nf_D1R_h23 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga1s j i b, hga0s d c a, hfs b a]
-  try ring
-private lemma nf_D1R_h24 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  ring
+private lemma nf_D1R_h24 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b31, ∑ b32, ∑ b33, ∑ b35, ig b31 b32 * (ga0 j i b33 * (ga0 b32 b31 b35 * f b33 b35))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) := by
@@ -1529,32 +807,12 @@ private lemma nf_D1R_h24 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s j i a, hga0s d c b]
-  try ring
-private lemma nf_D1R_h25' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  ring
+private lemma nf_D1R_h25' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b38, ∑ b39, ∑ b42, ∑ b40, ig b38 b39 * ga0 b39 j b40 * f b40 b42 * ga1 b38 i b42) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 j c a * ga1 i d b * ig c d) := by
@@ -1571,32 +829,14 @@ private lemma nf_D1R_h25' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga0s c j a, hga1s d i b]
-  try ring
+  ring
 private lemma nf_D1R_h25 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b36, ∑ b37, ∑ b38, ∑ b39, ∑ b42, ∑ b40, ig b36 b37 *
       (ig b38 b39 * (ga0 b39 j b40 * f b40 b37 * (ga1 b38 i b42 * cg b42 b36)))) =
@@ -1632,38 +872,15 @@ private lemma nf_D1R_h25 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b38 b39 * (ga0 b39 j b40 * f b40 b37 * (ga1 b38 i b42 * cg b42 b36)))) =
       (∑ b37, ∑ b36, cg b36 b42 * ig b36 b37 *
       (ig b38 b39 * ga0 b39 j b40 * f b40 b37 * ga1 b38 i b42)) from Finset.sum_congr rfl
-      (fun b37 _ => Finset.sum_congr rfl (fun b36 _ => by rw [hcgs b42 b36]; try ring))]
+      (fun b37 _ => Finset.sum_congr rfl (fun b36 _ => by rw [hcgs b42 b36]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b37 => ig b38 b39 * ga0 b39 j b40 * f b40 b37 * ga1 b38 i b42)
       b42
   rw [hstep]
-  exact nf_D1R_h25' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h26' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
+  exact nf_D1R_h25' ig f ga0 ga1 higs hga0s hga1s i j
+private lemma nf_D1R_h26' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b38, ∑ b39, ∑ b42, ∑ b40, ig b38 b39 * ga0 b39 j b40 * f b40 b42 * ga0 b38 i b42) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga0 j d b * ig c d) := by
@@ -1676,32 +893,13 @@ private lemma nf_D1R_h26' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s d j b, hfs b a, hga0s c i a]
-  try ring
+  ring
 private lemma nf_D1R_h26 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b36, ∑ b37, ∑ b38, ∑ b39, ∑ b42, ∑ b40, ig b36 b37 *
       (ig b38 b39 * (ga0 b39 j b40 * f b40 b37 * (ga0 b38 i b42 * cg b42 b36)))) =
@@ -1737,38 +935,16 @@ private lemma nf_D1R_h26 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b38 b39 * (ga0 b39 j b40 * f b40 b37 * (ga0 b38 i b42 * cg b42 b36)))) =
       (∑ b37, ∑ b36, cg b36 b42 * ig b36 b37 *
       (ig b38 b39 * ga0 b39 j b40 * f b40 b37 * ga0 b38 i b42)) from Finset.sum_congr rfl
-      (fun b37 _ => Finset.sum_congr rfl (fun b36 _ => by rw [hcgs b42 b36]; try ring))]
+      (fun b37 _ => Finset.sum_congr rfl (fun b36 _ => by rw [hcgs b42 b36]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b37 => ig b38 b39 * ga0 b39 j b40 * f b40 b37 * ga0 b38 i b42)
       b42
   rw [hstep]
-  exact nf_D1R_h26' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h27' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h26' ig f ga0 hfs hga0s i j
+private lemma nf_D1R_h27' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b38, ∑ b39, ∑ b42, ∑ b41, ig b38 b39 * ga0 b39 b42 b41 * f j b41 * ga1 b38 i b42) =
       (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 b c a * ga1 i d b * ig c d) := by
@@ -1785,32 +961,14 @@ private lemma nf_D1R_h27' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga0s c b a, hga1s d i b]
-  try ring
+  ring
 private lemma nf_D1R_h27 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b36, ∑ b37, ∑ b38, ∑ b39, ∑ b42, ∑ b41, ig b36 b37 *
       (ig b38 b39 * (ga0 b39 b37 b41 * f j b41 * (ga1 b38 i b42 * cg b42 b36)))) =
@@ -1846,38 +1004,14 @@ private lemma nf_D1R_h27 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b38 b39 * (ga0 b39 b37 b41 * f j b41 * (ga1 b38 i b42 * cg b42 b36)))) =
       (∑ b37, ∑ b36, cg b36 b42 * ig b36 b37 *
       (ig b38 b39 * ga0 b39 b37 b41 * f j b41 * ga1 b38 i b42)) from Finset.sum_congr rfl
-      (fun b37 _ => Finset.sum_congr rfl (fun b36 _ => by rw [hcgs b42 b36]; try ring))]
+      (fun b37 _ => Finset.sum_congr rfl (fun b36 _ => by rw [hcgs b42 b36]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b37 => ig b38 b39 * ga0 b39 b37 b41 * f j b41 * ga1 b38 i b42)
       b42
   rw [hstep]
-  exact nf_D1R_h27' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h28' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  exact nf_D1R_h27' ig f ga0 ga1 higs hga0s hga1s i j
+private lemma nf_D1R_h28' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b38, ∑ b39, ∑ b42, ∑ b41, ig b38 b39 * ga0 b39 b42 b41 * f j b41 * ga0 b38 i b42) =
       (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b c * ga0 c d a * ig b d) := by
@@ -1891,32 +1025,12 @@ private lemma nf_D1R_h28' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s d c a, hga0s b i c]
-  try ring
+  ring
 private lemma nf_D1R_h28 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b36, ∑ b37, ∑ b38, ∑ b39, ∑ b42, ∑ b41, ig b36 b37 *
       (ig b38 b39 * (ga0 b39 b37 b41 * f j b41 * (ga0 b38 i b42 * cg b42 b36)))) =
@@ -1952,38 +1066,15 @@ private lemma nf_D1R_h28 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b38 b39 * (ga0 b39 b37 b41 * f j b41 * (ga0 b38 i b42 * cg b42 b36)))) =
       (∑ b37, ∑ b36, cg b36 b42 * ig b36 b37 *
       (ig b38 b39 * ga0 b39 b37 b41 * f j b41 * ga0 b38 i b42)) from Finset.sum_congr rfl
-      (fun b37 _ => Finset.sum_congr rfl (fun b36 _ => by rw [hcgs b42 b36]; try ring))]
+      (fun b37 _ => Finset.sum_congr rfl (fun b36 _ => by rw [hcgs b42 b36]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b37 => ig b38 b39 * ga0 b39 b37 b41 * f j b41 * ga0 b38 i b42)
       b42
   rw [hstep]
-  exact nf_D1R_h28' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h29' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h28' ig f ga0 hga0s i j
+private lemma nf_D1R_h29' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b45, ∑ b46, ∑ b49, ∑ b47, ig b45 b46 * ga0 j b46 b47 * f b47 b49 * ga1 b45 i b49) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 j c a * ga1 i d b * ig c d) := by
@@ -2000,32 +1091,13 @@ private lemma nf_D1R_h29' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga1s d i b]
-  try ring
+  ring
 private lemma nf_D1R_h29 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b43, ∑ b44, ∑ b45, ∑ b46, ∑ b49, ∑ b47, ig b43 b44 *
       (ig b45 b46 * (ga0 j b46 b47 * f b47 b44 * (ga1 b45 i b49 * cg b49 b43)))) =
@@ -2061,38 +1133,15 @@ private lemma nf_D1R_h29 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b45 b46 * (ga0 j b46 b47 * f b47 b44 * (ga1 b45 i b49 * cg b49 b43)))) =
       (∑ b44, ∑ b43, cg b43 b49 * ig b43 b44 *
       (ig b45 b46 * ga0 j b46 b47 * f b47 b44 * ga1 b45 i b49)) from Finset.sum_congr rfl
-      (fun b44 _ => Finset.sum_congr rfl (fun b43 _ => by rw [hcgs b49 b43]; try ring))]
+      (fun b44 _ => Finset.sum_congr rfl (fun b43 _ => by rw [hcgs b49 b43]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b44 => ig b45 b46 * ga0 j b46 b47 * f b47 b44 * ga1 b45 i b49)
       b49
   rw [hstep]
-  exact nf_D1R_h29' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h30' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
+  exact nf_D1R_h29' ig f ga0 ga1 higs hga1s i j
+private lemma nf_D1R_h30' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b45, ∑ b46, ∑ b49, ∑ b47, ig b45 b46 * ga0 j b46 b47 * f b47 b49 * ga0 b45 i b49) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga0 j d b * ig c d) := by
@@ -2105,32 +1154,13 @@ private lemma nf_D1R_h30' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hfs b a, hga0s c i a]
-  try ring
+  ring
 private lemma nf_D1R_h30 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b43, ∑ b44, ∑ b45, ∑ b46, ∑ b49, ∑ b47, ig b43 b44 *
       (ig b45 b46 * (ga0 j b46 b47 * f b47 b44 * (ga0 b45 i b49 * cg b49 b43)))) =
@@ -2166,38 +1196,16 @@ private lemma nf_D1R_h30 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b45 b46 * (ga0 j b46 b47 * f b47 b44 * (ga0 b45 i b49 * cg b49 b43)))) =
       (∑ b44, ∑ b43, cg b43 b49 * ig b43 b44 *
       (ig b45 b46 * ga0 j b46 b47 * f b47 b44 * ga0 b45 i b49)) from Finset.sum_congr rfl
-      (fun b44 _ => Finset.sum_congr rfl (fun b43 _ => by rw [hcgs b49 b43]; try ring))]
+      (fun b44 _ => Finset.sum_congr rfl (fun b43 _ => by rw [hcgs b49 b43]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b44 => ig b45 b46 * ga0 j b46 b47 * f b47 b44 * ga0 b45 i b49)
       b49
   rw [hstep]
-  exact nf_D1R_h30' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h31' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h30' ig f ga0 hfs hga0s i j
+private lemma nf_D1R_h31' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b45, ∑ b46, ∑ b49, ∑ b48, ig b45 b46 * ga0 j b49 b48 * f b46 b48 * ga1 b45 i b49) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 j c a * ga1 i d c * ig b d) := by
@@ -2212,32 +1220,14 @@ private lemma nf_D1R_h31' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d b, hfs b a, hga1s d i c]
-  try ring
+  ring
 private lemma nf_D1R_h31 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b43, ∑ b44, ∑ b45, ∑ b46, ∑ b49, ∑ b48, ig b43 b44 *
       (ig b45 b46 * (ga0 j b44 b48 * f b46 b48 * (ga1 b45 i b49 * cg b49 b43)))) =
@@ -2273,38 +1263,16 @@ private lemma nf_D1R_h31 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b45 b46 * (ga0 j b44 b48 * f b46 b48 * (ga1 b45 i b49 * cg b49 b43)))) =
       (∑ b44, ∑ b43, cg b43 b49 * ig b43 b44 *
       (ig b45 b46 * ga0 j b44 b48 * f b46 b48 * ga1 b45 i b49)) from Finset.sum_congr rfl
-      (fun b44 _ => Finset.sum_congr rfl (fun b43 _ => by rw [hcgs b49 b43]; try ring))]
+      (fun b44 _ => Finset.sum_congr rfl (fun b43 _ => by rw [hcgs b49 b43]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b44 => ig b45 b46 * ga0 j b44 b48 * f b46 b48 * ga1 b45 i b49)
       b49
   rw [hstep]
-  exact nf_D1R_h31' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h32' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h31' ig f ga0 ga1 higs hfs hga1s i j
+private lemma nf_D1R_h32' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b45, ∑ b46, ∑ b49, ∑ b48, ig b45 b46 * ga0 j b49 b48 * f b46 b48 * ga0 b45 i b49) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c d * ga0 j d a * ig b c) := by
@@ -2317,32 +1285,14 @@ private lemma nf_D1R_h32' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs c b, hfs b a, hga0s c i d]
-  try ring
+  ring
 private lemma nf_D1R_h32 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b43, ∑ b44, ∑ b45, ∑ b46, ∑ b49, ∑ b48, ig b43 b44 *
       (ig b45 b46 * (ga0 j b44 b48 * f b46 b48 * (ga0 b45 i b49 * cg b49 b43)))) =
@@ -2378,100 +1328,15 @@ private lemma nf_D1R_h32 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b45 b46 * (ga0 j b44 b48 * f b46 b48 * (ga0 b45 i b49 * cg b49 b43)))) =
       (∑ b44, ∑ b43, cg b43 b49 * ig b43 b44 *
       (ig b45 b46 * ga0 j b44 b48 * f b46 b48 * ga0 b45 i b49)) from Finset.sum_congr rfl
-      (fun b44 _ => Finset.sum_congr rfl (fun b43 _ => by rw [hcgs b49 b43]; try ring))]
+      (fun b44 _ => Finset.sum_congr rfl (fun b43 _ => by rw [hcgs b49 b43]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b44 => ig b45 b46 * ga0 j b44 b48 * f b46 b48 * ga0 b45 i b49)
       b49
   rw [hstep]
-  exact nf_D1R_h32' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h33 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
-    (hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
-    (i j : Fin n) :
-    (∑ b50, ∑ b51, ∑ b52, ∑ b53, ∑ b56, ∑ b54, ig b50 b51 *
-      (ig b52 b53 * (ga0 j b53 b54 * f b54 b51 * (ga1 b50 b52 b56 * cg b56 i)))) =
-      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg i a * f b c * ga0 j d b * ga1 e r a * ig c e * ig d r) := by
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_comm]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl
-    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl
-    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl
-    (fun c _ => Finset.sum_congr rfl
-    (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
-  rw [higs e c, higs r d, hcgs a i]
-  try ring
+  exact nf_D1R_h32' ig f ga0 higs hfs hga0s i j
 private lemma nf_D1R_h34 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b50, ∑ b51, ∑ b52, ∑ b53, ∑ b56, ∑ b54, ig b50 b51 *
       (ig b52 b53 * (ga0 j b53 b54 * f b54 b51 * (gbg b50 b52 b56 * cg b56 i)))) =
@@ -2508,32 +1373,22 @@ private lemma nf_D1R_h34 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e c, higs r d, hcgs a i]
-  try ring
+  ring
+private lemma nf_D1R_h33 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (higs : ∀ a b, ig a b = ig b a)
+    (hcgs : ∀ a b, cg a b = cg b a)
+    (i j : Fin n) :
+    (∑ b50, ∑ b51, ∑ b52, ∑ b53, ∑ b56, ∑ b54, ig b50 b51 *
+      (ig b52 b53 * (ga0 j b53 b54 * f b54 b51 * (ga1 b50 b52 b56 * cg b56 i)))) =
+      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg i a * f b c * ga0 j d b * ga1 e r a * ig c e * ig d r) :=
+  nf_D1R_h34 ig cg f ga0 ga1 higs hcgs i j
 private lemma nf_D1R_h35 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b50, ∑ b51, ∑ b52, ∑ b53, ∑ b56, ∑ b55, ig b50 b51 *
       (ig b52 b53 * (ga0 j b51 b55 * f b53 b55 * (ga1 b50 b52 b56 * cg b56 i)))) =
@@ -2577,32 +1432,13 @@ private lemma nf_D1R_h35 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r d, higs e c, hfs c b, hga1s r e a, hcgs a i]
-  try ring
+  ring
 private lemma nf_D1R_h36 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b50, ∑ b51, ∑ b52, ∑ b53, ∑ b56, ∑ b55, ig b50 b51 *
       (ig b52 b53 * (ga0 j b51 b55 * f b53 b55 * (gbg b50 b52 b56 * cg b56 i)))) =
@@ -2646,166 +1482,38 @@ private lemma nf_D1R_h36 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun c _ => Finset.sum_congr rfl
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r d, higs e c, hfs c b, hgbgs r e a, hcgs a i]
-  try ring
-private lemma nf_D1R_h37 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  ring
+private lemma nf_D1R_h37_gen {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
+    (i j : Fin n) :
+    (∑ b57, ∑ b60, ∑ b58, ∑ b59, ig b58 b59 * gbg b58 b59 b57 * (ga0 j i b60 * f b60 b57)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * gbg c d b * ig c d) := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl
+    (fun a _ => Finset.sum_congr rfl
+    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  rw [hga0s j i a]
+  ring
+private lemma nf_D1R_h37 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (i j : Fin n) :
     (∑ b57, ∑ b60, ∑ b58, ∑ b59, ig b58 b59 * ga1 b58 b59 b57 * (ga0 j i b60 * f b60 b57)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s j i a]
-  try ring
-private lemma nf_D1R_h38 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d) :=
+  nf_D1R_h37_gen ig f ga0 ga1 hga0s i j
+private lemma nf_D1R_h38 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b57, ∑ b60, ∑ b58, ∑ b59, ig b58 b59 * ga0 b58 b59 b57 * (ga0 j i b60 * f b60 b57)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s j i a]
-  try ring
-private lemma nf_D1R_h39 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
-    (i j : Fin n) :
-    (∑ b57, ∑ b61, ∑ b58, ∑ b59, ig b58 b59 * ga1 b58 b59 b57 * (ga0 j b57 b61 * f i b61)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
-private lemma nf_D1R_h40 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
-    (i j : Fin n) :
-    (∑ b57, ∑ b61, ∑ b58, ∑ b59, ig b58 b59 * ga0 b58 b59 b57 * (ga0 j b57 b61 * f i b61)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga0 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
-private lemma nf_D1R_h41' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) :=
+  nf_D1R_h37_gen ig f ga0 ga0 hga0s i j
+private lemma nf_D1R_h41' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b62, ∑ b63, ∑ b68, ∑ b66, ig b62 b63 * ga0 b68 i b66 * f b66 b63 * ga1 b62 j b68) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga1 j d c * ig b d) := by
@@ -2820,32 +1528,14 @@ private lemma nf_D1R_h41' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d b, hga0s c i a, hga1s d j c]
-  try ring
+  ring
 private lemma nf_D1R_h41 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b62, ∑ b63, ∑ b64, ∑ b65, ∑ b68, ∑ b66, ig b62 b63 *
       (ig b64 b65 * (ga0 b65 i b66 * f b66 b63 * (ga1 b62 j b68 * cg b68 b64)))) =
@@ -2876,38 +1566,15 @@ private lemma nf_D1R_h41 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b64 b65 * (ga0 b65 i b66 * f b66 b63 * (ga1 b62 j b68 * cg b68 b64)))) =
       (∑ b65, ∑ b64, cg b64 b68 * ig b64 b65 *
       (ig b62 b63 * ga0 b65 i b66 * f b66 b63 * ga1 b62 j b68)) from Finset.sum_congr rfl
-      (fun b65 _ => Finset.sum_congr rfl (fun b64 _ => by rw [hcgs b68 b64]; try ring))]
+      (fun b65 _ => Finset.sum_congr rfl (fun b64 _ => by rw [hcgs b68 b64]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b65 => ig b62 b63 * ga0 b65 i b66 * f b66 b63 * ga1 b62 j b68)
       b68
   rw [hstep]
-  exact nf_D1R_h41' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h42' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h41' ig f ga0 ga1 higs hga0s hga1s i j
+private lemma nf_D1R_h42' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b62, ∑ b63, ∑ b68, ∑ b66, ig b62 b63 * ga0 b68 i b66 * f b66 b63 * ga0 b62 j b68) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga0 j d c * ig b d) := by
@@ -2922,32 +1589,13 @@ private lemma nf_D1R_h42' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d b, hga0s c i a, hga0s d j c]
-  try ring
+  ring
 private lemma nf_D1R_h42 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b62, ∑ b63, ∑ b64, ∑ b65, ∑ b68, ∑ b66, ig b62 b63 *
       (ig b64 b65 * (ga0 b65 i b66 * f b66 b63 * (ga0 b62 j b68 * cg b68 b64)))) =
@@ -2978,38 +1626,15 @@ private lemma nf_D1R_h42 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b64 b65 * (ga0 b65 i b66 * f b66 b63 * (ga0 b62 j b68 * cg b68 b64)))) =
       (∑ b65, ∑ b64, cg b64 b68 * ig b64 b65 *
       (ig b62 b63 * ga0 b65 i b66 * f b66 b63 * ga0 b62 j b68)) from Finset.sum_congr rfl
-      (fun b65 _ => Finset.sum_congr rfl (fun b64 _ => by rw [hcgs b68 b64]; try ring))]
+      (fun b65 _ => Finset.sum_congr rfl (fun b64 _ => by rw [hcgs b68 b64]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b65 => ig b62 b63 * ga0 b65 i b66 * f b66 b63 * ga0 b62 j b68)
       b68
   rw [hstep]
-  exact nf_D1R_h42' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h43' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h42' ig f ga0 higs hga0s i j
+private lemma nf_D1R_h43' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b62, ∑ b63, ∑ b68, ∑ b67, ig b62 b63 * ga0 b68 b63 b67 * f i b67 * ga1 b62 j b68) =
       (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 b c a * ga1 j d b * ig c d) := by
@@ -3026,32 +1651,13 @@ private lemma nf_D1R_h43' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga1s d j b]
-  try ring
+  ring
 private lemma nf_D1R_h43 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b62, ∑ b63, ∑ b64, ∑ b65, ∑ b68, ∑ b67, ig b62 b63 *
       (ig b64 b65 * (ga0 b65 b63 b67 * f i b67 * (ga1 b62 j b68 * cg b68 b64)))) =
@@ -3082,38 +1688,14 @@ private lemma nf_D1R_h43 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b64 b65 * (ga0 b65 b63 b67 * f i b67 * (ga1 b62 j b68 * cg b68 b64)))) =
       (∑ b65, ∑ b64, cg b64 b68 * ig b64 b65 *
       (ig b62 b63 * ga0 b65 b63 b67 * f i b67 * ga1 b62 j b68)) from Finset.sum_congr rfl
-      (fun b65 _ => Finset.sum_congr rfl (fun b64 _ => by rw [hcgs b68 b64]; try ring))]
+      (fun b65 _ => Finset.sum_congr rfl (fun b64 _ => by rw [hcgs b68 b64]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b65 => ig b62 b63 * ga0 b65 b63 b67 * f i b67 * ga1 b62 j b68)
       b68
   rw [hstep]
-  exact nf_D1R_h43' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h44' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  exact nf_D1R_h43' ig f ga0 ga1 higs hga1s i j
+private lemma nf_D1R_h44' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b62, ∑ b63, ∑ b68, ∑ b67, ig b62 b63 * ga0 b68 b63 b67 * f i b67 * ga0 b62 j b68) =
       (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b c * ga0 c d a * ig b d) := by
@@ -3127,32 +1709,12 @@ private lemma nf_D1R_h44' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s b j c]
-  try ring
+  ring
 private lemma nf_D1R_h44 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b62, ∑ b63, ∑ b64, ∑ b65, ∑ b68, ∑ b67, ig b62 b63 *
       (ig b64 b65 * (ga0 b65 b63 b67 * f i b67 * (ga0 b62 j b68 * cg b68 b64)))) =
@@ -3183,41 +1745,17 @@ private lemma nf_D1R_h44 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b64 b65 * (ga0 b65 b63 b67 * f i b67 * (ga0 b62 j b68 * cg b68 b64)))) =
       (∑ b65, ∑ b64, cg b64 b68 * ig b64 b65 *
       (ig b62 b63 * ga0 b65 b63 b67 * f i b67 * ga0 b62 j b68)) from Finset.sum_congr rfl
-      (fun b65 _ => Finset.sum_congr rfl (fun b64 _ => by rw [hcgs b68 b64]; try ring))]
+      (fun b65 _ => Finset.sum_congr rfl (fun b64 _ => by rw [hcgs b68 b64]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b65 => ig b62 b63 * ga0 b65 b63 b67 * f i b67 * ga0 b62 j b68)
       b68
   rw [hstep]
-  exact nf_D1R_h44' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h45 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  exact nf_D1R_h44' ig f ga0 hga0s i j
+private lemma nf_D1R_h45_gen {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
-    (∑ b69, ∑ b70, ∑ b71, ∑ b72, ig b69 b70 * (ga1 i j b71 * (ga0 b70 b71 b72 * f b72 b69))) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j c * ig b d) := by
+    (∑ b69, ∑ b70, ∑ b71, ∑ b72, ig b69 b70 * (gbg i j b71 * (ga0 b70 b71 b72 * f b72 b69))) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * gbg i j c * ig b d) := by
   rw [Finset.sum_congr rfl
     (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
   rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
@@ -3228,71 +1766,26 @@ private lemma nf_D1R_h45 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s d c a]
-  try ring
-private lemma nf_D1R_h46 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  ring
+private lemma nf_D1R_h45 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
+    (i j : Fin n) :
+    (∑ b69, ∑ b70, ∑ b71, ∑ b72, ig b69 b70 * (ga1 i j b71 * (ga0 b70 b71 b72 * f b72 b69))) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j c * ig b d) :=
+  nf_D1R_h45_gen ig f ga0 ga1 hga0s i j
+private lemma nf_D1R_h46 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
+    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (i j : Fin n) :
     (∑ b69, ∑ b70, ∑ b71, ∑ b72, ig b69 b70 * (ga0 i j b71 * (ga0 b70 b71 b72 * f b72 b69))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j c * ga0 c d a * ig b d) := by
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_comm]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s d c a]
-  try ring
-private lemma nf_D1R_h47 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
+  simpa only [mul_assoc, mul_left_comm, mul_comm] using
+    nf_D1R_h45_gen ig f ga0 ga0 hga0s i j
+private lemma nf_D1R_h47 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b69, ∑ b70, ∑ b71, ∑ b73, ig b69 b70 * (ga1 i j b71 * (ga0 b70 b69 b73 * f b71 b73))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j b * ig c d) := by
@@ -3307,32 +1800,10 @@ private lemma nf_D1R_h47 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s d c a, hfs b a]
-  try ring
-private lemma nf_D1R_h48 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  ring
+private lemma nf_D1R_h48 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b69, ∑ b70, ∑ b71, ∑ b73, ig b69 b70 * (ga0 i j b71 * (ga0 b70 b69 b73 * f b71 b73))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) := by
@@ -3345,32 +1816,12 @@ private lemma nf_D1R_h48 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s d c b]
-  try ring
-private lemma nf_D1R_h49' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  ring
+private lemma nf_D1R_h49' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b76, ∑ b77, ∑ b80, ∑ b78, ig b76 b77 * ga0 b77 i b78 * f b78 b80 * ga1 b76 j b80) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga1 j d b * ig c d) := by
@@ -3387,32 +1838,14 @@ private lemma nf_D1R_h49' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga0s c i a, hga1s d j b]
-  try ring
+  ring
 private lemma nf_D1R_h49 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b74, ∑ b75, ∑ b76, ∑ b77, ∑ b80, ∑ b78, ig b74 b75 *
       (ig b76 b77 * (ga0 b77 i b78 * f b78 b75 * (ga1 b76 j b80 * cg b80 b74)))) =
@@ -3448,38 +1881,15 @@ private lemma nf_D1R_h49 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b76 b77 * (ga0 b77 i b78 * f b78 b75 * (ga1 b76 j b80 * cg b80 b74)))) =
       (∑ b75, ∑ b74, cg b74 b80 * ig b74 b75 *
       (ig b76 b77 * ga0 b77 i b78 * f b78 b75 * ga1 b76 j b80)) from Finset.sum_congr rfl
-      (fun b75 _ => Finset.sum_congr rfl (fun b74 _ => by rw [hcgs b80 b74]; try ring))]
+      (fun b75 _ => Finset.sum_congr rfl (fun b74 _ => by rw [hcgs b80 b74]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b75 => ig b76 b77 * ga0 b77 i b78 * f b78 b75 * ga1 b76 j b80)
       b80
   rw [hstep]
-  exact nf_D1R_h49' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h50' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h49' ig f ga0 ga1 higs hga0s hga1s i j
+private lemma nf_D1R_h50' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b76, ∑ b77, ∑ b80, ∑ b78, ig b76 b77 * ga0 b77 i b78 * f b78 b80 * ga0 b76 j b80) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i c a * ga0 j d b * ig c d) := by
@@ -3496,32 +1906,13 @@ private lemma nf_D1R_h50' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga0s c i a, hga0s d j b]
-  try ring
+  ring
 private lemma nf_D1R_h50 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b74, ∑ b75, ∑ b76, ∑ b77, ∑ b80, ∑ b78, ig b74 b75 *
       (ig b76 b77 * (ga0 b77 i b78 * f b78 b75 * (ga0 b76 j b80 * cg b80 b74)))) =
@@ -3557,38 +1948,16 @@ private lemma nf_D1R_h50 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b76 b77 * (ga0 b77 i b78 * f b78 b75 * (ga0 b76 j b80 * cg b80 b74)))) =
       (∑ b75, ∑ b74, cg b74 b80 * ig b74 b75 *
       (ig b76 b77 * ga0 b77 i b78 * f b78 b75 * ga0 b76 j b80)) from Finset.sum_congr rfl
-      (fun b75 _ => Finset.sum_congr rfl (fun b74 _ => by rw [hcgs b80 b74]; try ring))]
+      (fun b75 _ => Finset.sum_congr rfl (fun b74 _ => by rw [hcgs b80 b74]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b75 => ig b76 b77 * ga0 b77 i b78 * f b78 b75 * ga0 b76 j b80)
       b80
   rw [hstep]
-  exact nf_D1R_h50' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h51' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  exact nf_D1R_h50' ig f ga0 higs hga0s i j
+private lemma nf_D1R_h51' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b76, ∑ b77, ∑ b80, ∑ b79, ig b76 b77 * ga0 b77 b80 b79 * f i b79 * ga1 b76 j b80) =
       (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 b c a * ga1 j d b * ig c d) := by
@@ -3605,32 +1974,14 @@ private lemma nf_D1R_h51' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d c, hga0s c b a, hga1s d j b]
-  try ring
+  ring
 private lemma nf_D1R_h51 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b74, ∑ b75, ∑ b76, ∑ b77, ∑ b80, ∑ b79, ig b74 b75 *
       (ig b76 b77 * (ga0 b77 b75 b79 * f i b79 * (ga1 b76 j b80 * cg b80 b74)))) =
@@ -3666,38 +2017,14 @@ private lemma nf_D1R_h51 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b76 b77 * (ga0 b77 b75 b79 * f i b79 * (ga1 b76 j b80 * cg b80 b74)))) =
       (∑ b75, ∑ b74, cg b74 b80 * ig b74 b75 *
       (ig b76 b77 * ga0 b77 b75 b79 * f i b79 * ga1 b76 j b80)) from Finset.sum_congr rfl
-      (fun b75 _ => Finset.sum_congr rfl (fun b74 _ => by rw [hcgs b80 b74]; try ring))]
+      (fun b75 _ => Finset.sum_congr rfl (fun b74 _ => by rw [hcgs b80 b74]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b75 => ig b76 b77 * ga0 b77 b75 b79 * f i b79 * ga1 b76 j b80)
       b80
   rw [hstep]
-  exact nf_D1R_h51' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h52' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  exact nf_D1R_h51' ig f ga0 ga1 higs hga0s hga1s i j
+private lemma nf_D1R_h52' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b76, ∑ b77, ∑ b80, ∑ b79, ig b76 b77 * ga0 b77 b80 b79 * f i b79 * ga0 b76 j b80) =
       (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b c * ga0 c d a * ig b d) := by
@@ -3711,32 +2038,12 @@ private lemma nf_D1R_h52' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s d c a, hga0s b j c]
-  try ring
+  ring
 private lemma nf_D1R_h52 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hcgs : ∀ a b, cg a b = cg b a)
-    (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b74, ∑ b75, ∑ b76, ∑ b77, ∑ b80, ∑ b79, ig b74 b75 *
       (ig b76 b77 * (ga0 b77 b75 b79 * f i b79 * (ga0 b76 j b80 * cg b80 b74)))) =
@@ -3772,38 +2079,14 @@ private lemma nf_D1R_h52 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (ig b76 b77 * (ga0 b77 b75 b79 * f i b79 * (ga0 b76 j b80 * cg b80 b74)))) =
       (∑ b75, ∑ b74, cg b74 b80 * ig b74 b75 *
       (ig b76 b77 * ga0 b77 b75 b79 * f i b79 * ga0 b76 j b80)) from Finset.sum_congr rfl
-      (fun b75 _ => Finset.sum_congr rfl (fun b74 _ => by rw [hcgs b80 b74]; try ring))]
+      (fun b75 _ => Finset.sum_congr rfl (fun b74 _ => by rw [hcgs b80 b74]; ring))]
     exact inverse_metric_contraction ig cg hcol (fun b75 => ig b76 b77 * ga0 b77 b75 b79 * f i b79 * ga0 b76 j b80)
       b80
   rw [hstep]
-  exact nf_D1R_h52' ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j
-private lemma nf_D1R_h53 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
+  exact nf_D1R_h52' ig f ga0 hga0s i j
+private lemma nf_D1R_h53 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b81, ∑ b82, ∑ b83, ∑ b84, ig b81 b82 * (ga1 j i b83 * (ga0 b83 b82 b84 * f b84 b81))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j c * ig b d) := by
@@ -3817,32 +2100,10 @@ private lemma nf_D1R_h53 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga1s j i c]
-  try ring
-private lemma nf_D1R_h54 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
-    (_higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
-    (_hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
+  ring
+private lemma nf_D1R_h54 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b81, ∑ b82, ∑ b83, ∑ b84, ig b81 b82 * (ga0 j i b83 * (ga0 b83 b82 b84 * f b84 b81))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j c * ga0 c d a * ig b d) := by
@@ -3856,32 +2117,12 @@ private lemma nf_D1R_h54 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s j i c]
-  try ring
-private lemma nf_D1R_h55 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  ring
+private lemma nf_D1R_h55 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
-    (_hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b81, ∑ b82, ∑ b83, ∑ b85, ig b81 b82 * (ga1 j i b83 * (ga0 b83 b81 b85 * f b82 b85))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j c * ig b d) := by
@@ -3896,32 +2137,12 @@ private lemma nf_D1R_h55 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d b, hga1s j i c, hfs b a]
-  try ring
-private lemma nf_D1R_h56 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+  ring
+private lemma nf_D1R_h56 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
-    (_hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (_hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (_hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
-    (_hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (_hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (_hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (_hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (_hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (_hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (_hgbs : ∀ a b l, gb a b l = gb b a l)
-    (_hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (_hdigs : ∀ m a b, dig m a b = dig m b a)
-    (_hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (_hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (_hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (_hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (_hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (_hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     (∑ b81, ∑ b82, ∑ b83, ∑ b85, ig b81 b82 * (ga0 j i b83 * (ga0 b83 b81 b85 * f b82 b85))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j c * ga0 c d a * ig b d) := by
@@ -3936,7 +2157,7 @@ private lemma nf_D1R_h56 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun a _ => Finset.sum_congr rfl
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [higs d b, hga0s j i c, hfs b a]
-  try ring
+  ring
 
 private def d1rA {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
@@ -4009,7 +2230,6 @@ private theorem d1rA_expand {n : ℕ} (ig f : Fin n → Fin n → ℝ)
   simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul, mul_add,
     mul_sub, sub_mul, mul_neg, Finset.sum_add_distrib,
     Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-  try ring
 
 private theorem d1rB_expand {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
@@ -4059,7 +2279,7 @@ private theorem d1rB_expand {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul, mul_add,
     add_mul, mul_sub, sub_mul, mul_neg, neg_mul, Finset.sum_add_distrib,
     Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-  try ring
+  ring
 
 private theorem d1rC_expand {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
@@ -4109,7 +2329,7 @@ private theorem d1rC_expand {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul, mul_add,
     add_mul, mul_sub, sub_mul, mul_neg, neg_mul, Finset.sum_add_distrib,
     Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-  try ring
+  ring
 
 private theorem d1rD_expand {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
@@ -4124,8 +2344,6 @@ private theorem d1rD_expand {n : ℕ} (ig f : Fin n → Fin n → ℝ)
   simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, mul_add,
     mul_sub, sub_mul, mul_neg, Finset.sum_add_distrib,
     Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-  try ring
-
 
 private theorem d1r_expand {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
@@ -4223,30 +2441,14 @@ private theorem d1r_expand {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   rw [d1r_parts, d1rA_expand, d1rB_expand, d1rC_expand, d1rD_expand]
 
 private theorem d1r_normalized {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     -((∑ b0, ∑ b3, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 i b3 * f b3 j)) -
       (∑ b0, ∑ b3, ∑ b1, ∑ b2, ig b1 b2 * gbg b1 b2 b0 * (ga0 b0 i b3 * f b3 j))) +
@@ -4355,148 +2557,73 @@ private theorem d1r_normalized {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     + ((-4 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d))
     + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d))
     + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j b * ig c d)) := by
-  linear_combination - nf_D1R_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
-    hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-    hdige hgbe hdgbe i j + nf_D1R_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
-    hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-    hdga1e hdige hgbe hdgbe i j - nf_D1R_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
-    higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-    hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h4 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1
-    dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs
-    hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h5 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0
-    dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs
-    hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h6 ig cg f dg dig ga0 ga1 gbg gb f3 ddg
-    dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs
-    hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h7 ig cg f dg dig ga0 ga1 gbg gb f3
-    ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s
-    hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h8 ig cg f dg dig ga0 ga1 gbg
-    gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs
-    hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h9 ig cg f dg dig ga0 ga1
-    gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs
-    hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h10 ig cg f dg dig
-    ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s
-    hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h11 ig cg f
-    dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s
-    hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h12 ig
-    cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs
-    hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j +
-    nf_D1R_h13 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s
-    hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe
-    i j - nf_D1R_h14 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j + nf_D1R_h15 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
-    hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige
-    hgbe hdgbe i j - nf_D1R_h16 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
-    hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-    hdige hgbe hdgbe i j + nf_D1R_h17 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
-    hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-    hdga1e hdige hgbe hdgbe i j - nf_D1R_h18 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
-    higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-    hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h19 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1
-    dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs
-    hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h20 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0
-    dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs
-    hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h21 ig cg f dg dig ga0 ga1 gbg gb f3 ddg
-    dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs
-    hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h22 ig cg f dg dig ga0 ga1 gbg gb f3
-    ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s
-    hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h23 ig cg f dg dig ga0 ga1 gbg
-    gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs
-    hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h24 ig cg f dg dig ga0 ga1
-    gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs
-    hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h25 ig cg f dg dig
-    ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s
-    hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h26 ig cg f
-    dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s
-    hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h27 ig
-    cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs
-    hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j -
-    nf_D1R_h28 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s
-    hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe
-    i j - nf_D1R_h29 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j + nf_D1R_h30 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
-    hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige
-    hgbe hdgbe i j - nf_D1R_h31 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
-    hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-    hdige hgbe hdgbe i j + nf_D1R_h32 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
-    hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-    hdga1e hdige hgbe hdgbe i j + nf_D1R_h33 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
-    higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-    hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h34 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1
-    dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs
-    hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h35 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0
-    dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs
-    hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h36 ig cg f dg dig ga0 ga1 gbg gb f3 ddg
-    dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs
-    hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h37 ig cg f dg dig ga0 ga1 gbg gb f3
-    ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s
-    hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h38 ig cg f dg dig ga0 ga1 gbg
-    gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs
-    hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h39 ig cg f dg dig ga0 ga1
-    gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs
-    hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h40 ig cg f dg dig
-    ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s
-    hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h41 ig cg f
-    dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s
-    hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h42 ig
-    cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs
-    hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j +
-    nf_D1R_h43 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s
-    hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe
-    i j - nf_D1R_h44 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2
-    hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe
-    hdgbe i j + nf_D1R_h45 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
-    hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige
-    hgbe hdgbe i j - nf_D1R_h46 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
-    hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-    hdige hgbe hdgbe i j + nf_D1R_h47 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
-    hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-    hdga1e hdige hgbe hdgbe i j - nf_D1R_h48 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
-    higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-    hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h49 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1
-    dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs
-    hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h50 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0
-    dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs
-    hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h51 ig cg f dg dig ga0 ga1 gbg gb f3 ddg
-    dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs
-    hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h52 ig cg f dg dig ga0 ga1 gbg gb f3
-    ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s
-    hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h53 ig cg f dg dig ga0 ga1 gbg
-    gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs
-    hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h54 ig cg f dg dig ga0 ga1
-    gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs
-    hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j - nf_D1R_h55 ig cg f dg dig
-    ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s
-    hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j + nf_D1R_h56 ig cg f
-    dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s
-    hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j
+  rw [nf_D1R_h1 ig f ga0 ga1 hfs hga0s i j]
+  rw [nf_D1R_h2 ig f ga0 gbg hfs hga0s i j]
+  rw [nf_D1R_h3 ig f ga0 ga1 hga0s i j]
+  rw [nf_D1R_h4 ig f ga0 gbg hga0s i j]
+  rw [nf_D1R_h5 ig cg f ga0 ga1 higs hcgs hga1s hcol i j]
+  rw [nf_D1R_h6 ig cg f ga0 higs hcgs hga0s hcol i j]
+  rw [nf_D1R_h7 ig cg f ga0 ga1 higs hcgs hfs hga1s hcol i j]
+  rw [nf_D1R_h8 ig cg f ga0 higs hcgs hfs hga0s hcol i j]
+  rw [nf_D1R_h9 ig cg f ga0 ga1 higs hcgs i j]
+  rw [nf_D1R_h10 ig cg f ga0 gbg higs hcgs i j]
+  rw [nf_D1R_h11 ig cg f ga0 ga1 higs hcgs hfs hga1s i j]
+  rw [nf_D1R_h12 ig cg f ga0 gbg higs hcgs hfs hgbgs i j]
+  rw [nf_D1R_h13 ig f ga0 ga1 i j]
+  rw [nf_D1R_h14 ig f ga0 i j]
+  rw [nf_D1R_h15 ig f ga0 ga1 i j]
+  rw [nf_D1R_h16 ig f ga0 i j]
+  rw [nf_D1R_h17 ig cg f ga0 ga1 higs hcgs hga0s hga1s hcol i j]
+  rw [nf_D1R_h18 ig cg f ga0 higs hcgs hga0s hcol i j]
+  rw [nf_D1R_h19 ig cg f ga0 ga1 higs hcgs hga1s hcol i j]
+  rw [nf_D1R_h20 ig cg f ga0 hcgs hga0s hcol i j]
+  rw [nf_D1R_h21 ig f ga0 ga1 hga0s hga1s i j]
+  rw [nf_D1R_h22 ig f ga0 hga0s i j]
+  rw [nf_D1R_h23 ig f ga0 ga1 hfs hga0s hga1s i j]
+  rw [nf_D1R_h24 ig f ga0 hga0s i j]
+  rw [nf_D1R_h25 ig cg f ga0 ga1 higs hcgs hga0s hga1s hcol i j]
+  rw [nf_D1R_h26 ig cg f ga0 hcgs hfs hga0s hcol i j]
+  rw [nf_D1R_h27 ig cg f ga0 ga1 higs hcgs hga0s hga1s hcol i j]
+  rw [nf_D1R_h28 ig cg f ga0 hcgs hga0s hcol i j]
+  rw [nf_D1R_h29 ig cg f ga0 ga1 higs hcgs hga1s hcol i j]
+  rw [nf_D1R_h30 ig cg f ga0 hcgs hfs hga0s hcol i j]
+  rw [nf_D1R_h31 ig cg f ga0 ga1 higs hcgs hfs hga1s hcol i j]
+  rw [nf_D1R_h32 ig cg f ga0 higs hcgs hfs hga0s hcol i j]
+  rw [nf_D1R_h33 ig cg f ga0 ga1 higs hcgs i j]
+  rw [nf_D1R_h34 ig cg f ga0 gbg higs hcgs i j]
+  rw [nf_D1R_h35 ig cg f ga0 ga1 higs hcgs hfs hga1s i j]
+  rw [nf_D1R_h36 ig cg f ga0 gbg higs hcgs hfs hgbgs i j]
+  rw [nf_D1R_h37 ig f ga0 ga1 hga0s i j]
+  rw [nf_D1R_h38 ig f ga0 hga0s i j]
+  rw [nf_D1R_h15 ig f ga0 ga1 j i]
+  rw [nf_D1R_h16 ig f ga0 j i]
+  rw [nf_D1R_h41 ig cg f ga0 ga1 higs hcgs hga0s hga1s hcol i j]
+  rw [nf_D1R_h42 ig cg f ga0 higs hcgs hga0s hcol i j]
+  rw [nf_D1R_h43 ig cg f ga0 ga1 higs hcgs hga1s hcol i j]
+  rw [nf_D1R_h44 ig cg f ga0 hcgs hga0s hcol i j]
+  rw [nf_D1R_h45 ig f ga0 ga1 hga0s i j]
+  rw [nf_D1R_h46 ig f ga0 hga0s i j]
+  rw [nf_D1R_h47 ig f ga0 ga1 hfs hga0s i j]
+  rw [nf_D1R_h48 ig f ga0 hga0s i j]
+  rw [nf_D1R_h49 ig cg f ga0 ga1 higs hcgs hga0s hga1s hcol i j]
+  rw [nf_D1R_h50 ig cg f ga0 higs hcgs hga0s hcol i j]
+  rw [nf_D1R_h51 ig cg f ga0 ga1 higs hcgs hga0s hga1s hcol i j]
+  rw [nf_D1R_h52 ig cg f ga0 hcgs hga0s hcol i j]
+  rw [nf_D1R_h53 ig f ga0 ga1 hga1s i j]
+  rw [nf_D1R_h54 ig f ga0 hga0s i j]
+  rw [nf_D1R_h55 ig f ga0 ga1 higs hfs hga1s i j]
+  rw [nf_D1R_h56 ig f ga0 higs hfs hga0s i j]
+  ring
 
 theorem first_derivative_remainder_normal_form {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
-    (ddg dga0 dga1 dgbg dgb : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
     (hcgs : ∀ a b, cg a b = cg b a)
     (hfs : ∀ a b, f a b = f b a)
-    (hdgs2 : ∀ m a b, dg m a b = dg m b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
     (hgbgs : ∀ a b k, gbg a b k = gbg b a k)
-    (hdga0s : ∀ m a b k, dga0 m a b k = dga0 m b a k)
-    (hdga1s : ∀ m a b k, dga1 m a b k = dga1 m b a k)
-    (hdgbgs : ∀ m a b k, dgbg m a b k = dgbg m b a k)
-    (hddgs : ∀ m k a b, ddg m k a b = ddg m k b a)
-    (hf3s : ∀ m a b, f3 m a b = f3 m b a)
-    (hgbs : ∀ a b l, gb a b l = gb b a l)
-    (hdgbs : ∀ m a b l, dgb m a b l = dgb m b a l)
-    (hdigs : ∀ m a b, dig m a b = dig m b a)
     (hcol : ∀ l e, (∑ k, cg k e * ig k l) = if l = e then (1 : ℝ) else 0)
-    (hga1e : ∀ a b k, ga1 a b k = (1 / 2 : ℝ) * ∑ l, ig k l * gb a b l)
-    (hdga1e : ∀ m a b k, dga1 m a b k = (1 / 2 : ℝ) * ∑ l,
-      (dig m k l * gb a b l + ig k l * dgb m a b l))
-    (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
-    (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
-    (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
     (i j : Fin n) :
     firstDerivativeRemainder ig cg f ga0 ga1 gbg i j =
       ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg i a * f b c * ga0 j d b * ga1 e r a * ig c e * ig
@@ -4519,8 +2646,6 @@ theorem first_derivative_remainder_normal_form {n : ℕ} (ig cg f : Fin n → Fi
       + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d))
       + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j b * ig c d)) := by
   exact (d1r_expand ig cg f ga0 ga1 gbg i j).trans
-    (d1r_normalized ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
-      hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j)
+    (d1r_normalized ig cg f ga0 ga1 gbg higs hcgs hfs hga0s hga1s hgbgs hcol i j)
 
-end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm

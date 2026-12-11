@@ -1,189 +1,193 @@
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
 
-/-!
-# The mean curvature vector of an isometric immersion
+public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
 
-`DifferentialGeometry` carries the vector-valued second fundamental form of a Riemannian
-isometric immersion, `secondFundamentalFormAt`, with values in
-`IsRiemannianIsometricImmersion.normalSpaceAt`. It does not carry its metric trace. This
-file adds that trace: the **mean curvature vector** `Hvec = tr_{gN} A`.
-
-## Main definitions
-
-* `meanCurvatureVectorInBasis h basis gInv` — the trace `gInv i j • A (basis i) (basis j)`
-  relative to a basis of the tangent space and a matrix of inverse-metric components.
-* `meanCurvatureVectorAt h x` — the mean curvature vector, obtained by instantiating the
-  above at the chart frame `chartFrameBasisAt x` and the library's inverse chart Gram matrix,
-  the convention of the library's chart Gram matrix, Voss-Weyl divergence and Laplacian.
-* `meanCurvatureVectorAmbientAt h x` — the same vector read in the ambient tangent space.
-
-## Conventions
-
-The basis-relative shape follows `Operator.metricTrace0S2TensorInBasis`, which traces a
-`(0, s+2)`-tensor as `∑ i, ∑ j, gInv i j • …`, and the correctness of the component matrix
-is expressed with the library's own `Tensor0SBundle.MetricInverseInBasis` predicate rather
-than a matrix inverse. The canonical instance uses the library's `chartInvGramMatrix`, so no new
-inverse-metric construction is introduced.
-
-Tracing against a basis, rather than summing over a `gN`-orthonormal basis, avoids
-installing a second `InnerProductSpace` structure on `TangentSpace IN x` alongside the one
-coming from the model space; that clash is why the library elsewhere resorts to
-`attribute [-instance]`.
-
-The value lies in `h.normalSpaceAt x` by construction, so normality is a typing fact rather
-than a theorem, and no orientation or unit normal is chosen. The definition is therefore
-available in every codimension and on non-orientable submanifolds.
-
-## Remaining work
-
-`meanCurvatureVectorInBasis` is independent of the chosen basis, by
-`Tensor0SBundle.MetricInverseInBasis.unique` once both bases are related by a change of
-basis. The library proves uniqueness of `gInv` for a *fixed* basis
-(`MetricInverseInBasis.unique`) and its symmetry (`MetricInverseInBasis.symmetric`), but has
-no cross-basis invariance lemma for a metric trace, so that statement is left to a
-follow-up rather than asserted here.
--/
+public section
 
 set_option autoImplicit false
-
 noncomputable section
 
-open Bundle Function Manifold
-open scoped ContDiff Manifold BigOperators
+open Bundle Filter Manifold Set DifferentialGeometry
+open scoped Topology Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry
 
-variable {EN HN N E H M : Type*}
-  [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
-  [NeZero (Module.finrank ℝ EN)]
-  [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN} [IN.Boundaryless]
-  [TopologicalSpace N] [ChartedSpace HN N] [IsManifold IN ∞ N]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)]
-  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
+  [IsManifold 𝓘(ℝ, E) ∞ M]
 
-section MeanCurvature
+private theorem continuous_restricted_diskMapCovariantPartial
+    (N : TopologicalSpace.Opens ℂ)
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
+    (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
+    (v w : ℂ) :
+    Continuous (fun q : N =>
+      (⟨U q, diskMapCovariantPartial g U q v w⟩ : TangentBundle 𝓘(ℝ, E) M)) := by
+  have hUon : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := by
+    intro z hz
+    exact (contMDiffAt_subtype_iff.mp
+      (hU.contMDiffAt (x := (⟨z, hz⟩ : N)))).contMDiffWithinAt
+  apply continuous_iff_continuousAt.mpr
+  intro q₀
+  rw [FiberBundle.continuousAt_totalSpace]
+  refine ⟨hU.continuous.continuousAt, ?_⟩
+  let α : M := U q₀
+  let s : Set ℂ := (N : Set ℂ) ∩ U ⁻¹' (chartAt E α).source
+  let e := trivializationAt E (TangentSpace 𝓘(ℝ, E)) α
+  have hs : IsOpen s :=
+    hUon.continuousOn.isOpen_inter_preimage N.isOpen (chartAt E α).open_source
+  have hq₀ : (q₀ : ℂ) ∈ s := ⟨q₀.property, mem_chart_source E (U q₀)⟩
+  have hUs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s := hUon.mono inter_subset_left
+  have hsrc : ∀ z ∈ s, U z ∈ (chartAt E α).source := fun _ hz => hz.2
+  have hc : ContDiffAt ℝ ∞
+      (fun z : ℂ => e.continuousLinearMapAt ℝ (U z)
+        (diskMapCovariantPartial g U z v w)) q₀ :=
+    (contDiffOn_diskMapCovariantPartial_trivAt g hs hUs hsrc v w).contDiffAt
+      (hs.mem_nhds hq₀)
+  have hcN : ContinuousAt
+      (fun q : N => e.continuousLinearMapAt ℝ (U q)
+        (diskMapCovariantPartial g U q v w)) q₀ :=
+    hc.continuousAt.comp continuous_subtype_val.continuousAt
+  change ContinuousAt
+    (fun q : N => (e (⟨U q, diskMapCovariantPartial g U q v w⟩ :
+      TangentBundle 𝓘(ℝ, E) M)).2) q₀
+  refine hcN.congr_of_eventuallyEq ?_
+  have hpre : ∀ᶠ q : N in 𝓝 q₀, U q ∈ (chartAt E α).source :=
+    hU.continuous.continuousAt
+      ((chartAt E α).open_source.mem_nhds (mem_chart_source E (U q₀)))
+  filter_upwards [hpre] with q hq
+  have hb : U q ∈ e.baseSet := by
+    change U q ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) α).baseSet
+    rw [TangentBundle.trivializationAt_baseSet]
+    exact hq
+  exact (Trivialization.continuousLinearMapAt_apply_of_mem ℝ e hb
+    (diskMapCovariantPartial g U q v w)).symm
 
-variable {gN : SmoothRiemannianMetric IN N}
-  {gM : SmoothRiemannianMetric I M} {iota : N → M}
-
-/-- The metric trace of the second fundamental form relative to a basis of the tangent space
-and a matrix `gInv` of inverse-metric components:
-
-`∑ i, ∑ j, gInv i j • A (basis i) (basis j)`.
-
-The intended `gInv` satisfies `Tensor0SBundle.MetricInverseInBasis gN x basis gInv`; for the
-mean curvature vector proper, use `meanCurvatureVectorAt`, which supplies the canonical
-coordinate frame and its inverse-metric components. -/
-def meanCurvatureVectorInBasis
-    {Idx : Type*} [Fintype Idx]
-    (h : IsRiemannianIsometricImmersion gN gM iota) {x : N}
-    (basis : Module.Basis Idx ℝ (TangentSpace IN x))
-    (gInv : Idx → Idx → ℝ) :
-    h.normalSpaceAt x :=
-  ∑ i : Idx, ∑ j : Idx,
-    gInv i j • h.secondFundamentalFormAt x (basis i) (basis j)
-
-omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
-    [IN.Boundaryless] [I.Boundaryless] in
-theorem meanCurvatureVectorInBasis_eq_sum
-    {Idx : Type*} [Fintype Idx]
-    (h : IsRiemannianIsometricImmersion gN gM iota) {x : N}
-    (basis : Module.Basis Idx ℝ (TangentSpace IN x))
-    (gInv : Idx → Idx → ℝ) :
-    meanCurvatureVectorInBasis h basis gInv =
-      ∑ i : Idx, ∑ j : Idx,
-        gInv i j • h.secondFundamentalFormAt x (basis i) (basis j) :=
-  rfl
-
-/-- The chart frame at `x`: the library's `chartBasisVecFiber x · x`, which is the model basis
-`chartModelBasis` read in the tangent space at the centre of the chart. It is the frame the
-library's chart Gram matrix, Voss-Weyl divergence and Laplacian use. -/
-def chartFrameBasisAt (x : N) : Module.Basis (Fin (Module.finrank ℝ EN)) ℝ (TangentSpace IN x) :=
-  (Tensor.Coordinates.chartModelBasis EN).map
-    (tangentSpaceModelContinuousLinearEquiv (I := IN) x).symm.toLinearEquiv
-
-omit [NeZero (Module.finrank ℝ EN)] [IN.Boundaryless] in
-theorem chartFrameBasisAt_apply (x : N) (i : Fin (Module.finrank ℝ EN)) :
-    chartFrameBasisAt (IN := IN) x i = Tensor.Coordinates.chartBasisVecFiber (I := IN) x i x := by
-  rw [chartFrameBasisAt, Module.Basis.map_apply, Tensor.Coordinates.chartBasisVecFiber,
-    TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source HN x)]
-  exact (tangentCoordChange_self (I := IN) (mem_extChartAt_source x)).symm
-
-omit [NeZero (Module.finrank ℝ EN)] [IN.Boundaryless] in
-/-- The library's inverse chart Gram matrix at the centre is the inverse metric in the chart
-frame. -/
-theorem metricInverseInBasis_chartInvGramMatrix (gN : SmoothRiemannianMetric IN N) (x : N) :
-    Tensor0SBundle.MetricInverseInBasis (I := IN) gN x (chartFrameBasisAt x)
-      (fun i j ↦ Operator.chartInvGramMatrix (I := IN) gN x x i j) := by
-  have hx : x ∈ (trivializationAt EN (TangentSpace IN) x).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' x
-  have h₁ := Operator.chartInvGramMatrix_mul_chartGramMatrix (I := IN) gN x hx
-  have h₂ := Operator.chartGramMatrix_mul_chartInvGramMatrix (I := IN) gN x hx
-  intro i j
-  have e₁ := congrFun (congrFun h₁ i) j
-  have e₂ := congrFun (congrFun h₂ i) j
-  simp only [Matrix.mul_apply, Matrix.one_apply, Tensor.Coordinates.chartGramMatrix_apply] at e₁ e₂
-  simp only [chartFrameBasisAt_apply]
-  exact ⟨e₁, e₂⟩
-
-/-- The **mean curvature vector** of an isometric immersion at `x`: the metric trace of the
-second fundamental form, taken in the chart frame at `x` against the library's inverse chart
-Gram matrix.
-
-By construction the value lies in `h.normalSpaceAt x`, so the definition needs neither an
-orientation nor a unit normal, and applies in any codimension. -/
-def meanCurvatureVectorAt
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    h.normalSpaceAt x :=
-  meanCurvatureVectorInBasis h (chartFrameBasisAt x)
-    (fun i j ↦ Operator.chartInvGramMatrix (I := IN) gN x x i j)
-
-/-- The mean curvature vector regarded as an ambient tangent vector at `iota x`. -/
-def meanCurvatureVectorAmbientAt
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    TangentSpace I (iota x) :=
-  (meanCurvatureVectorAt h x : TangentSpace I (iota x))
-
-omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
-    [IN.Boundaryless] [I.Boundaryless] in
-@[simp]
-theorem meanCurvatureVectorAt_eq_inBasis
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    meanCurvatureVectorAt h x =
-      meanCurvatureVectorInBasis h (chartFrameBasisAt x)
-        (fun i j ↦ Operator.chartInvGramMatrix (I := IN) gN x x i j) :=
-  rfl
-
-omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
-    [IN.Boundaryless] [I.Boundaryless] in
-@[simp]
-theorem meanCurvatureVectorAmbientAt_coe
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    meanCurvatureVectorAmbientAt h x =
-      (meanCurvatureVectorAt h x : TangentSpace I (iota x)) :=
-  rfl
-
-omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
-    [IN.Boundaryless] [I.Boundaryless] in
-/-- The mean curvature vector is normal to the immersed submanifold. Immediate from its
-type; stated in ambient form, which is how extrinsic computations use it. -/
-theorem meanCurvatureVectorAmbientAt_mem_normalSpaceAt
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    meanCurvatureVectorAmbientAt h x ∈ h.normalSpaceAt x :=
-  (meanCurvatureVectorAt h x).2
-
-omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
-    [IN.Boundaryless] [I.Boundaryless] in
-/-- The mean curvature vector is `gM`-orthogonal to every pushed-forward tangent vector. -/
-theorem inner_meanCurvatureVectorAmbientAt_mfderiv_eq_zero
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) (u : TangentSpace IN x) :
-    gM.inner (iota x) (meanCurvatureVectorAmbientAt h x) (mfderiv IN I iota x u) = 0 :=
-  (h.mem_normalSpaceAt_iff x (meanCurvatureVectorAmbientAt h x)).mp
-    (meanCurvatureVectorAt h x).2 u
-
-end MeanCurvature
+theorem continuous_meanCurvature_of_continuous_unitNormal
+    (N : TopologicalSpace.Opens ℂ)
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
+    (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
+    (hi : ∀ q : N, Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
+    (ν : ∀ q : N, TangentSpace 𝓘(ℝ, E) (U q))
+    (hν : Continuous
+      (fun q : N => (⟨U q, ν q⟩ : TangentBundle 𝓘(ℝ, E) M)))
+    (hnormal : ∀ (q : N) (v : ℂ),
+      g.inner (U q) (ν q)
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q v) = 0) :
+    let f : N → M := fun q => U q
+    let gN := g.pullback f hU hi
+    let H : N → ℝ := fun q =>
+      let II := secondFundamentalFormAmbientAt gN g f q
+      let A := g.inner (U q) (diskMapPartial U q 1) (diskMapPartial U q 1)
+      let B := g.inner (U q) (diskMapPartial U q 1) (diskMapPartial U q Complex.I)
+      let C := g.inner (U q) (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I)
+      (C * g.inner (U q) (ν q) (II (1 : ℂ) (1 : ℂ)) +
+          A * g.inner (U q) (ν q) (II Complex.I Complex.I) -
+          2 * B * g.inner (U q) (ν q) (II (1 : ℂ) Complex.I)) /
+        (A * C - B ^ 2)
+    Continuous H := by
+  let f : N → M := fun q => U q
+  let gN := g.pullback f hU hi
+  let Q (q : N) : ℂ →L[ℝ] ℂ →L[ℝ] E :=
+    secondFundamentalFormAmbientAt gN g f q
+  let A : N → ℝ := fun q =>
+    g.inner (U q) (diskMapPartial U q 1) (diskMapPartial U q 1)
+  let B : N → ℝ := fun q =>
+    g.inner (U q) (diskMapPartial U q 1) (diskMapPartial U q Complex.I)
+  let C : N → ℝ := fun q =>
+    g.inner (U q) (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I)
+  let P : ℂ → N → ℝ := fun v q =>
+    g.inner (U q) (ν q) (diskMapCovariantPartial g U q v v)
+  have hUon : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (N : Set ℂ) := by
+    intro z hz
+    exact (contMDiffAt_subtype_iff.mp
+      (hU.contMDiffAt (x := (⟨z, hz⟩ : N)))).contMDiffWithinAt
+  have hcoef (v w : ℂ) : Continuous
+      (fun q : N => g.inner (U q) (diskMapPartial U q v) (diskMapPartial U q w)) :=
+    (contDiffOn_diskMapMetricPairing g N.isOpen hUon v w).continuousOn.comp_continuous
+      continuous_subtype_val (fun q => q.property)
+  have hA : Continuous A := hcoef 1 1
+  have hB : Continuous B := hcoef 1 Complex.I
+  have hC : Continuous C := hcoef Complex.I Complex.I
+  have hP (v : ℂ) : Continuous (P v) := by
+    have hpartial := continuous_restricted_diskMapCovariantPartial N g U hU v v
+    have hpair : Continuous
+        (fun q : N => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
+          (g.inner (U q) (ν q) (diskMapCovariantPartial g U q v v))) :=
+      Continuous.clm_bundle_apply₂
+        (F₁ := E) (F₂ := E) (F₃ := ℝ)
+        (E₁ := fun x : M => TangentSpace 𝓘(ℝ, E) x)
+        (E₂ := fun x : M => TangentSpace 𝓘(ℝ, E) x)
+        (E₃ := Bundle.Trivial M ℝ) (b := fun q : N => U q)
+        (ψ := fun q => g.inner (U q)) (v := ν)
+        (w := fun q => diskMapCovariantPartial g U q v v)
+        (g.contMDiff.continuous.comp hU.continuous) hν hpartial
+    apply continuous_iff_continuousAt.mpr
+    intro q
+    have h := hpair.continuousAt (x := q)
+    rw [FiberBundle.continuousAt_totalSpace] at h
+    exact h.2
+  have hdf (q : N) :
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f q : ℂ →L[ℝ] E) =
+        mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q :=
+    DifferentialGeometry.mfderiv_restrict_open U N q
+  have hnormalU (q : N) (v : ℂ) :
+      g.inner (U q) (ν q) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q v) = 0 :=
+    (congrArg (fun L : ℂ →L[ℝ] E => g.inner (U q) (ν q) (L v)) (hdf q)).symm.trans
+      (hnormal q v)
+  have hdiag (q : N) (v : ℂ) :
+      g.inner (U q) (ν q) (Q q v v) = P v q :=
+    inner_secondFundamentalForm_disk_diagonal_eq_covariantPartial
+      N gN g U hU q (ν q) (hnormalU q) v
+  have hdiagfun (v : ℂ) : (fun q : N => g.inner (U q) (ν q) (Q q v v)) = P v :=
+    funext (fun q => hdiag q v)
+  have hdiagc (v : ℂ) : Continuous (fun q : N => g.inner (U q) (ν q) (Q q v v)) := by
+    rw [hdiagfun v]
+    exact hP v
+  have hpol (q : N) : 2 * g.inner (U q) (ν q) (Q q (1 : ℂ) Complex.I) =
+      P (1 + Complex.I) q - P 1 q - P Complex.I q := by
+    let ℓ : E →L[ℝ] ℝ := g.inner (U q) (ν q)
+    change 2 * ℓ (Q q (1 : ℂ) Complex.I) =
+      P (1 + Complex.I) q - P 1 q - P Complex.I q
+    have hsymm : Q q Complex.I (1 : ℂ) = Q q (1 : ℂ) Complex.I :=
+      secondFundamentalFormAmbientAt_symmetric gN g
+        ((hU.contMDiffAt (x := q)).of_le (by simp)) Complex.I (1 : ℂ)
+    have hQdiag (v : ℂ) : ℓ (Q q v v) = P v q := hdiag q v
+    have h := hQdiag (1 + Complex.I)
+    simp only [map_add, _root_.add_apply, hsymm] at h
+    rw [hQdiag (1 : ℂ), hQdiag Complex.I] at h
+    linarith only [h]
+  have hmixed : (fun q : N => g.inner (U q) (ν q) (Q q (1 : ℂ) Complex.I)) =
+      fun q => (P (1 + Complex.I) q - P 1 q - P Complex.I q) / 2 := by
+    funext q
+    let ℓ : E →L[ℝ] ℝ := g.inner (U q) (ν q)
+    change ℓ (Q q (1 : ℂ) Complex.I) =
+      (P (1 + Complex.I) q - P 1 q - P Complex.I q) / 2
+    have h : 2 * ℓ (Q q (1 : ℂ) Complex.I) =
+        P (1 + Complex.I) q - P 1 q - P Complex.I q := hpol q
+    linarith only [h]
+  have hmixedc : Continuous
+      (fun q : N => g.inner (U q) (ν q) (Q q (1 : ℂ) Complex.I)) := by
+    rw [hmixed]
+    exact (((hP (1 + Complex.I)).sub (hP 1)).sub (hP Complex.I)).div_const 2
+  have hdet (q : N) : 0 < A q * C q - B q ^ 2 := by
+    have hinj : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U q) := by
+      rw [← hdf q]
+      exact hi q
+    exact Real.sqrt_pos.mp (riemannianAreaDensity_pos_of_injective_mfderiv g hinj)
+  change Continuous (fun q : N =>
+    (C q * g.inner (U q) (ν q) (Q q (1 : ℂ) (1 : ℂ)) +
+        A q * g.inner (U q) (ν q) (Q q Complex.I Complex.I) -
+        2 * B q * g.inner (U q) (ν q) (Q q (1 : ℂ) Complex.I)) /
+      (A q * C q - B q ^ 2))
+  exact (((hC.mul (hdiagc 1)).add (hA.mul (hdiagc Complex.I))).sub
+    ((continuous_const.mul hB).mul hmixedc)).div
+      ((hA.mul hC).sub (hB.pow 2)) (fun q => ne_of_gt (hdet q))
 
 end DifferentialGeometry.Geometry

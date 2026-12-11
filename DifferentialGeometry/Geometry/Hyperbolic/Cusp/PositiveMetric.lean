@@ -3,15 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthFrame
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Scaling
-import Mathlib.Analysis.Convex.PathConnected
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthMap
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ShiftedModelFrame
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -80,7 +86,7 @@ theorem positiveModel_preserves_positiveMetric (r₀ : ℝ)
 variable {H : FiniteVolumeHyperbolicModel}
 
 theorem positiveMap_preserves_positiveMetric (Tr : HyperbolicTruncation H)
-    (i : Fin Tr.count) {q : V₂ → Torus}
+    (i : Fin Tr.count) {q : V₂ → Topology.Torus}
     (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =

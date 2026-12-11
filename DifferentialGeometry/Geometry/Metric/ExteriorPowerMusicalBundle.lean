@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerRiemannian
-import DifferentialGeometry.Geometry.Metric.BundleMusical
-import DifferentialGeometry.Tensor.Alternating.Bundle.Defs
-import DifferentialGeometry.Bundle.Hom.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Equiv
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Metric.BundleMusical
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerRiemannian
+public import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,14 +19,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private def dualToAlternating (k : ℕ) :
     ((⋀[ℝ]^k E) →L[ℝ] ℝ) →L[ℝ] E [⋀^Fin k]→L[ℝ] ℝ := by
-  let : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.completeSpace ℝ _
   exact (musicalEquiv k).toContinuousLinearMap.comp
     (InnerProductSpace.toDual ℝ (⋀[ℝ]^k E)).symm.toContinuousLinearEquiv.toContinuousLinearMap
 
 private theorem dualToAlternating_apply (k : ℕ)
     (a : (⋀[ℝ]^k E) →L[ℝ] ℝ) (v : Fin k → E) :
     dualToAlternating k a v = a (ιMulti ℝ k v) := by
-  let : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.complete ℝ _
+  let : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.completeSpace ℝ _
   change musicalEquiv k ((InnerProductSpace.toDual ℝ (⋀[ℝ]^k E)).symm a) v = _
   rw [musicalEquiv_apply, InnerProductSpace.toDual_symm_apply]
 
@@ -42,9 +47,9 @@ private theorem musicalEquiv_inCoordinates (k : ℕ) (x y : B)
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     (trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) x
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) x
         ⟨y, exteriorPower.musicalEquiv k u⟩).2 =
       exteriorPower.dualToAlternating k
         ((trivializationAt ((⋀[ℝ]^k F) →L[ℝ] ℝ)
@@ -52,7 +57,7 @@ private theorem musicalEquiv_inCoordinates (k : ℕ) (x y : B)
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   rw [FiberBundle.trivializationAt_continuousAlternatingMap_apply, hom_trivializationAt_apply]
   apply ContinuousAlternatingMap.ext
   intro v
@@ -81,22 +86,22 @@ theorem contMDiff_musicalEquiv_map (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiff (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) (IB.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ)) n
       (fun p : TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) =>
         (⟨p.1, exteriorPower.musicalEquiv k p.2⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)))) := by
+          (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)))) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := isContMDiffRiemannianBundle (IB := IB) (n := n) F V k
   have hdual := (contMDiff_id :
     ContMDiff (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) n
       (fun p : TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) => p)).innerSL_bundle
   intro p
   have hd := hdual p
-  rw [contMDiffAt_totalSpace] at hd ⊢
+  rw [contMDiffAt_totalSpace_iff] at hd ⊢
   refine ⟨hd.1, ?_⟩
   have hL : ContMDiff 𝓘(ℝ, (⋀[ℝ]^k F) →L[ℝ] ℝ) 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ) n
       (exteriorPower.dualToAlternating (E := F) k) :=
@@ -113,7 +118,7 @@ theorem contMDiff_musicalEquiv (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiff IB (IB.prod 𝓘(ℝ, (⋀[ℝ]^k F) →L[ℝ] F [⋀^Fin k]→L[ℝ] ℝ)) n
       (fun x => (⟨x, (exteriorPower.musicalEquiv (E := V x) k).toContinuousLinearMap⟩ :
         TotalSpace ((⋀[ℝ]^k F) →L[ℝ] F [⋀^Fin k]→L[ℝ] ℝ)
@@ -121,14 +126,14 @@ theorem contMDiff_musicalEquiv (k : ℕ) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   exact ContMDiff.clm_bundle_of_map (contMDiff_musicalEquiv_map F V k)
 
 theorem contMDiff_musicalEquiv_symm (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiff IB (IB.prod 𝓘(ℝ, (F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ⋀[ℝ]^k F)) n
       (fun x => (⟨x, (exteriorPower.musicalEquiv (E := V x) k).symm.toContinuousLinearMap⟩ :
         TotalSpace ((F [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] ⋀[ℝ]^k F)
@@ -136,8 +141,8 @@ theorem contMDiff_musicalEquiv_symm (k : ℕ) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
-  let : CompleteSpace (⋀[ℝ]^k F) := FiniteDimensional.complete ℝ _
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
+  let : CompleteSpace (⋀[ℝ]^k F) := FiniteDimensional.completeSpace ℝ _
   have h := (contMDiff_musicalEquiv (IB := IB) (n := n) F V k).clm_bundle_inverse
     (fun _ => ContinuousLinearMap.isInvertible_equiv)
   simpa using h
@@ -146,16 +151,16 @@ theorem contMDiff_musicalEquiv_symm_map (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiff (IB.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ)) (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) n
       (fun p : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) =>
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) =>
         (⟨p.1, (exteriorPower.musicalEquiv k).symm p.2⟩ :
           TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)))) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   exact (contMDiff_musicalEquiv_symm F V k).clm_bundle_map
 
 end Bundle.ExteriorPower

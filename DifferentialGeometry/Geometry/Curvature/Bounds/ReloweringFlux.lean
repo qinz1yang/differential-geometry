@@ -1,12 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
+
+public section
 
 noncomputable section
 
+open DifferentialGeometry.Geometry.Connection
+
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.TensorMetric (reLower metricDiffSq metricDiffSq_def reLowerDefSq_le)
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (reLower metricDiffSq metricDiffSq_def reLowerDefSq_le)
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

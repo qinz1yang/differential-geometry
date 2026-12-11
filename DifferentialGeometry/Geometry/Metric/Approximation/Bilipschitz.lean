@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
-import Mathlib.Topology.MetricSpace.Isometry
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R ε a : ℝ}
 
-namespace PointedBallApprox
 
-private theorem distortion_le_of_dist_bounds (ha : 0 ≤ a)
+
+theorem distortion_le_of_dist_bounds (ha : 0 ≤ a)
     (f : BallCarrier p R → Y)
     (hdist : ∀ x x' : BallCarrier p R,
       (1 - a) * dist x.val x'.val ≤ dist (f x) (f x') ∧
@@ -61,5 +65,5 @@ def ofIsometryEquiv (e : X ≃ᵢ Y) (p : X) (hε : 0 < ε) (hεR : ε < R) :
     refine ⟨⟨e.symm y, hx⟩, ?_⟩
     simpa using hε
 
-end PointedBallApprox
-end GC.MetricGeometry
+
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox

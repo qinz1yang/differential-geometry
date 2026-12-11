@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+public import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
+
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -7,7 +11,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -59,8 +63,8 @@ theorem exists_contDiffOn_extension_of_model
     exact ⟨hpW, neg_neg_of_pos hρ, hρ⟩
   let g : E → F := fun z ↦ gext (e.symm z).2 (e.symm z).1
   have hg : ContDiffOn ℝ ∞ g V := by
-    exact hgext.comp ((hi.mono (fun z hz ↦ hz.1.1)).snd.prodMk
-      (hi.mono (fun z hz ↦ hz.1.1)).fst)
+    exact hgext.comp ((hi.mono (fun z hz ↦ by exact hz.1.1)).snd.prodMk
+      (hi.mono (fun z hz ↦ by exact hz.1.1)).fst)
       (fun z hz ↦ ⟨mem_univ _, hWW₀ hz.1.2.1⟩)
   refine ⟨V, hV, hyV, fun z hz ↦ hz.2, g, hg, ?_⟩
   intro z hz

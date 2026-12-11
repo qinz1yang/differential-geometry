@@ -3,15 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import Mathlib.Tactic.Inclusion.Core.Elab
+
+public section
 
 open Set Topology
 
@@ -130,7 +128,7 @@ theorem IsLocallyPolyhedral.of_forall_isOpen_inter_eq {S : Set E}
 
 omit [FiniteDimensional ℝ E] in
 theorem restrict_space_eq_inter_of_openSimplex (K : Geometry.SimplicialComplex ℝ E) {Z : Set E}
-    (hZ : ∀ σ ∈ K.faces, (openSimplex σ ∩ Z).Nonempty → convexHull ℝ (σ : Set E) ⊆ Z) :
+    (hZ : ∀ σ ∈ K.faces, (Analysis.Convex.openSimplex σ ∩ Z).Nonempty → convexHull ℝ (σ : Set E) ⊆ Z) :
     (restrict K Z).space = K.space ∩ Z := by
   apply Subset.antisymm
   · exact subset_inter (space_mono_of_faces_subset (restrict_faces_subset K Z))
@@ -138,7 +136,7 @@ theorem restrict_space_eq_inter_of_openSimplex (K : Geometry.SimplicialComplex �
   · rintro x ⟨hxK, hxZ⟩
     obtain ⟨σ, hσ, hxσ⟩ := exists_face_mem_openSimplex K hxK
     exact (restrict K Z).mem_space_iff.mpr
-      ⟨σ, ⟨hσ, hZ σ hσ ⟨x, hxσ, hxZ⟩⟩, openSimplex_subset_convexHull σ hxσ⟩
+      ⟨σ, ⟨hσ, hZ σ hσ ⟨x, hxσ, hxZ⟩⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hxσ⟩
 
 theorem exists_simplicialComplex_iUnion_isPLSphere_one {ι : Type*} [Finite ι] {J : ι → Set E}
     (hJ : ∀ i, IsPLSphere 1 (J i)) (hdisj : Pairwise fun i j => Disjoint (J i) (J j)) :

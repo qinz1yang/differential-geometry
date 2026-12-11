@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostEndpoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.NoAdmissibleCurve
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostUpperSemicontinuity
+public import DifferentialGeometry.Topology.Compactness.LocallyBounded
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVectorBound
+
+public section
 
 set_option autoImplicit false
 
@@ -9,13 +15,12 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open DifferentialGeometry
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped ContDiff Manifold Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E H M : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -24,16 +29,16 @@ variable {E H M : Type*}
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem lCost_locally_bddAbove_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ q : M,
-      normSq0S (I := I) (S.base.metric t) q 4
-        (S.base.rm04 t q) ≤ K)
+      normSq0S (I := I) (S.metric t) q 4
+        (S.rm04 t q) ≤ K)
     (x y : M) :
     ∃ A : ℝ, ∀ᶠ q in 𝓝 y, lCost S T x q tau < A := by
   classical
@@ -65,7 +70,7 @@ theorem lCost_locally_bddAbove_of_rm
       simpa only [(extChartAt I y).left_inv
         (mem_extChartAt_source (I := I) y)] using hreach
     obtain ⟨ε, hε, hnoBall⟩ :=
-      lNoCurve_nhds (I := I) S hS T x b hb hclock y
+      lNoCurve_nhds (I := I) S hS x b hb y
         (q0 := extChartAt I y y)
         (mem_extChartAt_target (I := I) y) hnoChart
     have hball : ∀ᶠ q in 𝓝 y,
@@ -87,39 +92,119 @@ theorem lCost_locally_bddAbove_of_rm
     norm_num
 
 theorem lCost_bddAbove_on_compact_of_rm
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
     (K T tau : ℝ) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - tau) T, ∀ q : M,
-      normSq0S (I := I) (S.base.metric t) q 4
-        (S.base.rm04 t q) ≤ K)
+      normSq0S (I := I) (S.metric t) q 4
+        (S.rm04 t q) ≤ K)
     (x : M) {Cpt : Set M} (hCpt : IsCompact Cpt) :
     ∃ A : ℝ, 0 ≤ A ∧
       ∀ y ∈ Cpt, lCost S T x y tau ≤ A := by
+  exact DifferentialGeometry.Topology.bddAbove_on_compact_of_locally_bddAbove
+    (fun y => lCost_locally_bddAbove_of_rm (I := I) S hS K T tau htau hreg hRm x y)
+    hCpt
+
+end DifferentialGeometry.RicciFlow
+
+end
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Filter Manifold Set
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open scoped ContDiff Manifold Topology
+
+namespace DifferentialGeometry.RicciFlow
+
+variable {E H M : Type*}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [PseudoMetricSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M]
+  [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
+  {D : Analysis.TimeInterval.RealTimeInterval}
+
+theorem lMinVec_local_bdd_of_rm
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D)
+    (K T : ℝ)
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
+    (tau : ℝ) (htau : 0 < tau)
+    (hreg : Icc (T - tau) T ⊆ D.regular)
+    (hRm : ∀ t ∈ Icc (T - tau) T, ∀ q : M,
+      normSq0S (I := I) (S.metric t) q 4
+        (S.rm04 t q) ≤ K)
+    (x y : M) :
+    ∃ U : Set M, IsOpen U ∧ y ∈ U ∧
+      ∃ C : ℝ, 0 ≤ C ∧
+        ∀ Z : TangentSpace I x,
+          (Z, tau) ∈ lMinDomain S D T x →
+          lExp S D T x Z tau ∈ U →
+          ‖(Z : E)‖ ≤ C := by
   classical
-  have hlocal (y : M) : ∃ U : Set M,
-      IsOpen U ∧ y ∈ U ∧
-        ∃ B : ℝ, ∀ q ∈ U, lCost S T x q tau < B := by
-    obtain ⟨B, hB⟩ :=
-      lCost_locally_bddAbove_of_rm (I := I) S hS K T tau htau
-        hreg hRm x y
-    obtain ⟨U, hUsub, hUopen, hyU⟩ := mem_nhds_iff.mp hB
-    exact ⟨U, hUopen, hyU, B, fun q hq => hUsub hq⟩
-  choose U hUopen hUself B hUbound using hlocal
-  obtain ⟨s, hcover⟩ := hCpt.elim_finite_subcover U hUopen
-    (fun y _hy => mem_iUnion.mpr ⟨y, hUself y⟩)
-  refine ⟨∑ a ∈ s, max 0 (B a), ?_, ?_⟩
-  · exact Finset.sum_nonneg (fun a _ha => le_max_left 0 (B a))
-  · intro y hy
-    rcases mem_iUnion.mp (hcover hy) with ⟨a, ha⟩
-    rcases mem_iUnion.mp ha with ⟨has, hya⟩
-    calc
-      lCost S T x y tau ≤ B a := (hUbound a y hya).le
-      _ ≤ max 0 (B a) := le_max_right _ _
-      _ ≤ ∑ a ∈ s, max 0 (B a) :=
-        Finset.single_le_sum (fun a _ha => le_max_left 0 (B a)) has
+  let b : ℝ := Real.sqrt tau
+  have hb : 0 < b := Real.sqrt_pos.2 htau
+  have hb2 : b ^ 2 = tau := Real.sq_sqrt htau.le
+  have hregSq : Icc (T - b ^ 2) T ⊆ D.regular := by
+    simpa only [hb2] using hreg
+  have hRmSq : ∀ t ∈ Icc (T - b ^ 2) T, ∀ q : M,
+      normSq0S (I := I) (S.metric t) q 4
+        (S.rm04 t q) ≤ K := by
+    simpa only [hb2] using hRm
+  obtain ⟨A, hA⟩ :=
+    lCost_locally_bddAbove_of_rm (I := I) S hS K T tau htau
+      hreg hRm x y
+  obtain ⟨U, hUcost, hUopen, hyU⟩ := mem_nhds_iff.mp hA
+  refine ⟨U, hUopen, hyU, ?_⟩
+  by_contra hbound
+  push Not at hbound
+  choose Z hZmin hZend hZnorm using
+    fun n : ℕ => hbound (n : ℝ) (Nat.cast_nonneg n)
+  have hdom (n : ℕ) : b ∈ lRegularizedDomain S D T x (Z n) := by
+    have hn : (Z n, tau) ∈ lExpPosDom S D T x :=
+      ((mem_lMinDomain S T x (Z n) tau).1 (hZmin n)).1
+    exact ((mem_lExpPosDom S T x (Z n) tau).1 hn).2.2
+  have hact (n : ℕ) :
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b ≤ A := by
+    have hn := ((mem_lMinDomain S T x (Z n) tau).1 (hZmin n)).2
+    have heq :
+        lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b =
+          lCost S T x (lExp S D T x (Z n) tau) tau := by
+      calc
+        lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 b =
+            lLength S T
+              (squareRootReparametrization (lRegularizedCurve S D T x (Z n))) 0 tau := by
+          simpa only [b] using
+            (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T
+              (lRegularizedCurve S D T x (Z n)) tau htau.le).symm
+        _ = lCost S T x (lExp S D T x (Z n) tau) tau := by
+          rw [show squareRootReparametrization (lRegularizedCurve S D T x (Z n)) =
+            (fun r => lRegularizedCurve S D T x (Z n) (Real.sqrt r)) by rfl]
+          simpa only [lExp] using hn
+    rw [heq]
+    exact (hUcost (hZend n)).le
+  have hbounded : Bornology.IsBounded
+      (range (fun n : ℕ => (Z n : E))) := by
+    exact lRegInit_bound_of_rm (I := I) S hS K T hg x b A hb
+      hregSq hRmSq Z hdom hact
+  obtain ⟨C, hC⟩ := hbounded.exists_norm_le
+  obtain ⟨n, hn⟩ := exists_nat_gt C
+  have hnorm : ‖(Z n : E)‖ ≤ C :=
+    hC (Z n : E) ⟨n, rfl⟩
+  exact (not_lt_of_ge hnorm) (hn.trans (hZnorm n))
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
+end
 end

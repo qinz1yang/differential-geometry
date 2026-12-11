@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Topology.SeparatedMap
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Topology.SeparatedMap
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+public import DifferentialGeometry.Geometry.Boundary.Collar
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,88 +17,10 @@ open scoped Topology ContDiff Manifold NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
 
--- This is the local part of the singleton-fiber openness proof in
--- Topology.Maps.CoincidentGerms; no global local-injectivity premise is needed.
-private theorem eventually_singleton_fiber
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [CompactSpace X] [T2Space Y] {f : X → Y} (hf : Continuous f)
-    {x : X} {U : Set X} (hU : IsOpen U) (hxU : x ∈ U)
-    (hinj : Set.InjOn f U) (hsingle : ∀ y, f y = f x → y = x) :
-    ∀ᶠ z in 𝓝 x, ∀ y, f y = f z → y = z := by
-  let V : Set Y := (f '' Uᶜ)ᶜ
-  have hV : IsOpen V := (hf.isClosedMap _ hU.isClosed_compl).isOpen_compl
-  have hxV : f x ∈ V := by
-    rintro ⟨y, hy, hfy⟩
-    exact hy ((hsingle y hfy).symm ▸ hxU)
-  apply Filter.mem_of_superset ((hV.preimage hf).mem_nhds hxV)
-  intro z hz y hfy
-  have hzU : z ∈ U := by
-    by_contra h
-    exact hz ⟨z, h, rfl⟩
-  have hyU : y ∈ U := by
-    by_contra h
-    exact hz ⟨y, h, hfy⟩
-  exact hinj hyU hzU hfy
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
--- Reuses the open-subtype normal-form argument of EmbeddedSubdisk, with the
--- arbitrary open neighborhood supplied by the actual smooth extension.
-private theorem exists_injective_regular_neighborhood
-    {Q : ℂ → M} {N : Set ℂ} (hN : IsOpen N)
-    (hQ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ Q N)
-    {a : ℂ} (ha : a ∈ N)
-    (hrank : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q a)) :
-    ∃ V : Set ℂ, IsOpen V ∧ a ∈ V ∧ V ⊆ N ∧
-      Set.InjOn Q V ∧ ∀ z ∈ V, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q z) := by
-  let S : TopologicalSpace.Opens ℂ := ⟨N, hN⟩
-  let F : S → M := fun z => Q z
-  let aS : S := ⟨a, ha⟩
-  have hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F :=
-    hQ.comp_contMDiff contMDiff_subtype_val (fun z => z.property)
-  have hDF : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F aS) := by
-    change Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun z : S => Q z) aS : ℂ →L[ℝ] E)
-    rw [DifferentialGeometry.mfderiv_restrict_open]
-    exact hrank
-  have hImm := DifferentialGeometry.Topology.Manifold.isImmersionAt_of_injective_mfderiv
-    (by simp : (∞ : ℕ∞ω) ≠ 0) hF aS hDF
-  have hnormal (z : S) (hz : z ∈ hImm.domChart.source) :
-      (hImm.codChart.extend 𝓘(ℝ, E)) (F z) =
-        hImm.equiv ((hImm.domChart.extend 𝓘(ℝ, ℂ)) z, 0) := by
-    have hz' : z ∈ (hImm.domChart.extend 𝓘(ℝ, ℂ)).source := by
-      rwa [OpenPartialHomeomorph.extend_source]
-    have hh := hImm.writtenInCharts ((hImm.domChart.extend 𝓘(ℝ, ℂ)).map_source hz')
-    simpa only [Function.comp_apply,
-      (hImm.domChart.extend 𝓘(ℝ, ℂ)).left_inv hz'] using hh
-  have hinj : Set.InjOn F hImm.domChart.source := by
-    intro z hz w hw hzw
-    have hh := (hnormal z hz).symm.trans
-      ((congrArg (hImm.codChart.extend 𝓘(ℝ, E)) hzw).trans (hnormal w hw))
-    apply (hImm.domChart.extend 𝓘(ℝ, ℂ)).injOn
-    · rwa [OpenPartialHomeomorph.extend_source]
-    · rwa [OpenPartialHomeomorph.extend_source]
-    · exact congrArg Prod.fst (hImm.equiv.injective hh)
-  let T : Set S := hImm.domChart.source ∩ {z | IsImmersionAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z}
-  have hT : IsOpen T := hImm.domChart.open_source.inter IsOpen.isImmersionAt
-  let V : Set ℂ := Subtype.val '' T
-  have hV : IsOpen V := hN.isOpenMap_subtype_val T hT
-  refine ⟨V, hV, ⟨aS, ⟨hImm.mem_domChart_source, hImm⟩, rfl⟩, ?_, ?_, ?_⟩
-  · rintro _ ⟨z, _, rfl⟩
-    exact z.property
-  · rintro _ ⟨z, hz, rfl⟩ _ ⟨w, hw, rfl⟩ hzw
-    exact congrArg (fun t : S => (t : ℂ)) (hinj hz.1 hw.1 hzw)
-  · rintro _ ⟨z, hz, rfl⟩
-    have hd := hz.2.mfderiv_injective (by simp : (∞ : ℕ∞ω) ≠ 0)
-    change Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun z : S => Q z) z : ℂ →L[ℝ] E) at hd
-    rw [DifferentialGeometry.mfderiv_restrict_open] at hd
-    exact hd
-
-/-- Singleton boundary fibers and boundary rank persist on one collar of the
-same closed disk. Nothing is asserted about collisions deeper in the disk. -/
 theorem SmoothDiskExtension.exists_singleton_regular_collar [T2Space M]
     {q : C(closedDisk, M)} {Q : ℂ → M}
     (hQ : SmoothDiskExtension (E := E) q Q)
@@ -111,7 +37,8 @@ theorem SmoothDiskExtension.exists_singleton_regular_collar [T2Space M]
   have hb (x : closedDisk) (hx : ‖(x : ℂ)‖ = 1) : x ∈ S := by
     have hxrank := hrank x (by simpa only [Metric.mem_sphere, dist_zero_right] using hx)
     obtain ⟨V, hV, hxV, _, hQV, hVr⟩ :=
-      exists_injective_regular_neighborhood hN hQN (hDN x.property) hxrank
+      exists_injective_regular_neighborhood hN (hQN.of_le (by simp))
+        (hDN x.property) hxrank
     let U : Set closedDisk := (Subtype.val : closedDisk → ℂ) ⁻¹' V
     have hU : IsOpen U := hV.preimage continuous_subtype_val
     have hqU : Set.InjOn q U := by
@@ -144,10 +71,6 @@ theorem SmoothDiskExtension.exists_singleton_regular_collar [T2Space M]
       exact hne ⟨z, h⟩
     exact (interior_subset : interior P ⊆ P) hzS
 
-/-- Every sufficiently large proper concentric restriction has a smooth
-embedded boundary, retains the original metric and Morrey minimality, and
-its entire boundary has singleton fibers in the original disk. The restricted
-disk itself is not asserted to be embedded. -/
 theorem IsMorreyDisk.exists_regular_concentric_restrictions [T3Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {q : C(closedDisk, M)} (hq : IsMorreyDisk g γ q)

@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Relowering
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Relowering
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
+
+public section
 
 noncomputable section
 
+
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.TensorMetric (reLower reLowerPair)
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection.MetricTrace
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra (reLower reLowerPair)
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -19,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem covariant_divergence_relowering_defect
     (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
-    (T : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) (s + 1)) :
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) (s + 1)) :
     covDiv0SField (I := I) g₁
         (reLower (I := I) g₂ g₁ (metricNabla0S (I := I) g₁ T) -
           metricNabla0S (I := I) g₁ T) =

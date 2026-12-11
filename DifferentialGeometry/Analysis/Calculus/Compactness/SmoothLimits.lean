@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import Mathlib.Topology.Sequences
+module
 
-noncomputable section
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+public section
 
-open Filter Set Topology
+section
+
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
+
+open Filter Set _root_.Topology
 open scoped ContDiff
 
 variable {E F : Type*}
@@ -19,7 +23,7 @@ theorem mapCInfConvergenceOnCompacts_of_pointwise_of_local_jet_bounds
     (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K → K ⊆ U →
       ∃ C : ℝ, ∀ k : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (f k) x‖ ≤ C)
     (hpoint : ∀ x ∈ U, Tendsto (fun k => f k x) atTop (𝓝 (f₀ x))) :
-    MapCInfConvergenceOnCompacts U f f₀ := by
+    MapConvergence.MapCInfConvergenceOnCompacts U f f₀ := by
   classical
   intro K hK hKU p ε hε
   by_contra hbad
@@ -36,11 +40,11 @@ theorem mapCInfConvergenceOnCompacts_of_pointwise_of_local_jet_bounds
   have heq : Set.EqOn f₀ fLimit U := by
     intro y hy
     have hto₀ := (hpoint y hy).comp (hkTop.comp hσ.tendsto_atTop)
-    have htoLimit := (tendstoUniformlyOn_of_cPConvergence
+    have htoLimit := (MapConvergence.tendstoUniformlyOn_of_cPConvergence
       (hconv {y} isCompact_singleton (Set.singleton_subset_iff.mpr hy) 0)).tendsto_at
         (Set.mem_singleton y)
     exact tendsto_nhds_unique hto₀ htoLimit
-  have hconv₀ : MapCInfConvergenceOnCompacts U (fun n => f (k (σ n))) f₀ :=
+  have hconv₀ : MapConvergence.MapCInfConvergenceOnCompacts U (fun n => f (k (σ n))) f₀ :=
     hconv.congr hU (fun _ _ _ => rfl) heq
   obtain ⟨N, hN⟩ := hconv₀ K hK hKU p ε hε
   exact not_lt_of_ge
@@ -61,7 +65,6 @@ theorem iteratedFDeriv_norm_le_of_pointwise_of_local_jet_bounds
   have hjet := (hconv.tendstoUniformlyOn_iteratedFDeriv hU isCompact_singleton
     (Set.singleton_subset_iff.mpr hx) hf hf₀ r).tendsto_at (Set.mem_singleton x)
   exact le_of_tendsto hjet.norm hC
-
 
 variable {A : Type*} [TopologicalSpace A] [FirstCountableTopology A]
 
@@ -87,7 +90,7 @@ theorem continuousOn_spatial_iteratedFDeriv_of_local_jet_bounds
     rcases hy with rfl | ⟨n, rfl⟩
     · exact p.property.2
     · exact (z n).property.2
-  have hconv : MapCInfConvergenceOnCompacts U
+  have hconv : MapConvergence.MapCInfConvergenceOnCompacts U
       (fun n => G (z n).val.1) (G p.val.1) := by
     apply mapCInfConvergenceOnCompacts_of_pointwise_of_local_jet_bounds hU
       (fun n => G (z n).val.1) (G p.val.1)
@@ -139,7 +142,7 @@ theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_closure
     apply hflim.congr
     intro x hx
     exact tendsto_nhds_unique ((hpoint ht u hu hut x hx).comp hφ.tendsto_atTop)
-      (tendsto_of_cInf hconv hx)
+      (MapConvergence.tendsto_of_cInf hconv hx)
   refine ⟨hsmooth, fun r =>
     continuousOn_spatial_iteratedFDeriv_of_local_jet_bounds hU G hG hsmooth ?_ r⟩
   intro q K hK hKU
@@ -172,8 +175,8 @@ theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc
         with z hz hzb
       exact ⟨hz.1, hzb⟩
     · have h := ContinuousWithinAt.insert (hlimit x hx)
-      rwa [Ico_insert_right hab.le] at h
+      rwa [insert_right_Ico hab.le] at h
   simpa only [closure_Ico hab.ne] using
     contDiffOn_and_continuousOn_spatial_iteratedFDeriv_closure hU G hGc hGs hbdd
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.Compactness

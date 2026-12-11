@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Tensoriality
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Tensoriality
+
+@[expose] public section
+
 
 noncomputable section
 
 open Bundle Manifold Set FiberBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -16,7 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 
 noncomputable local instance covariantDerivativeModelDualNormedAddCommGroup :
     NormedAddCommGroup (E →L[ℝ] ℝ) :=
@@ -129,16 +131,6 @@ local instance covariantDerivativeTensor01FiberBundle :
   Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ)
     E (TangentSpace I) ℝ (fun _ : M => ℝ)
 
-local instance covariantDerivativeTensor01VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) ℝ (fun _ : M => ℝ)
-
-local instance covariantDerivativeTensor01ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
-
 local instance covariantDerivativeTensor02TotalSpaceTopology :
     TopologicalSpace
       (TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -157,11 +149,6 @@ local instance covariantDerivativeIteratedTensor02VectorBundle :
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
   Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
     E (TangentSpace I) (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ)
-
-local instance covariantDerivativeIteratedTensor02ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
 
 local instance covariantDerivativeTensor03TotalSpaceTopology :
     TopologicalSpace
@@ -247,7 +234,11 @@ private lemma tensor03CovFun_add_apply
       rw [hpair_eq, mvfderiv_add hpair_T hpair_T']
     rw [hext_add]
     simp only [Pi.add_apply, add_apply]
-    ring
+    have hscalar (a a' b b' c c' d d' : ℝ) :
+        (a + a') - (b + b') - (c + c') - (d + d') =
+          (a - b - c - d) + (a' - b' - c' - d') := by
+      ring
+    exact hscalar _ _ _ _ _ _ _ _
 
 private lemma tensor03CovFun_add
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

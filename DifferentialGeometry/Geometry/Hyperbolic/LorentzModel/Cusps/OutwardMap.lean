@@ -1,18 +1,24 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
+public import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
-open Busemann (horosphere)
-open GC.Endpoint (Torus halfPoint halfZero)
-open Geometry.Hyperbolic (CuspHalfSpace)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
+open DifferentialGeometry.Busemann (horosphere)
+open DifferentialGeometry.Topology (Torus)
+open DifferentialGeometry.Topology.ThreeManifold (halfSpacePoint halfZero)
+open DifferentialGeometry.Geometry.Hyperbolic (CuspHalfSpace)
 
 variable {Γ : Subgroup (PO 3 1)} {r : ℝ}
   (D : FiniteCuspTruncation (Nat.le_add_left 1 2) Γ r)
@@ -20,11 +26,11 @@ variable {Γ : Subgroup (PO 3 1)} {r : ℝ}
 
 variable {H : Type*} [TopologicalSpace H]
   (e : (@MulAction.orbitRel.Quotient Γ (HUpper 3) _
-    (EquivariantMap.subAction (Nat.le_add_left 1 2) Γ)) ≃ₜ H)
+    (EquivariantMaps.subAction (Nat.le_add_left 1 2) Γ)) ≃ₜ H)
   {count : ℕ} (σ : Fin count ≃ D.centers)
   (F : ∀ ξ : D.centers, Torus ≃ₜ ((Quotient.mk
     (@MulAction.orbitRel (endStabilizer (Nat.le_add_left 1 2) Γ {Subtype.val ξ})
-      (HUpper 3) _ (EquivariantMap.subAction (Nat.le_add_left 1 2)
+      (HUpper 3) _ (EquivariantMaps.subAction (Nat.le_add_left 1 2)
         (endStabilizer (Nat.le_add_left 1 2) Γ {Subtype.val ξ})))) ''
           horosphere (Subtype.val ξ) (D.level ξ)))
   (R : D.centers → ℝ) (hR : ∀ ξ, 0 ≤ R ξ)
@@ -71,7 +77,7 @@ theorem range_outwardCuspMap (i : Fin count) :
   · rintro ⟨_, ⟨p, hp, rfl⟩, rfl⟩
     change R (σ i) ≤ p.2.val at hp
     refine ⟨((F (σ i)).symm p.1,
-      halfPoint (2 * (p.2.val - R (σ i)))
+      halfSpacePoint (2 * (p.2.val - R (σ i)))
         (mul_nonneg (by norm_num) (sub_nonneg.mpr hp))), ?_⟩
     apply congrArg e
     apply congrArg (D.horoballCylinderMap hΓ (σ i))
@@ -154,4 +160,4 @@ theorem isConnected_image_cylindricalCore :
     IsConnected (e '' Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) R) :=
   (D.isConnected_cylindricalCore hΓ R hR).image e e.continuous.continuousOn
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

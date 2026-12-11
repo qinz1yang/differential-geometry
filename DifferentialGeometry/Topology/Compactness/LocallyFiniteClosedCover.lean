@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.NhdsSet
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.NhdsSet
+public import Mathlib.Topology.Compactness.Compact
+
+public section
 
 open Set Topology
 
@@ -42,5 +46,23 @@ theorem mem_interior_of_locally_finite_closed_cover_unique
     · exact hii ▸ hi
     · exact False.elim (hy.1.2 (mem_iUnion.mpr ⟨⟨i, hiF, hii⟩, hi⟩))
   exact interior_maximal hOsub hOopen hxO
+
+theorem eq_biUnion_and_isClosed_of_finite_cover {X ι : Type*} [TopologicalSpace X] {I : Set ι}
+    (hI : I.Finite) {M V P : Set X} {A : ι → Set X} (hM : IsClosed M) (hV : IsClosed V)
+    (hA : ∀ i ∈ I, IsClosed (A i)) (hbase : ∀ x ∈ P, x ∈ M ∧ x ∈ V ∧ ∃ i ∈ I, x ∈ A i)
+    (hre : ∀ x ∈ M, x ∈ V → ∀ i ∈ I, x ∈ A i → x ∈ P) :
+    P = ⋃ i ∈ I, M ∩ V ∩ A i ∧ IsClosed P := by
+  have heq : P = ⋃ i ∈ I, M ∩ V ∩ A i := by
+    ext x
+    simp only [mem_iUnion, mem_inter_iff, exists_prop]
+    constructor
+    · intro hx
+      obtain ⟨hxM, hxV, i, hi, hxA⟩ := hbase x hx
+      exact ⟨i, hi, ⟨hxM, hxV⟩, hxA⟩
+    · rintro ⟨i, hi, ⟨hxM, hxV⟩, hxA⟩
+      exact hre x hxM hxV i hi hxA
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  exact hI.isClosed_biUnion fun i hi => (hM.inter hV).inter (hA i hi)
 
 end DifferentialGeometry.Topology

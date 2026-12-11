@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.ReverseHolder
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,11 +11,9 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Moser
 
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.Energy
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -44,16 +45,16 @@ theorem evolving_positive_rpow_reverse_holder_step
       (modelWithCornersSelf ℝ ℝ) ∞
       (fun p : ℝ × M => u p.1 p.2))
     (hpos : ∀ t x, 0 < u t x)
-    {q a t₁ b C K B L t₀ : ℝ}
+    {q a t₁ b C K B L : ℝ}
     (hq_pos : 0 < q) (hq_one : q < 1)
     (hat₁ : a ≤ t₁) (ht₁b : t₁ < b)
     (hC : 0 ≤ C) (hK : 0 ≤ K) (hB : 0 ≤ B) (hL : 0 ≤ L)
-    (hg : MetricFamilyRegularAt (I := I) g t₀)
+    (hg : MetricFamilyRegularAt (I := I) g)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn ((modelWithCornersSelf ℝ ℝ).prod I)
         (modelWithCornersSelf ℝ ℝ) ∞
         (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
         (Set.univ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hSobolev : ∀ t ∈ Icc a t₁,
       localizedSobolevConstant (I := I) (M := M) (g t) hdim ≤ C)

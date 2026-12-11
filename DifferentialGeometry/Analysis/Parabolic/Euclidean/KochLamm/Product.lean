@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+module
 
-noncomputable section
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
+
+public section
+
+section
 
 open MeasureTheory
 open scoped ENNReal NNReal RealInnerProductSpace

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceSmooth
-import DifferentialGeometry.Topology.Manifold.Boundary.ProjectiveObstruction
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary.ProjectiveObstruction
+public import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceSmooth
+
+public section
 
 set_option autoImplicit false
 noncomputable section

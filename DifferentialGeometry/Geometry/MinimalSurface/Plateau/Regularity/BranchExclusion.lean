@@ -1,6 +1,22 @@
-import DifferentialGeometry.Topology.Covering.FiberContact
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+public import DifferentialGeometry.Topology.Covering.FiberContact
+
+public section
 
 set_option autoImplicit false
 
@@ -8,12 +24,9 @@ noncomputable section
 
 open Set Filter Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
-/-- A conditional factor of the original disk restriction through its original-metric
-leading projection. Contact rigidity is explicit; no rank, replacement disk, or
-extension to the full closed disk is asserted. -/
 theorem DifferentialGeometry.Geometry.exists_continuous_factor_of_leading_projection_contact_germs
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

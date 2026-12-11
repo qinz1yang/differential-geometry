@@ -3,7 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningStep
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
+public import DifferentialGeometry.Topology.Compactness.UniformInjectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 open Set Topology Metric Filter
 

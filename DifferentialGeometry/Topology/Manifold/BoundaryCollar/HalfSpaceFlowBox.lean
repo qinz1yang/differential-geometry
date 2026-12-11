@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveFlowBox
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.EuclideanFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Extension
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.EuclideanFlow
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Extension
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.PositiveFlowBox
+
+public section
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff
@@ -27,7 +31,7 @@ theorem exists_inward_halfSpace_flowBox
         ∀ p ∈ e.source, ∀ t ∈ Icc (0 : ℝ) p.1,
           Φ ((0, p.2), t) ∈ U ∧ 0 ≤ (Φ ((0, p.2), t)).1 ∧
           HasDerivAt (fun s => Φ ((0, p.2), s)) (f (Φ ((0, p.2), t))) t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨g, hg, hgK, hgf⟩ := exists_contDiff_halfSpace_extension hU hz hf
   obtain ⟨Φ, hΦ, hzero, hadd, hinj, hder⟩ := exists_complete_smooth_flow g hg hgK
   have hgpos : 0 < (g (0, z)).1 := by

@@ -1,4 +1,10 @@
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+module
+
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+public section
 
 set_option autoImplicit false
 
@@ -6,13 +12,9 @@ noncomputable section
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold.CollarFamily
 
 universe u v
-
-theorem clusterPt_mem_closure_of_mem {X : Type*} [TopologicalSpace X] {x : X}
-    {f : Filter X} {s : Set X} (h : ClusterPt x f) (hs : s ∈ f) : x ∈ closure s :=
-  ClusterPt.mem_closure (h.mono (Filter.le_principal_iff.mpr hs))
 
 theorem clusterPt_mem_closure_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {g : X → Y} (hg : Continuous g) {x : X} {f : Filter X} {s : Set Y}
@@ -239,9 +241,9 @@ theorem exists_pos_disjoint_images_of_disjoint_cores
   rw [hA, hB]
   exact hd'
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold.CollarFamily
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold.CollarFamily
 
 universe u v
 
@@ -398,9 +400,9 @@ theorem exists_pos_disjoint_halfCollar_pair
   rw [← hA, ← hB] at hd'
   exact ⟨δ, hδ, hδ1, hd'⟩
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold.CollarFamily
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold.CollarFamily
 
 universe u v
 
@@ -448,9 +450,9 @@ theorem disjointHalfCollarFamily
     rw [hset i, hset j]
     exact hpair hij⟩
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold.CollarFamily
 
-namespace DifferentialGeometry.Topology.Collar
+namespace DifferentialGeometry.Topology.Manifold.CollarFamily
 
 universe u v
 
@@ -458,7 +460,7 @@ theorem exists_common_width_of_finite_twoSidedCollars
     {X : Type u} [TopologicalSpace X] [T2Space X] {ι : Type v} [Finite ι]
     {S : ι → Type u} [∀ i, TopologicalSpace (S i)] [∀ i, CompactSpace (S i)]
     {e : ∀ i, S i → X}
-    (c : ∀ i, DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar (e i))
+    (c : ∀ i, DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar (e i))
     (hdisj : Pairwise fun i j => Disjoint (range (e i)) (range (e j))) :
     ∃ δ : ℝ, 0 < δ ∧ Pairwise fun i j =>
       Disjoint ((c i).toFun '' {q : S i × ℝ | |q.2| < δ})
@@ -466,4 +468,4 @@ theorem exists_common_width_of_finite_twoSidedCollars
   disjointBoundaryCollarFamily (c := fun i => (c i).toFun)
     (fun i => (c i).isOpenEmbedding_toFun) (fun i s => (c i).zero_eq s) hdisj
 
-end DifferentialGeometry.Topology.Collar
+end DifferentialGeometry.Topology.Manifold.CollarFamily

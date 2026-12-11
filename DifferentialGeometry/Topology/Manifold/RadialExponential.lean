@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,18 +15,14 @@ open Set Filter Function Manifold
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 
-private def exponentialRadius (r : ℝ) : ℝ :=
+def exponentialRadius (r : ℝ) : ℝ :=
   r + Real.smoothTransition (r - 1) * (Real.exp r - r)
 
-private theorem radius_small {r : ℝ} (hr : r ≤ 1) : exponentialRadius r = r := by
+theorem radius_small {r : ℝ} (hr : r ≤ 1) : exponentialRadius r = r := by
   simp only [exponentialRadius, Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr hr),
     zero_mul, add_zero]
 
-private theorem radius_large {r : ℝ} (hr : 2 ≤ r) : exponentialRadius r = Real.exp r := by
-  rw [exponentialRadius, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
-  ring
-
-private theorem radius_smooth : ContDiff ℝ ∞ exponentialRadius :=
+theorem radius_smooth : ContDiff ℝ ∞ exponentialRadius :=
   contDiff_id.add ((Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const)).mul
     (Real.contDiff_exp.sub contDiff_id))
 
@@ -48,41 +48,43 @@ private theorem radius_deriv_pos (r : ℝ) : 0 < deriv exponentialRadius r := by
     have hq := mul_nonneg (Real.smoothTransition.nonneg (r - 1)) hx
     linarith
 
-private theorem radius_strictMono : StrictMono exponentialRadius :=
+theorem radius_strictMono : StrictMono exponentialRadius :=
   strictMono_of_deriv_pos radius_deriv_pos
 
-private def radiusOrderIso : ℝ ≃o ℝ :=
+def radiusOrderIso : ℝ ≃o ℝ :=
   radius_strictMono.orderIsoOfSurjective exponentialRadius (radius_smooth.continuous.surjective
     (by
       apply Real.tendsto_exp_atTop.congr'
       filter_upwards [eventually_ge_atTop (2 : ℝ)] with r hr
-      exact (radius_large hr).symm)
+      exact (show exponentialRadius r = Real.exp r from by
+        rw [exponentialRadius, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
+        ring).symm)
     (by
       apply tendsto_id.congr'
       filter_upwards [eventually_le_atBot (1 : ℝ)] with r hr
       exact (radius_small hr).symm))
 
-private theorem inverse_smooth : ContDiff ℝ ∞ (radiusOrderIso.symm : ℝ → ℝ) :=
+theorem inverse_smooth : ContDiff ℝ ∞ (radiusOrderIso.symm : ℝ → ℝ) :=
   radiusOrderIso.toHomeomorph.contDiff_symm_deriv
     (fun r => (radius_deriv_pos r).ne')
     (fun r => (radius_smooth.differentiable (by simp) r).hasDerivAt) radius_smooth
 
-private theorem inverse_small {r : ℝ} (hr : r ≤ 1) : radiusOrderIso.symm r = r := by
+theorem inverse_small {r : ℝ} (hr : r ≤ 1) : radiusOrderIso.symm r = r := by
   apply radiusOrderIso.injective
   rw [radiusOrderIso.apply_symm_apply]
   exact (radius_small hr).symm
 
-private theorem radius_pos {r : ℝ} (hr : 0 < r) : 0 < exponentialRadius r := by
+theorem radius_pos {r : ℝ} (hr : 0 < r) : 0 < exponentialRadius r := by
   have hh := radius_strictMono hr
   rwa [radius_small (by norm_num : (0 : ℝ) ≤ 1)] at hh
 
-private theorem inverse_pos {r : ℝ} (hr : 0 < r) : 0 < radiusOrderIso.symm r := by
+theorem inverse_pos {r : ℝ} (hr : 0 < r) : 0 < radiusOrderIso.symm r := by
   have hh := radiusOrderIso.symm.strictMono hr
   rwa [inverse_small (by norm_num : (0 : ℝ) ≤ 1)] at hh
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private def radialLift (f : ℝ → ℝ) (x : E) : E := by
+def radialLift (f : ℝ → ℝ) (x : E) : E := by
   classical
   exact if x = 0 then 0 else (f ‖x‖ / ‖x‖) • x
 
@@ -102,7 +104,7 @@ private theorem lift_norm (f : ℝ → ℝ) (hzero : f 0 = 0)
       abs_of_nonneg (div_nonneg (hnonneg _ (norm_nonneg x)) (norm_nonneg x)),
       div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hz)]
 
-private theorem lift_smooth (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+theorem lift_smooth (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
     (hsmall : ∀ r ≤ 1, f r = r) : ContDiff ℝ ∞ (radialLift f : E → E) := by
   classical
   rw [contDiff_iff_contDiffAt]
@@ -119,7 +121,7 @@ private theorem lift_smooth (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
     change radialLift f y = (f ‖y‖ / ‖y‖) • y
     exact ite_eq_right (show y ≠ 0 from hy)
 
-private theorem lift_cancel (f g : ℝ → ℝ) (hf0 : f 0 = 0)
+theorem lift_cancel (f g : ℝ → ℝ) (hf0 : f 0 = 0)
     (hfpos : ∀ r, 0 < r → 0 < f r) (hgf : ∀ r, g (f r) = r) (x : E) :
     radialLift g (radialLift f x) = x := by
   classical
@@ -153,7 +155,10 @@ theorem radialExponentialDiffeomorph_of_two_le_norm (x : E) (hx : 2 ≤ ‖x‖)
     radialExponentialDiffeomorph x = (Real.exp ‖x‖ / ‖x‖) • x := by
   have hz : x ≠ 0 := norm_pos_iff.mp (by linarith)
   change radialLift exponentialRadius x = _
-  rw [radialLift, ite_eq_right hz, radius_large hx]
+  rw [radialLift, ite_eq_right hz,
+    show exponentialRadius ‖x‖ = Real.exp ‖x‖ from by
+      rw [exponentialRadius, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
+      ring]
 
 theorem norm_radialExponentialDiffeomorph (x : E) (hx : 2 ≤ ‖x‖) :
     ‖radialExponentialDiffeomorph x‖ = Real.exp ‖x‖ := by
@@ -177,7 +182,9 @@ theorem norm_radialExponentialDiffeomorph_lt_iff (x : E) (r : ℝ) (hr : 2 ≤ r
         rcases hs.eq_or_lt with he | hp
         · rw [← he, radius_small (by norm_num)]
         · exact (radius_pos hp).le) x
-  rw [hn, ← radius_large hr]
+  rw [hn, ← show exponentialRadius r = Real.exp r from by
+    rw [exponentialRadius, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
+    ring]
   exact radius_strictMono.lt_iff_lt
 
 theorem radialExponentialDiffeomorph_image_ball (r : ℝ) (hr : 2 ≤ r) :

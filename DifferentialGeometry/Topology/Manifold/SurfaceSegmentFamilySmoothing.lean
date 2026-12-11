@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.SurfaceSegmentSupport
+module
+
+public import DifferentialGeometry.Topology.Manifold.SurfaceSegmentSupport
+
+public section
 
 open Set Filter Topology Metric
 open scoped ContDiff Manifold
@@ -67,7 +71,7 @@ theorem exists_smooth_finite_segments_preserving_mapsTo [Finite ι] [Finite κ]
         have hgP : IsLocalDiffeomorphOn 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g P := by
           intro x
           have hxK : (x : M) ∉ K := fun hx => (hKΩ hx).2 x.property
-          apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ (hlocalP x)
+          apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ (hlocalP x)
           filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hxK] with y hy
           exact hgout hy
         let U := ((Ω \ P) ∩ ⋂ j, if i = j then univ else (S j)ᶜ) ∩

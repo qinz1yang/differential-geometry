@@ -1,9 +1,14 @@
-import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
+public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+public import DifferentialGeometry.Topology.Compactness.Tube
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -23,7 +28,6 @@ theorem fderiv_saddle_band_apply_vertical (c s : ℝ) (z : ℝ × ℝ) :
   simp only [add_apply, smul_apply,
     neg_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', smul_eq_mul]
   ring
-
 
 noncomputable def saddleBandChart {s : ℝ} (hs : 0 < s) :
     (ℝ × ℝ) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 2) :=
@@ -49,11 +53,11 @@ theorem norm_saddleBandChart_sq {s : ℝ} (hs : 0 < s) (z : ℝ × ℝ) :
   ring
 
 theorem morseNormalForm_saddleBandChart {s : ℝ} (hs : 0 < s) (c : ℝ) (z : ℝ × ℝ) :
-    CellAttachment.morseNormalForm (n := 2) (k := 1) (by omega) c
+    Attachment.ModelCell.morseNormalForm (n := 2) (k := 1) (by omega) c
       (EuclideanSpace.equiv (Fin 2) ℝ (saddleBandChart hs z)) + s - c =
         (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 := by
-  simp only [CellAttachment.morseNormalForm, Nat.reduceSub, Finset.univ_unique, Fin.default_eq_zero,
-    Finset.sum_singleton, CellAttachment.negIdx, CellAttachment.posIdx]
+  simp only [Attachment.ModelCell.morseNormalForm, Nat.reduceSub, Finset.univ_unique, Fin.default_eq_zero,
+    Finset.sum_singleton, Attachment.ModelCell.negIdx, Attachment.ModelCell.posIdx]
   change c + 1 / 2 * (-(saddleBandChart hs z 0) ^ 2 +
     (saddleBandChart hs z 1) ^ 2) + s - c = _
   rw [saddleBandChart_apply_zero, saddleBandChart_apply_one]
@@ -62,7 +66,7 @@ theorem morseNormalForm_saddleBandChart {s : ℝ} (hs : 0 < s) (c : ℝ) (z : �
 
 theorem morseNormalForm_saddleBandChart_eq_iff {s : ℝ} (hs : 0 < s)
     (c : ℝ) (z : ℝ × ℝ) :
-    CellAttachment.morseNormalForm (n := 2) (k := 1) (by omega) c
+    Attachment.ModelCell.morseNormalForm (n := 2) (k := 1) (by omega) c
       (EuclideanSpace.equiv (Fin 2) ℝ (saddleBandChart hs z)) + s = c ↔
       z.1 = -1 ∨ z.1 = 1 := by
   have heq := morseNormalForm_saddleBandChart hs c z
@@ -75,7 +79,7 @@ theorem morseNormalForm_saddleBandChart_eq_iff {s : ℝ} (hs : 0 < s)
 
 theorem morseNormalForm_saddleBandChart_gt {s : ℝ} (hs : 0 < s)
     (c : ℝ) (z : ℝ × ℝ) (hz : z.1 ∈ Ioo (-1 : ℝ) 1) :
-    c < CellAttachment.morseNormalForm (n := 2) (k := 1) (by omega) c
+    c < Attachment.ModelCell.morseNormalForm (n := 2) (k := 1) (by omega) c
       (EuclideanSpace.equiv (Fin 2) ℝ (saddleBandChart hs z)) + s := by
   have heq := morseNormalForm_saddleBandChart hs c z
   have ht : 0 < 1 - z.1 ^ 2 := by
@@ -99,7 +103,7 @@ theorem mapsTo_saddleBandChart_ball {s R h : ℝ} (hs : 0 < s) (hR : 0 < R)
 
 theorem exists_saddle_band_of_eqOn {s R c : ℝ} (hs : 0 < s) (hR : 0 < R)
     (hsmall : 2 * s < R ^ 2) {g : EuclideanSpace ℝ (Fin 2) → ℝ}
-    (hg : EqOn g (fun y => CellAttachment.morseNormalForm (n := 2) (k := 1)
+    (hg : EqOn g (fun y => Attachment.ModelCell.morseNormalForm (n := 2) (k := 1)
       (by omega) c (EuclideanSpace.equiv (Fin 2) ℝ y) + s) (ball 0 R)) :
     ∃ h > 0,
       MapsTo (saddleBandChart hs) (Icc (-1 : ℝ) 1 ×ˢ Icc (-h) h) (ball 0 R) ∧
@@ -217,7 +221,6 @@ theorem exists_saddleBandLevelCurve_subset_open (s : ℝ) {U : Set (ℝ × ℝ)}
   · have hneg := hm.2
     simpa only [V, f, saddleBandLevelCurve, mem_preimage, one_mul, neg_mul, neg_one_mul] using hneg
   · exact hm.1
-
 
 theorem exists_isCompact_saddleBandLevelCurve_subset_open {s : ℝ} (hs : 0 ≤ s)
     {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hzero : (0, 0) ∈ U) :
@@ -456,14 +459,13 @@ theorem exists_compact_saddleBandLevelCurve_parameter_neighborhood
   have hsub : T ×ˢ K ⊆ D ∩ f ⁻¹' U := by
     rintro ⟨t, z⟩ ⟨ht, hz⟩
     exact ⟨hreg t ht z hz, htrace t ht z hz⟩
-  obtain ⟨T', V, _, hV, hTT', hKV, hTV⟩ := generalized_tube_lemma hT hK
-    (hf.isOpen_inter_preimage hD hU) hsub
-  obtain ⟨K', hK'compact, hK'int, hK'V⟩ := exists_compact_between hK (hV.inter hW)
-    (subset_inter hKV hKW)
-  refine ⟨K', hK'compact, hK'int, hK'V.trans inter_subset_right, ?_⟩
+  obtain ⟨K', hK'compact, hK'int, hK'W, hK'D, hK'U⟩ :=
+    IsCompact.exists_compact_superset_mapsTo hT hK hD (hsub.trans inter_subset_left) hf hU
+      (fun t ht z hz => (hsub ⟨ht, hz⟩).2) hW hKW
+  refine ⟨K', hK'compact, hK'int, hK'W, ?_⟩
   intro t ht z hz
-  have hp := hTV (a := (t, z)) ⟨hTT' ht, (hK'V hz).1⟩
-  exact ⟨hp.1.1, hp.1.2, hp.2⟩
+  have hpD : (t, z) ∈ D := hK'D (show (t, z) ∈ T ×ˢ K' from ⟨ht, hz⟩)
+  exact ⟨hpD.1, hpD.2, hK'U (show (t, z) ∈ T ×ˢ K' from ⟨ht, hz⟩)⟩
 
 theorem saddleBandLevelCurve_mem_rectangle_of_le
     {s t τ σ u h ρ : ℝ} (ht : t ≤ τ) (hu : u ∈ Ioo (-1 : ℝ) 1)
@@ -534,7 +536,6 @@ theorem mem_rectangle_of_saddle_band_height_le {s τ h ρ : ℝ} {z : ℝ × ℝ
   have htop : Real.sqrt (2 * (τ + s * z.1 ^ 2) / (1 - z.1 ^ 2)) ≤ ρ := by
     simpa only [saddleBandLevelCurve, one_mul] using hupper.2.2
   exact ⟨hupper.1, abs_le.mp ((Real.abs_le_sqrt hsq).trans htop)⟩
-
 
 theorem isCompact_saddle_band_graph_strip {s h a b : ℝ}
     (hh1 : h < 1) :

@@ -1,13 +1,17 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.WeakDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Completeness
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Completeness
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.WeakDerivative
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -20,7 +24,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private theorem exists_smooth_approximation_H1ComplDirichletToLp
     (g : SmoothRiemannianMetric I_hs M) (u : H1ComplDirichlet g) :
@@ -32,6 +36,8 @@ private theorem exists_smooth_approximation_H1ComplDirichletToLp
         (n := n) (M := M) 1 2
         ((s k).toFun - (H1ComplDirichletToLp g u : M → ℝ))) atTop (𝓝 0) := by
   classical
+  have h2 : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+  have h2ne : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
   obtain ⟨v, hv, hvlim⟩ := mem_closure_iff_seq_limit.mp
     ((denseRange_smoothToH1ComplDirichlet g) u)
   choose s hs using hv
@@ -48,7 +54,8 @@ private theorem exists_smooth_approximation_H1ComplDirichletToLp
       (DirichletChartWkp (n := n) (M := M))).cauchy_map_iff.mp
     simpa only [CauchySeq, Filter.map_map, Function.comp_def] using hwlim.cauchySeq
   have hLp : Tendsto (fun k => smoothToLpDirichlet g (s k)) atTop
-      (𝓝 (H1ComplDirichletToLp g u)) := by
+      (𝓝 (H1ComplDirichletToLp g u) :
+        Filter (Lp ℝ 2 (riemannianVolumeMeasure I_hs M g))) := by
     simpa only [Function.comp_def, H1ComplDirichletToLp_smoothToH1ComplDirichlet] using
       (H1ComplDirichletToLp g).continuous.continuousAt.tendsto.comp hslim
   have heLp : Tendsto (fun k => eLpNorm
@@ -56,8 +63,7 @@ private theorem exists_smooth_approximation_H1ComplDirichletToLp
       (riemannianVolumeMeasure I_hs M g)) atTop (𝓝 0) := by
     have h := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'
       (fun k => smoothToLpDirichlet g (s k)) (H1ComplDirichletToLp g u)).mp hLp
-    convert h using 1
-    funext k
+    refine h.congr' (Eventually.of_forall fun k => ?_)
     apply eLpNorm_congr_ae
     have hsLp : (smoothToLpDirichlet g (s k) : M → ℝ) =ᵐ[
         riemannianVolumeMeasure I_hs M g] (s k).toFun :=
@@ -81,33 +87,27 @@ private theorem exists_smooth_approximation_H1ComplDirichletToLp
     intro α
     obtain ⟨z, hzmem, hzlim⟩ :=
       DifferentialGeometry.Analysis.Sobolev.WithBoundary.exists_chart_limit
-        (n := n) (M := M) (by norm_num : 1 ≤ (2 : ℝ≥0∞))
+        (n := n) (M := M) h2
         (DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart_cauchy_of_seminormCauchySeq
           hwcauchy) α
     have hzmeasure := DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartPushed_tendstoInMeasure
-      (n := n) (M := M) (by norm_num : 1 ≤ (2 : ℝ≥0∞)) (by norm_num)
-      α hzmem hzlim
+      (n := n) (M := M) h2 h2ne
+      α hzlim
     have humeasure :=
-      DifferentialGeometry.Analysis.Sobolev.WithBoundary.EquivalenceReverse.tendstoInMeasure_chartPushed_of_tendsto_eLpNorm
-        (n := n) (M := M) g α (by norm_num : 1 ≤ (2 : ℝ≥0∞)) (by norm_num)
+      DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.tendstoInMeasure_chartPushed_of_tendsto_eLpNorm
+        (n := n) (M := M) g α h2 h2ne
         (fun k => (s k).smooth.continuous.measurable)
         (Lp.stronglyMeasurable (H1ComplDirichletToLp g u)).measurable heLp
-    have hae : z =ᵐ[volume.restrict
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
-          (DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartTargetEuclid
-            (n := n) (M := M) α))]
-        DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartPushed
-          (n := n) (M := M) (chartAtlasPOU I_hs M) α (H1ComplDirichletToLp g u) :=
-      tendstoInMeasure_ae_unique hzmeasure humeasure
+    have hae := tendstoInMeasure_ae_unique hzmeasure humeasure
     have hmem := (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace_congr_ae
-      (by norm_num : 1 ≤ (2 : ℝ≥0∞))
+      h2
       (DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartTargetEuclid_isHalfSpaceRelOpen
         (n := n) (M := M) α) hae).mp hzmem
     refine ⟨hmem, ?_⟩
     convert hzlim using 1
     funext k
     apply DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_congr_ae
-      (by norm_num : 1 ≤ (2 : ℝ≥0∞))
+      h2
       (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace_isOpen
         (DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartTargetEuclid_isHalfSpaceRelOpen
           (n := n) (M := M) α))
@@ -118,9 +118,9 @@ private theorem exists_smooth_approximation_H1ComplDirichletToLp
     simp only [DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartPushed, mul_sub]
   exact ⟨s, hslim, fun α => (hcharts α).1,
     DifferentialGeometry.Analysis.Sobolev.WithBoundary.tendsto_wkpNormChart_zero
-      (by norm_num : 1 ≤ (2 : ℝ≥0∞)) (fun α => (hcharts α).2)⟩
+      h2 (fun α => (hcharts α).2)⟩
 
-theorem memWkpChart_H1ComplDirichletToLp
+theorem memWkpChart
     (g : SmoothRiemannianMetric I_hs M) (u : H1ComplDirichlet g) :
     DifferentialGeometry.Analysis.Sobolev.WithBoundary.MemWkpChart
       (n := n) (M := M) 1 2 (H1ComplDirichletToLp g u) := by
@@ -132,7 +132,7 @@ theorem H1ComplDirichletToChartWkp_eq
     H1ComplDirichletToChartWkp g u =
       (UniformSpace.Completion.toComplL : DirichletChartWkp (n := n) (M := M) →L[ℝ]
         H1ComplDirichletChartWkp (n := n) (M := M))
-        ⟨(H1ComplDirichletToLp g u : M → ℝ), memWkpChart_H1ComplDirichletToLp g u⟩ := by
+        ⟨(H1ComplDirichletToLp g u : M → ℝ), memWkpChart g u⟩ := by
   obtain ⟨s, hslim, hmem, hW⟩ := exists_smooth_approximation_H1ComplDirichletToLp g u
   let v : DirichletChartWkp (n := n) (M := M) :=
     ⟨(H1ComplDirichletToLp g u : M → ℝ), hmem⟩
@@ -156,7 +156,9 @@ theorem H1ComplDirichletToChartWkp_eq
       atTop (𝓝 (H1ComplDirichletToChartWkp g u)) := by
     simpa only [Function.comp_def, H1ComplDirichletToChartWkp_smoothToH1ComplDirichlet] using
       (H1ComplDirichletToChartWkp g).continuous.continuousAt.tendsto.comp hslim
-  have heq := tendsto_nhds_unique hmaplim hcomplim
+  have heq : H1ComplDirichletToChartWkp g u =
+      (v : H1ComplDirichletChartWkp (n := n) (M := M)) :=
+    tendsto_nhds_unique hmaplim hcomplim
   simpa only [UniformSpace.Completion.coe_toComplL] using heq
 
 theorem norm_H1ComplDirichletToChartWkp_eq
@@ -165,7 +167,7 @@ theorem norm_H1ComplDirichletToChartWkp_eq
       (DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
         (n := n) (M := M) 1 2 (H1ComplDirichletToLp g u)).toReal := by
   let v : DirichletChartWkp (n := n) (M := M) :=
-    ⟨(H1ComplDirichletToLp g u : M → ℝ), memWkpChart_H1ComplDirichletToLp g u⟩
+    ⟨(H1ComplDirichletToLp g u : M → ℝ), memWkpChart g u⟩
   have hvnorm : ‖(UniformSpace.Completion.toComplL :
       DirichletChartWkp (n := n) (M := M) →L[ℝ]
         H1ComplDirichletChartWkp (n := n) (M := M)) v‖ = ‖v‖ := by
@@ -179,14 +181,13 @@ theorem norm_H1ComplDirichletToChartWkp_eq
     _ = ‖v‖ := hvnorm
     _ = _ := rfl
 
-
 theorem wkpNormChart_H1ComplDirichletToLp_le
     (g : SmoothRiemannianMetric I_hs M) (u : H1ComplDirichlet g) :
     DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
       (n := n) (M := M) 1 2 (H1ComplDirichletToLp g u) ≤
         ENNReal.ofReal ‖H1ComplDirichletToChartWkp (n := n) (M := M) g‖ * ENNReal.ofReal ‖u‖ := by
   have hfinite := (DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart_lt_top_of_memWkpChart
-    (by norm_num : 1 ≤ (2 : ℝ≥0∞)) (memWkpChart_H1ComplDirichletToLp g u)).ne
+    (by norm_num : 1 ≤ (2 : ℝ≥0∞)) (memWkpChart g u)).ne
   calc
     DifferentialGeometry.Analysis.Sobolev.WithBoundary.wkpNormChart
         (n := n) (M := M) 1 2 (H1ComplDirichletToLp g u) =
@@ -195,7 +196,6 @@ theorem wkpNormChart_H1ComplDirichletToLp_le
     _ ≤ ENNReal.ofReal (‖H1ComplDirichletToChartWkp (n := n) (M := M) g‖ * ‖u‖) :=
       ENNReal.ofReal_le_ofReal ((H1ComplDirichletToChartWkp g).le_opNorm u)
     _ = _ := ENNReal.ofReal_mul (norm_nonneg _)
-
 
 noncomputable def dirichletChartWeakPartialLp
     (g : SmoothRiemannianMetric I_hs M) (α : M) (i : Fin n) :
@@ -221,7 +221,7 @@ theorem dirichletChartWeakPartialLp_apply_coeFn
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
           (DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartTargetEuclid α)) := by
   let v : DirichletChartWkp (n := n) (M := M) :=
-    ⟨(H1ComplDirichletToLp g u : M → ℝ), memWkpChart_H1ComplDirichletToLp g u⟩
+    ⟨(H1ComplDirichletToLp g u : M → ℝ), memWkpChart g u⟩
   have heq : dirichletChartWeakPartialLp g α i u =
       DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartIterWeakPartialLp
         (p := 2) (Nat.le_refl 1) α (fun _ => i) v := by
@@ -253,7 +253,7 @@ theorem hasWeakPartialDeriv_dirichletChartWeakPartialLp
       (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
         (DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartTargetEuclid α)) := by
   have hweak := DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
-    ((memWkpChart_H1ComplDirichletToLp g u α).memW1p) i
+    ((memWkpChart g u α).memW1p) i
   intro φ hφ hφc hφs
   rw [hweak φ hφ hφc hφs]
   congr 1
@@ -269,12 +269,4 @@ theorem norm_dirichletChartWeakPartialLp_apply_le
     (Nat.le_refl 1) α (fun _ => i) (H1ComplDirichletToChartWkp g u)).trans
       ((H1ComplDirichletToChartWkp g).le_opNorm u)
 
-theorem norm_dirichletChartWeakPartialLp_le
-    (g : SmoothRiemannianMetric I_hs M) (α : M) (i : Fin n) :
-    ‖dirichletChartWeakPartialLp (n := n) (M := M) g α i‖ ≤
-      ‖H1ComplDirichletToChartWkp (n := n) (M := M) g‖ := by
-  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
-  exact norm_dirichletChartWeakPartialLp_apply_le g α i
-
-
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

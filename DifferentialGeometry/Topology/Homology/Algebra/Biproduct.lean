@@ -1,14 +1,18 @@
-import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
+module
+
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
+public import DifferentialGeometry.Topology.Homology.Algebra.ExactSequenceEuler
+public import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u v
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {k : Type u} [Ring k]
   (K L : ChainComplex (ModuleCat.{v} k) ℕ)
-
 
 def homologyBiprodIso (n : ℕ) :
     (K ⊞ L).homology n ≅ K.homology n ⊞ L.homology n := by
@@ -16,13 +20,11 @@ def homologyBiprodIso (n : ℕ) :
   letI := preservesBinaryBiproducts_of_preservesBiproducts F
   exact F.mapBiprod K L
 
-
 @[reassoc (attr := simp)]
 theorem homologyBiprodIso_fst (n : ℕ) :
     (homologyBiprodIso K L n).hom ≫ biprod.fst =
       _root_.HomologicalComplex.homologyMap (biprod.fst : K ⊞ L ⟶ K) n :=
   by unfold homologyBiprodIso; exact biprod.lift_fst _ _
-
 
 @[reassoc (attr := simp)]
 theorem homologyBiprodIso_snd (n : ℕ) :
@@ -32,7 +34,6 @@ theorem homologyBiprodIso_snd (n : ℕ) :
 
 section Field
 variable {k : Type u} [Field k] (K L : ChainComplex (ModuleCat.{v} k) ℕ)
-
 
 theorem finiteHomologyType_biprod
     (hK : finiteHomologyType K) (hL : finiteHomologyType L) :
@@ -53,4 +54,4 @@ theorem homologyEulerChar_biprod
     (ShortComplex.Splitting.ofHasBinaryBiproduct K L).shortExact hK.2 hKL.2 hL.2
 
 end Field
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

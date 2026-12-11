@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,6 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {X Y : Type*}

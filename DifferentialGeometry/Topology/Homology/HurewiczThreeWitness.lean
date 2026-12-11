@@ -1,11 +1,13 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
-import DifferentialGeometry.Topology.Homology.HurewiczBijectionFrontier
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeTransport
-import DifferentialGeometry.Topology.Homology.HurewiczSphereCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczThreeReduction
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereRank
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+module
+
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeTransport
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeReduction
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+
+@[expose] public section
 
 noncomputable section
 
@@ -172,7 +174,6 @@ theorem
     isSphereHurewiczIsomorphism_liftedHomotopySphere_of_cubeSphereFundamentalClass_of_nullhomotopic
       hgen hnull x
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology in
 theorem hurewiczThree_liftedHomotopySphere_bijective_of_cubeSphereFundamentalClass_of_nullhomotopic
     (hgen : IsSphereHomologyGenerator.{u} 2 cubeSphereFundamentalClass)
     (hnull : HurewiczThreeSphereNullhomotopic (liftedHomotopySphere.{u} 2))
@@ -185,7 +186,6 @@ theorem hurewiczThree_liftedHomotopySphere_bijective_of_cubeSphereFundamentalCla
     (isSphereHurewiczIsomorphism_liftedHomotopySphere_of_cubeSphereFundamentalClass_of_nullhomotopic
       hgen hnull x).1
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology in
 theorem
     hurewiczThree_standardThreeSphereLift_bijective_of_cubeSphereFundamentalClass_of_nullhomotopic
     (hgen : IsSphereHomologyGenerator.{u} 2 cubeSphereFundamentalClass)

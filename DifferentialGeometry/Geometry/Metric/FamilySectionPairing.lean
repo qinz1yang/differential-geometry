@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
 
+public section
 
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -14,15 +14,15 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem contMDiffWithinAt_metricFamilySectionPairing
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {B : Type*} [TopologicalSpace B] {J : ModelWithCorners ℝ F B}
     {X : Type*} [TopologicalSpace X] [ChartedSpace B X]
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {τ : X → ℝ} {U : X → M} {s : Set X} {x : X}
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {τ : X → ℝ} {U : X → M} {s : Set X} {x : X}
     (hτ : ContMDiffWithinAt J 𝓘(ℝ, ℝ) ∞ τ s x)
     (hU : ContMDiffWithinAt J 𝓘(ℝ, E) ∞ U s x)
     (ht : D.regular ∈ 𝓝 (τ x))
@@ -37,17 +37,17 @@ theorem contMDiffWithinAt_metricFamilySectionPairing
       (fun q => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
         ((G (τ q)).inner (U q) (W q) (Z q))) s x :=
     ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hmetric hW hZ
-  exact (contMDiffWithinAt_totalSpace.mp hpair).2
+  exact (contMDiffWithinAt_totalSpace_iff.mp hpair).2
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem contMDiffAt_metricFamilySectionPairing
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {B : Type*} [TopologicalSpace B] {J : ModelWithCorners ℝ F B}
     {X : Type*} [TopologicalSpace X] [ChartedSpace B X]
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {τ : X → ℝ} {U : X → M} {x : X}
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {τ : X → ℝ} {U : X → M} {x : X}
     (hτ : ContMDiffAt J 𝓘(ℝ, ℝ) ∞ τ x) (hU : ContMDiffAt J 𝓘(ℝ, E) ∞ U x)
     (ht : D.regular ∈ 𝓝 (τ x))
     {W Z : ∀ q, TangentSpace 𝓘(ℝ, E) (U q)}
@@ -61,6 +61,6 @@ theorem contMDiffAt_metricFamilySectionPairing
       (fun q => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
         ((G (τ q)).inner (U q) (W q) (Z q))) x :=
     ContMDiffAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) hmetric hW hZ
-  exact (contMDiffAt_totalSpace.mp hpair).2
+  exact (contMDiffAt_totalSpace_iff.mp hpair).2
 
 end DifferentialGeometry.Geometry

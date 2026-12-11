@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
+module
+
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+
+public section
 
 section
 
@@ -87,7 +91,6 @@ theorem isPreconnected_ball_inter_of_isPreconnected_closedBall_inter
   obtain ⟨γ, hγ⟩ := joinedIn_ball_inter_of_isPreconnected_closedBall_inter hR hU hconn hx hy
   exact ⟨range γ, range_subset_iff.mpr hγ, ⟨0, γ.source⟩, ⟨1, γ.target⟩,
     (isConnected_range γ.continuous).isPreconnected⟩
-
 
 end DifferentialGeometry.Topology
 

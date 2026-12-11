@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.MayerVietoris
-import DifferentialGeometry.Topology.Homology.CapSupport
+module
+
+public import DifferentialGeometry.Topology.Homology.CapSupport
+public import DifferentialGeometry.Topology.Homology.MayerVietoris
+
+public section
 
 noncomputable section
 

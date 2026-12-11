@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+public section
 
 set_option autoImplicit false
 noncomputable section

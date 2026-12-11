@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Piecewise
-import Mathlib.Analysis.Convex.Basic
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Piecewise
+
+@[expose] public section
 
 open Bundle Set
 open scoped Manifold ContDiff
@@ -23,12 +27,6 @@ structure IsParallelClosedConvexFamily (cov : A → CovariantDerivative I F V)
   nonempty : ∀ x, {v : V x | (⟨x, v⟩ : TotalSpace F V) ∈ K}.Nonempty
   convex : ∀ x, Convex ℝ {v : V x | (⟨x, v⟩ : TotalSpace F V) ∈ K}
   isParallel : ∀ a, (cov a).IsParallelSet K
-
-theorem IsParallelClosedConvexFamily.isClosed_fiber
-    {cov : A → CovariantDerivative I F V} {K : Set (TotalSpace F V)}
-    (hK : IsParallelClosedConvexFamily cov K) (x : M) :
-    IsClosed {v : V x | (⟨x, v⟩ : TotalSpace F V) ∈ K} :=
-  hK.isClosed.preimage (FiberBundle.continuous_totalSpaceMk F V x)
 
 theorem IsParallelClosedConvexFamily.image_eq_of_piecewise_parallel
     {cov : A → CovariantDerivative I F V} {K : Set (TotalSpace F V)}

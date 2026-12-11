@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
-import DifferentialGeometry.Analysis.Calculus.Retraction.Normalization
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Retraction.RadialMixedBound
+public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +11,6 @@ open NormedSpace Set
 open scoped NNReal
 
 namespace DifferentialGeometry.Topology
-
 
 def radialDirection (z : ℂ) : Circle :=
   if h : z = 0 then 1 else
@@ -38,7 +39,6 @@ theorem radialDirection_pos_smul {r : ℝ} (hr : 0 < r) (z : Circle) :
   rw [radialDirection_coe hz, normalize_smul_of_pos hr,
     normalize_eq_self_of_norm_eq_one z.norm_coe]
 
-
 def polarAnnulusCoordinates (z : ℂ) : ℝ × loopCircle :=
   (2 * ‖z‖ - 1, (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm (radialDirection z))
 
@@ -55,8 +55,6 @@ theorem polarAnnulusCoordinates_inner (θ : loopCircle) :
     radialDirection_pos_smul (by norm_num : (0 : ℝ) < 1 / 2),
     ← AddCircle.homeomorphCircle_apply one_ne_zero]
   simp
-
-
 
 theorem polarAnnulusCoordinates_lipschitz :
     LipschitzOnWith 4 polarAnnulusCoordinates {z : ℂ | 1 / 2 ≤ ‖z‖} := by

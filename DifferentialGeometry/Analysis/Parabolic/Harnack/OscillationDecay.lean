@@ -1,5 +1,9 @@
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Topology.MetricSpace.Holder
+
+public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ theorem pointwise_oscillation_decay_of_complementary_harnack
       M - m = (M - u e) + (u e - m) := by ring
       _ ≤ F * (M - u y) + F * (u x - m) := hsum
       _ = F * ((M - m) - (u y - u x)) := by ring
-  have hdiv : (M - m) / F ≤ (M - m) - (u y - u x) := by
+  have : (M - m) / F ≤ (M - m) - (u y - u x) := by
     apply (div_le_iff₀ hFpos).2
     simpa only [mul_comm] using hraw
   calc
@@ -33,8 +37,8 @@ theorem pointwise_oscillation_decay_of_complementary_harnack
 theorem one_sub_inv_mem_Ico {F : ℝ} (hF : 1 ≤ F) :
     1 - 1 / F ∈ Set.Ico 0 1 := by
   have hFpos : 0 < F := zero_lt_one.trans_le hF
-  have hinvpos : 0 < 1 / F := div_pos zero_lt_one hFpos
-  have hinvle : 1 / F ≤ 1 := (div_le_one hFpos).2 hF
+  have : 0 < 1 / F := div_pos zero_lt_one hFpos
+  have : 1 / F ≤ 1 := (div_le_one hFpos).2 hF
   constructor <;> linarith
 
 theorem dist_le_oscillation_contraction_of_complementary_harnack
@@ -49,7 +53,7 @@ theorem dist_le_oscillation_contraction_of_complementary_harnack
   intro x hx y hy
   have hxy := pointwise_oscillation_decay_of_complementary_harnack
     hearly u m M F hF hupper hlower x hx y hy
-  have hyx := pointwise_oscillation_decay_of_complementary_harnack
+  have := pointwise_oscillation_decay_of_complementary_harnack
     hearly u m M F hF hupper hlower y hy x hx
   rw [Real.dist_eq, abs_le]
   constructor <;> linarith
@@ -124,7 +128,7 @@ theorem dist_le_rpow_of_geometric_oscillation_decay
     dist (u x) (u y) ≤
       Omega * (lambda * R) ^ (-alpha) * dist x y ^ alpha := by
   by_cases hzero : dist x y = 0
-  · have hxeq : x = y := dist_eq_zero.mp hzero
+  · have : x = y := dist_eq_zero.mp hzero
     subst y
     rw [dist_self, dist_self, Real.zero_rpow halpha.ne']
     positivity

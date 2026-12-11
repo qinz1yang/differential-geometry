@@ -1,14 +1,17 @@
-import DifferentialGeometry.Topology.Manifold.ProductChartGluing
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Instances.NNReal.Lemmas
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+public import DifferentialGeometry.Topology.Manifold.ProductChartGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology NNReal
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-  (localDiffeomorph_isSmoothEmbedding_of_injective)
+open DifferentialGeometry.Topology.Manifold (localDiffeomorph_isSmoothEmbedding_of_injective)
 
 section
 

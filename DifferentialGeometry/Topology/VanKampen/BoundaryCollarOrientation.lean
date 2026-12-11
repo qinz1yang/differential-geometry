@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
-import DifferentialGeometry.Topology.Connected.Frontier
-import Mathlib.Topology.Algebra.Group.Basic
+module
+
+public import Mathlib.Topology.Algebra.Group.Basic
+public import DifferentialGeometry.Topology.Connected.Frontier
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Topology
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 private theorem side_subset_interior_or_compl
     {X : Type*} [TopologicalSpace X] {A K : Set X} (hA : IsPreconnected A)
@@ -129,4 +133,4 @@ theorem exists_outward_collar_of_frontier_zero
       rw [hpos]
       exact neg_nonneg
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

@@ -1,32 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
+module
 
-/-!
-# S3-SLICE, local part: the relative interior of a totally convex set is a relatively open slice
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 
-Lane CMS3-SLICE (group G2), design `design-finite-soul-three-20261004.md` §3 S3-SLICE and risk R1. For a
-complete metric `g` of class `C^{r+1}` (`2 ≤ r`, `hnorm`) and `C` totally convex
-(`IsTotallyConvexFinite`: every geodesic-flow arc with ends in `C` stays in `C`), with slices of order
-`r`:
-
-* `exists_slice_succ_finite` (cone step): if a `d`-slice `N ⊆ C` meets `closure (C \ N)` at `p`, then
-  `C` contains a `(d + 1)`-slice. Nearest point `z ∈ N` to a point `q ∈ C \ N` near `p`; in the normal
-  chart `e_q` the parametrization `f` of `e_q⁻¹ N` at `e_q⁻¹ z` makes `|f|²_{g_q} = d(q, e_q f)²` minimal
-  at `0`, so `f 0 ∉ range (D f 0)`; the cone `(x, t) ↦ t f x` is a `(d + 1)`-slice by the order-`r` IFT,
-  and `e_q` of it lies in `C` by total convexity. The IFT is applied inside the slice, never at a
-  relative boundary point (risk R1).
-* `maxSlice_eq_near_finite` (local uniqueness of top slices): a top-dimensional slice `N ⊆ C` agrees
-  with `C` near each of its points.
-* `isEmbeddedSliceOfOrder_maxSliceLocusOfOrder`, `exists_isOpen_inter_eq_maxSliceLocusOfOrder`: the
-  relative interior is a slice of the relative dimension, relatively open in `C`.
-* `exists_expMap_smul_mem_maxSliceLocusOfOrder` (relative radial cone, uniform on compacts): if
-  `exp_y v` is in the relative interior (`y ∈ C`, `v` short) then so is `exp_y (a v)`, `a ∈ (0, 1]`.
-* `isTotallyGeodesicFinite_maxSliceLocusOfOrder`: the relative interior is totally geodesic. In the
-  normal chart at `x`, `V = e_x⁻¹ (relint ∩ ball)` is star-shaped, every `u ∈ V` is the velocity of a curve
-  in the relative interior (`d exp_x (0) = id`), so `V ⊆ T_x relint`; `V` is a `d`-slice of `E` inside
-  this `d`-dimensional subspace, hence a neighbourhood of `0` in it.
--/
+public section
 
 set_option autoImplicit false
 
@@ -35,11 +16,10 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 open DifferentialGeometry.Geometry (radial_not_mem_range_of_quad_min)
 
-/-- Near a point of a locally closed set of a proper space, nearest points exist. -/
 theorem exists_nearest_of_isLocallyClosed {X : Type*} [MetricSpace X] [ProperSpace X]
     {S : Set X} (hS : IsLocallyClosed S) {p : X} (hp : p ∈ S) :
     ∃ r : ℝ, 0 < r ∧ ∀ q ∈ ball p r, ∃ z ∈ S, ∀ y ∈ S, dist q z ≤ dist q y := by
@@ -66,8 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
@@ -77,8 +57,6 @@ private theorem coe_ne_zero_of_two_le (hr : 2 ≤ r) : (r : ℕ∞ω) ≠ 0 := b
   have h' : (1 : ℕ∞ω) ≤ r := by exact_mod_cast h
   exact (zero_lt_one.trans_le h').ne'
 
-/-- **Cone step.** If a `d`-slice `N ⊆ C` of order `r` meets `closure (C \ N)`, then the totally convex
-set `C` contains a nonempty `(d + 1)`-slice of order `r`. -/
 theorem exists_slice_succ_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -90,7 +68,7 @@ theorem exists_slice_succ_finite
   have hr1 : 1 ≤ r := one_le_two.trans hr
   have hk0 : (r : ℕ∞ω) ≠ 0 := coe_ne_zero_of_two_le hr
   have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
-  obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
+  obtain ⟨ρ, hρ, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_closedBall p 1)
   obtain ⟨rN, hrN, hnearest⟩ := exists_nearest_of_isLocallyClosed hN.isLocallyClosed hpN
   set ε : ℝ := min (min rN ρ) 1 / 3 with hεdef
@@ -147,7 +125,7 @@ theorem exists_slice_succ_finite
   set B : E →L[ℝ] E →L[ℝ] ℝ := (g.inner q : E →L[ℝ] E →L[ℝ] ℝ) with hBdef
   have hradial (x : L) (hx : x ∈ U) : dist q (e (f x)) ^ 2 = B (f x) (f x) := by
     rw [hdist (f x) (hfsrc x hx),
-      Real.sq_sqrt (DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g q (f x))]
+      Real.sq_sqrt (DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g q (f x))]
     rfl
   have hDfa : e (f 0) = z := by
     rw [hf0]
@@ -193,8 +171,6 @@ theorem exists_slice_succ_finite
     hrawC, ?_⟩
   simpa only [hdim] using hslice
 
-/-- **Local uniqueness of top slices.** A slice of the relative dimension inside the totally convex
-`C` agrees with `C` near each of its points. -/
 theorem maxSlice_eq_near_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -216,7 +192,6 @@ theorem maxSlice_eq_near_finite
   · rintro x ⟨hxU, hxN⟩
     exact ⟨hxU, hNC hxN⟩
 
-/-- The relative interior agrees with `C` near each of its points. -/
 theorem maxSliceLocusOfOrder_eq_near
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -233,7 +208,6 @@ theorem maxSliceLocusOfOrder_eq_near
     rw [hEq] at hx
     exact ⟨hx.1, N, hx.2, hNC, hN⟩
 
-/-- **The relative interior is a slice of the relative dimension.** -/
 theorem isEmbeddedSliceOfOrder_maxSliceLocusOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -252,7 +226,6 @@ theorem isEmbeddedSliceOfOrder_maxSliceLocusOfOrder
   · rintro x ⟨hxU, hxN⟩
     exact ⟨hxU, N, hxN, hNC, hN⟩
 
-/-- **The relative interior is relatively open:** `relint = C ∩ O` for an open `O`. -/
 theorem exists_isOpen_inter_eq_maxSliceLocusOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -270,8 +243,6 @@ theorem exists_isOpen_inter_eq_maxSliceLocusOfOrder
     obtain ⟨U, hU, hxU, hUeq⟩ := maxSliceLocusOfOrder_eq_near g hr hnorm hC hx
     exact ⟨maxSliceLocusOfOrder_subset hx, U, ⟨hU, hUeq⟩, hxU⟩
 
-/-- **Relative radial cone** (uniform on a compact set `K`): for `y ∈ K ∩ C` and `|v|_{g_y} < ρ`, if
-`exp_y v` lies in the relative interior of the totally convex `C`, so does `exp_y (a v)`, `a ∈ (0, 1]`. -/
 theorem exists_expMap_smul_mem_maxSliceLocusOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -282,7 +253,7 @@ theorem exists_expMap_smul_mem_maxSliceLocusOfOrder
         g.expMap (⟨y, v⟩ : TangentBundle I M) ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C →
           ∀ a ∈ Ioc (0 : ℝ) 1,
             g.expMap (⟨y, a • v⟩ : TangentBundle I M) ∈ maxSliceLocusOfOrder I (r : ℕ∞ω) C := by
-  obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm hK
+  obtain ⟨ρ, hρ, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm hK
   refine ⟨ρ, hρ, fun {C} hC y hyK hyC v hv hvL a ha => ?_⟩
   obtain ⟨e, hsrc, htgt, hexp, -, hbal, -, -, -⟩ := hch y hyK
   obtain ⟨N, hvN, hNC, hN⟩ := hvL
@@ -325,7 +296,6 @@ theorem exists_expMap_smul_mem_maxSliceLocusOfOrder
   rw [← heav]
   exact subset_maxSliceLocusOfOrder hTC hT ⟨a • v, hav, rfl⟩
 
-/-- **The relative interior is totally geodesic.** -/
 theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -340,7 +310,7 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
   have hZ : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) d Z :=
     isEmbeddedSliceOfOrder_maxSliceLocusOfOrder g hr hnorm hC
   intro x hx v hv
-  obtain ⟨ρ, hρ, hch⟩ := exists_uniform_normal_partialDiffeomorph g hr hnorm
+  obtain ⟨ρ, hρ, hch⟩ := DistanceSmoothing.exists_uniform_normal_partialDiffeomorph g hr hnorm
     (isCompact_singleton (x := x))
   obtain ⟨e, hsrc, htgt, hexp, hdist, hbal, h0, he0, hderiv⟩ := hch x rfl
   obtain ⟨U, hU, hxU, hUeq⟩ := maxSliceLocusOfOrder_eq_near g hr hnorm hC hx
@@ -349,14 +319,14 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
   have hρ' : 0 < ρ' := lt_min hρ hρ₁
   have hCball : C ∩ ball x ρ' ⊆ Z := by
     rintro y ⟨hyC, hyb⟩
-    have hyU : y ∈ U := hρ₁U (ball_subset_ball (min_le_right _ _) hyb)
+    have hyU : y ∈ U := hρ₁U (_root_.Metric.ball_subset_ball (min_le_right _ _) hyb)
     have h : y ∈ U ∩ C := ⟨hyU, hyC⟩
     rw [← hUeq] at h
     exact h.2
   have hZtgt : Z ∩ ball x ρ' ⊆ e.target := by
     rintro y ⟨-, hyb⟩
     rw [htgt]
-    exact ball_subset_ball (min_le_left _ _) hyb
+    exact _root_.Metric.ball_subset_ball (min_le_left _ _) hyb
   set V : Set E := e.symm '' (Z ∩ ball x ρ') with hVdef
   have hVslice : IsEmbeddedSliceOfOrder 𝓘(ℝ, E) (r : ℕ∞ω) d V :=
     (hZ.inter_open isOpen_ball).image e.symm hZtgt
@@ -364,11 +334,11 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
     rw [← he0]
     exact e.toPartialEquiv.left_inv h0
   have h0V : (0 : E) ∈ V := ⟨x, ⟨hx, mem_ball_self hρ'⟩, hsymm0⟩
-  -- star-shapedness of `V`
   have hstar : ∀ u ∈ V, ∀ t ∈ Icc (0 : ℝ) 1, e (t • u) ∈ Z ∩ ball x ρ' := by
     rintro _ ⟨y, hy, rfl⟩ t ht
     have husrc : e.symm y ∈ e.source := e.toPartialEquiv.map_target (hZtgt hy)
-    have htsrc : t • e.symm y ∈ e.source := hbal _ husrc t ⟨by linarith [ht.1], ht.2⟩
+    have htsrc : t • e.symm y ∈ e.source :=
+      hbal _ husrc t ⟨(neg_nonpos.mpr zero_le_one).trans ht.1, ht.2⟩
     have hright : e (e.symm y) = y := e.toPartialEquiv.right_inv (hZtgt hy)
     have hend : g.expMap (⟨x, (1 : ℝ) • e.symm y⟩ : TangentBundle I M) ∈ C := by
       rw [one_smul, ← hexp _ husrc, hright]
@@ -380,13 +350,12 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
     have hball : e (t • e.symm y) ∈ ball x ρ' := by
       rw [mem_ball, dist_comm, hdist _ htsrc]
       have hsm : g.inner x (t • e.symm y) (t • e.symm y) = t ^ 2 * g.inner x (e.symm y) (e.symm y) :=
-        DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self g x t (e.symm y)
+        DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self g x t (e.symm y)
       have hyd : Real.sqrt (g.inner x (e.symm y) (e.symm y)) = dist x y := by
         rw [← hdist _ husrc, hright]
       rw [hsm, Real.sqrt_mul (sq_nonneg t), Real.sqrt_sq ht.1, hyd]
-      nlinarith [dist_nonneg (x := x) (y := y), ht.1, ht.2]
+      exact (mul_le_of_le_one_left dist_nonneg ht.2).trans_lt hdy
     exact ⟨hCball ⟨hmemC, hball⟩, hball⟩
-  -- `V` lies in the tangent space of the relative interior
   set L : Submodule ℝ E := sliceTangent I Z x with hLdef
   have hVL : V ⊆ (L : Set E) := by
     intro u hu
@@ -404,7 +373,7 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
       simp only [zero_smul]
       exact he0
     have hS : ∀ᶠ t in 𝓝[>] (0 : ℝ), (fun t : ℝ => e (t • u)) t ∈ Z := by
-      filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with t ht
+      filter_upwards [Ioo_mem_nhdsGT (zero_lt_one : (0 : ℝ) < 1)] with t ht
       exact (hstar u hu t ⟨ht.1.le, ht.2.le⟩).1
     have hmf : mfderiv 𝓘(ℝ, ℝ) I (fun t : ℝ => e (t • u)) 0 =
         (ContinuousLinearMap.id ℝ E).comp ((1 : ℝ →L[ℝ] ℝ).smulRight u) := hcomp.mfderiv
@@ -419,7 +388,6 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
     exact finrank_sliceTangent_ofOrder hk0 hZ hx
   have hVA : V ⊆ (L.toAffineSubspace : Set E) := fun u hu => hVL hu
   obtain ⟨ε, hε, hballV⟩ := hVslice.exists_ball_affine_subset hk0 hVA hdimL h0V
-  -- conclusion
   obtain ⟨w, rfl⟩ : ∃ w : E, w = v := ⟨v, rfl⟩
   have hvL : w ∈ L := hv
   refine ⟨ε / (‖w‖ + 1), by positivity, fun t ht => ?_⟩
@@ -427,11 +395,12 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
     apply hballV
     · exact Submodule.mem_toAffineSubspace.2 (L.smul_mem t hvL)
     · rw [dist_zero_right, norm_smul]
-      have h1 : |t| < ε / (‖w‖ + 1) := abs_lt.2 ⟨by linarith [ht.1], ht.2⟩
+      have h1 : |t| < ε / (‖w‖ + 1) := abs_lt.2 ht
       have h2 : |t| * (‖w‖ + 1) < ε := by
-        rwa [lt_div_iff₀ (by positivity)] at h1
+        exact (lt_div_iff₀ (by positivity)).1 h1
       rw [Real.norm_eq_abs]
-      nlinarith [abs_nonneg t, norm_nonneg w]
+      exact (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one)
+        (abs_nonneg t)).trans_lt h2
   obtain ⟨y, hy, hyv⟩ := htv
   have htvsrc : t • w ∈ e.source := by
     rw [← hyv]; exact e.toPartialEquiv.map_target (hZtgt hy)
@@ -445,4 +414,4 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
   rw [← hexp', hey]
   exact hy.1
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

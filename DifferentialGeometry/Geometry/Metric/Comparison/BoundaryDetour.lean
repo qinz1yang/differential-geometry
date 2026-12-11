@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Embedding.CompactFrontier
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Topology.Embedding.CompactFrontier
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +12,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
@@ -20,22 +20,17 @@ variable {E F H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem metricPathELength_add (g : SmoothRiemannianMetric I M)
-    (γ : ℝ → M) {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c) :
-    metricPathELength g γ a b + metricPathELength g γ b c = metricPathELength g γ a c := by
-  let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  change Manifold.pathELength I γ a b + Manifold.pathELength I γ b c = _
-  exact Manifold.pathELength_add (I := I) (γ := γ) hab hbc
-
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem metricPathELength_ends_le (g : SmoothRiemannianMetric I M)
     (γ : ℝ → M) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ 1) :
     metricPathELength g γ 0 s + metricPathELength g γ t 1 ≤ metricPathELength g γ 0 1 := by
   calc
     _ ≤ metricPathELength g γ 0 s + metricPathELength g γ s 1 :=
       add_le_add le_rfl (metricPathELength_mono g γ hst (le_rfl : (1 : ℝ) ≤ 1))
-    _ = _ := metricPathELength_add g γ hs (hst.trans ht)
+    _ = _ := by
+      let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+      exact Manifold.pathELength_add (I := I) (γ := γ) hs (hst.trans ht)
 
 private theorem riemannianEDistOf_map_le_metricPathELength_add_of_frontier_detour
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -54,9 +49,9 @@ private theorem riemannianEDistOf_map_le_metricPathELength_add_of_frontier_detou
       ENNReal.ofReal B * metricPathELength g γ 0 1 + D := by
   have hprefix := hγ.mono (Icc_subset_Icc le_rfl (hst.trans ht))
   have hsuffix := hγ.mono (Icc_subset_Icc (hs.trans hst) le_rfl)
-  have hlengthL := metricPathELength_comp_le g h Φ hB hprefix
+  have hlengthL := Comparison.metricPathELength_comp_le g h Φ hB hprefix
     (fun r hr => hsource (hleft r hr)) (fun r hr => hupper (γ r) (hleft r ⟨hr.1.le, hr.2.le⟩))
-  have hlengthR := metricPathELength_comp_le g h Φ hB hsuffix
+  have hlengthR := Comparison.metricPathELength_comp_le g h Φ hB hsuffix
     (fun r hr => hsource (hright r hr)) (fun r hr => hupper (γ r) (hright r ⟨hr.1.le, hr.2.le⟩))
   have hL := edistOf_le_metricPathELength h hs
     ((Φ.contMDiffOn_toFun.of_le (by simp)).comp hprefix
@@ -105,7 +100,7 @@ theorem riemannianEDistOf_map_le_mul_add_of_frontier_bound
     · have hmap : ContMDiffOn 𝓘(ℝ) J 1 (Φ ∘ γ) (Icc 0 1) :=
         (Φ.contMDiffOn_toFun.of_le (by simp)).comp hγ (fun r hr => hsource (hstay hr))
       have hdist := edistOf_le_metricPathELength h zero_le_one hmap
-      have hlen := metricPathELength_comp_le g h Φ hB.le hγ
+      have hlen := Comparison.metricPathELength_comp_le g h Φ hB.le hγ
         (fun r hr => hsource (hstay hr)) (fun r hr => hupper (γ r) (hstay ⟨hr.1.le, hr.2.le⟩))
       simp only [Function.comp_apply, hγ0, hγ1] at hdist
       exact (hdist.trans hlen).trans le_self_add
@@ -178,6 +173,5 @@ theorem riemannianEDistOf_subtype_le_mul_add_of_frontier_bound
     (show x.val ∈ Subtype.val '' K from ⟨x, hx, rfl⟩)
     (show y.val ∈ Subtype.val '' K from ⟨y, hy, rfl⟩)
   simpa only [hF] using hbound
-
 
 end DifferentialGeometry.Geometry.Metric

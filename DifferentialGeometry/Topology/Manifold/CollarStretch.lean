@@ -1,33 +1,49 @@
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
 
-/-!
-# Stretching an internal collar over an external one
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.MonotoneContinuity
 
-Let `X` be a manifold with an internal half collar `c : B × [0, 1) → X` of (a union of components
-of) its boundary, `B` compact and boundaryless. Suppose `X` sits in a manifold `Y` through a map
-`F` which is a local diffeomorphism off the collar, and that `Y` contains an external collar
-`ℓ : B × [0, 1 + a) → Y`, a local diffeomorphism and injective on its domain, which continues the
-collar of `X`: `F (c (b, s)) = ℓ (b, s + a)`. If `Y` is the disjoint union of the image of `F`
-off the collar and the image of `ℓ`, then `X` and `Y` are diffeomorphic
-(`exists_diffeomorph_collarStretch`): this is `X ∪_∂ (∂X × [0, a]) ≅ X`.
-
-The diffeomorphism is `F` off the half collar `c (B × [0, 1/2])` and `ℓ ∘ (id × g) ∘ c⁻¹` on the
-collar, where the stretch `g = collarStretch a`, `g s = s + a φ (2 s)` with `φ` the smooth
-transition, is the identity near `0`, the translation by `a` on `[1/2, ∞)`, and has derivative
-`≥ 1`; so it is a diffeomorphism of the line (`collarStretchIso`, smooth inverse by
-`Homeomorph.contDiff_symm_deriv`) preserving `[0, ∞)` (`halfStretch`). The two formulas agree on
-`c (B × (1/2, 1))`, the map is a local diffeomorphism everywhere and bijective, hence a
-diffeomorphism. It is `F` outside `c (B × [0, 1/2])` and sends `c (b, 0)` to `ℓ (b, 0)`.
-
-`isLocalDiffeomorphAt_of_comp` cancels a local diffeomorphism on the left: if `g` and `g ∘ f` are
-local diffeomorphisms at `f x` and `x` and `f` is continuous at `x`, so is `f`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -91,6 +107,16 @@ def collarStretchIso {a : ℝ} (ha : 0 ≤ a) : ℝ ≃o ℝ :=
 theorem collarStretchIso_apply {a : ℝ} (ha : 0 ≤ a) (s : ℝ) :
     collarStretchIso ha s = collarStretch a s := rfl
 
+theorem collarStretch_ge {a : ℝ} (ha : 0 ≤ a) (s : ℝ) : s ≤ collarStretch a s := by
+  have h := mul_nonneg ha (Real.smoothTransition.nonneg (2 * s))
+  unfold collarStretch
+  linarith
+
+theorem collarStretchIso_symm_le {a : ℝ} (ha : 0 ≤ a) (u : ℝ) :
+    (collarStretchIso ha).symm u ≤ u := by
+  have h := collarStretch_ge ha ((collarStretchIso ha).symm u)
+  rwa [← collarStretchIso_apply ha, OrderIso.apply_symm_apply] at h
+
 theorem contDiff_collarStretchIso_symm {a : ℝ} (ha : 0 ≤ a) :
     ContDiff ℝ ∞ (collarStretchIso ha).symm :=
   Homeomorph.contDiff_symm_deriv (collarStretchIso ha).toHomeomorph
@@ -117,8 +143,6 @@ theorem collarStretchIso_symm_lt_one {a : ℝ} (ha : 0 ≤ a) {u : ℝ} (hu : u 
   have h := (collarStretchIso ha).symm.strictMono hu
   rwa [← collarStretch_one a, ← collarStretchIso_apply ha, OrderIso.symm_apply_apply] at h
 
-private theorem lift_val (t : ℝ) : (halfSpaceOneLift t).val 0 = max t 0 := rfl
-
 private theorem lift_coord (h : EuclideanHalfSpace 1) : halfSpaceOneLift (h.val 0) = h := by
   apply Subtype.ext
   apply PiLp.ext
@@ -126,10 +150,12 @@ private theorem lift_coord (h : EuclideanHalfSpace 1) : halfSpaceOneLift (h.val 
   rw [Subsingleton.elim i 0]
   exact max_eq_left h.2
 
-private theorem lift_val_of_nonneg {t : ℝ} (ht : 0 ≤ t) : (halfSpaceOneLift t).val 0 = t :=
+theorem lift_val_of_nonneg {t : ℝ} (ht : 0 ≤ t) : (halfSpaceOneLift t).val 0 = t :=
   max_eq_left ht
 
-private theorem continuous_lift : Continuous halfSpaceOneLift :=
+theorem halfSpaceOneLift_val_zero (t : ℝ) : (halfSpaceOneLift t).1 0 = max t 0 := rfl
+
+theorem continuous_lift : Continuous halfSpaceOneLift :=
   (𝓡∂ 1).continuous_symm.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.continuous
 
 def halfStretch {a : ℝ} (ha : 0 ≤ a) :
@@ -184,7 +210,7 @@ theorem isLocalDiffeomorphAt_of_comp {f : M → N} {g : N → P} {x : M} (hf : C
     change ψ x ∈ φ.target
     rw [key x hφx hψx]
     exact φ.map_source' hφx
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     ((ψ.trans φ.symm).isLocalDiffeomorphAt I J ∞ hx)
   filter_upwards [hU] with y hy
   rw [PartialDiffeomorph.trans_apply, key y hy.1 hy.2, PartialDiffeomorph.symm_apply_apply φ hy.1]
@@ -200,22 +226,22 @@ variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topologic
   {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} {Y : Type*} [TopologicalSpace Y] [ChartedSpace H' Y]
 
-def collarStretchMap {a : ℝ} (ha : 0 ≤ a) [IsManifold K ∞ B] :
+def collarStretchMap {a : ℝ} (ha : 0 ≤ a) :
     (B × EuclideanHalfSpace 1) ≃ₘ⟮K.prod (𝓡∂ 1), K.prod (𝓡∂ 1)⟯ (B × EuclideanHalfSpace 1) :=
   (Diffeomorph.refl K B ∞).prodCongr (halfStretch ha)
 
-theorem collarStretchMap_apply {a : ℝ} (ha : 0 ≤ a) [IsManifold K ∞ B]
+theorem collarStretchMap_apply {a : ℝ} (ha : 0 ≤ a)
     (p : B × EuclideanHalfSpace 1) :
     collarStretchMap (K := K) ha p = (p.1, halfSpaceOneLift (collarStretch a (p.2.val 0))) :=
   rfl
 
-theorem collarStretchMap_symm_apply {a : ℝ} (ha : 0 ≤ a) [IsManifold K ∞ B]
+theorem collarStretchMap_symm_apply {a : ℝ} (ha : 0 ≤ a)
     (p : B × EuclideanHalfSpace 1) :
     (collarStretchMap (K := K) ha).symm p =
       (p.1, halfSpaceOneLift ((collarStretchIso ha).symm (p.2.val 0))) :=
   rfl
 
-theorem exists_diffeomorph_collarStretch [IsManifold K ∞ B] [CompactSpace B] [T2Space X]
+theorem exists_diffeomorph_collarStretch [CompactSpace B] [T2Space X]
     (c : PartialDiffeomorph (K.prod (𝓡∂ 1)) I (B × EuclideanHalfSpace 1) X ∞)
     (hc : c.source = {p | p.2.val 0 < 1}) (F : X → Y) (ℓ : B × EuclideanHalfSpace 1 → Y)
     {a : ℝ} (ha : 0 ≤ a)
@@ -289,11 +315,11 @@ theorem exists_diffeomorph_collarStretch [IsManifold K ∞ B] [CompactSpace B] [
       have h2 := h1.comp (K := K.prod (𝓡∂ 1)) (P := B × EuclideanHalfSpace 1)
         (G.isLocalDiffeomorph (c.symm x))
       have h3 := h2.comp (K := J) (P := Y) (hℓ _ (hGlt _ ((hsrc _).mp hpx)))
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h3
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ h3
       filter_upwards [c.open_target.mem_nhds hxt] with y hy
       exact hΦin y hy
     · have hxK : x ∉ c '' L := fun h => hxt (hKt h)
-      refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hF x hxt)
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hF x hxt)
       filter_upwards [hKc.isOpen_compl.mem_nhds hxK] with y hy
       exact hΦF y hy
   have hbij : Bijective Φ := by

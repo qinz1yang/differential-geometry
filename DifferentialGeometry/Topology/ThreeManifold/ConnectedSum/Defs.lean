@@ -1,10 +1,16 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Quotient
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+public import DifferentialGeometry.Topology.Manifold.SphereOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 
@@ -91,7 +97,7 @@ theorem boundary_eq (s : SmoothConnectedSum c d a)
 
 end SmoothConnectedSum
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ThreeManifold.ConnectedSum.Defs.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem orientation_map_trans {A F G : Type*} [AddCommGroup A] [Module ℝ A]
     [AddCommGroup F] [Module ℝ F] [AddCommGroup G] [Module ℝ G]
@@ -106,11 +112,11 @@ theorem orientation_map_symm_map {M N : Type*} [AddCommGroup M] [Module ℝ M]
     Orientation.map_refl]
   rfl
 
-theorem orientation_map_smulOfNeZero_pos (c : ℝ) (hc : 0 < c) (x : Orientation ℝ E3 (Fin 3)) :
-    Orientation.map (Fin 3) (LinearEquiv.smulOfNeZero ℝ E3 c (ne_of_gt hc)) x = x := by
-  rw [Orientation.map_eq_iff_det_pos x _ (by simp : Fintype.card (Fin 3) = Module.finrank ℝ E3)]
-  have hlm : ((LinearEquiv.smulOfNeZero ℝ E3 c (ne_of_gt hc) : E3 ≃ₗ[ℝ] E3) : E3 →ₗ[ℝ] E3)
-      = c • (LinearMap.id : E3 →ₗ[ℝ] E3) := by
+theorem orientation_map_smulOfNeZero_pos (c : ℝ) (hc : 0 < c) (x : Orientation ℝ ThreeManifold.ConnectedSum.Defs.E3 (Fin 3)) :
+    Orientation.map (Fin 3) (LinearEquiv.smulOfNeZero ℝ ThreeManifold.ConnectedSum.Defs.E3 c (ne_of_gt hc)) x = x := by
+  rw [Orientation.map_eq_iff_det_pos x _ (by simp : Fintype.card (Fin 3) = Module.finrank ℝ ThreeManifold.ConnectedSum.Defs.E3)]
+  have hlm : ((LinearEquiv.smulOfNeZero ℝ ThreeManifold.ConnectedSum.Defs.E3 c (ne_of_gt hc) : ThreeManifold.ConnectedSum.Defs.E3 ≃ₗ[ℝ] ThreeManifold.ConnectedSum.Defs.E3) : ThreeManifold.ConnectedSum.Defs.E3 →ₗ[ℝ] ThreeManifold.ConnectedSum.Defs.E3)
+      = c • (LinearMap.id : ThreeManifold.ConnectedSum.Defs.E3 →ₗ[ℝ] ThreeManifold.ConnectedSum.Defs.E3) := by
     ext v
     simp [LinearEquiv.smulOfNeZero_apply]
   rw [hlm, LinearMap.det_smul, LinearMap.det_id, mul_one]

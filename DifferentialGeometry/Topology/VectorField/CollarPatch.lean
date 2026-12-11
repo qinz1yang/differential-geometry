@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.VectorField.DiffeomorphPatch
-import DifferentialGeometry.Topology.VectorField.InwardCollarZeros
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.VectorField.DiffeomorphPatch
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -42,7 +49,6 @@ variable {E F H H' B M : Type*}
     _root_.VectorField.mpullback (J.prod (𝓡∂ 1)) I e (fun y : Y => V y.val) q)
 
 include hS hR hmatch
-
 
 theorem contMDiff_patchThroughCollar
     (hV : ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)))

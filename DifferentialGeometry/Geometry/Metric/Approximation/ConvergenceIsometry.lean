@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+
+public section
 
 set_option autoImplicit false
 
 open Filter
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 theorem comap_source_isometry {X Y : ℕ → Type*} {Z : Type*}
     [∀ n, MetricSpace (X n)] [∀ n, MetricSpace (Y n)] [MetricSpace Z]
@@ -19,4 +23,4 @@ theorem comap_source_isometry {X Y : ℕ → Type*} {Z : Type*}
   obtain ⟨f⟩ := hn
   exact ⟨f.comapSourceIsometryAt (e n) (q n) (he n)⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

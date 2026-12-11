@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.StageJet
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseCovariantDerivativeComponents.StageJet
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.ComponentBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Tower
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseCovariantDerivativeComponents.StageJet
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+public import Mathlib.RingTheory.Flat.TorsionFree
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -16,28 +19,26 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace ApproximateIsometry.MetricDerivativeBounds
 
-open Set Filter Topology
-open Bundle Manifold
-open scoped ContDiff Manifold Topology
+open Set Filter _root_.Topology
+open _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.RicciFlow
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 local instance dualNormedAddCommGroup : NormedAddCommGroup (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
@@ -64,141 +65,76 @@ private theorem metricNorm_le_basis_comp
     (hcomp : ∀ slots : Fin (2 + a) → Fin (Module.finrank Real E),
       |iterCovComp (I := 𝓘(Real, E)) (M := V)
           (fun i _ ↦ e i)
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+          (fun y ↦ Coordinates.Connection.christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
               (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ e i)
-            (constantBasis_isLocalFrameOn V e) y)
+            (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.constantBasis_isLocalFrameOn V e) y)
           (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
+            (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) G -
+              MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) g)
             (fun i (_ : V) ↦ e i))
           a z slots| ≤ B) :
     let coordSum :=
       ∑ i : Fin (Module.finrank Real E),
         ‖(e.coord i).toContinuousLinearMap‖
     let epsBasis := (1 / 2 : Real)⁻¹ * coordSum ^ 2 + 1
-    metricDerivNorm (I := 𝓘(Real, E)) a G g g z ≤
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓘(Real, E)) a G g g z ≤
       Real.sqrt
           (((1 + epsBasis) *
             (Fintype.card (Fin (Module.finrank Real E)) : Real)) ^ (2 + a)) *
         (Real.sqrt
           (Fintype.card
             (Fin (2 + a) → Fin (Module.finrank Real E)) : Real) * B) := by
-  classical
-  dsimp only
-  let frame : Fin (Module.finrank Real E) →
-      (y : V) → TangentSpace 𝓘(Real, E) y := fun i _ ↦ e i
-  let hframe : IsLocalFrameOn 𝓘(Real, E) E (1 : WithTop ℕ∞)
-      frame Set.univ := constantBasis_isLocalFrameOn V e
-  obtain ⟨b, hbON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-      (I := 𝓘(Real, E)) g z
-  have hbinv : Tensor0SBundle.MetricInverseInBasis
-      (I := 𝓘(Real, E)) g z b
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace 𝓘(Real, E) z)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := 𝓘(Real, E)) g b hbON
-    with_unfolding_all
-      change Tensor0SBundle.MetricInverseInBasis
-        (I := modelWithCornersSelf Real E) g z b
-          (fun a k => if a = k then 1 else 0)
-    exact h
-  rw [metricDerivNorm_eq_iterCov (I := 𝓘(Real, E)) G g g a b hbinv]
-  apply Tensor0SBundle.sqrt_normSq0S_le_of_component_bound_of_coercive
-    (I := 𝓘(Real, E)) g z (2 + a) e
-      (c := (1 / 2 : Real)) (B := B) (by norm_num) hlow _ hB
-  intro slots
-  with_unfolding_all
-    change
-      |iterCov (I := modelWithCornersSelf Real E) g 2
-        (Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real E) G -
-          Tensor0SBundle.metricTensorField (I := modelWithCornersSelf Real E) g)
-        a z (fun q ↦ e (slots q))| ≤ B
-  have ht := iterCovComp_eq_iterCov (I := 𝓘(Real, E)) g
-    (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-      Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
-    frame hframe isOpen_univ a (Set.mem_univ z) slots
-  have ht' :
-      iterCovComp (I := 𝓘(Real, E)) frame
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
-              (I := 𝓘(Real, E)) g) frame hframe y)
-          (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g) frame)
-          a z slots =
-        iterCov (I := 𝓘(Real, E)) g 2
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
-          a z (fun q ↦ e (slots q)) := by
-    have htuple : frameTuple (I := modelWithCornersSelf Real E) frame z slots =
-        fun q ↦ e (slots q) := by
-      funext q
-      with_unfolding_all
-        rfl
-    rw [htuple] at ht
-    exact ht
-  calc
-    |iterCov (I := 𝓘(Real, E)) g 2
-        (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-          Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g)
-        a z (fun q ↦ e (slots q))| =
-        |iterCovComp (I := 𝓘(Real, E)) frame
-          (fun y ↦ Tensor.Coordinates.christoffelSymbolInFrame
-            (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
-              (I := 𝓘(Real, E)) g) frame hframe y)
-          (frameComp0S (I := 𝓘(Real, E))
-            (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) G -
-              Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g) frame)
-          a z slots| := congrArg abs ht'.symm
-    _ ≤ B := by simpa only [frame, hframe] using hcomp slots
+  exact DifferentialGeometry.Geometry.Metric.Pullback.metricDerivNorm_le_of_basis_component_le V G g a z e hB hlow hcomp
 
 private noncomputable def quarterPull
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : SigmaCompactSpace Y.M := Y.sigmaCompact
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
-    letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
-      normalQuarterImageSigma (I := I) Y x
+    letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Y x) :=
+      (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
+    letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x) :=
+      NormalCoordinates.Metric.normalQuarterImageSigma (I := I) Y x
     SmoothRiemannianMetric I Y.M →
-      SmoothRiemannianMetric 𝓘(Real, E) (normalQuarter (I := I) Y x) := by
+      SmoothRiemannianMetric 𝓘(Real, E) (NormalCoordinates.Metric.normalQuarter (I := I) Y x) := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
   letI : SigmaCompactSpace Y.M := Y.sigmaCompact
   letI : T2Space Y.M := Y.t2
   letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
-  letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
-    normalQuarterImageSigma (I := I) Y x
+  letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Y x) :=
+    (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
+  letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x) :=
+    NormalCoordinates.Metric.normalQuarterImageSigma (I := I) Y x
   intro G
-  exact Diffeomorph.pullbackMetricCross
-    (G.restrictOpen (I := I) (normalQuarterImage (I := I) Y x))
-    (normalQuarterDiffeo (I := I) Y x)
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+    (G.restrictOpen (I := I) (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x))
+    (NormalCoordinates.Metric.normalQuarterDiffeo (I := I) Y x)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem quarterPull_inner
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : SigmaCompactSpace Y.M := Y.sigmaCompact
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
-    letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
-      normalQuarterImageSigma (I := I) Y x
+    letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Y x) :=
+      (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
+    letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x) :=
+      NormalCoordinates.Metric.normalQuarterImageSigma (I := I) Y x
     ∀ (G : SmoothRiemannianMetric I Y.M)
-      (z : normalQuarter (I := I) Y x) (v w : E),
+      (z : NormalCoordinates.Metric.normalQuarter (I := I) Y x) (v w : E),
       (quarterPull (I := I) Y x G).inner z v w =
         G.inner (expMapDiffeo (I := I) Y.metric x (z : E))
           (mfderiv 𝓘(Real, E) I
@@ -211,10 +147,11 @@ private theorem quarterPull_inner
   let : SigmaCompactSpace Y.M := Y.sigmaCompact
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
-  let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
-    normalQuarterImageSigma (I := I) Y x
+  let : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Y x) :=
+    (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
+  let : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x) :=
+    NormalCoordinates.Metric.normalQuarterImageSigma (I := I) Y x
   intro G z v w
   have hv :
       (tangentSpaceModelContinuousLinearEquiv
@@ -234,45 +171,46 @@ private theorem quarterPull_inner
     rw [ContinuousLinearEquiv.apply_symm_apply]
     with_unfolding_all
       rfl
-  have hbase := quarterDiffeo_apply (I := I) Y x z
-  have hderivV := quarterDiffeo_mfd (I := I) Y x z v
-  have hderivW := quarterDiffeo_mfd (I := I) Y x z w
+  have hbase := NormalCoordinates.Metric.quarterDiffeo_apply (I := I) Y x z
+  have hderivV := NormalCoordinates.Metric.quarterDiffeo_mfd (I := I) Y x z v
+  have hderivW := NormalCoordinates.Metric.quarterDiffeo_mfd (I := I) Y x z w
   rw [hv] at hderivV
   rw [hw] at hderivW
-  have hpull := Diffeomorph.pullbackMetricCross_inner
-    (G.restrictOpen (I := I) (normalQuarterImage (I := I) Y x))
-    (normalQuarterDiffeo (I := I) Y x) z
+  have hpull := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
+    (G.restrictOpen (I := I) (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x))
+    (NormalCoordinates.Metric.normalQuarterDiffeo (I := I) Y x) z
     (show TangentSpace (modelWithCornersSelf Real E) z from v)
     (show TangentSpace (modelWithCornersSelf Real E) z from w)
-  change (Diffeomorph.pullbackMetricCross
-      (G.restrictOpen (I := I) (normalQuarterImage (I := I) Y x))
-      (normalQuarterDiffeo (I := I) Y x)).inner z v w = _
+  change (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
+      (G.restrictOpen (I := I) (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x))
+      (NormalCoordinates.Metric.normalQuarterDiffeo (I := I) Y x)).inner z v w = _
   rw [SmoothRiemannianMetric.restrictOpen_inner] at hpull
   rw [hbase, hderivV, hderivW] at hpull
   exact hpull
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem quarter_norm_eq
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : SigmaCompactSpace Y.M := Y.sigmaCompact
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
-    letI : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
-      normalQuarterImageSigma (I := I) Y x
+    letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Y x) :=
+      (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
+    letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x) :=
+      NormalCoordinates.Metric.normalQuarterImageSigma (I := I) Y x
     ∀ (G : SmoothRiemannianMetric I Y.M) (a : Nat)
-      (z : normalQuarter (I := I) Y x),
-      metricDerivNorm (I := 𝓘(Real, E)) a
+      (z : NormalCoordinates.Metric.normalQuarter (I := I) Y x),
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓘(Real, E)) a
           (quarterPull (I := I) Y x G)
-          ((normalTotal (I := I) Y x).restrictOpen
-            (I := 𝓘(Real, E)) (normalQuarter (I := I) Y x))
-          ((normalTotal (I := I) Y x).restrictOpen
-            (I := 𝓘(Real, E)) (normalQuarter (I := I) Y x)) z =
-        metricDerivNorm (I := I) a G Y.metric Y.metric
+          ((NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen
+            (I := 𝓘(Real, E)) (NormalCoordinates.Metric.normalQuarter (I := I) Y x))
+          ((NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen
+            (I := 𝓘(Real, E)) (NormalCoordinates.Metric.normalQuarter (I := I) Y x)) z =
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G Y.metric Y.metric
           (expMapDiffeo (I := I) Y.metric x (z : E)) := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
@@ -280,19 +218,20 @@ private theorem quarter_norm_eq
   let : SigmaCompactSpace Y.M := Y.sigmaCompact
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
-  let : SigmaCompactSpace (normalQuarterImage (I := I) Y x) :=
-    normalQuarterImageSigma (I := I) Y x
+  let : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Y x) :=
+    (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
+  let : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarterImage (I := I) Y x) :=
+    NormalCoordinates.Metric.normalQuarterImageSigma (I := I) Y x
   intro G a z
-  rw [quarterPull, normalTotal_quarter (I := I) Y x]
-  rw [metricDerivNorm_pullbackCross (I := 𝓘(Real, E)) (J := I)]
-  rw [metricDerivNorm_restrictOpen (I := I) G Y.metric Y.metric]
-  rw [quarterDiffeo_apply]
+  rw [quarterPull, NormalCoordinates.Metric.normalTotal_quarter (I := I) Y x]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricDerivNorm_pullbackCross (I := 𝓘(Real, E)) (J := I)]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.metricDerivNorm_restrictOpen (I := I) G Y.metric Y.metric]
+  rw [NormalCoordinates.Metric.quarterDiffeo_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem normal_christoffel
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -300,18 +239,18 @@ private theorem normal_christoffel
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     ∀ (V : TopologicalSpace.Opens E) [SigmaCompactSpace V] [T2Space V]
-      (_hVQ : V ≤ normalQuarter (I := I) Y x)
+      (_hVQ : V ≤ NormalCoordinates.Metric.normalQuarter (I := I) Y x)
       (e : Module.Basis (Fin (Module.finrank Real E)) Real E)
-      (z : V) (hco : IsCoercive (normalCoordMetric (I := I) Y x (z : E)))
+      (z : V) (hco : IsCoercive (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x (z : E)))
       (i j m : Fin (Module.finrank Real E)),
-      Tensor.Coordinates.christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := 𝓘(Real, E))
-            ((normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V))
+      Coordinates.Connection.christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E))
+            ((NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V))
           (fun q (y : V) => (show TangentSpace 𝓘(Real, E) y from e q))
-          (constantBasis_isLocalFrameOn V e) z i j m =
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.constantBasis_isLocalFrameOn V e) z i j m =
         e.coord m
-          (MetricKoszul.koszulVec hco
-            (fderiv Real (normalCoordMetric (I := I) Y x) (z : E))
+          (Geodesic.Equation.koszulVec hco
+            (fderiv Real (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x) (z : E))
             (e i) (e j)) := by
   classical
   let : TopologicalSpace Y.M := Y.topology
@@ -325,26 +264,26 @@ private theorem normal_christoffel
   let frame : Fin (Module.finrank Real E) →
       (y : V) → TangentSpace 𝓘(Real, E) y := fun q _ => e q
   let hframe : IsLocalFrameOn 𝓘(Real, E) E (1 : WithTop ℕ∞)
-      frame Set.univ := constantBasis_isLocalFrameOn V e
+      frame Set.univ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.constantBasis_isLocalFrameOn V e
   have hfield : DifferentialGeometry.Geometry.Curvature.restrictOpenTangentField
       (I := 𝓘(Real, E)) V
-      (fun y : E => (constantModelVectorFieldSection (E := E) (e j)) y) =
+      (fun y : E => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.constantModelVectorFieldSection (E := E) (e j)) y) =
         fun y : V => (show TangentSpace 𝓘(Real, E) y from e j) := by
     funext y
     rw [DifferentialGeometry.Geometry.Curvature.restrictOpenTangentField_apply]
     with_unfolding_all
       rfl
   have hres := DifferentialGeometry.Geometry.Curvature.metricCov_restrictOpen_globalSection
-    (I := 𝓘(Real, E)) (normalTotal (I := I) Y x) V
-    (constantModelVectorFieldSection (E := E) (e j)) z (e i)
+    (I := 𝓘(Real, E)) (NormalCoordinates.Metric.normalTotal (I := I) Y x) V
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.constantModelVectorFieldSection (E := E) (e j)) z (e i)
   rw [hfield] at hres
   have hres' :
-      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := 𝓘(Real, E))
-          ((normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V)
+      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E))
+          ((NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V)
           (frame j) z) (e i)) =
-        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := 𝓘(Real, E))
-          (normalTotal (I := I) Y x) (fun _ : E => e j) (z : E)) (e i)) := by
-    have hconst : (fun y : E => (constantModelVectorFieldSection (E := E) (e j)) y) =
+        ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E))
+          (NormalCoordinates.Metric.normalTotal (I := I) Y x) (fun _ : E => e j) (z : E)) (e i)) := by
+    have hconst : (fun y : E => (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.constantModelVectorFieldSection (E := E) (e j)) y) =
         fun _ : E => e j := by
       funext y
       with_unfolding_all
@@ -352,14 +291,14 @@ private theorem normal_christoffel
     rw [hconst] at hres
     simpa only [DifferentialGeometry.Geometry.Curvature.metricCov, frame] using hres
   have hcov :
-      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := 𝓘(Real, E))
-          ((normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V)
+      ((DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(Real, E))
+          ((NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V)
           (frame j) z) (frame i z)) =
-        MetricKoszul.koszulVec hco
-          (fderiv Real (normalCoordMetric (I := I) Y x) (z : E))
+        Geodesic.Equation.koszulVec hco
+          (fderiv Real (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x) (z : E))
           (e i) (e j) := by
     rw [hres']
-    exact normal_cov_eq (I := I) Y x (z : E) (hVQ z.2) hco (e i) (e j)
+    exact NormalCoordinates.Metric.normal_cov_eq (I := I) Y x (z : E) (hVQ z.2) hco (e i) (e j)
   have hbasis : hframe.toBasisAt (Set.mem_univ z) = e := by
     ext q
     rw [hframe.toBasisAt_coe]
@@ -372,7 +311,7 @@ private theorem normal_christoffel
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem stagePull_coeff
-    (Yk Yl : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (Yk Yl : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
     (ck : Yk.M) (cl : Yl.M) :
     letI : TopologicalSpace Yk.M := Yk.topology
     letI : ChartedSpace H Yk.M := Yk.charted
@@ -385,10 +324,11 @@ private theorem stagePull_coeff
     letI : IsManifold I ∞ Yl.M := Yl.smooth
     letI : T2Space Yl.M := Yl.t2
     letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-    letI : SigmaCompactSpace (normalQuarter (I := I) Yk ck) :=
-      normalQuarterSigma (I := I) Yk ck
+    letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Yk ck) :=
+      (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Yk ck).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     ∀ (F : Yk.M → Yl.M) (G : SmoothRiemannianMetric I Yk.M)
-      (z : normalQuarter (I := I) Yk ck),
+      (z : NormalCoordinates.Metric.normalQuarter (I := I) Yk ck),
       F (expMapDiffeo (I := I) Yk.metric ck (z : E)) ∈
           (normalChartAt (I := I) Yl.metric cl).source →
       MDifferentiableAt I I F
@@ -407,8 +347,8 @@ private theorem stagePull_coeff
           normalChartAt (I := I) Yl.metric cl
             (F (expMapDiffeo (I := I) Yk.metric ck q))
         (quarterPull (I := I) Yk ck G).inner z u v =
-          _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
-            (normalCoordMetric (I := I) Yl cl (A (z : E)),
+          _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
+            (NormalCoordinates.Metric.normalCoordMetric (I := I) Yl cl (A (z : E)),
               fderiv Real A (z : E)) u v := by
   classical
   let : TopologicalSpace Yk.M := Yk.topology
@@ -422,16 +362,17 @@ private theorem stagePull_coeff
   let : IsManifold I ∞ Yl.M := Yl.smooth
   let : T2Space Yl.M := Yl.t2
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-  let : SigmaCompactSpace (normalQuarter (I := I) Yk ck) :=
-    normalQuarterSigma (I := I) Yk ck
+  let : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Yk ck) :=
+    (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Yk ck).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   intro F G z htarget hF hG u v
   dsimp only
   let eK := expMapDiffeo (I := I) Yk.metric ck
   let eL := expMapDiffeo (I := I) Yl.metric cl
   let chiL := normalChartAt (I := I) Yl.metric cl
   let A : E → E := fun q => chiL (F (eK q))
-  have hzBall : (z : E) ∈ normalBall (I := I) Yk ck :=
-    normalInner_sub (I := I) Yk ck z.2
+  have hzBall : (z : E) ∈ NormalCoordinates.Metric.normalBall (I := I) Yk ck :=
+    NormalCoordinates.Metric.normalInner_sub (I := I) Yk ck z.2
   have hzNorm : ‖(z : E)‖ < expMapC2Radius (I := I) Yk.metric ck := by
     change (z : E) ∈
       Metric.ball (0 : E) (expMapC2Radius (I := I) Yk.metric ck) at hzBall
@@ -478,14 +419,14 @@ private theorem stagePull_coeff
   have hv := DFunLike.congr_fun hcomp v
   rw [quarterPull_inner (I := I) Yk ck G z u v]
   rw [hG]
-  rw [_root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm_apply]
-  rw [normal_coord_metric_apply (I := I), hbase]
+  rw [_root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm_apply]
+  rw [NormalCoordinates.Metric.normal_coord_metric_apply (I := I), hbase]
   exact congrArg₂
     (fun a b => Yl.metric.inner (F (eK (z : E))) a b) hu.symm hv.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem normalTotal_restrictOpen_inner_model
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -493,11 +434,11 @@ private theorem normalTotal_restrictOpen_inner_model
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
     ∀ (V : TopologicalSpace.Opens E) [T2Space V],
-      V ≤ normalQuarter (I := I) Y x → ∀ (z : V) (v w : E),
-      ((normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V).inner z
+      V ≤ NormalCoordinates.Metric.normalQuarter (I := I) Y x → ∀ (z : V) (v w : E),
+      ((NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen (I := 𝓘(Real, E)) V).inner z
           (show TangentSpace (modelWithCornersSelf Real E) z from v)
           (show TangentSpace (modelWithCornersSelf Real E) z from w) =
-        normalCoordMetric (I := I) Y x (z : E) v w := by
+        NormalCoordinates.Metric.normalCoordMetric (I := I) Y x (z : E) v w := by
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
@@ -524,26 +465,27 @@ private theorem normalTotal_restrictOpen_inner_model
     with_unfolding_all
       rfl
   have hopen := SmoothRiemannianMetric.restrictOpen_inner
-    (I := modelWithCornersSelf Real E) (normalTotal (I := I) Y x) V z
+    (I := modelWithCornersSelf Real E) (NormalCoordinates.Metric.normalTotal (I := I) Y x) V z
     (show TangentSpace (modelWithCornersSelf Real E) z from v)
     (show TangentSpace (modelWithCornersSelf Real E) z from w)
-  have hnormal := normalTotal_inner (I := I) Y x (z : E) (hVQ z.2) v w
+  have hnormal := NormalCoordinates.Metric.normalTotal_inner (I := I) Y x (z : E) (hVQ z.2) v w
   rw [hv, hw] at hnormal
   exact hopen.trans hnormal
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem local_norm_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : SigmaCompactSpace Y.M := Y.sigmaCompact
     letI : T2Space Y.M := Y.t2
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    letI : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-      normalQuarterSigma (I := I) Y x
+    letI : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Y x) :=
+      (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
+        sigmaCompactSpace_of_locallyCompact_secondCountable)
     ∀ (V : TopologicalSpace.Opens E) [SigmaCompactSpace V] [T2Space V]
-      (hVQ : V ≤ normalQuarter (I := I) Y x)
+      (hVQ : V ≤ NormalCoordinates.Metric.normalQuarter (I := I) Y x)
       (e : Module.Basis (Fin (Module.finrank Real E)) Real E)
       (G : SmoothRiemannianMetric I Y.M)
       (Q : E → (E →L[Real] E →L[Real] Real))
@@ -554,13 +496,13 @@ private theorem local_norm_le
             (TopologicalSpace.Opens.inclusion hVQ w) u v =
           Q (w : E) u v) →
       (∀ w : E, w ∈ V →
-        IsCoercive (normalCoordMetric (I := I) Y x w)) →
+        IsCoercive (NormalCoordinates.Metric.normalCoordMetric (I := I) Y x w)) →
       (∀ v : E,
         (1 / 2 : Real) * ‖v‖ * ‖v‖ ≤
-          normalCoordMetric (I := I) Y x (z : E) v v) →
-      (let B := normalCoordMetric (I := I) Y x
+          NormalCoordinates.Metric.normalCoordMetric (I := I) Y x (z : E) v v) →
+      (let B := NormalCoordinates.Metric.normalCoordMetric (I := I) Y x
        let Gamma := fun w i j m ↦ e.coord m
-         (MetricKoszul.raisedKoszulOp (B w) (fderiv Real B w)
+         (Geodesic.Equation.MetricSpray.raisedKoszulOp (B w) (fderiv Real B w)
            (e i) (e j))
        let base := fun w (slots : Fin 2 → Fin (Module.finrank Real E)) ↦
          (Q w - B w) (e (slots 0)) (e (slots 1))
@@ -569,9 +511,9 @@ private theorem local_norm_le
            MDifferentiableAt 𝓘(Real, E) 𝓘(Real, Real)
              (fun y : E ↦ iterCovComp (I := 𝓘(Real, E))
                (fun i _ ↦ e i) Gamma base q y slots) (w : E)) →
-      (let B := normalCoordMetric (I := I) Y x
+      (let B := NormalCoordinates.Metric.normalCoordMetric (I := I) Y x
        let Gamma := fun w i j m ↦ e.coord m
-         (MetricKoszul.raisedKoszulOp (B w) (fderiv Real B w)
+         (Geodesic.Equation.MetricSpray.raisedKoszulOp (B w) (fderiv Real B w)
            (e i) (e j))
        let base := fun w (slots : Fin 2 → Fin (Module.finrank Real E)) ↦
          (Q w - B w) (e (slots 0)) (e (slots 1))
@@ -582,14 +524,14 @@ private theorem local_norm_le
         ∑ i : Fin (Module.finrank Real E),
           ‖(e.coord i).toContinuousLinearMap‖
       let epsBasis := (1 / 2 : Real)⁻¹ * coordSum ^ 2 + 1
-      metricDerivNorm (I := 𝓘(Real, E)) a
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓘(Real, E)) a
           ((quarterPull (I := I) Y x G).restrictOpenOfSubset
             (I := 𝓘(Real, E)) hVQ)
-          (((normalTotal (I := I) Y x).restrictOpen
-            (I := 𝓘(Real, E)) (normalQuarter (I := I) Y x)).restrictOpenOfSubset
+          (((NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen
+            (I := 𝓘(Real, E)) (NormalCoordinates.Metric.normalQuarter (I := I) Y x)).restrictOpenOfSubset
               (I := 𝓘(Real, E)) hVQ)
-          (((normalTotal (I := I) Y x).restrictOpen
-            (I := 𝓘(Real, E)) (normalQuarter (I := I) Y x)).restrictOpenOfSubset
+          (((NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen
+            (I := 𝓘(Real, E)) (NormalCoordinates.Metric.normalQuarter (I := I) Y x)).restrictOpenOfSubset
               (I := 𝓘(Real, E)) hVQ) z ≤
         Real.sqrt
             (((1 + epsBasis) *
@@ -604,20 +546,21 @@ private theorem local_norm_le
   let : SigmaCompactSpace Y.M := Y.sigmaCompact
   let : T2Space Y.M := Y.t2
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  let : SigmaCompactSpace (normalQuarter (I := I) Y x) :=
-    normalQuarterSigma (I := I) Y x
+  let : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Y x) :=
+    (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Y x).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
   intro V _ _ hVQ e G Q a z bnd hbnd hQ hco hlow hdiff hcomp
-  let B := normalCoordMetric (I := I) Y x
+  let B := NormalCoordinates.Metric.normalCoordMetric (I := I) Y x
   let Gamma := fun w i j m ↦ e.coord m
-    (MetricKoszul.raisedKoszulOp (B w) (fderiv Real B w) (e i) (e j))
+    (Geodesic.Equation.MetricSpray.raisedKoszulOp (B w) (fderiv Real B w) (e i) (e j))
   let base := fun w (slots : Fin 2 → Fin (Module.finrank Real E)) ↦
     (Q w - B w) (e (slots 0)) (e (slots 1))
   let GQ := quarterPull (I := I) Y x G
-  let gQ := (normalTotal (I := I) Y x).restrictOpen
-    (I := 𝓘(Real, E)) (normalQuarter (I := I) Y x)
+  let gQ := (NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen
+    (I := 𝓘(Real, E)) (NormalCoordinates.Metric.normalQuarter (I := I) Y x)
   let Gv := GQ.restrictOpenOfSubset (I := 𝓘(Real, E)) hVQ
   let gv := gQ.restrictOpenOfSubset (I := 𝓘(Real, E)) hVQ
-  have hgv : gv = (normalTotal (I := I) Y x).restrictOpen
+  have hgv : gv = (NormalCoordinates.Metric.normalTotal (I := I) Y x).restrictOpen
       (I := 𝓘(Real, E)) V := by
     simp only [gv, gQ, SmoothRiemannianMetric.restrictOpen_flat]
   have hlowV : ∀ v : E,
@@ -630,10 +573,10 @@ private theorem local_norm_le
   let frame : Fin (Module.finrank Real E) →
       (w : V) → TangentSpace 𝓘(Real, E) w := fun i _ ↦ e i
   let hframe : IsLocalFrameOn 𝓘(Real, E) E (1 : WithTop ℕ∞)
-      frame Set.univ := constantBasis_isLocalFrameOn V e
+      frame Set.univ := DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.constantBasis_isLocalFrameOn V e
   have hchrEq :
-      (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+      (fun w ↦ Coordinates.Connection.christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
           (I := 𝓘(Real, E)) gv) frame hframe w) =
         fun (w : V) ↦ Gamma (w : E) := by
     funext w i j m
@@ -642,12 +585,12 @@ private theorem local_norm_le
       (hco (w : E) w.2) i j m
     rw [hnormal]
     exact congrArg (e.coord m)
-      (MetricKoszul.raisedKoszulOp_eq (hco (w : E) w.2)
+      (Geodesic.Equation.raisedKoszulOp_eq (hco (w : E) w.2)
         (fderiv Real B (w : E)) (e i) (e j)).symm
   have hbaseEq :
       frameComp0S (I := 𝓘(Real, E))
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) Gv -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) gv) frame =
+          (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) Gv -
+            MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) gv) frame =
         fun (w : V) ↦ base (w : E) := by
     funext w s
     change Gv.inner w (e (s 0)) (e (s 1)) -
@@ -660,19 +603,19 @@ private theorem local_norm_le
       (e (s 0)) (e (s 1))]
     with_unfolding_all
       rfl
-  have hres := DifferentialGeometry.PDE.RicciFlow.iterCovComp_restrict
+  have hres := DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction.iterCovComp_restrict
     V (fun i ↦ e i) Gamma base hdiff a z slots
   calc
     |iterCovComp (I := 𝓘(Real, E)) (M := V)
         (fun i _ ↦ e i)
-        (fun w ↦ Tensor.Coordinates.christoffelSymbolInFrame
-          (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+        (fun w ↦ Coordinates.Connection.christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection
             (I := 𝓘(Real, E)) gv)
           (fun i (_ : V) ↦ e i)
-          (constantBasis_isLocalFrameOn V e) w)
+          (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.constantBasis_isLocalFrameOn V e) w)
         (frameComp0S (I := 𝓘(Real, E))
-          (Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) Gv -
-            Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) gv)
+          (MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) Gv -
+            MetricCompatibility.Tensor.metricTensorField (I := 𝓘(Real, E)) gv)
           (fun i (_ : V) ↦ e i))
         a z slots| =
       |iterCovComp (I := 𝓘(Real, E)) (M := V)
@@ -683,26 +626,25 @@ private theorem local_norm_le
         Gamma base a (z : E) slots| := congrArg abs hres
     _ ≤ bnd := by simpa only [B, Gamma, base] using hcomp slots
 
-
-theorem HasStageJetConvergence.cov_comp_tail
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HasStageJetConvergence.cov_comp_tail
+    (inp : Gluing.MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
+    (U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack r → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (gInf : LiveSlot L inp.pack r →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack r →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergence (I := I) inp P L hr phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergence (I := I) inp P L hr phi hphi
       U C0 C1 aInf Jinf Jbarinf gInf)
     {R S : Real} (hRS : R < S) (hSr : S < r)
     (e : Module.Basis (Fin (Module.finrank Real E)) Real E)
     (p : Nat) (eps : Real) (heps : 0 < eps) :
     let Lphi := L.subseq hphi
-    let A : LiveSlot L inp.pack r → Nat → Nat → E → E :=
+    let A : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat → E → E :=
       fun alpha k l z =>
         let Yk := X.obj (Lphi.φ k)
         let Yl := X.obj (Lphi.φ l)
@@ -716,27 +658,27 @@ theorem HasStageJetConvergence.cov_comp_tail
         letI : IsManifold I ∞ Yl.M := Yl.smooth
         letI : T2Space Yl.M := Yl.t2
         letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-        let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
-        let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
-          (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-        chiL (stageComparisonMap inp P Lphi r hr k l (chiK.symm z))
-    let B : LiveSlot L inp.pack r → Nat →
+        let chiK := Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+        let chiL := Comparison.NormalCoordinates.normalChartAt (I := I) Yl.metric
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
+        chiL (Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l (chiK.symm z))
+    let B : Gluing.CenterMap.LiveSlot L inp.pack r → Nat →
         E → (E →L[Real] E →L[Real] Real) := fun alpha k =>
-      normalCoordMetric (I := I) (X.obj (Lphi.φ k))
-        (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
-    let Q : LiveSlot L inp.pack r → Nat → Nat →
+      NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (Lphi.φ k))
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+    let Q : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat →
         E → (E →L[Real] E →L[Real] Real) := fun alpha k l z =>
-      _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+      _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
         (B alpha l (A alpha k l z), fderiv Real (A alpha k l) z)
-    let Gamma : LiveSlot L inp.pack r → Nat → E →
+    let Gamma : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → E →
         Fin (Module.finrank Real E) → Fin (Module.finrank Real E) →
           Fin (Module.finrank Real E) → Real := fun alpha k z i j m =>
       e.coord m
-        (MetricKoszul.raisedKoszulOp
+        (Geodesic.Equation.MetricSpray.raisedKoszulOp
           (B alpha k z) (fderiv Real (B alpha k) z)
           (e i) (e j))
-    let tower : (alpha : LiveSlot L inp.pack r) →
+    let tower : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
         (k l a : Nat) → E →
           (Fin (2 + a) → Fin (Module.finrank Real E)) → Real :=
       fun alpha k l a =>
@@ -744,7 +686,7 @@ theorem HasStageJetConvergence.cov_comp_tail
           (fun i _ => e i) (Gamma alpha k)
           (fun z slots => (Q alpha k l z - B alpha k z)
             (e (slots 0)) (e (slots 1))) a
-    ∃ eta : LiveSlot L inp.pack r → Real,
+    ∃ eta : Gluing.CenterMap.LiveSlot L inp.pack r → Real,
       (∀ alpha, 0 < eta alpha) ∧
       ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N,
         let Yk := X.obj (Lphi.φ k)
@@ -755,16 +697,16 @@ theorem HasStageJetConvergence.cov_comp_tail
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ k)).ms
         ∀ y ∈ Lphi.hatSourceBall inp.decay P R k,
-          ∃ (alpha : LiveSlot L inp.pack r) (z : E),
-            (NormalCoordinates.normalChartAt (I := I) Yk.metric
-              (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))).symm z = y ∧
+          ∃ (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) (z : E),
+            (Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+              (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))).symm z = y ∧
             Metric.closedBall z (eta alpha) ⊆ interior (C0 alpha) ∧
             ∀ a ≤ p, ∀ slots : Fin (2 + a) → Fin (Module.finrank Real E),
               |tower alpha k l a z slots| < eps := by
   classical
   dsimp only
   let Lphi := L.subseq hphi
-  let A : LiveSlot L inp.pack r → Nat → Nat → E → E :=
+  let A : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat → E → E :=
     fun alpha k l z =>
       let Yk := X.obj (Lphi.φ k)
       let Yl := X.obj (Lphi.φ l)
@@ -778,27 +720,27 @@ theorem HasStageJetConvergence.cov_comp_tail
       letI : IsManifold I ∞ Yl.M := Yl.smooth
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-      let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-        (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
-      let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric
-        (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-      chiL (stageComparisonMap inp P Lphi r hr k l (chiK.symm z))
-  let B : LiveSlot L inp.pack r → Nat →
+      let chiK := Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+      let chiL := Comparison.NormalCoordinates.normalChartAt (I := I) Yl.metric
+        (Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
+      chiL (Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l (chiK.symm z))
+  let B : Gluing.CenterMap.LiveSlot L inp.pack r → Nat →
       E → (E →L[Real] E →L[Real] Real) := fun alpha k =>
-    normalCoordMetric (I := I) (X.obj (Lphi.φ k))
-      (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
-  let Q : LiveSlot L inp.pack r → Nat → Nat →
+    NormalCoordinates.Metric.normalCoordMetric (I := I) (X.obj (Lphi.φ k))
+      (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+  let Q : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → Nat →
       E → (E →L[Real] E →L[Real] Real) := fun alpha k l z =>
-    _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+    _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
       (B alpha l (A alpha k l z), fderiv Real (A alpha k l) z)
-  let Gamma : LiveSlot L inp.pack r → Nat → E →
+  let Gamma : Gluing.CenterMap.LiveSlot L inp.pack r → Nat → E →
       Fin (Module.finrank Real E) → Fin (Module.finrank Real E) →
         Fin (Module.finrank Real E) → Real := fun alpha k z i j m =>
     e.coord m
-      (MetricKoszul.raisedKoszulOp
+      (Geodesic.Equation.MetricSpray.raisedKoszulOp
         (B alpha k z) (fderiv Real (B alpha k) z)
         (e i) (e j))
-  let tower : (alpha : LiveSlot L inp.pack r) →
+  let tower : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       (k l a : Nat) → E →
         (Fin (2 + a) → Fin (Module.finrank Real E)) → Real :=
     fun alpha k l a =>
@@ -809,7 +751,7 @@ theorem HasStageJetConvergence.cov_comp_tail
   rcases hstage with ⟨hdata, hmetric, hjets, hbase⟩
   obtain ⟨eta, heta, hcover⟩ :=
     hdata.buffer_cover inp P L r hr U C0 C1 aInf Jinf Jbarinf
-  have hlocal : ∀ (alpha : LiveSlot L inp.pack r) (a : Fin (p + 1)),
+  have hlocal : ∀ (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) (a : Fin (p + 1)),
       ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N, ∀ z : E,
         Metric.closedBall z (eta alpha) ⊆ interior (C0 alpha) →
         let Yk := X.obj (Lphi.φ k)
@@ -819,8 +761,8 @@ theorem HasStageJetConvergence.cov_comp_tail
         letI : T2Space Yk.M := Yk.t2
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ k)).ms
-        let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+        let chiK := Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
         chiK.symm z ∈ Lphi.hatSourceBall inp.decay P R k →
           ∀ slots : Fin (2 + (a : Nat)) → Fin (Module.finrank Real E),
             |tower alpha k l a z slots| < eps := by
@@ -840,8 +782,8 @@ theorem HasStageJetConvergence.cov_comp_tail
         letI : T2Space Yk.M := Yk.t2
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ (k n))).ms
-        let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi (k n) (alpha.1 : Nat))
+        let chiK := Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (k n) (alpha.1 : Nat))
         chiK.symm (z n) ∈ Lphi.hatSourceBall inp.decay P R (k n) ∧
           ∃ slots : Fin (2 + (a : Nat)) → Fin (Module.finrank Real E),
             eps ≤ |tower alpha (k n) (l n) a (z n) slots| := by
@@ -858,8 +800,8 @@ theorem HasStageJetConvergence.cov_comp_tail
         letI : T2Space Yk.M := Yk.t2
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ (k n))).ms
-        let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi (k n) (alpha.1 : Nat))
+        let chiK := Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (k n) (alpha.1 : Nat))
         chiK.symm (z n) ∈ Lphi.hatSourceBall inp.decay P R (k n) :=
       fun n => (hrest' n).1
     choose slots hbad using fun n => (hrest' n).2
@@ -891,8 +833,8 @@ theorem HasStageJetConvergence.cov_comp_tail
         letI : T2Space Yk.M := Yk.t2
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
-        (NormalCoordinates.normalChartAt (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm (zn n) ∈
+        (Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm (zn n) ∈
             Lphi.hatSourceBall inp.decay P R (kn n) := by
       intro n
       simpa only [kn, zn, Lphi] using hsource (ψ n)
@@ -910,14 +852,14 @@ theorem HasStageJetConvergence.cov_comp_tail
         letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
         letI : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
         Set.MapsTo
-          (NormalCoordinates.normalChartAt (I := I) Yk.metric
-            (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm
+          (Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+            (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).symm
           W (Lphi.hatSourceBall inp.decay P S (kn n)) := by
       simpa only [V, W, Lphi] using hstay
-    have hQconv : MapCInfConvergenceOnCompacts V
+    have hQconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
         (fun n => Q alpha (kn n) (ln n)) (gInf alpha) := by
       simpa only [V, W, Q, B, A, Lphi] using
-        HasStageJetConvergence.pb_convergence (I := I) inp P L hr phi hphi
+        Gluing.StageComparison.HasStageJetConvergence.pb_convergence (I := I) inp P L hr phi hphi
           U C0 C1 aInf Jinf Jbarinf gInf
           ⟨hdata, hmetric, hjets, hbase⟩ S hSr alpha V W hVopen hVcompact
           hVW hWint kn ln hkn hln hstay'
@@ -932,10 +874,10 @@ theorem HasStageJetConvergence.cov_comp_tail
     have hVU : V ⊆ U alpha := by
       intro z hz
       exact hIntU (hWint (hVW (subset_closure hz)))
-    have hGconvD : MapCInfConvergenceOnCompacts D
+    have hGconvD : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts D
         (fun n => B alpha (kn n)) (gInf alpha) := by
       simpa only [D, Ralpha, B, Lphi] using hBconv.comp_tendsto_atTop hkn
-    have hGconvV : MapCInfConvergenceOnCompacts V
+    have hGconvV : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
         (fun n => B alpha (kn n)) (gInf alpha) := by
       intro K hK hKV p'
       exact hGconvD K hK (hKV.trans hVD) p'
@@ -945,20 +887,20 @@ theorem HasStageJetConvergence.cov_comp_tail
       have hgeomK := hdata.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf
         (kn n) alpha
       simpa only [B, Lphi] using
-        (normal_coord_metric_cont_diff_on_exp_ball (I := I)
+        (NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I)
           (X.obj (Lphi.φ (kn n)))
-          (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).mono
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).mono
             (hVU.trans hgeomK.2.1)
     have hBco : ∀ n z, z ∈ V → IsCoercive (B alpha (kn n) z) := by
       intro n z hz
       have hgeomK := hdata.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf
         (kn n) alpha
-      have hEquiv : NormalCoordMetricEquivOn (I := I)
+      have hEquiv : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I)
           (X.obj (Lphi.φ (kn n)))
-          (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)) (U alpha) := by
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)) (U alpha) := by
         intro w hw v
         exact inp.normalBounds.metric_equiv (Lphi.φ (kn n))
-          (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)) w
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)) w
           (hgeomK.1 hw) v
       simpa only [B, Lphi] using hEquiv.coercive (hVU hz)
     have hgInfV : ContDiffOn Real (∞ : WithTop ℕ∞) (gInf alpha) V :=
@@ -970,10 +912,10 @@ theorem HasStageJetConvergence.cov_comp_tail
       simpa only [pow_two, mul_assoc] using (hgEquiv z (hVD hz) v).1
     obtain ⟨rho, hrho, hthick⟩ :=
       hVcompact.exists_cthickening_subset_open Metric.isOpen_ball hclosureD
-    have hAconvW : MapCInfConvergenceOnCompacts W
+    have hAconvW : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W
         (fun n => A alpha (kn n) (ln n)) id := by
       simpa only [A, Lphi] using
-        HasStageJetConvergence.chart_convergence (I := I) inp P L hr phi hphi
+        Gluing.StageComparison.HasStageJetConvergence.chart_convergence (I := I) inp P L hr phi hphi
           U C0 C1 aInf Jinf Jbarinf gInf
           ⟨hdata, hmetric, hjets, hbase⟩ S hSr alpha W hWint
           kn ln hkn hln hstay'
@@ -982,11 +924,11 @@ theorem HasStageJetConvergence.cov_comp_tail
     obtain ⟨Njet, hNjet⟩ := hjets S hSr 0 1 (by norm_num)
     have hcenters : ∀ᶠ n in atTop,
         inp.decay.dist (Lphi.φ (ln n))
-          (seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat))
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat))
           (X.obj (Lphi.φ (ln n))).basepoint < Ralpha := by
-      have hall := liveCenters_rInf inp.decay P inp.realizes Lphi inp.pack r
+      have hall := Gluing.Source.liveCenters_rInf inp.decay P inp.realizes Lphi inp.pack r
       filter_upwards [hln.eventually hall] with n hn
-      simpa only [Ralpha, Lphi, NetLimitData.subseq] using hn alpha
+      simpa only [Ralpha, Lphi, Covering.GoodCovering.Sequence.NetLimitData.subseq] using hn alpha
     have hgood : ∀ᶠ n in atTop,
         ContDiffOn Real (∞ : WithTop ℕ∞) (A alpha (kn n) (ln n)) V ∧
         Set.MapsTo (A alpha (kn n) (ln n)) V D ∧
@@ -1009,7 +951,7 @@ theorem HasStageJetConvergence.cov_comp_tail
         have hzClosure : z ∈ closure V := subset_closure hzV
         have hzero := hclose 0 le_rfl z hzClosure
         have hdist : dist (A alpha (kn n) (ln n) z) z ≤ rho / 2 := by
-          simpa only [mapDerivNorm, norm_iteratedFDeriv_zero, id_eq,
+          simpa only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero, id_eq,
             dist_eq_norm, A, Lphi] using hzero
         have hdistRho : dist (A alpha (kn n) (ln n) z) z < rho := by
           linarith
@@ -1023,17 +965,17 @@ theorem HasStageJetConvergence.cov_comp_tail
         let : IsManifold I ∞ Yl.M := Yl.smooth
         let : T2Space Yl.M := Yl.t2
         let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-        let cl := seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat)
+        let cl := Gluing.CenterMap.seqCenterD inp.decay P Lphi (ln n) (alpha.1 : Nat)
         have hquarter := inp.normalRadius.phaseRadius_exp hcenter.le
         have hDexp : D ⊆ Metric.ball (0 : E)
             (expMapC2Radius (I := I) Yl.metric cl) := by
           have hquarter' : D ⊆ Metric.ball (0 : E)
               (expMapC2Radius (I := I) Yl.metric cl / 4) := by
             simpa only [D, Ralpha, Yl, cl, Lphi] using hquarter
-          exact hquarter'.trans (Metric.ball_subset_ball (by
+          exact hquarter'.trans (_root_.Metric.ball_subset_ball (by
             nlinarith [expMapC2Radius_pos (I := I) Yl.metric cl]))
         simpa only [B, Yl, cl, Lphi] using
-          (normal_coord_metric_cont_diff_on_exp_ball (I := I) Yl cl).mono hDexp
+          (NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) Yl cl).mono hDexp
       exact ⟨hAcd, hAmap, hBtarget⟩
     obtain ⟨Nsm, hNsm⟩ := eventually_atTop.mp hgood
     have hQsmooth : ∀ n, Nsm ≤ n →
@@ -1048,13 +990,13 @@ theorem HasStageJetConvergence.cov_comp_tail
         intro z hz
         exact ((((hNsm n hn).1).contDiffAt (hVopen.mem_nhds hz)).fderiv_right
           (m := (∞ : WithTop ℕ∞)) (by simp)).contDiffWithinAt
-      have hpull := (_root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm.contDiff
+      have hpull := (_root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm.contDiff
         (E := E) (F := E)).comp_contDiffOn (hBAc.prodMk hDAc)
       with_unfolding_all
         exact hpull
     let Qp : Nat → E → (E →L[Real] E →L[Real] Real) := fun n =>
       if Nsm ≤ n then Q alpha (kn n) (ln n) else gInf alpha
-    have hQpconv : MapCInfConvergenceOnCompacts V Qp (gInf alpha) := by
+    have hQpconv : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V Qp (gInf alpha) := by
       apply hQconv.congr_eventually hVopen
       · filter_upwards [eventually_atTop.2 ⟨Nsm, fun n hn => hn⟩] with n hn
         intro z _hz
@@ -1065,7 +1007,7 @@ theorem HasStageJetConvergence.cov_comp_tail
       by_cases hn : Nsm ≤ n
       · simpa only [Qp, ite_eq_left hn] using hQsmooth n hn
       · simpa only [Qp, ite_eq_right hn] using hgInfV
-    have htower := metric_tower_convergence hVopen e
+    have htower := Geometry.Metric.Convergence.metric_tower_convergence hVopen e
       (fun n => B alpha (kn n)) Qp (gInf alpha)
       hGconvV hQpconv hBcd hQpcd hgInfV hBco hgInfCo (a : Nat)
     let K : Set E := Metric.closedBall zInf (q / 2)
@@ -1086,7 +1028,7 @@ theorem HasStageJetConvergence.cov_comp_tail
           (fun i _ => e i)
           (fun z i j m =>
             e.coord m
-              (MetricKoszul.raisedKoszulOp
+              (Geodesic.Equation.MetricSpray.raisedKoszulOp
                 (B alpha (kn n) z) (fderiv Real (B alpha (kn n)) z)
                 (e i) (e j)))
           (fun z (slots : Fin 2 → Fin (Module.finrank Real E)) =>
@@ -1094,7 +1036,7 @@ theorem HasStageJetConvergence.cov_comp_tail
             (e (slots 0)) (e (slots 1)))
           (a : Nat) (zn n)‖ ≤ eps / 2 := by
       have hraw := hNtower n hnTower 0 le_rfl (zn n) hznK
-      simp only [mapDerivNorm, norm_iteratedFDeriv_zero] at hraw
+      simp only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero] at hraw
       rw [show (fun _ : Fin (2 + (a : Nat)) →
         Fin (Module.finrank Real E) => (0 : Real)) = 0 by rfl, sub_zero] at hraw
       exact hraw
@@ -1105,7 +1047,7 @@ theorem HasStageJetConvergence.cov_comp_tail
           (fun i _ => e i)
           (fun z i j m =>
             e.coord m
-              (MetricKoszul.raisedKoszulOp
+              (Geodesic.Equation.MetricSpray.raisedKoszulOp
                 (B alpha (kn n) z) (fderiv Real (B alpha (kn n)) z)
                 (e i) (e j)))
           (fun z (slots : Fin 2 → Fin (Module.finrank Real E)) =>
@@ -1124,8 +1066,8 @@ theorem HasStageJetConvergence.cov_comp_tail
       simpa only [kn, ln, zn, slotn] using hbadn
     exact (not_lt_of_ge hbadn') hsmall
   choose Naa hNaa using hlocal
-  let := Fintype.ofFinite (LiveSlot L inp.pack r)
-  let Nalpha : LiveSlot L inp.pack r → Nat := fun alpha =>
+  let := Fintype.ofFinite (Gluing.CenterMap.LiveSlot L inp.pack r)
+  let Nalpha : Gluing.CenterMap.LiveSlot L inp.pack r → Nat := fun alpha =>
     Finset.univ.sup (fun a : Fin (p + 1) => Naa alpha a)
   refine ⟨eta, heta, Finset.univ.sup Nalpha, ?_⟩
   intro k hk l hl
@@ -1138,14 +1080,14 @@ theorem HasStageJetConvergence.cov_comp_tail
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   intro y hy
   have hyBig : y ∈ Lphi.hatSourceBall inp.decay P r k :=
-    cball_subset_of_le (hRS.trans hSr).le hy
+    Metric.closedBall_subset_closedBall (hRS.trans hSr).le hy
   obtain ⟨alpha, z, hzy, hzbuffer⟩ := hcover k y hyBig
-  let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
-    (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
+  let chiK := Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric
+    (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
   have hzy' : chiK.symm z = y := by
     have hchart : chiK.symm z =
         expMapDiffeo (I := I) Yk.metric
-          (seqCenterD inp.decay P Lphi k (alpha.1 : Nat)) z := by
+          (Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat)) z := by
       with_unfolding_all
         rfl
     rw [hchart]
@@ -1167,19 +1109,19 @@ theorem HasStageJetConvergence.cov_comp_tail
   simpa only [chiK, Yk, Lphi, afin] using
     hNaa alpha afin k hkAfin l hlAfin z hzbuffer hzSource slots
 
-theorem HasStageJetConvergence.fwd_norm_tail
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HasStageJetConvergence.fwd_norm_tail
+    (inp : Gluing.MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
+    (U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack r → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (gInf : LiveSlot L inp.pack r →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack r →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergence (I := I) inp P L hr phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergence (I := I) inp P L hr phi hphi
       U C0 C1 aInf Jinf Jbarinf gInf)
     {R S : Real} (hRS : R < S) (hSr : S < r)
     (p : Nat) (eps : Real) (heps : 0 < eps) :
@@ -1199,7 +1141,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
       letI : IsManifold I ∞ Yl.M := Yl.smooth
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-      let F := stageComparisonMap inp P Lphi r hr k l
+      let F := Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l
       ∀ (G : SmoothRiemannianMetric I Yk.M),
         (∀ y ∈ Lphi.hatSourceBall inp.decay P S k,
           ∀ v w : TangentSpace I y,
@@ -1207,7 +1149,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
               Yl.metric.inner (F y) (mfderiv I I F y v)
                 (mfderiv I I F y w)) →
         ∀ a ≤ p, ∀ y ∈ Lphi.hatSourceBall inp.decay P R k,
-          metricDerivNorm (I := I) a G Yk.metric Yk.metric y ≤ eps := by
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G Yk.metric Yk.metric y ≤ eps := by
   classical
   let e : Module.Basis (Fin (Module.finrank Real E)) Real E :=
     Module.finBasis Real E
@@ -1252,7 +1194,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
     hstage.hloc_tail inp P L hr phi hphi U C0 C1 aInf
       Jinf Jbarinf gInf S hSr
   obtain ⟨Ncenter, hcenter⟩ := eventually_atTop.mp
-    (liveCenters_rInf inp.decay P inp.realizes (L.subseq hphi) inp.pack r)
+    (Gluing.Source.liveCenters_rInf inp.decay P inp.realizes (L.subseq hphi) inp.pack r)
   refine ⟨max Ncomp (max Njet (max Nloc Ncenter)), ?_⟩
   intro k hk l hl
   dsimp only
@@ -1272,7 +1214,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
   let : SigmaCompactSpace Yl.M := Yl.sigmaCompact
   let : T2Space Yl.M := Yl.t2
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-  let F := stageComparisonMap inp P Lphi r hr k l
+  let F := Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l
   have hkComp : Ncomp ≤ k := (Nat.le_max_left _ _).trans hk
   have hlComp : Ncomp ≤ l := (Nat.le_max_left _ _).trans hl
   have hkJet : Njet ≤ k :=
@@ -1294,16 +1236,16 @@ theorem HasStageJetConvergence.fwd_norm_tail
   obtain ⟨alpha, z, hzy, hbuffer, hcompZ⟩ :=
     hcomp k hkComp l hlComp y hy
   rcases hstage with ⟨hdata, hmetric, _hjets, _hbase⟩
-  let ck := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
-  let cl := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
-  let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric ck
-  let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric cl
+  let ck := Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
+  let cl := Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
+  let chiK := Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric ck
+  let chiL := Comparison.NormalCoordinates.normalChartAt (I := I) Yl.metric cl
   let A : E → E := fun q => chiL (F (chiK.symm q))
   let B : E → (E →L[Real] E →L[Real] Real) :=
-    normalCoordMetric (I := I) Yk ck
+    NormalCoordinates.Metric.normalCoordMetric (I := I) Yk ck
   let Q : E → (E →L[Real] E →L[Real] Real) := fun q =>
-    _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
-      (normalCoordMetric (I := I) Yl cl (A q), fderiv Real A q)
+    _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
+      (NormalCoordinates.Metric.normalCoordMetric (I := I) Yl cl (A q), fderiv Real A q)
   let Ralpha : Real := L.rInf (alpha.1 : Nat) + 1
   let D : Set E := Metric.ball (0 : E)
     (inp.normalRadius.phaseRadius Ralpha)
@@ -1316,7 +1258,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
         @IsOpen Yk.M
           (P (Lphi.φ k)).ms.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
           Bmid := Metric.isOpen_ball
-    rw [ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
+    rw [CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
     exact hb
   let Vset : Set E :=
     interior (C0 alpha) ∩ (chiK.target ∩ chiK.symm ⁻¹' Bmid)
@@ -1328,12 +1270,12 @@ theorem HasStageJetConvergence.fwd_norm_tail
   let V : TopologicalSpace.Opens E := ⟨Vset, hVopen⟩
   let : SigmaCompactSpace V :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen 𝓘(Real, E) V.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(Real, E) V.isOpen)
   have hzV : z ∈ V := by
     refine ⟨hbuffer (Metric.mem_closedBall_self (heta alpha).le), ?_⟩
     have hyBall : y ∈ Bmid := by
       exact Metric.closedBall_subset_ball hRS
-        (by simpa only [Bmid, NetLimitData.hatSourceBall, Yk] using hy)
+        (by simpa only [Bmid, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk] using hy)
     have hzy' : chiK.symm z = y := by
       simpa only [chiK, ck, Yk, Lphi] using hzy
     have hzU : z ∈ U alpha :=
@@ -1343,8 +1285,8 @@ theorem HasStageJetConvergence.fwd_norm_tail
       hdata.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf k alpha
     have hzNorm : ‖z‖ < expMapC2Radius (I := I) Yk.metric ck := by
       simpa only [Metric.mem_ball, dist_zero_right, Yk, ck, Lphi,
-        NetLimitData.subseq_phi, Function.comp_apply, seqCenterD_subseq,
-        NormalChartFamily.radius, c2RadiusNormalChartFamily, c2_radius_normal_ball_chart_radius] using
+        Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply, Gluing.CenterMap.seqCenterD_subseq,
+        NormalCoordinates.NormalChartFamily.radius, NormalCoordinates.c2RadiusNormalChartFamily, NormalCoordinates.c2_radius_normal_ball_chart_radius] using
           hgeomK.2.1 hzU
     refine ⟨?_, ?_⟩
     · exact mem_expMapDiffeo_source_of_norm_lt_radius
@@ -1352,7 +1294,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
     · change chiK.symm z ∈ Bmid
       rw [hzy']
       exact hyBall
-  have hVQ : V ≤ normalQuarter (I := I) Yk ck := by
+  have hVQ : V ≤ NormalCoordinates.Metric.normalQuarter (I := I) Yk ck := by
     intro w hw
     have hwC0 : (w : E) ∈ C0 alpha := interior_subset hw.1
     have hwD : (w : E) ∈ D := hC1D (interior_subset (hC01 hwC0))
@@ -1362,7 +1304,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
       (expMapC2Radius (I := I) Yk.metric ck / 4)
     simpa only [D, Ralpha, Yk, ck, Lphi] using hquarter hwD
   have hjetAt (w : V) :
-      F (chiK.symm (w : E)) ∈ (normalExpPD (I := I) Yl cl).target ∧
+      F (chiK.symm (w : E)) ∈ (NormalCoordinates.Metric.normalExpPD (I := I) Yl cl).target ∧
         ContDiffAt Real ∞ A (w : E) := by
     have hwS : chiK.symm (w : E) ∈
         Lphi.hatSourceBall inp.decay P S k := by
@@ -1375,7 +1317,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
     simpa only [A, F, chiK, chiL, ck, cl, Yk, Yl, Lphi] using
       ⟨hout.1, hout.2.1⟩
   have hsmallTarget : ∀ q : Yl.M,
-      q ∈ (normalExpPD (I := I) Yl cl).target → q ∈ chiL.source := by
+      q ∈ (NormalCoordinates.Metric.normalExpPD (I := I) Yl cl).target → q ∈ chiL.source := by
     intro q hq
     rcases hq with ⟨v, hv, rfl⟩
     have hvNorm : ‖v‖ < expMapC2Radius (I := I) Yl.metric cl := by
@@ -1387,7 +1329,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
       mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yl.metric cl hvNorm
     have hmap :=
       (expMapDiffeo (I := I) Yl.metric cl).map_source hvSource
-    rw [NormalCoordinates.normalChartAt_source_eq]
+    rw [Comparison.NormalCoordinates.normalChartAt_source_eq]
     exact hmap
   have hsourceS (w : V) : chiK.symm (w : E) ∈
       Lphi.hatSourceBall inp.decay P S k := by
@@ -1425,7 +1367,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
     hdata.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf k alpha
   have hBco : ∀ w : E, w ∈ V → IsCoercive (B w) := by
     intro w hw
-    have hEquiv : NormalCoordMetricEquivOn (I := I) Yk ck (U alpha) := by
+    have hEquiv : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Yk ck (U alpha) := by
       intro q hq v
       exact inp.normalBounds.metric_equiv (Lphi.φ k) ck q (hgeomK.1 hq) v
     simpa only [B] using hEquiv.coercive (hVU ⟨w, hw⟩)
@@ -1441,28 +1383,28 @@ theorem HasStageJetConvergence.fwd_norm_tail
         (expMapC2Radius (I := I) Yk.metric ck) := by
       intro w hw
       have hwq := hVQ hw
-      exact Metric.ball_subset_ball (by
+      exact _root_.Metric.ball_subset_ball (by
         nlinarith [expMapC2Radius_pos (I := I) Yk.metric ck]) hwq
     have hraw :=
-      (normal_coord_metric_cont_diff_on_exp_ball (I := I) Yk ck).mono hVexp
+      (NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) Yk ck).mono hVexp
     with_unfolding_all
       exact hraw
   have hAcd : ContDiffOn Real (∞ : WithTop ℕ∞) A V := by
     intro w hw
     exact (hjetAt ⟨w, hw⟩).2.contDiffWithinAt
-  have hAmap : Set.MapsTo A V (normalBall (I := I) Yl cl) := by
+  have hAmap : Set.MapsTo A V (NormalCoordinates.Metric.normalBall (I := I) Yl cl) := by
     intro w hw
-    have hout := (normalExpPD (I := I) Yl cl).map_target
+    have hout := (NormalCoordinates.Metric.normalExpPD (I := I) Yl cl).map_target
       (hjetAt ⟨w, hw⟩).1
     with_unfolding_all
-      change chiL (F (chiK.symm w)) ∈ normalBall (I := I) Yl cl at hout
-    change chiL (F (chiK.symm w)) ∈ normalBall (I := I) Yl cl
+      change chiL (F (chiK.symm w)) ∈ NormalCoordinates.Metric.normalBall (I := I) Yl cl at hout
+    change chiL (F (chiK.symm w)) ∈ NormalCoordinates.Metric.normalBall (I := I) Yl cl
     exact hout
   have hBAcd : ContDiffOn Real (∞ : WithTop ℕ∞)
-      (fun w => normalCoordMetric (I := I) Yl cl (A w)) V := by
+      (fun w => NormalCoordinates.Metric.normalCoordMetric (I := I) Yl cl (A w)) V := by
     have htarget : ContDiffOn Real (∞ : WithTop ℕ∞)
-        (normalCoordMetric (I := I) Yl cl) (normalBall (I := I) Yl cl) := by
-      have hraw := normal_coord_metric_cont_diff_on_exp_ball (I := I) Yl cl
+        (NormalCoordinates.Metric.normalCoordMetric (I := I) Yl cl) (NormalCoordinates.Metric.normalBall (I := I) Yl cl) := by
+      have hraw := NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) Yl cl
       with_unfolding_all
         exact hraw
     simpa only [Function.comp_def] using htarget.comp hAcd hAmap
@@ -1473,12 +1415,12 @@ theorem HasStageJetConvergence.fwd_norm_tail
       (m := (∞ : WithTop ℕ∞)) (by simp)).contDiffWithinAt)
   have hQcd : ContDiffOn Real (∞ : WithTop ℕ∞) Q V := by
     have hpull :=
-      (_root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm.contDiff
+      (_root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm.contDiff
         (E := E) (F := E)).comp_contDiffOn (hBAcd.prodMk hDAcd)
     with_unfolding_all
       exact hpull
   let Gamma := fun w i j m ↦ e.coord m
-    (MetricKoszul.raisedKoszulOp (B w) (fderiv Real B w)
+    (Geodesic.Equation.MetricSpray.raisedKoszulOp (B w) (fderiv Real B w)
       (e i) (e j))
   let base := fun w (slots : Fin 2 → Fin (Module.finrank Real E)) ↦
     (Q w - B w) (e (slots 0)) (e (slots 1))
@@ -1488,7 +1430,7 @@ theorem HasStageJetConvergence.fwd_norm_tail
           (fun y : E ↦ iterCovComp (I := 𝓘(Real, E))
             (fun i _ ↦ e i) Gamma base q y slots) (w : E) := by
     simpa only [Gamma, base] using
-      metric_iterCovComp_mdifferentiableAt V e B Q hBcd hQcd hBco
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metric_iterCovComp_mdifferentiableAt V e B Q hBcd hQcd hBco
   have hcompLe : ∀ slots : Fin (2 + a) → Fin (Module.finrank Real E),
       |iterCovComp (I := 𝓘(Real, E)) (fun i _ ↦ e i)
           Gamma base a z slots| ≤ epsComp := by
@@ -1497,10 +1439,11 @@ theorem HasStageJetConvergence.fwd_norm_tail
     simpa only [Gamma, base, B, Q, A, chiK, chiL, F, ck, cl, Yk, Yl,
       Lphi] using hraw
   let zV : V := ⟨z, hzV⟩
-  let : SigmaCompactSpace (normalQuarter (I := I) Yk ck) :=
-    normalQuarterSigma (I := I) Yk ck
-  let gQ := (normalTotal (I := I) Yk ck).restrictOpen
-    (I := 𝓘(Real, E)) (normalQuarter (I := I) Yk ck)
+  let : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Yk ck) :=
+    (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Yk ck).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
+  let gQ := (NormalCoordinates.Metric.normalTotal (I := I) Yk ck).restrictOpen
+    (I := 𝓘(Real, E)) (NormalCoordinates.Metric.normalQuarter (I := I) Yk ck)
   have hlocal := local_norm_le (I := I) Yk ck V hVQ e G Q a zV
     hepsComp.le hQcoeff hBco
       (fun v => by
@@ -1510,23 +1453,23 @@ theorem HasStageJetConvergence.fwd_norm_tail
     change chiK.symm z = y
     simpa only [chiK, ck, Yk, Lphi] using hzy
   calc
-    metricDerivNorm (I := I) a G Yk.metric Yk.metric y =
-        metricDerivNorm (I := I) a G Yk.metric Yk.metric
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G Yk.metric Yk.metric y =
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G Yk.metric Yk.metric
           (expMapDiffeo (I := I) Yk.metric ck
             (TopologicalSpace.Opens.inclusion hVQ zV : E)) :=
-      congrArg (fun q => metricDerivNorm (I := I) a G Yk.metric Yk.metric q)
+      congrArg (fun q => DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G Yk.metric Yk.metric q)
         hpoint.symm
-    _ = metricDerivNorm (I := 𝓘(Real, E)) a
+    _ = DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓘(Real, E)) a
           (quarterPull (I := I) Yk ck G) gQ gQ
           (TopologicalSpace.Opens.inclusion hVQ zV) :=
       (quarter_norm_eq (I := I) Yk ck G a
         (TopologicalSpace.Opens.inclusion hVQ zV)).symm
-    _ = metricDerivNorm (I := 𝓘(Real, E)) a
+    _ = DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓘(Real, E)) a
           ((quarterPull (I := I) Yk ck G).restrictOpenOfSubset
             (I := 𝓘(Real, E)) hVQ)
           (gQ.restrictOpenOfSubset (I := 𝓘(Real, E)) hVQ)
           (gQ.restrictOpenOfSubset (I := 𝓘(Real, E)) hVQ) zV :=
-      (metricDerivNorm_flat (I := 𝓘(Real, E)) hVQ
+      (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.metricDerivNorm_flat (I := 𝓘(Real, E)) hVQ
         (quarterPull (I := I) Yk ck G) gQ gQ a zV).symm
     _ ≤ Real.sqrt
           (((1 + epsBasis) *
@@ -1539,23 +1482,23 @@ theorem HasStageJetConvergence.fwd_norm_tail
       let afin : Fin (p + 1) := ⟨a, Nat.lt_succ_iff.mpr ha⟩
       simpa only [fac, afin, mul_assoc] using hbudget afin
 
-theorem HasStageJetConvergence.inv_norm_tail
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HasStageJetConvergence.inv_norm_tail
+    (inp : Gluing.MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
+    (U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack r → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (gInf : LiveSlot L inp.pack r →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) →
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack r →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergence (I := I) inp P L hr phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergence (I := I) inp P L hr phi hphi
       U C0 C1 aInf Jinf Jbarinf gInf)
     {R S T Vrad : Real} (hRS : R < S) (hST : S < T)
     (hroom : T + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < Vrad)
@@ -1580,7 +1523,7 @@ theorem HasStageJetConvergence.inv_norm_tail
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
       letI : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-      let F := stageComparisonMap inp P Lphi r hr k l
+      let F := Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l
       let Hinv := Function.invFunOn F (Metric.ball Yk.basepoint T)
       ∀ (G : SmoothRiemannianMetric I Yl.M),
         (∀ y ∈ F '' Lphi.hatSourceBall inp.decay P S k,
@@ -1589,7 +1532,7 @@ theorem HasStageJetConvergence.inv_norm_tail
               Yk.metric.inner (Hinv y) (mfderiv I I Hinv y v)
                 (mfderiv I I Hinv y w)) →
         ∀ a ≤ p, ∀ y ∈ F '' Lphi.hatSourceBall inp.decay P R k,
-          metricDerivNorm (I := I) a G Yl.metric Yl.metric y ≤ eps := by
+          DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G Yl.metric Yl.metric y ≤ eps := by
   classical
   let e : Module.Basis (Fin (Module.finrank Real E)) Real E :=
     Module.finBasis Real E
@@ -1633,14 +1576,14 @@ theorem HasStageJetConvergence.inv_norm_tail
   obtain ⟨eta, heta, Ncomp, hcomp⟩ :=
     hstage.inv_cov_comp_tail inp P L hr phi hphi hcomplete hconn
       U C0 C1 aInf Jinf Jbarinf gInf hRS hST hroom hVr e p epsComp hepsComp
-  have hmove : ∀ alpha : LiveSlot L inp.pack r,
-      HasStageJetTail (I := I) inp P L hr phi hphi C0 S 0
+  have hmove : ∀ alpha : Gluing.CenterMap.LiveSlot L inp.pack r,
+      Gluing.StageComparison.HasStageJetTail (I := I) inp P L hr phi hphi C0 S 0
         (eta alpha / 2) := by
     intro alpha
     exact hstage.2.2.1 S hSr 0 (eta alpha / 2)
       (div_pos (heta alpha) (by norm_num))
   choose Nmove hNmove using hmove
-  let := Fintype.ofFinite (LiveSlot L inp.pack r)
+  let := Fintype.ofFinite (Gluing.CenterMap.LiveSlot L inp.pack r)
   let NmoveAll : Nat := Finset.univ.sup Nmove
   obtain ⟨Nloc, hloc⟩ :=
     hstage.hloc_tail inp P L hr phi hphi U C0 C1 aInf
@@ -1649,7 +1592,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     hstage.inj_tail inp P L hr phi hphi hcomplete hconn U C0 C1
       aInf Jinf Jbarinf gInf T Vrad hroom hVr
   obtain ⟨Ncenter, hcenter⟩ := eventually_atTop.mp
-    (liveCenters_rInf inp.decay P inp.realizes (L.subseq hphi) inp.pack r)
+    (Gluing.Source.liveCenters_rInf inp.decay P inp.realizes (L.subseq hphi) inp.pack r)
   let N := max Ncomp (max Nloc (max Ninj (max Ncenter NmoveAll)))
   refine ⟨N, ?_⟩
   intro k hk l hl
@@ -1672,7 +1615,7 @@ theorem HasStageJetConvergence.inv_norm_tail
   let : T2Space Yl.M := Yl.t2
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
   let : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-  let F := stageComparisonMap inp P Lphi r hr k l
+  let F := Gluing.StageComparison.stageComparisonMap inp P Lphi r hr k l
   let Hinv := Function.invFunOn F (Metric.ball Yk.basepoint T)
   have hkComp : Ncomp ≤ k := by dsimp only [N] at hk; omega
   have hlComp : Ncomp ≤ l := by dsimp only [N] at hl; omega
@@ -1681,7 +1624,7 @@ theorem HasStageJetConvergence.inv_norm_tail
   have hkInj : Ninj ≤ k := by dsimp only [N] at hk; omega
   have hlInj : Ninj ≤ l := by dsimp only [N] at hl; omega
   have hlCenter : Ncenter ≤ l := by dsimp only [N] at hl; omega
-  have hmoveLe (alpha : LiveSlot L inp.pack r) : Nmove alpha ≤ NmoveAll :=
+  have hmoveLe (alpha : Gluing.CenterMap.LiveSlot L inp.pack r) : Nmove alpha ≤ NmoveAll :=
     Finset.le_sup (f := Nmove) (Finset.mem_univ alpha)
   have hlocKL := hloc k hkLocal l hlLocal
   have hinjKL := hinj k hkInj l hlInj
@@ -1690,18 +1633,18 @@ theorem HasStageJetConvergence.inv_norm_tail
   obtain ⟨alpha, z, hzy, hbuffer, hcompZ⟩ :=
     hcomp k hkComp l hlComp y hy
   rcases hstage with ⟨hdata, hmetric, _hjets, _hbase⟩
-  let ck := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
-  let cl := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
-  let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric ck
-  let chiL := NormalCoordinates.normalChartAt (I := I) Yl.metric cl
+  let ck := Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
+  let cl := Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
+  let chiK := Comparison.NormalCoordinates.normalChartAt (I := I) Yk.metric ck
+  let chiL := Comparison.NormalCoordinates.normalChartAt (I := I) Yl.metric cl
   let A : E → E := fun w => chiL (F (chiK.symm w))
   let Grev : E → E := fun w => chiK (Hinv (chiL.symm w))
   let BK : E → (E →L[Real] E →L[Real] Real) :=
-    normalCoordMetric (I := I) Yk ck
+    NormalCoordinates.Metric.normalCoordMetric (I := I) Yk ck
   let BL : E → (E →L[Real] E →L[Real] Real) :=
-    normalCoordMetric (I := I) Yl cl
+    NormalCoordinates.Metric.normalCoordMetric (I := I) Yl cl
   let Q : E → (E →L[Real] E →L[Real] Real) := fun w =>
-    _root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm
+    _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm
       (BK (Grev w), fderiv Real Grev w)
   have hzInt : z ∈ interior (C0 alpha) :=
     hbuffer (Metric.mem_closedBall_self (heta alpha).le)
@@ -1709,7 +1652,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     have hzy' : chiK.symm z = y := by
       simpa only [chiK, ck, Yk, Lphi] using hzy
     rw [hzy']
-    exact cball_subset_of_le hRS.le hy
+    exact Metric.closedBall_subset_closedBall hRS.le hy
   have hkMove : Nmove alpha ≤ k := by
     exact (hmoveLe alpha).trans (by dsimp only [N] at hk; omega)
   have hlMove : Nmove alpha ≤ l := by
@@ -1717,14 +1660,14 @@ theorem HasStageJetConvergence.inv_norm_tail
   have hjetZraw := hNmove alpha k hkMove l hlMove alpha z
     (interior_subset hzInt) hzInt hyS
   have hjetZ :
-      F (chiK.symm z) ∈ (normalExpPD (I := I) Yl cl).target ∧
+      F (chiK.symm z) ∈ (NormalCoordinates.Metric.normalExpPD (I := I) Yl cl).target ∧
         ContDiffAt Real ∞ A z ∧
-        ∀ j ≤ 0, mapDerivNorm j A id z ≤ eta alpha / 2 := by
+        ∀ j ≤ 0, Analysis.Calculus.MapConvergence.mapDerivNorm j A id z ≤ eta alpha / 2 := by
     with_unfolding_all
       exact hjetZraw
   have hAzDist : dist (A z) z ≤ eta alpha / 2 := by
     have hraw := hjetZ.2.2 0 le_rfl
-    simpa only [mapDerivNorm, norm_iteratedFDeriv_zero, id_eq,
+    simpa only [Analysis.Calculus.MapConvergence.mapDerivNorm, norm_iteratedFDeriv_zero, id_eq,
       dist_eq_norm] using hraw
   have hAzInt : A z ∈ interior (C0 alpha) := by
     apply hbuffer
@@ -1738,7 +1681,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     (inp.normalRadius.phaseRadius Ralpha)
   have hAzD : A z ∈ D :=
     hC1D (interior_subset (hC01 (interior_subset hAzInt)))
-  have hAzQ : A z ∈ normalQuarter (I := I) Yl cl := by
+  have hAzQ : A z ∈ NormalCoordinates.Metric.normalQuarter (I := I) Yl cl := by
     have hquarter := inp.normalRadius.phaseRadius_exp
       (hcenter l hlCenter alpha).le
     change A z ∈ Metric.ball (0 : E)
@@ -1748,18 +1691,18 @@ theorem HasStageJetConvergence.inv_norm_tail
     hdata.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf k alpha
   have hzU : z ∈ U alpha :=
     hC1U (interior_subset (hC01 (interior_subset hzInt)))
-  have hzNormal : z ∈ normalBall (I := I) Yk ck := by
+  have hzNormal : z ∈ NormalCoordinates.Metric.normalBall (I := I) Yk ck := by
     change z ∈ Metric.ball (0 : E)
       (expMapC2Radius (I := I) Yk.metric ck)
     simpa only [Metric.mem_ball, dist_zero_right, Yk, ck, Lphi,
-      NetLimitData.subseq_phi, Function.comp_apply, seqCenterD_subseq,
-      NormalChartFamily.radius, c2RadiusNormalChartFamily, c2_radius_normal_ball_chart_radius] using
+      Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply, Gluing.CenterMap.seqCenterD_subseq,
+      NormalCoordinates.NormalChartFamily.radius, NormalCoordinates.c2RadiusNormalChartFamily, NormalCoordinates.c2_radius_normal_ball_chart_radius] using
         hgeomK.2.1 hzU
-  let dK := normalExpPD (I := I) Yk ck
-  let dL := normalExpPD (I := I) Yl cl
+  let dK := NormalCoordinates.Metric.normalExpPD (I := I) Yk ck
+  let dL := NormalCoordinates.Metric.normalExpPD (I := I) Yl cl
   have hyDK : y ∈ dK.target := by
     refine ⟨z, ?_, ?_⟩
-    · change z ∈ normalBall (I := I) Yk ck
+    · change z ∈ NormalCoordinates.Metric.normalBall (I := I) Yk ck
       exact hzNormal
     · with_unfolding_all
         exact hzy
@@ -1768,7 +1711,7 @@ theorem HasStageJetConvergence.inv_norm_tail
         @IsOpen Yk.M
           (P (Lphi.φ k)).ms.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
           (Metric.ball Yk.basepoint T) := Metric.isOpen_ball
-    rw [ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
+    rw [CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
     exact hb
   have hlocBall : IsLocalDiffeomorphOn I I (∞ : WithTop ℕ∞) F
       (Metric.ball Yk.basepoint T) := by
@@ -1794,11 +1737,11 @@ theorem HasStageJetConvergence.inv_norm_tail
         @IsOpen Yk.M
           (P (Lphi.φ k)).ms.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
           (Metric.ball Yk.basepoint S) := Metric.isOpen_ball
-    rw [ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
+    rw [CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
     exact hb
   have hBallSsub : Metric.ball Yk.basepoint S ⊆ Phi.source := by
     rw [hPhiSource]
-    exact Metric.ball_subset_ball hST.le
+    exact _root_.Metric.ball_subset_ball hST.le
   have hImageOpen : IsOpen ((Phi : Yk.M → Yl.M) ''
       Metric.ball Yk.basepoint S) :=
     Phi.toOpenPartialHomeomorph.isOpen_image_of_subset_source
@@ -1821,14 +1764,14 @@ theorem HasStageJetConvergence.inv_norm_tail
   let V : TopologicalSpace.Opens E := ⟨Vset, hVopen⟩
   let : SigmaCompactSpace V :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen 𝓘(Real, E) V.isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen 𝓘(Real, E) V.isOpen)
   have hySopen : y ∈ Metric.ball Yk.basepoint S := by
     have hyR : dist y Yk.basepoint ≤ R := by
-      simpa only [NetLimitData.hatSourceBall, Metric.mem_closedBall, Yk] using hy
+      simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Metric.mem_closedBall, Yk] using hy
     rw [Metric.mem_ball]
     exact hyR.trans_lt hRS
   have hPhiY : (Phi : Yk.M → Yl.M) y = F y :=
-    hPhiEq (Metric.ball_subset_ball hST.le hySopen)
+    hPhiEq (_root_.Metric.ball_subset_ball hST.le hySopen)
   have hPhiSymmY : (Phi.symm : Yl.M → Yk.M) (F y) = y := by
     rw [← hPhiY]
     exact Phi.toPartialEquiv.left_inv (hBallSsub hySopen)
@@ -1845,7 +1788,7 @@ theorem HasStageJetConvergence.inv_norm_tail
       mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yl.metric cl hvNorm
     have hmap :=
       (expMapDiffeo (I := I) Yl.metric cl).map_source hvSource
-    rw [NormalCoordinates.normalChartAt_source_eq]
+    rw [Comparison.NormalCoordinates.normalChartAt_source_eq]
     exact hmap
   have hdecode : chiL.symm (A z) = F y := by
     have hzy' : chiK.symm z = y := by
@@ -1858,7 +1801,7 @@ theorem HasStageJetConvergence.inv_norm_tail
   have hAzV : A z ∈ V := by
     refine ⟨hAzInt, ?_⟩
     have hAzSource : A z ∈ dL.source :=
-      normalQuarter_sub (I := I) Yl cl hAzQ
+      NormalCoordinates.Metric.normalQuarter_sub (I := I) Yl cl hAzQ
     refine ⟨hAzSource, ?_⟩
     have hdLA : dL (A z) = F y := by
       with_unfolding_all
@@ -1867,11 +1810,11 @@ theorem HasStageJetConvergence.inv_norm_tail
     rw [hdLA]
     refine ⟨⟨y, hySopen, hPhiY⟩, ?_, ?_⟩
     · rw [hPhiTarget]
-      exact ⟨y, Metric.ball_subset_ball hST.le hySopen, rfl⟩
+      exact ⟨y, _root_.Metric.ball_subset_ball hST.le hySopen, rfl⟩
     · change Phi.symm (F y) ∈ dK.target
       rw [hPhiSymmY]
       exact hyDK
-  have hVQ : V ≤ normalQuarter (I := I) Yl cl := by
+  have hVQ : V ≤ NormalCoordinates.Metric.normalQuarter (I := I) Yl cl := by
     intro w hw
     have hwD : (w : E) ∈ D :=
       hC1D (interior_subset (hC01 (interior_subset hw.1)))
@@ -1883,7 +1826,7 @@ theorem HasStageJetConvergence.inv_norm_tail
   have hImageEq : (Phi : Yk.M → Yl.M) '' Metric.ball Yk.basepoint S =
       F '' Metric.ball Yk.basepoint S :=
     Set.EqOn.image_eq (fun x hx =>
-      hPhiEq (Metric.ball_subset_ball hST.le hx))
+      hPhiEq (_root_.Metric.ball_subset_ball hST.le hx))
   have hHcdOn : ContMDiffOn I I ∞ Hinv Phi.target :=
     Phi.symm.contMDiffOn_toFun.congr
       (fun q hq => (hsymmEq hq).symm)
@@ -1906,7 +1849,7 @@ theorem HasStageJetConvergence.inv_norm_tail
   have hGrevcd : ContDiffOn Real (∞ : WithTop ℕ∞) Grev V := by
     rw [← contMDiffOn_iff_contDiffOn]
     exact hauxMD.congr (fun w hw => (hauxEq hw).symm)
-  have hGrevMap : Set.MapsTo Grev V (normalBall (I := I) Yk ck) := by
+  have hGrevMap : Set.MapsTo Grev V (NormalCoordinates.Metric.normalBall (I := I) Yk ck) := by
     intro w hw
     rw [← hauxEq hw]
     have hraw := dK.map_target hw.2.2.2.2
@@ -1925,7 +1868,7 @@ theorem HasStageJetConvergence.inv_norm_tail
       mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Yk.metric ck hvNorm
     have hmap :=
       (expMapDiffeo (I := I) Yk.metric ck).map_source hvSource
-    rw [NormalCoordinates.normalChartAt_source_eq]
+    rw [Comparison.NormalCoordinates.normalChartAt_source_eq]
     exact hmap
   have hQcoeff : ∀ (w : V) (u v : E),
       (quarterPull (I := I) Yl cl G).inner
@@ -1967,7 +1910,7 @@ theorem HasStageJetConvergence.inv_norm_tail
         F '' Lphi.hatSourceBall inp.decay P S k := by
       apply Set.image_mono _ hstageBall
       intro x hx
-      simpa only [NetLimitData.hatSourceBall, Yk] using
+      simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk] using
         Metric.ball_subset_closedBall hx
     have hmetricEq :
         ∀ v' w' : TangentSpace I (chiL.symm (w : E)),
@@ -1989,7 +1932,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     hdata.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf l alpha
   have hBLco : ∀ w : E, w ∈ V → IsCoercive (BL w) := by
     intro w hw
-    have hEquiv : NormalCoordMetricEquivOn (I := I) Yl cl (U alpha) := by
+    have hEquiv : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Yl cl (U alpha) := by
       intro q hq v
       exact inp.normalBounds.metric_equiv (Lphi.φ l) cl q (hgeomL.1 hq) v
     simpa only [BL] using hEquiv.coercive (hVU ⟨w, hw⟩)
@@ -2001,15 +1944,15 @@ theorem HasStageJetConvergence.inv_norm_tail
       (hgeomL.1 (hVU ⟨A z, hAzV⟩)) v
     simpa only [BL] using hraw
   have hBLcd : ContDiffOn Real (∞ : WithTop ℕ∞) BL V := by
-    have hraw := (normal_coord_metric_cont_diff_on_exp_ball (I := I) Yl cl).mono
+    have hraw := (NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) Yl cl).mono
       (fun w hw => hgeomL.2.1 (hVU ⟨w, hw⟩))
     with_unfolding_all
       exact hraw
   have hBKcd : ContDiffOn Real (∞ : WithTop ℕ∞)
       (fun w => BK (Grev w)) V := by
     have hsource : ContDiffOn Real (∞ : WithTop ℕ∞) BK
-        (normalBall (I := I) Yk ck) := by
-      have hraw := normal_coord_metric_cont_diff_on_exp_ball (I := I) Yk ck
+        (NormalCoordinates.Metric.normalBall (I := I) Yk ck) := by
+      have hraw := NormalCoordinates.Metric.normal_coord_metric_cont_diff_on_exp_ball (I := I) Yk ck
       with_unfolding_all
         exact hraw
     simpa only [Function.comp_def] using hsource.comp hGrevcd hGrevMap
@@ -2020,12 +1963,12 @@ theorem HasStageJetConvergence.inv_norm_tail
       (m := (∞ : WithTop ℕ∞)) (by simp)).contDiffWithinAt)
   have hQcd : ContDiffOn Real (∞ : WithTop ℕ∞) Q V := by
     have hpull :=
-      (_root_.DifferentialGeometry.CheegerGromovCompactness.pullbackForm.contDiff
+      (_root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.pullbackForm.contDiff
         (E := E) (F := E)).comp_contDiffOn (hBKcd.prodMk hDGrev)
     with_unfolding_all
       exact hpull
   let Gamma := fun w i j m ↦ e.coord m
-    (MetricKoszul.raisedKoszulOp (BL w) (fderiv Real BL w)
+    (Geodesic.Equation.MetricSpray.raisedKoszulOp (BL w) (fderiv Real BL w)
       (e i) (e j))
   let base := fun w (slots : Fin 2 → Fin (Module.finrank Real E)) ↦
     (Q w - BL w) (e (slots 0)) (e (slots 1))
@@ -2035,7 +1978,7 @@ theorem HasStageJetConvergence.inv_norm_tail
           (fun x : E ↦ iterCovComp (I := 𝓘(Real, E))
             (fun i _ ↦ e i) Gamma base q' x slots) (w : E) := by
     simpa only [Gamma, base] using
-      metric_iterCovComp_mdifferentiableAt V e BL Q hBLcd hQcd hBLco
+      DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.metric_iterCovComp_mdifferentiableAt V e BL Q hBLcd hQcd hBLco
   have hcompLe : ∀ slots : Fin (2 + a) → Fin (Module.finrank Real E),
       |iterCovComp (I := 𝓘(Real, E)) (fun i _ ↦ e i)
           Gamma base a (A z) slots| ≤ epsComp := by
@@ -2044,10 +1987,11 @@ theorem HasStageJetConvergence.inv_norm_tail
     simpa only [Gamma, base, BL, BK, Q, Grev, A, F, Hinv, chiK, chiL,
       ck, cl, Yk, Yl, Lphi] using hraw
   let wV : V := ⟨A z, hAzV⟩
-  let : SigmaCompactSpace (normalQuarter (I := I) Yl cl) :=
-    normalQuarterSigma (I := I) Yl cl
-  let gQ := (normalTotal (I := I) Yl cl).restrictOpen
-    (I := 𝓘(Real, E)) (normalQuarter (I := I) Yl cl)
+  let : SigmaCompactSpace (NormalCoordinates.Metric.normalQuarter (I := I) Yl cl) :=
+    (letI := (NormalCoordinates.Metric.normalQuarter (I := I) Yl cl).2.locallyCompactSpace;
+      sigmaCompactSpace_of_locallyCompact_secondCountable)
+  let gQ := (NormalCoordinates.Metric.normalTotal (I := I) Yl cl).restrictOpen
+    (I := 𝓘(Real, E)) (NormalCoordinates.Metric.normalQuarter (I := I) Yl cl)
   have hlocal := local_norm_le (I := I) Yl cl V hVQ e G Q a wV
     hepsComp.le hQcoeff hBLco
       (fun v => by
@@ -2057,23 +2001,23 @@ theorem HasStageJetConvergence.inv_norm_tail
     change chiL.symm (A z) = F y
     exact hdecode
   calc
-    metricDerivNorm (I := I) a G Yl.metric Yl.metric (F y) =
-        metricDerivNorm (I := I) a G Yl.metric Yl.metric
+    DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G Yl.metric Yl.metric (F y) =
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G Yl.metric Yl.metric
           (expMapDiffeo (I := I) Yl.metric cl
             (TopologicalSpace.Opens.inclusion hVQ wV : E)) :=
-      congrArg (fun q' => metricDerivNorm (I := I) a G
+      congrArg (fun q' => DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G
         Yl.metric Yl.metric q') hpoint.symm
-    _ = metricDerivNorm (I := 𝓘(Real, E)) a
+    _ = DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓘(Real, E)) a
           (quarterPull (I := I) Yl cl G) gQ gQ
           (TopologicalSpace.Opens.inclusion hVQ wV) :=
       (quarter_norm_eq (I := I) Yl cl G a
         (TopologicalSpace.Opens.inclusion hVQ wV)).symm
-    _ = metricDerivNorm (I := 𝓘(Real, E)) a
+    _ = DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := 𝓘(Real, E)) a
           ((quarterPull (I := I) Yl cl G).restrictOpenOfSubset
             (I := 𝓘(Real, E)) hVQ)
           (gQ.restrictOpenOfSubset (I := 𝓘(Real, E)) hVQ)
           (gQ.restrictOpenOfSubset (I := 𝓘(Real, E)) hVQ) wV :=
-      (metricDerivNorm_flat (I := 𝓘(Real, E)) hVQ
+      (DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat.metricDerivNorm_flat (I := 𝓘(Real, E)) hVQ
         (quarterPull (I := I) Yl cl G) gQ gQ a wV).symm
     _ ≤ Real.sqrt
           (((1 + epsBasis) *
@@ -2086,5 +2030,5 @@ theorem HasStageJetConvergence.inv_norm_tail
       let afin : Fin (p + 1) := ⟨a, Nat.lt_succ_iff.mpr ha⟩
       simpa only [fac, afin, mul_assoc] using hbudget afin
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end ApproximateIsometry.MetricDerivativeBounds
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

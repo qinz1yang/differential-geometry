@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
-import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
-import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
-import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
+public import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
+public import DifferentialGeometry.Geometry.Metric.WeakEdgeLocalization
+
+public section
 
 set_option autoImplicit false
 open Set Metric DifferentialGeometry.Analysis
 
-namespace GC.MetricGeometry.X81Sol
+namespace DifferentialGeometry.Geometry.Metric
 variable {X : Type*} [PseudoMetricSpace X]
 
 theorem unique_zero_support_and_core {ι : Type*} {ρ : X → ℝ} {Λ : NNReal}
@@ -53,7 +56,7 @@ theorem radial_support_open_annulus {ρ η : X → ℝ} {Λ : NNReal}
   have hh := h.2 x hx
   exact ⟨by linarith [hh.1], by linarith [hh.2]⟩
 
-theorem weak_edge_actual_cutoff_alternative {P ρ : X → ℝ} {K Λ : NNReal}
+theorem weak_edge_cutoff_alternative {P ρ : X → ℝ} {K Λ : NNReal}
     (hP : LipschitzWith K P) (hρ : LipschitzWith Λ ρ) (hK : (K : ℝ) ≤ 2)
     (hPnonneg : ∀ x, 0 ≤ P x) (hpos : ∀ x, 0 < ρ x)
     {p q : X} {L Δ : ℝ} (hL : 0 < L) (hΔ : 120 * L ≤ Δ)
@@ -73,4 +76,4 @@ theorem weak_edge_actual_cutoff_alternative {P ρ : X → ℝ} {K Λ : NNReal}
     exact ⟨hv, edgeProfiles_low_height ((div_lt_iff₀ (by linarith : 0 < Δ)).mpr (by linarith))⟩
   · exact Or.inr h
 
-end GC.MetricGeometry.X81Sol
+end DifferentialGeometry.Geometry.Metric

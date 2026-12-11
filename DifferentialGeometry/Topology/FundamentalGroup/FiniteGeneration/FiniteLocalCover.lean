@@ -1,14 +1,19 @@
-import DifferentialGeometry.Topology.VanKampen.CoveredPath
-import Mathlib.Topology.Homotopy.LocallyContractible
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import Mathlib.Topology.Homotopy.LocallyContractible
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.Subpath
+
+public section
+
 set_option autoImplicit false
 noncomputable section
 open Set Filter Metric
 open scoped Topology
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v
 
 theorem normed_stronglyLocallyContractible (E : Type u) [NormedAddCommGroup E]
@@ -81,4 +86,4 @@ theorem exists_finite_pairwise_simplyConnected_cover (X : Type u)
       rw [dist_comm j.val z] at htri
       linarith
 
-end GC.Topology
+end DifferentialGeometry.Topology

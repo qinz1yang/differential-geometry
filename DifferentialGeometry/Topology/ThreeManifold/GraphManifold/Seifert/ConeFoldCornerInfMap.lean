@@ -1,20 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInf
+module
 
-/-!
-# The corner map at the cusp `∞` of the `(p, ⊤, ⊤)` fold
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInf
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-`angleInf x₁ x₂` blends `angleZeroInf` (near wall 0) and `angleOneInf` (near wall 1) with the step
-`coneStep x₁ x₂` in `x`; `cornerInf x₁ x₂ Y₁ Y₂ z = R∞(y) e^{i angleInf}` with the bent outer
-profile `R∞ = outerProfile K Y₁ Y₂`. Since both angles increase along horizontal lines and
-`angleOneInf > π/2 > angleZeroInf`, the blend is strictly increasing for every choice of the step
-(`exists_hasDerivAt_angleInf`), so `cornerInf` has nonzero Jacobian `-R∞ R∞' ∂ₓ angleInf` on the
-whole domain `domOne` of `bridgeOne` (`det_fderiv_cornerInf_ne_zero`). It equals `bridgeZero` for
-`x ≤ x₁, y ≤ Y₁` and `bridgeOne` for `x ≥ x₂, y ≤ Y₁` (`cornerInf_eq_bridgeZero`,
-`cornerInf_eq_bridgeOne`), is equivariant for the wall reflections near the walls
-(`cornerInf_refl_zero`, `cornerInf_refl_one`), takes values in the closed upper half-plane on the
-strip `0 ≤ x ≤ W` (`angleInf_mem_Icc`), and is injective there (`cornerInf_injOn`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,14 +15,14 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
 def angleInf (x₁ x₂ : ℝ) (z : ℂ) : ℝ :=
-  (1 - coneStep x₁ x₂ z.re) * σ.angleZeroInf z + coneStep x₁ x₂ z.re * σ.angleOneInf z
+  (1 - Analysis.Parabolic.Energy.timeCutoff x₁ x₂ z.re) * σ.angleZeroInf z + Analysis.Parabolic.Energy.timeCutoff x₁ x₂ z.re * σ.angleOneInf z
 
 def cornerInf (x₁ x₂ Y₁ Y₂ : ℝ) (z : ℂ) : ℂ :=
   (outerProfile σ.constK Y₁ Y₂ z.im : ℂ) * exp ((σ.angleInf x₁ x₂ z : ℂ) * I)
@@ -39,8 +31,8 @@ theorem domOne_im_pos {z : ℂ} (hz : z ∈ σ.domOne) : 0 < z.im := hz.1
 
 theorem contDiffAt_angleInf (x₁ x₂ : ℝ) {z : ℂ} (hz : z ∈ σ.domOne) :
     ContDiffAt ℝ ∞ (σ.angleInf x₁ x₂) z := by
-  have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => coneStep x₁ x₂ u.re) z :=
-    (contDiff_coneStep x₁ x₂).contDiffAt.comp z reCLM.contDiff.contDiffAt
+  have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => Analysis.Parabolic.Energy.timeCutoff x₁ x₂ u.re) z :=
+    (Analysis.Parabolic.Energy.contDiff_timeCutoff x₁ x₂).contDiffAt.comp z reCLM.contDiff.contDiffAt
   exact ((contDiffAt_const.sub h1).mul (σ.contDiffAt_angleZeroInf hz.1)).add
     (h1.mul (σ.contDiffAt_angleOneInf hz))
 
@@ -48,20 +40,20 @@ theorem exists_hasDerivAt_angleInf {x₁ x₂ : ℝ} (hx : x₁ < x₂) {z : ℂ
     ∃ D : ℝ, 0 < D ∧ HasDerivAt (fun t : ℝ => σ.angleInf x₁ x₂ (z + t)) D 0 := by
   obtain ⟨a, ha, had⟩ := σ.exists_hasDerivAt_angleZeroInf hz.1
   obtain ⟨b, hb, hbd⟩ := σ.exists_hasDerivAt_angleOneInf hz
-  have hν : HasDerivAt (fun t : ℝ => coneStep x₁ x₂ (z + t).re)
-      (deriv (coneStep x₁ x₂) z.re) 0 := by
-    have h := hasDerivAt_coneStep x₁ x₂ z.re
+  have hν : HasDerivAt (fun t : ℝ => Analysis.Parabolic.Energy.timeCutoff x₁ x₂ (z + t).re)
+      (deriv (Analysis.Parabolic.Energy.timeCutoff x₁ x₂) z.re) 0 := by
+    have h := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv x₁ x₂ z.re
     have hl : HasDerivAt (fun t : ℝ => (z + t).re) 1 0 := by
       simpa using (hasDerivAt_id' (0 : ℝ)).const_add z.re
     exact (h.comp_of_eq (0 : ℝ) hl (by simp)).congr_deriv (mul_one _)
-  have hN := deriv_coneStep_nonneg hx z.re
+  have hN := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hx z.re
   have h := (((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub hν).mul had).add (hν.mul hbd)
   refine ⟨_, ?_, h⟩
   have hm1 := σ.angleZeroInf_mem hz.1
   have hm2 := σ.angleOneInf_mem hz
-  have hc := convex_comb_pos (coneStep_nonneg x₁ x₂ (z + ((0 : ℝ) : ℂ)).re)
-    (coneStep_le_one x₁ x₂ (z + ((0 : ℝ) : ℂ)).re) ha hb
-  have hd : 0 ≤ deriv (coneStep x₁ x₂) z.re * (σ.angleOneInf (z + ((0 : ℝ) : ℂ)) -
+  have hc := Analysis.Real.convex_comb_pos ((timeCutoff_mem_Icc x₁ x₂ (z + ((0 : ℝ) : ℂ)).re).1)
+    ((timeCutoff_mem_Icc x₁ x₂ (z + ((0 : ℝ) : ℂ)).re).2) ha hb
+  have hd : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff x₁ x₂) z.re * (σ.angleOneInf (z + ((0 : ℝ) : ℂ)) -
       σ.angleZeroInf (z + ((0 : ℝ) : ℂ))) := by
     apply mul_nonneg hN
     simp only [ofReal_zero, add_zero]
@@ -109,7 +101,7 @@ theorem det_fderiv_cornerInf_ne_zero (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt
       simp
     rw [this]
     simpa using (hasDerivAt_id' (0 : ℝ)).const_add z.im
-  have hΘN := hasDerivAt_line_of_differentiableAt (F := fun u => ((σ.angleInf P.x₁ P.x₂ u : ℝ) :
+  have hΘN := Analysis.hasDerivAt_line_of_differentiableAt (F := fun u => ((σ.angleInf P.x₁ P.x₂ u : ℝ) :
     ℂ)) (Complex.ofRealCLM.differentiableAt.comp z hΘd) I
   have hΘN' : HasDerivAt (fun t : ℝ => σ.angleInf P.x₁ P.x₂ (z + t * I))
       (fderiv ℝ (σ.angleInf P.x₁ P.x₂) z I) 0 := by
@@ -118,7 +110,7 @@ theorem det_fderiv_cornerInf_ne_zero (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt
     have hF' : HasFDerivAt (σ.angleInf P.x₁ P.x₂) (fderiv ℝ (σ.angleInf P.x₁ P.x₂) z)
         (z + ((0 : ℝ) : ℂ) * I) := by simpa using hΘd.hasFDerivAt
     exact hF'.comp_hasDerivAt 0 hl
-  have hdet := det_fderiv_polar (c := 0) (S := outerProfile σ.constK P.Y₁ P.Y₂)
+  have hdet := Analysis.det_fderiv_polar (c := 0) (S := outerProfile σ.constK P.Y₁ P.Y₂)
     (ρ := fun u : ℂ => u.im) (Θ := σ.angleInf P.x₁ P.x₂) (V := 1) (N := I) hSd hρd hΘd hγ
     (by simp) hργ had hρN hΘN'
   have hfun : (fun u => (0 : ℂ) + ((outerProfile σ.constK P.Y₁ P.Y₂ u.im : ℝ) : ℂ) *
@@ -128,6 +120,7 @@ theorem det_fderiv_cornerInf_ne_zero (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt
   rw [hfun] at hdet
   simp only [I_re, one_im, one_re, I_im, mul_zero, mul_one, zero_sub] at hdet
   intro h0
+  simp only [ContinuousLinearMap.det] at h0 hdet
   rw [h0, zero_mul] at hdet
   have := two_lt_outerProfile σ.constK_pos hK (by linarith [P.Y₁_nonneg, P.Y_lt]) hY₂
     (Y₁ := P.Y₁) hz.1
@@ -136,41 +129,34 @@ theorem det_fderiv_cornerInf_ne_zero (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt
 
 theorem cornerInf_eq_bridgeZero (P : InfParams) {z : ℂ} (hz : 0 < z.im) (hx : z.re ≤ P.x₁)
     (hy : z.im ≤ P.Y₁) : σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z = σ.bridgeZero z := by
-  rw [cornerInf, angleInf, coneStep_eq_zero P.x_lt hx, outerProfile_of_le P.Y_lt hy,
+  rw [cornerInf, angleInf, timeCutoff_eq_zero_of_le P.x_lt hx, outerProfile_of_le P.Y_lt hy,
     σ.bridgeZero_polar hz]
   simp
 
 theorem cornerInf_eq_bridgeOne (P : InfParams) {z : ℂ} (hz : z ∈ σ.domOne) (hx : P.x₂ ≤ z.re)
     (hy : z.im ≤ P.Y₁) : σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z = σ.bridgeOne z := by
-  rw [cornerInf, angleInf, coneStep_eq_one P.x_lt hx, outerProfile_of_le P.Y_lt hy,
+  rw [cornerInf, angleInf, timeCutoff_eq_one_of_le P.x_lt hx, outerProfile_of_le P.Y_lt hy,
     σ.bridgeOne_polar hz]
   simp
 
 theorem angleZeroInf_refl_zero (z : ℂ) :
     σ.angleZeroInf (σ.refl 0 z) = -σ.angleZeroInf z := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
-  rw [angleZeroInf, angleZeroInf, σ.bridgeZero_refl_zero, e2, conj_re, conj_im, halfArg_neg]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
+  rw [angleZeroInf, angleZeroInf, σ.bridgeZero_refl_zero, e2, conj_re, conj_im, Analysis.Complex.halfArg_neg]
 
 theorem angleOneInf_refl_one (z : ℂ) :
     σ.angleOneInf (σ.refl 1 z) = 2 * Real.pi - σ.angleOneInf z := by
   rw [angleOneInf, angleOneInf, σ.bridgeOne_refl_one, σ.refl_one_im, conj_re, conj_im,
-    negHalfArg_neg]
-
-theorem exp_two_pi_sub_mul_I (θ : ℝ) :
-    exp (((2 * Real.pi - θ : ℝ) : ℂ) * I) = conj (exp ((θ : ℂ) * I)) := by
-  rw [← Complex.exp_conj]
-  have : conj ((θ : ℂ) * I) = -((θ : ℂ) * I) := by simp
-  rw [this, show (((2 * Real.pi - θ : ℝ) : ℂ) * I) = -((θ : ℂ) * I) + 2 * Real.pi * I by
-    push_cast; ring, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+    Analysis.Complex.negHalfArg_neg]
 
 theorem cornerInf_refl_zero (P : InfParams) {z : ℂ} (hx : |z.re| ≤ P.x₁) :
     σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ (σ.refl 0 z) = conj (σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z) := by
-  have e2 : (σ.refl 0 z).im = z.im := by simp [refl]
-  have e3 : (σ.refl 0 z).re = -z.re := by simp [refl]
+  have e2 : (σ.refl 0 z).im = z.im := by simp [ConeShape.refl]
+  have e3 : (σ.refl 0 z).re = -z.re := by simp [ConeShape.refl]
   have h1 : z.re ≤ P.x₁ := le_trans (le_abs_self _) hx
   have h2 : -z.re ≤ P.x₁ := le_trans (neg_le_abs _) hx
-  rw [cornerInf, cornerInf, angleInf, angleInf, e2, e3, coneStep_eq_zero P.x_lt h1,
-    coneStep_eq_zero P.x_lt h2, angleZeroInf_refl_zero]
+  rw [cornerInf, cornerInf, angleInf, angleInf, e2, e3, timeCutoff_eq_zero_of_le P.x_lt h1,
+    timeCutoff_eq_zero_of_le P.x_lt h2, angleZeroInf_refl_zero]
   simp only [sub_zero, one_mul, zero_mul, add_zero, map_mul, Complex.conj_ofReal]
   rw [← Complex.exp_conj]
   congr 2
@@ -179,11 +165,11 @@ theorem cornerInf_refl_zero (P : InfParams) {z : ℂ} (hx : |z.re| ≤ P.x₁) :
 theorem cornerInf_refl_one (P : InfParams) {z : ℂ} (hx1 : P.x₂ ≤ z.re)
     (hx2 : P.x₂ ≤ 2 * σ.width - z.re) :
     σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ (σ.refl 1 z) = conj (σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z) := by
-  have e3 : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [refl]
-  rw [cornerInf, cornerInf, angleInf, angleInf, σ.refl_one_im, e3, coneStep_eq_one P.x_lt hx1,
-    coneStep_eq_one P.x_lt hx2, angleOneInf_refl_one]
+  have e3 : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [ConeShape.refl]
+  rw [cornerInf, cornerInf, angleInf, angleInf, σ.refl_one_im, e3, timeCutoff_eq_one_of_le P.x_lt hx1,
+    timeCutoff_eq_one_of_le P.x_lt hx2, angleOneInf_refl_one]
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]
-  rw [exp_two_pi_sub_mul_I]
+  rw [Complex.exp_two_pi_sub_mul_I]
 
 theorem angleZeroInf_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     0 ≤ σ.angleZeroInf z := by
@@ -195,9 +181,9 @@ theorem angleZeroInf_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     · have : (σ.bridgeZero z).im = 0 := by
         simp [bridgeZero, outerBridge, ← h]
       rw [this]
-    · exact (outerBridge_im_pos σ.constK_pos (Or.inl rfl) hz (cuspZeroHeight_pos hz)
+    · exact (outerBridge_im_pos σ.constK_pos (Or.inl rfl) hz (Geometry.Hyperbolic.cuspZeroHeight_pos hz)
         (by simpa using hz) h).le
-  unfold angleZeroInf halfArg
+  unfold angleZeroInf DifferentialGeometry.Geometry.Euclidean.halfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)
   linarith
 
@@ -211,7 +197,7 @@ theorem angleOneInf_le_pi {z : ℂ} (hz : z ∈ σ.domOne) (hw : 0 ≤ σ.wallOn
         simp [bridgeOne, outerBridge, ← h]
       rw [this]
     · exact (σ.bridgeOne_im_pos hz h).le
-  unfold angleOneInf negHalfArg
+  unfold angleOneInf Analysis.Complex.negHalfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)
   linarith
 
@@ -221,8 +207,8 @@ theorem angleInf_mem_Icc (P : InfParams) {z : ℂ} (hz : z ∈ σ.domOne) (hx : 
   have h2 := σ.angleOneInf_le_pi hz hw
   have h3 := σ.angleZeroInf_mem hz.1
   have h4 := σ.angleOneInf_mem hz
-  have hν0 := coneStep_nonneg P.x₁ P.x₂ z.re
-  have hν1 := coneStep_le_one P.x₁ P.x₂ z.re
+  have hν0 := (timeCutoff_mem_Icc P.x₁ P.x₂ z.re).1
+  have hν1 := (timeCutoff_mem_Icc P.x₁ P.x₂ z.re).2
   unfold angleInf
   constructor <;> nlinarith [h3.2, h4.1]
 
@@ -234,6 +220,6 @@ theorem norm_cornerInf (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt σ.constK)
   rw [cornerInf, norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_of_nonneg (by linarith)]
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

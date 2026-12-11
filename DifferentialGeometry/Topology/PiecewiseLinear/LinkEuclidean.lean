@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+
+public section
 
 open Set Topology
 
@@ -38,9 +42,9 @@ theorem erase_mem_simplexBoundary_faces {T : Finset E} (hT : AffineIndependent �
     exact this hv
 
 theorem affineIndependent_insert_erase {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {p : E} (hp : p ∈ openSimplex T) {v : E} (hv : v ∈ T) :
+    {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) {v : E} (hv : v ∈ T) :
     AffineIndependent ℝ ((↑) : {x // x ∈ (insert p (T.erase v) : Finset E)} → E) := by
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
   have hpos : ∀ u ∈ T, 0 < weights T p u := (mem_openSimplex_self_iff hT hpT).mp hp
   have hpv : p ∉ T.erase v := notMem_erase_of_mem_openSimplex hT hp hv
   refine affineIndependent_of_forall_eq_zero fun a ha₀ ha₁ => ?_
@@ -80,7 +84,7 @@ theorem affineIndependent_insert_erase {T : Finset E} (hT : AffineIndependent �
 
 theorem exists_facet_convexHull_insert_subset
     (K : Geometry.SimplicialComplex ℝ E) {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {p : E} (hp : p ∈ openSimplex T) (hTnhds : convexHull ℝ (T : Set E) ∈ 𝓝 p)
+    {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) (hTnhds : convexHull ℝ (T : Set E) ∈ 𝓝 p)
     (hunion : ∀ v ∈ T, convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) =
       ⋃ s ∈ {s ∈ K.faces | convexHull ℝ (s : Set E) ⊆
         convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E)}, convexHull ℝ (s : Set E))
@@ -88,10 +92,10 @@ theorem exists_facet_convexHull_insert_subset
     ∃ v ∈ T, convexHull ℝ ((insert p σ : Finset E) : Set E) ⊆
       convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) := by
   set c := (insert p σ).centroid ℝ id with hc
-  have hcopen : c ∈ openSimplex (insert p σ) :=
+  have hcopen : c ∈ Analysis.Convex.openSimplex (insert p σ) :=
     centroid_mem_openSimplex (Finset.insert_nonempty p σ)
   have hcconv : c ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) :=
-    openSimplex_subset_convexHull _ hcopen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hcopen
   have hpconv : p ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) :=
     subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_insert_self p σ))
   have htend : Filter.Tendsto (fun t : ℝ => p + t • (c - p)) (𝓝[>] 0) (𝓝 p) := by
@@ -108,7 +112,7 @@ theorem exists_facet_convexHull_insert_subset
   have hxconv : p + t • (c - p) ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) := by
     rw [add_smul_sub_eq_combo]
     exact (convex_convexHull ℝ _) hpconv hcconv (by linarith) ht0.le (by ring)
-  have hxopen : p + t • (c - p) ∈ openSimplex (insert p σ) := by
+  have hxopen : p + t • (c - p) ∈ Analysis.Convex.openSimplex (insert p σ) := by
     rw [mem_openSimplex_self_iff (K.indep hins) hxconv]
     intro u hu
     rw [add_smul_sub_eq_combo, weights_combo (K.indep hins) hpconv hcconv (by linarith) ht0.le
@@ -134,7 +138,7 @@ theorem isPLSphere_geometricLink_of_mem_nhds [FiniteDimensional ℝ E] [Decidabl
   obtain ⟨T, hT, hcard, hpT, hTstar, hTnhds⟩ :=
     exists_affineIndependent_openSimplex_subset hn p (closedStar_mem_nhds K hK)
   have hcard2 : 2 ≤ T.card := by omega
-  have hpconvT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hpT
+  have hpconvT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hpT
   have hconeT : ∀ v ∈ T, convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) ⊆
       convexHull ℝ (T : Set E) := by
     intro v hv

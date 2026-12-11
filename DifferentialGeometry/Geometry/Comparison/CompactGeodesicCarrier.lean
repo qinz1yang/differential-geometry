@@ -1,19 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.FarPoint
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import Mathlib.Topology.Order.Compact
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FarPoint
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Function Manifold Set
+open Bundle Manifold Set
 open scoped Bundle ContDiff ENNReal Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.Geometry.Exponential
 
 namespace DifferentialGeometry.Geometry
 
@@ -27,8 +27,8 @@ variable {E H M : Type*}
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
   [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-    Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+    TensorField.tangentSpaceNormedSpace in
 theorem no_compact_geodesic_carrier
     [ConnectedSpace M] [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -117,8 +117,8 @@ theorem no_compact_positive_dimensional_geodesic_preserving_isometric_immersion
   exact exists_unit_speed_geodesic_germ_in_range
     gN gM iota hisom hgeodesic hdimN y
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-    Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+    TensorField.tangentSpaceNormedSpace in
 theorem no_compact_positive_dimensional_vanishingSecondFundamentalFormAlongCurves_isometric_immersion
     [Nonempty N] [CompactSpace N] [T2Space N]
     [ConnectedSpace M] [NoncompactSpace M]
@@ -159,7 +159,9 @@ theorem no_compact_positive_dimensional_vanishingSecondFundamentalForm_isometric
     (hdimN : 0 < Module.finrank ℝ EN) :
     False :=
   no_compact_positive_dimensional_vanishingSecondFundamentalFormAlongCurves_isometric_immersion
-    gN gM hcomplete hsec hdimM iota hisom hII.along_curves hdimN
+    gN gM hcomplete hsec hdimM iota hisom
+      (IsRiemannianIsometricImmersion.HasVanishingSecondFundamentalForm.along_curves hII)
+      hdimN
 
 end Immersion
 

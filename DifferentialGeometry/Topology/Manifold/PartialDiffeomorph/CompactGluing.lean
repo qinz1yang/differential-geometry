@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold
@@ -36,7 +40,7 @@ theorem exists_gluing_of_isCompact {ι : Type*}
   have hlocal : IsLocalDiffeomorphOn I J n f K := by
     intro x
     obtain ⟨i, hx⟩ := mem_iUnion.mp (hcover x.property)
-    exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+    exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
       (Filter.eventuallyEq_of_mem ((hU i).mem_nhds hx) (fun y hy => hf i hy))
       ((φ i).isLocalDiffeomorphAt I J n (hs i hx))
   have hinj : InjOn f K := by
@@ -50,7 +54,7 @@ theorem exists_gluing_of_isCompact {ι : Type*}
     have hzy : φ j z = φ j y := (heq i j ⟨hz.1.2, hz.2⟩).symm.trans (hzx.trans hφxy)
     exact hzx'.symm.trans ((φ j).toPartialEquiv.injOn (hs j hz.2) (hs j hyj) hzy)
   obtain ⟨ψ, hsrc, hψ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
       hlocal hK ⟨x₀, hx₀⟩ hinj
   exact ⟨ψ, hsrc, fun i x hx => (congrFun hψ x).trans (hf i hx.2)⟩
 
@@ -110,14 +114,14 @@ theorem exists_eqOn_neighborhoods_of_isCompact [T3Space M]
   have hlocal : IsLocalDiffeomorphOn I J n f (K₀ ∪ K₁) := by
     intro x
     rcases x.property with hx | hx
-    · exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+    · exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (eventuallyEq_of_mem (hV.mem_nhds (hK₀V hx)) (fun y hy => hf₀ hy))
         (D₀.isLocalDiffeomorphAt I J n (hs₀ hx))
-    · exact DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq
+    · exact DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq
         (eventuallyEq_of_mem (hWopen.mem_nhds (hK₁W hx)) (fun y hy => hf₁ hy))
         (D₁.isLocalDiffeomorphAt I J n (hs₁ hx))
   obtain ⟨ψ, hsrc, hψ⟩ :=
-    DifferentialGeometry.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
+    DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_isCompact
       hlocal (hK₀.union hK₁) hne hinj
   refine ⟨ψ, ψ.source ∩ V, ψ.source ∩ W, ψ.open_source.inter hV,
     ψ.open_source.inter hWopen, ?_, ?_, union_subset inter_subset_left inter_subset_left, ?_, ?_⟩

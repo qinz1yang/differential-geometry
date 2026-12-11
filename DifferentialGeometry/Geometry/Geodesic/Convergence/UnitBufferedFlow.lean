@@ -1,11 +1,46 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftBinding
+module
 
-/-!
-# A common interval for the original buffered unit geodesics
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-Actual complete-target unit geodesics remain in the original buffered image through time four.
-Their original inverse lifts solve the actual source flow without source completeness.
--/
+public section
 
 set_option autoImplicit false
 
@@ -14,10 +49,9 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,15 +59,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem bufferedUnitLift_eq_geodesicFlow
     (hRef h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam : lam ≤ 1 / 10)
     (hcpt : IsCompact (riemannianClosedBallOf hRef n 10))
     (hsrc : riemannianClosedBallOf hRef n 10 ⊆ j.source)
@@ -105,23 +139,12 @@ theorem bufferedUnitLift_eq_geodesicFlow
   rw [hinit] at hflow
   exact hflow
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
-private instance realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
-
 theorem realUnitBufferedLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
     (w : TangentSpace 𝓘(ℝ, ℝ) q)
     (hw : (euclideanMetric (E := ℝ)).inner q w w = 1) :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-    let alpha := fun s => j.symm (intrinsicGeodesic g realMetricNorm q w s)
+    let alpha := fun s => j.symm (intrinsicGeodesic g isMetricNorm_euclideanMetric q w s)
     let p : TangentBundle 𝓘(ℝ, ℝ) ℝ := ⟨q, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
       (j.symm : ℝ → ℝ) q w⟩
     ∀ t ∈ Icc 0 4, (p, t) ∈ g.geodesicFlowDomain ∧
@@ -129,7 +152,7 @@ theorem realUnitBufferedLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
   let g := euclideanMetric (E := ℝ)
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
   have hd (x y : ℝ) : riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
-    rw [riemannianEDistOf_eq_riemannianEDist g realMetricNorm,
+    rw [riemannianEDistOf_eq_riemannianEDist g isMetricNorm_euclideanMetric,
       ← IsRiemannianManifold.out (I := 𝓘(ℝ, ℝ)), edist_dist]
   have hball : riemannianClosedBallOf g 0 10 = Metric.closedBall (0 : ℝ) 10 := by
     ext x
@@ -150,9 +173,9 @@ theorem realUnitBufferedLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
     rw [mfderiv_id]
     rfl
   have hsource : riemannianClosedBallOf g 0 10 ⊆ j.source := fun x hx => by trivial
-  exact bufferedUnitLift_eq_geodesicFlow g g g realMetricNorm j 0
+  exact bufferedUnitLift_eq_geodesicFlow g g g isMetricNorm_euclideanMetric j 0
     (by norm_num : (0 : ℝ) ≤ 0) (by norm_num) (hball ▸ isCompact_closedBall 0 10) hsource
     (fun x hx v => by rw [← hmetric x (hsource hx)]; simp)
     (fun x hx v => by rw [← hmetric x (hsource hx)]; simp) hmetric hqr hw
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

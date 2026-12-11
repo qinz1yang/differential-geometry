@@ -3,9 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
+
+@[expose] public section
 
 open Set
 
@@ -28,9 +33,6 @@ theorem zmodFour_quarterTurn_sq_ne_self {k : ZMod 4} (h0 : k ≠ 0) (h2 : k ≠ 
     i + k + k ≠ i := by
   rw [zmodFour_quarterTurn_sq h0 h2 i]
   exact zmodFour_add_two_ne_self i
-
-theorem loopCircle_coe_add_one (x : ℝ) : ((x + 1 : ℝ) : loopCircle) = (x : loopCircle) :=
-  (loopCircle_coe_eq_coe_iff _ _).mpr ⟨1, by push_cast; ring⟩
 
 theorem loopCircle_coe_ne_coe_of_lt_of_lt_add_one {x y : ℝ} (hxy : x < y) (hy : y < x + 1) :
     (y : loopCircle) ≠ (x : loopCircle) := by
@@ -115,26 +117,84 @@ theorem HasIncreasingCircleLift.apply_apply_eq_of_sheetExchange {ψ : loopCircle
       have hdα : ψ (δ : loopCircle) = (α : loopCircle) :=
         hd.resolve_right fun hd' => hbd (hb.trans hd'.symm)
       have hdα' : ψ (δ : loopCircle) = ((α + 1 : ℝ) : loopCircle) := by
-        rw [hdα, loopCircle_coe_add_one]
+        rw [hdα, AddCircle.coe_add_period]
       exact hψ.apply_ne_of_interleaved hβγ hγδ hδα (by linarith) hb hdα' hcβ
 
 namespace PiecewiseLinear
 
-structure IsSheetExchange {E : Type*} (u : E → E) (g : loopCircle → E) (α β γ δ : ℝ) : Prop where
-  lt_fst : α < β
-  lt_snd : β < γ
-  lt_thd : γ < δ
-  lt_period : δ < α + 1
-  map_fst : u (g (α : loopCircle)) = g (β : loopCircle) ∨
-    u (g (α : loopCircle)) = g (δ : loopCircle)
-  map_snd : u (g (β : loopCircle)) = g (α : loopCircle) ∨
-    u (g (β : loopCircle)) = g (γ : loopCircle)
-  map_thd : u (g (γ : loopCircle)) = g (β : loopCircle) ∨
-    u (g (γ : loopCircle)) = g (δ : loopCircle)
-  map_fth : u (g (δ : loopCircle)) = g (α : loopCircle) ∨
-    u (g (δ : loopCircle)) = g (γ : loopCircle)
-  ne_fst : u (g (α : loopCircle)) ≠ u (g (γ : loopCircle))
-  ne_snd : u (g (β : loopCircle)) ≠ u (g (δ : loopCircle))
+def IsSheetExchange {E : Type*} (u : E → E) (g : loopCircle → E) (α β γ δ : ℝ) : Prop :=
+  α < β ∧ β < γ ∧ γ < δ ∧ δ < α + 1 ∧
+    (u (g (α : loopCircle)) = g (β : loopCircle) ∨
+      u (g (α : loopCircle)) = g (δ : loopCircle)) ∧
+      (u (g (β : loopCircle)) = g (α : loopCircle) ∨
+        u (g (β : loopCircle)) = g (γ : loopCircle)) ∧
+        (u (g (γ : loopCircle)) = g (β : loopCircle) ∨
+          u (g (γ : loopCircle)) = g (δ : loopCircle)) ∧
+          (u (g (δ : loopCircle)) = g (α : loopCircle) ∨
+            u (g (δ : loopCircle)) = g (γ : loopCircle)) ∧
+            u (g (α : loopCircle)) ≠ u (g (γ : loopCircle)) ∧
+              u (g (β : loopCircle)) ≠ u (g (δ : loopCircle))
+
+namespace IsSheetExchange
+
+variable {E : Type*} {u : E → E} {g : loopCircle → E} {α β γ δ : ℝ}
+
+theorem lt_fst (h : IsSheetExchange u g α β γ δ) : α < β := h.1
+
+theorem lt_snd (h : IsSheetExchange u g α β γ δ) : β < γ := h.2.1
+
+theorem lt_thd (h : IsSheetExchange u g α β γ δ) : γ < δ := h.2.2.1
+
+theorem lt_period (h : IsSheetExchange u g α β γ δ) : δ < α + 1 := h.2.2.2.1
+
+theorem map_fst (h : IsSheetExchange u g α β γ δ) :
+    u (g (α : loopCircle)) = g (β : loopCircle) ∨
+      u (g (α : loopCircle)) = g (δ : loopCircle) := h.2.2.2.2.1
+
+theorem map_snd (h : IsSheetExchange u g α β γ δ) :
+    u (g (β : loopCircle)) = g (α : loopCircle) ∨
+      u (g (β : loopCircle)) = g (γ : loopCircle) := h.2.2.2.2.2.1
+
+theorem map_thd (h : IsSheetExchange u g α β γ δ) :
+    u (g (γ : loopCircle)) = g (β : loopCircle) ∨
+      u (g (γ : loopCircle)) = g (δ : loopCircle) := h.2.2.2.2.2.2.1
+
+theorem map_fth (h : IsSheetExchange u g α β γ δ) :
+    u (g (δ : loopCircle)) = g (α : loopCircle) ∨
+      u (g (δ : loopCircle)) = g (γ : loopCircle) := h.2.2.2.2.2.2.2.1
+
+theorem ne_fst (h : IsSheetExchange u g α β γ δ) :
+    u (g (α : loopCircle)) ≠ u (g (γ : loopCircle)) := h.2.2.2.2.2.2.2.2.1
+
+theorem ne_snd (h : IsSheetExchange u g α β γ δ) :
+    u (g (β : loopCircle)) ≠ u (g (δ : loopCircle)) := h.2.2.2.2.2.2.2.2.2
+
+end IsSheetExchange
+
+namespace SheetExchangeData
+
+theorem isSheetExchange_iff {E : Type*} (d : SheetExchangeData E) :
+    IsSheetExchange d.u d.g d.α d.β d.γ d.δ ↔
+      d.FirstLtSecond ∧ d.SecondLtThird ∧ d.ThirdLtFourth ∧ d.FourthLtFirstAddOne ∧
+        d.FirstMapsToSecondOrFourth ∧ d.SecondMapsToFirstOrThird ∧
+        d.ThirdMapsToSecondOrFourth ∧ d.FourthMapsToFirstOrThird ∧
+        d.FirstImageNeThirdImage ∧ d.SecondImageNeFourthImage :=
+  ⟨fun h => ⟨h.lt_fst, h.lt_snd, h.lt_thd, h.lt_period, h.map_fst, h.map_snd, h.map_thd,
+      h.map_fth, h.ne_fst, h.ne_snd⟩,
+    fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
+      h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩⟩
+
+theorem toIsSheetExchange {E : Type*} (d : SheetExchangeData E) (hlt_fst : d.FirstLtSecond)
+    (hlt_snd : d.SecondLtThird) (hlt_thd : d.ThirdLtFourth)
+    (hlt_period : d.FourthLtFirstAddOne)
+    (hmap_fst : d.FirstMapsToSecondOrFourth) (hmap_snd : d.SecondMapsToFirstOrThird)
+    (hmap_thd : d.ThirdMapsToSecondOrFourth) (hmap_fth : d.FourthMapsToFirstOrThird)
+    (hne_fst : d.FirstImageNeThirdImage) (hne_snd : d.SecondImageNeFourthImage) :
+    IsSheetExchange d.u d.g d.α d.β d.γ d.δ :=
+  ⟨hlt_fst, hlt_snd, hlt_thd, hlt_period, hmap_fst, hmap_snd, hmap_thd, hmap_fth, hne_fst,
+    hne_snd⟩
+
+end SheetExchangeData
 
 variable {E : Type*} [NormedAddCommGroup E]
 

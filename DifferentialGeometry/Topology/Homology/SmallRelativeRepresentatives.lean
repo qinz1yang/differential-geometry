@@ -1,7 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallCycles
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
+
+public section
 
 noncomputable section
 

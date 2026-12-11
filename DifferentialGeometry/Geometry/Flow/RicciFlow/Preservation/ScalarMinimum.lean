@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Analysis.Parabolic.Operator
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E]
@@ -22,15 +26,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [T2Space M] [CompactSpace M]
 
 theorem scalar_lower_bound_of_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b c : ℝ}
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b c : ℝ}
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (hinit : ∀ x : M, c ≤ S.scalar a x) :
     ∀ t ∈ Icc a b, ∀ x : M, c ≤ S.scalar t x := by
   let S' := S.timeShift a
-  have hS' : IsSolutionOn S' := isSolutionOn_timeShift hS a
+  have hS' : IsSolutionOn S' (D.timeShift a) := isSolutionOn_timeShift hS a
   let T := b - a
-  let G := flowG S'
+  let G := DifferentialGeometry.Geometry.Metric.Family.flowG S'
   have hslab' : Icc 0 T ⊆ (D.timeShift a).carrier := by
     intro t ht
     exact hslab ⟨by dsimp [T] at ht; linarith [ht.1],
@@ -46,7 +50,7 @@ theorem scalar_lower_bound_of_compact
     simpa [w, S'] using sub_nonneg.mpr (hinit x)
   have htime (t : ℝ) (ht : t ∈ Ioo 0 T) (x : M) :
       DifferentiableWithinAt ℝ (fun s => S'.scalar s x) (Icc 0 T) t :=
-    scalarTimeOfSolution S' hS' (K := Icc 0 T) ⟨ht.1.le, ht.2.le⟩ hslab' x
+    hS'.scalarTime (K := Icc 0 T) ⟨ht.1.le, ht.2.le⟩ hslab' x
   have hspace (t : ℝ) (x : M) :
       MDifferentiableAt I 𝓘(ℝ, ℝ) (S'.scalar t) x :=
     (scalarSmoothOfSolution S' t).mdifferentiableAt (by simp)
@@ -56,8 +60,8 @@ theorem scalar_lower_bound_of_compact
     have huniq := (uniqueDiffOn_Icc hT) t ⟨ht.1.le, ht.2.le⟩
     have hevolution := scalar_curvature_evolution S' hS' ⟨t, hregular' ht⟩ x
     have hd : derivWithin (fun r => S'.scalar r x) (Icc 0 T) t =
-        laplacianAt G t (S'.scalar t) x +
-          2 * normSq0S (S'.family.metric t) x 2 (S'.ricci t x) :=
+        Family.laplacianAt G t (S'.scalar t) x +
+          2 * normSq0S (S'.metric t) x 2 (S'.ricci t x) :=
       (hevolution.mono hslab').derivWithin huniq
     have hw := parabolic_sub_time_curve_identity G T (fun _ _ => 0)
       S'.scalar (fun _ => c) t (hspace t) x (htime t ht x)
@@ -67,10 +71,10 @@ theorem scalar_lower_bound_of_compact
     have hconst : derivWithin (fun _ : ℝ => c) (Icc 0 T) t = 0 :=
       (hasDerivWithinAt_const (x := t) (s := Icc 0 T) (c := c)).derivWithin huniq
     rw [hw, hconst, sub_zero, parabolicOperatorWithDrift_eq, hd,
-      heatOperatorWithDrift_zero_drift]
-    have hn := normSq0S_nonneg (S'.family.metric t) x 2 (S'.ricci t x)
-    change 0 ≤ laplacianAt G t (S'.scalar t) x + 2 * _ -
-      laplacianAt G t (S'.scalar t) x
+      Family.heatOperatorWithDrift_zero_drift]
+    have hn := normSq0S_nonneg (S'.metric t) x 2 (S'.ricci t x)
+    change 0 ≤ Family.laplacianAt G t (S'.scalar t) x + 2 * _ -
+      Family.laplacianAt G t (S'.scalar t) x
     linarith only [hn]
   have hw := strict_barrier_nonnegative_of_positive_time_interior G T (fun _ _ => 0) w
     hwcont hwinit
@@ -84,8 +88,8 @@ theorem scalar_lower_bound_of_compact
   simpa [w, S', sub_nonneg] using hw'
 
 theorem exists_scalar_le_at_earlier_time_of_compact
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) {a b : ℝ} (hab : a ≤ b)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) {a b : ℝ} (hab : a ≤ b)
     (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
     (y : M) :
     ∃ x : M, S.scalar a x ≤ S.scalar b y := by
@@ -94,4 +98,4 @@ theorem exists_scalar_le_at_earlier_time_of_compact
   exact ⟨x, scalar_lower_bound_of_compact S hS hslab hregular
     (fun z => hx (mem_univ z)) b ⟨hab, le_rfl⟩ y⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

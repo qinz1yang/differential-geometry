@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseApproximation
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Relative
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData
 
 open Set Filter
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
@@ -21,14 +26,14 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-theorem MetricConvergenceData.eventually_map_metric_approximation
+theorem eventually_map_metric_approximation
     (C : MetricConvergenceData (I := I) Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)
     (K : Set L.M) (hK : IsCompact K) (p : ℕ)
     {eps : ℝ} (heps : 0 < eps) (heps1 : eps < 1) :
     ∀ᶠ k in atTop, K ⊆ Phi.source k ∧
       ∀ A : Set L.M, A ⊆ interior K →
-        Nonempty (MapMetricApproximationOn (I := I) A eps p
+        Nonempty (ApproximateIsometry.MetricApproximation.MapMetricApproximationOn (I := I) A eps p
           (Phi.map k) L.metric (X.obj (subseq k)).metric) := by
   obtain ⟨k0, hk0⟩ := C.converges K hK p eps heps
   refine eventually_atTop.2 ⟨k0, ?_⟩
@@ -38,7 +43,7 @@ theorem MetricConvergenceData.eventually_map_metric_approximation
   let U := metricSourceOpenSubset (I := I) Phi k
   let _ : SigmaCompactSpace U :=
     metric_source_domain_sigma_compact Phi k (Phi.isSigmaCompact_source k)
-  let G : SmoothRiemannianMetric I U := Diffeomorph.pullbackMetric (I := I)
+  let G : SmoothRiemannianMetric I U := DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
     ((X.obj (subseq k)).metric.restrictOpen (I := I) (metricTargetOpenSubset Phi k))
     (metricSourceTargetDiffeomorph Phi k)
   have hG : ∀ (z : U) (v w : TangentSpace I z),
@@ -50,27 +55,27 @@ theorem MetricConvergenceData.eventually_map_metric_approximation
           (z : L.M) w) := by
     intro z v w
     dsimp only [G]
-    erw [Diffeomorph.pullbackMetric_inner]
+    erw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner]
     change (X.obj (subseq k)).metric.inner _ _ _ = _
     erw [metric_source_target_diffeomorph_mfderiv,
       metric_source_target_diffeomorph_mfderiv]
     rfl
   have hcompact : IsCompact (metricSourceCompactSet (I := I) Phi k K) :=
     metric_source_compact_set_is_compact (I := I) Phi k hK hsource
-  change metricDerivNormSupOn (I := I)
+  change DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNormSupOn (I := I)
     (metricSourceCompactSet (I := I) Phi k K) p G
       (L.metric.restrictOpen U) (L.metric.restrictOpen U) < eps at hsup
   let Acore : Set U := (Subtype.val : U → L.M) ⁻¹' interior K
   have hclose : ∀ a ≤ p, ∀ z ∈ Acore,
-      metricDerivNorm (I := I) a G (L.metric.restrictOpen U)
+      DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G (L.metric.restrictOpen U)
         (L.metric.restrictOpen U) z ≤ eps := by
     intro a ha z hz
     have hzK : z ∈ metricSourceCompactSet (I := I) Phi k K := by
       change (z : L.M) ∈ K
       exact interior_subset (show (z : L.M) ∈ interior K from hz)
-    exact (derivNorm_le_sup (I := I) hcompact ha G
+    exact (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup (I := I) hcompact ha G
       (L.metric.restrictOpen U) (L.metric.restrictOpen U) hzK).trans hsup.le
-  let R : PartialDiffeomorph I I L.M L.M ∞ := PartialDiffeomorph.refl L.M
+  let R : PartialDiffeomorph I I L.M L.M ∞ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.refl L.M
   have hR : (U : Set L.M) ⊆ R.source := fun _ _ => mem_univ _
   have hRmetric (z : U) (v w : TangentSpace I z) :
       (L.metric.restrictOpen U).inner z v w = L.metric.inner (R z)
@@ -88,9 +93,9 @@ theorem MetricConvergenceData.eventually_map_metric_approximation
   have hcapture : A ⊆ (fun z : U => (R : L.M → L.M) z) '' Acore := by
     intro x hx
     exact ⟨⟨x, hsource (interior_subset (hA hx))⟩, hA hx, rfl⟩
-  exact exists_relative_map_metric_approximation_of_pullback_bound R
+  exact ApproximateIsometry.MetricApproximation.exists_relative_map_metric_approximation_of_pullback_bound R
     (Phi.partialDiffeomorph k) U hR (fun _ hx => hx)
     L.metric (X.obj (subseq k)).metric (L.metric.restrictOpen U) G hRmetric hG
     hK hA hsrc hcapture heps heps1 hclose
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricConvergenceData

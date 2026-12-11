@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.BallPrism
-import DifferentialGeometry.Topology.ClosedCover
+module
+
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedCover
+public import DifferentialGeometry.Topology.Homotopy.BallPrism
+
+public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Algebra.Group.IndexBound
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.MetricSpace.IsometricSMul
+module
+
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import DifferentialGeometry.Topology.Algebra.Group.IndexBound
+
+public section
 
 namespace MulAction
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
-import Mathlib.Analysis.Calculus.FDeriv.WithLp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+
+@[expose] public section
 
 noncomputable section
 
@@ -92,7 +95,6 @@ theorem weakGradientColumn_componentAffineVariationWitness
   simpa only [weakGradientColumn, PiLp.toLp_apply, PiLp.add_apply, PiLp.smul_apply,
     smul_eq_mul] using componentAffineVariationWitness_weakGrad hΩ hu hφ hφs t i x j
 
-
 end DeGiorgi
 
 end
@@ -100,7 +102,6 @@ end
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Analysis.Sobolev
 open scoped Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean

@@ -1,54 +1,23 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model.Defs
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
+public import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.TotalArea
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+
+@[expose] public section
 
 noncomputable section
 
 open Filter MeasureTheory Set
-open scoped ENNReal Topology
+open scoped ENNReal Topology _root_.Manifold
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Model
 
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-
-def euclideanUnitBallVolume (n : ℕ) : ℝ :=
-  Real.sqrt Real.pi ^ n / Real.Gamma ((n : ℝ) / 2 + 1)
-
-def modelRadius (K t : ℝ) : ℝ :=
-  if 0 < K then Real.sin (Real.sqrt K * t) / Real.sqrt K
-  else if K = 0 then t
-  else Real.sinh (Real.sqrt (-K) * t) / Real.sqrt (-K)
-
-def modelRadiusDeriv (K t : ℝ) : ℝ :=
-  if 0 < K then Real.cos (Real.sqrt K * t)
-  else if K = 0 then 1
-  else Real.cosh (Real.sqrt (-K) * t)
-
-
-def modelDensity (K : ℝ) (d : ℕ) (t : ℝ) : ℝ :=
-  modelRadius K t ^ d
-
-def modelRadialVolume (K : ℝ) (d : ℕ) (r : ℝ) : ℝ :=
-  ∫ t in (0 : ℝ)..r, modelDensity K d t
-
-
-def modelDensityDeriv (K : ℝ) (d : ℕ) (t : ℝ) : ℝ :=
-  (d : ℝ) * modelRadius K t ^ (d - 1) * modelRadiusDeriv K t
-
-
-def modelMeanCurv (K : ℝ) (d : ℕ) (t : ℝ) : ℝ :=
-  (d : ℝ) * modelRadiusDeriv K t / modelRadius K t
-
-def modelArea (K : ℝ) (n : ℕ) (t : ℝ) : ℝ :=
-  (n : ℝ) * euclideanUnitBallVolume n * modelRadius K t ^ (n - 1)
-
-def modelVolume (K : ℝ) (n : ℕ) (r : ℝ) : ℝ :=
-  ∫ t in (0 : ℝ)..r, modelArea K n t
-
-def modelRadiusAdmissible (K r : ℝ) : Prop :=
-  0 < r ∧ (0 < K → r < Real.pi / Real.sqrt K)
-
-def modelVolumeAdmissible (K r : ℝ) : Prop :=
-  0 ≤ r ∧ (0 < K → r ≤ Real.pi / Real.sqrt K)
-
+open DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem euclideanUnitBallVolume_pos (n : ℕ) : 0 < euclideanUnitBallVolume n := by
   unfold euclideanUnitBallVolume
@@ -64,10 +33,8 @@ theorem euclidean_volume_unitBall (n : ℕ) (hn : 1 ≤ n) :
   change (ENNReal.ofReal (euclideanUnitBallVolume n)).toReal = euclideanUnitBallVolume n
   rw [ENNReal.toReal_ofReal (euclideanUnitBallVolume_pos n).le]
 
-
 @[simp] theorem modelRadius_zero (t : ℝ) : modelRadius 0 t = t := by
   simp [modelRadius]
-
 
 @[simp] theorem modelRadius_at_zero (K : ℝ) : modelRadius K 0 = 0 := by
   by_cases hK : 0 < K
@@ -93,7 +60,6 @@ theorem modelRadius_eq_hypSn_of_nonpos (K t : ℝ) (hK : K ≤ 0) :
   have hsqrt : Real.sqrt (-K) ^ 2 = -K := Real.sq_sqrt (neg_nonneg.mpr hK)
   rw [← modelRadius_neg_sq (Real.sqrt (-K)) t (Real.sqrt_nonneg (-K))]
   rw [hsqrt, neg_neg]
-
 
 theorem hasDerivAt_modelRadius (K t : ℝ) :
     HasDerivAt (modelRadius K) (modelRadiusDeriv K t) t := by
@@ -150,7 +116,6 @@ theorem hasDerivAt_modelRadiusDeriv (K t : ℝ) :
         rw [Real.sq_sqrt hneg.le]
         simp
 
-
 @[simp] theorem modelRadiusDeriv_at_zero (K : ℝ) : modelRadiusDeriv K 0 = 1 := by
   by_cases hK : 0 < K
   · simp [modelRadiusDeriv, hK]
@@ -158,21 +123,17 @@ theorem hasDerivAt_modelRadiusDeriv (K t : ℝ) :
     · simp [modelRadiusDeriv, hK0]
     · simp [modelRadiusDeriv, hK0]
 
-
 theorem modelRadius_ode (K t : ℝ) :
     deriv (modelRadiusDeriv K) t + K * modelRadius K t = 0 := by
   rw [(hasDerivAt_modelRadiusDeriv K t).deriv]
   ring
 
-
 theorem modelRadius_continuous (K : ℝ) : Continuous (modelRadius K) :=
   continuous_iff_continuousAt.mpr fun t => (hasDerivAt_modelRadius K t).continuousAt
-
 
 theorem modelRadiusDeriv_continuous (K : ℝ) : Continuous (modelRadiusDeriv K) :=
   continuous_iff_continuousAt.mpr fun t =>
     (hasDerivAt_modelRadiusDeriv K t).continuousAt
-
 
 theorem modelRadius_energy (K t : ℝ) :
     modelRadiusDeriv K t ^ 2 + K * modelRadius K t ^ 2 = 1 := by
@@ -231,6 +192,16 @@ theorem modelRadius_nonneg {K t : ℝ} (ht : 0 ≤ t)
       exact div_nonneg
         (Real.sinh_nonneg_iff.2 (mul_nonneg hqpos.le ht)) hqpos.le
 
+theorem le_modelRadius_of_nonpos {K t : ℝ} (hK : K ≤ 0) (ht : 0 ≤ t) :
+    t ≤ modelRadius K t := by
+  rw [modelRadius_eq_hypSn_of_nonpos K t hK]
+  by_cases hq : Real.sqrt (-K) = 0
+  · simp [hyperbolicSn, hq]
+  · have hqpos : 0 < Real.sqrt (-K) :=
+      lt_of_le_of_ne (Real.sqrt_nonneg (-K)) (Ne.symm hq)
+    rw [hyperbolicSn, ite_eq_right hq, le_div_iff₀ hqpos]
+    simpa only [mul_comm] using
+      (Real.self_le_sinh_iff.mpr (mul_nonneg hqpos.le ht))
 
 theorem eventually_modelRadiusAdmissible (K : ℝ) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), modelRadiusAdmissible K t := by
@@ -244,7 +215,6 @@ theorem eventually_modelRadiusAdmissible (K : ℝ) :
   · filter_upwards [self_mem_nhdsWithin] with t ht
     exact ⟨ht, fun hK' => (hK hK').elim⟩
 
-
 theorem modelRadiusRatio_tendsto (K : ℝ) :
     Tendsto (fun t => modelRadius K t / t) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
   have h := (hasDerivAt_modelRadius K 0).tendsto_slope_zero_right
@@ -252,7 +222,6 @@ theorem modelRadiusRatio_tendsto (K : ℝ) :
   · funext t
     simp [div_eq_inv_mul, smul_eq_mul]
   · simp
-
 
 theorem modelLog_tendsto (K : ℝ) :
     Tendsto (fun t => modelRadiusDeriv K t / modelRadius K t)
@@ -275,23 +244,19 @@ theorem modelLog_tendsto (K : ℝ) :
   convert hsn.inv_tendsto_nhdsGT_zero.atTop_mul_pos zero_lt_one hsd using 1
   simp only [Pi.inv_apply, inv_mul_eq_div]
 
-
 theorem hasDerivAt_modelDensity (K : ℝ) (d : ℕ) (t : ℝ) :
     HasDerivAt (modelDensity K d) (modelDensityDeriv K d t) t := by
   change HasDerivAt (modelRadius K ^ d)
     ((d : ℝ) * modelRadius K t ^ (d - 1) * modelRadiusDeriv K t) t
   exact (hasDerivAt_modelRadius K t).pow d
 
-
 theorem modelDensity_pos {K t : ℝ} {d : ℕ} (ht : modelRadiusAdmissible K t) :
     0 < modelDensity K d t :=
   pow_pos (modelRadius_pos ht) d
 
-
 theorem modelDensity_continuous (K : ℝ) (d : ℕ) :
     Continuous (modelDensity K d) := by
   exact (modelRadius_continuous K).pow d
-
 
 theorem modelRadialVolume_continuous (K : ℝ) (d : ℕ) :
     Continuous (modelRadialVolume K d) := by
@@ -359,7 +324,6 @@ theorem modelRadial_lintegral (K : ℝ) (d : ℕ) {R : ℝ} (hR : 0 < R)
   · filter_upwards [] with r
     exact ENNReal.ofReal_lt_top
 
-
 theorem modelDensityDeriv_eq_mean {K t : ℝ} {d : ℕ}
     (ht : modelRadiusAdmissible K t) :
     modelDensityDeriv K d t = modelMeanCurv K d t * modelDensity K d t := by
@@ -370,7 +334,6 @@ theorem modelDensityDeriv_eq_mean {K t : ℝ} {d : ℕ}
       simp only [modelDensityDeriv, modelMeanCurv, modelDensity, Nat.cast_succ,
         Nat.succ_sub_one, pow_succ]
       field_simp
-
 
 theorem hasDerivAt_modelMeanCurv {K t : ℝ} {d : ℕ}
     (ht : modelRadiusAdmissible K t) (hd : 0 < d) :
@@ -384,7 +347,6 @@ theorem hasDerivAt_modelMeanCurv {K t : ℝ} {d : ℕ}
   have henergy := modelRadius_energy K t
   simp only [modelMeanCurv]
   field_simp
-
 
 theorem hasDerivAt_modelLog {K t : ℝ} (ht : modelRadiusAdmissible K t) :
     HasDerivAt (fun x => modelRadiusDeriv K x / modelRadius K x)
@@ -411,17 +373,16 @@ theorem modelArea_neg_sq (q : ℝ) (n : ℕ) (t : ℝ) (hq : 0 ≤ q) :
 
 theorem modelVolume_neg_sq (q : ℝ) (n : ℕ) (r : ℝ) (hq : 0 ≤ q) :
     modelVolume (-(q ^ 2)) n r =
-      (n : ℝ) * euclideanUnitBallVolume n * hyperbolicRadialVolume q (n - 1) r := by
-  rw [modelVolume, hyperbolicRadialVolume]
+      (n : ℝ) * euclideanUnitBallVolume n * Bishop.hyperbolicRadialVolume q (n - 1) r := by
+  rw [modelVolume, Bishop.hyperbolicRadialVolume]
   simp_rw [modelArea, modelRadius_neg_sq q _ hq, hyperbolicDensity]
   rw [intervalIntegral.integral_const_mul]
-
 
 theorem modelVolume_eq_hypRadVol_of_nonpos (K : ℝ) (n : ℕ) (r : ℝ)
     (hK : K ≤ 0) :
     modelVolume K n r =
       (n : ℝ) * euclideanUnitBallVolume n *
-        hyperbolicRadialVolume (Real.sqrt (-K)) (n - 1) r := by
+        Bishop.hyperbolicRadialVolume (Real.sqrt (-K)) (n - 1) r := by
   have hsqrt : Real.sqrt (-K) ^ 2 = -K := Real.sq_sqrt (neg_nonneg.mpr hK)
   rw [← modelVolume_neg_sq (Real.sqrt (-K)) n r (Real.sqrt_nonneg (-K))]
   rw [hsqrt, neg_neg]
@@ -430,13 +391,12 @@ theorem modelVolume_zero (n : ℕ) (r : ℝ) (hn : 1 ≤ n) :
     modelVolume 0 n r = euclideanUnitBallVolume n * r ^ n := by
   have hbridge := modelVolume_neg_sq 0 n r (le_refl 0)
   norm_num only [zero_pow (by norm_num : (2 : ℕ) ≠ 0), neg_zero] at hbridge
-  rw [hbridge, hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn]
+  rw [hbridge, Bishop.hyperbolicRadialVolume_zero, Nat.sub_add_cancel hn]
   have hn0 : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
   have hcast : ((n - 1 : ℕ) : ℝ) + 1 = (n : ℝ) := by
     exact_mod_cast Nat.sub_add_cancel hn
   rw [hcast]
   field_simp
-
 
 theorem euclideanSphereArea_eq (n : ℕ) (hn : 1 ≤ n) :
     (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere Set.univ =
@@ -454,19 +414,19 @@ theorem euclideanSphereArea_eq (n : ℕ) (hn : 1 ≤ n) :
 theorem ofReal_modelVolume_neg_sq (q r : ℝ) (n : ℕ) (hn : 1 ≤ n) (hq : 0 ≤ q) :
     ENNReal.ofReal (modelVolume (-(q ^ 2)) n r) =
       (volume : Measure (EuclideanSpace ℝ (Fin n))).toSphere Set.univ *
-        ENNReal.ofReal (hyperbolicRadialVolume q (n - 1) r) := by
+        ENNReal.ofReal (Bishop.hyperbolicRadialVolume q (n - 1) r) := by
   rw [modelVolume_neg_sq q n r hq, euclideanSphereArea_eq n hn]
   rw [ENNReal.ofReal_mul]
   exact mul_nonneg (Nat.cast_nonneg n) (euclideanUnitBallVolume_pos n).le
 
 theorem hyperbolicRadialVolume_scale (q c R : ℝ) (d : ℕ) (hc : 0 < c) :
-    hyperbolicRadialVolume (q / c) d (c * R) = c ^ (d + 1) * hyperbolicRadialVolume q d R := by
+    Bishop.hyperbolicRadialVolume (q / c) d (c * R) = c ^ (d + 1) * Bishop.hyperbolicRadialVolume q d R := by
   have hc0 : c ≠ 0 := hc.ne'
   have hqc : q / c * c = q := div_mul_cancel₀ q hc0
   calc
-    hyperbolicRadialVolume (q / c) d (c * R) =
+    Bishop.hyperbolicRadialVolume (q / c) d (c * R) =
         c * ∫ t in (0 : ℝ)..R, hyperbolicDensity (q / c) d (c * t) := by
-      rw [hyperbolicRadialVolume]
+      rw [Bishop.hyperbolicRadialVolume]
       symm
       simpa only [smul_eq_mul, mul_zero] using
         (intervalIntegral.smul_integral_comp_mul_left
@@ -474,11 +434,10 @@ theorem hyperbolicRadialVolume_scale (q c R : ℝ) (d : ℕ) (hc : 0 < c) :
     _ = c * ∫ t in (0 : ℝ)..R, c ^ d * hyperbolicDensity q d t := by
       congr 2
       funext t
-      rw [← hyperbolicDens_scale (q / c) c d t hc0, hqc]
-    _ = c ^ (d + 1) * hyperbolicRadialVolume q d R := by
-      rw [intervalIntegral.integral_const_mul, hyperbolicRadialVolume, pow_succ]
+      rw [← Bishop.hyperbolicDens_scale (q / c) c d t hc0, hqc]
+    _ = c ^ (d + 1) * Bishop.hyperbolicRadialVolume q d R := by
+      rw [intervalIntegral.integral_const_mul, Bishop.hyperbolicRadialVolume, pow_succ]
       ring
-
 
 theorem modelVolume_neg_sq_scale (q c R : ℝ) (n : ℕ)
     (hq : 0 ≤ q) (hc : 0 < c) (hn : 1 ≤ n) :
@@ -488,7 +447,6 @@ theorem modelVolume_neg_sq_scale (q c R : ℝ) (n : ℕ)
     modelVolume_neg_sq q n R hq, hyperbolicRadialVolume_scale q c R (n - 1) hc]
   rw [Nat.sub_add_cancel hn]
   ring
-
 
 theorem modelArea_continuous (K : ℝ) (n : ℕ) : Continuous (modelArea K n) := by
   change Continuous (fun t : ℝ =>
@@ -504,16 +462,13 @@ theorem modelVolume_eq_sphereFactor_mul_radialVolume
   simp only [modelVolume, modelArea, modelRadialVolume, modelDensity,
     intervalIntegral.integral_const_mul]
 
-
 theorem modelVolume_continuous (K : ℝ) (n : ℕ) : Continuous (modelVolume K n) := by
   change Continuous (fun r : ℝ => ∫ t in (0 : ℝ)..r, modelArea K n t)
   exact intervalIntegral.continuous_primitive
     (fun a b => (modelArea_continuous K n).intervalIntegrable a b) (0 : ℝ)
 
-
 @[simp] theorem modelVolume_at_zero (K : ℝ) (n : ℕ) : modelVolume K n 0 = 0 := by
   simp [modelVolume]
-
 
 theorem modelArea_pos {K t : ℝ} {n : ℕ} (hn : 1 ≤ n)
     (ht : modelRadiusAdmissible K t) : 0 < modelArea K n t := by
@@ -550,4 +505,125 @@ theorem modelVolume_one_two_pi : modelVolume 1 2 Real.pi = 4 * Real.pi := by
   rw [hrad]
   ring
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+theorem modelVolume_mono_of_nonpos {K : ℝ} (hK : K ≤ 0) {r t : ℝ}
+    (hr : 0 ≤ r) (hrt : r ≤ t) (n : ℕ) :
+    modelVolume K n r ≤ modelVolume K n t := by
+  unfold modelVolume
+  apply intervalIntegral.integral_mono_interval le_rfl hr hrt
+  · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioc] with x hx
+    unfold modelArea
+    exact mul_nonneg
+      (mul_nonneg (Nat.cast_nonneg _) (euclideanUnitBallVolume_pos n).le)
+      (pow_nonneg (le_trans hx.1.le
+        (le_modelRadius_of_nonpos (K := K) (t := x) hK hx.1.le)) _)
+  · exact (modelArea_continuous K n).intervalIntegrable _ _
+
+theorem euclideanUnitBallVolume_mul_pow_le_modelVolume_of_nonpos
+    {K r : ℝ} {n : ℕ} (hn : 1 ≤ n) (hK : K ≤ 0) (hr : 0 ≤ r) :
+    euclideanUnitBallVolume n * r ^ n ≤ modelVolume K n r := by
+  rw [← modelVolume_zero n r hn]
+  rw [modelVolume, modelVolume]
+  apply intervalIntegral.integral_mono_on hr
+  · exact (modelArea_continuous 0 n).intervalIntegrable 0 r
+  · exact (modelArea_continuous K n).intervalIntegrable 0 r
+  · intro t ht
+    unfold modelArea
+    rw [modelRadius_zero]
+    exact mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ ht.1
+      (le_modelRadius_of_nonpos (K := K) (t := t) hK ht.1) (n - 1))
+      (mul_nonneg (Nat.cast_nonneg n) (euclideanUnitBallVolume_pos n).le)
+
+theorem euclideanUnitBallVolume_mul_pow_le_modelVolume_neg_sq
+    {n : ℕ} (hn : 0 < n) {q R : ℝ} (hR : 0 ≤ R) :
+    euclideanUnitBallVolume n * R ^ n ≤ modelVolume (-(q ^ 2)) n R :=
+  euclideanUnitBallVolume_mul_pow_le_modelVolume_of_nonpos
+    (Nat.succ_le_of_lt hn) (neg_nonpos.mpr (sq_nonneg q)) hR
+
+
+section RoundProjectivePlaneVolume
+
+open scoped EuclideanSpace
+
+local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+
+local instance volumeMeasurableS2 : MeasurableSpace S2 := borel S2
+private local instance volumeBorelS2 : BorelSpace S2 := ⟨rfl⟩
+local instance volumeMeasurableRP : MeasurableSpace RealProjectivePlane :=
+  borel RealProjectivePlane
+private local instance volumeBorelRP : BorelSpace RealProjectivePlane := ⟨rfl⟩
+
+private theorem encard_realProjectivePlaneQuotientMap_fiber (y : RealProjectivePlane) :
+    {x : S2 | realProjectivePlaneQuotientMap x = y}.encard = (2 : ℕ∞) := by
+  classical
+  revert y
+  refine Quotient.ind (motive := fun y : RealProjectivePlane =>
+    {x : S2 | realProjectivePlaneQuotientMap x = y}.encard = (2 : ℕ∞)) fun x₀ => ?_
+  have hfix : x₀ ≠ realProjectivePlaneAntipodalHomeomorph x₀ :=
+    fun h => realProjectivePlaneAntipodalHomeomorph_fixed_point_free x₀ h.symm
+  have hset : {x : S2 | realProjectivePlaneQuotientMap x =
+      realProjectivePlaneQuotientMap x₀} =
+      {x₀, realProjectivePlaneAntipodalHomeomorph x₀} := by
+    ext x
+    rw [Set.mem_ofPred_eq, realProjectivePlaneQuotientMap_eq_iff]
+    constructor
+    · rintro (h | h)
+      · exact Or.inl h
+      · refine Or.inr (Subtype.ext ?_)
+        rw [realProjectivePlaneAntipodalHomeomorph_coe]
+        exact h
+    · rintro (h | h)
+      · exact Or.inl h
+      · refine Or.inr ?_
+        rw [h, realProjectivePlaneAntipodalHomeomorph_coe]
+  change {x : S2 | realProjectivePlaneQuotientMap x =
+    realProjectivePlaneQuotientMap x₀}.encard = (2 : ℕ∞)
+  rw [hset, Set.encard_insert_of_notMem (by simpa using hfix), Set.encard_singleton]
+  norm_num
+
+theorem riemannianVolumeMeasure_roundProjectiveMetric_univ_eq :
+    riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
+      (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ =
+      ENNReal.ofReal (2 * Real.pi) := by
+  have hmap : Measure.map realProjectivePlaneQuotientMap
+        (riemannianVolumeMeasure (I := 𝓡 2) (M := S2)
+          (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))) =
+      (2 : ENNReal) • riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
+        (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) :=
+    riemannianVolumeMeasure_map_eq_natCast_smul_of_localPullMetric
+      (I := 𝓡 2) (M := S2) (N := RealProjectivePlane)
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+      (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+      (realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
+      (localPullMetric_roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) 2
+      encard_realProjectivePlaneQuotientMap_fiber
+  have hqmeas : Measurable realProjectivePlaneQuotientMap :=
+    (realProjectiveSpaceQuotientMap_isLocalDiffeomorph (E := EuclideanSpace ℝ (Fin 3))
+      (n := 2)).contMDiff.continuous.measurable
+  have hmapuniv : Measure.map realProjectivePlaneQuotientMap
+        (riemannianVolumeMeasure (I := 𝓡 2) (M := S2)
+          (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))) Set.univ =
+      riemannianVolumeMeasure (I := 𝓡 2) (M := S2)
+        (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ := by
+    rw [Measure.map_apply (f := realProjectivePlaneQuotientMap) hqmeas MeasurableSet.univ,
+      Set.preimage_univ]
+  have h := congrArg (fun m : Measure RealProjectivePlane => m Set.univ) hmap
+  rw [smul_apply, smul_eq_mul, hmapuniv,
+    riemannianVolumeMeasure_roundMetric_sphere_univ_eq] at h
+  have hnum : ENNReal.ofReal (4 * Real.pi) =
+      (2 : ENNReal) * ENNReal.ofReal (2 * Real.pi) := by
+    rw [show (2 : ENNReal) = ENNReal.ofReal (2 : ℝ) by norm_num,
+      ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
+    congr 1
+    ring
+  rw [hnum] at h
+  rw [mul_comm (2 : ENNReal) (ENNReal.ofReal (2 * Real.pi)),
+    mul_comm (2 : ENNReal)
+      (riemannianVolumeMeasure (I := 𝓡 2) (M := RealProjectivePlane)
+        (roundProjectiveMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) Set.univ)] at h
+  exact ((ENNReal.mul_left_inj (by norm_num : (2 : ENNReal) ≠ 0)
+    (by norm_num : (2 : ENNReal) ≠ ⊤)).mp h).symm
+
+end RoundProjectivePlaneVolume
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Model

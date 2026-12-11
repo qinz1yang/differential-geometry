@@ -1,6 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ZeroAugmentation
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapHomology
+
+@[expose] public section
 
 noncomputable section
 

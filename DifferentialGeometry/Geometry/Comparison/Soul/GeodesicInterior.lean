@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-open Bundle Filter Manifold Set
+open Bundle Filter Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -17,8 +20,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -27,7 +30,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 theorem intrinsicGeodesic_mem_maxSliceLocus_Ioc
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C)
+    {C : Set M} (hC : SoulConvexCore.IsTotallyConvex (I := I) g C)
     {p : M} (v : TangentSpace I p) {a b : ℝ} (hab : a ≤ b)
     (hmap : MapsTo (intrinsicGeodesic (I := I) g hEnorm p v) (Icc a b) C)
     (hb : intrinsicGeodesic (I := I) g hEnorm p v b ∈ maxSliceLocus I C) :
@@ -56,7 +59,7 @@ theorem intrinsicGeodesic_mem_maxSliceLocus_Ioc
     have hrs : r s = (s : ℝ) := by dsimp only [r]; ring
     have hrmem : ∀ᶠ u in 𝓝 s, r u ∈ Ioo a b :=
       hr.continuousAt (isOpen_Ioo.mem_nhds (by rwa [hrs]))
-    let B := standardDiagonalInverseBranch (I := I) g hEnorm (γ s)
+    let B := Exponential.DiagonalExponential.standardDiagonalInverseBranch (I := I) g hEnorm (γ s)
     let pair : Ioc a b → M × M := fun u => (γ u, γ (r u))
     have hpairlim : Tendsto pair (𝓝 s) (𝓝 (γ s, γ s)) := by
       have hc : Continuous pair := (hγ.comp continuous_subtype_val).prodMk (hγ.comp hr)
@@ -88,7 +91,7 @@ theorem intrinsicGeodesic_mem_maxSliceLocus_Ioc
 
 theorem isInnerDirection_of_intrinsicGeodesic_endpoint
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ C)
+    {C : Set M} (hC : SoulConvexCore.IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ C)
     {v : TangentSpace I p} {l : ℝ} (hl : 0 < l)
     (hend : intrinsicGeodesic (I := I) g hEnorm p v l ∈ maxSliceLocus I C) :
     IsInnerDirection (I := I) g hEnorm C p v := by
@@ -101,4 +104,4 @@ theorem isInnerDirection_of_intrinsicGeodesic_endpoint
   filter_upwards [Ioo_mem_nhdsGT hl] with t ht
   exact hprop ⟨ht.1, ht.2.le⟩
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

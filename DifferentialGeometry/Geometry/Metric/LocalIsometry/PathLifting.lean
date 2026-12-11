@@ -1,16 +1,61 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Metric.Completeness
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.LocalIsometry
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -19,8 +64,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace G N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem contMDiffOn_lift {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
     {γ : ℝ → N} {η : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ) J 1 γ s) (hη : ContinuousOn η s)
@@ -41,8 +86,8 @@ private theorem contMDiffOn_lift {f : M → N} (hf : IsLocalDiffeomorph I J ∞ 
     exact (φ.left_inv hr).symm
   exact hbranch.congr_of_eventuallyEq hlocal (hlocal.eq_of_nhdsWithin ht)
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem riemannianEDistOf_lift_le_pathELength
     [IsManifold I ∞ M] [IsManifold J ∞ N]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -76,8 +121,8 @@ private theorem riemannianEDistOf_lift_le_pathELength
   exact (riemannianEDist_le_pathELength hsmooth rfl rfl hab).trans_eq
     (hlength.trans (pathELength_congr hlift))
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_pathELength_bound
     [IsManifold J ∞ N]
     [RiemannianBundle (fun x : N => TangentSpace J x)]
@@ -118,8 +163,8 @@ variable [FiniteDimensional ℝ E]
   [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] [SigmaCompactSpace M] [T2Space N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_tendsto_lift_of_complete
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
@@ -173,9 +218,9 @@ theorem exists_tendsto_lift_of_complete
   apply tendsto_nhds_unique (hf.contMDiff.continuous.tendsto x |>.comp hx)
   exact hγlim.congr' (htail.mono fun t ht => (hlift ht).symm)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.LocalIsometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.LocalIsometry
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -273,7 +318,7 @@ private theorem continuousOn_close_lift
     · exact ite_eq_left htb
   · have hteq : t = b := le_antisymm ht.2 (le_of_not_gt htb)
     subst t
-    rw [← Ico_insert_right hab]
+    rw [← insert_right_Ico hab]
     apply ContinuousWithinAt.insert
     change Tendsto (fun t => if t < b then η t else x) (𝓝[Ico a b] b)
       (𝓝 (if b < b then η b else x))
@@ -285,8 +330,8 @@ private theorem continuousOn_close_lift
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] [SigmaCompactSpace M] [T2Space N]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_contMDiffOn_lift_of_complete
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
@@ -392,4 +437,4 @@ theorem exists_contMDiffOn_lift_of_complete
   intro ζ hζ hζa hζf
   exact eqOn_lifts_of_initial hf hab hζ hη hζf hηf (hζa.trans hηa.symm)
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.LocalIsometry

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Double.EmptyBoundary
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+module
+
+public import DifferentialGeometry.Topology.Double.EmptyBoundary
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+
+public section
 
 set_option autoImplicit false
 noncomputable section

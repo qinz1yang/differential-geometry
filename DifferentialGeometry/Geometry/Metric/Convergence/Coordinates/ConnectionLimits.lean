@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Topology.UniformSpace.UniformApproximation
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Coordinates
 
 open Filter Set
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Topology Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open scoped _root_.Topology Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -52,16 +56,6 @@ private theorem linearMap_eq_sum_basis (L : E →L[ℝ] ℝ) :
     _ = _ := by
       simp [Module.Basis.coord_apply, mul_comm]
 
-private theorem tendsto_on_product_nhds
-    {ι X Y : Type*} [TopologicalSpace X] [UniformSpace Y]
-    {l : Filter ι} {U : Set X} {F : ι → X → Y} {f : X → Y}
-    (hf : TendstoLocallyUniformlyOn F f l U) (hc : ContinuousOn f U)
-    {x : X} (hx : x ∈ U) :
-    Tendsto (fun tx : ι × X => F tx.1 tx.2) (l ×ˢ 𝓝[U] x) (𝓝 (f x)) := by
-  have hbase : Tendsto (fun tx : ι × X => f tx.2) (l ×ˢ 𝓝[U] x) (𝓝 (f x)) :=
-    (hc x hx).tendsto.comp tendsto_snd
-  exact hbase.congr_uniformity (tendstoLocallyUniformlyOn_iff_forall_tendsto.mp hf x hx)
-
 private theorem tendsto_fderiv_chartGram_joint
     {ι : Type*} {l : Filter ι} [NeBot l]
     (g : ι → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
@@ -70,19 +64,19 @@ private theorem tendsto_fderiv_chartGram_joint
     (Γ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → E → ℝ)
     (hgram : ∀ i j, TendstoLocallyUniformlyOn
-      (fun n => chartGramOnE (I := I) (g n) α i j)
-      (chartGramOnE (I := I) g₀ α i j) l U)
+      (fun n => Coordinates.chartGramOnE (I := I) (g n) α i j)
+      (Coordinates.chartGramOnE (I := I) g₀ α i j) l U)
     (hconn : ∀ i j k, TendstoLocallyUniformlyOn
-      (fun n => chartChristoffel (I := I) (g n) α i j k) (Γ i j k) l U) :
+      (fun n => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g n) α i j k) (Γ i j k) l U) :
     ∀ x ∈ U, ∀ i j,
-      Tendsto (fun nx : ι × E => fderiv ℝ (chartGramOnE (I := I) (g nx.1) α i j) nx.2)
+      Tendsto (fun nx : ι × E => fderiv ℝ (Coordinates.chartGramOnE (I := I) (g nx.1) α i j) nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (∑ k : Fin (Module.finrank ℝ E),
-          ((∑ r, Γ k i r x * chartGramOnE (I := I) g₀ α r j x) +
-           (∑ r, Γ k j r x * chartGramOnE (I := I) g₀ α r i x)) •
+          ((∑ r, Γ k i r x * Coordinates.chartGramOnE (I := I) g₀ α r j x) +
+           (∑ r, Γ k j r x * Coordinates.chartGramOnE (I := I) g₀ α r i x)) •
             ((chartModelBasis E).coord k).toContinuousLinearMap)) := by
   classical
   let B := chartModelBasis E
-  let G₀ := fun i j => chartGramOnE (I := I) g₀ α i j
+  let G₀ := fun i j => Coordinates.chartGramOnE (I := I) g₀ α i j
   let D := fun i j x => ∑ k : Fin (Module.finrank ℝ E),
     ((∑ r, Γ k i r x * G₀ r j x) + (∑ r, Γ k j r x * G₀ r i x)) •
       (B.coord k).toContinuousLinearMap
@@ -94,38 +88,45 @@ private theorem tendsto_fderiv_chartGram_joint
       ((chartChristoffel_contDiffOn_interior (I := I) (g n) α i j k).continuousOn).mono hchart
   have hGcont : ∀ i j, ContinuousOn (G₀ i j) U := by
     intro i j
-    exact ((chartGramOnE_contDiffOn (I := I) g₀ α i j).continuousOn).mono
+    exact ((Coordinates.chartGramOnE_contDiffOn (I := I) g₀ α i j).continuousOn).mono
       (hchart.trans interior_subset)
   have hFD : ∀ n x, x ∈ U → ∀ i j,
-      fderiv ℝ (chartGramOnE (I := I) (g n) α i j) x =
+      fderiv ℝ (Coordinates.chartGramOnE (I := I) (g n) α i j) x =
         ∑ k : Fin (Module.finrank ℝ E),
-          ((∑ r, chartChristoffel (I := I) (g n) α k i r x *
-            chartGramOnE (I := I) (g n) α r j x) +
-           (∑ r, chartChristoffel (I := I) (g n) α k j r x *
-            chartGramOnE (I := I) (g n) α r i x)) •
+          ((∑ r, Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g n) α k i r x *
+            Coordinates.chartGramOnE (I := I) (g n) α r j x) +
+           (∑ r, Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g n) α k j r x *
+            Coordinates.chartGramOnE (I := I) (g n) α r i x)) •
             (B.coord k).toContinuousLinearMap := by
     intro n x hx i j
-    rw [linearMap_eq_sum_basis (fderiv ℝ (chartGramOnE (I := I) (g n) α i j) x)]
+    rw [linearMap_eq_sum_basis (fderiv ℝ (Coordinates.chartGramOnE (I := I) (g n) α i j) x)]
     apply Finset.sum_congr rfl
     intro k _
     congr 1
-    exact partialDeriv_chartGramOnE_eq_chartChristoffel_sum (I := I) (g n) α i j k (hchart hx)
+    exact chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) (g n) α i j k (hchart hx)
   have hDprod : ∀ x ∈ U, ∀ i j,
-      Tendsto (fun nx : ι × E => fderiv ℝ (chartGramOnE (I := I) (g nx.1) α i j) nx.2)
+      Tendsto (fun nx : ι × E => fderiv ℝ (Coordinates.chartGramOnE (I := I) (g nx.1) α i j) nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (D i j x)) := by
     intro x hx i j
+    have hprod {F : ι → E → ℝ} {f : E → ℝ}
+        (hf : TendstoLocallyUniformlyOn F f l U) (hc : ContinuousOn f U) :
+        Tendsto (fun tx : ι × E => F tx.1 tx.2) (l ×ˢ 𝓝[U] x) (𝓝 (f x)) := by
+      have hbase : Tendsto (fun tx : ι × E => f tx.2) (l ×ˢ 𝓝[U] x) (𝓝 (f x)) :=
+        (hc x hx).tendsto.comp tendsto_snd
+      exact hbase.congr_uniformity
+        (tendstoLocallyUniformlyOn_iff_forall_tendsto.mp hf x hx)
     have hΓ : ∀ p q r, Tendsto (fun nx : ι × E =>
-        chartChristoffel (I := I) (g nx.1) α p q r nx.2)
+        Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g nx.1) α p q r nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (Γ p q r x)) := by
       intro p q r
       simpa only [hU.nhdsWithin_eq hx] using
-        tendsto_on_product_nhds (hconn p q r) (hΓcont p q r) hx
+        hprod (hconn p q r) (hΓcont p q r)
     have hG : ∀ p q, Tendsto (fun nx : ι × E =>
-        chartGramOnE (I := I) (g nx.1) α p q nx.2)
+        Coordinates.chartGramOnE (I := I) (g nx.1) α p q nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (G₀ p q x)) := by
       intro p q
       simpa only [hU.nhdsWithin_eq hx] using
-        tendsto_on_product_nhds (hgram p q) (hGcont p q) hx
+        hprod (hgram p q) (hGcont p q)
     have hsum := tendsto_finsetSum Finset.univ (fun k _ =>
       ((tendsto_finsetSum Finset.univ (fun r _ => (hΓ k i r).mul (hG r j))).add
         (tendsto_finsetSum Finset.univ (fun r _ => (hΓ k j r).mul (hG r i)))).smul
@@ -143,28 +144,28 @@ private theorem tendsto_fderiv_chartGram
     (Γ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → E → ℝ)
     (hgram : ∀ i j, TendstoLocallyUniformlyOn
-      (fun n => chartGramOnE (I := I) (g n) α i j)
-      (chartGramOnE (I := I) g₀ α i j) l U)
+      (fun n => Coordinates.chartGramOnE (I := I) (g n) α i j)
+      (Coordinates.chartGramOnE (I := I) g₀ α i j) l U)
     (hconn : ∀ i j k, TendstoLocallyUniformlyOn
-      (fun n => chartChristoffel (I := I) (g n) α i j k) (Γ i j k) l U) :
+      (fun n => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g n) α i j k) (Γ i j k) l U) :
     ∀ x ∈ U, ∀ i j,
-      Tendsto (fun n => fderiv ℝ (chartGramOnE (I := I) (g n) α i j) x)
-        l (𝓝 (fderiv ℝ (chartGramOnE (I := I) g₀ α i j) x)) := by
+      Tendsto (fun n => fderiv ℝ (Coordinates.chartGramOnE (I := I) (g n) α i j) x)
+        l (𝓝 (fderiv ℝ (Coordinates.chartGramOnE (I := I) g₀ α i j) x)) := by
   classical
   let B := chartModelBasis E
-  let G₀ := fun i j => chartGramOnE (I := I) g₀ α i j
+  let G₀ := fun i j => Coordinates.chartGramOnE (I := I) g₀ α i j
   let D := fun i j x => ∑ k : Fin (Module.finrank ℝ E),
     ((∑ r, Γ k i r x * G₀ r j x) + (∑ r, Γ k j r x * G₀ r i x)) •
       (B.coord k).toContinuousLinearMap
   have hDprod : ∀ x ∈ U, ∀ i j,
-      Tendsto (fun nx : ι × E => fderiv ℝ (chartGramOnE (I := I) (g nx.1) α i j) nx.2)
+      Tendsto (fun nx : ι × E => fderiv ℝ (Coordinates.chartGramOnE (I := I) (g nx.1) α i j) nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (D i j x)) :=
     tendsto_fderiv_chartGram_joint g g₀ α hU hchart Γ hgram hconn
   intro x hx i j
   exact tendsto_fderiv_of_joint_limit
-    (fun n => chartGramOnE (I := I) (g n) α i j)
-    (chartGramOnE (I := I) g₀ α i j) (D i j) hU
-    (fun n y hy => chartGramOnE_differentiableAt_interior (I := I) (g n) α i j (hchart hy))
+    (fun n => Coordinates.chartGramOnE (I := I) (g n) α i j)
+    (Coordinates.chartGramOnE (I := I) g₀ α i j) (D i j) hU
+    (fun n y hy => Coordinates.chartGramOnE_differentiableAt_interior (I := I) (g n) α i j (hchart hy))
     (fun y hy => (hgram i j).tendsto_at hy)
     (fun y hy => hDprod y hy i j) x hx
 
@@ -176,37 +177,37 @@ theorem chartChristoffel_limit_eq
     (Γ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → E → ℝ)
     (hgram : ∀ i j, TendstoLocallyUniformlyOn
-      (fun n => chartGramOnE (I := I) (g n) α i j)
-      (chartGramOnE (I := I) g₀ α i j) l U)
+      (fun n => Coordinates.chartGramOnE (I := I) (g n) α i j)
+      (Coordinates.chartGramOnE (I := I) g₀ α i j) l U)
     (hconn : ∀ i j k, TendstoLocallyUniformlyOn
-      (fun n => chartChristoffel (I := I) (g n) α i j k) (Γ i j k) l U) :
+      (fun n => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g n) α i j k) (Γ i j k) l U) :
     ∀ x ∈ U, ∀ i j k,
-      Γ i j k x = chartChristoffel (I := I) g₀ α i j k x := by
+      Γ i j k x = Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ α i j k x := by
   classical
   have hDpoint := tendsto_fderiv_chartGram g g₀ α hU hchart Γ hgram hconn
   intro x hx i j k
-  have hGM : Tendsto (fun n => chartGramMatrix (I := I) (g n) α ((extChartAt I α).symm x))
-      l (𝓝 (chartGramMatrix (I := I) g₀ α ((extChartAt I α).symm x))) :=
+  have hGM : Tendsto (fun n => Coordinates.chartGramMatrix (I := I) (g n) α ((extChartAt I α).symm x))
+      l (𝓝 (Coordinates.chartGramMatrix (I := I) g₀ α ((extChartAt I α).symm x))) :=
     tendsto_pi_nhds.mpr fun p => tendsto_pi_nhds.mpr fun q => (hgram p q).tendsto_at hx
-  have hdet : (chartGramMatrix (I := I) g₀ α ((extChartAt I α).symm x)).det ≠ 0 :=
-    (chartGramMatrix_det_pos (I := I) g₀ α
-      (extChartAt_symm_mem_trivializationAt_baseSet α (interior_subset (hchart hx)))).ne'
+  have hdet : (Coordinates.chartGramMatrix (I := I) g₀ α ((extChartAt I α).symm x)).det ≠ 0 :=
+    (Coordinates.chartGramMatrix_det_pos (I := I) g₀ α
+      (Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet α (interior_subset (hchart hx)))).ne'
   have hInv : Tendsto (fun n => chartInvGramMatrix (I := I) (g n) α ((extChartAt I α).symm x))
       l (𝓝 (chartInvGramMatrix (I := I) g₀ α ((extChartAt I α).symm x))) := by
     apply (continuousAt_matrix_inv _ ?_).tendsto.comp hGM
     rw [Ring.inverse_eq_inv']
     exact continuousAt_id.inv₀ hdet
   have hPart : ∀ p q r, Tendsto (fun n => partialDeriv p
-      (chartGramOnE (I := I) (g n) α q r) x) l
-      (𝓝 (partialDeriv p (chartGramOnE (I := I) g₀ α q r) x)) := by
+      (Coordinates.chartGramOnE (I := I) (g n) α q r) x) l
+      (𝓝 (partialDeriv p (Coordinates.chartGramOnE (I := I) g₀ α q r) x)) := by
     intro p q r
     exact ((continuous_id.clm_apply continuous_const).tendsto _).comp (hDpoint x hx q r)
-  have hActual : Tendsto (fun n => chartChristoffel (I := I) (g n) α i j k x)
-      l (𝓝 (chartChristoffel (I := I) g₀ α i j k x)) := by
-    simp only [chartChristoffel_def]
+  have hActual : Tendsto (fun n => Connection.ChartBridge.Christoffel.chartChristoffel (I := I) (g n) α i j k x)
+      l (𝓝 (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g₀ α i j k x)) := by
+    simp only [Connection.ChartBridge.chartChristoffel_def]
     exact tendsto_const_nhds.mul (tendsto_finsetSum Finset.univ (fun r _ =>
       (tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hInv k) r).mul
         (((hPart i r j).add (hPart j r i)).sub (hPart r i j))))
   exact tendsto_nhds_unique ((hconn i j k).tendsto_at hx) hActual
 
-end DifferentialGeometry.Geometry.Connection
+end DifferentialGeometry.Geometry.Metric.Convergence.Coordinates

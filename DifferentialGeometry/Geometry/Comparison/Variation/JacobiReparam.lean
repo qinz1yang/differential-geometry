@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+
+public section
 
 noncomputable section
 
 open Manifold
 open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Jacobi
 
-open CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -27,27 +32,27 @@ theorem IsJacobiAt.comp_affine
   have hDL : (fun s => covDerivAlong (I := I) g δ L s) =
       fun s => c • DJ (c * s + d) := by
     funext s
-    exact covDeriv_comp_affine (I := I) g γ J c d s
+    exact Connection.ParallelTransport.covDeriv_comp_affine (I := I) g γ J c d s
   have hD2 :
       covDerivAlong (I := I) g δ
           (fun s => covDerivAlong (I := I) g δ L s) t =
         (c * c) • covDerivAlong (I := I) g γ DJ (c * t + d) := by
     rw [hDL]
-    rw [covDerivAlong_smul]
-    rw [covDeriv_comp_affine (I := I) g γ DJ c d t, smul_smul]
+    rw [Connection.ParallelTransport.Derivative.covDerivAlong_smul]
+    rw [Connection.ParallelTransport.covDeriv_comp_affine (I := I) g γ DJ c d t, smul_smul]
   have hvel :
-      curveVelocity (I := I) δ t =
-        c • curveVelocity (I := I) γ (c * t + d) := by
-    exact curveVelocity_comp_affine (I := I) γ c d t
+      Connection.ParallelTransport.curveVelocity (I := I) δ t =
+        c • Connection.ParallelTransport.curveVelocity (I := I) γ (c * t + d) := by
+    exact Connection.ParallelTransport.curveVelocity_comp_affine (I := I) γ c d t
       hγ
   change
     covDerivAlong (I := I) g δ
         (fun s => covDerivAlong (I := I) g δ L s) t +
       (DifferentialGeometry.Geometry.Curvature.riemannOp
-          (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
           (δ t))
-        (L t) (curveVelocity (I := I) δ t)
-        (curveVelocity (I := I) δ t) = 0
+        (L t) (Connection.ParallelTransport.curveVelocity (I := I) δ t)
+        (Connection.ParallelTransport.curveVelocity (I := I) δ t) = 0
   rw [hD2, hvel]
   simp only [map_smul, smul_apply, smul_smul]
   rw [← smul_add, hJ, smul_zero]
@@ -60,4 +65,4 @@ theorem IsJacobiAlong.comp_affine
   intro t
   exact (hJ (c * t + d)).comp_affine (hγ (c * t + d))
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Jacobi

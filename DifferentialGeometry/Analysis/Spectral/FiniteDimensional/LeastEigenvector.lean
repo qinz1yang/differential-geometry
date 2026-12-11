@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
-import Mathlib.Analysis.Normed.Module.RCLike.Real
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+
+public section
 
 noncomputable section
 open Set Metric

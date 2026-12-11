@@ -1,93 +1,27 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
+module
 
-/-!
-# The actual host generates the fundamental group after three fillings
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
+public import DifferentialGeometry.Topology.FundamentalGroup.Transfer
 
-A filling solid torus contributes no generators beyond its boundary longitude. Actual leaf
-retractions preserve the source port, and van Kampen eliminates the leaf at each of three
-successive open covers. The middle region retracts onto the original product piece. The result
-is surjectivity of the actual product-to-carrier map on fundamental groups at every host point.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.GraphManifold DifferentialGeometry.Topology.VanKampen
+open Set CategoryTheory DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.VanKampen
+open DifferentialGeometry.Topology.FundamentalGroup
 open scoped Topology ContinuousMap unitInterval
 universe u v
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock
 
 section Cover
 variable {X : Type u} [TopologicalSpace X]
 
-private theorem pushout_right_surjective {H : Type v} [Group H] {M : Bool → Type v}
-    [∀ i, Group (M i)] (φ : ∀ i, H →* M i) (hφ : Function.Surjective (φ false)) :
-    Function.Surjective (Monoid.PushoutI.of (φ := φ) true) := by
-  intro w
-  induction w using Monoid.PushoutI.induction_on with
-  | of i a =>
-    cases i
-    · obtain ⟨c, rfl⟩ := hφ a
-      exact ⟨φ true c, by rw [Monoid.PushoutI.of_apply_eq_base,
-        Monoid.PushoutI.of_apply_eq_base]⟩
-    · exact ⟨a, rfl⟩
-  | base c => exact ⟨φ true c, Monoid.PushoutI.of_apply_eq_base φ true c⟩
-  | mul a b ha hb =>
-    obtain ⟨a', rfl⟩ := ha
-    obtain ⟨b', rfl⟩ := hb
-    exact ⟨a' * b', map_mul _ _ _⟩
-
-set_option backward.isDefEq.respectTransparency false in
-theorem surjective_map_transfer {Y : Type v} [TopologicalSpace Y] (f : C(X, Y))
-    {x y : X} (β : Path x y) (hs : Function.Surjective (FundamentalGroup.map f x)) :
-    Function.Surjective (FundamentalGroup.map f y) := by
-  intro g
-  obtain ⟨a, ha⟩ := hs (fundamentalGroupChangeBasepoint (β.map f.continuous) g)
-  refine ⟨(fundamentalGroupChangeBasepoint β).symm a, ?_⟩
-  apply (fundamentalGroupChangeBasepoint (β.map f.continuous)).injective
-  rw [← changeBasepoint_map, MulEquiv.apply_symm_apply]
-  exact ha
-
-set_option backward.isDefEq.respectTransparency false in
-theorem surjective_right_of_openCover (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = univ) (x : ↑(U ∩ V))
-    [PathConnectedSpace U] [PathConnectedSpace V] [PathConnectedSpace ↑(U ∩ V)]
-    (hleft : Function.Surjective (FundamentalGroup.map (interToLeft U V) x)) :
-    Function.Surjective (FundamentalGroup.map (subsetToAmbient V) (interToRight U V x)) := by
-  let e := fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-  let φ := fundamentalGroupAmalgamation U V x.1 x.2
-  have hφ : Function.Surjective (φ false) := by
-    change Function.Surjective (FundamentalGroup.mapOfEq (interToLeft U V) rfl)
-    rwa [mapOfEq_rfl']
-  have hs := pushout_right_surjective φ hφ
-  intro g
-  obtain ⟨w, rfl⟩ := e.surjective g
-  obtain ⟨b, rfl⟩ := hs w
-  refine ⟨b, ?_⟩
-  have h := DFunLike.congr_fun
-    (fundamentalGroupEquivAmalgamatedProduct_comp_right U V hU hV hcover x.1 x.2) b
-  change e (Monoid.PushoutI.of (φ := φ) true b) =
-    FundamentalGroup.mapOfEq (subsetToAmbient V) rfl b at h
-  rw [mapOfEq_rfl'] at h
-  exact h.symm
-
-set_option backward.isDefEq.respectTransparency false in
-theorem surjective_right_of_openCover_map (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
-    (hcover : U ∪ V = univ) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace ↑(U ∩ V)] (g : C(Torus, ↑(U ∩ V))) (t : Torus)
-    (hg : Function.Surjective (FundamentalGroup.map ((interToLeft U V).comp g) t))
-    (v : V) : Function.Surjective (FundamentalGroup.map (subsetToAmbient V) v) := by
-  have hs : Function.Surjective (FundamentalGroup.map (interToLeft U V) (g t)) :=
-    surjective_fundamentalGroup_map_of_comp g (interToLeft U V) t hg
-  have hs' := surjective_right_of_openCover U V hU hV hcover (g t) hs
-  exact surjective_map_transfer (subsetToAmbient V)
-    (PathConnectedSpace.somePath (interToRight U V (g t)) v) hs'
-
-
 end Cover
 
-namespace SeifertBlock
-variable {W : CompactCarrier.{u}} {d : SeifertData} (B : SeifertBlock W d)
+
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData} (B : SeifertBlock W d)
 
 theorem exists_bijective_leafRetraction_with_seam (m : Fin d.fillingCount) :
     ∃ f : C(B.presentation.leftRegion (B.seam m),
@@ -151,12 +85,11 @@ theorem exists_bijective_leafRetraction_with_seam (m : Fin d.fillingCount) :
   rw [ProductFibredPiece.portMap_val, B.solid_port]
   exact (B.presentation.pairing.left_zero _ t).symm
 
-
 theorem surjective_map_seamTorusToLeft (m : Fin d.fillingCount) (t : Torus) :
     Function.Surjective (FundamentalGroup.map
       (B.presentation.seamTorusToLeft (B.seam m)) t) := by
   obtain ⟨f, hf, hcomp⟩ := B.exists_bijective_leafRetraction_with_seam m
-  exact surjective_fundamentalGroup_map_of_comp_eq _ f _ hcomp t (hf _).1
+  exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ f _ hcomp t (hf _).1
     ((B.solid m).surjective_map_portMap t)
 
 def leafSeamIn {S : Set W.Carrier} (m : Fin d.fillingCount)
@@ -174,8 +107,8 @@ theorem surjective_map_leafSeamIn {S : Set W.Carrier} (m : Fin d.fillingCount)
   let e := preimageValHomeo S (B.presentation.leftRegion (B.seam m)) hLS
   have hcomp : (e : C(_, _)).comp (B.leafSeamIn m hLS) =
       B.presentation.seamTorusToLeft (B.seam m) := ContinuousMap.ext fun t => rfl
-  exact surjective_fundamentalGroup_map_of_comp_eq _ (e : C(_, _)) _ hcomp t
-    (bijective_map_homeomorph e _).1 (B.surjective_map_seamTorusToLeft m t)
+  exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ (e : C(_, _)) _ hcomp t
+    (bijective_fundamentalGroupMap_homeomorph e _).1 (B.surjective_map_seamTorusToLeft m t)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCount = 3)
@@ -243,8 +176,8 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
       Subset.antisymm (fun w hw => hNcases w hw) (union_subset hL₀N hMN)
     rw [heq]
     exact (G.isPathConnected_leftRegion _).union hpcM
-      ⟨_, Or.inr (G.seamTorus_mem_seamCollar _ torusBase),
-        hc₀M (G.seamTorus_mem_seamCollar _ torusBase)⟩
+      ⟨_, Or.inr (G.seamTorus_mem_seamCollar _ DehnFilling.torusBase),
+        hc₀M (G.seamTorus_mem_seamCollar _ DehnFilling.torusBase)⟩
   have hcov₀ : (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) ∪
       Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩
@@ -252,16 +185,17 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
     eq_univ_of_forall fun w => hNcases w.1 w.2
   have i01 : PathConnectedSpace (Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀N
+    pi1PathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₀N
   have i02 : PathConnectedSpace (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage hpcM hMN
+    pi1PathConnectedSpace_preimage hpcM hMN
   have i03 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
       Set ↥(G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂))) ∩
       Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩ G.rightRegion (B.seam m₁) ∩
-        G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
+        G.rightRegion (B.seam m₂))) := by
+    rw [← preimage_inter]
+    exact pi1PathConnectedSpace_preimage (hL₀M ▸ G.isPathConnected_seamCollar (B.seam m₀))
       (inter_subset_left.trans hL₀N)
   let ιV₀ : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₀) ∩
       G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)) :
@@ -278,16 +212,16 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
   have hcomp : f'.comp ιV₀ = ContinuousMap.id _ := ContinuousMap.ext fun q => hfMx q _
   have hid : Function.Bijective (FundamentalGroup.map (f'.comp ιV₀) p) := by
     rw [hcomp]
-    exact bijective_map_homeomorph (Homeomorph.refl _) p
-  rw [GC.Topology.fundamentalGroup_map_comp] at hid
+    exact bijective_fundamentalGroupMap_homeomorph (Homeomorph.refl _) p
+  rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp] at hid
   change Function.Bijective ((FundamentalGroup.map f' (ιV₀ p)) ∘
     (FundamentalGroup.map ιV₀ p)) at hid
   have hf' : Function.Bijective (FundamentalGroup.map f' (ιV₀ p)) := by
     change Function.Bijective (FundamentalGroup.map (fM.comp ⟨eM, eM.continuous⟩) (ιV₀ p))
-    rw [GC.Topology.fundamentalGroup_map_comp]
+    rw [DifferentialGeometry.Topology.fundamentalGroup_map_comp]
     change Function.Bijective ((FundamentalGroup.map fM (eM (ιV₀ p))) ∘
       (FundamentalGroup.map ⟨eM, eM.continuous⟩ (ιV₀ p)))
-    exact (hfMb _).comp (bijective_map_homeomorph eM _)
+    exact (hfMb _).comp (bijective_fundamentalGroupMap_homeomorph eM _)
   have hιV₀ : Function.Bijective (FundamentalGroup.map ιV₀ p) :=
     (Function.Bijective.of_comp_iff' hf' _).mp hid
   let g₀ : C(Torus, ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₀) :
@@ -300,19 +234,19 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
       hc₀M (G.seamTorus_mem_seamCollar _ t)⟩,
       ((G.seamTorus (B.seam m₀)).continuous.subtype_mk _).subtype_mk _⟩
   have hg₀ : Function.Surjective (FundamentalGroup.map
-      ((interToLeft _ _).comp g₀) torusBase) := by
+      ((interToLeft _ _).comp g₀) DehnFilling.torusBase) := by
     have heq : (interToLeft _ _).comp g₀ = B.leafSeamIn m₀ hL₀N :=
       ContinuousMap.ext fun t => rfl
     rw [heq]
-    exact B.surjective_map_leafSeamIn m₀ hL₀N torusBase
+    exact B.surjective_map_leafSeamIn m₀ hL₀N DehnFilling.torusBase
   have hsurj₀ := surjective_right_of_openCover_map _ _
     ((G.isOpen_leftRegion _).preimage continuous_subtype_val)
     ((((G.isOpen_rightRegion _).inter (G.isOpen_rightRegion _)).inter
       (G.isOpen_rightRegion _)).preimage continuous_subtype_val)
-    hcov₀ g₀ torusBase hg₀ (ιV₀ p)
+    hcov₀ g₀ DehnFilling.torusBase hg₀ (ιV₀ p)
   have hinner₀ : Function.Surjective (FundamentalGroup.map
       ((subsetToAmbient _).comp ιV₀) p) :=
-    surjective_fundamentalGroup_map_comp _ _ p hιV₀.2 hsurj₀
+    DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ p hιV₀.2 hsurj₀
   have hL₁N : G.leftRegion (B.seam m₁) ∩ (G.rightRegion (B.seam m₁) ∩
       G.rightRegion (B.seam m₂)) = G.seamCollar (B.seam m₁) := by
     ext w
@@ -333,22 +267,23 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
       exact Or.inr ⟨B.seamCollar_subset_rightRegion h12 hc, w.2⟩
   have i11 : PathConnectedSpace (Subtype.val ⁻¹' G.leftRegion (B.seam m₁) :
       Set (G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₁R₂
+    pi1PathConnectedSpace_preimage (G.isPathConnected_leftRegion _) hL₁R₂
   have i12 : PathConnectedSpace (Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
       G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage hpcN hNR₂
+    pi1PathConnectedSpace_preimage hpcN hNR₂
   have i13 : PathConnectedSpace ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₁) :
       Set (G.rightRegion (B.seam m₂))) ∩ Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
-        G.rightRegion (B.seam m₂))) :=
-    pathConnectedSpace_preimage (hL₁N ▸ G.isPathConnected_seamCollar (B.seam m₁))
+        G.rightRegion (B.seam m₂))) := by
+    rw [← preimage_inter]
+    exact pi1PathConnectedSpace_preimage (hL₁N ▸ G.isPathConnected_seamCollar (B.seam m₁))
       (inter_subset_left.trans hL₁R₂)
   let e₁ := (preimageValHomeo _ _ hNR₂).symm
   let ιV₁ : C(G.components.piece (B.piece none), (Subtype.val ⁻¹' (G.rightRegion (B.seam m₁) ∩
       G.rightRegion (B.seam m₂)) : Set (G.rightRegion (B.seam m₂)))) :=
     (e₁ : C(_, _)).comp ((subsetToAmbient _).comp ιV₀)
   have hιV₁ : Function.Surjective (FundamentalGroup.map ιV₁ p) :=
-    surjective_fundamentalGroup_map_comp _ _ p hinner₀
-      (bijective_map_homeomorph e₁ _).2
+    DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ p hinner₀
+      (bijective_fundamentalGroupMap_homeomorph e₁ _).2
   let g₁ : C(Torus, ↑((Subtype.val ⁻¹' G.leftRegion (B.seam m₁) :
       Set (G.rightRegion (B.seam m₂))) ∩ Subtype.val ⁻¹'
         (G.rightRegion (B.seam m₁) ∩ G.rightRegion (B.seam m₂)))) :=
@@ -359,37 +294,36 @@ theorem surjective_productToCarrier_of_fillingCount_eq_three (h3 : d.fillingCoun
       B.seamCollar_subset_rightRegion (Ne.symm h12) (G.seamTorus_mem_seamCollar _ t)⟩,
       ((G.seamTorus (B.seam m₁)).continuous.subtype_mk _).subtype_mk _⟩
   have hg₁ : Function.Surjective (FundamentalGroup.map
-      ((interToLeft _ _).comp g₁) torusBase) := by
+      ((interToLeft _ _).comp g₁) DehnFilling.torusBase) := by
     have heq : (interToLeft _ _).comp g₁ = B.leafSeamIn m₁ hL₁R₂ :=
       ContinuousMap.ext fun t => rfl
     rw [heq]
-    exact B.surjective_map_leafSeamIn m₁ hL₁R₂ torusBase
+    exact B.surjective_map_leafSeamIn m₁ hL₁R₂ DehnFilling.torusBase
   have hsurj₁ := surjective_right_of_openCover_map _ _
     ((G.isOpen_leftRegion _).preimage continuous_subtype_val)
     (((G.isOpen_rightRegion _).inter (G.isOpen_rightRegion _)).preimage continuous_subtype_val)
-    hcov₁ g₁ torusBase hg₁ (ιV₁ p)
+    hcov₁ g₁ DehnFilling.torusBase hg₁ (ιV₁ p)
   let ιV₂ : C(G.components.piece (B.piece none), G.rightRegion (B.seam m₂)) :=
     (subsetToAmbient _).comp ιV₁
   have hιV₂ : Function.Surjective (FundamentalGroup.map ιV₂ p) :=
-    surjective_fundamentalGroup_map_comp _ _ p hιV₁ hsurj₁
+    DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ p hιV₁ hsurj₁
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion (B.seam m₂))
   have := isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion (B.seam m₂))
   have := G.pathConnectedSpace_inter (B.seam m₂) (B.isSeparating_seam m₂)
   let g₂ := G.seamTorusIn (B.seam m₂) _
     (G.leftRegion_inter_rightRegion (B.seam m₂) (B.isSeparating_seam m₂)).ge
   have hg₂ : Function.Surjective (FundamentalGroup.map
-      ((interToLeft _ _).comp g₂) torusBase) := by
+      ((interToLeft _ _).comp g₂) DehnFilling.torusBase) := by
     have heq : (interToLeft _ _).comp g₂ = G.seamTorusToLeft (B.seam m₂) :=
       ContinuousMap.ext fun t => rfl
     rw [heq]
-    exact B.surjective_map_seamTorusToLeft m₂ torusBase
+    exact B.surjective_map_seamTorusToLeft m₂ DehnFilling.torusBase
   have hsurj₂ := surjective_right_of_openCover_map _ _ (G.isOpen_leftRegion _)
-    (G.isOpen_rightRegion _) (G.leftRegion_union_rightRegion _) g₂ torusBase hg₂ (ιV₂ p)
-  have hfinal := surjective_fundamentalGroup_map_comp _ _ p hιV₂ hsurj₂
+    (G.isOpen_rightRegion _) (G.leftRegion_union_rightRegion _) g₂ DehnFilling.torusBase hg₂ (ιV₂ p)
+  have hfinal := DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ p hιV₂ hsurj₂
   have heq : (subsetToAmbient _).comp ιV₂ = B.productToCarrier :=
     ContinuousMap.ext fun q => rfl
   rwa [heq] at hfinal
-
 
 theorem surjective_productToCarrier_of_closed_three_cones (hclosed : d.ports = 0)
     (hcones : d.cones.length = 3) (p : B.presentation.components.piece (B.piece none)) :
@@ -402,5 +336,5 @@ theorem surjective_productToCarrier_of_closed_three_cones (hclosed : d.ports = 0
     omega
   exact B.surjective_productToCarrier_of_fillingCount_eq_three hf p
 
-end SeifertBlock
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeifertBlock

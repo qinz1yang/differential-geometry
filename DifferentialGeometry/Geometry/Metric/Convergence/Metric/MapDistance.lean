@@ -1,16 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 variable {E F H H' N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,8 +23,8 @@ variable {E F H H' N : Type*}
   [∀ n, IsManifold I ∞ (M n)] [∀ n, T2Space (M n)]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem MetricCPConvergenceOn.eventually_closedBall_subset_image_of_pullback
     {gSeq : ℕ → SmoothRiemannianMetric J N} {gInf gRef : SmoothRiemannianMetric J N}
@@ -49,7 +51,7 @@ theorem MetricCPConvergenceOn.eventually_closedBall_subset_image_of_pullback
   have hsqrt : 0 < Real.sqrt (1 - eta) := Real.sqrt_pos.mpr hpos
   filter_upwards [hsource, hconv.eventually_quadratic_bounds hcompact heta, hmetric]
     with n hn hbound hm
-  refine DifferentialGeometry.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
+  refine DifferentialGeometry.Geometry.Comparison.PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
     gInf (hSeq n) (Phi n) p hR (inv_pos.mpr hsqrt) ?_ hcompact hn ?_
   · rw [div_inv_eq_mul]
     nlinarith only [hetaR, mul_le_mul_of_nonneg_right hminus hR.le, heta, hR]
@@ -107,7 +109,7 @@ theorem MetricCPConvergenceOn.eventually_uniform_edist_toReal_of_pullback
     intro x hx v
     rw [← hm x hx v]
     exact hbound x hx v
-  have hd := crossModel_toReal_transfer gInf (hSeq n) (Phi n) p hR heta.le
+  have hd := Geometry.Comparison.crossModel_toReal_transfer gInf (hSeq n) (Phi n) p hR heta.le
     (by linarith) hrho hcompact hn hb hroom'
   intro x hx y hy
   have hpairs := hd x hx y hy
@@ -129,9 +131,9 @@ theorem MetricCPConvergenceOn.eventually_uniform_edist_toReal_of_pullback
     nlinarith only [mul_le_mul_of_nonneg_left hdiam heta.le, hetaE, heta, hrho]
   exact abs_lt.mpr ⟨by nlinarith only [hl, herr], by nlinarith only [hu, herr]⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E E' H H' M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -158,7 +160,7 @@ theorem tendsto_riemannianEDistOf_map_zero_of_metricCPConvergenceOn
     {z : ℕ → M} (hz : Tendsto z atTop (𝓝 p)) :
     Tendsto (fun n => riemannianEDistOf (h n) (F n p) (F n (z n))) atTop (𝓝 0) := by
   have hdist : Tendsto (fun n => riemannianEDistOf gInf p (z n)) atTop (𝓝 0) := by
-    have hd := (Geometry.Riemannian.continuous_riemannianEDist gInf p).continuousAt.tendsto.comp hz
+    have hd := (Comparison.Distance.continuous_riemannianEDist gInf p).continuousAt.tendsto.comp hz
     change Tendsto (fun n => riemannianEDistOf gInf p (z n)) atTop
       (𝓝 (riemannianEDistOf gInf p p)) at hd
     simpa only [riemannianEDistOf_self] using hd
@@ -169,7 +171,7 @@ theorem tendsto_riemannianEDistOf_map_zero_of_metricCPConvergenceOn
         ENNReal.ofReal 2 * riemannianEDistOf gInf p (z n) := by
     filter_upwards [hconv.eventually_quadratic_bounds hK (by norm_num : (0 : ℝ) < 3),
       hsource, hmetric, hsmall] with n hn hs hm hz'
-    apply PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    apply Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       gInf (h n) (F n) p (z n) hR (by norm_num) hs _ hz'
     intro x hx v
     rw [← hm x hx v]
@@ -182,4 +184,4 @@ theorem tendsto_riemannianEDistOf_map_zero_of_metricCPConvergenceOn
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (Eventually.of_forall fun _ => bot_le) hbound
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

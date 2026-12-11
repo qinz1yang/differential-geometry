@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.FaceLocalHomeomorph
-import DifferentialGeometry.Topology.Homology.LocalGerm
+module
+
+public import DifferentialGeometry.Topology.Homology.LocalGerm
+public import DifferentialGeometry.Topology.Simplex.FaceLocalHomeomorph
+
+public section
 
 noncomputable section
 

@@ -1,16 +1,37 @@
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Analysis.Calculus.Retraction.Approximation
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-import Mathlib.Geometry.Manifold.SmoothApprox
+module
 
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.Retraction.RadialMixedBound
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Geometry.TensorField.Defs
 
-
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -24,8 +45,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_smooth_riemannian_approximation
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : V → M} (hu : Continuous u)
@@ -49,8 +70,6 @@ theorem exists_smooth_riemannian_approximation
       hw.contMDiff.contMDiffAt
   · intro x
     exact (hδr (u x) (w x) (hwu x)).2
-
-
 
 theorem exists_smooth_disk_approximation (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : C(closedDisk, M)) {ε : ℝ} (hε : 0 < ε) :

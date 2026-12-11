@@ -1,9 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarmonic
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerBoundary
+module
 
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarmonic
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 
+public section
 
 noncomputable section
 
@@ -11,8 +12,6 @@ open Set MeasureTheory InnerProductSpace
 open scoped Topology ContDiff Convolution
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem logarithmicPotential_eq_convolution (κ : ℂ → ℝ) :
     logarithmicPotential κ = -(1 / (2 * Real.pi)) •
@@ -26,8 +25,6 @@ theorem logarithmicPotential_eq_convolution (κ : ℂ → ℝ) :
   apply integral_congr_ae
   filter_upwards with w
   exact mul_comm _ _
-
-
 
 theorem laplacian_logarithmicPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ 2 κ) (z : ℂ) :
@@ -43,13 +40,12 @@ theorem laplacian_logarithmicPotential {κ : ℂ → ℝ}
   have hfund := integral_log_norm_mul_laplacian htest hsmooth
   simp only [laplacian_comp_const_sub, sub_zero] at hfund
   rw [logarithmicPotential_eq_convolution, laplacian_smul _ hconv.contDiffAt,
-    laplacian_convolution_smooth_right locallyIntegrable_log_norm_complex hc hκ]
+    MeasureTheory.laplacian_convolution_right (ContinuousLinearMap.mul ℝ ℝ)
+      locallyIntegrable_log_norm_complex hc hκ z]
   change -(1 / (2 * Real.pi)) *
     (∫ w : ℂ, Real.log ‖w‖ * Laplacian.laplacian κ (z - w)) = -κ z
   rw [hfund]
   field_simp
-
-
 
 theorem laplacian_diskRegularizerPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
@@ -67,8 +63,6 @@ theorem laplacian_diskRegularizerPotential {κ : ℂ → ℝ}
   rw [hfirst.laplacian_add himage, laplacian_logarithmicPotential hc
     (hκ.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)),
     laplacian_diskImagePotential hc hκ hρ hρR hs hz, add_zero]
-
-
 
 theorem exists_diskRegularizer_poisson_neighborhood {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)

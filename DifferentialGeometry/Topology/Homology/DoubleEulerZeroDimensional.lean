@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Double.EmptyBoundary
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+module
+
+public import DifferentialGeometry.Topology.Double.EmptyBoundary
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+
+public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import Mathlib.Topology.MetricSpace.Isometry
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+
+public section
+
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
@@ -19,7 +23,7 @@ theorem NormalizedSequence.regular_window_of_higher_good
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ)
     {s : ℝ} (hs : s ∈ Icc (-X.depth i) 0) {y : (X.term i).M}
     (hq : 2 ≤ (X.term i).S.scalar s y)
-    (W : WindowedModelWitness eps kappa (X.term i).S y s) :
+    (W : WindowedModelWitness eps kappa (X.term i).S (X.interval i) y s) :
     Ioo (s - (eps * (X.term i).S.scalar s y)⁻¹) s ⊆ (X.interval i).regular := by
   rw [X.regular_eq i]
   intro t ht
@@ -33,4 +37,4 @@ theorem NormalizedSequence.regular_window_of_higher_good
       _ ≤ X.depth i := X.depth_buffer i
   exact ⟨by linarith [hs.1, ht.1], ht.2.trans_le hs.2⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.GeneratedStructure
-import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+module
+
+public import DifferentialGeometry.External.Schoenflies.GeneratedStructure
+public import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+
+@[expose] public section
 
 /-!
 # Cyclic boundaries of abstract 2-cells

@@ -1,7 +1,46 @@
-import DifferentialGeometry.Topology.Embedding.CompactFrontier
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Handle.BoundaryEmbedding
-import DifferentialGeometry.Topology.Handle.DiffeomorphExtension
+module
+
+public import DifferentialGeometry.Topology.Embedding.CompactFrontier
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Handle.BoundaryEmbedding
+public import DifferentialGeometry.Topology.Handle.DiffeomorphExtension
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Action.Pi
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -10,8 +49,7 @@ namespace DifferentialGeometry.Topology.Handle
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-private local instance (k : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (k + 1))) = k + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_partialDiffeomorph_extension_closedCell_sphere (m : ℕ)
     {u : ClosedCell (m + 1) →
@@ -96,7 +134,6 @@ theorem closure_interior_range_closedCell_sphere (m : ℕ)
   rw [← hball, ← Embedding.image_interior_of_isOpenEmbedding hopen,
     interior_closedBall _ (by norm_num : (1 : ℝ) ≠ 0), ← closure_ball _ (one_ne_zero : (1 : ℝ) ≠ 0)]
   exact image_closure_subset_closure_image hopen.continuous
-
 
 theorem isConnected_interior_range_closedCell_sphere (m : ℕ)
     {u : ClosedCell (m + 1) →

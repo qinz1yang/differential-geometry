@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
-import DifferentialGeometry.Geometry.Curvature.UniformSectionalBound
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SectionalHomogeneity
+public import DifferentialGeometry.Geometry.Curvature.UniformSectionalBound
+
+public section
 
 noncomputable section
 open Bundle Manifold
@@ -9,7 +12,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.Geometry
 
-theorem IsAlgCurvForm.pair_shear {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem Curvature.pair_shear {V : Type*} [AddCommGroup V] [Module ℝ V]
     {B : V → V → V → V → ℝ} (hB : IsAlgCurvForm B) (v w : V) (a b : ℝ) :
     B v (a • w - b • v) (a • w - b • v) v = a ^ 2 * B v w w v := by
   have hsmul₂ (x y z t : V) (c : ℝ) : B x (c • y) z t = c * B x y z t := by
@@ -63,7 +66,7 @@ theorem exists_orthonormal_pair_sectional_quotient (g : SmoothRiemannianMetric I
   let u : TangentSpace I x := r⁻¹ • v
   let q : TangentSpace I x := s⁻¹ • z
   have hshear : metricRm04StandardAt g x v z z v = a ^ 2 * metricRm04StandardAt g x v w w v :=
-    IsAlgCurvForm.pair_shear
+    Curvature.pair_shear
       (mem_algebraicCurvatureTensorSubmodule.mp (metricRm04At_mem_algebraicCurvatureTensorSubmodule g x))
       v w a b
   refine ⟨u, q, ?_, ?_, ?_, ?_⟩

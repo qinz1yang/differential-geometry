@@ -1,31 +1,17 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+module
 
-/-!
-# Linear seams of a mixed stage
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane MS, tier MS1 (design `handoffs/20261004-design-ms-mixed-split.md` §1.2). A seam of a mixed
-stage is linear (`IsLinearSeam`) when its matching is the linear diffeomorphism of its own unit,
-the text of `ElementaryPresentation.IsLinearSeam`. `linearize` applies Lane LS's
-`linearPresentation` to the torus presentation and `linearPiece` to every product fibred piece;
-the cut carrier, its pieces, the gluing and the reconstruction are unchanged, so the protected
-seams, the frozen pieces with their hyperbolic geometries, the kinds and the cut map are carried
-over literally. Every seam becomes linear (`isLinearSeam_linearize`), the move predicates are
-unchanged (`isSplitSeam_linearize`, `isMergeSeam_linearize`, `isAbsorbSeam_linearize`), and the
-new seam charts agree with the old ones below height `1/4` (`seam_linearize_of_le`), which is the
-only fact the protected collar ledgers of a split need.
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
@@ -99,7 +85,12 @@ theorem isAbsorbSeam_linearize (j : Fin σ.toTorus.pairing.count) (b : Bool) :
 
 theorem seam_linearize (k : Fin σ.toTorus.pairing.count) (p : Torus × ℝ) :
     (σ.linearize hL).toTorus.seam k p =
-      σ.toTorus.seam k (seamTwist hL (σ.toTorus.pairing.matching k) p.2 p.1, p.2) := rfl
+      σ.toTorus.seam k (seamTwist hL (σ.toTorus.pairing.matching k) p.2 p.1, p.2) := by
+  change ((seamSlice hL (σ.toTorus.pairing.matching k)).toPartialDiffeomorph.trans
+    (σ.toTorus.seam k)) p = _
+  rw [PartialDiffeomorph.trans_apply]
+  change σ.toTorus.seam k (seamSlice hL (σ.toTorus.pairing.matching k) p) = _
+  rw [seamSlice_apply]
 
 theorem seam_linearize_of_le (k : Fin σ.toTorus.pairing.count) (t : Torus) {s : ℝ}
     (hs : s ≤ 1 / 4) : (σ.linearize hL).toTorus.seam k (t, s) = σ.toTorus.seam k (t, s) := by
@@ -111,4 +102,4 @@ theorem seamTorus_linearize (k : Fin σ.toTorus.pairing.count) :
   change (σ.linearize hL).toTorus.seam k (t, 0) = σ.toTorus.seam k (t, 0)
   exact σ.seam_linearize_of_le hL k t (by norm_num)
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

@@ -1,14 +1,18 @@
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Geometry.Thurston.Transport
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.Manifold.Orientation
-import Mathlib.Geometry.Manifold.Instances.Real
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Thurston.Transport
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
+public import DifferentialGeometry.Topology.Manifold.Orientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 universe u
 
 inductive CarrierModel
@@ -47,7 +51,7 @@ namespace CompactCarrier
 
 abbrev model (C : CompactCarrier) := C.kind.model
 
-def interior (C : CompactCarrier) : TopologicalSpace.Opens C.Carrier :=
+protected def interior (C : CompactCarrier) : TopologicalSpace.Opens C.Carrier :=
   Manifold.intrinsicInterior C.model ∞ (by simp)
 
 def pieceInterior (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier) :
@@ -74,16 +78,16 @@ theorem Components.piece_compact {C : CompactCarrier} (D : C.Components)
 instance (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier) :
     SigmaCompactSpace (C.pieceInterior U) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen C.model
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen C.model
       (C.pieceInterior U).isOpen)
 
 def InteriorGeometry (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier) :=
   letI := Manifold.interiorChartedSpace C.model ∞ (M := C.pieceInterior U)
   letI := Manifold.interiorIsManifold C.model ∞ (M := C.pieceInterior U)
-  GC.Geometry.GeometricStructure (𝓡 3) (C.pieceInterior U)
+  DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) (C.pieceInterior U)
 
 def interiorGeometryOfOriginal (C : CompactCarrier) (U : TopologicalSpace.Opens C.Carrier)
-    (g : GC.Geometry.GeometricStructure C.model (C.pieceInterior U)) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure C.model (C.pieceInterior U)) :
     C.InteriorGeometry U := by
   letI := Manifold.interiorChartedSpace C.model ∞ (M := C.pieceInterior U)
   letI := Manifold.interiorIsManifold C.model ∞ (M := C.pieceInterior U)
@@ -93,4 +97,29 @@ def Components.Geometry {C : CompactCarrier} (D : C.Components) :=
   (i : Fin D.count) → C.InteriorGeometry (D.piece i)
 
 end CompactCarrier
-end GC.Endpoint
+end DifferentialGeometry.Topology.ThreeManifold
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
+
+universe u
+
+section PieceInterior
+
+open DifferentialGeometry.Topology.ThreeManifold
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+theorem contMDiff_extend_zero_pieceInterior (W : CompactCarrier.{u})
+    {f : W.pieceInterior ⊤ → V} {K U : Set W.Carrier} (hK : IsCompact K) (hU : IsOpen U)
+    (hKU : K ⊆ U) (hUO : U ⊆ W.pieceInterior ⊤) (hsupp : tsupport f ⊆ Subtype.val ⁻¹' K)
+    (hf : letI := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
+      ContMDiffOn (𝓡 3) 𝓘(ℝ, V) ∞ f (Subtype.val ⁻¹' U)) :
+    ContMDiff W.model 𝓘(ℝ, V) ∞ (Subtype.val.extend f 0) := by
+  refine DifferentialGeometry.Manifold.contMDiff_extend_zero_of_tsupport_subset hK hU hKU hUO hsupp ?_
+  let _ := DifferentialGeometry.Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
+  have hid := DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas W.model ∞ (M := W.pieceInterior ⊤)
+  exact hf.comp hid.contMDiffOn fun _ hx => hx
+
+end PieceInterior
+
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization

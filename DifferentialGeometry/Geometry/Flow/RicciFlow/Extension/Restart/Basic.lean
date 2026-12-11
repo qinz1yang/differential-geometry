@@ -1,24 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.Bootstrap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.GaugeRemoval
+module
+
+public import DifferentialGeometry.Analysis.ODE.Gronwall.Logarithmic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.LimitMetric.Smooth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.Bootstrap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.GaugeRemoval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+
+public section
 
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
-open DifferentialGeometry.Integral.Connection
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -37,18 +39,18 @@ theorem ricci_flow_uniform_existence (hDim : Module.finrank ℝ E = 3)
         ∃ rr : ℝ → SmoothRiemannianMetric I M, rr 0 = g₀ ∧
           (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-              (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
+              (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
               (Set.Ico (0 : ℝ) τ₀ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
           (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
             ContinuousOn
-              (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
+              (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
               (Set.Ico (0 : ℝ) τ₀ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
           (∀ t ∈ Set.Ico (0 : ℝ) τ₀, ∀ x : M, ∀ v w : TangentSpace I x,
             HasDerivWithinAt (fun u : ℝ => (rr u).inner x v w)
               ((-2 : ℝ) * ricciTensor (I := I) (rr t) x v w) (Set.Ici 0) t) := by
   intro Λ hΛ
   obtain ⟨T, hT, hDTclass⟩ :=
-    IntrinsicSpectral.exists_uniform_jointly_smooth_ricciDeTurck_metric_solution (I := I) (M := M) hDim gBase hΛ
+    ShortTime.LowRegularity.Background.Energy.exists_uniform_jointly_smooth_ricciDeTurck_metric_solution (I := I) (M := M) hDim gBase hΛ
   refine ⟨T, hT, ?_⟩
   intro g₀ hcomp hcov
   have hEq : MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ := by
@@ -71,11 +73,11 @@ theorem ricci_flow_interior_restart
       ∃ rr : ℝ → SmoothRiemannianMetric I M, rr 0 = g_fam t_star ∧
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-            (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
+            (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
             (Set.Ico (0 : ℝ) TT ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
         (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
           ContinuousOn
-            (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
+            (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
             (Set.Ico (0 : ℝ) TT ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
         (∀ t ∈ Set.Ico (0 : ℝ) TT, ∀ x : M, ∀ v w : TangentSpace I x,
           HasDerivWithinAt (fun u : ℝ => (rr u).inner x v w)
@@ -127,11 +129,11 @@ theorem ricci_flow_forward_unique
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b : ℝ} (hab : a < b)
     (h1smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h2smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h1pde : ∀ t ∈ Set.Ico a b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun s : ℝ => (g₁ s).inner x v w)
@@ -154,21 +156,21 @@ theorem extend_construction_of_restart
         ((-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v w) (Set.Ici α) t)
     (hsmooth_left : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
         (Set.Ioo α omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hcont_left : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_fam p.1) x₀ p.2 i j)
         (Set.Ico α omega ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {t_star TT : ℝ} (ht1 : α ≤ t_star) (ht2 : t_star < omega) (hreach : omega < t_star + TT)
     (rr : ℝ → SmoothRiemannianMetric I M)
     (hrr_smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
         (Set.Ioo (0 : ℝ) TT ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hrr_cont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr p.1) x₀ p.2 i j)
         (Set.Ico (0 : ℝ) TT ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (hrr_pde : ∀ t ∈ Set.Ico (0 : ℝ) TT, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun u : ℝ => (rr u).inner x v w)
@@ -178,11 +180,11 @@ theorem extend_construction_of_restart
       (∀ s : ℝ, s < omega → g_ext s = g_fam s) ∧
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-          (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
+          (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
           (Set.Ioo α (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
         ContinuousOn
-          (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
+          (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
           (Set.Ico α (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
       (∀ t ∈ Set.Ico α (omega + ε), ∀ x : M, ∀ v w : TangentSpace I x,
         HasDerivWithinAt (fun s : ℝ => (g_ext s).inner x v w)
@@ -228,7 +230,7 @@ theorem extend_construction_of_restart
         exact ⟨⟨by linarith [hq.1.1], by linarith [hq.1.2, hωε]⟩, hq.2⟩
       have hcomp :
           ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-            (fun q : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (rr (q.1 - t_star)) x₀ q.2 i
+            (fun q : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (rr (q.1 - t_star)) x₀ q.2 i
               j)
             (Set.Ioo t_star (omega + ε) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
         (hrr_smooth x₀ i j).comp hshift.contMDiffOn hmaps
@@ -241,16 +243,16 @@ theorem extend_construction_of_restart
     have hm1 : t_star < m := by rw [hm]; linarith
     have hm2 : m < omega := by rw [hm]; linarith
     have hP1 : ContinuousOn
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
         (Set.Icc α m ×ˢ B) := by
       refine ((hcont_left x₀ i j).mono ?_).congr ?_
       · intro q hq; exact ⟨⟨hq.1.1, lt_of_le_of_lt hq.1.2 hm2⟩, hq.2⟩
       · intro q hq
         exact congrArg (fun mm : SmoothRiemannianMetric I M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) mm x₀ q.2 i j)
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) mm x₀ q.2 i j)
           (hagree q.1 (lt_of_le_of_lt hq.1.2 hm2))
     have hP2 : ContinuousOn
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g_ext p.1) x₀ p.2 i j)
         (Set.Ico m (omega + ε) ×ˢ B) := by
       have hmapsc : Set.MapsTo (fun q : ℝ × M => ((q.1 - t_star, q.2) : ℝ × M))
           (Set.Ico m (omega + ε) ×ˢ B) (Set.Ico (0 : ℝ) TT ×ˢ B) := by
@@ -325,90 +327,6 @@ theorem extend_construction_of_restart
         rw [hext_eq_r s (le_of_lt hs)]
       · rw [hext_t]
 
-private theorem expBounds_of_logDiff {fa fb R : ℝ}
-    (hfa : 0 < fa) (hfb : 0 < fb) (hlog : |Real.log fb - Real.log fa| ≤ R) :
-    Real.exp (-R) * fa ≤ fb ∧ fb ≤ Real.exp R * fa := by
-  have hlow : -R ≤ Real.log fb - Real.log fa := (abs_le.mp hlog).1
-  have hhigh : Real.log fb - Real.log fa ≤ R := (abs_le.mp hlog).2
-  refine ⟨?_, ?_⟩
-  · have hlog_ratio : -R ≤ Real.log (fb / fa) := by
-      rw [Real.log_div hfb.ne' hfa.ne']; exact hlow
-    have hratio_lower : Real.exp (-R) ≤ fb / fa :=
-      (Real.le_log_iff_exp_le (div_pos hfb hfa)).mp hlog_ratio
-    calc Real.exp (-R) * fa ≤ (fb / fa) * fa :=
-          mul_le_mul_of_nonneg_right hratio_lower hfa.le
-      _ = fb := by field_simp
-  · have hlog_ratio : Real.log (fb / fa) ≤ R := by
-      rw [Real.log_div hfb.ne' hfa.ne']; exact hhigh
-    have hratio_upper : fb / fa ≤ Real.exp R :=
-      (Real.log_le_iff_le_exp (div_pos hfb hfa)).mp hlog_ratio
-    calc fb = (fb / fa) * fa := by field_simp
-      _ ≤ Real.exp R * fa := mul_le_mul_of_nonneg_right hratio_upper hfa.le
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem metricEquiv_of_ricBound
-    (g_fam : ℝ → SmoothRiemannianMetric I M) {α omega : ℝ} (hαω : α < omega)
-    {K : ℝ} (hK : 0 ≤ K)
-    (hpde : ∀ t ∈ Set.Ico α omega, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt (fun s : ℝ => (g_fam s).inner x v w)
-        ((-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v w) (Set.Ici α) t)
-    (hric : ∀ t ∈ Set.Ico α omega, ∀ x : M, ∀ v : TangentSpace I x,
-      |ricciTensor (I := I) (g_fam t) x v v| ≤ K * (g_fam t).inner x v v) :
-    ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ t₁ ∈ Set.Ico α omega, ∀ s ∈ Set.Ico t₁ omega,
-      ∀ x : M, ∀ v : TangentSpace I x,
-        Λ⁻¹ * (g_fam α).inner x v v ≤ (g_fam s).inner x v v ∧
-          (g_fam s).inner x v v ≤ Λ * (g_fam α).inner x v v := by
-  have hexp_arg : 0 ≤ 2 * K * (omega - α) :=
-    mul_nonneg (mul_nonneg (by norm_num) hK) (by linarith)
-  refine ⟨Real.exp (2 * K * (omega - α)), ?_, α, ⟨le_refl α, hαω⟩, ?_⟩
-  · rw [← Real.exp_zero]; exact Real.exp_le_exp.mpr hexp_arg
-  intro s hs x v
-  rcases eq_or_ne v 0 with rfl | hv
-  · have h0α : (g_fam α).inner x (0 : TangentSpace I x) 0 = 0 := by
-      rw [((g_fam α).inner x).map_zero, zero_apply]
-    have h0s : (g_fam s).inner x (0 : TangentSpace I x) 0 = 0 := by
-      rw [((g_fam s).inner x).map_zero, zero_apply]
-    rw [h0α, h0s, mul_zero, mul_zero]
-    exact ⟨le_refl 0, le_refl 0⟩
-  have hpos : ∀ t : ℝ, 0 < (g_fam t).inner x v v := fun t => (g_fam t).pos x v hv
-  have hs_lt : s < omega := hs.2
-  have hα_le_s : α ≤ s := hs.1
-  have hsub : Set.Icc α s ⊆ Set.Ico α omega := fun y hy => ⟨hy.1, lt_of_le_of_lt hy.2 hs_lt⟩
-  have hderiv : ∀ y ∈ Set.Icc α s,
-      HasDerivWithinAt (fun t : ℝ => Real.log ((g_fam t).inner x v v))
-        ((-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v / (g_fam y).inner x v v)
-        (Set.Icc α s) y := by
-    intro y hy
-    have hd : HasDerivWithinAt (fun t : ℝ => (g_fam t).inner x v v)
-        ((-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v) (Set.Ici α) y := hpde y (hsub hy) x v v
-    exact (hd.mono fun z hz => hz.1).log (ne_of_gt (hpos y))
-  have hbound : ∀ y ∈ Set.Icc α s,
-      ‖(-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v / (g_fam y).inner x v v‖ ≤ 2 * K := by
-    intro y hy
-    have hfy : 0 < (g_fam y).inner x v v := hpos y
-    have hric_y := hric y (hsub hy) x v
-    rw [Real.norm_eq_abs, abs_div, abs_of_pos hfy, div_le_iff₀ hfy]
-    have habs2 : |(-2 : ℝ) * ricciTensor (I := I) (g_fam y) x v v|
-        = 2 * |ricciTensor (I := I) (g_fam y) x v v| := by rw [abs_mul]; norm_num
-    rw [habs2]
-    nlinarith [hric_y]
-  have hmvt := (convex_Icc α s).norm_image_sub_le_of_norm_hasDerivWithin_le
-    hderiv hbound (Set.left_mem_Icc.mpr hα_le_s) (Set.right_mem_Icc.mpr hα_le_s)
-  have hlogdiff : |Real.log ((g_fam s).inner x v v) - Real.log ((g_fam α).inner x v v)|
-      ≤ 2 * K * (s - α) := by
-    rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (show (0 : ℝ) ≤ s - α by linarith)]
-      at hmvt
-    exact hmvt
-  obtain ⟨hlo, hhi⟩ := expBounds_of_logDiff (hpos α) (hpos s) hlogdiff
-  have hfα_nn : 0 ≤ (g_fam α).inner x v v := (hpos α).le
-  have hle_exp : 2 * K * (s - α) ≤ 2 * K * (omega - α) :=
-    mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg (by norm_num) hK)
-  refine ⟨?_, ?_⟩
-  · rw [← Real.exp_neg]
-    exact le_trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hle_exp)) hfα_nn)
-      hlo
-  · exact le_trans hhi (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr hle_exp) hfα_nn)
-
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
 end

@@ -1,104 +1,85 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
+module
 
-/-!
-# The wiring data of one old piece with planar and Möbius core pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
+public import DifferentialGeometry.Analysis.Real.FiniteMin
 
-Lane P1X2 (P1 wiring, the Möbius branch). The analogue of P1W's `WiringData` for a `MobiusCore`.
-
-Let `T` be a torus presentation, `i` a component carrying a circle fibration `F` whose base has
-Morse data `D` with a Möbius core `P`. A `MixedWiringData T i F P` collects
-
-* the synchronised planar piece maps `Φ j` over the planar pieces of `P`
-  (`MobiusCore.exists_planarPieceMap`);
-* the synchronised Möbius piece maps `χ m : mobiusBundleCarrier → U` over the Möbius pieces
-  (`MobiusCore.exists_mobiusPieceMap`, from the frozen hypothesis `hMD5`), with range
-  `π⁻¹ (range ιM m)`, boundary torus `π⁻¹` of the zero section of the side, and synchronised
-  with the flow of the cut or of the level bicollar of the side near the boundary torus;
-* for every owned side `s` the collar piece `K s` of MD5's `exists_oldPortCollarPiece` and the
-  bottom side `β s` (a side of `P`, planar or Möbius) on which it ends;
-* a common width `δ₀` below which all synchronisations hold.
-
-`nonempty_mixedWiringData` builds it as P1W's `nonempty_wiringData` does: the topology of
-`ElementarizeWiringTopology` shows that `β` is a bijection from the owned sides onto the bottom
-sides; the preimage of the zero section of every side is the image of a torus (`Φ` or `χ`), hence
-preconnected.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.MobiusCore
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusCore
 
-theorem zeroSec_eq_bicollar {B : CompactSurface.{u}} {D : BaseMorseData B} (P : MobiusCore D)
-    {w : P.pieces.Side} {cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+theorem zeroSec_eq_bicollar {B : Geometrization.GraphPresentation.CompactSurface.{u}} {D : BaseMorseData B} (P : MobiusCore D)
+    {w : P.pieces.Side} {cB : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
       (Circle × ℝ) B.Carrier ∞} {b : Bool} {σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle}
     (hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
-      P.pieces.sidePt w (t, halfPoint s hs) = cB (σ t, if b then s else -s)) :
+      P.pieces.sidePt w (t, halfSpacePoint s hs) = cB (σ t, if b then s else -s)) :
     P.zeroSec w = range (fun θ => cB (θ, 0)) := by
   ext y
   constructor
   · rintro ⟨t, rfl⟩
     refine ⟨σ t, ?_⟩
-    change cB (σ t, 0) = P.pieces.sidePt w (t, halfPoint 0 le_rfl)
+    change cB (σ t, 0) = P.pieces.sidePt w (t, halfSpacePoint 0 le_rfl)
     rw [hcol t 0 le_rfl one_pos]
     cases b <;> simp
   · rintro ⟨θ, rfl⟩
     refine ⟨σ.symm θ, ?_⟩
-    change P.pieces.sidePt w (σ.symm θ, halfPoint 0 le_rfl) = _
+    change P.pieces.sidePt w (σ.symm θ, halfSpacePoint 0 le_rfl) = _
     rw [hcol _ 0 le_rfl one_pos, Diffeomorph.apply_symm_apply]
     cases b <;> simp
 
-end GC.Seifert.MobiusCore
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusCore
 
-namespace GC.Seifert.Wiring
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section Main
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W) (i : Fin T.components.count)
-  (F : CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
+  (F : Geometrization.GraphPresentation.CircleFibration T.cutCarrier (T.components.piece i)) {D : BaseMorseData F.base}
   (P : MobiusCore D)
 
 structure MixedWiringData [Fact (0 < D.level 0)] where
   Φ : ∀ j, (P.pieces.base j).surface.Carrier × Circle → T.components.piece i
-  smoothΦ : ∀ j, ContMDiff ((SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1))
+  smoothΦ : ∀ j, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1))
     T.cutCarrier.model ∞ (Φ j)
-  bijΦ : ∀ j q, Bijective (mfderiv ((SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1))
+  bijΦ : ∀ j q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1))
     T.cutCarrier.model (Φ j) q)
   injΦ : ∀ j, Injective (Φ j)
   projΦ : ∀ j q, F.projection (Φ j q) = P.pieces.ιP j q.1
   rangeΦ : ∀ j, range (Φ j) = F.projection ⁻¹' range (P.pieces.ιP j)
-  χ : P.pieces.MI → mobiusBundleCarrier.{u}.Carrier → T.components.piece i
+  χ : P.pieces.MobiusPieceIndex → mobiusBundleCarrier.{u}.Carrier → T.components.piece i
   smoothχ : ∀ m, ContMDiff mobiusBundleCarrier.{u}.model T.cutCarrier.model ∞ (χ m)
   bijχ : ∀ m q, Bijective (mfderiv mobiusBundleCarrier.{u}.model T.cutCarrier.model (χ m) q)
   injχ : ∀ m, Injective (χ m)
   rangeχ : ∀ m, range (χ m) = F.projection ⁻¹' range (P.pieces.ιM m)
   zeroχ : ∀ m, range (fun t => χ m (mobiusExternalCollar (t, halfZero))) =
     F.projection ⁻¹' P.zeroSec (.inr m)
-  nonempty : Nonempty (P.pieces.PI ⊕ P.pieces.MI)
+  nonempty : Nonempty (P.pieces.PlanarPieceIndex ⊕ P.pieces.MobiusPieceIndex)
   δ₀ : ℝ
   δ₀_pos : 0 < δ₀
   δ₀_le_width : δ₀ ≤ 1 / 16
   δ₀_le_level : δ₀ ≤ D.level 0 / 10
   cutSync : ∀ j l c b, P.cutSide c b = .inl ⟨j, l⟩ → ∀ t v s (hs : 0 ≤ s), s < δ₀ →
-    Φ j ((P.pieces.base j).collar l (t, halfPoint s hs), v) =
+    Φ j ((P.pieces.base j).collar l (t, halfSpacePoint s hs), v) =
       (MobiusCore.cutLift F P c).flow (if b then s else -s)
         (Φ j ((P.pieces.base j).collar l (t, halfZero), v))
   bottomSync : ∀ j l (h : P.IsBottom (.inl ⟨j, l⟩)) t v s (hs : 0 ≤ s), s < δ₀ →
-    Φ j ((P.pieces.base j).collar l (t, halfPoint s hs), v) =
+    Φ j ((P.pieces.base j).collar l (t, halfSpacePoint s hs), v) =
       (MobiusCore.bottomLift F P _ h).flow s (Φ j ((P.pieces.base j).collar l (t, halfZero), v))
   cutSyncχ : ∀ m c b, P.cutSide c b = .inr m → ∀ t s (hs : 0 ≤ s), s < δ₀ →
-    χ m (mobiusExternalCollar (t, halfPoint s hs)) =
+    χ m (mobiusExternalCollar (t, halfSpacePoint s hs)) =
       (MobiusCore.cutLift F P c).flow (if b then s else -s)
         (χ m (mobiusExternalCollar (t, halfZero)))
   bottomSyncχ : ∀ m (h : P.IsBottom (.inr m)) t s (hs : 0 ≤ s), s < δ₀ →
-    χ m (mobiusExternalCollar (t, halfPoint s hs)) =
+    χ m (mobiusExternalCollar (t, halfSpacePoint s hs)) =
       (MobiusCore.bottomLift F P _ h).flow s (χ m (mobiusExternalCollar (t, halfZero)))
   β : T.OwnedSide i → P.pieces.Side
   βh : ∀ s, P.IsBottom (β s)
@@ -109,7 +90,7 @@ structure MixedWiringData [Fact (0 < D.level 0)] where
   bijK : ∀ s q, Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) T.cutCarrier.model (K s) q)
   injK : ∀ s, Injective (K s)
   lowK : ∀ s p (r : Icc (0 : ℝ) (D.level 0)), r.1 < δ₀ →
-    (K s (p, r)).val = T.sideCollar s.val (p, halfPoint r.1 r.2.1)
+    (K s (p, r)).val = T.sideCollar s.val (p, halfSpacePoint r.1 r.2.1)
   topK : ∀ s p (r : Icc (0 : ℝ) (D.level 0)), D.level 0 - δ₀ < r.1 →
     K s (p, r) = (MobiusCore.bottomLift F P (β s) (βh s)).flow (r.1 - D.level 0)
       (K s (p, topPoint D))
@@ -124,31 +105,31 @@ structure MixedWiringData [Fact (0 < D.level 0)] where
     ∃ s : T.OwnedSide i,
       z.val ∈ connectedComponentIn (lowSet F D) (T.sideCollar s.val (1, halfZero))
 
-theorem range_sideTorus_planar {j : P.pieces.PI} (l : Fin (P.pieces.kind j))
+theorem range_sideTorus_planar {j : P.pieces.PlanarPieceIndex} (l : Fin (P.pieces.kind j))
     {Φ : (P.pieces.base j).surface.Carrier × Circle → T.components.piece i}
     (hπ : ∀ q, F.projection (Φ q) = P.pieces.ιP j q.1)
     (hrange : range Φ = F.projection ⁻¹' range (P.pieces.ιP j)) :
     range (sideTorus (P.pieces.base j) l Φ) = F.projection ⁻¹' P.zeroSec (.inl ⟨j, l⟩) := by
   obtain ⟨cB, -, b, σ, -, hcol, -, -⟩ := MobiusCore.exists_sideData F P (.inl ⟨j, l⟩)
   rw [P.zeroSec_eq_bicollar hcol]
-  refine range_sideTorus_eq F (P.pieces.base j) (P.pieces.injective_ιP j) hπ hrange l
+  refine range_sideTorus_eq F (P.pieces.base j) (show Injective (P.pieces.ιP j) from Subtype.val_injective.comp (P.pieces.emb j).isEmbedding.injective) hπ hrange l
     (σ := σ) fun t => ?_
   have h := hcol t 0 le_rfl one_pos
   rw [CorePieces.sidePt_inl] at h
-  rw [show halfZero = halfPoint 0 le_rfl from rfl, h]
+  rw [show halfZero = halfSpacePoint 0 le_rfl from rfl, h]
   cases b <;> simp
 
 theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
     (hMD5 : ∀ {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
-      (F : CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
+      (F : Geometrization.GraphPresentation.CircleFibration C U) (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
       (_hι : Manifold.IsSmoothEmbedding
-        (SurfaceModel.model M.surface.kind) (SurfaceModel.model F.base.kind) ∞ ι)
-      (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind) (Circle × ℝ)
+        (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+      (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) (Circle × ℝ)
         F.base.Carrier ∞)
       (_hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool) (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
       (_hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
-        ι (M.collar (t, halfPoint s hs)) = c (σ t, if b then s else -s))
-      (_hint : ∀ q, (SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
+        ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
+      (_hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind).IsInteriorPoint (ι q))
       (L : LiftedBicollar F c),
       ∃ χ : mobiusBundleCarrier.{u}.Carrier → U, ContMDiff (𝓡∂ 3) C.model ∞ (fun q => (χ q).val) ∧
         Function.Injective χ ∧
@@ -156,7 +137,7 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
         range χ = F.projection ⁻¹' range ι ∧
         range (fun t => χ (mobiusExternalCollar (t, halfZero))) =
           F.projection ⁻¹' range (fun θ => c (θ, 0)) ∧
-        ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfPoint s hs)) =
+        ∃ δ > 0, ∀ t s (hs : 0 ≤ s), s < δ → χ (mobiusExternalCollar (t, halfSpacePoint s hs)) =
           L.flow (if b then s else -s) (χ (mobiusExternalCollar (t, halfZero)))) :
     Nonempty (MixedWiringData T i F P) := by
   classical
@@ -198,7 +179,7 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
       portHeight F D (K s (p, r)) ≠ D.level 0 := by
     intro s p r hr hu
     have h1 := hKlow s p r (by rw [hr]; exact hδK s)
-    have e : halfPoint r.1 r.2.1 = halfZero := by
+    have e : halfSpacePoint r.1 r.2.1 = halfZero := by
       unfold halfZero
       congr 1
     rw [e] at h1
@@ -220,7 +201,7 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
     rintro s ⟨p, r⟩ hq
     exact Subtype.ext (eq_top_of_portHeight (hKs s) (hKb s) (hRlow s) (hK0 s) hq)
   have hxsZ : ∀ s, F.projection (xs s) ∈ P.zeroSec (β s) := fun s => ⟨βt s, hβ s⟩
-  have hΦU : ∀ j, ContMDiff ((SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1))
+  have hΦU : ∀ j, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (P.pieces.base j).surface.kind).prod (𝓡 1))
       T.cutCarrier.model ∞ (Φ j) := fun j => (ContMDiff.subtypeVal_comp_iff _ _).mp (hΦs j)
   have hχU : ∀ m, ContMDiff mobiusBundleCarrier.{u}.model T.cutCarrier.model ∞ (χ m) :=
     fun m => (ContMDiff.subtypeVal_comp_iff _ _).mp (hχs m)
@@ -342,11 +323,11 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
     rw [hτ s] at hτm
     obtain ⟨t', ht'⟩ := hτm
     exact P.bottom_unique (βh s) h (ht'.trans hz₀)
-  have hne : Nonempty (P.pieces.PI ⊕ P.pieces.MI) := by
+  have hne : Nonempty (P.pieces.PlanarPieceIndex ⊕ P.pieces.MobiusPieceIndex) := by
     obtain ⟨b, hb⟩ := D.exists_level_zero_lt
     obtain ⟨y, -⟩ := P.exists_pt_of_level hb.le
     exact ⟨P.pieces.piece y⟩
-  have hΦbU : ∀ j q, Bijective (mfderiv ((SurfaceModel.model (P.pieces.base j).surface.kind).prod
+  have hΦbU : ∀ j q, Bijective (mfderiv ((Geometrization.GraphPresentation.SurfaceModel.model (P.pieces.base j).surface.kind).prod
       (𝓡 1)) T.cutCarrier.model (Φ j) q) := fun j q => by
     have h := hΦb j q
     rwa [DifferentialGeometry.mfderiv_subtypeVal_comp (Φ j) q] at h
@@ -360,9 +341,9 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
     fun s q => by
       have h := hKb s q
       rwa [DifferentialGeometry.mfderiv_subtypeVal_comp (K s) q] at h
-  obtain ⟨mP, hmP, hmPle⟩ := exists_pos_le_of_finite δP hδP
-  obtain ⟨mM, hmM, hmMle⟩ := exists_pos_le_of_finite δM hδM
-  obtain ⟨mK, hmK, hmKle⟩ := exists_pos_le_of_finite δK hδK
+  obtain ⟨mP, hmP, hmPle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δP hδP
+  obtain ⟨mM, hmM, hmMle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δM hδM
+  obtain ⟨mK, hmK, hmKle⟩ := DifferentialGeometry.Analysis.Real.exists_pos_le_of_finite δK hδK
   set δ₀ := min (min (1 / 16) (D.level 0 / 10)) (min (min mP mM) mK) with hδ₀
   have hδP' : ∀ j, δ₀ ≤ δP j := fun j =>
     ((min_le_right _ _).trans ((min_le_left _ _).trans (min_le_left _ _))).trans (hmPle j)
@@ -413,4 +394,4 @@ theorem nonempty_mixedWiringData [Fact (0 < D.level 0)]
 
 end Main
 
-end GC.Seifert.Wiring
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

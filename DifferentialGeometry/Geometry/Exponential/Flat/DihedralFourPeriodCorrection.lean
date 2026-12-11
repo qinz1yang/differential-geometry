@@ -1,16 +1,16 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.QuarterTurnPlane
-import Mathlib.Algebra.Ring.Int.Parity
+module
 
-/-!
-Actual parallel lattice periods admit a translation correction for one of the two dihedral
-half-turns. The parity of the integer coefficient selects the corrected half-turn.
--/
+public import Mathlib.Algebra.Ring.Int.Parity
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Trace
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -55,4 +55,4 @@ theorem dihedral_four_period_norm_correction (T : Submodule ℤ E3)
     simp only [smul_smul]
     module
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Embedding.Frontier
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.OrderedSeparatingCollars
-import Mathlib.Data.Fin.SuccPredOrder
+module
+
+public import Mathlib.Order.SuccPred.Fin
+public import DifferentialGeometry.Topology.Connected.Frontier
+public import DifferentialGeometry.Topology.Embedding.Frontier
+public import DifferentialGeometry.Topology.Collar.OrderedSeparatingCollars
+
+public section
 
 open Set Filter Topology
 

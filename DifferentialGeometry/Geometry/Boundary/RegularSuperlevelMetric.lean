@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Manifold.RegularSuperlevel
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.RegularSuperlevel
+
+public section
 
 noncomputable section
 
 open Manifold Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Geometry.Boundary
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Nontrivial E] {H : Type} [TopologicalSpace H]
@@ -46,7 +50,7 @@ theorem exists_compact_regular_superlevel_pullback_between
                   (fun y : {x : M // r ≤ f x} => y.1) x w) := by
   obtain ⟨f, r, hf, hc, hs, hn, hk, hr, hd, hki, hdu, hi, hcl, hfr, hreg,
       m, hm, cs, hM, hinc, hbij, hboundary⟩ :=
-    exists_compact_regular_superlevel_manifold_between (I := I) hK hU hKU
+    DifferentialGeometry.Topology.Manifold.exists_compact_regular_superlevel_manifold_between (I := I) hK hU hKU
   let := cs
   let := hM
   refine ⟨f, r, hf, hc, hs, hn, hk, hr, hd, hki, hdu, hi, hcl, hfr, hreg,
@@ -54,4 +58,4 @@ theorem exists_compact_regular_superlevel_pullback_between
   exact ⟨g.pullback (fun x : {x : M // r ≤ f x} => x.1) hinc
     (fun x => (hbij x).injective), fun _ _ _ => rfl⟩
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Geometry.Boundary

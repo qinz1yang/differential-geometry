@@ -1,6 +1,31 @@
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+module
 
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.VectorField.LieBracket
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 noncomputable section
 
@@ -49,18 +74,6 @@ private lemma mpullbackWithin_extChartAt_symm_eq_chartE_repr_symm
   rfl
 
 omit [FiniteDimensional ℝ E] in
-private lemma mpullbackWithin_extChartAt_symm_eventuallyEq_chartE_repr_symm
-    {x : M} (V : Π y : M, TangentSpace I y)
-    (hxint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E)) :
-    VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I x).symm V (range I) =ᶠ[𝓝 (extChartAt I x x)]
-      chartESectionRepr (I := I) x V ∘ (extChartAt I x).symm := by
-  classical
-  have htgt_nhds : (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) :=
-    Filter.mem_of_superset (isOpen_interior.mem_nhds hxint) interior_subset
-  filter_upwards [htgt_nhds] with y hy
-  exact mpullbackWithin_extChartAt_symm_eq_chartE_repr_symm V hy
-
-omit [FiniteDimensional ℝ E] in
 private lemma mlieBracket_eq_chart_fderiv_diff_tangent_at_center
     (x : M) (X Y : Π y : M, TangentSpace I y)
     (hxint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E))
@@ -95,13 +108,23 @@ private lemma mlieBracket_eq_chart_fderiv_diff_tangent_at_center
         fderiv ℝ (chartESectionRepr (I := I) x X ∘ (extChartAt I x).symm)
           (extChartAt I x x) :=
     Filter.EventuallyEq.fderiv_eq
-      (mpullbackWithin_extChartAt_symm_eventuallyEq_chartE_repr_symm (x := x) X hxint)
+      (by
+      classical
+      have htgt_nhds : (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) :=
+        Filter.mem_of_superset (isOpen_interior.mem_nhds hxint) interior_subset
+      filter_upwards [htgt_nhds] with y hy
+      exact mpullbackWithin_extChartAt_symm_eq_chartE_repr_symm X hy)
   have hWE_eq :
       fderiv ℝ (VectorField.mpullbackWithin 𝓘(ℝ, E) I φ.symm Y (range I)) (extChartAt I x x) =
         fderiv ℝ (chartESectionRepr (I := I) x Y ∘ (extChartAt I x).symm)
           (extChartAt I x x) :=
     Filter.EventuallyEq.fderiv_eq
-      (mpullbackWithin_extChartAt_symm_eventuallyEq_chartE_repr_symm (x := x) Y hxint)
+      (by
+      classical
+      have htgt_nhds : (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) :=
+        Filter.mem_of_superset (isOpen_interior.mem_nhds hxint) interior_subset
+      filter_upwards [htgt_nhds] with y hy
+      exact mpullbackWithin_extChartAt_symm_eq_chartE_repr_symm Y hy)
   change VectorField.mlieBracketWithin I X Y univ x =
         fderiv ℝ (chartESectionRepr (I := I) x Y ∘ (extChartAt I x).symm)
             (extChartAt I x x) (X x)
@@ -296,7 +319,7 @@ theorem mlieBracket_eq_chart_fderiv_diff
     erw [← hLHS, hpb, hRHS_subst, hmL_eq_L, hL_unfold, hVE_y₀, hWE_y₀]
   have hround : trivFromE (I := I) α x (trivToE (I := I) α x (VectorField.mlieBracket I X Y x)) =
       VectorField.mlieBracket I X Y x :=
-    trivFromE_trivToE (I := I) α hx_base _
+    (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hx_base _
   rw [← hround, hkey]
 
 omit [FiniteDimensional ℝ E] in
@@ -410,7 +433,6 @@ theorem mfderiv_scalar_along_eq_chart_fderiv
   rw [hφ_id]
   rfl
 
-
 omit [FiniteDimensional ℝ E] in
 theorem mvfderiv_apply_mlieBracket
     {x : M} {X Y : Π b : M, TangentSpace I b}
@@ -489,7 +511,7 @@ theorem mvfderiv_apply_mlieBracket
         fderiv ℝ (fun y => fderiv ℝ ftilde y (Ychart y)) (φ x) (Xchart (φ x)) -
           fderiv ℝ (fun y => fderiv ℝ ftilde y (Xchart y)) (φ x) (Ychart (φ x)) :=
     VectorField.fderiv_apply_lieBracket_of_isSymmSndFDerivAt hftilde_cda hsymm
-      hYchart_diff hXchart_diff
+      hXchart_diff hYchart_diff
   have hf_mdiff : MDiffAt f x := hf.mdifferentiableAt (by simp)
   have hsub_X :
       tangentSpaceModelContinuousLinearEquiv (I := I) x (X x) = Xchart (φ x) :=

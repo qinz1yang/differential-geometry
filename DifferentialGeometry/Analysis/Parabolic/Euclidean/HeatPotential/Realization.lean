@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.LowerOrder
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Regularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.LowerOrder
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Regularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -80,7 +84,7 @@ theorem heatSupGradient_holderWith {alpha : NNReal} (halpha : alpha ≤ 1)
     let L : NNReal := ⟨t⁻¹ * heatC2 V * ‖u‖, by positivity⟩
     let epsilon : NNReal := ⟨heatScale t, (heatScale_pos ht).le⟩
     have hlip : LipschitzWith L (heatSupGradient t u) := by
-      apply lipschitzWith_of_nnnorm_fderiv_le (𝕜 := Real)
+      apply lipschitzWith_of_nnNorm_fderiv_le (𝕜 := Real)
       · exact fun x => (heatSupGradient_hasFDerivAt ht u x).differentiableAt
       · intro x
         rw [(heatSupGradient_hasFDerivAt ht u x).fderiv]
@@ -173,7 +177,7 @@ def heatDuhamelGradientMap (t : Real)
   ∫ s : Real in 0..t, heatSupGradient (t - s) (f s) x
 
 def heatDuhamelGradientMajor (B : NNReal) (t s : Real) : Real :=
-  (B : Real) * heatC1 V * heatScale12 (t - s)
+  (B : Real) * heatC1 V * heatScaleHalfInv (t - s)
 
 omit [Nontrivial V] [NormedAddCommGroup F] [NormedSpace Real F]
   [CompleteSpace F] in
@@ -222,7 +226,7 @@ theorem heatDuhamel_hasFDerivAt {t : Real} (ht : 0 < t) {B : NNReal}
           (mul_nonneg (inv_nonneg.mpr (heatScale_pos hpos).le)
             (heatC1_nonneg (V := V)))
       _ = bound s := by
-        rw [← heatScale12_eq hpos]
+        rw [← heatScaleHalfInv_eq hpos]
         unfold bound heatDuhamelGradientMajor
         ring
   have hdiff : ∀ᵐ s ∂(volume : Measure Real), s ∈ uIoc (0 : Real) t →
@@ -267,7 +271,7 @@ theorem heatDuhamelGradient_int {t : Real} (ht : 0 < t) {B : NNReal}
         (mul_nonneg (inv_nonneg.mpr (heatScale_pos hpos).le)
           (heatC1_nonneg (V := V)))
     _ = heatDuhamelGradientMajor (V := V) B t s := by
-      rw [← heatScale12_eq hpos]
+      rw [← heatScaleHalfInv_eq hpos]
       unfold heatDuhamelGradientMajor
       ring
 

@@ -1,22 +1,25 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialFlow
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ShortDisplacementCompactness
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.RadialFlow
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
+public import DifferentialGeometry.Topology.Manifold.Quotient
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.AxisGeometry
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open HyperbolicBoundary (BoundaryH poBoundaryMulAction)
-open HyperbolicAction (poMulAction)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary (BoundaryH poBoundaryMulAction)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel (poMulAction)
 
 variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1))
 
-local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction (by omega) Γ
+local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMaps.subAction (by omega) Γ
 
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "Q" => MulAction.orbitRel.Quotient Γ (HUpper (m + 1))
@@ -51,10 +54,10 @@ theorem quotientAxisRadialFlow_add (s t : ℝ) (y : Q) :
   induction y using Quotient.inductionOn with
   | _ y => simp only [quotientAxisRadialFlow_mk, axisRadialFlow_add]
 
-private def axisDistanceFun (y : HUpper (m + 1)) : ℝ := dist y (axisFoot ξ η hne y)
+def axisDistanceFun (y : HUpper (m + 1)) : ℝ := dist y (axisFoot ξ η hne y)
 
 include hpair in
-private theorem axisDistanceFun_eq_of_orbitRel (x y : HUpper (m + 1))
+theorem axisDistanceFun_eq_of_orbitRel (x y : HUpper (m + 1))
     (hxy : MulAction.orbitRel Γ (HUpper (m + 1)) x y) :
     axisDistanceFun m ξ η hne x = axisDistanceFun m ξ η hne y := by
   obtain ⟨γ, hγ⟩ := hxy
@@ -123,20 +126,20 @@ section Smooth
 variable (hΓ : IsDiscrete (SetLike.coe Γ)) [IsCancelSMul Γ (HUpper (m + 1))]
 
 local instance : ContinuousConstSMul Γ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 local instance : ContMDiffConstSMul I ∞ Γ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 theorem contMDiff_quotientAxisRadialFlow :
     letI : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-      OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
+      Orbifolds.properlyDiscontinuous_subAction (by omega) Γ hΓ
     ContMDiff ((I).prod 𝓘(ℝ, ℝ)) I ∞
       (fun z : Q × ℝ => quotientAxisRadialFlow m Γ ξ η hne hpair z.2 z.1) := by
-  let _ := OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
+  let _ := Orbifolds.properlyDiscontinuous_subAction (by omega) Γ hΓ
   have hq : IsLocalDiffeomorph I I ∞ (q : HUpper (m + 1) → Q) :=
     MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul I
-  have hqp := PDE.RicciFlow.Perelman.KappaSolutions.isLocalDiffeomorph_prod_real q hq
+  have hqp := Topology.Manifold.isLocalDiffeomorph_prod_real q hq
   apply hqp.contMDiff_of_comp_of_surjective
     (show Function.Surjective (fun z : HUpper (m + 1) × ℝ => (q z.1, z.2)) from by
       rintro ⟨y, t⟩
@@ -148,24 +151,48 @@ theorem contMDiff_quotientAxisRadialFlow :
 
 theorem contMDiffOn_quotientAxisDistance :
     letI : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-      OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
+      Orbifolds.properlyDiscontinuous_subAction (by omega) Γ hΓ
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (quotientAxisDistance m Γ ξ η hne hpair)
       {z : Q | quotientAxisDistance m Γ ξ η hne hpair z ≠ 0} := by
-  let _ := OrbifoldCompactness.properlyDiscontinuous_subAction (by omega) Γ hΓ
+  let _ := Orbifolds.properlyDiscontinuous_subAction (by omega) Γ hΓ
   have hq : IsLocalDiffeomorph I I ∞ (q : HUpper (m + 1) → Q) :=
     MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul I
+  have hcont : Continuous (quotientAxisDistance m Γ ξ η hne hpair) :=
+    continuous_quot_lift _ (lipschitzWith_dist_axisFoot ξ η hne).continuous
+  let U : TopologicalSpace.Opens Q :=
+    ⟨{z : Q | quotientAxisDistance m Γ ξ η hne hpair z ≠ 0},
+      isOpen_ne_fun hcont continuous_const⟩
+  let V : TopologicalSpace.Opens (HUpper (m + 1)) :=
+    ⟨q ⁻¹' (U : Set Q), U.isOpen.preimage continuous_quotient_mk'⟩
+  let qU : V → U := fun x => ⟨q x, x.property⟩
+  have hqV : IsLocalDiffeomorph I I ∞ (fun x : V => (q x : Q)) :=
+    isLocalDiffeomorph_restrict_open V (hq.isLocalDiffeomorphOn V)
+  have hqU : IsLocalDiffeomorph I I ∞ qU := fun x =>
+    isLocalDiffeomorphAt_subtypeCodRestrict (V := U) (f := fun x : V => (q x : Q))
+      (fun y => y.property) (hqV x)
+  have hsurj : Function.Surjective qU := by
+    rintro ⟨z, hz⟩
+    obtain ⟨y, rfl⟩ := Quotient.mk_surjective z
+    exact ⟨⟨y, hz⟩, rfl⟩
+  have hcomp : ContMDiff I 𝓘(ℝ, ℝ) ∞
+      ((fun z : U => quotientAxisDistance m Γ ξ η hne hpair z) ∘ qU) := by
+    have hdist : ContMDiff I 𝓘(ℝ, ℝ) ∞
+        (fun x : V => dist (x : HUpper (m + 1)) (axisFoot ξ η hne (x : HUpper (m + 1)))) := by
+      intro x
+      have hx : (x : HUpper (m + 1)) ∉ axis ξ η := by
+        intro hax
+        apply x.property
+        rw [quotientAxisDistance_mk, axisFoot_eq_self ξ η hne hax, dist_self]
+      exact contMDiffAt_subtype_iff.mpr
+        ((contMDiffOn_dist_axisFoot ξ η hne ∞).contMDiffAt
+          ((isClosed_axis ξ η).isOpen_compl.mem_nhds hx))
+    simpa only [Function.comp_def, qU, quotientAxisDistance_mk] using hdist
+  have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞
+      (fun z : U => quotientAxisDistance m Γ ξ η hne hpair z) :=
+    hqU.contMDiff_of_comp_of_surjective hsurj hcomp
   intro z hz
-  obtain ⟨y, rfl⟩ := Quotient.mk_surjective z
-  have hy : y ∉ axis ξ η := by
-    intro hy
-    apply hz
-    rw [quotientAxisDistance_mk, axisFoot_eq_self ξ η hne hy, dist_self]
-  have hc := (contMDiffOn_dist_axisFoot ξ η hne ∞ y hy).contMDiffAt
-    ((isClosed_axis ξ η).isOpen_compl.mem_nhds hy)
-  apply ContMDiffAt.contMDiffWithinAt
-  apply (hq y).contMDiffAt_of_comp
-  exact hc
+  exact (contMDiffAt_subtype_iff.mp (hsm ⟨z, hz⟩)).contMDiffWithinAt
 
 end Smooth
 
-end DifferentialGeometry.AxisGeometry
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic

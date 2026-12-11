@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+
+public section
 
 open Filter
 open scoped Topology NNReal
@@ -21,7 +25,7 @@ theorem tendsto_comparisonAngle_zero_of_bounded_cross_distance
   have hlim := tendsto_comparisonAngle (a0 := (1 : ℝ)) (b0 := (1 : ℝ))
     tendsto_const_nhds tendsto_const_nhds hq zero_lt_one zero_lt_one
   have hz : comparisonAngle 1 1 0 = 0 := by
-    simpa only [sub_self, abs_zero] using comparisonAngle_abs_sub zero_lt_one zero_lt_one
+    simpa only [sub_self, abs_zero] using DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_abs_sub zero_lt_one zero_lt_one
   rw [hz] at hlim
   apply hlim.congr'
   filter_upwards [eventually_gt_atTop (0 : ℝ≥0)] with s hs

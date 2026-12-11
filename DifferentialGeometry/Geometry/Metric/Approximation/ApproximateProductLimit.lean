@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateSources
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateFactorCompactness
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximateSources
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
+
+public section
 
 open Filter
 open scoped Topology
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w z
 variable {X : ℕ → Type u} {E : Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -16,7 +20,7 @@ variable {p : ∀ i, X i} {a : E} {q : Y} {b : ∀ i, Z i} {δ : ℕ → ℝ}
 
 theorem exists_product_isometry_of_approximate_products
     (h : PointedGHConverges p q)
-    (f : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) :
     ∃ (W : Type) (m : MetricSpace W), letI := m
       ∃ (w : W) (φ : ℕ → ℕ), StrictMono φ ∧ ProperSpace W ∧ CompleteSpace W ∧
@@ -34,4 +38,4 @@ theorem exists_product_isometry_of_approximate_products
   obtain ⟨e, he⟩ := hx.exists_isometryEquiv hsource
   exact ⟨W, m, w, φ, hφ, hp, hc, hz, hx, e, he⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

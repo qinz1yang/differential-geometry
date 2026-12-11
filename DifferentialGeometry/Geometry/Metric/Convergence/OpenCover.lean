@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.EventualPullback
-import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.EventualPullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E Q : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace Q] [ChartedSpace E Q]
@@ -27,7 +31,7 @@ theorem exists_metricCInfConvergenceOnCompacts_restrict_open_of_local_coefficien
     (gQ : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (hpartial : ∀ᶠ k in atTop, ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) J Q (N k) ∞,
       (V : Set Q) ⊆ Φ.source ∧ Set.EqOn (Φ : Q → N k) (f k) Φ.source)
-    (hconv : ∀ i, MapCInfConvergenceOnCompacts
+    (hconv : ∀ i, Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Subtype.val '' ((j i) ⁻¹' (V : Set Q)))
       (fun k => Geometry.pullbackMetricCoefficients (g k) (f k ∘ jbar i))
       (Geometry.pullbackMetricCoefficients gQ (jbar i))) :
@@ -108,4 +112,4 @@ theorem exists_metricCInfConvergenceOnCompacts_restrict_open_of_local_coefficien
     subst K
     simpa [metricDerivNormSupOn] using hε
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

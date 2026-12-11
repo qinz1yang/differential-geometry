@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
 
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Measure.Area.Manifold
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
+@[expose] public section
 
 noncomputable section
 
@@ -13,8 +15,6 @@ open scoped Bundle Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-
-
 
 def standardEuclideanMetric (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F] :
     SmoothRiemannianMetric 𝓘(ℝ, F) F where
@@ -37,8 +37,8 @@ theorem riemannianDiskArea_standardEuclideanMetric (u : closedDisk → F) :
     riemannianDiskArea (standardEuclideanMetric F) u = euclideanDiskArea u :=
   riemannianArea_standardEuclideanMetric _ _
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_standardEuclideanMetric (x y : F) :
     DifferentialGeometry.riemannianEDistOf
       (standardEuclideanMetric F) x y = edist x y := by

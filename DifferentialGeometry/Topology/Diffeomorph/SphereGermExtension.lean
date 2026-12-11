@@ -1,6 +1,26 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Sphere
-import DifferentialGeometry.Topology.Diffeomorph.SphereExtension
-import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.SphereExtension
+public import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Sphere
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+
+public section
 
 section
 
@@ -11,7 +31,7 @@ noncomputable section
 open Set Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology.Manifold
+namespace DifferentialGeometry.Topology.Diffeomorph
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -23,7 +43,7 @@ theorem exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeom
     ∃ D : Diffeomorph (𝓡 3) (𝓡 3) E3 E3 ∞,
       D '' closedBall (0 : E3) 1 = closedBall (0 : E3) 1 ∧
       ∃ V : Set E3, IsOpen V ∧ sphere (0 : E3) 1 ⊆ V ∧ V ⊆ A.source ∧ EqOn D A V := by
-  obtain ⟨f, hf, _hfi⟩ := exists_sphere_diffeomorph_of_partialDiffeomorph A hsource himage
+  obtain ⟨f, hf, _hfi⟩ := DifferentialGeometry.Topology.Manifold.exists_sphere_diffeomorph_of_partialDiffeomorph A hsource himage
   obtain ⟨D, hnorm, hD⟩ := exists_norm_preserving_diffeomorph_extension_sphere f
   let B := A.trans D.symm.toPartialDiffeomorph
   have hBsource : B.source = A.source := by
@@ -69,7 +89,7 @@ theorem exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeom
     ∃ D : Diffeomorph (𝓡 3) (𝓡 3) E3 E3 ∞,
       D '' closedBall (0 : E3) 1 = closedBall (0 : E3) 1 ∧
       ∃ V : Set E3, IsOpen V ∧ sphere (0 : E3) 1 ⊆ V ∧ V ⊆ A.source ∧ EqOn D A V := by
-  obtain ⟨f, hf, _hfi⟩ := exists_sphere_diffeomorph_of_partialDiffeomorph A hsource himage
+  obtain ⟨f, hf, _hfi⟩ := DifferentialGeometry.Topology.Manifold.exists_sphere_diffeomorph_of_partialDiffeomorph A hsource himage
   obtain ⟨D, hnorm, hD⟩ := exists_norm_preserving_diffeomorph_extension_sphere f
   let B := A.trans D.symm.toPartialDiffeomorph
   have hBsource : B.source = A.source := by
@@ -108,7 +128,7 @@ theorem exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeom
     rw [hH hx]
     exact D.apply_symm_apply (A x)
 
-end DifferentialGeometry.Topology.Manifold
+end DifferentialGeometry.Topology.Diffeomorph
 
 end
 

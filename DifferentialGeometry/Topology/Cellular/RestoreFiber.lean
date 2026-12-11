@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Quotient.SameFibers
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.Quotient.SameFibers
+
+public section
 
 namespace DifferentialGeometry.Topology
 

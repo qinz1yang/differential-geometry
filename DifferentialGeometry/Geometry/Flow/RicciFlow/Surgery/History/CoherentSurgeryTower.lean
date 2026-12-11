@@ -1,25 +1,30 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
+
+@[expose] public section
+
 set_option autoImplicit false
 noncomputable section
 open Set
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private structure IntegerHistory (P : OrientedThreeStage.{u}) (g : P.Metric) (n : ℕ) where
+structure IntegerHistory (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) (n : ℕ) where
   history : RetainedCoreHistory.{u}
   initial : InitialIdentification P g history.toHistory
   horizon_eq : history.horizon = (n : ℝ)
   control : HistoryEventControl history
 
-private def integer_start (P : OrientedThreeStage.{u}) (g : P.Metric) :
+def IntegerHistory.atZero (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     IntegerHistory P g 0 where
   history := RetainedCoreHistory.atZero P g
   initial := InitialIdentification.atZero P g
   horizon_eq := by simp
   control := fun i => Fin.elim0 i
 
-private theorem integer_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem integer_extension {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {n : ℕ} (L : IntegerHistory P g n) :
     ∃ R : IntegerHistory P g (n+1), L.initial.IsPrefixOf R.initial := by
   have ht : L.history.horizon < ((n+1 : ℕ) : ℝ) := by
@@ -29,42 +34,62 @@ private theorem integer_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     general_controlled_history_extension P g L.history L.initial L.control ((n+1 : ℕ) : ℝ) ht
   exact ⟨⟨J,A,hj,hc⟩,ha⟩
 
-private def integer_next {P : OrientedThreeStage.{u}} {g : P.Metric}
+def nextIntegerHistory {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
     {n : ℕ} (L : IntegerHistory P g n) : IntegerHistory P g (n+1) :=
   Classical.choose (integer_extension L)
 
-private theorem integer_next_prefix {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {n : ℕ} (L : IntegerHistory P g n) : L.initial.IsPrefixOf (integer_next L).initial :=
+theorem nextIntegerHistory_prefix {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {n : ℕ} (L : IntegerHistory P g n) : L.initial.IsPrefixOf (nextIntegerHistory L).initial :=
   Classical.choose_spec (integer_extension L)
 
-private def integer_chain (P : OrientedThreeStage.{u}) (g : P.Metric) :
+def IntegerHistory.chain (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     (n : ℕ) → IntegerHistory P g n
-  | 0 => integer_start P g
-  | n+1 => integer_next (integer_chain P g n)
+  | 0 => IntegerHistory.atZero P g
+  | n+1 => nextIntegerHistory (IntegerHistory.chain P g n)
 
-def general_retained_core_tower (P : OrientedThreeStage.{u}) (g : P.Metric) :
+def retainedCoreTower (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric) :
     RetainedCoreObservationTower P g where
-  history := fun n => (integer_chain P g n).history
-  horizon_eq := fun n => (integer_chain P g n).horizon_eq
-  initial := fun n => (integer_chain P g n).initial
+  history := fun n => (IntegerHistory.chain P g n).history
+  horizon_eq := fun n => (IntegerHistory.chain P g n).horizon_eq
+  initial := fun n => (IntegerHistory.chain P g n).initial
   successor := fun n => by
-    have hp := (integer_next_prefix (integer_chain P g n)).1.presentation
-    simpa only [integer_chain, (integer_chain P g n).horizon_eq] using hp
-  initial_successor := fun n => (integer_next_prefix (integer_chain P g n)).2.symm
+    have hp := (nextIntegerHistory_prefix (IntegerHistory.chain P g n)).1.presentation
+    simpa only [IntegerHistory.chain, (IntegerHistory.chain P g n).horizon_eq] using hp
+  initial_successor := fun n => (nextIntegerHistory_prefix (IntegerHistory.chain P g n)).2.symm
 
-theorem general_retained_core_tower_control (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (n : ℕ) : HistoryEventControl ((general_retained_core_tower P g).history n) :=
-  (integer_chain P g n).control
+theorem retainedCoreTower_control (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (n : ℕ) : HistoryEventControl ((retainedCoreTower P g).history n) :=
+  (IntegerHistory.chain P g n).control
 
-theorem general_retained_core_tower_geometry (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (n : ℕ) (i : Fin ((general_retained_core_tower P g).history n).eventCount) :
-    GC.Surgery.ActualMetricEventGeometry
-      (((general_retained_core_tower P g).history n).coreEvent i).toMetricCutCapEvent :=
-  controlled_event_geometry _ (general_retained_core_tower_control P g n i)
+theorem retainedCoreTower_geometry (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (n : ℕ) (i : Fin ((retainedCoreTower P g).history n).eventCount) :
+    DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry
+      (((retainedCoreTower P g).history n).coreEvent i).toMetricCutCapEvent :=
+  controlled_event_geometry _ (retainedCoreTower_control P g n i)
 
-theorem general_retained_core_tower_locally_finite (P : OrientedThreeStage.{u})
+theorem retainedCoreTower_locally_finite (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
     (g : P.Metric) (a b : ℝ) :
-    ((general_retained_core_tower P g).toObservationTower.eventTimes ∩ Icc a b).Finite :=
-  (general_retained_core_tower P g).toObservationTower.eventTimes_finite_Icc a b
+    ((retainedCoreTower P g).toObservationTower.eventTimes ∩ Icc a b).Finite :=
+  (retainedCoreTower P g).toObservationTower.eventTimes_finite_Icc a b
 
-end GC.GeneralFlow
+theorem general_late_prefix_with_initial (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g : P.Metric)
+    (B : ℝ) :
+    let T := (retainedCoreTower P g).toObservationTower
+    ∃ (t : ℝ) (ht : 0 < t), B < t ∧ t ∉ T.eventTimes ∧
+      (T.observe t ht.le).time (Fin.last (T.observe t ht.le).eventCount) < t ∧
+      Nonempty (InitialIdentification P g (T.observe t ht.le)) :=
+  DifferentialGeometry.RicciFlow.Surgery.late_prefix_with_initial _ B
+
+theorem general_late_nonempty_or_absorbing_empty (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u})
+    (g : P.Metric) :
+    let T := (retainedCoreTower P g).toObservationTower
+    (∃ (a : ℝ) (_ha : 0 ≤ a),
+      (∀ (b : ℝ) (hb : 0 ≤ b), a ≤ b →
+        IsEmpty ((T.observe b hb).stage (Fin.last (T.observe b hb).eventCount)).Carrier) ∧
+      (∀ s ∈ T.eventTimes, s ≤ a)) ∨
+    (∀ B : ℝ, ∃ (t : ℝ) (ht : 0 < t), B < t ∧ t ∉ T.eventTimes ∧
+      (T.observe t ht.le).time (Fin.last (T.observe t ht.le).eventCount) < t ∧
+      Nonempty ((T.observe t ht.le).stage (Fin.last (T.observe t ht.le).eventCount)).Carrier) :=
+  DifferentialGeometry.RicciFlow.Surgery.late_nonempty_or_absorbing_empty _
+
+end DifferentialGeometry.RicciFlow.Surgery

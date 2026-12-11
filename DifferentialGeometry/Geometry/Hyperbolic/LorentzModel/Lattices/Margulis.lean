@@ -2,20 +2,24 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Zassenhaus
-import DifferentialGeometry.Topology.Algebra.Group.CosetGrowth
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.ThickPartCompactness
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Zassenhaus
+public import DifferentialGeometry.Topology.Algebra.Group.CosetGrowth
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology Pointwise
 
 namespace DifferentialGeometry.Margulis
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicTransitive
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel
 
 variable {n : ℕ}
 
@@ -66,7 +70,7 @@ theorem exists_displacement_cover (hn : 1 ≤ n) {U : Set (PO n 1)} (hU : U ∈ 
       V⁻¹ ⊆ W⁻¹ := Set.inv_subset_inv.mpr interior_subset
       _ = W := hWinv
   have hC : IsCompact {g : PO n 1 | displacement hn g ≤ 1} :=
-    DirichletDomain.isCompact_orbit_preimage hn 1
+    DirichletDomain.isCompact_orbit_preimage_aux hn 1
   have hcover : {g : PO n 1 | displacement hn g ≤ 1} ⊆ ⋃ c : PO n 1, c • V := by
     intro g _
     exact mem_iUnion.mpr ⟨g, 1, hV1, mul_one g⟩
@@ -98,7 +102,7 @@ theorem smallSubgroup_le (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)) (ε : ℝ) (x :
 
 theorem mem_thickPart_iff_smallSubgroup_eq_bot (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     (ε : ℝ) (x : HUpper n) :
-    x ∈ LatticeCompactness.thickPart hn Γ ε ↔ smallSubgroup hn Γ ε x = ⊥ := by
+    x ∈ Lattices.thickPart hn Γ ε ↔ smallSubgroup hn Γ ε x = ⊥ := by
   constructor
   · intro hx
     apply le_antisymm _ bot_le
@@ -175,7 +179,7 @@ theorem displacement_conj_basepoint (hn : 1 ≤ n) (g a : PO n 1) :
     displacement hn (g⁻¹ * a * g) =
       dist ((poMulAction hn).smul a ((poMulAction hn).smul g basepointH))
         ((poMulAction hn).smul g basepointH) := by
-  have h := LatticeCompactness.displacement_conj hn g a basepointH
+  have h := Lattices.displacement_conj hn g a basepointH
   calc
     displacement hn (g⁻¹ * a * g)
         = dist basepointH ((poMulAction hn).smul (g⁻¹ * a * g) basepointH) :=
@@ -213,7 +217,7 @@ theorem exists_margulis_constant (hn : 1 ≤ n) :
   obtain ⟨g, hg⟩ := exists_po_smul_basepoint hn x
   let e := MulAut.conj g⁻¹
   let Γ' := Γ.map e.toMonoidHom
-  have hΓ' : IsDiscrete (SetLike.coe Γ') := DifferentialGeometry.ProjectiveOrthogonalGroup.Lattices.isDiscrete_map_conj g⁻¹ hΓ
+  have hΓ' : IsDiscrete (SetLike.coe Γ') := DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.isDiscrete_map_conj g⁻¹ hΓ
   have hmap : (smallSubgroup hn Γ ε x).map e.toMonoidHom =
       smallSubgroup hn Γ' ε basepointH := by
     simp only [smallSubgroup, MonoidHom.map_closure]

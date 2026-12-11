@@ -3,11 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
-import DifferentialGeometry.Topology.PlanarJordan.PlaneRectNeighborhood
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Determinant
+module
+
+public import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Determinant
+public import DifferentialGeometry.Topology.PlanarJordan.PlaneRectNeighborhood
+
+public section
 
 open Set Metric Filter Topology Manifold
 open scoped ContDiff Manifold
@@ -110,7 +112,7 @@ theorem exists_smooth_arc_in_charts (h : M ≃ₜ N)
       (a.symm.isLocalDiffeomorphAt 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ (a.map_source hva)).comp
         𝓘(ℝ, Plane) N (g := fun w => b.symm (ψ w))
         (by simpa only [hav] using hψb)
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := fun y =>
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := fun y =>
       b.symm (ψ (a.symm y))) _ hlift
     have hTa : IsOpen (a '' T) :=
       a.toOpenPartialHomeomorph.isOpen_image_of_subset_source hT (hTR.trans hR)
@@ -127,7 +129,7 @@ theorem exists_smooth_arc_in_charts (h : M ≃ₜ N)
     rw [hframe v (hR (hTR hv))]
     exact hmaps v hv
   · intro x hx hlocalx
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hlocalx
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ hlocalx
     filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hx] with y hy
     exact hgout hy
 

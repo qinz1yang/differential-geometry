@@ -1,18 +1,20 @@
-import DifferentialGeometry.Analysis.ODE.Stability.Tube
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.CalabiSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.RicciBound
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+public section
+
+
+namespace DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall
 
 noncomputable section
 
-open Bundle Manifold Set
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open scoped Manifold ContDiff ENNReal Topology
+open _root_.Bundle _root_.Manifold Set
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
 universe u uE uH
 
@@ -22,32 +24,32 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [SigmaCompactSpace M] in
 private theorem arcLength_contOn
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
     {a b t : Real} (hab : a ≤ b)
     (hcar : Set.Icc 0 t ⊆ D.carrier)
     (gamma : Real → M)
     (hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma) :
     ContinuousOn
-      (fun s ↦ Variation.arcLength
-        (I := I) (S.base.metric s) gamma a b)
+      (fun s ↦ DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
+        (I := I) (S.metric s) gamma a b)
       (Set.Icc 0 t) := by
   classical
   let v : (u : Real) → TangentSpace I (gamma u) :=
     fun u ↦ mfderiv 𝓘(Real, Real) I gamma u (1 : Real)
   let F : Real × Real → Real := fun q ↦
-    Real.sqrt ((S.base.metric q.1).inner (gamma q.2) (v q.2) (v q.2))
+    Real.sqrt ((S.metric q.1).inner (gamma q.2) (v q.2) (v q.2))
   let K : Set (Real × Real) := Set.Icc 0 t ×ˢ Set.Icc a b
   have hvLift : Continuous (fun u : Real ↦
       TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
         (gamma u) (v u)) := by
     have h :=
-      DifferentialGeometry.Geometry.Riemannian.MFDerivAlongCurve.continuous_tangentMap_unitLift
+      DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.continuous_tangentMap_unitLift
         (I := I) (M := M) (γ := gamma) (by norm_num) hgamma
     simpa only [v, tangentMap] using h
   have hFcont : ContinuousOn F K := by
@@ -71,16 +73,15 @@ private theorem arcLength_contOn
         (v := fun _i q ↦ v ((q : Real × Real).2)) hvec
     exact (Real.continuous_sqrt.comp heval).congr (fun q ↦ by
       change Real.sqrt _ = Real.sqrt
-        ((S.base.metric ((q : Real × Real).1)).inner
+        ((S.metric ((q : Real × Real).1)).inner
           (gamma ((q : Real × Real).2))
           (v ((q : Real × Real).2)) (v ((q : Real × Real).2)))
       dsimp only
-      rw [Tensor0SBundle.metricTensorField_apply]
-      rfl)
+      rw [DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField_apply])
   have hKcompact : IsCompact K := isCompact_Icc.prod isCompact_Icc
   obtain ⟨C, hC⟩ := hKcompact.exists_bound_of_continuousOn hFcont
   intro s hs
-  unfold Variation.arcLength
+  unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
   apply intervalIntegral.continuousWithinAt_of_dominated_interval
       (F := fun r u ↦ F (r, u)) (bound := fun _ ↦ C)
       (s := Set.Icc 0 t)
@@ -110,31 +111,31 @@ private theorem arcLength_contOn
       rfl
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem dist0_le_core
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : Real} (ht : 0 ≤ t)
     (hreg : Set.Ioo 0 t ⊆ D.regular)
     (htB : Set.Icc 0 t ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
     (hcomplete_t :
-      RiemannianMetricComplete (I := I) (S.base.metric t))
+      RiemannianMetricComplete (I := I) (S.metric t))
     {x : M}
     (hx : ENNReal.ofReal
           (Real.exp
             (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * t)) *
-        riemannianEDistOf (I := I) (S.base.metric t) B.center x <
+        riemannianEDistOf (I := I) (S.metric t) B.center x <
           ENNReal.ofReal B.radius) :
-    riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric 0) B.center x ≤
       ENNReal.ofReal
           (Real.exp
             (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * t)) *
-        riemannianEDistOf (I := I) (S.base.metric t) B.center x := by
+        riemannianEDistOf (I := I) (S.metric t) B.center x := by
   classical
   let : T2Space (TangentBundle I M) := inferInstance
   by_cases hOx : B.center = x
@@ -150,21 +151,21 @@ private theorem dist0_le_core
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : T3Space M := inferInstance
   let : RiemannianBundle (fun y : M ↦ TangentSpace I y) :=
-    ⟨(S.base.metric t).toRiemannianMetric⟩
+    ⟨(S.metric t).toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E
       (fun y : M ↦ TangentSpace I y) :=
-    ⟨⟨(S.base.metric t).inner,
-      (S.base.metric t).contMDiff.continuous,
+    ⟨⟨(S.metric t).inner,
+      (S.metric t).contMDiff.continuous,
       by intro y v w; rfl⟩⟩
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : CompleteSpace M := hcomplete_t.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t) := by
+  have hEnorm : IsMetricNorm (I := I) (M := M) (S.metric t) := by
     intro y w
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     congr 2
   let d : Real := Module.finrank Real E
   let Lambda : Real := d ^ 2 / B.radius ^ 2
-  let g := S.base.metric t
+  let g := S.metric t
   have hLambda : 0 < Lambda := by
     have hdNat : 0 < Module.finrank Real E :=
       Nat.pos_of_ne_zero (NeZero.ne _)
@@ -173,12 +174,12 @@ private theorem dist0_le_core
       exact_mod_cast hdNat
     exact div_pos (sq_pos_of_pos hd) (sq_pos_of_pos B.radius_pos)
   have hdist_t :
-      riemannianEDistOf (I := I) (S.base.metric t) B.center x =
+      riemannianEDistOf (I := I) (S.metric t) B.center x =
         riemannianEDist I B.center x := by
     exact riemannianEDistOf_eq_riemannianEDist
-      (I := I) (S.base.metric t) hEnorm B.center x
+      (I := I) (S.metric t) hEnorm B.center x
   have hfin_t :
-      riemannianEDistOf (I := I) (S.base.metric t) B.center x ≠
+      riemannianEDistOf (I := I) (S.metric t) B.center x ≠
         (⊤ : ENNReal) := by
     intro htop
     have hcoef0 :
@@ -189,16 +190,16 @@ private theorem dist0_le_core
   have hfin : riemannianEDist I B.center x ≠ (⊤ : ENNReal) := by
     simpa only [hdist_t] using hfin_t
   obtain ⟨v, hv_exp, hv_speed⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm B.center x hfin
+    DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top g hEnorm B.center x hfin
   let gamma : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm B.center v
   let L : Real → Real := fun s ↦
-    Variation.arcLength (I := I) (S.base.metric s) gamma 0 1
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric s) gamma 0 1
   let f : Real → Real := fun s ↦ Real.exp (Lambda * s) * L s
   have hvne : v ≠ 0 := by
     intro hv
     have hexp := hv_exp
-    rw [hv, expMapIntrinsic_zero] at hexp
+    rw [hv, DifferentialGeometry.Geometry.Exponential.expMapIntrinsic_zero] at hexp
     exact hOx hexp
   have hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma := by
     exact contMDiffOn_univ.mp
@@ -207,26 +208,26 @@ private theorem dist0_le_core
   have hvel : ∀ u ∈ Set.Icc (0 : Real) 1,
       mfderiv 𝓘(Real, Real) I gamma u (1 : Real) ≠ 0 := by
     intro u _hu
-    exact intrinsicGeo_velocity_ne (I := I) g hEnorm B.center v hvne u
+    exact DifferentialGeometry.Geometry.Exponential.intrinsicGeo_velocity_ne (I := I) g hEnorm B.center v hvne u
   have hL_t : L t = (riemannianEDistOf
-      (I := I) (S.base.metric t) B.center x).toReal := by
+      (I := I) (S.metric t) B.center x).toReal := by
     have hI : L t = ∫ _u in (0 : ℝ)..1, Real.sqrt (g.inner B.center v v) := by
       dsimp only [L]
-      unfold Variation.arcLength
+      unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
       apply intervalIntegral.integral_congr
       intro u _
-      exact congrArg Real.sqrt (intrinsicGeodesic_speedSq_eq g hEnorm B.center v u)
+      exact congrArg Real.sqrt (DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_speedSq_eq g hEnorm B.center v u)
     rw [hI, intervalIntegral.integral_const, smul_eq_mul]
     simpa only [sub_zero, one_mul, ← hdist_t] using hv_speed
   have hf_t :
       f t = Real.exp (Lambda * t) *
         (riemannianEDistOf
-          (I := I) (S.base.metric t) B.center x).toReal := by
+          (I := I) (S.metric t) B.center x).toReal := by
     simp only [f, hL_t]
   have hf_t_lt : f t < B.radius := by
     have hmulfin :
         ENNReal.ofReal (Real.exp (Lambda * t)) *
-            riemannianEDistOf (I := I) (S.base.metric t) B.center x ≠
+            riemannianEDistOf (I := I) (S.metric t) B.center x ≠
           (⊤ : ENNReal) :=
       ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin_t
     have hreal :=
@@ -240,7 +241,7 @@ private theorem dist0_le_core
   have hL_nonneg : ∀ s : Real, 0 ≤ L s := by
     intro s
     dsimp only [L]
-    unfold Variation.arcLength
+    unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
     exact intervalIntegral.integral_nonneg zero_le_one
       (fun u _hu ↦ Real.sqrt_nonneg _)
   have hL_diff : ∀ s ∈ Set.Ioo 0 t, DifferentiableAt Real L s := by
@@ -273,17 +274,17 @@ private theorem dist0_le_core
         gamma u ∈ B.setAt s := by
       intro u hu
       have hprefix :
-          Variation.arcLength (I := I) (S.base.metric s) gamma 0 u ≤
+          DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric s) gamma 0 u ≤
             L s := by
-        apply Variation.arcLength_mono_interval (S.base.metric s) gamma le_rfl hu.1 hu.2
+        apply DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength_mono_interval (S.metric s) gamma le_rfl hu.1 hu.2
         apply MeasureTheory.IntegrableOn.intervalIntegrable
         rw [uIcc_of_le zero_le_one]
-        exact Geodesic.speedSqrt_integrableOn_Icc_of_C1
-          (S.base.metric s) zero_le_one hgamma.contMDiffOn
+        exact DifferentialGeometry.Geometry.Comparison.Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
+          (S.metric s) zero_le_one hgamma.contMDiffOn
       have hgamma_u : ContMDiffOn 𝓘(Real, Real) I 1 gamma
           (Set.Icc 0 u) := hgamma.contMDiffOn
-      have hedist := edistOf_le_arcLength
-        (I := I) (S.base.metric s) hu.1 hgamma_u
+      have hedist := riemannianEDistOf_le_arcLength
+        (I := I) (S.metric s) hu.1 hgamma_u
       rw [show gamma 0 = B.center by
         exact intrinsicGeodesic_zero
           (I := I) g hEnorm B.center v] at hedist
@@ -302,7 +303,7 @@ private theorem dist0_le_core
             (hreg hs)
             gamma hgamma hvel
             (fun u hu ↦ by
-              have hRic := ricci_abs_of_rm
+              have hRic := Perelman.ricci_abs_of_rm
                 (I := I) B hB (htB hsIcc) (hcurve u hu)
                   (mfderiv 𝓘(Real, Real) I gamma u (1 : Real))
               rw [hsqrt] at hRic
@@ -342,10 +343,10 @@ private theorem dist0_le_core
   have hf0_le : f 0 ≤ f t :=
     hf_mono (left_mem_Icc.mpr ht) (right_mem_Icc.mpr ht) ht
   have hdist0 :
-      riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≤
+      riemannianEDistOf (I := I) (S.metric 0) B.center x ≤
         ENNReal.ofReal (L 0) := by
-    have hedist := edistOf_le_arcLength
-      (I := I) (S.base.metric 0) zero_le_one hgamma.contMDiffOn
+    have hedist := riemannianEDistOf_le_arcLength
+      (I := I) (S.metric 0) zero_le_one hgamma.contMDiffOn
     rw [show gamma 0 = B.center by
       exact intrinsicGeodesic_zero
         (I := I) g hEnorm B.center v,
@@ -354,56 +355,56 @@ private theorem dist0_le_core
     exact hedist
   have hlen : L 0 ≤ Real.exp (Lambda * t) *
       (riemannianEDistOf
-        (I := I) (S.base.metric t) B.center x).toReal := by
+        (I := I) (S.metric t) B.center x).toReal := by
     calc
       L 0 = f 0 := by simp only [f, mul_zero, Real.exp_zero, one_mul]
       _ ≤ f t := hf0_le
       _ = Real.exp (Lambda * t) *
           (riemannianEDistOf
-            (I := I) (S.base.metric t) B.center x).toReal := hf_t
+            (I := I) (S.metric t) B.center x).toReal := hf_t
   calc
-    riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric 0) B.center x ≤
         ENNReal.ofReal (L 0) := hdist0
     _ ≤ ENNReal.ofReal (Real.exp (Lambda * t) *
         (riemannianEDistOf
-          (I := I) (S.base.metric t) B.center x).toReal) :=
+          (I := I) (S.metric t) B.center x).toReal) :=
       ENNReal.ofReal_le_ofReal hlen
     _ = ENNReal.ofReal (Real.exp (Lambda * t)) *
         riemannianEDistOf
-          (I := I) (S.base.metric t) B.center x := by
+          (I := I) (S.metric t) B.center x := by
       rw [ENNReal.ofReal_mul (Real.exp_pos _).le,
         ENNReal.ofReal_toReal hfin_t]
     _ = ENNReal.ofReal
           (Real.exp
             (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * t)) *
-        riemannianEDistOf (I := I) (S.base.metric t) B.center x := by
+        riemannianEDistOf (I := I) (S.metric t) B.center x := by
       rfl
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem dist0_fwd_core
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {t : Real} (ht : 0 ≤ t)
     (hreg : Set.Ioo 0 t ⊆ D.regular)
     (htB : Set.Icc 0 t ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
-    (hcomplete_0 : RiemannianMetricComplete (I := I) (S.base.metric 0))
+    (hcomplete_0 : RiemannianMetricComplete (I := I) (S.metric 0))
     {x : M}
     (hx : ENNReal.ofReal
           (Real.exp
             (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * t)) *
-        riemannianEDistOf (I := I) (S.base.metric 0) B.center x <
+        riemannianEDistOf (I := I) (S.metric 0) B.center x <
           ENNReal.ofReal B.radius) :
-    riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric t) B.center x ≤
       ENNReal.ofReal
           (Real.exp
             (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * t)) *
-        riemannianEDistOf (I := I) (S.base.metric 0) B.center x := by
+        riemannianEDistOf (I := I) (S.metric 0) B.center x := by
   classical
   let : T2Space (TangentBundle I M) := inferInstance
   by_cases hOx : B.center = x
@@ -417,19 +418,19 @@ private theorem dist0_fwd_core
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : T3Space M := inferInstance
   let : RiemannianBundle (fun y : M ↦ TangentSpace I y) :=
-    ⟨(S.base.metric 0).toRiemannianMetric⟩
+    ⟨(S.metric 0).toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y) :=
-    ⟨⟨(S.base.metric 0).inner, (S.base.metric 0).contMDiff.continuous,
+    ⟨⟨(S.metric 0).inner, (S.metric 0).contMDiff.continuous,
       by intro y v w; rfl⟩⟩
   let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
   let : CompleteSpace M := hcomplete_0.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric 0) := by
+  have hEnorm : IsMetricNorm (I := I) (M := M) (S.metric 0) := by
     intro y w
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     congr 2
   let d : Real := Module.finrank Real E
   let Lambda : Real := d ^ 2 / B.radius ^ 2
-  let g := S.base.metric 0
+  let g := S.metric 0
   have hLambda : 0 < Lambda := by
     have hdNat : 0 < Module.finrank Real E := Nat.pos_of_ne_zero (NeZero.ne _)
     have hd : 0 < d := by
@@ -437,12 +438,12 @@ private theorem dist0_fwd_core
       exact_mod_cast hdNat
     exact div_pos (sq_pos_of_pos hd) (sq_pos_of_pos B.radius_pos)
   have hdist_0 :
-      riemannianEDistOf (I := I) (S.base.metric 0) B.center x =
+      riemannianEDistOf (I := I) (S.metric 0) B.center x =
         riemannianEDist I B.center x :=
     riemannianEDistOf_eq_riemannianEDist
-      (I := I) (S.base.metric 0) hEnorm B.center x
+      (I := I) (S.metric 0) hEnorm B.center x
   have hfin_0 :
-      riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≠
+      riemannianEDistOf (I := I) (S.metric 0) B.center x ≠
         (⊤ : ENNReal) := by
     intro htop
     have hcoef0 : ENNReal.ofReal (Real.exp (Lambda * t)) ≠ 0 :=
@@ -452,15 +453,15 @@ private theorem dist0_fwd_core
   have hfin : riemannianEDist I B.center x ≠ (⊤ : ENNReal) := by
     simpa only [hdist_0] using hfin_0
   obtain ⟨v, hv_exp, hv_speed⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm B.center x hfin
+    DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top g hEnorm B.center x hfin
   let gamma : Real → M := intrinsicGeodesic (I := I) g hEnorm B.center v
   let L : Real → Real := fun s ↦
-    Variation.arcLength (I := I) (S.base.metric s) gamma 0 1
+    DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength (I := I) (S.metric s) gamma 0 1
   let f : Real → Real := fun s ↦ Real.exp (Lambda * (t - s)) * L s
   have hvne : v ≠ 0 := by
     intro hv
     have hexp := hv_exp
-    rw [hv, expMapIntrinsic_zero] at hexp
+    rw [hv, DifferentialGeometry.Geometry.Exponential.expMapIntrinsic_zero] at hexp
     exact hOx hexp
   have hgamma : ContMDiff 𝓘(Real, Real) I 1 gamma :=
     contMDiffOn_univ.mp
@@ -468,23 +469,23 @@ private theorem dist0_fwd_core
   have hvel : ∀ u ∈ Set.Icc (0 : Real) 1,
       mfderiv 𝓘(Real, Real) I gamma u (1 : Real) ≠ 0 := by
     intro u _hu
-    exact intrinsicGeo_velocity_ne (I := I) g hEnorm B.center v hvne u
+    exact DifferentialGeometry.Geometry.Exponential.intrinsicGeo_velocity_ne (I := I) g hEnorm B.center v hvne u
   have hL_0 : L 0 = (riemannianEDistOf
-      (I := I) (S.base.metric 0) B.center x).toReal := by
+      (I := I) (S.metric 0) B.center x).toReal := by
     have hI : L 0 = ∫ _u in (0 : ℝ)..1, Real.sqrt (g.inner B.center v v) := by
       dsimp only [L]
-      unfold Variation.arcLength
+      unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
       apply intervalIntegral.integral_congr
       intro u _
-      exact congrArg Real.sqrt (intrinsicGeodesic_speedSq_eq g hEnorm B.center v u)
+      exact congrArg Real.sqrt (DifferentialGeometry.Geometry.Exponential.intrinsicGeodesic_speedSq_eq g hEnorm B.center v u)
     rw [hI, intervalIntegral.integral_const, smul_eq_mul]
     simpa only [sub_zero, one_mul, ← hdist_0] using hv_speed
   have hf_0 : f 0 = Real.exp (Lambda * t) *
-      (riemannianEDistOf (I := I) (S.base.metric 0) B.center x).toReal := by
+      (riemannianEDistOf (I := I) (S.metric 0) B.center x).toReal := by
     simp only [f, hL_0, sub_zero]
   have hf_0_lt : f 0 < B.radius := by
     have hmulfin : ENNReal.ofReal (Real.exp (Lambda * t)) *
-          riemannianEDistOf (I := I) (S.base.metric 0) B.center x ≠
+          riemannianEDistOf (I := I) (S.metric 0) B.center x ≠
         (⊤ : ENNReal) :=
       ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin_0
     have hreal := (ENNReal.toReal_lt_toReal hmulfin ENNReal.ofReal_ne_top).2
@@ -496,7 +497,7 @@ private theorem dist0_fwd_core
   have hL_nonneg : ∀ s : Real, 0 ≤ L s := by
     intro s
     dsimp only [L]
-    unfold Variation.arcLength
+    unfold DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
     exact intervalIntegral.integral_nonneg zero_le_one
       (fun u _hu ↦ Real.sqrt_nonneg _)
   have hL_diff : ∀ s ∈ Set.Ioo 0 t, DifferentiableAt Real L s := by
@@ -525,15 +526,15 @@ private theorem dist0_fwd_core
           _ ≤ B.radius := hfs
     have hcurve : ∀ u ∈ Set.Icc (0 : Real) 1, gamma u ∈ B.setAt s := by
       intro u hu
-      have hprefix : Variation.arcLength
-          (I := I) (S.base.metric s) gamma 0 u ≤ L s := by
-        apply Variation.arcLength_mono_interval (S.base.metric s) gamma le_rfl hu.1 hu.2
+      have hprefix : DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
+          (I := I) (S.metric s) gamma 0 u ≤ L s := by
+        apply DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength_mono_interval (S.metric s) gamma le_rfl hu.1 hu.2
         apply MeasureTheory.IntegrableOn.intervalIntegrable
         rw [uIcc_of_le zero_le_one]
-        exact Geodesic.speedSqrt_integrableOn_Icc_of_C1
-          (S.base.metric s) zero_le_one hgamma.contMDiffOn
-      have hedist := edistOf_le_arcLength
-        (I := I) (S.base.metric s) hu.1 hgamma.contMDiffOn
+        exact DifferentialGeometry.Geometry.Comparison.Variation.Curve.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
+          (S.metric s) zero_le_one hgamma.contMDiffOn
+      have hedist := riemannianEDistOf_le_arcLength
+        (I := I) (S.metric s) hu.1 hgamma.contMDiffOn
       rw [show gamma 0 = B.center by
         exact intrinsicGeodesic_zero (I := I) g hEnorm B.center v] at hedist
       exact hedist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2
@@ -550,7 +551,7 @@ private theorem dist0_fwd_core
             (I := I) S hS (A := Lambda) zero_le_one
             (hreg hs) gamma hgamma hvel
             (fun u hu ↦ by
-              have hRic := ricci_abs_of_rm
+              have hRic := Perelman.ricci_abs_of_rm
                 (I := I) B hB (htB hsIcc) (hcurve u hu)
                   (mfderiv 𝓘(Real, Real) I gamma u (1 : Real))
               rw [hsqrt] at hRic
@@ -571,7 +572,7 @@ private theorem dist0_fwd_core
           ((hasDerivAt_const s Lambda).mul
             ((hasDerivAt_const s t).sub (hasDerivAt_id s)))).deriv using 1
         all_goals simp only [Function.comp_def, Pi.mul_apply, Pi.sub_apply, id_eq]
-        all_goals ring]
+        ring]
       ring
     refine ⟨hfDiff, ?_⟩
     rw [hfDeriv]
@@ -589,70 +590,70 @@ private theorem dist0_fwd_core
       exact (hlocal s hs (hbelow s ⟨hs.1.le, hs.2.le⟩).le).2
   have hf_t_le : f t ≤ f 0 :=
     hf_anti (left_mem_Icc.mpr ht) (right_mem_Icc.mpr ht) ht
-  have hdist_t : riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
+  have hdist_t : riemannianEDistOf (I := I) (S.metric t) B.center x ≤
       ENNReal.ofReal (L t) := by
-    have hedist := edistOf_le_arcLength
-      (I := I) (S.base.metric t) zero_le_one hgamma.contMDiffOn
+    have hedist := riemannianEDistOf_le_arcLength
+      (I := I) (S.metric t) zero_le_one hgamma.contMDiffOn
     rw [show gamma 0 = B.center by
       exact intrinsicGeodesic_zero (I := I) g hEnorm B.center v,
       show gamma 1 = x by
         simpa only [gamma, expMapIntrinsic_def] using hv_exp] at hedist
     exact hedist
   have hlen : L t ≤ Real.exp (Lambda * t) *
-      (riemannianEDistOf (I := I) (S.base.metric 0) B.center x).toReal := by
+      (riemannianEDistOf (I := I) (S.metric 0) B.center x).toReal := by
     calc
       L t = f t := by simp only [f, sub_self, mul_zero, Real.exp_zero, one_mul]
       _ ≤ f 0 := hf_t_le
       _ = Real.exp (Lambda * t) *
-          (riemannianEDistOf (I := I) (S.base.metric 0) B.center x).toReal := hf_0
+          (riemannianEDistOf (I := I) (S.metric 0) B.center x).toReal := hf_0
   calc
-    riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric t) B.center x ≤
         ENNReal.ofReal (L t) := hdist_t
     _ ≤ ENNReal.ofReal (Real.exp (Lambda * t) *
-        (riemannianEDistOf (I := I) (S.base.metric 0) B.center x).toReal) :=
+        (riemannianEDistOf (I := I) (S.metric 0) B.center x).toReal) :=
       ENNReal.ofReal_le_ofReal hlen
     _ = ENNReal.ofReal (Real.exp (Lambda * t)) *
-        riemannianEDistOf (I := I) (S.base.metric 0) B.center x := by
+        riemannianEDistOf (I := I) (S.metric 0) B.center x := by
       rw [ENNReal.ofReal_mul (Real.exp_pos _).le, ENNReal.ofReal_toReal hfin_0]
     _ = ENNReal.ofReal
           (Real.exp
             (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * t)) *
-        riemannianEDistOf (I := I) (S.base.metric 0) B.center x := by rfl
+        riemannianEDistOf (I := I) (S.metric 0) B.center x := by rfl
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 private theorem distPair_core
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {s t : Real} (hst : s ≤ t)
     (hreg : Set.Ioo s t ⊆ D.regular)
     (hstB : Set.Icc s t ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
-    (hcomplete_s : RiemannianMetricComplete (I := I) (S.base.metric s))
-    (hcomplete_t : RiemannianMetricComplete (I := I) (S.base.metric t))
+    (hcomplete_s : RiemannianMetricComplete (I := I) (S.metric s))
+    (hcomplete_t : RiemannianMetricComplete (I := I) (S.metric t))
     {x : M}
     (hx : ENNReal.ofReal
           (Real.exp
             (2 * ((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) *
               (t - s))) *
-        riemannianEDistOf (I := I) (S.base.metric s) B.center x <
+        riemannianEDistOf (I := I) (S.metric s) B.center x <
           ENNReal.ofReal B.radius) :
-    riemannianEDistOf (I := I) (S.base.metric s) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric s) B.center x ≤
         ENNReal.ofReal (Real.exp
           (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric t) B.center x ∧
-      riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
+          riemannianEDistOf (I := I) (S.metric t) B.center x ∧
+      riemannianEDistOf (I := I) (S.metric t) B.center x ≤
         ENNReal.ofReal (Real.exp
           (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center x := by
+          riemannianEDistOf (I := I) (S.metric s) B.center x := by
   let delta : Real := t - s
   let d : Real := Module.finrank Real E
   let Lambda : Real := d ^ 2 / B.radius ^ 2
   let D' := D.timeShift s
-  let S' : SolutionOn (I := I) (M := M) D' := S.timeShift s
-  let time' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D' :=
+  let S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := S.timeShift s
+  let time' : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D' :=
     ⟨(time : Real) - s, by
       change (time : Real) - s + s ∈ D.carrier
       simpa only [sub_add_cancel] using time.2⟩
@@ -661,7 +662,7 @@ private theorem distPair_core
     radius := B.radius
     radius_pos := B.radius_pos }
   have hdelta : 0 ≤ delta := sub_nonneg.mpr hst
-  have hS' : IsSolutionOn (I := I) S' := by
+  have hS' : IsSolutionOn (I := I) S' D' := by
     simpa only [S'] using isSolutionOn_timeShift (I := I) hS s
   have hB' : B'.IsRmControlled := by
     constructor
@@ -677,10 +678,10 @@ private theorem distPair_core
         constructor <;> linarith [hr.1, hr.2]
       have hy' : y ∈ B.setAt (r + s) := by
         simpa only [B', FlowMetricBall.setAt, S',
-          SolutionOn.timeShift_base_metric] using hy
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric] using hy
       have hraw := hB.2 (r + s) hr' y hy'
       simpa only [B', FlowMetricBall.rmNormSq, S',
-        SolutionOn.timeShift_base_metric, SolutionFamily.rm04] using hraw
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04] using hraw
   have hreg' : Set.Ioo 0 delta ⊆ D'.regular := by
     intro r hr
     change r + s ∈ D.regular
@@ -697,11 +698,11 @@ private theorem distPair_core
     dsimp only [B', time']
     constructor <;> linarith [hraw.1, hraw.2]
   have hcomplete_0' :
-      RiemannianMetricComplete (I := I) (S'.base.metric 0) := by
-    simpa only [S', SolutionOn.timeShift_base_metric, zero_add] using hcomplete_s
+      RiemannianMetricComplete (I := I) (S'.metric 0) := by
+    simpa only [S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add] using hcomplete_s
   have hcomplete_delta' :
-      RiemannianMetricComplete (I := I) (S'.base.metric delta) := by
-    simpa only [S', SolutionOn.timeShift_base_metric, delta, sub_add_cancel] using
+      RiemannianMetricComplete (I := I) (S'.metric delta) := by
+    simpa only [S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, delta, sub_add_cancel] using
       hcomplete_t
   have hLambda : 0 ≤ Lambda :=
     div_nonneg (sq_nonneg d) (sq_nonneg B.radius)
@@ -710,19 +711,19 @@ private theorem distPair_core
     ENNReal.ofReal_le_ofReal
       (Real.exp_le_exp.mpr (by nlinarith [hLambda, hdelta]))
   have hx_one : ENNReal.ofReal (Real.exp (Lambda * delta)) *
-        riemannianEDistOf (I := I) (S.base.metric s) B.center x <
+        riemannianEDistOf (I := I) (S.metric s) B.center x <
       ENNReal.ofReal B.radius := by
     exact (mul_le_mul_left hcoef _).trans_lt
       (by simpa only [Lambda, delta, d] using hx)
   have hforward' := dist0_fwd_core (I := I) hS' B' hB' hdelta hreg' hstB'
     hcomplete_0' (x := x) (by
-      simpa only [B', S', SolutionOn.timeShift_base_metric, zero_add,
+      simpa only [B', S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add,
         Lambda, delta, d] using hx_one)
   have hforward :
-      riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
+      riemannianEDistOf (I := I) (S.metric t) B.center x ≤
         ENNReal.ofReal (Real.exp (Lambda * delta)) *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center x := by
-    simpa only [B', S', SolutionOn.timeShift_base_metric, zero_add,
+          riemannianEDistOf (I := I) (S.metric s) B.center x := by
+    simpa only [B', S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add,
       delta, sub_add_cancel, Lambda, d] using hforward'
   have hcoef_mul : ENNReal.ofReal (Real.exp (Lambda * delta)) *
         ENNReal.ofReal (Real.exp (Lambda * delta)) =
@@ -731,61 +732,61 @@ private theorem distPair_core
     congr 2
     ring
   have hx_late : ENNReal.ofReal (Real.exp (Lambda * delta)) *
-        riemannianEDistOf (I := I) (S.base.metric t) B.center x <
+        riemannianEDistOf (I := I) (S.metric t) B.center x <
       ENNReal.ofReal B.radius := by
     calc
       ENNReal.ofReal (Real.exp (Lambda * delta)) *
-          riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
+          riemannianEDistOf (I := I) (S.metric t) B.center x ≤
           ENNReal.ofReal (Real.exp (Lambda * delta)) *
             (ENNReal.ofReal (Real.exp (Lambda * delta)) *
               riemannianEDistOf
-                (I := I) (S.base.metric s) B.center x) :=
+                (I := I) (S.metric s) B.center x) :=
         mul_le_mul_right hforward _
       _ = ENNReal.ofReal (Real.exp (2 * Lambda * delta)) *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center x := by
+          riemannianEDistOf (I := I) (S.metric s) B.center x := by
         rw [← mul_assoc, hcoef_mul]
       _ < ENNReal.ofReal B.radius := by
         simpa only [Lambda, delta, d] using hx
   have hback' := dist0_le_core (I := I) hS' B' hB' hdelta hreg' hstB'
     hcomplete_delta' (x := x) (by
-      simpa only [B', S', SolutionOn.timeShift_base_metric, delta,
+      simpa only [B', S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, delta,
         sub_add_cancel, Lambda, d] using hx_late)
   have hback :
-      riemannianEDistOf (I := I) (S.base.metric s) B.center x ≤
+      riemannianEDistOf (I := I) (S.metric s) B.center x ≤
         ENNReal.ofReal (Real.exp (Lambda * delta)) *
-          riemannianEDistOf (I := I) (S.base.metric t) B.center x := by
-    simpa only [B', S', SolutionOn.timeShift_base_metric, zero_add,
+          riemannianEDistOf (I := I) (S.metric t) B.center x := by
+    simpa only [B', S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add,
       delta, sub_add_cancel, Lambda, d] using hback'
   exact ⟨by simpa only [Lambda, delta, d] using hback,
     by simpa only [Lambda, delta, d] using hforward⟩
 
 theorem riemannianEDistOf_le_exp_mul
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {s t : Real} (hst : s ≤ t)
     (hreg : Set.Ioo s t ⊆ D.regular)
     (hstB : Set.Icc s t ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
-    (hcomplete_t : RiemannianMetricComplete (I := I) (S.base.metric t))
+    (hcomplete_t : RiemannianMetricComplete (I := I) (S.metric t))
     {x : M}
     (hx : ENNReal.ofReal
           (Real.exp
             (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) *
               (t - s))) *
-        riemannianEDistOf (I := I) (S.base.metric t) B.center x <
+        riemannianEDistOf (I := I) (S.metric t) B.center x <
           ENNReal.ofReal B.radius) :
-    riemannianEDistOf (I := I) (S.base.metric s) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric s) B.center x ≤
         ENNReal.ofReal (Real.exp
           (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric t) B.center x := by
+          riemannianEDistOf (I := I) (S.metric t) B.center x := by
   let delta : Real := t - s
   let d : Real := Module.finrank Real E
   let Lambda : Real := d ^ 2 / B.radius ^ 2
   let D' := D.timeShift s
-  let S' : SolutionOn (I := I) (M := M) D' := S.timeShift s
-  let time' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D' :=
+  let S' : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) := S.timeShift s
+  let time' : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D' :=
     ⟨(time : Real) - s, by
       change (time : Real) - s + s ∈ D.carrier
       simpa only [sub_add_cancel] using time.2⟩
@@ -794,7 +795,7 @@ theorem riemannianEDistOf_le_exp_mul
     radius := B.radius
     radius_pos := B.radius_pos }
   have hdelta : 0 ≤ delta := sub_nonneg.mpr hst
-  have hS' : IsSolutionOn (I := I) S' := by
+  have hS' : IsSolutionOn (I := I) S' D' := by
     simpa only [S'] using isSolutionOn_timeShift (I := I) hS s
   have hB' : B'.IsRmControlled := by
     constructor
@@ -810,10 +811,10 @@ theorem riemannianEDistOf_le_exp_mul
         constructor <;> linarith [hr.1, hr.2]
       have hy' : y ∈ B.setAt (r + s) := by
         simpa only [B', FlowMetricBall.setAt, S',
-          SolutionOn.timeShift_base_metric] using hy
+          DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric] using hy
       have hraw := hB.2 (r + s) hr' y hy'
       simpa only [B', FlowMetricBall.rmNormSq, S',
-        SolutionOn.timeShift_base_metric, SolutionFamily.rm04] using hraw
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04] using hraw
   have hreg' : Set.Ioo 0 delta ⊆ D'.regular := by
     intro r hr
     change r + s ∈ D.regular
@@ -830,42 +831,42 @@ theorem riemannianEDistOf_le_exp_mul
     dsimp only [B', time']
     constructor <;> linarith [hraw.1, hraw.2]
   have hcomplete_delta' :
-      RiemannianMetricComplete (I := I) (S'.base.metric delta) := by
-    simpa only [S', SolutionOn.timeShift_base_metric, delta, sub_add_cancel] using
+      RiemannianMetricComplete (I := I) (S'.metric delta) := by
+    simpa only [S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, delta, sub_add_cancel] using
       hcomplete_t
   have hback := dist0_le_core
     (I := I) hS' B' hB' hdelta hreg' hstB' hcomplete_delta' (x := x) (by
-      simpa only [B', S', SolutionOn.timeShift_base_metric, delta,
+      simpa only [B', S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, delta,
         sub_add_cancel, Lambda, d] using hx)
-  simpa only [B', S', SolutionOn.timeShift_base_metric, zero_add,
+  simpa only [B', S', DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.timeShift_metric, zero_add,
     delta, sub_add_cancel, Lambda, d] using hback
 
 theorem riemannianEDistOf_exp_bounds
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSolutionOn (I := I) S)
-    {time : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S D)
+    {time : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.FlowTime D}
     (B : FlowMetricBall S time) (hB : B.IsRmControlled)
     {s t : Real} (hst : s ≤ t)
     (hreg : Set.Ioo s t ⊆ D.regular)
     (hstB : Set.Icc s t ⊆
       Set.Icc ((time : Real) - B.radius ^ 2) (time : Real))
-    (hcomplete_s : RiemannianMetricComplete (I := I) (S.base.metric s))
-    (hcomplete_t : RiemannianMetricComplete (I := I) (S.base.metric t))
+    (hcomplete_s : RiemannianMetricComplete (I := I) (S.metric s))
+    (hcomplete_t : RiemannianMetricComplete (I := I) (S.metric t))
     {x : M}
     (hx : ENNReal.ofReal (Real.exp
           (2 * ((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * (t - s))) *
-        riemannianEDistOf (I := I) (S.base.metric s) B.center x <
+        riemannianEDistOf (I := I) (S.metric s) B.center x <
           ENNReal.ofReal B.radius) :
-    riemannianEDistOf (I := I) (S.base.metric s) B.center x ≤
+    riemannianEDistOf (I := I) (S.metric s) B.center x ≤
         ENNReal.ofReal (Real.exp
           (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric t) B.center x ∧
-      riemannianEDistOf (I := I) (S.base.metric t) B.center x ≤
+          riemannianEDistOf (I := I) (S.metric t) B.center x ∧
+      riemannianEDistOf (I := I) (S.metric t) B.center x ≤
         ENNReal.ofReal (Real.exp
           (((Module.finrank Real E : Real) ^ 2 / B.radius ^ 2) * (t - s))) *
-          riemannianEDistOf (I := I) (S.base.metric s) B.center x :=
+          riemannianEDistOf (I := I) (S.metric s) B.center x :=
   distPair_core (I := I) hS B hB hst hreg hstB hcomplete_s hcomplete_t hx
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall
+end DifferentialGeometry.RicciFlow.Noncollapsing.FlowMetricBall

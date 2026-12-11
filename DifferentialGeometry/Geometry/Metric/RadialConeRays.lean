@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
+module
+
+public import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open scoped NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.RadialConeData
 
 variable {X : Type*} [MetricSpace X]
 
-namespace RadialConeData
+
 
 variable {p : X} (H : RadialConeData p)
 
@@ -42,7 +46,6 @@ theorem eq_map_of_radial_distances (t : ℝ≥0) (x z : X)
   have he : dist z (H.map t x) ^ 2 = 0 := by rw [hh]; ring
   apply dist_eq_zero.mp
   nlinarith [dist_nonneg (x := z) (y := H.map t x)]
-
 
 theorem eq_map_of_radial_distances_abs (t : ℝ≥0) (x z : X)
     (hz : dist p z = (t : ℝ) * dist p x)
@@ -88,5 +91,4 @@ theorem unitRay_unique {x : X} (hx : x ≠ p) (γ : ℝ≥0 → X)
         rw [abs_mul, abs_of_nonneg dist_nonneg]
 
 
-end RadialConeData
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.RadialConeData

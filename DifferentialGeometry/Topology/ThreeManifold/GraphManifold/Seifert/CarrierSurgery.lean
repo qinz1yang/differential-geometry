@@ -1,29 +1,27 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientedQuotient
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+module
 
-/-!
-Actual torus-pairing quotient surgery, with retained external boundary or with no external tori.
-A common collar shrink installs the quotient atlas and orientation before forming the presentation.
--/
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientedQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open DifferentialGeometry.Topology.Manifold GC.Seifert
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem exists_torusQuotientPresentation (C : CompactCarrier.{u}) (D : C.Components)
-    (P : TorusPairing C) (n : ℕ) (E : BoundaryTori C n)
+    (P : Geometrization.GraphPresentation.TorusPairing C) (n : ℕ) (E : Geometrization.GraphPresentation.BoundaryTori C n)
     (hb : C.model.boundary C.Carrier = (⋃ j, P.gluing.block j) ∪ E.image)
     (hd : Disjoint (⋃ j, P.gluing.block j) E.image)
     (left right : Fin P.count → Fin D.count) (external : Fin n → Fin D.count)
@@ -50,35 +48,32 @@ theorem exists_torusQuotientPresentation (C : CompactCarrier.{u}) (D : C.Compone
   let W := S.surgeryCarrier (k := .withBoundary) O
   let T : TorusPresentation W :=
     S.surgeryPresentation (k := .withBoundary) D F hs hex hbS hpatch O ho
-    left right external hl hr (TorusPairing.surgeryShrink_external_owned E hδ hδ1 D external he)
+    left right external hl hr (Geometrization.GraphPresentation.TorusPairing.surgeryShrink_external_owned E hδ hδ1 D external he)
   exact ⟨δ, hδ, hδ1, W, T, rfl, rfl, rfl, rfl, rfl,
     Homeomorph.refl P.QuotientSpace, fun x => rfl⟩
 
-private def surgeryEmptyBoundary (C : CompactCarrier.{u}) : BoundaryTori C 0 where
+private def surgeryEmptyBoundary (C : CompactCarrier.{u}) : Geometrization.GraphPresentation.BoundaryTori C 0 where
   collar i := i.elim0
   source_eq i := i.elim0
   boundary_zero i := i.elim0
   disjoint i := i.elim0
 
-private theorem surgeryEmptyBoundary_image (C : CompactCarrier.{u}) :
-    (surgeryEmptyBoundary C).image = ∅ := by
-  ext x
-  simp only [BoundaryTori.image, iUnion_of_empty, mem_empty_iff_false]
-
 theorem exists_closedTorusQuotientPresentation (C : CompactCarrier.{u}) (D : C.Components)
-    (P : TorusPairing C) (hb : C.model.boundary C.Carrier = ⋃ j, P.gluing.block j)
+    (P : Geometrization.GraphPresentation.TorusPairing C) (hb : C.model.boundary C.Carrier = ⋃ j, P.gluing.block j)
     [ConnectedSpace P.QuotientSpace]
     (left right : Fin P.count → Fin D.count)
     (hl : ∀ j, P.gluing.left j ⊆ D.piece (left j))
     (hr : ∀ j, P.gluing.right j ⊆ D.piece (right j)) :
     ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
       (Q : ConnectedClosedOrientedManifold.{u} 3)
-      (T : TorusPresentation (NoCuts.carrier Q)) (hC : T.cutCarrier = C),
+      (T : TorusPresentation (Geometrization.carrier Q)) (hC : T.cutCarrier = C),
       (hC ▸ T.components) = D ∧ (hC ▸ T.pairing) = P.shrink hδ hδ1 ∧
       ∃ e : P.QuotientSpace ≃ₜ Q.Carrier,
         ∀ x : C.Carrier, e (P.quotientMap x) = T.cutMap (hC.symm ▸ x) := by
   let E := surgeryEmptyBoundary C
-  have hE : E.image = ∅ := surgeryEmptyBoundary_image C
+  have hE : E.image = ∅ := by
+    ext x
+    simp only [Geometrization.GraphPresentation.BoundaryTori.image, iUnion_of_empty, mem_empty_iff_false]
   have hd : Disjoint (⋃ j, P.gluing.block j) E.image := by
     rw [hE]
     exact disjoint_empty _
@@ -104,10 +99,10 @@ theorem exists_closedTorusQuotientPresentation (C : CompactCarrier.{u}) (D : C.C
       compact := inferInstance
       orientation := O
       connected := inferInstance }
-  let T : TorusPresentation (NoCuts.carrier Q) :=
+  let T : TorusPresentation (Geometrization.carrier Q) :=
     S.surgeryPresentation (k := .closed) D F hs hex hbS hpatch
     O ho left right (fun i => i.elim0) hl hr (fun i => i.elim0)
   exact ⟨δ, hδ, hδ1, Q, T, rfl, rfl, rfl,
     Homeomorph.refl P.QuotientSpace, fun x => rfl⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

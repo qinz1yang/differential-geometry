@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.InitialGenerated
-import DifferentialGeometry.External.Schoenflies.InitialOuterCycle
-import DifferentialGeometry.External.Schoenflies.QuantitativeRecursion
+module
+
+public import DifferentialGeometry.External.Schoenflies.InitialGenerated
+public import DifferentialGeometry.External.Schoenflies.InitialOuterCycle
+public import DifferentialGeometry.External.Schoenflies.QuantitativeRecursion
+
+@[expose] public section
 
 /-!
 # The interior homeomorphism

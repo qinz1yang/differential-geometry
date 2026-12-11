@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
+public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
+
+public section
 
 set_option autoImplicit false
 noncomputable section

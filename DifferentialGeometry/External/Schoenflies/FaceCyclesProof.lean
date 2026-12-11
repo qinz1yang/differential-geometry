@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FaceCycles
-import DifferentialGeometry.External.Schoenflies.Realization
+module
+
+public import DifferentialGeometry.External.Schoenflies.FaceCycles
+public import DifferentialGeometry.External.Schoenflies.Realization
+
+@[expose] public section
 
 /-!
 # Face cycles: the proof

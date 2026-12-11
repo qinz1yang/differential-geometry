@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeData
+module
+
+public import DifferentialGeometry.Geometry.Metric.RadialConeData
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 open scoped NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.RadialConeData
 
 variable {X : Type*} [MetricSpace X]
 
-namespace RadialConeData
+
 
 variable {p : X} (H : RadialConeData p)
 
@@ -51,7 +55,7 @@ theorem kernel_map_right (t : ℝ≥0) (x y : X) :
     radialConeKernel p x (H.map t y) = (t : ℝ) * radialConeKernel p x y := by
   rw [radialConeKernel_comm p x, H.kernel_map_left, radialConeKernel_comm p y]
 
-theorem map_mul (s t : ℝ≥0) (x : X) : H.map s (H.map t x) = H.map (s * t) x := by
+protected theorem map_mul (s t : ℝ≥0) (x : X) : H.map s (H.map t x) = H.map (s * t) x := by
   have hh := H.dist_sq s (s * t) (H.map t x) x
   rw [H.dist_apex, H.kernel_map_left, radialConeKernel_self] at hh
   simp only [NNReal.coe_mul] at hh
@@ -76,5 +80,4 @@ theorem map_injective {t : ℝ≥0} (ht : t ≠ 0) : Function.Injective (H.map t
   simpa only [H.map_inv_map ht] using hh
 
 
-end RadialConeData
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.RadialConeData

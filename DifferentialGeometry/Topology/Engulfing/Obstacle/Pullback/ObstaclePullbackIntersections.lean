@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstaclePullbackModel
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Pullback.ObstaclePullbackModel
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -24,7 +28,7 @@ theorem rawMap_image_inter_faces
       convexHull ℝ (t.image m.inverse : Set E) ∩ convexHull ℝ (u.image m.inverse : Set E)} =
         convexHull ℝ (a.vertices ''
           ((t : Set (EuclideanSpace ℝ (Fin a.augmentation.ambientDimension))) ∩ (u : Set _))) := by
-  obtain ⟨A, hAv, hA⟩ := interpolateVertices_affineOn a.augmentation.joint
+  obtain ⟨A, hAv, hA⟩ := PiecewiseLinear.interpolateVertices_affineOn a.augmentation.joint
     a.augmentation.joint_finite a.vertices ⟨t, a.augmentation.sourceImage_faces ht⟩
   have himage : A '' ((t : Set _) ∩ (u : Set _)) =
       a.vertices '' ((t : Set _) ∩ (u : Set _)) :=

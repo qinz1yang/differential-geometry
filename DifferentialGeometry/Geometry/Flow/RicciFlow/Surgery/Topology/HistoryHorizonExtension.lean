@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedEndExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedEndExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,11 +11,11 @@ noncomputable section
 
 open Set MeasureTheory
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
+private local instance (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
 variable (H : RetainedCoreHistory.{u})
@@ -25,44 +28,44 @@ theorem mem_Icc_zero_horizon_of_mem_stageDomain {k : Fin (H.eventCount + 1)} {T 
 
 theorem stageDomain_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (k : Fin (H.eventCount + 1)) :
     H.toHistory.stageDomain k ⊆ (H.extendHorizon T' hT' G hG).toHistory.stageDomain k := by
   intro τ hτ
   cases k using Fin.lastCases with
   | last =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
-    unfold ObservedHistory.stageDomain
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
+    unfold EventData.ObservedHistory.stageDomain
     erw [Fin.lastCases_last]
     exact ⟨hτ.1, hτ.2.trans hT'⟩
   | cast i =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hτ
-    unfold ObservedHistory.stageDomain
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hτ
+    unfold EventData.ObservedHistory.stageDomain
     erw [Fin.lastCases_castSucc]
     exact hτ
 
 theorem stageEndTime_extendHorizon_last {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) :
     (H.extendHorizon T' hT' G hG).toHistory.stageEndTime (Fin.last H.eventCount) = T' := by
-  unfold ObservedHistory.stageEndTime
+  unfold EventData.ObservedHistory.stageEndTime
   erw [Fin.lastCases_last]
   rfl
 
 theorem stageEndTime_extendHorizon_castSucc {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (i : Fin H.eventCount) :
     (H.extendHorizon T' hT' G hG).toHistory.stageEndTime i.castSucc =
       H.toHistory.stageEndTime i.castSucc := by
-  unfold ObservedHistory.stageEndTime
+  unfold EventData.ObservedHistory.stageEndTime
   erw [Fin.lastCases_castSucc, Fin.lastCases_castSucc]
   rfl
 
 theorem activeStage_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (s : Icc (0 : ℝ) T') (t : Icc (0 : ℝ) H.horizon)
     (hst : (s : ℝ) = t) :
     (H.extendHorizon T' hT' G hG).toHistory.activeStage s = H.toHistory.activeStage t := by
@@ -72,12 +75,12 @@ theorem activeStage_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
 
 theorem stageMetric_extendHorizon_last_of_mem_Icc {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {τ : ℝ}
     (hτ : τ ∈ Icc (H.time (Fin.last H.eventCount)) T') :
     (H.extendHorizon T' hT' G hG).toHistory.stageMetric (Fin.last H.eventCount) τ =
-      G.flow.base.metric τ := by
-  unfold ObservedHistory.stageMetric
+      G.flow.metric τ := by
+  unfold EventData.ObservedHistory.stageMetric
   erw [Fin.lastCases_last]
   split_ifs with hlt
   · rfl
@@ -88,25 +91,25 @@ theorem stageMetric_extendHorizon_last_of_mem_Icc {T' : ℝ} (hT' : H.horizon �
 
 theorem stageMetric_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (j : Fin (H.eventCount + 1)) {τ : ℝ} (hτ : τ ∈ H.toHistory.stageDomain j) :
     (H.extendHorizon T' hT' G hG).toHistory.stageMetric j τ = H.toHistory.stageMetric j τ := by
   cases j using Fin.lastCases with
   | last =>
     rw [← hagree τ hτ]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
     exact H.stageMetric_extendHorizon_last_of_mem_Icc hT' G hG ⟨hτ.1, hτ.2.trans hT'⟩
   | cast i =>
-    unfold ObservedHistory.stageMetric
+    unfold EventData.ObservedHistory.stageMetric
     erw [Fin.lastCases_castSucc, Fin.lastCases_castSucc]
     rfl
 
 theorem lt_stageEndTime_extendHorizon {T' : ℝ} (hT' : H.horizon < T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) (t : Icc (0 : ℝ) H.horizon) :
     (t : ℝ) < (H.extendHorizon T' hT'.le G hG).toHistory.stageEndTime
       (H.toHistory.activeStage t) := by
@@ -118,12 +121,12 @@ theorem lt_stageEndTime_extendHorizon {T' : ℝ} (hT' : H.horizon < T')
     exact t.2.2.trans_lt hT'
   | cast i =>
     rw [H.stageEndTime_extendHorizon_castSucc hT'.le G hG, H.toHistory.stageEndTime_castSucc]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at hmem
     exact hmem.2
 
 theorem mem_Ico_extendHorizon_of_mem_stageDomain {T' : ℝ} (hT' : H.horizon < T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {k : Fin (H.eventCount + 1)} {T : ℝ}
     (hT : T ∈ H.toHistory.stageDomain k) :
     T ∈ Ico ((H.extendHorizon T' hT'.le G hG).toHistory.time k)
@@ -131,46 +134,53 @@ theorem mem_Ico_extendHorizon_of_mem_stageDomain {T' : ℝ} (hT' : H.horizon < T
   cases k using Fin.lastCases with
   | last =>
     rw [H.stageEndTime_extendHorizon_last hT'.le G hG]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hT
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hT
     exact ⟨hT.1, hT.2.trans_lt hT'⟩
   | cast i =>
     rw [H.stageEndTime_extendHorizon_castSucc hT'.le G hG, H.toHistory.stageEndTime_castSucc]
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hT
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc] at hT
     exact hT
+
+private theorem exists_closedSlab_extension_past_right_endpoint
+    {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a b : ℝ} (S : P.ClosedSlab a b) :
+    ∃ (T' : ℝ) (_ : b < T') (G : P.ClosedSlab a T'),
+      ∀ τ ≤ b, G.flow.metric τ = S.flow.metric τ := by
+  obtain ⟨d, hbd, S', hS', heq, hjoint⟩ :=
+    exists_isSolutionOn_extension_past_right_endpoint S.lt S.flow S.equation
+      S.smoothUpTo.jointContMDiffOn
+  obtain ⟨T', h1, h2⟩ := exists_between hbd
+  have ha : a < T' := S.lt.trans h1
+  let G : P.ClosedSlab a T' :=
+    ⟨ha, S',
+      isSolutionOn_timeRestrict hS' (fun _ ht => ⟨ht.1, ht.2.trans h2.le⟩)
+        (fun _ ht => ⟨ht.1, ht.2.trans h2⟩),
+      DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.MetricSmoothUpTo.of_contMDiffOn_Ico _ S'.metric ha h2
+        (hjoint.mono (prod_mono Ico_subset_Icc_self subset_rfl))⟩
+  refine ⟨T', h1, G, fun τ hτ => ?_⟩
+  change S'.metric τ = _
+  exact heq τ hτ
 
 theorem exists_extendHorizon_gt :
     ∃ (T' : ℝ) (_ : H.horizon < T')
       (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-      (_ : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : G.flow.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount)),
       ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-        G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ := by
+        G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ := by
   by_cases hlt : H.time (Fin.last H.eventCount) < H.horizon
   · let S := H.finalSlab hlt
-    obtain ⟨d, hbd, S', hS', heq, hjoint⟩ :=
-      exists_isSolutionOn_extension_past_right_endpoint S.lt S.flow S.equation
-        S.smoothUpTo.jointContMDiffOn
-    obtain ⟨T', h1, h2⟩ := exists_between hbd
-    have ha : H.time (Fin.last H.eventCount) < T' := hlt.trans h1
-    let G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T' :=
-      ⟨ha, S'.timeRestrict (Geometry.Curvature.RealTimeInterval.closed _ T' ha.le),
-        isSolutionOn_timeRestrict hS' (fun _ ht => ⟨ht.1, ht.2.trans h2.le⟩)
-          (fun _ ht => ⟨ht.1, ht.2.trans h2⟩),
-        OrientedThreeStage.MetricSmoothUpTo.of_contMDiffOn_Ico _ S'.base.metric ha h2
-          (hjoint.mono (prod_mono Ico_subset_Icc_self subset_rfl))⟩
+    obtain ⟨T', h1, G, heq⟩ := exists_closedSlab_extension_past_right_endpoint S
     have hmet : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-        H.toHistory.stageMetric (Fin.last H.eventCount) τ = S.flow.base.metric τ := by
+        H.toHistory.stageMetric (Fin.last H.eventCount) τ = S.flow.metric τ := by
       intro τ _
-      simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt]
+      simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt]
       rfl
     refine ⟨T', h1, G, ?_, ?_⟩
-    · change S'.base.metric _ = _
-      rw [heq _ hlt.le]
-      exact H.final_initial hlt
+    · rw [heq _ hlt.le]
+      exact H.horizon_slab_initial_metric hlt
     · intro τ hτ
-      change S'.base.metric τ = _
       rw [hmet τ hτ]
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
       exact heq τ hτ.2
   · have hend : H.time (Fin.last H.eventCount) = H.horizon :=
       le_antisymm H.time_le_horizon (not_lt.mp hlt)
@@ -178,18 +188,18 @@ theorem exists_extendHorizon_gt :
       exists_closedSlab_of_metric _ (H.initialMetric (Fin.last H.eventCount))
         (H.time (Fin.last H.eventCount))
     refine ⟨T', hend ▸ hT', G, hG, fun τ hτ => ?_⟩
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
+    simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at hτ
     have he : τ = H.time (Fin.last H.eventCount) := le_antisymm (hτ.2.trans hend.ge) hτ.1
     subst he
     rw [hG]
-    simp only [ObservedHistory.stageMetric, Fin.lastCases_last]
+    simp only [EventData.ObservedHistory.stageMetric, Fin.lastCases_last]
     rw [dite_eq_right hlt]
 
 section ReducedVolume
 
 variable {T' : ℝ} (hT' : H.horizon ≤ T')
   (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-  (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
 theorem regularizedStageStart_extendHorizon {T : ℝ} (hT : T ≤ H.horizon) (u : ℝ)
@@ -199,16 +209,16 @@ theorem regularizedStageStart_extendHorizon {T : ℝ} (hT : T ≤ H.horizon) (u 
   have hu : T - u ^ 2 ≤ T := sub_le_self _ (sq_nonneg u)
   cases j using Fin.lastCases with
   | last =>
-    unfold ObservedHistory.regularizedStageStart
+    unfold EventData.ObservedHistory.regularizedStageStart
     rw [H.stageEndTime_extendHorizon_last hT' G hG, H.toHistory.stageEndTime_last,
       min_eq_left (hu.trans (hT.trans hT')), min_eq_left (hu.trans hT)]
   | cast i =>
-    unfold ObservedHistory.regularizedStageStart
+    unfold EventData.ObservedHistory.regularizedStageStart
     rw [H.stageEndTime_extendHorizon_castSucc hT' G hG]
 
 theorem stageRegularizedExtendedAction_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     {T : ℝ} (hT : T ≤ H.horizon) (B u v : ℝ) (j : Fin (H.eventCount + 1))
     (α : ℝ → (H.stage j).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.stageRegularizedExtendedAction j T B α
@@ -217,17 +227,17 @@ theorem stageRegularizedExtendedAction_extendHorizon
       H.toHistory.stageRegularizedExtendedAction j T B α
         (H.toHistory.regularizedStageStart T u j) (H.toHistory.regularizedStageEnd T v j) := by
   rw [H.regularizedStageStart_extendHorizon hT' G hG hT]
-  unfold ObservedHistory.stageRegularizedExtendedAction
+  unfold EventData.ObservedHistory.stageRegularizedExtendedAction
   apply DifferentialGeometry.Analysis.lowerBoundedIntegral_congr_ae
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-  unfold ObservedHistory.stageRegularizedLagrangian
+  unfold EventData.ObservedHistory.stageRegularizedLagrangian
   rw [H.stageMetric_extendHorizon hT' G hG hagree j
     (H.toHistory.mapsTo_regularizedStage_Ioo T u v j ht)]
   rfl
 
 theorem regularizedExtendedAction_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) {T : ℝ} (hT : T ≤ H.horizon) (B u v : ℝ)
     (α : (j : H.toHistory.StageInterval first last) → ℝ → (H.stage j.val).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularizedExtendedAction first last T B u v α =
@@ -237,7 +247,7 @@ theorem regularizedExtendedAction_extendHorizon
 
 theorem regularizedActionValues_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {T : ℝ} (hT : T ≤ H.horizon)
     (B u v : ℝ) (p : (H.stage last).Carrier) (q : (H.stage first).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularizedActionValues first last hle T B u v p q =
@@ -259,14 +269,14 @@ theorem regularizedActionValues_extendHorizon
     refine ⟨fun h => ?_, fun h => H.stageDomain_extendHorizon hT' G hG first h⟩
     cases first using Fin.lastCases with
     | last =>
-      unfold ObservedHistory.stageDomain at h
+      unfold EventData.ObservedHistory.stageDomain at h
       erw [Fin.lastCases_last] at h
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc]
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc]
       exact ⟨h.1, hv.trans hT⟩
     | cast i =>
-      unfold ObservedHistory.stageDomain at h
+      unfold EventData.ObservedHistory.stageDomain at h
       erw [Fin.lastCases_castSucc] at h
-      simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
+      simp only [EventData.ObservedHistory.stageDomain, Fin.lastCases_castSucc]
       exact h
   ext A
   constructor
@@ -283,27 +293,27 @@ theorem regularizedActionValues_extendHorizon
 
 theorem regularizedCost_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {T : ℝ} (hT : T ≤ H.horizon)
     (B u v : ℝ) (p : (H.stage last).Carrier) (q : (H.stage first).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularizedCost first last hle T B u v p q =
       H.toHistory.regularizedCost first last hle T B u v p q := by
-  unfold ObservedHistory.regularizedCost
+  unfold EventData.ObservedHistory.regularizedCost
   rw [H.regularizedActionValues_extendHorizon hT' G hG hagree first last hle hT]
 
 theorem regularizedDensity_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {T : ℝ} (hT : T ≤ H.horizon)
     (B v : ℝ) (p : (H.stage last).Carrier) (q : (H.stage first).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularizedDensity first last hle T B v p q =
       H.toHistory.regularizedDensity first last hle T B v p q := by
-  unfold ObservedHistory.regularizedDensity
+  unfold EventData.ObservedHistory.regularizedDensity
   rw [H.regularizedActionValues_extendHorizon hT' G hG hagree first last hle hT]
 
 theorem regularMinimizerEndpoints_extendHorizon
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) {T : ℝ} (hT : T ≤ H.horizon)
     (B v : ℝ) (p : (H.stage last).Carrier) :
     (H.extendHorizon T' hT' G hG).toHistory.regularMinimizerEndpoints first last hle T B v p =
@@ -341,7 +351,7 @@ private theorem reducedVolume_eq_limsup (K : RetainedCoreHistory.{u})
       Filter.limsup (fun B : ℝ =>
         ∫⁻ q in K.toHistory.regularMinimizerEndpoints first k hle T B v p,
           K.toHistory.regularizedDensity first k hle T B v p q
-          ∂Integral.Measure.riemannianVolumeMeasure ThreeModel (K.stage first).Carrier
+          ∂Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel (K.stage first).Carrier
             (K.toHistory.stageMetric first (T - v ^ 2))) Filter.atTop := by
   subst hfirst
   exact dite_eq_left hle
@@ -356,10 +366,10 @@ private theorem reducedVolume_eq_zero (K : RetainedCoreHistory.{u})
 
 theorem reducedVolume_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier) {T v : ℝ} (hT : T ≤ H.horizon) :
     (H.extendHorizon T' hT' G hG).reducedVolume k p T v = H.reducedVolume k p T v := by
   have hlow : T - v ^ 2 ≤ H.horizon := (sub_le_self _ (sq_nonneg v)).trans hT
@@ -386,10 +396,10 @@ theorem reducedVolume_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
 
 theorem isParabolicallyRmControlledBall_extendHorizon {T' : ℝ} (hT' : H.horizon ≤ T')
     (G : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T')
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hagree : ∀ τ ∈ H.toHistory.stageDomain (Fin.last H.eventCount),
-      G.flow.base.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
+      G.flow.metric τ = H.toHistory.stageMetric (Fin.last H.eventCount) τ)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.toHistory.stageAt t).Carrier) (r : ℝ)
     (hball : H.toHistory.isParabolicallyRmControlledBall t p r) :
     (H.extendHorizon T' hT' G hG).toHistory.isParabolicallyRmControlledBall
@@ -411,4 +421,4 @@ theorem isParabolicallyRmControlledBall_extendHorizon {T' : ℝ} (hT' : H.horizo
   rw [hms]
   exact hA1 s₀ has hst
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory

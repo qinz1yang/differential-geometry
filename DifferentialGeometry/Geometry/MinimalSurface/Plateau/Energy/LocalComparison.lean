@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Retraction
+
+public section
 
 noncomputable section
 
@@ -21,7 +23,7 @@ theorem disk_energy_inf_le_pullback_integral_of_lipschitz
     {r : F → M} {U : Set F} (hU : IsOpen U)
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
-    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : IsWeaklyMonotoneOnce τ)
+    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     {z : ℂ → F} {L : ℝ≥0} (hz : LipschitzWith L z)
     (hzΦ : MapsTo z (Metric.closedBall (0 : ℂ) 1) (range Φ))
     (htrace : ∀ θ, z (diskBoundary θ) = Φ (γ (τ θ))) :
@@ -67,7 +69,7 @@ theorem pullback_energy_closedBall_le_of_attachThinAnnulus
     {r : F → M} {U : Set F} (hU : IsOpen U)
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) 1 r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
-    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : IsWeaklyMonotoneOnce τ)
+    {γ : freeLoop M} {τ : C(loopCircle, loopCircle)} (hτ : DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce τ)
     (u v : ℂ → F) (T : F → F) {L Lw : ℝ≥0} {R h : ℝ}
     (hh : 0 < h) (hhR : h < R) (hR1 : R ≤ 1)
     (hu : LipschitzWith L u) (huΦ : MapsTo u (Metric.closedBall (0 : ℂ) 1) (range Φ))
@@ -106,7 +108,7 @@ theorem pullback_energy_closedBall_le_of_attachThinAnnulus
   have hsplit := DifferentialGeometry.Analysis.integral_quadratic_fderiv_attachThinAnnulus_closedBall
     A u v T hh hhR hR1 hwe
   have hsplitu := setIntegral_sdiff measurableSet_closedBall hue
-    (Metric.closedBall_subset_closedBall hR1)
+    (_root_.Metric.closedBall_subset_closedBall hR1)
   change (∫ z in Metric.closedBall (0 : ℂ) 1 \ Metric.closedBall (0 : ℂ) R, e u z) =
     (∫ z in Metric.closedBall (0 : ℂ) 1, e u z) -
       ∫ z in Metric.closedBall (0 : ℂ) R, e u z at hsplitu
@@ -144,7 +146,7 @@ theorem exists_pullback_energy_comparison_sequence
     (hr : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ r U)
     (hΦU : range Φ ⊆ U) (hleft : Function.LeftInverse r Φ)
     {γ : freeLoop M} (τ : ℕ → C(loopCircle, loopCircle))
-    (hτ : ∀ n, IsWeaklyMonotoneOnce (τ n))
+    (hτ : ∀ n, DifferentialGeometry.Topology.LoopSpace.IsWeaklyMonotoneOnce (τ n))
     (u v : ℕ → ℂ → F) (Ku Kv : ℕ → ℝ≥0)
     (hu : ∀ n, LipschitzWith (Ku n) (u n)) (hv : ∀ n, LipschitzWith (Kv n) (v n))
     {a b : ℝ} (ha : 0 < a) (hab : a < b) (hb1 : b ≤ 1)

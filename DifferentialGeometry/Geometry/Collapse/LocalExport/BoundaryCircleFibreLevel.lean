@@ -1,28 +1,19 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSheetTopology
+module
 
-/-!
-# O-WF G2c: the whole circle fibre is the adjusted level; no merging at the circle stage
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelCoordinates
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreConnected
+public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
+public import DifferentialGeometry.Geometry.Collapse.Fibration.CircleGramExternal
+public import DifferentialGeometry.Geometry.Collapse.Fibration.OriginalSlabs
+public import DifferentialGeometry.Topology.Connected.LocallyConstant
+public import DifferentialGeometry.Topology.ProperMap.Embedding
 
-On `C : BoundaryGaf02ChainE DP …` with the BASES core sources `X₀ = C.baseSource_BBP 0` and bases
-`B₀ = C.baseSet_BBP 0` (lane S-BASES-PORT2):
+@[expose] public section
 
-* `exists_active_of_source_OWF`: a source point forces an ACTIVE stage slot;
-* `norm_kappa_lt_four_of_piece_OWF` (arithmetic): a final value in a ratio piece at distance
-  `≤ R/400` from a clean value of marker `Rζ`, `ζ ≤ 1`, has `‖κ y‖ < 4ℓ`;
-* `circle_native_const_OWF`: the native map `f₀⁰` is CONSTANT on every whole adjusted level
-  `L_a = {q ∈ Y_j | κ_j(f₀ q) = a}`, `‖a‖ < 4` (connectedness `circle_level_connected_OWF` +
-  the local one-sheet `circle_localInverse_OWF` + `eqOn_of_isPreconnected_of_locInjOn_OWF`);
-* **`circle_fibre_eq_level_OWF`**: for `y ∈ B₀` in the ratio piece of chart `j`, the WHOLE fibre
-  `{q ∈ W° | q ∈ X₀, f₀ q = y}` EQUALS `L_{κ_j y}`, and it is connected
-  (`isConnected_circle_fibre_OWF`) — closed twin `gaf07_circle_whole_fibre_GAFC`, here without
-  the global CGP07 chart;
-* **`circle_later_isEmbedding_OWF`**: `Θ₀` is a topological embedding of the native base
-  `f₀⁰(X₀)` (the `hemb` clause of G11 at `st = 0`; `isEmbedding_of_proper_factor_OWF`).
-
-Register premises: `c₂ < 1/1000`, `β₂ ≤ 10⁻⁷`, `γ ≤ 1/2`, `γ + β₂ < 1/10`.
--/
+section
 
 set_option autoImplicit false
 
@@ -30,10 +21,9 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry.Analysis
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -41,20 +31,313 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
+section Generic
 
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+  {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- **A ratio-piece value has `‖κ y‖ < 4ℓ`**: `y` in the ratio piece, within `R/400` of a clean
-value `z` with marker `v z = Rζ`, `ζ ≤ 1` (`‖v‖ ≤ 1`). -/
-theorem norm_kappa_lt_four_of_piece_OWF {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+theorem isCompact_circleSlab_of_localCover
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+      U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ} (ha : a < 100) :
+    IsCompact {p | p ∈ ball j (200 * ρ j) ∧ ‖circleCoord L j hj p‖ ≤ a} := by
+  have hr := hρ j
+  have hball200 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (200) =
+      @ball X mX.toPseudoMetricSpace j ((200) * ρ j) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j ((200) * ρ j)
+    have hrad : (ρ j)⁻¹ * ((200) * ρ j) = (200) := by field_simp
+    simpa [hrad] using h
+  have hc0 := L.circle.chart_center j hj
+  let c := L.circle.chart j hj
+  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
+  have hc : c.center = j := hc0
+  have h1 := c.isCompact_closedSlab ha
+  rw [hc] at h1
+  convert h1 using 1
+  ext x
+  exact and_congr_left' (Set.ext_iff.mp hball200 x).symm
+
+theorem isConnected_circleLevel_of_localCover
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+      U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ²} (ha : ‖a‖ < 100) :
+    IsConnected {p | p ∈ ball j (200 * ρ j) ∧ circleCoord L j hj p = a} := by
+  have hr := hρ j
+  have hball200 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (200) =
+      @ball X mX.toPseudoMetricSpace j ((200) * ρ j) := by
+    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j ((200) * ρ j)
+    have hrad : (ρ j)⁻¹ * ((200) * ρ j) = (200) := by field_simp
+    simpa [hrad] using h
+  have hc0 := L.circle.chart_center j hj
+  let c := L.circle.chart j hj
+  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
+  have hc : c.center = j := hc0
+  have hz : a ∈ DifferentialGeometry.Topology.FiberBundle.BallTrivialization.normedBallOpens (F := ℝ²) 100 := DifferentialGeometry.Topology.FiberBundle.mem_normedBallOpens_iff.mpr ha
+  have hf := (c.fibres ⟨a, hz⟩).2
+  have him := hf.image Subtype.val continuous_subtype_val.continuousOn
+  convert him using 1
+  ext x
+  constructor
+  · rintro ⟨hx, hxa⟩
+    have hxR : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := by
+      rw [hc]
+      exact (Set.ext_iff.mp hball200 x).mpr hx
+    have hxa' : c.coord x = a := hxa
+    refine ⟨⟨x, hxR, ?_⟩, ?_, rfl⟩
+    · change c.coord x ∈ ball (0 : ℝ²) 100
+      rw [hxa', mem_ball_zero_iff]
+      exact ha
+    · exact Subtype.ext hxa'
+  · intro hx
+    obtain ⟨y, hy, hyx⟩ := hx
+    have hy' : c.coord x = a := by
+      rw [← hyx]
+      exact congrArg Subtype.val hy
+    have hxR' : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := hyx ▸ y.2.1
+    rw [hc] at hxR'
+    exact ⟨(Set.ext_iff.mp hball200 x).mp hxR', hy'⟩
+
+theorem circle_gram_right_inverse
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+      U₁ U₂ Ue₁ Ue₂) (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) {j : X}
+    (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
+    ∃ R : ℝ² →L[ℝ] E3,
+      (show E3 →L[ℝ] ℝ² from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (circleCoord L j hj) x).comp R =
+        ContinuousLinearMap.id ℝ ℝ² ∧
+      ∀ w, (ρ j)⁻¹ * Real.sqrt (g.inner x (R w) (R w)) ≤ 2 * ‖w‖ := by
+  have hrj := hρ j
+  have hγ0 := circle_adaptation_error_nonneg L hj
+  have hβ0 : 0 ≤ β 2 := by
+    let Aj := L.circleAdapted j hj
+    let _ := Aj.instY
+    exact (@Approximation.KleinerLottApproximation.KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
+      Aj.split).le
+  let _ := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hrj)
+  have hnorm : ∀ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) :=
+    fun w => norm_tangent_radialScaled g hrj x w
+  have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (circleCoord L j hj) x :=
+    ((circleCoord_contMDiffOn L hj).contMDiffAt
+      (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
+  have hphys := (coord_sub_split_lt_and_lipschitz L hγ0 hj).2
+  have hup : ∀ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = 1 →
+      ‖mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w‖ ≤ 1 + γ := by
+    intro w hw
+    have h := DifferentialGeometry.Geometry.Comparison.norm_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmetric isOpen_ball hx hηd
+      (L := (1 + γ) / ρ j) (by positivity) hphys w
+    have hs : Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) =
+        (ρ j)⁻¹ * Real.sqrt (g.inner x w w) := by
+      rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hrj).le]
+    have h1 : (ρ j)⁻¹ * Real.sqrt (g.inner x w w) = 1 := by rw [← hs, ← hnorm, hw]
+    calc ‖mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w‖
+        ≤ (1 + γ) / ρ j * Real.sqrt (g.inner x w w) := h
+      _ = (1 + γ) * ((ρ j)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
+      _ = 1 + γ := by rw [h1, mul_one]
+  have hlow : ∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = 1 ∧
+      1 - (γ + β 2) < inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w) ξ := by
+    intro ξ hξ
+    obtain ⟨w, hw1, hw2⟩ := circleAdapted_gram_lower_local L hβ hj hx ξ hξ
+    refine ⟨w, by rw [hnorm, hw1, Real.sqrt_one], ?_⟩
+    have hcs : inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ) ξ ≥
+        -‖mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ‖ := by
+      have h := real_inner_le_norm (-(mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ)) ξ
+      rw [inner_neg_left, norm_neg, hξ, mul_one] at h
+      linarith
+    have hsplit : inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w) ξ =
+        inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ) ξ +
+          inner ℝ ξ ξ := by
+      rw [inner_sub_left]
+      ring
+    have hξξ : inner ℝ ξ ξ = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, hξ]; norm_num
+    linarith
+  obtain ⟨-, R, hR, -, hR2⟩ := gram_external_right_inverse
+    (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x) hγ0 (by linarith) hd hup hlow
+  refine ⟨R, hR, fun w => ?_⟩
+  have hn := norm_tangent_radialScaled g hrj x (R w)
+  have hle : ‖R w‖ ≤ 2 * ‖w‖ :=
+    (R.le_opNorm w).trans (mul_le_mul_of_nonneg_right hR2.le (norm_nonneg w))
+  have hs : Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x (R w) (R w)) =
+      (ρ j)⁻¹ * Real.sqrt (g.inner x (R w) (R w)) := by
+    rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hrj).le]
+  calc (ρ j)⁻¹ * Real.sqrt _ = Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x (R w) (R w)) := hs.symm
+    _ = ‖R w‖ := hn.symm
+    _ ≤ 2 * ‖w‖ := hle
+
+end Generic
+
+end DifferentialGeometry.Geometry.Collapse
+end
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open scoped ENNReal
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+
+namespace BoundarySupplyCore
+
+variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+  ζ Λz W g δn n B oM)
+
+def circleY (j : S.CircleIdx) : Set (W.pieceInterior ⊤) :=
+  letI := inducedMetricSpace S.completion.metric
+  {q | dist q j.1 < 200 * S.rho j.1 ∧ ‖S.circleEta j.1 q‖ < 5}
+
+theorem circleY_subset_ball (j : S.CircleIdx) :
+    S.circleY j ⊆
+      (letI := inducedMetricSpace S.completion.metric; ball j.1 (200 * S.rho j.1)) :=
+  fun _ hq => hq.1
+
+theorem isOpen_circleY (j : S.CircleIdx) : IsOpen (S.circleY j) := by
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  have hj : j.1 ∈ S.family.circle.centres := (Set.Finite.mem_toFinset _).mp j.2
+  have hη : ContinuousOn (S.circleEta j.1) (ball j.1 (200 * S.rho j.1)) := by
+    rw [S.circleEta_eq_cgpCircleCoord j]
+    exact (circleCoord_contMDiffOn S.family.toLocalChartFamilyWithEdgeFamilyOn hj).continuousOn
+  have h := hη.isOpen_inter_preimage isOpen_ball
+    (isOpen_lt continuous_norm (continuous_const (y := (5 : ℝ))))
+  exact h
+
+end BoundarySupplyCore
+
+namespace BoundaryStageChainWithBounds
+
+variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
+  Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+
+theorem circle_adjusted_contMDiff (j : S.CircleIdx) :
+    ContMDiff (𝓡 3) 𝓘(ℝ, ℝ²) ∞
+      (fun q : W.pieceInterior ⊤ => S.circleKappa j (C.toChain.stageMap 0 q.val)) :=
+  ((S.circleKappa j).comp ((actualSlots S).stageProj 0)).contDiff.comp_contMDiff
+    ((C.stage_smooth 3).comp (Comparison.Volume.BishopGromovBoundaryBuffer.isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff)
+
+theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
+    (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx) {a : ℝ²} (ha : ‖a‖ < 4) :
+    IsConnected {q | q ∈ S.circleY j ∧
+      S.circleKappa j (C.toChain.stageMap 0 q.val) = a} := by
+  let _ := inducedMetricSpace S.completion.metric
+  let _ := S.completion.complete
+  have hj : j.1 ∈ S.family.circle.centres := (Set.Finite.mem_toFinset _).mp j.2
+  have hr := S.rho_pos j.1
+  obtain ⟨H, hH0, hH1, hcoord⟩ := C.circle_coordinates hc
+  have e := S.circleEta_eq_cgpCircleCoord j
+  set η' := circleCoord S.family.toLocalChartFamilyWithEdgeFamilyOn j.1 hj with hη'
+  have eq : ∀ q, S.circleEta j.1 q = η' q := fun q => congrFun e q
+  have hU := S.isOpen_circleY j
+  have hη : ContMDiffOn (𝓡 3) 𝓘(ℝ, ℝ²) ∞ η' (S.circleY j) :=
+    (circleCoord_contMDiffOn S.family.toLocalChartFamilyWithEdgeFamilyOn hj).mono fun q hq => hq.1
+  have hgη : ∀ y ∈ S.circleY j,
+      ‖S.circleKappa j (C.toChain.stageMap 0 y.val) - η' y‖ < 1 / 800 := by
+    intro y hy
+    rw [← eq y]
+    exact (hcoord j hy.1 (by linarith [hy.2])).1
+  have hright : ∀ y ∈ S.circleY j, ∃ R : ℝ² →L[ℝ] E3,
+      (show E3 →L[ℝ] ℝ² from mfderiv (𝓡 3) 𝓘(ℝ, ℝ²) η' y).comp R = ContinuousLinearMap.id ℝ ℝ² ∧
+        ∀ w, (fun (q : W.pieceInterior ⊤) (v : E3) =>
+          (S.rho j.1)⁻¹ * Real.sqrt (S.completion.metric.inner q v v)) y (R w) ≤ 2 * ‖w‖ :=
+    fun y hy => circle_gram_right_inverse S.family.toLocalChartFamilyWithEdgeFamilyOn hβ hd hj hy.1
+  have hDg : ∀ y ∈ S.circleY j, ∀ v : E3,
+      ‖(show E3 →L[ℝ] ℝ² from mfderiv (𝓡 3) 𝓘(ℝ, ℝ²)
+          (fun q : W.pieceInterior ⊤ => S.circleKappa j (C.toChain.stageMap 0 q.val)) y) v -
+        (show E3 →L[ℝ] ℝ² from mfderiv (𝓡 3) 𝓘(ℝ, ℝ²) η' y) v‖ ≤
+        H * (fun (q : W.pieceInterior ⊤) (v : E3) =>
+          (S.rho j.1)⁻¹ * Real.sqrt (S.completion.metric.inner q v v)) y v := by
+    intro y hy v
+    have hD' := (hcoord j hy.1 (by linarith [hy.2])).2 v
+    have e4 : mvfderiv (𝓡 3) (S.circleEta j.1) y v = mvfderiv (𝓡 3) η' y v :=
+      congrArg (fun f => mvfderiv (𝓡 3) f y v) e
+    exact (congrArg (fun t => ‖mvfderiv (𝓡 3) (fun x : W.pieceInterior ⊤ =>
+      S.circleKappa j (C.toChain.stageMap 0 x.val)) y v - t‖) e4).symm.trans_le hD'
+  have hQ : IsCompact {y | y ∈ S.circleY j ∧ ‖η' y‖ ≤ 401 / 100 * 1} := by
+    convert isCompact_circleSlab_of_localCover S.family.toLocalChartFamilyWithEdgeFamilyOn hj (a := 401 / 100)
+      (by norm_num) using 1
+    ext x
+    constructor
+    · rintro ⟨⟨hx, -⟩, hxa⟩
+      exact ⟨hx, by linarith⟩
+    · rintro ⟨hx, hxa⟩
+      exact ⟨⟨hx, lt_of_eq_of_lt (congrArg norm (eq x)) (by linarith)⟩, by linarith⟩
+  have hconn : IsConnected {y | y ∈ S.circleY j ∧ η' y = a} := by
+    convert isConnected_circleLevel_of_localCover S.family.toLocalChartFamilyWithEdgeFamilyOn hj (a := a) (by linarith)
+      using 1
+    ext x
+    constructor
+    · rintro ⟨⟨hx, -⟩, hxa⟩
+      exact ⟨hx, hxa⟩
+    · rintro ⟨hx, hxa⟩
+      exact ⟨⟨hx, lt_of_eq_of_lt (congrArg norm ((eq x).trans hxa)) (by linarith)⟩, hxa⟩
+  have : LocallyCompactSpace (W.pieceInterior ⊤) :=
+    Manifold.locallyCompact_of_finiteDimensional (𝓡 3)
+  exact connected_adjusted_level_of_isotopy (by simp) hU hη
+    (C.circle_adjusted_contMDiff j).contMDiffOn le_rfl (by linarith) hgη _ hH0
+    (by linarith) hright hDg hQ hconn
+
+end BoundaryStageChainWithBounds
+
+end DifferentialGeometry.Geometry.Collapse
+end
+end
+
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
+open scoped ENNReal
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
+
+theorem norm_kappa_lt_four_of_piece {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ ζ : ℝ}
     (hR : 0 < R) (hℓ : 0 ≤ ℓ) (hv1 : ‖v‖ ≤ 1) {y z : H} (hyz : ‖y - z‖ ≤ R / 400)
-    (hzv : v z = R * ζ) (hζ : ζ ≤ 1) (hy : y ∈ ratioPiece_BBP κ v R ℓ) : ‖κ y‖ < 4 * ℓ := by
+    (hzv : v z = R * ζ) (hζ : ζ ≤ 1) (hy : y ∈ ratioPiece κ v R ℓ) : ‖κ y‖ < 4 * ℓ := by
   have hv : v y ≤ R * ζ + R / 400 := by
     have h1 : v y - v z ≤ ‖y - z‖ := by
       rw [← map_sub]
@@ -76,188 +359,179 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-namespace BoundaryGaf02ChainE
+namespace BoundaryStageChainWithBounds
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
-  {DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg} {Kj : ℕ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
-  (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
+  (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
-/-- The native stage maps are continuous on `W`. -/
-theorem continuous_native_OWF (st : Fin 3) : Continuous (C.toChain.nativeStageMap_BIFc st) :=
-  ((actualSlotsV2_BAUGD S).stageProj st).continuous.comp (C.stage_smooth_BAUGD st.succ).continuous
+theorem continuous_native (st : Fin 3) : Continuous (C.toChain.nativeStageMap st) :=
+  ((actualSlots S).stageProj st).continuous.comp (C.stage_smooth st.succ).continuous
 
-/-- **A source point forces an active slot** (an inactive slot has an empty stage core). -/
-theorem exists_active_of_source_OWF (st : Fin 3) {p : W.Carrier}
-    (hp : p ∈ C.baseSource_BBP st) :
-    ∃ O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
-      ((actualSlotsV2_BAUGD S).stageCloud st) ((actualSlotsV2_BAUGD S).stageCloudEnlarged st)
+theorem exists_active_of_source (st : Fin 3) {p : W.Carrier}
+    (hp : p ∈ C.baseSource st) :
+    ∃ O : CloudManifold (gafStageDim st) Kj (Ξ st) (cw st)
+      ((actualSlots S).stageCloud st) ((actualSlots S).stageCloudEnlarged st)
       (DP.stageRadius st (Sg st)) (DP.stagePlane st), C.toChain.slot st = .active O := by
   obtain ⟨-, hΔ, -⟩ := C.std
   rcases hsl : C.toChain.slot st with O | ⟨hc, he⟩
   · exact ⟨O, rfl⟩
   · exfalso
     fin_cases st
-    · obtain ⟨j, q, rfl, hd, hη⟩ := C.circle_source_loc_BBP hp
-      have hmem : q ∈ (actualSlotsV2_BAUGD S).stageCore 0 :=
+    · obtain ⟨j, q, rfl, hd, hη⟩ := C.circle_source_loc hp
+      have hmem : q ∈ (actualSlots S).stageCore 0 :=
         Set.mem_iUnion₂.mpr ⟨Sum.inl j, rfl, hd, by linarith⟩
       exact (Set.eq_empty_iff_forall_notMem.mp hc) q hmem
-    · obtain ⟨j, q, rfl, hd, hη, ht⟩ := C.edge_source_loc_BBP hp
-      have hmem : q ∈ (actualSlotsV2_BAUGD S).stageCore 1 :=
+    · obtain ⟨j, q, rfl, hd, hη, ht⟩ := C.edge_source_loc hp
+      have hmem : q ∈ (actualSlots S).stageCore 1 :=
         Set.mem_iUnion₂.mpr ⟨Sum.inr (Sum.inr j), rfl, hd, by linarith, by linarith⟩
       exact (Set.eq_empty_iff_forall_notMem.mp hc) q hmem
-    · obtain ⟨j, q, rfl, hd, hη⟩ := C.slim_source_loc_BBP hp
-      have hmem : q ∈ (actualSlotsV2_BAUGD S).stageCore 2 :=
+    · obtain ⟨j, q, rfl, hd, hη⟩ := C.slim_source_loc hp
+      have hmem : q ∈ (actualSlots S).stageCore 2 :=
         Set.mem_iUnion₂.mpr ⟨Sum.inr (Sum.inl j), rfl, hd, by linarith⟩
       exact (Set.eq_empty_iff_forall_notMem.mp hc) q hmem
 
 include C in
-/-- A point whose final circle value lies in the ratio piece of chart `j` is (the value of) a point
-of `Y_j`. -/
-theorem circle_mem_Y_of_piece_OWF (j : S.CircleIdx_BAUGD) {p : W.Carrier}
+theorem circle_mem_Y_of_piece (j : S.CircleIdx) {p : W.Carrier}
     (hp : C.toChain.stageMap 0 p ∈
-      ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1) :
-    ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ S.circleY_OWF j := by
-  obtain ⟨q, hq, hd, hη⟩ := C.circle_final_loc_BBP j hp
+      ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1) :
+    ∃ q : W.pieceInterior ⊤, q.val = p ∧ q ∈ S.circleY j := by
+  obtain ⟨q, hq, hd, hη⟩ := C.circle_loc j hp
   exact ⟨q, hq, hd, by linarith⟩
 
 include C in
-/-- A final circle value in the ratio piece of chart `j` has `‖κ_j y‖ < 4`. -/
-theorem circle_norm_kappa_lt_OWF (j : S.CircleIdx_BAUGD) {p : W.Carrier}
+theorem circle_norm_kappa_lt (j : S.CircleIdx) {p : W.Carrier}
     (hp : C.toChain.stageMap 0 p ∈
-      ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1) :
-    ‖S.circleKappa_BBP j (C.toChain.stageMap 0 p)‖ < 4 := by
-  have hE : C.toChain.stageMap 0 p = C.toChain.E p := stageProj_zero_BBP S (C.toChain.E p)
+      ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1) :
+    ‖S.circleKappa j (C.toChain.stageMap 0 p)‖ < 4 := by
+  have hE : C.toChain.stageMap 0 p = C.toChain.E p := stageProj_zero S (C.toChain.E p)
   have hp' := hp
   rw [hE] at hp'
-  have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inl j) p := C.final_marker_pos_BBP (Sum.inl j) hp'.1
-  have herr := C.final_err_le_BBP (Sum.inl j) hζ
-  have hv1 : ‖(S.circleMarker_BAUGD j :
-      BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
+  have hζ : 0 < S.markerCutoffW (Sum.inl j) p := C.marker_pos (Sum.inl j) hp'.1
+  have herr := C.err_le (Sum.inl j) hζ
+  have hv1 : ‖(S.circleMarker j :
+      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
-  have h := norm_kappa_lt_four_of_piece_OWF (S.rho_pos j.1) zero_le_one hv1 herr
-    (S.circleBlock_boundaryOriginalMap_BAUGD j p).2 (S.circleCutoffW_mem_Icc_BAUGD j p).2 hp'
+  have h := norm_kappa_lt_four_of_piece (S.rho_pos j.1) zero_le_one hv1 herr
+    (S.circleBlock_boundaryOriginalMap j p).2 (S.circleCutoffW_mem_Icc j p).2 hp'
   rw [hE]
   linarith
 
-/-- **The native map is constant on a whole adjusted circle level** (see the module docstring). -/
-theorem circle_native_const_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
+theorem circle_native_const (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10)
-    (O : Cfs15StageOutput (gafStageDim 0) Kj (Ξ 0) (cw 0)
-      ((actualSlotsV2_BAUGD S).stageCloud 0) ((actualSlotsV2_BAUGD S).stageCloudEnlarged 0)
+    (O : CloudManifold (gafStageDim 0) Kj (Ξ 0) (cw 0)
+      ((actualSlots S).stageCloud 0) ((actualSlots S).stageCloudEnlarged 0)
       (DP.stageRadius 0 (Sg 0)) (DP.stagePlane 0))
-    (hO : C.toChain.slot 0 = .active O) (j : S.CircleIdx_BAUGD) {a : ℝ²} (ha : ‖a‖ < 4) :
-    ∀ x ∈ {q | q ∈ S.circleY_OWF j ∧ S.circleKappa_BBP j (C.toChain.stageMap 0 q.val) = a},
-      ∀ x' ∈ {q | q ∈ S.circleY_OWF j ∧ S.circleKappa_BBP j (C.toChain.stageMap 0 q.val) = a},
-        C.toChain.nativeStageMap_BIFc 0 x.val = C.toChain.nativeStageMap_BIFc 0 x'.val := by
-  have hL := (C.circle_level_connected_OWF hc hβ hd j ha).isPreconnected
-  have hh : ContinuousOn (fun q : W.pieceInterior ⊤ => C.toChain.nativeStageMap_BIFc 0 q.val)
-      {q | q ∈ S.circleY_OWF j ∧ S.circleKappa_BBP j (C.toChain.stageMap 0 q.val) = a} :=
-    ((C.continuous_native_OWF 0).comp continuous_subtype_val).continuousOn
-  refine eqOn_of_isPreconnected_of_locInjOn_OWF hL hh (Zs := O.Z) ?_ (S.circleKappa_BBP j)
+    (hO : C.toChain.slot 0 = .active O) (j : S.CircleIdx) {a : ℝ²} (ha : ‖a‖ < 4) :
+    ∀ x ∈ {q | q ∈ S.circleY j ∧ S.circleKappa j (C.toChain.stageMap 0 q.val) = a},
+      ∀ x' ∈ {q | q ∈ S.circleY j ∧ S.circleKappa j (C.toChain.stageMap 0 q.val) = a},
+        C.toChain.nativeStageMap 0 x.val = C.toChain.nativeStageMap 0 x'.val := by
+  have hL := (C.circle_level_connected hc hβ hd j ha).isPreconnected
+  have hh : ContinuousOn (fun q : W.pieceInterior ⊤ => C.toChain.nativeStageMap 0 q.val)
+      {q | q ∈ S.circleY j ∧ S.circleKappa j (C.toChain.stageMap 0 q.val) = a} :=
+    ((C.continuous_native 0).comp continuous_subtype_val).continuousOn
+  refine isConstant_of_isPreconnected_of_locallyInjOn hL hh (Zs := O.zeroSet) ?_ (S.circleKappa j)
     (c := a) ?_ ?_
   · rintro q ⟨hq, -⟩
-    exact C.toChain.native_scope_V2_BAUGD 0 O hO q.val
-      (C.circle_plateau_cutoff_BBP j hq.1 (by linarith [hq.2]))
+    exact C.toChain.native_scope 0 O hO q.val
+      (C.circle_plateau_cutoff j hq.1 (by linarith [hq.2]))
   · rintro q ⟨-, hqa⟩
-    exact (congrFun (C.circle_kappa_final_eq_BBP j) q.val).symm.trans hqa
+    exact (congrFun (C.circle_kappa_eq j) q.val).symm.trans hqa
   · rintro q ⟨hq, -⟩
     obtain ⟨V, δ, ζ, hV, hmem, -, -, -, hl⟩ :=
-      C.circle_localInverse_OWF hβ hγ O hO j hq.1 (by linarith [hq.2])
+      C.circle_localInverse hβ hγ O hO j hq.1 (by linarith [hq.2])
     exact ⟨V, hV, hmem, fun w hw w' hw' heq =>
       (hl w hw).2.symm.trans ((congrArg ζ heq).trans (hl w' hw').2)⟩
 
-/-- **The whole circle fibre is the whole adjusted level** (see the module docstring). -/
-theorem circle_fibre_eq_level_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
-    (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx_BAUGD)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (hy : y ∈ C.baseSet_BBP 0)
-    (hyj : y ∈ ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1) :
-    {x : W.pieceInterior ⊤ | x.val ∈ C.baseSource_BBP 0 ∧ C.toChain.stageMap 0 x.val = y} =
-      {x | x ∈ S.circleY_OWF j ∧
-        S.circleKappa_BBP j (C.toChain.stageMap 0 x.val) = S.circleKappa_BBP j y} := by
+theorem circle_fibre_eq_level (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
+    (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx)
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
+    (hy : y ∈ C.baseSet 0)
+    (hyj : y ∈ ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1) :
+    {x : W.pieceInterior ⊤ | x.val ∈ C.baseSource 0 ∧ C.toChain.stageMap 0 x.val = y} =
+      {x | x ∈ S.circleY j ∧
+        S.circleKappa j (C.toChain.stageMap 0 x.val) = S.circleKappa j y} := by
   obtain ⟨p₀, hp₀, hfp₀⟩ := hy
-  obtain ⟨O, hO⟩ := C.exists_active_of_source_OWF 0 hp₀
+  obtain ⟨O, hO⟩ := C.exists_active_of_source 0 hp₀
   have hpiece₀ : C.toChain.stageMap 0 p₀ ∈
-      ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1 := by
+      ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1 := by
     rw [hfp₀]; exact hyj
-  have ha : ‖S.circleKappa_BBP j y‖ < 4 := by
-    have h := C.circle_norm_kappa_lt_OWF j hpiece₀
+  have ha : ‖S.circleKappa j y‖ < 4 := by
+    have h := C.circle_norm_kappa_lt j hpiece₀
     rwa [hfp₀] at h
-  obtain ⟨q₀, hq₀, hq₀Y⟩ := C.circle_mem_Y_of_piece_OWF j hpiece₀
-  have hq₀L : q₀ ∈ {x : W.pieceInterior ⊤ | x ∈ S.circleY_OWF j ∧
-      S.circleKappa_BBP j (C.toChain.stageMap 0 x.val) = S.circleKappa_BBP j y} :=
+  obtain ⟨q₀, hq₀, hq₀Y⟩ := C.circle_mem_Y_of_piece j hpiece₀
+  have hq₀L : q₀ ∈ {x : W.pieceInterior ⊤ | x ∈ S.circleY j ∧
+      S.circleKappa j (C.toChain.stageMap 0 x.val) = S.circleKappa j y} :=
     ⟨hq₀Y, by rw [hq₀, hfp₀]⟩
   ext x
   constructor
   · rintro ⟨-, hxy⟩
     have hpiece : C.toChain.stageMap 0 x.val ∈
-        ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1 := by
+        ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1 := by
       rw [hxy]; exact hyj
-    obtain ⟨q, hq, hqY⟩ := C.circle_mem_Y_of_piece_OWF j hpiece
+    obtain ⟨q, hq, hqY⟩ := C.circle_mem_Y_of_piece j hpiece
     have hqx : q = x := Subtype.ext hq
     rw [← hqx]
     exact ⟨hqY, by rw [hq, hxy]⟩
   · intro hx
-    have hconst := C.circle_native_const_OWF hc hβ hγ hd O hO j ha x hx q₀ hq₀L
+    have hconst := C.circle_native_const hc hβ hγ hd O hO j ha x hx q₀ hq₀L
     have hxy : C.toChain.stageMap 0 x.val = y := by
-      rw [C.toChain.final_factor_V2_BAUGD 0 x.val, hconst,
-        ← C.toChain.final_factor_V2_BAUGD 0 q₀.val, hq₀, hfp₀]
+      rw [C.toChain.factor 0 x.val, hconst,
+        ← C.toChain.factor 0 q₀.val, hq₀, hfp₀]
     refine ⟨⟨?_, fun h => absurd h (by decide)⟩, hxy⟩
     rw [hxy, ← hfp₀]
     exact hp₀.1
 
-/-- **The whole circle fibre is connected**. -/
-theorem isConnected_circle_fibre_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
-    (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx_BAUGD)
-    {y : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)}
-    (hy : y ∈ C.baseSet_BBP 0)
-    (hyj : y ∈ ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1) :
-    IsConnected {x : W.pieceInterior ⊤ | x.val ∈ C.baseSource_BBP 0 ∧
+theorem isConnected_circle_fibre (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
+    (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (j : S.CircleIdx)
+    {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
+    (hy : y ∈ C.baseSet 0)
+    (hyj : y ∈ ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1) :
+    IsConnected {x : W.pieceInterior ⊤ | x.val ∈ C.baseSource 0 ∧
       C.toChain.stageMap 0 x.val = y} := by
-  rw [C.circle_fibre_eq_level_OWF hc hβ hγ hd j hy hyj]
+  rw [C.circle_fibre_eq_level hc hβ hγ hd j hy hyj]
   obtain ⟨p₀, hp₀, hfp₀⟩ := hy
   have hpiece₀ : C.toChain.stageMap 0 p₀ ∈
-      ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1 := by
+      ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1 := by
     rw [hfp₀]; exact hyj
-  have ha := C.circle_norm_kappa_lt_OWF j hpiece₀
+  have ha := C.circle_norm_kappa_lt j hpiece₀
   rw [hfp₀] at ha
-  exact C.circle_level_connected_OWF hc hβ hd j ha
+  exact C.circle_level_connected hc hβ hd j ha
 
-/-- **No merging at the circle stage**: `Θ₀` is a topological embedding of `f₀⁰(X₀)`. -/
-theorem circle_later_isEmbedding_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
+theorem circle_later_isEmbedding (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000)
     (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) :
-    Topology.IsEmbedding (fun x : C.toChain.nativeStageMap_BIFc 0 '' C.baseSource_BBP 0 =>
-      C.toChain.laterV2_BAUGD 0 x) := by
-  have hfun : (fun p => C.toChain.laterV2_BAUGD 0 (C.toChain.nativeStageMap_BIFc 0 p)) =
-      C.toChain.stageMap 0 := funext fun p => (C.toChain.final_factor_V2_BAUGD 0 p).symm
-  refine isEmbedding_of_proper_factor_OWF (C.continuous_native_OWF 0).continuousOn ?_ ?_ ?_
+    Topology.IsEmbedding (fun x : C.toChain.nativeStageMap 0 '' C.baseSource 0 =>
+      C.toChain.later 0 x) := by
+  have hfun : (fun p => C.toChain.later 0 (C.toChain.nativeStageMap 0 p)) =
+      C.toChain.stageMap 0 := funext fun p => (C.toChain.factor 0 p).symm
+  refine isEmbedding_of_proper_factor (C.continuous_native 0).continuousOn ?_ ?_ ?_
   · rintro _ ⟨p, -, rfl⟩
-    exact (C.toChain.later_contDiffAt_V2_BAUGD 0 p).continuousAt.continuousWithinAt
+    exact (C.toChain.later_contDiffAt 0 p).continuousAt.continuousWithinAt
   · intro Kc hK hcK
     rw [hfun]
-    have hK' : Kc ⊆ C.baseSet_BBP 0 := by rw [C.baseSet_eq_later_native_BBP 0]; exact hK
-    exact C.proper_of_source_eq_V2_BAUGD C.baseSource_BBP C.baseSet_BBP
-      (C.baseSource_eq_preimage_BBP (by decide)) C.baseSource_one_eq_preimage_BBP
-      (C.baseSource_eq_preimage_BBP (by decide)) 0 Kc hK' hcK
+    have hK' : Kc ⊆ C.baseSet 0 := by rw [C.baseSet_eq_later_native 0]; exact hK
+    exact C.proper_of_source_eq C.baseSource C.baseSet
+      (C.baseSource_eq_preimage (by decide)) C.baseSource_one_eq_preimage
+      (C.baseSource_eq_preimage (by decide)) 0 Kc hK' hcK
   · intro p hp p' hp' heq
     have hff : C.toChain.stageMap 0 p = C.toChain.stageMap 0 p' := by
-      rw [C.toChain.final_factor_V2_BAUGD 0 p, C.toChain.final_factor_V2_BAUGD 0 p']
+      rw [C.toChain.factor 0 p, C.toChain.factor 0 p']
       exact heq
-    obtain ⟨O, hO⟩ := C.exists_active_of_source_OWF 0 hp
+    obtain ⟨O, hO⟩ := C.exists_active_of_source 0 hp
     obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hp.1
     have hj' : C.toChain.stageMap 0 p' ∈
-        ratioPiece_BBP (S.circleKappa_BBP j) (S.circleMarker_BAUGD j) (S.rho j.1) 1 := by
+        ratioPiece (S.circleKappa j) (S.circleMarker j) (S.rho j.1) 1 := by
       rw [← hff]; exact hj
-    have ha := C.circle_norm_kappa_lt_OWF j hj
-    obtain ⟨q, hq, hqY⟩ := C.circle_mem_Y_of_piece_OWF j hj
-    obtain ⟨q', hq', hq'Y⟩ := C.circle_mem_Y_of_piece_OWF j hj'
-    have h := C.circle_native_const_OWF hc hβ hγ hd O hO j ha q ⟨hqY, by rw [hq]⟩ q'
+    have ha := C.circle_norm_kappa_lt j hj
+    obtain ⟨q, hq, hqY⟩ := C.circle_mem_Y_of_piece j hj
+    obtain ⟨q', hq', hq'Y⟩ := C.circle_mem_Y_of_piece j hj'
+    have h := C.circle_native_const hc hβ hγ hd O hO j ha q ⟨hqY, by rw [hq]⟩ q'
       ⟨hq'Y, by rw [hq', ← hff]⟩
     rw [hq, hq'] at h
     exact h
 
-end BoundaryGaf02ChainE
+end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

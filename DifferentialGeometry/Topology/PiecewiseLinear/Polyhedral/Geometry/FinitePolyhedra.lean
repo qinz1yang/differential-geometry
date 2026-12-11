@@ -1,8 +1,14 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.EnclosingSimplex
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
-import Mathlib.Analysis.Convex.Caratheodory
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralGeometry
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
+
+public section
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry
 
 open Set _root_.Geometry
 
@@ -24,9 +30,9 @@ theorem exists_complex_finite_convexHulls {ι : Type*} [Finite ι] (V : ι → F
   have hcompact : IsCompact (⋃ i, convexHull ℝ (V i : Set E)) :=
     isCompact_iUnion (fun i => (V i).finite_toSet.isCompact_convexHull ℝ)
   obtain ⟨b, hb⟩ := exists_bounded_subset_interior_simplex hcompact.isBounded
-  let K := barycentricComplex b b.ind
-  have hK := barycentricComplex_finite_faces b b.ind
-  have hKspace : K.space = convexHull ℝ (range b) := barycentricComplex_space_eq b b.ind
+  let K := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex b b.ind
+  have hK := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex_finite_faces b b.ind
+  have hKspace : K.space = convexHull ℝ (range b) := DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.barycentricComplex_space_eq b b.ind
   have hinside (j : ι) : convexHull ℝ (V j : Set E) ⊆ K.space := by
     rw [hKspace]
     exact (subset_iUnion (fun i => convexHull ℝ (V i : Set E)) j).trans (hb.trans interior_subset)
@@ -34,17 +40,17 @@ theorem exists_complex_finite_convexHulls {ι : Type*} [Finite ι] (V : ι → F
     intro s hs
     simpa only [Fintype.card_coe] using (K.indep hs).card_le_finrank_succ.trans
       (Nat.add_le_add_right (Submodule.finrank_le _) 1)
-  obtain ⟨L, hL, hspace, _, _, hrestr⟩ := exists_subdivision_containing_simplices K hK
+  obtain ⟨L, hL, hspace, _, _, hrestr⟩ := DifferentialGeometry.Topology.SimplicialComplex.Refinement.exists_subdivision_containing_simplices K hK
     (fun i : I => i.1.1) (fun i => i.2.1) hdim
-  let J : I → SimplicialComplex ℝ E := fun i => vertexRestriction L (convexHull ℝ (i.1.1 : Set E))
+  let J : I → SimplicialComplex ℝ E := fun i => DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L (convexHull ℝ (i.1.1 : Set E))
   have hJL : ∀ i, (J i).faces ⊆ L.faces := fun _ _ hs => hs.1
   have hJspace (i : I) : (J i).space = convexHull ℝ (i.1.1 : Set E) := by
-    change (vertexRestriction L _).space = _
+    change (DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction L _).space = _
     rw [hrestr, inter_eq_right.mpr ((convexHull_mono (hparent i)).trans (hinside (parent i)))]
-  let T := subcomplexUnion L J hJL
-  have hTspace : T.space = ⋃ i : I, (J i).space := subcomplexUnion_space L J hJL
-  refine ⟨T, subcomplexUnion_finite_faces L J hJL
-    (fun i => vertexRestriction_finite_faces L _ hL), ?_, ?_⟩
+  let T := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion L J hJL
+  have hTspace : T.space = ⋃ i : I, (J i).space := DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_space L J hJL
+  refine ⟨T, DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.subcomplexUnion_finite_faces L J hJL
+    (fun i => DifferentialGeometry.Topology.SimplicialComplex.Stellar.vertexRestriction_finite_faces L _ hL), ?_, ?_⟩
   · rw [hTspace]
     apply Subset.antisymm
     · intro x hx
@@ -65,4 +71,4 @@ theorem exists_complex_finite_convexHulls {ι : Type*} [Finite ι] (V : ι → F
     refine ⟨parent i, ?_⟩
     exact (convexHull_min hi.2 (convex_convexHull ℝ _)).trans (convexHull_mono (hparent i))
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry

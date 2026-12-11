@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TriangleBoundaryQuotient
-import Mathlib.Topology.Path
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TriangleBoundaryQuotient
+public import Mathlib.Topology.Path
+
+@[expose] public section
 
 /-! # Gluing the same three prescribed paths on the actual triangle frontier -/
 

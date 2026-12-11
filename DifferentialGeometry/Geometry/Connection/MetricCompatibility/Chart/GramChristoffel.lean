@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+
+public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -15,17 +19,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma sum_chartInvGramOnE_chartGramOnE_left
+lemma sum_chartInvGramOnE_chartGramOnE_left
     (g : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hy : y ∈ (extChartAt I α).target)
     (m j : Fin (Module.finrank ℝ E)) :
     ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α m l y *
-          chartGramOnE (I := I) g α l j y =
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y =
       (if m = j then (1 : ℝ) else 0) := by
   classical
   set z : M := (extChartAt I α).symm y
@@ -38,9 +40,9 @@ private lemma sum_chartInvGramOnE_chartGramOnE_left
   have hprod_eq :
       ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α m l y *
-            chartGramOnE (I := I) g α l j y =
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y =
         (chartInvGramMatrix (I := I) g α z *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α z) m j := by
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g α z) m j := by
     simp only [Matrix.mul_apply]
     rfl
   rw [hprod_eq, chartInvGramMatrix_mul_chartGramMatrix (I := I) g α hz_base]
@@ -50,94 +52,94 @@ private lemma sum_chartInvGramOnE_chartGramOnE_left
     exact Matrix.one_apply_ne hmj
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma sum_chartInvGramOnE_chartGramOnE_right
+lemma sum_chartInvGramOnE_chartGramOnE_right
     (g : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hy : y ∈ (extChartAt I α).target)
     (m j : Fin (Module.finrank ℝ E)) :
     ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α l m y *
-          chartGramOnE (I := I) g α l j y =
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y =
       (if m = j then (1 : ℝ) else 0) := by
   classical
   rw [show (∑ l : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α l m y *
-          chartGramOnE (I := I) g α l j y) =
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) =
       ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α m l y *
-          chartGramOnE (I := I) g α l j y from
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y from
       Finset.sum_congr rfl (fun l _ => by
         rw [chartInvGramOnE_symm (I := I) g α l m y])]
   exact sum_chartInvGramOnE_chartGramOnE_left (I := I) g α hy m j
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_chartGramOnE_swap_indices
+lemma partialDeriv_chartGramOnE_swap_indices
     (g : SmoothRiemannianMetric I M) (α : M)
     (k a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α a b) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α b a) y := by
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α b a) y := by
   congr 1
   funext y'
-  exact chartGramOnE_symm (I := I) g α a b y'
+  exact DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g α a b y'
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramOnE_partialDeriv_eq_christoffel_sum_split
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y =
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y =
       (∑ l : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α k i l y *
-            chartGramOnE (I := I) g α l j y) +
+          Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k i l y *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) +
       (∑ l : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α k j l y *
-            chartGramOnE (I := I) g α l i y) := by
+          Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k j l y *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) := by
   classical
   have hytgt : y ∈ (extChartAt I α).target := interior_subset hy
   let S : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
           Fin (Module.finrank ℝ E) → ℝ :=
     fun a b c =>
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α c b) y +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartGramOnE (I := I) g α c a) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c (chartGramOnE (I := I) g α a b) y
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α c b) y +
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α c a) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b) y
   have hS : ∀ a b c, S a b c =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α c b) y +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (chartGramOnE (I := I) g α c a) y -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c (chartGramOnE (I := I) g α a b) y := fun _ _ _ => rfl
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α c b) y +
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α c a) y -
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) c (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α a b) y := fun _ _ _ => rfl
   have hsubst :
       (∑ l : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α k i l y *
-            chartGramOnE (I := I) g α l j y) +
+          Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k i l y *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) +
         (∑ l : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) g α k j l y *
-              chartGramOnE (I := I) g α l i y) =
+            Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k j l y *
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) =
       (∑ l : Fin (Module.finrank ℝ E),
           ((1 / 2 : ℝ) * ∑ m : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α l m y * S k i m) *
-              chartGramOnE (I := I) g α l j y) +
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) +
       (∑ l : Fin (Module.finrank ℝ E),
           ((1 / 2 : ℝ) * ∑ m : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α l m y * S k j m) *
-              chartGramOnE (I := I) g α l i y) := rfl
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) := rfl
   rw [hsubst]
   have hT1 :
       (∑ l : Fin (Module.finrank ℝ E),
         ((1 / 2 : ℝ) * ∑ m : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α l m y * S k i m) *
-            chartGramOnE (I := I) g α l j y) =
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) =
       (1 / 2 : ℝ) *
         ∑ m : Fin (Module.finrank ℝ E), S k i m *
           (∑ l : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α l m y *
-                chartGramOnE (I := I) g α l j y) := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) := by
     have hreshape :
         (∑ l : Fin (Module.finrank ℝ E),
           ((1 / 2 : ℝ) * ∑ m : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α l m y * S k i m) *
-              chartGramOnE (I := I) g α l j y) =
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) =
         ∑ l : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
           (1 / 2 : ℝ) *
             (chartInvGramOnE (I := I) g α l m y * S k i m *
-              chartGramOnE (I := I) g α l j y) := by
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) := by
       refine Finset.sum_congr rfl (fun l _ => ?_)
       rw [Finset.mul_sum, Finset.sum_mul]
       refine Finset.sum_congr rfl (fun m _ => ?_)
@@ -153,21 +155,21 @@ theorem chartGramOnE_partialDeriv_eq_christoffel_sum_split
       (∑ l : Fin (Module.finrank ℝ E),
         ((1 / 2 : ℝ) * ∑ m : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α l m y * S k j m) *
-            chartGramOnE (I := I) g α l i y) =
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) =
       (1 / 2 : ℝ) *
         ∑ m : Fin (Module.finrank ℝ E), S k j m *
           (∑ l : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α l m y *
-                chartGramOnE (I := I) g α l i y) := by
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) := by
     have hreshape :
         (∑ l : Fin (Module.finrank ℝ E),
           ((1 / 2 : ℝ) * ∑ m : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α l m y * S k j m) *
-              chartGramOnE (I := I) g α l i y) =
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) =
         ∑ l : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
           (1 / 2 : ℝ) *
             (chartInvGramOnE (I := I) g α l m y * S k j m *
-              chartGramOnE (I := I) g α l i y) := by
+              DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) := by
       refine Finset.sum_congr rfl (fun l _ => ?_)
       rw [Finset.mul_sum, Finset.sum_mul]
       refine Finset.sum_congr rfl (fun m _ => ?_)
@@ -183,14 +185,14 @@ theorem chartGramOnE_partialDeriv_eq_christoffel_sum_split
   have hcollapse1 : ∀ m : Fin (Module.finrank ℝ E),
       (∑ l : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α l m y *
-            chartGramOnE (I := I) g α l j y) =
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y) =
         (if m = j then (1 : ℝ) else 0) := by
     intro m
     exact sum_chartInvGramOnE_chartGramOnE_right (I := I) g α hytgt m j
   have hcollapse2 : ∀ m : Fin (Module.finrank ℝ E),
       (∑ l : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α l m y *
-            chartGramOnE (I := I) g α l i y) =
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) =
         (if m = i then (1 : ℝ) else 0) := by
     intro m
     exact sum_chartInvGramOnE_chartGramOnE_right (I := I) g α hytgt m i
@@ -199,12 +201,12 @@ theorem chartGramOnE_partialDeriv_eq_christoffel_sum_split
         ∑ m : Fin (Module.finrank ℝ E), S k i m *
           (∑ l : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α l m y *
-                chartGramOnE (I := I) g α l j y)) +
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y)) +
       ((1 / 2 : ℝ) *
         ∑ m : Fin (Module.finrank ℝ E), S k j m *
           (∑ l : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α l m y *
-                chartGramOnE (I := I) g α l i y)) =
+                DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y)) =
       ((1 / 2 : ℝ) *
         ∑ m : Fin (Module.finrank ℝ E),
           S k i m * (if m = j then (1 : ℝ) else 0)) +
@@ -247,14 +249,14 @@ theorem chartGramOnE_partialDeriv_eq_christoffel_sum
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α i j) y =
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i j) y =
       ∑ l : Fin (Module.finrank ℝ E),
-        (chartChristoffel (I := I) g α k i l y *
-            chartGramOnE (I := I) g α l j y +
-          chartChristoffel (I := I) g α k j l y *
-            chartGramOnE (I := I) g α l i y) := by
+        (Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k i l y *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l j y +
+          Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α k j l y *
+            DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α l i y) := by
   classical
-  rw [chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) g α i j k hy]
+  rw [DifferentialGeometry.Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) g α i j k hy]
   rw [← Finset.sum_add_distrib]
 
 end Geometry

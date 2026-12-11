@@ -1,8 +1,13 @@
-import DifferentialGeometry.Tensor.Exterior.Cotangent
-import DifferentialGeometry.Tensor.Exterior.Exact
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+public import DifferentialGeometry.Geometry.DifferentialForm.Cotangent
+public import DifferentialGeometry.Geometry.DifferentialForm.Exact
+public import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,108 +25,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem extend_eq_symmL
-    (x : M) (v : TangentSpace I x) {y : M}
-    (hy : y ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
-    FiberBundle.extend E v y =
-      (trivializationAt E (TangentSpace I) x).symmL Real y
-        ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v) := by
-  let e := trivializationAt E (TangentSpace I) x
-  have hx : x ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I) x
-  unfold FiberBundle.extend
-  rw [e.symmL_apply hy, e.apply_eq_prod_continuousLinearEquivAt Real x hx v]
-  apply congrArg (e.symm y)
-  exact congrFun (e.coe_continuousLinearEquivAt_eq (R := Real) hx) v
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem mlieBracket_extend_extend_eq_zero
-    (x : M) (v w : TangentSpace I x) :
-    VectorField.mlieBracket I (FiberBundle.extend E v) (FiberBundle.extend E w) x = 0 := by
-  rw [← VectorField.mlieBracketWithin_univ, VectorField.mlieBracketWithin_apply]
-  let e := trivializationAt E (TangentSpace I) x
-  let vE := e.continuousLinearMapAt Real x v
-  let wE := e.continuousLinearMapAt Real x w
-  have hleft :
-      VectorField.mpullbackWithin 𝓘(Real, E) I (extChartAt I x).symm
-          (FiberBundle.extend E v) (Set.range I) =ᶠ[nhdsWithin (extChartAt I x x) (Set.range I)]
-        fun _ : E => vE := by
-    filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x] with y hy
-    simp only [VectorField.mpullbackWithin_apply]
-    have hysrc : (extChartAt I x).symm y ∈ (chartAt H x).source := by
-      rw [← extChartAt_source (I := I)]
-      exact (extChartAt I x).map_target hy
-    have hybase : (extChartAt I x).symm y ∈ e.baseSet := by
-      rw [TangentBundle.trivializationAt_baseSet]
-      exact hysrc
-    rw [extend_eq_symmL (I := I) x v hybase]
-    rw [TangentBundle.symmL_trivializationAt hysrc]
-    rw [(extChartAt I x).right_inv hy]
-    exact ContinuousLinearMap.IsInvertible.inverse_apply_self
-      (isInvertible_mfderivWithin_extChartAt_symm (I := I) hy) vE
-  have hright :
-      VectorField.mpullbackWithin 𝓘(Real, E) I (extChartAt I x).symm
-          (FiberBundle.extend E w) (Set.range I) =ᶠ[nhdsWithin (extChartAt I x x) (Set.range I)]
-        fun _ : E => wE := by
-    filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x] with y hy
-    simp only [VectorField.mpullbackWithin_apply]
-    have hysrc : (extChartAt I x).symm y ∈ (chartAt H x).source := by
-      rw [← extChartAt_source (I := I)]
-      exact (extChartAt I x).map_target hy
-    have hybase : (extChartAt I x).symm y ∈ e.baseSet := by
-      rw [TangentBundle.trivializationAt_baseSet]
-      exact hysrc
-    rw [extend_eq_symmL (I := I) x w hybase]
-    rw [TangentBundle.symmL_trivializationAt hysrc]
-    rw [(extChartAt I x).right_inv hy]
-    exact ContinuousLinearMap.IsInvertible.inverse_apply_self
-      (isInvertible_mfderivWithin_extChartAt_symm (I := I) hy) wE
-  have hleft' :
-      VectorField.mpullbackWithin 𝓘(Real, E) I (extChartAt I x).symm
-          (FiberBundle.extend E v) (Set.range I) =ᶠ[
-            nhdsWithin (extChartAt I x x)
-              ((extChartAt I x).symm ⁻¹' Set.univ ∩ Set.range I)]
-        fun _ : E => vE := by
-    simpa using hleft
-  have hright' :
-      VectorField.mpullbackWithin 𝓘(Real, E) I (extChartAt I x).symm
-          (FiberBundle.extend E w) (Set.range I) =ᶠ[
-            nhdsWithin (extChartAt I x x)
-              ((extChartAt I x).symm ⁻¹' Set.univ ∩ Set.range I)]
-        fun _ : E => wE := by
-    simpa using hright
-  rw [Filter.EventuallyEq.lieBracketWithin_vectorField_eq_of_mem hleft' hright' (by simp)]
-  change (mfderiv I 𝓘(Real, E) (extChartAt I x) x).inverse
-    (VectorField.lieBracketWithin Real (fun _ : E => vE) (fun _ : E => wE)
-      ((extChartAt I x).symm ⁻¹' Set.univ ∩ Set.range I) (extChartAt I x x)) = 0
-  rw [show VectorField.lieBracketWithin Real (fun _ : E => vE) (fun _ : E => wE)
-      ((extChartAt I x).symm ⁻¹' Set.univ ∩ Set.range I) (extChartAt I x x) = 0 by
-    simp [VectorField.lieBracketWithin]]
-  exact ContinuousLinearMap.map_zero _
-
-omit [IsManifold I ∞ M] in
-private theorem mvfderiv_eq_fderiv_of_writtenInExtChartAt_eventuallyEq
-    [BoundarylessManifold I M]
-    {f : M → Real} {φ : E → Real} {x : M}
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hφ : writtenInExtChartAt I 𝓘(Real, Real) x f =ᶠ[nhds (extChartAt I x x)] φ)
-    (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = fderiv Real φ (extChartAt I x x) v := by
-  rw [mvfderiv_apply_eq_fderivWithin_writtenInExtChartAt (I := I) hf]
-  have hzint : extChartAt I x x ∈ interior (Set.range I) := by
-    exact interior_mono (extChartAt_target_subset_range x)
-      ((ModelWithCorners.isInteriorPoint_iff (I := I)).mp
-        (BoundarylessManifold.isInteriorPoint (I := I) (M := M) (x := x)))
-  rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hzint)]
-  rw [hφ.fderiv_eq]
-  rfl
-
 private def cotangentLocalRep
     (theta : ∀ x : M, TangentSpace I x →L[Real] Real)
     (htheta : ContMDiff I (I.prod 𝓘(Real, E →L[Real] Real)) ∞
       (fun x : M => TotalSpace.mk' (E →L[Real] Real) x (theta x)))
     (x : M) : E → E [⋀^Fin 1]→L[Real] Real := fun z =>
   (trivializationAt (E [⋀^Fin 1]→L[Real] Real)
-    (Bundle.continuousAlternatingMap Real (Fin 1) E (TangentSpace I) Real
+    (Bundle.continuousAlternatingMap Real (Fin 1) (TangentSpace I)
       (Bundle.Trivial M Real)) x
     ⟨(extChartAt I x).symm z, ofCotangent theta htheta ((extChartAt I x).symm z)⟩).2
 
@@ -151,7 +61,7 @@ private theorem cotangentLocalRep_apply_const_eventuallyEq
   rw [show FiberBundle.extend E w ((extChartAt I x).symm z) =
       (trivializationAt E (TangentSpace I) x).symmL Real ((extChartAt I x).symm z)
         ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x w) by
-    exact extend_eq_symmL (I := I) x w hybase]
+    exact VectorField.fiberBundleExtend_eq_symmL (I := I) x w hybase]
   unfold cotangentLocalRep
   rw [continuousAlternatingMap_trivializationAt_apply]
   change theta ((extChartAt I x).symm z)
@@ -174,7 +84,7 @@ private theorem exteriorDerivative_ofCotangent_apply_eq_mvfderiv_sub
   let alpha := ofCotangent theta htheta
   let e := trivializationAt E (TangentSpace I) x
   let ed := trivializationAt (E [⋀^Fin 2]→L[Real] Real)
-    (Bundle.continuousAlternatingMap Real (Fin 2) E (TangentSpace I) Real
+    (Bundle.continuousAlternatingMap Real (Fin 2) (TangentSpace I)
       (Bundle.Trivial M Real)) x
   have he : e.continuousLinearMapAt Real x = ContinuousLinearMap.id Real E := by
     rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (by simp)]
@@ -244,10 +154,30 @@ private theorem exteriorDerivative_ofCotangent_apply_eq_mvfderiv_sub
       (fun y : M => theta y (FiberBundle.extend E v y)) x :=
     Geometry.Connection.mdifferentiableAt_pairing htheta'
       (mdifferentiableAt_extend I E v)
-  have hderivw := mvfderiv_eq_fderiv_of_writtenInExtChartAt_eventuallyEq
-    hpairw heventw v
-  have hderivv := mvfderiv_eq_fderiv_of_writtenInExtChartAt_eventuallyEq
-    hpairv heventv w
+  have hderivw :
+      mvfderiv (I := I) (fun y : M => theta y (FiberBundle.extend E w y)) x v =
+        fderiv Real (fun z => cotangentLocalRep theta htheta x z
+          (fun _ : Fin 1 => wE)) (extChartAt I x x) v := by
+    rw [mvfderiv_apply_eq_fderivWithin_writtenInExtChartAt (I := I) hpairw]
+    have hzint : extChartAt I x x ∈ interior (Set.range I) := by
+      exact interior_mono (extChartAt_target_subset_range x)
+        ((ModelWithCorners.isInteriorPoint_iff (I := I)).mp
+          (BoundarylessManifold.isInteriorPoint (I := I) (M := M) (x := x)))
+    rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hzint)]
+    rw [heventw.fderiv_eq]
+    rfl
+  have hderivv :
+      mvfderiv (I := I) (fun y : M => theta y (FiberBundle.extend E v y)) x w =
+        fderiv Real (fun z => cotangentLocalRep theta htheta x z
+          (fun _ : Fin 1 => vE)) (extChartAt I x x) w := by
+    rw [mvfderiv_apply_eq_fderivWithin_writtenInExtChartAt (I := I) hpairv]
+    have hzint : extChartAt I x x ∈ interior (Set.range I) := by
+      exact interior_mono (extChartAt_target_subset_range x)
+        ((ModelWithCorners.isInteriorPoint_iff (I := I)).mp
+          (BoundarylessManifold.isInteriorPoint (I := I) (M := M) (x := x)))
+    rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hzint)]
+    rw [heventv.fderiv_eq]
+    rfl
   have hderivw' :
       mvfderiv (I := I) (fun y : M => theta y (FiberBundle.extend E w y)) x v =
         fderiv Real (fun z => cotangentLocalRep theta htheta x z
@@ -289,7 +219,7 @@ theorem exteriorDerivative_ofCotangent_apply
   simp only [FiberBundle.extend_apply_self] at hpairw hpairv
   rw [hpairw, hpairv]
   have ht := cov.torsion_apply_eq_extend v w
-  rw [mlieBracket_extend_extend_eq_zero] at ht
+  rw [VectorField.mlieBracket_fiberBundleExtend_eq_zero] at ht
   simp only [FiberBundle.extend_apply_self, sub_zero] at ht
   rw [ht, map_sub]
   ring

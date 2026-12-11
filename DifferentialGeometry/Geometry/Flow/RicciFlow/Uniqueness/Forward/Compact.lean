@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.ModelChange
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Metric.ModelChange
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+
+public section
 
 noncomputable section
 
 open Bundle Set
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 section InnerProductModel
 
@@ -25,11 +29,11 @@ private theorem compact_ricci_flow_unique_inner_product
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {a b : ℝ} (hab : a < b)
     (h1smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h2smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M => Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+        (fun p : ℝ × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Set.Ico a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     (h1pde : ∀ t ∈ Set.Ico a b, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt (fun s : ℝ => (g₁ s).inner x v w)
@@ -92,46 +96,46 @@ theorem ricci_flow_forward_unique_of_joint_contMDiffOn
     let k₂ : ℝ → SmoothRiemannianMetric J M := fun t => (g₂ t).transContinuousLinearEquiv e
     let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :=
       ⟨by simpa using (NeZero.ne (Module.finrank ℝ E))⟩
-    have hk₁ := chartGramMatrix_joint_contMDiffOn_of_pullback g₁ (Ico a b) h1smooth k₁
+    have hk₁ := DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback g₁ (Ico a b) h1smooth k₁
       Φ.symm Φ.symm.contMDiff (fun t _ x v w =>
-        Diffeomorph.pullbackMetricCross_inner (g₁ t) Φ.symm x v w)
-    have hk₂ := chartGramMatrix_joint_contMDiffOn_of_pullback g₂ (Ico a b) h2smooth k₂
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g₁ t) Φ.symm x v w)
+    have hk₂ := DifferentialGeometry.Geometry.Metric.Family.chartGramMatrix_joint_contMDiffOn_of_pullback g₂ (Ico a b) h2smooth k₂
       Φ.symm Φ.symm.contMDiff (fun t _ x v w =>
-        Diffeomorph.pullbackMetricCross_inner (g₂ t) Φ.symm x v w)
+        DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner (g₂ t) Φ.symm x v w)
     have hp₁ : ∀ t ∈ Ico a b, ∀ x : M, ∀ v w : TangentSpace J x,
         HasDerivWithinAt (fun s : ℝ => (k₁ s).inner x v w)
           (-2 * ricciTensor (k₁ t) x v w) (Ici a) t := by
       intro t ht x v w
       change HasDerivWithinAt
-        (fun s => (Diffeomorph.pullbackMetricCross (g₁ s) Φ.symm).inner x v w)
-        (-2 * ricciTensor (Diffeomorph.pullbackMetricCross (g₁ t) Φ.symm) x v w) (Ici a) t
-      simpa only [Diffeomorph.pullbackMetricCross_inner,
-        DifferentialGeometry.CheegerGromovCompactness.ricciTensor_cross] using
+        (fun s => (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g₁ s) Φ.symm).inner x v w)
+        (-2 * ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g₁ t) Φ.symm) x v w) (Ici a) t
+      simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
+        DifferentialGeometry.Geometry.Metric.Convergence.Naturality.ricciTensor_cross] using
         h1pde t ht (Φ.symm x) (mfderiv J I Φ.symm x v) (mfderiv J I Φ.symm x w)
     have hp₂ : ∀ t ∈ Ico a b, ∀ x : M, ∀ v w : TangentSpace J x,
         HasDerivWithinAt (fun s : ℝ => (k₂ s).inner x v w)
           (-2 * ricciTensor (k₂ t) x v w) (Ici a) t := by
       intro t ht x v w
       change HasDerivWithinAt
-        (fun s => (Diffeomorph.pullbackMetricCross (g₂ s) Φ.symm).inner x v w)
-        (-2 * ricciTensor (Diffeomorph.pullbackMetricCross (g₂ t) Φ.symm) x v w) (Ici a) t
-      simpa only [Diffeomorph.pullbackMetricCross_inner,
-        DifferentialGeometry.CheegerGromovCompactness.ricciTensor_cross] using
+        (fun s => (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g₂ s) Φ.symm).inner x v w)
+        (-2 * ricciTensor (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g₂ t) Φ.symm) x v w) (Ici a) t
+      simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
+        DifferentialGeometry.Geometry.Metric.Convergence.Naturality.ricciTensor_cross] using
         h2pde t ht (Φ.symm x) (mfderiv J I Φ.symm x v) (mfderiv J I Φ.symm x w)
     have hkinit : k₁ a = k₂ a := congrArg (fun g => g.transContinuousLinearEquiv e) hinit
     have hunique := compact_ricci_flow_unique_inner_product k₁ k₂ hab hk₁ hk₂ hp₁ hp₂ hkinit
     intro t ht
-    have h := congrArg (fun g => Diffeomorph.pullbackMetricCross g Φ) (hunique t ht)
+    have h := congrArg (fun g => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) (hunique t ht)
     simpa only [k₁, k₂, Φ, SmoothRiemannianMetric.pullback_transContinuousLinearEquiv] using h
 
 theorem metric_eq_on_Ico_of_initial_of_compact
-    {D₁ D₂ : RealTimeInterval} (S₁ : SolutionOn (I := I) (M := M) D₁)
-    (hS₁ : IsSolutionOn S₁) (S₂ : SolutionOn (I := I) (M := M) D₂)
-    (hS₂ : IsSolutionOn S₂) {a b : ℝ} (hab : a < b)
+    {D₁ D₂ : Analysis.TimeInterval.RealTimeInterval} (S₁ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS₁ : IsSolutionOn S₁ D₁) (S₂ : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS₂ : IsSolutionOn S₂ D₂) {a b : ℝ} (hab : a < b)
     (hreg₁ : Ico a b ⊆ D₁.regular) (hreg₂ : Ico a b ⊆ D₂.regular)
-    (hinit : S₁.family.metric a = S₂.family.metric a) :
-    ∀ t ∈ Ico a b, S₁.family.metric t = S₂.family.metric t := by
-  apply ricci_flow_forward_unique_of_joint_contMDiffOn S₁.family.metric S₂.family.metric hab
+    (hinit : S₁.metric a = S₂.metric a) :
+    ∀ t ∈ Ico a b, S₁.metric t = S₂.metric t := by
+  apply ricci_flow_forward_unique_of_joint_contMDiffOn S₁.metric S₂.metric hab
   · intro p hp
     exact (hS₁.smoothMetric.metricCLMSmoothAt
       (D₁.regular_isOpen.mem_nhds (hreg₁ hp.1))).contMDiffWithinAt
@@ -139,13 +143,13 @@ theorem metric_eq_on_Ico_of_initial_of_compact
     exact (hS₂.smoothMetric.metricCLMSmoothAt
       (D₂.regular_isOpen.mem_nhds (hreg₂ hp.1))).contMDiffWithinAt
   · intro t ht x v w
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
-      metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+      metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       (metricDerivAt S₁ hS₁ ⟨t, hreg₁ ht⟩ x v w).hasDerivWithinAt (s := Ici a)
   · intro t ht x v w
-    simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
-      metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using
+    simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+      metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
       (metricDerivAt S₂ hS₂ ⟨t, hreg₂ ht⟩ x v w).hasDerivWithinAt (s := Ici a)
   · exact hinit
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

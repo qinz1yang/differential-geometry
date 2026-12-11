@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.Homology.CollapseQuotientComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CubeTetrahedralChainBridge
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeHomology
+
+public section
 
 noncomputable section
 
@@ -10,7 +17,6 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
@@ -36,7 +42,7 @@ theorem singularSimplexChain_apply_one_eq_integralSimplexChain (n : ℕ)
       integralSimplexChain n ((integralSingularSimplexEquiv n X).symm σ) := rfl
 
 theorem integralCoefficients_smul_apply {N : ModuleCat.{0} ℤ} (c : ℤ)
-    (f : integralCoefficients.{0} ⟶ N) (x : integralCoefficients.{0}) :
+    (f : Homology.integerCoefficients.{0} ⟶ N) (x : Homology.integerCoefficients.{0}) :
     (c • f) x = c • f x := by
   simp only [ModuleCat.hom_smul, LinearMap.smul_apply]
 

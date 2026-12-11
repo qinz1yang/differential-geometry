@@ -1,15 +1,19 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+
+@[expose] public section
 
 noncomputable section
 
 open Set Function Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Exponential.VolumeComparison
 
-open Exponential NormalCoordinates Variation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential.Smoothness DifferentialGeometry.Geometry.Exponential.NormalCoordinates DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -19,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance _root_.DifferentialGeometry.Geometry.Exponential.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance _root_.DifferentialGeometry.Geometry.Exponential.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
 theorem lintegral_encard_fiber_framedExpMap_eq_lintegral_paramDensity
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -33,9 +37,9 @@ theorem lintegral_encard_fiber_framedExpMap_eq_lintegral_paramDensity
         framedExpMap (I := I) (E := E) g p w = y}.encard.toENNReal
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫⁻ v in (normalFrame (I := I) (E := E) g p) '' U,
-        ENNReal.ofReal (paramDensity (I := I) g
+        ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (I := I) g
           (fun b : E => expMap (I := I) g p (show TangentSpace I p from b)) v)
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
   let L : E ≃L[ℝ] E := normalFrame (I := I) (E := E) g p
   let K : Set E := L '' U
   let F : E → M := fun v =>
@@ -73,9 +77,9 @@ theorem lintegral_encard_fiber_framedExpMap_eq_lintegral_paramDensity
       apply lintegral_congr
       intro y
       exact congrArg ENat.toENNReal (hcard y)
-    _ = ∫⁻ v in K, ENNReal.ofReal (paramDensity (I := I) g F v)
-        ∂(modelHaar (E := E)) :=
-      lintegral_encard_fiber_eq_lintegral_paramDensity (I := I) g
+    _ = ∫⁻ v in K, ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (I := I) g F v)
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
+      Analysis.Integration.Measure.Parametric.lintegral_encard_fiber_eq_lintegral_paramDensity (I := I) g
         (isOpen_expDomain (I := I) g p) hK hKdom
         ((contMDiffOn_expMap (I := I) g p).of_le (by norm_num)) hFloc
 
@@ -86,13 +90,13 @@ private theorem lintegral_paramDensity_image_normalFrame_eq
     (hdom : ∀ w ∈ U,
       normalFrame (I := I) (E := E) g p w ∈ expDomain (I := I) g p) :
     (∫⁻ v in (normalFrame (I := I) (E := E) g p) '' U,
-      ENNReal.ofReal (paramDensity (I := I) g
+      ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (I := I) g
         (fun b : E => expMap (I := I) g p (show TangentSpace I p from b)) v)
-        ∂(modelHaar (E := E))) =
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) =
       ∫⁻ w in U, ENNReal.ofReal
         (curveDensity (I := I) g
           (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p w))
-          (fun i => radialJacobiField (I := I) g p
+          (fun i => Variation.radialJacobiField (I := I) g p
             (normalFrame (I := I) (E := E) g p w)
             (normalBasis (I := I) g p i)) 1) ∂(volume : Measure E) := by
   let L : E ≃L[ℝ] E := normalFrame (I := I) (E := E) g p
@@ -107,7 +111,7 @@ private theorem lintegral_paramDensity_image_normalFrame_eq
   let D : E → ℝ≥0∞ := fun w => ENNReal.ofReal
     (curveDensity (I := I) g
       (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p w))
-      (fun i => radialJacobiField (I := I) g p
+      (fun i => Variation.radialJacobiField (I := I) g p
         (normalFrame (I := I) (E := E) g p w) (normalBasis (I := I) g p i)) 1)
   exact h.trans (congrArg (fun S : Set E => ∫⁻ w in S, D w ∂(volume : Measure E)) hpre)
 
@@ -124,7 +128,7 @@ theorem lintegral_encard_fiber_framedExpMap_eq_lintegral_curveDensity
       ∫⁻ w in U, ENNReal.ofReal
         (curveDensity (I := I) g
           (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p w))
-          (fun i => radialJacobiField (I := I) g p
+          (fun i => Variation.radialJacobiField (I := I) g p
             (normalFrame (I := I) (E := E) g p w)
             (normalBasis (I := I) g p i)) 1) ∂(volume : Measure E) := by
   exact (lintegral_encard_fiber_framedExpMap_eq_lintegral_paramDensity
@@ -143,9 +147,9 @@ theorem mul_riemannianVolumeMeasure_le_lintegral_paramDensity_framedExpMap
       {w : E | w ∈ U ∧ framedExpMap (I := I) (E := E) g p w = y}.encard) :
     m.toENNReal * riemannianVolumeMeasure (I := I) (M := M) g S ≤
       ∫⁻ v in (normalFrame (I := I) (E := E) g p) '' U,
-        ENNReal.ofReal (paramDensity (I := I) g
+        ENNReal.ofReal (Analysis.Integration.Measure.Parametric.paramDensity (I := I) g
           (fun b : E => expMap (I := I) g p (show TangentSpace I p from b)) v)
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
   calc
     _ = ∫⁻ _ in S, m.toENNReal
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -176,11 +180,11 @@ theorem mul_riemannianVolumeMeasure_le_lintegral_curveDensity_framedExpMap
       ∫⁻ w in U, ENNReal.ofReal
         (curveDensity (I := I) g
           (radialCurve (I := I) g p (normalFrame (I := I) (E := E) g p w))
-          (fun i => radialJacobiField (I := I) g p
+          (fun i => Variation.radialJacobiField (I := I) g p
             (normalFrame (I := I) (E := E) g p w)
             (normalBasis (I := I) g p i)) 1) ∂(volume : Measure E) := by
   exact (mul_riemannianVolumeMeasure_le_lintegral_paramDensity_framedExpMap
     (I := I) g p hU hdom hloc hS hcount).trans_eq
       (lintegral_paramDensity_image_normalFrame_eq (I := I) g p hU hdom)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Exponential.VolumeComparison

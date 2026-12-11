@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSurfaceSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSurfaceSubdivision
+
+public section
 
 open Set
 
@@ -78,11 +82,13 @@ theorem exists_subdivision_branchSurface_arcs_in_source_charts
                         False := by
   let _ := combinatorialChartedSpace L hL
   intro D BdM B hD c hc J Q C τ ρ sheet hmarked R₀ hR₀fin hR₀L
+  let d : TwoSidedBranchCollarData := ⟨J, Q, C, ρ⟩
+  have hnhds : d.mem_nhds := hmarked.2.1.2.2.2.2.1
   let _ : Finite R₀.faces := hR₀fin
-  choose A₀ A₁ U hA₀ hA₁ hA₀C hA₁C hAA ha₀ ha₁ hinj₀ hinj₁ hU haU hUsource hpre
+  choose A₀ A₁ U hA₀ hA₁ hA₀C hA₁C hAA _ _ hinj₀ hinj₁ hU haU hUsource hpre
     hread₀ hread₁ hreadΓ hpos₀ hpos₁ using
       (fun a : J => hD.exists_compact_source_sheets_of_markedCrossingChart
-        hmarked.1 hmarked.2.1 (hmarked.2.2 a.1 a.2))
+        d hmarked.1 hnhds (hmarked.2.2 a.1 a.2))
   choose O hO hOU using (fun a : J => isOpen_induced_iff.mp (hU a))
   let Γ₀ := Subtype.val '' hD.singularSet.branchCarrier c
   have hΓpoly : IsPolyhedron Γ₀ :=

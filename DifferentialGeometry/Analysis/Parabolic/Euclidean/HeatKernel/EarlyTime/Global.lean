@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Near
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Near
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Series
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,11 +17,7 @@ namespace Analysis
 namespace Parabolic
 namespace Euclidean
 
-def shellWeight (d k : ℕ) : ℝ :=
-  (5 * ((k + 1 : ℕ) : ℝ)) ^ d *
-    Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))
-
-theorem shellWeight_sum (d : ℕ) : Summable (shellWeight d) := by
+theorem shellWeight_sum (d : ℕ) : Summable (kochLammLateLinWt d) := by
   have hbase := Real.summable_pow_mul_exp_neg_nat_mul d
     (by norm_num : 0 < (4 : ℝ)⁻¹)
   have hsucc := hbase.comp_injective Nat.succ_injective
@@ -25,7 +26,7 @@ theorem shellWeight_sum (d : ℕ) : Summable (shellWeight d) := by
   refine hmul.congr ?_
   intro k
   symm
-  simp only [shellWeight, Function.comp_apply, Nat.cast_succ]
+  simp only [kochLammLateLinWt, Function.comp_apply, Nat.cast_succ]
   rw [mul_pow]
   calc
     5 ^ d * (k + 1 : ℝ) ^ d *
@@ -45,20 +46,17 @@ theorem shellWeight_sum (d : ℕ) : Summable (shellWeight d) := by
     _ = _ := rfl
 
 def shellSeries (d : ℕ) : ℝ≥0∞ :=
-  ∑' k : ℕ, ENNReal.ofReal (shellWeight d k)
+  ∑' k : ℕ, ENNReal.ofReal (kochLammLateLinWt d k)
 
 def earlyHeatC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     : ℝ≥0∞ :=
   nearHeatC V * shellSeries (Module.finrank ℝ V)
 
-theorem shellSeries_ne_top (d : ℕ) : shellSeries d ≠ ∞ :=
-  (shellWeight_sum d).tsum_ofReal_ne_top
-
 theorem earlyHeatC_ne_top (V : Type*) [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] :
     earlyHeatC V ≠ ∞ := by
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top
-    (shellSeries_ne_top (Module.finrank ℝ V))
+    ((shellWeight_sum (Module.finrank ℝ V)).tsum_ofReal_ne_top)
 variable {V F : Type*}
 
 variable {V F : Type*}
@@ -81,11 +79,6 @@ private theorem heatShell_meas (t : ℝ) (x : V) (k : ℕ) :
 
 def shellCylinder (t : ℝ) (x : V) (k : ℕ) : Set (ℝ × V) :=
   Set.Ioc 0 (t / 2) ×ˢ heatShell t x k
-
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V] in
-theorem shellCylinder_measurable (t : ℝ) (x : V) (k : ℕ) :
-    MeasurableSet (shellCylinder t x k) :=
-  measurableSet_Ioc.prod (heatShell_meas t x k)
 
 omit [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -126,7 +119,7 @@ omit [InnerProductSpace ℝ V]
   [Nontrivial V] in
 theorem ballCylinder_subset {t : ℝ} (ht : 0 < t) (c : V) :
     (Set.Ioc 0 (t / 2) ×ˢ Metric.ball c (heatScale t)) ⊆
-      forwardParabolicCylinder c (heatScale t) := by
+      Euclidean.kochLammCylinder c (heatScale t) := by
   rintro z ⟨hzs, hzy⟩
   refine ⟨⟨hzs.1, ?_⟩, hzy⟩
   have hhalf : t / 2 ≤ t := by linarith
@@ -135,7 +128,7 @@ theorem ballCylinder_subset {t : ℝ} (ht : 0 < t) (c : V) :
 def shellMass (t : ℝ) (f : ℝ × V → F) (x : V) (k : ℕ) : ℝ≥0∞ :=
   ∫⁻ z in shellCylinder t x k,
     ‖heatKernel (t - z.1) (x - z.2) • f z‖ₑ
-      ∂(spaceTimeVolume : Measure (ℝ × V))
+      ∂(Euclidean.kochLammVolume : Measure (ℝ × V))
 
 theorem nat_sq_ge (k : ℕ) : (k : ℝ) ≤ (k : ℝ) ^ 2 := by
   cases k with
@@ -151,7 +144,7 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
     (hsrc : SourceCarlesonBound T C f) (k : ℕ) :
     shellMass t f x k ≤
       nearHeatC V * C *
-        ENNReal.ofReal (shellWeight (Module.finrank ℝ V) k) := by
+        ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := by
   let rho := heatScale t
   have hrho : 0 < rho := heatScale_pos ht
   obtain ⟨s, hcard, hcover⟩ := exists_shell_cover x hrho k
@@ -174,14 +167,14 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
     simpa [heatScale, Real.sq_sqrt ht.le] using htT
   have hsource :
       ∫⁻ z in shellCylinder t x k, ENNReal.ofReal ‖f z‖
-          ∂(spaceTimeVolume : Measure (ℝ × V)) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) ≤
         (s.card : ℝ≥0∞) *
           (C * ENNReal.ofReal (rho ^ Module.finrank ℝ V)) := by
     calc
       (∫⁻ z in shellCylinder t x k, ENNReal.ofReal ‖f z‖
-          ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
           ∑ c ∈ s, ∫⁻ z in U c, ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
         DeGiorgi.lintegralOn_le_sum_lintegralOn_of_finite_cover hcylCover
       _ ≤ ∑ c ∈ s,
           C * ENNReal.ofReal (rho ^ Module.finrank ℝ V) := by
@@ -225,7 +218,7 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
       _ = ENNReal.ofReal K * ENNReal.ofReal ‖f z‖ :=
         ENNReal.ofReal_mul hK0
   have hm : AEMeasurable (fun z : ℝ × V ↦ ENNReal.ofReal ‖f z‖)
-      ((spaceTimeVolume : Measure (ℝ × V)).restrict (shellCylinder t x k)) :=
+      ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (shellCylinder t x k)) :=
     (hsrc.ae.norm.aemeasurable.ennreal_ofReal).mono_measure
       Measure.restrict_le_self
   have hraw : shellMass t f x k ≤
@@ -236,16 +229,18 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
     calc
       (∫⁻ z in shellCylinder t x k,
           ‖heatKernel (t - z.1) (x - z.2) • f z‖ₑ
-            ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) ≤
           ∫⁻ z in shellCylinder t x k,
             ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
-              ∂(spaceTimeVolume : Measure (ℝ × V)) := by
+              ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
         apply lintegral_mono_ae
-        filter_upwards [ae_restrict_mem (shellCylinder_measurable t x k)] with z hz
+        filter_upwards [ae_restrict_mem (by
+          unfold shellCylinder
+          exact measurableSet_Ioc.prod (heatShell_meas t x k))] with z hz
         exact hpoint z hz
       _ = ENNReal.ofReal K *
           (∫⁻ z in shellCylinder t x k, ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V))) := by
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) := by
         rw [lintegral_const_mul'' _ hm]
       _ ≤ ENNReal.ofReal K *
           ((s.card : ℝ≥0∞) *
@@ -313,12 +308,12 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
             Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))) := by
       gcongr
     _ = nearHeatC V * C *
-          ENNReal.ofReal (shellWeight (Module.finrank ℝ V) k) := rfl
+          ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := rfl
 
 def heatEarly0 (t : ℝ) (f : ℝ × V → F) (x : V) : F :=
   ∫ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)),
     heatKernel (t - z.1) (x - z.2) • f z
-      ∂(spaceTimeVolume : Measure (ℝ × V))
+      ∂(Euclidean.kochLammVolume : Measure (ℝ × V))
 
 omit [CompleteSpace F] in
 theorem heatEarly0_norm {T t : ℝ} {C : ℝ≥0∞}
@@ -331,21 +326,21 @@ theorem heatEarly0_norm {T t : ℝ} {C : ℝ≥0∞}
   calc
     ‖∫ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)),
         heatKernel (t - z.1) (x - z.2) • f z
-          ∂(spaceTimeVolume : Measure (ℝ × V))‖ₑ ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V))‖ₑ ≤
       ∫⁻ z in (Set.Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
-        ∂(spaceTimeVolume : Measure (ℝ × V)) :=
-      enorm_integral_le_lintegral_enorm _
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
+      eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ z in (⋃ k : ℕ, shellCylinder t x k), q z
-        ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       lintegral_mono_set (earlySlab_sub ht x)
     _ ≤ ∑' k : ℕ, ∫⁻ z in shellCylinder t x k, q z
-        ∂(spaceTimeVolume : Measure (ℝ × V)) :=
+        ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
       lintegral_iUnion_le _ _
     _ = ∑' k : ℕ, shellMass t f x k := by rfl
     _ ≤ ∑' k : ℕ,
         nearHeatC V * C *
-          ENNReal.ofReal (shellWeight (Module.finrank ℝ V) k) := by
-      exact ENNReal.tsum_le_tsum (shellMass_le ht htT f x hsrc)
+          ENNReal.ofReal (kochLammLateLinWt (Module.finrank ℝ V) k) := by
+      exact tsum_le_tsum (shellMass_le ht htT f x hsrc)
     _ = earlyHeatC V * C := by
       rw [ENNReal.tsum_mul_left]
       unfold earlyHeatC shellSeries

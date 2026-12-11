@@ -1,9 +1,13 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+
+public section
 
 section
 
@@ -28,7 +32,6 @@ theorem exists_mapClusterPt_of_continuous_pairwise_limits
     hdelta.comp ((continuous_apply x).prodMk (continuous_apply y))
   have hc := hF.continuousAt_comp heval.continuousAt
   exact eq_of_nhds_neBot (hc.clusterPt.mono (hD x y))
-
 
 end Topology
 
@@ -100,7 +103,6 @@ end Topology
 end
 
 section
-
 
 open Filter Set
 open scoped Topology

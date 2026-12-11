@@ -1,23 +1,37 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticRescalingComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
+public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
-variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
-  [T2Space P] [SigmaCompactSpace P] {g : SmoothRiemannianMetric I3 P}
+variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold CapCore.ThreeSpaceModel ∞ P]
+  [T2Space P] [SigmaCompactSpace P] {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel P}
 
 private theorem two_le_ceil_inv_two_mul {alpha : ℝ} (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) : 2 ≤ ⌈(2 * alpha)⁻¹⌉₊ := by
@@ -25,14 +39,15 @@ private theorem two_le_ceil_inv_two_mul {alpha : ℝ} (ha : 0 < alpha)
   have h2 : 1 < ⌈(2 * alpha)⁻¹⌉₊ := Nat.lt_ceil.mpr (by exact_mod_cast h1)
   omega
 
-theorem SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : ℝ} {p : P}
+omit [SigmaCompactSpace P] in
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : ℝ} {p : P}
     (nk : SpatialNeck g (neckModelTolerance alpha) p) (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (U : TopologicalSpace.Opens P)
     (hout : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map y ∈ U) :
     ∃ delta : ℝ, 0 < delta ∧
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric I3 N)
-        (F : PartialDiffeomorph I3 I3 P N ∞), (U : Set P) ⊆ F.source →
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold CapCore.ThreeSpaceModel ∞ N]
+        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric CapCore.ThreeSpaceModel N)
+        (F : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
         MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} ⌈(2 * alpha)⁻¹⌉₊ delta →
         ∃ nk' : SpatialNeck g' (2 * alpha) (F p), nk'.map = nk.map.trans F := by
   set q := metricScalarAt g p
@@ -53,14 +68,15 @@ theorem SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : �
   set eta := min (q / 2) (q * target / (2 * (n + 1)))
   have heta : 0 < eta := lt_min (by positivity) (by positivity)
   obtain ⟨delta₁, hdelta₁, hscalar⟩ :=
-    exists_tolerance_abs_metricScalarAt_sub_lt (fun _ => g) 0 p heta
+    DifferentialGeometry.Geometry.Comparison.exists_tolerance_abs_metricScalarAt_sub_lt (fun _ => g) 0 p heta
   have hd₂ : 0 < target / (4 * q * B) := by positivity
   refine ⟨min delta₁ (target / (4 * q * B)), lt_min hdelta₁ hd₂, ?_⟩
   intro N _ _ _ _ _ g' F hUF C
   have hp : p ∈ U := by
     have h0 := hout (nk.center, 0) ⟨trivial, neg_neg_of_pos (inv_pos.mpr ha), inv_pos.mpr ha⟩
     rwa [nk.center_eq] at h0
-  have hclose := hscalar N (C.mono (subset_refl _) le_rfl (min_le_left _ _)) U hUF
+  have hclose := hscalar N
+    (MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_left _ _)) U hUF
     (subset_refl _) rfl (two_le_ceil_inv_two_mul ha hsmall) hp
   set c := metricScalarAt g' (F p)
   change |c - q| < eta at hclose
@@ -93,6 +109,7 @@ theorem SpatialNeck.exists_transport_tolerance_of_metricComparisonOn {alpha : �
   exact nk.exists_transport_of_local_comparisons hc F hcmp ha hsmall ht.le le_rfl le_rfl rfl
     hout hUF
 
+omit [SigmaCompactSpace P] in
 theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     {alpha eps rho R margin : ℝ} {x : P} {W : Set P} (L : SpatialLocalCap g eps x W)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (heps : eps ≤ neckModelTolerance alpha)
@@ -104,9 +121,9 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     (htube : L.tube ⊆ riemannianClosedBallOf g x rho)
     (hdeep : ∀ y ∈ L.tube, 10000 / Real.sqrt (metricScalarAt g x) + margin ≤ metricDistance g x y) :
     ∃ delta : ℝ, 0 < delta ∧
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric I3 N)
-        (F : PartialDiffeomorph I3 I3 P N ∞), (U : Set P) ⊆ F.source →
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold CapCore.ThreeSpaceModel ∞ N]
+        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric CapCore.ThreeSpaceModel N)
+        (F : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
         MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} ⌈(2 * alpha)⁻¹⌉₊ delta →
         ∃ L' : SpatialLocalCap g' (2 * alpha) (F x) (F '' W),
           L'.tubeMap = L.tubeMap.trans F ∧ L'.tube = F '' L.tube ∧
@@ -115,10 +132,10 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   have hmodel : neckModelTolerance alpha < 1 / 11 :=
     (neckModelTolerance_le alpha).trans_lt (by linarith)
   have htr := fun i : Fin L.chain.count =>
-    ((L.chain.necks i).mono heps hmodel).exists_transport_tolerance_of_metricComparisonOn
-      ha hsmall U (hout i)
+    Geometry.Neck.SpatialNeck.exists_transport_tolerance_of_metricComparisonOn
+      ((L.chain.necks i).mono heps hmodel) ha hsmall U (hout i)
   choose delta hdelta htr using htr
-  obtain ⟨deltaD, hdeltaD, hdepth⟩ := exists_tolerance_depth_image_of_metricComparisonOn
+  obtain ⟨deltaD, hdeltaD, hdepth⟩ := RicciFlow.Perelman.CanonicalNeighborhood.exists_tolerance_depth_image_of_metricComparisonOn
     (fun _ => g) 0 x hmargin hQ hrho hroom hcpt htube hdeep
   have hne : (Finset.univ : Finset (Fin L.chain.count)).Nonempty :=
     ⟨⟨0, L.chain.count_pos⟩, Finset.mem_univ _⟩
@@ -128,7 +145,7 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
   intro N _ _ _ _ _ g' F hUF C
   have hneck : ∀ i, ∃ nk' : SpatialNeck g' (2 * alpha) (F (L.chain.centers i)),
       nk'.map = (L.chain.necks i).map.trans F := fun i =>
-    htr i N g' F hUF (C.mono (subset_refl _) le_rfl
+    htr i N g' F hUF (MetricComparisonOn.mono C (subset_refl _) le_rfl
       ((min_le_left _ _).trans (Finset.inf'_le _ (Finset.mem_univ i))))
   choose necks hmap using hneck
   have htubeF : L.tube ⊆ F.source :=
@@ -138,54 +155,57 @@ theorem SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn
     L.pushforward_tubeMap F (hWU.trans hUF) hWc chain,
     L.pushforward_tube F (hWU.trans hUF) hWc chain, ?_⟩
   have hd := hdepth N (g := fun _ => g') (F := F) (U := U) (times := {0})
-    (order := ⌈(2 * alpha)⁻¹⌉₊) (C.mono (subset_refl _) le_rfl (min_le_right _ _)) hball hUF
+    (order := ⌈(2 * alpha)⁻¹⌉₊)
+    (MetricComparisonOn.mono C (subset_refl _) le_rfl (min_le_right _ _)) hball hUF
     (mem_singleton 0) (two_le_ceil_inv_two_mul ha hsmall)
   rw [L.pushforward_tube F (hWU.trans hUF) hWc chain]
   exact hd
 
+omit [SigmaCompactSpace P] in
 theorem SpatialCanonicalAlternative.exists_transport_tolerance_of_metricComparisonOn
     {alpha eps C rho R margin : ℝ} {x : P} {W : Set P}
     (A : SpatialCanonicalAlternative g eps C x W)
-    (hshape : (∃ n, A = .neck n) ∨ ∃ c d, A = .cap c d)
+    (hshape : (∃ n, A = SpatialCanonicalAlternative.neck n) ∨ ∃ c d, A = SpatialCanonicalAlternative.cap c d)
     (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11) (heps : eps ≤ neckModelTolerance alpha)
     (U : TopologicalSpace.Opens P) (hWU : W ⊆ U) (hWc : IsCompact W)
     (hQ : 0 < metricScalarAt g x)
-    (hneck : ∀ n, A = .neck n → ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, n.neck.map y ∈ U)
-    (hcap : ∀ c d, A = .cap c d →
+    (hneck : ∀ n, A = SpatialCanonicalAlternative.neck n → ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, n.neck.map y ∈ U)
+    (hcap : ∀ c d, A = SpatialCanonicalAlternative.cap c d →
       (∀ i, ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, (c.chain.necks i).map y ∈ U) ∧
       0 < margin ∧ 0 ≤ rho ∧ 3 * rho < R ∧ IsCompact (riemannianClosedBallOf g x R) ∧
       riemannianClosedBallOf g x R ⊆ U ∧ c.tube ⊆ riemannianClosedBallOf g x rho ∧
       ∀ y ∈ c.tube, 10000 / Real.sqrt (metricScalarAt g x) + margin ≤ metricDistance g x y) :
     ∃ delta : ℝ, 0 < delta ∧
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
-        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric I3 N)
-        (F : PartialDiffeomorph I3 I3 P N ∞), (U : Set P) ⊆ F.source →
+      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold CapCore.ThreeSpaceModel ∞ N]
+        [T2Space N] [SigmaCompactSpace N] (g' : SmoothRiemannianMetric CapCore.ThreeSpaceModel N)
+        (F : PartialDiffeomorph CapCore.ThreeSpaceModel CapCore.ThreeSpaceModel P N ∞), (U : Set P) ⊆ F.source →
         MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} ⌈(2 * alpha)⁻¹⌉₊ delta →
         Nonempty (SpatialCanonicalAlternative g' (2 * alpha) C (F x) (F '' W)) := by
   rcases hshape with ⟨n, rfl⟩ | ⟨c, d, rfl⟩
   · have hmodel : neckModelTolerance alpha < 1 / 11 :=
       (neckModelTolerance_le alpha).trans_lt (by linarith)
     obtain ⟨delta, hdelta, htr⟩ :=
-      (n.neck.mono heps hmodel).exists_transport_tolerance_of_metricComparisonOn ha hsmall U
-        (hneck n rfl)
+      Geometry.Neck.SpatialNeck.exists_transport_tolerance_of_metricComparisonOn
+        (n.neck.mono heps hmodel) ha hsmall U (hneck n rfl)
     refine ⟨delta, hdelta, ?_⟩
     intro N _ _ _ _ _ g' F hUF Cmp
     obtain ⟨nk', hmap⟩ := htr N g' F hUF Cmp
     have hWF : W ⊆ F.source := hWU.trans hUF
     have hc : IsCompact (F '' W) :=
       hWc.image_of_continuousOn (F.contMDiffOn_toFun.continuousOn.mono hWF)
-    refine ⟨.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }⟩
-    · rw [hmap, partialDiffeomorph_image_trans]
+    refine ⟨SpatialCanonicalAlternative.neck { neck := nk', region_eq := ?_, boundary_eq := ?_ }⟩
+    · rw [hmap, PartialDiffeomorph.image_trans]
       exact congrArg (fun s => F '' s) n.region_eq
-    · rw [← partialDiffeomorph_image_frontier_of_subset_source F hWF hWc.isClosed hc.isClosed,
-        hmap, partialDiffeomorph_image_trans]
+    · rw [← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source F hWc.isClosed hWF hc.isClosed,
+        hmap, PartialDiffeomorph.image_trans]
       exact congrArg (fun s => F '' s) n.boundary_eq
   · obtain ⟨hout, hmargin, hrho, hroom, hcpt, hball, htube, hdeep⟩ := hcap c d rfl
-    obtain ⟨delta, hdelta, htr⟩ := c.exists_deep_transport_tolerance_of_metricComparisonOn ha
-      hsmall heps U hWU hWc hout hQ hmargin hrho hroom hcpt hball htube hdeep
+    obtain ⟨delta, hdelta, htr⟩ :=
+      Perelman.CanonicalNeighborhood.SpatialLocalCap.exists_deep_transport_tolerance_of_metricComparisonOn c ha
+        hsmall heps U hWU hWc hout hQ hmargin hrho hroom hcpt hball htube hdeep
     refine ⟨delta, hdelta, ?_⟩
     intro N _ _ _ _ _ g' F hUF Cmp
     obtain ⟨L', -, -, hdeep'⟩ := htr N g' F hUF Cmp
-    exact ⟨.cap L' hdeep'⟩
+    exact ⟨SpatialCanonicalAlternative.cap L' hdeep'⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

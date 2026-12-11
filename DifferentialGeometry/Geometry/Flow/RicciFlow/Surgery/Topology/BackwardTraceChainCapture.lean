@@ -1,88 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceFlow
+public import DifferentialGeometry.Geometry.Metric.BallChain
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceFlow
+
+public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set TopologicalSpace Manifold
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open scoped Manifold ContDiff NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private ObservedHistory.activeStage_eq_of_time_mem
-  ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
-  ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp
-  ObservedHistory.initialMetric_inner_le_exp_of_normSq_le
-  BackwardPointTrace.apply_point_eq_of_stage_eq
-  RetainedCoreHistory.exists_window_point_of_edist_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (activeStage_eq_of_time_mem backwardSurvivorInitialMetric_inner_le_exp initialMetric_inner_le_exp_of_normSq_le)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (lt_time_succ_of_activeStage_eq)
 
-open private ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
-  RetainedCoreHistory.normSq_stageMetric_le_of_backwardPointTrace_of_final from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (initialMetric_inner_le_exp_of_normSq_le_of_eq_last)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (normSq_stageMetric_le_of_backwardPointTrace_of_final)
 
-section Chain
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-
-private theorem riemannianEDistOf_lt_of_ball_center (g : SmoothRiemannianMetric ThreeModel M)
-    (U : Opens M) [T2Space U] (h : SmoothRiemannianMetric ThreeModel U) {c : ℝ} (hc : 0 < c)
-    {p : M} {δ : ℝ} (hU : riemannianBallOf g p δ ⊆ U)
-    (hdom : ∀ q : U, (q : M) ∈ riemannianBallOf g p δ → ∀ v : TangentSpace ThreeModel q,
-      h.inner q v v ≤ c * (g.restrictOpen U).inner q v v)
-    (a w : U) (ha : (a : M) = p) (hw : (w : M) ∈ riemannianBallOf g p δ) :
-    riemannianEDistOf h a w < ENNReal.ofReal (Real.sqrt c * δ) := by
-  subst ha
-  have hU' :=
-    Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset g U a w hU hw
-  have hsub := riemannianBallOf_subset_of_inner_le_mul (g.restrictOpen U) h a (r := δ) hc
-    (fun q hq v => hdom q (lt_of_le_of_lt (riemannianEDistOf_le_restrictOpen g U a q) hq) v)
-  exact hsub hU'
-
-theorem riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain (g : SmoothRiemannianMetric ThreeModel M)
-    (U : Opens M) [T2Space U] (h : SmoothRiemannianMetric ThreeModel U) {c : ℝ} (hc : 0 < c)
-    {N : ℕ} {p : ℕ → M} {δ : ℕ → ℝ} (hδ : ∀ k ≤ N, 0 < δ k)
-    (hU : ∀ k ≤ N, riemannianBallOf g (p k) (δ k) ⊆ U)
-    (hchain : ∀ k < N, p (k + 1) ∈ riemannianBallOf g (p k) (δ k))
-    (hdom : ∀ q : U, (∃ k ≤ N, (q : M) ∈ riemannianBallOf g (p k) (δ k)) →
-      ∀ v : TangentSpace ThreeModel q, h.inner q v v ≤ c * (g.restrictOpen U).inner q v v)
-    (y : U) (hy : (y : M) = p 0) :
-    ∀ k ≤ N, ∀ w : U, (w : M) ∈ riemannianBallOf g (p k) (δ k) →
-      riemannianEDistOf h y w <
-        ENNReal.ofReal (Real.sqrt c * ∑ i ∈ Finset.range (k + 1), δ i) := by
-  intro k
-  induction k with
-  | zero =>
-    intro _ w hw
-    have h0 := riemannianEDistOf_lt_of_ball_center g U h hc
-      (hU 0 (Nat.zero_le _)) (fun q hq v => hdom q ⟨0, Nat.zero_le _, hq⟩ v) y w hy hw
-    rwa [zero_add, Finset.sum_range_one]
-  | succ k ih =>
-    intro hk w hw
-    have hkN : k < N := hk
-    have hmem := hchain k hkN
-    let z : U := ⟨p (k + 1), hU k hkN.le hmem⟩
-    have h1 := ih hkN.le z hmem
-    have h2 := riemannianEDistOf_lt_of_ball_center g U h hc (hU (k + 1) hk)
-      (fun q hq v => hdom q ⟨k + 1, hk, hq⟩ v) z w rfl hw
-    have hs0 : 0 ≤ ∑ i ∈ Finset.range (k + 1), δ i :=
-      Finset.sum_nonneg fun i hi => (hδ i (by
-        have := Finset.mem_range.mp hi
-        omega)).le
-    have hsq := Real.sqrt_nonneg c
-    calc riemannianEDistOf h y w ≤ riemannianEDistOf h y z + riemannianEDistOf h z w :=
-          riemannianEDistOf_triangle h y z w
-      _ < ENNReal.ofReal (Real.sqrt c * ∑ i ∈ Finset.range (k + 1), δ i) +
-          ENNReal.ofReal (Real.sqrt c * δ (k + 1)) := ENNReal.add_lt_add h1 h2
-      _ = ENNReal.ofReal (Real.sqrt c * ∑ i ∈ Finset.range (k + 1 + 1), δ i) := by
-          rw [← ENNReal.ofReal_add (mul_nonneg hsq hs0) (mul_nonneg hsq (hδ (k + 1) hk).le),
-            Finset.sum_range_succ _ (k + 1), mul_add]
-
-end Chain
 
 namespace RetainedCoreHistory
 
@@ -96,7 +41,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan M Dcap Dstar : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -106,7 +51,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
       (∀ s ∈ Icc (H.toHistory.time (H.toHistory.activeStage t)) (t : ℝ),
         normSq0S (H.toHistory.stageMetric (H.toHistory.activeStage t) s) q 4
           (metricRm04At (H.toHistory.stageMetric (H.toHistory.activeStage t) s) q) ≤ C) →
-      ∀ w : TangentSpace ThreeModel q,
+      ∀ w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
         (H.toHistory.initialMetric (H.toHistory.activeStage t)).inner q w w ≤
           Real.exp (18 * Real.sqrt C * ((t : ℝ) - H.toHistory.time (H.toHistory.activeStage t))) *
             (H.toHistory.stageMetric (H.toHistory.activeStage t) t).inner q w w)
@@ -131,12 +76,12 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
       metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) x ≤ M)
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap) :
     ∃ (j : Fin H.eventCount) (hl : j.succ ≤ H.toHistory.activeStage t)
       (A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl (pc 0))
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j).static b).window x ∧ ‖x.val‖ < Dcap ∧
       ((records j).static b).neck.scale ≤ 4 * M ∧
       ((records j).static b).neck.scale * ((t : ℝ) - H.time j.succ) ≤
@@ -188,8 +133,9 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
     exact (H.toHistory.time_strictMono.monotone hlj).trans (H.toHistory.activeStage_time_le t)
   have htime' : Ctime * M * ((t : ℝ) - u') ≤ 1 / 2 := by
     have hu : (u : ℝ) ≤ u' := hu'u
-    have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg (by linarith)
-    nlinarith
+    have hC : 0 ≤ (Ctime : ℝ) * M :=
+      mul_nonneg Ctime.coe_nonneg (zero_le_one.trans hM)
+    exact (mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ)) hC).trans htime
   have hspaceS : ∀ q ∈ S,
       metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) q ≤ M := by
     rintro q ⟨k, hk, hq⟩
@@ -216,7 +162,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
   have hsM : ((records j).static b).neck.scale ≤ 4 * M := by
     have hb := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds hu't
       (As.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)) hslabs hcur
-      hfinal (by linarith) hqcan (hspaceS zs hzs) htime' u' le_rfl hu't
+      hfinal (zero_lt_one.trans_le hM) hqcan (hspaceS zs hzs) htime' u' le_rfl hu't
     have heq := BackwardPointTrace.apply_point_eq_of_stage_eq As
       (fun m q => metricScalarAt (H.toHistory.stageMetric m (H.toHistory.time j.succ)) q)
       hau' ((le_of_eq hau'.symm).trans (H.toHistory.activeStage_mono (le_refl u')))
@@ -226,19 +172,21 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
       rw [((records j).static b).scalar_eq, ← hzc, H.toHistory.event_output j,
         ← H.toHistory.stageMetric_initial]
       exact heq.symm.le.trans hb
-    linarith [hscale j b zc]
+    linarith only [hscale j b zc, h2]
   have hage : ((records j).static b).neck.scale * ((t : ℝ) - H.time j.succ) ≤
       4 * M * ((t : ℝ) - u) := by
     have hu : (u : ℝ) ≤ H.time j.succ := hu'u
     have hT : H.time j.succ ≤ (t : ℝ) := hu't
-    nlinarith [mul_le_mul_of_nonneg_left hsM (sub_nonneg.mpr hT)]
+    exact (mul_le_mul_of_nonneg_right hsM (sub_nonneg.mpr hT)).trans
+      (mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ))
+        (mul_nonneg (by norm_num) (zero_le_one.trans hM)))
   have hΛ0 : 0 ≤ 8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M := by
     have := hphi.pos 0
     have := hphi.pos 1
-    have : 0 ≤ M := by linarith
+    have : 0 ≤ M := zero_le_one.trans hM
     positivity
   have hlocal : ∀ q : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj,
-      q.val ∈ S → ∀ v : TangentSpace ThreeModel q,
+      q.val ∈ S → ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
         (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
           le_rfl hlj).inner q v v ≤
         Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
@@ -266,9 +214,9 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
       let v : Icc (0 : ℝ) H.toHistory.horizon :=
         ⟨s, (H.toHistory.time_nonneg _).trans hs.1, hs.2.trans t.2.2⟩
       have hav : H.toHistory.activeStage v = H.toHistory.activeStage t :=
-        ObservedHistory.activeStage_eq_of_time_mem H.toHistory v _ hs.1 (fun i' h =>
+        EventData.ObservedHistory.activeStage_eq_of_time_mem H.toHistory v _ hs.1 (fun i' h =>
           hs.2.trans_lt
-            (ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc H.toHistory t i' h))
+            (EventData.ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory t i' h))
       have huv : u' ≤ v := by
         change H.toHistory.time j.succ ≤ s
         exact (H.toHistory.time_strictMono.monotone hlj).trans hs.1
@@ -282,7 +230,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
         (H.toHistory.activeStage_mono hu't) le_rfl
       rw [BackwardPointTrace.endpoint_eq] at heq
       exact heq.symm.le.trans hb
-    have h1 := ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp H.toHistory hlj q hb1 v
+    have h1 := EventData.ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp H.toHistory hlj q hb1 v
     have h2 := hcmp q.val _ hb2 v
     rw [Real.sqrt_sq hΛ0] at h1 h2
     rw [SmoothRiemannianMetric.restrictOpen_inner]
@@ -296,7 +244,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
   let y' : U := ⟨pc 0, htr (pc 0) hyS⟩
   let z' : U := ⟨zs, htr zs hzs⟩
   obtain ⟨kz, hkz, hzk⟩ := hzs
-  have hz'' := riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain
+  have hz'' := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain_restrictOpen
     (H.toHistory.stageMetric (H.toHistory.activeStage t) t) U
     (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
       le_rfl hlj) (Real.exp_pos (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
@@ -313,7 +261,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
     (H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj j.succ le_rfl hlj)
     (H.toHistory.backwardSurvivorMap_isLocalDiffeomorph _ _ hlj j.succ le_rfl hlj) one_pos
     (fun x v => by
-      rw [one_mul, ObservedHistory.backwardSurvivorInitialMetric, localPullMetric_inner])
+      rw [one_mul, EventData.ObservedHistory.backwardSurvivorInitialMetric, localPullMetric_inner])
     y' z'
   have hΦz : H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj j.succ le_rfl
       hlj z' = As.point j.succ le_rfl hlj :=
@@ -337,10 +285,10 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
     rw [hxz, ← hzc, ← hΦz, riemannianEDistOf_comm]
     rw [hexp] at hz''
     refine hmap.trans ?_
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul]
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul]
     refine hz''.le.trans (ENNReal.ofReal_le_ofReal ?_)
     exact mul_le_mul_of_nonneg_left hmono (Real.exp_pos _).le
-  have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+  have hwin' : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       (Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i) < Dcap := by
     rw [← mul_assoc]
@@ -349,7 +297,8 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
       ((t : ℝ) - u)) * ∑ i ∈ Finset.range (N + 1), δ i := by
     have hu : (u : ℝ) ≤ H.toHistory.time j.succ := hu'u
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hsum0
-    exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    exact mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ))
+      (mul_nonneg (by norm_num) hΛ0)
   obtain ⟨x, hxn', hxeq⟩ := RetainedCoreHistory.exists_window_point_of_edist_le H records hcan
     hacc j b hsM hDstar hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'
@@ -362,7 +311,7 @@ theorem capWindowPoint_of_chain_point_without_trace {p : CutoffParameters}
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan M Dcap Dstar θcap : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t) (i : Fin H.eventCount)
     (hi : H.toHistory.activeStage t = i.castSucc)
     {N : ℕ} (pc : ℕ → (H.toHistory.stage (H.toHistory.activeStage t)).Carrier) (δ : ℕ → ℝ)
@@ -383,7 +332,7 @@ theorem capWindowPoint_of_chain_point_without_trace {p : CutoffParameters}
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap) :
     H.CapWindowPoint records (H.toHistory.activeStage t) (pc 0) t Dcap θcap := by
@@ -393,18 +342,18 @@ theorem capWindowPoint_of_chain_point_without_trace {p : CutoffParameters}
   obtain ⟨j, hl, A, b, x, hx, hxn, -, hage⟩ :=
     exists_cap_capture_of_chain_point_without_trace_of_comparison H records hcan hscale hacc
       hphi hpinch hut (fun h => absurd h hne)
-      (fun q _ hb w => ObservedHistory.initialMetric_inner_le_exp_of_normSq_le H.toHistory hi q
+      (fun q _ hb w => EventData.ObservedHistory.initialMetric_inner_le_exp_of_normSq_le H.toHistory hi q
         (H.toHistory.activeStage_time_le t)
-        (ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc H.toHistory t i hi) hb w)
+        (EventData.ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory t i hi) hb w)
       pc δ hδ hchain z hz hzt hslabs
       (fun j hj => by
         have : j = i := Fin.castSucc_injective _ (hj.trans hi)
         subst this
         exact hcurrent)
       (fun _ h => absurd h hne) hM hqcan hspace htime hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, hxn.trans (lt_add_of_pos_right Dcap zero_lt_one), ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  exact (mul_comm _ _).le.trans (hage.trans hθ)
 
 theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last
     {p : CutoffParameters}
@@ -414,7 +363,7 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {Ctime : ℝ≥0} {qcan M Dcap Dstar θcap : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     (h : H.time (Fin.last H.eventCount) < H.horizon)
     (hlastA : H.toHistory.activeStage t = Fin.last H.eventCount)
@@ -439,22 +388,22 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last
     (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
     (hθ : 4 * M * ((t : ℝ) - u) ≤ θcap)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) *
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap) :
     H.CapWindowPoint records (H.toHistory.activeStage t) (pc 0) t Dcap θcap := by
   obtain ⟨j, hl, A, b, x, hx, hxn, -, hage⟩ :=
     exists_cap_capture_of_chain_point_without_trace_of_comparison H records hcan hscale hacc
       hphi hpinch hut (fun _ => ⟨h, hfinalPinch⟩)
-      (fun q _ hb w => ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
+      (fun q _ hb w => EventData.ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
         H.toHistory hlastA h q (H.toHistory.activeStage_time_le t) t.2.2 hb w)
       pc δ hδ hchain z hz hzt hslabs
       (fun j hj => absurd (hj.trans hlastA) (Fin.castSucc_ne_last j))
       (fun _ _ => hfinal) hM hqcan hspace htime hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, hxn.trans (lt_add_of_pos_right Dcap zero_lt_one), ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  exact (mul_comm _ _).le.trans (hage.trans hθ)
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

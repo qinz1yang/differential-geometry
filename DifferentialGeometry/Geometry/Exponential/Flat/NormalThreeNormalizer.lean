@@ -1,18 +1,16 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.IndexNormal
-import Mathlib.GroupTheory.Perm.Cycle.Type
+module
 
-/-!
-A normal actual order-three cyclic subgroup has only the two inverse-normalizer generator
-images. Every finite six-element group supplies such a subgroup by Cauchy's theorem and
-its actual index two, without a normalizer or cyclic classification premise.
--/
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 theorem normal_cube_zpowers_inverseNormalizer (H : Type*) [instH : Group H]
     (r : H) (hr3 : r ^ 3 = 1) (hrn : r ≠ 1) (hn : (Subgroup.zpowers r).Normal) :
@@ -60,4 +58,4 @@ theorem exists_normal_three_of_card_six (H : Type*) [instH : Group H] [instF : F
     omega
   exact ⟨r, hr, Subgroup.normal_of_index_eq_two hi⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

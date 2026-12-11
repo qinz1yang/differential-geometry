@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionPerturbation
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionPerturbation
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Metric ContinuousLinearMap
 open scoped NNReal Topology
 

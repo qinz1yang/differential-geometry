@@ -1,16 +1,16 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.Tensor0SChartChristoffel
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
+module
 
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 
-
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -22,8 +22,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 noncomputable def tensorRSChartESectionRepr (r s : ℕ) (α : M)
     (T : Π b : M, TensorRSSpace r s I b) (b : M) : TensorRSModel r s ℝ E :=
@@ -37,37 +35,6 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
       (trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b) :=
   rfl
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma tensorRSChartE_section_repr_add (r s : ℕ) (α : M)
-    (T₁ T₂ : Π b : M, TensorRSSpace r s I b) :
-    tensorRSChartESectionRepr (I := I) r s α (T₁ + T₂) =
-      tensorRSChartESectionRepr (I := I) r s α T₁ +
-        tensorRSChartESectionRepr (I := I) r s α T₂ := by
-  funext b
-  unfold tensorRSChartESectionRepr
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        ((T₁ + T₂) b) = _
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        (T₁ b + T₂ b) = _
-  exact map_add _ (T₁ b) (T₂ b)
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma tensorRSChartE_section_repr_smul (r s : ℕ) (α : M) (c : ℝ)
-    (T : Π b : M, TensorRSSpace r s I b) :
-    tensorRSChartESectionRepr (I := I) r s α (c • T) =
-      c • tensorRSChartESectionRepr (I := I) r s α T := by
-  funext b
-  unfold tensorRSChartESectionRepr
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        ((c • T) b) = _
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        (c • T b) = _
-  exact map_smul _ c (T b)
 
 noncomputable def tensorRSChartFiberFromModel (r s : ℕ) (α : M) (b : M) :
     TensorRSModel r s ℝ E →L[ℝ] TensorRSSpace r s I b :=
@@ -115,9 +82,21 @@ lemma tensorRSIntrinsicChartCLM_add_section (r s : ℕ) (α : M)
             (extChartAt I α).symm) +
           (tensorRSChartESectionRepr (I := I) r s α T₂ ∘
             (extChartAt I α).symm) := by
+    have hrepr_add :
+        tensorRSChartESectionRepr (I := I) r s α (T₁ + T₂) =
+          tensorRSChartESectionRepr (I := I) r s α T₁ +
+            tensorRSChartESectionRepr (I := I) r s α T₂ := by
+      funext b
+      unfold tensorRSChartESectionRepr
+      change (trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+            ((T₁ + T₂) b) = _
+      change (trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+            (T₁ b + T₂ b) = _
+      exact map_add _ (T₁ b) (T₂ b)
     funext y
-    exact congrFun (tensorRSChartE_section_repr_add (I := I) r s α T₁ T₂)
-      ((extChartAt I α).symm y)
+    exact congrFun hrepr_add ((extChartAt I α).symm y)
   have hfd : fderiv ℝ
         (tensorRSChartESectionRepr (I := I) r s α (T₁ + T₂) ∘
           (extChartAt I α).symm) (extChartAt I α b) =
@@ -152,9 +131,20 @@ lemma tensorRSIntrinsicChartCLM_smul_section (r s : ℕ) (α : M)
           (extChartAt I α).symm) =
         c • (tensorRSChartESectionRepr (I := I) r s α T ∘
           (extChartAt I α).symm) := by
+    have hrepr_smul :
+        tensorRSChartESectionRepr (I := I) r s α (c • T) =
+          c • tensorRSChartESectionRepr (I := I) r s α T := by
+      funext b
+      unfold tensorRSChartESectionRepr
+      change (trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+            ((c • T) b) = _
+      change (trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+            (c • T b) = _
+      exact map_smul _ c (T b)
     funext y
-    exact congrFun (tensorRSChartE_section_repr_smul (I := I) r s α c T)
-      ((extChartAt I α).symm y)
+    exact congrFun hrepr_smul ((extChartAt I α).symm y)
   have hfd : fderiv ℝ
         (tensorRSChartESectionRepr (I := I) r s α (c • T) ∘
           (extChartAt I α).symm) (extChartAt I α b) =
@@ -177,8 +167,8 @@ noncomputable def chartTensorRSInputSlotCorrection (r s : ℕ)
     (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin r) :
     TensorRSSpace r s I b :=
   (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b).comp
-    (tensorSlotSubstCLM (I := I) r b
-      (tangentSlotCLM (I := I) r k
+    (SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+      (SlotSubstitution.tangentSlotCLM (I := I) r k
         (chartLeviCivitaParallelCLM (I := I) g α b X)))
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -190,52 +180,20 @@ lemma chartTensorRSInputSlotCorrection_apply (r s : ℕ)
     Tensor0SSpace.eval
         (chartTensorRSInputSlotCorrection (I := I) r s g α T X b k α_input) m =
       Tensor0SSpace.eval
-        (T b (tensorSlotSubstCLM (I := I) r b
-          (tangentSlotCLM (I := I) r k
+        (T b (SlotSubstitution.tensorSlotSubstCLM (I := I) r b
+          (SlotSubstitution.tangentSlotCLM (I := I) r k
             (chartLeviCivitaParallelCLM (I := I) g α b X)) α_input)) m := by
   classical
   unfold chartTensorRSInputSlotCorrection
   rfl
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma chartTensorRSInputSlotCorrection_add (r s : ℕ)
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (T₁ T₂ : Π b' : M, TensorRSSpace r s I b')
-    (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin r) :
-    chartTensorRSInputSlotCorrection (I := I) r s g α (T₁ + T₂) X b k =
-      chartTensorRSInputSlotCorrection (I := I) r s g α T₁ X b k
-        + chartTensorRSInputSlotCorrection (I := I) r s g α T₂ X b k := by
-  classical
-  unfold chartTensorRSInputSlotCorrection
-  have hT_add : ((T₁ + T₂) b
-      : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) =
-      (T₁ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
-        + (T₂ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) := rfl
-  rw [hT_add]
-  exact ContinuousLinearMap.add_comp _ _ _
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma chartTensorRSInputSlotCorrection_smul (r s : ℕ)
-    (g : SmoothRiemannianMetric I M) (α : M) (c : ℝ)
-    (T : Π b' : M, TensorRSSpace r s I b')
-    (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin r) :
-    chartTensorRSInputSlotCorrection (I := I) r s g α (c • T) X b k =
-      c • chartTensorRSInputSlotCorrection (I := I) r s g α T X b k := by
-  classical
-  unfold chartTensorRSInputSlotCorrection
-  have hT_smul : ((c • T) b
-      : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) =
-      c • (T b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) := rfl
-  rw [hT_smul]
-  exact ContinuousLinearMap.smul_comp _ _ _
 
 noncomputable def chartTensorRSOutputSlotCorrection (r s : ℕ)
     (g : SmoothRiemannianMetric I M) (α : M)
     (T : Π b' : M, TensorRSSpace r s I b')
     (X : Π b' : M, TangentSpace I b') (b : M) (l : Fin s) :
     TensorRSSpace r s I b :=
-  (tensorSlotSubstCLM (I := I) s b
-      (tangentSlotCLM (I := I) s l
+  (SlotSubstitution.tensorSlotSubstCLM (I := I) s b
+      (SlotSubstitution.tangentSlotCLM (I := I) s l
         (chartLeviCivitaParallelCLM (I := I) g α b X))).comp
     (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
 
@@ -248,32 +206,15 @@ lemma chartTensorRSOutputSlotCorrection_apply (r s : ℕ)
     Tensor0SSpace.eval
         (chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l α_input) m =
       Tensor0SSpace.eval (T b α_input) (fun i =>
-        tangentSlotCLM (I := I) s l
+        SlotSubstitution.tangentSlotCLM (I := I) s l
           (chartLeviCivitaParallelCLM (I := I) g α b X) i (m i)) := by
   classical
   unfold chartTensorRSOutputSlotCorrection
   rw [ContinuousLinearMap.comp_apply]
   exact tensorSlotSubstCLM_apply (I := I) s b
-    (tangentSlotCLM (I := I) s l
+    (SlotSubstitution.tangentSlotCLM (I := I) s l
       (chartLeviCivitaParallelCLM (I := I) g α b X))
     ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) α_input) m
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma chartTensorRSOutputSlotCorrection_add (r s : ℕ)
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (T₁ T₂ : Π b' : M, TensorRSSpace r s I b')
-    (X : Π b' : M, TangentSpace I b') (b : M) (l : Fin s) :
-    chartTensorRSOutputSlotCorrection (I := I) r s g α (T₁ + T₂) X b l =
-      chartTensorRSOutputSlotCorrection (I := I) r s g α T₁ X b l
-        + chartTensorRSOutputSlotCorrection (I := I) r s g α T₂ X b l := by
-  classical
-  unfold chartTensorRSOutputSlotCorrection
-  have hT_add : ((T₁ + T₂) b
-      : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) =
-      (T₁ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
-        + (T₂ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) := rfl
-  rw [hT_add]
-  exact ContinuousLinearMap.comp_add _ _ _
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 lemma chartTensorRSOutputSlotCorrection_smul (r s : ℕ)
@@ -400,7 +341,13 @@ lemma chartTensorRSCovariantDerivative_add (r s : ℕ)
               chartTensorRSInputSlotCorrection (I := I) r s g α T₂ X b k) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    exact chartTensorRSInputSlotCorrection_add (I := I) r s g α T₁ T₂ X b k
+    unfold chartTensorRSInputSlotCorrection
+    have hT_add : ((T₁ + T₂) b
+        : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) =
+        (T₁ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
+          + (T₂ b : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b) := rfl
+    rw [hT_add]
+    exact ContinuousLinearMap.add_comp _ _ _
   rw [hsplit_input]
   have hsplit_output :
       (∑ l : Fin s,
@@ -411,7 +358,7 @@ lemma chartTensorRSCovariantDerivative_add (r s : ℕ)
               chartTensorRSOutputSlotCorrection (I := I) r s g α T₂ X b l) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    exact chartTensorRSOutputSlotCorrection_add (I := I) r s g α T₁ T₂ X b l
+    exact ContinuousLinearMap.comp_add _ _ _
   rw [hsplit_output]
   abel
 
@@ -448,7 +395,7 @@ lemma chartTensorRSCovariantDerivative_smul (r s : ℕ)
           ∑ k : Fin r,
             c • chartTensorRSInputSlotCorrection (I := I) r s g α T X b k := by
       refine Finset.sum_congr rfl (fun k _ => ?_)
-      exact chartTensorRSInputSlotCorrection_smul (I := I) r s g α c T X b k
+      exact ContinuousLinearMap.smul_comp _ _ _
     rw [hterm]
     classical
     have hmap :=

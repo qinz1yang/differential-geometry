@@ -1,21 +1,45 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Normed.Lp.PiLp
+module
 
-/-!
-# Orthogonal square summation over finitely many blocks (SGP04, EGP06, TCP05)
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Normed.Lp.PiLp
 
-Blueprint 207B, SGP04 (`thm:fibration-actual-slim-graph`, B:4602–4665), and likewise EGP06 and
-TCP05: the model graph `Φ_i` is a finite orthogonal sum of blocks (the own block `(a,1)`, the listed
-scaled cutoff blocks and the possible zero block), and the actual map is compared block by block.
-"Orthogonal square summation proves both bounds … regardless of total target dimension": a bound
-`c` on every block of a vector, a linear map, a multilinear map, a first derivative or an iterated
-derivative gives `√(card ι) · c` on the assembled object in `PiLp 2`. Only the number of blocks
-enters, not their dimensions.
--/
+public section
 
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis
+
+section ActiveBlocks
+
+variable {κ : Type*} [Fintype κ] {V : κ → Type*} [∀ t, NormedAddCommGroup (V t)]
+
+theorem norm_le_of_active_blocks (v : PiLp 2 V) (s : Finset κ) {b : ℝ} (hb : 0 ≤ b)
+    (hs : ∀ t ∈ s, ‖v t‖ ≤ b) (hz : ∀ t, t ∉ s → v t = 0) :
+    ‖v‖ ≤ Real.sqrt (s.card : ℝ) * b := by
+  classical
+  have hsq : ‖v‖ ^ 2 ≤ (s.card : ℝ) * b ^ 2 := by
+    rw [PiLp.norm_sq_eq_of_L2]
+    calc ∑ t, ‖v t‖ ^ 2 = ∑ t, if t ∈ s then ‖v t‖ ^ 2 else 0 := by
+          refine Finset.sum_congr rfl fun t _ => ?_
+          by_cases ht : t ∈ s
+          · rw [ite_eq_left ht]
+          · rw [ite_eq_right ht, hz t ht, norm_zero]
+            norm_num
+      _ ≤ ∑ t, if t ∈ s then b ^ 2 else 0 := by
+          refine Finset.sum_le_sum fun t _ => ?_
+          by_cases ht : t ∈ s
+          · rw [ite_eq_left ht, ite_eq_left ht]
+            exact pow_le_pow_left₀ (norm_nonneg _) (hs t ht) 2
+          · rw [ite_eq_right ht, ite_eq_right ht]
+      _ = (s.card : ℝ) * b ^ 2 := by
+          rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul]
+  have h0 : 0 ≤ Real.sqrt (s.card : ℝ) * b := by positivity
+  rw [← Real.sqrt_sq (norm_nonneg v), ← Real.sqrt_sq h0]
+  refine Real.sqrt_le_sqrt ?_
+  rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
+  exact hsq
+
+end ActiveBlocks
 
 variable {ι : Type*} [Fintype ι] {B : ι → Type*} [∀ j, NormedAddCommGroup (B j)]
   [∀ j, NormedSpace ℝ (B j)]
@@ -52,7 +76,6 @@ theorem norm_continuousMultilinearMap_le_of_blocks {n : ℕ}
   exact this.trans (mul_le_mul_of_nonneg_right (h j)
     (Finset.prod_nonneg fun i _ => norm_nonneg (m i)))
 
-/-- First derivative of a block map from block derivative bounds. -/
 theorem norm_fderiv_le_of_blocks (f : V → PiLp 2 B) {x : V} (hf : DifferentiableAt ℝ f x)
     {c : ℝ} (hc : 0 ≤ c) (h : ∀ j, ‖fderiv ℝ (fun y => f y j) x‖ ≤ c) :
     ‖fderiv ℝ f x‖ ≤ Real.sqrt (Fintype.card ι) * c := by
@@ -63,8 +86,6 @@ theorem norm_fderiv_le_of_blocks (f : V → PiLp 2 B) {x : V} (hf : Differentiab
     ContinuousLinearMap.fderiv] at hj
   exact hj
 
-/-- Iterated derivatives of a block map from block bounds (SGP04's first and second derivative
-bounds, used as `iteratedFDeriv ℝ 2` by FC25). -/
 theorem norm_iteratedFDeriv_le_of_blocks (f : V → PiLp 2 B) {N : WithTop ℕ∞} {x : V}
     (hf : ContDiffAt ℝ N f x) {n : ℕ} (hn : (n : WithTop ℕ∞) ≤ N) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ j, ‖iteratedFDeriv ℝ n (fun y => f y j) x‖ ≤ c) :
@@ -75,7 +96,6 @@ theorem norm_iteratedFDeriv_le_of_blocks (f : V → PiLp 2 B) {N : WithTop ℕ�
   rw [hcomp, ContinuousLinearMap.iteratedFDeriv_comp_left _ hf hn] at hj
   exact hj
 
-/-- The `C¹` comparison of an actual block map with a model, block by block. -/
 theorem c1_dist_le_of_blocks (F G : V → PiLp 2 B) {x : V} (hF : DifferentiableAt ℝ F x)
     (hG : DifferentiableAt ℝ G x) {c : ℝ} (hc : 0 ≤ c)
     (hval : ∀ j, ‖F x j - G x j‖ ≤ c)

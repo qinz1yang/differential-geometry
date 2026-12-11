@@ -1,9 +1,14 @@
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
-import DifferentialGeometry.Topology.Homology.PoincareDualityTwoOnePairing
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleCohomology
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+module
+
+public import DifferentialGeometry.Topology.Homology.PoincareDualityTwoOnePairing
+public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.Homology.Product
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
+
+@[expose] public section
 
 noncomputable section
 

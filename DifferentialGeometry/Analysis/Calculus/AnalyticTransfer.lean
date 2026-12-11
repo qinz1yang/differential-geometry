@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Analysis.Normed.Operator.LinearIsometry
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+
+@[expose] public section
 
 noncomputable section
-
 
 open Filter
 open scoped Topology ContDiff ENNReal
@@ -280,7 +283,7 @@ def linearIsometryEquivRange {E : Type*} [NormedAddCommGroup E] [NormedSpace ‚Ñù
     ext
     simp [map_smul]
   norm_map' := by
-    intro x
+    intro
     simp [e.norm_map]
 
 theorem contDiff_of_comp_linearIsometry_omega {E : Type*} [NormedAddCommGroup E]
@@ -345,7 +348,6 @@ lemma isClosed_range_comp {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ‚Ñ
   simp
 
 end real
-
 
 end AnalyticTransfer
 

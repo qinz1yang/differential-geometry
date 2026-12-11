@@ -1,12 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
+module
 
-/-!
-# Consumer of the LFR44 disk clause: the height bound on the physical balls
+public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 
-`strong_edge_disk_cover_height_le`: for the ONE smoothing `F` of
-`exists_shared_smoothing_strong_edge_disk_cover`, every point within `3Δρ(p)` (physical distance)
-of a centre `p` has `η = F/ρ ≤ 4Δ` and is `μΔρ(p)`-close in `F` to the distance to the weak set.
--/
+public section
 
 set_option autoImplicit false
 
@@ -14,10 +10,8 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Topology
-open GC.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u w
 
@@ -28,14 +22,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type u} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- The disk-domain height clause `η ≤ 4Δ` on the physical balls `B(p, 3Δρ(p))`. -/
 theorem strong_edge_disk_cover_height_le (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {J : Finset M} (hJ : J.Nonempty)
     {ρ : M → ℝ} (hρpos : ∀ x, 0 < ρ x) {Λ : ℝ≥0} (hρ : LipschitzWith Λ ρ)
@@ -49,7 +42,7 @@ theorem strong_edge_disk_cover_height_le (g : SmoothRiemannianMetric I M)
     (hb : b < 1 / 100) (hsource : 100 * Δ < b⁻¹)
     (hJE : ∀ p ∈ J, @isEdgePoint.{u, w} M (m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))) p Δ b s)
     (hκ : 0 ≤ κ) (hκΔ : ∀ p ∈ J, κ * (Δ * ρ p) ≤ 1 / 100)
-    (hsec : ∀ p ∈ J, ∀ z ∈ ball p (1000 * (Δ * ρ p)), SectionalBoundedBelowAt g z (-κ ^ 2))
+    (hsec : ∀ p ∈ J, ∀ z ∈ ball p (1000 * (Δ * ρ p)), Comparison.SectionalBoundedBelowAt g z (-κ ^ 2))
     (hε : 0 < ε) (hε1 : ε < 1 / 100) (hμ : 0 < μ) (hμ1 : μ ≤ 1 / 1000000)
     (hθ : 30 * Real.sqrt τ < ε ^ 2 / 20) (hlam : 100 * Δ * Λ ≤ 1 / 100) :
     ∃ F : M → ℝ, (∀ x, 0 ≤ F x) ∧ ∀ p ∈ J, ∀ x, dist x p < 3 * (Δ * ρ p) →
@@ -66,12 +59,10 @@ theorem strong_edge_disk_cover_height_le (g : SmoothRiemannianMetric I M)
       (3 * Δ) := by
     change (ρ p)⁻¹ * dist x p < 3 * Δ
     rw [← div_eq_inv_mul, div_lt_iff₀ (hρpos p)]
-    linarith
+    linarith only [hx]
   obtain ⟨-, -, hη⟩ := hdom hxb
   refine ⟨?_, hval x⟩
-  have heq : F x / ρ p / (ρ x / ρ p) = F x / ρ x := by
-    field_simp [(hρpos p).ne', (hρpos x).ne']
-  rw [← heq]
+  rw [div_div_div_cancel_right₀ (hρpos p).ne' (F x) (ρ x)] at hη
   exact hη
 
 end DifferentialGeometry.Geometry.Collapse

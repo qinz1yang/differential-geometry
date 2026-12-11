@@ -1,14 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
+module
 
-/-!
-# The tangent space of a finite-order slice (lane CMS3-SLICE, group G1)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
 
-For a slice chart `c` of order `k ≠ 0` at `x ∈ S` (`c` carries `S` onto the affine subspace `A`), the
-generic tangent space `sliceTangent I S x` (span of one-sided velocities of curves eventually in `S`) is
-the preimage of `A.direction` under `dc_x` (`sliceTangent_eq_comap_ofOrder`); hence it has dimension `d`
-for a `d`-slice (`finrank_sliceTangent_ofOrder`). Ports of the smooth `sliceTangent_eq_comap` and
-`finrank_sliceTangent` (`Soul/SliceTangent.lean`), whose charts are `C^∞`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -17,27 +11,12 @@ noncomputable section
 open Filter Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {k : WithTop ℕ∞}
 
-/-- A curve with eventually (for `t > 0`) increments in a closed subspace has its derivative there. -/
-theorem mem_of_hasDerivAt_of_eventually_sub_mem {F : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] {p : Submodule ℝ F} (hp : IsClosed (p : Set F)) {γ : ℝ → F}
-    {c : F} (hγ : HasDerivAt γ c 0)
-    (h : ∀ᶠ t in 𝓝[>] (0 : ℝ), γ t - γ 0 ∈ p) : c ∈ p := by
-  have hmono : (𝓝[>] (0 : ℝ)) ≤ 𝓝[≠] (0 : ℝ) :=
-    nhdsWithin_mono _ fun t ht => ne_of_gt ht
-  refine hp.mem_of_tendsto (hγ.tendsto_slope.mono_left hmono) ?_
-  filter_upwards [h] with t ht
-  have hslope : slope γ 0 t = (t - 0)⁻¹ • (γ t - γ 0) := by
-    rw [slope_def_module]
-  rw [hslope]
-  exact p.smul_mem _ ht
-
-/-- `dc⁻¹ ∘ dc = id` at a point of the source of a partial diffeomorphism of order `k ≠ 0`. -/
 theorem mfderiv_symm_apply_mfderiv_ofOrder (hk : k ≠ 0)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {x : M} (hxc : x ∈ c.source)
     (v : TangentSpace I x) :
@@ -54,14 +33,13 @@ theorem mfderiv_symm_apply_mfderiv_ofOrder (hk : k ≠ 0)
   rw [heq.mfderiv_eq, mfderiv_id] at hcomp
   exact congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x => L v) hcomp.symm
 
-/-- **Tangent space in a slice chart of order `k ≠ 0`.** -/
 theorem sliceTangent_eq_comap_ofOrder (hk : k ≠ 0) {S : Set M} {x : M} (hx : x ∈ S)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {A : AffineSubspace ℝ E}
     (hA : FiniteDimensional ℝ A.direction) (hxc : x ∈ c.source)
     (himage : c.toPartialEquiv.IsImage S (A : Set E)) :
     sliceTangent I S x = Submodule.comap (mfderiv I 𝓘(ℝ, E) c x).toLinearMap
       (show Submodule ℝ (TangentSpace 𝓘(ℝ, E) (c x)) from A.direction) := by
-  have hclosed : IsClosed (A.direction : Set E) := A.direction.closed_of_finiteDimensional
+  have hclosed : IsClosed (A.direction : Set E) := A.direction.isClosed_of_finiteDimensional
   have hcdiff : MDifferentiableAt I 𝓘(ℝ, E) c x := c.mdifferentiableAt hk hxc
   have hxA : c x ∈ A := (himage.apply_mem_iff hxc).2 hx
   have hcx : c x ∈ c.target := c.toPartialEquiv.map_source hxc
@@ -156,7 +134,6 @@ theorem sliceTangent_eq_comap_ofOrder (hk : k ≠ 0) {S : Set M} {x : M} (hx : x
     exact Submodule.subset_span
       ⟨fun t : ℝ => c.symm (gcurve t), hf0, hfS.filter_mono nhdsWithin_le_nhds, hfm, hvel⟩
 
-/-- Membership in the tangent space of a slice, read in a slice chart of order `k ≠ 0`. -/
 theorem mem_sliceTangent_chart_iff_ofOrder (hk : k ≠ 0) {S : Set M} {x : M} (hx : x ∈ S)
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {A : AffineSubspace ℝ E}
     (hA : FiniteDimensional ℝ A.direction) (hxc : x ∈ c.source)
@@ -165,7 +142,6 @@ theorem mem_sliceTangent_chart_iff_ofOrder (hk : k ≠ 0) {S : Set M} {x : M} (h
   rw [sliceTangent_eq_comap_ofOrder hk hx hA hxc himage]
   exact Iff.rfl
 
-/-- **The tangent space of a `d`-slice of order `k ≠ 0` has dimension `d`.** -/
 theorem finrank_sliceTangent_ofOrder (hk : k ≠ 0) {S : Set M} {d : ℕ}
     (hS : IsEmbeddedSliceOfOrder I k d S) {x : M} (hx : x ∈ S) :
     Module.finrank ℝ (sliceTangent I S x) = d := by
@@ -178,7 +154,6 @@ theorem finrank_sliceTangent_ofOrder (hk : k ≠ 0) {S : Set M} {d : ℕ}
     Submodule.comap_equiv_eq_map_symm, LinearEquiv.finrank_map_eq]
   exact hdim
 
-/-- The tangent space of a slice is finite-dimensional. -/
 theorem finiteDimensional_sliceTangent_ofOrder (hk : k ≠ 0) {S : Set M} {d : ℕ}
     (hS : IsEmbeddedSliceOfOrder I k d S) {x : M} (hx : x ∈ S) :
     FiniteDimensional ℝ (sliceTangent I S x) := by
@@ -198,4 +173,4 @@ theorem finiteDimensional_sliceTangent_ofOrder (hk : k ≠ 0) {S : Set M} {d : �
   apply D.injective
   exact congrArg Subtype.val hvw
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

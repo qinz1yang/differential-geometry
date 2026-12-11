@@ -1,13 +1,16 @@
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Topology.Homology.TriangleBoundaryDegree
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+module
+
+public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+public import DifferentialGeometry.Topology.Homology.TriangleBoundaryDegree
+
+@[expose] public section
 
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Module
 open scoped Simplicial Topology
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
@@ -52,4 +55,4 @@ theorem standardTriangleLocalDegree_standardTriangleLocalClass :
     integralRelativeConnecting_standardTriangleLocalClass,
     puncturedPlaneDiagonalDegree_standardTriangleBoundaryClass]
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

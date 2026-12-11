@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.ContDiff.Basic
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+
+public section
 
 noncomputable section
 
@@ -87,7 +89,6 @@ theorem integral_mul_fderiv_eq_neg_lineDeriv_mul_of_locallyLipschitzOn
     _ = ∫ x in Ω, g x * fderiv ℝ φ x v ∂μ := integral_congr_ae (.of_forall hleft)
     _ = -∫ x in Ω, lineDeriv ℝ g x v * φ x ∂μ := by linarith [hibp]
     _ = _ := congrArg Neg.neg (integral_congr_ae (.of_forall hright))
-
 
 theorem integral_fderiv_fderiv_mul_eq_of_locallyLipschitzOn_fderiv
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SourceOverlay
+module
+
+public import DifferentialGeometry.External.Schoenflies.SourceOverlay
+
+@[expose] public section
 
 /-!
 # Auxiliary-crosscut source overlays

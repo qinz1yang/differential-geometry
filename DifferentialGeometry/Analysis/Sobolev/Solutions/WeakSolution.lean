@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,8 +11,8 @@ open MeasureTheory Metric Filter Topology Set Function
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
   RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-namespace SmoothEllipticBilinearForm
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm
+
 
 variable {d : ℕ} [NeZero d]
 
@@ -25,6 +28,7 @@ def classicalApply
         (EuclideanSpace.single i 1) +
       B.c x * v x
 
+omit [NeZero d] in
 theorem contDiff_classicalApply
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) {v : E → ℝ}
     (hv : ContDiff ℝ (⊤ : ℕ∞) v) :
@@ -46,7 +50,7 @@ theorem contDiff_classicalApply
     intro i
     refine ContDiff.sum ?_
     intro j _
-    exact (B.contDiff_a i j).mul (h_partial j)
+    exact (B.smooth_a i j).mul (h_partial j)
   have h_outer_partial : ∀ i : Fin d, ContDiff ℝ (⊤ : ℕ∞)
       (fun x : E => (fderiv ℝ
           (fun y : E => ∑ j : Fin d, B.a y i j *
@@ -70,7 +74,7 @@ theorem contDiff_classicalApply
   · exact B.smooth_c.mul hv
 
 omit [NeZero d] in
-private lemma ibp_smooth_against_test_inner
+lemma integral_mul_fderiv_eq_neg_integral_fderiv_mul
     {f : E → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     {Ω : Set E} (hΩ : IsOpen Ω)
     {ψ : E → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -83,6 +87,7 @@ private lemma ibp_smooth_against_test_inner
     (i := i) (f := f) hf_C1
   exact h_weak ψ hψ hψ_support hψ_tsub
 
+omit [NeZero d] in
 private lemma integrable_principalIntegrand_smooth_test
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -113,17 +118,7 @@ private lemma integrable_principalIntegrand_smooth_test
   exact integrable_finsetSum _ (fun i _ => integrable_finsetSum _
     (fun j _ => h_summand_int i j))
 
-private lemma integrable_zeroth_smooth_test
-    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
-    {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_support : HasCompactSupport ψ) :
-    Integrable (fun x => B.c x * v x * ψ x) (volume.restrict Ω) := by
-  have h_cont : Continuous (fun x : E => B.c x * v x * ψ x) :=
-    (B.continuous_c.mul hv.continuous).mul hψ.continuous
-  have h_support : HasCompactSupport (fun x : E => B.c x * v x * ψ x) :=
-    hψ_support.mul_left
-  exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
-
+omit [NeZero d] in
 private lemma integrable_principalIntegrand_term_smooth_test
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -146,7 +141,8 @@ private lemma integrable_principalIntegrand_term_smooth_test
     exact hψ_partial_support.mul_left
   exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
 
-private lemma bilin_decomp_smooth
+omit [NeZero d] in
+lemma bilin_eq_sum_integrals_add_integral_of_contDiff
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_support : HasCompactSupport ψ) :
@@ -158,8 +154,13 @@ private lemma bilin_decomp_smooth
   classical
   have h_princ_int := integrable_principalIntegrand_smooth_test (d := d)
     B hv hψ hψ_support
-  have h_zero_int := integrable_zeroth_smooth_test (d := d)
-    B hv hψ hψ_support
+  have h_zero_int : Integrable (fun x : E => B.c x * v x * ψ x)
+      (volume.restrict Ω) := by
+    have h_cont : Continuous (fun x : E => B.c x * v x * ψ x) :=
+      (B.continuous_c.mul hv.continuous).mul hψ.continuous
+    have h_support : HasCompactSupport (fun x : E => B.c x * v x * ψ x) :=
+      hψ_support.mul_left
+    exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
   have h_summand_int := integrable_principalIntegrand_term_smooth_test
     (d := d) B hv hψ hψ_support
   unfold SmoothEllipticBilinearForm.bilin
@@ -179,6 +180,7 @@ private lemma bilin_decomp_smooth
         (fderiv ℝ ψ x) (EuclideanSpace.single j 1))
     (fun j _ => h_summand_int i j)]
 
+omit [NeZero d] in
 private lemma contDiff_innerSum
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {v : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (i : Fin d) :
@@ -192,8 +194,9 @@ private lemma contDiff_innerSum
       (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single j 1)) :=
     (ContinuousLinearMap.apply ℝ ℝ
       (EuclideanSpace.single j (1 : ℝ))).contDiff
-  exact (B.contDiff_a i j).mul (h_apply_smooth.comp h_fderiv_smooth)
+  exact (B.smooth_a i j).mul (h_apply_smooth.comp h_fderiv_smooth)
 
+omit [NeZero d] in
 private lemma ibp_innerSum_against_test
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {v : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v)
@@ -209,9 +212,10 @@ private lemma ibp_innerSum_against_test
       (fun y : E => ∑ j : Fin d, B.a y i j *
         (fderiv ℝ v y) (EuclideanSpace.single j 1)) :=
     contDiff_innerSum (d := d) B hv i
-  exact ibp_smooth_against_test_inner (d := d) h_inner_smooth hΩ hψ hψ_support
+  exact integral_mul_fderiv_eq_neg_integral_fderiv_mul (d := d) h_inner_smooth hΩ hψ hψ_support
     hψ_tsub i
 
+omit [NeZero d] in
 private lemma principal_eq_neg_classical
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {v : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v)
@@ -272,6 +276,7 @@ private lemma principal_eq_neg_classical
   intro i _
   exact ibp_innerSum_against_test (d := d) hΩ B hv hψ hψ_support hψ_tsub i
 
+omit [NeZero d] in
 private lemma integrable_classicalApply_term_against_psi
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -310,13 +315,14 @@ private lemma integrable_classicalApply_term_against_psi
     hψ_support.mul_left
   exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
 
+omit [NeZero d] in
 theorem isSmoothWeakSolution_classicalApply
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {v : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) :
     B.IsSmoothWeakSolution v (B.classicalApply v) := by
   refine ⟨hv, ?_⟩
   intro ψ hψ_smooth hψ_support hψ_tsub
-  rw [bilin_decomp_smooth (d := d) B hv hψ_smooth hψ_support]
+  rw [bilin_eq_sum_integrals_add_integral_of_contDiff (d := d) B hv hψ_smooth hψ_support]
   rw [principal_eq_neg_classical (d := d) hΩ B hv hψ_smooth hψ_support hψ_tsub]
   unfold SmoothEllipticBilinearForm.classicalApply
   have h_class_int : ∀ i : Fin d, Integrable (fun x : E =>
@@ -326,8 +332,12 @@ theorem isSmoothWeakSolution_classicalApply
     integrable_classicalApply_term_against_psi (d := d) B hv hψ_smooth
       hψ_support i
   have h_zero_int : Integrable (fun x : E => B.c x * v x * ψ x)
-      (volume.restrict Ω) :=
-    integrable_zeroth_smooth_test (d := d) B hv hψ_smooth hψ_support
+      (volume.restrict Ω) := by
+    have h_cont : Continuous (fun x : E => B.c x * v x * ψ x) :=
+      (B.continuous_c.mul hv.continuous).mul hψ_smooth.continuous
+    have h_support : HasCompactSupport (fun x : E => B.c x * v x * ψ x) :=
+      hψ_support.mul_left
+    exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
   have h_rhs_eq :
       ∫ x in Ω, ((-∑ i : Fin d, (fderiv ℝ (fun y : E =>
             ∑ j : Fin d, B.a y i j *
@@ -390,6 +400,7 @@ theorem isSmoothWeakSolution_classicalApply
       (fun i _ => h_class_int i)]
   rw [h_rhs_eq]
 
+omit [NeZero d] in
 theorem mollifyEps_isSmoothWeakSolution_classicalApply
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu_local : LocallyIntegrable u (volume : Measure E))
@@ -407,6 +418,7 @@ theorem mollifyEps_isSmoothWeakSolution_classicalApply
       (d := d) hε hu_local
   exact isSmoothWeakSolution_classicalApply (d := d) hΩ B h_uε_smooth
 
+omit [NeZero d] in
 theorem integral_classicalApply_mollifyEps_eq_bilin
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu_local : LocallyIntegrable u (volume : Measure E))
@@ -422,5 +434,5 @@ theorem integral_classicalApply_mollifyEps_eq_bilin
     mollifyEps_isSmoothWeakSolution_classicalApply (d := d) hΩ B hu_local hε
   exact (h_smooth_weak.2 ψ hψ hψ_support hψ_tsub).symm
 
-end SmoothEllipticBilinearForm
-end DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothEllipticBilinearForm

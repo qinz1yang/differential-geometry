@@ -1,24 +1,26 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set
+open Bundle Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Covariant
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -28,8 +30,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def IntrinsicRm04Bound
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -40,14 +42,14 @@ def IntrinsicRm04Bound
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
     (p : M) (u : TangentSpace I p) (R : Real) : Prop :=
   ∀ t ∈ Ico (0 : Real) 1,
-    Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+    Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm p u t) 4
       (DifferentialGeometry.Geometry.Curvature.metricRm04At
         (I := I) (M := M) g
         (intrinsicGeodesic (I := I) g hEnorm p u t))) ≤ R
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicJacobi_ode
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -65,40 +67,40 @@ theorem intrinsicJacobi_ode
             (intrinsicGeodesic (I := I) g hEnorm p u)
             (fun s => covDerivAlong (I := I) g
               (intrinsicGeodesic (I := I) g hEnorm p u)
-              (intrinsicJacobi (I := I) g hEnorm p u w) s) t)
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) s) t)
           (covDerivAlong (I := I) g
             (intrinsicGeodesic (I := I) g hEnorm p u)
             (fun s => covDerivAlong (I := I) g
               (intrinsicGeodesic (I := I) g hEnorm p u)
-              (intrinsicJacobi (I := I) g hEnorm p u w) s) t)
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) s) t)
         ≤ (Real.sqrt
               (Fintype.card
                 (Fin (Module.finrank Real E)) : Real) *
               R * g.inner p u u) ^ 2 *
             g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
-              (intrinsicJacobi (I := I) g hEnorm p u w t)
-              (intrinsicJacobi (I := I) g hEnorm p u w t) := by
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t) := by
   classical
   let γ : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm p u
   let J : ∀ t : Real, TangentSpace I (γ t) :=
-    intrinsicJacobi (I := I) g hEnorm p u w
-  have hJacobian : IsJacobiAlong (I := I) g γ J := by
+    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
+  have hJacobian : Variation.Jacobi.IsJacobiAlong (I := I) g γ J := by
     have hγeq :
         γ = fun t ↦ intrinsicGeodesic (I := I) g hEnorm p u t := rfl
     have hJeq :
-        J = fun t ↦ intrinsicJacobi (I := I) g hEnorm p u w t := rfl
+        J = fun t ↦ Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t := rfl
     rw [hγeq, hJeq]
-    exact intrinsic_jacobi (I := I) g hEnorm p (u : E) (w : E)
+    exact Exponential.Variation.intrinsic_jacobi (I := I) g hEnorm p (u : E) (w : E)
   intro t ht
-  have hD2 := (isJacobiAlong_iff (I := I) g γ J).mp hJacobian t
+  have hD2 := (Variation.Jacobi.isJacobiAlong_iff (I := I) g γ J).mp hJacobian t
   have htBound : t ∈ Ico (0 : Real) 1 := ht
   · let q : M := γ t
-    let V : TangentSpace I q := curveVelocity (I := I) γ t
+    let V : TangentSpace I q := Connection.ParallelTransport.curveVelocity (I := I) γ t
     let Jt : TangentSpace I q := J t
     let Rv : TangentSpace I q :=
-      DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)
+      DifferentialGeometry.Geometry.Curvature.riemannOpFun
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
         q Jt V V
     have hfin :
         Module.finrank Real (TangentSpace I q) ≠ 0 := by
@@ -108,7 +110,7 @@ theorem intrinsicJacobi_ode
         (Fin (Module.finrank Real (TangentSpace I q))) :=
       Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero hfin)
     obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+      DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
         (I := I) g q
     have hOp :=
       DifferentialGeometry.Geometry.Curvature.riemannOp_sq_le
@@ -119,7 +121,7 @@ theorem intrinsicJacobi_ode
       rfl
     rw [hcardq] at hOp
     have hRmAt :
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+        Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
           (DifferentialGeometry.Geometry.Curvature.metricRm04At
             (I := I) (M := M) g q)) ≤ R := by
       simpa only [q, γ] using hRm t htBound
@@ -132,8 +134,8 @@ theorem intrinsicJacobi_ode
       · simp [hzero]
       · exact (g.pos p u hne).le
     have hVeq : g.inner q V V = g.inner p u u := by
-      convert intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t using 1
-      all_goals rfl
+      convert Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u t using 1
+      rfl
     have hVroot :
         (Real.sqrt (g.inner q V V)) ^ 2 = g.inner p u u := by
       rw [Real.sq_sqrt]
@@ -149,7 +151,7 @@ theorem intrinsicJacobi_ode
     have hnroot : (Real.sqrt n) ^ 2 = n :=
       Real.sq_sqrt hn_nn
     let A : Real :=
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) g q 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g q 4
         (DifferentialGeometry.Geometry.Curvature.metricRm04At
           (I := I) (M := M) g q))
     have hA_nn : 0 ≤ A := Real.sqrt_nonneg _
@@ -193,6 +195,7 @@ theorem intrinsicJacobi_ode
         _ = (Real.sqrt n * R * g.inner p u u) ^ 2 *
               g.inner q Jt Jt := by ring
     rw [hD2]
+    rw [DifferentialGeometry.Geometry.Curvature.riemannOp_apply_fun]
     change g.inner q (-Rv) (-Rv) ≤ _
     have hneg : g.inner q (-Rv) (-Rv) = g.inner q Rv Rv := by
       simp
@@ -201,7 +204,8 @@ theorem intrinsicJacobi_ode
       g.inner q Rv Rv ≤
           n * (A * Real.sqrt (g.inner q Jt Jt) *
             (Real.sqrt (g.inner q V V)) ^ 2) ^ 2 := by
-        simpa only [A, q, V, Jt, Rv] using hOp
+        simpa only [DifferentialGeometry.Geometry.Curvature.riemannOp_apply_fun,
+          A, q, V, Jt, Rv] using hOp
       _ ≤ n * (R * Real.sqrt (g.inner q Jt Jt) *
             g.inner p u u) ^ 2 := hscaled
       _ = (Real.sqrt n * R * g.inner p u u) ^ 2 *
@@ -211,11 +215,11 @@ theorem intrinsicJacobi_ode
                 (Fin (Module.finrank Real E)) : Real) *
               R * g.inner p u u) ^ 2 *
             g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
-              (intrinsicJacobi (I := I) g hEnorm p u w t)
-              (intrinsicJacobi (I := I) g hEnorm p u w t) := rfl
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t) := rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicJacobi_bounds
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -232,21 +236,21 @@ theorem intrinsicJacobi_bounds
             (intrinsicGeodesic (I := I) g hEnorm p u)
             (fun s => covDerivAlong (I := I) g
               (intrinsicGeodesic (I := I) g hEnorm p u)
-              (intrinsicJacobi (I := I) g hEnorm p u w) s) t)
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) s) t)
           (covDerivAlong (I := I) g
             (intrinsicGeodesic (I := I) g hEnorm p u)
             (fun s => covDerivAlong (I := I) g
               (intrinsicGeodesic (I := I) g hEnorm p u)
-              (intrinsicJacobi (I := I) g hEnorm p u w) s) t)
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) s) t)
         ≤ K ^ 2 *
           g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t)) :
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)) :
     (∀ t ∈ Icc (0 : Real) b,
       Real.sqrt
           (g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t)) ≤
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)) ≤
         t * Real.sqrt (g.inner p w w) +
           gronwallBound 0 (max K 1)
             (K * (b * Real.sqrt (g.inner p w w))) t) ∧
@@ -256,23 +260,23 @@ theorem intrinsicJacobi_bounds
             (K * (b * Real.sqrt (g.inner p w w))) t ≤
         Real.sqrt
           (g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t))) := by
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t))) := by
   classical
   let γ : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm p u
   let J : ∀ t : Real, TangentSpace I (γ t) :=
-    intrinsicJacobi (I := I) g hEnorm p u w
+    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
   have hγInf : ContMDiff 𝓘(Real, Real) I ∞ γ := by
     simpa only [γ] using
       intrinsicGeodesic_contMDiff (I := I) g hEnorm p u
   have hγ2 : ContMDiff 𝓘(Real, Real) I (2 : ℕ∞) γ :=
     hγInf.of_le ENat.LEInfty.out
   obtain ⟨basis, hON0⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := I) g (γ 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.exists_parallel_orthonormal_frame_of_contMDiff
       (I := I) g γ (N := 2) (by norm_num) hγ2 hb basis hON0
   have hcard : ∀ t : Real,
       Fintype.card
@@ -290,22 +294,22 @@ theorem intrinsicJacobi_bounds
   have hJdiff : ∀ t ∈ Icc (0 : Real) b,
       DifferentiableAt Real (chartRepAt (I := I) γ J t) t := by
     intro t _ht
-    exact (intrinsicJacobi_diff (I := I) g hEnorm p u w t).1
+    exact (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u w t).1
   have hDJdiff : ∀ t ∈ Icc (0 : Real) b,
       DifferentiableAt Real
         (chartRepAt (I := I) γ
           (fun s => covDerivAlong (I := I) g γ J s) t) t := by
     intro t _ht
-    exact (intrinsicJacobi_diff (I := I) g hEnorm p u w t).2
+    exact (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u w t).2
   have hJ0 : J 0 = 0 := by
-    simpa only [J] using intrinsicJacobi_zero (I := I) g hEnorm p u w
+    simpa only [J] using Exponential.Variation.intrinsicJacobi_zero (I := I) g hEnorm p u w
   have hDJ0 : covDerivAlong (I := I) g γ J 0 = w := by
     have hγeq :
         γ = fun t ↦ intrinsicGeodesic (I := I) g hEnorm p u t := rfl
     have hJeq :
-        J = fun t ↦ intrinsicJacobi (I := I) g hEnorm p u w t := rfl
+        J = fun t ↦ Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t := rfl
     rw [hγeq, hJeq]
-    exact intrinsic_jacobi_d0 (I := I) g hEnorm p (u : E) (w : E)
+    exact Exponential.Variation.intrinsic_jacobi_d0 (I := I) g hEnorm p (u : E) (w : E)
   have hbounds := covGronwall_bounds_at (I := I) g γ
     (K := K) (b := b) (fun _ _ => hγInf.contMDiffAt.of_le (by norm_num))
     hcard F J hK hb.le hFpar hFON hFdiff hJdiff hDJdiff hODE hJ0 hDJ0
@@ -315,8 +319,8 @@ theorem intrinsicJacobi_bounds
   rw [hγ0] at hbounds
   exact hbounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicForce_pair
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -387,10 +391,10 @@ theorem intrinsicForce_pair
   have hγ2 : ContMDiff 𝓘(Real, Real) I (2 : ℕ∞) γ :=
     hγInf.of_le ENat.LEInfty.out
   obtain ⟨basis, hON0⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := I) g (γ 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.exists_parallel_orthonormal_frame_of_contMDiff
       (I := I) g γ (N := 2) (by norm_num) hγ2 hb basis hON0
   have hcard : ∀ t : Real,
       Fintype.card
@@ -408,13 +412,13 @@ theorem intrinsicForce_pair
   have hJdiff : ∀ t ∈ Icc (0 : Real) b,
       DifferentiableAt Real (chartRepAt (I := I) γ J t) t := by
     intro t _ht
-    exact chartRep_diff (I := I) γ J (by simpa only [γ] using hJ) t
+    exact Connection.ParallelTransport.Derivative.chartRep_diff (I := I) γ J (by simpa only [γ] using hJ) t
   have hDJdiff : ∀ t ∈ Icc (0 : Real) b,
       DifferentiableAt Real
         (chartRepAt (I := I) γ
           (fun s => covDerivAlong (I := I) g γ J s) t) t := by
     intro t _ht
-    exact chartRep_diff (I := I) γ
+    exact Connection.ParallelTransport.Derivative.chartRep_diff (I := I) γ
       (fun s => covDerivAlong (I := I) g γ J s)
       (by simpa only [γ] using hDJ) t
   have hbounds := covGronwall_pair_at (I := I) g γ
@@ -426,8 +430,8 @@ theorem intrinsicForce_pair
     (by simpa only [γ] using hDJ0)
   simpa only [γ] using hbounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem intrinsicJacobi_pair
     [PseudoEMetricSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -445,47 +449,47 @@ theorem intrinsicJacobi_pair
               (intrinsicGeodesic (I := I) g hEnorm p u)
               (fun s => covDerivAlong (I := I) g
                 (intrinsicGeodesic (I := I) g hEnorm p u)
-                (intrinsicJacobi (I := I) g hEnorm p u w) s) t)
+                (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) s) t)
             (covDerivAlong (I := I) g
               (intrinsicGeodesic (I := I) g hEnorm p u)
               (fun s => covDerivAlong (I := I) g
                 (intrinsicGeodesic (I := I) g hEnorm p u)
-                (intrinsicJacobi (I := I) g hEnorm p u w) s) t)) ≤
+                (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) s) t)) ≤
         K * Real.sqrt
           (g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t))) :
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t))) :
     (∀ t ∈ Icc (0 : Real) b,
       Real.sqrt
           (g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t)
-            (intrinsicJacobi (I := I) g hEnorm p u w t)) ≤
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)
+            (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t)) ≤
         gronwallBound (Real.sqrt (g.inner p w w)) (max K 1) 0 t) ∧
     (∀ t ∈ Icc (0 : Real) b,
       Real.sqrt
           (g.inner (intrinsicGeodesic (I := I) g hEnorm p u t)
             (covDerivAlong (I := I) g
               (intrinsicGeodesic (I := I) g hEnorm p u)
-              (intrinsicJacobi (I := I) g hEnorm p u w) t)
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) t)
             (covDerivAlong (I := I) g
               (intrinsicGeodesic (I := I) g hEnorm p u)
-              (intrinsicJacobi (I := I) g hEnorm p u w) t)) ≤
+              (Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w) t)) ≤
         gronwallBound (Real.sqrt (g.inner p w w)) (max K 1) 0 t) := by
   classical
   let γ : Real → M :=
     intrinsicGeodesic (I := I) g hEnorm p u
   let J : ∀ t : Real, TangentSpace I (γ t) :=
-    intrinsicJacobi (I := I) g hEnorm p u w
+    Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w
   have hγInf : ContMDiff 𝓘(Real, Real) I ∞ γ := by
     simpa only [γ] using
       intrinsicGeodesic_contMDiff (I := I) g hEnorm p u
   have hγ2 : ContMDiff 𝓘(Real, Real) I (2 : ℕ∞) γ :=
     hγInf.of_le ENat.LEInfty.out
   obtain ⟨basis, hON0⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis
       (I := I) g (γ 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame
+    DifferentialGeometry.Geometry.Connection.ParallelTransport.exists_parallel_orthonormal_frame_of_contMDiff
       (I := I) g γ (N := 2) (by norm_num) hγ2 hb basis hON0
   have hcard : ∀ t : Real,
       Fintype.card
@@ -503,22 +507,22 @@ theorem intrinsicJacobi_pair
   have hJdiff : ∀ t ∈ Icc (0 : Real) b,
       DifferentiableAt Real (chartRepAt (I := I) γ J t) t := by
     intro t _ht
-    exact (intrinsicJacobi_diff (I := I) g hEnorm p u w t).1
+    exact (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u w t).1
   have hDJdiff : ∀ t ∈ Icc (0 : Real) b,
       DifferentiableAt Real
         (chartRepAt (I := I) γ
           (fun s => covDerivAlong (I := I) g γ J s) t) t := by
     intro t _ht
-    exact (intrinsicJacobi_diff (I := I) g hEnorm p u w t).2
+    exact (Exponential.Variation.intrinsicJacobi_diff (I := I) g hEnorm p u w t).2
   have hJ0 : J 0 = 0 := by
-    simpa only [J] using intrinsicJacobi_zero (I := I) g hEnorm p u w
+    simpa only [J] using Exponential.Variation.intrinsicJacobi_zero (I := I) g hEnorm p u w
   have hDJ0 : covDerivAlong (I := I) g γ J 0 = w := by
     have hγeq :
         γ = fun t ↦ intrinsicGeodesic (I := I) g hEnorm p u t := rfl
     have hJeq :
-        J = fun t ↦ intrinsicJacobi (I := I) g hEnorm p u w t := rfl
+        J = fun t ↦ Exponential.Variation.intrinsicJacobi (I := I) g hEnorm p u w t := rfl
     rw [hγeq, hJeq]
-    exact intrinsic_jacobi_d0 (I := I) g hEnorm p (u : E) (w : E)
+    exact Exponential.Variation.intrinsic_jacobi_d0 (I := I) g hEnorm p (u : E) (w : E)
   have hγ0 : γ 0 = p := by
     simpa only [γ] using intrinsicGeodesic_zero (I := I) g hEnorm p u
   have hJ0norm :
@@ -541,7 +545,7 @@ theorem intrinsicJacobi_pair
     (by simpa only [γ, J, add_zero] using hODE) hJ0norm hDJ0norm
   simpa only [γ, J] using hbounds
 
-end VolumeComparison
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic

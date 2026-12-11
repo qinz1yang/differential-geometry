@@ -1,9 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeLower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialVolumeLower
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Order.MinMax
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry.Geometry.Riemannian
-namespace DifferentialGeometry.PDE.RicciFlow
+open Set DifferentialGeometry.Geometry.Exponential
+namespace DifferentialGeometry.RicciFlow
 
 theorem initialReducedVolumeLowerCoeff_antitoneOn (n : ℕ) (K c : ℝ)
     (hK : 0 < K) (hc : 0 < c) :
@@ -23,5 +40,5 @@ theorem initialReducedVolumeLowerCoeff_antitoneOn (n : ℕ) (K c : ℝ)
   apply min_le_min ?_ le_rfl
   exact mul_le_mul_of_nonneg_left hG (pow_nonneg hr n)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 end

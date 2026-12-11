@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.Compactness.AsymptoticLipschitz
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation.Distance
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
-import Mathlib.Topology.MetricSpace.Antilipschitz
+module
+
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation.Distance
+public import DifferentialGeometry.Topology.Compactness.AsymptoticLipschitz
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Set Metric
 open scoped Topology NNReal
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits
 
 theorem exists_bilipschitz_chart_limit_of_approximations
     {A X : Type*} [MetricSpace A] [CompactSpace A] [MetricSpace X] [ProperSpace X]
@@ -126,4 +130,4 @@ theorem exists_bilipschitz_chart_limit_of_approximations
   rw [dist_comm (g x) ((F (τ n)).toFun z)] at hnx
   linarith [hnε.1]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits

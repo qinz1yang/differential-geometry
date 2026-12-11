@@ -1,28 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.RayCone
-import DifferentialGeometry.Geometry.Metric.Approximation.CompactParameterMaps
-import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
+module
 
-/-!
-# The cone at infinity of a space with nonnegative four-point comparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.CompactParameterMaps
+public import DifferentialGeometry.Geometry.Metric.Approximation.ConeAtInfinity
+public import DifferentialGeometry.Geometry.Metric.RayCone
 
-Tier T3 ("RayCone") of the Tits-cone producer of chapter 13, part (ii): the Kleiner–Lott maps to
-the ray cone at every large scale and the frozen producer statement (F) of the design
-`docs/geometrization/chapter13/design-tits-cone-20261004.md` (§1.1, §2 "KL maps"), the metric form
-of the blueprint's LFR58 (`docs/geometrization/blueprint/master207A.tex:29719–29926`) and the
-producer of the LC21 cone-at-infinity package that LC24 consumes (A:20776–20951).
-
-* `exists_kleinerLottApprox_rayCone`: for a proper space `Y` with segments and
-  `fourPointComparison 0 univ`, and every ray `γ₀` from `q`, the ray cone `(RayCone hcomp q, apex)`
-  receives, for every `0 < δ < 1`, an actual pointed Kleiner–Lott `δ`-map from `(R⁻¹ Y, q)` for
-  EVERY real `R ≥ R₀(δ)`. It is the existing `exists_kleinerLott_approx_of_compact_parameters`
-  applied to the compact parameters `Z_R = rayUnion q ∩ B̄(q, R/δ)` with the radial projection
-  `rayConeProj hcomp R⁻¹`; the distortion comes from tier T2's error budget
-  `exists_uniform_dist_le_of_ray` and the coverage from T2's density of rays `exists_ray_near`.
-* `exists_cone_at_infinity_of_fourPointComparison_zero` (F): one cone `(C, o)`, fixed before `ε`,
-  with AC82 radial data, proper, and Kleiner–Lott `ε`-maps `(R⁻¹ Y, q) → (C, o)` for all large
-  real `R`. Bounded `Y` has the one-point cone (`exists_kleinerLottApprox_rescale_point_of_isBounded`);
-  otherwise a ray exists (T2's density at any far point) and `C` is the ray cone.
--/
+public section
 
 set_option autoImplicit false
 
@@ -31,16 +13,14 @@ noncomputable section
 open Set Filter Metric
 open scoped NNReal Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u
 
 variable {Y : Type u} [mY : MetricSpace Y]
 
-/-- LFR58 (metric): Kleiner–Lott maps from every large blow-down to the ray cone. -/
-theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : Set Y))
+theorem exists_kleinerLottApprox_rayCone (hcomp : Comparison.fourPointComparison 0 (univ : Set Y))
     [ProperSpace Y]
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
       f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
@@ -48,10 +28,10 @@ theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : 
     {q : Y} {γ₀ : ℝ≥0 → Y} (hγ₀ : Isometry γ₀ ∧ γ₀ 0 = q) {δ : ℝ} (hδ : 0 < δ)
     (hδone : δ < 1) :
     ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-      Nonempty (@KleinerLottApprox Y (RayCone hcomp q) (mY.rescale R⁻¹ (inv_pos.mpr hR)) _ q
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox Y (RayCone hcomp q) (mY.rescale R⁻¹ (inv_pos.mpr hR)) _ q
         (rayConeApex hcomp hγ₀) δ) := by
-  obtain ⟨R₁, -, hR₁⟩ := exists_uniform_dist_le_of_ray hcomp q (ω := δ / 4) (by positivity) δ⁻¹
-  obtain ⟨r₀, hr₀⟩ := exists_ray_near hcomp hsegments q (η := δ ^ 2 / 8) (by positivity)
+  obtain ⟨R₁, -, hR₁⟩ := Comparison.exists_uniform_dist_le_of_ray hcomp q (ω := δ / 4) (by positivity) δ⁻¹
+  obtain ⟨r₀, hr₀⟩ := Comparison.exists_ray_near hcomp hsegments q (η := δ ^ 2 / 8) (by positivity)
   set r : ℝ := max r₀ 0 with hr
   have hr0 : 0 ≤ r := le_max_right _ _
   refine ⟨max R₁ (8 * r / δ), fun R hR hR₀ => ?_⟩
@@ -64,7 +44,7 @@ theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : 
   set c : ℝ≥0 := ⟨R⁻¹, (inv_pos.mpr hR).le⟩ with hc
   have hcR : (c : ℝ) = R⁻¹ := rfl
   set K : Set Y := rayUnion q ∩ closedBall q (R / δ) with hK
-  have hKc : IsCompact K := (isCompact_closedBall q (R / δ)).inter_left (isClosed_rayUnion q)
+  have hKc : IsCompact K := (isCompact_closedBall q (R / δ)).inter_left (Comparison.isClosed_rayUnion q)
   have : CompactSpace K := isCompact_iff_compactSpace.mp hKc
   have hRδ : R / δ = δ⁻¹ * R := by rw [div_eq_inv_mul]
   have hqK : q ∈ K := by
@@ -104,7 +84,7 @@ theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : 
       have hs : (s : ℝ) = b * R := rfl
       have hsK : σ s ∈ K := by
         refine ⟨mem_rayUnion hσ s, ?_⟩
-        rw [mem_closedBall, dist_comm, dist_of_ray hσ, hs, hRδ]
+        rw [mem_closedBall, dist_comm, Comparison.dist_of_ray hσ, hs, hRδ]
         exact mul_le_mul_of_nonneg_right hy hR.le
       refine ⟨⟨σ s, hsK⟩, ?_⟩
       change rayConeProj hcomp c ⟨σ s, mem_rayUnion hσ s⟩ = _
@@ -125,7 +105,7 @@ theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : 
       have hmul := mul_le_mul_of_nonneg_left h (inv_nonneg.mpr hR.le)
       have hRR : R⁻¹ * (δ / 4 * R) = δ / 4 := by field_simp
       change R⁻¹ * dist (z : Y) (w : Y) ≤ R⁻¹ * (Real.sqrt ((dist q (z : Y) - dist q (w : Y)) ^ 2 +
-        dist q (z : Y) * dist q (w : Y) * rayChordLimit (rayThrough (⟨z.1, z.2.1⟩ : rayUnion q))
+        dist q (z : Y) * dist q (w : Y) * Comparison.rayChordLimit (rayThrough (⟨z.1, z.2.1⟩ : rayUnion q))
           (rayThrough (⟨w.1, w.2.1⟩ : rayUnion q)) ^ 2) + δ / 4 * R) at hmul
       rw [mul_add, hRR] at hmul
       linarith)
@@ -139,7 +119,7 @@ theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : 
       · obtain ⟨γ, hγ, hclose⟩ := hr₀ x ((le_max_left _ _).trans hfar)
         have hyK : γ ⟨dist q x, dist_nonneg⟩ ∈ K := by
           refine ⟨mem_rayUnion hγ _, ?_⟩
-          have hγx := dist_of_ray hγ (⟨dist q x, dist_nonneg⟩ : ℝ≥0)
+          have hγx := Comparison.dist_of_ray hγ (⟨dist q x, dist_nonneg⟩ : ℝ≥0)
           rw [mem_closedBall, dist_comm, hγx]
           exact hxq
         refine (@infDist_le_dist_of_mem Y (mY.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace
@@ -161,12 +141,9 @@ theorem exists_kleinerLottApprox_rayCone (hcomp : fourPointComparison 0 (univ : 
   rw [hΦz₀] at f
   exact ⟨f⟩
 
-/-- (F), the LC21 producer: a proper space with segments and nonnegative four-point comparison has
-a proper AC82 cone at infinity, fixed before `ε`, with Kleiner–Lott `ε`-maps from every blow-down
-`(R⁻¹ Y, q)`, `R ≥ R₀(ε)`. -/
 theorem exists_cone_at_infinity_of_fourPointComparison_zero
     {Y : Type u} [mY : MetricSpace Y] [ProperSpace Y]
-    (hcomp : fourPointComparison 0 (univ : Set Y))
+    (hcomp : Comparison.fourPointComparison 0 (univ : Set Y))
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y, Continuous f ∧
       f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
       ∀ s t, dist (f s) (f t) = dist a b * dist s t)
@@ -174,11 +151,11 @@ theorem exists_cone_at_infinity_of_fourPointComparison_zero
     ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (@RadialConeData C mC o) ∧
       @ProperSpace C mC.toPseudoMetricSpace ∧
       ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
-        Nonempty (@KleinerLottApprox Y C (mY.rescale R⁻¹ (inv_pos.mpr hR)) mC q o ε) := by
+        Nonempty (@KleinerLottApproximation.KleinerLottApprox Y C (mY.rescale R⁻¹ (inv_pos.mpr hR)) mC q o ε) := by
   by_cases hb : Bornology.IsBounded (univ : Set Y)
   · exact ⟨PUnit, inferInstance, PUnit.unit, ⟨RadialConeData.punit⟩, inferInstance,
       fun ε hε hε1 => exists_kleinerLottApprox_rescale_point_of_isBounded q hb hε hε1⟩
-  · obtain ⟨r₀, hr₀⟩ := exists_ray_near hcomp hsegments q (η := 1) one_pos
+  · obtain ⟨r₀, hr₀⟩ := Comparison.exists_ray_near hcomp hsegments q (η := 1) one_pos
     obtain ⟨x, hx⟩ : ∃ x : Y, r₀ ≤ dist q x := by
       by_contra h
       push Not at h
@@ -190,4 +167,4 @@ theorem exists_cone_at_infinity_of_fourPointComparison_zero
       properSpace_rayCone hcomp q,
       fun ε hε hε1 => exists_kleinerLottApprox_rayCone hcomp hsegments hγ₀ hε hε1⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

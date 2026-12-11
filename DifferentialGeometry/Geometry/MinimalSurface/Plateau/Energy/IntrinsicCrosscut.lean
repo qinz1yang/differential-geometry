@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
-import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Analysis.Complex.CircleArc
+public import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
+
+@[expose] public section
 
 section
 
@@ -179,7 +180,7 @@ private theorem integral_normalized_arc_speed_sq_le
     intro t ht
     dsimp only [l, k]
     constructor <;> nlinarith [ht.1, ht.2]
-  have hql : Measure.QuasiMeasurePreserving l volume volume := by
+  have hql : MeasureTheory.QuasiMeasurePreserving l volume volume := by
     simpa only [l, smul_eq_mul, Function.comp_def] using
       ((measurePreserving_add_left (volume : Measure ℝ) a).quasiMeasurePreserving.comp
         (Measure.quasiMeasurePreserving_smul volume hk.ne'))

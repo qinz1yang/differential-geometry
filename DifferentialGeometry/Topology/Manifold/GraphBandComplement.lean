@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.GraphBandComplement
-import DifferentialGeometry.Topology.Manifold.GraphBand
+module
+
+public import DifferentialGeometry.Topology.GraphBand.GraphBandComplement
+public import DifferentialGeometry.Topology.Manifold.GraphBand
+
+public section
 
 set_option autoImplicit false
 open Set
@@ -43,7 +47,7 @@ theorem exists_graphBand_partialDiffeomorph_inter_closed_of_frontier_eq
   have hset : {z : X × ℝ | z.2 ∈ uIcc (a z.1) (b z.1)} =
       {z : X × ℝ | a z.1 ≤ z.2 ∧ z.2 ≤ b z.1} := by
     ext z
-    rw [mem_ofPred_eq, mem_ofPred_eq, uIcc_of_le (hab z.1).le, mem_Icc]
+    rw [mem_ofPred_eq, uIcc_of_le (hab z.1).le, mem_Icc, mem_ofPred_eq]
   have hinter := (graphBand_image_inter_closed_of_frontier_eq T.toOpenPartialHomeomorph
     a b ha.continuous hb.continuous hab hsource hW hfront hout).2
   refine ⟨A, hA, hformula, ?_, ?_, hcompact, hfrontA.trans hfront.symm, ?_⟩

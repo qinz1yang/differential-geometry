@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundTwoSphere
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveRoundness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundTwoSphere
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveRoundness
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,12 +13,13 @@ noncomputable section
 
 open Bundle Manifold Metric MeasureTheory
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -38,7 +41,7 @@ private theorem normalizedGradientRicciSoliton_potential_eq_one_of_compact_of_fi
         (1 / 2 : Real) * (g.inner x v v * g.inner x w w -
           g.inner x v w * g.inner x v w)) :
     ∀ x : M, f x = 1 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let _ : NeZero (Module.finrank Real E) := ⟨by omega⟩
   have hscalar : ∀ x : M,
       metricScalarAt (I := I) (M := M) g x = 1 := by
@@ -80,7 +83,7 @@ private theorem normalizedGradientRicciSoliton_potential_eq_one_of_compact_of_fi
         simp only [hlap x, mul_zero]] at hgreen
     simpa using hgreen
   have henergyIntegrable : Integrable (normGradSqFun (I := I) g f) mu :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g (normGradSqFun_continuous (I := I) g f.contMDiff)
         (HasCompactSupport.of_compactSpace _)
   have hae : normGradSqFun (I := I) g f =ᵐ[mu] 0 :=

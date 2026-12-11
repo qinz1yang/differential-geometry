@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BallBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BallBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Equation
+
+public section
 
 set_option autoImplicit false
 
@@ -7,22 +12,19 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.SeqBallNormalChartData
 
-open DifferentialGeometry.Geometry.Curvature
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold NNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Integral.DivergenceTheorem
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
+open scoped ContDiff _root_.Manifold NNReal _root_.Topology
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -30,14 +32,14 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-namespace SeqBallNormalChartData
+
 
 omit [CompleteSpace E] in
 theorem halfCage_ctrl
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {ρ : Real} {y pt : (X.obj k).M} :
@@ -66,7 +68,7 @@ theorem halfCage_ctrl
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     0 < ρ →
     ρ ≤ (d.chart k x).radius →
     max (riemannianEDist I x y) (riemannianEDist I x pt) <
@@ -99,7 +101,7 @@ theorem halfCage_ctrl
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   intro hρ hρChart hpairs
   have hy : riemannianEDist I x y < ENNReal.ofReal (ρ / 2) :=
     (le_max_left _ _).trans_lt hpairs
@@ -140,18 +142,18 @@ theorem halfCage_ctrl
 
 omit [CompleteSpace E] in
 theorem halfSqDist_contMDiffOn
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (mb :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -186,7 +188,7 @@ theorem halfSqDist_contMDiffOn
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     mb.radius = (d.chart k x).radius / 4 →
@@ -222,7 +224,7 @@ theorem halfSqDist_contMDiffOn
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro hmb hρ hρq hρInner
@@ -233,7 +235,7 @@ theorem halfSqDist_contMDiffOn
     have h4 : (d.chart k x).radius / 4 ≤ (d.chart k x).radius := by
       linarith [(d.chart k x).radius_pos]
     exact hρInner.trans h4
-  apply IsNormalDiag.halfSqDist_contMDiffOn_of_normalDiagFence (I := I) (X.obj k)
+  apply NormalCoordinates.Phase.IsNormalDiag.halfSqDist_contMDiffOn_of_normalDiagFence (I := I) (X.obj k)
     hcomplete hconn x mb hq he hf
     hρ hρq
   · exact hρm
@@ -242,18 +244,18 @@ theorem halfSqDist_contMDiffOn
 
 omit [CompleteSpace E] in
 theorem grad_half
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (mb :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -288,7 +290,7 @@ theorem grad_half
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     mb.radius = (d.chart k x).radius / 4 →
@@ -297,8 +299,8 @@ theorem grad_half
     ρ ≤ (d.chart k x).radius / 4 →
     max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2) →
-    let B := IsNormalDiag.toBranch (I := I) (X.obj k)
-      hcomplete hconn x hq he
+    let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj k)
+      hcomplete x hq he
     gradientFun (I := I) (X.obj k).metric
       (CenterOfMass.halfSqDist pt) y =
         -(show TangentSpace I y from (B.inv (y, pt)).snd) := by
@@ -327,7 +329,7 @@ theorem grad_half
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro hmb hρ hρq hρInner hpairs
@@ -344,13 +346,13 @@ theorem grad_half
   have hSopen : IsOpen S := by
     dsimp only [S]
     exact isOpen_lt
-      ((continuous_riemannianEDist (I := I) (X.obj k).metric x).max
+      ((Distance.continuous_riemannianEDist (I := I) (X.obj k).metric x).max
         continuous_const) continuous_const
   have hyS : y ∈ S := by
     change max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2)
     exact hpairs
-  apply IsNormalDiag.grad_half_ctrl (I := I) (X.obj k)
+  apply NormalCoordinates.Phase.IsNormalDiag.grad_half_ctrl (I := I) (X.obj k)
     hcomplete hconn x mb hq he hf
     hρ hρq
   · exact hρm
@@ -361,18 +363,18 @@ theorem grad_half
 
 omit [CompleteSpace E] in
 theorem hess_half
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (mb :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -407,7 +409,7 @@ theorem hess_half
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     ∀ v w : TangentSpace I y,
@@ -417,12 +419,12 @@ theorem hess_half
     ρ ≤ (d.chart k x).radius / 4 →
     max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2) →
-    let B := IsNormalDiag.toBranch (I := I) (X.obj k)
-      hcomplete hconn x hq he
+    let B := NormalCoordinates.Phase.IsNormalDiag.toBranch (I := I) (X.obj k)
+      hcomplete x hq he
     hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist pt) y v w =
       (X.obj k).metric.inner y
-        ((LeviCivita (I := I) (X.obj k).metric).toFun
+        ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
           (fun z =>
             -(show TangentSpace I z from (B.inv (z, pt)).snd))
           y v) w := by
@@ -451,7 +453,7 @@ theorem hess_half
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro v w hmb hρ hρq hρInner hpairs
@@ -468,13 +470,13 @@ theorem hess_half
   have hSopen : IsOpen S := by
     dsimp only [S]
     exact isOpen_lt
-      ((continuous_riemannianEDist (I := I) (X.obj k).metric x).max
+      ((Distance.continuous_riemannianEDist (I := I) (X.obj k).metric x).max
         continuous_const) continuous_const
   have hyS : y ∈ S := by
     change max (riemannianEDist I x y) (riemannianEDist I x pt) <
       ENNReal.ofReal (ρ / 2)
     exact hpairs
-  apply IsNormalDiag.hess_half_ctrl (I := I) (X.obj k)
+  apply NormalCoordinates.Phase.IsNormalDiag.hess_half_ctrl (I := I) (X.obj k)
     hcomplete hconn x mb hq he hf v w
     hρ hρq
   · exact hρm
@@ -483,19 +485,20 @@ theorem hess_half
   · intro z hz
     exact d.halfCage_ctrl k hcomplete hconn x hρ hρChart hz
 
+omit [CompleteSpace E] in
 theorem inv_cov
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     {z xi : E} (hw : (z, xi) ∈ e.target) (v : E) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -523,11 +526,11 @@ theorem inv_cov
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     z ∈ Metric.ball (0 : E) ((d.chart k x).radius / 4) →
     let c := d.chart k x
-    let B := IsNormalDiag.toBranch
-      (I := I) (X.obj k) hcomplete hconn x hq he
+    let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+      (I := I) (X.obj k) hcomplete x hq he
     mfderiv 𝓘(Real, E) I c.hom z
         (((DifferentialGeometry.Geometry.Curvature.metricCov (I := 𝓘(Real, E)) (M := E)
           (c.totalMetric (X.obj k).metric)).toFun
@@ -565,11 +568,11 @@ theorem inv_cov
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   dsimp only
   let c := d.chart k x
-  let B := IsNormalDiag.toBranch
-    (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+    (I := I) (X.obj k) hcomplete x hq he
   let pt : (X.obj k).M := c.hom xi
   let y0 : (X.obj k).M := c.hom z
   let Vloc : E → E := fun u => (e.symm (u, xi)).2
@@ -587,10 +590,10 @@ theorem inv_cov
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) (X.obj k) x (e a) (c := c) =
+      NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (e a) (c := c) =
         diagExp (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k))
-          (normalTangent (I := I) (X.obj k) x a (c := c)) at heData
+          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k))
+          (NormalCoordinates.Phase.normalTangent (I := I) (X.obj k) x a (c := c)) at heData
   have hpair : ContDiffOn Real ∞ (fun u : E => (u, xi)) Umod :=
     (contDiff_id.prodMk contDiff_const).contDiffOn
   have hsymm : ContDiffOn Real ∞
@@ -615,10 +618,10 @@ theorem inv_cov
   have hSopen : IsOpen S := by
     change IsOpen ((fun y : (X.obj k).M => (y, pt)) ⁻¹' B.hom.target)
     exact B.hom.open_target.preimage (continuous_id.prodMk continuous_const)
-  have htransport := IsNormalDiag.branch_coordinate_transport
+  have htransport := NormalCoordinates.Phase.IsNormalDiag.branch_coordinate_transport
     (I := I) (X.obj k) hcomplete hconn x hq he hf
   have hpairDom :
-      normalPair (I := I) (X.obj k) x (z, xi) (c := c) ∈ B.dom := by
+      NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (z, xi) (c := c) ∈ B.dom := by
     rw [← htransport.2.1]
     exact ⟨(z, xi), hw, c.pairHome_apply (z, xi)⟩
   have hyS : y0 ∈ S := by
@@ -651,17 +654,17 @@ theorem inv_cov
       hUopen.mem_nhds hzU] with u huZ huV huU
     rw [huZ, huV]
     have hInv := htransport.2.2 (u, xi) huU
-    have hfst := IsNormalDiag.symm_fst_eq
+    have hfst := NormalCoordinates.Phase.IsNormalDiag.symm_fst_eq
       (I := I) (X.obj k) hcomplete hconn x he hf huU
     have hInv' :
-        B.inv (normalPair (I := I) (X.obj k) x (u, xi) (c := c)) =
-          normalTangent (I := I) (X.obj k) x
+        B.inv (NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (u, xi) (c := c)) =
+          NormalCoordinates.Phase.normalTangent (I := I) (X.obj k) x
             (u, (e.symm (u, xi)).2) (c := c) := by
       rw [hInv]
       congr 1
       exact Prod.ext hfst rfl
     change
-      (B.inv (normalPair (I := I) (X.obj k) x (u, xi) (c := c))).snd =
+      (B.inv (NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (u, xi) (c := c))).snd =
         mfderiv 𝓘(Real, E) I c.hom u (Vloc u)
     rw [hInv']
     rfl
@@ -691,19 +694,20 @@ theorem inv_cov
   rw [hsrc, htgt] at hmap
   simpa only [c, B, Vloc, VTan, Zloc, y0, pt, zInner] using hmap
 
+omit [CompleteSpace E] in
 theorem hess_coord
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (mb :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -738,7 +742,7 @@ theorem hess_coord
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     let c := d.chart k x
@@ -785,7 +789,7 @@ theorem hess_coord
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
@@ -798,8 +802,8 @@ theorem hess_coord
       linarith [(d.chart k x).radius_pos]
     exact hρInner.trans h4
   let c := d.chart k x
-  let B := IsNormalDiag.toBranch
-    (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+    (I := I) (X.obj k) hcomplete x hq he
   let pt : (X.obj k).M := c.hom xi
   let y0 : (X.obj k).M := c.hom z
   let dHom := mfderiv 𝓘(Real, E) I c.hom z
@@ -811,7 +815,7 @@ theorem hess_coord
   have hSopen : IsOpen S := by
     dsimp only [S]
     exact isOpen_lt
-      ((continuous_riemannianEDist (I := I) (X.obj k).metric x).max
+      ((Distance.continuous_riemannianEDist (I := I) (X.obj k).metric x).max
         continuous_const) continuous_const
   have hyS : y0 ∈ S := by
     change max (riemannianEDist I x y0) (riemannianEDist I x pt) <
@@ -826,7 +830,7 @@ theorem hess_coord
           ENNReal.ofReal (ρ / 2) at hy
         exact hy)
     exact
-      (IsNormalDiag.inv_is_min_ctrl (I := I) (X.obj k)
+      (NormalCoordinates.Phase.IsNormalDiag.inv_is_min_ctrl (I := I) (X.obj k)
         hcomplete hconn x mb hq he hf
         hρ hρq hρm
         hctrl.1 hctrl.2.1 hctrl.2.2).choose_spec.1
@@ -834,12 +838,12 @@ theorem hess_coord
     ((B.inv_vector_contMDiffOn_at_fixed_target hdom).contMDiffAt
       (hSopen.mem_nhds hyS)).mdifferentiableAt (by simp)
   have hneg :
-      (LeviCivita (I := I) (X.obj k).metric).toFun
+      (leviCivitaConnection (I := I) (X.obj k).metric).toFun
           (fun y => -Z y) y0 (dHom v) =
-        -(LeviCivita (I := I) (X.obj k).metric).toFun
+        -(leviCivitaConnection (I := I) (X.obj k).metric).toFun
           Z y0 (dHom v) := by
     have hsmul :=
-      (LeviCivita (I := I) (X.obj k).metric).isCovariantDerivativeOnUniv.smul_const
+      (leviCivitaConnection (I := I) (X.obj k).metric).isCovariantDerivativeOnUniv.smul_const
         (-1 : Real) hZat
     have happ := congrArg (fun A => A (dHom v)) hsmul
     have hfun : (fun y => -Z y) = -Z := by
@@ -852,25 +856,25 @@ theorem hess_coord
     (by simpa only [y0, pt] using hpairs)
   have hcov := d.inv_cov k hcomplete hconn x hq he hf hw v hzInner
   have hcov' :
-      (LeviCivita (I := I) (X.obj k).metric).toFun Z y0 (dHom v) =
+      (leviCivitaConnection (I := I) (X.obj k).metric).toFun Z y0 (dHom v) =
         dHom (((DifferentialGeometry.Geometry.Curvature.metricCov
           (I := 𝓘(Real, E)) (M := E)
           (c.totalMetric (X.obj k).metric)).toFun
           (fun u : E => (e.symm (u, xi)).2) z) v) := by
-    simpa only [c, B, Z, y0, pt, dHom, LeviCivita,
+    simpa only [c, B, Z, y0, pt, dHom,
       DifferentialGeometry.Geometry.Curvature.metricCov] using hcov.symm
   calc
     hessFun (I := I) (X.obj k).metric
         (CenterOfMass.halfSqDist pt) y0 (dHom v) (dHom w) =
       (X.obj k).metric.inner y0
-        ((LeviCivita (I := I) (X.obj k).metric).toFun
+        ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
           (fun y => -Z y) y0 (dHom v)) (dHom w) := by
             simpa only [B, Z, y0, pt] using hhess
     _ = (X.obj k).metric.inner y0
-        (-(LeviCivita (I := I) (X.obj k).metric).toFun
+        (-(leviCivitaConnection (I := I) (X.obj k).metric).toFun
           Z y0 (dHom v)) (dHom w) := by rw [hneg]
     _ = -((X.obj k).metric.inner y0
-        ((LeviCivita (I := I) (X.obj k).metric).toFun
+        ((leviCivitaConnection (I := I) (X.obj k).metric).toFun
           Z y0 (dHom v)) (dHom w)) := by
             rw [ContinuousLinearMap.map_neg, neg_apply]
     _ = -((X.obj k).metric.inner y0
@@ -893,15 +897,15 @@ theorem hess_coord
                     (fun u : E => (e.symm (u, xi)).2) z) v) w).symm
 
 theorem cov_expand
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
     (mb :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -936,7 +940,7 @@ theorem cov_expand
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     ∀ hzInner : z ∈ Metric.ball (0 : E) ((d.chart k x).radius / 4),
     (hmb : mb.radius = (d.chart k x).radius / 4) →
     let c := d.chart k x
@@ -947,7 +951,7 @@ theorem cov_expand
         (c.totalMetric (X.obj k).metric)).toFun
         (fun u : E => (e.symm (u, xi)).2) z) v =
       fderiv Real (fun u : E => (e.symm (u, xi)).2) z v +
-        MetricKoszul.koszulVec
+        Geodesic.Equation.koszulVec
           (mb.equiv.coercive (X.obj k).metric hzMetric)
           (fderiv Real (c.metric (X.obj k).metric) z)
           v (e.symm (z, xi)).2 := by
@@ -978,7 +982,7 @@ theorem cov_expand
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let hzMetric : z ∈ Metric.ball (0 : E) mb.radius := by
     rw [hmb]
     exact hzInner
@@ -993,10 +997,10 @@ theorem cov_expand
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) (X.obj k) x (e a) (c := c) =
+      NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (e a) (c := c) =
         diagExp (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k))
-          (normalTangent (I := I) (X.obj k) x a (c := c)) at heData
+          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k))
+          (NormalCoordinates.Phase.normalTangent (I := I) (X.obj k) x a (c := c)) at heData
   have hInvAt : ContDiffAt Real ∞
       (e.symm : E × E → E × E) (z, xi) :=
     (heData.2.2.2.2.1 (z, xi) hw).contDiffAt
@@ -1015,19 +1019,45 @@ theorem cov_expand
   with_unfolding_all
     exact hcov
 
+private theorem hess_lower_real_estimate
+    {eta CB q r s a k : Real}
+    (heta : 0 ≤ eta) (hCB : 0 ≤ CB) (hq : 0 ≤ q)
+    (hquad : (1 / 2 : Real) * r ^ 2 ≤ s)
+    (hA : |a| ≤ 2 * (eta * r) * r)
+    (hK : |k| ≤ 2 * (3 * CB * r * q) * r) :
+    (1 - 4 * eta - 12 * CB * q) * s ≤ s - a - k := by
+  have hr2 : r ^ 2 ≤ 2 * s := by linarith only [hquad]
+  have hscaleA := mul_le_mul_of_nonneg_left hr2
+    (mul_nonneg (by norm_num : (0 : Real) ≤ 2) heta)
+  have hscaleK := mul_le_mul_of_nonneg_left hr2
+    (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 6) hCB) hq)
+  have ha : a ≤ 4 * eta * s := by
+    nlinarith only [le_abs_self a, hA, hscaleA]
+  have hk : k ≤ 12 * CB * q * s := by
+    nlinarith only [le_abs_self k, hK, hscaleK]
+  nlinarith only [ha, hk]
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+private theorem hess_lower_bilinear_decomp
+    (g : E →L[Real] E →L[Real] Real) (A : E →L[Real] E) (v K : E) :
+    -g (A v + K) v =
+      g v v - g ((A + ContinuousLinearMap.id Real E) v) v - g K v := by
+  simp only [map_add, add_apply, ContinuousLinearMap.id_apply]
+  ring
+
 theorem hess_lower
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -1066,7 +1096,7 @@ theorem hess_lower
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     let c := d.chart k x
@@ -1111,7 +1141,7 @@ theorem hess_lower
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
@@ -1122,7 +1152,7 @@ theorem hess_lower
   have hzMetric : z ∈ Metric.ball (0 : E) mb.radius := by
     rw [hmb]
     exact hzInner
-  let K : E := MetricKoszul.koszulVec
+  let K : E := Geodesic.Equation.koszulVec
     (mb.equiv.coercive
       (X.obj k).metric hzMetric)
     (fderiv Real (c.metric (X.obj k).metric) z)
@@ -1137,10 +1167,10 @@ theorem hess_lower
     Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
     ContDiffOn Real ∞ e.symm e.target ∧
     ∀ a ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) (X.obj k) x (e a) (c := c) =
+      NormalCoordinates.Phase.normalPair (I := I) (X.obj k) x (e a) (c := c) =
         diagExp (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k))
-          (normalTangent (I := I) (X.obj k) x a (c := c)) at heData
+          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k))
+          (NormalCoordinates.Phase.normalTangent (I := I) (X.obj k) x a (c := c)) at heData
   have hInvDiff : DifferentiableAt Real
       (e.symm : E × E → E × E) (z, xi) :=
     ((heData.2.2.2.2.1 (z, xi) hw).contDiffAt
@@ -1169,18 +1199,13 @@ theorem hess_lower
       mul_le_mul_of_nonneg_left hVnorm
         (mul_nonneg (mul_nonneg (by norm_num) hC0) (norm_nonneg v))
     have hstep2 : 3 * mb.C 1 * ‖v‖ ≤ 3 * CB * ‖v‖ :=
-      mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg v)
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hCB (by norm_num)) (norm_nonneg v)
     exact hstep.trans (mul_le_mul_of_nonneg_right hstep2 (NNReal.coe_nonneg q))
   have hquad := mb.equiv z hzMetric v
-  have hg0 : 0 ≤ g v v := by
-    dsimp only [g]
-    exact (mul_nonneg (by norm_num) (sq_nonneg ‖v‖)).trans hquad.1
-  have hvSq : ‖v‖ ^ 2 ≤ 2 * g v v := by
-    dsimp only [g]
-    nlinarith [hquad.1]
   have hAabs :
       |g ((A + ContinuousLinearMap.id Real E) v) v| ≤
-        4 * (eta : Real) * g v v := by
+        2 * ((eta : Real) * ‖v‖) * ‖v‖ := by
     calc
       |g ((A + ContinuousLinearMap.id Real E) v) v| ≤
           2 * ‖(A + ContinuousLinearMap.id Real E) v‖ * ‖v‖ := by
@@ -1188,46 +1213,18 @@ theorem hess_lower
             exact mb.equiv.abs_apply_le
               (X.obj k).metric hzMetric _ _
       _ ≤ 2 * ((eta : Real) * ‖v‖) * ‖v‖ := by
-        gcongr
-      _ ≤ 4 * (eta : Real) * g v v := by
-        have heta0 : 0 ≤ (eta : Real) := NNReal.coe_nonneg eta
-        nlinarith
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hAeval (by norm_num)) (norm_nonneg v)
   have hKabs :
-      |g K v| ≤ 12 * CB * (q : Real) * g v v := by
+      |g K v| ≤ 2 * (3 * CB * ‖v‖ * (q : Real)) * ‖v‖ := by
     calc
       |g K v| ≤ 2 * ‖K‖ * ‖v‖ := by
         dsimp only [g]
         exact mb.equiv.abs_apply_le
           (X.obj k).metric hzMetric _ _
       _ ≤ 2 * (3 * CB * ‖v‖ * (q : Real)) * ‖v‖ := by
-        gcongr
-      _ ≤ 12 * CB * (q : Real) * g v v := by
-        have hC0 : 0 ≤ CB := (mb.C_nonneg 1).trans hCB
-        have hq0 : 0 ≤ (q : Real) := NNReal.coe_nonneg q
-        calc
-          2 * (3 * CB * ‖v‖ * (q : Real)) * ‖v‖ =
-              6 * CB * (q : Real) * ‖v‖ ^ 2 := by ring
-          _ ≤ 6 * CB * (q : Real) * (2 * g v v) := by
-            gcongr
-          _ = 12 * CB * (q : Real) * g v v := by ring
-  have hdecomp :
-      -g (A v + K) v =
-        g v v - g ((A + ContinuousLinearMap.id Real E) v) v - g K v := by
-    have hAg : g (A v) v =
-        g ((A + ContinuousLinearMap.id Real E) v) v - g v v := by
-      have hsum :
-          (A + ContinuousLinearMap.id Real E) v = A v + v := by
-        simp only [add_apply,
-          ContinuousLinearMap.id_apply]
-      rw [hsum, map_add, add_apply]
-      ring
-    calc
-      -g (A v + K) v = -(g (A v) v + g K v) := by
-        rw [map_add, add_apply]
-      _ = -(g ((A + ContinuousLinearMap.id Real E) v) v -
-          g v v + g K v) := by rw [hAg]
-      _ = g v v - g ((A + ContinuousLinearMap.id Real E) v) v -
-          g K v := by ring
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hKnorm (by norm_num)) (norm_nonneg v)
   have hhess := d.hess_coord k hcomplete hconn x hq he hf mb hw v v
     hzInner hmb hρ hρq hρInner hpairs
   have hcov := d.cov_expand k hcomplete hconn x he mb hw v hzInner hmb
@@ -1237,27 +1234,23 @@ theorem hess_lower
           (dHom v) (dHom v) =
         -g (A v + K) v := by
     rw [hhess, hcov]
-  rw [hhess', hdecomp]
-  have hAupper : g ((A + ContinuousLinearMap.id Real E) v) v ≤
-      4 * (eta : Real) * g v v := (le_abs_self _).trans hAabs
-  have hKupper : g K v ≤
-      12 * CB * (q : Real) * g v v :=
-    (le_abs_self _).trans hKabs
-  nlinarith
+  rw [hhess', hess_lower_bilinear_decomp]
+  exact hess_lower_real_estimate (NNReal.coe_nonneg eta)
+    ((mb.C_nonneg 1).trans hCB) (NNReal.coe_nonneg q) hquad.1 hAabs hKabs
 
 theorem hess_sixth
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -1299,7 +1292,7 @@ theorem hess_sixth
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     let c := d.chart k x
@@ -1343,7 +1336,7 @@ theorem hess_sixth
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
@@ -1369,18 +1362,18 @@ theorem hess_sixth
   exact (mul_le_mul_of_nonneg_right hcoef hg0).trans hlower
 
 theorem hess_pos
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -1421,7 +1414,7 @@ theorem hess_pos
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     let c := d.chart k x
@@ -1462,7 +1455,7 @@ theorem hess_pos
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
@@ -1492,15 +1485,15 @@ theorem hess_pos
     rw [Metric.mem_ball, dist_zero_right]
     exact hyCtrl.2.1.trans_le hρm
   have hdom :
-      (y, pt) ∈ (IsNormalDiag.toBranch
-        (I := I) (X.obj k) hcomplete hconn x hq he).dom :=
-    (IsNormalDiag.inv_is_min_ctrl (I := I) (X.obj k)
+      (y, pt) ∈ (NormalCoordinates.Phase.IsNormalDiag.toBranch
+        (I := I) (X.obj k) hcomplete x hq he).dom :=
+    (NormalCoordinates.Phase.IsNormalDiag.inv_is_min_ctrl (I := I) (X.obj k)
       hcomplete hconn x mb hq he hf
       hρ hρq hρm
       hyCtrl.1 hyCtrl.2.1 hyCtrl.2.2).choose_spec.1
   have hw : (z, xi) ∈ e.target := by
     simpa only [z, xi, c] using
-      IsNormalDiag.target_of_inv_dom (I := I) (X.obj k)
+      NormalCoordinates.Phase.IsNormalDiag.target_of_inv_dom (I := I) (X.obj k)
         hcomplete hconn x hq he hyCtrl.1 hptCtrl.1 hdom
   have hzSource : z ∈ c.hom.source :=
     c.ball_subset (c.inner_subset hzInner)
@@ -1560,18 +1553,18 @@ theorem hess_pos
 
 omit [CompleteSpace E] in
 theorem center_of_mass_normal_coordinate_equation
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (mb :
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -1609,20 +1602,20 @@ theorem center_of_mass_normal_coordinate_equation
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
-    ∀ h : CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r,
+    ∀ h : CenterOfMass.CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r,
       (hmb : mb.radius = (d.chart k x).radius / 4) →
       0 < ρ →
       2 * ρ < (q : Real) →
       ρ ≤ (d.chart k x).radius / 4 →
-      let y := centerOfMass (I := I) (X.obj k).metric mu points join p r h
+      let y := CenterOfMass.centerOfMass (I := I) (X.obj k).metric mu points join p r h
       (∀ i, max (riemannianEDist I x y)
           (riemannianEDist I x (points i)) < ENNReal.ofReal (ρ / 2)) →
       let c := d.chart k x
-      let B := IsNormalDiag.toBranch
-        (I := I) (X.obj k) hcomplete hconn x hq he
+      let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+        (I := I) (X.obj k) hcomplete x hq he
       let z := c.inv y
       let xi : ι → E := fun i => c.inv (points i)
       y ∈ c.restrictBall.target ∧
@@ -1630,8 +1623,8 @@ theorem center_of_mass_normal_coordinate_equation
         (∀ i, xi i ∈ Metric.ball (0 : E) c.radius) ∧
         (∀ i, (z, xi i) ∈ e.target) ∧
         (∀ i, (c.hom z, c.hom (xi i)) ∈ B.chartCoordinateDomain c) ∧
-        chartCenterOfMassEquation (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k)) x c B z (mu, xi) = 0 := by
+        CenterOfMass.NormalCoordinates.chartCenterOfMassEquation (I := I) (X.obj k).metric
+          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x c B z (mu, xi) = 0 := by
   classical
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -1658,7 +1651,7 @@ theorem center_of_mass_normal_coordinate_equation
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro h hmb hρ hρq hρInner
@@ -1670,11 +1663,11 @@ theorem center_of_mass_normal_coordinate_equation
       linarith [(d.chart k x).radius_pos]
     exact hρInner.trans h4
   dsimp only
-  let y := centerOfMass (I := I) (X.obj k).metric mu points join p r h
+  let y := CenterOfMass.centerOfMass (I := I) (X.obj k).metric mu points join p r h
   intro hpairs
   let c := d.chart k x
-  let B := IsNormalDiag.toBranch
-    (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+    (I := I) (X.obj k) hcomplete x hq he
   let z := c.inv y
   let xi : ι → E := fun i => c.inv (points i)
   obtain ⟨i₀, _hi₀⟩ := h.μ_pos
@@ -1692,12 +1685,6 @@ theorem center_of_mass_normal_coordinate_equation
       simpa only [max_comm] using hpairs i
     simpa only [c] using
       d.halfCage_ctrl k hcomplete hconn x hρ hρChart hpairs'
-  have hzBall : z ∈ Metric.ball (0 : E) c.radius := by
-    rw [Metric.mem_ball, dist_zero_right]
-    exact hyCtrl.2.1.trans_le hρChart
-  have hxiBall (i : ι) : xi i ∈ Metric.ball (0 : E) c.radius := by
-    rw [Metric.mem_ball, dist_zero_right]
-    exact (hptCtrl i).2.1.trans_le hρChart
   have hdiff (i : ι) : MDifferentiableAt I 𝓘(Real, Real)
       (CenterOfMass.halfSqDist (points i)) y := by
     let S : Set (X.obj k).M :=
@@ -1706,7 +1693,7 @@ theorem center_of_mass_normal_coordinate_equation
     have hSopen : IsOpen S := by
       dsimp only [S]
       exact isOpen_lt
-        ((continuous_riemannianEDist (I := I) (X.obj k).metric x).max
+        ((Distance.continuous_riemannianEDist (I := I) (X.obj k).metric x).max
           continuous_const) continuous_const
     have hsmooth : ContMDiffOn I 𝓘(Real) ∞
         (CenterOfMass.halfSqDist (points i)) S := by
@@ -1729,20 +1716,20 @@ theorem center_of_mass_normal_coordinate_equation
   have hsum : ∑ i : ι, mu i •
       (show TangentSpace I y from (B.inv (y, points i)).snd) = 0 := by
     simpa only [y] using
-      centerOfMass.invB_equation (I := I) h
+      CenterOfMass.centerOfMass.invB_equation (I := I) h
         (fun i => show TangentSpace I y from (B.inv (y, points i)).snd)
         hdiff hgrad
   have hdom (i : ι) : (y, points i) ∈ B.dom := by
     have hctrl := d.halfCage_ctrl k hcomplete hconn x
       hρ hρChart (hpairs i)
     exact
-      (IsNormalDiag.inv_is_min_ctrl (I := I) (X.obj k)
+      (NormalCoordinates.Phase.IsNormalDiag.inv_is_min_ctrl (I := I) (X.obj k)
         hcomplete hconn x mb hq he hf
         hρ hρq hρm
         hctrl.1 hctrl.2.1 hctrl.2.2).choose_spec.1
   have htgt (i : ι) : (z, xi i) ∈ e.target := by
     simpa only [z, xi, c] using
-      IsNormalDiag.target_of_inv_dom (I := I) (X.obj k)
+      NormalCoordinates.Phase.IsNormalDiag.target_of_inv_dom (I := I) (X.obj k)
         hcomplete hconn x hq he hyCtrl.1 (hptCtrl i).1 (hdom i)
   have hyDecode : c.hom z = y := by
     with_unfolding_all
@@ -1770,27 +1757,25 @@ theorem center_of_mass_normal_coordinate_equation
         intro i _hi
         rw [hptDecode i]
       _ = 0 := hsum
-  have hzero :
-      chartCenterOfMassEquation (I := I) (X.obj k).metric
-        (normal_enorm (I := I) (X.obj k)) x c B z (mu, xi) = 0 :=
-    chartCenterOfMassEquation_zero_of_sum (I := I) (X.obj k).metric
-      (normal_enorm (I := I) (X.obj k)) x c B z mu xi
-      hzBall hreadDom hsum'
-  exact ⟨hyCtrl.1, hzBall, hxiBall, htgt, hreadDom, hzero⟩
+  obtain ⟨hyTarget, hzBall, hxiBall, hreadDom', hzero⟩ :=
+    CenterOfMass.NormalCoordinates.center_of_mass_normal_chart_equation (I := I) (X.obj k).metric
+      (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x c B mu points y hyCtrl.1
+      (fun i => (hptCtrl i).1) hreadDom (by simpa only [z, xi] using hsum')
+  exact ⟨hyTarget, hzBall, hxiBall, htgt, hreadDom', hzero⟩
 
 theorem center_of_mass_satisfies_normal_coordinate_equation
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : SeqBallNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     {eta : NNReal}
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
@@ -1834,25 +1819,25 @@ theorem center_of_mass_satisfies_normal_coordinate_equation
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
       HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
-    ∀ h : CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r,
+    ∀ h : CenterOfMass.CenterOfMassConditions (I := I) (X.obj k).metric mu points join p r,
       (hmb : mb.radius = (d.chart k x).radius / 4) →
       0 < ρ →
       2 * ρ < (q : Real) →
       ρ ≤ (d.chart k x).radius / 4 →
-      let y := centerOfMass (I := I) (X.obj k).metric mu points join p r h
+      let y := CenterOfMass.centerOfMass (I := I) (X.obj k).metric mu points join p r h
       (∀ i, max (riemannianEDist I x y)
           (riemannianEDist I x (points i)) < ENNReal.ofReal (ρ / 2)) →
       let c := d.chart k x
-      let B := IsNormalDiag.toBranch
-        (I := I) (X.obj k) hcomplete hconn x hq he
+      let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+        (I := I) (X.obj k) hcomplete x hq he
       let z := c.inv y
       let xi : ι → E := fun i => c.inv (points i)
       y ∈ c.restrictBall.target ∧
-        HasCenterOfMassChartSolution (I := I) (X.obj k).metric
-          (normal_enorm (I := I) (X.obj k)) x c B z (mu, xi) := by
+        CenterOfMass.NormalCoordinates.HasCenterOfMassChartSolution (I := I) (X.obj k).metric
+          (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)) x c B z (mu, xi) := by
   classical
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -1879,28 +1864,28 @@ theorem center_of_mass_satisfies_normal_coordinate_equation
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   intro h hmb hρ hρq hρInner
   dsimp only
-  let y := centerOfMass (I := I) (X.obj k).metric mu points join p r h
+  let y := CenterOfMass.centerOfMass (I := I) (X.obj k).metric mu points join p r h
   intro hpairs
   let c := d.chart k x
-  let B := IsNormalDiag.toBranch
-    (I := I) (X.obj k) hcomplete hconn x hq he
+  let B := NormalCoordinates.Phase.IsNormalDiag.toBranch
+    (I := I) (X.obj k) hcomplete x hq he
   let z := c.inv y
   let xi : ι → E := fun i => c.inv (points i)
   have hdata := d.center_of_mass_normal_coordinate_equation
     k hcomplete hconn x hq he hf mb
     mu points join p r h hmb hρ hρq hρInner hpairs
   rcases hdata with ⟨hy, hz, hxi, htgt, hdom, hzero⟩
-  have hsol := IsNormalDiag.chartCenterOfMassEquation_has_strict_solution (I := I) (X.obj k)
+  have hsol := NormalCoordinates.Phase.IsNormalDiag.chartCenterOfMassEquation_has_strict_solution (I := I) (X.obj k)
     hcomplete hconn x hq he hf happrox heta z mu xi
     htgt h.μ_nonneg hsum ⟨hz, hxi, hdom, hzero⟩
   exact ⟨hy, hz, hxi, hdom, hzero, hsol⟩
 
-end SeqBallNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.SeqBallNormalChartData

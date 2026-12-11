@@ -1,49 +1,38 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTransfer
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
 
-/-!
-# LC36 and the isotopy clauses of LC38 (noncompact alternative) and LC41
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
+public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedCoreTransfer
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
-* `radial_core_isotopy_of_transverse` (LC36, master207A:21573): a closed domain `D` with
-  `{η ≤ 1/8} ⊆ int D`, `D ⊆ {η < 3}` and a local defining function at each frontier point with
-  positive derivative along `X = ∇η / |∇η|²` is carried onto every `A_ρ`, `ρ ∈ [1/5, 2]`, by a
-  smooth ambient isotopy supported in one compact subset of `η⁻¹(1/8, 3)`. This is the instance
-  `Y = ∇η` of W3-F5b's common-field isotopy (LC47, `CommonFieldCore.lean`); the crossing count
-  and the smooth height are proved there.
-* `frontier_image_subset_image_frontier`: the frontier of `j(D)` is the image of the frontier of
-  `D` for a compact `D` inside the source of a partial diffeomorphism.
-* `transverse_core_isotopy` (LC41 full, and LC38's comparison for the noncompact alternative):
-  LC39-type metric bounds at `L = 10`, the LC30 radial function and the conormal closeness on the
-  frontier of a model core `D_N` give an ambient isotopy carrying `j(D_N)` onto every `A_ρ`.
--/
+public section
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.Comparison
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Topology.Morse
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-/-- LC36, binding form (PC setting, LC30 radial function, LC32 constants `a = 1/8`, `b = 3`). -/
 theorem radial_core_isotopy_of_transverse (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M} {η : M → ℝ} {ε : ℝ≥0} {e : ℝ}
     (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40) (hclose : ∀ x, |η x - dist p x| < e)
@@ -72,7 +61,7 @@ theorem radial_core_isotopy_of_transverse (g : SmoothRiemannianMetric I M)
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist p x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   have hK : IsCompact (η ⁻¹' Icc (1 / 8 : ℝ) 3) :=
     isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
@@ -109,30 +98,6 @@ theorem radial_core_isotopy_of_transverse (g : SmoothRiemannianMetric I M)
     (⟨by linarith [hρ.1], by linarith [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3) hK hKW
     (gradientFun (I := I) g η) hY hpos hD hAD hDb hdef'
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-/-- The frontier of the image of a compact set inside the source of a partial diffeomorphism is
-the image of its frontier. -/
-theorem frontier_image_subset_image_frontier {N : Type*} [TopologicalSpace N]
-    [ChartedSpace H N] (j : PartialDiffeomorph I I N M ∞) {DN : Set N} (hDNc : IsCompact DN)
-    (hDNs : DN ⊆ j.source) : frontier ((j : N → M) '' DN) ⊆ (j : N → M) '' frontier DN := by
-  intro q hq
-  have hcont : ContinuousOn (j : N → M) j.source := j.contMDiffOn_toFun.continuousOn
-  have hcl : IsClosed ((j : N → M) '' DN) :=
-    (hDNc.image_of_continuousOn (hcont.mono hDNs)).isClosed
-  obtain ⟨x, hx, rfl⟩ := hcl.frontier_subset hq
-  refine ⟨x, ⟨subset_closure hx, fun hxi => hq.2 ?_⟩, rfl⟩
-  have hopen : IsOpen ((j : N → M) '' interior DN) :=
-    j.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_interior
-      (interior_subset.trans hDNs)
-  exact interior_maximal (image_mono interior_subset) hopen ⟨x, hxi, rfl⟩
-
-/-- LC41 (full) and LC38's sublevel comparison for the noncompact alternative: finite comparison
-data at scale `L = 10` with `0 ≤ λ < 1/10`, the LC30 radial function, and conormal closeness on
-the frontier of a closed model core `D_N` with `B̄(n, 1/2) ⊆ int D_N`, `D_N ⊆ B(n, 2)` give an
-ambient isotopy carrying `j(D_N)` onto every `A_ρ`, `ρ ∈ [1/5, 2]`. -/
 theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
     [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -184,11 +149,11 @@ theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H
     change riemannianEDistOf gN n z ≤ _
     exact h.le.trans (ENNReal.ofReal_le_ofReal (by norm_num))
   have hDNcpt : IsCompact DN := hcpt.of_isClosed_subset hDNc hDN10
-  obtain ⟨hAD, hDb, -⟩ := transverse_core_enclosure gN g hEnorm j n hlam0 hlam1 hcpt hsrc
+  obtain ⟨hAD, hDb, -⟩ := Metric.Comparison.transverse_core_enclosure gN g hEnorm j n hlam0 hlam1 hcpt hsrc
     hlower hupper he hclose hDNc hin hout
   have hηd : ∀ x ∈ frontier DN, MDifferentiableAt I 𝓘(ℝ, ℝ) η (j x) := by
     intro x hx
-    obtain ⟨-, -, hfr⟩ := transverse_core_enclosure gN g hEnorm j n hlam0 hlam1 hcpt hsrc
+    obtain ⟨-, -, hfr⟩ := Metric.Comparison.transverse_core_enclosure gN g hEnorm j n hlam0 hlam1 hcpt hsrc
       hlower hupper he hclose hDNc hin hout
     have h := hfr x hx
     have hW' : j x ∈ W := hCW (j x) (by linarith [h.1]) (by linarith [h.2])
@@ -199,8 +164,10 @@ theorem transverse_core_isotopy {N : Type*} [TopologicalSpace N] [ChartedSpace H
   apply radial_core_isotopy_of_transverse g hEnorm hε1 he hclose hlip hW hCW hηW hgrad hjcl hAD
     hDb _ hρ
   intro q hq
-  obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier j hDNcpt (hDN10.trans hsrc) hq
-  obtain ⟨U', hU', hxU', hsm, hset, hpos⟩ := transverse_core_outward gN g j (hDN10.trans hsrc)
+  obtain ⟨x, hx, rfl⟩ := ((DifferentialGeometry.Topology.OpenPartialHomeomorph.frontier_image_eq_image_frontier
+    j.toOpenPartialHomeomorph hDNcpt (hDN10.trans hsrc)).subset.trans
+    (image_mono inter_subset_left)) hq
+  obtain ⟨U', hU', hxU', hsm, hset, hpos⟩ := DifferentialGeometry.Geometry.Metric.Comparison.transverse_core_outward gN g j (hDN10.trans hsrc)
     (hsrc (hDN10 (hDNc.frontier_subset hx))) hU (hfrU hx) hv hdefN (hηd x hx) hδ hδ1
     (hlowδ x hx) (hupδ x hx) hmpos (hmv x hx) (herror x hx) hbudget
   refine ⟨U', hU', hxU', _, hsm, hset, ?_⟩

@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+public section
 
 noncomputable section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry
+namespace DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem Diffeomorph.pullbackMetric_euclidean_translation
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem pullbackMetric_euclidean_translation
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] (c : E) :
     Diffeomorph.pullbackMetric (euclideanMetric (E := E))
@@ -30,23 +34,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-theorem Diffeomorph.pullbackMetricCross_prod_real_translation
+theorem pullbackMetricCross_prod_real_translation
     (g : SmoothRiemannianMetric I M) (c : ℝ) :
-    Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ)))
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ)))
       ((Diffeomorph.refl I M ∞).prodCongr (Topology.translateDiffeomorph c)) =
         g.prod (euclideanMetric (E := ℝ)) := by
   rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
     Diffeomorph.pullbackMetric_prodCongr, Diffeomorph.pullbackMetric_refl,
     Diffeomorph.pullbackMetric_euclidean_translation]
 
-theorem Diffeomorph.pullbackMetricCross_prod_real_reflection
+theorem pullbackMetricCross_prod_real_reflection
     (g : SmoothRiemannianMetric I M) :
-    Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ)))
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.prod (euclideanMetric (E := ℝ)))
       ((Diffeomorph.refl I M ∞).prodCongr
         (LinearIsometryEquiv.neg ℝ : ℝ ≃ₗᵢ[ℝ] ℝ).toContinuousLinearEquiv.toDiffeomorph) =
       g.prod (euclideanMetric (E := ℝ)) := by
   rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric,
     Diffeomorph.pullbackMetric_prodCongr, Diffeomorph.pullbackMetric_refl,
-    LinearIsometryEquiv.pullbackMetric_euclidean]
+    DifferentialGeometry.Geometry.Metric.Pullback.pullbackMetric_euclidean]
 
-end DifferentialGeometry
+end DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph

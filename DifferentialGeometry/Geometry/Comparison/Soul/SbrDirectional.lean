@@ -1,7 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,11 +21,10 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -21,8 +32,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
@@ -55,14 +66,13 @@ theorem tendsto_intrinsicRightDerivative
     (𝓝[>] 0) (𝓝 (intrinsicRightDerivative g hEnorm F p v)) at h
   simpa only [slope_def_field, intrinsicGeodesic_zero, sub_zero] using h
 
-
 @[simp] theorem intrinsicRightDerivative_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (F : M → ℝ) (p : M) :
     intrinsicRightDerivative g hEnorm F p 0 = 0 := by
   have hconstant (t : ℝ) : intrinsicGeodesic g hEnorm p 0 t = p := by
     rw [← intrinsicGeodesic_smul, smul_zero, ← expMapIntrinsic_def,
-      expMapIntrinsic_zero]
+      Exponential.expMapIntrinsic_zero]
   simp [intrinsicRightDerivative, hconstant]
 
 theorem intrinsicRightDerivative_smul
@@ -112,7 +122,6 @@ theorem isLUB_intrinsicRightDerivative
     filter_upwards [self_mem_nhdsWithin] with t ht
     exact ha (mem_image_of_mem _ ht)
 
-
 theorem intrinsicRightDerivative_eq_sSup
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     (F : M → ℝ) (p : M) (v : TangentSpace I p)
@@ -132,7 +141,7 @@ theorem abs_intrinsicRightDerivative_le
   apply le_of_tendsto (tendsto_intrinsicRightDerivative g hEnorm F p v hconc).abs
   filter_upwards [self_mem_nhdsWithin] with t ht
   have htpos : 0 < t := ht
-  have hdist := intrinsicGeodesic_riemannianEDist_le g hEnorm p v ht.le
+  have hdist := Exponential.intrinsicGeodesic_riemannianEDist_le g hEnorm p v ht.le
   have hd := ENNReal.toReal_mono ENNReal.ofReal_ne_top hdist
   rw [← IsRiemannianManifold.out (I := I), edist_dist,
     ENNReal.toReal_ofReal dist_nonneg,
@@ -171,7 +180,7 @@ theorem continuous_intrinsicGeodesic_fixed_time
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (t : ℝ) :
     Continuous (fun z : TangentBundle I M =>
       intrinsicGeodesic g hEnorm z.proj z.snd t) := by
-  have h := (intrinsicExp_smooth g hEnorm).continuous.comp
+  have h := (Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).continuous.comp
     (continuous_scale_tangent (I := I) (M := M) t)
   simpa only [Function.comp_def, expMapIntrinsic_def, intrinsicGeodesic_smul] using h
 
@@ -198,4 +207,4 @@ theorem lowerSemicontinuous_intrinsicRightDerivative
   exact hw.trans_le (slope_le_intrinsicRightDerivative g hEnorm F w.proj w.snd
     (hconc w.proj w.snd) ht)
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Ehresmann.SphereProductData
-import DifferentialGeometry.Topology.Ehresmann.SphereTube
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryLevelTransport
+public import DifferentialGeometry.Topology.Ehresmann.SphereBoundaryDegree
+public import DifferentialGeometry.Topology.Ehresmann.SphereProductData
+
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -7,9 +12,9 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 section Conclusion
 
@@ -66,8 +71,8 @@ theorem sphereAnnulusWithBoundaryMatching_of_product
     change η₀ (η₀.symm (P.symm (η₁ p))) = _
     exact η₀.apply_symm_apply _
   have hheight (p : SphereTwo × unitInterval) : u (Ψ p) = (p.2 : ℝ) := by
-    rw [unitCylinderDiffeomorphOfProduct_apply, hh, affineIntervalDiffeomorph_apply]
-    simp
+    rw [unitCylinderDiffeomorphOfProduct_apply, hh]
+    exact (iccHomeoI_symm_apply_coe 0 1 _ p.2).trans (by ring)
   have hlow (p : SphereTwo) : ι (Ψ (p, 0)) = e₀ p := by
     exact (congrArg ι ((unitCylinderDiffeomorphOfProduct_lower 0 1 η₀ Θ p).trans
       (hl (η₀ p)))).trans (hη₀ p)

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +18,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H}
 
-private abbrev positiveProduct : Opens (M × ℝ) := ⟨univ ×ˢ Ioi (0 : ℝ),isOpen_univ.prod isOpen_Ioi⟩
+abbrev positiveProduct : Opens (M × ℝ) := ⟨univ ×ˢ Ioi (0 : ℝ),isOpen_univ.prod isOpen_Ioi⟩
 
 variable (F : (M × ℝ) ≃ₘ⟮I.prod 𝓘(ℝ), I.prod 𝓘(ℝ)⟯ (M × ℝ))
   (hfix : ∀ p : (M × ℝ), p.2 ≤ 0 → F p = p)
@@ -36,15 +40,18 @@ theorem halfCylinder_image_nonneg_iff (p : (M × ℝ)) : 0 ≤ (F p).2 ↔ 0 ≤
 
 include hfix in
 theorem halfCylinder_image_pos_iff (p : (M × ℝ)) : 0 < (F p).2 ↔ 0 < p.2 := by
-  have hiff : (F p).2 ≤ 0 ↔ p.2 ≤ 0 := by
+  have hzero' : (F p).2 = 0 ↔ p.2 = 0 := by
     constructor
-    · intro hp
-      have heq : F p = p := F.injective (hfix (F p) hp)
-      exact heq ▸ hp
-    · intro hp
-      rw [hfix p hp]
-      exact hp
-  exact not_le.symm.trans (hiff.not.trans not_le)
+    · intro h
+      have heq : F p = p := F.injective (hfix (F p) (le_of_eq h))
+      exact (congrArg Prod.snd heq.symm).trans h
+    · intro h
+      exact (congrArg Prod.snd (hfix p (le_of_eq h))).trans h
+  have hzero : 0 = (F p).2 ↔ 0 = p.2 := by
+    rw [eq_comm (a := 0) (b := (F p).2), eq_comm (a := 0) (b := p.2)]
+    exact hzero'
+  simp only [lt_iff_le_and_ne]
+  exact and_congr (halfCylinder_image_nonneg_iff F hfix p) (not_congr hzero)
 
 def halfCylinderHomeomorph : {p : M × ℝ // 0 ≤ p.2} ≃ₜ {p : M × ℝ // 0 ≤ p.2} :=
   F.toHomeomorph.subtype (fun p => (halfCylinder_image_nonneg_iff F hfix p).symm)
@@ -64,7 +71,6 @@ theorem range_comp_halfCylinder
     {X : Type*} (f : {p : M × ℝ // 0 ≤ p.2} → X) :
     range (f ∘ halfCylinderHomeomorph F hfix) = range f :=
   (halfCylinderHomeomorph F hfix).surjective.range_comp f
-
 
 theorem exists_axial_bound_of_compact_support
     (K : Set (M × ℝ)) (hK : IsCompact K) (hF : EqOn F id Kᶜ) :

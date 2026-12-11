@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+
+public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision
 
 open Set _root_.Geometry
 
@@ -69,4 +73,4 @@ theorem barycentricSubdivisionIter_face_card_le_nat (K : SimplicialComplex ℝ E
       exact hx.elim
   | succ q => exact barycentricSubdivisionIter_face_card_le K hd N
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision

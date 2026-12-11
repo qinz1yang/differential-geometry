@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homeomorph.CylinderCap
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.CylinderCap
+
+public section
 
 open Set Metric
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Planar.PolygonGraphCharts
-import DifferentialGeometry.Topology.Diffeomorph.LevelTransport
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.LevelTransport
+public import DifferentialGeometry.Topology.Planar.PolygonGraphCharts
+
+public section
 
 open scoped ContDiff Manifold Topology
 

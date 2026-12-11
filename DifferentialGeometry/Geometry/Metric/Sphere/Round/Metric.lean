@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Construction.Existence
+
+@[expose] public section
 
 noncomputable section
 
@@ -70,7 +74,6 @@ private theorem dIncl_apply_section_contMDiff
           (mfderiv (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) x (Y x))) :=
   ((contMDiff_coe_sphere (n := n)).contMDiff_tangentMap (le_refl _)).comp hY
 
-
 noncomputable def roundMetric : SmoothRiemannianMetric (𝓡 n) (sphere (0 : E) 1) where
   inner x := roundInner (n := n) x
   symm x v w := roundInner_symm (n := n) x v w
@@ -125,10 +128,10 @@ noncomputable def roundMetric : SmoothRiemannianMetric (𝓡 n) (sphere (0 : E) 
       rw [h_eq]
       intro x
       have h_at := h_total x
-      rw [contMDiffAt_totalSpace] at h_at
+      rw [contMDiffAt_totalSpace_iff] at h_at
       exact h_at.2
     intro x
-    rw [contMDiffAt_section]
+    rw [contMDiffAt_section_iff]
     refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
     filter_upwards with y
     rfl
@@ -140,3 +143,13 @@ noncomputable def roundMetric : SmoothRiemannianMetric (𝓡 n) (sphere (0 : E) 
 
 end Geometry
 end DifferentialGeometry
+
+namespace Metric
+namespace sphere
+
+instance instNonemptySphereTwo :
+    Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin (2 + 1))) 1) :=
+  (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
+
+end sphere
+end Metric

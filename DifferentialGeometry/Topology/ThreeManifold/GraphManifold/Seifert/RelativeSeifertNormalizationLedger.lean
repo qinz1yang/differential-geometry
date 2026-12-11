@@ -1,37 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
+module
 
-/-!
-# The protected seam ledger of the relative normalisation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective
 
-Lane BR, tier R3 (design `handoffs/20261004-design-br-relative-normalisation.md` §1–3; review 20
-§2.2–2.4, §3.3). A protected seam is followed through the steps by exact equations, never by an
-isotopy. `CollarLedger κ σ σ'` says that the signed collar `σ'` of the new stage is related by
-`κ` to the old collar `σ` precomposed with a torus diffeomorphism `ψ` and a rescaling `s ↦ δ s`,
-`0 < δ ≤ 1`, at every point of `signedCollarSource`: `κ (σ (ψ t, δ s)) (σ' (t, s))`. For a surgery
-step `κ` is `coreTrack X c` (a core point with the old value whose core inclusion is the new value,
-the form of `CappedMixedRefinement.marked_collar`); for a move on the same manifold `κ` is `Eq`.
-Ledgers compose (`CollarLedger.trans`): relations compose, the diffeomorphisms compose and the
-scales multiply, so a finite sequence of per-step choices gives one exact composite equation (no
-minimum over future widths is ever taken).
-
-The invariant (Inc) of the design, π₁-injectivity of the protected seam tori at every basepoint,
-is transported along both kinds of steps: under a reparametrisation of the torus by a homeomorphism
-(`forall_injective_comp_homeomorph_iff`) and through a spherical cut-cap transition whose
-surgery region avoids the old torus, via X27's `cutCapPortInjective_iff`, when the new seam torus
-is the core image of the old one (`forall_injective_seamTorus_iff_of_coreTrack`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u v w
 
-namespace GC.Seifert.RelativeNormalization
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure CollarLedger {A : Type v} {B : Type w} (κ : A → B → Prop) (σ : Torus × ℝ → A)
     (σ' : Torus × ℝ → B) where
@@ -45,7 +27,7 @@ namespace CollarLedger
 
 variable {A : Type v} {B : Type w}
 
-def refl (σ : Torus × ℝ → A) : CollarLedger Eq σ σ where
+protected def refl (σ : Torus × ℝ → A) : CollarLedger Eq σ σ where
   reparam := Diffeomorph.refl torusModel Torus ∞
   scale := 1
   scale_pos := one_pos
@@ -71,7 +53,7 @@ theorem mem_signedCollarSource_scale {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
       _ < 1 := by rw [one_mul]; exact habs
   exact abs_lt.mp this
 
-def trans {C : Type*} {κ₁ : A → B → Prop} {κ₂ : B → C → Prop} {σ₀ : Torus × ℝ → A}
+protected def trans {C : Type*} {κ₁ : A → B → Prop} {κ₂ : B → C → Prop} {σ₀ : Torus × ℝ → A}
     {σ₁ : Torus × ℝ → B} {σ₂ : Torus × ℝ → C} (L₁ : CollarLedger κ₁ σ₀ σ₁)
     (L₂ : CollarLedger κ₂ σ₁ σ₂) : CollarLedger (Relation.Comp κ₁ κ₂) σ₀ σ₂ where
   reparam := L₂.reparam.trans L₁.reparam
@@ -102,29 +84,12 @@ def coreTrack (c : ConnectedComponents X.capped.Carrier) (y : M.Carrier)
 
 end Transition
 
-theorem forall_injective_comp_homeomorph_iff {Y : Type*} [TopologicalSpace Y] (f : C(Torus, Y))
-    (ψ : Torus ≃ₜ Torus) :
-    (∀ t₀, Injective (FundamentalGroup.map (f.comp (ψ : C(Torus, Torus))) t₀)) ↔
-      ∀ t₀, Injective (FundamentalGroup.map f t₀) := by
-  constructor
-  · intro h t₁
-    obtain ⟨t₀, rfl⟩ := ψ.surjective t₁
-    have h0 := h t₀
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp] at h0
-    intro a b hab
-    obtain ⟨a', rfl⟩ := (bijective_map_homeomorph ψ t₀).2 a
-    obtain ⟨b', rfl⟩ := (bijective_map_homeomorph ψ t₀).2 b
-    exact congrArg _ (h0 hab)
-  · intro h t₀
-    rw [GC.Topology.fundamentalGroup_map_comp, MonoidHom.coe_comp]
-    exact (h (ψ t₀)).comp (bijective_map_homeomorph ψ t₀).1
-
 theorem forall_injective_seamTorus_iff_of_coreTrack {Q : ConnectedClosedOrientedManifold.{u} 3}
     {P : ClosedOrientedManifold.{u} 3} (X : SphericalCutCapTransition Q.toClosedOrientedManifold P)
-    (G : TorusPresentation (NoCuts.carrier Q)) (j : Fin G.pairing.count)
+    (G : TorusPresentation (Geometrization.carrier Q)) (j : Fin G.pairing.count)
     (havoid : Disjoint (range (G.seamTorus j)) X.tubes.surgeryRegion)
     (c : ConnectedComponents X.capped.Carrier)
-    (G' : TorusPresentation (NoCuts.carrier (X.capped.component c))) (j' : Fin G'.pairing.count)
+    (G' : TorusPresentation (Geometrization.carrier (X.capped.component c))) (j' : Fin G'.pairing.count)
     (htrack : ∀ τ, coreTrack X c (G.seamTorus j τ) (G'.seamTorus j' τ)) :
     (∀ t₀, Injective (FundamentalGroup.map (G.seamTorus j) t₀)) ↔
       ∀ t₀, Injective (FundamentalGroup.map (G'.seamTorus j') t₀) := by
@@ -148,4 +113,4 @@ theorem forall_injective_seamTorus_iff_of_coreTrack {Q : ConnectedClosedOriented
     exact h.trans (hlift τ)
   rw [cutCapPortInjective_iff X G j havoid t₀, heq]
 
-end GC.Seifert.RelativeNormalization
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

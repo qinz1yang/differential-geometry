@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLoss
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceForwardScalar
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingReciprocal
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTrace.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLoss
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingReciprocal
+
+public section
 
 noncomputable section
 open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u v
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -18,7 +21,7 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : 
   {X : Type v} [TopologicalSpace X] [ChartedSpace Y X] [IsManifold I ∞ X]
 
 theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival
-    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
+    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     (next : Fin (H.eventCount + 1)) (hnext : first ≤ next)
     (hsurvived : range J ⊆ range (H.backwardSurvivorMap first next hnext first le_rfl hnext))
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
@@ -28,7 +31,7 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival
         |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
           C * (H.event j).incoming.flow.scalar t x ^ 2)
     (hscalar : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc), next ≤ j.castSucc → j.succ ≤ last →
-      ∀ (x : (H.stage j.castSucc).Carrier) (A : BackwardPointTrace H first j.castSucc hf x),
+      ∀ (x : (H.stage j.castSucc).Carrier) (A : Surgery.Topology.BackwardPointTrace H first j.castSucc hf x),
         A.point first le_rfl hf ∈ range J →
         ∃ B : ℝ, ∃ᶠ t in 𝓝[<] H.time j.succ, (H.event j).incoming.flow.scalar t x ≤ B)
     (hnot : ¬ range J ⊆ range (H.backwardSurvivorMap first last hle first le_rfl hle)) :
@@ -36,31 +39,29 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival
       (∀ (k : Fin (H.eventCount + 1)) (hk : first ≤ k), k ≤ i.castSucc →
         range J ⊆ range (H.backwardSurvivorMap first k hk first le_rfl hk)) ∧
       ∃ Ξ : X → H.backwardSurvivorTerminalFace first i hf,
-        IsSmoothEmbedding I ThreeModel ∞ Ξ ∧
+        IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
         (∀ x, H.backwardSurvivorMap first i.castSucc hf first le_rfl hf (Ξ x).val = J x) ∧
         ∃ x : X, ∀ y : (H.stage i.succ).Carrier,
           ¬ (H.event i).RegularCrossing
             (H.backwardSurvivorTerminalFaceMap first i hf (Ξ x)).val y := by
   obtain ⟨i, hf, hl, hpast, Φ, hΦ, hbirth, x, hx⟩ :=
     H.exists_first_event_without_regularCrossing first last hle J hJ hnot
-  have hnexti : next ≤ i.castSucc := by
-    by_contra hnotnext
-    have hinext : i.succ ≤ next := by
-      have hlt : i.castSucc < next := lt_of_not_ge hnotnext
-      exact hlt
+  have hnexti : next ≤ i.castSucc := le_of_not_gt fun hi => by
+    have hinext : i.succ ≤ next := hi
     obtain ⟨z, hz⟩ := hsurvived (mem_range_self x)
-    let A : BackwardPointTrace H first next hnext z.val := Classical.choice z.property
-    let B : BackwardPointTrace H first i.castSucc hf (Φ x).val := Classical.choice (Φ x).property
-    have hA := H.backwardSurvivorMap_eq_point first next hnext first le_rfl hnext z A
-    have hB := H.backwardSurvivorMap_eq_point first i.castSucc hf first le_rfl hf (Φ x) B
+    let A : Surgery.Topology.BackwardPointTrace H first next hnext z.val := Classical.choice z.property
+    let B : Surgery.Topology.BackwardPointTrace H first i.castSucc hf (Φ x).val := Classical.choice (Φ x).property
+    have hfirst : A.point first le_rfl hnext = B.point first le_rfl hf :=
+      (H.backwardSurvivorMap_eq_point first next hnext first le_rfl hnext z A).symm.trans
+        (hz.trans ((hbirth x).symm.trans
+          (H.backwardSurvivorMap_eq_point first i.castSucc hf first le_rfl hf (Φ x) B)))
     have hpoint : A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hinext) = (Φ x).val :=
-      (A.restrictLast hf (i.castSucc_lt_succ.le.trans hinext)).endpoint_eq_of_point_first_eq B
-        (hA.symm.trans (hz.trans ((hbirth x).symm.trans hB)))
+      (A.restrictLast hf (i.castSucc_lt_succ.le.trans hinext)).endpoint_eq_of_point_first_eq B hfirst
     have hcross := A.crossing i hf hinext
     rw [hpoint] at hcross
     exact hx _ hcross
   have hterminal (z : X) : (Φ z).val ∈ (H.event i).incoming.terminalRegularRegion := by
-    let A : BackwardPointTrace H first i.castSucc hf (Φ z).val := Classical.choice (Φ z).property
+    let A : Surgery.Topology.BackwardPointTrace H first i.castSucc hf (Φ z).val := Classical.choice (Φ z).property
     have hA : A.point first le_rfl hf ∈ range J := by
       rw [← H.backwardSurvivorMap_eq_point first i.castSucc hf first le_rfl hf (Φ z) A,
         hbirth]
@@ -69,14 +70,13 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival
     exact (H.event i).incoming.mem_terminalRegularRegion_of_frequently_scalar_le
       hq (hderiv i hnexti hl) hB
   let Ξ : X → H.backwardSurvivorTerminalFace first i hf := fun z => ⟨Φ z, hterminal z⟩
-  have hΞ : IsSmoothEmbedding I ThreeModel ∞ Ξ :=
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen I ThreeModel
+  have hΞ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ :=
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen I DifferentialGeometry.Topology.Manifold.Background.ThreeModel
       (H.backwardSurvivorTerminalFace first i hf) Ξ hΦ
   exact ⟨i, hf, hnexti, hl, hpast, Ξ, hΞ, hbirth, x, hx⟩
 
-
 theorem exists_first_event_incoming_chart_of_frequently_scalar_le
-    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
+    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     {q : ℝ} {C : ℝ≥0} (hq : 0 < q)
     (hderiv : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
       ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -84,7 +84,7 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le
         |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
           C * (H.event j).incoming.flow.scalar t x ^ 2)
     (hscalar : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc), j.succ ≤ last →
-      ∀ (x : (H.stage j.castSucc).Carrier) (A : BackwardPointTrace H first j.castSucc hf x),
+      ∀ (x : (H.stage j.castSucc).Carrier) (A : Surgery.Topology.BackwardPointTrace H first j.castSucc hf x),
         A.point first le_rfl hf ∈ range J →
         ∃ B : ℝ, ∃ᶠ t in 𝓝[<] H.time j.succ, (H.event j).incoming.flow.scalar t x ≤ B)
     (hnot : ¬ range J ⊆ range (H.backwardSurvivorMap first last hle first le_rfl hle)) :
@@ -92,7 +92,7 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le
       (∀ (k : Fin (H.eventCount + 1)) (hk : first ≤ k), k ≤ i.castSucc →
         range J ⊆ range (H.backwardSurvivorMap first k hk first le_rfl hk)) ∧
       ∃ Ξ : X → H.backwardSurvivorTerminalFace first i hf,
-        IsSmoothEmbedding I ThreeModel ∞ Ξ ∧
+        IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
         (∀ x, H.backwardSurvivorMap first i.castSucc hf first le_rfl hf (Ξ x).val = J x) ∧
         ∃ x : X, ∀ y : (H.stage i.succ).Carrier,
           ¬ (H.event i).RegularCrossing
@@ -100,7 +100,7 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le
   have hself : range J ⊆ range (H.backwardSurvivorMap first first le_rfl first le_rfl le_rfl) := by
     rintro _ ⟨x, rfl⟩
     let z : H.backwardSurvivorDomain first first le_rfl :=
-      ⟨J x, ⟨BackwardPointTrace.singleton H first (J x)⟩⟩
+      ⟨J x, ⟨Surgery.Topology.BackwardPointTrace.singleton H first (J x)⟩⟩
     exact ⟨z, H.backwardSurvivorMap_last first first le_rfl z⟩
   obtain ⟨i, hf, _, hl, hrest⟩ :=
     H.exists_first_event_incoming_chart_of_frequently_scalar_le_after_survival first last hle J hJ
@@ -108,14 +108,14 @@ theorem exists_first_event_incoming_chart_of_frequently_scalar_le
   exact ⟨i, hf, hl, hrest⟩
 
 theorem exists_first_event_incoming_chart_of_scalar_bound_at_later_time
-    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
+    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     (next : Fin H.eventCount) (hnext : first ≤ next.castSucc)
     (hsurvived : range J ⊆ range
       (H.backwardSurvivorMap first next.castSucc hnext first le_rfl hnext))
     {q Q τ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hτ : τ ∈ Ico (H.time next.castSucc) (H.time next.succ))
     (hscalar : ∀ (x : (H.stage next.castSucc).Carrier)
-      (A : BackwardPointTrace H first next.castSucc hnext x),
+      (A : Surgery.Topology.BackwardPointTrace H first next.castSucc hnext x),
       A.point first le_rfl hnext ∈ range J → (H.event next).incoming.flow.scalar τ x ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, next.castSucc ≤ j.castSucc → j.succ ≤ last →
       ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
@@ -128,7 +128,7 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_later_time
       (∀ (k : Fin (H.eventCount + 1)) (hk : first ≤ k), k ≤ i.castSucc →
         range J ⊆ range (H.backwardSurvivorMap first k hk first le_rfl hk)) ∧
       ∃ Ξ : X → H.backwardSurvivorTerminalFace first i hf,
-        IsSmoothEmbedding I ThreeModel ∞ Ξ ∧
+        IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
         (∀ x, H.backwardSurvivorMap first i.castSucc hf first le_rfl hf (Ξ x).val = J x) ∧
         ∃ x : X, ∀ y : (H.stage i.succ).Carrier,
           ¬ (H.event i).RegularCrossing
@@ -156,7 +156,7 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_later_time
 
 theorem exists_first_event_incoming_chart_of_scalar_bound_at_time
     (first : Fin H.eventCount) (last : Fin (H.eventCount + 1)) (hle : first.castSucc ≤ last)
-    (J : X → (H.stage first.castSucc).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
+    (J : X → (H.stage first.castSucc).Carrier) (hJ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     {q Q τ : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hτ : τ ∈ Ico (H.time first.castSucc) (H.time first.succ))
     (hscalar : ∀ x, (H.event first).incoming.flow.scalar τ (J x) ≤ Q)
@@ -172,7 +172,7 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_time
       (∀ (k : Fin (H.eventCount + 1)) (hk : first.castSucc ≤ k), k ≤ i.castSucc →
         range J ⊆ range (H.backwardSurvivorMap first.castSucc k hk first.castSucc le_rfl hk)) ∧
       ∃ Ξ : X → H.backwardSurvivorTerminalFace first.castSucc i hf,
-        IsSmoothEmbedding I ThreeModel ∞ Ξ ∧
+        IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
         (∀ x, H.backwardSurvivorMap first.castSucc i.castSucc hf first.castSucc le_rfl hf
           (Ξ x).val = J x) ∧
         ∃ x : X, ∀ y : (H.stage i.succ).Carrier,
@@ -182,7 +182,7 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_time
       (H.backwardSurvivorMap first.castSucc first.castSucc le_rfl first.castSucc le_rfl le_rfl) := by
     rintro _ ⟨x, rfl⟩
     let z : H.backwardSurvivorDomain first.castSucc first.castSucc le_rfl :=
-      ⟨J x, ⟨BackwardPointTrace.singleton H first.castSucc (J x)⟩⟩
+      ⟨J x, ⟨Surgery.Topology.BackwardPointTrace.singleton H first.castSucc (J x)⟩⟩
     exact ⟨z, H.backwardSurvivorMap_last first.castSucc first.castSucc le_rfl z⟩
   obtain ⟨i, hf, _, hl, hrest⟩ :=
     H.exists_first_event_incoming_chart_of_scalar_bound_at_later_time first.castSucc last hle
@@ -193,9 +193,8 @@ theorem exists_first_event_incoming_chart_of_scalar_bound_at_time
         exact hscalar z) hderiv htime hnot
   exact ⟨i, hf, hl, hrest⟩
 
-
 theorem exists_first_event_incoming_chart_of_initial_scalar_bound
-    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I ThreeModel ∞ J)
+    (J : X → (H.stage first).Carrier) (hJ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ J)
     {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hscalar : ∀ x, metricScalarAt (H.initialMetric first) (J x) ≤ Q)
     (hderiv : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
@@ -209,7 +208,7 @@ theorem exists_first_event_incoming_chart_of_initial_scalar_bound
       (∀ (k : Fin (H.eventCount + 1)) (hk : first ≤ k), k ≤ i.castSucc →
         range J ⊆ range (H.backwardSurvivorMap first k hk first le_rfl hk)) ∧
       ∃ Ξ : X → H.backwardSurvivorTerminalFace first i hf,
-        IsSmoothEmbedding I ThreeModel ∞ Ξ ∧
+        IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ Ξ ∧
         (∀ x, H.backwardSurvivorMap first i.castSucc hf first le_rfl hf (Ξ x).val = J x) ∧
         ∃ x : X, ∀ y : (H.stage i.succ).Carrier,
           ¬ (H.event i).RegularCrossing
@@ -234,4 +233,4 @@ theorem exists_first_event_incoming_chart_of_initial_scalar_bound
     have ht0 : 0 ≤ H.time last - H.time first := sub_nonneg.mpr (H.time_strictMono.monotone hle)
     nlinarith [mul_le_mul_of_nonneg_right hdt hnonneg, mul_nonneg hnonneg ht0]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

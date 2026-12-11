@@ -1,8 +1,11 @@
-import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
-import DifferentialGeometry.Geometry.Geodesic.Convex
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Geodesic.Convex
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,8 +14,6 @@ noncomputable section
 open Bundle Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry
 
@@ -76,26 +77,10 @@ end DifferentialGeometry.Geometry
 namespace DifferentialGeometry.Geometry.GeodesicPreservingSoulData
 
 @[reducible] alias mk := DifferentialGeometry.Geometry.GeodesicPreservingSoul.mk
-alias nonempty := DifferentialGeometry.Geometry.GeodesicPreservingSoul.nonempty
-alias compactSpace := DifferentialGeometry.Geometry.GeodesicPreservingSoul.compactSpace
-alias connectedSpace := DifferentialGeometry.Geometry.GeodesicPreservingSoul.connectedSpace
-alias boundaryless := DifferentialGeometry.Geometry.GeodesicPreservingSoul.boundaryless
-alias isSmoothEmbedding := DifferentialGeometry.Geometry.GeodesicPreservingSoul.isSmoothEmbedding
-alias isometricImmersion := DifferentialGeometry.Geometry.GeodesicPreservingSoul.isometricImmersion
-alias totallyConvex := DifferentialGeometry.Geometry.GeodesicPreservingSoul.totallyConvex
-alias preservesGeodesics := DifferentialGeometry.Geometry.GeodesicPreservingSoul.preservesGeodesics
 end DifferentialGeometry.Geometry.GeodesicPreservingSoulData
 
 namespace DifferentialGeometry.Geometry.VanishingSecondFundamentalFormSoulData
 
 @[reducible] alias mk := DifferentialGeometry.Geometry.Soul.mk
-alias nonempty := DifferentialGeometry.Geometry.Soul.nonempty
-alias compactSpace := DifferentialGeometry.Geometry.Soul.compactSpace
-alias connectedSpace := DifferentialGeometry.Geometry.Soul.connectedSpace
-alias boundaryless := DifferentialGeometry.Geometry.Soul.boundaryless
-alias isSmoothEmbedding := DifferentialGeometry.Geometry.Soul.isSmoothEmbedding
-alias isometricImmersion := DifferentialGeometry.Geometry.Soul.isometricImmersion
-alias totallyConvex := DifferentialGeometry.Geometry.Soul.totallyConvex
-alias vanishingSecondFundamentalForm := DifferentialGeometry.Geometry.Soul.vanishingSecondFundamentalForm
 
 end DifferentialGeometry.Geometry.VanishingSecondFundamentalFormSoulData

@@ -1,54 +1,75 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+module
 
-/-!
-# The carrier of a restricted torus presentation
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
+public import Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.OrderClosed
 
-Chapter 6, K22b. For a torus presentation `T` of `W` and a finset `S` of pieces owning no
-external torus of `W` (`hext`; automatic when `W` is closed, `externalPiece_not_mem_of_closed`),
-the region `Set.range (T.restrictMap S)` of K22a (the image of the pieces of `S`) is given the
-structure of a compact carrier with boundary, `restrictCarrier S hext`, as a `SmoothBoundaryAtlas`
-inside `W`, and `T.restrict S hS hext` is a torus presentation of it whose cut carrier, pieces,
-pairing and cut boundary tori are those of K22a and whose reconstruction is `restrictHomeomorph`.
-
-A seam is crossing (`IsCrossing`) when exactly one of its sides lies in `S`; the image meets the
-image of the other pieces only along the crossing seam tori (`crossingSurface`,
-`range_inter_complImage_subset_crossing`), and inside the collar of a crossing seam it is the half
-`s ≤ 0` or `s ≥ 0` on the side of `S` (`seam_mem_range_iff_of_left`, `_of_right`). Every point of
-the region is an interior point of `W` (`isInteriorPoint_of_mem_range`). The ambient charts
-(`exists_restrict_chart`) are, on the crossing tori, the regular-sublevel charts of the collar
-coordinate `∓ s` pulled back along the seam (`exists_seam_chart`, from
-`SmoothBoundaryAtlas.exists_partialDiffeomorph_coord_eq_sub`), and elsewhere interior charts of
-`W` shifted into `{x₀ > 0}` and shrunk into the open set `range \ crossingSurface`. So the
-boundary of the carrier is the union of the crossing seam tori
-(`restrictCarrier_isBoundaryPoint_iff`), and the orientation is restricted from `W`.
-
-The external tori of the restriction are the half collars of the crossing seams on the side of
-`S` (`leftCrossCollar`, `rightCrossCollar`, `crossCollar`, `restrictExternal`), written in seam
-coordinates; they exhaust the boundary (`restrictExternal_exhausted`). The kept seams are those of
-`T`, corestricted through `SmoothBoundaryAtlas.interiorPartialDiffeomorph` (`restrictSeam`). The
-interior diffeomorphism is that of `T` restricted to the pieces of `S`
-(`restrictInteriorDiffeomorph`), and `quotient_oriented` follows from that of `T` and the bijective
-differential of the inclusion (`restrictQuotientMap_oriented`). Counts: `restrict_components_count`,
-`restrict_pairing_count`, `restrict_externalCount` (the crossing seams); the reconstructed region is
-the image of the pieces of `S` (`restrict_reconstruction_range`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
-namespace TorusPresentation
+
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count))
 
@@ -56,9 +77,6 @@ def IsCrossing (k : Fin T.pairing.count) : Prop :=
   (T.leftPiece k ∈ S ∧ T.rightPiece k ∉ S) ∨ (T.rightPiece k ∈ S ∧ T.leftPiece k ∉ S)
 
 def crossingSurface : Set W.Carrier := ⋃ k, ⋃ (_ : T.IsCrossing S k), T.seamSurface k
-
-theorem isClosed_crossingSurface : IsClosed (T.crossingSurface S) :=
-  isClosed_iUnion_of_finite fun k => isClosed_iUnion_of_finite fun _ => T.isClosed_seamSurface k
 
 private theorem cutMap_mem_seamSurface_of_block (k : Fin T.pairing.count)
     {x : T.cutCarrier.Carrier} (hx : x ∈ T.pairing.gluing.block k) :
@@ -110,7 +128,8 @@ theorem range_diff_crossingSurface_eq :
 theorem isOpen_range_diff_crossingSurface :
     IsOpen (Set.range (T.restrictMap S) \ T.crossingSurface S) := by
   rw [T.range_diff_crossingSurface_eq S]
-  exact ((T.isClosed_complImage S).union (T.isClosed_crossingSurface S)).isOpen_compl
+  exact ((T.isClosed_complImage S).union
+    (isClosed_iUnion_of_finite fun k => isClosed_iUnion_of_finite fun _ => T.isClosed_seamSurface k)).isOpen_compl
 
 private theorem snd_eq_zero_of_mem_seamSurface'' (k : Fin T.pairing.count) {p : Torus × ℝ}
     (hp : p ∈ signedCollarSource) (h : T.seam k p ∈ T.seamSurface k) : p.2 = 0 := by
@@ -131,10 +150,10 @@ theorem seam_mem_range_of_nonpos (k : Fin T.pairing.count) (hl : T.leftPiece k �
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) (h : p.2 ≤ 0) :
     T.seam k p ∈ Set.range (T.restrictMap S) := by
   rw [range_restrictMap]
-  have hq : (p.1, halfPoint (-p.2) (neg_nonneg.mpr h)) ∈ halfCollarSource := by
+  have hq : (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr h)) ∈ halfCollarSource := by
     change -p.2 < 1
     linarith [hp.1]
-  refine ⟨T.pairing.leftCollar k (p.1, halfPoint (-p.2) (neg_nonneg.mpr h)),
+  refine ⟨T.pairing.leftCollar k (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr h)),
     T.sideCollar_target_subset_subPiece S (s := .inl k) hl
       ((T.pairing.leftCollar k).map_source (by rw [T.pairing.left_source]; exact hq)), ?_⟩
   rw [T.cutMap_leftCollar k hq]
@@ -145,8 +164,8 @@ theorem seam_mem_range_of_nonneg (k : Fin T.pairing.count) (hr : T.rightPiece k 
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) (h : 0 ≤ p.2) :
     T.seam k p ∈ Set.range (T.restrictMap S) := by
   rw [range_restrictMap]
-  have hq : (T.pairing.matching k p.1, halfPoint p.2 h) ∈ halfCollarSource := hp.2
-  refine ⟨T.pairing.rightCollar k (T.pairing.matching k p.1, halfPoint p.2 h),
+  have hq : (T.pairing.matching k p.1, halfSpacePoint p.2 h) ∈ halfCollarSource := hp.2
+  refine ⟨T.pairing.rightCollar k (T.pairing.matching k p.1, halfSpacePoint p.2 h),
     T.sideCollar_target_subset_subPiece S (s := .inr (.inl k)) hr
       ((T.pairing.rightCollar k).map_source (by rw [T.pairing.right_source]; exact hq)), ?_⟩
   rw [T.cutMap_rightCollar k hq, Diffeomorph.symm_apply_apply]
@@ -155,10 +174,10 @@ theorem seam_mem_range_of_nonneg (k : Fin T.pairing.count) (hr : T.rightPiece k 
 theorem seam_mem_complImage_of_nonpos (k : Fin T.pairing.count) (hl : T.leftPiece k ∉ S)
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) (h : p.2 ≤ 0) :
     T.seam k p ∈ T.complImage S := by
-  have hq : (p.1, halfPoint (-p.2) (neg_nonneg.mpr h)) ∈ halfCollarSource := by
+  have hq : (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr h)) ∈ halfCollarSource := by
     change -p.2 < 1
     linarith [hp.1]
-  refine ⟨T.pairing.leftCollar k (p.1, halfPoint (-p.2) (neg_nonneg.mpr h)), fun hmem =>
+  refine ⟨T.pairing.leftCollar k (p.1, halfSpacePoint (-p.2) (neg_nonneg.mpr h)), fun hmem =>
     hl (T.mem_of_mem_subPiece S hmem (T.sideCollar_target_subset (.inl k)
       ((T.pairing.leftCollar k).map_source (by rw [T.pairing.left_source]; exact hq)))), ?_⟩
   rw [T.cutMap_leftCollar k hq]
@@ -204,40 +223,6 @@ theorem isInteriorPoint_of_mem_range (hext : ∀ i, T.externalPiece i ∉ S) {x 
       zero_mem_halfCollarSource t)
   exact (T.external_seam_disjoint i k).le_bot ⟨hxt, T.seamSurface_subset_seamCollar k hk⟩
 
-private theorem exists_positive_chart {x : W.Carrier} (hx : W.model.IsInteriorPoint x)
-    {U : Set W.Carrier} (hU : IsOpen U) (hxU : x ∈ U) :
-    ∃ φ : PartialDiffeomorph W.model (𝓡 3) W.Carrier (EuclideanSpace ℝ (Fin 3)) ∞,
-      x ∈ φ.source ∧ φ.source ⊆ U ∧ ∀ y ∈ φ.source, 0 < φ y 0 := by
-  let c := DifferentialGeometry.Manifold.interiorChart W.model ∞ x
-  let D := SmoothBoundaryAtlas.affineDiffeomorph
-    (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3)))
-    ((1 - c x 0) • EuclideanSpace.single 0 1)
-  let ψ := c.trans D.toPartialDiffeomorph
-  have hψx : ψ x 0 = 1 := by
-    change (c x + (1 - c x 0) • EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin 3)) 0 = 1
-    simp
-  have hxc : x ∈ c.source := ⟨mem_chart_source _ x, (W.model.isInteriorPoint_iff).mp hx⟩
-  have hxψ : x ∈ ψ.source := ⟨hxc, Set.mem_univ _⟩
-  let V := (ψ.source ∩ ψ ⁻¹' {v : EuclideanSpace ℝ (Fin 3) | 0 < v 0}) ∩ U
-  have hV : IsOpen V :=
-    (ψ.contMDiffOn.continuousOn.isOpen_inter_preimage ψ.open_source
-      (isOpen_lt continuous_const ((EuclideanSpace.proj 0).continuous))).inter hU
-  let φ := DifferentialGeometry.Topology.PartialDiffeomorph.restrict ψ V hV
-  exact ⟨φ, ⟨hxψ, ⟨hxψ, by simp [hψx]⟩, hxU⟩, fun y hy => hy.2.2, fun y hy => hy.2.1.2⟩
-
-private theorem finrank_signedCollar :
-    Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) = 2 + 1 := by
-  rw [Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]
-
-private theorem mfderiv_snd_ne_zero (p : Torus × ℝ) :
-    mfderiv signedCollarModel 𝓘(ℝ, ℝ) (Prod.snd : Torus × ℝ → ℝ) p ≠ 0 := by
-  rw [mfderiv_snd]
-  intro h
-  have := congrArg (fun L => L ((0 : EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)),
-    (1 : ℝ))) h
-  change (1 : ℝ) = 0 at this
-  exact one_ne_zero this
-
 private theorem exists_seam_chart (k : Fin T.pairing.count) {f : Torus × ℝ → ℝ}
     (hf : ContMDiff signedCollarModel 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ p, mfderiv signedCollarModel 𝓘(ℝ, ℝ) f p ≠ 0)
@@ -246,7 +231,8 @@ private theorem exists_seam_chart (k : Fin T.pairing.count) {f : Torus × ℝ �
       x ∈ φ.source ∧ φ.source ⊆ (T.seam k).target ∧
         ∀ y ∈ φ.source, φ y 0 = -f ((T.seam k).symm y) := by
   obtain ⟨ψ, hψ, hψf⟩ := SmoothBoundaryAtlas.exists_partialDiffeomorph_coord_eq_sub
-    signedCollarModel finrank_signedCollar hf (hreg ((T.seam k).symm x)) 0
+    signedCollarModel EuclideanSpace.finrank_euclideanOne_prod_euclideanOne_prod_real hf
+    (hreg ((T.seam k).symm x)) 0
   refine ⟨(T.seam k).symm.trans ψ, ⟨hx, hψ⟩, fun y hy => hy.1, fun y hy => ?_⟩
   have h := hψf ((T.seam k).symm y) hy.2
   rw [zero_sub] at h
@@ -263,7 +249,7 @@ theorem exists_restrict_chart (hext : ∀ i, T.externalPiece i ∉ S) {x : W.Car
     have hsymm : (T.seam k).symm (T.seamTorus k t) = (t, 0) :=
       (T.seam k).left_inv (T.mem_seam_source k ⟨by norm_num, by norm_num⟩)
     rcases hk with ⟨hl, hr⟩ | ⟨hr, hl⟩
-    · obtain ⟨φ, hφx, hφs, hφ⟩ := T.exists_seam_chart k contMDiff_snd mfderiv_snd_ne_zero hx0
+    · obtain ⟨φ, hφx, hφs, hφ⟩ := T.exists_seam_chart k contMDiff_snd mfderiv_signedCollarModel_snd_ne_zero hx0
       refine ⟨φ, hφx, fun y hy => ?_, ?_⟩
       · have hyt := hφs hy
         have hsrc : (T.seam k).symm y ∈ signedCollarSource :=
@@ -279,7 +265,7 @@ theorem exists_restrict_chart (hext : ∀ i, T.externalPiece i ∉ S) {x : W.Car
     · obtain ⟨φ, hφx, hφs, hφ⟩ := T.exists_seam_chart k (f := -Prod.snd)
         contMDiff_snd.neg (fun p => by
           rw [mfderiv_neg]
-          exact neg_ne_zero.mpr (mfderiv_snd_ne_zero p)) hx0
+          exact neg_ne_zero.mpr (mfderiv_signedCollarModel_snd_ne_zero p)) hx0
       refine ⟨φ, hφx, fun y hy => ?_, ?_⟩
       · have hyt := hφs hy
         have hsrc : (T.seam k).symm y ∈ signedCollarSource :=
@@ -290,7 +276,7 @@ theorem exists_restrict_chart (hext : ∀ i, T.externalPiece i ∉ S) {x : W.Car
         rw [hφ y hy, key, Pi.neg_apply, neg_neg]
       · rw [hφ _ hφx, hsymm, Pi.neg_apply, neg_neg]
         exact iff_of_true rfl hcx
-  · obtain ⟨φ, hφx, hφU, hφ⟩ := exists_positive_chart (W := W)
+  · obtain ⟨φ, hφx, hφU, hφ⟩ := CompactCarrier.exists_chart_coord_pos_of_isInteriorPoint (W := W)
       (T.isInteriorPoint_of_mem_range S hext hx) (T.isOpen_range_diff_crossingSurface S)
       ⟨hx, hcx⟩
     refine ⟨φ, hφx, fun y hy => iff_of_true (hφU hy).1 (hφ y hy).le, ?_⟩
@@ -346,31 +332,14 @@ theorem contMDiff_restrictCarrier_iff (hext : ∀ i, T.externalPiece i ∉ S)
       ContMDiff J W.model ∞ (fun x => (f x).val) :=
   (T.restrictAtlas S hext).contMDiff_iff_subtype_val f
 
-private theorem halfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
-    Manifold.halfSpaceOneLift (h.val 0) = h := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change max (h.val 0) 0 = h.val 0
-  exact max_eq_left h.2
-
 private theorem halfSpaceOneLift_val (a : ℝ) : (Manifold.halfSpaceOneLift a).val 0 = max a 0 :=
   rfl
-
-private theorem isOpen_halfCollarSource : IsOpen halfCollarSource :=
-  isOpen_lt ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
-    continuous_const
 
 private theorem neg_mem_signedCollarSource' {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) : (p.1, -(p.2.val 0)) ∈ signedCollarSource := by
   have h1 : p.2.val 0 < 1 := hp
   have h0 : 0 ≤ p.2.val 0 := p.2.2
   exact ⟨by simp only; linarith, by simp only; linarith⟩
-
-private theorem contMDiff_halfCollar_neg :
-    ContMDiff halfCollarModel signedCollarModel ∞
-      (fun q : Torus × EuclideanHalfSpace 1 => (q.1, -q.2.val 0)) :=
-  contMDiff_fst.prodMk (Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).neg
 
 theorem restrictMap_subCollar_left (k : Fin T.pairing.count) (hl : T.leftPiece k ∈ S)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
@@ -447,7 +416,7 @@ def leftCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.c
     have h : T.leftCrossInv k (T.seam k (p.1, -(p.2.val 0))) = p := by
       rw [leftCrossInv, hinv]
       simp only [neg_neg]
-      rw [halfSpaceOneLift_coord]
+      rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     exact (congrArg (T.leftCrossInv k) hv).trans h
   right_inv' y hy := by
     have hy' : T.seam k ((T.seam k).symm y.val) = y.val := (T.seam k).right_inv' hy
@@ -462,7 +431,7 @@ def leftCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.c
   open_target := (T.seam k).open_target.preimage continuous_subtype_val
   contMDiffOn_toFun := by
     refine (T.contMDiffOn_restrictCarrier_iff S hext _ _).mpr ?_
-    have h := (T.seam k).contMDiffOn.comp contMDiff_halfCollar_neg.contMDiffOn
+    have h := (T.seam k).contMDiffOn.comp contMDiff_halfCollar_negCoord.contMDiffOn
       (fun q hq => T.mem_seam_source k (neg_mem_signedCollarSource' hq))
     exact h.congr fun q hq => T.restrictMap_subCollar_left S k hl hq
   contMDiffOn_invFun := by
@@ -476,7 +445,6 @@ def leftCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.c
       fun y hy => neg_nonneg.mpr (T.seam_symm_snd_nonpos S k hl hr hy y.property)
     exact (contMDiff_fst.comp_contMDiffOn hsymm).prodMk
       (Manifold.contMDiffOn_halfSpaceOneLift.comp (contMDiff_snd.comp_contMDiffOn hsymm).neg hnn)
-
 
 private theorem pos_mem_signedCollarSource' (m : Torus → Torus)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
@@ -518,7 +486,7 @@ def rightCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.
     have h : T.rightCrossInv k (T.seam k ((T.pairing.matching k).symm p.1, p.2.val 0)) = p := by
       rw [rightCrossInv, hinv]
       simp only [Diffeomorph.apply_symm_apply]
-      rw [halfSpaceOneLift_coord]
+      rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     exact (congrArg (T.rightCrossInv k) hv).trans h
   right_inv' y hy := by
     have hy' : T.seam k ((T.seam k).symm y.val) = y.val := (T.seam k).right_inv' hy
@@ -623,7 +591,7 @@ theorem restrictSide_eq_of_sideIndex_eq (a b : T.RestrictSide S)
     rfl
 
 def restrictExternal (hext : ∀ i, T.externalPiece i ∉ S) :
-    BoundaryTori (T.restrictCarrier S hext) (Fintype.card (T.RestrictSide S)) where
+    Geometrization.GraphPresentation.BoundaryTori (T.restrictCarrier S hext) (Fintype.card (T.RestrictSide S)) where
   collar j := T.crossCollar S hext (T.restrictSide S j)
   source_eq j := T.crossCollar_source S hext _
   boundary_zero j t := (T.restrictCarrier_isBoundaryPoint_iff S hext _).mpr
@@ -633,10 +601,6 @@ def restrictExternal (hext : ∀ i, T.externalPiece i ∉ S) :
     rw [T.crossCollar_target, T.crossCollar_target]
     exact (T.pairwise_disjoint_sideRegion fun e => h ((Fintype.equivFin _).symm.injective
       (T.restrictSide_eq_of_sideIndex_eq S _ _ e))).preimage _
-
-theorem seam_target_subset_interior_range (j : Fin (T.restrictPairing S).count) :
-    (T.seam (T.keptSeam S j).val).target ⊆ interior (Set.range (T.restrictMap S)) :=
-  interior_maximal (T.seam_target_subset_range_restrictMap S j) (T.seam _).open_target
 
 def restrictBasePoint (hext : ∀ i, T.externalPiece i ∉ S) (j : Fin (T.restrictPairing S).count) :
     (T.restrictCarrier S hext).Carrier :=
@@ -653,7 +617,8 @@ theorem restrictSeam_val (hext : ∀ i, T.externalPiece i ∉ S) (j : Fin (T.res
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) :
     (T.restrictSeam S hext j p).val = T.seam (T.keptSeam S j).val p :=
   ((T.restrictAtlas S hext).interiorPartialDiffeomorph (T.restrictBasePoint S hext j)).right_inv
-    (T.seam_target_subset_interior_range S j ((T.seam _).map_source' (T.mem_seam_source _ hp)))
+    ((interior_maximal (T.seam_target_subset_range_restrictMap S j) (T.seam _).open_target)
+      ((T.seam _).map_source' (T.mem_seam_source _ hp)))
 
 theorem restrictSeam_source (hext : ∀ i, T.externalPiece i ∉ S)
     (j : Fin (T.restrictPairing S).count) :
@@ -664,7 +629,8 @@ theorem restrictSeam_source (hext : ∀ i, T.externalPiece i ∉ S)
     exact T.seam_source _ ▸ hp.1
   · intro hp
     exact ⟨T.mem_seam_source _ hp,
-      T.seam_target_subset_interior_range S j ((T.seam _).map_source' (T.mem_seam_source _ hp))⟩
+      ((interior_maximal (T.seam_target_subset_range_restrictMap S j) (T.seam _).open_target)
+        ((T.seam _).map_source' (T.mem_seam_source _ hp)))⟩
 
 theorem restrictSeam_target_subset (hext : ∀ i, T.externalPiece i ∉ S)
     (j : Fin (T.restrictPairing S).count) :
@@ -676,14 +642,11 @@ def restrictInteriorImage (hext : ∀ i, T.externalPiece i ∉ S) :
   ⟨{y | y.val ∈ T.interiorImage},
     T.interiorImage.isOpen.preimage (T.contMDiff_restrictCarrier_val S hext).continuous⟩
 
-private theorem subInterior_val (x : (T.subCarrier S).interior) :
-    x.val.val ∈ T.cutCarrier.interior :=
-  (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := T.cutCarrier.model)
-    (u := T.subPiece S) (x := x.val)).mp x.property
-
-private theorem cutMap_mem_interiorImage (x : (T.subCarrier S).interior) :
+theorem cutMap_mem_interiorImage (x : (T.subCarrier S).interior) :
     T.cutMap x.val.val ∈ T.interiorImage := by
-  have h := (T.interiorDiffeomorph ⟨x.val.val, T.subInterior_val S x⟩).property
+  have h := (T.interiorDiffeomorph ⟨x.val.val,
+      (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := T.cutCarrier.model)
+        (u := T.subPiece S) (x := x.val)).mp x.property⟩).property
   rw [T.interior_map] at h
   exact h
 
@@ -696,7 +659,7 @@ private theorem eq_of_cutMap_eq_of_isInteriorPoint {y x : T.cutCarrier.Carrier}
     exact Or.inl (Set.mem_iUnion.mpr ⟨i, hi⟩)
   exact (T.cutCarrier.model.isInteriorPoint_iff_not_isBoundaryPoint y).mp hy hb
 
-private theorem interiorInv_mem (hext : ∀ i, T.externalPiece i ∉ S)
+theorem interiorInv_mem (hext : ∀ i, T.externalPiece i ∉ S)
     (z : T.restrictInteriorImage S hext) :
     (T.interiorDiffeomorph.symm ⟨z.val.val, z.property⟩).val ∈ T.subPiece S := by
   obtain ⟨q, hq⟩ := z.val.property
@@ -720,7 +683,8 @@ def restrictInteriorDiffeomorph (hext : ∀ i, T.externalPiece i ∉ S) :
       (u := T.subPiece S) (x := ⟨_, T.interiorInv_mem S hext z⟩)).mpr
       (T.interiorDiffeomorph.symm ⟨z.val.val, z.property⟩).property⟩
   left_inv x := by
-    have e : T.interiorDiffeomorph ⟨x.val.val, T.subInterior_val S x⟩ =
+    have e : T.interiorDiffeomorph ⟨x.val.val, (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := T.cutCarrier.model)
+        (u := T.subPiece S) (x := x.val)).mp x.property⟩ =
         ⟨T.cutMap x.val.val, T.cutMap_mem_interiorImage S x⟩ :=
       Subtype.ext (T.interior_map _)
     have h : (T.interiorDiffeomorph.symm ⟨T.cutMap x.val.val,
@@ -906,11 +870,11 @@ def restrict (hS : S.Nonempty) (hext : ∀ i, T.externalPiece i ∉ S) :
   seam_positive j t s hs h := Subtype.ext ((T.restrictSeam_val S hext j ⟨by linarith, h⟩).trans
     ((T.seam_positive _ t s hs h).trans (congrArg T.cutMap
       (T.restrictPairing_rightCollar_apply S j
-        (show (T.pairing.matching _ t, halfPoint s hs) ∈ halfCollarSource from h))).symm))
+        (show (T.pairing.matching _ t, halfSpacePoint s hs) ∈ halfCollarSource from h))).symm))
   seam_negative j t s hs h := Subtype.ext ((T.restrictSeam_val S hext j ⟨h, by linarith⟩).trans
     ((T.seam_negative _ t s hs h).trans (congrArg T.cutMap
       (T.restrictPairing_leftCollar_apply S j
-        (show (t, halfPoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource from
+        (show (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)) ∈ halfCollarSource from
           show -s < 1 by linarith))).symm))
   seam_interior j y hy := by
     change (T.restrictCarrier S hext).model.IsInteriorPoint y
@@ -974,17 +938,13 @@ theorem restrict_external_collar_val (j : Fin (Fintype.card (T.RestrictSide S)))
       T.cutMap (T.sideCollar (T.restrictSide S j).val p) :=
   T.crossCollar_val S hext _ hp
 
-theorem restrict_boundary_iff (y : (T.restrictCarrier S hext).Carrier) :
-    (T.restrictCarrier S hext).model.IsBoundaryPoint y ↔ y.val ∈ T.crossingSurface S :=
-  T.restrictCarrier_isBoundaryPoint_iff S hext y
-
 end Restrict
 
 theorem externalPiece_not_mem_of_closed {P : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier P)) (S : Finset (Fin T.components.count)) :
+    (T : TorusPresentation (Geometrization.carrier P)) (S : Finset (Fin T.components.count)) :
     ∀ i, T.externalPiece i ∉ S :=
   fun i => (Fin.cast T.externalCount_eq_zero i).elim0
 
-end TorusPresentation
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

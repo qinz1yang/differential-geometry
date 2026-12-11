@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -20,24 +22,24 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedSpeedSq_nonneg
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (s : Real) : 0 ≤ lRegularizedSpeedSq S T alpha s := by
   unfold lRegularizedSpeedSq
-  by_cases hzero : lVelocity (I := I) alpha s = 0
+  by_cases hzero : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = 0
   · rw [hzero]
     simp
-  · exact ((S.base.metric (T - s ^ 2)).pos (alpha s) _ hzero).le
+  · exact ((S.metric (T - s ^ 2)).pos (alpha s) _ hzero).le
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_add
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) (a b c : Real)
     (hab : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume a b)
     (hbc : IntervalIntegrable (lRegularizedLagrangian S T alpha) volume b c) :
@@ -48,7 +50,7 @@ theorem lRegularizedAction_add
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_sum
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha : Real → M) {t : ℕ → Real} {n : ℕ}
     (hint : ∀ k < n,
       IntervalIntegrable (lRegularizedLagrangian S T alpha) volume (t k) (t (k + 1))) :
@@ -59,7 +61,7 @@ theorem lRegularizedAction_sum
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_congr
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : Real)
     (alpha beta : Real → M) (a b : Real)
     (h : Set.EqOn alpha beta (Set.uIoo a b)) :
     lRegularizedAction S T alpha a b = lRegularizedAction S T beta a b := by
@@ -79,22 +81,21 @@ theorem lRegularizedAction_congr
       mfderiv 𝓘(Real, Real) I alpha s =
         mfderiv 𝓘(Real, Real) I beta s :=
     Filter.EventuallyEq.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I) hev
-  have hvel : lVelocity (I := I) alpha s = lVelocity (I := I) beta s := by
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) beta s := by
     with_unfolding_all exact
       (congrArg (fun L => L (1 : Real)) hmf)
   simp only [lRegularizedLagrangian]
   rw [hval, hvel]
 
-
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lRegularizedAction_const
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) (a b : ℝ) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (T : ℝ) (p : M) (a b : ℝ) :
     lRegularizedAction S T (fun _ => p) a b =
       ∫ s in a..b, 2 * s ^ 2 * S.scalar (T - s ^ 2) p := by
-  have hv (s : ℝ) : lVelocity (I := I) (fun _ : ℝ => p) s = 0 := by
-    simp only [lVelocity, mfderiv_const]
+  have hv (s : ℝ) : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun _ : ℝ => p) s = 0 := by
+    simp only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity, mfderiv_const]
     rfl
   simp only [lRegularizedAction, lRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

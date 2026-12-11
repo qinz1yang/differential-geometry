@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssemblyReduction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Reduction
+
+public section
 
 set_option autoImplicit false
 
@@ -50,7 +54,7 @@ theorem mfderiv_leftChart_symm_comp_interiorLeft
   have hsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞
       (leftChart c d aD.toHomeomorph hn3 f).symm
       (leftChart c d aD.toHomeomorph hn3 f).target :=
-    contMDiffOn_leftChart_symm c d aD f (hL f hf)
+    contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) (hL f hf))
   have hmd_e : MDifferentiableAt (𝓡 3) 𝓘(ℝ, csModel)
       (leftChart c d aD.toHomeomorph hn3 f).symm (interiorLeft c d aD u) :=
     (hsymmsmooth.contMDiffAt
@@ -103,7 +107,7 @@ theorem mfderiv_rightChart_symm_comp_interiorRight
   have hsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞
       (rightChart c d aD.toHomeomorph hn3 g).symm
       (rightChart c d aD.toHomeomorph hn3 g).target :=
-    contMDiffOn_rightChart_symm c d aD g (hR g hg)
+    contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) (hR g hg))
   have hmd_e : MDifferentiableAt (𝓡 3) 𝓘(ℝ, csModel)
       (rightChart c d aD.toHomeomorph hn3 g).symm (interiorRight c d aD v) :=
     (hsymmsmooth.contMDiffAt
@@ -142,7 +146,7 @@ theorem mfderiv_leftChart_symm_comp_interiorLeft'
   let _ := csIsManifold c d aD.toHomeomorph
     (contDiffOn_reflectMap aD) (contDiffOn_reflectMapInv aD)
   exact mfderiv_leftChart_symm_comp_interiorLeft c d aD
-    (fun f hf => OrientationAssembly.mem_atlas_leftChart c d aD.toHomeomorph f hf) f hf u hu
+    (fun f hf => DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.mem_atlas_leftChart c d aD.toHomeomorph f hf) f hf u hu
 
 open DifferentialGeometry.Topology in
 theorem mfderiv_rightChart_symm_comp_interiorRight'
@@ -161,7 +165,7 @@ theorem mfderiv_rightChart_symm_comp_interiorRight'
   let _ := csIsManifold c d aD.toHomeomorph
     (contDiffOn_reflectMap aD) (contDiffOn_reflectMapInv aD)
   exact mfderiv_rightChart_symm_comp_interiorRight c d aD
-    (fun g hg => OrientationAssembly.mem_atlas_rightChart c d aD.toHomeomorph g hg) g hg v hv
+    (fun g hg => DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.mem_atlas_rightChart c d aD.toHomeomorph g hg) g hg v hv
 
 end ConnectedSumQuotient
 end DifferentialGeometry.Topology

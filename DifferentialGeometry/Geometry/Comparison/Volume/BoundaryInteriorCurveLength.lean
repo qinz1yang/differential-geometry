@@ -1,20 +1,19 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+module
 
-/-!
-Actual true-interior curves preserve arc length under their original-manifold inclusion.
-Original metric distance bounds every native competitor, using only genuine curve smoothness.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -22,13 +21,11 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
   [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
 
-private theorem interiorCurveLength_infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by simp
-
 theorem boundaryInterior_curve_length (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      interiorCurveLength_infty_ne_zero (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∀ (η : ℝ → U) (a b : ℝ), a ≤ b →
       ContMDiffOn 𝓘(ℝ) 𝓘(ℝ, E) 1 η (Icc a b) →
@@ -36,15 +33,15 @@ theorem boundaryInterior_curve_length (g : SmoothRiemannianMetric I M) :
         DifferentialGeometry.riemannianEDistOf g (η a : M) (η b : M) ≤
           ENNReal.ofReal (arcLength k η a b) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    interiorCurveLength_infty_ne_zero (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   intro η a b hab hη
   have hval : ContMDiff 𝓘(ℝ, E) I 1 (Subtype.val : U → M) :=
     (DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val
-      I ∞ interiorCurveLength_infty_ne_zero (M := M)).of_le (by simp)
+      I ∞ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)).of_le (by simp)
   have hlength : arcLength k η a b = arcLength g (fun t => (η t : M)) a b := by
     unfold arcLength
     apply intervalIntegral.integral_congr_Ioo_of_le hab
@@ -64,4 +61,4 @@ theorem boundaryInterior_curve_length (g : SmoothRiemannianMetric I M) :
     (hval.comp_contMDiffOn hη)
   exact hdist.trans_eq (congrArg ENNReal.ofReal hlength.symm)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

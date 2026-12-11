@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import Mathlib.Analysis.Calculus.FDeriv.Prod
+module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
+
+public section
 
 noncomputable section
 
@@ -34,7 +37,7 @@ theorem normGradSqFun_eq_chartGradientBilin_comp_inl
     exact hspatial.differentiableAt.mdifferentiableAt.mdifferentiableWithinAt
   rw [normGradSqFun_def, grad_norm_sq_eq_chartGradientBilin g alpha hslice hx]
   have hderiv :
-      fderiv ℝ (Tensor.Coordinates.scalarOnE (I := I) alpha (fun y => f y t))
+      fderiv ℝ (Coordinates.Fields.scalarOnE (I := I) alpha (fun y => f y t))
         (extChartAt I alpha x) =
       (fderiv ℝ (fun z : E × ℝ => f ((extChartAt I alpha).symm z.1) z.2)
         (extChartAt I alpha x, t)).comp (ContinuousLinearMap.inl ℝ E ℝ) := by

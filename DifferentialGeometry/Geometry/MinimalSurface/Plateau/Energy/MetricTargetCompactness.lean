@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
-import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DistanceMoments
-import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
-import Mathlib.Topology.MetricSpace.ProperSpace
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DistanceMoments
+
+public section
 
 section
 
@@ -19,21 +21,12 @@ open scoped Bundle Manifold ContDiff ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Geometry
 
-private theorem integral_openDisk_eq_closedDisk (F : ℂ → ℝ) :
-    (∫ z in ball (0 : ℂ) 1, F z) = ∫ z in closedBall (0 : ℂ) 1, F z := by
-  have hrestrict : (volume.restrict (closedBall (0 : ℂ) 1)).restrict (ball 0 1) =
-      volume.restrict (closedBall (0 : ℂ) 1) :=
-    Measure.restrict_eq_self_of_ae_mem ae_disk_interior
-  rw [Measure.restrict_restrict measurableSet_ball,
-    inter_eq_left.mpr ball_subset_closedBall] at hrestrict
-  rw [hrestrict]
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_aemeasurable_ae_tendsto_subseq_of_disk_energy_bounded
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hg : RiemannianMetricComplete g)
     (γ : freeLoop M) (u : ℕ → C(closedDisk, M)) {A : ℝ}
@@ -64,7 +57,7 @@ theorem exists_aemeasurable_ae_tendsto_subseq_of_disk_energy_bounded
   let eC : EMetricSpace C := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) C
   let : EMetricSpace C := eC
   let mC : MetricSpace C := EMetricSpace.toMetricSpace
-    (fun x y : C => DifferentialGeometry.Analysis.edist_ne_top_of_preconnected x y)
+    (fun x y : C => DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected x y)
   let : MetricSpace C := mC
   let : UniformSpace C := mC.toUniformSpace
   have hedist (x y : C) : edist x y = riemannianEDistOf g (x : M) (y : M) :=
@@ -120,13 +113,13 @@ theorem exists_aemeasurable_ae_tendsto_subseq_of_disk_energy_bounded
         (fun z => (riemannianEDistOf g (diskExtension (u n) z) (a i : M)).toReal ^ 2) :=
       funext fun z => congrArg (fun t : ℝ => t ^ 2) (congrFun (hprobe n i) z)
     rw [heq]
-    rw [integral_openDisk_eq_closedDisk]
+    rw [ball_integral_eq_closedBall]
     exact hB i n
   have hD : ∀ n i, (∫ z in ball (0 : ℂ) 1,
       ‖fderiv ℝ (fun w => dist (U n w) (a i)) z‖ ^ 2) ≤ 2 * A := by
     intro n i
     obtain ⟨L, hL⟩ := hLip n
-    rw [hprobe, integral_openDisk_eq_closedDisk]
+    rw [hprobe, ball_integral_eq_closedBall]
     exact (integral_norm_fderiv_disk_distance_sq_le g (u n) (a i : M)
       hL (hfinite n i)).trans (mul_le_mul_of_nonneg_left (henergy n) (by norm_num))
   obtain ⟨φ, v, hφ, hvm, hv⟩ :=

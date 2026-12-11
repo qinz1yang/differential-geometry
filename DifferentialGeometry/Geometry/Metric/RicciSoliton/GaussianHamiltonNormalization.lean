@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
 
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+
+public section
 
 noncomputable section
 
@@ -21,7 +23,7 @@ theorem isGaussianGradientRicciSoliton_exists_diffeomorph_of_hamiltonNormalized
     (hgaussian : isGaussianGradientRicciSoliton (E := E) g f sigma)
     (hnormal : hamiltonNormalized (I := I) g f sigma) :
     ∃ hsigma : 0 < sigma, ∃ Psi : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ E,
-      Diffeomorph.pullbackMetricCross euclideanMetric Psi =
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Psi =
           scaleMetric (I := I) sigma hsigma g ∧
         f = gaussianPotential.comp Psi.toContMDiffMap := by
   obtain ⟨hsigma, Psi, c, hmetric, hpotential⟩ := hgaussian
@@ -38,7 +40,7 @@ theorem isGaussianGradientRicciSoliton_exists_diffeomorph_of_hamiltonNormalized
       positivity
     linarith [hvalue x]
   have hgrad : gradFun (I := I) g f (Psi.symm 0) = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hmin
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hmin
       (f.contMDiff.mdifferentiableAt (by simp))
   have hscalar : metricScalarAt (I := I) g (Psi.symm 0) = 0 :=
     isGaussianGradientRicciSoliton_scalarCurvature_eq_zero

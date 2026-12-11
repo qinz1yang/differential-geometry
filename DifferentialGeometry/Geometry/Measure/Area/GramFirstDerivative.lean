@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
 
-/-! # First variation of a two-dimensional Gram density
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.SqrtGramDerivative
 
-Both tangent vectors and their base point may move, and the metric may vary.
-Independence is required only at the contact parameter; conformality is not
-required.
--/
+public section
 
 noncomputable section
 
@@ -19,10 +17,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-/-- Differentiate the actual area density of an independent moving tangent pair
-from the derivatives of its three actual Gram coefficients. -/
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hasDerivAt_tangentTwoJacobian
     {G : ℝ → SmoothRiemannianMetric I M} {x : ℝ → M}
     {v w : ∀ r, TangentSpace I (x r)} {t A' B' C' : ℝ}
@@ -40,11 +36,9 @@ theorem hasDerivAt_tangentTwoJacobian
     change 0 < twoJacobian (v t) (w t)
     rw [twoJacobian_eq_sqrt_det_gram]
     exact Real.sqrt_pos.mpr (Matrix.posDef_gram_of_linearIndependent hframe).det_pos
-  have hdet : (G t).inner (x t) (v t) (v t) * (G t).inner (x t) (w t) (w t) -
-      (G t).inner (x t) (v t) (w t) ^ 2 ≠ 0 := (Real.sqrt_pos.mp hpos).ne'
-  have hd := ((hA.mul hC).sub (hB.pow 2)).sqrt hdet
-  simpa only [tangentTwoJacobian, Pi.mul_apply, Pi.sub_apply, Pi.pow_apply,
-    Nat.reduceSub, pow_one, Nat.cast_ofNat,
-    mul_comm A' ((G t).inner (x t) (w t) (w t))] using hd
+  have hdetpos : 0 < (G t).inner (x t) (v t) (v t) *
+      (G t).inner (x t) (w t) (w t) - (G t).inner (x t) (v t) (w t) ^ 2 :=
+    (Real.sqrt_pos.mp (by simpa only [tangentTwoJacobian] using hpos))
+  exact DifferentialGeometry.Analysis.hasDerivAt_sqrt_det_gram hA hB hC hdetpos
 
 end DifferentialGeometry.Geometry

@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+
+public section
 
 open Set Topology
 
@@ -114,7 +118,7 @@ theorem exists_ball_pair_of_interior_essential_disk
   have hcloseN : Disjoint (closure (R.space \ N)) (interior N) := by
     rw [disjoint_left]
     intro y hy hyN
-    have hy' : y ∈ closure Nᶜ := closure_mono (fun _ hz => hz.2) hy
+    have hy' : y ∈ closure Nᶜ := closure_mono (fun _ hz => by exact hz.2) hy
     rw [closure_compl] at hy'
     exact hy' hyN
   have hlocal (y : EuclideanSpace ℝ (Fin 3)) (hyW : y ∈ W) (hyP : y ∉ P) :
@@ -159,21 +163,21 @@ theorem exists_ball_pair_of_interior_essential_disk
       exact hbR
     have hcover : A ∪ B ⊆ interior N ∪ R.spaceᶜ := by
       rcases hab with haA | haB <;> rcases hbb with hbA | hbB
-      · exact (hbN (IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+      · exact (hbN (subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
           (hpieceN A hAsub) ⟨a, haA, haN⟩ hbA)).elim
       · refine union_subset
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
             (hpieceN A hAsub) ⟨a, haA, haN⟩).trans subset_union_left) ?_
         rw [← hintc]
-        exact (IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+        exact (subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
           (hpieceR B hBsub) ⟨b, hbB, hbR'⟩).trans subset_union_right
       · refine union_subset ?_
-          ((IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+          ((subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
             (hpieceN B hBsub) ⟨a, haB, haN⟩).trans subset_union_left)
         rw [← hintc]
-        exact (IsPreconnected.subset_interior_of_disjoint_frontier hA.isPreconnected
+        exact (subset_interior_of_isPreconnected_of_disjoint_frontier hA.isPreconnected
           (hpieceR A hAsub) ⟨b, hbA, hbR'⟩).trans subset_union_right
-      · exact (hbN (IsPreconnected.subset_interior_of_disjoint_frontier hB.isPreconnected
+      · exact (hbN (subset_interior_of_isPreconnected_of_disjoint_frontier hB.isPreconnected
           (hpieceN B hBsub) ⟨a, haB, haN⟩ hbB)).elim
     intro hycl
     obtain ⟨z, hzC, hzR, hzN⟩ := mem_closure_iff_nhds.mp hycl C hC
@@ -187,7 +191,7 @@ theorem exists_ball_pair_of_interior_essential_disk
       rcases hcover hz' with h | h
       · exact hzN (interior_subset h)
       · exact h hzR
-  set Bs := closure (R.space \ N) ∪ D₀ ∪ D₁ with hBsdef
+  set Bs := closure (R.space \ N) ∪ D₀ ∪ D₁
   have hBsR : closure (R.space \ N) ⊆ R.space := closure_minimal sdiff_subset hRclosed
   have hsdiff : Bs \ P = interior R.space \ N := by
     ext z

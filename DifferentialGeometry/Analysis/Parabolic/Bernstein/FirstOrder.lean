@@ -1,11 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
-import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
+public import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
+
+public section
+
+section
 
 open Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
@@ -16,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem parabolic_cutoff_pow_mul_le
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ} {T ε t : ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ} {T ε t : ℝ}
     {χ : ℝ → M → ℝ} {x : M}
     (q : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (ht : t ∈ Icc 0 T) (hε : 0 ≤ ε)
@@ -62,7 +64,7 @@ theorem parabolic_cutoff_pow_mul_le
     q.space_diff_nhds.self_of_nhds hq0 (mul_nonneg (by norm_num) hu0)
     hv0 hε (by norm_num) q.grad_sq_le hun
   rw [hprod]
-  unfold gradientAt
+  unfold Family.gradientAt
   have hfirst := mul_le_mul_of_nonneg_left huP (pow_nonneg hq0 (p + 1))
   have hsecond := mul_le_mul_of_nonneg_left hqP hu0
   nlinarith only [hfirst, hsecond, hcross]
@@ -84,11 +86,11 @@ private theorem bernstein_first_order_algebra
   have hqv : 0 ≤ q * v := mul_nonneg hq.1 hv
   have hqu : q * u ≤ K ^ 2 :=
     (mul_le_of_le_one_left hu hq.2).trans huK
-  have hprod : q * (c * u * Real.sqrt u) ≤ c * K ^ 3 := by
+  have : q * (c * u * Real.sqrt u) ≤ c * K ^ 3 := by
     have h := mul_le_mul hqu hsqrt (Real.sqrt_nonneg u) (sq_nonneg K)
     have hc' := mul_le_mul_of_nonneg_left h hc
     nlinarith only [hc']
-  have herr := mul_le_mul_of_nonneg_left huK (mul_nonneg (by norm_num : (0 : ℝ) ≤ 9) hε)
+  have := mul_le_mul_of_nonneg_left huK (mul_nonneg (by norm_num : (0 : ℝ) ≤ 9) hε)
   have hzero : P₀ ≤ -(3 / 2) * q * v + c * K ^ 3 + 9 * ε * K ^ 2 := by
     linarith
   have hsp : 0 ≤ 2 * c * Real.sqrt u := by positivity
@@ -112,7 +114,7 @@ private theorem bernstein_first_order_algebra
   nlinarith only [h0, h1, hsecond, herr', hneg, hqv', hrest]
 
 private theorem cutoff_product_regularity
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ} {T ε t : ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ} {T ε t : ℝ}
     {χ : ℝ → M → ℝ} {x : M}
     (q : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (u : ℝ → M → ℝ) (p : ℕ)
@@ -139,7 +141,7 @@ private theorem cutoff_product_regularity
   fun_prop
 
 private theorem bernstein_combination_data
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ}
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x) (β : ℝ)
     (A B : ℝ → M → ℝ) (t : ℝ) (x : M)
     (huniq : UniqueDiffWithinAt ℝ (Icc 0 T) t)
@@ -182,7 +184,7 @@ private theorem bernstein_combination_data
   ring
 
 private theorem support_bernstein_data
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ} {T ε t : ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ} {T ε t : ℝ}
     {χ : ℝ → M → ℝ} {x : M}
     (q : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (u₀ u₁ u₂ : ℝ → M → ℝ) (c K α : ℝ)
@@ -235,7 +237,7 @@ private theorem support_bernstein_data
 
 theorem ParabolicCutoff.bernstein_first_order_estimate
     [I.Boundaryless]
-    {G : MetricConnectionFamily (I := I) (M := M) ℝ} {T ε : ℝ}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ} {T ε : ℝ}
     (cut : ParabolicCutoff G T ε) (u₀ u₁ u₂ : ℝ → M → ℝ) (c K α : ℝ)
     (hc : 0 ≤ c) (hK : 0 ≤ K) (hα : 0 ≤ α)
     (hTK : T * K ≤ α) (hsmall : 34 * ε * T ≤ 1 / 2)
@@ -306,7 +308,7 @@ theorem ParabolicCutoff.bernstein_first_order_estimate
     have hsupp : ∀ t ∈ Icc 0 T, 0 < t → ∀ x, w t x < 0 →
         ParabolicUpperSupportAt G T (fun _ y => (0 : TangentSpace I y)) w t x := by
       intro t ht htpos x hneg
-      have hpos : 0 < F t x := by
+      have : 0 < F t x := by
         have := add_nonneg hA (mul_nonneg hB ht.1)
         dsimp only [w] at hneg
         linarith

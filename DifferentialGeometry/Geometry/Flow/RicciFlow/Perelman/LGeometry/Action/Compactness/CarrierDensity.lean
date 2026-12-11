@@ -1,22 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.LowerSemicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.GeometricDensity
-import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierStrongConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.Sobolev
-import Mathlib.Topology.Metrizable.Basic
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.Sobolev
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.CarrierStrongConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.ActionDensity
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
-open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology
+namespace DifferentialGeometry.RicciFlow.Perelman
+
+open _root_.Bundle Filter Function MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -26,124 +27,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
-variable {D : RealTimeInterval}
-
-omit [IsManifold I ∞ M] [CompactSpace M] in
-private theorem exists_chart_buf
-    {m : Nat} (p : Fin m → M) (L : Fin m → Real)
-    (u : (i : Fin m) → timeH1 E (L i))
-    (htar : ∀ i (r : Icc (0 : Real) (L i)),
-      (u i).toFun r.1 ∈ (extChartAt I (p i)).target) :
-    ∃ K : Fin m → Set E,
-      (∀ i, IsCompact (K i)) ∧
-      (∀ i, K i ⊆ (extChartAt I (p i)).target) ∧
-      (∀ i (r : Icc (0 : Real) (L i)),
-        (u i).toFun r.1 ∈ interior (K i)) := by
-  classical
-  have hchoice (i : Fin m) : ∃ K : Set E,
-      IsCompact K ∧ IsClosed K ∧
-      (u i).toFun '' Icc (0 : Real) (L i) ⊆ interior K ∧
-      K ⊆ (extChartAt I (p i)).target := by
-    apply exists_compact_closed_between
-    · exact isCompact_Icc.image_of_continuousOn (u i).continuousOn_toFun
-    · exact isOpen_extChartAt_target (I := I) (p i)
-    · rintro _ ⟨r, hr, rfl⟩
-      exact htar i ⟨r, hr⟩
-  choose K hKc _ hinto hKtar using hchoice
-  refine ⟨K, hKc, hKtar, ?_⟩
-  intro i r
-  exact hinto i ⟨r.1, r.2, rfl⟩
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E] in
-private theorem eventually_mem_buf
-    {A : Type*} (f : A → E) (v : Nat → A → E) (K : Set E)
-    (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
-    (hv : TendstoUniformly v f atTop) :
-    ∀ᶠ n in atTop, ∀ r, v n r ∈ K := by
-  obtain ⟨δ, hδ, hthick⟩ :=
-    hfc.exists_thickening_subset_open isOpen_interior (by
-      rintro _ ⟨r, rfl⟩
-      exact hfK r)
-  have hclose := (Metric.tendstoUniformly_iff.mp hv) δ hδ
-  filter_upwards [hclose] with n hn
-  intro r
-  apply interior_subset
-  apply hthick
-  exact Metric.mem_thickening_iff.mpr
-    ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
-
-omit [FiniteDimensional ℝ E] in
-private theorem timeH1_uniform
-    {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
-    (hv : Tendsto v atTop (nhds u)) :
-    TendstoUniformly
-      (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
-      (fun r ↦ u.toFun r.1) atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  let C : Real := 1 + Real.sqrt L
-  have hC : 0 < C := by
-    dsimp only [C]
-    positivity
-  have hsub : Tendsto (fun n ↦ u - v n) atTop (nhds 0) :=
-    by simpa only [sub_self] using (tendsto_const_nhds.sub hv :
-      Tendsto (fun n ↦ u - v n) atTop (nhds (u - u)))
-  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (nhds 0) := by
-    have h := continuous_norm.tendsto (0 : timeH1 E L) |>.comp hsub
-    rw [norm_zero] at h
-    exact h.congr' (Eventually.of_forall fun _ ↦ rfl)
-  have hsmall : ∀ᶠ n in atTop, ‖u - v n‖ < ε / C :=
-    hnorm.eventually (Iio_mem_nhds (div_pos hε hC))
-  filter_upwards [hsmall] with n hn
-  intro r
-  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
-    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
-    have hneg := timeH1.toFun_smul (-1 : Real) (v n) r.2
-    simpa only [neg_one_smul, sub_eq_add_neg] using
-      congrArg (u.toFun r.1 + ·) hneg
-  rw [dist_eq_norm, ← hfun]
-  calc
-    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
-      (u - v n).norm_toFun_le_norm r.2
-    _ < C * (ε / C) := mul_lt_mul_of_pos_left hn hC
-    _ = ε := by field_simp
-
-omit [FiniteDimensional ℝ E] in
-private theorem timeH1_deriv_lim
-    {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
-    (hv : Tendsto v atTop (nhds u)) :
-    Tendsto (fun n ↦ (v n).deriv) atTop (nhds u.deriv) := by
-  exact (((timeH1.timeDeriv E L).continuous.tendsto u).comp hv).congr'
-    (Eventually.of_forall fun _ ↦ rfl)
-
-private theorem exists_flat_nonneg
-    {L : Real} (hL : 0 ≤ L) (u : timeH1 E L) :
-    ∃ w : Nat → timeH1 E L, ∃ f : Nat → Real → E,
-      (∀ n, ContDiff Real 1 (f n)) ∧
-        (∀ n, EqOn (w n).toFun (f n) (Icc (0 : Real) L)) ∧
-        (∀ n, f n 0 = u.toFun 0) ∧ (∀ n, f n L = u.toFun L) ∧
-        (∀ n, f n =ᶠ[nhds (0 : Real)] fun _ ↦ u.toFun 0) ∧
-        (∀ n, f n =ᶠ[nhds L] fun _ ↦ u.toFun L) ∧
-        Tendsto w atTop (nhds u) := by
-  rcases hL.eq_or_lt with hL0 | hLpos
-  · subst L
-    refine ⟨fun _ ↦ u, fun _ _ ↦ u.toFun 0, fun _ ↦ contDiff_const, ?_,
-      fun _ ↦ rfl, fun _ ↦ rfl, ?_, ?_, tendsto_const_nhds⟩
-    · intro n r hr
-      have hr0 : r = 0 := le_antisymm hr.2 hr.1
-      subst r
-      rfl
-    · exact fun _ ↦ Eventually.of_forall fun _ ↦ rfl
-    · exact fun _ ↦ Eventually.of_forall fun _ ↦ rfl
-  · obtain ⟨w, f, hf, hwf, hf0, hfL, hfg0, hfgL, hw, _⟩ :=
-      exists_flat_dense hLpos u
-    exact ⟨w, f, hf, hwf, hf0, hfL, hfg0, hfgL, hw⟩
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [I.Boundaryless] [CompactSpace M] in
 theorem lAction_chart_lim_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -195,12 +85,12 @@ theorem lAction_chart_lim_of_carrier
     Icc_subset_Icc (hleft i) (hright i)
   let kin : Fin m → Nat → Real := fun i n ↦
     ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) S.family (p i)
+      (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
       ((u i n).deriv r)
   let kinLim : Fin m → Real := fun i ↦
     ∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) S.family (p i)
+      (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r) ((uLim i).deriv r))
       ((uLim i).deriv r)
   let pot : Fin m → Nat → Real := fun i n ↦
@@ -224,7 +114,7 @@ theorem lAction_chart_lim_of_carrier
       exact ⟨by linarith [hleft i, hr.1], by
         linarith [hr2, hright i]⟩
     simpa only [kin, kinLim] using
-      chartKin_tendsto_of_carrier (I := I) hMet (p i) hL
+      DifferentialGeometry.Geometry.Operator.Family.Gram.chartKin_tendsto_of_carrier (I := I) hMet (p i) hL
         (fun r : Real ↦ T - (t i.castSucc + r) ^ 2) htc htreg
         (hKc i) (fun z hz => interior_subset (hKchart i hz)) (u i) (uLim i) (huK i) (huLimK i)
         (hu i) (hdu i)
@@ -289,9 +179,9 @@ theorem lAction_chart_lim_of_carrier
 
 omit [I.Boundaryless] [CompactSpace M] in
 theorem lAction_h1_lim_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -324,15 +214,15 @@ theorem lAction_h1_lim_of_carrier
       (nhds (lRegularizedAction S T gamma a b)) := by
   exact lAction_chart_lim_of_carrier S hMet hSc T a b t htmono ht0 htlast p alpha gamma
     u uLim hsrc hrep hsrcLim hrepLim K hKc hKchart huK huLimK
-    (fun i ↦ timeH1_uniform (u i) (uLim i) (hu i))
-    (fun i ↦ timeH1_deriv_lim (u i) (uLim i) (hu i))
+    (fun i ↦ timeH1_tendstoUniformly (u i) (uLim i) (hu i))
+    (fun i ↦ tendsto_deriv_of_tendsto_timeH1 (u i) (uLim i) (hu i))
     halpha huniform hreg
 
 omit [CompactSpace M] in
 theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -377,7 +267,7 @@ theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
     exact (extChartAt I (p i)).map_source (by
       simpa only [extChartAt_source] using hsrcLim i (hshift i r.2))
   obtain ⟨K, hKc, hKtar, huLimInt⟩ :=
-    exists_chart_buf p (fun i ↦ partitionIntervalLength t i) uLim htar
+    exists_compact_chart_buffers p (fun i ↦ partitionIntervalLength t i) uLim htar
   have hKchart (i : Fin m) :
       K i ⊆ interior (extChartAt I (p i)).target := by
     rw [(isOpen_extChartAt_target (I := I) (p i)).interior_eq]
@@ -386,7 +276,7 @@ theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
       (uLim i).toFun r.1 ∈ K i :=
     interior_subset (huLimInt i r)
   choose w v hvC1 hwv hv0 hvL hvg0 hvgL hw using fun i ↦
-    exists_flat_nonneg (hseg i) (uLim i)
+    exists_contDiff_one_approximation_flat_at_endpoints (hseg i) (uLim i)
   have hvlim (i : Fin m) : TendstoUniformly
       (fun n (r : Icc (0 : Real) (partitionIntervalLength t i)) ↦ v i n r.1)
       (fun r ↦ (uLim i).toFun r.1) atTop := by
@@ -394,13 +284,13 @@ theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
       (F := fun n (r : Icc (0 : Real) (partitionIntervalLength t i)) ↦ (w i n).toFun r.1)
       (F' := fun n r ↦ v i n r.1)
       (Eventually.of_forall fun n ↦ funext fun r ↦ hwv i n r.2)).mp
-        (timeH1_uniform (w i) (uLim i) (hw i))
+        (timeH1_tendstoUniformly (w i) (uLim i) (hw i))
   have hfc (i : Fin m) : IsCompact
       (range fun r : Icc (0 : Real) (partitionIntervalLength t i) ↦ (uLim i).toFun r.1) :=
     isCompact_range (uLim i).continuousOn_toFun.domRestrict
   have hev (i : Fin m) : ∀ᶠ n in atTop,
       ∀ r : Icc (0 : Real) (partitionIntervalLength t i), v i n r.1 ∈ K i :=
-    eventually_mem_buf
+    DifferentialGeometry.Topology.eventually_forall_mem_of_tendstoUniformly_of_isCompact_range
       (fun r : Icc (0 : Real) (partitionIntervalLength t i) ↦ (uLim i).toFun r.1)
       (fun n r ↦ v i n r.1) (K i) (hfc i) (huLimInt i) (hvlim i)
   have hall : ∀ᶠ n in atTop, ∀ i,
@@ -446,9 +336,9 @@ theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
 
 omit [CompactSpace M] in
 theorem lAction_c1_dense_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -483,9 +373,9 @@ theorem lAction_c1_dense_of_carrier
 
 omit [CompactSpace M] in
 theorem lRegularizedCostC1_le_action_of_chartH1_of_carrier
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b)
@@ -509,8 +399,8 @@ theorem lRegularizedCostC1_le_action_of_chartH1_of_carrier
     rintro r ⟨alpha, _, _, _, rfl⟩
     apply intervalIntegral.integral_nonneg hab
     intro s hs
-    change 0 ≤ (1 / 2 : ℝ) * (S.base.metric (T - s ^ 2)).inner (alpha s)
-      (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s) +
+    change 0 ≤ (1 / 2 : ℝ) * (S.metric (T - s ^ 2)).inner (alpha s)
+      (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha s) +
       2 * s ^ 2 * S.scalar (T - s ^ 2) (alpha s)
     exact add_nonneg (mul_nonneg (by norm_num)
       (lRegularizedSpeedSq_nonneg S T alpha s))
@@ -523,28 +413,28 @@ theorem lRegularizedCostC1_le_action_of_chartH1_of_carrier
     lRegularizedCostC1_le_bdd S T a b (gamma a) (gamma b) hbdd
       (alpha n) (halpha n) (hstart n) (hend n)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Analysis.Parabolic
 
 open Filter MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [TopologicalSpace.PseudoMetrizableSpace M] {D : RealTimeInterval}
+  [TopologicalSpace.PseudoMetrizableSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem exists_lRegularizedAction_c1_approx_const_nhds_endpoints
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (γ : ℝ → M)
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b)
@@ -564,9 +454,9 @@ theorem exists_lRegularizedAction_c1_approx_const_nhds_endpoints
   exact ⟨α, hα, ha, hb, hlim, hflatLeft, hflatRight⟩
 
 theorem exists_lRegularizedAction_c1_approx_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (γ : ℝ → M)
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b)
@@ -581,9 +471,9 @@ theorem exists_lRegularizedAction_c1_approx_of_absolutelyContinuousOnInterval
   exact ⟨α, hα, ha, hb, hlim⟩
 
 theorem exists_lRegularizedAction_c1_lt_const_nhds_endpoints
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (γ : ℝ → M)
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b)
@@ -597,9 +487,9 @@ theorem exists_lRegularizedAction_c1_lt_const_nhds_endpoints
   exact ⟨α n, hα n, ha n, hb n, hn, hflatLeft n, hflatRight n⟩
 
 theorem exists_lRegularizedAction_c1_lt_of_absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : ℝ) (hab : a ≤ b) (γ : ℝ → M)
     (hγ : Manifold.absolutelyContinuousOnInterval I γ a b)
     (hint : IntervalIntegrable (lRegularizedLagrangian S T γ) volume a b)
@@ -610,4 +500,4 @@ theorem exists_lRegularizedAction_c1_lt_of_absolutelyContinuousOnInterval
     exists_lRegularizedAction_c1_lt_const_nhds_endpoints S hMet hSc T a b hab γ hγ hint hclock hε
   exact ⟨α, hα, ha, hb, hact⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

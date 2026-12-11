@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Exponential.LocalAddition.Basic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.LocalAddition.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential.LocalAddition
+namespace DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -51,6 +55,6 @@ lemma targetCoordinates_fderiv_vertical
   rw [(targetCoordinates_hasFDerivAt (I := I) g p n hn).fderiv]
   simp [DifferentialGeometry.PhaseFlow.freeDiagCLE]
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential.LocalAddition
+end DifferentialGeometry.Geometry.Exponential.LocalAddition.Coordinates
 
 end

@@ -1,24 +1,16 @@
-import
-DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
+module
 
-/-!
-# The actual two-piece restriction of an inner mixed seam
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
 
-An inner seam has two non-frozen endpoint pieces. Restricting their cut carrier and gluing only
-that seam gives an actual elementary local presentation without assigning product structures
-to any unrelated frozen piece. Omitted seams remain actual external boundary sides, including
-the two sides of a host self seam. Product certificates are transferred by the real selected
-local piece diffeomorphisms and their full half-collar equations.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization
-namespace MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
+
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
 theorem sidePiece_pairSide (j : Fin σ.toTorus.pairing.count) (b : Bool) :
@@ -57,7 +49,7 @@ abbrev selectedCarrier (j : Fin σ.toTorus.pairing.count) : CompactCarrier.{u} :
   σ.toTorus.restrictAlongCarrier (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
     (TorusPresentation.externalPiece_not_mem_of_closed _ _)
 
-instance selectedCarrier_charts (j : Fin σ.toTorus.pairing.count) :
+instance selectedCarrierCharts (j : Fin σ.toTorus.pairing.count) :
     ChartedSpace (EuclideanHalfSpace 3) (σ.selectedCarrier j).Carrier :=
   (σ.selectedCarrier j).charts
 
@@ -67,7 +59,7 @@ instance selectedCarrier_smooth (j : Fin σ.toTorus.pairing.count) :
 
 abbrev selectedTorus (j : Fin σ.toTorus.pairing.count) :
     TorusPresentation (σ.selectedCarrier j) :=
-  σ.toTorus.selectedLocal_presentation (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
+  σ.toTorus.selectedLocalPresentation (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
     (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     ⟨σ.toTorus.leftPiece j, σ.toTorus.left_mem_seamPair j⟩
 
@@ -80,7 +72,7 @@ def selectedElementary (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot) :
   piece i := ((σ.piece (σ.toTorus.subIndex (σ.toTorus.seamPair j) i)
     (σ.not_mem_frozen_of_mem_seamPair hj
       (σ.toTorus.subIndex_mem (σ.toTorus.seamPair j) i))).transfer
-        (σ.toTorus.selectedLocal_transfer (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
+        (σ.toTorus.selectedLocalTransfer (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
           (TorusPresentation.externalPiece_not_mem_of_closed _ _)
           ⟨σ.toTorus.leftPiece j, σ.toTorus.left_mem_seamPair j⟩
           (σ.toTorus.subIndex_mem (σ.toTorus.seamPair j) i))).congrIndex
@@ -89,12 +81,6 @@ def selectedElementary (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot) :
 @[simp]
 theorem selectedElementary_toTorus (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot) :
     (σ.selectedElementary j hj).toTorus = σ.selectedTorus j := rfl
-
-theorem selectedElementary_pairing_count (j : Fin σ.toTorus.pairing.count)
-    (hj : j ∉ σ.prot) :
-    (σ.selectedElementary j hj).toTorus.pairing.count = 1 := by
-  change ({j} : Finset (Fin σ.toTorus.pairing.count)).card = 1
-  exact Finset.card_singleton j
 
 abbrev selectedIndex (j : Fin σ.toTorus.pairing.count) :
     Fin ({j} : Finset (Fin σ.toTorus.pairing.count)).card := ⟨0, by simp⟩
@@ -186,7 +172,7 @@ def selectedRestrictDiffeomorph (j : Fin σ.toTorus.pairing.count)
   have hAll : ∀ k, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S →
       k ∈ ({j} : Finset (Fin T.pairing.count)) :=
     fun k hk => Finset.mem_singleton.mpr (hint k hk.1 hk.2)
-  let e := T.restrictAlongHomeomorph_of_all S {j} (σ.selectedInternal j) hAll
+  let e := T.restrictAlongHomeomorphOfAll S {j} (σ.selectedInternal j) hAll
   refine { e with contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
   · apply (T.contMDiff_restrictCarrier_iff S hext e).mpr
     exact T.contMDiff_restrictAlongMap S {j} (σ.selectedInternal j) hext
@@ -195,7 +181,7 @@ def selectedRestrictDiffeomorph (j : Fin σ.toTorus.pairing.count)
     have heq : T.restrictAlongMap S {j} (σ.selectedInternal j) ∘ e.symm = Subtype.val := by
       funext x
       exact congrArg Subtype.val (e.apply_symm_apply x)
-    have hs : ContMDiffOn (𝓡∂ 3) (NoCuts.carrier Q).model ∞
+    have hs : ContMDiffOn (𝓡∂ 3) (Geometrization.carrier Q).model ∞
         (T.restrictAlongMap S {j} (σ.selectedInternal j) ∘ e.symm) Set.univ := by
       rw [heq]
       exact (T.contMDiff_restrictCarrier_val S hext).contMDiffOn
@@ -226,5 +212,5 @@ def selectedRegionDiffeomorph (j : Fin σ.toTorus.pairing.count)
         T.cutCarrier.kind hk.symm e.symm).mpr e.symm.contMDiff }
   exact d.symm
 
-end MixedStage
-end GC.Seifert.RelativeNormalization
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

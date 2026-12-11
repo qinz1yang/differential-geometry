@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Derived
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBase
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBase
+
+@[expose] public section
 
 open Set
 
@@ -48,12 +51,12 @@ theorem IsRelFace.convexHull_subset_of_mem {τ : Finset E} {d : Finset (Finset E
   convexHull_min (h.subset s hs) (convex_convexHull ℝ _)
 
 variable (hL : L.faces ⊆ K.faces) (hL' : IsSubdivision L' L)
-  (hc : ∀ s ∈ K.faces, c s ∈ openSimplex s)
+  (hc : ∀ s ∈ K.faces, c s ∈ Analysis.Convex.openSimplex s)
 
 include hL
 
 theorem notMem_space_of_notMem_faces {s : Finset E} (hs : s ∈ K.faces) (hsL : s ∉ L.faces) {x : E}
-    (hx : x ∈ openSimplex s) : x ∉ L.space := by
+    (hx : x ∈ Analysis.Convex.openSimplex s) : x ∉ L.space := by
   intro hxL
   obtain ⟨t, ht, hxt⟩ := L.mem_space_iff.mp hxL
   exact hsL (L.down_closed ht (face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hL ht) hx hxt)
@@ -96,7 +99,7 @@ theorem IsRelFace.exists_vertex_avoiding {τ : Finset E} {d : Finset (Finset E)}
         (h.subset u' (Finset.mem_of_mem_erase hu') (Finset.mem_coe.mpr hw)) hvu hvu'
     · exact weights_eq_zero_of_subset_of_notMem (K.indep huK) hu'u.subset
         (convexHull_mono (Finset.coe_subset.mpr (htop' s hs))
-          (openSimplex_subset_convexHull _ (hc s (h.subset_faces s (Finset.mem_of_mem_erase hs)))))
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (hc s (h.subset_faces s (Finset.mem_of_mem_erase hs)))))
         hvu hvu'
   · rw [Finset.not_nonempty_iff_eq_empty] at hrest
     rcases τ.eq_empty_or_nonempty with hτ | hτ
@@ -138,12 +141,12 @@ theorem IsRelFace.points_subset {τ : Finset E} {d : Finset (Finset E)} (h : IsR
   · exact h.subset u hu (Finset.mem_coe.mpr hx)
   · obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp hx
     exact convexHull_mono (Finset.coe_subset.mpr (htop s hs))
-      (openSimplex_subset_convexHull _ (hc s (h.subset_faces s hs)))
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (hc s (h.subset_faces s hs)))
 
 omit hL hL' in
 theorem IsRelFace.mem_openSimplex_top {τ : Finset E} {d : Finset (Finset E)}
     (h : IsRelFace K L L' τ d) {u : Finset E} (hu : u ∈ d) (htop : ∀ s ∈ d, s ⊆ u) {x : E}
-    (hx : x ∈ openSimplex (τ ∪ d.image c)) : x ∈ openSimplex u := by
+    (hx : x ∈ Analysis.Convex.openSimplex (τ ∪ d.image c)) : x ∈ Analysis.Convex.openSimplex u := by
   obtain ⟨l, hl₀, hl₁, hlx⟩ := hx
   have huK := h.subset_faces u hu
   have hpts := h.points_subset hc hu htop
@@ -160,7 +163,7 @@ theorem IsRelFace.mem_openSimplex_top {τ : Finset E} {d : Finset (Finset E)}
   have hcu : c u ∈ τ ∪ d.image c := Finset.mem_union_right _ (Finset.mem_image_of_mem c hu)
   refine Finset.sum_pos' (fun w hw => mul_nonneg (hl₀ w hw).le
     (weights_nonneg (hpts (Finset.mem_coe.mpr hw)) hv)) ⟨c u, hcu, mul_pos (hl₀ _ hcu) ?_⟩
-  exact (mem_openSimplex_self_iff (K.indep huK) (openSimplex_subset_convexHull _ (hc u huK))).mp
+  exact (mem_openSimplex_self_iff (K.indep huK) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (hc u huK))).mp
     (hc u huK) v hv
 
 omit hL hL' in
@@ -200,7 +203,7 @@ theorem IsRelFace.top_coeff_le {τ τ' : Finset E} {d d' : Finset (Finset E)}
       (weights_nonneg (hpts' (Finset.mem_coe.mpr hw)) hv))
       (Finset.mem_union_right _ (Finset.mem_image_of_mem c hu'))
   have hpos : 0 < weights u (c u) v :=
-    (mem_openSimplex_self_iff (K.indep huK) (openSimplex_subset_convexHull _ (hc u huK))).mp
+    (mem_openSimplex_self_iff (K.indep huK) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (hc u huK))).mp
       (hc u huK) v hv
   rw [← heq, hleft] at hright
   exact le_of_mul_le_mul_right hright hpos
@@ -224,7 +227,7 @@ theorem IsRelFace.erase_top_eq {τ : Finset E} {d : Finset (Finset E)} (h : IsRe
 omit hL hL' hc in
 theorem mem_openSimplex_erase_of_coeff_lt {S : Finset E} {l : E → ℝ} (hl₀ : ∀ w ∈ S, 0 < l w)
     (hl₁ : ∑ w ∈ S, l w = 1) {x : E} (hlx : ∑ w ∈ S, l w • w = x) {p : E} (hp : p ∈ S)
-    (hlt : l p < 1) : (1 - l p)⁻¹ • (x - l p • p) ∈ openSimplex (S.erase p) := by
+    (hlt : l p < 1) : (1 - l p)⁻¹ • (x - l p • p) ∈ Analysis.Convex.openSimplex (S.erase p) := by
   have hne0 : 1 - l p ≠ 0 := (sub_pos.mpr hlt).ne'
   refine ⟨fun w => l w / (1 - l p),
     fun w hw => div_pos (hl₀ w (Finset.mem_of_mem_erase hw)) (sub_pos.mpr hlt), ?_, ?_⟩
@@ -271,7 +274,7 @@ theorem eq_singleton_of_coeff_eq_one {S : Finset E} {l : E → ℝ} (hl₀ : ∀
 theorem IsRelFace.eq_of_mem_openSimplex_aux :
     ∀ (n : ℕ) {τ τ' : Finset E} {d d' : Finset (Finset E)}, d.card ≤ n →
       IsRelFace K L L' τ d → IsRelFace K L L' τ' d' → ∀ {x : E},
-        x ∈ openSimplex (τ ∪ d.image c) → x ∈ openSimplex (τ' ∪ d'.image c) →
+        x ∈ Analysis.Convex.openSimplex (τ ∪ d.image c) → x ∈ Analysis.Convex.openSimplex (τ' ∪ d'.image c) →
           τ = τ' ∧ d = d' := by
   intro n
   induction n with
@@ -287,7 +290,7 @@ theorem IsRelFace.eq_of_mem_openSimplex_aux :
       · exact h0
     rw [Finset.image_empty, Finset.union_empty] at hx
     have hxL : x ∈ L.space :=
-      hL'.space_eq ▸ L'.convexHull_subset_space hτ (openSimplex_subset_convexHull τ hx)
+      hL'.space_eq ▸ L'.convexHull_subset_space hτ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hx)
     rcases d'.eq_empty_or_nonempty with hd' | hd'
     · subst hd'
       rw [Finset.image_empty, Finset.union_empty] at hx'
@@ -306,7 +309,7 @@ theorem IsRelFace.eq_of_mem_openSimplex_aux :
     rcases d.eq_empty_or_nonempty with hd | hd
     · exact ih (by rw [hd]; simp) h h' hx hx'
     obtain ⟨u, hu, htop⟩ := h.flag.exists_top hd
-    have hxu : x ∈ openSimplex u := h.mem_openSimplex_top hc hu htop hx
+    have hxu : x ∈ Analysis.Convex.openSimplex u := h.mem_openSimplex_top hc hu htop hx
     rcases d'.eq_empty_or_nonempty with hd' | hd'
     · subst hd'
       rw [Finset.image_empty, Finset.union_empty] at hx'
@@ -317,7 +320,7 @@ theorem IsRelFace.eq_of_mem_openSimplex_aux :
           · exact absurd hne Finset.not_nonempty_empty
         · exact h0
       have hxL : x ∈ L.space :=
-        hL'.space_eq ▸ L'.convexHull_subset_space hτ' (openSimplex_subset_convexHull τ' hx')
+        hL'.space_eq ▸ L'.convexHull_subset_space hτ' (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ' hx')
       exact absurd hxL (notMem_space_of_notMem_faces hL (h.subset_faces u hu) (h.notMem u hu) hxu)
     obtain ⟨u', hu', htop'⟩ := h'.flag.exists_top hd'
     have huu' : u = u' := face_eq_of_mem_openSimplex K (h.subset_faces u hu)
@@ -406,18 +409,18 @@ theorem IsRelFace.eq_of_mem_openSimplex_aux :
 
 theorem IsRelFace.eq_of_mem_openSimplex {τ τ' : Finset E} {d d' : Finset (Finset E)}
     (h : IsRelFace K L L' τ d) (h' : IsRelFace K L L' τ' d') {x : E}
-    (hx : x ∈ openSimplex (τ ∪ d.image c)) (hx' : x ∈ openSimplex (τ' ∪ d'.image c)) :
+    (hx : x ∈ Analysis.Convex.openSimplex (τ ∪ d.image c)) (hx' : x ∈ Analysis.Convex.openSimplex (τ' ∪ d'.image c)) :
     τ = τ' ∧ d = d' :=
   IsRelFace.eq_of_mem_openSimplex_aux hL hL' hc d.card le_rfl h h' hx hx'
 
 omit [DecidableEq E] hL hL' hc in
 theorem not_affineCombination_of_mem_openSimplex {T : Finset E}
-    (hT : AffineIndependent ℝ ((↑) : T → E)) {p : E} (hp : p ∈ openSimplex T) {τ : Finset E}
+    (hT : AffineIndependent ℝ ((↑) : T → E)) {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) {τ : Finset E}
     (hτ : τ ⊂ T) {S : Finset E} (hS : (S : Set E) ⊆ convexHull ℝ (τ : Set E)) :
     ¬ ∃ a : E → ℝ, ∑ w ∈ S, a w = 1 ∧ ∑ w ∈ S, a w • w = p := by
   classical
   rintro ⟨a, ha₁, hap⟩
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
   have hpos := (mem_openSimplex_self_iff hT hpT).mp hp
   obtain ⟨v, hvT, hvτ⟩ := Finset.exists_of_ssubset hτ
   have hmem : ∀ w ∈ S, w ∈ convexHull ℝ (τ : Set E) := fun w hw => hS (Finset.mem_coe.mpr hw)
@@ -457,7 +460,7 @@ theorem IsRelFace.exists_ssubset_rest_subset {τ : Finset E} {d : Finset (Finset
     · exact h.subset u' (Finset.mem_of_mem_erase hu') (Finset.mem_coe.mpr hx)
     · obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp hx
       exact convexHull_mono (Finset.coe_subset.mpr (htop' s hs))
-        (openSimplex_subset_convexHull _ (hc s (h.subset_faces s (Finset.mem_of_mem_erase hs))))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (hc s (h.subset_faces s (Finset.mem_of_mem_erase hs))))
   · rw [Finset.not_nonempty_iff_eq_empty] at hrest
     rw [hrest, Finset.image_empty, Finset.union_empty]
     rcases τ.eq_empty_or_nonempty with hτ | hτ
@@ -573,7 +576,7 @@ theorem IsRelFace.exists_sub {τ : Finset E} {d : Finset (Finset E)} (h : IsRelF
 
 omit hL in
 theorem exists_relFace_of_mem_openSimplex_aux :
-    ∀ (n : ℕ) {u : Finset E}, u.card ≤ n → u ∈ K.faces → ∀ {x : E}, x ∈ openSimplex u →
+    ∀ (n : ℕ) {u : Finset E}, u.card ≤ n → u ∈ K.faces → ∀ {x : E}, x ∈ Analysis.Convex.openSimplex u →
       ∃ (τ : Finset E) (d : Finset (Finset E)), IsRelFace K L L' τ d ∧ (∀ s ∈ d, s ⊆ u) ∧
         (τ : Set E) ⊆ convexHull ℝ (u : Set E) ∧
         x ∈ convexHull ℝ ((τ ∪ d.image c : Finset E) : Set E) := by
@@ -585,7 +588,7 @@ theorem exists_relFace_of_mem_openSimplex_aux :
   | succ n ih =>
     intro u hcard hu x hx
     have hindep := K.indep hu
-    have hxu : x ∈ convexHull ℝ (u : Set E) := openSimplex_subset_convexHull u hx
+    have hxu : x ∈ convexHull ℝ (u : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hx
     by_cases huL : u ∈ L.faces
     · have hxL : x ∈ L'.space := hL'.space_eq ▸ L.convexHull_subset_space huL hxu
       obtain ⟨τ, hτ, hxτ⟩ := exists_face_mem_openSimplex L' hxL
@@ -597,8 +600,8 @@ theorem exists_relFace_of_mem_openSimplex_aux :
       · exact (subset_convexHull ℝ _).trans
           (hL'.convexHull_subset_of_mem_openSimplex huL hτ hxτ hxu)
       · rw [Finset.image_empty, Finset.union_empty]
-        exact openSimplex_subset_convexHull τ hxτ
-    have hcu : c u ∈ convexHull ℝ (u : Set E) := openSimplex_subset_convexHull u (hc u hu)
+        exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hxτ
+    have hcu : c u ∈ convexHull ℝ (u : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u (hc u hu)
     have hw : ∀ v ∈ u, 0 < weights u x v := (mem_openSimplex_self_iff hindep hxu).mp hx
     have hμ : ∀ v ∈ u, 0 < weights u (c u) v := (mem_openSimplex_self_iff hindep hcu).mp (hc u hu)
     obtain ⟨v₀, hv₀, hmin⟩ :=
@@ -648,7 +651,7 @@ theorem exists_relFace_of_mem_openSimplex_aux :
       have hw'v₀ : w' v₀ = 0 := by
         simp only [w', hrdef]
         rw [div_mul_cancel₀ _ (hμ v₀ hv₀).ne', sub_self, zero_div]
-      obtain ⟨t, htu, htne, hyt⟩ := exists_openSimplex_of_mem_convexHull hy
+      obtain ⟨t, htu, htne, hyt⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hy
       have htne' : t ≠ u := by
         intro htu'
         subst htu'
@@ -712,7 +715,7 @@ theorem exists_relFace_of_mem_openSimplex_aux :
 
 omit hL in
 theorem exists_relFace_of_mem_openSimplex {u : Finset E} (hu : u ∈ K.faces) {x : E}
-    (hx : x ∈ openSimplex u) :
+    (hx : x ∈ Analysis.Convex.openSimplex u) :
     ∃ (τ : Finset E) (d : Finset (Finset E)), IsRelFace K L L' τ d ∧ (∀ s ∈ d, s ⊆ u) ∧
       (τ : Set E) ⊆ convexHull ℝ (u : Set E) ∧
       x ∈ convexHull ℝ ((τ ∪ d.image c : Finset E) : Set E) :=
@@ -753,15 +756,15 @@ noncomputable def relDerived : Geometry.SimplicialComplex ℝ E where
     exact h.affineIndependent hL hL' hc
   inter_subset_convexHull := by
     rintro f g ⟨τ, d, h, rfl⟩ ⟨τ', d', h', rfl⟩ x ⟨hxf, hxg⟩
-    obtain ⟨T, hTf, hTne, hxT⟩ := exists_openSimplex_of_mem_convexHull hxf
-    obtain ⟨T', hTg, hTne', hxT'⟩ := exists_openSimplex_of_mem_convexHull hxg
+    obtain ⟨T, hTf, hTne, hxT⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxf
+    obtain ⟨T', hTg, hTne', hxT'⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hxg
     obtain ⟨τ₁, d₁, h₁, -, -, rfl⟩ := h.exists_sub hTf hTne
     obtain ⟨τ₂, d₂, h₂, -, -, rfl⟩ := h'.exists_sub hTg hTne'
     obtain ⟨hτ, hd⟩ := h₁.eq_of_mem_openSimplex hL hL' hc h₂ hxT hxT'
     subst hτ
     subst hd
     exact convexHull_mono (subset_inter (Finset.coe_subset.mpr hTf) (Finset.coe_subset.mpr hTg))
-      (openSimplex_subset_convexHull _ hxT)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxT)
 
 theorem mem_relDerived_faces_iff {f : Finset E} :
     f ∈ (relDerived hL hL' hc).faces ↔

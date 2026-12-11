@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.Naturality
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -16,11 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-private local instance : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 
 private def tensor02PullbackEquiv (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
     Tensor0SSpace 2 J (Φ x) ≃L[ℝ] Tensor0SSpace 2 I x :=
@@ -41,15 +39,15 @@ private theorem tensor02PullbackEquiv_apply (Φ : M ≃ₘ⟮I, J⟯ N) (x : M)
 
 omit [T2Space N] in
 private theorem iteratedDerivWithin_pullbackTensor02FieldCross
-    (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Tensor0SField (I := J) (M := N) ∞ 2)
+    (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Coordinates.Field.Tensor0SField (I := J) (M := N) ∞ 2)
     (b : ℕ) (x : M) {s : Set ℝ} (hs : UniqueDiffOn ℝ s) {t : ℝ} (ht : t ∈ s) :
-    iteratedDerivWithin b (fun u => pullbackTensor02FieldCross Φ (A u) x) s t =
+    iteratedDerivWithin b (fun u => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A u) x) s t =
       tensor02PullbackEquiv Φ x (iteratedDerivWithin b (fun u => A u (Φ x)) s t) := by
-  have hf : (fun u => pullbackTensor02FieldCross Φ (A u) x) =
+  have hf : (fun u => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A u) x) =
       (tensor02PullbackEquiv Φ x) ∘ (fun u => A u (Φ x)) := by
     funext u
     ext v
-    exact (pullbackTensor02FieldCross_apply Φ (A u) x v).trans
+    exact (Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply Φ (A u) x v).trans
       (tensor02PullbackEquiv_apply Φ x (A u (Φ x)) v).symm
   rw [hf]
   exact congrArg (fun T => T (fun _ => (1 : ℝ)))
@@ -58,15 +56,14 @@ private theorem iteratedDerivWithin_pullbackTensor02FieldCross
 
 omit [T2Space N] in
 theorem pullbackTensor02FieldCross_eq_iteratedDerivWithin
-    (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Tensor0SField (I := J) (M := N) ∞ 2)
-    (A' : Tensor0SField (I := J) (M := N) ∞ 2) (b : ℕ)
+    (Φ : M ≃ₘ⟮I, J⟯ N) (A : ℝ → Coordinates.Field.Tensor0SField (I := J) (M := N) ∞ 2)
+    (A' : Coordinates.Field.Tensor0SField (I := J) (M := N) ∞ 2) (b : ℕ)
     {s : Set ℝ} (hs : UniqueDiffOn ℝ s) {t : ℝ} (ht : t ∈ s)
     (hA : ∀ y, A' y = iteratedDerivWithin b (fun u => A u y) s t) (x : M) :
-    pullbackTensor02FieldCross Φ A' x =
-      iteratedDerivWithin b (fun u => pullbackTensor02FieldCross Φ (A u) x) s t := by
+    Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ A' x =
+      iteratedDerivWithin b (fun u => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (A u) x) s t := by
   rw [iteratedDerivWithin_pullbackTensor02FieldCross Φ A b x hs ht]
   ext v
-  rw [pullbackTensor02FieldCross_apply, tensor02PullbackEquiv_apply, hA]
+  rw [Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, tensor02PullbackEquiv_apply, hA]
 
-
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.Naturality

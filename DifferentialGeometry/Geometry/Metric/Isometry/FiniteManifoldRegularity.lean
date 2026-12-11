@@ -1,25 +1,66 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingFrameExamples
+module
 
-/-!
-# Finite manifold regularity of the same metric diffeomorphism
+public import DifferentialGeometry.Geometry.Metric.Splitting.RealLineSplitting
+public import DifferentialGeometry.Geometry.Metric.Isometry.FiniteRegularity
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Units.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.WithTop
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.ENat.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.Neighborhoods
 
-Actual native chart coefficients satisfy the metric bootstrap equation. Identifying the two
-model spaces by the original differential upgrades both directions of the same equivalence.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.MetricIsometry
+namespace DifferentialGeometry.Geometry.Metric.Isometry
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -32,7 +73,7 @@ variable {E F H G M N : Type*}
   [IsManifold I ((r : ℕ∞ω) + 2) M] [IsManifold J ((r : ℕ∞ω) + 2) N]
   [IsManifold I 1 M] [IsManifold J 1 N]
 
-private def coordinateMetric
+def coordinateMetric
     (h : ContMDiffRiemannianMetric J ((r : ℕ∞ω) + 1) F (TangentSpace J : N → Type _))
     (a : E → N) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
   let B : F →L[ℝ] F →L[ℝ] ℝ := h.inner (a y)
@@ -68,7 +109,7 @@ private theorem coordinateMetric_coercive
   exact hv (hinj (hz.trans (map_zero _).symm))
 
 omit [FiniteDimensional ℝ F] in
-private theorem metric_map_regular
+theorem metric_map_regular
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (h : ContMDiffRiemannianMetric J ((r : ℕ∞ω) + 1) F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N r) (hr : 2 ≤ r)
@@ -83,15 +124,15 @@ private theorem metric_map_regular
     IsCoercive.continuousDualEquivOfFiniteDimensional
   intro x
   let L : E ≃L[ℝ] F := f.mfderivToContinuousLinearEquiv hr0 x
-  let a := DifferentialGeometry.PartialDiffeomorph.extChartAt I ((r : ℕ∞ω) + 2) x
+  let a := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I ((r : ℕ∞ω) + 2) x
   let l : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, F) E F ((r : ℕ∞ω) + 2) :=
     { toEquiv := L.toLinearEquiv.toEquiv
       contMDiff_toFun := L.contDiff.contMDiff
       contMDiff_invFun := L.symm.contDiff.contMDiff }
-  let b := (DifferentialGeometry.PartialDiffeomorph.extChartAt J
+  let b := (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt J
     ((r : ℕ∞ω) + 2) (f x)).trans l.symm.toPartialDiffeomorph
-  let ar := DifferentialGeometry.PartialDiffeomorph.ofLE a hrr
-  let br := DifferentialGeometry.PartialDiffeomorph.ofLE b hrr
+  let ar := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE a hrr
+  let br := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ofLE b hrr
   let P := (ar.symm.trans f.toPartialDiffeomorph).trans br
   have hax : x ∈ a.source := mem_extChartAt_source x
   have hbx : f x ∈ b.source := ⟨mem_extChartAt_source (f x), mem_univ _⟩
@@ -158,7 +199,7 @@ private theorem metric_map_regular
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
   [IsManifold I ((r : ℕ∞ω) + 2) M] [IsManifold J ((r : ℕ∞ω) + 2) N] in
-private theorem metric_inverse_preserves
+theorem metric_inverse_preserves
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (h : ContMDiffRiemannianMetric J ((r : ℕ∞ω) + 1) F (TangentSpace J : N → Type _))
     (f : Diffeomorph I J M N r) (hr : 2 ≤ r)
@@ -211,7 +252,7 @@ theorem upgradeMetricDiffeomorph_toEquiv
       h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w)) :
     (upgradeMetricDiffeomorph g h f hr hpull).toEquiv = f.toEquiv := rfl
 
-open DifferentialGeometry.Geometry.ExactSplitting in
+open DifferentialGeometry.Geometry.Metric.Splitting in
 def realMetricIdentityUpgrade : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ 4 :=
   upgradeMetricDiffeomorph (r := 2) realFrameMetric realFrameMetric
     (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ 2) le_rfl (by
@@ -224,4 +265,4 @@ def realMetricIdentityUpgrade : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ �
 
 theorem realMetricIdentityUpgrade_apply (x : ℝ) : realMetricIdentityUpgrade x = x := rfl
 
-end DifferentialGeometry.Geometry.MetricIsometry
+end DifferentialGeometry.Geometry.Metric.Isometry

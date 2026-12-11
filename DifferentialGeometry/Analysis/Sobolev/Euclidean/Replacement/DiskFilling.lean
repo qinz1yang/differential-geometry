@@ -1,13 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.MeasureTheory.Integral.Average
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Filter
@@ -17,71 +17,6 @@ open scoped Topology NNReal ENNReal
 namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-
-private theorem lipschitz_circle_parameter :
-    LipschitzWith ⟨2 * Real.pi, by positivity⟩
-      (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) := by
-  have hd (t : ℝ) : HasDerivAt (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi))
-      ((2 * Real.pi) • (circleMap 0 1 (2 * Real.pi * t - Real.pi) * Complex.I)) t := by
-    have hθ : HasDerivAt (fun t : ℝ => 2 * Real.pi * t - Real.pi) (2 * Real.pi) t := by
-      simpa using ((hasDerivAt_id t).const_mul (2 * Real.pi)).sub_const Real.pi
-    exact (hasDerivAt_circleMap 0 1 (2 * Real.pi * t - Real.pi)).scomp t hθ
-  apply lipschitzWith_of_nnnorm_deriv_le (fun t => (hd t).differentiableAt)
-  intro t
-  change ‖deriv (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) t‖ ≤ _
-  rw [(hd t).deriv]
-  simp [abs_of_pos Real.pi_pos]
-
-private theorem norm_sub_start_sq_le_integral_deriv_sq
-    {b : ℝ → F} {C : ℝ≥0} (hb : LipschitzWith C b)
-    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    ‖b t - b 0‖ ^ 2 ≤ ∫ s in Icc (0 : ℝ) 1, ‖deriv b s‖ ^ 2 := by
-  let μ : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
-  have hdb : MemLp (deriv b) 2 μ := MemLp.of_bound (aestronglyMeasurable_deriv b _) C
-    (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hb)
-  have hdi : Integrable (fun s => ‖deriv b s‖) μ := hdb.norm.integrable (by norm_num)
-  have hac : AbsolutelyContinuousOnInterval b 0 t :=
-    hb.lipschitzOnWith.absolutelyContinuousOnInterval
-  have hnorm : ‖b t - b 0‖ ≤ ∫ s, ‖deriv b s‖ ∂μ := by
-    rw [← hac.integral_deriv_eq_sub_vector]
-    calc
-      _ ≤ ∫ s in uIoc (0 : ℝ) t, ‖deriv b s‖ :=
-        intervalIntegral.norm_integral_le_integral_norm_uIoc
-      _ ≤ ∫ s, ‖deriv b s‖ ∂μ := by
-        exact setIntegral_mono_set hdi
-          (Eventually.of_forall fun _ => norm_nonneg _) (by
-            apply Eventually.of_forall
-            intro s hs
-            rw [uIoc_of_le ht.1] at hs
-            exact ⟨hs.1.le, hs.2.trans ht.2⟩)
-  have hholder : (∫ s, ‖deriv b s‖ ∂μ) ≤
-      Real.sqrt (∫ s, ‖deriv b s‖ ^ 2 ∂μ) := by
-    have h := integral_mul_norm_le_Lp_mul_Lq (μ := μ) Real.HolderConjugate.two_two
-      (f := fun _ : ℝ => (1 : ℝ)) (g := fun s => ‖deriv b s‖)
-      (by simpa using (memLp_const (p := 2) (μ := μ) (1 : ℝ)))
-      (by simpa using hdb.norm)
-    simpa only [norm_one, norm_norm, one_mul, one_pow, integral_const, Measure.real, μ,
-      Measure.restrict_apply_univ, Real.volume_Icc, sub_zero, ENNReal.ofReal_one,
-      ENNReal.toReal_one, smul_eq_mul, Real.one_rpow, Real.rpow_two,
-      ← Real.sqrt_eq_rpow, Real.sqrt_one] using h
-  have hnonneg : 0 ≤ ∫ s, ‖deriv b s‖ ^ 2 ∂μ := integral_nonneg fun _ => sq_nonneg _
-  calc
-    ‖b t - b 0‖ ^ 2 ≤ (Real.sqrt (∫ s, ‖deriv b s‖ ^ 2 ∂μ)) ^ 2 :=
-      pow_le_pow_left₀ (norm_nonneg _) (hnorm.trans hholder) 2
-    _ = _ := Real.sq_sqrt hnonneg
-
-private theorem integral_norm_sub_start_sq_le_integral_deriv_sq
-    {b : ℝ → F} {C : ℝ≥0} (hb : LipschitzWith C b) :
-    (∫ t in Icc (0 : ℝ) 1, ‖b t - b 0‖ ^ 2) ≤
-      ∫ s in Icc (0 : ℝ) 1, ‖deriv b s‖ ^ 2 := by
-  have hv : IntegrableOn (fun t => ‖b t - b 0‖ ^ 2) (Icc (0 : ℝ) 1) :=
-    ((hb.continuous.sub continuous_const).norm.pow 2).integrableOn_Icc
-  have h := setIntegral_mono_on hv
-    (integrableOn_const (by simp : volume (Icc (0 : ℝ) 1) ≠ ∞)) measurableSet_Icc
-    (fun t ht => norm_sub_start_sq_le_integral_deriv_sq hb ht)
-  simpa only [setIntegral_const, Measure.real, Real.volume_Icc, sub_zero,
-    ENNReal.ofReal_one, ENNReal.toReal_one, one_smul] using h
-
 
 private theorem integrableOn_plane_energy_of_lipschitz {f : ℂ → F} {C : ℝ≥0}
     (hf : LipschitzWith C f) (R : ℝ) :
@@ -120,7 +55,7 @@ private theorem integral_plane_energy_constant_cap
     have heq : f =ᶠ[𝓝 z] (fun _ => p) :=
       attachThinAnnulus_eventuallyEq_inner u (fun _ => p) T 1 (1 / 2)
         (by
-          have hh : ‖z‖ < 1/2 := by simpa only [Metric.mem_ball, dist_zero_right] using hz
+          have : ‖z‖ < 1/2 := by simpa only [Metric.mem_ball, dist_zero_right] using hz
           linarith)
     simp only [e, heq.fderiv_eq, fderiv_const_apply, zero_apply,
       norm_zero, zero_pow (by decide : 2 ≠ 0), zero_add, zero_div, Pi.zero_apply]
@@ -158,7 +93,7 @@ theorem exists_lipschitz_retracted_disk_filling_energy_le
             (1 / 4) * ∫ t in Icc (0 : ℝ) 1,
               ‖deriv (fun s => u (circleMap 0 1 (2 * Real.pi * s - Real.pi))) t‖ ^ 2) := by
   have hLp : 0 ≤ L := (norm_nonneg _).trans (hL 0)
-  have hTl : LipschitzWith ⟨L, hLp⟩ T := lipschitzWith_of_nnnorm_fderiv_le hT hL
+  have hTl : LipschitzWith ⟨L, hLp⟩ T := lipschitzWith_of_nnNorm_fderiv_le hT hL
   have hconst : LipschitzWith 0 (fun _ : ℂ => p) := LipschitzWith.const p
   have hTu : ∀ z : ℂ, ‖z‖ = 1 → T (u z) = u z := fun z hz => hfix _ (huK z hz)
   have hTp : ∀ z : ℂ, ‖z‖ = 1 → T p = p := fun _ _ => hfix _ hp
@@ -185,7 +120,7 @@ theorem exists_lipschitz_retracted_disk_filling_energy_le
   · have ha : LipschitzWith 0 (fun _ : ℝ => p) := LipschitzWith.const p
     have hb : LipschitzWith (C * ⟨2 * Real.pi, by positivity⟩)
         (fun t : ℝ => u (circleMap 0 1 (2 * Real.pi * t - Real.pi))) :=
-      hu.comp lipschitz_circle_parameter
+      hu.comp Analysis.lipschitzWith_circleMap
     have hAnn := integral_annulus_energy_attachThinAnnulus_le_of_lipschitz
       (by norm_num : (0 : ℝ) < 1/2) (by norm_num : (1/2 : ℝ) < 1)
       hu hconst hTl hTu hTp
@@ -211,21 +146,6 @@ theorem exists_lipschitz_retracted_disk_filling_energy_le
     norm_num only [show (1 : ℝ) - 1/2 = 1/2 by norm_num] at hAnn'
     simpa only [mul_assoc] using hwhole.trans hAnn'
 
-private theorem exists_unit_circle_parameter {z : ℂ} (hz : ‖z‖ = 1) :
-    ∃ t ∈ Icc (0 : ℝ) 1, circleMap 0 1 (2 * Real.pi * t - Real.pi) = z := by
-  have hmem : z ∈ range (circleMap 0 1) := by
-    rw [range_circleMap, Metric.mem_sphere, dist_zero_right]
-    simpa using hz
-  rw [← (periodic_circleMap 0 1).image_Ioc Real.two_pi_pos (-Real.pi)] at hmem
-  obtain ⟨θ, hθ, hθz⟩ := hmem
-  refine ⟨(θ + Real.pi) / (2 * Real.pi), ⟨?_, ?_⟩, ?_⟩
-  · exact div_nonneg (by linarith [hθ.1]) (by positivity)
-  · exact (div_le_one (by positivity : 0 < 2 * Real.pi)).mpr (by linarith [hθ.2])
-  · have heq : 2 * Real.pi * ((θ + Real.pi) / (2 * Real.pi)) - Real.pi = θ := by
-      field_simp
-      ring
-    rwa [heq]
-
 theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
     {u : ℂ → F} {C : ℝ≥0} (hu : LipschitzWith C u) (p : F)
     (hanchor : u (circleMap 0 1 (-Real.pi)) = p)
@@ -245,8 +165,11 @@ theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
         (5 * Real.pi / 2) * L ^ 2 * ∫ t in Icc (0 : ℝ) 1,
           ‖deriv (fun s => u (circleMap 0 1 (2 * Real.pi * s - Real.pi))) t‖ ^ 2 := by
   let b := fun t : ℝ => u (circleMap 0 1 (2 * Real.pi * t - Real.pi))
-  have hb : LipschitzWith (C * ⟨2 * Real.pi, by positivity⟩) b :=
-    hu.comp lipschitz_circle_parameter
+  let D : ℝ≥0 := C * ⟨2 * Real.pi, by positivity⟩
+  have hb : LipschitzWith D b := hu.comp Analysis.lipschitzWith_circleMap
+  have hbd : MemLp (deriv b) 2 (volume.restrict (Icc (0 : ℝ) 1)) :=
+    MemLp.of_bound (aestronglyMeasurable_deriv b _) (D : ℝ)
+      (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hb)
   have hb0 : b 0 = p := by simpa only [b, mul_zero, zero_sub] using hanchor
   have hp : p ∈ K := by
     rw [← hanchor]
@@ -254,10 +177,19 @@ theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
   have hnear : ∀ z : ℂ, ‖z‖ = 1 → u z ∈ Metric.ball p η := by
     intro z hz
     obtain ⟨t, ht, htz⟩ := exists_unit_circle_parameter hz
-    have he := norm_sub_start_sq_le_integral_deriv_sq hb ht
+    have he : ‖b t - b 0‖ ^ 2 ≤
+        ∫ s in Icc (0 : ℝ) 1, ‖deriv b s‖ ^ 2 := by
+      have h : ‖b t - b 0‖ ^ 2 ≤
+          (1 - 0) * (∫ s in (0 : ℝ)..1, ‖deriv b s‖ ^ 2) :=
+        norm_sub_sq_le_mul_integral_norm_deriv_sq_of_absolutelyContinuousOnInterval
+          hb.lipschitzOnWith.absolutelyContinuousOnInterval hbd ht (by norm_num)
+      rw [intervalIntegral.integral_of_le zero_le_one,
+        ← integral_Icc_eq_integral_Ioc] at h
+      simpa using h
     rw [hb0] at he
     have hzmem : ‖b t - p‖ < η := by
-      have he' : ‖b t - p‖ ^ 2 < η ^ 2 := he.trans_lt hsmall
+      have : ‖b t - p‖ ^ 2 < η ^ 2 := by
+        simpa [b] using he.trans_lt hsmall
       nlinarith [norm_nonneg (b t - p)]
     simpa only [b, htz, Metric.mem_ball, dist_eq_norm] using hzmem
   have hseg : ∀ z : ℂ, ‖z‖ = 1 → segment ℝ p (u z) ⊆ U := by
@@ -266,7 +198,7 @@ theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
   obtain ⟨f, hf, htrace, hconst, htarget, henergy⟩ :=
     exists_lipschitz_retracted_disk_filling_energy_le hu p hp huK hseg T hT hL hTK hfix
   refine ⟨f, hf, htrace, hconst, htarget, ?_⟩
-  have hgap := integral_norm_sub_start_sq_le_integral_deriv_sq hb
+  have hgap := Calculus.integral_norm_sub_start_sq_le_integral_deriv_sq hb
   rw [hb0] at hgap
   have hmax : max (1 : ℝ) (((2 * Real.pi) ^ 2 * (1/2))⁻¹) = 1 := by
     apply max_eq_left
@@ -281,7 +213,6 @@ theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
           (1/4) * ∫ t in Icc (0 : ℝ) 1, ‖deriv b t‖ ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hgap le_rfl) hcoef
     _ = _ := by ring
-
 
 section Sobolev
 
@@ -473,7 +404,7 @@ theorem exists_radius_retracted_filling_energy_le_annulus
     have hz := congrArg (fun m : Measure ℝ => m univ) hzero
     have hpos : 0 < volume (Icc r R) := by simp [Real.volume_Icc, hrR]
     exact hpos.ne' (by
-      simpa only [μ, Measure.restrict_apply_univ, Measure.coe_zero, Pi.zero_apply] using hz)
+      simpa only [μ, Measure.restrict_apply_univ, FunLike.coe_zero, Pi.zero_apply] using hz)
   have hnull : μ (Icc r R)ᶜ = 0 := by simp [μ]
   obtain ⟨ρ, hρ, hρD⟩ := exists_notMem_null_le_average hμ hi hnull
   have hρcc : ρ ∈ Icc r R := by simpa only [mem_compl_iff, not_not] using hρ
@@ -536,7 +467,7 @@ private theorem complex_opNorm_sq_le_four_column_energy (A : ℂ →L[ℝ] F) :
         · exact Complex.abs_re_le_norm z
         · exact Complex.abs_im_le_norm z
       _ = (‖A 1‖ + ‖A Complex.I‖) * ‖z‖ := by ring
-  have hs := pow_le_pow_left₀ (norm_nonneg A) hn 2
+  have := pow_le_pow_left₀ (norm_nonneg A) hn 2
   nlinarith [sq_nonneg (‖A 1‖ - ‖A Complex.I‖)]
 
 private theorem column_energy_le_complex_opNorm_sq (A : ℂ →L[ℝ] F) :
@@ -604,13 +535,13 @@ theorem integral_fderiv_sq_le_of_exterior_eq_of_filling_energy_bound
       ∫ z in Metric.closedBall (0 : ℂ) Q, eu z :=
     setIntegral_mono_set hiu (Eventually.of_forall fun z => by dsimp [eu]; positivity)
       (Eventually.of_forall fun _ hz => hz.1)
-  have hsum : (∫ z in Metric.closedBall (0 : ℂ) Q, ef z) ≤
+  have : (∫ z in Metric.closedBall (0 : ℂ) Q, ef z) ≤
       B + ∫ z in Metric.closedBall (0 : ℂ) Q, eu z := by linarith
-  have huop : (∫ z in Metric.closedBall (0 : ℂ) Q, eu z) ≤
+  have : (∫ z in Metric.closedBall (0 : ℂ) Q, eu z) ≤
       ∫ z in Metric.closedBall (0 : ℂ) Q, ‖fderiv ℝ u z‖ ^ 2 :=
     integral_mono_ae hiu (integrableOn_fderiv_sq_of_lipschitz hu Q)
       (Eventually.of_forall fun z => column_energy_le_complex_opNorm_sq _)
-  have hfop : (∫ z in Metric.closedBall (0 : ℂ) Q, ‖fderiv ℝ f z‖ ^ 2) ≤
+  have : (∫ z in Metric.closedBall (0 : ℂ) Q, ‖fderiv ℝ f z‖ ^ 2) ≤
       4 * ∫ z in Metric.closedBall (0 : ℂ) Q, ef z := by
     rw [← integral_const_mul]
     exact integral_mono_ae (integrableOn_fderiv_sq_of_lipschitz hf Q) (hif.const_mul 4)
@@ -691,7 +622,7 @@ theorem integral_target_energy_le_of_exterior_eq_of_filling_bound
   have hboundρ : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) ρ), ‖A (f z)‖ ≤ Λ := by
     filter_upwards [ae_restrict_mem measurableSet_closedBall] with z hz
     exact hΛ _ (hfρ hz)
-  have hcap : (∫ z in Metric.closedBall (0 : ℂ) ρ, ef z) ≤ Λ * B := by
+  have : (∫ z in Metric.closedBall (0 : ℂ) ρ, ef z) ≤ Λ * B := by
     have h := norm_integral_quadratic_add_div_two_le (fun z => A (f z))
       (fun a b => (hAρ.apply_continuousLinearMap a).apply_continuousLinearMap b) hboundρ
       (memLp_fderiv_column_of_lipschitz hf (Q := ρ) 1)
@@ -719,7 +650,7 @@ theorem integral_target_energy_le_of_exterior_eq_of_filling_bound
   have houter : (∫ z in Metric.closedBall (0 : ℂ) Q \ Metric.closedBall 0 ρ, eu z) ≤
       ∫ z in Metric.closedBall (0 : ℂ) Q \ Metric.closedBall 0 r, eu z :=
     setIntegral_mono_set (hiu.mono_set sdiff_subset)
-      (ae_restrict_of_ae_restrict_of_subset sdiff_subset hnonneg) hsub.eventuallyLE
+      (ae_restrict_of_ae_restrict_of_subset sdiff_subset hnonneg) hsub.eventuallySubset
   have hsplit := setIntegral_sdiff measurableSet_closedBall hif
     (Metric.closedBall_subset_closedBall hρQ)
   rw [hext] at hsplit

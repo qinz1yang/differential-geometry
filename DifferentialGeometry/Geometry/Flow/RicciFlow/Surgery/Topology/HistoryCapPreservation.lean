@@ -1,22 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTraceConstruction
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTraceConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerBookkeeping
+
+public section
 
 noncomputable section
 
 open DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace SamePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-variable {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+variable {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
   {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
 
 theorem cap_scalar_lower_iff (R : E.SamePresentation F) (B : ℝ) :
@@ -50,7 +52,7 @@ theorem old_eq_retainedCore_iff (R : E.SamePresentation F) :
 
 end SamePresentation
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
 
 end
 
@@ -60,17 +62,17 @@ open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 private theorem cap_scalar_lower_bound_transport
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' B : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' B : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    (E : MetricCutCapEvent P Q a s)
+    (E : EventData.MetricCutCapEvent P Q a s)
     (hcap : ∀ x ∈ E.capRegion, B ≤ metricScalarAt E.outputMetric x) :
-    ∀ x ∈ (MetricCutCapEvent.transport hP hQ ha hs E).capRegion,
-      B ≤ metricScalarAt (MetricCutCapEvent.transport hP hQ ha hs E).outputMetric x := by
+    ∀ x ∈ (EventData.MetricCutCapEvent.transport hP hQ ha hs E).capRegion,
+      B ≤ metricScalarAt (EventData.MetricCutCapEvent.transport hP hQ ha hs E).outputMetric x := by
   cases hP
   cases hQ
   cases ha
@@ -78,19 +80,19 @@ private theorem cap_scalar_lower_bound_transport
   exact hcap
 
 private theorem old_eq_retainedCore_transport
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    (E : MetricCutCapEvent P Q a s) (hOld : E.old = E.transition.trace.retainedCore) :
-    (MetricCutCapEvent.transport hP hQ ha hs E).old =
-      (MetricCutCapEvent.transport hP hQ ha hs E).transition.trace.retainedCore := by
+    (E : EventData.MetricCutCapEvent P Q a s) (hOld : E.old = E.transition.trace.retainedCore) :
+    (EventData.MetricCutCapEvent.transport hP hQ ha hs E).old =
+      (EventData.MetricCutCapEvent.transport hP hQ ha hs E).transition.trace.retainedCore := by
   cases hP
   cases hQ
   cases ha
   cases hs
   exact hOld
 
-private theorem retainedCoreEvent_heq_transport
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+theorem retainedCoreEvent_transport_heq
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     (E : RetainedCoreEvent P Q a s) :
     HEq (RetainedCoreEvent.transport hP hQ ha hs E) E := by
@@ -102,49 +104,49 @@ private theorem retainedCoreEvent_heq_transport
 
 namespace ObservedHistory
 
-variable (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
+variable (H : EventData.ObservedHistory.{u}) {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ}
   (hs : H.time (Fin.last H.eventCount) < s)
-  (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
+  (E : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
     (H.time (Fin.last H.eventCount)) s)
-  (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
-theorem appendEvent_event_castSucc_heq (j : Fin H.eventCount) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.appendEvent_event_castSucc_heq (j : Fin H.eventCount) :
     HEq ((H.appendEvent hs E hinit).event j.castSucc) (H.event j) := by
   rw [H.appendEvent_event_apply, H.extendEventFamily_castSucc]
-  exact MetricCutCapEvent.heq_transport _ _ _ _ _
+  exact EventData.MetricCutCapEvent.heq_transport _ _ _ _ _
 
-theorem appendEvent_event_last_heq :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.appendEvent_event_last_heq :
     HEq ((H.appendEvent hs E hinit).event (Fin.last H.eventCount)) E := by
   rw [H.appendEvent_event_last]
-  exact MetricCutCapEvent.heq_transport _ _ _ _ _
+  exact EventData.MetricCutCapEvent.heq_transport _ _ _ _ _
 
-theorem appendEvent_event_castSucc_samePresentation (j : Fin H.eventCount) :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.appendEvent_event_castSucc_samePresentation (j : Fin H.eventCount) :
     ((H.appendEvent hs E hinit).event j.castSucc).SamePresentation (H.event j) := by
-  apply MetricCutCapEvent.SamePresentation.of_heq_of_eq
+  apply EventData.MetricCutCapEvent.SamePresentation.of_heq_of_eq
     (H.appendEvent_stage_castSucc hs E hinit j.castSucc)
     (H.appendEvent_stage_castSucc hs E hinit j.succ)
     (H.appendEvent_time_castSucc hs E hinit j.castSucc)
     (H.appendEvent_time_castSucc hs E hinit j.succ)
   exact H.appendEvent_event_castSucc_heq hs E hinit j
 
-theorem appendEvent_event_last_samePresentation :
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.appendEvent_event_last_samePresentation :
     ((H.appendEvent hs E hinit).event (Fin.last H.eventCount)).SamePresentation E := by
-  apply MetricCutCapEvent.SamePresentation.of_heq_of_eq
+  apply EventData.MetricCutCapEvent.SamePresentation.of_heq_of_eq
     (H.appendEvent_stage_castSucc hs E hinit (Fin.last H.eventCount))
     (H.extendStage_last Q E.outputMetric)
     (H.appendEvent_time_castSucc hs E hinit (Fin.last H.eventCount))
     (H.appendEvent_time_last hs E hinit)
   exact H.appendEvent_event_last_heq hs E hinit
 
-theorem appendEvent_isPrefixOf_of_time_eq_horizon
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.appendEvent_isPrefixOf_of_time_eq_horizon
     (htime : H.time (Fin.last H.eventCount) = H.horizon) :
     H.IsPrefixOf (H.appendEvent hs E hinit) := by
   apply H.appendEvent_isPrefixOf hs E hinit (htime ▸ hs)
   intro h
   exact (ne_of_lt h htime).elim
 
-theorem appendEvent_cap_scalar_lower_bound
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.appendEvent_cap_scalar_lower_bound
     {c b B : ℝ}
     (hcap : ∀ j : Fin H.eventCount, H.time j.succ ∈ Ioc c b →
       ∀ x ∈ (H.event j).capRegion, B ≤ metricScalarAt (H.event j).outputMetric x)
@@ -168,7 +170,7 @@ theorem appendEvent_cap_scalar_lower_bound
     rw [H.appendEvent_event_apply, H.extendEventFamily_castSucc]
     exact cap_scalar_lower_bound_transport _ _ _ _ (H.event k) (hcap k hck)
 
-theorem appendEvent_old_eq_retainedCore
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.appendEvent_old_eq_retainedCore
     {c b : ℝ}
     (hOld : ∀ j : Fin H.eventCount, H.time j.succ ∈ Ioc c b →
       (H.event j).old = (H.event j).transition.trace.retainedCore)
@@ -197,11 +199,11 @@ end ObservedHistory
 namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
-  {Q : OrientedThreeStage.{u}} {s : ℝ}
-  (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
+  {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {s : ℝ}
+  (E : EventData.MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
     (H.time (Fin.last H.eventCount)) s)
   (hOld : E.old = E.transition.trace.retainedCore)
-  (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hinit : E.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
 theorem appendMetricCutCapEvent_isPrefixOf
@@ -257,19 +259,23 @@ theorem exists_extension_after_metricCutCapEvent_preserving_cap_scalar_lower_bou
         K.time j.castSucc = H.time (Fin.last H.eventCount) ∧
         K.stage j.succ = Q ∧ K.time j.succ = s ∧
         HEq (K.coreEvent j) (E.toRetainedCoreEvent hOld) := by
-  let F := E.toRetainedCoreEvent hOld
-  have hinitF : F.toMetricCutCapEvent.incoming.flow.base.metric
+  let F : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+      (H.time (Fin.last H.eventCount)) s := E.toRetainedCoreEvent hOld
+  have hinitF : F.toMetricCutCapEvent.incoming.flow.metric
       (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount) := hinit
-  let J := H.appendEvent E.incoming.lt F hinitF
+  let J : RetainedCoreHistory.{u} := H.appendEvent E.incoming.lt F hinitF
   have hJs : J.time (Fin.last J.eventCount) = s := H.appendEvent_time_last E.incoming.lt F hinit
   have hJtime : J.time (Fin.last J.eventCount) = J.horizon := hJs
   obtain ⟨T, hsT, S, hS⟩ := exists_closedSlab_of_metric
     (J.stage (Fin.last J.eventCount)) (J.initialMetric (Fin.last J.eventCount))
     (J.time (Fin.last J.eventCount))
-  let K := J.extendHorizon T (hJtime ▸ hsT.le) S hS
+  let K : RetainedCoreHistory.{u} := J.extendHorizon T (hJtime ▸ hsT.le) S hS
   have hprefix : J.toHistory.IsPrefixOf K.toHistory :=
     J.extendHorizon_isPrefixOf_of_time_eq_horizon T (hJtime ▸ hsT.le) S hS hJtime
-  have hcapK := H.appendMetricCutCapEvent_cap_scalar_lower_bound E hOld hinit hcap hE
+  have hcapK : ∀ j : Fin J.eventCount, J.time j.succ ∈ Ioc c b →
+      ∀ x ∈ (J.toHistory.event j).capRegion,
+        B ≤ metricScalarAt (J.toHistory.event j).outputMetric x :=
+    H.appendMetricCutCapEvent_cap_scalar_lower_bound E hOld hinit hcap hE
   refine ⟨K,hprefix,(H.appendMetricCutCapEvent_isPrefixOf E hOld hinit htime).trans hprefix,
     hJs ▸ hsT,rfl,hcapK,?_,Fin.last H.eventCount,rfl,?_,?_,?_,?_,?_⟩
   · intro j
@@ -281,7 +287,7 @@ theorem exists_extension_after_metricCutCapEvent_preserving_cap_scalar_lower_bou
   · change HEq ((H.appendEvent E.incoming.lt F hinitF).coreEvent (Fin.last H.eventCount)) F
     rw [H.appendEvent_coreEvent_last]
     unfold extendCoreEventLast
-    exact retainedCoreEvent_heq_transport _ _ _ _ F
+    exact retainedCoreEvent_transport_heq _ _ _ _ F
 
 omit E hOld hinit in
 theorem exists_backwardPointTrace_on_time_window
@@ -317,24 +323,24 @@ theorem exists_backwardPointTrace_on_time_window
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem frame_and_discard_transport
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    (E : MetricCutCapEvent P Q a s)
+    (E : EventData.MetricCutCapEvent P Q a s)
     (hbfr : E.transition.boundaryFrameReversing)
     (hctrl : E.poincareStandardDiscarded) :
-    (MetricCutCapEvent.transport hP hQ ha hs E).transition.boundaryFrameReversing ∧
-      (MetricCutCapEvent.transport hP hQ ha hs E).poincareStandardDiscarded := by
+    (EventData.MetricCutCapEvent.transport hP hQ ha hs E).transition.boundaryFrameReversing ∧
+      (EventData.MetricCutCapEvent.transport hP hQ ha hs E).poincareStandardDiscarded := by
   cases hP
   cases hQ
   cases ha
@@ -342,11 +348,11 @@ private theorem frame_and_discard_transport
   exact ⟨hbfr, hctrl⟩
 
 theorem RetainedCoreHistory.appendEvent_boundaryFrameReversing_and_poincareStandardDiscarded
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     (hbfr : ∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing)
     (hctrl : ∀ i : Fin H.eventCount,
@@ -363,25 +369,24 @@ theorem RetainedCoreHistory.appendEvent_boundaryFrameReversing_and_poincareStand
   rw [H.extendCoreEventFamily_toMetricCutCapEvent]
   cases i using Fin.lastCases with
   | cast i =>
-    rw [ObservedHistory.extendEventFamily_castSucc]
+    rw [EventData.ObservedHistory.extendEventFamily_castSucc]
     exact frame_and_discard_transport _ _ _ _ _ (hbfr i) (hctrl i)
   | last =>
-    rw [ObservedHistory.extendEventFamily_last]
+    rw [EventData.ObservedHistory.extendEventFamily_last]
     exact frame_and_discard_transport _ _ _ _ _ hbfrE hctrlE
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 private theorem scalar_time_derivative_bound_transport
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' q C : ℝ}
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' q C : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     (E : RetainedCoreEvent P Q a s)
     (hbound : ∀ t ∈ Ioo a s, ∀ x : P.Carrier, q < E.incoming.flow.scalar t x →
@@ -398,11 +403,11 @@ private theorem scalar_time_derivative_bound_transport
   exact hbound
 
 theorem RetainedCoreHistory.appendEvent_scalar_time_derivative_bound
-    {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
+    {Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
       (H.time (Fin.last H.eventCount)) s)
-    (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hinit : E.toMetricCutCapEvent.incoming.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount))
     {q C : ℝ}
     (hbound : ∀ i : Fin H.eventCount, ∀ t ∈ Ioo (H.time i.castSucc) (H.time i.succ),
@@ -429,6 +434,6 @@ theorem RetainedCoreHistory.appendEvent_scalar_time_derivative_bound
     rw [H.appendEvent_coreEvent_last]
     exact scalar_time_derivative_bound_transport _ _ _ _ _ hE
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

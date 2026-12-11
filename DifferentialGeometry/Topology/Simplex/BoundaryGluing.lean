@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.Simplex.Face
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.NormedBall
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.Simplex.Face
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+
+@[expose] public section
 
 noncomputable section
 
@@ -56,7 +58,7 @@ private theorem face_values_eq
   rw [← hz]
   exact h i j z
 
-private def boundaryDescFun
+def boundaryDescFun
     (f : Fin (n + 3) → C(coordinateSet ℝ (Fin (n + 2)), X))
     (p : boundary (Fin (n + 3))) : X :=
   f p.property.choose (faceDelete p.property.choose ⟨p.val, p.property.choose_spec⟩)
@@ -113,7 +115,6 @@ theorem boundaryDesc_face
   change boundaryDescFun f _ = f i p
   rw [boundaryDescFun_face f h _ i (map_succAbove_apply_pivot i p)]
   exact congrArg (f i) (faceDelete_faceInsert i p)
-
 
 theorem boundaryDesc_unique
     (f : Fin (n + 3) → C(coordinateSet ℝ (Fin (n + 2)), X))

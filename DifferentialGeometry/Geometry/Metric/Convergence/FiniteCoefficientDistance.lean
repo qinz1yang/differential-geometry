@@ -1,22 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+public import DifferentialGeometry.Geometry.Metric.Comparison.DerivativeDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-
-
-
-
-
-
-
-
-
-
-
-
+public section
 
 set_option autoImplicit false
 
@@ -28,12 +18,6 @@ namespace DifferentialGeometry.Geometry.Metric
 
 section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-private abbrev distanceLimitBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private abbrev distanceLimitBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-attribute [local instance] distanceLimitBilinearGroup distanceLimitBilinearSpace
 
 private theorem relative_forms_of_norm_sub_le
     {B b : E →L[ℝ] E →L[ℝ] ℝ} {c η : ℝ}
@@ -81,7 +65,7 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω}
 
-private theorem contMDiffAt_to_open_subtype
+theorem contMDiffAt_of_contMDiffAt_comp_subtypeVal
     {U : Opens N} {f : M → U} {x : M}
     (hf : ContMDiffAt I J n (fun y => (f y : N)) x) :
     ContMDiffAt I J n f x := by
@@ -125,7 +109,7 @@ private theorem restricted_chart_inverse_contMDiffOn
   have hs : ContMDiffAt J I n (fun y =>
       ((Function.invFun (fun x : U => Φ (x : M)) y : U) : M)) y :=
     (hΦinv.contMDiffAt (Φ.open_target.mem_nhds hyt)).congr_of_eventuallyEq heq
-  exact (contMDiffAt_to_open_subtype hs).contMDiffWithinAt
+  exact (contMDiffAt_of_contMDiffAt_comp_subtypeVal hs).contMDiffWithinAt
 
 end
 
@@ -402,7 +386,6 @@ variable {ι E F H : Type*} {l : Filter ι} [l.NeBot]
   [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
   {M : ι → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
-attribute [local instance] distanceLimitBilinearGroup distanceLimitBilinearSpace
 
 variable (R : ℝ)
 local notation "Ω" => (Opens.mk (Metric.ball (0 : E) R) Metric.isOpen_ball)
@@ -486,7 +469,7 @@ theorem edist_eq_of_uniform_pullbackMetricCoefficients
     (hlower : ∀ᶠ i in l, ∀ x ∈ Metric.ball 0 R, ∀ v : E,
       c * ‖v‖ ^ 2 ≤ pullbackMetricCoefficients (g i) (Φ i) x v v)
     {X : Type*} [MetricSpace X] (o : ∀ i, M i) (p : X) {r ε : ι → ℝ}
-    (A : ∀ i, GC.MetricGeometry.PointedBallApprox (o i) p (r i) (ε i))
+    (A : ∀ i, DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApprox (o i) p (r i) (ε i))
     (hε : Tendsto ε l (𝓝 0)) (G : E → X)
     (hdom : ∀ᶠ i in l, ∀ w ∈ Metric.closedBall (0 : E) (R / 4),
       Φ i w ∈ Metric.closedBall (o i) (r i))

@@ -1,13 +1,16 @@
-import Mathlib.Topology.Category.TopCat.Limits.Basic
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+module
+
+public import Mathlib.Topology.Category.TopCat.Limits.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Topology Set
-namespace DifferentialGeometry.TopCat
+namespace DifferentialGeometry.Topology.Category.TopCat
 universe u
 variable {X : Type u} [TopologicalSpace X]
-
 
 def subspaceInclusion {A B : Set X} (h : A ⊆ B) : TopCat.of A ⟶ TopCat.of B :=
   TopCat.ofHom ⟨Set.inclusion h, continuous_subtype_val.subtype_mk _⟩
@@ -75,4 +78,4 @@ theorem closedUnion_isPushout {A B : Set X} (hA : IsClosed A) (hB : IsClosed B) 
     | inl a => exact (ConcreteCategory.congr_hom hm a).trans (hl (Sum.inl a)).symm
     | inr b => exact (ConcreteCategory.congr_hom hn b).trans (hl (Sum.inr b)).symm
 
-end DifferentialGeometry.TopCat
+end DifferentialGeometry.Topology.Category.TopCat

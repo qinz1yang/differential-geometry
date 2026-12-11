@@ -1,17 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+module
 
-set_option autoImplicit false
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.LeviCivitaAgreement
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+
+@[expose] public section
+
+
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Bundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -33,51 +35,6 @@ def LeviCivitaConnectionUniqueOnSmooth
                 forall v : TangentSpace I x,
                   cov Y x v = cov' Y x v
 
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivita_inner_eq_half_koszul
-    {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {g : SmoothRiemannianMetric I M}
-    (hlc : IsLeviCivita (I := I) cov g)
-    {X Y Z : (p : M) -> TangentSpace I p} {x : M}
-    (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
-    (hZ : MDiffAt (T% Z) x) :
-    g.inner x (cov Y x (X x)) (Z x) =
-      (1 / 2 : Real) * koszulScalar (I := I) g X Y Z x := by
-  have hmc := metricCompatible_of_isLeviCivita (I := I) hlc
-  have htf := torsionFree_of_isLeviCivita (I := I) hlc
-  have hXYZ := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
-    (I := I) hmc (X x) hY hZ
-  have hYZX := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
-    (I := I) hmc (Y x) hZ hX
-  have hZXY := DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
-    (I := I) hmc (Z x) hX hY
-  have htYZ := torsion_free_apply (I := I) htf (X := Y) (Y := Z) hY hZ
-  have htZX := torsion_free_apply (I := I) htf (X := Z) (Y := X) hZ hX
-  have htXY := torsion_free_apply (I := I) htf (X := X) (Y := Y) hX hY
-  change directionalDerivAlong (I := I) X
-      (fun y : M => g.inner y (Y y) (Z y)) x =
-    g.inner x (cov Y x (X x)) (Z x) +
-      g.inner x (Y x) (cov Z x (X x)) at hXYZ
-  change directionalDerivAlong (I := I) Y
-      (fun y : M => g.inner y (Z y) (X y)) x =
-    g.inner x (cov Z x (Y x)) (X x) +
-      g.inner x (Z x) (cov X x (Y x)) at hYZX
-  change directionalDerivAlong (I := I) Z
-      (fun y : M => g.inner y (X y) (Y y)) x =
-    g.inner x (cov X x (Z x)) (Y x) +
-      g.inner x (X x) (cov Y x (Z x)) at hZXY
-  unfold koszulScalar
-  rw [hXYZ, hYZX, hZXY, ← htYZ, ← htZX, ← htXY]
-  simp only [map_sub]
-  rw [g.symm x (cov Z x (Y x)) (X x)]
-  rw [g.symm x (Z x) (cov X x (Y x))]
-  rw [g.symm x (cov X x (Z x)) (Y x)]
-  rw [g.symm x (X x) (cov Y x (Z x))]
-  rw [g.symm x (Y x) (cov Z x (X x))]
-  rw [← g.symm x (cov Y x (X x)) (Z x)]
-  ring
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
@@ -88,24 +45,21 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
     (hinv : MetricInverseInBasis (I := I) g x
       (coordinateFrameAtBasis (I := I) x0 hx) gInv)
     (i j k : CoordinateIdx (𝕜 := Real) E) :
-    christoffelSymbolInFrame cov
+    Connection.christoffelSymbolInFrame cov
         (coordinateFrameAt (I := I) x0)
         (coordinateFrameAt_isLocalFrame_one (I := I) x0) x i j k =
       (1 / 2 : Real) *
         ∑ l : CoordinateIdx (𝕜 := Real) E,
           gInv k l *
-            (directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 i)
-                (fun y : M =>
+            (mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 j y)
-                    (coordinateFrameAt (I := I) x0 l y)) x +
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 j)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 i)) (x)) +
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 l y)) x -
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 l)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 j)) (x)) -
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 j y)) x) := by
+                    (coordinateFrameAt (I := I) x0 j y))) (x) (((coordinateFrameAt (I := I) x0 l)) (x))) := by
   classical
   let frame := coordinateFrameAt (I := I) x0
   let hframe := coordinateFrameAt_isLocalFrame_one (I := I) x0
@@ -118,8 +72,8 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
       (coordinateFrameSet_open (I := I) x0) hx a).mdifferentiableAt
         (by simp))
   have hcoeff :
-      christoffelSymbolInFrame cov frame hframe x i j k = basis.coord k A := by
-    unfold christoffelSymbolInFrame A
+      Connection.christoffelSymbolInFrame cov frame hframe x i j k = basis.coord k A := by
+    unfold Connection.christoffelSymbolInFrame A
     have hbasis :
         hframe.toBasisAt hx = basis := by
       ext a
@@ -130,18 +84,34 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
   have hcoord :
       basis.coord k A =
         ∑ l : CoordinateIdx (𝕜 := Real) E, gInv k l * g.inner x (basis l) A :=
-    coordinate_basis_coord_eq_sum_inv_metric_inner
-      (I := I) g basis gInv hinv k A
+    coord_eq_sum_inverseMetric_mul_inner
+      (I := I) g x basis gInv hinv k A
   have hinner :
       ∀ l : CoordinateIdx (𝕜 := Real) E,
         g.inner x (basis l) A =
           (1 / 2 : Real) *
             koszulScalar (I := I) g (frame i) (frame j) (frame l) x := by
     intro l
-    have hKos := leviCivita_inner_eq_half_koszul
-      (I := I) (cov := cov) (g := g) hLC
-      (X := frame i) (Y := frame j) (Z := frame l)
-      (x := x) (hdiff i) (hdiff j) (hdiff l)
+    have hKos : g.inner x (cov (frame j) x ((frame i) x)) ((frame l) x) =
+        (1 / 2 : Real) * koszulScalar (I := I) g (frame i) (frame j) (frame l) x := by
+      let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+      have hi : ∀ (y : M) (u w : TangentSpace I y), inner ℝ u w = g.inner y u w :=
+        fun y u w => rfl
+      have hml := CovariantDerivative.IsLeviCivitaConnection.apply_eq I
+        ((isLeviCivita_iff_isLeviCivitaConnection cov g).1 hLC)
+        (hdiff i) (hdiff j) (hdiff l)
+      calc
+        g.inner x (cov (frame j) x ((frame i) x)) ((frame l) x)
+            = inner ℝ (cov (frame j) x ((frame i) x)) ((frame l) x) := (hi x _ _).symm
+        _ = (1 / 2 : Real) * koszulScalar (I := I) g (frame i) (frame j) (frame l) x := by
+          simp only [hml]
+          simp only [hi]
+          unfold koszulScalar
+          rw [VectorField.mlieBracket_swap_apply (I := I) (V := frame i) (W := frame l) (x := x)]
+          rw [VectorField.mlieBracket_swap_apply (I := I) (V := frame j) (W := frame i) (x := x)]
+          rw [VectorField.mlieBracket_swap_apply (I := I) (V := frame l) (W := frame j) (x := x)]
+          simp only [map_neg]
+          ring
     calc
       g.inner x (basis l) A = g.inner x A (basis l) := by
         exact g.symm x (basis l) A
@@ -165,80 +135,29 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
     _ = (1 / 2 : Real) *
         ∑ l : CoordinateIdx (𝕜 := Real) E,
           gInv k l *
-            (directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 i)
-                (fun y : M =>
+            (mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 j y)
-                    (coordinateFrameAt (I := I) x0 l y)) x +
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 j)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 i)) (x)) +
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 l y)) x -
-              directionalDerivAlong (I := I) (coordinateFrameAt (I := I) x0 l)
-                (fun y : M =>
+                    (coordinateFrameAt (I := I) x0 l y))) (x) (((coordinateFrameAt (I := I) x0 j)) (x)) -
+              mvfderiv (I := I) ((fun y : M =>
                   g.inner y (coordinateFrameAt (I := I) x0 i y)
-                    (coordinateFrameAt (I := I) x0 j y)) x) := by
+                    (coordinateFrameAt (I := I) x0 j y))) (x) (((coordinateFrameAt (I := I) x0 l)) (x))) := by
           congr 1
           refine Finset.sum_congr rfl fun l _ => ?_
           rw [koszulScalar_coordinateFrame_eq_metric_derivs_of_mem
             (I := I) g x0 hx i j l]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivita_apply_eq_of_smooth
-    {cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {g : SmoothRiemannianMetric I M}
-    (hcov : IsLeviCivita (I := I) cov g)
-    (hcov' : IsLeviCivita (I := I) cov' g)
-    {X Y : (p : M) -> TangentSpace I p} {x : M}
-    (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
-    cov Y x (X x) = cov' Y x (X x) := by
-  apply metricFlatLinear_injective (I := I) g x
-  ext v
-  simp only [metricFlatLinear_apply]
-  let Z : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x v
-  have hZ : MDiffAt (T% Z) x :=
-    mdifferentiableAt_tangentConstAt_self (I := I) x v
-  have hleft := leviCivita_inner_eq_half_koszul
-    (I := I) (cov := cov) (g := g) hcov
-    (X := X) (Y := Y) (Z := Z) hX hY hZ
-  have hright := leviCivita_inner_eq_half_koszul
-    (I := I) (cov := cov') (g := g) hcov'
-    (X := X) (Y := Y) (Z := Z) hX hY hZ
-  have hZx : Z x = v := by
-    change tangentConstAt (I := I) x v x = v
-    rw [tangentConstAt_self]
-  rw [hZx] at hleft hright
-  exact hleft.trans hright.symm
-
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivita_apply_eq_of_smooth_direction
-    {cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _)}
-    {g : SmoothRiemannianMetric I M}
-    (hcov : IsLeviCivita (I := I) cov g)
-    (hcov' : IsLeviCivita (I := I) cov' g)
-    {x : M} (Y : (p : M) -> TangentSpace I p)
-    (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
-    cov Y x v = cov' Y x v := by
-  let X : (p : M) -> TangentSpace I p := tangentConstAt (I := I) x v
-  have hX : MDiffAt (T% X) x :=
-    mdifferentiableAt_tangentConstAt_self (I := I) x v
-  have h := leviCivita_apply_eq_of_smooth
-    (I := I) (cov := cov) (cov' := cov') (g := g)
-    hcov hcov' (X := X) (Y := Y) hX hY
-  have hXx : X x = v := by
-    change tangentConstAt (I := I) x v x = v
-    rw [tangentConstAt_self]
-  rw [hXx] at h
-  exact h
-
-
-omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionUniqueOnSmooth
     (g : SmoothRiemannianMetric I M) :
     LeviCivitaConnectionUniqueOnSmooth (I := I) g := by
   intro cov cov' _hcovSmooth _hcov'Smooth hcov hcov' x Y hY v
-  exact leviCivita_apply_eq_of_smooth_direction
-    (I := I) (cov := cov) (cov' := cov') (g := g)
-    hcov hcov' (x := x) Y hY v
+  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+  exact CovariantDerivative.IsLeviCivitaConnection.uniqueness I
+    ((isLeviCivita_iff_isLeviCivitaConnection cov g).1 hcov)
+    ((isLeviCivita_iff_isLeviCivitaConnection cov' g).1 hcov')
+    hY v
 
 end DifferentialGeometry.Geometry.Connection

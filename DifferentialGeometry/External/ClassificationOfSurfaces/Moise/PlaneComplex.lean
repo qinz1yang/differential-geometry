@@ -3,13 +3,17 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Convex.Between
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Affine.AddTorsor
-import Mathlib.LinearAlgebra.AffineSpace.Independent
-import Mathlib.Topology.LocallyFinite
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.GeometricTriangulation
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Convex.Between
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.LinearAlgebra.AffineSpace.Independent
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.GeometricTriangulation
+
+@[expose] public section
 
 /-!
 # Finite simplicial complexes in the plane

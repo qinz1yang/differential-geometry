@@ -1,19 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSeparation
+module
 
-/-!
-# Local scale control for boundary zero-ball exclusion
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSeparation
 
-The splitting-rank argument consumes scale control only at its actual collar point.
-Consequently BSA06's height-96 bound suffices: every witness in a meeting selected
-ball has height below 93. No extension of scale control to height 98 is needed.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint GC.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -23,8 +19,8 @@ universe u
 variable {W : CompactCarrier.{u}} [connectedW : ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem BoundaryExportPacket.one_le_rank_of_small_scale
-    (P : BoundaryExportPacket W g K A w₀ ε)
+theorem BoundaryCollarWithProductOrSeparation.one_le_rank_of_small_scale
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ)
     (γ L : ℝ) (hβ : 0 < βs 1) (hβγ : βs 1 < γ) (hγ1 : γ < 1) (hL : 0 ≤ L)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
@@ -36,19 +32,19 @@ theorem BoundaryExportPacket.one_le_rank_of_small_scale
       ((P.cusp.collar i).toFun q) := by
   have hs := (P.adapted i (βs 1) γ L (ρ ((P.cusp.collar i).toFun q)) q (hρ _)
     hβ hβγ hγ1 hL hδβ hεβ hsmall hz2 hz98 h5 h95).1
-  exact @le_splittingRank.{u, 0} W.Carrier
+  exact @DifferentialGeometry.Geometry.Metric.Approximation.le_splittingRank.{u, 0} W.Carrier
     ((inducedMetricSpace g).rescale (ρ ((P.cusp.collar i).toFun q))⁻¹ (inv_pos.mpr (hρ _)))
     ((P.cusp.collar i).toFun q) βs 3 1 (by norm_num) hs
 
-theorem BoundaryExportPacket.zeroBall_disjoint_enlargedCollar_96
-    (P : BoundaryExportPacket W g K A w₀ ε)
+theorem BoundaryCollarWithProductOrSeparation.zeroBall_disjoint_enlargedCollar_of_small_scale
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) (ρ : W.Carrier → ℝ) (hρ : ∀ y, 0 < ρ y) (βs : ℕ → ℝ)
     (γ L : ℝ) (hβ : 0 < βs 1) (hβγ : βs 1 < γ) (hγ1 : γ < 1) (hL : 0 ≤ L)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
     (hsmall : ∀ q ∈ cuspDomain, q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ βs 1 ^ 3 / (2000 * (1 + L)))
     (z : W.Carrier) (R V n : ℝ) (hV : 0 ≤ V) (hn : 300 * V < n)
-    (hR : R ≤ V * ρ z) (hscale : ENNReal.ofReal (n * ρ z) < curvatureRadius g z)
+    (hR : R ≤ V * ρ z) (hscale : ENNReal.ofReal (n * ρ z) < Curvature.CurvatureRadius.curvatureRadius g z)
     (hz : ENNReal.ofReal 10 < distanceToBoundary W g z)
     (hzero : ∃ y ∈ riemannianBallOf g z R,
       @scaledSplittingRank.{u, 0} W.Carrier (inducedMetricSpace g) ρ hρ βs y = 0) :

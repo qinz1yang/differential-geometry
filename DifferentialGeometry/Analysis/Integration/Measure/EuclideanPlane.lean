@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FunProp
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FunProp
+
+@[expose] public section
 
 noncomputable section
 
@@ -59,13 +63,6 @@ theorem measurePreserving_euclideanPlaneProdEquiv_unit_ball :
   rw [euclideanPlaneProdEquiv_preimage_unit_disk] at h
   exact h
 
-theorem measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk :
-    MeasurePreserving euclideanPlaneProdEquiv.symm
-      (volume.restrict {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 1})
-      (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)) :=
-  MeasurePreserving.symm euclideanPlaneProdEquiv.toHomeomorph.toMeasurableEquiv
-    measurePreserving_euclideanPlaneProdEquiv_unit_ball
-
 theorem fderiv_comp_euclideanPlaneProdEquiv_symm_snd
     (f : EuclideanSpace ℝ (Fin 2) → ℝ) (p : ℝ × ℝ) :
     fderiv ℝ (f ∘ euclideanPlaneProdEquiv.symm) p (0, 1) =
@@ -85,7 +82,9 @@ theorem eLpNorm_comp_euclideanPlaneProdEquiv_symm
     eLpNorm (f ∘ euclideanPlaneProdEquiv.symm) p
       (volume.restrict {q : ℝ × ℝ | q.1 ^ 2 + q.2 ^ 2 < 1}) =
       eLpNorm f p (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)) :=
-  eLpNorm_comp_measurePreserving hf measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk
+  eLpNorm_comp_measurePreserving hf
+    (MeasurePreserving.symm euclideanPlaneProdEquiv.toHomeomorph.toMeasurableEquiv
+      measurePreserving_euclideanPlaneProdEquiv_unit_ball)
 
 end DifferentialGeometry.Analysis
 
@@ -96,7 +95,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -113,7 +112,7 @@ theorem measurePreserving_complex_plane_repr_closedBall (b : ℝ) :
       LinearIsometryEquiv.norm_map]
   simpa only [heq] using h
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
@@ -122,7 +121,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem restrict_ball_eq_restrict_closedBall_complex (b : ℝ) :
     volume.restrict (Metric.ball (0 : ℂ) b) =
@@ -131,12 +130,11 @@ theorem restrict_ball_eq_restrict_closedBall_complex (b : ℝ) :
   have hnull : ∀ᵐ z : ℂ ∂volume, z ∉ Metric.sphere (0 : ℂ) b :=
     measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume (0 : ℂ) b)
   filter_upwards [hnull] with z hz
-  apply propext
   change dist z (0 : ℂ) < b ↔ dist z (0 : ℂ) ≤ b
   have hne : dist z (0 : ℂ) ≠ b := hz
   exact ⟨le_of_lt, fun h => lt_of_le_of_ne h hne⟩
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end
 
@@ -145,7 +143,7 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
@@ -180,6 +178,6 @@ theorem integral_comp_complex_plane_repr_ball (f : E → ℝ) (a : ℝ) :
   (measurePreserving_complex_plane_repr_ball a).integral_comp
     Complex.orthonormalBasisOneI.repr.toMeasurableEquiv.measurableEmbedding f
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Integration.Measure
 
 end

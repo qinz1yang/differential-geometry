@@ -1,21 +1,47 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ConventionBridge
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+public section
 
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle
-open scoped Manifold Topology ContDiff
-
+open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -49,7 +75,6 @@ theorem chartE_jointReading_contMDiffOn
     exact chartE_section_repr_eq_trivialization_snd (I := I) α (X q.1) hq2
   · exact Set.prod_mono (subset_refl _) (subset_univ _)
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem partitionOfUnity_assembled_section_contMDiff
@@ -64,7 +89,7 @@ theorem partitionOfUnity_assembled_section_contMDiff
         (TotalSpace.mk' E q.2 (∑ᶠ i, ρ i q.2 • Y i q.1 q.2) : TangentBundle I M)) := by
   classical
   intro q₀
-  rw [Bundle.contMDiffAt_totalSpace]
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨contMDiffAt_snd, ?_⟩
   set x₀ : M := q₀.2 with hx₀
   set e := trivializationAt E (TangentSpace I) x₀ with he
@@ -142,7 +167,6 @@ theorem partitionOfUnity_assembled_section_contMDiff
   · exact contMDiffAt_of_notMem (compl_subset_compl.mpr
       (tsupport_smul_subset_left (fun q : ℝ × M => ρ i q.2) (g i)) hi) ∞
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem chartE_euclideanReading_contDiffOn
@@ -177,7 +201,6 @@ private theorem chartE_euclideanReading_contDiffOn
       = fun q : ℝ × E => R (q.1, (extChartAt I α).symm q.2) from rfl]
   rw [← contMDiffOn_iff_contDiffOn, ← chartedSpaceSelf_prod, modelWithCornersSelf_prod]
   exact hcomp
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -232,7 +255,7 @@ private theorem lift_extended_reading_contMDiffOn
   rw [← chartE_section_repr_eq_trivialization_snd (I := I) α (Yfib q.1) hq2]
   change trivToE (I := I) α q.2 ((trivFromE (I := I) α q.2) (gext q.1 (extChartAt I α q.2)))
     = gext q.1 (extChartAt I α q.2)
-  rw [trivToE_trivFromE (I := I) α hq2]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hq2]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
 theorem seeley_time_extend
@@ -316,7 +339,7 @@ theorem seeley_time_extend
           = X t x
         rw [hsymm]
         rw [chartE_section_repr_eq_trivToE (I := I) α (X t) x]
-        exact trivFromE_trivToE (I := I) α hxbase (X t x)
+        exact (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hxbase (X t x)
       rw [hYval]
     have hsum1 : ∑ᶠ α, ρ α x = 1 := ρ.sum_eq_one (mem_univ x)
     have hfin : HasFiniteSupport fun α : M => ρ α x :=

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import Mathlib.Analysis.Calculus.FDeriv.Prod
+module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+
+public section
 
 noncomputable section
 
@@ -22,7 +25,7 @@ theorem fderiv_chart_comp_inl_apply_eq_mvfderiv
     ((fderiv ℝ (fun z : E × ℝ => f ((extChartAt I x).symm z.1) z.2)
       (extChartAt I x p, t)).comp (ContinuousLinearMap.inl ℝ E ℝ)) v =
         mvfderiv (I := I) (fun y => f y t) p
-          (TensorLieDeriv.tangentConstInChart (𝕜 := ℝ) (I := I) x v p) := by
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := ℝ) (I := I) x v p) := by
   have hspatial := hjoint.hasFDerivAt.comp (extChartAt I x p)
     (hasFDerivAt_prodMk_left (𝕜 := ℝ) (extChartAt I x p) t)
   have hslice : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => f y t) p := by
@@ -49,9 +52,9 @@ theorem tendsto_fderiv_chart_comp_inl_apply
       (fun z : E × ℝ => f ((extChartAt I x).symm z.1) z.2)
       (extChartAt I x p, t)) (v : E)
     (hlim : Tendsto (fun k => mvfderiv (I := I) (fun y => F k y t) p
-        (TensorLieDeriv.tangentConstInChart (𝕜 := ℝ) (I := I) x v p)) L
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := ℝ) (I := I) x v p)) L
       (𝓝 (mvfderiv (I := I) (fun y => f y t) p
-        (TensorLieDeriv.tangentConstInChart (𝕜 := ℝ) (I := I) x v p)))) :
+        (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := ℝ) (I := I) x v p)))) :
     Tendsto (fun k => ((fderiv ℝ
       (fun z : E × ℝ => F k ((extChartAt I x).symm z.1) z.2)
       (extChartAt I x p, t)).comp (ContinuousLinearMap.inl ℝ E ℝ)) v) L

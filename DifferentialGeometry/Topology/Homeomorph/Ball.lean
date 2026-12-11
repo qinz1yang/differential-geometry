@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+
+public section
 
 open Set Metric
 
@@ -8,7 +12,7 @@ namespace Homeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem mapsTo_ball_of_image_sphere_eq {F : Type*} [PseudoMetricSpace F]
+private theorem mapsTo_ball_of_image_sphere_eq {F : Type*} [PseudoMetricSpace F]
     (D : E ≃ₜ F) {c : E} {d : F} {r s : ℝ}
     (hr : 0 < r) (hsphere : D '' sphere c r = sphere d s)
     (hc : D c ∈ ball d s) : MapsTo D (ball c r) (ball d s) := by

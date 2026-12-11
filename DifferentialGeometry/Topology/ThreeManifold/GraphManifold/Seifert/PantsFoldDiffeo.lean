@@ -1,49 +1,148 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
+module
 
-/-!
-# The pants quotient is the open pants times the circle, given the fold estimates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBlockGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-Packet K16d, tiers 3 and 4. The analytic input on the explicit map `foldCore` of
-`Seifert/PantsFold.lean` is stated as three named propositions, all on the closed ideal
-triangle: `PantsFoldJacobianBound` (positive Jacobian determinant of `foldCore`),
-`PantsFoldImageBound` (`foldCore` lands in the open pants `planarFunction 3 < 0`) and
-`PantsFoldCoreBijective` (`foldCore` is injective and onto the closed upper half of the open
-pants). Outside the overlap of the weights each statement is about a single polar model and is
-elementary; on the overlap the evidence is numerical (`build-logs/worker-K16d.md`).
-
-Given them, `pantsFold` maps onto the open pants (`range_pantsFold`), the derivative of
-`pantsFold` is injective (`injective_fderiv_pantsFold`: chain rule through Mathlib's derivative
-`smulFDeriv` of the Möbius action, the Jacobian bound and `κ`), and the map
-`pantsFoldMap p = (pantsFold (logPoint p), exp (2πi p₂))` on the log model descends to
-`pantsQuotientMap : PantsQuotient → ℂ × S¹`, injective (`injective_pantsQuotientMap`) with
-range `pantsImage` (`range_pantsQuotientMap`). It is smooth through the quotient covering, and
-its differential is injective because the differential of `pantsFoldPlane = (pantsFold ∘
-logPoint, exp (2πi p₂))` is (`injective_mfderiv_pantsQuotientMap`), so it is a local
-diffeomorphism (`isLocalDiffeomorph_pantsQuotientMap`) and, being injective, a diffeomorphism
-onto its image `pantsImage`: `pantsQuotientDiffeo_of_fold` proves `PantsQuotientDiffeo`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open UpperHalfPlane Matrix GC.Geometry
+open UpperHalfPlane Matrix DifferentialGeometry.Geometry
 open scoped MatrixGroups ComplexConjugate ContDiff Topology Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
 def PantsFoldJacobianBound : Prop :=
-  ∀ z : ℍ, z ∈ idealTriangle → 0 < (fderiv ℝ foldCore (z : ℂ)).det
+  ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → 0 < (fderiv ℝ foldCore (z : ℂ)).det
 
 def PantsFoldImageBound : Prop :=
-  ∀ z : ℍ, z ∈ idealTriangle → planarFunction 3 (foldCore z) < 0
+  ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → planarFunction 3 (foldCore z) < 0
 
 def PantsFoldCoreBijective : Prop :=
-  Set.InjOn (fun z : ℍ => foldCore z) idealTriangle ∧
-    ∀ u : ℂ, planarFunction 3 u < 0 → 0 ≤ u.im → ∃ z : ℍ, z ∈ idealTriangle ∧ foldCore z = u
+  Set.InjOn (fun z : ℍ => foldCore z) Hyperbolic.idealTriangle ∧
+    ∀ u : ℂ, planarFunction 3 u < 0 → 0 ≤ u.im → ∃ z : ℍ, z ∈ Hyperbolic.idealTriangle ∧ foldCore z = u
 
 theorem planarFunction_three_conj (u : ℂ) : planarFunction 3 (conj u) = planarFunction 3 u := by
   have h (c : ℝ) : ‖conj u - (c : ℂ)‖ = ‖u - (c : ℂ)‖ := by
@@ -69,14 +168,9 @@ theorem range_pantsFold (hI : PantsFoldImageBound) (hB : PantsFoldCoreBijective)
       exact ⟨z, by rw [pantsFold_of_mem_idealTriangle hz, hzu]⟩
     · obtain ⟨z, hz, hzu⟩ := hB.2 (conj u) (by rwa [planarFunction_three_conj])
         (by rw [Complex.conj_im]; linarith)
-      refine ⟨wallReflection 0 • z, ?_⟩
+      refine ⟨Hyperbolic.wallReflection 0 • z, ?_⟩
       rw [pantsFold_wallReflection_smul, pantsFold_of_mem_idealTriangle hz, hzu,
         Complex.conj_conj]
-
-theorem injective_of_det_pos {f : ℂ →L[ℝ] ℂ} (h : 0 < f.det) : Function.Injective f := by
-  have hu : IsUnit (f : ℂ →ₗ[ℝ] ℂ) :=
-    (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h.ne')
-  exact LinearMap.ker_eq_bot.1 ((LinearMap.isUnit_iff_ker_eq_bot _).1 hu)
 
 theorem pantsFold_ofComplex_eventuallyEq {u : ℂ} (hu : 0 < u.im) :
     ∀ᶠ v in 𝓝 u, pantsFold (ofComplex v) = foldSign (foldChoice ⟨u, hu⟩)
@@ -98,7 +192,7 @@ theorem exists_hasFDerivAt_foldSign (w : GL (Fin 2) ℝ) :
 
 theorem injective_smulFDeriv (g : GL (Fin 2) ℝ) (z : ℍ) : Function.Injective (smulFDeriv g z) := by
   have hc : (g.det.val : ℂ) / denom g z ^ 2 ≠ 0 :=
-    div_ne_zero (by exact_mod_cast val_det_ne_zero g) (pow_ne_zero 2 (denom_ne_zero g z))
+    div_ne_zero (by exact_mod_cast g.det.ne_zero) (pow_ne_zero 2 (denom_ne_zero g z))
   intro a b hab
   simp only [smulFDeriv, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.toSpanSingleton_apply,
@@ -110,8 +204,8 @@ theorem injective_fderiv_pantsFold (hJ : PantsFoldJacobianBound) {u : ℂ} (hu :
   set z₀ : ℍ := ⟨u, hu⟩
   set w := foldChoice z₀
   set ζ : ℍ := w • ofComplex u
-  have hζ : ζ ∈ idealTriangle := by
-    change w • ofComplex u ∈ idealTriangle
+  have hζ : ζ ∈ Hyperbolic.idealTriangle := by
+    change w • ofComplex u ∈ Hyperbolic.idealTriangle
     rw [ofComplex_apply_of_im_pos hu]
     exact foldChoice_smul_mem z₀
   obtain ⟨S, hSinj, hS⟩ := exists_hasFDerivAt_foldSign w
@@ -122,10 +216,10 @@ theorem injective_fderiv_pantsFold (hJ : PantsFoldJacobianBound) {u : ℂ} (hu :
   have h1 := hcore.comp u hsm
   have hcomp := (hS (foldCore (ζ : ℂ))).comp u h1
   rw [(hcomp.congr_of_eventuallyEq (pantsFold_ofComplex_eventuallyEq hu)).fderiv]
-  exact hSinj.comp ((injective_of_det_pos (hJ _ hζ)).comp (injective_smulFDeriv w z₀))
+  exact hSinj.comp ((Analysis.LinearAlgebra.injective_of_det_pos (hJ _ hζ)).comp (injective_smulFDeriv w z₀))
 
 def pantsFoldMap (p : ModelCoordinates) : ℂ × Circle :=
-  (pantsFold (logPoint p), Circle.exp (2 * Real.pi * p 2))
+  (pantsFold (Hyperbolic.logPoint p), Circle.exp (2 * Real.pi * p 2))
 
 theorem pantsFoldMap_smul (γ : pantsGroup × Multiplicative ℤ) (p : ModelCoordinates) :
     pantsFoldMap (γ • p) = pantsFoldMap p := by
@@ -157,9 +251,9 @@ theorem injective_pantsQuotientMap (hB : PantsFoldCoreBijective) :
   apply Quot.sound
   refine MulAction.orbitRel_apply.2 (MulAction.mem_orbit_iff.2
     ⟨(⟨γ⁻¹, inv_mem hγ⟩, Multiplicative.ofAdd m), ?_⟩)
-  change logCoords ((γ⁻¹ : SL(2, ℤ)) • logPoint q) (q 2 + ((Multiplicative.toAdd
+  change Hyperbolic.logCoords ((γ⁻¹ : SL(2, ℤ)) • Hyperbolic.logPoint q) (q 2 + ((Multiplicative.toAdd
     (Multiplicative.ofAdd m) : ℤ) : ℝ)) = p
-  rw [← hγp, inv_smul_smul, toAdd_ofAdd, ← hp2, logCoords_logPoint]
+  rw [← hγp, inv_smul_smul, toAdd_ofAdd, ← hp2, Hyperbolic.logCoords_logPoint]
 
 theorem range_pantsQuotientMap (hI : PantsFoldImageBound) (hB : PantsFoldCoreBijective) :
     Set.range pantsQuotientMap = (pantsImage : Set (ℂ × Circle)) := by
@@ -167,8 +261,8 @@ theorem range_pantsQuotientMap (hI : PantsFoldImageBound) (hB : PantsFoldCoreBij
   constructor
   · rintro ⟨q, rfl⟩
     obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
-    change planarFunction 3 (pantsFold (logPoint p)) < 0
-    have h : pantsFold (logPoint p) ∈ Set.range pantsFold := ⟨_, rfl⟩
+    change planarFunction 3 (pantsFold (Hyperbolic.logPoint p)) < 0
+    have h : pantsFold (Hyperbolic.logPoint p) ∈ Set.range pantsFold := ⟨_, rfl⟩
     rw [range_pantsFold hI hB] at h
     exact h
   · intro hy
@@ -176,21 +270,21 @@ theorem range_pantsQuotientMap (hI : PantsFoldImageBound) (hB : PantsFoldCoreBij
       rw [range_pantsFold hI hB]
       exact mem_pantsImage.1 hy
     obtain ⟨z, hz⟩ := h
-    refine ⟨Quotient.mk'' (logCoords z (liftAngle 0 (y.2 : ℂ))), Prod.ext ?_ ?_⟩
-    · change pantsFold (logPoint (logCoords z _)) = y.1
-      rw [logPoint_logCoords, hz]
-    · change Circle.exp (2 * Real.pi * logCoords z (liftAngle 0 (y.2 : ℂ)) 2) = y.2
-      rw [logCoords_two]
+    refine ⟨Quotient.mk'' (Hyperbolic.logCoords z (liftAngle 0 (y.2 : ℂ))), Prod.ext ?_ ?_⟩
+    · change pantsFold (Hyperbolic.logPoint (Hyperbolic.logCoords z _)) = y.1
+      rw [Hyperbolic.logPoint_logCoords, hz]
+    · change Circle.exp (2 * Real.pi * Hyperbolic.logCoords z (liftAngle 0 (y.2 : ℂ)) 2) = y.2
+      rw [Hyperbolic.logCoords_two]
       exact circleExp_liftAngle 0 y.2
 
 theorem contDiff_pantsFold_logPoint :
-    ContDiff ℝ ∞ (fun p : ModelCoordinates => pantsFold (logPoint p)) := by
-  have h : (fun p : ModelCoordinates => pantsFold (logPoint p)) =
-      (fun v : ℂ => pantsFold (ofComplex v)) ∘ (fun p : ModelCoordinates => (logPoint p : ℂ)) :=
+    ContDiff ℝ ∞ (fun p : ModelCoordinates => pantsFold (Hyperbolic.logPoint p)) := by
+  have h : (fun p : ModelCoordinates => pantsFold (Hyperbolic.logPoint p)) =
+      (fun v : ℂ => pantsFold (ofComplex v)) ∘ (fun p : ModelCoordinates => (Hyperbolic.logPoint p : ℂ)) :=
     funext fun p => by simp only [Function.comp_apply, ofComplex_apply]
   rw [h]
   exact contDiff_iff_contDiffAt.2 fun p =>
-    (contDiffAt_pantsFold_ofComplex (logPoint p).im_pos).comp p contDiff_coe_logPoint.contDiffAt
+    (contDiffAt_pantsFold_ofComplex (Hyperbolic.logPoint p).im_pos).comp p Hyperbolic.contDiff_coe_logPoint.contDiffAt
 
 theorem contMDiff_pantsFoldMap : ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ pantsFoldMap := by
   have hc : ContDiff ℝ ∞ (fun p : ModelCoordinates => p 2) :=
@@ -200,8 +294,7 @@ theorem contMDiff_pantsFoldMap : ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1
 
 theorem contMDiff_pantsQuotientMap :
     ContMDiff (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ pantsQuotientMap :=
-  (isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ)
-    ModelCoordinates).contMDiff_of_comp_of_surjective Quotient.mk''_surjective
+  (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)).contMDiff_of_comp_of_surjective Quotient.mk''_surjective
     contMDiff_pantsFoldMap
 
 def circlePlaneMap (y : ℂ × Circle) : ℂ × ℂ := (y.1, (y.2 : ℂ))
@@ -211,19 +304,15 @@ theorem contMDiff_circlePlaneMap :
   contMDiff_fst.prodMk_space (contMDiff_coe_sphere.comp contMDiff_snd)
 
 def pantsFoldPlane (p : ModelCoordinates) : ℂ × ℂ :=
-  (pantsFold (logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
-
-theorem circlePlaneMap_comp : circlePlaneMap ∘ pantsFoldMap = pantsFoldPlane := by
-  funext p
-  simp only [Function.comp_apply, circlePlaneMap, pantsFoldMap, pantsFoldPlane, Circle.coe_exp]
+  (pantsFold (Hyperbolic.logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
 
 theorem injective_fderiv_pantsFoldPlane (hJ : PantsFoldJacobianBound) (p : ModelCoordinates) :
     Function.Injective (fderiv ℝ pantsFoldPlane p) := by
-  have hu : 0 < ((logPoint p : ℂ)).im := (logPoint p).im_pos
+  have hu : 0 < ((Hyperbolic.logPoint p : ℂ)).im := (Hyperbolic.logPoint p).im_pos
   have hd1 := ((contDiffAt_pantsFold_ofComplex hu).differentiableAt (by decide)).hasFDerivAt
-  have h1 : HasFDerivAt (fun q : ModelCoordinates => pantsFold (logPoint q))
-      ((fderiv ℝ (fun v : ℂ => pantsFold (ofComplex v)) (logPoint p)).comp (logPointDeriv p)) p :=
-    (hd1.comp p (hasFDerivAt_logPoint p)).congr_of_eventuallyEq
+  have h1 : HasFDerivAt (fun q : ModelCoordinates => pantsFold (Hyperbolic.logPoint q))
+      ((fderiv ℝ (fun v : ℂ => pantsFold (ofComplex v)) (Hyperbolic.logPoint p)).comp (Hyperbolic.logPointDeriv p)) p :=
+    (hd1.comp p (Hyperbolic.hasFDerivAt_logPoint p)).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun q => by simp [ofComplex_apply])
   have hθ := (Complex.ofRealCLM.hasFDerivAt.comp p
     ((PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) 2).hasFDerivAt.const_mul
@@ -237,9 +326,9 @@ theorem injective_fderiv_pantsFoldPlane (hJ : PantsFoldJacobianBound) (p : Model
   obtain ⟨hv1, hv2⟩ := hv
   have hv2' : v 2 = 0 := by simpa [Complex.exp_ne_zero, Real.pi_ne_zero] using hv2
   rw [ContinuousLinearMap.comp_apply] at hv1
-  have hl : logPointDeriv p v = 0 :=
+  have hl : Hyperbolic.logPointDeriv p v = 0 :=
     injective_fderiv_pantsFold hJ hu (hv1.trans (map_zero _).symm)
-  rw [logPointDeriv_apply] at hl
+  rw [Hyperbolic.logPointDeriv_apply] at hl
   have hre : v 0 = 0 := by simpa using congrArg Complex.re hl
   have him : (Complex.exp ((p 1 : ℝ) : ℂ)).re = 0 ∨ v 1 = 0 := by
     simpa using congrArg Complex.im hl
@@ -253,7 +342,7 @@ theorem injective_fderiv_pantsFoldPlane (hJ : PantsFoldJacobianBound) (p : Model
 theorem injective_mfderiv_pantsQuotientMap (hJ : PantsFoldJacobianBound) (q : PantsQuotient) :
     Function.Injective (mfderiv (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) pantsQuotientMap q) := by
   obtain ⟨p, rfl⟩ := Quotient.mk''_surjective q
-  have hπ := isLocalDiffeomorph_orbitMk (𝓡 3) (pantsGroup × Multiplicative ℤ) ModelCoordinates
+  have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := pantsGroup × Multiplicative ℤ) (M := ModelCoordinates) (n := ∞) (𝓡 3)
   obtain ⟨e, he⟩ := hπ.isInvertible_mfderiv (by decide) p
   have hπd := (hπ.contMDiff.mdifferentiableAt (by decide) : MDifferentiableAt (𝓡 3) (𝓡 3)
     (Quotient.mk'' : ModelCoordinates → PantsQuotient) p)
@@ -266,8 +355,10 @@ theorem injective_mfderiv_pantsQuotientMap (hJ : PantsFoldJacobianBound) (q : Pa
   intro w hw
   obtain ⟨v, rfl⟩ := e.surjective w
   have hcomp : pantsFoldPlane = circlePlaneMap ∘
-      (pantsQuotientMap ∘ (Quotient.mk'' : ModelCoordinates → PantsQuotient)) :=
-    circlePlaneMap_comp.symm
+      (pantsQuotientMap ∘ (Quotient.mk'' : ModelCoordinates → PantsQuotient)) := by
+    funext p
+    change pantsFoldPlane p = circlePlaneMap (pantsFoldMap p)
+    simp only [circlePlaneMap, pantsFoldMap, pantsFoldPlane, Circle.coe_exp]
   have hchain : mfderiv (𝓡 3) 𝓘(ℝ, ℂ × ℂ) pantsFoldPlane p v = 0 := by
     rw [hcomp, mfderiv_comp_apply p hι (hF.comp p hπd), mfderiv_comp_apply p hF hπd, ← he,
       ContinuousLinearEquiv.coe_coe, hw, map_zero]
@@ -281,7 +372,7 @@ theorem isLocalDiffeomorph_pantsQuotientMap (hJ : PantsFoldJacobianBound) :
     IsLocalDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ pantsQuotientMap :=
   DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv pantsQuotientMap
     contMDiff_pantsQuotientMap (injective_mfderiv_pantsQuotientMap hJ)
-    (by rw [finrank_euclideanSpace_fin, finrank_planeCircleModel])
+    (by rw [finrank_euclideanSpace_fin, EuclideanSpace.finrank_complex_prod_euclideanOne])
 
 theorem pantsQuotientDiffeo_of_fold (hJ : PantsFoldJacobianBound) (hI : PantsFoldImageBound)
     (hB : PantsFoldCoreBijective) : PantsQuotientDiffeo := by
@@ -293,4 +384,4 @@ theorem pantsQuotientDiffeo_of_fold (hJ : PantsFoldJacobianBound) (hI : PantsFol
   exact ⟨himg ▸ DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage pantsQuotientMap hloc
     (injective_pantsQuotientMap hB)⟩
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

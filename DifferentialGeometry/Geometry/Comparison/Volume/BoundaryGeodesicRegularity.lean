@@ -1,20 +1,28 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Basic
+module
 
-/-!
-Local ambient geodesics are smooth without requiring a globally defined geodesic flow.
-The coordinate ODE gains each finite derivative on a suitable open time neighborhood.
--/
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.External.TauCeti.Analysis.ODE.Regularity
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Function
+open Bundle Filter Function
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 private theorem local_ode_smooth {E : Type*} [ambientNorm : NormedAddCommGroup E]
     [ambientSpace : NormedSpace ℝ E] {f : ℝ → E} {v : E → E} {t : ℝ}
@@ -76,4 +84,4 @@ theorem ambient_geodesic_smooth (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
   have hbase := (contMDiff_proj (TangentSpace 𝓘(ℝ, E))).contMDiffAt.comp t hfs
   simpa only [Function.comp_def, hproj] using hbase
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

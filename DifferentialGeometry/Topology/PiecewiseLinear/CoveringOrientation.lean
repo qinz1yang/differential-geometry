@@ -3,10 +3,34 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Finset.Lattice.Basic
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Prod.Lex.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -20,9 +44,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {X' : Type u} [TopologicalSpace X'] {p : X' → K.space}
   [Finite (coveringVertex K p)]
 
-local instance (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces] (s : Finset E) :
-    Finite (faceStarComplex L s).faces := (faceStarComplex_faces_finite L s).to_subtype
-
 open Classical in
 noncomputable instance finite_coveringComplex_faces : Finite (coveringComplex K p).faces :=
   (coveringComplex_faces_finite K p).to_subtype
@@ -30,7 +51,7 @@ noncomputable instance finite_coveringComplex_faces : Finite (coveringComplex K 
 open Classical in
 theorem IsCombinatorialManifold.coveringComplex
     (hp : IsCoveringMap p) {n : ℕ} (hK : IsCombinatorialManifold n K) :
-    IsCombinatorialManifold n (coveringComplex K p) := by
+    IsCombinatorialManifold n (PiecewiseLinear.coveringComplex K p) := by
   let _ : DecidableEq (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
     Classical.decEq _
   cases n with
@@ -106,21 +127,24 @@ theorem SimplicialBoolCocycle.coveringComplex_isCombinatorialManifoldWithBoundar
     IsCombinatorialManifoldWithBoundary n
       (coveringComplex K ε.toBoolCocycle.toFiberBundleCore.proj) :=
   isCombinatorialManifoldWithBoundary_coveringComplex K
-    ε.toBoolCocycle.toFiberBundleCore.proj ε.isCoveringMap hK
+    ε.toBoolCocycle.toFiberBundleCore.proj (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) hK
 
 open Classical in
 theorem SimplicialBoolCocycle.coveringComplex_isCombinatorialManifold
     (ε : SimplicialBoolCocycle K) {n : ℕ} (hK : IsCombinatorialManifold n K) :
     IsCombinatorialManifold n
       (coveringComplex K ε.toBoolCocycle.toFiberBundleCore.proj) :=
-  hK.coveringComplex ε.isCoveringMap
+  hK.coveringComplex (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber))
 
 open Classical in
 noncomputable def SimplicialBoolCocycle.coveringComplexHomeomorph
     (ε : SimplicialBoolCocycle K) :
     (coveringComplex K ε.toBoolCocycle.toFiberBundleCore.proj).space ≃ₜ
       ε.toBoolCocycle.toFiberBundleCore.TotalSpace :=
-  coveringSpaceHomeomorph K ε.toBoolCocycle.toFiberBundleCore.proj ε.isCoveringMap
+  coveringSpaceHomeomorph K ε.toBoolCocycle.toFiberBundleCore.proj (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber))
 
 open Classical in
 theorem SimplicialBoolCocycle.isOrientable_coveringComplex_vertexLink
@@ -135,7 +159,8 @@ theorem SimplicialBoolCocycle.isOrientable_coveringComplex_vertexLink
       {coveringVertexPoint K ε.toBoolCocycle.toFiberBundleCore.proj v}) := by
   dsimp only
   exact isOrientable_coveringVertexLink_of_isCombinatorialManifoldWithBoundary
-    ε.isCoveringMap hK v
+    (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) hK v
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
@@ -246,14 +271,17 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
     (ε : SimplicialBoolCocycle K)
     (v : coveringVertex K ε.toBoolCocycle.toFiberBundleCore.proj)
     (w : E) (hvw : {coveringVertex.base v, w} ∈ K.faces) :
-    (coveringNeighbor ε.isCoveringMap v w).1.2 =
+    (coveringNeighbor (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w).1.2 =
       Bool.xor v.1.2 (ε.parity (coveringVertex.base v) w) := by
   let a := coveringVertex.base v
   let s : Finset E := {a, w}
   let C := ε.toBoolCocycle
   let Z := C.toFiberBundleCore
-  let g := coveringEdgeLift ε.isCoveringMap v w hvw
-  let u := coveringNeighbor ε.isCoveringMap v w
+  let g := coveringEdgeLift (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw
+  let u := coveringNeighbor (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w
   let sideV : Bool := v.1.2
   let sideU : Bool := u.1.2
   have ha : {a} ∈ K.faces := coveringVertex.singleton_base_mem_faces v
@@ -261,14 +289,15 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
     K.down_closed hvw (by simp) (Finset.singleton_nonempty w)
   have hs : s ∈ K.faces := by simpa [s, a] using hvw
   have huBase : coveringVertex.base u = w :=
-    coveringNeighbor_base_of_face ε.isCoveringMap v w hvw
+    coveringNeighbor_base_of_face (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw
   let i : {x // {x} ∈ K.faces} := ⟨a, ha⟩
   let j : {x // {x} ∈ K.faces} := ⟨w, hw⟩
   let m : E := s.centroid ℝ id
-  have hmOpen : m ∈ openSimplex s :=
+  have hmOpen : m ∈ Analysis.Convex.openSimplex s :=
     centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
   have hmHull : m ∈ convexHull ℝ (s : Set E) :=
-    openSimplex_subset_convexHull s hmOpen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hmOpen
   have hmStarA : m ∈ openStar K a :=
     SimplicialBoolCocycle.mem_openStar_of_mem_openSimplex hs hmOpen (by simp [s])
   have hmStarW : m ∈ openStar K w :=
@@ -289,7 +318,8 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hγaBase : ∀ t, (γa t).1 ∈ C.baseSet i := by
     intro t
     change ((g (α t)).1 : E) ∈ openStar K a
-    have hproj := congrFun (coveringEdgeLift_projection ε.isCoveringMap v w hvw) (α t)
+    have hproj := congrFun (coveringEdgeLift_projection (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw) (α t)
     have hval : ((g (α t)).1 : E) = (α t : E) := congrArg Subtype.val hproj
     rw [hval]
     apply (SimplicialBoolCocycle.starConvex_openStar ha).segment_subset hmStarA
@@ -297,7 +327,8 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hγwBase : ∀ t, (γw t).1 ∈ C.baseSet j := by
     intro t
     change ((g (β t)).1 : E) ∈ openStar K w
-    have hproj := congrFun (coveringEdgeLift_projection ε.isCoveringMap v w hvw) (β t)
+    have hproj := congrFun (coveringEdgeLift_projection (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw) (β t)
     have hval : ((g (β t)).1 : E) = (β t : E) := congrArg Subtype.val hproj
     rw [hval]
     apply (SimplicialBoolCocycle.starConvex_openStar hw).segment_subset hmStarW
@@ -305,14 +336,16 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hγaStart : γa 0 = v.1 := by
     change g (α 0) = v.1
     rw [α.source]
-    exact coveringEdgeLift_source ε.isCoveringMap v w hvw
+    exact coveringEdgeLift_source (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw
   have hγaEnd : γa 1 = g xm := by
     change g (α 1) = g xm
     rw [α.target]
   have hγwStart : γw 0 = u.1 := by
     change g (β 0) = u.1
     rw [β.source]
-    exact coveringEdgeLift_target ε.isCoveringMap v w hvw
+    exact coveringEdgeLift_target (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw
   have hγwEnd : γw 1 = g xm := by
     change g (β 1) = g xm
     rw [β.target]
@@ -320,13 +353,15 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hconstW := ε.localTriv_side_eq_of_path j γw hγwBase
   have hmidI : (g xm).1 ∈ C.baseSet i := by
     change ((g xm).1 : E) ∈ openStar K a
-    have hproj := congrFun (coveringEdgeLift_projection ε.isCoveringMap v w hvw) xm
+    have hproj := congrFun (coveringEdgeLift_projection (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw) xm
     have hval : ((g xm).1 : E) = (xm : E) := congrArg Subtype.val hproj
     rw [hval]
     exact hmStarA
   have hmidJ : (g xm).1 ∈ C.baseSet j := by
     change ((g xm).1 : E) ∈ openStar K w
-    have hproj := congrFun (coveringEdgeLift_projection ε.isCoveringMap v w hvw) xm
+    have hproj := congrFun (coveringEdgeLift_projection (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) v w hvw) xm
     have hval : ((g xm).1 : E) = (xm : E) := congrArg Subtype.val hproj
     rw [hval]
     exact hmStarW
@@ -359,7 +394,7 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
     _ = Bool.xor sideV (ε.parity a w) := rfl
 
 open Classical in
-private noncomputable def coveringOrientationVertexKey
+noncomputable def coveringOrientationVertexKey
     (z : EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :
     E ×ₗ EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))) := by
   let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
@@ -369,7 +404,7 @@ private noncomputable def coveringOrientationVertexKey
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] [TopologicalSpace X'] in
-private theorem coveringOrientationVertexKey_injective :
+theorem coveringOrientationVertexKey_injective :
     Function.Injective (coveringOrientationVertexKey (K := K) (p := p)) := by
   intro x y hxy
   have h := congrArg (fun z => (ofLex z).2) hxy
@@ -377,7 +412,7 @@ private theorem coveringOrientationVertexKey_injective :
 
 open Classical in
 @[instance_reducible]
-private noncomputable def coveringOrientationVertexOrder :
+noncomputable def coveringOrientationVertexOrder :
     LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) := by
   let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
   let _ : LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
@@ -390,16 +425,16 @@ omit [FiniteDimensional ℝ E] [Finite K.faces] [TopologicalSpace X'] in
 private theorem coveringOrientationVertexOrder_lt_iff
     {x y : EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))}
     (hxy : coveringBaseVertex K p x ≠ coveringBaseVertex K p y) :
-    let _ := coveringOrientationVertexOrder (K := K) (p := p)
-    x < y ↔
+    let r := coveringOrientationVertexOrder (K := K) (p := p)
+    @LT.lt _ r.toLT x y ↔
       let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
       coveringBaseVertex K p x < coveringBaseVertex K p y := by
-  let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
-  let _ : LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
+  let oE : LinearOrder E := linearOrderOfSTO WellOrderingRel
+  let oX : LinearOrder (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p)))) :=
     linearOrderOfSTO WellOrderingRel
-  change toLex (coveringBaseVertex K p x, x) <
-      toLex (coveringBaseVertex K p y, y) ↔ _
-  rw [Prod.Lex.toLex_lt_toLex]
+  change @LT.lt _ (@Prod.Lex.instLT _ _ oE.toLT oX.toLT) (toLex (coveringBaseVertex K p x, x))
+      (toLex (coveringBaseVertex K p y, y)) ↔ _
+  rw [@Prod.Lex.toLex_lt_toLex _ _ oE.toLT oX.toLT]
   constructor
   · rintro (h | ⟨h, -⟩)
     · exact h
@@ -408,7 +443,7 @@ private theorem coveringOrientationVertexOrder_lt_iff
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
-private theorem coveringBaseVertex_injective_on_geometricFace
+theorem coveringBaseVertex_injective_on_geometricFace
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) :
     Set.InjOn (coveringBaseVertex K p) (q : Set _) := by
@@ -418,7 +453,7 @@ private theorem coveringBaseVertex_injective_on_geometricFace
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
-private theorem coveringBaseFace_mem
+theorem coveringBaseFace_mem
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) :
     q.image (coveringBaseVertex K p) ∈ K.faces := by
@@ -432,8 +467,8 @@ private theorem coveringOrientationVertexOrder_lt_iff_of_mem_face
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) {x y : _}
     (hx : x ∈ q) (hy : y ∈ q) :
-    let _ := coveringOrientationVertexOrder (K := K) (p := p)
-    x < y ↔
+    let r := coveringOrientationVertexOrder (K := K) (p := p)
+    @LT.lt _ r.toLT x y ↔
       let _ : LinearOrder E := linearOrderOfSTO WellOrderingRel
       coveringBaseVertex K p x < coveringBaseVertex K p y := by
   by_cases hxy : x = y
@@ -449,8 +484,8 @@ omit [FiniteDimensional ℝ E] [Finite K.faces] in
 private theorem coveringIncidenceIndex
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) {y : _} (hy : y ∈ q) :
-    incidenceIndex (coveringOrientationVertexOrder (K := K) (p := p)) q y =
-      incidenceIndex (linearOrderOfSTO WellOrderingRel)
+    Homology.incidenceIndex (coveringOrientationVertexOrder (K := K) (p := p)) q y =
+      Homology.incidenceIndex (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p)) (coveringBaseVertex K p y) := by
   let r := coveringOrientationVertexOrder (K := K) (p := p)
   have hinj := coveringBaseVertex_injective_on_geometricFace hq
@@ -473,9 +508,9 @@ private theorem coveringIncidenceIndex
       apply Finset.mem_image.mpr
       refine ⟨x, Finset.mem_filter.mpr ⟨hx, ?_⟩, rfl⟩
       exact (coveringOrientationVertexOrder_lt_iff_of_mem_face hq hx hy).mpr hz'.2
-  change incidenceIndex r q y = incidenceIndex (linearOrderOfSTO WellOrderingRel)
+  change Homology.incidenceIndex r q y = Homology.incidenceIndex (linearOrderOfSTO WellOrderingRel)
     (q.image (coveringBaseVertex K p)) (coveringBaseVertex K p y)
-  unfold incidenceIndex
+  unfold Homology.incidenceIndex
   change (q.filter fun x => @LT.lt _ r.toLT x y).card =
     ((q.image (coveringBaseVertex K p)).filter
       fun z => @LT.lt E (linearOrderOfSTO WellOrderingRel).toLT z
@@ -489,12 +524,12 @@ private theorem coveringIncidenceIndex
 
 open Classical in
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
-private theorem coveringSimplexBoundaryCoefficient
+theorem coveringSimplexBoundaryCoefficient
     {q f : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) (hfq : f ⊆ q)
     (hcard : f.card + 1 = q.card) :
-    simplexBoundaryCoefficient (coveringOrientationVertexOrder (K := K) (p := p)) q f =
-      simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+    Homology.simplexBoundaryCoefficient (coveringOrientationVertexOrder (K := K) (p := p)) q f =
+      Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p)) (f.image (coveringBaseVertex K p)) := by
   obtain ⟨y, hyf, hqy⟩ := Finset.exists_eq_insert_iff.mpr ⟨hfq, hcard⟩
   have hyq : y ∈ q := hqy ▸ Finset.mem_insert_self y f
@@ -530,22 +565,22 @@ private theorem coveringSimplexBoundaryCoefficient
               (Finset.mem_coe.mpr hxq) (Finset.mem_coe.mpr hyq) hbase)
       _ = f.image (coveringBaseVertex K p) := by rw [herase]
   calc
-    simplexBoundaryCoefficient r q f = simplexBoundaryCoefficient r q fCover := by rw [hfCover]
-    _ = incidenceSign r q y := simplexBoundaryCoefficient_erase r hyq
-    _ = incidenceSign (linearOrderOfSTO WellOrderingRel)
+    Homology.simplexBoundaryCoefficient r q f = Homology.simplexBoundaryCoefficient r q fCover := by rw [hfCover]
+    _ = Homology.incidenceSign r q y := Homology.simplexBoundaryCoefficient_erase r hyq
+    _ = Homology.incidenceSign (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p))
         (coveringBaseVertex K p y) := by
-      rw [incidenceSign, incidenceSign, coveringIncidenceIndex hq hyq]
-    _ = simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+      rw [Homology.incidenceSign, Homology.incidenceSign, coveringIncidenceIndex hq hyq]
+    _ = Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p)) fBase :=
-      (simplexBoundaryCoefficient_erase (linearOrderOfSTO WellOrderingRel)
+      (Homology.simplexBoundaryCoefficient_erase (linearOrderOfSTO WellOrderingRel)
         (Finset.mem_image_of_mem _ hyq)).symm
-    _ = simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+    _ = Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p))
         (f.image (coveringBaseVertex K p)) := by rw [hfBase]
 
 open Classical in
-private noncomputable def SimplicialBoolCocycle.coveringFaceAnchor
+noncomputable def SimplicialBoolCocycle.coveringFaceAnchor
     (ε : SimplicialBoolCocycle K)
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card
       (coveringVertex K ε.toBoolCocycle.toFiberBundleCore.proj))))}
@@ -607,12 +642,12 @@ private theorem SimplicialBoolCocycle.mem_chosenCoveringFaceSource_of_point_mem
     ε.toBoolCocycle.toFiberBundleCore.proj hwv
   exact hwv' ▸ hw
 
-private def orientationSheetSign : Bool → ℤ
+def orientationSheetSign : Bool → ℤ
   | false => 1
   | true => -1
 
 open Classical in
-private noncomputable def orientationCocycleCoveringSign
+noncomputable def orientationCocycleCoveringSign
     {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary n K)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s))
@@ -630,7 +665,7 @@ private noncomputable def orientationCocycleCoveringSign
   else 0
 
 open Classical in
-private theorem orientationCocycleCoveringSign_eq_of_point_mem
+theorem orientationCocycleCoveringSign_eq_of_point_mem
     {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary n K)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s))
@@ -664,8 +699,10 @@ private theorem orientationCocycleCoveringSign_eq_of_point_mem
       · exact Finset.mem_image.mpr ⟨a, haSource, rfl⟩
       · exact Finset.mem_image.mpr ⟨v, hvSource, rfl⟩
     · exact Finset.insert_nonempty _ _
-  have hneighbor : coveringNeighbor ε.isCoveringMap a (coveringVertex.base v) = v :=
-    coveringNeighbor_eq_of_mem_faceData ε.isCoveringMap d.data haSource hvSource
+  have hneighbor : coveringNeighbor (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) a (coveringVertex.base v) = v :=
+    coveringNeighbor_eq_of_mem_faceData (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) d.data haSource hvSource
   have hside := ε.coveringNeighbor_side a (coveringVertex.base v) hedge
   rw [hneighbor] at hside
   have hparity : ε.parity (coveringVertex.base a) (coveringVertex.base v) =
@@ -696,7 +733,7 @@ private theorem orientationCocycleCoveringSign_eq_of_point_mem
   simpa only [a, B, p, ε] using hflip'
 
 open Classical in
-private theorem orientationCocycleCoveringSign_eq_one_or_neg_one
+theorem orientationCocycleCoveringSign_eq_one_or_neg_one
     {n : ℕ}
     (hK : IsCombinatorialManifoldWithBoundary n K)
     (o : ∀ s ∈ K.faces, CoherentOrientation n (faceStarComplex K s))
@@ -729,7 +766,7 @@ private theorem orientationCocycleCoveringSign_eq_one_or_neg_one
 
 open Classical in
 omit [Finite K.faces] in
-private theorem coveringBaseFace_injective_of_inter_nonempty
+theorem coveringBaseFace_injective_of_inter_nonempty
     (hp : IsCoveringMap p)
     {q r : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) (hr : r ∈ (coveringComplex K p).faces)
@@ -847,7 +884,8 @@ noncomputable def orientationCocycleCoveringOrientation
         have hqrB : qB ≠ rB := by
           intro hbase
           apply hqr
-          apply coveringBaseFace_injective_of_inter_nonempty ε.isCoveringMap hq hr
+          apply coveringBaseFace_injective_of_inter_nonempty (FiberBundle.isCoveringMap
+      (F := Bool) (E := ε.toBoolCocycle.toFiberBundleCore.Fiber)) hq hr
           · exact ⟨coveringVertexPoint B p u, Finset.mem_inter.mpr ⟨huq, hur⟩⟩
           · exact hbase
         have huBase : coveringVertex.base u ∈ fB := by
@@ -867,9 +905,9 @@ noncomputable def orientationCocycleCoveringOrientation
         calc
           _ = orientationSheetSign u.1.2 *
               (localSubdivisionOrientationSign o (coveringVertex.base u) qB *
-                  simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) qB fB +
+                  Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) qB fB +
                 localSubdivisionOrientationSign o (coveringVertex.base u) rB *
-                  simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) rB fB) := by ring
+                  Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel) rB fB) := by ring
           _ = 0 := by rw [hcancel, mul_zero]
 
 open Classical in
@@ -884,7 +922,7 @@ theorem isOrientable_coveringComplex_orientationCocycle
 open Classical in
 theorem IsOrientable.coveringComplex {n : ℕ} (hp : IsCoveringMap p)
     (hK : IsCombinatorialManifoldWithBoundary n K) (h : IsOrientable n K) :
-    IsOrientable n (coveringComplex K p) := by
+    IsOrientable n (PiecewiseLinear.coveringComplex K p) := by
   cases n with
   | zero => exact isOrientable_zero (PiecewiseLinear.coveringComplex K p)
   | succ n =>
@@ -956,10 +994,10 @@ theorem IsOrientable.coveringComplex {n : ℕ} (hp : IsCoveringMap p)
           rw [← heq, hpair]
           omega
         have hcoh : o.sign (q.image (coveringBaseVertex K p)) *
-              simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+              Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
                 (q.image (coveringBaseVertex K p)) (f.image (coveringBaseVertex K p)) +
             o.sign (w.image (coveringBaseVertex K p)) *
-              simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
+              Homology.simplexBoundaryCoefficient (linearOrderOfSTO WellOrderingRel)
                 (w.image (coveringBaseVertex K p)) (f.image (coveringBaseVertex K p)) = 0 := by
           have hzero := o.coherent (f.image (coveringBaseVertex K p)) hfB hfBcard hnotone'
           rw [orientedBoundary_eq_sum_faceCofaces, ← heq, Finset.sum_pair hqwB] at hzero

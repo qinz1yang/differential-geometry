@@ -1,0 +1,751 @@
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.PartialEvaluation
+public import DifferentialGeometry.Geometry.Metric.TensorInner.BilinearTrace
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
+open scoped Manifold Topology ContDiff BigOperators
+
+namespace DifferentialGeometry.Geometry.Operator.Curvature
+
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+variable [CompleteSpace E]
+
+def tensorLeadingSlotEvalCLM (s : ℕ) (x : M) (p : TangentSpace I x) :
+    Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace s I x :=
+  haveI : FiniteDimensional ℝ (Tensor0SSpace (s + 1) I x) := inferInstance
+  LinearMap.toContinuousLinearMap
+    { toFun := fun G => (tensor0SCurry (𝕜 := ℝ) (I := I) (M := M) s x) G p
+      map_add' := fun G G' => by
+        rw [map_add]
+        rfl
+      map_smul' := fun c G => by
+        rw [map_smul]
+        rfl }
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+@[simp] lemma tensorLeadingSlotEvalCLM_apply (s : ℕ) (x : M) (p : TangentSpace I x)
+    (G : Tensor0SSpace (s + 1) I x) :
+    tensorLeadingSlotEvalCLM (I := I) (M := M) s x p G =
+      (tensor0SCurry (𝕜 := ℝ) (I := I) (M := M) s x) G p := rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+lemma tensorLeadingSlotEvalCLM_toModel (s : ℕ) (x : M) (p : TangentSpace I x)
+    (G : Tensor0SSpace (s + 1) I x) (v : Fin s → E) :
+    Tensor0SSpace.toModel (tensorLeadingSlotEvalCLM (I := I) (M := M) s x p G) v =
+      Tensor0SSpace.toModel G
+        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x p) v) :=
+  Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent
+    (I := I) (M := M) (T := G) (v0 := p) (vs := v)
+
+def tensorLeadingPairSlotEvalCLM (s : ℕ) (x : M) (p q : TangentSpace I x) :
+    Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SSpace s I x :=
+  (tensorLeadingSlotEvalCLM (I := I) (M := M) s x q).comp
+    (tensorLeadingSlotEvalCLM (I := I) (M := M) (s + 1) x p)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+lemma tensorLeadingPairSlotEvalCLM_toModel (s : ℕ) (x : M) (p q : TangentSpace I x)
+    (G : Tensor0SSpace (s + 2) I x) (v : Fin s → E) :
+    Tensor0SSpace.toModel (tensorLeadingPairSlotEvalCLM (I := I) (M := M) s x p q G) v =
+      Tensor0SSpace.toModel G
+        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x p)
+          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)) := by
+  rw [tensorLeadingPairSlotEvalCLM, ContinuousLinearMap.comp_apply, tensorLeadingSlotEvalCLM_toModel,
+    tensorLeadingSlotEvalCLM_toModel]
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+private lemma ofModel4_add {x : M}
+    (f g : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ) :
+    (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x) (f + g) : Tensor0SSpace 4 I x) =
+      Tensor0SSpace.ofModel f + Tensor0SSpace.ofModel g :=
+  map_add (tensor0SSpaceContinuousLinearEquiv 4 x).symm f g
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+private lemma ofModel4_smul {x : M} (c : ℝ)
+    (f : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ) :
+    (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x) (c • f) : Tensor0SSpace 4 I x) =
+      c • Tensor0SSpace.ofModel f :=
+  map_smul (tensor0SSpaceContinuousLinearEquiv 4 x).symm c f
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+private lemma domDomCongr4_add (σ : Equiv.Perm (Fin 4))
+    (f g : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ) :
+    ContinuousMultilinearMap.domDomCongr σ (f + g) =
+      ContinuousMultilinearMap.domDomCongr σ f +
+        ContinuousMultilinearMap.domDomCongr σ g := by
+  ext m
+  simp [ContinuousMultilinearMap.domDomCongr_apply]
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
+private lemma domDomCongr4_smul (σ : Equiv.Perm (Fin 4)) (c : ℝ)
+    (f : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ) :
+    ContinuousMultilinearMap.domDomCongr σ (c • f) =
+      c • ContinuousMultilinearMap.domDomCongr σ f := by
+  ext m
+  simp [ContinuousMultilinearMap.domDomCongr_apply]
+
+def tensorRank4PermuteCLM (x : M) (σ : Equiv.Perm (Fin 4)) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 4 I x :=
+  haveI : FiniteDimensional ℝ (Tensor0SSpace 4 I x) := inferInstance
+  LinearMap.toContinuousLinearMap
+    { toFun := fun G => Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (ContinuousMultilinearMap.domDomCongr σ (Tensor0SSpace.toModel (𝕜 := ℝ) G))
+      map_add' := fun G₁ G₂ => by
+        rw [Tensor0SSpace.toModel_add, domDomCongr4_add, ofModel4_add]
+      map_smul' := fun c G => by
+        rw [Tensor0SSpace.toModel_smul, domDomCongr4_smul, ofModel4_smul]
+        rfl }
+
+abbrev slotPerm4Fib (x : M) (σ : Equiv.Perm (Fin 4)) :=
+  tensorRank4PermuteCLM (I := I) (M := M) x σ
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+@[simp] lemma slotPerm4Fib_apply (x : M) (σ : Equiv.Perm (Fin 4)) (G : Tensor0SSpace 4 I x) :
+    tensorRank4PermuteCLM (I := I) (M := M) x σ G =
+      Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (ContinuousMultilinearMap.domDomCongr σ (Tensor0SSpace.toModel (𝕜 := ℝ) G)) := rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+lemma slotPerm4Fib_toModel (x : M) (σ : Equiv.Perm (Fin 4)) (G : Tensor0SSpace 4 I x) :
+    Tensor0SSpace.toModel (tensorRank4PermuteCLM (I := I) (M := M) x σ G) =
+      ContinuousMultilinearMap.domDomCongr σ (Tensor0SSpace.toModel (𝕜 := ℝ) G) := by
+  rw [slotPerm4Fib_apply, Tensor0SSpace.toModel_ofModel]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+theorem slotPerm4Fib_apply_section_contMDiff (σ : Equiv.Perm (Fin 4))
+    (Y : Cₛ^∞⟮I; Tensor0SModel 4 ℝ E, fun x : M => Tensor0SSpace 4 I x⟯) :
+    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
+        (E := fun z : M => Tensor0SSpace 4 I z) x
+        (tensorRank4PermuteCLM (I := I) (M := M) x σ (Y x))) := by
+  classical
+  let _ := TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
+  have heq : (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
+      (E := fun z : M => Tensor0SSpace 4 I z) x
+      (tensorRank4PermuteCLM (I := I) (M := M) x σ (Y x))) =
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
+        (E := fun z : M => Tensor0SSpace 4 I z) x
+        ((Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+            (ContinuousMultilinearMap.domDomCongr σ
+              (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x))) : Tensor0SSpace 4 I x))) := by
+    funext x; rfl
+  rw [heq]
+  have hYfield : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
+        (E := fun z : M => Tensor0SSpace 4 I z) x
+        (Tensor0SSpace.ofModel (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x)))) := by
+    simpa only [Tensor0SSpace.ofModel_toModel] using Y.contMDiff
+  refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
+    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
+    (fun x => (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
+        (ContinuousMultilinearMap.domDomCongr σ
+          (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x))) :
+          Tensor0SSpace 4 I x))).mpr ?_
+  have hY := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
+    (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
+    (fun x => (Tensor0SSpace.ofModel (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x)) :
+      Tensor0SSpace 4 I x))).mp hYfield
+  intro τ x₀
+  refine (hY (fun j => τ (σ j)) x₀).congr_of_eventuallyEq ?_
+  filter_upwards [Filter.univ_mem] with x _
+  rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
+  change (ContinuousMultilinearMap.domDomCongr σ
+      (Tensor0SSpace.toModel (𝕜 := ℝ) (Y x)))
+      (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x
+        ((Bundle.Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x)
+          ((Module.finBasis ℝ E) (τ j)))) = _
+  rw [ContinuousMultilinearMap.domDomCongr_apply]
+  rfl
+
+def curvatureActionMonomialCLM (x : M) (tw : ℝ) (σ : Equiv.Perm (Fin 4))
+    (p q : TangentSpace I x) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
+  tw • ((tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x p q).comp
+    (tensorRank4PermuteCLM (I := I) (M := M) x σ))
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+lemma curvatureDecompositionMonomialFib_apply (x : M) (tw : ℝ) (σ : Equiv.Perm (Fin 4))
+    (p q : TangentSpace I x) (G : Tensor0SSpace 4 I x) :
+    curvatureActionMonomialCLM (I := I) (M := M) x tw σ p q G =
+      tw • (tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x p q)
+        (tensorRank4PermuteCLM (I := I) (M := M) x σ G) := rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+lemma curvatureDecompositionMonomialFib_toModel (x : M) (tw : ℝ) (σ : Equiv.Perm (Fin 4))
+    (p q : TangentSpace I x) (G : Tensor0SSpace 4 I x) (v : Fin 2 → E) :
+    Tensor0SSpace.toModel (curvatureActionMonomialCLM (I := I) (M := M) x tw σ p q G) v =
+      tw * Tensor0SSpace.toModel G
+        (fun i => (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x p)
+          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v) : Fin 4 → E)
+            (σ i)) := by
+  rw [curvatureDecompositionMonomialFib_apply, Tensor0SSpace.toModel_smul,
+    smul_apply, smul_eq_mul, tensorLeadingPairSlotEvalCLM_toModel,
+    slotPerm4Fib_toModel, ContinuousMultilinearMap.domDomCongr_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+@[simp] lemma curvatureDecompositionMonomialFib_zero_weight (x : M) (σ : Equiv.Perm (Fin 4))
+    (p q : TangentSpace I x) :
+    curvatureActionMonomialCLM (I := I) (M := M) x 0 σ p q = 0 := by
+  rw [curvatureActionMonomialCLM, zero_smul]
+
+def curvatureActionKernelCLM (x : M) (tw : ℝ)
+    (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) (p q : TangentSpace I x) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
+  (1 / 2 : ℝ) •
+    (curvatureActionMonomialCLM (I := I) (M := M) x tw σ₁ p q
+      + curvatureActionMonomialCLM (I := I) (M := M) x tw σ₂ p q
+      - curvatureActionMonomialCLM (I := I) (M := M) x tw σ₃ p q
+      - curvatureActionMonomialCLM (I := I) (M := M) x tw σ₄ p q)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+@[simp] lemma curvatureDecompositionKernelFib_zero_weight (x : M)
+    (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) (p q : TangentSpace I x) :
+    curvatureActionKernelCLM (I := I) (M := M) x 0 σ₁ σ₂ σ₃ σ₄ p q = 0 := by
+  rw [curvatureActionKernelCLM, curvatureDecompositionMonomialFib_zero_weight,
+    curvatureDecompositionMonomialFib_zero_weight, curvatureDecompositionMonomialFib_zero_weight,
+    curvatureDecompositionMonomialFib_zero_weight]
+  simp
+
+section FrameSum
+
+private def toModelEvalCLM (s : ℕ) (x : M) (v : Fin s → E) :
+    Tensor0SSpace s I x →L[ℝ] ℝ :=
+  haveI : FiniteDimensional ℝ (Tensor0SSpace s I x) := inferInstance
+  LinearMap.toContinuousLinearMap
+    { toFun := fun D => Tensor0SSpace.toModel (𝕜 := ℝ) D v
+      map_add' := fun D₁ D₂ => by
+        rw [Tensor0SSpace.toModel_add, add_apply]
+      map_smul' := fun c D => by
+        rw [Tensor0SSpace.toModel_smul]
+        rfl }
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+private lemma toModelEvalCLM_apply (s : ℕ) (x : M) (v : Fin s → E)
+    (D : Tensor0SSpace s I x) :
+    toModelEvalCLM (I := I) (M := M) s x v D = Tensor0SSpace.toModel (𝕜 := ℝ) D v := rfl
+
+private def pairEvaluationScalarCLM (s : ℕ) (x : M) (G : Tensor0SSpace (s + 2) I x)
+    (v : Fin s → E) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
+  haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
+  LinearMap.toContinuousLinearMap
+    { toFun := fun p => (toModelEvalCLM (I := I) (M := M) s x v).comp
+        (tensor0SCurry (𝕜 := ℝ) (I := I) (M := M) s x
+          ((tensor0SCurry (𝕜 := ℝ) (I := I) (M := M) (s + 1) x G) p))
+      map_add' := fun p p' => by
+        rw [map_add, map_add, ContinuousLinearMap.comp_add]
+      map_smul' := fun c p => by
+        rw [map_smul, map_smul, RingHom.id_apply]
+        ext q
+        simp only [ContinuousLinearMap.comp_apply, smul_apply,
+          map_smul] }
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+private lemma pairEvaluationScalarCLM_apply (s : ℕ) (x : M) (G : Tensor0SSpace (s + 2) I x)
+    (v : Fin s → E) (p q : TangentSpace I x) :
+    pairEvaluationScalarCLM (I := I) (M := M) s x G v p q =
+      Tensor0SSpace.toModel (𝕜 := ℝ) G
+        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x p)
+          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)) := by
+  rw [pairEvaluationScalarCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+    ContinuousLinearMap.comp_apply, toModelEvalCLM_apply,
+    Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+      (T := (tensor0SCurry (𝕜 := ℝ) (I := I) (M := M) (s + 1) x G) p)
+      (v0 := q) (vs := v),
+    Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+      (T := G) (v0 := p)
+      (vs := Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x q) v)]
+
+def curvatureActionMonomialFrameTrace (W : Π b : M, Tensor0SSpace 2 I b)
+    (σ : Equiv.Perm (Fin 4))
+    (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
+  ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+    curvatureActionMonomialCLM (I := I) (M := M) x
+      (Tensor0SSpace.eval (W x) ![B a x, B b x]) σ (B a x) (B b x)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+theorem curvatureDecompositionMonomialFibFixedFrame_toModel (W : Π b : M, Tensor0SSpace 2 I b)
+    (σ : Equiv.Perm (Fin 4))
+    (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M)
+    (G : Tensor0SSpace 4 I x) (v : Fin 2 → E) :
+    Tensor0SSpace.toModel
+        (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ B x G) v =
+      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+        Tensor0SSpace.eval (W x) ![B a x, B b x] *
+          Tensor0SSpace.toModel (𝕜 := ℝ) G
+            (fun i => (Fin.cons
+              (tangentSpaceModelContinuousLinearEquiv (I := I) x (B a x))
+              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (B b x)) v) :
+                Fin 4 → E) (σ i)) := by
+  classical
+  rw [curvatureActionMonomialFrameTrace, sum_apply,
+    ← Tensor0SSpace.toModelL_apply, map_sum, sum_apply]
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  rw [sum_apply, Tensor0SSpace.toModelL_apply,
+    ← Tensor0SSpace.toModelL_apply, map_sum, sum_apply]
+  refine Finset.sum_congr rfl (fun b _ => ?_)
+  rw [Tensor0SSpace.toModelL_apply, curvatureDecompositionMonomialFib_toModel]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+theorem curvatureDecompositionMonomialFibFixedFrame_eval (W : Π b : M, Tensor0SSpace 2 I b)
+    (σ : Equiv.Perm (Fin 4))
+    (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M)
+    (G : Tensor0SSpace 4 I x) (v : Fin 2 → TangentSpace I x) :
+    Tensor0SSpace.eval
+        (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ B x G) v =
+      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+        Tensor0SSpace.eval (W x) ![B a x, B b x] *
+          Tensor0SSpace.eval G
+            (fun i => (Fin.cons (B a x) (Fin.cons (B b x) v) :
+              Fin 4 → TangentSpace I x) (σ i)) := by
+  rw [← Tensor0SSpace.toModel_apply_tangent]
+  rw [curvatureDecompositionMonomialFibFixedFrame_toModel]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [← Tensor0SSpace.toModel_apply_tangent (T := G)
+    (v := fun i => (Fin.cons (B a x) (Fin.cons (B b x) v) :
+      Fin 4 → TangentSpace I x) (σ i))]
+  congr 2
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+private lemma tensorRank2Section_sum_apply {ι : Type*} [Fintype ι]
+    (S : ι → Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯)
+    (x : M) :
+    (∑ i, S i) x = ∑ i, S i x := by
+  have h : ((∑ i, S i :
+      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
+        Π z : M, Tensor0SSpace 2 I z) =
+      ∑ i, (S i : Π z : M, Tensor0SSpace 2 I z) :=
+    map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
+      (fun z : M => Tensor0SSpace 2 I z)) S Finset.univ
+  simpa only [Finset.sum_apply] using congrFun h x
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+theorem curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff
+    (W : Π b : M, Tensor0SSpace 2 I b)
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) b (W b)))
+    (σ : Equiv.Perm (Fin 4))
+    (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
+    (hB : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)))
+    (Y : Cₛ^∞⟮I; Tensor0SModel 4 ℝ E, fun x : M => Tensor0SSpace 4 I x⟯) :
+    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) x
+        (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ B x (Y x))) := by
+  classical
+  let _ := TensorField.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
+  let Yσ : Π x : M, Tensor0SSpace 4 I x :=
+    fun x => tensorRank4PermuteCLM (I := I) (M := M) x σ (Y x)
+  have hYσ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
+        (E := fun z : M => Tensor0SSpace 4 I z) x (Yσ x)) :=
+    slotPerm4Fib_apply_section_contMDiff (I := I) (M := M) σ Y
+  have hsummand : ∀ a b : Fin (Module.finrank ℝ E),
+      ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+        (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+          (E := fun z : M => Tensor0SSpace 2 I z) x
+          (curvatureActionMonomialCLM (I := I) (M := M) x
+            (Tensor0SSpace.toModel (𝕜 := ℝ) (W x) ![(B a x : E), (B b x : E)]) σ
+            (B a x) (B b x) (Y x))) := by
+    intro a b
+    have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
+        (fun x : M => Tensor0SSpace.toModel (𝕜 := ℝ) (W x) ![(B a x : E), (B b x : E)]) := by
+      have h := Multilinear.Bundle.contMDiff_section_apply (n := 2)
+        (fun b => W b) hW
+        (![fun z => B a z, fun z => B b z])
+        (by
+          intro i
+          fin_cases i
+          · exact hB a
+          · exact hB b)
+      refine h.congr ?_
+      intro x
+      congr 1
+      funext i
+      fin_cases i <;> rfl
+    have hfeed1 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 3 ℝ E)) ∞
+        (fun x : M => TotalSpace.mk' (Tensor0SModel 3 ℝ E)
+          (E := fun z : M => Tensor0SSpace 3 I z) x
+          (Connection.TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 3)
+            (fun z => Yσ z) (fun z => B a z) x)) :=
+      Connection.TensorNabla.Tensor0S.contMDiff_tensor0SPartialEval I M (s := 3)
+        (fun z => Yσ z) hYσ (fun z => B a z) (hB a)
+    let Z3 : Π x : M, Tensor0SSpace 3 I x :=
+      fun x => Connection.TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 3)
+        (fun z => Yσ z) (fun z => B a z) x
+    have hfeed2 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+        (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+          (E := fun z : M => Tensor0SSpace 2 I z) x
+          (Connection.TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 2)
+            (fun z => Z3 z) (fun z => B b z) x)) :=
+      Connection.TensorNabla.Tensor0S.contMDiff_tensor0SPartialEval I M (s := 2)
+        (fun z => Z3 z) hfeed1 (fun z => B b z) (hB b)
+    have hsmul := ContMDiff.smul_section
+      (f := fun x : M => Tensor0SSpace.toModel (𝕜 := ℝ) (W x) ![(B a x : E), (B b x : E)])
+      (s := fun x : M => Connection.TensorNabla.Tensor0S.tensor0SPartialEval I M (s := 2)
+        (fun z => Z3 z) (fun z => B b z) x)
+      hscalar hfeed2
+    refine hsmul.congr ?_
+    intro x
+    rfl
+  let S : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
+      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
+    fun a b =>
+      { toFun := fun x : M => curvatureActionMonomialCLM (I := I) (M := M) x
+          (Tensor0SSpace.toModel (𝕜 := ℝ) (W x) ![(B a x : E), (B b x : E)]) σ
+          (B a x) (B b x) (Y x)
+        contMDiff_toFun := hsummand a b }
+  let Stot : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
+    ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b
+  have hStot := Stot.contMDiff
+  refine hStot.congr ?_
+  intro x
+  refine congrArg (TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+    (E := fun z : M => Tensor0SSpace 2 I z) x) ?_
+  change _ = ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b :
+      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) x)
+  rw [curvatureActionMonomialFrameTrace]
+  rw [tensorRank2Section_sum_apply, sum_apply]
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  rw [tensorRank2Section_sum_apply, sum_apply]
+  rfl
+
+def curvatureActionMonomialTrace (g₁ : SmoothRiemannianMetric I M)
+    (W : Π b : M, Tensor0SSpace 2 I b) (σ : Equiv.Perm (Fin 4)) (x : M) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
+  curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
+    (Connection.smoothOrthoFrame (I := I) g₁ x) x
+
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+    [CompleteSpace E] in
+theorem curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood
+    (g₁ : SmoothRiemannianMetric I M) (W : Π b : M, Tensor0SSpace 2 I b)
+    (σ : Equiv.Perm (Fin 4)) (x₀ : M) {y : M}
+    (hy : y ∈ Connection.smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
+    curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ y =
+      curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
+        (Connection.smoothOrthoFrame (I := I) g₁ x₀) y := by
+  classical
+  apply ContinuousLinearMap.ext
+  intro G
+  apply Tensor0SSpace.toModel_injective
+  apply ContinuousMultilinearMap.ext
+  intro v
+  rw [curvatureActionMonomialTrace, curvatureDecompositionMonomialFibFixedFrame_toModel,
+    curvatureDecompositionMonomialFibFixedFrame_toModel]
+  have hrewrite : ∀ (Bf : Fin (Module.finrank ℝ E) → TangentSpace I y),
+      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+        Tensor0SSpace.eval (W y) ![Bf a, Bf b] *
+          Tensor0SSpace.toModel (𝕜 := ℝ) G
+            (fun i => (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y (Bf a))
+              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) y (Bf b)) v) :
+                Fin 4 → E) (σ i)) =
+      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+        pairEvaluationScalarCLM (I := I) (M := M) 0 y (W y) ![] (Bf a) (Bf b) *
+          pairEvaluationScalarCLM (I := I) (M := M) 2 y
+            (tensorRank4PermuteCLM (I := I) (M := M) y σ G) v (Bf a) (Bf b) := by
+    intro Bf
+    refine Finset.sum_congr rfl (fun a _ => ?_)
+    refine Finset.sum_congr rfl (fun b _ => ?_)
+    rw [pairEvaluationScalarCLM_apply, pairEvaluationScalarCLM_apply, slotPerm4Fib_toModel,
+      ContinuousMultilinearMap.domDomCongr_apply]
+    rfl
+  rw [hrewrite (fun a => Connection.smoothOrthoFrame (I := I) g₁ y a y),
+    hrewrite (fun a => Connection.smoothOrthoFrame (I := I) g₁ x₀ a y)]
+  let K : LinearMap.BilinForm ℝ (TangentSpace I y) :=
+    { toFun := fun p =>
+        { toFun := fun q =>
+            pairEvaluationScalarCLM (I := I) (M := M) 0 y (W y) ![] p q
+          map_add' := by intro q q'; simp
+          map_smul' := by intro c q; simp }
+      map_add' := by intro p p'; ext q; simp
+      map_smul' := by intro c p; ext q; simp }
+  let L : LinearMap.BilinForm ℝ (TangentSpace I y) :=
+    { toFun := fun p =>
+        { toFun := fun q =>
+            pairEvaluationScalarCLM (I := I) (M := M) 2 y
+              (tensorRank4PermuteCLM (I := I) (M := M) y σ G) v p q
+          map_add' := by intro q q'; simp
+          map_smul' := by intro c q; simp }
+      map_add' := by intro p p'; ext q; simp
+      map_smul' := by intro c p; ext q; simp }
+  let D := (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g₁ y).metric
+  let : InnerProductSpace.Core ℝ (TangentSpace I y) := D.toCore
+  let : NormedAddCommGroup (TangentSpace I y) :=
+    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I y) _ _ _ D.toCore
+  let : InnerProductSpace ℝ (TangentSpace I y) :=
+    @InnerProductSpace.ofCore ℝ (TangentSpace I y) _ _ _ D.toCore.toCore
+  have hg : ∀ v w : TangentSpace I y, g₁.inner y v w = inner ℝ v w := by
+    intro v w
+    rw [← DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.tangentMetricData (I := I) g₁ y) v w]
+    change D.inner v w = inner ℝ v w
+    exact (DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D v w).symm
+  let B : Fin (Module.finrank ℝ E) → TangentSpace I y :=
+    fun a => Connection.smoothOrthoFrame (I := I) g₁ y a y
+  let C : Fin (Module.finrank ℝ E) → TangentSpace I y :=
+    fun a => Connection.smoothOrthoFrame (I := I) g₁ x₀ a y
+  have hB : ∀ i j, g₁.inner y (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
+    fun i j => Connection.smoothOrthoFrame_orthonormal_at_center (I := I) g₁ y i j
+  have hC : ∀ i j, g₁.inner y (C i) (C j) = if i = j then (1 : ℝ) else 0 :=
+    fun i j => Connection.smoothOrthoFrame_orthonormal (I := I) g₁ x₀ hy i j
+  have hONB : Orthonormal ℝ B := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    rw [← hg]
+    exact hB i j
+  have hONC : Orthonormal ℝ C := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    rw [← hg]
+    exact hC i j
+  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) =
+      Module.finrank ℝ (TangentSpace I y) := by
+    rw [Fintype.card_fin]
+    rfl
+  have hspanB : ⊤ ≤ Submodule.span ℝ (Set.range B) :=
+    ge_of_eq (hONB.linearIndependent.span_eq_top_of_card_eq_finrank hcard)
+  have hspanC : ⊤ ≤ Submodule.span ℝ (Set.range C) :=
+    ge_of_eq (hONC.linearIndependent.span_eq_top_of_card_eq_finrank hcard)
+  let eB : OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I y) :=
+    OrthonormalBasis.mk hONB hspanB
+  let eC : OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I y) :=
+    OrthonormalBasis.mk hONC hspanC
+  have heB : ∀ i, eB i = B i := by
+    intro i
+    change (OrthonormalBasis.mk hONB hspanB) i = B i
+    rw [OrthonormalBasis.coe_mk]
+  have heC : ∀ i, eC i = C i := by
+    intro i
+    change (OrthonormalBasis.mk hONC hspanC) i = C i
+    rw [OrthonormalBasis.coe_mk]
+  have hmain := DifferentialGeometry.Geometry.Metric.TensorInner.sum_orthonormalBasis_bilin_mul_invariant
+    K L eB eC
+  simpa [K, L, eB, eC, heB, heC] using hmain
+
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M]
+    [CompleteSpace E] in
+theorem curvatureDecompositionMonomialBiContrFib_contMDiff (g₁ : SmoothRiemannianMetric I M)
+    (W : Π b : M, Tensor0SSpace 2 I b)
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) b (W b)))
+    (σ : Equiv.Perm (Fin 4)) :
+    ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 4 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (TensorRSModel 4 2 ℝ E)
+        (E := fun z : M => TensorRSSpace 4 2 I z) x
+        (TensorRSSpace.ofCLM (curvatureActionMonomialTrace (I := I) (M := M)
+          g₁ W σ x))) := by
+  classical
+  intro x₀
+  have h_fixed : ContMDiffAt I (I.prod 𝓘(ℝ, TensorRSModel 4 2 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (TensorRSModel 4 2 ℝ E)
+        (E := fun z : M => TensorRSSpace 4 2 I z) x
+        (TensorRSSpace.ofCLM (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
+          (Connection.smoothOrthoFrame (I := I) g₁ x₀) x))) x₀ := by
+    have h_glob : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 4 2 ℝ E)) ∞
+        (fun x : M => TotalSpace.mk' (TensorRSModel 4 2 ℝ E)
+          (E := fun z : M => TensorRSSpace 4 2 I z) x
+          (TensorRSSpace.ofCLM (curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
+            (Connection.smoothOrthoFrame (I := I) g₁ x₀) x))) := by
+      apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
+        (F₁ := Tensor0SModel 4 ℝ E) (V₁ := fun z : M => Tensor0SSpace 4 I z)
+        (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun z : M => Tensor0SSpace 2 I z)
+        (φ := fun x : M => curvatureActionMonomialFrameTrace (I := I) (M := M) W σ
+          (Connection.smoothOrthoFrame (I := I) g₁ x₀) x)
+      intro Y
+      exact curvatureDecompositionMonomialFibFixedFrame_apply_section_contMDiff (I := I) (M := M)
+        W hW σ (Connection.smoothOrthoFrame (I := I) g₁ x₀)
+        (fun i => Connection.smoothOrthoFrame_smooth (I := I) g₁ x₀ i) Y
+    exact h_glob x₀
+  refine h_fixed.congr_of_eventuallyEq ?_
+  filter_upwards [Connection.smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x₀] with y hy
+  exact congrArg (TotalSpace.mk' (TensorRSModel 4 2 ℝ E)
+    (E := fun z : M => TensorRSSpace 4 2 I z) y)
+    (congrArg TensorRSSpace.ofCLM
+      (curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood (I := I) (M := M)
+        g₁ W σ x₀ hy))
+
+def curvatureActionMonomialCoeffField (g₀ g₁ : SmoothRiemannianMetric I M)
+    (W : Π b : M, Tensor0SSpace 2 I b)
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) b (W b)))
+    (σ : Equiv.Perm (Fin 4)) : SmoothCcTensor g₀ 4 2 where
+  toSection :=
+    { toFun := fun x : M =>
+        (show TensorRSSpace 4 2 I x from
+          TensorRSSpace.ofCLM (curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x))
+      contMDiff_toFun := curvatureDecompositionMonomialBiContrFib_contMDiff (I := I) (M := M)
+        g₁ W hW σ }
+  hasCompactSupport := HasCompactSupport.of_compactSpace _
+
+omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
+@[simp] theorem curvatureDecompositionMonomialCoeffField_toSection
+    (g₀ g₁ : SmoothRiemannianMetric I M) (W : Π b : M, Tensor0SSpace 2 I b)
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) b (W b)))
+    (σ : Equiv.Perm (Fin 4)) (x : M) :
+    (curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁ W hW σ).toSection x =
+      (show TensorRSSpace 4 2 I x from
+        TensorRSSpace.ofCLM (curvatureActionMonomialTrace (I := I) (M := M)
+          g₁ W σ x)) := rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
+lemma curvatureDecompositionMonomialBiContrFib_zero_weight (g₁ : SmoothRiemannianMetric I M)
+    (W : Π b : M, Tensor0SSpace 2 I b) (σ : Equiv.Perm (Fin 4)) {x : M}
+    (hx : W x = 0) :
+    curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x = 0 := by
+  classical
+  rw [curvatureActionMonomialTrace, curvatureActionMonomialFrameTrace]
+  refine Finset.sum_eq_zero (fun a _ => Finset.sum_eq_zero (fun b _ => ?_))
+  rw [hx]
+  rw [Tensor0SSpace.eval_zero]
+  exact curvatureDecompositionMonomialFib_zero_weight (I := I) (M := M) x σ _ _
+
+def curvatureActionKernelCoeffField (g₀ g₁ : SmoothRiemannianMetric I M)
+    (W : Π b : M, Tensor0SSpace 2 I b)
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) b (W b)))
+    (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) : SmoothCcTensor g₀ 4 2 :=
+  (1 / 2 : ℝ) •
+    (curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁ W hW σ₁
+      + curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁ W hW σ₂
+      - curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁ W hW σ₃
+      - curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁ W hW σ₄)
+
+omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
+theorem curvatureDecompositionKernelCoeffField_toSection_eq_kernelFib_sum
+    (g₀ g₁ : SmoothRiemannianMetric I M) (W : Π b : M, Tensor0SSpace 2 I b)
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) b (W b)))
+    (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) (x : M) :
+    (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
+        (curvatureActionKernelCoeffField (I := I) (M := M)
+          g₀ g₁ W hW σ₁ σ₂ σ₃ σ₄).toSection x) =
+      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+        curvatureActionKernelCLM (I := I) (M := M) x
+          (Tensor0SSpace.toModel (𝕜 := ℝ) (W x)
+            ![(Connection.smoothOrthoFrame (I := I) g₁ x a x : E),
+              (Connection.smoothOrthoFrame (I := I) g₁ x b x : E)])
+          σ₁ σ₂ σ₃ σ₄
+          (Connection.smoothOrthoFrame (I := I) g₁ x a x) (Connection.smoothOrthoFrame (I := I) g₁ x b x) := by
+  classical
+  rw [curvatureActionKernelCoeffField, SmoothCcTensor.toSection_smul,
+    SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
+    ContMDiffSection.coe_smul, Pi.smul_apply, ContMDiffSection.coe_sub, Pi.sub_apply,
+    ContMDiffSection.coe_sub, Pi.sub_apply, ContMDiffSection.coe_add, Pi.add_apply]
+  set F : Equiv.Perm (Fin 4) → Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
+      (Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x) :=
+    fun σ a b => curvatureActionMonomialCLM (I := I) (M := M) x
+      (Tensor0SSpace.toModel (𝕜 := ℝ) (W x)
+        ![(Connection.smoothOrthoFrame (I := I) g₁ x a x : E),
+          (Connection.smoothOrthoFrame (I := I) g₁ x b x : E)]) σ
+      (Connection.smoothOrthoFrame (I := I) g₁ x a x) (Connection.smoothOrthoFrame (I := I) g₁ x b x) with hF_def
+  have hfib : ∀ σ : Equiv.Perm (Fin 4),
+      ((curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁ W hW σ).toSection x :
+        TensorRSSpace 4 2 I x) =
+      TensorRSSpace.ofCLM (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+        F σ a b) := fun σ => rfl
+  rw [hfib σ₁, hfib σ₂, hfib σ₃, hfib σ₄]
+  change (1 / 2 : ℝ) •
+      ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₁ a b)
+        + (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₂ a b)
+        - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₃ a b)
+        - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₄ a b)) =
+    ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+      (1 / 2 : ℝ) • (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b)
+  simp only [← Finset.smul_sum, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+
+abbrev curvatureDecompositionMonomialFib (x : M) (tw : ℝ) (σ : Equiv.Perm (Fin 4))
+    (p q : TangentSpace I x) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
+  curvatureActionMonomialCLM (I := I) (M := M) x tw σ p q
+
+abbrev curvatureDecompositionKernelFib (x : M) (tw : ℝ)
+    (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) (p q : TangentSpace I x) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
+  curvatureActionKernelCLM (I := I) (M := M) x tw σ₁ σ₂ σ₃ σ₄ p q
+
+abbrev curvatureDecompositionMonomialFibFixedFrame
+    (W : Π b : M, Tensor0SSpace 2 I b) (σ : Equiv.Perm (Fin 4))
+    (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
+  curvatureActionMonomialFrameTrace (I := I) (M := M) W σ B x
+
+abbrev curvatureDecompositionMonomialBiContrFib (g₁ : SmoothRiemannianMetric I M)
+    (W : Π b : M, Tensor0SSpace 2 I b) (σ : Equiv.Perm (Fin 4)) (x : M) :
+    Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x :=
+  curvatureActionMonomialTrace (I := I) (M := M) g₁ W σ x
+
+abbrev curvatureDecompositionMonomialCoeffField (g₀ g₁ : SmoothRiemannianMetric I M)
+    (W : Π b : M, Tensor0SSpace 2 I b)
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) b (W b)))
+    (σ : Equiv.Perm (Fin 4)) : SmoothCcTensor g₀ 4 2 :=
+  curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁ W hW σ
+
+abbrev curvatureDecompositionKernelCoeffField (g₀ g₁ : SmoothRiemannianMetric I M)
+    (W : Π b : M, Tensor0SSpace 2 I b)
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+      (fun b : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SSpace 2 I z) b (W b)))
+    (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) : SmoothCcTensor g₀ 4 2 :=
+  curvatureActionKernelCoeffField (I := I) (M := M) g₀ g₁ W hW σ₁ σ₂ σ₃ σ₄
+
+end FrameSum
+
+
+
+end DifferentialGeometry.Geometry.Operator.Curvature
+
+end

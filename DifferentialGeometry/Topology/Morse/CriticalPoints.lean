@@ -1,11 +1,24 @@
-import DifferentialGeometry.Topology.Morse.CriticalPoint
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.DiscreteSubset
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.DiscreteSubset
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.Morse.Defs
+
+public section
 
 open scoped Topology
 
@@ -52,7 +65,7 @@ theorem isNondegenerateCriticalPointAt_model_iff
       fderiv ℝ f x = 0 ∧ Function.Injective (fderiv ℝ (fderiv ℝ f) x) := by
   have hsymm : ∀ u v : E, chartHessianBilinAt f x u v = chartHessianBilinAt f x v u := by
     intro u v
-    exact hf.isSymmSndFDerivAt (by norm_num [minSmoothness]) |>.eq u v
+    exact hf.isSymmSndFDerivAt (by norm_num [minSmoothness_of_isRCLikeNormedField]) |>.eq u v
   have hassociated : QuadraticMap.associated (R := ℝ) (chartHessianAt f x) =
       chartHessianBilinAt f x :=
     QuadraticMap.associated_left_inverse (S := ℝ) hsymm
@@ -82,7 +95,7 @@ private theorem eventually_fderiv_eq_zero_imp_eq (g : E → ℝ) (x : E)
   let D : E →L[ℝ] (E →L[ℝ] ℝ) := fderiv ℝ (fderiv ℝ g) x
   have hsymm : ∀ u v : E, chartHessianBilinAt g x u v = chartHessianBilinAt g x v u := by
     intro u v
-    exact hg.isSymmSndFDerivAt (by norm_num [minSmoothness]) |>.eq u v
+    exact hg.isSymmSndFDerivAt (by norm_num [minSmoothness_of_isRCLikeNormedField]) |>.eq u v
   have hassociated :
       QuadraticMap.associated (R := ℝ) (chartHessianAt g x) =
         chartHessianBilinAt g x :=

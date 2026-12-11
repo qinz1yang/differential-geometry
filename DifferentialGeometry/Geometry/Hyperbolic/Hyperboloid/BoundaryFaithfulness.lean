@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.LinearAlgebra.Dimension.Finite
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeRays
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Metric.RadialConeRays
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open Set
 open scoped NNReal InnerProductSpace
@@ -18,16 +22,6 @@ structure TwoRayConeData (p : X) where
   pair_distance : ∀ γ ∈ rays, ∀ η ∈ rays,
     ∃ u v : EuclideanSpace ℝ (Fin 2), ‖u‖ = 1 ∧ ‖v‖ = 1 ∧
       ∀ s t : ℝ≥0, dist (γ s) (η t) = dist ((s : ℝ) • u) ((t : ℝ) • v)
-
-private theorem planar_ray_dist_sq (u v : EuclideanSpace ℝ (Fin 2))
-    (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (s t : ℝ≥0) :
-    dist ((s : ℝ) • u) ((t : ℝ) • v) ^ 2 =
-      (s : ℝ) ^ 2 + (t : ℝ) ^ 2 - 2 * (s : ℝ) * (t : ℝ) * ⟪u, v⟫_ℝ := by
-  rw [dist_eq_norm, norm_sub_sq_real]
-  simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg s.coe_nonneg,
-    abs_of_nonneg t.coe_nonneg, hu, hv, mul_one, real_inner_smul_left,
-    real_inner_smul_right]
-  ring
 
 private theorem exists_planar_unit_vectors {c : ℝ} (hc : -1 ≤ c ∧ c ≤ 1) :
     ∃ u v : EuclideanSpace ℝ (Fin 2), ‖u‖ = 1 ∧ ‖v‖ = 1 ∧ ⟪u, v⟫_ℝ = c := by
@@ -79,14 +73,23 @@ noncomputable def toRadialConeData : RadialConeData p where
   map_zero x := by rw [zero_mul]; exact C.basepoint _ (C.chosenRay_mem x)
   map_one x := by rw [one_mul]; exact C.chosenRay_through x
   dist_sq s t x y := by
+    have hplanar : ∀ (u v : EuclideanSpace ℝ (Fin 2)) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
+        (s t : ℝ≥0), dist ((s : ℝ) • u) ((t : ℝ) • v) ^ 2 =
+          (s : ℝ) ^ 2 + (t : ℝ) ^ 2 - 2 * (s : ℝ) * (t : ℝ) * ⟪u, v⟫_ℝ := by
+      intro u v hu hv s t
+      rw [dist_eq_norm, norm_sub_sq_real]
+      simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg s.coe_nonneg,
+        abs_of_nonneg t.coe_nonneg, hu, hv, mul_one, real_inner_smul_left,
+        real_inner_smul_right]
+      ring
     obtain ⟨u, v, hu, hv, hpair⟩ := C.pair_distance
       (C.chosenRay x) (C.chosenRay_mem x) (C.chosenRay y) (C.chosenRay_mem y)
     have hxy := hpair (nndist p x) (nndist p y)
     rw [C.chosenRay_through, C.chosenRay_through] at hxy
     have hsq := congrArg (fun r : ℝ => r ^ 2) hxy
-    rw [planar_ray_dist_sq u v hu hv] at hsq
+    rw [hplanar u v hu hv] at hsq
     simp only [coe_nndist] at hsq
-    rw [hpair, planar_ray_dist_sq u v hu hv]
+    rw [hpair, hplanar u v hu hv]
     simp only [NNReal.coe_mul, coe_nndist]
     unfold radialConeKernel
     rw [hsq]
@@ -102,6 +105,15 @@ theorem unitRay_pair_distance {x y : X} (hx : x ≠ p) (hy : y ≠ p) :
     ∃ u v : EuclideanSpace ℝ (Fin 2), ‖u‖ = 1 ∧ ‖v‖ = 1 ∧
       ∀ s t : ℝ≥0, dist (H.unitRay x s) (H.unitRay y t) =
         dist ((s : ℝ) • u) ((t : ℝ) • v) := by
+  have hplanar : ∀ (u v : EuclideanSpace ℝ (Fin 2)) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
+      (s t : ℝ≥0), dist ((s : ℝ) • u) ((t : ℝ) • v) ^ 2 =
+        (s : ℝ) ^ 2 + (t : ℝ) ^ 2 - 2 * (s : ℝ) * (t : ℝ) * ⟪u, v⟫_ℝ := by
+    intro u v hu hv s t
+    rw [dist_eq_norm, norm_sub_sq_real]
+    simp only [norm_smul, Real.norm_eq_abs, abs_of_nonneg s.coe_nonneg,
+      abs_of_nonneg t.coe_nonneg, hu, hv, mul_one, real_inner_smul_left,
+      real_inner_smul_right]
+    ring
   have hxpos : 0 < dist p x := dist_pos.mpr hx.symm
   have hypos : 0 < dist p y := dist_pos.mpr hy.symm
   let c := radialConeKernel p x y / (dist p x * dist p y)
@@ -114,7 +126,7 @@ theorem unitRay_pair_distance {x y : X} (hx : x ≠ p) (hy : y ≠ p) :
   obtain ⟨u, v, hu, hv, huv⟩ := exists_planar_unit_vectors hc
   refine ⟨u, v, hu, hv, fun s t => ?_⟩
   apply (sq_eq_sq₀ dist_nonneg dist_nonneg).mp
-  rw [planar_ray_dist_sq u v hu hv, huv]
+  rw [hplanar u v hu hv, huv]
   change dist (H.map (s / nndist p x) x) (H.map (t / nndist p y) y) ^ 2 = _
   rw [H.dist_sq]
   simp only [NNReal.coe_div, coe_nndist]
@@ -145,5 +157,4 @@ theorem nonempty_radialConeData_iff_twoRayConeData {p : X} [Nontrivial X] :
     Nonempty (RadialConeData p) ↔ Nonempty (TwoRayConeData p) :=
   ⟨fun ⟨H⟩ => ⟨H.toTwoRayConeData⟩, fun ⟨C⟩ => ⟨C.toRadialConeData⟩⟩
 
-
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

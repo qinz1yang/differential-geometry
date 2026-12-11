@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Instances.ZMultiples
-import Mathlib.Topology.UrysohnsLemma
+module
+
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Instances.ZMultiples
+public import Mathlib.Topology.UrysohnsLemma
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
+
+public section
 
 open Set Topology
 

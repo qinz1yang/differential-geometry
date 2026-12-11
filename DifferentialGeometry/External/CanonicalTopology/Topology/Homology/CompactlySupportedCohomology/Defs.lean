@@ -1,6 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
-import Mathlib.Algebra.Category.ModuleCat.Limits
-import Mathlib.Topology.Sets.Compacts
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeEmpty
+public import Mathlib.Algebra.Category.ModuleCat.Limits
+public import Mathlib.Topology.Sets.Compacts
+
+@[expose] public section
+
 noncomputable section
 
 open TopologicalSpace Set
@@ -11,14 +16,14 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-private def compactSupportCohomologyMap (n : ℕ) (K L : Compacts X) (h : K ≤ L) :
+def compactSupportCohomologyMap (n : ℕ) (K L : Compacts X) (h : K ≤ L) :
     integralRelativeCohomology n (K : Set X)ᶜ →ₗ[ℤ]
       integralRelativeCohomology n (L : Set X)ᶜ :=
   integralRelativeCohomologyMap n (ContinuousMap.id X)
     (show MapsTo (ContinuousMap.id X) (L : Set X)ᶜ (K : Set X)ᶜ from
       compl_subset_compl.mpr h)
 
-private instance compactSupportCohomologyDirectedSystem (n : ℕ) :
+instance compactSupportCohomologyDirectedSystem (n : ℕ) :
     DirectedSystem (fun K : Compacts X => integralRelativeCohomology n (K : Set X)ᶜ)
       (fun K L h => compactSupportCohomologyMap n K L h) where
   map_self := by

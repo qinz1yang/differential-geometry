@@ -1,15 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
 
-/-! Smooth inverse Gram operators recover the actual orthogonal normal projector. -/
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-set_option autoImplicit false
+@[expose] public section
+
 noncomputable section
 open Set
 open scoped ContDiff
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Analysis.InnerProductSpace
 
 variable {E H X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -70,8 +71,4 @@ theorem normalGramProjector_identity : normalGramProjector (ContinuousLinearMap.
   rw [normalGramProjector_eq_starProjection _ Function.injective_id]
   simp
 
-theorem contDiff_normalGramProjector_identity :
-    ContDiff ℝ ∞ (fun _x : E => normalGramProjector (ContinuousLinearMap.id ℝ E)) :=
-  contDiff_const
-
-end GC.MetricGeometry
+end DifferentialGeometry.Analysis.InnerProductSpace

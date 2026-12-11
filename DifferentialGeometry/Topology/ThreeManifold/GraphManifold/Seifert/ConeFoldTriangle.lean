@@ -1,29 +1,53 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDisc
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldProfile
+module
 
-/-!
-# The triangles of the cone fold
+public import Mathlib.Algebra.Group.MinimalAxioms
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.NumberTheory.Modular
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
-Lane A4, tier 1 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §2).
-A `ConeShape` is a pair of angles `θ₁ ∈ (0, π/2]`, `θ₂ ∈ [0, π/2]` with `θ₁ + θ₂ < π`; for the
-orders of the filled block, `θ₁ = π/p₁` and `θ₂ = π/p₂` (`θ₂ = 0` for a free port, i.e. a cusp).
-With `W = (cos θ₁ + cos θ₂)/4` and `c = cos θ₂ / 4` the triangle is
-`{0 ≤ x ≤ W, |z - c| ≥ 1/4}` in the upper half-plane, with walls `x = 0`, `x = W` and the circle
-`|z - c| = 1/4`, vertices `v₁ = W + i sin θ₁/4 = c + e^{iθ₁}/4` (angle `θ₁`),
-`v₂ = i sin θ₂/4 = c + e^{i(π - θ₂)}/4` (angle `θ₂`; the cusp `0` when `θ₂ = 0`) and the cusp `∞`.
-The case `θ₁ = θ₂ = 0` excluded, `θ₁ = π/p, θ₂ = 0` is the `(p, ⊤, ⊤)` shape and
-`(θ₁, θ₂) → (0, 0)` would be K16f's ideal triangle.
-
-The wall reflections `refl i` are involutions of the upper half-plane fixing their walls and
-reversing the side functions `wallSide i`. In the disc coordinate at `v₁` the reflection in
-`x = W` is `ω ↦ ω̄` and the reflection in the circle is `ω ↦ e^{2iθ₁} ω̄`; at `v₂` the reflection in
-`x = 0` is `ω ↦ ω̄` and the circle gives `e^{2i(π - θ₂)}`. The side functions are, up to positive
-factors, the imaginary parts of the disc coordinate and of its rotation by `e^{-iθ₁}`.
-The constant `constK = (1 + cos θ₁)(1 + cos θ₂)/16` is the product of the virtual heights on the
-circle wall: `|v₁|²` for the cusp (`constK_eq_normSq`), and `Im v₁ Im v₂ (1 + t)/(1 - t)` with
-`t = cos((θ₁+θ₂)/2)/cos((θ₁-θ₂)/2) = |coneDisc v₁ v₂|` for two cones (`constK_eq_cones`,
-`coneDisc_vertexOne_vertexTwo`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,7 +56,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 structure ConeShape where
   θ₁ : ℝ
@@ -64,7 +88,7 @@ def wallSide : Fin 3 → ℂ → ℝ
 
 def triangle : Set ℂ := {z | 0 < z.im ∧ ∀ i, 0 ≤ σ.wallSide i z}
 
-def refl : Fin 3 → ℂ → ℂ
+protected def refl : Fin 3 → ℂ → ℂ
   | 0 => fun z => -conj z
   | 1 => fun z => 2 * (σ.width : ℂ) - conj z
   | 2 => fun z => (σ.centre : ℂ) + 1 / 16 / (conj z - σ.centre)
@@ -115,11 +139,6 @@ theorem vertexOne_im_pos : 0 < σ.vertexOne.im := by
   rw [vertexOne_im]
   positivity
 
-theorem exp_mul_I_eq (θ : ℝ) : exp ((θ : ℂ) * I) = ⟨Real.cos θ, Real.sin θ⟩ := by
-  apply Complex.ext
-  · simp [Complex.exp_ofReal_mul_I_re]
-  · simp [Complex.exp_ofReal_mul_I_im]
-
 theorem vertexOne_eq : σ.vertexOne = (σ.centre : ℂ) + exp ((σ.θ₁ : ℂ) * I) / 4 := by
   apply Complex.ext
   · simp only [vertexOne, add_re, ofReal_re, div_ofNat_re, Complex.exp_ofReal_mul_I_re]
@@ -140,52 +159,62 @@ theorem vertexTwo_eq :
 theorem refl_one_eq (z : ℂ) : σ.refl 1 z = 2 * (σ.vertexOne.re : ℂ) - conj z := rfl
 
 theorem refl_zero_eq (z : ℂ) : σ.refl 0 z = 2 * (σ.vertexTwo.re : ℂ) - conj z := by
-  simp [refl, vertexTwo_re]
+  simp [ConeShape.refl, vertexTwo_re]
 
 theorem coneDisc_vertexOne_refl_one (z : ℂ) :
-    coneDisc σ.vertexOne (σ.refl 1 z) = conj (coneDisc σ.vertexOne z) := by
-  rw [refl_one_eq, coneDisc_vertical]
+    Geometry.Hyperbolic.coneDisc σ.vertexOne (σ.refl 1 z) = conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z) := by
+  rw [refl_one_eq, Geometry.Hyperbolic.coneDisc_vertical]
 
 theorem coneDisc_vertexTwo_refl_zero (z : ℂ) :
-    coneDisc σ.vertexTwo (σ.refl 0 z) = conj (coneDisc σ.vertexTwo z) := by
-  rw [refl_zero_eq, coneDisc_vertical]
+    Geometry.Hyperbolic.coneDisc σ.vertexTwo (σ.refl 0 z) = conj (Geometry.Hyperbolic.coneDisc σ.vertexTwo z) := by
+  rw [refl_zero_eq, Geometry.Hyperbolic.coneDisc_vertical]
 
 theorem coneDisc_vertexOne_refl_two {z : ℂ} (hz : z ≠ σ.centre) :
-    coneDisc σ.vertexOne (σ.refl 2 z) =
-      exp (2 * σ.θ₁ * I) * conj (coneDisc σ.vertexOne z) := by
+    Geometry.Hyperbolic.coneDisc σ.vertexOne (σ.refl 2 z) =
+      exp (2 * σ.θ₁ * I) * conj (Geometry.Hyperbolic.coneDisc σ.vertexOne z) := by
   rw [vertexOne_eq]
-  exact coneDisc_circle hz
+  have h := Geometry.Hyperbolic.coneDisc_circle (c := σ.centre) (ψ := σ.θ₁) (r := 1 / 4) (by norm_num) hz
+  rw [show ((1 / 4 : ℝ) : ℂ) * exp (σ.θ₁ * I) = exp (σ.θ₁ * I) / 4 by push_cast; ring,
+    show ((1 / 4 : ℝ) : ℂ) ^ 2 = 1 / 16 by push_cast; norm_num] at h
+  exact h
 
 theorem coneDisc_vertexTwo_refl_two {z : ℂ} (hz : z ≠ σ.centre) :
-    coneDisc σ.vertexTwo (σ.refl 2 z) =
-      exp (2 * ((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) * conj (coneDisc σ.vertexTwo z) := by
+    Geometry.Hyperbolic.coneDisc σ.vertexTwo (σ.refl 2 z) =
+      exp (2 * ((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) * conj (Geometry.Hyperbolic.coneDisc σ.vertexTwo z) := by
   rw [vertexTwo_eq]
-  exact coneDisc_circle hz
+  have h := Geometry.Hyperbolic.coneDisc_circle (c := σ.centre) (ψ := Real.pi - σ.θ₂) (r := 1 / 4) (by norm_num) hz
+  rw [show ((1 / 4 : ℝ) : ℂ) * exp (((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) = exp (((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) / 4 by
+      push_cast; ring,
+    show ((1 / 4 : ℝ) : ℂ) ^ 2 = 1 / 16 by push_cast; norm_num] at h
+  exact h
 
 theorem im_coneDisc_vertexOne_mul (z : ℂ) :
-    (coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
+    (Geometry.Hyperbolic.coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
       2 * σ.vertexOne.im * σ.wallSide 1 z := by
-  rw [im_coneDisc_mul]
+  rw [Geometry.Hyperbolic.im_coneDisc_mul]
   rfl
 
 theorem im_coneDisc_vertexTwo_mul (z : ℂ) :
-    (coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) =
+    (Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im * normSq (z - conj σ.vertexTwo) =
       -(2 * σ.vertexTwo.im * σ.wallSide 0 z) := by
-  rw [im_coneDisc_mul, vertexTwo_re]
+  rw [Geometry.Hyperbolic.im_coneDisc_mul, vertexTwo_re]
   simp [wallSide]
 
 theorem im_rot_coneDisc_vertexOne_mul (z : ℂ) :
-    (exp (-(σ.θ₁ * I)) * coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
+    (exp (-(σ.θ₁ * I)) * Geometry.Hyperbolic.coneDisc σ.vertexOne z).im * normSq (z - conj σ.vertexOne) =
       -(Real.sin σ.θ₁ * σ.wallSide 2 z) := by
-  rw [vertexOne_eq, im_rot_coneDisc_mul]
-  simp [wallSide]
+  rw [vertexOne_eq, show exp ((σ.θ₁ : ℂ) * I) / 4 = ((1 / 4 : ℝ) : ℂ) * exp ((σ.θ₁ : ℂ) * I) by push_cast; ring,
+    Geometry.Hyperbolic.im_rot_coneDisc_mul]
+  norm_num [wallSide]
 
 theorem im_rot_coneDisc_vertexTwo_mul (z : ℂ) :
-    (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * coneDisc σ.vertexTwo z).im *
+    (exp (-(((Real.pi - σ.θ₂ : ℝ) : ℂ) * I)) * Geometry.Hyperbolic.coneDisc σ.vertexTwo z).im *
         normSq (z - conj σ.vertexTwo) =
       -(Real.sin σ.θ₂ * σ.wallSide 2 z) := by
-  rw [vertexTwo_eq, im_rot_coneDisc_mul, Real.sin_pi_sub]
-  simp [wallSide]
+  rw [vertexTwo_eq, show exp (((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) / 4 =
+      ((1 / 4 : ℝ) : ℂ) * exp (((Real.pi - σ.θ₂ : ℝ) : ℂ) * I) by push_cast; ring,
+    Geometry.Hyperbolic.im_rot_coneDisc_mul, Real.sin_pi_sub]
+  norm_num [wallSide]
 
 theorem centre_ne {z : ℂ} (hz : 0 < z.im) : z - σ.centre ≠ 0 := by
   intro h
@@ -199,9 +228,6 @@ theorem conj_centre_ne {z : ℂ} (hz : 0 < z.im) : conj z - σ.centre ≠ 0 := b
   simp at this
   linarith
 
-theorem refl_two_sub (z : ℂ) : σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) := by
-  simp [refl]
-
 theorem refl_two_im {z : ℂ} (hz : 0 < z.im) :
     (σ.refl 2 z).im = z.im / (16 * normSq (z - σ.centre)) := by
   have h1 := σ.conj_centre_ne hz
@@ -209,14 +235,15 @@ theorem refl_two_im {z : ℂ} (hz : 0 < z.im) :
     rw [show conj z - σ.centre = conj (z - σ.centre) by simp, Complex.normSq_conj]
   have hn : normSq (z - σ.centre) ≠ 0 := normSq_eq_zero.not.2 (σ.centre_ne hz)
   have e : (σ.refl 2 z).im = (σ.refl 2 z - σ.centre).im := by simp
-  rw [e, refl_two_sub, div_im, hc]
+  rw [e, show σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) from
+    add_sub_cancel_left _ _, div_im, hc]
   simp
   field_simp
 
 theorem refl_im_pos {z : ℂ} (hz : 0 < z.im) (i : Fin 3) : 0 < (σ.refl i z).im := by
   fin_cases i
-  · simpa [refl] using hz
-  · simpa [refl] using hz
+  · simpa [ConeShape.refl] using hz
+  · simpa [ConeShape.refl] using hz
   · change 0 < (σ.refl 2 z).im
     rw [σ.refl_two_im hz]
     have := normSq_pos.2 (σ.centre_ne hz)
@@ -224,13 +251,18 @@ theorem refl_im_pos {z : ℂ} (hz : 0 < z.im) (i : Fin 3) : 0 < (σ.refl i z).im
 
 theorem refl_refl {z : ℂ} (hz : 0 < z.im) (i : Fin 3) : σ.refl i (σ.refl i z) = z := by
   fin_cases i
-  · simp [refl]
-  · simp [refl, map_ofNat]
+  · simp [ConeShape.refl]
+  · simp [ConeShape.refl, map_ofNat]
   · change σ.refl 2 (σ.refl 2 z) = z
     have h2 := σ.centre_ne hz
     have e : σ.refl 2 (σ.refl 2 z) - σ.centre = z - σ.centre := by
-      rw [refl_two_sub, show conj (σ.refl 2 z) - σ.centre = conj (σ.refl 2 z - σ.centre) by simp,
-        refl_two_sub, map_div₀, map_div₀, map_sub, Complex.conj_conj, Complex.conj_ofReal]
+      rw [show σ.refl 2 (σ.refl 2 z) - σ.centre =
+            1 / 16 / (conj (σ.refl 2 z) - σ.centre) from
+          add_sub_cancel_left _ _,
+        show conj (σ.refl 2 z) - σ.centre = conj (σ.refl 2 z - σ.centre) by simp,
+        show σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) from
+          add_sub_cancel_left _ _, map_div₀, map_div₀, map_sub, Complex.conj_conj,
+        Complex.conj_ofReal]
       simp only [map_one, map_ofNat]
       field_simp
     exact sub_left_injective e
@@ -242,12 +274,12 @@ theorem wallSide_two_eq (z : ℂ) : σ.wallSide 2 z = normSq (z - σ.centre) - 1
 theorem refl_of_wallSide_eq_zero {z : ℂ} (hz : 0 < z.im) {i : Fin 3}
     (hw : σ.wallSide i z = 0) : σ.refl i z = z := by
   fin_cases i
-  · apply Complex.ext <;> simp_all [refl, wallSide]
+  · apply Complex.ext <;> simp_all [ConeShape.refl, wallSide]
   · apply Complex.ext
     · simp only [wallSide] at hw
-      simp [refl]
+      simp [ConeShape.refl]
       linarith
-    · simp [refl]
+    · simp [ConeShape.refl]
   · change σ.refl 2 z = z
     have hw' : normSq (z - σ.centre) = 1 / 16 := by
       have := σ.wallSide_two_eq z
@@ -258,14 +290,15 @@ theorem refl_of_wallSide_eq_zero {z : ℂ} (hz : 0 < z.im) {i : Fin 3}
       rw [show conj z - σ.centre = conj (z - σ.centre) by simp, mul_comm, Complex.mul_conj, hw']
       norm_num
     have e : σ.refl 2 z - σ.centre = z - σ.centre := by
-      rw [refl_two_sub, key, mul_div_cancel_left₀ _ h1]
+      rw [show σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) from
+          add_sub_cancel_left _ _, key, mul_div_cancel_left₀ _ h1]
     exact sub_left_injective e
 
 theorem wallSide_refl_zero (z : ℂ) : σ.wallSide 0 (σ.refl 0 z) = -σ.wallSide 0 z := by
-  simp [wallSide, refl]
+  simp [wallSide, ConeShape.refl]
 
 theorem wallSide_refl_one (z : ℂ) : σ.wallSide 1 (σ.refl 1 z) = -σ.wallSide 1 z := by
-  simp [wallSide, refl]
+  simp [wallSide, ConeShape.refl]
   ring
 
 theorem wallSide_refl_two {z : ℂ} (hz : 0 < z.im) :
@@ -273,7 +306,9 @@ theorem wallSide_refl_two {z : ℂ} (hz : 0 < z.im) :
   have hc : normSq (conj z - σ.centre) = normSq (z - σ.centre) := by
     rw [show conj z - σ.centre = conj (z - σ.centre) by simp, Complex.normSq_conj]
   have hn : normSq (z - σ.centre) ≠ 0 := normSq_eq_zero.not.2 (σ.centre_ne hz)
-  rw [wallSide_two_eq, wallSide_two_eq, refl_two_sub, map_div₀, hc]
+  rw [wallSide_two_eq, wallSide_two_eq,
+    show σ.refl 2 z - σ.centre = 1 / 16 / (conj z - σ.centre) from
+      add_sub_cancel_left _ _, map_div₀, hc]
   simp
   field_simp
 
@@ -314,14 +349,8 @@ theorem cos_half_sum_pos : 0 < Real.cos ((σ.θ₁ + σ.θ₂) / 2) := by
   apply Real.cos_pos_of_mem_Ioo
   constructor <;> linarith [σ.θ₁_pos, σ.θ₂_nonneg, σ.sum_lt]
 
-theorem ofReal_cos_eq_exp (x : ℝ) :
-    (Real.cos x : ℂ) = (exp (x * I) + (exp (x * I))⁻¹) / 2 := by
-  rw [Complex.ofReal_cos, Complex.cos, ← Complex.exp_neg]
-  congr 3
-  ring
-
 theorem coneDisc_vertexOne_vertexTwo (h : 0 < σ.θ₂) :
-    coneDisc σ.vertexOne σ.vertexTwo =
+    Geometry.Hyperbolic.coneDisc σ.vertexOne σ.vertexTwo =
       ((Real.cos ((σ.θ₁ + σ.θ₂) / 2) / Real.cos ((σ.θ₁ - σ.θ₂) / 2) : ℝ) : ℂ) *
         exp (σ.θ₁ * I) := by
   set E := exp (((σ.θ₁ / 2 : ℝ) : ℂ) * I) with hE
@@ -352,18 +381,20 @@ theorem coneDisc_vertexOne_vertexTwo (h : 0 < σ.θ₂) :
     push_cast
     ring
   have hp : (Real.cos ((σ.θ₁ + σ.θ₂) / 2) : ℂ) = (E * F + (E * F)⁻¹) / 2 := by
-    rw [ofReal_cos_eq_exp, hEF]
+    rw [Complex.ofReal_cos, eq_div_iff two_ne_zero, mul_comm, Complex.two_cos, neg_mul,
+      Complex.exp_neg, hEF]
   have hm : (Real.cos ((σ.θ₁ - σ.θ₂) / 2) : ℂ) = (E * F⁻¹ + (E * F⁻¹)⁻¹) / 2 := by
-    rw [ofReal_cos_eq_exp, hEF']
+    rw [Complex.ofReal_cos, eq_div_iff two_ne_zero, mul_comm, Complex.two_cos, neg_mul,
+      Complex.exp_neg, hEF']
   have hm0 : (E * F⁻¹ + (E * F⁻¹)⁻¹) / 2 ≠ 0 := by
     rw [← hm]
     exact Complex.ofReal_ne_zero.2 σ.cos_half_diff_pos.ne'
   have hd : σ.vertexTwo - conj σ.vertexOne ≠ 0 :=
-    sub_conj_ne_zero σ.vertexOne_im_pos (by
+    Geometry.Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos (by
       rw [vertexTwo_im]
       have := Real.sin_pos_of_pos_of_lt_pi h (by linarith [σ.θ₂_le, Real.pi_pos])
       positivity)
-  rw [coneDisc, div_eq_iff hd, Complex.ofReal_div]
+  rw [Geometry.Hyperbolic.coneDisc, div_eq_iff hd, Complex.ofReal_div]
   rw [vertexTwo_eq, vertexOne_eq, map_add, Complex.conj_ofReal, map_div₀, map_ofNat, h3, h2, h1]
   rw [hp, hm, div_mul_eq_mul_div, div_mul_eq_mul_div, eq_div_iff hm0]
   field_simp
@@ -409,4 +440,4 @@ theorem constK_eq_cones (h : 0 < σ.θ₂) :
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

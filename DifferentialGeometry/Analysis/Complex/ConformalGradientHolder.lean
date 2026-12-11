@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Complex.GradientRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Complex.GradientRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
+
+public section
 
 noncomputable section
 open Set InnerProductSpace
@@ -315,7 +319,7 @@ private theorem lipschitzOnWith_comp_of_derivative_bounds
     {G L : ℝ≥0} (hDX : ∀ z ∈ s, ‖fderivWithin ℝ X s z‖ ≤ L)
     (hDg : ∀ z ∈ s, ‖fderiv ℝ g (X z)‖ ≤ G) :
     LipschitzOnWith (G * L) (g ∘ X) s := by
-  apply hs.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le
+  apply hs.lipschitzOnWith_of_nnNorm_hasFDerivWithin_le
     (fun z hz => (hg z hz).hasFDerivAt.comp_hasFDerivWithinAt z (hX z hz).hasFDerivWithinAt)
   intro z hz
   apply NNReal.coe_le_coe.mp
@@ -385,8 +389,6 @@ private theorem holderOn_recover_derivative
 
 section
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-private local instance : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
-private local instance : NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
 
 theorem holderOnWith_fderivWithin_of_conformal_transverse
     {s : Set ℂ} (hs : Convex ℝ s) (hu : UniqueDiffOn ℝ s)
@@ -465,8 +467,6 @@ private theorem uniqueDiffOn_closure_of_open_convex {s : Set ℂ}
       (ho.subset_interior_iff.mpr subset_closure))
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-private local instance : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
-private local instance : NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
 
 private theorem contDiffOn_closure_of_conformal_transverse
     {s : Set ℂ} (hs : Convex ℝ s) (ho : IsOpen s)

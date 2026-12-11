@@ -1,11 +1,21 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Covering.OneDim
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Covering.OneDim
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -43,24 +53,6 @@ private theorem slope_integral_eq_average_left {f : ℝ → E}
   rw [average_Icc_eq hyx, slope_def_module, integral_Icc_eq_integral_Ioc,
     ← integral_of_le hyx, ← integral_interval_sub_left (hg c x) (hg c y),
     ← neg_sub x y, inv_neg, neg_smul, ← smul_neg, neg_sub]
-
-theorem locallyIntegrable_ae_hasDerivAt_integral
-    {f : ℝ → E} (hf : LocallyIntegrable f volume) :
-    ∀ᵐ x, ∀ c, HasDerivAt (fun x => ∫ t in c..x, f t) (f x) x := by
-  have hg : ∀ a b : ℝ, IntervalIntegrable f volume a b := fun a b =>
-    intervalIntegrable_iff.mpr <|
-      (hf.integrableOn_isCompact isCompact_uIcc).mono_set uIoc_subset_uIcc
-  have LDT := (vitaliFamily (volume : Measure ℝ) 1).ae_tendsto_average hf
-  filter_upwards [LDT] with x hx
-  intro c
-  rw [hasDerivAt_iff_tendsto_slope_left_right]
-  refine ⟨?_, ?_⟩
-  · refine Filter.tendsto_congr' ?_ |>.mpr (hx.comp (Real.tendsto_Icc_vitaliFamily_left x))
-    filter_upwards [self_mem_nhdsWithin] with y hy
-    exact slope_integral_eq_average_left hg c x y (le_of_lt hy)
-  · refine Filter.tendsto_congr' ?_ |>.mpr (hx.comp (Real.tendsto_Icc_vitaliFamily_right x))
-    filter_upwards [self_mem_nhdsWithin] with y hy
-    exact slope_integral_eq_average_right hg c x y (le_of_lt hy)
 
 end VectorLebesgueDifferentiation
 
@@ -101,7 +93,7 @@ def mk (u₀ : X) (v : timeL2 X T) : timeH1 X T :=
 def initial (u : timeH1 X T) : X :=
   (WithLp.ofLp u).1
 
-def deriv (u : timeH1 X T) : timeL2 X T :=
+protected def deriv (u : timeH1 X T) : timeL2 X T :=
   (WithLp.ofLp u).2
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
@@ -128,7 +120,7 @@ theorem initial_add (u w : timeH1 X T) : (u + w).initial = u.initial + w.initial
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
 @[simp]
-theorem deriv_add (u w : timeH1 X T) : (u + w).deriv = u.deriv + w.deriv := rfl
+protected theorem deriv_add (u w : timeH1 X T) : (u + w).deriv = u.deriv + w.deriv := rfl
 
 omit [CompleteSpace X] in
 @[simp]
@@ -136,7 +128,7 @@ theorem initial_smul (c : ℝ) (u : timeH1 X T) : (c • u).initial = c • u.in
 
 omit [CompleteSpace X] in
 @[simp]
-theorem deriv_smul (c : ℝ) (u : timeH1 X T) : (c • u).deriv = c • u.deriv := rfl
+protected theorem deriv_smul (c : ℝ) (u : timeH1 X T) : (c • u).deriv = c • u.deriv := rfl
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
 @[simp]
@@ -144,7 +136,7 @@ theorem initial_zero : (0 : timeH1 X T).initial = 0 := rfl
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
 @[simp]
-theorem deriv_zero : (0 : timeH1 X T).deriv = 0 := rfl
+protected theorem deriv_zero : (0 : timeH1 X T).deriv = 0 := rfl
 
 omit [CompleteSpace X] [NormedSpace ℝ X] in
 theorem norm_sq_eq (u : timeH1 X T) :
@@ -222,7 +214,7 @@ theorem continuousWithinAt_toFun (u : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 :
   u.continuousOn_toFun t ht
 
 omit [CompleteSpace X] in
-private theorem deriv_memLp (hT : 0 ≤ T) (f : ℝ → X)
+theorem deriv_memLp (hT : 0 ≤ T) (f : ℝ → X)
     (hf : ContDiffOn ℝ 1 f (Icc (0 : ℝ) T)) :
     MemLp (_root_.deriv f) 2 (timeMeasure T) := by
   rcases hT.eq_or_lt with hT0 | hTpos
@@ -356,7 +348,7 @@ theorem ae_hasDerivWithinAt_toFun (u : timeH1 X T) :
       by_contra hmem
       apply hs
       simp only [hv_def, ite_eq_right hmem]
-    have hLDT := locallyIntegrable_ae_hasDerivAt_integral hvloc
+    have hLDT := LocallyIntegrable.ae_hasDerivAt_integral hvloc
     have hLDT' : ∀ᵐ t ∂(timeMeasure T), ∀ c, HasDerivAt
         (fun x => ∫ r in c..x, v r) (v t) t := hac hLDT
     have hne0 : ∀ᵐ t ∂(timeMeasure T), t ≠ 0 :=
@@ -437,7 +429,7 @@ theorem norm_toFun_le (u : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
       (TimeSobolev.integrableOn u.deriv).norm
     refine setIntegral_mono_set hintT ?_ ?_
     · filter_upwards with s using norm_nonneg _
-    · refine LE.le.eventuallyLE ?_
+    · refine LE.le.eventuallySubset ?_
       intro s hs
       exact ⟨le_of_lt hs.1, le_trans hs.2 htT⟩
   have hCS : (∫ s in Icc (0 : ℝ) T, ‖u.deriv s‖) ≤ Real.sqrt T * ‖u.deriv‖ :=
@@ -476,6 +468,18 @@ theorem norm_toFunL2_le (u : timeH1 X T) :
   exact u.norm_toFun_le_norm ht
 
 omit [CompleteSpace X] in
+theorem norm_toFunL2_le_of_initial_eq_zero {X : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] {T : ℝ} (hT : 0 ≤ T)
+    (u : timeH1 X T) (hu : u.initial = 0) :
+    ‖u.toFunL2‖ ≤ T * ‖u.deriv‖ := by
+  have hb : ∀ t ∈ Icc (0 : ℝ) T, ‖u.toFun t‖ ≤ Real.sqrt T * ‖u.deriv‖ := by
+    intro t ht
+    simpa only [timeH1.trace0_apply, timeH1.timeDeriv_apply, hu, norm_zero, zero_add] using
+      u.norm_toFun_le ht
+  simpa only [timeH1.toFunL2, ← mul_assoc, Real.mul_self_sqrt hT] using
+    norm_ofContinuousOn_le_of_bound u.continuousOn_toFun hb
+
+omit [CompleteSpace X] in
 theorem toFun_add (u w : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     (u + w).toFun t = u.toFun t + w.toFun t := by
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, le_trans ht.1 ht.2⟩
@@ -486,7 +490,7 @@ theorem toFun_add (u w : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
       refine intervalIntegral.integral_congr_ae ?_
       have hae : ⇑((u + w).deriv) =ᵐ[volume.restrict (Icc (0 : ℝ) T)]
           (fun s => u.deriv s + w.deriv s) := by
-        have hd : ((u + w).deriv : timeL2 X T) = u.deriv + w.deriv := deriv_add u w
+        have hd : ((u + w).deriv : timeL2 X T) = u.deriv + w.deriv := timeH1.deriv_add u w
         have := Lp.coeFn_add (u.deriv) (w.deriv)
         rw [hd]
         filter_upwards [this] with s hs using hs
@@ -512,7 +516,7 @@ theorem toFun_smul (c : ℝ) (u : timeH1 X T) {t : ℝ} (ht : t ∈ Icc (0 : ℝ
       refine intervalIntegral.integral_congr_ae ?_
       have hae : ⇑((c • u).deriv) =ᵐ[volume.restrict (Icc (0 : ℝ) T)]
           (fun s => c • u.deriv s) := by
-        have hd : ((c • u).deriv : timeL2 X T) = c • u.deriv := deriv_smul c u
+        have hd : ((c • u).deriv : timeL2 X T) = c • u.deriv := timeH1.deriv_smul c u
         have := Lp.coeFn_smul c (u.deriv)
         rw [hd]
         filter_upwards [this] with s hs using hs
@@ -553,17 +557,17 @@ def toTimeL2ₗ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] (T : ℝ)
     rw [htcu, RingHom.id_apply, htsmul, Pi.smul_apply, htu, toFun_smul c u htmem]
 
 def toTimeL2 (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [hComplete : CompleteSpace X] (T : ℝ) : timeH1 X T →L[ℝ] timeL2 X T :=
+    (T : ℝ) : timeH1 X T →L[ℝ] timeL2 X T :=
   LinearMap.mkContinuous (toTimeL2ₗ X T) (Real.sqrt T * (1 + Real.sqrt T)) (fun u => by
-    let _ := hComplete
     have h := u.norm_toFunL2_le
     rwa [← mul_assoc] at h)
 
+omit [CompleteSpace X] in
 @[simp]
 theorem toTimeL2_apply (u : timeH1 X T) : toTimeL2 X T u = u.toFunL2 := rfl
 
 theorem norm_toTimeL2_le (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [CompleteSpace X] (T : ℝ) :
+    (T : ℝ) :
     ‖toTimeL2 X T‖ ≤ Real.sqrt T * (1 + Real.sqrt T) :=
   LinearMap.mkContinuous_norm_le _
     (mul_nonneg (Real.sqrt_nonneg T) (by positivity)) _
@@ -576,6 +580,49 @@ theorem inner_def [InnerProductSpace ℝ X] (u w : timeH1 X T) :
   rfl
 
 end timeH1
+
+omit [CompleteSpace X] in
+theorem timeH1_tendsto_cast {a b : Real} (h : a = b)
+    (v : Nat → timeH1 X b) (u : timeH1 X b)
+    (hv : Tendsto v atTop (nhds u)) :
+    Tendsto (fun n ↦ h.symm ▸ v n) atTop (nhds (h.symm ▸ u)) := by
+  subst b
+  exact hv
+
+section TendstoUniformly
+
+variable [NormedSpace ℝ X]
+
+omit [CompleteSpace X] in
+theorem timeH1_tendstoUniformly {L : ℝ}
+    (v : ℕ → timeH1 X L) (u : timeH1 X L)
+    (hv : Tendsto v atTop (𝓝 u)) :
+    TendstoUniformly
+      (fun n (r : Icc (0 : ℝ) L) ↦ (v n).toFun r.1)
+      (fun r ↦ u.toFun r.1) atTop := by
+  rw [Metric.tendstoUniformly_iff]
+  intro epsilon hepsilon
+  let C : ℝ := 1 + Real.sqrt L
+  have hC : 0 < C := by dsimp only [C]; positivity
+  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (𝓝 0) := by
+    simpa only [sub_self, norm_zero] using
+      (tendsto_const_nhds.sub hv :
+        Tendsto (fun n ↦ u - v n) atTop (𝓝 (u - u))).norm
+  filter_upwards [hnorm.eventually (Iio_mem_nhds (div_pos hepsilon hC))] with n hn
+  intro r
+  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
+    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
+    have hneg := timeH1.toFun_smul (-1 : ℝ) (v n) r.2
+    simpa only [neg_one_smul, sub_eq_add_neg] using
+      congrArg (u.toFun r.1 + ·) hneg
+  rw [dist_eq_norm, ← hfun]
+  calc
+    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
+      (u - v n).norm_toFun_le_norm r.2
+    _ < C * (epsilon / C) := mul_lt_mul_of_pos_left hn hC
+    _ = epsilon := by field_simp
+
+end TendstoUniformly
 
 theorem exists_timeH1_of_scalar_representatives
     {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
@@ -644,3 +691,67 @@ end TimeSobolev
 end Parabolic
 end Analysis
 end DifferentialGeometry
+end
+
+section
+
+namespace DifferentialGeometry.Analysis.Parabolic
+
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+open Set MeasureTheory
+
+theorem lions_magenes_intermediate_trace
+    {X Y : Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    (ι : X →L[ℝ] Y) {T : ℝ} (u : timeH1 X T) :
+    ContinuousOn (fun t => ι (u.toFun t)) (Set.Icc (0 : ℝ) T) ∧
+    ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ‖ι (u.toFun t)‖ ≤ ‖ι‖ * ((1 + Real.sqrt T) * ‖u‖) := by
+  let _ := (inferInstance : (CompleteSpace X))
+  refine ⟨?_, ?_⟩
+  · exact ι.continuous.comp_continuousOn u.continuousOn_toFun
+  · intro t ht
+    have h1 : ‖ι (u.toFun t)‖ ≤ ‖ι‖ * ‖u.toFun t‖ := ι.le_opNorm _
+    have h2 : ‖u.toFun t‖ ≤ (1 + Real.sqrt T) * ‖u‖ := u.norm_toFun_le_norm ht
+    have hι : 0 ≤ ‖ι‖ := norm_nonneg _
+    exact h1.trans (mul_le_mul_of_nonneg_left h2 hι)
+
+end DifferentialGeometry.Analysis.Parabolic
+end
+
+section
+
+namespace DifferentialGeometry.Analysis.Parabolic
+
+open Bundle
+open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+theorem maxreg_l2deriv_to_pointwise_hasderivwithinat
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [CompleteSpace X] {T : ℝ} (u : timeH1 X T) {g : ℝ → X}
+    (hg : ContinuousOn g (Set.Icc (0 : ℝ) T))
+    (hrep : u.deriv =ᵐ[timeMeasure T] g) :
+    ∀ t ∈ Set.Ico (0 : ℝ) T,
+      HasDerivWithinAt u.toFun (g t) (Set.Ici (0 : ℝ)) t := by
+  intro t ht
+  have ht_icc : t ∈ Set.Icc (0 : ℝ) T :=
+    ⟨ht.1, le_of_lt ht.2⟩
+  have hderivIcc : HasDerivWithinAt u.toFun (g t) (Set.Icc (0 : ℝ) T) t :=
+    u.hasDerivWithinAt_toFun_of_continuousOn hg hrep ht_icc
+  have hIic : Set.Iic T ∈ nhds t := Iic_mem_nhds ht.2
+  have hmem : Set.Icc (0 : ℝ) T ∈ nhdsWithin t (Set.Ici (0 : ℝ)) := by
+    have : Set.Ici (0 : ℝ) ∩ Set.Iic T ∈ nhdsWithin t (Set.Ici (0 : ℝ)) :=
+      inter_mem_nhdsWithin _ hIic
+    simpa [Set.Ici_inter_Iic] using this
+  exact hderivIcc.mono_of_mem_nhdsWithin hmem
+
+end DifferentialGeometry.Analysis.Parabolic
+end

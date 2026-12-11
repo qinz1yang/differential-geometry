@@ -1,27 +1,26 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+module
 
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+public section
+
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Set Function Filter Manifold Bundle
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -31,17 +30,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in
 theorem halfArcLengthSq_deriv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (q pt : M) (u : TangentSpace I q) (L : ℝ) (hL : 0 < L)
-    (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
+    (f : ℝ → ℝ → M) (hf : Variation.Coordinates.IsSmoothVariation (I := I) f)
     (hfc : ∀ t : ℝ, f 0 t = intrinsicGeodesic (I := I) g hEnorm q u t)
     (hgL : intrinsicGeodesic (I := I) g hEnorm q u L = pt)
     (hfixL : ∀ s : ℝ, f s L = pt)
@@ -56,9 +55,9 @@ theorem halfArcLengthSq_deriv
   have hUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (γ t) (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ))
         (mfderiv (𝓘(ℝ, ℝ)) I γ t (1 : ℝ)) = 1 :=
-    fun t _ => (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u t).trans hguu
+    fun t _ => (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u t).trans hguu
   have hfixL' : ∀ s : ℝ, f s L = γ L := fun s => (hfixL s).trans (hγ ▸ hgL).symm
-  have hArc := first_variation_geodesic_fixed_end (I := I) g γ f L hf hL hγ_geoOn hfc hfixL' hUnit
+  have hArc := Variation.FirstVariation.first_variation_geodesic_fixed_end (I := I) g γ f L hf hL hγ_geoOn hfc hfixL' hUnit
   have hγ0 : γ 0 = q := intrinsicGeodesic_zero (I := I) g hEnorm q u
   have harc0 : arcLength (I := I) g (fun t : ℝ => f 0 t) 0 L = L := by
     have hfγ : (fun t : ℝ => f 0 t) = γ := funext hfc
@@ -76,15 +75,15 @@ theorem halfArcLengthSq_deriv
   rw [← hval]
   exact hA
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem halfSqDist_curve_hasDerivAt
     [T3Space M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (pt q : M)
-    (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f) (hf00 : f 0 0 = q) :
+    (f : ℝ → ℝ → M) (hf : Variation.Coordinates.IsSmoothVariation (I := I) f) (hf00 : f 0 0 = q) :
     letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
     MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist pt) q →
     HasDerivAt (fun s : ℝ => CenterOfMass.halfSqDist pt (f s 0))
@@ -107,21 +106,10 @@ theorem halfSqDist_curve_hasDerivAt
       I (CenterOfMass.halfSqDist pt) β 0 hdiffβ hβmd
   rw [hβ0] at hcurve
   convert hcurve using 1
-  all_goals rfl
+  rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
-    [RiemannianBundle (fun x : M => TangentSpace I x)] in
-theorem arcLength_nonneg
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b) :
-    0 ≤ arcLength (I := I) g γ a b := by
-  unfold DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
-  exact intervalIntegral.integral_nonneg hab (fun t _ => Real.sqrt_nonneg _)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem dist_le_arcLength
@@ -142,22 +130,23 @@ theorem dist_le_arcLength
   calc (riemannianEDist I (γ a) (γ b)).toReal
       ≤ (ENNReal.ofReal (arcLength (I := I) g γ a b)).toReal :=
         ENNReal.toReal_mono ENNReal.ofReal_ne_top
-          (Geodesic.riemannianEDist_le_arcLength (I := I) g hab hγ hEnorm)
+          (Variation.Curve.riemannianEDist_le_arcLength (I := I) g hab hγ hEnorm)
     _ = arcLength (I := I) g γ a b :=
-        ENNReal.toReal_ofReal (arcLength_nonneg (I := I) g hab)
+        ENNReal.toReal_ofReal (show 0 ≤ Variation.Curve.arcLength (I := I) g γ a b from
+          intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem halfSqDist_dir_deriv
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [T3Space M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (q pt : M) (u : TangentSpace I q) (L : ℝ) (hL : 0 < L)
     (hguu : g.inner q u u = 1)
     (hgL : intrinsicGeodesic (I := I) g hEnorm q u L = pt)
-    (f : ℝ → ℝ → M) (hf : IsSmoothVariation (I := I) f)
+    (f : ℝ → ℝ → M) (hf : Variation.Coordinates.IsSmoothVariation (I := I) f)
     (hfc : ∀ t : ℝ, f 0 t = intrinsicGeodesic (I := I) g hEnorm q u t)
     (hfixL : ∀ s : ℝ, f s L = pt)
     (hf00 : f 0 0 = q) :
@@ -205,13 +194,13 @@ theorem halfSqDist_dir_deriv
     rw [hLdist]
   exact hasDerivAt_eq_of_le (Filter.Eventually.of_forall hcompare) heq0 hD hA
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem grad_halfSqDist_min
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [T3Space M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (q pt : M) (v : TangentSpace I q) :
     letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
     expMapIntrinsic (I := I) g hEnorm q v = pt →
@@ -226,7 +215,7 @@ theorem grad_halfSqDist_min
       rw [riemannianEDist_self, ENNReal.toReal_zero] at hlen
       exact hlen
     have hinner0 : g.inner q v v = 0 := by
-      nlinarith [Real.sq_sqrt (gInner_self_nonneg (I := I) g q v)]
+      nlinarith [Real.sq_sqrt (metric_inner_self_nonneg (I := I) g q v)]
     have hv0 : v = 0 := by
       by_contra hv
       exact absurd hinner0 (ne_of_gt (g.pos q v hv))
@@ -255,7 +244,7 @@ theorem grad_halfSqDist_min
     have hLne : L ≠ 0 := ne_of_gt hLpos
     set u : TangentSpace I q := L⁻¹ • v with hu
     have hu_unit : g.inner q u u = 1 := by
-      rw [hu, gInner_smul_self (I := I) g q L⁻¹ v, ← hLsq, inv_pow]
+      rw [hu, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g q L⁻¹ v, ← hLsq, inv_pow]
       exact inv_mul_cancel₀ (pow_ne_zero 2 hLne)
     have hLu : (L • u : TangentSpace I q) = v := by
       rw [hu, smul_smul, mul_inv_cancel₀ hLne, one_smul]
@@ -301,16 +290,16 @@ theorem grad_halfSqDist_min
             g.inner q (-v) w :=
         hvalReal.trans (hsym.trans (hvwNeg.trans hneg.symm))
       convert hresult using 1
-      all_goals rfl
+      rfl
     exact gradientFun_eq_of_flat (I := I) g hflat
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem halfSqDist_flat
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [T3Space M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (q : M) :
     letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {pt : M},
@@ -363,15 +352,15 @@ theorem halfSqDist_flat
         g.inner q (-nc) w :=
     hvalReal.trans (hsym.trans (hncNeg.trans hneg.symm))
   convert hresult using 1
-  all_goals rfl
+  rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem grad_halfSqDist
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [T3Space M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (q : M) :
     letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ {pt : M},
@@ -387,56 +376,8 @@ theorem grad_halfSqDist
   intro pt hsrc hne hsmall hdiff
   exact gradientFun_eq_of_flat (I := I) g (hflat hsrc hne hsmall hdiff)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
-theorem grad_halfSqDist_of_complete_metric
-    (g : SmoothRiemannianMetric I M)
-    (hcomplete : RiemannianMetricComplete (I := I) g)
-    (q : M) :
-    letI : IsManifold I 1 M :=
-      IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
-        (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-    letI : TopologicalSpace.MetrizableSpace M :=
-      Manifold.metrizableSpace I M
-    letI : T3Space M := inferInstance
-    letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
-      ⟨g.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-    letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-    letI : PseudoEMetricSpace M :=
-      (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
-    letI : CompleteSpace M := hcomplete.complete
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-    ∃ ρ : ℝ, 0 < ρ ∧ ∀ {pt : M},
-      pt ∈ (NormalCoordinates.normalChartAt (I := I) g q).source → pt ≠ q →
-      Real.sqrt (g.inner q (NormalCoordinates.normalChartAt (I := I) g q pt : E)
-        (NormalCoordinates.normalChartAt (I := I) g q pt : E)) < ρ →
-      MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist pt) q →
-      gradientFun (I := I) g (CenterOfMass.halfSqDist pt) q =
-        -(show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q pt) := by
-  let : IsManifold I 1 M :=
-    IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
-      (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
-  let : TopologicalSpace.MetrizableSpace M :=
-    Manifold.metrizableSpace I M
-  let : T3Space M := inferInstance
-  let : RiemannianBundle (fun x : M => TangentSpace I x) :=
-    ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  let : PseudoEMetricSpace M :=
-    (EMetricSpace.ofRiemannianMetric I M).toPseudoEMetricSpace
-  let : CompleteSpace M := hcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := M) g := by
-    intro x v
-    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
-  exact grad_halfSqDist (I := I) (M := M) g hEnorm q
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance
 
 end

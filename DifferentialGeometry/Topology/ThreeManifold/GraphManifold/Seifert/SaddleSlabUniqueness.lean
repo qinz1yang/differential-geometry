@@ -1,53 +1,144 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlab
-import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
-import DifferentialGeometry.Topology.Ehresmann.Interval
-import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
-import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+module
 
-/-!
-# One-saddle slabs and planar pieces
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
+public import DifferentialGeometry.Topology.Ehresmann.Interval
+public import DifferentialGeometry.Topology.Morse.Rearrangement.NegDual
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlab
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-Packet RG03b. Tier 1, no critical point: `circleIccAnnulus` identifies `S¹ × [0, 1]` with the
-K06b annulus `planarSet 2` by `(t, s) ↦ (1/2 + 5 s / 2) t`, so the inner circle (collar `1`) is
-`s = 0` and the outer one (collar `0`) is `s = 1`. Let `M` be compact with smooth boundary and `g`
-a function on it without critical points whose boundary lies in `g ⁻¹' {a, b}`. The trivialization
-`exists_boundary_interval_trivialization` together with a parametrisation of the level `a` by the
-circle gives `exists_annulus_diffeomorph_of_regularSlab`: the slab is the annulus, `g` is affine
-in the radius, collar `1` lies on level `a` and collar `0` on level `b`. For a connected slab
-the circle parametrisation follows from `CircleClassification` (a compact connected
-boundaryless one-manifold is a circle), a named Prop that records this missing
-classification. For a function `f` on a boundaryless surface with regular values `a < b`, the
-set `slabSet f a b = {(f - a) (f - b) ≤ 0} = f ⁻¹' Icc a b` is a surface with boundary
-(`slabAtlas`, the regular sublevel atlas) whose boundary is `f ⁻¹' {a, b}`; for it,
-`exists_annulus_of_surfaceSlab` is tier 1.
-
-Tier 2: `exists_saddleChart_two` is the Morse lemma at an index-one critical point of a surface,
-`f (Φ y) = f p + (y₁² - y₀²) / 2` on a ball.
-
-Tier 3, conditional: `OneSaddleSlabUniqueness` is a named Prop. It asserts the following for any
-two compact connected slabs between regular levels, each containing a single critical point
-(nondegenerate, of index one) and each with a disconnected lower level: they are diffeomorphic by
-a map sending the lower level to the lower level and the upper level to the upper level. Apply it
-with the model `pantsHeight` of `SaddleSlab.lean`, whose lower level is the pair of hole circles
-and whose slab is `planarSet 3` up to the identity (`pantsSlabDiffeomorph`). This gives
-`exists_planarBase_of_saddleSlab`: the slab is `pantsPlanarBase`, with collars `1, 2` on level `a`
-and collar `0` on level `b`. `exists_planarBase_of_saddleSlab_upper` is the reverse incidence
-(two upper circles), obtained through `-f`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Metric Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Topology.Morse DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Geometry.Boundary.Model
+open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe w uE uH uM uN uN'
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def annulusRadius (s : ℝ) : ℝ := 1 / 2 + 5 / 2 * s
 
@@ -164,7 +255,6 @@ theorem annulusLevel_collar_one (t : Circle) :
   rw [hn]
   norm_num
 
-
 def CircleClassification : Prop :=
   ∀ (E : Type uE) (H : Type uH) (F : Type uM) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace F] [ChartedSpace H F]
@@ -193,8 +283,10 @@ theorem exists_annulus_diffeomorph_of_regularSlab {g : M → ℝ} {a b : ℝ} (h
   have hΨ : ∀ x, g ((circleIccAnnulus.{w}.symm.trans Ψ) x) = a + (b - a) * annulusLevel x := by
     intro x
     change g (Ψ (circleIccAnnulus.symm x)) = _
-    rw [unitCylinderDiffeomorphOfProduct_apply, hh, affineIntervalDiffeomorph_apply,
-      circleIccAnnulus_symm_snd]
+    rw [unitCylinderDiffeomorphOfProduct_apply, hh]
+    change (b - a) * ((circleIccAnnulus.{w}.symm x).2 : ℝ) + a =
+      a + (b - a) * annulusLevel x
+    rw [circleIccAnnulus_symm_snd]
     ring
   refine ⟨circleIccAnnulus.symm.trans Ψ, hΨ, fun t => ?_, fun t => ?_⟩
   · have h := hΨ (annulusPlanarBase.{w}.collar 1 (t, halfZero))
@@ -253,10 +345,6 @@ theorem slabSet_eq {N : Type uN} {f : N → ℝ} {a b : ℝ} (hab : a ≤ b) :
     slabSet f a b = f ⁻¹' Icc a b :=
   Set.ext (mem_slabSet_iff hab)
 
-theorem slabQuadratic_eq_zero_iff {a b t : ℝ} : slabQuadratic a b t = 0 ↔ t = a ∨ t = b := by
-  unfold slabQuadratic
-  rw [mul_eq_zero, sub_eq_zero, sub_eq_zero]
-
 variable {E : Type*} {H : Type*} {N : Type uN} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
@@ -285,7 +373,10 @@ theorem mfderiv_slabQuadratic_comp_ne_zero {f : N → ℝ} (hf : ContMDiff I �
     hasMFDerivAt_iff_hasFDerivAt.mpr hd.hasFDerivAt
   have hc := hφ.comp x hD
   have hne : 2 * f x - a - b ≠ 0 := by
-    rcases slabQuadratic_eq_zero_iff.mp hx with h | h <;> rw [h] <;> intro h' <;> linarith
+    rcases (by
+      unfold slabQuadratic
+      rw [mul_eq_zero, sub_eq_zero, sub_eq_zero] :
+        slabQuadratic a b (f x) = 0 ↔ f x = a ∨ f x = b).mp hx with h | h <;> rw [h] <;> intro h' <;> linarith
   change mfderiv I 𝓘(ℝ, ℝ) (slabQuadratic a b ∘ f) x ≠ 0
   rw [hc.mfderiv]
   intro h
@@ -303,15 +394,10 @@ def slabAtlas (hdim : Module.finrank ℝ E = 2) {f : N → ℝ} (hf : ContMDiff 
     SmoothBoundaryAtlas I 2 (slabSet f a b) :=
   SmoothBoundaryAtlas.regularSublevel I (n := 1) hdim (contMDiff_slabQuadratic_comp hf a b) 0
     fun x hx => mfderiv_slabQuadratic_comp_ne_zero hf hab hx
-      (hreg x (slabQuadratic_eq_zero_iff.mp hx))
-
-omit [IsManifold I ∞ N] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space N] in
-theorem regular_endpoints {f : N → ℝ} {a b : ℝ} (hab : a ≤ b)
-    (hreg : ∀ x, f x ∈ Icc a b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
-    ∀ x, f x = a ∨ f x = b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by
-  intro x hx
-  refine hreg x ?_
-  rcases hx with h | h <;> rw [h] <;> exact ⟨by linarith, by linarith⟩
+      (hreg x ((by
+      unfold slabQuadratic
+      rw [mul_eq_zero, sub_eq_zero, sub_eq_zero] :
+        slabQuadratic a b (f x) = 0 ↔ f x = a ∨ f x = b).mp hx))
 
 omit [T2Space N] in
 theorem slab_isBoundaryPoint {hdim : Module.finrank ℝ E = 2} {f : N → ℝ}
@@ -321,19 +407,21 @@ theorem slab_isBoundaryPoint {hdim : Module.finrank ℝ E = 2} {f : N → ℝ}
     (𝓡∂ 2).IsBoundaryPoint x ↔ f x = a ∨ f x = b := by
   let := (slabAtlas hdim hf hab hreg).toChartedSpace
   exact (SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff I (n := 1) hdim
-    (contMDiff_slabQuadratic_comp hf a b) 0 _ x).trans slabQuadratic_eq_zero_iff
+    (contMDiff_slabQuadratic_comp hf a b) 0 _ x).trans (by
+      unfold slabQuadratic
+      rw [mul_eq_zero, sub_eq_zero, sub_eq_zero])
 
 theorem exists_annulus_of_surfaceSlab (hcirc : CircleClassification.{0, 0, uN})
     (hdim : Module.finrank ℝ E = 2) {f : N → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b : ℝ}
     (hab : a < b) (hreg : ∀ x, f x ∈ Icc a b → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (hcpt : IsCompact (f ⁻¹' Icc a b)) (hconn : IsConnected (f ⁻¹' Icc a b))
     (ha : ∃ x, f x = a) (hb : ∃ x, f x = b) :
-    letI := (slabAtlas hdim hf hab (regular_endpoints hab.le hreg)).toChartedSpace
+    letI := (slabAtlas hdim hf hab (mfderiv_ne_zero_of_eq_endpoint hab.le hreg)).toChartedSpace
     ∃ e : planarSet.{w} 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet f a b,
       (∀ x, f (e x) = a + (b - a) * annulusLevel x) ∧
       (∀ t, f (e (annulusPlanarBase.{w}.collar 1 (t, halfZero))) = a) ∧
       ∀ t, f (e (annulusPlanarBase.{w}.collar 0 (t, halfZero))) = b := by
-  let C := slabAtlas hdim hf hab (regular_endpoints hab.le hreg)
+  let C := slabAtlas hdim hf hab (mfderiv_ne_zero_of_eq_endpoint hab.le hreg)
   let := C.toChartedSpace
   have := C.isManifold
   have hK := slabSet_eq (f := f) hab.le
@@ -437,7 +525,7 @@ def pantsSlabDiffeomorph :
     letI := pantsSlabAtlas.toChartedSpace
     slabSet pantsHeight 0 1 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ planarSet.{w} 3 :=
   letI := pantsSlabAtlas.toChartedSpace
-  { toFun := fun x => ⟨ULift.up x.val, mem_planarSet_of_mem_pantsSlab x⟩
+  { toFun := fun x => ⟨ULift.up x.val, mem_planarSet_of_mem_pantsSlab.{w} x⟩
     invFun := fun y => ⟨y.val.down, mem_pantsSlab_of_mem_planarSet y⟩
     left_inv := fun _ => rfl
     right_inv := fun _ => rfl
@@ -494,17 +582,6 @@ theorem exists_planarBase_of_saddleSlab (hU : OneSaddleSlabUniqueness.{uN, 0})
   · simp only [hj, ↓reduceIte] at hH ⊢
     exact hA.mpr hH
 
-theorem sigPos_add_sigNeg_eq_finrank {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] (Q : QuadraticForm ℝ E)
-    (hQ : (QuadraticMap.associated (R := ℝ) Q).SeparatingLeft) :
-    sigPos Q + sigNeg Q = Module.finrank ℝ E := by
-  have h := QuadraticForm.sigPos_add_sigNeg_add_radical (𝕜 := ℝ) (Q := Q)
-  have hrad : Q.radical = ⊥ := by
-    rw [QuadraticMap.radical_eq_ker_associated, ← LinearMap.separatingLeft_iff_ker_eq_bot]
-    exact hQ
-  rw [hrad, finrank_bot, add_zero] at h
-  exact h
-
 theorem exists_planarBase_of_saddleSlab_upper (hU : OneSaddleSlabUniqueness.{uN, 0})
     {E H : Type} {N : Type uN} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N] [T2Space N]
@@ -527,38 +604,38 @@ theorem exists_planarBase_of_saddleSlab_upper (hU : OneSaddleSlabUniqueness.{uN,
   have hreg' : ∀ x, -f x = -b ∨ -f x = -a →
       mfderiv I 𝓘(ℝ, ℝ) (fun x => -f x) x ≠ 0 := by
     intro x hx h
-    refine hreg x ?_ ((NegDual.isCriticalPointAt_neg_iff I f x).mp h)
+    refine hreg x ?_ ((Rearrangement.isCriticalPointAt_neg_iff I f x).mp h)
     rcases hx with h' | h'
     · exact Or.inr (neg_inj.mp h')
     · exact Or.inl (neg_inj.mp h')
-  have hp' : -f p ∈ Ioo (-b) (-a) := NegDual.neg_mem_Ioo_iff.mpr hp
-  have hnd' := (NegDual.isNondegenerateCriticalPointAt_neg_iff I f p).mpr hnd
+  have hp' : -f p ∈ Ioo (-b) (-a) := Rearrangement.neg_mem_Ioo_iff.mpr hp
+  have hnd' := (Rearrangement.isNondegenerateCriticalPointAt_neg_iff I f p).mpr hnd
   have hidx' : sigNeg (chartHessianAt (fun y => -f ((extChartAt I p).symm y))
       (extChartAt I p p)) = 1 := by
-    rw [NegDual.chartHessianAt_neg, sigNeg_neg]
-    have h := sigPos_add_sigNeg_eq_finrank _ hnd.2
+    rw [Rearrangement.chartHessianAt_neg, sigNeg_neg]
+    have h := DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.sigPos_add_sigNeg_eq_finrank _ hnd.2
     omega
   have huniq' : ∀ x, -f x ∈ Icc (-b) (-a) →
       IsCriticalPointAt I (fun x => -f x) x → x = p := fun x hx hc =>
-    huniq x (NegDual.neg_mem_Icc_iff.mp hx) ((NegDual.isCriticalPointAt_neg_iff I f x).mp hc)
+    huniq x (Rearrangement.neg_mem_Icc_iff.mp hx) ((Rearrangement.isCriticalPointAt_neg_iff I f x).mp hc)
   have hcpt' : IsCompact ((fun x => -f x) ⁻¹' Icc (-b) (-a)) := by
-    rw [NegDual.preimage_neg_Icc]
+    rw [Rearrangement.preimage_neg_Icc]
     exact hcpt
   have hconn' : IsConnected ((fun x => -f x) ⁻¹' Icc (-b) (-a)) := by
-    rw [NegDual.preimage_neg_Icc]
+    rw [Rearrangement.preimage_neg_Icc]
     exact hconn
   have hlow' : ¬ IsPreconnected ((fun x => -f x) ⁻¹' {-b}) := by
-    rw [NegDual.preimage_neg_singleton]
+    rw [Rearrangement.preimage_neg_singleton]
     exact hup
   obtain ⟨e₁, he₁⟩ := exists_planarBase_of_saddleSlab.{w} hU I hdim hg hab' hreg' hp' hnd'
     hidx' huniq' hcpt' hconn' hlow'
   let C' := slabAtlas hdim hg hab' hreg'
   let := C'.toChartedSpace
   have hto : ∀ x : slabSet (fun x => -f x) (-b) (-a), x.val ∈ slabSet f a b := fun x =>
-    (mem_slabSet_iff hab.le _).mpr (NegDual.neg_mem_Icc_iff.mp
+    (mem_slabSet_iff hab.le _).mpr (Rearrangement.neg_mem_Icc_iff.mp
       ((mem_slabSet_iff hab'.le _).mp x.2))
   have hinv : ∀ y : slabSet f a b, y.val ∈ slabSet (fun x => -f x) (-b) (-a) := fun y =>
-    (mem_slabSet_iff hab'.le _).mpr (NegDual.neg_mem_Icc_iff.mpr
+    (mem_slabSet_iff hab'.le _).mpr (Rearrangement.neg_mem_Icc_iff.mpr
       ((mem_slabSet_iff hab.le _).mp y.2))
   let e₂ : slabSet (fun x => -f x) (-b) (-a) ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet f a b :=
     { toFun := fun x => ⟨x.val, hto x⟩
@@ -576,22 +653,4 @@ theorem exists_planarBase_of_saddleSlab_upper (hU : OneSaddleSlabUniqueness.{uN,
   · simp only [hj, ↓reduceIte] at h ⊢
     linarith
 
-theorem exists_saddleChart_two {H M : Type*} [TopologicalSpace H] [TopologicalSpace M]
-    [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel 2) H) [I.Boundaryless]
-    [IsManifold I ∞ M] {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {p : M}
-    (hnd : IsNondegenerateCriticalPointAt I f p)
-    (hindex : sigNeg (chartHessianAt (fun y => f ((extChartAt I p).symm y))
-      (extChartAt I p p)) = 1) :
-    ∃ R : ℝ, 0 < R ∧ ∃ Φ : OpenPartialHomeomorph (MorseModel 2) M, Φ 0 = p ∧
-      (∀ y : MorseModel 2, morseNorm 2 y ≤ R →
-        y ∈ Φ.source ∧ f (Φ y) = f p + (y 1 ^ 2 - y 0 ^ 2) / 2) ∧
-      ∃ R' : ℝ, 0 < R' ∧ ContMDiffOn 𝓘(ℝ, MorseModel 2) I ∞ Φ (ball 0 R') ∧
-        ContMDiffOn I 𝓘(ℝ, MorseModel 2) ∞ Φ.symm (Φ '' ball 0 R') := by
-  obtain ⟨R, hR, Φ, -, -, hΦ0, hsrc, hform, -, -, R', hR', hon, hsymm⟩ :=
-    morse_lemma I f hf p 1 (by norm_num) hnd hindex
-  refine ⟨R, hR, Φ, hΦ0, fun y hy => ⟨hsrc y hy, ?_⟩, R', hR', hon, hsymm⟩
-  rw [hform y hy]
-  simp [morseNormalForm, negIdx, posIdx]
-  ring
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

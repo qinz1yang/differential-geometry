@@ -1,18 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+public import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+
+public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Topology.Covering
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.UniversalCover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -20,8 +23,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [CompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem universalCover_compactSpace_of_positiveSectional
     (g : SmoothRiemannianMetric I M)
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature g)
@@ -44,14 +47,14 @@ theorem universalCover_compactSpace_of_positiveSectional
   have hcoverNorm : IsMetricNorm (I := I) h :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) h x v
   let : PseudoEMetricSpace (UniversalCover M) := UniversalCover.ucPseudoEMetricSpace h
-  let : IsRiemannianManifold I (UniversalCover M) := UniversalCover.isRiemannianManifold h
+  let : IsRiemannianManifold I (UniversalCover M) := instIsRiemannianManifold I
   let : CompleteSpace (UniversalCover M) :=
     UniversalCover.completeSpace_of_complete g hbaseNorm hcoverNorm
   obtain ⟨k, hk, hRic⟩ := hsec.exists_positive_ricci_bound hdim
-  have hRicLift : BonnetMyers.RicciBoundedBelow h (((Module.finrank ℝ E : ℝ) - 1) * k) :=
+  have hRicLift : Comparison.BonnetMyers.RicciBoundedBelow h (((Module.finrank ℝ E : ℝ) - 1) * k) :=
     UniversalCover.ricciBoundedBelow_liftedMetric_of_base hRic
       (fun x => chartRiemannBasisIdentity_LeviCivita h x)
       (fun x => chartRiemannBasisIdentity_LeviCivita g x)
-  exact BonnetMyers.bonnet_myers_compactSpace_of_ricci_bound h hdim hk hRicLift hcoverNorm
+  exact Comparison.BonnetMyers.bonnet_myers_compactSpace_of_ricci_bound h hdim hk hRicLift hcoverNorm
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.UniversalCover

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+module
 
+public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
+public import Mathlib.Basic.ENNReal.Basic
+
+public section
 
 noncomputable section
 
@@ -60,7 +60,7 @@ theorem wkpNorm_chartPushed_eq_zero_of_wkpNormChartWithPartition_eq_zero
         (d := Module.finrank ℝ E) k p
         (chartPushed (I := I) (M := M) ρ β u)
         (chartTargetEuclid (I := I) (M := M) β) = 0 := h
-  exact ENNReal.tsum_eq_zero.mp h_def α
+  exact tsum_eq_zero_iff.mp h_def α
 
 omit [IsManifold I ∞ M] in
 theorem wkpNormChartWithPartition_eq_zero_iff
@@ -78,14 +78,11 @@ theorem wkpNormChartWithPartition_eq_zero_iff
       (I := I) (M := M) ρ h α
   · intro h
     unfold wkpNormChartWithPartition
-    exact (ENNReal.tsum_eq_zero (f := fun α =>
+    exact (tsum_eq_zero_iff (f := fun α =>
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p
         (chartPushed (I := I) (M := M) ρ α u)
         (chartTargetEuclid (I := I) (M := M) α))).mpr h
-
-omit [IsManifold I ∞ M] in
-lemma ennreal_ofReal_one : (ENNReal.ofReal (1 : ℝ)) = 1 := by simp
 
 omit [IsManifold I ∞ M] in
 lemma ennreal_ofReal_mul_top_of_pos {C : ℝ} (hC : 0 < C) :
@@ -94,9 +91,6 @@ lemma ennreal_ofReal_mul_top_of_pos {C : ℝ} (hC : 0 < C) :
   intro h
   exact (ENNReal.ofReal_pos.mpr hC).ne' h
 
-omit [IsManifold I ∞ M] in
-lemma ennreal_one_mul_eq (x : ℝ≥0∞) : ENNReal.ofReal 1 * x = x := by
-  rw [ennreal_ofReal_one, one_mul]
 omit [IsManifold I ∞ M] in
 theorem wkpNormChartWithPartition_equiv_of_pou
     (k : ℕ) {p : ℝ≥0∞}
@@ -118,15 +112,14 @@ theorem wkpNormChartWithPartition_equiv_of_pou
   refine ⟨1, 1, one_pos, one_pos, fun u => ⟨?_, ?_, ?_⟩⟩
   · intro h_eq
     refine ⟨?_, ?_⟩
-    · rw [ennreal_one_mul_eq]; exact le_of_eq h_eq
-    · rw [ennreal_one_mul_eq]; exact le_of_eq h_eq.symm
+    · rw [ENNReal.ofReal_one, one_mul]; exact le_of_eq h_eq
+    · rw [ENNReal.ofReal_one, one_mul]; exact le_of_eq h_eq.symm
   · intro h_top
     rw [h_top, ennreal_ofReal_mul_top_of_pos one_pos]
     exact le_top
   · intro h_top
     rw [h_top, ennreal_ofReal_mul_top_of_pos one_pos]
     exact le_top
-
 
 end Chart
 end Sobolev

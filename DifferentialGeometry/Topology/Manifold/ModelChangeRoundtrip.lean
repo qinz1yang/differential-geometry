@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+
+public section
 
 open scoped ContDiff
 
@@ -15,13 +19,11 @@ theorem isManifold_transContinuousLinearEquiv_iff (e : E ≃L[𝕜] F) :
     IsManifold (I.transContinuousLinearEquiv e) n M ↔ IsManifold I n M := by
   constructor
   · intro h
-    let _ := h
     have hback : IsManifold
         ((I.transContinuousLinearEquiv e).transContinuousLinearEquiv e.symm) n M :=
       inferInstance
     simpa only [ModelWithCorners.transContinuousLinearEquiv_symm] using hback
   · intro h
-    let _ := h
     infer_instance
 
 end ContinuousLinearEquiv

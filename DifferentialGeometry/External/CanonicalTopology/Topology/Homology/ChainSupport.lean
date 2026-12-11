@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainsIn
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainsIn
+public import Mathlib.LinearAlgebra.Basis.Basic
+
+@[expose] public section
 
 /-! # Finite support and intersections for the original singular chains -/
 

@@ -1,18 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
+module
 
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
+
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality
+open DifferentialGeometry.Geometry.Coordinates.Connection
 
 open scoped Manifold ContDiff BigOperators
 
@@ -153,24 +156,6 @@ theorem akActTerm_eq {q : ℕ} (A : (Fin (2 + 1) → Idx) → Real)
           rfl
         · exact absurd rfl hs
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem contMDiffOn_finsetSum' {ι : Type*} {u : Set M} (t : Finset ι)
-    (F : ι → M → Real)
-    (hF : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (F i) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, F i y) u := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using contMDiffOn_const (c := (0 : ℝ))
-  | insert a s has ih =>
-    have hsum : (fun y => ∑ i ∈ insert a s, F i y) =
-        fun y => F a y + ∑ i ∈ s, F i y := by
-      funext y
-      rw [Finset.sum_insert has]
-    rw [hsum]
-    exact (hF a (Finset.mem_insert_self a s)).add
-      (ih fun i hi => hF i (Finset.mem_insert_of_mem hi))
-
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
 theorem iterCovComp_sum {r : ℕ} {u : Set M} (hu : IsOpen u)
@@ -206,7 +191,7 @@ theorem iterCovComp_sum {r : ℕ} {u : Set M} (hu : IsOpen u)
     rw [hsplit,
       iterCovComp_add hu frame chr (F b) (fun z k => ∑ i ∈ s, F i z k) hframe hchr
         (hF b (Finset.mem_insert_self b s))
-        (fun m => contMDiffOn_finsetSum' s (fun i y => F i y m)
+        (fun m => contMDiffOn_finsetSum
           (fun i hi => hF i (Finset.mem_insert_of_mem hi) m)) a y hy n,
       ih (fun i hi => hF i (Finset.mem_insert_of_mem hi)) y hy n,
       Finset.sum_insert hbs]
@@ -365,8 +350,8 @@ theorem exists_iterated_covariant_component_bound_of_connection_change {u : Set 
                 ((![k 0, Fin.tail k s, p] : Fin 3 → Idx) 2)) *
               B y (Function.update (Fin.tail k) s p) := rfl
         rw [hexp]
-        exact contMDiffOn_finsetSum' _ _ fun s _ =>
-          contMDiffOn_finsetSum' _ _ fun p _ =>
+        exact contMDiffOn_finsetSum fun s _ =>
+          contMDiffOn_finsetSum fun p _ =>
             (hakSm ![k 0, Fin.tail k s, p]).mul (hB _)
       have hKt' : ∀ j, j ≤ a' → ∀ y ∈ u,
           compL2 (iterCovComp (I := I) frame chrK
@@ -441,7 +426,6 @@ theorem exists_iterated_covariant_component_bound_of_connection_change {u : Set 
                   mul_le_mul_of_nonneg_left h2
                     (mul_nonneg (Nat.cast_nonneg _) (hCA0 c))
 
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem exists_iterated_covariant_component_bound_under_metric_connection_change
@@ -453,32 +437,32 @@ theorem exists_iterated_covariant_component_bound_under_metric_connection_change
     (L : ℕ)
     (hgK : ∀ y ∈ e₀.baseSet, ∀ j, 1 ≤ j → j ≤ L →
       compL2 (iterCovComp (I := I) (fun a y' => e₀.localFrame basisE a y')
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           (fun a y'' => e₀.localFrame basisE a y'')
           (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y')
-        (frameComp0S (I := I) (metricTensorField (I := I) gK)
+        (frameComp0S (I := I) (MetricCompatibility.Tensor.metricTensorField (I := I) gK)
           (fun a y' => e₀.localFrame basisE a y')) j y) ≤ K)
     {Q : ℕ} (B : M → (Fin (Q + 1) → Idx) → Real)
     (hB : ∀ k : Fin (Q + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => B y k) e₀.baseSet)
     (a : ℕ) (haL : a ≤ L) (S : ℕ → ℝ)
     (hBk : ∀ j, j ≤ a → ∀ y ∈ e₀.baseSet,
       compL2 (iterCovComp (I := I) (fun a' y' => e₀.localFrame basisE a' y')
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gK)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gK)
           (fun a'' y'' => e₀.localFrame basisE a'' y'')
           (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y') B j y) ≤ S j) :
     ∃ C, 0 ≤ C ∧ ∀ y ∈ e₀.baseSet,
       compL2 (iterCovComp (I := I) (fun a' y' => e₀.localFrame basisE a' y')
-        (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
+        (fun y' => christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
           (fun a'' y'' => e₀.localFrame basisE a'' y'')
           (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y') B a y) ≤ C := by
   classical
   set frame : Idx → (x : M) → TangentSpace I x :=
     fun a' y' => e₀.localFrame basisE a' y' with hframedef
   set chrRf : M → Idx → Idx → Idx → Real := fun y' =>
-    christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef) frame
+    christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef) frame
       (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y' with hchrRdef
   set chrKf : M → Idx → Idx → Idx → Real := fun y' =>
-    christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gK) frame
+    christoffelSymbolInFrame (leviCivitaConnection (I := I) gK) frame
       (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y' with hchrKdef
   have hframeSm : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) e₀.baseSet :=
@@ -504,4 +488,4 @@ theorem exists_iterated_covariant_component_bound_under_metric_connection_change
     L (fun c => max (CA c) 0) (fun c => le_max_right _ _)
     (fun c hc y hy => le_trans (hCA c hc y hy) (le_max_left _ _)) a haL B hB S hBk
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

@@ -1,7 +1,173 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Gradient
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Tactic.LinearCombination
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
+
+@[expose] public section
+
+section
+
+section
+
+noncomputable section
+
+namespace DifferentialGeometry.Analysis
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+local notation "V" => EuclideanSpace ℝ ι
+
+theorem scalarEllipticOperator_fderiv_apply
+    (A : V → Matrix ι ι ℝ) (b : V → ι → ℝ) {u : V → ℝ} {x : V}
+    (hu : ContDiffAt ℝ 3 u x)
+    (hA : ∀ i j, DifferentiableAt ℝ (fun y => A y i j) x)
+    (hb : ∀ i, DifferentiableAt ℝ (fun y => b y i) x) (v : V) :
+    scalarEllipticOperator A b (fun y => fderiv ℝ u y v) x =
+      fderiv ℝ (scalarEllipticOperator A b u) x v -
+        (∑ i, ∑ j, fderiv ℝ (fun y => A y i j) x v *
+          fderiv ℝ (fderiv ℝ u) x
+            (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) -
+        ∑ i, fderiv ℝ (fun y => b y i) x v *
+          fderiv ℝ u x (EuclideanSpace.single i 1) := by
+  let e : ι → V := fun i => EuclideanSpace.single i 1
+  have huD : ContDiffAt ℝ 2 (fderiv ℝ u) x :=
+    hu.fderiv_right (by norm_num)
+  have huDD : ContDiffAt ℝ 1 (fderiv ℝ (fderiv ℝ u)) x :=
+    huD.fderiv_right (by norm_num)
+  have hD := huD.differentiableAt (by norm_num)
+  have hDD := huDD.differentiableAt (by norm_num)
+  have hsym := hu.isSymmSndFDerivAt (by norm_num)
+  have hfirst (w : V) :
+      fderiv ℝ (fun y => fderiv ℝ u y w) x v =
+        fderiv ℝ (fun y => fderiv ℝ u y v) x w := by
+    rw [fderiv_clm_apply hD (differentiableAt_const w),
+      fderiv_clm_apply hD (differentiableAt_const v)]
+    simp only [fderiv_const_apply, ContinuousLinearMap.comp_zero, zero_add,
+      ContinuousLinearMap.flip_apply]
+    exact hsym.eq v w
+  have hthird (w z : V) :
+      fderiv ℝ (fun y => fderiv ℝ (fderiv ℝ u) y w z) x v =
+        fderiv ℝ (fderiv ℝ (fun y => fderiv ℝ u y v)) x w z := by
+    have hI : DifferentiableAt ℝ (iteratedFDeriv ℝ 2 u) x :=
+      (hu.iteratedFDeriv_right (m := 1) (by norm_num)).differentiableAt
+        (by norm_num)
+    have he := congrArg
+      (fun T : ContinuousMultilinearMap ℝ (fun _ : Fin 2 => V) ℝ => T ![w, z])
+      (hu.fderiv_iteratedFDeriv_apply (n := 2) v)
+    have ha := fderiv_continuousMultilinear_apply_const_apply hI ![w, z] v
+    simp only [iteratedFDeriv_two_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one] at he ha
+    exact ha.trans he
+  have hH (i j : ι) :
+      DifferentiableAt ℝ
+        (fun y => fderiv ℝ (fderiv ℝ u) y (e i) (e j)) x :=
+    (hDD.clm_apply (differentiableAt_const (e i))).clm_apply
+      (differentiableAt_const (e j))
+  have hG (i : ι) : DifferentiableAt ℝ (fun y => fderiv ℝ u y (e i)) x :=
+    hD.clm_apply (differentiableAt_const (e i))
+  have hP (i j : ι) : DifferentiableAt ℝ
+      (fun y => A y i j * fderiv ℝ (fderiv ℝ u) y (e i) (e j)) x :=
+    (hA i j).mul (hH i j)
+  have hB (i : ι) : DifferentiableAt ℝ
+      (fun y => b y i * fderiv ℝ u y (e i)) x :=
+    (hb i).mul (hG i)
+  have hprincipal : DifferentiableAt ℝ
+      (fun y => ∑ i, ∑ j, A y i j * fderiv ℝ (fderiv ℝ u) y (e i) (e j)) x :=
+    DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ => hP i j
+  have hdrift : DifferentiableAt ℝ
+      (fun y => ∑ i, b y i * fderiv ℝ u y (e i)) x :=
+    DifferentiableAt.fun_sum fun i _ => hB i
+  have hoperator : fderiv ℝ (scalarEllipticOperator A b u) x v =
+      (∑ i, ∑ j, (fderiv ℝ (fun y => A y i j) x v *
+          fderiv ℝ (fderiv ℝ u) x (e i) (e j) +
+        A x i j * fderiv ℝ
+          (fun y => fderiv ℝ (fderiv ℝ u) y (e i) (e j)) x v)) +
+      ∑ i, (fderiv ℝ (fun y => b y i) x v * fderiv ℝ u x (e i) +
+        b x i * fderiv ℝ (fun y => fderiv ℝ u y (e i)) x v) := by
+    change fderiv ℝ
+      (fun y => (∑ i, ∑ j, A y i j * fderiv ℝ (fderiv ℝ u) y (e i) (e j)) +
+        ∑ i, b y i * fderiv ℝ u y (e i)) x v = _
+    rw [fderiv_fun_add hprincipal hdrift]
+    simp only [add_apply]
+    congr 1
+    · rw [fderiv_fun_sum
+        (fun i _ => DifferentiableAt.fun_sum fun j _ => hP i j)]
+      simp only [sum_apply]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [fderiv_fun_sum (fun j _ => hP i j)]
+      simp only [sum_apply]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [fderiv_fun_mul (hA i j) (hH i j)]
+      simp only [add_apply, smul_apply, smul_eq_mul]
+      ring
+    · rw [fderiv_fun_sum (fun i _ => hB i)]
+      simp only [sum_apply]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [fderiv_fun_mul (hb i) (hG i)]
+      simp only [add_apply, smul_apply, smul_eq_mul]
+      ring
+  rw [hoperator]
+  simp only [hthird, hfirst, Finset.sum_add_distrib, scalarEllipticOperator, e]
+  ring
+
+end DifferentialGeometry.Analysis
+
+end
+
+end
+
+section
+
+noncomputable section
+
+namespace DifferentialGeometry.Analysis
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+local notation "V" => EuclideanSpace ℝ ι
+
+theorem scalarEllipticOperator_gradient_sq
+    (A : V → Matrix ι ι ℝ) (b : V → ι → ℝ) {u : V → ℝ} {x : V}
+    (hu : ContDiffAt ℝ 3 u x)
+    (hA : ∀ i j, DifferentiableAt ℝ (fun y => A y i j) x)
+    (hb : ∀ i, DifferentiableAt ℝ (fun y => b y i) x) :
+    scalarEllipticOperator A b
+        (fun y => ∑ k, (fderiv ℝ u y (EuclideanSpace.single k 1)) ^ 2) x =
+      2 * (∑ k, ∑ i, ∑ j, A x i j *
+        fderiv ℝ (fun y => fderiv ℝ u y (EuclideanSpace.single k 1)) x
+          (EuclideanSpace.single i 1) *
+        fderiv ℝ (fun y => fderiv ℝ u y (EuclideanSpace.single k 1)) x
+          (EuclideanSpace.single j 1)) +
+      2 * (∑ k, fderiv ℝ u x (EuclideanSpace.single k 1) *
+        fderiv ℝ (scalarEllipticOperator A b u) x (EuclideanSpace.single k 1)) -
+      2 * (∑ k, ∑ i, ∑ j, fderiv ℝ u x (EuclideanSpace.single k 1) *
+        fderiv ℝ (fun y => A y i j) x (EuclideanSpace.single k 1) *
+        fderiv ℝ (fderiv ℝ u) x (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) -
+      2 * (∑ k, ∑ i, fderiv ℝ u x (EuclideanSpace.single k 1) *
+        fderiv ℝ (fun y => b y i) x (EuclideanSpace.single k 1) *
+        fderiv ℝ u x (EuclideanSpace.single i 1)) := by
+  have hpartial (k : ι) : ContDiffAt ℝ 2
+      (fun y => fderiv ℝ u y (EuclideanSpace.single k 1)) x :=
+    (hu.fderiv_right (m := 2) (by norm_num)).clm_apply contDiffAt_const
+  rw [scalarEllipticOperator_sum A b Finset.univ
+    (fun k y => (fderiv ℝ u y (EuclideanSpace.single k 1)) ^ 2)
+    (fun k _ => (hpartial k).pow 2)]
+  simp_rw [scalarEllipticOperator_sq A b (hpartial _),
+    scalarEllipticOperator_fderiv_apply A b hu hA hb]
+  simp only [mul_sub, Finset.mul_sum, ← mul_assoc, Finset.sum_sub_distrib,
+    Finset.sum_add_distrib]
+  ring
+
+end DifferentialGeometry.Analysis
+
+end
+
+end
+
+end
 
 section
 
@@ -175,7 +341,7 @@ private theorem drift_derivative_term_le
       nlinarith [sq_nonneg (|g k| - |g j|), sq_abs (g k), sq_abs (g j)]
     have hsq := mul_le_mul_of_nonneg_left hs hB
     simp only [abs_mul]
-    nlinarith
+    linarith only [hprod, hsq]
   calc
     _ ≤ 2 * (∑ k, ∑ j, |g k * Db k j * g j|) :=
       mul_le_mul_of_nonneg_left habs (by norm_num)
@@ -223,7 +389,7 @@ private theorem cutoff_gradient_hessian_term_ge
       field_simp [hlam.ne']
       ring
     rw [he] at hy
-    nlinarith
+    linarith only [hb, hy]
   have hsum : 8 * η * |∑ i, ∑ j, ∑ k, A i j * dη i * g k * H j k| ≤
       (lam / 2) * η ^ 2 * (∑ j, ∑ k, H j k ^ 2) +
         (1024 * Λ ^ 2 / lam) * R ^ 2 * (∑ k, g k ^ 2) := by
@@ -245,8 +411,7 @@ private theorem cutoff_gradient_hessian_term_ge
       _ = _ := by simp only [Fin.sum_univ_two]; ring
   have hlower := neg_abs_le (∑ i, ∑ j, ∑ k, A i j * dη i * g k * H j k)
   have hh := mul_le_mul_of_nonneg_left hlower (mul_nonneg (by norm_num : (0 : ℝ) ≤ 8) hη)
-  linarith
-
+  linarith only [hsum, hh]
 
 private theorem scalarEllipticOperator_gradient_sq_lower_bound
     (A : V → Matrix (Fin 2) (Fin 2) ℝ) (b : V → Fin 2 → ℝ)
@@ -284,7 +449,8 @@ private theorem scalarEllipticOperator_gradient_sq_lower_bound
   simp only [hgrad]
   change (3 * lam / 2) * (∑ i, ∑ j, H i j ^ 2) -
     (16 * D ^ 2 / lam + 4 * B + 1) * (∑ k, g k ^ 2) - (∑ k, f k ^ 2) ≤ _
-  nlinarith [le_abs_self (∑ k, ∑ i, ∑ j, g k * DA k i j * H i j),
+  nlinarith only [hcoerSum, hDAest, hDbest, hfest,
+    le_abs_self (∑ k, ∑ i, ∑ j, g k * DA k i j * H i j),
     le_abs_self (∑ k, ∑ j, g k * Db k j * g j)]
 
 end DifferentialGeometry.Analysis
@@ -352,7 +518,10 @@ private theorem scalarEllipticOperator_bernstein_lower_bound
   have hT : 0 ≤ T := Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg _
   have hη : 0 ≤ η x := quadraticBallCutoff_nonneg hR.le hx
   have hηR : η x ≤ R ^ 2 := quadraticBallCutoff_le p R x
-  have hηsq : η x ^ 2 ≤ R ^ 4 := by nlinarith
+  have hηsq : η x ^ 2 ≤ R ^ 4 := by
+    calc
+      η x ^ 2 ≤ (R ^ 2) ^ 2 := (sq_le_sq₀ hη (sq_nonneg R)).mpr hηR
+      _ = R ^ 4 := by ring
   have hηC : ContDiffAt ℝ 2 η x := (contDiff_quadraticBallCutoff p R).contDiffAt.of_le (by decide)
   have huC : ContDiffAt ℝ 2 u x := hu.of_le (by norm_num)
   have hQC : ContDiffAt ℝ 2 Q x := ContDiffAt.sum fun k _ =>
@@ -379,7 +548,7 @@ private theorem scalarEllipticOperator_bernstein_lower_bound
   have hLQ := scalarEllipticOperator_gradient_sq_lower_bound A b hu hA hb hlam hcoer hDA hDb
   change (3 * lam / 2) * T - c₀ * Q x - _ ≤ scalarEllipticOperator A b Q x at hLQ
   have hLQ' : (3 * lam / 2) * T - c₀ * Q x - G ^ 2 ≤ scalarEllipticOperator A b Q x := by
-    linarith
+    linarith only [hLQ, hforce]
   have hLη : -(4 * Λ + 4 * R * B₀) ≤ scalarEllipticOperator A b η x := by
     rw [scalarEllipticOperator_quadraticBallCutoff]
     have hcoord (i : Fin 2) : |x i - p i| ≤ R := by
@@ -393,7 +562,7 @@ private theorem scalarEllipticOperator_bernstein_lower_bound
     have ha0 := (le_abs_self (A x 0 0)).trans (hAbound 0 0)
     have ha1 := (le_abs_self (A x 1 1)).trans (hAbound 1 1)
     simp only [Fin.sum_univ_two]
-    nlinarith [hterm 0, hterm 1]
+    linarith only [ha0, ha1, hterm 0, hterm 1]
   have hηEnergy : 0 ≤ ∑ i, ∑ j, A x i j * fderiv ℝ η x (e i) * fderiv ℝ η x (e j) :=
     (mul_nonneg hlam.le (Finset.sum_nonneg fun i _ => sq_nonneg _)).trans (hcoer _)
   have hLuSq : 2 * lam * Q x - 2 * M * F ≤ scalarEllipticOperator A b (fun y => u y ^ 2) x := by
@@ -403,7 +572,7 @@ private theorem scalarEllipticOperator_bernstein_lower_bound
         ((abs_nonneg _).trans huM)))).trans (neg_abs_le _)
     have he := hcoer (fun k => fderiv ℝ u x (e k))
     change lam * Q x ≤ _ at he
-    nlinarith
+    linarith only [he, hprod]
   have hcross := cutoff_gradient_hessian_term_ge (fun k => fderiv ℝ u x (e k)) H (A x)
     (fun i => fderiv ℝ η x (e i)) hAbound
     (fun i => abs_fderiv_quadraticBallCutoff_apply_le hx i) hη hlam
@@ -482,7 +651,7 @@ private theorem bernstein_center_bound_of_boundary_maximum
   have hQ := (mul_le_mul_iff_right₀ hR4).mp hscaled
   have hMF : 0 ≤ 2 * K * M * F := by positivity
   have hG : 0 ≤ R ^ 2 * G ^ 2 := by positivity
-  linarith
+  linarith only [hQ, hMF, hG]
 
 private theorem bernstein_center_bound_of_interior_maximum
     {R η Q Q₀ K M F G L H₀ Hmax : ℝ} (hR : 0 < R)
@@ -505,7 +674,7 @@ private theorem bernstein_center_bound_of_interior_maximum
     ring
   apply (mul_le_mul_iff_right₀ (pow_pos hR 4)).mp
   rw [he]
-  linarith
+  linarith only [hcenter, hmax, hupper, hηQ, hscaleQ]
 
 private theorem bernstein_center_gradient_sq_le_of_operator_lower_bound
     (A : EuclideanSpace ℝ (Fin 2) → Matrix (Fin 2) (Fin 2) ℝ)

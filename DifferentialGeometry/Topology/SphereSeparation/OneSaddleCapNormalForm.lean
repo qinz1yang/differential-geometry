@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.OneSaddleIncidence
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapChart
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+module
+
+public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+public import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
+public import DifferentialGeometry.Topology.SphereSeparation.HeightCapChart
+public import DifferentialGeometry.Topology.SphereSeparation.OneSaddleIncidence
+
+public section
 
 open Set Metric Manifold
 open scoped ContDiff Manifold
@@ -89,7 +91,7 @@ private theorem exists_open_saddle_side_of_transport_and_graph_box
     exact mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
       hC B hs hτ hσ hkone hR hcurve hout hlevel hz
   obtain ⟨V, hV, hKV, hVU, hVin, hVcl⟩ :=
-    exists_open_side_neighborhood_of_saddleBandLevelCurve hC B hs hτ hσ hkone
+    exists_open_side_neighborhood_of_saddleBandLevelCurve_local hC B hs hτ hσ hkone
       hR hcurve hout hlevel
   refine ⟨V, hV, hKV, hVU, ?_, ?_⟩
   · intro z hz
@@ -100,7 +102,6 @@ private theorem exists_open_saddle_side_of_transport_and_graph_box
     change B z ∈ G '' closedBall 0 r ↔ _
     rw [hdisk]
     exact hVcl z hz
-
 
 theorem exists_height_level_isotopy_saddle_cap_normal_form_of_one_saddle
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
@@ -234,7 +235,7 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form_of_one_saddle
     hRbox, hkR, hRboxU, ?_, σ, hσ, ?_⟩
   · intro z hz t ht
     exact hbox z hz t (by
-      simpa using (closedBall_subset_closedBall (min_le_right δ₀ tbox)) ht)
+      simpa using (_root_.Metric.closedBall_subset_closedBall (min_le_right δ₀ tbox)) ht)
   intro τ hτ
   dsimp only
   let a := c + s + τ

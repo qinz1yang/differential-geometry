@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import Mathlib.Analysis.Calculus.Deriv.AffineMap
+module
 
+public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 
+public section
 
 noncomputable section
 
@@ -14,11 +17,10 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem riemannian_edist_le_on_convex_source
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : V → M} {U S : Set V} {C : ℝ≥0}
@@ -51,6 +53,6 @@ theorem riemannian_edist_le_on_convex_source
     · simp only [Function.comp_apply, η, ContinuousAffineMap.coe_lineMap_eq, AffineMap.lineMap_apply_one]
   apply hd.trans
   simpa only [sub_zero, ENNReal.ofReal_one, mul_one, ENNReal.coe_mul,
-    ← edist_nndist, ← nndist_eq_nnnorm_sub, edist_comm] using hlen
+    ← edist_nndist, ← nnDist_eq_nnNorm_sub, edist_comm] using hlen
 
 end DifferentialGeometry.Geometry

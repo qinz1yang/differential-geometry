@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
-import Mathlib.Analysis.Normed.Module.Normalize
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
+
+public section
 
 section
 
-noncomputable section
+section
 
 open Set Metric
 
@@ -78,7 +82,7 @@ theorem exists_uniform_truncated_ball_power_bound_of_boundary_bound_of_half_cont
       have hdist := dist_triangle z x c
       rw [hxc] at hdist
       change dist z c ≤ 3 * s
-      have hzx : dist z x ≤ s := hz.2
+      have : dist z x ≤ s := hz.2
       linarith
     have h3s : 3 * s ≤ δb := by linarith [hδb']
     have hβp : s ^ β ≤ s ^ p :=
@@ -101,14 +105,14 @@ theorem exists_uniform_truncated_ball_power_bound_of_boundary_bound_of_half_cont
   let R := min δ ((1 - ‖x‖) / 2)
   have hR : 0 < R := lt_min hδ (by linarith)
   have hRδ : R ≤ δ := min_le_left _ _
-  have hRd : R ≤ (1 - ‖x‖) / 2 := min_le_right _ _
+  have : R ≤ (1 - ‖x‖) / 2 := min_le_right _ _
   have hsR : s ≤ R := le_min hsδ (by linarith)
-  have hxR : ‖x‖ + R < 1 := by linarith
+  have : ‖x‖ + R < 1 := by linarith
   have hball {t : ℝ} (ht : t ≤ R) : closedBall x t ⊆ ball (0 : V) 1 := by
     intro z hz
     have hn : ‖z‖ ≤ dist z x + ‖x‖ := by
       simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (z - x) x
-    have hd := mem_closedBall.mp hz
+    have := mem_closedBall.mp hz
     exact mem_ball.mpr (by rw [dist_zero_right]; linarith)
   have hbase : ν (closedBall x R) ≤ M₀ * R ^ p := by
     by_cases hdist : 1 - ‖x‖ ≤ 2 * δ

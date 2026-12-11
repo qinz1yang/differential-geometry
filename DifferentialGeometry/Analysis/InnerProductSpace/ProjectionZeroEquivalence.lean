@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionRankStability
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionRankStability
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 namespace Submodule
 

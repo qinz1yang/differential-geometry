@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Ehresmann.ProductEnds
-import DifferentialGeometry.Geometry.Boundary.EmbeddedParametrization
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddedParametrization
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+public import DifferentialGeometry.Topology.Connected.ProductBoundary
+public import DifferentialGeometry.Topology.Ehresmann.ProductHeight
+
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Topology.SphereSeparation
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem exists_regular_height_of_labeled_sphere_product
     {E H W M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -35,8 +39,8 @@ theorem exists_regular_height_of_labeled_sphere_product
           boundaryLevel u 1 0 one_ne_zero h.smooth.continuous
             (fun w hw ↦ (h.boundary_values w hw).symm),
         (∀ p, ι (η₀ p).1.1 = e₀ p) ∧ (∀ p, ι (η₁ p).1.1 = e₁ p) := by
-  obtain ⟨D', h₀, h₁⟩ := exists_intervalProduct_with_labeled_ends D ι hι.continuous
-    hemb.injective (range e₀) (range e₁)
+  obtain ⟨D', h₀, h₁⟩ := DifferentialGeometry.Topology.exists_interval_product_with_labeled_ends
+    D ι hι.continuous hemb.injective (range e₀) (range e₁)
     (isPreconnected_range he₀.contMDiff.continuous) (isPreconnected_range he₁.contMDiff.continuous) hbdy
   let u := heightOfIntervalProduct D'
   have h : RegularIntervalDatum I u 0 1 := regularIntervalDatum_heightOfIntervalProduct D'

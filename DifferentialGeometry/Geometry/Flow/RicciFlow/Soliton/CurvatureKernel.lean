@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Solution
+
+public section
 
 noncomputable section
 open Set
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -55,20 +59,20 @@ theorem canonicalMetric_curvatureOperatorKernelAt_parallel
     have hsigma : σ * r ≤ σ * b := mul_le_mul_of_nonneg_left hr.le hσ
     have hbpos := mem_canonicalTimeDomain_iff.mp hb
     linarith
-  let D := RealTimeInterval.infiniteOpen b t htb
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteOpen b t htb
   have hD' : D.carrier ⊆ canonicalTimeDomain σ := by
     change Set.Iio b ⊆ canonicalTimeDomain σ
     exact hD
-  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
-  have hS : IsSolutionOn S := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD'
+  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
+  have hS : IsSolutionOn S _ := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD'
   have hreg : Set.Icc (t - 1) t ⊆ D.regular := by
     intro r hr
     change r < b
     exact lt_of_le_of_lt hr.2 htb
   have hst : t - 1 < t := by linarith
   have hR : ∀ r ∈ Set.Icc (t - 1) t, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
           algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
@@ -86,18 +90,18 @@ theorem canonicalMetric_curvatureOperatorKernelAt_parallel
       exact canonicalSolutionOn_complete g f σ hcomplete hsol D hD' hsD
     · exact hdim
   have hpar := curvatureOperatorKernelAt_parallel_at_later_time S hS hdim hst hreg hR
-  have hmetric : S.family.metric t = canonicalMetric g f σ hcomplete hsol ht := by
+  have hmetric : S.metric t = canonicalMetric g f σ hcomplete hsol ht := by
     change canonicalMetricFamily (I := I) g f σ hcomplete hsol t = _
     exact canonicalMetricFamily_eq g f σ hcomplete hsol ht
   rw [hmetric] at hpar
   exact hpar
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton
 
 namespace DifferentialGeometry.Geometry
 open Curvature Connection
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.PDE.RicciFlow.Soliton
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Soliton
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -120,22 +124,22 @@ theorem gradientRicciSoliton_curvatureOperatorKernelAt_parallel
       rw [div_eq_mul_inv]
     rw [hdiv]
     exact (div_lt_iff₀ hden).2 (by linarith)
-  let D := RealTimeInterval.infiniteOpen b 0 hb
+  let D := Analysis.TimeInterval.RealTimeInterval.infiniteOpen b 0 hb
   have hD : D.carrier ⊆ canonicalTimeDomain σ := by
     intro t ht
     change 0 < 1 - σ * t
     have ht' : t < b := ht
     have hmul : σ * t ≤ σ * b := mul_le_mul_of_nonneg_left ht'.le hσ
     linarith
-  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
-  have hS : IsSolutionOn S := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
+  let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol
+  have hS : IsSolutionOn S _ := canonicalSolutionOn_isSolutionOn g f σ hcomplete hsol D hD
   have hreg : Icc (-1 : ℝ) 0 ⊆ D.regular := by
     intro t ht
     change t < b
     exact ht.2.trans_lt hb
   have hR : ∀ r ∈ Icc (-1 : ℝ) 0, ∀ x,
-      (⟨metricRm04At (S.family.metric r) x,
-        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩ :
+      (⟨metricRm04At (S.metric r) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.metric r) x⟩ :
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
     intro r hr x
@@ -146,8 +150,8 @@ theorem gradientRicciSoliton_curvatureOperatorKernelAt_parallel
         (ht.trans_lt (hr.2.trans_lt hb))) hdim x
   have hk := curvatureOperatorKernelAt_parallel_at_later_time S hS hdim
     (show (-1 : ℝ) < 0 by norm_num) hreg hR
-  have hzero : S.family.metric 0 = g :=
-    canonicalSolutionOn_metric_zero g f σ hcomplete hsol D
+  have hzero : S.metric 0 = g :=
+    canonicalSolutionOn_metric_zero g f σ hcomplete hsol
   rw [hzero] at hk
   exact hk
 end DifferentialGeometry.Geometry

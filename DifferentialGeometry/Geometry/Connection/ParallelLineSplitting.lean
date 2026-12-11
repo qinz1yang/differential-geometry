@@ -1,11 +1,63 @@
-import DifferentialGeometry.Geometry.Coordinates.RadialPairing
-import DifferentialGeometry.Geometry.Connection.ParallelLine
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
-import DifferentialGeometry.Geometry.Metric.LocalProduct
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelLine
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
+public import DifferentialGeometry.Geometry.Metric.LocalProduct
+public import DifferentialGeometry.Geometry.Bundle.Section.CompactSupport
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Calculus.MeanValue
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -64,7 +116,7 @@ private theorem perpModel_range (g : SmoothRiemannianMetric I M) (x : M)
   exact ⟨k, perpModel_apply g x e k⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-private instance perpModelBoundaryless (g : SmoothRiemannianMetric I M) (x : M)
+instance perpModelBoundaryless (g : SmoothRiemannianMetric I M) (x : M)
     (e : TangentSpace I x) : (perpModel g x e).Boundaryless :=
   ⟨perpModel_range g x e⟩
 
@@ -248,7 +300,7 @@ private theorem contMDiffAt_adaptedBaseMap (g : SmoothRiemannianMetric I M) (x :
   have haff : ContMDiffAt (perpModel g x e) 𝓘(ℝ, E) ∞
       (fun k : perpSpace g x e => extChartAt I x x + k.1) 0 := by
     convert (contMDiffAt_const (c := extChartAt I x x)).add hsub using 1
-    all_goals rfl
+    rfl
   have hsymm : ContMDiffAt 𝓘(ℝ, E) I ∞ (extChartAt I x).symm (extChartAt I x x) :=
     (contMDiffOn_extChartAt_symm x).contMDiffAt
       ((isOpen_extChartAt_target x).mem_nhds (mem_extChartAt_target x))
@@ -280,7 +332,7 @@ private theorem contMDiffAt_adaptedBaseMap_of_mem
   have haff : ContMDiffAt (perpModel g x e) 𝓘(ℝ, E) ∞
       (fun z : perpSpace g x e => extChartAt I x x + z.1) k := by
     convert (contMDiffAt_const (c := extChartAt I x x)).add hsub using 1
-    all_goals rfl
+    rfl
   have hsymm : ContMDiffAt 𝓘(ℝ, E) I ∞ (extChartAt I x).symm
       (extChartAt I x x + k.1) :=
     (contMDiffOn_extChartAt_symm x).contMDiffAt
@@ -319,7 +371,7 @@ private theorem mfderiv_adaptedBaseMap_zero (g : SmoothRiemannianMetric I M) (x 
     have hcont : ContMDiffAt (perpModel g x e) 𝓘(ℝ, E) ∞
         (fun k : perpSpace g x e => extChartAt I x x + k.1) 0 := by
       convert (contMDiffAt_const (c := extChartAt I x x)).add hsub using 1
-      all_goals rfl
+      rfl
     exact hcont.mdifferentiableAt (by
       intro h
       change ((↑(⊤ : ℕ∞) : WithTop ℕ∞) = (↑(0 : ℕ∞) : WithTop ℕ∞)) at h
@@ -382,25 +434,14 @@ private theorem exists_compactlySupported_extension_eq_eventually
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (fun y : M => (⟨y, X y⟩ : TangentBundle I M)) ∧
       IsCompact (tsupport X) ∧ X =ᶠ[𝓝 x] fun y => s y := by
-  obtain ⟨chi, hchi⟩ :=
-    (SmoothBumpFunction.nhds_basis_support (I := I) (c := x)
-      (hUopen.mem_nhds hxU)).ex_mem
-  let X : (y : M) → TangentSpace I y := fun y => chi y • s y
-  have hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y : M => (⟨y, X y⟩ : TangentBundle I M)) := by
-    exact chi.contMDiff.smul_section s.contMDiff
-  have hchiCompact : IsCompact (tsupport (chi : M → ℝ)) := by
-    exact chi.isCompact_symm_image_closedBall.of_isClosed_subset
-      (isClosed_tsupport _) chi.tsupport_subset_symm_image_closedBall
-  have hXsupport : tsupport X ⊆ tsupport (chi : M → ℝ) := by
-    change tsupport ((chi : M → ℝ) • fun y => s y) ⊆ tsupport (chi : M → ℝ)
-    exact tsupport_smul_subset_left (chi : M → ℝ) (fun y => s y)
-  have hXCompact : IsCompact (tsupport X) :=
-    hchiCompact.of_isClosed_subset (isClosed_tsupport _) hXsupport
-  refine ⟨X, hX, hXCompact, ?_⟩
-  filter_upwards [chi.eventuallyEq_one] with y hy
-  simp only [X, hy, Pi.one_apply, one_smul]
-  rfl
+  obtain ⟨X, hX, hcompact, heq⟩ :=
+    DifferentialGeometry.Bundle.exists_compactlySupported_contMDiffSection_eq_eventually
+      (I := I) (V := TangentSpace I) (F := E) hUopen hxU (fun y => s y)
+      s.contMDiff.contMDiffOn
+  refine ⟨X, hX, ?_, ?_⟩
+  · convert hcompact using 1
+    rfl
+  · exact heq
 
 private theorem mfderiv_globalFlow_zero_apply
     (X : (y : M) → TangentSpace I y)
@@ -693,7 +734,7 @@ private theorem correctedFlowMap_isLocalDiffeomorphAt_one
   have hinv : (mfderiv ((perpModel g x (s x)).prod 𝓘(ℝ, ℝ)) I F (0, 0)).IsInvertible := by
     rw [hmf]
     exact ContinuousLinearMap.isInvertible_equiv
-  have hlocal := DifferentialGeometry.Coordinates.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
+  have hlocal := DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.contMDiffAt_isLocalDiffeomorphAt_of_mfderiv
     (n := (1 : WithTop ℕ∞)) le_rfl (by exact_mod_cast WithTop.one_ne_top)
     (hFSmooth.of_le (by exact_mod_cast le_top)) hinv
   change IsLocalDiffeomorphAt ((perpModel g x (s x)).prod 𝓘(ℝ, ℝ)) I 1
@@ -761,7 +802,7 @@ private theorem correctedFlowMap_isLocalDiffeomorphAt_infty
       rfl
     exact hderiv ▸ hmfInv
   obtain ⟨psi, hzeroPsi, -, hEqPsi⟩ :=
-    DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.exists_partialDiffeomorph_of_contMDiffOn_infty
       hVopen hzeroV hFOnV hcoordInv
   exact ⟨psi, hzeroPsi, hEqPsi⟩
 
@@ -789,18 +830,6 @@ private def restrictPartialDiffeomorphOpen
           intro z hz
           change z ∈ phi.target ∩ phi.symm ⁻¹' R at hz
           exact hz.1) }
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-private theorem restrictPartialDiffeomorphOpen_source_eq
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    {H' : Type*} [TopologicalSpace H']
-    {I' : ModelWithCorners ℝ E' H'}
-    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
-    (phi : PartialDiffeomorph I' I M' M ∞)
-    (R : Set M') (hRopen : IsOpen R) (hRsub : R ⊆ phi.source) :
-    (restrictPartialDiffeomorphOpen phi R hRopen).source = R := by
-  change phi.source ∩ R = R
-  exact inter_eq_right.mpr hRsub
 
 private def globalFlowDiffeomorph
     (X : (y : M) → TangentSpace I y)
@@ -1016,7 +1045,7 @@ private theorem globalFlow_pairing_hasDerivAt
       (fun r : ℝ => g.inner (globalFlowDiffeomorph X hX hXcompact r y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g
         (⟨fun z => X z, hX⟩ : Cₛ^∞⟮I; E, TangentSpace I⟯)
         (globalFlowDiffeomorph X hX hXcompact t y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact t : M → M) y v)
@@ -1052,13 +1081,13 @@ private theorem globalFlow_pairing_hasDerivAt
       exact ((contMDiff_fst.add contMDiff_const).sub contMDiff_const).prodMk contMDiff_snd
     exact (hflow.comp hinput).contMDiffOn
   have hshift :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt
+    DifferentialGeometry.Geometry.Metric.LieDerivative.flow_metric_pairing_hasDerivWithinAt
     (I := I) g (fun _ => Y) 2 fam hfamOde hfamJoint 1 (by norm_num) y v w
   have hshiftAt : HasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) y)
         (mfderiv I I (fam u : M → M) y v)
         (mfderiv I I (fam u : M → M) y w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g Y
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g Y
         ((fam 1 : M → M) y)
         (mfderiv I I (fam 1 : M → M) y v)
         (mfderiv I I (fam 1 : M → M) y w)) 1 :=
@@ -1070,7 +1099,7 @@ private theorem globalFlow_pairing_hasDerivAt
       (fun u : ℝ => g.inner ((fam u : M → M) y)
         (mfderiv I I (fam u : M → M) y v)
         (mfderiv I I (fam u : M → M) y w))
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g Y
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g Y
         ((fam 1 : M → M) y)
         (mfderiv I I (fam 1 : M → M) y v)
         (mfderiv I I (fam 1 : M → M) y w)) (t - t + 1) := by
@@ -1108,7 +1137,7 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
     (hXcompact : IsCompact (tsupport X))
     {U : Set M}
     (hparallel : ∀ z ∈ U, ∀ q : TangentSpace I z,
-      (LeviCivita (I := I) g) X z q = 0)
+      (leviCivitaConnection (I := I) g) X z q = 0)
     {a b : ℝ} (hab : a ≤ b) (y : M) (v w : TangentSpace I y)
     (hpath : ∀ r ∈ Set.Icc a b, globalFlowDiffeomorph X hX hXcompact r y ∈ U) :
     g.inner (globalFlowDiffeomorph X hX hXcompact b y)
@@ -1124,7 +1153,7 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
       (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
       (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y w)
   have hhas : ∀ r : ℝ, HasDerivAt P
-      (DifferentialGeometry.PDE.DeTurck.lieDerivMetric (I := I) g
+      (DifferentialGeometry.Geometry.Metric.LieDerivative.lieDerivMetric (I := I) g
         (⟨fun z => X z, hX⟩ : Cₛ^∞⟮I; E, TangentSpace I⟯)
         (globalFlowDiffeomorph X hX hXcompact r y)
         (mfderiv I I (globalFlowDiffeomorph X hX hXcompact r : M → M) y v)
@@ -1139,10 +1168,10 @@ private theorem globalFlow_pairing_eq_of_parallel_on_Icc
     have hrIcc : r ∈ Set.Icc a b := ⟨hr.1, le_of_lt hr.2⟩
     rw [(hhas r).hasDerivWithinAt.derivWithin
       ((uniqueDiffOn_Icc hablt) r hrIcc)]
-    rw [DifferentialGeometry.PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
+    rw [DifferentialGeometry.Geometry.Metric.LieDerivative.cartan_formula_for_lie_deriv_metric]
     change
-      g.inner _ ((LeviCivita (I := I) g) X _ _) _ +
-        g.inner _ _ ((LeviCivita (I := I) g) X _ _) = 0
+      g.inner _ ((leviCivitaConnection (I := I) g) X _ _) _ +
+        g.inner _ _ ((leviCivitaConnection (I := I) g) X _ _) = 0
     rw [hparallel _ (hpath r hrIcc), hparallel _ (hpath r hrIcc)]
     simp
   exact constant_of_derivWithin_zero hdiff hderiv b (right_mem_Icc.mpr hab)
@@ -1155,7 +1184,7 @@ private theorem globalFlow_pairing_eq_zero_of_parallel_on_uIcc
     (hXcompact : IsCompact (tsupport X))
     {U : Set M}
     (hparallel : ∀ z ∈ U, ∀ q : TangentSpace I z,
-      (LeviCivita (I := I) g) X z q = 0)
+      (leviCivitaConnection (I := I) g) X z q = 0)
     (t : ℝ) (y : M) (v w : TangentSpace I y)
     (hpath : ∀ r ∈ Set.uIcc 0 t, globalFlowDiffeomorph X hX hXcompact r y ∈ U) :
     g.inner (globalFlowDiffeomorph X hX hXcompact t y)
@@ -1356,9 +1385,9 @@ private theorem exists_rectangular_correctedFlowMap
   let phi := restrictPartialDiffeomorphOpen psi (K ×ˢ J) (hKopen.prod hJopen)
   have hKJpsi : K ×ˢ J ⊆ psi.source :=
     fun q hq => (hKJsub hq).1.1.1.1.1
-  have hphiSource : phi.source = K ×ˢ J :=
-    restrictPartialDiffeomorphOpen_source_eq psi (K ×ˢ J)
-      (hKopen.prod hJopen) hKJpsi
+  have hphiSource : phi.source = K ×ˢ J := by
+    change psi.source ∩ (K ×ˢ J) = K ×ˢ J
+    exact Set.inter_eq_right.mpr hKJpsi
   have hEqPhi : Set.EqOn F phi (K ×ˢ J) := by
     intro q hq
     change F q = psi q
@@ -1690,7 +1719,7 @@ private theorem globalFlow_inner_product_product_formula
     {W : Set M} (hWU : W ⊆ U)
     (hWEq : Set.EqOn X (fun y => s y) W)
     (hXparallel : ∀ y ∈ W, ∀ q : TangentSpace I y,
-      (LeviCivita (I := I) g) X y q = 0)
+      (leviCivitaConnection (I := I) g) X y q = 0)
     {K : Set (perpSpace g₀ x (s x))} {J : Set ℝ}
     (hKopen : IsOpen K)
     (Y : perpSpace g₀ x (s x) → M)
@@ -1845,19 +1874,19 @@ private theorem leviCivita_parallel_of_eqOn
     {W : Set M} (hWopen : IsOpen W)
     (hXeq : Set.EqOn X (fun y => s y) W)
     (hSparallel : ∀ y ∈ W, ∀ q : TangentSpace I y,
-      (LeviCivita (I := I) g) s y q = 0) :
+      (leviCivitaConnection (I := I) g) s y q = 0) :
     ∀ y ∈ W, ∀ q : TangentSpace I y,
-      (LeviCivita (I := I) g) X y q = 0 := by
+      (leviCivitaConnection (I := I) g) X y q = 0 := by
   intro y hy q
   let Xs : Cₛ^∞⟮I; E, TangentSpace I⟯ := ⟨X, hX⟩
   have hevent : ∀ᶠ z in 𝓝 y, X z = s z := by
     filter_upwards [hWopen.mem_nhds hy] with z hz
     exact hXeq hz
-  have hc := (LeviCivita (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+  have hc := (leviCivitaConnection (I := I) g).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       Xs.mdifferentiableAt s.mdifferentiableAt
       (Filter.univ_mem : (Set.univ : Set M) ∈ 𝓝 y) hevent
-  have hc' : (LeviCivita (I := I) g) X y =
-      (LeviCivita (I := I) g) s y := by
+  have hc' : (leviCivitaConnection (I := I) g) X y =
+      (leviCivitaConnection (I := I) g) s y := by
     simpa [Xs] using hc
   rw [hc']
   exact hSparallel y hy q
@@ -1923,7 +1952,7 @@ private theorem exists_local_product_chart_of_common_gradient_potential
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ a, ∀ y ∈ U,
       (g a).inner y (s y) (s y) = 1)
     (hparallel : ∀ a, ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (g a)) s y v = 0)
+      (leviCivitaConnection (I := I) (g a)) s y v = 0)
     (f : M → ℝ) (hfx : f x = 0)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hdf : ∀ a, ∀ y ∈ U, ∀ v : TangentSpace I y,
@@ -1988,7 +2017,7 @@ private theorem exists_local_product_chart_of_common_gradient_potential
     rw [← hEqPhi ⟨hk, hzeroJ⟩]
     exact hlevel
   have hXparallel : ∀ a, ∀ y ∈ W, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (g a)) X y v = 0 := by
+      (leviCivitaConnection (I := I) (g a)) X y v = 0 := by
     intro a
     exact leviCivita_parallel_of_eqOn (g a) s X hX hWopen hWEq
       (fun y hy v => hparallel a y (hWU hy) v)
@@ -2035,18 +2064,7 @@ private theorem exists_local_product_chart_of_common_gradient_potential
       have hprod : K ×ˢ J ∈ 𝓝 (k, t) :=
         prod_mem_nhds (hKopen.mem_nhds hk) (hJopen.mem_nhds ht)
       filter_upwards [hprod] with z hz
-      calc
-        globalFlowDiffeomorph X hX hXcompact z.2 (Y z.1) =
-            globalFlowDiffeomorph X hX hXcompact z.2
-              (correctedFlowMap X hX hXcompact (g a₀) x (s x) f (z.1, 0)) := by
-          have hEqPhi0 : correctedFlowMap X hX hXcompact (g a₀) x (s x) f (z.1, 0) =
-              phi (z.1, 0) := hEqPhi (show (z.1, (0 : ℝ)) ∈ K ×ˢ J from
-                ⟨hz.1, hzeroJ⟩)
-          simpa [Y] using congrArg (globalFlowDiffeomorph X hX hXcompact z.2)
-            hEqPhi0.symm
-        _ = correctedFlowMap X hX hXcompact (g a₀) x (s x) f (z.1, z.2) := by
-          exact (correctedFlowMap_eq_flow_of_base (g a₀) x s f X hX hXcompact z.1 z.2).symm
-        _ = phi z := hEqPhi ⟨hz.1, hz.2⟩
+      exact hflowEq z.1 hz.1 z.2 hz.2
     exact hEqFlow.mfderiv_eq
   have hformula a := globalFlow_inner_product_product_formula (g a₀) (g a) x hUopen s f
     (hunit a) hf (hdf a) X hX hXcompact hWU hWEq (hXparallel a) hKopen Y hY hYlevel hflowPath'
@@ -2058,7 +2076,7 @@ private theorem exists_local_product_chart_of_common_gradient_potential
   · intro a k hk t ht u v r q
     have hformula' := hformula a k hk t ht u v r q
     rw [hflowEq k hk t ht, hderivEq k hk t ht] at hformula'
-    simpa [Y, Function.comp_def] using hformula'
+    exact hformula'
   · intro y hy
     have hySource := phi.map_target hy
     rw [hphiSource] at hySource
@@ -2083,7 +2101,7 @@ theorem exists_local_product_chart_from_parallel_unit_section_of_gradient_potent
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       g.inner y (s y) (s y) = 1)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0)
+      (leviCivitaConnection (I := I) g) s y v = 0)
     (f : M → ℝ) (hfx : f x = 0)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hdf : ∀ y ∈ U, ∀ v : TangentSpace I y,
@@ -2128,22 +2146,6 @@ theorem exists_local_product_chart_from_parallel_unit_section_of_gradient_potent
   exact ⟨K, J, phi, ⟨hK, hK₀, hJ, hJ₀, hsource, hzero, hproduct ()⟩,
     hconnected, htarget, hvertical⟩
 
-theorem exists_local_product_from_parallel_unit_section_of_gradient_potential
-    (g : SmoothRiemannianMetric I M) (x : M) {U : Set M}
-    (hUopen : IsOpen U) (hxU : x ∈ U)
-    (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
-      g.inner y (s y) (s y) = 1)
-    (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0)
-    (f : M → ℝ) (hfx : f x = 0)
-    (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
-    (hdf : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      mvfderiv (I := I) f y v = g.inner y (s y) v) :
-    HasLocalRiemannianProductAt (I := I) g x (s x) := by
-  obtain ⟨K, J, phi, hproduct, -, -, -⟩ :=
-    exists_local_product_chart_from_parallel_unit_section_of_gradient_potential
-      g x hUopen hxU s hunit hparallel f hfx hf hdf
-  exact ⟨K, J, phi, hproduct⟩
 
 theorem exists_local_product_chart_from_common_parallel_unit_section
     {A : Type*} (g : A → SmoothRiemannianMetric I M) (a₀ : A) (x : M) {U : Set M}
@@ -2151,7 +2153,7 @@ theorem exists_local_product_chart_from_common_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       (g a₀).inner y (s y) (s y) = 1)
     (hparallel : ∀ a, ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (g a)) s y v = 0)
+      (leviCivitaConnection (I := I) (g a)) s y v = 0)
     (hdual : ∀ a y, y ∈ U → ∀ v : TangentSpace I y,
       (g a).inner y (s y) v = (g a₀).inner y (s y) v) :
   ∃ (K : Set (perpSpace (g a₀) x (s x))) (J : Set ℝ)
@@ -2202,7 +2204,7 @@ theorem exists_local_product_metric_family_from_common_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       (g a₀).inner y (s y) (s y) = 1)
     (hparallel : ∀ a, ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) (g a)) s y v = 0)
+      (leviCivitaConnection (I := I) (g a)) s y v = 0)
     (hdual : ∀ a y, y ∈ U → ∀ v : TangentSpace I y,
       (g a).inner y (s y) v = (g a₀).inner y (s y) v) :
     ∃ (K : TopologicalSpace.Opens (perpSpace (g a₀) x (s x)))
@@ -2247,7 +2249,7 @@ theorem exists_local_product_chart_from_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       g.inner y (s y) (s y) = 1)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0) :
+      (leviCivitaConnection (I := I) g) s y v = 0) :
   ∃ (K : Set (perpSpace g x (s x))) (J : Set ℝ)
       (phi : PartialDiffeomorph
         ((perpModel g x (s x)).prod 𝓘(ℝ, ℝ)) I
@@ -2297,11 +2299,28 @@ theorem exists_local_product_from_parallel_unit_section
     (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
       g.inner y (s y) (s y) = 1)
     (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
-      (LeviCivita (I := I) g) s y v = 0) :
+      (leviCivitaConnection (I := I) g) s y v = 0) :
     HasLocalRiemannianProductAt (I := I) g x (s x) := by
   obtain ⟨K, J, phi, hproduct, -, -, -⟩ :=
     exists_local_product_chart_from_parallel_unit_section g x hUopen hxU s hunit hparallel
   exact ⟨K, J, phi, hproduct⟩
+
+theorem exists_local_product_from_parallel_unit_section_of_gradient_potential
+    (g : SmoothRiemannianMetric I M) (x : M) {U : Set M}
+    (hUopen : IsOpen U) (hxU : x ∈ U)
+    (s : Cₛ^∞⟮I; E, TangentSpace I⟯) (hunit : ∀ y ∈ U,
+      g.inner y (s y) (s y) = 1)
+    (hparallel : ∀ y ∈ U, ∀ v : TangentSpace I y,
+      (leviCivitaConnection (I := I) g) s y v = 0)
+    (f : M → ℝ) (hfx : f x = 0)
+    (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
+    (hdf : ∀ y ∈ U, ∀ v : TangentSpace I y,
+      mvfderiv (I := I) f y v = g.inner y (s y) v) :
+    HasLocalRiemannianProductAt (I := I) g x (s x) := by
+  have hfx_ref := hfx
+  have hf_ref := hf
+  have hdf_ref := hdf
+  exact exists_local_product_from_parallel_unit_section g x hUopen hxU s hunit hparallel
 
 theorem ContMDiffVectorSubbundle.exists_local_product_chart_of_rank_eq_one
     (g : SmoothRiemannianMetric I M)
@@ -2314,7 +2333,7 @@ theorem ContMDiffVectorSubbundle.exists_local_product_chart_of_rank_eq_one
       IsOpen U ∧ x ∈ U ∧
       (∀ y ∈ U, s y ∈ S.fiber y) ∧
       (∀ y ∈ U, g.inner y (s y) (s y) = 1) ∧
-      (∀ y ∈ U, ∀ v : TangentSpace I y, (LeviCivita (I := I) g) s y v = 0) ∧
+      (∀ y ∈ U, ∀ v : TangentSpace I y, (leviCivitaConnection (I := I) g) s y v = 0) ∧
   ∃ (K : Set (perpSpace g x (s x))) (J : Set ℝ)
       (phi : PartialDiffeomorph
         ((perpModel g x (s x)).prod 𝓘(ℝ, ℝ)) I
@@ -2428,12 +2447,13 @@ theorem ContMDiffVectorSubbundle.exists_local_product_of_rank_eq_one
       And (∀ y ∈ U, s y ∈ S.fiber y) <|
       And (∀ y ∈ U, g.inner y (s y) (s y) = 1) <|
       And (∀ y ∈ U, ∀ v : TangentSpace I y,
-        (LeviCivita (I := I) g) s y v = 0) <|
+        (leviCivitaConnection (I := I) g) s y v = 0) <|
       HasLocalRiemannianProductAt (I := I) g x (s x) := by
-  obtain ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel,
-      K, J, phi, hproduct, -, -, -, -⟩ :=
-    ContMDiffVectorSubbundle.exists_local_product_chart_of_rank_eq_one g S hSrank hS x
-  exact ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel, K, J, phi, hproduct⟩
+  obtain ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel⟩ :=
+    ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_one
+      g S hSrank hS x
+  exact ⟨U, s, hUopen, hxU, hs_mem, hs_unit, hs_parallel,
+    exists_local_product_from_parallel_unit_section g x hUopen hxU s hs_unit hs_parallel⟩
 
 theorem exists_local_flow_coordinates_of_unit_gradient
     (g : SmoothRiemannianMetric I M) (x : M) {U : Set M}
@@ -2538,18 +2558,7 @@ theorem exists_local_flow_coordinates_of_unit_gradient
       have hprod : K ×ˢ J ∈ 𝓝 (k, t) :=
         prod_mem_nhds (hKopen.mem_nhds hk) (hJopen.mem_nhds ht)
       filter_upwards [hprod] with z hz
-      calc
-        globalFlowDiffeomorph X hX hXcompact z.2 (Y z.1) =
-            globalFlowDiffeomorph X hX hXcompact z.2
-              (correctedFlowMap X hX hXcompact g x (s x) f (z.1, 0)) := by
-          have hEqPhi0 : correctedFlowMap X hX hXcompact g x (s x) f (z.1, 0) =
-              phi (z.1, 0) := hEqPhi (show (z.1, (0 : ℝ)) ∈ K ×ˢ J from
-                ⟨hz.1, hzeroJ⟩)
-          simpa [Y] using congrArg (globalFlowDiffeomorph X hX hXcompact z.2)
-            hEqPhi0.symm
-        _ = correctedFlowMap X hX hXcompact g x (s x) f (z.1, z.2) := by
-          exact (correctedFlowMap_eq_flow_of_base g x s f X hX hXcompact z.1 z.2).symm
-        _ = phi z := hEqPhi ⟨hz.1, hz.2⟩
+      exact hflowEq z.1 hz.1 z.2 hz.2
     exact hEqFlow.mfderiv_eq
   have hphiW (k : perpSpace g x (s x)) (hk : k ∈ K) (t : ℝ) (ht : t ∈ J) :
       phi (k, t) ∈ W := by

@@ -1,34 +1,11 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ChristoffelLimit
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import Mathlib.Topology.Order.IntermediateValue
+module
 
-/-!
-# G5-M: continuity of the finite-metric geodesic flow in the metric and the initial data
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.ChartFirstExit
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 
-CM-P's geodesic flow `ContMDiffRiemannianMetric.geodesicFlow` of a `C^{r+1}` metric, `1 ≤ r`
-(so the chart Christoffel field of the limit is `C¹`), depends continuously on the metric in the
-chart `C¹` topology and on the initial data, uniformly on compact time intervals inside the
-flow domains.
-
-The metrics converge in `C¹` in every extended chart, stated inline through the chart
-coefficients `chartCoeff (h i) x → chartCoeff g x` (`MapCPConvergenceOn C 1` on compact subsets
-`C` of the chart target). This is the finite-order analogue of Codex's smooth-metric
-`geodesicFlow_tendsto_on_Icc_of_metricCP` (`IntervalFlowConvergence.lean`), and uses the same
-generic first-exit kernel `eventually_mapsTo_chart_of_coordinate_ODE`.
-
-* `tendstoUniformlyOn_metricSpray_of_mapCPConvergenceOn`: `C¹` convergence of chart coefficient
-  fields (coercive limit) gives uniform convergence of the metric sprays on compact phase sets.
-* `finite_geodesicFlow_chart_confinement`: one chart along the limit orbit — eventual chart
-  confinement of the approximating orbits and uniform convergence in the tangent chart.
-* `finite_geodesicFlow_tendsto_on_Icc`: the whole interval (supremum argument over charts).
-* `tendsto_geodesicFlow_of_chart_C1_tendsto`: **G5-M** — `p i → p∞` and the metrics converge:
-  `(h i).geodesicFlow (p i) t → g.geodesicFlow p∞ t` for `t ∈ [0, T]`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -37,20 +14,18 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open DifferentialGeometry.Analysis.ODE.GeodesicLimits
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 section Spray
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
 
-/-- `C¹` convergence of chart coefficient fields on the compact subsets of an open `U` (coercive
-limit) gives uniform convergence of the metric sprays on compact subsets of `U × E`. -/
 theorem tendstoUniformlyOn_metricSpray_of_mapCPConvergenceOn
     {U : Set E} (hU : IsOpen U)
     (b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ) (bInf : E → E →L[ℝ] E →L[ℝ] ℝ)
@@ -83,7 +58,7 @@ theorem tendstoUniformlyOn_metricSpray_of_mapCPConvergenceOn
   let Psi : (E →L[ℝ] E →L[ℝ] E) × E → E × E := fun y => (y.2, -(y.1 y.2 y.2))
   have hPsi : Continuous Psi :=
     continuous_snd.prodMk ((continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd).neg
-  exact (tendstoUniformlyOn_prodMk hGammaC hsnd).comp_continuousAt_of_isCompact hK
+  exact (Analysis.ODE.tendstoUniformlyOn_prodMk hGammaC hsnd).comp_continuousAt_of_isCompact hK
     (fun y hy => ⟨mem_image_of_mem (Gamma bInf) (mem_image_of_mem Prod.fst hy),
       mem_image_of_mem Prod.snd hy⟩) (fun y _ => hPsi.continuousAt)
 
@@ -98,16 +73,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 private local instance finiteFlowDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem two_le_succ {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by
-  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) := by exact_mod_cast hr
-  calc (2 : ℕ∞ω) = 1 + 1 := one_add_one_eq_two.symm
-    _ ≤ (r : ℕ∞ω) + 1 := add_le_add_left h1 1
-
-/-- **One chart along the limit orbit.** `C^{r+1}` metrics (`1 ≤ r`) `h i → g` in `C¹` in every
-extended chart, orbits defined on `[a, b]`, the limit orbit inside the chart at `q`, and
-convergence of the states at time `a`: eventually the approximating orbits stay in the chart and
-converge uniformly in the tangent chart at `q`. -/
 theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
     (h : ℕ → ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -123,17 +88,17 @@ theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
       ((h i).geodesicFlow (p i) t).proj ∈ (chartAt H q.proj).source) ∧
     TendstoUniformlyOn (fun i t => extChartAt I.tangent q ((h i).geodesicFlow (p i) t))
       (fun t => extChartAt I.tangent q (g.geodesicFlow pInf t)) atTop (Icc a b) := by
-  have hn := two_le_succ hr
+  have hn := Comparison.FiniteSoul.two_le_coe_add_one hr
   let U := (extChartAt I q.proj).target
   have hU : IsOpen U := isOpen_extChartAt_target q.proj
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have hb (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) :
       ContDiffOn ℝ 2 (chartCoeff G q.proj) U :=
-    contDiffOn_chartCoeff G hn q.proj
+    DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.contDiffOn_chartCoeff G hn q.proj
   have hco : ∀ x ∈ U, IsCoercive (chartCoeff g q.proj x) := fun x hx =>
-    DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun _ hv =>
-      chartCoeff_pos g q.proj hx hv
+    ContinuousLinearMap.isCoercive_of_posDef _ fun _ hv =>
+      DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_pos g q.proj hx hv
   have heTarget : e.target ⊆ U ×ˢ univ := by
     change (extChartAt I.tangent q).target ⊆ U ×ˢ univ
     rw [FiberBundle.extChartAt_target]
@@ -156,7 +121,7 @@ theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
         (metricSpray (chartCoeff G q.proj) (e (G.geodesicFlow v t))) (Icc a b) t :=
     (G.hasDerivAt_geodesicFlow_chart hr ht q ((heSource _).mp hsource)).hasDerivWithinAt
   have hfield : ContDiffOn ℝ 1 (metricSpray (chartCoeff g q.proj)) e.target :=
-    (metricSpray_contDiffOn_succ (n := 1) hU ((hb g).of_le (by norm_num)) hco).mono heTarget
+    (Equation.metricSpray_contDiffOn_succ (n := 1) hU ((hb g).of_le (by norm_num)) hco).mono heTarget
   have hfieldConv : ∀ C : Set (E × E), IsCompact C → C ⊆ e.target →
       TendstoUniformlyOn (fun i => metricSpray (chartCoeff (h i) q.proj))
         (metricSpray (chartCoeff g q.proj)) atTop C := fun C hC hCe =>
@@ -165,10 +130,10 @@ theorem finite_geodesicFlow_chart_confinement {r : ℕ∞} (hr : 1 ≤ r)
       hco (hconv q.proj) hC (hCe.trans heTarget)
   have hstageODE := fun i t ht hs => hderiv (h i) (p i) t (hdom i t ht) hs
   have hlimitODE := fun t ht => hderiv g pInf t (hdomInf t ht) (hsourceInf ht)
-  have hstay := eventually_mapsTo_chart_of_coordinate_ODE e hab gamma gammaInf
+  have hstay := eventually_mapsTo_chart_of_coordinate_integralCurve e hab gamma gammaInf
     (fun i => metricSpray (chartCoeff (h i) q.proj)) (metricSpray (chartCoeff g q.proj))
     hcontinuous hsourceInf hstageODE hlimitODE hfield hfieldConv hinit
-  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_ODE e hab gamma gammaInf
+  refine ⟨?_, tendstoUniformlyOn_chart_of_coordinate_integralCurve e hab gamma gammaInf
     (fun i => metricSpray (chartCoeff (h i) q.proj)) (metricSpray (chartCoeff g q.proj))
     hcontinuous hsourceInf hstageODE hlimitODE hfield hfieldConv hinit⟩
   filter_upwards [hstay] with i hi t ht
@@ -190,7 +155,7 @@ private theorem finite_flow_converges_on_chart_interval {r : ℕ∞} (hr : 1 ≤
   obtain ⟨hstay, huniform⟩ := finite_geodesicFlow_chart_confinement hr h g hconv q p pInf hab
     hdom hdomInf hchartInf hinit
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have heSource (x : TangentBundle I M) : x ∈ e.source ↔
       x.proj ∈ (chartAt H q.proj).source := by
     change x ∈ (extChartAt I.tangent q).source ↔ _
@@ -204,9 +169,6 @@ private theorem finite_flow_converges_on_chart_interval {r : ℕ∞} (hr : 1 ≤
   filter_upwards [hstay] with i hi
   exact e.left_inv ((heSource _).mpr (hi t ht))
 
-/-- **Whole interval.** `C^{r+1}` metrics (`1 ≤ r`) `h i → g` in `C¹` in every extended chart,
-orbits defined on `[a, b]`, convergence of the states at time `a`: the states converge at every
-time of `[a, b]`. -/
 theorem finite_geodesicFlow_tendsto_on_Icc {r : ℕ∞} (hr : 1 ≤ r)
     (h : ℕ → ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -292,10 +254,6 @@ theorem finite_geodesicFlow_tendsto_on_Icc {r : ℕ∞} (hr : 1 ≤ r)
       constructor <;> linarith [hs.1, hs.2]
   simpa only [hTb] using hTA.2
 
-/-- **G5-M.** CM-P's geodesic flow of `C^{r+1}` metrics (`1 ≤ r`) is continuous in the metric
-(chart `C¹` convergence in every extended chart) and in the initial data: if `p i → p∞`, and the
-orbits of `p i` for `h i` and of `p∞` for `g` are defined on `[0, T]`, then
-`(h i).geodesicFlow (p i) t → g.geodesicFlow p∞ t` for every `t ∈ [0, T]`. -/
 theorem tendsto_geodesicFlow_of_chart_C1_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     (h : ℕ → ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -310,6 +268,16 @@ theorem tendsto_geodesicFlow_of_chart_C1_tendsto {r : ℕ∞} (hr : 1 ≤ r)
   simp only [ContMDiffRiemannianMetric.geodesicFlow_zero _ hr]
   exact hp
 
+theorem finite_geodesicFlow_tendsto_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    {p : ℕ → TangentBundle I M} {pInf : TangentBundle I M} (hp : Tendsto p atTop (𝓝 pInf))
+    {T : ℝ} (hT : 0 ≤ T) (hdom : ∀ t ∈ Icc 0 T, (pInf, t) ∈ g.geodesicFlowDomain)
+    (hdomi : ∀ i, ∀ t ∈ Icc 0 T, (p i, t) ∈ g.geodesicFlowDomain) :
+    ∀ t ∈ Icc 0 T, Tendsto (fun i => g.geodesicFlow (p i) t) atTop
+      (𝓝 (g.geodesicFlow pInf t)) :=
+  tendsto_geodesicFlow_of_chart_C1_tendsto hr (fun _ => g) g
+    (fun _ _ _ _ => MapCPConvergenceOn.const_seq _) hp hT hdom hdomi
+
 end Flow
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

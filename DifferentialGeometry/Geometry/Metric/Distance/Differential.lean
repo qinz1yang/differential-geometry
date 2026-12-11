@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.EndpointRate
-import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
+public import DifferentialGeometry.Topology.Manifold.CurveExtension
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.Distance
 open DifferentialGeometry.Analysis.Calculus
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem abs_mvfderiv_le_of_eventually_riemannian_distance_bound
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (p : M) (C : ℝ)
@@ -41,7 +45,7 @@ theorem abs_mvfderiv_le_of_eventually_riemannian_distance_bound
     simpa only [zero_add, hγ0, smul_eq_mul, div_eq_inv_mul] using h
   have hright : Tendsto (fun t : ℝ => C * ((riemannianEDistOf g (γ t) p).toReal / t))
       (𝓝[>] 0) (𝓝 (C * Real.sqrt (g.inner p v v))) := by
-    have h := (riemannianEDistOf_div_tendsto_speed g γ 0 hγd).const_mul C
+    have h := (Comparison.Distance.riemannianEDistOf_div_tendsto_speed g γ 0 hγd).const_mul C
     erw [hnorm] at h
     simpa only [zero_add, hγ0] using h
   apply le_of_tendsto_of_tendsto hleft hright
@@ -81,8 +85,8 @@ theorem inner_mfderiv_eq_mul_of_eventually_riemannian_distance_eq
       hγ.contMDiffAt.mdifferentiableAt (by decide)
     have hfd : MDifferentiableAt I J f (γ 0) := by rwa [hγ0]
     have hcomp : MDifferentiableAt 𝓘(ℝ, ℝ) J (f ∘ γ) 0 := hfd.comp 0 hγd
-    have hsource := riemannianEDistOf_div_tendsto_speed g γ 0 hγd
-    have htarget := riemannianEDistOf_div_tendsto_speed h (f ∘ γ) 0 hcomp
+    have hsource := Comparison.Distance.riemannianEDistOf_div_tendsto_speed g γ 0 hγd
+    have htarget := Comparison.Distance.riemannianEDistOf_div_tendsto_speed h (f ∘ γ) 0 hcomp
     have hs : g.inner (γ 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 1)
         (mfderiv 𝓘(ℝ, ℝ) I γ 0 1) = g.inner p u u :=
       congrArg (fun z : TangentBundle I M => g.inner z.proj z.snd z.snd) hvel
@@ -113,4 +117,4 @@ theorem inner_mfderiv_eq_mul_of_eventually_riemannian_distance_eq
   rw [g.symm p w v, h.symm (f p) (mfderiv I J f p w) (mfderiv I J f p v)] at hadd
   nlinarith only [hv, hw, hadd]
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.Distance

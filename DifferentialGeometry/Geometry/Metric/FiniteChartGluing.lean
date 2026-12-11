@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.FiniteGluing
-import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
+public import DifferentialGeometry.Geometry.Metric.FiniteGluing
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -54,7 +58,6 @@ private theorem mfderiv_finiteChartDiffeomorph
   change mfderiv I 𝓘(ℝ, E) (fun y : S => c (y : M)) x =
     mfderiv I 𝓘(ℝ, E) c (x : M) at hc
   exact hchain.symm.trans hc
-
 
 theorem exists_unique_contMDiffMetric_of_compatible_charts
     [FiniteDimensional ℝ E] (p : ℕ)

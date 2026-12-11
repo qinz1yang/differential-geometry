@@ -1,32 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
 
-/-!
-# LFR25: a coarse border controls the distance to the closed set (metric kernel)
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCoarseBorder
 
-Blueprint 207A, LFR25 (`lem:collapse-edge-closed-set-directions`, A:27011), parts (LFR25.2) and (LFR25.3),
-for an arbitrary metric space. The coarse-border chart of LFR25.1 (A:26986–27009) is taken UNBUNDLED:
-an actual map `Q = (u, b) : X → ℝ²` (Euclidean `L²` plane) with `Q p = 0`, distortion at most `τΔ` on
-`B(p, 200Δ)`, nonnegative heights there, `τΔ`-coverage of the rectangle `[-100Δ, 100Δ] × [0, 100Δ]`, the
-closed-set height bound `b ≤ τΔ` on `A ∩ B(p, 190Δ)`, and border coverage: every `(s, 0)` with
-`|s| ≤ 100Δ` is `τΔ`-close to `Q a` for an actual `a ∈ A ∩ B(p, 190Δ)`. These are exactly the clauses
-produced by LFR32 (`coarse_border_of_lipschitz_scale`, with strict inequalities there).
-
-* `coarseBorder_abs_infDist_sub_height_le` (LFR25.2): `|d_A(x) - b(x)| ≤ 2τΔ` on `B(p, 70Δ)`.
-* `exists_coarseBorder_outward_point` (LFR25.3): for `x ∈ B(p, 30Δ)` with `d_A(x) ≤ 12Δ` an actual
-  `y ∈ B(p, 70Δ)` with `|d(x,y) - d_A(x)| ≤ 4τΔ` and `|d_A(y) - 2 d_A(x)| ≤ 7τΔ`. The row's lower bound
-  `Δ/2 ≤ d_A(x)` is not needed here (LFR34 uses this with `Δ/50`).
-* The LFR28.6 enclosure kernel is `coarseBorder_source_slab_subset_ball` (`CoarseBorderEnclosure`).
-
-No properness, completeness, nearest point, continuity of `Q`, curvature or noncollapse is used; the row's
-`τ < 10⁻⁴` is relaxed to `τ ≤ 1` and `Δ ≥ 1` to `Δ > 0`.
--/
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem dist_withLp_eq_abs_snd_sub_of_fst_eq {z w : WithLp 2 (ℝ × ℝ)} (h : z.fst = w.fst) :
     dist z w = |z.snd - w.snd| := by
@@ -51,8 +35,44 @@ section Chart
 
 variable {Q : X → WithLp 2 (ℝ × ℝ)} {p : X} {A : Set X} {Δ τ : ℝ}
 
-/-- LFR25.2: on `B(p, 70Δ)` the distance to the closed coarse border differs from the chart height by at
-most `2τΔ`. -/
+theorem coarseBorder_snd_sub_infDist_le (hΔ : 0 < Δ)
+    (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
+      |dist (Q x) (Q y) - dist x y| ≤ τ * Δ)
+    (hheight : ∀ x ∈ ball p (200 * Δ), 0 ≤ (Q x).snd)
+    (hpA : p ∈ A)
+    (hborder : ∀ a ∈ A ∩ ball p (190 * Δ), (Q a).snd ≤ τ * Δ)
+    {x : X} (hx : x ∈ ball p (100 * Δ))
+    (hinf : infDist x A ≤ 70 * Δ) :
+    (Q x).snd - infDist x A ≤ 2 * (τ * Δ) := by
+  have hp : p ∈ ball p (200 * Δ) := mem_ball_self (by positivity)
+  have hxp : dist x p < 100 * Δ := hx
+  have hx200 : x ∈ ball p (200 * Δ) := (show dist x p < 200 * Δ by
+    linarith)
+  have hsnd : (Q x).snd ≤ ‖Q x‖ := by
+    have hnorm := hheight x hx200
+    have h := WithLp.prod_norm_sq_eq_of_L2 (Q x)
+    rw [Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs] at h
+    nlinarith [norm_nonneg (Q x), sq_nonneg (Q x).fst]
+  by_contra hlt
+  push Not at hlt
+  have hlt' : infDist x A < min ((Q x).snd - 2 * (τ * Δ)) (infDist x A + Δ) :=
+    lt_min (by linarith) (by linarith)
+  obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨p, hpA⟩).mp hlt'
+  have hz1 := hz.trans_le (min_le_left _ _)
+  have hz2 := hz.trans_le (min_le_right _ _)
+  have hzp : dist z p < 190 * Δ := by
+    have htri := dist_triangle z x p
+    rw [dist_comm z x] at htri
+    nlinarith
+  have hz200 : z ∈ ball p (200 * Δ) := (show dist z p < 200 * Δ by
+    nlinarith)
+  have hd := (abs_le.mp (hdist x hx200 z hz200)).2
+  have hsnd' : (Q x).snd - (Q z).snd ≤ dist (Q x) (Q z) := by
+    have h := WithLp.dist_snd_le (Q x) (Q z)
+    rw [Real.dist_eq] at h
+    linarith [le_abs_self ((Q x).snd - (Q z).snd)]
+  linarith [hborder z ⟨hzA, hzp⟩]
+
 theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -74,30 +94,11 @@ theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     linarith
   have hbx := hheight x hx200
   have hτΔ : τ * Δ ≤ Δ := by nlinarith
-  refine abs_le.mpr ⟨?_, ?_⟩
-  · -- lower bound on the distance
-    have hsnd : (Q x).snd ≤ ‖Q x‖ := by
-      have h := WithLp.prod_norm_sq_eq_of_L2 (Q x)
-      rw [Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs] at h
-      nlinarith [norm_nonneg (Q x), sq_nonneg (Q x).fst]
-    by_contra hlt
-    push Not at hlt
-    obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨p, hpA⟩).mp (show infDist x A < (Q x).snd - 2 * (τ * Δ)
-      by linarith)
-    by_cases hz190 : z ∈ ball p (190 * Δ)
-    · have hz200 : z ∈ ball p (200 * Δ) := (show dist z p < 200 * Δ by
-        have : dist z p < 190 * Δ := hz190
-        linarith)
-      have hd := (abs_le.mp (hdist x hx200 z hz200)).2
-      have hsnd' : (Q x).snd - (Q z).snd ≤ dist (Q x) (Q z) := by
-        have h := WithLp.dist_snd_le (Q x) (Q z)
-        rw [Real.dist_eq] at h
-        linarith [le_abs_self ((Q x).snd - (Q z).snd)]
-      linarith [hborder z ⟨hzA, hz190⟩]
-    · have hfar : 190 * Δ ≤ dist z p := not_lt.mp hz190
-      have htri := dist_triangle z x p
-      rw [dist_comm z x] at htri
-      linarith
+  have hx100 : x ∈ ball p (100 * Δ) := (show dist x p < 100 * Δ by linarith)
+  have hinf : infDist x A ≤ 70 * Δ :=
+    (infDist_le_dist_of_mem (x := x) hpA).trans (le_of_lt hx)
+  have hbase := coarseBorder_snd_sub_infDist_le hΔ hdist hheight hpA hborder hx100 hinf
+  refine abs_le.mpr ⟨by linarith, ?_⟩
   · obtain ⟨a, ⟨haA, ha190⟩, hQa⟩ := hbordercover (Q x).fst (by
       have h := abs_fst_le_norm_withLp (Q x)
       linarith)
@@ -114,8 +115,6 @@ theorem coarseBorder_abs_infDist_sub_height_le (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     have hinf := infDist_le_dist_of_mem (x := x) haA
     linarith
 
-/-- LFR25.3: an actual outward point. For `x ∈ B(p, 30Δ)` with `d_A(x) ≤ 12Δ` there is
-`y ∈ B(p, 70Δ)` with `|d(x,y) - d_A(x)| ≤ 4τΔ` and `|d_A(y) - 2 d_A(x)| ≤ 7τΔ`. -/
 theorem exists_coarseBorder_outward_point (hΔ : 0 < Δ) (hτ : τ ≤ 1)
     (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -181,4 +180,47 @@ theorem exists_coarseBorder_outward_point (hΔ : 0 < Δ) (hτ : τ ≤ 1)
 
 end Chart
 
-end GC.MetricGeometry
+section
+
+universe u v
+variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
+
+theorem coarseBorder_distance_of_edge_maps {p : X} {q : Y} {C b s : ℝ} {hC : 0 ≤ C}
+    {Δ τ b' s' : ℝ} {Λ : NNReal} {ρ : X → ℝ}
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) b)
+    (G : KleinerLottApproximation.KleinerLottApprox q (⟨0, le_rfl, hC⟩ : Icc (0 : ℝ) C) s)
+    (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
+    (hΔ : 1 ≤ Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000)
+    (hscale : (Λ : ℝ) < 1 / (1000000 * Δ))
+    (hend : (Λ : ℝ) < s' / (100000000 * Δ ^ 2))
+    (hb'domain : b' < 1 / (1000000 * Δ)) (hs'domain : s' < 1 / (1000000 * Δ))
+    (hb'error : b' < τ * Δ / 1000000000) (hs'error : s' < τ * Δ / 1000000000)
+    (hsb' : s < b' / 100000) (hss' : s < s' / 100000)
+    (hbs : b < s / 100000) (hlength : 200 * Δ ≤ C) :
+    let A : Set X := closure {x | @isEdgePoint.{u, v} X
+      (mX.rescale (ρ x)⁻¹ (inv_pos.mpr (hρpos x))) x Δ b' s'}
+    (∀ x ∈ ball p (70 * Δ), |infDist x A - (F.stripMap G x).snd| ≤ 2 * (τ * Δ)) ∧
+    ∀ x ∈ ball p (30 * Δ), infDist x A ≤ 12 * Δ →
+      ∃ y ∈ ball p (70 * Δ), |dist x y - infDist x A| ≤ 4 * (τ * Δ) ∧
+        |infDist y A - 2 * infDist x A| ≤ 7 * (τ * Δ) := by
+  intro A
+  obtain ⟨-, hpA, hQp, hheight, hdist, hcover, hborder, hbordercover⟩ :=
+    F.coarse_border_of_lipschitz_scale (hC := hC) G hρ hρpos hρp hΔ hτ hτsmall hscale hend
+      hb'domain hs'domain hb'error hs'error hsb' hss' hbs hlength
+  have hΔ0 : 0 < Δ := by linarith
+  have hcover' : ∀ z : WithLp 2 (ℝ × ℝ), |z.fst| ≤ 100 * Δ → z.snd ∈ Icc 0 (100 * Δ) →
+      ∃ x ∈ ball p (200 * Δ), dist (F.stripMap G x) z ≤ τ * Δ := fun z h1 h2 => by
+    obtain ⟨x, hx, hxz⟩ := hcover z h1 h2
+    exact ⟨x, hx, hxz.le⟩
+  have hbc' : ∀ t : ℝ, |t| ≤ 100 * Δ → ∃ a ∈ A ∩ ball p (190 * Δ),
+      dist (F.stripMap G a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ := fun t ht => by
+    obtain ⟨a, ⟨haE, ha⟩, hat⟩ := hbordercover t ht
+    exact ⟨a, ⟨subset_closure haE, ha⟩, hat.le⟩
+  refine ⟨fun x hx => coarseBorder_abs_infDist_sub_height_le hΔ0 (by linarith) hQp hdist
+    (fun x _ => hheight x) hpA hborder hbc' hx, fun x hx hxA => ?_⟩
+  exact exists_coarseBorder_outward_point hΔ0 (by linarith) hQp hdist (fun x _ => hheight x)
+    hcover' hpA hborder hbc' hx hxA
+
+end
+
+end DifferentialGeometry.Geometry.Metric.Approximation

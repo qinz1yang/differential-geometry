@@ -1,10 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+
+public section
 
 set_option autoImplicit false
 open Filter
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w
 variable {X : ℕ → Type u} [mX : ∀ n, MetricSpace (X n)]
@@ -24,8 +30,8 @@ theorem rescale (h : PointedGHConverges p q) (c : ℝ) (hc : 0 < c) :
 
 theorem eventually_approx_fixed_target (h : PointedGHConverges p q)
     {C : Type w} [MetricSpace C] {o : C} {δ : ℝ} (hδ : 0 < δ) (hδone : δ < 1)
-    (g : KleinerLottApprox q o (min (δ / 100) (1 / (2 * (2 * (δ⁻¹ + δ) + 4))))) :
-    ∀ᶠ n in atTop, Nonempty (KleinerLottApprox (p n) o δ) := by
+    (g : KleinerLottApproximation.KleinerLottApprox q o (min (δ / 100) (1 / (2 * (2 * (δ⁻¹ + δ) + 4))))) :
+    ∀ᶠ n in atTop, Nonempty (KleinerLottApproximation.KleinerLottApprox (p n) o δ) := by
   let U := δ⁻¹ + δ
   let S := 2 * U + 4
   let ε := min (δ / 100) (1 / (2 * S))
@@ -56,12 +62,12 @@ theorem eventually_approx_fixed_target (h : PointedGHConverges p q)
 theorem eventually_rescaled_approx_fixed_target (h : PointedGHConverges p q)
     (R : ℝ) (hR : 0 < R) {C : Type w} [MetricSpace C] {o : C} {δ : ℝ}
     (hδ : 0 < δ) (hδone : δ < 1)
-    (g : @KleinerLottApprox Y C (mY.rescale R⁻¹ (inv_pos.mpr hR)) _ q o
+    (g : @KleinerLottApproximation.KleinerLottApprox Y C (mY.rescale R⁻¹ (inv_pos.mpr hR)) _ q o
       (min (δ / 100) (1 / (2 * (2 * (δ⁻¹ + δ) + 4))))) :
-    ∀ᶠ n in atTop, Nonempty (@KleinerLottApprox (X n) C
+    ∀ᶠ n in atTop, Nonempty (@KleinerLottApproximation.KleinerLottApprox (X n) C
       ((mX n).rescale R⁻¹ (inv_pos.mpr hR)) _ (p n) o δ) :=
   @eventually_approx_fixed_target X (fun n => (mX n).rescale R⁻¹ (inv_pos.mpr hR))
     Y (mY.rescale R⁻¹ (inv_pos.mpr hR)) p q (h.rescale R⁻¹ (inv_pos.mpr hR))
     C _ o δ hδ hδone g
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
+
+public section
 
 open Set
 
@@ -48,7 +52,7 @@ theorem IsPLHomeomorphOn.exists_disk_complement_of_circle {Δ J : Set E}
   let Rp := closure (Pl \ Qp)
   have hRPl : Rp ⊆ Pl := closure_minimal sdiff_subset hPlcl
   have hRint : Disjoint Rp (interior Qp) :=
-    ((Set.disjoint_left.mpr fun x hx hx' => hx'.2 (interior_subset hx)).closure_right
+    ((Set.disjoint_left.mpr fun x hx hx' => by exact hx'.2 (interior_subset hx)).closure_right
       isOpen_interior).symm
   have hRQ : Rp ∩ Qp = σ '' J := by
     apply Subset.antisymm
@@ -80,7 +84,7 @@ theorem IsPLHomeomorphOn.exists_disk_complement_of_circle {Δ J : Set E}
       (hρinj.mono hRPl), hq.trans (hρ.restrict hQp.isPolyhedron hQPl), ?_, ?_, ?_, ?_⟩
   · rw [← image_union, hcover, hρ.image_eq]
   · rw [← hρinj.image_inter hRPl hQPl, hRQ, hρJ]
-  · rw [image_comp, hq.image_stdSimplexBoundary_eq_frontier (n := 1), hfrQ, hρJ]
+  · rw [image_comp, hq.image_stdSimplexBoundary (n := 1), hfrQ, hρJ]
   · rw [← hρb]
     exact image_mono hfrR
 

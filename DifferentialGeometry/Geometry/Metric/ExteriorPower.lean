@@ -1,6 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-import Mathlib.Analysis.InnerProductSpace.Dual
-import DifferentialGeometry.Tensor.Alternating.Coordinates.Basis
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,22 +16,17 @@ namespace exteriorPower
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private instance alternatingFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (E [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ E)).finiteDimensional_of_finite
-
-private def musicalInverse (k : ℕ) :
+def musicalInverse (k : ℕ) :
     (E [⋀^Fin k]→L[ℝ] ℝ) →ₗ[ℝ] ⋀[ℝ]^k E := by
-  let _ : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.complete ℝ _
+  let _ : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.completeSpace ℝ _
   exact (InnerProductSpace.toDual ℝ (⋀[ℝ]^k E)).symm.toLinearEquiv.toLinearMap.comp
     (LinearMap.toContinuousLinearMap.toLinearMap.comp
       (alternatingMapLinearEquiv.toLinearMap.comp
         (ContinuousAlternatingMap.toAlternatingMapLinear (R := ℝ))))
 
-private theorem musicalInverse_injective (k : ℕ) :
+theorem musicalInverse_injective (k : ℕ) :
     Function.Injective (musicalInverse (E := E) k) := by
-  let _ : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.complete ℝ _
+  let _ : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.completeSpace ℝ _
   exact (InnerProductSpace.toDual ℝ (⋀[ℝ]^k E)).symm.injective.comp
     (LinearMap.toContinuousLinearMap.injective.comp
       (alternatingMapLinearEquiv.injective.comp
@@ -40,7 +40,7 @@ def musicalEquiv (k : ℕ) : (⋀[ℝ]^k E) ≃L[ℝ] E [⋀^Fin k]→L[ℝ] ℝ
 theorem inner_musicalEquiv_symm_ιMulti (k : ℕ)
     (a : E [⋀^Fin k]→L[ℝ] ℝ) (v : Fin k → E) :
     ⟪(musicalEquiv k).symm a, ιMulti ℝ k v⟫ = a v := by
-  let _ : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.complete ℝ _
+  let _ : CompleteSpace (⋀[ℝ]^k E) := FiniteDimensional.completeSpace ℝ _
   change ⟪(InnerProductSpace.toDual ℝ (⋀[ℝ]^k E)).symm
     (LinearMap.toContinuousLinearMap (alternatingMapLinearEquiv a.toAlternatingMap)),
       ιMulti ℝ k v⟫ = a v

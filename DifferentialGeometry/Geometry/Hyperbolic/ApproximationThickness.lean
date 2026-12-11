@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Measure.HyperbolicCoveringCollapse
-import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
-import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
-import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Measure.HyperbolicCoveringCollapse
+public import DifferentialGeometry.Geometry.Measure.PartialDiffeomorphComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff ENNReal Bundle
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
@@ -23,8 +26,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [I.Boundaryless] in
 private theorem image_unit_ball_subset
     {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E₃ H'}
@@ -68,7 +71,7 @@ private theorem image_unit_ball_subset
     change edist x o < ENNReal.ofReal r
     rw [edist_comm]
     exact hxr
-  have himage := DifferentialGeometry.PartialDiffeomorph.image_eball_subset_closedEBall_of_quad_le
+  have himage := DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorph.image_eball_subset_closedEBall_of_quad_le
     Φ (by simp) hgnorm hhnorm hr.le (by norm_num : (0 : ℝ) ≤ 4)
     (by rwa [hclosed]) (by simpa only [hclosed] using hquad) ⟨x, hxr', rfl⟩
   rw [Metric.mem_closedEBall, edist_comm] at himage
@@ -95,7 +98,7 @@ private theorem source_volume_le_normalized_target_ball
   let _ : BorelSpace N := ⟨rfl⟩
   have hball : riemannianBallOf g o 1 ⊆ riemannianClosedBallOf g o 1 := fun x hx => (show riemannianEDistOf g o x < ENNReal.ofReal 1 from hx).le
   have hm := Geometry.Measure.riemannianVolumeMeasure_le_image_of_partialDiffeomorph_metric_le
-    g h Φ (isOpen_lt (Riemannian.continuous_riemannianEDist g o) continuous_const).measurableSet
+    g h Φ (isOpen_lt (Comparison.Distance.continuous_riemannianEDist g o) continuous_const).measurableSet
     (hball.trans hsub) (by norm_num : (0 : ℝ) < 4)
     (fun x hx v => by have hh := hlower x (hball hx) v; linarith)
   have hmass := hm.trans (mul_le_mul_of_nonneg_left
@@ -104,7 +107,7 @@ private theorem source_volume_le_normalized_target_ball
   norm_num at he
   have hf : ENNReal.ofReal (Real.sqrt ((4 : ℝ) ^ Module.finrank ℝ E₃)) = 8 := by norm_num
   rw [hf] at hmass
-  rw [he, Integral.Measure.volume_scale_apply, ← mul_assoc]
+  rw [he, Analysis.Integration.Measure.Riemannian.volume_scale_apply, ← mul_assoc]
   have hf' : (64 : ℝ≥0∞) * ENNReal.ofReal (Real.sqrt (1 / 4 : ℝ)) ^ Module.finrank ℝ E₃ = 8 := by
     calc
       _ = ENNReal.ofReal (64 * Real.sqrt (1 / 4 : ℝ) ^ Module.finrank ℝ E₃) := by
@@ -141,9 +144,9 @@ theorem exists_pos_deck_displacement_of_partialDiffeomorph_metric_bounds
         ∀ γ : FundamentalGroup N (default : N), γ ≠ 1 →
           ENNReal.ofReal δ < riemannianEDistOf
             (UniversalCover.liftedMetric (I := J) (scaleMetric (1 / 4) (by norm_num) h)) x (γ • x) := by
-  let _ := Integral.Measure.riemannianVolumeMeasure_isOpenPosMeasure g
+  let _ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isOpenPosMeasure g
   have hpos : 0 < riemannianVolumeMeasure I M g (riemannianBallOf g o 1) := by
-    apply (isOpen_lt (Riemannian.continuous_riemannianEDist g o) continuous_const).measure_pos (μ := riemannianVolumeMeasure I M g)
+    apply (isOpen_lt (Comparison.Distance.continuous_riemannianEDist g o) continuous_const).measure_pos (μ := riemannianVolumeMeasure I M g)
     refine ⟨o, ?_⟩
     change riemannianEDistOf g o o < ENNReal.ofReal 1
     simp [riemannianEDistOf_self]
@@ -153,7 +156,7 @@ theorem exists_pos_deck_displacement_of_partialDiffeomorph_metric_bounds
   let V := μH (Metric.ball Hyperboloid.origin 2)
   let _ : MeasurableSpace (Hyperboloid E₃) := borel (Hyperboloid E₃)
   let _ : BorelSpace (Hyperboloid E₃) := ⟨rfl⟩
-  let _ := Integral.Measure.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
+  let _ := Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure_isFiniteMeasureOnCompacts
     (Hyperboloid.riemannianMetric (E := E₃))
   have hV : V ≠ ⊤ := MeasureTheory.measure_ball_ne_top
   obtain ⟨k, hk, hklarge⟩ := ENNReal.exists_nat_pos_mul_gt
@@ -175,7 +178,7 @@ theorem exists_pos_deck_displacement_of_partialDiffeomorph_metric_bounds
     exact (ENNReal.div_le_iff (by norm_num) (by norm_num)).mpr (by simpa only [hN, ENNReal.ofReal_ofNat, mul_comm] using hle)
   by_contra hnot
   have hshort := le_of_not_gt hnot
-  have hbound := nat_mul_volume_normalized_ball_le_of_short_deck_displacement
+  have hbound := DifferentialGeometry.Geometry.Measure.nat_mul_volume_normalized_ball_le_of_short_deck_displacement
     h hh (-1 / 4) (by norm_num) (Φ o) hcurv γ hγ x 1 (1 / k)
       zero_lt_one (by positivity)
   dsimp only at hbound
@@ -189,7 +192,7 @@ theorem exists_pos_deck_displacement_of_partialDiffeomorph_metric_bounds
     linarith
   have hfinal : (k : ℝ≥0∞) * riemannianVolumeMeasure J N hN
       (riemannianBallOf hN (Φ o) 1) ≤ V := by
-    have hb := hbound'.trans (MeasureTheory.measure_mono (Metric.ball_subset_ball hradius))
+    have hb := hbound'.trans (MeasureTheory.measure_mono (_root_.Metric.ball_subset_ball hradius))
     simpa only [neg_div, neg_neg, hx] using hb
   exact (not_lt_of_ge ((mul_le_mul_of_nonneg_left hlow (show 0 ≤ (k : ℝ≥0∞) from zero_le)).trans hfinal)) hklarge
 
@@ -204,7 +207,7 @@ theorem exists_pos_deck_displacement_of_metric_approximation
           Curvature.metricRm04StandardAt h q v w w v =
             (-1 / 4 : ℝ) * (h.inner q v v * h.inner q w w - h.inner q v w * h.inner q v w)) →
         ∀ (p : ℕ) (ε : ℝ), ε ≤ 3 / 4 →
-        DifferentialGeometry.PartialDiffeomorph.isMetricApproximationOn Φ
+        DifferentialGeometry.Geometry.Metric.Approximation.PartialDiffeomorph.isMetricApproximationOn Φ
           (riemannianClosedBallOf g o 1) p ε g h →
         letI : Inhabited N := ⟨Φ o⟩
         letI : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace

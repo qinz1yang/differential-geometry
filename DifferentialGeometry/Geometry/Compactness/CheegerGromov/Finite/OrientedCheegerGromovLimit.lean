@@ -1,40 +1,14 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-import DifferentialGeometry.Geometry.Collapse.ComparisonImageContainment
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ComparisonAssembly
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientationTransfer
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedLimitChartData
+module
 
-/-!
-# LFR14: finite-regularity Cheeger–Gromov limit, oriented sources (T1)
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianImageContainment
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartCoefficientTransfer
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Comparison
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientationTransfer
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedLimitChartData
 
-Blueprint LFR14, Theorem 13.97 (master207A.tex:25869–26084), orientation clause of step 5. The
-frozen target T1 (`build-logs/scratch/D-LFR14/Target.lean`), verbatim.
-
-* `exists_finite_cheeger_gromov_limit_oriented` (T1): the package of T0 for oriented sources, with
-  an orientation `oN` of the limit carrier such that eventually every `j i` preserves orientation
-  at every point of its source.
-
-Route: as T0, with the oriented limit chart data I-LIM-OR
-(`exists_finite_limit_chart_data_oriented`: the chart parametrizations `σ a` and the source charts
-`d a i` are oriented against one orientation `oE` of the model). The assembly kernel
-`exists_comparison_maps_of_stage_data` gives, eventually and at every point of the source of `j i`,
-a positive Jacobian of the chart representation `(d a i)⁻¹ ∘ j i ∘ σ a` (a clause of the stage
-predicate, so it holds on the whole growing source), and `orientation_map_mfderiv_eq_of_det_pos`
-turns it into orientation preservation.
--/
-
+public section
 
 set_option autoImplicit false
 
@@ -43,17 +17,13 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u
 
-/-- **T1 — LFR14, oriented sources.** As T0, for sources with given orientations `o i`; in addition
-`N` carries an orientation `oN` and eventually every `j i` preserves orientation at every point of
-its source. -/
 theorem exists_finite_cheeger_gromov_limit_oriented
     (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -70,7 +40,7 @@ theorem exists_finite_cheeger_gromov_limit_oriented
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R) :
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
       letI := mN
@@ -92,7 +62,7 @@ theorem exists_finite_cheeger_gromov_limit_oriented
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L : Set (EuclideanSpace ℝ (Fin n))), IsCompact L →
           L ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -140,4 +110,4 @@ theorem exists_finite_cheeger_gromov_limit_oriented
     exact orientation_map_mfderiv_eq_of_det_pos hK0 oE oN (o (φ i)) (σ a) (d a i) (hσo a)
       (hdo a i) (j i) hx hu hσu ht hdet
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

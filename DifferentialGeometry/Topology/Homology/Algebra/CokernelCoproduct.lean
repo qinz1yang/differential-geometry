@@ -1,20 +1,22 @@
-import Mathlib.CategoryTheory.Limits.Shapes.Kernels
-import Mathlib.CategoryTheory.Limits.Shapes.Products
+module
+
+public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
+public import Mathlib.CategoryTheory.Limits.Shapes.Products
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open CategoryTheory CategoryTheory.Limits
-namespace DifferentialGeometry.CategoryTheory
+namespace DifferentialGeometry.Topology.Homology.Algebra
 universe v u w
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
   {ι : Type w} {A B : ι → C} (f : ∀ i, A i ⟶ B i)
   (a : Cofan A) (b : Cofan B) (F : a.pt ⟶ b.pt)
   (hF : ∀ i, a.inj i ≫ F = f i ≫ b.inj i)
 
-
 def cokernelCofan : Cofan (fun i => cokernel (f i)) :=
   Cofan.mk (cokernel F) (fun i => cokernel.map (f i) F (a.inj i) (b.inj i) (hF i).symm)
-
 
 def cokernelCofanIsColimit (ha : IsColimit a) (hb : IsColimit b) :
     IsColimit (cokernelCofan f a b F hF) := by
@@ -49,4 +51,4 @@ def cokernelCofanIsColimit (ha : IsColimit a) (hb : IsColimit b) :
       simpa only [Category.assoc] using hh
   choose l hl hu using H
   exact Cofan.IsColimit.mk _ l hl hu
-end DifferentialGeometry.CategoryTheory
+end DifferentialGeometry.Topology.Homology.Algebra

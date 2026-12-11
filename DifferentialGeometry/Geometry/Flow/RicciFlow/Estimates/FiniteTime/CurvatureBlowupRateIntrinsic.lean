@@ -1,25 +1,26 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Norm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.TowerHeatBound
+
+public section
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff BigOperators
 
 section Cost
@@ -38,7 +39,6 @@ theorem rmTowerCost_zero (d : Nat) :
   rw [hcard, hsq, hres]
   push_cast
   ring
-
 
 theorem rmTowerCost_zero_pos {d : Nat} (hd : d ≠ 0) :
     0 < rmTowerCost d 0 := by
@@ -60,57 +60,47 @@ variable [I.Boundaryless]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
-  [BoundarylessManifold I M] in
-theorem nablaKNormLap_eq_laplacianAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (k : Nat)
-    (t : Real) (x : M) :
-    nablaKNormLap (I := I) S k t x =
-      laplacianAt (I := I) (flowG (I := I) S) t
-        (nablaKRm04NormSqIntrinsic (I := I) S k t) x := rfl
-
 omit [SigmaCompactSpace M] in
 theorem isHeatPotSubsolutionOn_nablaKRm04NormSqIntrinsic_of_solution
     {alpha omega t1 : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     (halphat1 : alpha < t1) (ht1omega : t1 < omega) :
-    IsHeatPotSubsolutionOn (RealTimeInterval.closedOpen t1 omega ht1omega)
-      (flowG (I := I) S)
+    IsHeatPotSubsolutionOn (Analysis.TimeInterval.RealTimeInterval.closedOpen t1 omega ht1omega)
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       (fun t x => rmTowerCost (Module.finrank Real E) 0 *
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 0 t x))
       (nablaKRm04NormSqIntrinsic (I := I) S 0) := by
   have hregsub :
-      (RealTimeInterval.closedOpen t1 omega ht1omega).regular ×ˢ (Set.univ : Set M) ⊆
-        (RealTimeInterval.closedOpen alpha omega halphaomega).regular ×ˢ
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen t1 omega ht1omega).regular ×ˢ (Set.univ : Set M) ⊆
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular ×ˢ
           (Set.univ : Set M) := by
     intro q hq
     exact ⟨⟨lt_trans halphat1 hq.1.1, hq.1.2⟩, trivial⟩
   have hcarsub :
-      (RealTimeInterval.closedOpen t1 omega ht1omega).carrier ×ˢ (Set.univ : Set M) ⊆
-        (RealTimeInterval.closedOpen alpha omega halphaomega).regular ×ˢ
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen t1 omega ht1omega).carrier ×ˢ (Set.univ : Set M) ⊆
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular ×ˢ
           (Set.univ : Set M) := by
     intro q hq
     exact ⟨⟨lt_of_lt_of_le halphat1 hq.1.1, hq.1.2⟩, trivial⟩
   have hjoint := towerNorm_joint (I := I) hS 0
   have hkey : ∀ t : Real,
-      t ∈ (RealTimeInterval.closedOpen t1 omega ht1omega).regular -> ∀ x : M,
+      t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen t1 omega ht1omega).regular -> ∀ x : M,
       DifferentiableAt Real
           (fun s : Real => nablaKRm04NormSqIntrinsic (I := I) S 0 s x) t ∧
         deriv (fun s : Real => nablaKRm04NormSqIntrinsic (I := I) S 0 s x) t ≤
-          laplacianAt (I := I) (flowG (I := I) S) t
+          Family.laplacianAt (I := I) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) t
               (nablaKRm04NormSqIntrinsic (I := I) S 0 t) x +
             rmTowerCost (Module.finrank Real E) 0 *
               Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 0 t x) *
               nablaKRm04NormSqIntrinsic (I := I) S 0 t x := by
     intro t ht x
-    have htreg : t ∈ (RealTimeInterval.closedOpen alpha omega halphaomega).regular :=
+    have htreg : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular :=
       ⟨lt_trans halphat1 ht.1, ht.2⟩
     obtain ⟨d, hd, hle⟩ := towerHeatBoundOn_of_solution (I := I) S hS 0 ⟨t, htreg⟩ x
     have hnhds :
-        (RealTimeInterval.closedOpen alpha omega halphaomega).carrier ∈ nhds t :=
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular_mem_nhds htreg
+        (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier ∈ nhds t :=
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).regular_mem_nhds htreg
     have hd' : HasDerivAt
         (fun s : Real => nablaKRm04NormSqIntrinsic (I := I) S 0 s x) d t :=
       hd.hasDerivAt hnhds
@@ -170,16 +160,16 @@ variable [VectorBundle Real E (TangentSpace I : M -> Type _)]
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [BoundarylessManifold I M]
   [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem curvatureNormSq_eq_nablaKRm04NormSqIntrinsic
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Rm04 : Real -> Tensor04Section (I := I) (M := M)}
-    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
+    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S D Rm04)
     {t : Real} (ht : t ∈ D.carrier) (x : M) :
     curvatureNormSq (I := I) S Rm04 t x =
       nablaKRm04NormSqIntrinsic (I := I) S 0 t x := by
-  have heq : Rm04 t x = S.base.rm04 t x :=
-    rm04_eq_of_realizes (I := I) (S.family.metric t) (S.family.connection t)
+  have heq : Rm04 t x = S.rm04 t x :=
+    eq_of_realizes (I := I) (S.metric t) (S.connection t)
       (hRm ⟨t, ht⟩) (rm04Realizes_metric (I := I) S ⟨t, ht⟩) x
-  change Tensor0SBundle.normSq0S (I := I) (S.family.metric t) x 4 (Rm04 t x) = _
+  change DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) (S.metric t) x 4 (Rm04 t x) = _
   rw [heq]
   rfl
 
@@ -187,15 +177,14 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [BoundarylessManifold I M
   [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem rm04NormSqUnboundedAt_iff_rm04NormSqUnboundedOn
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega))
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     {Rm04 : Real -> Tensor04Section (I := I) (M := M)}
-    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04) :
-    Rm04NormSqUnboundedAt (I := I) S Rm04 ↔ Rm04NormSqUnboundedOn (I := I) S := by
+    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) Rm04) :
+    Rm04NormSqUnboundedAt (I := I) S alpha omega Rm04 ↔ Rm04NormSqUnboundedOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) := by
   constructor
   · intro h K
     obtain ⟨t, x, h1, h2, h3⟩ := h K
-    have hmem : t ∈ (RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
+    have hmem : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
       ⟨h1, h2⟩
     rw [curvatureNormSq_eq_nablaKRm04NormSqIntrinsic (I := I) S hRm hmem x] at h3
     exact ⟨t, x, hmem, h3⟩
@@ -209,14 +198,13 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [BoundarylessManifold I M
   [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem formsSingularityAt_iff_rm04NormSqUnboundedOn
     {alpha omega : Real} {halphaomega : alpha < omega}
-    (S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)) :
-    FormsSingularityAt (I := I) S ↔ Rm04NormSqUnboundedOn (I := I) S := by
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
+    FormsSingularityAt (I := I) S halphaomega ↔ Rm04NormSqUnboundedOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) := by
   constructor
   · rintro ⟨Rm04, hRm, hunb⟩
     exact (rm04NormSqUnboundedAt_iff_rm04NormSqUnboundedOn (I := I) S hRm).mp hunb
   · intro h
-    exact ⟨S.base.rm04, rm04Realizes_metric (I := I) S,
+    exact ⟨S.rm04, rm04Realizes_metric (I := I) S,
       (rm04NormSqUnboundedAt_iff_rm04NormSqUnboundedOn (I := I) S
         (rm04Realizes_metric (I := I) S)).mpr h⟩
 
@@ -224,9 +212,8 @@ omit [NeZero (Module.finrank Real E)] [CompactSpace M] [BoundarylessManifold I M
   [I.Boundaryless] [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 private theorem rm04NormSqIntrinsic_zero_continuousOn_carrier
     {alpha omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
-    (hS : IsSolutionOn (I := I) S) :
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega)) :
     ContinuousOn (fun q : Real × M => nablaKRm04NormSqIntrinsic (I := I) S 0 q.1 q.2)
       (Set.Ico alpha omega ×ˢ (Set.univ : Set M)) := by
   classical
@@ -256,7 +243,7 @@ private theorem rm04NormSqIntrinsic_zero_continuousOn_carrier
       exact p.2
     exact hp.2
   have htmem : ∀ p : ↥W,
-      p.1.1 ∈ (RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by
+      p.1.1 ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier := by
     intro p
     have hp : p.1 ∈ Set.Ico alpha omega ×ˢ
         (trivializationAt E (TangentSpace I) y0).baseSet := by
@@ -269,34 +256,34 @@ private theorem rm04NormSqIntrinsic_zero_continuousOn_carrier
     continuous_snd.comp continuous_subtype_val
   have hgramEnt : ∀ i j : Fin (Module.finrank Real E),
       Continuous (fun p : ↥W =>
-        chartGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2 i j) := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2 i j) := by
     intro i j
     have h := chartGram_cont_of_solution (I := I) hS y0 i j
     rw [continuousOn_iff_continuous_domRestrict, ← hW] at h
     exact h
   have hGm : Continuous (fun p : ↥W =>
-      chartGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2) :=
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2) :=
     continuous_matrix fun i j => hgramEnt i j
   have hdetne : ∀ p : ↥W,
-      (chartGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2).det ≠ 0 := fun p =>
-    ne_of_gt (chartGramMatrix_det_pos (I := I) (S.base.metric p.1.1) y0 (hbmem p))
+      (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2).det ≠ 0 := fun p =>
+    ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (I := I) (S.metric p.1.1) y0 (hbmem p))
   have hGinv : Continuous (fun p : ↥W =>
-      chartInvGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2) := by
+      chartInvGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2) := by
     have hexp : (fun p : ↥W =>
-        chartInvGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2) =
+        chartInvGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2) =
         fun p : ↥W =>
-          ((chartGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2).det)⁻¹ •
-            (chartGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2).adjugate := by
+          ((DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2).det)⁻¹ •
+            (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2).adjugate := by
       funext p
       rw [chartInvGramMatrix, Matrix.inv_def, Ring.inverse_eq_inv]
     rw [hexp]
     exact (hGm.matrix_det.inv₀ hdetne).smul hGm.matrix_adjugate
   have hGinvEnt : ∀ i j : Fin (Module.finrank Real E),
       Continuous (fun p : ↥W =>
-        chartInvGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2 i j) := fun i j =>
+        chartInvGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2 i j) := fun i j =>
     hGinv.matrix_elem i j
   have hcomp : ∀ idx : Fin 4 -> Fin (Module.finrank Real E),
-      Continuous (fun p : ↥W => S.base.rm04 p.1.1 p.1.2
+      Continuous (fun p : ↥W => S.rm04 p.1.1 p.1.2
         (fun k : Fin 4 => chartBasisVecFiber (I := I) y0 (idx k) p.1.2)) := by
     intro idx
     refine hS.rm04Cont.eval_continuous (P := ↥W)
@@ -309,10 +296,10 @@ private theorem rm04NormSqIntrinsic_zero_continuousOn_carrier
       ∑ I0 : Fin 4 -> Fin (Module.finrank Real E),
         ∑ J0 : Fin 4 -> Fin (Module.finrank Real E),
           (∏ k : Fin 4,
-              chartInvGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2 (I0 k) (J0 k)) *
-            S.base.rm04 p.1.1 p.1.2
+              chartInvGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2 (I0 k) (J0 k)) *
+            S.rm04 p.1.1 p.1.2
               (fun k : Fin 4 => chartBasisVecFiber (I := I) y0 (I0 k) p.1.2) *
-            S.base.rm04 p.1.1 p.1.2
+            S.rm04 p.1.1 p.1.2
               (fun k : Fin 4 => chartBasisVecFiber (I := I) y0 (J0 k) p.1.2)) := by
     refine continuous_finsetSum _ fun I0 _ => continuous_finsetSum _ fun J0 _ => ?_
     exact ((continuous_finsetProd _ fun k _ => hGinvEnt (I0 k) (J0 k)).mul
@@ -320,21 +307,20 @@ private theorem rm04NormSqIntrinsic_zero_continuousOn_carrier
   refine hsum.congr ?_
   intro p
   have hx : p.1.2 ∈ (trivializationAt E (TangentSpace I) y0).baseSet := hbmem p
-  change _ = normSq0S (I := I) (S.base.metric p.1.1) p.1.2 4 (S.base.rm04 p.1.1 p.1.2)
-  rw [normSq0S_eq_coord (I := I) (S.base.metric p.1.1) p.1.2 4
+  change _ = normSq0S (I := I) (S.metric p.1.1) p.1.2 4 (S.rm04 p.1.1 p.1.2)
+  rw [normSq0S_eq_coord (I := I) (S.metric p.1.1) p.1.2 4
     (chartBasisFamily (I := I) y0 hx)
-    (fun i j => chartInvGramMatrix (I := I) (S.base.metric p.1.1) y0 p.1.2 i j)
-    (chartInvGram_inverse (I := I) (S.base.metric p.1.1) y0 hx)
-    (S.base.rm04 p.1.1 p.1.2)]
+    (fun i j => chartInvGramMatrix (I := I) (S.metric p.1.1) y0 p.1.2 i j)
+    (chartInvGram_inverse (I := I) (S.metric p.1.1) y0 hx)
+    (S.rm04 p.1.1 p.1.2)]
   simp only [coordInner0S, tensor0SComponent_apply, chartBasisFamily_apply]
 
 omit [NeZero (Module.finrank Real E)] [BoundarylessManifold I M] [I.Boundaryless]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem exists_bound_nablaKRm04NormSqIntrinsic_zero_on_initial_Icc
     {alpha omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
-    (hS : IsSolutionOn (I := I) S)
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
     {t0 : Real} (ht0 : t0 < omega) :
     ∃ B : Real, ∀ t : Real, ∀ x : M, alpha ≤ t -> t ≤ t0 ->
       nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ B := by
@@ -345,24 +331,26 @@ theorem exists_bound_nablaKRm04NormSqIntrinsic_zero_on_initial_Icc
   have hcont := (rm04NormSqIntrinsic_zero_continuousOn_carrier (I := I) hS).mono hsub
   have hcompact : IsCompact (Set.Icc alpha t0 ×ˢ (Set.univ : Set M)) :=
     isCompact_Icc.prod isCompact_univ
-  obtain ⟨B, hB⟩ := (hcompact.image_of_continuousOn hcont).bddAbove
-  exact ⟨B, fun t x h1 h2 => hB ⟨(t, x), ⟨⟨h1, h2⟩, trivial⟩, rfl⟩⟩
+  obtain ⟨B, hB⟩ := hcompact.exists_bound_of_continuousOn hcont
+  refine ⟨B, fun t x h1 h2 => ?_⟩
+  have h := hB (t, x) ⟨⟨h1, h2⟩, trivial⟩
+  rw [Real.norm_eq_abs] at h
+  exact (le_abs_self _).trans h
 
 theorem curvatureDoublingSpan_le_of_maximal_of_bddOn_initial
     {alpha omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {Rm04 : Real -> Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank Real E = 3)
-    (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) halphaomega S)
-    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
+    (hmax : isMaximalAtTerminalTime (I := I) S alpha omega)
+    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) Rm04)
     {t0 Q0 : Real} (hQ0 : 0 < Q0)
     (halphat0 : alpha < t0) (ht0omega : t0 < omega)
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2)
     (hearly : ∃ B : Real, ∀ t : Real, ∀ x : M, alpha ≤ t -> t ≤ t0 ->
       nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤ B) :
-    curvatureDoublingSpan (rmTowerCost (Module.finrank Real E) 0) Q0 ≤ omega - t0 := by
+    Analysis.Parabolic.cubicDoublingTime (rmTowerCost (Module.finrank Real E) 0) Q0 ≤ omega - t0 := by
   classical
   have hne : Module.finrank Real E ≠ 0 := by
     rw [hdim]
@@ -376,22 +364,20 @@ theorem curvatureDoublingSpan_le_of_maximal_of_bddOn_initial
     rw [ht1def]
     linarith
   have ht1omega : t1 < omega := lt_trans ht1t0 ht0omega
-  let S1 : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen t1 omega ht1omega) := { base := S.base }
-  have hsub1 : IsHeatPotSubsolutionOn (RealTimeInterval.closedOpen t1 omega ht1omega)
-      (flowG (I := I) S1)
+  have hsub1 : IsHeatPotSubsolutionOn (Analysis.TimeInterval.RealTimeInterval.closedOpen t1 omega ht1omega)
+      (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S)
       (fun t x => rmTowerCost (Module.finrank Real E) 0 *
-        Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S1 0 t x))
-      (nablaKRm04NormSqIntrinsic (I := I) S1 0) :=
+        Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 0 t x))
+      (nablaKRm04NormSqIntrinsic (I := I) S 0) :=
     isHeatPotSubsolutionOn_nablaKRm04NormSqIntrinsic_of_solution (I := I) hS
       halphat1 ht1omega
-  have hunbAt : Rm04NormSqUnboundedAt (I := I) S Rm04 :=
+  have hunbAt : Rm04NormSqUnboundedAt (I := I) S alpha omega Rm04 :=
     rmUnbounded_of_maximal (I := I) hdim hS hmax hRm
-  have hunb1 : Rm04NormSqUnboundedOn (I := I) S1 := by
+  have hunb1 : Rm04NormSqUnboundedOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen t1 omega ht1omega) := by
     intro K
     obtain ⟨B, hB⟩ := hearly
     obtain ⟨t, x, h1, h2, h3⟩ := hunbAt (max K B)
-    have hmem : t ∈ (RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
+    have hmem : t ∈ (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
       ⟨h1, h2⟩
     rw [curvatureNormSq_eq_nablaKRm04NormSqIntrinsic (I := I) S hRm hmem x] at h3
     have hBlt : B < nablaKRm04NormSqIntrinsic (I := I) S 0 t x :=
@@ -403,36 +389,34 @@ theorem curvatureDoublingSpan_le_of_maximal_of_bddOn_initial
     refine ⟨t, x, ⟨le_of_lt ht1lt, h2⟩, ?_⟩
     exact lt_of_le_of_lt (le_max_left K B) h3
   have ht0mem : t0 ∈ Set.Ico t1 omega := ⟨le_of_lt ht1t0, ht0omega⟩
-  have hQ1 : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S1 0 t0 x ≤ Q0 ^ 2 := hQ
-  exact curvatureDoublingSpan_le_of_rm04NormSqUnbounded (I := I) S1 hc0 hQ0 hsub1
+  have hQ1 : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2 := hQ
+  exact curvatureDoublingSpan_le_of_rm04NormSqUnbounded (I := I) S hc0 hQ0 hsub1
     hunb1 ht0mem hQ1
 
 theorem curvatureDoublingSpan_le_of_maximal_dim_three
     {alpha omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {Rm04 : Real -> Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank Real E = 3)
-    (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) halphaomega S)
-    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
+    (hmax : isMaximalAtTerminalTime (I := I) S alpha omega)
+    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) Rm04)
     {t0 Q0 : Real} (hQ0 : 0 < Q0)
     (halphat0 : alpha < t0) (ht0omega : t0 < omega)
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2) :
-    curvatureDoublingSpan (rmTowerCost (Module.finrank Real E) 0) Q0 ≤ omega - t0 :=
+    Analysis.Parabolic.cubicDoublingTime (rmTowerCost (Module.finrank Real E) 0) Q0 ≤ omega - t0 :=
   curvatureDoublingSpan_le_of_maximal_of_bddOn_initial (I := I) hdim hS hmax hRm hQ0
     halphat0 ht0omega hQ
     (exists_bound_nablaKRm04NormSqIntrinsic_zero_on_initial_Icc (I := I) hS ht0omega)
 
-theorem one_div_le_endpoint_sub_of_maximal_dim_three
+theorem one_div_le_terminal_time_sub_of_maximal_of_finrank_three
     {alpha omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
     {Rm04 : Real -> Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank Real E = 3)
-    (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) halphaomega S)
-    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega))
+    (hmax : isMaximalAtTerminalTime (I := I) S alpha omega)
+    (hRm : Rm04RealizesSolutionConnectionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closedOpen alpha omega halphaomega) Rm04)
     {t0 Q0 : Real} (hQ0 : 0 < Q0)
     (halphat0 : alpha < t0) (ht0omega : t0 < omega)
     (hQ : ∀ x : M, nablaKRm04NormSqIntrinsic (I := I) S 0 t0 x ≤ Q0 ^ 2) :
@@ -443,9 +427,9 @@ theorem one_div_le_endpoint_sub_of_maximal_dim_three
     rw [rmTowerCost_zero, hdim]
     norm_num
   rw [hc] at h
-  unfold curvatureDoublingSpan at h
+  unfold Analysis.Parabolic.cubicDoublingTime at h
   exact h
 
 end DimensionThree
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

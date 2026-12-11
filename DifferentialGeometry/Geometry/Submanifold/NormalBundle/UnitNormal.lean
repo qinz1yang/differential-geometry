@@ -1,7 +1,11 @@
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -32,13 +36,11 @@ private theorem contMDiff_metric_pairing_along
     (E₁ := TangentSpace J) (E₂ := TangentSpace J) (E₃ := fun _ : M => ℝ)
     (g.contMDiff.comp hf) hV hW
   intro s
-  exact (contMDiffAt_totalSpace.mp (hpair s)).2
+  exact (contMDiffAt_totalSpace_iff.mp (hpair s)).2
 
 variable [FiniteDimensional ℝ E] [T2Space S]
 
-/-- A smooth field transverse to a smooth immersion gives a smooth unit normal
-for the actual ambient metric. The construction projects using the induced
-metric and works in arbitrary codimension. -/
+omit [T2Space S] in
 theorem exists_contMDiff_unit_normal_of_transverse
     (g : SmoothRiemannianMetric J M) {f : S → M}
     (hf : ContMDiff I J ∞ f)
@@ -53,26 +55,26 @@ theorem exists_contMDiff_unit_normal_of_transverse
   let h : SmoothRiemannianMetric I S := g.pullback f hf hinj
   let α : ∀ s, TangentSpace I s →ₗ[ℝ] ℝ := fun s =>
     ((g.inner (f s) (V s)).comp (mfderiv I J f s)).toLinearMap
-  let X : ∀ s, TangentSpace I s := fun s => metricSharp h s (α s)
+  let X : ∀ s, TangentSpace I s := fun s => DifferentialGeometry.Geometry.Metric.metricSharp h s (α s)
   have hdf : ContMDiff I.tangent J.tangent ∞ (tangentMap I J f) :=
     hf.contMDiff_tangentMap le_rfl
   have hX : ContMDiff I I.tangent ∞
       (fun s => (⟨s, X s⟩ : TangentBundle I S)) := by
     apply metricSharp_contMDiff_total h
     intro q j
-    have hb := Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) q j
+    have hb := Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) q j
     rw [TangentBundle.trivializationAt_baseSet] at hb
     have hdfb := hdf.comp_contMDiffOn hb
     have hpair : ContMDiffOn I (J.prod 𝓘(ℝ, ℝ)) ∞
         (fun s => TotalSpace.mk' ℝ (E := fun _ : M => ℝ) (f s)
           (g.inner (f s) (V s)
-            (mfderiv I J f s (Tensor.Coordinates.chartBasisVecFiber (I := I) q j s))))
+            (mfderiv I J f s (Coordinates.Frame.chartBasisVecFiber (I := I) q j s))))
         (chartAt H q).source :=
       ContMDiffOn.clm_bundle_apply₂
         (E₁ := TangentSpace J) (E₂ := TangentSpace J) (E₃ := fun _ : M => ℝ)
         (g.contMDiff.comp hf).contMDiffOn hV.contMDiffOn hdfb
     intro s hs
-    exact (contMDiffWithinAt_totalSpace.mp (hpair s hs)).2
+    exact (contMDiffWithinAt_totalSpace_iff.mp (hpair s hs)).2
   have hdfX : ContMDiff I J.tangent ∞
       (fun s => (⟨f s, mfderiv I J f s (X s)⟩ : TangentBundle J M)) :=
     hdf.comp hX
@@ -88,8 +90,8 @@ theorem exists_contMDiff_unit_normal_of_transverse
     dsimp only [N]
     rw [map_sub, sub_apply]
     change g.inner (f s) (V s) (mfderiv I J f s v) -
-      h.inner s (metricSharp h s (α s)) v = 0
-    rw [inner_metricSharp]
+      h.inner s (DifferentialGeometry.Geometry.Metric.metricSharp h s (α s)) v = 0
+    rw [DifferentialGeometry.Geometry.Metric.inner_metricSharp]
     exact sub_self _
   have hNne (s : S) : N s ≠ 0 := by
     intro hz

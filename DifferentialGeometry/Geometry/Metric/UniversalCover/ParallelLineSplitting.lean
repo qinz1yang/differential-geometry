@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelSubbundle
-import DifferentialGeometry.Geometry.Connection.GlobalParallelLineSplitting
+module
+
+public import DifferentialGeometry.Geometry.Connection.GlobalParallelLineSplitting
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelSubbundle
+
+@[expose] public section
 
 open Bundle
 open scoped Manifold ContDiff Topology
@@ -11,7 +15,7 @@ universe uH uM
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 structure GlobalSurfaceProductSplitting
     {H : Type uH} [TopologicalSpace H]
@@ -19,9 +23,9 @@ structure GlobalSurfaceProductSplitting
       (DifferentialGeometry.Topology.Morse.MorseModel 3) H}
     [I.Boundaryless]
     {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+    [IsManifold I ∞ M]
+    [LocallyPathConnectedSpace M]
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
     [Inhabited M]
     (g : SmoothRiemannianMetric I M) where
   N : Type uM
@@ -84,13 +88,13 @@ def HasGlobalSurfaceProductSplitting
       (DifferentialGeometry.Topology.Morse.MorseModel 3) H}
     [I.Boundaryless]
     {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
+    [IsManifold I ∞ M]
+    [Nonempty M]
     (g : SmoothRiemannianMetric I M) : Prop :=
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
     manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   Nonempty (GlobalSurfaceProductSplitting (I := I) (M := M) g)
@@ -115,21 +119,17 @@ theorem exists_global_product_diffeomorph_of_parallel_line
       I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M :=
     ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
     manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
     ∃ (N : Type uM) (_ : TopologicalSpace N)
-      (hcs : ChartedSpace
+      (_ : ChartedSpace
         (DifferentialGeometry.Topology.Morse.MorseModel m) N),
-      let _ := hcs
-      ∃ hmanifold : IsManifold
+      ∃ _ : IsManifold
           (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m))
           (↑(⊤ : ℕ∞) : WithTop ℕ∞) N,
-        let _ := hmanifold
-        ∃ ht2 : T2Space N,
-          let _ := ht2
-          ∃ hσ : SigmaCompactSpace N,
-            let _ := hσ
+        ∃ _ : T2Space N,
+          ∃ _ : SigmaCompactSpace N,
             ∃ h : SmoothRiemannianMetric
                 (𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel m)) N,
               And (ConnectedSpace N)
@@ -214,7 +214,7 @@ theorem hasGlobalSurfaceProductSplitting_of_parallel_line
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M :=
     ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
     manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   have hS' := liftTangentSubbundle_isParallel_of_rank_eq_one
@@ -245,4 +245,4 @@ theorem hasGlobalSurfaceProductSplitting_of_parallel_line
     isometry := hmetric
   }⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

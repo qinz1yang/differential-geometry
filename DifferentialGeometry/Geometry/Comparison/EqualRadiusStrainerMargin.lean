@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 noncomputable def equalRadiusStrainerMargin (r α : ℝ) : ℝ :=
   min (2 * r * (1 - Real.cos (α / 2)))
@@ -29,11 +33,11 @@ theorem equalRadiusStrainerMargin_pos {r α : ℝ}
 
 theorem comparisonAngle_eq_two_arcsin_of_equal_legs {r c : ℝ}
     (hr : 0 < r) (hc : 0 ≤ c) (hcr : c ≤ 2 * r) :
-    comparisonAngle r r c = 2 * Real.arcsin (c / (2 * r)) := by
+    Toponogov.comparisonAngle r r c = 2 * Real.arcsin (c / (2 * r)) := by
   have hnonneg : 0 ≤ c / (2 * r) := div_nonneg hc (by positivity)
   have hdiv : c / (2 * r) ∈ Icc (-1 : ℝ) 1 :=
     ⟨by linarith, (div_le_one₀ (by positivity)).mpr hcr⟩
-  unfold comparisonAngle
+  unfold Toponogov.comparisonAngle
   apply Real.arccos_eq_of_eq_cos (by linarith [Real.arcsin_nonneg.mpr hnonneg])
     (by linarith [Real.arcsin_le_pi_div_two (c / (2 * r))])
   rw [Real.cos_two_mul', Real.cos_sq', Real.sin_arcsin hdiv.1 hdiv.2]
@@ -44,7 +48,7 @@ theorem opposite_angle_of_equal_radius_chord_error {r α c D : ℝ}
     (hr : 0 < r) (hα : 0 < α) (hαone : α ≤ 1)
     (hc : 0 ≤ c) (hcr : c ≤ 2 * r)
     (hD : D < equalRadiusStrainerMargin r α) (herror : |c - 2 * r| ≤ D) :
-    0 < c ∧ Real.pi - α < comparisonAngle r r c := by
+    0 < c ∧ Real.pi - α < Toponogov.comparisonAngle r r c := by
   have hpi := Real.one_le_pi_div_two
   have hD' := hD.trans_le (min_le_left (2 * r * (1 - Real.cos (α / 2)))
     (Real.sqrt 2 * r - 2 * r * Real.sin (Real.pi / 4 - α / 2)))
@@ -74,7 +78,7 @@ theorem cross_angle_of_equal_radius_chord_error {r α c D : ℝ}
     (hc : 0 ≤ c) (hcr : c ≤ 2 * r)
     (hD : D < equalRadiusStrainerMargin r α)
     (herror : |c - Real.sqrt 2 * r| ≤ D) :
-    0 < c ∧ Real.pi / 2 - α < comparisonAngle r r c := by
+    0 < c ∧ Real.pi / 2 - α < Toponogov.comparisonAngle r r c := by
   have hpi := Real.one_le_pi_div_two
   have hD' := hD.trans_le (min_le_right (2 * r * (1 - Real.cos (α / 2)))
     (Real.sqrt 2 * r - 2 * r * Real.sin (Real.pi / 4 - α / 2)))
@@ -97,4 +101,4 @@ theorem cross_angle_of_equal_radius_chord_error {r α c D : ℝ}
       ⟨by linarith, by linarith⟩) hdiv).mpr hs
   linarith
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

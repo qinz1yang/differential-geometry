@@ -1,14 +1,16 @@
-import DifferentialGeometry.Analysis.Complex.RadialVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
-import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Complex
-import DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedDerivativePairing
-import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Complex.RadialVariation
+public import DifferentialGeometry.Analysis.Integration.Integral.WeightedDerivativePairing
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+public import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
+
+public section
 
 noncomputable section
 
@@ -69,7 +71,7 @@ private theorem integral_diskMapPartial_pair_eq_pullback
     change fderiv ℝ f (e x) (e (EuclideanSpace.single k 1)) = _
     congr 1
     exact Complex.orthonormalBasisOneI.repr_symm_single k
-  rw [← DifferentialGeometry.Analysis.Sobolev.Euclidean.restrict_ball_eq_restrict_closedBall_complex R, integral_congr_ae hpair]
+  rw [← DifferentialGeometry.Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex R, integral_congr_ae hpair]
   change _ = ∫ x in Metric.ball (0 : V) R, weight (e x) * A (f (e x))
     (fderiv ℝ (fun y => f (e y)) x (EuclideanSpace.single i 1))
     (fderiv ℝ (fun y => f (e y)) x (EuclideanSpace.single j 1))
@@ -98,7 +100,7 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_pullback
     {ψ : ℝ → ℝ} {C : ℝ≥0} (hψ : LipschitzWith C ψ) :
     radialDiskEnergyFirstVariation g u ψ =
       ∑ i : Fin 2, ∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
-        radialDiskStressCoefficient ψ (Complex.orthonormalBasisOneI.repr.symm x) i j *
+        Analysis.Complex.radialDiskStressCoefficient ψ (Complex.orthonormalBasisOneI.repr.symm x) i j *
           pullbackMetricCoefficients g r (Φ (diskExtension u
             (Complex.orthonormalBasisOneI.repr.symm x)))
             (fderiv ℝ (fun y => Φ (diskExtension u
@@ -110,7 +112,7 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_pullback
     (diskMapPartial U z (Complex.orthonormalBasisOneI i))
     (diskMapPartial U z (Complex.orthonormalBasisOneI j))
   have hP (i j : Fin 2) : IntegrableOn (P i j) (Metric.closedBall (0 : ℂ) 1) := by
-    rw [IntegrableOn, ← DifferentialGeometry.Analysis.Sobolev.Euclidean.restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)]
+    rw [IntegrableOn, ← DifferentialGeometry.Analysis.Integration.Measure.restrict_ball_eq_restrict_closedBall_complex (1 : ℝ)]
     apply (hpair i j).congr
     filter_upwards [hdiff] with z hz
     exact pullbackMetricCoefficients_comp_fderiv_of_leftInverse g
@@ -118,15 +120,15 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_pullback
       ((hr.contMDiffAt (hN.mem_nhds (hΦN (mem_range_self (U z))))).mdifferentiableAt
         one_ne_zero) hleft hz _ _
   have hint (i j : Fin 2) : IntegrableOn
-      (fun z => radialDiskStressCoefficient ψ z i j * P i j z)
+      (fun z => Analysis.Complex.radialDiskStressCoefficient ψ z i j * P i j z)
       (Metric.closedBall (0 : ℂ) 1) :=
-    (hP i j).bdd_mul (measurable_radialDiskStressCoefficient ψ i j).aestronglyMeasurable
-      (Eventually.of_forall fun z => norm_radialDiskStressCoefficient_le hψ z i j)
+    (hP i j).bdd_mul (Analysis.Complex.measurable_radialDiskStressCoefficient ψ i j).aestronglyMeasurable
+      (Eventually.of_forall fun z => Analysis.Complex.norm_radialDiskStressCoefficient_le hψ z i j)
   have heq (z : ℂ) : deriv ψ (Complex.arg z / (2 * Real.pi)) *
       (diskMapDirectionalEnergyDensity g U (fun z => radialDirection z) z -
         diskMapDirectionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2 =
-      ∑ i : Fin 2, ∑ j : Fin 2, radialDiskStressCoefficient ψ z i j * P i j z :=
-    radial_quadratic_variation_eq_sum ψ z
+      ∑ i : Fin 2, ∑ j : Fin 2, Analysis.Complex.radialDiskStressCoefficient ψ z i j * P i j z :=
+    Analysis.Complex.radial_quadratic_variation_eq_sum ψ z
       ((g.inner (U z)).bilinearComp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))
   unfold radialDiskEnergyFirstVariation
@@ -141,7 +143,7 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_pullback
   apply Finset.sum_congr rfl
   intro j hj
   exact integral_diskMapPartial_pair_eq_pullback g hΦ hN hr hΦN hleft hdiff
-    (fun z => radialDiskStressCoefficient ψ z i j) i j
+    (fun z => Analysis.Complex.radialDiskStressCoefficient ψ z i j) i j
 
 end DifferentialGeometry.Geometry
 
@@ -173,7 +175,7 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_pullback_of_lipschitz
     {ψ : ℝ → ℝ} {C : ℝ≥0} (hψ : LipschitzWith C ψ) :
     radialDiskEnergyFirstVariation g u ψ =
       ∑ i : Fin 2, ∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
-        radialDiskStressCoefficient ψ (Complex.orthonormalBasisOneI.repr.symm x) i j *
+        Analysis.Complex.radialDiskStressCoefficient ψ (Complex.orthonormalBasisOneI.repr.symm x) i j *
           pullbackMetricCoefficients g r (Φ (diskExtension u
             (Complex.orthonormalBasisOneI.repr.symm x)))
             (fderiv ℝ (fun y => Φ (diskExtension u
@@ -219,7 +221,7 @@ end
 noncomputable section
 
 open Manifold MeasureTheory Set Filter
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis.Sobolev.Euclidean
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -249,7 +251,7 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_weak_pullback
     {ψ : ℝ → ℝ} {C : ℝ≥0} (hψ : LipschitzWith C ψ) :
     radialDiskEnergyFirstVariation g q ψ =
       ∑ i : Fin 2, ∑ j : Fin 2, ∫ x in Metric.ball (0 : V) 1,
-        radialDiskStressCoefficient ψ (Complex.orthonormalBasisOneI.repr.symm x) i j *
+        Analysis.Complex.radialDiskStressCoefficient ψ (Complex.orthonormalBasisOneI.repr.symm x) i j *
           pullbackMetricCoefficients g r (w x)
             (WithLp.toLp 2 (fun k => (hw k).weakGrad x i))
             (WithLp.toLp 2 (fun k => (hw k).weakGrad x j)) := by
@@ -307,7 +309,8 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_weak_pullback
     have hd : DifferentiableAt ℝ v x :=
       (hvc.contDiffAt (Metric.isOpen_ball.mem_nhds hxB)).differentiableAt one_ne_zero
     let L : F →L[ℝ] ℝ := PiLp.proj 2 (fun _ : ι => ℝ) i
-    have hh := L.hasFDerivAt.comp x hd.hasFDerivAt
+    have hh : HasFDerivAt (L ∘ v) (L.comp (fderiv ℝ v x)) x :=
+      L.hasFDerivAt.comp x hd.hasFDerivAt
     change (hv i).weakGrad x j = (fderiv ℝ v x (EuclideanSpace.single j 1)) i
     rw [hx i]
     change fderiv ℝ (L ∘ v) x (EuclideanSpace.single j 1) = _
@@ -341,9 +344,10 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_weak_pullback
     have heq : f =ᶠ[𝓝 z] v ∘ e := by
       filter_upwards [Metric.isOpen_ball.mem_nhds hzB] with y hy
       exact hf hy
-    have hdv : DifferentiableAt ℝ v (e z) :=
-      (hvc.contDiffAt (Metric.isOpen_ball.mem_nhds (heBall hzB))).differentiableAt one_ne_zero
-    rw [heq.fderiv_eq, fderiv_comp z hdv e.differentiableAt, e.hasFDerivAt.fderiv]
+    rw [heq.fderiv_eq]
+    change fderiv ℝ (v ∘ e.toContinuousLinearEquiv) z
+      (Complex.orthonormalBasisOneI j) = _
+    rw [e.toContinuousLinearEquiv.comp_right_fderiv]
     change fderiv ℝ v (e z) (e (Complex.orthonormalBasisOneI j)) = _
     rw [Complex.orthonormalBasisOneI.repr_self, hz j]
   have hpair (i j : Fin 2) : IntegrableOn (fun z =>
@@ -366,7 +370,7 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_weak_pullback
     filter_upwards [Metric.isOpen_ball.mem_nhds hxB] with y hy
     exact hfe hy
   have hvals : f (e.symm x) = w x := (hfe hxB).trans hvwx
-  change radialDiskStressCoefficient ψ (e.symm x) i j *
+  change Analysis.Complex.radialDiskStressCoefficient ψ (e.symm x) i j *
       A (f (e.symm x))
         (fderiv ℝ (fun y => f (e.symm y)) x (EuclideanSpace.single i 1))
         (fderiv ℝ (fun y => f (e.symm y)) x (EuclideanSpace.single j 1)) = _

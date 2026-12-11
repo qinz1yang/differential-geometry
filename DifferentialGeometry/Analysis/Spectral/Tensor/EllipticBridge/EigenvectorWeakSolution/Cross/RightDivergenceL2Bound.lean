@@ -1,6 +1,40 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedCoefficientL2Bound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightDivergence
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightDivergence
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Order.MinMax
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 
 noncomputable section
@@ -9,19 +43,15 @@ open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross
 
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+open DifferentialGeometry.Geometry.Coordinates
+
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -37,7 +67,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 section PerSummandBound
-
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma eLpNorm_indicatorPou_mul_le
@@ -75,7 +104,7 @@ private lemma eLpNorm_indicatorPou_mul_le
   have hc_meas : AEStronglyMeasurable
       (Set.indicator (chartPouKernel (I := I) (M := M) α) c) μw :=
     (aestronglyMeasurable_indicator_mul (I := I) (M := M) α hc).mono_ac
-      (chartPulledWeightedMeasure_restrict_absolutelyContinuous (I := I) (M := M) g α)
+      (EnergyBound.chartPulledWeightedMeasure_restrict_absolutelyContinuous (I := I) (M := M) g α)
   have hci_bd : ∀ y : EuclN,
       ‖Set.indicator (chartPouKernel (I := I) (M := M) α) c y‖ ≤ C := by
     intro y
@@ -104,7 +133,7 @@ private lemma eLpNorm_indicatorPou_mul_le
       eLpNorm (fun y => (C : ℝ) • w y) 2 μw
         = ENNReal.ofReal C * eLpNorm w 2 μw := by
     have h := eLpNorm_const_smul (μ := μw) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
+    rw [Real.eNorm_of_nonneg hC_nn] at h
     change eLpNorm (fun y => (C : ℝ) • w y) 2 μw =
       ENNReal.ofReal C * eLpNorm w 2 μw at h
     exact h
@@ -114,7 +143,6 @@ private lemma eLpNorm_indicatorPou_mul_le
         2 μw
         ≤ eLpNorm (fun y => (C : ℝ) • w y) 2 μw := h_mono
     _ = ENNReal.ofReal C * eLpNorm w 2 μw := h_smul
-
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma eLpNorm_indicatorPou_mul_le_uniform
@@ -152,7 +180,7 @@ private lemma eLpNorm_indicatorPou_mul_le_uniform
   have hc_meas : AEStronglyMeasurable
       (Set.indicator (chartPouKernel (I := I) (M := M) α) c) μw :=
     (aestronglyMeasurable_indicator_mul (I := I) (M := M) α hc).mono_ac
-      (chartPulledWeightedMeasure_restrict_absolutelyContinuous (I := I) (M := M) g α)
+      (EnergyBound.chartPulledWeightedMeasure_restrict_absolutelyContinuous (I := I) (M := M) g α)
   have hci_bd : ∀ y : EuclN,
       ‖Set.indicator (chartPouKernel (I := I) (M := M) α) c y‖ ≤ C := by
     intro y
@@ -181,7 +209,7 @@ private lemma eLpNorm_indicatorPou_mul_le_uniform
       eLpNorm (fun y => (C : ℝ) • w y) 2 μw
         = ENNReal.ofReal C * eLpNorm w 2 μw := by
     have h := eLpNorm_const_smul (μ := μw) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
+    rw [Real.eNorm_of_nonneg hC_nn] at h
     change eLpNorm (fun y => (C : ℝ) • w y) 2 μw =
       ENNReal.ofReal C * eLpNorm w 2 μw at h
     exact h
@@ -194,46 +222,26 @@ private lemma eLpNorm_indicatorPou_mul_le_uniform
 
 end PerSummandBound
 
-section UniformConstant
-
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma exists_uniform_eLpNorm_bound
-    {ι : Type*} [Finite ι]
-    {μ : Measure EuclN} {f : ι → EuclN → ℝ} {a : ι → ℝ≥0∞}
-    (h : ∀ j : ι, ∃ C : ℝ, 0 ≤ C ∧ eLpNorm (f j) 2 μ ≤ ENNReal.ofReal C * a j) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ j : ι, eLpNorm (f j) 2 μ ≤ ENNReal.ofReal C * a j := by
-  classical
-  let : Fintype ι := Fintype.ofFinite ι
-  choose Cf hCf_nn hCf using h
-  refine ⟨∑ j : ι, Cf j, Finset.sum_nonneg (fun j _ => hCf_nn j), fun j => ?_⟩
-  refine (hCf j).trans (mul_le_mul_left ?_ (a j))
-  exact ENNReal.ofReal_le_ofReal
-    (Finset.single_le_sum (fun k _ => hCf_nn k) (Finset.mem_univ j))
-
-end UniformConstant
-
 section MainBound
 
 omit [CompleteSpace E] in
 theorem eLpNorm_crossRightGradCoeffDivLimit_le_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
+    (α : M) (P₀ : Tensor.Components.TensorCompIdx (E := E) r s) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
+      ∀ i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (crossRightGradCoeffDivLimit (I := I) (M := M)
             g r s i α P₀) 2
             ((chartPulledWeightedMeasure (I := I) g α).restrict
               (chartTargetEuclid (I := I) (M := M) α))
           ≤ ENNReal.ofReal C *
-            ((∑ P : TensorCompIdx (E := E) r s,
+            ((∑ P : Tensor.Components.TensorCompIdx (E := E) r s,
                 eLpNorm ((crossRightLimitComponent (I := I) (M := M)
                     g r s i α P :
                     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2
                   ((chartPulledWeightedMeasure (I := I) g α).restrict
                     (chartTargetEuclid (I := I) (M := M) α)))
-              + (∑ P : TensorCompIdx (E := E) r s,
+              + (∑ P : Tensor.Components.TensorCompIdx (E := E) r s,
                   ∑ l : Fin (Module.finrank ℝ E),
                     eLpNorm ((cutoffPartialLpLimit (I := I) (M := M)
                         g r s i α P l :
@@ -243,8 +251,8 @@ theorem eLpNorm_crossRightGradCoeffDivLimit_le_uniform
                         (chartTargetEuclid (I := I) (M := M) α)))) := by
   classical
   set ι : Type _ :=
-    Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s ×
-      TensorCompIdx (E := E) r s with hι_def
+    Fin (Module.finrank ℝ E) × Tensor.Components.TensorCompIdx (E := E) r s ×
+      Tensor.Components.TensorCompIdx (E := E) r s with hι_def
   choose CcompF hCcompF_nn hCcompF using
     (fun j : ι => eLpNorm_indicatorPou_mul_le_uniform (I := I) (M := M) g α
       (euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
@@ -260,18 +268,18 @@ theorem eLpNorm_crossRightGradCoeffDivLimit_le_uniform
   set μw : Measure EuclN :=
     (chartPulledWeightedMeasure (I := I) g α).restrict
       (chartTargetEuclid (I := I) (M := M) α) with hμw_def
-  set Acomp : TensorCompIdx (E := E) r s → EuclN → ℝ :=
+  set Acomp : Tensor.Components.TensorCompIdx (E := E) r s → EuclN → ℝ :=
     fun P => ((crossRightLimitComponent (I := I) (M := M)
       g r s i α P :
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) with hAcomp_def
-  set Apart : TensorCompIdx (E := E) r s → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
+  set Apart : Tensor.Components.TensorCompIdx (E := E) r s → Fin (Module.finrank ℝ E) → EuclN → ℝ :=
     fun P l => ((cutoffPartialLpLimit (I := I) (M := M)
       g r s i α P l :
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) with hApart_def
   set Sumcomp : ℝ≥0∞ :=
-    ∑ P : TensorCompIdx (E := E) r s, eLpNorm (Acomp P) 2 μw with hSumcomp_def
+    ∑ P : Tensor.Components.TensorCompIdx (E := E) r s, eLpNorm (Acomp P) 2 μw with hSumcomp_def
   set Sumpart : ℝ≥0∞ :=
-    ∑ P : TensorCompIdx (E := E) r s,
+    ∑ P : Tensor.Components.TensorCompIdx (E := E) r s,
       ∑ l : Fin (Module.finrank ℝ E), eLpNorm (Apart P l) 2 μw with hSumpart_def
   set summandComp : ι → EuclN → ℝ :=
     fun j y => Set.indicator (chartPouKernel (I := I) (M := M) α)
@@ -306,8 +314,8 @@ theorem eLpNorm_crossRightGradCoeffDivLimit_le_uniform
     exact Finset.single_le_sum (fun k _ => hCpartF_nn k) (Finset.mem_univ j)
   have h_funcA :
       (fun y => ∑ l : Fin (Module.finrank ℝ E),
-          ∑ P : TensorCompIdx (E := E) r s,
-            ∑ Q : TensorCompIdx (E := E) r s,
+          ∑ P : Tensor.Components.TensorCompIdx (E := E) r s,
+            ∑ Q : Tensor.Components.TensorCompIdx (E := E) r s,
               Set.indicator (chartPouKernel (I := I) (M := M) α)
                   (euclidPartial (E := E) l
                     (crossRightDivFactor (I := I) (M := M)
@@ -320,21 +328,21 @@ theorem eLpNorm_crossRightGradCoeffDivLimit_le_uniform
     rw [Finset.sum_apply]
     rw [show (Finset.univ : Finset ι) =
         (Finset.univ : Finset (Fin (Module.finrank ℝ E))) ×ˢ
-          (Finset.univ : Finset (TensorCompIdx (E := E) r s ×
-            TensorCompIdx (E := E) r s)) from
+          (Finset.univ : Finset (Tensor.Components.TensorCompIdx (E := E) r s ×
+            Tensor.Components.TensorCompIdx (E := E) r s)) from
       (Finset.univ_product_univ).symm]
     rw [Finset.sum_product]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [show (Finset.univ : Finset (TensorCompIdx (E := E) r s ×
-          TensorCompIdx (E := E) r s)) =
-        (Finset.univ : Finset (TensorCompIdx (E := E) r s)) ×ˢ
-          (Finset.univ : Finset (TensorCompIdx (E := E) r s)) from
+    rw [show (Finset.univ : Finset (Tensor.Components.TensorCompIdx (E := E) r s ×
+          Tensor.Components.TensorCompIdx (E := E) r s)) =
+        (Finset.univ : Finset (Tensor.Components.TensorCompIdx (E := E) r s)) ×ˢ
+          (Finset.univ : Finset (Tensor.Components.TensorCompIdx (E := E) r s)) from
       (Finset.univ_product_univ).symm]
     rw [Finset.sum_product]
   have h_funcB :
       (fun y => ∑ l : Fin (Module.finrank ℝ E),
-          ∑ P : TensorCompIdx (E := E) r s,
-            ∑ Q : TensorCompIdx (E := E) r s,
+          ∑ P : Tensor.Components.TensorCompIdx (E := E) r s,
+            ∑ Q : Tensor.Components.TensorCompIdx (E := E) r s,
               Set.indicator (chartPouKernel (I := I) (M := M) α)
                   (crossRightDivFactor (I := I) (M := M)
                     g r s α P₀ l P Q) y *
@@ -346,15 +354,15 @@ theorem eLpNorm_crossRightGradCoeffDivLimit_le_uniform
     rw [Finset.sum_apply]
     rw [show (Finset.univ : Finset ι) =
         (Finset.univ : Finset (Fin (Module.finrank ℝ E))) ×ˢ
-          (Finset.univ : Finset (TensorCompIdx (E := E) r s ×
-            TensorCompIdx (E := E) r s)) from
+          (Finset.univ : Finset (Tensor.Components.TensorCompIdx (E := E) r s ×
+            Tensor.Components.TensorCompIdx (E := E) r s)) from
       (Finset.univ_product_univ).symm]
     rw [Finset.sum_product]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [show (Finset.univ : Finset (TensorCompIdx (E := E) r s ×
-          TensorCompIdx (E := E) r s)) =
-        (Finset.univ : Finset (TensorCompIdx (E := E) r s)) ×ˢ
-          (Finset.univ : Finset (TensorCompIdx (E := E) r s)) from
+    rw [show (Finset.univ : Finset (Tensor.Components.TensorCompIdx (E := E) r s ×
+          Tensor.Components.TensorCompIdx (E := E) r s)) =
+        (Finset.univ : Finset (Tensor.Components.TensorCompIdx (E := E) r s)) ×ˢ
+          (Finset.univ : Finset (Tensor.Components.TensorCompIdx (E := E) r s)) from
       (Finset.univ_product_univ).symm]
     rw [Finset.sum_product]
   have h_triangle :
@@ -434,9 +442,9 @@ theorem eLpNorm_crossRightGradCoeffDivLimit_le_uniform
 
 end MainBound
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross
 
 end

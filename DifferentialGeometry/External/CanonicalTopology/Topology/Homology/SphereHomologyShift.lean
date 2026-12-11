@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SpherePuncture
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractibleCoverOne
+
+@[expose] public section
 
 /-! # Dimension shift for the original singular homology of a sphere -/
 

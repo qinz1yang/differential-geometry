@@ -1,16 +1,19 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+module
+
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeCommutation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.WeakDerivative
+
+@[expose] public section
 
 section
 
 open MeasureTheory
 
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+namespace DifferentialGeometry.Analysis.Complex
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
@@ -52,7 +55,7 @@ theorem integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann
       integral_sub (hint 1 0) (hint 0 1)
     _ = 0 := sub_eq_zero.mpr hcomm
 
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
+end DifferentialGeometry.Analysis.Complex
 
 end
 
@@ -108,11 +111,11 @@ private theorem contDiffAt_of_lipschitz_of_ae_cauchy_riemann
         volume
     (Metric.ball_subset_closedBall.trans hRΩ)) hCR
   have hweakU (φ : V → ℝ) (hφ : DeGiorgi.IsSmoothTestOn (Metric.ball x R) φ)
-    := integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann (by
+    := Analysis.Complex.integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann (by
     norm_num) wu wv
     (hCRball.mono fun _ h => h.1) (hCRball.mono fun _ h => h.2) hφ
   have hweakV (φ : V → ℝ) (hφ : DeGiorgi.IsSmoothTestOn (Metric.ball x R) φ)
-    := integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann (by
+    := Analysis.Complex.integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann (by
     norm_num) wv (wu.smul (-1))
     (hCRball.mono fun y h => by
       change fderiv ℝ v y (EuclideanSpace.single 0 1) =
@@ -127,13 +130,11 @@ private theorem contDiffAt_of_lipschitz_of_ae_cauchy_riemann
   have hsmall : closure (Metric.ball x (R / 2)) ⊆ Metric.ball x R := by
     rw [closure_ball x (by positivity : R / 2 ≠ 0)]
     exact Metric.closedBall_subset_ball (by linarith)
-  obtain ⟨u', hu', huu'⟩ := exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-    Metric.isOpen_ball Metric.isOpen_ball
-    (by rw [closure_ball x (by positivity : R / 2 ≠ 0)]; exact isCompact_closedBall _ _)
+  obtain ⟨u', hu', huu'⟩ := Elliptic.Euclidean.Regularity.exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
+    Metric.isOpen_ball
     hsmall wu hweakU
-  obtain ⟨v', hv', hvv'⟩ := exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
-    Metric.isOpen_ball Metric.isOpen_ball
-    (by rw [closure_ball x (by positivity : R / 2 ≠ 0)]; exact isCompact_closedBall _ _)
+  obtain ⟨v', hv', hvv'⟩ := Elliptic.Euclidean.Regularity.exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
+    Metric.isOpen_ball
     hsmall wv hweakV
   have heu : EqOn u u' (Metric.ball x (R / 2)) :=
     Measure.eqOn_open_of_ae_eq huu' Metric.isOpen_ball

@@ -1,13 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Hadamard.NormalizedFactor
-import DifferentialGeometry.Topology.Manifold.AffineCharts
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
-import DifferentialGeometry.Geometry.Metric.FiniteChartBounds
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import Mathlib.Analysis.Normed.Operator.Banach
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Analysis.Calculus.Hadamard.NormalizedFactor
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+public import DifferentialGeometry.Geometry.Metric.FiniteChartBounds
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
+public import DifferentialGeometry.Topology.Manifold.AffineCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +16,7 @@ noncomputable section
 open Set Filter Manifold DifferentialGeometry
 open scoped Topology ContDiff Manifold
 
-namespace DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+namespace DifferentialGeometry.Geometry.Metric.Conformal
 
 open DifferentialGeometry.Topology
 
@@ -23,7 +24,6 @@ variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- The actual affine chart with its target restricted to an open submanifold. -/
 def liftedAffineChart (c : OpenPartialHomeomorph V M) (U : TopologicalSpace.Opens M)
     (hU : Nonempty U) (a : V) (L : V ≃L[ℝ] V) : OpenPartialHomeomorph V U :=
   (affineChart c a L).trans (U.openPartialHomeomorphSubtypeCoe hU).symm
@@ -50,10 +50,6 @@ theorem liftedAffineChart_mfderiv (c : OpenPartialHomeomorph V M)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- Exact coefficients of the completed metric in the actual rescaled chart.
-The radius is the value of the same defining function at the chart center.
-The factorization hypothesis is the scalar identity supplied by Hadamard's
-lemma; neither a coefficient estimate nor a pullback identity is assumed. -/
 theorem completedMetric_rescaled_chart_coefficient
     (c : OpenPartialHomeomorph V M) (U : TopologicalSpace.Opens M) (hU : Nonempty U)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -104,15 +100,15 @@ theorem completedMetric_rescaled_chart_coefficient
   have hr' : r ≠ 0 := hr
   field_simp [hr', hq]
 
-end DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+end DifferentialGeometry.Geometry.Metric.Conformal
 
-namespace DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+namespace DifferentialGeometry.Geometry.Metric.Conformal
 
-open Bundle Manifold Set Filter
+open _root_.Bundle _root_.Manifold Set Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Analysis.Calculus.Hadamard DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
-open scoped _root_.Topology Manifold ContDiff
+open DifferentialGeometry.Analysis.Calculus.Hadamard
+open scoped _root_.Topology _root_.Manifold ContDiff
 
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -172,8 +168,8 @@ private theorem finite_buffered_charts {K : Set M} (hK : IsCompact K)
       (contMDiffOn_chart_symm (I := 𝓘(ℝ, E)) (x := (i : M)))
       (contMDiffOn_chart (I := 𝓘(ℝ, E)) (x := (i : M))) (0 : E) e
     refine ⟨hs.1, hs.2, isCompact_closedBall _ _, isCompact_closedBall _ _, ?_, ?_, ?_⟩
-    · exact Metric.closedBall_subset_closedBall (by linarith [hr i])
-    · exact (Metric.closedBall_subset_closedBall (by linarith [hr i])).trans (hrs i)
+    · exact _root_.Metric.closedBall_subset_closedBall (by linarith [hr i])
+    · exact (_root_.Metric.closedBall_subset_closedBall (by linarith [hr i])).trans (hrs i)
     · intro a ha z hz
       have hzε : ‖z‖ ≤ ε := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
       have ha' : dist a ((c i).symm i) ≤ r i := ha
@@ -228,7 +224,7 @@ private theorem bound_normalized_coeff
   have hΩ : IsOpen Ω :=
     (hs.preimage hA.continuous).inter (isClosed_singleton.isOpen_compl.preimage hR.continuous)
   have hF : ContDiffOn ℝ ∞ (fun p => dilation ^ 2 / (R p) ^ 2 * G (A p)) Ω :=
-    (contDiffOn_const.div (hR.pow 2).contDiffOn (fun _ hp => pow_ne_zero 2 hp.2)).mul
+    (contDiffOn_const.div (hR.pow 2).contDiffOn (fun _ hp => by exact pow_ne_zero 2 hp.2)).mul
       (hG.comp hA.contDiffOn (fun _ hp => hp.1))
   have hsub : K ×ˢ Z ⊆ Ω := by
     rintro ⟨p, z⟩ ⟨hp, hz⟩
@@ -243,7 +239,6 @@ private theorem bound_normalized_coeff
       using (show (p, z) ∈ K ×ˢ Z from ⟨hp, hz⟩)
   simpa only [L, ContinuousLinearMap.inr_apply, Prod.mk_add_mk, add_zero, zero_add]
     using hb (p, (0 : V)) L z hm
-
 
 private theorem cube_subset_ball_three :
     plateauClosedCube ⊆ Metric.ball (0 : plateauCoordinateSpace) 3 := by
@@ -262,11 +257,23 @@ private theorem cube_subset_ball_three :
   change dist y 0 < 3
   exact lt_of_le_of_lt hb (by norm_num)
 
-/-- The actual conformal completion on a relatively compact positive domain
-has uniformly elliptic smooth coordinate coefficients of every order. All
-charts are constructed from finitely many buffered ambient charts. No
-regular-level or nonvanishing-gradient assumption on the defining function
-is needed. -/
+private theorem rescaled_coefficient_scale_bounds (dilation q : ℝ)
+    (hq : (1 / 2 : ℝ) < q ∧ q < 3 / 2) :
+    dilation ^ 2 / 3 ≤ dilation ^ 2 / q ^ 2 ∧
+      dilation ^ 2 / q ^ 2 ≤ 4 * dilation ^ 2 := by
+  have hqpos : 0 < q := lt_trans (by norm_num) hq.1
+  have hq2 : (1 / 4 : ℝ) ≤ q ^ 2 ∧ q ^ 2 ≤ 3 := by
+    have hlo := mul_self_le_mul_self (by norm_num : (0 : ℝ) ≤ 1 / 2) hq.1.le
+    have hhi := mul_self_le_mul_self hqpos.le hq.2.le
+    constructor
+    · nlinarith only [hlo]
+    · nlinarith only [hhi]
+  constructor
+  · apply (le_div_iff₀ (sq_pos_of_pos hqpos)).2
+    nlinarith only [mul_le_mul_of_nonneg_left hq2.2 (sq_nonneg dilation)]
+  · apply (div_le_iff₀ (sq_pos_of_pos hqpos)).2
+    nlinarith only [mul_le_mul_of_nonneg_left hq2.1 (sq_nonneg dilation)]
+
 theorem homogeneouslyRegularMetric_positive_domain
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : M → ℝ}
     (hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ)
@@ -328,16 +335,17 @@ theorem homogeneouslyRegularMetric_positive_domain
   let η₀ : ℝ := Finset.univ.inf' Finset.univ_nonempty η
   have hη₀ : 0 < η₀ := (Finset.lt_inf'_iff _).mpr (fun i _ => hη i)
   let dilation : ℝ := min (η₀ / 2) (ε / (6 * b))
-  have hdilation : 0 < dilation := lt_min (by positivity) (by positivity)
+  have hdilation : 0 < dilation :=
+    lt_min (div_pos hη₀ (by norm_num)) (div_pos hε (mul_pos (by norm_num) hb))
   have hdilationη (i : t) : |dilation| < η i := by
     rw [abs_of_pos hdilation]
     have hiη : η₀ ≤ η i := Finset.inf'_le _ (Finset.mem_univ i)
     have hdilation₀ : dilation ≤ η₀ / 2 := min_le_left _ _
-    linarith
+    linarith only [hη i, hiη, hdilation₀]
   have hdilationb : dilation * b * 3 ≤ ε := by
     have hh : dilation ≤ ε / (6 * b) := min_le_right _ _
-    have hh' := (le_div_iff₀ (by positivity : 0 < 6 * b)).mp hh
-    nlinarith
+    have hh' := (le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 6) hb)).mp hh
+    nlinarith only [hh', mul_pos hdilation hb]
   have hR (i : t) (p) (hp : p ∈ P i) (z) (hz : z ∈ Z) :=
     hηR i dilation (hdilationη i) p hp z hz
   have hshift (i : t) (p) (hp : p ∈ P i) (z) (hz : z ∈ Z) :
@@ -417,27 +425,16 @@ theorem homogeneouslyRegularMetric_positive_domain
   have hscale (p : U) (z) (hz : z ∈ Z) :
       dilation ^ 2 / 3 ≤ dilation ^ 2 / (normalizedFactor (d (j p)) dilation (a p) (r p) z) ^ 2 ∧
       dilation ^ 2 / (normalizedFactor (d (j p)) dilation (a p) (r p) z) ^ 2 ≤ 4 * dilation ^ 2 := by
-    let q := normalizedFactor (d (j p)) dilation (a p) (r p) z
-    have hq := hR (j p) _ (hpar p) z hz
-    have hqpos : 0 < q := lt_trans (by norm_num) hq.1
-    have hq2 : (1 / 4 : ℝ) ≤ q ^ 2 ∧ q ^ 2 ≤ 3 := by
-      have hlo := mul_self_le_mul_self (by norm_num : (0 : ℝ) ≤ 1 / 2) hq.1.le
-      have hhi := mul_self_le_mul_self hqpos.le hq.2.le
-      constructor <;> nlinarith
-    change dilation ^ 2 / 3 ≤ dilation ^ 2 / q ^ 2 ∧ dilation ^ 2 / q ^ 2 ≤ 4 * dilation ^ 2
-    constructor
-    · apply (le_div_iff₀ (sq_pos_of_pos hqpos)).2
-      nlinarith [mul_le_mul_of_nonneg_left hq2.2 (sq_nonneg dilation)]
-    · apply (div_le_iff₀ (sq_pos_of_pos hqpos)).2
-      nlinarith [mul_le_mul_of_nonneg_left hq2.1 (sq_nonneg dilation)]
+    exact rescaled_coefficient_scale_bounds dilation _ (hR (j p) _ (hpar p) z hz)
   have hcube : plateauClosedCube ⊆ Z := cube_subset_ball_three.trans Metric.ball_subset_closedBall
-  refine ⟨dilation ^ 2 / 3 * m, 4 * dilation ^ 2 * M₀, by positivity, ?_, ψ, ?_, ?_⟩
+  refine ⟨dilation ^ 2 / 3 * m, 4 * dilation ^ 2 * M₀,
+    mul_pos (div_pos (sq_pos_of_pos hdilation) (by norm_num)) hm, ?_, ψ, ?_, ?_⟩
   · have hM : 0 < M₀ := hm.trans_le hmM
     calc
       dilation ^ 2 / 3 * m ≤ dilation ^ 2 / 3 * M₀ :=
-        mul_le_mul_of_nonneg_left hmM (by positivity)
+        mul_le_mul_of_nonneg_left hmM (div_nonneg (sq_nonneg dilation) (by norm_num))
       _ ≤ 4 * dilation ^ 2 * M₀ :=
-        mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg dilation]) hM.le
+        mul_le_mul_of_nonneg_right (by nlinarith only [sq_nonneg dilation]) hM.le
   · intro p
     refine ⟨hcube.trans (hsource p), hψzero p, (hψsmooth p).1, (hψsmooth p).2, ?_⟩
     intro z hz v
@@ -451,13 +448,13 @@ theorem homogeneouslyRegularMetric_positive_domain
         (a p + (dilation * r p) • z) v)
     constructor
     · calc
-        dilation ^ 2 / 3 * m * ‖v‖ ^ 2 = (dilation ^ 2 / 3) * (m * ‖v‖ ^ 2) := by ring
+        dilation ^ 2 / 3 * m * ‖v‖ ^ 2 = (dilation ^ 2 / 3) * (m * ‖v‖ ^ 2) := mul_assoc _ _ _
         _ ≤ _ := mul_le_mul hs.1 hq.1 (mul_nonneg hm.le (sq_nonneg _))
           (div_nonneg (sq_nonneg _) (sq_nonneg _))
     · calc
         _ ≤ (4 * dilation ^ 2) * (M₀ * ‖v‖ ^ 2) :=
-          mul_le_mul hs.2 hq.2 hgnonneg (by positivity)
-        _ = _ := by ring
+          mul_le_mul hs.2 hq.2 hgnonneg (mul_nonneg (by norm_num) (sq_nonneg dilation))
+        _ = _ := (mul_assoc _ _ _).symm
   · intro k
     let v : Fin 3 → plateauCoordinateSpace := fun i => EuclideanSpace.single i (1 : ℝ)
     have hbnd (i : t) (u w : Fin 3) := bound_normalized_coeff
@@ -491,4 +488,4 @@ theorem homogeneouslyRegularMetric_positive_domain
     exact (hbound (j p) u w (a p, r p) (hpar p) z
       (Metric.ball_subset_closedBall hzb)).trans (hCC (j p) u w)
 
-end DifferentialGeometry.Geometry.Metric.PositiveDomainCharts
+end DifferentialGeometry.Geometry.Metric.Conformal

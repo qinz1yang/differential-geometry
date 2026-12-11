@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
-import DifferentialGeometry.Bundle.TangentMap
+module
+
+public import DifferentialGeometry.Geometry.Bundle.TangentMap
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
+
+@[expose] public section
 
 noncomputable section
 

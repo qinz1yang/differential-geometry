@@ -1,13 +1,17 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import Mathlib.MeasureTheory.Integral.Layercake
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import DifferentialGeometry.External.DeGiorgi.Oscillation
-import DifferentialGeometry.External.DeGiorgi.FiniteCover
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
-import DifferentialGeometry.External.DeGiorgi.Localization
-import DifferentialGeometry.External.DeGiorgi.Supersolutions
+module
+
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import DifferentialGeometry.External.DeGiorgi.Oscillation
+public import DifferentialGeometry.External.DeGiorgi.FiniteCover
+public import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
+public import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
+public import DifferentialGeometry.External.DeGiorgi.Localization
+public import DifferentialGeometry.External.DeGiorgi.Supersolutions
+
+@[expose] public section
 
 /-!
 # Crossover Local Integrability

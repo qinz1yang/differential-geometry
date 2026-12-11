@@ -1,17 +1,22 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+
+@[expose] public section
 
 open Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w z
 variable {X : Type u} {E : Type v} {Z : Type w} {W : Type z}
 variable [MetricSpace X] [MetricSpace E] [MetricSpace Z] [MetricSpace W]
 variable {p : X} {a : E} {b : Z} {w : W} {δ R ε : ℝ}
 
-noncomputable def KleinerLottApprox.productLimitApprox
+noncomputable def KleinerLottApproximation.KleinerLottApprox.productLimitApprox
     (f : KleinerLottApprox p (WithLp.toLp 2 (a, b)) δ)
     (g : PointedBallApprox b w (R + ε) (ε / 24))
     (hε : 0 < ε) (hεR : ε < R) (hδ : δ < ε / 24) (hR : R + ε < δ⁻¹) :
@@ -20,7 +25,7 @@ noncomputable def KleinerLottApprox.productLimitApprox
     (g.l2Product a (by linarith)) (s := R) (by linarith) (by linarith)
     (by linarith)).enlargeError (by linarith) hεR
 
-theorem KleinerLottApprox.productLimitApprox_fst
+theorem KleinerLottApproximation.KleinerLottApprox.productLimitApprox_fst
     (f : KleinerLottApprox p (WithLp.toLp 2 (a, b)) δ)
     (g : PointedBallApprox b w (R + ε) (ε / 24))
     (hε : 0 < ε) (hεR : ε < R) (hδ : δ < ε / 24) (hR : R + ε < δ⁻¹)
@@ -31,7 +36,7 @@ theorem PointedGHConverges.eventually_product_coordinate_approximation
     {T : ℕ → Type u} {F : ℕ → Type w} [∀ i, MetricSpace (T i)] [∀ i, MetricSpace (F i)]
     {o : ∀ i, T i} {b : ∀ i, F i} {δ : ℕ → ℝ}
     (h : PointedGHConverges b w)
-    (f : ∀ i, KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (o i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) (hε : 0 < ε) (hεR : ε < R) :
     ∀ᶠ i in atTop, ∃ G : PointedBallApprox (o i) (WithLp.toLp 2 (a, w)) R ε,
       ∀ x : BallCarrier (o i) R, (G.toFun x).fst = ((f i).toFun x.val).fst := by
@@ -48,4 +53,4 @@ theorem PointedGHConverges.eventually_product_coordinate_approximation
   exact ⟨(f i).productLimitApprox g hε hεR hiδ hinv,
     (f i).productLimitApprox_fst g hε hεR hiδ hinv⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

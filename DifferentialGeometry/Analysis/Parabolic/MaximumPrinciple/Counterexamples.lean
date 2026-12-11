@@ -1,13 +1,17 @@
-import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -174,10 +178,6 @@ def autonomousRotatingKernelMatrix (t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 def autonomousRotatingKernelGenerator (t : ℝ) : Fin 2 → ℝ :=
   ![Real.cos t, Real.sin t]
 
-def autonomousRotatingKernelReaction
-    (B : Matrix (Fin 2) (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  rotatingKernelSkew * B - B * rotatingKernelSkew
-
 theorem autonomousRotatingKernelMatrix_quadratic (t : ℝ) (v : Fin 2 → ℝ) :
     dotProduct v (Matrix.mulVec (autonomousRotatingKernelMatrix t) v) =
       (Real.sin t * v 0 - Real.cos t * v 1) ^ 2 := by
@@ -264,7 +264,7 @@ theorem autonomousRotatingKernelMatrix_kernel_finrank (t : ℝ) :
   exact autonomousRotatingKernelGenerator_ne_zero t
 
 theorem autonomousRotatingKernelReaction_apply (t : ℝ) :
-    autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) =
+    rotatingKernelReaction (autonomousRotatingKernelMatrix t) =
       ![![2 * Real.sin t * Real.cos t,
           Real.sin t * Real.sin t - Real.cos t * Real.cos t],
         ![Real.sin t * Real.sin t - Real.cos t * Real.cos t,
@@ -281,28 +281,28 @@ theorem autonomousRotatingKernelReaction_apply (t : ℝ) :
 
 theorem autonomousRotatingKernelMatrix_hasDerivAt (t : ℝ) :
     HasDerivAt autonomousRotatingKernelMatrix
-      (autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t)) t := by
+      (rotatingKernelReaction (autonomousRotatingKernelMatrix t)) t := by
   apply DifferentialGeometry.Analysis.hasDerivAt_matrix
     autonomousRotatingKernelMatrix
-    (autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t)) t
-  have h00 : autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) 0 0 =
+    (rotatingKernelReaction (autonomousRotatingKernelMatrix t)) t
+  have h00 : rotatingKernelReaction (autonomousRotatingKernelMatrix t) 0 0 =
       Real.cos t * Real.sin t + Real.sin t * Real.cos t := by
     have h := congrArg (fun B : Matrix (Fin 2) (Fin 2) ℝ => B 0 0)
       (autonomousRotatingKernelReaction_apply t)
     calc
       _ = 2 * Real.sin t * Real.cos t := by simpa using h
       _ = _ := by ring
-  have h01 : autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) 0 1 =
+  have h01 : rotatingKernelReaction (autonomousRotatingKernelMatrix t) 0 1 =
       -(Real.cos t * Real.cos t + Real.sin t * (-Real.sin t)) := by
     have h := congrArg (fun B : Matrix (Fin 2) (Fin 2) ℝ => B 0 1)
       (autonomousRotatingKernelReaction_apply t)
     simpa [sub_eq_add_neg] using h
-  have h10 : autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) 1 0 =
+  have h10 : rotatingKernelReaction (autonomousRotatingKernelMatrix t) 1 0 =
       -(Real.cos t * Real.cos t + Real.sin t * (-Real.sin t)) := by
     have h := congrArg (fun B : Matrix (Fin 2) (Fin 2) ℝ => B 1 0)
       (autonomousRotatingKernelReaction_apply t)
     simpa [sub_eq_add_neg] using h
-  have h11 : autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) 1 1 =
+  have h11 : rotatingKernelReaction (autonomousRotatingKernelMatrix t) 1 1 =
       -Real.sin t * Real.cos t + Real.cos t * (-Real.sin t) := by
     have h := congrArg (fun B : Matrix (Fin 2) (Fin 2) ℝ => B 1 1)
       (autonomousRotatingKernelReaction_apply t)
@@ -312,13 +312,13 @@ theorem autonomousRotatingKernelMatrix_hasDerivAt (t : ℝ) :
   intro i j
   fin_cases i <;> fin_cases j
   · change HasDerivAt (fun s => autonomousRotatingKernelMatrix s 0 0)
-      (autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) 0 0) t
+      (rotatingKernelReaction (autonomousRotatingKernelMatrix t) 0 0) t
     rw [h00]
     change HasDerivAt (Real.sin * Real.sin)
       (Real.cos t * Real.sin t + Real.sin t * Real.cos t) t
     exact (Real.hasDerivAt_sin t).mul (Real.hasDerivAt_sin t)
   · change HasDerivAt (fun s => autonomousRotatingKernelMatrix s 0 1)
-      (autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) 0 1) t
+      (rotatingKernelReaction (autonomousRotatingKernelMatrix t) 0 1) t
     rw [h01]
     have hfun : (fun s => autonomousRotatingKernelMatrix s 0 1) =
         -(Real.sin * Real.cos) := by
@@ -327,7 +327,7 @@ theorem autonomousRotatingKernelMatrix_hasDerivAt (t : ℝ) :
     rw [hfun]
     exact ((Real.hasDerivAt_sin t).mul (Real.hasDerivAt_cos t)).neg
   · change HasDerivAt (fun s => autonomousRotatingKernelMatrix s 1 0)
-      (autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) 1 0) t
+      (rotatingKernelReaction (autonomousRotatingKernelMatrix t) 1 0) t
     rw [h10]
     have hfun : (fun s => autonomousRotatingKernelMatrix s 1 0) =
         -(Real.sin * Real.cos) := by
@@ -336,7 +336,7 @@ theorem autonomousRotatingKernelMatrix_hasDerivAt (t : ℝ) :
     rw [hfun]
     exact ((Real.hasDerivAt_sin t).mul (Real.hasDerivAt_cos t)).neg
   · change HasDerivAt (fun s => autonomousRotatingKernelMatrix s 1 1)
-      (autonomousRotatingKernelReaction (autonomousRotatingKernelMatrix t) 1 1) t
+      (rotatingKernelReaction (autonomousRotatingKernelMatrix t) 1 1) t
     rw [h11]
     change HasDerivAt (Real.cos * Real.cos)
       (-Real.sin t * Real.cos t + Real.cos t * (-Real.sin t)) t
@@ -418,9 +418,6 @@ theorem nonLipschitzReaction_not_locallyLipschitz :
     exact hx.2.trans_lt (half_lt_self hepsilon)
   exact nonLipschitzReaction_not_lipschitzOnWith_Icc hhalf K
     (hLipschitz.mono hsubset)
-
-theorem rankLossSolution_nonneg (t : ℝ) : 0 ≤ rankLossSolution t := by
-  exact sq_nonneg _
 
 theorem rankLossSolution_pos_of_lt {t : ℝ} (ht : t < 1) :
     0 < rankLossSolution t := by

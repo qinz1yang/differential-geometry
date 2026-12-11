@@ -1,25 +1,28 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.Algebra.Support
+module
 
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2
 
-open DifferentialGeometry.Integral.Measure
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem abs_integral_mul_le_eLpNorm_two
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {f g : α → ℝ}
@@ -30,11 +33,11 @@ theorem abs_integral_mul_le_eLpNorm_two
     calc
       ENNReal.ofReal |∫ x, f x * g x ∂μ| ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ := by
         rw [← Real.norm_eq_abs, ofReal_norm]
-        exact enorm_integral_le_lintegral_enorm _
+        exact eNorm_integral_le_lintegral_eNorm _
       _ = eLpNorm (fun x => g x * f x) 1 μ := by
-        rw [eLpNorm_one_eq_lintegral_enorm (hg.aestronglyMeasurable.fun_mul hf.aestronglyMeasurable)]
+        rw [eLpNorm_one_eq_lintegral_eNorm (hg.aestronglyMeasurable.fun_mul hf.aestronglyMeasurable)]
         refine lintegral_congr fun x => ?_
-        simp [enorm_mul, mul_comm]
+        simp [eNorm_mul, mul_comm]
       _ ≤ eLpNorm g 2 μ * eLpNorm f 2 μ := by
         have hmul : (fun x => g x * f x) = (g : α → ℝ) • (f : α → ℝ) := by
           funext x
@@ -59,14 +62,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-theorem aestronglyMeasurable_of_continuous
-    {F : Type*} [NormedAddCommGroup F] [SecondCountableTopology F]
-    {f : M → F} (hf : Continuous f) (μ : MeasureTheory.Measure M) :
-    MeasureTheory.AEStronglyMeasurable f μ :=
-  hf.aestronglyMeasurable
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem aestronglyMeasurable_of_contMDiff
@@ -74,7 +71,7 @@ theorem aestronglyMeasurable_of_contMDiff
     [SecondCountableTopology F]
     {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) (μ : MeasureTheory.Measure M) :
     MeasureTheory.AEStronglyMeasurable f μ :=
-  aestronglyMeasurable_of_continuous (M := M) hf.continuous μ
+  hf.continuous.aestronglyMeasurable
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem aestronglyMeasurable_of_contMDiff_of_nat
@@ -83,14 +80,7 @@ theorem aestronglyMeasurable_of_contMDiff_of_nat
     {n : WithTop ℕ∞} {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) n f)
     (μ : MeasureTheory.Measure M) :
     MeasureTheory.AEStronglyMeasurable f μ :=
-  aestronglyMeasurable_of_continuous (M := M) hf.continuous μ
-
-theorem integrable_of_continuous_of_hasCompactSupport
-    {F : Type*} [NormedAddCommGroup F]
-    {μ : MeasureTheory.Measure M} [IsFiniteMeasureOnCompacts μ]
-    {f : M → F} (hfc : Continuous f) (hfsup : HasCompactSupport f) :
-    MeasureTheory.Integrable f μ :=
-  hfc.integrable_of_hasCompactSupport hfsup
+  hf.continuous.aestronglyMeasurable
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem integrable_of_contMDiff_of_hasCompactSupport
@@ -98,7 +88,7 @@ theorem integrable_of_contMDiff_of_hasCompactSupport
     {μ : MeasureTheory.Measure M} [IsFiniteMeasureOnCompacts μ]
     {f : M → F} (hfc : ContMDiff I 𝓘(ℝ, F) ∞ f) (hfsup : HasCompactSupport f) :
     MeasureTheory.Integrable f μ :=
-  integrable_of_continuous_of_hasCompactSupport hfc.continuous hfsup
+  hfc.continuous.integrable_of_hasCompactSupport hfsup
 
 theorem integrable_of_continuous_compactSpace
     [T2Space M] [CompactSpace M]
@@ -117,7 +107,7 @@ theorem integrable_of_contMDiff_compactSpace
     {μ : MeasureTheory.Measure M} [IsFiniteMeasureOnCompacts μ]
     {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) :
     MeasureTheory.Integrable f μ :=
-  integrable_of_contMDiff_of_hasCompactSupport hf (HasCompactSupport.of_compactSpace f)
+  hf.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem lpNorm_two_sq_eq_integral_sq
@@ -137,69 +127,6 @@ theorem lpNorm_two_sq_eq_integral_sq
   rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   exact sq_abs (f x)
 
-theorem integral_add_of_riemannianVolume
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {μ : MeasureTheory.Measure M}
-    {f f' : M → F}
-    (hf : MeasureTheory.Integrable f μ)
-    (hf' : MeasureTheory.Integrable f' μ) :
-    ∫ x, (f x + f' x) ∂μ = (∫ x, f x ∂μ) + (∫ x, f' x ∂μ) :=
-  MeasureTheory.integral_add hf hf'
 
-theorem integral_smul_of_riemannianVolume
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {μ : MeasureTheory.Measure M}
-    (c : ℝ) (f : M → F) :
-    ∫ x, c • f x ∂μ = c • ∫ x, f x ∂μ :=
-  MeasureTheory.integral_smul c f
 
-theorem integral_sub_of_riemannianVolume
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {μ : MeasureTheory.Measure M}
-    {f f' : M → F}
-    (hf : MeasureTheory.Integrable f μ)
-    (hf' : MeasureTheory.Integrable f' μ) :
-    ∫ x, (f x - f' x) ∂μ = (∫ x, f x ∂μ) - (∫ x, f' x ∂μ) :=
-  MeasureTheory.integral_sub hf hf'
-
-theorem integral_neg_of_riemannianVolume
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {μ : MeasureTheory.Measure M} (f : M → F) :
-    ∫ x, -f x ∂μ = -∫ x, f x ∂μ :=
-  MeasureTheory.integral_neg f
-
-theorem integral_zero_of_riemannianVolume
-    (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {μ : MeasureTheory.Measure M} :
-    ∫ _ : M, (0 : F) ∂μ = 0 :=
-  MeasureTheory.integral_zero M F
-
-theorem integral_const_of_riemannianVolume
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-    {μ : MeasureTheory.Measure M} (c : F) :
-    ∫ _ : M, c ∂μ = μ.real univ • c :=
-  MeasureTheory.integral_const c
-
-theorem integral_congr_ae_of_riemannianVolume
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {μ : MeasureTheory.Measure M}
-    {f f' : M → F}
-    (h : f =ᵐ[μ] f') :
-    ∫ x, f x ∂μ = ∫ x, f' x ∂μ :=
-  MeasureTheory.integral_congr_ae h
-
-theorem lintegral_add_left_of_riemannianVolume
-    {μ : MeasureTheory.Measure M}
-    {f : M → ℝ≥0∞} (hf : Measurable f) (f' : M → ℝ≥0∞) :
-    ∫⁻ x, f x + f' x ∂μ = (∫⁻ x, f x ∂μ) + (∫⁻ x, f' x ∂μ) :=
-  MeasureTheory.lintegral_add_left hf f'
-
-theorem lintegral_const_mul_of_riemannianVolume
-    {μ : MeasureTheory.Measure M}
-    (r : ℝ≥0∞) {f : M → ℝ≥0∞} (hf : Measurable f) :
-    ∫⁻ x, r * f x ∂μ = r * ∫⁻ x, f x ∂μ :=
-  MeasureTheory.lintegral_const_mul r hf
-
-end L2
-end Integral
-end DifferentialGeometry
+end DifferentialGeometry.Analysis.Integration.L2

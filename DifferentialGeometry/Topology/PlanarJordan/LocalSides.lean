@@ -1,7 +1,14 @@
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Analysis.Normed.Affine.AddTorsor
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import DifferentialGeometry.External.Schoenflies.CrosscutCells
+
+public section
 
 open Set
 

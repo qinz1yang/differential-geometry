@@ -1,22 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSliver
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAfterEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialWindowScalarBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAfterEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSliver
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialWindowScalarBound
+
+public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace RetainedCoreHistory
 
-variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
+variable {P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {B ε C1 C2 τmin θ κ C1s C2s Cs : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
   {D θcap qcan qs η t₀ t s : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
   {H : ℕ → RetainedCoreHistory.{u}}
@@ -25,7 +29,7 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     ((H n).time (Fin.last (H n).eventCount)) (s n)}
   {y : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).Carrier}
   (hε : 0 < ε) (hεcone : ε ≤ coneAccuracy)
-  (hκ : 0 < κ) (hphi : Perelman.AdmissiblePinchingFunction phi) (hθ : 0 < θ)
+  (hκ : 0 < κ) (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hθ : 0 < θ)
   (hCs : 1 ≤ Cs) (hCt : 0 < Ctime)
   (hH : ∀ n, (H n).InCutoffClass (P₀ := P₀) g₀ B (p₀ n) (δb n) (ρb n))
   (hG : ∀ n, (H n).IsContinuationSlab B (Fin.last (H n).eventCount) (G n))
@@ -54,11 +58,11 @@ variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
     (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t₀ n + η n) ∧
     (∀ t' ∈ Icc (t₀ n) (t₀ n + η n), ∀ x, (G n).flow.scalar t' x * η n ≤ 1 / ((n : ℝ) + 1) ∧
       |(G n).flow.scalar t' x - (G n).flow.scalar (t₀ n) x| ≤ qcan n / 4 ∧
-      ∀ v : TangentSpace ThreeModel x,
-        ((G n).flow.base.metric t').inner x v v ≤
-          Real.exp 1 * ((G n).flow.base.metric (t₀ n)).inner x v v ∧
-        ((G n).flow.base.metric (t₀ n)).inner x v v ≤
-          Real.exp 1 * ((G n).flow.base.metric t').inner x v v) ∧
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+        ((G n).flow.metric t').inner x v v ≤
+          Real.exp 1 * ((G n).flow.metric (t₀ n)).inner x v v ∧
+        ((G n).flow.metric (t₀ n)).inner x v v ≤
+          Real.exp 1 * ((G n).flow.metric t').inner x v v) ∧
     ∀ i b, ((records n i).static b).neck.scale * η n ≤ 1 / ((n : ℝ) + 2))
   (hbad : ∀ n, (H n).time (Fin.last (H n).eventCount) < t n ∧ t₀ n ≤ t n ∧
     t n < t₀ n + η n ∧ qcan n < (G n).flow.scalar (t n) (y n) ∧
@@ -89,12 +93,12 @@ theorem tendsto_scalar_mul_time_atTop :
         mul_le_mul_of_nonneg_left hgap hR
     _ ≤ 1 := h1.trans hn
 
-private theorem derivativeBoundBefore_of_le_threshold {P : OrientedThreeStage.{u}} {a s' : ℝ}
+private theorem derivativeBoundBefore_of_le_threshold {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s' : ℝ}
     {F : P.IncomingSlab a s'} {C : ℝ≥0} {q q' T : ℝ} (hqq : q ≤ q')
     (h : F.DerivativeBoundBefore C q T) : F.DerivativeBoundBefore C q' T :=
   fun x v hv hx => h x v hv (hqq.trans_lt hx)
 
-private theorem gradientBoundBefore_of_le_threshold {P : OrientedThreeStage.{u}} {a s' : ℝ}
+private theorem gradientBoundBefore_of_le_threshold {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s' : ℝ}
     {F : P.IncomingSlab a s'} {C : ℝ≥0} {q q' T : ℝ} (hqq : q ≤ q')
     (h : F.GradientBoundBefore C q T) : F.GradientBoundBefore C q' T :=
   fun x v hv hx => h x v hv (hqq.trans_lt hx)
@@ -102,7 +106,7 @@ private theorem gradientBoundBefore_of_le_threshold {P : OrientedThreeStage.{u}}
 include hε hεcone hκ hphi hCs hH hG hrec hq hpar hθcap hpinch hslabs hbefore hsliver hbad in
 theorem eventually_scalar_le_on_normalized_ball_at_base :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf ((G n).flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf ((G n).flow.metric (t n)) (y n)
           (A / Real.sqrt ((G n).flow.scalar (t n) (y n))),
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) := by
   intro A hA
@@ -117,18 +121,14 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
   have hRt₀ := tendsto_scalar_mul_time_atTop hH hG hq hsliver hbad
   have hRsq : Tendsto (fun n => ε * Real.sqrt ((G n).flow.scalar (t n) (y n))) atTop atTop :=
     (Real.tendsto_sqrt_atTop.comp hR).const_mul_atTop hε
-  have hbig : ∀ c : ℝ, ∀ᶠ n : ℕ in atTop, c ≤ (n : ℝ) + 1 := by
-    intro c
-    obtain ⟨N, hN⟩ := exists_nat_ge c
-    filter_upwards [eventually_ge_atTop N] with n hn
-    have : (N : ℝ) ≤ n := by exact_mod_cast hn
-    linarith
+  have hbig : ∀ c : ℝ, ∀ᶠ n : ℕ in atTop, c ≤ (n : ℝ) + 1 := fun c =>
+    (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).eventually_ge_atTop c
   have hsmall : ∀ c : ℝ, 0 < c → ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ c := by
     intro c hc
     filter_upwards [hbig (1 / c)] with n hn
     rw [div_le_iff₀ (by positivity)]
     rw [div_le_iff₀ hc] at hn
-    linarith
+    simpa only [mul_comm] using hn
   filter_upwards [hR.eventually_ge_atTop (max Λ₁ Λ₂), hRt₀.eventually_ge_atTop (max Λ₁ Λ₂),
     hRsq.eventually_ge_atTop (max Λ₁ Λ₂), hbig (max R₁ R₂), hbig (max D₁ D₂),
     hsmall (min ζ₁ ζ₂) (lt_min hζ₁ hζ₂), eventually_ge_atTop 2]
@@ -138,18 +138,19 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
   obtain ⟨hat, ht₀t, htη, hqR, -, hnot⟩ := hbad n
   obtain ⟨hη, hηs, -, hsl, hscη⟩ := hsliver n
   have hΛ : 1 ≤ max Λ₁ Λ₂ := hΛ₁.trans (le_max_left _ _)
-  have hR0 : 0 < (G n).flow.scalar (t n) (y n) := by linarith
+  have hR0 : 0 < (G n).flow.scalar (t n) (y n) :=
+    (lt_of_lt_of_le (by positivity) hq1).trans hqR
   have hqpos : 0 < qs n := lt_of_lt_of_le (by positivity) (hq1.trans hq2)
   have hqsR : qs n ≤ Cs * (G n).flow.scalar (t n) (y n) :=
-    hq3.trans (mul_le_mul_of_nonneg_left hqR.le (by linarith))
+    hq3.trans (mul_le_mul_of_nonneg_left hqR.le (zero_le_one.trans hCs))
   have hts : t n < s n := htη.trans hηs
   have htI : t n ∈ Icc (t₀ n) (t₀ n + η n) := ⟨ht₀t, htη.le⟩
   have hclose : ∀ x, |(G n).flow.scalar (t n) x - (G n).flow.scalar (t₀ n) x| ≤
       (G n).flow.scalar (t n) (y n) / 4 := fun x =>
-    (hsl (t n) htI x).2.1.trans (by linarith)
-  have hmet : ∀ x (v : TangentSpace ThreeModel x),
-      ((G n).flow.base.metric (t₀ n)).inner x v v ≤
-        Real.exp 1 * ((G n).flow.base.metric (t n)).inner x v v := fun x v =>
+    (hsl (t n) htI x).2.1.trans (div_le_div_of_nonneg_right hqR.le (by norm_num))
+  have hmet : ∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
+      ((G n).flow.metric (t₀ n)).inner x v v ≤
+        Real.exp 1 * ((G n).flow.metric (t n)).inner x v v := fun x v =>
     ((hsl (t n) htI x).2.2 v).2
   have hnotcw : ∀ Dc : ℝ, Dc ≤ D n →
       ¬ (H n).CapWindowPoint (records n) (Fin.last (H n).eventCount) (y n) (t₀ n) Dc (1 / 2) := by
@@ -158,17 +159,17 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
       (le_div_iff₀ hη).mpr (hscη i b)
     have hslack : 1 / ((n : ℝ) + 2) / η n * (t n - t₀ n) ≤
         (1 / 2 + 1 / ((n : ℝ) + 2)) - 1 / 2 := by
-      rw [div_mul_eq_mul_div, div_le_iff₀ hη]
-      have : (0 : ℝ) ≤ 1 / ((n : ℝ) + 2) := by positivity
-      nlinarith
+      rw [add_sub_cancel_left, div_mul_eq_mul_div, div_le_iff₀ hη]
+      exact mul_le_mul_of_nonneg_left
+        (sub_le_iff_le_add.mpr (by simpa only [add_comm] using htη.le)) (by positivity)
     have hθn : 1 / 2 + 1 / ((n : ℝ) + 2) ≤ θcap n := by
       have hn2' : (2 : ℝ) ≤ n := by exact_mod_cast hn2
       have h4 : 2 / ((n : ℝ) + 2) ≤ 1 / 2 := by
         rw [div_le_iff₀ (by positivity)]
-        linarith
+        linarith only [hn2']
       have := hθcap n
       have e : 1 / ((n : ℝ) + 2) + 1 / ((n : ℝ) + 2) = 2 / ((n : ℝ) + 2) := by ring
-      linarith
+      linarith only [h4, this, e]
     exact hnot ((hcw.of_le_time ht₀t hS hslack).mono hDc hθn)
   have hslab' := (hslabs n).2.1
   rcases (hbefore n).1.1.lt_or_eq with hlt | heq
@@ -190,24 +191,25 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
         rw [h0]
         exact (H n).time_zero
       rw [show t₀ n = 0 from heq.symm.trans htime, mul_zero] at hRtn
-      linarith
+      have hmaxpos : 0 < max Λ₁ Λ₂ := zero_lt_one.trans_le hΛ
+      exact (not_le_of_gt hmaxpos) hRtn
     obtain ⟨j, hj⟩ := Fin.exists_succ_eq.mpr hne
     have key : ∀ (k : Fin ((H n).eventCount + 1)) (_ : j.succ = k)
         (Gk : ((H n).stage k).IncomingSlab ((H n).time k) (s n))
-        (_ : Gk.flow.base.metric ((H n).time k) = (H n).initialMetric k)
+        (_ : Gk.flow.metric ((H n).time k) = (H n).initialMetric k)
         (yk : ((H n).stage k).Carrier), (H n).time k < t n →
         qs n ≤ Cs * Gk.flow.scalar (t n) yk → Λ₂ ≤ Gk.flow.scalar (t n) yk →
         Λ₂ ≤ Gk.flow.scalar (t n) yk * (H n).time k →
         (∀ x, |Gk.flow.scalar (t n) x - Gk.flow.scalar ((H n).time k) x| ≤
           Gk.flow.scalar (t n) yk / 4) →
-        (∀ x (v : TangentSpace ThreeModel x), (Gk.flow.base.metric ((H n).time k)).inner x v v ≤
-          Real.exp 1 * (Gk.flow.base.metric (t n)).inner x v v) →
+        (∀ x (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x), (Gk.flow.metric ((H n).time k)).inner x v v ≤
+          Real.exp 1 * (Gk.flow.metric (t n)).inner x v v) →
         (H n).EventSlabsSpatiallyCanonical ε C1s C2s (qs n) k →
         (H n).EventSlabsDerivative Ctime (qs n) k → (H n).EventSlabsGradient Cgrad (qs n) k →
         (H n).NoncollapsedBefore κ ε ((H n).time k) →
         Λ₂ ≤ ε * Real.sqrt (Gk.flow.scalar (t n) yk) →
         ¬ (H n).CapWindowPoint (records n) k yk ((H n).time k) D₂ (1 / 2) →
-        ∀ z ∈ riemannianBallOf (Gk.flow.base.metric (t n)) yk
+        ∀ z ∈ riemannianBallOf (Gk.flow.metric (t n)) yk
           (A / Real.sqrt (Gk.flow.scalar (t n) yk)),
           Gk.flow.scalar (t n) z ≤ Q₂ * Gk.flow.scalar (t n) yk := by
       intro k hk
@@ -226,7 +228,7 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
         rw [congrArg (fun r => (G n).flow.scalar r x) heq]
         exact hclose x)
       (fun x v => by
-        rw [congrArg (fun r => ((G n).flow.base.metric r).inner x v v) heq]
+        rw [congrArg (fun r => ((G n).flow.metric r).inner x v v) heq]
         exact hmet x v) (hslabs n).2.2.2.1
       (fun i hi => derivativeBoundBefore_of_le_threshold hq2 (hslab' i hi))
       (fun i hi => gradientBoundBefore_of_le_threshold hq2 ((hslabs n).2.2.1 i hi))
@@ -236,4 +238,4 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

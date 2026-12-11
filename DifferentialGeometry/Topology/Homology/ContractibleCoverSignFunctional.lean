@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.RayComplementCoverEvaluation
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointReducedZero
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+module
+
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverOneEvaluation
+public import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +38,6 @@ theorem integralZeroChainClass_eq_liftCycles {X : Type u} [TopologicalSpace X]
   change (K.homologyπ 0) ((K.sc 0).moduleCatCyclesIso.inv (integralZeroCycleInclusion c)) =
     (K.homologyπ 0) (z (ULift.up 1))
   rw [hz]
-
 
 def integralZeroSignFunctional {X : Type u} [TopologicalSpace X]
     (s : C(X, ULift.{u} Bool)) (b : Bool) : integralSingularHomology 0 X →ₗ[ℤ] ℤ :=

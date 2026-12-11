@@ -3,10 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
-import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneNormalForm
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingChartTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneNormalForm
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+
+@[expose] public section
 
 open Set Topology
 
@@ -145,15 +151,9 @@ theorem HasPLBoundaryCrossingAt.exists_openPartialHomeomorph_slab_right
     exact hcomp
   have hei' : IsPiecewiseAffineOn e'.symm e'.target := hei.comp hri
   have hinterval (t : ℝ) : (0 ≤ c - t ∧ c - t ≤ c) ↔ (0 ≤ t ∧ t ≤ c) := by
-    constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
+    rw [sub_nonneg, sub_le_self_iff, and_comm]
   have hends (t : ℝ) : (c - t = 0 ∨ c - t = c) ↔ (t = 0 ∨ t = c) := by
-    constructor
-    · rintro (h | h)
-      · exact Or.inr (by linarith)
-      · exact Or.inl (by linarith)
-    · rintro (h | h)
-      · exact Or.inr (by linarith)
-      · exact Or.inl (by linarith)
+    simp only [sub_eq_zero, sub_eq_self, eq_comm (a := c), or_comm]
   refine ⟨e', hsource.symm ▸ hxe, hsource.symm ▸ heW, ?_, he', hei', ?_, ?_, ?_, ?_, ?_, ?_⟩
   · change (c - (e x).1, (e x).2) = (c, 0, 0)
     rw [he0]
@@ -257,10 +257,17 @@ theorem HasPLCrossingAt.exists_openPartialHomeomorph_slab_interior
 def HasPLTwoSidedCrossingAt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A B : Set F) (x : F) : Prop :=
   ∃ (U V : Set F) (h : F → F) (P Q : Submodule ℝ F),
-    IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ IsPLHomeomorphOn h U V ∧ h x = 0 ∧
-      Module.finrank ℝ P = 2 ∧ Module.finrank ℝ Q = 2 ∧
-        Module.finrank ℝ (P ⊓ Q : Submodule ℝ F) = 1 ∧ P ⊔ Q = ⊤ ∧
-          ∀ᶠ y in 𝓝 x, (y ∈ A ↔ h y ∈ P) ∧ (y ∈ B ↔ h y ∈ Q)
+    PLTwoSidedCrossingChartData.IsCrossingAt ⟨U, V, h, P, Q⟩ A B x
+
+theorem hasPLTwoSidedCrossingAt_iff_exists_chartData {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] {A B : Set F} {x : F} :
+    HasPLTwoSidedCrossingAt A B x ↔
+      ∃ c : PLTwoSidedCrossingChartData F, c.IsCrossingAt A B x := by
+  constructor
+  · rintro ⟨U, V, h, P, Q, hc⟩
+    exact ⟨⟨U, V, h, P, Q⟩, hc⟩
+  · rintro ⟨⟨U, V, h, P, Q⟩, hc⟩
+    exact ⟨U, V, h, P, Q, hc⟩
 
 theorem HasPLTwoSidedCrossingAt.hasPLCrossingAt {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {A B : Set F} {x : F} (hx : HasPLTwoSidedCrossingAt A B x) :

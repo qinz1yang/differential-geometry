@@ -1,46 +1,24 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
+public import DifferentialGeometry.Analysis.Calculus.LocalComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-open Bundle
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood
-open scoped Manifold ContDiff ENNReal
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
-
-private theorem quadratic_comparison_of_relative_error
-    {a b epsilon : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hepsilon : 0 < epsilon)
-    (herror : |b - a| ≤ epsilon / (1 + epsilon) * a) :
-    b ≤ (1 + epsilon) ^ 2 * a ∧ a ≤ (1 + epsilon) ^ 2 * b := by
-  have hL : 0 < 1 + epsilon := by linarith
-  have hcoef : epsilon / (1 + epsilon) ≤ epsilon :=
-    div_le_self hepsilon.le (by linarith)
-  have hsq : 1 + epsilon ≤ (1 + epsilon) ^ 2 := by nlinarith
-  have hupper : b ≤ (1 + epsilon) * a := by
-    have hmul := mul_le_mul_of_nonneg_right hcoef ha
-    have habs := (abs_le.mp herror).2
-    nlinarith
-  have hdivision : a / (1 + epsilon) = a - epsilon / (1 + epsilon) * a := by
-    field_simp [ne_of_gt hL]
-    ring
-  have hlower : a ≤ (1 + epsilon) * b := by
-    have hdiv : a / (1 + epsilon) ≤ b := by
-      rw [hdivision]
-      have habs := (abs_le.mp herror).1
-      linarith
-    simpa only [mul_comm] using (div_le_iff₀ hL).1 hdiv
-  exact ⟨hupper.trans (mul_le_mul_of_nonneg_right hsq ha),
-    hlower.trans (mul_le_mul_of_nonneg_right hsq hb)⟩
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section BufferedComparison
 
@@ -84,12 +62,12 @@ theorem inverse_distance_control_on_buffered_metric_ball
   have hconfined : ∀ y ∈ riemannianClosedBallOf (I := I) g (F p) rho,
       y ∈ F.target ∧ F.symm y ∈ riemannianClosedBallOf (I := I) h p (L * rho) := by
     intro y hy
-    have htarget := (inverse_mem_closedBall_of_metric_lower
+    have htarget := (Geometry.Metric.Comparison.inverse_mem_closedBall_of_metric_lower
       h g F p hR hLpos hrCapture hcpt hsource hlower y hy).1
     have hyshort : riemannianEDistOf (I := I) g (F p) y <
         ENNReal.ofReal (3 * rho + 1) := by
       exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hbpos).2 (by linarith))
-    have hcenter := edistOf_symm_le_of_metric_lower_on_compact_ball
+    have hcenter := Geometry.Metric.Comparison.edistOf_symm_le_of_metric_lower_on_compact_ball
       h g F p hR hLpos hbpos hcapture hcpt hsource hlower y hyshort
     refine ⟨htarget, ?_⟩
     calc
@@ -99,9 +77,9 @@ theorem inverse_distance_control_on_buffered_metric_ball
       _ = ENNReal.ofReal (L * rho) := (ENNReal.ofReal_mul hLpos.le).symm
   refine ⟨hconfined, ?_⟩
   intro y hy z hz
-  refine ⟨edistOf_symm_pair_le_of_metric_lower_on_compact_ball
+  refine ⟨Geometry.Metric.Comparison.edistOf_symm_pair_le_of_metric_lower_on_compact_ball
     h g F p hR hLpos hrho hbuffer hcapture hcpt hsource hlower y z hy hz, ?_⟩
-  have hforward := edistOf_map_le_of_metric_upper_on_buffered_ball
+  have hforward := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
     h g F p (F.symm y) (F.symm z) (mul_nonneg hLpos.le hrho)
     (by nlinarith : 3 * (L * rho) < L * (3 * rho + 2)) hLpos hsource hupper
     (hconfined y hy).2 (hconfined z hz).2
@@ -204,6 +182,6 @@ theorem exists_pointed_inverse_distance_control
 
 end Pointed
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 end

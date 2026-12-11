@@ -1,12 +1,15 @@
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import DifferentialGeometry.Analysis.ODE.InvariantHyperplane
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+module
 
-import Mathlib.Tactic.Ring
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.ODE.InvariantHyperplane
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

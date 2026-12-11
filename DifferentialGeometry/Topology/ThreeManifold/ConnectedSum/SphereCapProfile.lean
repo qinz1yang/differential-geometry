@@ -1,16 +1,54 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Topology.SphereUnitFilling
+namespace DifferentialGeometry.Topology.ThreeManifold.ConnectedSum
 
 def capWeight (ρ : ℝ) : ℝ := Real.smoothTransition (4 * (ρ - 3 / 2))
 
@@ -94,7 +132,6 @@ lemma capRadius_of_le {ρ : ℝ} (h1 : 1 ≤ ρ) (h2 : ρ ≤ 3 / 2) : capRadius
   rw [harg, Real.exp_log]
   linarith
 
-
 lemma contDiffOn_capDensity : ContDiffOn ℝ ∞ capDensity (Ioi 0) := by
   refine contDiffOn_of_locally_contDiffOn fun x hx => ?_
   rcases lt_or_ge x 2 with hx2 | hx2
@@ -127,59 +164,24 @@ lemma contDiffOn_capDensity : ContDiffOn ℝ ∞ capDensity (Ioi 0) := by
       exact ne_of_gt hpos)
 
 lemma capRadius_strictAntiOn : StrictAntiOn capRadius (Ici 1) := by
-  intro a ha b hb hab
-  have ha' : (1 : ℝ) ≤ a := ha
-  have h1 : (0 : ℝ) < ∫ s in a..b, capDensity s := by
-    refine intervalIntegral.intervalIntegral_pos_of_pos ?_ capDensity_pos' hab
-    refine ContinuousOn.intervalIntegrable ?_
-    refine contDiffOn_capDensity.continuousOn.mono ?_
-    intro y hy
-    have hy' : y ∈ Icc (min a b) (max a b) := hy
-    have : (1 : ℝ) ≤ a := ha
-    rcases le_total a b with h | h
-    · have h2 : a ≤ y := by have := hy'.1; rwa [min_eq_left h] at this
+  have h := (DifferentialGeometry.Analysis.strictAntiOn_exp_neg_intervalIntegral
+    (f := capDensity) (a := 1)
+    (contDiffOn_capDensity.continuousOn.mono (fun y hy => by
+      have hy' : (1 : ℝ) ≤ y := hy
       change (0 : ℝ) < y
-      linarith
-    · have h2 : y ≤ a := by have := hy'.2; rwa [max_eq_left h] at this
-      change (0 : ℝ) < y
-      linarith
-  have hsplit : (∫ s in (1 : ℝ)..b, capDensity s)
-      = (∫ s in (1 : ℝ)..a, capDensity s) + ∫ s in a..b, capDensity s := by
-    refine (intervalIntegral.integral_add_adjacent_intervals ?_ ?_).symm
-    · exact ContinuousOn.intervalIntegrable (contDiffOn_capDensity.continuousOn.mono (by
-        intro y hy
-        have hy' : y ∈ Icc (min 1 a) (max 1 a) := hy
-        rcases le_total 1 a with h | h
-        · have h2 : (1:ℝ) ≤ y := by have := hy'.1; rwa [min_eq_left h] at this
-          change (0 : ℝ) < y
-          linarith
-        · have h2 : a ≤ y := by have := hy'.1; rwa [min_eq_right h] at this
-          change (0 : ℝ) < y
-          linarith [ha', h2]))
-    · exact ContinuousOn.intervalIntegrable (contDiffOn_capDensity.continuousOn.mono (by
-        intro y hy
-        have hy' : y ∈ Icc (min a b) (max a b) := hy
-        have : (1 : ℝ) ≤ a := ha
-        rcases le_total a b with h | h
-        · have h2 : a ≤ y := by have := hy'.1; rwa [min_eq_left h] at this
-          change (0 : ℝ) < y
-          linarith
-        · have h2 : y ≤ a := by have := hy'.2; rwa [max_eq_left h] at this
-          change (0 : ℝ) < y
-          linarith))
-  have hb_val : capRadius b
-      = Real.exp (-((∫ s in (1 : ℝ)..a, capDensity s) + ∫ s in a..b, capDensity s)) := by
-    rw [capRadius, hsplit]
-  have ha_val : capRadius a = Real.exp (-(∫ s in (1 : ℝ)..a, capDensity s)) := rfl
-  rw [hb_val, ha_val]
-  refine Real.exp_lt_exp.mpr ?_
-  linarith
+      linarith))
+    (fun y _ => capDensity_pos' y)).1
+  exact h
 
 lemma capRadius_le_one {ρ : ℝ} (h : 1 ≤ ρ) : capRadius ρ ≤ 1 := by
-  rcases eq_or_lt_of_le h with hρ | hρ
-  · rw [← hρ, capRadius_one]
-  · simpa only [capRadius_one] using
-      (capRadius_strictAntiOn (le_refl (1 : ℝ)) h hρ).le
+  have h := (DifferentialGeometry.Analysis.strictAntiOn_exp_neg_intervalIntegral
+    (f := capDensity) (a := 1)
+    (contDiffOn_capDensity.continuousOn.mono (fun y hy => by
+      have hy' : (1 : ℝ) ≤ y := hy
+      change (0 : ℝ) < y
+      linarith))
+    (fun y _ => capDensity_pos' y)).2 h
+  exact h.2
 
 lemma capRadius_lt_one {ρ : ℝ} (h : 1 < ρ) : capRadius ρ < 1 := by
   have h1 : capRadius ρ < capRadius 1 := capRadius_strictAntiOn (le_refl (1 : ℝ)) (le_of_lt h) h
@@ -187,4 +189,4 @@ lemma capRadius_lt_one {ρ : ℝ} (h : 1 < ρ) : capRadius ρ < 1 := by
 
 lemma capRadius_injOn : InjOn capRadius (Ici 1) := capRadius_strictAntiOn.injOn
 
-end DifferentialGeometry.Topology.SphereUnitFilling
+end DifferentialGeometry.Topology.ThreeManifold.ConnectedSum

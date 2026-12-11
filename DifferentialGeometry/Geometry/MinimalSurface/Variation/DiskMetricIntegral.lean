@@ -1,16 +1,17 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
-import DifferentialGeometry.Geometry.Metric.FamilyTimeBound
-import DifferentialGeometry.Geometry.Measure.Area.MetricDensityError
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import DifferentialGeometry.Analysis.Integration.Integral.ParametricDerivative
+module
 
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import DifferentialGeometry.Analysis.Integration.Integral.ParametricDerivative
+public import DifferentialGeometry.Geometry.Measure.Area.MetricDensityError
+public import DifferentialGeometry.Geometry.Metric.FamilyTimeBound
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricVariation
 
+public section
 
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry MeasureTheory Filter
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff Bundle Manifold
 
@@ -20,13 +21,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-
-
-
-
 theorem hasDerivAt_integral_diskMapAreaDensity_metric
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
     (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
     (hDs : Metric.closedBall 0 1 ⊆ s)
@@ -72,12 +69,10 @@ theorem hasDerivAt_integral_diskMapAreaDensity_metric
     ((ae_restrict_mem hB.measurableSet).mono
       (fun z hz => hasDerivAt_diskMapAreaDensity_metric hG ht₀ (hconf z hz)))
 
-
-
 theorem SmoothDiskExtension.hasDerivAt_area_metric
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     (hconf : ∀ z ∈ Metric.closedBall 0 1, DiskMapConformalAt (G t₀) U z) :
     IntegrableOn (diskMapMetricVariationDensity G t₀ U) (Metric.closedBall 0 1) ∧
       HasDerivAt (fun t => riemannianDiskArea (G t) u)
@@ -154,7 +149,7 @@ theorem hasDerivWithinAt_integral_diskMapAreaDensity_metric_on_Icc
       |bound z| * |t - u|
     rw [abs_of_nonneg hn]
     exact h
-  exact Analysis.Calculus.hasDerivWithinAt_integral_of_dominated_loc_of_lip
+  exact Analysis.Integration.Integral.hasDerivWithinAt_integral_of_dominated_loc_of_lip
     (μ := volume.restrict B) (F := fun t z => riemannianAreaDensity (G t) U z)
     (F' := diskMapMetricVariationWithinDensity G (Icc a b) t₀ U) (bound := bound)
     (uniqueDiffOn_Icc hab t₀ ht₀).accPt
@@ -165,7 +160,6 @@ theorem hasDerivWithinAt_integral_diskMapAreaDensity_metric_on_Icc
     (Eventually.of_forall hloc) hbound
     ((ae_restrict_mem hB.measurableSet).mono
       (fun z hz => hasDerivWithinAt_diskMapAreaDensity_metric_on_Icc hab ht₀ hG (hconf z hz)))
-
 
 theorem SmoothDiskExtension.hasDerivWithinAt_area_metric_on_Icc
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)

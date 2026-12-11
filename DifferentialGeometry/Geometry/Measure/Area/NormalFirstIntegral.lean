@@ -1,27 +1,23 @@
-import DifferentialGeometry.Geometry.Measure.Area.NormalFirstVariation
-import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTraceContinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
 
-/-! # Integrated normal first variation on the original disk
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
+public import DifferentialGeometry.Geometry.Measure.Area.NormalFirstVariation
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTrace
+public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
-The original immersion, induced metric, induced volume and normal section are
-fixed before any compact scalar test or realizing ambient field is chosen.
-The derivative is assembled from the existing immersed-disk integral engine,
-normal density derivative and induced-volume identity with one area density.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Bundle Filter Manifold Set MeasureTheory DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -30,9 +26,6 @@ local notation "D" => TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric
 
 private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
-private local instance : LocallyCompactSpace D :=
-  (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-private local instance : SigmaCompactSpace D := by infer_instance
 
 private theorem exists_disk_orthonormal_basis
     (gD : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (q : D) :
@@ -59,7 +52,7 @@ private theorem exists_disk_orthonormal_basis
     intro i j
     rw [← MetricFiberData.toCore_inner data]
     exact ob.inner_eq_ite i j
-  let metricData := tangentMetricData (I := 𝓘(ℝ, ℂ)) gD q
+  let metricData := TensorInner.Fiber.tangentMetricData (I := 𝓘(ℝ, ℂ)) gD q
   have hdim : Module.finrank ℝ ℂ = 2 := by
     rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
   obtain ⟨b, hb⟩ := @hBasis ℂ
@@ -67,15 +60,12 @@ private theorem exists_disk_orthonormal_basis
     (inferInstance : FiniteDimensional ℝ ℂ) metricData.metric hdim
   refine ⟨b, ?_⟩
   intro i j
-  exact (TangentMetricData.inner_eq metricData (b i) (b j)).symm.trans (hb i j)
+  exact (TensorInner.Fiber.MetricData.TangentMetricData.realizes_inner metricData (b i) (b j)).symm.trans (hb i j)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- Integrated first variation for the same original disk under a supplied
-canonical compact ambient flow with the stated normal speed. This does not
-assert the existence of a realizing field for every compact test. -/
 theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : C(closedDisk, M)) (U : ℂ → M)
@@ -133,7 +123,7 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
   change ∀ (φ : D → ℝ), ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ → HasCompactSupport φ →
     Integrable (fun q => φ q * H q) μ ∧ _
   have hH : Continuous H :=
-    continuous_normal_scalar_secondFundamentalForm_disk_trace
+    continuous_meanCurvature_of_continuous_unitNormal
       D g U hUD hiD ν hν hnormal
   let : IsLocallyFiniteMeasure μ := riemannianVolumeMeasure_isLocallyFiniteMeasure gD
   intro φ hφ hφc
@@ -143,13 +133,13 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
   intro X hX hXc hvelocity
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
   let G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M :=
-    fun t => Diffeomorph.pullbackMetric g (Φ t)
+    fun t => DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)
   let Q : ℂ → ℝ := diskMapGramMetricVariationDensity G 0 U
-  let T := RealTimeInterval.univ 0
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hconstant : MetricFamilySmoothOn T (fun _ : ℝ => g) :=
-    metricFamilySmoothOn_stationary g T
-  have hfamily : MetricFamilySmoothOn T G :=
+  let T := Analysis.TimeInterval.RealTimeInterval.univ 0
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  have hconstant : Family.MetricFamilySmoothOn T (fun _ : ℝ => g) :=
+    Family.metricFamilySmoothOn_stationary g T
+  have hfamily : Family.MetricFamilySmoothOn T G :=
     metricFamilySmoothOn_parameterPullback hconstant isOpen_univ
       (Diffeomorph.contMDiff_compactSupportFlow X hX hXc).contMDiffOn
       T rfl (fun _ _ => ⟨mem_univ _, mem_univ _⟩)
@@ -216,7 +206,6 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
     measure_eq_zero_iff_ae_notMem.mp (MeasureTheory.Measure.addHaar_sphere volume (0 : ℂ) 1)
   have hsets : Metric.closedBall (0 : ℂ) 1 =ᵐ[volume] Metric.ball (0 : ℂ) 1 := by
     filter_upwards [hnosphere] with z hz
-    apply propext
     constructor
     · intro hzclosed
       exact lt_of_le_of_ne hzclosed hz

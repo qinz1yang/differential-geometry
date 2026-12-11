@@ -1,17 +1,66 @@
-import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
-import DifferentialGeometry.Geometry.Coordinates.RadialPairing
-import DifferentialGeometry.Bundle.Frame
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Metric.ConeRadialCurve
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
-import DifferentialGeometry.Topology.Manifold.ULift
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
+public import DifferentialGeometry.Geometry.Coordinates.RadialPairing
+public import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
+public import DifferentialGeometry.Geometry.Metric.ConeRadialCurve
+public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
+public import DifferentialGeometry.Topology.Manifold.ULift
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.DedekindDomain.Basic
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+open DifferentialGeometry.Geometry.Coordinates
+
+@[expose] public section
 
 section
 
@@ -19,7 +68,7 @@ noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
 
@@ -51,7 +100,6 @@ private theorem bilinear_form_prod_eq_of_radial_pairing
   rw [hsplit u a, hsplit v b]
   simp only [map_add, add_apply, hangular u v, hleft, hright, hrr, add_zero, zero_add]
 
-
 omit [SigmaCompactSpace M] in
 private theorem inner_angular_of_distance_cone_coordinates
     {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -73,12 +121,12 @@ private theorem inner_angular_of_distance_cone_coordinates
   have hmem (l : A) (hl : l ∈ K) (q : ℝ) (hq : q ∈ J) : phi (l, q) ∈ e.source :=
     htarget (phi.map_source (hsource.symm ▸ ⟨hl, hq⟩))
   have hmd (q : ℝ) (hq : q ∈ J) : MDifferentiableAt 𝓘(ℝ, A) I (fun l => phi (l, q)) k :=
-    (phi.mdifferentiableAt (by simp) (hsource.symm ▸ ⟨hk, hq⟩)).comp k
+    (phi.mdifferentiableAt (by decide) (hsource.symm ▸ ⟨hk, hq⟩)).comp k
       (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
   have hslice (q : ℝ) (hq : q ∈ J) (w : A) :
       mfderiv 𝓘(ℝ, A) I (fun l => phi (l, q)) k w =
         mfderiv (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) I phi (k, q) (w, 0) := by
-    have h := mfderiv_comp k (phi.mdifferentiableAt (by simp) (hsource.symm ▸ ⟨hk, hq⟩))
+    have h := mfderiv_comp k (phi.mdifferentiableAt (by decide) (hsource.symm ▸ ⟨hk, hq⟩))
       (mdifferentiableAt_id.prodMk mdifferentiableAt_const :
         MDifferentiableAt 𝓘(ℝ, A) (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) (fun l => (l, q)) k)
     simp only [id_eq] at h
@@ -155,9 +203,9 @@ theorem exists_cone_metric_coordinates_of_local_riemannian_distance_cone
   have hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U := (hr.mono hUe).sub contMDiffOn_const
   have hdf : ∀ y ∈ U, ∀ v : TangentSpace I y, mvfderiv I f y v = g.inner y (s y) v := by
     intro y hy v
-    change mvfderiv I (r - fun _ => r x) y v = _
+    rw [show f = r - (fun _ : M => r x) from rfl]
     rw [mvfderiv_sub (((hr y (hUe hy)).contMDiffAt
-      (e.open_source.mem_nhds (hUe hy))).mdifferentiableAt (by simp)) mdifferentiableAt_const,
+      (e.open_source.mem_nhds (hUe hy))).mdifferentiableAt (by decide)) mdifferentiableAt_const,
       mvfderiv_const, sub_zero, hs y hy, inner_gradientFun]
   obtain ⟨K, J, phi, hK, h0K, hJ, h0J, hsource, hcenter, htarget, hconn,
       hfphi, hrad, _⟩ := exists_local_flow_coordinates_of_unit_gradient g x hU hxU s hunit f
@@ -169,16 +217,16 @@ theorem exists_cone_metric_coordinates_of_local_riemannian_distance_cone
   have hradius (k : A) (hk : k ∈ K) (t : ℝ) (ht : t ∈ J) : r (phi (k, t)) = r x + t := by
     have h := hfphi k hk t ht
     change r (phi (k, t)) - r x = t at h
-    linarith
+    exact (sub_eq_iff_eq_add.mp h).trans (add_comm t (r x))
   have hcurve (k : A) (hk : k ∈ K) : ContMDiffOn 𝓘(ℝ, ℝ) I 1 (fun t => phi (k, t)) J := by
     intro t ht
     have hkt : (k, t) ∈ phi.source := hsource.symm ▸ ⟨hk, ht⟩
     have hpt := (phi.contMDiffOn_toFun _ hkt).contMDiffAt
       (phi.open_source.mem_nhds hkt)
-    exact ((hpt.comp t (contMDiffAt_const.prodMk contMDiffAt_id)).of_le (by simp)).contMDiffWithinAt
+    exact ((hpt.comp t (contMDiffAt_const.prodMk contMDiffAt_id)).of_le (by decide)).contMDiffWithinAt
   have hvelocity (k : A) (hk : k ∈ K) (t : ℝ) (ht : t ∈ J) :
       mfderiv 𝓘(ℝ, ℝ) I (fun q => phi (k, q)) t 1 = gradientFun g r (phi (k, t)) := by
-    have h := mfderiv_comp t (phi.mdifferentiableAt (by simp) (hsource.symm ▸ ⟨hk, ht⟩))
+    have h := mfderiv_comp t (phi.mdifferentiableAt (by decide) (hsource.symm ▸ ⟨hk, ht⟩))
       (mdifferentiableAt_const.prodMk mdifferentiableAt_id :
         MDifferentiableAt 𝓘(ℝ, ℝ) (L.prod 𝓘(ℝ, ℝ)) (fun q => (k, q)) t)
     rw [mfderiv_prod_right] at h
@@ -204,7 +252,7 @@ theorem exists_cone_metric_coordinates_of_local_riemannian_distance_cone
         (mfderiv (L.prod 𝓘(ℝ, ℝ)) I phi (k, t) (0, a))
         (mfderiv (L.prod 𝓘(ℝ, ℝ)) I phi (k, t) (u, b)) = a * b :=
     inner_mfderiv_radial_of_gradient_coordinate g s f phi hK hJ (by rw [hsource])
-      ((hf.mdifferentiableOn (by simp)).mono htarget) (fun y hy => hdf y (htarget hy)) hfphi hrad
+      ((hf.mdifferentiableOn (by decide)).mono htarget) (fun y hy => hdf y (htarget hy)) hfphi hrad
         hk ht u a b
   refine ⟨s, hunit x hxU, K, J, phi, hK, h0K, hJ, h0J, hsource, hcenter, htarget.trans hUe, ?_, ?_⟩
   · intro t ht
@@ -214,14 +262,13 @@ theorem exists_cone_metric_coordinates_of_local_riemannian_distance_cone
       (mfderiv (L.prod 𝓘(ℝ, ℝ)) I phi (k, t)) _ (g.symm _) (hmixed k hk t ht) (hang k hk t ht) u v
         a b
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart
 
 end
 
 end
 
 section
-
 
 noncomputable section
 
@@ -293,12 +340,12 @@ private def radialSlicePartialCoordinate
   let k : K := Classical.choice inferInstance
   let : Nonempty (radialSliceTarget K) :=
     ⟨⟨(k.1, 0), k.2, Set.mem_univ _⟩⟩
-  exact PartialDiffeomorph.liftTargetOpen
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.liftTargetOpen
     (radialSliceCoordinate K f r0).toPartialDiffeomorph rfl
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open TopologicalSpace Set
 
@@ -475,7 +522,7 @@ theorem cone_chart_of_rectangular_metric
   exact cone_chart_of_rectangular_metric_of_surface_diffeomorph g K f J hJ r0 hr0 hpos phi hsource
     hmetric
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart
 
 end
 
@@ -487,7 +534,7 @@ noncomputable section
 open Set
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 open DifferentialGeometry.Geometry.Connection
 
@@ -523,7 +570,7 @@ theorem exists_cone_chart_of_riemannianEDistOf_cone
   · exact cone_chart_of_rectangular_metric hperp g Kopen ⟨J, hJ⟩ h0J
       (e x).1 (hpos x hx) hpositive phi hsource hmetric
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart
 
 end
 
@@ -532,7 +579,7 @@ end
 noncomputable section
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric.ConeChart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -556,4 +603,4 @@ theorem exists_cone_chart_of_coneDistance
           hdist x hx y hy) hdim hp
   exact ⟨U, hpU, hsource, hchart⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric.ConeChart

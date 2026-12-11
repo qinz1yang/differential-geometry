@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.CohomologyWithSupportMayerVietoris
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
+module
+
+public import DifferentialGeometry.Topology.Homology.CohomologyWithSupportMayerVietoris
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 
-private def supportPairConnecting (n : ℕ) (U V : Set X) (K L : Compacts X)
+def supportPairConnecting (n : ℕ) (U V : Set X) (K L : Compacts X)
     (hKU : (K : Set X) ⊆ U) (hLV : (L : Set X) ⊆ V) :
     integralRelativeCohomology n ((K ⊔ L : Compacts X) : Set X)ᶜ →ₗ[ℤ]
       integralCompactlySupportedCohomology (n + 1) ↥(U ∩ V) :=
@@ -27,7 +31,7 @@ private theorem exists_compact_support_pair (U V : Set X) (hU : IsOpen U) (hV : 
     (show (K : Set X) ⊆ U ∪ V from hUV ▸ subset_univ _)
   exact ⟨⟨A, hA⟩, ⟨B, hB⟩, hAU, hBV, by change (K : Set X) ⊆ A ∪ B; rw [hK]⟩
 
-private def relativeSupportMap (n : ℕ) (K L : Compacts X) (h : K ≤ L) :
+def relativeSupportMap (n : ℕ) (K L : Compacts X) (h : K ≤ L) :
     integralRelativeCohomology n (K : Set X)ᶜ →ₗ[ℤ] integralRelativeCohomology n (L : Set X)ᶜ :=
   integralRelativeCohomologyMap n (ContinuousMap.id X)
     (show MapsTo (ContinuousMap.id X) (L : Set X)ᶜ (K : Set X)ᶜ from compl_subset_compl.mpr h)
@@ -45,7 +49,7 @@ omit [T2Space X] in
 private theorem relativeSupportMap_id (n : ℕ) (K : Compacts X) :
     relativeSupportMap n K K le_rfl = LinearMap.id := integralRelativeCohomologyMap_id n (K : Set X)ᶜ
 
-private def supportPairConnectingFrom (n : ℕ) (U V : Set X) (K A B : Compacts X)
+def supportPairConnectingFrom (n : ℕ) (U V : Set X) (K A B : Compacts X)
     (hK : K ≤ A ⊔ B) (hA : (A : Set X) ⊆ U) (hB : (B : Set X) ⊆ V) :
     integralRelativeCohomology n (K : Set X)ᶜ →ₗ[ℤ]
       integralCompactlySupportedCohomology (n + 1) ↥(U ∩ V) :=
@@ -95,14 +99,14 @@ private theorem supportPairConnectingFrom_independent (n : ℕ) (U V : Set X)
       (supportPairConnectingFrom_mono n U V K C D (A ⊔ C) (B ⊔ D) hK'
         le_sup_right le_sup_right hCU hDV (union_subset hAU hCU) (union_subset hBV hDV))
 
-private def supportCoverPair (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
+def supportCoverPair (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) (K : Compacts X) :
     { p : Compacts X × Compacts X // (p.1 : Set X) ⊆ U ∧ (p.2 : Set X) ⊆ V ∧ K ≤ p.1 ⊔ p.2 } :=
   Classical.choice (by
     obtain ⟨A, B, hA, hB, hK⟩ := exists_compact_support_pair U V hU hV hUV K
     exact ⟨⟨(A, B), hA, hB, hK⟩⟩)
 
-private def supportCoverConnectingAt (n : ℕ) (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
+def supportCoverConnectingAt (n : ℕ) (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) (K : Compacts X) :
     integralRelativeCohomology n (K : Set X)ᶜ →ₗ[ℤ]
       integralCompactlySupportedCohomology (n + 1) ↥(U ∩ V) :=
@@ -117,7 +121,7 @@ private theorem supportCoverConnectingAt_eq (n : ℕ) (U V : Set X)
       supportPairConnectingFrom n U V K A B hK hA hB := by
   exact supportPairConnectingFrom_independent n U V K _ _ A B _ hK _ _ hA hB
 
-private theorem supportCoverConnectingAt_mono (n : ℕ) (U V : Set X)
+theorem supportCoverConnectingAt_mono (n : ℕ) (U V : Set X)
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ)
     (K L : Compacts X) (hKL : K ≤ L)
     (α : integralRelativeCohomology n (K : Set X)ᶜ) :
@@ -129,7 +133,7 @@ private theorem supportCoverConnectingAt_mono (n : ℕ) (U V : Set X)
   exact congrArg (supportPairConnecting n U V A B hA hB)
     (LinearMap.congr_fun (relativeSupportMap_comp n K L (A ⊔ B) hKL hL) α)
 
-private def compactSupportCoverConnecting (n : ℕ)
+def compactSupportCoverConnecting (n : ℕ)
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) :
     integralCompactlySupportedCohomology n X →ₗ[ℤ]
       integralCompactlySupportedCohomology (n + 1) ↥(U ∩ V) :=
@@ -243,7 +247,6 @@ private theorem compact_support_inclusion_sum_zero_on_union (n : ℕ) (U V : Set
       (hV.preimage continuous_subtype_val) K
       (hK.trans inter_subset_right) α, add_neg_cancel]
 
-
 end DifferentialGeometry.Topology
 
 end
@@ -258,7 +261,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 
-private def unionIntersectionHomeomorph (U V : Set X) :
+def unionIntersectionHomeomorph (U V : Set X) :
     ↥((Subtype.val : ↥(U ∪ V) → X) ⁻¹' U ∩
       (Subtype.val : ↥(U ∪ V) → X) ⁻¹' V) ≃ₜ ↥(U ∩ V) :=
   _root_.Topology.IsEmbedding.subtypeVal.homeomorphOfSubsetRange
@@ -568,18 +571,28 @@ theorem integralCompactlySupportedCohomology_mayerVietoris_exact_inter
         integralCompactlySupportedMayerVietorisConnecting n U V hU hV y = x := by
   constructor
   · rintro ⟨hxU, hxV⟩
-    obtain ⟨K, hK, α, rfl⟩ := integralCompactlySupportedCohomologyOn_exists_representative
+    obtain ⟨K, hK, α, hα⟩ := integralCompactlySupportedCohomologyOn_exists_representative
       (n + 1) (U ∩ V) (hU.inter hV) x
-    rw [integralRelativeToCompactlySupportedCohomologyOn_inclusion (n + 1) (U ∩ V) U
-      inter_subset_left ((hU.inter hV).preimage continuous_subtype_val)] at hxU
-    rw [integralRelativeToCompactlySupportedCohomologyOn_inclusion (n + 1) (U ∩ V) V
-      inter_subset_right ((hU.inter hV).preimage continuous_subtype_val)] at hxV
+    have hxU' := (integralRelativeToCompactlySupportedCohomologyOn_inclusion
+      (n + 1) (U ∩ V) U inter_subset_left
+      ((hU.inter hV).preimage continuous_subtype_val) K hK α).symm.trans
+      ((congrArg (integralCompactlySupportedCohomologyPushforward (n + 1)
+        (ContinuousMap.inclusion (inter_subset_left : U ∩ V ⊆ U))
+        (_root_.Topology.IsOpenEmbedding.inclusion inter_subset_left
+          ((hU.inter hV).preimage continuous_subtype_val))) hα).trans hxU)
+    have hxV' := (integralRelativeToCompactlySupportedCohomologyOn_inclusion
+      (n + 1) (U ∩ V) V inter_subset_right
+      ((hU.inter hV).preimage continuous_subtype_val) K hK α).symm.trans
+      ((congrArg (integralCompactlySupportedCohomologyPushforward (n + 1)
+        (ContinuousMap.inclusion (inter_subset_right : U ∩ V ⊆ V))
+        (_root_.Topology.IsOpenEmbedding.inclusion inter_subset_right
+          ((hU.inter hV).preimage continuous_subtype_val))) hα).trans hxV)
     obtain ⟨A, hA, hKA, hαA⟩ :=
       (integralRelativeToCompactlySupportedCohomologyOn_eq_zero_iff (n + 1) U hU K
-        (hK.trans inter_subset_left) α).1 hxU
+        (hK.trans inter_subset_left) α).1 hxU'
     obtain ⟨B, hB, hKB, hαB⟩ :=
       (integralRelativeToCompactlySupportedCohomologyOn_eq_zero_iff (n + 1) V hV K
-        (hK.trans inter_subset_right) α).1 hxV
+        (hK.trans inter_subset_right) α).1 hxV'
     let β := relativeSupportMap (n + 1) K (A ⊓ B) (le_inf hKA hKB) α
     have hβA : relativeSupportMap (n + 1) (A ⊓ B) A inf_le_left β = 0 :=
       (LinearMap.congr_fun (relativeSupportMap_comp (n + 1) K (A ⊓ B) A
@@ -592,30 +605,48 @@ theorem integralCompactlySupportedCohomology_mayerVietoris_exact_inter
         A.isCompact.isClosed B.isCompact.isClosed β).1 ⟨hβA, hβB⟩
     refine ⟨integralRelativeToCompactlySupportedCohomologyOn n (U ∪ V) (A ⊔ B)
       (union_subset_union hA hB) γ, ?_⟩
-    rw [integralCompactlySupportedMayerVietorisConnecting_representative
-      n U V hU hV A B hA hB, hγ]
-    exact integralRelativeToCompactlySupportedCohomologyOn_mono (n + 1) (U ∩ V)
-      K (A ⊓ B) (le_inf hKA hKB) hK _ α
-  · rintro ⟨y, rfl⟩
-    obtain ⟨K, hKUV, α, rfl⟩ := integralCompactlySupportedCohomologyOn_exists_representative n
+    exact (integralCompactlySupportedMayerVietorisConnecting_representative
+      n U V hU hV A B hA hB γ).trans
+      ((congrArg (integralRelativeToCompactlySupportedCohomologyOn (n + 1) (U ∩ V)
+        (A ⊓ B) (fun _ hx => ⟨hA hx.1, hB hx.2⟩)) hγ).trans
+        ((integralRelativeToCompactlySupportedCohomologyOn_mono (n + 1) (U ∩ V)
+          K (A ⊓ B) (le_inf hKA hKB) hK _ α).trans hα))
+  · rintro ⟨y, hy⟩
+    obtain ⟨K, hKUV, α, hα⟩ := integralCompactlySupportedCohomologyOn_exists_representative n
       (U ∪ V) (hU.union hV) y
     obtain ⟨A, B, hA, hB, hK⟩ := exists_compact_support_pair_in_union U V hU hV K hKUV
-    rw [← integralRelativeToCompactlySupportedCohomologyOn_mono n (U ∪ V) K (A ⊔ B) hK
-        hKUV (union_subset_union hA hB) α,
-      integralCompactlySupportedMayerVietorisConnecting_representative
-        n U V hU hV A B hA hB]
+    let α' := relativeSupportMap n K (A ⊔ B) hK α
+    let β := integralCohomologyWithSupportMayerVietorisConnecting n (A : Set X) (B : Set X)
+      A.isCompact.isClosed B.isCompact.isClosed α'
+    have hrep := integralRelativeToCompactlySupportedCohomologyOn_mono n (U ∪ V)
+      K (A ⊔ B) hK hKUV (union_subset_union hA hB) α
+    have hconnect := hy.symm.trans
+      ((congrArg (integralCompactlySupportedMayerVietorisConnecting n U V hU hV)
+        (hrep.trans hα).symm).trans
+        (integralCompactlySupportedMayerVietorisConnecting_representative
+          n U V hU hV A B hA hB α'))
     have hzero := (integralCohomologyWithSupport_mayerVietoris_exact_inter n
-      (A : Set X) (B : Set X) A.isCompact.isClosed B.isCompact.isClosed _).2
-      ⟨relativeSupportMap n K (A ⊔ B) hK α, rfl⟩
-    constructor
-    · erw [integralRelativeToCompactlySupportedCohomologyOn_inclusion (n + 1) (U ∩ V) U
-        inter_subset_left ((hU.inter hV).preimage continuous_subtype_val)]
-      erw [← integralRelativeToCompactlySupportedCohomologyOn_mono (n + 1) U
-        (A ⊓ B) A inf_le_left _ hA, hzero.1, map_zero]
-    · erw [integralRelativeToCompactlySupportedCohomologyOn_inclusion (n + 1) (U ∩ V) V
-        inter_subset_right ((hU.inter hV).preimage continuous_subtype_val)]
-      erw [← integralRelativeToCompactlySupportedCohomologyOn_mono (n + 1) V
-        (A ⊓ B) B inf_le_right _ hB, hzero.2, map_zero]
+      (A : Set X) (B : Set X) A.isCompact.isClosed B.isCompact.isClosed β).2 ⟨α', rfl⟩
+    have hzero_on (W : Set X) (hIW : U ∩ V ⊆ W) (L : Compacts X)
+        (hL : (L : Set X) ⊆ W) (hABL : A ⊓ B ≤ L)
+        (hz : relativeSupportMap (n + 1) (A ⊓ B) L hABL β = 0) :
+        integralCompactlySupportedCohomologyPushforward (n + 1)
+          (ContinuousMap.inclusion hIW)
+          (_root_.Topology.IsOpenEmbedding.inclusion hIW
+            ((hU.inter hV).preimage continuous_subtype_val)) x = 0 :=
+      (congrArg (integralCompactlySupportedCohomologyPushforward (n + 1)
+        (ContinuousMap.inclusion hIW)
+        (_root_.Topology.IsOpenEmbedding.inclusion hIW
+          ((hU.inter hV).preimage continuous_subtype_val))) hconnect).trans
+        ((integralRelativeToCompactlySupportedCohomologyOn_inclusion (n + 1) (U ∩ V) W
+          hIW ((hU.inter hV).preimage continuous_subtype_val) (A ⊓ B)
+          (fun _ hx => ⟨hA hx.1, hB hx.2⟩) β).trans
+          ((integralRelativeToCompactlySupportedCohomologyOn_mono (n + 1) W
+            (A ⊓ B) L hABL _ hL β).symm.trans
+            ((congrArg (integralRelativeToCompactlySupportedCohomologyOn (n + 1) W L hL)
+              hz).trans (map_zero _))))
+    exact ⟨hzero_on U inter_subset_left A hA inf_le_left hzero.1,
+      hzero_on V inter_subset_right B hB inf_le_right hzero.2⟩
 
 private abbrev intersectionPushforward (n : ℕ) (U V U' V' : Set X)
     (hUU' : U ⊆ U') (hVV' : V ⊆ V') (hU : IsOpen U) (hV : IsOpen V) :=
@@ -689,7 +720,6 @@ theorem integralCompactlySupportedMayerVietorisConnecting_natural
       hKCD hK (union_subset_union hA hB) α
   rw [← hre]
   exact connecting_natural_representative n U V U' V' hU hV hU' hV' hUU' hVV' C D hA hB β
-
 
 end DifferentialGeometry.Topology
 end

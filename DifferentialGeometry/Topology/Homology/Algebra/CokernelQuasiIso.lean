@@ -1,18 +1,20 @@
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+module
+
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} {c : ComplexShape ι}
   {A K B L : _root_.HomologicalComplex C c}
   (i : A ⟶ K) (j : B ⟶ L)
 
-
 abbrev cokernelSequence : ShortComplex (_root_.HomologicalComplex C c) :=
   ShortComplex.mk i (cokernel.π i) (cokernel.condition i)
-
 
 theorem cokernelSequence_shortExact [Mono i] : (cokernelSequence i).ShortExact where
   exact := ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel i)
@@ -31,4 +33,4 @@ theorem quasiIso_cokernel_map [Mono i] [Mono j]
   exact _root_.HomologicalComplex.HomologySequence.quasiIso_τ₃ φ
     (cokernelSequence_shortExact i) (cokernelSequence_shortExact j) ha hb
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

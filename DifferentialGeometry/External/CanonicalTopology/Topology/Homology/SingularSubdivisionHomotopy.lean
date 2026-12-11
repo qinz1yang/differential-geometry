@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionBoundary
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.UniversalHomotopyBoundary
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionBoundary
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.UniversalHomotopyBoundary
+
+@[expose] public section
 
 /-! # The same subdivision homotopy on the original full singular chains -/
 

@@ -1,94 +1,51 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-import DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.ProductTwoTerm
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RicciRHSRealizeJet
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ChartComponentIdentity
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.InverseMetricDifferenceCoefficient
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.CurvatureCoefficientField
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Realization.Section
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.Application
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.SymmetricCoefficientBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.PrincipalCoefficientBackgroundJetBounds
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealization
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHigherOrderCoefficientField
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartLieDerivative
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.RemainderOrderSplit
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2JetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.ChartComponents
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.L2JetBound
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.SecondOrderTerm.L2JetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.Application
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartLieDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealization
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHigherOrderCoefficientField
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open MeasureTheory Set Filter Topology Bundle Manifold
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq riemannianFiberNormSq_add_le
   riemannianFiberNormSq_nonneg riemannianFiberNormSq_sub_le)
 
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
-    DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Geometry.Operator
   (extChartAt_target_subset_interior_of_boundaryless)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField
-  pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness
-  linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero
-  exists_linearizedRicci_covariantJet_coeffFields ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply
-  linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz
-  linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff
-  linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff
-  linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth
-  linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff
-  exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand
-  unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
-  ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
-  riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.Geometry.Connection.CovariantGradient (covGrad)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel (unitModel unitTensor)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (smoothCcTensor_ext_of_unitModel domDomCongrSection riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric (pathIntegralCoeffField pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition (linearizedRicciCovariantJetJointSmoothness linearizedRicciCovariantJetJointSmoothness_zero linearizedRicciSecondOrderFieldLichnerowicz linearizedRicciOrderZeroBaseCoeff linearizedRicciFirstOrderBaseCoeff traceHessianCoeff ricciFirstOrderKoszulCoeff unitModel_eq_ccTensorBilin_local)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField (linearizedRicciCovariantJetJointContinuity exists_linearizedRicciOrder1DivCoeff ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderCorrectionField linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand unitModel_basis_expand_two)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (ricciDeTurckPrincipalCoefficient ccTensor02Symm ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral (operatorFieldApplication_zero_left)
+
+open DifferentialGeometry.Geometry.Metric.DeTurck (deTurckVF)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
   ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
   realizedRicciChartSum
   hasDerivAt_realizedRicciChartSum metricPerturbationPath)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (symmAbsorbedCoeff symmAbsorbedCoeff_operatorFieldApplication_eq exists_iteratedCovGrad_unitModel_domDomCongrSection
-  symmAbsorbedCoeff_riemannianFiberNormSq_le symmAbsorbedCoeff_jet_le)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (symmAbsorbedCoeff symmAbsorbedCoeff_operatorFieldApplication_eq)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (exists_iteratedCovGrad_unitModel_domDomCongrSection)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation (symmAbsorbedCoeff_riemannianFiberNormSq_le symmAbsorbedCoeff_jet_le)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -97,24 +54,25 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+  FiniteDimensional.completeSpace ℝ E
 
-open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+open DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace (cometricLmodel)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (lieDeTurckChartSlope deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
-  deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
-  deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection
-  deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib
-  domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA
-  deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference (deTurckLieCoeffField)
+open DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck (deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
+open DifferentialGeometry.Geometry.Operator.Tensor (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie (deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib domDomCongrFibPerm_apply deTurckLieSecondOrderDivSlotPermA deTurckLieSecondOrderDivSlotPermATranspose)
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition (traceHessianFib domDomCongrFib_apply traceHessianSlotPerm traceHessianCoeff_toSection)
 
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+
+
+
+
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
-open Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma de_turck_term_fibre_const_eq_one_of_finrank_eq_one (h1 : Module.finrank ℝ E = 1) :
@@ -183,211 +141,7 @@ lemma background_coefficient_le_deTurckTermFibreConst_polynomial (n : ℕ) (hn :
       sq_nonneg (f - 2 * Real.sqrt 2)]
   nlinarith only [hcore, hf0, mul_nonneg hc0 hf0, hfge, hs2lb, hs2]
 
-omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma metricCcTensor_unitModel_apply (g₀ g : SmoothRiemannianMetric I M) (x : M)
-    (m : Fin 2 → E) :
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel (I := I) (M := M) g₀ 2
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-          (M := M) g₀ g) x m =
-      g.inner x (m 0) (m 1) := by
-  have hbase : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel (I := I)
-      (M := M) g₀ 2
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-        (M := M) g₀ g) x =
-      Tensor0SSpace.toModel
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensorFib (I := I)
-          g x) := by
-    rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel]
-    change Tensor0SSpace.toModel
-        ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensorFib (I := I)
-            g x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x)
-            (1 : ℝ))) =
-      Tensor0SSpace.toModel
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensorFib (I := I)
-          g x)
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rw [hbase]
-  rfl
-
 omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem eq_metricDifferenceCcTensor_of_inner_add (g₀ g₁ : SmoothRiemannianMetric I M)
-    (P : SmoothCcTensor g₀ 0 2)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
-    (hPsymm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ P x v w = smoothCcTensorBilinForm (I := I) g₀ P x w v) :
-    P = DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-      (I := I) (M := M) g₀ g₁ := by
-  have hsymm : ccTensor02Symm (I := I) (M := M) g₀ P = P :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g₀ P hPsymm
-  have hmd : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-      (I := I) (M := M) g₀ g₁ =
-      ccTensor02Symm (I := I) (M := M) g₀ P := by
-    refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
-    refine ContinuousMultilinearMap.ext (fun m => ?_)
-    rw [show DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-        (I := I) (M := M) g₀ g₁ =
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-          (M := M) g₀ g₁ -
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-          (M := M) g₀ g₀
-        from rfl]
-    rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) (M := M) g₀ 2
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-        (M := M) g₀ g₁)
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricCcTensor (I := I)
-        (M := M) g₀ g₀) x]
-    rw [sub_apply]
-    rw [metricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₁ x m,
-      metricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₀ x m]
-    rw [show DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel (I := I)
-        (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ P) x m =
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel (I := I) (M := M)
-          g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ P) x ![m 0, m 1] from by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl]
-    rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀
-      (ccTensor02Symm (I := I) (M := M) g₀ P) x (m 0) (m 1)]
-    rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ P x (m 0) (m 1)]
-    rw [htie x (m 0) (m 1)]
-    ring
-  rw [hmd, hsymm]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private theorem ccTensor22_ext_of_operatorFieldApplication (g₀ : SmoothRiemannianMetric I M)
-    (C D : SmoothCcTensor g₀ 2 2)
-    (h : ∀ W : SmoothCcTensor g₀ 0 2,
-      operatorFieldApply (I := I) (M := M) g₀ 2 2 C W = operatorFieldApply (I := I) (M := M) g₀ 2 2
-        D W) : C = D := by
-  classical
-  refine SmoothCcTensor.ext ?_
-  refine ContMDiffSection.ext (fun x => ?_)
-  refine tensorRSSpace_ext 2 2 x (fun u => ?_)
-  set V : TensorRSSpace 0 2 I x :=
-    (show TensorRSSpace 0 2 I x from
-      ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight u))
-    with hV_def
-  obtain ⟨σW, hσW⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (n := (⊤ : ℕ∞)) (F := TensorRSModel 0 2 ℝ E)
-    (V := fun z : M => TensorRSSpace 0 2 I z) x V
-  set W₀ : SmoothCcTensor g₀ 0 2 :=
-    { toSection := σW
-      hasCompactSupport := HasCompactSupport.of_compactSpace _ } with hW₀_def
-  have h1 : (operatorFieldApply (I := I) (M := M) g₀ 2 2 C W₀).toSection x =
-      (operatorFieldApply (I := I) (M := M) g₀ 2 2 D W₀).toSection x := by
-    rw [h W₀]
-  have h2 : (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from C.toSection x)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitTensor (I := I)
-          (M := M) x)) =
-      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from D.toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitTensor (I := I)
-            (M := M) x)) := by
-    have h1' := congrArg (fun (T : TensorRSSpace 0 2 I x) =>
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from T)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitTensor (I := I)
-          (M := M) x)) h1
-    exact h1'
-  have hWval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W₀.toSection x)
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitTensor (I := I)
-        (M := M) x) = u := by
-    rw [show W₀.toSection x = V from hσW, hV_def]
-    change ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight u)
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x)
-          (1 : ℝ)) = u
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rw [hWval] at h2
-  exact h2
-
-omit [SigmaCompactSpace M] in
-theorem half_ricciOrderZeroRiemannCoeff_difference_eq_residualFieldSum_add_kernelContraction
-    (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
-    (hPsymm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ P x v w = smoothCcTensorBilinForm (I := I) g₀ P x w v) :
-    (1 / 2 : ℝ) •
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
-            (I := I) (M := M) g₀ g₁
-          - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
-            (I := I) (M := M) g₀ g₀) =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
-          (I := I) (M := M) g₀ g₁
-        + Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-            (I := I) (M := M) g₀ g₁
-        + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionField
-            (I := I) (M := M) g₀ g₁
-            (iteratedCovGrad (I := I) g₀ 0 2 2 P)
-            (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
-            (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1 := by
-  classical
-  have hP := eq_metricDifferenceCcTensor_of_inner_add (I := I) (M := M) g₀ g₁ P htie hPsymm
-  rw [hP]
-  refine ccTensor22_ext_of_operatorFieldApplication (I := I) (M := M) g₀ _ _ (fun W => ?_)
-  have hprim :=
-    ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
-      (I := I) (M := M) g₀ g₁ P htie hPsymm W
-  rw [hP] at hprim
-  rw [operatorFieldApplication_smul_left (I := I) (M := M) g₀ 2 2,
-    operatorFieldApplication_sub_left (I := I) (M := M) g₀ 2 2]
-  rw [hprim]
-  rw [show (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-        (Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
-            (I := I) (M := M) g₀ g₁
-          - Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
-            (I := I) (M := M) g₀ g₀)
-        (ccInputSlotSwapField (I := I) (M := M) g₀)
-      + (1 / 2 : ℝ) •
-          Analysis.Parabolic.TensorSpectral.ricciCovariantTermSharpGradKoszulResidualField
-            (I := I) (M := M) g₀ g₁
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-              (I := I) (M := M) g₀ g₁)
-      - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderField
-          (I := I) (M := M) g₀ g₁
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-            (I := I) (M := M) g₀ g₁)) =
-      Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-        (I := I) (M := M) g₀ g₁ from rfl]
-  rw [operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
-      (I := I) (M := M) g₀ g₁)
-    (Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-      (I := I) (M := M) g₀ g₁) W]
-  rw [operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
-        (I := I) (M := M) g₀ g₁
-      + Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-        (I := I) (M := M) g₀ g₁)
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionField
-      (I := I) (M := M) g₀ g₁
-      (iteratedCovGrad (I := I) g₀ 0 2 2
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-          (I := I) (M := M) g₀ g₁))
-      (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
-      (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1) W]
-  rw [operatorFieldApplication_add_left (I := I) (M := M) g₀ 2 2
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
-      (I := I) (M := M) g₀ g₁)
-    (Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-      (I := I) (M := M) g₀ g₁) W]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.operatorFieldApplication_decompositionKernelContractionField
-    (I := I) (M := M) g₀ g₁
-    (iteratedCovGrad (I := I) g₀ 0 2 2
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
-        (I := I) (M := M) g₀ g₁))
-    (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
-    (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1 W]
-
 theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField_boundedFactorGridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1) :
@@ -396,16 +150,16 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
           δ)
         (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-            ((iteratedCovGrad (I := I) g₀ 2 2 i
-              (Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+              (Parabolic.RicciLinearization.ResidualCoefficient.backgroundRicciCommutatorDiffDecompositionRemainderField
                 (I := I) (M := M) g₀ g₁)).toSection x) ≤
-          C i * Combinatorics.boundedFactorGridWindow
+          C i * Sobolev.boundedFactorGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3) := by
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3) := by
   classical
   obtain ⟨CB, hCB_nn, hCB⟩ :=
     riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroBackgroundRCommCoeffDiff_gridWindow_le
@@ -432,28 +186,28 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField
       positivity, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound i x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
-    ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
+    ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
   have hb_nn : ∀ l, 0 ≤ b l :=
     fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _
-  set w : ℝ := Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) with hw_def
-  have hw_nn : 0 ≤ w := Combinatorics.boundedFactorGridWindow_nonneg b hb_nn (i + 1) (i + 3)
+  set w : ℝ := Sobolev.boundedFactorGridWindow b (i + 1) (i + 3) with hw_def
+  have hw_nn : 0 ≤ w := Sobolev.boundedFactorGridWindow_nonneg b hb_nn (i + 1) (i + 3)
   have hbg_eq :
-    Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
+    Parabolic.RicciLinearization.ResidualCoefficient.backgroundRicciCommutatorDiffDecompositionRemainderField
       (I := I) (M := M) g₀ g₁ =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-        (Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+      OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
+        (Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
             (I := I) (M := M) g₀ g₁
-          - Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+          - Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
             (I := I) (M := M) g₀ g₀)
         (ccInputSlotSwapField (I := I) (M := M) g₀)
       + (1 / 2 : ℝ) •
-          Analysis.Parabolic.TensorSpectral.ricciCovariantTermSharpGradKoszulResidualField
+          Parabolic.RicciLinearization.ResidualCoefficient.ricciCovariantTermSharpGradKoszulResidualField
             (I := I) (M := M) g₀ g₁
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
+            (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor
               (I := I) (M := M) g₀ g₁)
-      - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderField
+      - DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ricciContractionRemainderField
           (I := I) (M := M) g₀ g₁
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
+          (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor
             (I := I) (M := M) g₀ g₁) := rfl
   rw [hbg_eq]
   rw [iteratedCovGrad_sub (I := I) g₀ 2 2 i, iteratedCovGrad_add (I := I) g₀ 2 2 i]
@@ -463,35 +217,35 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField
       (I := I) (M := M) g₀ (r := 2) (s := 2 + i)]
   refine le_trans (riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 2 (2 + i) x _ _) ?_
   have hsplit2 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 (2 + i) x
-    ((iteratedCovGrad (I := I) g₀ 2 2 i
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-        (Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+    ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+      (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
+        (Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
             (I := I) (M := M) g₀ g₁
-          - Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+          - Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
             (I := I) (M := M) g₀ g₀)
         (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x)
-    ((iteratedCovGrad (I := I) g₀ 2 2 i
+    ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
       ((1 / 2 : ℝ) •
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCovariantTermSharpGradKoszulResidualField
+        DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ricciCovariantTermSharpGradKoszulResidualField
           (I := I) (M := M) g₀ g₁
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
+          (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor
             (I := I) (M := M) g₀ g₁))).toSection x)
   have hA : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-      ((iteratedCovGrad (I := I) g₀ 2 2 i
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
-          (Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
+          (Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
               (I := I) (M := M) g₀ g₁
-            - Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+            - Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
               (I := I) (M := M) g₀ g₀)
           (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x) ≤
       (diagonalGridGrowthFactor (E := E) i *
         ∑ i' ∈ Finset.range (i + 1), CB i' * ∑ l ∈ Finset.range (i + 1 - i'), SW l) * w := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
       (I := I) (M := M) g₀ i 2 2 2
-      (Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+      (Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
           (I := I) (M := M) g₀ g₁
-        - Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+        - Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
           (I := I) (M := M) g₀ g₀)
       (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_
     have hrhs : (diagonalGridGrowthFactor (E := E) i *
@@ -507,50 +261,50 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField
     refine Finset.sum_le_sum (fun i' hi' => ?_)
     have hi'le : i' ≤ i := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi')
     have hBGi' : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i') x
-        ((iteratedCovGrad (I := I) g₀ 2 2 i'
-          (Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i'
+          (Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
               (I := I) (M := M) g₀ g₁
-            - Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
+            - Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ricciOrderZeroBackgroundCurvatureCoeffField
               (I := I) (M := M) g₀ g₀)).toSection x) ≤ CB i' * w := by
       refine le_trans (hCB g₁ P htie hδ_le hδ0 hbound i' x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCB_nn i')
       rw [hw_def]
-      exact Combinatorics.boundedFactorGridWindow_mono b hb_nn
+      exact Sobolev.boundedFactorGridWindow_mono b hb_nn
         (by omega) (by omega)
     refine mul_le_mul hBGi' ?_ ?_ (mul_nonneg (hCB_nn i') hw_nn)
     · refine Finset.sum_le_sum (fun l _ => hSW l x)
     · exact Finset.sum_nonneg (fun l _ =>
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (2 + l) x _)
   have hS : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-      ((iteratedCovGrad (I := I) g₀ 2 2 i
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
         ((1 / 2 : ℝ) •
-          Analysis.Parabolic.TensorSpectral.ricciCovariantTermSharpGradKoszulResidualField
+          Parabolic.RicciLinearization.ResidualCoefficient.ricciCovariantTermSharpGradKoszulResidualField
             (I := I) (M := M) g₀ g₁
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
+            (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor
               (I := I) (M := M) g₀ g₁))).toSection x) ≤
       ((1 / 2 : ℝ) ^ 2 * CS i) * w := by
     rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul (I := I) (M := M) g₀ 2 2 i (1 / 2)]
-    rw [show (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCovariantTermSharpGradKoszulResidualField
+    rw [show (((1 / 2 : ℝ) • CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+        (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ricciCovariantTermSharpGradKoszulResidualField
           (I := I) (M := M) g₀ g₁
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
+          (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor
             (I := I) (M := M) g₀ g₁))).toSection x) =
-        (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g₀ 2 2 i
-          (Analysis.Parabolic.TensorSpectral.ricciCovariantTermSharpGradKoszulResidualField
+        (1 / 2 : ℝ) • (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+          (Parabolic.RicciLinearization.ResidualCoefficient.ricciCovariantTermSharpGradKoszulResidualField
             (I := I) (M := M) g₀ g₁
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
+            (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor
               (I := I) (M := M) g₀ g₁))).toSection x from by
       rw [SmoothCcTensor.toSection_smul]
       rfl]
-    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2) _]
+    rw [DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2) _]
     rw [mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_ (by positivity)
     exact hCS g₁ P htie hδ_le hδ0 hbound i x
   have hR : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-      ((iteratedCovGrad (I := I) g₀ 2 2 i
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciContractionRemainderField
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+        (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.ricciContractionRemainderField
           (I := I) (M := M) g₀ g₁
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.metricDifferenceCcTensor
+          (DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.metricDifferenceCcTensor
             (I := I) (M := M) g₀ g₁))).toSection x) ≤ CR i * w :=
     hCR g₁ P htie hδ_le hδ0 hbound i x
   nlinarith [hsplit2, hA, hS, hR, hw_nn]

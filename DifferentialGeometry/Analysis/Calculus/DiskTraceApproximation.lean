@@ -1,24 +1,29 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
-import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Topology.Sequences
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
+public import DifferentialGeometry.Analysis.Integration.BallBoundary
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.EMetricSpace.UniformBoundary
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Calculus
 
 open DifferentialGeometry.Topology
 
@@ -29,12 +34,6 @@ def IsDiskCollarCutoff (χ : ℂ → ℝ) (δ : ℝ) : Prop :=
 
 def diskCollarClamp (δ : ℝ) (z : ℂ) : ℝ :=
   (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ) : Set.Icc (0 : ℝ) 1)
-
-theorem diskCollarClamp_nonneg (δ : ℝ) (z : ℂ) : 0 ≤ diskCollarClamp δ z :=
-  (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ)).2.1
-
-theorem diskCollarClamp_le_one (δ : ℝ) (z : ℂ) : diskCollarClamp δ z ≤ 1 :=
-  (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ)).2.2
 
 theorem diskCollarClamp_eq_zero {δ : ℝ} (hδ : 0 < δ) {z : ℂ} (hz : ‖z‖ ≤ 1 - 2 * δ) :
     diskCollarClamp δ z = 0 := by
@@ -56,7 +55,8 @@ theorem continuous_diskCollarClamp (δ : ℝ) : Continuous (diskCollarClamp δ) 
 
 theorem isDiskCollarCutoff_diskCollarClamp {δ : ℝ} (hδ : 0 < δ) :
     IsDiskCollarCutoff (diskCollarClamp δ) δ :=
-  ⟨hδ, diskCollarClamp_nonneg δ, diskCollarClamp_le_one δ,
+  ⟨hδ, fun z => (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ)).2.1,
+    fun z => (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ)).2.2,
     fun _ hz => diskCollarClamp_eq_zero hδ hz, fun _ hz => diskCollarClamp_eq_one hδ hz⟩
 
 theorem diskBoundary_norm_coe (θ : loopCircle) :
@@ -83,34 +83,63 @@ theorem exists_forall_norm_le_of_continuous_eq_zero_on_sphere
     ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ z : ℂ, ‖z‖ ≤ 1 → 1 - 2 * δ < ‖z‖ → ‖φ z‖ ≤ ε := by
   intro ε hε
-  by_contra hcon
-  push Not at hcon
-  have hex : ∀ n : ℕ, ∃ z : ℂ,
-      ‖z‖ ≤ 1 ∧ 1 - 2 * (1 / ((n : ℝ) + 1)) < ‖z‖ ∧ ε < ‖φ z‖ :=
-    fun n => hcon (1 / ((n : ℝ) + 1)) (by positivity)
-  choose z hz1 hz2 hz3 using hex
-  obtain ⟨a, ha, ψ, hψ, hlim⟩ :=
-    IsCompact.tendsto_subseq (isCompact_closedBall (0 : ℂ) 1) (fun n => by
-      simpa only [Metric.mem_closedBall, dist_zero_right] using hz1 n)
-  have hψtend : Tendsto ψ atTop atTop := hψ.tendsto_atTop
-  have hdiv : Tendsto (fun n : ℕ => 1 / ((ψ n : ℝ) + 1)) atTop (𝓝 0) :=
-    tendsto_one_div_add_atTop_nhds_zero_nat.comp hψtend
-  have hlower : Tendsto (fun n : ℕ => 1 - 2 * (1 / ((ψ n : ℝ) + 1))) atTop (𝓝 1) := by
-    simpa using tendsto_const_nhds.sub (hdiv.const_mul 2)
-  have hnorm : Tendsto (fun n : ℕ => ‖z (ψ n)‖) atTop (𝓝 ‖a‖) := hlim.norm
-  have hle_one : (1 : ℝ) ≤ ‖a‖ :=
-    le_of_tendsto_of_tendsto hlower hnorm
-      (Eventually.of_forall fun n => (hz2 (ψ n)).le)
-  have hnorm_le : ‖a‖ ≤ 1 := by
-    simpa only [Metric.mem_closedBall, dist_zero_right] using ha
-  have hnorma : ‖a‖ = 1 := le_antisymm hnorm_le hle_one
-  have hzero : ‖φ a‖ = 0 := by rw [h0 a hnorma, norm_zero]
-  have hphilim : Tendsto (fun n : ℕ => ‖φ (z (ψ n))‖) atTop (𝓝 ‖φ a‖) :=
-    ((hφ.tendsto a).comp hlim).norm
-  have hge : ε ≤ ‖φ a‖ :=
-    le_of_tendsto_of_tendsto tendsto_const_nhds hphilim
-      (Eventually.of_forall fun n => (hz3 (ψ n)).le)
-  linarith
+  let X := Metric.closedBall (0 : ℂ) 1
+  let f : X → F := fun z => φ (z : ℂ)
+  let K : Set X := {z | (z : ℂ) ∈ Metric.sphere (0 : ℂ) 1}
+  have hf : Continuous f := hφ.comp continuous_subtype_val
+  have hK : IsClosed K := Metric.isClosed_sphere.preimage continuous_subtype_val
+  have h0K : ∀ x ∈ K, f x = 0 := by
+    intro x hx
+    change (x : ℂ) ∈ Metric.sphere (0 : ℂ) 1 at hx
+    exact h0 (x : ℂ) (by simpa only [Metric.mem_sphere, dist_zero_right] using hx)
+  obtain ⟨U, hUo, hKU, hbound⟩ :=
+    exists_isOpen_superset_forall_norm_le_of_continuous_eq_zero_on_isClosed
+      (X := X) (F := F) hf hK h0K hε
+  obtain ⟨η, hηpos, hηU⟩ := hK.isCompact.exists_thickening_subset_open hUo hKU
+  let δ : ℝ := min (η / 2) (1 / 4)
+  have hδpos : 0 < δ := lt_min (half_pos hηpos) (by norm_num)
+  refine ⟨δ, hδpos, ?_⟩
+  intro z hz1 hz2
+  have hδleη : 2 * δ ≤ η := by
+    have h := min_le_left (η / 2) (1 / 4)
+    dsimp only [δ]
+    linarith
+  have hδle : δ ≤ 1 / 4 := min_le_right (η / 2) (1 / 4)
+  have hzpos : 0 < ‖z‖ := by linarith
+  let w : ℂ := (‖z‖⁻¹ : ℝ) • z
+  have hwnorm : ‖w‖ = 1 := by
+    dsimp only [w]
+    calc
+      ‖(‖z‖⁻¹ : ℝ) • z‖ = |‖z‖⁻¹| * ‖z‖ := norm_smul _ _
+      _ = ‖z‖⁻¹ * ‖z‖ := by rw [abs_of_pos (inv_pos.mpr hzpos)]
+      _ = 1 := inv_mul_cancel₀ hzpos.ne'
+  let x : X := ⟨z, by
+    change z ∈ Metric.closedBall (0 : ℂ) 1
+    simpa only [Metric.mem_closedBall, dist_zero_right] using hz1⟩
+  let y : X := ⟨w, by
+    change w ∈ Metric.closedBall (0 : ℂ) 1
+    rw [Metric.mem_closedBall, dist_zero_right, hwnorm]⟩
+  have hyK : y ∈ K := by
+    change w ∈ Metric.sphere (0 : ℂ) 1
+    simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm
+  have hzdist : dist x y = 1 - ‖z‖ := by
+    change dist z w = 1 - ‖z‖
+    have hxeq : z = ‖z‖ • w := by
+      symm
+      dsimp only [w]
+      rw [smul_smul, mul_inv_cancel₀ hzpos.ne', one_smul]
+    rw [dist_eq_norm]
+    nth_rewrite 1 [hxeq]
+    have hsub : (‖z‖ : ℝ) • w - w = (‖z‖ - 1) • w := by
+      simp only [sub_smul, one_smul]
+    rw [hsub, norm_smul, Real.norm_eq_abs, hwnorm, mul_one,
+      abs_of_nonpos (by linarith)]
+    ring
+  have hzthick : x ∈ Metric.thickening (2 * δ) K := by
+    rw [Metric.mem_thickening_iff]
+    exact ⟨y, hyK, by rw [hzdist]; linarith⟩
+  have hxU : x ∈ U := hηU (Metric.thickening_mono hδleη K hzthick)
+  simpa only [f, x] using hbound x hxU
 
 def diskCollarInterpolation {F : Type*} [AddCommGroup F] [Module ℝ F]
     (χ : ℂ → ℝ) (w q : ℂ → F) : ℂ → F :=
@@ -151,7 +180,7 @@ theorem diskCollarInterpolation_diskBoundary {F : Type*} [NormedAddCommGroup F]
     diskCollarInterpolation χ w q ((diskBoundary θ : closedDisk) : ℂ) =
       q ((diskBoundary θ : closedDisk) : ℂ) := by
   refine diskCollarInterpolation_eq_of_eq_one (hχ.2.2.2.2 _ ?_)
-  rw [diskBoundary_norm_coe]
+  rw [DifferentialGeometry.Analysis.Calculus.diskBoundary_norm_coe]
   linarith [hχ.1]
 
 def diskCollarFamily {F : Type*} [AddCommGroup F] [Module ℝ F]
@@ -310,7 +339,7 @@ theorem exists_diskCollarClamp_trace_and_eq_of_trace
   · intro j z _
     rw [diskCollarFamily, diskCollarInterpolation, ← add_smul, sub_add_cancel, one_smul]
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Calculus
 
 end
 
@@ -348,9 +377,8 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Calculus
 
-open DifferentialGeometry.Analysis
 
 def diskCollarCutoff (δ : ℝ) (z : ℂ) : ℝ :=
   1 - ballCutoff 0 (1 - 2 * δ) (1 - δ) z
@@ -371,7 +399,7 @@ theorem isDiskCollarCutoff_diskCollarCutoff {δ : ℝ} (hδ : 0 < δ) (hδ' : δ
       (by simpa only [dist_zero_right] using hz), sub_zero]
 
 theorem norm_fderiv_diskCollarCutoff_le {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2)
-    (z : ℂ) : ‖fderiv ℝ (diskCollarCutoff δ) z‖ ≤ 2 * CutoffProfile.derivBound / δ := by
+    (z : ℂ) : ‖fderiv ℝ (diskCollarCutoff δ) z‖ ≤ 2 * Calculus.Cutoff.Profile.derivBound / δ := by
   have hr : 0 ≤ 1 - 2 * δ := by linarith
   have hrR : 1 - 2 * δ < 1 - δ := by linarith
   have hden : 0 < (1 - δ) ^ 2 - (1 - 2 * δ) ^ 2 := by nlinarith
@@ -384,8 +412,8 @@ theorem norm_fderiv_diskCollarCutoff_le {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤
   rw [hd, norm_neg]
   calc
     _ ≤ ballCutoffFDerivBound (1 - 2 * δ) (1 - δ) := norm_ballCutoffFDeriv_le hr hrR z
-    _ ≤ CutoffProfile.derivBound * (2 / δ) :=
-      mul_le_mul_of_nonneg_left hfactor CutoffProfile.derivBound_nonneg
+    _ ≤ Calculus.Cutoff.Profile.derivBound * (2 / δ) :=
+      mul_le_mul_of_nonneg_left hfactor Calculus.Cutoff.Profile.derivBound_nonneg
     _ = _ := by ring
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -469,7 +497,7 @@ theorem exists_contDiff_diskTrace_extension (γ : DifferentialGeometry.Topology.
   exact (diskCollarInterpolation_diskBoundary hχ (fun _ => 0) q θ).trans
     (DifferentialGeometry.Topology.radialLoopExtension_diskBoundary γ θ)
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Calculus
 
 end
 
@@ -478,9 +506,9 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Calculus
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -519,19 +547,19 @@ private theorem norm_fderiv_diskCollarInterpolation_le_of_collar_bound {δ : ℝ
     (hgap : ∀ z, 1 - 2 * δ ≤ ‖z‖ → ‖z‖ ≤ 1 → ‖q z - w z‖ ≤ C * δ)
     {z : ℂ} (hz : ‖z‖ ≤ 1) :
     ‖fderiv ℝ (diskCollarInterpolation (diskCollarCutoff δ) w q) z‖ ≤
-      A + B + 2 * CutoffProfile.derivBound * C := by
+      A + B + 2 * Calculus.Cutoff.Profile.derivBound * C := by
   have hχ := isDiskCollarCutoff_diskCollarCutoff hδ hδ'.le
   by_cases hzin : ‖z‖ < 1 - 2 * δ
   · rw [(diskCollarInterpolation_eventuallyEq hχ w q hzin).fderiv_eq]
-    exact (hwD z).trans (by nlinarith [mul_nonneg CutoffProfile.derivBound_nonneg hC])
+    exact (hwD z).trans (by nlinarith [mul_nonneg Calculus.Cutoff.Profile.derivBound_nonneg hC])
   · have hg := hgap z (le_of_not_gt hzin) hz
     have hprod : ‖fderiv ℝ (diskCollarCutoff δ) z‖ * ‖q z - w z‖ ≤
-        2 * CutoffProfile.derivBound * C := by
+        2 * Calculus.Cutoff.Profile.derivBound * C := by
       calc
-        _ ≤ (2 * CutoffProfile.derivBound / δ) * (C * δ) :=
+        _ ≤ (2 * Calculus.Cutoff.Profile.derivBound / δ) * (C * δ) :=
           mul_le_mul (norm_fderiv_diskCollarCutoff_le hδ hδ'.le z) hg
             (norm_nonneg _) (div_nonneg
-              (mul_nonneg (by norm_num) CutoffProfile.derivBound_nonneg) hδ.le)
+              (mul_nonneg (by norm_num) Calculus.Cutoff.Profile.derivBound_nonneg) hδ.le)
         _ = _ := by field_simp
     have hfirst : (1 - diskCollarCutoff δ z) * ‖fderiv ℝ w z‖ ≤ A :=
       (mul_le_mul_of_nonneg_left (hwD z) (sub_nonneg.mpr (hχ.2.2.1 z))).trans
@@ -544,7 +572,7 @@ private theorem norm_fderiv_diskCollarInterpolation_le_of_collar_bound {δ : ℝ
       (hw.differentiable (by simp) z) (hq.differentiable (by simp) z)
       (hχ.2.1 z) (hχ.2.2.1 z)).trans (by linarith)
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Calculus
 
 end
 
@@ -553,9 +581,9 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Calculus
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -614,14 +642,14 @@ private theorem norm_fderiv_diskCollarInterpolation_le_of_lipschitz
     (hwv : ∀ z, ‖z‖ ≤ 1 → ‖w z - v z‖ ≤ (Lv : ℝ) * δ)
     {z : ℂ} (hz : ‖z‖ ≤ 1) :
     ‖fderiv ℝ (diskCollarInterpolation (diskCollarCutoff δ) w q) z‖ ≤
-      Lv + Lq + 2 * CutoffProfile.derivBound * (2 * ((Lq : ℝ) + Lv) + Lv) := by
+      Lv + Lq + 2 * Calculus.Cutoff.Profile.derivBound * (2 * ((Lq : ℝ) + Lv) + Lv) := by
   apply norm_fderiv_diskCollarInterpolation_le_of_collar_bound hδ hδ' hws hqs
     Lv.coe_nonneg Lq.coe_nonneg (by positivity)
     (fun _ => norm_fderiv_le_of_lipschitz ℝ hw)
     (fun _ => norm_fderiv_le_of_lipschitz ℝ hq) _ hz
   exact fun z hzin hz => norm_sub_le_mul_collar_width hq hv htr hδ' hwv hzin hz
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Calculus
 
 end
 
@@ -630,9 +658,9 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped ContDiff Topology NNReal
 
-namespace DifferentialGeometry.Geometry
+namespace DifferentialGeometry.Analysis.Calculus
 
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
@@ -672,11 +700,11 @@ theorem exists_contDiff_diskTrace_tendstoUniformlyOn_fderiv {v : ℂ → F} {L :
     simpa only [Nat.cast_add, Nat.cast_ofNat, add_assoc,
       show (3 : ℝ) + 1 = 4 by norm_num] using hwv (j + 3) z
   let u (j : ℕ) := diskCollarInterpolation (diskCollarCutoff (δ j)) (w (j + 3)) q
-  let B : ℝ := L + Lq + 2 * CutoffProfile.derivBound * (2 * ((Lq : ℝ) + L) + L)
+  let B : ℝ := L + Lq + 2 * Calculus.Cutoff.Profile.derivBound * (2 * ((Lq : ℝ) + L) + L)
   refine ⟨u, B, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · dsimp [B]
     exact add_nonneg (add_nonneg L.coe_nonneg Lq.coe_nonneg)
-      (mul_nonneg (mul_nonneg (by norm_num) CutoffProfile.derivBound_nonneg) (by positivity))
+      (mul_nonneg (mul_nonneg (by norm_num) Calculus.Cutoff.Profile.derivBound_nonneg) (by positivity))
   · intro j
     exact diskCollarInterpolation_contDiff (hχ j) (hδ' j) (diskCollarCutoff_contDiff _)
       (hws (j + 3)) hqs.contDiffOn
@@ -702,6 +730,6 @@ theorem exists_contDiff_diskTrace_tendstoUniformlyOn_fderiv {v : ℂ → F} {L :
       (by simpa only [Metric.mem_ball, dist_zero_right] using hzin)] with j hj
     exact hj.symm
 
-end DifferentialGeometry.Geometry
+end DifferentialGeometry.Analysis.Calculus
 
 end

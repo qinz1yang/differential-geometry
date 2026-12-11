@@ -1,20 +1,15 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Completeness
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Manifold
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
-import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.Topology.UniformSpace.UniformEmbedding
+module
 
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+public import DifferentialGeometry.Analysis.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance ChartTransition.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def extChartAtExt (α : M) : M → E := by
@@ -61,7 +56,7 @@ lemma extChartAtExt_measurable (α : M) :
   have h_extChart_continuousOn :
       ContinuousOn (fun x : M => extChartAt I α x) ((chartAt H α).source) := by
     have h_source_eq : (chartAt H α).source = (extChartAt I α).source :=
-      (DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+      (DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
         (I := I) (M := M) α).symm
     rw [h_source_eq]
     exact continuousOn_extChartAt α
@@ -150,12 +145,12 @@ lemma pullbackToManifold_chartPushed_apply_of_mem
     {x : M} (hx : x ∈ (chartAt H α).source) :
     pullbackToManifold (I := I) α
         (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u) x =
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x * u x := by
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u) x =
+      (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : M → ℝ) x * u x := by
   classical
   rw [pullbackToManifold_apply_of_mem (I := I) (α := α) _ hx]
   have hx_extchartsource : x ∈ (extChartAt I α).source := by
-    rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source
       (I := I) (M := M)]
     exact hx
   have h_symm_toEucl : (toEuclidean (E := E)).symm
@@ -171,23 +166,23 @@ lemma pullbackToManifold_chartPushed_eq_pou_mul
     (α : M) (u : M → ℝ) :
     pullbackToManifold (I := I) α
         (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u) =
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M) α u) =
       fun x : M =>
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x * u x := by
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α : M → ℝ) x * u x := by
   classical
   funext x
   by_cases hx : x ∈ (chartAt H α).source
   · exact pullbackToManifold_chartPushed_apply_of_mem (I := I) α u hx
   · rw [pullbackToManifold_apply_of_notMem (I := I) (α := α) _ hx]
-    have h_rho_zero : (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+    have h_rho_zero : (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
         I M α : M → ℝ) x = 0 := by
       have h_subord :
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).IsSubordinate
+          (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).IsSubordinate
             (fun α : M => (chartAt H α).source) :=
-        DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M
-      have h_tsupp : tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
+        DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M
+      have h_tsupp : tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
           I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆ (chartAt H α).source := h_subord α
-      have h_x_notin : x ∉ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
+      have h_x_notin : x ∉ tsupport ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU
           I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := fun h => hx (h_tsupp h)
       exact image_eq_zero_of_notMem_tsupport h_x_notin
     rw [h_rho_zero]; ring

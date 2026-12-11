@@ -1,33 +1,34 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.Basic
+module
 
-open DifferentialGeometry.TensorMetric
-  (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
-    riemannianFiberNormSq riemannianFiberNormSq_nonneg)
-open DifferentialGeometry.Analysis.Sobolev
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.Basic
+
+open DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum)
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (fiberNormSqComponent riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurck
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+open DifferentialGeometry.Geometry.Metric.Contraction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,7 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 section RicciContractionRemainderLeibnizDiagonal
 
@@ -49,7 +50,7 @@ private def ricciContractionRemainderPermutationValue (i v : ℕ) : ℕ :=
   else if v = i + 4 then i
   else i + 2
 
-private lemma ricciContractionRemainderPermutationValue_lt (i v : ℕ) (_hv : v < i + 6) : ricciContractionRemainderPermutationValue i v < 6 + i := by
+private lemma ricciContractionRemainderPermutationValue_lt (i v : ℕ) : ricciContractionRemainderPermutationValue i v < 6 + i := by
   unfold ricciContractionRemainderPermutationValue
   split_ifs <;> omega
 
@@ -133,8 +134,7 @@ private lemma ricciContractionRemainderPermutationValue_succ {m : ℕ} (τ : Equ
       simp [hj2vv]
     rw [harg0]
     unfold ricciContractionRemainderPermutationValue
-    simp only [h0]
-    split_ifs <;> omega
+    rw [ite_eq_left rfl, ite_eq_left h0]
   · rw [dite_eq_right h0] at hj1
     rw [swap_zero_one_val (m := m) ⟨(j : ℕ) - 1, by omega⟩] at hj1
     simp only [] at hj1
@@ -150,8 +150,7 @@ private lemma ricciContractionRemainderPermutationValue_succ {m : ℕ} (τ : Equ
         simp [hj2vv]
       rw [harg1]
       unfold ricciContractionRemainderPermutationValue
-      simp only [h1]
-      split_ifs <;> omega
+      rw [ite_eq_right (by decide : ¬ ((1 : ℕ) = 0)), ite_eq_left rfl, ite_eq_right h0, ite_eq_left h1]
     · by_cases h2 : (j : ℕ) = 2
       · have hj1v : (j1 : ℕ) = 1 := by
           rw [hj1]
@@ -160,8 +159,8 @@ private lemma ricciContractionRemainderPermutationValue_succ {m : ℕ} (τ : Equ
           rw [hj2_def, hj2v, ite_eq_right (by omega), ite_eq_left hj1v]
         rw [dite_eq_left hj2vv]
         unfold ricciContractionRemainderPermutationValue
-        simp only [h2]
-        split_ifs <;> omega
+        rw [ite_eq_right h0, ite_eq_right h1, ite_eq_left (show (j : ℕ) < (i + 1) + 2 by omega)]
+        omega
       · have hj1v : (j1 : ℕ) = (j : ℕ) := by
           rw [hj1]
           rw [ite_eq_right (by omega), ite_eq_right (by omega)]
@@ -173,16 +172,25 @@ private lemma ricciContractionRemainderPermutationValue_succ {m : ℕ} (τ : Equ
         have harg : ((⟨(j2 : ℕ) - 1, by omega⟩ : Fin (m + 2)) : ℕ) = (j : ℕ) - 1 := by
           simp [hj2vv]
         rw [harg]
+        have hj_ge : 3 ≤ (j : ℕ) := by omega
         unfold ricciContractionRemainderPermutationValue
+        rw [ite_eq_right (show ¬ ((j : ℕ) - 1 = 0) by omega),
+          ite_eq_right (show ¬ ((j : ℕ) - 1 = 1) by omega), ite_eq_right h0, ite_eq_right h1]
+        have hlt : (j : ℕ) - 1 < i + 2 ↔ (j : ℕ) < (i + 1) + 2 := by omega
+        have heq2 : (j : ℕ) - 1 = i + 2 ↔ (j : ℕ) = (i + 1) + 2 := by omega
+        have heq3 : (j : ℕ) - 1 = i + 3 ↔ (j : ℕ) = (i + 1) + 3 := by omega
+        have heq4 : (j : ℕ) - 1 = i + 4 ↔ (j : ℕ) = (i + 1) + 4 := by omega
+        simp only [hlt, heq2, heq3, heq4]
         split_ifs <;> omega
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma covGrad_castCcTensorRank (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
     (h : a = b) (W : SmoothCcTensor g r a) :
-    covGrad (I := I) (M := M) g r b (castCcTensorRank g r h W) =
+    CovariantGradient.covGrad (I := I) (M := M) g r b (castCcTensorRank g r h W) =
       castCcTensorRank g r (by omega : a + 1 = b + 1)
-        (covGrad (I := I) (M := M) g r a W) := by
+        (CovariantGradient.covGrad (I := I) (M := M) g r a W) := by
   subst h
   rfl
 
@@ -190,88 +198,88 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 private lemma rsDomDomCongrSection_comp (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (σ ρ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) :
-    rsDomDomCongrSection (I := I) (M := M) g r s σ
-        (rsDomDomCongrSection (I := I) (M := M) g r s ρ S) =
-      rsDomDomCongrSection (I := I) (M := M) g r s (ρ.trans σ) S := by
+    DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s ρ S) =
+      DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s (ρ.trans σ) S := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [rsDomDomCongrSection_toSection, rsDomDomCongrSection_toSection,
-    rsDomDomCongrSection_toSection]
+  rw [DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection, DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection,
+    DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection]
   exact rsDomDomCongr_rsDomDomCongr (I := I) (M := M) σ ρ (S.toSection x)
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma covGrad_rsDomDomCongrSection (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) :
-    covGrad (I := I) (M := M) g r s (rsDomDomCongrSection (I := I) (M := M) g r s σ S) =
-      rsDomDomCongrSection (I := I) (M := M) g r (s + 1)
+    CovariantGradient.covGrad (I := I) (M := M) g r s (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ S) =
+      DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r (s + 1)
         (Equiv.Perm.decomposeFin.symm (0, σ))
-        (covGrad (I := I) (M := M) g r s S) := by
+        (CovariantGradient.covGrad (I := I) (M := M) g r s S) := by
   classical
   have hrel : ∀ (y : M) (d : Tensor0SSpace r I y),
       Tensor0SSpace.toModel
           ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from
-            (rsDomDomCongrSection (I := I) (M := M) g r s σ S).toSection y) d) =
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ S).toSection y) d) =
         ContinuousMultilinearMap.domDomCongr σ
           (Tensor0SSpace.toModel
             ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from S.toSection y) d)) := by
     intro y d
-    rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]
+    rw [DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  have hsec : (covGrad (I := I) (M := M) g r s
-        (rsDomDomCongrSection (I := I) (M := M) g r s σ S)).toSection x =
+  have hsec : (CovariantGradient.covGrad (I := I) (M := M) g r s
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ S)).toSection x =
       tensorRSDomDomCongr (I := I) (M := M) (Equiv.Perm.decomposeFin.symm (0, σ))
-        ((covGrad (I := I) (M := M) g r s S).toSection x) := by
+        ((CovariantGradient.covGrad (I := I) (M := M) g r s S).toSection x) := by
     apply ContinuousLinearMap.ext
     intro d
     apply Tensor0SSpace.toModel_injective
     change Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          (covGrad (I := I) (M := M) g r s
-            (rsDomDomCongrSection (I := I) (M := M) g r s σ S)).toSection x) d) =
+          (CovariantGradient.covGrad (I := I) (M := M) g r s
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ S)).toSection x) d) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           tensorRSDomDomCongr (I := I) (M := M) (Equiv.Perm.decomposeFin.symm (0, σ))
-            ((covGrad (I := I) (M := M) g r s S).toSection x)) d)
+            ((CovariantGradient.covGrad (I := I) (M := M) g r s S).toSection x)) d)
     rw [toModel_rsDomDomCongr_apply (I := I) (M := M) (Equiv.Perm.decomposeFin.symm (0, σ))
-      ((covGrad (I := I) (M := M) g r s S).toSection x) d]
+      ((CovariantGradient.covGrad (I := I) (M := M) g r s S).toSection x) d]
     exact ContinuousMultilinearMap.ext (fun v =>
-      covGrad_rs_toModel_domDomCongr (I := I) (M := M) g r s σ S
-        (rsDomDomCongrSection (I := I) (M := M) g r s σ S) hrel x d v)
-  rw [hsec, rsDomDomCongrSection_toSection]
+      Tensor.CovGrad.Permutation.covGrad_rs_toModel_domDomCongr (I := I) (M := M) g r s σ S
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s σ S) hrel x d v)
+  rw [hsec, DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 private lemma slotExtend_rsDomDomCongrSection (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (ρ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) :
-    slotExtend (I := I) (M := M) g r s
-        (rsDomDomCongrSection (I := I) (M := M) g r s ρ S) =
-      rsDomDomCongrSection (I := I) (M := M) g (r + 1) (s + 1)
+    OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s ρ S) =
+      DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g (r + 1) (s + 1)
         (Equiv.Perm.decomposeFin.symm (0, ρ))
-        (slotExtend (I := I) (M := M) g r s S) := by
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s S) := by
   classical
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  have hsec : (slotExtend (I := I) (M := M) g r s
-        (rsDomDomCongrSection (I := I) (M := M) g r s ρ S)).toSection x =
+  have hsec : (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s
+        (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s ρ S)).toSection x =
       tensorRSDomDomCongr (I := I) (M := M) (Equiv.Perm.decomposeFin.symm (0, ρ))
-        ((slotExtend (I := I) (M := M) g r s S).toSection x) := by
+        ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s S).toSection x) := by
     apply ContinuousLinearMap.ext
     intro d
     apply Tensor0SSpace.toModel_injective
     change Tensor0SSpace.toModel
         ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          (slotExtend (I := I) (M := M) g r s
-            (rsDomDomCongrSection (I := I) (M := M) g r s ρ S)).toSection x) d) =
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s ρ S)).toSection x) d) =
       Tensor0SSpace.toModel
         ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           tensorRSDomDomCongr (I := I) (M := M) (Equiv.Perm.decomposeFin.symm (0, ρ))
-            ((slotExtend (I := I) (M := M) g r s S).toSection x)) d)
+            ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s S).toSection x)) d)
     rw [toModel_rsDomDomCongr_apply (I := I) (M := M) (Equiv.Perm.decomposeFin.symm (0, ρ))
-      ((slotExtend (I := I) (M := M) g r s S).toSection x) d]
+      ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s S).toSection x) d]
     apply ContinuousMultilinearMap.ext
     intro v
     rw [ContinuousMultilinearMap.domDomCongr_apply]
@@ -285,143 +293,78 @@ private lemma slotExtend_rsDomDomCongrSection (g : SmoothRiemannianMetric I M) (
     rw [hlam]
     rw [show Tensor0SSpace.toModel
         ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          (slotExtend (I := I) (M := M) g r s S).toSection x) d)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s S).toSection x) d)
         (Fin.cons (v 0) (fun k : Fin s => v (Fin.succ (ρ k)))) =
         Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from S.toSection x)
             ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x) d (v 0)))
           (fun k : Fin s => v (Fin.succ (ρ k))) from
-      slotExtendFib_apply_eval (I := I) (M := M) r s x
+      OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) r s x
         (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from S.toSection x)
         d (v 0) (fun k : Fin s => v (Fin.succ (ρ k)))]
     conv_lhs => rw [show v = Fin.cons (v 0) (Matrix.vecTail v) from (Fin.cons_self_tail v).symm]
     rw [show Tensor0SSpace.toModel
         ((show Tensor0SSpace (r + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          (slotExtend (I := I) (M := M) g r s
-            (rsDomDomCongrSection (I := I) (M := M) g r s ρ S)).toSection x) d)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s ρ S)).toSection x) d)
         (Fin.cons (v 0) (Matrix.vecTail v)) =
         Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-            (rsDomDomCongrSection (I := I) (M := M) g r s ρ S).toSection x)
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s ρ S).toSection x)
             ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x) d (v 0)))
           (Matrix.vecTail v) from
-      slotExtendFib_apply_eval (I := I) (M := M) r s x
+      OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) r s x
         (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-          (rsDomDomCongrSection (I := I) (M := M) g r s ρ S).toSection x)
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s ρ S).toSection x)
         d (v 0) (Matrix.vecTail v)]
     rw [show Tensor0SSpace.toModel
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-          (rsDomDomCongrSection (I := I) (M := M) g r s ρ S).toSection x)
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g r s ρ S).toSection x)
           ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x) d (v 0)))
         (Matrix.vecTail v) =
         Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from S.toSection x)
             ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x) d (v 0)))
           (fun k : Fin s => Matrix.vecTail v (ρ k)) from by
-      rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply,
+      rw [DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply,
         ContinuousMultilinearMap.domDomCongr_apply]]
     rfl
-  rw [hsec, rsDomDomCongrSection_toSection]
+  rw [hsec, DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma covGrad_slotExtend_toSection
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) (x : M) :
-    (covGrad (I := I) (M := M) g (r + 1) (s + 1)
-        (slotExtend (I := I) (M := M) g r s Φ)).toSection x =
-      tensorRSDomDomCongr (I := I) (M := M) (r := r + 1) (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
-        ((slotExtend (I := I) (M := M) g r (s + 1)
-          (covGrad (I := I) (M := M) g r s Φ)).toSection x) := by
-  classical
-  apply ContinuousLinearMap.ext
-  intro d
-  apply Tensor0SSpace.toModel_injective
-  apply Eq.trans ?_ (toModel_rsDomDomCongr_apply (I := I) (M := M)
-    (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
-    ((slotExtend (I := I) (M := M) g r (s + 1)
-      (covGrad (I := I) (M := M) g r s Φ)).toSection x) d).symm
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g (r + 1) (s + 1)
-    (slotExtend (I := I) (M := M) g r s Φ) x d m]
-  rw [DifferentialGeometry.Analysis.Spectral.tensorCovDerivAt_slotExtend_eq
-    (I := I) (M := M) g r s Φ x (m 0)]
-  rw [show Matrix.vecTail m =
-      Fin.cons (m 1) (fun k : Fin s => m (Fin.succ (Fin.succ k))) from by
-    funext k
-    refine Fin.cases ?_ (fun i => ?_) k
-    · change m (Fin.succ 0) = _
-      rw [Fin.cons_zero]; rfl
-    · change m (Fin.succ (Fin.succ i)) = _
-      rw [Fin.cons_succ]]
-  rw [slotExtendFib_apply_eval (I := I) (M := M) r s x
-    (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-      tensorCovDerivAt (I := I) (M := M) g r s Φ x (m 0))
-    d (m 1) (fun k : Fin s => m (Fin.succ (Fin.succ k)))]
-  rw [slotExtend_toSection (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ) x]
-  rw [show (fun k => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) k)) =
-      Fin.cons (m 1) (fun k : Fin (s + 1) => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))
-      from by
-    funext k
-    refine Fin.cases ?_ (fun i => ?_) k
-    · simp only [Fin.cons_zero]
-      rw [Equiv.swap_apply_left]
-    · rw [Fin.cons_succ]]
-  rw [slotExtendFib_apply_eval (I := I) (M := M) r (s + 1) x
-    (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-      (covGrad (I := I) (M := M) g r s Φ).toSection x)
-    d (m 1) (fun k : Fin (s + 1) => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))]
-  have hdir : m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ (0 : Fin (s + 1)))) = m 0 := by
-    rw [show (Fin.succ (0 : Fin (s + 1)) : Fin (s + 1 + 1)) = 1 from rfl, Equiv.swap_apply_right]
-  have htail : (Matrix.vecTail (fun k : Fin (s + 1) =>
-        m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))) =
-      (fun k : Fin s => m (Fin.succ (Fin.succ k))) := by
-    funext k
-    change m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ (Fin.succ k))) =
-      m (Fin.succ (Fin.succ k))
-    rw [Equiv.swap_apply_of_ne_of_ne]
-    · exact (Fin.succ_ne_zero _)
-    · rw [show (1 : Fin (s + 1 + 1)) = Fin.succ (0 : Fin (s + 1)) from rfl]
-      exact fun h => Fin.succ_ne_zero _ (Fin.succ_injective _ h)
-  have hcov := covGrad_toSection_apply_eval (I := I) (M := M) g r s Φ x
-    ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x) d
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
-    (fun k : Fin (s + 1) => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))
-  rw [hdir, htail] at hcov
-  exact hcov.symm
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma covGrad_slotExtend (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) :
-    covGrad (I := I) (M := M) g (r + 1) (s + 1) (slotExtend (I := I) (M := M) g r s Φ) =
-      rsDomDomCongrSection (I := I) (M := M) g (r + 1) (s + 1 + 1)
+    CovariantGradient.covGrad (I := I) (M := M) g (r + 1) (s + 1) (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r s Φ) =
+      DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g (r + 1) (s + 1 + 1)
         (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
-        (slotExtend (I := I) (M := M) g r (s + 1)
-          (covGrad (I := I) (M := M) g r s Φ)) := by
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g r (s + 1)
+          (CovariantGradient.covGrad (I := I) (M := M) g r s Φ)) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [covGrad_slotExtend_toSection (I := I) (M := M) g r s Φ x,
-    rsDomDomCongrSection_toSection]
+  rw [covGrad_slotExtend_toSection_rsDomDomCongr (I := I) (M := M) g r s Φ x,
+    DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma exists_iteratedCovGrad_ricciContractionRemainderArgument_eq (g₀ : SmoothRiemannianMetric I M)
     (V : SmoothCcTensor g₀ 0 4) (i : ℕ) :
     ∃ τ : Equiv.Perm (Fin (((4 + i) + 1) + 1)),
       (∀ j : Fin (((4 + i) + 1) + 1),
         ((τ j : Fin (((4 + i) + 1) + 1)) : ℕ) = ricciContractionRemainderPermutationValue i (j : ℕ)) ∧
-      iteratedCovGrad (I := I) g₀ 2 6 i
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)) =
+      CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)) =
         castCcTensorRank g₀ 2 (by omega : ((4 + i) + 1) + 1 = 6 + i)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 (((4 + i) + 1) + 1) τ
-            (slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
-              (slotExtend (I := I) (M := M) g₀ 0 (4 + i)
-                (iteratedCovGrad (I := I) g₀ 0 4 i V)))) := by
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 (((4 + i) + 1) + 1) τ
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
+              (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 (4 + i)
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V)))) := by
   induction i with
   | zero =>
-      refine ⟨ricciContractionRemainderSlotPerm, by decide, ?_⟩
-      rw [iteratedCovGrad_zero, iteratedCovGrad_zero]
+      refine ⟨DeTurckLie.Kernel.pairTraceSlotPermutation, by decide, ?_⟩
+      rw [CovariantGradient.iteratedCovGrad_zero, CovariantGradient.iteratedCovGrad_zero]
       rfl
   | succ i ih =>
       obtain ⟨τ, hτ, hEq⟩ := ih
@@ -431,14 +374,14 @@ private lemma exists_iteratedCovGrad_ricciContractionRemainderArgument_eq (g₀ 
             (Equiv.Perm.decomposeFin.symm (0, τ))), ?_, ?_⟩
       · intro j
         exact ricciContractionRemainderPermutationValue_succ (m := 4 + i) τ i hτ rfl j
-      · rw [iteratedCovGrad_succ, hEq]
+      · rw [CovariantGradient.iteratedCovGrad_succ, hEq]
         rw [covGrad_castCcTensorRank]
         rw [covGrad_rsDomDomCongrSection]
         rw [covGrad_slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)]
         rw [covGrad_slotExtend (I := I) (M := M) g₀ 0 (4 + i)]
         rw [slotExtend_rsDomDomCongrSection]
         rw [rsDomDomCongrSection_comp, rsDomDomCongrSection_comp]
-        rw [← iteratedCovGrad_succ]
+        rw [← CovariantGradient.iteratedCovGrad_succ]
         rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -462,11 +405,11 @@ private lemma slotExtend_two_toModel (g₀ : SmoothRiemannianMetric I M) (c : �
     (u : Fin ((c + 1) + 1) → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace ((c + 1) + 1) I x from
-          (slotExtend (I := I) (M := M) g₀ 1 (c + 1)
-            (slotExtend (I := I) (M := M) g₀ 0 c S)).toSection x) D)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 (c + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 c S)).toSection x) D)
         u =
       Tensor0SSpace.toModel D ![u 0, u 1] *
-        unitModel (I := I) (M := M) g₀ c S x
+        Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ c S x
           (fun k : Fin c => u ⟨(k : ℕ) + 2, by omega⟩) := by
   have hu : u = Fin.cons (u 0)
       (Fin.cons (u 1) (fun k : Fin c => u ⟨(k : ℕ) + 2, by omega⟩)) := by
@@ -476,11 +419,11 @@ private lemma slotExtend_two_toModel (g₀ : SmoothRiemannianMetric I M) (c : �
     change u (Fin.succ (Fin.succ k2)) = u ⟨(k2 : ℕ) + 2, by omega⟩
     congr 1
   rw [hu]
-  refine Eq.trans (slotExtend_toModel_cons (I := I) (M := M) g₀ 1 (c + 1)
-    (slotExtend (I := I) (M := M) g₀ 0 c S) x D
+  refine Eq.trans (GridWindow.BackgroundDecomposition.slotExtend_toModel_cons (I := I) (M := M) g₀ 1 (c + 1)
+    (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 c S) x D
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0))
     (Fin.cons (u 1) (fun k : Fin c => u ⟨(k : ℕ) + 2, by omega⟩))) ?_
-  refine Eq.trans (slotExtend_toModel_cons (I := I) (M := M) g₀ 0 c S x
+  refine Eq.trans (GridWindow.BackgroundDecomposition.slotExtend_toModel_cons (I := I) (M := M) g₀ 0 c S x
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0)))
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 1))
@@ -493,68 +436,68 @@ private lemma slotExtend_two_toModel (g₀ : SmoothRiemannianMetric I M) (c : �
   have htval : Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0) =
       Tensor0SSpace.toModel D ![u 0, u 1] := by
     rw [ht_def]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply (I := I) (M := M)
       (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0))) (v0 := u 1)
       (vs := fun i : Fin 0 => i.elim0)]
-    rw [TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
+    rw [Multilinear.Bundle.tensor0S_curry_toModel_apply (I := I) (M := M)
       (T := D) (v0 := u 0) (vs := Fin.cons (u 1) (fun i : Fin 0 => i.elim0))]
     refine congrArg _ ?_
     funext k
     refine Fin.cases rfl (fun i => ?_) k
     refine Fin.cases rfl (fun i2 => i2.elim0) i
-  have hdecomp := tensor0S_rank0_eq_smul_unit (I := I) (M := M) x t
+  have hdecomp := tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma iteratedCovGrad_ricciContractionRemainderArgument_toModel (g₀ : SmoothRiemannianMetric I M)
     (V : SmoothCcTensor g₀ 0 4) (i : ℕ) (x : M) (D : Tensor0SSpace 2 I x)
     (w : Fin (6 + i) → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
-          (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x) D)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+              (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x) D)
         w =
       Tensor0SSpace.toModel D ![w ⟨i + 1, by omega⟩, w ⟨i + 3, by omega⟩] *
-        unitModel (I := I) (M := M) g₀ (4 + i) (iteratedCovGrad (I := I) g₀ 0 4 i V) x
+        Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ (4 + i) (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V) x
           (fun q : Fin (4 + i) =>
             w ⟨ricciContractionRemainderPermutationValue i ((q : ℕ) + 2),
-              ricciContractionRemainderPermutationValue_lt i _ (by have := q.isLt; omega)⟩) := by
+              ricciContractionRemainderPermutationValue_lt i _⟩) := by
   classical
   obtain ⟨τ, hτ, hEq⟩ := exists_iteratedCovGrad_ricciContractionRemainderArgument_eq (I := I) (M := M) g₀ V i
   rw [hEq]
   rw [castCcTensorRank_toModel (I := I) (M := M) g₀ 2
     (by omega : ((4 + i) + 1) + 1 = 6 + i)
-    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 (((4 + i) + 1) + 1) τ
-      (slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
-        (slotExtend (I := I) (M := M) g₀ 0 (4 + i)
-          (iteratedCovGrad (I := I) g₀ 0 4 i V)))) x D w]
+    (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 (((4 + i) + 1) + 1) τ
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 (4 + i)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V)))) x D w]
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (((4 + i) + 1) + 1) I x from
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 (((4 + i) + 1) + 1) τ
-        (slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
-          (slotExtend (I := I) (M := M) g₀ 0 (4 + i)
-            (iteratedCovGrad (I := I) g₀ 0 4 i V)))).toSection x) D) =
+      (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 (((4 + i) + 1) + 1) τ
+        (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 (4 + i)
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V)))).toSection x) D) =
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (((4 + i) + 1) + 1) I x from
         tensorRSDomDomCongr (I := I) (M := M) τ
-          ((slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
-            (slotExtend (I := I) (M := M) g₀ 0 (4 + i)
-              (iteratedCovGrad (I := I) g₀ 0 4 i V))).toSection x)) D) from by
-    rw [rsDomDomCongrSection_toSection]]
+          ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 (4 + i)
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V))).toSection x)) D) from by
+    rw [DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection_toSection]]
   rw [toModel_rsDomDomCongr_apply (I := I) (M := M) τ
-    ((slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
-      (slotExtend (I := I) (M := M) g₀ 0 (4 + i)
-        (iteratedCovGrad (I := I) g₀ 0 4 i V))).toSection x) D]
+    ((OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
+      (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 (4 + i)
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V))).toSection x) D]
   change (ContinuousMultilinearMap.domDomCongr τ
       (Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (((4 + i) + 1) + 1) I x from
-          (slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
-            (slotExtend (I := I) (M := M) g₀ 0 (4 + i)
-              (iteratedCovGrad (I := I) g₀ 0 4 i V))).toSection x) D)))
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 ((4 + i) + 1)
+            (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 (4 + i)
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V))).toSection x) D)))
       (fun q : Fin (((4 + i) + 1) + 1) =>
         w (Fin.cast (by omega : ((4 + i) + 1) + 1 = 6 + i) q)) = _
   rw [ContinuousMultilinearMap.domDomCongr_apply]
@@ -565,7 +508,7 @@ private lemma iteratedCovGrad_ricciContractionRemainderArgument_toModel (g₀ : 
         w (Fin.cast (by omega : ((4 + i) + 1) + 1 = 6 + i) (τ k)))
       from rfl]
   rw [slotExtend_two_toModel (I := I) (M := M) g₀ (4 + i)
-    (iteratedCovGrad (I := I) g₀ 0 4 i V) x D
+    (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V) x D
     (fun k : Fin (((4 + i) + 1) + 1) =>
       w (Fin.cast (by omega : ((4 + i) + 1) + 1 = 6 + i) (τ k)))]
   refine congrArg₂ (· * ·) ?_ ?_
@@ -592,33 +535,11 @@ private def slotExtendIteratedPointwise (g : SmoothRiemannianMetric I M) (b c : 
     (A : Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x) :
     ∀ w : ℕ, Tensor0SSpace (b + w) I x →L[ℝ] Tensor0SSpace (c + w) I x
   | 0 => A
-  | (w + 1) => slotExtendPointwise (I := I) (M := M) (b + w) (c + w) x
+  | (w + 1) => OperatorField.Defs.Spectral.slotExtendPointwise (I := I) (M := M) (b + w) (c + w) x
       (slotExtendIteratedPointwise g b c x A w)
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma operatorFieldApplicationLeibnizPsi_succ_succ_eq (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (i j : ℕ) :
-    operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (j + 1) =
-      (if j + 1 < i + 1 then
-          covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))
-        else 0) +
-        slotExtend (I := I) (M := M) g (b + j) (c + i)
-          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) := by
-  rw [show operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (j + 1) =
-      (if j + 1 < i + 1 then
-          covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))
-        else 0) +
-        castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + j) + 1 = b + (j + 1))
-          (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-            (slotExtend (I := I) (M := M) g (b + j) (c + i)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) from rfl]
-  rw [castCcTensorRank, castCcTensorSourceRank]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma operatorFieldApplicationLeibnizPsi_diag_toSection (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : SmoothCcTensor g b c) (i : ℕ) (x : M) :
     ((operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i i).toSection x :
@@ -629,14 +550,14 @@ private lemma operatorFieldApplicationLeibnizPsi_diag_toSection (g : SmoothRiema
   | zero => rfl
   | succ i ih =>
       have hdiag : operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (i + 1) =
-          slotExtend (I := I) (M := M) g (b + i) (c + i)
+          OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g (b + i) (c + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i i) := by
         rw [operatorFieldApplicationLeibnizPsi_succ_succ_eq (I := I) (M := M) g b c Φ i i]
         rw [ite_eq_right (by omega : ¬ (i + 1 < i + 1)), zero_add]
       rw [hdiag]
       rw [show (slotExtendIteratedPointwise (I := I) (M := M) g b c x
             (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x) (i + 1)) =
-          slotExtendPointwise (I := I) (M := M) (b + i) (c + i) x
+          OperatorField.Defs.Spectral.slotExtendPointwise (I := I) (M := M) (b + i) (c + i) x
             (slotExtendIteratedPointwise (I := I) (M := M) g b c x
               (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x) i)
           from rfl]
@@ -649,7 +570,7 @@ private lemma secondMetricPairTraceOperator_toModel (g₀ g₁ : SmoothRiemannia
     (Z : Tensor0SSpace 6 I x) (v : Fin 2 → TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) Z)
+          (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) Z)
         (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j)) =
       ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel Z
@@ -664,26 +585,26 @@ private lemma secondMetricPairTraceOperator_toModel (g₀ g₁ : SmoothRiemannia
                   (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j)))))) := by
   classical
   rw [show ((show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-      (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) Z) =
-      cometricDoubleTraceFib (I := I) g₁ 2 x
-        (cometricDoubleTraceFib (I := I) g₁ 4 x Z) from by
-    rw [show secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁ =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
+      (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) Z) =
+      CometricDoubleTrace.cometricDoubleTraceFib (I := I) g₁ 2 x
+        (CometricDoubleTrace.cometricDoubleTraceFib (I := I) g₁ 4 x Z) from by
+    rw [show GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁ =
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
           (secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ 2)
           (secondMetricCometricDoubleTraceField (I := I) (M := M) g₀ g₁ 4) from rfl]
-    rw [operatorFieldComposition_toSection]
+    rw [OperatorField.operatorFieldComposition_toSection]
     rfl]
   rw [cometricDoubleTraceFib_toModel (I := I) g₁ 2 x]
-  refine Eq.trans (modelDoubleTrace_apply (E := E) 2 (cometricLmodel (I := I) g₁ x)
-    (Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₁ 4 x Z))
+  refine Eq.trans (modelDoubleTrace_apply (E := E) 2 (CometricDoubleTrace.cometricLmodel (I := I) g₁ x)
+    (Tensor0SSpace.toModel (CometricDoubleTrace.cometricDoubleTraceFib (I := I) g₁ 4 x Z))
     (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))) ?_
   rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-    (Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₁ 4 x Z))
+    (Tensor0SSpace.toModel (CometricDoubleTrace.cometricDoubleTraceFib (I := I) g₁ 4 x Z))
     (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [cometricDoubleTraceFib_toModel (I := I) g₁ 4 x Z]
-  rw [modelDoubleTrace_apply (E := E) 4 (cometricLmodel (I := I) g₁ x)]
+  rw [modelDoubleTrace_apply (E := E) 4 (CometricDoubleTrace.cometricLmodel (I := I) g₁ x)]
   rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₁ x
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
     (Tensor0SSpace.toModel Z)
@@ -780,16 +701,16 @@ private lemma slotExtendIteratedPointwise_secondMetricPairTraceOperator_toModel 
     Tensor0SSpace.toModel
         (slotExtendIteratedPointwise (I := I) (M := M) g₀ 6 2 x
           (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) i Y)
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) i Y)
         (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (u k)) =
       ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
         Tensor0SSpace.toModel Y (secondMetricPairTraceFrameTuple (I := I) (M := M) g₁ x i u a b)
   | 0, Y, u => by
       rw [show slotExtendIteratedPointwise (I := I) (M := M) g₀ 6 2 x
           (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) 0 Y =
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) 0 Y =
           (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) Y from rfl]
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) Y from rfl]
       rw [secondMetricPairTraceOperator_toModel (I := I) (M := M) g₀ g₁ x Y u]
       refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ => ?_
       rw [secondMetricPairTraceFrameTuple_zero (I := I) (M := M) g₁ x u a b]
@@ -803,16 +724,16 @@ private lemma slotExtendIteratedPointwise_secondMetricPairTraceOperator_toModel 
         exact Fin.cases rfl (fun k' => rfl) k
       rw [show slotExtendIteratedPointwise (I := I) (M := M) g₀ 6 2 x
           (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) (w + 1) Y =
-          slotExtendPointwise (I := I) (M := M) (6 + w) (2 + w) x
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) (w + 1) Y =
+          OperatorField.Defs.Spectral.slotExtendPointwise (I := I) (M := M) (6 + w) (2 + w) x
             (slotExtendIteratedPointwise (I := I) (M := M) g₀ 6 2 x
               (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-                (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) w) Y from rfl]
+                (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) w) Y from rfl]
       rw [hu]
-      refine Eq.trans (slotExtendFib_apply_eval (I := I) (M := M) (6 + w) (2 + w) x
+      refine Eq.trans (OperatorField.Basic.Spectral.slotExtendFib_apply_eval (I := I) (M := M) (6 + w) (2 + w) x
         (slotExtendIteratedPointwise (I := I) (M := M) g₀ 6 2 x
           (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) w)
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) w)
         Y (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 0))
         (fun k : Fin (2 + w) =>
           tangentSpaceModelContinuousLinearEquiv (I := I) x (u (Fin.succ k)))) ?_
@@ -821,14 +742,13 @@ private lemma slotExtendIteratedPointwise_secondMetricPairTraceOperator_toModel 
           (tangentSpaceModelContinuousLinearEquiv (I := I) x (u 0)))
         (fun k : Fin (2 + w) => u (Fin.succ k))) ?_
       refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ => ?_
-      refine Eq.trans (TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
+      refine Eq.trans (Multilinear.Bundle.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
         (T := Y) (v0 := u 0)
         (vs := secondMetricPairTraceFrameTuple (I := I) (M := M) g₁ x w
           (fun k => u (Fin.succ k)) a b)) ?_
       refine congrArg _ ?_
       exact (secondMetricPairTraceFrameTuple_succ (I := I) (M := M) g₁ x w u a b).symm
 
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma metricComparisonEndomorphism_frame_sum (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
@@ -842,11 +762,11 @@ private lemma metricComparisonEndomorphism_frame_sum (g₀ g₁ : SmoothRiemanni
       g₁.inner x (metricComparisonEndomorphism (I := I) g₀ g₁ x z) u = g₀.inner x z u := by
     intro u
     rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_inner]
-    rw [show cotangentToDualLinear (I := I) (x := x)
-        (g0FlatCLM (I := I) g₀ x z) u =
-        cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x z) u from rfl]
-    rw [cotangentToDual_g0FlatCLM]
-  have hrepr := tangent_eq_sum_inner_smoothOrthoFrame (I := I) (M := M) g₁ x
+    rw [show DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDualLinear (I := I) (x := x)
+        (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x z) u =
+        DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual (I := I) (x := x) (DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.g0FlatCLM (I := I) g₀ x z) u from rfl]
+    rw [DifferentialGeometry.Geometry.Metric.cotangentToDual_g0FlatCLM]
+  have hrepr := Geometry.Curvature.smoothOrthoFrame_parseval_expand (I := I) (M := M) g₁ x
     (metricComparisonEndomorphism (I := I) g₀ g₁ x z)
   conv_rhs => rw [hrepr]
   rw [map_sum]
@@ -861,7 +781,6 @@ private lemma metricComparisonEndomorphism_frame_sum (g₀ g₁ : SmoothRiemanni
   rw [hcoef]
   ring
 
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma metricComparisonEndomorphism_sq_le (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -869,7 +788,7 @@ private lemma metricComparisonEndomorphism_sq_le (g₀ g₁ : SmoothRiemannianMe
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     {δ₀ δ : ℝ} (hδ₀ : δ₀ < 1) (hδ_le : δ ≤ δ₀) (hδ0 : 0 ≤ δ)
-    (hbound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+    (hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
     (x : M) (u : TangentSpace I x) :
     g₀.inner x (metricComparisonEndomorphism (I := I) g₀ g₁ x u) (metricComparisonEndomorphism (I := I) g₀ g₁ x u) ≤
       (1 / (1 - δ₀)) ^ 2 * g₀.inner x u u := by
@@ -902,7 +821,6 @@ private lemma metricComparisonEndomorphism_sq_le (g₀ g₁ : SmoothRiemannianMe
     _ = (1 / (1 - δ₀)) ^ 2 * g₀.inner x u u := by
         rw [mul_pow, hsqu]
 
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma metricComparisonEndomorphism_frame_sum_sq_le (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -910,7 +828,7 @@ private lemma metricComparisonEndomorphism_frame_sum_sq_le (g₀ g₁ : SmoothRi
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     {δ₀ δ : ℝ} (hδ₀ : δ₀ < 1) (hδ_le : δ ≤ δ₀) (hδ0 : 0 ≤ δ)
-    (hbound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+    (hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
     (x : M) {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ i j : Fin n, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
     (hpars : ∀ v : TangentSpace I x,
@@ -1044,7 +962,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
     (fun q' : Fin (4 + i) =>
         secondMetricPairTraceFrameTuple (I := I) (M := M) g₁ x i (fun k => e (J k)) a b
           ⟨ricciContractionRemainderPermutationValue i ((q' : ℕ) + 2),
-            ricciContractionRemainderPermutationValue_lt i ((q' : ℕ) + 2) (by have := q'.isLt; omega)⟩) =
+            ricciContractionRemainderPermutationValue_lt i ((q' : ℕ) + 2)⟩) =
       Function.update
         (Function.update
           (fun t : Fin (4 + i) =>
@@ -1063,7 +981,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
   by_cases h3 : (t : ℕ) = 3 + i
   · rw [ite_eq_left (Fin.ext h3 : t = ⟨3 + i, by omega⟩)]
     have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-        ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+        ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
         ⟨i + 2, by omega⟩ := by
       refine Fin.ext ?_
       change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = i + 2
@@ -1075,7 +993,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
     by_cases h2 : (t : ℕ) = 2 + i
     · rw [ite_eq_left (Fin.ext h2 : t = ⟨2 + i, by omega⟩)]
       have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-          ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+          ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
           ⟨i, by omega⟩ := by
         refine Fin.ext ?_
         change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = i
@@ -1088,7 +1006,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
       with_unfolding_all rw [dite_eq_left ht]
       by_cases hlt : (t : ℕ) < i
       · have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-            ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+            ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
             ⟨(t : ℕ), by omega⟩ := by
           refine Fin.ext ?_
           change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = (t : ℕ)
@@ -1099,7 +1017,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
           (show ((⟨(t : ℕ), by omega⟩ : Fin (6 + i)) : ℕ) < i from hlt)]
       · by_cases hi : (t : ℕ) = i
         · have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-              ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+              ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
               ⟨i + 4, by omega⟩ := by
             refine Fin.ext ?_
             change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = i + 4
@@ -1110,7 +1028,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
           exact congrArg e (congrArg J (Fin.ext hi.symm))
         · have hi1 : (t : ℕ) = i + 1 := by omega
           have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-              ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+              ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
               ⟨i + 5, by omega⟩ := by
             refine Fin.ext ?_
             change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = i + 5
@@ -1166,17 +1084,6 @@ private lemma ricciContractionRemainderFrameIndex_apply_last (i : ℕ) {n : ℕ}
   unfold ricciContractionRemainderFrameIndex
   rw [dite_eq_right h2, ite_eq_right h3]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_iteratedCovGrad_order_congr_local (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {m m' : ℕ} (h : m = m') (S : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + m) x
-        ((iteratedCovGrad (I := I) g r s m S).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + m') x
-        ((iteratedCovGrad (I := I) g r s m' S).toSection x) := by
-  subst h
-  rfl
-
 private lemma doubleFrameSum_reindex {d m : ℕ} (A B : Fin d → ℝ) (C D : Fin m → Fin d → ℝ)
     (Z : Fin m → Fin m → ℝ) :
     (∑ bb : Fin d, ∑ aa : Fin d, (A aa * B bb) *
@@ -1216,44 +1123,44 @@ private lemma doubleFrameSum_reindex {d m : ℕ} (A B : Fin d → ℝ) (C D : Fi
         refine Finset.sum_congr rfl fun aa _ => ?_
         ring
 
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert in
-omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricciContractionRemainder_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
     {δ₀ δ : ℝ} (hδ₀ : δ₀ < 1) (hδ_le : δ ≤ δ₀) (hδ0 : 0 ≤ δ)
-    (hbound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
+    (hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
     (σ : Equiv.Perm (Fin 4)) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-        ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
+        ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
-          (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (domDomCongrSection (I := I) g₀
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+              (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+                (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2
-                    (ccTensor02Symm (I := I) (M := M) g₀ P))))))).toSection x) ≤
+                  (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2
+                    (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P))))))).toSection x) ≤
       ((1 / (1 - δ₀)) ^ 2) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := by
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := by
   classical
   set V : SmoothCcTensor g₀ 0 4 :=
-    domDomCongrSection (I := I) g₀
+    Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
-      (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P)) with hV_def
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)) with hV_def
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr, _⟩ :=
     exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   set Zm : Tensor0SModel (4 + i) ℝ E :=
-    unitModel (I := I) (M := M) g₀ (4 + i) (iteratedCovGrad (I := I) g₀ 0 4 i V) x
+    Tensor.CovGrad.UnitModel.unitModel (I := I) (M := M) g₀ (4 + i) (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V) x
     with hZm_def
   set Zc : (Fin (2 + i) → Fin n) → Fin n → Fin n → ℝ := fun J p q =>
     Zm (fun t => tangentSpaceModelContinuousLinearEquiv (I := I) x
       (e (ricciContractionRemainderFrameIndex i J p q t))) with hZc_def
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_horth_pt (I := I) (M := M) g₀ 2 (2 + i) x _ e hnE horth]
+  refine (GagliardoNirenberg.FiberNorm.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame
+    (I := I) (M := M) g₀ 2 (2 + i) x _ e hnE horth).trans_le ?_
   have hexp_fa : ∀ c : Fin (Module.finrank ℝ E),
       tangentSpaceModelContinuousLinearEquiv (I := I) x
           (smoothOrthoFrame (I := I) g₁ x c x) =
@@ -1266,52 +1173,52 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
     fun hcontra => by simpa using congrArg Fin.val hcontra
   have hcomp : ∀ (K : Fin 2 → Fin n) (J : Fin (2 + i) → Fin n),
       fiberNormSqComponent (I := I) (M := M) g₀ x 2 (2 + i)
-        ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
+        ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
-          (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)))).toSection x) n e K J =
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+              (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)))).toSection x) n e K J =
         ∑ q : Fin n,
           g₀.inner x (e (K 1)) (metricComparisonEndomorphism (I := I) g₀ g₁ x (e q)) *
             ∑ p : Fin n,
               g₀.inner x (e (K 0)) (metricComparisonEndomorphism (I := I) g₀ g₁ x (e p)) * Zc J p q := by
     intro K J
     have hdiag := operatorFieldApplicationLeibnizPsi_diag_toSection (I := I) (M := M) g₀ 6 2
-      (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i x
+      (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i x
     have h1 : fiberNormSqComponent (I := I) (M := M) g₀ x 2 (2 + i)
-        ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
+        ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
-          (iteratedCovGrad (I := I) g₀ 2 6 i
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)))).toSection x) n e K J =
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+            (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+              (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 V)))).toSection x) n e K J =
         Tensor0SSpace.toModel
           ((slotExtendIteratedPointwise (I := I) (M := M) g₀ 6 2 x
             (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 2 I x from
-              (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) i)
+              (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁).toSection x) i)
             ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
-              (iteratedCovGrad (I := I) g₀ 2 6 i
-                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-                  (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+                (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+                  (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
               (coframeS (I := I) (M := M) g₀ x 2 e K)))
           (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J k))) := by
       rw [← hdiag]
       rfl
-    rw [h1]
+    refine h1.trans ?_
     refine Eq.trans (slotExtendIteratedPointwise_secondMetricPairTraceOperator_toModel g₀ g₁ x i
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
-        (iteratedCovGrad (I := I) g₀ 2 6 i
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+          (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+            (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
         (coframeS (I := I) (M := M) g₀ x 2 e K))
       (fun k => e (J k))) ?_
     have hterm : ∀ (bb aa : Fin (Module.finrank ℝ E)),
         Tensor0SSpace.toModel
             ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
-              (iteratedCovGrad (I := I) g₀ 2 6 i
-                (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-                  (slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+                (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+                  (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2 V))).toSection x)
               (coframeS (I := I) (M := M) g₀ x 2 e K))
             (secondMetricPairTraceFrameTuple (I := I) (M := M) g₁ x i (fun k => e (J k)) aa bb) =
           (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x aa x) *
@@ -1386,8 +1293,8 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
     refine congrArg _ ?_
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [metricComparisonEndomorphism_frame_sum (I := I) (M := M) g₀ g₁ x (e (K 0)) (e p)]
-  rw [Finset.sum_congr rfl (fun K (_ : K ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun J (_ : J ∈ Finset.univ) => by rw [hcomp K J]))]
+  refine (Finset.sum_congr rfl (fun K (_ : K ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun J (_ : J ∈ Finset.univ) => congrArg (· ^ 2) (hcomp K J)))).trans_le ?_
   have habs1 : ∀ (J : Fin (2 + i) → Fin n) (k0 : Fin n),
       (∑ k1 : Fin n, (∑ q : Fin n,
           g₀.inner x (e k1) (metricComparisonEndomorphism (I := I) g₀ g₁ x (e q)) *
@@ -1513,57 +1420,58 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
   have hZmass : (∑ R : Fin (4 + i) → Fin n,
       (Zm (fun t => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (R t)))) ^ 2) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x) := by
-    rw [riemannianFiberNormSq_eq_sum_componentSq_of_horth_pt (I := I) (M := M) g₀ 0 (4 + i) x
-      ((iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x) e hnE horth]
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x) := by
+    rw [GagliardoNirenberg.FiberNorm.riemannianFiberNormSq_eq_sum_fiberNormSqComponent_sq_of_orthonormalFrame (I := I) (M := M) g₀ 0 (4 + i) x
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x) e hnE horth]
     rw [Fintype.sum_unique (fun K : Fin 0 → Fin n =>
       ∑ R : Fin (4 + i) → Fin n,
         (fiberNormSqComponent (I := I) (M := M) g₀ x 0 (4 + i)
-          ((iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x) n e K R) ^ 2)]
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x) n e K R) ^ 2)]
     refine Finset.sum_congr rfl fun R _ => ?_
     refine congrArg (· ^ 2) ?_
-    refine Eq.trans ?_ (fiberNormSqComponent_zero_toModel_pt (I := I) (M := M) g₀ (4 + i) x
-      (iteratedCovGrad (I := I) g₀ 0 4 i V) e default R).symm
+    refine Eq.trans ?_ (Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.fiberNormSqComponent_zero_toModel_pt (I := I) (M := M) g₀ (4 + i) x
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V) e default R).symm
     rfl
   rw [hZmass]
   have hVjets : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-      ((iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x) ≤
+      ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x) ≤
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := by
+        ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := by
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x)
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x)
         = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-            ((iteratedCovGrad (I := I) g₀ 0 4 i
-              (iteratedCovGrad (I := I) g₀ 0 2 2
-                (ccTensor02Symm (I := I) (M := M) g₀ P))).toSection x) := by
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2
+                (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P))).toSection x) := by
           rw [hV_def]
-          exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M)
+          exact Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M)
             g₀ (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
-            (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P)) i x
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)) i x
       _ = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + i)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (2 + i)
-              (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 i
-            (ccTensor02Symm (I := I) (M := M) g₀ P) x
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (2 + i)
+              (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x) :=
+          Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 i
+            (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P) x
       _ ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + i)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (2 + i) P).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + i) x
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (2 + i) P).toSection x) :=
+          Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P (2 + i) x
       _ = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_order_congr_local (I := I) (M := M) g₀ 0 2
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) :=
+          Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g₀ 0 2
             (by omega : 2 + i = i + 2) P x
   calc (1 / (1 - δ₀)) ^ 2 * ((1 / (1 - δ₀)) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x))
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 4 i V).toSection x))
       ≤ (1 / (1 - δ₀)) ^ 2 * ((1 / (1 - δ₀)) ^ 2 *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x)) := by
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x)) := by
         refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hVjets hd2_nn) hd2_nn
     _ = ((1 / (1 - δ₀)) ^ 2) ^ 2 *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := by
-        ring
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := by
+        rw [pow_two ((1 / (1 - δ₀)) ^ 2), mul_assoc]
 
+omit [I.Boundaryless] in
 theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -1571,30 +1479,30 @@ theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
           g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hbound : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
+        (_hbound : DifferentialGeometry.Geometry.Metric.Perturbation.metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P)
           δ)
         (σ : Equiv.Perm (Fin 4)) (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
-            ((iteratedCovGrad (I := I) g₀ 2 2 i
-              (decompositionKernelContractionMonomialField (I := I) (M := M) g₀ g₁
-                (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+              (Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField (I := I) (M := M) g₀ g₁
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P))
                 σ)).toSection x
-              - (ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
+              - (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
                 (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-                  (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
-                (iteratedCovGrad (I := I) g₀ 2 6 i
-                  (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-                    (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                      (domDomCongrSection (I := I) g₀
+                  (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
+                (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i
+                  (DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+                    (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+                      (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
                         (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
-                        (iteratedCovGrad (I := I) g₀ 0 2 2
-                          (ccTensor02Symm (I := I) (M := M) g₀ P))))))).toSection x) ≤
-          K i * Combinatorics.boundedFactorGridWindow
+                        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2
+                          (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P))))))).toSection x) ≤
+          K i * Sobolev.boundedFactorGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3) := by
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3) := by
   classical
   obtain ⟨CPT, hCPT_nn, hCPT⟩ :=
-    exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricPairTraceOperator_window (I := I) (M := M) g₀ hδ₀
+    GridWindow.BackgroundDecomposition.exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricPairTraceOperator_window (I := I) (M := M) g₀ hδ₀
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
   refine ⟨fun i => (i : ℝ) * diagonalGridGrowthFactor (E := E) i *
@@ -1603,150 +1511,150 @@ theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
       (Finset.sum_nonneg fun k _ => mul_nonneg (hCPT_nn (i - k)) (by positivity)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound σ i x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
-    ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
+    ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
   have hb_nn : ∀ l, 0 ≤ b l :=
     fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _
   set Xarg : SmoothCcTensor g₀ 2 6 :=
-    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (domDomCongrSection (I := I) g₀
+    DifferentialGeometry.Geometry.Operator.Tensor.rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 DeTurckLie.Kernel.pairTraceSlotPermutation
+      (Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
-          (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))))
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P))))
     with hX_def
-  have hsub : (iteratedCovGrad (I := I) g₀ 2 2 i
-      (decompositionKernelContractionMonomialField (I := I) (M := M) g₀ g₁
-        (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))
+  have hsub : (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 2 i
+      (Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField (I := I) (M := M) g₀ g₁
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P))
         σ)).toSection x
-      - (ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
+      - (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
         (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-          (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
-        (iteratedCovGrad (I := I) g₀ 2 6 i Xarg)).toSection x =
+          (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i Xarg)).toSection x =
       ((∑ k ∈ Finset.range i,
-        ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
+        OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i k)
-          (iteratedCovGrad (I := I) g₀ 2 6 k Xarg)).toSection x) := by
-    rw [decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp (I := I) (M := M) g₀ g₁
-      (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P)) σ]
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i k)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 k Xarg)).toSection x) := by
+    rw [GridWindow.decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp (I := I) (M := M) g₀ g₁
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)) σ]
     rw [← hX_def]
     rw [iteratedCovGrad_operatorFieldComposition_eq_argCorner_add_lower (I := I) (M := M) g₀ 2 6 2
-      (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) Xarg i]
-    rw [show ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
+      (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) Xarg i]
+    rw [show ((OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
         (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-          (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
-        (iteratedCovGrad (I := I) g₀ 2 6 i Xarg) +
+          (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
+        (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i Xarg) +
         ∑ k ∈ Finset.range i,
-          ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-              (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i k)
-            (iteratedCovGrad (I := I) g₀ 2 6 k Xarg)).toSection x) =
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
+              (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i k)
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 k Xarg)).toSection x) =
+        (OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
-          (iteratedCovGrad (I := I) g₀ 2 6 i Xarg)).toSection x +
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i i)
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 i Xarg)).toSection x +
         (∑ k ∈ Finset.range i,
-          ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
+          OperatorField.ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
             (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2
-              (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i k)
-            (iteratedCovGrad (I := I) g₀ 2 6 k Xarg)).toSection x from by
+              (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) i k)
+            (CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 k Xarg)).toSection x from by
       rw [SmoothCcTensor.toSection_add]
       rfl]
     rw [add_sub_cancel_left]
   rw [hsub]
   refine le_trans (riemannianFiberNormSq_operatorFieldComposition_argLower_le (I := I) (M := M) g₀ 2 6 2
-    (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) Xarg i x) ?_
+    (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁) Xarg i x) ?_
   have hWb : ∀ k : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + k) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 k Xarg).toSection x) ≤
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 k Xarg).toSection x) ≤
         fr ^ 2 * b (2 + k) := by
     intro k
     rw [hX_def]
     rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 2 6
-      ricciContractionRemainderSlotPerm _ k x]
-    rw [show slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (domDomCongrSection (I := I) g₀
+      DeTurckLie.Kernel.pairTraceSlotPermutation _ k x]
+    rw [show Calculus.CovariantDerivative.OperatorApplication.slotExtendIter (I := I) (M := M) g₀ 0 4 2
+        (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
-          (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))) =
-        slotExtend (I := I) (M := M) g₀ 1 5
-          (slotExtend (I := I) (M := M) g₀ 0 4
-            (domDomCongrSection (I := I) g₀
+          (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P))) =
+        OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 1 5
+          (OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 0 4
+            (Tensor.CovGrad.RicciDeTurck.domDomCongrSection (I := I) g₀
               (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
-              (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))))
+              (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P))))
         from rfl]
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 5 _ k x) ?_
     refine le_trans (mul_le_mul_of_nonneg_left
       (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 4 _ k x) hfr_nn) ?_
-    rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
+    rw [Tensor.CovGrad.RicciDeTurck.riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ)
-      (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P)) k x]
-    rw [riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 k
-      (ccTensor02Symm (I := I) (M := M) g₀ P) x]
-    have hstep := riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ P (2 + k) x
+      (CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 2 (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)) k x]
+    rw [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 2 k
+      (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P) x]
+    have hstep := Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ P (2 + k) x
     calc fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (2 + k)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (2 + k)
-              (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x))
+            ((CovariantGradient.iteratedCovGrad (I := I) g₀ 0 2 (2 + k)
+              (Tensor.CovGrad.RicciDeTurck.SectionDifference.ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x))
         ≤ fr * (fr * b (2 + k)) := by
           refine mul_le_mul_of_nonneg_left
             (mul_le_mul_of_nonneg_left hstep hfr_nn) hfr_nn
       _ = fr ^ 2 * b (2 + k) := by ring
   have hterm : ∀ k ∈ Finset.range i,
       riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + (i - k)) x
-          ((iteratedCovGrad (I := I) g₀ 6 2 (i - k)
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)).toSection x) *
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 6 2 (i - k)
+            (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + k) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 k Xarg).toSection x) ≤
-      (CPT (i - k) * fr ^ 2) * Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by
+          ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 k Xarg).toSection x) ≤
+      (CPT (i - k) * fr ^ 2) * Sobolev.boundedFactorGridWindow b (i + 1) (i + 3) := by
     intro k hk
     rw [Finset.mem_range] at hk
     have hker := hCPT g₁ P htie hδ_le hδ0 hbound (i - k) (i + 1) (by omega) x
     have harg := hWb k
-    have hker_nn : (0 : ℝ) ≤ CPT (i - k) * Combinatorics.boundedFactorGridWindow b
+    have hker_nn : (0 : ℝ) ≤ CPT (i - k) * Sobolev.boundedFactorGridWindow b
         (i + 1) ((i - k) + 1) :=
       mul_nonneg (hCPT_nn (i - k))
-        (Combinatorics.boundedFactorGridWindow_nonneg b hb_nn _ _)
+        (Sobolev.boundedFactorGridWindow_nonneg b hb_nn _ _)
     refine le_trans (mul_le_mul hker harg
       (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + k) x _) hker_nn) ?_
-    have habsorb : b (2 + k) * Combinatorics.boundedFactorGridWindow b (i + 1)
+    have habsorb : b (2 + k) * Sobolev.boundedFactorGridWindow b (i + 1)
         ((i - k) + 1) ≤
-        Combinatorics.boundedFactorGridWindow b (i + 1) (((i - k) + 1) + (2 + k)) :=
-      Combinatorics.single_factor_mul_boundedFactorGridWindow_le b hb_nn
+        Sobolev.boundedFactorGridWindow b (i + 1) (((i - k) + 1) + (2 + k)) :=
+      Sobolev.single_factor_mul_boundedFactorGridWindow_le b hb_nn
         (by omega) (by omega)
-    calc (CPT (i - k) * Combinatorics.boundedFactorGridWindow b (i + 1) ((i - k) + 1)) *
+    calc (CPT (i - k) * Sobolev.boundedFactorGridWindow b (i + 1) ((i - k) + 1)) *
           (fr ^ 2 * b (2 + k))
         = (CPT (i - k) * fr ^ 2) *
-            (b (2 + k) * Combinatorics.boundedFactorGridWindow b (i + 1) ((i - k) + 1)) := by
+            (b (2 + k) * Sobolev.boundedFactorGridWindow b (i + 1) ((i - k) + 1)) := by
           ring
       _ ≤ (CPT (i - k) * fr ^ 2) *
-            Combinatorics.boundedFactorGridWindow b (i + 1) (((i - k) + 1) + (2 + k)) :=
+            Sobolev.boundedFactorGridWindow b (i + 1) (((i - k) + 1) + (2 + k)) :=
           mul_le_mul_of_nonneg_left habsorb
             (mul_nonneg (hCPT_nn (i - k)) (by positivity))
       _ = (CPT (i - k) * fr ^ 2) *
-            Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by
+            Sobolev.boundedFactorGridWindow b (i + 1) (i + 3) := by
           rw [show ((i - k) + 1) + (2 + k) = i + 3 from by omega]
   calc (i : ℝ) * diagonalGridGrowthFactor (E := E) i *
         ∑ k ∈ Finset.range i,
           riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + (i - k)) x
-              ((iteratedCovGrad (I := I) g₀ 6 2 (i - k)
-                (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)).toSection x) *
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 6 2 (i - k)
+                (GridWindow.BackgroundDecomposition.secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)).toSection x) *
             riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + k) x
-              ((iteratedCovGrad (I := I) g₀ 2 6 k Xarg).toSection x)
+              ((CovariantGradient.iteratedCovGrad (I := I) g₀ 2 6 k Xarg).toSection x)
       ≤ (i : ℝ) * diagonalGridGrowthFactor (E := E) i *
           ∑ k ∈ Finset.range i,
             (CPT (i - k) * fr ^ 2) *
-              Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by
+              Sobolev.boundedFactorGridWindow b (i + 1) (i + 3) := by
         refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum hterm)
           (mul_nonneg (Nat.cast_nonneg i) (operatorFieldApplicationGdiag_nonneg (E := E) i))
     _ = ((i : ℝ) * diagonalGridGrowthFactor (E := E) i *
           ∑ k ∈ Finset.range i, CPT (i - k) * fr ^ 2) *
-          Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by
+          Sobolev.boundedFactorGridWindow b (i + 1) (i + 3) := by
         rw [← Finset.sum_mul]
         ring
 
 end RicciContractionRemainderLeibnizDiagonal
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField
 
 end

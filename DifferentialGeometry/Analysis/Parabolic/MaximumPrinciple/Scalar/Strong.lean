@@ -1,10 +1,20 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
-import DifferentialGeometry.Geometry.Boundary.SmoothAnnulus
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
+public import DifferentialGeometry.Geometry.Boundary.SmoothAnnulus
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Topology.ContinuousMap.Slab
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+open DifferentialGeometry.Geometry.Operator.Family
+open DifferentialGeometry.Geometry.Metric.Family
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
-
 
 set_option autoImplicit false
 
@@ -12,13 +22,11 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Filter Set
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff Topology Pointwise
+open scoped _root_.Manifold ContDiff _root_.Topology Pointwise
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -59,11 +67,11 @@ private def globalStrongStaticMetricFamily
     (g : SmoothRiemannianMetric I M) :
     MetricConnectionFamily (I := I) (M := M) Real where
   metric := fun _ => g
-  connection := fun _ => LeviCivita (I := I) g
+  connection := fun _ => leviCivitaConnection (I := I) g
   metricCompatible := by
     intro t
-    simpa [LeviCivita] using
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
+    simpa using
+      (leviCivitaConnection_isMetricCompatible (I := I) g)
 
 private def shiftedStrongMetricFamily
     (G : MetricConnectionFamily (I := I) (M := M) Real) (a : Real) :
@@ -386,7 +394,7 @@ private theorem strongChartRadiusSq_lt_imp_mem_core
     sub_pos.mpr hc_dist
   have hs : 0 < s := by
     dsimp [s]
-    positivity
+    exact div_pos hgap (mul_pos two_pos hC)
   have hxc_eucl : ‖(toEuclidean (E := E))
       (extChartAt I a x - extChartAt I a c)‖ < s := by
     apply (sq_lt_sq₀ (norm_nonneg _) hs.le).mp
@@ -431,35 +439,10 @@ private theorem exists_positive_terminal_cylinder
     {c : M} (hc : 0 < u T c) :
     ∃ delta eta : Real, 0 < delta ∧ 0 < eta ∧ ∃ V ∈ nhds c,
       ∀ t ∈ Set.Icc 0 T, T - delta < t → ∀ x ∈ V, eta ≤ u t x := by
-  let eta : Real := u T c / 2
-  have heta : 0 < eta := by
-    dsimp [eta]
-    linarith
-  have hp : (T, c) ∈ spacetimeSlab (M := M) T :=
-    ⟨⟨hT, le_rfl⟩, Set.mem_univ c⟩
-  have htarget : Set.Ioi eta ∈ nhds (u T c) := by
-    exact Ioi_mem_nhds (by dsimp [eta]; linarith)
-  have hpre : (fun p : Real × M => u p.1 p.2) ⁻¹' Set.Ioi eta ∈
-      nhdsWithin (T, c) (spacetimeSlab (M := M) T) :=
-    (hu_cont (T, c) hp).preimage_mem_nhdsWithin htarget
-  change (fun p : Real × M => u p.1 p.2) ⁻¹' Set.Ioi eta ∈
-      nhdsWithin (T, c) (Set.Icc 0 T ×ˢ Set.univ) at hpre
-  rcases mem_nhdsWithin_prod_iff.mp hpre with ⟨U, hU, V, hV, hUV⟩
-  rcases Metric.mem_nhdsWithin_iff.mp hU with ⟨delta, hdelta, hball⟩
-  have hV' : V ∈ nhds c := by simpa using hV
-  refine ⟨delta, eta, hdelta, heta, V, hV', ?_⟩
-  intro t ht htclose x hx
-  have htball : t ∈ Metric.ball T delta := by
-    change dist t T < delta
-    rw [Real.dist_eq]
-    rw [abs_of_nonpos (sub_nonpos.mpr ht.2)]
-    linarith
-  have htU : t ∈ U := hball ⟨htball, ht⟩
-  have htx : (t, x) ∈ U ×ˢ V := ⟨htU, hx⟩
-  have hpos := hUV htx
-  exact le_of_lt hpos
+  exact DifferentialGeometry.Topology.exists_pos_on_terminal_cylinder (X := M) hT
+    (by simpa only [spacetimeSlab] using hu_cont) hc
 
-private theorem fixed_metric_spatial_zero_drift
+theorem fixed_metric_spatial_zero_drift
     [I.Boundaryless]
     [T2Space M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
@@ -743,7 +726,7 @@ private theorem fixed_metric_lower_bound_from_positive_time
     unfold heatOperatorWithDrift driftTerm
     rw [hlapAt]
     simpa [G] using hu_super (a + s) hq hqpos x
-  have hv_nonneg := strict_barrier_positive_region (I := I) G S (fun _ _ => 0) v
+  have hv_nonneg := strict_barrier_nonnegative_of_positive_time (I := I) G S (fun _ _ => 0) v
     hv_cont hv0 hv_time hv_mdiff hv_grad
     (fun s hs hspos x _ => hv_super s hs hspos x)
   intro t ht x
@@ -759,34 +742,8 @@ private theorem exists_positive_time_of_initial_value
       (spacetimeSlab (M := M) T))
     {x : M} (hx : 0 < u 0 x) :
     ∃ t ∈ Set.Ioc (0 : Real) T, 0 < u t x := by
-  let eta : Real := u 0 x / 2
-  have heta : 0 < eta := by dsimp [eta]; linarith
-  have hcurve : ContinuousOn (fun t : Real => u t x) (Set.Icc 0 T) := by
-    have hmap : Set.MapsTo (fun t : Real => (t, x)) (Set.Icc 0 T)
-        (spacetimeSlab (M := M) T) := by
-      intro t ht
-      exact ⟨ht, Set.mem_univ x⟩
-    rw [show (fun t : Real => u t x) =
-        (fun p : Real × M => u p.1 p.2) ∘ fun t : Real => (t, x) by
-      funext t
-      rfl]
-    exact hu_cont.comp (by fun_prop) hmap
-  have htarget : Set.Ioi eta ∈ nhds (u 0 x) :=
-    Ioi_mem_nhds (by dsimp [eta]; linarith)
-  have hpre : (fun t : Real => u t x) ⁻¹' Set.Ioi eta ∈
-      nhdsWithin 0 (Set.Icc 0 T) :=
-    (hcurve 0 ⟨le_rfl, hT.le⟩).preimage_mem_nhdsWithin htarget
-  rcases Metric.mem_nhdsWithin_iff.mp hpre with ⟨epsilon, hepsilon, hball⟩
-  let t : Real := min (T / 2) (epsilon / 2)
-  have ht : 0 < t := lt_min (half_pos hT) (half_pos hepsilon)
-  have htT : t ≤ T := (min_le_left _ _).trans (half_le_self hT.le)
-  have htball : t ∈ Metric.ball (0 : Real) epsilon := by
-    change dist t 0 < epsilon
-    rw [Real.dist_eq, sub_zero]
-    rw [abs_of_nonneg ht.le]
-    exact (min_le_right _ _).trans_lt (half_lt_self hepsilon)
-  have hpos := hball ⟨htball, ⟨ht.le, htT⟩⟩
-  exact ⟨t, ⟨ht, htT⟩, heta.trans hpos⟩
+  exact DifferentialGeometry.Topology.exists_pos_time_of_pos_at_zero (X := M) hT
+    (by simpa only [spacetimeSlab] using hu_cont) hx
 
 private theorem scalar_strong_maximum_principle_fixed_metric_spatial_at
     [I.Boundaryless]
@@ -834,7 +791,7 @@ private theorem scalar_strong_maximum_principle_fixed_metric_spatial_at
     (fun s hs x => hu_nonneg s (hsub hs) x) hu_time' hu_space'
     hu_super' hc y
 
-private theorem fixed_metric_zero_drift
+theorem fixed_metric_zero_drift
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
@@ -880,34 +837,6 @@ private theorem fixed_metric_zero_drift
     g ha haT u hu_cont hu_time hu_space hu_super hinit T ⟨haT, le_rfl⟩ y
   rw [hy] at hlower
   exact (not_lt_of_ge hlower hm).elim
-
-private theorem fixed_metric_positive_zero_drift
-    [I.Boundaryless]
-    [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (g : SmoothRiemannianMetric I M)
-    {T : Real} (hT : 0 < T)
-    (u : Real → M → Real)
-    (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
-      (spacetimeSlab (M := M) T))
-    (hu_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ u t x)
-    (hu_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
-      DifferentiableWithinAt Real (fun s => u s x) (Set.Icc 0 T) t)
-    (hu_space : ∀ t ∈ Set.Icc 0 T, 0 < t →
-      ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (hu_super : ∀ (t : Real) (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
-      (x : M),
-      0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x)
-    {t : Real} (ht : t ∈ Set.Icc 0 T) {x : M} (hx : 0 < u t x)
-    (y : M) :
-    0 < u T y := by
-  by_contra hy
-  have hy0 : u T y = 0 := le_antisymm (le_of_not_gt hy)
-    (hu_nonneg T ⟨hT.le, le_rfl⟩ y)
-  have hpast := fixed_metric_zero_drift (I := I)
-    g hT u hu_cont hu_nonneg hu_time hu_space hu_super hy0 t ht x
-  linarith
 
 private theorem fixed_metric_with_drift_strong_maximum_principle_of_barrier
     [I.Boundaryless]
@@ -979,12 +908,12 @@ private theorem fixed_metric_with_drift_strong_maximum_principle_of_barrier
       obtain ⟨xB, hxB, hxBmax⟩ := hKcompact.exists_isMaxOn
         (by simpa [K] using hKne) hell_cont.continuousOn
       have hqm : 0 < q xm := g.pos xm _ (hgrad_ne xm hxm.1 hxm.2)
-      have hqq : 0 ≤ q xq := metric_inner_self_nonneg (I := I) (M := M) g _ _
+      have hqq : 0 ≤ q xq := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g _ _
       refine ⟨q xm, ell xB + C + q xq, hqm, by positivity,
         (fun x hx => hxmin (by simpa [K] using hx)), ?_⟩
       intro t ht x hx
       have hqx : q x ≤ q xq := hxqmax (by simpa [K] using hx)
-      have hq0 : 0 ≤ q x := metric_inner_self_nonneg (I := I) (M := M) g _ _
+      have hq0 : 0 ≤ q x := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g _ _
       have hcs := metric_inner_cauchy_schwarz_sq (I := I) (M := M) g x
         (X t x) (gradientFun (I := I) g rho x)
       have hsq : (g.inner x (X t x) (gradientFun (I := I) g rho x)) ^ 2 ≤
@@ -1376,7 +1305,7 @@ private theorem fixed_metric_with_drift_lower_bound_from_positive_time
     unfold heatOperatorWithDrift driftTerm gradientAt
     rw [hlapAt]
     simpa [G, X'] using hu_super (a + s) hq hqpos x
-  have hv_nonneg := strict_barrier_positive_region (I := I) G S X' v
+  have hv_nonneg := strict_barrier_nonnegative_of_positive_time (I := I) G S X' v
     hv_cont hv0 hv_time hv_mdiff hv_grad
     (fun s hs hspos x _ => hv_super s hs hspos x)
   intro t ht x
@@ -1910,8 +1839,7 @@ theorem exists_spatial_barrier_positive_at
     ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ + 1
   have hchartBound : 0 < chartBound := by
     dsimp [chartBound]
-    linarith [norm_nonneg
-      (toEuclidean (E := E)).symm.toContinuousLinearMap]
+    exact add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one
   let s : Real := bump.rIn / (2 * chartBound)
   have hs : 0 < s := by
     dsimp [s]
@@ -1953,8 +1881,8 @@ theorem exists_spatial_barrier_positive_at
   have hgrad_ne : ∀ t ∈ Set.Icc 0 T, ∀ x ∈ K,
       gradientFun (I := I) (G.metric t) rho x ≠ 0 := by
     intro t ht x hx
-    have hmidR : R < (R + Q) / 2 := by linarith
-    have hmidQ : (R + Q) / 2 < Q := by linarith
+    have hmidR : R < (R + Q) / 2 := by linarith only [hRQ]
+    have hmidQ : (R + Q) / 2 < Q := by linarith only [hRQ]
     have hrad := SmoothBumpFunction.pos_and_chartRadiusSq_lt_of_cutoffChartRadiusSq_lt (I := I) bump hmidQ
       (hx.2.trans_lt hmidR)
     have hbumpx : bump x ≠ 0 := ne_of_gt hrad.1
@@ -1973,7 +1901,7 @@ theorem exists_spatial_barrier_positive_at
       subst x
       change R / 2 ≤ rho c ∧ rho c ≤ R at hx
       rw [hrhoc] at hx
-      linarith
+      linarith only [hx.1, hR]
     exact SmoothBumpFunction.cutoffChartRadiusSq_gradient_ne_zero (I := I) (G.metric t)
       bump hcsource hxsource hxcore hxc Q
   let q : Real × M → Real := fun p =>
@@ -2025,12 +1953,12 @@ theorem exists_spatial_barrier_positive_at
   let alpha : Real := B / m + 1
   have halpha : 0 < alpha := by
     dsimp [alpha]
-    have hdiv := div_nonneg hB hm.le
-    linarith
+    exact add_pos_of_nonneg_of_pos (div_nonneg hB hm.le) zero_lt_one
   have hBalpha : B ≤ alpha * m := by
     calc
       B = B / m * m := (div_mul_cancel₀ B hm.ne').symm
-      _ ≤ (B / m + 1) * m := by nlinarith
+      _ ≤ (B / m + 1) * m :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hm.le
       _ = alpha * m := by rfl
   let phi : Real → Real := fun z =>
     epsilon * (Real.exp (-alpha * z) - Real.exp (-alpha * R))
@@ -2045,10 +1973,8 @@ theorem exists_spatial_barrier_positive_at
       simpa using (hasDerivAt_id z).const_mul (-alpha)
     have hderiv := (((Real.hasDerivAt_exp (-alpha * z)).comp z hlinear).sub_const
       (Real.exp (-alpha * R))).const_mul epsilon
-    have hev : phi =ᶠ[nhds z] fun y : Real =>
-        epsilon * ((Real.exp ∘ HMul.hMul (-alpha)) y - Real.exp (-alpha * R)) :=
-      Filter.Eventually.of_forall fun _ => rfl
-    exact ((hderiv.congr_of_eventuallyEq hev).congr_deriv (by ring)).deriv
+    change HasDerivAt phi _ z at hderiv
+    exact (hderiv.congr_deriv (by ring)).deriv
   have hphi_deriv_eq : deriv phi = fun z : Real =>
       -epsilon * alpha * Real.exp (-alpha * z) :=
     funext hphi_deriv
@@ -2061,10 +1987,7 @@ theorem exists_spatial_barrier_positive_at
       simpa using (hasDerivAt_id z).const_mul (-alpha)
     have hderiv := ((Real.hasDerivAt_exp (-alpha * z)).comp z hlinear).const_mul
       (-epsilon * alpha)
-    have hev : (fun y : Real => -epsilon * alpha * Real.exp (-alpha * y)) =ᶠ[nhds z]
-        fun y : Real => -epsilon * alpha * (Real.exp ∘ HMul.hMul (-alpha)) y :=
-      Filter.Eventually.of_forall fun _ => rfl
-    exact ((hderiv.congr_of_eventuallyEq hev).congr_deriv (by ring)).deriv
+    exact (hderiv.congr_deriv (by ring)).deriv
   let b : M → Real := fun x => phi (rho x)
   have hb : ContMDiff I 𝓘(Real, Real) ∞ b := by
     have harg : ContMDiff I 𝓘(Real, Real) ∞
@@ -2075,7 +1998,8 @@ theorem exists_spatial_barrier_positive_at
     exact contMDiff_const.mul
       ((Real.contDiff_exp.contMDiff.comp harg).sub contMDiff_const)
   have hbc : 0 < b c := by
-    have harg : -alpha * R < 0 := by nlinarith
+    have harg : -alpha * R < 0 :=
+      mul_neg_of_neg_of_pos (neg_neg_of_pos halpha) hR
     have hexp : Real.exp (-alpha * R) < 1 :=
       (Real.exp_lt_one_iff).mpr harg
     change 0 < epsilon *
@@ -2092,8 +2016,11 @@ theorem exists_spatial_barrier_positive_at
     change epsilon *
       (Real.exp (-alpha * rho x) - Real.exp (-alpha * R)) < epsilon
     have hdiff : Real.exp (-alpha * rho x) - Real.exp (-alpha * R) < 1 := by
-      linarith
-    nlinarith [mul_pos hepsilon (sub_pos.mpr hdiff)]
+      linarith only [hexp_le, hexpR]
+    calc
+      epsilon * (Real.exp (-alpha * rho x) - Real.exp (-alpha * R)) <
+          epsilon * 1 := mul_lt_mul_of_pos_left hdiff hepsilon
+      _ = epsilon := mul_one epsilon
   have hb_pos_imp : ∀ x : M, 0 < b x → rho x < R := by
     intro x hbx
     have hdiff : 0 < Real.exp (-alpha * rho x) - Real.exp (-alpha * R) := by
@@ -2112,15 +2039,17 @@ theorem exists_spatial_barrier_positive_at
   let d : Real := epsilon *
     (Real.exp (-alpha * (R / 2)) - Real.exp (-alpha * R))
   have hd : 0 < d := by
-    have harg : -alpha * R < -alpha * (R / 2) := by nlinarith
+    have harg : -alpha * R < -alpha * (R / 2) := by
+      simpa only [neg_mul] using
+        neg_lt_neg (mul_lt_mul_of_pos_left (half_lt_self hR) halpha)
     exact mul_pos hepsilon (sub_pos.mpr (Real.exp_lt_exp.mpr harg))
   let C : Real := epsilon * alpha * B / d
   have hC : 0 ≤ C := by
-    dsimp [C]
-    positivity
+    dsimp only [C]
+    exact div_nonneg (mul_nonneg (mul_nonneg hepsilon.le halpha.le) hB) hd.le
   have hCd : C * d = epsilon * alpha * B := by
-    dsimp [C]
-    field_simp
+    dsimp only [C]
+    exact div_mul_cancel₀ _ hd.ne'
   have hheat_formula : ∀ t ∈ Set.Icc 0 T, ∀ x : M,
       heatOperatorWithDrift (I := I) G t (X t) b x =
         epsilon * Real.exp (-alpha * rho x) *
@@ -2152,8 +2081,8 @@ theorem exists_spatial_barrier_positive_at
     by_cases hinner : rho x ≤ R / 2
     · have hexp_mono : Real.exp (-alpha * (R / 2)) ≤
           Real.exp (-alpha * rho x) := by
-        apply Real.exp_le_exp.mpr
-        nlinarith
+        exact Real.exp_le_exp.mpr
+          (mul_le_mul_of_nonpos_left hinner (neg_nonpos.mpr halpha.le))
       have hb_lower : d ≤ b x := by
         change epsilon *
             (Real.exp (-alpha * (R / 2)) - Real.exp (-alpha * R)) ≤
@@ -2164,15 +2093,13 @@ theorem exists_spatial_barrier_positive_at
         mul_le_mul_of_nonneg_left hb_lower hC
       have hleft : -C * b x ≤ -(epsilon * alpha * B) := by
         rw [← hCd]
-        linarith
+        linarith only [hCb]
       have hexp_le : Real.exp (-alpha * rho x) ≤ 1 := by
         rw [Real.exp_le_one_iff]
         exact mul_nonpos_of_nonpos_of_nonneg
           (neg_nonpos.mpr halpha.le) (hrho_nonneg x)
       have hneg : -alpha * B ≤ 0 :=
-        calc
-          -alpha * B = -(alpha * B) := by ring
-          _ ≤ 0 := neg_nonpos.mpr (mul_nonneg halpha.le hB)
+        mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr halpha.le) hB
       have hscaled_exp : -alpha * B ≤
           Real.exp (-alpha * rho x) * (-alpha * B) := by
         simpa only [one_mul] using mul_le_mul_of_nonpos_right hexp_le hneg
@@ -2187,7 +2114,8 @@ theorem exists_spatial_barrier_positive_at
       have hbracket : -alpha * B ≤
           -alpha * heatOperatorWithDrift (I := I) G t (X t) rho x +
             alpha ^ 2 * q (t, x) := by
-        nlinarith [sq_nonneg alpha]
+        exact (mul_le_mul_of_nonpos_left hheat_le (neg_nonpos.mpr halpha.le)).trans
+          (le_add_of_nonneg_right (mul_nonneg (sq_nonneg alpha) hq_nonneg))
       have hfactor_nonneg :
           0 ≤ epsilon * Real.exp (-alpha * rho x) :=
         mul_nonneg hepsilon.le (Real.exp_pos _).le
@@ -2211,7 +2139,15 @@ theorem exists_spatial_barrier_positive_at
       have hbracket : 0 ≤
           -alpha * heatOperatorWithDrift (I := I) G t (X t) rho x +
             alpha ^ 2 * q (t, x) := by
-        nlinarith [sq_nonneg alpha]
+        have hscaled_heat := mul_le_mul_of_nonneg_left hheat_le halpha.le
+        have hscaled_B : alpha * B ≤ alpha ^ 2 * m := by
+          calc
+            alpha * B ≤ alpha * (alpha * m) :=
+              mul_le_mul_of_nonneg_left hBalpha halpha.le
+            _ = alpha ^ 2 * m := by ring
+        have hscaled_q := mul_le_mul_of_nonneg_left hq_m (sq_nonneg alpha)
+        have hbound := hscaled_heat.trans (hscaled_B.trans hscaled_q)
+        linarith only [hbound]
       have hheat_nonneg : 0 ≤ epsilon * Real.exp (-alpha * rho x) *
           (-alpha * heatOperatorWithDrift (I := I) G t (X t) rho x +
             alpha ^ 2 * q (t, x)) :=
@@ -2219,7 +2155,6 @@ theorem exists_spatial_barrier_positive_at
       exact (mul_nonpos_of_nonpos_of_nonneg
         (neg_nonpos.mpr hC) hbx.le).trans hheat_nonneg
   exact ⟨b, C, hb, hbc, hb_lt, hb_pos_mem, hC, hheat_lower⟩
-
 
 theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_spatial_interior_region
     [T2Space M] [CompactSpace M]
@@ -2769,7 +2704,7 @@ private theorem time_dependent_metric_with_drift_lower_bound_from_positive_time
     simpa [G', X', shiftedStrongMetricFamily, heatOperatorWithDrift, driftTerm,
       gradientAt, parabolicOperatorWithDrift] using
         hu_super (a + s) hq hqpos x
-  have hv_nonneg := strict_barrier_positive_region (I := I) G' S X' v
+  have hv_nonneg := strict_barrier_nonnegative_of_positive_time (I := I) G' S X' v
     hv_cont hv0 hv_time hv_mdiff hv_grad
     (fun s hs hspos x _ => hv_super s hs hspos x)
   intro t ht x
@@ -3190,31 +3125,19 @@ private theorem time_dependent_potential_exp_rescale_super
           (fun y => Real.exp (-L * t) * u t y) x := by
   let X : Real → (x : M) → TangentSpace I x := fun _ x => 0
   intro t ht htpos x
-  have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t :=
-    (uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht
-  have hscale : DifferentiableWithinAt Real
-      (fun s => Real.exp (-L * s)) (Set.Icc 0 T) t := by
-    exact ((Real.hasDerivAt_exp (-L * t)).comp t
-      ((hasDerivAt_id t).const_mul (-L))).differentiableAt.differentiableWithinAt
-  have hident := parabolic_exp_rescale_identity (I := I)
-    G T L X u t huniq (hu_mdiff t ht htpos) x
-    (hu_grad t ht htpos x) (hu_time t ht htpos x) hscale
-  have hVu : 0 ≤ (V t x - L) * u t x :=
-    mul_nonneg (sub_nonneg.mpr (hV t ht x)) (hu_nonneg t ht x)
   have hop : parabolicOperatorWithDrift (I := I) G T X u t x =
       derivWithin (fun s => u s x) (Set.Icc 0 T) t -
         laplacianAt (I := I) G t (u t) x := by
     rw [parabolicOperatorWithDrift_eq]
     rw [show X t = (fun y : M => (0 : TangentSpace I y)) from rfl]
     rw [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt]
-  have hbase : 0 ≤
-      parabolicOperatorWithDrift (I := I) G T X u t x - L * u t x := by
+  have hsuper : 0 ≤
+      parabolicOperatorWithDrift (I := I) G T X u t x - V t x * u t x := by
     rw [hop]
-    linarith [hu_super t ht htpos x]
-  have hzP : 0 ≤ parabolicOperatorWithDrift (I := I) G T X
-      (fun s y => Real.exp (-L * s) * u s y) t x := by
-    rw [hident]
-    exact mul_nonneg (Real.exp_pos _).le hbase
+    exact hu_super t ht htpos x
+  have hzP := parabolic_exp_rescale_nonneg_of_potential (I := I)
+    G T hT L X V u t ht (hu_mdiff t ht htpos) x (hu_grad t ht htpos x)
+    (hu_time t ht htpos x) (hu_nonneg t ht x) (hV t ht x) hsuper
   rw [parabolicOperatorWithDrift_eq] at hzP
   rw [show X t = (fun y : M => (0 : TangentSpace I y)) from rfl] at hzP
   rw [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt] at hzP
@@ -3493,60 +3416,6 @@ theorem scalar_strong_maximum_principle_time_dependent_metric_with_drift_and_pot
         hu_time hu_mdiff hu_grad hu_super hV hy0 t ht x
   linarith
 
-theorem scalar_strong_maximum_principle_fixed_metric_spatial
-    [I.Boundaryless]
-    [T2Space M] [ConnectedSpace M]
-    [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (g : SmoothRiemannianMetric I M)
-    {T : Real} (hT : 0 < T)
-    (u : Real → M → Real)
-    (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
-      (spacetimeSlab (M := M) T))
-    (hu_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ u t x)
-    (hu_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
-      DifferentiableWithinAt Real (fun s => u s x) (Set.Icc 0 T) t)
-    (hu_space : ∀ t ∈ Set.Icc 0 T, 0 < t →
-      ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (hu_super : ∀ (t : Real) (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
-      (x : M),
-      0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x)
-    {c : M} (hc : 0 < u T c) (y : M) :
-    0 < u T y := by
-  apply scalar_strong_maximum_principle_fixed_metric_with_drift_spatial (I := I)
-    g hT (fun _ x => (0 : TangentSpace I x)) (C := 0) le_rfl
-    (fun _ _ _ => by simp) u hu_cont hu_nonneg hu_time hu_space
-  · intro t ht htpos x
-    simpa using hu_super t ht htpos x
-  · exact hc
-
-theorem scalar_strong_maximum_principle_fixed_metric
-    [I.Boundaryless]
-    [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (g : SmoothRiemannianMetric I M)
-    {T : Real} (hT : 0 < T)
-    (u : Real → M → Real)
-    (hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
-      (spacetimeSlab (M := M) T))
-    (hu_nonneg : ∀ t ∈ Set.Icc 0 T, ∀ x : M, 0 ≤ u t x)
-    (hu_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
-      DifferentiableWithinAt Real (fun s => u s x) (Set.Icc 0 T) t)
-    (hu_space : ∀ t ∈ Set.Icc 0 T, 0 < t →
-      ContMDiff I 𝓘(Real, Real) ∞ (u t))
-    (hu_super : ∀ (t : Real) (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
-      (x : M),
-      0 ≤ derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x)
-    {y : M} (hy : u T y = 0) :
-    ∀ t ∈ Set.Icc 0 T, ∀ x : M, u t x = 0 := by
-  apply scalar_strong_maximum_principle_fixed_metric_with_drift (I := I)
-    g hT (fun _ x => (0 : TangentSpace I x)) (C := 0) le_rfl
-    (fun _ _ _ => by simp) u hu_cont hu_nonneg hu_time hu_space
-  · intro t ht htpos x
-    simpa using hu_super t ht htpos x
-  · exact hy
-
 theorem scalar_strong_maximum_principle_fixed_metric_positive
     [I.Boundaryless]
     [T2Space M] [CompactSpace M] [ConnectedSpace M]
@@ -3609,29 +3478,11 @@ private theorem potential_exp_rescale_super
   let G : MetricConnectionFamily (I := I) (M := M) Real :=
     globalStrongStaticMetricFamily (I := I) g
   intro t ht htpos x
-  have hscale_time : DifferentiableWithinAt Real
-      (fun s => Real.exp (-L * s)) (Set.Icc 0 T) t := by
-    exact ((Real.hasDerivAt_exp (-L * t)).comp t
-      ((hasDerivAt_id t).const_mul (-L))).differentiableAt.differentiableWithinAt
-  have hu_mdiff : ∀ y : M,
-      MDifferentiableAt I 𝓘(Real, Real) (u t) y := fun y =>
+  have hu_mdiff : ∀ y : M, MDifferentiableAt I 𝓘(Real, Real) (u t) y := fun y =>
     (hu_space t ht htpos).mdifferentiable (by simp) y
   have hu_grad : MDiffAt
       (T% fun y : M => gradientFun (I := I) g (u t) y) x :=
     gradientFun_mdiffAt (I := I) g (hu_space t ht htpos) x
-  have huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t :=
-    (uniqueDiffOn_Icc hT).uniqueDiffWithinAt ht
-  have hident := parabolic_exp_rescale_identity (I := I)
-    G T L X u t huniq hu_mdiff x (by simpa [G] using hu_grad)
-    (hu_time t ht htpos x) hscale_time
-  have hbase : 0 ≤
-      derivWithin (fun s => u s x) (Set.Icc 0 T) t -
-        (ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x +
-          g.inner x (X t x) (gradientFun (I := I) g (u t) x)) -
-        L * u t x := by
-    have hVu : 0 ≤ (V t x - L) * u t x :=
-      mul_nonneg (sub_nonneg.mpr (hV t ht x)) (hu_nonneg t ht x)
-    linarith [hu_super t ht htpos x]
   have hopEq := globalStrongStaticMetricFamily_parabolicOperator (I := I)
     g T X u (hu_space t ht htpos) x
   have hopEqG : parabolicOperatorWithDrift (I := I) G T X u t x =
@@ -3639,14 +3490,13 @@ private theorem potential_exp_rescale_super
         (ΔG (I := I) g ⟨u t, hu_space t ht htpos⟩ x +
           g.inner x (X t x) (gradientFun (I := I) g (u t) x)) := by
     simpa only [G] using hopEq
-  have hoperator : 0 ≤
-      parabolicOperatorWithDrift (I := I) G T X u t x - L * u t x := by
+  have hsuperG : 0 ≤
+      parabolicOperatorWithDrift (I := I) G T X u t x - V t x * u t x := by
     rw [hopEqG]
-    exact hbase
-  have hzP : 0 ≤ parabolicOperatorWithDrift (I := I) G T X
-      (fun s y => Real.exp (-L * s) * u s y) t x := by
-    rw [hident]
-    exact mul_nonneg (Real.exp_pos _).le hoperator
+    exact hu_super t ht htpos x
+  have hzP := parabolic_exp_rescale_nonneg_of_potential (I := I)
+    G T hT L X V u t ht hu_mdiff x (by simpa [G] using hu_grad)
+    (hu_time t ht htpos x) (hu_nonneg t ht x) (hV t ht x) hsuperG
   have hopZ := globalStrongStaticMetricFamily_parabolicOperator (I := I)
     g T X (fun s y => Real.exp (-L * s) * u s y)
       (hz_space t ht htpos) x

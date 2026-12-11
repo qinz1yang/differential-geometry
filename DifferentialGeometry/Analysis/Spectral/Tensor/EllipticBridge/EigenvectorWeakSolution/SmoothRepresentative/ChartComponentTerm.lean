@@ -1,25 +1,39 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.PartitionOfUnityLeibniz
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
 
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Hilbert
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -27,37 +41,35 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
-  (i : TensorEigenIdx (I := I) (M := M) g r s)
+  (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
 
 open Classical in
 omit [CompleteSpace E] in
 private lemma raw_eigenvectorSmoothChart_eq_ite
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α β : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α β : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {x : M} (hxβ : x ∈ (chartAt H β).source) :
-    tensorChartComponentRaw (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
         β P₀.1 P₀.2 x =
       (if x ∈ (chartAt H α).source then
-        ∑ Q : TensorCompIdx (E := E) r s,
-          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-            tensorChartComponentRaw (I := I) (M := M) g r s
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
               (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
               α Q.1 Q.2 x
         else 0) := by
   classical
   by_cases hxα : x ∈ (chartAt H α).source
   · rw [ite_eq_left hxα]
-    exact tensorChartComponentRaw_eq_transitionCoeff_sum
+    exact ChartTransition.tensorChartComponentRaw_eq_transitionCoeff_sum
       (E := E) (I := I) (M := M) g r s
       (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
       α β P₀ ⟨hxα, hxβ⟩
@@ -69,56 +81,56 @@ open Classical in
 omit [CompleteSpace E] in
 theorem eigenvectorSmoothChart_tensorL2ChartComponent_coeFn_aeEq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) (α β : M)
-    (P₀ : TensorCompIdx (E := E) r s) :
-    ((tensorL2ChartComponent (I := I) (M := M) g r s
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) (α β : M)
+    (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s) :
+    ((Integration.L2.Tensor.tensorL2ChartComponent (I := I) (M := M) g r s
         (eigenvectorSmoothChart (I := I) (M := M) g r s i α :
           TensorL2 r s g) β P₀ :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) β]
-      (fun y => chartPushedRaw I β
+      (fun y => Integration.Measure.Chart.chartPushedRaw I β
           (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y *
-        chartPushedRaw I β
+        Integration.Measure.Chart.chartPushedRaw I β
           (fun x => if x ∈ (chartAt H α).source then
-            ∑ Q : TensorCompIdx (E := E) r s,
-              transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-                tensorChartComponentRaw (I := I) (M := M) g r s
+            ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+              ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+                DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
                   (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
                   α Q.1 Q.2 x
             else 0) y) := by
   classical
   have h_coeFn :=
-    tensorL2ChartComponent_smoothToTensorL2_coeFn (I := I) (M := M) g r s
+    Integration.L2.Tensor.tensorL2ChartComponent_smoothToTensorL2_coeFn (I := I) (M := M) g r s
       (eigenvectorSmoothChart (I := I) (M := M) g r s i α) β P₀
   have h_mem : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) β),
       y ∈ chartTargetEuclid (I := I) (M := M) β := by
     rw [chartLebesgueMeasure]
-    exact ae_restrict_mem (chartTargetEuclid_measurableSet (I := I) (M := M) β)
+    exact ae_restrict_mem (Integration.Measure.Chart.chartTargetEuclid_measurableSet (I := I) (M := M) β)
   filter_upwards [h_coeFn, h_mem] with y hy_coe hy
   rw [hy_coe]
-  rw [tensorChartComponent_eq_chartPushedRaw_pou_mul_chartPushedRaw_raw_on_target
+  rw [EigenvectorWeakSolution.CovariantDerivative.tensorChartComponent_eq_chartPushedRaw_pou_mul_chartPushedRaw_raw_on_target
     (I := I) (M := M) g r s
     (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
     β P₀.1 P₀.2 hy]
   congr 1
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β
-      (tensorChartComponentRaw (I := I) (M := M) g r s
+  rw [Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β
+      (DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
         (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
         β P₀.1 P₀.2) hy,
-    chartPushedRaw_apply_of_mem (I := I) (M := M) β
+    Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) β
       (fun x => if x ∈ (chartAt H α).source then
-        ∑ Q : TensorCompIdx (E := E) r s,
-          transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
-            tensorChartComponentRaw (I := I) (M := M) g r s
+        ∑ Q : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s,
+          ChartTransition.TensorChartTransition.transitionCoeff (E := E) (I := I) (M := M) r s α β P₀ Q x *
+            DifferentialGeometry.Geometry.Coordinates.Tensor.Components.tensorChartComponentRaw (I := I) (M := M) g r s
               (eigenvectorSmoothChart (I := I) (M := M) g r s i α)
               α Q.1 Q.2 x
         else 0) hy]
   exact raw_eigenvectorSmoothChart_eq_ite (I := I) (M := M) g r s
-    i α β P₀ (symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy)
+    i α β P₀ (Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) β hy)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
 
 end

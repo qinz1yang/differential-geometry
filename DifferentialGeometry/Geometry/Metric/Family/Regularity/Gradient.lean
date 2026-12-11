@@ -1,24 +1,26 @@
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
-import DifferentialGeometry.Bundle.PartialMfderiv.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 theorem gradient_joint_contMDiffOn
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn (I := I) (M := M) D g)
     {f : ℝ × M → ℝ}
@@ -38,8 +40,8 @@ theorem gradient_joint_contMDiffOn
       ((trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hp.1)
     have hd := DifferentialGeometry.contMDiffAt_partial_mvfderiv_apply_infty hfAt hXAt
     exact (hd.comp p (contMDiffAt_snd.prodMk contMDiffAt_fst)).contMDiffWithinAt
-  have hgrad := metricSharp_jointContMDiffOn g cv D.regular_isOpen
+  have hgrad := InverseMetric.metricSharp_jointContMDiffOn g cv D.regular_isOpen
     (chartInvGramMatrix_jointContMDiffOn g hg) hcv
   exact hgrad.comp (contMDiffOn_snd.prodMk contMDiffOn_fst) (fun p hp => ⟨hp.2, hp.1⟩)
 
-end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn

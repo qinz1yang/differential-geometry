@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.InteriorIndex
-import DifferentialGeometry.Topology.VectorField.IndexLinearization
+module
+
+public import DifferentialGeometry.Topology.VectorField.IndexLinearization
+public import DifferentialGeometry.Topology.VectorField.InteriorIndex
+
+public section
 
 set_option autoImplicit false
 open Bundle Filter Set

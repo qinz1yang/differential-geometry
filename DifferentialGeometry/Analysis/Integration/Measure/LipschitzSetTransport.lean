@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,8 +18,6 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Analysis
 
-/-- A map Lipschitz on the actual common buffer preserves AE equality of
-contained planar sets. No injectivity or global extension is required. -/
 theorem ae_eq_image_of_lipschitzOn
     {f : ℂ → ℂ} {B s t : Set ℂ} {K : ℝ≥0}
     (hf : LipschitzOnWith K f B) (hs : s ⊆ B) (ht : t ⊆ B)
@@ -55,7 +57,6 @@ theorem ae_eq_image_of_lipschitzOn
     rw [heq]
     exact hdiff t s ht hst.symm
   filter_upwards [hst', hts'] with y hst_y hts_y
-  apply propext
   constructor
   · intro hy
     by_contra hn
@@ -64,8 +65,6 @@ theorem ae_eq_image_of_lipschitzOn
     by_contra hn
     exact hts_y ⟨hy, hn⟩
 
-/-- Transport an actual AE cell cover through a map Lipschitz on its buffer.
-The index family need not be finite or countable. -/
 theorem image_iUnion_ae_eq_of_lipschitzOn
     {ι : Type*} {f : ℂ → ℂ} {B P : Set ℂ} {s : ι → Set ℂ} {K : ℝ≥0}
     (hf : LipschitzOnWith K f B) (hP : P ⊆ B)

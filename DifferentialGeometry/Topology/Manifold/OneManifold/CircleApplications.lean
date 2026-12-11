@@ -1,12 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
+module
 
-/-!
-# Applications of the circle classification
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
-* the circle itself (model `𝓡 1`);
-* the circle clause of LC83 in its model shape: every fibre of the trivial circle bundle
-  `Circle × ℝ → ℝ`, with the regular-fibre charted space, is diffeomorphic to the circle.
--/
+public section
 
 set_option autoImplicit false
 

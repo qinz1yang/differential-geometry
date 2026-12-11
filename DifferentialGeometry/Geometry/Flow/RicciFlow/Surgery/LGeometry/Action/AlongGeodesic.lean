@@ -1,5 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UpperSemicontinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UpperSemicontinuity
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
+public import DifferentialGeometry.Topology.Compactness.LocallyBounded
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartVelocity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,35 +18,22 @@ noncomputable section
 open Set Filter MeasureTheory
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 
-open private mem_regularizedStage_Icc mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc
-  LWindow.mem_range_of_mem_Icc from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc)
 
-open private isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
-open private exists_lRegularizedSpeedSq_le_of_closedStart from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartVelocity
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn)
+open DifferentialGeometry.RicciFlow.Perelman (exists_lRegularizedSpeedSq_le_of_closedStart)
 
 universe u
 
 variable {H : ObservedHistory.{u}}
 
-private theorem stageRegularizedLagrangian_congr_of_eventuallyEq (j : Fin (H.eventCount + 1))
-    (T : ℝ) {α β : ℝ → (H.stage j).Carrier} {s : ℝ} (h : α =ᶠ[𝓝 s] β) :
-    H.stageRegularizedLagrangian j T α s = H.stageRegularizedLagrangian j T β s := by
-  have hval : α s = β s := h.self_of_nhds
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
-  have hvel : lVelocity (I := ThreeModel) α s = lVelocity (I := ThreeModel) β s := by
-    with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
-  unfold stageRegularizedLagrangian
-  rw [hval, hvel]
-
-private theorem mem_Ioo_of_mem_regularizedStage_Ioo {j : Fin (H.eventCount + 1)} {T u v r : ℝ}
+theorem mem_Ioo_of_mem_regularizedStage_Ioo {j : Fin (H.eventCount + 1)} {T u v r : ℝ}
     (hr : r ∈ Ioo (H.regularizedStageStart T u j) (H.regularizedStageEnd T v j)) :
     T - r ^ 2 ∈ Ioo (H.time j) (H.stageEndTime j) := by
   have hr0 : 0 < r := (Real.sqrt_nonneg _).trans_lt hr.1
@@ -50,37 +47,37 @@ private theorem mem_Ioo_of_mem_regularizedStage_Ioo {j : Fin (H.eventCount + 1)}
 
 private theorem continuousOn_lRegularizedLagrangian_of_window {lo hi : Fin (H.eventCount + 1)}
     {T : ℝ} (W : H.LWindow lo hi T) {γ : ℝ → W.X} {K J : Set ℝ} (hK : IsOpen K)
-    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ K) (hJK : J ⊆ K)
+    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ K) (hJK : J ⊆ K)
     (hcar : ∀ s ∈ J, T - s ^ 2 ∈ W.D.carrier) :
     ContinuousOn (lRegularizedLagrangian W.S T γ) J := by
-  have hsnd : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 1
-      (Prod.snd : ThreeSpace × ℝ → ℝ) (univ ×ˢ K) := contMDiff_snd.contMDiffOn
-  have hfam : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel 1
-      (γ ∘ (Prod.snd : ThreeSpace × ℝ → ℝ)) (univ ×ˢ K) :=
+  have hsnd : ContMDiffOn (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 1
+      (Prod.snd : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ → ℝ) (univ ×ˢ K) := contMDiff_snd.contMDiffOn
+  have hfam : ContMDiffOn (𝓘(ℝ, DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace).prod 𝓘(ℝ, ℝ)) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1
+      (γ ∘ (Prod.snd : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ → ℝ)) (univ ×ˢ K) :=
     ContMDiffOn.comp (t := K) hγ hsnd fun q hq => hq.2
   have h := continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one W.S W.solution T
     isOpen_univ hK hfam hJK hcar
-  have hs : ContinuousOn (fun s : ℝ => ((0 : ThreeSpace), s)) J := by fun_prop
-  have hmaps : MapsTo (fun s : ℝ => ((0 : ThreeSpace), s)) J (univ ×ˢ J) :=
+  have hs : ContinuousOn (fun s : ℝ => ((0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), s)) J := by fun_prop
+  have hmaps : MapsTo (fun s : ℝ => ((0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), s)) J (univ ×ˢ J) :=
     fun s hs => ⟨trivial, hs⟩
-  have hγeq : (fun r => (γ ∘ (Prod.snd : ThreeSpace × ℝ → ℝ)) ((0 : ThreeSpace), r)) = γ := rfl
+  have hγeq : (fun r => (γ ∘ (Prod.snd : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace × ℝ → ℝ)) ((0 : DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace), r)) = γ := rfl
   refine (h.comp hs hmaps).congr fun s _ => ?_
   exact congrArg (fun β => lRegularizedLagrangian W.S T β s) hγeq.symm
 
 private theorem local_of_window {j lo hi : Fin (H.eventCount + 1)} {T : ℝ}
     (W : H.LWindow lo hi T) (hj : lo ≤ j ∧ j ≤ hi) {β : ℝ → (H.stage j).Carrier}
     {a b s₀ ε : ℝ} (hε : 0 < ε) {γ : ℝ → W.X}
-    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ (Ioo (s₀ - 2 * ε) (s₀ + 2 * ε)))
+    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ (Ioo (s₀ - 2 * ε) (s₀ + 2 * ε)))
     (hcar : ∀ r ∈ Icc (s₀ - ε) (s₀ + ε), T - r ^ 2 ∈ W.D.carrier)
     (heq : ∀ r ∈ Icc a b ∩ Icc (s₀ - ε) (s₀ + ε), β r = W.f ⟨j, hj⟩ (γ r))
     (hmet : ∀ r ∈ Ioo a b ∩ Ioo (s₀ - ε) (s₀ + ε),
       r ∈ Ioo (H.regularizedStageStart T W.a j) (H.regularizedStageEnd T W.b j)) :
     (∀ x y, x ≤ y → Icc x y ⊆ Icc a b ∩ Icc (s₀ - ε) (s₀ + ε) →
-      Manifold.absolutelyContinuousOnInterval ThreeModel β x y) ∧
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel β x y) ∧
     ∃ C, ∀ r ∈ Ioo a b ∩ Ioo (s₀ - ε) (s₀ + ε), |H.stageRegularizedLagrangian j T β r| ≤ C := by
   have hsub : Icc (s₀ - ε) (s₀ + ε) ⊆ Ioo (s₀ - 2 * ε) (s₀ + 2 * ε) := fun r hr =>
     ⟨by linarith [hr.1], by linarith [hr.2]⟩
-  have hfγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 (W.f ⟨j, hj⟩ ∘ γ)
+  have hfγ : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (W.f ⟨j, hj⟩ ∘ γ)
       (Ioo (s₀ - 2 * ε) (s₀ + 2 * ε)) :=
     ((W.localDiffeomorph _).contMDiff.of_le (by decide)).comp_contMDiffOn hγ
   refine ⟨fun x y hxy hxyS => ?_, ?_⟩
@@ -96,38 +93,25 @@ private theorem local_of_window {j lo hi : Fin (H.eventCount + 1)} {T : ℝ}
     have hO : IsOpen (Ioo a b ∩ Ioo (s₀ - ε) (s₀ + ε)) := isOpen_Ioo.inter isOpen_Ioo
     have hev : β =ᶠ[𝓝 r] W.f ⟨j, hj⟩ ∘ γ := Filter.eventuallyEq_of_mem (hO.mem_nhds hr)
       fun r' hr' => heq r' ⟨Ioo_subset_Icc_self hr'.1, Ioo_subset_Icc_self hr'.2⟩
-    have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel γ r :=
+    have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel γ r :=
       ((hγ r (hsub hrI)).contMDiffAt (isOpen_Ioo.mem_nhds (hsub hrI))).mdifferentiableAt
         one_ne_zero
-    rw [stageRegularizedLagrangian_congr_of_eventuallyEq j T hev,
+    rw [stageRegularizedLagrangian_congr_nhds j T hev,
       H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j W.S (W.f ⟨j, hj⟩)
         (W.localDiffeomorph _) T hmd (W.metric ⟨j, hj⟩ r (hmet r hr))]
     have h := hC r hrI
     rwa [Real.norm_eq_abs] at h
 
-private theorem exists_bound_of_forall_local {a b : ℝ} {f : ℝ → ℝ}
-    (h : ∀ t ∈ Icc a b, ∃ ε > 0, ∃ C, ∀ r ∈ Ioo a b ∩ Ioo (t - ε) (t + ε), |f r| ≤ C) :
-    ∃ C, ∀ r ∈ Ioo a b, |f r| ≤ C := by
-  classical
-  choose! ε hε C hC using h
-  obtain ⟨s, hsI, hcover⟩ := isCompact_Icc.elim_nhds_subcover
-    (fun t => Ioo (t - ε t) (t + ε t))
-    (fun t ht => Ioo_mem_nhds (by linarith [hε t ht]) (by linarith [hε t ht]))
-  refine ⟨∑ t ∈ s, |C t|, fun r hr => ?_⟩
-  obtain ⟨t, hts, hrt⟩ := mem_iUnion₂.1 (hcover (Ioo_subset_Icc_self hr))
-  exact (hC t (hsI t hts) r ⟨hr, hrt⟩).trans ((le_abs_self _).trans
-    (Finset.single_le_sum (fun t _ => abs_nonneg (C t)) hts))
-
 private def LocalGood (T : ℝ) {j : Fin (H.eventCount + 1)} (β : ℝ → (H.stage j).Carrier)
     (a b s₀ : ℝ) : Prop :=
   ∃ ε > 0, (∀ x y, x ≤ y → Icc x y ⊆ Icc a b ∩ Icc (s₀ - ε) (s₀ + ε) →
-      Manifold.absolutelyContinuousOnInterval ThreeModel β x y) ∧
+      Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel β x y) ∧
     ∃ C, ∀ r ∈ Ioo a b ∩ Ioo (s₀ - ε) (s₀ + ε), |H.stageRegularizedLagrangian j T β r| ≤ C
 
 private theorem localGood_of_window {j lo hi : Fin (H.eventCount + 1)} {T : ℝ}
     (W : H.LWindow lo hi T) (hj : lo ≤ j ∧ j ≤ hi) {β : ℝ → (H.stage j).Carrier}
     {a b s₀ ε : ℝ} (hε : 0 < ε) {γ : ℝ → W.X}
-    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ (Ioo (s₀ - 2 * ε) (s₀ + 2 * ε)))
+    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ (Ioo (s₀ - 2 * ε) (s₀ + 2 * ε)))
     (hcar : ∀ r ∈ Icc (s₀ - ε) (s₀ + ε), T - r ^ 2 ∈ W.D.carrier)
     (heq : ∀ r ∈ Icc a b ∩ Icc (s₀ - ε) (s₀ + ε), β r = W.f ⟨j, hj⟩ (γ r))
     (hmet : ∀ r ∈ Ioo a b ∩ Ioo (s₀ - ε) (s₀ + ε),
@@ -148,7 +132,7 @@ private theorem localGood_of_interior (hv : 0 < v)
       (H.regularizedStageEnd T v j.val) s₀ := by
   obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heqW⟩ := hgeo.2.2.1 s₀ ⟨hpos, hlt⟩
   have hts := H.mem_Icc_of_mem_regularizedStage_Icc le_rfl hv.le hupper hgeo.1 j hs₀
-  have hjW : lo ≤ j.val ∧ j.val ≤ hi := LWindow.mem_range_of_mem_Icc W hsW hts
+  have hjW : lo ≤ j.val ∧ j.val ≤ hi := LWindow.mem_range_of_mem_clock_Icc W hsW hts
   set ε := min (s₀ - W.a) (W.b - s₀) / 4 with hεdef
   have hε : 0 < ε := by
     have := lt_min (sub_pos.2 hsW.1) (sub_pos.2 hsW.2)
@@ -159,7 +143,7 @@ private theorem localGood_of_interior (hv : 0 < v)
     rw [hεdef]; gcongr; exact min_le_right _ _
   have hsub : Ioo (s₀ - 2 * ε) (s₀ + 2 * ε) ⊆ Ioo W.a W.b := fun r hr =>
     ⟨by linarith [hr.1], by linarith [hr.2]⟩
-  have hγs : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ _ :=
+  have hγs : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ _ :=
     ((hγ.contMDiffOn W.solution isOpen_Ioo).of_le (by decide)).mono hsub
   refine localGood_of_window W hjW hε hγs (fun r hr => W.mem_carrier ⟨by linarith [hr.1],
     by linarith [hr.2]⟩) (fun r hr => ?_) (fun r hr => ?_)
@@ -173,7 +157,7 @@ private theorem localGood_of_interior (hv : 0 < v)
 
 private theorem localGood_of_base (hv : 0 < v)
     {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
-    {Z : TangentSpace ThreeModel p} (hinit : H.HasHistoryLInitialVector T α p Z)
+    {Z : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel p} (hinit : H.HasHistoryLInitialVector T α p Z)
     (hlower : T - v ^ 2 ∈ H.stageDomain first)
     (hupper : T - 0 ^ 2 ∈ Icc (H.time last) (H.stageEndTime last)) (j : H.StageInterval first last)
     (hs₀ : 0 ∈ Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) :
@@ -202,7 +186,7 @@ private theorem localGood_of_base (hv : 0 < v)
   have hsub : Ioo (0 - 2 * ε) (0 + 2 * ε) ⊆ J := fun r hr => hball (by
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
     constructor <;> linarith [hr.1, hr.2])
-  have hγs : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 α₁ (Ioo (0 - 2 * ε) (0 + 2 * ε)) :=
+  have hγs : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 α₁ (Ioo (0 - 2 * ε) (0 + 2 * ε)) :=
     (ContMDiffOn.of_le (hcurve.2.2.contMDiffOn W.solution hJo) (by decide)).mono hsub
   have heqJ := lRegularizedCurve_eqOn W.S W.solution T hJo hJc h0J hcurve
   refine localGood_of_window W hjW hε hγs (fun r hr => ?_) (fun r hr => ?_) (fun r hr => ?_)
@@ -273,8 +257,9 @@ private theorem localGood_of_end (hv : 0 < v) (Z : H.historyLExpDomain hle T v p
     have h2 : s ^ 2 < v ^ 2 := pow_lt_pow_left₀ hs.2 hspos.le two_ne_zero
     exact ⟨(H.time_le_of_mem_stageDomain hlower).trans_lt (by linarith), by linarith⟩
   have hSm : ∀ t ∈ Ioo (H.time first) (H.stageEndTime first),
-      G.flow.base.metric t = H.stageMetric first t := fun t ht => (hGm t ht).symm
-  have hgeo₀ := isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn hgeo G.flow hSm
+      G.flow.metric t = H.stageMetric first t := fun t ht => (hGm t ht).symm
+  have hgeo₀ := isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn (D := (Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt)) hgeo
+    G.flow hSm
     (fun t ht => ht) hs₁pos le_rfl hin
   set b₀ := (T - v ^ 2 + H.stageEndTime first) / 2 with hb₀
   have hsq₀ : Real.sqrt (T - b₀) < v := (Real.sqrt_lt' hv).2 (by linarith)
@@ -291,17 +276,17 @@ private theorem localGood_of_end (hv : 0 < v) (Z : H.historyLExpDomain hle T v p
       t ∈ Ico (H.time first) (H.stageEndTime first))) subset_rfl)
   obtain ⟨Q, hQ⟩ := exists_lRegularizedSpeedSq_le_of_closedStart G.flow G.equation hmet' hs₁pos
     hs₁₂ hs₂v rfl hs₂b hgeo₀
-  have hγs : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 γ₀ (Ioo s₂ v) :=
+  have hγs : ContMDiffOn 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 γ₀ (Ioo s₂ v) :=
     (ContMDiffOn.of_le (hgeo₀.contMDiffOn G.equation isOpen_Ioo) (by decide)).mono
       (Ioo_subset_Ioo_left hs₁₂.le)
   have hcar : ∀ s ∈ Ioc s₂ v, T - s ^ 2 ∈
-      (RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt).carrier := by
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt).carrier := by
     intro s hs
     rcases eq_or_lt_of_le hs.2 with rfl | hlt
     · exact ⟨H.time_le_of_mem_stageDomain hlower, hend⟩
     · have h := hin s ⟨hs₁₂.trans hs.1, hlt⟩
       exact ⟨h.1.le, h.2⟩
-  obtain ⟨c, hc, hAC, C, hC⟩ := exists_absolutelyContinuousOnInterval_of_lRegularizedSpeedSq_le
+  obtain ⟨c, hc, hAC, C, hC⟩ := Surgery.LGeometry.Action.exists_absolutelyContinuousOnInterval_of_lRegularizedSpeedSq_le
     G.flow G.equation T hs₂v hγs hgeo.2.2.2 hcar fun s hs => hQ s ⟨hs.1.le, hs.2⟩
   have hbv : H.regularizedStageEnd T v first ≤ v :=
     (H.regularizedStage_bounds le_rfl hv.le hupper hlower ⟨first, le_rfl, hle⟩).2.2
@@ -314,8 +299,7 @@ private theorem localGood_of_end (hv : 0 < v) (Z : H.historyLExpDomain hle T v p
     have hrin := hin r ⟨hs₁₂.trans (hc.1.trans hrc.1), hrc.2⟩
     have heqL : H.stageRegularizedLagrangian first T γ₀ r =
         lRegularizedLagrangian G.flow T γ₀ r := by
-      simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionOn.scalar,
-        SolutionFamily.scalar, hGm _ hrin]
+      simp only [stageRegularizedLagrangian, lRegularizedLagrangian, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.scalar, hGm _ hrin]
     rw [heqL]
     exact hC r hrc
 
@@ -337,7 +321,7 @@ private theorem localGood_of_mem_historyLExpDomain (hv : 0 < v)
 
 theorem absolutelyContinuousOnInterval_historyLCurve (hv : 0 < v)
     (Z : H.historyLExpDomain hle T v p) (j : H.StageInterval first last) :
-    Manifold.absolutelyContinuousOnInterval ThreeModel (H.historyLCurve hle T v p Z j)
+    Manifold.absolutelyContinuousOnInterval DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.historyLCurve hle T v p Z j)
       (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) := by
   have hab := (H.regularizedStage_bounds le_rfl hv.le (upper_of_mem_historyLExpDomain Z)
     (isHistoryLGeodesicOn_historyLCurve Z).1 j).2.1
@@ -357,20 +341,38 @@ theorem intervalIntegrable_stageRegularizedLagrangian_historyLCurve (hv : 0 < v)
     (Z : H.historyLExpDomain hle T v p) (j : H.StageInterval first last) :
     IntervalIntegrable (H.stageRegularizedLagrangian j.val T (H.historyLCurve hle T v p Z j))
       volume (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) := by
-  have hab := (H.regularizedStage_bounds le_rfl hv.le (upper_of_mem_historyLExpDomain Z)
+  set a := H.regularizedStageStart T 0 j.val with ha
+  set b := H.regularizedStageEnd T v j.val with hb
+  have hab : a ≤ b := (H.regularizedStage_bounds le_rfl hv.le (upper_of_mem_historyLExpDomain Z)
     (isHistoryLGeodesicOn_historyLCurve Z).1 j).2.1
-  obtain ⟨C, hC⟩ := exists_bound_of_forall_local fun t ht => by
-    obtain ⟨ε, hε, -, C, hC⟩ := localGood_of_mem_historyLExpDomain hv Z j ht
-    exact ⟨ε, hε, C, hC⟩
+  let f : ℝ → ℝ := H.stageRegularizedLagrangian j.val T (H.historyLCurve hle T v p Z j)
+  have hlocal : ∀ t ∈ Icc a b, ∃ U ∈ 𝓝 t, ∃ C : ℝ, ∀ y ∈ U ∩ Icc a b, ‖f y‖ ≤ C := by
+    intro t ht
+    obtain ⟨ε, hε, -, C, hC⟩ := localGood_of_mem_historyLExpDomain hv Z j
+      (by simpa only [ha, hb] using ht)
+    refine ⟨Ioo (t - ε) (t + ε), Ioo_mem_nhds (by linarith) (by linarith),
+      max (max C |f a|) |f b|, ?_⟩
+    intro r hr
+    rw [Real.norm_eq_abs]
+    rcases eq_or_ne r a with hra | hra
+    · rw [hra]
+      exact (le_max_right C |f a|).trans (le_max_left (max C |f a|) |f b|)
+    rcases eq_or_ne r b with hrb | hrb
+    · rw [hrb]
+      exact le_max_right (max C |f a|) |f b|
+    · have har : a < r := lt_of_le_of_ne hr.2.1 (Ne.symm hra)
+      have hrb' : r < b := lt_of_le_of_ne hr.2.2 hrb
+      exact (hC r ⟨⟨har, hrb'⟩, hr.1⟩).trans
+        ((le_max_left C |f a|).trans (le_max_left (max C |f a|) |f b|))
+  obtain ⟨C, hC⟩ := DifferentialGeometry.Topology.exists_bound_of_forall_local
+    (K := Icc a b) (f := f) isCompact_Icc hlocal
   rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hab]
-  have _ : IsFiniteMeasure (volume.restrict (Ioo (H.regularizedStageStart T 0 j.val)
-      (H.regularizedStageEnd T v j.val))) := ⟨by simp⟩
+  have _ : IsFiniteMeasure (volume.restrict (Ioo a b)) := ⟨by simp⟩
   refine Integrable.of_bound
     (H.aestronglyMeasurable_stageRegularizedLagrangian_of_absolutelyContinuousOnInterval j.val T 0
       v _ (absolutelyContinuousOnInterval_historyLCurve hv Z j)) C ?_
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
-  rw [Real.norm_eq_abs]
-  exact hC r hr
+  simpa only [f, Real.norm_eq_abs] using hC r (Ioo_subset_Icc_self hr)
 
 theorem regularizedExtendedAction_historyLCurve_eq_historyLAction_of_mem {B : ℝ}
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,
@@ -385,4 +387,4 @@ theorem regularizedExtendedAction_historyLCurve_eq_historyLAction_of_mem {B : �
   · filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     exact hfloor j.val _ (H.mapsTo_regularizedStage_Ioo T 0 v j.val ht) _
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

@@ -1,16 +1,15 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
-import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates.AffineMetric
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
-import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import Mathlib.Geometry.Manifold.Immersion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SignedCylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates.AffineMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.ExponentialFlat
+import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +17,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Hyperboloid
 
-open Horospherical
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 private theorem contMDiff_horospherical_halfSpace (m : ℕ) (b : ℝ) :
     ContMDiff ((𝓘(ℝ, Horizontal m)).prod (𝓡∂ 1))
@@ -71,10 +70,11 @@ private theorem riemannianMetric_inner_horospherical_halfSpace
     rfl
   change 4 * riemannianMetric.inner (A (B p))
     (mfderiv _ _ (A ∘ B) p v) (mfderiv _ _ (A ∘ B) p w) = _
-  rw [mfderiv_comp_apply p (hA.mdifferentiableAt (by simp))
-      (hB.mdifferentiableAt (by simp)),
-    mfderiv_comp_apply p (hA.mdifferentiableAt (by simp))
-      (hB.mdifferentiableAt (by simp)), hd, hd]
+  have hAd : MDifferentiableAt 𝓘(ℝ, Horizontal m × ℝ)
+      𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) A (B p) := hA.mdifferentiableAt (by simp)
+  have hBd : MDifferentiableAt ((𝓘(ℝ, Horizontal m)).prod (𝓡∂ 1))
+      𝓘(ℝ, Horizontal m × ℝ) B p := hB.mdifferentiableAt (by simp)
+  rw [mfderiv_comp_apply p hAd hBd, mfderiv_comp_apply p hAd hBd, hd, hd]
   rw [riemannianMetric_inner_horosphericalLogDiffeomorph_symm_affine]
   change 4 * (Real.exp (-2 * ((1 / 2) * p.2.val 0 + b)) * inner ℝ v.1 w.1 +
     (1 / 2) ^ 2 * v.2 0 * w.2 0) = _
@@ -108,13 +108,13 @@ private theorem metric_inner_horospherical_halfSpace
   let A : Horizontal m × EuclideanHalfSpace 1 →
       Hyperboloid (EuclideanSpace ℝ (Fin (m + 1))) := fun x =>
     (horosphericalLogDiffeomorph m).symm (x.1, (1 / 2) * x.2.val 0 + b)
-  change g.inner (G (A p))
-    (mfderiv _ _ (G ∘ A) p v) (mfderiv _ _ (G ∘ A) p w) = _
   have hA := contMDiff_horospherical_halfSpace m b
-  rw [mfderiv_comp_apply p (hG.mdifferentiableAt (by simp))
-      (hA.mdifferentiableAt (by simp)),
-    mfderiv_comp_apply p (hG.mdifferentiableAt (by simp))
-      (hA.mdifferentiableAt (by simp)), hmetric]
+  dsimp only
+  have hGd : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) I G (A p) :=
+    hG.mdifferentiableAt (by simp)
+  have hAd : MDifferentiableAt ((𝓘(ℝ, Horizontal m)).prod (𝓡∂ 1))
+      𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) A p := hA.mdifferentiableAt (by simp)
+  erw [mfderiv_comp_apply p hGd hAd, mfderiv_comp_apply p hGd hAd, hmetric]
   exact riemannianMetric_inner_horospherical_halfSpace m b p v w
 
 end DifferentialGeometry.Hyperboloid
@@ -144,47 +144,15 @@ private theorem exists_flat_metric_of_exponential_euclidean_cover
         q.inner x v w = g.inner (x, (⟨0, by simp⟩ : EuclideanHalfSpace 1)) (v, 0) (w, 0)) ∧
       (∀ (x : M) (v w z u : TangentSpace I x),
         metricRm04StandardAt q x v w z u = 0) ∧
-      g = q.exponentialWarpedEnd (1 / 2) := by
-  let _ : T2Space (EuclideanHalfSpace 1) := by
-    unfold EuclideanHalfSpace
-    infer_instance
-  let q := g.sliceFst (⟨0, by simp⟩ : EuclideanHalfSpace 1)
-  have hq : ∀ (x v w : E),
-      q.inner (f x)
-        (mfderiv 𝓘(ℝ, E) I f x ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm v))
-        (mfderiv 𝓘(ℝ, E) I f x ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm w)) =
-      c * inner ℝ v w := by
-    intro x v w
-    rw [SmoothRiemannianMetric.sliceFst_inner, hmetric]
-    simp only [PiLp.zero_apply,
-      neg_zero, Real.exp_zero, mul_zero, zero_add, one_mul]
-  refine ⟨q, ?_, ?_, ?_⟩
-  · exact fun x v w => SmoothRiemannianMetric.sliceFst_inner g (⟨0, by simp⟩ : EuclideanHalfSpace 1) x v w
-  · exact Geometry.Curvature.metricRm04StandardAt_eq_zero_of_euclidean_cover
-      q f hf hsurj c hc hq
-  · apply SmoothRiemannianMetric.ext_inner
-    rintro ⟨y, r⟩ v w
-    obtain ⟨x, rfl⟩ := hsurj y
-    let D := hf.mfderivToContinuousLinearEquiv (by simp) x
-    have hD (V : TangentSpace I (f x)) : mfderiv 𝓘(ℝ, E) I f x (D.symm V) = V := by
-      rw [← hf.mfderivToContinuousLinearEquiv_coe (by simp)]
-      exact D.apply_symm_apply V
-    have hm := hmetric x r ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) (D.symm v.1))
-      ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) (D.symm w.1)) v.2 w.2
-    have hq' := hq x ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) (D.symm v.1))
-      ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x) (D.symm w.1))
-    simp only [ContinuousLinearEquiv.symm_apply_apply] at hm hq'
-    erw [hD, hD] at hm hq'
-    erw [hm, SmoothRiemannianMetric.exponentialWarpedEnd_inner, hq']
-    congr 2
-    congr 1
-    ring
+      g = q.exponentialWarpedEnd (1 / 2) :=
+  Geometry.Metric.exists_flat_metric_of_exponential_euclidean_cover
+    g f hf hsurj c hc hmetric
 
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open GC.Endpoint Horospherical
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 variable {E K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace K]
@@ -194,7 +162,7 @@ variable {E K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem exists_hyperbolicCusp_of_horospherical_cover
     (g : SmoothRiemannianMetric I N) (f : CuspHalfSpace → N)
     (hf : Manifold.IsImmersion halfCollarModel I ∞ f)
-    (c : Horizontal 2 → Torus)
+    (c : Horizontal 2 → Topology.Torus)
     (hc : IsLocalDiffeomorph 𝓘(ℝ, Horizontal 2) torusModel ∞ c)
     (hsurj : Function.Surjective c)
     (G : Hyperboloid (EuclideanSpace ℝ (Fin 3)) → N)
@@ -210,7 +178,7 @@ private theorem exists_hyperbolicCusp_of_horospherical_cover
       f (c x, r) = G ((Hyperboloid.horosphericalLogDiffeomorph 2).symm
         (x, (1 / 2) * r.val 0 + b))) :
     ∃ C : HyperbolicCusp,
-      (∀ (x : Torus) (v w : TangentSpace torusModel x),
+      (∀ (x : Topology.Torus) (v w : TangentSpace torusModel x),
         C.torusMetric.inner x v w = g.inner (f (x, halfZero))
           (mfderiv halfCollarModel I f (x, halfZero) (v, 0))
           (mfderiv halfCollarModel I f (x, halfZero) (w, 0))) ∧
@@ -237,36 +205,27 @@ private theorem exists_hyperbolicCusp_of_horospherical_cover
         (p.1, (1 / 2) * p.2.val 0 + b)) := by
     funext p
     exact hmap p.1 p.2
-  have hcover : ∀ (x : Horizontal 2) (r : EuclideanHalfSpace 1)
-      (v w : Horizontal 2) (a d : EuclideanSpace ℝ (Fin 1)),
-      gp.inner (c x, r)
-        (mfderiv 𝓘(ℝ, Horizontal 2) torusModel c x
-          ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm v), a)
-        (mfderiv 𝓘(ℝ, Horizontal 2) torusModel c x
-          ((NormedSpace.fromTangentSpace (𝕜 := ℝ) x).symm w), d) =
-      a 0 * d 0 + Real.exp (-r.val 0) *
-        ((4 * Real.exp (-2 * b)) * inner ℝ v w) := by
-    intro x r v w a d
-    have h := Hyperboloid.metric_inner_horospherical_halfSpace 2 g G hG hmetric b
-      (x, r) (v, a) (w, d)
-    change g.inner ((fun p : Horizontal 2 × EuclideanHalfSpace 1 =>
-      G ((Hyperboloid.horosphericalLogDiffeomorph 2).symm
-        (p.1, (1 / 2) * p.2.val 0 + b))) (x, r)) _ _ = _ at h
-    rw [← hmap'] at h
-    erw [mfderiv_comp_apply (x, r) (hf.contMDiff.mdifferentiableAt (by simp))
-        (hq.mdifferentiableAt (by simp)),
-      mfderiv_comp_apply (x, r) (hf.contMDiff.mdifferentiableAt (by simp))
-        (hq.mdifferentiableAt (by simp)), hd, hd] at h
-    exact h
   obtain ⟨g₀, hg₀, hflat, hgp⟩ := exists_flat_metric_of_exponential_euclidean_cover
-    gp c hc hsurj (4 * Real.exp (-2 * b)) (by positivity) hcover
+    gp c hc hsurj (4 * Real.exp (-2 * b)) (by positivity) fun x r v w a d => by
+      have h := Hyperboloid.metric_inner_horospherical_halfSpace 2 g G hG hmetric b
+        (x, r) (v, a) (w, d)
+      change g.inner ((fun p : Horizontal 2 × EuclideanHalfSpace 1 =>
+        G ((Hyperboloid.horosphericalLogDiffeomorph 2).symm
+          (p.1, (1 / 2) * p.2.val 0 + b))) (x, r)) _ _ = _ at h
+      rw [← hmap'] at h
+      have hfd : MDifferentiableAt halfCollarModel I f (q (x, r)) :=
+        hf.contMDiff.mdifferentiableAt (by simp)
+      have hqd : MDifferentiableAt ((𝓘(ℝ, Horizontal 2)).prod (𝓡∂ 1))
+          halfCollarModel q (x, r) := hq.mdifferentiableAt (by simp)
+      erw [mfderiv_comp_apply (x, r) hfd hqd, mfderiv_comp_apply (x, r) hfd hqd, hd, hd] at h
+      exact h
   let C := HyperbolicCusp.ofFlatMetric g₀ (fun p v w => hflat p v w w v)
   refine ⟨C, ?_, ?_⟩
   · intro x v w
     exact hg₀ x v w
   · intro p v w
-    change gp.inner p v w = (g₀.exponentialWarpedEnd (1 / 2)).inner p v w
-    rw [hgp]
+    exact congrArg
+      (fun q : SmoothRiemannianMetric halfCollarModel CuspHalfSpace => q.inner p v w) hgp
 
 end DifferentialGeometry.Geometry.Hyperbolic
 
@@ -303,27 +262,17 @@ private theorem metric_inner_comp_hUpperDiffeomorph_symm
       Hyperboloid (EuclideanSpace ℝ (Fin (m + 1)))) ∘ J.symm = id := by
     funext y
     exact J.apply_symm_apply y
-  change g.inner ((F ∘ J.symm) x) (mfderiv _ _ (F ∘ J.symm) x v)
-    (mfderiv _ _ (F ∘ J.symm) x w) = _
-  rw [mfderiv_comp_apply x (hF.mdifferentiableAt (by simp))
-      (J.symm.contMDiff.mdifferentiableAt (by simp)),
-    mfderiv_comp_apply x (hF.mdifferentiableAt (by simp))
-      (J.symm.contMDiff.mdifferentiableAt (by simp))]
-  change g.inner (F (J.symm x)) _ _ = _
-  rw [hmetric]
-  have he : 4 * riemannianMetric.inner ((J ∘ J.symm) x)
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
-        𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) (J ∘ J.symm) x v)
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
-        𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) (J ∘ J.symm) x w) =
-      4 * riemannianMetric.inner x v w := by
-    rw [hJ, mfderiv_id]
-    rfl
-  rw [mfderiv_comp_apply x (J.contMDiff.mdifferentiableAt (by simp))
-      (J.symm.contMDiff.mdifferentiableAt (by simp)),
-    mfderiv_comp_apply x (J.contMDiff.mdifferentiableAt (by simp))
-      (J.symm.contMDiff.mdifferentiableAt (by simp))] at he
-  exact he
+  have hJsd : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
+      𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) J.symm x := J.symm.contMDiff.mdifferentiableAt (by simp)
+  have hJd : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
+      𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) J (J.symm x) := J.contMDiff.mdifferentiableAt (by simp)
+  have hFd : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) I F (J.symm x) :=
+    hF.mdifferentiableAt (by simp)
+  rw [mfderiv_comp_apply x hFd hJsd, mfderiv_comp_apply x hFd hJsd]
+  erw [hmetric]
+  rw [← mfderiv_comp_apply x hJd hJsd, ← mfderiv_comp_apply x hJd hJsd,
+    J.apply_symm_apply, hJ, mfderiv_id]
+  rfl
 
 private theorem metric_inner_projective_normalization
     (m : ℕ) (g : SmoothRiemannianMetric I N)
@@ -339,7 +288,7 @@ private theorem metric_inner_projective_normalization
           𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) (hUpperDiffeomorph (m + 1)) p v)
         (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
           𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) (hUpperDiffeomorph (m + 1)) p w))
-    (a : ProjectiveOrthogonalGroup.PO (m + 1) 1)
+    (a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO (m + 1) 1)
     (x : Hyperboloid (EuclideanSpace ℝ (Fin (m + 1))))
     (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) x) :
     let G := F ∘ (hUpperDiffeomorph (m + 1)).symm ∘
@@ -352,20 +301,20 @@ private theorem metric_inner_projective_normalization
   let A := (projectiveOrthogonalGroupEquiv m).symm a
   have hK := hF.comp (hUpperDiffeomorph (m + 1)).symm.contMDiff
   have hA := contMDiff_isometryEquiv (n := ∞) A
-  change g.inner (K (A x)) (mfderiv _ _ (K ∘ A) x v)
-    (mfderiv _ _ (K ∘ A) x w) = _
-  rw [mfderiv_comp_apply x (hK.mdifferentiableAt (by simp))
-      (hA.mdifferentiableAt (by simp)),
-    mfderiv_comp_apply x (hK.mdifferentiableAt (by simp))
-      (hA.mdifferentiableAt (by simp))]
-  rw [metric_inner_comp_hUpperDiffeomorph_symm m g F hF hmetric,
+  dsimp only
+  have hKd : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) I K (A x) :=
+    hK.mdifferentiableAt (by simp)
+  have hAd : MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
+      𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) A x := hA.mdifferentiableAt (by simp)
+  erw [mfderiv_comp_apply x hKd hAd, mfderiv_comp_apply x hKd hAd]
+  erw [metric_inner_comp_hUpperDiffeomorph_symm m g F hF hmetric,
     riemannianMetric_inner_mfderiv_isometryEquiv]
 
 end DifferentialGeometry.Hyperboloid
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open GC.Endpoint Horospherical
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 variable {E K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace K]
@@ -375,7 +324,7 @@ variable {E K N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem exists_hyperbolicCusp_of_upper_halfSpace_cover
     (g : SmoothRiemannianMetric I N) (f : CuspHalfSpace → N)
     (hf : Manifold.IsImmersion halfCollarModel I ∞ f)
-    (c : Horizontal 2 → Torus)
+    (c : Horizontal 2 → Topology.Torus)
     (hc : IsLocalDiffeomorph 𝓘(ℝ, Horizontal 2) torusModel ∞ c)
     (hsurj : Function.Surjective c)
     (F : DifferentialGeometry.Hyperbolic.HUpper 3 → N)
@@ -386,12 +335,12 @@ private theorem exists_hyperbolicCusp_of_upper_halfSpace_cover
       4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
-    (a : ProjectiveOrthogonalGroup.PO 3 1) (b : ℝ)
+    (a : DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.PO 3 1) (b : ℝ)
     (hmap : ∀ (x : Horizontal 2) (r : EuclideanHalfSpace 1),
-      f (c x, r) = F ((HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul a⁻¹
+      f (c x, r) = F ((LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul a⁻¹
         (ofCoords x (Real.exp ((1 / 2) * r.val 0 + b)) (Real.exp_pos _)))) :
     ∃ C : HyperbolicCusp,
-      (∀ (x : Torus) (v w : TangentSpace torusModel x),
+      (∀ (x : Topology.Torus) (v w : TangentSpace torusModel x),
         C.torusMetric.inner x v w = g.inner (f (x, halfZero))
           (mfderiv halfCollarModel I f (x, halfZero) (v, 0))
           (mfderiv halfCollarModel I f (x, halfZero) (w, 0))) ∧
@@ -403,12 +352,8 @@ private theorem exists_hyperbolicCusp_of_upper_halfSpace_cover
   have hG : ContMDiff (𝓡 3) I ∞ G :=
     hF.comp ((Hyperboloid.hUpperDiffeomorph 3).symm.contMDiff.comp
       (Hyperboloid.contMDiff_isometryEquiv (n := ∞) A))
-  have hGmetric (x : Hyperboloid (EuclideanSpace ℝ (Fin 3)))
-      (v w : TangentSpace (𝓡 3) x) :
-      g.inner (G x) (mfderiv (𝓡 3) I G x v) (mfderiv (𝓡 3) I G x w) =
-        4 * Hyperboloid.riemannianMetric.inner x v w :=
-    Hyperboloid.metric_inner_projective_normalization 2 g F hF hmetric a⁻¹ x v w
-  apply exists_hyperbolicCusp_of_horospherical_cover g f hf c hc hsurj G hG hGmetric b
+  apply exists_hyperbolicCusp_of_horospherical_cover g f hf c hc hsurj G hG
+    (fun x v w => Hyperboloid.metric_inner_projective_normalization 2 g F hF hmetric a⁻¹ x v w) b
   intro x r
   rw [hmap]
   change F _ = F ((Hyperboloid.hUpperDiffeomorph 3).symm
@@ -422,27 +367,27 @@ private theorem exists_hyperbolicCusp_of_upper_halfSpace_cover
 
 end DifferentialGeometry.Geometry.Hyperbolic
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
-open Horospherical (Horizontal)
-open HorosphereProjection (quotientHorosphereCoordinates)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (Horizontal)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
-open GC.Endpoint
+open DifferentialGeometry.Topology.ThreeManifold
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
+local instance Metric.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     ContinuousConstSMul Δ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ Δ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 variable {Γ : Subgroup (PO (2 + 1) 1)} [DiscreteTopology Γ]
   [IsCancelSMul Γ (HUpper (2 + 1))] {r : ℝ}
@@ -455,14 +400,14 @@ local notation "πΓ" => Quotient.mk (MulAction.orbitRel Γ (HUpper (2 + 1)))
 local notation "πP" => Quotient.mk (MulAction.orbitRel P (HUpper (2 + 1)))
 local notation "S" => (πP '' Busemann.horosphere ξ.val (D.level ξ))
 
-private local instance : IsCancelSMul P (HUpper (2 + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2) (show P ≤ Γ from inf_le_left)
+local instance Metric.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (2 + 1)) :=
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 2) (show P ≤ Γ from inf_le_left)
 
 private local instance : ProperlyDiscontinuousSMul P (HUpper (2 + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) P
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) P
     ((hΓ).mono inf_le_left)
 
-private local instance : ChartedSpace (Fin 2 → ℝ) S :=
+local instance Metric.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin 2 → ℝ) S :=
   D.horosphereQuotientChartedSpace hΓ ξ
 
 theorem exists_hyperbolicCusp_horoballCylinderMap_at_depth
@@ -475,16 +420,16 @@ theorem exists_hyperbolicCusp_horoballCylinderMap_at_depth
       4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv (𝓡 3) (𝓡 3) (Hyperboloid.hUpperDiffeomorph 3) p w))
-    (F : Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Torus S ∞)
+    (F : Diffeomorph torusModel 𝓘(ℝ, Fin 2 → ℝ) Topology.Torus S ∞)
     (a : PO 3 1)
-    (ha : (HyperbolicBoundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul a ξ.val =
-      MobiusBoundary.ptInfty)
+    (ha : (LorentzModel.Boundary.poBoundaryMulAction (Nat.le_add_left 1 2)).smul a ξ.val =
+      LorentzModel.Boundary.MobiusTransformations.ptInfty)
     (R : ℝ) (hR : 0 < R) :
     let f : CuspHalfSpace → H.Carrier := fun p =>
       e (D.horoballCylinderMap hΓ ξ
         (F p.1, ⟨R + p.2.val 0 / 2, add_nonneg hR.le (div_nonneg p.2.property (by norm_num))⟩))
     ∃ C : HyperbolicCusp,
-      (∀ (x : Torus) (v w : TangentSpace torusModel x),
+      (∀ (x : Topology.Torus) (v w : TangentSpace torusModel x),
         C.torusMetric.inner x v w = H.metric.inner (f (x, halfZero))
           (mfderiv halfCollarModel (𝓡 3) f (x, halfZero) (v, 0))
           (mfderiv halfCollarModel (𝓡 3) f (x, halfZero) (w, 0))) ∧
@@ -495,26 +440,26 @@ theorem exists_hyperbolicCusp_horoballCylinderMap_at_depth
   have hf := (D.isSmoothEmbedding_horoballCylinderMap_at_depth ξ e he F R hR).isImmersion
   let q := quotientHorosphereCoordinates P ξ.val (D.level ξ) a ha
   have hq : IsLocalDiffeomorph 𝓘(ℝ, Horizontal 2) 𝓘(ℝ, Fin 2 → ℝ) ∞ q :=
-    HorosphereProjection.isLocalDiffeomorph_quotientHorosphereCoordinates
-      P ξ.val (CuspCrossSections.horospherical_endStabilizer
+    Horosphere.isLocalDiffeomorph_quotientHorosphereCoordinates
+      P ξ.val (CrossSections.horospherical_endStabilizer
         (Nat.le_add_left 1 2) Γ hΓ (D.region_nonempty ξ)) (D.level ξ) a ha
-  let c : Horizontal 2 → Torus := F.symm ∘ q
+  let c : Horizontal 2 → Topology.Torus := F.symm ∘ q
   have hc : IsLocalDiffeomorph 𝓘(ℝ, Horizontal 2) torusModel ∞ c :=
     isLocalDiffeomorph_comp F.symm.isLocalDiffeomorph hq
   have hs : Function.Surjective c :=
     F.symm.surjective.comp
-      (HorosphereProjection.quotientHorosphereCoordinates_surjective P ξ.val (D.level ξ) a ha)
+      (Horosphere.quotientHorosphereCoordinates_surjective P ξ.val (D.level ξ) a ha)
   apply exists_hyperbolicCusp_of_upper_halfSpace_cover H.metric _ hf c hc hs
     (e ∘ πΓ) he.contMDiff hmetric a
-    (Real.log (BusemannCocycle.poConfFactor (Nat.le_add_left 1 2) a ξ.val) - D.level ξ + R)
+    (Real.log (Busemann.poConfFactor (Nat.le_add_left 1 2) a ξ.val) - D.level ξ + R)
   intro x s
   change e (D.horoballCylinderMap hΓ ξ (F (F.symm (q x)), _)) = _
   rw [F.apply_symm_apply, D.horoballCylinderMap_quotientHorosphereCoordinates hΓ ξ a ha]
   apply congrArg e
   apply congrArg πΓ
-  apply congrArg ((HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul a⁻¹)
+  apply congrArg ((LorentzModel.poMulAction (Nat.le_add_left 1 2)).smul a⁻¹)
   congr 1
   congr 1
   ring
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

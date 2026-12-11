@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+public section
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace
 open scoped Topology ContDiff Manifold
 namespace DifferentialGeometry.Geometry
-open Riemannian.Geodesic Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 private theorem mem_closure_inter_of_nhds {s r : Set ℂ} {z : ℂ}
     (hz : z ∈ closure s) (hr : r ∈ 𝓝 z) : z ∈ closure (s ∩ r) := by
@@ -30,7 +34,7 @@ theorem planarTension_eq_zero_of_mem_closure (g : SmoothRiemannianMetric I M)
   have hDX (v : ℂ) : ContinuousAt (fun q => fderiv ℝ X q v) z :=
     ((hX.fderiv_right (m := 1) (by norm_num)).continuousAt).clm_apply continuousAt_const
   have hx : X z ∈ interior (extChartAt I a).target :=
-    DifferentialGeometry.Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
+    DifferentialGeometry.Geometry.Operator.extChartAt_target_subset_interior_of_boundaryless
       a ((extChartAt I a).map_source (by simpa only [extChartAt_source] using hsrc))
   have hΓ (v : ℂ) : ContinuousAt (fun q => chartChristoffelContraction g a
       (fderiv ℝ X q v) (fderiv ℝ X q v) (X q)) z :=

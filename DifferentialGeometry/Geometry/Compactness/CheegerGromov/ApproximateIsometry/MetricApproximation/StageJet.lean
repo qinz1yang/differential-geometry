@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Monotonicity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.OfMetricDerivNorm
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricDerivativeBounds.StageJet
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Congruence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.OfMetricDerivNorm
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricDerivativeBounds.StageJet
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 
 set_option autoImplicit false
@@ -12,11 +15,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace ApproximateIsometry.MetricApproximation
 
-open Set Filter Bundle Manifold
-open scoped ContDiff Manifold
+open Set Filter _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -45,26 +48,26 @@ theorem preapprox_pair
         G.inner x v w = h.inner (F x)
           (mfderiv I I F x v) (mfderiv I I F x w)) →
       ∀ a ≤ p, ∀ x ∈ K,
-        metricDerivNorm (I := I) a G g g x ≤ eps)
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G g g x ≤ eps)
     (hrev : ∀ (G : SmoothRiemannianMetric I N),
       (∀ y ∈ F '' K', ∀ v w : TangentSpace I y,
         G.inner y v w = g.inner (Function.invFunOn F U y)
           (mfderiv I I (Function.invFunOn F U) y v)
           (mfderiv I I (Function.invFunOn F U) y w)) →
       ∀ a ≤ p, ∀ y ∈ F '' K,
-        metricDerivNorm (I := I) a G h h y ≤ eps) :
+        DifferentialGeometry.Geometry.Metric.Convergence.metricDerivNorm (I := I) a G h h y ≤ eps) :
     Nonempty (MapMetricApproximationOn (I := I) K eps p F g h) ∧
       Nonempty (MapMetricApproximationOn (I := I) (F '' K) eps p
         (Function.invFunOn F U) h g) := by
   classical
   obtain ⟨Φ, hsrc, htgt, hEq⟩ :=
-    Geometry.Riemannian.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on hloc hU hinj
+    Comparison.NormalCoordinates.exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on hloc hU hinj
   have hK'source : K' ⊆ Φ.source := by
     rw [hsrc]
     exact hK'U
   have hKsrc : K ⊆ Φ.source := hKK'.trans hK'source
   obtain ⟨Pf, Gf, hPf, hGfΦ, hTfΦ⟩ :=
-    exists_metric_tensor_field_eq_pullback_on_compact (I := I) Φ hK'c hK'source h g
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_metric_tensor_field_eq_pullback_on_compact (I := I) Φ hK'c hK'source h g
   have hevF : ∀ x ∈ K', (Φ : M → N) =ᶠ[nhds x] F := by
     intro x hx
     exact Filter.eventuallyEq_of_mem (hU.mem_nhds (hK'U hx)) hEq
@@ -76,7 +79,7 @@ theorem preapprox_pair
     rw [(hevF x hx).self_of_nhds, (hevF x hx).mfderiv_eq] at hout
     exact hout
   have hTf : ∀ x ∈ K, ∀ v : Fin 2 → TangentSpace I x,
-      Tensor0SBundle.metricTensorField (I := I) Gf x v =
+      MetricCompatibility.Tensor.metricTensorField (I := I) Gf x v =
         h.inner ((Φ : M → N) x)
           (mfderiv I I (Φ : M → N) x (v 0))
           (mfderiv I I (Φ : M → N) x (v 1)) := by
@@ -103,7 +106,7 @@ theorem preapprox_pair
       change F '' K' ⊆ Φ.target
     exact hFK'target
   obtain ⟨Pr, Gr, hPr, hGrΦ, hTrΦ⟩ :=
-    exists_metric_tensor_field_eq_pullback_on_compact (I := I) Φ.symm hFK'c hFK'source g h
+    DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.exists_metric_tensor_field_eq_pullback_on_compact (I := I) Φ.symm hFK'c hFK'source g h
   have hsymmEq : Set.EqOn (Φ.symm : N → M)
       (Function.invFunOn F U) Φ.target := by
     intro z hz
@@ -136,7 +139,7 @@ theorem preapprox_pair
       change F '' K ⊆ Φ.target
     exact hFKtgt
   have hTr : ∀ y ∈ F '' K, ∀ v : Fin 2 → TangentSpace I y,
-      Tensor0SBundle.metricTensorField (I := I) Gr y v =
+      MetricCompatibility.Tensor.metricTensorField (I := I) Gr y v =
         g.inner ((Φ.symm : N → M) y)
           (mfderiv I I (Φ.symm : N → M) y (v 0))
           (mfderiv I I (Φ.symm : N → M) y (v 1)) := by
@@ -154,25 +157,25 @@ theorem preapprox_pair
   exact ⟨⟨hfwdF⟩, ⟨hrevF⟩⟩
 
 variable [NeZero (Module.finrank Real E)]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-theorem HasStageJetConvergence.preapprox_tail
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HasStageJetConvergence.preapprox_tail
+    (inp : Gluing.MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (U C0 C1 : LiveSlot L inp.pack s → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack s) →
+    (U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack s → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack s) →
       Fin (inp.pack.A s) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack s) →
-      InterSlot L inp.pack s alpha → E → E)
-    (gInf : LiveSlot L inp.pack s →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack s) →
+      Gluing.Transition.InterSlot L inp.pack s alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack s →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergence (I := I) inp P L hs phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergence (I := I) inp P L hs phi hphi
       U C0 C1 aInf Jinf Jbarinf gInf)
     {R S T Vrad : Real} (hRS : R < S) (hST : S < T)
     (hroom : T + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < Vrad)
@@ -199,7 +202,7 @@ theorem HasStageJetConvergence.preapprox_tail
       letI : T2Space Yl.M := Yl.t2
       letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
       letI : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-      let F := stageComparisonMap inp P Lphi s hs k l
+      let F := Gluing.StageComparison.stageComparisonMap inp P Lphi s hs k l
       Nonempty (MapMetricApproximationOn (I := I)
           (Metric.closedBall Yk.basepoint R) eps p F Yk.metric Yl.metric) ∧
         Nonempty (MapMetricApproximationOn (I := I)
@@ -266,7 +269,7 @@ theorem HasStageJetConvergence.preapprox_tail
   let : T2Space Yl.M := Yl.t2
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
   let : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-  let F := stageComparisonMap inp P Lphi s hs k l
+  let F := Gluing.StageComparison.stageComparisonMap inp P Lphi s hs k l
   let K : Set Yk.M := Metric.closedBall Yk.basepoint R
   let K' : Set Yk.M := Metric.closedBall Yk.basepoint S
   let W : Set Yk.M := Metric.ball Yk.basepoint T
@@ -278,15 +281,15 @@ theorem HasStageJetConvergence.preapprox_tail
     intro x
     have hxhat : (x : Yk.M) ∈
         Lphi.hatSourceBall inp.decay P T k := by
-      simpa only [W, NetLimitData.hatSourceBall, Yk, Lphi] using
+      simpa only [W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk, Lphi] using
         Metric.ball_subset_closedBall x.2
     simpa only [F, Yk, Yl, Lphi] using hlocKL ⟨x, hxhat⟩
   have hinjW : Set.InjOn F W := by
     intro x hx y hy hxy
     apply hinjKL
-    · simpa only [W, NetLimitData.hatSourceBall, Yk, Lphi] using
+    · simpa only [W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk, Lphi] using
         Metric.ball_subset_closedBall hx
-    · simpa only [W, NetLimitData.hatSourceBall, Yk, Lphi] using
+    · simpa only [W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk, Lphi] using
         Metric.ball_subset_closedBall hy
     · exact hxy
   have hWopen : IsOpen W := by
@@ -298,25 +301,25 @@ theorem HasStageJetConvergence.preapprox_tail
         @IsOpen Yk.M
           (P (Lphi.φ k)).ms.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
           (Metric.ball Yk.basepoint T))
-    rw [ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
+    rw [CheegerGromov.Pointed.Metric.ProperMetricOn.top_eq Yk (P (Lphi.φ k))] at hb
     exact hb
   have hK'c : IsCompact K' := by
-    simpa only [K', NetLimitData.hatSourceBall, Yk, Lphi] using
+    simpa only [K', Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Yk, Lphi] using
       Lphi.hatSourceCompact inp.decay P S k
-  have hKK' : K ⊆ K' := Metric.closedBall_subset_closedBall hRS.le
+  have hKK' : K ⊆ K' := _root_.Metric.closedBall_subset_closedBall hRS.le
   have hK'W : K' ⊆ W := Metric.closedBall_subset_ball hST
   apply preapprox_pair Yk.metric Yl.metric F heps heps1 hWopen hK'c
     hKK' hK'W hlocW hinjW
   · intro G hG a ha x hx
     apply hfwdKL G
-    · simpa only [K', NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hG
+    · simpa only [K', Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hG
     · exact ha
-    · simpa only [K, NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hx
+    · simpa only [K, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hx
   · intro G hG a ha y hy
     apply hrevKL G
-    · simpa only [K', W, NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hG
+    · simpa only [K', W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hG
     · exact ha
-    · simpa only [K, W, NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hy
+    · simpa only [K, W, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, F, Yk, Yl, Lphi] using hy
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end ApproximateIsometry.MetricApproximation
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

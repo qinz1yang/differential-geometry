@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,7 +11,7 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -22,18 +26,18 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance instMeasurableSpace_differentialGeometry_2 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_pullback
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [T2Space N] [SigmaCompactSpace N]
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N) :
-    riemannianVolumeMeasure (I := I) (M := M)
-        (Diffeomorph.pullbackMetric g Phi) =
+    Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi) =
       Measure.map (Phi.symm : N → M)
-        (riemannianVolumeMeasure (I := I) (M := N) g) := by
-  simpa only [Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
+        (Riemannian.riemannianVolumeMeasure (I := I) (M := N) g) := by
+  simpa only [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using
     riemannianVolumeMeasure_pullback_cross g Phi
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I ∞ N] in
@@ -56,13 +60,13 @@ theorem riemannianVolumeMeasure_pullback_withDensity
     [T2Space N] [SigmaCompactSpace N]
     (g : SmoothRiemannianMetric I N) (Phi : M ≃ₘ⟮I, I⟯ N)
     (rho : M → ENNReal) (hrho : Measurable rho) :
-    (riemannianVolumeMeasure (I := I) (M := M)
-        (Diffeomorph.pullbackMetric g Phi)).withDensity rho =
+    (Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g Phi)).withDensity rho =
       Measure.map (Phi.symm : N → M)
-        ((riemannianVolumeMeasure (I := I) (M := N) g).withDensity
+        ((Riemannian.riemannianVolumeMeasure (I := I) (M := N) g).withDensity
           (fun y => rho (Phi.symm y))) := by
   rw [riemannianVolumeMeasure_pullback (I := I) g Phi]
   exact map_symm_withDensity (I := I)
-    (riemannianVolumeMeasure (I := I) (M := N) g) Phi rho hrho
+    (Riemannian.riemannianVolumeMeasure (I := I) (M := N) g) Phi rho hrho
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure

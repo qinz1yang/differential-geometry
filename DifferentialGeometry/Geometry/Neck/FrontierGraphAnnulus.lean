@@ -1,27 +1,32 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.OutwardGraphBand
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
-import DifferentialGeometry.Geometry.Neck.Spatial
+module
+
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Topology.Manifold.GraphBand
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.OutwardGraphBand
+
+public section
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M}
 
 theorem SpatialNeck.exists_outward_annulus_of_core_frontier_graph
     (nk : SpatialNeck g eps p) {K : Set M}
     (hregular : closure (interior K) = K)
-    (f : Sphere 2 → ℝ) (hf : ContMDiff I2 𝓘(ℝ) ∞ f)
+    (f : Sphere 2 → ℝ) (hf : ContMDiff SphereModel 𝓘(ℝ) ∞ f)
     (hsmall : ∀ q, |f q| < 11 / 10)
     (hfront : frontier K = range (fun q : Sphere 2 => nk.map (q, f q))) :
-    ∃ (b : ℝ) (A : PartialDiffeomorph IC I3 Cylinder M ∞),
+    ∃ (b : ℝ) (A : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
       (b = -2 ∨ b = 2) ∧ univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
       (∀ z t, A (z, t) = nk.map (z, f z + (b - f z) * t)) ∧
       (∀ z, A (z, 0) = nk.map (z, f z)) ∧
@@ -98,4 +103,4 @@ theorem SpatialNeck.exists_outward_annulus_of_core_frontier_graph
   · simpa only [union_comm] using hreg
   · simpa only [empty_union, htop, union_comm] using hnew
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

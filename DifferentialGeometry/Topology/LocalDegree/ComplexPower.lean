@@ -1,16 +1,20 @@
-import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
-import DifferentialGeometry.Topology.LocalDegree.Determinant
-import DifferentialGeometry.Topology.LocalDegree.BallPerturbation
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Topology.Algebra.Module.Determinant
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.RingTheory.Complex
-import Mathlib.RingTheory.Norm.Transitivity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Topology.Algebra.Module.Determinant
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.Norm.Transitivity
+public import DifferentialGeometry.Topology.LocalDegree.BallPerturbation
+public import DifferentialGeometry.Topology.LocalDegree.Determinant
+public import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,8 +24,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.LocalDegree
 
-/-- The normalized complex power in the same standard real coordinates on
-the source and target. -/
 def normalizedComplexPower (a : ℂ) (n : ℕ) :
     C(EuclideanSpace ℝ (Fin 2), EuclideanSpace ℝ (Fin 2)) :=
   let e := Complex.orthonormalBasisOneI.repr
@@ -140,9 +142,6 @@ private theorem shiftedComplexPower_hasFDerivAt (a : ℂ) (n : ℕ)
     ((hd.hasFDerivAt.restrictScalars ℝ).comp x
       planeCoordinates.symm.toContinuousLinearEquiv.hasFDerivAt)
 
-/-- The normalized power has degree `n` on every positive-radius ball about
-its center. Boundary nonvanishing and the orientation of each regular root
-are derived using the same real coordinates on both sides. -/
 theorem euclideanBallDegree_normalizedComplexPower
     (a : ℂ) (n : ℕ) (hn : 0 < n) (r : ℝ) (hr : 0 < r) :
     let e := Complex.orthonormalBasisOneI.repr

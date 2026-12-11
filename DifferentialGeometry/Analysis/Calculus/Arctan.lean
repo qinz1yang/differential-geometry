@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+public section
 
 noncomputable section
 
@@ -17,22 +21,15 @@ theorem hasDerivAt_arctan_mul_div {a : ℝ → ℝ} {a' d b x : ℝ} (hb : 0 < b
     ring
   simpa only [Function.comp_def, hval] using hcomp
 
-theorem deriv_arctan_mul_div {a : ℝ → ℝ} {a' d b x : ℝ} (hb : 0 < b)
-    (ha : HasDerivAt a a' x) :
-    deriv (fun y : ℝ => Real.arctan (d * a y / b)) x =
-      b * d * a' / (d ^ 2 * (a x) ^ 2 + b ^ 2) :=
-  (hasDerivAt_arctan_mul_div hb ha).deriv
-
 private theorem sqrt_sq_unit_tangent_deriv_eq_abs_deriv_arctan
     {a : ℝ → ℝ} {a' d b x : ℝ} (hb : 0 < b)
     (ha : HasDerivAt a a' x) :
     Real.sqrt ((b * d * a') ^ 2 /
       (d ^ 2 * (a x) ^ 2 + b ^ 2) ^ 2) =
       |deriv (fun y : ℝ => Real.arctan (d * a y / b)) x| := by
-  rw [deriv_arctan_mul_div hb ha, Real.sqrt_div (by positivity)]
+  rw [(hasDerivAt_arctan_mul_div hb ha).deriv, Real.sqrt_div (by positivity)]
   rw [Real.sqrt_sq_eq_abs, abs_div]
   rw [Real.sqrt_sq_eq_abs]
-
 
 theorem hasDerivAt_mul_sq_add_sq_sqrt {a : ℝ → ℝ} {a' d b x : ℝ} (hb : 0 < b)
     (ha : HasDerivAt a a' x) :

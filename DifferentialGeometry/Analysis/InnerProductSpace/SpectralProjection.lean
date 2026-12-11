@@ -1,11 +1,15 @@
-import DifferentialGeometry.Tensor.LinearAlgebra.Eigenspace.FixedSubspace
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Complex MeasureTheory Metric
 open scoped Real
@@ -71,7 +75,7 @@ theorem circleIntegral_resolvent_eq_starProjection (A : H →L[ℂ] H)
     (2 * ↑Real.pi * I : ℂ)⁻¹ • (∮ z in C(c, r), resolvent A z) =
       (⨆ μ ∈ ball c r, Module.End.eigenspace A.toLinearMap μ).starProjection := by
   classical
-  let : CompleteSpace H := FiniteDimensional.complete ℂ H
+  let : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
   have hcont : ContinuousOn (resolvent A) (sphere c r) := by
     intro z hz
     exact (spectrum.hasDerivAt_resolvent_const_left (hc hz)).continuousAt.continuousWithinAt

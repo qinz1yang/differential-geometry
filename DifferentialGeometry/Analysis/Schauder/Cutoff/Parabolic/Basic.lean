@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.BallHessian
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
+
+@[expose] public section
 
 noncomputable section
 
@@ -143,11 +146,11 @@ theorem intervalCutoff_closedBall_subset_Ioo
         (intervalCutoffOuterRadius a t₀ t₁ b) ⊆ Ioo a b := by
   intro t ht
   rw [Real.closedBall_eq_Icc] at ht
-  have hgapLeft : intervalCutoffGap a t₀ t₁ b ≤ t₀ - a :=
+  have : intervalCutoffGap a t₀ t₁ b ≤ t₀ - a :=
     min_le_left _ _
-  have hgapRight : intervalCutoffGap a t₀ t₁ b ≤ b - t₁ :=
+  have : intervalCutoffGap a t₀ t₁ b ≤ b - t₁ :=
     min_le_right _ _
-  have hgapPos := intervalCutoffGap_pos ha hb
+  have := intervalCutoffGap_pos ha hb
   unfold intervalCutoffCenter intervalCutoffOuterRadius
     intervalCutoffInnerRadius at ht
   rcases ht with ⟨htLeft, htRight⟩

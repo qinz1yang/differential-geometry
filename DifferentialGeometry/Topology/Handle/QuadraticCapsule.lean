@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothMax
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
-import DifferentialGeometry.Topology.Diffeomorph.Convex
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+public import DifferentialGeometry.Topology.Diffeomorph.Convex
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -437,7 +440,6 @@ theorem exists_quadraticCapsule_cap_intervals {c₀ c₁ r η : ℝ}
       (by nlinarith [ht.1])
     convert heq using 1
     ring
-
 
 theorem exists_diffeomorph_quadraticCapsule_eq_radius (n : ℕ) {ε r h : ℝ}
     (hε : 0 < ε) (hr : ε < r ^ 2) (hh : ε < h) (m : ℝ) :

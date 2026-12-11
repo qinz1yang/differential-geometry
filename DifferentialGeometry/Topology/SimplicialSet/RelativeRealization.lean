@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.SimplicialSet.RealizationHomology
-import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
-import DifferentialGeometry.Topology.Homology.Relative.Map
-import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Homology.Algebra.CokernelQuasiIso
+public import DifferentialGeometry.Topology.Homology.Relative.Map
+public import DifferentialGeometry.Topology.SimplicialSet.ChainColimits
+public import DifferentialGeometry.Topology.SimplicialSet.RealizationHomology
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,16 +16,14 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology Topology
 
 universe u
 
-namespace DifferentialGeometry.SSet
+namespace DifferentialGeometry.Topology.SimplicialSet.SSet
 
 variable {A B X Y : _root_.SSet.{u}}
-
 
 def realizationToRange (f : A ⟶ X) :
     _root_.SSet.toTop.obj A ⟶ TopCat.of (Set.range (_root_.SSet.toTop.map f)) :=
   TopCat.ofHom ⟨fun a ↦ ⟨(_root_.SSet.toTop.map f) a, ⟨a, rfl⟩⟩,
     (_root_.SSet.toTop.map f).hom.continuous.subtype_mk _⟩
-
 
 @[reassoc (attr := simp)]
 theorem realizationToRange_inclusion (f : A ⟶ X) :
@@ -29,7 +31,6 @@ theorem realizationToRange_inclusion (f : A ⟶ X) :
       TopCat.ofHom (⟨Subtype.val, continuous_subtype_val⟩ :
         C(Set.range (_root_.SSet.toTop.map f), _root_.SSet.toTop.obj X)) =
       _root_.SSet.toTop.map f := rfl
-
 
 theorem isIso_realizationToRange (f : A ⟶ X) (hf : IsEmbedding (_root_.SSet.toTop.map f)) :
     IsIso (realizationToRange f) := by
@@ -78,12 +79,12 @@ theorem quasiIso_relativeRealizationChainMap (f : A ⟶ X) [Mono f]
   have : IsIso (realizationToRange f) := isIso_realizationToRange f hf
   have : QuasiIso (realizationChainMap A R) := hA
   unfold relativeRealizationChainMap
-  exact DifferentialGeometry.HomologicalComplex.quasiIso_cokernel_map _ _ _ _ _
+  exact DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.quasiIso_cokernel_map _ _ _ _ _
     (quasiIso_comp (realizationChainMap A R)
       (((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).map (realizationToRange f))) hX
 
 def relativeRealizationShortComplexMap (f : A ⟶ X) :
-    DifferentialGeometry.HomologicalComplex.cokernelSequence (_root_.SSet.chainComplexMap f R) ⟶
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.cokernelSequence (_root_.SSet.chainComplexMap f R) ⟶
       DifferentialGeometry.Homology.relativeShortComplex (_root_.SSet.toTop.obj X)
         (Set.range (_root_.SSet.toTop.map f)) R where
   τ₁ := realizationChainMap A R ≫
@@ -98,7 +99,6 @@ variable {f : A ⟶ X} {g : B ⟶ Y} {a : A ⟶ B} {b : X ⟶ Y}
 
 include w
 
-
 theorem simplicialChainSquare :
     _root_.SSet.chainComplexMap f R ≫ _root_.SSet.chainComplexMap b R =
       _root_.SSet.chainComplexMap a R ≫ _root_.SSet.chainComplexMap g R := by
@@ -108,19 +108,16 @@ theorem simplicialChainSquare :
       (((_root_.SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R).map g)
   rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp, w]
 
-
 def relativeSimplicialChainMap :
     cokernel (_root_.SSet.chainComplexMap f R) ⟶ cokernel (_root_.SSet.chainComplexMap g R) :=
   cokernel.map _ _ (_root_.SSet.chainComplexMap a R) (_root_.SSet.chainComplexMap b R)
     (simplicialChainSquare R w)
-
 
 @[reassoc (attr := simp)]
 theorem relativeSimplicialProjection :
     cokernel.π (_root_.SSet.chainComplexMap f R) ≫ relativeSimplicialChainMap R w =
       _root_.SSet.chainComplexMap b R ≫ cokernel.π (_root_.SSet.chainComplexMap g R) :=
   cokernel.π_desc _ _ _
-
 
 theorem realizationRange_mapsTo :
     Set.MapsTo (_root_.SSet.toTop.map b) (Set.range (_root_.SSet.toTop.map f))
@@ -142,4 +139,4 @@ theorem relativeRealizationChainMap_naturality :
   exact congrArg (fun v ↦ v ≫ DifferentialGeometry.Homology.relativeProjection (_root_.SSet.toTop.obj Y)
       (Set.range (_root_.SSet.toTop.map g)) R) (realizationChainMap_naturality b R)
 
-end DifferentialGeometry.SSet
+end DifferentialGeometry.Topology.SimplicialSet.SSet

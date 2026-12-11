@@ -1,0 +1,322 @@
+module
+
+public import DifferentialGeometry.Geometry.Boundary.SublevelMetric
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.Regular
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Bundle
+open scoped Manifold ContDiff Topology NNReal
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+
+open DifferentialGeometry.Geometry.Metric.Convergence
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Operator
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+private lemma one_mem_Ioo_oneEighth_three : (1 : ℝ) ∈ Ioo (1 / 8 : ℝ) 3 :=
+  ⟨by norm_num1, by norm_num1⟩
+
+private lemma one_mem_Icc_oneFifth_two : (1 : ℝ) ∈ Icc (1 / 5 : ℝ) 2 :=
+  ⟨by norm_num1, by norm_num1⟩
+
+
+section Single
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)]
+  [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+
+theorem exists_core_sublevel_isotopy_with_regular_boundary {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+    [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
+    (hlam1 : lam < 1 / 10) (hcpt : IsCompact (riemannianClosedBallOf gN n 10))
+    (hsrc : riemannianClosedBallOf gN n 10 ⊆ j.source)
+    (hlower : ∀ z ∈ riemannianClosedBallOf gN n 10, ∀ v : TangentSpace I z,
+      (1 - lam) ^ 2 * gN.inner z v v ≤
+        g.inner (j z) (mfderiv I I j z v) (mfderiv I I j z v))
+    (hupper : ∀ z ∈ riemannianClosedBallOf gN n 10, ∀ v : TangentSpace I z,
+      g.inner (j z) (mfderiv I I j z v) (mfderiv I I j z v) ≤
+        (1 + lam) ^ 2 * gN.inner z v v)
+    {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40)
+    (hclose : ∀ x, |η x - dist (j n) x| < e)
+    (hlip : LipschitzWith ε (fun x => η x - dist (j n) x))
+    {W : Set M} (hW : IsOpen W)
+    (hCW : ∀ x, 1 / 10 ≤ dist (j n) x → dist (j n) x ≤ 10 → x ∈ W)
+    (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
+    (hgrad : ∀ x, 1 / 10 ≤ dist (j n) x → dist (j n) x ≤ 10 →
+      (1 - (ε : ℝ)) ^ 2 ≤
+        g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x))
+    {DN : Set N} (hDNc : IsClosed DN)
+    (hin : riemannianClosedBallOf gN n (1 / 2) ⊆ interior DN)
+    (hout : DN ⊆ riemannianBallOf gN n 2)
+    {U : Set N} (hU : IsOpen U) (hfrU : frontier DN ⊆ U) (hnU : n ∉ U)
+    (V : (x : N) → TangentSpace I x)
+    (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I N)) U)
+    (hdef : ∀ q ∈ frontier DN, ∃ L : Set N, IsOpen L ∧ q ∈ L ∧ ∃ f : N → ℝ,
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ DN ∩ L = {x | f x ≤ 0} ∩ L ∧
+        0 < mvfderiv (I := I) f q (V q))
+    {α B : ℝ}
+    (hZB : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
+      √(g.inner x (modelPushedField j V x) (modelPushedField j V x)) ≤ B)
+    (hdir : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
+      ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+        g.inner x (modelPushedField j V x) u ≤ -α)
+    (hmargin : ε * B < α) :
+    ∃ Hs : ℝ → Diffeomorph I I M M ∞,
+      Hs 0 = Diffeomorph.refl I M ∞ ∧
+      ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Hs q.1 q.2) ∧
+      ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => (Hs q.1).symm q.2) ∧
+      (∃ S : Set M, IsCompact S ∧ S ⊆ η ⁻¹' Ioo (1 / 8) 3 ∧
+        ∀ t x, x ∉ S → Hs t x = x ∧ (Hs t).symm x = x) ∧
+      ∃ j₁ : PartialDiffeomorph I I N M ∞,
+        j₁.source = j.source ∧ (∀ x, j₁ x = Hs 1 (j x)) ∧ j₁ n = j n ∧
+        (j₁ : N → M) '' DN = {x | η x ≤ 1} ∧
+        IsClosed ((j₁ : N → M) '' DN) ∧ {x | η x ≤ 1 / 8} ⊆ interior ((j₁ : N → M) '' DN) ∧
+        (j₁ : N → M) '' DN ⊆ {x | η x < 3} ∧
+        ∀ q ∈ frontier ((j₁ : N → M) '' DN), ∃ L : Set M, IsOpen L ∧ q ∈ L ∧ ∃ f : M → ℝ,
+          ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ (j₁ : N → M) '' DN ∩ L = {x | f x ≤ 0} ∩ L ∧
+            mvfderiv (I := I) f q
+              ((g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q))⁻¹ •
+                gradientFun (I := I) g η q) = 1 := by
+  obtain ⟨Hs, hHs⟩ :=
+    exists_model_core_sublevel_isotopy gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1 he
+      hclose hlip hW hCW hηW hgrad hDNc hin hout hU hfrU hnU V hV hdef hZB hdir hmargin
+  obtain ⟨j₁, hj₁⟩ := hHs.2.2.2.2
+  have hcl := DifferentialGeometry.Geometry.Boundary.radial_sublevel_defining_functions g hε1 he hclose hlip hW hCW hηW hgrad
+    one_mem_Ioo_oneEighth_three
+  rw [← hj₁.2.2.2] at hcl
+  exact ⟨Hs, hHs.1, hHs.2.1, hHs.2.2.1, hHs.2.2.2.1, j₁, hj₁.1, hj₁.2.1, hj₁.2.2.1,
+    hj₁.2.2.2, hcl⟩
+
+theorem exists_core_sublevel_isotopy_of_source_collar {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
+    [IsManifold I ∞ N] [T3Space N] (gN : SmoothRiemannianMetric I N)
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
+    (hlam1 : lam < 1 / 10) (hcpt : IsCompact (riemannianClosedBallOf gN n 10))
+    (hsrc : riemannianClosedBallOf gN n 10 ⊆ j.source)
+    (hlower : ∀ z ∈ riemannianClosedBallOf gN n 10, ∀ v : TangentSpace I z,
+      (1 - lam) ^ 2 * gN.inner z v v ≤
+        g.inner (j z) (mfderiv I I j z v) (mfderiv I I j z v))
+    (hupper : ∀ z ∈ riemannianClosedBallOf gN n 10, ∀ v : TangentSpace I z,
+      g.inner (j z) (mfderiv I I j z v) (mfderiv I I j z v) ≤
+        (1 + lam) ^ 2 * gN.inner z v v)
+    {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε1 : (ε : ℝ) < 1) (he : e < 1 / 40)
+    (hclose : ∀ x, |η x - dist (j n) x| < e)
+    (hlip : LipschitzWith ε (fun x => η x - dist (j n) x))
+    {W : Set M} (hW : IsOpen W)
+    (hCW : ∀ x, 1 / 10 ≤ dist (j n) x → dist (j n) x ≤ 10 → x ∈ W)
+    (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
+    (hgrad : ∀ x, 1 / 10 ≤ dist (j n) x → dist (j n) x ≤ 10 →
+      (1 - (ε : ℝ)) ^ 2 ≤
+        g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x))
+    {DN : Set N} (hDNc : IsClosed DN)
+    (hin : riemannianClosedBallOf gN n (1 / 2) ⊆ interior DN)
+    (hout : DN ⊆ riemannianBallOf gN n 2)
+    {O : Set N} (hO : IsOpen O) (V : (x : N) → TangentSpace I x)
+    (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I N)) O)
+    (hdef : ∀ q ∈ frontier DN, ∃ L : Set N, IsOpen L ∧ q ∈ L ∧ ∃ f : N → ℝ,
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ DN ∩ L = {x | f x ≤ 0} ∩ L ∧
+        0 < mvfderiv (I := I) f q (V q))
+    {Wc : Set M} (hWc : IsOpen Wc) (hfrWc : frontier ((j : N → M) '' DN) ⊆ Wc)
+    (hWcO : Wc ⊆ (j : N → M) '' (O ∩ j.source)) (hpWc : j n ∉ Wc)
+    {α B : ℝ}
+    (hZB : ∀ x ∈ Wc, √(g.inner x (modelPushedField j V x) (modelPushedField j V x)) ≤ B)
+    (hdir : ∀ x ∈ Wc, ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+      g.inner x (modelPushedField j V x) u ≤ -α)
+    (hmargin : ε * B < α) :
+    ∃ Hs : ℝ → Diffeomorph I I M M ∞,
+      Hs 0 = Diffeomorph.refl I M ∞ ∧
+      ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => Hs q.1 q.2) ∧
+      ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => (Hs q.1).symm q.2) ∧
+      (∃ S : Set M, IsCompact S ∧ S ⊆ η ⁻¹' Ioo (1 / 8) 3 ∧
+        ∀ t x, x ∉ S → Hs t x = x ∧ (Hs t).symm x = x) ∧
+      ∃ j₁ : PartialDiffeomorph I I N M ∞,
+        j₁.source = j.source ∧ (∀ x, j₁ x = Hs 1 (j x)) ∧ j₁ n = j n ∧
+        (j₁ : N → M) '' DN = {x | η x ≤ 1} ∧
+        IsClosed ((j₁ : N → M) '' DN) ∧ {x | η x ≤ 1 / 8} ⊆ interior ((j₁ : N → M) '' DN) ∧
+        (j₁ : N → M) '' DN ⊆ {x | η x < 3} ∧
+        ∀ q ∈ frontier ((j₁ : N → M) '' DN), ∃ L : Set M, IsOpen L ∧ q ∈ L ∧ ∃ f : M → ℝ,
+          ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ (j₁ : N → M) '' DN ∩ L = {x | f x ≤ 0} ∩ L ∧
+            mvfderiv (I := I) f q
+              ((g.inner q (gradientFun (I := I) g η q) (gradientFun (I := I) g η q))⁻¹ •
+                gradientFun (I := I) g η q) = 1 := by
+  have hDN10 : DN ⊆ riemannianClosedBallOf gN n 10 := fun z hz =>
+    (hout hz).le.trans (ENNReal.ofReal_le_ofReal (by norm_num1))
+  have hDNs : DN ⊆ j.source := hDN10.trans hsrc
+  let U : Set N := O ∩ (j.source ∩ (j : N → M) ⁻¹' Wc)
+  have hU : IsOpen U :=
+    hO.inter (j.contMDiffOn.continuousOn.isOpen_inter_preimage j.open_source hWc)
+  have hfrU : frontier DN ⊆ U := by
+    intro x hx
+    have hxs : x ∈ j.source := hDNs (hDNc.frontier_subset hx)
+    have hjx : j x ∈ Wc := hfrWc (DifferentialGeometry.Topology.PartialDiffeomorph.image_frontier_subset_frontier_image j hDNc hDNs ⟨x, hx, rfl⟩)
+    obtain ⟨y, ⟨hyO, hys⟩, hyx⟩ := hWcO hjx
+    rw [j.injOn hys hxs hyx] at hyO
+    exact ⟨hyO, hxs, hjx⟩
+  have hnU : n ∉ U := fun h => hpWc h.2.2
+  have hUW : ∀ x ∈ (j : N → M) '' (U ∩ j.source), x ∈ Wc := by
+    rintro _ ⟨y, ⟨hyU, -⟩, rfl⟩
+    exact hyU.2.2
+  exact exists_core_sublevel_isotopy_with_regular_boundary gN g hEnorm j n hlam0 hlam1 hcpt hsrc hlower hupper hε1
+    he hclose hlip hW hCW hηW hgrad hDNc hin hout hU hfrU hnU V
+    (hV.mono inter_subset_left) hdef (fun x hx => hZB x (hUW x hx))
+    (fun x hx => hdir x (hUW x hx)) hmargin
+
+end Single
+
+section Sequence
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [SigmaCompactSpace N]
+  [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
+  [CompleteSpace N] [IsContinuousRiemannianBundle E (fun x : N => TangentSpace I x)]
+  {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
+  [∀ i, IsManifold I ∞ (M i)] [∀ i, SigmaCompactSpace (M i)]
+  [∀ i, RiemannianBundle (fun x : M i => TangentSpace I x)]
+  [∀ i, IsRiemannianManifold I (M i)] [∀ i, CompleteSpace (M i)]
+  [∀ i, IsContinuousRiemannianBundle E (fun x : M i => TangentSpace I x)]
+
+theorem eventually_exists_core_sublevel_representation
+    (g : SmoothRiemannianMetric I N) (hNorm : IsMetricNorm g)
+    (U : TopologicalSpace.Opens N) (n : U)
+    (hbuffer : Metric.closedBall (n : N) 10 ⊆ U)
+    (hSeq : ℕ → SmoothRiemannianMetric I U)
+    (gSeq : ∀ i, SmoothRiemannianMetric I (M i))
+    (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
+    (j : ∀ i, PartialDiffeomorph I I U (M i) ∞)
+    (hj : ∀ i, (j i).source = univ)
+    (hmetric : ∀ i, ∀ x : U, ∀ v w : TangentSpace I x,
+      (hSeq i).inner x v w = (gSeq i).inner (j i x)
+        (mfderiv I I (j i : U → M i) x v) (mfderiv I I (j i : U → M i) x w))
+    (hconv : ∀ C : Set U, IsCompact C →
+      MetricCPConvergenceOn C 1 hSeq (g.restrictOpen U) (g.restrictOpen U))
+    {D : Set N} (hDc : IsCompact D)
+    (hin : Metric.closedBall (n : N) (1 / 2) ⊆ interior D)
+    (hout : D ⊆ Metric.ball (n : N) 2)
+    {O : Set N} (hO : IsOpen O) (hDO : frontier D ⊆ O)
+    (V : (x : N) → TangentSpace I x)
+    (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I N)) O)
+    (hdef : ∀ q ∈ frontier D, ∃ L : Set N, IsOpen L ∧ q ∈ L ∧ ∃ f : N → ℝ,
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧ D ∩ L = {x | f x ≤ 0} ∩ L ∧
+        0 < mvfderiv (I := I) f q (V q))
+    (hneg : ∀ q ∈ frontier D, ∀ v ∈ Comparison.Soul.inwardMinimizingDirections g hNorm (n : N) q,
+      g.inner q (V q) v < 0) :
+    ∃ α B : ℝ, 0 < α ∧ 0 < B ∧ ∃ W : Set N, IsOpen W ∧ frontier D ⊆ W ∧
+      (∀ᶠ i in atTop, ∀ q ∈ (Subtype.val ⁻¹' W : Set U),
+        √((gSeq i).inner (j i q) (mfderiv I I (j i : U → M i) q (V q))
+            (mfderiv I I (j i : U → M i) q (V q))) ≤ 2 * B ∧
+        ∀ w ∈ Comparison.Soul.inwardMinimizingDirections (gSeq i) (hSeqNorm i) (j i n) (j i q),
+          (gSeq i).inner (j i q) (mfderiv I I (j i : U → M i) q (V q)) w ≤ -α) ∧
+      ∀ ε : ℝ≥0, (ε : ℝ) < 1 → (ε : ℝ) * (2 * B) < α →
+      ∀ (η : ∀ i, M i → ℝ) (e : ℕ → ℝ),
+      (∀ᶠ i in atTop, e i < 1 / 40 ∧ (∀ x, |η i x - dist (j i n) x| < e i) ∧
+        LipschitzWith ε (fun x => η i x - dist (j i n) x) ∧
+        ∃ Wi : Set (M i), IsOpen Wi ∧
+          (∀ x, 1 / 10 ≤ dist (j i n) x → dist (j i n) x ≤ 10 → x ∈ Wi) ∧
+          ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (η i) Wi ∧
+          ∀ x, 1 / 10 ≤ dist (j i n) x → dist (j i n) x ≤ 10 →
+            (1 - (ε : ℝ)) ^ 2 ≤ (gSeq i).inner x (gradientFun (I := I) (gSeq i) (η i) x)
+              (gradientFun (I := I) (gSeq i) (η i) x)) →
+      ∀ᶠ i in atTop, ∃ j₁ : PartialDiffeomorph I I U (M i) ∞,
+        j₁.source = univ ∧ j₁ n = j i n ∧
+        (∃ H₁ : Diffeomorph I I (M i) (M i) ∞, ∀ x, j₁ x = H₁ (j i x)) ∧
+        (j₁ : U → M i) '' (Subtype.val ⁻¹' D) = {x | η i x ≤ 1} ∧
+        IsClosed {x | η i x ≤ 1} ∧ {x | η i x ≤ 1 / 8} ⊆ interior {x | η i x ≤ 1} ∧
+        {x | η i x ≤ 1} ⊆ {x | η i x < 3} ∧
+        ∀ q ∈ frontier {x | η i x ≤ 1}, ∃ L : Set (M i), IsOpen L ∧ q ∈ L ∧
+          ∃ f : M i → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f L ∧
+            {x | η i x ≤ 1} ∩ L = {x | f x ≤ 0} ∩ L ∧
+            mvfderiv (I := I) f q
+              (((gSeq i).inner q (gradientFun (I := I) (gSeq i) (η i) q)
+                  (gradientFun (I := I) (gSeq i) (η i) q))⁻¹ •
+                gradientFun (I := I) (gSeq i) (η i) q) = 1 := by
+  obtain ⟨α, hαrest⟩ :=
+    exists_collar_constants_core_isotopy g hNorm U n hbuffer hSeq gSeq hSeqNorm j hj hmetric
+      hconv hDc hin hout hO hDO V hV hdef hneg
+  obtain ⟨B, hBrest⟩ := hαrest
+  obtain ⟨W, hWrest⟩ := hBrest.2.2
+  refine ⟨α, B, hBrest.1, hBrest.2.1, W, hWrest.1, hWrest.2.1, hWrest.2.2.1,
+    fun ε hε1 hεB η e hη => ?_⟩
+  filter_upwards [hWrest.2.2.2 ε hε1 hεB η e hη, hη] with i hi hηi
+  have he := hηi.1
+  have hclose := hηi.2.1
+  have hlip := hηi.2.2.1
+  obtain ⟨Wi, hWrest2⟩ := hηi.2.2.2
+  have hWi := hWrest2.1
+  have hCWi := hWrest2.2.1
+  have hηWi := hWrest2.2.2.1
+  have hgrad := hWrest2.2.2.2
+  obtain ⟨Hs, hHsrest⟩ := hi 1 one_mem_Icc_oneFifth_two
+  obtain ⟨S, hSrest⟩ := hHsrest.2.2.2.1
+  have hn : η i (j i n) < 1 / 8 := by
+    have h := (abs_lt.mp (hclose (j i n))).2
+    rw [dist_self, sub_zero] at h
+    linarith only [h, he]
+  obtain ⟨j₁, hjrest⟩ := DifferentialGeometry.Topology.PartialDiffeomorph.exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp (j i) n (Hs 1)
+    hSrest.2.1 (fun x hx => (hSrest.2.2 1 x hx).1) hn hHsrest.2.2.2.2
+  exact ⟨j₁, hjrest.1.trans (hj i), hjrest.2.2.1, ⟨Hs 1, hjrest.2.1⟩, hjrest.2.2.2,
+    DifferentialGeometry.Geometry.Boundary.radial_sublevel_defining_functions (gSeq i) hε1 he hclose hlip hWi hCWi hηWi hgrad
+      one_mem_Ioo_oneEighth_three⟩
+
+end Sequence
+
+end DifferentialGeometry.Geometry.Collapse

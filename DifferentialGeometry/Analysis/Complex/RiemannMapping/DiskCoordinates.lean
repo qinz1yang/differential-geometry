@@ -1,8 +1,55 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
+public import DifferentialGeometry.Analysis.Complex.Univalent
+public import DifferentialGeometry.External.RiemannMapping.RiemannMapExtremal
+
+public section
+
+section
+
+noncomputable section
+
+open Set Metric
+open scoped Topology
+
+namespace Complex
+
+theorem riemann_mapping
+    {U : Set ℂ} (hU : IsOpen U) (hsc : IsSimplyConnected U) (hproper : U ≠ univ)
+    {p : ℂ} (hp : p ∈ U) :
+    ∃ e : OpenPartialHomeomorph ℂ ℂ, e.source = U ∧ e.target = ball 0 1 ∧ e p = 0 ∧
+      DifferentiableOn ℂ e U ∧ DifferentiableOn ℂ e.symm (ball 0 1) ∧
+      (∀ z ∈ U, deriv e z ≠ 0) ∧
+      (∀ z ∈ ball (0 : ℂ) 1, deriv e.symm z ≠ 0) := by
+  obtain ⟨f, hf, hbij, hfp⟩ := exists_bijOn_unitBall_map_eq_zero hU hsc hproper hp
+  obtain ⟨e, hes, het, heq, he, hei⟩ :=
+    exists_openPartialHomeomorph_of_differentiableOn_of_bijOn hU hf hbij
+  refine ⟨e, hes, het, (heq p).trans hfp, hes ▸ he, het ▸ hei, ?_, ?_⟩
+  · intro z hz
+    exact deriv_ne_zero_of_differentiableOn_of_injOn hU (hes ▸ he)
+      (hes ▸ e.injOn) hz
+  · intro z hz
+    exact deriv_ne_zero_of_differentiableOn_of_injOn isOpen_ball (het ▸ hei)
+      (het ▸ e.symm.injOn) hz
+
+theorem exists_biholomorphic_map_to_unit_disk
+    {U : Set ℂ} (hU : IsOpen U) (hsc : IsSimplyConnected U) (hproper : U ≠ univ) :
+    ∃ e : OpenPartialHomeomorph ℂ ℂ, e.source = U ∧ e.target = ball 0 1 ∧
+      DifferentiableOn ℂ e U ∧ DifferentiableOn ℂ e.symm (ball 0 1) ∧
+      ∀ z ∈ U, deriv e z ≠ 0 := by
+  obtain ⟨p, hp⟩ := hsc.nonempty
+  obtain ⟨e, hes, het, _, he, hei, hne, _⟩ := riemann_mapping hU hsc hproper hp
+  exact ⟨e, hes, het, he, hei, hne⟩
+
+end Complex
+
+end
+
+end
 
 section
 
@@ -62,7 +109,6 @@ theorem exists_riemann_map_on_univalent_disk_image
   obtain ⟨f, hfs, hft, hfp, hf, hfi, hfd, hfid⟩ :=
     Complex.riemann_mapping e.open_target hsc hproper hp
   exact ⟨e, f, hes, het, heW, he, hei, hfs, hft, hfp, hf, hfi, hfd, hfid⟩
-
 
 theorem exists_buffered_univalent_disk_riemann_map
     {r : ℝ} (hr : 1 < r) {W : ℂ → ℂ} (hW : ContDiffOn ℝ ∞ W (Metric.ball (0 : ℂ) r))

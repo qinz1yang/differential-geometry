@@ -1,22 +1,26 @@
-import DifferentialGeometry.Topology.Homology.ContractibleCoverSignFunctional
-import DifferentialGeometry.Topology.Homology.TriangleRayComplement
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing
-import DifferentialGeometry.Topology.Homology.TriangleBoundary
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverSignFunctional
+public import DifferentialGeometry.Topology.Homology.TriangleBoundary
+import all DifferentialGeometry.Topology.Homology.TetrahedronBoundary
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
-private instance : PathConnectedSpace puncturedPlane.{u} :=
+instance instPathConnectedSpaceTriangleBoundaryDegree : PathConnectedSpace puncturedPlane.{u} :=
   puncturedSpace_pathConnected_of_finrank (liftedSphereSpace.{u} 0)
     (by rw [liftedSphereSpace_finrank]; norm_num)
 
-private instance : ContractibleSpace puncturedPlanePositiveRayComplement.{u} :=
+instance instContractibleSpaceTriangleBoundaryDegree : ContractibleSpace puncturedPlanePositiveRayComplement.{u} :=
   puncturedPlanePositiveRayComplement_contractibleSpace
 
-private instance : ContractibleSpace puncturedPlaneNegativeRayComplement.{u} :=
+instance instContractibleSpaceTriangleBoundaryDegree2 : ContractibleSpace puncturedPlaneNegativeRayComplement.{u} :=
   puncturedPlaneNegativeRayComplement_contractibleSpace
 
 def puncturedPlaneDiagonalDegree : integralSingularHomology 1 puncturedPlane.{u} →ₗ[ℤ] ℤ :=
@@ -24,7 +28,6 @@ def puncturedPlaneDiagonalDegree : integralSingularHomology 1 puncturedPlane.{u}
     puncturedPlaneNegativeRayComplement isOpen_puncturedPlanePositiveRayComplement
     isOpen_puncturedPlaneNegativeRayComplement puncturedPlaneRayComplements_cover
     puncturedPlaneRayOverlapSign true
-
 
 theorem puncturedPlaneDiagonalDegree_standardTriangleBoundaryClass :
     puncturedPlaneDiagonalDegree standardTriangleBoundaryClass.{u} = 1 := by
@@ -42,4 +45,4 @@ theorem puncturedPlaneDiagonalDegree_standardTriangleBoundaryClass :
     (triangleOverlapVertex 0) (triangleOverlapVertex 1) triangleEdgeBoundaryChain_inclusion]
   simp [puncturedPlaneRayOverlapSign_apply, triangleOverlapVertex, standardTriangleVertex]
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

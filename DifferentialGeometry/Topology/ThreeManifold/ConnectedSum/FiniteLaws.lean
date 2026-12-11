@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedChartPullback
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
-import DifferentialGeometry.Topology.Manifold.SphereLinearIsometry
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+public import DifferentialGeometry.Topology.Manifold.SphereLinearIsometry
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedChartPullback
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
 noncomputable section
 open Set Manifold Metric
 open scoped Manifold ContDiff Topology
@@ -12,7 +15,24 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+theorem finiteConnectedSum_singleton_unit (M : ConnectedClosedOrientedManifold.{u} 3) :
+    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (finiteConnectedSum [M]).toClosedOrientedManifold M.toClosedOrientedManifold) :=
+  ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl M.toClosedOrientedManifold⟩
+
+theorem finiteConnectedSum_nil_unit :
+    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (finiteConnectedSum ([] : List (ConnectedClosedOrientedManifold.{u} 3))).toClosedOrientedManifold
+      standardThreeSphereLift.{u}.toClosedOrientedManifold) :=
+  ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl standardThreeSphereLift.{u}.toClosedOrientedManifold⟩
+
+theorem finiteConnectedSum_append_nil
+    (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
+    finiteConnectedSum (L ++ []) = finiteConnectedSum L := by
+  induction L using List.reverseRecOn with
+  | nil => rfl
+  | append_singleton L M _ => rw [List.append_assoc, List.append_nil]
+
 
 def connectedBallChartTransport : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -27,27 +47,27 @@ theorem orientedBallChartTransport_of_ballChartTransport
     (h : Manifold.BallChartTransport c.toBallChart c'.toBallChart) :
     OrientedBallChartTransport c c' := by
   obtain ⟨Φ, hΦ⟩ := h
-  have h0c : (0 : E3) ∈ c.toBallChart.chart.source :=
+  have h0c : (0 : (EuclideanSpace ℝ (Fin 3))) ∈ c.toBallChart.chart.source :=
     c.toBallChart.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-  have h0c' : (0 : E3) ∈ c'.toBallChart.chart.source :=
+  have h0c' : (0 : (EuclideanSpace ℝ (Fin 3))) ∈ c'.toBallChart.chart.source :=
     c'.toBallChart.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-  have hEq : (fun x : E3 => Φ (c.toBallChart.chart x)) =ᶠ[𝓝 (0 : E3)]
-      (fun x : E3 => c'.toBallChart.chart x) :=
-    Filter.eventually_of_mem (Metric.closedBall_mem_nhds (0 : E3) (by norm_num)) hΦ
-  have hchain : mfderiv (𝓡 3) (𝓡 3) (fun x : E3 => Φ (c.toBallChart.chart x)) 0
+  have hEq : (fun x : (EuclideanSpace ℝ (Fin 3)) => Φ (c.toBallChart.chart x)) =ᶠ[𝓝 (0 : (EuclideanSpace ℝ (Fin 3)))]
+      (fun x : (EuclideanSpace ℝ (Fin 3)) => c'.toBallChart.chart x) :=
+    Filter.eventually_of_mem (Metric.closedBall_mem_nhds (0 : (EuclideanSpace ℝ (Fin 3))) (by norm_num)) hΦ
+  have hchain : mfderiv (𝓡 3) (𝓡 3) (fun x : (EuclideanSpace ℝ (Fin 3)) => Φ (c.toBallChart.chart x)) 0
       = mfderiv (𝓡 3) (𝓡 3) (⇑Φ) (c.toBallChart.chart 0)
-        ∘L mfderiv (𝓡 3) (𝓡 3) (fun x : E3 => c.toBallChart.chart x) 0 :=
-    mfderiv_comp (x := (0 : E3)) (f := fun x : E3 => c.toBallChart.chart x) (g := ⇑Φ)
+        ∘L mfderiv (𝓡 3) (𝓡 3) (fun x : (EuclideanSpace ℝ (Fin 3)) => c.toBallChart.chart x) 0 :=
+    mfderiv_comp (x := (0 : (EuclideanSpace ℝ (Fin 3)))) (f := fun x : (EuclideanSpace ℝ (Fin 3)) => c.toBallChart.chart x) (g := ⇑Φ)
       (Φ.mdifferentiable (by simp) _)
       (PartialDiffeomorph.mdifferentiableAt c.toBallChart.chart (by simp) h0c)
   have hkey : mfderiv (𝓡 3) (𝓡 3) (⇑Φ) (c.toBallChart.chart 0)
-      ∘L mfderiv (𝓡 3) (𝓡 3) (fun x : E3 => c.toBallChart.chart x) 0
-      = mfderiv (𝓡 3) (𝓡 3) (fun x : E3 => c'.toBallChart.chart x) 0 := by
+      ∘L mfderiv (𝓡 3) (𝓡 3) (fun x : (EuclideanSpace ℝ (Fin 3)) => c.toBallChart.chart x) 0
+      = mfderiv (𝓡 3) (𝓡 3) (fun x : (EuclideanSpace ℝ (Fin 3)) => c'.toBallChart.chart x) 0 := by
     rw [← hchain, Filter.EventuallyEq.mfderiv_eq hEq]
     rfl
-  have h3 : (OrientationAssembly.chartTangentEquiv c h0c).toLinearEquiv.trans
+  have h3 : (ThreeManifold.ConnectedSum.chartTangentEquiv c h0c).toLinearEquiv.trans
       ((Φ.mfderivToContinuousLinearEquiv (by simp) (c.toBallChart.chart 0)).toLinearEquiv)
-      = (OrientationAssembly.chartTangentEquiv c' h0c').toLinearEquiv := by
+      = (ThreeManifold.ConnectedSum.chartTangentEquiv c' h0c').toLinearEquiv := by
     refine LinearEquiv.ext fun v => ?_
     simp only [LinearEquiv.trans_apply, ContinuousLinearEquiv.coe_toLinearEquiv]
     exact DFunLike.congr_fun hkey v
@@ -55,13 +75,13 @@ theorem orientedBallChartTransport_of_ballChartTransport
   refine Diffeomorph.preservesOrientation_of_eq_at Φ M.orientation M'.orientation
     (c.toBallChart.chart 0) ?_
   rw [hΦ 0 (Metric.mem_closedBall_self (by norm_num))]
-  erw [OrientationAssembly.orientation_eq_map_chartTangentEquiv c h0c,
-    OrientationAssembly.orientation_map_map_trans
-      (OrientationAssembly.chartTangentEquiv c h0c).toLinearEquiv
+  erw [DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_eq_map_chartTangentEquiv c h0c,
+    DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_map_map_trans
+      (ThreeManifold.ConnectedSum.chartTangentEquiv c h0c).toLinearEquiv
       ((Φ.mfderivToContinuousLinearEquiv (by simp) (c.toBallChart.chart 0)).toLinearEquiv)
-      (OrientationAssembly.stdOrientation 0),
+      (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.stdOrientation 0),
     h3]
-  exact (OrientationAssembly.orientation_eq_map_chartTangentEquiv c' h0c').symm
+  exact (DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.orientation_eq_map_chartTangentEquiv c' h0c').symm
 
 theorem selfTransport_of_connectedBallChartTransport (h : connectedBallChartTransport.{u}) :
     SelfTransport.{u} :=
@@ -97,9 +117,9 @@ def connectedSumOrientedChartTransport : Prop :=
     (Ψ : Y.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ Y'.Carrier),
     Φ.preservesOrientation X.orientation X'.orientation →
     Ψ.preservesOrientation Y.orientation Y'.orientation →
-    (∀ x ∈ Metric.closedBall (0 : E3) 2,
+    (∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
       Φ (c.toBallChart.chart x) = c'.toBallChart.chart x) →
-    (∀ x ∈ Metric.closedBall (0 : E3) 2,
+    (∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
       Ψ (d.toBallChart.chart x) = d'.toBallChart.chart x) →
     Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
       (smoothConnectedSum X Y c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold
@@ -210,19 +230,6 @@ theorem finiteConnectedSum_opposite_of_binaryConnectedSumLaws (h : binaryConnect
   finiteConnectedSum_opposite_of_connectedSumLaws
     (connectedSumLaws_of_binaryConnectedSumLaws h) hopp
     standardThreeSphereLift_orientationReversing_diffeomorph L
-
-theorem finiteConnectedSum_congr_of_relativeConnectedSumTransport
-    (h : connectedSumTransport.{u, v, u, v})
-    {L : List (ConnectedClosedOrientedManifold.{u} 3)}
-    {K : List (ConnectedClosedOrientedManifold.{v} 3)}
-    (hf : List.Forall₂ (fun (M : ConnectedClosedOrientedManifold.{u} 3)
-      (N : ConnectedClosedOrientedManifold.{v} 3) =>
-        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-          M.toClosedOrientedManifold N.toClosedOrientedManifold)) L K) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum L).toClosedOrientedManifold
-      (finiteConnectedSum K).toClosedOrientedManifold) :=
-  finiteConnectedSum_congr_of_connectedSumTransport h hf
 
 theorem finiteConnectedSum_laws_of_unit_assoc_comm_transport (hunit : sphereUnitLaws.{u})
     (hcomm : connectedSumCommutative.{u}) (hassoc : connectedSumAssociative.{u})

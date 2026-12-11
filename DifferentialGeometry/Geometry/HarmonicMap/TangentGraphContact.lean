@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
+
+public section
 
 set_option autoImplicit false
 
@@ -209,8 +213,6 @@ private theorem transverse_regular_pair_of_graph_height_derivatives_ne
   rw [hD₁, hD₂] at hz
   simpa only [map_add, map_neg, ContinuousLinearMap.comp_apply] using hz
 
-/-- At the original nontransverse collision, the two chart heights have the same
-value and derivative in their common projection coordinates. -/
 theorem chart_height_difference_value_fderiv_zero_of_nontransverse_collision
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M]

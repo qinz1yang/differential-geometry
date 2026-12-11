@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Conjugate.Sard
-import DifferentialGeometry.Geometry.Measure.ChartNull
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Conjugate.Sard
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Defs
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.ChartNull
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Manifold MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle _root_.Manifold MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 universe u uE uH
 
@@ -21,7 +25,7 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -30,18 +34,18 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lConjugateImage_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
       {y : M | ∃ Z : TangentSpace I x,
-        IsLConjugate S T x Z tau ∧ lExp S T x Z tau = y} = 0 := by
+        IsLConjugate S D T x Z tau ∧ lExp S D T x Z tau = y} = 0 := by
   classical
   change riemannianMeasure (I := I) g (chartAtlasPOU I M)
     {y : M | ∃ Z : TangentSpace I x,
-      IsLConjugate S T x Z tau ∧ lExp S T x Z tau = y} = 0
-  apply DifferentialGeometry.Geometry.Measure.riemannianMeasure_null_of_chartLocalMeasure
+      IsLConjugate S D T x Z tau ∧ lExp S D T x Z tau = y} = 0
+  apply DifferentialGeometry.Analysis.Integration.Measure.Chart.riemannianMeasure_null_of_chartLocalMeasure
   intro alpha
-  apply DifferentialGeometry.Geometry.Measure.chartLocalMeasure_null_of_chart_image_null
+  apply DifferentialGeometry.Analysis.Integration.Measure.Chart.chartLocalMeasure_null_of_chart_image_null
   apply measure_mono_null _ (lConjugateChart_null S hS T x tau alpha)
   rintro _ ⟨y, ⟨hy, hysource⟩, rfl⟩
   rcases hy with ⟨Z, hconj, hend⟩
@@ -51,12 +55,12 @@ theorem lConjugateImage_null
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCutConj_null
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (tau : Real) (g : SmoothRiemannianMetric I M) :
     riemannianVolumeMeasure (I := I) (M := M) g
-      (lCutConj S T x tau) = 0 := by
+      (lCutConj S D T x tau) = 0 := by
   apply measure_mono_null _ (lConjugateImage_null S hS T x tau g)
   rintro y ⟨Z, _hcut, hconj, hend⟩
   exact ⟨Z, hconj, hend⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

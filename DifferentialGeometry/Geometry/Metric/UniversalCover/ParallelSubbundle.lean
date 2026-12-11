@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
-import DifferentialGeometry.Bundle.SmoothSubbundle.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
+
+@[expose] public section
 
 open Set Filter Bundle
 open scoped Topology ContDiff Manifold
@@ -10,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -40,11 +42,11 @@ private theorem contMDiffAt_lift_tangent_section
       (fun x : UniversalCover M =>
         (TotalSpace.mk' E x (s (proj x)) :
           TotalSpace E (TangentSpace I : UniversalCover M → Type _))) a := by
-  refine (Bundle.contMDiffAt_section
+  refine (Bundle.contMDiffAt_section_iff
     (s := fun x : UniversalCover M =>
       (show TangentSpace I x from s (proj x))) a).2 ?_
   have hsBase := hs
-  rw [Bundle.contMDiffAt_section] at hsBase
+  rw [Bundle.contMDiffAt_section_iff] at hsBase
   have hcomp := hsBase.comp a
     (proj_contMDiff (I := I) (M := M)).contMDiffAt
   apply hcomp.congr_of_eventuallyEq
@@ -79,7 +81,7 @@ private theorem contMDiffAt_lift_tangent_section
     _ = (trivializationAt E (TangentSpace I : M → Type _) (proj a)
           ⟨proj x, s (proj x)⟩).2 := hBase
 
-private theorem contMDiff_lift_tangent_section
+theorem contMDiff_lift_tangent_section
     (s : ∀ x : M, TangentSpace I x)
     (hs : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x (s x))) :
@@ -130,7 +132,7 @@ def liftTangentSubbundle
   fiber x := S.fiber (proj x)
   rank := S.rank
   exists_isSubbundleFrameOn x := by
-    obtain ⟨U, s, hU, hx, hs⟩ := S.exists_frame (proj x)
+    obtain ⟨U, s, hU, hx, hs⟩ := S.exists_isSubbundleFrameOn (proj x)
     refine ⟨proj ⁻¹' U, fun i y => s i (proj y),
       hU.preimage (proj_contMDiff (I := I) (M := M)).continuous, hx, ?_⟩
     refine ⟨?_, ?_, ?_⟩
@@ -222,13 +224,13 @@ theorem leviCivita_lift_tangent_section
     (s : ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _))
     (x : UniversalCover M) (v : TangentSpace I x) :
-    (LeviCivita (I := I) (liftedMetric (I := I) g))
+    (leviCivitaConnection (I := I) (liftedMetric (I := I) g))
         (liftTangentSection (I := I) (M := M) s) x v =
-      (LeviCivita (I := I) g) s (proj x) v := by
+      (leviCivitaConnection (I := I) g) s (proj x) v := by
   let vBase : TangentSpace I (proj x) := v
-  change (LeviCivita (I := I) (liftedMetric (I := I) g))
+  change (leviCivitaConnection (I := I) (liftedMetric (I := I) g))
       (liftTangentSection (I := I) (M := M) s) x v =
-    (LeviCivita (I := I) g) s (proj x) vBase
+    (leviCivitaConnection (I := I) g) s (proj x) vBase
   have hgoodLift : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) x
   have hgoodBase : proj x ∈ chartLeviCivitaGoodSet (I := I) (proj x) :=
@@ -236,8 +238,10 @@ theorem leviCivita_lift_tangent_section
   have hsLiftMD :=
     (liftTangentSection (I := I) (M := M) s).mdifferentiableAt (x := x)
   have hsMD := s.mdifferentiableAt (x := proj x)
-  rw [LeviCivita_chart_apply (I := I) (liftedMetric (I := I) g) x hgoodLift hsLiftMD v,
-    LeviCivita_chart_apply (I := I) g (proj x) hgoodBase hsMD vBase]
+  have hLift := leviCivitaConnection_chart_apply (I := I)
+    (liftedMetric (I := I) g) x hgoodLift hsLiftMD v
+  have hBase := leviCivitaConnection_chart_apply (I := I) g (proj x) hgoodBase hsMD vBase
+  rw [hLift, hBase]
   rw [chartLeviCivita_apply (I := I) (liftedMetric (I := I) g) x
       (liftTangentSection (I := I) (M := M) s) hgoodLift v,
     chartLeviCivita_apply (I := I) g (proj x) s hgoodBase vBase]
@@ -314,7 +318,7 @@ private theorem exists_local_parallel_unit_section_liftTangentSubbundle
       (∀ y ∈ U,
         (liftedMetric (I := I) g).inner y (s y) (s y) = 1) ∧
       (∀ y ∈ U, ∀ v : TangentSpace I y,
-        (LeviCivita (I := I) (liftedMetric (I := I) g)) s y v = 0) := by
+        (leviCivitaConnection (I := I) (liftedMetric (I := I) g)) s y v = 0) := by
   obtain ⟨U, s, hU, hx, hs_mem, hs_unit, hs_parallel⟩ :=
     DifferentialGeometry.Geometry.Connection.ContMDiffVectorSubbundle.exists_local_parallel_unit_section_of_rank_eq_one
       g S hSrank hS (proj x)
@@ -338,7 +342,7 @@ private theorem liftTangentSubbundle_isCovariantlyInvariant_of_rank_eq_one
     (hSrank : S.rank = 1)
     (hS : DifferentialGeometry.Geometry.Connection.IsParallelSubmoduleFamily g S.fiber) :
     DifferentialGeometry.Geometry.Connection.IsCovariantlyInvariantSubmoduleFamily
-      (LeviCivita (I := I) (liftedMetric (I := I) g))
+      (leviCivitaConnection (I := I) (liftedMetric (I := I) g))
       (liftTangentSubbundle (I := I) (M := M) S).fiber := by
   intro sigma U hU hsigma x hx v
   let S' := liftTangentSubbundle (I := I) (M := M) S
@@ -379,10 +383,10 @@ private theorem liftTangentSubbundle_isCovariantlyInvariant_of_rank_eq_one
     rw [hfa]
     exact ha.symm
   have hcov :=
-    (LeviCivita (I := I) g').isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    (leviCivitaConnection (I := I) g').isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       sigma.mdifferentiableAt hfe (Filter.univ_mem : Set.univ ∈ 𝓝 x) heq
   have hleibniz :=
-    (LeviCivita (I := I) g').isCovariantDerivativeOnUniv.leibniz
+    (leviCivitaConnection (I := I) g').isCovariantDerivativeOnUniv.leibniz
       (e.contMDiff.mdifferentiableAt (by simp))
       (hf.mdifferentiableAt (by simp))
   have hcovv := congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x => L v)
@@ -400,11 +404,11 @@ private theorem liftTangentSubbundle_isCovariantlyInvariant_of_rank_eq_one
   have hspan : S'.fiber x = ℝ ∙ e x :=
     eq_span_singleton_of_mem_of_finrank_eq_one
       hfin (he_mem x hxW) he_ne
-  have he_parallel' : (LeviCivita (I := I) g') e x v = 0 :=
+  have he_parallel' : (leviCivitaConnection (I := I) g') e x v = 0 :=
     he_parallel x hxW v
-  change (LeviCivita (I := I) g') sigma x v ∈ S'.fiber x
+  change (leviCivitaConnection (I := I) g') sigma x v ∈ S'.fiber x
   rw [hcovv]
-  change (LeviCivita (I := I) g') (f • fun z => e z) x v ∈ S'.fiber x
+  change (leviCivitaConnection (I := I) g') (f • fun z => e z) x v ∈ S'.fiber x
   rw [hleibnizv]
   simp only [add_apply, smul_apply,
     he_parallel', smul_zero, zero_add]
@@ -429,4 +433,4 @@ theorem liftTangentSubbundle_isParallel_of_rank_eq_one
   · exact liftTangentSubbundle_isCovariantlyInvariant_of_rank_eq_one
       (I := I) (M := M) g S hSrank hS
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

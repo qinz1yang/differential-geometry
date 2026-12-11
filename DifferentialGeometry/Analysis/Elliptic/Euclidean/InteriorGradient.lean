@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
+
+public section
 
 open Filter Set InnerProductSpace
 open scoped Topology
@@ -12,7 +15,7 @@ namespace DifferentialGeometry.Analysis
 
 open Parabolic.Euclidean
 
-private theorem norm_lapEval_le
+theorem norm_lapEval_le_finrank_mul_norm
     {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : V →L[ℝ] V →L[ℝ] F) :
@@ -22,7 +25,7 @@ private theorem norm_lapEval_le
   rw [map_zero, dist_zero_right, hd] at h
   exact h
 
-private theorem norm_laplacian_ballCutoff_le
+theorem norm_laplacian_ballCutoff_le
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] {c : V} {r R : ℝ} (hr : 0 ≤ r) (hrR : r < R) (x : V) :
     ‖Laplacian.laplacian (ballCutoff c r R) x‖ ≤
@@ -34,12 +37,12 @@ private theorem norm_laplacian_ballCutoff_le
       fderiv_ballCutoff, fderiv_ballCutoffFDeriv, lapEval_apply]
   have hl : ‖lapEval (ballCutoffFDeriv2 c r R x)‖ ≤
       Module.finrank ℝ V * ‖ballCutoffFDeriv2 c r R x‖ :=
-    norm_lapEval_le (ballCutoffFDeriv2 c r R x)
+    norm_lapEval_le_finrank_mul_norm (ballCutoffFDeriv2 c r R x)
   rw [he]
   exact hl.trans (mul_le_mul_of_nonneg_left (norm_ballCutoffFDeriv2_le hr hrR x)
     (Nat.cast_nonneg _))
 
-private theorem exists_weighted_max_ball
+theorem exists_weighted_max_ball
     {X : Type*} [PseudoMetricSpace X] [ProperSpace X]
     {u : X → ℝ} {c : X} {R : ℝ} (hR : 0 < R)
     (hu : ContinuousOn u (Metric.closedBall c R)) (hc : 0 < u c) :
@@ -107,13 +110,13 @@ private theorem gradient_normalization
   ring
 
 private theorem ballCutoffFDerivBound_eighth {ρ : ℝ} (hρ : ρ ≠ 0) :
-    ballCutoffFDerivBound (ρ / 8) (ρ / 4) = 32 * CutoffProfile.derivBound / (3 * ρ) := by
+    ballCutoffFDerivBound (ρ / 8) (ρ / 4) = 32 * Calculus.Cutoff.Profile.derivBound / (3 * ρ) := by
   unfold ballCutoffFDerivBound
   field_simp
   ring
 
 private theorem ballCutoffFDeriv2Bound_eighth {ρ : ℝ} (hρ : ρ ≠ 0) :
-    ballCutoffFDeriv2Bound (ρ / 8) (ρ / 4) = 1408 * CutoffProfile.derivBound / (9 * ρ ^ 2) := by
+    ballCutoffFDeriv2Bound (ρ / 8) (ρ / 4) = 1408 * Calculus.Cutoff.Profile.derivBound / (9 * ρ ^ 2) := by
   unfold ballCutoffFDeriv2Bound
   field_simp
   ring
@@ -197,7 +200,6 @@ private theorem norm_fderiv_center_le_of_laplacian_bound
   rw [← heq.fderiv_eq]
   exact norm_fderiv_le_of_laplacian_bound hg hgcs ht hgnorm hgB c
 
-
 omit [MeasurableSpace V] [BorelSpace V] in
 theorem exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound :
     ∃ ε > (0 : ℝ), ∃ C > (0 : ℝ),
@@ -209,12 +211,12 @@ theorem exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound :
   let : MeasurableSpace V := borel V
   let : BorelSpace V := ⟨rfl⟩
   let a : ℝ := heatC1 V + 1
-  let k : ℝ := CutoffProfile.derivBound + 1
+  let k : ℝ := Calculus.Cutoff.Profile.derivBound + 1
   let n : ℝ := Module.finrank ℝ V
   let A : ℝ := a ^ 2 * k
   let T : ℝ := 65536 * A * (n + 1)
   have hC0 := heatC1_nonneg (V := V)
-  have hk0 := CutoffProfile.derivBound_nonneg
+  have hk0 := Calculus.Cutoff.Profile.derivBound_nonneg
   have ha : 1 ≤ a := by dsimp [a]; linarith
   have hk : 1 ≤ k := by dsimp [k]; linarith
   have ha0 : 0 < a := by linarith
@@ -270,11 +272,11 @@ theorem exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound :
     (fun y hy => hbound y (hsub hy)) hD hB
   rw [Real.sqrt_sq_eq_abs, abs_of_pos hτ] at hg
   have hk1 : ballCutoffFDerivBound ((ρ / 2) / 4) ((ρ / 2) / 2) =
-      32 * CutoffProfile.derivBound / (3 * ρ) := by
+      32 * Calculus.Cutoff.Profile.derivBound / (3 * ρ) := by
     simpa only [div_div, show (2 * 4 : ℝ) = 8 by norm_num,
       show (2 * 2 : ℝ) = 4 by norm_num] using ballCutoffFDerivBound_eighth hρ.ne'
   have hk2 : ballCutoffFDeriv2Bound ((ρ / 2) / 4) ((ρ / 2) / 2) =
-      1408 * CutoffProfile.derivBound / (9 * ρ ^ 2) := by
+      1408 * Calculus.Cutoff.Profile.derivBound / (9 * ρ ^ 2) := by
     simpa only [div_div, show (2 * 4 : ℝ) = 8 by norm_num,
       show (2 * 2 : ℝ) = 4 by norm_num] using ballCutoffFDeriv2Bound_eighth hρ.ne'
   rw [hk1, hk2] at hg
@@ -282,18 +284,18 @@ theorem exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound :
   have hx : 0 < x := by dsimp [x]; positivity
   have hxT : 65536 * A * (n + 1) ≤ x := (le_div_iff₀ hδ).2 hmax'
   have hg' : 1 ≤ heatC1 V / (8 * a) + 64 * a * heatC1 V * β * δ +
-      (2048 / 3) * a * heatC1 V * CutoffProfile.derivBound / x +
-      (22528 / 9) * a * heatC1 V * n * CutoffProfile.derivBound / x ^ 2 := by
+      (2048 / 3) * a * heatC1 V * Calculus.Cutoff.Profile.derivBound / x +
+      (22528 / 9) * a * heatC1 V * n * Calculus.Cutoff.Profile.derivBound / x ^ 2 := by
     have hh : 1 ≤ (τ⁻¹ * heatC1 V * δ +
-        2 * (4 * β * L ^ 2 + 2 * (32 * CutoffProfile.derivBound / (3 * ρ)) * (2 * L) +
-          n * (1408 * CutoffProfile.derivBound / (9 * ρ ^ 2)) * δ) * heatC1 V * τ) / L :=
+        2 * (4 * β * L ^ 2 + 2 * (32 * Calculus.Cutoff.Profile.derivBound / (3 * ρ)) * (2 * L) +
+          n * (1408 * Calculus.Cutoff.Profile.derivBound / (9 * ρ ^ 2)) * δ) * heatC1 V * τ) / L :=
       (le_div_iff₀ hL0).2 (by simpa only [one_mul] using hg)
     exact hh.trans_eq (gradient_normalization ha0.ne' hδ.ne' hL0.ne' hρ.ne'
-      (heatC1 V) β CutoffProfile.derivBound n)
+      (heatC1 V) β Calculus.Cutoff.Profile.derivBound n)
   have hCa : heatC1 V ≤ a := by dsimp [a]; linarith
-  have hka : CutoffProfile.derivBound ≤ k := by dsimp [k]; linarith
+  have hka : Calculus.Cutoff.Profile.derivBound ≤ k := by dsimp [k]; linarith
   have hac : a * heatC1 V ≤ a ^ 2 := by nlinarith
-  have hak : a * heatC1 V * CutoffProfile.derivBound ≤ A :=
+  have hak : a * heatC1 V * Calculus.Cutoff.Profile.derivBound ≤ A :=
     mul_le_mul hac hka hk0 (sq_nonneg a)
   have hlead : heatC1 V / (8 * a) ≤ 1 / 8 := by
     rw [div_le_iff₀ (by positivity : 0 < 8 * a)]
@@ -301,11 +303,11 @@ theorem exists_pos_norm_fderiv_le_of_quadratic_laplacian_bound :
   have hquad : 64 * a * heatC1 V * β * δ ≤ 64 * a ^ 2 * β * δ := by
     have hh := mul_le_mul_of_nonneg_right hac (mul_nonneg hβ hδ.le)
     nlinarith only [hh]
-  have hcross : (2048 / 3) * a * heatC1 V * CutoffProfile.derivBound / x ≤
+  have hcross : (2048 / 3) * a * heatC1 V * Calculus.Cutoff.Profile.derivBound / x ≤
       1024 * A / x := by
     apply div_le_div_of_nonneg_right _ hx.le
     nlinarith only [hak, hA]
-  have hlast : (22528 / 9) * a * heatC1 V * n * CutoffProfile.derivBound / x ^ 2 ≤
+  have hlast : (22528 / 9) * a * heatC1 V * n * Calculus.Cutoff.Profile.derivBound / x ^ 2 ≤
       2560 * A * n / x ^ 2 := by
     apply div_le_div_of_nonneg_right _ (sq_nonneg x)
     have hh := mul_le_mul_of_nonneg_right hak hn

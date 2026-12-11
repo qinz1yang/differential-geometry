@@ -1,4 +1,8 @@
-import Mathlib.Topology.Homotopy.Lifting
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+
+public section
 
 namespace DifferentialGeometry.Topology.Covering
 

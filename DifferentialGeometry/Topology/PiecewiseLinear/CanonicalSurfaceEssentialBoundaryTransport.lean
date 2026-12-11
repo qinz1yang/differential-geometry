@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingMarkedComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceCircleMembership
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalComponentSeamDisks
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalComponentSeamDisks
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingMarkedComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceCircleMembership
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace
+
+public section
 
 open Set
 
@@ -66,7 +71,7 @@ variable [DecidableEq E3] {φ : E3 → E3} {Pt : ℤ → E3}
 
 theorem IsCanonicalNullSplit.exists_component_containing_essential_seams
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) {X Y : ℤ → Geometry.SimplicialComplex ℝ E3} {i : ℤ}
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) {X Y : ℤ → Geometry.SimplicialComplex ℝ E3} {i : ℤ}
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (hY : IsCanonicalSurface Y (fun j => φ '' S j) T'' I P' a b)
     (hstep : IsCanonicalNullSplit (fun j => φ '' S j) T'' i X Y)
@@ -125,7 +130,7 @@ theorem IsCanonicalNullSplit.exists_component_containing_essential_seams
 
 theorem IsCanonicalTower.exists_component_containing_essential_seams_of_null_splits
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) {X Y : ℤ → Geometry.SimplicialComplex ℝ E3} (window : Finset ℤ)
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) {X Y : ℤ → Geometry.SimplicialComplex ℝ E3} (window : Finset ℤ)
     (hpath : Relation.ReflTransGen (fun U V =>
       IsCanonicalSurface U (fun j => φ '' S j) T'' I P' a b ∧
       IsCanonicalSurface V (fun j => φ '' S j) T'' I P' a b ∧

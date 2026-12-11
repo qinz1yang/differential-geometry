@@ -1,7 +1,19 @@
-import DifferentialGeometry.Topology.Morse.HalfSpaceModel
-import DifferentialGeometry.Topology.Morse.SublevelInclusion
-import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Morse.HalfSpaceModel
+public import DifferentialGeometry.Topology.Morse.RegularSublevelBoundary
+public import DifferentialGeometry.Topology.Morse.SublevelInclusion
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 
@@ -85,7 +97,7 @@ end DifferentialGeometry.Topology.Morse
 
 namespace DifferentialGeometry.Topology.Morse
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 noncomputable section
 
@@ -124,7 +136,7 @@ def manifoldSublevelEuclideanBoundaryHomeomorph (f : M → ℝ) (a : ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg
-    Integral.DivergenceTheorem.WithBoundary.BoundaryManifold
+    DifferentialGeometry.Geometry.Boundary.Manifold.BoundaryManifold
       (modelWithCornersEuclideanHalfSpace (m + 1)) (SublevelSpace f a) ≃ₜ LevelSetSpace f a := by
   letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg
   exact

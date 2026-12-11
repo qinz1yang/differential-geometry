@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Order.WellFounded
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Order.WellFounded
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+public section
+
 namespace Convexity.StdSimplex
 
 variable {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S]

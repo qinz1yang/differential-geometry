@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocalDegree.BoundaryHomotopy
-import DifferentialGeometry.Topology.LocalDegree.Product.Negative
-import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+public import DifferentialGeometry.Topology.LocalDegree.Product.Negative
+
+public section
 
 open Set Metric
 open scoped unitInterval
@@ -105,7 +108,7 @@ theorem euclideanLocalDegree_eq_of_preserves_normal_sides
       rfl)
     (fun y hy hyp => ⟨hpos y hy hyp, by rw [hheight]; exact hyp⟩)
     (fun y hy hyn => ⟨hneg y hy hyn, by rw [hheight]; exact hyn⟩)
-  exact h.trans (euclideanLocalDegree_product_zero ⟨R, hf⟩)
+  exact h.trans (euclideanLocalDegree_product_zero_aux ⟨R, hf⟩)
 
 theorem euclideanLocalDegree_eq_neg_of_reverses_normal_sides
     {f : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}

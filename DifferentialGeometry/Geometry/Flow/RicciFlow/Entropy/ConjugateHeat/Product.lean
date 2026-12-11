@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
-import DifferentialGeometry.Geometry.Operator.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+open DifferentialGeometry.Geometry.Operator.Family
+
+public section
 
 set_option autoImplicit false
 
@@ -8,9 +14,8 @@ noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -37,7 +42,7 @@ theorem potential_grad_at
   exact gradientFun_comp g hphi.differentiableAt hu |>.trans (by rw [hphi.deriv])
 
 theorem conjugate_heat_mul_eq_potential_drift
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (R A u : ℝ → M → ℝ) (n : ℕ) {t : ℝ} (ht : 0 < t) (x : M)
     (hA : DifferentiableAt ℝ (fun s => A s x) t)
     (hu : HasDerivAt (fun s => u s x)
@@ -72,4 +77,4 @@ theorem conjugate_heat_mul_eq_potential_drift
   field_simp [hpos.ne']
   ring
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

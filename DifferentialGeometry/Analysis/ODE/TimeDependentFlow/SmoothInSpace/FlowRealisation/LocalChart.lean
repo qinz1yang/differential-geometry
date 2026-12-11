@@ -1,20 +1,20 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.FlowRealisation.Factor
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
+module
 
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.FlowRealisation.Factor
+public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle Filter
-open scoped Manifold Topology ContDiff NNReal
+open scoped Manifold _root_.Topology ContDiff NNReal
 
 open DifferentialGeometry.Analysis.ODE.Flow
 
@@ -26,10 +26,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
-private def precompMap (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (t : ℝ) (α : M) (z : E) : E :=
+def precompMap (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (t : ℝ) (α : M) (z : E) : E :=
   extChartAt I α ((Φ_fam t : M → M) ((extChartAt I α).symm z))
 
-private def Φ_euclLocal (ΦE : E × ℝ → E) (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (t : ℝ) (α : M)
+def precompEuclideanFlow (ΦE : E × ℝ → E) (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (t : ℝ) (α : M)
     (z : E) (s : ℝ) : E :=
   ΦE (precompMap (I := I) Φ_fam t α z, s)
 
@@ -56,12 +56,12 @@ theorem hagree_of_cocycle_realisation
     (hsrc_nhds : ∀ᶠ y : M in 𝓝 x, y ∈ (extChartAt I α).source) :
     ∀ᶠ s : ℝ in 𝓝 t,
       (fun y => extChartAt I α ((Φ_fam s : M → M) y))
-        =ᶠ[𝓝 x] (fun y => Φ_euclLocal (I := I) ΦE Φ_fam t α (extChartAt I α y) s) := by
+        =ᶠ[𝓝 x] (fun y => precompEuclideanFlow (I := I) ΦE Φ_fam t α (extChartAt I α y) s) := by
   filter_upwards [hrealΨ] with s hs
   filter_upwards [hs, hsrc_nhds] with y hy hysrc
   obtain ⟨hpt, htgt⟩ := hy
   rw [hpt, (extChartAt I α).right_inv htgt]
-  unfold Φ_euclLocal
+  unfold precompEuclideanFlow
   rw [precompMap_chartPoint (I := I) Φ_fam t α y hysrc]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -71,10 +71,10 @@ theorem spatial_fderiv_precomp_factor
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (α : M) (t s : ℝ) (ΦE : E × ℝ → E) (z₀ : E)
     (hΦE_diff : DifferentiableAt ℝ (fun w => ΦE (w, s)) (precompMap (I := I) Φ_fam t α z₀))
     (hprecomp_diff : DifferentiableAt ℝ (precompMap (I := I) Φ_fam t α) z₀) :
-    fderiv ℝ (fun z => Φ_euclLocal (I := I) ΦE Φ_fam t α z s) z₀
+    fderiv ℝ (fun z => precompEuclideanFlow (I := I) ΦE Φ_fam t α z s) z₀
       = (fderiv ℝ (fun w => ΦE (w, s)) (precompMap (I := I) Φ_fam t α z₀)).comp
           (fderiv ℝ (precompMap (I := I) Φ_fam t α) z₀) := by
-  have hcomp : (fun z => Φ_euclLocal (I := I) ΦE Φ_fam t α z s)
+  have hcomp : (fun z => precompEuclideanFlow (I := I) ΦE Φ_fam t α z s)
       = (fun w => ΦE (w, s)) ∘ (precompMap (I := I) Φ_fam t α) := rfl
   rw [hcomp, fderiv_comp z₀ hΦE_diff hprecomp_diff]
 
@@ -97,7 +97,7 @@ theorem chartPrecomp_spatialFderiv_hasDerivAt
         (precompMap (I := I) Φ_fam t α (extChartAt I α x))) :
     HasDerivAt
       (fun s : ℝ => fderiv ℝ
-        (fun z => Φ_euclLocal (I := I) ΦE Φ_fam t α z s) (extChartAt I α x))
+        (fun z => precompEuclideanFlow (I := I) ΦE Φ_fam t α z s) (extChartAt I α x))
       (((fderiv ℝ (f t) (ΦE (precompMap (I := I) Φ_fam t α (extChartAt I α x), t))).comp
           (fderiv ℝ (fun w => ΦE (w, t))
             (precompMap (I := I) Φ_fam t α (extChartAt I α x)))).comp
@@ -116,7 +116,7 @@ theorem chartPrecomp_spatialFderiv_hasDerivAt
       hPicard.clm_comp (hasDerivAt_const t
         (fderiv ℝ (precompMap (I := I) Φ_fam t α) z₀))
   have hev : (fun s : ℝ => fderiv ℝ
-        (fun z => Φ_euclLocal (I := I) ΦE Φ_fam t α z s) z₀)
+        (fun z => precompEuclideanFlow (I := I) ΦE Φ_fam t α z s) z₀)
       =ᶠ[𝓝 t] (fun s : ℝ => (fderiv ℝ (fun w => ΦE (w, s)) w₀).comp
         (fderiv ℝ (precompMap (I := I) Φ_fam t α) z₀)) := by
     filter_upwards [hΦsmooth_time] with s hsd
@@ -199,7 +199,7 @@ theorem rawVariationalIdentityFlat_of_localGeometricFlow
   set z₀ : E := extChartAt I α x with hz₀
   set w₀ : E := precompMap (I := I) Φ_fam t α z₀ with hw₀
   have hx_source' : x ∈ (extChartAt I α).source := by rwa [extChartAt_source]
-  set Φ_eucl : E → ℝ → E := Φ_euclLocal (I := I) ΦE Φ_fam t α with hΦeucl
+  set Φ_eucl : E → ℝ → E := precompEuclideanFlow (I := I) ΦE Φ_fam t α with hΦeucl
   have hΦtx_source : (Φ_fam t : M → M) x ∈ (chartAt H α).source := by
     rw [show (Φ_fam t : M → M) x = α from rfl]
     exact mem_chart_source H α
@@ -239,7 +239,7 @@ theorem rawVariationalIdentityFlat_of_localGeometricFlow
       filter_upwards [hagree] with s hs
       exact hs.self_of_nhds
     filter_upwards [hself] with s hs
-    simpa [hΦeucl, Φ_euclLocal, hz₀, hw₀] using hs
+    simpa [hΦeucl, precompEuclideanFlow, hz₀, hw₀] using hs
   have hc : HasDerivAt
       (fun s : ℝ => extChartAt I α ((Φ_fam s : M → M) x)) velocityChart t := by
     refine hc_eucl.congr_of_eventuallyEq ?_
@@ -406,3 +406,97 @@ theorem rawVariationalIdentityFlat_of_jointSmoothField
 end RealisationProducer
 
 end DifferentialGeometry.Analysis.ODE
+
+
+section
+
+
+open DifferentialGeometry.Geometry.Connection
+namespace DifferentialGeometry.Analysis.ODE
+
+open Bundle
+open scoped _root_.Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators
+
+
+variable
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+      [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+      [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
+      [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+theorem flatVariationalIdentity_eq_rawFderiv_add_movingTrivCorrection
+    (X : Cₛ^∞⟮I; E, (TangentSpace I)⟯)
+    (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (t : ℝ) (x : M) (v : TangentSpace I x)
+    (T' P' : E →L[ℝ] E)
+    (hflat : RawVariationalIdentityFlat (I := I) Φ_fam t x v T' P')
+    (hodejet : HasDerivAt (fun s : ℝ => (mfderiv I I (Φ_fam s : M → M) x v : E))
+      (fderiv ℝ (fun z => -(chartTrivRepr (I := I) (Φ_fam t x)
+          (X : ∀ y : M, TangentSpace I y) z))
+        (extChartAt I (Φ_fam t x) (Φ_fam t x))
+        (mfderiv I I (Φ_fam t : M → M) x v)) t)
+    (hRdiff : DifferentiableAt ℝ
+      (chartRawRepr (I := I) (Φ_fam t x) (X : ∀ y : M, TangentSpace I y))
+      (extChartAt I (Φ_fam t x) (Φ_fam t x)))
+    (hCdiff : DifferentiableAt ℝ
+      (fun z => chartMovingTriv (I := I) (Φ_fam t x) z)
+      (extChartAt I (Φ_fam t x) (Φ_fam t x))) :
+    T' (mfderiv I I (Φ_fam t : M → M) x v) + P' v
+      = -(fderiv ℝ (chartRawRepr (I := I) (Φ_fam t x)
+              (X : ∀ y : M, TangentSpace I y))
+            (extChartAt I (Φ_fam t x) (Φ_fam t x))
+            (mfderiv I I (Φ_fam t : M → M) x v)
+          + movingTrivCorrection (I := I) (Φ_fam t x)
+              (X : ∀ y : M, TangentSpace I y)
+              (mfderiv I I (Φ_fam t : M → M) x v)) := by
+  have hflat' : HasDerivAt (fun s : ℝ => (mfderiv I I (Φ_fam s : M → M) x v : E))
+      (T' (mfderiv I I (Φ_fam t : M → M) x v) + P' v) t := hflat
+  have hval := hflat'.unique hodejet
+  rw [hval]
+  exact flatLinearization_eq_rawFderiv_add_movingTriv (I := I) (Φ_fam t x)
+    (X : ∀ y : M, TangentSpace I y) (mfderiv I I (Φ_fam t : M → M) x v) hRdiff hCdiff
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem flat_raw_variational_identity
+    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
+    (X : ℝ → ∀ x : M, TangentSpace I x)
+    (hX : ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)))
+    (hXauto : AutonomizedFieldJointC1 (I := I) X)
+    (hΦfam_ode : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M,
+      ∃ T₀ : ℝ, 0 < T₀ ∧ ∃ W : Set M, IsOpen W ∧ x ∈ W ∧
+        ∀ y ∈ W, ∀ s ∈ Set.Ioo (t - T₀) (t + T₀),
+          HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) y)
+            (Set.Ioo (t - T₀) (t + T₀)) s
+            ((1 : ℝ →L[ℝ] ℝ).smulRight (X s ((Φ_fam s : M → M) y))))
+    (horbit_cont : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M,
+      ContinuousAt (fun y : M => (Φ_fam t : M → M) y) x ∧
+      ContinuousAt (fun s : ℝ => (Φ_fam s : M → M) x) t)
+    (hx_source : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, x ∈ (chartAt H (Φ_fam t x)).source)
+    (hGfd : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M,
+      ∃ G' : E →L[ℝ] (E →L[ℝ] E),
+        HasFDerivAt (fun z => chartMovingTriv (I := I) (Φ_fam t x) z) G'
+          (extChartAt I (Φ_fam t x) ((Φ_fam t : M → M) x))) :
+    ∃ T' P' : ℝ → ∀ x : M, TangentSpace I x → (E →L[ℝ] E),
+      ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
+        RawVariationalIdentityFlat (I := I) Φ_fam t x v (T' t x v) (P' t x v) := by
+  classical
+  have hpoint : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
+      ∃ Tv Pv : E →L[ℝ] E, RawVariationalIdentityFlat (I := I) Φ_fam t x v Tv Pv := by
+    intro t ht x v
+    obtain ⟨T₀, hT₀, W, hW, hxW, hode⟩ := hΦfam_ode t ht x
+    obtain ⟨G', hG'⟩ := hGfd t ht x
+    obtain ⟨ΦE, velocityChart, Pv, _hvel, hident⟩ :=
+      rawVariationalIdentityFlat_of_jointSmoothField (I := I) X hX hXauto Φ_fam t x v
+        (hx_source t ht x) hT₀ hW hxW hode (horbit_cont t ht x).1 (horbit_cont t ht x).2 hG'
+    exact ⟨_, _, hident⟩
+  choose! Tv Pv hTv using hpoint
+  exact ⟨Tv, Pv, fun t ht x v => hTv t ht x v⟩
+
+end DifferentialGeometry.Analysis.ODE
+
+end

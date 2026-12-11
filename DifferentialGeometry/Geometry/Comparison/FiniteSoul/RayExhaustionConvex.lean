@@ -1,24 +1,98 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BusemannConvexity
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+module
 
-/-!
-# The convex exhaustion of a complete finite metric with `sec ≥ 0` (S-BUS, finite part)
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
+public import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-For a complete metric `g` of class `C^{r+1}` (`2 ≤ r`) with `sec ≥ 0` whose length distance is the
-ambient distance (`hnorm`):
+public section
 
-* `convexOn_busemann_geodesicFlow`: every Busemann function is convex along every geodesic (any
-  speed; CM-CHAIN's squared-distance convexity and the metric kernel);
-* `convexOn_rayExhaustion_geodesicFlow`: so is `f = rayExhaustion o` (the unit-speed hypothesis of
-  the frozen interface is dropped; the verbatim form is an `example`);
-* `isTotallyConvexFinite_rayExhaustion_sublevel`, `isCompact_rayExhaustion_sublevel` and the frozen
-  `isCompact_isTotallyConvexFinite_rayExhaustion_sublevel`: the sublevels `C_t = {f ≤ t}` are compact
-  and totally convex. Compactness: escaping points of `C_t` give unit segments from `o`; a limit of
-  their initial vectors spans a ray inside `C_t` along which `f` grows without bound.
--/
+section BusemannConvexity
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter
+open scoped Topology NNReal
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+open DifferentialGeometry.Geometry.Comparison.Soul
+
+variable {X : Type*} [MetricSpace X]
+
+theorem convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq {c : ℝ≥0 → X} (hc : Isometry c)
+    {σ : ℝ → X} {a : ℝ} {D : Set ℝ}
+    (hσ : ∀ s : ℝ≥0, ConvexOn ℝ D (fun t => a * t ^ 2 - dist (c s) (σ t) ^ 2)) :
+    ConvexOn ℝ D (fun t => Busemann.Ray.busemann c (σ t)) := by
+  let F : ℝ≥0 → ℝ → ℝ := fun s t =>
+    (1 / 2 * (s : ℝ)⁻¹) * (a * t ^ 2 - dist (c s) (σ t) ^ 2 + (s : ℝ) ^ 2)
+  have hF (s : ℝ≥0) : ConvexOn ℝ D (F s) :=
+    ((hσ s).add_const ((s : ℝ) ^ 2)).smul (by positivity)
+  have hlim (t : ℝ) : Tendsto (fun s => F s t) atTop (𝓝 (Busemann.Ray.busemann c (σ t))) := by
+    have hB := Busemann.Ray.tendsto_busemannApprox hc (σ t)
+    have hinv : Tendsto (fun s : ℝ≥0 => (s : ℝ)⁻¹) atTop (𝓝 0) :=
+      tendsto_inv_atTop_zero.comp (NNReal.tendsto_coe_atTop.2 tendsto_id)
+    have hcorr := ((tendsto_const_nhds :
+      Tendsto (fun _ : ℝ≥0 => a * t ^ 2) atTop (𝓝 (a * t ^ 2))).sub (hB.pow 2)).mul
+      ((tendsto_const_nhds : Tendsto (fun _ : ℝ≥0 => (1 / 2 : ℝ)) atTop (𝓝 (1 / 2))).mul hinv)
+    have h := hB.add hcorr
+    simp only [mul_zero, add_zero] at h
+    apply h.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℝ≥0)] with s hs
+    have hs' : (s : ℝ) ≠ 0 := ne_of_gt hs
+    dsimp only [F, Busemann.Ray.busemannApprox]
+    rw [dist_comm (c s) (σ t)]
+    field_simp
+    ring
+  refine ⟨(hσ 0).1, ?_⟩
+  intro x hx y hy p q hp hq hpq
+  exact le_of_tendsto_of_tendsto (hlim (p • x + q • y))
+    (((hlim x).const_mul p).add ((hlim y).const_mul q))
+    (Eventually.of_forall fun s => (hF s).2 hx hy hp hq hpq)
+
+theorem convexOn_busemann_comp_of_convexOn_sq_sub_sq
+    {c : ℝ≥0 → X} (hc : Isometry c) {σ : ℝ → X}
+    (hσ : ∀ s : ℝ≥0, ConvexOn ℝ univ (fun t => t ^ 2 - dist (c s) (σ t) ^ 2)) :
+    ConvexOn ℝ univ (fun t => Busemann.Ray.busemann c (σ t)) :=
+  convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq hc (a := 1)
+    (fun s => (hσ s).congr fun t _ => by rw [one_mul])
+
+theorem convexOn_rayExhaustion_comp (o : X) {σ : ℝ → X} {D : Set ℝ} (hD : Convex ℝ D)
+    (h : ∀ c : ℝ≥0 → X, Isometry c → c 0 = o → ConvexOn ℝ D (fun t => Busemann.Ray.busemann c (σ t))) :
+    ConvexOn ℝ D (fun t => rayExhaustion o (σ t)) := by
+  refine ⟨hD, fun x hx y hy a b ha hb hab => ?_⟩
+  have hR : 0 ≤ a • rayExhaustion o (σ x) + b • rayExhaustion o (σ y) :=
+    add_nonneg (smul_nonneg ha (rayExhaustion_nonneg o _))
+      (smul_nonneg hb (rayExhaustion_nonneg o _))
+  refine (rayExhaustion_le_iff hR).2 fun c hc hc0 => ?_
+  exact ((h c hc hc0).2 hx hy ha hb hab).trans
+    (add_le_add (smul_le_smul_of_nonneg_left (busemann_le_rayExhaustion hc hc0 _) ha)
+      (smul_le_smul_of_nonneg_left (busemann_le_rayExhaustion hc hc0 _) hb))
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
+
+end BusemannConvexity
 
 set_option autoImplicit false
 
@@ -27,10 +101,10 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
-open DifferentialGeometry.Geometry.Topology (busemann rayExhaustion busemann_ray
-  busemann_le_rayExhaustion lipschitzWith_rayExhaustion rayExhaustion_self)
+open DifferentialGeometry.Geometry.Comparison.Busemann.Ray (busemann busemann_ray)
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion busemann_le_rayExhaustion lipschitzWith_rayExhaustion rayExhaustion_self)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -39,13 +113,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- Every Busemann function is convex along every geodesic of a complete finite metric with
-`sec ≥ 0` (any speed). -/
 theorem convexOn_busemann_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -54,12 +126,9 @@ theorem convexOn_busemann_geodesicFlow
     {c : ℝ≥0 → M} (hc : Isometry c) (p : TangentBundle I M) :
     ConvexOn ℝ univ (fun t => busemann c (g.geodesicFlow p t).proj) :=
   convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq hc (a := g.inner p.proj p.snd p.snd)
-    fun s => FiniteComparison.convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite g hr hnorm
+    fun s => FiniteMetric.convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite g hr hnorm
       hsec p (c s)
 
-/-- **S-BUS.** The convex exhaustion `f = rayExhaustion o` is convex along every geodesic of a
-complete finite metric with `sec ≥ 0`. Strengthening of the frozen interface: no unit-speed
-hypothesis. -/
 theorem convexOn_rayExhaustion_geodesicFlow
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -70,17 +139,6 @@ theorem convexOn_rayExhaustion_geodesicFlow
   convexOn_rayExhaustion_comp o convex_univ fun _ hc _ =>
     convexOn_busemann_geodesicFlow g hr hnorm hsec hc p
 
-/-- The frozen interface form (unit speed), kept verbatim. -/
-example
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
-    (o : M) (p : TangentBundle I M) (_hp : g.inner p.proj p.snd p.snd = 1) :
-    ConvexOn ℝ univ (fun t => rayExhaustion o (g.geodesicFlow p t).proj) :=
-  convexOn_rayExhaustion_geodesicFlow g hr hnorm hsec o p
-
-/-- The sublevels of the convex exhaustion are totally convex. -/
 theorem isTotallyConvexFinite_rayExhaustion_sublevel
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -92,7 +150,6 @@ theorem isTotallyConvexFinite_rayExhaustion_sublevel
     (fun p ℓ _ => (convexOn_rayExhaustion_geodesicFlow g hr hnorm hsec o p).subset
       (subset_univ _) (convex_Icc 0 ℓ)) t
 
-/-- The sublevels of the convex exhaustion are compact. -/
 theorem isCompact_rayExhaustion_sublevel
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -108,7 +165,6 @@ theorem isCompact_rayExhaustion_sublevel
   have hmem : ∀ (P : TangentBundle I M) (τ : ℝ), (P, τ) ∈ g.geodesicFlowDomain := fun P τ => by
     rw [hD]; exact mem_univ _
   have : ProperSpace M := (Bundle.ContMDiffRiemannianMetric.hopfRinow_finite g hr hnorm).1
-  -- the case `0 ≤ k`
   have key : ∀ k : ℝ, 0 ≤ k → IsCompact {x : M | rayExhaustion o x ≤ k} := by
     intro k hk
     set C := {x : M | rayExhaustion o x ≤ k} with hC
@@ -132,7 +188,6 @@ theorem isCompact_rayExhaustion_sublevel
     have hseg := fun n => Bundle.ContMDiffRiemannianMetric.exists_unit_segment_expMap g hr hnorm
       o (x n)
     choose u hu hiso hend using hseg
-    -- points of the segments lie in `C`
     have hsegC : ∀ n, ∀ s ∈ Icc 0 (dist o (x n)),
         g.expMap (⟨o, s • u n⟩ : TangentBundle I M) ∈ C := by
       intro n s hs
@@ -143,8 +198,7 @@ theorem isCompact_rayExhaustion_sublevel
       refine hconv _ (dist o (x n)) dist_nonneg hoC ?_ s hs
       rw [← hflow, hend n]
       exact hx n
-    -- a limit of the initial vectors
-    have hS := DifferentialGeometry.Geometry.Collapse.isCompact_finite_unitSphere g o
+    have hS := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.isCompact_finite_unitSphere g o
     obtain ⟨u₀, -, φ, hφ, hlim⟩ := hS.tendsto_subseq (x := u) (fun n => hu n)
     have hcontE : Continuous (fun v : E => g.expMap (⟨o, v⟩ : TangentBundle I M)) := by
       have h := (Bundle.ContMDiffRiemannianMetric.contMDiffOn_expMap_fiber g hr1 o).continuousOn
@@ -166,7 +220,6 @@ theorem isCompact_rayExhaustion_sublevel
       linarith
     have hev : ∀ s : ℝ, ∀ᶠ n in atTop, s ≤ dist o (x (φ n)) := fun s =>
       hdiv.eventually (eventually_ge_atTop s)
-    -- the limit curve is an isometric ray in `C`
     have hc₀C : ∀ s, 0 ≤ s → c₀ s ∈ C := fun s hs =>
       (hclosed k).mem_of_tendsto (hpt s) ((hev s).mono fun n hn => hsegC (φ n) s ⟨hs, hn⟩)
     have hc₀iso : ∀ s, 0 ≤ s → ∀ t, 0 ≤ t → dist (c₀ s) (c₀ t) = |s - t| := by
@@ -193,8 +246,6 @@ theorem isCompact_rayExhaustion_sublevel
   · exact (key 0 le_rfl).of_isClosed_subset (hclosed t) fun x hx =>
       (show rayExhaustion o x ≤ t from hx).trans (le_of_not_ge ht)
 
-/-- **S-BUS (frozen interface).** The sublevels of the convex exhaustion are compact and totally
-convex (the sets `C_t` of LFR21). -/
 theorem isCompact_isTotallyConvexFinite_rayExhaustion_sublevel
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -206,4 +257,67 @@ theorem isCompact_isTotallyConvexFinite_rayExhaustion_sublevel
   ⟨isCompact_rayExhaustion_sublevel g hr hnorm hsec o t,
     isTotallyConvexFinite_rayExhaustion_sublevel g hr hnorm hsec o t⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+section ShaveRayExhaustion
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set Filter Metric
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion)
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+theorem shave_rayExhaustion_sublevel_dim_two [ConnectedSpace M] [NoncompactSpace M]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (hdim : Module.finrank ℝ E = 2) (o : M) {t : ℝ}
+    (hne : {x : M | rayExhaustion o x ≤ t}.Nonempty) :
+    (frontier {x : M | rayExhaustion o x ≤ t}).Nonempty ∧
+      IsCompact {x ∈ {x : M | rayExhaustion o x ≤ t} | ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+        infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+          infDist x (frontier {x : M | rayExhaustion o x ≤ t})} ∧
+      {x ∈ {x : M | rayExhaustion o x ≤ t} | ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+        infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+          infDist x (frontier {x : M | rayExhaustion o x ≤ t})}.Nonempty ∧
+      IsTotallyConvexFinite g {x ∈ {x : M | rayExhaustion o x ≤ t} |
+        ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+          infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+            infDist x (frontier {x : M | rayExhaustion o x ≤ t})} ∧
+      {x ∈ {x : M | rayExhaustion o x ≤ t} | ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+        infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+          infDist x (frontier {x : M | rayExhaustion o x ≤ t})} ⊆ {x : M | rayExhaustion o x ≤ t} ∧
+      interior {x ∈ {x : M | rayExhaustion o x ≤ t} | ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+        infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+          infDist x (frontier {x : M | rayExhaustion o x ≤ t})} = ∅ := by
+  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
+  have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
+  have : SigmaCompactSpace M := inferInstance
+  obtain ⟨hCc, hconv⟩ :=
+    isCompact_isTotallyConvexFinite_rayExhaustion_sublevel g (le_trans (by norm_num) hr) hnorm hsec o t
+  have hB := nonempty_frontier_iff.2 ⟨hne, hCc.ne_univ⟩
+  exact ⟨hB, isCompact_isTotallyConvexFinite_argmax_infDist_frontier g hr hnorm hsec hdim hCc hne
+    hconv hB⟩
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+end
+
+end ShaveRayExhaustion

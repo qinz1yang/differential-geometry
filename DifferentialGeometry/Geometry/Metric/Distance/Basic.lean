@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Defs
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+
+public section
 
 noncomputable section
 
@@ -13,12 +19,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-
-noncomputable def riemannianEDistOf
-    (g : SmoothRiemannianMetric I M) (x y : M) : ℝ≥0∞ :=
-  letI : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  Manifold.riemannianEDist I x y
 
 theorem riemannianEDistOf_self
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -37,12 +37,30 @@ theorem edistOf_iInf
   let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
     ⟨g.toRiemannianMetric⟩
   change Manifold.riemannianEDist I x y = _
-  rw [Manifold.riemannianEDist]
+  rw [Manifold.riemannianEDist_def]
   refine iInf_congr fun γ => ?_
   refine iInf_congr fun hγ => ?_
   refine lintegral_congr fun t => ?_
   rw [← ofReal_norm, norm_eq_sqrt_real_inner]
   congr 2
+
+section
+
+variable [FiniteDimensional ℝ E] [T2Space M]
+
+theorem riemannianEDistOf_restrictOpen_self_le (g : SmoothRiemannianMetric I M)
+    {U V : TopologicalSpace.Opens M} (hUV : (U : Set M) ⊆ V) (x : U) :
+    riemannianEDistOf (g.restrictOpen U) x x ≤
+      riemannianEDistOf (g.restrictOpen V) ⟨x.1, hUV x.2⟩ ⟨x.1, hUV x.2⟩ := by
+  rw [riemannianEDistOf_self]
+  exact zero_le
+
+end
+
+theorem riemannianEDistOf_eq_top_of_isEmpty_path (g : SmoothRiemannianMetric I M)
+    {x y : M} (h : IsEmpty (Path x y)) : riemannianEDistOf g x y = ⊤ := by
+  rw [edistOf_iInf]
+  exact le_antisymm le_top (le_iInf fun γ => (h.false γ).elim)
 
 theorem riemannianEDistOf_comm
     (g : SmoothRiemannianMetric I M) (x y : M) :
@@ -65,6 +83,22 @@ theorem riemannianEDistOf_toReal_triangle
   have hreal := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hxy, hyz⟩)
     (riemannianEDistOf_triangle g x y z)
   rwa [ENNReal.toReal_add hxy hyz] at hreal
+
+theorem edist_eq_of_heq {α : Type*} {β : α → Type*} [∀ a, EDist (β a)]
+    {a a' : α} (h : a = a') {x y : β a} {x' y' : β a'}
+    (hx : HEq x x') (hy : HEq y y') : edist x y = edist x' y' := by
+  subst h
+  rw [eq_of_heq hx, eq_of_heq hy]
+
+section RadialShell
+
+variable {X : Type*} [MetricSpace X]
+
+theorem isOpen_radialShell (p : X) (a b : ℝ) : IsOpen {x : X | a < dist x p ∧ dist x p < b} :=
+  (isOpen_lt continuous_const (continuous_id.dist continuous_const)).inter
+    (isOpen_lt (continuous_id.dist continuous_const) continuous_const)
+
+end RadialShell
 
 end DifferentialGeometry
 

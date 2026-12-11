@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.ClosedCollarNormalization
-import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
+module
+
+public import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
+public import DifferentialGeometry.Topology.VectorField.CollarNormalization
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,9 +12,7 @@ open Set Filter Bundle Manifold TopologicalSpace
 open scoped ContDiff Topology
 namespace DifferentialGeometry.VectorField
 
-
 def inwardNormalizationTime (η r : ℝ) : ℝ := -collarNormalizationTime η (-r)
-
 
 theorem inwardNormalizationTime_mem_Icc (η : ℝ) {r : ℝ} (hr : 0 ≤ r) :
     inwardNormalizationTime η r ∈ Icc 0 r := by
@@ -17,15 +20,12 @@ theorem inwardNormalizationTime_mem_Icc (η : ℝ) {r : ℝ} (hr : 0 ≤ r) :
   dsimp [inwardNormalizationTime, collarNormalizationTime]
   constructor <;> nlinarith [mul_nonneg hr h0, mul_nonneg hr (sub_nonneg.mpr h1)]
 
-
 theorem contDiff_inwardNormalizationTime (η : ℝ) : ContDiff ℝ ∞ (inwardNormalizationTime η) :=
   ((contDiff_collarNormalizationTime η).comp contDiff_neg).neg
-
 
 theorem inwardNormalizationTime_eq_zero {η r : ℝ} (hη : 0 < η) (hr : r ≤ η / 3) :
     inwardNormalizationTime η r = 0 := by
   rw [inwardNormalizationTime, collarNormalizationTime_eq_zero hη (by linarith), neg_zero]
-
 
 theorem inwardNormalizationTime_eq_self {η r : ℝ} (hη : 0 < η) (hr : 2 * η / 3 ≤ r) :
     inwardNormalizationTime η r = r := by

@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+
+public section
 
 open Set Topology
 
@@ -49,8 +53,8 @@ theorem exists_mem_nhds_forall_mem_iff_of_forall_subset_or_subset {X : Type*}
 theorem exists_mem_nhds_forall_mem_of_mem {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {P : ι → Set X} (hP : ∀ i ∈ I, IsClosed (P i)) (x : X) :
     ∃ O ∈ 𝓝 x, ∀ y ∈ O, ∀ i ∈ I, y ∈ P i → x ∈ P i := by
-  refine ⟨(⋃ i ∈ {i | i ∈ I ∧ x ∉ P i}, P i)ᶜ, ((hI.subset fun _ hi => hi.1).isClosed_biUnion
-    fun i hi => hP i hi.1).isOpen_compl.mem_nhds ?_, ?_⟩
+  refine ⟨(⋃ i ∈ {i | i ∈ I ∧ x ∉ P i}, P i)ᶜ, ((hI.subset fun _ hi => by exact hi.1).isClosed_biUnion
+    fun i hi => by exact hP i hi.1).isOpen_compl.mem_nhds ?_, ?_⟩
   · intro hx
     obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx
     exact hi.2 hxi

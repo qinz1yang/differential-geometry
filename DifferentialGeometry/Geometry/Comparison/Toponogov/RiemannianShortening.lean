@@ -3,8 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.HingeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,8 +18,6 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Toponogov
 
-open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -32,19 +33,6 @@ def squaredRiemannianPairDefect (g : SmoothRiemannianMetric I M)
     (alpha beta : ℝ → M) (s t : ℝ) : ℝ :=
   s ^ 2 + t ^ 2 -
     riemannianDistance (I := I) g (alpha s) (beta t) ^ 2
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E]
-    [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem riemannianEDistOf_ne_top_of_distance_pos
-    (g : SmoothRiemannianMetric I M) {x y : M}
-    (hpos : 0 < riemannianDistance (I := I) g x y) :
-    riemannianEDistOf (I := I) g x y ≠ (⊤ : ℝ≥0∞) := by
-  intro htop
-  unfold riemannianDistance at hpos
-  rw [htop] at hpos
-  simp at hpos
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
@@ -169,11 +157,11 @@ private theorem riemannianComparisonAngle_antitone_fst_of_convex_defect
       cos_riemannianComparisonAngle_of_radial g hs₂ ht
         (halpha_radial s₂ ⟨hs₂.le, hs₂A⟩) hbeta_t c₂]
     exact hscaled
-  have htheta₁ := comparisonAngle_mem_Icc
+  have htheta₁ := Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s₁))
     (riemannianDistance (I := I) g o (beta t))
     (riemannianDistance (I := I) g (alpha s₁) (beta t))
-  have htheta₂ := comparisonAngle_mem_Icc
+  have htheta₂ := Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s₂))
     (riemannianDistance (I := I) g o (beta t))
     (riemannianDistance (I := I) g (alpha s₂) (beta t))
@@ -235,11 +223,11 @@ private theorem riemannianComparisonAngle_antitone_snd_of_convex_defect
       cos_riemannianComparisonAngle_of_radial g hs ht₂ halpha_s
         (hbeta_radial t₂ ⟨ht₂.le, ht₂B⟩) c₂]
     exact hscaled
-  have htheta₁ := comparisonAngle_mem_Icc
+  have htheta₁ := Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s))
     (riemannianDistance (I := I) g o (beta t₁))
     (riemannianDistance (I := I) g (alpha s) (beta t₁))
-  have htheta₂ := comparisonAngle_mem_Icc
+  have htheta₂ := Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s))
     (riemannianDistance (I := I) g o (beta t₂))
     (riemannianDistance (I := I) g (alpha s) (beta t₂))

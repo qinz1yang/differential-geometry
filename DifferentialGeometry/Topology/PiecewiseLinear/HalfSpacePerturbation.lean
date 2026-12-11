@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
+
+public section
 
 open Set Topology Metric
 
@@ -479,7 +482,7 @@ private theorem exists_lipschitz_displacement_in_affine_cover
       change f (x + a x) - f x = (A i).linear (a x)
       rw [hA i ((hmem i x).mpr hi), hA i hi]
       simpa only [vsub_eq_sub, add_sub_cancel_left] using
-        ((A i).linearMap_vsub (x + a x) x).symm
+        ((A i).linear_apply_vsub (x + a x) x).symm
     · exact ⟨none, hb0 hx⟩
   refine ⟨b, hb, ?_, hbd, hb0, hmem⟩
   apply DifferentialGeometry.Analysis.lipschitzWith_of_continuous_finite_selection

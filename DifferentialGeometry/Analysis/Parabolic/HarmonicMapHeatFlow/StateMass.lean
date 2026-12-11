@@ -1,37 +1,22 @@
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
+public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
+
+@[expose] public section
+
+
+open DifferentialGeometry.RicciFlow
 
 noncomputable section
 
-open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Pullback
+namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Integral.Measure
-
-private noncomputable local instance harmonicMapFlowRealDualNormedAddCommGroup
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private noncomputable local instance harmonicMapFlowRealDualNormedSpace
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private noncomputable local instance harmonicMapFlowRealBilinearNormedAddCommGroup
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private noncomputable local instance harmonicMapFlowRealBilinearNormedSpace
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 theorem bilin_coer_near
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -281,7 +266,7 @@ theorem harmonicMapFlowSpectralMassOperator_continuousOn
     funext u
     rfl
   rw [hfun]
-  exact integral_contOn_compact
+  exact Integration.Measure.Parametric.integral_contOn_compact
     (riemannianVolumeMeasure (I := I) (M := M) h)
     (fun u x => harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S u x)
     (isCompact_closedBall
@@ -348,8 +333,8 @@ theorem harmonicMapFlowSpectralMass_state
   filter_upwards with x
   rw [harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u v x (hmd x),
     harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u w x (hmd x),
-    harmonicMapFlowSpectralMap_apply]
+    DifferentialGeometry.Analysis.Parabolic.harmonicMapFlowSpectralMap_def]
 
-end DifferentialGeometry.PDE.RicciFlow.Pullback
+end DifferentialGeometry.Analysis.Parabolic
 
 end

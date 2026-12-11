@@ -1,21 +1,17 @@
-import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
-import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
-import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
+module
 
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
+public import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
+public import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
+public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
 
-
-
-
-
-
-
-
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry MeasureTheory
-open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -24,15 +20,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
 
-
-
 def spanningDiskCompetitors (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M) :
     Set C(closedDisk, M) :=
   {u | diskTrace u = γ ∧ ∃ L : ℝ≥0, ∀ z w : closedDisk,
     riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem spanningDiskCompetitors_nonempty [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M} {L : ℝ≥0}
     (hγ : ∀ s t, riemannianEDistOf g (γ s) (γ t) ≤ (L : ℝ≥0∞) * edist s t)
@@ -47,7 +41,7 @@ theorem spanningDiskCompetitors_nonempty [Nonempty M] [PreconnectedSpace M]
   let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type _) :=
     ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
   let : EMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
-  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Analysis.edist_ne_top_of_preconnected
+  let : MetricSpace M := EMetricSpace.toMetricSpace DifferentialGeometry.Topology.Connected.edist_ne_top_of_preconnected
   let U : ℂ → M := diskExtension (fun z : closedDisk => v z)
   have hUv : LipschitzWith Cv (fun z : closedDisk => v z) :=
     fun z w => hCv z z.property w w.property
@@ -80,5 +74,14 @@ theorem spanningDiskCompetitor_integrable
     IntegrableOn (riemannianAreaDensity g (diskExtension u)) (Metric.closedBall (0 : ℂ) 1) := by
   obtain ⟨_, L, hL⟩ := hu
   exact integrable_riemannianDiskAreaDensity g hL
+
+omit [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M] in
+theorem mem_spanningDiskCompetitors_iff (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (γ : freeLoop M) (u : C(closedDisk, M)) :
+    u ∈ spanningDiskCompetitors g γ ↔
+      (∀ θ : loopCircle, u (diskBoundary θ) = γ θ) ∧
+        ∃ L : ℝ≥0, ∀ z w : closedDisk,
+          riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w := by
+  rw [spanningDiskCompetitors, Set.mem_ofPred_eq, DifferentialGeometry.Topology.diskTrace_eq_iff]
 
 end DifferentialGeometry.Geometry

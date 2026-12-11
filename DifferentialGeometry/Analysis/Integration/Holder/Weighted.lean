@@ -1,15 +1,18 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+module
 
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+
+public section
 
 noncomputable section
 
 open MeasureTheory Filter
 open scoped ENNReal BigOperators MeasureTheory
 
-namespace DifferentialGeometry.Integral
+namespace DifferentialGeometry.Analysis.Integration.Holder
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
 
@@ -313,6 +316,6 @@ theorem critical_sobolev_interpolation
   rw [← hnorm] at hholder
   exact hholder
 
-end DifferentialGeometry.Integral
+end DifferentialGeometry.Analysis.Integration.Holder
 
 end

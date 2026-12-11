@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+
+public section
 
 
-noncomputable section
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
-
-open Bundle Manifold
-open scoped ContDiff Manifold Topology
+open _root_.Bundle
+open scoped ContDiff Manifold _root_.Topology
 
 universe u uE uH
 
@@ -32,7 +35,7 @@ theorem varField_contMDiff
         (E := (TangentSpace 𝓘(ℝ, ℝ × ℝ) : (ℝ × ℝ) → Type _))
         (0, t) (1, 0) : TangentBundle 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ))) := by
     intro t
-    rw [Bundle.contMDiffAt_totalSpace]
+    rw [Bundle.contMDiffAt_totalSpace_iff]
     have hbase : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) m
         (fun t : ℝ ↦ ((0 : ℝ), t)) :=
       (contDiff_const.prodMk contDiff_id).contMDiff
@@ -68,8 +71,8 @@ theorem varField_contMDiff
   rw [heq]
   exact (hf'.contMDiff_tangentMap hmn).comp hunit
 
-theorem IsSmoothVariation.varField_contMDiff
-    {f : ℝ → ℝ → M} (hf : IsSmoothVariation (I := I) f)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.IsSmoothVariation.varField_contMDiff
+    {f : ℝ → ℝ → M} (hf : Coordinates.IsSmoothVariation (I := I) f)
     {m : ℕ∞ω} (hm : m ≤ 7) :
     ContMDiff 𝓘(ℝ, ℝ) I.tangent m
       (fun t ↦ (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
@@ -80,9 +83,8 @@ theorem IsSmoothVariation.varField_contMDiff
       m + 1 ≤ 7 + 1 := by
         simpa only [add_comm] using (_root_.add_le_add_right hm 1)
       _ = 8 := by norm_num
-  exact DifferentialGeometry.Geometry.Riemannian.Variation.varField_contMDiff
+  exact DifferentialGeometry.Geometry.Comparison.Variation.Field.varField_contMDiff
     (n := 8) f hf hmn
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Field
 
-end

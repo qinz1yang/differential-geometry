@@ -1,16 +1,20 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Topology.Compactness.Paracompact
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Topology.Compactness.Paracompact
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -22,14 +26,14 @@ theorem exists_chartAtlasPOU_thickening_cutoff
     (α : M) :
     ∃ χ : C^∞⟮I, M; ℝ⟯,
       (∀ x : M, 0 ≤ χ x ∧ χ x ≤ 1) ∧
-      (∀ x ∈ tsupport (chartAtlasPOU I M α : M → ℝ), χ x = 1) ∧
+      (∀ x ∈ tsupport (Riemannian.chartAtlasPOU I M α : M → ℝ), χ x = 1) ∧
       tsupport (χ : M → ℝ) ⊆ (chartAt H α).source := by
   classical
-  set s : Set M := tsupport (chartAtlasPOU I M α : M → ℝ) with hs_def
+  set s : Set M := tsupport (Riemannian.chartAtlasPOU I M α : M → ℝ) with hs_def
   set U : Set M := (chartAt H α).source with hU_def
   have hs_closed : IsClosed s := isClosed_tsupport _
   have hU_open : IsOpen U := (chartAt H α).open_source
-  have hs_sub_U : s ⊆ U := chartAtlasPOU_isSubordinate (I := I) (M := M) α
+  have hs_sub_U : s ⊆ U := Riemannian.chartAtlasPOU_isSubordinate (I := I) (M := M) α
   have : LocallyCompactSpace H := I.locallyCompactSpace
   have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H M
   have : ParacompactSpace M :=
@@ -59,6 +63,6 @@ theorem exists_chartAtlasPOU_thickening_cutoff
       simpa [tsupport] using this
     exact htsupp_f.trans hVcl_sub_U
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity

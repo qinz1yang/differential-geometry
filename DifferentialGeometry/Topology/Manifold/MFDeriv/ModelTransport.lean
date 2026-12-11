@@ -1,4 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+
+public section
+
 open Set Function
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Manifold
@@ -8,19 +13,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddC
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-private theorem writtenInExtChartAt_id_transContinuousLinearEquiv_apply
-    (e : E ≃L[𝕜] F) (x : N) (y : F) :
-    writtenInExtChartAt (I.transContinuousLinearEquiv e) I x (id : N → N) y =
-      (extChartAt I x) ((extChartAt I x).symm (e.symm y)) := by
-  simp only [writtenInExtChartAt, Function.comp_apply, id_eq,
-    ModelWithCorners.coe_extChartAt_transContinuousLinearEquiv_symm]
-
 private theorem writtenInExtChartAt_id_transContinuousLinearEquiv_eqOn
     (e : E ≃L[𝕜] F) (x : N) :
     Set.EqOn (writtenInExtChartAt (I.transContinuousLinearEquiv e) I x (id : N → N))
       (fun y : F => e.symm y) (extChartAt (I.transContinuousLinearEquiv e) x).target := by
   intro y hy
-  rw [writtenInExtChartAt_id_transContinuousLinearEquiv_apply]
+  simp only [writtenInExtChartAt, Function.comp_apply, id_eq,
+    ModelWithCorners.coe_extChartAt_transContinuousLinearEquiv_symm]
   have hy' : e.symm y ∈ (extChartAt I x).target := by
     rwa [ModelWithCorners.extChartAt_transContinuousLinearEquiv_target] at hy
   exact (extChartAt I x).right_inv hy'
@@ -50,7 +49,6 @@ theorem mfderiv_id_transContinuousLinearEquiv (e : E ≃L[𝕜] F) (x : N) :
   HasMFDerivAt.mfderiv (f := (id : N → N))
     ⟨continuousAt_id,
       hasFDerivWithinAt_writtenInExtChartAt_id_transContinuousLinearEquiv (I := I) e x⟩
-
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 G H'}
@@ -89,5 +87,15 @@ theorem mfderiv_transContinuousLinearEquiv_naturality
       (mfderiv (I.transContinuousLinearEquiv e) (J.transContinuousLinearEquiv f) g x) at h
   rw [mfderiv_id_transContinuousLinearEquiv, mfderiv_transContinuousLinearEquiv I e hg] at h
   exact h.symm
+
+theorem mfderiv_pair_apply {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} {M' : Type*}
+    [TopologicalSpace M'] [ChartedSpace H' M'] {f g : M' → ℝ} {x : M'}
+    (hf : MDifferentiableAt I' 𝓘(ℝ, ℝ) f x) (hg : MDifferentiableAt I' 𝓘(ℝ, ℝ) g x)
+    (w : TangentSpace I' x) :
+    mfderiv I' 𝓘(ℝ, ℝ × ℝ) (fun z => (f z, g z)) x w =
+      (mfderiv I' 𝓘(ℝ, ℝ) f x w, mfderiv I' 𝓘(ℝ, ℝ) g x w) := by
+  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod, mfderiv_prodMk hf hg]
+  rfl
 
 end DifferentialGeometry.Manifold

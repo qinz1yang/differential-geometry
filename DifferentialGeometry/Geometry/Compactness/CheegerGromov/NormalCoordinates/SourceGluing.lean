@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.SourceChartGluing
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.IntrinsicOverlap
+public import DifferentialGeometry.Topology.Attachment.SourceChartGluing
+
+@[expose] public section
 
 section
 
@@ -10,7 +14,7 @@ universe u uE uH
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 variable {E : Type uE} [NormedAddCommGroup E]
   [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -20,15 +24,15 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [PseudoEMetricSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-namespace IntrinsicBallChart
+
 
 variable {ι : Type uE} (g : SmoothRiemannianMetric I M)
   (hEnorm : ∀ (x : M) (v : TangentSpace I x),
@@ -42,7 +46,7 @@ variable {ι : Type uE} (g : SmoothRiemannianMetric I M)
 
 include hρ hnear in
 omit [TopologicalSpace M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace M] in
-private theorem near_refl (i : ι) : near i i = true := by
+theorem near_refl (i : ι) : near i i = true := by
   by_contra hi
   have hbad := (hnear i i).2 (Bool.eq_false_iff.mpr hi)
   simp only [edist_self] at hbad
@@ -50,21 +54,21 @@ private theorem near_refl (i : ι) : near i i = true := by
 
 include hnear in
 omit [TopologicalSpace M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace M] in
-private theorem near_symm (i j : ι) (hij : near i j = true) : near j i = true := by
+theorem near_symm (i j : ι) (hij : near i j = true) : near j i = true := by
   by_contra hji
   have hbad := (hnear j i).2 (Bool.eq_false_iff.mpr hji)
   rw [edist_comm] at hbad
   exact (hnear i j).1 hij |>.not_ge hbad
 
 include hρ in
-private theorem core_subset_source (i : ι) :
+theorem core_subset_source (i : ι) :
     Metric.ball (0 : E) (ρ / 10) ⊆ (c i).hom.toOpenPartialHomeomorph.source := by
   change Metric.ball (0 : E) (ρ / 10) ⊆ (c i).hom.source
   rw [(c i).source_eq]
-  exact Metric.ball_subset_ball (by linarith)
+  exact _root_.Metric.ball_subset_ball (by linarith)
 
 include hρ hnear in
-private theorem core_images_disjoint (i j : ι) (hij : near i j = false) :
+theorem core_images_disjoint (i j : ι) (hij : near i j = false) :
     Disjoint ((c i).hom.toOpenPartialHomeomorph '' Metric.ball (0 : E) (ρ / 10))
       ((c j).hom.toOpenPartialHomeomorph '' Metric.ball (0 : E) (ρ / 10)) := by
   apply (c i).disjoint_image_ball_of_add_le_edist g hEnorm (x i) (x j) (c j)
@@ -76,7 +80,7 @@ private theorem core_images_disjoint (i j : ι) (hij : near i j = false) :
     _ ≤ edist (x i) (x j) := (hnear i j).2 hij
 
 include hρ hnear in
-private theorem core_mapsTo_target (i j : ι) (hij : near i j = true) :
+theorem core_mapsTo_target (i j : ι) (hij : near i j = true) :
     MapsTo (c i).hom.toOpenPartialHomeomorph (Metric.ball (0 : E) (ρ / 10))
       (c j).hom.toOpenPartialHomeomorph.target := by
   have hmargin : edist (x i) (x j) + ENNReal.ofReal (ρ / 10) ≤ ENNReal.ofReal ρ := by
@@ -142,9 +146,9 @@ theorem coreHomeomorphUnion_symm_apply (i : ι) (z : Metric.ball (0 : E) (ρ / 1
   rw [Homeomorph.apply_symm_apply]
   exact Subtype.ext (coreHomeomorphUnion_ι g hEnorm x hρ c near hnear i z).symm
 
-end IntrinsicBallChart
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+
+end DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.IntrinsicBallChart
 
 end
 

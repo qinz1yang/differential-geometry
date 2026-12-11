@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PuncturedConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+module
+
+public import DifferentialGeometry.Topology.Manifold.PuncturedConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+
+public section
 
 open Set
 

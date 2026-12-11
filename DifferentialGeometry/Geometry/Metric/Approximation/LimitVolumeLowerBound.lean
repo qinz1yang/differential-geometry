@@ -1,23 +1,26 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
-import DifferentialGeometry.Geometry.Comparison.FullRankPacket
-import DifferentialGeometry.Geometry.Comparison.PairedPacketAnchors
-import DifferentialGeometry.Geometry.Comparison.UniformLiftedPacket
-import DifferentialGeometry.Geometry.Comparison.UniformImageCube
-import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
+public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
+public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
+public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
+public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Filter Real MeasureTheory
 open scoped Topology ENNReal NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 universe u v
 
-theorem PointedGHConverges.eventually_normalizedHausdorffMeasure_ball_lower_bound
+theorem eventually_normalizedHausdorffMeasure_ball_lower_bound
     {X : Type v} [MetricSpace X] {Z : ℕ → Type u}
     [∀ n, MetricSpace (Z n)] [∀ n, CompleteSpace (Z n)]
     [∀ n, MeasurableSpace (Z n)] [∀ n, BorelSpace (Z n)]
@@ -25,13 +28,13 @@ theorem PointedGHConverges.eventually_normalizedHausdorffMeasure_ball_lower_boun
     (hcurves : ∀ n, ∀ q y : Z n, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → Z n, Continuous c ∧ c 0 = q ∧ c 1 = y ∧
         eVariationOn c univ < ENNReal.ofReal (dist q y + η))
-    (hcomp : ∀ R : ℝ, 0 < R → ∀ᶠ n in atTop, fourPointComparison 1 (ball (p n) R))
-    (hcompX : fourPointComparison 0 (univ : Set X))
+    (hcomp : ∀ R : ℝ, 0 < R → ∀ᶠ n in atTop, Comparison.fourPointComparison 1 (ball (p n) R))
+    (hcompX : Comparison.fourPointComparison 0 (univ : Set X))
     (hdimlo : 2 < dimH (univ : Set X)) (hdimhi : dimH (univ : Set X) ≤ 3) :
     ∃ v : ℝ, 0 < v ∧ ∀ᶠ n in atTop,
       ENNReal.ofReal v ≤ normalizedHausdorffMeasure 3 (ball (p n) 2) := by
   have : CompleteSpace X := hconv.complete_space
-  obtain ⟨q, hq, a, b, hpacket⟩ := exists_rank_three_packet_near_of_dimH_gt_two
+  obtain ⟨q, hq, a, b, hpacket⟩ := Comparison.exists_rank_three_pairedAngleComparison_near_of_dimH_gt_two
     (hconv.arbitrarily_short_curves hcurves) hcompX hdimlo hdimhi x (r := 1 / 4) (ε := 1 / 320000) (by norm_num) (by norm_num)
   obtain ⟨a₀, A, ha₀, _, habounds⟩ := hpacket.exists_positive_anchor_bounds (by norm_num)
     (by linarith [Real.pi_gt_three])
@@ -65,4 +68,4 @@ theorem PointedGHConverges.eventually_normalizedHausdorffMeasure_ball_lower_boun
   rw [mem_ball]
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

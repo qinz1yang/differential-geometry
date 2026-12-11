@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+
+public section
 
 noncomputable section
 
@@ -12,8 +15,8 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -33,7 +36,7 @@ theorem hasDerivAt_of_chart_weighted_heat_balance
         partialDeriv i (chartVossWeylIntegrand (I := I) (g t) α (u t) i)
           (extChartAt I α x)) t) :
     HasDerivAt (fun s => u s x)
-      (laplacian (I := I) (LeviCivita (I := I) (g t)) (g t) (u t) x -
+      (laplacian (I := I) (leviCivitaConnection (I := I) (g t)) (g t) (u t) x -
         r * u t x) t := by
   have hxbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rwa [trivializationAt_baseSet_eq_chartAt_source]
@@ -47,8 +50,9 @@ theorem hasDerivAt_of_chart_weighted_heat_balance
     field_simp [hρne s]
   rw [heq] at hquot
   apply hquot.congr_deriv
-  rw [laplacian_levi_eq (I := I) (g t) hu x,
-    voss_weyl_laplacian_formula_pointwise (I := I) (g t) α hu hx,
+  have hlap := laplacian_levi_eq (I := I) (g t) hu x
+  rw [hlap,
+    voss_weyl_laplacian_formula_of_closed (I := I) (g t) α hu hx,
     chartVossWeylLaplacian_def]
   field_simp [hρne t]
 
@@ -75,7 +79,7 @@ theorem hasDerivAt_of_chart_spacetime_heat_balance
             chartVossWeylIntegrand (I := I) (g p.1) α (u p.1) i p.2)
           (t, extChartAt I α x) (0, chartModelBasis E i)) :
     HasDerivAt (fun s => u s x)
-      (laplacian (I := I) (LeviCivita (I := I) (g t)) (g t) (u t) x -
+      (laplacian (I := I) (leviCivitaConnection (I := I) (g t)) (g t) (u t) x -
         r * u t x) t := by
   have hxext : x ∈ (extChartAt I α).source := by
     rwa [extChartAt_source_eq_chartAt_source (I := I)]

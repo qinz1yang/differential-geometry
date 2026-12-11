@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Viscosity.ColeHopf
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+module
+
+public import DifferentialGeometry.Analysis.Viscosity.ColeHopf
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+
+public section
 
 noncomputable section
 open Filter
 open scoped Topology ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 variable {E κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype κ]
 
 theorem perelmanDensity_upper_test_of_conjugate_heat_lower_test
@@ -49,4 +53,4 @@ theorem perelmanDensity_upper_test_of_conjugate_heat_lower_test
     phi hphi hmax'
   simpa only [hu z ht, neg_mul, sub_neg_eq_add] using hh
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

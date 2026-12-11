@@ -1,19 +1,24 @@
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Topology.MetricSpace.Lipschitz
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.CutoffProfile
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 
 open Filter Set
-open scoped ContDiff Topology
+open scoped ContDiff _root_.Topology
 
 def stem (s : ℝ) : ℝ :=
   1 - Real.smoothTransition (s - 1)
@@ -153,7 +158,7 @@ private theorem exists_stem_bound :
       simpa [Real.norm_eq_abs] using
         (Filter.eventually_principal.mp hsMax s (Set.mem_Icc.2 ⟨hs1, hs2⟩))
 
-theorem deriv_eq (s : ℝ) :
+protected theorem deriv_eq (s : ℝ) :
     deriv value s = 2 * stem s * deriv stem s := by
   have hstem : DifferentiableAt ℝ stem s := by
     have hsmooth : ContDiff ℝ ∞ stem := by
@@ -235,7 +240,7 @@ theorem exists_deriv_sq :
   have hsq : (deriv stem s) ^ 2 ≤ C ^ 2 := by
     nlinarith [sq_nonneg (C - |deriv stem s|), abs_nonneg (deriv stem s),
       hbound s, sq_abs (deriv stem s)]
-  rw [deriv_eq, value]
+  rw [Profile.deriv_eq, value]
   nlinarith [sq_nonneg (stem s)]
 
 theorem exists_deriv_bounds :
@@ -327,7 +332,7 @@ theorem abs_deriv_le_derivBound (s : ℝ) :
 
 open scoped NNReal in
 theorem lipschitzWith : LipschitzWith ⟨derivBound, derivBound_nonneg⟩ value := by
-  apply lipschitzWith_of_nnnorm_deriv_le (contDiff.differentiable (by simp))
+  apply lipschitzWith_of_nnNorm_deriv_le (contDiff.differentiable (by simp))
   intro s
   change ‖deriv value s‖ ≤ derivBound
   simpa only [Real.norm_eq_abs] using abs_deriv_le_derivBound s
@@ -379,11 +384,17 @@ theorem abs_deriv3_le_deriv3Bound (s : ℝ) :
     |deriv (deriv (deriv value)) s| ≤ deriv3Bound :=
   (Classical.choose_spec exists_deriv3_bound).2 s
 
-end DifferentialGeometry.Analysis.CutoffProfile
+theorem value_lt_one {s : ℝ} (hs : 1 < s) : value s < 1 := by
+  have h0 : 0 < Real.smoothTransition (s - 1) := Real.smoothTransition.pos_of_pos (by linarith)
+  have h1 := Real.smoothTransition.le_one (s - 1)
+  unfold value stem
+  nlinarith
+
+end DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 
 end
 
-namespace DifferentialGeometry.Analysis.CutoffProfile
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -403,4 +414,92 @@ theorem hasCompactSupport_value_comp_div {ρ : X → ℝ}
   exact hc.of_isClosed_subset isClosed_closure
     (tsupport_value_comp_div_subset_sublevel hρ hR)
 
-end DifferentialGeometry.Analysis.CutoffProfile
+end DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+section CutoffIntegral
+
+noncomputable section
+
+open Set MeasureTheory
+open scoped ContDiff
+
+namespace DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+
+theorem integral_deriv_sq_add_weighted_le_of_bound_near_zero
+    {R : ℝ → ℝ} {L r n K : ℝ} (hr : 0 < r) (hrL : r ≤ L)
+    (hn : 0 ≤ n) (hK : 0 ≤ K)
+    (hR : IntervalIntegrable R volume 0 L)
+    (hRic : ∀ s ∈ Icc (0 : ℝ) r, R s ≤ K) :
+    let φ := fun s => 1 - Profile.value (1 + s / r)
+    (∫ s in (0 : ℝ)..L,
+      (n * deriv φ s ^ 2 + (1 - φ s ^ 2) * R s)) ≤
+        n * Profile.derivBound ^ 2 / r + K * r := by
+  let φ : ℝ → ℝ := fun s => 1 - Profile.value (1 + s / r)
+  have hφ : ContDiff ℝ ∞ φ :=
+    contDiff_const.sub (Profile.contDiff.comp (contDiff_const.add (contDiff_id.div_const r)))
+  have hφd : deriv φ = fun s => -deriv Profile.value (1 + s / r) / r := by
+    funext s
+    have harg : HasDerivAt (fun s : ℝ => 1 + s / r) (1 / r) s :=
+      ((hasDerivAt_id s).div_const r).const_add 1
+    have hcomp := ((Profile.contDiff.differentiable (by simp) (1 + s / r)).hasDerivAt.comp s harg).const_sub 1
+    simpa only [φ, Function.comp_def, zero_sub, div_eq_mul_inv, one_mul, neg_mul] using hcomp.deriv
+  have hφrange (s : ℝ) : φ s ∈ Icc (0 : ℝ) 1 := by
+    obtain ⟨h0, h1⟩ := Profile.mem_Icc (1 + s / r)
+    constructor <;> dsimp only [φ] <;> linarith
+  have hφone (s : ℝ) (hs : r ≤ s) : φ s = 1 := by
+    have harg : 2 ≤ 1 + s / r := by
+      have : 1 ≤ s / r := (le_div_iff₀ hr).mpr (by simpa using hs)
+      linarith
+    simp only [φ, Profile.zero_of_two_le harg, sub_zero]
+  have hφd0 (s : ℝ) (hs : r ≤ s) : deriv φ s = 0 := by
+    have harg : 2 ≤ 1 + s / r := by
+      have : 1 ≤ s / r := (le_div_iff₀ hr).mpr (by simpa using hs)
+      linarith
+    simp only [hφd, Profile.deriv_zero_of_ge harg, neg_zero, zero_div]
+  have hbound (s : ℝ) : deriv φ s ^ 2 ≤ Profile.derivBound ^ 2 / r ^ 2 := by
+    rw [hφd, div_pow, neg_sq]
+    have hsq : (deriv Profile.value (1 + s / r)) ^ 2 ≤ Profile.derivBound ^ 2 := by
+      simpa only [sq_abs] using
+        (sq_le_sq₀ (abs_nonneg _) Profile.derivBound_nonneg).mpr
+          (Profile.abs_deriv_le_derivBound (1 + s / r))
+    exact div_le_div_of_nonneg_right hsq (sq_nonneg r)
+  let f := fun s => n * deriv φ s ^ 2 + (1 - φ s ^ 2) * R s
+  have hf : IntervalIntegrable f volume 0 L := by
+    apply IntervalIntegrable.add
+    · exact ((contDiff_infty_iff_deriv.mp hφ).2.continuous.pow 2).intervalIntegrable 0 L |>.const_mul n
+    · exact hR.continuousOn_mul (continuous_const.sub (hφ.continuous.pow 2)).continuousOn
+  have h0L : 0 ≤ L := hr.le.trans hrL
+  have hf0r : IntervalIntegrable f volume 0 r := hf.mono_set (by
+    simpa only [uIcc_of_le h0L, uIcc_of_le hr.le] using Icc_subset_Icc le_rfl hrL)
+  have hfrL : IntervalIntegrable f volume r L := hf.mono_set (by
+    simpa only [uIcc_of_le h0L, uIcc_of_le hrL] using Icc_subset_Icc hr.le le_rfl)
+  have htail : ∫ s in r..L, f s = 0 := by
+    have hz : (∫ s in r..L, f s) = ∫ s in r..L, (0 : ℝ) := by
+      apply intervalIntegral.integral_congr
+      intro s hs
+      have hs' : r ≤ s := (by simpa [uIcc_of_le hrL] using hs : s ∈ Icc r L).1
+      simp only [f, hφone s hs', hφd0 s hs', zero_pow (by decide : 2 ≠ 0),
+        mul_zero, one_pow, sub_self, zero_mul, add_zero]
+    simpa using hz
+  have hlocal : ∫ s in (0 : ℝ)..r, f s ≤
+      r * (n * Profile.derivBound ^ 2 / r ^ 2 + K) := by
+    have h := intervalIntegral.integral_mono_on hr.le hf0r
+      (intervalIntegrable_const (c := n * Profile.derivBound ^ 2 / r ^ 2 + K))
+      (fun s hs => by
+        have hsq0 : 0 ≤ 1 - φ s ^ 2 := by nlinarith [(hφrange s).1, (hφrange s).2]
+        have hric := mul_le_mul_of_nonneg_left (hRic s hs) hsq0
+        have hsqK : (1 - φ s ^ 2) * K ≤ K := by nlinarith [mul_nonneg (sq_nonneg (φ s)) hK]
+        have hd := mul_le_mul_of_nonneg_left (hbound s) hn
+        dsimp only [f]
+        calc
+          n * deriv φ s ^ 2 + (1 - φ s ^ 2) * R s ≤
+              n * (Profile.derivBound ^ 2 / r ^ 2) + K := add_le_add hd (hric.trans hsqK)
+          _ = n * Profile.derivBound ^ 2 / r ^ 2 + K := by ring)
+    simpa only [intervalIntegral.integral_const, sub_zero, smul_eq_mul] using h
+  change (∫ s in (0 : ℝ)..L, f s) ≤ _
+  rw [← intervalIntegral.integral_add_adjacent_intervals hf0r hfrL, htail, add_zero]
+  convert hlocal using 1
+  field_simp [hr.ne']
+
+end DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+end
+end CutoffIntegral

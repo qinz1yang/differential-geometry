@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Integral.HalfPlaneLaplacian
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Topology.MetricSpace.Holder
+public import DifferentialGeometry.Analysis.Integration.Integral.HalfPlaneLaplacian
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter InnerProductSpace
@@ -210,7 +214,6 @@ private theorem integral_smul_oddReflection
   filter_upwards with z
   rw [sub_smul, sub_eq_add_neg]
 
-
 private theorem integrableOn_smul_of_bound_on_tsupport
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {φ : ℂ → ℝ} {f : ℂ → F} {s : Set ℂ} {B : ℝ}
@@ -372,7 +375,7 @@ theorem hasCompactSupport_evenReflection {F : Type*} [Zero F] {f : ℂ → F}
   · rw [evenReflection_of_im_nonneg f hp, image_eq_zero_of_notMem_tsupport hz1]
   · rw [evenReflection_of_im_nonpos f hn, image_eq_zero_of_notMem_tsupport hz2]
 
-private theorem ae_im_ne_zero : ∀ᵐ z : ℂ ∂volume, z.im ≠ 0 := by
+theorem ae_im_ne_zero : ∀ᵐ z : ℂ ∂volume, z.im ≠ 0 := by
   have h : ∀ᵐ p : ℝ × ℝ ∂(volume.prod volume), p.2 ≠ 0 := by
     apply (Measure.ae_prod_iff_ae_ae (measurable_snd (measurableSet_singleton 0).compl)).mpr
     filter_upwards with x

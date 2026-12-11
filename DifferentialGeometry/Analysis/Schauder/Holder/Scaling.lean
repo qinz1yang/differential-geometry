@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+
+@[expose] public section
 
 noncomputable section
 
@@ -377,7 +382,7 @@ def parabolicRescaleAt {V F : Type*} [Add V] [SMul Real V]
   fun t x ↦ u (p0.time + (r : Real) ^ 2 * t)
     (p0.space + (r : Real) • x)
 
-private def boundedContinuousFunctionCompContinuousCLM
+def boundedContinuousFunctionCompContinuousCLM
     {X Y F : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [NormedAddCommGroup F] [NormedSpace Real F]
     (g : C(Y, X)) :
@@ -402,13 +407,13 @@ private def boundedContinuousFunctionCompContinuousCLM
       exact (BoundedContinuousFunction.norm_le (norm_nonneg f)).2
         (fun y ↦ f.norm_coe_le_norm (g y)))
 
-private def parabolicSpatialAffineContinuousMap
+def parabolicSpatialAffineContinuousMap
     {V : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
     (r : NNReal) (p0 : ParabolicPoint V) : C(V, V) :=
   ⟨fun x ↦ p0.space + (r : Real) • x,
     continuous_const.add (continuous_id.const_smul (r : Real))⟩
 
-private def boundedContinuousFunctionConstSMul
+def boundedContinuousFunctionConstSMul
     {X F : Type*} [TopologicalSpace X]
     [NormedAddCommGroup F] [NormedSpace Real F]
     (c : Real) (f : BoundedContinuousFunction X F) :
@@ -974,17 +979,6 @@ theorem parabolicTimeCenteredSourceRescaleAt_eq_parabolicSourceRescaleAt
     parabolicSourceRescaleAt_apply,
     parabolicTimeCenteredDilationAt_eq_dilationAt]
 
-theorem parabolicDilation_mapsTo_preimage {V : Type*} [SMul Real V]
-    (r : NNReal) (Q : Set (ParabolicPoint V)) :
-    MapsTo (parabolicDilation r) (parabolicPreimage r Q) Q :=
-  fun _ hp => hp
-
-theorem parabolicDilationAt_mapsTo_preimage
-    {V : Type*} [Add V] [SMul Real V]
-    (r : NNReal) (p0 : ParabolicPoint V) (Q : Set (ParabolicPoint V)) :
-    MapsTo (parabolicDilationAt r p0) (parabolicPreimageAt r p0 Q) Q :=
-  fun _ hp => hp
-
 theorem parabolicHolder_dilation
     {V F : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
     [MetricSpace F] {alpha C : NNReal} {Q : Set (ParabolicPoint V)}
@@ -1112,7 +1106,7 @@ theorem parabolicTimeCenteredTimeDerivativeRescaleAt_holderWith
   have hscaled := hpull.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   simpa only [Function.comp_apply, Set.domRestrict_apply, Pi.smul_apply,
@@ -1138,7 +1132,7 @@ theorem parabolicTimeCenteredSpatialDerivativeRescaleAt_holderWith
   have hscaled := hpull.smul (r : Real)
   have hrnorm : ‖(r : Real)‖₊ = r := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg r.coe_nonneg]
+    simp only [coe_nnNorm, Real.norm_of_nonneg r.coe_nonneg]
   rw [hrnorm] at hscaled
   simpa only [Function.comp_apply, Set.domRestrict_apply, Pi.smul_apply,
     parabolicTimeCenteredSpatialDerivativeRescaleAt_apply,
@@ -1164,7 +1158,7 @@ theorem parabolicTimeCenteredSpatialSecondDerivativeRescaleAt_holderWith
   have hscaled := hpull.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   simpa only [Function.comp_apply, Set.domRestrict_apply, Pi.smul_apply,
@@ -1310,7 +1304,7 @@ theorem parabolicTimeCenteredDilationAt_mapsTo_rescaleTimeCylinder
   refine ⟨?_, Set.mem_univ _⟩
   rw [parabolicRescaleTimeInterval]
   simp only [parabolicTimeCenteredDilationAt_time]
-  have hr2 : 0 ≤ (r : Real) ^ 2 := sq_nonneg _
+  have : 0 ≤ (r : Real) ^ 2 := sq_nonneg _
   constructor <;> nlinarith [hp.1.1, hp.1.2]
 
 theorem parabolicDilationAt_mapsTo_unitBall
@@ -1372,7 +1366,7 @@ theorem parabolicTimeCenteredSourceRescaleAt_holderWith
   have hscaled := hpull.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   simpa only [parabolicTimeCenteredSourceRescaleAt,
@@ -1413,7 +1407,7 @@ theorem parabolicSourceRescaleAt_holderWith_unitBall
   have hscaled := hadapt.smul ((r : Real) ^ 2)
   have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
     ext
-    simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+    simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
       NNReal.coe_pow]
   rw [hrnorm] at hscaled
   simpa only [parabolicSourceRescaleAt, Function.comp_apply,
@@ -1565,7 +1559,7 @@ theorem eParabolicC2HolderGaugeOn_rescale_le
     have hscaled := hadapt.smul ((r : Real) ^ 2)
     have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
       ext
-      simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+      simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
         NNReal.coe_pow]
     have hfun : (parabolicPreimage r Q).domRestrict
         (parabolicSpatialJet 2 (parabolicRescale r u)) =
@@ -1586,7 +1580,7 @@ theorem eParabolicC2HolderGaugeOn_rescale_le
     have hscaled := hadapt.smul ((r : Real) ^ 2)
     have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
       ext
-      simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+      simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
         NNReal.coe_pow]
     have hfun : (parabolicPreimage r Q).domRestrict
         (parabolicTimeDerivative (parabolicRescale r u)) =
@@ -1660,7 +1654,7 @@ theorem eParabolicC2HolderGaugeOn_rescaleAt_le
     have hscaled := hadapt.smul ((r : Real) ^ 2)
     have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
       ext
-      simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+      simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
         NNReal.coe_pow]
     have hfun : (parabolicPreimageAt r p0 Q).domRestrict
         (parabolicSpatialJet 2 (parabolicRescaleAt r p0 u)) =
@@ -1681,7 +1675,7 @@ theorem eParabolicC2HolderGaugeOn_rescaleAt_le
     have hscaled := hadapt.smul ((r : Real) ^ 2)
     have hrnorm : ‖(r : Real) ^ 2‖₊ = r ^ 2 := by
       ext
-      simp only [coe_nnnorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
+      simp only [coe_nnNorm, Real.norm_of_nonneg (sq_nonneg (r : Real)),
         NNReal.coe_pow]
     have hfun : (parabolicPreimageAt r p0 Q).domRestrict
         (parabolicTimeDerivative (parabolicRescaleAt r p0 u)) =
@@ -1842,7 +1836,7 @@ theorem lipschitzWith_parabolicLinearMap
     LipschitzWith (max 1 ‖L‖₊) (parabolicLinearMap L) := by
   apply LipschitzWith.of_dist_le_mul
   intro p q
-  simpa only [NNReal.coe_max, NNReal.coe_one, coe_nnnorm] using
+  simpa only [NNReal.coe_max, NNReal.coe_one, coe_nnNorm] using
     dist_parabolicLinearMap_le L p q
 
 def parabolicLinearPreimage {V W : Type*} [NormedAddCommGroup V]
@@ -1914,7 +1908,7 @@ theorem lipschitzWith_compContinuousLinearMapL
   apply LipschitzWith.of_dist_le_mul
   intro B C
   rw [dist_eq_norm, ← map_sub]
-  simpa only [dist_eq_norm, NNReal.coe_prod, coe_nnnorm, mul_comm,
+  simpa only [dist_eq_norm, NNReal.coe_prod, coe_nnNorm, mul_comm,
     ContinuousMultilinearMap.compContinuousLinearMapL_apply] using
     ContinuousMultilinearMap.norm_compContinuousLinearMap_le
       (B - C) (fun _ : Fin j => L)
@@ -1943,7 +1937,7 @@ theorem eContDiffHolderGaugeOn_linearEquiv_le
   have hR : ‖(L.symm : V →L[Real] V)‖₊ ≤ R := le_max_right _ _
   have hspatial : ∀ j ≤ 2, ∀ x ∈ (Set.univ : Set V),
       ‖iteratedFDeriv Real j u x‖ ≤ Cspatial j := by
-    intro j hj x hx
+    intro j hj x _
     let q := L.symm x
     have heq : iteratedFDeriv Real j u x =
         (iteratedFDeriv Real j v q).compContinuousLinearMap

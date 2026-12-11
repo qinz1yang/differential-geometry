@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
+public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,10 +17,10 @@ universe u uE uH
 open Bundle Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
+
+
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -25,7 +31,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable [T2Space (TangentBundle I M)]
 
-namespace NormalBallChart
+
 
 def inner {p : M} (c : NormalBallChart (I := I) p) : Opens E :=
   ⟨Metric.ball (0 : E) (c.radius / 4), Metric.isOpen_ball⟩
@@ -46,11 +52,11 @@ noncomputable def innerDiffeo {p : M}
     apply Opens.ext
     rfl
   rw [← hV]
-  exact PartialDiffeomorph.toOpensDiffeo c.restrictBall hsub
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo c.restrictBall hsub
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private theorem innerSigma {p : M}
+theorem innerSigma {p : M}
     (c : NormalBallChart (I := I) p) :
     SigmaCompactSpace c.inner := by
   let : LocallyCompactSpace c.inner := c.inner.2.locallyCompactSpace
@@ -58,7 +64,7 @@ private theorem innerSigma {p : M}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private theorem innerImageSigma {p : M}
+theorem innerImageSigma {p : M}
     (c : NormalBallChart (I := I) p) :
     SigmaCompactSpace c.innerImage := by
   let : SigmaCompactSpace c.inner := c.innerSigma
@@ -82,7 +88,7 @@ private theorem innerDiffeo_mfd {p : M}
         (c.innerDiffeo : c.inner → c.innerImage) z v =
       mfderiv (modelWithCornersSelf Real E) I
         (fun u : E => c.hom u) (z : E) v := by
-  have h := PartialDiffeomorph.mfderiv_toOpensDiffeo c.restrictBall
+  have h := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo c.restrictBall
     (by
       convert! c.inner_subset using 1) z v
   convert! h using 1
@@ -111,7 +117,7 @@ theorem totalMetric_inner_eq
     letI : SigmaCompactSpace c.innerImage := c.innerImageSigma
     (c.totalMetric g).restrictOpen
         (I := modelWithCornersSelf Real E) c.inner =
-      Diffeomorph.pullbackMetricCross
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (g.restrictOpen (I := I) c.innerImage) c.innerDiffeo := by
   let : SigmaCompactSpace c.inner := c.innerSigma
   let : SigmaCompactSpace c.innerImage := c.innerImageSigma
@@ -140,14 +146,14 @@ theorem totalMetric_inner_eq
     simpa only [tangentSpaceModelContinuousLinearEquiv_symm_apply] using
       c.totalMetric_inner g (z : E) z.2 vE wE
   have hright :
-      (Diffeomorph.pullbackMetricCross
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
         (g.restrictOpen (I := I) c.innerImage) c.innerDiffeo).inner z
           ((tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) z).symm vE)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) z).symm wE) =
         c.metric g (z : E) vE wE := by
-    rw [Diffeomorph.pullbackMetricCross_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
       SmoothRiemannianMetric.restrictOpen_inner, innerDiffeo_apply]
     rw [show mfderiv (modelWithCornersSelf Real E) I
         (c.innerDiffeo : c.inner → c.innerImage) z
@@ -274,9 +280,9 @@ theorem geo_map (g : SmoothRiemannianMetric I M) {p : M}
     (hmem : ∀ t ∈ s, gamma t ∈ (c.inner : Set E))
     (hgamma : ContMDiffOn (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real E) ∞ gamma s)
-    (hgeo : Geodesic.IsGeodesicOn (I := modelWithCornersSelf Real E)
+    (hgeo : Geodesic.Equation.IsGeodesicOn (I := modelWithCornersSelf Real E)
       (c.totalMetric g) gamma s) :
-    Geodesic.IsGeodesicOn (I := I) g (fun t ↦ c.hom (gamma t)) s := by
+    Geodesic.Equation.IsGeodesicOn (I := I) g (fun t ↦ c.hom (gamma t)) s := by
   classical
   let : SigmaCompactSpace c.inner := c.innerSigma
   let : SigmaCompactSpace c.innerImage := c.innerImageSigma
@@ -301,29 +307,29 @@ theorem geo_map (g : SmoothRiemannianMetric I M) {p : M}
       (V := c.inner) (f := fun r ↦ (gammaQ r : E))
       (fun r ↦ (gammaQ r).2)
       ((hbaseSmooth t ht).contMDiffAt (hs.mem_nhds ht))).contMDiffWithinAt
-  have hqGeoAmbient : Geodesic.IsGeodesicOn
+  have hqGeoAmbient : Geodesic.Equation.IsGeodesicOn
       (I := modelWithCornersSelf Real E) (c.totalMetric g)
       (fun t ↦ (gammaQ t : E)) s := by
     intro t ht
     have hev : (fun r ↦ (gammaQ r : E)) =ᶠ[nhds t] gamma :=
       Set.EqOn.eventuallyEq_of_mem hval (hs.mem_nhds ht)
-    exact Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at
+    exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
       (hval t ht) hev (hgeo t ht)
-  have hqGeoRestr : Geodesic.IsGeodesicOn
+  have hqGeoRestr : Geodesic.Equation.IsGeodesicOn
       (I := modelWithCornersSelf Real E)
       ((c.totalMetric g).restrictOpen
         (I := modelWithCornersSelf Real E) c.inner) gammaQ s :=
-    (Geodesic.geodesicOn_open_iff
+    (Geodesic.Naturality.geodesicOn_open_iff
       (I := modelWithCornersSelf Real E) (c.totalMetric g)
       c.inner gammaQ s).2 hqGeoAmbient
   rw [c.totalMetric_inner_eq g] at hqGeoRestr
-  have hmapRestr := Geodesic.geodesicOn_mapLocal
+  have hmapRestr := Geodesic.Naturality.geodesicOn_mapLocal
     (I := modelWithCornersSelf Real E) (J := I)
     (g.restrictOpen (I := I) c.innerImage)
     c.innerDiffeo gammaQ s hs hqSmooth hqGeoRestr
-  have hmapAmbient : Geodesic.IsGeodesicOn (I := I) g
+  have hmapAmbient : Geodesic.Equation.IsGeodesicOn (I := I) g
       (fun t ↦ ((c.innerDiffeo (gammaQ t) : c.innerImage) : M)) s :=
-    (Geodesic.geodesicOn_open_iff (I := I) g c.innerImage
+    (Geodesic.Naturality.geodesicOn_open_iff (I := I) g c.innerImage
       (fun t ↦ c.innerDiffeo (gammaQ t)) s).1 hmapRestr
   intro t ht
   have hev : (fun r ↦ c.hom (gamma r)) =ᶠ[nhds t]
@@ -331,11 +337,11 @@ theorem geo_map (g : SmoothRiemannianMetric I M) {p : M}
     filter_upwards [hs.mem_nhds ht] with r hr
     rw [← hval r hr]
     exact (c.innerDiffeo_apply (gammaQ r)).symm
-  exact Geodesic.HasGeodesicEquationAt.congr_of_eventuallyEq_at
+  exact Geodesic.Equation.HasGeodesicEquationAt.congr_of_eventuallyEq_at
     hev.self_of_nhds hev (hmapAmbient t ht)
 
-end NormalBallChart
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart

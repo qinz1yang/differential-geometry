@@ -1,26 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
+module
 
-/-!
-# Minimizing directions to a closed set for a metric of finite order (CM3.a, CM3.b)
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 
-For `g : ContMDiffRiemannianMetric I (r + 1)` (`2 ≤ r`) whose Riemannian distance is the distance
-of `M` (`hnorm`) and a closed set `S`, `finiteMinimizingDirectionsTo g S q` is the set of unit
-`u ∈ T_qM` whose geodesic reaches `S` at time `d_S(q)`.
-
-* `finiteMinimizingDirectionsTo_nonempty_isCompact` (CM3.a): nonempty and compact off `S` (`M`
-  complete).
-* `mem_finiteMinimizingDirectionsTo_of_tendsto` (CM3.b): closed graph in the tangent bundle.
-* `infDist_expMap_smul_le_finite`: along `t ↦ exp_q(t u)`, `u ∈ V_q(S)`, the distance to `S`
-  drops at unit rate.
-* `exists_nhds_chart_geodesicFlow_expansion`: uniform first-order expansion of the geodesic flow
-  in a chart (the analytic input of the first variation, CM3.c).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +12,7 @@ noncomputable section
 
 open Bundle Filter Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace Bundle.ContMDiffRiemannianMetric
 
@@ -37,16 +21,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-/-- CM3: minimizing unit directions from `q` to a set `S` for a metric of finite order (the
-finite-order analogue of `minimizingDirectionsTo`; frozen D-FOUND definition).
-
-The endpoint is read through the totalised `expMap`, which is meaningful only on `expDomain`.
-Every theorem about this set below assumes `[CompleteSpace M]` (with `2 ≤ r` and `hnorm`), where
-`expDomain = univ` (finite Hopf–Rinow), so `t ↦ exp_q(t u)` is then an honest unit-speed
-geodesic reaching `S` at time `d_S(q)`. Do not use it for incomplete metrics. -/
 def finiteMinimizingDirectionsTo {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (S : Set M) (q : M) :
     Set (TangentSpace I q) :=
@@ -57,7 +34,6 @@ section Flow
 variable {r : ℕ∞}
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-/-- The chart reading of a tangent vector at the chart centre is the vector itself. -/
 theorem trivializationAt_mk_self_snd (x : M) (v : TangentSpace I x) :
     (trivializationAt E (TangentSpace I) x ⟨x, v⟩).2 = v := by
   rw [← Trivialization.continuousLinearMapAt_apply_of_mem (R := ℝ) _
@@ -67,8 +43,6 @@ theorem trivializationAt_mk_self_snd (x : M) (v : TangentSpace I x) :
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- Uniform first-order expansion of the geodesic flow in the chart at `p₀.proj`: for `p` near
-`p₀` and small `s ≥ 0`, `φ(γ_p(s)) = φ(p.proj) + s · (chart reading of p) + O(ε s)`. -/
 theorem exists_nhds_chart_geodesicFlow_expansion
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) (p₀ : TangentBundle I M) {ε : ℝ} (hε : 0 < ε) :
@@ -99,7 +73,7 @@ theorem exists_nhds_chart_geodesicFlow_expansion
       hF.eventually (Metric.ball_mem_nhds (F (p₀, 0)) (half_pos hε))] with q h1 h2 hq
     refine ⟨h1, h2, ?_⟩
     rwa [dist_eq_norm] at hq
-  obtain ⟨W, hW, V, hV, hWV⟩ := mem_nhds_prod_iff.mp hev
+  obtain ⟨W, hW, _, hV, hWV⟩ := mem_nhds_prod_iff.mp hev
   obtain ⟨δ', hδ', hball⟩ := Metric.mem_nhds_iff.mp hV
   refine ⟨W, hW, δ' / 2, by positivity, fun p hp s hs => ?_⟩
   have hgood : ∀ σ ∈ Icc (0 : ℝ) s, (p, σ) ∈ D ∧ g.geodesicFlow p σ ∈ T.source ∧
@@ -164,7 +138,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifol
 variable {r : ℕ∞}
 
 omit [NeZero (Module.finrank ℝ E)] in
-/-- On a complete manifold the exponential map of the finite metric is continuous on `TM`. -/
 theorem continuous_expMap_of_completeSpace [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -177,8 +150,6 @@ theorem continuous_expMap_of_completeSpace [CompleteSpace M]
   rw [hdom] at h
   exact continuousOn_univ.mp h
 
-/-- **CM3.a** The minimizing directions to a closed set are nonempty and compact (strengthened:
-the frozen hypothesis `q ∉ S` is not needed). -/
 theorem finiteMinimizingDirectionsTo_nonempty_isCompact [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -202,19 +173,7 @@ theorem finiteMinimizingDirectionsTo_nonempty_isCompact [CompleteSpace M]
         (hmk.comp (continuous_const.smul continuous_id))
     exact (isCompact_finite_unitSphere g q).inter_right (hS.preimage hc)
 
-/-- The frozen form of CM3.a (with the unused hypothesis `q ∉ S`). -/
-example [CompleteSpace M]
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    {S : Set M} (hS : IsClosed S) (hSne : S.Nonempty) {q : M} (_hq : q ∉ S) :
-    (finiteMinimizingDirectionsTo g S q).Nonempty ∧
-      IsCompact (finiteMinimizingDirectionsTo g S q) :=
-  finiteMinimizingDirectionsTo_nonempty_isCompact g hr hnorm hS hSne q
-
 omit [NeZero (Module.finrank ℝ E)] in
-/-- **CM3.b** Closed graph of the minimizing directions in the tangent bundle (strengthened: the
-frozen hypothesis `pInf.proj ∉ S` is not needed). -/
 theorem mem_finiteMinimizingDirectionsTo_of_tendsto [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -230,27 +189,14 @@ theorem mem_finiteMinimizingDirectionsTo_of_tendsto [CompleteSpace M]
   have hend : Continuous (fun q : TangentBundle I M =>
       g.expMap (⟨q.proj, Metric.infDist q.proj S • q.snd⟩ : TangentBundle I M)) :=
     (continuous_expMap_of_completeSpace g hr hnorm).comp
-      (continuous_tangentBundle_smul (b := fun q : TangentBundle I M => q.proj)
+      (DifferentialGeometry.Geometry.Comparison.Soul.continuous_tangent_smul (b := fun q : TangentBundle I M => q.proj)
         (v := fun q => q.snd) continuous_id
         ((continuous_infDist_pt S).comp (FiberBundle.continuous_proj E (TangentSpace I))))
   exact ⟨(isClosed_eq hinner continuous_const).mem_of_tendsto hlim
       (Eventually.of_forall fun k => (hp k).1),
     (hS.preimage hend).mem_of_tendsto hlim (Eventually.of_forall fun k => (hp k).2)⟩
 
-/-- The frozen form of CM3.b (with the unused hypothesis `hout`). -/
-example [CompleteSpace M]
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    {S : Set M} (hS : IsClosed S) {p : ℕ → TangentBundle I M} {pInf : TangentBundle I M}
-    (hp : ∀ k, (p k).snd ∈ finiteMinimizingDirectionsTo g S (p k).proj)
-    (hlim : Tendsto p atTop (𝓝 pInf)) (_hout : pInf.proj ∉ S) :
-    pInf.snd ∈ finiteMinimizingDirectionsTo g S pInf.proj :=
-  mem_finiteMinimizingDirectionsTo_of_tendsto g hr hnorm hS hp hlim
-
 omit [NeZero (Module.finrank ℝ E)] in
-/-- Along the geodesic of a minimizing direction the distance to `S` drops at unit rate:
-`d_S(exp_q(s u)) ≤ d_S(q) - s` and `dist q (exp_q(s u)) ≤ s` for `s ∈ [0, d_S(q)]`. -/
 theorem infDist_expMap_smul_le_finite [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

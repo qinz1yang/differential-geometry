@@ -1,17 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BoundedAtDistanceFromRmBallBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideDiameterRefutation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornConstruction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BoundedAtDistanceFromRmBallBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideDiameter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideDiameterRefutation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
+public import DifferentialGeometry.Analysis.Pinching.Admissible
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u
@@ -22,10 +27,10 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   RealizedFiniteHorn.sigmaCompact
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-  [IsManifold I3 ∞ W] [SigmaCompactSpace W]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ W] [SigmaCompactSpace W]
 
-theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
+theorem _root_.DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn.not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W} (H : DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn g)
+    (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop) :
@@ -37,7 +42,7 @@ theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric I3 W} (H : 
       (eventually_mem_tail g H ray d hd hzero)).and
       (hlarge.eventually_ge_atTop (max 1 ((L / (3 / 4)) ^ 2 + 1)))).exists
   obtain ⟨⟨⟨hpair, hb⟩, hgood⟩, hbig⟩ := hrest
-  obtain ⟨hxle, hyeq, hdist⟩ := hpair hgood (endChart g H (ray.point (d i)) hgood)
+  obtain ⟨hxle, hyeq, hdist⟩ := hpair (endChart g H (ray.point (d i)) hgood)
   have hle := hb hgood (endChart g H (ray.point (d i)) hgood)
     (ray.point ((1 - 3 / 4) * d i)) (ray.point (d i)) hxle hyeq.le
   have hdpos : 0 < d i := (hd i).1
@@ -66,41 +71,30 @@ theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric I3 W} (H : 
       _ = (3 / 4) * (d i * Real.sqrt (metricScalarAt g (ray.point (d i)))) := by ring
   linarith
 
-omit [SigmaCompactSpace W] in
-theorem finite_horn_barriers_of_neckEndScale {g : SmoothRiemannianMetric I3 W}
-    (H : FiniteHorn g) (_endData : EndGeometry H) (ray : EndRay H.endpoint)
-    (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
-    (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
-      Filter.atTop Filter.atTop)
-    (hscale : NeckEndScale g H ray d) : Nonempty (HornBarriers H ray d) :=
-  nonempty_hornBarriers_of_neckEndScale g H ray d hd hzero hlarge hscale
-
-theorem boundedAtDistanceShell_of_terminalDerivativeBoundProducer
+theorem boundedAtDistanceShell_of_terminalDerivativeBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (h : TerminalDerivativeBoundProducer.{u} kappa sigma Phi) :
+    (h : TerminalDerivativeBoundShell.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by
   obtain ⟨e, he, hb⟩ := h
-  obtain ⟨e', he', hb'⟩ := bounded_curvature_at_distance_of_terminalDerivativeBoundProducer
+  obtain ⟨e', he', hb'⟩ := bounded_curvature_at_distance_of_terminalDerivativeBoundShell
     ⟨e, he, fun eps' hp' hle' X' => hb eps' hp' hle' X'⟩
   exact ⟨e', he', fun eps hp hle X => (hb' eps hp hle X).1⟩
 
-theorem finite_horn_construction_of_terminalDerivativeBoundProducer
+theorem finite_horn_construction_of_terminalDerivativeBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (hkappa : 0 < kappa) (hsigma : 0 < sigma) (hPhi : AdmissiblePinchingFunction Phi)
-    (h : TerminalDerivativeBoundProducer.{u} kappa sigma Phi) :
+    (h : TerminalDerivativeBoundShell.{u} kappa sigma Phi) :
     ∃ alphaMax collarMin : ℝ, 0 < alphaMax ∧ alphaMax < 1 / 11 ∧ 0 < collarMin ∧
       ∀ alpha : ℝ, 0 < alpha → alpha ≤ alphaMax → ∀ collar : ℝ, collarMin ≤ collar →
         ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             FiniteControlledRadius X → ∃ H : RealizedFiniteHorn X.toFlowSequence,
               H.horn.neckPrecision = alpha ∧ collar ≤ H.horn.collarDepth :=
-  finite_horn_construction_of_boundedAtDistanceShell hkappa hsigma hPhi
-    (boundedAtDistanceShell_of_terminalDerivativeBoundProducer h)
+  finite_horn_construction_of_boundedAtDistanceShell
+    (boundedAtDistanceShell_of_terminalDerivativeBoundShell h)
 
 theorem not_nonempty_finiteControlledRadius_of_boundedAtDistance
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (h : BoundedAtDistance X) : ¬ Nonempty (FiniteControlledRadius X) :=
   fun hc => finiteControlledRadius_false_of_boundedAtDistance X h hc.some
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

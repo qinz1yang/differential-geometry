@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
-import DifferentialGeometry.Topology.Diffeomorph.Translation
-import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
+public import DifferentialGeometry.Topology.Diffeomorph.Translation
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,6 @@ open scoped ContDiff Manifold
 
 namespace PartialDiffeomorph
 
-open DifferentialGeometry.Topology.Manifold
 
 variable {E F H G M N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]

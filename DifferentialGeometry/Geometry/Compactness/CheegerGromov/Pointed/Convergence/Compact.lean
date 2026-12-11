@@ -1,23 +1,27 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
+
+public section
+
+
 
 set_option autoImplicit false
 
 noncomputable section
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 open Filter Set
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem PointedRiemannianConvergenceMaps.noncompact_of_escaping_points
+theorem noncompact_of_escaping_points
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
@@ -44,4 +48,4 @@ theorem PointedRiemannianConvergenceMaps.noncompact_of_escaping_points
     ⟨z, mem_univ z, (hei z).symm.trans hz⟩
   exact (not_le.mpr hiR) (ENNReal.toReal_le_of_le_ofReal hR.le (hi.2 hx))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps

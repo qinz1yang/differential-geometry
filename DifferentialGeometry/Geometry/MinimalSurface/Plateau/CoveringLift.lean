@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Topology.Covering.SmoothLift
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Topology.Covering.SmoothLift
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -41,8 +45,6 @@ private theorem immersed_parameter_of_smooth_lift
 variable {E M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace N] [ChartedSpace E N]
 
-/-- A continuous lift through a local diffeomorphism preserves smoothness,
-embeddedness, and the nonzero periodic parameter derivative of the same loop. -/
 theorem IsSmoothEmbeddedLoop.of_lift_through_localDiffeomorph
     {γ : freeLoop M} (hγ : IsSmoothEmbeddedLoop (E := E) γ) {p : N → M}
     (hps : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ p)

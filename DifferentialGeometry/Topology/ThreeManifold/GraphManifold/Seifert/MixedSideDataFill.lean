@@ -1,23 +1,15 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataTube
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolid
+module
 
-/-!
-# The cap filling and the capped solid torus of one side of a mixed split
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFill
+public import DifferentialGeometry.Topology.Schoenflies.BallFilling
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane N2f, tier 2. The texts of `MoveSplitCappedSideModelFill` and
-`MoveSplitCappedSideModelSolid` for a mixed split site `(σ, h, SD)`: the fake region `fakeSet` is
-open and preconnected, the ball filling `exists_capFill`, the chart data `SideCap` of one side and
-the model map `solMap` (cap formula on the fake region, lift into the core elsewhere), which agree
-near the level two (`fake_eq_real`).
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
@@ -25,17 +17,17 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 
-open GC.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
-  discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
-  sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
-  sgnR_mul_lt_three sqrt_three_half_sq sqrt_three_half_lt_one seamHeight_pos_of_lt
-  seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq)
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val
+ discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants
+ sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul
+ sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt
+ seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq)
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   {j : Fin σ.toTorus.pairing.count} {b : Bool} (h : σ.IsSplitSeam j b) (SD : σ.SplitData h)
@@ -104,7 +96,7 @@ theorem exists_capFill (t : Bool) :
         G x = torusPD q) ∧
       ∃ V : Set E3, IsOpen V ∧ sphere (0 : E3) 1 ⊆ V ∧ V ⊆ shellSet ∧
         ∀ x ∈ V, G x = σ.shellMap h SD hlin t x := by
-  obtain ⟨F, hFs, hF⟩ := σ.exists_shellPD h SD hlin t
+  obtain ⟨F, hFs, hF⟩ := σ.exists_partialDiffeomorph_shellMap h SD hlin t
   set D := σ.fakeSet h t with hD
   set U := torusPD '' D with hU
   have hDsrc : D ⊆ torusPD.source := fun q hq => show ‖q.1‖ < 4 by linarith [hq.1]
@@ -167,8 +159,8 @@ theorem exists_capFill (t : Bool) :
     have hpn : ‖(p : E3)‖ = 1 := norm_eq_of_mem_sphere p
     have hdir : shellDir t (p : E3) = (p, σ.sideLevel h t q) := by
       refine Prod.ext ?_ ?_
-      · change Manifold.sphereDirection poleS2 (p : E3) = p
-        have := Manifold.sphereDirection_pos_smul poleS2 p one_pos
+      · change Manifold.sphereDirection SphericalCapping.poleS2 (p : E3) = p
+        have := Manifold.sphereDirection_pos_smul SphericalCapping.poleS2 p one_pos
         rwa [one_smul] at this
       · change 2 * sgnR t * ‖(p : E3)‖ = _
         rw [hpn, hL]
@@ -208,7 +200,7 @@ theorem exists_capFill (t : Bool) :
         have := hinj q ⟨hq.1.le, by rw [hlev, hxn]; norm_num⟩ q' hq'.1 he.symm
         rw [this, hxn] at hlev
         linarith [hq'.2]
-  obtain ⟨G, -, hGcb, V, hV, hSV, hVs, hGV⟩ := exists_ballFill_of_shell F
+  obtain ⟨G, -, hGcb, V, hV, hSV, hVs, hGV⟩ := DifferentialGeometry.Topology.exists_diffeomorph_ball_eq_of_frontier F
     (by rw [hFs]; exact sphere_subset_shellSet) hUo hUb hUc hfront hin hout
   refine ⟨G, ?_, ?_, V, hV, hSV, by rwa [hFs] at hVs, fun x hx => (hGV hx).trans (hF x)⟩
   · intro q hq3 hq2
@@ -233,7 +225,7 @@ end
 
 section
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCharts
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
   {j : Fin σ.toTorus.pairing.count} {b : Bool} (h : σ.IsSplitSeam j b) (SD : σ.SplitData h)
@@ -254,7 +246,7 @@ structure SideCap (t : Bool) where
     ∃ z : S2, Φ x = coreMap K ((σ.splitCharts SD hlin).tubeMap (z, sgnR t * ‖x‖))
   shell' : ∀ x : E3, 1 + r / 2 ≤ ‖x‖ → ‖x‖ < 5 / 2 →
     Φ x = coreMap K ((σ.splitCharts SD hlin).tubeMap
-      (Manifold.sphereDirection poleS2 x, sgnR t * ‖x‖))
+      (Manifold.sphereDirection SphericalCapping.poleS2 x, sgnR t * ‖x‖))
   G : E3 ≃ₘ[ℝ] E3
   G_ball : ∀ q : ℂ × Circle, ‖q.1‖ < 3 → sgnR t * σ.sideLevel h t q ≤ 2 →
     ‖G.symm (torusPD q)‖ ≤ 1
@@ -317,7 +309,7 @@ theorem isLocalDiffeomorphAt_coreMap_liftMap {t : Bool} {q : ℂ × Circle}
   have hd := σ.sideDom_of_mem_liftDom h hq
   exact (σ.isLocalDiffeomorphAt_liftMap_of_mem h SD hlin hq).comp (𝓡 3) N.Carrier
     (isLocalDiffeomorphAt_coreMap K ⟨_, liftMap_mem_core hd hlev⟩
-      (isInteriorPoint_of_forall_ne K _ fun c z => liftMap_ne_boundarySphere hd hlev c z))
+      (SphericalCapping.isInteriorPoint_core_of_forall_ne K _ fun c z => liftMap_ne_boundarySphere hd hlev c z))
 
 namespace SideCap
 
@@ -359,9 +351,9 @@ theorem fake_eq_real {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) (hV : S.G.symm (to
   rw [S.shell' _ (by rw [hn]; linarith [hxs.1]) (by rw [hn]; linarith [hxs.2])]
   congr 2
   refine Prod.ext ?_ ?_
-  · change Manifold.sphereDirection poleS2 ((2 : ℝ) • x) = Manifold.sphereDirection poleS2 x
-    conv_lhs => rw [← Manifold.norm_smul_sphereDirection poleS2 hx0, smul_smul]
-    exact Manifold.sphereDirection_pos_smul poleS2 _ (by positivity)
+  · change Manifold.sphereDirection SphericalCapping.poleS2 ((2 : ℝ) • x) = Manifold.sphereDirection SphericalCapping.poleS2 x
+    conv_lhs => rw [← Manifold.norm_smul_sphereDirection SphericalCapping.poleS2 hx0, smul_smul]
+    exact Manifold.sphereDirection_pos_smul SphericalCapping.poleS2 _ (by positivity)
   · change sgnR t * ‖(2 : ℝ) • x‖ = 2 * sgnR t * ‖x‖
     rw [hn]
     ring
@@ -370,4 +362,4 @@ end SideCap
 
 end
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

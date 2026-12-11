@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.LieGroup.Orthogonal.LieAlgebra
-import Mathlib.RepresentationTheory.Continuous.Basic
+module
+
+public import Mathlib.RepresentationTheory.Continuous.Basic
+public import DifferentialGeometry.Geometry.LieGroup.Orthogonal.LieAlgebra
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,15 +13,15 @@ namespace ContRepresentation
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
 
-private local instance selfAdjointNormedAddCommGroup : NormedAddCommGroup (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
+local instance selfAdjointNormedAddCommGroup : NormedAddCommGroup (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
   (selfAdjoint.submodule ℝ (W →L[ℝ] W)).normedAddCommGroup
-private local instance selfAdjointNormedSpace : NormedSpace ℝ (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
+local instance selfAdjointNormedSpace : NormedSpace ℝ (selfAdjoint.submodule ℝ (W →L[ℝ] W)) :=
   (selfAdjoint.submodule ℝ (W →L[ℝ] W)).normedSpace
 
-private def orthogonalConjugationCLM (e : W ≃ₗᵢ[ℝ] W) : (W →L[ℝ] W) →L[ℝ] (W →L[ℝ] W) :=
+def orthogonalConjugationCLM (e : W ≃ₗᵢ[ℝ] W) : (W →L[ℝ] W) →L[ℝ] (W →L[ℝ] W) :=
   e.toContinuousLinearEquiv.conjContinuousAlgEquiv.toContinuousLinearEquiv.toContinuousLinearMap
 
-private theorem orthogonalConjugation_mem_selfAdjoint (e : W ≃ₗᵢ[ℝ] W)
+theorem orthogonalConjugation_mem_selfAdjoint (e : W ≃ₗᵢ[ℝ] W)
     (A : selfAdjoint.submodule ℝ (W →L[ℝ] W)) :
     orthogonalConjugationCLM e (A : W →L[ℝ] W) ∈ selfAdjoint.submodule ℝ (W →L[ℝ] W) := by
   have hA : IsSelfAdjoint (A : W →L[ℝ] W) := A.property
@@ -26,7 +30,7 @@ private theorem orthogonalConjugation_mem_selfAdjoint (e : W ≃ₗᵢ[ℝ] W)
   change IsSelfAdjoint (orthogonalConjugationCLM e (A : W →L[ℝ] W))
   exact hmap
 
-private def orthogonalConjugation (e : W ≃ₗᵢ[ℝ] W) :
+def orthogonalConjugation (e : W ≃ₗᵢ[ℝ] W) :
     (selfAdjoint.submodule ℝ (W →L[ℝ] W)) →L[ℝ]
       selfAdjoint.submodule ℝ (W →L[ℝ] W) :=
   ((orthogonalConjugationCLM e).comp (selfAdjoint.submodule ℝ (W →L[ℝ] W)).subtypeL).codRestrict
@@ -102,29 +106,46 @@ private theorem mvfderiv_conjugation_one_apply
       (LinearIsometryEquiv.groupLieAlgebraEquiv U : W →L[ℝ] W) (A w) -
         A ((LinearIsometryEquiv.groupLieAlgebraEquiv U : W →L[ℝ] W) w) := by
   let O := 𝓘(ℝ, skewAdjoint.submodule ℝ (W →L[ℝ] W))
-  have hbase := (LinearIsometryEquiv.contMDiff_toContinuousLinearMap (E := W) (n := 1)
-    (1 : W ≃ₗᵢ[ℝ] W)).mdifferentiableAt (by simp)
+  have hbase : MDifferentiableAt O 𝓘(ℝ, W →L[ℝ] W)
+      (fun g : W ≃ₗᵢ[ℝ] W => (g : W →L[ℝ] W)) 1 :=
+    LinearIsometryEquiv.hasMFDerivAt_toContinuousLinearMap_one.mdifferentiableAt
   have hi : ContMDiff O 𝓘(ℝ, W →L[ℝ] W) 1
       (fun g : W ≃ₗᵢ[ℝ] W => (g.symm : W →L[ℝ] W)) :=
     LinearIsometryEquiv.contMDiff_iff.mp contMDiff_id.inv
-  have hw := (hi.clm_apply (contMDiff_const (c := w)) 1).mdifferentiableAt (by simp)
-  have hAw := (mdifferentiableAt_const (c := (A : W →L[ℝ] W))).clm_apply hw
-  have hAwder := congrArg (fun D => D U)
-    ((mdifferentiableAt_const (c := (A : W →L[ℝ] W))).mvfderiv_clm_apply hw)
-  simp only [mvfderiv_const, ContinuousLinearMap.comp_zero, add_zero,
-    ContinuousLinearMap.comp_apply] at hAwder
-  change mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => (A : W →L[ℝ] W) (g.symm w)) 1 U =
-    (A : W →L[ℝ] W) (mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 U) at hAwder
+  have hw : MDifferentiableAt O 𝓘(ℝ, W)
+      (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 :=
+    (hi.clm_apply (contMDiff_const (c := w)) 1).mdifferentiableAt (by simp)
+  have hlin : MDifferentiableAt 𝓘(ℝ, W) 𝓘(ℝ, W)
+      (fun y : W => A y) ((1 : W ≃ₗᵢ[ℝ] W).symm w) :=
+    mdifferentiableAt_iff_differentiableAt.mpr A.differentiableAt
+  have hAw : MDifferentiableAt O 𝓘(ℝ, W)
+      (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 :=
+    hlin.comp (f := fun g : W ≃ₗᵢ[ℝ] W => g.symm w) (x := (1 : W ≃ₗᵢ[ℝ] W)) hw
+  have hAwder :
+      mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 U =
+        A (mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 U) := by
+    have h := _root_.mvfderiv_comp_apply (1 : W ≃ₗᵢ[ℝ] W) hlin hw U
+    simp only [mvfderiv_eq_fderiv, ContinuousLinearMap.fderiv,
+      ContinuousLinearMap.comp_apply] at h
+    change mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 U =
+      A (mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 U) at h
+    exact h
   rw [LinearIsometryEquiv.mvfderiv_symm_apply_one] at hAwder
+  have hb := congrArg (fun B : W →L[ℝ] W => B (A w))
+    (LinearIsometryEquiv.coe_groupLieAlgebraEquiv U).symm
   have hc := congrArg (fun D => D U) (hbase.mvfderiv_clm_apply hAw)
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
     add_apply] at hc
   change mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g ((A : W →L[ℝ] W) (g.symm w))) 1 U =
     mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => (A : W →L[ℝ] W) (g.symm w)) 1 U +
       mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => (g : W →L[ℝ] W)) 1 U ((A : W →L[ℝ] W) w) at hc
-  rw [hAwder, ← LinearIsometryEquiv.coe_groupLieAlgebraEquiv U] at hc
-  rw [hc, map_neg]
-  exact neg_add_eq_sub _ _
+  have hs := congrArg₂ (fun v z : W => v + z) hAwder hb
+  calc
+    _ = A (-((LinearIsometryEquiv.groupLieAlgebraEquiv U : W →L[ℝ] W) w)) +
+        (LinearIsometryEquiv.groupLieAlgebraEquiv U : W →L[ℝ] W) (A w) := hc.trans hs
+    _ = _ := by
+      rw [map_neg]
+      exact neg_add_eq_sub _ _
 
 theorem coe_mvfderiv_selfAdjointConjugation_one_apply
     (U : GroupLieAlgebra 𝓘(ℝ, skewAdjoint.submodule ℝ (W →L[ℝ] W)) (W ≃ₗᵢ[ℝ] W))

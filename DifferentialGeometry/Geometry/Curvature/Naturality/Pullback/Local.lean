@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
+
+public section
 
 
 set_option autoImplicit false
@@ -9,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)]
@@ -30,7 +33,7 @@ theorem metricRm04StandardAt_pullback_localDiffeo
       [IsManifold I 1 W]
     (Ψ : W ≃ₘ⟮I, I⟯ V) (x : W) (X Y Z W' : TangentSpace I x) :
     metricRm04StandardAt (I := I) (M := W)
-        (Diffeomorph.pullbackMetric (I := I) (g.restrictOpen (I := I) V) Ψ) x X Y Z W' =
+        (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) (g.restrictOpen (I := I) V) Ψ) x X Y Z W' =
       metricRm04StandardAt (I := I) (M := N) g ((Ψ x : V) : N)
         (mfderiv I I (Ψ : W → V) x X) (mfderiv I I (Ψ : W → V) x Y)
         (mfderiv I I (Ψ : W → V) x Z) (mfderiv I I (Ψ : W → V) x W') := by

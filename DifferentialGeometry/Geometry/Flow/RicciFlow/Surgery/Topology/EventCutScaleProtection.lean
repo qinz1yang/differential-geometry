@@ -1,20 +1,35 @@
-import DifferentialGeometry.Geometry.Neck.CapSeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandFrontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBufferedChartTransfer
-import DifferentialGeometry.Topology.RelativeOpenInterior
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBufferedChartTransfer
+public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Components
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapChildGeometry
+public import DifferentialGeometry.Topology.RelativeInterior.RelativeOpenInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSeparation
+public import DifferentialGeometry.Geometry.Neck.CapSeparation
+
+public section
 
 noncomputable section
+
 open Set Manifold Filter
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
 theorem GeometricCutoffRecord.scalar_sublevel_mem_interior_core
     (R : GeometricCutoffRecord H i p) {L : ℝ}
@@ -35,12 +50,12 @@ theorem GeometricCutoffRecord.scalar_sublevel_mem_interior_core
   apply interior_maximal hsub hopen
   intro hm
   obtain ⟨j, q, heq⟩ := mem_iUnion.mp hm
-  let z : neckBuffer (R.delta j) := ⟨(q.1, q.2.val), R.tube_in_buffer j q⟩
+  let z : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (R.delta j) := ⟨(q.1, q.2.val), R.tube_in_buffer j q⟩
   have hwide : 2 ≤ (R.delta j)⁻¹ := by
     have hh := inv_anti₀ (R.delta_pos j) (hδ j)
     norm_num at hh
     exact hh
-  have hz : z ∈ neckClosedTest (R.delta j) := by
+  have hz : z ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest (R.delta j) := by
     change -(R.delta j)⁻¹ ≤ q.2.val ∧ q.2.val ≤ (R.delta j)⁻¹
     constructor <;> linarith [q.2.property.1, q.2.property.2]
   have hk : 2 ≤ R.order j := by
@@ -57,10 +72,10 @@ theorem GeometricCutoffRecord.scalar_sublevel_mem_interior_core
     linarith
   exact (not_lt_of_ge (hlow.trans hx)) (hscale j)
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem MetricCutCapEvent.subset_interior_old_of_isPreconnected
-    (E : MetricCutCapEvent P Q a s) (hOld : E.old = E.transition.trace.retainedCore)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.subset_interior_old_of_isPreconnected
+    (E : EventData.MetricCutCapEvent P Q a s) (hOld : E.old = E.transition.trace.retainedCore)
     {K : Set E.incoming.terminalRegularOpen} (hK : IsPreconnected K)
     (hcore : ∀ x ∈ K, x.val ∈ interior E.transition.trace.tubes.core)
     {x : E.incoming.terminalRegularOpen} (hx : x ∈ K) {q : Q.Carrier}
@@ -104,14 +119,14 @@ theorem GeometricCutoffRecord.exists_survivor_partialDiffeomorph_of_scalar_upper
     (hscalar : ∀ y ∈ K, metricScalarAt (H.event i).terminal.metric y ≤ L)
     {x : (H.event i).incoming.terminalRegularOpen} (hx : x ∈ K)
     {q : (H.stage i.succ).Carrier} (hcross : (H.event i).RegularCrossing x.val q) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       K ⊆ F.source ∧ F x = q ∧
       (∀ y ∈ F.source, (H.event i).RegularCrossing y.val (F y)) ∧
-      ∀ y ∈ F.source, ∀ v w : TangentSpace ThreeModel y,
+      ∀ y ∈ F.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         (H.event i).outputMetric.inner (F y)
-          (mfderiv ThreeModel ThreeModel (F : _ → _) y v)
-          (mfderiv ThreeModel ThreeModel (F : _ → _) y w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y w) =
             (H.event i).terminal.metric.inner y v w := by
   have hKold := R.subset_interior_old_of_scalar_upper_bound hOld hδ hscale hK hscalar hx hcross
   let W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen :=
@@ -138,19 +153,19 @@ theorem GeometricCutoffRecord.exists_survivor_neighborhood_of_scalar_upper_bound
     (hscalar : ∀ y ∈ K, metricScalarAt (H.event i).terminal.metric y ≤ L)
     {x : (H.event i).incoming.terminalRegularOpen} (hx : x ∈ K)
     {q : (H.stage i.succ).Carrier} (hcross : (H.event i).RegularCrossing x.val q) :
-    ∃ (F : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ (F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞)
       (V : Set (H.event i).incoming.terminalRegularOpen),
       IsOpen V ∧ K ⊆ V ∧ closure V ⊆ F.source ∧ IsCompact (closure V) ∧
       F x = q ∧
       (∀ y ∈ F.source, (H.event i).RegularCrossing y.val (F y)) ∧
-      ∀ y ∈ F.source, ∀ v w : TangentSpace ThreeModel y,
+      ∀ y ∈ F.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
         (H.event i).outputMetric.inner (F y)
-          (mfderiv ThreeModel ThreeModel (F : _ → _) y v)
-          (mfderiv ThreeModel ThreeModel (F : _ → _) y w) =
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y w) =
             (H.event i).terminal.metric.inner y v w := by
   let : LocallyCompactSpace (H.event i).incoming.terminalRegularOpen :=
-    ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
+    ChartedSpace.locallyCompactSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace (H.event i).incoming.terminalRegularOpen
   obtain ⟨F, hKF, hpoint, hcrossF, hmetric⟩ :=
     R.exists_survivor_partialDiffeomorph_of_scalar_upper_bound hOld hδ hscale hK hscalar hx hcross
   obtain ⟨V, hV, hKV, hVF, hcompact⟩ :=
@@ -169,22 +184,22 @@ theorem GeometricCutoffRecord.exists_survivor_chart_of_scalar_upper_bound
     {L : ℝ} (hδ : ∀ j, R.delta j ≤ 1 / 2)
     (hscale : ∀ j, L < (1 - 4323 * R.delta j) * (R.neck j).scale)
     (φ : X → (H.event i).incoming.terminalRegularOpen)
-    (hφ : IsSmoothEmbedding I ThreeModel ∞ φ)
+    (hφ : IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ φ)
     (hscalar : ∀ y, metricScalarAt (H.event i).terminal.metric (φ y) ≤ L)
     (x : X) {q : (H.stage i.succ).Carrier}
     (hcross : (H.event i).RegularCrossing (φ x).val q) :
-    ∃ F : PartialDiffeomorph ThreeModel ThreeModel
+    ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
       range φ ⊆ F.source ∧
       ∃ ψ : X → (H.stage i.succ).Carrier, ψ = (F : _ → _) ∘ φ ∧
-        IsSmoothEmbedding I ThreeModel ∞ ψ ∧ ψ x = q ∧
+        IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ψ ∧ ψ x = q ∧
         (∀ y, (H.event i).RegularCrossing (φ y).val (ψ y)) ∧
         (∀ K : Set X, ψ '' K = (F : _ → _) '' (φ '' K)) ∧
         ∀ (y : X) (v w : TangentSpace I y),
-          (H.event i).outputMetric.inner (ψ y) (mfderiv I ThreeModel ψ y v)
-            (mfderiv I ThreeModel ψ y w) =
-          (H.event i).terminal.metric.inner (φ y) (mfderiv I ThreeModel φ y v)
-            (mfderiv I ThreeModel φ y w) := by
+          (H.event i).outputMetric.inner (ψ y) (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ y v)
+            (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ y w) =
+          (H.event i).terminal.metric.inner (φ y) (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ y v)
+            (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ y w) := by
   have hscalar' : ∀ z ∈ range φ, metricScalarAt (H.event i).terminal.metric z ≤ L := by
     rintro z ⟨y, rfl⟩
     exact hscalar y
@@ -201,26 +216,25 @@ theorem GeometricCutoffRecord.exists_survivor_chart_of_scalar_upper_bound
   · intro y v w
     exact (H.event i).survivor_chart_metric_inner F hmetric φ hφ.contMDiff hsource y v w
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 theorem exists_cutoff_cap_separation_tolerance_of_subset
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L →
           (interior L).Nonempty →
-          frontier L = range (fun z : Sphere 2 => boundary.map (z, s)) →
+          frontier L = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => boundary.map (z, s)) →
           ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
             c * q ≤ metricScalarAt (H.event i).terminal.metric pb →
@@ -228,8 +242,8 @@ theorem exists_cutoff_cap_separation_tolerance_of_subset
               riemannianEDistOf (scaleMetric q hq (H.event i).terminal.metric) x y ≤ ENNReal.ofReal D) →
             ∀ j, Disjoint (Subtype.val '' K)
               ((H.event i).transition.trace.tubes.tube j ''
-                {z : TubeDomain | z.2.val ∈ Icc (-1 : ℝ) 1}) := by
-  obtain ⟨eta, heta, hsep⟩ := exists_neck_cap_separation_tolerance_of_subset hC hD hc
+                {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | z.2.val ∈ Icc (-1 : ℝ) 1}) := by
+  obtain ⟨eta, heta, hsep⟩ := Geometry.Neck.exists_neck_cap_separation_tolerance_of_subset hC hD hc
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro H i parameters R hδ epsb pb boundary hb s hs L K hLK hL hLi hfront q hq hscalar hboundary hdiam j
   have hsmall : R.delta j < 1 / 11 :=
@@ -253,15 +267,15 @@ theorem exists_cutoff_cap_separation_tolerance_of_subset
 
 theorem exists_cutoff_cap_separation_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (K : Set (H.event i).incoming.terminalRegularOpen), IsCompact K →
           (interior K).Nonempty →
-          frontier K = range (fun z : Sphere 2 => boundary.map (z, s)) →
+          frontier K = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => boundary.map (z, s)) →
           ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
             c * q ≤ metricScalarAt (H.event i).terminal.metric pb →
@@ -269,7 +283,7 @@ theorem exists_cutoff_cap_separation_tolerance
               riemannianEDistOf (scaleMetric q hq (H.event i).terminal.metric) x y ≤ ENNReal.ofReal D) →
             ∀ j, Disjoint (Subtype.val '' K)
               ((H.event i).transition.trace.tubes.tube j ''
-                {z : TubeDomain | z.2.val ∈ Icc (-1 : ℝ) 1}) := by
+                {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | z.2.val ∈ Icc (-1 : ℝ) 1}) := by
   obtain ⟨eta, heta, hsep⟩ := exists_cutoff_cap_separation_tolerance_of_subset hC hD hc
   refine ⟨eta, heta, ?_⟩
   intro H i parameters R hδ epsb pb boundary hb s hs K hK hKi hfront q hq hscalar hboundary hdiam
@@ -278,16 +292,16 @@ theorem exists_cutoff_cap_separation_tolerance
 
 theorem exists_cutoff_cap_protection_tolerance_of_subset
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L → IsPreconnected K →
           (interior L).Nonempty →
-          frontier L = range (fun z : Sphere 2 => boundary.map (z, s)) →
+          frontier L = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => boundary.map (z, s)) →
           ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
             c * q ≤ metricScalarAt (H.event i).terminal.metric pb →
@@ -305,7 +319,7 @@ theorem exists_cutoff_cap_protection_tolerance_of_subset
   apply (H.event i).subset_interior_old_of_isPreconnected hOld hconn _ hx hcross
   intro z hz
   let T := (H.event i).transition.trace.tubes
-  let bands := ⋃ j, T.tube j '' {w : TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}
+  let bands := ⋃ j, T.tube j '' {w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}
   have hopen : IsOpen bandsᶜ := T.isCompact_iUnion_closedBand.isClosed.isOpen_compl
   have hsub : bandsᶜ ⊆ T.core := by
     intro w hw
@@ -320,16 +334,16 @@ theorem exists_cutoff_cap_protection_tolerance_of_subset
 
 theorem exists_cutoff_cap_protection_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (K : Set (H.event i).incoming.terminalRegularOpen), IsCompact K → IsPreconnected K →
           (interior K).Nonempty →
-          frontier K = range (fun z : Sphere 2 => boundary.map (z, s)) →
+          frontier K = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => boundary.map (z, s)) →
           ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
             c * q ≤ metricScalarAt (H.event i).terminal.metric pb →
@@ -345,7 +359,7 @@ theorem exists_cutoff_cap_protection_tolerance
   exact hprotect H i parameters R hOld hδ epsb pb boundary hb s hs K K Subset.rfl hK hconn
     hKi hfront q hq hscalar hboundary hdiam
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
@@ -353,24 +367,23 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v w z
 
 theorem exists_cutoff_cap_survivor_chart_tolerance_of_subset
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L → IsPreconnected K →
           (interior L).Nonempty →
-          frontier L = range (fun b : Sphere 2 => boundary.map (b, s)) →
+          frontier L = range (fun b : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => boundary.map (b, s)) →
           ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
             c * q ≤ metricScalarAt (H.event i).terminal.metric pb →
@@ -383,24 +396,24 @@ theorem exists_cutoff_cap_survivor_chart_tolerance_of_subset
                 {Y : Type w} [TopologicalSpace Y] {I : ModelWithCorners ℝ G Y}
                 {X : Type z} [TopologicalSpace X] [ChartedSpace Y X]
                 (φ : X → (H.event i).incoming.terminalRegularOpen),
-                IsSmoothEmbedding I ThreeModel ∞ φ → range φ ⊆ K →
-                ∃ F : PartialDiffeomorph ThreeModel ThreeModel
+                IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ φ → range φ ⊆ K →
+                ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                     (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
                   K ⊆ F.source ∧ F x = y ∧
                   (∀ a ∈ F.source, (H.event i).RegularCrossing a.val (F a)) ∧
                   (∀ b : (H.event i).old, (H.event i).oldTerminal b ∈ F.source →
                     F ((H.event i).oldTerminal b) = (H.event i).oldOutput b) ∧
                   ∃ ψ : X → (H.stage i.succ).Carrier, ψ = (F : _ → _) ∘ φ ∧
-                    IsSmoothEmbedding I ThreeModel ∞ ψ ∧
+                    IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ψ ∧
                     (∀ a, (H.event i).RegularCrossing (φ a).val (ψ a)) ∧
                     (∀ (a : X) (b : (H.event i).old), (H.event i).oldTerminal b = φ a →
                       ψ a = (H.event i).oldOutput b) ∧
                     (∀ A : Set X, ψ '' A = (F : _ → _) '' (φ '' A)) ∧
                     ∀ (a : X) (v w : TangentSpace I a),
-                      (H.event i).outputMetric.inner (ψ a) (mfderiv I ThreeModel ψ a v)
-                        (mfderiv I ThreeModel ψ a w) =
-                        (H.event i).terminal.metric.inner (φ a) (mfderiv I ThreeModel φ a v)
-                          (mfderiv I ThreeModel φ a w) := by
+                      (H.event i).outputMetric.inner (ψ a) (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ a v)
+                        (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ a w) =
+                        (H.event i).terminal.metric.inner (φ a) (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ a v)
+                          (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ a w) := by
   obtain ⟨eta, heta, hprotect⟩ := exists_cutoff_cap_protection_tolerance_of_subset hC hD hc
   refine ⟨eta, heta, ?_⟩
   intro H i parameters R hOld hδ epsb pb boundary hb s hs L K hLK hL hconn hLi hfront
@@ -425,16 +438,16 @@ theorem exists_cutoff_cap_survivor_chart_tolerance_of_subset
 
 theorem exists_cutoff_cap_survivor_chart_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (K : Set (H.event i).incoming.terminalRegularOpen), IsCompact K → IsPreconnected K →
           (interior K).Nonempty →
-          frontier K = range (fun b : Sphere 2 => boundary.map (b, s)) →
+          frontier K = range (fun b : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => boundary.map (b, s)) →
           ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
             c * q ≤ metricScalarAt (H.event i).terminal.metric pb →
@@ -447,24 +460,24 @@ theorem exists_cutoff_cap_survivor_chart_tolerance
                 {Y : Type w} [TopologicalSpace Y] {I : ModelWithCorners ℝ G Y}
                 {X : Type z} [TopologicalSpace X] [ChartedSpace Y X]
                 (φ : X → (H.event i).incoming.terminalRegularOpen),
-                IsSmoothEmbedding I ThreeModel ∞ φ → range φ ⊆ K →
-                ∃ F : PartialDiffeomorph ThreeModel ThreeModel
+                IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ φ → range φ ⊆ K →
+                ∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                     (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
                   K ⊆ F.source ∧ F x = y ∧
                   (∀ a ∈ F.source, (H.event i).RegularCrossing a.val (F a)) ∧
                   (∀ b : (H.event i).old, (H.event i).oldTerminal b ∈ F.source →
                     F ((H.event i).oldTerminal b) = (H.event i).oldOutput b) ∧
                   ∃ ψ : X → (H.stage i.succ).Carrier, ψ = (F : _ → _) ∘ φ ∧
-                    IsSmoothEmbedding I ThreeModel ∞ ψ ∧
+                    IsSmoothEmbedding I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ ψ ∧
                     (∀ a, (H.event i).RegularCrossing (φ a).val (ψ a)) ∧
                     (∀ (a : X) (b : (H.event i).old), (H.event i).oldTerminal b = φ a →
                       ψ a = (H.event i).oldOutput b) ∧
                     (∀ A : Set X, ψ '' A = (F : _ → _) '' (φ '' A)) ∧
                     ∀ (a : X) (v w : TangentSpace I a),
-                      (H.event i).outputMetric.inner (ψ a) (mfderiv I ThreeModel ψ a v)
-                        (mfderiv I ThreeModel ψ a w) =
-                        (H.event i).terminal.metric.inner (φ a) (mfderiv I ThreeModel φ a v)
-                          (mfderiv I ThreeModel φ a w) := by
+                      (H.event i).outputMetric.inner (ψ a) (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ a v)
+                        (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel ψ a w) =
+                        (H.event i).terminal.metric.inner (φ a) (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ a v)
+                          (mfderiv I DifferentialGeometry.Topology.Manifold.Background.ThreeModel φ a w) := by
   obtain ⟨eta, heta, hchart⟩ := exists_cutoff_cap_survivor_chart_tolerance_of_subset hC hD hc
   refine ⟨eta, heta, ?_⟩
   intro H i parameters R hOld hδ epsb pb boundary hb s hs K hK hconn hKi hfront
@@ -472,31 +485,29 @@ theorem exists_cutoff_cap_survivor_chart_tolerance
   exact hchart H i parameters R hOld hδ epsb pb boundary hb s hs K K Subset.rfl hK hconn
     hKi hfront q hq hscalar hboundary hdiam
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem exists_cutoff_cap_protection_tolerance_of_scaled_subset
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (q : ℝ) (hq : 0 < q) (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (scaleMetric q hq (H.event i).terminal.metric) epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (scaleMetric q hq (H.event i).terminal.metric) epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L → IsPreconnected K →
           (interior L).Nonempty →
-          frontier L = range (fun z : Sphere 2 => boundary.map (z, s)) →
+          frontier L = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => boundary.map (z, s)) →
           (∀ x ∈ K, metricScalarAt (scaleMetric q hq (H.event i).terminal.metric) x ≤ C) →
           c ≤ metricScalarAt (scaleMetric q hq (H.event i).terminal.metric) pb →
           (∀ x ∈ K, ∀ y ∈ K,
@@ -514,12 +525,12 @@ theorem exists_cutoff_cap_protection_tolerance_of_scaled_subset
     intro z v w
     simp only [scaleMetric_inner]
     field_simp
-  let nk : SpatialNeck (H.event i).terminal.metric epsb pb :=
+  let nk : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb :=
     heq ▸ boundary.scaleMetric q⁻¹ (inv_pos.mpr hq)
   have hmap : nk.map = boundary.map := by
-    have hcast {g h : SmoothRiemannianMetric ThreeModel (H.event i).incoming.terminalRegularOpen}
-        (e : g = h) (n : SpatialNeck g epsb pb) :
-        (e ▸ n : SpatialNeck h epsb pb).map = n.map := by
+    have hcast {g h : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel (H.event i).incoming.terminalRegularOpen}
+        (e : g = h) (n : Geometry.Neck.SpatialNeck g epsb pb) :
+        (e ▸ n : Geometry.Neck.SpatialNeck h epsb pb).map = n.map := by
       cases e
       rfl
     exact (hcast heq (boundary.scaleMetric q⁻¹ (inv_pos.mpr hq))).trans rfl
@@ -535,20 +546,20 @@ theorem exists_cutoff_cap_protection_tolerance_of_scaled_subset
 
 theorem exists_cutoff_separation_tolerance_of_ricci_lower_bound
     {C D κ : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hκ : 0 < κ) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (∀ j, R.delta j ≤ eta) →
       ∀ (K : Set (H.event i).incoming.terminalRegularOpen) (q : ℝ) (hq : 0 < q),
         (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
         (∀ x ∈ K, ∀ y ∈ K,
           riemannianEDistOf (scaleMetric q hq (H.event i).terminal.metric) x y ≤ ENNReal.ofReal D) →
-        ∀ z ∈ K, (∀ v : TangentSpace ThreeModel z,
+        ∀ z ∈ K, (∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           κ * q * (H.event i).terminal.metric.inner z v v ≤
             ricciTensor (H.event i).terminal.metric z v v) →
         ∀ j, Disjoint (Subtype.val '' K)
           ((H.event i).transition.trace.tubes.tube j ''
-            {w : TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}) := by
-  obtain ⟨eta, heta, hsep⟩ := exists_neck_separation_tolerance_of_ricci_lower_bound hC hD hκ
+            {w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}) := by
+  obtain ⟨eta, heta, hsep⟩ := Geometry.Neck.exists_neck_separation_tolerance_of_ricci_lower_bound hC hD hκ
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro H i parameters R hδ K q hq hscalar hdiam z hz hRic j
   have hsmall : R.delta j < 1 / 11 :=
@@ -571,7 +582,7 @@ theorem exists_cutoff_separation_tolerance_of_ricci_lower_bound
 
 theorem exists_cutoff_protection_tolerance_of_ricci_lower_bound
     {C D κ : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hκ : 0 < κ) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
@@ -580,7 +591,7 @@ theorem exists_cutoff_protection_tolerance_of_ricci_lower_bound
         (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
         (∀ x ∈ K, ∀ y ∈ K,
           riemannianEDistOf (scaleMetric q hq (H.event i).terminal.metric) x y ≤ ENNReal.ofReal D) →
-        ∀ z ∈ K, (∀ v : TangentSpace ThreeModel z,
+        ∀ z ∈ K, (∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel z,
           κ * q * (H.event i).terminal.metric.inner z v v ≤
             ricciTensor (H.event i).terminal.metric z v v) →
         ∀ x ∈ K, ∀ y : (H.stage i.succ).Carrier,
@@ -593,7 +604,7 @@ theorem exists_cutoff_protection_tolerance_of_ricci_lower_bound
   apply (H.event i).subset_interior_old_of_isPreconnected hOld hconn _ hx hcross
   intro w hw
   let T := (H.event i).transition.trace.tubes
-  let bands := ⋃ j, T.tube j '' {a : TubeDomain | a.2.val ∈ Icc (-1 : ℝ) 1}
+  let bands := ⋃ j, T.tube j '' {a : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | a.2.val ∈ Icc (-1 : ℝ) 1}
   have hopen : IsOpen bandsᶜ := T.isCompact_iUnion_closedBand.isClosed.isOpen_compl
   have hsub : bandsᶜ ⊆ T.core := by
     intro a ha
@@ -606,23 +617,22 @@ theorem exists_cutoff_protection_tolerance_of_ricci_lower_bound
   obtain ⟨j, hj⟩ := mem_iUnion.mp hm
   exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hw) hj
 
-
 section
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
 
-theorem MetricCutCapEvent.exists_survivor_partialDiffeomorph_or_discarded_of_isPreconnected
-    (E : MetricCutCapEvent P Q a s) (hOld : E.old = E.transition.trace.retainedCore)
+theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.exists_survivor_partialDiffeomorph_or_discarded_of_isPreconnected
+    (E : EventData.MetricCutCapEvent P Q a s) (hOld : E.old = E.transition.trace.retainedCore)
     {K : Set E.incoming.terminalRegularOpen} (hK : IsPreconnected K)
     (hcore : ∀ x ∈ K, x.val ∈ interior E.transition.trace.tubes.core) :
-    (∃ F : PartialDiffeomorph ThreeModel ThreeModel
+    (∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         E.incoming.terminalRegularOpen Q.Carrier ∞,
       K ⊆ F.source ∧
       (∀ y ∈ F.source, E.RegularCrossing y.val (F y)) ∧
       (∀ z : E.old, E.oldTerminal z ∈ F.source → F (E.oldTerminal z) = E.oldOutput z) ∧
-      ∀ y ∈ F.source, ∀ v w : TangentSpace ThreeModel y,
-        E.outputMetric.inner (F y) (mfderiv ThreeModel ThreeModel (F : _ → _) y v)
-          (mfderiv ThreeModel ThreeModel (F : _ → _) y w) = E.terminal.metric.inner y v w) ∨
+      ∀ y ∈ F.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
+        E.outputMetric.inner (F y) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y v)
+          (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y w) = E.terminal.metric.inner y v w) ∨
     ∀ x ∈ K, ∃ z : E.transition.trace.tubes.core, z.val = x.val ∧
       ∃ d : E.discarded.Carrier,
         E.transition.trace.presentation (E.transition.trace.capping.coreInclusion z) = Sum.inr d := by
@@ -662,38 +672,36 @@ theorem MetricCutCapEvent.exists_survivor_partialDiffeomorph_or_discarded_of_isP
       obtain ⟨w, _, hw, _⟩ := E.exists_oldTerminal_eq_of_mem_interior_retained hOld x hxold
       exact (hc ⟨x, hx, E.oldOutput w, hw⟩).elim
 
-
 end
-
 
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
       ∀ (epsb : ℝ) (pb : (H.event i).incoming.terminalRegularOpen)
-        (boundary : SpatialNeck (H.event i).terminal.metric epsb pb),
+        (boundary : Geometry.Neck.SpatialNeck (H.event i).terminal.metric epsb pb),
         epsb ≤ 1 / 1000 → ∀ s ∈ Ioo (-epsb⁻¹) epsb⁻¹,
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L →
           IsPreconnected K → (interior L).Nonempty →
-          frontier L = range (fun z : Sphere 2 => boundary.map (z, s)) →
+          frontier L = range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => boundary.map (z, s)) →
           ∀ (q : ℝ) (hq : 0 < q),
             (∀ x ∈ K, metricScalarAt (H.event i).terminal.metric x ≤ C * q) →
             c * q ≤ metricScalarAt (H.event i).terminal.metric pb →
             (∀ x ∈ K, ∀ y ∈ K,
               riemannianEDistOf (scaleMetric q hq (H.event i).terminal.metric) x y ≤
                 ENNReal.ofReal D) →
-            (∃ F : PartialDiffeomorph ThreeModel ThreeModel
+            (∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                 (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
               K ⊆ F.source ∧
               (∀ y ∈ F.source, (H.event i).RegularCrossing y.val (F y)) ∧
               (∀ z : (H.event i).old, (H.event i).oldTerminal z ∈ F.source →
                 F ((H.event i).oldTerminal z) = (H.event i).oldOutput z) ∧
-              ∀ y ∈ F.source, ∀ v w : TangentSpace ThreeModel y,
+              ∀ y ∈ F.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
                 (H.event i).outputMetric.inner (F y)
-                  (mfderiv ThreeModel ThreeModel (F : _ → _) y v)
-                  (mfderiv ThreeModel ThreeModel (F : _ → _) y w) =
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y w) =
                     (H.event i).terminal.metric.inner y v w) ∨
             ∀ x ∈ K, ∃ z : (H.event i).transition.trace.tubes.core, z.val = x.val ∧
               ∃ d : (H.event i).discarded.Carrier,
@@ -708,7 +716,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance
   apply (H.event i).exists_survivor_partialDiffeomorph_or_discarded_of_isPreconnected hOld hK
   intro z hz
   let T := (H.event i).transition.trace.tubes
-  let bands := ⋃ j, T.tube j '' {w : TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}
+  let bands := ⋃ j, T.tube j '' {w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}
   have hopen : IsOpen bandsᶜ := T.isCompact_iUnion_closedBand.isClosed.isOpen_compl
   have hsub : bandsᶜ ⊆ T.core := by
     intro w hw
@@ -721,15 +729,41 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance
   obtain ⟨j, hj⟩ := mem_iUnion.mp hm
   exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hz) hj
 
+private theorem ceil_le_of_two_floor_add_four_le (r : ℝ) {n : ℕ}
+    (h : 2 * ⌊r⌋₊ + 4 ≤ n) : ⌈r⌉₊ ≤ n := by
+  have hh := Nat.ceil_le_floor_add_one r
+  omega
+
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.subset_interior_core_of_disjoint_closedBands
+    {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
+    {K : Set E.incoming.terminalRegularOpen}
+    (hdis : ∀ j, Disjoint (Subtype.val '' K)
+      (E.transition.trace.tubes.tube j ''
+        {w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1})) :
+    ∀ z ∈ K, z.val ∈ interior E.transition.trace.tubes.core := by
+  intro z hz
+  let T := E.transition.trace.tubes
+  let bands := ⋃ j, T.tube j '' {w : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}
+  have hopen : IsOpen bandsᶜ := T.isCompact_iUnion_closedBand.isClosed.isOpen_compl
+  have hsub : bandsᶜ ⊆ T.core := by
+    intro w hw
+    change w ∉ ⋃ j, T.removedBand j
+    intro hm
+    obtain ⟨j, a, ha, heq⟩ := mem_iUnion.mp hm
+    exact hw (mem_iUnion.mpr ⟨j, a, ⟨ha.1.le, ha.2.le⟩, heq⟩)
+  apply interior_maximal hsub hopen
+  intro hm
+  obtain ⟨j, hj⟩ := mem_iUnion.mp hm
+  exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hz) hj
 
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_sectional_lower_bound
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
       (parameters : CutoffParameters) (R : GeometricCutoffRecord H i parameters),
       (H.event i).old = (H.event i).transition.trace.retainedCore →
       (∀ j, R.delta j ≤ eta) →
-      ∀ (f : Sphere 2 → (H.event i).incoming.terminalRegularOpen),
-        IsSmoothEmbedding I2 ThreeModel ∞ f →
+      ∀ (f : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → (H.event i).incoming.terminalRegularOpen),
+        IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ f →
         ∀ (L K : Set (H.event i).incoming.terminalRegularOpen), L ⊆ K → IsCompact L →
           IsPreconnected K → (interior L).Nonempty → frontier L = range f →
           ∀ (q : ℝ) (hq : 0 < q),
@@ -737,46 +771,47 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_
             (∀ x ∈ K, ∀ y ∈ K,
               riemannianEDistOf (scaleMetric q hq (H.event i).terminal.metric) x y ≤
                 ENNReal.ofReal D) →
-            (∀ (z : Sphere 2) (u v : TangentSpace I2 z),
+            (∀ (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (u v : TangentSpace DifferentialGeometry.Geometry.Neck.SphereModel z),
               (c * q) * ((H.event i).terminal.metric.inner (f z)
-                (mfderiv I2 ThreeModel f z u) (mfderiv I2 ThreeModel f z u) *
+                (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z u) (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z u) *
                 (H.event i).terminal.metric.inner (f z)
-                  (mfderiv I2 ThreeModel f z v) (mfderiv I2 ThreeModel f z v) -
+                  (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z v) (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z v) -
                 ((H.event i).terminal.metric.inner (f z)
-                  (mfderiv I2 ThreeModel f z u) (mfderiv I2 ThreeModel f z v)) ^ 2) ≤
+                  (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z u) (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z v)) ^ 2) ≤
               metricRm04StandardAt (H.event i).terminal.metric (f z)
-                (mfderiv I2 ThreeModel f z u) (mfderiv I2 ThreeModel f z v)
-                (mfderiv I2 ThreeModel f z v) (mfderiv I2 ThreeModel f z u)) →
-            (∃ F : PartialDiffeomorph ThreeModel ThreeModel
+                (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z u) (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z v)
+                (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z v) (mfderiv DifferentialGeometry.Geometry.Neck.SphereModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel f z u)) →
+            (∃ F : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
                 (H.event i).incoming.terminalRegularOpen (H.stage i.succ).Carrier ∞,
               K ⊆ F.source ∧
               (∀ y ∈ F.source, (H.event i).RegularCrossing y.val (F y)) ∧
               (∀ z : (H.event i).old, (H.event i).oldTerminal z ∈ F.source →
                 F ((H.event i).oldTerminal z) = (H.event i).oldOutput z) ∧
-              ∀ y ∈ F.source, ∀ v w : TangentSpace ThreeModel y,
+              ∀ y ∈ F.source, ∀ v w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel y,
                 (H.event i).outputMetric.inner (F y)
-                  (mfderiv ThreeModel ThreeModel (F : _ → _) y v)
-                  (mfderiv ThreeModel ThreeModel (F : _ → _) y w) =
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y v)
+                  (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (F : _ → _) y w) =
                     (H.event i).terminal.metric.inner y v w) ∨
             ∀ x ∈ K, ∃ z : (H.event i).transition.trace.tubes.core, z.val = x.val ∧
               ∃ d : (H.event i).discarded.Carrier,
                 (H.event i).transition.trace.presentation
                   ((H.event i).transition.trace.capping.coreInclusion z) = Sum.inr d := by
-  obtain ⟨eta, heta, hsep⟩ := exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound hC hD hc
+  obtain ⟨eta, heta, hsep⟩ := Geometry.Neck.exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound hC hD hc
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro H i parameters R hOld hδ f hf L K hLK hL hK hLi hfront q hq hscalar hdiam hsec
-  have hdis (j) : Disjoint (Subtype.val '' K)
-      ((H.event i).transition.trace.tubes.tube j ''
-        {z : TubeDomain | z.2.val ∈ Icc (-1 : ℝ) 1}) := by
+  let E := H.event i
+  let T := E.transition.trace.tubes
+  have hdis (j : T.Index) : Disjoint (Subtype.val '' K)
+      (T.tube j ''
+        {z : DifferentialGeometry.Topology.ThreeManifold.TubeDomain | z.2.val ∈ Icc (-1 : ℝ) 1}) := by
     have hsmall : R.delta j < 1 / 11 :=
       ((hδ j).trans (min_le_right _ _)).trans_lt (by norm_num)
     have hk : ⌈(R.delta j)⁻¹⌉₊ ≤ R.order j := by
-      have hh := Nat.ceil_le_floor_add_one ((R.delta j)⁻¹)
-      have horder := (le_max_right (parameters.modelOrder + 6)
-        (2 * ⌊(R.delta j)⁻¹⌋₊ + 4)).trans (R.order_lower j)
-      omega
+      exact ceil_le_of_two_floor_add_four_le _
+        ((le_max_right (parameters.modelOrder + 6)
+          (2 * ⌊(R.delta j)⁻¹⌋₊ + 4)).trans (R.order_lower j))
     obtain ⟨cut, _, hmap⟩ := (R.neck j).exists_spatialNeck le_rfl hsmall hk
-    have hdis := hsep _ (H.event i).terminal.metric (R.delta j) (R.neck j).center
+    have hdis := hsep _ E.terminal.metric (R.delta j) (R.neck j).center
       ((hδ j).trans (min_le_left _ _)) cut f hf L K hLK hL hLi hfront q hq hscalar hdiam hsec
     apply Set.disjoint_left.mpr
     rintro y ⟨x, hx, rfl⟩ ⟨z, hz, heq⟩
@@ -785,20 +820,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_
     apply Set.disjoint_left.mp hdis hx
     refine ⟨(z.1, z.2.val), ⟨mem_univ _, hz⟩, ?_⟩
     exact (hmap ⟨(z.1, z.2.val), R.tube_in_buffer j z⟩).trans hNx
-  apply (H.event i).exists_survivor_partialDiffeomorph_or_discarded_of_isPreconnected hOld hK
-  intro z hz
-  let T := (H.event i).transition.trace.tubes
-  let bands := ⋃ j, T.tube j '' {w : TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}
-  have hopen : IsOpen bandsᶜ := T.isCompact_iUnion_closedBand.isClosed.isOpen_compl
-  have hsub : bandsᶜ ⊆ T.core := by
-    intro w hw
-    change w ∉ ⋃ j, T.removedBand j
-    intro hm
-    obtain ⟨j, a, ha, heq⟩ := mem_iUnion.mp hm
-    exact hw (mem_iUnion.mpr ⟨j, a, ⟨ha.1.le, ha.2.le⟩, heq⟩)
-  apply interior_maximal hsub hopen
-  intro hm
-  obtain ⟨j, hj⟩ := mem_iUnion.mp hm
-  exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hz) hj
+  exact E.exists_survivor_partialDiffeomorph_or_discarded_of_isPreconnected hOld hK
+    (E.subset_interior_core_of_disjoint_closedBands hdis)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

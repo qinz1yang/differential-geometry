@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
 
-/-!
-On the genuine interior of an extended chart, its original metric tensor is the pullback
-by the actual derivative of the inverse chart, without a boundaryless ambient assumption.
--/
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Model
+
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +16,7 @@ open Manifold Set Bundle
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] {H : Type*}
@@ -42,4 +44,4 @@ theorem boundaryChart_metric_inner_of_interior
   rw [metricFlatModelInChart_apply_of_target g p hyTarget, hframe]
   rfl
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

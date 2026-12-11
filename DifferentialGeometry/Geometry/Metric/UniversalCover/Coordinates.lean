@@ -1,29 +1,29 @@
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+
+public section
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry (SmoothRiemannianMetric)
 open DifferentialGeometry.Geometry.Curvature
   (chartRiemannTensor chartRicciTensor)
-open DifferentialGeometry.Geometry.Operator
-  (chartInvGramMatrix chartGramOnE chartChristoffel)
+open DifferentialGeometry.Geometry.Operator (chartInvGramMatrix)
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramOnE)
+open DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel (chartChristoffel)
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -33,7 +33,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -41,14 +41,14 @@ omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 theorem chartBasisVecFiber_lifted
     (g : SmoothRiemannianMetric I M)
-    (α' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (α' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (i : Fin (Module.finrank ℝ E))
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (hx' : x' ∈ (chartAt H α').source) :
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         α' i x' =
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (M := M)
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (M := M)
         (proj (X := M) α') i (proj (X := M) x') := by
   let _ := g
   have hx'_cover : x' ∈ (coverChartAt α').source := hx'
@@ -56,7 +56,7 @@ theorem chartBasisVecFiber_lifted
       (localSection (M := M) α') ⁻¹' (chartAt H (proj α')).source := by
     have hsrc : ((coverChartAt α') :
         OpenPartialHomeomorph
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).source
+          (DifferentialGeometry.Topology.Covering.UniversalCover M) H).source
         = (localSection α').source ∩
           (localSection α') ⁻¹' (chartAt H (proj α')).source :=
       coverChartAt_source_eq α'
@@ -69,37 +69,37 @@ theorem chartBasisVecFiber_lifted
     rw [Set.mem_preimage, hLS_x'] at hLSchart
     exact hLSchart
   have hLHS_symm :
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           α' i x'
         = (trivializationAt E (TangentSpace I :
-            DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+            DifferentialGeometry.Topology.Covering.UniversalCover M
               → Type _) α').symmL ℝ x'
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) := by
+                (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) := by
     rfl
   have hRHS_symm :
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (M := M)
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) (M := M)
           (proj (X := M) α') i (proj (X := M) x')
         = (trivializationAt E (TangentSpace I : M → Type _)
             (proj α')).symmL ℝ (proj x')
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) := by
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i) := by
     rfl
   rw [hLHS_symm, hRHS_symm]
   have hSymmL :
       ((trivializationAt E (TangentSpace I :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+          DifferentialGeometry.Topology.Covering.UniversalCover M
             → Type _) α').symmL ℝ x' : E →L[ℝ] E)
         = ((trivializationAt E (TangentSpace I : M → Type _)
             (proj α')).symmL ℝ (proj x') : E →L[ℝ] E) := by
     rw [TangentBundle.symmL_trivializationAt_eq_core (I := I)
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (b₀ := α') (b := x') hx',
         TangentBundle.symmL_trivializationAt_eq_core (I := I) (M := M)
           (b₀ := proj α') (b := proj x') hprojx'_chartM]
     exact uc_tangentBundleCore_coordChange_agree (I := I) α' x'
       ⟨hx', mem_chart_source H x'⟩
   have hAt := congrArg
-    (fun L : E →L[ℝ] E => L (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) hSymmL
+    (fun L : E →L[ℝ] E => L (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) hSymmL
   exact hAt
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -107,20 +107,20 @@ omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 theorem chartGramMatrix_lifted
     (g : SmoothRiemannianMetric I M)
-    (α' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (α' : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (i j : Fin (Module.finrank ℝ E))
     (hx' : x' ∈ (chartAt H α').source) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' x' i j =
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (M := M) g
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (M := M) g
         (proj (X := M) α') (proj (X := M) x') i j := by
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' x' i j,
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply
         (I := I) (M := M) g (proj α') (proj x') i j]
   rw [chartBasisVecFiber_lifted (I := I) (M := M) g α' i x' hx',
       chartBasisVecFiber_lifted (I := I) (M := M) g α' j x' hx']
@@ -131,12 +131,12 @@ omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 theorem chartChristoffel_lifted
     (g : SmoothRiemannianMetric I M)
-    (α' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (α' : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (hx' : x' ∈ (chartAt H α').source)
     (i j k : Fin (Module.finrank ℝ E)) :
     chartChristoffel
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' i j k (extChartAt I α' x') =
       chartChristoffel (M := M) g (proj (X := M) α') i j k
         (extChartAt I (proj (X := M) α') (proj (X := M) x')) := by
@@ -145,11 +145,11 @@ theorem chartChristoffel_lifted
   have hy_eq : extChartAt I α' x' = extChartAt I (proj α') (proj x') :=
     extChartAt_proj_eq (I := I) (M := M) α' x'
   rw [show extChartAt I (proj (X := M) α') (proj (X := M) x') = y₀ from hy_eq.symm]
-  rw [DifferentialGeometry.Geometry.Operator.chartChristoffel_def
+  rw [DifferentialGeometry.Geometry.Connection.ChartBridge.chartChristoffel_def
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' i j k y₀,
-      DifferentialGeometry.Geometry.Operator.chartChristoffel_def
+      DifferentialGeometry.Geometry.Connection.ChartBridge.chartChristoffel_def
         (I := I) (M := M) g (proj α') i j k y₀]
   congr 1
   refine Finset.sum_congr rfl ?_
@@ -163,7 +163,7 @@ theorem chartChristoffel_lifted
       (localSection (M := M) α') ⁻¹' (chartAt H (proj α')).source := by
     have hsrc : ((coverChartAt α') :
         OpenPartialHomeomorph
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).source
+          (DifferentialGeometry.Topology.Covering.UniversalCover M) H).source
         = (localSection α').source ∩
           (localSection α') ⁻¹' (chartAt H (proj α')).source :=
       coverChartAt_source_eq α'
@@ -183,21 +183,21 @@ theorem chartChristoffel_lifted
     exact (extChartAt I (proj α')).left_inv hproj_x'_ext
   rw [hsymm_LHS, hsymm_RHS]
   have hGramMatEq :
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' x' =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (M := M) g (proj α') (proj x') := by
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (M := M) g (proj α') (proj x') := by
     ext p q
     exact chartGramMatrix_lifted (I := I) (M := M) g α' x' p q hx'
   have hInvGramEq :
       chartInvGramMatrix
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' x' k l =
         chartInvGramMatrix (M := M) g (proj α') (proj x') k l := by
-    change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    change (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' x')⁻¹ k l =
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
+        (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
           (M := M) g (proj α') (proj x'))⁻¹ k l
     rw [hGramMatEq]
   rw [hInvGramEq]
@@ -205,13 +205,13 @@ theorem chartChristoffel_lifted
   have hGramOnE_eventuallyEq :
       ∀ (p q : Fin (Module.finrank ℝ E)),
         chartGramOnE
-            (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+            (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
             (liftedMetric (I := I) g) α' p q
           =ᶠ[𝓝 y₀]
         chartGramOnE (M := M) g (proj α') p q := by
     intro p q
     set ECov : OpenPartialHomeomorph
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H :=
+        (DifferentialGeometry.Topology.Covering.UniversalCover M) H :=
       coverChartAt α' with hECov_def
     have hContCoverInv : ContinuousAt (ECov.extend I).symm y₀ := by
       have : (ECov.extend I) x' = y₀ := by
@@ -252,10 +252,10 @@ theorem chartChristoffel_lifted
     have hPreBase : (EBase.extend I).symm ⁻¹' (localSection α').target ∈ 𝓝 y₀ :=
       hContBaseInv (hOpenLSTarget.mem_nhds hLSTarget_mem)
     filter_upwards [hPreCover, hPreBase] with y hyCover hyBase
-    change DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
-            (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    change DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix
+            (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
             (liftedMetric (I := I) g) α' ((extChartAt I α').symm y) p q
-        = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (M := M) g (proj α')
+        = DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (M := M) g (proj α')
             ((extChartAt I (proj α')).symm y) p q
     have hConjSymm := (uc_coverChartAt_extend_conjugacy (I := I) α').2
     have hSymmDecomp : (extChartAt I α').symm y =
@@ -283,52 +283,52 @@ theorem chartChristoffel_lifted
       rfl
     rw [hProj_eq]
   have hP_ij_lj :
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
           (chartGramOnE
-            (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+            (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
             (liftedMetric (I := I) g) α' l j) y₀
-        = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (chartGramOnE (M := M) g (proj α') l j) y₀ := by
     change fderiv ℝ
         (chartGramOnE
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' l j) y₀
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
       = fderiv ℝ
           (chartGramOnE (M := M) g (proj α') l j) y₀
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)
     rw [Filter.EventuallyEq.fderiv_eq (hGramOnE_eventuallyEq l j)]
   have hP_ji_li :
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
           (chartGramOnE
-            (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+            (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
             (liftedMetric (I := I) g) α' l i) y₀
-        = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (chartGramOnE (M := M) g (proj α') l i) y₀ := by
     change fderiv ℝ
         (chartGramOnE
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' l i) y₀
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)
       = fderiv ℝ
           (chartGramOnE (M := M) g (proj α') l i) y₀
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E j)
     rw [Filter.EventuallyEq.fderiv_eq (hGramOnE_eventuallyEq l i)]
   have hP_lij :
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
           (chartGramOnE
-            (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+            (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
             (liftedMetric (I := I) g) α' i j) y₀
-        = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l
+        = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l
             (chartGramOnE (M := M) g (proj α') i j) y₀ := by
     change fderiv ℝ
         (chartGramOnE
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' i j) y₀
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l)
       = fderiv ℝ
           (chartGramOnE (M := M) g (proj α') i j) y₀
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E l)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E l)
     rw [Filter.EventuallyEq.fderiv_eq (hGramOnE_eventuallyEq i j)]
   rw [hP_ij_lj, hP_ji_li, hP_lij]
 
@@ -337,21 +337,21 @@ omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 theorem chartChristoffelContraction_lifted
     (g : SmoothRiemannianMetric I M)
-    (α' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (α' : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (hx' : x' ∈ (chartAt H α').source) (v w : E) :
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.chartChristoffelContraction
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' v w (extChartAt I α' x') =
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.chartChristoffelContraction
+      DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
         (M := M) g (proj (X := M) α') v w
         (extChartAt I (proj (X := M) α') (proj (X := M) x')) := by
   classical
-  rw [DifferentialGeometry.Geometry.Riemannian.Geodesic.chartChristoffelContraction_def
+  rw [DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction_def
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' v w (extChartAt I α' x'),
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.chartChristoffelContraction_def
+      DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction_def
         (I := I) (M := M) g (proj α') v w
         (extChartAt I (proj (X := M) α') (proj (X := M) x'))]
   refine Finset.sum_congr rfl ?_
@@ -368,12 +368,12 @@ omit [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 lemma chartChristoffel_lifted_eventuallyEq
     (g : SmoothRiemannianMetric I M)
-    (α' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (α' : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (hx' : x' ∈ (chartAt H α').source)
     (i j k : Fin (Module.finrank ℝ E)) :
     (fun y => chartChristoffel
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' i j k y)
       =ᶠ[𝓝 (extChartAt I α' x')]
     (fun y => chartChristoffel (M := M) g (proj (X := M) α') i j k y) := by
@@ -403,7 +403,7 @@ lemma chartChristoffel_lifted_eventuallyEq
     hTargetOpen.mem_nhds hy₀_target
   filter_upwards [hPreImage, hTargetMem] with y hyPre hyTarget
   set x'_y :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M :=
+      DifferentialGeometry.Topology.Covering.UniversalCover M :=
     (extChartAt I α').symm y with hx'_y_def
   have hx'_y_source : x'_y ∈ (chartAt H α').source := hyPre
   have hExt_x'_y : extChartAt I α' x'_y = y := by
@@ -421,12 +421,12 @@ omit [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 theorem chartRiemannTensor_lifted
     (g : SmoothRiemannianMetric I M)
-    (α' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (α' : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (hx' : x' ∈ (chartAt H α').source)
     (i j k l : Fin (Module.finrank ℝ E)) :
     chartRiemannTensor
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' i j k l (extChartAt I α' x') =
       chartRiemannTensor (M := M) g (proj (X := M) α') i j k l
         (extChartAt I (proj (X := M) α') (proj (X := M) x')) := by
@@ -437,13 +437,13 @@ theorem chartRiemannTensor_lifted
   rw [show extChartAt I (proj (X := M) α') (proj (X := M) x') = y₀ from hy_eq.symm]
   rw [DifferentialGeometry.Geometry.Curvature.chartRiemannTensor_def
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' i j k l y₀,
       DifferentialGeometry.Geometry.Curvature.chartRiemannTensor_def
         (I := I) (M := M) g (proj α') i j k l y₀]
   have hChristAt : ∀ (a b c : Fin (Module.finrank ℝ E)),
       chartChristoffel
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' a b c y₀
         = chartChristoffel (M := M) g (proj α') a b c y₀ := by
     intro a b c
@@ -453,7 +453,7 @@ theorem chartRiemannTensor_lifted
     exact h
   have hChristEvEq : ∀ (a b c : Fin (Module.finrank ℝ E)),
       (fun y => chartChristoffel
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' a b c y)
         =ᶠ[𝓝 y₀]
       (fun y => chartChristoffel (M := M) g (proj α') a b c y) := by
@@ -461,21 +461,21 @@ theorem chartRiemannTensor_lifted
     have := chartChristoffel_lifted_eventuallyEq (I := I) (M := M) g α' x' hx' a b c
     exact this
   have hPartialDeriv : ∀ (n : Fin (Module.finrank ℝ E)) (a b c : Fin (Module.finrank ℝ E)),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) n
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) n
           (chartChristoffel
-            (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+            (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
             (liftedMetric (I := I) g) α' a b c) y₀
-        = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) n
+        = DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) n
             (chartChristoffel (M := M) g (proj α') a b c) y₀ := by
     intro n a b c
     change fderiv ℝ
         (chartChristoffel
-          (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+          (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
           (liftedMetric (I := I) g) α' a b c) y₀
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E n)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E n)
       = fderiv ℝ
           (chartChristoffel (M := M) g (proj α') a b c) y₀
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E n)
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E n)
     rw [Filter.EventuallyEq.fderiv_eq (hChristEvEq a b c)]
   rw [hPartialDeriv j i k l, hPartialDeriv k i j l]
   congr 1
@@ -488,19 +488,19 @@ omit [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 theorem chartRicciTensor_lifted
     (g : SmoothRiemannianMetric I M)
-    (α' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (α' : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    (x' : DifferentialGeometry.Topology.Covering.UniversalCover M)
     (hx' : x' ∈ (chartAt H α').source)
     (i k : Fin (Module.finrank ℝ E)) :
     chartRicciTensor
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' i k (extChartAt I α' x') =
       chartRicciTensor (M := M) g (proj (X := M) α') i k
         (extChartAt I (proj (X := M) α') (proj (X := M) x')) := by
   classical
   rw [DifferentialGeometry.Geometry.Curvature.chartRicciTensor_def
         (I := I)
-        (M := DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+        (M := DifferentialGeometry.Topology.Covering.UniversalCover M)
         (liftedMetric (I := I) g) α' i k (extChartAt I α' x'),
       DifferentialGeometry.Geometry.Curvature.chartRicciTensor_def
         (I := I) (M := M) g (proj α') i k
@@ -509,10 +509,10 @@ theorem chartRicciTensor_lifted
   intro j _
   exact chartRiemannTensor_lifted (I := I) (M := M) g α' x' hx' i j k j
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

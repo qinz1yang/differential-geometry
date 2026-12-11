@@ -1,13 +1,16 @@
-import Mathlib.Topology.IsLocalHomeomorph
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+public section
 
 section
 
 noncomputable section
 open Set Filter Topology
 open scoped Topology
-
 
 theorem IsLocalHomeomorphOn.snd_fiber
     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]

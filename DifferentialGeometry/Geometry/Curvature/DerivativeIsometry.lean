@@ -1,15 +1,34 @@
-import DifferentialGeometry.Geometry.Curvature.LocalIsometry
-import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Curvature.LocalIsometry
+public import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+open DifferentialGeometry.Topology.Manifold
+
+public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Tensor DifferentialGeometry.Topology.Manifold
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Metric.Tensor DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M N : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
@@ -87,4 +106,4 @@ theorem normSq_iterCov_metricRm04_of_metric_isometry_on_open
     ⟨x.val, x.property, hxΦ⟩
   erw [hpoint] at hh
   exact hh
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Curvature

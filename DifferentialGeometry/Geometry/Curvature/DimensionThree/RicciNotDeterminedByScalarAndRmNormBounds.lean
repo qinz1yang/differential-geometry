@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import Mathlib.Tactic
+module
+
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+
+public section
 
 set_option autoImplicit false
 noncomputable section

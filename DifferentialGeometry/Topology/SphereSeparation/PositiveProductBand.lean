@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -42,7 +46,6 @@ theorem ComplementPair.lower_band_subset_left_of_separator_above
   rcases p.subset_left_or_subset_right hC hCS with h | h
   · exact h hq
   · exact False.elim (p.disjoint.le_bot ⟨hzL,h hzC⟩)
-
 
 private theorem vertical_band_image
     {A : Type*} (x : A) (a : ℝ) :

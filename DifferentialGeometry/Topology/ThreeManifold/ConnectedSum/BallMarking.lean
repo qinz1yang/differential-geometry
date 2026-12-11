@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedImageBall
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Basic
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+public import DifferentialGeometry.Topology.ClosedBall.OpenAnnulus
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-private abbrev E₃ := EuclideanSpace ℝ (Fin 3)
+abbrev BallMarking.E₃ := EuclideanSpace ℝ (Fin 3)
 
 theorem isPreconnected_compl_iUnion_of_collar {X : Type*} [TopologicalSpace X]
     [PreconnectedSpace X] {ι : Type*} [Finite ι] (K V : ι → Set X)
@@ -78,60 +82,67 @@ theorem isPreconnected_compl_iUnion_of_collar {X : Type*} [TopologicalSpace X]
 theorem isConnected_shell {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hrank : 1 < Module.rank ℝ E) :
     IsConnected (Metric.ball (0 : E) 2 \ Metric.closedBall (0 : E) 1) := by
-  have hsphere : IsConnected (Metric.sphere (0 : E) 1) :=
-    (isPathConnected_sphere hrank 0 zero_le_one).isConnected
-  have hIoo : IsConnected (Set.Ioo (1 : ℝ) 2) := isConnected_Ioo (by norm_num)
-  have heq : (fun p : E × ℝ => p.2 • p.1) '' (Metric.sphere (0 : E) 1 ×ˢ Set.Ioo (1 : ℝ) 2)
-      = Metric.ball (0 : E) 2 \ Metric.closedBall (0 : E) 1 := by
-    ext y
-    constructor
-    · rintro ⟨⟨v, t⟩, ⟨hv, ht⟩, rfl⟩
-      have hv1 : ‖v‖ = 1 := by simpa [mem_sphere_iff_norm] using hv
-      have ht0 : 0 < t := lt_trans zero_lt_one ht.1
-      refine ⟨?_, ?_⟩
-      · rw [mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos ht0, hv1, mul_one]
-        exact ht.2
-      · rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos ht0, hv1,
-          mul_one]
-        exact not_le.mpr ht.1
-    · intro hy
-      have hy1 : y ∈ Metric.ball (0 : E) 2 := hy.1
-      have hy2 : y ∉ Metric.closedBall (0 : E) 1 := hy.2
-      have hd1 : dist y 0 < 2 := Metric.mem_ball.mp hy1
-      have hd2 : 1 < dist y 0 := by
-        rw [Metric.mem_closedBall] at hy2
-        exact not_le.mp hy2
-      rw [dist_zero_right] at hd1 hd2
-      have hpos : 0 < ‖y‖ := lt_trans zero_lt_one hd2
-      refine ⟨(‖y‖⁻¹ • y, ‖y‖), ⟨?_, ⟨?_, hd1⟩⟩, ?_⟩
-      · rw [mem_sphere_iff_norm]
-        simp only [sub_zero, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hpos),
-          inv_mul_cancel₀ hpos.ne']
-      · exact hd2
-      · simp only [smul_smul, mul_inv_cancel₀ hpos.ne', one_smul]
-  rw [← heq]
-  exact (hsphere.prod hIoo).image _ (by fun_prop)
+  let S : Set E := {x | (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1}
+  have hsphere : IsPathConnected (Metric.sphere (0 : E) 1) :=
+    isPathConnected_sphere hrank 0 zero_le_one
+  have hinterval : IsPathConnected (Set.Ioo (1 / 2 : ℝ) 1) :=
+    (convex_Ioo (1 / 2 : ℝ) 1).isPathConnected
+      ⟨3 / 4, by norm_num, by norm_num⟩
+  have hprod : IsPathConnected
+      ((Metric.sphere (0 : E) 1 ×ˢ Set.Ioo (1 / 2 : ℝ) 1) : Set (E × ℝ)) :=
+    hsphere.prod hinterval
+  have hprodSub : IsPathConnected
+      (univ : Set (Metric.sphere (0 : E) 1 × Set.Ioo (1 / 2 : ℝ) 1)) := by
+    have hpre : IsPathConnected
+        (univ : Set ↥((Metric.sphere (0 : E) 1 ×ˢ Set.Ioo (1 / 2 : ℝ) 1) : Set (E × ℝ))) := by
+      simpa only [Subtype.coe_preimage_self] using hprod.preimage_coe
+        (subset_refl ((Metric.sphere (0 : E) 1 ×ˢ Set.Ioo (1 / 2 : ℝ) 1) : Set (E × ℝ)))
+    simpa using (Homeomorph.Set.prod (Metric.sphere (0 : E) 1)
+      (Set.Ioo (1 / 2 : ℝ) 1)).isPathConnected_image.mpr hpre
+  let e := annulusSphereProductHomeomorph (E := E) (a := (1 / 2 : ℝ)) (by norm_num)
+  have hSsub : IsPathConnected
+      (univ : Set {x : E // (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1}) := by
+    simpa using (e.symm.isPathConnected_image).mpr hprodSub
+  have hS : IsPathConnected S := by
+    have himg := hSsub.image (continuous_subtype_val :
+      Continuous (Subtype.val : {x : E // (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1} → E))
+    rw [image_univ] at himg
+    have hrange : Set.range
+        (Subtype.val : {x : E // (1 / 2 : ℝ) < ‖x‖ ∧ ‖x‖ < 1} → E) = S := by
+      ext x
+      simp [S]
+    simpa [hrange] using himg
+  let f : E ≃ₜ E := Homeomorph.smulOfNeZero (1 / 2 : ℝ) (by norm_num : (1 / 2 : ℝ) ≠ 0)
+  have hpre : f ⁻¹' S = Metric.ball (0 : E) 2 \ Metric.closedBall (0 : E) 1 := by
+    ext x
+    change (1 / 2 < ‖(1 / 2 : ℝ) • x‖ ∧ ‖(1 / 2 : ℝ) • x‖ < 1) ↔
+      x ∈ Metric.ball (0 : E) 2 \ Metric.closedBall (0 : E) 1
+    rw [Set.mem_sdiff, mem_ball, mem_closedBall, dist_zero_right, not_le,
+      norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+    constructor <;> intro hx <;> constructor <;> linarith [hx.1, hx.2]
+  rw [← hpre]
+  exact (f.isPathConnected_preimage.mpr hS).isConnected
 
-structure BallMarking (M : ClosedOrientedManifold.{u} 3) (I : Type v) [Fintype I] where
+structure BallMarking (M : ClosedOrientedManifold.{u} 3) (I : Type v) where
   ball : I → OrientedBallChart M
   reserve_disjoint : ∀ i j, i ≠ j →
-    Disjoint ((ball i).chart '' Metric.closedBall (0 : E₃) 2)
-      ((ball j).chart '' Metric.closedBall (0 : E₃) 1)
+    Disjoint ((ball i).chart '' Metric.closedBall (0 : BallMarking.E₃) 2)
+      ((ball j).chart '' Metric.closedBall (0 : BallMarking.E₃) 1)
 
 namespace BallMarking
 
 variable {M : ClosedOrientedManifold.{u} 3} {I : Type v} [Fintype I] (B : BallMarking M I)
 
-abbrev reserve (i : I) : Set M.Carrier := (B.ball i).chart '' Metric.closedBall (0 : E₃) 2
+abbrev reserve (i : I) : Set M.Carrier := (B.ball i).chart '' Metric.closedBall (0 : BallMarking.E₃) 2
 
-abbrev collar (i : I) : Set M.Carrier := (B.ball i).chart '' Metric.ball (0 : E₃) 2
+abbrev collar (i : I) : Set M.Carrier := (B.ball i).chart '' Metric.ball (0 : BallMarking.E₃) 2
 
 abbrev closedBallImage (i : I) : Set M.Carrier :=
-  (B.ball i).chart '' Metric.closedBall (0 : E₃) 1
+  (B.ball i).chart '' Metric.closedBall (0 : BallMarking.E₃) 1
 
-abbrev ballImage (i : I) : Set M.Carrier := (B.ball i).chart '' Metric.ball (0 : E₃) 1
+abbrev ballImage (i : I) : Set M.Carrier := (B.ball i).chart '' Metric.ball (0 : BallMarking.E₃) 1
 
-abbrev sphereImage (i : I) : Set M.Carrier := (B.ball i).chart '' Metric.sphere (0 : E₃) 1
+abbrev sphereImage (i : I) : Set M.Carrier := (B.ball i).chart '' Metric.sphere (0 : BallMarking.E₃) 1
 
 abbrev closedBallImages : Set M.Carrier := ⋃ i, B.closedBallImage i
 
@@ -141,65 +152,67 @@ abbrev ambient : Set M.Carrier := B.closedBallImagesᶜ
 
 abbrev Punctured : Type u := {x : M.Carrier // x ∉ B.ballImages}
 
-theorem collar_subset_reserve (i : I) : B.collar i ⊆ B.reserve i :=
-  Set.image_mono Metric.ball_subset_closedBall
-
-theorem closedBallImage_subset_collar (i : I) : B.closedBallImage i ⊆ B.collar i :=
-  Set.image_mono (Metric.closedBall_subset_ball (by norm_num : (1 : ℝ) < 2))
-
+omit [Fintype I] in
 theorem closedBallImage_subset_reserve (i : I) : B.closedBallImage i ⊆ B.reserve i :=
-  fun _ hx => B.collar_subset_reserve i (B.closedBallImage_subset_collar i hx)
+  (Set.image_mono (Metric.closedBall_subset_ball (by norm_num : (1 : ℝ) < 2))).trans
+    (Set.image_mono Metric.ball_subset_closedBall)
 
-theorem ballImage_subset_closedBallImage (i : I) : B.ballImage i ⊆ B.closedBallImage i :=
-  Set.image_mono Metric.ball_subset_closedBall
-
+omit [Fintype I] in
 theorem collar_disjoint_closedBallImage {i j : I} (hij : i ≠ j) :
     Disjoint (B.collar i) (B.closedBallImage j) :=
-  (B.reserve_disjoint i j hij).mono_left (B.collar_subset_reserve i)
+  (B.reserve_disjoint i j hij).mono_left (Set.image_mono Metric.ball_subset_closedBall)
 
+omit [Fintype I] in
 theorem disjoint_closedBallImage {i j : I} (hij : i ≠ j) :
     Disjoint (B.closedBallImage i) (B.closedBallImage j) :=
   (B.reserve_disjoint i j hij).mono_left (B.closedBallImage_subset_reserve i)
 
+omit [Fintype I] in
 theorem isOpen_collar (i : I) : IsOpen (B.collar i) :=
   (B.ball i).chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball
     (fun _ hx => (B.ball i).closedBall_subset_source (Metric.ball_subset_closedBall hx))
 
+omit [Fintype I] in
 theorem isCompact_closedBallImage (i : I) : IsCompact (B.closedBallImage i) :=
   (B.ball i).isCompact_closedBall_image
 
+omit [Fintype I] in
 theorem isClosed_closedBallImage (i : I) : IsClosed (B.closedBallImage i) :=
   (B.isCompact_closedBallImage i).isClosed
 
+omit [Fintype I] in
 theorem isConnected_collar_diff (i : I) :
     IsConnected (B.collar i \ B.closedBallImage i) := by
-  have hrank : 1 < Module.rank ℝ E₃ := by
+  have hrank : 1 < Module.rank ℝ BallMarking.E₃ := by
     rw [← Module.finrank_eq_rank, finrank_euclideanSpace, Fintype.card_fin]
     norm_num
-  have hshell := isConnected_shell (E := E₃) hrank
-  have hsub : Metric.ball (0 : E₃) 2 \ Metric.closedBall (0 : E₃) 1 ⊆
+  have hshell := isConnected_shell (E := BallMarking.E₃) hrank
+  have hsub : Metric.ball (0 : BallMarking.E₃) 2 \ Metric.closedBall (0 : BallMarking.E₃) 1 ⊆
       (B.ball i).chart.source :=
     fun x hx => (B.ball i).closedBall_subset_source (Metric.ball_subset_closedBall hx.1)
-  have hinj : Set.InjOn (B.ball i).chart (Metric.ball (0 : E₃) 2) :=
+  have hinj : Set.InjOn (B.ball i).chart (Metric.ball (0 : BallMarking.E₃) 2) :=
     fun x hx y hy h => (B.ball i).chart.toPartialEquiv.injOn
       ((B.ball i).closedBall_subset_source (Metric.ball_subset_closedBall hx))
       ((B.ball i).closedBall_subset_source (Metric.ball_subset_closedBall hy)) h
   have himg : (B.ball i).chart ''
-        (Metric.ball (0 : E₃) 2 \ Metric.closedBall (0 : E₃) 1)
+        (Metric.ball (0 : BallMarking.E₃) 2 \ Metric.closedBall (0 : BallMarking.E₃) 1)
       = B.collar i \ B.closedBallImage i :=
     hinj.image_sdiff_subset (Metric.closedBall_subset_ball (by norm_num : (1 : ℝ) < 2))
   rw [← himg]
   exact hshell.image _ ((B.ball i).chart.contMDiffOn_toFun.continuousOn.mono hsub)
 
-theorem isPreconnected_ambient [ConnectedSpace M.Carrier] : IsPreconnected B.ambient := by
+omit [Fintype I] in
+theorem isPreconnected_ambient [Finite I] [ConnectedSpace M.Carrier] : IsPreconnected B.ambient := by
+  have := Fintype.ofFinite I
   have h := isPreconnected_compl_iUnion_of_collar (X := M.Carrier)
     (K := B.closedBallImage) (V := B.collar)
     (fun i => B.isClosed_closedBallImage i) (fun i => B.isOpen_collar i)
-    (fun i => B.closedBallImage_subset_collar i)
+    (fun i => Set.image_mono (Metric.closedBall_subset_ball (by norm_num : (1 : ℝ) < 2)))
     (fun i j hij => B.collar_disjoint_closedBallImage hij)
     (fun i => B.isConnected_collar_diff i)
   simpa only [BallMarking.ambient, BallMarking.closedBallImages] using h
 
+omit [Fintype I] in
 theorem nonempty_ambient [ConnectedSpace M.Carrier] : B.ambient.Nonempty := by
   rcases isEmpty_or_nonempty I with hI | hI
   · refine ⟨Classical.arbitrary M.Carrier, ?_⟩
@@ -217,30 +230,37 @@ theorem nonempty_ambient [ConnectedSpace M.Carrier] : B.ambient.Nonempty := by
         (fun hij => hji hij.symm)
       exact (Set.disjoint_left.mp hdisj hz.1) hj
 
-theorem isPathConnected_ambient [ConnectedSpace M.Carrier] : IsPathConnected B.ambient := by
+omit [Fintype I] in
+theorem isPathConnected_ambient [Finite I] [ConnectedSpace M.Carrier] : IsPathConnected B.ambient := by
+  have := Fintype.ofFinite I
   have _ : LocallyPathConnectedSpace M.Carrier :=
-    ChartedSpace.locallyPathConnectedSpace E₃ M.Carrier
+    ChartedSpace.locallyPathConnectedSpace BallMarking.E₃ M.Carrier
   have hopen : IsOpen B.ambient :=
     (isClosed_iUnion_of_finite B.isClosed_closedBallImage).isOpen_compl
   exact hopen.isConnected_iff_isPathConnected.mp ⟨B.nonempty_ambient, B.isPreconnected_ambient⟩
 
-theorem mem_reserve_of_norm_le (i : I) {w : E₃} (hw : ‖w‖ ≤ 2) :
+omit [Fintype I] in
+theorem mem_reserve_of_norm_le (i : I) {w : BallMarking.E₃} (hw : ‖w‖ ≤ 2) :
     (B.ball i).chart w ∈ B.reserve i :=
   ⟨w, by simpa [mem_closedBall, dist_zero_right] using hw, rfl⟩
 
-theorem chart_source_of_norm_le (i : I) {w : E₃} (hw : ‖w‖ ≤ 2) :
+omit [Fintype I] in
+theorem chart_source_of_norm_le (i : I) {w : BallMarking.E₃} (hw : ‖w‖ ≤ 2) :
     w ∈ (B.ball i).chart.source :=
   (B.ball i).closedBall_subset_source (by simpa [mem_closedBall, dist_zero_right] using hw)
 
-theorem notMem_closedBallImage_of_mem_reserve {i j : I} (hij : i ≠ j) {w : E₃}
+omit [Fintype I] in
+theorem notMem_closedBallImage_of_mem_reserve {i j : I} (hij : i ≠ j) {w : BallMarking.E₃}
     (hw : ‖w‖ ≤ 2) : (B.ball i).chart w ∉ B.closedBallImage j := fun h =>
   Set.disjoint_left.mp (B.reserve_disjoint i j hij) (B.mem_reserve_of_norm_le i hw) h
 
-theorem notMem_ballImage_of_mem_reserve {i j : I} (hij : i ≠ j) {w : E₃} (hw : ‖w‖ ≤ 2) :
+omit [Fintype I] in
+theorem notMem_ballImage_of_mem_reserve {i j : I} (hij : i ≠ j) {w : BallMarking.E₃} (hw : ‖w‖ ≤ 2) :
     (B.ball i).chart w ∉ B.ballImage j := fun h =>
-  B.notMem_closedBallImage_of_mem_reserve hij hw (B.ballImage_subset_closedBallImage j h)
+  B.notMem_closedBallImage_of_mem_reserve hij hw (Set.image_mono Metric.ball_subset_closedBall h)
 
-theorem notMem_ballImage_self (i : I) {w : E₃} (hw : 1 ≤ ‖w‖)
+omit [Fintype I] in
+theorem notMem_ballImage_self (i : I) {w : BallMarking.E₃} (hw : 1 ≤ ‖w‖)
     (hws : w ∈ (B.ball i).chart.source) : (B.ball i).chart w ∉ B.ballImage i := by
   rintro ⟨z, hz, hz'⟩
   have hz1 : ‖z‖ < 1 := by simpa [mem_ball, dist_zero_right] using hz
@@ -250,14 +270,16 @@ theorem notMem_ballImage_self (i : I) {w : E₃} (hw : 1 ≤ ‖w‖)
   rw [hzw] at hz1
   exact not_lt_of_ge hw hz1
 
+omit [Fintype I] in
 theorem ambient_subset_ballImages_compl : B.ambient ⊆ B.ballImagesᶜ := by
   intro z hz
   rw [BallMarking.ambient, BallMarking.closedBallImages, mem_compl_iff, mem_iUnion] at hz
   rw [BallMarking.ballImages, mem_compl_iff, mem_iUnion]
   rintro ⟨j, hj⟩
-  exact hz ⟨j, B.ballImage_subset_closedBallImage j hj⟩
+  exact hz ⟨j, Set.image_mono Metric.ball_subset_closedBall hj⟩
 
-theorem continuousOn_radial (i : I) {v : E₃} (hv : ‖v‖ = 1) :
+omit [Fintype I] in
+theorem continuousOn_radial (i : I) {v : BallMarking.E₃} (hv : ‖v‖ = 1) :
     ContinuousOn (fun t : ℝ => (B.ball i).chart ((1 + t) • v)) (Set.Icc (0 : ℝ) 1) := by
   have h1 : ContinuousOn (fun t : ℝ => (1 + t) • v) (Set.Icc (0 : ℝ) 1) := by fun_prop
   have h2 : MapsTo (fun t : ℝ => (1 + t) • v) (Set.Icc (0 : ℝ) 1)
@@ -268,8 +290,10 @@ theorem continuousOn_radial (i : I) {v : E₃} (hv : ‖v‖ = 1) :
     linarith [ht.2]
   exact (B.ball i).chart.contMDiffOn_toFun.continuousOn.comp' h1 h2
 
-theorem joinedIn_radial (i : I) {v : E₃} (hv : v ∈ Metric.sphere (0 : E₃) 1) :
+omit [Fintype I] in
+theorem joinedIn_radial [Finite I] (i : I) {v : BallMarking.E₃} (hv : v ∈ Metric.sphere (0 : BallMarking.E₃) 1) :
     JoinedIn B.ballImagesᶜ ((B.ball i).chart v) ((B.ball i).chart ((2 : ℝ) • v)) := by
+  have := Fintype.ofFinite I
   have hvn : ‖v‖ = 1 := by simpa [mem_sphere_iff_norm] using hv
   have hnorm : ∀ t : ℝ, t ∈ Set.Icc (0 : ℝ) 1 → ‖(1 + t) • v‖ = 1 + t := by
     intro t ht
@@ -291,8 +315,10 @@ theorem joinedIn_radial (i : I) {v : E₃} (hv : v ∈ Metric.sphere (0 : E₃) 
     · have hle : ‖(1 + t) • v‖ ≤ 2 := by rw [hnorm t ht]; linarith [ht.2]
       exact B.notMem_ballImage_of_mem_reserve (fun hij => hji hij.symm) hle hj
 
-theorem isPathConnected_ballImages_compl [ConnectedSpace M.Carrier] :
+omit [Fintype I] in
+theorem isPathConnected_ballImages_compl [Finite I] [ConnectedSpace M.Carrier] :
     IsPathConnected B.ballImagesᶜ := by
+  have := Fintype.ofFinite I
   obtain ⟨x₀, hx₀, hjoin⟩ := B.isPathConnected_ambient
   refine ⟨x₀, B.ambient_subset_ballImages_compl hx₀, ?_⟩
   intro y hy
@@ -333,6 +359,7 @@ theorem isPathConnected_ballImages_compl [ConnectedSpace M.Carrier] :
     exact ((hjoin hwamb).mono B.ambient_subset_ballImages_compl).trans
       (B.joinedIn_radial i (by simpa [mem_sphere_iff_norm] using hwn)).symm
 
+omit [Fintype I] in
 theorem closedBallImage_nonempty (i : I) : (B.closedBallImage i).Nonempty :=
   ⟨(B.ball i).chart 0, ⟨0, mem_closedBall_self (by norm_num), rfl⟩⟩
 

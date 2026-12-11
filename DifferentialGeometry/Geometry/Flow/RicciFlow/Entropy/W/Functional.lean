@@ -1,14 +1,18 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Measure.WithDensity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Measure.WithDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
@@ -88,23 +92,6 @@ private theorem wEntropyBracket_scale_eq {n : Nat} {tau c : Real}
       _ = tau * (scalarCurvature x + gradPotentialNormSq x) := by
             rw [hscalar x, hgrad x]
   rw [hmain]
-
-theorem wFunctional_scale_invariant_of_weightedMeasure_eq [MeasurableSpace M]
-    {mu scaledMu : Measure M} {n : Nat} {tau c : Real}
-    {scalarCurvature gradPotentialNormSq scaledScalarCurvature
-      scaledGradPotentialNormSq potential : M -> Real}
-    (hmeasure :
-      perelmanWeightedMeasure scaledMu n (c * tau) potential =
-        perelmanWeightedMeasure mu n tau potential)
-    (hscalar : ∀ x : M, c * scaledScalarCurvature x = scalarCurvature x)
-    (hgrad : ∀ x : M, c * scaledGradPotentialNormSq x = gradPotentialNormSq x) :
-    wFunctional scaledMu n (c * tau) scaledScalarCurvature
-        scaledGradPotentialNormSq potential =
-      wFunctional mu n tau scalarCurvature gradPotentialNormSq potential := by
-  unfold wFunctional
-  rw [hmeasure]
-  exact integral_congr_ae <| Filter.Eventually.of_forall fun x =>
-    wEntropyBracket_scale_eq (M := M) hscalar hgrad x
 
 theorem wFunctional_diffeomorphism_invariant_of_map [MeasurableSpace M]
     {mu pullbackMu : Measure M} {n : Nat} {tau : Real}
@@ -374,4 +361,4 @@ theorem w_entropy_first_variation_eq_integrated_by_parts_of_has_first_variation_
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

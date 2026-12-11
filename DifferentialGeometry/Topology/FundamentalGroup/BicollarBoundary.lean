@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.BicollarKernel
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.BicollarKernel
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
+
+public section
 
 open Set
 open scoped ContinuousMap
 
-namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+namespace DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar
 
 open VanKampen
 
@@ -29,16 +33,16 @@ theorem collarMiddleInclusion_coe (s : S) : (c.collarMiddleInclusion s).val = e 
   change c.toFun (s, 0) = e s
   exact c.zero_eq s
 
-noncomputable def collarMiddleProjection : C(↑(c.negativeCover ∩ c.positiveCover), S) :=
+private noncomputable def collarMiddleProjection : C(↑(c.negativeCover ∩ c.positiveCover), S) :=
   ⟨fun x => (c.collarMiddleHomeomorph.symm x).1,
     continuous_fst.comp c.collarMiddleHomeomorph.symm.continuous⟩
 
-theorem collarMiddleProjection_comp_inclusion :
+private theorem collarMiddleProjection_comp_inclusion :
     c.collarMiddleProjection.comp c.collarMiddleInclusion = ContinuousMap.id S := by
   ext s
   exact congrArg Prod.fst (c.collarMiddleHomeomorph.symm_apply_apply (s, ⟨0, by norm_num⟩))
 
-theorem fundamentalGroup_map_collarMiddleInclusion_bijective (s : S) :
+private theorem fundamentalGroup_map_collarMiddleInclusion_bijective (s : S) :
     Function.Bijective (FundamentalGroup.map c.collarMiddleInclusion s) := by
   let _ : ContractibleSpace (Ioo (-1 : ℝ) 1) :=
     (convex_Ioo (-1 : ℝ) 1).contractibleSpace ⟨0, by norm_num⟩
@@ -60,7 +64,7 @@ def positiveBoundaryInclusion : C(S, closure c.positiveSide) :=
   ⟨fun s => ⟨e s, c.range_e_subset_closure_positiveSide ⟨s, rfl⟩⟩,
     c.continuous_e.subtype_mk _⟩
 
-theorem negativeRetraction_comp_collarMiddleInclusion :
+private theorem negativeRetraction_comp_collarMiddleInclusion :
     c.negativeRetraction.comp
         ((interToLeft c.negativeCover c.positiveCover).comp c.collarMiddleInclusion) =
       c.negativeBoundaryInclusion := by
@@ -69,7 +73,7 @@ theorem negativeRetraction_comp_collarMiddleInclusion :
   exact (c.negativeRetractionValue_eq_of_mem_zeroSlice _
     ⟨s, (c.collarMiddleInclusion_coe s).symm⟩).trans (c.collarMiddleInclusion_coe s)
 
-theorem positiveRetraction_comp_collarMiddleInclusion :
+private theorem positiveRetraction_comp_collarMiddleInclusion :
     c.positiveRetraction.comp
         ((interToRight c.negativeCover c.positiveCover).comp c.collarMiddleInclusion) =
       c.positiveBoundaryInclusion := by
@@ -101,21 +105,23 @@ theorem exists_nontrivial_fundamentalGroup_kernel_boundary_of_simplyConnectedSpa
     have hn' : FundamentalGroup.map (interToLeft c.negativeCover c.positiveCover) (z s) a = 1 :=
       (eq_of_heq (fundamentalGroup_mapOfEq_heq_map _ _ _ rfl a)).symm.trans hn
     rw [← c.negativeRetraction_comp_collarMiddleInclusion]
-    change Path.Homotopic.Quotient.map g _ = .refl _
+    apply CategoryTheory.End.ext
+    change Path.Homotopic.Quotient.map g.toPath _ = .refl _
     rw [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_comp]
-    change FundamentalGroup.map c.negativeRetraction _
+    change (FundamentalGroup.map c.negativeRetraction _
       (FundamentalGroup.map (interToLeft c.negativeCover c.positiveCover) (z s)
-        (FundamentalGroup.map z s g)) = 1
+        (FundamentalGroup.map z s g))).asHom = (1 : FundamentalGroup _ _).asHom
     rw [hg, hn', map_one]
   · right
     have hp' : FundamentalGroup.map (interToRight c.negativeCover c.positiveCover) (z s) a = 1 :=
       (eq_of_heq (fundamentalGroup_mapOfEq_heq_map _ _ _ rfl a)).symm.trans hp
     rw [← c.positiveRetraction_comp_collarMiddleInclusion]
-    change Path.Homotopic.Quotient.map g _ = .refl _
+    apply CategoryTheory.End.ext
+    change Path.Homotopic.Quotient.map g.toPath _ = .refl _
     rw [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_comp]
-    change FundamentalGroup.map c.positiveRetraction _
+    change (FundamentalGroup.map c.positiveRetraction _
       (FundamentalGroup.map (interToRight c.negativeCover c.positiveCover) (z s)
-        (FundamentalGroup.map z s g)) = 1
+        (FundamentalGroup.map z s g))).asHom = (1 : FundamentalGroup _ _).asHom
     rw [hg, hp', map_one]
 
-end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+end DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.TwoSidedCollar

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+
+public section
 
 noncomputable section
 
@@ -58,7 +63,7 @@ lemma contDiff_partial_eta
     simpa using hfd
   exact hfd'.clm_apply contDiff_const
 
-theorem MemW1p.mulSmoothBounded
+theorem Multiplication.mulSmoothBounded
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {η u : E → ℝ}
     (hη : ContDiff ℝ (⊤ : ℕ∞) η)
@@ -133,7 +138,7 @@ theorem chosenWeakPartialOrZero_smul_smooth_bounded_ae
         (fderiv ℝ η x) (EuclideanSpace.single i 1) * u x) := by
   classical
   have hηu : DeGiorgi.MemW1p (d := d) p (fun x => η x * u x) Ω :=
-    MemW1p.mulSmoothBounded (d := d) hp hΩ hη hη_bound hη_grad_bound hu
+    Multiplication.mulSmoothBounded (d := d) hp hΩ hη hη_bound hη_grad_bound hu
   have hLHS : DeGiorgi.HasWeakPartialDeriv (d := d) i
       (chosenWeakPartialOrZero p i (fun x => η x * u x) Ω) (fun x => η x * u x) Ω :=
     chosenWeakPartialOrZero_isWeakPartial_of_mem hηu i
@@ -228,7 +233,7 @@ theorem MemWkp.smul_smooth_bounded
         intro x hx
         have h := hη_bound 1 (Nat.succ_le_succ (Nat.zero_le _)) x hx
         rwa [norm_iteratedFDeriv_one] at h
-      refine ⟨MemW1p.mulSmoothBounded (d := d) hp hΩ hη h0 h1 hu.1, ?_⟩
+      refine ⟨Multiplication.mulSmoothBounded (d := d) hp hΩ hη h0 h1 hu.1, ?_⟩
       intro i
       have hae : chosenWeakPartialOrZero p i (fun x => η x * u x) Ω
           =ᵐ[volume.restrict Ω]
@@ -265,18 +270,6 @@ theorem MemWkp.smul_smooth_bounded
             h_inner_smooth h_inner_bound hu_inner
         exact MemWkp.add (d := d) hp hΩ hT1 hT2
       exact (MemWkp_congr_ae (d := d) hp hΩ hae).mpr hRHS_in_Wk
-
-theorem wkpNorm_smul_smooth_bounded_lt_top
-    (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set E} (hΩ : IsOpen Ω)
-    {η : E → ℝ}
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
-    {C : ℝ}
-    (hη_bound : ∀ j ≤ k, ∀ x ∈ Ω, ‖iteratedFDeriv ℝ j η x‖ ≤ C)
-    {u : E → ℝ} (hu : MemWkp (d := d) k p u Ω) :
-    iteratedWeakSobolevNorm (d := d) k p (fun x => η x * u x) Ω < (⊤ : ℝ≥0∞) :=
-  wkpNorm_lt_top_of_memWkp
-    (MemWkp.smul_smooth_bounded (d := d) k hp hΩ hη hη_bound hu)
 
 end Euclidean
 end Sobolev

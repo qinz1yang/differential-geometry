@@ -1,22 +1,16 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientH1LipschitzBound
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.WeakPartialLimit
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.LeibnizSource
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
-import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Integration.MeasureComparison
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ChartPushedGradient
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothH1Density
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
@@ -24,31 +18,23 @@ open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
   RealInnerProductSpace ENNReal NNReal
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace LaplacianDomainVariationalLimit
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1ComplFromDom
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearSmooth
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientChartBridge
-open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientH1LipschitzBound
-open DifferentialGeometry.Analysis.Laplacian.H1ComplToLpChartBridge
-open DifferentialGeometry.Analysis.Laplacian.H1ComplWeakPartialLimit
-open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+open DifferentialGeometry.Analysis.Elliptic.Operator
+open DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear
+open DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -99,29 +85,29 @@ private lemma pouScalar_tsupport_subset_chartSource
         tsupport fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x :=
     closure_mono h_support_sub
   exact h_tsupp_sub.trans
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α)
+    ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M) α)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartPullback_pouScalar_eq_chartPushed
     {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g) {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     chartPullback (I := I) α (pouScalar (I := I) (M := M) α v).toFun y =
       chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun y := by
   rw [chartPullback_apply_of_mem (I := I) α _ hy]
   rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem smooth_principal_identity
     {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (_hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∫ y in chartTargetEuclid (I := I) (M := M) α,
+    (hψ_cs : HasCompactSupport ψ) :
+    ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         weightedInvGramOnEuclid (I := I) g α i j y *
           chartPushedPartial (I := I) (M := M) g α i v y *
           (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
       ∂(volume : Measure EuclN) =
-    -∫ y in chartTargetEuclid (I := I) (M := M) α,
+    -∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y *
         (ΔG (I := I) g ⟨(pouScalar (I := I) (M := M) α v).toFun,
           (pouScalar (I := I) (M := M) α v).smooth⟩)
@@ -146,7 +132,7 @@ private theorem smooth_principal_identity
   set K_main : Set EuclN :=
     euclideanChartImageOfTsupport (I := I) (M := M) α f with hK_main_def
   have hK_main_subset_target :
-      K_main ⊆ chartTargetEuclid (I := I) (M := M) α :=
+      K_main ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α :=
     euclideanChartImageOfTsupport_subset_chartTargetEuclid (I := I) (M := M) α hf_support
   have h_bilin_univ : B.bilin (chartPullback (I := I) α f) ψ =
       ∫ y, B.principalIntegrand (chartPullback (I := I) α f) ψ y := by
@@ -186,21 +172,21 @@ private theorem smooth_principal_identity
     change B.a y i j * (0 : EuclN →L[ℝ] ℝ) (EuclideanSpace.single i 1) *
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1) = 0
     rw [zero_apply]; ring
-  have h_negDens_zero_off : ∀ y, y ∉ chartTargetEuclid (I := I) (M := M) α →
+  have h_negDens_zero_off : ∀ y, y ∉ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α →
       negDensityLaplacianPullback (I := I) g hf_smooth α y * ψ y = 0 := by
     intro y hy
     rw [negDensityLaplacianPullback_apply_of_notMem (I := I) g hf_smooth α hy]
     ring
   have h_chartTarget_meas :
-      MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
+      MeasurableSet (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have h_LHS_set : ∫ y, B.principalIntegrand (chartPullback (I := I) α f) ψ y =
-      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+      ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         B.principalIntegrand (chartPullback (I := I) α f) ψ y := by
     rw [← MeasureTheory.integral_indicator h_chartTarget_meas]
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall ?_)
     intro y
-    by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
+    by_cases hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
     · rw [Set.indicator_of_mem hy]
     · rw [Set.indicator_of_notMem hy]
       change B.principalIntegrand (chartPullback (I := I) α f) ψ y = 0
@@ -208,18 +194,18 @@ private theorem smooth_principal_identity
         (fun h => hy (hK_main_subset_target h))
   have h_RHS_set :
       ∫ y, negDensityLaplacianPullback (I := I) g hf_smooth α y * ψ y =
-      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+      ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         negDensityLaplacianPullback (I := I) g hf_smooth α y * ψ y := by
     rw [← MeasureTheory.integral_indicator h_chartTarget_meas]
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall ?_)
     intro y
-    by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
+    by_cases hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
     · rw [Set.indicator_of_mem hy]
     · rw [Set.indicator_of_notMem hy]
       change negDensityLaplacianPullback (I := I) g hf_smooth α y * ψ y = 0
       exact h_negDens_zero_off y hy
   have h_principalIntegrand_eq :
-      ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
+      ∀ y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         B.principalIntegrand (chartPullback (I := I) α f) ψ y =
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           weightedInvGramOnEuclid (I := I) g α i j y *
@@ -233,7 +219,7 @@ private theorem smooth_principal_identity
       refine Finset.sum_congr rfl ?_
       intro j _
       rw [hB_match y hy_K i j]
-      have hOpen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+      have hOpen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
         Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
       have h_ev :
           chartPullback (I := I) α f =ᶠ[𝓝 y]
@@ -265,7 +251,7 @@ private theorem smooth_principal_identity
         filter_upwards [h_compl_open.mem_nhds hy_not_support] with z hz
         by_contra hne
         exact hz (subset_tsupport _ hne)
-      have hOpen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+      have hOpen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
         Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
       have h_ev2 :
           chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun =ᶠ[𝓝 y]
@@ -294,7 +280,7 @@ private theorem smooth_principal_identity
           (fderiv ℝ ψ y) (EuclideanSpace.single j 1) = 0
       rw [zero_apply]; ring
   have h_negDens_eq :
-      ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
+      ∀ y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         negDensityLaplacianPullback (I := I) g hf_smooth α y * ψ y =
         - (densityOnEuclid (I := I) g α y *
           (ΔG (I := I) g ⟨_, hf_smooth⟩)
@@ -304,7 +290,7 @@ private theorem smooth_principal_identity
     ring
   have h_LHS_final :
       ∫ y, B.principalIntegrand (chartPullback (I := I) α f) ψ y =
-      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+      ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           weightedInvGramOnEuclid (I := I) g α i j y *
             chartPushedPartial (I := I) (M := M) g α i v y *
@@ -314,15 +300,15 @@ private theorem smooth_principal_identity
     exact h_principalIntegrand_eq
   have h_RHS_final :
       ∫ y, negDensityLaplacianPullback (I := I) g hf_smooth α y * ψ y =
-      -∫ y in chartTargetEuclid (I := I) (M := M) α,
+      -∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
           (ΔG (I := I) g ⟨_, hf_smooth⟩)
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
           ψ y := by
     rw [h_RHS_set]
-    rw [show (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    rw [show (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
               negDensityLaplacianPullback (I := I) g hf_smooth α y * ψ y) =
-            ∫ y in chartTargetEuclid (I := I) (M := M) α,
+            ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
               -(densityOnEuclid (I := I) g α y *
                 (ΔG (I := I) g ⟨_, hf_smooth⟩)
                   ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
@@ -336,7 +322,7 @@ private theorem smooth_principal_identity
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartPushed_v_eq_chartPullback_pouScalar_on_chartTarget
     {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g) {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    (hy : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun y =
       chartPullback (I := I) α (pouScalar (I := I) (M := M) α v).toFun y :=
   (chartPullback_pouScalar_eq_chartPushed (I := I) (M := M) α v hy).symm
@@ -355,43 +341,43 @@ private lemma integrable_density_pull_mul_test
     {h : M → ℝ} (hh_cont : Continuous h)
     {ψ : EuclN → ℝ} (hψ_cont : Continuous ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     IntegrableOn (fun y : EuclN =>
       densityOnEuclid (I := I) g α y *
         h ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) * ψ y)
-      (chartTargetEuclid (I := I) (M := M) α) volume := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) volume := by
   classical
   have h_density_cont : ContinuousOn (densityOnEuclid (I := I) g α)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     (densityOnEuclid_contDiffOn (I := I) g α).continuousOn
   have h_symm_cont : ContinuousOn (fun y : EuclN =>
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (contMDiffOn_chart_symm (I := I) (M := M) α).continuousOn
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    (Elliptic.contMDiffOn_chart_symm (I := I) (M := M) α).continuousOn
   have h_pull_h_cont : ContinuousOn (fun y : EuclN =>
       h ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     hh_cont.continuousOn.comp h_symm_cont (Set.mapsTo_univ _ _)
   have hcontOn : ContinuousOn (fun y : EuclN =>
       densityOnEuclid (I := I) g α y *
         h ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) * ψ y)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) := by
     refine (h_density_cont.mul h_pull_h_cont).mul ?_
     exact hψ_cont.continuousOn
   have h_chartTarget_meas :
-      MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
+      MeasurableSet (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have h_global_cont : Continuous (fun y : EuclN =>
-      (chartTargetEuclid (I := I) (M := M) α).indicator
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α).indicator
         (fun z => densityOnEuclid (I := I) g α z *
           h ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) * ψ z) y) := by
     refine continuous_iff_continuousAt.mpr fun y => ?_
     by_cases hy : y ∈ tsupport ψ
-    · have hyT : y ∈ chartTargetEuclid (I := I) (M := M) α := hψ_support hy
-      have hOpen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+    · have hyT : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α := hψ_support hy
+      have hOpen : IsOpen (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
         Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
       have h_ev_indicator :
-          (fun y => (chartTargetEuclid (I := I) (M := M) α).indicator
+          (fun y => (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α).indicator
               (fun z => densityOnEuclid (I := I) g α z *
                 h ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) * ψ z) y) =ᶠ[𝓝 y]
             (fun z => densityOnEuclid (I := I) g α z *
@@ -402,13 +388,13 @@ private lemma integrable_density_pull_mul_test
       exact hcontOn.continuousAt (hOpen.mem_nhds hyT)
     · have hOpen_compl : IsOpen (tsupport ψ)ᶜ := (isClosed_tsupport _).isOpen_compl
       have h_ev_indicator :
-          (fun y => (chartTargetEuclid (I := I) (M := M) α).indicator
+          (fun y => (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α).indicator
               (fun z => densityOnEuclid (I := I) g α z *
                 h ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) * ψ z) y) =ᶠ[𝓝 y]
             (fun _ => (0 : ℝ)) := by
         filter_upwards [hOpen_compl.mem_nhds hy] with z hz
         have hψ_z : ψ z = 0 := image_eq_zero_of_notMem_tsupport hz
-        by_cases hzT : z ∈ chartTargetEuclid (I := I) (M := M) α
+        by_cases hzT : z ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
         · rw [Set.indicator_of_mem hzT]
           change densityOnEuclid (I := I) g α z *
               h ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) * ψ z = 0
@@ -418,7 +404,7 @@ private lemma integrable_density_pull_mul_test
       exact continuousAt_const
   have h_support_in_tsupp : Function.support
       (fun y : EuclN =>
-        (chartTargetEuclid (I := I) (M := M) α).indicator
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α).indicator
           (fun z => densityOnEuclid (I := I) g α z *
             h ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) * ψ z) y) ⊆
         tsupport ψ := by
@@ -427,7 +413,7 @@ private lemma integrable_density_pull_mul_test
     by_contra hyψ
     apply hy
     have hψ_y : ψ y = 0 := image_eq_zero_of_notMem_tsupport hyψ
-    by_cases hyT : y ∈ chartTargetEuclid (I := I) (M := M) α
+    by_cases hyT : y ∈ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α
     · rw [Set.indicator_of_mem hyT]
       change densityOnEuclid (I := I) g α y *
           h ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) * ψ y = 0
@@ -435,7 +421,7 @@ private lemma integrable_density_pull_mul_test
     · rw [Set.indicator_of_notMem hyT]
   have h_int_global : Integrable
       (fun y : EuclN =>
-        (chartTargetEuclid (I := I) (M := M) α).indicator
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α).indicator
           (fun z => densityOnEuclid (I := I) g α z *
             h ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) * ψ z) y)
       volume := by
@@ -448,9 +434,9 @@ private lemma integrable_density_pull_mul_test
   rw [MeasureTheory.IntegrableOn]
   rw [show Integrable (fun y : EuclN => densityOnEuclid (I := I) g α y *
         h ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) * ψ y)
-        (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) =
+        (volume.restrict (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) =
       Integrable (fun y : EuclN =>
-        (chartTargetEuclid (I := I) (M := M) α).indicator
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α).indicator
           (fun z => densityOnEuclid (I := I) g α z *
             h ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) * ψ z) y)
         volume from ?_]
@@ -458,22 +444,23 @@ private lemma integrable_density_pull_mul_test
   · rw [MeasureTheory.integrable_indicator_iff h_chartTarget_meas]
     rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem smooth_variational_identity
     {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         weightedInvGramOnEuclid (I := I) g α i j y *
           chartPushedPartial (I := I) (M := M) g α i v y *
           (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
       ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y *
         chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun y * ψ y
       ∂(volume : Measure EuclN)) =
-    ∫ y in chartTargetEuclid (I := I) (M := M) α,
+    ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y *
         ((pouScalar (I := I) (M := M) α v).oneSubLapClassical.toFun)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
@@ -481,37 +468,37 @@ private theorem smooth_variational_identity
       ∂(volume : Measure EuclN) := by
   classical
   have h_principal :=
-    smooth_principal_identity (I := I) (M := M) α v hψ hψ_cs hψ_support
+    smooth_principal_identity (I := I) (M := M) α v hψ hψ_cs
   set f_pou : M → ℝ := (pouScalar (I := I) (M := M) α v).toFun with hf_pou_def
   set H : M → ℝ := f_pou -
       ΔG (I := I) g ⟨(pouScalar (I := I) (M := M) α v).toFun,
         (pouScalar (I := I) (M := M) α v).smooth⟩ with hH_def
   have h_chartTarget_meas :
-      MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
+      MeasurableSet (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have h_u_mass_eq :
-      (∫ y in chartTargetEuclid (I := I) (M := M) α,
+      (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
           chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun y * ψ y) =
-      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+      ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
           f_pou ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) * ψ y :=
     rfl
   rw [h_u_mass_eq, h_principal]
   have h_density_cont : ContinuousOn (densityOnEuclid (I := I) g α)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     (densityOnEuclid_contDiffOn (I := I) g α).continuousOn
   have hψ_cont : Continuous ψ := hψ.continuous
   have h_symm_cont : ContinuousOn (fun y : EuclN =>
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (contMDiffOn_chart_symm (I := I) (M := M) α).continuousOn
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
+    (Elliptic.contMDiffOn_chart_symm (I := I) (M := M) α).continuousOn
   have hf_pou_cont : Continuous f_pou :=
     (pouScalar (I := I) (M := M) α v).smooth.continuous
   have h_pull_f_cont :
       ContinuousOn (fun y : EuclN =>
         f_pou ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     hf_pou_cont.continuousOn.comp h_symm_cont (Set.mapsTo_univ _ _)
   have h_Δ_cont : Continuous
       (ΔG (I := I) g ⟨(pouScalar (I := I) (M := M) α v).toFun,
@@ -523,12 +510,12 @@ private theorem smooth_variational_identity
         (ΔG (I := I) g ⟨(pouScalar (I := I) (M := M) α v).toFun,
           (pouScalar (I := I) (M := M) α v).smooth⟩)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     h_Δ_cont.continuousOn.comp h_symm_cont (Set.mapsTo_univ _ _)
   have hint_f : IntegrableOn (fun y : EuclN =>
       densityOnEuclid (I := I) g α y *
         f_pou ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) * ψ y)
-      (chartTargetEuclid (I := I) (M := M) α) volume :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) volume :=
     integrable_density_pull_mul_test (I := I) (M := M) α
       hf_pou_cont hψ_cont hψ_cs hψ_support
   have hint_Δ : IntegrableOn (fun y : EuclN =>
@@ -536,18 +523,18 @@ private theorem smooth_variational_identity
         (ΔG (I := I) g ⟨(pouScalar (I := I) (M := M) α v).toFun,
           (pouScalar (I := I) (M := M) α v).smooth⟩)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) * ψ y)
-      (chartTargetEuclid (I := I) (M := M) α) volume :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) volume :=
     integrable_density_pull_mul_test (I := I) (M := M) α
       h_Δ_cont hψ_cont hψ_cs hψ_support
-  have h_RHS_split : ∫ y in chartTargetEuclid (I := I) (M := M) α,
+  have h_RHS_split : ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y *
         (pouScalar (I := I) (M := M) α v).oneSubLapClassical.toFun
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
         ψ y =
-      (∫ y in chartTargetEuclid (I := I) (M := M) α,
+      (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
           f_pou ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) * ψ y) -
-      ∫ y in chartTargetEuclid (I := I) (M := M) α,
+      ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
           (ΔG (I := I) g ⟨(pouScalar (I := I) (M := M) α v).toFun,
             (pouScalar (I := I) (M := M) α v).smooth⟩)
@@ -576,14 +563,14 @@ private lemma exists_bound_for_invGram_mul_fderiv_psi
     {g : SmoothRiemannianMetric I M} (α : M) (i j : Fin (Module.finrank ℝ E))
     {ψ : EuclN → ℝ} (hψ_cd : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ y : EuclN,
       |invGramOnEuclid (I := I) g α i j y *
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1)| ≤ M := by
   classical
   have h_invGram_contOn : ContinuousOn
       (fun y : EuclN => invGramOnEuclid (I := I) g α i j y)
-      (chartTargetEuclid (I := I) (M := M) α) :=
+      (Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :=
     (invGramOnEuclid_contDiffOn (I := I) g α i j).continuousOn
   have h_invGram_contOn_support : ContinuousOn
       (fun y : EuclN => invGramOnEuclid (I := I) g α i j y)
@@ -658,22 +645,23 @@ private lemma tendsto_inner_integral
   have h_comp := h_pair_tendsto.comp h_input_tendsto
   exact h_comp.congr' (Filter.Eventually.of_forall fun _ ↦ rfl)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacianDomain_variational_identity_smooth_case
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    (hψ_support : tsupport ψ ⊆ Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α) :
+    (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         weightedInvGramOnEuclid (I := I) g α i j y *
           chartPushedPartial (I := I) (M := M) g α i v y *
           (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
       ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
+    (∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y *
         chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun y * ψ y
       ∂(volume : Measure EuclN)) =
-    ∫ y in chartTargetEuclid (I := I) (M := M) α,
+    ∫ y in Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y *
         ((pouScalar (I := I) (M := M) α v).oneSubLapClassical.toFun)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
@@ -681,9 +669,9 @@ theorem laplacianDomain_variational_identity_smooth_case
       ∂(volume : Measure EuclN) :=
   smooth_variational_identity (I := I) (M := M) α v hψ hψ_cs hψ_support
 
-end LaplacianDomainVariationalLimit
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational
 
 end

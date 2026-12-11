@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -7,9 +12,9 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RSTensor
+namespace DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -23,7 +28,7 @@ def oneFormAtSlot0S {x : M} {s : ℕ}
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (slots : Fin s → TangentSpace I x) (q : Fin s) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-  dualToCotangent (I := I)
+  DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
     { toFun := fun W : TangentSpace I x => alpha (Function.update slots q W)
       map_add' := by
         intro A B
@@ -47,7 +52,7 @@ abbrev freezeSlot0SAt {x : M} {s : ℕ}
     oneFormAtSlot0S (I := I) alpha slots q (fun _ : Fin 1 => W) =
       alpha (Function.update slots q W) := by
   change Tensor0SSpace.eval
-      (dualToCotangent (I := I)
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent (I := I)
         { toFun := fun W : TangentSpace I x => alpha (Function.update slots q W)
           map_add' := by
             intro A B
@@ -57,7 +62,7 @@ abbrev freezeSlot0SAt {x : M} {s : ℕ}
             rw [alpha.map_update_smul]
             simp [smul_eq_mul] })
       (fun _ : Fin 1 => W) = alpha (Function.update slots q W)
-  exact dualToCotangent_apply _ W
+  exact DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.dualToCotangent_apply _ W
 
 def curvatureAction0SAtSlots {x : M} {s : ℕ}
     (alpha :
@@ -209,7 +214,7 @@ theorem curvatureAction0SAt_eq_slots_connectionRiemannCurvature
   intro q
   have hRm := hRm13 Xsec Ysec (Vsec q) x
     (oneFormAtSlot0S (I := I) alpha (fun r : Fin s => Vsec r x) q)
-  simpa [cotangentToDual_apply, oneFormAtSlot0S_apply] using hRm
+  simpa [DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentToDual_apply, oneFormAtSlot0S_apply] using hRm
 
 theorem curvatureAction0SAt_eq_neg_sum_connectionRiemannCurvature
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
@@ -235,4 +240,4 @@ theorem curvatureAction0SAt_eq_neg_sum_connectionRiemannCurvature
       (I := I) (cov := cov) (Rm13 := Rm13)
       alpha Xsec Ysec Vsec hRm13
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S

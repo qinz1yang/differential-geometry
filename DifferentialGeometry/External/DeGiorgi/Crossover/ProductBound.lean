@@ -1,6 +1,10 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-23: migrated the Fatou lemma call to the Mathlib 4.33 API
-import DifferentialGeometry.External.DeGiorgi.Crossover.ExponentialIntegrability
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Crossover.ExponentialIntegrability
+
+@[expose] public section
 
 /-!
 # Crossover Product Bound Layer

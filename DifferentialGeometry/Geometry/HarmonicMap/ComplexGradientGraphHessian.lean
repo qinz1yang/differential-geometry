@@ -3,20 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedGraph
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedGraph
+public import Mathlib.Analysis.CStarAlgebra.Unitization
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Metric Manifold
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-/-- A single fixed original-chart graph germ identifies the normalized root
-slope on a neighborhood. Its actual graph Hessian is the derivative of that
-same slope composed with the inverse power derivative. -/
 theorem chartLeadingPlaneProjection_graph_second_fderiv_eq_normalized_gradient
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

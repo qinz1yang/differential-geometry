@@ -1,15 +1,12 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.GroupTheory.SpecificGroups.KleinFour
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
 
-/-!
-An actual finite positive three-dimensional rotation group in which every element squares
-to one has cardinality at most four. Its faithful orthogonal matrix representation has
-identity trace three and other traces minus one; the finite average bounds its cardinality.
-Its actual exponent and cardinality then give a cyclic group or a Klein-four equivalence.
--/
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.GroupTheory.SpecificGroups.KleinFour
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
+
+public section
 
 set_option autoImplicit false
 
@@ -17,7 +14,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -113,4 +110,4 @@ theorem finite_involutive_rotation_classification (H : Subgroup (E3 ≃ₗᵢ[�
           exponent_two := by simp [Monoid.exponent_prod] }
       exact Or.inr IsKleinFour.nonempty_mulEquiv
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

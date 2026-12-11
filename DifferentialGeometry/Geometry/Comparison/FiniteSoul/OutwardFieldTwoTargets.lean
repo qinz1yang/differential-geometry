@@ -1,23 +1,29 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldDirection
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
 
-/-!
-# POINT: a bounded smooth field outward for a point and a compact set, finite-order metric
-(lane CMS3-FLOW, G2)
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldDirection
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
+public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTargets
+public import DifferentialGeometry.Geometry.Metric.UniformCollar
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §0.9, §3 "POINT", §4 §11;
-frozen statement `exists_outward_field_two_targets_finite`
-(`build-logs/scratch/D-CMS3/FiniteSoulThreeInterfaces.lean` §11), confirmed by the external review (§12).
-Finite LC52 + LC53 without the LC21 cone.
-
-Route: the finite LC52 (`exists_common_outward_direction_finite`) gives unit vectors with margin
-`−1/2` against both direction families far out; S-PATCH (`exists_contMDiff_outward_field`, CMS-H) for the
-union of the two (closed) direction families on `{d(p, ·) ≥ A₁}` gives one smooth field `V` with
-`g(V, V) < 4` and margin `< −1/4` there; a smooth cutoff vanishing on `B̄(p, A₀)` and equal to `1` on
-`{d(p, ·) ≥ A₁}` gives the field `Xf = χ V`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -25,20 +31,22 @@ noncomputable section
 
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Soul
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- The union of the minimizing-direction families of `{p}` and of a closed `S` is closed in `TM`. -/
 theorem mem_union_finiteMinimizingDirectionsTo_of_tendsto
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -61,9 +69,6 @@ theorem mem_union_finiteMinimizingDirectionsTo_of_tendsto
     exact Or.inr (g.mem_finiteMinimizingDirectionsTo_of_tendsto hr hnorm hS hφk
       (hlim.comp hφ.tendsto_atTop))
 
-/-- **POINT** (finite LC52 + LC53; `2 ≤ r`, `sec ≥ 0`). A smooth field, zero near `p`, with norm `< 2` and
-margin `−1/4` against all minimizing directions to `p` AND to the compact `S` far out. Route: W3-F5b's
-two-hinge real kernel (no cone) + finite hinge (CMS-B `dist_sq_le_hinge_finite`) + S-PATCH (CMS-H). -/
 theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -93,7 +98,6 @@ theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
     linarith [le_max_right A (D + 1)]
   set Afar : Set M := {q | A₁ ≤ dist p q} with hAfar
   have hAfarc : IsClosed Afar := isClosed_le continuous_const (continuous_const.dist continuous_id)
-  -- pointwise outward unit vectors far out
   set v : (x : M) → TangentSpace I x := fun x =>
     if h : A ≤ dist p x then Classical.choose (hout x h) else 0 with hvdef
   have hvspec : ∀ x, A ≤ dist p x → g.inner x (v x) (v x) = 1 ∧
@@ -116,7 +120,6 @@ theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
     hAfarc (R := 2) (c := 1 / 4) two_pos v
     (fun x hx => by rw [(hvspec x (hfar x hx)).1]; norm_num)
     (fun x hx u hu => ((hvspec x (hfar x hx)).2 u hu).trans (by norm_num))
-  -- the cutoff
   have hdisj : Disjoint (closedBall p A₀) Afar := by
     rw [Set.disjoint_left]
     intro x hx hx'
@@ -129,8 +132,8 @@ theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
   refine ⟨A₀, A₁, hA₀, hA₀₁, hSball, Xf, ?_, fun q => ?_, fun q hq => ?_, fun q hq u hu => ?_⟩
   · exact ContMDiff.smul_section (f := fun x => χ x) (s := V) χ.contMDiff hVs
   · change g.inner q (χ q • V q) (χ q • V q) < 4
-    rw [DifferentialGeometry.Geometry.Collapse.finite_inner_smul_self]
-    have h0 := DifferentialGeometry.Geometry.Collapse.finite_inner_self_nonneg g q (V q)
+    rw [DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finite_inner_smul_self]
+    have h0 := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g q (V q)
     have hR := hVR q
     obtain ⟨hc0, hc1⟩ := hχI q
     have hsq : χ q ^ 2 ≤ 1 := by nlinarith
@@ -143,4 +146,82 @@ theorem exists_outward_field_two_targets_finite [NeZero (Module.finrank ℝ E)]
     rw [h, one_smul]
     exact (hVout q (hAO hq) u hu).le
 
-end DifferentialGeometry.Geometry.FiniteSoul
+section TwoTargetBallCollar
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+  {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
+  {M' : Type*} [MetricSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
+  [RiemannianBundle (fun x : M' => TangentSpace I' x)] [IsRiemannianManifold I' M'] [CompleteSpace M']
+
+variable [NeZero (Module.finrank ℝ E')] [SigmaCompactSpace M'] [ConnectedSpace M']
+  [IsContinuousRiemannianBundle E' (fun x : M' => TangentSpace I' x)]
+
+theorem exists_two_target_outward_field
+    (g : SmoothRiemannianMetric I' M') (hEnorm : IsMetricNorm (I := I') (M := M') g)
+    (hsec : ∀ y : M', metricRm04At (I := I') g y ∈
+      tensor04SectionalNonnegativeCone (I := I') (M := M'))
+    (p : M') :
+    ∃ A₁ : ℝ, 0 < A₁ ∧ ∃ X : Cₛ^∞⟮I'; E', TangentSpace I'⟯,
+      (∀ q ∈ closedBall p 1, X q = 0) ∧
+      (∀ q, A₁ ≤ dist p q → ∀ v ∈ minimizingDirectionsTo (I := I') g hEnorm (closedBall p 1) q,
+        g.inner q (X q) v ≤ -(1 / 4)) ∧
+      ∃ α B : ℝ, 0 < α ∧ 0 < B ∧ ∃ U : Set M', IsOpen U ∧
+        {q | A₁ ≤ dist p q ∧ dist p q ≤ A₁ + 1} ⊆ U ∧ IsCompact (closure U) ∧
+        ∀ q ∈ closure U, g.inner q (X q) (X q) ≤ B ^ 2 ∧
+          ∀ v ∈ DifferentialGeometry.Geometry.Comparison.Soul.inwardMinimizingDirections (I := I') g hEnorm p q, g.inner q (X q) v ≤ -(2 * α) := by
+  obtain ⟨A₀, A₁, hA₀, hA₀₁, hSball, X, -, hX0, hX⟩ :=
+    DifferentialGeometry.Geometry.Comparison.Soul.exists_smooth_outward_field_two_targets
+      (I := I') g hEnorm hsec p
+      (DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall (I := I') g hEnorm p 1)
+  have hA₁ : 0 < A₁ := hA₀.trans hA₀₁
+  let C₀ : Set M' := {q | A₁ ≤ dist p q ∧ dist p q ≤ A₁ + 1}
+  have hC₀closed : IsClosed C₀ :=
+    (isClosed_le continuous_const (continuous_const.dist continuous_id)).inter
+      (isClosed_le (continuous_const.dist continuous_id) continuous_const)
+  have hC₀ : IsCompact C₀ :=
+    (DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall (I := I') g hEnorm p (A₁ + 1)).of_isClosed_subset hC₀closed
+      (fun q hq => by rw [mem_closedBall, dist_comm]; exact hq.2)
+  have hC₀n : C₀ ⊆ ball p (A₁ + 2) \ {p} := by
+    intro q hq
+    refine ⟨?_, ?_⟩
+    · rw [mem_ball, dist_comm]; linarith only [hq.2]
+    · intro hqp
+      rw [mem_singleton_iff] at hqp
+      subst hqp
+      have := hq.1
+      rw [dist_self] at this
+      exact absurd this (not_le_of_gt hA₁)
+  obtain ⟨α, B, hα, hB, U, hU, hC₀U, hUc, -, hbounds⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_uniform_collar_of_strict_point_directions
+      (I := I') g hEnorm p hC₀ hC₀n
+      isOpen_univ (subset_univ _) (fun y => X y) X.contMDiff.continuous.continuousOn
+      (fun q hq v hv => (hX q hq.1 v (Or.inl hv)).trans_lt (by norm_num1))
+  refine ⟨A₁, hA₁, X, fun q hq => hX0 q ?_, fun q hq v hv => hX q hq v (Or.inr hv),
+    α, B, hα, hB, U, hU, hC₀U, hUc, hbounds⟩
+  have := hSball hq
+  rw [mem_ball, dist_comm] at this
+  exact this.le
+
+end TwoTargetBallCollar
+
+theorem exists_outward_field_point_margin_finite [NeZero (Module.finrank ℝ E)]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (p : M) {S : Set M} (hSc : IsCompact S) :
+    ∃ A₀ A₁ : ℝ, 0 < A₀ ∧ A₀ < A₁ ∧ S ⊆ ball p A₀ ∧ ∃ Xf : (x : M) → TangentSpace I x,
+      ContMDiff I I.tangent ∞ (fun x => (⟨x, Xf x⟩ : TangentBundle I M)) ∧
+      (∀ q, Real.sqrt (g.inner q (Xf q) (Xf q)) ≤ 2) ∧ (∀ q, dist p q ≤ A₀ → Xf q = 0) ∧
+      ∀ q, A₁ ≤ dist p q → ∀ u ∈ g.finiteMinimizingDirectionsTo {p} q,
+        g.inner q (Xf q) u ≤ -(1 / 4) := by
+  obtain ⟨A₀, A₁, hA₀, hA₀₁, hS, Xf, hXs, hX4, hX0, hXout⟩ :=
+    exists_outward_field_two_targets_finite g hr hnorm hsec p hSc
+  refine ⟨A₀, A₁, hA₀, hA₀₁, hS, Xf, hXs, fun q => ?_, hX0, fun q hq u hu =>
+    hXout q hq u (Or.inl hu)⟩
+  have h4 : Real.sqrt 4 = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  rw [← h4]
+  exact Real.sqrt_le_sqrt (hX4 q).le
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

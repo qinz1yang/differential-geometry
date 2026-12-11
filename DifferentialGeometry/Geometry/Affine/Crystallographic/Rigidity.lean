@@ -2,16 +2,20 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Affine.Crystallographic.CocompactActions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
+module
+
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.CocompactActions
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 
-namespace DifferentialGeometry.AffineCrystallographic
+namespace DifferentialGeometry.Geometry.Affine.Crystallographic
 
-open DifferentialGeometry.CrystallographicActions Horospherical
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
 
 variable {G : Type*} [Group G]
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -63,46 +67,6 @@ section LatticeExtension
 
 variable {m : ℕ}
 
-theorem exists_linear_extension (ρ σ : G →* (Horizontal m ≃ᵃⁱ[ℝ] Horizontal m))
-    (hρ : Function.Injective ρ) (hσ : Function.Injective σ)
-    (hcoρ : CoboundedOrbit ρ) (hcoσ : CoboundedOrbit σ)
-    (hpρ : ∀ B : ℝ, {g : G | ‖ρ g 0‖ ≤ B}.Finite)
-    (hpσ : ∀ B : ℝ, {g : G | ‖σ g 0‖ ≤ B}.Finite)
-    (hvirt : Group.IsVirtuallyNilpotent G) :
-    ∃ L : Horizontal m ≃L[ℝ] Horizontal m,
-      ∀ t : (linearPart.comp ρ).ker, L (ρ (t : G) 0) = σ (t : G) 0 := by
-  let D := translationModule ρ
-  let D' := translationModule σ
-  let : DiscreteTopology D := discrete_translationModule ρ hpρ
-  let : DiscreteTopology D' := discrete_translationModule σ hpσ
-  let : IsZLattice ℝ D := isZLattice_translationModule ρ hρ hcoρ hvirt
-  let : IsZLattice ℝ D' := isZLattice_translationModule σ hσ hcoσ hvirt
-  let eρ := translationEquiv ρ hρ
-  let eσ := translationEquiv σ hσ
-  let eK := MulEquiv.subgroupCongr (translation_kernel_eq ρ σ hρ hσ hcoρ hcoσ hvirt)
-  let e : Multiplicative D ≃* Multiplicative D' := eρ.trans (eK.trans eσ.symm)
-  let eD : D ≃+ D' :=
-    { toFun := fun u => (e (Multiplicative.ofAdd u)).toAdd
-      invFun := fun u => (e.symm (Multiplicative.ofAdd u)).toAdd
-      left_inv := fun u => congrArg Multiplicative.toAdd (e.symm_apply_apply (Multiplicative.ofAdd u))
-      right_inv := fun u => congrArg Multiplicative.toAdd (e.apply_symm_apply (Multiplicative.ofAdd u))
-      map_add' := fun u v => congrArg Multiplicative.toAdd
-        (e.map_mul (Multiplicative.ofAdd u) (Multiplicative.ofAdd v)) }
-  obtain ⟨L, hL⟩ := TranslationLattices.exists_linear_extension D D' eD
-  refine ⟨L, fun t => ?_⟩
-  obtain ⟨u, rfl⟩ := eρ.surjective t
-  have hsrc : ρ (eρ u : G) 0 = (u.toAdd : Horizontal m) := by
-    simpa only [zero_add] using translationEquiv_apply ρ hρ u 0
-  have he : (eσ (e u) : G) = (eρ u : G) := by
-    change (eσ (eσ.symm (eK (eρ u))) : G) = _
-    rw [eσ.apply_symm_apply]
-    rfl
-  have htgt : σ (eρ u : G) 0 = (eD u.toAdd : Horizontal m) := by
-    have h := translationEquiv_apply σ hσ (e u) 0
-    change σ (eσ (e u) : G) 0 = 0 + ((e u).toAdd : Horizontal m) at h
-    simpa [eD, he] using h
-  rw [hsrc, hL, htgt]
-
 theorem linear_intertwines (ρ σ : G →* (Horizontal m ≃ᵃⁱ[ℝ] Horizontal m))
     (hρ : Function.Injective ρ)
     (hker : (linearPart.comp ρ).ker ≤ (linearPart.comp σ).ker)
@@ -123,7 +87,7 @@ theorem linear_intertwines (ρ σ : G →* (Horizontal m ≃ᵃⁱ[ℝ] Horizont
       simpa [t] using translationEquiv_apply ρ hρ
         (Multiplicative.ofAdd (⟨v, hv⟩ : translationModule ρ)) 0
     let c : (linearPart.comp ρ).ker :=
-      ⟨g * (t : G) * g⁻¹, Subgroup.Normal.conj_mem inferInstance _ t.property g⟩
+      ⟨g * (t : G) * g⁻¹, (linearPart.comp ρ).normal_ker.conj_mem _ t.property g⟩
     change L ((ρ g).linearIsometryEquiv v) = (σ g).linearIsometryEquiv (L v)
     rw [← ht, ← translationVector_conj ρ g t t.property, hL c,
       translationVector_conj σ g t (hker t.property), hL t]
@@ -183,35 +147,8 @@ theorem translation_kernel_le_defect_kernel (ρ σ : G →* (E ≃ᵃⁱ[ℝ] E)
   rw [hx, hL ⟨g, hg⟩, sub_self, add_zero]
 
 theorem exists_fixed_point_of_finite_range (θ : G →* (E ≃ᵃⁱ[ℝ] E))
-    [Finite θ.range] : ∃ b : E, ∀ g : G, θ g b = b := by
-  classical
-  let : Fintype θ.range := Fintype.ofFinite _
-  let N : ℝ := Fintype.card θ.range
-  have hN : N ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
-  let S : E := ∑ h : θ.range, (h : E ≃ᵃⁱ[ℝ] E) 0
-  refine ⟨N⁻¹ • S, fun g => ?_⟩
-  let a : θ.range := ⟨θ g, ⟨g, rfl⟩⟩
-  have hperm : (∑ h : θ.range, θ g ((h : E ≃ᵃⁱ[ℝ] E) 0)) = S := by
-    change (∑ h : θ.range, ((a * h : θ.range) : E ≃ᵃⁱ[ℝ] E) 0) = S
-    exact Equiv.sum_comp (Equiv.mulLeft a) (fun h : θ.range => (h : E ≃ᵃⁱ[ℝ] E) 0)
-  have hsum : (θ g).linearIsometryEquiv S + N • θ g 0 = S := by
-    calc
-      _ = ∑ h : θ.range, θ g ((h : E ≃ᵃⁱ[ℝ] E) 0) := by
-        change (θ g).linearIsometryEquiv (∑ h : θ.range, (h : E ≃ᵃⁱ[ℝ] E) 0) +
-            (Fintype.card θ.range : ℝ) • θ g 0 =
-          ∑ h : θ.range, θ g ((h : E ≃ᵃⁱ[ℝ] E) 0)
-        rw [show (∑ h : θ.range, θ g ((h : E ≃ᵃⁱ[ℝ] E) 0)) =
-            ∑ h : θ.range, ((θ g).linearIsometryEquiv ((h : E ≃ᵃⁱ[ℝ] E) 0) + θ g 0) from
-          Finset.sum_congr rfl (fun h _ => affine_eq_linear_add (θ g) _)]
-        simp only [map_sum, Finset.sum_add_distrib, Finset.sum_const,
-          Finset.card_univ, Nat.cast_smul_eq_nsmul]
-      _ = S := hperm
-  rw [affine_eq_linear_add, map_smul]
-  calc
-    N⁻¹ • (θ g).linearIsometryEquiv S + θ g 0 =
-        N⁻¹ • ((θ g).linearIsometryEquiv S + N • θ g 0) := by
-      rw [smul_add, smul_smul, inv_mul_cancel₀ hN, one_smul]
-    _ = N⁻¹ • S := by rw [hsum]
+    [Finite θ.range] : ∃ b : E, ∀ g : G, θ g b = b :=
+  DifferentialGeometry.Geometry.Metric.exists_common_fixed_point_of_finite_range θ
 
 theorem exists_affine_intertwiner_of_linear (ρ σ : G →* (E ≃ᵃⁱ[ℝ] E))
     [(linearPart.comp ρ).ker.FiniteIndex]
@@ -236,6 +173,8 @@ theorem exists_affine_intertwiner_of_linear (ρ σ : G →* (E ≃ᵃⁱ[ℝ] E)
       _ = _ := by abel
   rw [add_assoc, he', ← add_assoc]
 
+variable {m : ℕ}
+
 theorem exists_affine_intertwiner {m : ℕ}
     (ρ σ : G →* (Horizontal m ≃ᵃⁱ[ℝ] Horizontal m))
     (hρ : Function.Injective ρ) (hσ : Function.Injective σ)
@@ -245,13 +184,63 @@ theorem exists_affine_intertwiner {m : ℕ}
     (hvirt : Group.IsVirtuallyNilpotent G) :
     ∃ (L : Horizontal m ≃L[ℝ] Horizontal m) (b : Horizontal m),
       ∀ g x, L (ρ g x) + b = σ g (L x + b) := by
-  let := discrete_translationModule ρ hpρ
-  let := isZLattice_translationModule ρ hρ hcoρ hvirt
-  let := finiteIndex_linear_kernel ρ hρ hcoρ hvirt
+  let D := translationModule ρ
+  let D' := translationModule σ
+  let : DiscreteTopology D := discrete_translationModule ρ hpρ
+  let : DiscreteTopology D' := discrete_translationModule σ hpσ
+  let : IsZLattice ℝ D := isZLattice_translationModule ρ hρ hcoρ hvirt
+  let : IsZLattice ℝ D' := isZLattice_translationModule σ hσ hcoσ hvirt
+  let eρ := translationEquiv ρ hρ
+  let eσ := translationEquiv σ hσ
+  let eK := MulEquiv.subgroupCongr (translation_kernel_eq ρ σ hρ hσ hcoρ hcoσ hvirt)
+  let e : Multiplicative D ≃* Multiplicative D' := eρ.trans (eK.trans eσ.symm)
+  let eD : D ≃+ D' :=
+    { toFun := fun u => (e (Multiplicative.ofAdd u)).toAdd
+      invFun := fun u => (e.symm (Multiplicative.ofAdd u)).toAdd
+      left_inv := fun u => congrArg Multiplicative.toAdd (e.symm_apply_apply (Multiplicative.ofAdd u))
+      right_inv := fun u => congrArg Multiplicative.toAdd (e.apply_symm_apply (Multiplicative.ofAdd u))
+      map_add' := fun u v => congrArg Multiplicative.toAdd
+        (e.map_mul (Multiplicative.ofAdd u) (Multiplicative.ofAdd v)) }
+  obtain ⟨L, hL⟩ := TranslationLattices.exists_linear_extension D D' eD
+  have hL' : ∀ t : (linearPart.comp ρ).ker, L (ρ (t : G) 0) = σ (t : G) 0 := by
+    intro t
+    obtain ⟨u, rfl⟩ := eρ.surjective t
+    have hsrc : ρ (eρ u : G) 0 = (u.toAdd : Horizontal m) := by
+      simpa only [zero_add] using translationEquiv_apply ρ hρ u 0
+    have he : (eσ (e u) : G) = (eρ u : G) := by
+      change (eσ (eσ.symm (eK (eρ u))) : G) = _
+      rw [eσ.apply_symm_apply]
+      rfl
+    have htgt : σ (eρ u : G) 0 = (eD u.toAdd : Horizontal m) := by
+      have h := translationEquiv_apply σ hσ (e u) 0
+      change σ (eσ (e u) : G) 0 = 0 + ((e u).toAdd : Horizontal m) at h
+      simpa [eD, he] using h
+    rw [hsrc, hL, htgt]
   have hker := (translation_kernel_eq ρ σ hρ hσ hcoρ hcoσ hvirt).le
-  obtain ⟨L, hL⟩ := exists_linear_extension ρ σ hρ hσ hcoρ hcoσ hpρ hpσ hvirt
-  obtain ⟨b, hb⟩ := exists_affine_intertwiner_of_linear ρ σ hker L hL
-    (linear_intertwines ρ σ hρ hker L hL)
+  let := finiteIndex_linear_kernel ρ hρ hcoρ hvirt
+  obtain ⟨b, hb⟩ := exists_affine_intertwiner_of_linear ρ σ hker L hL'
+    (linear_intertwines ρ σ hρ hker L hL')
   exact ⟨L, b, hb⟩
 
-end DifferentialGeometry.AffineCrystallographic
+theorem exists_linear_extension (ρ σ : G →* (Horizontal m ≃ᵃⁱ[ℝ] Horizontal m))
+    (hρ : Function.Injective ρ) (hσ : Function.Injective σ)
+    (hcoρ : CoboundedOrbit ρ) (hcoσ : CoboundedOrbit σ)
+    (hpρ : ∀ B : ℝ, {g : G | ‖ρ g 0‖ ≤ B}.Finite)
+    (hpσ : ∀ B : ℝ, {g : G | ‖σ g 0‖ ≤ B}.Finite)
+    (hvirt : Group.IsVirtuallyNilpotent G) :
+    ∃ L : Horizontal m ≃L[ℝ] Horizontal m,
+      ∀ t : (linearPart.comp ρ).ker, L (ρ (t : G) 0) = σ (t : G) 0 := by
+  obtain ⟨L, b, hb⟩ := exists_affine_intertwiner ρ σ hρ hσ hcoρ hcoσ hpρ hpσ hvirt
+  refine ⟨L, fun t => ?_⟩
+  have hker := (translation_kernel_eq ρ σ hρ hσ hcoρ hcoσ hvirt).le
+  have ht : linearPart (σ (t : G)) = 1 := hker t.property
+  have htrans : ∀ x : Horizontal m, σ (t : G) x = x + σ (t : G) 0 :=
+    translation_of_linearPart_eq_one (σ (t : G)) ht
+  have h0 : L ((ρ (t : G)) 0) + b = b + (σ (t : G)) 0 := by
+    calc
+      L ((ρ (t : G)) 0) + b = (σ (t : G)) (L 0 + b) := hb (t : G) 0
+      _ = (σ (t : G)) b := by rw [map_zero, zero_add]
+      _ = b + (σ (t : G)) 0 := htrans b
+  exact add_right_cancel (by simpa only [add_comm] using h0)
+
+end DifferentialGeometry.Geometry.Affine.Crystallographic

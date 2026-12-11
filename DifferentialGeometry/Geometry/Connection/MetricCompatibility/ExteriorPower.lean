@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerMusicalBundle
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerMusicalBundle
+
+public section
 
 noncomputable section
 
@@ -18,18 +22,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
 
-private instance alternatingFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
-
 theorem IsMetricCompatible.exteriorPower_musicalEquiv
     {cov : CovariantDerivative I F V} (hcov : cov.IsMetricCompatible) (k : ℕ)
     (u : ∀ x, ⋀[ℝ]^k (V x)) (x : M) (X : TangentSpace I x) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     MDifferentiableAt I (I.prod 𝓘(ℝ, ⋀[ℝ]^k F))
       (fun y => (⟨y, u y⟩ : TotalSpace (⋀[ℝ]^k F) (fun z => ⋀[ℝ]^k (V z)))) x →
       _root_.exteriorPower.musicalEquiv k (cov.exteriorPower k u x X) =
@@ -38,7 +37,7 @@ theorem IsMetricCompatible.exteriorPower_musicalEquiv
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   intro hu
   classical
   have hmus := Bundle.ExteriorPower.contMDiff_musicalEquiv_map (IB := I) (n := 1) F V k
@@ -53,7 +52,7 @@ theorem IsMetricCompatible.exteriorPower_musicalEquiv
   let a := _root_.exteriorPower.musicalEquiv k w
   obtain ⟨A, hA⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := F [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   have hg := hcov.alternating_mvfderiv_inner k hmu A.mdifferentiableAt X
   have hfun : (fun y => (alternatingRiemannianMetric (F := F) V k).inner y
@@ -107,17 +106,17 @@ theorem IsMetricCompatible.exteriorPower_musicalEquiv_symm
     (a : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ) (x : M) (X : TangentSpace I x)
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x) :
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     cov.exteriorPower k (fun y => (_root_.exteriorPower.musicalEquiv k).symm (a y)) x X =
       (_root_.exteriorPower.musicalEquiv k).symm (CovariantDerivative.alternating cov k a x X) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   have hm := Bundle.ExteriorPower.contMDiff_musicalEquiv_symm_map (IB := I) (n := 1) F V k
   have hu := (hm.mdifferentiableAt one_ne_zero).comp x ha
   have h := hcov.exteriorPower_musicalEquiv k
@@ -130,14 +129,14 @@ theorem IsMetricCompatible.exteriorPower
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := 1) F V k
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := 1) F V k
     (cov.exteriorPower k).IsMetricCompatible := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := 1) F V k
   let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := 1) F V k
   apply (isMetricCompatible_iff _).mpr

@@ -1,362 +1,312 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.CountablePointedNormalCharts
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Atlas
-import DifferentialGeometry.Geometry.Metric.Convergence.NormalChartRealization
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCompactness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ScalarRescaling
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
+public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSource
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.SourceBallCapture
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Metric Filter Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
-open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open GC.MetricGeometry
-namespace DifferentialGeometry.CheegerGromovCompactness
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Topology.Manifold.Background
+open DifferentialGeometry.Analysis.Asymptotics
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 universe u w
 
-private theorem tendstoUniformly_comp_strictMono {α β : Type*} [UniformSpace β]
-    {F : ℕ → α → β} {f : α → β} (h : TendstoUniformly F f atTop)
-    {σ : ℕ → ℕ} (hσ : StrictMono σ) :
-    TendstoUniformly (fun i => F (σ i)) f atTop :=
-  fun u hu => hσ.tendsto_atTop.eventually (h u hu)
+section Convergence
 
-private theorem tendstoUniformlyOn_ball_of_closedBall
-    {E X : Type*} [NormedAddCommGroup E] [MetricSpace X]
-    {ρ δ : ℝ} (hρδ : ρ ≤ δ) {G : ℕ → E → X} {g : closedBall (0 : E) δ → X} {f : E → X}
-    (hconv : TendstoUniformly (fun i (u : closedBall (0 : E) δ) => G i u) g atTop)
-    (hf : ∀ u : ball (0 : E) ρ, f u = g ⟨u,
-      (ball_subset_closedBall.trans (closedBall_subset_closedBall hρδ)) u.property⟩) :
-    TendstoUniformlyOn G f atTop (ball 0 ρ) := by
-  rw [Metric.tendstoUniformlyOn_iff]
-  intro η hη
-  filter_upwards [Metric.tendstoUniformly_iff.mp hconv η hη] with i hi
-  intro u hu
-  have h := hi ⟨u, (ball_subset_closedBall.trans (closedBall_subset_closedBall hρδ)) hu⟩
-  have hfu : f u = g ⟨u, (ball_subset_closedBall.trans (closedBall_subset_closedBall hρδ)) hu⟩ :=
-    hf ⟨u, hu⟩
-  rw [hfu]
-  exact h
+variable {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+  {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {σ : ℕ → ℕ}
+  {Φ : Convergence.PointedRiemannianConvergenceMaps X L σ}
 
-private theorem exists_limit_atlas_of_normal_chart_limits
-    {E X ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [MetricSpace X] [Countable ι]
-    {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E (Y i)]
-    [∀ i, IsManifold 𝓘(ℝ, E) ∞ (Y i)]
-    (K : ℕ) (hK : 1 ≤ K) (p : X) (o : ∀ i, Y i) {R ε : ℕ → ℝ}
-    (F : ∀ i, PointedBallApprox (o i) p (R i) (ε i)) (hε : Tendsto ε atTop (𝓝 0))
-    (g : ∀ i, DifferentialGeometry.SmoothRiemannianMetric 𝓘(ℝ, E) (Y i))
-    (a C : ι → ℝ) (ha : ∀ j, 0 < a j)
-    (Φ : ι → ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E (Y i) ∞) (z : ι → ∀ i, Y i)
-    (hΦs : ∀ j i, (Φ j i).source = ball 0 (2 * a j)) (hΦ0 : ∀ j i, Φ j i 0 = z j i)
-    (hrad : ∀ j i, ∀ w ∈ ball (0 : E) (2 * a j), dist (Φ j i w) (z j i) = ‖w‖)
-    (himage : ∀ j i, ∀ t ≤ 2 * a j, (Φ j i : E → Y i) '' ball 0 t = ball (z j i) t)
-    (hell : ∀ j i, ∀ w ∈ closedBall (0 : E) (a j), ∀ v : E,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ pullbackMetricCoefficients (g i) (Φ j i) w v v ∧
-        pullbackMetricCoefficients (g i) (Φ j i) w v v ≤ 2 * ‖v‖ ^ 2)
-    (hjets : ∀ j i, ∀ w ∈ closedBall (0 : E) (a j), ∀ k : ℕ, k ≤ K →
-      ‖iteratedFDeriv ℝ k (pullbackMetricCoefficients (g i) (Φ j i)) w‖ ≤ C j)
-    (gl : ∀ j, closedBall (0 : E) (a j / 8) → X)
-    (hmem : ∀ j, ∀ᶠ i in atTop, ∀ u : closedBall (0 : E) (a j / 8),
-      Φ j i u ∈ closedBall (o i) (R i))
-    (hconv : ∀ j, TendstoUniformly (fun i (u : closedBall (0 : E) (a j / 8)) =>
-      (F i).extendToWholeSpace (Φ j i u)) (gl j) atTop)
-    (ψ : ι → OpenPartialHomeomorph E X) (q : ι → X)
-    (hψs : ∀ j, (ψ j).source = ball 0 (a j / 16))
-    (hψt : ∀ j, (ψ j).target = ball (q j) (a j / 16)) (hψ0 : ∀ j, ψ j 0 = q j)
-    (hcover : ∀ x, ∃ j, x ∈ (ψ j).target)
-    (hψanti : ∀ j, AntilipschitzWith 2 (fun u : ball (0 : E) (a j / 16) => ψ j u))
-    (hψmap : ∀ j, ∀ u : ball (0 : E) (a j / 16), ψ j u = gl j ⟨u, (ball_subset_closedBall.trans
-      (closedBall_subset_closedBall (by linarith [ha j]))) u.property⟩) :
-    ∃ (σ : ℕ → ℕ) (b : ι → E → E →L[ℝ] E →L[ℝ] ℝ), StrictMono σ ∧
-      (∀ j, ContDiffOn ℝ (K - 1 : ℕ) (b j) (ball 0 (a j)) ∧
-        (∀ u ∈ ball (0 : E) (a j), ∀ v w : E, b j u v w = b j u w v) ∧
-        (∀ u ∈ ball (0 : E) (a j), ∀ v : E,
-          (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b j u v v ∧ b j u v v ≤ 2 * ‖v‖ ^ 2) ∧
-        ∀ D : Set E, IsCompact D → D ⊆ ball 0 (a j) →
-          MapCPConvergenceOn D (K - 1)
-            (fun i => pullbackMetricCoefficients (g (σ i)) (Φ j (σ i))) (b j)) ∧
-      (∀ j d, ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source ∧
-        ∀ S : Set E, IsCompact S → S ⊆ ((ψ j).trans (ψ d).symm).source →
-          MapCPConvergenceOn S K (fun i u => (Φ d (σ i)).symm (Φ j (σ i) u))
-            ((ψ j).trans (ψ d).symm) ∧
-          ∃ s : ℝ, 0 < s ∧ s < a d / 16 ∧ ∀ᶠ i in atTop,
-            S ⊆ ((Φ j (σ i)).trans (Φ d (σ i)).symm).source ∧
-            MapsTo (fun u => (Φ d (σ i)).symm (Φ j (σ i) u)) S (closedBall 0 s)) ∧
-      (∀ j d u, u ∈ ((ψ j).symm.symm.trans (ψ d).symm).source →
-        b j u = (b d (((ψ j).symm.symm.trans (ψ d).symm) u)).bilinearComp
-          (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u)
-          (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u)) ∧
-      (∀ j d, ContDiffOn ℝ ((K - 1 + 1 : ℕ) : ℕ∞ω) ((ψ j).symm.symm.trans (ψ d).symm)
-        ((ψ j).symm.symm.trans (ψ d).symm).source) ∧
-      (letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
-        (fun j => (ψ j).symm) hcover
-       IsManifold 𝓘(ℝ, E) K X) := by
-  have hdom (j : ι) : ∀ᶠ i in atTop, ∀ u ∈ ball (0 : E) (a j / 16),
-      Φ j i u ∈ closedBall (o i) (R i) := by
-    filter_upwards [hmem j] with i hi u hu
-    exact hi ⟨u, (ball_subset_closedBall.trans
-      (closedBall_subset_closedBall (by linarith [ha j]))) hu⟩
-  have hlim (j : ι) : TendstoUniformlyOn (fun i u => (F i).extendToWholeSpace (Φ j i u))
-      (ψ j) atTop (ball 0 (a j / 16)) :=
-    tendstoUniformlyOn_ball_of_closedBall (by linarith [ha j])
-      (G := fun i u => (F i).extendToWholeSpace (Φ j i u)) (hconv j) (hψmap j)
-  have hρ (j : ι) : 0 < a j / 16 := div_pos (ha j) (by norm_num)
-  have hρr (j : ι) : a j / 16 ≤ 2 * a j := by linarith [ha j]
-  have hρV (j : ι) : ball (0 : E) (a j / 16) ⊆ ball 0 (a j) :=
-    ball_subset_ball (by linarith [ha j])
-  have hVr (j : ι) : ball (0 : E) (a j) ⊆ ball 0 (2 * a j) :=
-    ball_subset_ball (by linarith [ha j])
-  have hell' (j : ι) : ∀ᶠ i in atTop, ∀ u ∈ ball (0 : E) (a j), ∀ v : E,
-      (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ pullbackMetricCoefficients (g i) (Φ j i) u v v ∧
-        pullbackMetricCoefficients (g i) (Φ j i) u v v ≤ 2 * ‖v‖ ^ 2 :=
-    Eventually.of_forall fun i u hu => hell j i u (ball_subset_closedBall hu)
-  have hjets' (j : ι) : ∀ᶠ i in atTop, ∀ k : ℕ, k ≤ K → ∀ u ∈ ball (0 : E) (a j),
-      ‖iteratedFDeriv ℝ k (pullbackMetricCoefficients (g i) (Φ j i)) u‖ ≤ C j :=
-    Eventually.of_forall fun i k hk u hu => hjets j i u (ball_subset_closedBall hu) k hk
-  exact exists_limit_atlas_of_pointed_chart_limits K hK p o F hε g Φ z (fun j => 2 * a j)
-    hΦs hΦ0 hrad himage ψ q (fun j => a j / 16) hρ hρr hψs hψt hψ0 hcover (fun _ => 2)
-    hψanti hdom hlim (fun j => ball 0 (a j)) (fun _ => isOpen_ball) hρV hVr C hell' hjets'
+theorem metric_upper_of_canonical (M : Convergence.MetricConvergenceData Φ)
+    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n) :
+    ∀ K : Set L.M, IsCompact K → ∀ D : ℝ, 1 < D → ∀ᶠ n in atTop,
+      ∀ y ∈ K, ∀ w : TangentSpace ThreeModel y,
+        (X.obj (σ n)).metric.inner (Φ.partialDiffeomorph n y)
+          (mfderiv ThreeModel ThreeModel (Φ.partialDiffeomorph n) y w)
+          (mfderiv ThreeModel ThreeModel (Φ.partialDiffeomorph n) y w) ≤
+            D ^ 2 * L.metric.inner y w w := by
+  have hreference (n : ℕ) : (M.domain n).referenceMetric = (M.domain n).limitMetric := by
+    rw [hcanonical n]
+    rfl
+  intro K hK D hD
+  obtain ⟨N, hN⟩ := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.exists_pointed_full_ambient_quadratic_control
+    M hreference K hK (D ^ 2 - 1) (by nlinarith)
+  filter_upwards [eventually_ge_atTop N] with n hn
+  intro y hy w
+  have hh := (abs_le.mp ((hN n hn).2 y hy w)).2
+  change (X.obj (σ n)).metric.inner (Φ.partialDiffeomorph n y)
+      (mfderiv ThreeModel ThreeModel (Φ.partialDiffeomorph n) y w)
+      (mfderiv ThreeModel ThreeModel (Φ.partialDiffeomorph n) y w) - L.metric.inner y w w ≤
+    (D ^ 2 - 1) * L.metric.inner y w w at hh
+  nlinarith
 
-theorem exists_finite_metric_limit_of_approximations
-    (n K : ℕ) (hn : 2 ≤ n) (hK : 1 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
-    (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R) :
-    letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := ⟨by simpa using (show n ≠ 0 by omega)⟩
-    letI : NormedAddCommGroup ((EuclideanSpace ℝ (Fin n)) →L[ℝ] (EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-    letI : NormedSpace ℝ ((EuclideanSpace ℝ (Fin n)) →L[ℝ] (EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-    ∃ (a C : ℕ → ℝ) (ha : ∀ t, 0 < a t), (∀ t, 0 < C t ∧ 2 * a t < 1) ∧
-      ∀ (P : ℕ → PointedRiemannianManifold.{u} (𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))))
-        (hcomplete : ∀ i, MetricComplete (P i))
-        (hconn : ∀ i, letI : TopologicalSpace (P i).M := (P i).topology; ConnectedSpace (P i).M),
-    letI : ∀ i, TopologicalSpace (P i).M := fun i => (P i).topology
-    letI : ∀ i, ChartedSpace (EuclideanSpace ℝ (Fin n)) (P i).M := fun i => (P i).charted
-    letI : ∀ i, IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) ∞ (P i).M := fun i => (P i).smooth
-    letI : ∀ i, IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 1 (P i).M := fun i =>
-      IsManifold.of_le (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (M := (P i).M) (n := ∞) (by decide)
-    letI : ∀ i, SigmaCompactSpace (P i).M := fun i => (P i).sigmaCompact
-    letI : ∀ i, T2Space (P i).M := fun i => (P i).t2
-    letI : ∀ i, T2Space (TangentBundle 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) (P i).M) :=
-      fun i => (P i).t2TangentBundle
-    letI : ∀ i, RiemannianBundle (fun x : (P i).M => TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) x) :=
-      fun i => (P i).riemBundle (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))))
-    letI : ∀ i, (x : (P i).M) → InnerProductSpace Real (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) x) :=
-      fun i => (P i).riemInner (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))))
-    letI : ∀ i, IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin n))
-        (fun x : (P i).M => TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) x) :=
-      fun i => (P i).riemBundle_cont (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))))
-    letI : ∀ i, EMetricSpace (P i).M := fun i => (P i).emetricSpace (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))))
-    letI : ∀ i, CompleteSpace (P i).M := fun i =>
-      MetricComplete.complete (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i) (hcomplete i)
-    letI : ∀ i, ConnectedSpace (P i).M := hconn
-    letI : ∀ i, MetricSpace (P i).M := fun i =>
-      HopfRinow.riemMetricSpace (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (M := (P i).M)
-    let hEnorm : ∀ (i : ℕ) (x : (P i).M) (v : TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) x),
-        ‖v‖ₑ = ENNReal.ofReal
-          (Real.sqrt ((P i).metric.inner x v v)) := by
-      intro i x v
-      with_unfolding_all
-        exact
-          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
-            (I := 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))) (P i).metric x v
-    ∀ (Q : ∀ i, (P i).M → (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))),
-    (∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure _ (P i).M (P i).metric
-      (riemannianBallOf (P i).metric (P i).basepoint r)) →
-    (∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (P i).metric (P i).basepoint R,
-      curvDerivNorm k (P i).metric y ≤ A R) →
-    ∀ (X : Type w) [MetricSpace X] [ProperSpace X],
-    (∀ x y : X, Metric.intrinsicEDist x y = edist x y) →
-    ∀ (p : X) (R ε : ℕ → ℝ) (F : ∀ i, PointedBallApprox (P i).basepoint p (R i) (ε i)),
-      Tendsto R atTop atTop → Tendsto ε atTop (𝓝 0) →
-    ∃ (q : Option (ℕ × ℕ) → X) (z : Option (ℕ × ℕ) → ∀ i, (P i).M)
-      (Φ : Option (ℕ × ℕ) → ∀ i, PartialDiffeomorph 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-        𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) (EuclideanSpace ℝ (Fin n)) (P i).M ∞)
-      (τ : ℕ → ℕ)
-      (g : ∀ j : Option (ℕ × ℕ),
-        closedBall (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst) / 8) → X)
-      (ψ : Option (ℕ × ℕ) → OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) X)
-      (hcover : ∀ x, ∃ j : Option (ℕ × ℕ), x ∈ (ψ j).target)
-      (b : Option (ℕ × ℕ) → EuclideanSpace ℝ (Fin n) →
-        EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ),
-      q none = p ∧ (∀ i, Φ none i 0 = (P i).basepoint) ∧ StrictMono τ ∧
-      (⋃ j : Option (ℕ × ℕ), ball (q j) (a (j.elim 0 Prod.fst) / 64)) = univ ∧
-      (∀ j : Option (ℕ × ℕ),
-        q j ∈ ball p (((j.elim 0 Prod.fst : ℕ) : ℝ) + 1) ∧
-        (q j = p → ∀ i, z j i = (P i).basepoint) ∧
-        (∀ i, z j i ∈ closedBall (P i).basepoint (R i) ∧
-          z j i ∈ ball (P i).basepoint (((j.elim 0 Prod.fst : ℕ) : ℝ) + 2)) ∧
-        Tendsto (fun i => (F i).extendToWholeSpace (z j i)) atTop (𝓝 (q j)) ∧
-        (∀ i, (Φ j i).source = ball 0 (2 * a (j.elim 0 Prod.fst)) ∧
-          EqOn (Φ j i) (intrinsicFramedExp (P i).metric (hEnorm i) (z j i) ∘ Q i (z j i))
-            (ball 0 (2 * a (j.elim 0 Prod.fst))) ∧
-          Φ j i 0 = z j i ∧
-          ContDiffOn ℝ ∞ (pullbackMetricCoefficients (P i).metric (Φ j i))
-            (ball 0 (2 * a (j.elim 0 Prod.fst))) ∧
-          ContDiffOn ℝ K (fun w => Ring.inverse
-            (IsCoercive.gramCLM (pullbackMetricCoefficients (P i).metric (Φ j i) w)))
-            (ball 0 (2 * a (j.elim 0 Prod.fst))) ∧
-          (∀ w ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),
-            (∀ v : EuclideanSpace ℝ (Fin n), (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤
-                pullbackMetricCoefficients (P i).metric (Φ j i) w v v ∧
-              pullbackMetricCoefficients (P i).metric (Φ j i) w v v ≤ 2 * ‖v‖ ^ 2) ∧
-            ∀ k : ℕ, k ≤ K →
-              ‖iteratedFDeriv ℝ k (pullbackMetricCoefficients (P i).metric (Φ j i)) w‖ +
-                ‖iteratedFDeriv ℝ k (fun y => Ring.inverse
-                  (IsCoercive.gramCLM (pullbackMetricCoefficients (P i).metric (Φ j i) y))) w‖ ≤
-                C (j.elim 0 Prod.fst)) ∧
-          LipschitzWith 2 (fun w : closedBall (0 : EuclideanSpace ℝ (Fin n))
-            (a (j.elim 0 Prod.fst) / 8) => Φ j i w) ∧
-          AntilipschitzWith 2 (fun w : closedBall (0 : EuclideanSpace ℝ (Fin n))
-            (a (j.elim 0 Prod.fst) / 8) => Φ j i w) ∧
-          (∀ w ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (2 * a (j.elim 0 Prod.fst)),
-            dist (Φ j i w) (z j i) = ‖w‖) ∧
-          (∀ t ≤ 2 * a (j.elim 0 Prod.fst),
-            (Φ j i : EuclideanSpace ℝ (Fin n) → (P i).M) '' ball 0 t = ball (z j i) t) ∧
-          ∀ t < 2 * a (j.elim 0 Prod.fst),
-            (Φ j i : EuclideanSpace ℝ (Fin n) → (P i).M) '' closedBall 0 t =
-              closedBall (z j i) t) ∧
-        LipschitzWith 2 (g j) ∧ AntilipschitzWith 2 (g j) ∧
-        g j ⟨0, mem_closedBall_self (div_nonneg (ha (j.elim 0 Prod.fst)).le (by norm_num))⟩ =
-          q j ∧
-        (∀ u, dist (g j u) (q j) = ‖(u : EuclideanSpace ℝ (Fin n))‖) ∧
-        (∀ᶠ i in atTop, ∀ u : closedBall (0 : EuclideanSpace ℝ (Fin n))
-            (a (j.elim 0 Prod.fst) / 8),
-          Φ j (τ i) u ∈ closedBall (P (τ i)).basepoint (R (τ i))) ∧
-        TendstoUniformly (fun i (u : closedBall (0 : EuclideanSpace ℝ (Fin n))
-            (a (j.elim 0 Prod.fst) / 8)) =>
-          (F (τ i)).extendToWholeSpace (Φ j (τ i) u)) (g j) atTop ∧
-        ball (q j) (a (j.elim 0 Prod.fst) / 8) ⊆ range (g j) ∧
-        (ψ j).source = ball 0 (a (j.elim 0 Prod.fst) / 16) ∧
-        (ψ j).target = ball (q j) (a (j.elim 0 Prod.fst) / 16) ∧ ψ j 0 = q j ∧
-        LipschitzWith 2 (fun u : ball (0 : EuclideanSpace ℝ (Fin n))
-          (a (j.elim 0 Prod.fst) / 16) => ψ j u) ∧
-        AntilipschitzWith 2 (fun u : ball (0 : EuclideanSpace ℝ (Fin n))
-          (a (j.elim 0 Prod.fst) / 16) => ψ j u) ∧
-        ∀ u : ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst) / 16),
-          ψ j u = g j ⟨u, (ball_subset_closedBall.trans
-            (closedBall_subset_closedBall (by linarith [ha (j.elim 0 Prod.fst)]))) u.property⟩) ∧
-      (∀ j : Option (ℕ × ℕ),
-        ContDiffOn ℝ (K - 1 : ℕ) (b j) (ball 0 (a (j.elim 0 Prod.fst))) ∧
-        (∀ u ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),
-          ∀ v w : EuclideanSpace ℝ (Fin n), b j u v w = b j u w v) ∧
-        (∀ u ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (a (j.elim 0 Prod.fst)),
-          ∀ v : EuclideanSpace ℝ (Fin n),
-            (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ b j u v v ∧ b j u v v ≤ 2 * ‖v‖ ^ 2) ∧
-        ∀ D : Set (EuclideanSpace ℝ (Fin n)), IsCompact D →
-          D ⊆ ball 0 (a (j.elim 0 Prod.fst)) →
-          MapCPConvergenceOn D (K - 1)
-            (fun i => pullbackMetricCoefficients (P (τ i)).metric (Φ j (τ i))) (b j)) ∧
-      (∀ j d : Option (ℕ × ℕ),
-        ContDiffOn ℝ K ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source ∧
-        ∀ S : Set (EuclideanSpace ℝ (Fin n)), IsCompact S →
-          S ⊆ ((ψ j).trans (ψ d).symm).source →
-          MapCPConvergenceOn S K (fun i u => (Φ d (τ i)).symm (Φ j (τ i) u))
-            ((ψ j).trans (ψ d).symm) ∧
-          ∃ s : ℝ, 0 < s ∧ s < a (d.elim 0 Prod.fst) / 16 ∧ ∀ᶠ i in atTop,
-            S ⊆ ((Φ j (τ i)).trans (Φ d (τ i)).symm).source ∧
-            MapsTo (fun u => (Φ d (τ i)).symm (Φ j (τ i) u)) S (closedBall 0 s)) ∧
-      (∀ (j d : Option (ℕ × ℕ)) (u : EuclideanSpace ℝ (Fin n)),
-        u ∈ ((ψ j).symm.symm.trans (ψ d).symm).source →
-        b j u = (b d (((ψ j).symm.symm.trans (ψ d).symm) u)).bilinearComp
-          (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u)
-          (fderiv ℝ ((ψ j).symm.symm.trans (ψ d).symm) u)) ∧
-      (∀ j d : Option (ℕ × ℕ),
-        ContDiffOn ℝ ((K - 1 + 1 : ℕ) : ℕ∞ω) ((ψ j).symm.symm.trans (ψ d).symm)
-          ((ψ j).symm.symm.trans (ψ d).symm).source) ∧
-      (letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
-        (fun j => (ψ j).symm) hcover
-       ∃ hM : IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) K X,
-         letI := hM
-         letI : IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 1 X :=
-           IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK)
-         ∃! G : ContMDiffRiemannianMetric 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) ((K - 1 : ℕ) : ℕ∞ω)
-             (EuclideanSpace ℝ (Fin n))
-             (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) : X → Type _),
-           (∀ j x, x ∈ (ψ j).symm.source → ∀ v w : EuclideanSpace ℝ (Fin n),
-             G.inner x v w = b j ((ψ j).symm x)
-               (mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                 (ψ j).symm x v)
-               (mfderiv 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
-                 (ψ j).symm x w)) ∧
-           (letI : RiemannianBundle
-               (TangentSpace 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) : X → Type _) :=
-             ⟨G.toRiemannianMetric⟩
-            IsRiemannianManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) X)) := by
-  classical
-  let E := EuclideanSpace ℝ (Fin n)
-  let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (show n ≠ 0 by omega)⟩
-  let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-  let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  dsimp only
-  obtain ⟨a, C, ha, hC, hcharts⟩ :=
-    exists_countable_pointed_limit_normal_charts_of_approximations.{u, w}
-      n K hn hr hv A hA
-  refine ⟨a, C, ha, hC, ?_⟩
-  intro P hcomplete hconn
-  let _ : ∀ i, TopologicalSpace (P i).M := fun i => (P i).topology
-  let _ : ∀ i, ChartedSpace E (P i).M := fun i => (P i).charted
-  let _ : ∀ i, IsManifold 𝓘(ℝ, E) ∞ (P i).M := fun i => (P i).smooth
-  let _ : ∀ i, IsManifold 𝓘(ℝ, E) 1 (P i).M := fun i =>
-    IsManifold.of_le (I := 𝓘(ℝ, E)) (M := (P i).M) (n := ∞) (by decide)
-  let _ : ∀ i, SigmaCompactSpace (P i).M := fun i => (P i).sigmaCompact
-  let _ : ∀ i, T2Space (P i).M := fun i => (P i).t2
-  let _ : ∀ i, T2Space (TangentBundle 𝓘(ℝ, E) (P i).M) := fun i => (P i).t2TangentBundle
-  let _ : ∀ i, RiemannianBundle (fun x : (P i).M => TangentSpace 𝓘(ℝ, E) x) :=
-    fun i => (P i).riemBundle (I := 𝓘(ℝ, E))
-  let _ : ∀ i, (x : (P i).M) → InnerProductSpace Real (TangentSpace 𝓘(ℝ, E) x) :=
-    fun i => (P i).riemInner (I := 𝓘(ℝ, E))
-  let _ : ∀ i, IsContinuousRiemannianBundle E
-      (fun x : (P i).M => TangentSpace 𝓘(ℝ, E) x) :=
-    fun i => (P i).riemBundle_cont (I := 𝓘(ℝ, E))
-  let _ : ∀ i, EMetricSpace (P i).M := fun i => (P i).emetricSpace (I := 𝓘(ℝ, E))
-  let _ : ∀ i, CompleteSpace (P i).M := fun i =>
-    MetricComplete.complete (I := 𝓘(ℝ, E)) (P i) (hcomplete i)
-  let _ : ∀ i, ConnectedSpace (P i).M := hconn
-  let _ : ∀ i, MetricSpace (P i).M := fun i =>
-    HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
-  intro Q hvol hcurv X _ _ hX p R ε F hR hε
-  obtain ⟨q, z, Φ, σA, g, ψ, hq0, hbase, hσA, hsmall, hcover, hdata⟩ :=
-    hcharts P hcomplete hconn Q hvol hcurv X p R ε F hR hε
-  have hchart (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.1
-  have hmem (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.1
-  have hconvA (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.2.1
-  have hψs (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hψt (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hψ0 (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hψanti (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-  have hψmap (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-  obtain ⟨σB, b, hσB, hb1, hb2, hb3, hb4, hman⟩ :=
-    exists_limit_atlas_of_normal_chart_limits (Y := fun i => (P (σA i)).M) K hK p
-      (fun i => (P (σA i)).basepoint) (fun i => F (σA i)) (hε.comp hσA.tendsto_atTop)
-      (fun i => (P (σA i)).metric) (fun j => a (j.elim 0 Prod.fst))
-      (fun j => C (j.elim 0 Prod.fst)) (fun j => ha (j.elim 0 Prod.fst))
-      (fun j i => Φ j (σA i)) (fun j i => z j (σA i))
-      (fun j i => (hchart j (σA i)).1) (fun j i => (hchart j (σA i)).2.2.1)
-      (fun j i => (hchart j (σA i)).2.2.2.2.2.2.2.2.1)
-      (fun j i => (hchart j (σA i)).2.2.2.2.2.2.2.2.2.1)
-      (fun j i w hw => ((hchart j (σA i)).2.2.2.2.2.1 w hw).1)
-      (fun j i w hw k hk => le_trans (le_add_of_nonneg_right (norm_nonneg _))
-        (((hchart j (σA i)).2.2.2.2.2.1 w hw).2 k hk))
-      g hmem hconvA ψ q hψs hψt hψ0 hcover hψanti hψmap
-  have hreal := exists_unique_metric_of_normal_chart_limits
-    (Y := fun i => (P (σA (σB i))).M) hX K p (fun i => (P (σA (σB i))).basepoint)
-    (fun i => F (σA (σB i))) (hε.comp (hσA.comp hσB).tendsto_atTop)
-    (fun i => (P (σA (σB i))).metric) (fun _ => ⟨fun _ _ => rfl⟩)
-    (fun j => a (j.elim 0 Prod.fst)) (fun j => ha (j.elim 0 Prod.fst))
-    (fun j i => Φ j (σA (σB i))) (fun j i => z j (σA (σB i)))
-    (fun j i => (hchart j (σA (σB i))).1)
-    (fun j i => (hchart j (σA (σB i))).2.2.1)
-    (fun j i => (hchart j (σA (σB i))).2.2.2.2.2.2.2.2.1)
-    (fun j i => (hchart j (σA (σB i))).2.2.2.2.2.2.2.2.2.1)
-    (fun j i w hw v => (((hchart j (σA (σB i))).2.2.2.2.2.1 w hw).1 v).1)
-    g (fun j => hσB.tendsto_atTop.eventually (hmem j))
-    (fun j => tendstoUniformly_comp_strictMono (hconvA j) hσB) ψ hψs hcover hψmap b
-    (fun j => (hb1 j).1) (fun j => (hb1 j).2.2.2) hb3 hb4
-  refine ⟨q, z, Φ, fun i => σA (σB i), g, ψ, hcover, b, hq0, hbase, hσA.comp hσB, hsmall,
-    fun j => ?_, hb1, hb2, hb3, hb4, hman, hreal⟩
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18⟩ :=
-    hdata j
-  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, hσB.tendsto_atTop.eventually h10,
-    tendstoUniformly_comp_strictMono h11 hσB, h12, h13, h14, h15, h16, h17, h18⟩
+theorem tendsto_edist_map_of_inverse (M : Convergence.MetricConvergenceData Φ)
+    (hcanonical : ∀ n, M.domain n = CanonicalMetricCompactness.canonicalSourceData Φ n)
+    {x : L.M} (y : ∀ n, (X.obj (σ n)).M) (hy : ∀ᶠ n in atTop, y n ∈ Φ.target n)
+    (hz : Tendsto (fun n => (Φ.partialDiffeomorph n).symm (y n)) atTop (𝓝 x)) :
+    Tendsto (fun n => riemannianEDistOf (X.obj (σ n)).metric (Φ.map n x) (y n))
+      atTop (𝓝 0) := by
+  have hdist := Φ.tendsto_edist_map_zero (metric_upper_of_canonical M hcanonical) hz
+  apply hdist.congr'
+  filter_upwards [hy] with n hn
+  have hinv : Φ.partialDiffeomorph n ((Φ.partialDiffeomorph n).symm (y n)) = y n :=
+    (Φ.partialDiffeomorph n).right_inv hn
+  change riemannianEDistOf _ _ (Φ.partialDiffeomorph n
+    ((Φ.partialDiffeomorph n).symm (y n))) = _
+  rw [hinv]
+  rfl
 
-end DifferentialGeometry.CheegerGromovCompactness
+
+section MetricSource
+
+universe uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [CompleteSpace E]
+variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+omit [I.Boundaryless] in
+theorem eventually_subset_source_of_metricSourceConvergesOn
+    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+    {F : Convergence.PointedRiemannianConvergenceMaps (I := I) X L phi}
+    {Dm : ∀ k : ℕ, Convergence.MetricSourceData (I := I) F k} {K : Set L.M} {p : ℕ}
+    (h : Convergence.metricSourceConvergesOn (I := I) F Dm K p) :
+    ∀ᶠ k : ℕ in Filter.atTop, K ⊆ F.source k := by
+  obtain ⟨k0, hk0⟩ := h 1 zero_lt_one
+  exact Filter.eventually_atTop.2 ⟨k0, fun k hk => (hk0 k hk).1⟩
+
+end MetricSource
+
+section MetricSourceCapture
+
+theorem metricSourceCapture_of_metricComparisonOn
+    {X : PointedRiemannianSeq.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)}
+    {Lp : PointedRiemannianManifold.{u, 0, 0} (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)} {phi : ℕ → ℕ}
+    (F : Convergence.PointedRiemannianConvergenceMaps (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) X Lp phi)
+    (hcomplete : RiemannianMetricComplete (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) Lp.metric)
+    (h : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Lp.M) (hzero : h 0 = Lp.metric)
+    (g : ∀ i : ℕ, ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (X.obj (phi i)).M)
+    (gzero : ∀ i : ℕ, g i 0 = (X.obj (phi i)).metric)
+    (hcmp : ∀ K : Set Lp.M, IsCompact K → ∀ A : ℝ, 0 < A →
+      ∀ order : ℕ, ∀ eta : ℝ, 0 < eta → ∀ᶠ i in Filter.atTop,
+        K ⊆ (F.partialDiffeomorph i).source ∧
+        Nonempty (DifferentialGeometry.Geometry.Neck.MetricComparisonOn h (g i) (F.partialDiffeomorph i) K
+          (Set.Icc (-A) 0) order eta)) :
+    Convergence.MetricSourceCapture F := by
+  let : NeZero (Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) := ⟨by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]⟩
+  intro r hr
+  set R : ℝ := 2 * r + 1 with hRdef
+  have hR : 0 < R := by rw [hRdef]; positivity
+  have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
+  have hK : IsCompact (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (h 0) Lp.basepoint R) := by
+    rw [hzero]
+    exact RiemannianMetricComplete.closedEBall_isCompact (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) hcomplete Lp.basepoint R
+  have hev := hcmp (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (h 0) Lp.basepoint R) hK 1
+    (by norm_num) 0 (1 / 2) (by norm_num)
+  filter_upwards [hev] with i hi
+  obtain ⟨hsrc, ⟨C⟩⟩ := hi
+  have hlower : ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (h 0) Lp.basepoint R,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y,
+        (h 0).inner y v v ≤ Real.sqrt 2 ^ 2 *
+          (g i 0).inner (F.partialDiffeomorph i y)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y v)
+            (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y v) := by
+    intro y hy v
+    have hh := (C.equivalence 0 ⟨by norm_num, le_rfl⟩ y hy v).1
+    rw [C.pullback_eq 0 y hy (fun _ => v)] at hh
+    have hh' : (1 - 1 / 2) * (h 0).inner y v v ≤
+        (g i 0).inner (F.partialDiffeomorph i y)
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y v)
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F.partialDiffeomorph i) y v) := hh
+    rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    linarith
+  have hcap := Comparison.PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (h 0) (g i 0)
+    (F.partialDiffeomorph i) Lp.basepoint hR hsqrt hK hsrc hlower
+  have hr' : r ≤ R / Real.sqrt 2 := by
+    rw [le_div_iff₀ hsqrt, hRdef]
+    have h2 : Real.sqrt 2 ≤ 2 := by
+      rw [Real.sqrt_le_left (by norm_num)]
+      norm_num
+    nlinarith [hr.le, h2]
+  intro y hy
+  have hy' : y ∈ riemannianBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (g i 0)
+      (F.partialDiffeomorph i Lp.basepoint) (R / Real.sqrt 2) := by
+    rw [gzero i, F.basepoint_map i]
+    exact DifferentialGeometry.riemannianBallOf_mono _ _ hr' hy
+  obtain ⟨z, hz, hzy⟩ := hcap hy'
+  exact ⟨z, hsrc hz, hzy⟩
+
+end MetricSourceCapture
+
+end Convergence
+
+private theorem slow_reindex_le_of_strictMono {T s : ℕ → ℝ} {σ : ℕ → ℕ}
+    (h : ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i) {k : ℕ → ℕ} (hk : StrictMono k) :
+    ∀ᶠ n in atTop, T (σ n) ≤ s (k n) := by
+  filter_upwards [h] with n hn
+  exact hn (k n) (hk.id_le n)
+
+private theorem inner_self_nonneg_secondBlowup {M : Type*} [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold ThreeModel ∞ M]
+    (g : SmoothRiemannianMetric ThreeModel M) (y : M)
+    (v : TangentSpace ThreeModel y) : 0 ≤ g.inner y v v := by
+  by_cases hv : v = 0
+  · subst hv
+    simp
+  · exact (g.pos y v hv).le
+
+theorem exists_secondBlowup_comparison
+    (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
+    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+    (maps : Convergence.PointedRiemannianConvergenceMaps X L f) (conv : Convergence.MetricConvergenceData maps)
+    (hcanonical : ∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i)
+    (W : TopologicalSpace.Opens L.M) (x : ℕ → W) {R : ℝ} (hR : 0 < R)
+    (hQ : ∀ n, 2 ≤ metricScalarAt L.metric (x n : L.M))
+    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf (L.metric.restrictOpen W) (x n)
+      (4 * R / Real.sqrt (metricScalarAt L.metric (x n : L.M))))) :
+    ∃ k : ℕ → ℕ, StrictMono k ∧ ∃ q : ℕ → ℝ, ∃ hq : ∀ n, 0 < q n, (∀ n, 1 ≤ q n) ∧
+      Tendsto (fun n => q n / metricScalarAt L.metric (x n : L.M)) atTop (𝓝 1) ∧
+      ∃ B : ∀ n, PartialDiffeomorph ThreeModel ThreeModel W (X.obj (f (k n))).M ∞,
+        (∀ n, riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
+          (x n) R ⊆ (B n).source) ∧
+        (∀ n, riemannianClosedBallOf (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric)
+          (B n (x n)) (R / 4) ⊆
+            (B n) '' riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
+              (x n) R) ∧
+        ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
+          ∀ y ∈ riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
+            (x n) R, ∀ v : TangentSpace ThreeModel y,
+            (1 - eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v ≤
+              (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric).inner (B n y)
+                (mfderiv ThreeModel ThreeModel (B n) y v)
+                (mfderiv ThreeModel ThreeModel (B n) y v) ∧
+            (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric).inner (B n y)
+                (mfderiv ThreeModel ThreeModel (B n) y v)
+                (mfderiv ThreeModel ThreeModel (B n) y v) ≤
+              (1 + eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v := by
+  have hcmp := Convergence.exists_scalar_rescaled_source_comparison X f L maps conv hcanonical W x hR hQ
+    hcompact
+  obtain ⟨k, hk, hq1, hrest⟩ := hcmp
+  let q : ℕ → ℝ := fun n => metricScalarAt (X.obj (f (k n))).metric
+    (maps.partialDiffeomorph (k n) (x n : L.M))
+  have hqpos : ∀ n, 0 < q n := fun n => lt_of_lt_of_le zero_lt_one (hq1 n)
+  let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeModel) W
+    ⟨x 0⟩
+  refine ⟨k, hk, q, hqpos, hq1, hrest.1, fun n => inc.trans (maps.partialDiffeomorph (k n)),
+    fun n => (hrest.2 n).2.1, fun n => (hrest.2 n).2.2.2.1, fun eta heta => ?_⟩
+  have hsmall : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 2) ≤ eta := by
+    have hlim : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 2)) atTop (𝓝 0) :=
+      squeeze_zero (fun n => by positivity)
+        (fun n => one_div_le_one_div_of_le (by positivity) (by linarith))
+        tendsto_one_div_add_atTop_nhds_zero_nat
+    exact hlim.eventually (ge_mem_nhds heta)
+  filter_upwards [hsmall] with n hn y hy v
+  have hb := ((hrest.2 n).2.2.1 y hy v)
+  have h0 := inner_self_nonneg_secondBlowup
+    (scaleMetric (q n) (hqpos n) (L.metric.restrictOpen W)) y v
+  constructor
+  · exact le_trans (mul_le_mul_of_nonneg_right (by linarith) h0) hb.1
+  · exact le_trans hb.2 (mul_le_mul_of_nonneg_right (by linarith) h0)
+
+theorem exists_slow_secondBlowup_comparison
+    (X : PointedRiemannianSeq.{u, 0, 0} ThreeModel) (f : ℕ → ℕ)
+    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
+    (maps : Convergence.PointedRiemannianConvergenceMaps X L f) (conv : Convergence.MetricConvergenceData maps)
+    (hcanonical : ∀ i, conv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i)
+    (W : TopologicalSpace.Opens L.M) (x : ℕ → W) {R : ℝ} (hR : 0 < R)
+    (hQ : ∀ n, 2 ≤ metricScalarAt L.metric (x n : L.M))
+    (hcompact : ∀ n, IsCompact (riemannianClosedBallOf (L.metric.restrictOpen W) (x n)
+      (4 * R / Real.sqrt (metricScalarAt L.metric (x n : L.M)))))
+    (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tendsto (fun i => s (f i)) atTop atTop) :
+    ∃ σ : ℕ → ℕ, Tendsto σ atTop atTop ∧
+    ∃ k : ℕ → ℕ, StrictMono k ∧ (∀ᶠ n in atTop, T (σ n) ≤ s (f (k n))) ∧
+    ∃ q : ℕ → ℝ, ∃ hq : ∀ n, 0 < q n, (∀ n, 1 ≤ q n) ∧
+      Tendsto (fun n => q n / metricScalarAt L.metric (x (σ n) : L.M)) atTop (𝓝 1) ∧
+      ∃ B : ∀ n, PartialDiffeomorph ThreeModel ThreeModel W (X.obj (f (k n))).M ∞,
+        (∀ n, riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
+          (x (σ n)) R ⊆ (B n).source) ∧
+        (∀ n, riemannianClosedBallOf (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric)
+          (B n (x (σ n))) (R / 4) ⊆
+            (B n) '' riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
+              (x (σ n)) R) ∧
+        ∀ eta : ℝ, 0 < eta → ∀ᶠ n in atTop,
+          ∀ y ∈ riemannianClosedBallOf (scaleMetric (q n) (hq n) (L.metric.restrictOpen W))
+            (x (σ n)) R, ∀ v : TangentSpace ThreeModel y,
+            (1 - eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v ≤
+              (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric).inner (B n y)
+                (mfderiv ThreeModel ThreeModel (B n) y v)
+                (mfderiv ThreeModel ThreeModel (B n) y v) ∧
+            (scaleMetric (q n) (hq n) (X.obj (f (k n))).metric).inner (B n y)
+                (mfderiv ThreeModel ThreeModel (B n) y v)
+                (mfderiv ThreeModel ThreeModel (B n) y v) ≤
+              (1 + eta) * (scaleMetric (q n) (hq n) (L.metric.restrictOpen W)).inner y v v := by
+  obtain ⟨σ, hσ, hT⟩ := exists_slow_reindex T hs
+  obtain ⟨k, hk, q, hq, hq1, hratio, B, hsrc, hcap, hconv⟩ :=
+    exists_secondBlowup_comparison X f L maps conv hcanonical W (fun n => x (σ n)) hR
+      (fun n => hQ (σ n)) (fun n => hcompact (σ n))
+  exact ⟨σ, hσ, k, hk, slow_reindex_le_of_strictMono hT hk, q, hq, hq1, hratio, B, hsrc,
+    hcap, hconv⟩
+
+
+section TensorNoncollapse
+
+universe uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+  {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
+  {Φ : Convergence.PointedRiemannianConvergenceMaps (I := I) X L subseq}
+
+theorem tensor_noncollapsed_of_growing_scales
+    (C : Convergence.MetricConvergenceData Φ)
+    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k)
+    (hcomplete : MetricComplete (I := I) L) (kappa : ℝ) (radii : ℕ → ℝ)
+    (hradii : Tendsto (fun k => radii (subseq k)) atTop atTop)
+    (hsource : ∀ (i : ℕ) (p : (X.obj i).M) (r : ℝ), 0 < r → r ≤ radii i →
+      (∀ y ∈ riemannianBallOf (X.obj i).metric p r,
+        r ^ 4 * normSq0S (X.obj i).metric y 4 (metricRm04At (X.obj i).metric y) ≤ 1) →
+      ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
+        riemannianVolumeMeasure (I := I) (M := (X.obj i).M) (X.obj i).metric
+          (riemannianBallOf (X.obj i).metric p r)) :
+    ∀ (z : L.M) (r : ℝ), 0 < r →
+      (∀ x ∈ riemannianBallOf L.metric z r,
+        r ^ 4 * normSq0S L.metric x 4 (metricRm04At L.metric x) ≤ 1) →
+      ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
+        riemannianVolumeMeasure (I := I) (M := L.M) L.metric
+          (riemannianBallOf L.metric z r) := by
+  refine DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_of_eventually_pointed_canonical_convergence
+    C hcanonical hcomplete kappa ?_
+  intro r' hr'
+  filter_upwards [hradii.eventually_ge_atTop r'] with i hi p hp
+  exact hsource (subseq i) p r' hr' hi hp
+
+end TensorNoncollapse
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit

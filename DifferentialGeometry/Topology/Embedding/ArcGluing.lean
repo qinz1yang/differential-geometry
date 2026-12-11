@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
-import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
+
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
@@ -317,11 +321,11 @@ theorem exists_smooth_arc_attaching_ends
           · exact (hMR ⟨hy0.le, hy1⟩ ⟨hx1.le, hx.2⟩ hxy.symm).symm
           · exact hGR ⟨hx1.le, hx.2⟩ ⟨hy1.le, hy.2⟩ hxy
   have hleftimage : g '' Icc u 0 = α₀ '' Icc a b := by
-    rw [image_congr (fun t ht => hgL t ht.2), ← image_image,
+    rw [image_congr (fun t ht => by exact hgL t ht.2), ← image_image,
       D₀.continuous.continuousOn.image_Icc_of_monotoneOn hu.le (hm₀.monotone.monotoneOn _),
       huD, hDb₀]
   have hrightimage : g '' Icc 1 v = α₁ '' Icc a b := by
-    rw [image_congr (fun t ht => hgR t ht.1), ← image_image,
+    rw [image_congr (fun t ht => by exact hgR t ht.1), ← image_image,
       D₁.continuous.continuousOn.image_Icc_of_antitoneOn hv.le (hm₁.antitone.antitoneOn _),
       hvD, hDb₁]
   refine ⟨g, u, v, hu, hv, hg, hgreg, hi, by rw [hgL u hu.le, huD],
@@ -333,7 +337,6 @@ theorem exists_smooth_arc_attaching_ends
     exact hgL t (show t < 0 from ht).le
   · filter_upwards [Ioi_mem_nhds hv] with t ht
     exact hgR t (show 1 < t from ht).le
-
 
 private theorem deriv_neg_of_antitone_diffeomorph
     (D : ℝ ≃ₘ[ℝ] ℝ) (hD : Antitone D) (x : ℝ) : deriv D x < 0 := by
@@ -463,6 +466,5 @@ theorem exists_smooth_arc_eq_endpoint_parameters
     change α₁ (D₁ (L (E x))) = _
     rw [he]
     simp only [f₁, L.apply_symm_apply, D₁.apply_symm_apply]
-
 
 end DifferentialGeometry.Topology

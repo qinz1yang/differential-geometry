@@ -1,14 +1,220 @@
-import DifferentialGeometry.Analysis.Integration.Fatou
-import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
-import DifferentialGeometry.Analysis.Convex.Convolution
-import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
-import DifferentialGeometry.Analysis.Integration.Integral.Convergence
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Tactic.Module
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
+public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
+public import DifferentialGeometry.Analysis.Integration.Fatou
+public import DifferentialGeometry.Analysis.Convex.Differentiability
+
+public section
+
+section
+noncomputable section
+open Filter MeasureTheory
+open scoped Topology
+
+private theorem integral_le_of_tendsto_ae_of_nonneg
+    {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
+    {l : Filter ι} [l.NeBot] [l.IsCountablyGenerated]
+    {F : ι → α → ℝ} {f : α → ℝ} {L : ℝ}
+    (hFi : ∀ i, Integrable (F i) μ) (hF0 : ∀ i, 0 ≤ᵐ[μ] F i)
+    (hlim : ∀ᵐ x ∂μ, Tendsto (fun i => F i x) l (𝓝 (f x)))
+    (hint : Tendsto (fun i => ∫ x, F i x ∂μ) l (𝓝 L)) :
+    Integrable f μ ∧ ∫ x, f x ∂μ ≤ L := by
+  have hfm : AEStronglyMeasurable f μ :=
+    aestronglyMeasurable_of_tendsto_ae l (fun i => (hFi i).aestronglyMeasurable) hlim
+  obtain ⟨seq, hseq⟩ := l.exists_seq_tendsto
+  have hf0 : 0 ≤ᵐ[μ] f := by
+    filter_upwards [hlim, ae_all_iff.mpr (fun n => hF0 (seq n))] with x hx hpos
+    exact ge_of_tendsto (hx.comp hseq) (Eventually.of_forall hpos)
+  have hL0 : 0 ≤ L := ge_of_tendsto hint
+    (Eventually.of_forall fun i => integral_nonneg_of_ae (hF0 i))
+  have hfatou : (∫⁻ x, ENNReal.ofReal (f x) ∂μ) ≤ ENNReal.ofReal L := by
+    calc
+      _ = ∫⁻ x, liminf (fun i => ENNReal.ofReal (F i x)) l ∂μ := by
+        apply lintegral_congr_ae
+        filter_upwards [hlim] with x hx
+        exact (ENNReal.tendsto_ofReal hx).liminf_eq.symm
+      _ ≤ liminf (fun i => ∫⁻ x, ENNReal.ofReal (F i x) ∂μ) l :=
+        lintegral_liminf_le' (fun i => (hFi i).aestronglyMeasurable.aemeasurable.ennreal_ofReal)
+      _ = ENNReal.ofReal L := by
+        simp_rw [← ofReal_integral_eq_lintegral_ofReal (hFi _) (hF0 _)]
+        exact (ENNReal.tendsto_ofReal hint).liminf_eq
+  have hfi : Integrable f μ := (lintegral_ofReal_ne_top_iff_integrable hfm hf0).mp
+    (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hfatou)
+  refine ⟨hfi, ?_⟩
+  rw [← ofReal_integral_eq_lintegral_ofReal hfi hf0] at hfatou
+  exact (ENNReal.ofReal_le_ofReal_iff hL0).mp hfatou
+
+theorem MeasureTheory.integrable_and_integral_le_of_tendsto_ae
+    {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
+    {l : Filter ι} [l.NeBot] [l.IsCountablyGenerated]
+    {F : ι → α → ℝ} {f g : α → ℝ} {L : ℝ}
+    (hFi : ∀ i, Integrable (F i) μ) (hg : Integrable g μ)
+    (hFg : ∀ i, g ≤ᵐ[μ] F i)
+    (hlim : ∀ᵐ x ∂μ, Tendsto (fun i => F i x) l (𝓝 (f x)))
+    (hint : Tendsto (fun i => ∫ x, F i x ∂μ) l (𝓝 L)) :
+    Integrable f μ ∧ ∫ x, f x ∂μ ≤ L := by
+  have hi (i : ι) : Integrable (fun x => F i x - g x) μ := (hFi i).sub hg
+  have hpos (i : ι) : 0 ≤ᵐ[μ] (fun x => F i x - g x) :=
+    (hFg i).mono fun x hx => sub_nonneg.mpr hx
+  have hp : ∀ᵐ x ∂μ, Tendsto (fun i => F i x - g x) l (𝓝 (f x - g x)) :=
+    hlim.mono fun x hx => hx.sub_const (g x)
+  have hI : Tendsto (fun i => ∫ x, F i x - g x ∂μ) l (𝓝 (L - ∫ x, g x ∂μ)) := by
+    simp_rw [integral_sub (hFi _) hg]
+    exact hint.sub_const _
+  obtain ⟨hfg, hle⟩ := integral_le_of_tendsto_ae_of_nonneg hi hpos hp hI
+  have hf : Integrable f μ := by
+    have h : Integrable (fun x => (f x - g x) + g x) μ := hfg.add hg
+    simpa only [sub_add_cancel] using h
+  rw [integral_sub hf hg] at hle
+  exact ⟨hf, by linarith⟩
+
+theorem TendstoUniformlyOn.integral_smul
+    {α E ι : Type*} [MeasurableSpace α]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure α}
+    {l : Filter ι} {F : ι → α → E} {f : α → E} {w : α → ℝ}
+    (h : TendstoUniformlyOn F f l (Function.support w)) (hw : Integrable w μ)
+    (hFi : ∀ᶠ i in l, Integrable (fun x => w x • F i x) μ)
+    (hfi : Integrable (fun x => w x • f x) μ) :
+    Tendsto (fun i => ∫ x, w x • F i x ∂μ) l (𝓝 (∫ x, w x • f x ∂μ)) := by
+  rw [Metric.tendsto_nhds]
+  intro ε hε
+  let I := ∫ x, ‖w x‖ ∂μ
+  have hI : 0 ≤ I := integral_nonneg (fun x => norm_nonneg _)
+  let η := ε / (I + 1)
+  have hη : 0 < η := div_pos hε (by positivity)
+  filter_upwards [hFi, Metric.tendstoUniformlyOn_iff.mp h η hη] with i hi hclose
+  rw [dist_eq_norm, ← integral_sub hi hfi]
+  have hb (x : α) : ‖w x • F i x - w x • f x‖ ≤ η * ‖w x‖ := by
+    by_cases hx : w x = 0
+    · simp only [hx, zero_smul, sub_self, norm_zero, mul_zero, le_refl]
+    rw [← smul_sub, norm_smul]
+    have hn : ‖F i x - f x‖ ≤ η := by
+      rw [norm_sub_rev]
+      simpa only [dist_eq_norm] using (hclose x hx).le
+    exact (mul_le_mul_of_nonneg_left hn (norm_nonneg _)).trans_eq (mul_comm _ _)
+  have hnorm := norm_integral_le_of_norm_le (hw.norm.const_mul η) (ae_of_all μ hb)
+  rw [integral_const_mul] at hnorm
+  refine hnorm.trans_lt ?_
+  change η * I < ε
+  have heq : η * (I + 1) = ε := div_mul_cancel₀ ε (by positivity : I + 1 ≠ 0)
+  nlinarith
+end
+end
+
+section
+noncomputable section
+open Set MeasureTheory
+open scoped Convolution
+
+theorem ConvexOn.convolution_left
+    {E : Type*} [AddCommGroup E] [Module ℝ E] [MeasurableSpace E]
+    {μ : Measure E} {κ f : E → ℝ} (hf : ConvexOn ℝ univ f)
+    (hκ : ∀ᵐ z ∂μ, 0 ≤ κ z)
+    (hi : ConvolutionExists κ f (ContinuousLinearMap.lsmul ℝ ℝ) μ) :
+    ConvexOn ℝ univ (κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] f) := by
+  apply integral_convexOn_of_integrand_ae convex_univ _ (fun x _ => hi x)
+  filter_upwards [hκ] with z hz
+  refine ⟨convex_univ, fun x _ y _ a b ha hb hab => ?_⟩
+  have heq : (a • x + b • y) - z = a • (x - z) + b • (y - z) := by
+    simp only [smul_sub]
+    rw [sub_add_sub_comm, ← add_smul, hab, one_smul]
+  change κ z * f ((a • x + b • y) - z) ≤ a * (κ z * f (x - z)) + b * (κ z * f (y - z))
+  rw [heq]
+  have h := mul_le_mul_of_nonneg_left (hf.2 (mem_univ (x - z)) (mem_univ (y - z)) ha hb hab) hz
+  simpa only [smul_eq_mul, mul_add, mul_left_comm (κ z)] using h
+
+theorem ConvexOn.convolution_add_quadratic
+    {E : Type*} [AddCommGroup E] [Module ℝ E] [MeasurableSpace E]
+    {μ : Measure E} {κ f : E → ℝ} (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hf : ConvexOn ℝ univ (fun x => f x + (1 / 2 : ℝ) * B x x))
+    (hκ : ∀ᵐ z ∂μ, 0 ≤ κ z) (hκi : Integrable κ μ)
+    (hi : ConvolutionExists κ f (ContinuousLinearMap.lsmul ℝ ℝ) μ) :
+    ConvexOn ℝ univ (fun x => (κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] f) x +
+      (∫ z, κ z ∂μ) * ((1 / 2 : ℝ) * B x x)) := by
+  let Q : E → ℝ := fun x => (1 / 2 : ℝ) * B x x
+  have hconv (z : E) : ConvexOn ℝ univ (fun x => f (x - z) + Q x) := by
+    have hbase : ConvexOn ℝ univ (fun x => f (x - z) + Q (x - z)) := by
+      refine ⟨convex_univ, fun x _ y _ a b ha hb hab => ?_⟩
+      have heq : (a • x + b • y) - z = a • (x - z) + b • (y - z) := by
+        simp only [smul_sub]
+        rw [sub_add_sub_comm, ← add_smul, hab, one_smul]
+      change f ((a • x + b • y) - z) + Q ((a • x + b • y) - z) ≤ _
+      rw [heq]
+      exact hf.2 (mem_univ _) (mem_univ _) ha hb hab
+    let D : E →ₗ[ℝ] ℝ := (1 / 2 : ℝ) • (B z + B.flip z)
+    have hlin := (D.convexOn convex_univ).sub (concaveOn_const (Q z) convex_univ)
+    apply (hbase.add hlin).congr
+    intro x _
+    change f (x - z) + Q (x - z) + (D x - Q z) = f (x - z) + Q x
+    simp only [Q, D, map_sub, LinearMap.sub_apply, LinearMap.flip_apply,
+      LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
+    ring
+  have hint (x : E) : Integrable (fun z => κ z * f (x - z)) μ := hi x
+  have hi' (x : E) : Integrable (fun z => κ z * (f (x - z) + Q x)) μ := by
+    have h : Integrable (fun z => κ z * f (x - z) + κ z * Q x) μ :=
+      (hint x).add (hκi.mul_const (Q x))
+    simpa only [mul_add] using h
+  have h := integral_convexOn_of_integrand_ae convex_univ
+    (hκ.mono fun z hz => (hconv z).smul hz) (fun x _ => hi' x)
+  apply h.congr
+  intro x _
+  change (∫ z, κ z * (f (x - z) + Q x) ∂μ) = _
+  simp_rw [mul_add]
+  rw [integral_add (hint x) (hκi.mul_const (Q x)), integral_mul_const]
+  rfl
+
+theorem ConvexOn.fderiv_fderiv_convolution_left_lower_bound
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
+    [μ.IsAddLeftInvariant] [μ.IsNegInvariant]
+    {κ f : E → ℝ} (B : E →L[ℝ] E →L[ℝ] ℝ) (hB : B.flip = B)
+    (hf : ConvexOn ℝ univ (fun x => f x + (1 / 2 : ℝ) * B x x))
+    (hκ : ∀ᵐ z ∂μ, 0 ≤ κ z) (hκi : Integrable κ μ)
+    (hκd : ContDiff ℝ 2 κ) (hκc : HasCompactSupport κ)
+    (hfi : LocallyIntegrable f μ) (x v : E) :
+    -(∫ z, κ z ∂μ) * B v v ≤
+      fderiv ℝ (fderiv ℝ (κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] f)) x v v := by
+  let g := κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] f
+  let m := ∫ z, κ z ∂μ
+  let C := m • B
+  let Q : E → ℝ := fun y => (1 / 2 : ℝ) * C y y
+  have hCsym : C.flip = C := by change m • B.flip = m • B; rw [hB]
+  have hQall := DifferentialGeometry.Analysis.second_order_polynomial_derivatives
+    (0 : E) (0 : ℝ) (0 : E →L[ℝ] ℝ) C hCsym
+  simp only [sub_zero, zero_apply, zero_add, smul_eq_mul] at hQall
+  have hQ : ContDiff ℝ 2 Q := hQall.1.of_le
+    (WithTop.coe_le_coe.mpr (show (2 : ℕ∞) ≤ ⊤ from le_top))
+  have hQg : fderiv ℝ (fderiv ℝ Q) x = C := (hQall.2.2 x).2
+  have hg : ContDiff ℝ 2 g := hκc.contDiff_convolution_left _ hκd hfi
+  have hconv : ConvexOn ℝ univ (fun y => g y + Q y) := by
+    have h := hf.convolution_add_quadratic
+      ((ContinuousLinearMap.coeLM ℝ).comp B.toLinearMap) hκ hκi
+      (hκc.convolutionExists_left _ hκd.continuous hfi)
+    convert h using 1
+    funext y
+    change g y + (1 / 2 : ℝ) * (m * B y y) = g y + m * ((1 / 2 : ℝ) * B y y)
+    ring
+  have hnonneg := hconv.fderiv_fderiv_nonneg (x := x) Filter.univ_mem
+    ((hg.add hQ).differentiable (by norm_num)).differentiableOn
+  have heq : fderiv ℝ (fun y => g y + Q y) = fderiv ℝ g + fderiv ℝ Q := by
+    funext y
+    exact fderiv_add (hg.differentiable (by norm_num) y) (hQ.differentiable (by norm_num) y)
+  have h := hnonneg v
+  rw [heq, fderiv_add ((hg.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) x)
+    ((hQ.fderiv_right (m := 1) (by norm_num)).differentiable (by norm_num) x), hQg] at h
+  change 0 ≤ fderiv ℝ (fderiv ℝ g) x v v + m * B v v at h
+  linarith
+end
+end
 
 section
 

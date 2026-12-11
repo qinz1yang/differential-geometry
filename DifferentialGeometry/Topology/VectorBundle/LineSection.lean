@@ -1,16 +1,12 @@
-import DifferentialGeometry.Bundle.OrthonormalFrame
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
-import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
-import DifferentialGeometry.Topology.VectorBundle.UnitOrientation
-import Mathlib.Topology.Connected.Clopen
+module
 
-/-!
-# Smooth unit sections in rank-one bundles
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Basic.Real.Sign
+public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
+public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
-A continuous unit section of an actual smooth rank-one Riemannian bundle is smooth. Locally it
-agrees with the smooth unit frame through its value, since the other unit vector has negative
-inner product. This supplies the regularity step in LFR51-T1 without a supplied smooth frame.
--/
+public section
 
 set_option autoImplicit false
 
@@ -87,7 +83,7 @@ private theorem continuous_unit_section_of_not_preconnected (hF : finrank ℝ F 
     change a = b at h
     subst a
     have hr : finrank ℝ (V b) = 1 :=
-      (RankOneQuotient.finrank_fiber (F := F) (V := V) b).trans hF
+      (VectorBundle.finrank_fiber_eq (F := F) (V := V) b).trans hF
     rcases RankOneQuotient.eq_or_eq_neg_of_finrank_eq_one hr hu hv with hh | hh
     · left
       change v = u at hh
@@ -140,7 +136,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [ContMDiffVectorBundle ∞ F V IB] [IsContMDiffRiemannianBundle IB ∞ F V]
 
 omit [FiniteDimensional ℝ F] in
-theorem contMDiff_unit_section (hF : finrank ℝ F = 1) (s : ∀ b, V b)
+private theorem contMDiff_unit_section (hF : finrank ℝ F = 1) (s : ∀ b, V b)
     (hs : Continuous (fun b => (⟨b, s b⟩ : TotalSpace F V))) (hu : ∀ b, ‖s b‖ = 1) :
     ContMDiff IB (IB.prod 𝓘(ℝ, F)) ∞ (fun b => (⟨b, s b⟩ : TotalSpace F V)) := by
   let bundleContinuousMetric : IsContinuousRiemannianBundle F V := by
@@ -170,19 +166,6 @@ theorem contMDiff_unit_section (hF : finrank ℝ F = 1) (s : ∀ b, V b)
     rw [hn] at hp
     norm_num at hp
 
-theorem exists_smooth_unit_section_of_sphere_not_preconnected
-    [CompactSpace B] [T2Space B] [ConnectedSpace B] (hF : finrank ℝ F = 1)
-    (hn : ¬ IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) :
-    ∃ s : ∀ b, V b,
-      ContMDiff IB (IB.prod 𝓘(ℝ, F)) ∞ (fun b => (⟨b, s b⟩ : TotalSpace F V)) ∧
-      ∀ b, ‖s b‖ = 1 := by
-  let bundleContinuousMetric : IsContinuousRiemannianBundle F V := by
-    obtain ⟨g, hg, heq⟩ := IsContMDiffRiemannianBundle.exists_contMDiff
-      (IB := IB) (n := ∞) (F := F) (E := V)
-    exact ⟨g, hg.continuous, heq⟩
-  obtain ⟨s, hs, hu⟩ := continuous_unit_section_of_not_preconnected hF hn
-  exact ⟨s, contMDiff_unit_section hF s hs hu, hu⟩
-
 theorem exists_line_trivialization_of_sphere_not_preconnected
     [CompactSpace B] [T2Space B] [ConnectedSpace B] (hF : finrank ℝ F = 1)
     (hn : ¬ IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) :
@@ -192,13 +175,43 @@ theorem exists_line_trivialization_of_sphere_not_preconnected
           IB.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)), IB.prod 𝓘(ℝ, F)⟯ TotalSpace F V,
         (∀ z, Φ z = ⟨z.proj, z.2 0 • s z.proj⟩) ∧
         (∀ z, ‖(Φ z).2‖ = ‖z.2‖) ∧ ∀ b, ‖s b‖ = 1 := by
-  obtain ⟨s, hs, hu⟩ := exists_smooth_unit_section_of_sphere_not_preconnected (IB := IB) hF hn
+  let bundleContinuousMetric : IsContinuousRiemannianBundle F V := by
+    obtain ⟨g, hg, heq⟩ := IsContMDiffRiemannianBundle.exists_contMDiff
+      (IB := IB) (n := ∞) (F := F) (E := V)
+    exact ⟨g, hg.continuous, heq⟩
+  obtain ⟨s, hs, hu⟩ := continuous_unit_section_of_not_preconnected hF hn
+  have hsm : ContMDiff IB (IB.prod 𝓘(ℝ, F)) ∞ (fun b => (⟨b, s b⟩ : TotalSpace F V)) :=
+    contMDiff_unit_section hF s hs hu
   have hon (b : B) : Orthonormal ℝ (fun i : Fin 1 => s b) :=
     orthonormal_subsingleton_iff.mpr (fun i => hu b)
   obtain ⟨Φ, hΦ, hnorm⟩ := exists_normPreserving_trivialization_of_orthonormal
-    (IB := IB) hF (fun i : Fin 1 => s) (fun i => hs) hon
+    (IB := IB) hF (fun i : Fin 1 => s) (fun i => hsm) hon
   refine ⟨s, Φ, ?_, hnorm, hu⟩
   intro z
   simpa only [Fin.sum_univ_one] using hΦ z.proj z.2
+
+theorem exists_smooth_unit_section_of_sphere_not_preconnected
+    [CompactSpace B] [T2Space B] [ConnectedSpace B] (hF : finrank ℝ F = 1)
+    (hn : ¬ IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) :
+    ∃ s : ∀ b, V b,
+      ContMDiff IB (IB.prod 𝓘(ℝ, F)) ∞ (fun b => (⟨b, s b⟩ : TotalSpace F V)) ∧
+      ∀ b, ‖s b‖ = 1 := by
+  obtain ⟨s, Φ, hΦ, _, hu⟩ :=
+    exists_line_trivialization_of_sphere_not_preconnected (IB := IB) hF hn
+  refine ⟨s, ?_, hu⟩
+  let u₀ : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1
+  have hsec : ContMDiff IB (IB.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 1))) ∞
+      (fun b => (⟨b, u₀⟩ : TotalSpace (EuclideanSpace ℝ (Fin 1))
+        (Trivial B (EuclideanSpace ℝ (Fin 1))))) := by
+    intro b
+    rw [Bundle.contMDiffAt_section_iff]
+    simpa only [Trivial.fiberBundle_trivializationAt', Trivial.trivialization_apply] using
+      (contMDiffAt_const (c := u₀) (x := b))
+  have h := Φ.contMDiff.comp hsec
+  apply h.congr
+  intro b
+  change (⟨b, s b⟩ : TotalSpace F V) = Φ ⟨b, u₀⟩
+  rw [hΦ]
+  simp [u₀]
 
 end DifferentialGeometry.Topology.VectorBundle

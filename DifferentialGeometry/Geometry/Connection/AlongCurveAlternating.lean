@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurve
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+module
+
+public import DifferentialGeometry.Geometry.Connection.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+public section
 
 noncomputable section
 
@@ -24,10 +29,10 @@ private theorem alternating_trivialization_coord_apply
     (hx : x ∈ (trivializationAt F V x₀).baseSet)
     (a : V x [⋀^Fin k]→L[ℝ] ℝ) (v : Fin k → F) :
     (trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) x₀).continuousLinearMapAt ℝ x a v =
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) x₀).continuousLinearMapAt ℝ x a v =
         a (fun i => (trivializationAt F V x₀).symmL ℝ x (v i)) := by
   have hxa : x ∈ (trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) x₀).baseSet :=
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) x₀).baseSet :=
     ⟨hx, mem_baseSet_trivializationAt ℝ (Bundle.Trivial M ℝ) x⟩
   rw [Trivialization.continuousLinearMapAt_apply_of_mem ℝ _ hxa,
     FiberBundle.trivializationAt_continuousAlternatingMap_apply]
@@ -39,18 +44,13 @@ private theorem alternating_trivialization_symm_apply
     (hx : x ∈ (trivializationAt F V x₀).baseSet)
     (a : F [⋀^Fin k]→L[ℝ] ℝ) (v : Fin k → F) :
     (trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) x₀).symmL ℝ x a (fun i => (trivializationAt F V x₀).symmL ℝ x (v i)) = a v := by
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) x₀).symmL ℝ x a (fun i => (trivializationAt F V x₀).symmL ℝ x (v i)) = a v := by
   rw [← alternating_trivialization_coord_apply k x₀ x hx]
   let ea := trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) x₀
+    (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) x₀
   have hxa : x ∈ ea.baseSet := ⟨hx, mem_univ x⟩
   exact congrArg (fun b : F [⋀^Fin k]→L[ℝ] ℝ => b v)
     (ea.continuousLinearMapAt_symmL hxa a)
-
-private instance alternatingModelFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
 
 private theorem connectionForm_alternating_apply
     (cov : CovariantDerivative I F V) (k : ℕ)
@@ -58,19 +58,19 @@ private theorem connectionForm_alternating_apply
     (X : TangentSpace I x) (a : F [⋀^Fin k]→L[ℝ] ℝ) (v : Fin k → F) :
     (cov.alternating k).connectionForm
       (trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) x₀)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) x₀)
           x X a v = -∑ i, a (Function.update v i (cov.connectionForm
             (trivializationAt F V x₀) x X (v i))) := by
   let e := trivializationAt F V x₀
   let ea := trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) x₀
+    (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) x₀
   have hxa : x ∈ ea.baseSet :=
     ⟨hx, mem_baseSet_trivializationAt ℝ (Bundle.Trivial M ℝ) x⟩
   let τ := fun y => ea.symmL ℝ y a
   let Y := fun i y => e.symmL ℝ y (v i)
   have hτ : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, τ y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x := by
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x := by
     rw [ea.mdifferentiableAt_section_iff I _ hxa]
     apply (mdifferentiableAt_const (c := a)).congr_of_eventuallyEq
     filter_upwards [ea.open_baseSet.mem_nhds hxa] with y hy
@@ -113,28 +113,13 @@ private theorem connectionForm_alternating_apply
   · simp only [Function.update_of_ne hj]
     rfl
 
-
-omit [FiniteDimensional ℝ F] in
-private theorem derivWithin_alternating_apply {k : ℕ}
-    {a : ℝ → F [⋀^Fin k]→L[ℝ] ℝ} {z : Fin k → ℝ → F}
-    {J : Set ℝ} {t : ℝ}
-    (ha : DifferentiableWithinAt ℝ a J t)
-    (hz : ∀ i, DifferentiableWithinAt ℝ (z i) J t)
-    (hJ : UniqueDiffWithinAt ℝ J t) :
-    derivWithin (fun s => a s (fun i => z i s)) J t =
-      derivWithin a J t (fun i => z i t) +
-        ∑ i, a t (Function.update (fun j => z j t) i (derivWithin (z i) J t)) := by
-  simpa only [derivWithin] using
-    fderivWithin_continuousAlternatingMap_apply_apply ha hz hJ (1 : ℝ)
-
-
 private theorem derivAlongWithin_alternating_apply_of_uniqueDiffWithinAt
     (cov : CovariantDerivative I F V) (k : ℕ)
     (γ : ℝ → M) (a : ∀ s, V (γ s) [⋀^Fin k]→L[ℝ] ℝ)
     (Z : Fin k → ∀ s, V (γ s)) {J : Set ℝ} {t : ℝ}
     (ha : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun s => (⟨γ s, a s⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) J t)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) J t)
     (hZ : ∀ i, MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
       (fun s => (⟨γ s, Z i s⟩ : TotalSpace F V)) J t)
     (hJ : UniqueDiffWithinAt ℝ J t) :
@@ -145,7 +130,7 @@ private theorem derivAlongWithin_alternating_apply_of_uniqueDiffWithinAt
     (mem_baseSet_trivializationAt F V (γ t)) X b v
   let e := trivializationAt F V (γ t)
   let ea := trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) (γ t)
+    (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) (γ t)
   have he : γ t ∈ e.baseSet := mem_baseSet_trivializationAt F V (γ t)
   have hea : γ t ∈ ea.baseSet := ⟨he, mem_univ _⟩
   let b := fun s => ea.continuousLinearMapAt ℝ (γ s) (a s)
@@ -176,7 +161,12 @@ private theorem derivAlongWithin_alternating_apply_of_uniqueDiffWithinAt
       fun s => a s (fun i => Z i s) := by
     filter_upwards [hpre] with s hs
     exact hvalue s hs
-  have hd := derivWithin_alternating_apply hb hz hJ
+  have hd :
+      derivWithin (fun s => b s (fun i => z i s)) J t =
+        derivWithin b J t (fun i => z i t) +
+          ∑ i, b t (Function.update (fun j => z j t) i (derivWithin (z i) J t)) := by
+    simpa only [derivWithin] using
+      fderivWithin_continuousAlternatingMap_apply_apply hb hz hJ (1 : ℝ)
   rw [hscalar.derivWithin_eq (hvalue t he)] at hd
   have hda := (cov.alternating k).derivAlongWithin_coord ea hea ha
   have hdb := congrArg (fun c : F [⋀^Fin k]→L[ℝ] ℝ => c (fun i => z i t)) hda
@@ -218,14 +208,13 @@ private theorem derivAlongWithin_alternating_apply_of_uniqueDiffWithinAt
   rw [Finset.sum_add_distrib]
   ring
 
-
 theorem derivAlongWithin_alternating_apply
     (cov : CovariantDerivative I F V) (k : ℕ)
     (γ : ℝ → M) (a : ∀ s, V (γ s) [⋀^Fin k]→L[ℝ] ℝ)
     (Z : Fin k → ∀ s, V (γ s)) {J : Set ℝ} {t : ℝ}
     (ha : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun s => (⟨γ s, a s⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) J t)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) J t)
     (hZ : ∀ i, MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
       (fun s => (⟨γ s, Z i s⟩ : TotalSpace F V)) J t) :
     (cov.alternating k).derivAlongWithin γ a J t (fun i => Z i t) =
@@ -243,7 +232,6 @@ theorem derivAlongWithin_alternating_apply
     rw [hsum, sub_zero]
     rfl
 
-
 private theorem derivAlongWithin_congrLeft_eq_zero_of_mdifferentiable
     {F₀ : Type*} [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]
     (cov : CovariantDerivative I F V) (k : ℕ) (γ : ℝ → M)
@@ -255,7 +243,7 @@ private theorem derivAlongWithin_congrLeft_eq_zero_of_mdifferentiable
     (ha : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun s => (⟨γ s, (T s).continuousAlternatingMapCongrLeft a⟩ :
         TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) J t) :
+          (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) J t) :
     (cov.alternating k).derivAlongWithin γ
       (fun s => (T s).continuousAlternatingMapCongrLeft a) J t = 0 := by
   ext v
@@ -284,7 +272,6 @@ private theorem derivAlongWithin_congrLeft_eq_zero_of_mdifferentiable
     exact ((T t).continuousAlternatingMapCongrLeft a).map_coord_zero i
       (Function.update_self _ _ _)
   simpa only [hsum, sub_zero] using h
-
 
 theorem derivAlongWithin_alternating_congrLeft_eq_zero
     {F₀ : Type*} [NormedAddCommGroup F₀] [NormedSpace ℝ F₀]

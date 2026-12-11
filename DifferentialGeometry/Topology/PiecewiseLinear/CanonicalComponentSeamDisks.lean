@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceState
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerNullSeamDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceState
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerNullSeamDisks
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
+
+public section
 
 open Set
 
@@ -20,7 +24,7 @@ variable [DecidableEq E3] {X : ℤ → Geometry.SimplicialComplex ℝ E3}
 theorem IsCanonicalSurface.lower_component_boundsDiskIn_iff
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ) (c : ConnectedComponents (X i).space) {G : Set E3}
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) (c : ConnectedComponents (X i).space) {G : Set E3}
     (hG : G ∈ traceCircles (connectedComponentComplex (X i) c).space (T'' (2 * i))) :
     boundsDiskIn G (T'' (2 * i)) ↔ boundsDiskIn G (T'' (2 * i + 1)) := by
   have hsub : (connectedComponentComplex (X i) c).space ⊆ (X i).space :=
@@ -36,7 +40,7 @@ theorem IsCanonicalSurface.lower_component_boundsDiskIn_iff
 theorem IsCanonicalSurface.upper_component_boundsDiskIn_iff
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ) (c : ConnectedComponents (X i).space) {G : Set E3}
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) (c : ConnectedComponents (X i).space) {G : Set E3}
     (hG : G ∈ traceCircles (connectedComponentComplex (X i) c).space (T'' (2 * (i + 1)))) :
     boundsDiskIn G (T'' (2 * (i + 1))) ↔ boundsDiskIn G (T'' (2 * i + 1)) := by
   have hsub : (connectedComponentComplex (X i) c).space ⊆ (X i).space :=

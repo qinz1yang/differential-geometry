@@ -1,8 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.TensorRSMetric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -10,10 +23,10 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Connection.Convergence
 
-open Bundle
+
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -28,42 +41,42 @@ variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 def ConnectionDifferenceFieldRealizes
     (g h : SmoothRiemannianMetric I M)
-    (D : Tensor0SBundle.TensorRSField
+    (D : TensorField.Coordinates.Field.TensorRSField
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 2) : Prop :=
   forall x : M,
     D x =
-      Tensor0SBundle.connectionDifferenceTensorAt
+      TensorNabla.Tensor0S.connectionDifferenceTensorAt
         (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h) x
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h) x
 
 noncomputable def connectionDifferenceDerivNorm
     (g : SmoothRiemannianMetric I M) (k : Nat)
-    (Dk : Tensor0SBundle.TensorRSField
+    (Dk : TensorField.Coordinates.Field.TensorRSField
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 (k + 2))
     (x : M) : Real :=
   Real.sqrt
-    (Tensor0SBundle.normSqRS (I := I) (g := g) (x := x) 1 (k + 2) (Dk x))
+    (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSqRS (I := I) (g := g) (x := x) 1 (k + 2) (Dk x))
 
 def ConnectionDifferenceDerivRealizes
     (g h : SmoothRiemannianMetric I M) (k : Nat)
-    (Dk : Tensor0SBundle.TensorRSField
+    (Dk : TensorField.Coordinates.Field.TensorRSField
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 (k + 2)) : Prop :=
-  exists D : Tensor0SBundle.TensorRSField
+  exists D : TensorField.Coordinates.Field.TensorRSField
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 2,
     ConnectionDifferenceFieldRealizes (I := I) g h D ∧
-      Tensor0SBundle.HigherCovDerivRSRealizes
+      TensorNabla.Iterated.HigherCovDerivRSRealizes
         (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) h) D k Dk
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h) D k Dk
 
 def ConnectionDifferenceDerivBoundOn
     (K : Set M) (g h : SmoothRiemannianMetric I M) (k : Nat) (C : Real) :
     Prop :=
-  forall Dk : Tensor0SBundle.TensorRSField
+  forall Dk : TensorField.Coordinates.Field.TensorRSField
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 (k + 2),
     ConnectionDifferenceDerivRealizes (I := I) g h k Dk ->
@@ -73,7 +86,7 @@ def ConnectionDifferenceDerivBoundOn
 def ConnectionDifferenceEpsBoundOn
     (K : Set M) (eps : Real)
     (g h : SmoothRiemannianMetric I M) (k : Nat) (C : Real) : Prop :=
-  forall Dk : Tensor0SBundle.TensorRSField
+  forall Dk : TensorField.Coordinates.Field.TensorRSField
       (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1 (k + 2),
     ConnectionDifferenceDerivRealizes (I := I) g h k Dk ->
@@ -123,5 +136,5 @@ def connectionDifferenceCoeff (eps : Real) : Real :=
 
 end FixedDomain
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.Convergence

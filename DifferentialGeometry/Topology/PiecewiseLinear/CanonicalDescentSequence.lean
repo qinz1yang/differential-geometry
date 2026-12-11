@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSeedDescentSequence
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedComponent
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningWitnessTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningExteriorComponentDeletion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningExteriorComponentDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningWitnessTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSeedDescentSequence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedComponent
+
+public section
 
 open Set Topology
 
@@ -33,7 +37,7 @@ theorem exists_descentSequence (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.vert
         initialSurface S'' T'' P')
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
       (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (h303 : Moise303) (h286 : Moise286) (h267 : Moise267) (h314 : Moise314) :
+    (h303 : SeparationPreservingAnnularSplit) (h286 : AnnularComponentBetweenPLSpheres) (h267 : UnboundedComplementFrontierOfThreeSurfaces) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) :
     ∃ (H B Jlo Jhi : ℤ → Set E3) (M : ℕ → Set E3),
       IsAnnularChain H B Jlo Jhi (fun i => φ '' S i) S'' T'' P' ∧
       M 0 = initialSurface S'' T'' P' ∧
@@ -64,7 +68,7 @@ theorem exists_descentSequence (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.vert
     · obtain ⟨c, hc⟩ := hreturn
       obtain ⟨k, G₀, G₁, hk, hC, hdis, h₀, h₁, he₀, he₁⟩ := hc
       obtain ⟨Z, -, -, hZ, hd, -⟩ :=
-        hY.exists_returning_component_deletion_of_moise267 htw h314 h267 isOpen_interior
+        hY.exists_returning_component_deletion_of_unbounded_complement htw h314 h267 isOpen_interior
           havoid 0 c hC hdis k hk h₀ h₁ he₀ he₁ (F := ∅) (empty_disjoint _)
       exact ⟨Z, hZ,
         hwitness.of_returning_component_deletion hY.surface htw 0 c

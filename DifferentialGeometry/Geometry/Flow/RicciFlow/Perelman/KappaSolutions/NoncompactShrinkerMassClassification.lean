@@ -1,17 +1,24 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ClassificationNonnegative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ClassificationNonnegative
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open scoped EuclideanSpace
 
-open Bundle
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
 
 universe u uE uH
 
@@ -92,4 +99,4 @@ theorem normalized_nonflat_three_shrinker_classification
         hcomplete hconnected hnonflat hnco f hsoliton hnormal hcompact)
       noncompactShrinkerModelMasses
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

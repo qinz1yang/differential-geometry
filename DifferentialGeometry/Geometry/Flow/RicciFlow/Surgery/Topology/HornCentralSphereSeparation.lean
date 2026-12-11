@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornEndpointRadius
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornDistanceLevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
+public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingCurve
+import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
+
+public section
 
 set_option autoImplicit false
 
@@ -11,18 +17,31 @@ open Set
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+
+open DifferentialGeometry.Geometry.Neck
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Topology.ThreeManifold
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Comparison.Distance
 
 universe u
 
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold CapCore.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric I3 M) (x : M)
+private theorem isClosed_riemannianClosedBallOf (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M) (x : M)
     (r : ℝ) : IsClosed (riemannianClosedBallOf g x r) := by
   have hdist : Continuous (fun z => riemannianEDistOf g x z) := continuous_riemannianEDist g x
   exact isClosed_le hdist continuous_const
@@ -32,15 +51,15 @@ private theorem ofReal_le_of_le_add {a b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c)
   rw [← ENNReal.ofReal_add hb hc] at h
   exact (ENNReal.ofReal_le_ofReal_iff (add_nonneg hb hc)).mp h
 
-private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric I3 M)
+private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M)
     {x y : M} {ell r : ℝ} (hell : 0 < ell) (hy : ENNReal.ofReal ell ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) :
-    ∃ a : MinimizingArm g x, ell ≤ a.length ∧ a.point a.length = y ∧
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, ell ≤ a.length ∧ a.point a.length = y ∧
       riemannianEDistOf g x y = ENNReal.ofReal a.length ∧
       ∀ s ∈ Icc 0 a.length, riemannianEDistOf g x (a.point s) = ENNReal.ofReal s := by
   obtain ⟨γ, h0, h1, _, hmin⟩ :=
-    exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall g x y hy' hK
+    Distance.exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall g x y hy' hK
   have hfin : riemannianEDistOf g x y ≠ ⊤ := ne_top_of_lt hy'
   set L := (riemannianEDistOf g x y).toReal with hL
   have hellL : ell ≤ L := (ENNReal.ofReal_le_iff_le_toReal hfin).mp hy
@@ -59,7 +78,7 @@ private theorem exists_minimizingArm_of_isCompact_closedBall (g : SmoothRiemanni
   rw [h0, zero_sub, abs_neg, abs_of_nonneg hs.1] at h
   exact h
 
-private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
+private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) {D r : ℝ} (hD : 7 < D)
     (hK : IsCompact (riemannianClosedBallOf g x r)) {W W' : Set M} (hW : IsOpen W)
     (hW' : IsOpen W') (hWW' : Disjoint W W')
@@ -67,7 +86,7 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric I3 M} {eps
     {y : M} (hyW : y ∈ W)
     (hy : ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) ≤ riemannianEDistOf g x y)
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r) :
-    ∃ a : MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
+    ∃ a : Topology.ThreeManifold.MinimizingArm g x, D / Real.sqrt (metricScalarAt g x) ≤ a.length ∧
       a.point (D / Real.sqrt (metricScalarAt g x)) ∈ W ∧
       riemannianEDistOf g x (a.point (D / Real.sqrt (metricScalarAt g x))) =
         ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) := by
@@ -93,15 +112,15 @@ private theorem exists_arm_point_mem_side {g : SmoothRiemannianMetric I3 M} {eps
       have h7 : 7 / sQ < ell := div_lt_div_of_pos_right hD hsQ
       linarith [hs.1]
   have hpre : IsPreconnected (a.point '' Icc ell a.length) :=
-    isPreconnected_Icc.image _ (a.continuousOn_point.mono (Icc_subset_Icc_left hellpos.le))
+    isPreconnected_Icc.image _ ((Topology.ThreeManifold.MinimizingArm.continuousOn_point a).mono (Icc_subset_Icc_left hellpos.le))
   have hyT : y ∈ a.point '' Icc ell a.length := ⟨a.length, ⟨hla, le_rfl⟩, hend⟩
   have hpT : a.point ell ∈ a.point '' Icc ell a.length := ⟨ell, ⟨le_rfl, hla⟩, rfl⟩
   rcases hpre.subset_or_subset hW hW' hWW' hsub with hT | hT
   · exact ⟨a, hla, hT hpT, hdist ell ⟨hellpos.le, hla⟩⟩
   · exact absurd (hT hyT) (disjoint_left.mp hWW' hyW)
 
-theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
+theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
+    {g : SmoothRiemannianMetric CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M} (nk : SpatialNeck g eps x)
     {D r : ℝ} (hD : 28 ≤ D) (hr : 3 * (D / Real.sqrt (metricScalarAt g x)) < r)
     (hK : IsCompact (riemannianClosedBallOf g x r)) {U V : Set M} (hU : IsOpen U)
     (hV : IsOpen V) (hUV : Disjoint U V)
@@ -111,160 +130,53 @@ theorem SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere
     (hy' : riemannianEDistOf g x y < ENNReal.ofReal r)
     (hz : ENNReal.ofReal (D / Real.sqrt (metricScalarAt g x)) ≤ riemannianEDistOf g x z)
     (hz' : riemannianEDistOf g x z < ENNReal.ofReal r) :
-    ∃ (arms : Fin 2 → MinimizingArm g x) (ell : Fin 2 → ℝ),
+    ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm g x) (ell : Fin 2 → ℝ),
       (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
       (∀ j, Real.sqrt (metricScalarAt g x) * ell j ∈ Icc D (2 * D)) ∧
       Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)
         (metricDistance g ((arms 0).point (ell 0)) ((arms 1).point (ell 1))) := by
-  set S := nk.map '' (univ ×ˢ ({0} : Set ℝ)) with hSdef
-  set sQ := Real.sqrt (metricScalarAt g x) with hsQdef
-  have hsQ : 0 < sQ := Real.sqrt_pos.mpr nk.Q_pos
-  set ell := D / sQ with hell
-  have hellpos : 0 < ell := div_pos (by linarith) hsQ
-  obtain ⟨a, ha, hpU, hpx⟩ :=
-    exists_arm_point_mem_side nk (by linarith) hK hU hV hUV hcover hyU hy hy'
-  obtain ⟨b, hb, hqV, hqx⟩ :=
-    exists_arm_point_mem_side nk (by linarith) hK hV hU hUV.symm
-      (by rw [union_comm]; exact hcover) hzV hz hz'
-  set p := a.point ell with hp
-  set q := b.point ell with hq
-  have hpq : riemannianEDistOf g p q ≤ ENNReal.ofReal (2 * ell) := by
-    calc riemannianEDistOf g p q ≤ riemannianEDistOf g p x + riemannianEDistOf g x q :=
-          riemannianEDistOf_triangle g p x q
-      _ = ENNReal.ofReal ell + ENNReal.ofReal ell := by
-          rw [riemannianEDistOf_comm g p x, hpx, hqx]
-      _ = ENNReal.ofReal (2 * ell) := by
-          rw [← ENNReal.ofReal_add hellpos.le hellpos.le]
-          ring_nf
-  have hrl : 0 < r - ell := by linarith
-  have hKp : IsCompact (riemannianClosedBallOf g p (r - ell)) := by
-    refine hK.of_isClosed_subset (isClosed_riemannianClosedBallOf g p _) ?_
-    intro w hw
-    change riemannianEDistOf g p w ≤ ENNReal.ofReal (r - ell) at hw
-    change riemannianEDistOf g x w ≤ ENNReal.ofReal r
-    calc riemannianEDistOf g x w ≤ riemannianEDistOf g x p + riemannianEDistOf g p w :=
-          riemannianEDistOf_triangle g x p w
-      _ ≤ ENNReal.ofReal ell + ENNReal.ofReal (r - ell) := by rw [hpx]; gcongr
-      _ = ENNReal.ofReal r := by
-          rw [← ENNReal.ofReal_add hellpos.le hrl.le]
-          ring_nf
-  have hpq' : riemannianEDistOf g p q < ENNReal.ofReal (r - ell) :=
-    hpq.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hrl).mpr (by linarith))
-  obtain ⟨γ, hγ0, hγ1, hγs, hγmin⟩ :=
-    exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall g p q hpq' hKp
-  have hfin : riemannianEDistOf g p q ≠ ⊤ := ne_top_of_lt hpq'
-  set L := (riemannianEDistOf g p q).toReal with hLdef
-  have hL0 : 0 ≤ L := ENNReal.toReal_nonneg
-  have hL2 : L ≤ 2 * ell := ENNReal.toReal_le_of_le_ofReal (by positivity) hpq
-  have h0L : (0 : ℝ) ∈ Icc 0 L := ⟨le_rfl, hL0⟩
-  have hLL : L ∈ Icc 0 L := ⟨hL0, le_rfl⟩
-  have hcross : ∃ s ∈ Icc 0 L, γ s ∈ S := by
-    by_contra hno
-    have hnone : ∀ s ∈ Icc 0 L, γ s ∉ S := fun s hs h => hno ⟨s, hs, h⟩
-    have hsub : γ '' Icc 0 L ⊆ U ∪ V := by
-      rintro _ ⟨s, hs, rfl⟩
-      refine hcover ⟨?_, hnone s hs⟩
-      change riemannianEDistOf g x (γ s) < ENNReal.ofReal r
-      have hps := hγmin 0 h0L s hs
-      rw [hγ0, zero_sub, abs_neg, abs_of_nonneg hs.1] at hps
-      calc riemannianEDistOf g x (γ s) ≤ riemannianEDistOf g x p + riemannianEDistOf g p (γ s) :=
-            riemannianEDistOf_triangle g x p (γ s)
-        _ = ENNReal.ofReal (ell + s) := by
-            rw [hpx, hps, ENNReal.ofReal_add hellpos.le hs.1]
-        _ < ENNReal.ofReal r :=
-            (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith [hs.2])
-    have hpre : IsPreconnected (γ '' Icc 0 L) := isPreconnected_Icc.image _ hγs.continuousOn
-    rcases hpre.subset_or_subset hU hV hUV hsub with hT | hT
-    · exact disjoint_left.mp hUV (hT ⟨L, hLL, hγ1⟩) hqV
-    · exact disjoint_left.mp hUV hpU (hT ⟨0, h0L, hγ0⟩)
-  obtain ⟨s, hs, hsS⟩ := hcross
-  have hwx : riemannianEDistOf g x (γ s) ≤ ENNReal.ofReal (7 / sQ) :=
-    nk.central_sphere_subset_closedBall hsS
-  have hws : riemannianEDistOf g (γ s) p = ENNReal.ofReal s := by
-    have h := hγmin s hs 0 h0L
-    rw [hγ0, sub_zero, abs_of_nonneg hs.1] at h
-    exact h
-  have hwq : riemannianEDistOf g (γ s) q = ENNReal.ofReal (L - s) := by
-    have h := hγmin s hs L hLL
-    rw [hγ1, abs_sub_comm, abs_of_nonneg (by linarith [hs.2])] at h
-    exact h
-  have h7 : (0 : ℝ) ≤ 7 / sQ := by positivity
-  have hle1 : ell ≤ 7 / sQ + s := by
-    apply ofReal_le_of_le_add h7 hs.1
-    calc ENNReal.ofReal ell = riemannianEDistOf g x p := hpx.symm
-      _ ≤ riemannianEDistOf g x (γ s) + riemannianEDistOf g (γ s) p :=
-          riemannianEDistOf_triangle g x (γ s) p
-      _ ≤ ENNReal.ofReal (7 / sQ) + ENNReal.ofReal s := by rw [hws]; gcongr
-  have hle2 : ell ≤ 7 / sQ + (L - s) := by
-    apply ofReal_le_of_le_add h7 (by linarith [hs.2])
-    calc ENNReal.ofReal ell = riemannianEDistOf g x q := hqx.symm
-      _ ≤ riemannianEDistOf g x (γ s) + riemannianEDistOf g (γ s) q :=
-          riemannianEDistOf_triangle g x (γ s) q
-      _ ≤ ENNReal.ofReal (7 / sQ) + ENNReal.ofReal (L - s) := by rw [hwq]; gcongr
-  have h14 : 2 * (7 / sQ) ≤ ell / 2 := by
-    rw [hell, div_div, mul_div_assoc', div_le_div_iff₀ hsQ (by positivity)]
-    nlinarith
-  have hdpq : metricDistance g p q = L := rfl
-  have hw : 3 / 2 * ell ≤ metricDistance g p q := by rw [hdpq]; linarith
-  refine ⟨![a, b], fun _ => ell, ?_, ?_, ?_⟩
-  · intro j
-    fin_cases j
-    · exact ⟨hellpos, ha⟩
-    · exact ⟨hellpos, hb⟩
-  · intro j
-    have hmul : sQ * ell = D := by
-      rw [hell]
-      field_simp
-    change sQ * ell ∈ Icc D (2 * D)
-    rw [hmul]
-    exact ⟨le_rfl, by linarith⟩
-  · change Real.pi / 2 ≤ comparisonAngle ell ell (metricDistance g p q)
-    refine le_of_not_gt fun hlt => ?_
-    have hpos := Real.arccos_lt_pi_div_two.mp hlt
-    have hnum : ell ^ 2 + ell ^ 2 - metricDistance g p q ^ 2 ≤ 0 := by
-      have h1 : 0 ≤ 3 / 2 * ell := by positivity
-      have h2 := mul_self_le_mul_self h1 hw
-      nlinarith
-    have hden : 0 ≤ 2 * ell * ell := by positivity
-    have hnp := div_nonpos_of_nonpos_of_nonneg hnum hden
-    linarith
+  exact SpatialNeck.exists_minimizing_arms_of_locally_separating_central_sphere
+    (M := M) nk hD hr hK nk.central_sphere_subset_closedBall hU hV hUV hcover
+    hyU hzV hy hy' hz hz'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
 theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
     {delta : ℝ} (hdelta : 0 < delta) (hdelta1 : delta < 1 / 11)
     {kappa : ℝ} (hkappa : 0 < kappa) {rho : ℝ} (hrho : 0 < rho) {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi) :
+    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) :
     ∃ D Q₀ theta : ℝ, 0 < D ∧ 0 < Q₀ ∧ 0 < theta ∧
       ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s)
         (x : P.Carrier) (t : ℝ), t < s → Q₀ ≤ G.flow.scalar t x →
         a ≤ t - theta / G.flow.scalar t x →
-        Perelman.PhiAlmostNonnegative G.flow (Icc (t - theta / G.flow.scalar t x) t) Phi →
-        (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-          (B : Perelman.FlowMetricBall G.flow τ),
+        RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Icc (t - theta / G.flow.scalar t x) t) Phi →
+        (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+          (B : RicciFlow.Noncollapsing.FlowMetricBall G.flow τ),
           t - theta / G.flow.scalar t x ≤ τ → (τ : ℝ) ≤ t → B.radius ≤ rho →
             B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed kappa) →
-        ∀ {eps : ℝ} (nk : SpatialNeck (G.flow.base.metric t) eps x), eps ≤ 1 / 252 →
+        ∀ {eps : ℝ} (nk : Geometry.Neck.SpatialNeck (G.flow.metric t) eps x), eps ≤ 1 / 252 →
         ∀ U V : Set P.Carrier, IsOpen U → IsOpen V → Disjoint U V →
-          riemannianBallOf (G.flow.base.metric t) x (4 * D / Real.sqrt (G.flow.scalar t x)) \
+          riemannianBallOf (G.flow.metric t) x (4 * D / Real.sqrt (G.flow.scalar t x)) \
             nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ U ∪ V →
         ∀ y z : P.Carrier, y ∈ U → z ∈ V →
           ENNReal.ofReal (D / Real.sqrt (G.flow.scalar t x)) ≤
-            riemannianEDistOf (G.flow.base.metric t) x y →
-          riemannianEDistOf (G.flow.base.metric t) x y <
+            riemannianEDistOf (G.flow.metric t) x y →
+          riemannianEDistOf (G.flow.metric t) x y <
             ENNReal.ofReal (4 * D / Real.sqrt (G.flow.scalar t x)) →
           ENNReal.ofReal (D / Real.sqrt (G.flow.scalar t x)) ≤
-            riemannianEDistOf (G.flow.base.metric t) x z →
-          riemannianEDistOf (G.flow.base.metric t) x z <
+            riemannianEDistOf (G.flow.metric t) x z →
+          riemannianEDistOf (G.flow.metric t) x z <
             ENNReal.ofReal (4 * D / Real.sqrt (G.flow.scalar t x)) →
-          Nonempty (StrongNeck G.flow delta x t) := by
+          Nonempty (StrongNeck G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) delta x t) := by
   obtain ⟨D, Q₀, theta, hD, hQ₀, htheta, hthr⟩ :=
     exists_strongNeck_threshold_of_minimizing_arms.{u} hdelta hdelta1 Real.pi_div_two_pos
       hkappa hrho hPhi
@@ -272,9 +184,9 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
   intro P a s G x t hts hQ hwin hpinch hnc eps nk heps U V hU hV hUV hcover y z hyU hzV
     hy hy' hz hz'
   have heps0 := nk.eps_pos
-  have hg : RiemannianMetricComplete (G.flow.base.metric t) := RiemannianMetricComplete.of_compact _
+  have hg : RiemannianMetricComplete (G.flow.metric t) := RiemannianMetricComplete.of_compact _
   rcases lt_or_ge (9 * D) eps⁻¹ with hsmall | hlarge
-  · obtain ⟨arms, ell, hell, hlen, hang⟩ := nk.exists_axial_minimizingArms hg hD hsmall
+  · obtain ⟨arms, ell, hell, hlen, hang⟩ := Geometry.Neck.SpatialNeck.exists_axial_minimizingArms hg nk hD hsmall
     refine hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen (le_trans ?_ hang)
     refine le_of_not_gt fun hlt => ?_
     have hpos := Real.arccos_lt_pi_div_two.mp hlt
@@ -288,29 +200,27 @@ theorem exists_strongNeck_threshold_of_locally_separating_centralSphere
     have hr : 3 * (D / Real.sqrt (G.flow.scalar t x)) < 4 * D / Real.sqrt (G.flow.scalar t x) := by
       rw [mul_div_assoc']
       exact div_lt_div_of_pos_right (by linarith) hsQ
-    have hK : IsCompact (riemannianClosedBallOf (G.flow.base.metric t) x
+    have hK : IsCompact (riemannianClosedBallOf (G.flow.metric t) x
         (4 * D / Real.sqrt (G.flow.scalar t x))) :=
-      (isClosed_le (continuous_riemannianEDist (G.flow.base.metric t) x)
+      (isClosed_le (continuous_riemannianEDist (G.flow.metric t) x)
         continuous_const).isCompact
     obtain ⟨arms, ell, hell, hlen, hang⟩ :=
-      nk.exists_minimizingArms_of_locally_separating_centralSphere (by linarith) hr hK hU hV hUV
+      Geometry.Neck.SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere nk (by linarith) hr hK hU hV hUV
         hcover hyU hzV hy hy' hz hz'
     exact hthr P a s G x t hts hQ hwin hpinch hnc arms ell hell hlen hang
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Comparison.Distance
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s} :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ)
 
@@ -323,7 +233,7 @@ theorem closure_positiveHornMap_image_subset (c : ConnectedComponents D.slab.ter
   have hF : IsClosedMap F := (P.horn_proper c e).isClosedMap
   have hιc : Continuous ι := continuous_subtype_val.subtype_mk _
   have hind : Topology.IsInducing ι :=
-    Topology.IsInducing.of_comp hιc continuous_subtype_val Topology.IsInducing.subtypeVal
+    Topology.IsInducing.of_comp hιc continuous_subtype_val Topology.IsEmbedding.subtypeVal.isInducing
   have himg : P.positiveHornMap c e '' A = F '' (ι '' A) := by
     rw [image_image]
     rfl
@@ -386,7 +296,7 @@ theorem exists_deep_horn_centralSphere_sides :
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
         ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
         ∀ e : P.hornIndex c, ∃ Q : ℝ, 0 < Q ∧
-        ∀ {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
+        ∀ {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
           ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ hornHalfRange P c e → Q < N.scale →
           ∃ U V : Set D.slab.terminalRegularOpen, IsOpen U ∧ IsOpen V ∧ Disjoint U V ∧
             U ∪ V = (N.chart '' {z | z.val.2 = 0})ᶜ ∧ P.core c ⊆ U ∧
@@ -401,7 +311,7 @@ theorem exists_deep_horn_centralSphere_sides :
   obtain ⟨Θ, -, hmap, -, p, R, -, -, hfr, -, hclr, -, -, hlo, hhi, -⟩ :=
     hQdeep N hδ hk hcenter hscale
   obtain ⟨hVo, hsub, -, hSV, hcore⟩ := P.horn_sides_of_complementPair c e p hclr hlo
-  have hSig : N.chart '' {z | z.val.2 = 0} = P.positiveHornMap c e '' range (fun q : Sphere 2 =>
+  have hSig : N.chart '' {z | z.val.2 = 0} = P.positiveHornMap c e '' range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Θ ⟨(q, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
         inv_pos.mpr N.delta_pos⟩) := by
     ext w
@@ -416,7 +326,7 @@ theorem exists_deep_horn_centralSphere_sides :
       exact ⟨_, rfl, (hmap _).symm⟩
   have hcont : Continuous (P.positiveHornMap c e) :=
     (P.positiveHornMap_local c e).contMDiff.continuous
-  have hSsub : P.positiveHornMap c e '' range (fun q : Sphere 2 =>
+  have hSsub : P.positiveHornMap c e '' range (fun q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 =>
       Θ ⟨(q, 0), mem_univ _, neg_lt_zero.mpr (inv_pos.mpr N.delta_pos),
         inv_pos.mpr N.delta_pos⟩) ⊆ closure (P.positiveHornMap c e '' p.right) := by
     refine (image_mono ?_).trans (image_closure_subset_closure_image hcont)
@@ -490,7 +400,7 @@ theorem exists_minimizingArms_of_horn_point :
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ), ε ≤ eta →
         ∀ (c : ConnectedComponents D.slab.terminalRegularOpen), c ∈ P.component →
         ∀ e : P.hornIndex c, ∃ Q : ℝ, 0 < Q ∧
-        ∀ {δ : ℝ} {k : ℕ} (N : NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
+        ∀ {δ : ℝ} {k : ℕ} (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric δ k), δ ≤ ε →
           ⌊ε⁻¹⌋₊ + 1 ≤ k → N.center ∈ hornHalfRange P c e → Q < N.scale →
           ∀ {A Cb : ℝ}, 28 ≤ A →
           (∀ w ∈ frontier (P.core c), ENNReal.ofReal
@@ -499,12 +409,12 @@ theorem exists_minimizingArms_of_horn_point :
           (∀ z ∈ riemannianBallOf D.terminal.metric N.center
               (5 * A / Real.sqrt (metricScalarAt D.terminal.metric N.center)),
             metricScalarAt D.terminal.metric z ≤ Cb * metricScalarAt D.terminal.metric N.center) →
-          ∃ (arms : Fin 2 → MinimizingArm D.terminal.metric N.center) (ell : Fin 2 → ℝ),
+          ∃ (arms : Fin 2 → Topology.ThreeManifold.MinimizingArm D.terminal.metric N.center) (ell : Fin 2 → ℝ),
             (∀ j, ell j ∈ Ioc 0 (arms j).length) ∧
             (∀ j, Real.sqrt (metricScalarAt D.terminal.metric N.center) * ell j ∈
               Icc A (2 * A)) ∧
             Real.pi / 2 ≤ comparisonAngle (ell 0) (ell 1)
-              (metricDistance D.terminal.metric ((arms 0).point (ell 0))
+              (DifferentialGeometry.Geometry.Neck.metricDistance D.terminal.metric ((arms 0).point (ell 0))
                 ((arms 1).point (ell 1))) := by
   obtain ⟨eta, heta, hdeep⟩ := exists_deep_horn_neck_end_separation_tolerance.{u}
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
@@ -576,9 +486,9 @@ theorem exists_minimizingArms_of_horn_point :
       ENNReal.ofReal (4 * A / Real.sqrt (metricScalarAt D.terminal.metric N.center)) :=
     (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
       (div_lt_div_of_pos_right (by linarith) hsQ)
-  exact nk.exists_minimizingArms_of_locally_separating_centralSphere hA hr hK4
+  exact Geometry.Neck.SpatialNeck.exists_minimizingArms_of_locally_separating_centralSphere nk hA hr hK4
     isClosed_closure.isOpen_compl hVo (disjoint_compl_left_iff_subset.mpr subset_closure) hcover
     (fun hcl => disjoint_left.mp hleft ⟨a, ha, rfl⟩ hcl) ⟨b, hb, rfl⟩
     (hda ▸ hlo2) (hda ▸ hhi2) (hdb ▸ hlo2) (hdb ▸ hhi2)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation
+end DifferentialGeometry.RicciFlow.Surgery.Contract.TerminalCorePresentation

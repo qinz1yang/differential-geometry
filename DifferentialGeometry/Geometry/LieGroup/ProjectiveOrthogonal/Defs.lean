@@ -2,12 +2,16 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Definitions from leanprover/lean-eval at commit 4ae7061fe4b0b70dcb7fe24fdee067b68636226b.
 -/
-import Mathlib.Algebra.Star.Unitary
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.Algebra.Star.Real
-import Mathlib.Topology.Instances.Matrix
+module
 
-namespace DifferentialGeometry.ProjectiveOrthogonalGroup
+public import Mathlib.Algebra.Star.Unitary
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Topology.Algebra.Star.Real
+public import Mathlib.Topology.Instances.Matrix
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
 universe u
 
@@ -78,17 +82,23 @@ instance : IsTopologicalRing (MatrixSum p q α) :=
 variable [StarRing α] [ContinuousStar α]
 
 instance : ContinuousStar (MatrixSum p q α) where
-  continuous_star := by rw [star]; fun_prop
+  continuous_star := by simp_rw [star]; fun_prop
 
-theorem MatrixSum.isClosed_unitary [T1Space α] :
+protected theorem MatrixSum.isClosed_unitary [T1Space α] :
     IsClosed (SetLike.coe <| unitary (MatrixSum p q α)) :=
   .inter (isClosed_singleton.preimage <| by fun_prop) (isClosed_singleton.preimage <| by fun_prop)
 
 instance [T1Space α] [LocallyCompactSpace α] :
-    LocallyCompactSpace (unitary (MatrixSum p q α)) :=
-  (MatrixSum.isClosed_unitary ..).isClosedEmbedding_subtypeVal.locallyCompactSpace
+    LocallyCompactSpace (unitary (MatrixSum p q α)) := by
+  let : LocallyCompactSpace (MatrixSum p q α) :=
+    Pi.locallyCompactSpace_of_finite (X := fun _ : p ⊕ q => (p ⊕ q) → α)
+  exact (MatrixSum.isClosed_unitary ..).locallyCompactSpace
 
 instance : IsTopologicalGroup (unitary (MatrixSum p q α)) where
+  continuous_mul := by
+    let : IsTopologicalRing (MatrixSum p q α) :=
+      Matrix.topologicalRing (n := p ⊕ q) (R := α)
+    fun_prop
   continuous_inv := by simp_rw [Inv.inv, star]; fun_prop
 
 end Topology
@@ -105,4 +115,4 @@ open MeasureTheory
 
 noncomputable instance : MeasureSpace (PO p q) := ⟨.haar⟩
 
-end DifferentialGeometry.ProjectiveOrthogonalGroup
+end DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal

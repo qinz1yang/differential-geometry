@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
+module
+
+public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
+public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.LeastRicciField
-import Mathlib.Topology.Connected.Basic
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Geometry.Neck.Chart
+
+public section
 
 noncomputable section
 
@@ -42,7 +46,7 @@ theorem cylindricalChart.exists_sign_axial_gradient_bound_on_preconnected
         (v := Y₀) (w := Y₁) g.contMDiff.contMDiffOn (hY₀.mono hS₀) (hY₁.mono hS₁)
     have hsmooth : ContMDiffOn J 𝓘(ℝ) ∞ f S := by
       intro x hx
-      exact (contMDiffWithinAt_totalSpace.mp (ht x hx)).2
+      exact (contMDiffWithinAt_totalSpace_iff.mp (ht x hx)).2
     exact hsmooth.continuousOn
   have hfval (x : M) (hx : x ∈ S) : f x = 1 ∨ f x = -1 := by
     have hn₁ := (hp₁ x (hS₁ hx)).1
@@ -92,7 +96,7 @@ theorem cylindricalChart.exists_sign_axial_gradient_bound_on_preconnected
     rcases hσ with rfl | rfl
     · rw [one_smul]
     · simp only [neg_one_smul, map_neg, neg_apply, neg_neg]
-  have ht := DifferentialGeometry.Geometry.Riemannian.sqrt_inner_add_le
+  have ht := DifferentialGeometry.Geometry.Metric.Coordinates.sqrt_inner_add_le
     g x (-(Y₀ x - a)) (σ • (Y₁ x - b))
   rw [← hdiff, hneg, hnorm] at ht
   exact ht.trans ((add_le_add hg₀ hg₁).trans_eq (by ring))

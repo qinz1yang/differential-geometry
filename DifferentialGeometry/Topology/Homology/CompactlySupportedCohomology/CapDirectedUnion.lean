@@ -1,12 +1,14 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.DirectedUnion
-import DifferentialGeometry.Topology.Homology.DirectedUnion
-import DifferentialGeometry.Topology.Homology.CompactHomologyFamilyNaturality
-import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
-import DifferentialGeometry.Topology.Homology.CompactHomologyLocalGenerators
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
+public import DifferentialGeometry.Topology.Homology.CompactHomologyFamilyNaturality
+public import DifferentialGeometry.Topology.Homology.CompactHomologyLocalGenerators
+public import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
+public import DifferentialGeometry.Topology.Homology.DirectedUnion
+
+public section
 
 noncomputable section
 
@@ -102,7 +104,6 @@ private theorem compact_support_cap_bijective_of_directed_natural
       (singularSubspaceInclusion (U i)) (hU i).isOpenEmbedding_subtypeVal β, ?_⟩
     exact (LinearMap.congr_fun (hnat i) β).symm.trans
       ((congrArg (integralSingularHomologyMap m (singularSubspaceInclusion (U i))) hβ).trans hδ)
-
 
 theorem exists_unique_integralCompactlySupportedCohomology_cap_bijective_of_directed_open_cover
     [T2Space X] {ι : Type v} [Nonempty ι]

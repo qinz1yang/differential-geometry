@@ -1,27 +1,24 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.Basic
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
+module
 
-open DifferentialGeometry.TensorMetric
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
+public import DifferentialGeometry.Analysis.Integration.L2.Interpolation
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)
 
 noncomputable section
 
-
-open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
+open MeasureTheory Set Filter Topology Bundle Manifold ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.Integral.Connection
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Interpolation
 
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private lemma rpowFlip {X Y a b : ℝ} (hX : 0 ≤ X) (hb : 0 ≤ b) (hab : a * b = 1)
     (h : X ^ a ≤ Y) : X ≤ Y ^ b := by
@@ -46,97 +43,8 @@ private lemma gnMixCore (F : α → ℝ) (hFnn : ∀ x, 0 ≤ F x)
     (hEB : ∫ x, F x ^ pB ∂μ ≤ KB ^ pB * Λ ^ (2 * (pB - 1)) * R ^ (2 : ℝ)) :
     (∫ x, F x ^ (1 / θ) ∂μ) ^ θ ≤
       KA * KB ^ (2 : ℝ) * Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) := by
-  have hKA0 : (0 : ℝ) ≤ KA := le_trans zero_le_one hKA
-  have hKB0 : (0 : ℝ) ≤ KB := le_trans zero_le_one hKB
-  have hR2 : (0 : ℝ) ≤ R ^ (2 : ℝ) := Real.rpow_nonneg hR _
-  have hΛe : (0 : ℝ) ≤ Λ ^ (2 * (pB - 1)) := Real.rpow_nonneg hΛ _
-  have hlam1' : (0 : ℝ) ≤ 1 - lam := by linarith
-  have hIAnn : 0 ≤ ∫ x, F x ^ pA ∂μ :=
-    MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hFnn x) _)
-  have hIBnn : 0 ≤ ∫ x, F x ^ pB ∂μ :=
-    MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hFnn x) _)
-  have hIθnn : 0 ≤ ∫ x, F x ^ (1 / θ) ∂μ :=
-    MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg (hFnn x) _)
-  have e3 : (R ^ (2 : ℝ)) ^ lam * (R ^ (2 : ℝ)) ^ (1 - lam) = R ^ (2 : ℝ) := by
-    rw [← Real.rpow_add' hR2 (by intro hcon; linarith)]
-    norm_num
-  have key : ∫ x, F x ^ (1 / θ) ∂μ ≤
-      KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-        R ^ (2 : ℝ) := by
-    have h1 := lyapunov_pow_le (μ := μ) F (Filter.Eventually.of_forall hFnn) hpA hpB
-      hlam0 hlam1 hmix hIA hIB
-    have h2 : (∫ x, F x ^ pA ∂μ) ^ lam * (∫ x, F x ^ pB ∂μ) ^ (1 - lam) ≤
-        (KA ^ pA * R ^ (2 : ℝ)) ^ lam *
-          (KB ^ pB * Λ ^ (2 * (pB - 1)) * R ^ (2 : ℝ)) ^ (1 - lam) := by
-      refine mul_le_mul (Real.rpow_le_rpow hIAnn hEA hlam0)
-        (Real.rpow_le_rpow hIBnn hEB hlam1') (Real.rpow_nonneg hIBnn _)
-        (Real.rpow_nonneg (mul_nonneg (Real.rpow_nonneg hKA0 _) hR2) _)
-    have e1 : (KA ^ pA * R ^ (2 : ℝ)) ^ lam = KA ^ (pA * lam) * (R ^ (2 : ℝ)) ^ lam := by
-      rw [Real.mul_rpow (Real.rpow_nonneg hKA0 _) hR2, ← Real.rpow_mul hKA0]
-    have e2 : (KB ^ pB * Λ ^ (2 * (pB - 1)) * R ^ (2 : ℝ)) ^ (1 - lam) =
-        KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-          (R ^ (2 : ℝ)) ^ (1 - lam) := by
-      rw [Real.mul_rpow (mul_nonneg (Real.rpow_nonneg hKB0 _) hΛe) hR2,
-        Real.mul_rpow (Real.rpow_nonneg hKB0 _) hΛe, ← Real.rpow_mul hKB0,
-        ← Real.rpow_mul hΛ]
-    refine le_trans h1 (le_trans h2 (le_of_eq ?_))
-    rw [e1, e2]
-    calc KA ^ (pA * lam) * (R ^ (2 : ℝ)) ^ lam *
-          (KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-            (R ^ (2 : ℝ)) ^ (1 - lam))
-        = KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-            ((R ^ (2 : ℝ)) ^ lam * (R ^ (2 : ℝ)) ^ (1 - lam)) := by ring
-      _ = KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-            R ^ (2 : ℝ) := by rw [e3]
-  have hZ0 : (0 : ℝ) ≤ KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) *
-      Λ ^ (2 * (pB - 1) * (1 - lam)) * R ^ (2 : ℝ) :=
-    mul_nonneg (mul_nonneg (mul_nonneg (Real.rpow_nonneg hKA0 _) (Real.rpow_nonneg hKB0 _))
-      (Real.rpow_nonneg hΛ _)) hR2
-  have h5 : (∫ x, F x ^ (1 / θ) ∂μ) ^ θ ≤
-      (KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-        R ^ (2 : ℝ)) ^ θ := Real.rpow_le_rpow hIθnn key hθ0.le
-  have h6 : (KA ^ (pA * lam) * KB ^ (pB * (1 - lam)) * Λ ^ (2 * (pB - 1) * (1 - lam)) *
-        R ^ (2 : ℝ)) ^ θ =
-      KA ^ (pA * lam * θ) * KB ^ (pB * (1 - lam) * θ) *
-        Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) := by
-    rw [Real.mul_rpow (mul_nonneg (mul_nonneg (Real.rpow_nonneg hKA0 _)
-        (Real.rpow_nonneg hKB0 _)) (Real.rpow_nonneg hΛ _)) hR2,
-      Real.mul_rpow (mul_nonneg (Real.rpow_nonneg hKA0 _) (Real.rpow_nonneg hKB0 _))
-        (Real.rpow_nonneg hΛ _),
-      Real.mul_rpow (Real.rpow_nonneg hKA0 _) (Real.rpow_nonneg hKB0 _),
-      ← Real.rpow_mul hKA0, ← Real.rpow_mul hKB0, ← Real.rpow_mul hΛ, ← Real.rpow_mul hR]
-  rw [h6] at h5
-  refine le_trans h5 ?_
-  have hcA : KA ^ (pA * lam * θ) ≤ KA := by
-    have hθpA0 : 0 ≤ θ * pA := mul_nonneg hθ0.le hpA.le
-    have hexp : pA * lam * θ ≤ 1 := by
-      calc
-        pA * lam * θ = lam * (θ * pA) := by ring
-        _ ≤ 1 * (θ * pA) := mul_le_mul_of_nonneg_right hlam1 hθpA0
-        _ ≤ 1 := by simpa using hθpA
-    calc KA ^ (pA * lam * θ) ≤ KA ^ (1 : ℝ) :=
-          Real.rpow_le_rpow_of_exponent_le hKA hexp
-      _ = KA := Real.rpow_one KA
-  have hcB : KB ^ (pB * (1 - lam) * θ) ≤ KB ^ (2 : ℝ) := by
-    have hθpB0 : 0 ≤ θ * pB := mul_nonneg hθ0.le hpB.le
-    have h1mlam_le : 1 - lam ≤ 1 := by linarith only [hlam0]
-    have hexp : pB * (1 - lam) * θ ≤ 2 := by
-      calc
-        pB * (1 - lam) * θ = (1 - lam) * (θ * pB) := by ring
-        _ ≤ 1 * (θ * pB) := mul_le_mul_of_nonneg_right h1mlam_le hθpB0
-        _ ≤ 2 := by simpa using hθpB
-    exact Real.rpow_le_rpow_of_exponent_le hKB hexp
-  have hrest : (0 : ℝ) ≤ Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) :=
-    mul_nonneg (Real.rpow_nonneg hΛ _) (Real.rpow_nonneg hR _)
-  calc KA ^ (pA * lam * θ) * KB ^ (pB * (1 - lam) * θ) *
-        Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ)
-      = (KA ^ (pA * lam * θ) * KB ^ (pB * (1 - lam) * θ)) *
-          (Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ)) := by ring
-    _ ≤ (KA * KB ^ (2 : ℝ)) *
-          (Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ)) :=
-        mul_le_mul_of_nonneg_right
-          (mul_le_mul hcA hcB (Real.rpow_nonneg hKB0 _) hKA0) hrest
-    _ = KA * KB ^ (2 : ℝ) * Λ ^ (2 * (pB - 1) * (1 - lam) * θ) * R ^ (2 * θ) := by ring
+  exact Integration.L2.integral_rpow_le_of_two_anchor_bounds (F := F) hFnn hpA hpB hθ0 hlam0 hlam1 hmix
+    hθpA hθpB hΛ hR hKA hKB hIA hIB hEA hEB
 
 end RealCore
 
@@ -150,40 +58,41 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
+omit [BoundarylessManifold I M] in
 private theorem gnFam (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ A : ℕ → ℝ, (∀ k, 0 ≤ A k) ∧
       ∀ (u : SmoothCcTensor g₀ r s) (Λ : ℝ), 0 ≤ Λ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r s x (u.toSection x) ≤ Λ ^ 2) →
         ∀ k j : ℕ, 0 < j → j < k →
           (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ r (s + j) x
-                  ((iteratedCovGrad (I := I) g₀ r s j u).toSection x)) ^ ((k : ℝ) / (j : ℝ))
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j u).toSection x)) ^ ((k : ℝ) / (j : ℝ))
               ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((j : ℝ) / (k : ℝ)) ≤
             A k * Λ ^ (2 * (1 - (j : ℝ) / (k : ℝ))) *
-              tensorL2Norm (I := I) g₀ r (s + k)
-                (iteratedCovGrad (I := I) g₀ r s k u).toFun ^ (2 * (j : ℝ) / (k : ℝ)) := by
+              Integration.L2.Pairing.tensorL2Norm (I := I) g₀ r (s + k)
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s k u).toFun ^ (2 * (j : ℝ) / (k : ℝ)) := by
   classical
   have h : ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ (u : SmoothCcTensor g₀ r s) (Λ : ℝ), 0 ≤ Λ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r s x (u.toSection x) ≤ Λ ^ 2) →
         ∀ j : ℕ, 0 < j → j < k →
           (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ r (s + j) x
-                  ((iteratedCovGrad (I := I) g₀ r s j u).toSection x)) ^ ((k : ℝ) / (j : ℝ))
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s j u).toSection x)) ^ ((k : ℝ) / (j : ℝ))
               ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((j : ℝ) / (k : ℝ)) ≤
             C * Λ ^ (2 * (1 - (j : ℝ) / (k : ℝ))) *
-              tensorL2Norm (I := I) g₀ r (s + k)
-                (iteratedCovGrad (I := I) g₀ r s k u).toFun ^ (2 * (j : ℝ) / (k : ℝ)) := by
+              Integration.L2.Pairing.tensorL2Norm (I := I) g₀ r (s + k)
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s k u).toFun ^ (2 * (j : ℝ) / (k : ℝ)) := by
     intro k
     by_cases hk : 1 ≤ k
-    · exact exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+    · exact GagliardoNirenberg.FiberNorm.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
         (I := I) (M := M) g₀ r s k hk
     · exact ⟨0, le_refl 0, fun u Λ hΛ hsup j hj0 hjk => absurd hjk (by omega)⟩
   choose A hA0 hA using h
   exact ⟨A, hA0, fun u Λ hΛ hsup k j hj0 hjk => hA k u Λ hΛ hsup j hj0 hjk⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma gagliardoNirenbergTwoAnchor_EA
+private lemma gagliardoNirenbergTwoAnchor_firstAnchor
     (g₀ : SmoothRiemannianMetric I M) (F : M → ℝ) (hFnn : ∀ x, 0 ≤ F x)
     (pA tA R Λ₀ : ℝ) (A : ℕ → ℝ) (n : ℕ)
     (hpApos : 0 < pA) (htApA : tA * pA = 1) (htA1 : tA ≤ 1) (hRnn : 0 ≤ R)
@@ -210,7 +119,7 @@ private lemma gagliardoNirenbergTwoAnchor_EA
     ← Real.rpow_mul hRnn, show (2 : ℝ) * tA * pA = 2 by rw [mul_assoc, htApA, mul_one]]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma gagliardoNirenbergTwoAnchor_EB
+private lemma gagliardoNirenbergTwoAnchor_secondAnchor
     (g₀ : SmoothRiemannianMetric I M) (F : M → ℝ) (hFnn : ∀ x, 0 ≤ F x)
     (pB tB R Λ₁ : ℝ) (B : ℕ → ℝ) (n : ℕ)
     (hpBpos : 0 < pB) (htBpB : tB * pB = 1) (hRnn : 0 ≤ R) (hΛ₁0 : 0 ≤ Λ₁)
@@ -235,19 +144,20 @@ private lemma gagliardoNirenbergTwoAnchor_EB
       show (2 : ℝ) * (1 - tB) * pB = 2 * (pB - 1) by
         nlinarith only [htBpB]]
 
+omit [BoundarylessManifold I M] in
 theorem gagliardoNirenbergTwoAnchor (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧
       ∀ (Ψ : SmoothCcTensor g₀ r s) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 → 0 ≤ Λ₁ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r s x (Ψ.toSection x) ≤ Λ₀ ^ 2) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r (s + 1) x
-            ((iteratedCovGrad (I := I) g₀ r s 1 Ψ).toSection x) ≤ Λ₁ ^ 2) →
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s 1 Ψ).toSection x) ≤ Λ₁ ^ 2) →
         ∀ m c : ℕ, 2 ≤ c → c < m → ∀ θ : ℝ,
           ((c : ℝ) - 1) / ((m : ℝ) - 1) ≤ θ → θ ≤ (c : ℝ) / (m : ℝ) →
           (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ r (s + c) x
-                  ((iteratedCovGrad (I := I) g₀ r s c Ψ).toSection x)) ^ (1 / θ)
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s c Ψ).toSection x)) ^ (1 / θ)
               ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ θ ≤
             C m * Λ₁ ^ (2 * ((c : ℝ) - θ * (m : ℝ))) *
-              ‖iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ (2 * θ) := by
+              ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ (2 * θ) := by
   classical
   obtain ⟨A, hA0, hA⟩ := gnFam (I := I) (M := M) g₀ r s
   obtain ⟨B, hB0, hB⟩ := gnFam (I := I) (M := M) g₀ r (s + 1)
@@ -269,30 +179,30 @@ theorem gagliardoNirenbergTwoAnchor (g₀ : SmoothRiemannianMetric I M) (r s : �
     at hθlo
   obtain ⟨F, hFapp⟩ : ∃ F : M → ℝ, ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + (1 + d)) x
-        ((iteratedCovGrad (I := I) g₀ r s (1 + d) Ψ).toSection x) = F x := ⟨_, fun _ => rfl⟩
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (1 + d) Ψ).toSection x) = F x := ⟨_, fun _ => rfl⟩
   have hAraw := hA Ψ Λ₀ hΛ₀0 hsup0 (1 + n) (1 + d) (by omega) (by omega)
-  have hBraw := hB (iteratedCovGrad (I := I) g₀ r s 1 Ψ) Λ₁ hΛ₁0 hsup1 n d (by omega) (by omega)
+  have hBraw := hB (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s 1 Ψ) Λ₁ hΛ₁0 hsup1 n d (by omega) (by omega)
   rw [hcast d, hcast n] at hAraw
   simp only [hFapp] at hAraw
   rw [← SmoothCcTensor.norm_def (I := I) (M := M)
-    (iteratedCovGrad (I := I) g₀ r s (1 + n) Ψ), mul_div_assoc] at hAraw
-  simp only [riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ r s 1 d Ψ] at hBraw
+    (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (1 + n) Ψ), mul_div_assoc] at hAraw
+  simp only [Calculus.CovariantDerivative.riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ r s 1 d Ψ] at hBraw
   simp only [hFapp] at hBraw
   rw [← SmoothCcTensor.norm_def (I := I) (M := M)
-      (iteratedCovGrad (I := I) g₀ r (s + 1) n (iteratedCovGrad (I := I) g₀ r s 1 Ψ)),
-    iteratedCovGrad_norm_comp (I := I) (M := M) g₀ r s 1 n Ψ, mul_div_assoc] at hBraw
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r (s + 1) n (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s 1 Ψ)),
+    CovariantJet.iteratedCovGrad_norm_comp (I := I) (M := M) g₀ r s 1 n Ψ, mul_div_assoc] at hBraw
   have hFnn : ∀ x, 0 ≤ F x := by
     intro x
     rw [← hFapp x]
     exact riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ r (s + (1 + d)) x _
   have hFcont : Continuous F := by
     have hc := SmoothCcTensor.continuous_inner_self (I := I) (M := M)
-      (iteratedCovGrad (I := I) g₀ r s (1 + d) Ψ)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (1 + d) Ψ)
     refine hc.congr (fun x => ?_)
     rw [← hFapp x, riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ r
-        (s + (1 + d)) x ((iteratedCovGrad (I := I) g₀ r s (1 + d) Ψ).toSection x),
+        (s + (1 + d)) x ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (1 + d) Ψ).toSection x),
       ← SmoothCcTensor.toFun_apply (I := I) (M := M)
-        (iteratedCovGrad (I := I) g₀ r s (1 + d) Ψ) x]
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (1 + d) Ψ) x]
   have : MeasureTheory.IsFiniteMeasureOnCompacts
       (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g₀
@@ -301,7 +211,7 @@ theorem gagliardoNirenbergTwoAnchor (g₀ : SmoothRiemannianMetric I M) (r s : �
     intro p hp
     exact (hFcont.rpow_const (fun _ => Or.inr hp)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
-  set R : ℝ := ‖iteratedCovGrad (I := I) g₀ r s (1 + n) Ψ‖ with hRdef
+  set R : ℝ := ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (1 + n) Ψ‖ with hRdef
   set tA : ℝ := (1 + (d : ℝ)) / (1 + (n : ℝ)) with htAdef
   set pA : ℝ := (1 + (n : ℝ)) / (1 + (d : ℝ)) with hpAdef
   set tB : ℝ := (d : ℝ) / (n : ℝ) with htBdef
@@ -344,9 +254,9 @@ theorem gagliardoNirenbergTwoAnchor (g₀ : SmoothRiemannianMetric I M) (r s : �
     rw [hlamdef, div_le_one hden]; linarith
   have hmix : 1 / θ = lam * pA + (1 - lam) * pB := by
     rw [hlamdef]; field_simp; ring
-  have hEA := gagliardoNirenbergTwoAnchor_EA (I := I) (M := M) g₀ F hFnn pA tA R Λ₀ A n
+  have hEA := gagliardoNirenbergTwoAnchor_firstAnchor (I := I) (M := M) g₀ F hFnn pA tA R Λ₀ A n
     hpApos htApA htA1 hRnn hΛ₀0 hΛ₀1 (hA0 (1 + n)) hAraw
-  have hEB := gagliardoNirenbergTwoAnchor_EB (I := I) (M := M) g₀ F hFnn pB tB R Λ₁ B n
+  have hEB := gagliardoNirenbergTwoAnchor_secondAnchor (I := I) (M := M) g₀ F hFnn pB tB R Λ₁ B n
     hpBpos htBpB hRnn hΛ₁0 hBraw
   have hnd_ne : ((n : ℝ) - (d : ℝ)) ≠ 0 := ne_of_gt (by linarith)
   have hlam' : 1 - lam = (1 / θ - pA) / (pB - pA) := by
@@ -410,19 +320,20 @@ private lemma gnFreeWt {ι : Type*} (s : Finset ι) (cf : ι → ℝ) (mR : ℝ)
     refine ⟨by nlinarith only [mul_nonneg htt0 (sub_nonneg.mpr hab)], ?_⟩
     nlinarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - tt) (sub_nonneg.mpr hab)]
 
+omit [BoundarylessManifold I M] in
 theorem gnProdJet (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ K : ℕ → ℝ, (∀ m, 0 ≤ K m) ∧
       ∀ (Ψ : SmoothCcTensor g₀ r s) {Λ₀ Λ₁ : ℝ}, 0 ≤ Λ₀ → Λ₀ ≤ 1 → 0 ≤ Λ₁ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r s x (Ψ.toSection x) ≤ Λ₀ ^ 2) →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ r (s + 1) x
-            ((iteratedCovGrad (I := I) g₀ r s 1 Ψ).toSection x) ≤ Λ₁ ^ 2) →
+            ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s 1 Ψ).toSection x) ≤ Λ₁ ^ 2) →
         ∀ (m N : ℕ) (c : Fin N → ℕ) (t : Finset (Fin N)),
           (∀ j ∈ t, 2 ≤ c j) → (∀ j, j ∉ t → c j = 0) → 2 ≤ t.card →
           (∑ j ∈ t, c j) = m + 1 →
           (∫ x, ∏ j : Fin N, riemannianFiberNormSq (I := I) (M := M) g₀ r (s + c j) x
-                  ((iteratedCovGrad (I := I) g₀ r s (c j) Ψ).toSection x)
+                  ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (c j) Ψ).toSection x)
               ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
-            K m * Λ₁ ^ 2 * ‖iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ 2 := by
+            K m * Λ₁ ^ 2 * ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ 2 := by
   classical
   obtain ⟨C, hC0, hC⟩ := gagliardoNirenbergTwoAnchor (I := I) (M := M) g₀ r s
   refine ⟨fun m => max 1 (C m) ^ (m + 1),
@@ -463,46 +374,46 @@ theorem gnProdJet (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
   have hθ2nn : ∀ j ∈ t, 0 ≤ 2 * θ j := fun j hj => by have := hθpos j hj; linarith
   have hΛone : ∀ j ∈ (Finset.univ : Finset (Fin N)) \ t, ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + c j) x
-        ((iteratedCovGrad (I := I) g₀ r s (c j) Ψ).toSection x) ≤ 1 := by
+        ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (c j) Ψ).toSection x) ≤ 1 := by
     have hgen : ∀ k : ℕ, k = 0 → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ r (s + k) x
-          ((iteratedCovGrad (I := I) g₀ r s k Ψ).toSection x) ≤ 1 := by
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s k Ψ).toSection x) ≤ 1 := by
       rintro k rfl x
       have h2 : Λ₀ ^ 2 ≤ 1 := pow_le_one₀ hΛ₀0 hΛ₀1
       simpa using le_trans (hsup0 x) h2
     exact fun j hj x => hgen (c j) (hc0 j (Finset.mem_sdiff.mp hj).2) x
   have hsd : (Finset.univ : Finset (Fin N)) \ ((Finset.univ : Finset (Fin N)) \ t) = t :=
     Finset.sdiff_sdiff_eq_self (Finset.subset_univ t)
-  have hhold := holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
+  have hhold := Integration.L2.Tensor.holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
     (I := I) (M := M) g₀ (Finset.univ : Finset (Fin N))
     ((Finset.univ : Finset (Fin N)) \ t) Finset.sdiff_subset (fun _ => r) (fun j => s + c j)
-    (fun j => iteratedCovGrad (I := I) g₀ r s (c j) Ψ) (fun _ => (1 : ℝ))
+    (fun j => DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (c j) Ψ) (fun _ => (1 : ℝ))
     (fun _ _ => zero_le_one) hΛone θ (by rw [hsd]; exact hθpos) (by rw [hsd]; exact hθsum)
   rw [hsd, Finset.prod_const_one, one_mul] at hhold
   refine le_trans hhold ?_
   have hfacnn : ∀ j ∈ t, (0 : ℝ) ≤
       (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ r (s + c j) x
-          ((iteratedCovGrad (I := I) g₀ r s (c j) Ψ).toSection x) ^ (1 / θ j)
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (c j) Ψ).toSection x) ^ (1 / θ j)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ θ j := fun j _ =>
     Real.rpow_nonneg (MeasureTheory.integral_nonneg (fun x => Real.rpow_nonneg
       (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ r (s + c j) x _) _)) _
   have hfac : ∀ j ∈ t,
       (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ r (s + c j) x
-          ((iteratedCovGrad (I := I) g₀ r s (c j) Ψ).toSection x) ^ (1 / θ j)
+          ((DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s (c j) Ψ).toSection x) ^ (1 / θ j)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ θ j ≤
         C m * Λ₁ ^ (2 * ((c j : ℝ) - θ j * (m : ℝ))) *
-          ‖iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ (2 * θ j) := fun j hj =>
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ (2 * θ j) := fun j hj =>
     hC Ψ hΛ₀0 hΛ₀1 hΛ₁0 hsup0 hsup1 m (c j) (hc2 j hj) (hcltm j hj) (θ j)
       (hθband j hj).1 (hθband j hj).2
   refine le_trans (Finset.prod_le_prod₀ hfacnn hfac) ?_
   have hαsum : ∑ j ∈ t, 2 * ((c j : ℝ) - θ j * (m : ℝ)) = 2 :=
     gnExpSum t (fun j => (c j : ℝ)) θ (m : ℝ) hcfsum hθsum
   have hθ2sum : ∑ j ∈ t, 2 * θ j = 2 := by rw [← Finset.mul_sum, hθsum, mul_one]
-  have hR0 : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ r s m Ψ‖ := norm_nonneg _
+  have hR0 : (0 : ℝ) ≤ ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s m Ψ‖ := norm_nonneg _
   have hprodeq : ∏ j ∈ t, (C m * Λ₁ ^ (2 * ((c j : ℝ) - θ j * (m : ℝ))) *
-        ‖iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ (2 * θ j)) =
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ (2 * θ j)) =
       C m ^ t.card * Λ₁ ^ (2 : ℝ) *
-        ‖iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ (2 : ℝ) := by
+        ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g₀ r s m Ψ‖ ^ (2 : ℝ) := by
     rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_const,
       ← Real.rpow_sum_of_nonneg hΛ₁0 hαnn, ← Real.rpow_sum_of_nonneg hR0 hθ2nn,
       hαsum, hθ2sum]
@@ -515,4 +426,4 @@ theorem gnProdJet (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hCle (sq_nonneg Λ₁)) (sq_nonneg _)
 
-end DifferentialGeometry.Integral.Connection
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Interpolation

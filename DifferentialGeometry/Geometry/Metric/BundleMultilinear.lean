@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.BundleHom
-import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
-import DifferentialGeometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Tensor.Multilinear.BundleCurry
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Dual
-import Mathlib.Topology.VectorBundle.FiniteDimensional
+module
+
+public import Mathlib.Topology.VectorBundle.FiniteDimensional
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Metric.BundleHom
+public import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleCurry
+
+@[expose] public section
 
 noncomputable section
 
@@ -129,7 +132,6 @@ theorem multilinearRiemannianMetric_inner_tensorOfInnerSL (k : ℕ) (x : B)
 
 end Bundle
 
-
 namespace Bundle
 
 variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
@@ -141,24 +143,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {n : ℕ∞ω} [ContMDiffVectorBundle n F V IB]
   [IsContMDiffRiemannianBundle IB n F V]
-
-local instance multilinearDualModelNormedAddCommGroup (k : ℕ) :
-    NormedAddCommGroup (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance multilinearDualModelNormedSpace (k : ℕ) :
-    NormedSpace ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance multilinearBilinearModelNormedAddCommGroup (k : ℕ) :
-    NormedAddCommGroup (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ]
-      ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance multilinearBilinearModelNormedSpace (k : ℕ) :
-    NormedSpace ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ]
-      ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 theorem contMDiff_multilinearRiemannianMetric_inner (k : ℕ) :
     ContMDiff IB

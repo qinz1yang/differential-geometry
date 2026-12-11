@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Lean.Elab.Tactic.Omega
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.ZPow
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.VanishingHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,39 +23,10 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-/-- The differential of a height composed with inverse multiplication by the
-branched projection differential. At a positive branch order this is zero at
-zero, using the field inverse of zero. -/
 def complexPowerNormalizedGradient (m : ℕ) (H : ℂ → ℝ) (w : ℂ) : ℂ →L[ℝ] ℝ :=
   (fderiv ℝ H w).comp (ContinuousLinearMap.mul ℝ ℂ ((w ^ m)⁻¹))
 
-private theorem norm_fderiv_order_of_hessian_order
-    {h : ℂ → ℝ} {a : ℂ} {m : ℕ} {C : ℝ}
-    (hh : ContDiffAt ℝ 2 h a) (ha : fderiv ℝ h a = 0) (hC : 0 ≤ C)
-    (hbound : ∀ᶠ z in 𝓝 a,
-      ‖fderiv ℝ (fderiv ℝ h) z‖ ≤ C * ‖z - a‖ ^ m) :
-    ∀ᶠ z in 𝓝 a, ‖fderiv ℝ h z‖ ≤ C * ‖z - a‖ ^ (m + 1) := by
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp
-    ((hh.eventually (by norm_num)).and hbound)
-  filter_upwards [ball_mem_nhds a hr] with z hz
-  have hzlt : ‖z - a‖ < r := by simpa only [mem_ball, dist_eq_norm] using hz
-  have hsub : closedBall a ‖z - a‖ ⊆ ball a r := closedBall_subset_ball hzlt
-  have hd (y : ℂ) (hy : y ∈ closedBall a ‖z - a‖) :
-      DifferentiableAt ℝ (fderiv ℝ h) y :=
-    ((hball (hsub hy)).1.fderiv_right (m := 1) (by norm_num)).differentiableAt_one
-  have hnorm (y : ℂ) (hy : y ∈ closedBall a ‖z - a‖) :
-      ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ C * ‖z - a‖ ^ m := by
-    have hrad : ‖y - a‖ ≤ ‖z - a‖ := by
-      simpa only [mem_closedBall, dist_eq_norm] using hy
-    exact (hball (hsub hy)).2.trans
-      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hrad _) hC)
-  have hmean := Convex.norm_image_sub_le_of_norm_fderiv_le hd hnorm
-    (convex_closedBall a ‖z - a‖)
-    (mem_closedBall_self (norm_nonneg (z - a)))
-    (show z ∈ closedBall a ‖z - a‖ by simp only [mem_closedBall, dist_eq_norm, le_refl])
-  simpa only [ha, sub_zero, pow_succ, mul_assoc] using hmean
-
-private theorem inverse_power_fderiv
+theorem hasFDerivAt_inv_pow
     (m : ℕ) {w : ℂ} (hw : w ≠ 0) :
     HasFDerivAt (fun z : ℂ => (z ^ m)⁻¹)
       ((ContinuousLinearMap.toSpanSingleton ℂ
@@ -68,7 +43,7 @@ private theorem normalized_gradient_pointwise_derivative_bound
     DifferentiableAt ℝ (complexPowerNormalizedGradient m H) w ∧
       ‖fderiv ℝ (complexPowerNormalizedGradient m H) w‖ ≤ C * ((m : ℝ) + 1) := by
   let M : ℂ → ℂ →L[ℝ] ℂ := fun z => ContinuousLinearMap.mul ℝ ℂ ((z ^ m)⁻¹)
-  have hi := inverse_power_fderiv m hw
+  have hi := hasFDerivAt_inv_pow m hw
   have hdH : DifferentiableAt ℝ (fderiv ℝ H) w :=
     (hH.fderiv_right (m := 1) (by norm_num)).differentiableAt_one
   have hdM : DifferentiableAt ℝ M w :=
@@ -135,8 +110,8 @@ private theorem lipschitzOnWith_of_radial_and_punctured_derivative_bounds
     have hxs : x ∈ s := ⟨hx, mem_ball_self hnormx⟩
     have hys : y ∈ s := ⟨hy, by simpa only [mem_ball, dist_eq_norm, norm_sub_rev] using hnear⟩
     have hmean := Convex.norm_image_sub_le_of_norm_fderiv_le
-      (fun z hz => hd z hz.1 (hzero z hz))
-      (fun z hz => hder z hz.1 (hzero z hz))
+      (fun z hz => by exact hd z hz.1 (hzero z hz))
+      (fun z hz => by exact hder z hz.1 (hzero z hz))
       ((convex_ball (0 : ℂ) r).inter (convex_ball x ‖x‖)) hys hxs
     exact hmean.trans (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _))
   · have hfar : ‖x‖ ≤ ‖x - y‖ := le_of_not_gt hnear
@@ -154,9 +129,6 @@ private theorem lipschitzOnWith_of_radial_and_punctured_derivative_bounds
         have hyK := mul_le_mul_of_nonneg_left htri hK
         nlinarith
 
-/-- A vanishing Hessian controls the actual normalized slope and its punctured
-derivative. The resulting slope is Lipschitz through the branch center; no
-center derivative for the normalized slope is asserted. -/
 theorem exists_normalized_gradient_bounds_of_hessian_order
     {H : ℂ → ℝ} {m : ℕ} (hm : 1 ≤ m)
     (hH : ContDiffAt ℝ 2 H 0) (hD0 : fderiv ℝ H 0 = 0)

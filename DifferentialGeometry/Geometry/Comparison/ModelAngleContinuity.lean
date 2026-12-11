@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+
+public section
 
 set_option autoImplicit false
 
-open Filter Set Real
+open Filter Real
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem tendsto_comparisonAngleNegCurvature_of_pos {I : Type*} {l : Filter I}
     {a b c : I → ℝ} {κ a₀ b₀ c₀ : ℝ} (hκ : 0 < κ)
@@ -25,4 +29,4 @@ theorem tendsto_comparisonAngleNegCurvature_of_pos {I : Type*} {l : Filter I}
   simpa only [comparisonAngleNegCurvature, hκ.ne', ite_false, Function.comp_def, Pi.div_apply] using
     (continuous_arccos.tendsto _).comp hquot
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

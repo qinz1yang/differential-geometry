@@ -1,14 +1,14 @@
-import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
-import DifferentialGeometry.Geometry.Metric.UniformTensorConvergence
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.MetricContinuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 
+@[expose] public section
 
 noncomputable section
 
 open Set Filter Function ContinuousMap Manifold DifferentialGeometry
-  DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Topology
+  DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Topology ContDiff Manifold ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -16,8 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
-
-
 
 def metricTransferLipschitzLoop (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : lipschitzContractibleLoop h := by
@@ -32,9 +30,9 @@ omit [Nonempty M] [PreconnectedSpace M] in
 theorem metricTransferLipschitzLoop_val (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) : (metricTransferLipschitzLoop g h γ).val = γ.val := by
   apply Subtype.ext
+  apply ContinuousMap.ext
+  intro θ
   rfl
-
-
 
 theorem continuous_leastSpanningArea_metric_family {T : Type*} [TopologicalSpace T]
     (G : T → SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -65,14 +63,12 @@ theorem continuous_leastSpanningArea_metric_family {T : Type*} [TopologicalSpace
   rw [Real.dist_eq]
   exact herr.trans_lt hδA
 
-
-
 theorem continuous_leastSpanningArea_of_metricFamilySmoothOn
-    {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (hG : MetricFamilySmoothOn (I := 𝓘(ℝ, E)) (M := M) D G)
+    {D : Analysis.TimeInterval.RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := 𝓘(ℝ, E)) (M := M) D G)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g) :
     Continuous (fun t : D.carrier => leastSpanningArea (G t) (metricTransferLipschitzLoop g (G t) γ)) := by
   apply continuous_leastSpanningArea_metric_family (fun t : D.carrier => G t) ?_ g γ
-  exact metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG (fun _ hx => hx)
+  exact DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn G hG (fun _ hx => hx)
 
 end DifferentialGeometry.Geometry

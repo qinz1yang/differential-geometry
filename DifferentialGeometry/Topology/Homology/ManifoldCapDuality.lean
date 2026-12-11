@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Manifold
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CompactCap
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldHomologyGenerator
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldHomologyGenerator
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CompactCap
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Manifold
+
+public section
 
 noncomputable section
 
@@ -80,7 +84,6 @@ theorem exists_integralSingularHomology_cap_bijective_of_simplyConnected
       (E := E) (M := M)
   exact ⟨(eqToHom (congrArg (fun j => integralSingularHomology j M) hkm.symm)) a,
     ha k m hkm⟩
-
 
 end DifferentialGeometry.Topology
 

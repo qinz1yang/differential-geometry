@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Boundary.UniformFlow
-import DifferentialGeometry.Geometry.Boundary.InwardVector
-import DifferentialGeometry.Geometry.Boundary.Gradient
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Manifold.IntegralCurveHeight
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Gradient
+public import DifferentialGeometry.Geometry.Boundary.InwardVector
+public import DifferentialGeometry.Geometry.Boundary.UniformFlow
+public import DifferentialGeometry.Topology.Manifold.IntegralCurveHeight
+
+public section
 
 noncomputable section
 open Set Filter Function Topology Manifold
@@ -11,13 +14,12 @@ open scoped ContDiff
 namespace DifferentialGeometry.Geometry.Boundary
 
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Gradient DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Boundary.Manifold
+open DifferentialGeometry.Geometry.Operator.Gradient DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  [T2Space M] {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I]
+  [T2Space M] {I : ModelWithCorners ℝ E H} [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I]
   [IsManifold I ∞ M]
 
 theorem exists_normalizedGradient_lower_uniformFlow (g : SmoothRiemannianMetric I M)
@@ -34,7 +36,7 @@ theorem exists_normalizedGradient_lower_uniformFlow (g : SmoothRiemannianMetric 
   have hv := contMDiff_normalizedGradient g u hu hreg
   have hinward : ∀ (x : BoundaryManifold I M), x.1 ∈ K →
       ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-        normalizedGradient g u x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x := by
+        normalizedGradient g u x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x := by
     intro x hx
     apply (exists_pos_inward_decomposition_iff g x _).2
     exact normalizedGradient_inner_outwardNormal_neg_of_isLocalMin g (hmin x.1 hx)
@@ -61,7 +63,7 @@ theorem exists_normalizedGradient_upper_uniformFlow (g : SmoothRiemannianMetric 
   have hv := (contMDiff_normalizedGradient g u hu hreg).neg_section
   have hinward : ∀ (x : BoundaryManifold I M), x.1 ∈ K →
       ∃ (w : TangentSpace hI.boundaryI x) (c : ℝ), 0 < c ∧
-        (-normalizedGradient g u) x.1 = boundaryInclusionMfderiv x w + c • inwardCoord x := by
+        (-normalizedGradient g u) x.1 = DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusionMfderiv x w + c • DifferentialGeometry.Geometry.Boundary.Normal.inwardCoord x := by
     intro x hx
     apply (exists_pos_inward_decomposition_iff g x _).2
     rw [Pi.neg_apply, map_neg, neg_apply]

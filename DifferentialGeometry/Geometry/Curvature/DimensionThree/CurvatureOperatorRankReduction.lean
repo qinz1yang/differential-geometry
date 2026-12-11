@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
-import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
+
+public section
 
 set_option autoImplicit false
 
@@ -14,9 +14,9 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 
-private theorem diagonal_fin_three_rank_one_cases (d : Fin 3 → Real)
+theorem diagonal_fin_three_rank_one_cases (d : Fin 3 → Real)
     (h : (Matrix.diagonal d).rank = 1) :
     (d 0 ≠ 0 ∧ d 1 = 0 ∧ d 2 = 0) ∨
       (d 0 = 0 ∧ d 1 ≠ 0 ∧ d 2 = 0) ∨
@@ -73,19 +73,19 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_
     ricciEigen3_ordered (I := I) (M := M) g
       (metricRicciAt (I := I) (M := M) g x) hdim (by
         intro U V
-        let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
+        let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis
           (I := I) x
-        let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-            DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+        let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+            DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
           fun i j =>
-            DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+            DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
               (I := I) g x i j (extChartAt I x x)
         have hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
           simpa [basis, gInv] using
-            (DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+            (DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
               (I := I) g x)
         have hcomp :
-            ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
               metricRicciAt (I := I) (M := M) g x
                   (fun q : Fin 2 => if q = 0 then basis i else basis j) =
                 metricRicciAt (I := I) (M := M) g x
@@ -97,7 +97,7 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_
               (vec2 (I := I) (basis j) (basis i))
           exact metricRicciSymm (I := I) (M := M) g basis gInv hinv i j
         exact
-          DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
+          DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_symm_of_coordFrame
             (I := I) basis (metricRicciAt (I := I) (M := M) g x) hcomp U V)
   let lambda : Real := l1 + l2 - l3
   let mu : Real := l1 + l3 - l2
@@ -268,7 +268,7 @@ theorem two_mul_normSq0S_metricRicciAt_eq_metricScalarAt_sq_of_metricCurvatureOp
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (hrank : metricCurvatureOperatorRankAt (I := I) g x hdim = 1) :
-    2 * normSq0S (I := I) g x 2
+    2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
         (metricRicciAt (I := I) (M := M) g x) =
       metricScalarAt (I := I) (M := M) g x ^ 2 := by
   obtain ⟨basis, lambda, mu, nu, horth, hdiag⟩ :=

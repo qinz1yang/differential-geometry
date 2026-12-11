@@ -1,8 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,40 +36,43 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 theorem TerminalLimitMetric.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
+    (hpinch : RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     (x : G.terminalRegularOpen) :
     curvatureOperatorLowerBoundAt L.metric x (metricAlgebraicCurvatureTensorAt L.metric x)
       (Phi (metricScalarAt L.metric x)) := by
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hp := (RicciFlow.Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
+    G.flow (Ico a s) Phi (by exact hdim)).mp hpinch
+  have htime : ∀ᶠ t : ℝ in 𝓝[<] s, t ∈ Ioo a s := Ioo_mem_nhdsLT G.lt
+  have heventual : ∀ᶠ t in 𝓝[<] s,
+      -Phi (metricScalarAt (G.flow.metric t) x.val) ≤
+        leastCurvatureOperatorEigenvalueAt (G.flow.metric t) x.val
+          (metricAlgebraicCurvatureTensorAt (G.flow.metric t) x.val) :=
+    htime.mono fun t ht => hp t ⟨ht.1.le, ht.2⟩ x.val
+  have hlimit : -Phi (metricScalarAt L.metric x) ≤
+      leastCurvatureOperatorEigenvalueAt L.metric x
+        (metricAlgebraicCurvatureTensorAt L.metric x) :=
+    le_of_tendsto_of_tendsto
+      (((hPhi.tendsto (metricScalarAt L.metric x)).comp
+        (L.tendsto_metricScalarAt x)).neg)
+      (L.tendsto_leastCurvatureOperatorEigenvalueAt x) heventual
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt L.metric x (by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace])
-  apply (curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
-    basis horth).mpr
-  apply le_of_tendsto_of_tendsto
-    ((L.tendsto_leastCurvatureOperatorEigenvalueAt x).neg)
-    ((hPhi.tendsto _).comp (L.tendsto_metricScalarAt x))
-  have hp := (Perelman.phiAlmostNonnegative_iff_neg_le_leastCurvatureOperatorEigenvalueAt
-    G.flow (Ico a s) Phi (by simp [ThreeSpace])).mp hpinch
-  filter_upwards [Ioo_mem_nhdsLT G.lt] with t ht
-  have htP := hp t ⟨ht.1.le, ht.2⟩ x.val
-  change -Phi (metricScalarAt (G.flow.base.metric t) x.val) ≤
-    leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.val
-      (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.val) at htP
-  change -leastCurvatureOperatorEigenvalueAt (G.flow.base.metric t) x.val
-    (metricAlgebraicCurvatureTensorAt (G.flow.base.metric t) x.val) ≤
-      Phi (metricScalarAt (G.flow.base.metric t) x.val)
-  linarith
+    change Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3
+    exact hdim)
+  exact (curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le
+    basis horth).mpr (neg_le.mp hlimit)
 
 theorem TerminalLimitMetric.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
     (L : G.TerminalLimitMetric) {Phi : ℝ → ℝ} (hPhi : Continuous Phi)
-    (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
+    (hpinch : RicciFlow.Perelman.PhiAlmostNonnegative G.flow (Ico a s) Phi)
     {t : ℝ} (ht : t ∈ Icc a s) (x : G.terminalRegularOpen) :
     curvatureOperatorLowerBoundAt (L.extendedMetric t) x
       (metricAlgebraicCurvatureTensorAt (L.extendedMetric t) x)
@@ -56,4 +84,4 @@ theorem TerminalLimitMetric.extendedMetric_curvatureOperatorLowerBoundAt_of_phiA
   · rw [L.extendedMetric_terminal]
     exact L.curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative hPhi hpinch x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
+
+@[expose] public section
 
 noncomputable section
 
@@ -58,10 +61,6 @@ theorem finite_components : Finite (ConnectedComponents M.Carrier) := by
   let := ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin n)) M.Carrier
   infer_instance
 
-theorem isEmpty_components_iff :
-    IsEmpty (ConnectedComponents M.Carrier) ↔ IsEmpty M.Carrier :=
-  ConnectedComponents.isEmpty_iff_isEmpty
-
 def componentOpen (C : ConnectedComponents M.Carrier) : Opens M.Carrier :=
   ⟨componentSet M C, isOpen_componentSet M C⟩
 
@@ -71,10 +70,6 @@ theorem componentOpen_coe (C : ConnectedComponents M.Carrier) :
 
 def componentInclusion (C : ConnectedComponents M.Carrier) : componentOpen M C → M.Carrier :=
   Subtype.val
-
-theorem componentInclusion_contMDiff (C : ConnectedComponents M.Carrier) :
-    ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (componentInclusion M C) :=
-  contMDiff_subtype_val
 
 theorem componentInclusion_mfderiv_bijective (C : ConnectedComponents M.Carrier)
     (x : componentOpen M C) :
@@ -141,13 +136,6 @@ def componentOrientation (C : ConnectedComponents M.Carrier) :
   dimension_eq := M.orientation.dimension_eq
   orientation := componentTangentOrientation M C
   locally_constant := componentTangentOrientation_locally_constant M C
-
-theorem componentInclusion_preservesOrientation (C : ConnectedComponents M.Carrier)
-    (x : componentOpen M C) :
-    Orientation.map (Fin n) (componentInclusionTangentEquiv M C x)
-      ((componentOrientation M C).orientation x) =
-        M.orientation.orientation (componentInclusion M C x) :=
-  (Orientation.map (Fin n) (componentInclusionTangentEquiv M C x)).apply_symm_apply _
 
 def component (C : ConnectedComponents M.Carrier) : ConnectedClosedOrientedManifold.{u} n where
   Carrier := componentOpen M C

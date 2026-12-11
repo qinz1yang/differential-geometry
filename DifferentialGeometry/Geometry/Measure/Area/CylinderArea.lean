@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
 
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +12,6 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-
 def cylinderLift {Q : Type*} (H : ℝ × loopCircle → Q) (z : ℂ) : Q :=
   H (z.re, (z.im : loopCircle))
 
@@ -18,12 +19,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
 
-
 def cylinderArea (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (H : ℝ × loopCircle → M) : ℝ :=
   riemannianArea g (cylinderLift H) unitSquare
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [CompactSpace M] in
 theorem cylinderLift_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {H : ℝ × loopCircle → M} {K : ℝ≥0}
@@ -37,7 +37,6 @@ theorem cylinderLift_riemannian_lipschitz
   have hH' : LipschitzWith K H := hH
   exact ⟨_, hH'.comp (Complex.reCLM.lipschitzWith.prodMk
     (loopCircle_projection_lipschitz.comp Complex.imCLM.lipschitzWith))⟩
-
 
 theorem geodesicAnnulusArea_eq_cylinderArea
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ₀ γ₁ : loopCircle → M) :

@@ -1,26 +1,27 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+module
 
-/-!
-# The separation lemma (S-SEP; replaces CG 1.4 / 1.7 tangent cones for LFR45.1)
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RayExhaustionConvex
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-`exists_unit_strict_outward_of_descent` (frozen interface): `φ` Lipschitz and convex along the
-geodesic arcs inside a totally convex `C`; every direction of a compact nonempty set `K` of
-`g_q`-unit vectors starts a short arc in `C` along which `φ` drops below `φ q`. Then one `g_q`-unit
-vector has negative `g_q`-pairing with every direction of `K`.
-
-Route (external review §3, disposition D5). If `0 ∈ conv K`, take a finite representation
-`Σ wᵢ uᵢ = 0`. Along each of the finitely many arcs, convexity gives `φ(exp_q(t uᵢ)) ≤ φ q - κ t`
-for `t ∈ [0, δ]`. Iterated short geodesic interpolations `J(x, y, μ)` (shared module
-`ShortInterpolation`) produce `P_t ∈ C` with `φ(P_t) ≤ φ q - κ t` and chart derivative
-`D(κ ∘ P)(0) = Σ wᵢ uᵢ = 0` (`D J_μ |(q, q) = (1 - μ) I ⊕ μ I`), so `d(P_t, q) = o(t)`, which
-contradicts the Lipschitz bound. Hence `0 ∉ conv K`, and the `g_q`-nearest point of `conv K`
-separates (`exists_neg_pairing_of_zero_notMem_convexHull`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -29,7 +30,9 @@ noncomputable section
 open Bundle Manifold Set Filter Metric
 open scoped Manifold ContDiff ENNReal Topology NNReal
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
+
+open DifferentialGeometry.Geometry.Comparison.Soul (rayExhaustion lipschitzWith_rayExhaustion)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -38,13 +41,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-/-- The chart reading at `q` of the radial geodesic `t ↦ exp_q (t u)` has derivative `u` at `0`. -/
 theorem hasDerivAt_extChartAt_expMap_smul
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -65,9 +67,6 @@ theorem hasDerivAt_extChartAt_expMap_smul
     (g.expMap_smul_eq_proj_geodesicFlow hr1 q u t (by rw [hD]; exact mem_univ _))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-/-- **S-SEP: the separation lemma.** Deviations from the frozen interface (recorded): the descent
-times are typed as REAL numbers (the frozen text elaborates `δ` and `t` as natural numbers, see
-`exists_unit_strict_outward_of_descent_nat`), and `q ∈ C` is dropped (it follows from the arcs). -/
 theorem exists_unit_strict_outward_of_descent
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -110,7 +109,6 @@ theorem exists_unit_strict_outward_of_descent
       ∀ t ∈ Ioc (0 : ℝ) δ, φ (g.expMap (⟨q, t • u i⟩ : TangentBundle I M)) < φ q :=
     fun i => (hK (u i) (huK i)).2
   choose δ hδ hδC hδφ using hK'
-  -- linear descent along each arc
   set κi : ι → ℝ := fun i =>
     (φ q - φ (g.expMap (⟨q, δ i • u i⟩ : TangentBundle I M))) / δ i with hκi
   have hκi_def : ∀ i, κi i =
@@ -127,14 +125,14 @@ theorem exists_unit_strict_outward_of_descent
       exact h
     have hcv := hφconv p (δ i) (hδ i).le harc
     have hδ0 := hδ i
-    have hab : (1 - t / δ i) + t / δ i = 1 := by ring
+    have hab : (1 - t / δ i) + t / δ i = 1 := sub_add_cancel _ _
     have ha : 0 ≤ 1 - t / δ i := by
       rw [sub_nonneg, div_le_one hδ0]; exact ht.2
     have hb : 0 ≤ t / δ i := div_nonneg ht.1 hδ0.le
     have h := hcv.2 (left_mem_Icc.2 hδ0.le) (right_mem_Icc.2 hδ0.le) ha hb hab
     have hpt : (1 - t / δ i) • (0 : ℝ) + (t / δ i) • δ i = t := by
       simp only [smul_eq_mul, mul_zero, zero_add]
-      field_simp
+      exact div_mul_cancel₀ t hδ0.ne'
     rw [hpt] at h
     simp only [smul_eq_mul] at h
     have hq0 : (g.geodesicFlow p 0).proj = q := by rw [g.geodesicFlow_zero hr1]
@@ -145,7 +143,7 @@ theorem exists_unit_strict_outward_of_descent
     have hrw : φ q - κi i * t = (1 - t / δ i) * φ q + t / δ i *
         φ (g.geodesicFlow p (δ i)).proj := by
       rw [hκi_def, e2]
-      field_simp
+      field_simp [hδ0.ne']
       ring
     rw [hrw]
     exact h
@@ -155,11 +153,9 @@ theorem exists_unit_strict_outward_of_descent
   set δ₀ : ℝ := Finset.univ.inf' Finset.univ_nonempty δ with hδ₀
   have hδ₀pos : 0 < δ₀ := (Finset.lt_inf'_iff _).2 fun i _ => hδ i
   have hδ₀le : ∀ i, δ₀ ≤ δ i := fun i => Finset.inf'_le _ (Finset.mem_univ i)
-  -- the chart at `q`
   set κ := extChartAt I q with hκ
   set a₀ : E := κ q with ha₀
   have hqs : q ∈ κ.source := mem_extChartAt_source q
-  -- the radial arcs
   set A : ι → ℝ → M := fun i t => g.expMap (⟨q, t • u i⟩ : TangentBundle I M) with hA
   have hA0 : ∀ i, A i 0 = q := fun i => by
     change g.expMap (⟨q, (0 : ℝ) • u i⟩ : TangentBundle I M) = q
@@ -181,15 +177,13 @@ theorem exists_unit_strict_outward_of_descent
     · exact hδC i t ⟨ht.1, ht.2.trans ((min_le_left _ _).trans (hδ₀le i))⟩
     · apply hεs
       rw [mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg ht.1]
-      linarith [ht.2, min_le_right δ₀ (ε / 2)]
+      linarith only [ht.2, min_le_right δ₀ (ε / 2), hε]
     · have h := hdesc i t ⟨ht.1, ht.2.trans ((min_le_left _ _).trans (hδ₀le i))⟩
       have : κ₀ * t ≤ κi i * t := mul_le_mul_of_nonneg_right (hκ₀le i) ht.1
       change φ (g.expMap (⟨q, t • u i⟩ : TangentBundle I M)) ≤ φ q - κ₀ * t
-      linarith
-  -- the short geodesic interpolation at `q`
+      exact h.trans (sub_le_sub_left this _)
   obtain ⟨WJ, hWJo, hw₀J, hWJsub, LJ, -, hL0, -, -, hexpJ, hsrcJ, -, hJd⟩ :=
     Bundle.ContMDiffRiemannianMetric.exists_shortInterpolation_chart g hr1 q
-  -- the inductive construction
   have claim : ∀ s : Finset ι, 0 < ∑ i ∈ s, w i → ∃ P : ℝ → M, ∃ t₀ > 0,
       (∀ t ∈ Icc 0 t₀, P t ∈ C ∧ P t ∈ κ.source ∧ φ (P t) ≤ φ q - κ₀ * t) ∧ κ (P 0) = a₀ ∧
       HasDerivWithinAt (fun t => κ (P t)) ((∑ i ∈ s, w i)⁻¹ • ∑ i ∈ s, w i • u i) (Ici 0) 0 := by
@@ -207,8 +201,7 @@ theorem exists_unit_strict_outward_of_descent
         ⟨A j, t₂, ht₂, hgood₂, by rw [hA0 j], hAder j⟩
       have hWs0 : 0 ≤ ∑ i ∈ s, w i := Finset.sum_nonneg fun i _ => hw0 i
       rcases eq_or_lt_of_le hWs0 with hWs | hWs
-      · -- all weights of `s` vanish
-        have hzero : ∀ i ∈ s, w i = 0 := (Finset.sum_eq_zero_iff_of_nonneg
+      · have hzero : ∀ i ∈ s, w i = 0 := (Finset.sum_eq_zero_iff_of_nonneg
           fun i _ => hw0 i).1 hWs.symm
         have hV : ∑ i ∈ s, w i • u i = 0 :=
           Finset.sum_eq_zero fun i hi => by rw [hzero i hi, zero_smul]
@@ -218,13 +211,14 @@ theorem exists_unit_strict_outward_of_descent
       rcases eq_or_lt_of_le (hw0 j) with hwj | hwj
       · rw [← hwj, zero_add, zero_smul, zero_add]
         exact ih hWs
-      -- both parts carry weight: one interpolation step
       obtain ⟨P', t₁, ht₁, hgood₁, hP'0, hP'd⟩ := ih hWs
       set Ws := ∑ i ∈ s, w i with hWsdef
       set Vs := ∑ i ∈ s, w i • u i with hVsdef
       set μ : ℝ := w j / (w j + Ws) with hμ
       have hμ0 : 0 ≤ μ := div_nonneg (hw0 j) hpos.le
-      have hμ1 : μ ≤ 1 := by rw [hμ, div_le_one hpos]; linarith
+      have hμ1 : μ ≤ 1 := by
+        rw [hμ, div_le_one hpos]
+        exact le_add_of_nonneg_right hWs.le
       set z : ℝ → E × E := fun t => (κ (P' t), κ (A j t)) with hz
       have hz0 : z 0 = (a₀, a₀) := by
         change ((κ (P' 0), κ (A j 0)) : E × E) = (a₀, a₀)
@@ -239,7 +233,6 @@ theorem exists_unit_strict_outward_of_descent
       have hcomp := hJμd.comp_hasDerivWithinAt (0 : ℝ) hzd
       set P : ℝ → M := fun t => g.expMap (⟨κ.symm (z t).1,
         μ • mfderiv 𝓘(ℝ, E) I κ.symm (z t).1 (LJ (z t))⟩ : TangentBundle I M) with hPdef
-      -- `z t ∈ WJ` for small `t`
       have hzW : z ⁻¹' WJ ∈ 𝓝[Ici 0] (0 : ℝ) :=
         hzd.continuousWithinAt.preimage_mem_nhdsWithin (by rw [hz0]; exact hWJo.mem_nhds hw₀J)
       obtain ⟨t₃, ht₃, hzW'⟩ := mem_nhdsGE_iff_exists_Icc_subset.mp hzW
@@ -271,15 +264,16 @@ theorem exists_unit_strict_outward_of_descent
         refine ⟨by rw [hPt]; exact harc μ ⟨hμ0, hμ1⟩, hsrcJ (z t) hzt μ ⟨hμ0, hμ1⟩, ?_⟩
         have hcv := hφconv p 1 zero_le_one harc
         have h := hcv.2 (left_mem_Icc.2 zero_le_one) (right_mem_Icc.2 zero_le_one)
-          (sub_nonneg.2 hμ1) hμ0 (by ring)
-        have hpt : (1 - μ) • (0 : ℝ) + μ • (1 : ℝ) = μ := by simp
+          (sub_nonneg.2 hμ1) hμ0 (sub_add_cancel _ _)
+        have hpt : (1 - μ) • (0 : ℝ) + μ • (1 : ℝ) = μ := by
+          simp only [smul_eq_mul, mul_zero, mul_one, zero_add]
         rw [hpt] at h
         simp only [smul_eq_mul] at h
         rw [hp0, hp1] at h
         rw [hPt]
         have h1 := mul_le_mul_of_nonneg_left hP'φ (sub_nonneg.2 hμ1)
         have h2 := mul_le_mul_of_nonneg_left hAφ hμ0
-        linarith
+        linarith only [h, h1, h2]
       · change Jμ (z 0) = a₀
         rw [hz0]
         change κ (g.expMap (⟨κ.symm a₀,
@@ -296,23 +290,21 @@ theorem exists_unit_strict_outward_of_descent
           change (1 - μ) • (Ws⁻¹ • Vs) + μ • u j = (w j + Ws)⁻¹ • (w j • u j + Vs)
           have hc1 : (1 - μ) * Ws⁻¹ = (w j + Ws)⁻¹ := by
             rw [hμ]
-            field_simp
-            ring
+            rw [one_sub_div hpos.ne', add_sub_cancel_left, div_mul_eq_mul_div,
+              mul_inv_cancel₀ hWs.ne', one_div]
           have hc2 : μ = (w j + Ws)⁻¹ * w j := by
-            rw [hμ]
-            field_simp
+            exact div_eq_inv_mul _ _
           calc (1 - μ) • (Ws⁻¹ • Vs) + μ • u j =
               (w j + Ws)⁻¹ • Vs + (w j + Ws)⁻¹ • (w j • u j) := by
                 rw [smul_smul, hc1, hc2, mul_smul]
             _ = (w j + Ws)⁻¹ • (w j • u j + Vs) := by rw [smul_add, add_comm]
         rw [← hval]
         exact hcomp
-  -- the contradiction
   obtain ⟨P, t₀, ht₀, hgood, hP0, hPd⟩ := claim Finset.univ (by rw [hw1]; exact one_pos)
   rw [hw1, hsum, smul_zero] at hPd
-  obtain ⟨ρ, hρ, -, hlip⟩ := DifferentialGeometry.Geometry.Collapse.exists_ball_dist_chart_symm_le_finite
+  obtain ⟨ρ, hρ, -, hlip⟩ := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_ball_dist_chart_symm_le_finite
     g hnorm q (κ := 2) one_lt_two
-  set cN : ℝ := Real.sqrt ‖DifferentialGeometry.Geometry.Collapse.finiteMetricFormAt g q‖ with hcN
+  set cN : ℝ := Real.sqrt ‖DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricFormAt g q‖ with hcN
   have hcN0 : 0 ≤ cN := Real.sqrt_nonneg _
   set ε : ℝ := κ₀ / (4 * ((L : ℝ) + 1) * (2 * cN + 1)) with hε
   have hε0 : 0 < ε := by positivity
@@ -333,43 +325,41 @@ theorem exists_unit_strict_outward_of_descent
   have hdist : dist (P t) q ≤ 2 * cN * (ε * t) := by
     have h := hlip _ h2 _ (mem_ball_self hρ)
     rw [κ.left_inv hPs, κ.left_inv hqs] at h
-    have hN := DifferentialGeometry.Geometry.Collapse.finiteMetricSeminormAt_le_mul_norm g q
+    have hN := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricSeminormAt_le_mul_norm g q
       (κ (P t) - a₀)
-    calc dist (P t) q ≤ 2 * DifferentialGeometry.Geometry.Collapse.finiteMetricSeminormAt g q
+    calc dist (P t) q ≤ 2 * DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.finiteMetricSeminormAt g q
           (κ (P t) - a₀) := h
-      _ ≤ 2 * (cN * ‖κ (P t) - a₀‖) := by gcongr
+      _ ≤ 2 * (cN * ‖κ (P t) - a₀‖) := mul_le_mul_of_nonneg_left hN zero_le_two
       _ ≤ 2 * cN * (ε * t) := by
           rw [← mul_assoc]; exact mul_le_mul_of_nonneg_left h1 (by positivity)
   have hφlow : φ q - L * dist (P t) q ≤ φ (P t) := by
     have := hφ.dist_le_mul (P t) q
     rw [Real.dist_eq] at this
-    linarith [neg_abs_le (φ (P t) - φ q)]
+    linarith only [this, neg_abs_le (φ (P t) - φ q)]
   have hkey : κ₀ * t ≤ L * (2 * cN * (ε * t)) := by
     have := mul_le_mul_of_nonneg_left hdist (NNReal.coe_nonneg L)
-    linarith
+    linarith only [hPφ, hφlow, this]
   have hε' : (L : ℝ) * (2 * cN * ε) < κ₀ := by
     rw [hε]
     have hL0 : (0 : ℝ) ≤ L := NNReal.coe_nonneg L
     have hden : 0 < 4 * ((L : ℝ) + 1) * (2 * cN + 1) := by positivity
     rw [show (L : ℝ) * (2 * cN * (κ₀ / (4 * ((L : ℝ) + 1) * (2 * cN + 1)))) =
-      κ₀ * ((L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1))) by field_simp]
+      κ₀ * ((L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1))) by
+        simp only [div_eq_mul_inv]
+        ring]
     have hfrac : (L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1)) < 1 := by
       rw [div_lt_one hden]
-      nlinarith
+      nlinarith only [hL0, hcN0, mul_nonneg hL0 hcN0]
     calc κ₀ * ((L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1))) < κ₀ * 1 :=
           mul_lt_mul_of_pos_left hfrac hκ₀pos
       _ = κ₀ := mul_one κ₀
   have : κ₀ * t < κ₀ * t := by
     calc κ₀ * t ≤ L * (2 * cN * (ε * t)) := hkey
-      _ = (L * (2 * cN * ε)) * t := by ring
+      _ = (L * (2 * cN * ε)) * t := by simp only [mul_assoc]
       _ < κ₀ * t := mul_lt_mul_of_pos_right hε' htpos
   exact lt_irrefl _ this
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-/-- The frozen interface text of S-SEP elaborates with NATURAL descent times `δ, t : ℕ` (the
-numerals `0` in `δ > 0`, `Icc 0 δ` default to `ℕ`, and `t • u` is then `ℕ`-scalar multiplication).
-This literal form is also true: the arc `[0, 1]` lies in `C` by total convexity, and convexity of `φ`
-turns the drop at time `1` into a drop on `(0, 1]`; it is reduced to the real form. -/
 theorem exists_unit_strict_outward_of_descent_nat
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -426,21 +416,20 @@ theorem exists_unit_strict_outward_of_descent_nat
     have := mul_lt_mul_of_pos_left hdrop ht.1
     linarith
 
-/-- The frozen interface text of S-SEP, verbatim (it elaborates with natural `δ, t`). -/
-example
+theorem exists_unit_strict_outward_rayExhaustion
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
-    {C : Set M} (hconv : IsTotallyConvexFinite g C) {φ : M → ℝ} {L : ℝ≥0}
-    (hφ : LipschitzWith L φ)
-    (hφconv : ∀ (p : TangentBundle I M) (ℓ : ℝ), 0 ≤ ℓ →
-      (∀ t ∈ Icc 0 ℓ, (g.geodesicFlow p t).proj ∈ C) →
-        ConvexOn ℝ (Icc 0 ℓ) (fun t => φ (g.geodesicFlow p t).proj))
-    {q : M} (_hq : q ∈ C) {K : Set E} (hKc : IsCompact K) (hKne : K.Nonempty)
-    (hK : ∀ u ∈ K, g.inner q u u = 1 ∧ ∃ δ > 0,
-      (∀ t ∈ Icc 0 δ, g.expMap (⟨q, t • u⟩ : TangentBundle I M) ∈ C) ∧
-      ∀ t ∈ Ioc 0 δ, φ (g.expMap (⟨q, t • u⟩ : TangentBundle I M)) < φ q) :
-    ∃ v : E, g.inner q v v = 1 ∧ ∀ u ∈ K, g.inner q v u < 0 :=
-  exists_unit_strict_outward_of_descent_nat g hr hnorm hconv hφ hφconv hKc hKne hK
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (o q : M) {K : Set E} (hKc : IsCompact K) (hKne : K.Nonempty)
+    (hK : ∀ u ∈ K, g.inner q u u = 1 ∧ ∃ δ > (0 : ℝ), ∀ t ∈ Ioc (0 : ℝ) δ,
+      rayExhaustion o (g.expMap (⟨q, t • u⟩ : TangentBundle I M)) < rayExhaustion o q) :
+    ∃ v : E, g.inner q v v = 1 ∧ ∀ u ∈ K, g.inner q v u < 0 := by
+  refine exists_unit_strict_outward_of_descent g hr hnorm (isTotallyConvexFinite_univ g)
+    (lipschitzWith_rayExhaustion o)
+    (fun p ℓ _ _ => (convexOn_rayExhaustion_geodesicFlow g hr hnorm hsec o p).subset
+      (subset_univ _) (convex_Icc 0 ℓ)) hKc hKne fun u hu => ⟨(hK u hu).1, ?_⟩
+  obtain ⟨δ, hδ, hdrop⟩ := (hK u hu).2
+  exact ⟨δ, hδ, fun _ _ => mem_univ _, hdrop⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

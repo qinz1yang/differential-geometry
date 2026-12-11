@@ -2,12 +2,16 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.NormNum
+module
 
-noncomputable section
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Tactic.NormNum
+
+public section
+
+section
 
 open Set Filter Matrix
 open scoped Topology

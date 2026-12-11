@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Prism.Prism
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.EMetricSpace.Paracompact
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Engulfing.Prism.Prism
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -78,7 +82,7 @@ theorem strictMono_homeomorph_fiber {X : Type*} [TopologicalSpace X]
 
 theorem exists_semicontinuous_prism_engulfing {X : Type*} [MetricSpace X]
     {l f g : X → ℝ} (hl : LowerSemicontinuous l) (hf : UpperSemicontinuous f)
-    (hg : Continuous g) (hlf : ∀ x, l x ≤ f x) (_hfg : ∀ x, f x ≤ g x)
+    (hg : Continuous g) (hlf : ∀ x, l x ≤ f x)
     {U W : Set (X × ℝ)} (hU : IsOpen U) (hW : IsOpen W)
     (hbase : ∀ x t, t ∈ Icc (l x) (f x) → (x, t) ∈ U)
     (hprism : ∀ x t, t ∈ Ioc (f x) (g x) → (x, t) ∈ W) :
@@ -88,7 +92,7 @@ theorem exists_semicontinuous_prism_engulfing {X : Type*} [MetricSpace X]
       (∀ x, f x = g x → ∀ t, H (x, t) = (x, t)) ∧
       ∀ x t, t ∈ Icc (l x) (g x) → (x, t) ∈ H '' U := by
   obtain ⟨h, hh, hfh, hhU⟩ := exists_semicontinuous_prism_majorant hl hf hlf hU hbase
-  obtain ⟨α, hα, hfαh⟩ := exists_continuous_between_strict hf hh.lowerSemicontinuous hfh
+  obtain ⟨α, hα, hfαh⟩ := Semicontinuity.SemicontinuousInsertion.exists_continuous_between_strict hf hh.lowerSemicontinuous hfh
   let F : Set X := {x | α x ≤ g x}
   have hF : IsClosed F := isClosed_le hα hg
   have hfrontier (x : F) (hx : x.1 ∈ frontier F) : α x.1 = g x.1 := by
@@ -157,7 +161,7 @@ theorem exists_semicontinuous_prism_engulfing {X : Type*} [MetricSpace X]
 theorem exists_closed_semicontinuous_prism_engulfing {X : Type*} [MetricSpace X]
     {F : Set X} (hF : IsClosed F) {l f g : F → ℝ}
     (hl : LowerSemicontinuous l) (hf : UpperSemicontinuous f) (hg : Continuous g)
-    (hlf : ∀ x, l x ≤ f x) (hfg : ∀ x, f x ≤ g x)
+    (hlf : ∀ x, l x ≤ f x)
     (hboundary : ∀ x : F, x.1 ∈ frontier F → f x = g x)
     {U W : Set (X × ℝ)} (hU : IsOpen U) (hW : IsOpen W)
     (hbase : ∀ (x : F) t, t ∈ Icc (l x) (f x) → (x.1, t) ∈ U)
@@ -172,7 +176,7 @@ theorem exists_closed_semicontinuous_prism_engulfing {X : Type*} [MetricSpace X]
   have hrange : range j = F ×ˢ (univ : Set ℝ) := by
     simp only [j, range_prodMap, Subtype.range_coe, range_id]
   obtain ⟨G, hGfst, hGfix, hGlower, hGdeg, hGprism⟩ :=
-    exists_semicontinuous_prism_engulfing hl hf hg hlf hfg
+    exists_semicontinuous_prism_engulfing hl hf hg hlf
       (hU.preimage hj.continuous) (hW.preimage hj.continuous) hbase hprism
   obtain ⟨H, hHj, hHout⟩ := exists_homeomorph_extension_of_isClosedEmbedding hj G (by
     intro p hp

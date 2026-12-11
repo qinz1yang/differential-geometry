@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.OnDomain
-import DifferentialGeometry.Geometry.Metric.HalfSpaceExtension
-import DifferentialGeometry.Geometry.Metric.LocalJoinJets
+module
+
+public import DifferentialGeometry.Geometry.Metric.HalfSpaceExtension
+public import DifferentialGeometry.Geometry.Metric.LocalJoinJets
+public import DifferentialGeometry.Geometry.Metric.OnDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Metric.SmoothRiemannianMetricOn
 variable {E H S : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -12,7 +16,7 @@ variable {E H S : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace S] [ChartedSpace H S] [IsManifold I ∞ S] [T2Space S]
   {A : ℝ}
 
-private structure LocalExtension
+structure LocalExtension
     (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
     (q : S × ℝ) where
   domain : TopologicalSpace.Opens (S × ℝ)
@@ -21,7 +25,7 @@ private structure LocalExtension
   agrees : ∀ y : domain, (y : S × ℝ).2 ∈ Ioc (-A) 0 →
     ∀ v w : TangentSpace (I.prod 𝓘(ℝ)) y, metric.inner y v w = h.inner (y : S × ℝ) v w
 
-private def localExtension
+def localExtension
     (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
     (q : S × ℝ) (hq : q ∈ univ ×ˢ Ioc (-A) 0) : LocalExtension h q := by
   have hex : Nonempty (LocalExtension h q) := by
@@ -35,7 +39,7 @@ def halfClosedCovDeriv
     (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
     (gRef : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (S × ℝ))
     (m : ℕ) (q : S × ℝ) (hq : q ∈ univ ×ˢ Ioc (-A) 0) :
-    Tensor0SBundle.Tensor0SSpace (m + 2) (I.prod 𝓘(ℝ)) q :=
+    TensorField.Tensor0SSpace (m + 2) (I.prod 𝓘(ℝ)) q :=
   let L := localExtension h q hq
   metricCovDeriv L.metric (gRef.restrictOpen L.domain) m ⟨q, L.mem⟩
 
@@ -95,8 +99,8 @@ theorem halfClosedCovDeriv_zero_apply
     (slots : Fin 2 → TangentSpace (I.prod 𝓘(ℝ)) q) :
     h.halfClosedCovDeriv gRef 0 q hq slots = h.inner q (slots 0) (slots 1) := by
   let L := localExtension h q hq
-  change Tensor0SBundle.metricTensorField L.metric ⟨q, L.mem⟩ slots = _
-  exact (Tensor0SBundle.metricTensorField_apply L.metric ⟨q, L.mem⟩ slots).trans
+  change Connection.MetricCompatibility.Tensor.metricTensorField L.metric ⟨q, L.mem⟩ slots = _
+  exact (Connection.MetricCompatibility.Tensor.metricTensorField_apply L.metric ⟨q, L.mem⟩ slots).trans
     (L.agrees ⟨q, L.mem⟩ hq.2 (slots 0) (slots 1))
 
 end DifferentialGeometry.Geometry.Metric.SmoothRiemannianMetricOn

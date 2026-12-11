@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.Normed.Module.WeakDual
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Normed.Module.WeakDual
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set
 open scoped InnerProductSpace RealInnerProductSpace Topology

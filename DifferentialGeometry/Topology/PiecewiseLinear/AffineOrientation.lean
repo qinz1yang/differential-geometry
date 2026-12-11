@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import Mathlib.Basic.Sign.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import Mathlib.Basic.Sign.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 open Set
 
@@ -189,7 +192,7 @@ open Classical in
 theorem exists_linearMap_separating_cofaces
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} {x a b : E}
-    (hx : x ∈ openSimplex s) (ha : a ∉ s) (hb : b ∉ s) (hab : a ≠ b)
+    (hx : x ∈ Analysis.Convex.openSimplex s) (ha : a ∉ s) (hb : b ∉ s) (hab : a ≠ b)
     (haK : insert a s ∈ K.faces) (hbK : insert b s ∈ K.faces) :
     ∃ ℓ : E →ₗ[ℝ] ℝ, vectorSpan ℝ (s : Set E) ≤ LinearMap.ker ℓ ∧
       ℓ (a - x) = 1 ∧ ℓ (b - x) < 0 := by

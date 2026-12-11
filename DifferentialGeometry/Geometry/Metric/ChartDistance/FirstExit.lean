@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Topology.FirstExit
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+
+public section
 
 section
 
@@ -21,8 +25,8 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem edist_comp_le_riemannianCurveELength_of_bound_on_path
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {f : M → F} {C : ℝ≥0} {U : Set M}
@@ -36,8 +40,8 @@ theorem edist_comp_le_riemannianCurveELength_of_bound_on_path
     edist (f (γ a)) (f (γ b)) ≤ (C : ℝ≥0∞) * riemannianCurveELength g γ a b := by
   have hη : ContDiffOn ℝ 1 (f ∘ γ) (Icc a b) :=
     contMDiffOn_iff_contDiffOn.mp (hf.comp hγ hγU)
-  have hh := enorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hη hab
-  rw [← edist_eq_enorm_sub, edist_comm] at hh
+  have hh := eNorm_sub_le_lintegral_deriv_of_contDiffOn_Icc hη hab
+  rw [← eDist_eq_eNorm_sub, edist_comm] at hh
   apply hh.trans
   unfold riemannianCurveELength riemannianCurveSpeed
   rw [← restrict_Ioo_eq_restrict_Icc, ← lintegral_const_mul' _ _ ENNReal.coe_ne_top]
@@ -84,8 +88,8 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mapsTo_chart_ball_of_riemannianCurveELength_lt
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (ψ : OpenPartialHomeomorph F M)
     {R : ℝ} (hR : 0 < R) (hsource : closedBall (0 : F) R ⊆ ψ.source)
@@ -172,8 +176,8 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mem_chart_ball_of_riemannianEDistOf_lt
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (ψ : OpenPartialHomeomorph F M)
     {R : ℝ} (hR : 0 < R) (hsource : closedBall (0 : F) R ⊆ ψ.source)
@@ -195,8 +199,8 @@ theorem mem_chart_ball_of_riemannianEDistOf_lt
     g ψ hR hsource hψinv hbound hγ hγ0 hshort
   simpa only [hγ1] using hmaps (right_mem_Icc.mpr zero_le_one)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
 theorem edist_chart_symm_center_le_riemannianEDistOf
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (ψ : OpenPartialHomeomorph F M)

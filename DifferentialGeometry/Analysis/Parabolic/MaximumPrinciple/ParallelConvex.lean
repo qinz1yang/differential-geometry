@@ -1,10 +1,102 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.HessianSupport
-import DifferentialGeometry.Geometry.Metric.BundleLipschitz
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Bundle.Fiberwise
-import DifferentialGeometry.Analysis.ODE.InvariantSetLocal
-import DifferentialGeometry.Analysis.ODE.MaximalSolution
-import DifferentialGeometry.Analysis.Calculus.Extrema
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Analysis.Calculus.Extrema
+public import DifferentialGeometry.Analysis.Convex.NormalCone
+public import DifferentialGeometry.Analysis.ODE.Flow.Defs
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
+public import DifferentialGeometry.Analysis.ODE.MaximalSolution
+public import DifferentialGeometry.Geometry.Bundle.Fiberwise
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.HessianSupport
+public import DifferentialGeometry.Geometry.Metric.BundleContinuity
+public import DifferentialGeometry.Geometry.Metric.BundleLipschitz
+
+public section
+
+section
+
+open Set Filter
+open scoped Topology
+open scoped RealInnerProductSpace
+
+namespace DifferentialGeometry.Analysis.ODE
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem IsForwardInvariantForODE.vectorFieldTangentTo_of_contDiffAt
+    [CompleteSpace E] {f : ℝ → E → E} {C : Set E}
+    (hC : IsForwardInvariantForODE f C)
+    (hf : ∀ t x, x ∈ C → ContDiffAt ℝ 1 (Function.uncurry f) (t, x)) :
+    VectorFieldTangentTo f C := by
+  apply hC.vectorFieldTangentTo_of_exists_isIntegralCurveAt
+  intro t x hx
+  exact Flow.exists_isIntegralCurveAt_of_contDiffAt (hf t x hx)
+
+theorem IsForwardInvariantForODE.vectorFieldTangentTo_of_contDiff
+    [CompleteSpace E] {f : ℝ → E → E} {C : Set E}
+    (hC : IsForwardInvariantForODE f C)
+    (hf : ContDiff ℝ 1 (Function.uncurry f)) :
+    VectorFieldTangentTo f C :=
+  hC.vectorFieldTangentTo_of_contDiffAt (fun _ _ _ => hf.contDiffAt)
+
+theorem IsForwardInvariantForODEOn.mem_posTangentConeAt_of_contDiffAt
+    [CompleteSpace E] {f : ℝ → E → E} {C : Set E} {J : Set ℝ} {t : ℝ} {x : E}
+    (hC : IsForwardInvariantForODEOn f C J) (hJ : J ∈ 𝓝 t) (hx : x ∈ C)
+    (hf : ContDiffAt ℝ 1 (Function.uncurry f) (t, x)) :
+    f t x ∈ posTangentConeAt C x := by
+  obtain ⟨γ, hγ, hγt⟩ := Flow.exists_isIntegralCurveAt_of_contDiffAt hf
+  obtain ⟨ε, hε, hγball⟩ := isIntegralCurveAt_iff_exists_pos.mp hγ
+  obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp hJ
+  let r := min ε δ / 2
+  have hr : 0 < r := half_pos (lt_min hε hδ)
+  have hsub : Icc t (t + r) ⊆ Metric.ball t ε ∩ Metric.ball t δ := by
+    intro s hs
+    have hs' : dist s t ≤ r := by
+      rw [Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr hs.1)]
+      linarith [hs.2]
+    constructor <;> apply hs'.trans_lt
+    · exact (half_lt_self (lt_min hε hδ)).trans_le (min_le_left _ _)
+    · exact (half_lt_self (lt_min hε hδ)).trans_le (min_le_right _ _)
+  have hγIcc := hγball.mono (fun _ hs => (hsub hs).1)
+  have hmap := hC t (t + r) (by linarith) (fun _ hs => hδsub (hsub hs).2) γ hγIcc
+    (hγt.symm ▸ hx)
+  simpa only [hγt] using
+    IsIntegralCurveOn.mem_posTangentConeAt_of_mapsTo_Icc hγIcc (by linarith) hmap
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.IsIntegralCurveOn.inner_nonpos_of_mapsTo_Icc
+    {f : ℝ → V → V} {γ : ℝ → V} {a b : ℝ} {C : Set V} {ν : V}
+    (hγ : IsIntegralCurveOn γ f (Icc a b)) (hab : a < b)
+    (hC : MapsTo γ (Icc a b) C)
+    (hnormal : ν ∈ DifferentialGeometry.Analysis.Convex.normalCone C (γ a)) :
+    inner ℝ ν (f a (γ a)) ≤ 0 := by
+  have hmax : IsMaxOn (fun y : V => inner ℝ ν y) C (γ a) := by
+    intro y hy
+    have h := hnormal.2 y hy
+    rwa [inner_sub_right, sub_nonpos] at h
+  have hderiv : HasFDerivAt (fun y : V => inner ℝ ν y) (innerSL ℝ ν) (γ a) :=
+    (innerSL ℝ ν).hasFDerivAt
+  exact hmax.isLocalMaxOn.hasFDerivWithinAt_nonpos hderiv.hasFDerivWithinAt
+    (IsIntegralCurveOn.mem_posTangentConeAt_of_mapsTo_Icc hγ hab hC)
+
+theorem IsForwardInvariantForODEOn.inner_nonpos_of_contDiffAt
+    [CompleteSpace V] {f : ℝ → V → V} {C : Set V} {J : Set ℝ} {t : ℝ} {x ν : V}
+    (hC : IsForwardInvariantForODEOn f C J) (hJ : J ∈ 𝓝 t)
+    (hf : ContDiffAt ℝ 1 (Function.uncurry f) (t, x))
+    (hν : ν ∈ DifferentialGeometry.Analysis.Convex.normalCone C x) :
+    inner ℝ ν (f t x) ≤ 0 := by
+  have hmax : IsMaxOn (fun y : V => inner ℝ ν y) C x := by
+    intro y hy
+    have h := hν.2 y hy
+    rwa [inner_sub_right, sub_nonpos] at h
+  exact hmax.isLocalMaxOn.hasFDerivWithinAt_nonpos
+    (innerSL ℝ ν).hasFDerivAt.hasFDerivWithinAt
+    (hC.mem_posTangentConeAt_of_contDiffAt hJ hν.1 hf)
+
+end DifferentialGeometry.Analysis.ODE
+
+end
 
 noncomputable section
 
@@ -61,7 +153,7 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => by
     let L := VectorBundle.continuousLinearEquivAt ℝ F V x
     exact FiniteDimensional.of_injective L.toLinearMap L.injective
-  let _ : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let _ : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   let _ : IsContinuousRiemannianBundle F V :=
     IsContMDiffRiemannianBundle.isContinuousRiemannianBundle (I := I) (n := 1)
   let Q := Icc a τ ×ˢ (univ : Set M)
@@ -150,11 +242,11 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
     have hp' := norm_le_norm_sub_add p (u q₀.1 q₀.2)
     rw [norm_sub_rev p] at hp'
     dsimp only [R]
-    linarith
+    linarith only [hdist, hu₀, hua, htri, hp']
   have hubound : ‖u q₀.1 q₀.2‖ ≤ R := by
     have h := hbound q₀.1 hq₀.1 q₀.2
     dsimp only [R]
-    linarith [le_max_right A 0]
+    linarith only [h, le_max_right A 0]
   have hreactdist := (hL q₀.1 hq₀.1 q₀.2 (mem_univ _)).norm_sub_le
     (by simpa only [Metric.mem_closedBall, dist_zero_right] using hubound)
     (by simpa only [Metric.mem_closedBall, dist_zero_right] using hpbound)
@@ -166,12 +258,12 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
     rw [hmin] at hreactdist
     change inner ℝ ν (reaction q₀.1 q₀.2 (u q₀.1 q₀.2)) ≤
       L * Metric.infDist (u q₀.1 q₀.2) {v : V q₀.2 | (⟨q₀.2, v⟩ : TotalSpace F V) ∈ K}
-    linarith
+    linarith only [hinner, hreactdist, hFnorm]
   let B := rawBundleConnLap (g q₀.1) (cov q₀.1) (u q₀.1) q₀.2 +
     (cov q₀.1) (u q₀.1) q₀.2 (X q₀.1 q₀.2) + reaction q₀.1 q₀.2 (u q₀.1 q₀.2)
   have hB : inner ℝ ν B ≤ L * fiberInfDist K (⟨q₀.2, u q₀.1 q₀.2⟩ : TotalSpace F V) := by
     simp only [B, inner_add_right, hdrift, add_zero]
-    linarith
+    linarith only [hlap, hreactionBound]
   let ψ : ℝ → ℝ := fun t => Real.exp (-C * t) * inner ℝ ν (u t q₀.2 - p)
   have hψ₀ : ψ q₀.1 = d q₀ := by dsimp only [ψ, d]; rw [htouch]
   have hψmax : IsMaxOn ψ (Icc a q₀.1) q₀.1 := by
@@ -198,8 +290,8 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
   rw [hψderiv.deriv, htouch] at hsign
   have hweighted := mul_le_mul_of_nonneg_left hB (Real.exp_pos (-C * q₀.1)).le
   have hpositive := mul_pos (Real.exp_pos (-C * q₀.1)) hr
-  dsimp only [C] at hsign
-  nlinarith
+  dsimp only [C] at hsign hweighted hpositive
+  nlinarith only [hsign, hweighted, hpositive]
 
 theorem hamilton_weak_maximum_principle
     (g : ℝ → SmoothRiemannianMetric I M) (cov : ℝ → CovariantDerivative I F V)
@@ -229,7 +321,7 @@ theorem hamilton_weak_maximum_principle
   let _ : FiniteDimensional ℝ (V x) := by
     let L := VectorBundle.continuousLinearEquivAt ℝ F V x
     exact FiniteDimensional.of_injective L.toLinearMap L.injective
-  let _ : CompleteSpace (V x) := FiniteDimensional.complete ℝ (V x)
+  let _ : CompleteSpace (V x) := FiniteDimensional.completeSpace ℝ (V x)
   have hf : ContDiffAt ℝ 1 (fun q : ℝ × V x => reaction q.1 x q.2) (t, p) :=
     (hreaction.contDiffOn_fiberwise x).contDiffAt
       (prod_mem_nhds (Ico_mem_nhds ht.1 ht.2) univ_mem)

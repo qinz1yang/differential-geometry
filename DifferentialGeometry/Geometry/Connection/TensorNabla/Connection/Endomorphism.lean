@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+module
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelFormula
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
+
 
 noncomputable section
 
-
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+     Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -20,29 +23,6 @@ variable (n : WithTop ℕ∞ := ⊤) [IsManifold I n M]
 variable {x x₀ : M} {s : Set M}
 
 variable [CompleteSpace 𝕜]
-
-private theorem contDiffWithinAt_clm_of_apply
-    {D F : Type*} [NormedAddCommGroup D] [NormedSpace 𝕜 D]
-    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-    {n : WithTop ℕ∞} {Γ : D → E →L[𝕜] F} {u : Set D} {y : D}
-    (hΓ : ∀ v : E, ContDiffWithinAt 𝕜 n (fun z => Γ z v) u y) :
-    ContDiffWithinAt 𝕜 n Γ u y := by
-  classical
-  let d := Module.finrank 𝕜 E
-  have hd : d = Module.finrank 𝕜 (Fin d → 𝕜) :=
-    (Module.finrank_fin_fun (R := 𝕜) (n := d)).symm
-  let e₁ : E ≃L[𝕜] (Fin d → 𝕜) := ContinuousLinearEquiv.ofFinrankEq hd
-  let e₂ : (E →L[𝕜] F) ≃L[𝕜] (Fin d → F) :=
-    (e₁.arrowCongr (ContinuousLinearEquiv.refl 𝕜 F)).trans
-      (ContinuousLinearEquiv.piRing (Fin d))
-  rw [← id_comp Γ, ← e₂.symm_comp_self]
-  refine e₂.symm.contDiff.comp_contDiffWithinAt ?_
-  refine contDiffWithinAt_pi.mpr fun i => ?_
-  apply ContDiffWithinAt.congr_of_eventuallyEq
-    (hΓ (e₁.symm (Pi.single i (1 : 𝕜))))
-  · exact Filter.Eventually.of_forall fun z => by
-      simp [e₁, e₂, ContinuousLinearEquiv.piRing]
-  · simp [e₁, e₂, ContinuousLinearEquiv.piRing]
 
 section ConnectionEndomorphism
 
@@ -308,6 +288,31 @@ lemma connectionEndomorphismInChartL_apply_center
       connectionEndomorphismInChartL (𝕜 := 𝕜) (I := I) cov x
         (extChartAt I x x) w v) hid).symm.trans h
 
+
+omit [IsManifold I n M] in
+theorem connectionEndomorphismInChartL_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (x₀ : M) (y : E)
+    (hDC : ∀ σ : (p : M) → TangentSpace I p,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) ((extChartAt I x₀).symm y) →
+        D σ ((extChartAt I x₀).symm y) = C σ ((extChartAt I x₀).symm y)) :
+    connectionEndomorphismInChartL (𝕜 := ℝ) (I := I) D x₀ y =
+      connectionEndomorphismInChartL (𝕜 := ℝ) (I := I) C x₀ y := by
+  ext X v
+  by_cases hy : y ∈ (extChartAt I x₀).target
+  · rw [connectionEndomorphismInChartL_apply_of_mem D x₀ hy,
+      connectionEndomorphismInChartL_apply_of_mem C x₀ hy]
+    rw [hDC (tangentConstInChart x₀ v)
+      (mdifferentiableAt_tangentConstInChart_of_mem v (by
+        simpa [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
+          (extChartAt I x₀).map_target hy))]
+  · rw [connectionEndomorphismInChartL_apply_of_notMem D x₀ hy,
+      connectionEndomorphismInChartL_apply_of_notMem C x₀ hy]
+
 theorem covariantDerivative_modelInChart_center_eq_sum
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X V : (x : M) → TangentSpace I x) (x₀ : M)
@@ -332,134 +337,9 @@ theorem covariantDerivative_modelInChart_center_eq_sum
           (extChartAt I x₀ x₀)
           (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
             (extChartAt I x₀ x₀)) := by
-  classical
-  let e := trivializationAt E (TangentSpace I : M → Type _) x₀
-  let b := Module.finBasis 𝕜 E
-  let zfun : Fin (Module.finrank 𝕜 E) → M → 𝕜 :=
-    fun i p =>
-      b.coord i
-        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V (extChartAt I x₀ p))
-  let term : Fin (Module.finrank 𝕜 E) → (p : M) → TangentSpace I p :=
-    fun i => zfun i • tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i)
-  have hx_base : x₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' x₀
-  have hconst_diff (i : Fin (Module.finrank 𝕜 E)) :
-      MDiffAt
-        (T% (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) :
-          (p : M) → TangentSpace I p)) x₀ :=
-    mdifferentiableAt_tangentConstInChart_of_mem
-      (𝕜 := 𝕜) (I := I) (x₀ := x₀) (p := x₀) (b i) hx_base
-  have hterm_diff : ∀ i : Fin (Module.finrank 𝕜 E), MDiffAt (T% (term i)) x₀ := by
-    intro i
-    exact (hz i).smul_section (hconst_diff i)
-  have hsum_diff : MDiffAt (T% ((Finset.univ : Finset (Fin (Module.finrank 𝕜 E))).sum term))
-    x₀ := by
-    simpa using MDifferentiableAt.sum_section
-      (s := (Finset.univ : Finset (Fin (Module.finrank 𝕜 E)))) (t := term)
-      (fun i _ => hterm_diff i)
-  have hV_ev :
-      V =ᶠ[𝓝 x₀]
-        fun p : M =>
-          ∑ i : Fin (Module.finrank 𝕜 E),
-            zfun i p • tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) p := by
-    simpa [zfun, b, term] using
-      (tangentField_eq_sum_modelCoord_tangentConst_eventually
-        (𝕜 := 𝕜) (I := I) x₀ V)
-  have hcov_congr :
-      cov V x₀ = cov ((Finset.univ : Finset (Fin (Module.finrank 𝕜 E))).sum term) x₀ :=
-    cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hV hsum_diff
-      (by simp) (by
-        filter_upwards [hV_ev] with q hq
-        rw [Finset.sum_apply]
-        change V q = ∑ i : Fin (Module.finrank 𝕜 E),
-          zfun i q • tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) q
-        exact hq)
-  have hcov_sum :
-      (cov V x₀) (X x₀) =
-        ∑ i : Fin (Module.finrank 𝕜 E),
-          (mvfderiv (I := I) (zfun i) x₀ (X x₀) •
-              tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) x₀ +
-            zfun i x₀ •
-              (cov (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i)) x₀) (X x₀)) := by
-    calc
-      (cov V x₀) (X x₀)
-          = (cov ((Finset.univ : Finset (Fin (Module.finrank 𝕜 E))).sum term) x₀)
-              (X x₀) := by
-            rw [hcov_congr]
-      _ = ∑ i : Fin (Module.finrank 𝕜 E), (cov (term i) x₀) (X x₀) := by
-            exact covariantDerivative_finset_sum (𝕜 := 𝕜) (I := I) cov
-              (Finset.univ : Finset (Fin (Module.finrank 𝕜 E))) term (X x₀) hterm_diff
-      _ = ∑ i : Fin (Module.finrank 𝕜 E),
-            (mvfderiv (I := I) (zfun i) x₀ (X x₀) •
-                tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) x₀ +
-              zfun i x₀ •
-                (cov (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i)) x₀) (X x₀)) := by
-            refine Finset.sum_congr rfl fun i _ => ?_
-            have hleib := congr($(cov.isCovariantDerivativeOnUniv.leibniz
-              (σ := tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i))
-              (g := zfun i) (x := x₀)
-              (hconst_diff i) (hz i)) (X x₀))
-            simpa [term, zfun, Pi.smul_apply, add_comm] using hleib
-  have hconst_model (i : Fin (Module.finrank 𝕜 E)) :
-      e.continuousLinearMapAt 𝕜 x₀
-          (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) x₀) =
-        b i := by
-    unfold tangentConstInChart
-    exact e.continuousLinearMapAt_symmL (R := 𝕜) hx_base (b i)
-  have hΓ_basis (i : Fin (Module.finrank 𝕜 E)) :
-      e.continuousLinearMapAt 𝕜 x₀
-          ((cov (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i)) x₀) (X x₀)) =
-        connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov X x₀
-          (extChartAt I x₀ x₀) (b i) := by
-    rw [connectionEndomorphismInChart_apply_of_mem
-      (𝕜 := 𝕜) (I := I) cov X x₀ (mem_extChartAt_target (I := I) x₀) (b i)]
-    rw [extChartAt_to_inv]
-  have hcenter_model :
-      tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-          (extChartAt I x₀ x₀) =
-        e.continuousLinearMapAt 𝕜 x₀ (V x₀) := by
-    unfold tangentFieldModelInChart
-    rw [extChartAt_to_inv]
-  have hmodel_sum :
-      tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-          (extChartAt I x₀ x₀) =
-        ∑ i : Fin (Module.finrank 𝕜 E), zfun i x₀ • b i := by
-    calc
-      tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-          (extChartAt I x₀ x₀)
-          = e.continuousLinearMapAt 𝕜 x₀ (V x₀) := hcenter_model
-      _ = ∑ i : Fin (Module.finrank 𝕜 E),
-            b.coord i (e.continuousLinearMapAt 𝕜 x₀ (V x₀)) • b i := by
-            exact (b.sum_repr (e.continuousLinearMapAt 𝕜 x₀ (V x₀))).symm
-      _ = ∑ i : Fin (Module.finrank 𝕜 E), zfun i x₀ • b i := by
-            congr
-            ext i
-            rw [← hcenter_model]
-  have hΓ_sum :
-      connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov X x₀
-          (extChartAt I x₀ x₀)
-          (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-            (extChartAt I x₀ x₀)) =
-        ∑ i : Fin (Module.finrank 𝕜 E),
-          zfun i x₀ •
-            connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov X x₀
-              (extChartAt I x₀ x₀) (b i) := by
-    rw [hmodel_sum, map_sum]
-    simp_rw [map_smul]
-  dsimp only
-  unfold tangentFieldModelInChart
-  rw [extChartAt_to_inv]
-  change e.continuousLinearMapAt 𝕜 x₀ ((cov V x₀) (X x₀)) =
-    (∑ i : Fin (Module.finrank 𝕜 E),
-      mvfderiv (I := I) (zfun i) x₀ (X x₀) • b i) +
-      connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov X x₀
-        (extChartAt I x₀ x₀)
-        (e.continuousLinearMapAt 𝕜 x₀ (V x₀))
-  rw [hcov_sum]
-  rw [map_sum]
-  simp_rw [map_add, map_smul, hconst_model, hΓ_basis]
-  rw [Finset.sum_add_distrib]
-  rw [← hcenter_model]
-  rw [hΓ_sum]
+  simpa using
+    CovariantDerivative.local_eq_sum_mvfderiv_add_connectionEndomorphism_center
+      (𝕜 := 𝕜) (I := I) cov X V x₀ hV hz
 
 theorem covariantDerivative_modelInChart_eq_sum
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -486,140 +366,9 @@ theorem covariantDerivative_modelInChart_eq_sum
           (extChartAt I x₀ p)
           (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
             (extChartAt I x₀ p)) := by
-  classical
-  let e := trivializationAt E (TangentSpace I : M → Type _) x₀
-  let b := Module.finBasis 𝕜 E
-  let zfun : Fin (Module.finrank 𝕜 E) → M → 𝕜 :=
-    fun i q =>
-      b.coord i
-        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V (extChartAt I x₀ q))
-  let term : Fin (Module.finrank 𝕜 E) → (q : M) → TangentSpace I q :=
-    fun i => zfun i • tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i)
-  have hconst_diff (i : Fin (Module.finrank 𝕜 E)) :
-      MDiffAt
-        (T% (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) :
-          (q : M) → TangentSpace I q)) p :=
-    mdifferentiableAt_tangentConstInChart_of_mem
-      (𝕜 := 𝕜) (I := I) (x₀ := x₀) (p := p) (b i) hp
-  have hterm_diff : ∀ i : Fin (Module.finrank 𝕜 E), MDiffAt (T% (term i)) p := by
-    intro i
-    exact (hz i).smul_section (hconst_diff i)
-  have hsum_diff : MDiffAt (T% ((Finset.univ : Finset (Fin (Module.finrank 𝕜 E))).sum term)) p := by
-    simpa using MDifferentiableAt.sum_section
-      (s := (Finset.univ : Finset (Fin (Module.finrank 𝕜 E)))) (t := term)
-      (fun i _ => hterm_diff i)
-  have hV_ev :
-      V =ᶠ[𝓝 p]
-        fun q : M =>
-          ∑ i : Fin (Module.finrank 𝕜 E),
-            zfun i q • tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) q := by
-    simpa [zfun, b, term] using
-      (tangentField_eq_sum_modelCoord_tangentConst_eventually_of_mem
-        (𝕜 := 𝕜) (I := I) x₀ V hp)
-  have hcov_congr :
-      cov V p = cov ((Finset.univ : Finset (Fin (Module.finrank 𝕜 E))).sum term) p :=
-    cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hV hsum_diff
-      (by simp) (by
-        filter_upwards [hV_ev] with q hq
-        rw [Finset.sum_apply]
-        change V q = ∑ i : Fin (Module.finrank 𝕜 E),
-          zfun i q • tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) q
-        exact hq)
-  have hcov_sum :
-      (cov V p) (X p) =
-        ∑ i : Fin (Module.finrank 𝕜 E),
-          (mvfderiv (I := I) (zfun i) p (X p) •
-              tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) p +
-            zfun i p •
-              (cov (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i)) p) (X p)) := by
-    calc
-      (cov V p) (X p)
-          = (cov ((Finset.univ : Finset (Fin (Module.finrank 𝕜 E))).sum term) p)
-              (X p) := by
-            rw [hcov_congr]
-      _ = ∑ i : Fin (Module.finrank 𝕜 E), (cov (term i) p) (X p) := by
-            exact covariantDerivative_finset_sum (𝕜 := 𝕜) (I := I) cov
-              (Finset.univ : Finset (Fin (Module.finrank 𝕜 E))) term (X p) hterm_diff
-      _ = ∑ i : Fin (Module.finrank 𝕜 E),
-            (mvfderiv (I := I) (zfun i) p (X p) •
-                tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) p +
-              zfun i p •
-                (cov (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i)) p) (X p)) := by
-            refine Finset.sum_congr rfl fun i _ => ?_
-            have hleib := congr($(cov.isCovariantDerivativeOnUniv.leibniz
-              (σ := tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i))
-              (g := zfun i) (x := p)
-              (hconst_diff i) (hz i)) (X p))
-            simpa [term, zfun, Pi.smul_apply, add_comm] using hleib
-  have hp_target : extChartAt I x₀ p ∈ (extChartAt I x₀).target := by
-    have hp_source : p ∈ (extChartAt I x₀).source := by
-      simpa [e, TangentBundle.trivializationAt_baseSet, extChartAt_source] using hp
-    exact (extChartAt I x₀).map_source hp_source
-  have hleft : (extChartAt I x₀).symm (extChartAt I x₀ p) = p := by
-    have hp_source : p ∈ (extChartAt I x₀).source := by
-      simpa [e, TangentBundle.trivializationAt_baseSet, extChartAt_source] using hp
-    exact (extChartAt I x₀).left_inv hp_source
-  have hconst_model (i : Fin (Module.finrank 𝕜 E)) :
-      e.continuousLinearMapAt 𝕜 p
-          (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i) p) =
-        b i := by
-    unfold tangentConstInChart
-    exact e.continuousLinearMapAt_symmL (R := 𝕜) hp (b i)
-  have hΓ_basis (i : Fin (Module.finrank 𝕜 E)) :
-      e.continuousLinearMapAt 𝕜 p
-          ((cov (tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ (b i)) p) (X p)) =
-        connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov X x₀
-          (extChartAt I x₀ p) (b i) := by
-    rw [connectionEndomorphismInChart_apply_of_mem
-      (𝕜 := 𝕜) (I := I) cov X x₀ hp_target (b i)]
-    rw [hleft]
-  have hcenter_model :
-      tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-          (extChartAt I x₀ p) =
-        e.continuousLinearMapAt 𝕜 p (V p) := by
-    unfold tangentFieldModelInChart
-    rw [hleft]
-  have hmodel_sum :
-      tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-          (extChartAt I x₀ p) =
-        ∑ i : Fin (Module.finrank 𝕜 E), zfun i p • b i := by
-    calc
-      tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-          (extChartAt I x₀ p)
-          = e.continuousLinearMapAt 𝕜 p (V p) := hcenter_model
-      _ = ∑ i : Fin (Module.finrank 𝕜 E),
-            b.coord i (e.continuousLinearMapAt 𝕜 p (V p)) • b i := by
-            exact (b.sum_repr (e.continuousLinearMapAt 𝕜 p (V p))).symm
-      _ = ∑ i : Fin (Module.finrank 𝕜 E), zfun i p • b i := by
-            congr
-            ext i
-            rw [← hcenter_model]
-  have hΓ_sum :
-      connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov X x₀
-          (extChartAt I x₀ p)
-          (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-            (extChartAt I x₀ p)) =
-        ∑ i : Fin (Module.finrank 𝕜 E),
-          zfun i p •
-            connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov X x₀
-              (extChartAt I x₀ p) (b i) := by
-    rw [hmodel_sum, map_sum]
-    simp_rw [map_smul]
-  dsimp only
-  unfold tangentFieldModelInChart
-  rw [hleft]
-  change e.continuousLinearMapAt 𝕜 p ((cov V p) (X p)) =
-    (∑ i : Fin (Module.finrank 𝕜 E),
-      mvfderiv (I := I) (zfun i) p (X p) • b i) +
-      connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov X x₀
-        (extChartAt I x₀ p)
-        (e.continuousLinearMapAt 𝕜 p (V p))
-  rw [hcov_sum]
-  rw [map_sum]
-  simp_rw [map_add, map_smul, hconst_model, hΓ_basis]
-  rw [Finset.sum_add_distrib]
-  rw [← hcenter_model]
-  rw [hΓ_sum]
+  simpa using
+    CovariantDerivative.local_eq_sum_mvfderiv_add_connectionEndomorphism
+      (𝕜 := 𝕜) (I := I) cov X V x₀ p hp hV hz
 
 omit [IsManifold I n M] in
 lemma connectionEndomorphismInChart_apply_contDiffWithinAt
@@ -718,7 +467,9 @@ lemma connectionEndomorphismInChart_contDiffWithinAt
     ContDiffWithinAt 𝕜 n
       (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
       (Set.range I) (extChartAt I x₀ x₀) := by
-  refine contDiffWithinAt_clm_of_apply (𝕜 := 𝕜) (E := E) ?_
+  refine (contDiffWithinAt_clm_apply (𝕜 := 𝕜) (E := E) (F := E) (n := n)
+    (f := connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
+    (s := Set.range I) (x := extChartAt I x₀ x₀)).2 ?_
   intro v
   exact connectionEndomorphismInChart_apply_contDiffWithinAt
     (𝕜 := 𝕜) (I := I) (M := M) (n := n) cov hcov X x₀ v
@@ -727,5 +478,5 @@ end ConnectionEndomorphism
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla

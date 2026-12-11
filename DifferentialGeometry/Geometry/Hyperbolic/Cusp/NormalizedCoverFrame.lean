@@ -3,15 +3,21 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthFrame
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
-import Mathlib.Analysis.InnerProductSpace.LinearMap
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.PositiveDepthFrame
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
-open DifferentialGeometry.Geometry.Riemannian.Topology
+open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology.Covering
 open scoped Manifold ContDiff Bundle
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
@@ -19,14 +25,12 @@ namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 local notation "V₂" => Fin 2 → ℝ
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
-
 variable {H : FiniteVolumeHyperbolicModel}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_normalized_cover_frame (Tr : HyperbolicTruncation H) (i : Fin Tr.count)
-    {q : V₂ → Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
+    {q : V₂ → Topology.Torus} (hq : ContMDiff 𝓘(ℝ, V₂) torusModel ∞ q)
     (hqmetric : ∀ z v w, (Tr.cusp i).torusMetric.inner (q z)
       (mfderiv 𝓘(ℝ, V₂) torusModel q z v) (mfderiv 𝓘(ℝ, V₂) torusModel q z w) =
         v 0 * w 0 + v 1 * w 1)

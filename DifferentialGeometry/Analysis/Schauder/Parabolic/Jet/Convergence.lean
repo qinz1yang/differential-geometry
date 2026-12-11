@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+
+@[expose] public section
 
 noncomputable section
-
 
 open Filter Set
 open scoped Topology
@@ -12,6 +15,22 @@ namespace DifferentialGeometry.Analysis.Schauder
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace Real E]
   [NormedAddCommGroup F] [NormedSpace Real F]
+
+omit [NormedSpace Real E] in
+private theorem continuous_parabolic_time_slice
+    {Q : Set (ParabolicPoint E)} (hQ : IsOpen Q)
+    {p : ParabolicPoint E} (hp : p ∈ Q) :
+    Continuous (fun x : E ↦ parabolicPoint p.time x) ∧
+      IsOpen ((fun x : E ↦ parabolicPoint p.time x) ⁻¹' Q) ∧
+      p.space ∈ (fun x : E ↦ parabolicPoint p.time x) ⁻¹' Q := by
+  have hspaceSlice : Continuous (fun x : E ↦ parabolicPoint p.time x) := by
+    change Continuous (fun x : E =>
+      (Metric.Snowflaking.toSnowflaking p.time, id x))
+    exact (continuous_const : Continuous
+      (fun _ : E ↦ Metric.Snowflaking.toSnowflaking p.time)).prodMk continuous_id
+  refine ⟨hspaceSlice, hQ.preimage hspaceSlice, ?_⟩
+  change parabolicPoint p.time p.space ∈ Q
+  simpa only [parabolicPoint_time_space] using hp
 
 def ParabolicJetRealizesOn
     (Q : Set (ParabolicPoint E))
@@ -95,16 +114,8 @@ theorem hessianCurryEquiv_parabolicSpatialJet_two_eq
         (parabolicSpatialJet 2
           (fun t x ↦ u (parabolicPoint t x)) p) = d2u p := by
   let spaceSlice : E → ParabolicPoint E := fun x ↦ parabolicPoint p.time x
-  let spaceDomain : Set E := spaceSlice ⁻¹' Q
-  have hspaceSlice : Continuous spaceSlice := by
-    change Continuous (fun x : E =>
-      (Metric.Snowflaking.toSnowflaking p.time, id x))
-    exact (continuous_const : Continuous
-      (fun _ : E ↦ Metric.Snowflaking.toSnowflaking p.time)).prodMk continuous_id
-  have hspaceDomain : IsOpen spaceDomain := hQ.preimage hspaceSlice
-  have hpSpace : p.space ∈ spaceDomain := by
-    change parabolicPoint p.time p.space ∈ Q
-    simpa only [parabolicPoint_time_space] using hp
+  obtain ⟨hspaceSlice, hspaceDomain, hpSpace⟩ :=
+    continuous_parabolic_time_slice hQ hp
   have hgradient : fderiv Real (fun x ↦ u (spaceSlice x)) =ᶠ[nhds p.space]
       fun x ↦ du (spaceSlice x) := by
     filter_upwards [hspaceDomain.mem_nhds hpSpace] with x hx
@@ -242,31 +253,23 @@ theorem isParabolicC2On
   refine ⟨?_, ?_⟩
   · intro p hp
     let spaceSlice : E → ParabolicPoint E := fun x ↦ parabolicPoint p.time x
-    let spaceDomain : Set E := spaceSlice ⁻¹' Q
-    have hspaceSlice : Continuous spaceSlice := by
-      change Continuous (fun x : E =>
-        (Metric.Snowflaking.toSnowflaking p.time, id x))
-      exact (continuous_const : Continuous
-        (fun _ : E ↦ Metric.Snowflaking.toSnowflaking p.time)).prodMk continuous_id
-    have hspaceDomain : IsOpen spaceDomain := hQ.preimage hspaceSlice
-    have hpSpace : p.space ∈ spaceDomain := by
-      change parabolicPoint p.time p.space ∈ Q
-      simpa only [parabolicPoint_time_space] using hp
-    have hd2uSpace : ContinuousOn (fun x ↦ d2u (spaceSlice x)) spaceDomain :=
+    obtain ⟨hspaceSlice, hspaceDomain, hpSpace⟩ :=
+      continuous_parabolic_time_slice hQ hp
+    have hd2uSpace : ContinuousOn (fun x ↦ d2u (spaceSlice x)) (spaceSlice ⁻¹' Q) :=
       hd2u.comp hspaceSlice.continuousOn (fun _ hx ↦ hx)
     have hd2uAt : ContDiffAt Real 0 (fun x ↦ d2u (spaceSlice x)) p.space := by
       rw [contDiffAt_zero]
-      exact ⟨spaceDomain, hspaceDomain.mem_nhds hpSpace, hd2uSpace⟩
+      exact ⟨spaceSlice ⁻¹' Q, hspaceDomain.mem_nhds hpSpace, hd2uSpace⟩
     have hduAt : ContDiffAt Real 1 (fun x ↦ du (spaceSlice x)) p.space := by
       refine (contDiffAt_succ_iff_hasFDerivAt (n := 0)).2 ⟨
         (fun x ↦ d2u (spaceSlice x)), ?_, hd2uAt⟩
-      exact ⟨spaceDomain, hspaceDomain.mem_nhds hpSpace, fun x hx ↦ by
+      exact ⟨spaceSlice ⁻¹' Q, hspaceDomain.mem_nhds hpSpace, fun x hx ↦ by
         simpa only [spaceSlice, parabolicPoint_time, parabolicPoint_space] using
           h.hasFDerivAt_gradient hx⟩
     have huAt : ContDiffAt Real 2 (fun x ↦ u (spaceSlice x)) p.space := by
       refine (contDiffAt_succ_iff_hasFDerivAt (n := 1)).2 ⟨
         (fun x ↦ du (spaceSlice x)), ?_, hduAt⟩
-      exact ⟨spaceDomain, hspaceDomain.mem_nhds hpSpace, fun x hx ↦ by
+      exact ⟨spaceSlice ⁻¹' Q, hspaceDomain.mem_nhds hpSpace, fun x hx ↦ by
         simpa only [spaceSlice, parabolicPoint_time, parabolicPoint_space] using
           h.hasFDerivAt_space hx⟩
     simpa only [spaceSlice, parabolicPoint_time] using huAt
@@ -303,9 +306,9 @@ theorem parabolic_jet_realizes_on_of_tendsto_locally_uniformly_on
     have hpTime : p.time ∈ timeDomain := by
       change parabolicPoint p.time p.space ∈ Q
       simpa only [parabolicPoint_time_space] using hp
-    have huTime := hu.comp timeSlice (fun _ h ↦ h) htimeSlice.continuousOn
+    have huTime := hu.comp (t := timeDomain) timeSlice (fun _ h ↦ h) htimeSlice.continuousOn
     have hdtimeUTime :=
-      hdtimeU.comp timeSlice (fun _ h ↦ h) htimeSlice.continuousOn
+      hdtimeU.comp (t := timeDomain) timeSlice (fun _ h ↦ h) htimeSlice.continuousOn
     have hderiv := hasDerivAt_of_tendstoLocallyUniformlyOn htimeDomain
       hdtimeUTime (Eventually.of_forall fun i t ht ↦ by
         have h := (hrealize i).hasDerivAt_time ht
@@ -316,18 +319,12 @@ theorem parabolic_jet_realizes_on_of_tendsto_locally_uniformly_on
     simpa only [timeSlice, Function.comp_apply, parabolicPoint_time_space] using hderiv
   · intro p hp
     let spaceSlice : E → ParabolicPoint E := fun x ↦ parabolicPoint p.time x
-    let spaceDomain : Set E := spaceSlice ⁻¹' Q
-    have hspaceSlice : Continuous spaceSlice := by
-      change Continuous (fun x : E =>
-        (Metric.Snowflaking.toSnowflaking p.time, id x))
-      exact (continuous_const : Continuous
-        (fun _ : E ↦ Metric.Snowflaking.toSnowflaking p.time)).prodMk continuous_id
-    have hspaceDomain : IsOpen spaceDomain := hQ.preimage hspaceSlice
-    have hpSpace : p.space ∈ spaceDomain := by
-      change parabolicPoint p.time p.space ∈ Q
-      simpa only [parabolicPoint_time_space] using hp
-    have huSpace := hu.comp spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
-    have hduSpace := hdu.comp spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
+    obtain ⟨hspaceSlice, hspaceDomain, hpSpace⟩ :=
+      continuous_parabolic_time_slice hQ hp
+    have huSpace :=
+      hu.comp (t := spaceSlice ⁻¹' Q) spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
+    have hduSpace :=
+      hdu.comp (t := spaceSlice ⁻¹' Q) spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
     have hderiv := hasFDerivAt_of_tendstoLocallyUniformlyOn hspaceDomain
       hduSpace (fun i x hx ↦ by
         have h := (hrealize i).hasFDerivAt_space hx
@@ -338,18 +335,12 @@ theorem parabolic_jet_realizes_on_of_tendsto_locally_uniformly_on
     simpa only [spaceSlice, Function.comp_apply, parabolicPoint_time_space] using hderiv
   · intro p hp
     let spaceSlice : E → ParabolicPoint E := fun x ↦ parabolicPoint p.time x
-    let spaceDomain : Set E := spaceSlice ⁻¹' Q
-    have hspaceSlice : Continuous spaceSlice := by
-      change Continuous (fun x : E =>
-        (Metric.Snowflaking.toSnowflaking p.time, id x))
-      exact (continuous_const : Continuous
-        (fun _ : E ↦ Metric.Snowflaking.toSnowflaking p.time)).prodMk continuous_id
-    have hspaceDomain : IsOpen spaceDomain := hQ.preimage hspaceSlice
-    have hpSpace : p.space ∈ spaceDomain := by
-      change parabolicPoint p.time p.space ∈ Q
-      simpa only [parabolicPoint_time_space] using hp
-    have hduSpace := hdu.comp spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
-    have hd2uSpace := hd2u.comp spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
+    obtain ⟨hspaceSlice, hspaceDomain, hpSpace⟩ :=
+      continuous_parabolic_time_slice hQ hp
+    have hduSpace :=
+      hdu.comp (t := spaceSlice ⁻¹' Q) spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
+    have hd2uSpace :=
+      hd2u.comp (t := spaceSlice ⁻¹' Q) spaceSlice (fun _ h ↦ h) hspaceSlice.continuousOn
     have hderiv := hasFDerivAt_of_tendstoLocallyUniformlyOn hspaceDomain
       hd2uSpace (fun i x hx ↦ by
         have h := (hrealize i).hasFDerivAt_gradient hx

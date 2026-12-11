@@ -1,44 +1,28 @@
-import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GramConvergence
+public import DifferentialGeometry.Geometry.Metric.Family.GradientCoefficients
+
+public section
 
 noncomputable section
 
 open Set Filter Bundle
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
 
-open Geometry.Curvature Geometry.Operator Integral.Measure
+open Geometry.Operator
 
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-variable {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+variable {X : Foundations.PointedFlowSeq.{u, uE, uH} (I := I)}
+variable {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)}
 variable {subseq : ℕ → ℕ}
-variable (Φ : PointedCGHMaps (I := I) X P subseq)
-
-private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorBilinNormedAddCommGroup :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorBilinNormedSpace :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
+variable (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
 theorem continuousOn_smul_chartGradientBilin_gSeqExt [I.Boundaryless]
     (R : let : TopologicalSpace P.M := P.topology
@@ -61,7 +45,7 @@ theorem continuousOn_smul_chartGradientBilin_gSeqExt [I.Boundaryless]
     ContinuousOn
       (fun q : ℝ × E =>
         w q •
-        chartGradientBilin (gSeqExt (I := I) Φ R bf hsrc htgt k q.1)
+        chartGradientBilin (gSeqExt (I := I) Φ R bf hsrc k q.1)
           alpha ((extChartAt I alpha).symm q.2))
       (X.D.carrier ×ˢ K) := by
   let : TopologicalSpace P.M := P.topology
@@ -69,11 +53,11 @@ theorem continuousOn_smul_chartGradientBilin_gSeqExt [I.Boundaryless]
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let G : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
-    (lcMetricFamily (I := I) (M := P.M)
-      (fun t => gSeqExt (I := I) Φ R bf hsrc htgt k t)).restrict X.D
-  exact continuousOn_smul_chartGradientBilin G alpha
-    (fun q hq => hKchart hq.2)
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := P.M)
+      (fun t => gSeqExt (I := I) Φ R bf hsrc k t)).restrict X.D
+  exact DifferentialGeometry.Geometry.Metric.Family.continuousOn_smul_chartGradientBilin G alpha
+    (fun q hq => by exact hKchart hq.2)
     (continuousOn_chartGramOp_gSeqExt Φ R bf hsrc htgt k alpha hKchart) w hw
 
 theorem FlowMetricConvergenceData.continuousOn_smul_chartGradientBilin [I.Boundaryless]
@@ -83,7 +67,7 @@ theorem FlowMetricConvergenceData.continuousOn_smul_chartGradientBilin [I.Bounda
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -105,10 +89,10 @@ theorem FlowMetricConvergenceData.continuousOn_smul_chartGradientBilin [I.Bounda
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let G : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
-    (lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
-  exact Geometry.Curvature.continuousOn_smul_chartGradientBilin G alpha
-    (fun q hq => hKchart hq.2)
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
+  exact DifferentialGeometry.Geometry.Metric.Family.continuousOn_smul_chartGradientBilin G alpha
+    (fun q hq => by exact hKchart hq.2)
     (co.continuousOn_chartGramOp Φ R bf hsrc htgt beta psi alpha hKchart hKc hcarrier) w hw
 
 theorem FlowMetricConvergenceData.tendstoUniformlyOn_smul_chartGradientBilin
@@ -119,7 +103,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_smul_chartGradientBilin
       SmoothRiemannianMetric I P.M)
     (bf : BumpFamily (I := I) Φ) (hsrc : SourceIsSigmaCompact Φ)
     (htgt : TargetIsSigmaCompact Φ)
-    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc htgt beta psi)
+    (beta psi : ℝ) (co : FlowMetricConvergenceData (I := I) Φ R bf hsrc beta psi)
     (alpha : P.M) {K : Set E}
     (hKchart : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
@@ -134,7 +118,7 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_smul_chartGradientBilin
     TendstoUniformlyOn
       (fun k (q : ℝ × E) =>
         w q •
-        chartGradientBilin (gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) q.1)
+        chartGradientBilin (gSeqExt (I := I) Φ R bf hsrc (co.φ k) q.1)
           alpha ((extChartAt I alpha).symm q.2))
       (fun q =>
         w q •
@@ -145,15 +129,15 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_smul_chartGradientBilin
   let : T2Space P.M := P.t2
   let : IsManifold I ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact
-  let GSeq : ℕ → MetricConnectionFamilyOn (I := I) (M := P.M) X.D := fun k =>
-    (lcMetricFamily (I := I) (M := P.M)
-      (fun t => gSeqExt (I := I) Φ R bf hsrc htgt (co.φ k) t)).restrict X.D
-  let GInf : MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
-    (lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
-  exact Geometry.Curvature.tendstoUniformlyOn_smul_chartGradientBilin
+  let GSeq : ℕ → DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := P.M) X.D := fun k =>
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := P.M)
+      (fun t => gSeqExt (I := I) Φ R bf hsrc (co.φ k) t)).restrict X.D
+  let GInf : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I) (M := P.M) X.D :=
+    (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.lcMetricFamily (I := I) (M := P.M) co.gInf).restrict X.D
+  exact DifferentialGeometry.Geometry.Metric.Family.tendstoUniformlyOn_smul_chartGradientBilin
     GSeq GInf alpha (isCompact_Icc.prod hKc) (fun q hq => hKchart hq.2)
     (co.continuousOn_chartGramOp Φ R bf hsrc htgt beta psi alpha hKchart hKc hcarrier)
-    (co.tendstoUniformlyOn_chartGramOp Φ R bf hsrc htgt beta psi alpha hKchart hKc)
+    (co.tendstoUniformlyOn_chartGramOp Φ R bf hsrc beta psi alpha hKchart hKc)
     w hw
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields

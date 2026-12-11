@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+module
+
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
+public import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
+
+public section
 
 namespace DifferentialGeometry.Analysis.ODE.Flow
 
@@ -82,7 +86,7 @@ theorem paramTangentVF_lipschitzOnWith_closedBall
     simpa only [mem_closedBall, Prod.dist_eq, max_le_iff] using hz
   refine ⟨hz'.1, ?_⟩
   change dist z.2 0 ≤ ((‖z₀.2‖₊ + r : ℝ≥0) : ℝ)
-  simpa only [dist_zero_right, NNReal.coe_add, coe_nnnorm] using
+  simpa only [dist_zero_right, NNReal.coe_add, coe_nnNorm] using
     norm_le_norm_add_const_of_dist_le hz'.2
 
 end DifferentialGeometry.Analysis.ODE.Flow

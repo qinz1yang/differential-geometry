@@ -1,9 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
-import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,10 +20,10 @@ universe u uE uH
 open Bundle Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace NormalCoordinates
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall
+
+
+
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E]
@@ -27,10 +33,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable [T2Space (TangentBundle I M)]
 
-private local instance : NormedAddCommGroup (E →L[Real] Real) :=
+local instance instNormedAddCommGroupMetric : NormedAddCommGroup (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace Real (E →L[Real] Real) :=
+local instance instNormedSpaceMetric : NormedSpace Real (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
 private local instance : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
@@ -60,22 +66,15 @@ noncomputable def ballDiffeo {p : M}
     change c.restrictBall '' c.restrictBall.source = c.restrictBall.target
     exact c.restrictBall.toPartialEquiv.image_source_eq_target
   rw [← hV]
-  exact PartialDiffeomorph.toOpensDiffeo c.restrictBall hsub
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo c.restrictBall hsub
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     [T2Space (TangentBundle I M)] in
-private theorem ballSigma {p : M}
-    (c : NormalBallChart (I := I) p) :
-    SigmaCompactSpace c.ball := by
-  let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
-  infer_instance
-
-omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-    [T2Space (TangentBundle I M)] in
-private theorem imageSigma {p : M}
+theorem imageSigma {p : M}
     (c : NormalBallChart (I := I) p) :
     SigmaCompactSpace c.image := by
-  let : SigmaCompactSpace c.ball := c.ballSigma
+  let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  let : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   apply isSigmaCompact_univ_iff.mp
   have hrange : Set.range (c.ballDiffeo : c.ball → c.image) = Set.univ :=
     Set.range_eq_univ.mpr c.ballDiffeo.surjective
@@ -128,45 +127,31 @@ private theorem ballDiffeo_mfd {p : M}
       fun y : c.ball => c.hom (y : E) := by
     funext y
     exact c.ballDiffeo_apply y
-  have hfun' : (fun y : c.ball => ((c.ballDiffeo y : c.image) : M)) =ᶠ[nhds z]
-      fun y : c.ball => c.hom (y : E) :=
-    Filter.Eventually.of_forall (fun y => congrFun hfun y)
+  let w : TangentSpace (modelWithCornersSelf Real E) z := v
   have hmap : mfderiv (modelWithCornersSelf Real E) I
-      (fun y : c.ball => ((c.ballDiffeo y : c.image) : M)) z =
+      (fun y : c.ball => ((c.ballDiffeo y : c.image) : M)) z w =
         mfderiv (modelWithCornersSelf Real E) I
-          (fun y : c.ball => c.hom (y : E)) z :=
-    Filter.EventuallyEq.mfderiv_eq
-      (I := modelWithCornersSelf Real E) (I' := I) hfun'
-  rw [hleft] at hmap
-  rw [hright] at hmap
-  have hleftId :
-      (mfderiv I I (Subtype.val : c.image → M) (c.ballDiffeo z)).comp
-          (mfderiv (modelWithCornersSelf Real E) I
-            (c.ballDiffeo : c.ball → c.image) z) =
-        mfderiv (modelWithCornersSelf Real E) I
-          (c.ballDiffeo : c.ball → c.image) z := by
-    ext w
-    exact mfderiv_subtype_val_apply (I := I) c.image (c.ballDiffeo z) _
-  have hrightId :
-      (mfderiv (modelWithCornersSelf Real E) I (fun u : E => c.hom u) (z : E)).comp
-          (mfderiv (modelWithCornersSelf Real E) (modelWithCornersSelf Real E)
-            (Subtype.val : c.ball → E) z) =
-        mfderiv (modelWithCornersSelf Real E) I (fun u : E => c.hom u) (z : E) := by
-    ext w
-    change mfderiv (modelWithCornersSelf Real E) I (fun u : E => c.hom u) (z : E)
+          (fun y : c.ball => c.hom (y : E)) z w :=
+    congrArg (fun f : c.ball → M =>
+      mfderiv (modelWithCornersSelf Real E) I f z w) hfun
+  rw [hleft, hright] at hmap
+  change mfderiv I I (Subtype.val : c.image → M) (c.ballDiffeo z)
+      (mfderiv (modelWithCornersSelf Real E) I
+        (c.ballDiffeo : c.ball → c.image) z w) =
+    mfderiv (modelWithCornersSelf Real E) I (fun u : E => c.hom u) (z : E)
       (mfderiv (modelWithCornersSelf Real E) (modelWithCornersSelf Real E)
-        (Subtype.val : c.ball → E) z w) = _
-    rw [mfderiv_subtype_val_apply (I := modelWithCornersSelf Real E) c.ball z]
-    rfl
-  rw [hleftId, hrightId] at hmap
-  exact DFunLike.congr_fun hmap v
+        (Subtype.val : c.ball → E) z w) at hmap
+  rw [mfderiv_subtype_val_apply (I := I) c.image (c.ballDiffeo z),
+    mfderiv_subtype_val_apply (I := modelWithCornersSelf Real E) c.ball z] at hmap
+  exact hmap
 
 noncomputable def localMetric (g : SmoothRiemannianMetric I M) {p : M}
     (c : NormalBallChart (I := I) p) :
     SmoothRiemannianMetric (modelWithCornersSelf Real E) c.ball := by
-  letI : SigmaCompactSpace c.ball := c.ballSigma
+  letI : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  letI : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   letI : SigmaCompactSpace c.image := c.imageSigma
-  exact Diffeomorph.pullbackMetricCross
+  exact DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (g.restrictOpen (I := I) c.image) c.ballDiffeo
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
@@ -178,9 +163,10 @@ theorem localMetric_inner (g : SmoothRiemannianMetric I M) {p : M}
         ((tangentSpaceModelContinuousLinearEquiv
           (I := modelWithCornersSelf Real E) z).symm w) =
       c.metric g z v w := by
-  let : SigmaCompactSpace c.ball := c.ballSigma
+  let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  let : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   let : SigmaCompactSpace c.image := c.imageSigma
-  rw [localMetric, Diffeomorph.pullbackMetricCross_inner,
+  rw [localMetric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
     SmoothRiemannianMetric.restrictOpen_inner]
   rw [ballDiffeo_apply]
   rw [show mfderiv (modelWithCornersSelf Real E) I
@@ -233,9 +219,9 @@ theorem cut_one {p : M} (c : NormalBallChart (I := I) p)
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
 theorem inner_subset {p : M} (c : NormalBallChart (I := I) p) :
     Metric.ball (0 : E) (c.radius / 4) ⊆ (c.ball : Set E) :=
-  Metric.ball_subset_ball (by linarith [c.radius_pos])
+  _root_.Metric.ball_subset_ball (by linarith [c.radius_pos])
 
-private noncomputable def flatMetric :
+noncomputable def flatMetric :
     SmoothRiemannianMetric (modelWithCornersSelf Real E) E where
   inner := (riemannianMetricVectorSpace E).inner
   symm := (riemannianMetricVectorSpace E).symm
@@ -246,7 +232,8 @@ private noncomputable def flatMetric :
 noncomputable def totalMetric (g : SmoothRiemannianMetric I M) {p : M}
     (c : NormalBallChart (I := I) p) :
     SmoothRiemannianMetric (modelWithCornersSelf Real E) E := by
-  letI : SigmaCompactSpace c.ball := c.ballSigma
+  letI : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  letI : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   exact (flatMetric (E := E)).bumpExtendOpen c.ball (c.localMetric g)
     (c.cut : E → Real) c.cut_smooth c.cut_range c.cut_support
 
@@ -260,7 +247,8 @@ theorem totalMetric_inner (g : SmoothRiemannianMetric I M) {p : M}
         ((tangentSpaceModelContinuousLinearEquiv
           (I := modelWithCornersSelf Real E) z).symm w) =
       c.metric g z v w := by
-  let : SigmaCompactSpace c.ball := c.ballSigma
+  let : LocallyCompactSpace c.ball := c.ball.2.locallyCompactSpace
+  let : SigmaCompactSpace c.ball := sigmaCompactSpace_of_locallyCompact_secondCountable
   let : SigmaCompactSpace c.image := c.imageSigma
   have hsub := c.inner_subset
   calc
@@ -306,12 +294,12 @@ theorem total_cov_const (g : SmoothRiemannianMetric I M) {p : M}
     (hco : IsCoercive (c.metric g z)) (v w : E) :
     tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real E) z
-        ((Geometry.Connection.leviCivitaConnectionOfMetric
+        ((Geometry.Connection.leviCivitaConnection
           (I := modelWithCornersSelf Real E)
           (c.totalMetric g) (constantModelVectorField w) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) z).symm v)) =
-      MetricKoszul.koszulVec (E := E) hco
+      Geodesic.Equation.koszulVec (E := E) hco
         (fderiv Real (c.metric g) z) v w := by
   have hsub := c.inner_subset
   have hEq :
@@ -339,14 +327,14 @@ theorem total_cov_fderiv (g : SmoothRiemannianMetric I M) {p : M}
     (v : E) :
     tangentSpaceModelContinuousLinearEquiv
         (I := modelWithCornersSelf Real E) z
-        ((Geometry.Connection.leviCivitaConnectionOfMetric
+        ((Geometry.Connection.leviCivitaConnection
           (I := modelWithCornersSelf Real E) (c.totalMetric g)
           (fun y : E => (tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) y).symm (V y)) z)
           ((tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) z).symm v)) =
       fderiv Real V z v +
-        MetricKoszul.koszulVec (E := E) hco
+        Geodesic.Equation.koszulVec (E := E) hco
           (fderiv Real (c.metric g) z) v (V z) := by
   have hsub := c.inner_subset
   have hEq :
@@ -365,7 +353,7 @@ noncomputable def accel (g : SmoothRiemannianMetric I M) {p : M}
     (c : NormalBallChart (I := I) p) (z : E × E) : E :=
   -(tangentSpaceModelContinuousLinearEquiv
       (I := modelWithCornersSelf Real E) z.1
-      ((_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric
+      ((_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnection
         (I := modelWithCornersSelf Real E) (c.totalMetric g)
         (constantModelVectorField z.2) z.1)
         ((tangentSpaceModelContinuousLinearEquiv
@@ -377,12 +365,11 @@ omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
     c.accel g (0 : E × E) = 0 := by
   unfold accel
   simp only [Prod.fst_zero, Prod.snd_zero]
-  rw [_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric_apply]
   have hz :
-      _root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnectionAt
+      (_root_.DifferentialGeometry.Geometry.Connection.leviCivitaConnection
           (I := modelWithCornersSelf Real E)
           (c.totalMetric g) (constantModelVectorField (0 : E))
-          (0 : E) ((tangentSpaceModelContinuousLinearEquiv
+          (0 : E)) ((tangentSpaceModelContinuousLinearEquiv
             (I := modelWithCornersSelf Real E) (0 : E)).symm 0) = 0 :=
     ContinuousLinearMap.map_zero _
   rw [hz]
@@ -399,13 +386,13 @@ theorem accel_eq (g : SmoothRiemannianMetric I M) {p : M}
     (hz : z.1 ∈ Metric.ball (0 : E) (c.radius / 4))
     (hco : IsCoercive (c.metric g z.1)) :
     c.accel g z =
-      -MetricKoszul.koszulVec (E := E) hco
+      -Geodesic.Equation.koszulVec (E := E) hco
         (fderiv Real (c.metric g) z.1) z.2 z.2 := by
   unfold accel
   rw [c.total_cov_const g z.1 hz hco z.2 z.2]
 
 end NormalBallChart
-end NormalCoordinates
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.NormalBall

@@ -1,19 +1,22 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointRealization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Set
-open scoped Manifold Topology ContDiff BigOperators
+open Filter Set
+open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation.Field
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 universe uM uE uH
 
-/-- The full parameter map associated with a finite list of tangent vectors. -/
 def frameParameter {d : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Y : Fin d → E) : (Fin d → ℝ) →L[ℝ] E :=
   ∑ k : Fin d, (ContinuousLinearMap.proj k).smulRight (Y k)
@@ -24,15 +27,12 @@ def frameParameter {d : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   simp only [frameParameter, sum_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.proj_apply]
 
-@[simp] theorem frameParameter_single {d : ℕ} {E : Type*}
+theorem frameParameter_single {d : ℕ} {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (Y : Fin d → E) (k : Fin d) :
     frameParameter Y (Pi.single k 1) = Y k := by
   classical
   simp [frameParameter_apply]
 
-/-- The finite-frame receiver for simultaneous endpoint variations. In the
-action application, the fields here are the same linear-cutoff adapted fields
-whose index trace is computed by `FiniteTraceEnergy`. -/
 theorem exists_compatible_joint_variation_of_fields
     {n d : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
@@ -110,4 +110,4 @@ theorem exists_compatible_joint_variation_of_fields
     exact hh.trans hsingle
   · simpa only [A, frameParameter_apply] using hend
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation.Field

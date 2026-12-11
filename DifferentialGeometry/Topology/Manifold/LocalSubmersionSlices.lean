@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -27,7 +31,7 @@ theorem exists_local_zero_slice_charts
         ContDiffOn ℝ ∞ (e x).symm (e x).target ∧
         ∀ y ∈ (e x).source, y ∈ s ↔ (e x y).1 = 0 := by
   classical
-  let _ : CompleteSpace H := FiniteDimensional.complete ℝ H
+  let _ : CompleteSpace H := FiniteDimensional.completeSpace ℝ H
   have hlocal (x : s) :
       ∃ e : OpenPartialHomeomorph H ((Fin n → ℝ) × (Fin k → ℝ)),
         (x : H) ∈ e.source ∧ e.source ⊆ U x ∧

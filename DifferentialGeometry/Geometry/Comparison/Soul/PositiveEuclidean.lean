@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
+
+public section
 
 set_option autoImplicit false
 
@@ -7,12 +10,12 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,7 +32,7 @@ theorem eq_singleton_of_positiveSectionalCurvature
     (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) g)
     (hdim : 2 ≤ Module.finrank ℝ E)
     {S : Set M} (hne : S.Nonempty) (hcompact : IsCompact S)
-    (hconv : IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
+    (hconv : SoulConvexCore.IsTotallyConvex (I := I) g S) (hB : relBoundary I S = ∅) :
     ∃ p : M, S = {p} :=
   eq_singleton_of_maxSliceDim_eq_zero g hEnorm hconv hne hB
     (maxSliceDim_eq_zero_of_positiveSectionalCurvature g hEnorm hsec hdim
@@ -59,6 +62,6 @@ theorem exists_diffeomorph_euclidean_three_of_positiveSectionalCurvature
         EuclideanSpace ℝ (Fin 3), e p = 0 :=
   exists_diffeomorph_euclidean_of_positiveSectionalCurvature g hEnorm hsec hdim
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul
 
 end

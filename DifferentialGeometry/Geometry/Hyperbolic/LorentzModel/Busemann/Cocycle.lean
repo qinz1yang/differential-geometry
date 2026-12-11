@@ -2,14 +2,18 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Basic
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter Topology
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann.Basic
 
-namespace DifferentialGeometry.BusemannCocycle
+@[expose] public section
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.HyperbolicGeometry DifferentialGeometry.AsymptoticRays
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal Filter Topology
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann
+
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.AsymptoticRays
 open DifferentialGeometry.Busemann
 open Matrix
 
@@ -67,7 +71,7 @@ theorem neg_lorB_upperize_boundaryRep (g : LorGrp n) (x : HUpper n) (ξ : Bounda
   have hww : lorB w w = 0 := by rw [hwdef, lorB_matOf_mulVec]; exact ξ.is_null
   have htw : tc w ≠ 0 := tc_matOf_mulVec_ne_zero g ξ
   have hluw : lorB u w < 0 := by
-    rw [hudef, hwdef, lorB_matOf_mulVec]; exact lorB_upper_boundary_neg x ξ
+    rw [hudef, hwdef, lorB_matOf_mulVec]; exact lorB_hUpper_boundary_neg x ξ
   have hcoh : 0 < tc u * tc w := tc_pos_mul_tc_of_lorB_neg_null huu hww htw hluw
   have hlor : lorB u w = lorB x.val ξ.val := by
     rw [hudef, hwdef, lorB_matOf_mulVec]
@@ -134,7 +138,10 @@ theorem confFactor_mul (g h : LorGrp n) (ξ : BoundaryH n) :
       _ = matOf g *ᵥ (tc (matOf h *ᵥ ξ.val) • (h • ξ).val) := congrArg (matOf g *ᵥ ·) hw'
       _ = tc (matOf h *ᵥ ξ.val) • (matOf g *ᵥ (h • ξ).val) := Matrix.mulVec_smul _ _ _
   change |tc (matOf (g * h) *ᵥ ξ.val)| = |tc (matOf h *ᵥ ξ.val)| * |tc (matOf g *ᵥ (h • ξ).val)|
-  rw [veckey, tc_smul, abs_mul]
+  have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+    intro r v
+    simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+  rw [veckey, hsmul, abs_mul]
 
 theorem busemann_smul_of_eigen (g : LorGrp n) (ξ : BoundaryH n) (c : ℝ)
     (heig : matOf g *ᵥ ξ.val = c • ξ.val) (x : HUpper n) :
@@ -150,17 +157,17 @@ theorem busemann_smul_of_eigen (g : LorGrp n) (ξ : BoundaryH n) (c : ℝ)
     change boundaryRep (matOf g *ᵥ ξ.val) = ξ.val
     rw [heig]
     change (tc (c • ξ.val))⁻¹ • (c • ξ.val) = ξ.val
-    rw [tc_smul, ξ.tc_eq, mul_one, smul_smul, inv_mul_cancel₀ hc, one_smul]
-  have htc : tc (matOf g *ᵥ ξ.val) = c := by rw [heig, tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul, ξ.tc_eq, mul_one, smul_smul, inv_mul_cancel₀ hc, one_smul]
+  have htc : tc (matOf g *ᵥ ξ.val) = c := by
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [heig, hsmul, ξ.tc_eq, mul_one]
   have h := busemann_smul g ξ x
   rw [hfix, htc] at h
-  exact h
-
-theorem busemann_smul_of_fix_one (g : LorGrp n) (ξ : BoundaryH n)
-    (hfix : matOf g *ᵥ ξ.val = ξ.val) (x : HUpper n) :
-    busemann ξ (g • x) = busemann ξ x := by
-  have h := busemann_smul_of_eigen g ξ 1 (by rw [one_smul]; exact hfix) x
-  rw [abs_one, Real.log_one, sub_zero] at h
   exact h
 
 theorem busemann_smul_lt_of_eigen_one_lt (g : LorGrp n) (ξ : BoundaryH n) (c : ℝ)
@@ -190,7 +197,7 @@ theorem confFactor_center_left (hn : 1 ≤ n) (z g : LorGrp n)
     confFactor (z * g) ξ = confFactor g ξ := by
   change |tc (matOf (z * g) *ᵥ ξ.val)| = |tc (matOf g *ᵥ ξ.val)|
   rw [matOf_mul, ← Matrix.mulVec_mulVec]
-  rcases DifferentialGeometry.ProjectiveOrthogonalGroup.Center.center_coe_eq hn hz with h1 | h1
+  rcases DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.center_coe_eq hn hz with h1 | h1
   · have hm : matOf z = (1 : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℝ) := h1
     rw [hm, Matrix.one_mulVec]
   · have hm : matOf z = (-1 : Matrix (Fin n ⊕ Fin 1) (Fin n ⊕ Fin 1) ℝ) := h1
@@ -250,4 +257,4 @@ theorem po_smul_mem_horoball_iff (hn : 1 ≤ n) (g : PO n 1)
   rw [po_busemann_smul]
   exact sub_le_sub_iff_right _
 
-end DifferentialGeometry.BusemannCocycle
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann

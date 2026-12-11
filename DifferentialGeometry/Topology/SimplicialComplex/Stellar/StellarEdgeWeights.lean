@@ -1,9 +1,15 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
 
-namespace DifferentialGeometry.Topology.Engulfing
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
 
-set_option linter.unusedSectionVars false
+@[expose] public section
+
+namespace DifferentialGeometry.Topology.SimplicialComplex.Stellar
 
 open Set _root_.Geometry
 open scoped BigOperators
@@ -15,7 +21,7 @@ noncomputable def weightMass : (E →₀ ℝ) →ₗ[ℝ] ℝ :=
 
 noncomputable def weightPoint : (E →₀ ℝ) →ₗ[ℝ] E := Finsupp.linearCombination ℝ id
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem weightMass_eq_sum {w : E →₀ ℝ} {s : Finset E} (hs : w.support ⊆ s) :
     weightMass w = ∑ x ∈ s, w x := by
   classical
@@ -84,9 +90,9 @@ theorem convexWeights_eq_of_complex (K : SimplicialComplex ℝ E)
   have hxspan : weightPoint w ∈ affineSpan ℝ ((s : Set E) ∩ (t : Set E)) :=
     convexHull_subset_affineSpan _ (K.inter_subset_convexHull hs ht ⟨hxs, hxt⟩)
   ext v
-  obtain ⟨A, hA⟩ := exists_affineMap_of_affineIndependent (K.indep hs)
+  obtain ⟨A, hA⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent (K.indep hs)
     (fun u : E => if u = v then (1 : ℝ) else 0)
-  obtain ⟨B, hB⟩ := exists_affineMap_of_affineIndependent (K.indep ht)
+  obtain ⟨B, hB⟩ := PiecewiseLinear.exists_affineMap_of_affineIndependent (K.indep ht)
     (fun u : E => if u = v then (1 : ℝ) else 0)
   have hAw : A (weightPoint w) = w v := by
     rw [affineMap_weightPoint A hwm]
@@ -109,7 +115,7 @@ theorem convexWeights_eq_of_complex (K : SimplicialComplex ℝ E)
         rw [hB u (hzt hu)]
       _ = z v := by simp only [smul_eq_mul, mul_ite, mul_one, mul_zero, Finsupp.sum_ite_eq', Finsupp.mem_support_iff, ne_eq, ite_not, ite_eq_right_iff]; exact fun h => h.symm
   rw [← hAw, ← hBz, ← hp]
-  exact AffineMap.eqOn_affineSpan (fun u hu => (hA u hu.1).trans (hB u hu.2).symm) hxspan
+  exact AffineMap.eqOn_affineSpan (fun u hu => by exact (hA u hu.1).trans (hB u hu.2).symm) hxspan
 
 omit [DecidableEq E] in
 theorem weights_eq_zero_of_affineIndependent {s : Finset E}
@@ -144,7 +150,7 @@ theorem affineIndependent_of_weights_eq_zero {s : Finset E}
 noncomputable def expandEdgeWeights (a b p : E) (α β : ℝ) (w : E →₀ ℝ) : E →₀ ℝ :=
   w - Finsupp.single p (w p) + Finsupp.single a (α * w p) + Finsupp.single b (β * w p)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem expandEdgeWeights_mass (a b p : E) {α β : ℝ} (hab : α + β = 1)
     (w : E →₀ ℝ) : weightMass (expandEdgeWeights a b p α β w) = weightMass w := by
   classical
@@ -166,12 +172,13 @@ theorem expandEdgeWeights_point {a b p : E} {α β : ℝ} (hp : p = α • a + �
   rw [hh]
   abel
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem expandEdgeWeights_apply (a b p : E) (α β : ℝ) (w : E →₀ ℝ) (v : E) :
     expandEdgeWeights a b p α β w v = w v - (if p = v then w p else 0) +
       (if a = v then α * w p else 0) + (if b = v then β * w p else 0) := by
   simp [expandEdgeWeights, Finsupp.single_apply]
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem expandEdgeWeights_nonneg {a b p : E} {α β : ℝ}
     (hpa : p ≠ a) (hpb : p ≠ b) (ha : 0 ≤ α) (hb : 0 ≤ β)
     {w : E →₀ ℝ} (hw : ∀ v, 0 ≤ w v) :
@@ -186,7 +193,7 @@ theorem expandEdgeWeights_nonneg {a b p : E} {α β : ℝ}
     exact add_nonneg (add_nonneg (hw v) (ite_nonneg (mul_nonneg ha (hw p)) le_rfl))
       (ite_nonneg (mul_nonneg hb (hw p)) le_rfl)
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem expandEdgeWeights_eq_of_apply_eq {a b p : E} {α β : ℝ} {w z : E →₀ ℝ}
     (hp : w p = z p) (h : expandEdgeWeights a b p α β w = expandEdgeWeights a b p α β z) :
     w = z := by
@@ -195,7 +202,7 @@ theorem expandEdgeWeights_eq_of_apply_eq {a b p : E} {α β : ℝ} {w z : E →�
   rw [hp] at h
   exact sub_left_injective (add_right_cancel (add_right_cancel h))
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem expandEdgeWeights_inj {a b p : E} {α β : ℝ}
     (hab : a ≠ b) (hpa : p ≠ a) (hpb : p ≠ b) (ha : 0 < α) (hb : 0 < β)
     {w z : E →₀ ℝ} (hw : ∀ v, 0 ≤ w v) (hz : ∀ v, 0 ≤ z v)
@@ -214,7 +221,7 @@ theorem expandEdgeWeights_inj {a b p : E} {α β : ℝ}
     · nlinarith
   exact expandEdgeWeights_eq_of_apply_eq hp h
 
-omit [DecidableEq E] in
+omit [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem expandEdgeWeights_eq_zero {a b p : E} {α β : ℝ}
     (hab : a ≠ b) (hpa : p ≠ a) (hpb : p ≠ b) (ha : α ≠ 0) (hb : β ≠ 0)
     {w : E →₀ ℝ} (hwend : w a = 0 ∨ w b = 0)
@@ -232,4 +239,4 @@ theorem expandEdgeWeights_eq_zero {a b p : E} {α β : ℝ}
       exact (mul_eq_zero.mp heb).resolve_left hb
   simpa [expandEdgeWeights, hp] using h
 
-end DifferentialGeometry.Topology.Engulfing
+end DifferentialGeometry.Topology.SimplicialComplex.Stellar

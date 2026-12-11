@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneSplitting
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
-import DifferentialGeometry.Geometry.Curvature.ModelChange
-import DifferentialGeometry.Geometry.Operator.ModelChange
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneSplitting
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
+public import DifferentialGeometry.Geometry.Operator.ModelChange
+
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +16,7 @@ namespace DifferentialGeometry.Geometry
 
 open Curvature
 open Curvature.DimensionThree
-open Riemannian.Topology.UniversalCover
+open Topology.Covering.UniversalCover
 
 variable {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners Real (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
@@ -34,8 +36,8 @@ private theorem cylinder_cover_of_rank_one_morseModel
     g f (show (0 : Real) ≤ 1 by norm_num) h.1 h.2.1 hrank
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.manifold_semilocallySimplyConnectedSpace (I := I)
+  let _ : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
   obtain ⟨_, P, -, -, -, hpositive⟩ := hsplit
   let _ : TopologicalSpace P.N := P.topologyN
@@ -50,7 +52,7 @@ private theorem cylinder_cover_of_rank_one_morseModel
   let Phi := P.F
   have hdim : Module.finrank Real (DifferentialGeometry.Topology.Morse.MorseModel 2) = 2 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
-  have hpull : Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) Phi =
+  have hpull : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (liftedMetric (I := I) g) Phi =
       k.prod (euclideanMetric (E := Real)) := by
     simpa only [k, Phi, flatModelMetric] using P.pullbackMetric_eq_prod g
   have hpos : ∃ x : P.N, 0 < metricScalarAt
@@ -97,7 +99,7 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_rank_one
     (hrank : metricCurvatureOperatorRankAt g x₀ hdim = 1) :
     ∃ cover : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) → M,
       solitonModelCovering roundThreeCylinderShrinkerMetric roundThreeCylinderShrinkerPotential g f cover := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let L : E ≃L[ℝ] DifferentialGeometry.Topology.Morse.MorseModel 3 :=
     (toEuclidean (E := E)).trans
       ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr hdim)).toContinuousLinearEquiv.trans
@@ -110,8 +112,8 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_rank_one
   have hrankk : metricCurvatureOperatorRankAt k x₀ (by
       change Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3
       simp [DifferentialGeometry.Topology.Morse.MorseModel]) = 1 := by
-    change metricCurvatureOperatorRankAt (Diffeomorph.pullbackMetricCross g Phi.symm) x₀ _ = 1
-    rw [Diffeomorph.pullbackMetricCross_eq_localPullMetric,
+    change metricCurvatureOperatorRankAt (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Phi.symm) x₀ _ = 1
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric,
       metricCurvatureOperatorRankAt_localPull g Phi.symm Phi.symm.isLocalDiffeomorph x₀
         (by change Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3
             simp [DifferentialGeometry.Topology.Morse.MorseModel]) hdim]

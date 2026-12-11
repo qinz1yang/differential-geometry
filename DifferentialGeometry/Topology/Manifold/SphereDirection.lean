@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold Module
@@ -29,6 +34,16 @@ theorem norm_smul_sphereDirection (v : sphere (0 : E) 1) {x : E} (hx : x ≠ 0) 
   rw [coe_sphereDirection v hx, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
 
 end Basic
+
+theorem sphereDirection_smul_of_pos (v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) {c : ℝ} (hc : 0 < c) :
+    sphereDirection v (c • x) = sphereDirection v x := by
+  apply Subtype.ext
+  rw [coe_sphereDirection v (smul_ne_zero hc.ne' hx),
+    coe_sphereDirection v hx, norm_smul,
+    Real.norm_of_nonneg hc.le, smul_smul]
+  congr 1
+  field_simp
 
 theorem contMDiffOn_sphereDirection
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

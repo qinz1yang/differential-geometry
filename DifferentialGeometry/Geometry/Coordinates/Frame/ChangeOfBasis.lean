@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+
+public section
 
 noncomputable section
 
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Frame
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -48,7 +52,7 @@ variable [Module.Finite ℝ E]
 
 theorem chartBasisVecFiber_eq_localFrame (α : M) :
     chartBasisVecFiber (I := I) α =
-      (trivializationAt E (TangentSpace I) α).localFrame (chartModelBasis E) := by
+      (trivializationAt E (TangentSpace I) α).localFrame (Analysis.Multilinear.Coordinates.chartModelBasis E) := by
   funext i x
   by_cases hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet
   · rw [Trivialization.localFrame_apply_of_mem_baseSet _ _ hx]
@@ -62,6 +66,6 @@ theorem chartBasisVecFiber_isLocalFrame (α : M) :
       (trivializationAt E (TangentSpace I) α).baseSet := by
   rw [chartBasisVecFiber_eq_localFrame]
   exact (trivializationAt E (TangentSpace I) α).isLocalFrameOn_localFrame_baseSet
-    I 1 (chartModelBasis E)
+    I 1 (Analysis.Multilinear.Coordinates.chartModelBasis E)
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Frame

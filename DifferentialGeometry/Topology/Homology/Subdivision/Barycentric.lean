@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Cone
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.Cone
+
+public section
 
 set_option autoImplicit false
 
@@ -12,11 +16,9 @@ namespace DifferentialGeometry.Homology
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-
-def singularSimplexBarycenter {n : ℕ}
+@[expose] def singularSimplexBarycenter {n : ℕ}
     (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) : E :=
   Finset.univ.centerMass (fun _ : Fin (n + 1) ↦ (1 : ℝ)) (singularSimplexVertices σ)
-
 
 theorem singularSimplexBarycenter_mem {n : ℕ}
     (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) {s : Set E}
@@ -28,8 +30,7 @@ theorem singularSimplexBarycenter_mem {n : ℕ}
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
-def affineSubdivisionMap (n : ℕ) :
+@[expose] def affineSubdivisionMap (n : ℕ) :
     ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).X n ⟶
       ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).X n :=
   match n with
@@ -39,10 +40,8 @@ def affineSubdivisionMap (n : ℕ) :
         ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d (n + 1) n ≫
           affineSubdivisionMap n ≫ affineCone R (singularSimplexBarycenter σ) n)
 
-
 @[simp]
 theorem affineSubdivisionMap_zero : affineSubdivisionMap (E := E) R 0 = 𝟙 _ := rfl
-
 
 @[reassoc]
 theorem ι_affineSubdivisionMap_succ (n : ℕ)
@@ -52,7 +51,6 @@ theorem ι_affineSubdivisionMap_succ (n : ℕ)
         ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d (n + 1) n ≫
           affineSubdivisionMap R n ≫ affineCone R (singularSimplexBarycenter σ) n :=
   Sigma.ι_comp_desc _ _
-
 
 theorem affineSubdivisionMap_straightening (n : ℕ) :
     affineSubdivisionMap (E := E) R n ≫
@@ -65,7 +63,6 @@ theorem affineSubdivisionMap_straightening (n : ℕ) :
     intro σ
     rw [← Category.assoc, ι_affineSubdivisionMap_succ]
     simp only [Category.assoc, affineCone_straightening]
-
 
 theorem affineSubdivisionMap_comm (n : ℕ) :
     affineSubdivisionMap (E := E) R (n + 1) ≫
@@ -95,7 +92,7 @@ theorem affineSubdivisionMap_comm (n : ℕ) :
       (((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d (n + 2) (n + 1))]
     simp only [HomologicalComplex.d_comp_d, zero_comp, comp_zero, sub_zero]
 
-def affineSubdivision :
+@[expose] def affineSubdivision :
     (TopCat.toSSet.obj (TopCat.of E)).chainComplex R ⟶
       (TopCat.toSSet.obj (TopCat.of E)).chainComplex R where
   f := affineSubdivisionMap R
@@ -104,11 +101,9 @@ def affineSubdivision :
     subst i
     exact affineSubdivisionMap_comm R j
 
-
 @[simp]
 theorem affineSubdivision_f (n : ℕ) :
     (affineSubdivision (E := E) R).f n = affineSubdivisionMap R n := rfl
-
 
 theorem affineSubdivision_comp_straightening :
     affineSubdivision (E := E) R ≫ SSet.chainComplexMap (affineStraightening (E := E)) R =

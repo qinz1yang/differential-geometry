@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
-import DifferentialGeometry.Topology.LocalDegree.EuclideanReal
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.LocalDegree.EuclideanReal
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +15,6 @@ open DifferentialGeometry.LocalDegree
 variable {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Subsingleton E]
   [TopologicalSpace H] [TopologicalSpace B] [ChartedSpace H B]
   (J : ModelWithCorners ℝ E H)
-
 
 def zeroDimensionalProductChart (p : B) :
     PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) (J.prod 𝓘(ℝ, ℝ))
@@ -33,18 +36,14 @@ def zeroDimensionalProductChart (p : B) :
     contMDiffOn_invFun :=
       (realEuclideanIsometry.toContinuousLinearEquiv.contDiff.contMDiff.comp contMDiff_snd).contMDiffOn }
 
-
 theorem zeroDimensionalProductChart_apply (p : B) (x : EuclideanSpace ℝ (Fin 1)) :
     zeroDimensionalProductChart J p x = (p, realEuclideanIsometry.symm x) := rfl
-
 
 theorem zeroDimensionalProductChart_source (p : B) :
     (zeroDimensionalProductChart J p).source = univ := rfl
 
-
 theorem zeroDimensionalProductChart_target (p : B) :
     (zeroDimensionalProductChart J p).target = {y | y.1 = p} := rfl
-
 
 theorem mfderiv_zeroDimensionalProductChart (p : B) (x v : EuclideanSpace ℝ (Fin 1)) :
     mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) (J.prod 𝓘(ℝ, ℝ))

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.FinitePerturbation
-import DifferentialGeometry.Topology.VectorField.ChartIndexHomotopy
+module
+
+public import DifferentialGeometry.Topology.VectorField.ChartIndexHomotopy
+public import DifferentialGeometry.Topology.VectorField.FinitePerturbation
+
+public section
 
 set_option autoImplicit false
 noncomputable section

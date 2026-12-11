@@ -1,22 +1,23 @@
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.RadialMinimizer
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-open DifferentialGeometry.Geometry.Curvature
+public section
 
 
 noncomputable section
 
 open Filter Set Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric
+
 
 universe u uE uH
 
@@ -89,7 +90,7 @@ theorem properBall_to_exp
     rw [hed, ENNReal.toReal_ofReal (dist_nonneg : 0 ≤ dist c q)]
     exact hdistLe.trans_lt hR
   obtain ⟨v, _hvTarget, _hvDomain, hvLen, hqEq⟩ :=
-    metricBall_subset_normalBall (I := I) Y.metric c hEnorm hfin hsmall
+    metricBall_subset_normalBall_of_exp (I := I) Y.metric c hEnorm hfin hsmall
   refine ⟨v, ?_, hqEq.symm⟩
   rw [Metric.mem_ball, dist_zero_right]
   have hcoerc : 0 < metricCoerciveConst (I := I) Y.metric c :=
@@ -210,5 +211,5 @@ theorem exp_sigma_maps
     _ ≤ 2 * ‖z‖ := hrootNorm
     _ < 16 * lam := by nlinarith
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric

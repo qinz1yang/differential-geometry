@@ -1,11 +1,10 @@
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Maps.Proper.Basic
+module
 
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.ProperMap.Proper
 
-
-
-
-
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +14,6 @@ open scoped Topology
 namespace DifferentialGeometry.Topology
 
 variable {Y : Type*}
-
 
 def openCollapse (U : Set Y) (y : Y) : OnePoint U :=
   by
@@ -28,8 +26,6 @@ theorem openCollapse_of_mem (U : Set Y) (y : U) : openCollapse U y = (y : OnePoi
 theorem openCollapse_of_notMem (U : Set Y) {y : Y} (hy : y ∉ U) :
     openCollapse U y = OnePoint.infty := by
   simp only [openCollapse, dite_eq_right hy]
-
-
 
 theorem continuous_openCollapse [TopologicalSpace Y] [T2Space Y] (U : Set Y) (hU : IsOpen U) :
     Continuous (openCollapse U) := by
@@ -73,7 +69,6 @@ theorem continuous_openCollapse [TopologicalSpace Y] [T2Space Y] (U : Set Y) (hU
     rw [heq]
     exact hU.isOpenMap_subtype_val _ ((OnePoint.isOpen_iff_of_notMem hinf).mp hV)
 
-
 theorem openCollapse_surjective (U : Set Y) (hU : Uᶜ.Nonempty) : Surjective (openCollapse U) := by
   intro z
   induction z using OnePoint.rec with
@@ -82,16 +77,12 @@ theorem openCollapse_surjective (U : Set Y) (hU : Uᶜ.Nonempty) : Surjective (o
     exact ⟨y, openCollapse_of_notMem U hy⟩
   | coe y => exact ⟨y, openCollapse_of_mem U y⟩
 
-
-
 theorem openCollapse_prod_quotient [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
     (U : Set Y) (hU : IsOpen U) (hne : Uᶜ.Nonempty)
     (K : Type*) [TopologicalSpace K] :
     _root_.Topology.IsQuotientMap (Prod.map (id : K → K) (openCollapse U)) := by
   let := hU.locallyCompactSpace
-  have hp : IsProperMap (Prod.map (id : K → K) (openCollapse U)) :=
-    isProperMap_id.prodMap (continuous_openCollapse U hU).isProperMap
-  exact hp.isClosedMap.isQuotientMap hp.continuous
-    ((surjective_id : Surjective (id : K → K)).prodMap (openCollapse_surjective U hne))
+  exact isQuotientMap_prodMap_id_of_isProperMap
+    (continuous_openCollapse U hU).isProperMap (openCollapse_surjective U hne) K
 
 end DifferentialGeometry.Topology

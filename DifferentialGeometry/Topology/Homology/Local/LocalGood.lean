@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.LocalHomology
-import DifferentialGeometry.Topology.Homology.Support
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.LocalHomology
+public import DifferentialGeometry.Topology.Homology.Support
+
+@[expose] public section
 
 open CategoryTheory Limits
 
@@ -7,7 +11,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Local
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -31,7 +35,7 @@ theorem eq_zero (h : localGood R X n A) {α : relativeHomology R X Aᶜ n}
     (hα : ∀ x (hx : x ∈ A), relativeHomologyMap R (𝟙 X) (compl_mapsTo hx) n α = 0) : α = 0 :=
   h.2 α hα
 
-theorem of_eq (h : localGood R X n A) {A' : Set X} (e : A = A') : localGood R X n A' :=
+protected theorem of_eq (h : localGood R X n A) {A' : Set X} (e : A = A') : localGood R X n A' :=
   e ▸ h
 
 theorem empty (X : TopCat.{u}) (n : ℕ) : localGood R X n (∅ : Set X) := by
@@ -86,19 +90,19 @@ theorem iff_of_iso {Y : TopCat.{u}} {B : Set Y} (i : ∀ k, relativeHomology R X
       obtain ⟨x, hx, j, hj⟩ := hpt y hy
       exact ⟨x, hx, j.hom, hj⟩) hB
 
-theorem of_convex {n : ℕ} (hn : 1 ≤ n) {C : Set (EU.{u} n)} (hC : Convex ℝ C)
-    (hCc : IsCompact C) : localGood R (TopCat.of (EU n)) n C := by
+theorem of_convex {n : ℕ} (hn : 1 ≤ n) {C : Set (EuclideanSpaceULift.{u} n)} (hC : Convex ℝ C)
+    (hCc : IsCompact C) : localGood R (TopCat.of (EuclideanSpaceULift n)) n C := by
   rcases C.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
   · exact empty _ _
   · exact of_mono_ptRes (fun i hi => isZero_relativeHomology_compl_convex R hC hCc ⟨x, hx⟩ hi) hx
       (have := isIso_ptRes_of_convex R hn hC hCc hx n; inferInstance)
 
-theorem singleton {n : ℕ} (hn : 1 ≤ n) (x : EU.{u} n) :
-    localGood R (TopCat.of (EU n)) n {x} :=
+theorem singleton {n : ℕ} (hn : 1 ≤ n) (x : EuclideanSpaceULift.{u} n) :
+    localGood R (TopCat.of (EuclideanSpaceULift n)) n {x} :=
   of_convex hn (convex_singleton x) isCompact_singleton
 
 end localGood
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Local
 
 end

@@ -1,8 +1,13 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
+
+public section
 
 set_option autoImplicit false
 
@@ -12,30 +17,6 @@ open Set Filter Manifold Bundle
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
-
-private theorem graph_tangent_eq_of_range_le
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (P : E →L[ℝ] ℂ) (L₁ L₂ : ℂ →L[ℝ] E) (R₁ R₂ : ℂ →L[ℝ] ℂ)
-    (h₁ : P.comp (L₁.comp R₁) = ContinuousLinearMap.id ℝ ℂ)
-    (h₂ : P.comp (L₂.comp R₂) = ContinuousLinearMap.id ℝ ℂ)
-    (hrange : LinearMap.range L₂.toLinearMap ≤ LinearMap.range L₁.toLinearMap) :
-    L₁.comp R₁ = L₂.comp R₂ := by
-  have hsurj : Function.Surjective (P.comp L₁) := by
-    intro v
-    exact ⟨R₁ v, congrArg (fun A : ℂ →L[ℝ] ℂ => A v) h₁⟩
-  have hinj : Function.Injective (P.comp L₁) :=
-    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mpr hsurj
-  ext v
-  obtain ⟨w, hw⟩ := hrange (LinearMap.mem_range_self L₂.toLinearMap (R₂ v))
-  change L₁ w = L₂ (R₂ v) at hw
-  have heq : R₁ v = w := by
-    apply hinj
-    change P (L₁ (R₁ v)) = P (L₁ w)
-    rw [hw]
-    exact (congrArg (fun A : ℂ →L[ℝ] ℂ => A v) h₁).trans
-      (congrArg (fun A : ℂ →L[ℝ] ℂ => A v) h₂).symm
-  change L₁ (R₁ v) = L₂ (R₂ v)
-  rw [heq, hw]
 
 private theorem graph_coordinate_derivatives
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -75,11 +56,6 @@ private theorem graph_coordinate_derivatives
   rw [← ContinuousLinearMap.comp_assoc]
   exact hFR
 
-/-- Distinct immersed maps with a common tangent plane have equal chart-height
-values and full derivatives in the same projection coordinates. Only a tangent
-range inclusion is needed once both actual projection inverse germs exist.
-The source points may coincide, and no source disjointness or common-map
-assumption is imposed. -/
 theorem chart_height_value_fderiv_eq_of_tangent_range_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
@@ -150,7 +126,8 @@ theorem chart_height_value_fderiv_eq_of_tangent_range_le
   obtain ⟨hP₁, hh₁⟩ := graph_coordinate_derivatives hX₁ proj height e₁ he₁ ha hei₁ x₀
   obtain ⟨hP₂, hh₂⟩ := graph_coordinate_derivatives hX₂ proj height e₂ he₂ hb hei₂ x₀
   rw [← hy] at hP₂ hh₂
-  have hT := graph_tangent_eq_of_range_le proj (fderiv ℝ X₁ a) (fderiv ℝ X₂ b)
+  have hT := Analysis.comp_eq_comp_of_rightInverse_of_range_le proj
+    (fderiv ℝ X₁ a) (fderiv ℝ X₂ b)
     (fderiv ℝ e₁.symm y) (fderiv ℝ e₂.symm y) hP₁ hP₂ hrangeX
   refine ⟨?_, ?_⟩
   · change height (X₁ (e₁.symm y) - x₀) = height (X₂ (e₂.symm y) - x₀)

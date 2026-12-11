@@ -1,17 +1,41 @@
-import DifferentialGeometry.Topology.LoopSpace.RegularHomotopy
-import DifferentialGeometry.Topology.LoopSpace.RegularMetric
-import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
-import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+module
 
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Topology.LoopSpace.RegularHomotopy
+public import DifferentialGeometry.Topology.LoopSpace.RegularMetric
+public import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
 
-
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -143,9 +167,6 @@ theorem exists_uniform_regular_retracted_loop_homotopy (e : M → F)
       hp.map (hcont.comp (continuous_id.prodMk continuous_const))
     rw [hzero] at hj
     exact FreeLoop.nullhomotopic_of_homotopic ((FreeLoop.homotopic_iff_joined _ _).mpr hj) hk
-
-
-
 
 theorem exists_uniform_regular_loop_homotopy (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e) (hemb : _root_.Topology.IsEmbedding e)

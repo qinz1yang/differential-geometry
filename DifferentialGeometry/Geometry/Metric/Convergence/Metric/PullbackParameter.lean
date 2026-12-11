@@ -1,15 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -26,17 +27,17 @@ theorem metricDerivNormSupOn_pullback_continuousOn [I.Boundaryless]
     (hY : ContMDiff (𝓘(ℝ, P).prod I) I ∞ (fun p : P × M => Y p.1 p.2))
     (R : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) (r : ℕ) :
     ContinuousOn (fun q => metricDerivNormSupOn K r
-      (Diffeomorph.pullbackMetricCross (g q) (Y q)) (g q) R) A := by
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g q) (Y q)) (g q) R) A := by
   apply metricDerivNormSupOn_continuousOn
-    (fun q => Diffeomorph.pullbackMetricCross (g q) (Y q)) g (fun _ => R)
+    (fun q => DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g q) (Y q)) g (fun _ => R)
     (U := univ) _ hK (subset_univ K) r
   intro x _
   refine ⟨(extChartAt I x).target, isOpen_extChartAt_target x,
     (extChartAt I x).map_source (mem_extChartAt_source x), Subset.rfl, ?_⟩
   intro i j
-  refine ⟨?_, chartGramOnE_joint_contDiffOn g A hg x i j, ?_⟩
-  · exact chartGramOnE_pullback_joint_contDiffOn g A hg Y (by simpa using hY) x i j
-  · exact (chartGramOnE_contDiffOn R x i j).comp contDiffOn_snd (fun q hq => hq.2)
+  refine ⟨?_, Family.chartGramOnE_joint_contDiffOn g A hg x i j, ?_⟩
+  · exact Family.chartGramOnE_pullback_joint_contDiffOn g A hg Y (by simpa using hY) x i j
+  · exact (Coordinates.chartGramOnE_contDiffOn R x i j).comp contDiffOn_snd (fun q hq => hq.2)
 
 variable {Q : Type*} [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
@@ -51,7 +52,7 @@ theorem metricDerivNormSupOn_pullback_tendstoUniformlyOn [I.Boundaryless]
     {p₀ : P} (hY₀ : Y p₀ = _root_.Diffeomorph.refl I M ∞)
     (R : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) (r : ℕ) :
     TendstoUniformlyOn (fun p t => metricDerivNormSupOn K r
-      (Diffeomorph.pullbackMetricCross (g t) (Y p)) (g t) R)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) (Y p)) (g t) R)
       (fun _ => 0) (𝓝 p₀) J := by
   have htime : ContMDiff (𝓘(ℝ, P × Q).prod I) (𝓘(ℝ, Q).prod I) ∞
       (fun p : (P × Q) × M => (p.1.2, p.2)) :=
@@ -69,22 +70,22 @@ theorem metricDerivNormSupOn_pullback_tendstoUniformlyOn [I.Boundaryless]
     (fun q : P × Q => g q.2) (univ ×ˢ J) hg'
     (fun q : P × Q => Y q.1) (hY.comp hparam) R hK r
   have hzero (t : Q) : metricDerivNormSupOn K r
-      (Diffeomorph.pullbackMetricCross (g t) (Y p₀)) (g t) R = 0 := by
-    rw [hY₀, Diffeomorph.pullbackMetricCross_refl, metricDerivNormSupOn_self]
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) (Y p₀)) (g t) R = 0 := by
+    rw [hY₀, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_refl, DerivativeNorm.metricDerivNormSupOn_self]
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
   obtain ⟨W, hW, hsmall⟩ := hJ.mem_uniformity_of_prod
     (f := fun p t => metricDerivNormSupOn K r
-      (Diffeomorph.pullbackMetricCross (g t) (Y p)) (g t) R)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) (Y p)) (g t) R)
     hc (mem_univ p₀) (Metric.dist_mem_uniformity hε)
   rw [nhdsWithin_univ] at hW
   filter_upwards [hW] with p hp
   intro t ht
   have hh : dist (metricDerivNormSupOn K r
-      (Diffeomorph.pullbackMetricCross (g t) (Y p)) (g t) R)
-      (metricDerivNormSupOn K r (Diffeomorph.pullbackMetricCross (g t) (Y p₀)) (g t) R) < ε :=
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) (Y p)) (g t) R)
+      (metricDerivNormSupOn K r (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g t) (Y p₀)) (g t) R) < ε :=
     hsmall p hp t ht
   rw [hzero] at hh
   simpa only [dist_comm] using hh
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence

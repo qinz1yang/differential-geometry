@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.Trace
+module
 
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Covariant
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle
+open DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -33,11 +37,10 @@ def ricciVariationFromConnectionRHSInFrame
     (∑ k : Idx, nablaGammaDt t x i k k j)
 
 def RicciVariationFormulaInFrameOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nablaGammaDt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M)
     (i j : Idx),
     HasDerivWithinAt
       (fun s : Real => ricciCompInFrame (I := I) S frame s x i j)
@@ -47,12 +50,11 @@ def RicciVariationFormulaInFrameOn
       (t : Real)
 
 def RicciVariationFormulaInFrameOnLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (u : Set M)
     (nablaGammaDt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall i j : Idx,
       HasDerivWithinAt
@@ -63,14 +65,13 @@ def RicciVariationFormulaInFrameOnLocal
         (t : Real)
 
 def RicciEvolutionEquationInFrameOnLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (u : Set M)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real) : Prop :=
-  forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M), x ∈
+  forall (t : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.RegularTime D) (x : M), x ∈
     u ->
     forall i j : Idx,
       HasDerivWithinAt
@@ -83,15 +84,15 @@ def RicciEvolutionEquationInFrameOnLocal
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciVariationFormulaInFrameOn_of_local_cover
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
     {u : Set M}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (nablaGammaDt : Real -> M -> Idx -> Idx -> Idx -> Idx -> Real)
     (hcover : forall x : M, x ∈ u)
     (hlocal : RicciVariationFormulaInFrameOnLocal
-      (I := I) S frame u nablaGammaDt) :
-    RicciVariationFormulaInFrameOn (I := I) S frame nablaGammaDt := by
+      (I := I) S D frame u nablaGammaDt) :
+    RicciVariationFormulaInFrameOn (I := I) S D frame nablaGammaDt := by
   intro t x i j
   exact hlocal t x (hcover x) i j
 
@@ -106,7 +107,6 @@ def nablaGammaDtFromNabla2RicInFrame
         nabla2Ric t x d l i j)
 
 section CoordinateConnectionVariation
-
 
 section RaisedContractAlgebra
 
@@ -314,6 +314,15 @@ theorem raised_contract_covD_of_inv_zero
     (B := B) (dB := dB) (k := k) (i := i) (j := j)]
   simp [hzero]
 
+omit [DecidableEq Idx] in
+private theorem covD3_reverse_perm
+    (Γ : Idx → Idx → Real) (N dN : Idx → Idx → Idx → Real)
+    (i j l : Idx) :
+    covD3 Γ (fun a b c => N c b a) (fun a b c => dN c b a) i j l =
+      covD3 Γ N dN l j i := by
+  unfold covD3
+  ring
+
 theorem covD3_lowerRHS
     (Γ : ι -> ι -> Real) (N dN : ι -> ι -> ι -> Real)
     (i j l : ι) :
@@ -429,126 +438,67 @@ private theorem trace23_contract_covD_of_inv_zero
 
 end RaisedContractAlgebra
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-private theorem ricci_mdiffAt_finset_sum
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> Real) {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f i) x) :
-    MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      change MDifferentiableAt I 𝓘(Real, Real) (fun _ : M => (0 : Real)) x
-      exact mdifferentiableAt_const
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(Real, Real) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := ih hft
-      have hadd : MDifferentiableAt I 𝓘(Real, Real) (f i + t.sum f) x := hfi.add hsum
-      simpa [Finset.sum_insert, hit] using hadd
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_finset_sum
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> Real)
+private theorem metricTrace_deriv_eq_sum
+    {ι : Type*} [Fintype ι]
+    (G : M → ι → ι → Real) (B : M → ι → ι → Real)
     {x : M} (v : TangentSpace I x)
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f i) x) :
-    mvfderiv (I := I) (t.sum f) x v =
-      t.sum (fun i => mvfderiv (I := I) (f i) x v) := by
+    (hG : ∀ a b : ι, MDifferentiableAt I 𝓘(Real, Real) (fun y : M => G y a b) x)
+    (hB : ∀ a b : ι, MDifferentiableAt I 𝓘(Real, Real) (fun y : M => B y a b) x) :
+    mvfderiv (I := I) (fun y : M => ∑ k : ι, ∑ l : ι, G y k l * B y k l) x v =
+      ∑ k : ι, ∑ l : ι,
+        (mvfderiv (I := I) (fun y : M => G y k l) x v * B x k l +
+          G x k l * mvfderiv (I := I) (fun y : M => B y k l) x v) := by
   classical
-  induction t using Finset.induction_on with
-  | empty =>
+  have hsumfun :
+      (fun y : M => ∑ k : ι, ∑ l : ι, G y k l * B y k l) =
+        ((Finset.univ : Finset ι).sum
+          (fun k y => ∑ l : ι, G y k l * B y k l)) := by
+    ext y
+    simp
+  rw [hsumfun]
+  rw [mvfderiv_finset_sum_real (I := I)
+    (t := (Finset.univ : Finset ι))
+    (f := fun k y => ∑ l : ι, G y k l * B y k l)
+    (x := x) (v := v)]
+  · refine Finset.sum_congr rfl fun k _ => ?_
+    have hsumfun_l :
+        (fun y : M => ∑ l : ι, G y k l * B y k l) =
+          ((Finset.univ : Finset ι).sum
+            (fun l y => G y k l * B y k l)) := by
+      ext y
       simp
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(Real, Real) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := by
-        exact ricci_mdiffAt_finset_sum (I := I) t f hft
-      calc
-        mvfderiv (I := I) ((insert i t).sum f) x v
-            = mvfderiv (I := I) (f i + t.sum f) x v := by
-              simp [Finset.sum_insert, hit]
-        _ = mvfderiv (I := I) (f i) x v +
-              mvfderiv (I := I) (t.sum f) x v := by
-              have hadd := congr($(mvfderiv_add
-                (I := I) (g := f i) (g' := t.sum f)
-                (x := x) hfi hsum) v)
-              simpa [Pi.add_apply] using hadd
-        _ = (insert i t).sum (fun j => mvfderiv (I := I) (f j) x v) := by
-              rw [ih hft]
-              simp [Finset.sum_insert, hit]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_mul
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hg : MDifferentiableAt I 𝓘(Real, Real) g x) :
-    mvfderiv (I := I) (fun y : M => f y * g y) x v =
-      f x * mvfderiv (I := I) g x v +
-        mvfderiv (I := I) f x v * g x := by
-  change mvfderiv (I := I) (f * g) x v =
-      f x * mvfderiv (I := I) g x v +
-        mvfderiv (I := I) f x v * g x
-  have hprod := congrArg (fun L => L v) (mvfderiv_mul (I := I) hf hg)
-  simpa only [add_apply, smul_apply, smul_eq_mul, mul_comm] using hprod
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_add
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hg : MDifferentiableAt I 𝓘(Real, Real) g x) :
-    mvfderiv (I := I) (fun y : M => f y + g y) x v =
-      mvfderiv (I := I) f x v + mvfderiv (I := I) g x v := by
-  change mvfderiv (I := I) (f + g) x v = _
-  have hadd := congr($(mvfderiv_add
-    (I := I) (g := f) (g' := g) (x := x) hf hg) v)
-  exact hadd
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_neg
-    {f : M -> Real} {x : M} (v : TangentSpace I x) :
-    mvfderiv (I := I) (fun y : M => -f y) x v =
-      -mvfderiv (I := I) f x v := by
-  change mvfderiv (I := I) (-f) x v = _
-  have hneg := congrArg (fun L => L v) (mvfderiv_neg (I := I) (g := f) (x := x))
-  exact hneg
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_sub
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hg : MDifferentiableAt I 𝓘(Real, Real) g x) :
-    mvfderiv (I := I) (fun y : M => f y - g y) x v =
-      mvfderiv (I := I) f x v - mvfderiv (I := I) g x v := by
-  change mvfderiv (I := I) (f - g) x v = _
-  have hsub := congrArg (fun L => L v) (mvfderiv_sub (I := I) hf hg)
-  exact hsub
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_congr_eventually
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[nhds x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
+    rw [hsumfun_l]
+    rw [mvfderiv_finset_sum_real (I := I)
+      (t := (Finset.univ : Finset ι))
+      (f := fun l y => G y k l * B y k l)
+      (x := x) (v := v)]
+    · refine Finset.sum_congr rfl fun l _ => ?_
+      rw [Geometry.Operator.mvfderiv_mul (I := I) (v := v)
+        (f := fun y : M => G y k l)
+        (h := fun y : M => B y k l)
+        (hG k l) (hB k l)]
+      ring
+    · intro l _hl
+      exact (hG k l).mul (hB k l)
+  · intro k _hk
+    have hsumfun_l :
+        (fun y : M => ∑ l : ι, G y k l * B y k l) =
+          ((Finset.univ : Finset ι).sum
+            (fun l y => G y k l * B y k l)) := by
+      ext y
+      simp
+    rw [hsumfun_l]
+    exact MDifferentiableAt.sum (I := I)
+      (t := (Finset.univ : Finset ι))
+      (f := fun l y => G y k l * B y k l)
+      (fun l _hl => (hG k l).mul (hB k l))
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+theorem contractedTraceFirstThird_covDeriv_eq_nabla2RicTrace
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -560,115 +510,55 @@ theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
       MDifferentiableAt I 𝓘(Real, Real) (fun y : M => nablaRic t y a b c) x)
     (hginv_zero : ∀ k l : Idx,
       inverseMetricCovDerivCompInFrame (I := I) gInv
-        (S.family.connection t) frame hframe t x d k l = 0) :
+        (S.connection t) frame hframe t x d k l = 0) :
     mvfderiv (I := I)
         (fun y : M => ∑ k : Idx, ∑ l : Idx,
           gInv t y k l * nablaRic t y k j l)
         x (frame d x) -
       (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t) frame hframe x d j a *
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
+            (S.connection t) frame hframe x d j a *
           (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x k a l)) =
       ∑ k : Idx, ∑ l : Idx,
         gInv t x k l *
           ricciSecondCovDerivCompInFrame
             (I := I) S frame hframe nablaRic t x d k j l := by
   classical
-  let Γ : Idx -> Idx -> Real := fun up low =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-      (S.family.connection t) frame hframe x d low up
-  let G : Idx -> Idx -> Real := fun k l => gInv t x k l
-  let dG : Idx -> Idx -> Real := fun k l =>
+  let Γ : Idx → Idx → Real := fun up low =>
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
+      (S.connection t) frame hframe x d low up
+  let G : Idx → Idx → Real := fun k l => gInv t x k l
+  let dG : Idx → Idx → Real := fun k l =>
     mvfderiv (I := I) (fun y : M => gInv t y k l) x (frame d x)
-  let N : Idx -> Idx -> Idx -> Real := fun a b c => nablaRic t x a b c
-  let dN : Idx -> Idx -> Idx -> Real := fun a b c =>
+  let N : Idx → Idx → Idx → Real := fun a b c => nablaRic t x a b c
+  let dN : Idx → Idx → Idx → Real := fun a b c =>
     mvfderiv (I := I) (fun y : M => nablaRic t y a b c) x (frame d x)
-  have hderiv :
-      mvfderiv (I := I)
-          (fun y : M => ∑ k : Idx, ∑ l : Idx,
-            gInv t y k l * nablaRic t y k j l)
-          x (frame d x) =
+  have hderiv : mvfderiv (I := I)
+      (fun y : M => ∑ k : Idx, ∑ l : Idx,
+        gInv t y k l * nablaRic t y k j l)
+      x (frame d x) =
         ∑ k : Idx, ∑ l : Idx,
-          (dG k l * N k j l + G k l * dN k j l) := by
-    have hsumfun :
-        (fun y : M => ∑ k : Idx, ∑ l : Idx,
-          gInv t y k l * nablaRic t y k j l) =
-          ((Finset.univ : Finset Idx).sum
-            (fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y k j l)) := by
-      ext y
-      simp
-    rw [hsumfun]
-    rw [ricci_mvfderiv_finset_sum (I := I)
-      (t := (Finset.univ : Finset Idx))
-      (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y k j l)
-      (x := x) (v := frame d x)]
-    · refine Finset.sum_congr rfl fun k _ => ?_
-      have hsumfun_l :
-          (fun y : M => ∑ l : Idx, gInv t y k l * nablaRic t y k j l) =
-            ((Finset.univ : Finset Idx).sum
-              (fun l y => gInv t y k l * nablaRic t y k j l)) := by
-        ext y
-        simp
-      rw [hsumfun_l]
-      rw [ricci_mvfderiv_finset_sum (I := I)
-        (t := (Finset.univ : Finset Idx))
-        (f := fun l y => gInv t y k l * nablaRic t y k j l)
-        (x := x) (v := frame d x)]
-      · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [ricci_mvfderiv_mul (I := I) (v := frame d x)
-          (f := fun y : M => gInv t y k l)
-          (g := fun y : M => nablaRic t y k j l)
-          (hginv_mdiff k l) (hN_mdiff k j l)]
-        simp [G, dG, N, dN]
-        ring
-      · intro l _hl
-        exact (hginv_mdiff k l).mul (hN_mdiff k j l)
-    · intro k _hk
-      have hsumfun_l :
-          (fun y : M => ∑ l : Idx, gInv t y k l * nablaRic t y k j l) =
-            ((Finset.univ : Finset Idx).sum
-              (fun l y => gInv t y k l * nablaRic t y k j l)) := by
-        ext y
-        simp
-      rw [hsumfun_l]
-      exact ricci_mdiffAt_finset_sum (I := I)
-        (t := (Finset.univ : Finset Idx))
-        (f := fun l y => gInv t y k l * nablaRic t y k j l)
-        (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff k j l))
+          (dG k l * N k j l + G k l * dN k j l) :=
+    metricTrace_deriv_eq_sum (I := I) (ι := Idx)
+      (G := fun y k l => gInv t y k l)
+      (B := fun y k l => nablaRic t y k j l)
+      (x := x) (v := frame d x)
+      (fun a b => hginv_mdiff a b)
+      (fun a b => hN_mdiff a j b)
   have hInv : ∀ k l : Idx, covDInv Γ G dG k l = 0 := by
     intro k l
     have hz := hginv_zero k l
     simpa [covDInv, Γ, G, dG, inverseMetricCovDerivCompInFrame] using hz
-  calc
-    mvfderiv (I := I)
-        (fun y : M => ∑ k : Idx, ∑ l : Idx,
-          gInv t y k l * nablaRic t y k j l)
-        x (frame d x) -
-      (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t) frame hframe x d j a *
-          (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x k a l))
-        =
-      (∑ k : Idx, ∑ l : Idx, (dG k l * N k j l + G k l * dN k j l)) -
-        (∑ a : Idx, Γ a j * (∑ k : Idx, ∑ l : Idx, G k l * N k a l)) := by
-          rw [hderiv]
-    _ = ∑ k : Idx, ∑ l : Idx, G k l * covD3 Γ N dN k j l := by
-          exact trace13_contract_covD_of_inv_zero
-            (Γ := Γ) (G := G) (dG := dG) (B := N) (dB := dN)
-            (j := j) hInv
-    _ = ∑ k : Idx, ∑ l : Idx,
-        gInv t x k l *
-          ricciSecondCovDerivCompInFrame
-            (I := I) S frame hframe nablaRic t x d k j l := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          refine Finset.sum_congr rfl fun l _ => ?_
-          dsimp [covD3, Γ, G, N, dN, ricciSecondCovDerivCompInFrame]
+  rw [hderiv]
+  change (∑ k : Idx, ∑ l : Idx, (dG k l * N k j l + G k l * dN k j l)) -
+      (∑ a : Idx, Γ a j * (∑ k : Idx, ∑ l : Idx, G k l * N k a l)) =
+    ∑ k : Idx, ∑ l : Idx, G k l * covD3 Γ N dN k j l
+  exact trace13_contract_covD_of_inv_zero Γ G dG N dN j hInv
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem contractedTrace23CovDeriv_eq_nabla2RicTrace
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
+theorem contractedTraceSecondThird_covDeriv_eq_nabla2RicTrace
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -680,115 +570,55 @@ theorem contractedTrace23CovDeriv_eq_nabla2RicTrace
       MDifferentiableAt I 𝓘(Real, Real) (fun y : M => nablaRic t y a b c) x)
     (hginv_zero : ∀ k l : Idx,
       inverseMetricCovDerivCompInFrame (I := I) gInv
-        (S.family.connection t) frame hframe t x d k l = 0) :
+        (S.connection t) frame hframe t x d k l = 0) :
     mvfderiv (I := I)
         (fun y : M => ∑ k : Idx, ∑ l : Idx,
           gInv t y k l * nablaRic t y j k l)
         x (frame d x) -
       (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t) frame hframe x d j a *
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
+            (S.connection t) frame hframe x d j a *
           (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x a k l)) =
       ∑ k : Idx, ∑ l : Idx,
         gInv t x k l *
           ricciSecondCovDerivCompInFrame
             (I := I) S frame hframe nablaRic t x d j k l := by
   classical
-  let Γ : Idx -> Idx -> Real := fun up low =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-      (S.family.connection t) frame hframe x d low up
-  let G : Idx -> Idx -> Real := fun k l => gInv t x k l
-  let dG : Idx -> Idx -> Real := fun k l =>
+  let Γ : Idx → Idx → Real := fun up low =>
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
+      (S.connection t) frame hframe x d low up
+  let G : Idx → Idx → Real := fun k l => gInv t x k l
+  let dG : Idx → Idx → Real := fun k l =>
     mvfderiv (I := I) (fun y : M => gInv t y k l) x (frame d x)
-  let N : Idx -> Idx -> Idx -> Real := fun a b c => nablaRic t x a b c
-  let dN : Idx -> Idx -> Idx -> Real := fun a b c =>
+  let N : Idx → Idx → Idx → Real := fun a b c => nablaRic t x a b c
+  let dN : Idx → Idx → Idx → Real := fun a b c =>
     mvfderiv (I := I) (fun y : M => nablaRic t y a b c) x (frame d x)
-  have hderiv :
-      mvfderiv (I := I)
-          (fun y : M => ∑ k : Idx, ∑ l : Idx,
-            gInv t y k l * nablaRic t y j k l)
-          x (frame d x) =
+  have hderiv : mvfderiv (I := I)
+      (fun y : M => ∑ k : Idx, ∑ l : Idx,
+        gInv t y k l * nablaRic t y j k l)
+      x (frame d x) =
         ∑ k : Idx, ∑ l : Idx,
-          (dG k l * N j k l + G k l * dN j k l) := by
-    have hsumfun :
-        (fun y : M => ∑ k : Idx, ∑ l : Idx,
-          gInv t y k l * nablaRic t y j k l) =
-          ((Finset.univ : Finset Idx).sum
-            (fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y j k l)) := by
-      ext y
-      simp
-    rw [hsumfun]
-    rw [ricci_mvfderiv_finset_sum (I := I)
-      (t := (Finset.univ : Finset Idx))
-      (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y j k l)
-      (x := x) (v := frame d x)]
-    · refine Finset.sum_congr rfl fun k _ => ?_
-      have hsumfun_l :
-          (fun y : M => ∑ l : Idx, gInv t y k l * nablaRic t y j k l) =
-            ((Finset.univ : Finset Idx).sum
-              (fun l y => gInv t y k l * nablaRic t y j k l)) := by
-        ext y
-        simp
-      rw [hsumfun_l]
-      rw [ricci_mvfderiv_finset_sum (I := I)
-        (t := (Finset.univ : Finset Idx))
-        (f := fun l y => gInv t y k l * nablaRic t y j k l)
-        (x := x) (v := frame d x)]
-      · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [ricci_mvfderiv_mul (I := I) (v := frame d x)
-          (f := fun y : M => gInv t y k l)
-          (g := fun y : M => nablaRic t y j k l)
-          (hginv_mdiff k l) (hN_mdiff j k l)]
-        simp [G, dG, N, dN]
-        ring
-      · intro l _hl
-        exact (hginv_mdiff k l).mul (hN_mdiff j k l)
-    · intro k _hk
-      have hsumfun_l :
-          (fun y : M => ∑ l : Idx, gInv t y k l * nablaRic t y j k l) =
-            ((Finset.univ : Finset Idx).sum
-              (fun l y => gInv t y k l * nablaRic t y j k l)) := by
-        ext y
-        simp
-      rw [hsumfun_l]
-      exact ricci_mdiffAt_finset_sum (I := I)
-        (t := (Finset.univ : Finset Idx))
-        (f := fun l y => gInv t y k l * nablaRic t y j k l)
-        (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff j k l))
+          (dG k l * N j k l + G k l * dN j k l) :=
+    metricTrace_deriv_eq_sum (I := I) (ι := Idx)
+      (G := fun y k l => gInv t y k l)
+      (B := fun y k l => nablaRic t y j k l)
+      (x := x) (v := frame d x)
+      (fun a b => hginv_mdiff a b)
+      (fun a b => hN_mdiff j a b)
   have hInv : ∀ k l : Idx, covDInv Γ G dG k l = 0 := by
     intro k l
     have hz := hginv_zero k l
     simpa [covDInv, Γ, G, dG, inverseMetricCovDerivCompInFrame] using hz
-  calc
-    mvfderiv (I := I)
-        (fun y : M => ∑ k : Idx, ∑ l : Idx,
-          gInv t y k l * nablaRic t y j k l)
-        x (frame d x) -
-      (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t) frame hframe x d j a *
-          (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x a k l))
-        =
-      (∑ k : Idx, ∑ l : Idx, (dG k l * N j k l + G k l * dN j k l)) -
-        (∑ a : Idx, Γ a j * (∑ k : Idx, ∑ l : Idx, G k l * N a k l)) := by
-          rw [hderiv]
-    _ = ∑ k : Idx, ∑ l : Idx, G k l * covD3 Γ N dN j k l := by
-          exact trace23_contract_covD_of_inv_zero
-            (Γ := Γ) (G := G) (dG := dG) (B := N) (dB := dN)
-            (j := j) hInv
-    _ = ∑ k : Idx, ∑ l : Idx,
-        gInv t x k l *
-          ricciSecondCovDerivCompInFrame
-            (I := I) S frame hframe nablaRic t x d j k l := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          refine Finset.sum_congr rfl fun l _ => ?_
-          dsimp [covD3, Γ, G, N, dN, ricciSecondCovDerivCompInFrame]
+  rw [hderiv]
+  change (∑ k : Idx, ∑ l : Idx, (dG k l * N j k l + G k l * dN j k l)) -
+      (∑ a : Idx, Γ a j * (∑ k : Idx, ∑ l : Idx, G k l * N a k l)) =
+    ∑ k : Idx, ∑ l : Idx, G k l * covD3 Γ N dN j k l
+  exact trace23_contract_covD_of_inv_zero Γ G dG N dN j hInv
 
 omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
+omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
@@ -800,117 +630,66 @@ theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
       MDifferentiableAt I 𝓘(Real, Real) (fun y : M => nablaRic t y a b c) x)
     (hginv_zero : ∀ k l : Idx,
       inverseMetricCovDerivCompInFrame (I := I) gInv
-        (S.family.connection t) frame hframe t x d k l = 0) :
+        (S.connection t) frame hframe t x d k l = 0) :
     mvfderiv (I := I)
         (fun y : M => ∑ k : Idx, ∑ l : Idx,
           gInv t y k l * nablaRic t y l k j)
         x (frame d x) -
       (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t) frame hframe x d j a *
+        DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
+            (S.connection t) frame hframe x d j a *
           (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x l k a)) =
       ∑ k : Idx, ∑ l : Idx,
         gInv t x k l *
           ricciSecondCovDerivCompInFrame
             (I := I) S frame hframe nablaRic t x d l k j := by
   classical
-  let Γ : Idx -> Idx -> Real := fun up low =>
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-      (S.family.connection t) frame hframe x d low up
-  let G : Idx -> Idx -> Real := fun k l => gInv t x k l
-  let dG : Idx -> Idx -> Real := fun k l =>
+  let Γ : Idx → Idx → Real := fun up low =>
+    DifferentialGeometry.Geometry.Coordinates.Connection.christoffelSymbolInFrame
+      (S.connection t) frame hframe x d low up
+  let G : Idx → Idx → Real := fun k l => gInv t x k l
+  let dG : Idx → Idx → Real := fun k l =>
     mvfderiv (I := I) (fun y : M => gInv t y k l) x (frame d x)
-  let N : Idx -> Idx -> Idx -> Real := fun a b c => nablaRic t x a b c
-  let dN : Idx -> Idx -> Idx -> Real := fun a b c =>
+  let N : Idx → Idx → Idx → Real := fun a b c => nablaRic t x a b c
+  let dN : Idx → Idx → Idx → Real := fun a b c =>
     mvfderiv (I := I) (fun y : M => nablaRic t y a b c) x (frame d x)
-  let B : Idx -> Idx -> Idx -> Real := fun a b c => N c b a
-  let dB : Idx -> Idx -> Idx -> Real := fun a b c => dN c b a
-  have hderiv :
-      mvfderiv (I := I)
-          (fun y : M => ∑ k : Idx, ∑ l : Idx,
-            gInv t y k l * nablaRic t y l k j)
-          x (frame d x) =
+  let B : Idx → Idx → Idx → Real := fun a b c => N c b a
+  let dB : Idx → Idx → Idx → Real := fun a b c => dN c b a
+  have hderiv : mvfderiv (I := I)
+      (fun y : M => ∑ k : Idx, ∑ l : Idx,
+        gInv t y k l * nablaRic t y l k j)
+      x (frame d x) =
         ∑ k : Idx, ∑ l : Idx,
-          (dG k l * B j k l + G k l * dB j k l) := by
-    have hsumfun :
-        (fun y : M => ∑ k : Idx, ∑ l : Idx,
-          gInv t y k l * nablaRic t y l k j) =
-          ((Finset.univ : Finset Idx).sum
-            (fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y l k j)) := by
-      ext y
-      simp
-    rw [hsumfun]
-    rw [ricci_mvfderiv_finset_sum (I := I)
-      (t := (Finset.univ : Finset Idx))
-      (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y l k j)
-      (x := x) (v := frame d x)]
-    · refine Finset.sum_congr rfl fun k _ => ?_
-      have hsumfun_l :
-          (fun y : M => ∑ l : Idx, gInv t y k l * nablaRic t y l k j) =
-            ((Finset.univ : Finset Idx).sum
-              (fun l y => gInv t y k l * nablaRic t y l k j)) := by
-        ext y
-        simp
-      rw [hsumfun_l]
-      rw [ricci_mvfderiv_finset_sum (I := I)
-        (t := (Finset.univ : Finset Idx))
-        (f := fun l y => gInv t y k l * nablaRic t y l k j)
-        (x := x) (v := frame d x)]
-      · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [ricci_mvfderiv_mul (I := I) (v := frame d x)
-          (f := fun y : M => gInv t y k l)
-          (g := fun y : M => nablaRic t y l k j)
-          (hginv_mdiff k l) (hN_mdiff l k j)]
-        simp [G, dG, N, dN, B, dB]
-        ring
-      · intro l _hl
-        exact (hginv_mdiff k l).mul (hN_mdiff l k j)
-    · intro k _hk
-      have hsumfun_l :
-          (fun y : M => ∑ l : Idx, gInv t y k l * nablaRic t y l k j) =
-            ((Finset.univ : Finset Idx).sum
-              (fun l y => gInv t y k l * nablaRic t y l k j)) := by
-        ext y
-        simp
-      rw [hsumfun_l]
-      exact ricci_mdiffAt_finset_sum (I := I)
-        (t := (Finset.univ : Finset Idx))
-        (f := fun l y => gInv t y k l * nablaRic t y l k j)
-        (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff l k j))
+          (dG k l * B j k l + G k l * dB j k l) :=
+    metricTrace_deriv_eq_sum (I := I) (ι := Idx)
+      (G := fun y k l => gInv t y k l)
+      (B := fun y k l => nablaRic t y l k j)
+      (x := x) (v := frame d x)
+      (fun a b => hginv_mdiff a b)
+      (fun a b => hN_mdiff b a j)
   have hInv : ∀ k l : Idx, covDInv Γ G dG k l = 0 := by
     intro k l
     have hz := hginv_zero k l
     simpa [covDInv, Γ, G, dG, inverseMetricCovDerivCompInFrame] using hz
+  rw [hderiv]
+  have h := trace23_contract_covD_of_inv_zero Γ G dG B dB j hInv
   calc
-    mvfderiv (I := I)
-        (fun y : M => ∑ k : Idx, ∑ l : Idx,
-          gInv t y k l * nablaRic t y l k j)
-        x (frame d x) -
-      (∑ a : Idx,
-        DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-            (S.family.connection t) frame hframe x d j a *
-          (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x l k a))
-        =
-      (∑ k : Idx, ∑ l : Idx, (dG k l * B j k l + G k l * dB j k l)) -
-        (∑ a : Idx, Γ a j * (∑ k : Idx, ∑ l : Idx, G k l * B a k l)) := by
-          rw [hderiv]
-    _ = ∑ k : Idx, ∑ l : Idx, G k l * covD3 Γ B dB j k l := by
-          exact trace23_contract_covD_of_inv_zero
-            (Γ := Γ) (G := G) (dG := dG) (B := B) (dB := dB)
-            (j := j) hInv
+    (∑ k : Idx, ∑ l : Idx, (dG k l * B j k l + G k l * dB j k l)) -
+        (∑ a : Idx, Γ a j * (∑ k : Idx, ∑ l : Idx, G k l * B a k l)) =
+      ∑ k : Idx, ∑ l : Idx, G k l * covD3 Γ B dB j k l := h
+    _ = ∑ k : Idx, ∑ l : Idx, G k l * covD3 Γ N dN l k j := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [covD3_reverse_perm]
     _ = ∑ k : Idx, ∑ l : Idx,
-        gInv t x k l *
-          ricciSecondCovDerivCompInFrame
-            (I := I) S frame hframe nablaRic t x d l k j := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          refine Finset.sum_congr rfl fun l _ => ?_
-          dsimp [covD3, Γ, G, N, dN, B, dB, ricciSecondCovDerivCompInFrame]
-          ring
+        G k l * ricciSecondCovDerivCompInFrame
+          (I := I) S frame hframe nablaRic t x d l k j := by
+      rfl
 
 omit [DecidableEq Idx] in
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-theorem contractedTrace23_mdiffAt
+theorem contractedTraceSecondThird_mdiffAt
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (nablaRic : Real -> M -> Idx -> Idx -> Idx -> Real)
     (t : Real) {x : M} (j : Idx)
@@ -930,7 +709,7 @@ theorem contractedTrace23_mdiffAt
     ext y
     simp
   rw [hsumfun]
-  refine ricci_mdiffAt_finset_sum (I := I)
+  refine MDifferentiableAt.sum (I := I)
     (t := (Finset.univ : Finset Idx))
     (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y j k l) ?_
   intro k _hk
@@ -941,7 +720,7 @@ theorem contractedTrace23_mdiffAt
     ext y
     simp
   rw [hsumfun_l]
-  exact ricci_mdiffAt_finset_sum (I := I)
+  exact MDifferentiableAt.sum (I := I)
     (t := (Finset.univ : Finset Idx))
     (f := fun l y => gInv t y k l * nablaRic t y j k l)
     (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff j k l))
@@ -950,4 +729,4 @@ end CoordinateConnectionVariation
 
 end Components
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

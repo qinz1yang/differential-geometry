@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexNeighborhood
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -8,16 +12,9 @@ open scoped _root_.Topology ContinuousMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-omit [FiniteDimensional ℝ E] in
-theorem subcomplex_space_subset (K D : SimplicialComplex ℝ E) (hDK : D.faces ⊆ K.faces) :
-    D.space ⊆ K.space := by
-  intro x hx
-  obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
-  exact K.convexHull_subset_space (hDK hs) hxs
-
 def subcomplexInclusion (K D : SimplicialComplex ℝ E) (hDK : D.faces ⊆ K.faces) :
     C(D.space, K.space) :=
-  ⟨fun x => ⟨x.1, subcomplex_space_subset K D hDK x.2⟩,
+  ⟨fun x => ⟨x.1, DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := D) hDK x.2⟩,
     continuous_subtype_val.subtype_mk _⟩
 
 omit [FiniteDimensional ℝ E] in
@@ -104,8 +101,8 @@ theorem optimal_intersection_of_eqOn_corrected_faces {n : ℕ}
     (hgp : ∀ r : Finset E, (r : Set E) ⊆ K.vertices → r.card ≤ n + 1 →
       AffineIndependent ℝ (fun a : r => w a))
     (s t : K.faces) (hs : s.1.card ≤ n + 1) (ht : t.1.card ≤ n + 1)
-    (hfs : EqOn f (correctedInterpolant K hK w H) (Subtype.val ⁻¹' convexHull ℝ (s.1 : Set E)))
-    (hft : EqOn f (correctedInterpolant K hK w H) (Subtype.val ⁻¹' convexHull ℝ (t.1 : Set E))) :
+    (hfs : EqOn f (PiecewiseLinear.Approximation.correctedInterpolant K hK w H) (Subtype.val ⁻¹' convexHull ℝ (s.1 : Set E)))
+    (hft : EqOn f (PiecewiseLinear.Approximation.correctedInterpolant K hK w H) (Subtype.val ⁻¹' convexHull ℝ (t.1 : Set E))) :
     let S := f '' (Subtype.val ⁻¹' convexHull ℝ (s.1 : Set E))
     let T := f '' (Subtype.val ⁻¹' convexHull ℝ (t.1 : Set E))
     S ∩ T = H '' convexHull ℝ (w '' ((s.1 : Set E) ∩ (t.1 : Set E))) ∨
@@ -114,7 +111,7 @@ theorem optimal_intersection_of_eqOn_corrected_faces {n : ℕ}
           Module.finrank ℝ P.direction + n + 2 ≤ s.1.card + t.1.card := by
   dsimp only
   rw [image_congr hfs, image_congr hft]
-  exact correctedInterpolant_optimal_intersection K hK w H hgp s t hs ht
+  exact PiecewiseLinear.Approximation.correctedInterpolant_optimal_intersection K hK w H hgp s t hs ht
 
 def refinedSubcomplexInclusion (K D P : SimplicialComplex ℝ E)
     (hDK : D.faces ⊆ K.faces) (hspace : P.space = D.space) : C(P.space, K.space) :=
@@ -142,16 +139,16 @@ theorem exists_local_optimal_approximation_on_subcomplex
       (hspace : P.space = D.space)
       (w : E → EuclideanSpace ℝ (Fin n))
       (H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)),
-      simplicialRefines P D ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P D ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
       (∀ s : Finset E, (s : Set E) ⊆ P.vertices → s.card ≤ n + 1 →
         AffineIndependent ℝ (fun a : s => w a)) ∧
       (∀ x ∉ U, G x = g x) ∧ (∀ x : K.space, x.1 ∈ L.space → G x = g x) ∧
       (∀ x, dist (G x) (g x) < ε) ∧
       (∀ x : D.space, G (subcomplexInclusion K D hDK x) ∈ e.source) ∧
       (∀ x : P.space, refinedSubcomplexInclusion K D P hDK hspace x ∈ B →
-        e (G (refinedSubcomplexInclusion K D P hDK hspace x)) = correctedInterpolant P hP w H x) ∧
+        e (G (refinedSubcomplexInclusion K D P hDK hspace x)) = PiecewiseLinear.Approximation.correctedInterpolant P hP w H x) ∧
       ∃ Q : SimplicialComplex ℝ E, Q.faces.Finite ∧ Q.space = P.space ∧
-        simplicialRefines Q P ∧ (∀ s ∈ Q.faces, s.card ≤ d + 1) ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines Q P ∧ (∀ s ∈ Q.faces, s.card ≤ d + 1) ∧
         ∀ s ∈ Q.faces,
           (∀ x : P.space, x.1 ∈ convexHull ℝ (s : Set E) →
             refinedSubcomplexInclusion K D P hDK hspace x ∈ B) →
@@ -161,7 +158,7 @@ theorem exists_local_optimal_approximation_on_subcomplex
   classical
   let A : Set K.space := Subtype.val ⁻¹' D.space
   have hD : D.faces.Finite := hK.subset hDK
-  have hA : IsClosed A := (isCompact_space_of_finite_faces D hD).isClosed.preimage continuous_subtype_val
+  have hA : IsClosed A := (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces D hD).isClosed.preimage continuous_subtype_val
   have hIspace := subcomplex_inf_space K D L hDK hLK
   let gD : C(D.space, EuclideanSpace ℝ (Fin n)) :=
     ⟨fun x => e (g (subcomplexInclusion K D hDK x)), e.continuousOn.comp_continuous
@@ -172,9 +169,9 @@ theorem exists_local_optimal_approximation_on_subcomplex
     rw [hIspace] at hx hy
     exact hinj hx.2 hy.2 hxy
   obtain ⟨P, hP, hspace, w, H, href, hdim, hgp, hrel, hnear, Q, hQ, hQspace, hQref, hQdim, hQaff⟩ :=
-    exists_relative_piecewise_affine_approximation D hD (D ⊓ L) (fun _ h => h.1) hd
+    PiecewiseLinear.Approximation.exists_relative_piecewise_affine_approximation D hD (D ⊓ L) (fun _ h => h.1) hd
       gD hPL hgDinj hη
-  let fD : C(D.space, EuclideanSpace ℝ (Fin n)) := (correctedInterpolant P hP w H).comp
+  let fD : C(D.space, EuclideanSpace ℝ (Fin n)) := (PiecewiseLinear.Approximation.correctedInterpolant P hP w H).comp
     ⟨Homeomorph.setCongr hspace.symm, (Homeomorph.setCongr hspace.symm).continuous⟩
   let toD : C(A, D.space) := ⟨fun x => ⟨x.1.1, x.2⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
@@ -186,7 +183,7 @@ theorem exists_local_optimal_approximation_on_subcomplex
   obtain ⟨G, hGcore, hGout, hGfix, hGnear, hGsource⟩ := hηblend hA hB hU hBU hUD g fA
     hgsourceA hgrangeA hnearA
   have hcore (x : P.space) (hx : refinedSubcomplexInclusion K D P hDK hspace x ∈ B) :
-      e (G (refinedSubcomplexInclusion K D P hDK hspace x)) = correctedInterpolant P hP w H x := by
+      e (G (refinedSubcomplexInclusion K D P hDK hspace x)) = PiecewiseLinear.Approximation.correctedInterpolant P hP w H x := by
     let y : A := ⟨refinedSubcomplexInclusion K D P hDK hspace x, by
       change x.1 ∈ D.space
       exact hspace ▸ x.2⟩
@@ -231,7 +228,7 @@ theorem exists_local_optimal_approximation
       (κ : C(P.space, K.space)) (B : Set K.space)
       (w : E → EuclideanSpace ℝ (Fin n))
       (H : EuclideanSpace ℝ (Fin n) ≃ₜ EuclideanSpace ℝ (Fin n)),
-      simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
+      DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines P K ∧ (∀ s ∈ P.faces, s.card ≤ d + 1) ∧
       A ⊆ P.space ∧ P.space ⊆ U ∧ (∀ x : P.space, (κ x).1 = x.1) ∧
       IsClosed B ∧ (Subtype.val ⁻¹' A : Set K.space) ⊆ interior B ∧
       (∀ s : Finset E, (s : Set E) ⊆ P.vertices → s.card ≤ n + 1 →
@@ -240,16 +237,16 @@ theorem exists_local_optimal_approximation
       (∀ x : K.space, x.1 ∈ L.space → G x = g x) ∧
       (∀ x, dist (G x) (g x) < ε) ∧
       (∀ x : P.space, G (κ x) ∈ e.source) ∧
-      (∀ x : P.space, κ x ∈ B → e (G (κ x)) = correctedInterpolant P hP w H x) ∧
+      (∀ x : P.space, κ x ∈ B → e (G (κ x)) = PiecewiseLinear.Approximation.correctedInterpolant P hP w H x) ∧
       ∃ Q : SimplicialComplex ℝ E, Q.faces.Finite ∧ Q.space = P.space ∧
-        simplicialRefines Q P ∧ (∀ s ∈ Q.faces, s.card ≤ d + 1) ∧
+        DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines Q P ∧ (∀ s ∈ Q.faces, s.card ≤ d + 1) ∧
         ∀ s ∈ Q.faces, (∀ x : P.space, x.1 ∈ convexHull ℝ (s : Set E) → κ x ∈ B) →
           ∃ T : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
             ∀ x : P.space, x.1 ∈ convexHull ℝ (s : Set E) → e (G (κ x)) = T x.1 := by
   classical
   obtain ⟨K₀, J, D, hK₀, hK₀space, hK₀ref, hK₀dim, -, hJK₀, hJspace, hJref,
     -, hDK₀, hDU, hAD, hAint⟩ :=
-    exists_subcomplex_neighborhood_preserving K L hK hLK hA hAK hU hAU hd
+    DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.exists_subcomplex_neighborhood_preserving K L hK hLK hA hAK hU hAU hd
   let k : K₀.space ≃ₜ K.space := Homeomorph.setCongr hK₀space
   let g₀ : C(K₀.space, M) := g.comp ⟨k, k.continuous⟩
   let U₀ : Set K₀.space := interior (Subtype.val ⁻¹' D.space)
@@ -291,13 +288,13 @@ theorem exists_local_optimal_approximation
     have hint := (hV.preimage k.symm.continuous).subset_interior_iff.mpr hvB
     intro x hx
     exact hint (hAV hx)
-  have hcore (x : P.space) (hx : κ x ∈ B) : e (G (κ x)) = correctedInterpolant P hP w H x := by
+  have hcore (x : P.space) (hx : κ x ∈ B) : e (G (κ x)) = PiecewiseLinear.Approximation.correctedInterpolant P hP w H x := by
     change e (G₀ (k.symm (k (κ₀ x)))) = _
     rw [k.symm_apply_apply]
     apply hGcore x
     change k.symm (k (κ₀ x)) ∈ closure V at hx
     rwa [k.symm_apply_apply] at hx
-  have hDref : simplicialRefines D K₀ := fun s hs => ⟨s, hDK₀ hs, subset_rfl⟩
+  have hDref : DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.simplicialRefines D K₀ := fun s hs => ⟨s, hDK₀ hs, subset_rfl⟩
   refine ⟨G, P, hP, κ, B, w, H, hPD.trans (hDref.trans hK₀ref), hPdim,
     (fun x hx => hspace.symm ▸ hAD hx), (fun x hx => hDU (hspace ▸ hx)),
     (fun _ => rfl), hB, hBint, hgp, ?_, ?_, ?_, ?_, hcore,

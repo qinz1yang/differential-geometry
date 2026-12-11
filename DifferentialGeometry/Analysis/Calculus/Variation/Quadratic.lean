@@ -1,18 +1,22 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Algebra.Support
+
+@[expose] public section
 
 section
 
@@ -81,7 +85,7 @@ end
 
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Calculus.Variation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
@@ -207,20 +211,16 @@ theorem norm_deriv_quadraticVariation_le
     _ = C * (P * (‖v‖ + ‖w‖) ^ 2 +
         2 * ‖w‖ * (‖v‖ + ‖w‖)) := by ring
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Calculus.Variation
 
 end
 
 noncomputable section
 open Set
 open scoped ContDiff
-namespace DifferentialGeometry.Analysis.Sobolev
+namespace DifferentialGeometry.Analysis.Calculus.Variation
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-local instance compactRangeFormNormedAdd : NormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-local instance compactRangeFormNormedSpace : NormedSpace ℝ (F →L[ℝ] F →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-local instance compactRangeDerivNormedAdd : NormedAddCommGroup (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) := ContinuousLinearMap.toNormedAddCommGroup
-local instance compactRangeDerivNormedSpace : NormedSpace ℝ (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) := ContinuousLinearMap.toNormedSpace
 
 theorem exists_compact_metric_range_bounds
     [FiniteDimensional ℝ F]
@@ -275,7 +275,7 @@ theorem exists_compact_metric_range_bounds
     exact (hC₁ _ hmem).trans (le_trans (le_max_left _ _) (le_max_right _ _))
   exact ⟨hVmem, hAbound, hDbound⟩
 
-end DifferentialGeometry.Analysis.Sobolev
+end DifferentialGeometry.Analysis.Calculus.Variation
 
 end
 

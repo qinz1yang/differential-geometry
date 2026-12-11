@@ -1,9 +1,16 @@
-import DifferentialGeometry.Analysis.Order.CommonProfile
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+module
+
+public import DifferentialGeometry.Analysis.Order.CommonProfile
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
+public section
+
+open DifferentialGeometry.Analysis.Order
+
 set_option autoImplicit false
 noncomputable section
-namespace GC.GeneralFlow
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem exists_two_register_cutoff_parameters
@@ -17,7 +24,7 @@ theorem exists_two_register_cutoff_parameters
       (∀ (n : ℕ) (t : ℝ), (n : ℝ) ≤ t →
         q.delta t < b n ∧ q.delta t < c n ∧
         q.delta t < b (n + 1) ∧ q.delta t < c (n + 1)) ∧
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
         (R : GeometricCutoffRecord H i q) (n : ℕ),
         (n : ℝ) ≤ H.time i.succ →
         ∀ α : (H.event i).transition.trace.tubes.Index,
@@ -34,4 +41,4 @@ theorem exists_two_register_cutoff_parameters
   exact ⟨(R.delta_le α).trans_lt hb₀, (R.delta_le α).trans_lt hc₀,
     (R.delta_le α).trans_lt hb₁, (R.delta_le α).trans_lt hc₁⟩
 
-end GC.GeneralFlow
+end DifferentialGeometry.RicciFlow.Surgery

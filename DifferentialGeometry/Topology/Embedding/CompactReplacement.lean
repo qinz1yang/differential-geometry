@@ -1,6 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Topology.Piecewise
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Topology.Separation.Hausdorff
+
+public section
 
 open Set
 
@@ -9,7 +13,7 @@ namespace Topology.IsEmbedding
 variable {X Y Z : Type*} [TopologicalSpace X] [CompactSpace X]
   [TopologicalSpace Y] [T2Space Y] [TopologicalSpace Z]
 
-theorem exists_replacement_of_isClosed
+private theorem exists_replacement_of_isClosed
     {e g : X → Y} (he : IsEmbedding e) {D : Set X} (hD : IsClosed D)
     (hg : ContinuousOn g D) (hginj : InjOn g D)
     (hboundary : EqOn g e (frontier D))

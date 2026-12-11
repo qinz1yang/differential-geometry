@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellAssemblyFixture
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.BentTetrahedraModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+
+public section
 
 open Set
 

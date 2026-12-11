@@ -1,14 +1,15 @@
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Dual.Defs
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+
+@[expose] public section
+
 
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -26,7 +27,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Integral.Measure
 
 noncomputable local instance modelEndomorphismNormedAddCommGroup :
     NormedAddCommGroup (E →L[ℝ] E) :=
@@ -54,15 +54,15 @@ noncomputable local instance modelTrilinearEndomorphismNormedSpace :
 
 def ricciEndo (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) : TangentSpace I x →ₗ[ℝ] TangentSpace I x where
-  toFun Z := riemannOp (LeviCivita (I := I) g) x Z v w
+  toFun Z := riemannOp (leviCivitaConnection (I := I) g) x Z v w
   map_add' Z Z' := by
-    have h := (riemannOp (LeviCivita (I := I) g) x).map_add Z Z'
+    have h := (riemannOp (leviCivitaConnection (I := I) g) x).map_add Z Z'
     have happ := congrArg
       (fun (φ : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) =>
         φ v w) h
     simp [add_apply]
   map_smul' c Z := by
-    have h := (riemannOp (LeviCivita (I := I) g) x).map_smul c Z
+    have h := (riemannOp (leviCivitaConnection (I := I) g) x).map_smul c Z
     have happ := congrArg
       (fun (φ : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) =>
         φ v w) h
@@ -72,7 +72,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 @[simp] lemma ricciEndo_apply (g : SmoothRiemannianMetric I M) (x : M)
     (v w Z : TangentSpace I x) :
-    ricciEndo (I := I) g x v w Z = riemannOp (LeviCivita (I := I) g) x Z v w := rfl
+    ricciEndo (I := I) g x v w Z = riemannOp (leviCivitaConnection (I := I) g) x Z v w := rfl
 
 def ricciTensorBilin (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
@@ -84,10 +84,10 @@ def ricciTensorBilin (g : SmoothRiemannianMetric I M) (x : M) :
           ricciEndo (I := I) g x v w + ricciEndo (I := I) g x v' w := by
         apply LinearMap.ext
         intro Z
-        change riemannOp (LeviCivita (I := I) g) x Z (v + v') w =
-          riemannOp (LeviCivita (I := I) g) x Z v w +
-            riemannOp (LeviCivita (I := I) g) x Z v' w
-        rw [(riemannOp (LeviCivita (I := I) g) x Z).map_add v v']
+        change riemannOp (leviCivitaConnection (I := I) g) x Z (v + v') w =
+          riemannOp (leviCivitaConnection (I := I) g) x Z v w +
+            riemannOp (leviCivitaConnection (I := I) g) x Z v' w
+        rw [(riemannOp (leviCivitaConnection (I := I) g) x Z).map_add v v']
         rfl
       change LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x (v + v') w) =
         LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v w) +
@@ -98,9 +98,9 @@ def ricciTensorBilin (g : SmoothRiemannianMetric I M) (x : M) :
       have hsmul : ricciEndo (I := I) g x (c • v) w = c • ricciEndo (I := I) g x v w := by
         apply LinearMap.ext
         intro Z
-        change riemannOp (LeviCivita (I := I) g) x Z (c • v) w =
-          c • riemannOp (LeviCivita (I := I) g) x Z v w
-        rw [(riemannOp (LeviCivita (I := I) g) x Z).map_smul c v]
+        change riemannOp (leviCivitaConnection (I := I) g) x Z (c • v) w =
+          c • riemannOp (leviCivitaConnection (I := I) g) x Z v w
+        rw [(riemannOp (leviCivitaConnection (I := I) g) x Z).map_smul c v]
         rfl
       change LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x (c • v) w) =
         c • LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v w)
@@ -111,10 +111,10 @@ def ricciTensorBilin (g : SmoothRiemannianMetric I M) (x : M) :
           ricciEndo (I := I) g x v w + ricciEndo (I := I) g x v w' := by
         apply LinearMap.ext
         intro Z
-        change riemannOp (LeviCivita (I := I) g) x Z v (w + w') =
-          riemannOp (LeviCivita (I := I) g) x Z v w +
-            riemannOp (LeviCivita (I := I) g) x Z v w'
-        exact ((riemannOp (LeviCivita (I := I) g) x Z v).map_add w w')
+        change riemannOp (leviCivitaConnection (I := I) g) x Z v (w + w') =
+          riemannOp (leviCivitaConnection (I := I) g) x Z v w +
+            riemannOp (leviCivitaConnection (I := I) g) x Z v w'
+        exact ((riemannOp (leviCivitaConnection (I := I) g) x Z v).map_add w w')
       change LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v (w + w')) =
         LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v w) +
           LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v w')
@@ -124,9 +124,9 @@ def ricciTensorBilin (g : SmoothRiemannianMetric I M) (x : M) :
       have hsmul : ricciEndo (I := I) g x v (c • w) = c • ricciEndo (I := I) g x v w := by
         apply LinearMap.ext
         intro Z
-        change riemannOp (LeviCivita (I := I) g) x Z v (c • w) =
-          c • riemannOp (LeviCivita (I := I) g) x Z v w
-        exact ((riemannOp (LeviCivita (I := I) g) x Z v).map_smul c w)
+        change riemannOp (leviCivitaConnection (I := I) g) x Z v (c • w) =
+          c • riemannOp (leviCivitaConnection (I := I) g) x Z v w
+        exact ((riemannOp (leviCivitaConnection (I := I) g) x Z v).map_smul c w)
       change LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v (c • w)) =
         c • LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v w)
       rw [hsmul, map_smul, smul_eq_mul])
@@ -139,7 +139,7 @@ omit [SigmaCompactSpace M] in
       LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v w) :=
   rfl
 
-private def ricciTensorAuxClm (g : SmoothRiemannianMetric I M) (x : M) :
+def ricciTensorAuxClm (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →ₗ[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   let _ : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
@@ -186,13 +186,13 @@ theorem ricciTensor_apply_basisSum (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
     ricciTensor (I := I) g x v w =
       ∑ i : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-          (riemannOp (LeviCivita (I := I) g) x
-            (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) v w) i := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+          (riemannOp (leviCivitaConnection (I := I) g) x
+            (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) v w) i := by
   classical
   rw [ricciTensor_apply]
   rw [LinearMap.trace_eq_matrix_trace ℝ
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) (ricciEndo (I := I) g x v w)]
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) (ricciEndo (I := I) g x v w)]
   unfold Matrix.trace
   refine Finset.sum_congr rfl ?_
   intro i _
@@ -218,17 +218,17 @@ theorem ricciTensor_apply_smooth_basisSum (g : SmoothRiemannianMetric I M)
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hB : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)))
-    (x : M) (hBx : ∀ i, B i x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i) :
+    (x : M) (hBx : ∀ i, B i x = DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i) :
     ricciTensor (I := I) g x (Y x) (Z x) =
       ∑ i : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr
-          (riemannSec (LeviCivita (I := I) g) (B i) Y Z x) i := by
+        (DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x).repr
+          (riemannSec (leviCivitaConnection (I := I) g) (B i) Y Z x) i := by
   classical
   rw [ricciTensor_apply_basisSum]
   refine Finset.sum_congr rfl ?_
   intro i _
-  rw [show DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i = B i x from (hBx i).symm,
-      riemannOp_apply_smooth (cov := LeviCivita (I := I) g) (hB i) hY hZ]
+  rw [show DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x i = B i x from (hBx i).symm,
+      riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) (hB i) hY hZ]
 
 lemma trace_eq_zero_of_skew_dual
     {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
@@ -298,7 +298,7 @@ lemma trace_eq_zero_of_skew_dual
         = -LinearMap.trace ℝ V (sharp ∘ₗ F.dualMap ∘ₗ flat) := htr_eq
       _ = -LinearMap.trace ℝ (Module.Dual ℝ V) F.dualMap := by rw [htr_cyc]
       _ = -LinearMap.trace ℝ V F := by rw [htr_dualMap]
-  linarith
+  linarith only [hself_neg]
 
 section MetricSkewSection
 
@@ -307,15 +307,18 @@ variable [CompleteSpace E]
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 private lemma covApply_smooth_section
     {Y : Π b : M, TangentSpace I b} {Z : Π b : M, TangentSpace I b}
     (g : SmoothRiemannianMetric I M)
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
-    ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (LeviCivita (I := I) g) Y Z)) := by
+    ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply (leviCivitaConnection (I := I) g) Y Z)) := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   have hZ_le : ContMDiff I (I.prod 𝓘(ℝ, E)) ((∞ : WithTop ℕ∞) + 1) (T% Z) := by simpa using hZ
   intro x
-  exact (covApply_contMDiffOn (cov := LeviCivita (I := I) g) hY hZ_le).contMDiffAt
+  exact (covApply_contMDiffOn (cov := leviCivitaConnection (I := I) g) hY hZ_le).contMDiffAt
     (Filter.univ_mem)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -353,17 +356,17 @@ private lemma inner_mdiffAt_scalar
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 private lemma metric_compat_one
     (g : SmoothRiemannianMetric I M)
     {Y Z W : Π b : M, TangentSpace I b} {x : M}
-    (_hY : MDiffAt (T% Y) x)
     (hZ : MDiffAt (T% Z) x) (hW : MDiffAt (T% W) x) :
     mvfderiv (I := I) (fun b => g.inner b (Z b) (W b)) x (Y x) =
-      g.inner x (covApply (LeviCivita (I := I) g) Y Z x) (W x) +
-        g.inner x (Z x) (covApply (LeviCivita (I := I) g) Y W x) := by
+      g.inner x (covApply (leviCivitaConnection (I := I) g) Y Z x) (W x) +
+        g.inner x (Z x) (covApply (leviCivitaConnection (I := I) g) Y W x) := by
   classical
   have hmc :=
-    (LeviCivita_isMetricCompatible (I := I) g).apply hZ hW (Y x)
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hZ hW (Y x)
   have hext_eq : mvfderiv (I := I) (fun b => g.inner b (Z b) (W b)) x (Y x) =
       (mfderiv I 𝓘(ℝ) (fun b : M => g.inner b (Z b) (W b)) x) (Y x) := rfl
   rw [hext_eq, hmc]
@@ -372,21 +375,22 @@ private lemma metric_compat_one
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 private lemma mvfderiv_inner_eq_globally
     (g : SmoothRiemannianMetric I M)
     {Y Z W : Π b : M, TangentSpace I b}
-    (hY_glob : MDiff (T% Y))
     (hZ_glob : MDiff (T% Z)) (hW_glob : MDiff (T% W)) :
     (fun b : M => mvfderiv (I := I) (fun b' => g.inner b' (Z b') (W b')) b (Y b)) =
       (fun b : M =>
-        g.inner b (covApply (LeviCivita (I := I) g) Y Z b) (W b) +
-          g.inner b (Z b) (covApply (LeviCivita (I := I) g) Y W b)) := by
+        g.inner b (covApply (leviCivitaConnection (I := I) g) Y Z b) (W b) +
+          g.inner b (Z b) (covApply (leviCivitaConnection (I := I) g) Y W b)) := by
   funext b
-  exact metric_compat_one g (hY_glob b) (hZ_glob b) (hW_glob b)
+  exact metric_compat_one g (hZ_glob b) (hW_glob b)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 private lemma metric_compat_two
     (g : SmoothRiemannianMetric I M)
     {X Y Z W : Π b : M, TangentSpace I b} {x : M}
@@ -397,21 +401,20 @@ private lemma metric_compat_two
     mvfderiv (I := I)
         (fun b : M => mvfderiv (I := I) (fun b' => g.inner b' (Z b') (W b')) b (Y b))
         x (X x) =
-      g.inner x (covApply (LeviCivita (I := I) g) X
-                   (covApply (LeviCivita (I := I) g) Y Z) x) (W x) +
-        g.inner x (covApply (LeviCivita (I := I) g) Y Z x)
-          (covApply (LeviCivita (I := I) g) X W x) +
-        g.inner x (covApply (LeviCivita (I := I) g) X Z x)
-          (covApply (LeviCivita (I := I) g) Y W x) +
+      g.inner x (covApply (leviCivitaConnection (I := I) g) X
+                   (covApply (leviCivitaConnection (I := I) g) Y Z) x) (W x) +
+        g.inner x (covApply (leviCivitaConnection (I := I) g) Y Z x)
+          (covApply (leviCivitaConnection (I := I) g) X W x) +
+        g.inner x (covApply (leviCivitaConnection (I := I) g) X Z x)
+          (covApply (leviCivitaConnection (I := I) g) Y W x) +
         g.inner x (Z x)
-          (covApply (LeviCivita (I := I) g) X
-            (covApply (LeviCivita (I := I) g) Y W) x) := by
+          (covApply (leviCivitaConnection (I := I) g) X
+            (covApply (leviCivitaConnection (I := I) g) Y W) x) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov
-  have hY_glob : MDiff (T% Y) := hY.mdifferentiable (by simp)
+  set cov := leviCivitaConnection (I := I) g with hcov
   have hZ_glob : MDiff (T% Z) := hZ.mdifferentiable (by simp)
   have hW_glob : MDiff (T% W) := hW.mdifferentiable (by simp)
-  have hsec_eq := mvfderiv_inner_eq_globally g hY_glob hZ_glob hW_glob
+  have hsec_eq := mvfderiv_inner_eq_globally (Y := Y) g hZ_glob hW_glob
   have hLHS_rw : mvfderiv (I := I)
         (fun b : M => mvfderiv (I := I) (fun b' => g.inner b' (Z b') (W b')) b (Y b))
         x (X x) =
@@ -471,13 +474,14 @@ private lemma metric_compat_two
     (covApply_smooth_section g hY hZ x).mdifferentiableAt (by simp)
   have hcovYW_at : MDiffAt (T% (covApply cov Y W)) x :=
     (covApply_smooth_section g hY hW x).mdifferentiableAt (by simp)
-  have hmc1 := metric_compat_one g hX_at hcovYZ_at hW_at
-  have hmc2 := metric_compat_one g hX_at hZ_at hcovYW_at
+  have hmc1 := metric_compat_one (Y := X) g hcovYZ_at hW_at
+  have hmc2 := metric_compat_one (Y := X) g hZ_at hcovYW_at
   rw [hmc1, hmc2]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] in
 theorem riemannSec_metric_skew
     (g : SmoothRiemannianMetric I M)
     {X Y Z W : Π b : M, TangentSpace I b} {x : M}
@@ -485,10 +489,10 @@ theorem riemannSec_metric_skew
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W)) :
-    g.inner x (riemannSec (LeviCivita (I := I) g) X Y Z x) (W x) +
-      g.inner x (Z x) (riemannSec (LeviCivita (I := I) g) X Y W x) = 0 := by
+    g.inner x (riemannSec (leviCivitaConnection (I := I) g) X Y Z x) (W x) +
+      g.inner x (Z x) (riemannSec (leviCivitaConnection (I := I) g) X Y W x) = 0 := by
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   have hxy := metric_compat_two (x := x) g hX hY hZ hW
   have hyx := metric_compat_two (x := x) g hY hX hZ hW
   have hX_at : MDiffAt (T% X) x := (hX x).mdifferentiableAt (by simp)
@@ -544,7 +548,7 @@ theorem riemannSec_metric_skew
       exact IsManifold.of_le h_le3
     exact (hX2.mlieBracket_vectorField (m := 1) (n := 2) hY2 hmin').mdifferentiableAt
       (by decide)
-  have hmc_br := metric_compat_one g hbr_mdiff hZ_at hW_at
+  have hmc_br := metric_compat_one (Y := VectorField.mlieBracket I X Y) g hZ_at hW_at
   have hsub : mvfderiv (I := I)
         (fun b : M => mvfderiv (I := I) (fun b' => g.inner b' (Z b') (W b')) b (Y b))
         x (X x) -
@@ -608,8 +612,7 @@ theorem riemannSec_metric_skew
       (covApply cov X (covApply cov Y W) x - covApply cov Y (covApply cov X W) x) -
         covApply cov (VectorField.mlieBracket I X Y) W x from rfl,
       map_sub]
-  rw [h1, h2]
-  linarith
+  rw [h1, h2, sub_add_sub_comm, hkey, sub_self]
 
 end MetricSkewSection
 
@@ -622,8 +625,8 @@ omit [SigmaCompactSpace M] in
 theorem riemannOp_metric_skew
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w Z W : TangentSpace I x) :
-    g.inner x (riemannOp (LeviCivita (I := I) g) x v w Z) W +
-      g.inner x Z (riemannOp (LeviCivita (I := I) g) x v w W) = 0 := by
+    g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w Z) W +
+      g.inner x Z (riemannOp (leviCivitaConnection (I := I) g) x v w W) = 0 := by
   classical
   set Xext := smoothExtensionTangent (I := I) x v with hXext
   set Yext := smoothExtensionTangent (I := I) x w with hYext
@@ -641,16 +644,16 @@ theorem riemannOp_metric_skew
   have hYx : Yext x = w := smoothExtensionTangent_eq x w
   have hZx : Zext x = Z := smoothExtensionTangent_eq x Z
   have hWx : Wext x = W := smoothExtensionTangent_eq x W
-  have hRZ : riemannOp (LeviCivita (I := I) g) x v w Z =
-      riemannSec (LeviCivita (I := I) g) Xext Yext Zext x := by
+  have hRZ : riemannOp (leviCivitaConnection (I := I) g) x v w Z =
+      riemannSec (leviCivitaConnection (I := I) g) Xext Yext Zext x := by
     rw [show v = Xext x from hXx.symm, show w = Yext x from hYx.symm,
         show Z = Zext x from hZx.symm,
-        riemannOp_apply_smooth (cov := LeviCivita (I := I) g) hX hY hZ]
-  have hRW : riemannOp (LeviCivita (I := I) g) x v w W =
-      riemannSec (LeviCivita (I := I) g) Xext Yext Wext x := by
+        riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) hX hY hZ]
+  have hRW : riemannOp (leviCivitaConnection (I := I) g) x v w W =
+      riemannSec (leviCivitaConnection (I := I) g) Xext Yext Wext x := by
     rw [show v = Xext x from hXx.symm, show w = Yext x from hYx.symm,
         show W = Wext x from hWx.symm,
-        riemannOp_apply_smooth (cov := LeviCivita (I := I) g) hX hY hW]
+        riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) hX hY hW]
   rw [hRZ, hRW]
   rw [show Z = Zext x from hZx.symm, show W = Wext x from hWx.symm]
   exact riemannSec_metric_skew g hX hY hZ hW
@@ -664,19 +667,19 @@ variable [CompleteSpace E]
 private def riemannOpEndo
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x where
-  toFun Z := riemannOp (LeviCivita (I := I) g) x v w Z
+  toFun Z := riemannOp (leviCivitaConnection (I := I) g) x v w Z
   map_add' Z Z' := by
-    have h := (riemannOp (LeviCivita (I := I) g) x v w).map_add Z Z'
+    have h := (riemannOp (leviCivitaConnection (I := I) g) x v w).map_add Z Z'
     simp
   map_smul' c Z := by
-    have h := (riemannOp (LeviCivita (I := I) g) x v w).map_smul c Z
+    have h := (riemannOp (leviCivitaConnection (I := I) g) x v w).map_smul c Z
     simp
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 @[simp] private lemma riemannOpEndo_apply
     (g : SmoothRiemannianMetric I M) (x : M) (v w Z : TangentSpace I x) :
-    riemannOpEndo (I := I) g x v w Z = riemannOp (LeviCivita (I := I) g) x v w Z := rfl
+    riemannOpEndo (I := I) g x v w Z = riemannOp (leviCivitaConnection (I := I) g) x v w Z := rfl
 
 private def gFlat (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ where
@@ -728,18 +731,17 @@ private lemma riemannOpEndo_trace_eq_zero
   classical
   apply trace_eq_zero_of_skew_dual (gFlat (I := I) g x) (gFlat_injective g x)
   intro Z W
-  change g.inner x (riemannOp (LeviCivita (I := I) g) x v w Z) W =
-    -g.inner x Z (riemannOp (LeviCivita (I := I) g) x v w W)
-  have hskew := riemannOp_metric_skew (I := I) g x v w Z W
-  linarith
+  change g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w Z) W =
+    -g.inner x Z (riemannOp (leviCivitaConnection (I := I) g) x v w W)
+  exact add_eq_zero_iff_eq_neg.mp (riemannOp_metric_skew (I := I) g x v w Z W)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma riemannOp_first_bianchi_rearranged
     (g : SmoothRiemannianMetric I M) (x : M) (v w Z : TangentSpace I x) :
-    riemannOp (LeviCivita (I := I) g) x Z v w -
-      riemannOp (LeviCivita (I := I) g) x Z w v =
-      -riemannOp (LeviCivita (I := I) g) x v w Z := by
+    riemannOp (leviCivitaConnection (I := I) g) x Z v w -
+      riemannOp (leviCivitaConnection (I := I) g) x Z w v =
+      -riemannOp (leviCivitaConnection (I := I) g) x v w Z := by
   classical
   set V := smoothExtensionTangent (I := I) x v with hV_def
   set W := smoothExtensionTangent (I := I) x w with hW_def
@@ -756,17 +758,17 @@ private lemma riemannOp_first_bianchi_rearranged
   have hZ_at : MDiffAt (T% Zext) x := (hZext x).mdifferentiableAt (by simp)
   have hV_at : MDiffAt (T% V) x := (hV x).mdifferentiableAt (by simp)
   have hW_at : MDiffAt (T% W) x := (hW x).mdifferentiableAt (by simp)
-  have hcZV : MDiffAt (T% (covApply (LeviCivita (I := I) g) Zext V)) x :=
+  have hcZV : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Zext V)) x :=
     ((covApply_smooth_section g hZext hV) x).mdifferentiableAt (by simp)
-  have hcVZ : MDiffAt (T% (covApply (LeviCivita (I := I) g) V Zext)) x :=
+  have hcVZ : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) V Zext)) x :=
     ((covApply_smooth_section g hV hZext) x).mdifferentiableAt (by simp)
-  have hcZW : MDiffAt (T% (covApply (LeviCivita (I := I) g) Zext W)) x :=
+  have hcZW : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) Zext W)) x :=
     ((covApply_smooth_section g hZext hW) x).mdifferentiableAt (by simp)
-  have hcWZ : MDiffAt (T% (covApply (LeviCivita (I := I) g) W Zext)) x :=
+  have hcWZ : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) W Zext)) x :=
     ((covApply_smooth_section g hW hZext) x).mdifferentiableAt (by simp)
-  have hcVW : MDiffAt (T% (covApply (LeviCivita (I := I) g) V W)) x :=
+  have hcVW : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) V W)) x :=
     ((covApply_smooth_section g hV hW) x).mdifferentiableAt (by simp)
-  have hcWV : MDiffAt (T% (covApply (LeviCivita (I := I) g) W V)) x :=
+  have hcWV : MDiffAt (T% (covApply (leviCivitaConnection (I := I) g) W V)) x :=
     ((covApply_smooth_section g hW hV) x).mdifferentiableAt (by simp)
   let _ : IsManifold I 2 M := by
     have h_le : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by norm_cast
@@ -818,24 +820,24 @@ private lemma riemannOp_first_bianchi_rearranged
     (X := Zext) (Y := V) (Z := W) (x := x)
     hZ_at hV_at hW_at hZ_nhd hV_nhd hW_nhd
     hcZV hcVZ hcZW hcWZ hcVW hcWV hbrZV hbrVW hbrWZ hZ_2 hV_2 hW_2
-  have hRZV : riemannSec (LeviCivita (I := I) g) Zext V W x =
-      riemannOp (LeviCivita (I := I) g) x Z v w := by
+  have hRZV : riemannSec (leviCivitaConnection (I := I) g) Zext V W x =
+      riemannOp (leviCivitaConnection (I := I) g) x Z v w := by
     rw [show Z = Zext x from hZx.symm, show v = V x from hVx.symm, show w = W x from hWx.symm,
-        riemannOp_apply_smooth (cov := LeviCivita (I := I) g) hZext hV hW]
-  have hRVW : riemannSec (LeviCivita (I := I) g) V W Zext x =
-      riemannOp (LeviCivita (I := I) g) x v w Z := by
+        riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) hZext hV hW]
+  have hRVW : riemannSec (leviCivitaConnection (I := I) g) V W Zext x =
+      riemannOp (leviCivitaConnection (I := I) g) x v w Z := by
     rw [show v = V x from hVx.symm, show w = W x from hWx.symm, show Z = Zext x from hZx.symm,
-        riemannOp_apply_smooth (cov := LeviCivita (I := I) g) hV hW hZext]
-  have hRWZ : riemannSec (LeviCivita (I := I) g) W Zext V x =
-      riemannOp (LeviCivita (I := I) g) x w Z v := by
+        riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) hV hW hZext]
+  have hRWZ : riemannSec (leviCivitaConnection (I := I) g) W Zext V x =
+      riemannOp (leviCivitaConnection (I := I) g) x w Z v := by
     rw [show w = W x from hWx.symm, show Z = Zext x from hZx.symm, show v = V x from hVx.symm,
-        riemannOp_apply_smooth (cov := LeviCivita (I := I) g) hW hZext hV]
+        riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g) hW hZext hV]
   rw [hRZV, hRVW, hRWZ] at hbianchi
-  have hswap := riemannOp_swap (LeviCivita (I := I) g) x w Z v
+  have hswap := riemannOp_swap (leviCivitaConnection (I := I) g) x w Z v
   rw [hswap] at hbianchi
-  set A := riemannOp (LeviCivita (I := I) g) x Z v w with hA
-  set B := riemannOp (LeviCivita (I := I) g) x v w Z with hB
-  set C := riemannOp (LeviCivita (I := I) g) x Z w v with hC
+  set A := riemannOp (leviCivitaConnection (I := I) g) x Z v w with hA
+  set B := riemannOp (leviCivitaConnection (I := I) g) x v w Z with hB
+  set C := riemannOp (leviCivitaConnection (I := I) g) x Z w v with hC
   change A - C = -B
   have hreorg : A + B + -C = (A - C) + B := by abel
   rw [hreorg] at hbianchi
@@ -866,7 +868,7 @@ theorem ricciTensor_symm
   rw [show LinearMap.trace ℝ (TangentSpace I x) (-riemannOpEndo (I := I) g x v w) =
       -LinearMap.trace ℝ (TangentSpace I x) (riemannOpEndo (I := I) g x v w) from map_neg _ _,
       riemannOpEndo_trace_eq_zero g x v w] at htr_diff
-  linarith
+  simpa only [neg_zero, sub_eq_zero] using htr_diff
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -919,6 +921,7 @@ variable [CompleteSpace E]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [T2Space M] [BoundarylessManifold I M] in
 theorem riemannSec_section_smooth
     (g : SmoothRiemannianMetric I M)
     {X Y Z : Π b : M, TangentSpace I b}
@@ -926,9 +929,9 @@ theorem riemannSec_section_smooth
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => riemannSec (LeviCivita (I := I) g) X Y Z b)) := by
+      (T% (fun b : M => riemannSec (leviCivitaConnection (I := I) g) X Y Z b)) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov
+  set cov := leviCivitaConnection (I := I) g with hcov
   have hcYZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply cov Y Z)) :=
     covApply_smooth_section g hY hZ
   have hcXZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply cov X Z)) :=
@@ -990,31 +993,31 @@ theorem riemannOp_section_contMDiff (g : SmoothRiemannianMetric I M) :
         (E := fun x : M =>
           TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
             TangentSpace I x)
-        b (riemannOp (LeviCivita (I := I) g) b)) := by
+        b (riemannOp (leviCivitaConnection (I := I) g) b)) := by
   classical
   apply contMDiff_continuousLinearMap_section_of_apply
     (V₂ := fun x : M =>
       TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
-    (φ := fun x : M => riemannOp (LeviCivita (I := I) g) x)
+    (φ := fun x : M => riemannOp (leviCivitaConnection (I := I) g) x)
   intro X
   apply contMDiff_continuousLinearMap_section_of_apply
     (V₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-    (φ := fun x : M => riemannOp (LeviCivita (I := I) g) x (X x))
+    (φ := fun x : M => riemannOp (leviCivitaConnection (I := I) g) x (X x))
   intro Y
   apply contMDiff_continuousLinearMap_section_of_apply
     (V₂ := fun x : M => TangentSpace I x)
-    (φ := fun x : M => riemannOp (LeviCivita (I := I) g) x (X x) (Y x))
+    (φ := fun x : M => riemannOp (leviCivitaConnection (I := I) g) x (X x) (Y x))
   intro Z
   have hsec : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (T% (fun b : M => riemannSec (LeviCivita (I := I) g) X Y Z b)) :=
+      (T% (fun b : M => riemannSec (leviCivitaConnection (I := I) g) X Y Z b)) :=
     riemannSec_section_smooth g X.contMDiff Y.contMDiff Z.contMDiff
   refine hsec.congr ?_
   intro b
   change TotalSpace.mk' E (E := TangentSpace I) b
-      (riemannOp (LeviCivita (I := I) g) b (X b) (Y b) (Z b)) =
+      (riemannOp (leviCivitaConnection (I := I) g) b (X b) (Y b) (Z b)) =
     TotalSpace.mk' E (E := TangentSpace I) b
-      (riemannSec (LeviCivita (I := I) g) X Y Z b)
-  rw [riemannOp_apply_smooth (cov := LeviCivita (I := I) g)
+      (riemannSec (leviCivitaConnection (I := I) g) X Y Z b)
+  rw [riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g)
     X.contMDiff Y.contMDiff Z.contMDiff]
 
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
@@ -1024,23 +1027,23 @@ theorem riemannOp_section_continuous (g : SmoothRiemannianMetric I M) :
         (E := fun x : M =>
           TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
             TangentSpace I x)
-        b (riemannOp (LeviCivita (I := I) g) b)) :=
+        b (riemannOp (leviCivitaConnection (I := I) g) b)) :=
   (riemannOp_section_contMDiff g).continuous
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [CompleteSpace E] in
-private lemma trace_eq_chart_sum
+lemma trace_eq_sum_chartBasis_repr
     (x : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet)
     (F : TangentSpace I b →L[ℝ] TangentSpace I b) :
     LinearMap.trace ℝ (TangentSpace I b) (F : TangentSpace I b →ₗ[ℝ] TangentSpace I b) =
       ∑ i : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
           ((trivializationAt E (TangentSpace I : M → Type _) x).continuousLinearMapAt ℝ b
-            (F (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b)))) i := by
+            (F (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b)))) i := by
   classical
   set e := trivializationAt E (TangentSpace I : M → Type _) x with he
-  set basisB := DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) x hb with hbasisB_def
+  set basisB := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily (I := I) x hb with hbasisB_def
   rw [LinearMap.trace_eq_matrix_trace ℝ basisB
       (F : TangentSpace I b →ₗ[ℝ] TangentSpace I b)]
   unfold Matrix.trace
@@ -1048,20 +1051,20 @@ private lemma trace_eq_chart_sum
   intro i _
   simp only [Matrix.diag_apply]
   rw [LinearMap.toMatrix_apply]
-  rw [show basisB i = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b from
-    DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) x hb i]
-  change (basisB.repr (F (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b))) i =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-        (e.continuousLinearMapAt ℝ b (F (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b)))) i
+  rw [show basisB i = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b from
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily_apply (I := I) x hb i]
+  change (basisB.repr (F (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b))) i =
+      ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+        (e.continuousLinearMapAt ℝ b (F (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b)))) i
   rw [hbasisB_def]
-  unfold DifferentialGeometry.Tensor.Coordinates.chartBasisFamily
+  unfold DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisFamily
   rw [Module.Basis.map_repr]
   simp only [LinearEquiv.trans_apply]
   congr 2
   change (e.continuousLinearEquivAt ℝ b hb : TangentSpace I b → E)
-      (F (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b)) =
+      (F (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b)) =
       (e.continuousLinearMapAt ℝ b : TangentSpace I b → E)
-        (F (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b))
+        (F (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b))
   rw [Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ) e hb]
 
 private noncomputable def localFrameSmoothExtension
@@ -1070,7 +1073,7 @@ private noncomputable def localFrameSmoothExtension
   classical
   set e := trivializationAt E (TangentSpace I : M → Type _) x with he_def
   have he : x ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I) x
-  have hframe := e.isLocalFrameOn_localFrame_baseSet I (⊤ : ℕ∞) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+  have hframe := e.isLocalFrameOn_localFrame_baseSet I (⊤ : ℕ∞) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
   exact (hframe.exists_contMDiffSection_eqOn_nhd e.open_baseSet he).choose
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M]
@@ -1078,11 +1081,11 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold
 private lemma localFrameSmoothExtension_eqOn_nhd (x : M) :
     let e := trivializationAt E (TangentSpace I : M → Type _) x
     ∀ᶠ b in 𝓝 x, ∀ i, (localFrameSmoothExtension (I := I) x i) b =
-      e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i b := by
+      e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i b := by
   classical
   set e := trivializationAt E (TangentSpace I : M → Type _) x with he_def
   have he : x ∈ e.baseSet := mem_baseSet_trivializationAt E (TangentSpace I) x
-  have hframe := e.isLocalFrameOn_localFrame_baseSet I (⊤ : ℕ∞) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+  have hframe := e.isLocalFrameOn_localFrame_baseSet I (⊤ : ℕ∞) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
   exact (hframe.exists_contMDiffSection_eqOn_nhd e.open_baseSet he).choose_spec
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M]
@@ -1098,14 +1101,14 @@ private noncomputable def finBasisReprAt (i : Fin (Module.finrank ℝ E)) :
   haveI : T2Space E := inferInstance
   haveI : FiniteDimensional ℝ E := inferInstance
   LinearMap.toContinuousLinearMap
-    (((LinearMap.proj i).comp ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun.toLinearMap)) : E →ₗ[ℝ] ℝ)
+    (((LinearMap.proj i).comp ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.toLinearMap)) : E →ₗ[ℝ] ℝ)
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 @[simp] private lemma finBasisReprAt_apply (i : Fin (Module.finrank ℝ E)) (v : E) :
-    finBasisReprAt (E := E) i v = ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i := by
+    finBasisReprAt (E := E) i v = ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) i := by
   classical
   unfold finBasisReprAt
-  change ((LinearMap.proj i).comp ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun.toLinearMap)) v = _
+  change ((LinearMap.proj i).comp ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).equivFun.toLinearMap)) v = _
   rw [LinearMap.comp_apply]
   simp [Module.Basis.equivFun]
 
@@ -1127,29 +1130,29 @@ theorem ricciTensor_pairing_contMDiff
       (T% (fun b : M => S i b)) := fun i =>
     localFrameSmoothExtension_contMDiff (I := I) x i
   have hS_eqOn_nhd : ∀ᶠ b in 𝓝 x, ∀ i,
-      S i b = e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i b :=
+      S i b = e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i b :=
     localFrameSmoothExtension_eqOn_nhd (I := I) x
   have hsec_smooth : ∀ i,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (T% (fun b : M => riemannSec (LeviCivita (I := I) g) (S i) Y W b)) := fun i =>
+        (T% (fun b : M => riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b)) := fun i =>
     riemannSec_section_smooth g (hS_smooth i) hY hW
   have hsummand_smooth : ∀ i,
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞
-        (fun b : M => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (e.continuousLinearMapAt ℝ b (riemannSec (LeviCivita (I := I) g) (S i) Y W b))) i) x := by
+        (fun b : M => ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+          (e.continuousLinearMapAt ℝ b (riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b))) i) x := by
     intro i
     have h_triv : ContMDiffAt I 𝓘(ℝ, E) ∞
-        (fun b : M => (e ⟨b, riemannSec (LeviCivita (I := I) g) (S i) Y W b⟩).2) x := by
-      have := (contMDiffAt_section (F := E) (E := TangentSpace I) x).mp ((hsec_smooth i) x)
+        (fun b : M => (e ⟨b, riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b⟩).2) x := by
+      have := (contMDiffAt_section_iff (F := E) (E := TangentSpace I) x).mp ((hsec_smooth i) x)
       simpa [e, trivializationAt] using this
-    have h_eq_neighborhood : ∀ᶠ b in 𝓝 x, (e ⟨b, riemannSec (LeviCivita (I := I) g) (S i) Y W b⟩).2 =
-        e.continuousLinearMapAt ℝ b (riemannSec (LeviCivita (I := I) g) (S i) Y W b) := by
+    have h_eq_neighborhood : ∀ᶠ b in 𝓝 x, (e ⟨b, riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b⟩).2 =
+        e.continuousLinearMapAt ℝ b (riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b) := by
       filter_upwards [e.open_baseSet.mem_nhds hex] with b hb
       change (Trivialization.continuousLinearEquivAt ℝ e b hb) _ = _
       rw [Trivialization.coe_continuousLinearEquivAt_eq (R := ℝ) e hb]
     have h_continuousLinearMapAt_smooth : ContMDiffAt I 𝓘(ℝ, E) ∞
         (fun b : M => e.continuousLinearMapAt ℝ b
-          (riemannSec (LeviCivita (I := I) g) (S i) Y W b)) x := by
+          (riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b)) x := by
       apply h_triv.congr_of_eventuallyEq
       filter_upwards [h_eq_neighborhood] with b hb
       exact hb.symm
@@ -1157,7 +1160,7 @@ theorem ricciTensor_pairing_contMDiff
       (finBasisReprAt (E := E) i).contMDiff
     have h_comp : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
         (fun b : M => finBasisReprAt (E := E) i
-          (e.continuousLinearMapAt ℝ b (riemannSec (LeviCivita (I := I) g) (S i) Y W b))) x :=
+          (e.continuousLinearMapAt ℝ b (riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b))) x :=
       (h_clm_smooth.contMDiffAt).comp x h_continuousLinearMapAt_smooth
     refine h_comp.congr_of_eventuallyEq ?_
     filter_upwards with b
@@ -1165,51 +1168,51 @@ theorem ricciTensor_pairing_contMDiff
   have h_decomp_nhd : ∀ᶠ b in 𝓝 x,
       ricciTensor (I := I) g b (Y b) (W b) =
         ∑ i : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-            (e.continuousLinearMapAt ℝ b (riemannSec (LeviCivita (I := I) g) (S i) Y W b))) i := by
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+            (e.continuousLinearMapAt ℝ b (riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b))) i := by
     filter_upwards [e.open_baseSet.mem_nhds hex, hS_eqOn_nhd] with b hb hSb
     have h1 : ricciTensor (I := I) g b (Y b) (W b) =
         LinearMap.trace ℝ (TangentSpace I b)
           (ricciEndo (I := I) g b (Y b) (W b)) := ricciTensor_apply g b (Y b) (W b)
     let F : TangentSpace I b →L[ℝ] TangentSpace I b :=
-      (riemannOp (LeviCivita (I := I) g) b).flip (Y b) |>.flip (W b)
+      (riemannOp (leviCivitaConnection (I := I) g) b).flip (Y b) |>.flip (W b)
     have hF_eq : (F : TangentSpace I b →ₗ[ℝ] TangentSpace I b) =
         ricciEndo (I := I) g b (Y b) (W b) := by
       apply LinearMap.ext
       intro Z
-      change F Z = riemannOp (LeviCivita (I := I) g) b Z (Y b) (W b)
+      change F Z = riemannOp (leviCivitaConnection (I := I) g) b Z (Y b) (W b)
       rfl
     rw [h1, ← hF_eq]
-    rw [trace_eq_chart_sum (I := I) (x := x) (b := b) hb F]
+    rw [trace_eq_sum_chartBasis_repr (I := I) (x := x) (b := b) hb F]
     refine Finset.sum_congr rfl ?_
     intro i _
-    have hframe_eq : e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i b =
-        DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b := by
+    have hframe_eq : e.localFrame (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i b =
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b := by
       rw [Trivialization.localFrame_apply_of_mem_baseSet (hx := hb)]
       simp only [Trivialization.basisAt, Module.Basis.map_apply,
         Trivialization.linearEquivAt_symm_apply]
       calc
-        e.symm b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-            e.symmL ℝ b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) :=
+        e.symm b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+            e.symmL ℝ b ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) :=
           (Trivialization.symmL_apply e hb _).symm
-        _ = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b := by
+        _ = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b := by
           with_unfolding_all
             rfl
-    have hSb_i : S i b = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b := (hSb i).trans hframe_eq
-    rw [show DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b = S i b from hSb_i.symm]
-    have h_F_eq : F (S i b) = riemannOp (LeviCivita (I := I) g) b (S i b) (Y b) (W b) := by
-      change ((riemannOp (LeviCivita (I := I) g) b).flip (Y b)).flip (W b) (S i b) =
-        riemannOp (LeviCivita (I := I) g) b (S i b) (Y b) (W b)
+    have hSb_i : S i b = DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b := (hSb i).trans hframe_eq
+    rw [show DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x i b = S i b from hSb_i.symm]
+    have h_F_eq : F (S i b) = riemannOp (leviCivitaConnection (I := I) g) b (S i b) (Y b) (W b) := by
+      change ((riemannOp (leviCivitaConnection (I := I) g) b).flip (Y b)).flip (W b) (S i b) =
+        riemannOp (leviCivitaConnection (I := I) g) b (S i b) (Y b) (W b)
       rfl
-    have h_F_eq_riemannSec : F (S i b) = riemannSec (LeviCivita (I := I) g) (S i) Y W b := by
+    have h_F_eq_riemannSec : F (S i b) = riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b := by
       rw [h_F_eq]
-      exact riemannOp_apply_smooth (cov := LeviCivita (I := I) g)
+      exact riemannOp_apply_smooth (cov := leviCivitaConnection (I := I) g)
         (hS_smooth i) hY hW
     rw [h_F_eq_riemannSec]
   have hsum_smooth : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun b : M => ∑ i : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          (e.continuousLinearMapAt ℝ b (riemannSec (LeviCivita (I := I) g) (S i) Y W b))) i) x := by
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
+          (e.continuousLinearMapAt ℝ b (riemannSec (leviCivitaConnection (I := I) g) (S i) Y W b))) i) x := by
     apply ContMDiffAt.sum
     intro i _
     exact hsummand_smooth i
@@ -1220,16 +1223,6 @@ theorem ricciTensor_pairing_contMDiff
 local instance ricciTensor02FiberBundle :
     FiberBundle (E →L[ℝ] E →L[ℝ] ℝ)
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  inferInstance
-
-local instance ricciTensor02VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  inferInstance
-
-local instance ricciTensor02ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) I :=
   inferInstance
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1252,7 +1245,7 @@ theorem ricciTensor_contMDiff (g : SmoothRiemannianMetric I M) :
       (fun b : M => ricciTensor (I := I) g b (Y b) (W b)) :=
     ricciTensor_pairing_contMDiff g Y.contMDiff W.contMDiff
   intro x
-  rw [contMDiffAt_section]
+  rw [contMDiffAt_section_iff]
   refine (h_scalar.contMDiffAt).congr_of_eventuallyEq ?_
   filter_upwards with y
   change ricciTensor (I := I) g y (Y y) (W y) =
@@ -1268,7 +1261,7 @@ variable [CompleteSpace E]
 
 private def riemann4 (g : SmoothRiemannianMetric I M) (x : M)
     (a b c d : TangentSpace I x) : ℝ :=
-  g.inner x (riemannOp (LeviCivita (I := I) g) x a b c) d
+  g.inner x (riemannOp (leviCivitaConnection (I := I) g) x a b c) d
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1276,7 +1269,7 @@ private lemma riemann4_swap12 (g : SmoothRiemannianMetric I M) (x : M)
     (a b c d : TangentSpace I x) :
     riemann4 (I := I) g x a b c d = -riemann4 (I := I) g x b a c d := by
   unfold riemann4
-  rw [riemannOp_swap (LeviCivita (I := I) g) x a b c]
+  rw [riemannOp_swap (leviCivitaConnection (I := I) g) x a b c]
   rw [ContinuousLinearMap.map_neg (g.inner x), neg_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1286,11 +1279,11 @@ private lemma riemann4_swap34 (g : SmoothRiemannianMetric I M) (x : M)
     riemann4 (I := I) g x a b c d = -riemann4 (I := I) g x a b d c := by
   unfold riemann4
   have hskew := riemannOp_metric_skew (I := I) g x a b c d
-  have hsymm : g.inner x c (riemannOp (LeviCivita (I := I) g) x a b d) =
-      g.inner x (riemannOp (LeviCivita (I := I) g) x a b d) c :=
-    g.symm x c (riemannOp (LeviCivita (I := I) g) x a b d)
+  have hsymm : g.inner x c (riemannOp (leviCivitaConnection (I := I) g) x a b d) =
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x a b d) c :=
+    g.symm x c (riemannOp (leviCivitaConnection (I := I) g) x a b d)
   rw [hsymm] at hskew
-  linarith
+  exact add_eq_zero_iff_eq_neg.mp hskew
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1299,26 +1292,26 @@ private lemma riemann4_bianchi (g : SmoothRiemannianMetric I M) (x : M)
     riemann4 (I := I) g x a b c e + riemann4 (I := I) g x b c a e +
       riemann4 (I := I) g x c a b e = 0 := by
   have hrear := riemannOp_first_bianchi_rearranged (I := I) g x b c a
-  have hswap := riemannOp_swap (LeviCivita (I := I) g) x a c b
+  have hswap := riemannOp_swap (leviCivitaConnection (I := I) g) x a c b
   rw [hswap] at hrear
-  have hcyc : riemannOp (LeviCivita (I := I) g) x a b c +
-      riemannOp (LeviCivita (I := I) g) x b c a +
-      riemannOp (LeviCivita (I := I) g) x c a b = 0 := by
+  have hcyc : riemannOp (leviCivitaConnection (I := I) g) x a b c +
+      riemannOp (leviCivitaConnection (I := I) g) x b c a +
+      riemannOp (leviCivitaConnection (I := I) g) x c a b = 0 := by
     have h := hrear
     rw [sub_neg_eq_add] at h
-    rw [show riemannOp (LeviCivita (I := I) g) x a b c +
-        riemannOp (LeviCivita (I := I) g) x b c a +
-        riemannOp (LeviCivita (I := I) g) x c a b =
-        (riemannOp (LeviCivita (I := I) g) x a b c +
-          riemannOp (LeviCivita (I := I) g) x c a b) +
-        riemannOp (LeviCivita (I := I) g) x b c a from by abel]
+    rw [show riemannOp (leviCivitaConnection (I := I) g) x a b c +
+        riemannOp (leviCivitaConnection (I := I) g) x b c a +
+        riemannOp (leviCivitaConnection (I := I) g) x c a b =
+        (riemannOp (leviCivitaConnection (I := I) g) x a b c +
+          riemannOp (leviCivitaConnection (I := I) g) x c a b) +
+        riemannOp (leviCivitaConnection (I := I) g) x b c a from by abel]
     rw [h]
     abel
   have hpair : riemann4 (I := I) g x a b c e + riemann4 (I := I) g x b c a e +
       riemann4 (I := I) g x c a b e =
-      g.inner x (riemannOp (LeviCivita (I := I) g) x a b c +
-        riemannOp (LeviCivita (I := I) g) x b c a +
-        riemannOp (LeviCivita (I := I) g) x c a b) e := by
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x a b c +
+        riemannOp (leviCivitaConnection (I := I) g) x b c a +
+        riemannOp (leviCivitaConnection (I := I) g) x c a b) e := by
     unfold riemann4
     rw [ContinuousLinearMap.map_add (g.inner x), ContinuousLinearMap.map_add (g.inner x)]
     simp only [add_apply]
@@ -1334,27 +1327,27 @@ private lemma riemann4_pair_symm (g : SmoothRiemannianMetric I M) (x : M)
   have b2 := riemann4_bianchi (I := I) g x c b d a
   have b3 := riemann4_bianchi (I := I) g x b d a c
   have b4 := riemann4_bianchi (I := I) g x d a c b
-  have a1_cbad := riemann4_swap12 (I := I) g x c b a d
-  have a1_bacd := riemann4_swap12 (I := I) g x b a c d
-  have a1_cbda := riemann4_swap12 (I := I) g x c b d a
-  have a1_dcba := riemann4_swap12 (I := I) g x d c b a
-  have a1_dabc := riemann4_swap12 (I := I) g x d a b c
-  have a1_dacb := riemann4_swap12 (I := I) g x d a c b
-  have a2_bcda := riemann4_swap34 (I := I) g x b c d a
-  have a2_bdca := riemann4_swap34 (I := I) g x b d c a
-  have a2_cdba := riemann4_swap34 (I := I) g x c d b a
-  have a2_abdc := riemann4_swap34 (I := I) g x a b d c
-  have a2_adcb := riemann4_swap34 (I := I) g x a d c b
-  have a2_acdb := riemann4_swap34 (I := I) g x a c d b
-  linarith
+  rw [riemann4_swap12 (I := I) g x c b a d,
+    riemann4_swap12 (I := I) g x b a c d] at b1
+  rw [riemann4_swap12 (I := I) g x c b d a,
+    riemann4_swap34 (I := I) g x b c d a,
+    riemann4_swap34 (I := I) g x b d c a,
+    riemann4_swap12 (I := I) g x d c b a,
+    riemann4_swap34 (I := I) g x c d b a] at b2
+  rw [riemann4_swap12 (I := I) g x d a b c,
+    riemann4_swap34 (I := I) g x a b d c] at b3
+  rw [riemann4_swap12 (I := I) g x d a c b,
+    riemann4_swap34 (I := I) g x a d c b,
+    riemann4_swap34 (I := I) g x a c d b] at b4
+  linarith only [b1, b2, b3, b4]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem riemannOp_inner_pair_symm
     (g : SmoothRiemannianMetric I M) (x : M)
     (v w Z W : TangentSpace I x) :
-    g.inner x (riemannOp (LeviCivita (I := I) g) x v w Z) W =
-      g.inner x (riemannOp (LeviCivita (I := I) g) x Z W v) w := by
+    g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w Z) W =
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x Z W v) w := by
   change riemann4 (I := I) g x v w Z W = riemann4 (I := I) g x Z W v w
   exact riemann4_pair_symm (I := I) g x v w Z W
 
@@ -1362,19 +1355,19 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem riemannOp_diag_symm
     (g : SmoothRiemannianMetric I M) (x : M)
     (v X Y : TangentSpace I x) :
-    g.inner x (riemannOp (LeviCivita (I := I) g) x X v v) Y =
-      g.inner x X (riemannOp (LeviCivita (I := I) g) x Y v v) := by
+    g.inner x (riemannOp (leviCivitaConnection (I := I) g) x X v v) Y =
+      g.inner x X (riemannOp (leviCivitaConnection (I := I) g) x Y v v) := by
   calc
-    g.inner x (riemannOp (LeviCivita (I := I) g) x X v v) Y =
-        g.inner x (riemannOp (LeviCivita (I := I) g) x v Y X) v :=
+    g.inner x (riemannOp (leviCivitaConnection (I := I) g) x X v v) Y =
+        g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v Y X) v :=
       riemannOp_inner_pair_symm (I := I) g x X v v Y
-    _ = g.inner x (-(riemannOp (LeviCivita (I := I) g) x Y v X)) v := by
+    _ = g.inner x (-(riemannOp (leviCivitaConnection (I := I) g) x Y v X)) v := by
       rw [riemannOp_swap]
-    _ = -g.inner x (riemannOp (LeviCivita (I := I) g) x Y v X) v := by
+    _ = -g.inner x (riemannOp (leviCivitaConnection (I := I) g) x Y v X) v := by
       simp
-    _ = g.inner x X (riemannOp (LeviCivita (I := I) g) x Y v v) := by
+    _ = g.inner x X (riemannOp (leviCivitaConnection (I := I) g) x Y v v) := by
       have hskew := riemannOp_metric_skew (I := I) g x Y v X v
-      linarith
+      rw [add_eq_zero_iff_eq_neg.mp hskew, neg_neg]
 
 end PairSymmetry
 

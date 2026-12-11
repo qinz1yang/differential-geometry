@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.PartialAtlas
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Order.CompleteLattice.Finset
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Order.CompleteLattice.Finset
+public import DifferentialGeometry.Topology.Manifold.PartialAtlas
+
+public section
+
 open Set
 
 namespace DifferentialGeometry.Topology.Manifold.AtlasOn

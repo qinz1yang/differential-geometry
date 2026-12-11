@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -63,31 +67,31 @@ theorem closedBallHomeomorphBallImage_symm_apply (c : BallChart n I M)
 
 end BallChart
 
-namespace SphereUnitFilling
+namespace ThreeManifold.ConnectedSum
 
-theorem capHomeomorph_boundary (P : S3) (z : Metric.sphere (0 : E3) 1) :
-    capHomeomorph P ((sphereBallChart P).boundaryMap (sphereAnti z)) =
+theorem capHomeomorph_boundary (P : SphereUnitFilling.S3) (z : Metric.sphere (0 : SphereUnitFilling.E3) 1) :
+    SphereUnitFilling.capHomeomorph P ((SphereUnitFilling.sphereBallChart P).boundaryMap (SphereUnitFilling.sphereAnti z)) =
       ⟨z, Metric.sphere_subset_closedBall z.2⟩ := by
-  change capToBall P ((sphereBallChart P).boundaryMap (sphereAnti z)) = ⟨z, _⟩
-  exact capToBall_boundary P z
+  change SphereUnitFilling.capToBall P ((SphereUnitFilling.sphereBallChart P).boundaryMap (SphereUnitFilling.sphereAnti z)) = ⟨z, _⟩
+  exact SphereUnitFilling.capToBall_boundary P z
 
-theorem capToBall_radialRightClamp_val (P : S3) (z : Metric.sphere (0 : E3) 1)
+theorem capToBall_radialRightClamp_val (P : SphereUnitFilling.S3) (z : Metric.sphere (0 : SphereUnitFilling.E3) 1)
     (p : ConnectedSumQuotient.CollarDomain) (hp : (p.2 : ℝ) < 0) :
-    (capToBall P (ConnectedSumQuotient.radialRightClamp (sphereBallChart P) (sphereAnti z) p) :
-      E3) = (1 + (p.2 : ℝ)) • (z : E3) := by
+    (SphereUnitFilling.capToBall P (ConnectedSumQuotient.radialRightClamp (SphereUnitFilling.sphereBallChart P) (SphereUnitFilling.sphereAnti z) p) :
+      SphereUnitFilling.E3) = (1 + (p.2 : ℝ)) • (z : SphereUnitFilling.E3) := by
   have h1 : 1 ≤ 1 - (p.2 : ℝ) := by linarith [p.2.2.2]
   have h2 : 1 - (p.2 : ℝ) ≤ 3 / 2 := by linarith [p.2.2.1]
   have hρ : 1 - (p.2 : ℝ) ∈ Set.Icc (1 : ℝ) 2 := ⟨h1, by linarith⟩
   have hmax : max 1 (1 - (p.2 : ℝ)) = 1 - (p.2 : ℝ) := max_eq_right (by linarith)
-  have hmain : (capToBall P
-      (ConnectedSumQuotient.radialRightClamp (sphereBallChart P) (sphereAnti z) p) : E3) =
-      (2 - (1 - (p.2 : ℝ))) • (z : E3) := by
-    have h := congrArg (fun w : Metric.closedBall (0 : E3) 1 => (w : E3))
-      (capToBall_radial P z h1 h2 hρ)
+  have hmain : (SphereUnitFilling.capToBall P
+      (ConnectedSumQuotient.radialRightClamp (SphereUnitFilling.sphereBallChart P) (SphereUnitFilling.sphereAnti z) p) : SphereUnitFilling.E3) =
+      (2 - (1 - (p.2 : ℝ))) • (z : SphereUnitFilling.E3) := by
+    have h := congrArg (fun w : Metric.closedBall (0 : SphereUnitFilling.E3) 1 => (w : SphereUnitFilling.E3))
+      (SphereUnitFilling.capToBall_radial P z h1 h2 hρ)
     simpa only [ConnectedSumQuotient.radialRightClamp, hmax, Subtype.coe_mk] using h
   rw [hmain]
   module
 
-end SphereUnitFilling
+end ThreeManifold.ConnectedSum
 
 end DifferentialGeometry.Topology

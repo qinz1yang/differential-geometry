@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.LocalWeakLimit
-import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
-import DifferentialGeometry.Analysis.Integration.LpNorm
+module
+
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeExistence
+
+public section
 
 set_option autoImplicit false
 
@@ -14,12 +18,10 @@ namespace DifferentialGeometry.Analysis.Sobolev
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private local instance : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
-
 theorem hasWeakPartialDeriv_of_cutoff_diffQuot_uniform_bound
     {Ω Ω₀ : Set E} (hΩ : IsOpen Ω) (hΩ₀ : IsOpen Ω₀)
     (u : Lp ℝ 2 (volume.restrict Ω))
-    {η : E → ℝ} (hη : MemLp η ∞ volume) (hηc : HasCompactSupport η)
+    {η : E → ℝ} (hη : MemLp η ∞ volume)
     (hηone : ∀ z ∈ Ω₀, η z = 1)
     (k : Fin d) {δ C : ℝ} (hδ : 0 < δ)
     (hroom : cthickening δ (tsupport η) ⊆ Ω)
@@ -35,11 +37,10 @@ theorem hasWeakPartialDeriv_of_cutoff_diffQuot_uniform_bound
     change η z ≠ 0
     rw [hηone z hz]
     exact one_ne_zero
-  have hΩ₀c : IsCompact (closure Ω₀) :=
-    hηc.of_isClosed_subset isClosed_closure hsub
   have hroom₀ : cthickening δ (closure Ω₀) ⊆ Ω :=
     (cthickening_subset_of_subset δ hsub).trans hroom
-  apply hasWeakPartialDeriv_of_diffQuot_uniform_bound_local hΩ hΩ₀ hΩ₀c hδ
+  have : NeZero d := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt k.isLt)⟩
+  apply exists_memLp_hasWeakPartialDeriv_of_uniform_diffQuot_bound hΩ hΩ₀ hδ
     hroom₀ (Lp.memLp u) k (Real.sqrt_nonneg C)
   intro h hhpos hh
   have hroomh : cthickening |h| (tsupport η) ⊆ Ω :=

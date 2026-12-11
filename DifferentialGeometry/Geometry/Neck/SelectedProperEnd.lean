@@ -1,26 +1,30 @@
-import DifferentialGeometry.Topology.Manifold.SurvivingSlabSelection
-import DifferentialGeometry.Geometry.Neck.ProperSlabEnd
+module
+
+public import DifferentialGeometry.Geometry.Neck.ProperSlabEnd
+public import DifferentialGeometry.Topology.Manifold.SurvivingSlabSelection
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 theorem exists_proper_neck_end_of_infinite_updates
-    {M ι : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M ι : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M]
-    (g : SmoothRiemannianMetric I3 M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
     (label : ℕ → ι) (i : ι) (hinfinite : {n | label n = i}.Infinite)
     (sphere : ℕ → ι → Sphere 2 → M)
     (hunchanged : ∀ n, label n ≠ i → sphere (n + 1) i = sphere n i)
-    (P : ℕ → PartialDiffeomorph IC I3 Cylinder M ∞)
+    (P : ℕ → PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P n).source)
-    (μ : ℕ → Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
+    (μ : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hlower : ∀ n z, P n (z, 0) = sphere n (label n) z)
     (hupper : ∀ n z, P n (z, 1) = sphere (n + 1) (label n) (μ n z))
     (W : ℕ → Set M) (hW : Monotone W)
@@ -36,12 +40,12 @@ theorem exists_proper_neck_end_of_infinite_updates
     ∃ s : ℕ → ℕ, StrictMono s ∧ (∀ n, label (s n) = i) ∧
       (∀ m, label m = i ↔ ∃ n, s n = m) ∧
       ∃ Θ : Cylinder → M,
-        ContMDiffOn IC I3 ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+        ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
         InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
         IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
         (let U : TopologicalSpace.Opens Cylinder :=
           ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-         IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ z)) ∧
+         IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
         Θ '' (univ ×ˢ Ici (0 : ℝ)) = ⋃ n, P (s n) '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
         Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ W 0 = range (sphere 0 i) ∩ W 0 ∧
         (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ (z, t) = P (s 0) (z, t)) ∧
@@ -65,16 +69,16 @@ theorem exists_proper_neck_end_of_infinite_updates
   exact (hb z 0 ⟨le_rfl, zero_le_one⟩).trans (hbase z)
 
 theorem exists_proper_neck_end_of_finite_updates
-    {M ι : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
+    {M ι : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
     [T2Space M]
-    (g : SmoothRiemannianMetric I3 M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ} (heps : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
     (label : ℕ → ι) (hlabels : (range label).Finite)
     (sphere : ℕ → ι → Sphere 2 → M)
     (hunchanged : ∀ n i, label n ≠ i → sphere (n + 1) i = sphere n i)
-    (P : ℕ → PartialDiffeomorph IC I3 Cylinder M ∞)
+    (P : ℕ → PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P n).source)
-    (μ : ℕ → Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
+    (μ : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hlower : ∀ n z, P n (z, 0) = sphere n (label n) z)
     (hupper : ∀ n z, P n (z, 1) = sphere (n + 1) (label n) (μ n z))
     (W : ℕ → Set M) (hW : Monotone W)
@@ -89,12 +93,12 @@ theorem exists_proper_neck_end_of_finite_updates
       P n '' (univ ×ˢ Icc (0 : ℝ) 1)) :
     ∃ i : ι, ∃ s : ℕ → ℕ, StrictMono s ∧ (∀ n, label (s n) = i) ∧
       ∃ Θ : Cylinder → M,
-        ContMDiffOn IC I3 ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+        ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
         InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
         IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
         (let U : TopologicalSpace.Opens Cylinder :=
           ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-         IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ z)) ∧
+         IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
         Θ '' (univ ×ˢ Ici (0 : ℝ)) = ⋃ n, P (s n) '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
         Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ W 0 = range (sphere 0 i) ∩ W 0 ∧
         (∀ z, Θ (z, 0) = sphere 0 i z) ∧
@@ -111,4 +115,4 @@ theorem exists_proper_neck_end_of_finite_updates
       point neck hcontrolled hband
   exact ⟨i, t, ht, hlabelt, Θ, hsm, hi, hp, he, hr, hinitial, hb, hscalar⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

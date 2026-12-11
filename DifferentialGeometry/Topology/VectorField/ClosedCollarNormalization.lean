@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.CollarNormalization
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
+module
+
+public import DifferentialGeometry.Topology.Manifold.Interval.Tangent
+public import DifferentialGeometry.Topology.VectorField.CollarNormalization
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+
+public section
 
 set_option autoImplicit false
 open Set Function Bundle Manifold TopologicalSpace
@@ -71,7 +75,7 @@ theorem exists_closedCollarNormalization
           -(DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc (κ q).val.2 (W (κ q)).2) / a.val⟩ :
             TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
       intro q
-      apply Bundle.contMDiffAt_totalSpace.mpr
+      apply Bundle.contMDiffAt_totalSpace_iff.mpr
       refine ⟨(contMDiff_snd.comp contMDiff_subtype_val) q, ?_⟩
       convert hnormal q using 1
       simp only [mfld_simps]

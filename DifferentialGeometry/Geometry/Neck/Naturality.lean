@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Neck.InsertionInput
+module
+
+public import DifferentialGeometry.Geometry.Neck.InsertionInput
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck.datumIsometry
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
@@ -53,7 +55,7 @@ theorem normalizedMetric_eq (F : datumIsometry d d') : d'.normalizedMetric = d.n
   congr 1
   have hh := congrArg (fun G : SmoothRiemannianMetric I F.source =>
     G.inner (sourceMap F q) (mfderiv IC I d.map q u) (mfderiv IC I d.map q v)) F.metric_eq
-  erw [Diffeomorph.pullbackMetricCross_inner] at hh
+  erw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at hh
   change g'.inner (F.equiv (sourceMap F q)).val
       (mfderiv I J F.equiv (sourceMap F q) (mfderiv IC I d.map q u))
       (mfderiv I J F.equiv (sourceMap F q) (mfderiv IC I d.map q v)) =

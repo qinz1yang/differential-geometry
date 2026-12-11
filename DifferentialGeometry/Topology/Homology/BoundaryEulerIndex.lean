@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.VectorField.BoundaryEulerFromIndex
-import DifferentialGeometry.Topology.VectorField.PrescribedOutwardBoundary
-import DifferentialGeometry.Topology.VectorField.BoundaryCollarPullback
+module
+
+public import DifferentialGeometry.Topology.VectorField.BoundaryCollarPullback
+public import DifferentialGeometry.Topology.VectorField.BoundaryEulerFromIndex
+public import DifferentialGeometry.Topology.VectorField.PrescribedOutwardBoundary
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Filter Manifold
 open scoped ContDiff Topology
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.VectorField
 namespace DifferentialGeometry.Homology
 
@@ -19,8 +23,8 @@ theorem eulerChar_intrinsicBoundary_eq_of_dimension_ge_two
       (1 - (-1 : ℤ) ^ (d + 2)) * eulerChar K (TopCat.of M) := by
   let I := 𝓡∂ (d + 2)
   let B := BoundaryManifold I M
-  let J := HasSmoothBoundary.boundaryModel I
-  let _ : J.Boundaryless := HasSmoothBoundary.boundaryIBoundaryless
+  let J := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I
+  let _ : J.Boundaryless := DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryIBoundaryless
   let _ : IsManifold J ∞ B := BoundaryManifold.isManifold (I := I)
   let _ : BoundarylessManifold J B := inferInstance
   have hK : IsCompact (I.boundary M) := (I.isClosed_boundary (n := ∞) (by simp)).isCompact

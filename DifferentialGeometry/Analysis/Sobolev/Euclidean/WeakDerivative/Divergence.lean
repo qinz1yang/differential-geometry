@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+public section
 
 noncomputable section
 
@@ -40,17 +44,6 @@ theorem HasWeakDiv.const_smul
   rw [heq, integral_const_mul, h phi hphi hphi_cpt hphi_sub]
   simp only [mul_assoc, integral_const_mul, mul_neg]
 
-private theorem integrable_mul_partial
-    {Omega : Set E} {f phi : E → ℝ}
-    (hf : LocallyIntegrable f (volume.restrict Omega))
-    (hphi : ContDiff ℝ (⊤ : ℕ∞) phi) (hphi_cpt : HasCompactSupport phi) (i : Fin d) :
-    Integrable (fun x => f x * (fderiv ℝ phi x) (EuclideanSpace.single i 1))
-      (volume.restrict Omega) := by
-  simpa only [smul_eq_mul] using
-    hf.integrable_smul_right_of_hasCompactSupport
-      ((hphi.continuous_fderiv (by simp)).clm_apply continuous_const)
-      (hphi_cpt.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1))
-
 theorem HasWeakDiv.add
     {Omega : Set E} {f g : E → ℝ} {F G : E → E}
     (h : HasWeakDiv f F Omega) (h' : HasWeakDiv g G Omega)
@@ -61,9 +54,17 @@ theorem HasWeakDiv.add
     HasWeakDiv (f + g) (F + G) Omega := by
   intro phi hphi hphi_cpt hphi_sub
   have hF_int := integrable_finsetSum Finset.univ
-    (fun i _ => integrable_mul_partial (hF i) hphi hphi_cpt i)
+    (fun i _ => (by
+      simpa only [smul_eq_mul] using
+        (hF i).integrable_smul_right_of_hasCompactSupport
+          ((hphi.continuous_fderiv (by simp)).clm_apply continuous_const)
+          (hphi_cpt.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1))))
   have hG_int := integrable_finsetSum Finset.univ
-    (fun i _ => integrable_mul_partial (hG i) hphi hphi_cpt i)
+    (fun i _ => (by
+      simpa only [smul_eq_mul] using
+        (hG i).integrable_smul_right_of_hasCompactSupport
+          ((hphi.continuous_fderiv (by simp)).clm_apply continuous_const)
+          (hphi_cpt.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1))))
   have hf_int : Integrable (fun x => f x * phi x) (volume.restrict Omega) := by
     simpa only [smul_eq_mul] using
       hf.integrable_smul_right_of_hasCompactSupport hphi.continuous hphi_cpt
@@ -113,11 +114,19 @@ theorem HasWeakDiv.comm
       integral_congr_ae (Eventually.of_forall fun x => by dsimp only; rw [hcomm x i])
     linarith
   have hG_int : ∀ i : Fin d, Integrable (fun x => G x i * D i x)
-      (volume.restrict Omega) := fun i => integrable_mul_partial (hG i) hphi hphi_cpt i
+      (volume.restrict Omega) := fun i => (by
+      simpa only [smul_eq_mul] using
+        (hG i).integrable_smul_right_of_hasCompactSupport
+          ((hphi.continuous_fderiv (by simp)).clm_apply continuous_const)
+          (hphi_cpt.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)))
   have hF_int : ∀ i : Fin d,
       Integrable (fun x => F x i * (fderiv ℝ (D l) x) (EuclideanSpace.single i 1))
         (volume.restrict Omega) :=
-    fun i => integrable_mul_partial (hF i) (hD l) (hD_cpt l) i
+    fun i => (by
+      simpa only [smul_eq_mul] using
+        (hF i).integrable_smul_right_of_hasCompactSupport
+          (((hD l).continuous_fderiv (by simp)).clm_apply continuous_const)
+          ((hD_cpt l).fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)))
   change (∫ x in Omega, ∑ i : Fin d, G x i * D i x) = _
   rw [integral_finsetSum _ (fun i _ => hG_int i)]
   simp_rw [hparts_int, Finset.sum_neg_distrib]

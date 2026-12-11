@@ -1,10 +1,16 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Harnack
-import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
-import DifferentialGeometry.External.DeGiorgi.Support.IterationConstants
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.Algebra.Order.Group.OrderIso
-import Mathlib.Topology.Order.Lattice
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+unused instance arguments removed; the statements so generalized are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Harnack
+public import DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
+public import DifferentialGeometry.External.DeGiorgi.Support.IterationConstants
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Algebra.Order.Group.OrderIso
+public import Mathlib.Topology.Order.Lattice
+
+@[expose] public section
 
 /-!
 # Holder Local Bounds
@@ -108,6 +114,7 @@ theorem localMoserPrefactor_le_holderConstant
     nlinarith [abs_nonneg (CHarnack d), hlocal_nonneg, hB_nonneg, hweak_nonneg]
   simpa [localMoserPrefactor, B] using hroot_le.trans hB_le
 
+omit [NeZero d] in
 theorem moserHolderNorm_nonneg
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
     {u : E → ℝ} {p₀ : ℝ} (hp₀ : 1 < p₀) :
@@ -259,6 +266,7 @@ theorem harnack_on_ball_ae_pos
   rw [essSup_congr_ae hv_ae_half, essInf_congr_ae hv_ae_half] at hbase
   exact hbase
 
+omit [NeZero d] in
 theorem solution_aestronglyMeasurable_on
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
     {u : E → ℝ} (hsol : IsSolution A.1 u)

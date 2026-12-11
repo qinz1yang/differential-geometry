@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+module
+
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import DifferentialGeometry.Topology.Homology.SingularPair
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology HomologicalComplex Simplicial
 
@@ -9,7 +13,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -19,7 +23,6 @@ abbrev singularHomologyMap {X Y : TopCat.{u}} (f : X ⟶ Y) (n : ℕ) : singular
 lemma singularHomologyMap_eq_homologyMap {X Y : TopCat.{u}} (f : X ⟶ Y) (n : ℕ) :
     singularHomologyMap R f n = homologyMap ((singularChainFunctor R).map f) n := rfl
 
-@[simp]
 lemma singularHomologyMap_id (X : TopCat.{u}) (n : ℕ) : singularHomologyMap R (𝟙 X) n = 𝟙 _ :=
   CategoryTheory.Functor.map_id _ _
 
@@ -192,7 +195,7 @@ abbrev reducedHomologyZeroInclusion (X : TopCat.{u}) : reducedHomologyZero R X �
 
 instance (X : TopCat.{u}) : Mono (reducedHomologyZeroInclusion R X) := inferInstance
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma reducedHomologyZeroInclusion_ε (X : TopCat.{u}) : reducedHomologyZeroInclusion R X ≫ ε R X = 0 := kernel.condition _
 
 def reducedHomologyZeroMap {X Y : TopCat.{u}} (f : X ⟶ Y) : reducedHomologyZero R X ⟶ reducedHomologyZero R Y :=
@@ -239,14 +242,6 @@ lemma reducedHomologyZeroIso_hom {X Y : Type u} [TopologicalSpace X] [Topologica
 def reducedHomologyZeroIsoOfHomeomorph {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     reducedHomologyZero R (TopCat.of X) ≅ reducedHomologyZero R (TopCat.of Y) :=
   reducedHomologyZeroIso R e.toHomotopyEquiv
-
-theorem isZero_reducedHomologyZero_of_pathConnected (X : TopCat.{u}) [PathConnectedSpace X] :
-    IsZero (reducedHomologyZero R X) :=
-  (isZero_zero _).of_iso (kernel.ofMono (ε R X))
-
-theorem isZero_reducedHomologyZero_of_contractible (X : Type u) [TopologicalSpace X] [ContractibleSpace X] :
-    IsZero (reducedHomologyZero R (TopCat.of X)) :=
-  isZero_reducedHomologyZero_of_pathConnected R (TopCat.of X)
 
 section two
 
@@ -463,7 +458,7 @@ lemma δred_comp_reducedHomologyZeroMap : δred R X A ≫ reducedHomologyZeroMap
   rw [← cancel_mono (reducedHomologyZeroInclusion R X), Category.assoc, reducedHomologyZeroMap_ι, δred_ι_assoc, zero_comp]
   exact (pair X A).homologyδ_comp R 1 0 rfl
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma reducedHomologyZeroMap_comp_relπ : reducedHomologyZeroMap R (incl X A) ≫ (reducedHomologyZeroInclusion R X ≫ relπ R X A 0) = 0 := by
   rw [reducedHomologyZeroMap_ι_assoc]
   have h : singularHomologyMap R (incl X A) 0 ≫ relπ R X A 0 = 0 := (pair X A).homologyMap_hom_homologyπ R 0
@@ -489,4 +484,4 @@ theorem les_red_exact₃ :
     (ShortComplex.mk (relπ R X A 1) (δred R X A) (relπ_comp_δred R X A)).Exact :=
   exact_kernelLift₃ (les_exact₃ R X A 0) (ε R (TopCat.of A)) (δ_comp_ε R X A)
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology

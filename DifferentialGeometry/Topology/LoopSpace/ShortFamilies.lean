@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
-import DifferentialGeometry.Topology.LoopSpace.RegularContractibleNearby
-import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
+public import DifferentialGeometry.Topology.LoopSpace.RegularContractibleNearby
+public import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -23,9 +20,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M] [Nonempty M]
-
-
-
 
 theorem exists_short_loop_and_family_filling (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ e)
@@ -61,7 +55,10 @@ theorem exists_short_loop_and_family_filling (g : SmoothRiemannianMetric 𝓘(�
     ((continuous_regularLoop_inclusion e he₁ hemb).comp hΓ)
   let Δ : X → regularLoop E M := fun k => (regularContractibleLoopConst (q k)).val
   have hΔ : Continuous Δ :=
-    ((continuous_regularContractibleLoop_iff e he₁ _).mp
+    ((continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := regularContractibleLoopConst (E := E) (M := M))
+      (t₂ := regularLoopTopology e he₁)).mp
       (continuous_regularContractibleLoopConst e he₁)).comp hq
   have hclose (k : X) (θ : loopCircle) :
       riemannianEDistOf g ((Δ k).val θ) ((Γ k).val θ) < ENNReal.ofReal ε := by

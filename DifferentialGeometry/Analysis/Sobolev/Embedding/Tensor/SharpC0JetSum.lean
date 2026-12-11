@@ -1,29 +1,27 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
-import Mathlib.Algebra.Order.Chebyshev
+module
 
-open DifferentialGeometry.TensorMetric
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (riemannianFiberNormSq)
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
-noncomputable section
+section
 
-
-open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter Topology Metric
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 
-open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Tensor
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -38,14 +36,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private lemma mem_chartImagePOUTsupport_of_pou_pos
     (α : M) {y : EuclN}
-    (hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α)
+    (hy_target : y ∈ Chart.chartTargetEuclid (I := I) (M := M) α)
     (hpos : 0 < (chartAtlasPOU I M α : M → ℝ)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) :
-    y ∈ chartImagePOUTsupport (I := I) (M := M) α := by
+    y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α := by
   obtain ⟨z, hz_target, hz_eq⟩ := hy_target
   set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
   have hx_support : x ∈ tsupport
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
     subset_tsupport _ (ne_of_gt hpos)
   have hsymm : (toEuclidean (E := E)).symm y = z := by
@@ -61,11 +59,11 @@ omit [BoundarylessManifold I M] in
 private theorem eLpNorm_abs_rawPullR_ball_le_tensorL2Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {y₀ : EuclN} {R c : ℝ} (hc_pos : 0 < c)
-    (hball_sub : Metric.ball y₀ R ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hball_sub : Metric.ball y₀ R ⊆ Chart.chartTargetEuclid (I := I) (M := M) α)
     (hρ_lb : ∀ y ∈ Metric.ball y₀ R,
       c ≤ (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ (S : SmoothCcTensor g r s)
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r s)
       (Idx : Fin r → Fin (Module.finrank ℝ E))
       (Jdx : Fin s → Fin (Module.finrank ℝ E)),
       eLpNorm (fun z => |tensorComponentEuclideanChart (I := I) (M := M) g r s S α Idx Jdx z|) 2
@@ -103,7 +101,7 @@ private theorem eLpNorm_abs_rawPullR_ball_le_tensorL2Norm
     rw [hX_def]
     exact h_key.trans (mul_le_mul_of_nonneg_left h_blk (zero_le))
   set L : ℝ := tensorL2Norm (I := I) (M := M) g r s S.toFun with hL_def
-  have hL_nn : 0 ≤ L := tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun
+  have : 0 ≤ L := tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun
   have h_hs_ne : tensorPouSobolevHsNorm (I := I) (M := M) g 0 S ≠ ⊤ :=
     (tensorPouSobolevHsNorm_lt_top (I := I) (M := M) g 0 S).ne
   have h_rhs_ne :
@@ -150,45 +148,71 @@ private theorem eLpNorm_abs_rawPullR_ball_le_tensorL2Norm
         calc X.toReal ≤ Real.sqrt c⁻¹ * (CA * L) := hXr_le
           _ = (Real.sqrt c⁻¹ * CA) * L := by ring
 
+private theorem sharpRawPullCenter_eLpNorm_toReal_le_mul_sum
+    {X : Type*} [MeasurableSpace X] (μ : Measure X) (t : Finset ℕ)
+    (F : X → ℝ) (Z : ℕ → X → ℝ) (A : ℝ) (L : ℕ → ℝ)
+    (hA : 0 ≤ A) (hL : ∀ i ∈ t, 0 ≤ L i)
+    (hF : AEStronglyMeasurable F μ)
+    (hpt : ∀ᵐ x ∂μ, ‖F x‖ ≤ A * ∑ i ∈ t, Z i x)
+    (hZ : ∀ i ∈ t, eLpNorm (Z i) 2 μ ≤ ENNReal.ofReal (L i)) :
+    (eLpNorm F 2 μ).toReal ≤ A * ∑ i ∈ t, L i := by
+  classical
+  have h_mono : eLpNorm F 2 μ ≤ eLpNorm (A • ∑ i ∈ t, Z i) 2 μ := by
+    refine eLpNorm_mono_ae hF (hpt.mono (fun x hx => ?_))
+    simpa only [Pi.smul_apply, Finset.sum_apply, smul_eq_mul, Real.norm_eq_abs] using
+      hx.trans (le_abs_self (A * ∑ i ∈ t, Z i x))
+  have hbound : eLpNorm F 2 μ ≤ ENNReal.ofReal (A * ∑ i ∈ t, L i) := by
+    calc eLpNorm F 2 μ
+        ≤ eLpNorm (A • ∑ i ∈ t, Z i) 2 μ := h_mono
+      _ = ENNReal.ofReal A * eLpNorm (∑ i ∈ t, Z i) 2 μ := by
+          rw [eLpNorm_const_smul, Real.eNorm_eq_ofReal hA]
+      _ ≤ ENNReal.ofReal A * ∑ i ∈ t, eLpNorm (Z i) 2 μ :=
+          mul_le_mul_right (eLpNorm_sum_le (by norm_num)) _
+      _ ≤ ENNReal.ofReal A * ∑ i ∈ t, ENNReal.ofReal (L i) :=
+          mul_le_mul_right (Finset.sum_le_sum hZ) _
+      _ = ENNReal.ofReal (A * ∑ i ∈ t, L i) := by
+          rw [ENNReal.ofReal_mul hA, ENNReal.ofReal_sum_of_nonneg hL]
+  exact ENNReal.toReal_le_of_le_ofReal (mul_nonneg hA (Finset.sum_nonneg hL)) hbound
+
 omit [BoundarylessManifold I M] in
 private theorem sharpRawPullCenter_le_jetSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (IJ : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)))
     {y₀ : EuclN} {R c : ℝ} (hR : 0 < R) (hc_pos : 0 < c)
-    (hball : Metric.closedBall y₀ R ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hball : Metric.closedBall y₀ R ⊆ Chart.chartTargetEuclid (I := I) (M := M) α)
     (hρ_lb : ∀ y ∈ Metric.ball y₀ R,
       c ≤ (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) :
-    ∃ Cα : ℝ, 0 ≤ Cα ∧ ∀ (T : SmoothCcTensor g r s),
+    ∃ Cα : ℝ, 0 ≤ Cα ∧ ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s),
       ∀ y₁ ∈ Metric.ball y₀ (R / 4),
       |tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y₁))|
         ≤ Cα * ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             tensorL2Norm (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T).toFun := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun := by
   classical
-  have hball_open : Metric.ball y₀ R ⊆ chartTargetEuclid (I := I) (M := M) α :=
+  have hball_open : Metric.ball y₀ R ⊆ Chart.chartTargetEuclid (I := I) (M := M) α :=
     Metric.ball_subset_closedBall.trans hball
   set m : ℕ := Module.finrank ℝ E / 2 + 1 with hm_def
   have hdm : (Module.finrank ℝ E : ℝ) < 2 * (m : ℝ) := by
     have h : Module.finrank ℝ E < 2 * m := by rw [hm_def]; omega
     exact_mod_cast h
   obtain ⟨Cloc, hCloc_nn, hCloc⟩ :=
-    Analysis.Sobolev.Euclidean.smooth_localBall_L2_pointwise_embedding_supercritical
+    Analysis.Sobolev.Euclidean.exists_pointwise_norm_le_mul_sum_eLpNorm_iteratedFDeriv_of_supercritical
       (d := Module.finrank ℝ E) m hdm (x₀ := y₀) (R := R) hR
   have h_mem_pou : ∀ y ∈ Metric.ball y₀ R,
-      y ∈ chartImagePOUTsupport (I := I) (M := M) α := by
+      y ∈ Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α := by
     intro y hy
     refine mem_chartImagePOUTsupport_of_pou_pos (I := I) (M := M) α
       (hball_open hy) ?_
     exact lt_of_lt_of_le hc_pos (hρ_lb y hy)
   have h_decomposition : ∀ j : ℕ, ∃ Cj : ℝ, 0 ≤ Cj ∧ (j ≤ m →
-      ∀ (T : SmoothCcTensor g r s), ∀ y ∈ Metric.ball y₀ R,
+      ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s), ∀ y ∈ Metric.ball y₀ R,
         ‖iteratedFDeriv ℝ j
             (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) y‖ ≤
           Cj * ∑ i ∈ Finset.range (j + 1),
             tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T) α y) := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T) α y) := by
     intro j
     by_cases hjm : j ≤ m
     · obtain ⟨Cj, hCj_nn, hCj⟩ :=
@@ -197,17 +221,17 @@ private theorem sharpRawPullCenter_le_jetSum
       have h := hCj T j (le_refl j) 0 (by omega) IJ.1 IJ.2 y (h_mem_pou y hy)
       have hsum : (∑ i ∈ Finset.range (j + 1),
           tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-            (iteratedCovGrad g r s (0 + i) T) α y) =
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s (0 + i) T) α y) =
           ∑ i ∈ Finset.range (j + 1),
             tensorComponentAbsSum (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T) α y := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T) α y := by
         refine Finset.sum_congr rfl (fun i _ => ?_)
         rw [Nat.zero_add]
       rw [hsum] at h
       exact h
     · exact ⟨0, le_refl 0, fun h => absurd h hjm⟩
   choose Cjfun hCjfun_nn hCjfun using h_decomposition
-  have h_l2 : ∀ i : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ (S : SmoothCcTensor g r (s + i))
+  have h_l2 : ∀ i : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ (S : Integration.L2.SmoothSections.SmoothCcTensor g r (s + i))
       (Idx : Fin r → Fin (Module.finrank ℝ E))
       (Jdx : Fin (s + i) → Fin (Module.finrank ℝ E)),
       eLpNorm (fun z => |tensorComponentEuclideanChart (I := I) (M := M) g r (s + i) S α Idx Jdx z|)
@@ -221,7 +245,7 @@ private theorem sharpRawPullCenter_le_jetSum
   have hmem0 : (0 : ℕ) ∈ Finset.range (m + 1) :=
     Finset.mem_range.mpr (Nat.succ_pos m)
   set Cmax : ℝ := (Finset.range (m + 1)).sup' ⟨0, hmem0⟩ Cjfun with hCmax_def
-  have hCmax_nn : 0 ≤ Cmax :=
+  have : 0 ≤ Cmax :=
     le_trans (hCjfun_nn 0) (Finset.le_sup' Cjfun hmem0)
   set Kfun : ℕ → ℝ := fun i =>
     (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
@@ -237,12 +261,16 @@ private theorem sharpRawPullCenter_le_jetSum
     le_trans (hKfun_nn 0) (Finset.le_sup' Kfun hmem0)
   refine ⟨Cloc * (((m : ℝ) + 1) * (Cmax * Kmax)), by positivity, ?_⟩
   intro T y₁ hy₁
+  let μ : Measure EuclN := (volume : Measure EuclN).restrict (Metric.ball y₀ R)
+  let f : EuclN → ℝ := tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2
+  let Lfun : ℕ → ℝ := fun i =>
+    tensorL2Norm (I := I) (M := M) g r (s + i)
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun
   have hrange : Finset.range (Module.finrank ℝ E / 2 + 2) = Finset.range (m + 1) := by
     congr 1
   rw [hrange]
   set JS : ℝ := ∑ i ∈ Finset.range (m + 1),
-    tensorL2Norm (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad g r s i T).toFun with hJS_def
+    Lfun i with hJS_def
   have hJS_nn : 0 ≤ JS := by
     rw [hJS_def]
     exact Finset.sum_nonneg (fun i _ =>
@@ -256,96 +284,74 @@ private theorem sharpRawPullCenter_le_jetSum
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm) (Metric.ball y₀ R) :=
     hftil_eq.mono Metric.ball_subset_closedBall
-  have h_eLp_eq : ∀ j : ℕ,
-      eLpNorm (fun z => ‖iteratedFDeriv ℝ j ftil z‖) 2
-          ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) =
-        eLpNorm (fun z => ‖iteratedFDeriv ℝ j
-            (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖) 2
-          ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) := by
-    intro j
-    refine eLpNorm_congr_ae ?_
-    refine (ae_restrict_iff' measurableSet_ball).2
-      (Filter.Eventually.of_forall (fun z hz => ?_))
+  have h_iter_eq : ∀ (j : ℕ) (z : EuclN), z ∈ Metric.ball y₀ R →
+      iteratedFDeriv ℝ j ftil z = iteratedFDeriv ℝ j f z := by
+    intro j z hz
     have hball_nhd : Metric.ball y₀ R ∈ nhds z := Metric.isOpen_ball.mem_nhds hz
     have h_ev : ftil =ᶠ[nhds z]
         (tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
           ∘ (extChartAt I α).symm
           ∘ (toEuclidean (E := E)).symm) :=
       Filter.eventuallyEq_of_mem hball_nhd h_eqOn_ball
-    have h_iter_eq := (h_ev.iteratedFDeriv ℝ j).eq_of_nhds
-    simp only [h_iter_eq]
-    rfl
-  have h_raw_meas : ∀ (i : ℕ) (q : (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin (s + i) → Fin (Module.finrank ℝ E))),
-      AEStronglyMeasurable (fun z => |tensorComponentEuclideanChart (I := I) (M := M) g r (s + i)
-        (iteratedCovGrad g r s i T) α q.1 q.2 z|)
-        ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) := by
-    intro i q
-    refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_ball
-    exact (((rawPullR_contDiffOn (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad g r s i T) α q.1 q.2).continuousOn).mono hball_open).abs
+    exact (h_ev.iteratedFDeriv ℝ j).eq_of_nhds
+  have h_eLp_eq : ∀ j : ℕ,
+      eLpNorm (fun z => ‖iteratedFDeriv ℝ j ftil z‖) 2
+          μ =
+        eLpNorm (fun z => ‖iteratedFDeriv ℝ j
+            f z‖) 2
+          μ := by
+    intro j
+    refine eLpNorm_congr_ae ?_
+    refine (ae_restrict_iff' measurableSet_ball).2
+      (Filter.Eventually.of_forall (fun z hz => ?_))
+    exact congrArg norm (h_iter_eq j z hz)
   set Zc : ℕ → EuclN → ℝ := fun i z =>
-    tensorComponentAbsSum (I := I) (M := M) g r (s + i) (iteratedCovGrad g r s i T) α z
+    tensorComponentAbsSum (I := I) (M := M) g r (s + i) (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T) α z
     with hZc_def
   have hZc_nn : ∀ i z, 0 ≤ Zc i z := fun i z =>
     zeroContentR_nonneg (I := I) (M := M) g r (s + i) _ α z
-  have hZc_meas : ∀ i, AEStronglyMeasurable (Zc i)
-      ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) := by
-    intro i
-    have hZc_eq : Zc i = fun z => ∑ q : (Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin (s + i) → Fin (Module.finrank ℝ E)),
-        |tensorComponentEuclideanChart (I := I) (M := M) g r (s + i)
-          (iteratedCovGrad g r s i T) α q.1 q.2 z| := rfl
-    rw [hZc_eq]
-    refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_ball
-    refine continuousOn_finsetSum _ (fun q _ => ?_)
-    exact (((rawPullR_contDiffOn (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad g r s i T) α q.1 q.2).continuousOn).mono hball_open).abs
   have h_zc_le : ∀ i ∈ Finset.range (m + 1),
-      eLpNorm (Zc i) 2 ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) ≤
+      eLpNorm (Zc i) 2 μ ≤
         ENNReal.ofReal (Kfun i *
-          tensorL2Norm (I := I) (M := M) g r (s + i)
-            (iteratedCovGrad g r s i T).toFun) := by
+          Lfun i) := by
     intro i _
     have hZc_sum : Zc i = ∑ q : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin (s + i) → Fin (Module.finrank ℝ E)),
         (fun z => |tensorComponentEuclideanChart (I := I) (M := M) g r (s + i)
-          (iteratedCovGrad g r s i T) α q.1 q.2 z|) := by
+          (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T) α q.1 q.2 z|) := by
       funext z
       rw [Finset.sum_apply]
       rfl
-    calc eLpNorm (Zc i) 2 ((volume : Measure EuclN).restrict (Metric.ball y₀ R))
+    calc eLpNorm (Zc i) 2 μ
         ≤ ∑ q : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin (s + i) → Fin (Module.finrank ℝ E)),
             eLpNorm (fun z => |tensorComponentEuclideanChart (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T) α q.1 q.2 z|) 2
-              ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T) α q.1 q.2 z|) 2
+              μ := by
           rw [hZc_sum]
           exact eLpNorm_sum_le (by norm_num)
       _ ≤ ∑ _q : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin (s + i) → Fin (Module.finrank ℝ E)),
             ENNReal.ofReal ((Real.sqrt c⁻¹ * Bfun i) *
-              tensorL2Norm (I := I) (M := M) g r (s + i)
-                (iteratedCovGrad g r s i T).toFun) :=
-          Finset.sum_le_sum (fun q _ => hBfun i (iteratedCovGrad g r s i T) q.1 q.2)
+              Lfun i) :=
+          Finset.sum_le_sum (fun q _ => hBfun i (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T) q.1 q.2)
       _ = ENNReal.ofReal (Kfun i *
-            tensorL2Norm (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T).toFun) := by
+            Lfun i) := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hKfun_def,
             ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
           congr 1
           ring
   have h_perj : ∀ j ∈ Finset.range (m + 1),
       (eLpNorm (fun z => ‖iteratedFDeriv ℝ j
-          (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖) 2
-        ((volume : Measure EuclN).restrict (Metric.ball y₀ R))).toReal ≤
+          f z‖) 2
+        μ).toReal ≤
         Cmax * (Kmax * JS) := by
     intro j hj
     have hjm : j ≤ m := by
       rw [Finset.mem_range] at hj
       omega
     have h_pt : ∀ y ∈ Metric.ball y₀ R,
-        ‖iteratedFDeriv ℝ j (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) y‖
+        ‖iteratedFDeriv ℝ j f y‖
           ≤
           Cjfun j * ∑ i ∈ Finset.range (m + 1), Zc i y := by
       intro y hy
@@ -354,108 +360,46 @@ private theorem sharpRawPullCenter_le_jetSum
       have hsubset : Finset.range (j + 1) ⊆ Finset.range (m + 1) :=
         Finset.range_subset_range.mpr (Nat.add_le_add_right hjm 1)
       refine Finset.sum_le_sum_of_subset_of_nonneg hsubset (fun i _ _ => hZc_nn i y)
-    have h_mono : eLpNorm (fun z => ‖iteratedFDeriv ℝ j
-        (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖) 2
-        ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) ≤
-        eLpNorm (Cjfun j • fun z => ∑ i ∈ Finset.range (m + 1), Zc i z) 2
-          ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) := by
-      have h_lhs_meas : AEStronglyMeasurable (fun z => ‖iteratedFDeriv ℝ j
-          (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖)
-          ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) := by
-        have h_cdOn := rawPullR_contDiffOn (I := I) (M := M) g r s T α IJ.1 IJ.2
-        have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-          DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-            (I := I) (M := M) α
-        have h_iter_contOn : ContinuousOn (fun z => iteratedFDeriv ℝ j
-            (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z)
-            (Metric.ball y₀ R) := by
-          intro z hz
-          have h_cd : ContDiffAt ℝ ∞
-              (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z :=
-            h_cdOn.contDiffAt (h_open.mem_nhds (hball_open hz))
-          exact (h_cd.continuousAt_iteratedFDeriv (k := j)
-            (by exact_mod_cast le_top)).continuousWithinAt
-        exact ContinuousOn.aestronglyMeasurable
-          (continuous_norm.comp_continuousOn h_iter_contOn) measurableSet_ball
-      refine eLpNorm_mono_ae h_lhs_meas ?_
+    have h_lhs_meas : AEStronglyMeasurable (fun z => ‖iteratedFDeriv ℝ j f z‖)
+        μ := by
+      have htil : Continuous (fun z => ‖iteratedFDeriv ℝ j ftil z‖) := by
+        apply Continuous.norm
+        refine continuous_iff_continuousAt.mpr (fun z => ?_)
+        exact hftil_smooth.contDiffAt.continuousAt_iteratedFDeriv (k := j)
+          (by exact_mod_cast le_top)
+      refine htil.aestronglyMeasurable.congr ?_
       refine (ae_restrict_iff' measurableSet_ball).2
         (Filter.Eventually.of_forall (fun z hz => ?_))
-      have h2 : 0 ≤ Cjfun j * ∑ i ∈ Finset.range (m + 1), Zc i z :=
-        mul_nonneg (hCjfun_nn j) (Finset.sum_nonneg (fun i _ => hZc_nn i z))
-      calc ‖‖iteratedFDeriv ℝ j
-              (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖‖
-          = ‖iteratedFDeriv ℝ j
-              (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖ := norm_norm
-                _
-        _ ≤ Cjfun j * ∑ i ∈ Finset.range (m + 1), Zc i z := h_pt z hz
-        _ = ‖(Cjfun j • fun z' => ∑ i ∈ Finset.range (m + 1), Zc i z') z‖ := by
-            rw [Pi.smul_apply, smul_eq_mul, Real.norm_eq_abs, abs_of_nonneg h2]
-    have h_sum_fun : (fun z => ∑ i ∈ Finset.range (m + 1), Zc i z) =
-        ∑ i ∈ Finset.range (m + 1), Zc i := by
-      funext z
-      rw [Finset.sum_apply]
-    have h_enn : eLpNorm (fun z => ‖iteratedFDeriv ℝ j
-        (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖) 2
-        ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) ≤
-        ENNReal.ofReal (Cjfun j) *
-          ∑ i ∈ Finset.range (m + 1),
-            eLpNorm (Zc i) 2 ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) := by
-      refine h_mono.trans ?_
-      rw [eLpNorm_const_smul, Real.enorm_eq_ofReal (hCjfun_nn j)]
-      refine mul_le_mul_right ?_ _
-      rw [h_sum_fun]
-      exact eLpNorm_sum_le (by norm_num)
-    have h_enn2 : eLpNorm (fun z => ‖iteratedFDeriv ℝ j
-        (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖) 2
-        ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) ≤
-        ENNReal.ofReal (Cjfun j * ∑ i ∈ Finset.range (m + 1),
-          Kfun i * tensorL2Norm (I := I) (M := M) g r (s + i)
-            (iteratedCovGrad g r s i T).toFun) := by
-      refine h_enn.trans ?_
-      calc ENNReal.ofReal (Cjfun j) *
-            ∑ i ∈ Finset.range (m + 1),
-              eLpNorm (Zc i) 2 ((volume : Measure EuclN).restrict (Metric.ball y₀ R))
-          ≤ ENNReal.ofReal (Cjfun j) *
-              ∑ i ∈ Finset.range (m + 1),
-                ENNReal.ofReal (Kfun i *
-                  tensorL2Norm (I := I) (M := M) g r (s + i)
-                    (iteratedCovGrad g r s i T).toFun) :=
-            mul_le_mul_right (Finset.sum_le_sum h_zc_le) _
-        _ = ENNReal.ofReal (Cjfun j) *
-              ENNReal.ofReal (∑ i ∈ Finset.range (m + 1),
-                Kfun i * tensorL2Norm (I := I) (M := M) g r (s + i)
-                  (iteratedCovGrad g r s i T).toFun) := by
-            rw [ENNReal.ofReal_sum_of_nonneg (fun i _ => mul_nonneg (hKfun_nn i)
-              (tensorL2Norm_nonneg (I := I) (M := M) g r (s + i) _))]
-        _ = ENNReal.ofReal (Cjfun j * ∑ i ∈ Finset.range (m + 1),
-              Kfun i * tensorL2Norm (I := I) (M := M) g r (s + i)
-                (iteratedCovGrad g r s i T).toFun) := by
-            rw [ENNReal.ofReal_mul (hCjfun_nn j)]
-    have h_inner_nn : 0 ≤ Cjfun j * ∑ i ∈ Finset.range (m + 1),
-        Kfun i * tensorL2Norm (I := I) (M := M) g r (s + i)
-          (iteratedCovGrad g r s i T).toFun := by
-      refine mul_nonneg (hCjfun_nn j) (Finset.sum_nonneg (fun i _ => ?_))
-      exact mul_nonneg (hKfun_nn i)
-        (tensorL2Norm_nonneg (I := I) (M := M) g r (s + i) _)
-    have h_tr := ENNReal.toReal_le_of_le_ofReal h_inner_nn h_enn2
+      exact congrArg norm (h_iter_eq j z hz)
+    have h_tr : (eLpNorm (fun z => ‖iteratedFDeriv ℝ j f z‖) 2
+        μ).toReal ≤
+        Cjfun j * ∑ i ∈ Finset.range (m + 1), Kfun i * Lfun i := by
+      refine sharpRawPullCenter_eLpNorm_toReal_le_mul_sum
+        μ
+        (Finset.range (m + 1)) (fun z => ‖iteratedFDeriv ℝ j f z‖) Zc
+        (Cjfun j) (fun i => Kfun i * Lfun i) (hCjfun_nn j)
+        (fun i _ => mul_nonneg (hKfun_nn i)
+          (tensorL2Norm_nonneg (I := I) (M := M) g r (s + i) _))
+        h_lhs_meas ?_ h_zc_le
+      refine (ae_restrict_iff' measurableSet_ball).2
+        (Filter.Eventually.of_forall (fun z hz => ?_))
+      simpa only [norm_norm] using h_pt z hz
     refine h_tr.trans ?_
     have h_inner_le : (∑ i ∈ Finset.range (m + 1),
-        Kfun i * tensorL2Norm (I := I) (M := M) g r (s + i)
-          (iteratedCovGrad g r s i T).toFun) ≤ Kmax * JS := by
+        Kfun i * Lfun i) ≤ Kmax * JS := by
       rw [hJS_def, Finset.mul_sum]
       refine Finset.sum_le_sum (fun i hi => ?_)
       exact mul_le_mul_of_nonneg_right (Finset.le_sup' Kfun hi)
         (tensorL2Norm_nonneg (I := I) (M := M) g r (s + i) _)
     calc Cjfun j * ∑ i ∈ Finset.range (m + 1),
-          Kfun i * tensorL2Norm (I := I) (M := M) g r (s + i)
-            (iteratedCovGrad g r s i T).toFun
+          Kfun i * Lfun i
         ≤ Cjfun j * (Kmax * JS) :=
           mul_le_mul_of_nonneg_left h_inner_le (hCjfun_nn j)
       _ ≤ Cmax * (Kmax * JS) :=
           mul_le_mul_of_nonneg_right (Finset.le_sup' Cjfun hj)
             (mul_nonneg hKmax_nn hJS_nn)
   have hy₁_cb : y₁ ∈ Metric.closedBall y₀ R :=
-    ((Metric.ball_subset_ball (by linarith)).trans Metric.ball_subset_closedBall) hy₁
+    ((_root_.Metric.ball_subset_ball (by linarith)).trans Metric.ball_subset_closedBall) hy₁
   have hftil_y1 : ftil y₁ =
       tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y₁)) := by
@@ -466,11 +410,11 @@ private theorem sharpRawPullCenter_le_jetSum
       = ‖ftil y₁‖ := by rw [hftil_y1, Real.norm_eq_abs]
     _ ≤ Cloc * ∑ j ∈ Finset.range (m + 1),
           (eLpNorm (fun z => ‖iteratedFDeriv ℝ j ftil z‖) 2
-            ((volume : Measure EuclN).restrict (Metric.ball y₀ R))).toReal := h_local
+            μ).toReal := h_local
     _ = Cloc * ∑ j ∈ Finset.range (m + 1),
           (eLpNorm (fun z => ‖iteratedFDeriv ℝ j
-              (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) z‖) 2
-            ((volume : Measure EuclN).restrict (Metric.ball y₀ R))).toReal := by
+              f z‖) 2
+            μ).toReal := by
         congr 1
         exact Finset.sum_congr rfl (fun j _ => by rw [h_eLp_eq j])
     _ ≤ Cloc * ∑ _j ∈ Finset.range (m + 1), Cmax * (Kmax * JS) :=
@@ -487,16 +431,16 @@ private theorem sharpUniformRawPull_le_jetSum
     (IJ : (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E)))
     {Kc O : Set EuclN} {c : ℝ} (hc_pos : 0 < c)
     (hKc_compact : IsCompact Kc) (hO_open : IsOpen O)
-    (hKcO : Kc ⊆ O) (hO_sub : O ⊆ chartTargetEuclid (I := I) (M := M) α)
+    (hKcO : Kc ⊆ O) (hO_sub : O ⊆ Chart.chartTargetEuclid (I := I) (M := M) α)
     (hρ_lb : ∀ y ∈ O,
       c ≤ (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ (T : SmoothCcTensor g r s), ∀ y ∈ Kc,
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s), ∀ y ∈ Kc,
       |tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))|
         ≤ D * ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             tensorL2Norm (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T).toFun := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun := by
   classical
   rcases Set.eq_empty_or_nonempty Kc with hKc_empty | hKc_ne
   · exact ⟨0, le_refl 0, fun T y hy => by
@@ -511,18 +455,18 @@ private theorem sharpUniformRawPull_le_jetSum
     obtain ⟨_, hsub⟩ := hδ_ball y hy
     exact hsub
   have hδ2_pos : 0 < δ / 2 := by linarith
-  have h_center : ∀ y : Kc, ∃ Cy : ℝ, 0 ≤ Cy ∧ ∀ (T : SmoothCcTensor g r s),
+  have h_center : ∀ y : Kc, ∃ Cy : ℝ, 0 ≤ Cy ∧ ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s),
       ∀ y₁ ∈ Metric.ball (y : EuclN) ((δ / 2) / 4),
       |tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y₁))|
         ≤ Cy * ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             tensorL2Norm (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T).toFun := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun := by
     intro y
     have hhalf_lt : δ / 2 < δ := half_lt_self hδ_pos
     have hhalf_le : δ / 2 ≤ δ := le_of_lt hhalf_lt
     have hcb_sub : Metric.closedBall (y : EuclN) (δ / 2) ⊆
-        chartTargetEuclid (I := I) (M := M) α := by
+        Chart.chartTargetEuclid (I := I) (M := M) α := by
       refine (Metric.closedBall_subset_ball hhalf_lt).trans ?_
       exact (hδ_sub y y.2).trans hO_sub
     have hρ_ball : ∀ z ∈ Metric.ball (y : EuclN) (δ / 2),
@@ -530,7 +474,7 @@ private theorem sharpUniformRawPull_le_jetSum
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := by
       intro z hz
       have hz' : z ∈ Metric.ball (y : EuclN) δ :=
-        Metric.ball_subset_ball hhalf_le hz
+        _root_.Metric.ball_subset_ball hhalf_le hz
       exact hρ_lb z (hδ_sub y y.2 hz')
     exact sharpRawPullCenter_le_jetSum (I := I) (M := M) g r s α IJ
       hδ2_pos hc_pos hcb_sub hρ_ball
@@ -553,7 +497,7 @@ private theorem sharpUniformRawPull_le_jetSum
   intro T y hy
   set jsn : ℝ := ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
     tensorL2Norm (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad g r s i T).toFun with hjsn_def
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun with hjsn_def
   have hjsn_nn : 0 ≤ jsn := by
     rw [hjsn_def]
     exact Finset.sum_nonneg (fun i _ =>
@@ -573,12 +517,12 @@ omit [BoundarylessManifold I M] in
 private theorem sharpFiberNormSq_le_jetSum_on_superlevel
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {c : ℝ} (hc_pos : 0 < c) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ (T : SmoothCcTensor g r s),
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s),
       ∀ x ∈ {x : M | c ≤ (chartAtlasPOU I M α : M → ℝ) x},
         riemannianFiberNormSq (I := I) (M := M) g r s x (T.toSection x) ≤
           D * (∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             tensorL2Norm (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T).toFun) ^ 2 := by
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun) ^ 2 := by
   classical
   set Kset : Set M := {x : M | c ≤ (chartAtlasPOU I M α : M → ℝ) x} with hKset_def
   have hρ_cont : Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
@@ -594,10 +538,10 @@ private theorem sharpFiberNormSq_le_jetSum_on_superlevel
     have hx_tsupp : x ∈ tsupport
         (fun y : M => (chartAtlasPOU I M α : M → ℝ) y) :=
       subset_tsupport _ hx_support
-    exact DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate
+    exact DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate
       I M α hx_tsupp
   obtain ⟨C₁, hC₁_nn, hC₁⟩ :=
-    riemannianFiberNormSq_le_raw_components_on_pouTsupport (I := I) (M := M) g r s α
+    Spectral.Tensor.UniformChartBounds.FiberNorm.riemannianFiberNormSq_le_raw_components_on_pouTsupport (I := I) (M := M) g r s α
   set Kc : Set EuclN :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' Kset) with hKc_def
   have hKc_compact : IsCompact Kc := by
@@ -609,7 +553,7 @@ private theorem sharpFiberNormSq_le_jetSum_on_superlevel
           exact hK_sub hx))
     exact h1.image (toEuclidean (E := E)).continuous
   set O : Set EuclN :=
-    chartTargetEuclid (I := I) (M := M) α ∩
+    Chart.chartTargetEuclid (I := I) (M := M) α ∩
       (fun y : EuclN => (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ⁻¹' (Set.Ioi (c / 2))
     with hO_def
@@ -618,15 +562,15 @@ private theorem sharpFiberNormSq_le_jetSum_on_superlevel
     have hcontOn : ContinuousOn
         (fun y : EuclN => (chartAtlasPOU I M α : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Chart.chartTargetEuclid (I := I) (M := M) α) :=
       hρ_cont.comp_continuousOn'
-        (DifferentialGeometry.Analysis.Sobolev.Chart.continuousOn_symm_toEuclideanSymm
+        (DifferentialGeometry.Analysis.Integration.Measure.Chart.continuousOn_symm_toEuclideanSymm
           (I := I) (M := M) α)
     exact hcontOn.isOpen_inter_preimage
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
         (I := I) (M := M) α)
       isOpen_Ioi
-  have hO_sub : O ⊆ chartTargetEuclid (I := I) (M := M) α := by
+  have hO_sub : O ⊆ Chart.chartTargetEuclid (I := I) (M := M) α := by
     rw [hO_def]
     exact Set.inter_subset_left
   have hx_ext_source : ∀ x ∈ Kset, x ∈ (extChartAt I α).source := by
@@ -649,14 +593,14 @@ private theorem sharpFiberNormSq_le_jetSum_on_superlevel
     have hpull : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) = x := by
       rw [hy_eq]
       exact hpull_eq x hx_K
-    have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α := by
+    have hy_target : y ∈ Chart.chartTargetEuclid (I := I) (M := M) α := by
       rw [hy_eq]
       exact ⟨(extChartAt I α) x, (extChartAt I α).map_source (hx_ext_source x hx_K), rfl⟩
     refine ⟨hy_target, ?_⟩
     have hgoal : c / 2 < (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
       rw [hpull]
-      have hx_ge : c ≤ (chartAtlasPOU I M α : M → ℝ) x := hx_K
+      have : c ≤ (chartAtlasPOU I M α : M → ℝ) x := hx_K
       linarith
     exact hgoal
   have hρ_on_O : ∀ y ∈ O,
@@ -668,12 +612,12 @@ private theorem sharpFiberNormSq_le_jetSum_on_superlevel
   have hc2_pos : 0 < c / 2 := by linarith
   have h_comp : ∀ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E)),
-      ∃ Dij : ℝ, 0 ≤ Dij ∧ ∀ (T : SmoothCcTensor g r s), ∀ y ∈ Kc,
+      ∃ Dij : ℝ, 0 ≤ Dij ∧ ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s), ∀ y ∈ Kc,
         |tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))|
           ≤ Dij * ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
               tensorL2Norm (I := I) (M := M) g r (s + i)
-                (iteratedCovGrad g r s i T).toFun := by
+                (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun := by
     intro IJ
     exact sharpUniformRawPull_le_jetSum (I := I) (M := M) g r s α IJ hc2_pos
       hKc_compact hO_open hKcO hO_sub hρ_on_O
@@ -682,12 +626,12 @@ private theorem sharpFiberNormSq_le_jetSum_on_superlevel
   have hDmax_nn : 0 ≤ Dmax := le_sup_right
   set npairs : ℝ := (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))) : ℝ) with hnp_def
-  have hnp_nn : 0 ≤ npairs := Nat.cast_nonneg _
+  have : 0 ≤ npairs := Nat.cast_nonneg _
   refine ⟨C₁ * npairs * Dmax ^ 2, by positivity, ?_⟩
   intro T x hx
   set jsn : ℝ := ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
     tensorL2Norm (I := I) (M := M) g r (s + i)
-      (iteratedCovGrad g r s i T).toFun with hjsn_def
+      (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun with hjsn_def
   have hjsn_nn : 0 ≤ jsn := by
     rw [hjsn_def]
     exact Finset.sum_nonneg (fun i _ =>
@@ -746,17 +690,17 @@ omit [BoundarylessManifold I M] in
 theorem exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T : SmoothCcTensor g r s) (x : M),
+      ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g r s x (T.toSection x) ≤
           C ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g r s j T‖ ^ 2 := by
+            ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s j T‖ ^ 2 := by
   classical
   rcases isEmpty_or_nonempty M with hMempty | hMne
   · exact ⟨0, le_refl 0, fun _T x => (hMempty.false x).elim⟩
   obtain ⟨x₀⟩ := hMne
-  set S : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hS_def
+  set S : Finset M := Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M) with hS_def
   have hS_ne : S.Nonempty := by
-    have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x₀
+    have hsum := Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x₀
     rw [← hS_def] at hsum
     rcases Finset.eq_empty_or_nonempty S with hSe | hSne
     · exfalso
@@ -767,12 +711,12 @@ theorem exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
   have hN_pos : 0 < N := Finset.card_pos.mpr hS_ne
   have hN_pos_real : (0 : ℝ) < N := by exact_mod_cast hN_pos
   have hcN_pos : (0 : ℝ) < 1 / N := by positivity
-  have h_perchart : ∀ α : M, ∃ Dα : ℝ, 0 ≤ Dα ∧ ∀ (T : SmoothCcTensor g r s),
+  have h_perchart : ∀ α : M, ∃ Dα : ℝ, 0 ≤ Dα ∧ ∀ (T : Integration.L2.SmoothSections.SmoothCcTensor g r s),
       ∀ x ∈ {x : M | (1 / N : ℝ) ≤ (chartAtlasPOU I M α : M → ℝ) x},
         riemannianFiberNormSq (I := I) (M := M) g r s x (T.toSection x) ≤
           Dα * (∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             tensorL2Norm (I := I) (M := M) g r (s + i)
-              (iteratedCovGrad g r s i T).toFun) ^ 2 := fun α =>
+              (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun) ^ 2 := fun α =>
     sharpFiberNormSq_le_jetSum_on_superlevel (I := I) (M := M) g r s α hcN_pos
   choose Dfun hDfun_nn hDfun using h_perchart
   set Dmax : ℝ := S.sup' hS_ne Dfun ⊔ 0 with hDmax_def
@@ -781,7 +725,7 @@ theorem exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
   have hDw_nn : 0 ≤ Dmax * (w : ℝ) := mul_nonneg hDmax_nn (Nat.cast_nonneg w)
   refine ⟨Real.sqrt (Dmax * (w : ℝ)), Real.sqrt_nonneg _, ?_⟩
   intro T x
-  have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
+  have hsum := Integration.Measure.Chart.chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
   rw [← hS_def] at hsum
   have h_exists_α : ∃ α ∈ S, (1 / N : ℝ) ≤ (chartAtlasPOU I M α : M → ℝ) x := by
     by_contra h_all
@@ -799,37 +743,37 @@ theorem exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
     exact le_sup_of_le_left (Finset.le_sup' Dfun hα_S)
   have hL_eq : ∀ i : ℕ,
       tensorL2Norm (I := I) (M := M) g r (s + i)
-        (iteratedCovGrad g r s i T).toFun = ‖iteratedCovGrad (I := I) g r s i T‖ :=
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun = ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖ :=
     fun i => DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-      (I := I) (M := M) g (iteratedCovGrad g r s i T)
+      (I := I) (M := M) g (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T)
   have hsum_eq : (∑ i ∈ Finset.range w,
       tensorL2Norm (I := I) (M := M) g r (s + i)
-        (iteratedCovGrad g r s i T).toFun) =
-      ∑ i ∈ Finset.range w, ‖iteratedCovGrad (I := I) g r s i T‖ :=
+        (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun) =
+      ∑ i ∈ Finset.range w, ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖ :=
     Finset.sum_congr rfl (fun i _ => hL_eq i)
-  have hCS : (∑ i ∈ Finset.range w, ‖iteratedCovGrad (I := I) g r s i T‖) ^ 2 ≤
-      (w : ℝ) * ∑ i ∈ Finset.range w, ‖iteratedCovGrad (I := I) g r s i T‖ ^ 2 := by
+  have hCS : (∑ i ∈ Finset.range w, ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖) ^ 2 ≤
+      (w : ℝ) * ∑ i ∈ Finset.range w, ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖ ^ 2 := by
     have h := sq_sum_le_card_mul_sum_sq (s := Finset.range w)
-      (f := fun i => ‖iteratedCovGrad (I := I) g r s i T‖)
+      (f := fun i => ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖)
     simpa using h
-  have hjs_nonneg : 0 ≤ ∑ i ∈ Finset.range w,
-      ‖iteratedCovGrad (I := I) g r s i T‖ ^ 2 :=
+  have : 0 ≤ ∑ i ∈ Finset.range w,
+      ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖ ^ 2 :=
     Finset.sum_nonneg (fun i _ => sq_nonneg _)
   calc riemannianFiberNormSq (I := I) (M := M) g r s x (T.toSection x)
       ≤ Dfun α * (∑ i ∈ Finset.range w,
           tensorL2Norm (I := I) (M := M) g r (s + i)
-            (iteratedCovGrad g r s i T).toFun) ^ 2 := h_bound
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun) ^ 2 := h_bound
     _ ≤ Dmax * (∑ i ∈ Finset.range w,
           tensorL2Norm (I := I) (M := M) g r (s + i)
-            (iteratedCovGrad g r s i T).toFun) ^ 2 :=
+            (DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad g r s i T).toFun) ^ 2 :=
         mul_le_mul_of_nonneg_right hDα_le (sq_nonneg _)
-    _ = Dmax * (∑ i ∈ Finset.range w, ‖iteratedCovGrad (I := I) g r s i T‖) ^ 2 := by
+    _ = Dmax * (∑ i ∈ Finset.range w, ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖) ^ 2 := by
         rw [hsum_eq]
     _ ≤ Dmax * ((w : ℝ) * ∑ i ∈ Finset.range w,
-          ‖iteratedCovGrad (I := I) g r s i T‖ ^ 2) :=
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖ ^ 2) :=
         mul_le_mul_of_nonneg_left hCS hDmax_nn
     _ = Real.sqrt (Dmax * (w : ℝ)) ^ 2 * ∑ i ∈ Finset.range w,
-          ‖iteratedCovGrad (I := I) g r s i T‖ ^ 2 := by
+          ‖DifferentialGeometry.Geometry.Connection.CovariantGradient.iteratedCovGrad (I := I) g r s i T‖ ^ 2 := by
         rw [Real.sq_sqrt hDw_nn]
         ring
 

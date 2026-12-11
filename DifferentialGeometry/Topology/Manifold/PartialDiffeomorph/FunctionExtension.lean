@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.FunctionExtension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Topology.Manifold.FunctionExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology
@@ -27,7 +31,7 @@ theorem exists_contMDiff_extension_of_hasCompactSupport
       EqOn h (k ∘ c) c.source ∧ tsupport h = c.symm '' tsupport k ∧
       tsupport h ⊆ c.source ∧ EqOn h 0 c.sourceᶜ := by
   let U : TopologicalSpace.Opens M := ⟨c.source, c.open_source⟩
-  let d := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo c
+  let d := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo c
     (U := U) (Subset.refl c.source)
   have htarget : c '' (U : Set M) = c.target :=
     c.toOpenPartialHomeomorph.image_source_eq_target

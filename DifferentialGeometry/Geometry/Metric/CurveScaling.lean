@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry

@@ -1,17 +1,22 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -29,7 +34,7 @@ private theorem geoEq_restrictOpen_iff (g : SmoothRiemannianMetric I M)
     HasGeodesicEquationAt (g.restrictOpen U) γ t ↔
       HasGeodesicEquationAt g (fun s => (γ s : M)) t := by
   simpa only [IsGeodesicOn, mem_singleton_iff, forall_eq] using
-    (geodesicOn_open_iff g U γ ({t} : Set ℝ))
+    (Geodesic.Naturality.geodesicOn_open_iff g U γ ({t} : Set ℝ))
 
 omit [NeZero (Module.finrank ℝ F)] in
 private theorem geoEq_map_partialIso (g : SmoothRiemannianMetric I M)
@@ -42,11 +47,11 @@ private theorem geoEq_map_partialIso (g : SmoothRiemannianMetric I M)
     HasGeodesicEquationAt g' (fun s => Φ (γ s)) t := by
   classical
   let V : Opens N := ⟨(Φ : M → N) '' (U : Set M), image_opens_isOpen Φ hU⟩
-  let Ψ : Diffeomorph I J U V ∞ := PartialDiffeomorph.toOpensDiffeo Φ hU
+  let Ψ : Diffeomorph I J U V ∞ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hU
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I U.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I U.isOpen)
   let : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen J V.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen J V.isOpen)
   let γU : ℝ → U := fun s => if hs : γ s ∈ U then ⟨γ s, hs⟩ else ⟨γ t, hγt⟩
   have hmem : ∀ᶠ s in 𝓝 t, γ s ∈ U :=
     hγ.continuousAt.preimage_mem_nhds (U.isOpen.mem_nhds hγt)
@@ -66,10 +71,10 @@ private theorem geoEq_map_partialIso (g : SmoothRiemannianMetric I M)
     intro x v w
     rw [SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo]
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo]
     exact hpres x x.property v w
-  have hV := geoEq_map_localIso (g.restrictOpen U) (g'.restrictOpen V)
+  have hV := Geodesic.Naturality.LocalIsometry.geoEq_map_localIso (g.restrictOpen U) (g'.restrictOpen V)
     Ψ.isLocalDiffeomorph hpresΨ γU t hγU hgeoU
   have hN := (geoEq_restrictOpen_iff g' V (fun s => Ψ (γU s)) t).mp hV
   have heq : (fun s => Φ (γ s)) =ᶠ[𝓝 t] (fun s => (Ψ (γU s) : N)) := by
@@ -78,8 +83,8 @@ private theorem geoEq_map_partialIso (g : SmoothRiemannianMetric I M)
     exact congrArg (Φ : M → N) hs.symm
   exact HasGeodesicEquationAt.congr_of_eventuallyEq_at heq.eq_of_nhds heq hN
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : N => TangentSpace J x)]
   [PseudoEMetricSpace N] [IsRiemannianManifold J N] [CompleteSpace N]
@@ -100,11 +105,11 @@ theorem map_geodesic_end_eq_expMapIntrinsic (g : SmoothRiemannianMetric I M)
   have hgeoMap : IsGeodesicOn g' (fun t => Φ (γ t)) (Ioo (-1 : ℝ) 1) := by
     intro t ht
     exact geoEq_map_partialIso g g' Φ U hU hpres
-      (isGeodesicOn_contMDiffAt_infty g isOpen_Ioo ht hgeo
+      (Geodesic.Chart.isGeodesicOn_contMDiffAt_infty g isOpen_Ioo ht hgeo
         (hcont.mono Ioo_subset_Icc_self))
       (hstay (Ioo_subset_Icc_self ht)) (hgeo t ht)
   apply geo_end_eq_intr g' hnorm' (Φ (γ 0)) _ hcontMap hgeoMap rfl
-  have hγ0 := (isGeodesicOn_contMDiffAt_infty g isOpen_Ioo
+  have hγ0 := (Geodesic.Chart.isGeodesicOn_contMDiffAt_infty g isOpen_Ioo
     (by norm_num : (0 : ℝ) ∈ Ioo (-1 : ℝ) 1) hgeo
     (hcont.mono Ioo_subset_Icc_self)).mdifferentiableAt (by decide)
   have hΦ0 := Φ.mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
@@ -134,4 +139,4 @@ theorem expMapIntrinsic_map_partialIso (g : SmoothRiemannianMetric I M)
     (intrinsicGeodesic_mfderiv_zero g hnorm p v)
   exact h.trans hfinish
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

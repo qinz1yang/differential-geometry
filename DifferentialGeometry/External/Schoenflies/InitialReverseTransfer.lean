@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Álvaro Begué
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FiniteTransferTargetMesh
-import DifferentialGeometry.External.Schoenflies.InitialGenerated
-import DifferentialGeometry.External.Schoenflies.InitialOuterCycle
+module
+
+public import DifferentialGeometry.External.Schoenflies.FiniteTransferTargetMesh
+public import DifferentialGeometry.External.Schoenflies.InitialGenerated
+public import DifferentialGeometry.External.Schoenflies.InitialOuterCycle
+
+@[expose] public section
 
 set_option autoImplicit true
 

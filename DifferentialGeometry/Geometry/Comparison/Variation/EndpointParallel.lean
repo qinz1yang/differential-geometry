@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
+public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
+
+public section
 
 set_option autoImplicit false
 
@@ -9,13 +14,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,43 +27,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] in
-lemma chartRepAt_differentiableAt_of_total_contMDiffAt
-    {gamma : ℝ → M} {V : ∀ t, TangentSpace I (gamma t)} {t : ℝ}
-    (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 2
-      (fun s : ℝ ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (gamma s) (V s) : TangentBundle I M)) t) :
-    DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t := by
-  let F : ℝ → TangentBundle I M := fun s ↦
-    TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (gamma s) (V s)
-  have hAt := Bundle.contMDiffAt_totalSpace.mp hV
-  have hbase := hAt.1
-  have hfiber := hAt.2
-  have hmem :
-      gamma t ∈ (trivializationAt E (TangentSpace I) (gamma t)).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (gamma t)
-  have hpre :
-      gamma ⁻¹' (trivializationAt E (TangentSpace I) (gamma t)).baseSet ∈ 𝓝 t :=
-    hbase.continuousAt.preimage_mem_nhds
-      ((trivializationAt E (TangentSpace I) (gamma t)).open_baseSet.mem_nhds hmem)
-  have heq :
-      (fun s : ℝ ↦
-        ((trivializationAt E (TangentSpace I) (gamma t)) (F s)).2)
-        =ᶠ[𝓝 t] chartRepAt (I := I) gamma V t := by
-    filter_upwards [hpre] with s hs
-    rw [chartRepAt_apply]
-    simp only [F, TotalSpace.mk']
-    rw [(trivializationAt E (TangentSpace I) (gamma t)).continuousLinearMapAt_apply
-      (R := ℝ)]
-    rw [(trivializationAt E (TangentSpace I) (gamma t)).coe_linearMapAt_of_mem hs]
-  have hcoord : ContDiffAt ℝ 2
-      (fun s : ℝ ↦
-        ((trivializationAt E (TangentSpace I) (gamma t)) (F s)).2) t :=
-    contMDiffAt_iff_contDiffAt.mp hfiber
-  exact (hcoord.differentiableAt (by norm_num)).congr_of_eventuallyEq heq.symm
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
@@ -75,7 +42,7 @@ lemma ContMDiffAt.smul_tangentBundleAlong
       (fun s : ℝ ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
           (gamma s) (a s • V s) : TangentBundle I M)) t := by
-  rw [Bundle.contMDiffAt_totalSpace] at hV ⊢
+  rw [Bundle.contMDiffAt_totalSpace_iff] at hV ⊢
   refine ⟨hV.1, ?_⟩
   let e := trivializationAt E (TangentSpace I) (gamma t)
   apply (ha.smul hV.2).congr_of_eventuallyEq
@@ -128,31 +95,31 @@ theorem exists_smooth_parallel_unit_field_with_terminal
   let hgamma2 : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) gamma :=
     hgamma.of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
-  let e := parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma2 hL
+  let e := Connection.ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma2 hL
   let v0 : TangentSpace I (gamma 0) := e.symm vL
   obtain ⟨delta, hdelta, P, hP0, hPdiff, hPpar, hPsmooth⟩ :=
-    parallelTransport_section_contMDiffOn_Ioo (I := I) g gamma hgamma hL v0
+    Connection.ParallelTransport.Construction.parallelTransport_section_contMDiffOn_Ioo (I := I) g gamma hgamma hL v0
   have hIcc_sub : Set.Icc (0 : ℝ) L ⊆ Set.Ioo (-delta) (L + delta) := by
     intro t ht
     constructor <;> linarith [ht.1, ht.2]
   let Q : ∀ t, TangentSpace I (gamma t) :=
-    parallelTransportSectionOnIcc (I := I) g gamma hgamma2 hL v0
+    Connection.ParallelTransport.Construction.parallelTransportSectionOnIcc (I := I) g gamma hgamma2 hL v0
   have hPQ : ∀ t ∈ Set.Icc (0 : ℝ) L, P t = Q t := by
-    apply parallel_transport_unique_of_eq_at_point (I := I) g gamma
+    apply Connection.ParallelTransport.Construction.parallel_transport_unique_of_eq_at_point (I := I) g gamma
       (N := 2) le_rfl hgamma2 P Q
     · intro t ht
       exact hPdiff t (hIcc_sub ht)
     · intro t ht
-      exact parallelTransportSectionOnIcc_differentiableAt
+      exact Connection.ParallelTransport.Construction.parallelTransportSectionOnIcc_differentiableAt
         (I := I) g gamma hgamma2 hL v0 ht
     · intro t ht
       exact hPpar t (hIcc_sub ht)
     · intro t ht
-      exact parallelTransportSectionOnIcc_covDerivAlong
+      exact Connection.ParallelTransport.Construction.parallelTransportSectionOnIcc_covDerivAlong
         (I := I) g gamma hgamma2 hL v0 ht
     · exact ⟨le_rfl, hL.le⟩
     · exact hP0.trans
-        (parallelTransportSectionOnIcc_initial
+        (Connection.ParallelTransport.Construction.parallelTransportSectionOnIcc_initial
           (I := I) g gamma hgamma2 hL v0).symm
   have hPL : P L = vL := by
     rw [hPQ L ⟨hL.le, le_rfl⟩]
@@ -161,7 +128,7 @@ theorem exists_smooth_parallel_unit_field_with_terminal
   have hPunit : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (gamma t) (P t) (P t) = 1 := by
     intro t ht
-    have hconst := parallel_transport_preserves_inner_product
+    have hconst := Connection.ParallelTransport.Construction.parallel_transport_preserves_inner_product
       (I := I) g gamma (N := 2) le_rfl hgamma2 P P
       (fun s hs ↦ hPdiff s (hIcc_sub hs))
       (fun s hs ↦ hPdiff s (hIcc_sub hs))
@@ -228,13 +195,13 @@ theorem exists_smooth_parallel_unit_field_with_terminal
   have hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) Gamma V t) t := by
     intro t _ht
-    exact chartRepAt_differentiableAt_of_total_contMDiffAt (I := I)
+    exact Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       ((htotal.contMDiffAt (x := t)).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
   have hVpar : ∀ t ∈ Set.Icc (0 : ℝ) L,
       covDerivAlong (I := I) g Gamma V t = 0 := by
     intro t ht
-    have hcomp := covDerivAlong_comp (I := I) g gamma P rho t
+    have hcomp := Connection.ParallelTransport.Derivative.covDerivAlong_comp (I := I) g gamma P rho t
       (hgamma.mdifferentiableAt (by simp))
       (hPdiff (rho t) (hrho_mem t))
       ((hrho.differentiable (by simp)) t)
@@ -272,7 +239,7 @@ theorem exists_smooth_parallel_unit_field_with_terminal
     have hscalarDeriv : HasDerivAt scalar (1 / L) t := by
       change HasDerivAt (fun s : ℝ ↦ rho s / L) (1 / L) t
       convert (hrho_deriv t (hcore ht)).div_const L using 1
-    have hcov := covDerivAlong_smulFun (I := I) g Gamma scalar V t
+    have hcov := Connection.ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g Gamma scalar V t
       hscalarDeriv.differentiableAt (hVdiff t ht)
     rw [hscalarDeriv.deriv, hVpar t ht, smul_zero, add_zero] at hcov
     simpa only [W] using hcov
@@ -309,10 +276,10 @@ theorem exists_smooth_parallel_unit_field_with_terminal
   exact ⟨Gamma, V, htotal, hGamma, hGammaGerm, hterminal, hVdiff, hVpar, hVunit,
     W, hWtotal, hWradial, hWcov, carrier, hcarrierCompact, hWmem⟩
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end
 
@@ -325,13 +292,12 @@ noncomputable section
 open Bundle Manifold Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -379,31 +345,31 @@ theorem exists_smooth_parallel_field_with_terminal
   let hgamma2 : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) gamma :=
     hgamma.of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
-  let e := parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma2 hL
+  let e := Connection.ParallelTransport.Construction.parallelTransportLinearEquivOnIcc (I := I) g gamma hgamma2 hL
   let v0 : TangentSpace I (gamma 0) := e.symm vL
   obtain ⟨delta, hdelta, P, hP0, hPdiff, hPpar, hPsmooth⟩ :=
-    parallelTransport_section_contMDiffOn_Ioo (I := I) g gamma hgamma hL v0
+    Connection.ParallelTransport.Construction.parallelTransport_section_contMDiffOn_Ioo (I := I) g gamma hgamma hL v0
   have hIcc_sub : Set.Icc (0 : ℝ) L ⊆ Set.Ioo (-delta) (L + delta) := by
     intro t ht
     constructor <;> linarith [ht.1, ht.2]
   let Q : ∀ t, TangentSpace I (gamma t) :=
-    parallelTransportSectionOnIcc (I := I) g gamma hgamma2 hL v0
+    Connection.ParallelTransport.Construction.parallelTransportSectionOnIcc (I := I) g gamma hgamma2 hL v0
   have hPQ : ∀ t ∈ Set.Icc (0 : ℝ) L, P t = Q t := by
-    apply parallel_transport_unique_of_eq_at_point (I := I) g gamma
+    apply Connection.ParallelTransport.Construction.parallel_transport_unique_of_eq_at_point (I := I) g gamma
       (N := 2) le_rfl hgamma2 P Q
     · intro t ht
       exact hPdiff t (hIcc_sub ht)
     · intro t ht
-      exact parallelTransportSectionOnIcc_differentiableAt
+      exact Connection.ParallelTransport.Construction.parallelTransportSectionOnIcc_differentiableAt
         (I := I) g gamma hgamma2 hL v0 ht
     · intro t ht
       exact hPpar t (hIcc_sub ht)
     · intro t ht
-      exact parallelTransportSectionOnIcc_covDerivAlong
+      exact Connection.ParallelTransport.Construction.parallelTransportSectionOnIcc_covDerivAlong
         (I := I) g gamma hgamma2 hL v0 ht
     · exact ⟨le_rfl, hL.le⟩
     · exact hP0.trans
-        (parallelTransportSectionOnIcc_initial
+        (Connection.ParallelTransport.Construction.parallelTransportSectionOnIcc_initial
           (I := I) g gamma hgamma2 hL v0).symm
   have hPL : P L = vL := by
     rw [hPQ L ⟨hL.le, le_rfl⟩]
@@ -412,7 +378,7 @@ theorem exists_smooth_parallel_field_with_terminal
   have hPnorm : ∀ t ∈ Set.Icc (0 : ℝ) L,
       g.inner (gamma t) (P t) (P t) = g.inner (gamma L) vL vL := by
     intro t ht
-    have hconst := parallel_transport_preserves_inner_product
+    have hconst := Connection.ParallelTransport.Construction.parallel_transport_preserves_inner_product
       (I := I) g gamma (N := 2) le_rfl hgamma2 P P
       (fun s hs ↦ hPdiff s (hIcc_sub hs))
       (fun s hs ↦ hPdiff s (hIcc_sub hs))
@@ -477,13 +443,13 @@ theorem exists_smooth_parallel_field_with_terminal
   have hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) Gamma V t) t := by
     intro t _ht
-    exact chartRepAt_differentiableAt_of_total_contMDiffAt (I := I)
+    exact Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       ((htotal.contMDiffAt (x := t)).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
   have hVpar : ∀ t ∈ Set.Icc (0 : ℝ) L,
       covDerivAlong (I := I) g Gamma V t = 0 := by
     intro t ht
-    have hcomp := covDerivAlong_comp (I := I) g gamma P rho t
+    have hcomp := Connection.ParallelTransport.Derivative.covDerivAlong_comp (I := I) g gamma P rho t
       (hgamma.mdifferentiableAt (by simp))
       (hPdiff (rho t) (hrho_mem t))
       ((hrho.differentiable (by simp)) t)
@@ -521,7 +487,7 @@ theorem exists_smooth_parallel_field_with_terminal
     have hscalarDeriv : HasDerivAt scalar (1 / L) t := by
       change HasDerivAt (fun s : ℝ ↦ rho s / L) (1 / L) t
       convert (hrho_deriv t (hcore ht)).div_const L using 1
-    have hcov := covDerivAlong_smulFun (I := I) g Gamma scalar V t
+    have hcov := Connection.ParallelTransport.Derivative.covDerivAlong_smulFun (I := I) g Gamma scalar V t
       hscalarDeriv.differentiableAt (hVdiff t ht)
     rw [hscalarDeriv.deriv, hVpar t ht, smul_zero, add_zero] at hcov
     simpa only [W] using hcov
@@ -559,11 +525,92 @@ theorem exists_smooth_parallel_field_with_terminal
     W, hWtotal, hWradial, hWcov, carrier, hcarrierCompact, hWmem⟩
 
 
-end Variation
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.Variation
 
 end
 
+end
+section
+
+noncomputable section
+
+namespace DifferentialGeometry.Geometry.Comparison.Variation
+
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open scoped ContDiff Manifold _root_.Topology
+
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem exists_smooth_tail_variation_with_geodesic_endpoint
+    (g : SmoothRiemannianMetric I M) (gamma beta : ℝ → M) {c b : ℝ}
+    (hcb : c < b) (hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma)
+    (hbeta : IsGeodesicAt (I := I) g beta 0) (hbeta0 : beta 0 = gamma b)
+    :
+    ∃ f : ℝ → ℝ → M,
+      Coordinates.IsSmoothVariation (I := I) f ∧
+      (∀ s ∈ Icc c b, f 0 =ᶠ[𝓝 s] gamma) ∧
+      (∀ u, f u c = gamma c) ∧
+      (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta := by
+  let L := b - c
+  have hL : 0 < L := sub_pos.mpr hcb
+  let delta : ℝ → M := fun s ↦ gamma (c + s)
+  have hdelta : ContMDiff 𝓘(ℝ, ℝ) I ∞ delta :=
+    hgamma.comp (contMDiff_const.add contMDiff_id)
+  let v : E := mfderiv 𝓘(ℝ, ℝ) I beta 0 (1 : ℝ)
+  have hdeltaL : delta L = gamma b := by simp [delta, L]
+  obtain ⟨Gamma, V, _hVtotal, hGamma, hGammaGerm, hterminalV,
+      _hVdiff, _hVpar, _hVunit, W, hWtotal, hWradial, _hWcov,
+      K, hKcompact, hWmem⟩ :=
+    exists_smooth_parallel_field_with_terminal
+      g delta hdelta L hL v
+  obtain ⟨_eta, f0, _hetaSmooth, _hetaId, _hetaBound, hf0, hfcentral,
+      _hfField, hfFix, hfTerminal⟩ :=
+    exists_clamped_geodesic_variation_on_compactCarrier
+      g Gamma (fun s ↦ (W s : E)) L univ K hWtotal hKcompact
+      (fun s _ ↦ hWmem s) (mem_univ L)
+  have hWL : (W L : E) = v := by
+    rw [hWradial L ⟨hL.le, le_rfl⟩]
+    have hVL : (V L : E) = v :=
+      congrArg (fun q : TangentBundle I M ↦ q.snd) hterminalV
+    simpa [hL.ne'] using hVL
+  have hW0 : W 0 = 0 := by
+    rw [hWradial 0 ⟨le_rfl, hL.le⟩]
+    simp
+  have hbeta0Gamma : beta 0 = Gamma L :=
+    hbeta0.trans (hdeltaL.symm.trans (hGamma L ⟨hL.le, le_rfl⟩).symm)
+  obtain ⟨B, hBproj, hBint, hB0⟩ :=
+    exists_centered_lift_of_isGeodesicAt g beta (Gamma L) (W L)
+      hbeta hbeta0Gamma hWL.symm
+  have hterm : (fun u ↦ f0 u L) =ᶠ[𝓝 (0 : ℝ)] beta :=
+    hfTerminal beta B hBproj hBint hB0
+  let f : ℝ → ℝ → M := fun u s ↦ f0 u (s - c)
+  refine ⟨f, ?_, ?_, ?_, ?_⟩
+  · exact hf0.comp (contMDiff_fst.prodMk (contMDiff_snd.sub contMDiff_const))
+  · intro s hs
+    have hsc : s - c ∈ Icc 0 L := by
+      constructor
+      · linarith [hs.1]
+      · dsimp [L]
+        linarith [hs.2]
+    have heq := (hGammaGerm (s - c) hsc).comp_tendsto
+      (continuous_id.sub continuous_const).continuousAt
+    filter_upwards [heq] with t ht
+    change f0 0 (t - c) = gamma t
+    change Gamma (t - c) = delta (t - c) at ht
+    rw [hfcentral, ht]
+    simp [delta]
+  · intro u
+    change f0 u (c - c) = gamma c
+    rw [sub_self, hfFix hW0 u, hGamma 0 ⟨le_rfl, hL.le⟩]
+    simp [delta]
+  · exact hterm
+
+end DifferentialGeometry.Geometry.Comparison.Variation
+end
 end

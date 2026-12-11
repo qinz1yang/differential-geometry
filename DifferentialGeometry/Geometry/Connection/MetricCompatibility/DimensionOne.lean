@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
+
+public section
 
 open Bundle
 open scoped Manifold ContDiff

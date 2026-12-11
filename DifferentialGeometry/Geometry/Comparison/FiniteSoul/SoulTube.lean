@@ -1,19 +1,25 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplications
+module
 
-/-!
-# LFR45 assembly: the finite soul and its normal tube for the SAME `S` (lane CMS3-FLOW2, G1)
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Design `docs/geometrization/chapter13/design-finite-soul-three-20261004.md` §4 §8 (frozen
-`exists_finite_soul_strict_outward_tube`), errata §11 and disposition D6 (same-witness corollaries).
-
-* `exists_finite_soul_strict_outward_tube`: the frozen statement, verbatim: SOUL3
-  (`exists_finite_soul_strict_outward`, CMS3-REL) and S3-TUBE (`exists_normalTube_finite_foot`, CMS3-FLOW)
-  for the same `S`.
-* `exists_finite_soul_strict_outward_tube_data`: the same witness `S` with ONE tube `(ε, ψ)` and the
-  derived interfaces of review §1 / D6: `relBoundary S = ∅`, `d_S` of class `C^(r−1)` on the punctured
-  tube, and the `C^(r−1)` foot projection `x ↦ π (ψ x)` into `S` realizing `d_S`. Nothing is chosen twice.
--/
+public section
 
 set_option autoImplicit false
 
@@ -22,21 +28,18 @@ noncomputable section
 open Bundle Manifold Set Filter Function Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **LFR45, same-witness form** (`3 ≤ r`). One soul `S` (SOUL3) and ONE normal tube `(ε, ψ)` of it
-(S3-TUBE, foot form), with the derived interfaces: empty relative boundary, regularity of `d_S` on
-the punctured tube, and the foot projection. -/
 theorem exists_finite_soul_strict_outward_tube_data [NeZero (Module.finrank ℝ E)]
     [NoncompactSpace M] [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -67,8 +70,6 @@ theorem exists_finite_soul_strict_outward_tube_data [NeZero (Module.finrank ℝ 
   exact ⟨S, hSne, hSc, hSconn, hconv, hslice, hrel, hdim, htg, hout, ε, hε, ψ, hψs, hψ, hψexp,
     hψS, hdS, hfoot, hfootS⟩
 
-/-- **LFR45 (both clauses)** (`3 ≤ r`): SOUL3 + S3-TUBE for the SAME `S`. The frozen D-CMS3
-statement, verbatim. -/
 theorem exists_finite_soul_strict_outward_tube [NeZero (Module.finrank ℝ E)] [NoncompactSpace M]
     [ConnectedSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -91,4 +92,49 @@ theorem exists_finite_soul_strict_outward_tube [NeZero (Module.finrank ℝ E)] [
     hψS, -⟩ := exists_finite_soul_strict_outward_tube_data g hr hnorm hsec
   exact ⟨S, hSne, hSc, hSconn, hconv, hslice, hdim, htg, hout, ε, hε, ψ, hψs, hψ, hψexp, hψS⟩
 
-end DifferentialGeometry.Geometry.FiniteSoul
+theorem exists_finite_soul_strict_outward_tube_dim_three [NoncompactSpace M] [ConnectedSpace M]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (hdim : Module.finrank ℝ E = 3) :
+    ∃ S : Set M, S.Nonempty ∧ IsCompact S ∧ IsConnected S ∧
+      relBoundaryOfOrder I (r : ℕ∞ω) S = ∅ ∧ maxSliceDimOfOrder I (r : ℕ∞ω) S ≤ 2 ∧
+      (∀ q ∉ S, ∃ v : E, g.inner q v v = 1 ∧
+        ∀ u ∈ g.finiteMinimizingDirectionsTo S q, g.inner q v u < 0) ∧
+      ∃ ε > 0, ∃ ψ : M → TangentBundle I M,
+        (∀ x, infDist x S < ε → ψ x ∈ normalSetFinite g S ∧ g.expMap (ψ x) = x ∧
+          Real.sqrt (g.inner (ψ x).proj (ψ x).snd (ψ x).snd) = infDist x S) ∧
+        ContMDiffOn I 𝓘(ℝ, ℝ) ((r - 1 : ℕ∞) : ℕ∞ω) (fun x => infDist x S)
+          {x | 0 < infDist x S ∧ infDist x S < ε} := by
+  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
+  obtain ⟨S, hSne, hSc, hSconn, -, -, hrel, hd, -, hout, ε, hε, ψ, -, hψ, -, -, hdS, -⟩ :=
+    exists_finite_soul_strict_outward_tube_data g hr hnorm hsec
+  exact ⟨S, hSne, hSc, hSconn, hrel, by omega, hout, ε, hε, ψ, hψ, hdS⟩
+
+theorem infDist_eq_sqrt_tube [NeZero (Module.finrank ℝ E)] [NoncompactSpace M] [ConnectedSpace M]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂) :
+    ∃ S : Set M, IsCompact S ∧ ∃ ε > 0, ∃ ψ : M → TangentBundle I M,
+      ∀ x, infDist x S < ε → (ψ x).proj ∈ S ∧
+        (ψ x = (⟨(ψ x).proj, 0⟩ : TangentBundle I M) ↔ x ∈ S) ∧
+        g.inner (ψ x).proj (ψ x).snd (ψ x).snd = infDist x S ^ 2 := by
+  obtain ⟨S, -, hSc, -, -, -, -, -, -, -, ε, hε, ψ, -, hψ, -, hψS, -, -, hfootS⟩ :=
+    exists_finite_soul_strict_outward_tube_data g hr hnorm hsec
+  refine ⟨S, hSc, ε, hε, ψ, fun x hx => ⟨(hfootS x hx).1, ⟨fun h => ?_, fun h => ?_⟩, ?_⟩⟩
+  · obtain ⟨-, hexp, -⟩ := hψ x hx
+    have hx' : g.expMap (⟨(ψ x).proj, 0⟩ : TangentBundle I M) = x := by rw [← h]; exact hexp
+    rw [g.expMap_zero (le_trans (by norm_num) hr)] at hx'
+    rw [← hx']
+    exact (hfootS x hx).1
+  · rw [hψS x h]
+  · obtain ⟨-, -, hlen⟩ := hψ x hx
+    have h0 : 0 ≤ g.inner (ψ x).proj (ψ x).snd (ψ x).snd := by
+      by_cases hw : (ψ x).snd = 0
+      · rw [hw]; simp
+      · exact (g.pos _ _ hw).le
+    rw [← hlen, Real.sq_sqrt h0]
+
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

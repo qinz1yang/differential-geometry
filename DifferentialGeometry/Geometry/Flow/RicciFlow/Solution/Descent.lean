@@ -1,15 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Family.Descent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Metric.Quotient
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
+public import DifferentialGeometry.Geometry.Metric.Family.Descent
+public import DifferentialGeometry.Geometry.Metric.Quotient
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -37,8 +41,8 @@ theorem hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric_of_eventuallyEq
     (y : N) (v w : TangentSpace J y) :
     HasDerivWithinAt (fun s => (g s).inner y v w)
       (-2 * ricciTensor (g t) y v w) A t := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨x, rfl⟩ := hsurj y
   let L := hf.mfderivToContinuousLinearEquiv (by simp) x
   have hL : (L : TangentSpace I x →L[ℝ] TangentSpace J (f x)) = mfderiv I J f x :=
@@ -57,7 +61,6 @@ theorem hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric_of_eventuallyEq
     exact heq s hs
   · exact heq t hpullt
 
-
 omit [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric
     (k : ℝ → SmoothRiemannianMetric I M) (f : M → N)
@@ -75,25 +78,25 @@ theorem hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric
 
 omit [SigmaCompactSpace M] in
 theorem metric_hasDerivWithinAt_of_surjective_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (f : M → N)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
     {A : Set ℝ} {t : ℝ} (ht : t ∈ A) (htD : t ∈ D.regular)
-    (hpull : ∀ s ∈ A, localPullMetric (g s) f hf = S.family.metric s)
+    (hpull : ∀ s ∈ A, localPullMetric (g s) f hf = S.metric s)
     (y : N) (v w : TangentSpace J y) :
     HasDerivWithinAt (fun s => (g s).inner y v w)
       (-2 * ricciTensor (g t) y v w) A t := by
-  apply hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric S.family.metric f hf hsurj g ht hpull
+  apply hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric S.metric f hf hsurj g ht hpull
   intro x u z
-  simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
-    metricRicciAt_apply_eq_ricciTensor, SolutionOn.family_metric] using
+  simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
+    metricRicciAt_apply_eq_ricciTensor, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family_metric] using
     (metricDerivAt S hS ⟨t, htD⟩ x u z).hasDerivWithinAt (s := A)
 
 omit [SigmaCompactSpace M] in
 private theorem isSolutionOn_of_joint_metric_of_surjective_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (f : M → N)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
     (hD : UniqueDiffOn ℝ D.carrier)
@@ -101,8 +104,8 @@ private theorem isSolutionOn_of_joint_metric_of_surjective_localPullMetric
       (fun p : ℝ × N => (⟨p.2, (g p.1).inner p.2⟩ : TotalSpace (F →L[ℝ] F →L[ℝ] ℝ)
         (fun y => TangentSpace J y →L[ℝ] TangentSpace J y →L[ℝ] ℝ)))
       (D.carrier ×ˢ univ))
-    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
-    IsSolutionOn ({ base := { metric := g } } : SolutionOn (I := J) (M := N) D) := by
+    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.metric s) :
+    IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) D := by
   apply isSolutionOn_of_joint_metric D hD g hg
   intro t ht y v w
   exact metric_hasDerivWithinAt_of_surjective_localPullMetric S hS f hf hsurj g
@@ -110,28 +113,28 @@ private theorem isSolutionOn_of_joint_metric_of_surjective_localPullMetric
 
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_of_surjective_localPullMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (f : M → N)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (g : ℝ → SmoothRiemannianMetric J N)
     (hD : UniqueDiffOn ℝ D.carrier)
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun p : ℝ × M => (⟨p.2, (S.family.metric p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
+      (fun p : ℝ × M => (⟨p.2, (S.metric p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (D.carrier ×ˢ univ))
-    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
-    IsSolutionOn ({ base := { metric := g } } : SolutionOn (I := J) (M := N) D) :=
+    (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.metric s) :
+    IsSolutionOn ({ metric := g } : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := J) (M := N)) D :=
   isSolutionOn_of_joint_metric_of_surjective_localPullMetric S hS f hf hsurj g hD
-    (metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
-      S.family.metric D.carrier hg g f hf hsurj hpull) hpull
+    (DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
+      S.metric D.carrier hg g f hf hsurj hpull) hpull
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -144,53 +147,52 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [SigmaCompactSpace M] in
 theorem isSolutionOn_descendedMetric
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (f : M → N)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f) (hsurj : Function.Surjective f)
     (hD : UniqueDiffOn ℝ D.carrier)
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun p : ℝ × M => (⟨p.2, (S.family.metric p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
+      (fun p : ℝ × M => (⟨p.2, (S.metric p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (D.carrier ×ˢ univ))
-    (hcompat : ∀ t, metricFiberCompatible (S.family.metric t) f hf) :
-    IsSolutionOn ({ base := { metric := (fun t =>
-      descendedMetric (S.family.metric t) f hf hsurj (hcompat t)) } } :
-        SolutionOn (I := I) (M := N) D) :=
+    (hcompat : ∀ t, metricFiberCompatible (S.metric t) f hf) :
+    IsSolutionOn ({ metric := (fun t =>
+      descendedMetric (S.metric t) f hf hsurj (hcompat t)) } :
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) D :=
   isSolutionOn_of_surjective_localPullMetric S hS f hf hsurj _ hD hg
-    (fun t _ => localPullMetric_descendedMetric (S.family.metric t) f hf hsurj (hcompat t))
-
+    (fun t _ => localPullMetric_descendedMetric (S.metric t) f hf hsurj (hcompat t))
 
 omit [SigmaCompactSpace M] in
 theorem exists_isSolutionOn_of_metricFiberCompatible
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (f : M → N)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn S D) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f) (hsurj : Function.Surjective f)
     (hD : UniqueDiffOn ℝ D.carrier)
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun p : ℝ × M => (⟨p.2, (S.family.metric p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
+      (fun p : ℝ × M => (⟨p.2, (S.metric p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (D.carrier ×ˢ univ))
-    (hcompat : ∀ t ∈ D.carrier, metricFiberCompatible (S.family.metric t) f hf) :
-    ∃ T : SolutionOn (I := I) (M := N) D, IsSolutionOn T ∧
+    (hcompat : ∀ t ∈ D.carrier, metricFiberCompatible (S.metric t) f hf) :
+    ∃ T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N), IsSolutionOn T D ∧
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-        (fun p : ℝ × N => (⟨p.2, (T.family.metric p.1).inner p.2⟩ :
+        (fun p : ℝ × N => (⟨p.2, (T.metric p.1).inner p.2⟩ :
           TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
             (fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)))
         (D.carrier ×ˢ univ) ∧
-      ∀ t ∈ D.carrier, localPullMetric (T.family.metric t) f hf = S.family.metric t := by
+      ∀ t ∈ D.carrier, localPullMetric (T.metric t) f hf = S.metric t := by
   classical
-  let h₀ := descendedMetric (S.family.metric D.initial) f hf hsurj
+  let h₀ := descendedMetric (S.metric D.initial) f hf hsurj
     (hcompat D.initial D.initial_mem)
   let g := fun t : ℝ => if ht : t ∈ D.carrier then
-    descendedMetric (S.family.metric t) f hf hsurj (hcompat t ht) else h₀
+    descendedMetric (S.metric t) f hf hsurj (hcompat t ht) else h₀
   have hpull (t : ℝ) (ht : t ∈ D.carrier) :
-      localPullMetric (g t) f hf = S.family.metric t := by
+      localPullMetric (g t) f hf = S.metric t := by
     simp only [g, dite_eq_left ht]
-    exact localPullMetric_descendedMetric (S.family.metric t) f hf hsurj (hcompat t ht)
-  refine ⟨{ base := { metric := g } }, ?_, ?_, hpull⟩
+    exact localPullMetric_descendedMetric (S.metric t) f hf hsurj (hcompat t ht)
+  refine ⟨{ metric := g }, ?_, ?_, hpull⟩
   · exact isSolutionOn_of_surjective_localPullMetric S hS f hf hsurj g hD hg hpull
-  · exact metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
-      S.family.metric D.carrier hg g f hf hsurj hpull
+  · exact DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
+      S.metric D.carrier hg g f hf hsurj hpull
 
 omit [SigmaCompactSpace M] in
 theorem exists_ricciFlow_of_metricFiberCompatible
@@ -227,7 +229,7 @@ theorem exists_ricciFlow_of_metricFiberCompatible
   refine ⟨h, ?_, ?_, ?_, hpull⟩
   · exact localPullMetric_injective_of_surjective f hf hsurj
       ((hpull a ⟨le_rfl, hab⟩).trans hinit.symm)
-  · exact metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
+  · exact DifferentialGeometry.Geometry.Metric.Family.metricCLMSection_jointContMDiffOn_of_surjective_localPullMetric
       g (Ico a b) hjoint h f hf hsurj hpull
   · intro t ht x v w
     apply hasDerivWithinAt_ricciFlow_of_surjective_localPullMetric_of_eventuallyEq
@@ -236,4 +238,4 @@ theorem exists_ricciFlow_of_metricFiberCompatible
       mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds ht.2)] with s hs hslt
     exact hpull s ⟨hs, hslt⟩
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

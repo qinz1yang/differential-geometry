@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Geometry.Gradient.SignedDifference
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Operator.Gradient.SignedDifference
+public import DifferentialGeometry.Geometry.Neck.Chart
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry
 open scoped Manifold ContDiff
-open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Gradient DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Operator.Gradient DifferentialGeometry.Topology.Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
-
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H] {J : ModelWithCorners ℝ F H}
@@ -47,7 +49,7 @@ theorem cylindricalChart.axialVector_length_le_of_metric_close
     Real.sqrt (g.inner (C.chart x : M) (C.axialVector x) (C.axialVector x)) ≤
       Real.sqrt (1 + ε) := by
   let IC := (𝓡 2).prod 𝓘(ℝ)
-  let gC := Diffeomorph.pullbackMetricCross
+  let gC := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     (scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart
   let gS := scaleMetric 2 (by norm_num)
     (DifferentialGeometry.Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
@@ -74,7 +76,7 @@ theorem cylindricalChart.axialVector_length_le_of_metric_close
         C.scale * (g.restrictOpen C.target).inner (C.chart x) v v := by
       simp only [map_smul, smul_apply, smul_eq_mul]
       rw [← mul_assoc, Real.mul_self_sqrt C.scale_pos.le]
-    exact hs.trans (Diffeomorph.pullbackMetricCross_inner
+    exact hs.trans (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
       (scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart x (0, 1) (0, 1)).symm
   rwa [heq]
 

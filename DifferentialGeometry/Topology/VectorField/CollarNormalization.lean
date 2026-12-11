@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.FiniteZeros
-import DifferentialGeometry.Topology.VectorField.CollarExtension
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+public import DifferentialGeometry.Topology.VectorField.FiniteZeros
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,26 +15,21 @@ noncomputable section
 
 namespace DifferentialGeometry.VectorField
 
-
 def collarNormalizationTime (ε s : ℝ) : ℝ :=
   (1 - collarTransition (1 + s / ε)) * s
 
-
 def collarNormalizationTimeHomotopy (ε u s : ℝ) : ℝ :=
   (1 - u) * s + u * collarNormalizationTime ε s
-
 
 theorem contDiff_collarNormalizationTime (ε : ℝ) :
     ContDiff ℝ ∞ (collarNormalizationTime ε) :=
   (contDiff_const.sub (contDiff_collarTransition.comp
     (contDiff_const.add (contDiff_id.div_const ε)))).mul contDiff_id
 
-
 theorem contDiff_collarNormalizationTimeHomotopy (ε : ℝ) :
     ContDiff ℝ ∞ (fun p : ℝ × ℝ => collarNormalizationTimeHomotopy ε p.1 p.2) :=
   ((contDiff_const.sub contDiff_fst).mul contDiff_snd).add
     (contDiff_fst.mul ((contDiff_collarNormalizationTime ε).comp contDiff_snd))
-
 
 theorem collarNormalizationTime_eq_self {ε s : ℝ} (hε : 0 < ε) (hs : s ≤ -(2 * ε / 3)) :
     collarNormalizationTime ε s = s := by
@@ -39,7 +38,6 @@ theorem collarNormalizationTime_eq_self {ε s : ℝ} (hε : 0 < ε) (hs : s ≤ 
     linarith
   rw [collarNormalizationTime, collarTransition_eq_zero harg]
   ring
-
 
 theorem collarNormalizationTime_eq_zero {ε s : ℝ} (hε : 0 < ε) (hs : -ε / 3 ≤ s) :
     collarNormalizationTime ε s = 0 := by
@@ -67,7 +65,6 @@ theorem collarNormalizationTimeHomotopy_boundary (ε u : ℝ) :
     collarNormalizationTimeHomotopy ε u 0 = 0 := by
   simp [collarNormalizationTimeHomotopy]
 
-
 theorem collarNormalizationTimeHomotopy_mem_Icc {ε u s : ℝ}
     (hu : u ∈ Icc 0 1) (hs : s ∈ Icc (-ε) 0) :
     collarNormalizationTimeHomotopy ε u s ∈ Icc (-ε) 0 := by
@@ -81,7 +78,6 @@ theorem collarNormalizationTimeHomotopy_mem_Icc {ε u s : ℝ}
   constructor <;> nlinarith [hs.1, mul_nonneg hu.1 (sub_nonneg.mpr hφlo),
     mul_nonpos_of_nonneg_of_nonpos hu.1 hφhi,
     mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hu.2) hs.2]
-
 
 theorem collarNormalizationTimeHomotopy_eq_self {ε s : ℝ} (u : ℝ)
     (hε : 0 < ε) (hs : s ≤ -(2 * ε / 3)) :
@@ -105,7 +101,6 @@ theorem equivTangentBundleProd_collarReparametrization
     equivTangentBundleProd I M 𝓘(ℝ, ℝ) ℝ ⟨p, collarReparametrization V φ p⟩ =
       (⟨p.1, (V (p.1, φ p.2)).1⟩, ⟨p.2, (V (p.1, φ p.2)).2⟩) := rfl
 
-
 def collarNormalization
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) (ε u : ℝ) :=
   collarReparametrization V (collarNormalizationTimeHomotopy ε u)
@@ -126,13 +121,12 @@ theorem contMDiff_collarReparametrization [IsManifold I 1 M] {n : ℕ∞ω}
   have hR : ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent n
       (fun p : M × ℝ => (⟨p.2, (V (p.1, φ p.2)).2⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro p
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨contMDiff_snd p, ?_⟩
     convert hN p using 1
     simp only [mfld_simps]
     rfl
   exact contMDiff_equivTangentBundleProd_symm.comp (hcomp.fst.prodMk hR)
-
 
 theorem contMDiff_collarNormalization [IsManifold I 1 M]
     {V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p}
@@ -143,7 +137,6 @@ theorem contMDiff_collarNormalization [IsManifold I 1 M]
         TangentBundle (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))) :=
   contMDiff_collarReparametrization hV
     ((contDiff_collarNormalizationTimeHomotopy ε).comp (contDiff_const.prodMk contDiff_id))
-
 
 theorem contMDiff_collarNormalization_joint [IsManifold I 1 M]
     {V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p}
@@ -168,7 +161,7 @@ theorem contMDiff_collarNormalization_joint [IsManifold I 1 M]
         (V (q.2.1, collarNormalizationTimeHomotopy ε q.1 q.2.2)).2⟩ :
           TangentBundle 𝓘(ℝ, ℝ) ℝ)) := by
     intro q
-    apply Bundle.contMDiffAt_totalSpace.mpr
+    apply Bundle.contMDiffAt_totalSpace_iff.mpr
     refine ⟨(contMDiff_snd.comp contMDiff_snd) q, ?_⟩
     convert hN q using 1
     simp only [mfld_simps]
@@ -181,7 +174,7 @@ theorem exists_pos_ne_zero_on_product_strip [IsManifold I 1 M] [CompactSpace M]
     (hzero : ∀ x, V (x, 0) ≠ 0) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ x t, t ∈ Icc (-ε) ε → V (x, t) ≠ 0 := by
   have hopen : IsOpen {p : M × ℝ | V p ≠ 0} :=
-    (DifferentialGeometry.VectorBundle.isClosed_zeroSet ℝ hV).isOpen_compl
+    (DifferentialGeometry.Topology.VectorField.VectorBundle.isClosed_zeroSet ℝ hV).isOpen_compl
   have hslice : (univ : Set M) ×ˢ ({0} : Set ℝ) ⊆ {p | V p ≠ 0} := by
     rintro ⟨x, t⟩ ⟨_, ht⟩
     have : t = 0 := ht
@@ -194,7 +187,6 @@ theorem exists_pos_ne_zero_on_product_strip [IsManifold I 1 M] [CompactSpace M]
   simp only [Metric.mem_ball, Real.dist_eq, sub_zero]
   exact abs_lt.mpr ⟨by linarith [ht.1], by linarith [ht.2]⟩
 
-
 @[simp]
 theorem collarNormalization_zero
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) (ε : ℝ) (p : M × ℝ) :
@@ -203,7 +195,6 @@ theorem collarNormalization_zero
   exact congrArg (fun q : M × ℝ => (V q : E × ℝ))
     (Prod.ext rfl (collarNormalizationTimeHomotopy_zero ε p.2))
 
-
 theorem collarNormalization_eq_self
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) {ε : ℝ} (u : ℝ)
     (hε : 0 < ε) {p : M × ℝ} (hp : p.2 ≤ -(2 * ε / 3)) :
@@ -211,7 +202,6 @@ theorem collarNormalization_eq_self
   change (V (p.1, collarNormalizationTimeHomotopy ε u p.2) : E × ℝ) = V p
   exact congrArg (fun q : M × ℝ => (V q : E × ℝ))
     (Prod.ext rfl (collarNormalizationTimeHomotopy_eq_self u hε hp))
-
 
 theorem collarNormalization_boundary
     (V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) (ε u : ℝ) (x : M) :
@@ -228,7 +218,6 @@ theorem collarNormalization_one_eq_boundary
   exact congrArg (fun q : M × ℝ => (V q : E × ℝ))
     (Prod.ext rfl ((collarNormalizationTimeHomotopy_one ε p.2).trans
       (collarNormalizationTime_eq_zero hε hp)))
-
 
 theorem collarNormalization_ne_zero
     {V : ∀ p : M × ℝ, TangentSpace (I.prod 𝓘(ℝ, ℝ)) p} {ε u : ℝ}

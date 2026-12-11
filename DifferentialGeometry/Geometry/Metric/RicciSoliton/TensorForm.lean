@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public section
 
 set_option autoImplicit false
 
@@ -13,8 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry
 
 open Connection Curvature Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [CompleteSpace E]
@@ -30,7 +31,7 @@ theorem hessianSec_metricCov_eq_hessFun
       f hf x (vec2 (I := I) v w) = hessFun (I := I) g f x v w := by
   rw [hessSec_inner_cov (I := I) (cov := metricCov (I := I) g)
       (metricCov_smooth (I := I) g) g
-      (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g) f hf x v w,
+      (leviCivitaConnection_isMetricCompatible (I := I) g) f hf x v w,
     hessFun_eq_cov_grad (I := I) g hf x v w]
   rfl
 
@@ -88,7 +89,7 @@ omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I ∞ M]
 private theorem vec2_apply_one {x : M} (v w : TangentSpace I x) :
     vec2 (I := I) v w 1 = w := rfl
 
-omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless] in
+omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless] [IsManifold I ∞ M] in
 theorem tensor0S_eq_zero_iff_vec2 {x : M}
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     T = 0 ↔ ∀ v w : TangentSpace I x, T (vec2 (I := I) v w) = 0 := by
@@ -97,7 +98,7 @@ theorem tensor0S_eq_zero_iff_vec2 {x : M}
     rw [h]
     simp
   · intro h
-    refine ext0S_basis (I := I) (𝕜 := Real) (s := 2) (x := x)
+    refine Coordinates.ext0S_basis (I := I) (𝕜 := Real) (s := 2) (x := x)
       (Module.finBasis Real (TangentSpace I x)) ?_
     intro slots
     have hslots :
@@ -106,7 +107,7 @@ theorem tensor0S_eq_zero_iff_vec2 {x : M}
             (Module.finBasis Real (TangentSpace I x) (slots 1)) := by
       funext a
       fin_cases a <;> rfl
-    rw [component0S_apply, hslots, h]
+    rw [Coordinates.component0S_apply, hslots, h]
     simp
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
@@ -127,12 +128,12 @@ theorem metricRicciAt_add_hessianSec_eq_smul_metricTensor0S_iff
     have hv := congrArg
       (fun T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x =>
         T (vec2 (I := I) v w)) (h x)
-    simpa only [Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+    simpa only [add_apply, Tensor0SSpace.smul_apply,
       metricTensor0S_apply, vec2_apply_zero, vec2_apply_one, smul_eq_mul] using hv
   · intro h x
     refine sub_eq_zero.mp ((tensor0S_eq_zero_iff_vec2 (I := I) _).mpr ?_)
     intro v w
-    rw [Tensor0SSpace.sub_apply, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+    rw [Tensor0SSpace.sub_apply, add_apply, Tensor0SSpace.smul_apply,
       metricTensor0S_apply, vec2_apply_zero, vec2_apply_one, h x v w]
     simp
 

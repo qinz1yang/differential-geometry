@@ -1,15 +1,20 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+
+@[expose] public section
+
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 universe u v w
-namespace GC.Group
+namespace DifferentialGeometry.Topology.Algebra.Group.FreeProduct
 
 abbrev sumGroupFamily {ι : Type v} {κ : Type w}
     (A : ι → Type u) (B : κ → Type u) : ι ⊕ κ → Type u
   | .inl i => A i
   | .inr j => B j
-@[reducible] instance sumGroupFamily_group {ι : Type v} {κ : Type w}
+@[reducible] instance sumGroupFamilyGroup {ι : Type v} {κ : Type w}
     (A : ι → Type u) (B : κ → Type u) [∀ i, Group (A i)] [∀ j, Group (B j)] :
     ∀ k, Group (sumGroupFamily A B k)
   | .inl i => inferInstanceAs (Group (A i))
@@ -80,4 +85,4 @@ theorem finiteIndecomposablePresentation_combine {G A B : Type u}
   | inl i => exact hf i
   | inr j => exact hj j
 
-end GC.Group
+end DifferentialGeometry.Topology.Algebra.Group.FreeProduct

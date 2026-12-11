@@ -1,25 +1,29 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import DifferentialGeometry.Analysis.Calculus.Trace
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+module
 
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Analysis.Calculus.Trace
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
+
+@[expose] public section
 
 noncomputable section
 
-open Bundle Manifold Set DifferentialGeometry.Tensor.Coordinates
+open Bundle Manifold Set DifferentialGeometry.Geometry.Coordinates.Fields.Vector
 open scoped Manifold Topology ContDiff
 
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 def localDivergenceWithin (g : SmoothRiemannianMetric I M)
     (α : M) (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : M → ℝ :=
@@ -60,7 +64,7 @@ theorem localDivergenceWithin_eq_localDivergence_of_isInteriorPoint
     {x : M} (hx_source : x ∈ (chartAt H α).source)
     (hx_int : x ∈ I.interior M) :
     localDivergenceWithin (I := I) g α X x =
-      localDivergence (I := I) g α X x := by
+      Local.Formula.localDivergence (I := I) g α X x := by
   classical
   have hy_int : extChartAt I α x ∈ interior (extChartAt I α).target :=
     extChartAt_mem_interior_target_of_isInteriorPoint
@@ -73,7 +77,7 @@ theorem localDivergenceWithin_eq_localDivergence_of_isInteriorPoint
                 chartDensityOnE (I := I) g α y)
             (extChartAt I α x))
         = ∑ i : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
               (fun y : E =>
                 chartCoeffOnE (I := I) α X i y *
                   chartDensityOnE (I := I) g α y)
@@ -85,7 +89,7 @@ theorem localDivergenceWithin_eq_localDivergence_of_isInteriorPoint
       (fun y : E =>
         chartCoeffOnE (I := I) α X i y * chartDensityOnE (I := I) g α y)
       hy_int
-  rw [localDivergenceWithin_def, localDivergence_def, hsum]
+  rw [localDivergenceWithin_def, Local.localDivergence_def, hsum]
 
 lemma partialDerivWithin_chartCoeffOnE_mul_chartDensityOnE_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -102,23 +106,18 @@ lemma partialDerivWithin_chartCoeffOnE_mul_chartDensityOnE_contDiffOn
       (fun z : E =>
         chartCoeffOnE (I := I) α X i z * chartDensityOnE (I := I) g α z)
       (extChartAt I α).target :=
-    chartCoeffOnE_mul_chartDensityOnE_contDiffOn (I := I) g α X i
+    Local.chartCoeffOnE_mul_chartDensityOnE_contDiffOn (I := I) g α X i
   have hUD : UniqueDiffOn ℝ (extChartAt I α).target :=
     uniqueDiffOn_extChartAt_target (I := I) α
   exact partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := i) hu hUD
 
-omit [Module.Finite ℝ E] in
-private lemma extChartAt_contMDiffOn_chartAt_source (α : M) :
-    ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E) (chartAt H α).source :=
-  contMDiffOn_extChartAt (I := I) (x := α)
-
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma extChartAt_mapsTo_target (α : M) :
+lemma extChartAt_mapsTo_target (α : M) :
     Set.MapsTo (extChartAt I α : M → E) (chartAt H α).source
       (extChartAt I α).target := by
   intro x hx
   have hx' : x ∈ (extChartAt I α).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
+    rw [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source (I := I)]; exact hx
   exact (extChartAt I α).map_source hx'
 
 lemma localDivergenceWithin_summand_contMDiffOn
@@ -151,7 +150,7 @@ lemma localDivergenceWithin_summand_contMDiffOn
       (extChartAt I α).target := hpartial.contMDiffOn
   have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E)
       (chartAt H α).source :=
-    extChartAt_contMDiffOn_chartAt_source (I := I) α
+    contMDiffOn_extChartAt (I := I) (x := α)
   have hsubset : (chartAt H α).source ⊆
       (extChartAt I α : M → E) ⁻¹' (extChartAt I α).target :=
     fun x hx => extChartAt_mapsTo_target (I := I) α hx
@@ -172,16 +171,6 @@ lemma localDivergenceWithin_numerator_contMDiffOn
   contMDiffOn_finsetSum
     (fun i _ => localDivergenceWithin_summand_contMDiffOn (I := I) g α X i)
 
-private lemma chartDensity_contMDiffOn_chartAt_source
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ContMDiffOn I 𝓘(ℝ) ∞ (chartDensity (I := I) g α) (chartAt H α).source :=
-  chartDensity_contMDiffOn (I := I) g α
-
-private lemma chartDensity_ne_zero_on_chartAt_source
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ∀ x ∈ (chartAt H α).source, chartDensity (I := I) g α x ≠ 0 :=
-  fun _ hx => ne_of_gt (chartDensity_pos (I := I) g α hx)
-
 theorem localDivergenceWithin_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -199,8 +188,8 @@ theorem localDivergenceWithin_contMDiffOn
     localDivergenceWithin_numerator_contMDiffOn (I := I) g α X
   have hden : ContMDiffOn I 𝓘(ℝ) ∞ (chartDensity (I := I) g α)
       (chartAt H α).source :=
-    chartDensity_contMDiffOn_chartAt_source (I := I) g α
-  exact hnum.div₀ hden (chartDensity_ne_zero_on_chartAt_source (I := I) g α)
+    chartDensity_contMDiffOn (I := I) g α
+  exact hnum.div₀ hden (fun _ hx => ne_of_gt (chartDensity_pos (I := I) g α hx))
 
 theorem localDivergenceWithin_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -220,7 +209,7 @@ theorem localDivergenceWithin_eq_trace_fderivWithin
               ⟨(extChartAt I alpha).symm y, X ((extChartAt I alpha).symm y)⟩).2)
           (extChartAt I alpha).target (extChartAt I alpha x)).toLinearMap /
         chartDensity (I := I) g alpha x := by
-  let b := chartModelBasis E
+  let b := Multilinear.Coordinates.chartModelBasis E
   let u : E → E := fun y => chartDensityOnE (I := I) g alpha y •
     ((trivializationAt E (TangentSpace I) alpha)
       ⟨(extChartAt I alpha).symm y, X ((extChartAt I alpha).symm y)⟩).2
@@ -236,10 +225,10 @@ theorem localDivergenceWithin_eq_trace_fderivWithin
   have hu : ContDiffOn Real ∞ u (extChartAt I alpha).target := by
     rw [hu_eq]
     exact ContDiffOn.sum fun i _ =>
-      (chartCoeffOnE_mul_chartDensityOnE_contDiffOn g alpha X i).smul contDiffOn_const
+      (Local.chartCoeffOnE_mul_chartDensityOnE_contDiffOn g alpha X i).smul contDiffOn_const
   have hxy : extChartAt I alpha x ∈ (extChartAt I alpha).target := by
     apply (extChartAt I alpha).map_source
-    simpa only [extChartAt_source_eq_chartAt_source] using hx
+    simpa only [DifferentialGeometry.Geometry.Coordinates.Frame.extChartAt_source_eq_chartAt_source] using hx
   have htrace := DifferentialGeometry.Analysis.trace_fderivWithin_eq_sum b
     (uniqueDiffOn_extChartAt_target (I := I) alpha _ hxy)
     (hu.differentiableOn (by simp) _ hxy)
@@ -256,7 +245,7 @@ theorem localDivergenceWithin_eq_trace_fderivWithin
   simp only [u, map_smul, Finsupp.smul_apply, smul_eq_mul]
   exact mul_comm _ _
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence

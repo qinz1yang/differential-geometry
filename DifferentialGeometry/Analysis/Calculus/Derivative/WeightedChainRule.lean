@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Tactic.Ring
+
+public section
 
 open Filter
 open scoped Topology ContDiff
@@ -35,7 +39,6 @@ theorem weighted_second_deriv_comp {a : ℝ → ℝ} {f : ℝ → F} {φ : F →
   rw [hnear.deriv_eq, hd]
   simp only [map_smul, smul_apply, smul_eq_mul]
   ring
-
 
 theorem norm_weighted_second_deriv_comp_le {a : ℝ → ℝ} {f : ℝ → F} {φ : F → ℝ} {x : ℝ}
     (ha : DifferentiableAt ℝ a x) (hf : ContDiffAt ℝ 2 f x) (hφ : ContDiffAt ℝ 2 φ (f x)) :

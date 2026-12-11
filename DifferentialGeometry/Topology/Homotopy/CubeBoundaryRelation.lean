@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.CubicalBoundary
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubicalBoundary
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-private abbrev Other := {j : Fin 2 // j ≠ 0}
+abbrev Other := {j : Fin 2 // j ≠ 0}
 
 private theorem other_eq (j : Other) : j = ⟨1, by decide⟩ := by
   apply Subtype.ext

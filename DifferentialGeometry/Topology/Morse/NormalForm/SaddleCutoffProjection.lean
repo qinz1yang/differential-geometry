@@ -1,10 +1,16 @@
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleGraphNeighborhood
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
-import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
+public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
+public import DifferentialGeometry.Analysis.Calculus.Barrier
+
+public section
 
 open Set Metric Filter Topology
 open scoped ContDiff Manifold
@@ -95,8 +101,14 @@ theorem exists_injOn_exp_smul_saddle_band_cutoff
   have hf : ContDiff ℝ 1 f := ((hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const).of_le (by simp)
   have hA : ContDiff ℝ 1 A := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ).of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
+    simpa only [heq] using
+      (show ContDiff ℝ ∞
+          (fun t => (1 - Real.smoothTransition ((t - τ / 4) / (τ / 2 - τ / 4))) *
+            (τ - t)) from
+        (contDiff_const.sub
+          (Real.smoothTransition.contDiff.comp
+            ((contDiff_id.sub contDiff_const).div_const (τ / 2 - τ / 4)))).mul
+          (contDiff_const.sub contDiff_id)).of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
   have hAn (t : ℝ) : deriv A t ≤ 0 := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
     simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
@@ -172,7 +184,6 @@ theorem exists_injOn_exp_smul_saddle_band_cutoff_of_isCompact
   intro p hp
   refine ⟨mem_image_of_mem _ hp, ?_, hmodel p hp⟩
   simpa only [Real.norm_eq_abs, abs_le, mem_Icc] using hR p.2 (mem_image_of_mem _ hp)
-
 
 private theorem isCompact_saddle_half_band
     {s h a j v₀ σ : ℝ} (hh1 : h < 1) :
@@ -415,7 +426,6 @@ private theorem exists_injOn_exp_smul_saddle_cutoff_union_wall
       rw [hzero, zero_mul, add_zero]
       linarith
 
-
 theorem exists_injOn_exp_smul_saddle_band_cutoff_on_half_band
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (B : (ℝ × ℝ) ≃ₘ[ℝ] F)
@@ -555,8 +565,6 @@ theorem exists_injOn_exp_smul_saddle_band_cutoff_on_half_band
     rw [← congrArg Prod.fst (hJactual z hz), ← congrArg Prod.fst (hJactual w hw)] at hproj
     exact hproj
 
-
-
 theorem exists_contDiffOn_exp_smul_saddle_band_cutoff_graph
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (B : (ℝ × ℝ) ≃ₘ[ℝ] F) (G : F ≃ₘ[ℝ] F)
@@ -596,8 +604,14 @@ theorem exists_contDiffOn_exp_smul_saddle_band_cutoff_graph
   have hf : ContDiff ℝ ∞ f := (hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const
   have hA : ContDiff ℝ ∞ A := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ)
+    simpa only [heq] using
+      (show ContDiff ℝ ∞
+          (fun t => (1 - Real.smoothTransition ((t - τ / 4) / (τ / 2 - τ / 4))) *
+            (τ - t)) from
+        (contDiff_const.sub
+          (Real.smoothTransition.contDiff.comp
+            ((contDiff_id.sub contDiff_const).div_const (τ / 2 - τ / 4)))).mul
+          (contDiff_const.sub contDiff_id))
   have hAn (t : ℝ) : deriv A t ≤ 0 := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
     simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
@@ -640,7 +654,6 @@ theorem exists_contDiffOn_exp_smul_saddle_band_cutoff_graph
   change (_ ∧ _ ∧ _) ↔ (_ ∧ _ ∧ _)
   rw [hmem]
   rfl
-
 
 theorem exists_isOpen_graph_exp_smul_saddle_band_cutoff_of_isCompact
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -839,7 +852,6 @@ theorem reference_cylinder_subset_image_of_saddle_cutoff
   · obtain ⟨u, hu⟩ := hyclosing
     exact ⟨(γ (v - ℓ, u), ℓ + (v - ℓ)), hclosing (v - ℓ) ht u,
       (hTclosing (v - ℓ) ht u).trans (Prod.ext hu (by ring))⟩
-
 
 theorem exists_isOpen_graph_image_saddle_cutoff_of_isCompact
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -1158,8 +1170,14 @@ theorem exists_pos_on_exp_smul_saddle_cutoff_trace_of_isCompact
   have hf : ContDiff ℝ ∞ f := (hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const
   have hA : ContDiff ℝ ∞ A := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ)
+    simpa only [heq] using
+      (show ContDiff ℝ ∞
+          (fun t => (1 - Real.smoothTransition ((t - τ / 4) / (τ / 2 - τ / 4))) *
+            (τ - t)) from
+        (contDiff_const.sub
+          (Real.smoothTransition.contDiff.comp
+            ((contDiff_id.sub contDiff_const).div_const (τ / 2 - τ / 4)))).mul
+          (contDiff_const.sub contDiff_id))
   have hAn (t : ℝ) : deriv A t ≤ 0 := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
     simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
@@ -1222,40 +1240,46 @@ private theorem saddle_height_le_on_exp_smul_trace
     (1 - (B.symm (G (Real.exp (μ * (t - b)) • x))).1 ^ 2) *
       ((B.symm (G (Real.exp (μ * (t - b)) • x))).2 ^ 2 + 2 * s) / 2 ≤ s + τ := by
   let z : ℝ → ℝ × ℝ := fun v => B.symm (G (Real.exp (μ * (v - b)) • x))
-  let f : ℝ → ℝ := fun v => (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 - s - τ
-  have hf : Continuous f := by dsimp [f, z]; fun_prop
-  have hfb : f b ≤ 0 := by simpa [f, z, add_comm] using sub_nonpos.mpr hstart
-  by_contra hn
-  have hft : 0 < f t := by dsimp only [f, z]; linarith only [lt_of_not_ge hn]
-  obtain ⟨v, hv, hvzero⟩ := intermediate_value_Icc' ht.le hf.continuousOn
-    (show (0 : ℝ) ∈ Icc (f b) (f t) from ⟨hfb, hft.le⟩)
-  have htv : t < v := lt_of_le_of_ne hv.1 (fun heq => by
-    rw [← heq] at hvzero
-    exact hft.ne' hvzero)
-  have hvlevel : (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 = s + τ := by
-    change (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 - s - τ = 0 at hvzero
-    linarith only [hvzero]
-  have hvdom := hdomain v hv
-  have hzcurve := eq_saddleBandLevelCurve_of_height_eq_of_lower_bound hs hσ hv₀ hv₀τ
-    hvdom.2 hvlevel
-  change z v = saddleBandLevelCurve s τ σ (z v).1 at hzcurve
-  have hC : B (z v) ∈ G '' sphere 0 r := by
-    rw [hzcurve]
-    exact hcurve (z v).1 hvdom.1
-  obtain ⟨y, hy, heq⟩ := hC
-  have hynorm : ‖y‖ = r := mem_sphere_zero_iff_norm.mp hy
-  have hyx : y = Real.exp (μ * (v - b)) • x := by
-    apply G.injective
-    exact heq.trans (B.apply_symm_apply _)
-  rw [hyx, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at hynorm
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at hout
-  have hxn : 0 < ‖x‖ := by
-    have hmul : 0 < Real.exp (μ * (t - b)) * ‖x‖ := hr.trans_le hout
-    exact (mul_pos_iff.mp hmul).resolve_right (fun h => (Real.exp_pos _).not_gt h.1) |>.2
-  have hexp : Real.exp (μ * (t - b)) < Real.exp (μ * (v - b)) :=
-    Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left (sub_lt_sub_right htv b) hμ)
-  have hnormlt := mul_lt_mul_of_pos_right hexp hxn
-  linarith only [hnormlt, hynorm, hout]
+  let h : ℝ → ℝ := fun v => (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 - s - τ
+  let N : ℝ → ℝ := fun v => ‖Real.exp (μ * (v - b)) • x‖
+  have hh : ContinuousOn h (Icc t b) := by
+    dsimp only [h, z]
+    fun_prop
+  have hb : h b ≤ 0 := by simpa [h, z, add_comm] using sub_nonpos.mpr hstart
+  have hxpos : 0 < ‖x‖ := by
+    have hout' : r ≤ Real.exp (μ * (t - b)) * ‖x‖ := by
+      simpa only [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] using hout
+    exact (mul_pos_iff.mp (lt_of_lt_of_le hr hout')).resolve_right
+      (fun h => (Real.exp_pos _).not_gt h.1) |>.2
+  have hN : StrictMonoOn N (Icc t b) := by
+    intro u _ v _ huv
+    simp only [N, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+    exact mul_lt_mul_of_pos_right
+      (Real.exp_lt_exp.mpr (mul_lt_mul_of_pos_left (sub_lt_sub_right huv b) hμ)) hxpos
+  have hzero : ∀ v ∈ Icc t b, h v = 0 → N v = r := by
+    intro v hv hvzero
+    have hvlevel : (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 = s + τ := by
+      change (1 - (z v).1 ^ 2) * ((z v).2 ^ 2 + 2 * s) / 2 - s - τ = 0 at hvzero
+      linarith only [hvzero]
+    have hvdom := hdomain v hv
+    have hzcurve := eq_saddleBandLevelCurve_of_height_eq_of_lower_bound hs hσ hv₀ hv₀τ
+      hvdom.2 hvlevel
+    change z v = saddleBandLevelCurve s τ σ (z v).1 at hzcurve
+    have hC : B (z v) ∈ G '' sphere 0 r := by
+      rw [hzcurve]
+      exact hcurve (z v).1 hvdom.1
+    obtain ⟨y, hy, heq⟩ := hC
+    have hynorm : ‖y‖ = r := mem_sphere_zero_iff_norm.mp hy
+    have hyx : y = Real.exp (μ * (v - b)) • x := by
+      apply G.injective
+      exact heq.trans (B.apply_symm_apply _)
+    rw [hyx, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at hynorm
+    change ‖Real.exp (μ * (v - b)) • x‖ = r
+    simpa only [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] using hynorm
+  have htmain : h t ≤ 0 :=
+    DifferentialGeometry.Analysis.le_of_forall_zero_eq_of_strictMono ht hh hb hN hout hzero
+  dsimp only [h] at htmain
+  linarith only [htmain]
 
 theorem exists_disjoint_exp_smul_saddle_cutoff_trace
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

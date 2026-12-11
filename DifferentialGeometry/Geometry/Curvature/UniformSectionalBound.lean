@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
-import DifferentialGeometry.Geometry.Metric.UnitTangentPair
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import DifferentialGeometry.Geometry.Metric.UnitTangentPair
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry
 
@@ -13,12 +18,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-
 def orthonormalPairCurvature (g : SmoothRiemannianMetric I M) (p : OrthonormalTangentPair g) : ℝ :=
   metricRm04StandardAt g (SameBaseUnitTangentPair.base g p.val)
     (SameBaseUnitTangentPair.first g p.val) (SameBaseUnitTangentPair.second g p.val)
     (SameBaseUnitTangentPair.second g p.val) (SameBaseUnitTangentPair.first g p.val)
-
 
 theorem orthonormalPairCurvature_continuous (g : SmoothRiemannianMetric I M) :
     Continuous (orthonormalPairCurvature g) :=
@@ -33,7 +36,11 @@ theorem HasPositiveSectionalCurvature.exists_uniform_orthonormal_bound [CompactS
     ∃ k : ℝ, 0 < k ∧ ∀ (x : M) (v w : TangentSpace I x),
       g.inner x v v = 1 → g.inner x w w = 1 → g.inner x v w = 0 →
         k ≤ metricRm04StandardAt g x v w w v := by
-  let := orthonormalTangentPair_compactSpace g
+  have hpairCompact : CompactSpace (OrthonormalTangentPair g) := by
+    let hsameCompact : CompactSpace (SameBaseUnitTangentPair g) :=
+      SameBaseUnitTangentPair.compactSpace g
+    exact isCompact_iff_compactSpace.mp
+      (isClosed_eq (SameBaseUnitTangentPair.continuous_inner g) continuous_const).isCompact
   have hpos (p : OrthonormalTangentPair g) : 0 < orthonormalPairCurvature g p :=
     hg _ _ _ (tangent_pair_linearIndependent_of_orthonormal g _ _ _
       (SameBaseUnitTangentPair.unit g p.val).1 (SameBaseUnitTangentPair.unit g p.val).2 p.property)

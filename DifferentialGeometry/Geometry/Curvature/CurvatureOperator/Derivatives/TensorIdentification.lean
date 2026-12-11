@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+
+public section
+
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -14,7 +17,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor0SNabla
+open DifferentialGeometry.Geometry.TensorField DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -25,24 +28,26 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
 theorem nablaTensorCurvSec_tensor0SCov_eq_nablaTensor0SCurv
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (A : Π b : M, Tensor0SSpace s I b) (x : M) :
     nablaTensorCurvSec (I := I) g
-        (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+        (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
         (fun b => X b) (fun b => Y b) (fun b => Z b) A x =
       nablaTensor0SCurv (I := I) g s X Y Z A x :=
   rfl
 
 omit [CompleteSpace E] in
+omit [BoundarylessManifold I M] in
 theorem nablaTensorCurvSec_diag_frameSum_eq_nablaTensor0SCurv_diag_frameSum
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (A : Π b : M, Tensor0SSpace s I b) (x : M) :
     ∑ i : Fin (Module.finrank ℝ E),
         nablaTensorCurvSec (I := I) g
-          (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
+          (tensor0SCovariantDerivative I M s (leviCivitaConnection (I := I) g))
           (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
           (fun b => Z b) A x =
       ∑ i : Fin (Module.finrank ℝ E),

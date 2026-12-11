@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNormalization
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalNullSplitLocality
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSingleBridgeRows
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalBridgeNormalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalNullSplitLocality
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSingleBridgeRows
+
+public section
 
 open Set
 
@@ -46,7 +50,7 @@ theorem IsCanonicalBridgeNormalization.unchanged_of_endpoint_nullTraceCount_eq_z
 theorem IsCanonicalBridgeNormalization.exists_row_annulus
     (hn : IsCanonicalBridgeNormalization X Y (fun j => φ '' S j) S'' T'' I P' a b rows F)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h314 : Moise314) (i : ℤ) (hi : i ∈ rows) :
+    (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) (hi : i ∈ rows) :
     ∃ J₀ J₁ : Set E3, IsPLAnnulusWithEnds (Y i).space J₀ J₁ ∧ Disjoint J₀ J₁ ∧
       J₀ ∈ traceCircles (Y i).space (T'' (2 * i)) ∧
       J₁ ∈ traceCircles (Y i).space (T'' (2 * (i + 1))) ∧

@@ -1,37 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
+module
 
-import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.MapConvergence
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection
+
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {Idx : Type*} [Fintype Idx]
-
-noncomputable local instance metricBilinNormedGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance metricBilinNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance metricVecBilinNormedGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance metricVecBilinNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] E) :=
-  ContinuousLinearMap.toNormedSpace
 
 private noncomputable def metricSub :
     ((E →L[Real] E →L[Real] Real) × (E →L[Real] E →L[Real] Real)) →L[Real]
@@ -73,7 +61,7 @@ theorem metric_tower_convergence
         iterCovComp (I := 𝓘(Real, E)) (fun i _ => e i)
           (fun z i j k =>
             e.coord k
-              (MetricKoszul.raisedKoszulOp
+              (Geodesic.Equation.MetricSpray.raisedKoszulOp
                 (g n z) (fderiv Real (g n) z) (e i) (e j)))
           (fun z s => (q n z - g n z) (e (s 0)) (e (s 1))) a)
       (fun (_ : E) (_ : Fin (2 + a) → Idx) => (0 : Real)) := by
@@ -109,15 +97,15 @@ theorem metric_tower_convergence
       (fun z => errComp (pair n z)) U :=
     fun n => errComp.contDiff.comp_contDiffOn (hpair_cd n)
   let raised : Nat → E → E →L[Real] E →L[Real] E := fun n z =>
-    MetricKoszul.raisedKoszulOp (g n z) (fderiv Real (g n) z)
+    Geodesic.Equation.MetricSpray.raisedKoszulOp (g n z) (fderiv Real (g n) z)
   let raisedInf : E → E →L[Real] E →L[Real] E := fun z =>
-    MetricKoszul.raisedKoszulOp (gInf z) (fderiv Real gInf z)
+    Geodesic.Equation.MetricSpray.raisedKoszulOp (gInf z) (fderiv Real gInf z)
   have hraised : MapCInfConvergenceOnCompacts U raised raisedInf := by
-    exact MetricKoszul.raisedKoszulOp_convergence hU hg_cd hgInf_cd hg_co hgInf_co hg
+    exact Geodesic.Equation.raisedKoszulOp_convergence hU hg_cd hgInf_cd hg_co hgInf_co hg
   have hraised_cd : ∀ n, ContDiffOn Real (∞ : WithTop ℕ∞) (raised n) U :=
-    fun n => MetricKoszul.raisedOp_smooth hU (hg_cd n) (hg_co n)
+    fun n => Geodesic.Equation.raisedOp_smooth hU (hg_cd n) (hg_co n)
   have hraisedInf_cd : ContDiffOn Real (∞ : WithTop ℕ∞) raisedInf U :=
-    MetricKoszul.raisedOp_smooth hU hgInf_cd hgInf_co
+    Geodesic.Equation.raisedOp_smooth hU hgInf_cd hgInf_co
   let chr := fun n z => christoffelComp e (raised n z)
   let chrInf := fun z => christoffelComp e (raisedInf z)
   have hchr : MapCInfConvergenceOnCompacts U chr chrInf :=
@@ -127,7 +115,7 @@ theorem metric_tower_convergence
   have hchrInf_cd : ContDiffOn Real (∞ : WithTop ℕ∞) chrInf U :=
     (christoffelComp e).contDiff.comp_contDiffOn hraisedInf_cd
   have hchr_eq : chr = fun n z i j k =>
-      e.coord k (MetricKoszul.raisedKoszulOp (g n z) (fderiv Real (g n) z) (e i) (e j)) := by
+      e.coord k (Geodesic.Equation.MetricSpray.raisedKoszulOp (g n z) (fderiv Real (g n) z) (e i) (e j)) := by
     funext n z i j k
     rfl
   have herr_eq : (fun n z => errComp (pair n z)) = fun n z s =>
@@ -142,8 +130,8 @@ theorem metric_tower_convergence
   exact congrArg
     (fun B => iterCovComp (I := 𝓘(Real, E)) (fun i _ => e i)
       (fun z i j k =>
-        e.coord k (MetricKoszul.raisedKoszulOp (g n z) (fderiv Real (g n) z) (e i) (e j)))
+        e.coord k (Geodesic.Equation.MetricSpray.raisedKoszulOp (g n z) (fderiv Real (g n) z) (e i) (e j)))
       B a)
     (congrFun herr_eq n).symm
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Metric.Convergence

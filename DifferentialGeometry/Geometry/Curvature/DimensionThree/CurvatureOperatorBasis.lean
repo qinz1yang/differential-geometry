@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -6,10 +10,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Analysis.InnerProductSpace
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -23,8 +26,8 @@ def fiberBivectorTwoForm
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (i : Fin 3) (X Y : TangentSpace I x) : Real :=
-  (g.inner x X (basis (bivectorIndex3 i).1)) * (g.inner x Y (basis (bivectorIndex3 i).2)) -
-    (g.inner x X (basis (bivectorIndex3 i).2)) * (g.inner x Y (basis (bivectorIndex3 i).1))
+  (g.inner x X (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1)) * (g.inner x Y (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)) -
+    (g.inner x X (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)) * (g.inner x Y (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1))
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -80,7 +83,7 @@ noncomputable def fiberOperatorTensor
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (Rmat : Matrix (Fin 3) (Fin 3) ℝ) : Tensor04At (I := I) (M := M) x :=
-  { toMultilinearMap := MultilinearMap.mk' (R := ℝ) (M₁ := fun _ : Fin 4 => TangentSpace I x) (M₂ := ℝ)
+  { toMultilinearMap := MultilinearMap.mk' (R := ℝ) (σ := RingHom.id ℝ) (M := fun _ : Fin 4 => TangentSpace I x) (N := ℝ)
       (fun m : Fin 4 → TangentSpace I x =>
         ∑ p : Fin 3, ∑ q : Fin 3,
           Rmat p q * fiberBivectorTwoForm g basis p (m 0) (m 1) *
@@ -200,6 +203,10 @@ noncomputable def fiberOperatorTensor
           rw [fiberBivectorTwoForm_smul_left]
           ring)
     cont := by
+      change Continuous (fun m : Fin 4 → TangentSpace I x =>
+        ∑ p : Fin 3, ∑ q : Fin 3,
+          Rmat p q * fiberBivectorTwoForm g basis p (m 0) (m 1) *
+            fiberBivectorTwoForm g basis q (m 3) (m 2))
       unfold fiberBivectorTwoForm
       fun_prop }
 
@@ -228,21 +235,21 @@ theorem fiberOperatorTensor_apply_basis
     (horth : ∀ i j : Fin 3, (g.inner x (basis i) (basis j)) = if i = j then 1 else 0)
     (Rmat : Matrix (Fin 3) (Fin 3) ℝ) (i j : Fin 3) :
     tensor04StandardAt (I := I) (M := M) (fiberOperatorTensor g basis Rmat)
-        (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) =
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+        (basis (Analysis.LinearAlgebra.bivectorIndex3 j).2) (basis (Analysis.LinearAlgebra.bivectorIndex3 j).1) =
       Rmat i j := by
   classical
   rw [fiberOperatorTensor_apply]
   have hα : ∀ p : Fin 3, fiberBivectorTwoForm g basis p
-      (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2) = if p = i then 1 else 0 := by
+      (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2) = if p = i then 1 else 0 := by
     intro p
     unfold fiberBivectorTwoForm
-    fin_cases p <;> fin_cases i <;> simp [bivectorIndex3, horth]
+    fin_cases p <;> fin_cases i <;> simp [Analysis.LinearAlgebra.bivectorIndex3, horth]
   have hβ : ∀ q : Fin 3, fiberBivectorTwoForm g basis q
-      (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) = if q = j then 1 else 0 := by
+      (basis (Analysis.LinearAlgebra.bivectorIndex3 j).1) (basis (Analysis.LinearAlgebra.bivectorIndex3 j).2) = if q = j then 1 else 0 := by
     intro q
     unfold fiberBivectorTwoForm
-    fin_cases q <;> fin_cases j <;> simp [bivectorIndex3, horth]
+    fin_cases q <;> fin_cases j <;> simp [Analysis.LinearAlgebra.bivectorIndex3, horth]
   simp [hα, hβ]
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 2 M]
@@ -256,7 +263,6 @@ theorem tensor04CurvatureOperatorMatrixAt_fiberOperatorTensor
         (fiberOperatorTensor g basis Rmat) = Rmat := by
   ext i j
   exact fiberOperatorTensor_apply_basis g basis horth Rmat i j
-
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -281,7 +287,7 @@ private lemma fiberBivectorTwoForm_cyclic_antisymm
       fiberBivectorTwoForm g basis q Y Z * fiberBivectorTwoForm g basis p W X +
       fiberBivectorTwoForm g basis q Z X * fiberBivectorTwoForm g basis p W Y) = 0 := by
   unfold fiberBivectorTwoForm
-  fin_cases p <;> fin_cases q <;> simp [bivectorIndex3] <;> ring
+  fin_cases p <;> fin_cases q <;> simp [Analysis.LinearAlgebra.bivectorIndex3] <;> ring
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -297,8 +303,8 @@ theorem fiberBivectorTwoForm_continuous
   have hinner' (e : TangentSpace I x) :
       Continuous (fun q : TangentSpace I x × TangentSpace I x => g.inner x q.2 e) := by
     fun_prop
-  exact ((hinner (basis (bivectorIndex3 i).1)).mul (hinner' (basis (bivectorIndex3 i).2))).sub
-    ((hinner (basis (bivectorIndex3 i).2)).mul (hinner' (basis (bivectorIndex3 i).1)))
+  exact ((hinner (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1)).mul (hinner' (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2))).sub
+    ((hinner (basis (Analysis.LinearAlgebra.bivectorIndex3 i).2)).mul (hinner' (basis (Analysis.LinearAlgebra.bivectorIndex3 i).1)))
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 2 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -434,13 +440,13 @@ theorem fiberBivectorTwoForm_eq_repr
     (horth : OrthonormalBasisAt (I := I) g x basis)
     (p : Fin 3) (X Y : TangentSpace I x) :
     fiberBivectorTwoForm (I := I) g basis p X Y =
-      basis.repr X (bivectorIndex3 p).1 * basis.repr Y (bivectorIndex3 p).2 -
-        basis.repr X (bivectorIndex3 p).2 * basis.repr Y (bivectorIndex3 p).1 := by
+      basis.repr X (Analysis.LinearAlgebra.bivectorIndex3 p).1 * basis.repr Y (Analysis.LinearAlgebra.bivectorIndex3 p).2 -
+        basis.repr X (Analysis.LinearAlgebra.bivectorIndex3 p).2 * basis.repr Y (Analysis.LinearAlgebra.bivectorIndex3 p).1 := by
   unfold fiberBivectorTwoForm
-  rw [inner_basis_eq_repr3 (I := I) g basis horth X (bivectorIndex3 p).1]
-  rw [inner_basis_eq_repr3 (I := I) g basis horth X (bivectorIndex3 p).2]
-  rw [inner_basis_eq_repr3 (I := I) g basis horth Y (bivectorIndex3 p).1]
-  rw [inner_basis_eq_repr3 (I := I) g basis horth Y (bivectorIndex3 p).2]
+  rw [inner_basis_eq_repr3 (I := I) g basis horth X (Analysis.LinearAlgebra.bivectorIndex3 p).1]
+  rw [inner_basis_eq_repr3 (I := I) g basis horth X (Analysis.LinearAlgebra.bivectorIndex3 p).2]
+  rw [inner_basis_eq_repr3 (I := I) g basis horth Y (Analysis.LinearAlgebra.bivectorIndex3 p).1]
+  rw [inner_basis_eq_repr3 (I := I) g basis horth Y (Analysis.LinearAlgebra.bivectorIndex3 p).2]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 1 M]
     [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M]
@@ -448,8 +454,8 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [IsManifol
 private lemma bivectorSum_prod_eq
     (a b c d : Fin 3 → ℝ) :
     (∑ p : Fin 3,
-        (a (bivectorIndex3 p).1 * b (bivectorIndex3 p).2 - a (bivectorIndex3 p).2 * b (bivectorIndex3 p).1) *
-          (c (bivectorIndex3 p).1 * d (bivectorIndex3 p).2 - c (bivectorIndex3 p).2 * d (bivectorIndex3 p).1)) =
+        (a (Analysis.LinearAlgebra.bivectorIndex3 p).1 * b (Analysis.LinearAlgebra.bivectorIndex3 p).2 - a (Analysis.LinearAlgebra.bivectorIndex3 p).2 * b (Analysis.LinearAlgebra.bivectorIndex3 p).1) *
+          (c (Analysis.LinearAlgebra.bivectorIndex3 p).1 * d (Analysis.LinearAlgebra.bivectorIndex3 p).2 - c (Analysis.LinearAlgebra.bivectorIndex3 p).2 * d (Analysis.LinearAlgebra.bivectorIndex3 p).1)) =
       (∑ k : Fin 3, a k * c k) * (∑ k : Fin 3, b k * d k) -
         (∑ k : Fin 3, a k * d k) * (∑ k : Fin 3, b k * c k) := by
   classical
@@ -458,7 +464,7 @@ private lemma bivectorSum_prod_eq
   rw [show (∑ k : Fin 3, b k * d k) = b 0 * d 0 + b 1 * d 1 + b 2 * d 2 by rw [Fin.sum_univ_three]]
   rw [show (∑ k : Fin 3, a k * d k) = a 0 * d 0 + a 1 * d 1 + a 2 * d 2 by rw [Fin.sum_univ_three]]
   rw [show (∑ k : Fin 3, b k * c k) = b 0 * c 0 + b 1 * c 1 + b 2 * c 2 by rw [Fin.sum_univ_three]]
-  simp [bivectorIndex3]
+  simp [Analysis.LinearAlgebra.bivectorIndex3]
   ring
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
@@ -485,18 +491,18 @@ omit [E : Type*] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional �
     [T2Space M] in
 private lemma delta3_bivector_mul
     (i j : Fin 3) :
-    delta3 (bivectorIndex3 i).1 (bivectorIndex3 j).1 *
-        delta3 (bivectorIndex3 i).2 (bivectorIndex3 j).2 -
-      delta3 (bivectorIndex3 i).1 (bivectorIndex3 j).2 *
-        delta3 (bivectorIndex3 i).2 (bivectorIndex3 j).1 = delta3 i j := by
-  fin_cases i <;> fin_cases j <;> simp [bivectorIndex3, delta3]
+    delta3 (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 j).1 *
+        delta3 (Analysis.LinearAlgebra.bivectorIndex3 i).2 (Analysis.LinearAlgebra.bivectorIndex3 j).2 -
+      delta3 (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 j).2 *
+        delta3 (Analysis.LinearAlgebra.bivectorIndex3 i).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1 = delta3 i j := by
+  fin_cases i <;> fin_cases j <;> simp [Analysis.LinearAlgebra.bivectorIndex3, delta3]
 
 noncomputable def bivectorFrameChangeMatrix
     (g : SmoothRiemannianMetric I M) {x : M}
     (b b' : Module.Basis (Fin 3) ℝ (TangentSpace I x)) :
     Matrix (Fin 3) (Fin 3) ℝ :=
   fun p i => fiberBivectorTwoForm (I := I) g b p
-    (b' (bivectorIndex3 i).1) (b' (bivectorIndex3 i).2)
+    (b' (Analysis.LinearAlgebra.bivectorIndex3 i).1) (b' (Analysis.LinearAlgebra.bivectorIndex3 i).2)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
     [SigmaCompactSpace M] [T2Space M] in
@@ -517,10 +523,10 @@ theorem bivectorFrameChangeMatrix_mul_transpose_of_orthonormal
         if i = j then 1 else 0
     simp only [bivectorFrameChangeMatrix]
     rw [fiberBivectorTwoForm_sum_pair (I := I) g b hb
-      (b' (bivectorIndex3 i).1) (b' (bivectorIndex3 i).2)
-      (b' (bivectorIndex3 j).1) (b' (bivectorIndex3 j).2)]
-    rw [hb' (bivectorIndex3 i).1 (bivectorIndex3 j).1, hb' (bivectorIndex3 i).2 (bivectorIndex3 j).2,
-      hb' (bivectorIndex3 i).1 (bivectorIndex3 j).2, hb' (bivectorIndex3 i).2 (bivectorIndex3 j).1]
+      (b' (Analysis.LinearAlgebra.bivectorIndex3 i).1) (b' (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+      (b' (Analysis.LinearAlgebra.bivectorIndex3 j).1) (b' (Analysis.LinearAlgebra.bivectorIndex3 j).2)]
+    rw [hb' (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 j).1, hb' (Analysis.LinearAlgebra.bivectorIndex3 i).2 (Analysis.LinearAlgebra.bivectorIndex3 j).2,
+      hb' (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 j).2, hb' (Analysis.LinearAlgebra.bivectorIndex3 i).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1]
     simpa [delta3] using delta3_bivector_mul i j
   exact matrixTransposeMul_orthogonal (O := O.transpose) (by simpa [Matrix.transpose_transpose] using hOtO)
 
@@ -584,17 +590,17 @@ theorem tensor04CurvatureOperatorMatrixAt_conj_of_orthonormal
   calc
     tensor04CurvatureOperatorMatrixAt (I := I) b' (A : Tensor04At x) i j
         = tensor04StandardAt (I := I) (M := M) (A : Tensor04At x)
-            (b' (bivectorIndex3 i).1) (b' (bivectorIndex3 i).2)
-            (b' (bivectorIndex3 j).2) (b' (bivectorIndex3 j).1) := rfl
+            (b' (Analysis.LinearAlgebra.bivectorIndex3 i).1) (b' (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+            (b' (Analysis.LinearAlgebra.bivectorIndex3 j).2) (b' (Analysis.LinearAlgebra.bivectorIndex3 j).1) := rfl
     _ = tensor04StandardAt (I := I) (M := M) (fiberOperatorTensor (I := I) g b Mat)
-            (b' (bivectorIndex3 i).1) (b' (bivectorIndex3 i).2)
-            (b' (bivectorIndex3 j).2) (b' (bivectorIndex3 j).1) := by rw [hA_eq]
+            (b' (Analysis.LinearAlgebra.bivectorIndex3 i).1) (b' (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+            (b' (Analysis.LinearAlgebra.bivectorIndex3 j).2) (b' (Analysis.LinearAlgebra.bivectorIndex3 j).1) := by rw [hA_eq]
     _ = ∑ p : Fin 3, ∑ q : Fin 3,
-          Mat p q * fiberBivectorTwoForm (I := I) g b p (b' (bivectorIndex3 i).1) (b' (bivectorIndex3 i).2) *
-            fiberBivectorTwoForm (I := I) g b q (b' (bivectorIndex3 j).1) (b' (bivectorIndex3 j).2) :=
+          Mat p q * fiberBivectorTwoForm (I := I) g b p (b' (Analysis.LinearAlgebra.bivectorIndex3 i).1) (b' (Analysis.LinearAlgebra.bivectorIndex3 i).2) *
+            fiberBivectorTwoForm (I := I) g b q (b' (Analysis.LinearAlgebra.bivectorIndex3 j).1) (b' (Analysis.LinearAlgebra.bivectorIndex3 j).2) :=
           fiberOperatorTensor_apply (I := I) g b Mat
-            (b' (bivectorIndex3 i).1) (b' (bivectorIndex3 i).2)
-            (b' (bivectorIndex3 j).2) (b' (bivectorIndex3 j).1)
+            (b' (Analysis.LinearAlgebra.bivectorIndex3 i).1) (b' (Analysis.LinearAlgebra.bivectorIndex3 i).2)
+            (b' (Analysis.LinearAlgebra.bivectorIndex3 j).2) (b' (Analysis.LinearAlgebra.bivectorIndex3 j).1)
     _ = (O.transpose * Mat * O) i j := by
           rw [show (O.transpose * Mat * O) i j = ∑ p : Fin 3, ∑ q : Fin 3,
               Mat p q * O p i * O q j from matrix_conj_dot Mat O i j]
@@ -604,6 +610,17 @@ theorem tensor04CurvatureOperatorMatrixAt_conj_of_orthonormal
           intro q hq
           simp only [O, bivectorFrameChangeMatrix]
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
+  [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
+theorem curvatureOperatorMatrixAt_independent_of_membership
+    (x : M) (basis : Module.Basis (Fin 3) ℝ (TangentSpace I x))
+    (A : Tensor04At (I := I) (M := M) x)
+    (h h' : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
+    curvatureOperatorMatrixAt (I := I) x basis ⟨A, h⟩ =
+      curvatureOperatorMatrixAt (I := I) x basis ⟨A, h'⟩ := by
+  ext i j
+  rfl
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 

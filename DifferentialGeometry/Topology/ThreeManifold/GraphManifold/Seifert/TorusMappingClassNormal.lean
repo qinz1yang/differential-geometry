@@ -1,61 +1,26 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
-import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+module
 
-/-!
-# Torus mapping classes: circle normal forms
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+public import DifferentialGeometry.Topology.Compactness.TubeLemma
+public import DifferentialGeometry.Topology.Connected.RealLine
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Analysis.Real.IntegerBounds
+public import DifferentialGeometry.Topology.Covering.Deck
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarLinearMap
 
-Chapter 6, packet K08, lane MC1 of the `TorusMappingClassLinear` programme
-(`docs/geometrization/handoffs/20261004-survey-torus-mapping-class.md`, corrected by review 12,
-§4.6). Everything is stated for `TDiff` with `torusMatrix φ = 1`.
-
-(1) Set-wise to point-wise (`exists_isotopic_fixed_alpha`). If `φ (z, 1) ∈ α` for all `z`, the
-lift shows that `z ↦ (φ (z, 1)).1` is onto, so `Θ (u, v) = ((φ⁻¹ (u, 1)).1, v)` is a torus
-diffeomorphism; it preserves the first coordinate fibres and has matrix `1`, hence is isotopic to
-the identity by the easy layer of MC0, and `φ.trans Θ` fixes `α` pointwise. A vertical band
-`|x| < δ` on which `φ` is the identity is kept.
-
-(2) One chart step (`exists_isotopic_chart_correction`). Given a lift `Φ` of `φ`, a set `S` on
-which `Φ = id`, a compact `K ⊆ S` on which `(1 - t) id + t DΦ` is injective for `t ∈ [0, 1]`, and
-an open box `Q ⊇ K` on which `torusCover` is injective, the tree lemma
-`Diffeomorph.exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination` gives a
-compactly supported isotopy `D` of `ℝ²`, supported in `Q`, equal to the straight line from `id`
-to `Φ` near `K` and fixing `S` pointwise for all times; it is transported to the torus through the
-partial diffeomorphism `torusCover|Q` (`PartialDiffeomorph.exists_isotopy_extension_of_isCompact`).
-The result `ψ = φ ∘ Θ₁⁻¹` is the identity near `torusCover K`, and fixes every `φ`-fixed point all
-of whose `Q`-preimages lie in `S`: this is how a later correction keeps the identity
-neighbourhood produced by an earlier one (it is put into `S`, with the buffer `|y| < 1/4`
-guaranteeing that its preimages in `Q` are the translates already in `S`).
-
-(3) Normal derivative (`exists_lift_of_fixed_alpha`). If `φ` fixes `α` pointwise, the lift with
-`Φ 0 = 0` fixes `ℝ × 0` pointwise, commutes with `ℤ²`, and `∂_y Φ₂ > 0` on `ℝ × 0`: the sign is
-constant, and a negative sign would give, by the intermediate value theorem between `0⁺` and
-`Φ (0, 1) = (0, 1)`, a second preimage of a point of `ℝ × 0`. Hence the convex combinations of
-`id` and `DΦ` are injective along `ℝ × 0`.
-
-(4) Identity near `α` (`exists_isotopic_eqOn_nhds_alpha_of_fixed`): two chart steps, centred at
-`0` (box `(-1/2, 1/2)²`, `K = [-3/10, 3/10] × 0`) and at `1/2` (box `(0, 1) × (-1/2, 1/2)`,
-`K = [1/5, 4/5] × 0`), the second keeping a box `B₁ = (-3/10 - ε, 3/10 + ε) × (-ε, ε)`,
-`ε ≤ 1/4`, produced by the first; a vertical band is kept throughout. With (1) this gives the
-frozen `exists_isotopic_eqOn_nhds_alpha`.
-
-(5) Relative version for `β` (`exists_isotopic_eqOn_nhds_axes_of_beta`): if `φ` is the identity on
-an open `U ⊇ α` and maps `β` into `β`, then `φ` is isotopic to a `ψ` that is the identity on an
-open `V ⊇ α ∪ β`. A band `|y| < ε` inside `U` is found by compactness; conjugating by the swap
-`swapTDiff` turns it into a vertical band and `β` into `α`, and (1) and (4) keep that band fixed
-pointwise while making the map the identity near `α`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-open AnnulusStraightening
 
 namespace IsotopicDiffeomorph
 
@@ -120,7 +85,7 @@ theorem exists_isotopic_chart_correction (φ : TDiff) {Φ : ℝ × ℝ → ℝ �
     Diffeomorph.exists_contDiff_compact_isotopy_eqOn_of_injective_convex_combination
       (F := Φ) (W := univ) isOpen_univ hΦ.contDiffOn (S := S)
       (fun p hp => hS p hp.1) hK (fun p hp => ⟨hKS hp, mem_univ p⟩) hinj hQ hKQ
-  obtain ⟨P, hPs, -, hPf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨P, hPs, -, hPf⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (isLocalDiffeomorph_torusCover.isLocalDiffeomorphOn Q) hQ (hKne.mono hKQ) hQinj
   have hPapp (p : ℝ × ℝ) : P.symm.symm p = torusCover p := congrFun hPf p
   have hDm : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ × ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞
@@ -161,55 +126,7 @@ theorem exists_isotopic_chart_correction (φ : TDiff) {Φ : ℝ × ℝ → ℝ �
     conv_lhs => rw [← hΘz]
     exact Diffeomorph.symm_apply_apply _ _
 
-theorem injective_fderiv_of_diffeomorph {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (Φ : E ≃ₘ[ℝ] E) (q : E) : Function.Injective (fderiv ℝ Φ q) := by
-  have hΦd : DifferentiableAt ℝ Φ q :=
-    ((contMDiff_iff_contDiff.mp Φ.contMDiff).differentiable (by simp)) q
-  have hΨd : DifferentiableAt ℝ Φ.symm (Φ q) :=
-    ((contMDiff_iff_contDiff.mp Φ.symm.contMDiff).differentiable (by simp)) _
-  have hcomp : HasFDerivAt (Φ.symm ∘ Φ) ((fderiv ℝ Φ.symm (Φ q)).comp (fderiv ℝ Φ q)) q :=
-    hΨd.hasFDerivAt.comp q hΦd.hasFDerivAt
-  have hid : (Φ.symm ∘ Φ : E → E) = id := funext fun p => Φ.symm_apply_apply p
-  rw [hid] at hcomp
-  have hu := hcomp.unique (hasFDerivAt_id q)
-  intro v w hvw
-  have h1 := congrArg (fun L : E →L[ℝ] E => L v) hu
-  have h2 := congrArg (fun L : E →L[ℝ] E => L w) hu
-  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at h1 h2
-  rw [← h1, ← h2, hvw]
-
-theorem injective_convex_of_triangular {L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)}
-    (h10 : L (1, 0) = (1, 0)) (hpos : 0 < (L (0, 1)).2) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    Function.Injective ((1 - t) • ContinuousLinearMap.id ℝ (ℝ × ℝ) + t • L) := by
-  rw [injective_iff_map_eq_zero]
-  intro v hv
-  have hv' : v = v.1 • ((1 : ℝ), (0 : ℝ)) + v.2 • ((0 : ℝ), (1 : ℝ)) :=
-    Prod.ext (by simp) (by simp)
-  have hLv : L v = v.1 • ((1 : ℝ), (0 : ℝ)) + v.2 • L (0, 1) := by
-    rw [hv', map_add, map_smul, map_smul, h10]
-    simp
-  simp only [add_apply, smul_apply, ContinuousLinearMap.id_apply, hLv] at hv
-  have h2 := congrArg Prod.snd hv
-  have h1 := congrArg Prod.fst hv
-  simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul, Prod.snd_zero, mul_zero, zero_add] at h2
-  simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul, Prod.fst_zero, mul_one] at h1
-  have hc : 0 < (1 - t) + t * (L (0, 1)).2 := by
-    rcases eq_or_lt_of_le ht.1 with h | h
-    · rw [← h]
-      norm_num
-    · nlinarith [mul_pos h hpos, ht.2]
-  have hv2 : v.2 = 0 := by
-    have : v.2 * ((1 - t) + t * (L (0, 1)).2) = 0 := by linear_combination h2
-    rcases mul_eq_zero.mp this with h | h
-    · exact h
-    · linarith
-  have hv1 : v.1 = 0 := by
-    rw [hv2] at h1
-    simp only [zero_mul, add_zero] at h1
-    linear_combination h1
-  exact Prod.ext hv1 hv2
-
-theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (hfix : ∀ z, φ (alphaCircle z) = alphaCircle z) :
     ∃ Φ : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ × ℝ)⟯ (ℝ × ℝ),
       (∀ p, φ (torusCover p) = torusCover (Φ p)) ∧
@@ -247,13 +164,13 @@ theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
         fderiv ℝ Φ (x, 0) ((fderiv ℝ Φ (x, 0) (0, 1)).1 • ((1 : ℝ), (0 : ℝ))) := by
       rw [map_smul, h10]
       exact Prod.ext (by simp) (by simp [h0])
-    have h4 := congrArg Prod.snd (injective_fderiv_of_diffeomorph Φ (x, 0) h3)
+    have h4 := congrArg Prod.snd (DifferentialGeometry.Topology.Manifold.Diffeomorph.injective_fderiv Φ (x, 0) h3)
     simp at h4
   have hdc : Continuous fun x : ℝ => (fderiv ℝ Φ (x, 0) (0, 1)).2 :=
     (((hΦc.continuous_fderiv (by simp)).comp (continuous_id.prodMk continuous_const)).clm_apply
       continuous_const).snd
   have hpos : ∀ x : ℝ, 0 < (fderiv ℝ Φ (x, 0) (0, 1)).2 := by
-    rcases pos_or_neg_of_forall_ne_zero hdc hne with hp | hn
+    rcases _root_.DifferentialGeometry.Topology.pos_or_neg_of_continuous_ne_zero hdc hne with hp | hn
     · exact hp
     exfalso
     let f : ℝ → ℝ := fun y => (Φ (0, y)).2
@@ -294,35 +211,7 @@ theorem exists_lift_of_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
     simp only at h7
     linarith [hy₀.1]
   exact ⟨Φ, hlift, hdeck', hzero, fun x t ht =>
-    injective_convex_of_triangular (h10 x) (hpos x) ht⟩
-
-theorem int_eq_zero_of_abs_lt_one {n : ℤ} (h : |(n : ℝ)| < 1) : n = 0 := by
-  rw [abs_lt] at h
-  have h1 : -1 < n := by exact_mod_cast h.1
-  have h2 : n < 1 := by exact_mod_cast h.2
-  omega
-
-theorem exists_box_subset_of_isOpen {V : Set (ℝ × ℝ)} (hV : IsOpen V) {a b : ℝ} (hab : a ≤ b)
-    (hK : Icc a b ×ˢ ({0} : Set ℝ) ⊆ V) :
-    ∃ ε > 0, Ioo (a - ε) (b + ε) ×ˢ Ioo (-ε) ε ⊆ V := by
-  obtain ⟨r, hr, hrV⟩ :=
-    (isCompact_Icc.prod isCompact_singleton).exists_thickening_subset_open hV hK
-  refine ⟨r / 2, by linarith, fun p hp => hrV ?_⟩
-  rw [Metric.mem_thickening_iff]
-  refine ⟨(max a (min p.1 b), 0), ⟨⟨le_max_left _ _, max_le hab (min_le_right _ _)⟩, rfl⟩, ?_⟩
-  rw [Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq, sub_zero]
-  constructor
-  · rcases le_total p.1 b with h1 | h1
-    · rw [min_eq_left h1]
-      rcases le_total a p.1 with h2 | h2
-      · rw [max_eq_right h2, sub_self, abs_zero]
-        exact hr
-      · rw [max_eq_left h2, abs_lt]
-        constructor <;> linarith [hp.1.1]
-    · rw [min_eq_right h1, max_eq_right hab, abs_lt]
-      constructor <;> linarith [hp.1.2]
-  · rw [abs_lt]
-    constructor <;> linarith [hp.2.1, hp.2.2]
+    DifferentialGeometry.Analysis.injective_convex_of_triangular (h10 x) (hpos x) ht⟩
 
 theorem lift_eq_self_of_convex {ψ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ} (hΦ : Continuous Φ)
     (hlift : ∀ p, ψ (torusCover p) = torusCover (Φ p)) {C : Set (ℝ × ℝ)} (hC : Convex ℝ C)
@@ -334,13 +223,6 @@ theorem lift_eq_self_of_convex {ψ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ} (h�
     (fun p => by rw [← hlift, hψC p p.2]) (a₀ := ⟨p₀, hp₀⟩) hΦp₀
   intro p hp
   exact congrFun he ⟨p, hp⟩
-
-theorem lift_eq_self_of_translate {Φ : ℝ × ℝ → ℝ × ℝ}
-    (hdeck : ∀ (p : ℝ × ℝ) (m n : ℤ), Φ (p.1 + m, p.2 + n) = ((Φ p).1 + m, (Φ p).2 + n))
-    {p : ℝ × ℝ} (m n : ℤ) (h : Φ (p.1 - m, p.2 - n) = (p.1 - m, p.2 - n)) : Φ p = p := by
-  have h' := hdeck (p.1 - m, p.2 - n) m n
-  simp only [sub_add_cancel, h] at h'
-  exact h'
 
 theorem lift_eq_self_of_band {ψ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ} (hΦ : Continuous Φ)
     (hlift : ∀ p, ψ (torusCover p) = torusCover (Φ p))
@@ -354,14 +236,14 @@ theorem lift_eq_self_of_band {ψ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ} (hΦ 
     simp [abs_lt]
   have h := lift_eq_self_of_convex hΦ hlift hC (fun q hq => hband q ((hmem q).mp hq))
     ((hmem (0, 0)).mpr (by simpa using hδ)) hΦ0
-  refine lift_eq_self_of_translate hdeck k 0 (h _ ((hmem _).mpr ?_))
+  refine DifferentialGeometry.Topology.Covering.lift_eq_self_of_translate hdeck k 0 (h _ ((hmem _).mpr ?_))
   simpa using hp
 
 theorem torusCover_fract (x y : ℝ) : torusCover (Int.fract x, y) = torusCover (x, y) := by
   rw [← torusCover_add_int (Int.fract x, y) ⌊x⌋ 0]
   simp [Int.fract_add_floor]
 
-theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (hfix : ∀ z, φ (alphaCircle z) = alphaCircle z) {δ : ℝ}
     (hband : ∀ p : ℝ × ℝ, |p.1| < δ → φ (torusCover p) = torusCover p) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧
@@ -405,7 +287,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
     refine hψ₁fix _ (hfix z) fun q hq hqz => Or.inl ?_
     rw [← cexp_rep z, ← hα] at hqz
     obtain ⟨m, n, rfl⟩ := hpre hqz
-    have hn : n = 0 := int_eq_zero_of_abs_lt_one (by
+    have hn : n = 0 := DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one (by
       rw [abs_lt]
       constructor <;> linarith [hq.2.1, hq.2.2])
     simp [hn]
@@ -414,7 +296,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
     refine hψ₁fix _ (hband p hp) fun q _ hqz => Or.inr ?_
     obtain ⟨m, n, rfl⟩ := hpre hqz
     exact ⟨m, by simpa using hp⟩
-  obtain ⟨ε, hε, hεV⟩ := exists_box_subset_of_isOpen hV₁ (by norm_num) hKV₁
+  obtain ⟨ε, hε, hεV⟩ := _root_.DifferentialGeometry.Topology.exists_box_subset_of_isOpen_Icc_prod hV₁ (by norm_num) hKV₁
   set ε₁ := min ε (1 / 4) with hε₁
   have hε₁0 : 0 < ε₁ := lt_min hε (by norm_num)
   have hε₁q : ε₁ ≤ 1 / 4 := min_le_right _ _
@@ -424,7 +306,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
       linarith [hp.1.1, hp.1.2, hp.2.1, hp.2.2, min_le_left ε (1 / 4)]
   have hB₁0 : ((0 : ℝ), (0 : ℝ)) ∈ B₁ :=
     ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
-  have h₁ : torusMatrix ψ₁ = 1 := (torusMatrix_eq_of_isotopic hψ₁).symm.trans h
+  have h₁ : DehnFilling.torusMatrix ψ₁ = 1 := (torusMatrix_eq_of_isotopic hψ₁).symm.trans h
   obtain ⟨Φ₁, hlift₁, hdeck₁, hzero₁, hinj₁'⟩ := exists_lift_of_fixed_alpha ψ₁ h₁ hψ₁α
   have hΦ₁c : ContDiff ℝ ∞ Φ₁ := contMDiff_iff_contDiff.mp Φ₁.contMDiff
   have hΦ₁B : ∀ p ∈ B₁, Φ₁ p = p :=
@@ -437,7 +319,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
       rw [show ((p.1, 0) : ℝ × ℝ) = p from Prod.ext rfl hp.symm] at h0
       exact h0
     · exact lift_eq_self_of_band Φ₁.continuous hlift₁ hdeck₁ (hzero₁ 0) hψ₁band hk
-    · refine lift_eq_self_of_translate hdeck₁ k 0 ?_
+    · refine DifferentialGeometry.Topology.Covering.lift_eq_self_of_translate hdeck₁ k 0 ?_
       simpa using hΦ₁B _ hk
   have hK₂ : IsCompact (Icc (1 / 5 : ℝ) (4 / 5) ×ˢ ({0} : Set ℝ)) :=
     isCompact_Icc.prod isCompact_singleton
@@ -467,7 +349,7 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
     intro p hp
     refine hψ₂fix _ (hψ₁V p (hB₁V hp)) fun q hq hqz => Or.inr ?_
     obtain ⟨m, n, rfl⟩ := hpre hqz
-    have hn : n = 0 := int_eq_zero_of_abs_lt_one (by
+    have hn : n = 0 := DifferentialGeometry.Analysis.Real.Int.eq_zero_of_abs_cast_lt_one (by
       rw [abs_lt]
       constructor <;> linarith [hq.2.1, hq.2.2, hp.2.1, hp.2.2])
     exact ⟨m, by simpa [hn] using hp⟩
@@ -493,37 +375,20 @@ theorem exists_isotopic_eqOn_nhds_alpha_of_fixed (φ : TDiff) (h : torusMatrix �
     · exact hψ₂B p hp
     · exact hψ₂V p hp
 
-theorem surjective_of_add_int {f : ℝ → ℝ} (hf : Continuous f)
-    (hper : ∀ x (n : ℤ), f (x + n) = f x + n) : Function.Surjective f := by
-  intro y
-  obtain ⟨n, hn⟩ := exists_int_gt (|y - f 0|)
-  have ha : f (0 + (-n : ℤ)) ≤ y := by
-    rw [hper]
-    push_cast
-    linarith [neg_abs_le (y - f 0)]
-  have hb : y ≤ f (0 + (n : ℤ)) := by
-    rw [hper]
-    linarith [le_abs_self (y - f 0)]
-  have hle : (0 : ℝ) + (-n : ℤ) ≤ 0 + (n : ℤ) := by
-    push_cast
-    linarith [abs_nonneg (y - f 0)]
-  obtain ⟨c, -, hc⟩ := intermediate_value_Icc hle hf.continuousOn ⟨ha, hb⟩
-  exact ⟨c, hc⟩
-
 theorem linearTorusDiffeomorph_one : linearTorusDiffeomorph 1 = torusRefl :=
   Diffeomorph.ext fun x => linearTorusMap_one x
 
-theorem isotopicDiffeomorph_refl_of_fst_eq (θ : TDiff) (h : torusMatrix θ = 1)
+theorem isotopicDiffeomorph_refl_of_fst_eq (θ : TDiff) (h : DehnFilling.torusMatrix θ = 1)
     (hθ : ∀ u v v' : Circle, (θ (u, v)).1 = (θ (u, v')).1) :
     IsotopicDiffeomorph θ torusRefl := by
   have hu : torusUnit θ = 1 := Units.ext h
   have h' := isotopicDiffeomorph_linear_of_fst_eq θ hθ
   rwa [hu, linearTorusDiffeomorph_one] at h'
 
-theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (hα : ∀ z, heightOnCircle φ z = 1) {δ : ℝ}
     (hband : ∀ p : ℝ × ℝ, |p.1| < δ → φ (torusCover p) = torusCover p) :
-    ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ torusMatrix ψ = 1 ∧
+    ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ DehnFilling.torusMatrix ψ = 1 ∧
       (∀ z, ψ (alphaCircle z) = alphaCircle z) ∧
       ∀ p : ℝ × ℝ, |p.1| < δ → ψ (torusCover p) = torusCover p := by
   have hφα (z : Circle) : φ (z, 1) = ((φ (z, 1)).1, 1) := Prod.ext rfl (hα z)
@@ -539,7 +404,7 @@ theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
     simpa using h1
   have hsurj : ∀ u : Circle, ∃ z : Circle, (φ (z, 1)).1 = u := by
     intro u
-    obtain ⟨x, hx⟩ := surjective_of_add_int (f := fun x => (Φ (x, 0)).1)
+    obtain ⟨x, hx⟩ := _root_.DifferentialGeometry.Analysis.surjective_of_add_int (f := fun x => (Φ (x, 0)).1)
       (hΦ.continuous.fst.comp (continuous_id.prodMk continuous_const)) hper (rep u)
     refine ⟨cexp x, ?_⟩
     rw [← hã]
@@ -563,7 +428,7 @@ theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
       contMDiff_invFun :=
         (contMDiff_fst.comp (φ.contMDiff.comp (contMDiff_fst.prodMk contMDiff_const))).prodMk
           contMDiff_snd }
-  have hΘs : torusMatrix Θ.symm = 1 := by
+  have hΘs : DehnFilling.torusMatrix Θ.symm = 1 := by
     refine torusMatrix_eq_of_torusLift (Φ := fun p => ((Φ (p.1, 0)).1, p.2))
       ((hΦ.continuous.fst.comp (continuous_fst.prodMk continuous_const)).prodMk continuous_snd)
       (fun p => ?_) 1 (fun p m n => ?_)
@@ -572,7 +437,7 @@ theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
       exact Prod.ext (hã p.1).symm rfl
     · simp only [hper]
       simp
-  have hΘ : torusMatrix Θ = 1 := by
+  have hΘ : DehnFilling.torusMatrix Θ = 1 := by
     have h1 := torusMatrix_trans Θ Θ.symm
     rw [Diffeomorph.self_trans_symm, torusMatrix_refl, hΘs, one_mul] at h1
     exact h1.symm
@@ -595,7 +460,7 @@ theorem exists_isotopic_fixed_alpha (φ : TDiff) (h : torusMatrix φ = 1)
     rw [hband p hp, h0, h1]
     rw [torusCover_eq, torusCover_eq]
 
-theorem exists_isotopic_eqOn_nhds_alpha (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_eqOn_nhds_alpha (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     (hα : ∀ z, heightOnCircle φ z = 1) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧
       ∃ U : Set Torus, IsOpen U ∧ range alphaCircle ⊆ U ∧ ∀ p ∈ U, ψ p = p := by
@@ -619,12 +484,12 @@ theorem swapTDiff_torusCover (p : ℝ × ℝ) : swapTDiff (torusCover p) = torus
 theorem swapTDiff_trans_self : swapTDiff.trans swapTDiff = torusRefl :=
   Diffeomorph.ext fun _ => rfl
 
-theorem torusMatrix_swapTDiff_conj {φ : TDiff} (h : torusMatrix φ = 1) :
-    torusMatrix (swapTDiff.trans (φ.trans swapTDiff)) = 1 := by
+theorem torusMatrix_swapTDiff_conj {φ : TDiff} (h : DehnFilling.torusMatrix φ = 1) :
+    DehnFilling.torusMatrix (swapTDiff.trans (φ.trans swapTDiff)) = 1 := by
   rw [torusMatrix_trans, torusMatrix_trans, h, mul_one, ← torusMatrix_trans,
     swapTDiff_trans_self, torusMatrix_refl]
 
-theorem exists_isotopic_eqOn_nhds_axes_of_beta (φ : TDiff) (h : torusMatrix φ = 1)
+theorem exists_isotopic_eqOn_nhds_axes_of_beta (φ : TDiff) (h : DehnFilling.torusMatrix φ = 1)
     {U : Set Torus} (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p)
     (hβ : ∀ w, (φ (betaCircle w)).1 = 1) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∃ V : Set Torus, IsOpen V ∧
@@ -632,7 +497,7 @@ theorem exists_isotopic_eqOn_nhds_axes_of_beta (φ : TDiff) (h : torusMatrix φ 
   have hα (x : ℝ) : torusCover (x, 0) = alphaCircle (cexp x) := by
     rw [torusCover_eq]
     exact Prod.ext rfl cexp_zero
-  obtain ⟨ε, hε, hεU⟩ := exists_box_subset_of_isOpen (hU.preimage continuous_torusCover)
+  obtain ⟨ε, hε, hεU⟩ := _root_.DifferentialGeometry.Topology.exists_box_subset_of_isOpen_Icc_prod (hU.preimage continuous_torusCover)
     zero_le_one (fun p hp => by
       have hp' : p = (p.1, 0) := Prod.ext rfl hp.2
       change torusCover p ∈ U
@@ -675,4 +540,4 @@ theorem exists_isotopic_eqOn_nhds_axes_of_beta (φ : TDiff) (h : torusMatrix φ 
       rw [swapTDiff_torusCover, hband₂ (p.2, p.1) (by rw [abs_lt]; exact hp.2)]
       rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

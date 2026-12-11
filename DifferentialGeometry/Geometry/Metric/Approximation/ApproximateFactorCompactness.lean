@@ -1,13 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FactorNetTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FactorNetTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Filter
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 universe u v w z
 variable {X : ℕ → Type u} {E : ℕ → Type v} {Z : ℕ → Type w} {Y : Type z}
@@ -15,9 +21,9 @@ variable [∀ i, MetricSpace (X i)] [∀ i, MetricSpace (E i)] [∀ i, MetricSpa
 variable [MetricSpace Y] [ProperSpace Y]
 variable {p : ∀ i, X i} {a : ∀ i, E i} {q : Y} {b : ∀ i, Z i} {δ : ℕ → ℝ}
 
-theorem PointedGHConverges.eventual_factor_nets_of_approximate_products
+theorem eventual_factor_nets_of_approximate_products
     (h : PointedGHConverges p q)
-    (f : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a i, b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a i, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) :
     ∀ R : ℝ, 0 < R → ∀ η : ℝ, 0 < η → ∃ N I : ℕ, ∀ i : ℕ, I ≤ i →
       ∃ T : Finset (Z i), T.card ≤ N ∧
@@ -46,17 +52,17 @@ theorem PointedGHConverges.eventual_factor_nets_of_approximate_products
     have B : PointedBallApprox q (WithLp.toLp 2 (a i, b i)) (R + 2) (4 * ε) := by
       simpa only [show 2 * (ε + ε) = 4 * ε by ring] using
         g.comp A (s := R + 2) (by linarith) (by linarith) (by linarith)
-    obtain ⟨T, hcard, hT, hcover⟩ := B.exists_internal_finset_net_factor hR hη
-      (by linarith) (by linarith) F hFin hnet
+    obtain ⟨T, hcard, hT, hcover⟩ := B.exists_internal_finset_net_factor (by linarith) (by linarith) F hFin
+      hnet
     refine ⟨T, hcard, hT, fun y hy => ?_⟩
     obtain ⟨z, hz, hd⟩ := hcover y hy
     exact ⟨z, hz, hd.le⟩
   obtain ⟨I, hI⟩ := eventually_atTop.mp htail
   exact ⟨F.card, I, hI⟩
 
-theorem PointedGHConverges.exists_factor_limit_of_approximate_products
+theorem exists_factor_limit_of_approximate_products
     (h : PointedGHConverges p q)
-    (f : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a i, b i)) (δ i))
+    (f : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a i, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) :
     ∃ (W : Type) (m : MetricSpace W), letI := m
       ∃ (w : W) (φ : ℕ → ℕ), StrictMono φ ∧ ProperSpace W ∧ CompleteSpace W ∧
@@ -67,4 +73,4 @@ theorem PointedGHConverges.exists_factor_limit_of_approximate_products
       (h.eventual_factor_nets_of_approximate_products f hδ)
   exact ⟨W, m, w, φ, hφ, hproper, hconv.complete_space, hconv, h.subsequence hφ⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

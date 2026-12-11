@@ -3,26 +3,39 @@ Copyright (c) 2026 Joseph Tooby-Smith. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Tooby-Smith, Codex
 -/
-import DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Algebra.Module.LinearMap.DivisionRing
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged; see DifferentialGeometry/External/TauCeti/MODIFICATIONS.md. -/
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSubmersion
+public import DifferentialGeometry.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
+public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
+public import DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
+public import DifferentialGeometry.Analysis.Normed.Operator.Surjective
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+
+@[expose] public section
 
 section
 
@@ -95,7 +108,7 @@ theorem ContDiffOn.addHaar_image_eq_zero_of_finrank_lt [SecondCountableTopology 
       _ ≤ (Module.finrank ℝ E : ℝ≥0∞) :=
         (dimH_mono (subset_univ s)).trans_eq (Real.dimH_univ_eq_finrank E)
       _ < (Module.finrank ℝ F : ℝ≥0∞) := by exact_mod_cast hdim
-  exact DifferentialGeometry.MeasureTheory.addHaar_eq_zero_of_dimH_lt μ hlt
+  exact DifferentialGeometry.Analysis.Integration.Measure.addHaar_eq_zero_of_dimH_lt μ hlt
 
 theorem volume_le_of_subset_slab {n : ℕ}
     (V : Submodule ℝ (EuclideanSpace ℝ (Fin n))) (hV : V ≠ ⊤)
@@ -256,19 +269,12 @@ private theorem jet_evaluation_derivative {f : E → F} {U : Set E}
   exact ((hf.contDiffAt (hU.mem_nhds hx)).differentiableAt_iteratedFDeriv
     (m := k) (ENat.natCast_lt_of_coe_top_le_withTop le_rfl k)).iteratedFDeriv_succ_apply_left'.symm
 
-omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
-private theorem measure_prod_eq_zero_of_sections {S : Set (ℝ × F)}
-    [MeasurableSpace F] (hS : MeasurableSet S)
-    (ν : Measure F) [SFinite ν] (hs : ∀ t : ℝ, ν (Prod.mk t ⁻¹' S) = 0) :
-    ((volume : Measure ℝ).prod ν) S = 0 := by
-  exact Measure.measure_prod_null_of_ae_null hS (Filter.Eventually.of_forall hs)
-
 private theorem holder_image_null [FiniteDimensional ℝ E] {m n : ℕ} (hn : 0 < n)
     (hm : Module.finrank ℝ E = m)
     {f : E → EuclideanSpace ℝ (Fin n)}
     {s : Set E} {C : ℝ≥0}
     (hf : HolderOnWith C (m + 1) f s) : volume (f '' s) = 0 := by
-  apply DifferentialGeometry.MeasureTheory.addHaar_eq_zero_of_dimH_lt volume
+  apply DifferentialGeometry.Analysis.Integration.Measure.addHaar_eq_zero_of_dimH_lt volume
   rw [finrank_euclideanSpace_fin]
   have hdim : dimH s ≤ (m : ℝ≥0∞) := by
     exact (dimH_mono (subset_univ s)).trans_eq
@@ -281,7 +287,6 @@ private theorem holder_image_null [FiniteDimensional ℝ E] {m n : ℕ} (hn : 0 
     simp only [ENNReal.coe_add, ENNReal.coe_natCast, ENNReal.coe_one] at hh
     exact hh.trans_lt ((ENNReal.div_le_div_right hdim _).trans_lt hratio)
   exact hlt.trans_le (by exact_mod_cast hn)
-
 
 private theorem jet_evaluation_smooth {f : E → F} {U : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) (k : ℕ) (v : Fin k → E) :
@@ -297,28 +302,6 @@ private theorem holderOnWith_of_norm_sub_le_pow {f : E → F} {s : Set E} {C : �
   simpa only [edist_dist, dist_eq_norm, NNReal.coe_natCast, ENNReal.rpow_natCast,
     ENNReal.ofReal_mul C.coe_nonneg, ENNReal.ofReal_coe_nnreal,
     ENNReal.ofReal_pow (norm_nonneg _)] using ENNReal.ofReal_le_ofReal (h x hx y hy)
-
-private theorem isOpen_surjective [FiniteDimensional ℝ F] :
-    IsOpen {L : E →L[ℝ] F | Function.Surjective L} := by
-  rw [isOpen_iff_mem_nhds]
-  intro L hL
-  obtain ⟨R, hR⟩ :=
-    ContinuousLinearMap.HasRightInverse.of_surjective_of_finiteDimensional hL
-  have hLR : L.comp R = ContinuousLinearMap.id ℝ F := by
-    ext x
-    exact hR x
-  have hnh : Set.range (fun A : F ≃L[ℝ] F => (A : F →L[ℝ] F)) ∈ 𝓝 (L.comp R) := by
-    rw [hLR]
-    exact (ContinuousLinearEquiv.refl ℝ F).nhds
-  have hc : Continuous (fun S : E →L[ℝ] F => S.comp R) :=
-    continuous_id.clm_comp continuous_const
-  apply Filter.mem_of_superset (hc.continuousAt.preimage_mem_nhds hnh)
-  rintro S ⟨A, hA⟩
-  change (A : F →L[ℝ] F) = S.comp R at hA
-  have hs : Function.Surjective (S.comp R) := by
-    rw [← hA]
-    exact A.surjective
-  exact Function.Surjective.of_comp hs
 
 private theorem exists_scalar_jet_detector {f : E → F} {U : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) {x : E} (hx : x ∈ U) {k : ℕ}
@@ -394,7 +377,6 @@ private theorem flat_taylor_bound {f : E → F} {x y : E} {k : ℕ} {B : ℝ}
   exact (mul_le_mul_of_nonneg_left hint (inv_nonneg.mpr (Nat.cast_nonneg _))).trans_eq
     (mul_assoc _ _ _).symm
 
-
 private theorem exists_holderOnWith_on_flat_set {f : E → F} {U K : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U)
     (hK : IsCompact K) (hc : Convex ℝ K) (hKU : K ⊆ U) (k : ℕ) :
@@ -448,7 +430,6 @@ private theorem volume_image_flat_set_eq_zero [FiniteDimensional ℝ E] {n : ℕ
       (Metric.closedBall_mem_nhds x (half_pos hr))) self_mem_nhdsWithin
   · exact holder_image_null hn rfl (hC.mono fun y hy => ⟨hy.1, hy.2.2⟩)
 
-
 omit [CompleteSpace F] in
 private theorem critical_image_isSigmaCompact [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {f : E → F} {U : Set E} (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) :
@@ -457,7 +438,7 @@ private theorem critical_image_isSigmaCompact [FiniteDimensional ℝ E] [FiniteD
   have hd : Continuous (fun x : U => fderiv ℝ f x) :=
     (hf.continuousOn_fderiv_of_isOpen hU (by norm_num)).domRestrict
   have hc : IsClosed {x : U | ¬ Function.Surjective (fderiv ℝ f x)} :=
-    (isOpen_surjective (E := E) (F := F)).isClosed_compl.preimage hd
+    (ContinuousLinearMap.isOpen_setOf_surjective (A := E) (B := F)).isClosed_compl.preimage hd
   have hs : IsSigmaCompact {x : U | ¬ Function.Surjective (fderiv ℝ f x)} :=
     isSigmaCompact_univ.of_isClosed_subset hc (subset_univ _)
   have hi := hs.image_of_continuousOn hf.continuousOn.domRestrict.continuousOn
@@ -479,7 +460,6 @@ private theorem measurableSet_of_isSigmaCompact {X : Type*}
   obtain ⟨K, hK, hKS⟩ := hS
   rw [← hKS]
   exact MeasurableSet.iUnion fun i => (hK i).measurableSet
-
 
 private def splitEuclidean (d : ℕ) :
     EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] ℝ × EuclideanSpace ℝ (Fin d) :=
@@ -627,7 +607,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem surjective_scalar_of_ne_zero {L : E →L[ℝ] ℝ} (hL : L ≠ 0) :
+theorem surjective_scalar_of_ne_zero {L : E →L[ℝ] ℝ} (hL : L ≠ 0) :
     Function.Surjective L := by
   apply LinearMap.surjective_iff_ne_zero.mpr
   intro h
@@ -756,7 +736,7 @@ private theorem volume_image_nonzero_derivative_critical_eq_zero
   have hS : MeasurableSet S := measurableSet_of_isSigmaCompact
     (critical_image_isSigmaCompact e.open_target hG)
   have hnull : volume S = 0 := by
-    apply measure_prod_eq_zero_of_sections hS volume
+    refine Measure.measure_prod_null_of_ae_null hS (Filter.Eventually.of_forall ?_)
     intro t
     change volume {y | (t,y) ∈ G '' {p | p ∈ e.target ∧
       ¬ Function.Surjective (fderiv ℝ G p)}} = 0
@@ -791,7 +771,7 @@ private theorem sard_euclidean (m : ℕ) :
         IsOpen U → ContDiffOn ℝ ∞ f U →
           volume (f '' {x | x ∈ U ∧ ¬ Function.Surjective (fderiv ℝ f x)}) = 0 := by
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro E _ _ _ hm n f U hU hf
     cases n with
     | zero =>
@@ -868,8 +848,6 @@ theorem ContDiffOn.sard
   exact hc ((DifferentialGeometry.Analysis.surjective_fderiv_equiv_comp_iff T
     ((hf.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp))).mp hs)
 
-
-
 theorem LocallyLipschitzOn.ae_forall_hasFDerivAt_equiv
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -884,10 +862,10 @@ theorem LocallyLipschitzOn.ae_forall_hasFDerivAt_equiv
     have h := hf.ae_differentiableAt (μ := μ) hΩ
     have hh := (ae_restrict_iff' hΩ.measurableSet).mp h
     apply measure_mono_null (t := {x | ¬ (x ∈ Ω → DifferentiableAt ℝ f x)})
-      (fun x hx h => hx.2 (h hx.1))
+      (fun x hx h => by exact hx.2 (h hx.1))
     exact ae_iff.mp hh
   have himN : ν (f '' N) = 0 :=
-    (hf.mono (fun _ hx => hx.1)).addHaar_image_eq_zero hdim hN
+    (hf.mono (fun _ hx => by exact hx.1)).addHaar_image_eq_zero hdim hN
   let C : Set E := {x | x ∈ Ω ∧ DifferentiableAt ℝ f x ∧
     ¬ Function.Surjective (fderiv ℝ f x)}
   have himC : ν (f '' C) = 0 :=
@@ -911,3 +889,332 @@ theorem LocallyLipschitzOn.ae_forall_hasFDerivAt_equiv
     ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mpr hsurj, hsurj⟩
   let A : E ≃L[ℝ] F := (LinearEquiv.ofBijective (fderiv ℝ f x).toLinearMap hbij).toContinuousLinearEquiv
   exact ⟨A, hdx.hasFDerivAt⟩
+
+section
+
+open Bundle Manifold
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Analysis
+
+private theorem surjective_comp_comp_iff_of_isInvertible {V₁ V₂ V₃ : Type*}
+    [AddCommGroup V₁] [Module ℝ V₁] [TopologicalSpace V₁]
+    [AddCommGroup V₂] [Module ℝ V₂] [TopologicalSpace V₂]
+    [AddCommGroup V₃] [Module ℝ V₃] [TopologicalSpace V₃]
+    {A : V₂ →L[ℝ] V₃} (hA : A.IsInvertible) {L : V₁ →L[ℝ] V₂} {B : V₁ →L[ℝ] V₁}
+    (hB : B.IsInvertible) :
+    Function.Surjective (A.comp (L.comp B)) ↔ Function.Surjective L := by
+  constructor
+  · intro h u
+    obtain ⟨w, hw⟩ := h (A u)
+    exact ⟨B w, hA.injective (by simpa only [ContinuousLinearMap.comp_apply] using hw)⟩
+  · intro h v
+    obtain ⟨w, hw⟩ := h (A.inverse v)
+    refine ⟨B.inverse w, ?_⟩
+    simp only [ContinuousLinearMap.comp_apply]
+    rw [hB.self_apply_inverse, hw, hA.self_apply_inverse]
+
+private theorem surjective_of_comp_continuousLinearEquiv {E₁ E₂ G : Type*}
+    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {f : E₁ → G} {x : E₁} (e : E₂ ≃L[ℝ] E₁) (hf : DifferentiableAt ℝ f x) :
+    Function.Surjective (fderiv ℝ (fun z : E₂ => f (e z)) (e.symm x)) →
+      Function.Surjective (fderiv ℝ f x) := by
+  intro h
+  have hf' : DifferentiableAt ℝ f (e (e.symm x)) := by rwa [e.apply_symm_apply]
+  have hchain : fderiv ℝ (fun z : E₂ => f (e z)) (e.symm x) =
+      (fderiv ℝ f x).comp (e : E₂ →L[ℝ] E₁) := by
+    rw [← Function.comp_def]
+    rw [fderiv_comp (e.symm x) hf' e.differentiableAt]
+    rw [ContinuousLinearEquiv.fderiv]
+    rw [e.apply_symm_apply]
+  rw [hchain] at h
+  exact Function.Surjective.of_comp (f := ⇑(fderiv ℝ f x)) (g := ⇑e) h
+
+private theorem volume_image_not_surjective_fderiv_eq_zero {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (n : ℕ) {F : E → EuclideanSpace ℝ (Fin n)} {U : Set E} (hU : IsOpen U)
+    (hF : ContDiffOn ℝ ∞ F U) :
+    volume (F '' {x | x ∈ U ∧ ¬Function.Surjective (fderiv ℝ F x)}) = 0 := by
+  let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
+    ContinuousLinearEquiv.ofFinrankEq (by rw [finrank_euclideanSpace_fin])
+  have hU' : IsOpen (e '' U) := e.isOpenMap U hU
+  have hsymm : ContDiffOn ℝ ∞ (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => e.symm z)
+      (e '' U) := (e.symm.contDiff).contDiffOn
+  have hmaps : MapsTo (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => e.symm z)
+      (e '' U) U := by
+    rintro z ⟨y, hy, rfl⟩
+    simpa only [e.symm_apply_apply] using hy
+  have hG : ContDiffOn ℝ ∞ (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => F (e.symm z))
+      (e '' U) := hF.comp hsymm hmaps
+  have hkey : ∀ x ∈ U, ¬ Function.Surjective (fderiv ℝ F x) →
+      ¬ Function.Surjective (fderiv ℝ (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
+        F (e.symm z)) (e x)) := by
+    intro x hxU hxns hsurj
+    exact hxns (surjective_of_comp_continuousLinearEquiv e.symm
+      ((hF.differentiableOn (by norm_num)).differentiableAt (hU.mem_nhds hxU)) hsurj)
+  refine measure_mono_null ?_ (hG.sard hU' volume)
+  rintro z ⟨x, hx, rfl⟩
+  exact ⟨e x, ⟨⟨x, hx.1, rfl⟩, hkey x hx.1 hx.2⟩, by simp only [e.symm_apply_apply]⟩
+
+private theorem surjective_mfderiv_congr_point
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {n : ℕ} {H' : Type*} [TopologicalSpace H']
+    {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H'}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    {F : M → N} {x x' : M} (h : x' = x) :
+    Function.Surjective ((mfderiv I J F x') : E →L[ℝ] EuclideanSpace ℝ (Fin n)) ↔
+      Function.Surjective ((mfderiv I J F x) : E →L[ℝ] EuclideanSpace ℝ (Fin n)) := by
+  subst h
+  rfl
+
+private theorem chartRep_surjective_iff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    {n : ℕ} {H' : Type*} [TopologicalSpace H']
+    {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H'}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    {F : M → N} {p : M} {q : N} {x : M}
+    (hxp : x ∈ (chartAt H p).source) (hFxq : F x ∈ (chartAt H' q).source)
+    (hF : MDifferentiableAt I J F x) :
+    Function.Surjective ((fderiv ℝ
+        (fun y : E => extChartAt J q (F ((extChartAt I p).symm y))) (extChartAt I p x)) :
+        E →L[ℝ] EuclideanSpace ℝ (Fin n)) ↔
+      Function.Surjective ((mfderiv I J F ((extChartAt I p).symm (extChartAt I p x))) :
+        E →L[ℝ] EuclideanSpace ℝ (Fin n)) := by
+  have hxE : x ∈ (extChartAt I p).source := by rw [extChartAt_source]; exact hxp
+  have hyT : extChartAt I p x ∈ (extChartAt I p).target := (extChartAt I p).map_source hxE
+  have hFxE : F x ∈ (extChartAt J q).source := by rw [extChartAt_source]; exact hFxq
+  have hFyE : F ((extChartAt I p).symm (extChartAt I p x)) ∈ (extChartAt J q).source := by
+    rw [(extChartAt I p).left_inv hxE]; exact hFxE
+  have hφdiff : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I p).symm (extChartAt I p x) := by
+    have h := mdifferentiableWithinAt_extChartAt_symm (I := I) (x := p) hyT
+    rw [I.range_eq_univ] at h
+    exact mdifferentiableWithinAt_univ.mp h
+  have hF' : MDifferentiableAt I J F ((extChartAt I p).symm (extChartAt I p x)) := by
+    rw [(extChartAt I p).left_inv hxE]
+    exact hF
+  have hqdiff : MDifferentiableAt J 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (extChartAt J q)
+      (F ((extChartAt I p).symm (extChartAt I p x))) := by
+    simpa only [(extChartAt I p).left_inv hxE] using
+      (mdifferentiableAt_extChartAt (I := J) (x := q) hFxq)
+  have hA : (mfderiv% (extChartAt J q)
+      (F ((extChartAt I p).symm (extChartAt I p x)))).IsInvertible :=
+    isInvertible_mfderiv_extChartAt (I := J) (x := q) hFyE
+  have hB : (mfderiv% (extChartAt I p).symm (extChartAt I p x)).IsInvertible := by
+    have h := isInvertible_mfderivWithin_extChartAt_symm (I := I) (x := p) hyT
+    rwa [I.range_eq_univ, mfderivWithin_univ] at h
+  have hcomp1 : HasMFDerivAt 𝓘(ℝ, E) J
+      (fun y : E => F ((extChartAt I p).symm y)) (extChartAt I p x)
+      (mfderiv% F ((extChartAt I p).symm (extChartAt I p x)) ∘SL
+        mfderiv% (extChartAt I p).symm (extChartAt I p x)) :=
+    HasMFDerivAt.comp (extChartAt I p x) hF'.hasMFDerivAt hφdiff.hasMFDerivAt
+  have hcomp2 : HasMFDerivAt 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+      (fun y : E => extChartAt J q (F ((extChartAt I p).symm y))) (extChartAt I p x)
+      (mfderiv% (extChartAt J q) (F ((extChartAt I p).symm (extChartAt I p x))) ∘SL
+        (mfderiv% F ((extChartAt I p).symm (extChartAt I p x)) ∘SL
+          mfderiv% (extChartAt I p).symm (extChartAt I p x))) :=
+    HasMFDerivAt.comp (extChartAt I p x) hqdiff.hasMFDerivAt hcomp1
+  have hfd : ((fderiv ℝ (fun y : E => extChartAt J q (F ((extChartAt I p).symm y)))
+        (extChartAt I p x)) : E →L[ℝ] EuclideanSpace ℝ (Fin n)) =
+      ((mfderiv% (extChartAt J q) (F ((extChartAt I p).symm (extChartAt I p x))) ∘SL
+        (mfderiv% F ((extChartAt I p).symm (extChartAt I p x)) ∘SL
+          mfderiv% (extChartAt I p).symm (extChartAt I p x))) :
+        E →L[ℝ] EuclideanSpace ℝ (Fin n)) := by
+    have h := hcomp2.mfderiv
+    rw [mfderiv_eq_fderiv] at h
+    apply ContinuousLinearMap.ext
+    intro v
+    have hv := congrArg (fun L => NormedSpace.fromTangentSpace (𝕜 := ℝ)
+      (extChartAt J q (F ((extChartAt I p).symm (extChartAt I p x))))
+        (L ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (extChartAt I p x)).symm v))) h
+    simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+      ContinuousLinearEquiv.apply_symm_apply] using! hv
+  rw [hfd]
+  exact surjective_comp_comp_iff_of_isInvertible hA hB
+
+private theorem not_surjective_fderiv_chartRep
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    {n : ℕ} {H' : Type*} [TopologicalSpace H']
+    {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H'}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    {F : M → N} {p : M} {q : N} {x : M}
+    (hxp : x ∈ (chartAt H p).source) (hFxq : F x ∈ (chartAt H' q).source)
+    (hF : MDifferentiableAt I J F x) :
+    ¬ Function.Surjective (mfderiv I J F x) →
+      ¬ Function.Surjective (fderiv ℝ
+        (fun y : E => extChartAt J q (F ((extChartAt I p).symm y))) (extChartAt I p x)) := by
+  intro hns hsurj
+  have hxE : x ∈ (extChartAt I p).source := by rw [extChartAt_source]; exact hxp
+  exact hns (((chartRep_surjective_iff hxp hFxq hF).trans
+    (surjective_mfderiv_congr_point ((extChartAt I p).left_inv hxE))).mp hsurj)
+
+theorem smooth_manifold_critical_values_null_in_chart
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [SecondCountableTopology M]
+    {n : ℕ} {H' : Type*} [TopologicalSpace H']
+    {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) H'}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    (F : M → N) (S : Set M) (hS : IsOpen S) (hF : ContMDiffOn I J ∞ F S)
+    (q : N) :
+    volume ((extChartAt J q ∘ F) ''
+      {x | x ∈ S ∧ F x ∈ (chartAt H' q).source ∧
+        ¬Function.Surjective (mfderiv I J F x)}) = 0 := by
+  classical
+  by_cases hdim : Module.finrank ℝ E < n
+  · obtain ⟨P, hPc, hP⟩ := TopologicalSpace.isOpen_iUnion_countable
+      (fun p : M => (chartAt H p).source) (fun p => (chartAt H p).open_source)
+    have hcover : (⋃ p ∈ P, (chartAt H p).source) = univ := by
+      rw [hP]
+      exact iUnion_eq_univ_iff.mpr fun x => ⟨x, mem_chart_source H x⟩
+    set T : Set M := {x | x ∈ S ∧ F x ∈ (chartAt H' q).source ∧
+      ¬Function.Surjective (mfderiv I J F x)}
+    have key : ∀ p ∈ P,
+        volume ((extChartAt J q ∘ F) '' (T ∩ (chartAt H p).source)) = 0 := by
+      intro p hp
+      set B : Set M := (S ∩ F ⁻¹' (chartAt H' q).source) ∩ (chartAt H p).source
+      have hBopen : IsOpen B :=
+        IsOpen.inter
+          (hF.continuousOn.isOpen_inter_preimage hS (chartAt H' q).open_source)
+          (chartAt H p).open_source
+      have hBsub : B ⊆ (chartAt H p).source := fun x hx => hx.2
+      have hBsubE : B ⊆ (extChartAt I p).source := by
+        intro x hx
+        rw [extChartAt_source]
+        exact hBsub hx
+      have hBsubS : B ⊆ S := fun x hx => hx.1.1
+      have hBmap : ∀ x ∈ B, F x ∈ (chartAt H' q).source := fun x hx => hx.1.2
+      set V : Set E := (extChartAt I p) '' B
+      have hVsub : V ⊆ (extChartAt I p).target := by
+        rintro _ ⟨x, hx, rfl⟩
+        exact (extChartAt I p).map_source (hBsubE hx)
+      have hVopen : IsOpen V := by
+        have hopen := (continuousOn_extChartAt_symm (I := I) p).isOpen_inter_preimage
+          (isOpen_extChartAt_target (I := I) p) hBopen
+        rw [← PartialEquiv.image_source_inter_eq' (extChartAt I p) B,
+          Set.inter_eq_right.mpr hBsubE] at hopen
+        exact hopen
+      have hBsymm : B = (extChartAt I p).symm '' V := by
+        ext x
+        constructor
+        · intro hx
+          exact ⟨extChartAt I p x, ⟨x, hx, rfl⟩, (extChartAt I p).left_inv (hBsubE hx)⟩
+        · rintro ⟨y, ⟨z, hz, rfl⟩, rfl⟩
+          rw [(extChartAt I p).left_inv (hBsubE hz)]
+          exact hz
+      have hBmem : ∀ y ∈ V, (extChartAt I p).symm y ∈ B := by
+        intro y hy
+        rw [hBsymm]
+        exact ⟨y, hy, rfl⟩
+      have hsymm : ContMDiffOn 𝓘(ℝ, E) I 1 (extChartAt I p).symm V :=
+        ((contMDiffOn_extChartAt_symm (I := I) (n := ∞) p).of_le (by norm_num)).mono hVsub
+      have hcomp : ContMDiffOn 𝓘(ℝ, E) J 1 (F ∘ (extChartAt I p).symm) V :=
+        (hF.of_le (by norm_num)).comp hsymm fun y hy => hBsubS (hBmem y hy)
+      have hchart : ContMDiffOn J 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1 (extChartAt J q)
+          (chartAt H' q).source :=
+        (contMDiffOn_extChartAt (I := J) (n := ∞) (x := q)).of_le (by norm_num)
+      have hfinal : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 1
+          (fun y => extChartAt J q (F ((extChartAt I p).symm y))) V :=
+        hchart.comp hcomp fun y hy => hBmap _ (hBmem y hy)
+      have hcd : ContDiffOn ℝ 1 (fun y => extChartAt J q (F ((extChartAt I p).symm y)))
+          V := contMDiffOn_iff_contDiffOn.mp hfinal
+      have hnull := ContDiffOn.addHaar_image_eq_zero_of_finrank_lt
+        (F := EuclideanSpace ℝ (Fin n)) volume hVopen hcd
+        (by rw [finrank_euclideanSpace_fin]; exact hdim)
+      refine measure_mono_null ?_ hnull
+      rintro z ⟨x, hx, rfl⟩
+      have hxB : x ∈ B := ⟨⟨hx.1.1, hx.1.2.1⟩, hx.2⟩
+      refine ⟨extChartAt I p x, ⟨x, hxB, rfl⟩, ?_⟩
+      simp only [Function.comp_apply]
+      rw [(extChartAt I p).left_inv (hBsubE hxB)]
+    have hunion : volume
+        (⋃ p ∈ P, (extChartAt J q ∘ F) '' (T ∩ (chartAt H p).source)) = 0 :=
+      (measure_biUnion_null_iff hPc).mpr key
+    refine measure_mono_null ?_ hunion
+    rintro z ⟨x, hx, rfl⟩
+    have hxP : x ∈ ⋃ p ∈ P, (chartAt H p).source := by rw [hcover]; trivial
+    obtain ⟨p, hp, hxp⟩ := mem_iUnion₂.mp hxP
+    exact mem_iUnion₂.mpr ⟨p, hp, x, ⟨hx, hxp⟩, rfl⟩
+  · obtain ⟨P, hPc, hP⟩ := TopologicalSpace.isOpen_iUnion_countable
+      (fun p : M => (chartAt H p).source) (fun p => (chartAt H p).open_source)
+    have hcover : (⋃ p ∈ P, (chartAt H p).source) = univ := by
+      rw [hP]
+      exact iUnion_eq_univ_iff.mpr fun x => ⟨x, mem_chart_source H x⟩
+    set T : Set M := {x | x ∈ S ∧ F x ∈ (chartAt H' q).source ∧
+      ¬Function.Surjective (mfderiv I J F x)} with hTdef
+    have key : ∀ p ∈ P,
+        volume ((extChartAt J q ∘ F) '' (T ∩ (chartAt H p).source)) = 0 := by
+      intro p hp
+      set B : Set M := (S ∩ F ⁻¹' (chartAt H' q).source) ∩ (chartAt H p).source with hBdef
+      have hBopen : IsOpen B :=
+        IsOpen.inter
+          (hF.continuousOn.isOpen_inter_preimage hS (chartAt H' q).open_source)
+          (chartAt H p).open_source
+      have hBsub : B ⊆ (chartAt H p).source := fun x hx => hx.2
+      have hBsubE : B ⊆ (extChartAt I p).source := by
+        intro x hx
+        rw [extChartAt_source]
+        exact hBsub hx
+      have hBsubS : B ⊆ S := fun x hx => hx.1.1
+      have hBmap : ∀ x ∈ B, F x ∈ (chartAt H' q).source := fun x hx => hx.1.2
+      set V : Set E := (extChartAt I p) '' B with hVdef
+      have hVsub : V ⊆ (extChartAt I p).target := by
+        rintro _ ⟨x, hx, rfl⟩
+        exact (extChartAt I p).map_source (hBsubE hx)
+      have hVopen : IsOpen V := by
+        have hopen := (continuousOn_extChartAt_symm (I := I) p).isOpen_inter_preimage
+          (isOpen_extChartAt_target (I := I) p) hBopen
+        rw [← PartialEquiv.image_source_inter_eq' (extChartAt I p) B,
+          Set.inter_eq_right.mpr hBsubE] at hopen
+        exact hopen
+      have hBmem : ∀ y ∈ V, (extChartAt I p).symm y ∈ B := by
+        intro y hy
+        rw [hVdef] at hy
+        obtain ⟨z, hz, hzy⟩ := hy
+        rw [← hzy, (extChartAt I p).left_inv (hBsubE hz)]
+        exact hz
+      have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I p).symm V :=
+        (contMDiffOn_extChartAt_symm (I := I) (n := ∞) p).mono hVsub
+      have hcomp : ContMDiffOn 𝓘(ℝ, E) J ∞ (F ∘ (extChartAt I p).symm) V :=
+        hF.comp hsymm fun y hy => hBsubS (hBmem y hy)
+      have hchart : ContMDiffOn J 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (extChartAt J q)
+          (chartAt H' q).source :=
+        contMDiffOn_extChartAt (I := J) (n := ∞) (x := q)
+      have hfinal : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
+          (fun y => extChartAt J q (F ((extChartAt I p).symm y))) V :=
+        hchart.comp hcomp fun y hy => hBmap _ (hBmem y hy)
+      have hcd : ContDiffOn ℝ ∞ (fun y => extChartAt J q (F ((extChartAt I p).symm y))) V :=
+        contMDiffOn_iff_contDiffOn.mp hfinal
+      have hnull := volume_image_not_surjective_fderiv_eq_zero n hVopen hcd
+      refine measure_mono_null ?_ hnull
+      rintro z ⟨x, hx, rfl⟩
+      have hxT : x ∈ T := hx.1
+      rw [hTdef] at hxT
+      have hxB : x ∈ B := ⟨⟨hxT.1, hxT.2.1⟩, hx.2⟩
+      have hFmd : MDifferentiableAt I J F x :=
+        ((hF x hxT.1).mdifferentiableWithinAt (by norm_num)).mdifferentiableAt
+          (hS.mem_nhds hxT.1)
+      refine ⟨extChartAt I p x, ⟨⟨x, hxB, rfl⟩,
+        not_surjective_fderiv_chartRep (hxp := hx.2) (hFxq := hxT.2.1) hFmd hxT.2.2⟩, ?_⟩
+      simp only [Function.comp_apply]
+      rw [(extChartAt I p).left_inv (hBsubE hxB)]
+    have hunion : volume
+        (⋃ p ∈ P, (extChartAt J q ∘ F) '' (T ∩ (chartAt H p).source)) = 0 :=
+      (measure_biUnion_null_iff hPc).mpr key
+    refine measure_mono_null ?_ hunion
+    rintro z ⟨x, hx, rfl⟩
+    have hxP : x ∈ ⋃ p ∈ P, (chartAt H p).source := by rw [hcover]; trivial
+    obtain ⟨p, hp, hxp⟩ := mem_iUnion₂.mp hxP
+    exact mem_iUnion₂.mpr ⟨p, hp, x, ⟨hx, hxp⟩, rfl⟩
+
+end DifferentialGeometry.Analysis
+
+end

@@ -1,24 +1,28 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
-private local instance : SigmaCompactSpace E.incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      E.incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem RegularCrossing.scalar_eq
     {p : E.incoming.terminalRegularOpen} {q : Q.Carrier}
@@ -30,23 +34,23 @@ theorem RegularCrossing.scalar_eq
     ⟨(F : E.incoming.terminalRegularOpen → Q.Carrier) ''
       (U : Set E.incoming.terminalRegularOpen),
       DifferentialGeometry.image_opens_isOpen F Subset.rfl⟩
-  let e : U ≃ₘ⟮ThreeModel, ThreeModel⟯ V :=
-    DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo F Subset.rfl
-  have hmet : Diffeomorph.pullbackMetricCross (E.outputMetric.restrictOpen V) e =
+  let e : U ≃ₘ⟮DifferentialGeometry.Topology.Manifold.Background.ThreeModel, DifferentialGeometry.Topology.Manifold.Background.ThreeModel⟯ V :=
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo F Subset.rfl
+  have hmet : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (E.outputMetric.restrictOpen V) e =
       E.terminal.metric.restrictOpen U := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    have hd := DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo
+    have hd := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo
       F (show (U : Set E.incoming.terminalRegularOpen) ⊆ F.source from Subset.rfl) x
-    change E.outputMetric.inner (F x.val) (mfderiv ThreeModel ThreeModel e x v)
-      (mfderiv ThreeModel ThreeModel e x w) = _
+    change E.outputMetric.inner (F x.val) (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x v)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel e x w) = _
     rw [hd v, hd w]
     exact hmetric x.val x.property v w
-  have hscalar := metricScalar_cross (E.outputMetric.restrictOpen V) e ⟨p, hp⟩
+  have hscalar := DifferentialGeometry.Geometry.Metric.Convergence.Naturality.metricScalar_cross (E.outputMetric.restrictOpen V) e ⟨p, hp⟩
   rw [hmet, metricScalarAt_restrictOpen, metricScalarAt_restrictOpen] at hscalar
   change metricScalarAt E.terminal.metric p = metricScalarAt E.outputMetric (F p) at hscalar
   simpa only [heq] using hscalar
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent

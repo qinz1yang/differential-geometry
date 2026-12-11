@@ -1,17 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
+module
 
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Defs
 
+public section
 
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry
-namespace TensorMetric
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry
 
-open DifferentialGeometry.Tensor0SBundle
+
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -49,7 +50,7 @@ theorem tensor0S_uncurry_cons_eval_of_expansion
     ∑ a : Fin n, c a • Tensor0SSpace.eval
       (tensor0SCurry (I := I) (M := M) s x T (e a))
         (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i))
-  rw [← TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := s) (b := x)
+  rw [← Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := s) (b := x)
     T w (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i))]
   rw [hw]
   rw [map_sum (tensor0SCurry (I := I) (M := M) s x T) (fun a => c a • e a) Finset.univ]
@@ -82,7 +83,7 @@ theorem tensor0S_uncurry_cons_eval_of_expansion_natural
       ∑ a : Fin n, c a • Tensor0SSpace.eval
         (tensor0SCurry (I := I) (M := M) s x T (e a)) m := by
   classical
-  rw [← TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := s) (b := x)
+  rw [← Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M) (n := s) (b := x)
     T w m]
   rw [hw]
   rw [map_sum (tensor0SCurry (I := I) (M := M) s x T)
@@ -111,17 +112,17 @@ lemma slot0Curry_coframeS_eq_tensor0S_curry
     (T : TensorRSSpace 0 (s + 1) I x) (a : Fin n) :
     (slot0Curry (I := I) (M := M) g x s e K₀ T a :
         Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x)
-        (coframeS (I := I) (M := M) g x 0 e K₀) =
+        (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀) =
       tensor0SCurry (I := I) (M := M) s x
         ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-          (coframeS (I := I) (M := M) g x 0 e K₀)) (e a) := by
+          (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀)) (e a) := by
   classical
   rw [slot0Curry_apply (I := I) (M := M) g x s e K₀ T a
-    (coframeS (I := I) (M := M) g x 0 e K₀)]
-  have hscalar : tensor00Scalar (I := I) (M := M) x
-      (coframeS (I := I) (M := M) g x 0 e K₀) = 1 := by
-    rw [tensor00Scalar_apply (I := I) (M := M) x _ (fun k : Fin 0 => k.elim0),
-      coframeS_apply (I := I) (M := M) g x 0 e K₀]
+    (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀)]
+  have hscalar : OrthonormalFrame.tensor00Scalar (I := I) (M := M) x
+      (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀) = 1 := by
+    rw [OrthonormalFrame.tensor00Scalar_apply (I := I) (M := M) x _ (fun k : Fin 0 => k.elim0),
+      OrthonormalFrame.coframeS_apply (I := I) (M := M) g x 0 e K₀]
     simp
   rw [hscalar, one_smul]
 
@@ -133,16 +134,16 @@ theorem tensorRS_section_uncurry_cons_eval_slot0Curry
     (w : TangentSpace I x) (m : Fin s → E) :
     Tensor0SSpace.toModel
         ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-          (coframeS (I := I) (M := M) g x 0 e K₀))
+          (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀))
           (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) =
       ∑ a : Fin n, g.inner x (e a) w • Tensor0SSpace.toModel
         ((slot0Curry (I := I) (M := M) g x s e K₀ T a :
             Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x)
-          (coframeS (I := I) (M := M) g x 0 e K₀)) m := by
+          (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀)) m := by
   classical
   rw [tensor0S_uncurry_cons_eval_orthonormal (I := I) (M := M) g
     ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-      (coframeS (I := I) (M := M) g x 0 e K₀)) e hv_expand w m]
+      (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀)) e hv_expand w m]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [slot0Curry_coframeS_eq_tensor0S_curry (I := I) (M := M) g x s e K₀ T a]
 
@@ -159,7 +160,7 @@ theorem tensor0S_eq_sum_slot0_uncurry
             (tensor0SCurry (I := I) (M := M) s x T (e a)) m := by
   classical
   obtain ⟨n, e, _bse, hn, _hbse, horth, _hpars, hv_expand, _hrepr⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
+    OrthonormalFrame.exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
   refine ⟨n, e, hn, horth, fun T w m => ?_⟩
   exact tensor0S_uncurry_cons_eval_orthonormal (I := I) (M := M) g T e hv_expand w m
 
@@ -172,18 +173,18 @@ theorem tensorRS_section_eq_sum_slot0Curry_uncurry
         (m : Fin s → E),
         Tensor0SSpace.toModel
             ((T : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x)
-              (coframeS (I := I) (M := M) g x 0 e K₀))
+              (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀))
               (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x w) m) =
           ∑ a : Fin n, g.inner x (e a) w • Tensor0SSpace.toModel
             ((slot0Curry (I := I) (M := M) g x s e K₀ T a :
                 Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x)
-              (coframeS (I := I) (M := M) g x 0 e K₀)) m := by
+              (OrthonormalFrame.coframeS (I := I) (M := M) g x 0 e K₀)) m := by
   classical
   obtain ⟨n, e, _bse, hn, _hbse, horth, _hpars, hv_expand, _hrepr⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
+    OrthonormalFrame.exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
   refine ⟨n, e, fun k => k.elim0, hn, horth, fun T w m => ?_⟩
   exact tensorRS_section_uncurry_cons_eval_slot0Curry (I := I) (M := M) g s x e
     (fun k => k.elim0) hv_expand T w m
 
-end TensorMetric
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry

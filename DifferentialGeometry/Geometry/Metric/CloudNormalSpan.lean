@@ -1,13 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.AffineScaleCover
-import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
-import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
-import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
+public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpectralSection
+public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open Classical in
 theorem common_normal_span_of_cloud_selection
@@ -122,4 +125,4 @@ theorem common_normal_span_of_cloud_selection
     _ = J.card * (k + 1) := by simp
     _ ≤ N * (k + 1) := Nat.mul_le_mul_right _ hJcard
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

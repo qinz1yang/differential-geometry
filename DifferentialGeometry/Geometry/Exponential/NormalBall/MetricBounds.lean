@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Identity
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Identity
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+
+public section
 
 noncomputable section
 open Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem exists_metricBounds_of_metricEquivOn
     (g : SmoothRiemannianMetric I M) {p : M} (c : NormalBallChart (I := I) p)
@@ -41,7 +45,7 @@ theorem exists_metricBounds_of_metricEquivOn
       deriv := fun q z hz => hderiv q z (Metric.ball_subset_closedBall hz) }
   exact ⟨b, rfl⟩
 
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end
 
@@ -49,12 +53,12 @@ noncomputable section
 open Set
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+namespace DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 theorem exists_metricBounds_identity_of_inner_bounds [FiniteDimensional ℝ E]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
@@ -69,7 +73,6 @@ theorem exists_metricBounds_identity_of_inner_bounds [FiniteDimensional ℝ E]
   rw [metric_identity]
   exact hh
 
-
-end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.NormalBallChart
+end DifferentialGeometry.Geometry.Exponential.NormalBall.NormalBallChart
 
 end

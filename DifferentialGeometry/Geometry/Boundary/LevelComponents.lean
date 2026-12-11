@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+open DifferentialGeometry.Geometry.Boundary.Metric
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold
@@ -9,7 +15,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open DifferentialGeometry.Topology.Manifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -40,11 +46,7 @@ def boundaryLevel (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u
     TopologicalSpace.Opens (BoundaryManifold I M) :=
   ⟨{x | u x.1 = a}, (isClopen_boundary_level_of_two_values hab hu hboundary).isOpen⟩
 
-variable [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
-
-theorem boundaryLevel_isManifold (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u)
-    (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b) :
-    IsManifold hI.boundaryI ∞ (boundaryLevel u a b hab hu hboundary) := inferInstance
+variable [hI : DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 theorem contMDiff_boundaryLevelInclusion (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u)
     (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b) :
@@ -52,7 +54,6 @@ theorem contMDiff_boundaryLevelInclusion (u : M → ℝ) (a b : ℝ) (hab : a �
       (fun x : boundaryLevel u a b hab hu hboundary ↦ x.1.1) :=
   boundaryInclusion_contMDiff.comp contMDiff_subtype_val
 
-set_option backward.isDefEq.respectTransparency false in
 theorem mfderiv_boundaryLevelInclusion (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u)
     (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b)
     (x : boundaryLevel u a b hab hu hboundary) :

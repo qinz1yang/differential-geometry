@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
+open _root_.Bundle Set DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped BigOperators Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -16,7 +20,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
-
 
 omit [IsManifold I 2 M] in
 omit [CompleteSpace 𝕜] in
@@ -127,19 +130,19 @@ theorem oneForm_pair_coordFrame_product_rule
     funext y
     simp
   rw [hsum_fun]
-  rw [oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
+  rw [DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
     (f := fun j y => zfun j y * afun j y) (x := x₀) (v := X x₀)]
   · refine Finset.sum_congr rfl fun j _ => ?_
     rw [oneForm_mvfderiv_mul (I := I) (f := zfun j) (g := afun j) (x := x₀)
       (v := X x₀) (hdiff_z j) (hdiff_α j)]
     have hzj : zfun j x₀ = z j := by
       rw [hz j]
-      exact oneForm_coordinateFrame_coeff_at_base_eq_coord (I := I) x₀ (Z x₀) j
+      exact coordinateFrameAt_coeff_eq_toBasis_coord (I := I) x₀ (Z x₀) j
     have hdzj : mvfderiv (I := I) (zfun j) x₀ (X x₀) = dz j := by
       exact (hdz j).symm
     have haj :
         afun j x₀ = coordComponent0SAt (I := I) (α x₀) (fun _ : Fin 1 => j) := by
-      simp [afun, coordComponent0SAt, component0S]
+      simp [afun, coordComponent0SAt, TensorField.Coordinates.component0S]
     have hdaj :
         mvfderiv (I := I) (afun j) x₀ (X x₀) =
           coordDeriv0SAt (I := I) (fun x => X x) x₀ (fun x => α x)
@@ -150,4 +153,4 @@ theorem oneForm_pair_coordFrame_product_rule
   · intro j _
     exact (hdiff_z j).mul (hdiff_α j)
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm

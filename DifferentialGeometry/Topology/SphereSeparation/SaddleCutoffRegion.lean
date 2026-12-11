@@ -1,17 +1,18 @@
-import DifferentialGeometry.Topology.PlanarJordan.ArcCollar
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Embedding.ArcGluing
-import DifferentialGeometry.Topology.Embedding.LevelArcCollar
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
-import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
-import DifferentialGeometry.External.Schoenflies.Concatenate
-import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
-import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
+module
+
+public import DifferentialGeometry.Topology.Embedding.ArcGluing
+public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+public import DifferentialGeometry.Topology.Embedding.LevelArcCollar
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
+public import DifferentialGeometry.Topology.PlanarJordan.ArcCollar
+public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+public import DifferentialGeometry.Topology.PlanarJordan.SaddleCapSides
+public import DifferentialGeometry.Topology.PlanarJordan.SmoothArc
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 open Set Filter Metric Manifold
 open scoped ContDiff Manifold Topology
@@ -306,7 +307,6 @@ private theorem isCutPair_lower_saddle_boundary
     · exact ⟨hN.left_mem, hB.left_mem⟩
     · obtain rfl := mem_singleton_iff.mp hx
       exact ⟨hN.right_mem, hB.right_mem⟩
-
 
 private theorem isArcBetween_reference_circle_compl_selected
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
@@ -676,10 +676,29 @@ private theorem image_interior_subset_interior_image_of_partialDiffeomorph
     (χ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, F) E F ∞)
     {R : Set E} (hR : R ⊆ χ.source) :
     χ '' interior R ⊆ interior (χ '' R) := by
-  have hopen : IsOpen (χ '' interior R) :=
-    χ.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_interior
-      (interior_subset.trans hR)
-  exact interior_maximal (image_mono interior_subset) hopen
+  let A : Set χ.source := {x | (x : E) ∈ R}
+  have hpre : interior A = Subtype.val ⁻¹' interior R := by
+    rw [χ.open_source.isOpenEmbedding_subtypeVal.isOpenMap.preimage_interior_eq_interior_preimage
+      continuous_subtype_val]
+    rfl
+  have hg : IsOpenMap (χ.source.domRestrict (χ : E → F)) :=
+    χ.toOpenPartialHomeomorph.isOpenEmbedding_restrict.isOpenMap
+  have h := IsOpenMap.image_interior_subset hg A
+  have hI : χ.source.domRestrict (χ : E → F) '' interior A = χ '' interior R := by
+    rw [hpre, Set.image_domRestrict]
+    congr 1
+    rw [inter_comm]
+    exact inter_eq_right.mpr (interior_subset.trans hR)
+  have hA : χ.source.domRestrict (χ : E → F) '' A = χ '' R := by
+    change χ.source.domRestrict (χ : E → F) '' Subtype.val ⁻¹' R = χ '' R
+    rw [Set.image_domRestrict]
+    congr 1
+    rw [inter_comm]
+    exact inter_eq_right.mpr hR
+  calc
+    χ '' interior R = χ.source.domRestrict (χ : E → F) '' interior A := hI.symm
+    _ ⊆ interior (χ.source.domRestrict (χ : E → F) '' A) := h
+    _ = interior (χ '' R) := by rw [hA]
 
 private theorem source_projection_interior
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1079,15 +1098,13 @@ private theorem saddle_bottom_arm_projection_has_smooth_left_inverse
     exact ((lowerSaddleArm_properties hs ha hξ hσ).2.2 v).2.1
   refine ⟨hα, hR, hleft, ?_⟩
   intro v hv
-  have hd := ((hR.differentiable (by simp)) (α v)).hasFDerivAt.comp_hasDerivAt v
-    ((hα.differentiable (by simp)) v).hasDerivAt
-  have hid : HasDerivAt (fun t => R (α t)) 1 v := by
-    have he : (fun t => R (α t)) = id := funext hleft
-    rw [he]
-    exact hasDerivAt_id v
-  have he := hd.unique hid
-  rw [hv, map_zero] at he
-  exact zero_ne_one he
+  have hinj : Function.Injective (fderiv ℝ α v) :=
+    ((hα.differentiable (by simp)) v).hasFDerivAt.injective_of_leftInverse
+      ((hR.differentiable (by simp)) (α v)).hasFDerivAt
+      (Filter.Eventually.of_forall hleft)
+  have h : (fderiv ℝ α v) 1 = (fderiv ℝ α v) 0 := by
+    rw [fderiv_apply_one_eq_deriv, hv, map_zero]
+  exact one_ne_zero (hinj h)
 
 private theorem saddle_bottom_reference_arc_seam_germ
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
@@ -1801,7 +1818,6 @@ private theorem actual_saddle_cutoff_bottom_collar
     hβ (fun x _ => hβd x) hβinj hβO hβbottom χ hχheight hcorners
   exact ⟨β, hβ, hβd, hβinj, hβimage, D, hDs, hDt, hDb, hDh, hDχ⟩
 
-
 theorem projection_saddle_cutoff_region_eq_closure_inside
     {M : Type*} (e : M → Schoenflies.Plane × ℝ)
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Schoenflies.Plane)
@@ -2110,7 +2126,11 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
   have hden : 0 < v₀ ^ 2 + 2 * s := by positivity
   have hlevel : (1 - u₀ ^ 2) * (v₀ ^ 2 + 2 * s) / 2 - s = a := by
     have hm := (eq_div_iff hden.ne').mp hu₀sq
-    nlinarith only [hm]
+    linear_combination -(1 / 2 : ℝ) * hm
+  have hparabola (u : ℝ) :
+      v₀ ^ 2 / 2 - (s + v₀ ^ 2 / 2) * u ^ 2 - a =
+        (u₀ ^ 2 - u ^ 2) * (s + v₀ ^ 2 / 2) := by
+    linear_combination hlevel
   have hcorners (x : ℝ) (hx : x ∈ ({-u₀, u₀} : Set ℝ)) :
       (a, x) ∈ χ.source ∧ β x = P (x, -(σ * v₀)) := by
     have hxabs : |x| = u₀ := by
@@ -2131,7 +2151,7 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
     have hratio : 2 * (a + s * x ^ 2) / (1 - x ^ 2) = v₀ ^ 2 := by
       rw [hxsq] at hdenx ⊢
       apply (div_eq_iff hdenx.ne').mpr
-      nlinarith only [hlevel]
+      linear_combination -2 * hlevel
     simp only [saddleBandLevelCurve, hratio, Real.sqrt_sq hv₀.le, neg_mul]
   let f : Schoenflies.Plane → ℝ := fun x => ψ.symm (gQ x) - ℓ
   have hf : ContDiffOn ℝ ∞ f OQ := (ψ.symm.contDiff.comp_contDiffOn hgQ).sub contDiffOn_const
@@ -2163,15 +2183,18 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
       (by fun_prop) (by linarith only [hu₀]) (fun u hu => by
         have hsq : u ^ 2 < u₀ ^ 2 := by nlinarith only [hu.1, hu.2]
         have hp := mul_pos (sub_pos.mpr hsq) (show 0 < s + v₀ ^ 2 / 2 by positivity)
-        nlinarith only [hp, hlevel])
+        exact sub_pos.mp ((hparabola u).symm ▸ hp))
       (Schoenflies.jordan_curve_theorem hJord) hβcut hβinj hDs hDb hDt hf hDf hfreg hsideHeight
       (hregion ▸ hχimage) (fun u hu => ⟨(hcorners u hu).1, hDχ u hu⟩)
   let H : ℝ → ℝ := fun u => v₀ ^ 2 / 2 - (s + v₀ ^ 2 / 2) * u ^ 2
   let K₀ : Set (ℝ × ℝ) := (fun u => (H u, u)) '' Icc (-u₀) u₀
   let K₁ : Set (ℝ × ℝ) := {a} ×ˢ Icc (-u₀) u₀
   have hHends : H (-u₀) = a ∧ H u₀ = a := by
-    dsimp only [H]
-    constructor <;> nlinarith only [hlevel]
+    have he : H u₀ = a := by
+      apply sub_eq_zero.mp
+      change v₀ ^ 2 / 2 - (s + v₀ ^ 2 / 2) * u₀ ^ 2 - a = 0
+      rw [hparabola u₀, sub_self, zero_mul]
+    exact ⟨(show H (-u₀) = H u₀ by simp only [H, neg_sq]).trans he, he⟩
   have hqH (u : ℝ) : q (u, -(σ * v₀)) = H u := by
     simp only [q, H, neg_sq, mul_pow, hσ, one_mul]
     ring
@@ -2205,8 +2228,11 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
     · rintro ⟨u, hu, rfl⟩
       exact ⟨(a, u), ⟨rfl, hu⟩, by rw [hED, hDb u hu]⟩
   have hχcut : Schoenflies.IsCutPair Cboundary (χ (a, -u₀)) (χ (a, u₀)) N Bottom := by
-    rw [← hHends.1, hχtop (-u₀) ⟨le_rfl, by linarith only [hu₀]⟩,
-      hHends.1, ← hHends.2, hχtop u₀ ⟨by linarith only [hu₀], le_rfl⟩]
+    have hl : χ (a, -u₀) = P (-u₀, -(σ * v₀)) := by
+      simpa only [hHends.1] using hχtop (-u₀) ⟨le_rfl, by linarith only [hu₀]⟩
+    have hr : χ (a, u₀) = P (u₀, -(σ * v₀)) := by
+      simpa only [hHends.2] using hχtop u₀ ⟨by linarith only [hu₀], le_rfl⟩
+    rw [hl, hr]
     exact hcut
   obtain ⟨η, hηsource, hηboundary, hηimage, hηf, hηχ, hηE⟩ :=
     PlanarJordan.exists_partialDiffeomorph_of_band_boundary_collars χ E
@@ -2215,7 +2241,7 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
         have hsq : u ^ 2 < u₀ ^ 2 := by nlinarith only [hu.1, hu.2]
         have hp := mul_pos (sub_pos.mpr hsq) (show 0 < s + v₀ ^ 2 / 2 by positivity)
         dsimp only [H]
-        nlinarith only [hp, hlevel])
+        exact sub_pos.mp ((hparabola u).symm ▸ hp))
       hχcut hχtopSource hEs hχN hEBottom hχimage (hregion.symm ▸ hEimage)
       (f := f) (fun p hp => by simp only [f, hχheight p hp, ψ.symm_apply_apply, add_sub_cancel_left])
       (fun p hp => by rw [hED]; exact hDf p (hEsD hp))

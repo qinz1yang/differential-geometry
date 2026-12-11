@@ -1,14 +1,15 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+module
 
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -19,8 +20,6 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 section NablaRicci
 
@@ -33,8 +32,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 def nablaRicci (g : SmoothRiemannianMetric I M)
     (X V W : Π b : M, TangentSpace I b) (x : M) : ℝ :=
   mvfderiv (I := I) (fun b => ricciTensor (I := I) g b (V b) (W b)) x (X x)
-    - ricciTensor (I := I) g x ((LeviCivita (I := I) g).toFun V x (X x)) (W x)
-    - ricciTensor (I := I) g x (V x) ((LeviCivita (I := I) g).toFun W x (X x))
+    - ricciTensor (I := I) g x ((leviCivitaConnection (I := I) g).toFun V x (X x)) (W x)
+    - ricciTensor (I := I) g x (V x) ((leviCivitaConnection (I := I) g).toFun W x (X x))
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -42,8 +41,8 @@ lemma nablaRicci_def (g : SmoothRiemannianMetric I M)
     (X V W : Π b : M, TangentSpace I b) (x : M) :
     nablaRicci (I := I) g X V W x =
       mvfderiv (I := I) (fun b => ricciTensor (I := I) g b (V b) (W b)) x (X x)
-        - ricciTensor (I := I) g x ((LeviCivita (I := I) g).toFun V x (X x)) (W x)
-        - ricciTensor (I := I) g x (V x) ((LeviCivita (I := I) g).toFun W x (X x)) := rfl
+        - ricciTensor (I := I) g x ((leviCivitaConnection (I := I) g).toFun V x (X x)) (W x)
+        - ricciTensor (I := I) g x (V x) ((leviCivitaConnection (I := I) g).toFun W x (X x)) := rfl
 
 end NablaRicci
 
@@ -63,7 +62,7 @@ theorem orthonormal_frame_vector_expansion
       g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
     u = ∑ i : Fin (Module.finrank ℝ E), g.inner x u (B i) • B i := by
   classical
-  refine SmoothRiemannianMetric.eq_of_inner_eq g (fun ζ => ?_)
+  refine LeviCivita.Koszul.eq_of_inner_eq g (fun ζ => ?_)
   rw [g_inner_eq_orthonormal_parseval_sum (I := I) g x u ζ B hB]
   rw [map_sum]
   simp only [FunLike.coe_sum, Finset.sum_apply]
@@ -180,29 +179,29 @@ theorem metric_scalar_at_eq_chart_ricci_sum
       ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
         chartInvGramMatrix (I := I) g x x i j *
           ricciTensor (I := I) g x
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
-            ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) := by
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i)
+            ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) j) := by
   classical
   have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
   have hgram : forall i j : Fin (Module.finrank Real E),
-      g.inner x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j := by
+      g.inner x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) =
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) g x x i j := by
     intro i j
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self, chartBasisVecFiber_self]
-    simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) g x
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self, chartBasisVecFiber_self]
+    simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
     intro i j
     constructor
     · change (∑ k : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) g x x i k *
-            g.inner x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) = _
+            g.inner x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) = _
       simp_rw [hgram]
       rw [← Matrix.mul_apply,
         chartInvGramMatrix_mul_chartGramMatrix (I := I) g x hbase, Matrix.one_apply]
     · change (∑ k : Fin (Module.finrank Real E),
-          g.inner x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) *
+          g.inner x ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k) *
             chartInvGramMatrix (I := I) g x x k j) = _
       simp_rw [hgram]
       rw [← Matrix.mul_apply,
@@ -215,20 +214,20 @@ theorem metric_scalar_at_eq_chart_ricci_sum
         ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) g x x i j *
             metricRicciAt (I := I) g x
-              (vec2 (I := I) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) :=
-      metricTracePair0SAt_eq_sum_basis (I := I) g (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+              (vec2 (I := I) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) :=
+      metricTracePair0SAt_eq_sum_basis (I := I) g (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
         (fun i j => chartInvGramMatrix (I := I) g x x i j) hinv
         (metricRicciAt (I := I) g x)
     _ = ∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
           chartInvGramMatrix (I := I) g x x i j *
             ricciTensor (I := I) g x
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j) := by
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i)
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) j) := by
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+      simp only [DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentEquiv_symm_apply]
       exact congrArg (fun r : ℝ => chartInvGramMatrix (I := I) g x x i j * r)
         (metricRicciAt_apply_eq_ricciTensor (I := I) g x
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j))
+          ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))
 
 omit [SigmaCompactSpace M] in
 theorem chart_ricci_sum_eq_smooth_orthonormal_sum
@@ -236,8 +235,8 @@ theorem chart_ricci_sum_eq_smooth_orthonormal_sum
     (∑ i : Fin (Module.finrank Real E), ∑ j : Fin (Module.finrank Real E),
       chartInvGramMatrix (I := I) g x x i j *
         ricciTensor (I := I) g x
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i)
-          ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)) =
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) i)
+          ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) x) j)) =
       ∑ i : Fin (Module.finrank Real E),
         ricciTensor (I := I) g x
           (smoothOrthoFrame (I := I) g x i x)
@@ -284,65 +283,22 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma mdiffAt_finsetSum {ι : Type*} (t : Finset ι) (f : ι → M → ℝ) {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ) (f i) x) :
-    MDifferentiableAt I 𝓘(ℝ) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      rw [show (∅ : Finset ι).sum f = fun _ : M => (0 : ℝ) by
-        funext y
-        simp]
-      exact mdifferentiableAt_const
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(ℝ) (f i) x := hf i (by simp)
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(ℝ) (f j) x :=
-        fun j hj => hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(ℝ) (t.sum f) x := ih hft
-      simpa [Finset.sum_insert, hit] using hfi.add hsum
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma mvfderiv_finsetSum {ι : Type*} (t : Finset ι) (f : ι → M → ℝ)
-    {x : M} (v : TangentSpace I x)
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ) (f i) x) :
-    mvfderiv (I := I) (t.sum f) x v =
-      t.sum (fun i => mvfderiv (I := I) (f i) x v) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simp
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(ℝ) (f i) x := hf i (by simp)
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(ℝ) (f j) x :=
-        fun j hj => hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(ℝ) (t.sum f) x :=
-        mdiffAt_finsetSum (I := I) t f hft
-      have hstep : mvfderiv (I := I) ((insert i t).sum f) x v =
-          mvfderiv (I := I) (f i) x v + mvfderiv (I := I) (t.sum f) x v := by
-        rw [Finset.sum_insert hit]
-        have hadd := congr($(mvfderiv_add (I := I) (g := f i) (g' := t.sum f)
-          (x := x) hfi hsum) v)
-        simpa [Pi.add_apply] using hadd
-      rw [hstep, ih hft, Finset.sum_insert hit]
-
 omit [SigmaCompactSpace M] in
 theorem orthonormal_frame_correction_sum_eq_zero
     (g : SmoothRiemannianMetric I M)
     {X V W : Π b : M, TangentSpace I b} {x : M} :
     ∑ i : Fin (Module.finrank ℝ E),
-        (g.inner x (riemannOp (LeviCivita (I := I) g) x
-            ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x))
+        (g.inner x (riemannOp (leviCivitaConnection (I := I) g) x
+            ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x))
             (V x) (W x)) (smoothOrthoFrame (I := I) g x i x)
-          + g.inner x (riemannOp (LeviCivita (I := I) g) x
+          + g.inner x (riemannOp (leviCivitaConnection (I := I) g) x
             (smoothOrthoFrame (I := I) g x i x) (V x) (W x))
-            ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x))) = 0 := by
+            ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x))) = 0 := by
   classical
   set B : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun i => smoothOrthoFrame (I := I) g x i x with hB_def
   set u : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun i => (LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x)
+    fun i => (leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x)
     with hu_def
   have hBon : ∀ i j : Fin (Module.finrank ℝ E),
       g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
@@ -350,30 +306,30 @@ theorem orthonormal_frame_correction_sum_eq_zero
   set a : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j => g.inner x (u i) (B j) with ha_def
   set Tm : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j => g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) (V x) (W x)) (B j)
+    fun i j => g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) (V x) (W x)) (B j)
     with hTm_def
   have hskew : ∀ i j, a i j = - a j i := by
     intro i j
     simp only [ha_def, hB_def, hu_def]
-    rw [smoothOrthoFrame_cov_skew (I := I) g x i j (X x),
-      g.symm x (smoothOrthoFrame (I := I) g x i x) _]
+    have hframe := smoothOrthoFrame_cov_skew (I := I) g x i j (X x)
+    rw [hframe, g.symm x (smoothOrthoFrame (I := I) g x i x) _]
   have hriemann_smul : ∀ (c : ℝ) (j i : Fin (Module.finrank ℝ E)),
-      g.inner x (riemannOp (LeviCivita (I := I) g) x (c • B j) (V x) (W x)) (B i) =
-        c * g.inner x (riemannOp (LeviCivita (I := I) g) x (B j) (V x) (W x)) (B i) := by
+      g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (c • B j) (V x) (W x)) (B i) =
+        c * g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B j) (V x) (W x)) (B i) := by
     intro c j i
-    have he1 : riemannOp (LeviCivita (I := I) g) x (c • B j) (V x) (W x) =
+    have he1 : riemannOp (leviCivitaConnection (I := I) g) x (c • B j) (V x) (W x) =
         ricciEndo (I := I) g x (V x) (W x) (c • B j) := (ricciEndo_apply _ _ _ _ _).symm
-    have he2 : riemannOp (LeviCivita (I := I) g) x (B j) (V x) (W x) =
+    have he2 : riemannOp (leviCivitaConnection (I := I) g) x (B j) (V x) (W x) =
         ricciEndo (I := I) g x (V x) (W x) (B j) := (ricciEndo_apply _ _ _ _ _).symm
     rw [he1, he2, LinearMap.map_smul (ricciEndo (I := I) g x (V x) (W x)) c (B j),
       (g.inner x).map_smul c (ricciEndo (I := I) g x (V x) (W x) (B j)),
       smul_apply, smul_eq_mul]
-  have hfirst : ∀ i, g.inner x (riemannOp (LeviCivita (I := I) g) x (u i) (V x) (W x)) (B i) =
+  have hfirst : ∀ i, g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (u i) (V x) (W x)) (B i) =
       ∑ j, a i j * Tm j i := by
     intro i
     have hexp : u i = ∑ j, g.inner x (u i) (B j) • B j :=
       orthonormal_frame_vector_expansion (I := I) g x (u i) B hBon
-    have hri : riemannOp (LeviCivita (I := I) g) x (u i) (V x) (W x) =
+    have hri : riemannOp (leviCivitaConnection (I := I) g) x (u i) (V x) (W x) =
         ricciEndo (I := I) g x (V x) (W x) (u i) := (ricciEndo_apply _ _ _ _ _).symm
     rw [hri, hexp, map_sum, map_sum]
     simp only [FunLike.coe_sum, Finset.sum_apply]
@@ -382,7 +338,7 @@ theorem orthonormal_frame_correction_sum_eq_zero
     rw [LinearMap.map_smul (ricciEndo (I := I) g x (V x) (W x)) (g.inner x (u i) (B j)) (B j),
       (g.inner x).map_smul (g.inner x (u i) (B j)) (ricciEndo (I := I) g x (V x) (W x) (B j)),
       smul_apply, smul_eq_mul, ricciEndo_apply]
-  have hsecond : ∀ i, g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) (V x) (W x)) (u i) =
+  have hsecond : ∀ i, g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) (V x) (W x)) (u i) =
       ∑ j, a i j * Tm i j := by
     intro i
     have hexp : u i = ∑ j, g.inner x (u i) (B j) • B j :=
@@ -393,8 +349,8 @@ theorem orthonormal_frame_correction_sum_eq_zero
     refine Finset.sum_congr rfl ?_
     intro j _
     rw [ha_def, hTm_def]
-  have hsum_eq : ∑ i, (g.inner x (riemannOp (LeviCivita (I := I) g) x (u i) (V x) (W x)) (B i)
-        + g.inner x (riemannOp (LeviCivita (I := I) g) x (B i) (V x) (W x)) (u i)) =
+  have hsum_eq : ∑ i, (g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (u i) (V x) (W x)) (B i)
+        + g.inner x (riemannOp (leviCivitaConnection (I := I) g) x (B i) (V x) (W x)) (u i)) =
       (∑ i, ∑ j, a i j * Tm j i) + (∑ i, ∑ j, a i j * Tm i j) := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl ?_
@@ -423,10 +379,10 @@ theorem nablaRicci_eq_frame_trace_nablaCurvSec
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W)) :
     nablaRicci (I := I) g X V W x =
       ∑ i : Fin (Module.finrank ℝ E),
-        g.inner x (nablaCurvSec (LeviCivita (I := I) g) X
+        g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) X
           (smoothOrthoFrame (I := I) g x i) V W x) (smoothOrthoFrame (I := I) g x i x) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   set B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b :=
     fun i => smoothOrthoFrame (I := I) g x i with hB_def
   have hBsm : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)) :=
@@ -469,10 +425,10 @@ theorem nablaRicci_eq_frame_trace_nablaCurvSec
         (Finset.univ : Finset (Fin (Module.finrank ℝ E))).sum
           (fun i => fun b => g.inner b (S i b) (B i b)) from by
       funext b; rw [Finset.sum_apply]]
-    rw [mvfderiv_finsetSum (I := I) _ _ (X x) (fun i _ => hmd i)]
+    rw [Coordinates.MetricCompatibility.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
     refine Finset.sum_congr rfl ?_
     intro i _
-    have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply
+    have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
       ((hSsm i x).mdifferentiableAt (by simp)) ((hBsm i x).mdifferentiableAt (by simp)) (X x)
     exact hmc
   have hdecomp : ∀ i, cov.toFun (S i) x (X x) =
@@ -569,13 +525,13 @@ theorem ricci_orthonormal_frame_correction_eq_zero
     {X : Π b : M, TangentSpace I b} {x : M} :
     ∑ i : Fin (Module.finrank ℝ E),
         ricciTensor (I := I) g x
-          ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x))
+          ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x))
           (smoothOrthoFrame (I := I) g x i x) = 0 := by
   classical
   set B : Fin (Module.finrank ℝ E) → TangentSpace I x :=
     fun i => smoothOrthoFrame (I := I) g x i x with hB_def
   set u : Fin (Module.finrank ℝ E) → TangentSpace I x :=
-    fun i => (LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x)
+    fun i => (leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x (X x)
     with hu_def
   have hBon : ∀ i j : Fin (Module.finrank ℝ E),
       g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0 :=
@@ -587,8 +543,8 @@ theorem ricci_orthonormal_frame_correction_eq_zero
   have hskew : ∀ i j, a i j = - a j i := by
     intro i j
     simp only [ha_def, hB_def, hu_def]
-    rw [smoothOrthoFrame_cov_skew (I := I) g x i j (X x),
-      g.symm x (smoothOrthoFrame (I := I) g x i x) _]
+    have hframe := smoothOrthoFrame_cov_skew (I := I) g x i j (X x)
+    rw [hframe, g.symm x (smoothOrthoFrame (I := I) g x i x) _]
   have hRsymm : ∀ i j, Rm j i = Rm i j := by
     intro i j
     rw [hRm_def]
@@ -656,31 +612,31 @@ theorem nablaScalar_eq_frame_trace_nablaRicci
       (Finset.univ : Finset (Fin (Module.finrank ℝ E))).sum
         (fun i => fun b => ricciTensor (I := I) g b (B i b) (B i b)) from by
     funext b; rw [Finset.sum_apply]]
-  rw [mvfderiv_finsetSum (I := I) _ _ (X x) (fun i _ => hmd i)]
+  rw [Coordinates.MetricCompatibility.mvfderiv_finset_sum_real (I := I) _ _ (X x) (fun i _ => hmd i)]
   have hper : ∀ i, mvfderiv (I := I)
       (fun b => ricciTensor (I := I) g b (B i b) (B i b)) x (X x) =
       nablaRicci (I := I) g X (B i) (B i) x
         + (ricciTensor (I := I) g x
-            ((LeviCivita (I := I) g).toFun (B i) x (X x)) (B i x)
+            ((leviCivitaConnection (I := I) g).toFun (B i) x (X x)) (B i x)
           + ricciTensor (I := I) g x (B i x)
-            ((LeviCivita (I := I) g).toFun (B i) x (X x))) := by
+            ((leviCivitaConnection (I := I) g).toFun (B i) x (X x))) := by
     intro i
     rw [nablaRicci_def]
     ring
   rw [Finset.sum_congr rfl (fun i _ => hper i)]
   rw [Finset.sum_add_distrib]
   have hcorr0 : (∑ i, (ricciTensor (I := I) g x
-        ((LeviCivita (I := I) g).toFun (B i) x (X x)) (B i x)
+        ((leviCivitaConnection (I := I) g).toFun (B i) x (X x)) (B i x)
       + ricciTensor (I := I) g x (B i x)
-        ((LeviCivita (I := I) g).toFun (B i) x (X x)))) = 0 := by
+        ((leviCivitaConnection (I := I) g).toFun (B i) x (X x)))) = 0 := by
     have hc1 := ricci_orthonormal_frame_correction_eq_zero (I := I) g (X := X) (x := x)
     have hc2 : (∑ i, ricciTensor (I := I) g x (B i x)
-        ((LeviCivita (I := I) g).toFun (B i) x (X x))) = 0 := by
+        ((leviCivitaConnection (I := I) g).toFun (B i) x (X x))) = 0 := by
       rw [← hc1]
       refine Finset.sum_congr rfl ?_
       intro i _
       exact ricciTensor_symm (I := I) g x (B i x)
-        ((LeviCivita (I := I) g).toFun (B i) x (X x))
+        ((leviCivitaConnection (I := I) g).toFun (B i) x (X x))
     rw [Finset.sum_add_distrib, hc1, hc2, add_zero]
   rw [hcorr0, add_zero]
 
@@ -696,16 +652,19 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem nablaCurvSec_swap23
+omit [T2Space M] [BoundarylessManifold I M] in
+theorem nablaCurvSec_antisymm23
     (g : SmoothRiemannianMetric I M)
     {X Y Z W : Π b : M, TangentSpace I b} {x : M}
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W)) :
-    nablaCurvSec (LeviCivita (I := I) g) X Y Z W x =
-      - nablaCurvSec (LeviCivita (I := I) g) X Z Y W x := by
+    nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x =
+      - nablaCurvSec (leviCivitaConnection (I := I) g) X Z Y W x := by
+  let : CovariantDerivative.ContMDiffCovariantDerivative
+      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   rw [nablaCurvSec_def, nablaCurvSec_def]
   have hsec_eq : (fun b => riemannSec cov Z Y W b) =
       -(fun b => riemannSec cov Y Z W b) := by
@@ -724,7 +683,7 @@ theorem nablaCurvSec_swap23
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem nablaCurvSec_metric_skew45
+theorem nablaCurvSec_metric_antisymm45
     (g : SmoothRiemannianMetric I M)
     {X Y Z W U : Π b : M, TangentSpace I b} {x : M}
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
@@ -732,10 +691,10 @@ theorem nablaCurvSec_metric_skew45
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     (hU : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% U)) :
-    g.inner x (nablaCurvSec (LeviCivita (I := I) g) X Y Z W x) (U x) +
-      g.inner x (nablaCurvSec (LeviCivita (I := I) g) X Y Z U x) (W x) = 0 := by
+    g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x) (U x) +
+      g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z U x) (W x) = 0 := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   have hRW_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (fun b => riemannSec cov Y Z W b)) :=
     riemannSec_contMDiff cov hY hZ hW
   have hRU_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (fun b => riemannSec cov Y Z U b)) :=
@@ -786,8 +745,8 @@ theorem nablaCurvSec_metric_skew45
       (mfderiv I 𝓘(ℝ) (fun b => g.inner b (riemannSec cov Y Z W b) (U b)) x) (X x) from rfl,
     show mvfderiv (I := I) (fun b => g.inner b (riemannSec cov Y Z U b) (W b)) x (X x) =
       (mfderiv I 𝓘(ℝ) (fun b => g.inner b (riemannSec cov Y Z U b) (W b)) x) (X x) from rfl,
-    (LeviCivita_isMetricCompatible (I := I) g).apply hRWat hUat (X x),
-    (LeviCivita_isMetricCompatible (I := I) g).apply hRUat hWat (X x)] at hmf0
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hRWat hUat (X x),
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hRUat hWat (X x)] at hmf0
   have hexpand : ∀ {T : Π b : M, TangentSpace I b}
       (hT : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% T)),
       cov.toFun (fun b => riemannSec cov Y Z T b) x (X x) =
@@ -826,8 +785,8 @@ theorem nablaCurvSec_metric_skew45
   have p3 := hsk Y Z (covApply cov X W) U hY hZ hcXW hU
   have p4 := hsk Y Z W (covApply cov X U) hY hZ hW hcXU
   simp only [map_add, add_apply] at hmf0
-  rw [show ((LeviCivita (I := I) g).toFun U x) (X x) = covApply cov X U x from rfl,
-      show ((LeviCivita (I := I) g).toFun W x) (X x) = covApply cov X W x from rfl] at hmf0
+  rw [show ((leviCivitaConnection (I := I) g).toFun U x) (X x) = covApply cov X U x from rfl,
+      show ((leviCivitaConnection (I := I) g).toFun W x) (X x) = covApply cov X W x from rfl] at hmf0
   linarith [hmf0, p1, p2, p3, p4]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -840,10 +799,10 @@ theorem nablaCurvSec_inner_pair_symm
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     (hU : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% U)) :
-    g.inner x (nablaCurvSec (LeviCivita (I := I) g) X Y Z W x) (U x) =
-      g.inner x (nablaCurvSec (LeviCivita (I := I) g) X W U Y x) (Z x) := by
+    g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x) (U x) =
+      g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) X W U Y x) (Z x) := by
   classical
-  set cov := LeviCivita (I := I) g with hcov_def
+  set cov := leviCivitaConnection (I := I) g with hcov_def
   have hRYZW_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (fun b => riemannSec cov Y Z W b)) :=
     riemannSec_contMDiff cov hY hZ hW
   have hRWUY_sm : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (fun b => riemannSec cov W U Y b)) :=
@@ -910,8 +869,8 @@ theorem nablaCurvSec_inner_pair_symm
       (mfderiv I 𝓘(ℝ) (fun b => g.inner b (riemannSec cov Y Z W b) (U b)) x) (X x) from rfl,
     show mvfderiv (I := I) (fun b => g.inner b (riemannSec cov W U Y b) (Z b)) x (X x) =
       (mfderiv I 𝓘(ℝ) (fun b => g.inner b (riemannSec cov W U Y b) (Z b)) x) (X x) from rfl,
-    (LeviCivita_isMetricCompatible (I := I) g).apply hRYZWat hUat (X x),
-    (LeviCivita_isMetricCompatible (I := I) g).apply hRWUYat hZat (X x)] at hmf0
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hRYZWat hUat (X x),
+    (leviCivitaConnection_isMetricCompatible (I := I) g).apply hRWUYat hZat (X x)] at hmf0
   have hexpand : ∀ {A B C : Π b : M, TangentSpace I b}
       (_hA : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% A))
       (_hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B))
@@ -962,8 +921,8 @@ theorem nablaCurvSec_inner_pair_symm
   have r5 : riemannSec cov W U Y x = riemannOp cov x (W x) (U x) (Y x) :=
     (riemannOp_apply_smooth cov (x := x) hW hU hY).symm
   simp only [map_add, add_apply] at hmf0
-  rw [show ((LeviCivita (I := I) g).toFun U x) (X x) = covApply cov X U x from rfl,
-      show ((LeviCivita (I := I) g).toFun Z x) (X x) = covApply cov X Z x from rfl] at hmf0
+  rw [show ((leviCivitaConnection (I := I) g).toFun U x) (X x) = covApply cov X U x from rfl,
+      show ((leviCivitaConnection (I := I) g).toFun Z x) (X x) = covApply cov X Z x from rfl] at hmf0
   rw [q1, q2, q3, q4, r1, r2, r3, r5] at hmf0
   linarith [hmf0]
 
@@ -976,13 +935,13 @@ theorem nablaCurvSec_bianchi_paired
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W)) :
-    g.inner x (nablaCurvSec (LeviCivita (I := I) g) X Y Z W x) (U x)
-      + g.inner x (nablaCurvSec (LeviCivita (I := I) g) Y Z X W x) (U x)
-      + g.inner x (nablaCurvSec (LeviCivita (I := I) g) Z X Y W x) (U x) = 0 := by
+    g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x) (U x)
+      + g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) Y Z X W x) (U x)
+      + g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) Z X Y W x) (U x) = 0 := by
   have hb := second_bianchi_levi_civita_metric (I := I) g hX hY hZ hW (x := x)
-  have hsum : g.inner x (nablaCurvSec (LeviCivita (I := I) g) X Y Z W x
-        + nablaCurvSec (LeviCivita (I := I) g) Y Z X W x
-        + nablaCurvSec (LeviCivita (I := I) g) Z X Y W x) (U x) = 0 := by
+  have hsum : g.inner x (nablaCurvSec (leviCivitaConnection (I := I) g) X Y Z W x
+        + nablaCurvSec (leviCivitaConnection (I := I) g) Y Z X W x
+        + nablaCurvSec (leviCivitaConnection (I := I) g) Z X Y W x) (U x) = 0 := by
     rw [hb]; simp
   rw [map_add, map_add, add_apply, add_apply] at hsum
   exact hsum
@@ -991,7 +950,7 @@ end NablaCurvSymmetries
 
 section Metric
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates
 open scoped BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1003,7 +962,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 theorem contracted_bianchi_metric
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
     metricTraceFirstTwo0STensor (I := I) g
-        (totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
+        (TensorNabla.Iterated.totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
           (metricRicci (I := I) g) x) (fun _ ↦ v) =
       (1 / 2 : ℝ) * g.inner x
         (gradientFun (I := I) g (metricScalarAt (I := I) g) x) v := by
@@ -1011,17 +970,17 @@ theorem contracted_bianchi_metric
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
   let delta := identityInvMetric
     (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))
-  have hinv : MetricInverseInBasis (I := I) g x basis delta :=
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta :=
     metricInverseInBasis_of_orthonormal (I := I) g basis hON
   obtain ⟨nRm, hsecond, hsymm, hric, hscalar⟩ :=
-    exists_levi_civita_bianchi_trace_identities (I := I) g basis delta hinv
+    Curvature.Metric.exists_levi_civita_bianchi_trace_identities (I := I) g basis delta hinv
   have hinvSymm : ∀ i j, delta i j = delta j i :=
-    MetricInverseInBasis.symmetric (I := I) g x basis delta hinv
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis.symmetric (I := I) g x basis delta hinv
   have hc := contracted_bianchi_of_second (I := I) basis delta nRm _ _
     (contractOfSecond (I := I) basis delta nRm _ _ hsymm hric hscalar hinvSymm)
     hsecond v
   change (∑ i, ∑ j, delta i j *
-    totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
+    TensorNabla.Iterated.totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
       (metricRicci (I := I) g) x (vec3 (basis i) (basis j) v)) =
     (1 / 2 : ℝ) * differential1FormFun (I := I)
       (fun y ↦ metricTracePair0SAt (I := I) g (metricRicci (I := I) g y))
@@ -1052,7 +1011,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-open DifferentialGeometry.Tensor0SBundle in
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates in
 omit [SigmaCompactSpace M] in
 theorem contracted_second_bianchi
     (g : SmoothRiemannianMetric I M)
@@ -1081,7 +1040,7 @@ theorem contracted_second_bianchi
   simp only [identityInvMetric, diagonalInvMetric, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h
   have heval (j : Fin (Module.finrank ℝ E)) :
-      totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
+      TensorNabla.Iterated.totalNabla0SFun (I := I) 2 (metricCov (I := I) g)
           (metricRicci (I := I) g) x (vec3 (basis j) (basis j) (V x)) =
         nablaRicci (I := I) g (smoothOrthoFrame (I := I) g x j)
           (smoothOrthoFrame (I := I) g x j) V x := by
@@ -1093,7 +1052,7 @@ theorem contracted_second_bianchi
       simp only [A, B, basis, smoothOrthoFrameBasis_apply, ContMDiffSection.coeFn_mk]
       funext k
       fin_cases k <;> rfl
-    rw [← hs, totalNabla0SFun_apply_section (I := I) 2 _ B,
+    rw [← hs, TensorNabla.Iterated.totalNabla0SFun_apply_section (I := I) 2 _ B,
       nabla0S_two_apply (I := I) _ B B A]
     unfold nablaRicci
     have hfun : (fun p : M ↦ metricRicci (I := I) g p (vec2 (B p) (A p))) =
@@ -1102,7 +1061,7 @@ theorem contracted_second_bianchi
       rw [metricRicci_apply, metricRicciAt_apply_eq_ricciTensor]
     rw [hfun]
     simp only [metricRicci_apply, metricRicciAt_apply_eq_ricciTensor,
-      A, B, ContMDiffSection.coeFn_mk, metricCov, LeviCivita]
+      A, B, ContMDiffSection.coeFn_mk, metricCov, leviCivitaConnection]
   simp_rw [heval] at h
   rw [inner_gradientFun] at h
   have hscalar : metricScalarAt (I := I) g = scalarCurv (I := I) g :=

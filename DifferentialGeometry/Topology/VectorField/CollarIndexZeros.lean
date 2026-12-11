@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.CollarExtension
-import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZero
+module
+
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+public import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZero
+
+public section
 
 set_option autoImplicit false
 open Bundle Filter Set
@@ -36,7 +40,7 @@ theorem HasContinuousIsolatedZero.collarExtension
     have hR : ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ).tangent 0
         (fun q : M × ℝ => (⟨q.2, (1 - collarTransition q.2) * b q.1 + collarTransition q.2⟩ :
           TangentBundle 𝓘(ℝ, ℝ) ℝ)) p := by
-      apply Bundle.contMDiffAt_totalSpace.mpr
+      apply Bundle.contMDiffAt_totalSpace_iff.mpr
       refine ⟨contMDiffAt_snd, ?_⟩
       convert hN using 1
       simp
@@ -53,7 +57,6 @@ theorem HasContinuousIsolatedZero.collarExtension
     have hy : y = x := hp (congrArg Prod.fst hpz)
     subst y
     exact Prod.ext rfl ((huniq s hpz).trans htu.symm)
-
 
 theorem HasContinuousIsolatedZero.collarExtension_of_contMDiffAt
     {T : ∀ x : M, TangentSpace I x} {b : M → ℝ} {x : M} {t : ℝ}

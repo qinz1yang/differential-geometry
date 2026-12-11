@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
-import DifferentialGeometry.Geometry.Neck.CollarRegularData
-import DifferentialGeometry.Topology.Ehresmann.SphereTube
+module
+
+public import DifferentialGeometry.Geometry.Neck.CollarRegularData
+public import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
+
+public section
 
 noncomputable section
 open Set Filter Topology
 open scoped Manifold ContDiff BigOperators
 open DifferentialGeometry
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 open DifferentialGeometry.Geometry.Affine DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Ehresmann
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldLinks
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldFaceLinks
-import DifferentialGeometry.Topology.SimplicialComplex.BoundaryCounting
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.BoundaryCounting
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldFaceLinks
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricManifoldLinks
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,6 @@ namespace DifferentialGeometry.Topology.SimplicialComplex
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K L : Geometry.SimplicialComplex ℝ E} (hLK : L ≤ K)
 include hLK
-
 
 theorem singleton_mem_subcomplex_iff_mem_space {p : E} (hp : {p} ∈ K.faces) :
     {p} ∈ L.faces ↔ p ∈ L.space := by
@@ -44,14 +47,12 @@ theorem geometricSubcomplex_mem_boundary_iff (x : K.space) :
     have he' := e.injective he
     exact he' ▸ hy
 
-
 theorem singleton_mem_subcomplex_iff_boundary {p : E} (hp : {p} ∈ K.faces) :
     {p} ∈ L.faces ↔ (𝓡∂ n).IsBoundaryPoint
       (e ⟨p, Geometry.SimplicialComplex.vertices_subset_space hp⟩) :=
   (singleton_mem_subcomplex_iff_mem_space hLK hp).trans
     (geometricSubcomplex_mem_boundary_iff e hboundary
       ⟨p, Geometry.SimplicialComplex.vertices_subset_space hp⟩)
-
 
 theorem face_mem_subcomplex_iff_boundary {s : Finset E} (hs : s ∈ K.faces) :
     s ∈ L.faces ↔ (𝓡∂ n).IsBoundaryPoint (e (geometricFaceBarycenter K s hs)) :=

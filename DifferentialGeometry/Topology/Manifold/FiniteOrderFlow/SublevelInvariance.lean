@@ -1,23 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.FibreTransport
+module
 
-/-!
-# Invariance of a regular sublevel of a regular level under a time-lifting flow
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.FibreTransport
 
-Let `Ψ : ℝ × M → G` and `B : ℝ × M → ℝ` be a time-dependent defining pair of the family of
-"manifolds with boundary" `W_t = {Ψ (t, ·) = 0, B (t, ·) ≥ 0}` with side boundaries
-`∂W_t = {Ψ (t, ·) = 0, B (t, ·) = 0}`. If a time-dependent field `V` satisfies
-`dΨ (1, V) = 0` on an open neighbourhood `O` of the trace `W = {Ψ = 0, B ≥ 0}` and
-`dB (1, V) = 0` on an open neighbourhood `O'` of the boundary trace `∂W = {Ψ = 0, B = 0}`, then
-along every solution `γ` of `γ' = V t γ` both traces are invariant, forwards and backwards in time
-(kernel B of `build-logs/resume/sheet-W5-FLOW.md`, statement S3).
-
-This is the "tangency preserves both strata" step of blueprint LFR03 (A:24996–25004) and LC82
-(A:25133–25156) for `X = {φ = 0, β ≥ 0}` given by a global defining pair: every local solution of
-the time-lifting equations solves the same affine equations, so a partition-of-unity combination
-solves them on a neighbourhood of the trace and neither ODE uniqueness nor Grönwall is needed. The
-proof is a clopen argument in `ℝ`: `Ψ ∘ γ` and `B ∘ γ` are locally constant wherever the graph of
-`γ` lies in `O` resp. `O'`, and `B > 0` is an open condition.
--/
+public section
 
 set_option autoImplicit false
 
@@ -26,17 +11,13 @@ noncomputable section
 open Set Function Filter
 open scoped Manifold Topology
 
-namespace DifferentialGeometry.Analysis.ODE
+namespace DifferentialGeometry.Topology.Manifold.FiniteOrderFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
 
-/-- **Local constancy along the graph.** If `dF (1, V) = 0` on an open set `O` where `F` is
-differentiable, then along a solution `γ` of `γ' = V t γ` the function `σ ↦ F (σ, γ σ)` is locally
-constant on the open set of times whose graph point lies in `O`: for every `T`, the set of such
-times with `F (σ, γ σ) ∈ T` is open. -/
 theorem isOpen_graph_preimage_inter_of_transport (V : ℝ → (x : M) → TangentSpace I x)
     {γ : ℝ → M}
     (hγ : ∀ t, HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight (V t (γ t))))
@@ -68,12 +49,6 @@ theorem isOpen_graph_preimage_inter_of_transport (V : ℝ → (x : M) → Tangen
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Kernel B (statement S3 of W5-FLOW): invariance of a regular sublevel and of its side
-boundary.** Let `γ` solve `γ' = V t γ`. Let `Ψ : ℝ × M → G` and `B : ℝ × M → ℝ` be continuous,
-with `Ψ` differentiable and `dΨ (1, V) = 0` on an open set `O ⊇ {Ψ = 0, B ≥ 0}`, and `B`
-differentiable and `dB (1, V) = 0` on an open set `O' ⊇ {Ψ = 0, B = 0}`. If the graph point at
-time `s` lies in `{Ψ = 0, B ≥ 0}` (resp. `{Ψ = 0, B = 0}`), then so does the graph point at every
-time `t`. -/
 theorem mem_trace_of_transport (V : ℝ → (x : M) → TangentSpace I x) {γ : ℝ → M}
     (hγ : ∀ t, HasMFDerivAt 𝓘(ℝ, ℝ) I γ t ((1 : ℝ →L[ℝ] ℝ).smulRight (V t (γ t))))
     {Ψ : ℝ × M → G} (hΨc : Continuous Ψ) {B : ℝ × M → ℝ} (hBc : Continuous B)
@@ -94,7 +69,6 @@ theorem mem_trace_of_transport (V : ℝ → (x : M) → TangentSpace I x) {γ : 
   have hU1 := isOpen_graph_preimage_inter_of_transport V hγ hO hΨd hΨt {0}
   have hU3 := isOpen_graph_preimage_inter_of_transport V hγ hO' hBd hBt {0}
   have hU2 : IsOpen ((fun σ : ℝ => B (σ, γ σ)) ⁻¹' Ioi 0) := isOpen_Ioi.preimage hh
-  -- the clopen argument, for a nonempty set that is open and closed in `ℝ`
   have key : ∀ S : Set ℝ, IsOpen S → IsClosed S → s ∈ S → t ∈ S := by
     intro S hSo hSc hs
     have hSuniv : S = univ :=
@@ -137,9 +111,6 @@ section Flow
 
 variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M] [CompleteSpace E]
 
-/-- **The flow of a time-lifting field carries the sublevel `W_s = {Ψ (s, ·) = 0, B (s, ·) ≥ 0}`
-onto `W_t`**, for a compactly supported jointly `C^n` field (`1 ≤ n`) with `dΨ (1, V) = 0` near
-`{Ψ = 0, B ≥ 0}` and `dB (1, V) = 0` near `{Ψ = 0, B = 0}`. -/
 theorem image_finiteOrderFlow_sublevel {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (V : ℝ → (x : M) → TangentSpace I x)
     (hV : ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent n
@@ -153,39 +124,39 @@ theorem image_finiteOrderFlow_sublevel {n : WithTop ℕ∞} (hn : 1 ≤ n)
     (hΨt : ∀ q ∈ O, mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, G) Ψ q ((1 : ℝ), V q.1 q.2) = 0)
     (hBt : ∀ q ∈ O', mfderiv (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) B q ((1 : ℝ), V q.1 q.2) = 0)
     (s t : ℝ) :
-    finiteOrderFlow V s t '' {x | Ψ (s, x) = 0 ∧ 0 ≤ B (s, x)} =
+    Analysis.ODE.finiteOrderFlow V s t '' {x | Ψ (s, x) = 0 ∧ 0 ≤ B (s, x)} =
         {x | Ψ (t, x) = 0 ∧ 0 ≤ B (t, x)} ∧
-      finiteOrderFlow V s t '' {x | Ψ (s, x) = 0 ∧ B (s, x) = 0} =
+      Analysis.ODE.finiteOrderFlow V s t '' {x | Ψ (s, x) = 0 ∧ B (s, x) = 0} =
         {x | Ψ (t, x) = 0 ∧ B (t, x) = 0} := by
-  have hW := (contMDiff_autonomizedFlowVF_section V hV).of_le hn
+  have hW := (Analysis.ODE.contMDiff_autonomizedFlowVF_section V hV).of_le hn
   have hmem : ∀ (a b : ℝ) (x : M),
       ((Ψ (a, x) = 0 ∧ 0 ≤ B (a, x)) →
-        (Ψ (b, finiteOrderFlow V a b x) = 0 ∧ 0 ≤ B (b, finiteOrderFlow V a b x))) ∧
+        (Ψ (b, Analysis.ODE.finiteOrderFlow V a b x) = 0 ∧ 0 ≤ B (b, Analysis.ODE.finiteOrderFlow V a b x))) ∧
       ((Ψ (a, x) = 0 ∧ B (a, x) = 0) →
-        (Ψ (b, finiteOrderFlow V a b x) = 0 ∧ B (b, finiteOrderFlow V a b x) = 0)) := by
+        (Ψ (b, Analysis.ODE.finiteOrderFlow V a b x) = 0 ∧ B (b, Analysis.ODE.finiteOrderFlow V a b x) = 0)) := by
     intro a b x
-    have hself := finiteOrderFlow_self V hW hK hsupp a x
-    have h := mem_trace_of_transport V (γ := fun τ => finiteOrderFlow V a τ x)
-      (hasMFDerivAt_finiteOrderFlow V hW hK hsupp a · x) hΨc hBc hO hO' hWO hbO' hΨd hBd
+    have hself := Analysis.ODE.finiteOrderFlow_self V hW hK hsupp a x
+    have h := mem_trace_of_transport V (γ := fun τ => Analysis.ODE.finiteOrderFlow V a τ x)
+      (Analysis.ODE.hasMFDerivAt_finiteOrderFlow V hW hK hsupp a · x) hΨc hBc hO hO' hWO hbO' hΨd hBd
       hΨt hBt (s := a) b
     simp only [hself] at h
     exact h
-  have hback : ∀ y : M, finiteOrderFlow V s t (finiteOrderFlow V t s y) = y := fun y => by
-    rw [finiteOrderFlow_trans V hW hK hsupp, finiteOrderFlow_self V hW hK hsupp]
+  have hback : ∀ y : M, Analysis.ODE.finiteOrderFlow V s t (Analysis.ODE.finiteOrderFlow V t s y) = y := fun y => by
+    rw [Analysis.ODE.finiteOrderFlow_trans V hW hK hsupp, Analysis.ODE.finiteOrderFlow_self V hW hK hsupp]
   refine ⟨?_, ?_⟩
   · ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact (hmem s t x).1 hx
     · intro hy
-      exact ⟨finiteOrderFlow V t s y, (hmem t s y).1 hy, hback y⟩
+      exact ⟨Analysis.ODE.finiteOrderFlow V t s y, (hmem t s y).1 hy, hback y⟩
   · ext y
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact (hmem s t x).2 hx
     · intro hy
-      exact ⟨finiteOrderFlow V t s y, (hmem t s y).2 hy, hback y⟩
+      exact ⟨Analysis.ODE.finiteOrderFlow V t s y, (hmem t s y).2 hy, hback y⟩
 
 end Flow
 
-end DifferentialGeometry.Analysis.ODE
+end DifferentialGeometry.Topology.Manifold.FiniteOrderFlow

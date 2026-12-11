@@ -1,10 +1,31 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
+
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -48,13 +69,12 @@ theorem qfixed_limit
           (P v) (P (u n)) v
       _ = d (P v) (P (u n)) + d (u n) v := by
         rw [hu n]
-      _ ≤ L * d v (u n) + d (u n) v := by
-        simpa only [d, add_comm] using
-          add_le_add_right (hLip v (u n)) (d (u n) v)
+      _ ≤ L * d v (u n) + d (u n) v :=
+        add_le_add_left (hLip v (u n)) (d (u n) v)
       _ = (L + 1) * d (u n) v := by
         rw [show d v (u n) = d (u n) v from
           qdist_symm (I := I) (M := M) r s k hp v (u n)]
-        ring
+        rw [add_mul, one_mul]
   have hscaled :
       Tendsto (fun n => (L + 1) * d (u n) v) atTop (𝓝 0) := by
     have hconst :

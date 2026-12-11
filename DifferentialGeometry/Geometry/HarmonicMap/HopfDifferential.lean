@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import Mathlib.Analysis.Complex.Conformal
+module
+
+public import Mathlib.Analysis.Complex.Conformal
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricDerivative
+
+@[expose] public section
 
 noncomputable section
 

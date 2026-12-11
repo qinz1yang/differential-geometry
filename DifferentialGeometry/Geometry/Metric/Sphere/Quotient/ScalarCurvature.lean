@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+
+public section
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -17,7 +20,7 @@ theorem gQuot_scalar (D : RoundSphereQuotient E n) (x : D.Q) :
     metricScalarAt (I := 𝓡 n) D.gQuot x = (n : ℝ) * ((n : ℝ) - 1) := by
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
     ⟨by simpa only [finrank_euclideanSpace_fin] using (NeZero.ne n)⟩
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis D.gQuot x
+  obtain ⟨b, hb⟩ := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis D.gQuot x
   rw [metricScalarAt_eq_orthonormal_trace D.gQuot x b hb]
   have hRic := ricci_of_sec D.gQuot 1
     (fun y v w => by simpa only [one_mul] using D.gQuot_sectional_one y v w)

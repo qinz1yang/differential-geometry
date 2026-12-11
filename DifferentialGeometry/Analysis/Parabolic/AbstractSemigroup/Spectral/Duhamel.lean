@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupContinuity
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupContinuity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+
+@[expose] public section
 
 noncomputable section
 
@@ -76,17 +80,15 @@ theorem abstractSpectralDuhamel_repr_apply
     abstractSpectralSemigroup_repr_apply b hlam htτ]
   rfl
 
-private lemma abstractSpectralDuhamel_exp_factor
+lemma abstractSpectralDuhamel_exp_factor
     (lam t s : ℝ) :
     Real.exp (-lam * (t - s)) = Real.exp (-lam * t) * Real.exp (lam * s) := by
   rw [← Real.exp_add]
   congr 1
   ring
 
-private lemma abstractSpectralDuhamel_integral_factor
-    (lam : ℝ) {t : ℝ} (h : ℝ → ℝ)
-    (_h_int : IntervalIntegrable (fun s => Real.exp (lam * s) * h s)
-      MeasureTheory.volume 0 t) :
+lemma abstractSpectralDuhamel_integral_factor
+    (lam : ℝ) {t : ℝ} (h : ℝ → ℝ) :
     ∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * h s =
       Real.exp (-lam * t) * ∫ s in (0 : ℝ)..t, Real.exp (lam * s) * h s := by
   have h_eq : (fun s : ℝ => Real.exp (-lam * (t - s)) * h s) =
@@ -127,7 +129,7 @@ theorem abstractSpectralDuhamel_hasDerivAt_repr_apply
       ((Real.continuous_exp.comp
         (continuous_const.mul continuous_id)).mul hf).intervalIntegrable 0 s
     have h_factor := abstractSpectralDuhamel_integral_factor
-      (t := s) eigenvalue f h_int
+      (t := s) eigenvalue f
     change Real.exp (-eigenvalue * s) * c₀ +
       ∫ r in (0 : ℝ)..s, Real.exp (-eigenvalue * (s - r)) * f r =
         c₁ s + c₂ s
@@ -153,7 +155,7 @@ theorem abstractSpectralDuhamel_hasDerivAt_repr_apply
     have hlin : HasDerivAt (fun s : ℝ => -eigenvalue * s) (-eigenvalue) t := by
       simpa using (hasDerivAt_id (𝕜 := ℝ) t).const_mul (-eigenvalue)
     convert hlin.exp using 1
-    all_goals ring
+    ring
   have hc₂raw := hexp.mul hG
   have hc₂ : HasDerivAt c₂ (-eigenvalue * c₂ t + f t) t := by
     have hcancel : Real.exp (-eigenvalue * t) *

@@ -1,6 +1,18 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
 
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.Compactness.Paracompact
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,17 +30,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 omit [T2Space M] [CompactSpace M] in
-private lemma isClosed_compl_chartAt_source (α : M) :
+lemma isClosed_compl_chartAt_source (α : M) :
     IsClosed ((chartAt H α).sourceᶜ) :=
   (chartAt H α).open_source.isClosed_compl
-
-omit [I.Boundaryless] in
-private lemma isClosed_tsupport_chartAtlasPOU (α : M) :
-    IsClosed (tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-  isClosed_tsupport _
 
 omit [I.Boundaryless] in
 private lemma tsupport_chartAtlasPOU_subset (α : M) :
@@ -37,18 +44,18 @@ private lemma tsupport_chartAtlasPOU_subset (α : M) :
   (chartAtlasPOU_isSubordinate I M) α
 
 omit [I.Boundaryless] in
-private lemma disjoint_complSource_tsupport_chartAtlasPOU (α : M) :
+lemma disjoint_complSource_tsupport_chartAtlasPOU (α : M) :
     Disjoint ((chartAt H α).sourceᶜ)
       (tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
   Set.disjoint_compl_left_iff_subset.mpr
     (tsupport_chartAtlasPOU_subset (I := I) α)
 
-private def chartStrictCutoffBundled (α : M) : C^∞⟮I, M; ℝ⟯ :=
+def chartStrictCutoffBundled (α : M) : C^∞⟮I, M; ℝ⟯ :=
   ((Classical.choose
     (exists_contMDiffMap_zero_one_nhds_of_isClosed (I := I) (M := M)
       (n := (⊤ : ℕ∞))
       (isClosed_compl_chartAt_source (M := M) α)
-      (isClosed_tsupport_chartAtlasPOU (I := I) α)
+      (isClosed_tsupport _)
       (disjoint_complSource_tsupport_chartAtlasPOU (I := I) α))) :
         C^∞⟮I, M; ℝ⟯)
 
@@ -64,7 +71,7 @@ private lemma chartStrictCutoffBundled_spec (α : M) :
     (exists_contMDiffMap_zero_one_nhds_of_isClosed (I := I) (M := M)
       (n := (⊤ : ℕ∞))
       (isClosed_compl_chartAt_source (M := M) α)
-      (isClosed_tsupport_chartAtlasPOU (I := I) α)
+      (isClosed_tsupport _)
       (disjoint_complSource_tsupport_chartAtlasPOU (I := I) α))
 
 def chartStrictCutoff (α : M) : M → ℝ :=

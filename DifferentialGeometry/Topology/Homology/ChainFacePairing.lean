@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+
+public section
 
 noncomputable section
 
@@ -23,8 +27,6 @@ private theorem exists_equiv_of_sum_eq {R A I J V : Type*} [Fintype I] [Fintype 
   exact ⟨Equiv.ofFiberEquiv e, fun i => (Equiv.ofFiberEquiv_map e i).symm⟩
 
 end Module.Basis
-
-
 
 namespace DifferentialGeometry.Topology
 
@@ -75,7 +77,6 @@ theorem exists_integralSingularChain_eq_sum_sub_sum (n : ℕ)
         z = (∑ i, integralSimplexChain n (σ i)) - ∑ j, integralSimplexChain n (τ j) := by
   obtain ⟨a, b, σ, τ, h⟩ := exists_fin_sum_sub_sum_basis (integralSingularChainBasis n X) z
   exact ⟨a, b, σ, τ, by simpa only [integralSingularChainBasis_apply] using h⟩
-
 
 variable {A : Type v} {B : Type w} [Fintype A] [Fintype B]
 
@@ -146,7 +147,6 @@ theorem exists_signed_face_pairing_of_cycle
     | inr b' =>
       by_cases h0 : b.2 = 0 <;> by_cases h1 : b'.2 = 0 <;>
         simpa [pos, neg, even, odd, hEi, h0, h1] using he (Sum.inr b)
-
 
 omit [Fintype A] [Fintype B] in
 theorem exists_signed_simplex_representation_of_three_cycle

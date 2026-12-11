@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
-import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
-import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
+public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedWeightedSpectral
+
+public section
 
 set_option autoImplicit false
 noncomputable section

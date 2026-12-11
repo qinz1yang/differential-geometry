@@ -3,26 +3,62 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Manifold.CornerRounding.Domain
-import DifferentialGeometry.Topology.Manifold.CornerRounding.Chart
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
 
-/-!
-# Consumers of corner rounding
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.CornerRounding.Chart
+public import DifferentialGeometry.Topology.Manifold.CornerRounding.Domain
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
 
-* `roundedSolidCylinder`: the solid cylinder `D² × [0,1] = {1 - ‖z‖² ≥ 0, t (1 - t) ≥ 0}` has two
-  corner circles; for `0 < ε ≤ 1/12` its regularized-minimum rounding is a compact smooth
-  3-manifold with boundary inside the cylinder, equal to it off the rim band, invariant under
-  rotations of the disk factor, with the complementary side also a smooth manifold with the same
-  boundary.
-* `roundedCircleCorner`: in `Circle × ℝ²` (the product chart of a circle bundle near a corner
-  circle) the PC corner homeomorphism maps `Circle × quadrant` onto the rounded piece and the
-  complementary side onto the rounded complementary side, preserving every circle coordinate.
-* `roundedMin_opposite_faces`: positive independence cannot be dropped — for opposite normals the
-  cornered set is nonempty and its rounding is empty.
--/
+public section
 
 set_option autoImplicit false
 
@@ -64,28 +100,24 @@ private theorem cylinder_mfderiv_ne_zero (a b : ℝ) (p : EuclideanSpace ℝ (Fi
   · have e2' : b * (1 - 2 * p.2) = 0 := by linear_combination e2
     rcases mul_eq_zero.mp e2' with e2'' | e2''
     · exact hb e2''
-    · exact ht (by linarith)
-
-private theorem side_nonneg_iff {z : EuclideanSpace ℝ (Fin 2)} :
-    0 ≤ 1 - ‖z‖ ^ 2 ↔ ‖z‖ ≤ 1 := by
-  constructor
-  · intro h
-    nlinarith [norm_nonneg z]
-  · intro h
-    nlinarith [norm_nonneg z]
+    · exact ht (by linarith only [e2''])
 
 private theorem ends_nonneg_iff {t : ℝ} : 0 ≤ t * (1 - t) ↔ t ∈ Icc (0 : ℝ) 1 := by
   constructor
   · intro h
     constructor
     · by_contra ht
-      nlinarith
+      have ht' : t < 0 := not_le.mp ht
+      have h1t : 0 < 1 - t := by linarith only [ht']
+      exact absurd h (not_le.mpr (mul_neg_of_neg_of_pos ht' h1t))
     · by_contra ht
-      nlinarith
+      have ht' : 1 < t := not_le.mp ht
+      have ht0 : 0 < t := by linarith only [ht']
+      have h1t : 1 - t < 0 := by linarith only [ht']
+      exact absurd h (not_le.mpr (mul_neg_of_pos_of_neg ht0 h1t))
   · rintro ⟨h0, h1⟩
-    exact mul_nonneg h0 (by linarith)
+    exact mul_nonneg h0 (by linarith only [h1])
 
-/-- **Consumer: the rounded solid cylinder.** -/
 theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ roundedMin ε (1 - ‖p.1‖ ^ 2) (p.2 * (1 - p.2))} ⊆
         closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ×ˢ Icc (0 : ℝ) 1 ∧
@@ -155,7 +187,7 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     apply cylinder_mfderiv_ne_zero
     refine Or.inr ⟨one_ne_zero, fun h0 => ?_⟩
     simp only [hψdef] at hx
-    have ht : x.2 = 1 / 2 := by linarith
+    have ht : x.2 = 1 / 2 := by linarith only [h0]
     rw [ht] at hx
     norm_num at hx
   have hband : ∀ x, 0 ≤ φ x → 0 ≤ ψ x → φ x + ψ x < 1 / 4 → ∀ t ∈ Icc (0 : ℝ) 1,
@@ -164,25 +196,26 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     intro x hx0 hy0 hs t ht
     apply cylinder_mfderiv_ne_zero
     by_cases h1 : t = 1
-    · refine Or.inr ⟨by rw [h1]; norm_num, fun h2 => ?_⟩
-      have hx2 : x.2 = 1 / 2 := by linarith
+    · refine Or.inr ⟨by rw [h1]; exact one_ne_zero, fun h2 => ?_⟩
+      have hx2 : x.2 = 1 / 2 := by linarith only [h2]
       have hψx : ψ x = 1 / 4 := by
         simp only [hψdef, hx2]
         norm_num
-      linarith
+      linarith only [hx0, hy0, hs, hψx]
     · refine Or.inl ⟨sub_ne_zero.mpr (Ne.symm h1), fun h2 => ?_⟩
       have hφx : φ x = 1 := by
         simp only [hφdef, h2, norm_zero]
         norm_num
-      linarith
-  have hεδ : 3 * ε ≤ 1 / 4 := by linarith
+      linarith only [hx0, hy0, hs, hφx]
+  have hεδ : 3 * ε ≤ 1 / 4 := by linarith only [hε, hε']
   obtain ⟨-, hreg, hsub, hdiff, -, -, -⟩ :=
     roundedMin_corner_rounding hφ hψ hφreg hψreg hband hε hεδ
   have hcyl : {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ φ p ∧ 0 ≤ ψ p} =
       closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ×ˢ Icc (0 : ℝ) 1 := by
     ext p
     simp only [mem_ofPred_eq, mem_prod, mem_closedBall, dist_zero_right, hφdef, hψdef,
-      side_nonneg_iff, ends_nonneg_iff]
+      sub_nonneg, sq_le_one_iff_abs_le_one, abs_of_nonneg (norm_nonneg _),
+      ends_nonneg_iff]
   have hsub' : {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ roundedMin ε (φ p) (ψ p)} ⊆
       closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ×ˢ Icc (0 : ℝ) 1 := hcyl ▸ hsub
   obtain ⟨m₁, hm₁, cs₁, hman₁, -, -, hbd₁⟩ :=
@@ -194,17 +227,13 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
     intro p hp
     obtain ⟨hp0, hp1, hp2⟩ := hdiff hp
     simp only [hφdef, hψdef] at hp0 hp1 hp2
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [hp1, hp2], by linarith only [hp0, hp2]⟩
   · apply ((isCompact_closedBall _ _).prod isCompact_Icc).of_isClosed_subset _ hsub'
     exact isClosed_le continuous_const
       ((contDiff_roundedMin ε).continuous.comp (hφ.continuous.prodMk hψ.continuous))
   · intro z z' hz t
     rw [hz]
 
-/-- **Consumer: corner of a circle bundle.**  In `Circle × ℝ²` the PC corner homeomorphism maps
-`Circle × quadrant` onto the rounded piece and the complementary side onto the rounded
-complementary side, keeps every circle coordinate, and is a local diffeomorphism off the corner
-circle. -/
 theorem roundedCircleCorner {ε : ℝ} (hε : 0 < ε) :
     ∃ Φ : (Circle × (ℝ × ℝ)) ≃ₜ (Circle × (ℝ × ℝ)),
       Φ '' {p | 0 ≤ p.2.1 ∧ 0 ≤ p.2.2} = {p | 0 ≤ roundedMin ε p.2.1 p.2.2} ∧
@@ -232,9 +261,6 @@ theorem roundedCircleCorner {ε : ℝ} (hε : 0 < ε) :
     rw [← hqp]
     exact hq.2
 
-/-- **Positive independence is necessary.**  With opposite normals the cornered set
-`{y ≥ 0, -y ≥ 0}` is the nonempty line `{y = 0}`, but its regularized-minimum rounding is empty for
-every `ε > 0`; no homeomorphism can relate them. -/
 theorem roundedMin_opposite_faces {ε : ℝ} (hε : 0 < ε) :
     {p : ℝ × ℝ | 0 ≤ p.2 ∧ 0 ≤ -p.2}.Nonempty ∧
       {p : ℝ × ℝ | 0 ≤ roundedMin ε p.2 (-p.2)} = ∅ := by

@@ -1,20 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.TwoPieceSplicing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ActionContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Ramp
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ActionContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.SmoothExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.Basepoint
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
+
+public section
+
+open DifferentialGeometry.Analysis.Parabolic
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology Interval
+open _root_.Bundle Filter Function MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -24,119 +30,14 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-variable {D : RealTimeInterval}
-
-omit [NeZero (Module.finrank Real E)] in
-private theorem rampUp_add {L : Real} (hL : 0 < L) (z w : E) :
-    timeH1.rampUp L (z + w) = timeH1.rampUp L z + timeH1.rampUp L w := by
-  apply timeH1.ext
-  · rw [← timeH1.toFun_zero (timeH1.rampUp L (z + w)),
-      timeH1.initial_add,
-      ← timeH1.toFun_zero (timeH1.rampUp L z),
-      ← timeH1.toFun_zero (timeH1.rampUp L w),
-      timeH1.rampUp_zero hL, timeH1.rampUp_zero hL,
-      timeH1.rampUp_zero hL, add_zero]
-  · rw [timeH1.deriv_add]
-    apply Lp.ext
-    filter_upwards [timeH1.rampUp_deriv hL (z + w),
-      timeH1.rampUp_deriv hL z, timeH1.rampUp_deriv hL w,
-      Lp.coeFn_add (timeH1.rampUp L z).deriv
-        (timeH1.rampUp L w).deriv] with s hzw hz hw hadd
-    rw [hzw, hadd, Pi.add_apply, hz, hw, smul_add]
-
-private def rampUpLM (L : Real) (hL : 0 < L) :
-    E →ₗ[Real] timeH1 E L where
-  toFun := timeH1.rampUp L
-  map_add' := rampUp_add hL
-  map_smul' := timeH1.rampUp_smul hL
-
-omit [NeZero (Module.finrank Real E)] in
-private theorem rampUp_tendsto {L : Real} (hL : 0 < L)
-    {z : Nat → E} {z₀ : E} (hz : Tendsto z atTop (nhds z₀)) :
-    Tendsto (fun n ↦ timeH1.rampUp L (z n)) atTop
-      (nhds (timeH1.rampUp L z₀)) := by
-  exact (LinearMap.continuous_of_finiteDimensional (rampUpLM L hL)).continuousAt.tendsto.comp hz
-
-omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem h1_uniform {L : Real}
-    (v : Nat → timeH1 E L) (u : timeH1 E L)
-    (hv : Tendsto v atTop (nhds u)) :
-    TendstoUniformly
-      (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
-      (fun r ↦ u.toFun r.1) atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  let C : Real := 1 + Real.sqrt L
-  have hC : 0 < C := by
-    dsimp only [C]
-    positivity
-  have hsub : Tendsto (fun n ↦ u - v n) atTop (nhds 0) := by
-    simpa only [sub_self] using (tendsto_const_nhds.sub hv :
-      Tendsto (fun n ↦ u - v n) atTop (nhds (u - u)))
-  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (nhds 0) := by
-    have hn := continuous_norm.tendsto (0 : timeH1 E L) |>.comp hsub
-    convert hn using 1
-    · rfl
-    · simp only [norm_zero]
-  have hsmall : ∀ᶠ n in atTop, ‖u - v n‖ < ε / C :=
-    hnorm.eventually (Iio_mem_nhds (div_pos hε hC))
-  filter_upwards [hsmall] with n hn
-  intro r
-  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
-    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
-    have hneg := timeH1.toFun_smul (-1 : Real) (v n) r.2
-    simpa only [neg_one_smul, sub_eq_add_neg] using
-      congrArg (u.toFun r.1 + ·) hneg
-  rw [dist_eq_norm, ← hfun]
-  calc
-    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
-      (u - v n).norm_toFun_le_norm r.2
-    _ < C * (ε / C) := mul_lt_mul_of_pos_left hn hC
-    _ = ε := by field_simp
-
-omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem timeH1_toFun_cast {a b : Real} (h : a = b)
-    (w : timeH1 E b) :
-    (h.symm ▸ w : timeH1 E a).toFun = w.toFun := by
-  subst b
-  rfl
-
-omit [NeZero (Module.finrank Real E)] in
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-private theorem timeH1_tendsto_cast {a b : Real} (h : a = b)
-    (w : Nat → timeH1 E b) (w0 : timeH1 E b)
-    (hw : Tendsto w atTop (nhds w0)) :
-    Tendsto (fun n ↦ h.symm ▸ w n) atTop (nhds (h.symm ▸ w0)) := by
-  subst b
-  exact hw
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] in
-private theorem eventually_mem_buf
-    {A : Type*} (f : A → E) (v : Nat → A → E) (K : Set E)
-    (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
-    (hv : TendstoUniformly v f atTop) :
-    ∀ᶠ n in atTop, ∀ r, v n r ∈ K := by
-  obtain ⟨δ, hδ, hthick⟩ :=
-    hfc.exists_thickening_subset_open isOpen_interior (by
-      rintro _ ⟨r, rfl⟩
-      exact hfK r)
-  have hclose := (Metric.tendstoUniformly_iff.mp hv) δ hδ
-  filter_upwards [hclose] with n hn
-  intro r
-  apply interior_subset
-  apply hthick
-  exact Metric.mem_thickening_iff.mpr
-    ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
 private theorem chart_tail_lim
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
-    (hSc : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
+    (hSc : ScalarContinuousOn (I := I) (M := M) S D)
     (T c b : Real) (hcb : c < b) (p : M) (gamma : Real → M)
     (u0 : timeH1 E (b - c))
     (hsrc0 : MapsTo gamma (Icc c b) (chartAt H p).source)
@@ -161,13 +62,13 @@ private theorem chart_tail_lim
   let beta0 : Real → M := fun s ↦ (extChartAt I p).symm (u0.toFun (s - c))
   have hL : 0 < b - c := sub_pos.mpr hcb
   have hv : Tendsto v atTop (nhds u0) := by
-    have hr := rampUp_tendsto (E := E) hL hz
+    have hr := timeH1.rampUp_tendsto hL hz
     have hr0 : timeH1.rampUp (b - c) (0 : E) = 0 := by
       simpa only [zero_smul] using
         timeH1.rampUp_smul hL (0 : Real) (0 : E)
     simpa only [v, hr0, add_zero] using
       tendsto_const_nhds.add hr
-  have hcoord := h1_uniform v u0 hv
+  have hcoord := timeH1_tendstoUniformly v u0 hv
   have hsymm : UniformContinuousOn (extChartAt I p).symm K :=
     hKc.uniformContinuousOn_of_continuous <|
       (continuousOn_extChartAt_symm p).mono (hKchart.trans interior_subset)
@@ -332,7 +233,7 @@ private theorem chart_tail_lim
 
 omit [NeZero (Module.finrank Real E)] in
 theorem lCost_lt_event
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T t0 t1 tau : Real) (htau : 0 < tau)
     (htime : Icc t0 t1 ⊆ D.carrier)
     (hback : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
@@ -406,12 +307,12 @@ theorem lCost_lt_event
   let v : Nat → timeH1 E (b - c) := fun n ↦
     u0 + timeH1.rampUp (b - c) (z n)
   have hv : Tendsto v atTop (nhds u0) := by
-    have hr := rampUp_tendsto (E := E) (sub_pos.mpr hcb) hz
+    have hr := timeH1.rampUp_tendsto (sub_pos.mpr hcb) hz
     have hr0 : timeH1.rampUp (b - c) (0 : E) = 0 := by
       simpa only [zero_smul] using
         timeH1.rampUp_smul (sub_pos.mpr hcb) (0 : Real) (0 : E)
     simpa only [v, hr0, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := h1_uniform v u0 hv
+  have hcoord := timeH1_tendstoUniformly v u0 hv
   have hu0Range : IsCompact
       (range fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1) := by
     rw [← image_univ]
@@ -420,7 +321,7 @@ theorem lCost_lt_event
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) (b - c),
       (v n).toFun r.1 ∈ K :=
-    eventually_mem_buf (fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1)
+    DifferentialGeometry.Topology.eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K
       hu0Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord
@@ -595,19 +496,19 @@ theorem lCost_lt_event
   change ∀ᶠ n in atTop, lCost S T x (q (n + N)) tau < A
   exact hcost'
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCost_le_ray
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) (Z : TangentSpace I x) (b : Real)
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
-    lCost S T x (lRegularizedCurve S T x Z b) (b ^ 2) ≤
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b := by
+    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S D T x Z) :
+    lCost S T x (lRegularizedCurve S D T x Z b) (b ^ 2) ≤
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b := by
   obtain ⟨rho, hrho, hrho_id, _hrho_deriv, hrho_range⟩ :=
     exists_lRegularizedDomain_smoothClamp S T x Z hb0 hb
   let z : E := Z
-  let gamma : Real → M := fun s ↦ lRegularizedCurve S T x Z (rho s)
+  let gamma : Real → M := fun s ↦ lRegularizedCurve S D T x Z (rho s)
   have hrhoM : ContMDiff (modelWithCornersSelf Real Real)
       (modelWithCornersSelf Real Real) ∞ rho :=
     contMDiff_iff_contDiff.mpr hrho
@@ -619,16 +520,16 @@ theorem lCost_le_ray
   have hgammaInf : ContMDiff (modelWithCornersSelf Real Real) I ∞ gamma := by
     rw [← contMDiffOn_univ]
     change ContMDiffOn (modelWithCornersSelf Real Real) I ∞
-      (fun s ↦ lRegularizedCurve S T x Z (rho s)) univ
+      (fun s ↦ lRegularizedCurve S D T x Z (rho s)) univ
     exact (lRegularizedCurve_smoothOn S hS T x).comp hpair.contMDiffOn
       (fun s _hs ↦ by
-        change rho s ∈ lRegularizedDomain S T x Z
+        change rho s ∈ lRegularizedDomain S D T x Z
         exact hrho_range s)
   have hgamma : ContMDiff (modelWithCornersSelf Real Real) I 1 gamma :=
     hgammaInf.of_le (by norm_num)
-  have heq : Set.EqOn gamma (lRegularizedCurve S T x Z) (Icc (0 : Real) b) := by
+  have heq : Set.EqOn gamma (lRegularizedCurve S D T x Z) (Icc (0 : Real) b) := by
     intro s hs
-    exact congrArg (lRegularizedCurve S T x Z) (hrho_id hs)
+    exact congrArg (lRegularizedCurve S D T x Z) (hrho_id hs)
   have hreg : ∀ s ∈ Icc (0 : Real) b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     exact lRegularizedDomain_regularity S T x Z
@@ -654,8 +555,8 @@ theorem lCost_le_ray
       (sq_le_sq₀ hs.1 hb0.le).2 hs.2
     exact ⟨by linarith, by nlinarith [sq_nonneg s]⟩
   have hact : lRegularizedAction S T gamma 0 b =
-      lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b := by
-    apply lRegularizedAction_congr (I := I) S T gamma (lRegularizedCurve S T x Z) 0 b
+      lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b := by
+    apply lRegularizedAction_congr (I := I) S T gamma (lRegularizedCurve S D T x Z) 0 b
     intro s hs
     apply heq
     have hs' : s ∈ Ioo (0 : Real) b := by
@@ -665,32 +566,32 @@ theorem lCost_le_ray
     simpa only [id_eq] using hrho_id ⟨le_rfl, hb0.le⟩
   have hrhob : rho b = b := by
     simpa only [id_eq] using hrho_id ⟨hb0.le, le_rfl⟩
-  rw [lCost_eq_regularity (I := I) S T x (lRegularizedCurve S T x Z b)
+  rw [lCost_eq_regularity (I := I) S T x (lRegularizedCurve S D T x Z b)
       (b ^ 2) (sq_nonneg b), Real.sqrt_sq_eq_abs, abs_of_pos hb0]
   calc
-    lRegularizedCostC1 S T 0 b x (lRegularizedCurve S T x Z b) ≤
+    lRegularizedCostC1 S T 0 b x (lRegularizedCurve S D T x Z b) ≤
         lRegularizedAction S T gamma 0 b :=
       lRegularizedCostC1_le (I := I) S hS T (T - b ^ 2) T 0 b hb0.le
-        htime hback x (lRegularizedCurve S T x Z b) gamma hgamma
+        htime hback x (lRegularizedCurve S D T x Z b) gamma hgamma
         (by simp only [gamma, hrho0, lRegularizedCurve_zero])
         (by simp only [gamma, hrhob]) hreg
-    _ = lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b := hact
+    _ = lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 b := hact
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lCost_ray_event
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : Nat → TangentSpace I x}
     {Z₀ : TangentSpace I x} {tau : Nat → Real} {tau₀ : Real}
     (htau₀ : 0 < tau₀)
-    (hdom : Real.sqrt tau₀ ∈ lRegularizedDomain S T x Z₀)
+    (hdom : Real.sqrt tau₀ ∈ lRegularizedDomain S D T x Z₀)
     (hZ : Tendsto Z atTop (nhds Z₀))
     (htau : Tendsto tau atTop (nhds tau₀))
     (A : Real)
-    (hA : lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0
+    (hA : lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0
       (Real.sqrt tau₀) < A) :
-    ∀ᶠ n in atTop, lCost S T x (lExp S T x (Z n) (tau n)) (tau n) < A := by
+    ∀ᶠ n in atTop, lCost S T x (lExp S D T x (Z n) (tau n)) (tau n) < A := by
   have hsqrt : Tendsto (fun n ↦ Real.sqrt (tau n)) atTop
       (nhds (Real.sqrt tau₀)) :=
     Real.continuous_sqrt.continuousAt.tendsto.comp htau
@@ -698,28 +599,28 @@ theorem lCost_ray_event
   have hjoint : Tendsto (fun n ↦ ((Z n : E), Real.sqrt (tau n))) atTop
       (nhds ((Z₀ : E), Real.sqrt tau₀)) := hZ.prodMk_nhds hsqrt
   have hmem : ∀ᶠ n in atTop,
-      Real.sqrt (tau n) ∈ lRegularizedDomain S T x (Z n) := by
+      Real.sqrt (tau n) ∈ lRegularizedDomain S D T x (Z n) := by
     exact hjoint.eventually
       ((lRegularizedJointDom_open S hS T x).mem_nhds (by
-        change Real.sqrt tau₀ ∈ lRegularizedDomain S T x Z₀
+        change Real.sqrt tau₀ ∈ lRegularizedDomain S D T x Z₀
         exact hdom))
   have hpos : ∀ᶠ n in atTop, 0 < tau n :=
     htau.eventually (Ioi_mem_nhds htau₀)
   have hact := (continuousAt_lRegularizedAction_lRegularizedCurve (I := I)
     S hS T x hsqrt0 hdom).tendsto.comp (hZ.prodMk_nhds hsqrt)
   have hactLt : ∀ᶠ n in atTop,
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0
         (Real.sqrt (tau n)) < A :=
     hact.eventually (Iio_mem_nhds hA)
   filter_upwards [hmem, hpos, hactLt] with n hnDom hnPos hnAct
   have hle := lCost_le_ray (I := I) S hS T x (Z n)
     (Real.sqrt (tau n)) (Real.sqrt_pos.2 hnPos) hnDom
-  have hle' : lCost S T x (lExp S T x (Z n) (tau n)) (tau n) ≤
-      lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0
+  have hle' : lCost S T x (lExp S D T x (Z n) (tau n)) (tau n) ≤
+      lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0
         (Real.sqrt (tau n)) := by
     simpa only [lExp, Real.sq_sqrt hnPos.le] using hle
   exact hle'.trans_lt hnAct
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

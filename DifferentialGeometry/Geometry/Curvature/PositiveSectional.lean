@@ -1,9 +1,13 @@
-import Batteries.Tactic.Alias
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Notation
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Analysis.InnerProductSpace.Orthonormal
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import DifferentialGeometry.Geometry.Curvature.Nonnegative
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -79,8 +83,8 @@ theorem positive_sectional_iff_quotient (g : SmoothRiemannianMetric I M) :
   · intro hg x v w hvw
     exact (div_pos_iff_of_pos_right (gram_determinant_pos g x v w hvw)).mp (hg x v w hvw)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
     [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem tangent_pair_linearIndependent_of_orthonormal (g : SmoothRiemannianMetric I M)
@@ -105,14 +109,35 @@ theorem riemann_contraction_pos_of_orthonormal
     (hsec : hasPositiveSectionalCurvature (I := I) g)
     (x : M) (v w : TangentSpace I x) (hv : g.inner x v v = 1)
     (hw : g.inner x w w = 1) (hvw : g.inner x v w = 0) :
-    0 < g.inner x (riemannOp (LeviCivita (I := I) g) x v w w) v := by
+    0 < g.inner x (riemannOp (leviCivitaConnection (I := I) g) x v w w) v := by
   have hpos := hsec x v w (tangent_pair_linearIndependent_of_orthonormal g x v w hv hw hvw)
-  rw [rm04_eq_inner_riem, g.symm] at hpos
+  rw [eq_inner_riem, g.symm] at hpos
   exact hpos
 
 end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Comparison
+
+open DifferentialGeometry.Geometry.Comparison in
+theorem exists_sectionalBoundedBelow_pos_of_scalar_pos_dim_two
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [CompleteSpace E] {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [CompactSpace M] [T2Space M] [Nonempty M]
+    (hdim : Module.finrank ℝ E = 2) (h : SmoothRiemannianMetric I M)
+    (hpos : ∀ x, 0 < metricScalarAt (I := I) h x) :
+    ∃ κ : ℝ, 0 < κ ∧ SectionalBoundedBelow h κ := by
+  obtain ⟨xm, -, hxm⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty
+    (metricScalar_smooth (I := I) h).continuous.continuousOn
+  refine ⟨metricScalarAt (I := I) h xm / 2, half_pos (hpos xm), ?_⟩
+  refine (DimensionTwo.sectionalBoundedBelow_iff_two_mul_le_scalar_of_finrank_eq_two hdim).2 fun x => ?_
+  have hx : metricScalarAt (I := I) h xm ≤ metricScalarAt (I := I) h x :=
+    hxm (Set.mem_univ x)
+  linarith
 
 @[reducible]
 alias HasPositiveSectionalCurvature := DifferentialGeometry.Geometry.hasPositiveSectionalCurvature

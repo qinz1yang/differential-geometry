@@ -1,16 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
-import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
+
+public section
+
 noncomputable section
 
 open Set Filter Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe uHistoryC1Attainment
 
@@ -25,7 +27,7 @@ theorem exists_regularizedC1Cost_minimizer_of_ne_top
     (p : (H.stage last).Carrier) (q : (H.stage first).Carrier)
     (hfinite : H.regularizedC1Cost first last hle T u v p q ≠ ⊤) :
     ∃ beta : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
-      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (beta j)) ∧
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (beta j)) ∧
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (beta j)) volume
         (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)) ∧
       beta ⟨last, hle, le_rfl⟩ u = p ∧ beta ⟨first, le_rfl, hle⟩ v = q ∧
@@ -77,9 +79,9 @@ theorem exists_regularizedC1Cost_minimizer_of_ne_top
       filter_upwards [isOpen_Ioo.mem_nhds hr] with t ht
       exact heq j (Ioo_subset_Icc_self ht)
     have hval := hev.self_of_nhds
-    have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) hev
-    have hvel : lVelocity (I := ThreeModel) (beta j) r =
-        lVelocity (I := ThreeModel) (gamma j) r := by
+    have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) hev
+    have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (beta j) r =
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (gamma j) r := by
       with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
     unfold stageRegularizedLagrangian
     rw [hval, hvel]
@@ -116,6 +118,6 @@ theorem exists_regularizedC1Cost_minimizer_of_ne_top
         exact hscalar' j t ht (gamma j t))
     rw [hsum, ← hext, hgammaMin, hcost]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory
 
 end

@@ -1,17 +1,18 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
-import DifferentialGeometry.Analysis.ODE.Stability.Tube
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
+public import DifferentialGeometry.Analysis.ODE.Stability.Tube
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis
+namespace ODE.Regularity
 
-open Filter Metric Set Topology
+open Filter Metric Set _root_.Topology
 open DifferentialGeometry.Analysis.ODE.Flow
 open scoped ContDiff NNReal
 
@@ -37,13 +38,13 @@ private theorem ode_c0_on_compact
       ContDiffOn ℝ ∞
         (fun q : ℝ × X => vInf q.1 q.2) (J ×ˢ V))
     (hv_convergence :
-      MapCInfConvergenceOnCompacts (J ×ˢ V)
+      Calculus.MapConvergence.MapCInfConvergenceOnCompacts (J ×ˢ V)
         (fun n q => v n q.1 q.2)
         (fun q => vInf q.1 q.2))
     {a : ℕ → P → X}
     {aInf : P → X}
     (haInf_cd : ContDiffOn ℝ ∞ aInf A)
-    (ha_convergence : MapCInfConvergenceOnCompacts A a aInf)
+    (ha_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts A a aInf)
     {γ : ℕ → P → ℝ → X}
     {γInf : P → ℝ → X}
     (hγ :
@@ -114,7 +115,7 @@ private theorem ode_c0_on_compact
       exact hGne.mono (self_subset_cthickening G)
     have hinit : TendstoUniformlyOn
         (fun n p => γ n p t₀) (fun p => γInf p t₀) atTop K := by
-      have ha0 := tendstoUniformlyOn_of_cPConvergence (ha_convergence K hK hKA 0)
+      have ha0 := Calculus.MapConvergence.tendstoUniformlyOn_of_cPConvergence (ha_convergence K hK hKA 0)
       rw [Metric.tendstoUniformlyOn_iff] at ha0 ⊢
       intro ε hε
       filter_upwards [ha0 ε hε] with n hn
@@ -126,18 +127,18 @@ private theorem ode_c0_on_compact
         (fun q : P × ℝ => vInf q.2 (γInf q.1 q.2))
         atTop (K ×ˢ Set.Icc t₀ t₁) := by
       have hfieldG :=
-        tendstoUniformlyOn_of_cPConvergence (hv_convergence G hG hGU 0)
+        Calculus.MapConvergence.tendstoUniformlyOn_of_cPConvergence (hv_convergence G hG hGU 0)
       rw [Metric.tendstoUniformlyOn_iff] at hfieldG ⊢
       intro ε hε
       filter_upwards [hfieldG ε hε] with n hn
       intro q hq
       exact hn (q.2, γInf q.1 q.2) ⟨q, hq, rfl⟩
-    have hderiv_convergence : MapCInfConvergenceOnCompacts (J ×ˢ V)
+    have hderiv_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts (J ×ˢ V)
         (fun n q => fderiv ℝ (fun z : ℝ × X => v n z.1 z.2) q)
         (fun q => fderiv ℝ (fun z : ℝ × X => vInf z.1 z.2) q) :=
-      MapCInfConvergenceOnCompacts.fderivOn (hJ.prod hV) hv_convergence hv_cd hvInf_cd
+      Calculus.MapConvergence.MapCInfConvergenceOnCompacts.fderivOn (hJ.prod hV) hv_convergence hv_cd hvInf_cd
     have hderiv_uniform :=
-      tendstoUniformlyOn_of_cPConvergence (hderiv_convergence Q hQ hQU 0)
+      Calculus.MapConvergence.tendstoUniformlyOn_of_cPConvergence (hderiv_convergence Q hQ hQU 0)
     have hlimit_deriv_cont : ContinuousOn
         (fun q : ℝ × X =>
           ‖fderiv ℝ (fun z : ℝ × X => vInf z.1 z.2) q‖) Q := by
@@ -206,7 +207,7 @@ private theorem ode_c0_on_compact
           ((hv_cd n).contDiffAt ((hJ.prod hV).mem_nhds hqU)).differentiableAt
             (by simp)
         exact hjoint.comp z ((differentiableAt_const t).prodMk differentiableAt_id)
-      apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le hdiff ?_
+      apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le hdiff ?_
         (convex_closedBall _ _)
       intro z hz
       have hqQ : (t, z) ∈ Q := hballQ z hz
@@ -264,6 +265,32 @@ private theorem ode_c0_on_compact
           (fun q : P × ℝ => γInf q.1 q.2) atTop ∅)
     · simp
 
+private theorem dist_iteratedFDeriv_right_lt_of_dist_prod_lt
+    {P : Type uP} {Y Z : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (m : ℕ) {g gInf : P → Y} {D DInf : P → Z} {q : P} {ε : ℝ}
+    (h : dist ((iteratedFDeriv ℝ m gInf q).prod (iteratedFDeriv ℝ m DInf q))
+      ((iteratedFDeriv ℝ m g q).prod (iteratedFDeriv ℝ m D q)) < ε) :
+    dist (iteratedFDeriv ℝ m DInf q) (iteratedFDeriv ℝ m D q) < ε := by
+  have hsub :
+      (iteratedFDeriv ℝ m gInf q).prod (iteratedFDeriv ℝ m DInf q) -
+        (iteratedFDeriv ℝ m g q).prod (iteratedFDeriv ℝ m D q) =
+      ((iteratedFDeriv ℝ m gInf q) - iteratedFDeriv ℝ m g q).prod
+        ((iteratedFDeriv ℝ m DInf q) - iteratedFDeriv ℝ m D q) := by
+    apply ContinuousMultilinearMap.ext
+    intro z
+    rfl
+  have hpair' :
+      max ‖iteratedFDeriv ℝ m gInf q - iteratedFDeriv ℝ m g q‖
+        ‖iteratedFDeriv ℝ m DInf q - iteratedFDeriv ℝ m D q‖ < ε := by
+    simpa only [dist_eq_norm, hsub, ContinuousMultilinearMap.opNorm_prod] using h
+  refine lt_of_le_of_lt (le_max_right
+    (dist (iteratedFDeriv ℝ m gInf q) (iteratedFDeriv ℝ m g q))
+    (dist (iteratedFDeriv ℝ m DInf q) (iteratedFDeriv ℝ m D q))) ?_
+  simpa only [dist_eq_norm] using hpair'
+
 private theorem ode_iterated_compact
     {P : Type uP}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -276,12 +303,12 @@ private theorem ode_iterated_compact
     {v : ℕ → ℝ → X → X} {vInf : ℝ → X → X}
     (hv_cd : ∀ n, ContDiffOn ℝ ∞ (Function.uncurry (v n)) (J ×ˢ V))
     (hvInf_cd : ContDiffOn ℝ ∞ (Function.uncurry vInf) (J ×ˢ V))
-    (hv_convergence : MapCInfConvergenceOnCompacts (J ×ˢ V)
+    (hv_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts (J ×ˢ V)
       (fun n q => v n q.1 q.2) (fun q => vInf q.1 q.2))
     {a : ℕ → P → X} {aInf : P → X}
     (ha_cd : ∀ n, ContDiffOn ℝ ∞ (a n) A)
     (haInf_cd : ContDiffOn ℝ ∞ aInf A)
-    (ha_convergence : MapCInfConvergenceOnCompacts A a aInf)
+    (ha_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts A a aInf)
     {γ : ℕ → P → ℝ → X} {γInf : P → ℝ → X}
     (hγ : ∀ n p, p ∈ A →
       γ n p t₀ = a n p ∧ IsIntegralCurveOn (γ n p) (v n) (Icc t₀ t₁))
@@ -319,22 +346,22 @@ private theorem ode_iterated_compact
           (J ×ˢ Vtan) :=
         DifferentialGeometry.Analysis.ODE.Flow.paramTangentVF_contDiffOn
           hJ hV hvInf_cd
-      have hvTan_convergence : MapCInfConvergenceOnCompacts (J ×ˢ Vtan)
+      have hvTan_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts (J ×ˢ Vtan)
           (fun n q =>
             DifferentialGeometry.Analysis.ODE.Flow.paramTangentVF P (v n) q.1 q.2)
           (fun q =>
             DifferentialGeometry.Analysis.ODE.Flow.paramTangentVF P vInf q.1 q.2) :=
-        MapCInfConvergenceOnCompacts.paramTangentVF hJ hV hv_cd hvInf_cd hv_convergence
+        Calculus.MapConvergence.MapCInfConvergenceOnCompacts.paramTangentVF hJ hV hv_cd hvInf_cd hv_convergence
       have haTan_cd : ∀ n, ContDiffOn ℝ ∞
           (DifferentialGeometry.Analysis.ODE.Flow.paramTangentInitial (a n)) A := fun n =>
         DifferentialGeometry.Analysis.ODE.Flow.paramTangentInitial_contDiffOn hA (ha_cd n)
       have haTanInf_cd : ContDiffOn ℝ ∞
           (DifferentialGeometry.Analysis.ODE.Flow.paramTangentInitial aInf) A :=
         DifferentialGeometry.Analysis.ODE.Flow.paramTangentInitial_contDiffOn hA haInf_cd
-      have haTan_convergence : MapCInfConvergenceOnCompacts A
+      have haTan_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts A
           (fun n => DifferentialGeometry.Analysis.ODE.Flow.paramTangentInitial (a n))
           (DifferentialGeometry.Analysis.ODE.Flow.paramTangentInitial aInf) :=
-        MapCInfConvergenceOnCompacts.paramTangentInitial hA ha_cd haInf_cd ha_convergence
+        Calculus.MapConvergence.MapCInfConvergenceOnCompacts.paramTangentInitial hA ha_cd haInf_cd ha_convergence
       have hγTan : ∀ n p, p ∈ A →
           DifferentialGeometry.Analysis.ODE.Flow.paramTangentCurve (γ n) p t₀ =
               DifferentialGeometry.Analysis.ODE.Flow.paramTangentInitial (a n) p ∧
@@ -419,47 +446,19 @@ private theorem ode_iterated_compact
               (by exact_mod_cast le_top))
             (((hDγInfSlice q.2 hq.2).contDiffAt (hA.mem_nhds (hKA hq.1))).of_le
               (by exact_mod_cast le_top)) le_rfl
+      rw [hlimitEq, hstageEq] at hpair
       have hsecond :
           dist
               (iteratedFDeriv ℝ m
                 (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1)
               (iteratedFDeriv ℝ m
-                (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) < ε := by
-        rw [hlimitEq, hstageEq] at hpair
-        have hsub :
-            (iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1).prod
-                  (iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1) -
-                (iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1).prod
-                  (iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) =
-              ((iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1) -
-                  iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1).prod
-                ((iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1) -
-                  iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) := by
-          apply ContinuousMultilinearMap.ext
-          intro z
-          rfl
-        have hpair' :
-            max
-                ‖iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1 -
-                  iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1‖
-                ‖iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1 -
-                  iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1‖ < ε := by
-          simpa only [dist_eq_norm, hsub, ContinuousMultilinearMap.opNorm_prod] using hpair
-        refine lt_of_le_of_lt (le_max_right
-          (dist (iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1)
-            (iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1))
-          (dist
-            (iteratedFDeriv ℝ m
-              (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1)
-            (iteratedFDeriv ℝ m
-              (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1))) ?_
-        simpa only [dist_eq_norm] using hpair'
+                (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) < ε :=
+        dist_iteratedFDeriv_right_lt_of_dist_prod_lt (m := m)
+          (g := fun p => γ n p q.2)
+          (gInf := fun p => γInf p q.2)
+          (D := fun p => fderiv ℝ (fun z => γ n z q.2) p)
+          (DInf := fun p => fderiv ℝ (fun z => γInf z q.2) p)
+          (q := q.1) hpair
       simpa only [iteratedFDeriv_succ_eq_comp_right, Function.comp_apply,
         LinearIsometryEquiv.dist_map] using hsecond
 
@@ -475,12 +474,12 @@ private theorem ode_iterated_any
     {v : ℕ → ℝ → X → X} {vInf : ℝ → X → X}
     (hv_cd : ∀ n, ContDiffOn ℝ ∞ (Function.uncurry (v n)) (J ×ˢ V))
     (hvInf_cd : ContDiffOn ℝ ∞ (Function.uncurry vInf) (J ×ˢ V))
-    (hv_convergence : MapCInfConvergenceOnCompacts (J ×ˢ V)
+    (hv_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts (J ×ˢ V)
       (fun n q => v n q.1 q.2) (fun q => vInf q.1 q.2))
     {a : ℕ → P → X} {aInf : P → X}
     (ha_cd : ∀ n, ContDiffOn ℝ ∞ (a n) A)
     (haInf_cd : ContDiffOn ℝ ∞ aInf A)
-    (ha_convergence : MapCInfConvergenceOnCompacts A a aInf)
+    (ha_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts A a aInf)
     {γ : ℕ → P → ℝ → X} {γInf : P → ℝ → X}
     (hγ : ∀ n p, p ∈ A →
       γ n p t₀ = a n p ∧ IsIntegralCurveOn (γ n p) (v n) (Icc t₀ t₁))
@@ -512,17 +511,17 @@ private theorem ode_iterated_any
       have hvTanInf_cd : ContDiffOn ℝ ∞
           (Function.uncurry (paramTangentVF P vInf)) (J ×ˢ Vtan) :=
         paramTangentVF_contDiffOn hJ hV hvInf_cd
-      have hvTan_convergence : MapCInfConvergenceOnCompacts (J ×ˢ Vtan)
+      have hvTan_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts (J ×ˢ Vtan)
           (fun n q => paramTangentVF P (v n) q.1 q.2)
           (fun q => paramTangentVF P vInf q.1 q.2) :=
-        MapCInfConvergenceOnCompacts.paramTangentVF hJ hV hv_cd hvInf_cd hv_convergence
+        Calculus.MapConvergence.MapCInfConvergenceOnCompacts.paramTangentVF hJ hV hv_cd hvInf_cd hv_convergence
       have haTan_cd : ∀ n, ContDiffOn ℝ ∞ (paramTangentInitial (a n)) A :=
         fun n => paramTangentInitial_contDiffOn hA (ha_cd n)
       have haTanInf_cd : ContDiffOn ℝ ∞ (paramTangentInitial aInf) A :=
         paramTangentInitial_contDiffOn hA haInf_cd
-      have haTan_convergence : MapCInfConvergenceOnCompacts A
+      have haTan_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts A
           (fun n => paramTangentInitial (a n)) (paramTangentInitial aInf) :=
-        MapCInfConvergenceOnCompacts.paramTangentInitial hA ha_cd haInf_cd ha_convergence
+        Calculus.MapConvergence.MapCInfConvergenceOnCompacts.paramTangentInitial hA ha_cd haInf_cd ha_convergence
       have hγTan : ∀ n p, p ∈ A →
           paramTangentCurve (γ n) p t₀ = paramTangentInitial (a n) p ∧
             IsIntegralCurveOn (paramTangentCurve (γ n) p)
@@ -596,46 +595,18 @@ private theorem ode_iterated_any
             (((hDγInfSlice q.2 hq.2).contDiffAt (hA.mem_nhds (hKA hq.1))).of_le
               (by exact_mod_cast le_top)) le_rfl
       rw [hlimitEq, hstageEq] at hpair
-      have hsub :
-          (iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1).prod
-                (iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1) -
-              (iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1).prod
-                (iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) =
-            ((iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1) -
-                iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1).prod
-              ((iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1) -
-                iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) := by
-        apply ContinuousMultilinearMap.ext
-        intro z
-        rfl
-      have hpair' :
-          max
-              ‖iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1 -
-                iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1‖
-              ‖iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1 -
-                iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1‖ < ε := by
-        simpa only [dist_eq_norm, hsub, ContinuousMultilinearMap.opNorm_prod] using hpair
       have hsecond :
           dist
               (iteratedFDeriv ℝ m
                 (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1)
               (iteratedFDeriv ℝ m
-                (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) < ε := by
-        refine lt_of_le_of_lt (le_max_right
-          (dist (iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1)
-            (iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1))
-          (dist
-            (iteratedFDeriv ℝ m
-              (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1)
-            (iteratedFDeriv ℝ m
-              (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1))) ?_
-        simpa only [dist_eq_norm] using hpair'
+                (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) < ε :=
+        dist_iteratedFDeriv_right_lt_of_dist_prod_lt (m := m)
+          (g := fun p => γ n p q.2)
+          (gInf := fun p => γInf p q.2)
+          (D := fun p => fderiv ℝ (fun z => γ n z q.2) p)
+          (DInf := fun p => fderiv ℝ (fun z => γInf z q.2) p)
+          (q := q.1) hpair
       simpa only [iteratedFDeriv_succ_eq_comp_right, Function.comp_apply,
         LinearIsometryEquiv.dist_map] using hsecond
 
@@ -644,8 +615,8 @@ private theorem mapCP_of_comp_add
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {K : Set E} {p N : ℕ} {Φ : ℕ → E → F} {Φinf : E → F}
-    (h : MapCPConvergenceOn K p (fun n => Φ (n + N)) Φinf) :
-    MapCPConvergenceOn K p Φ Φinf := by
+    (h : Calculus.MapConvergence.MapCPConvergenceOn K p (fun n => Φ (n + N)) Φinf) :
+    Calculus.MapConvergence.MapCPConvergenceOn K p Φ Φinf := by
   intro ε hε
   obtain ⟨k₀, hk₀⟩ := h ε hε
   refine ⟨k₀ + N, ?_⟩
@@ -654,7 +625,7 @@ private theorem mapCP_of_comp_add
   have hb := hk₀ (k - N) (Nat.le_sub_of_add_le hk) r hr x hx
   simpa only [Nat.sub_add_cancel hNk] using hb
 
-theorem MapCInfConvergenceOnCompacts.ode_solutionAt
+theorem _root_.DifferentialGeometry.Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts.ode_solutionAt
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -674,14 +645,14 @@ theorem MapCInfConvergenceOnCompacts.ode_solutionAt
       ContDiffOn ℝ ∞
         (fun q : ℝ × X => vInf q.1 q.2) (J ×ˢ V))
     (hv_convergence :
-      MapCInfConvergenceOnCompacts (J ×ˢ V)
+      Calculus.MapConvergence.MapCInfConvergenceOnCompacts (J ×ˢ V)
         (fun n q => v n q.1 q.2)
         (fun q => vInf q.1 q.2))
     {a : ℕ → P → X}
     {aInf : P → X}
     (ha_cd : ∀ n, ContDiffOn ℝ ∞ (a n) A)
     (haInf_cd : ContDiffOn ℝ ∞ aInf A)
-    (ha_convergence : MapCInfConvergenceOnCompacts A a aInf)
+    (ha_convergence : Calculus.MapConvergence.MapCInfConvergenceOnCompacts A a aInf)
     {γ : ℕ → P → ℝ → X}
     {γInf : P → ℝ → X}
     (hγ :
@@ -697,7 +668,7 @@ theorem MapCInfConvergenceOnCompacts.ode_solutionAt
     (hstayInf :
       ∀ p ∈ A, ∀ t ∈ Set.Icc t₀ t₁,
         γInf p t ∈ V) :
-    MapCInfConvergenceOnCompacts A
+    Calculus.MapConvergence.MapCInfConvergenceOnCompacts A
       (fun n p => γ n p t₁)
       (fun p => γInf p t₁) := by
   intro K hK hKA p
@@ -711,12 +682,12 @@ theorem MapCInfConvergenceOnCompacts.ode_solutionAt
       γ (n + N) p t ∈ V := by
     intro n x hx t ht
     exact hN (n + N) (Nat.le_add_left N n) x (subset_closure hx) t ht
-  have hvConvergenceShift : MapCInfConvergenceOnCompacts (J ×ˢ V)
+  have hvConvergenceShift : Calculus.MapConvergence.MapCInfConvergenceOnCompacts (J ×ˢ V)
       (fun n q => v (n + N) q.1 q.2) (fun q => vInf q.1 q.2) :=
     hv_convergence.comp_tendsto_atTop (Filter.tendsto_add_atTop_nat N)
-  have haConvergenceW : MapCInfConvergenceOnCompacts W a aInf :=
+  have haConvergenceW : Calculus.MapConvergence.MapCInfConvergenceOnCompacts W a aInf :=
     fun C hC hCW r => ha_convergence C hC (hCW.trans hWA') r
-  have haConvergenceShift : MapCInfConvergenceOnCompacts W
+  have haConvergenceShift : Calculus.MapConvergence.MapCInfConvergenceOnCompacts W
       (fun n => a (n + N)) aInf :=
     haConvergenceW.comp_tendsto_atTop (Filter.tendsto_add_atTop_nat N)
   have hγShift : ∀ n x, x ∈ W →
@@ -761,12 +732,12 @@ theorem MapCInfConvergenceOnCompacts.ode_solutionAt
     filter_upwards [htraj ε hε] with n hn
     intro x hx
     exact hn (x, t₁) ⟨hx, right_mem_Icc.mpr ht₀₁⟩
-  have hshift : MapCPConvergenceOn K p
+  have hshift : Calculus.MapConvergence.MapCPConvergenceOn K p
       (fun n x => γ (n + N) x t₁) (fun x => γInf x t₁) :=
-    mapCPConvergenceOn_of_tendstoUniformlyOn hW hKW
+    Calculus.MapConvergence.mapCPConvergenceOn_of_tendstoUniformlyOn hW hKW
       (fun n => (hstageSmooth n).of_le (by exact_mod_cast le_top))
       (hlimitSmooth.of_le (by exact_mod_cast le_top)) htu
   exact mapCP_of_comp_add hshift
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end ODE.Regularity
+end DifferentialGeometry.Analysis

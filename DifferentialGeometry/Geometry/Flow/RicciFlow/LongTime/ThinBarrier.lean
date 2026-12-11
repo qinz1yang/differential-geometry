@@ -1,0 +1,130 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
+public import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
+public import DifferentialGeometry.Geometry.Hyperbolic.Distance
+public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
+
+public section
+
+open DifferentialGeometry.Analysis.Calculus
+
+set_option autoImplicit false
+
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
+open Manifold
+open scoped Manifold ContDiff ENNReal Topology
+universe u
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+theorem thin_barrier {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
+    (H : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H) (start : ℝ)
+    (hstart : 0 < start) (α : ℝ → ℝ) (Ω : TopologicalSpace.Opens (ℝ × H.Carrier))
+    (map : (t : ℝ) → start ≤ t → H.Carrier → (postStage F.observation t).Carrier)
+    (hpos : ∀ t, start ≤ t → 0 < α t) (hdecay : ∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)
+    (hemb : ∀ t (ht : start ≤ t),
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x))
+    (hsmooth : ∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t))
+    (hball : ∀ t, start ≤ t →
+      riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t)
+    (hck : ∀ t (ht : start ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
+      ∀ p ∈ riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹),
+        Geometry.Hyperbolic.ckErr H (postMetric F.observation t) t⁻¹ (map t ht) k p < α t) :
+    ∀ w : ℝ, 0 < w → ∃ s0 : ℝ, ∀ L : ℝ, 0 ≤ L → ∃ T : ℝ, ∀ t (ht : start ≤ t), T ≤ t →
+      ∀ (q : Fin Tr.count) (p : CuspHalfSpace), s0 ≤ p.2.val 0 → p.2.val 0 ≤ s0 + L →
+        ∀ r : ℝ, 0 < r →
+          CurvatureRadius.curvatureRadius (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+            (postMetric F.observation t)) (map t ht (Tr.cuspMap q p)) = ENNReal.ofReal r →
+          DifferentialGeometry.Geometry.Measure.ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hstart.trans_le ht))
+            (postMetric F.observation t)) (map t ht (Tr.cuspMap q p)) r <
+            ENNReal.ofReal (w * r ^ 3) := by
+  have hD : ((∀ t (ht : start ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (map t ht) (sourceSlice Ω t)) ∧
+      (∀ t (ht : start ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => map t ht x)) ∧
+      (∀ t, start ≤ t → riemannianBallOf H.metric H.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
+      (∀ t (ht : start ≤ t),
+        let h := H.metric; let error := fun p : H.Carrier =>
+          ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) p) ℝ).symm.toContinuousLinearMap.comp
+            ((t⁻¹ : ℝ) • localPullInner (postMetric F.observation t) (map t ht) p - h.inner p)).uncurryLeft;
+        ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
+          ∀ p ∈ riemannianBallOf h H.basepoint (2 * (α t)⁻¹),
+            tensor0SFiberNorm h p (2 + k) (iteratedMetricCovariantDerivative h 2 error k p) < α t) ∧
+      (∀ t, start ≤ t → 0 < α t) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε)) :=
+    ⟨hsmooth, hemb, hball, fun t ht => by intro h error k hk p hp; exact hck t ht k hk p hp,
+      hpos, hdecay⟩
+  obtain ⟨c₀, hc₀, T₁, hT⟩ := hTrans_of_curv hstart hD (hUp hstart hD)
+    (hLow hstart hD (hC0 hstart hD))
+  choose A hA0 hA using fun q : Fin Tr.count => cusp_window_volume_le Tr q
+  choose D hD0 hDd using fun q : Fin Tr.count => exists_edist_cusp_le Tr H.basepoint q
+  set As : ℝ := 1 + ∑ q, A q with hAs
+  set Ds : ℝ := ∑ q, D q with hDs
+  have : 0 ≤ ∑ q, A q := Finset.sum_nonneg fun q _ => hA0 q
+  have : 0 ≤ Ds := Finset.sum_nonneg fun q _ => hD0 q
+  have : 0 < As := by linarith
+  intro w hw
+  have hε : 0 < w * c₀ ^ 3 / (16 * As) := by positivity
+  obtain ⟨N, hN⟩ := (Real.tendsto_exp_neg_atTop_nhds_zero.eventually
+    (gt_mem_nhds hε)).exists_forall_of_atTop
+  refine ⟨max 5 (N + 4), fun L hL => ?_⟩
+  set s0 := max 5 (N + 4) with hs0def
+  have : (5 : ℝ) ≤ s0 := le_max_left _ _
+  have : N + 4 ≤ s0 := le_max_right _ _
+  set R : ℝ := Ds + s0 + L with hR
+  have : 0 ≤ R := by positivity
+  obtain ⟨T₂, hT₂⟩ := hdecay (1 / (R + 1)) (by positivity)
+  refine ⟨max T₁ T₂, fun t ht hTt q p hsl hsu r hr hcr => ?_⟩
+  have hαt := hpos t ht
+  have : R < (α t)⁻¹ := by
+    have h1 : α t < 1 / (R + 1) := hT₂ t ((le_max_right _ _).trans hTt)
+    have : R + 1 < (α t)⁻¹ := by
+      rw [lt_inv_comm₀ (by positivity) hαt]
+      simpa [one_div] using h1
+    linarith
+  have : D q ≤ Ds :=
+    Finset.single_le_sum (f := D) (fun j _ => hD0 j) (Finset.mem_univ q)
+  have : A q ≤ ∑ j, A j :=
+    Finset.single_le_sum (f := A) (fun j _ => hA0 j) (Finset.mem_univ q)
+  have hy : Tr.cuspMap q p ∈ riemannianBallOf H.metric H.basepoint (α t)⁻¹ := by
+    change riemannianEDistOf H.metric H.basepoint (Tr.cuspMap q p) < ENNReal.ofReal (α t)⁻¹
+    refine (hDd q p).trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 ?_)
+    linarith
+  obtain ⟨hlow, hup, hvol⟩ := hT t ht ((le_max_left _ _).trans hTt) _ hy
+  obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds _ _ hc₀ hlow hup hr hcr
+  have hv := hvol r hr hr8
+  have hs4 : (4 : ℝ) < p.2.val 0 := by linarith
+  have : DifferentialGeometry.Geometry.Measure.ballVolume H.metric (Tr.cuspMap q p) 4 ≤
+      ENNReal.ofReal (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4))) := by
+    unfold DifferentialGeometry.Geometry.Measure.ballVolume
+    refine (MeasureTheory.measure_mono ((riemannianBallOf_subset_cuspMap_height_window Tr q p (by norm_num) hs4).trans ?_)).trans
+      (hA q _ _ (by linarith) (by linarith))
+    refine image_mono fun z hz => ?_
+    have hz' := abs_lt.mp (show |z.2.val 0 - p.2.val 0| < 4 from hz)
+    exact ⟨by linarith [hz'.1], by linarith [hz'.2]⟩
+  have hexp : Real.exp (-(p.2.val 0 - 4)) < w * c₀ ^ 3 / (16 * As) := hN _ (by linarith)
+  have hexp0 : 0 < Real.exp (-(p.2.val 0 - 4)) := Real.exp_pos _
+  have hnum : 2 * (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4))) <
+      w * r ^ 3 := by
+    have : c₀ ^ 3 ≤ r ^ 3 := pow_le_pow_left₀ hc₀.le hr1 3
+    have : 16 * As * Real.exp (-(p.2.val 0 - 4)) < w * c₀ ^ 3 := by
+      rw [lt_div_iff₀ (by positivity)] at hexp; linarith
+    have : A q * Real.exp (-(p.2.val 0 - 4)) ≤ As * Real.exp (-(p.2.val 0 - 4)) :=
+      mul_le_mul_of_nonneg_right (by linarith) hexp0.le
+    nlinarith
+  calc DifferentialGeometry.Geometry.Measure.ballVolume _ (map t ht (Tr.cuspMap q p)) r
+      ≤ ENNReal.ofReal 2 * DifferentialGeometry.Geometry.Measure.ballVolume H.metric (Tr.cuspMap q p) 4 := hv
+    _ ≤ ENNReal.ofReal 2 * ENNReal.ofReal
+          (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4))) := by
+        gcongr
+    _ = ENNReal.ofReal
+          (2 * (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4)))) :=
+        (ENNReal.ofReal_mul (by norm_num)).symm
+    _ < ENNReal.ofReal (w * r ^ 3) :=
+        (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 hnum
+
+end DifferentialGeometry.RicciFlow.LongTime

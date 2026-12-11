@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import Mathlib.Analysis.Normed.Operator.Extend
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.GradientPairing
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -13,17 +17,16 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
+namespace DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -170,7 +173,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M]
   in
-private lemma exists_gradSupBound
+lemma exists_gradSupBound
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : M,
         Real.sqrt (g.inner x (gradFun (I := I) g ρα x)
@@ -415,13 +418,50 @@ theorem norm_gradInnerSmooth_le
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
 
 omit [NeZero (Module.finrank ℝ E)] in
+private lemma smoothToLp_grad_eq_gradInnerSmooth
+    (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯)
+    (v : SmoothScalar g)
+    (h : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M =>
+      g.inner x (gradFun (I := I) g ρα x) (gradFun (I := I) g v.toFun x))) :
+    LaplacianDomain.smoothToLp (I := I) (M := M) g
+      ⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
+        (gradFun (I := I) g v.toFun x)), h⟩ =
+      gradInnerSmooth (I := I) (M := M) g ρα v := by
+  apply MeasureTheory.Lp.ext
+  rw [LaplacianDomain.smoothToLp_apply]
+  filter_upwards [MemLp.coeFn_toLp
+      ((⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
+        (gradFun (I := I) g v.toFun x)), h⟩ : SmoothScalar g).memLp_two),
+    gradInnerSmooth_coeFn (I := I) (M := M) g ρα v] with x hx hx'
+  rw [hx, hx']
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem gradInnerSmooth_norm_le
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : SmoothScalar g),
-      ‖gradInnerSmooth (I := I) (M := M) g ρα v‖ ≤ C * ‖v‖ :=
-  ⟨gradSupBound (I := I) (M := M) g ρα,
-    gradSupBound_nonneg (I := I) (M := M) g ρα,
-    norm_gradInnerSmooth_le (I := I) (M := M) g ρα⟩
+      ‖gradInnerSmooth (I := I) (M := M) g ρα v‖ ≤ C * ‖v‖ := by
+  obtain ⟨T, hT, C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_gradInnerCLM
+      (I := I) (M := M) g (gradG (I := I) g ρα)
+  refine ⟨C, hC_nn, fun v => ?_⟩
+  have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M =>
+      g.inner x (gradFun (I := I) g ρα x) (gradFun (I := I) g v.toFun x)) :=
+    DifferentialGeometry.Geometry.Operator.contMDiff_g_inner_of_smooth_sections
+      (I := I) (M := M) g (gradG (I := I) g ρα)
+      (gradG (I := I) g ⟨v.toFun, v.smooth⟩)
+  have hTv : T (smoothToH1Compl (I := I) (M := M) g v) =
+      gradInnerSmooth (I := I) (M := M) g ρα v := by
+    rw [hT v]
+    change LaplacianDomain.smoothToLp (I := I) (M := M) g
+      ⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
+        (gradFun (I := I) g v.toFun x)), hsm⟩ =
+      gradInnerSmooth (I := I) (M := M) g ρα v
+    exact smoothToLp_grad_eq_gradInnerSmooth (I := I) (M := M) g ρα v hsm
+  calc ‖gradInnerSmooth (I := I) (M := M) g ρα v‖ =
+        ‖T (smoothToH1Compl (I := I) (M := M) g v)‖ := by rw [hTv]
+    _ ≤ C * ‖smoothToH1Compl (I := I) (M := M) g v‖ := hC _
+    _ = C * ‖v‖ := by
+        rw [smoothToH1Compl_apply, UniformSpace.Completion.norm_coe]
 
 noncomputable def gradInnerCLMOnSmooth
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :
@@ -436,27 +476,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     (v : SmoothScalar g) :
     gradInnerCLMOnSmooth (I := I) (M := M) g ρα v =
       gradInnerSmooth (I := I) (M := M) g ρα v := rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (UniformSpace.Completion.toComplL :
-      SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing
-      (UniformSpace.Completion.toComplL :
-        SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
 
 noncomputable def gradInnerCLM
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :
@@ -476,12 +495,12 @@ theorem gradInnerCLM_smoothToH1Compl
   have h := ContinuousLinearMap.extend_eq
     (gradInnerCLMOnSmooth (I := I) (M := M) g ρα)
     (e := UniformSpace.Completion.toComplL)
-    (denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
+    (DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
+    (DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
   exact h
 
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM
 
 end

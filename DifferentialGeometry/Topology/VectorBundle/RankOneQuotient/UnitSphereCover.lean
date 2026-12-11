@@ -1,27 +1,9 @@
-import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
-import DifferentialGeometry.Topology.Manifold.CoveringAtlas
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+module
 
-/-!
-# The unit sphere bundle of a rank-one bundle as a smooth surface
+public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
+public import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
 
-Lane LFR54-Q0, group G2. Let `V → B` be a smooth Riemannian vector bundle of rank one over a
-manifold modelled on `EB`. Its unit sphere bundle `S(V) = {z // ‖z.2‖ = 1}` is a double cover of
-`B`; X112's `unitTangentCoverHomeomorph` identifies it (for compact Hausdorff `B` and an oriented
-total space) with the tangent orientation cover, so the projection is a local homeomorphism
-(`isLocalHomeomorph_unitSphere_proj`). With the covering atlas of a local homeomorphism
-`hp` (`coveringChartedSpace`):
-
-* `S(V)` is a smooth manifold and the projection is a local diffeomorphism
-  (`isLocalDiffeomorph_unitSphere_proj`) with identity differential (`mfderiv_unitSphere_proj`);
-* the inclusion `S(V) → TotalSpace F V` is smooth (`contMDiff_unitSphere_val`): near a point it is
-  the smooth unit frame through its value composed with the projection;
-* the fibre involution `τ z = -z` (`unitSphereNeg`) is a smooth free involution with identity
-  differential (`contMDiff_unitSphereNeg`, `mfderiv_unitSphereNeg`);
-* `S(V)` is compact (`unitSphere_compactSpace`) and, when its carrier set is preconnected,
-  connected (`unitSphere_connectedSpace`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -38,8 +20,7 @@ section Involution
 
 variable {F : Type*} {B : Type*} {V : B → Type*} [∀ b, NormedAddCommGroup (V b)]
 
-/-- The fibre involution `z ↦ -z` of the unit sphere bundle. -/
-def unitSphereNeg (z : {z : TotalSpace F V // ‖z.2‖ = 1}) : {z : TotalSpace F V // ‖z.2‖ = 1} :=
+@[expose] def unitSphereNeg (z : {z : TotalSpace F V // ‖z.2‖ = 1}) : {z : TotalSpace F V // ‖z.2‖ = 1} :=
   ⟨⟨z.val.proj, -z.val.2⟩, by simpa using z.property⟩
 
 @[simp] theorem unitSphereNeg_val_proj (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
@@ -80,7 +61,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- A smooth Riemannian bundle is a continuous Riemannian bundle. -/
 theorem isContinuousRiemannianBundle_of_contMDiff {EB : Type*} [NormedAddCommGroup EB]
     [NormedSpace ℝ EB] [ChartedSpace EB B] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V] :
     IsContinuousRiemannianBundle F V := by
@@ -88,13 +68,11 @@ theorem isContinuousRiemannianBundle_of_contMDiff {EB : Type*} [NormedAddCommGro
     (IB := 𝓘(ℝ, EB)) (n := ∞) (F := F) (E := V)
   exact ⟨g, hg.continuous, heq⟩
 
-/-- The unit sphere bundle over a compact base is compact. -/
 theorem unitSphere_compactSpace [FiniteDimensional ℝ F] [CompactSpace B]
     [IsContinuousRiemannianBundle F V] :
     CompactSpace {z : TotalSpace F V // ‖z.2‖ = 1} :=
   isCompact_iff_compactSpace.mp (isCompact_sphereBundle (F := F) (V := V) 1)
 
-/-- A preconnected unit sphere bundle of a rank-one bundle over a nonempty base is connected. -/
 theorem unitSphere_connectedSpace [Nonempty B] (h1 : finrank ℝ F = 1)
     (hS : IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) :
     ConnectedSpace {z : TotalSpace F V // ‖z.2‖ = 1} := by
@@ -102,11 +80,10 @@ theorem unitSphere_connectedSpace [Nonempty B] (h1 : finrank ℝ F = 1)
     isPreconnected_iff_preconnectedSpace.mp hS
   let x : B := Classical.choice inferInstance
   obtain ⟨u, hu⟩ := exists_norm_eq_one_of_finrank_eq_one
-    ((finrank_fiber (F := F) (V := V) x).trans h1)
+    ((finrank_fiber_eq (F := F) (V := V) x).trans h1)
   exact { toPreconnectedSpace := unitPreconnected, toNonempty := ⟨⟨⟨x, u⟩, hu⟩⟩ }
 
-/-- The fibre involution of `S(V)` is continuous. -/
-theorem continuous_unitSphereNeg : Continuous (unitSphereNeg (F := F) (V := V)) := by
+private theorem continuous_unitSphereNeg : Continuous (unitSphereNeg (F := F) (V := V)) := by
   refine Continuous.subtype_mk (continuous_iff_continuousAt.mpr fun z => ?_) _
   rw [FiberBundle.continuousAt_totalSpace]
   refine ⟨((FiberBundle.continuous_proj F V).comp continuous_subtype_val).continuousAt, ?_⟩
@@ -134,9 +111,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDime
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)]
 
-/-- **T1.** The projection of the unit sphere bundle of an oriented rank-one total space over a
-compact Hausdorff two-dimensional base is a local homeomorphism (through X112's identification with
-the tangent orientation cover). -/
 theorem isLocalHomeomorph_unitSphere_proj [CompactSpace B] [T2Space B]
     [IsContinuousRiemannianBundle F V] (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) :
@@ -153,7 +127,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {V : B → Type*} [TopologicalSpace (TotalSpace F V)] [∀ b, NormedAddCommGroup (V b)]
   (hp : IsLocalHomeomorph (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj))
 
-/-- In the covering atlas the chart at `z` is the base chart at `proj z` composed with `proj`. -/
 theorem unitSphere_extChartAt_eq (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     letI := coveringChartedSpace (H := EB) hp
     (extChartAt 𝓘(ℝ, EB) z : {z : TotalSpace F V // ‖z.2‖ = 1} → EB) =
@@ -164,8 +137,7 @@ theorem unitSphere_extChartAt_eq (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
   change 𝓘(ℝ, EB) (coveringChart hp z w) = 𝓘(ℝ, EB) (chartAt EB z.val.proj w.val.proj)
   rw [coveringChart_apply]
 
-/-- A self-map of `S(V)` over the identity of `B` is the identity in covering charts. -/
-theorem unitSphere_writtenInExtChartAt_eq_of_proj
+private theorem unitSphere_writtenInExtChartAt_eq_of_proj
     {f : {z : TotalSpace F V // ‖z.2‖ = 1} → {z : TotalSpace F V // ‖z.2‖ = 1}}
     (hf : ∀ z, (f z).val.proj = z.val.proj) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     letI := coveringChartedSpace (H := EB) hp
@@ -178,8 +150,7 @@ theorem unitSphere_writtenInExtChartAt_eq_of_proj
   rw [unitSphere_extChartAt_eq (EB := EB) hp (f z)]
   simp only [hf]
 
-/-- The projection written in covering charts is the identity near the base point. -/
-theorem unitSphere_writtenInExtChartAt_proj_eventuallyEq
+private theorem unitSphere_writtenInExtChartAt_proj_eventuallyEq
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     letI := coveringChartedSpace (H := EB) hp
     writtenInExtChartAt 𝓘(ℝ, EB) 𝓘(ℝ, EB) z
@@ -197,20 +168,17 @@ theorem unitSphere_writtenInExtChartAt_proj_eventuallyEq
 
 variable [IsManifold 𝓘(ℝ, EB) ∞ B]
 
-/-- `S(V)` with the covering atlas is a smooth manifold. -/
 theorem unitSphere_isManifold :
     letI := coveringChartedSpace (H := EB) hp
     IsManifold 𝓘(ℝ, EB) ∞ {z : TotalSpace F V // ‖z.2‖ = 1} :=
   covering_isManifold hp 𝓘(ℝ, EB)
 
-/-- The projection of `S(V)` is a local diffeomorphism. -/
 theorem isLocalDiffeomorph_unitSphere_proj :
     letI := coveringChartedSpace (H := EB) hp
     IsLocalDiffeomorph 𝓘(ℝ, EB) 𝓘(ℝ, EB) ∞
       (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj) :=
   covering_projection_isLocalDiffeomorph hp 𝓘(ℝ, EB)
 
-/-- The differential of the projection of `S(V)` is the identity in covering charts. -/
 theorem mfderiv_unitSphere_proj (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     letI := coveringChartedSpace (H := EB) hp
     mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj) z =
@@ -223,8 +191,7 @@ theorem mfderiv_unitSphere_proj (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
   rw [hd.mfderiv_abuse, modelWithCornersSelf_coe, range_id, fderivWithin_univ,
     (unitSphere_writtenInExtChartAt_proj_eventuallyEq (EB := EB) hp z).fderiv_eq, fderiv_id]
 
-/-- A smooth self-map of `S(V)` over the identity of `B` has identity differential. -/
-theorem mfderiv_unitSphere_eq_id_of_proj
+private theorem mfderiv_unitSphere_eq_id_of_proj
     {f : {z : TotalSpace F V // ‖z.2‖ = 1} → {z : TotalSpace F V // ‖z.2‖ = 1}}
     (hf : ∀ z, (f z).val.proj = z.val.proj) (z : {z : TotalSpace F V // ‖z.2‖ = 1})
     (hfd : letI := coveringChartedSpace (H := EB) hp
@@ -244,7 +211,6 @@ theorem mfderiv_unitSphere_eq_id_of_proj
 variable [∀ b, InnerProductSpace ℝ (V b)] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- The fibre involution of `S(V)` is smooth. -/
 theorem contMDiff_unitSphereNeg :
     letI := coveringChartedSpace (H := EB) hp
     ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, EB) ∞ (unitSphereNeg (F := F) (V := V)) := by
@@ -254,7 +220,6 @@ theorem contMDiff_unitSphereNeg :
     (continuous_unitSphereNeg.continuousAt)
   exact (covering_projection_contMDiff hp 𝓘(ℝ, EB)) z
 
-/-- The fibre involution of `S(V)` has identity differential in covering charts. -/
 theorem mfderiv_unitSphereNeg (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     letI := coveringChartedSpace (H := EB) hp
     mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) (unitSphereNeg (F := F) (V := V)) z =
@@ -265,9 +230,7 @@ theorem mfderiv_unitSphereNeg (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
 
 variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
 
-/-- **The inclusion `S(V) → TotalSpace F V` is smooth** for the covering atlas: near a point it
-agrees with the smooth unit frame through its value, composed with the projection. -/
-theorem contMDiff_unitSphere_val (h1 : finrank ℝ F = 1) :
+private theorem contMDiff_unitSphere_val (h1 : finrank ℝ F = 1) :
     letI := coveringChartedSpace (H := EB) hp
     ContMDiff 𝓘(ℝ, EB) (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞
       (Subtype.val : {z : TotalSpace F V // ‖z.2‖ = 1} → TotalSpace F V) := by
@@ -301,7 +264,7 @@ theorem contMDiff_unitSphere_val (h1 : finrank ℝ F = 1) :
   filter_upwards [hπ.continuousAt (hU.mem_nhds hb), hinner.eventually (lt_mem_nhds hpos)]
     with w hwU hwp
   have hex : ‖e 0 w.val.proj‖ = 1 := (hon w.val.proj hwU).norm_eq_one 0
-  have hrank : finrank ℝ (V w.val.proj) = 1 := (finrank_fiber (F := F) (V := V) _).trans h1
+  have hrank : finrank ℝ (V w.val.proj) = 1 := (finrank_fiber_eq (F := F) (V := V) _).trans h1
   rcases eq_or_eq_neg_of_finrank_eq_one hrank hex w.property with hh | hh
   · exact congrArg (fun v => (⟨w.val.proj, v⟩ : TotalSpace F V)) hh
   · have hn : ⟪w.val.2, e 0 w.val.proj⟫_ℝ = -1 := by
@@ -310,5 +273,34 @@ theorem contMDiff_unitSphere_val (h1 : finrank ℝ F = 1) :
     norm_num at hwp
 
 end Smooth
+
+section Package
+
+variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {B : Type*} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
+  {V : B → Type*} [TopologicalSpace (TotalSpace F V)]
+  [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
+  [FiberBundle F V] [VectorBundle ℝ F V]
+  [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
+
+theorem unitMap_package_of_diffeomorph {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
+    {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] (h1 : finrank ℝ F = 1)
+    (hp : IsLocalHomeomorph (fun z : {z : TotalSpace F V // ‖z.2‖ = 1} => z.val.proj))
+    (Φ : letI := coveringChartedSpace (H := EB) hp
+      M ≃ₘ⟮IM, 𝓘(ℝ, EB)⟯ {z : TotalSpace F V // ‖z.2‖ = 1}) :
+    ContMDiff IM (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞ (fun x => (Φ x).val) ∧
+      (∀ x, ‖(Φ x).val.2‖ = 1) ∧ Function.Injective (fun x => (Φ x).val) ∧
+      (∀ z : TotalSpace F V, ‖z.2‖ = 1 → ∃ x, (Φ x).val = z) ∧
+      IsLocalDiffeomorph IM 𝓘(ℝ, EB) ∞ (fun x => (Φ x).val.proj) := by
+  let _ := coveringChartedSpace (H := EB) hp
+  let _ : IsManifold 𝓘(ℝ, EB) ∞ {z : TotalSpace F V // ‖z.2‖ = 1} := unitSphere_isManifold hp
+  refine ⟨(contMDiff_unitSphere_val (EB := EB) hp h1).comp Φ.contMDiff, fun x => (Φ x).property,
+    Subtype.val_injective.comp Φ.injective, fun z hz => ⟨Φ.symm ⟨z, hz⟩, by simp⟩,
+    fun x => IsLocalDiffeomorphAt.comp (P := B) 𝓘(ℝ, EB) (Φ.isLocalDiffeomorph x)
+      (isLocalDiffeomorph_unitSphere_proj (EB := EB) hp (Φ x))⟩
+
+end Package
 
 end DifferentialGeometry.Topology.VectorBundle.RankOneQuotient

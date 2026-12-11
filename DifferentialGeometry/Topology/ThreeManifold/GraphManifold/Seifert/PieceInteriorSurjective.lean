@@ -1,26 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.VertexGroupInjective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+module
 
-/-!
-# Pushing closed pieces into their interiors
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
 
-Finite disjoint boundary collars provide a jointly continuous inward deformation.
-The compact half-height strips control its support and the basepoint track stays interior.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology GC.GraphManifold GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.Manifold Set Topology
 open scoped ContinuousMap unitInterval
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
 
@@ -28,16 +24,10 @@ def pieceInteriorToPiece (i : Fin G.components.count) :
     C(G.cutCarrier.pieceInterior (G.components.piece i), G.components.piece i) :=
   ⟨fun x => ⟨x.1, x.2.1⟩, continuous_subtype_val.subtype_mk (fun x => x.2.1)⟩
 
-private def collarHeightPush (t : unitInterval) (s : EuclideanHalfSpace 1) :
+def collarHeightPush (t : unitInterval) (s : EuclideanHalfSpace 1) :
     EuclideanHalfSpace 1 :=
   halfSpaceOneHomeomorph.symm
     ⟨max (s.val 0) ((t : ℝ) / 4), s.property.trans (le_max_left _ _)⟩
-
-private theorem collarHeightPush_coordinate (t : unitInterval) (s : EuclideanHalfSpace 1) :
-    (collarHeightPush t s).val 0 = max (s.val 0) ((t : ℝ) / 4) := by
-  exact congrArg Subtype.val
-    (halfSpaceOneHomeomorph.apply_symm_apply
-      ⟨max (s.val 0) ((t : ℝ) / 4), s.property.trans (le_max_left _ _)⟩)
 
 private theorem continuous_collarHeightPush :
     Continuous (fun p : unitInterval × EuclideanHalfSpace 1 => collarHeightPush p.1 p.2) := by
@@ -51,7 +41,7 @@ private theorem collarHeightPush_fixed (t : unitInterval) (s : EuclideanHalfSpac
   apply halfSpaceOneHomeomorph.injective
   apply Subtype.ext
   change (collarHeightPush t s).val 0 = s.val 0
-  rw [collarHeightPush_coordinate]
+  rw [show (collarHeightPush t s).val 0 = max (s.val 0) ((t : ℝ) / 4) from congrArg Subtype.val (halfSpaceOneHomeomorph.apply_symm_apply ⟨max (s.val 0) ((t : ℝ) / 4), s.property.trans (le_max_left _ _)⟩)]
   apply max_eq_left
   have ht := t.property.2
   linarith
@@ -60,12 +50,12 @@ private theorem collarHeightPush_source (t : unitInterval)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
     (p.1, collarHeightPush t p.2) ∈ halfCollarSource := by
   change (collarHeightPush t p.2).val 0 < 1
-  rw [collarHeightPush_coordinate]
+  rw [show (collarHeightPush t p.2).val 0 = max (p.2.val 0) ((t : ℝ) / 4) from congrArg Subtype.val (halfSpaceOneHomeomorph.apply_symm_apply ⟨max (p.2.val 0) ((t : ℝ) / 4), p.2.property.trans (le_max_left _ _)⟩)]
   apply max_lt hp
   have ht := t.property.2
   linarith
 
-private def collarPush {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
+def collarPush {C : CompactCarrier.{u}} {n : ℕ} (T : Geometrization.GraphPresentation.BoundaryTori C n)
     (t : unitInterval) (x : C.Carrier) : C.Carrier := by
   classical
   exact if h : ∃ j, x ∈ (T.collar j).target then
@@ -75,7 +65,7 @@ private def collarPush {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
   else x
 
 private theorem collarPush_formula {C : CompactCarrier.{u}} {n : ℕ}
-    (T : BoundaryTori C n) (t : unitInterval) (j : Fin n) (x : C.Carrier)
+    (T : Geometrization.GraphPresentation.BoundaryTori C n) (t : unitInterval) (j : Fin n) (x : C.Carrier)
     (hx : x ∈ (T.collar j).target) :
     collarPush T t x = T.collar j
       (((T.collar j).symm x).1, collarHeightPush t ((T.collar j).symm x).2) := by
@@ -86,8 +76,8 @@ private theorem collarPush_formula {C : CompactCarrier.{u}} {n : ℕ}
     exact (T.disjoint hne).le_bot ⟨hex.choose_spec, hx⟩
   simp only [collarPush, dite_eq_left hex, hj]
 
-private theorem continuous_collarPush {C : CompactCarrier.{u}} {n : ℕ}
-    (T : BoundaryTori C n) :
+theorem continuous_collarPush {C : CompactCarrier.{u}} {n : ℕ}
+    (T : Geometrization.GraphPresentation.BoundaryTori C n) :
     Continuous (fun p : unitInterval × C.Carrier => collarPush T p.1 p.2) := by
   classical
   let K : Set C.Carrier := ⋃ j, T.collar j ''
@@ -103,7 +93,7 @@ private theorem continuous_collarPush {C : CompactCarrier.{u}} {n : ℕ}
   have hK : IsClosed K := by
     apply isClosed_iUnion_of_finite
     intro j
-    exact (isCompact_halfCollar_half.image_of_continuousOn
+    exact (DifferentialGeometry.Topology.ThreeManifold.Geometrization.isCompact_halfCollar_le.image_of_continuousOn
       ((T.collar j).toOpenPartialHomeomorph.continuousOn.mono (hs j))).isClosed
   have hfix (t : unitInterval) (x : C.Carrier) (hx : x ∉ K) : collarPush T t x = x := by
     by_cases hex : ∃ j, x ∈ (T.collar j).target
@@ -154,11 +144,11 @@ private theorem collarHeightPush_zero (s : EuclideanHalfSpace 1) :
   apply halfSpaceOneHomeomorph.injective
   apply Subtype.ext
   change (collarHeightPush 0 s).val 0 = s.val 0
-  rw [collarHeightPush_coordinate]
+  rw [show (collarHeightPush 0 s).val 0 = max (s.val 0) ((0 : ℝ) / 4) from congrArg Subtype.val (halfSpaceOneHomeomorph.apply_symm_apply ⟨max (s.val 0) ((0 : ℝ) / 4), s.property.trans (le_max_left _ _)⟩)]
   simpa using max_eq_left s.property
 
 private theorem collarPush_zero {C : CompactCarrier.{u}} {n : ℕ}
-    (T : BoundaryTori C n) (x : C.Carrier) : collarPush T 0 x = x := by
+    (T : Geometrization.GraphPresentation.BoundaryTori C n) (x : C.Carrier) : collarPush T 0 x = x := by
   classical
   by_cases hex : ∃ j, x ∈ (T.collar j).target
   · obtain ⟨j, hj⟩ := hex
@@ -167,7 +157,7 @@ private theorem collarPush_zero {C : CompactCarrier.{u}} {n : ℕ}
   · simp only [collarPush, dite_eq_right hex]
 
 private theorem collarPush_interior {C : CompactCarrier.{u}} {n : ℕ}
-    (T : BoundaryTori C n) (hb : C.model.boundary C.Carrier = T.image)
+    (T : Geometrization.GraphPresentation.BoundaryTori C n) (hb : C.model.boundary C.Carrier = T.image)
     (t : unitInterval) (x : C.Carrier)
     (h : C.model.IsInteriorPoint x ∨ 0 < (t : ℝ)) :
     C.model.IsInteriorPoint (collarPush T t x) := by
@@ -199,7 +189,8 @@ private theorem collarPush_interior {C : CompactCarrier.{u}} {n : ℕ}
       (T.collar j).toOpenPartialHomeomorph.injOn hk hp' (heq.trans hformula)
     have hz : max (p.2.val 0) ((t : ℝ) / 4) = 0 := by
       have heh := congrArg (fun q : Torus × EuclideanHalfSpace 1 => q.2.val 0) he
-      simpa only [collarHeightPush_coordinate, halfZero, GC.Endpoint.halfPoint] using heh.symm
+      have hcoord : (collarHeightPush t p.2).val 0 = max (p.2.val 0) ((t : ℝ) / 4) := congrArg Subtype.val (halfSpaceOneHomeomorph.apply_symm_apply ⟨max (p.2.val 0) ((t : ℝ) / 4), p.2.property.trans (le_max_left _ _)⟩)
+      simpa only [hcoord, halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint] using heh.symm
     rcases h with hx | ht
     · have hle : p.2.val 0 ≤ 0 := by
         have hm := le_max_left (p.2.val 0) ((t : ℝ) / 4)
@@ -279,6 +270,12 @@ def pieceInwardInteriorHomotopy (i : Fin G.components.count) :
     exact congrArg Subtype.val (G.pieceInwardPush_zero i (G.pieceInteriorToPiece i x))
   map_one_left x := rfl
 
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+
+variable {W : CompactCarrier.{u}} (G : DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation W)
+
 def pieceInteriorHomotopyEquiv (i : Fin G.components.count) :
     G.cutCarrier.pieceInterior (G.components.piece i) ≃ₕ G.components.piece i where
   toFun := G.pieceInteriorToPiece i
@@ -286,14 +283,19 @@ def pieceInteriorHomotopyEquiv (i : Fin G.components.count) :
   left_inv := ⟨(G.pieceInwardInteriorHomotopy i).symm⟩
   right_inv := ⟨(G.pieceInwardHomotopy i).symm⟩
 
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+
+variable {W : CompactCarrier.{u}} (G : TorusPresentation W)
+
 theorem surjective_pieceInteriorToPiece (i : Fin G.components.count)
     (y : G.cutCarrier.pieceInterior (G.components.piece i)) :
     Function.Surjective (FundamentalGroup.map (G.pieceInteriorToPiece i) y) := by
-  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (G.pieceInteriorHomotopyEquiv i)
-  change Function.Surjective (E.functor.map :
-    (FundamentalGroupoid.mk y ⟶ FundamentalGroupoid.mk y) →
-      (E.functor.obj (FundamentalGroupoid.mk y) ⟶
-        E.functor.obj (FundamentalGroupoid.mk y)))
-  exact (E.fullyFaithfulFunctor.map_bijective _ _).surjective
+  let E := FundamentalGroupoidFunctor.equivOfHomotopyEquiv (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.pieceInteriorHomotopyEquiv G i)
+  intro q
+  obtain ⟨p, hp⟩ := (E.fullyFaithfulFunctor.map_bijective (FundamentalGroupoid.mk y)
+    (FundamentalGroupoid.mk y)).surjective q.asHom
+  exact ⟨.of p, CategoryTheory.End.ext hp⟩
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

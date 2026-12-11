@@ -1,24 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeAssembly
+module
 
-/-!
-# Image and injectivity of the two-cone fold on the triangle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoCone
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import DifferentialGeometry.Analysis.Calculus.CircularArc
 
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §6, "separation
-is structural", two-cone shapes). On the triangle `T` every branch of `foldE₂` has an explicit
-image region (`foldE₂_cases`):
-* on `R₂`: `‖E - 3/2‖ < G(h)`; on `R₁`: `‖E + 3/2‖ < G(h)`;
-* on the lens: `‖E ∓ 3/2‖ ≥ G(h)` and `‖E‖ < 2`;
-* elsewhere: `‖E‖ = outerProfile y > 2` and `‖E ∓ 3/2‖ ≥ G(h)` (`foldE₂_image_inf`: below `Y₁` the
-  angle lies between those of `bridgeZeroC` and `bridgeOne`, above `Y₁` the outer profile exceeds
-  `3/2 + G(Y₁)`).
-Since `G(h) < 3/2` the regions are pairwise disjoint, and each branch is injective: the corners at
-the vertices by `coneRegion_injective` (and its swap `regionTwoC_injective`), `bridgeTwoC` because
-its two moduli fix `η₁, η₂` and hence the Fermi chart point on the side `Re ζ ≤ 0`
-(`bridgeTwoC_injective`, from `√K η₁ η₂ (1 - t₁ t₂) = Y [η₂(η₁² + y₁²) - t₁ η₁ (η₂² + y₂²)]`), and
-`cornerInfC` because the modulus fixes the height and the angle increases along horizontal lines
-(`cornerInfC_injective`). Hence `foldE₂` is injective on `T` (`foldE₂_injOn`) with values in
-`{‖u‖ < 3, Im u ≥ 0}` (`foldE₂_mem_target`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -27,9 +13,9 @@ noncomputable section
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
 
 variable (σ : ConeShape)
 
@@ -61,14 +47,14 @@ theorem re_pos_of_im_le {z : ℂ} (hz : z ∈ σ.triangle) (hzv : z ≠ σ.verte
 theorem ne_vertexTwo_of_domZeroC {w : ℂ} (hw : w ∈ σ.domZeroC) : w ≠ σ.vertexTwo := by
   rintro rfl
   have := hw.2
-  rw [discTwo, coneDisc_self, norm_zero, zero_re, add_zero] at this
+  rw [discTwo, Geometry.Hyperbolic.coneDisc_self, norm_zero, zero_re, add_zero] at this
   exact lt_irrefl _ this
 
 include hθ h₁ h₂ in
 theorem ne_vertexTwo_of_foldH_le {z : ℂ} (h : σ.foldH ≤ σ.etaTwoC z) : z ≠ σ.vertexTwo := by
   rintro rfl
   have h0 : σ.etaTwoC σ.vertexTwo = σ.vertexTwo.im := by
-    simp [etaTwoC, coneHeight, coneDisc_self]
+    simp [etaTwoC, Geometry.Hyperbolic.coneHeight, Geometry.Hyperbolic.coneDisc_self]
   have := σ.vertexTwo_im_lt_foldH hθ h₁ h₂
   linarith
 
@@ -298,7 +284,7 @@ theorem cornerInfC_injective {z z' : ℂ} (hz : z ∈ σ.triangle) (hz' : z' ∈
   have hder : ∀ s ∈ Icc (min 0 t) (max 0 t), ∃ D, 0 < D ∧
       HasDerivAt (fun u : ℝ => σ.angleInfC σ.blendWeight (z + (u : ℂ))) D s := by
     intro s hs
-    have hm := mem_Icc_minmax hs
+    have hm := Analysis.Calculus.add_mem_Icc_min_max hs
     set w := z + (s : ℂ) with hwdef
     have hwim : w.im = z.im := by simp [hwdef]
     have hwre : w.re = z.re + s := by simp [hwdef]
@@ -328,13 +314,13 @@ theorem cornerInfC_injective {z z' : ℂ} (hz : z ∈ σ.triangle) (hz' : z' ∈
     obtain ⟨d, hd, hdd⟩ := σ.exists_hasDerivAt_blendWeight hw1.1 hwv (fun _ => hwv2) hx0 hxW
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleInfC hθ hw1 hw0 hdd hd
       (σ.blendWeight_nonneg w) (σ.blendWeight_le_one w)
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     simp only [hwdef]
     push_cast
     ring_nf
   have ht0 : t = 0 := by
-    refine eq_zero_of_strictMonoOn hder ?_
+    refine Analysis.Calculus.eq_zero_of_hasDerivAt_pos hder ?_
     simp only [ofReal_zero, add_zero, ← hz't]
     exact hAA
   rw [hz't, ht0, ofReal_zero, add_zero]
@@ -447,6 +433,6 @@ theorem foldE₂_mem_target {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpθ : σ
 
 end Inj
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

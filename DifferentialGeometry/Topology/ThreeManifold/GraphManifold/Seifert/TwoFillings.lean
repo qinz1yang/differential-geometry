@@ -1,69 +1,22 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
+module
 
-/-!
-# Blocks with two fillings
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsDegrees
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SeamSurface
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.NeWord
+public import DifferentialGeometry.Topology.Algebra.Group.Product
+public import DifferentialGeometry.Topology.Algebra.Group.ZMod
 
-Chapter 6, packet K10d: the two-filling case `D²(p₁, p₂)` of `FilledBlockGoodness`.
-
-Algebra. A nonempty reduced word in a free product is not `1` (`neWord_prod_ne_one`, via
-`Monoid.CoprodI.Word.equiv`). In `TwoConeGroup p₁ p₂ = ℤ/p₁ ∗ ℤ/p₂` with generators `x`, `y`
-(`coneX`, `coneY`) and `p₁, p₂ ≥ 2`, the alternating word `(xy)^(n+1)` (`coneWord`) is reduced, so
-`xy` has infinite order (`coneXY_zpow_injective`). `TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂` is the
-iterated `Monoid.PushoutI` over `Bool` given by two applications of `seamVanKampen`. The inner
-pushout `OnceFilledGroup` glues the second solid torus `ℤ` to `F(a, b) × ℤ` (`h` generating `ℤ`)
-along `secondFillingEdge`: meridian `↦ 1` resp. `b^p₂ h^q₂`, longitude `↦` the generator resp.
-`b^r₂ h^s₂`. The outer one glues the first solid torus to it along `firstFillingEdge` (`a^p₁ h^q₁`,
-`a^r₁ h^s₁`). So it is `⟨a, b, h | h central, a^p₁ h^q₁, b^p₂ h^q₂⟩`. `twoFillingAbelian` maps it
-to `ℤ × (ℤ/p₁ ∗ ℤ/p₂)` by `h ↦ (p₁p₂, 1)`, `a ↦ (-q₁p₂, x)`, `b ↦ (-q₂p₁, y)` (`pantsDetect`, well
-defined by `onceFilledDetect_comp`, `twoFillingDetect_comp`). The free port
-`twoFillingPort : (m, n) ↦ (ab)^m h^n` goes to `(-(q₁p₂ + q₂p₁) m + p₁p₂ n, (xy)^m)`, hence
-`twoFillingPort_injective` for all `q, r, s`, and `twistedIBundlePort_injective` for `D²(2, 2)`.
-
-Topology. Every Seifert block is connected (`SeifertBlock.connectedSpace`), and every filling seam
-separates (`isSeparating_seam`). This holds because the solid torus owns only the left side of its
-seam (`pieceImage_inter_pieceComplImage_subset_of_owned`, `isSeparating_of_owned`, without
-`TwoSolidTori`'s hypothesis `count = 1`). So `seamVanKampen` applies to each seam of a
-two-filling block. The identification of π₁ with `TwoFillingGroup` is stated, not proved, as
-`TwoFillingDetection`: a homomorphism from π₁ of `W` at the free port to some
-`TwoFillingGroup` with `p₁, p₂ ≥ 2`, under which the port becomes `twoFillingPort` after an
-injective change of coordinates. From it `isGoodBlock_of_twoFillingDetection` and
-`twistedIBundle_isGoodBlock` follow, and `filledBlockGoodness_of_twoFillingDetection` reduces all
-of `FilledBlockGoodness` to `TwoFillingDetection` for two-filling blocks.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Multiplicative
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
-namespace GC.Seifert
-
-section Words
-variable {ι : Type*} {M : ι → Type*} [∀ i, Monoid (M i)]
-
-theorem neWord_prod_ne_one {i j : ι} (w : Monoid.CoprodI.NeWord M i j) : w.prod ≠ 1 := by
-  classical
-  intro h
-  have hw : w.toWord = Monoid.CoprodI.Word.empty := by
-    rw [← Monoid.CoprodI.Word.equiv.apply_symm_apply w.toWord]
-    change Monoid.CoprodI.Word.equiv w.prod = _
-    rw [h]
-    change (1 : Monoid.CoprodI M) • (Monoid.CoprodI.Word.empty : Monoid.CoprodI.Word M) = _
-    exact one_smul _ _
-  exact w.toList_ne_nil (congrArg Monoid.CoprodI.Word.toList hw)
-
-end Words
-
-theorem monoidHom_prod_ext {M N P : Type*} [MulOneClass M] [MulOneClass N] [Monoid P]
-    {f g : M × N →* P} (h1 : f.comp (MonoidHom.inl M N) = g.comp (MonoidHom.inl M N))
-    (h2 : f.comp (MonoidHom.inr M N) = g.comp (MonoidHom.inr M N)) : f = g := by
-  refine MonoidHom.ext fun x => ?_
-  have hx : x = MonoidHom.inl M N x.1 * MonoidHom.inr M N x.2 := by simp
-  rw [hx, map_mul, map_mul]
-  exact congrArg₂ (· * ·) (DFunLike.congr_fun h1 x.1) (DFunLike.congr_fun h2 x.2)
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 abbrev twoConeFactor (p₁ p₂ : ℕ) : Bool → Type
   | false => Multiplicative (ZMod p₁)
@@ -80,15 +33,11 @@ def coneX (p₁ p₂ : ℕ) : TwoConeGroup p₁ p₂ :=
 def coneY (p₁ p₂ : ℕ) : TwoConeGroup p₁ p₂ :=
   Monoid.CoprodI.of (i := true) (ofAdd 1 : Multiplicative (ZMod p₂))
 
-theorem ofAdd_one_ne_one {p : ℕ} (hp : 2 ≤ p) : (ofAdd 1 : Multiplicative (ZMod p)) ≠ 1 := by
-  have : Fact (1 < p) := ⟨hp⟩
-  simp
-
 def coneWord {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂) :
     ℕ → Monoid.CoprodI.NeWord (twoConeFactor p₁ p₂) false true
   | 0 => .append (.singleton (i := false) (ofAdd 1 : Multiplicative (ZMod p₁))
-      (ofAdd_one_ne_one hp₁)) (by decide)
-      (.singleton (i := true) (ofAdd 1 : Multiplicative (ZMod p₂)) (ofAdd_one_ne_one hp₂))
+      (DifferentialGeometry.Algebra.Group.ofAdd_one_ne_one hp₁)) (by decide)
+      (.singleton (i := true) (ofAdd 1 : Multiplicative (ZMod p₂)) (DifferentialGeometry.Algebra.Group.ofAdd_one_ne_one hp₂))
   | n + 1 => .append (coneWord hp₁ hp₂ n) (by decide) (coneWord hp₁ hp₂ 0)
 
 theorem coneWord_prod {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂) (n : ℕ) :
@@ -99,7 +48,7 @@ theorem coneWord_prod {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂
   | zero => rw [h0, zero_add, pow_one]
   | succ n ih => rw [coneWord, Monoid.CoprodI.NeWord.append_prod, ih, h0, ← pow_succ]
 
-theorem coneXY_zpow_injective {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂) :
+theorem coneX_mul_coneY_zpow_injective {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 ≤ p₂) :
     Function.Injective fun m : ℤ => (coneX p₁ p₂ * coneY p₁ p₂) ^ m := by
   intro m m' h
   simp only at h
@@ -109,10 +58,10 @@ theorem coneXY_zpow_injective {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ : 2 
   rcases Int.eq_nat_or_neg (m - m') with ⟨n, hn | hn⟩ <;> rw [hn] at h1
   · obtain ⟨n, rfl⟩ : ∃ k, n = k + 1 := Nat.exists_eq_add_one.2 (by omega)
     rw [zpow_natCast, ← coneWord_prod hp₁ hp₂] at h1
-    exact neWord_prod_ne_one _ h1
+    exact Monoid.CoprodI.NeWord.prod_ne_one _ h1
   · obtain ⟨n, rfl⟩ : ∃ k, n = k + 1 := Nat.exists_eq_add_one.2 (by omega)
     rw [zpow_neg, zpow_natCast, inv_eq_one, ← coneWord_prod hp₁ hp₂] at h1
-    exact neWord_prod_ne_one _ h1
+    exact Monoid.CoprodI.NeWord.prod_ne_one _ h1
 
 theorem coneX_zpow_self (p₁ p₂ : ℕ) : coneX p₁ p₂ ^ (p₁ : ℤ) = 1 := by
   rw [coneX, ← map_zpow, ← ofAdd_zsmul]
@@ -128,11 +77,11 @@ theorem coneX_pow_self (p₁ p₂ : ℕ) : coneX p₁ p₂ ^ p₁ = 1 := by
 theorem coneY_pow_self (p₁ p₂ : ℕ) : coneY p₁ p₂ ^ p₂ = 1 := by
   rw [← zpow_natCast, coneY_zpow_self]
 
-theorem seamLinearForm_apply (x y : ℤ) (g : SeamGroup) :
+theorem seamLinearForm_apply (x y : ℤ) (g : (Multiplicative ℤ × Multiplicative ℤ)) :
     seamLinearForm x y g = ofAdd (toAdd g.1 * x + toAdd g.2 * y) :=
   toAdd.injective (toAdd_seamLinearForm x y g)
 
-def secondFillingEdge (p q r s : ℤ) : ∀ i, SeamGroup →* filledBlockFactor i
+def secondFillingEdge (p q r s : ℤ) : ∀ i, (Multiplicative ℤ × Multiplicative ℤ) →* filledBlockFactor i
   | false => MonoidHom.snd _ _
   | true => MonoidHom.prod ((zpowersHom _ (FreeGroup.of 1)).comp (seamLinearForm p r))
       (seamLinearForm q s)
@@ -147,7 +96,7 @@ instance twoFillingFactorGroup (p q r s : ℤ) (i : Bool) : Group (twoFillingFac
   cases i <;> simp only [twoFillingFactor] <;> infer_instance
 
 def firstFillingEdge (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) :
-    ∀ i, SeamGroup →* twoFillingFactor p₂ q₂ r₂ s₂ i
+    ∀ i, (Multiplicative ℤ × Multiplicative ℤ) →* twoFillingFactor p₂ q₂ r₂ s₂ i
   | false => MonoidHom.snd _ _
   | true => (Monoid.PushoutI.of (φ := secondFillingEdge p₂ q₂ r₂ s₂) true).comp
       (MonoidHom.prod ((zpowersHom _ (FreeGroup.of 0)).comp (seamLinearForm p₁ r₁))
@@ -157,7 +106,7 @@ abbrev TwoFillingGroup (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) :=
   Monoid.PushoutI (firstFillingEdge p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂)
 
 def twoFillingPort (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) :
-    SeamGroup →* TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ :=
+    (Multiplicative ℤ × Multiplicative ℤ) →* TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ :=
   (Monoid.PushoutI.of (φ := firstFillingEdge p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) true).comp
     ((Monoid.PushoutI.of (φ := secondFillingEdge p₂ q₂ r₂ s₂) true).comp
       ((zpowersHom _ (FreeGroup.of 0 * FreeGroup.of 1)).prodMap (MonoidHom.id _)))
@@ -190,7 +139,7 @@ theorem onceFilledDetect_comp (p₁ p₂ : ℕ) (q₁ q₂ r₂ s₂ : ℤ) (i :
   cases i with
   | false => rfl
   | true =>
-    refine monoidHom_prod_ext (MonoidHom.ext_mint ?_) (MonoidHom.ext_mint ?_)
+    refine MonoidHom.prod_ext (MonoidHom.ext_mint ?_) (MonoidHom.ext_mint ?_)
     · refine Prod.ext (toAdd.injective ?_) ?_
       · simp [onceFilledDetect, secondFillingEdge, pantsDetect_apply, toAdd_seamLinearForm]
         ring
@@ -216,7 +165,7 @@ theorem twoFillingDetect_comp (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ :
   cases i with
   | false => rfl
   | true =>
-    refine monoidHom_prod_ext (MonoidHom.ext_mint ?_) (MonoidHom.ext_mint ?_)
+    refine MonoidHom.prod_ext (MonoidHom.ext_mint ?_) (MonoidHom.ext_mint ?_)
     · refine Prod.ext (toAdd.injective ?_) ?_
       · simp [twoFillingDetect, firstFillingEdge, onceFilledAbelian, onceFilledDetect,
           pantsDetect_apply, toAdd_seamLinearForm]
@@ -231,7 +180,7 @@ def twoFillingAbelian (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ) :
   Monoid.PushoutI.lift (twoFillingDetect p₁ p₂ q₁ r₁ s₁ q₂ r₂ s₂) _
     (twoFillingDetect_comp p₁ p₂ q₁ r₁ s₁ q₂ r₂ s₂)
 
-theorem twoFillingAbelian_port (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ) (v : SeamGroup) :
+theorem twoFillingAbelian_port (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ) (v : (Multiplicative ℤ × Multiplicative ℤ)) :
     twoFillingAbelian p₁ p₂ q₁ r₁ s₁ q₂ r₂ s₂ (twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ v) =
       pantsDetect p₁ p₂ q₁ q₂ ((FreeGroup.of 0 * FreeGroup.of 1) ^ toAdd v.1, v.2) := by
   simp [twoFillingAbelian, twoFillingPort, twoFillingDetect, onceFilledAbelian,
@@ -247,7 +196,7 @@ theorem twoFillingPort_injective {p₁ p₂ : ℕ} (hp₁ : 2 ≤ p₁) (hp₂ :
     pantsDetect_apply] at h'
   have h2 := congrArg Prod.snd h'
   simp only [map_zpow, map_mul, FreeGroup.lift_apply_of] at h2
-  have hm : toAdd v.1 = toAdd v'.1 := coneXY_zpow_injective hp₁ hp₂ h2
+  have hm : toAdd v.1 = toAdd v'.1 := coneX_mul_coneY_zpow_injective hp₁ hp₂ h2
   have h1 := congrArg (fun z => toAdd z.1) h'
   simp only [map_zpow, map_mul, FreeGroup.lift_apply_of, toAdd_mul, toAdd_zpow, toAdd_ofAdd,
     hm] at h1
@@ -263,14 +212,6 @@ namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (G : TorusPresentation W) (j : Fin G.pairing.count)
 
-theorem cutMap_mem_seamSurface_of_mem_block' {x : G.cutCarrier.Carrier}
-    (hx : x ∈ G.pairing.gluing.block j) : G.cutMap x ∈ G.seamSurface j := by
-  rcases hx with hx | hx
-  · refine ⟨(G.pairing.leftParam j).symm ⟨x, hx⟩, ?_⟩
-    rw [seamTorus_eq_cutMap, Homeomorph.apply_symm_apply]
-  · refine ⟨(G.pairing.matching j).symm ((G.pairing.rightParam j).symm ⟨x, hx⟩), ?_⟩
-    rw [seamTorus_eq_cutMap_right, Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
-
 theorem pieceImage_inter_pieceComplImage_subset_of_owned (i : Fin G.components.count)
     (hown : ∀ s : G.OwnedSide i, s.val = .inl j) :
     G.pieceImage i ∩ G.pieceComplImage i ⊆ G.seamSurface j := by
@@ -282,7 +223,7 @@ theorem pieceImage_inter_pieceComplImage_subset_of_owned (i : Fin G.components.c
       have hs := hown ⟨.inl k, hi⟩
       simp only [Sum.inl.injEq] at hs
       subst hs
-      exact G.cutMap_mem_seamSurface_of_mem_block' k (Or.inl hkl)
+      exact G.cutMap_mem_seamSurface_block (Or.inl hkl)
     · have hi : G.rightPiece k = i := G.eq_of_mem_piece (G.right_owned k hkr) hx
       exact absurd (hown ⟨.inr (.inl k), hi⟩) Sum.inr_ne_inl
 
@@ -292,7 +233,7 @@ theorem pathComponentIn_subset_pieceImage_of_inter {i : Fin G.components.count}
     pathComponentIn (G.seamSurface j)ᶜ p ⊆ G.pieceImage i := by
   have hcover : pathComponentIn (G.seamSurface j)ᶜ p ⊆ G.pieceImage i ∪ G.pieceComplImage i := by
     intro w _
-    obtain ⟨x, rfl⟩ := G.surjective_cutMap w
+    obtain ⟨x, rfl⟩ := G.cutMap_surjective w
     by_cases hx : x ∈ G.components.piece i
     · exact Or.inl ⟨x, hx, rfl⟩
     · exact Or.inr ⟨x, hx, rfl⟩
@@ -318,7 +259,7 @@ end TorusPresentation
 
 namespace SeifertBlock
 
-variable {W : CompactCarrier.{u}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
 
 theorem connectedSpace (B : SeifertBlock W d) : ConnectedSpace W.Carrier := by
   have himage : ∀ i, IsConnected (B.presentation.pieceImage i) := fun i =>
@@ -331,7 +272,7 @@ theorem connectedSpace (B : SeifertBlock W d) : ConnectedSpace W.Carrier := by
     cases o with
     | none => simpa [s] using (himage (B.piece none)).isPreconnected
     | some m =>
-      refine ((himage _).union ⟨B.presentation.seamTorus (B.seam m) torusBase, ?_, ?_⟩
+      refine ((himage _).union ⟨B.presentation.seamTorus (B.seam m) DehnFilling.torusBase, ?_, ?_⟩
         (himage _)).isPreconnected
       · rw [← B.rightPiece_seam m]
         exact ⟨_, B.presentation.right_owned _ (B.presentation.pairing.rightParam _ _).2,
@@ -342,7 +283,7 @@ theorem connectedSpace (B : SeifertBlock W d) : ConnectedSpace W.Carrier := by
   obtain ⟨w₀, hw₀⟩ := (himage (B.piece none)).nonempty
   have hU : (⋃ o, s o) = Set.univ := by
     refine Set.eq_univ_of_forall fun w => ?_
-    obtain ⟨x, rfl⟩ := B.presentation.surjective_cutMap w
+    obtain ⟨x, rfl⟩ := B.presentation.cutMap_surjective w
     obtain ⟨i, hi⟩ :=
       Set.mem_iUnion.1 (B.presentation.components.covers.symm ▸ Set.mem_univ x)
     refine Set.mem_iUnion.2 ⟨B.piece.symm i, Or.inr ⟨x, ?_, rfl⟩⟩
@@ -365,21 +306,21 @@ theorem isSeparating_seam (B : SeifertBlock W d) (m : Fin d.fillingCount) :
 
 def TwoFillingDetection (B : SeifertBlock W d) : Prop :=
   ∀ r : Fin d.ports, ∃ (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ)
-    (Φ : FundamentalGroup W.Carrier (B.presentation.external.boundaryMap (B.free r) torusBase) →*
-      TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) (A : SeamGroup →* SeamGroup),
+    (Φ : FundamentalGroup W.Carrier (B.presentation.external.boundaryMap (B.free r) DehnFilling.torusBase) →*
+      TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) (A : (Multiplicative ℤ × Multiplicative ℤ) →* (Multiplicative ℤ × Multiplicative ℤ)),
     2 ≤ p₁ ∧ 2 ≤ p₂ ∧ Function.Injective A ∧ ∀ g,
-      Φ (FundamentalGroup.map (B.presentation.external.boundaryMap (B.free r)) torusBase g) =
-        twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (A (GC.Topology.torusFundamentalGroup g))
+      Φ (FundamentalGroup.map (B.presentation.external.boundaryMap (B.free r)) DehnFilling.torusBase g) =
+        twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (A (DifferentialGeometry.Topology.torusFundamentalGroup g))
 
 theorem isGoodBlock_of_twoFillingDetection (B : SeifertBlock W d) (H : B.TwoFillingDetection) :
     B.IsGoodBlock := by
   refine B.isGoodBlock_iff.2 fun r x => ?_
   obtain ⟨p₁, p₂, q₁, r₁, s₁, q₂, r₂, s₂, Φ, A, hp₁, hp₂, hA, hΦ⟩ := H r
-  rw [← GC.Topology.injective_fundamentalGroup_map_iff _ torusBase x]
+  rw [← DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ DehnFilling.torusBase x]
   intro g g' h
   have h' := congrArg Φ h
   rw [hΦ, hΦ] at h'
-  exact GC.Topology.torusFundamentalGroup.injective
+  exact DifferentialGeometry.Topology.torusFundamentalGroup.injective
     (hA (twoFillingPort_injective hp₁ hp₂ _ _ _ _ _ _ h'))
 
 theorem twistedIBundle_isGoodBlock (B : TwistedIBundle W) (H : B.TwoFillingDetection) :
@@ -392,7 +333,7 @@ theorem twistedIBundleData_fillingCount : twistedIBundleData.fillingCount = 2 :=
   rfl
 
 theorem filledBlockGoodness_of_twoFillingDetection
-    (H : ∀ (W : CompactCarrier.{u}) (d : SeifertData) (B : SeifertBlock W d),
+    (H : ∀ (W : CompactCarrier.{u}) (d : Seifert.Data.SeifertData) (B : SeifertBlock W d),
       d.fillingCount = 2 → B.TwoFillingDetection) : FilledBlockGoodness.{u} := by
   intro W d B hports hst
   by_cases h1 : d.fillingCount ≤ 1
@@ -401,4 +342,4 @@ theorem filledBlockGoodness_of_twoFillingDetection
     have hk3 := d.k_le_three
     exact B.isGoodBlock_of_twoFillingDetection (H W d B (by omega))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

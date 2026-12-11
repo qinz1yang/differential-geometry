@@ -1,42 +1,104 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.Manifold.ULift
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
+module
 
-/-!
-# The model Möbius band base
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDiscGlobal
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Shift
+public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Archimedean.Real.Hom
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
-Lane MD3, T5. The first `MobiusBase` of the tree, `mobiusBase`, built like `planarBase`. Its
-surface `mobiusSurface` is the sublevel set `mobiusSet = {mobiusWidth ≤ 1}` of the width
-`mobiusWidth [θ, y] = y²` in the lift `MobiusLift = ULift MobiusBand` of the open Möbius band of
-`SaddleSlabModels.lean`, with the regular-sublevel atlas shifted by `shiftAtlas'` (`mobiusAtlas`;
-the shift keeps every chart off `0`, so pieces can be immersed across their boundary). The
-orientation double cover `mobiusBandCover (t, y) = [arg t, y]` of `Circle × ℝ` is smooth
-(`contMDiff_mobiusCover`), and
-`mobiusVec [θ, y] = y e^{iθ}` inverts it off the core (`mobiusBandCover_unitOf`). The collar
-`mobiusCollar (e^{iθ}, s) = [θ, 1 - s / 8]` (`mobiusCollar_apply`) exhausts the boundary
-`{y² = 1}` (`mobiusSet_boundary_eq`). The embedding `mobiusEmbed` into `ℝ³` is
-`[θ, y] ↦ mobiusPoint (e^{iθ}) ((1 - y) / 2)` (`mobiusBase_embedding_apply`): it is injective
-(`mobiusTriple_injOn`, through `mobiusVec` and `mobiusSq [θ, y] = e^{2iθ}`), an immersion
-(`isImmersion_mobiusEmbed`, by the explicit differential `hasFDerivAt_mobiusTripleLift`), and its
-range is `mobiusModel` (`range_mobiusEmbed_set`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Topology.SmoothBoundaryAtlas
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -45,30 +107,15 @@ section Shift
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-def shiftAtlas' {K : Set M} (C : SmoothBoundaryAtlas I 2 K) : SmoothBoundaryAtlas I 2 K where
-  ambientChart y := (C.ambientChart y).trans (SmoothBoundaryAtlas.affineDiffeomorph
-    (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2)))
-    ((1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1)).toPartialDiffeomorph
-  mem_source y := ⟨C.mem_source y, mem_univ _⟩
-  mem_iff y z hz := by
-    rw [C.mem_iff y z hz.1]
-    change 0 ≤ C.ambientChart y z 0 ↔
-      0 ≤ (C.ambientChart y z + (1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1 :
-        EuclideanSpace ℝ (Fin 2)) 0
-    simp
-
 theorem shiftAtlas'_apply_self {K : Set M} (C : SmoothBoundaryAtlas I 2 K) (y : K) :
     (shiftAtlas' C).ambientChart y y.val 1 = 1 := by
-  change (C.ambientChart y y.val + (1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1 :
-    EuclideanSpace ℝ (Fin 2)) 1 = 1
-  simp
-
-theorem shiftAtlas'_isBoundaryPoint_iff {K : Set M} (C : SmoothBoundaryAtlas I 2 K) (x : K) :
-    @ModelWithCorners.IsBoundaryPoint ℝ _ (EuclideanSpace ℝ (Fin 2)) _ _ (EuclideanHalfSpace 2) _
-      (𝓡∂ 2) K _ (shiftAtlas' C).toChartedSpace x ↔ C.ambientChart x x.val 0 = 0 := by
-  rw [(shiftAtlas' C).isBoundaryPoint_iff]
-  change (C.ambientChart x x.val + (1 - C.ambientChart x x.val 1) • EuclideanSpace.single 1 1 :
-    EuclideanSpace ℝ (Fin 2)) 0 = 0 ↔ _
+  rw [show (shiftAtlas' C).ambientChart y =
+    (C.ambientChart y).trans (SmoothBoundaryAtlas.affineDiffeomorph
+      (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2)))
+      ((1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1)).toPartialDiffeomorph from rfl]
+  rw [PartialDiffeomorph.trans_apply]
+  change (C.ambientChart y y.val + (1 - C.ambientChart y y.val 1) •
+    EuclideanSpace.single 1 1 : EuclideanSpace ℝ (Fin 2)) 1 = 1
   simp
 
 end Shift
@@ -122,7 +169,7 @@ theorem mfderiv_mobiusWidth_ne_zero {x : MobiusBand} (hx : mobiusWidth x = 1) :
   intro h
   have hc : DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, ℝ × ℝ) mobiusWidth
       (mobiusProj m) := h
-  rw [← isCriticalPointAt_comp_localDiffeomorph_iff (isLocalDiffeomorph_mobiusProj m)
+  rw [← DifferentialGeometry.Topology.Morse.isCriticalPointAt_comp_localDiffeomorph_iff (isLocalDiffeomorph_mobiusProj m)
     (contMDiff_mobiusWidth.mdifferentiableAt (by simp))] at hc
   have h2 : mobiusWidth ∘ mobiusProj = mobiusWidthLift := rfl
   rw [h2, DifferentialGeometry.Topology.Morse.IsCriticalPointAt, mfderiv_eq_fderiv] at hc
@@ -172,21 +219,6 @@ theorem mobiusBandCover_eq_local (t₀ t : Circle) (y : ℝ) :
   rw [Circle.exp_add, Circle.exp_arg, Circle.exp_arg, Circle.exp_arg, mul_comm,
     inv_mul_cancel_right]
 
-theorem contMDiffAt_arg_mul_inv' (w : Circle) :
-    ContMDiffAt (𝓡 1) 𝓘(ℝ, ℝ) ∞ (fun z : Circle => Complex.arg ((z * w⁻¹ : Circle) : ℂ)) w := by
-  have hc : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => (z : ℂ)) := contMDiff_coe_sphere
-  have h1 : ContMDiffAt (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun z : Circle => ((z * w⁻¹ : Circle) : ℂ)) w :=
-    (hc.comp (contMDiff_mul_right (a := w⁻¹))).contMDiffAt
-  have h2 : ContDiffAt ℝ ∞ (fun z : ℂ => Complex.arg z) ((w * w⁻¹ : Circle) : ℂ) := by
-    rw [mul_inv_cancel, Circle.coe_one]
-    have h3 : (fun z : ℂ => Complex.arg z) = fun z => (Complex.log z).im :=
-      funext fun z => (Complex.log_im z).symm
-    rw [h3]
-    exact Complex.imCLM.contDiff.contDiffAt.comp _
-      ((Complex.contDiffAt_log (by simp)).restrict_scalars ℝ)
-  exact ContDiffAt.comp_contMDiffAt (x := w) (f := fun z : Circle => ((z * w⁻¹ : Circle) : ℂ))
-    h2 h1
-
 theorem contMDiff_mobiusCover :
     ContMDiff ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞ mobiusBandCover := by
   intro p
@@ -196,7 +228,7 @@ theorem contMDiff_mobiusCover :
       (fun q : Circle × ℝ =>
         (Complex.arg (p.1 : ℂ) + Complex.arg ((q.1 * p.1⁻¹ : Circle) : ℂ), q.2)) p := by
     refine ContMDiffAt.prodMk_space ?_ contMDiffAt_snd
-    exact contMDiffAt_const.add ((contMDiffAt_arg_mul_inv' p.1).comp p contMDiffAt_fst)
+    exact contMDiffAt_const.add ((Complex.contMDiffAt_circle_arg_mul_inv p.1).comp p contMDiffAt_fst)
   have h := hproj.contMDiffAt.comp p hin
   refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun q => ?_)
   exact mobiusBandCover_eq_local p.1 q.1 q.2
@@ -205,14 +237,6 @@ end Cover
 
 section Vec
 
-theorem coe_circleExp_add_int_mul_pi (θ : ℝ) (n : ℤ) :
-    ((Circle.exp (θ + n * Real.pi) : Circle) : ℂ) = (-1) ^ n * (Circle.exp θ : ℂ) := by
-  rw [Circle.exp_add, Circle.coe_mul, mul_comm, Circle.coe_exp (n * Real.pi)]
-  have h : ((n * Real.pi : ℝ) : ℂ) * Complex.I = n * (Real.pi * Complex.I) := by
-    push_cast
-    ring
-  rw [h, Complex.exp_int_mul, Complex.exp_pi_mul_I]
-
 def mobiusVecLift (p : ℝ × ℝ) : ℂ := p.2 • ((Circle.exp p.1 : Circle) : ℂ)
 
 theorem mobiusVecLift_smul (g : mobiusDeckGroup) (p : ℝ × ℝ) :
@@ -220,7 +244,7 @@ theorem mobiusVecLift_smul (g : mobiusDeckGroup) (p : ℝ × ℝ) :
   obtain ⟨n, rfl⟩ := mobiusZ_surjective g
   rw [mobiusZ_smul]
   simp only [mobiusVecLift]
-  rw [coe_circleExp_add_int_mul_pi, Complex.real_smul, Complex.real_smul]
+  rw [DifferentialGeometry.Analysis.Circle.coe_exp_add_int_mul_pi, Complex.real_smul, Complex.real_smul]
   push_cast
   have h : ((-1 : ℂ) ^ n) * ((-1 : ℂ) ^ n) = 1 := by
     rw [← mul_zpow]
@@ -274,7 +298,7 @@ theorem mobiusBandCover_unitOf {x : MobiusBand} (hx : mobiusVec x ≠ 0) :
   rcases lt_or_gt_of_ne hy with hneg | hpos
   · have he : y • ((Circle.exp θ : Circle) : ℂ) =
         (-y) • ((Circle.exp (θ + Real.pi) : Circle) : ℂ) := by
-      have h1 := coe_circleExp_add_int_mul_pi θ 1
+      have h1 := DifferentialGeometry.Analysis.Circle.coe_exp_add_int_mul_pi θ 1
       simp only [Int.cast_one, one_mul, zpow_one] at h1
       rw [h1, Complex.real_smul, Complex.real_smul]
       push_cast
@@ -312,7 +336,7 @@ theorem contMDiff_mobiusWidth_down :
 
 theorem mobiusWidth_down_regular (w : MobiusLift.{u}) (hw : mobiusWidth w.down = 1) :
     mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) (fun w : MobiusLift.{u} => mobiusWidth w.down) w ≠ 0 :=
-  mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℝ × ℝ)) (s := ULift.up) (y := w.down)
+  DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℝ × ℝ)) (s := ULift.up) (y := w.down)
     (contMDiff_mobiusWidth_down.mdifferentiableAt (by simp))
     (contMDiff_mobiusLift_up.mdifferentiableAt (by simp)) (mfderiv_mobiusWidth_ne_zero hw)
 
@@ -329,7 +353,7 @@ instance : IsManifold (𝓡∂ 2) ∞ mobiusSet.{u} := mobiusAtlas.isManifold
 
 theorem mobiusSet_isBoundaryPoint_iff (x : mobiusSet.{u}) :
     (𝓡∂ 2).IsBoundaryPoint x ↔ mobiusWidth x.val.down = 1 :=
-  (shiftAtlas'_isBoundaryPoint_iff mobiusSublevelAtlas x).trans
+  (isBoundaryPoint_shift_iff mobiusSublevelAtlas x).trans
     (SmoothBoundaryAtlas.regularSublevel_ambientChart_eq_zero_iff 𝓘(ℝ, ℝ × ℝ) (n := 1)
       (by simp) contMDiff_mobiusWidth_down 1 mobiusWidth_down_regular x)
 
@@ -352,7 +376,7 @@ theorem mobiusSet_eq_image : mobiusSet.{u} =
   · rintro ⟨p, ⟨-, hp⟩, rfl⟩
     change mobiusWidth (mobiusProj p) ≤ 1
     rw [mobiusWidth_mk]
-    nlinarith [hp.1, hp.2]
+    exact (sq_le_one_iff_abs_le_one p.2).mpr (abs_le.mpr ⟨hp.1, hp.2⟩)
 
 theorem isCompact_mobiusSet : IsCompact mobiusSet.{u} := by
   rw [mobiusSet_eq_image]
@@ -367,31 +391,21 @@ theorem isConnected_mobiusSet : IsConnected mobiusSet.{u} := by
 instance : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
 
 instance : SecondCountableTopology mobiusSet.{u} :=
+  letI : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanHalfSpace 2) mobiusSet.{u}
 
-def mobiusSurface : CompactSurface.{u} where
-  kind := .withBoundary
-  Carrier := mobiusSet.{u}
-  charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 2) mobiusSet.{u})
-  smooth := (inferInstance : IsManifold (𝓡∂ 2) ∞ mobiusSet.{u})
-  connected := isConnected_iff_connectedSpace.mp isConnected_mobiusSet
+def mobiusSurface : Geometrization.GraphPresentation.CompactSurface.{u} := by
+  haveI : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
+  exact
+    { kind := .withBoundary
+      Carrier := mobiusSet.{u}
+      charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 2) mobiusSet.{u})
+      smooth := (inferInstance : IsManifold (𝓡∂ 2) ∞ mobiusSet.{u})
+      connected := isConnected_iff_connectedSpace.mp isConnected_mobiusSet }
 
 end Lift
 
 section Collar
-
-theorem halfSpaceOneLift_apply_zero (t : ℝ) :
-    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift t).val 0 = max t 0 := rfl
-
-theorem halfSpaceOneLift_val_zero' (h : EuclideanHalfSpace 1) :
-    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (h.val 0) = h := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change max (h.val 0) 0 = h.val 0
-  exact max_eq_left h.2
-
-theorem halfPoint_apply_zero (s : ℝ) (hs : 0 ≤ s) : (halfPoint s hs).val 0 = s := rfl
 
 def mobiusCollarFun (q : Circle × EuclideanHalfSpace 1) : mobiusSet.{u} :=
   ⟨ULift.up (mobiusBandCover (q.1, 1 - min (q.2.val 0) 1 / 8)), by
@@ -400,7 +414,9 @@ def mobiusCollarFun (q : Circle × EuclideanHalfSpace 1) : mobiusSet.{u} :=
     have h0 : 0 ≤ q.2.val 0 := q.2.2
     have h1 : min (q.2.val 0) 1 ≤ 1 := min_le_right _ _
     have h2 : 0 ≤ min (q.2.val 0) 1 := le_min h0 zero_le_one
-    nlinarith⟩
+    have h3 : 1 - min (q.2.val 0) 1 / 8 ≤ 1 := by linarith
+    have h4 : 0 ≤ 1 - min (q.2.val 0) 1 / 8 := by linarith
+    exact pow_le_one₀ h4 h3⟩
 
 def mobiusCollarInv (w : mobiusSet.{u}) : Circle × EuclideanHalfSpace 1 :=
   (unitOf (mobiusVec w.val.down),
@@ -410,12 +426,15 @@ theorem norm_mobiusVec_le_one (w : mobiusSet.{u}) : ‖mobiusVec w.val.down‖ �
   have h : ‖mobiusVec w.val.down‖ ^ 2 ≤ 1 := by
     rw [norm_mobiusVec_sq]
     exact w.2
-  nlinarith [norm_nonneg (mobiusVec w.val.down)]
+  have h' : |‖mobiusVec w.val.down‖| ≤ 1 := (sq_le_one_iff_abs_le_one _).mp h
+  rwa [abs_of_nonneg (norm_nonneg _)] at h'
 
 theorem seven_eighths_lt_norm {w : mobiusSet.{u}} (hw : 49 / 64 < mobiusWidth w.val.down) :
     7 / 8 < ‖mobiusVec w.val.down‖ := by
   rw [← norm_mobiusVec_sq] at hw
-  nlinarith [norm_nonneg (mobiusVec w.val.down)]
+  refine lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) ?_
+  norm_num
+  exact hw
 
 theorem mobiusCollarFun_val {q : Circle × EuclideanHalfSpace 1} (hq : q ∈ circleCollarSource) :
     (mobiusCollarFun.{u} q).val.down = mobiusBandCover (q.1, 1 - q.2.val 0 / 8) := by
@@ -450,7 +469,7 @@ def mobiusCollar : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × E
     rw [mobiusCollarFun_val hq, mobiusVec_cover, unitOf_smul hy, norm_smul, Circle.norm_coe,
       mul_one, Real.norm_eq_abs, abs_of_pos hy]
     have he : 8 * (1 - (1 - q.2.val 0 / 8)) = q.2.val 0 := by ring
-    rw [he, halfSpaceOneLift_val_zero']
+    rw [he, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   right_inv' w hw := by
     have hn := seven_eighths_lt_norm hw
     have hle := norm_mobiusVec_le_one w
@@ -519,9 +538,9 @@ def mobiusCollar : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × E
 theorem mobiusCollar_source : mobiusCollar.{u}.source = circleCollarSource := rfl
 
 theorem mobiusCollar_apply (θ s : ℝ) (hs : 0 ≤ s) (hs1 : s < 1) :
-    (mobiusCollar.{u} (Circle.exp θ, halfPoint s hs)).val.down = mobiusProj (θ, 1 - s / 8) := by
-  change (mobiusCollarFun.{u} (Circle.exp θ, halfPoint s hs)).val.down = _
-  rw [mobiusCollarFun_val (show (Circle.exp θ, halfPoint s hs) ∈ circleCollarSource from hs1)]
+    (mobiusCollar.{u} (Circle.exp θ, halfSpacePoint s hs)).val.down = mobiusProj (θ, 1 - s / 8) := by
+  change (mobiusCollarFun.{u} (Circle.exp θ, halfSpacePoint s hs)).val.down = _
+  rw [mobiusCollarFun_val (show (Circle.exp θ, halfSpacePoint s hs) ∈ circleCollarSource from hs1)]
   exact mobiusBandCover_exp θ _
 
 theorem mobiusCollar_zero (t : Circle) :
@@ -529,7 +548,7 @@ theorem mobiusCollar_zero (t : Circle) :
   change (mobiusCollarFun.{u} (t, halfZero)).val.down = _
   rw [mobiusCollarFun_val (show (t, halfZero) ∈ circleCollarSource from
     show (0 : ℝ) < 1 by norm_num)]
-  norm_num [halfZero, halfPoint_apply_zero]
+  norm_num [halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_val_zero]
 
 theorem mobiusSet_boundary_eq : (𝓡∂ 2).boundary mobiusSet.{u} =
     range fun t => mobiusCollar.{u} (t, halfZero) := by
@@ -541,7 +560,9 @@ theorem mobiusSet_boundary_eq : (𝓡∂ 2).boundary mobiusSet.{u} =
     have hn : ‖mobiusVec w.val.down‖ = 1 := by
       have h := norm_mobiusVec_sq w.val.down
       rw [hw] at h
-      nlinarith [norm_nonneg (mobiusVec w.val.down)]
+      rcases sq_eq_one_iff.mp h with h1 | h1
+      · exact h1
+      · linarith [norm_nonneg (mobiusVec w.val.down)]
     have hne : mobiusVec w.val.down ≠ 0 := by
       intro h
       rw [h, norm_zero] at hn
@@ -585,12 +606,6 @@ theorem contMDiff_mobiusSq : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) ∞ 
   exact (Complex.contDiff_exp.comp ((Complex.ofRealCLM.contDiff.comp
     (contDiff_const.mul contDiff_fst)).mul contDiff_const)).contMDiff
 
-theorem circleExp_re (θ : ℝ) : ((Circle.exp θ : Circle) : ℂ).re = Real.cos θ := by
-  rw [Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
-
-theorem circleExp_im (θ : ℝ) : ((Circle.exp θ : Circle) : ℂ).im = Real.sin θ := by
-  rw [Circle.coe_exp, Complex.exp_ofReal_mul_I_im]
-
 def mobiusTripleLift (p : ℝ × ℝ) : ℝ × ℝ × ℝ :=
   ((2 - p.2 * Real.cos p.1) * Real.cos (2 * p.1), (2 - p.2 * Real.cos p.1) * Real.sin (2 * p.1),
     -(p.2 * Real.sin p.1))
@@ -600,17 +615,17 @@ def mobiusTriple (x : MobiusBand) : ℝ × ℝ × ℝ :=
     -(mobiusVec x).im)
 
 theorem mobiusVec_mk_re (p : ℝ × ℝ) : (mobiusVec (mobiusProj p)).re = p.2 * Real.cos p.1 := by
-  rw [mobiusVec_mk, Complex.real_smul, Complex.re_ofReal_mul, circleExp_re]
+  rw [mobiusVec_mk, Complex.real_smul, Complex.re_ofReal_mul, DifferentialGeometry.Analysis.Circle.coe_exp_re]
 
 theorem mobiusVec_mk_im (p : ℝ × ℝ) : (mobiusVec (mobiusProj p)).im = p.2 * Real.sin p.1 := by
-  rw [mobiusVec_mk, Complex.real_smul, Complex.im_ofReal_mul, circleExp_im]
+  rw [mobiusVec_mk, Complex.real_smul, Complex.im_ofReal_mul, DifferentialGeometry.Analysis.Circle.coe_exp_im]
 
 theorem mobiusTriple_comp : mobiusTriple ∘ mobiusProj = mobiusTripleLift := by
   funext p
   change ((2 - (mobiusVec (mobiusProj p)).re) * (mobiusSq (mobiusProj p)).re,
     (2 - (mobiusVec (mobiusProj p)).re) * (mobiusSq (mobiusProj p)).im,
     -(mobiusVec (mobiusProj p)).im) = _
-  rw [mobiusVec_mk_re, mobiusVec_mk_im, mobiusSq_mk, circleExp_re, circleExp_im]
+  rw [mobiusVec_mk_re, mobiusVec_mk_im, mobiusSq_mk, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_im]
   rfl
 
 theorem contDiff_mobiusTripleLift : ContDiff ℝ ∞ mobiusTripleLift := by
@@ -642,7 +657,11 @@ theorem hasFDerivAt_mobiusTripleLift (p : ℝ × ℝ) :
   have hs2 := (Real.hasDerivAt_sin (2 * p.1)).comp_hasFDerivAt p h2
   have hA := (hs.mul hc).const_sub 2
   refine ((hA.mul hc2).prodMk ((hA.mul hs2).prodMk (hs.mul hsn).neg)).congr_fderiv ?_
-  ext <;> simp <;> ring
+  ext <;> simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply,
+    ContinuousLinearMap.inr_apply, ContinuousLinearMap.prod_apply,
+    add_apply, neg_apply, smul_apply,
+    ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
+    Function.comp_apply, Pi.mul_apply, smul_eq_mul, mul_zero] <;> ring
 
 theorem injective_fderiv_mobiusTripleLift {p : ℝ × ℝ} (hp : |p.2| < 2) :
     Injective (fderiv ℝ mobiusTripleLift p) := by
@@ -665,7 +684,9 @@ theorem injective_fderiv_mobiusTripleLift {p : ℝ × ℝ} (hp : |p.2| < 2) :
     have hc1 : |c| ≤ 1 := Real.abs_cos_le_one p.1
     have : |p.2 * c| < 2 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg p.2, abs_nonneg c]
+      calc |p.2| * |c| ≤ |p.2| * 1 := mul_le_mul_of_nonneg_left hc1 (abs_nonneg p.2)
+        _ = |p.2| := mul_one _
+        _ < 2 := hp
     linarith [le_abs_self (p.2 * c)]
   have ha : v.1 = 0 := by
     have key : 2 * (2 - p.2 * c) * v.1 = 0 := by
@@ -705,10 +726,6 @@ theorem contMDiff_mobiusEmbed :
     ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ mobiusEmbed :=
   euclidThree.contDiff.contMDiff.comp contMDiff_mobiusTriple
 
-theorem circleExp_sq (θ : ℝ) :
-    ((Circle.exp θ : Circle) : ℂ) ^ 2 = ((Circle.exp (2 * θ) : Circle) : ℂ) := by
-  rw [two_mul, Circle.exp_add, Circle.coe_mul, sq]
-
 theorem mobiusEmbed_mk (θ y : ℝ) (hy : y ^ 2 ≤ 1) :
     mobiusEmbed (mobiusProj (θ, y)) =
       mobiusPoint (Circle.exp θ) (Set.projIcc 0 1 zero_le_one ((1 - y) / 2)) := by
@@ -718,8 +735,8 @@ theorem mobiusEmbed_mk (θ y : ℝ) (hy : y ^ 2 ≤ 1) :
   rw [Set.projIcc_of_mem _ hm]
   have h1 := congrFun mobiusTriple_comp (θ, y)
   simp only [Function.comp_apply] at h1
-  rw [mobiusEmbed, h1, euclidThree_apply, mobiusPoint, circleExp_sq, circleExp_re, circleExp_re,
-    circleExp_im, circleExp_im]
+  rw [mobiusEmbed, h1, euclidThree_apply, mobiusPoint, DifferentialGeometry.Analysis.Circle.coe_exp_sq, DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_re,
+    DifferentialGeometry.Analysis.Circle.coe_exp_im, DifferentialGeometry.Analysis.Circle.coe_exp_im]
   simp only [mobiusTripleLift]
   ext i
   fin_cases i <;> simp [-mul_eq_mul_right_iff, -mul_eq_mul_left_iff] <;> ring
@@ -732,11 +749,13 @@ theorem mobiusVec_mobiusSq_injective {x x' : MobiusBand} (hv : mobiusVec x = mob
     have hy : y = 0 := by
       have h := norm_mobiusVec_sq (mobiusProj (θ, y))
       rw [h0, norm_zero, mobiusWidth_mk] at h
-      nlinarith
+      have h' : y ^ 2 = 0 := by simpa using h.symm
+      exact (pow_eq_zero_iff two_ne_zero).mp h'
     have hy' : y' = 0 := by
       have h := norm_mobiusVec_sq (mobiusProj (θ', y'))
       rw [← hv, h0, norm_zero, mobiusWidth_mk] at h
-      nlinarith
+      have h' : y' ^ 2 = 0 := by simpa using h.symm
+      exact (pow_eq_zero_iff two_ne_zero).mp h'
     rw [mobiusSq_mk, mobiusSq_mk] at hs
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp (Circle.ext hs)
     have hθ : θ = θ' + m * Real.pi := by linarith
@@ -756,8 +775,8 @@ theorem mobiusTriple_injOn {x x' : MobiusBand} (hx : mobiusWidth x ≤ 1) (hx' :
   have e1 := congrArg Prod.fst h
   have e2 := congrArg (fun w : ℝ × ℝ × ℝ => w.2.1) h
   have e3 := congrArg (fun w : ℝ × ℝ × ℝ => w.2.2) h
-  simp only [mobiusTriple, mobiusVec_mk_re, mobiusVec_mk_im, mobiusSq_mk, circleExp_re,
-    circleExp_im] at e1 e2 e3
+  simp only [mobiusTriple, mobiusVec_mk_re, mobiusVec_mk_im, mobiusSq_mk, DifferentialGeometry.Analysis.Circle.coe_exp_re,
+    DifferentialGeometry.Analysis.Circle.coe_exp_im] at e1 e2 e3
   have hc := Real.abs_cos_le_one θ
   have hc' := Real.abs_cos_le_one θ'
   have hy := (sq_le_one_iff_abs_le_one y).mp hx
@@ -765,12 +784,12 @@ theorem mobiusTriple_injOn {x x' : MobiusBand} (hx : mobiusWidth x ≤ 1) (hx' :
   have hA : 0 < 2 - y * Real.cos θ := by
     have : |y * Real.cos θ| ≤ 1 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg y, abs_nonneg (Real.cos θ)]
+      simpa using mul_le_mul hy hc (abs_nonneg (Real.cos θ)) zero_le_one
     linarith [le_abs_self (y * Real.cos θ)]
   have hA' : 0 < 2 - y' * Real.cos θ' := by
     have : |y' * Real.cos θ'| ≤ 1 := by
       rw [abs_mul]
-      nlinarith [abs_nonneg y', abs_nonneg (Real.cos θ')]
+      simpa using mul_le_mul hy' hc' (abs_nonneg (Real.cos θ')) zero_le_one
     linarith [le_abs_self (y' * Real.cos θ')]
   have hS := Real.sin_sq_add_cos_sq (2 * θ)
   have hS' := Real.sin_sq_add_cos_sq (2 * θ')
@@ -779,7 +798,9 @@ theorem mobiusTriple_injOn {x x' : MobiusBand} (hx : mobiusWidth x ≤ 1) (hx' :
     have := congrArg (· ^ 2) e2
     nlinarith
   have hAe : 2 - y * Real.cos θ = 2 - y' * Real.cos θ' := by
-    nlinarith [sq_nonneg (2 - y * Real.cos θ - (2 - y' * Real.cos θ'))]
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hAA with h | h
+    · exact h
+    · linarith
   have hre : y * Real.cos θ = y' * Real.cos θ' := by linarith
   rw [hAe] at e1 e2
   have hC : Real.cos (2 * θ) = Real.cos (2 * θ') := mul_left_cancel₀ hA'.ne' e1
@@ -792,49 +813,14 @@ theorem mobiusTriple_injOn {x x' : MobiusBand} (hx : mobiusWidth x ≤ 1) (hx' :
       linarith
   · rw [mobiusSq_mk, mobiusSq_mk]
     apply Complex.ext
-    · rw [circleExp_re, circleExp_re]
+    · rw [DifferentialGeometry.Analysis.Circle.coe_exp_re, DifferentialGeometry.Analysis.Circle.coe_exp_re]
       exact hC
-    · rw [circleExp_im, circleExp_im]
+    · rw [DifferentialGeometry.Analysis.Circle.coe_exp_im, DifferentialGeometry.Analysis.Circle.coe_exp_im]
       exact hSn
-
-theorem injective_mfderiv_of_comp_localDiffeomorph {E F G : Type} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] {H H' H'' : Type} [TopologicalSpace H] [TopologicalSpace H']
-    [TopologicalSpace H''] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-    {K : ModelWithCorners ℝ G H''} {M N P : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H' N] [TopologicalSpace P] [ChartedSpace H'' P]
-    {φ : M → N} {g : N → P} {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x)
-    (hg : MDifferentiableAt J K g (φ x)) (h : Injective (mfderiv I K (g ∘ φ) x)) :
-    Injective (mfderiv J K g (φ x)) := by
-  rw [mfderiv_comp x hg (hφ.mdifferentiableAt (by simp))] at h
-  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
-  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
-  rw [hL] at h
-  intro u u' huu
-  have h1 : L.symm u = L.symm u' := by
-    apply h
-    change mfderiv J K g (φ x) (L (L.symm u)) = mfderiv J K g (φ x) (L (L.symm u'))
-    rw [L.apply_symm_apply, L.apply_symm_apply, huu]
-  simpa using congrArg L h1
-
-theorem injective_mfderiv_comp_localDiffeomorph {E F G : Type} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G]
-    [NormedSpace ℝ G] {H H' H'' : Type} [TopologicalSpace H] [TopologicalSpace H']
-    [TopologicalSpace H''] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-    {K : ModelWithCorners ℝ G H''} {M N P : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H' N] [TopologicalSpace P] [ChartedSpace H'' P]
-    {φ : M → N} {g : N → P} {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x)
-    (hg : MDifferentiableAt J K g (φ x)) (h : Injective (mfderiv J K g (φ x))) :
-    Injective (mfderiv I K (g ∘ φ) x) := by
-  rw [mfderiv_comp x hg (hφ.mdifferentiableAt (by simp))]
-  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
-  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
-  rw [hL]
-  exact h.comp L.injective
 
 theorem injective_mfderiv_mobiusEmbed (p : ℝ × ℝ) (hp : |p.2| < 2) :
     Injective (mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) mobiusEmbed (mobiusProj p)) := by
-  refine injective_mfderiv_of_comp_localDiffeomorph (isLocalDiffeomorph_mobiusProj p)
+  refine DifferentialGeometry.injective_mfderiv_of_comp_isLocalDiffeomorphAt (isLocalDiffeomorph_mobiusProj p)
     (contMDiff_mobiusEmbed.mdifferentiableAt (by simp)) ?_
   have hc : mobiusEmbed ∘ mobiusProj = euclidThree ∘ mobiusTripleLift := by
     rw [← mobiusTriple_comp]
@@ -858,7 +844,7 @@ theorem injective_mfderiv_mobiusEmbed_down (w : MobiusLift.{u}) (hw : mobiusWidt
   obtain ⟨p, hp⟩ := mobiusProj_surjective w.down
   have hφ : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ (ULift.down : MobiusLift.{u} → _) w :=
     (uliftDiffeomorph 𝓘(ℝ, ℝ × ℝ) MobiusBand).symm.isLocalDiffeomorph w
-  refine injective_mfderiv_comp_localDiffeomorph (g := mobiusEmbed) hφ
+  refine DifferentialGeometry.injective_mfderiv_comp_of_isLocalDiffeomorphAt (g := mobiusEmbed) hφ
     (contMDiff_mobiusEmbed.mdifferentiableAt (by simp)) ?_
   rw [← hp]
   refine injective_mfderiv_mobiusEmbed p ?_
@@ -880,8 +866,8 @@ theorem isImmersion_mobiusEmbed :
   have : FiniteDimensional ℝ hg0.complement :=
     FiniteDimensional.of_injective (hg0.equiv.toLinearMap.comp (LinearMap.inr ℝ _ _))
       (hg0.equiv.injective.comp LinearMap.inr_injective)
-  have : CompleteSpace hf0.complement := FiniteDimensional.complete ℝ _
-  have : CompleteSpace hg0.complement := FiniteDimensional.complete ℝ _
+  have : CompleteSpace hf0.complement := FiniteDimensional.completeSpace ℝ _
+  have : CompleteSpace hg0.complement := FiniteDimensional.completeSpace ℝ _
   exact (hf0.isImmersionAtOfComplement_complement.comp_of_isInteriorPoint_map
     hg0.isImmersionAtOfComplement_complement (by simp)
     (BoundarylessManifold.isInteriorPoint (I := 𝓘(ℝ, ℝ × ℝ)))).isImmersionAt
@@ -896,6 +882,7 @@ theorem injective_mobiusEmbed_set :
 theorem isSmoothEmbedding_mobiusEmbed :
     Manifold.IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
       (fun w : mobiusSet.{u} => mobiusEmbed w.val.down) :=
+  letI : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
   ⟨isImmersion_mobiusEmbed, (Continuous.isClosedEmbedding
     (contMDiff_mobiusEmbed_down.continuous.comp continuous_subtype_val)
     injective_mobiusEmbed_set).isEmbedding⟩
@@ -920,7 +907,7 @@ theorem range_mobiusEmbed_set :
         mobiusSet.{u} := by
       change mobiusWidth (mobiusProj _) ≤ 1
       rw [mobiusWidth_mk]
-      nlinarith
+      exact (sq_le_one_iff_abs_le_one _).mpr (abs_le.mpr ⟨by linarith, by linarith⟩)
     refine ⟨⟨_, hmem⟩, ?_⟩
     change mobiusEmbed (mobiusProj (Complex.arg (z : ℂ), 1 - 2 * t)) = mobiusPoint z t
     rw [mobiusEmbed_mk _ _ (by nlinarith), Circle.exp_arg]
@@ -952,4 +939,4 @@ theorem mobiusBase_embedding_apply (θ y : ℝ) (h : ULift.up (mobiusProj (θ, y
 
 end Base
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

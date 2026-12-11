@@ -1,12 +1,15 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Basic
+
+@[expose] public section
+
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
@@ -14,10 +17,50 @@ namespace Analysis
 namespace Sobolev
 namespace Tensor
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+
+private theorem component_le_chart_sum {A B C : Type*} [Fintype B] [Fintype C]
+    (f : A → B → C → ℝ≥0∞) (a : A) (b : B) (c : C) :
+    f a b c ≤ ∑' a', ∑ b', ∑ c', f a' b' c' := by
+  have hc : f a b c ≤ ∑ c', f a b c' :=
+    Finset.single_le_sum (f := f a b)
+      (fun _ _ => zero_le) (Finset.mem_univ c)
+  have hb : (∑ c', f a b c') ≤ ∑ b', ∑ c', f a b' c' :=
+    Finset.single_le_sum (f := fun b' => ∑ c', f a b' c')
+      (fun _ _ => zero_le) (Finset.mem_univ b)
+  exact hc.trans (hb.trans (le_tsum
+    (f := fun a' => ∑ b', ∑ c', f a' b' c') a))
+
+private theorem linearMap_sum_smul_basis_eq
+    {N : Type*} [AddCommMonoid N] [Module ℝ N]
+    {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
+    (φ : N →ₗ[ℝ] ℝ)
+    (b : ι → κ → N) (c : ι → κ → ℝ)
+    (i₀ : ι) (j₀ : κ)
+    (horth : ∀ i' j', φ (b i' j') =
+      (if i₀ = i' then (1 : ℝ) else 0) * (if j' = j₀ then (1 : ℝ) else 0)) :
+    φ (∑ i, ∑ j, c i j • b i j) = c i₀ j₀ := by
+  classical
+  rw [map_sum, Finset.sum_eq_single i₀]
+  · rw [map_sum, Finset.sum_eq_single j₀]
+    · rw [map_smul, smul_eq_mul, horth i₀ j₀,
+        ite_eq_left rfl, ite_eq_left rfl, mul_one, mul_one]
+    · intro j' _ hj'
+      rw [map_smul, smul_eq_mul, horth i₀ j',
+        ite_eq_left rfl, ite_eq_right hj', mul_zero, mul_zero]
+    · intro h
+      exact absurd (Finset.mem_univ j₀) h
+  · intro i' _ hi'
+    rw [map_sum]
+    refine Finset.sum_eq_zero ?_
+    intro j' _
+    rw [map_smul, smul_eq_mul, horth i' j',
+      ite_eq_right (Ne.symm hi'), zero_mul, mul_zero]
+  · intro h
+    exact absurd (Finset.mem_univ i₀) h
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,45 +78,11 @@ theorem wkpNorm_secComp_le
         (secChartComp (I := I) (M := M) r s S α Idx Jdx)
         (chartTargetEuclid (I := I) (M := M) α) ≤
       wkpTensorNorm (I := I) (M := M) k p S := by
-  unfold wkpTensorNorm
-  have hJ :
+  exact component_le_chart_sum
+    (fun β Idx' Jdx' =>
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (secChartComp (I := I) (M := M) r s S α Idx Jdx)
-          (chartTargetEuclid (I := I) (M := M) α) ≤
-        ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (secChartComp (I := I) (M := M) r s S α Idx Jdx')
-            (chartTargetEuclid (I := I) (M := M) α) := by
-    exact Finset.single_le_sum
-      (f := fun Jdx' : Fin s → Fin (Module.finrank ℝ E) =>
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (secChartComp (I := I) (M := M) r s S α Idx Jdx')
-          (chartTargetEuclid (I := I) (M := M) α))
-      (fun _ _ => zero_le) (Finset.mem_univ Jdx)
-  have hI :
-      (∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (secChartComp (I := I) (M := M) r s S α Idx Jdx')
-            (chartTargetEuclid (I := I) (M := M) α)) ≤
-        ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-              (secChartComp (I := I) (M := M) r s S α Idx' Jdx')
-              (chartTargetEuclid (I := I) (M := M) α) := by
-    exact Finset.single_le_sum
-      (f := fun Idx' : Fin r → Fin (Module.finrank ℝ E) =>
-        ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (secChartComp (I := I) (M := M) r s S α Idx' Jdx')
-            (chartTargetEuclid (I := I) (M := M) α))
-      (fun _ _ => Finset.sum_nonneg (fun _ _ => zero_le))
-      (Finset.mem_univ Idx)
-  exact hJ.trans (hI.trans (ENNReal.le_tsum (f := fun β : M =>
-    ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
-      ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (secChartComp (I := I) (M := M) r s S β Idx' Jdx')
-          (chartTargetEuclid (I := I) (M := M) β)) α))
+        (secChartComp (I := I) (M := M) r s S β Idx' Jdx')
+        (chartTargetEuclid (I := I) (M := M) β)) α Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem secComp_cauchy
@@ -203,7 +212,7 @@ noncomputable def secCompRep
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  compactRep (chartImagePOUTsupport (I := I) (M := M) α)
+  compactRep (Approximation.Density.chartImagePOUTsupport (I := I) (M := M) α)
     (secCompLimit (I := I) (M := M) r s k hp u
       h_cauchy α Idx Jdx)
 
@@ -242,27 +251,15 @@ theorem secModelLimit_proj
       secCompRep (I := I) (M := M) r s k hp u
         h_cauchy α Idx Jdx y := by
   classical
-  rw [secModelLimit, map_sum, Finset.sum_eq_single Idx]
-  · rw [map_sum, Finset.sum_eq_single Jdx]
-    · rw [map_smul, smul_eq_mul,
-        tensorChartComponentProjection_basisElement (E := E)
-          r s Idx Idx Jdx Jdx]
-      simp
-    · intro Jdx' _ hJdx
-      rw [map_smul, smul_eq_mul,
-        tensorChartComponentProjection_basisElement (E := E)
-          r s Idx Idx Jdx Jdx', ite_eq_left rfl, ite_eq_right hJdx,
-        mul_zero, mul_zero]
-    · simp
-  · intro Idx' _ hIdx
-    rw [map_sum]
-    refine Finset.sum_eq_zero ?_
-    intro Jdx' _
-    rw [map_smul, smul_eq_mul,
-      tensorChartComponentProjection_basisElement (E := E)
-        r s Idx Idx' Jdx Jdx', ite_eq_right (Ne.symm hIdx),
-      zero_mul, mul_zero]
-  · simp
+  rw [secModelLimit]
+  exact linearMap_sum_smul_basis_eq
+    (φ := (tensorChartComponentProjection (E := E) r s Idx Jdx).toLinearMap)
+    (b := fun i j => tensorChartBasisElement (E := E) r s i j)
+    (c := fun i j =>
+      secCompRep (I := I) (M := M) r s k hp u h_cauchy α i j y)
+    (i₀ := Idx) (j₀ := Jdx)
+    (fun i' j' =>
+      DifferentialGeometry.Geometry.Coordinates.Tensor.tensorChartComponentProjection_basisElement (E := E) r s Idx i' Jdx j')
 
 noncomputable def secModelPull (r s : ℕ) (α : M)
     (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →

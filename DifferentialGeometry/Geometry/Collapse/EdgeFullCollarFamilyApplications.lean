@@ -1,13 +1,27 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
+module
 
-/-!
-# Consumer: one smoothing, rank two of the original pair at every centre of a finite family
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
 
-`exists_edge_full_collar_family` at the real values `γ = 1/1000`, `β₂ = 10⁻⁷`, for a finite family
-of centres all sharing ONE smoothing `F`: at every centre, in its normalization, the original pair
-`(f, F/ρ)` is onto `ℝ²` at every point of the own-scale ball of every band point, and the
-normalized smoothing `F/ρ(p)` is within `μΔ` of the normalized distance to `A`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -15,19 +29,17 @@ noncomputable section
 
 open Bundle Manifold Set Metric
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open GC.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM uY
 
-/-- At every centre of a finite family sharing one smoothing, the original pair has rank two on
-the whole band (quality `γ = 1/1000`, `β₂ = 10⁻⁷`). -/
 theorem edge_family_shared_smoothing_rankTwo :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧
@@ -58,16 +70,16 @@ theorem edge_family_shared_smoothing_rankTwo :
         ∃ a ∈ A ∩ ball p (190 * (Δ * ρ p)),
           dist (Q p a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * (Δ * ρ p)) →
       (∀ p ∈ P, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
-        SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
+        Comparison.SectionalBoundedBelowAt g z (-(κ / ρ p) ^ 2)) →
       LipschitzWith Λ ρ → ContMDiff I 𝓘(ℝ, ℝ) ∞ ρ →
       ∃ F : M → ℝ, ∀ p ∈ P,
         (letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           ∀ x, |F x / ρ p - infDist x A| ≤ μ * Δ) ∧
-        (have hmetric := riemannianEDistOf_eq_ofReal_dist g hEnorm
+        (have hmetric := DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-          radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold I M :=
           radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : CompleteSpace M :=
@@ -77,7 +89,7 @@ theorem edge_family_shared_smoothing_rankTwo :
         have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
         ∀ (Y : Type uY) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) b),
-        (∀ z ∈ ball p b⁻¹, SectionalBoundedBelowAt gR z (-b ^ 2)) →
+        (∀ z ∈ ball p b⁻¹, Comparison.SectionalBoundedBelowAt gR z (-b ^ 2)) →
         (∀ z ∈ ball p (200 * Δ), (Q p z).fst = ρ p * (α.toFun z).fst) →
         ∀ f : M → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f (ball p (100 * Δ)) →
         LipschitzWith (Real.toNNReal (1 + σ)) f →
@@ -89,7 +101,7 @@ theorem edge_family_shared_smoothing_rankTwo :
         ∀ x ∈ ball p (100 * Δ), |f x| ≤ 10 * Δ →
           Δ / 10 ≤ F x / ρ p / (ρ x / ρ p) → F x / ρ p / (ρ x / ρ p) ≤ 10 * Δ →
           ∀ y ∈ ball x (100 * (ρ x / ρ p)), Function.Surjective (mvfderiv (I := I)
-            (edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]) y)) := by
+            (Comparison.Toponogov.edgeReferenceCoordinates ![f, fun z => F z / ρ p / (ρ z / ρ p)]) y)) := by
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hfam⟩ := exists_edge_full_collar_family.{uE, uH, uM, uY}
     (β := 1 / 10000000) (γ := 1 / 1000) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)
@@ -100,12 +112,13 @@ theorem edge_family_shared_smoothing_rankTwo :
     E _ _ _ _ H _ I _ M m _ _ _ hM _ _ _ g hEnorm A P Q ρ hρpos hP hA hQp hdist hheight hcover
     hpA hborder hbordercover hsec hρ hρs
   obtain ⟨F, -, -, hcent⟩ := hΔfam σ ε μ τ κ b Λ hσ hσσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hκ hκκ₀ hb
-    hbb₀ hlam (by linarith) E H I M g hEnorm A P Q ρ hρpos hP hA hQp hdist hheight hcover hpA
-    hborder hbordercover hsec hρ hρs
-  refine ⟨F, fun p hp => ⟨radialScaled_value_clause (A := A) (hρpos p) (hcent p hp).1, ?_⟩⟩
-  intro hmetric gR hnR Y _ y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη' y hy
-  have hJall := (hcent p hp).2 Y y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη'
-  obtain ⟨_hq, _hΦ, hJ⟩ := hJall
-  exact hJ.2.1 y hy
+    hbb₀ hlam (by linarith only [hbudget]) E H I M g hEnorm A P Q ρ hρpos hP hA hQp hdist
+    hheight hcover hpA hborder hbordercover hsec hρ hρs
+  refine ⟨F, fun p hp => ?_⟩
+  have hc := hcent p hp
+  refine ⟨radialScaled_value_clause (A := A) (hρpos p) hc.1, ?_⟩
+  intro hmetric gR hnR Y _ y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη'
+  obtain ⟨_hq, _hΦ, hJ⟩ := hc.2 Y y₀ α hsecb hQα f hfs hfL hfval htest x hx hfx hη hη'
+  exact hJ.2.1
 
 end DifferentialGeometry.Geometry.Collapse

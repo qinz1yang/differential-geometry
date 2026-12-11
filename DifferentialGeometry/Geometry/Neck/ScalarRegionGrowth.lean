@@ -1,18 +1,23 @@
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
+
+public section
 
 set_option autoImplicit false
 
 open Set
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
+
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {g : SmoothRiemannianMetric I3 M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
 
 theorem SpatialNeck.scalar_le_on_union_region
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
@@ -21,21 +26,25 @@ theorem SpatialNeck.scalar_le_on_union_region
     {B : ℝ} (hB : ∀ x ∈ W, metricScalarAt g x ≤ B) :
     ∀ x ∈ V, metricScalarAt g x ≤ (1 + 4323 * eps) * B := by
   have hBpos : 0 < B := nk.Q_pos.trans_le (hB p hp)
-  have hBmul : B ≤ (1 + 4323 * eps) * B := by nlinarith [nk.eps_pos]
+  have hBmul : B ≤ (1 + 4323 * eps) * B := by
+    rw [add_mul, one_mul]
+    exact le_add_of_nonneg_right
+      (mul_nonneg (mul_nonneg (show (0 : ℝ) ≤ 4323 by norm_num) nk.eps_pos.le) hBpos.le)
   intro x hx
   rcases hV hx with hxW | hxA
   · exact (hB x hxW).trans hBmul
   · exact (nk.scalar_bounds_on_image_window (hA hxA)).2.trans
-      (mul_le_mul_of_nonneg_left (hB p hp) (by have := nk.eps_pos; positivity))
+      (mul_le_mul_of_nonneg_left (hB p hp)
+        (add_nonneg zero_le_one (mul_nonneg (show (0 : ℝ) ≤ 4323 by norm_num) nk.eps_pos.le)))
 
 theorem SpatialNeck.scalar_le_on_union_slab
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-    (P : PartialDiffeomorph IC I3 Cylinder M ∞) {W V : Set M}
+    (P : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞) {W V : Set M}
     (hV : V = W ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1)) (hp : p ∈ W)
     (hP : P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹))
     {B : ℝ} (hB : ∀ x ∈ W, metricScalarAt g x ≤ B) :
     ∀ x ∈ V, metricScalarAt g x ≤ (1 + 4323 * eps) * B :=
-  nk.scalar_le_on_union_region hV.subset hp hP hB
+  DifferentialGeometry.Geometry.Neck.SpatialNeck.scalar_le_on_union_region nk hV.subset hp hP hB
 
 theorem scalar_le_mul_prod_of_neck_region_growth
     (W A : ℕ → Set M) (eps : ℕ → ℝ) (p : ℕ → M)
@@ -50,8 +59,10 @@ theorem scalar_le_mul_prod_of_neck_region_growth
   induction n with
   | zero => simpa only [Finset.range_zero, Finset.prod_empty, one_mul] using hinitial
   | succ n ih =>
-    have hstep := (nk n).scalar_le_on_union_region (hnext n) (hcenter n) (hcontrolled n) ih
-    simpa only [Finset.prod_range_succ, mul_assoc, mul_left_comm, mul_comm] using hstep
+    have hstep := DifferentialGeometry.Geometry.Neck.SpatialNeck.scalar_le_on_union_region (nk n) (hnext n) (hcenter n) (hcontrolled n) ih
+    intro x hx
+    rw [Finset.prod_range_succ]
+    exact (hstep x hx).trans (le_of_eq (by ring))
 
 theorem scalar_le_mul_pow_of_neck_region_growth
     (W A : ℕ → Set M) {eps : ℝ} (p : ℕ → M)
@@ -66,4 +77,4 @@ theorem scalar_le_mul_pow_of_neck_region_growth
     scalar_le_mul_prod_of_neck_region_growth W A (fun _ => eps) p nk
       hnext hcenter hcontrolled hinitial
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

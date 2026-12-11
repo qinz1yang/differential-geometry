@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
-open DifferentialGeometry.Geometry.Operator
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Torsion
+
+public section
 
 
 noncomputable section
@@ -16,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma trivToE_basepoint (α : M) (v : TangentSpace I α) :
@@ -40,11 +41,11 @@ theorem christoffelCorrection_basepoint_apply
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr
                 (tangentSpaceModelContinuousLinearEquiv (I := I) α w)) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y) j *
-                chartChristoffel (I := I) g α i j k (extChartAt I α α)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr Y) j *
+                ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α α)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
   classical
   rw [christoffelCorrection_apply]
   rw [trivToE_basepoint (I := I) α w]

@@ -1,5 +1,15 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.Common
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Common
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+public import Mathlib.Data.Finset.Pairwise
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 /-!
 # Chapter 02: Finite Cover And Local-To-Global Glue

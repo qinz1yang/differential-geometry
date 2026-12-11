@@ -1,5 +1,13 @@
-import DifferentialGeometry.Topology.Homology.SingularPair
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Homology.QuasiIso
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+
+@[expose] public section
 
 open Metric Module Set unitInterval
 open scoped ContinuousMap
@@ -8,12 +16,12 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Spheres
 
 abbrev unitSphere (n : ℕ) : Set (EuclideanSpace ℝ (Fin (n + 1))) :=
   Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
 
-namespace Sphere
+
 
 def northPole (n : ℕ) : unitSphere n :=
   ⟨EuclideanSpace.single (Fin.last n) 1, by simp⟩
@@ -30,7 +38,7 @@ lemma northPole_ne_southPole (n : ℕ) : northPole n ≠ southPole n := by
   simp at this
   norm_num at this
 
-lemma isOpen_compl_singleton {n : ℕ} (x : unitSphere n) : IsOpen ({x}ᶜ : Set (unitSphere n)) :=
+protected lemma isOpen_compl_singleton {n : ℕ} (x : unitSphere n) : IsOpen ({x}ᶜ : Set (unitSphere n)) :=
   _root_.isOpen_compl_singleton
 
 lemma cover (n : ℕ) : ({northPole n}ᶜ : Set (unitSphere n)) ∪ {southPole n}ᶜ = univ := by
@@ -280,10 +288,10 @@ theorem pathConnectedSpace_of_one_le {n : ℕ} (hn : 1 ≤ n) : PathConnectedSpa
 lemma eq_northPole_or_eq_southPole_zero (x : unitSphere 0) : x = northPole 0 ∨ x = southPole 0 :=
   eq_northPole_or_eq_southPole x (fun j => j.elim0)
 
-@[simp] lemma northPole_zero_apply : (northPole 0).1 0 = 1 := by
+lemma northPole_zero_apply : (northPole 0).1 0 = 1 := by
   simp [Fin.last_zero]
 
-@[simp] lemma southPole_zero_apply : (southPole 0).1 0 = -1 := by
+lemma southPole_zero_apply : (southPole 0).1 0 = -1 := by
   simp [Fin.last_zero]
 
 def sphere0Equiv : unitSphere 0 ≃ Fin 2 where
@@ -304,6 +312,6 @@ def sphere0 : unitSphere 0 ≃ₜ Fin 2 := sphere0Equiv.toHomeomorphOfDiscrete
 
 def sphere0ULift : unitSphere 0 ≃ₜ ULift.{u} (Fin 2) := sphere0.trans Homeomorph.ulift.symm
 
-end Sphere
 
-end DifferentialGeometry.Topology.SingularPair
+
+end DifferentialGeometry.Topology.Homology.Spheres

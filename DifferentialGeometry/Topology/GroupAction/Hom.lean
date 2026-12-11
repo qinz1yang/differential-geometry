@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.GroupAction.Hom
-import Mathlib.Topology.Constructions
+module
+
+public import Mathlib.GroupTheory.GroupAction.Hom
+public import Mathlib.Topology.Constructions
+
+@[expose] public section
 
 namespace MulActionHom
 

@@ -1,0 +1,55 @@
+module
+
+public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
+
+@[expose] public section
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set Filter Topology Metric
+open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
+
+namespace DifferentialGeometry.Geometry.Connection.CovariantGradient
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+section NormedSpaceModel
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+noncomputable def iteratedCovGrad
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    ∀ j : ℕ, SmoothCcTensor g r s → SmoothCcTensor g r (s + j)
+  | 0 => fun T => T
+  | (j + 1) => fun T =>
+      covGrad (I := I) (M := M) g r (s + j)
+        (iteratedCovGrad g r s j T)
+
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+@[simp] lemma iteratedCovGrad_zero
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
+    iteratedCovGrad g r s 0 T = T := rfl
+
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+@[simp] lemma iteratedCovGrad_succ
+    (g : SmoothRiemannianMetric I M) (r s j : ℕ) (T : SmoothCcTensor g r s) :
+    iteratedCovGrad g r s (j + 1) T =
+      covGrad (I := I) (M := M) g r (s + j)
+        (iteratedCovGrad g r s j T) := rfl
+
+end NormedSpaceModel
+
+end DifferentialGeometry.Geometry.Connection.CovariantGradient
+
+end

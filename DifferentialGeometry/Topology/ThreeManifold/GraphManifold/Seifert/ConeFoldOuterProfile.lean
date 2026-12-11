@@ -1,19 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
+module
 
-/-!
-# Smooth steps and the bent outer profile
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldProfile
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Analysis.Real.Convex
 
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-`coneStep a b` is the smooth monotone step from `0` (below `a`) to `1` (above `b`).
-The outer modulus of the corner at the cusp `∞` must equal the bridge modulus `3/2 + G y` up to
-a height `Y₁` and stay below `3`; it is `outerProfile K Y₁ Y₂ y = 3/2 + G (outerReparam y)`, where
-the reparametrisation equals `y` below `Y₁`, bends on `[Y₁, Y₂]` towards
-`outerTarget y = √K - (√K - Y₂)(1 + Y₂)/(1 + y)`, which lies above `y` there and below `√K`
-everywhere. So the profile is strictly increasing with positive derivative
-(`exists_hasDerivAt_outerProfile`), lies in `(2, 3)` (`two_lt_outerProfile`,
-`outerProfile_lt_three`) and is at least `3/2 + G Y₁` above `Y₁`. Since
-`K = (1 + cos θ₁)(1 + cos θ₂)/16 ≤ 1/4`, `√K ≤ 1/2` is assumed where needed.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,69 +13,14 @@ noncomputable section
 
 open Filter
 open scoped ContDiff Topology
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-namespace GC.Seifert
-
-def coneStep (a b t : ℝ) : ℝ := Real.smoothTransition ((t - a) / (b - a))
-
-section Step
-
-variable {a b : ℝ}
-
-theorem coneStep_eq_zero (hab : a < b) {t : ℝ} (ht : t ≤ a) : coneStep a b t = 0 :=
-  Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith)
-    (by linarith))
-
-theorem coneStep_eq_one (hab : a < b) {t : ℝ} (ht : b ≤ t) : coneStep a b t = 1 :=
-  Real.smoothTransition.one_of_one_le (by rw [le_div_iff₀ (by linarith)]; linarith)
-
-theorem coneStep_nonneg (a b t : ℝ) : 0 ≤ coneStep a b t := Real.smoothTransition.nonneg _
-
-theorem coneStep_le_one (a b t : ℝ) : coneStep a b t ≤ 1 := Real.smoothTransition.le_one _
-
-theorem monotone_coneStep (hab : a < b) : Monotone (coneStep a b) := fun s t hst =>
-  Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))
-
-theorem contDiff_coneStep (a b : ℝ) : ContDiff ℝ ∞ (coneStep a b) :=
-  Real.smoothTransition.contDiff.comp (by fun_prop)
-
-theorem hasDerivAt_coneStep (a b t : ℝ) :
-    HasDerivAt (coneStep a b) (deriv (coneStep a b) t) t :=
-  ((contDiff_coneStep a b).differentiable (by simp) t).hasDerivAt
-
-theorem deriv_coneStep_nonneg (hab : a < b) (t : ℝ) : 0 ≤ deriv (coneStep a b) t :=
-  (monotone_coneStep hab).deriv_nonneg
-
-theorem deriv_coneStep_eq_zero_of_lt (hab : a < b) {t : ℝ} (ht : b < t) :
-    deriv (coneStep a b) t = 0 := by
-  have h : coneStep a b =ᶠ[𝓝 t] fun _ => 1 := by
-    filter_upwards [Ioi_mem_nhds ht] with s hs
-    exact coneStep_eq_one hab (le_of_lt hs)
-  rw [h.deriv_eq]
-  simp
-
-theorem deriv_coneStep_eq_zero_of_gt (hab : a < b) {t : ℝ} (ht : t < a) :
-    deriv (coneStep a b) t = 0 := by
-  have h : coneStep a b =ᶠ[𝓝 t] fun _ => 0 := by
-    filter_upwards [Iio_mem_nhds ht] with s hs
-    exact coneStep_eq_zero hab (le_of_lt hs)
-  rw [h.deriv_eq]
-  simp
-
-theorem convex_comb_pos {t p q : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) (hp : 0 < p) (hq : 0 < q) :
-    0 < (1 - t) * p + t * q := by
-  rcases lt_or_eq_of_le h1 with h | h
-  · have : 0 < (1 - t) * p := mul_pos (by linarith) hp
-    nlinarith
-  · subst h
-    simpa using hq
-
-end Step
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def outerTarget (K Y₂ y : ℝ) : ℝ := Real.sqrt K - (Real.sqrt K - Y₂) * (1 + Y₂) / (1 + y)
 
 def outerReparam (K Y₁ Y₂ y : ℝ) : ℝ :=
-  (1 - coneStep Y₁ Y₂ y) * y + coneStep Y₁ Y₂ y * outerTarget K Y₂ y
+  (1 - timeCutoff Y₁ Y₂ y) * y + timeCutoff Y₁ Y₂ y * outerTarget K Y₂ y
 
 def outerProfile (K Y₁ Y₂ y : ℝ) : ℝ := 3 / 2 + coneProfile K (outerReparam K Y₁ Y₂ y)
 
@@ -132,12 +69,12 @@ theorem hasDerivAt_outerTarget (K Y₂ : ℝ) {y : ℝ} (hy : 0 ≤ y) :
   ring
 
 theorem outerReparam_of_le (hY : Y₁ < Y₂) {y : ℝ} (hy : y ≤ Y₁) : outerReparam K Y₁ Y₂ y = y := by
-  rw [outerReparam, coneStep_eq_zero hY hy]
+  rw [outerReparam, timeCutoff_eq_zero_of_le hY hy]
   ring
 
 theorem outerReparam_pos (hK : Real.sqrt K ≤ 1 / 2) (hY₂0 : 0 < Y₂)
     (hY₂ : Y₂ < Real.sqrt K) {y : ℝ} (hy : 0 < y) : 0 < outerReparam K Y₁ Y₂ y :=
-  convex_comb_pos (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hy
+  Analysis.Real.convex_comb_pos ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hy
     (outerTarget_pos hK hY₂0 hY₂ hy.le)
 
 theorem outerReparam_lt (hY₁ : 0 ≤ Y₁) (hY : Y₁ < Y₂)
@@ -146,18 +83,18 @@ theorem outerReparam_lt (hY₁ : 0 ≤ Y₁) (hY : Y₁ < Y₂)
   have ht := outerTarget_lt (by linarith) hY₂ hy
   rcases le_or_gt y Y₂ with h | h
   · have hy' : y < Real.sqrt K := by linarith
-    have hc := convex_comb_pos (coneStep_nonneg Y₁ Y₂ y) (coneStep_le_one Y₁ Y₂ y)
+    have hc := Analysis.Real.convex_comb_pos ((timeCutoff_mem_Icc Y₁ Y₂ y).1) ((timeCutoff_mem_Icc Y₁ Y₂ y).2)
       (sub_pos.2 hy') (sub_pos.2 ht)
     unfold outerReparam
     linarith
-  · rw [outerReparam, coneStep_eq_one hY h.le]
+  · rw [outerReparam, timeCutoff_eq_one_of_le hY h.le]
     linarith
 
 theorem exists_hasDerivAt_outerReparam (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 ≤ Y₁)
     (hY : Y₁ < Y₂) (hY₂ : Y₂ < Real.sqrt K) {y : ℝ} (hy : 0 ≤ y) :
     ∃ D : ℝ, 0 < D ∧ HasDerivAt (outerReparam K Y₁ Y₂) D y := by
-  have hτ := hasDerivAt_coneStep Y₁ Y₂ y
-  have hτ0 := deriv_coneStep_nonneg hY y
+  have hτ := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv Y₁ Y₂ y
+  have hτ0 := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hY y
   have ht := hasDerivAt_outerTarget K Y₂ hy
   have hd := (((hasDerivAt_const y (1 : ℝ)).sub hτ).mul (hasDerivAt_id' y)).add (hτ.mul ht)
   refine ⟨_, ?_, hd⟩
@@ -166,18 +103,18 @@ theorem exists_hasDerivAt_outerReparam (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 �
     apply div_pos _ (by positivity)
     have : 0 < Real.sqrt K - Y₂ := by linarith
     positivity
-  have hc := convex_comb_pos (coneStep_nonneg Y₁ Y₂ y) (coneStep_le_one Y₁ Y₂ y)
+  have hc := Analysis.Real.convex_comb_pos ((timeCutoff_mem_Icc Y₁ Y₂ y).1) ((timeCutoff_mem_Icc Y₁ Y₂ y).2)
     (show (0 : ℝ) < 1 by norm_num) ht'
-  have hm : 0 ≤ deriv (coneStep Y₁ Y₂) y * (outerTarget K Y₂ y - y) := by
+  have hm : 0 ≤ deriv (timeCutoff Y₁ Y₂) y * (outerTarget K Y₂ y - y) := by
     rcases le_or_gt y Y₂ with h | h
     · exact mul_nonneg hτ0 (by linarith [le_outerTarget hK hY₂0 hY₂ hy h])
-    · rw [deriv_coneStep_eq_zero_of_lt hY h, zero_mul]
+    · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hY h, zero_mul]
   simp only [Pi.sub_apply]
   nlinarith
 
 theorem contDiff_outerReparam (K Y₁ Y₂ : ℝ) :
     ContDiffOn ℝ ∞ (outerReparam K Y₁ Y₂) (Set.Ioi (-1)) := by
-  have h1 := (contDiff_coneStep Y₁ Y₂).contDiffOn (s := Set.Ioi (-1))
+  have h1 := (Analysis.Parabolic.Energy.contDiff_timeCutoff Y₁ Y₂).contDiffOn (s := Set.Ioi (-1))
   have h2 : ContDiffOn ℝ ∞ (outerTarget K Y₂) (Set.Ioi (-1)) := by
     unfold outerTarget
     exact contDiffOn_const.sub (contDiffOn_const.div (contDiffOn_const.add contDiffOn_id)
@@ -231,4 +168,4 @@ theorem outerProfile_mono (hK0 : 0 < K) (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 
 
 end Profile
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.TorusMatrix
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open scoped Manifold ContDiff
 
 namespace Circle
 
-def slopeContinuousMap (v : Fin 2 → ℤ) : C(Circle, Circle × Circle) :=
+@[expose] def slopeContinuousMap (v : Fin 2 → ℤ) : C(Circle, Circle × Circle) :=
   ⟨slopeMap v, (slopeMap_contMDiff v).continuous⟩
 
 theorem slopeMap_fundamentalGroup_injective (v : Fin 2 → ℤ)

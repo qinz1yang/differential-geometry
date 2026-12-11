@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
-import DifferentialGeometry.Geometry.Measure.Area.Pullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.Diffeomorph.Flow
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
 
-/- Scratch only. The original disk measure is already handled by worker07.
-This is the missing prescribed-frame bridge: the frame is selected from the
-central metric before any scalar test, and is constant in variation time. -/
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Geometry.Measure.Area.Pullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+public import DifferentialGeometry.Analysis.InnerProductSpace.TwoDimensionalArea
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -27,24 +27,13 @@ private theorem tangentTwoJacobian_eq_reference_mul
     (v w : TangentSpace I z) :
     tangentTwoJacobian g₁ v w =
       tangentTwoJacobian g₀ v w * tangentTwoJacobian g₁ (b 0) (b 1) := by
-  have hexpand (a : TangentSpace I z) :
-      a = b.repr a 0 • b 0 + b.repr a 1 • b 1 := by
-    simpa only [Fin.sum_univ_two] using (b.sum_repr a).symm
-  let d : ℝ := |b.repr v 0 * b.repr w 1 - b.repr v 1 * b.repr w 0|
-  have hfactor (g : SmoothRiemannianMetric I S) :
-      tangentTwoJacobian g v w = d * tangentTwoJacobian g (b 0) (b 1) := by
-    calc
-      tangentTwoJacobian g v w =
-          tangentTwoJacobian g
-            (b.repr v 0 • b 0 + b.repr v 1 • b 1)
-            (b.repr w 0 • b 0 + b.repr w 1 • b 1) :=
-        congrArg₂ (tangentTwoJacobian g) (hexpand v) (hexpand w)
-      _ = _ := tangentTwoJacobian_changeOfFrame g (b 0) (b 1) _ _ _ _
-  have hunit : tangentTwoJacobian g₀ (b 0) (b 1) = 1 := by
-    simp [tangentTwoJacobian, hb]
-  have hbase : tangentTwoJacobian g₀ v w = d := by
-    rw [hfactor g₀, hunit, mul_one]
-  rw [hfactor g₁, hbase]
+  have h := DifferentialGeometry.Analysis.InnerProductSpace.tangentTwoJacobian_eq_mul_of_orthonormalBasis
+    (g₀ := (g₀.inner z).toBilinForm)
+    (g₁ := (g₁.inner z).toBilinForm)
+    (fun v w => g₁.symm z v w) b hb v w
+  simpa only [tangentTwoJacobian,
+    DifferentialGeometry.Analysis.InnerProductSpace.twoJacobianOf,
+    ContinuousLinearMap.toBilinForm_apply] using h
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -69,10 +58,6 @@ private theorem tangentTwoJacobian_induced_complex_basis
       B (P 1) (P Complex.I) ^ 2)
   rw [hLP]
 
-/-- The prescribed frame is orthonormal for the original induced metric and
-is held fixed for every flow time. Consequently the original density and its
-actual second derivative have exactly one original-density factor. This
-theorem makes no frame choice and has no scalar-test or Hessian hypothesis. -/
 theorem compactSupportFlow_density_eq_mul_fixed_frame [T2Space M]
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M)
@@ -87,7 +72,7 @@ theorem compactSupportFlow_density_eq_mul_fixed_frame [T2Space M]
       (fun x : M => (⟨x, X x⟩ : TangentBundle 𝓘(ℝ, E) M)))
     (hXc : HasCompactSupport X) :
     let Φ := Diffeomorph.compactSupportFlow X hX hXc
-    let G := fun t => (Diffeomorph.pullbackMetric g (Φ t)).pullback
+    let G := fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).pullback
       (fun q : N => U q) hU hi
     (∀ t, riemannianAreaDensity g (Φ t ∘ U) z = riemannianAreaDensity g U z *
       tangentTwoJacobian (G t) (b 0) (b 1)) ∧
@@ -96,7 +81,7 @@ theorem compactSupportFlow_density_eq_mul_fixed_frame [T2Space M]
           deriv (deriv (fun s => tangentTwoJacobian (G s) (b 0) (b 1))) t := by
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
   let gD := g.pullback (fun q : N => U q) hU hi
-  let G := fun t => (Diffeomorph.pullbackMetric g (Φ t)).pullback
+  let G := fun t => (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)).pullback
     (fun q : N => U q) hU hi
   have hUd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z :=
     DifferentialGeometry.mdifferentiableAt_subtype_iff.mp
@@ -105,11 +90,11 @@ theorem compactSupportFlow_density_eq_mul_fixed_frame [T2Space M]
       riemannianAreaDensity g U z * tangentTwoJacobian (G t) (b 0) (b 1) := by
     calc
       riemannianAreaDensity g (Φ t ∘ U) z =
-          riemannianAreaDensity (Diffeomorph.pullbackMetric g (Φ t)) U z :=
+          riemannianAreaDensity (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) U z :=
         (riemannianAreaDensity_pullback g (Φ t) hUd).symm
       _ = tangentTwoJacobian (G t) (x := z) (1 : ℂ) Complex.I :=
         (tangentTwoJacobian_induced_complex_basis N
-          (Diffeomorph.pullbackMetric g (Φ t)) U hU hi z).symm
+          (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric g (Φ t)) U hU hi z).symm
       _ = tangentTwoJacobian gD (x := z) (1 : ℂ) Complex.I *
           tangentTwoJacobian (G t) (b 0) (b 1) :=
         tangentTwoJacobian_eq_reference_mul gD (G t) z b hb (1 : ℂ) Complex.I

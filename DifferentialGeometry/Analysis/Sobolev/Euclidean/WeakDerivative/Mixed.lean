@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+
+@[expose] public section
 
 noncomputable section
 
@@ -71,7 +75,7 @@ theorem exists_lp_mixed_weak_partial_tree
     U (mixedJetIndex n α).1 (mixedJetIndex n α).2.1 (mixedJetIndex n α).2.2
   refine ⟨Y, rfl, ?_⟩
   intro n hn α i φ hφ hφc hφs
-  have hbudget := mixedJetIndex_add n α
+  have := mixedJetIndex_add n α
   have hYtime : Y (n + 1) (Fin.cons 0 α) =
       U ((mixedJetIndex n α).1 + 1) (mixedJetIndex n α).2.1 (mixedJetIndex n α).2.2 :=
     congrArg (fun z : ℕ × (Σ r : ℕ, Fin r → Fin d) => U z.1 z.2.1 z.2.2)

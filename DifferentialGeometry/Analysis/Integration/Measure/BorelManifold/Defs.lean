@@ -1,14 +1,18 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open Set MeasureTheory
 
-namespace DifferentialGeometry
-namespace Integral
-namespace Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.BorelManifold
+
+
 
 variable {H : Type*} [TopologicalSpace H]
 variable {M : Type*} [TopologicalSpace M]
@@ -34,7 +38,7 @@ theorem chartAt_preimage_subset_source
   exact hxs
 
 theorem exists_countable_borel_chart_cover
-    [_root_.DifferentialGeometry.Integral.Measure.IsBorelChartedSpace H M]
+    [_root_.DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.IsBorelChartedSpace H M]
     [Nonempty M] :
     ∃ (s : ℕ → Set M) (c : ℕ → OpenPartialHomeomorph M H),
       (∀ n, @MeasurableSet M (borel M) (s n)) ∧
@@ -43,10 +47,10 @@ theorem exists_countable_borel_chart_cover
       (⋃ n, s n) = univ := by
   classical
   have hcount :=
-    _root_.DifferentialGeometry.Integral.Measure.IsBorelChartedSpace.chartAt_range_countable
+    _root_.DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.IsBorelChartedSpace.chartAt_range_countable
       (H := H) (M := M)
   have hmeas :=
-    _root_.DifferentialGeometry.Integral.Measure.IsBorelChartedSpace.measurableSet_chartAt_preimage
+    _root_.DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.IsBorelChartedSpace.measurableSet_chartAt_preimage
       (H := H) (M := M)
   have hrange_nonempty : (Set.range (fun x : M => chartAt H x)).Nonempty :=
     Set.range_nonempty (fun x : M => chartAt H x)
@@ -71,8 +75,51 @@ theorem exists_countable_borel_chart_cover
 
 end IsBorelChartedSpace
 
-end Measure
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.BorelManifold
+
+end
+
+noncomputable section
+
+open Set
+
+namespace DifferentialGeometry.Analysis.Integration.Measure.BorelManifold
+
+
+
+instance chartedSpaceSelf_isBorelChartedSpace (H : Type*) [TopologicalSpace H] :
+    IsBorelChartedSpace H H where
+  chartAt_range_countable := by
+    refine (Set.countable_singleton (OpenPartialHomeomorph.refl H)).mono ?_
+    rintro c ⟨x, hx⟩
+    change chartAt H (M := H) x = c at hx
+    rw [chartAt_self_eq] at hx
+    rw [Set.mem_singleton_iff]
+    exact hx.symm
+  measurableSet_chartAt_preimage := by
+    intro c
+    classical
+    by_cases hc : c = OpenPartialHomeomorph.refl H
+    · have h : {x : H | chartAt H (M := H) x = c} = Set.univ := by
+        ext x
+        change chartAt H (M := H) x = c ↔ True
+        rw [chartAt_self_eq, hc, eq_self_iff_true, iff_true]
+        trivial
+      rw [h]
+      exact @MeasurableSet.univ H (borel H)
+    · have h : {x : H | chartAt H (M := H) x = c} = ∅ := by
+        ext x
+        change (chartAt H (M := H) x = c) ↔ False
+        rw [chartAt_self_eq, iff_false]
+        intro hcontra
+        exact hc hcontra.symm
+      rw [h]
+      exact @MeasurableSet.empty H (borel H)
+
+
+
+end DifferentialGeometry.Analysis.Integration.Measure.BorelManifold
 
 end

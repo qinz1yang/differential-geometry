@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyClasses
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyClasses
+
+@[expose] public section
 
 /-! # Original homology maps on concrete cycle representatives -/
 

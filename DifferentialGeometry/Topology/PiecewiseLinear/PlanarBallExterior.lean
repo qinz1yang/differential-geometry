@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
+
+@[expose] public section
 
 open Set
 open LeanEval.Topology.ClassificationOfSurfaces.Moise
@@ -533,7 +536,7 @@ theorem exists_exteriorCollapse_of_isTriangle {C : Set Plane} (hC : IsTriangle C
   have hcard : Fintype.card (Fin 3) = Module.finrank ℝ Plane + 1 := by simp
   have hspan : affineSpan ℝ (Set.range p) = ⊤ :=
     hp.affineSpan_eq_top_iff_card_eq_finrank_add_one.mpr hcard
-  set b : AffineBasis (Fin 3) ℝ Plane := ⟨p, hp, hspan⟩ with hbdef
+  set b : AffineBasis (Fin 3) ℝ Plane := ⟨p, hp, hspan⟩
   have hbp : Set.range p = Set.range b := rfl
   obtain ⟨C', hC'ball, hC'poly, hmemC', hmemC'int, hmemC'fr⟩ :=
     exists_isPLBall_two_exteriorBall_of_affineBasis b

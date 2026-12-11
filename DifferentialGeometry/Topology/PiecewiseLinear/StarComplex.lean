@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
+
+@[expose] public section
 
 open Set
 
@@ -42,7 +45,7 @@ theorem starComplex_space (hv : {v} ∈ K.faces) : (starComplex K v).space = clo
     exact convexHull_mono (Finset.coe_subset.mpr (Finset.subset_insert v s)) hxs
   · intro x hx
     obtain ⟨s, ⟨hs, hvs⟩, hxs⟩ := mem_iUnion₂.mp hx
-    have hvs' : v ∈ s := mem_of_mem_convexHull_of_singleton_mem K hv hs hvs
+    have hvs' : v ∈ s := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hv hs).mp hvs
     refine (starComplex K v).convexHull_subset_space ⟨hs, ?_⟩ hxs
     rw [Finset.insert_eq_of_mem hvs']
     exact hs

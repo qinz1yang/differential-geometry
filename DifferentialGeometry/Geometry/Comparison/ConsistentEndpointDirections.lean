@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.HingeDirections
-import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HingeDirections
+public import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
+
+public section
 
 set_option autoImplicit false
 
-open Set Metric Filter Topology
+open Set Metric Topology
 
 namespace Metric
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-theorem exists_consistent_endpoint_representatives_of_eight_buffer
+theorem exists_consistent_geodesic_representatives_of_locally_compact_ball
     {X : Type*} [MetricSpace X] [CompleteSpace X]
     (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = a ∧ c 1 = b ∧

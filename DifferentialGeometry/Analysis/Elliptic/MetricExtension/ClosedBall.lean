@@ -1,19 +1,24 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Topology.Manifold.ClosedBall.ChartMap
-import DifferentialGeometry.Geometry.Coordinates.Frame.ClosedBall
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Geometry.Coordinates.Frame.ClosedBall
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.ChartMap
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+
+@[expose] public section
 
 noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.MetricExtension
+namespace DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedBall
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 variable {m : ℕ}
 local notation "EuN" => EuclideanSpace ℝ (Fin (m + 1))
@@ -39,16 +44,16 @@ theorem gramOnEuclid_closedCell_pullback
     rwa [extChartAt_closedCell_target hα] at hy
   unfold gramOnEuclid
   rw [ContinuousLinearEquiv.symm_apply_apply]
-  rw [chartGramMatrix_apply, SmoothRiemannianMetric.pullback_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply, SmoothRiemannianMetric.pullback_inner]
   change g.inner x.val (mfderiv (𝓡∂ (m + 1)) (𝓡 (m + 1)) Subtype.val x
-    (chartBasisVecFiber (I := 𝓡∂ (m + 1)) α i x))
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡∂ (m + 1)) α i x))
     (mfderiv (𝓡∂ (m + 1)) (𝓡 (m + 1)) Subtype.val x
-      (chartBasisVecFiber (I := 𝓡∂ (m + 1)) α j x)) = _
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡∂ (m + 1)) α j x)) = _
   rw [mfderiv_closedCell_inclusion_of_norm_lt_one hx]
-  change g.inner x.val (chartBasisVecFiber (I := 𝓡∂ (m + 1)) α i x)
-    (chartBasisVecFiber (I := 𝓡∂ (m + 1)) α j x) = _
-  rw [chartBasisVecFiber_closedCell_of_norm_lt_one hα hx,
-    chartBasisVecFiber_closedCell_of_norm_lt_one hα hx, hxval]
+  change g.inner x.val (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡∂ (m + 1)) α i x)
+    (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡∂ (m + 1)) α j x) = _
+  rw [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber_closedCell_of_norm_lt_one hα hx,
+    DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber_closedCell_of_norm_lt_one hα hx, hxval]
 
 theorem densityOnEuclid_closedCell_pullback
     (g : SmoothRiemannianMetric (𝓡 (m + 1)) EuN)
@@ -107,6 +112,21 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+private theorem bilinear_sum_matrix_congruence
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {n q : ℕ}
+    (B : V →L[ℝ] V →L[ℝ] ℝ) (v : Fin n → V)
+    (C : Matrix (Fin n) (Fin q) ℝ) (i j : Fin q) :
+    B (∑ k, C k i • v k) (∑ l, C l j • v l) =
+      (C.transpose * Matrix.of (fun k l => B (v k) (v l)) * C) i j := by
+  simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul]
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply,
+    Finset.sum_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  apply Finset.sum_congr rfl
+  intro l _
+  ring
+
 theorem gramOnEuclid_closedCell_chart_pullback
     (g : SmoothRiemannianMetric I M) (α : M) (e : EuN ≃ᴬ[ℝ] E)
     (he : ∀ x : ClosedCell (m + 1), e x.val ∈ interior (extChartAt I α).target)
@@ -138,41 +158,39 @@ theorem gramOnEuclid_closedCell_chart_pullback
   have hvec (r : Fin (Module.finrank ℝ EuN)) :
       mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm (e x.val)
         (e.toContinuousAffineMap.contLinear (chartModelBasis EuN r)) =
-      ∑ k, C k r • chartBasisVecFiber (I := I) α k ((extChartAt I α).symm (e x.val)) := by
+      ∑ k, C k r • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k ((extChartAt I α).symm (e x.val)) := by
     rw [← hsymm]
-    simp only [chartBasisVecFiber, ← map_smul, ← map_sum]
+    simp only [DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber, ← map_smul, ← map_sum]
     apply congrArg
     change e.toAffineEquiv.linear (chartModelBasis EuN r) = ∑ k, C k r • chartModelBasis E k
     simpa only [C, LinearMap.toMatrix_apply, LinearEquiv.coe_coe] using
       ((chartModelBasis E).sum_repr (e.toAffineEquiv.linear (chartModelBasis EuN r))).symm
-  unfold gramOnEuclid
-  rw [ContinuousLinearEquiv.symm_apply_apply, chartGramMatrix_apply,
-    SmoothRiemannianMetric.pullback_inner]
+  have hpullvec (r : Fin (Module.finrank ℝ EuN)) :
+      mfderiv (𝓡∂ (m + 1)) I
+        (fun z : ClosedCell (m + 1) => (extChartAt I α).symm (e z.val)) x
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡∂ (m + 1)) β r x) =
+        ∑ k, C k r • DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k ((extChartAt I α).symm (e x.val)) := by
+    rw [mfderiv_extChartAt_symm_comp_affine_closedCell_of_norm_lt_one α e (he x) hx,
+      DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber_closedCell_of_norm_lt_one hβ hx]
+    change mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm (e x.val)
+      (e.toContinuousAffineMap.contLinear (chartModelBasis EuN r)) = _
+    exact hvec r
+  conv_lhs =>
+    rw [gramOnEuclid, ContinuousLinearEquiv.symm_apply_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply,
+      SmoothRiemannianMetric.pullback_inner]
   change g.inner ((extChartAt I α).symm (e x.val))
     (mfderiv (𝓡∂ (m + 1)) I
       (fun z : ClosedCell (m + 1) => (extChartAt I α).symm (e z.val)) x
-        (chartBasisVecFiber (I := 𝓡∂ (m + 1)) β i x))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡∂ (m + 1)) β i x))
     (mfderiv (𝓡∂ (m + 1)) I
       (fun z : ClosedCell (m + 1) => (extChartAt I α).symm (e z.val)) x
-        (chartBasisVecFiber (I := 𝓡∂ (m + 1)) β j x)) = _
-  rw [mfderiv_extChartAt_symm_comp_affine_closedCell_of_norm_lt_one α e (he x) hx,
-    chartBasisVecFiber_closedCell_of_norm_lt_one hβ hx,
-    chartBasisVecFiber_closedCell_of_norm_lt_one hβ hx]
-  change g.inner ((extChartAt I α).symm (e x.val))
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm (e x.val)
-      (e.toContinuousAffineMap.contLinear (chartModelBasis EuN i)))
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm (e x.val)
-      (e.toContinuousAffineMap.contLinear (chartModelBasis EuN j))) = _
-  rw [hvec i, hvec j]
-  simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul]
-  rw [hxval]
-  simp only [ContinuousLinearEquiv.symm_apply_apply, Matrix.mul_apply, Matrix.transpose_apply,
-    Matrix.of_apply, chartGramMatrix_apply, Finset.sum_mul, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro k _
-  apply Finset.sum_congr rfl
-  intro l _
-  ring
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := 𝓡∂ (m + 1)) β j x)) = _
+  rw [hpullvec i, hpullvec j]
+  rw [bilinear_sum_matrix_congruence
+    (g.inner ((extChartAt I α).symm (e x.val)))
+    (fun k => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k ((extChartAt I α).symm (e x.val))) C i j,
+    hxval]
+  simp only [gramOnEuclid, ContinuousLinearEquiv.symm_apply_apply, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
 
 theorem densityOnEuclid_closedCell_chart_pullback
     (g : SmoothRiemannianMetric I M) (α : M) (e : EuN ≃ᴬ[ℝ] E)
@@ -189,7 +207,7 @@ theorem densityOnEuclid_closedCell_chart_pullback
       (toEuclidean (e (closedCellShiftSucc m (-1) y)))) * C
     densityOnEuclid h β (toEuclidean y) = Real.sqrt B.det := by
   intro h C B
-  rw [densityOnEuclid, DifferentialGeometry.Integral.Measure.chartDensity]
+  rw [densityOnEuclid, DifferentialGeometry.Analysis.Integration.Measure.Chart.chartDensity]
   apply congrArg Real.sqrt
   apply congrArg Matrix.det
   ext i j
@@ -303,4 +321,4 @@ theorem weightedInvGramOnEuclid_closedCell_chart_pullback_eq_congruence
 
 end
 
-end DifferentialGeometry.Analysis.Laplacian.MetricExtension
+end DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedBall

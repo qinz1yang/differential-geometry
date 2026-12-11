@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Topology.UnitInterval
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Topology.MetricSpace.ArgminContinuity
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
@@ -14,16 +16,14 @@ noncomputable section
 open Set Function Filter Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace CenterOfMass
-
-open DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Geometry.CenterOfMass
 
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+
+
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {ι : Type*} [Fintype ι]
 
@@ -75,7 +75,7 @@ theorem min_unique_of_mid {X : Type*} {join : X -> X -> Real -> X}
   have hφeq : φ x = φ y := le_antisymm hxy_le hyx_le
   rw [hφeq, max_self] at hm_lt
   have hy_le_m := hymin (join x y (1 / 2 : Real)) hmS
-  linarith
+  exact (not_lt_of_ge hy_le_m) hm_lt
 
 section Metric
 
@@ -89,7 +89,7 @@ def metricEnergy (μ : ι -> Real) (points : ι -> X) (q : X) : Real :=
 
 theorem metricEnergy_half (μ : ι -> Real) (points : ι -> X) (q : X) :
     metricEnergy μ points q = ∑ i : ι, μ i * halfSqDist (points i) q := by
-  simp [metricEnergy, halfSqDist, Finset.mul_sum, mul_assoc, mul_comm]
+  simp only [metricEnergy, halfSqDist, Finset.mul_sum, mul_assoc, mul_comm]
 
 theorem metricEnergy_cont (μ : ι -> Real) (points : ι -> X) :
     Continuous (metricEnergy μ points) := by
@@ -210,38 +210,10 @@ theorem metricEnergy_argmin_stable {P : Type*} [TopologicalSpace P] [FirstCounta
     refine ((continuous_apply i).comp (hμ.comp continuous_fst)).mul ?_
     exact (Continuous.dist continuous_snd
       ((continuous_apply i).comp (hpts.comp continuous_fst))).pow 2
-  rw [tendsto_iff_seq_tendsto]
-  intro seq hseq
-  apply tendsto_of_subseq_tendsto
-  intro ns hns
-  obtain ⟨cstar, hcstar_mem, φ, hφ_mono, hφ_tend⟩ :=
-    hK.tendsto_subseq (x := fun n => c (seq (ns n))) (fun n => hc_mem (seq (ns n)))
-  have hp_tend : Filter.Tendsto (fun n => seq (ns (φ n))) Filter.atTop (nhds p₀) :=
-    hseq.comp (hns.comp hφ_mono.tendsto_atTop)
-  have hcstar_min : ∀ y : X,
-      metricEnergy (μ p₀) (points p₀) cstar ≤ metricEnergy (μ p₀) (points p₀) y := by
-    intro y
-    have hpair : Filter.Tendsto
-        (fun n => ((seq (ns (φ n)), c (seq (ns (φ n)))) : P × X)) Filter.atTop
-        (nhds ((p₀, cstar) : P × X)) := hp_tend.prodMk_nhds hφ_tend
-    have hLHS : Filter.Tendsto
-        (fun n => metricEnergy (μ (seq (ns (φ n)))) (points (seq (ns (φ n))))
-          (c (seq (ns (φ n))))) Filter.atTop
-        (nhds (metricEnergy (μ p₀) (points p₀) cstar)) := by
-      have h := (Econt.tendsto ((p₀, cstar) : P × X)).comp hpair
-      exact h
-    have hconst : Continuous (fun a : P => ((a, y) : P × X)) :=
-      continuous_id.prodMk continuous_const
-    have hRHS : Filter.Tendsto
-        (fun n => metricEnergy (μ (seq (ns (φ n)))) (points (seq (ns (φ n)))) y) Filter.atTop
-        (nhds (metricEnergy (μ p₀) (points p₀) y)) := by
-      have h := ((Econt.comp hconst).tendsto p₀).comp hp_tend
-      exact h
-    exact le_of_tendsto_of_tendsto hLHS hRHS
-      (Filter.Eventually.of_forall (fun n => hc_min (seq (ns (φ n))) y))
-  refine ⟨φ, ?_⟩
-  rw [huniq cstar hcstar_min] at hφ_tend
-  exact hφ_tend
+  exact DifferentialGeometry.Topology.continuousAt_argmin_of_unique_minimizer hK Econt
+    (fun a y _ => hc_min a y) hc_mem
+    (fun y _ hy =>
+      huniq y (fun z => (hy (c p₀) (hc_mem p₀)).trans (hc_min p₀ z)))
 
 theorem metricEnergy_strict (μ : ι -> Real) (points : ι -> X)
     {join : X -> X -> Real -> X} {S : Set X}
@@ -292,12 +264,24 @@ theorem metricEnergy_strict (μ : ι -> Real) (points : ι -> X)
   have havg_le :
       (metricEnergy μ points a + metricEnergy μ points b) / 2 ≤
         max (metricEnergy μ points a) (metricEnergy μ points b) := by
-    have ha_le : metricEnergy μ points a ≤
-        max (metricEnergy μ points a) (metricEnergy μ points b) := le_max_left _ _
-    have hb_le : metricEnergy μ points b ≤
-        max (metricEnergy μ points a) (metricEnergy μ points b) := le_max_right _ _
-    linarith
+    exact (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).2
+      ((add_le_add (le_max_left _ _) (le_max_right _ _)).trans_eq (mul_two _).symm)
   exact lt_of_lt_of_le hmid havg_le
+
+theorem exists_unique_metricEnergy_minimizer (μ : ι -> Real) (points : ι -> X)
+    {join : X -> X -> Real -> X} {S : Set X}
+    (hS : IsCompact S) (hne : S.Nonempty)
+    (hμ_nonneg : ∀ i : ι, 0 ≤ μ i) (hμ_pos : ∃ i : ι, 0 < μ i)
+    (hjensen : ∀ i : ι, StrictMidJensenOn join S (halfSqDist (points i))) :
+    ∃! c : X, c ∈ S ∧ ∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z := by
+  classical
+  obtain ⟨c, hcS, hcmin⟩ :=
+    hS.exists_isMinOn hne (metricEnergy_cont μ points).continuousOn
+  have hstrict : StrictMidConvexOn join S (metricEnergy μ points) :=
+    metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
+  refine ⟨c, ⟨hcS, hcmin⟩, ?_⟩
+  intro y hy
+  exact min_unique_of_mid hstrict hy.1 hcS hy.2 (fun z hz => hcmin hz)
 
 theorem exists_fixed_center (μ : ι -> Real) (points : ι -> X)
     {join : X -> X -> Real -> X} {S : Set X}
@@ -314,22 +298,19 @@ theorem exists_fixed_center (μ : ι -> Real) (points : ι -> X)
       (∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z) ∧
       T c = c := by
   classical
-  obtain ⟨c, hcS, hcmin⟩ :=
-    hS.exists_isMinOn hSne (metricEnergy_cont μ points).continuousOn
-  have hstrict :
-      StrictMidConvexOn join S (metricEnergy μ points) :=
-    metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
+  obtain ⟨c, hc⟩ :=
+    exists_unique_metricEnergy_minimizer μ points hS hSne hμ_nonneg hμ_pos hjensen
+  have hcS : c ∈ S := hc.1.1
+  have hcmin : ∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z := hc.1.2
+  have hcuniq : ∀ y, (y ∈ S ∧
+      ∀ z ∈ S, metricEnergy μ points y ≤ metricEnergy μ points z) → y = c := hc.2
   have hTcS : T c ∈ S := hmap hcS
-  have hTcmin :
-      ∀ z ∈ S, metricEnergy μ points (T c) ≤ metricEnergy μ points z := by
+  have hTcmin : ∀ z ∈ S, metricEnergy μ points (T c) ≤ metricEnergy μ points z := by
     intro z hz
     rw [metricEnergy_perm μ points T e hμ hpts hptsS hdist hcS]
-    exact hcmin hz
-  have hfix : T c = c :=
-    min_unique_of_mid hstrict hTcS hcS hTcmin (fun z hz => hcmin hz)
-  refine ⟨c, ⟨hcS, fun z hz => hcmin hz, hfix⟩, ?_⟩
-  intro y hy
-  exact min_unique_of_mid hstrict hy.1 hcS hy.2.1 (fun z hz => hcmin hz)
+    exact hcmin z hz
+  have hfix : T c = c := hcuniq (T c) ⟨hTcS, hTcmin⟩
+  exact ⟨c, ⟨hcS, hcmin, hfix⟩, fun y hy => hcuniq y ⟨hy.1, hy.2.1⟩⟩
 
 theorem metricEnergy_lt_far (μ : ι -> Real) (points : ι -> X) {p q : X} {r : Real}
     (hr : 0 < r) (hpts : ∀ i : ι, dist p (points i) < r)
@@ -337,36 +318,19 @@ theorem metricEnergy_lt_far (μ : ι -> Real) (points : ι -> X) {p q : X} {r : 
     (hμ_pos : ∃ i : ι, 0 < μ i) :
     metricEnergy μ points p < metricEnergy μ points q := by
   classical
-  have hsquares_le : ∀ i : ι, μ i * dist p (points i) ^ 2 ≤
-      μ i * dist q (points i) ^ 2 := by
-    intro i
+  have hsquares (i : ι) : dist p (points i) ^ 2 < dist q (points i) ^ 2 := by
     have htri : dist p q ≤ dist p (points i) + dist (points i) q :=
       dist_triangle p (points i) q
-    have hqdist : r < dist q (points i) := by
-      rw [dist_comm q (points i)]
-      linarith [hpts i, hq, htri]
-    have hp_sq : dist p (points i) ^ 2 < r ^ 2 :=
-      (sq_lt_sq₀ dist_nonneg hr.le).mpr (hpts i)
-    have hq_sq : r ^ 2 < dist q (points i) ^ 2 :=
-      (sq_lt_sq₀ hr.le dist_nonneg).mpr hqdist
-    exact mul_le_mul_of_nonneg_left (le_trans hp_sq.le hq_sq.le) (hμ_nonneg i)
-  have hsquares_lt : ∃ i ∈ (Finset.univ : Finset ι), μ i * dist p (points i) ^ 2 <
-      μ i * dist q (points i) ^ 2 := by
-    rcases hμ_pos with ⟨i, hμi⟩
-    have htri : dist p q ≤ dist p (points i) + dist (points i) q :=
-      dist_triangle p (points i) q
-    have hqdist : r < dist q (points i) := by
-      rw [dist_comm q (points i)]
-      linarith [hpts i, hq, htri]
-    have hp_sq : dist p (points i) ^ 2 < r ^ 2 :=
-      (sq_lt_sq₀ dist_nonneg hr.le).mpr (hpts i)
-    have hq_sq : r ^ 2 < dist q (points i) ^ 2 :=
-      (sq_lt_sq₀ hr.le dist_nonneg).mpr hqdist
-    refine ⟨i, Finset.mem_univ i, ?_⟩
-    exact mul_lt_mul_of_pos_left (lt_trans hp_sq hq_sq) hμi
+    rw [dist_comm (points i) q] at htri
+    have hd : r < dist q (points i) := by
+      linarith only [hpts i, hq, htri]
+    exact (sq_lt_sq₀ dist_nonneg (hr.trans hd).le).2 ((hpts i).trans hd)
   have hsum : (∑ i : ι, μ i * dist p (points i) ^ 2) <
-      ∑ i : ι, μ i * dist q (points i) ^ 2 :=
-    Finset.sum_lt_sum (fun i _ => hsquares_le i) hsquares_lt
+      ∑ i : ι, μ i * dist q (points i) ^ 2 := by
+    apply Finset.sum_lt_sum
+    · exact fun i _ => mul_le_mul_of_nonneg_left (hsquares i).le (hμ_nonneg i)
+    · obtain ⟨i, hi⟩ := hμ_pos
+      exact ⟨i, Finset.mem_univ i, mul_lt_mul_of_pos_left (hsquares i) hi⟩
   exact mul_lt_mul_of_pos_left hsum (by norm_num : (0 : Real) < 1 / 2)
 
 theorem exists_global_of_lt (μ : ι -> Real) (points : ι -> X)
@@ -381,23 +345,23 @@ theorem exists_global_of_lt (μ : ι -> Real) (points : ι -> X)
       ∀ y : X,
         (∀ z : X, metricEnergy μ points y ≤ metricEnergy μ points z) -> y = c := by
   classical
-  obtain ⟨c, hcS, hcminS⟩ :=
-    hS.exists_isMinOn ⟨p, hpS⟩ (metricEnergy_cont μ points).continuousOn
+  obtain ⟨c, hc⟩ :=
+    exists_unique_metricEnergy_minimizer μ points hS ⟨p, hpS⟩ hμ_nonneg hμ_pos hjensen
+  have hcS : c ∈ S := hc.1.1
+  have hcminS : ∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z := hc.1.2
+  have hcuniqS : ∀ y, (y ∈ S ∧
+      ∀ z ∈ S, metricEnergy μ points y ≤ metricEnergy μ points z) → y = c := hc.2
   have hcmin : ∀ z : X, metricEnergy μ points c ≤ metricEnergy μ points z := by
     intro z
     by_cases hzS : z ∈ S
-    · exact hcminS hzS
-    · exact (hcminS hpS).trans (hfar z hzS).le
-  have hstrict :
-      StrictMidConvexOn join S (metricEnergy μ points) :=
-    metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
+    · exact hcminS z hzS
+    · exact (hcminS p hpS).trans (hfar z hzS).le
   refine ⟨c, hcS, hcmin, ?_⟩
   intro y hymin
   have hyS : y ∈ S := by
     by_contra hyS
     exact (not_lt_of_ge (hymin p)) (hfar y hyS)
-  exact min_unique_of_mid hstrict hyS hcS
-    (fun z _ => hymin z) (fun z _ => hcmin z)
+  exact hcuniqS y ⟨hyS, fun z hz => hymin z⟩
 
 theorem exists_unique_global (μ : ι -> Real) (points : ι -> X)
     {join : X -> X -> Real -> X} {S : Set X} {p : X} {r : Real}
@@ -411,19 +375,20 @@ theorem exists_unique_global (μ : ι -> Real) (points : ι -> X)
       ∀ y : X,
         (∀ z : X, metricEnergy μ points y ≤ metricEnergy μ points z) -> y = c := by
   classical
-  obtain ⟨c, hcS, hcminS⟩ :=
-    hS.exists_isMinOn ⟨p, hpS⟩ (metricEnergy_cont μ points).continuousOn
+  obtain ⟨c, hc⟩ :=
+    exists_unique_metricEnergy_minimizer μ points hS ⟨p, hpS⟩ hμ_nonneg hμ_pos hjensen
+  have hcS : c ∈ S := hc.1.1
+  have hcminS : ∀ z ∈ S, metricEnergy μ points c ≤ metricEnergy μ points z := hc.1.2
+  have hcuniqS : ∀ y, (y ∈ S ∧
+      ∀ z ∈ S, metricEnergy μ points y ≤ metricEnergy μ points z) → y = c := hc.2
   have hcmin : ∀ z : X, metricEnergy μ points c ≤ metricEnergy μ points z := by
     intro z
     by_cases hzS : z ∈ S
-    · exact hcminS hzS
-    · have hc_le_p := hcminS hpS
+    · exact hcminS z hzS
+    · have hc_le_p := hcminS p hpS
       have hp_lt_z :=
         metricEnergy_lt_far μ points hr hpts (hfar z hzS) hμ_nonneg hμ_pos
       exact hc_le_p.trans hp_lt_z.le
-  have hstrict :
-      StrictMidConvexOn join S (metricEnergy μ points) :=
-    metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
   refine ⟨c, hcS, hcmin, ?_⟩
   intro y hymin
   have hyS : y ∈ S := by
@@ -431,8 +396,7 @@ theorem exists_unique_global (μ : ι -> Real) (points : ι -> X)
     have hp_lt_y :=
       metricEnergy_lt_far μ points hr hpts (hfar y hyS) hμ_nonneg hμ_pos
     exact (not_lt_of_ge (hymin p)) hp_lt_y
-  exact min_unique_of_mid hstrict hyS hcS
-    (fun z _ => hymin z) (fun z _ => hcmin z)
+  exact hcuniqS y ⟨hyS, fun z hz => hymin z⟩
 
 theorem metricEnergy_min_dist_le (μ : ι -> Real) (points : ι -> X) {q qstar : X}
     {ε : Real} (hε : 0 ≤ ε) (hpts : ∀ i : ι, dist qstar (points i) ≤ ε)
@@ -440,73 +404,18 @@ theorem metricEnergy_min_dist_le (μ : ι -> Real) (points : ι -> X) {q qstar :
     (hmin : ∀ y : X, metricEnergy μ points q ≤ metricEnergy μ points y) :
     dist q qstar ≤ 2 * ε := by
   classical
-  set S : Real := ∑ i : ι, μ i
-  have hS_def : S = ∑ i : ι, μ i := rfl
-  have hS_pos : 0 < S := by
-    rcases hμ_pos with ⟨i₀, hi₀⟩
-    exact Finset.sum_pos' (fun i _ => hμ_nonneg i)
-      ⟨i₀, Finset.mem_univ i₀, hi₀⟩
-  have hupper_sum :
-      (∑ i : ι, μ i * dist qstar (points i) ^ 2) ≤ ∑ i : ι, μ i * ε ^ 2 := by
-    refine Finset.sum_le_sum ?_
-    intro i _
-    have hsq : dist qstar (points i) ^ 2 ≤ ε ^ 2 :=
-      (sq_le_sq₀ dist_nonneg hε).mpr (hpts i)
-    exact mul_le_mul_of_nonneg_left hsq (hμ_nonneg i)
-  have henergy_upper : metricEnergy μ points qstar ≤ (1 / 2 : Real) * S * ε ^ 2 := by
-    calc
-      metricEnergy μ points qstar =
-          (1 / 2 : Real) * ∑ i : ι, μ i * dist qstar (points i) ^ 2 := rfl
-      _ ≤ (1 / 2 : Real) * (∑ i : ι, μ i * ε ^ 2) :=
-          mul_le_mul_of_nonneg_left hupper_sum (by norm_num : (0 : Real) ≤ 1 / 2)
-      _ = (1 / 2 : Real) * S * ε ^ 2 := by
-          rw [← Finset.sum_mul, ← hS_def]
-          ring
-  by_cases hcase : ε ≤ dist q qstar
-  · have hdelta_nonneg : 0 ≤ dist q qstar - ε := sub_nonneg.mpr hcase
-    have hdist_lower : ∀ i : ι, dist q qstar - ε ≤ dist q (points i) := by
-      intro i
-      have htri : dist q qstar ≤ dist q (points i) + dist (points i) qstar :=
-        dist_triangle q (points i) qstar
-      have hptsi : dist (points i) qstar ≤ ε := by
-        simpa [dist_comm] using hpts i
-      linarith
-    have hlower_sum :
-        ∑ i : ι, μ i * (dist q qstar - ε) ^ 2 ≤
-          ∑ i : ι, μ i * dist q (points i) ^ 2 := by
-      refine Finset.sum_le_sum ?_
-      intro i _
-      have hsq : (dist q qstar - ε) ^ 2 ≤ dist q (points i) ^ 2 :=
-        (sq_le_sq₀ hdelta_nonneg dist_nonneg).mpr (hdist_lower i)
-      exact mul_le_mul_of_nonneg_left hsq (hμ_nonneg i)
-    have henergy_lower :
-        (1 / 2 : Real) * S * (dist q qstar - ε) ^ 2 ≤ metricEnergy μ points q := by
-      calc
-        (1 / 2 : Real) * S * (dist q qstar - ε) ^ 2 =
-            (1 / 2 : Real) * (∑ i : ι, μ i * (dist q qstar - ε) ^ 2) := by
-              rw [← Finset.sum_mul, ← hS_def]
-              ring
-        _ ≤ (1 / 2 : Real) * (∑ i : ι, μ i * dist q (points i) ^ 2) :=
-            mul_le_mul_of_nonneg_left hlower_sum
-              (by norm_num : (0 : Real) ≤ 1 / 2)
-        _ = metricEnergy μ points q := rfl
-    have hcoef_pos : 0 < (1 / 2 : Real) * S :=
-      mul_pos (by norm_num : (0 : Real) < 1 / 2) hS_pos
-    have hsquares : (dist q qstar - ε) ^ 2 ≤ ε ^ 2 := by
-      have hcombined :
-          (1 / 2 : Real) * S * (dist q qstar - ε) ^ 2 ≤
-            (1 / 2 : Real) * S * ε ^ 2 :=
-        le_trans henergy_lower (le_trans (hmin qstar) henergy_upper)
-      have hcombined' :
-          ((1 / 2 : Real) * S) * (dist q qstar - ε) ^ 2 ≤
-            ((1 / 2 : Real) * S) * ε ^ 2 := by
-        simpa [mul_assoc] using hcombined
-      exact le_of_mul_le_mul_left hcombined' hcoef_pos
-    have hdelta_le : dist q qstar - ε ≤ ε :=
-      (sq_le_sq₀ hdelta_nonneg hε).mp hsquares
-    linarith
-  · have hd_le : dist q qstar ≤ ε := le_of_not_ge hcase
-    linarith
+  by_contra hdist
+  have hdist_lt : 2 * ε < dist q qstar := lt_of_not_ge hdist
+  have hε_lt : ε < dist q qstar / 2 := by
+    linarith only [hdist_lt]
+  have hr : 0 < dist q qstar / 2 := lt_of_le_of_lt hε hε_lt
+  have hpts_lt : ∀ i : ι, dist qstar (points i) < dist q qstar / 2 :=
+    fun i => lt_of_le_of_lt (hpts i) hε_lt
+  have hfar : 2 * (dist q qstar / 2) ≤ dist qstar q := by
+    rw [dist_comm qstar q]
+    linarith only
+  exact (not_lt_of_ge (hmin qstar))
+    (metricEnergy_lt_far μ points hr hpts_lt hfar hμ_nonneg hμ_pos)
 
 end Metric
 
@@ -557,7 +466,7 @@ theorem centerEnergy_cont (g : SmoothRiemannianMetric I M)
         {q : M | riemannianEDist I (points i) q ≠ (⊤ : ℝ≥0∞)} = Set.univ := by
       ext q
       simp [Exponential.riemannianEDist_ne_top (I := I) (points i) q]
-    have hbaseOn := continuousOn_riemannianEDist_toReal_on_finite g (points i)
+    have hbaseOn := Comparison.Distance.continuousOn_riemannianEDist_toReal_on_finite g (points i)
     have hbase : Continuous fun q : M => (riemannianEDist I (points i) q).toReal := by
       rw [hfinite] at hbaseOn
       exact continuousOn_univ.mp hbaseOn
@@ -597,7 +506,7 @@ theorem exists_minOn_ball [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∃ q ∈ Metric.closedBall p R, ∀ y ∈ Metric.closedBall p R,
       centerEnergy (I := I) g μ points q ≤ centerEnergy (I := I) g μ points y := by
   classical
@@ -605,9 +514,9 @@ theorem exists_minOn_ball [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   have : ProperSpace M :=
-    HopfRinow.properSpace_riemMetric (I := I) (M := M) hcomplete g hEnorm
+    Comparison.HopfRinow.properSpace_riemMetric (I := I) (M := M) hcomplete g hEnorm
   exact exists_minOn_compact (I := I) g μ points (isCompact_closedBall p R)
     ⟨p, by simpa [Metric.mem_closedBall] using hR⟩
 
@@ -619,7 +528,7 @@ theorem centerEnergy_eq_dist [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     centerEnergy (I := I) g μ points q =
       metricEnergy μ points q := by
   classical
@@ -627,8 +536,8 @@ theorem centerEnergy_eq_dist [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  simp [centerEnergy, metricEnergy, HopfRinow.riemMetric_dist_eq (I := I) (M := M)]
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
+  simp only [centerEnergy, metricEnergy, Comparison.HopfRinow.riemMetric_dist_eq (I := I) (M := M)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
@@ -638,7 +547,7 @@ theorem centerEnergy_min_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     0 ≤ ε ->
       (∀ i : ι, dist qstar (points i) ≤ ε) ->
       (∀ i : ι, 0 ≤ μ i) ->
@@ -650,7 +559,7 @@ theorem centerEnergy_min_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro hε hpts hμ_nonneg hμ_pos hmin
   refine metricEnergy_min_dist_le μ points hε hpts hμ_nonneg hμ_pos ?_
   intro y
@@ -667,7 +576,7 @@ theorem grad_centerEnergy [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (μ : κ -> Real) (points : κ -> M) (x : M),
       (∀ i : κ, MDifferentiableAt I 𝓘(Real, Real) (halfSqDist (points i)) x) ->
       gradientFun (I := I) g (centerEnergy (I := I) g μ points) x =
@@ -677,7 +586,7 @@ theorem grad_centerEnergy [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro μ points x hdiff
   have hfun :
       centerEnergy (I := I) g μ points =
@@ -700,7 +609,7 @@ theorem sum_grad_eq_zero [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (μ : κ -> Real) (points : κ -> M) (q : M),
       (∀ y : M, centerEnergy (I := I) g μ points q ≤
         centerEnergy (I := I) g μ points y) ->
@@ -712,7 +621,7 @@ theorem sum_grad_eq_zero [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro μ points q hmin hdiffEnergy hdiffSummands
   have hlocal : IsLocalMin (centerEnergy (I := I) g μ points) q := by
     unfold IsLocalMin IsMinFilter
@@ -731,7 +640,7 @@ theorem sum_expInv_eq_zero [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (μ : κ -> Real) (points : κ -> M) (q : M),
       (∀ y : M, centerEnergy (I := I) g μ points q ≤
         centerEnergy (I := I) g μ points y) ->
@@ -739,18 +648,18 @@ theorem sum_expInv_eq_zero [T3Space M] (g : SmoothRiemannianMetric I M)
       (∀ i : κ, MDifferentiableAt I 𝓘(Real, Real) (halfSqDist (points i)) q) ->
       (∀ i : κ,
         gradientFun (I := I) g (halfSqDist (points i)) q =
-          - (show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q (points i))) ->
+          - (show TangentSpace I q from Comparison.NormalCoordinates.normalChartAt (I := I) g q (points i))) ->
       ∑ i : κ, μ i •
-        (show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q (points i)) = 0 := by
+        (show TangentSpace I q from Comparison.NormalCoordinates.normalChartAt (I := I) g q (points i)) = 0 := by
   classical
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro μ points q hmin hdiffEnergy hdiffSummands hgrad
   let v : κ → TangentSpace I q := fun i =>
-    show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q (points i)
+    show TangentSpace I q from Comparison.NormalCoordinates.normalChartAt (I := I) g q (points i)
   have hsum :=
     sum_grad_eq_zero (I := I) g μ points q hmin hdiffEnergy hdiffSummands
   have hneg :
@@ -771,10 +680,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem halfSqDist_deriv_of_lengthVariation [MetricSpace M]
     (g : SmoothRiemannianMetric I M) (pt : M) (beta gamma : Real -> M)
     (f : Real -> Real -> M) (L : Real)
-    (hf : DifferentialGeometry.Geometry.Riemannian.Variation.IsSmoothVariation
+    (hf : DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.IsSmoothVariation
       (I := I) f)
     (hL : 0 < L)
-    (hgamma : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesicOn
+    (hgamma : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesicOn
       (I := I) g gamma (Set.Icc 0 L))
     (hfc : ∀ t : Real, f 0 t = gamma t)
     (hinit : ∀ s : Real, f s 0 = beta s)
@@ -785,7 +694,7 @@ theorem halfSqDist_deriv_of_lengthVariation [MetricSpace M]
           (mfderiv (𝓘(Real, Real)) I gamma t (1 : Real)) = 1)
     (hdist : (fun s : Real => dist (f s 0) pt) =ᶠ[nhds (0 : Real)]
         (fun s : Real =>
-          DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+          DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
             (I := I) g (fun t : Real => f s t) 0 L))
     (hdist0 : dist (f 0 0) pt = L) :
     HasDerivAt (fun s : Real => halfSqDist pt (beta s))
@@ -797,14 +706,14 @@ theorem halfSqDist_deriv_of_lengthVariation [MetricSpace M]
     exact (hfixL s).trans hgammaL.symm
   have hdist' : (fun s : Real => dist (f s 0) (gamma L)) =ᶠ[nhds (0 : Real)]
       (fun s : Real =>
-        DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
+        DifferentialGeometry.Geometry.Comparison.Variation.Curve.arcLength
           (I := I) g (fun t : Real => f s t) 0 L) := by
     filter_upwards [hdist] with s hs
     simpa [hgammaL] using hs
   have hdist0' : dist (f 0 0) (gamma L) = L := by
     simpa [hgammaL] using hdist0
   have h :=
-    DifferentialGeometry.Geometry.Riemannian.Variation.halfSq_deriv_length
+    DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.halfSq_deriv_length
       (I := I) g gamma f L hf hL hgamma hfc hfixL' hUnit hdist' hdist0'
   simpa [halfSqDist, hinit, hgammaL] using h
 
@@ -815,18 +724,18 @@ theorem grad_halfSqDist_of_flat [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ((mfderiv I 𝓘(Real, Real) (halfSqDist pt) q).toLinearMap =
         metricFlatEquiv (I := I) g q
-          (-(show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q pt))) ->
+          (-(show TangentSpace I q from Comparison.NormalCoordinates.normalChartAt (I := I) g q pt))) ->
     gradientFun (I := I) g (halfSqDist pt) q =
-      - (show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q pt) := by
+      - (show TangentSpace I q from Comparison.NormalCoordinates.normalChartAt (I := I) g q pt) := by
   classical
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro hflat
   exact gradientFun_eq_of_flat (I := I) g hflat
 
@@ -837,7 +746,7 @@ theorem sum_expInv_of_flat [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (μ : κ -> Real) (points : κ -> M) (q : M),
       (∀ y : M, centerEnergy (I := I) g μ points q ≤
         centerEnergy (I := I) g μ points y) ->
@@ -846,15 +755,15 @@ theorem sum_expInv_of_flat [T3Space M] (g : SmoothRiemannianMetric I M)
       (∀ i : κ,
         (mfderiv I 𝓘(Real, Real) (halfSqDist (points i)) q).toLinearMap =
           metricFlatEquiv (I := I) g q
-            (-(show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q (points i)))) ->
+            (-(show TangentSpace I q from Comparison.NormalCoordinates.normalChartAt (I := I) g q (points i)))) ->
       ∑ i : κ, μ i •
-        (show TangentSpace I q from NormalCoordinates.normalChartAt (I := I) g q (points i)) = 0 := by
+        (show TangentSpace I q from Comparison.NormalCoordinates.normalChartAt (I := I) g q (points i)) = 0 := by
   classical
   let : RiemannianBundle (fun x : M => TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro μ points q hmin hdiffEnergy hdiffSummands hflat
   exact sum_expInv_eq_zero (I := I) g μ points q hmin hdiffEnergy hdiffSummands
     (fun i => grad_halfSqDist_of_flat (I := I) g (points i) q (hflat i))
@@ -867,7 +776,7 @@ theorem centerEnergy_strict [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ {join : M -> M -> Real -> M} {S : Set M},
       (∀ i : ι, 0 ≤ μ i) -> (∃ i : ι, 0 < μ i) ->
       (∀ i : ι, StrictMidJensenOn join S (halfSqDist (points i))) ->
@@ -877,7 +786,7 @@ theorem centerEnergy_strict [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro join S hμ_nonneg hμ_pos hjensen
   have hmetric := metricEnergy_strict μ points hμ_nonneg hμ_pos hjensen
   intro a ha b hb hne
@@ -896,7 +805,7 @@ theorem centerEnergy_lt_far [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ {p q : M} {r : Real}, 0 < r -> (∀ i : ι, dist p (points i) < r) ->
       2 * r ≤ dist p q -> (∀ i : ι, 0 ≤ μ i) -> (∃ i : ι, 0 < μ i) ->
       centerEnergy (I := I) g μ points p < centerEnergy (I := I) g μ points q := by
@@ -905,7 +814,7 @@ theorem centerEnergy_lt_far [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro p q r hr hpts hq hμ_nonneg hμ_pos
   rw [centerEnergy_eq_dist (I := I) g μ points p,
     centerEnergy_eq_dist (I := I) g μ points q]
@@ -929,7 +838,7 @@ theorem exists_global_min [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ {p : M} {r : Real}, 0 < r -> (∀ i : ι, dist p (points i) < r) ->
       (∀ i : ι, 0 ≤ μ i) -> (∃ i : ι, 0 < μ i) ->
       ∃ q ∈ Metric.closedBall p (2 * r), ∀ y : M,
@@ -939,10 +848,11 @@ theorem exists_global_min [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro p r hr hpts hμ_nonneg hμ_pos
+  have hR : (0 : Real) ≤ 2 * r := mul_nonneg (by norm_num) hr.le
   obtain ⟨q, hqball, hqmin⟩ :=
-    exists_minOn_ball (I := I) g hcomplete hEnorm μ points p (R := 2 * r) (by linarith)
+    exists_minOn_ball (I := I) g hcomplete hEnorm μ points p (R := 2 * r) hR
   refine ⟨q, hqball, fun y => ?_⟩
   by_cases hy : y ∈ Metric.closedBall p (2 * r)
   · exact hqmin y hy
@@ -951,7 +861,7 @@ theorem exists_global_min [T3Space M] (g : SmoothRiemannianMetric I M)
       exact (le_of_lt (by rwa [dist_comm] at hy))
     have hpball : p ∈ Metric.closedBall p (2 * r) := by
       rw [Metric.mem_closedBall]
-      simpa [dist_self] using (by linarith : (0 : Real) ≤ 2 * r)
+      simpa only [dist_self] using hR
     have hq_le_p := hqmin p hpball
     have hp_lt_y :=
       centerEnergy_lt_far (I := I) g μ points hr hpts hyfar hμ_nonneg hμ_pos
@@ -975,7 +885,7 @@ theorem exists_global_min_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ {p qstar : M} {r ε : Real}, 0 < r -> (∀ i : ι, dist p (points i) < r) ->
       0 ≤ ε -> (∀ i : ι, dist qstar (points i) ≤ ε) ->
       (∀ i : ι, 0 ≤ μ i) -> (∃ i : ι, 0 < μ i) ->
@@ -987,7 +897,7 @@ theorem exists_global_min_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro p qstar r ε hr hpts hε hnear hμ_nonneg hμ_pos
   obtain ⟨q, hqball, hqmin⟩ :=
     exists_global_min (I := I) g hcomplete hEnorm μ points hr hpts hμ_nonneg hμ_pos
@@ -1012,7 +922,7 @@ theorem exists_unique_min [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (join : M -> M -> Real -> M) {p : M} {r : Real}, 0 < r ->
       (∀ i : ι, dist p (points i) < r) -> (∀ i : ι, 0 ≤ μ i) ->
       (∃ i : ι, 0 < μ i) ->
@@ -1029,7 +939,7 @@ theorem exists_unique_min [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro join p r hr hpts hμ_nonneg hμ_pos hstrict
   obtain ⟨q, hqball, hqmin⟩ :=
     exists_global_min (I := I) g hcomplete hEnorm μ points hr hpts hμ_nonneg hμ_pos
@@ -1041,8 +951,7 @@ theorem exists_unique_min [T3Space M] (g : SmoothRiemannianMetric I M)
       exact le_of_lt (by rwa [dist_comm] at hy)
     have hp_lt_y :=
       centerEnergy_lt_far (I := I) g μ points hr hpts hyfar hμ_nonneg hμ_pos
-    have hy_le_p := hymin p
-    linarith
+    exact (not_lt_of_ge (hymin p)) hp_lt_y
   exact min_unique_of_mid hstrict hyball hqball
     (fun z _ => hymin z) (fun z _ => hqmin z)
 
@@ -1064,7 +973,7 @@ theorem exists_unique_min_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (join : M -> M -> Real -> M) {p qstar : M} {r ε : Real}, 0 < r ->
       (∀ i : ι, dist p (points i) < r) -> 0 ≤ ε ->
       (∀ i : ι, dist qstar (points i) ≤ ε) -> (∀ i : ι, 0 ≤ μ i) ->
@@ -1083,7 +992,7 @@ theorem exists_unique_min_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro join p qstar r ε hr hpts hε hnear hμ_nonneg hμ_pos hstrict
   obtain ⟨q, hqball, hqmin, huniq⟩ :=
     exists_unique_min (I := I) g hcomplete hEnorm μ points join hr hpts
@@ -1109,7 +1018,7 @@ theorem exists_unique_jensen [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (join : M -> M -> Real -> M) {p : M} {r : Real}, 0 < r ->
       (∀ i : ι, dist p (points i) < r) -> (∀ i : ι, 0 ≤ μ i) ->
       (∃ i : ι, 0 < μ i) ->
@@ -1126,7 +1035,7 @@ theorem exists_unique_jensen [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro join p r hr hpts hμ_nonneg hμ_pos hjensen
   exact exists_unique_min (I := I) g hcomplete hEnorm μ points join hr hpts
     hμ_nonneg hμ_pos
@@ -1150,7 +1059,7 @@ theorem exists_unique_jensen_dist_le [T3Space M] (g : SmoothRiemannianMetric I M
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (join : M -> M -> Real -> M) {p qstar : M} {r ε : Real}, 0 < r ->
       (∀ i : ι, dist p (points i) < r) -> 0 ≤ ε ->
       (∀ i : ι, dist qstar (points i) ≤ ε) -> (∀ i : ι, 0 ≤ μ i) ->
@@ -1169,7 +1078,7 @@ theorem exists_unique_jensen_dist_le [T3Space M] (g : SmoothRiemannianMetric I M
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro join p qstar r ε hr hpts hε hnear hμ_nonneg hμ_pos hjensen
   exact exists_unique_min_dist_le (I := I) g hcomplete hEnorm μ points join hr hpts
     hε hnear hμ_nonneg hμ_pos
@@ -1193,7 +1102,7 @@ theorem exists_unique_curve [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (join : M -> M -> Real -> M) {p : M} {r : Real}, 0 < r ->
       (∀ i : ι, dist p (points i) < r) -> (∀ i : ι, 0 ≤ μ i) ->
       (∃ i : ι, 0 < μ i) ->
@@ -1218,7 +1127,7 @@ theorem exists_unique_curve [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro join p r hr hpts hμ_nonneg hμ_pos hmid hzero hone hstrict
   refine exists_unique_jensen (I := I) g hcomplete hEnorm μ points join hr hpts
     hμ_nonneg hμ_pos ?_
@@ -1244,7 +1153,7 @@ theorem exists_unique_curve_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
       ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
       ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+    letI : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
     ∀ (join : M -> M -> Real -> M) {p qstar : M} {r ε : Real}, 0 < r ->
       (∀ i : ι, dist p (points i) < r) -> 0 ≤ ε ->
       (∀ i : ι, dist qstar (points i) ≤ ε) -> (∀ i : ι, 0 ≤ μ i) ->
@@ -1271,7 +1180,7 @@ theorem exists_unique_curve_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
+  let : MetricSpace M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := M)
   intro join p qstar r ε hr hpts hε hnear hμ_nonneg hμ_pos hmid hzero hone hstrict
   refine exists_unique_jensen_dist_le (I := I) g hcomplete hEnorm μ points join hr hpts
     hε hnear hμ_nonneg hμ_pos ?_
@@ -1279,9 +1188,9 @@ theorem exists_unique_curve_dist_le [T3Space M] (g : SmoothRiemannianMetric I M)
   exact jensen_of_strict hmid hzero hone (fun a ha b hb hne =>
     hstrict i a ha b hb hne)
 
-end CenterOfMass
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.CenterOfMass
 
 end

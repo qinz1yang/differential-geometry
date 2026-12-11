@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,10 +17,11 @@ def spaceVectorField (v : E) (x : Hyperboloid E) : TangentSpace 𝓘(ℝ, E) x :
   (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x).symm v
 
 theorem tangentConstAt_spaceVectorField (x : Hyperboloid E) (v : E) :
-    Geometry.Connection.tangentConstAt x (spaceVectorField v x) = spaceVectorField v := by
+    DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x (spaceVectorField v x)) = spaceVectorField v := by
   funext y
-  have h := Geometry.Connection.tangentConstAt_self x (spaceVectorField v x)
-  unfold Geometry.Connection.tangentConstAt TensorLieDeriv.tangentConstInChart at h ⊢
+  have h := DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart_self_continuousLinearMapAt
+    (𝕜 := Real) (I := 𝓘(ℝ, E)) x (spaceVectorField v x)
+  unfold DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart at h ⊢
   rw [tangent_trivializationAt_symmL] at h ⊢
   exact h
 
@@ -25,6 +30,7 @@ theorem mdifferentiableAt_spaceVectorField (x : Hyperboloid E) (v : E) :
       (fun y : Hyperboloid E =>
         (⟨y, spaceVectorField v y⟩ : TangentBundle 𝓘(ℝ, E) (Hyperboloid E))) x := by
   rw [← tangentConstAt_spaceVectorField x v]
-  exact Geometry.Connection.mdifferentiableAt_tangentConstAt_self x (spaceVectorField v x)
+  exact DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self
+    (I := 𝓘(ℝ, E)) x (spaceVectorField v x)
 
 end DifferentialGeometry.Hyperboloid

@@ -1,17 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientEndpoint
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -25,18 +26,18 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private theorem ancient_rmNormSq_le_on_backward_ball
-    (U : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+    (U : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     {kappa : ℝ} (hU : IsAncientKappaSolution kappa U)
     (p q : U.M) {A r : ℝ} (hr : 0 ≤ r)
     (hbase : redLength U.S 0 p q 1 ≤ A)
     {t : ℝ} (ht : t ≤ -1) (x : U.M)
-    (hdist : riemannianEDistOf (U.S.base.metric (-1)) q x ≤ ENNReal.ofReal r) :
+    (hdist : riemannianEDistOf (U.S.metric (-1)) q x ≤ ENNReal.ofReal r) :
     U.rmNormSq (I := I) t x ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2)) ^ 2 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hscale : scaleMetric (1 : ℝ)⁻¹ (inv_pos.mpr zero_lt_one)
-      (U.S.base.metric (-1)) = U.S.base.metric (-1) := by
+      (U.S.metric (-1)) = U.S.metric (-1) := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
     simp only [scaleMetric_inner, inv_one, one_mul]
@@ -51,22 +52,22 @@ private theorem ancient_rmNormSq_le_on_backward_ball
       3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2 :=
     (hU.scalar_monotoneOn x htzero (by norm_num) ht).trans
       (hscalarOne.trans (mul_le_mul_of_nonneg_left hlength (by norm_num)))
-  have htmem : t ∈ ancientTimeInterval.carrier := by
-    simpa only [ancientTimeInterval_carrier, mem_Iic] using htzero
+  have htmem : t ∈ DifferentialGeometry.Geometry.Neck.ancientTimeInterval.carrier := by
+    simpa only [DifferentialGeometry.Geometry.Neck.ancientTimeInterval_carrier, mem_Iic] using htzero
   have hroot : Real.sqrt (U.rmNormSq (I := I) t x) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2) :=
     (hU.rmNorm_le_scalar t htmem x).trans
       (mul_le_mul_of_nonneg_left hscalar (sq_nonneg _))
   have hnonneg : 0 ≤ U.rmNormSq (I := I) t x := by
-    simpa only [PointedFlowData.rmNormSq, SolutionOn.family] using
-      normSq0S_nonneg (I := I) (U.S.base.metric t) x 4 (U.S.base.rm04 t x)
+    simpa only [PointedFlowData.rmNormSq, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.family] using
+      normSq0S_nonneg (I := I) (U.S.metric t) x 4 (U.S.rm04 t x)
   have hsq := (sq_le_sq₀ (Real.sqrt_nonneg (U.rmNormSq (I := I) t x))
     (by positivity : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
       (3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2))).2 hroot
   rwa [Real.sq_sqrt hnonneg] at hsq
 
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+variable {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 variable (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
@@ -80,18 +81,18 @@ theorem poleEndpointRescaledFlowSeq_rmNormSq_le_of_redLength_le
       ((poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S 0 p (q i) 1 ≤ A)
     (i : ℕ) {s : ℝ} (hs : s ≤ 0) (x : F.M)
     (hdist : riemannianEDistOf
-      (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0)
+      (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0)
       (q i) x ≤ ENNReal.ofReal r) :
     ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).rmNormSq
         (I := I) s x ≤
       ((Module.finrank ℝ E : ℝ) ^ 2 *
         (3 * (Real.sqrt A + Real.sqrt 3 / 2 * r) ^ 2)) ^ 2 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let U := (poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i
-  have hdistU : riemannianEDistOf (U.S.base.metric (-1)) (q i) x ≤ ENNReal.ofReal r := by
+  have hdistU : riemannianEDistOf (U.S.metric (-1)) (q i) x ≤ ENNReal.ofReal r := by
     have hmetric :
-        ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0 =
-          U.S.base.metric (-1) := by
+        ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0 =
+          U.S.metric (-1) := by
       exact (poleEndpointRescaledFlowSeq_metric_zero F hcar hreg b hbmem tau q hsigma i).trans
         (poleRescaledFlowSeq_metric_neg_one F hcar hreg b hbmem tau q hsigma i).symm
     have htransport := congrArg
@@ -103,10 +104,10 @@ theorem poleEndpointRescaledFlowSeq_rmNormSq_le_of_redLength_le
   have hbound := ancient_rmNormSq_le_on_backward_ball U (hancient i) p (q i) hr
     (hbase i) (by linarith only [hs] : s - 1 ≤ -1) x hdistU
   change normSq0S
-      (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric s)
+      (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric s)
       x 4
       (metricRm04At
-        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric s) x)
+        (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric s) x)
       ≤ _
   rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
   exact hbound
@@ -120,7 +121,7 @@ theorem exists_poleEndpointRescaledFlowSeq_local_curvature_bound
     (r : ℝ) (hr : 0 ≤ r) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ i : ℕ, ∀ s ≤ (0 : ℝ), ∀ x : F.M,
       riemannianEDistOf
-          (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.base.metric 0)
+          (((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).S.metric 0)
           (q i) x ≤ ENNReal.ofReal r →
         ((poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma).term i).rmNormSq
           (I := I) s x ≤ K := by
@@ -130,4 +131,4 @@ theorem exists_poleEndpointRescaledFlowSeq_local_curvature_bound
   exact poleEndpointRescaledFlowSeq_rmNormSq_le_of_redLength_le
     F hcar hreg b hbmem tau q hsigma kappa hancient p hr hbase i hs x hx
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

@@ -1,28 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGood
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCore
+module
 
-/-!
-# The pieces of the spherical fold cover the triangle outside the core
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCore
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGood
+public import DifferentialGeometry.Analysis.Complex.Circle
 
-Lane CF-S3, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §5, review 23 §6.1). Every point of the triangle
-other than `v₃ = 0` and outside the inner core disc `‖rotTwo z - c‖ < r - m` lies in one of the
-nine pieces of `CompactFoldSphGood` (`mem_sphGoodSet`); this is the hypothesis `hcover` of the
-core replacement `exists_sphFoldCore`. The validity conditions hold pointwise on `T`:
-* the lens switch of the corner at `v₁`: with `ζ = rotTwo z`, `t = t₁₂` and `q = sphMoeb t ζ`,
-  `Re((ζ - t)(1 + tζ)) = Re q · |1 + tζ|² - 2t (Im ζ)²`, and `Re q ≤ 0` on `T`, so this is
-  negative on `T` minus `v₁` (`sph_hlam_one`); at `v₂`, `Re ζ ≥ 0` on `T` and `Re ζ = 0` forces
-  `Im ζ = ‖ζ‖` (`sph_hlam_two`);
-* the outer blend saturates on the boundary circles of the corner discs because the canonical
-  sums `Tᵢ + Tⱼ` are nonnegative on `T` (`sphFoldBlend_gt_of_cornerOne`,
-  `sphFoldBlend_lt_of_cornerTwo`), and on the walls `0`, `1` by the helper lemmas of
-  `CompactFoldSphWalls`;
-* the lens arc and the switch windows lie in the inner core (`sphInCore_of_band`), so outside
-  the core the side coordinate is below `sphLensWidth` or above `sphSwitchTop`.
-The core disc together with its margin lies in the open triangle (`sphCore_hin`, the hypothesis
-`hin` of `exists_sphFoldCore`), so the walls lie outside it (`sphCore_add_le_of_wall`) and
-`wall i ∩ T \ {0}` lies in the good set (`wall_mem_sphGoodSet`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -31,9 +13,9 @@ noncomputable section
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -52,7 +34,7 @@ theorem sph_hlam_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne
   set t := σ.sphTOneTwo
   have ht := tOneTwo_pos_sph hs
   have hden : 0 < Complex.normSq (1 + (t : ℂ) * ζ) := by
-    rw [normSq_one_add_real_sph]
+    rw [Complex.normSq_one_add_ofReal_mul]
     positivity
   have hre : (sphMoeb (t : ℂ) ζ).re * Complex.normSq (1 + (t : ℂ) * ζ) =
       ζ.re * (1 - t ^ 2) + t * (ζ.re ^ 2 + ζ.im ^ 2) - t := by
@@ -132,9 +114,9 @@ theorem sphFoldBlend_gt_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z 
       have := tauZero_le_of_wallZero_sph hs hz h.symm
       linarith [(sphCornerRad_bounds hs 0).2]
   obtain ⟨s1, s2⟩ := sector_three_sph hs hz
-  have hψ := (discAngle_sector σ.θ₃_pos_sph σ.θ₃_le_sph
-    (pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz)) s1 s2).2.2.1 him
-  have hθ := σ.θ₃_pos_sph
+  have hψ := (discAngle_sector σ.θ₃_pos σ.θ₃_le
+    (Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz)) s1 s2).2.2.1 him
+  have hθ := σ.θ₃_pos
   have hq : 2 ≤ (σ.sphCanon 1 z - σ.sphCanon 0 z) / σ.sphCornerShrink := by
     rw [le_div_iff₀ hδ]
     linarith
@@ -149,15 +131,15 @@ theorem sphFoldBlend_lt_of_cornerTwo {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z 
   have hsum := sphCanon_add_two_nonneg hs hz
   obtain ⟨s1, s2⟩ := sector_three_sph hs hz
   have hw : 0 < -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
-    rw [← wallSide_one_eq_neg_im_sph]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape.wallSide_one_eq_neg_im]
     rcases (((mem_triangle_iff_sph hs).1 hz).2.1).lt_or_eq with h | h
     · exact h
     · exfalso
       have := tauOne_le_of_wallOne_sph hs hz h.symm
       linarith [(sphCornerRad_bounds hs 1).2]
-  have hψ := (discAngle_sector σ.θ₃_pos_sph σ.θ₃_le_sph
-    (pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz)) s1 s2).2.2.2.1 hw
-  have hθ := σ.θ₃_pos_sph
+  have hψ := (discAngle_sector σ.θ₃_pos σ.θ₃_le
+    (Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz)) s1 s2).2.2.2.1 hw
+  have hθ := σ.θ₃_pos
   have hq : (σ.sphCanon 1 z - σ.sphCanon 0 z) / σ.sphCornerShrink ≤ -2 := by
     rw [div_le_iff₀ hδ]
     linarith
@@ -229,7 +211,7 @@ theorem mem_sphGoodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   have hy0 : 0 ≤ σ.sphSideTwo z := (sector_two_sph hs hz).1
   by_cases c1 : ‖σ.rotOne z‖ < σ.sphCornerRad 0
   · obtain ⟨q2, q3⟩ := sphDist_gt_of_cornerOne hs hz c1.le
-    have hψ := pos_norm_add_re_sph (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
+    have hψ := Complex.pos_norm_add_re_of_re_nonneg (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
     exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr ⟨⟨by linarith, c1, by linarith,
       by linarith⟩, d1, d2, hψ, three_halves_lt_re_sphBridgeOne hs hz (by linarith), hB2u,
       Or.inl (sph_hlam_one hs hz h1)⟩)))))
@@ -256,7 +238,7 @@ theorem mem_sphGoodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   · obtain ⟨q2, q3⟩ := sphDist_gt_of_cornerOne hs hz j1.le
     exact Or.inl (Or.inr ⟨⟨by linarith, by linarith, hw, by linarith,
       sphFoldBlend_gt_of_cornerOne hs hz h0 j1.le⟩, d1,
-      pos_norm_add_re_sph h0 (re_nonneg_of_mem_sph hs hz), hv2,
+      Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz), hv2,
       three_halves_lt_re_sphBridgeOne hs hz (by linarith)⟩)
   by_cases j2 : ‖σ.rotTwo z‖ = σ.sphCornerRad 1
   · obtain ⟨q1, q3⟩ := sphDist_gt_of_cornerTwo hs hz j2.le
@@ -286,6 +268,6 @@ theorem wall_mem_sphGoodSet (i : Fin 3) {z : ℂ} (hz : z ∈ σ.triangle) (h0 :
 
 end Spherical
 
-end CompactShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

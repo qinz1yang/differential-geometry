@@ -1,0 +1,199 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTrace.Scalar
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarTimeComparison
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set
+open DifferentialGeometry.Geometry.Curvature
+open scoped Manifold ContDiff NNReal Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+namespace OrientedThreeStage.IncomingSlab
+
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ}
+
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point (G : P.IncomingSlab a s)
+    {Ctime : ℝ≥0} {qcan q t : ℝ} (hq : 0 < q) (hqcan : qcan ≤ q) (hts : t < s) (y : P.Carrier)
+    (hG : ∀ v ∈ Ioo a t, qcan < G.flow.scalar v y →
+      |derivWithin (fun w => G.flow.scalar w y) (Iic v) v| ≤ Ctime * G.flow.scalar v y ^ 2) :
+    LipschitzOnWith Ctime (fun v => (max q (G.flow.scalar v y))⁻¹) (Icc a t) :=
+  G.equation.lipschitzOnWith_inv_max_scalar_Icc hq (fun _ hv => ⟨hv.1, hv.2.trans_lt hts⟩) y
+    (fun v hv hR => hG v hv (hqcan.trans_lt hR))
+
+end OrientedThreeStage.IncomingSlab
+
+namespace BackwardPointTrace
+
+variable {K : EventData.ObservedHistory.{u}}
+
+private theorem lipschitzOnWith_inv_max_stageMetric_scalar_P6L (k : Fin (K.eventCount + 1))
+    (x : (K.stage k).Carrier) {Ctime : ℝ≥0} {qcan q t : ℝ} (hq : 0 < q) (hqcan : qcan ≤ q)
+    (hnext : ∀ i : Fin K.eventCount, k = i.castSucc → t < K.time i.succ) (ht : t ≤ K.horizon)
+    (hcurrent : ∀ i : Fin K.eventCount, ∀ y : (K.stage i.castSucc).Carrier,
+      i.castSucc = k → HEq y x → ∀ v ∈ Ioo (K.time i.castSucc) t,
+      qcan < (K.event i).incoming.flow.scalar v y →
+      |derivWithin (fun w => (K.event i).incoming.flow.scalar w y) (Iic v) v| ≤
+        Ctime * (K.event i).incoming.flow.scalar v y ^ 2)
+    (hfinal : ∀ h : K.time (Fin.last K.eventCount) < K.horizon,
+      ∀ y : (K.stage (Fin.last K.eventCount)).Carrier, k = Fin.last K.eventCount → HEq y x →
+      ∀ v ∈ Ioo (K.time (Fin.last K.eventCount)) t,
+      qcan < ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y →
+      |derivWithin (fun w => ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar w y)
+        (Iic v) v| ≤
+        Ctime * ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y ^ 2) :
+    LipschitzOnWith Ctime (fun v => (max q (metricScalarAt (K.stageMetric k v) x))⁻¹)
+      (Icc (K.time k) t) := by
+  cases k using Fin.lastCases with
+  | last =>
+    by_cases h : K.time (Fin.last K.eventCount) < K.horizon
+    · simp only [EventData.ObservedHistory.stageMetric_last_of_lt (h := h)]
+      exact (K.finalSlab h).equation.lipschitzOnWith_inv_max_scalar_Icc hq
+        (fun _ hv => ⟨hv.1, hv.2.trans ht⟩) x
+        (fun v hv hR => hfinal h x rfl HEq.rfl v hv (hqcan.trans_lt hR))
+    · simp only [EventData.ObservedHistory.stageMetric_last_of_le (not_lt.mp h)]
+      exact (LipschitzWith.const _).lipschitzOnWith.weaken zero_le
+  | cast i =>
+    simp only [EventData.ObservedHistory.stageMetric_castSucc_apply]
+    exact (K.event i).incoming.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore_at_point hq
+      hqcan (hnext i rfl) x (hcurrent i x rfl HEq.rfl)
+
+theorem inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_of_footprint
+    {first k : Fin (K.eventCount + 1)} {hle : first ≤ k} {x : (K.stage k).Carrier}
+    (A : BackwardPointTrace K first k hle x) {Ctime : ℝ≥0} {qcan q t : ℝ}
+    (hq : 0 < q) (hqcan : qcan ≤ q) (htk : K.time k ≤ t)
+    (hnext : ∀ i : Fin K.eventCount, k = i.castSucc → t < K.time i.succ) (ht : t ≤ K.horizon)
+    (hslabs : ∀ i : Fin K.eventCount, ∀ hf : first ≤ i.castSucc, ∀ hl : i.succ ≤ k,
+      ∀ v ∈ Ioo (K.time i.castSucc) (K.time i.succ),
+      qcan < (K.event i).incoming.flow.scalar v
+        (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl)) →
+      |derivWithin (fun w => (K.event i).incoming.flow.scalar w
+        (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))) (Iic v) v| ≤
+        Ctime * (K.event i).incoming.flow.scalar v
+          (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl)) ^ 2)
+    (hcurrent : ∀ i : Fin K.eventCount, ∀ y : (K.stage i.castSucc).Carrier,
+      i.castSucc = k → HEq y x → ∀ v ∈ Ioo (K.time i.castSucc) t,
+      qcan < (K.event i).incoming.flow.scalar v y →
+      |derivWithin (fun w => (K.event i).incoming.flow.scalar w y) (Iic v) v| ≤
+        Ctime * (K.event i).incoming.flow.scalar v y ^ 2)
+    (hfinal : ∀ h : K.time (Fin.last K.eventCount) < K.horizon,
+      ∀ y : (K.stage (Fin.last K.eventCount)).Carrier, k = Fin.last K.eventCount → HEq y x →
+      ∀ v ∈ Ioo (K.time (Fin.last K.eventCount)) t,
+      qcan < ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y →
+      |derivWithin (fun w => ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar w y)
+        (Iic v) v| ≤
+        Ctime * ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y ^ 2)
+    (j : Fin (K.eventCount + 1)) (hfj : first ≤ j) (hjk : j ≤ k) {v : ℝ}
+    (hjv : K.time j ≤ v) (hvnext : ∀ i : Fin K.eventCount, j = i.castSucc → v < K.time i.succ)
+    (hvt : v ≤ t) :
+    |(max q (metricScalarAt (K.stageMetric j v) (A.point j hfj hjk)))⁻¹ -
+      (max q (metricScalarAt (K.stageMetric k t) x))⁻¹| ≤ Ctime * (t - v) := by
+  have hlip := lipschitzOnWith_inv_max_stageMetric_scalar_P6L k x hq hqcan hnext ht hcurrent
+    hfinal
+  rcases hjk.lt_or_eq with hlt | heq
+  · have hjl : j ≠ Fin.last K.eventCount := ne_of_lt (hlt.trans_le (Fin.le_last k))
+    obtain ⟨j', rfl⟩ := Fin.exists_castSucc_eq.mpr hjl
+    have hsucc : j'.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp hlt
+    have hstep := A.inv_max_scalar_sub_endpoint_le_at_time hq
+      (fun i hf hl w hw hR => hslabs i hf hl w hw (hqcan.trans_lt hR)) j' hfj hsucc
+      ⟨hjv, hvnext j' rfl⟩
+    have htop := hlip.dist_le_mul (K.time k) ⟨le_rfl, htk⟩ t ⟨htk, le_rfl⟩
+    rw [Real.dist_eq, Real.dist_eq, abs_sub_comm (K.time k) t,
+      abs_of_nonneg (sub_nonneg.mpr htk)] at htop
+    simp only [K.stageMetric_initial] at htop
+    rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
+    have htri := abs_sub_le
+      ((max q ((K.event j').incoming.flow.scalar v (A.point j'.castSucc hfj hjk)))⁻¹)
+      ((max q (metricScalarAt (K.initialMetric k) x))⁻¹)
+      ((max q (metricScalarAt (K.stageMetric k t) x))⁻¹)
+    change |(max q ((K.event j').incoming.flow.scalar v (A.point j'.castSucc hfj hjk)))⁻¹ -
+      (max q (metricScalarAt (K.stageMetric k t) x))⁻¹| ≤ _
+    nlinarith
+  · subst heq
+    have hpt : A.point j hfj hjk = x := A.endpoint_eq
+    rw [hpt]
+    have hd := hlip.dist_le_mul v ⟨hjv, hvt⟩ t ⟨htk, le_rfl⟩
+    rwa [Real.dist_eq, Real.dist_eq, abs_sub_comm v t,
+      abs_of_nonneg (sub_nonneg.mpr hvt)] at hd
+
+end BackwardPointTrace
+
+namespace RetainedCoreHistory
+
+variable (H : RetainedCoreHistory.{u})
+
+private theorem lt_time_succ_of_activeStage_eq_P6L (t : Icc (0 : ℝ) H.toHistory.horizon)
+    (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc) :
+    (t : ℝ) < H.time i.succ := by
+  have hval : (H.toHistory.activeStage t).val < H.toHistory.eventCount := by
+    rw [hi]
+    exact i.isLt
+  have h := H.toHistory.activeStage_before_next t hval
+  have he : (⟨(H.toHistory.activeStage t).val + 1, Nat.succ_lt_succ hval⟩ :
+      Fin (H.toHistory.eventCount + 1)) = i.succ := by
+    ext
+    simp [hi]
+  rw [he] at h
+  exact h
+
+theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_of_footprint
+    {Ctime : ℝ≥0} {qcan M : ℝ} {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
+    {p : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier}
+    (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage u)
+      (H.toHistory.activeStage t) (H.toHistory.activeStage_mono hut) p)
+    (hslabs : ∀ i : Fin H.toHistory.eventCount, ∀ hf : H.toHistory.activeStage u ≤ i.castSucc,
+      ∀ hl : i.succ ≤ H.toHistory.activeStage t,
+      ∀ v ∈ Ioo (H.toHistory.time i.castSucc) (H.toHistory.time i.succ),
+      qcan < (H.toHistory.event i).incoming.flow.scalar v
+        (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl)) →
+      |derivWithin (fun w => (H.toHistory.event i).incoming.flow.scalar w
+        (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl))) (Iic v) v| ≤
+        Ctime * (H.toHistory.event i).incoming.flow.scalar v
+          (A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl)) ^ 2)
+    (hcurrent : ∀ j : Fin H.toHistory.eventCount, ∀ y : (H.toHistory.stage j.castSucc).Carrier,
+      j.castSucc = H.toHistory.activeStage t → HEq y p →
+      ∀ v ∈ Ioo (H.toHistory.time j.castSucc) t,
+      qcan < (H.toHistory.event j).incoming.flow.scalar v y →
+      |derivWithin (fun w => (H.toHistory.event j).incoming.flow.scalar w y) (Iic v) v| ≤
+        Ctime * (H.toHistory.event j).incoming.flow.scalar v y ^ 2)
+    (hfinal : ∀ h : H.toHistory.time (Fin.last H.toHistory.eventCount) < H.toHistory.horizon,
+      ∀ y : (H.toHistory.stage (Fin.last H.toHistory.eventCount)).Carrier,
+      H.toHistory.activeStage t = Fin.last H.toHistory.eventCount → HEq y p →
+      ∀ v ∈ Ioo (H.toHistory.time (Fin.last H.toHistory.eventCount)) t,
+      qcan < ((H.toHistory.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y →
+      |derivWithin (fun w =>
+        ((H.toHistory.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar w y) (Iic v) v| ≤
+        Ctime * ((H.toHistory.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar v y ^ 2)
+    (hM : 0 < M) (hqcan : qcan ≤ M)
+    (hscalar : metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) p ≤ M)
+    (htime : Ctime * M * ((t : ℝ) - u) ≤ 1 / 2) :
+    ∀ (v : Icc (0 : ℝ) H.toHistory.horizon) (huv : u ≤ v) (hvt : v ≤ t),
+      metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
+        (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
+          (H.toHistory.activeStage_mono hvt)) ≤ 2 * M := by
+  intro v huv hvt
+  have hrec := A.inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore_of_footprint hM hqcan
+    (H.toHistory.activeStage_time_le t)
+    (fun i hi => H.lt_time_succ_of_activeStage_eq_P6L t i hi) t.2.2 hslabs hcurrent hfinal
+    (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
+    (H.toHistory.activeStage_mono hvt) (H.toHistory.activeStage_time_le v)
+    (fun i hi => H.lt_time_succ_of_activeStage_eq_P6L v i hi) hvt
+  refine DifferentialGeometry.Analysis.Estimates.le_two_mul_of_abs_inv_max_sub_le hM hscalar hrec ?_
+  have huv' : (u : ℝ) ≤ v := huv
+  have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
+  nlinarith
+
+end RetainedCoreHistory
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology

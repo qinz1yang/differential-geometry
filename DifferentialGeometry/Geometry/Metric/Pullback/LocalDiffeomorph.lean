@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
+
+public section
 
 set_option autoImplicit false
 
@@ -29,7 +33,7 @@ theorem exists_partialDiffeomorph_of_injOn_of_metric_lower [Nonempty M]
       c x * g.inner x v v ≤ h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v)) :
     ∃ Φ : PartialDiffeomorph I J M N ∞,
       Φ.source = U ∧ Φ.target = f '' U ∧ (Φ : M → N) = f := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   apply DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_of_injOn hU _ hinj
   apply hf.isLocalDiffeomorphOn_of_isInvertible_mfderiv hU (by simp)
   intro x hx

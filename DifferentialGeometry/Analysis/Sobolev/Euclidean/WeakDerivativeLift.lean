@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Lifting
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Integration.Lp.Lifting
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
+
+public section
+
+section
 
 open Filter MeasureTheory Set
 open scoped ENNReal

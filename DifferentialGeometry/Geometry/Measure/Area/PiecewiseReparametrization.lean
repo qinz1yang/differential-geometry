@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
-import DifferentialGeometry.Geometry.Measure.Area.Decomposition
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Decomposition
+public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,10 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- Finite bi-Lipschitz rearrangements preserve area in the same metric. The
-source and image cells cover the same finite-volume region up to null sets.
-Integrability of the new density follows from its actual open-cell formulas;
-no global regularity of the piecewise map is assumed here. -/
 theorem riemannianArea_piecewise_reparametrization
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {ι : Type*} [Finite ι] {P : Set ℂ}

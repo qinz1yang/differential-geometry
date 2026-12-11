@@ -1,7 +1,12 @@
-import DifferentialGeometry.Bundle.SmoothSubbundle.Hom
-import DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.VectorBundle
+
+public section
 
 set_option autoImplicit false
 
@@ -30,7 +35,7 @@ theorem exists_orthogonal
       ∀ x v, v ∈ T.fiber x ↔ ∀ w ∈ S.fiber x, g.inner x w v = 0 := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   let _ : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
   let A := fun x => ((g.inner x).comp (S.fiber x).subtypeL).flip

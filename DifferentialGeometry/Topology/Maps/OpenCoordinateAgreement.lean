@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Compactness.EventualLocality
-import Mathlib.Topology.Sets.Opens
+module
+
+public import Mathlib.Topology.Sets.Opens
+public import DifferentialGeometry.Topology.Compactness.EventualLocality
+
+public section
 
 section
 

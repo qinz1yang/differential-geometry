@@ -1,8 +1,14 @@
-import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
-import DifferentialGeometry.Geometry.Measure.Energy.ScalarComposition
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarComposition
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+public section
 
 section
 
@@ -20,8 +26,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_coordinate_weak_gradients_comp_diskExtension_of_ae_tendsto
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {Φ : M → EuclideanSpace ℝ (Fin m)}

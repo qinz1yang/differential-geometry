@@ -1,10 +1,15 @@
-import DifferentialGeometry.Topology.Ehresmann.SphereBoundaryDegree
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryLevelTransport
+public import DifferentialGeometry.Topology.Ehresmann.SphereBoundaryDegree
+
+public section
 
 noncomputable section
 open Set Topology Manifold
 open scoped ContDiff
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
@@ -49,8 +54,8 @@ theorem exists_sphere_tube_with_boundary_matching
   let Ψ := unitCylinderDiffeomorphOfProduct a b η Θ
   refine ⟨Θ, hh, hl, P, hP, Ψ, ?_, ?_, ?_, ?_⟩
   · intro p
-    rw [unitCylinderDiffeomorphOfProduct_apply, hh, affineIntervalDiffeomorph_apply]
-    exact add_comm _ _
+    rw [unitCylinderDiffeomorphOfProduct_apply, hh]
+    exact (iccHomeoI_symm_apply_coe a b _ p.2).trans (add_comm _ _)
   · intro p
     exact (unitCylinderDiffeomorphOfProduct_lower a b η Θ p).trans (hl (η p))
   · intro p

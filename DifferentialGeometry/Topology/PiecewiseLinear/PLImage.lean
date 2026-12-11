@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImage
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
+public import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
+
+public section
 
 open Set Topology
 
@@ -39,7 +42,7 @@ theorem affineIndependent_image_of_injOn_convexHull [DecidableEq F] (A : E →�
     rw [Finset.sum_sub_distrib, ha₀, sub_zero]
   have hc0 : 0 ≤ ∑ v ∈ σ, max (a (A v)) 0 := Finset.sum_nonneg fun v _ => le_max_right _ _
   rcases hc0.lt_or_eq with hpos | hzero
-  · set c := ∑ v ∈ σ, max (a (A v)) 0 with hc
+  · set c := ∑ v ∈ σ, max (a (A v)) 0
     have hμ₁ : ∑ v ∈ σ, max (a (A v)) 0 * c⁻¹ = 1 := by
       rw [← Finset.sum_mul, mul_inv_cancel₀ hpos.ne']
     have hν₁ : ∑ v ∈ σ, max (-a (A v)) 0 * c⁻¹ = 1 := by
@@ -83,7 +86,7 @@ theorem affineIndependent_image_of_injOn_convexHull [DecidableEq F] (A : E →�
     rw [h1, h2, sub_self] at h
     exact h.symm
 
-theorem IsPLHomeomorphOn.congr {f g : E → F} {P : Set E} {Q : Set F} (h : IsPLHomeomorphOn f P Q)
+protected theorem IsPLHomeomorphOn.congr {f g : E → F} {P : Set E} {Q : Set F} (h : IsPLHomeomorphOn f P Q)
     (hfg : EqOn g f P) : IsPLHomeomorphOn g P Q := by
   have hbij : BijOn g P Q := h.bijOn.congr hfg.symm
   refine ⟨hbij, h.isPiecewiseAffineOn.congr hfg,
@@ -210,5 +213,15 @@ theorem isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn {f : E → F} {P : Set 
   obtain ⟨L, -, hL, h⟩ := exists_isPLHomeomorphOn_image K (hK.symm ▸ hf)
     (hK.symm ▸ hbij.injOn)
   rwa [hL, hK, hbij.image_eq] at h
+
+theorem isPLBall_image_of_isPiecewiseAffineOn_injOn {n : ℕ} {J : Set E} {q : E → F}
+    (hJ : IsPLBall n J) (hq : IsPiecewiseAffineOn q J) (hinj : InjOn q J) :
+    IsPLBall n (q '' J) := by
+  classical
+  obtain ⟨K, hKfin, rfl⟩ := hJ.isPolyhedron.exists_simplicialComplex
+  let _ : Finite K.faces := hKfin.to_subtype
+  obtain ⟨L, -, hL, hqL⟩ := exists_isPLHomeomorphOn_image K hq hinj
+  rw [← hL]
+  exact hJ.of_isPLHomeomorphOn hqL
 
 end DifferentialGeometry.Topology.PiecewiseLinear

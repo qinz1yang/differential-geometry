@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
+
+public section
 
 open Set
 
-namespace DifferentialGeometry.Topology.PiecewiseLinear
+namespace DifferentialGeometry.Topology.SimplicialComplex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
@@ -17,13 +21,13 @@ theorem edgeGraph_preconnected_of_isPreconnected_space
   classical
   let _ : Finite K.vertices := (SimplicialComplex.finite_vertices K).to_subtype
   let G := SimplicialComplex.edgeGraph K
-  let F := fun c : G.ConnectedComponent => (graphComponentComplex K c).space
+  let F := fun c : G.ConnectedComponent => (PiecewiseLinear.graphComponentComplex K c).space
   have hclosed (c : G.ConnectedComponent) : IsClosed (F c) := by
-    have hfin := graphComponentComplex_faces_finite K c
-    change IsClosed (⋃ s ∈ (graphComponentComplex K c).faces, convexHull ℝ (s : Set E))
+    have hfin := PiecewiseLinear.graphComponentComplex_faces_finite K c
+    change IsClosed (⋃ s ∈ (PiecewiseLinear.graphComponentComplex K c).faces, convexHull ℝ (s : Set E))
     exact hfin.isClosed_biUnion fun s _ => (s.finite_toSet.isCompact_convexHull ℝ).isClosed
   have hvertex (v : K.vertices) : (v : E) ∈ F (G.connectedComponentMk v) := by
-    apply (graphComponentComplex K (G.connectedComponentMk v)).vertices_subset_space
+    apply (PiecewiseLinear.graphComponentComplex K (G.connectedComponentMk v)).vertices_subset_space
     refine ⟨v.2, ?_⟩
     intro x hx
     have hxv : x = (v : E) := by simpa using hx
@@ -35,7 +39,7 @@ theorem edgeGraph_preconnected_of_isPreconnected_space
   have hcd : c ≠ d := fun h => huv (SimpleGraph.ConnectedComponent.exact h)
   have hcover : K.space ⊆ F c ∪ ⋃ e : {e : G.ConnectedComponent // e ≠ c}, F e := by
     intro x hx
-    obtain ⟨e, he⟩ := mem_iUnion.mp ((space_eq_iUnion_graphComponentComplex K).subset hx)
+    obtain ⟨e, he⟩ := mem_iUnion.mp ((PiecewiseLinear.space_eq_iUnion_graphComponentComplex K).subset hx)
     by_cases hec : e = c
     · exact Or.inl (hec ▸ he)
     · exact Or.inr (mem_iUnion.mpr ⟨⟨e, hec⟩, he⟩)
@@ -45,7 +49,7 @@ theorem edgeGraph_preconnected_of_isPreconnected_space
     ⟨u, K.vertices_subset_space u.2, hvertex u⟩
     ⟨v, K.vertices_subset_space v.2, mem_iUnion.mpr ⟨⟨d, hcd.symm⟩, hvertex v⟩⟩
   obtain ⟨e, hxe⟩ := mem_iUnion.mp hxe
-  exact (pairwise_disjoint_graphComponentComplex_space K e.2).le_bot ⟨hxe, hxc⟩
+  exact (PiecewiseLinear.pairwise_disjoint_graphComponentComplex_space K e.2).le_bot ⟨hxe, hxc⟩
 
 theorem isPreconnected_space_of_edgeGraph_preconnected
     (K : Geometry.SimplicialComplex ℝ E)
@@ -66,4 +70,4 @@ theorem edgeGraph_preconnected_iff_isPreconnected_space
   ⟨isPreconnected_space_of_edgeGraph_preconnected K, edgeGraph_preconnected_of_isPreconnected_space
       K⟩
 
-end DifferentialGeometry.Topology.PiecewiseLinear
+end DifferentialGeometry.Topology.SimplicialComplex

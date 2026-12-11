@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
-import DifferentialGeometry.Topology.Pasting
+module
+
+public import DifferentialGeometry.Topology.Maps.Pasting
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
+
+public section
 
 open Set Topology
 
@@ -61,18 +64,16 @@ theorem IsPLOn.piecewise_of_isClosed
         (StructureGroupoid.liftPropWithinAt_self_source).mp hhQ
       apply (StructureGroupoid.liftPropWithinAt_self_source).mpr
       exact ⟨hhP'.1.union hhQ'.1, hhP'.2.union hhQ'.2⟩
-    · have hset : (fun y => y ∈ P) =ᶠ[𝓝 x] (fun y => y ∈ P ∪ Q) := by
+    · have hset : P =ᶠ[𝓝 x] (P ∪ Q) := by
         filter_upwards [hQ.isOpen_compl.mem_nhds hxQ] with y hy
-        apply propext
         exact ⟨Or.inl, fun h => h.resolve_right hy⟩
       exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp hhP
   · have hxQ : x ∈ Q := hx.resolve_left hxP
     have hhQ : IsPLWithinAt n m h Q x :=
       piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_of_mem
         (hg x hxQ) hQg hxQ
-    have hset : (fun y => y ∈ Q) =ᶠ[𝓝 x] (fun y => y ∈ P ∪ Q) := by
+    have hset : Q =ᶠ[𝓝 x] (P ∪ Q) := by
       filter_upwards [hP.isOpen_compl.mem_nhds hxP] with y hy
-      apply propext
       exact ⟨Or.inr, fun h => h.resolve_left hy⟩
     exact (piecewiseAffineProperty_localInvariantProp.liftPropWithinAt_congr_set hset).mp hhQ
 

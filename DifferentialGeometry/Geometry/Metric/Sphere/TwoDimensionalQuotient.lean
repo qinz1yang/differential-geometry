@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Topology.ProjectiveSpace.Real
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+public import DifferentialGeometry.Topology.ProjectiveSpace.Real
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,6 +13,7 @@ noncomputable section
 
 open Bundle Metric
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -17,11 +22,6 @@ open Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 2 + 1)]
-
-private instance euclideanThreeFinrankFact :
-    Fact (Module.finrank ℝ
-      (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 private theorem RoundSphereQuotient.proj_injective_or_antipodal_fibers
     (D : RoundSphereQuotient E 2) :
@@ -53,7 +53,7 @@ private theorem RoundSphereQuotient.proj_injective_or_antipodal_fibers
         have hsmul := D.proj_smul gamma y
         rw [hgamma] at hsmul
         have hnegY :
-            sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ) y = -y := by
+            DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ) y = -y := by
           apply Subtype.ext
           rfl
         rw [hnegY] at hsmul
@@ -111,7 +111,7 @@ theorem RoundSphereQuotient.sphereHomeomorph_apply
     D.sphereHomeomorph hinj x = D.proj x :=
   rfl
 
-private theorem RoundSphereQuotient.proj_respects_antipodal
+theorem RoundSphereQuotient.proj_respects_antipodal
     (D : RoundSphereQuotient E 2)
     (hanti : ∀ x y : sphere (0 : E) 1,
       D.proj x = D.proj y ↔ x = y ∨ x = -y)
@@ -125,7 +125,7 @@ private theorem RoundSphereQuotient.proj_respects_antipodal
   · exact (hanti (psi • y) y).mpr (Or.inl hself)
   · exact (hanti (psi • y) y).mpr (Or.inr hneg)
 
-private def RoundSphereQuotient.realProjectiveSpaceToQuotient
+def RoundSphereQuotient.realProjectiveSpaceToQuotient
     (D : RoundSphereQuotient E 2)
     (hanti : ∀ x y : sphere (0 : E) 1,
       D.proj x = D.proj y ↔ x = y ∨ x = -y) :
@@ -140,14 +140,6 @@ private theorem RoundSphereQuotient.realProjectiveSpaceToQuotient_apply
     D.realProjectiveSpaceToQuotient hanti
         (realProjectiveSpaceQuotientMap x) = D.proj x :=
   rfl
-
-private theorem RoundSphereQuotient.realProjectiveSpaceToQuotient_continuous
-    (D : RoundSphereQuotient E 2)
-    (hanti : ∀ x y : sphere (0 : E) 1,
-      D.proj x = D.proj y ↔ x = y ∨ x = -y) :
-    Continuous (D.realProjectiveSpaceToQuotient hanti) :=
-  D.proj_smooth.continuous.quotient_lift
-    (D.proj_respects_antipodal hanti)
 
 noncomputable def RoundSphereQuotient.realProjectiveSpaceHomeomorph
     (D : RoundSphereQuotient E 2)
@@ -174,7 +166,7 @@ noncomputable def RoundSphereQuotient.realProjectiveSpaceHomeomorph
         · exact Or.inr (congrArg Subtype.val hxy)
   exact Continuous.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective F ⟨hinj, hsurj⟩)
-    (D.realProjectiveSpaceToQuotient_continuous hanti)
+    (D.proj_smooth.continuous.quotient_lift (D.proj_respects_antipodal hanti))
 
 theorem RoundSphereQuotient.realProjectiveSpaceHomeomorph_apply
     (D : RoundSphereQuotient E 2)

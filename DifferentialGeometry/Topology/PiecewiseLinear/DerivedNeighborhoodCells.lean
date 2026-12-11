@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+
+@[expose] public section
 
 open Set
 
@@ -17,19 +20,6 @@ open Classical in
 noncomputable def derivedNeighborhoodCell (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) :
     Geometry.SimplicialComplex ℝ E :=
   starComplex (secondDerived K) (s.centroid ℝ id)
-
-open Classical in
-theorem mem_derivedNeighborhood_faces_iff_of_flag
-    {K L : Geometry.SimplicialComplex ℝ E} {d : Finset (Finset E)}
-    (hd : IsFlag (barycentricSubdivision K) d) (hne : d.Nonempty) :
-    (d.image fun s => s.centroid ℝ id) ∈ (derivedNeighborhood K L).faces ↔
-      ∀ e ∈ d, ∃ s ∈ L.faces, s.centroid ℝ id ∈ e := by
-  constructor
-  · intro hu
-    obtain ⟨d', hd', _, hsub, himage⟩ := (mem_derivedNeighborhood_faces_iff K L).mp hu
-    exact hd.eq_of_image_centroid_eq hd' himage ▸ hsub
-  · intro hsub
-    exact (mem_derivedNeighborhood_faces_iff K L).mpr ⟨d, hd, hne, hsub, rfl⟩
 
 open Classical in
 theorem derivedNeighborhoodCell_eq_dualCell (K : Geometry.SimplicialComplex ℝ E)
@@ -171,7 +161,7 @@ theorem dualCell_space_inter_eq_dualCell (K : Geometry.SimplicialComplex ℝ E) 
       (dualCell_faces_subset K hs hu) hxu hxt
     have hust : u ∈ (dualCell K (s ∪ t) hst).faces := hfaces ▸ ⟨hu, hut⟩
     exact (dualCell K (s ∪ t) hst).convexHull_subset_space hust
-      (openSimplex_subset_convexHull _ hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
   · intro x hx
     obtain ⟨u, hu, hxu⟩ := (dualCell K (s ∪ t) hst).mem_space_iff.mp hx
     have hust : u ∈ (dualCell K s hs).faces ∩ (dualCell K t ht).faces := hfaces.symm ▸ hu

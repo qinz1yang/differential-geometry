@@ -1,7 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.BallExtension
-import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.BallExtension
+public import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+
+@[expose] public section
 
 /-!
 # Chapter 02: Ball Extension Estimates
@@ -324,8 +330,8 @@ theorem exists_smooth_global_approx_of_unitBallExtension
             (∫⁻ x, (ENNReal.ofReal |G nm.1 x i - G nm.2 x i|) ^ p ∂volume) ^ (1 / p) := by
         intro nm
         have hp_enn_ne : (ENNReal.ofReal p) ≠ 0 := (ENNReal.ofReal_pos.mpr hp0).ne'
-        simpa [ENNReal.toReal_ofReal hp0.le, Real.enorm_eq_ofReal_abs] using
-          (MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal
+        simpa [ENNReal.toReal_ofReal hp0.le, Real.eNorm_eq_ofReal_abs] using
+          (MeasureTheory.eLpNorm_eq_lintegral_rpow_eNorm_toReal
             (μ := volume) (p := ENNReal.ofReal p) hp_enn_ne (by simp)
             (f := fun x => G nm.1 x i - G nm.2 x i)
             ((hG_comp_memLp nm.1 i).sub (hG_comp_memLp nm.2 i)).aestronglyMeasurable)

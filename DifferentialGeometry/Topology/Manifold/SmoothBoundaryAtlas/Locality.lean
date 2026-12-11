@@ -1,6 +1,18 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.LocalMaps
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 section
 
@@ -20,7 +32,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M'] [ChartedSpace H' M']
   {m : ℕ} [NeZero m] {K' : Set M'} (C' : SmoothBoundaryAtlas I' m K')
 
-
 theorem isLocalDiffeomorphAt_of_ambient_chart_eq
     (φ : PartialDiffeomorph I I' M M' ∞) (x₀ : K) (y₀ : K')
     (hK : ∀ x ∈ φ.source, x ∈ K ↔ φ x ∈ K')
@@ -33,7 +44,7 @@ theorem isLocalDiffeomorphAt_of_ambient_chart_eq
   let _ := C'.toChartedSpace
   let ψ := C.partialDiffeomorphOfAmbient C' φ x₀ y₀ hK
   have hlocal := ψ.isLocalDiffeomorphAt (𝓡∂ n) (𝓡∂ m) ∞ hx
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hlocal
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hlocal
   filter_upwards [(φ.open_source.preimage continuous_subtype_val).mem_nhds hx] with y hy
   apply Subtype.ext
   exact (hf y hy).trans (C.partialDiffeomorphOfAmbient_apply_val C' φ x₀ y₀ hK y hy).symm

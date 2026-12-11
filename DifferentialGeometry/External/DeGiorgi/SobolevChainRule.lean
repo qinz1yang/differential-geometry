@@ -1,7 +1,13 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+
+@[expose] public section
 
 /-!
 # Chapter 02: Sobolev Chain Rule
@@ -91,15 +97,15 @@ private theorem integral_mul_tendsto_of_eLpNorm_tendsto
   -- Pointwise bound: ‖(f n x - g x) * ψ x‖ₑ ≤ ‖C‖ₑ * ‖f n x - g x‖ₑ
   have h_ptwise : ∀ n x, ‖(f n x - g x) * ψ x‖ₑ ≤ ‖(C : ℝ)‖ₑ * ‖f n x - g x‖ₑ := by
     intro n x
-    simp only [enorm_mul]
+    simp only [eNorm_mul]
     calc ‖f n x - g x‖ₑ * ‖ψ x‖ₑ
         = ‖ψ x‖ₑ * ‖f n x - g x‖ₑ := mul_comm _ _
       _ ≤ ‖(C : ℝ)‖ₑ * ‖f n x - g x‖ₑ := by
           gcongr
-          rw [enorm_le_iff_norm_le, Real.norm_eq_abs, Real.norm_eq_abs]
+          rw [eNorm_le_iff_norm_le, Real.norm_eq_abs, Real.norm_eq_abs]
           exact (hC x).trans (le_abs_self C)
   -- ‖C‖ₑ is finite
-  have hC_ne_top : ‖(C : ℝ)‖ₑ ≠ ⊤ := enorm_ne_top
+  have hC_ne_top : ‖(C : ℝ)‖ₑ ≠ ⊤ := eNorm_ne_top
   -- Bound lintegral: ∫⁻ ‖(f_n - g) * ψ‖ₑ ≤ ‖C‖ₑ * eLpNorm(f_n - g, 1, μ)
   have h_lintegral_bound : ∀ n, ∫⁻ x, ‖(f n x - g x) * ψ x‖ₑ ∂μ ≤
       ‖(C : ℝ)‖ₑ * eLpNorm (fun x => f n x - g x) 1 μ := by
@@ -110,7 +116,7 @@ private theorem integral_mul_tendsto_of_eLpNorm_tendsto
       _ = ‖(C : ℝ)‖ₑ * ∫⁻ x, ‖f n x - g x‖ₑ ∂μ :=
           lintegral_const_mul' _ _ hC_ne_top
       _ = ‖(C : ℝ)‖ₑ * eLpNorm (fun x => f n x - g x) 1 μ := by
-          rw [eLpNorm_one_eq_lintegral_enorm
+          rw [eLpNorm_one_eq_lintegral_eNorm
             (f := fun x => f n x - g x) ((hf_meas n).sub hg_meas)]
   -- L1 ≤ L2 * vol^{1/2}
   have h_L1_le_L2 : ∀ n, eLpNorm (fun x => f n x - g x) 1 μ ≤
@@ -268,9 +274,9 @@ private theorem eLpNorm_one_tendsto_of_eLpNorm_two_tendsto
   have h_eq : ∀ n, ∫ x in S, ‖f n x - g x‖ =
       (eLpNorm (fun x => f n x - g x) 1 μ).toReal := by
     intro n
-    rw [eLpNorm_one_eq_lintegral_enorm
+    rw [eLpNorm_one_eq_lintegral_eNorm
       (f := fun x => f n x - g x) ((hf_meas n).sub hg_meas)]
-    exact integral_norm_eq_lintegral_enorm
+    exact integral_norm_eq_lintegral_eNorm
       ((hf_meas n).sub hg_meas)
   rw [show (0 : ℝ) = (0 : ℝ≥0∞).toReal from by simp]
   exact (Filter.Tendsto.congr (fun n => (h_eq n).symm))
@@ -328,8 +334,8 @@ theorem sobolev_chain_rule_unitBall
       (nhds (∫ x in Metric.ball (0 : E) 1, Φ (u x) *
         (fderiv ℝ φ x) (EuclideanSpace.single i 1))) := by
     have hΦ_lip : LipschitzWith (NNReal.mk M hM_pos) Φ :=
-      lipschitzWith_of_nnnorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
-        simp only [← NNReal.coe_le_coe, NNReal.coe_mk, coe_nnnorm]
+      lipschitzWith_of_nnNorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
+        simp only [← NNReal.coe_le_coe, NNReal.coe_mk, coe_nnNorm]
         exact (Real.norm_eq_abs _).symm ▸ hM t)
     have hΦ_ptwise : ∀ n x, ‖Φ (ψ (ns n) x) - Φ (u x)‖ ≤ M * ‖ψ (ns n) x - u x‖ := by
       intro n x
@@ -346,7 +352,7 @@ theorem sobolev_chain_rule_unitBall
         (Eventually.of_forall (fun _ => bot_le))
         (Eventually.of_forall (fun n => ?_))
       · rw [show (0 : ℝ≥0∞) = ‖(M : ℝ)‖ₑ * 0 from by simp]
-        exact ENNReal.Tendsto.const_mul hψ_sub (Or.inr enorm_ne_top)
+        exact ENNReal.Tendsto.const_mul hψ_sub (Or.inr eNorm_ne_top)
       · calc eLpNorm (fun x => Φ (ψ (ns n) x) - Φ (u x)) 2 μ
             ≤ eLpNorm (fun x => M * (ψ (ns n) x - u x)) 2 μ := by
               apply eLpNorm_mono
@@ -902,8 +908,8 @@ theorem sobolev_chain_rule
     have hMu_loc : LocallyIntegrable (fun x => M * u x) (volume.restrict Ω) := by
       exact (hu_loc.smul M).congr (Filter.Eventually.of_forall fun _ => rfl)
     have hΦ_lip : LipschitzWith (NNReal.mk M hM_pos) Φ :=
-      lipschitzWith_of_nnnorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
-        simp only [← NNReal.coe_le_coe, NNReal.coe_mk, coe_nnnorm]
+      lipschitzWith_of_nnNorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
+        simp only [← NNReal.coe_le_coe, NNReal.coe_mk, coe_nnNorm]
         exact (Real.norm_eq_abs _).symm ▸ hM t)
     have hΦ_abs_le : ∀ t, |Φ t| ≤ M * |t| := by
       intro t

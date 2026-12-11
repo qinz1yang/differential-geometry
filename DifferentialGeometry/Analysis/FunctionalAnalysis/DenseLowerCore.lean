@@ -1,12 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 open scoped InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -20,7 +24,7 @@ theorem dense_lowerCore {D : Set X} (hD : Dense D)
     (J : X →L[ℝ] Y) {R : ℝ} (hR : 0 < R) :
     Dense (lowerCore D J R) := by
   rw [dense_iff_inter_open]
-  intro U hU hUne
+  intro _ hU hUne
   obtain ⟨u, hu⟩ := hUne
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU u hu
   set η : ℝ := min (1 / 2) (ε / (2 * (‖(u : X)‖ + 1))) with hηdef
@@ -69,6 +73,6 @@ theorem dense_lowerCore {D : Set X} (hD : Dense D)
   · change d ∈ D
     exact hdD
 
-end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+end DifferentialGeometry.Analysis.FunctionalAnalysis
 
 end

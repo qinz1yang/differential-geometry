@@ -1,18 +1,19 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Weighted
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Pointwise
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.FrameTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
+module
 
-open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise)
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Pointwise
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Weighted
 
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (covariantTensorInnerPointwise)
+
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
@@ -20,13 +21,10 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
-    DifferentialGeometry.TensorMetricLowering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Analysis.Spectral.Tensor.Variational
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -84,10 +82,11 @@ def frameDirWeightDerivPairing
     tensorInnerScalar (I := I) (M := M) g 0 2
         (covDerivAlongVFSection (I := I) (M := M) g T.toSection (frameVF (I := I) (M := M) g α i))
         v.toSection b
-      * tangentSectionAction (I := I) (frameVF (I := I) (M := M) g α i)
+      * DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) (frameVF (I := I) (M := M) g α i)
           ((chartAtlasPOU I M α : M → ℝ)) b
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma perDirCross_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -96,6 +95,7 @@ private lemma perDirCross_continuous
   (tensorInnerScalar_contMDiff (I := I) (M := M) g 0 2 _ _).continuous
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma perDirSecond_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -104,6 +104,7 @@ private lemma perDirSecond_continuous
   (tensorInnerScalar_contMDiff (I := I) (M := M) g 0 2 _ _).continuous
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma perDirInner_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -113,31 +114,34 @@ private lemma perDirInner_continuous
       v.toSection) :=
   (tensorInnerScalar_contMDiff (I := I) (M := M) g 0 2 _ _).continuous
 
+omit [BoundarylessManifold I M] in
 private lemma perDirDiv_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
     (i : Fin (Module.finrank ℝ E)) :
     Continuous (frameDirDivergencePairing (I := I) (M := M) g T v α i) :=
   (perDirInner_continuous (I := I) (M := M) g T v α i).mul
-    (divergence_g_contMDiff (I := I) g (frameVF (I := I) (M := M) g α i)).continuous
+    (Integration.DivergenceTheorem.Local.divergence_g_contMDiff (I := I) g (frameVF (I := I) (M := M) g α i)).continuous
 
 omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] in
 private lemma perDirWeight_continuous
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
     (i : Fin (Module.finrank ℝ E)) :
     Continuous (frameDirWeightDerivPairing (I := I) (M := M) g T v α i) :=
   (perDirInner_continuous (I := I) (M := M) g T v α i).mul
-    (tangentSectionAction_contMDiff (I := I) (frameVF (I := I) (M := M) g α i)
+    (DifferentialGeometry.Geometry.Operator.tangentSectionAction_contMDiff (I := I) (frameVF (I := I) (M := M) g α i)
       (chartAtlasPOU I M α).contMDiff).continuous
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma perDir_integrable_of_continuous
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : Continuous f) :
     Integrable f (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+  DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
     (I := I) g hf (HasCompactSupport.of_compactSpace _)
 
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem tensorCovDerivPointwiseInner_eq_perDirCross_sum_on_support
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) {b : M}
@@ -175,6 +179,7 @@ private theorem tensorCovDerivPointwiseInner_eq_perDirCross_sum_on_support
       (chartFrameNormGlobalSmooth (I := I) (M := M) g α i) b]
   rfl
 
+omit [BoundarylessManifold I M] in
 private theorem integral_pou_perDirCross_eq
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M)
@@ -263,15 +268,13 @@ private theorem integral_pou_perDirCross_eq
               * divergenceG (I := I) g B b =
         frameDirDivergencePairing (I := I) (M := M) g T v α i b := by
       unfold frameDirDivergencePairing frameVF; rw [hB_def]
-    rw [hA, hC, hD]; ring
+    rw [hA, hC, hD, mul_add, mul_add]
   have hRHS_pt : ∀ b : M,
       tensorInnerScalar (I := I) (M := M) g 0 2
             (covDerivAlongVFSection (I := I) (M := M) g T.toSection B) v.toSection b
-          * tangentSectionAction (I := I) B ρ b =
+          * DifferentialGeometry.Geometry.Operator.DirectionalDerivative.tangentSectionAction (I := I) B ρ b =
         frameDirWeightDerivPairing (I := I) (M := M) g T v α i b := by
     intro b; unfold frameDirWeightDerivPairing frameVF; rw [hB_def, hρ_def]
-  rw [integral_congr_ae (Filter.Eventually.of_forall hLHS_pt)] at hIBP
-  rw [integral_congr_ae (Filter.Eventually.of_forall hRHS_pt)] at hIBP
   have hρ_cont : Continuous ρ := hρ.continuous
   have h_int_second : Integrable
       (fun b : M => ρ b * frameDirSecondCovDerivPairing (I := I) (M := M) g T v α i b) μ :=
@@ -314,9 +317,18 @@ private theorem integral_pou_perDirCross_eq
         + (∫ b, ρ b * frameDirGradPairing (I := I) (M := M) g T v α i b ∂μ)
         + (∫ b, ρ b * frameDirDivergencePairing (I := I) (M := M) g T v α i b ∂μ) := by
     rw [hadd1, hadd2]
-  rw [h3] at hIBP
-  linarith [hIBP]
+  have hscalar :
+      (∫ b, ρ b * frameDirSecondCovDerivPairing (I := I) (M := M) g T v α i b ∂μ)
+        + (∫ b, ρ b * frameDirGradPairing (I := I) (M := M) g T v α i b ∂μ)
+        + (∫ b, ρ b * frameDirDivergencePairing (I := I) (M := M) g T v α i b ∂μ) =
+      -(∫ b, frameDirWeightDerivPairing (I := I) (M := M) g T v α i b ∂μ) :=
+    h3.symm.trans ((integral_congr_ae (μ := μ)
+      (Filter.Eventually.of_forall hLHS_pt)).symm.trans
+        (hIBP.trans (congrArg (fun x : ℝ => -x)
+          (integral_congr_ae (μ := μ) (Filter.Eventually.of_forall hRHS_pt)))))
+  linarith only [hscalar]
 
+omit [BoundarylessManifold I M] in
 private theorem pou_tensorCovDerivPointwiseInner_eq_perDirCross_sum
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) (b : M) :
@@ -342,6 +354,7 @@ private theorem pou_tensorCovDerivPointwiseInner_eq_perDirCross_sum
       image_eq_zero_of_notMem_tsupport hb_support
     rw [hp0, zero_mul, zero_mul]
 
+omit [BoundarylessManifold I M] in
 private theorem integral_pou_tensorCovDerivPointwiseInner_eq_frame_sum
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) :
@@ -368,6 +381,7 @@ private theorem integral_pou_tensorCovDerivPointwiseInner_eq_frame_sum
   exact perDir_integrable_of_continuous (I := I) g
     (hρ_cont.mul (perDirCross_continuous (I := I) (M := M) g T v α i))
 
+omit [BoundarylessManifold I M] in
 theorem integral_pou_tensorCovDerivPointwiseInner_eq_neg_second_div_weight
     (g : SmoothRiemannianMetric I M)
     (T v : SmoothCcTensor g 0 2) (α : M) :

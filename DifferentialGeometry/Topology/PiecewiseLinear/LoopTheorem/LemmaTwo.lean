@@ -3,7 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleBoundaryPush
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+
+public section
 
 open Set
 
@@ -77,7 +86,7 @@ theorem exists_nonsingular_two_cell_of_disk_in_double_boundary_eqOn
     intro y hy
     exact hι.bijOn.invOn_invFunOn.2 (hDcopy hy)
   have hpboundary : p '' stdSimplexBoundary 2 = frontier R :=
-    hp.image_stdSimplexBoundary_eq_frontier
+    hp.image_stdSimplexBoundary
   have hq'r : q' '' stdSimplexBoundary 2 = r '' frontier R := by
     calc
       q' '' stdSimplexBoundary 2 = ι '' (q '' stdSimplexBoundary 2) := image_comp _ _ _

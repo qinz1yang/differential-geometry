@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+public section
 
 section
 

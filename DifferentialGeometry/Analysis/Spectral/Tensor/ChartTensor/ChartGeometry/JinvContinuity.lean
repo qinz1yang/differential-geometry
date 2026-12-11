@@ -1,47 +1,33 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.ChartJacobianMatrixEntrySmoothness
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
 
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.CoordinateTensorInner
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.ChartJacobianClmSmoothness
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.ChartJacobianMatrixEntrySmoothness
+
+public section
 
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+
+
+open DifferentialGeometry.Geometry.TensorField.BundleTrivialization
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [Module.Finite ℝ E] in
-lemma chartJ_self (b : M) :
-    (trivializationAt E (TangentSpace I) b).continuousLinearMapAt ℝ b =
-      (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := b) (b := b) (mem_chart_source H b)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H b) b
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H b) v
-
-omit [Module.Finite ℝ E] in
-lemma chartJinv_self (b : M) :
-    (trivializationAt E (TangentSpace I) b).symmL ℝ b = (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.symmL_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := b) (b := b) (mem_chart_source H b)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H b) b
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H b) v
 
 omit [Module.Finite ℝ E] in
 theorem chartJinv_wrapped_continuousAt
@@ -72,7 +58,7 @@ theorem chartJinv_wrapped_centre_eq
       (trivializationAt E (TangentSpace I) α).symmL ℝ b₀
         : E →L[ℝ] E) =
     chartTrivializationLinearMapSymm (I := I) (M := M) α b₀ := by
-  rw [chartJ_self (I := I) (M := M) b₀]
+  rw [tangent_continuousLinearMapAt_self_eq_one (I := I) (M := M) b₀]
   ext v
   rfl
 
@@ -83,13 +69,13 @@ theorem chartJ_wrapped_centre_eq
       (trivializationAt E (TangentSpace I) b₀).symmL ℝ b₀
         : E →L[ℝ] E) =
     chartTrivializationLinearMap (I := I) (M := M) α b₀ := by
-  rw [chartJinv_self (I := I) (M := M) b₀]
+  rw [tangent_symmL_self_eq_one (I := I) (M := M) b₀]
   ext v
   rfl
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry
 
 end

@@ -1,14 +1,18 @@
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Data.Bundle
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.FiberBundle.Basic
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Data.Bundle
+
+@[expose] public section
 
 section
 open Filter Module Set

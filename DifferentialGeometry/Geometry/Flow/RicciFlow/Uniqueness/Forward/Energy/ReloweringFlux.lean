@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
-import DifferentialGeometry.Geometry.Curvature.Bounds.ReloweringFlux
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ReloweringFlux
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry.TensorMetric
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra
   (metricDiffSq metricDiffSq_def reLower)
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 section NormedBase
 
@@ -22,12 +26,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 def forwardUniquenessReloweringFlux
     (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) (t : ℝ) :
-    Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5 :=
+    DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 5 :=
   reLower (I := I) (g₂ t) (g₁ t)
-    (metricNabla0S (I := I) (g₁ t)
+    (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₁ t)
       (CovariantDerivative.rm04Section (I := I) (g₁ t) (metricCov (I := I) (g₂ t))
         (metricCov_smooth (I := I) (g₂ t)))) -
-  metricNabla0S (I := I) (g₁ t)
+  DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₁ t)
     (CovariantDerivative.rm04Section (I := I) (g₁ t) (metricCov (I := I) (g₂ t))
       (metricCov_smooth (I := I) (g₂ t)))
 
@@ -48,7 +52,7 @@ theorem forward_uniqueness_relowering_flux_norm_sq_le
     (hBH : metricDiffSq (I := I) (g₁ t) (g₂ t) x ≤ BH)
     (hB₀ : normSq0S (I := I) (g₂ t) x 4 (metricRm04At (I := I) (g₂ t) x) ≤ B₀)
     (hB₁ : normSq0S (I := I) (g₂ t) x 5
-      (metricNabla0S (I := I) (g₂ t)
+      (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₂ t)
         (CovariantDerivative.rm04Section (I := I) (g₂ t) (metricCov (I := I) (g₂ t))
           (metricCov_smooth (I := I) (g₂ t))) x) ≤ B₁) :
     normSq0S (I := I) (g₁ t) x 5 (forwardUniquenessReloweringFlux (I := I) g₁ g₂ t x) ≤
@@ -63,7 +67,7 @@ theorem forward_uniqueness_relowering_flux_norm_sq_le
   let a := connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x
   let r := normSq0S (I := I) (g₂ t) x 4 (metricRm04At (I := I) (g₂ t) x)
   let q := normSq0S (I := I) (g₂ t) x 5
-    (metricNabla0S (I := I) (g₂ t)
+    (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₂ t)
       (CovariantDerivative.rm04Section (I := I) (g₂ t) (metricCov (I := I) (g₂ t))
         (metricCov_smooth (I := I) (g₂ t))) x)
   let d := forwardUniqueDensity (I := I) g₁ g₂ t x
@@ -109,7 +113,7 @@ theorem forward_uniqueness_corrected_flux_norm_sq_le
     (hBH : metricDiffSq (I := I) (g₁ t) (g₂ t) x ≤ BH)
     (hB₀ : normSq0S (I := I) (g₂ t) x 4 (metricRm04At (I := I) (g₂ t) x) ≤ B₀)
     (hB₁ : normSq0S (I := I) (g₂ t) x 5
-      (metricNabla0S (I := I) (g₂ t)
+      (DifferentialGeometry.Geometry.Operator.metricNabla0S (I := I) (g₂ t)
         (CovariantDerivative.rm04Section (I := I) (g₂ t) (metricCov (I := I) (g₂ t))
           (metricCov_smooth (I := I) (g₂ t))) x) ≤ B₁)
     (hB₂ : normSq0S (I := I) (g₁ t) x 4 (metricRm04At (I := I) (g₂ t) x) ≤ B₂)
@@ -117,7 +121,7 @@ theorem forward_uniqueness_corrected_flux_norm_sq_le
       (CovariantDerivative.riemannCurvature04At (I := I) (g₁ t) (metricCov (I := I) (g₂ t))
         (metricCov_smooth (I := I) (g₂ t)) x) ≤ BP)
     (hBackground : normSq0S (I := I) (g₁ t) x 2
-      (metricTensorField (I := I) (g₂ t) x) ≤ Background) :
+      (MetricCompatibility.Tensor.metricTensorField (I := I) (g₂ t) x) ≤ Background) :
     let n : ℝ := Module.finrank ℝ E
     let C_U := 32 * n ^ 5 * B₂ + 8 * n ^ 10 * (BP * Background)
     let C_V := 4 * n ^ 15 * C ^ 7 * B₁ +
@@ -159,4 +163,4 @@ theorem forward_uniqueness_corrected_flux_norm_sq_le
     _ ≤ 2 * (C_U * d) + 2 * (C_V * d) := by linarith
     _ = (2 * C_U + 2 * C_V) * d := by ring
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

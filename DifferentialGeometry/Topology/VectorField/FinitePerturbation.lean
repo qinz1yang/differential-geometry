@@ -1,6 +1,10 @@
-import DifferentialGeometry.Bundle.FinitePatch
-import DifferentialGeometry.Topology.VectorField.ChartPerturbation
-import DifferentialGeometry.Topology.VectorField.FiniteZeroCharts
+module
+
+public import DifferentialGeometry.Geometry.Bundle.FinitePatch
+public import DifferentialGeometry.Topology.VectorField.ChartPerturbation
+public import DifferentialGeometry.Topology.VectorField.FiniteZeroCharts
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +30,7 @@ theorem exists_regular_perturbation_in_disjoint_charts {ι : Type*} [Fintype ι]
     (ε : ι → ℝ) (hε : ∀ p, 0 < ε p) :
     ∃ (ρ : ι → E → ℝ) (v : ι → E) (G : ∀ x : M, TangentSpace I x)
       (hG : ContMDiff I I.tangent ∞ (fun x => (⟨x, G x⟩ : TangentBundle I M))),
-      G = DifferentialGeometry.VectorBundle.finitePatch V (fun p => patchInCoordinates (c p) V
+      G = DifferentialGeometry.Geometry.Bundle.VectorBundle.finitePatch V (fun p => patchInCoordinates (c p) V
         (DifferentialGeometry.Calculus.bumpPerturbation
           (_root_.VectorField.mpullback 𝓘(ℝ, E) I (c p).symm V) (ρ p) (v p))) ∧
       (∀ p, ContDiff ℝ ∞ (ρ p) ∧ HasCompactSupport (ρ p) ∧
@@ -56,17 +60,17 @@ theorem exists_regular_perturbation_in_disjoint_charts {ι : Type*} [Fintype ι]
     (isCompact_closedBall (a p) (R p)).image_of_continuousOn
       ((c p).symm.toOpenPartialHomeomorph.continuousOn.mono (hRt p))
   have hC : IsCompact (⋃ p, K p) := isCompact_iUnion hK
-  let G := DifferentialGeometry.VectorBundle.finitePatch V Q
+  let G := DifferentialGeometry.Geometry.Bundle.VectorBundle.finitePatch V Q
   have hG : ContMDiff I I.tangent ∞ (fun x => (⟨x, G x⟩ : TangentBundle I M)) :=
-    DifferentialGeometry.VectorBundle.contMDiff_finitePatch V Q I hV hQ
+    DifferentialGeometry.Geometry.Bundle.VectorBundle.contMDiff_finitePatch V Q I hV hQ
   have hQout (p : ι) (x : M) (hx : x ∉ K p) : ∀ᶠ y in 𝓝 x, Q p y = V y := by
     filter_upwards [hgerm p x hx] with y hy
     exact TotalSpace.mk_injective y hy
   have hGout (x : M) (hx : x ∉ ⋃ p, K p) : ∀ᶠ y in 𝓝 x, G y = V y :=
-    DifferentialGeometry.VectorBundle.finitePatch_eventuallyEq_self V Q
+    DifferentialGeometry.Geometry.Bundle.VectorBundle.finitePatch_eventuallyEq_self V Q
       (fun p => hQout p x (fun hp => hx (mem_iUnion.mpr ⟨p, hp⟩)))
   have hGQ (p : ι) (x : M) (hx : x ∈ K p) : ∀ᶠ y in 𝓝 x, G y = Q p y :=
-    DifferentialGeometry.VectorBundle.finitePatch_eventuallyEq_patch V Q p (fun q hqp =>
+    DifferentialGeometry.Geometry.Bundle.VectorBundle.finitePatch_eventuallyEq_patch V Q p (fun q hqp =>
       hQout q x (fun hq => Set.disjoint_left.mp (hdis hqp.symm) hx hq))
   have hGQgraph (p : ι) (x : M) (hx : x ∈ K p) :
       (fun y => (⟨y, G y⟩ : TangentBundle I M)) =ᶠ[𝓝 x]
@@ -89,7 +93,7 @@ theorem exists_regular_perturbation_in_disjoint_charts {ι : Type*} [Fintype ι]
   refine ⟨ρ, v, G, hG, ?_, fun p => ⟨hρ p, hρcompact p, hρsupport p,
     hρone p, hρrange p, hv p⟩, hC.of_isClosed_subset isClosed_closure hts, hts,
     ?_, ?_, ?_, hfinite, ?_⟩
-  · change DifferentialGeometry.VectorBundle.finitePatch V Q = _
+  · change DifferentialGeometry.Geometry.Bundle.VectorBundle.finitePatch V Q = _
     congr 1
     funext p
     exact hQdef p

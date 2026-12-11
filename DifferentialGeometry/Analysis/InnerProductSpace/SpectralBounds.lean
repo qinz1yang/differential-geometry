@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.Convex.Function
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Convex.Function
+
+public section
 
 noncomputable section
 
@@ -27,10 +31,6 @@ theorem iInf_rayleighQuotient_eq_sInf_inner_sphere (T : E →L[𝕜] E) :
   have hv' : ‖v‖ = 1 := by simpa only [Metric.mem_sphere, dist_zero_right] using hv
   simp only [rayleighQuotient, reApplyInnerSelf_apply, hv', one_pow, div_one]
 
-private theorem rayleighQuotient_sub (T S : E →L[𝕜] E) (x : E) :
-    (T - S).rayleighQuotient x = T.rayleighQuotient x - S.rayleighQuotient x := by
-  simp only [sub_eq_add_neg, rayleighQuotient_add, rayleighQuotient_neg_apply]
-
 private theorem iInf_rayleighQuotient_le_add_norm_sub [Nontrivial E]
     (T S : E →L[𝕜] E) :
     (⨅ v : {v : E // v ≠ 0}, T.rayleighQuotient v) ≤
@@ -41,8 +41,9 @@ private theorem iInf_rayleighQuotient_le_add_norm_sub [Nontrivial E]
   apply sub_le_iff_le_add.mp
   apply le_ciInf
   intro v
-  have h := (abs_le.mp ((T - S).rayleighQuotient_le_norm v)).2
-  rw [rayleighQuotient_sub] at h
+  have h : T.rayleighQuotient ↑v - S.rayleighQuotient ↑v ≤ ‖T - S‖ := by
+    simpa only [sub_eq_add_neg, rayleighQuotient_add, rayleighQuotient_neg_apply] using
+      (abs_le.mp ((T - S).rayleighQuotient_le_norm v)).2
   have hi := T.iInf_rayleighQuotient_le v.property
   linarith
 

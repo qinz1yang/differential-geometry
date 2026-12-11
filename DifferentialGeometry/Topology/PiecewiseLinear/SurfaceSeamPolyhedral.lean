@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapReplacement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCapReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDeletion
+
+public section
 
 open Set Topology
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_polyhedral_disk_split_reducing_seams (h303 : Moise303)
+theorem exists_polyhedral_disk_split_reducing_seams (h303 : SeparationPreservingAnnularSplit)
     (I H K R T L Δ D₁ D₂ Ω F : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
     (hI : IsOpen I) (hIc : IsConnected I) (hHI : H ⊆ I) (hKI : K ⊆ I)
     (hHK : Disjoint H K) (hH : IsClosed (((↑) : I → E3) ⁻¹' H))

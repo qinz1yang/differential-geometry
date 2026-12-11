@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.MayerVietoris
-import DifferentialGeometry.Topology.Homology.RelativeCapMayerVietoris
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.SupportPairRepresentatives
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Cap
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.Cap
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.MayerVietoris
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.SupportPairRepresentatives
+public import DifferentialGeometry.Topology.Homology.RelativeCapMayerVietoris
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +17,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
-private def compactSubsetPreimage (W : Set X) (K : Compacts X) (hKW : (K : Set X) ⊆ W) : Compacts W :=
+def compactSubsetPreimage (W : Set X) (K : Compacts X) (hKW : (K : Set X) ⊆ W) : Compacts W :=
   ⟨Subtype.val ⁻¹' (K : Set X),
     _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' K.isCompact
       (by simpa only [Subtype.range_coe] using hKW)⟩
@@ -28,7 +31,7 @@ private theorem compactSubsetPreimage_map (W : Set X) (K : Compacts X)
   apply image_preimage_eq_of_subset
   simpa only [Subtype.range_coe] using hKW
 
-private theorem integralCompactlySupportedCohomology_cap_family_on
+theorem integralCompactlySupportedCohomology_cap_family_on
     (k m : ℕ) (W : Set X)
     (cX : ∀ K : Compacts X, integralRelativeHomology (k + m + 1) (K : Set X)ᶜ)
     (cW : ∀ L : Compacts W, integralRelativeHomology ((k + 1) + m) (L : Set W)ᶜ)
@@ -101,7 +104,6 @@ private theorem integralCompactlySupportedCohomology_cap_family_inter
           compl_subset_compl.mpr (inf_le_left.trans le_sup_left)) (cX (A ⊔ B))) := by
   rw [hX (A ⊓ B) (A ⊔ B) (inf_le_left.trans le_sup_left)]
   exact integralCompactlySupportedCohomology_cap_family_on k m W cX cW hc (A ⊓ B) hABW
-
 
 theorem integralCompactlySupportedCohomology_cap_mayerVietoris
     {X : Type} [TopologicalSpace X] [T2Space X]

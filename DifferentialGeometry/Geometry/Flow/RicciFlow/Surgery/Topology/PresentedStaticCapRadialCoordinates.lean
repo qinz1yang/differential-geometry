@@ -1,19 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapWitnessReparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapChildGeometry
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Order.Notation
+
+public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-/-- Transport the radial identities of the supplied cap family through the same
-identified event and static parameters. No new cap presentation is selected. -/
-theorem MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+theorem hasRadialCoordinates_of_family_heq
+    {P Q P' Q' : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
-    {fixed fixed' : StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
+    {fixed fixed' : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold} {D D' ε ε' : ℝ} {m m' : ℕ}
     (hf : fixed' = fixed) (hD : D' = D) (hm : m' = m) (hε : ε' = ε)
     (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b)
     (S' : ∀ b : E'.RetainedBoundaryIndex, E'.PresentedStaticCap fixed' D' m' ε' b)
@@ -31,4 +37,4 @@ theorem MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
   cases eq_of_heq hS
   exact hcoordinates
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap

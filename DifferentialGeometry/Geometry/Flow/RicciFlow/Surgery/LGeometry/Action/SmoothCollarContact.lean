@@ -1,46 +1,48 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarCompetitors
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarCompetitors
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u
 
-private theorem weighted_integral_eq_stage_of_eqOn
+theorem weighted_integral_eq_stage_of_eqOn
     (H : ObservedHistory) (j : Fin (H.eventCount + 1))
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j).Carrier))
     (T a b : ℝ) (beta gamma : ℝ → (H.stage j).Carrier) (w : ℝ → ℝ)
-    (hmetric : ∀ r ∈ uIoo a b, S.base.metric (T - r ^ 2) = H.stageMetric j (T - r ^ 2))
+    (hmetric : ∀ r ∈ uIoo a b, S.metric (T - r ^ 2) = H.stageMetric j (T - r ^ 2))
     (heq : EqOn beta gamma (uIoo a b)) :
     (∫ r in a..b, w r * lRegularizedLagrangian S T beta r) =
       ∫ r in a..b, w r * H.stageRegularizedLagrangian j T gamma r := by
   apply intervalIntegral.integral_congr_uIoo
   intro r hr
   have hev : beta =ᶠ[𝓝 r] gamma := heq.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hr)
-  have hvel : lVelocity (I := ThreeModel) beta r = lVelocity (I := ThreeModel) gamma r := by
-    unfold lVelocity
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r = DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gamma r := by
+    unfold DifferentialGeometry.Geometry.Metric.Defs.lVelocity
     rw [hev.mfderiv_eq]
     rfl
   change w r * ((1 / 2 : ℝ) *
-      (S.base.metric (T - r ^ 2)).inner (beta r)
-        (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
-      2 * r ^ 2 * metricScalarAt (S.base.metric (T - r ^ 2)) (beta r)) =
+      (S.metric (T - r ^ 2)).inner (beta r)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) beta r) +
+      2 * r ^ 2 * metricScalarAt (S.metric (T - r ^ 2)) (beta r)) =
     w r * ((1 / 2 : ℝ) * (H.stageMetric j (T - r ^ 2)).inner (gamma r)
-        (lVelocity (I := ThreeModel) gamma r) (lVelocity (I := ThreeModel) gamma r) +
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gamma r) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) gamma r) +
       2 * r ^ 2 * metricScalarAt (H.stageMetric j (T - r ^ 2)) (gamma r))
   rw [hmetric r hr, hvel, hev.self_of_nhds]
 
-/-- The original action partitions into a genuine prefix, ordinary pieces,
-collar pieces, and the past tail. The prefix is retained without a zero-length
-hypothesis. -/
 private theorem sum_stage_action_eq_prefix_add_collar_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T v : ℝ} (hv : 0 ≤ v)
@@ -58,8 +60,7 @@ private theorem sum_stage_action_eq_prefix_add_collar_action
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (D : E → RealTimeInterval)
-      (S : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (D i))
+      (S : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
       (eta : (i : E) → ℝ → W i),
       (∀ i, lRegularizedAction (S i) T (eta i) (hi (jn i)) (lo (jo i)) =
         H.stageRegularizedAction i.val.succ T (gamma (jn i)) (hi (jn i))
@@ -75,7 +76,7 @@ private theorem sum_stage_action_eq_prefix_add_collar_action
         H.stageRegularizedAction first T (gamma ⟨first, le_rfl, hle⟩)
           (hi ⟨first, le_rfl, hle⟩) v := by
   classical
-  intro J E jo jn lo hi gamma hbounds hInt W D S eta hseam
+  intro J E jo jn lo hi gamma hbounds hInt W S eta hseam
   have hupper0 : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
     simpa only [zero_pow two_ne_zero, sub_zero] using hupper
   have hstart : H.regularizedStageStart T 0 last = 0 :=
@@ -134,10 +135,6 @@ private theorem sum_stage_action_eq_prefix_add_collar_action
       rw [ho, hn]
       exact (hseam i).symm
 
-/-- The central ordinary, survivor, and tail curves have exactly the original
-history action, including the original prefix before the first collar cut.
-The survivor action is obtained from its actual pullback metrics and projections.
-No cost equality, minimum, or contact identity is an input. -/
 theorem smooth_collar_action_eq_sum_stage_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T v : ℝ} (hv : 0 ≤ v)
@@ -157,30 +154,30 @@ theorem smooth_collar_action_eq_sum_stage_action
       (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
     ∀ (W : (i : E) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
-      (F : (i : E) → PartialDiffeomorph ThreeModel ThreeModel
+      (F : (i : E) → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel
         (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
-      (DO : J → RealTimeInterval) (DS : E → RealTimeInterval) (DT : RealTimeInterval)
-      (SO : (j : J) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
-      (SS : (i : E) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
-      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
-      (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
-      (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => F i z.val))
+      (DS : E → Analysis.TimeInterval.RealTimeInterval)
+      (SO : (j : J) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage j.val).Carrier))
+      (SS : (i : E) → DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := W i))
+      (ST : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := (H.stage first).Carrier))
+      (hold : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => z.val.val))
+      (hnew : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : W i => F i z.val))
       (ordinary : (j : J) → ℝ → (H.stage j.val).Carrier)
       (survivor : (i : E) → ℝ → W i) (tail : ℝ → (H.stage first).Carrier),
-      (∀ i, IsSolutionOn (SS i)) →
-      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
-      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ i, IsSolutionOn (SS i) (DS i)) →
+      (∀ j t, (SO j).metric t = H.stageMetric j.val t) →
+      (∀ t, ST.metric t = H.stageMetric first t) →
       (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (F i z.val)) →
       (∀ i, ∀ r ∈ Icc (hi (jn i)) (lo (jo i)), T - r ^ 2 ∈ (DS i).carrier) →
       (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
             (fun z : W i => z.val.val) (hold i)) →
       (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
-        (SS i).base.metric (T - r ^ 2) =
+        (SS i).metric (T - r ^ 2) =
           localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
             (fun z : W i => F i z.val) (hnew i)) →
-      (∀ i, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (survivor i)) →
+      (∀ i, ContMDiff 𝓘(ℝ, ℝ) DifferentialGeometry.Topology.Manifold.Background.ThreeModel 1 (survivor i)) →
       (∀ j, EqOn (ordinary j) (gamma j) (Icc (lo j) (hi j))) →
       (∀ i, EqOn (fun r => (survivor i r).val.val) (gamma (jo i))
         (Icc (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)))) →
@@ -195,7 +192,7 @@ theorem smooth_collar_action_eq_sum_stage_action
         (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) := by
   classical
   intro J E jo jn jf jl gamma lo hi hbounds hInt
-    W F DO DS DT SO SS ST hold hnew ordinary survivor tail hSS
+    W F DS SO SS ST hold hnew ordinary survivor tail hSS
     hmetricO hmetricT hcross hclockS hmetricOld hmetricNew hsurvivor
     hordinary hprojectOld hprojectNew htail
   have hupper0 : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
@@ -255,6 +252,6 @@ theorem smooth_collar_action_eq_sum_stage_action
       ∑ j : J, H.stageRegularizedAction j.val T (gamma j) (lo j) (hi j) from
         Finset.sum_congr rfl (fun j _ => hO j), hTail]
   exact (H.sum_stage_action_eq_prefix_add_collar_action first last hle hv hupper hpast
-    lo hi gamma hbounds hInt W DS SS survivor hseam).symm
+    lo hi gamma hbounds hInt W SS survivor hseam).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

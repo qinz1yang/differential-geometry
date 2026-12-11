@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+
+public section
 
 section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open MeasureTheory Set Filter Metric
 open scoped ContDiff

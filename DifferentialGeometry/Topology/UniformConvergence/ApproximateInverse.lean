@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+
+public section
 
 set_option autoImplicit false
 

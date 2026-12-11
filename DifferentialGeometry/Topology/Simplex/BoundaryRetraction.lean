@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.Order.Lattice
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.Order.Lattice
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,23 +19,18 @@ namespace DifferentialGeometry.Simplex
 
 variable {I : Type*} [Fintype I] [Nonempty I]
 
-
 def minimumCoordinate (x : coordinateSet ℝ I) : ℝ :=
   Finset.univ.inf' Finset.univ_nonempty x.val
-
 
 theorem continuous_minimumCoordinate : Continuous (minimumCoordinate (I := I)) :=
   Continuous.finset_inf'_apply Finset.univ_nonempty (fun i _ ↦
     (continuous_apply i).comp continuous_subtype_val)
 
-
 theorem minimumCoordinate_le (x : coordinateSet ℝ I) (i : I) : minimumCoordinate x ≤ x.val i :=
   Finset.inf'_le _ (Finset.mem_univ i)
 
-
 theorem minimumCoordinate_nonneg (x : coordinateSet ℝ I) : 0 ≤ minimumCoordinate x :=
   Finset.le_inf' Finset.univ_nonempty _ (fun i _ ↦ x.property.1 i)
-
 
 theorem exists_minimumCoordinate (x : coordinateSet ℝ I) :
     ∃ i : I, minimumCoordinate x = x.val i := by
@@ -44,7 +43,6 @@ private theorem card_mul_minimumCoordinate_le (x : coordinateSet ℝ I) :
     minimumCoordinate_le x i)
   simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     x.property.2] using h
-
 
 theorem normalizationDenominator_pos (x : coordinateSet ℝ I) (hx : x ≠ coordinateBarycenter) :
     0 < 1 - (Fintype.card I : ℝ) * minimumCoordinate x := by
@@ -65,7 +63,6 @@ theorem normalizationDenominator_pos (x : coordinateSet ℝ I) (hx : x ≠ coord
   funext i
   exact (heq i (Finset.mem_univ i)).symm.trans hm
 
-
 theorem minimumCoordinate_lt_barycenter (x : coordinateSet ℝ I) (hx : x ≠ coordinateBarycenter) :
     minimumCoordinate x < (Fintype.card I : ℝ)⁻¹ := by
   have hd := normalizationDenominator_pos x hx
@@ -75,14 +72,11 @@ theorem minimumCoordinate_lt_barycenter (x : coordinateSet ℝ I) (hx : x ≠ co
   rw [mul_inv_cancel₀ (ne_of_gt hcard)] at hm
   linarith
 
-
 def boundary (I : Type*) [Fintype I] : Set (coordinateSet ℝ I) :=
   {x | ∃ i : I, x.val i = 0}
 
-
 def punctured (I : Type*) [Fintype I] [Nonempty I] : Set (coordinateSet ℝ I) :=
   {x | x ≠ coordinateBarycenter}
-
 
 theorem isOpen_punctured : IsOpen (punctured I) :=
   isOpen_compl_singleton
@@ -94,12 +88,10 @@ theorem isClosed_boundary : IsClosed (boundary I) := by
   exact isClosed_iUnion_of_finite (fun i ↦
     isClosed_eq ((continuous_apply i).comp continuous_subtype_val) continuous_const)
 
-
 theorem minimumCoordinate_eq_zero {x : coordinateSet ℝ I} (hx : x ∈ boundary I) :
     minimumCoordinate x = 0 := by
   obtain ⟨i, hi⟩ := hx
   exact le_antisymm (hi ▸ minimumCoordinate_le x i) (minimumCoordinate_nonneg x)
-
 
 theorem boundary_ne_barycenter {x : coordinateSet ℝ I} (hx : x ∈ boundary I) :
     x ≠ coordinateBarycenter := by
@@ -110,16 +102,14 @@ theorem boundary_ne_barycenter {x : coordinateSet ℝ I} (hx : x ∈ boundary I)
     inv_pos.mpr (Nat.cast_pos.mpr Fintype.card_pos)
   exact (ne_of_gt hp) hi
 
-
 theorem boundary_subset_punctured : boundary I ⊆ punctured I :=
   fun _ hx ↦ boundary_ne_barycenter hx
-
 
 def boundaryInclusion : C(boundary I, punctured I) :=
   ⟨fun x ↦ ⟨x.val, boundary_ne_barycenter x.property⟩,
     continuous_subtype_val.subtype_mk _⟩
 
-private def radialRetractionPoint (x : punctured I) : boundary I :=
+def radialRetractionPoint (x : punctured I) : boundary I :=
   ⟨⟨fun i ↦ (x.val.val i - minimumCoordinate x.val) /
       (1 - (Fintype.card I : ℝ) * minimumCoordinate x.val),
     ⟨fun i ↦ div_nonneg (sub_nonneg.mpr (minimumCoordinate_le x.val i))
@@ -145,11 +135,9 @@ def radialRetraction : C(punctured I, boundary I) :=
         (continuous_minimumCoordinate.comp continuous_subtype_val)))
       (fun x ↦ ne_of_gt (normalizationDenominator_pos x.val x.property))⟩
 
-
 theorem radialRetraction_apply (x : punctured I) (i : I) :
     (radialRetraction x).val.val i = (x.val.val i - minimumCoordinate x.val) /
       (1 - (Fintype.card I : ℝ) * minimumCoordinate x.val) := rfl
-
 
 @[simp]
 theorem radialRetraction_boundary (x : boundary I) :
@@ -161,7 +149,7 @@ theorem radialRetraction_boundary (x : boundary I) :
     (1 - (Fintype.card I : ℝ) * minimumCoordinate x.val) = x.val.val i
   rw [minimumCoordinate_eq_zero x.property, sub_zero, mul_zero, sub_zero, div_one]
 
-private def radialHomotopyPoint (t : unitInterval) (x : punctured I) : punctured I :=
+def radialHomotopyPoint (t : unitInterval) (x : punctured I) : punctured I :=
   ⟨⟨(1 - (t : ℝ)) • x.val.val + (t : ℝ) • (radialRetraction x).val.val,
     convex_coordinateSet ℝ I x.val.property (radialRetraction x).val.property
       (sub_nonneg.mpr t.property.2) t.property.1 (sub_add_cancel _ _)⟩, by

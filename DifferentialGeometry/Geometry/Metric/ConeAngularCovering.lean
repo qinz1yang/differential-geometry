@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
-import DifferentialGeometry.Geometry.Metric.ConeDirectionControl
-import DifferentialGeometry.Analysis.InnerProductSpace.SeparatedGrid
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
-import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.SeparatedGrid
+public import DifferentialGeometry.Geometry.Metric.ConeDirectionControl
+public import DifferentialGeometry.Geometry.Metric.EuclideanCone
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
+
+public section
 
 set_option autoImplicit false
 
@@ -54,7 +58,8 @@ theorem exists_finset_net_base_of_polynomial_covering
     have hp : 0 < (r v : ℝ) := by linarith [(hr v).1]
     have hyz : y = z := by
       change mk (r v) y = mk (r v) z at heq
-      rw [mk_pos hp, mk_pos hp] at heq
+      rw [show mk (r v) y = some (⟨r v, hp⟩, y) from dite_eq_left hp,
+        show mk (r v) z = some (⟨r v, hp⟩, z) from dite_eq_left hp] at heq
       exact congrArg Prod.snd (Option.some.inj heq)
     exact Prod.ext rfl hyz
   obtain ⟨S, hScard, hSnet⟩ := hnets (δ / 3) (by positivity) (by linarith)

@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.SmoothLimit
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.SmoothLimit
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -12,14 +13,14 @@ noncomputable section
 
 universe u uE uH uι
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights
 
-open Filter Topology
-open scoped Manifold ContDiff Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+open Filter _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
@@ -27,10 +28,10 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 def HasAtomWeightLim
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance)
     (pb : hd.PackingBound D) (r : Real) (hr : 0 ≤ r)
     (beta : ∀ k : Nat, (X.obj (L.φ k)).M) (U : Set E)
     (aInf : Fin (pb.A r) → E → Real) : Prop :=
@@ -40,22 +41,22 @@ def HasAtomWeightLim
   let atomInf : E → (Fin (pb.A r) → Real) := fun z gamma => aInf gamma z
   let i0 := baseIndex hd hre pb hr
   let weight : Nat → E → (Fin (pb.A r) → Real) := fun k z gamma =>
-    rawWeights (cutRaw (atom k i0) (atom k) i0) z gamma
+    CenterOfMass.Average.Weights.rawWeights (CenterOfMass.Average.Weights.cutRaw (atom k i0) (atom k) i0) z gamma
   let weightInf : E → (Fin (pb.A r) → Real) := fun z gamma =>
-    rawWeights (cutRaw (aInf i0) aInf i0) z gamma
+    CenterOfMass.Average.Weights.rawWeights (CenterOfMass.Average.Weights.cutRaw (aInf i0) aInf i0) z gamma
   (∀ gamma : Fin (pb.A r), L.alive (gamma : Nat) = false → aInf gamma = 0) ∧
     (∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (atomPi k) U) ∧
     ContDiffOn Real (∞ : WithTop ℕ∞) atomInf U ∧
-    MapCInfConvergenceOnCompacts U atomPi atomInf ∧
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U atomPi atomInf ∧
     (∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (weight k) U) ∧
     ContDiffOn Real (∞ : WithTop ℕ∞) weightInf U ∧
-    MapCInfConvergenceOnCompacts U weight weightInf
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U weight weightInf
 
 theorem HasAtomWeightLim.of_atoms
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance)
     (pb : hd.PackingBound D) (r : Real) (hr : 0 ≤ r)
     (beta : ∀ k : Nat, (X.obj (L.φ k)).M)
     (U : Set E) (hU : IsOpen U)
@@ -72,7 +73,7 @@ theorem HasAtomWeightLim.of_atoms
     (hdead : ∀ gamma : Fin (pb.A r),
       L.alive (gamma : Nat) = false → aInf gamma = 0)
     (hatom : ∀ gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts U
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
         (fun k => seqAtomChart (I := I) hd hD P L pb r beta gamma k)
         (aInf gamma))
     (hatomSmooth : ∀ k (gamma : Fin (pb.A r)),
@@ -85,10 +86,10 @@ theorem HasAtomWeightLim.of_atoms
     aInf hdead hatom hatomSmooth hatomInfSmooth
 
 theorem HasAtomWeightLim.subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
@@ -110,21 +111,21 @@ theorem HasAtomWeightLim.subseq
   · simpa only [seqAtomChart_subseq] using hweightConvergence.comp_subseq hψ
 
 theorem HasAtomWeightLim.weight_ne_tail
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
     (hlim : HasAtomWeightLim (I := I) hd hD P L hre pb r hr beta U aInf)
     {z : E} (hz : z ∈ U) {gamma : Fin (pb.A r)}
-    (hweight : rawWeights
-      (cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
+    (hweight : CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
       z gamma ≠ 0) :
     ∀ᶠ k in Filter.atTop,
-      rawWeights
-        (cutRaw
+      CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
           (seqAtomChart (I := I) hd hD P L pb r beta
             (baseIndex hd hre pb hr) k)
           (fun target => seqAtomChart (I := I) hd hD P L pb r beta target k)
@@ -134,14 +135,14 @@ theorem HasAtomWeightLim.weight_ne_tail
     ⟨_hdead, _hatomSmooth, _hatomInfSmooth, _hatomConvergence,
       _hweightSmooth, _hweightInfSmooth, hweightConvergence⟩
   exact
-    ((tendsto_pi_nhds.mp (tendsto_of_cInf hweightConvergence hz)) gamma).eventually_ne
+    ((tendsto_pi_nhds.mp (Analysis.Calculus.MapConvergence.tendsto_of_cInf hweightConvergence hz)) gamma).eventually_ne
       hweight
 
 theorem HasAtomWeightLim.weightDataOn_of_innerCover
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
@@ -155,26 +156,26 @@ theorem HasAtomWeightLim.weightDataOn_of_innerCover
       Set.MapsTo
         (fun z => expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta k) z)
         U (⋃ gamma : Fin (pb.A r), L.innerBall hd D P pb r k gamma)) :
-    centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
-      (fun z gamma => rawWeights
-        (cutRaw (aInf (baseIndex hd hre pb hr)) aInf
+    CenterOfMass.Average.centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
+      (fun z gamma => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf
           (baseIndex hd hre pb hr)) z gamma) := by
   classical
   let i0 := baseIndex hd hre pb hr
   let weight : Nat → E → (Fin (pb.A r) → Real) := fun k z gamma =>
-    rawWeights
-      (cutRaw
+    CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw
         (seqAtomChart (I := I) hd hD P L pb r beta i0 k)
         (fun target => seqAtomChart (I := I) hd hD P L pb r beta target k)
         i0) z gamma
   let weightInf : E → (Fin (pb.A r) → Real) := fun z gamma =>
-    rawWeights (cutRaw (aInf i0) aInf i0) z gamma
+    CenterOfMass.Average.Weights.rawWeights (CenterOfMass.Average.Weights.cutRaw (aInf i0) aInf i0) z gamma
   have hstage : ∀ᶠ k in Filter.atTop,
-      centerAverage.WeightDataOn
+      CenterOfMass.Average.centerAverage.WeightDataOn
         (⋃ gamma : Fin (pb.A r), L.innerBall hd D P pb r k gamma)
         (fun gamma : Fin (pb.A r) => L.hatBall hd D P pb r k gamma)
-        (rawWeights
-          (cutRaw (seqAtom hd hD P L pb r k i0)
+        (CenterOfMass.Average.Weights.rawWeights
+          (CenterOfMass.Average.Weights.cutRaw (seqAtom hd hD P L pb r k i0)
             (seqAtom hd hD P L pb r k) i0)) := by
     exact Filter.Eventually.of_forall fun k =>
       seqWeights_weightDataOn hd hD P L pb r k i0 Set.Subset.rfl
@@ -186,7 +187,7 @@ theorem HasAtomWeightLim.weightDataOn_of_innerCover
       Filter.Tendsto (fun k => weight k z gamma) Filter.atTop
         (nhds (weightInf z gamma)) := by
     simpa only [weight, weightInf] using
-      (tendsto_pi_nhds.mp (tendsto_of_cInf hweightConvergence hz)) gamma
+      (tendsto_pi_nhds.mp (Analysis.Calculus.MapConvergence.tendsto_of_cInf hweightConvergence hz)) gamma
   have hnonneg (z : E) (hz : z ∈ U) (gamma : Fin (pb.A r)) :
       0 ≤ weightInf z gamma := by
     apply ge_of_tendsto (hconv z hz gamma)
@@ -197,8 +198,8 @@ theorem HasAtomWeightLim.weightDataOn_of_innerCover
     let : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
     let : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
       (X.obj (L.φ k)).t2TangentBundle
-    change 0 ≤ rawWeights
-      (cutRaw (seqAtom hd hD P L pb r k i0) (seqAtom hd hD P L pb r k) i0)
+    change 0 ≤ CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw (seqAtom hd hD P L pb r k i0) (seqAtom hd hD P L pb r k) i0)
         (expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta k) z) gamma
     exact hdata.nonneg
       (expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta k) z)
@@ -215,8 +216,8 @@ theorem HasAtomWeightLim.weightDataOn_of_innerCover
       let : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
       let : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
-      change (∑ gamma, rawWeights
-        (cutRaw (seqAtom hd hD P L pb r k i0) (seqAtom hd hD P L pb r k) i0)
+      change (∑ gamma, CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (seqAtom hd hD P L pb r k i0) (seqAtom hd hD P L pb r k) i0)
           (expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta k) z) gamma) = 1
       exact hdata.sum_one
         (expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta k) z)
@@ -225,7 +226,7 @@ theorem HasAtomWeightLim.weightDataOn_of_innerCover
         Filter.atTop (nhds (1 : Real)) :=
       tendsto_const_nhds.congr' (hsumStage.mono fun _ hk => hk.symm)
     exact tendsto_nhds_unique hsumConvergence hsumOne
-  change centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ) weightInf
+  change CenterOfMass.Average.centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ) weightInf
   refine
     { nonneg := hnonneg
       pos := ?_
@@ -244,10 +245,10 @@ theorem HasAtomWeightLim.weightDataOn_of_innerCover
     exact Set.mem_univ _
 
 theorem HasAtomWeightLim.weightDataOn
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
@@ -261,9 +262,9 @@ theorem HasAtomWeightLim.weightDataOn
       Set.MapsTo
         (fun z => expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta k) z)
         U (L.hatSourceBall hd P r k)) :
-    centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
-      (fun z gamma => rawWeights
-        (cutRaw (aInf (baseIndex hd hre pb hr)) aInf
+    CenterOfMass.Average.centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
+      (fun z gamma => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf
           (baseIndex hd hre pb hr)) z gamma) := by
   have hinner := L.innerBall_cover hd hD P hre pb r
   have hcoverU : ∀ᶠ k in Filter.atTop,
@@ -285,14 +286,14 @@ theorem HasAtomWeightLim.weightDataOn
     let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
     intro z hz
     apply hcover
-    simpa only [NetLimitData.hatSourceBall] using hmap hz
+    simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall] using hmap hz
   exact hlim.weightDataOn_of_innerCover hcoverU
 
 theorem HasAtomWeightLim.binter_of_weight
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
@@ -307,30 +308,30 @@ theorem HasAtomWeightLim.binter_of_weight
       Set.MapsTo
         (fun w => expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta k) w)
         U (L.hatBall hd D P pb r k alpha))
-    (hweight : rawWeights
-      (cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
+    (hweight : CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
       z gamma ≠ 0) :
     ∀ᶠ k in Filter.atTop,
-      BInter hd D P L.lamInf (alpha : Nat) (gamma : Nat) (L.φ k) := by
+      Covering.GoodCovering.Sequence.BInter hd D P L.lamInf (alpha : Nat) (gamma : Nat) (L.φ k) := by
   dsimp only [HasAtomWeightLim] at hlim
   rcases hlim with
     ⟨_hdead, _hatomSmooth, _hatomInfSmooth, _hatomConvergence,
       _hweightSmooth, _hweightInfSmooth, hweightConvergence⟩
   have hweightTendsto : Tendsto
-      (fun k => rawWeights
-        (cutRaw
+      (fun k => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
           (seqAtomChart (I := I) hd hD P L pb r beta
             (baseIndex hd hre pb hr) k)
           (fun target => seqAtomChart (I := I) hd hD P L pb r beta target k)
           (baseIndex hd hre pb hr)) z gamma)
       Filter.atTop
-      (𝓝 (rawWeights
-        (cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
+      (𝓝 (CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
         z gamma)) :=
-    (tendsto_pi_nhds.mp (tendsto_of_cInf hweightConvergence hz)) gamma
+    (tendsto_pi_nhds.mp (Analysis.Calculus.MapConvergence.tendsto_of_cInf hweightConvergence hz)) gamma
   have hweightEventually : ∀ᶠ k in Filter.atTop,
-      rawWeights
-        (cutRaw
+      CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
           (seqAtomChart (I := I) hd hD P L pb r beta
             (baseIndex hd hre pb hr) k)
           (fun target => seqAtomChart (I := I) hd hD P L pb r beta target k)
@@ -340,21 +341,21 @@ theorem HasAtomWeightLim.binter_of_weight
   exact L.binter_of_mem_hat hd hD P pb r k (hsourceK hz)
     (seqAtom_mem_hat hd hD P L pb r k gamma (by
       simpa only [seqAtomChart] using
-        (num_ne_of_cut_ne (num_ne_of_raw_ne hweightK))))
+        (CenterOfMass.Average.Weights.num_ne_of_cut_ne (CenterOfMass.Average.Weights.num_ne_of_raw_ne hweightK))))
 
 theorem exists_atom_lim
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (metricInput : NormalCoordMetricBounds (I := I) X)
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (metricInput : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance)
     (pb : hd.PackingBound D) (r : Real) (hr : 0 ≤ r)
-    (hgp : ExponentialRadiusScaleTail (I := I) hd D P L pb r)
+    (hgp : Covering.ExponentialRadiusScaleTail (I := I) hd D P L pb r)
     (rho : Real) (beta : ∀ k : Nat, (X.obj (L.φ k)).M)
     (U : Set E) (hU : IsOpen U)
-    (hovlJ : ∀ gamma : LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
-      NormalOverlapOn (I := I) (X.obj (L.φ k)) (beta k)
-        (seqCenterD hd P L k (gamma.1 : Nat)) U)
+    (hovlJ : ∀ gamma : CenterMap.LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
+      NormalCoordinates.Transition.NormalOverlapOn (I := I) (X.obj (L.φ k)) (beta k)
+        (CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) U)
     (hUmetric : ∀ᶠ k in Filter.atTop,
       U ⊆ Metric.ball (0 : E) (metricInput.radius (L.φ k) (beta k)))
     (hUexp : ∀ᶠ k in Filter.atTop,
@@ -365,7 +366,7 @@ theorem exists_atom_lim
         (X.obj (L.φ k)).t2TangentBundle
       U ⊆ Metric.ball (0 : E)
         (expMapC2Radius (I := I) (X.obj (L.φ k)).metric (beta k)))
-    (hmapsJ : ∀ gamma : LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
+    (hmapsJ : ∀ gamma : CenterMap.LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
       letI : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
@@ -375,14 +376,14 @@ theorem exists_atom_lim
         (fun z => expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta k) z)
         U
         ((fun v : E => (expMap (I := I) (X.obj (L.φ k)).metric
-            (seqCenterD hd P L k (gamma.1 : Nat))
-            (show TangentSpace I (seqCenterD hd P L k (gamma.1 : Nat)) from v) :
+            (CenterMap.seqCenterD hd P L k (gamma.1 : Nat))
+            (show TangentSpace I (CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) from v) :
               (X.obj (L.φ k)).M)) ''
           Metric.ball (0 : E) rho))
-    (hVmetric : ∀ gamma : LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
+    (hVmetric : ∀ gamma : CenterMap.LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
       Metric.ball (0 : E) rho ⊆ Metric.ball (0 : E)
-        (metricInput.radius (L.φ k) (seqCenterD hd P L k (gamma.1 : Nat))))
-    (hVexp : ∀ gamma : LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
+        (metricInput.radius (L.φ k) (CenterMap.seqCenterD hd P L k (gamma.1 : Nat))))
+    (hVexp : ∀ gamma : CenterMap.LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
       letI : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
@@ -390,7 +391,7 @@ theorem exists_atom_lim
         (X.obj (L.φ k)).t2TangentBundle
       Metric.ball (0 : E) rho ⊆ Metric.ball (0 : E)
         (expMapC2Radius (I := I) (X.obj (L.φ k)).metric
-          (seqCenterD hd P L k (gamma.1 : Nat))))
+          (CenterMap.seqCenterD hd P L k (gamma.1 : Nat))))
     (hbetaU : ∀ᶠ k in Filter.atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -410,19 +411,19 @@ theorem exists_atom_lim
 
 theorem exists_atom_fin
     {ι : Type uι} (s : Finset ι)
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (metricInput : NormalCoordMetricBounds (I := I) X)
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (metricInput : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance)
     (pb : hd.PackingBound D) (r : Real) (hr : 0 ≤ r)
-    (hgp : ExponentialRadiusScaleTail (I := I) hd D P L pb r)
+    (hgp : Covering.ExponentialRadiusScaleTail (I := I) hd D P L pb r)
     (rho : Real) (beta : ι → ∀ k : Nat, (X.obj (L.φ k)).M)
     (U : ι → Set E)
     (hU : ∀ i, i ∈ s → IsOpen (U i))
-    (hovlJ : ∀ i, i ∈ s → ∀ gamma : LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
-      NormalOverlapOn (I := I) (X.obj (L.φ k)) (beta i k)
-        (seqCenterD hd P L k (gamma.1 : Nat)) (U i))
+    (hovlJ : ∀ i, i ∈ s → ∀ gamma : CenterMap.LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
+      NormalCoordinates.Transition.NormalOverlapOn (I := I) (X.obj (L.φ k)) (beta i k)
+        (CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) (U i))
     (hUmetric : ∀ i, i ∈ s → ∀ᶠ k in Filter.atTop,
       U i ⊆ Metric.ball (0 : E) (metricInput.radius (L.φ k) (beta i k)))
     (hUexp : ∀ i, i ∈ s → ∀ᶠ k in Filter.atTop,
@@ -433,7 +434,7 @@ theorem exists_atom_fin
         (X.obj (L.φ k)).t2TangentBundle
       U i ⊆ Metric.ball (0 : E)
         (expMapC2Radius (I := I) (X.obj (L.φ k)).metric (beta i k)))
-    (hmapsJ : ∀ i, i ∈ s → ∀ gamma : LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
+    (hmapsJ : ∀ i, i ∈ s → ∀ gamma : CenterMap.LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
       letI : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
@@ -443,14 +444,14 @@ theorem exists_atom_fin
         (fun z => expMapDiffeo (I := I) (X.obj (L.φ k)).metric (beta i k) z)
         (U i)
         ((fun v : E => (expMap (I := I) (X.obj (L.φ k)).metric
-            (seqCenterD hd P L k (gamma.1 : Nat))
-            (show TangentSpace I (seqCenterD hd P L k (gamma.1 : Nat)) from v) :
+            (CenterMap.seqCenterD hd P L k (gamma.1 : Nat))
+            (show TangentSpace I (CenterMap.seqCenterD hd P L k (gamma.1 : Nat)) from v) :
               (X.obj (L.φ k)).M)) ''
           Metric.ball (0 : E) rho))
-    (hVmetric : ∀ gamma : LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
+    (hVmetric : ∀ gamma : CenterMap.LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
       Metric.ball (0 : E) rho ⊆ Metric.ball (0 : E)
-        (metricInput.radius (L.φ k) (seqCenterD hd P L k (gamma.1 : Nat))))
-    (hVexp : ∀ gamma : LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
+        (metricInput.radius (L.φ k) (CenterMap.seqCenterD hd P L k (gamma.1 : Nat))))
+    (hVexp : ∀ gamma : CenterMap.LiveSlot L pb r, ∀ᶠ k in Filter.atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
       letI : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
@@ -458,7 +459,7 @@ theorem exists_atom_fin
         (X.obj (L.φ k)).t2TangentBundle
       Metric.ball (0 : E) rho ⊆ Metric.ball (0 : E)
         (expMapC2Radius (I := I) (X.obj (L.φ k)).metric
-          (seqCenterD hd P L k (gamma.1 : Nat))))
+          (CenterMap.seqCenterD hd P L k (gamma.1 : Nat))))
     (hbetaU : ∀ i, i ∈ s → ∀ᶠ k in Filter.atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -488,18 +489,18 @@ theorem exists_atom_fin
         (fun i hi => hmapsJ i (Finset.mem_insert_of_mem hi))
         (fun i hi => hbetaU i (Finset.mem_insert_of_mem hi))
       let L₀ := L.subseq hψ₀
-      have hgp₀ : ExponentialRadiusScaleTail (I := I) hd D P L₀ pb r :=
+      have hgp₀ : Covering.ExponentialRadiusScaleTail (I := I) hd D P L₀ pb r :=
         hgp.subseq hd D P L pb r hψ₀
-      have hovl₀ (gamma : LiveSlot L₀ pb r) : ∀ᶠ k in Filter.atTop,
-          NormalOverlapOn (I := I) (X.obj (L₀.φ k)) (beta a (ψ₀ k))
-            (seqCenterD hd P L₀ k (gamma.1 : Nat)) (U a) := by
-        simpa only [L₀, NetLimitData.subseq_phi, Function.comp_apply, seqCenterD_subseq] using
+      have hovl₀ (gamma : CenterMap.LiveSlot L₀ pb r) : ∀ᶠ k in Filter.atTop,
+          NormalCoordinates.Transition.NormalOverlapOn (I := I) (X.obj (L₀.φ k)) (beta a (ψ₀ k))
+            (CenterMap.seqCenterD hd P L₀ k (gamma.1 : Nat)) (U a) := by
+        simpa only [L₀, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply, CenterMap.seqCenterD_subseq] using
           hψ₀.tendsto_atTop.eventually
             (hovlJ a (Finset.mem_insert_self a s) gamma)
       have hUmetric₀ : ∀ᶠ k in Filter.atTop,
           U a ⊆ Metric.ball (0 : E)
             (metricInput.radius (L₀.φ k) (beta a (ψ₀ k))) := by
-        simpa only [L₀, NetLimitData.subseq_phi, Function.comp_apply] using
+        simpa only [L₀, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply] using
           hψ₀.tendsto_atTop.eventually
             (hUmetric a (Finset.mem_insert_self a s))
       have hUexp₀ : ∀ᶠ k in Filter.atTop,
@@ -511,9 +512,9 @@ theorem exists_atom_fin
           U a ⊆ Metric.ball (0 : E)
             (expMapC2Radius (I := I) (X.obj (L₀.φ k)).metric
               (beta a (ψ₀ k))) := by
-        simpa only [L₀, NetLimitData.subseq_phi, Function.comp_apply] using
+        simpa only [L₀, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply] using
           hψ₀.tendsto_atTop.eventually (hUexp a (Finset.mem_insert_self a s))
-      have hmaps₀ (gamma : LiveSlot L₀ pb r) : ∀ᶠ k in Filter.atTop,
+      have hmaps₀ (gamma : CenterMap.LiveSlot L₀ pb r) : ∀ᶠ k in Filter.atTop,
           letI : TopologicalSpace (X.obj (L₀.φ k)).M := (X.obj (L₀.φ k)).topology
           letI : ChartedSpace H (X.obj (L₀.φ k)).M := (X.obj (L₀.φ k)).charted
           letI : IsManifold I ∞ (X.obj (L₀.φ k)).M := (X.obj (L₀.φ k)).smooth
@@ -524,20 +525,20 @@ theorem exists_atom_fin
               (beta a (ψ₀ k)) z)
             (U a)
             ((fun v : E => (expMap (I := I) (X.obj (L₀.φ k)).metric
-                (seqCenterD hd P L₀ k (gamma.1 : Nat))
-                (show TangentSpace I (seqCenterD hd P L₀ k (gamma.1 : Nat)) from v) :
+                (CenterMap.seqCenterD hd P L₀ k (gamma.1 : Nat))
+                (show TangentSpace I (CenterMap.seqCenterD hd P L₀ k (gamma.1 : Nat)) from v) :
                   (X.obj (L₀.φ k)).M)) ''
               Metric.ball (0 : E) rho) := by
-        simpa only [L₀, NetLimitData.subseq_phi, Function.comp_apply, seqCenterD_subseq] using
+        simpa only [L₀, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply, CenterMap.seqCenterD_subseq] using
           hψ₀.tendsto_atTop.eventually
             (hmapsJ a (Finset.mem_insert_self a s) gamma)
-      have hVmetric₀ (gamma : LiveSlot L₀ pb r) : ∀ᶠ k in Filter.atTop,
+      have hVmetric₀ (gamma : CenterMap.LiveSlot L₀ pb r) : ∀ᶠ k in Filter.atTop,
           Metric.ball (0 : E) rho ⊆ Metric.ball (0 : E)
             (metricInput.radius (L₀.φ k)
-              (seqCenterD hd P L₀ k (gamma.1 : Nat))) := by
-        simpa only [L₀, NetLimitData.subseq_phi, Function.comp_apply, seqCenterD_subseq] using
+              (CenterMap.seqCenterD hd P L₀ k (gamma.1 : Nat))) := by
+        simpa only [L₀, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply, CenterMap.seqCenterD_subseq] using
           hψ₀.tendsto_atTop.eventually (hVmetric gamma)
-      have hVexp₀ (gamma : LiveSlot L₀ pb r) : ∀ᶠ k in Filter.atTop,
+      have hVexp₀ (gamma : CenterMap.LiveSlot L₀ pb r) : ∀ᶠ k in Filter.atTop,
           letI : TopologicalSpace (X.obj (L₀.φ k)).M := (X.obj (L₀.φ k)).topology
           letI : ChartedSpace H (X.obj (L₀.φ k)).M := (X.obj (L₀.φ k)).charted
           letI : IsManifold I ∞ (X.obj (L₀.φ k)).M := (X.obj (L₀.φ k)).smooth
@@ -545,8 +546,8 @@ theorem exists_atom_fin
             (X.obj (L₀.φ k)).t2TangentBundle
           Metric.ball (0 : E) rho ⊆ Metric.ball (0 : E)
             (expMapC2Radius (I := I) (X.obj (L₀.φ k)).metric
-              (seqCenterD hd P L₀ k (gamma.1 : Nat))) := by
-        simpa only [L₀, NetLimitData.subseq_phi, Function.comp_apply, seqCenterD_subseq] using
+              (CenterMap.seqCenterD hd P L₀ k (gamma.1 : Nat))) := by
+        simpa only [L₀, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply, CenterMap.seqCenterD_subseq] using
           hψ₀.tendsto_atTop.eventually (hVexp gamma)
       have hbeta₀ : ∀ᶠ k in Filter.atTop,
           letI : TopologicalSpace (X.obj (L₀.φ k)).M := (X.obj (L₀.φ k)).topology
@@ -558,8 +559,8 @@ theorem exists_atom_fin
             (fun z => expMapDiffeo (I := I) (X.obj (L₀.φ k)).metric
               (beta a (ψ₀ k)) z)
             (U a) (L₀.hatSourceBall hd P r k) := by
-        simpa only [L₀, NetLimitData.subseq_phi, Function.comp_apply,
-          NetLimitData.hatSourceBall_subseq] using
+        simpa only [L₀, Covering.GoodCovering.Sequence.NetLimitData.subseq_phi, Function.comp_apply,
+          Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall_subseq] using
           hψ₀.tendsto_atTop.eventually (hbetaU a (Finset.mem_insert_self a s))
       obtain ⟨ψ₁, hψ₁, aInf, haInf⟩ :=
         exists_atom_lim (I := I) metricInput hD P L₀ hre pb r hr hgp₀ rho
@@ -581,11 +582,11 @@ theorem exists_atom_fin
         exact hsub
 
 def HasAtomWeightLimOn
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (chart : NormalChartFamily (I := I) X)
-    (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
+    (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance)
     (pb : hd.PackingBound D) (r : Real) (hr : 0 ≤ r)
     (beta : ∀ k : Nat, (X.obj (L.φ k)).M) (U : Set E)
     (aInf : Fin (pb.A r) → E → Real) : Prop :=
@@ -595,23 +596,23 @@ def HasAtomWeightLimOn
   let atomInf : E → (Fin (pb.A r) → Real) := fun z gamma => aInf gamma z
   let i0 := baseIndex hd hre pb hr
   let weight : Nat → E → (Fin (pb.A r) → Real) := fun k z gamma =>
-    rawWeights (cutRaw (atom k i0) (atom k) i0) z gamma
+    CenterOfMass.Average.Weights.rawWeights (CenterOfMass.Average.Weights.cutRaw (atom k i0) (atom k) i0) z gamma
   let weightInf : E → (Fin (pb.A r) → Real) := fun z gamma =>
-    rawWeights (cutRaw (aInf i0) aInf i0) z gamma
+    CenterOfMass.Average.Weights.rawWeights (CenterOfMass.Average.Weights.cutRaw (aInf i0) aInf i0) z gamma
   (∀ gamma : Fin (pb.A r), L.alive (gamma : Nat) = false → aInf gamma = 0) ∧
     (∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (atomPi k) U) ∧
     ContDiffOn Real (∞ : WithTop ℕ∞) atomInf U ∧
-    MapCInfConvergenceOnCompacts U atomPi atomInf ∧
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U atomPi atomInf ∧
     (∀ k, ContDiffOn Real (∞ : WithTop ℕ∞) (weight k) U) ∧
     ContDiffOn Real (∞ : WithTop ℕ∞) weightInf U ∧
-    MapCInfConvergenceOnCompacts U weight weightInf
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U weight weightInf
 
 theorem HasAtomWeightLimOn.of_atoms
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (chart : NormalChartFamily (I := I) X)
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} (hD : 0 < D)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData hd D P) (hre : hd.RealizesDistance)
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} (hD : 0 < D)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData hd D P) (hre : hd.RealizesDistance)
     (pb : hd.PackingBound D) (r : Real) (hr : 0 ≤ r)
     (beta : ∀ k : Nat, (X.obj (L.φ k)).M)
     (U : Set E) (hU : IsOpen U)
@@ -628,7 +629,7 @@ theorem HasAtomWeightLimOn.of_atoms
     (hdead : ∀ gamma : Fin (pb.A r),
       L.alive (gamma : Nat) = false → aInf gamma = 0)
     (hatom : ∀ gamma : Fin (pb.A r),
-      MapCInfConvergenceOnCompacts U
+      Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
         (fun k => seqAtomOn (I := I) chart hd hD P L pb r beta gamma k)
         (aInf gamma))
     (hatomSmooth : ∀ k (gamma : Fin (pb.A r)),
@@ -641,11 +642,11 @@ theorem HasAtomWeightLimOn.of_atoms
     hcoverU aInf hdead hatom hatomSmooth hatomInfSmooth
 
 theorem HasAtomWeightLimOn.subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {chart : NormalChartFamily (I := I) X}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {chart : NormalCoordinates.NormalChartFamily (I := I) X}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
@@ -666,24 +667,23 @@ theorem HasAtomWeightLimOn.subseq
     simpa only [seqAtomOn_subseq] using hweightSmooth (ψ k)
   · simpa only [seqAtomOn_subseq] using hweightConvergence.comp_subseq hψ
 
-
 theorem HasAtomWeightLimOn.weight_ne_tail
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {chart : NormalChartFamily (I := I) X}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {chart : NormalCoordinates.NormalChartFamily (I := I) X}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
     (hlim : HasAtomWeightLimOn (I := I) chart hd hD P L hre pb r hr beta U aInf)
     {z : E} (hz : z ∈ U) {gamma : Fin (pb.A r)}
-    (hweight : rawWeights
-      (cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
+    (hweight : CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
       z gamma ≠ 0) :
     ∀ᶠ k in Filter.atTop,
-      rawWeights
-        (cutRaw
+      CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
           (seqAtomOn (I := I) chart hd hD P L pb r beta
             (baseIndex hd hre pb hr) k)
           (fun target => seqAtomOn (I := I) chart
@@ -694,15 +694,15 @@ theorem HasAtomWeightLimOn.weight_ne_tail
     ⟨_hdead, _hatomSmooth, _hatomInfSmooth, _hatomConvergence,
       _hweightSmooth, _hweightInfSmooth, hweightConvergence⟩
   exact
-    ((tendsto_pi_nhds.mp (tendsto_of_cInf hweightConvergence hz)) gamma).eventually_ne
+    ((tendsto_pi_nhds.mp (Analysis.Calculus.MapConvergence.tendsto_of_cInf hweightConvergence hz)) gamma).eventually_ne
       hweight
 
 theorem HasAtomWeightLimOn.raw_weightDataOn
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {chart : NormalChartFamily (I := I) X}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {chart : NormalCoordinates.NormalChartFamily (I := I) X}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
@@ -717,27 +717,27 @@ theorem HasAtomWeightLimOn.raw_weightDataOn
       Set.MapsTo
         (fun z => (chart (L.φ k) (beta k)).hom z)
         U (⋃ gamma : Fin (pb.A r), L.innerBall hd D P pb r k gamma)) :
-    centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
-      (fun z gamma => rawWeights
-        (cutRaw (aInf (baseIndex hd hre pb hr)) aInf
+    CenterOfMass.Average.centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
+      (fun z gamma => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf
           (baseIndex hd hre pb hr)) z gamma) := by
   classical
   let i0 := baseIndex hd hre pb hr
   let weight : Nat → E → (Fin (pb.A r) → Real) := fun k z gamma =>
-    rawWeights
-      (cutRaw
+    CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw
         (seqAtomOn (I := I) chart hd hD P L pb r beta i0 k)
         (fun target => seqAtomOn (I := I) chart
           hd hD P L pb r beta target k)
         i0) z gamma
   let weightInf : E → (Fin (pb.A r) → Real) := fun z gamma =>
-    rawWeights (cutRaw (aInf i0) aInf i0) z gamma
+    CenterOfMass.Average.Weights.rawWeights (CenterOfMass.Average.Weights.cutRaw (aInf i0) aInf i0) z gamma
   have hstage : ∀ᶠ k in Filter.atTop,
-      centerAverage.WeightDataOn
+      CenterOfMass.Average.centerAverage.WeightDataOn
         (⋃ gamma : Fin (pb.A r), L.innerBall hd D P pb r k gamma)
         (fun gamma : Fin (pb.A r) => L.hatBall hd D P pb r k gamma)
-        (rawWeights
-          (cutRaw (seqAtom hd hD P L pb r k i0)
+        (CenterOfMass.Average.Weights.rawWeights
+          (CenterOfMass.Average.Weights.cutRaw (seqAtom hd hD P L pb r k i0)
             (seqAtom hd hD P L pb r k) i0)) := by
     exact Filter.Eventually.of_forall fun k =>
       seqWeights_weightDataOn hd hD P L pb r k i0 Set.Subset.rfl
@@ -749,7 +749,7 @@ theorem HasAtomWeightLimOn.raw_weightDataOn
       Filter.Tendsto (fun k => weight k z gamma) Filter.atTop
         (nhds (weightInf z gamma)) := by
     simpa only [weight, weightInf] using
-      (tendsto_pi_nhds.mp (tendsto_of_cInf hweightConvergence hz)) gamma
+      (tendsto_pi_nhds.mp (Analysis.Calculus.MapConvergence.tendsto_of_cInf hweightConvergence hz)) gamma
   have hnonneg (z : E) (hz : z ∈ U) (gamma : Fin (pb.A r)) :
       0 ≤ weightInf z gamma := by
     apply ge_of_tendsto (hconv z hz gamma)
@@ -760,8 +760,8 @@ theorem HasAtomWeightLimOn.raw_weightDataOn
     let : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
     let : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
       (X.obj (L.φ k)).t2TangentBundle
-    change 0 ≤ rawWeights
-      (cutRaw (seqAtom hd hD P L pb r k i0) (seqAtom hd hD P L pb r k) i0)
+    change 0 ≤ CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw (seqAtom hd hD P L pb r k i0) (seqAtom hd hD P L pb r k) i0)
         ((chart (L.φ k) (beta k)).hom z) gamma
     exact hdata.nonneg ((chart (L.φ k) (beta k)).hom z) (hmap hz) gamma
   have hsum (z : E) (hz : z ∈ U) : ∑ gamma, weightInf z gamma = 1 := by
@@ -776,15 +776,15 @@ theorem HasAtomWeightLimOn.raw_weightDataOn
       let : T2Space (X.obj (L.φ k)).M := (X.obj (L.φ k)).t2
       let : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
-      change (∑ gamma, rawWeights
-        (cutRaw (seqAtom hd hD P L pb r k i0) (seqAtom hd hD P L pb r k) i0)
+      change (∑ gamma, CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (seqAtom hd hD P L pb r k i0) (seqAtom hd hD P L pb r k) i0)
           ((chart (L.φ k) (beta k)).hom z) gamma) = 1
       exact hdata.sum_one ((chart (L.φ k) (beta k)).hom z) (hmap hz)
     have hsumOne : Filter.Tendsto (fun k => ∑ gamma, weight k z gamma)
         Filter.atTop (nhds (1 : Real)) :=
       tendsto_const_nhds.congr' (hsumStage.mono fun _ hk => hk.symm)
     exact tendsto_nhds_unique hsumConvergence hsumOne
-  change centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ) weightInf
+  change CenterOfMass.Average.centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ) weightInf
   refine
     { nonneg := hnonneg
       pos := ?_
@@ -802,38 +802,12 @@ theorem HasAtomWeightLimOn.raw_weightDataOn
   · intro _z _hz _gamma _hweight
     exact Set.mem_univ _
 
-theorem HasAtomWeightLimOn.weightDataOn_of_innerCover
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {chart : NormalChartFamily (I := I) X}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
-    {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
-    {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
-    {aInf : Fin (pb.A r) → E → Real}
-    (hlim : HasAtomWeightLimOn (I := I) chart
-      hd hD P L hre pb r hr beta U aInf)
-    (hcoverU : ∀ᶠ k in Filter.atTop,
-      letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
-      letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
-      letI : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
-      letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
-        (X.obj (L.φ k)).t2TangentBundle
-      Set.MapsTo
-        (fun z => (chart (L.φ k) (beta k)).hom z)
-        U (⋃ gamma : Fin (pb.A r), L.innerBall hd D P pb r k gamma)) :
-    centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
-      (fun z gamma => rawWeights
-        (cutRaw (aInf (baseIndex hd hre pb hr)) aInf
-          (baseIndex hd hre pb hr)) z gamma) := by
-  exact hlim.raw_weightDataOn hcoverU
-
 theorem HasAtomWeightLimOn.weightDataOn
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {chart : NormalChartFamily (I := I) X}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {chart : NormalCoordinates.NormalChartFamily (I := I) X}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
@@ -848,9 +822,9 @@ theorem HasAtomWeightLimOn.weightDataOn
       Set.MapsTo
         (fun z => (chart (L.φ k) (beta k)).hom z)
         U (L.hatSourceBall hd P r k)) :
-    centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
-      (fun z gamma => rawWeights
-        (cutRaw (aInf (baseIndex hd hre pb hr)) aInf
+    CenterOfMass.Average.centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
+      (fun z gamma => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf
           (baseIndex hd hre pb hr)) z gamma) := by
   have hinner := L.innerBall_cover hd hD P hre pb r
   have hcoverU : ∀ᶠ k in Filter.atTop,
@@ -872,15 +846,15 @@ theorem HasAtomWeightLimOn.weightDataOn
     let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
     intro z hz
     apply hcover
-    simpa only [NetLimitData.hatSourceBall] using hmap hz
-  exact hlim.weightDataOn_of_innerCover hcoverU
+    simpa only [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall] using hmap hz
+  exact hlim.raw_weightDataOn hcoverU
 
 theorem HasAtomWeightLimOn.binter_of_weight
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {chart : NormalChartFamily (I := I) X}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {chart : NormalCoordinates.NormalChartFamily (I := I) X}
+    {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
+    {P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k)}
+    {L : Covering.GoodCovering.Sequence.NetLimitData hd D P} {hre : hd.RealizesDistance}
     {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
     {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
     {aInf : Fin (pb.A r) → E → Real}
@@ -896,31 +870,31 @@ theorem HasAtomWeightLimOn.binter_of_weight
       Set.MapsTo
         (fun w => (chart (L.φ k) (beta k)).hom w)
         U (L.hatBall hd D P pb r k alpha))
-    (hweight : rawWeights
-      (cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
+    (hweight : CenterOfMass.Average.Weights.rawWeights
+      (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
       z gamma ≠ 0) :
     ∀ᶠ k in Filter.atTop,
-      BInter hd D P L.lamInf (alpha : Nat) (gamma : Nat) (L.φ k) := by
+      Covering.GoodCovering.Sequence.BInter hd D P L.lamInf (alpha : Nat) (gamma : Nat) (L.φ k) := by
   dsimp only [HasAtomWeightLimOn] at hlim
   rcases hlim with
     ⟨_hdead, _hatomSmooth, _hatomInfSmooth, _hatomConvergence,
       _hweightSmooth, _hweightInfSmooth, hweightConvergence⟩
   have hweightTendsto : Tendsto
-      (fun k => rawWeights
-        (cutRaw
+      (fun k => CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
           (seqAtomOn (I := I) chart hd hD P L pb r beta
             (baseIndex hd hre pb hr) k)
           (fun target => seqAtomOn (I := I) chart
             hd hD P L pb r beta target k)
           (baseIndex hd hre pb hr)) z gamma)
       Filter.atTop
-      (𝓝 (rawWeights
-        (cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
+      (𝓝 (CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw (aInf (baseIndex hd hre pb hr)) aInf (baseIndex hd hre pb hr))
         z gamma)) :=
-    (tendsto_pi_nhds.mp (tendsto_of_cInf hweightConvergence hz)) gamma
+    (tendsto_pi_nhds.mp (Analysis.Calculus.MapConvergence.tendsto_of_cInf hweightConvergence hz)) gamma
   have hweightEventually : ∀ᶠ k in Filter.atTop,
-      rawWeights
-        (cutRaw
+      CenterOfMass.Average.Weights.rawWeights
+        (CenterOfMass.Average.Weights.cutRaw
           (seqAtomOn (I := I) chart hd hD P L pb r beta
             (baseIndex hd hre pb hr) k)
           (fun target => seqAtomOn (I := I) chart
@@ -931,7 +905,7 @@ theorem HasAtomWeightLimOn.binter_of_weight
   exact L.binter_of_mem_hat hd hD P pb r k (hsourceK hz)
     (seqAtom_mem_hat hd hD P L pb r k gamma (by
       simpa only [seqAtomOn] using
-        (num_ne_of_cut_ne (num_ne_of_raw_ne hweightK))))
+        (CenterOfMass.Average.Weights.num_ne_of_cut_ne (CenterOfMass.Average.Weights.num_ne_of_raw_ne hweightK))))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights

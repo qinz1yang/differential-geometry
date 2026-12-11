@@ -1,10 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Bundle.Orientation.Classes
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Order.OrderIsoNat
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
+module
+
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Order.OrderIsoNat
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -47,9 +49,8 @@ theorem exists_subsequence_smoothOrientation_on_monotone_open_cover
   let f : ℕ → Orientation ℝ E (Fin (Module.finrank ℝ E)) :=
     fun i => (o i).val ⟨p, hp i⟩
   let : Finite (Orientation ℝ E (Fin (Module.finrank ℝ E))) :=
-    Finite.of_equiv Bool (VectorBundle.orientationEquivBool (Module.finBasis ℝ E)).symm
-  obtain ⟨a, ha⟩ := Finite.exists_infinite_fiber f
-  let _ := ha
+    Finite.of_equiv Bool (DifferentialGeometry.Topology.Orientation.VectorBundle.orientationEquivBool (Module.finBasis ℝ E)).symm
+  obtain ⟨a, _ha⟩ := Finite.exists_infinite_fiber f
   let φ : ℕ → ℕ := Nat.orderEmbeddingOfSet (f ⁻¹' {a})
   have hφ : StrictMono φ := (Nat.orderEmbeddingOfSet (f ⁻¹' {a})).strictMono
   have hf : ∀ i, f (φ i) = a := fun i => (Nat.Subtype.ofNat (f ⁻¹' {a}) i).2

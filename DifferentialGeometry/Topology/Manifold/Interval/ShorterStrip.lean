@@ -1,12 +1,15 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold TopologicalSpace
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Manifold.Interval
-
 
 def shorterStripDiffeomorph
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

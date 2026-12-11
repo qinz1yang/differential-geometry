@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.LinearDegreePath
-import DifferentialGeometry.Topology.LocalDegree.OrthogonalDegree
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.LinearDegreePath
+public import DifferentialGeometry.Topology.LocalDegree.OrthogonalDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric
@@ -8,7 +12,7 @@ namespace DifferentialGeometry.LocalDegree
 
 variable {n : ℕ}
 
-private theorem reduction_sphere_nonzero
+theorem reduction_sphere_nonzero
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n))
     (t : unitInterval) (v : sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :
     orthogonalReductionPath A t v ≠ 0 := by
@@ -37,7 +41,6 @@ def linearSphereOrthogonalHomotopy
   map_one_left v := by
     apply Subtype.ext
     simp [homeomorphUnitSphereProd_apply_fst_coe]
-
 
 theorem linearSphereOrthogonalHomotopy_apply
     (A : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n))

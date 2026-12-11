@@ -1,20 +1,23 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Manifold InnerProductSpace
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped ContDiff Manifold Topology ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-private def complexGradient (f : ℂ → ℝ) (z : ℂ) : ℂ :=
+def complexGradient (f : ℂ → ℝ) (z : ℂ) : ℂ :=
   ⟨fderiv ℝ f z 1 / 2, -fderiv ℝ f z Complex.I / 2⟩
 
 private theorem fderiv_complexGradient_apply {f : ℂ → ℝ} {z : ℂ}
@@ -108,21 +111,31 @@ private theorem symmetric_complex_sum {n : ℕ} (G : Fin n → Fin n → ℝ)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The complex derivative of the actual coordinate functions of a planar map,
-using the same chart basis as the metric's Christoffel coefficients. -/
 def chartComplexGradient (p : M) (U : ℂ → M)
     (k : Fin (Module.finrank ℝ E)) (z : ℂ) : ℂ :=
   complexGradient (fun q => chartCoordCLM E k (extChartAt 𝓘(ℝ, E) p (U q))) z
 
-/-- The canonical coefficient matrix in the first-order complex gradient equation. -/
+theorem contDiffOn_chartComplexGradient
+    {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
+    (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) {p : M}
+    (hchart : ∀ z ∈ s, U z ∈ (chartAt E p).source) :
+    ContDiffOn ℝ ∞ (fun z (i : Fin (Module.finrank ℝ E)) =>
+      chartComplexGradient p U i z) s := by
+  have hX : ContDiffOn ℝ ∞ (fun z => extChartAt 𝓘(ℝ, E) p (U z)) s := by
+    intro z hz
+    exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞)
+      (hchart z hz)).comp z (hU.contMDiffAt (hs.mem_nhds hz))).contDiffAt).contDiffWithinAt
+  exact contDiffOn_pi.mpr (fun i =>
+    contDiffOn_complexGradient hs ((chartCoordCLM E i).contDiff.comp_contDiffOn hX))
+
 def chartComplexGradientCoefficient (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (p : M) (U : ℂ → M) (k j : Fin (Module.finrank ℝ E)) (z : ℂ) : ℂ :=
-  -(∑ i, (chartChristoffel g p i j k (extChartAt 𝓘(ℝ, E) p (U z)) : ℂ) *
+  -(∑ i, (Connection.ChartBridge.Christoffel.chartChristoffel g p i j k (extChartAt 𝓘(ℝ, E) p (U z)) : ℂ) *
     conj (chartComplexGradient p U i z))
 
 private theorem chartCoordCLM_eq_coord (k : Fin (Module.finrank ℝ E)) (v : E) :
     chartCoordCLM E k v = chartCoord (E := E) k v := by
-  simp only [chartCoordCLM_apply, chartCoord, Module.Basis.equivFun_apply]
+  simp only [DifferentialGeometry.Geometry.Metric.Coordinates.chartCoordCLM_apply, chartCoord, Module.Basis.equivFun_apply]
 
 private theorem fderiv_chartCoord_comp {X : ℂ → E} {z : ℂ}
     (hX : DifferentiableAt ℝ X z) (k : Fin (Module.finrank ℝ E)) (v : ℂ) :
@@ -132,8 +145,6 @@ private theorem fderiv_chartCoord_comp {X : ℂ → E} {z : ℂ}
     ((chartCoordCLM E k).hasFDerivAt.comp z hX.hasFDerivAt).fderiv
   simpa only [Function.comp_def, ContinuousLinearMap.comp_apply] using hh
 
-/-- Harmonicity gives the actual complex first-order system even at a zero of the
-disk differential. No branch factorization, conformality or immersion is assumed. -/
 theorem chartComplexGradient_dbar_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {z : ℂ}
     (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 2 U z) {p : M}
@@ -160,13 +171,13 @@ theorem chartComplexGradient_dbar_eq
       (fderiv ℝ X z Complex.I) (X z)) at hcoord
   have hcontraction (v w : E) :
       chartCoordCLM E k (chartChristoffelContraction g p v w (X z)) =
-        ∑ i, ∑ j, chartChristoffel g p i j k (X z) *
+        ∑ i, ∑ j, Connection.ChartBridge.Christoffel.chartChristoffel g p i j k (X z) *
           chartCoord (E := E) i v * chartCoord (E := E) j w := by
-    rw [chartCoordCLM_eq_coord, Riemannian.AlongCurve.chartCoord_chartChristoffelContraction]
+    rw [chartCoordCLM_eq_coord, Connection.ParallelTransport.chartCoord_chartChristoffelContraction]
   rw [← hΔ, hcontraction, hcontraction] at hcoord
   let a (i : Fin (Module.finrank ℝ E)) := chartCoord (E := E) i (fderiv ℝ X z 1)
   let b (i : Fin (Module.finrank ℝ E)) := chartCoord (E := E) i (fderiv ℝ X z Complex.I)
-  let G (i j : Fin (Module.finrank ℝ E)) := chartChristoffel g p i j k (X z)
+  let G (i j : Fin (Module.finrank ℝ E)) := Connection.ChartBridge.Christoffel.chartChristoffel g p i j k (X z)
   have hgrad (i : Fin (Module.finrank ℝ E)) :
       chartComplexGradient p U i z = (⟨a i / 2, -b i / 2⟩ : ℂ) := by
     unfold chartComplexGradient complexGradient
@@ -180,7 +191,7 @@ theorem chartComplexGradient_dbar_eq
     change 0 = Laplacian.laplacian (fun q => chartCoordCLM E k (X q)) z +
       (∑ i, ∑ j, G i j * a i * a j) + (∑ i, ∑ j, G i j * b i * b j) at hcoord
     linarith
-  have hsum := symmetric_complex_sum G (fun i j => chartChristoffel_symm g p i j k (X z)) a b
+  have hsum := symmetric_complex_sum G (fun i j => Connection.ChartBridge.chartChristoffel_symm g p i j k (X z)) a b
   change (fderiv ℝ (complexGradient (fun q => chartCoordCLM E k (X q))) z 1 +
     Complex.I * fderiv ℝ (complexGradient (fun q => chartCoordCLM E k (X q))) z Complex.I) / 2 = _
   rw [complexGradient_dbar hk, hreal]
@@ -197,8 +208,6 @@ theorem chartComplexGradient_dbar_eq
   rw [hrhs, hsum]
   simp only [Complex.ofReal_neg, neg_div]
 
-/-- On an actual open chart neighborhood of a smooth map, the canonical matrix
-in its complex gradient equation is smooth on that same neighborhood. -/
 theorem contDiffOn_chartComplexGradientCoefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s) (p : M)
@@ -216,7 +225,7 @@ theorem contDiffOn_chartComplexGradientCoefficient
   apply ContDiffOn.neg
   apply ContDiffOn.sum
   intro i _
-  have hΓ : ContDiffOn ℝ ∞ (chartChristoffel g p i j k)
+  have hΓ : ContDiffOn ℝ ∞ (Connection.ChartBridge.Christoffel.chartChristoffel g p i j k)
       (extChartAt 𝓘(ℝ, E) p).target := by
     simpa only [(isOpen_extChartAt_target (I := 𝓘(ℝ, E)) p).interior_eq] using
       chartChristoffel_contDiffOn_interior g p i j k

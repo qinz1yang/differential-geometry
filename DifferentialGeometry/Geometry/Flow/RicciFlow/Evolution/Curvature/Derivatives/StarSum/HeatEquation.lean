@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
+
+public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -17,32 +22,32 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+variable {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
 
-open DifferentialGeometry.Dim3Reaction in
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra in
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
-theorem resStarBoundLF
+theorem residualStarSum_bound_of_localFrame
     [Module.Finite ℝ E]
-    (S : SolutionOn (I := I) (M := M) D)
-    (k : ℕ) (t : RealTimeInterval.RegularTime D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (k : ℕ) (t : Analysis.TimeInterval.RealTimeInterval.RegularTime D)
     {u : Set M}
     (frame : Fin 3 → (y : M) → TangentSpace I y)
     (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u)
     (hu : IsOpen u)
     (hdim : ∀ y : M, Module.finrank Real (TangentSpace I y) = 3)
     (horthU : ∀ y : M, y ∈ u → ∀ i j : Fin 3,
-      (S.base.metric (t : Real)).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
+      (S.metric (t : Real)).inner y (frame i y) (frame j y) = if i = j then (1 : Real) else 0)
     (hbase : ∀ (y : M) (bas : Module.Basis (Fin 3) Real (TangentSpace I y))
         (_horth : ∀ i j : Fin 3,
-          (S.base.metric (t : Real)).inner y (bas i) (bas j) = if i = j then (1 : Real) else 0)
+          (S.metric (t : Real)).inner y (bas i) (bas j) = if i = j then (1 : Real) else 0)
         (I0 : Fin 4 → Fin 3),
         HasDerivWithinAt
-          (fun r : Real => S.base.rm04 r y (fun p => bas (I0 p)))
+          (fun r : Real => S.rm04 r y (fun p => bas (I0 p)))
           (tensor0SComponent (I := I)
-              (metricTrace0S2TensorInBasis (I := I) bas (identityInvMetric (Idx := Fin 3))
-                (nablaKRm04Field (I := I) S (t : Real) 2 y)) (fun i => bas i) I0
+              (metricTrace0S2TensorInBasis (I := I) bas (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+                (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) 2 y)) (fun i => bas i) I0
             + (-2 * (Bt (fun i j => S.ricciAt (t : Real) y (vec2 (I := I) (bas i) (bas j)))
                       (I0 0) (I0 1) (I0 2) (I0 3)
                     - Bt (fun i j => S.ricciAt (t : Real) y (vec2 (I := I) (bas i) (bas j)))
@@ -80,18 +85,18 @@ theorem resStarBoundLF
             iteratedRmCompDt (I := I) frame (lfChr (I := I) S frame hframe) chrDt
               (lfBase (I := I) S frame) baseDt k' (t : Real) z m) y (frame d y))
         D.carrier (t : Real)) :
-    ∃ T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+    ∃ T : DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (4 + k),
-      StarSum2 (I := I) S (t : Real) k T ∧
+      StarSum2 (I := I) S D (t : Real) k T ∧
       ∃ C : Real, C = resStarCost k ∧ 0 ≤ C ∧
         (∀ (y : M) (hy : y ∈ u) (I0 : Fin (4 + k) → Fin 3),
           HasDerivWithinAt
             (fun r : Real =>
-              tensor0SComponent (I := I) (nablaKRm04Field (I := I) S r k y) (fun i => frame i y) I0)
+              tensor0SComponent (I := I) (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S r k y) (fun i => frame i y) I0)
             (tensor0SComponent (I := I)
               (metricTrace0S2TensorInBasis (I := I) (hframe.toBasisAt hy)
-                  (identityInvMetric (Idx := Fin 3))
-                  (nablaKRm04Field (I := I) S (t : Real) (k + 2) y) + T y)
+                  (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3))
+                  (DifferentialGeometry.Geometry.Metric.Family.nablaKRm04Field (I := I) S (t : Real) (k + 2) y) + T y)
               (fun i => frame i y) I0)
             D.carrier (t : Real)) ∧
         (∀ (y : M) (hy : y ∈ u) (m : Fin (4 + k) → Fin 3),
@@ -100,7 +105,7 @@ theorem resStarBoundLF
               Real.sqrt (stNormSq (I := I) S (t : Real) j y (hframe.toBasisAt hy)) *
                 Real.sqrt (stNormSq (I := I) S (t : Real) (k - j) y (hframe.toBasisAt hy))) := by
   obtain ⟨T, hTcost, hcomp⟩ :=
-    resStarLFU (I := I) S k t frame hframe hu hdim horthU hbase baseDt chrDt hrm hchr hchrId
+    exists_residualStarSum_with_cost_of_localFrame (I := I) S k t frame hframe hu hdim horthU hbase baseDt chrDt hrm hchr hchrId
       hswap
   have hT := hTcost.mem
   have hC0 := hTcost.nonneg
@@ -108,7 +113,7 @@ theorem resStarBoundLF
   refine ⟨T, hT, resStarCost k, rfl, hC0, hcomp, ?_⟩
   intro y hy m
   have horthFam : ∀ i j : Fin 3,
-      (S.family.metric (t : Real)).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
+      (S.metric (t : Real)).inner y ((hframe.toBasisAt hy) i) ((hframe.toBasisAt hy) j)
         = if i = j then (1 : Real) else 0 := by
     intro i j
     rw [hframe.toBasisAt_coe hy i, hframe.toBasisAt_coe hy j]
@@ -118,4 +123,4 @@ theorem resStarBoundLF
     funext p; exact hframe.toBasisAt_coe hy (m p)
   rwa [htuple] at hb
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

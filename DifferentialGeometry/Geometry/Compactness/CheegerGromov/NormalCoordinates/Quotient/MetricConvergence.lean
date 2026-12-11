@@ -1,19 +1,23 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Extraction
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.SourceMetricConvergence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.SourceMetricConvergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Extraction
+
+public section
 
 section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open scoped _root_.Manifold ContDiff _root_.Topology
-open Geometry.Riemannian Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe u uE uH
 
@@ -21,22 +25,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-  PointedRiemannianManifold.t2TangentBundle
+attribute [local instance] CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  CheegerGromov.Pointed.PointedRiemannianManifold.charted CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2 CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
+  CheegerGromov.Pointed.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
-    (hcomplete : SeqMetricComplete (I := I) X)
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hconn : ∀ k, ConnectedSpace (X.obj k).M)
     {R r η : ℝ} (hr : 0 ≤ r) (hrR : r < R) (hη : 0 < η)
     (hjets : ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ᶠ k in atTop, HasLocalCurvDerivBound (I := I)
+      ∀ᶠ k in atTop, NormalCoordinates.Metric.LocalJetBounds.HasLocalCurvDerivBound (I := I)
         (X.obj k) (X.obj k).basepoint R p C)
     (hinj : ∀ᶠ k in atTop, ∀ x : (X.obj k).M,
       riemannianEDistOf (I := I) (X.obj k).metric (X.obj k).basepoint x ≤
-        ENNReal.ofReal r → HasInjRadiusAt (I := I) (X.obj k) x η) :
+        ENNReal.ofReal r → CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x η) :
     ∃ phi : ℕ → ℕ, StrictMono phi ∧
       ∃ Q : Type uE, ∃ top : TopologicalSpace Q, letI := top
       ∃ C : ChartedSpace E Q, letI := C
@@ -52,7 +56,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
           (G k).inner x v w = (X.obj (phi k)).metric.inner (F k x)
             (mfderiv (modelWithCornersSelf ℝ E) I (F k) (x : Q) v)
             (mfderiv (modelWithCornersSelf ℝ E) I (F k) (x : Q) w)) ∧
-        MetricCInfConvergenceOnCompacts G (gQ.restrictOpen U) (gQ.restrictOpen U) ∧
+        DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G (gQ.restrictOpen U) (gQ.restrictOpen U) ∧
         ∀ᶠ k in atTop, ∃ Φ : PartialDiffeomorph (modelWithCornersSelf ℝ E) I Q (X.obj (phi k)).M ∞,
           closure (U : Set Q) ⊆ Φ.source ∧ EqOn Φ (F k) Φ.source ∧
           Φ q = (X.obj (phi k)).basepoint ∧
@@ -64,6 +68,11 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
             {y | riemannianEDistOf (I := I) (X.obj (phi k)).metric
               (X.obj (phi k)).basepoint y < ENNReal.ofReal R} := by
   classical
+  obtain ⟨ρ, hρ, hρR, N, phi, hphi, c, charts, B, near, hclass, J, hcont, hconv,
+    hbase, hc, hcover, hell, hmetric, htrans, C, hman, hchart, gQ, hgQ,
+    U, W, hU, hW, hKU, hUW, F, hFsmooth, hFbase, hFconv, hFtarget, hPhi⟩ :=
+      exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_injectivity
+        X hcomplete hconn hr hrR hη hjets hinj
   let : ∀ k, RiemannianBundle (fun x : (X.obj k).M => TangentSpace I x) :=
     fun k => (X.obj k).riemBundle (I := I)
   let : ∀ k, (x : (X.obj k).M) → InnerProductSpace ℝ (TangentSpace I x) :=
@@ -74,17 +83,12 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
   let : ∀ k, EMetricSpace (X.obj k).M := fun k => (X.obj k).emetricSpace (I := I)
   let : ∀ k, IsRiemannianManifold I (X.obj k).M := fun _ => ⟨fun _ _ => rfl⟩
   let : ∀ k, CompleteSpace (X.obj k).M :=
-    fun k => MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-  let hEnorm : ∀ k (x : (X.obj k).M) (v : TangentSpace I x),
+    fun k => CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
+  have hEnorm : ∀ k (x : (X.obj k).M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner x v v)) := by
     intro k x v
     with_unfolding_all
       exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (X.obj k).metric x v
-  obtain ⟨ρ, hρ, hρR, N, phi, hphi, c, charts, B, near, hclass, J, hcont, hconv,
-    hbase, hc, hcover, hell, hmetric, htrans, C, hman, hchart, gQ, hgQ,
-    U, W, hU, hW, hKU, hUW, F, hFsmooth, hFbase, hFconv, hFtarget, hPhi⟩ :=
-      exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_injectivity
-        X hcomplete hconn hr hrR hη hjets hinj
   let D := IntrinsicBallChart.bufferedTransitionGlueData
     (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k)) c hρ charts near hclass J hcont hconv
   let A : TopologicalSpace.Opens E := ⟨Metric.ball 0 (ρ / 8), Metric.isOpen_ball⟩
@@ -102,7 +106,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
       intro i
       change SecondCountableTopology (Metric.ball (0 : E) (ρ / 8))
       infer_instance
-    exact TopCat.GlueData.secondCountableTopology D
+    exact Topology.IsOpenQuotientMap.secondCountableTopology (TopCat.GlueData.isOpenQuotientMap_sigma_ι D)
   let : LocallyCompactSpace D.toGlueData.glued :=
     ChartedSpace.locallyCompactSpace E D.toGlueData.glued
   have hK := IntrinsicBallChart.isCompact_transitionGlueCompactCore
@@ -121,12 +125,13 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
   have hpartial : ∀ᶠ k in atTop, ∃ Φ : PartialDiffeomorph (modelWithCornersSelf ℝ E) I
       D.toGlueData.glued (X.obj (phi k)).M ∞,
       (U : Set D.toGlueData.glued) ⊆ Φ.source ∧ EqOn Φ (F k) Φ.source := by
-    filter_upwards [hPhi] with k hk
+    refine hPhi.mono ?_
+    intro k hk
     obtain ⟨Φ, hUΦ, _, hΦF, _⟩ := hk
     exact ⟨Φ, subset_closure.trans hUΦ, hΦF⟩
   obtain ⟨G, hG, hGconv⟩ := IntrinsicBallChart.exists_metricCInfConvergenceOnCompacts_of_chart_convergence
     (fun _ : ULift.{uE} (Fin (N + 1)) => A)
-    (fun _ => Metric.ball_subset_ball (by linarith : ρ / 8 ≤ ρ))
+    (fun _ => _root_.Metric.ball_subset_ball (div_le_self hρ.le (by norm_num) : ρ / 8 ≤ ρ))
     (fun i (z : A) => D.toGlueData.ι i z) hchart
     (fun i => (D.ι_isOpenEmbedding i).injective) U
     (fun x => D.ι_jointly_surjective (x : D.toGlueData.glued))
@@ -146,9 +151,10 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
     (fun i L hL hLV => hFtarget i L hL
       (hLV.trans (image_mono (preimage_mono hVsubsetW))))
   refine ⟨phi, hphi, D.toGlueData.glued, inferInstance, C, hman, ht2, hsecond, gQ, V, U,
-    D.toGlueData.ι (ULift.up 0) ⟨0, Metric.mem_ball_self (by positivity)⟩,
+    D.toGlueData.ι (ULift.up 0) ⟨0, Metric.mem_ball_self (div_pos hρ (by norm_num))⟩,
     F, G, hV, hVU, hKV hpK, hG.mono (fun _ hk => hk.2), hGconv, ?_⟩
-  filter_upwards [hPhi, hcapture] with k hk hcap
+  refine (hPhi.and hcapture).mono ?_
+  rintro k ⟨hk, hcap⟩
   obtain ⟨Φ, hUΦ, _, hΦF, hΦbase, _, hupper⟩ := hk
   have hVΦ : closure (V : Set D.toGlueData.glued) ⊆ Φ.source :=
     hVU.trans (subset_closure.trans hUΦ)
@@ -162,7 +168,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
     rw [edist_comm]
     exact hupper ((image_mono (hVU.trans subset_closure)) hy)
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient
 
 end
 

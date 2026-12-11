@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
-import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
+public import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric Filter Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X ι : Type*} [MetricSpace X] [Finite ι] {q : X} [HasAnglesAt q]
 
@@ -102,4 +106,4 @@ theorem exists_strut_neighborhood_of_separated_directions
   exact ⟨σ, s, θ, hs, hsS, hθ, happ, hsr, hrad, hcomp, fun cap hcap =>
     exists_ball_strut_margin hs hθ hcap (fun i => (σ i).path s) hrad hcomp⟩
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

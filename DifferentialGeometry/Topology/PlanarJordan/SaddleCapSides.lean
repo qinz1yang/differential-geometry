@@ -1,9 +1,11 @@
-import DifferentialGeometry.External.Schoenflies.Subarc
-import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+public import DifferentialGeometry.Topology.PlanarJordan.Regions
+public import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
+
+public section
 
 open Set Schoenflies
 open scoped ContDiff Manifold
@@ -25,7 +27,6 @@ private theorem mem_closure_outside_inter_of_continuous_chord
     · exact havoid t ⟨ht.1, ht1⟩
   have h := hγ.mem_closure_connectedComponentIn_inter zero_lt_one hsub hW
   rwa [hC.connectedComponentIn_eq_outside hend] at h
-
 
 private theorem mem_closure_outside_saddle_sublevel_of_vertical_chord
     {C : Set Schoenflies.Plane} (hC : Schoenflies.IsSeparating C)
@@ -71,7 +72,6 @@ private theorem mem_closure_outside_saddle_sublevel_of_vertical_chord
     rw [B.symm_apply_apply]
     exact hstrict t ht
 
-
 private theorem mem_closure_outside_saddle_sublevel_of_saddleBandLevelCurve
     {C : Set Schoenflies.Plane} (hC : Schoenflies.IsSeparating C)
     (B : (ℝ × ℝ) ≃ₜ Schoenflies.Plane) {s τ σ u c R : ℝ}
@@ -89,7 +89,6 @@ private theorem mem_closure_outside_saddle_sublevel_of_saddleBandLevelCurve
   · intro y hy
     exact hcurve y ⟨by linarith [hy.1], hy.2.trans hR⟩
   · simpa only [saddleBandLevelCurve, neg_mul] using hopp
-
 
 private theorem fderiv_comp_inverse_ne_zero
     (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane) (c s a : ℝ) {z : ℝ × ℝ}
@@ -129,7 +128,6 @@ private theorem eq_saddleBandLevelCurve_of_height
   · have hzneg : z.2 < 0 := by simpa only [neg_one_mul, neg_pos] using hzsign
     rw [abs_of_neg hzneg]
     ring
-
 
 private theorem exists_open_side_neighborhood_of_saddleBandLevelCurve_of_mem_closure
     {C : Set Plane} (hC : IsSeparating C) (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
@@ -209,8 +207,7 @@ private theorem exists_open_side_neighborhood_of_saddleBandLevelCurve_of_mem_clo
     obtain ⟨u, hu⟩ := mem_iUnion.mp hz
     simpa only [f, B.symm_apply_apply, sub_nonneg] using hNcl u (B z) hu
 
-
-private theorem exists_open_side_neighborhood_of_saddleBandLevelCurve_local
+theorem exists_open_side_neighborhood_of_saddleBandLevelCurve_local
     {C : Set Plane} (hC : IsSeparating C) (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
     {s τ σ c k R : ℝ} (hs : 0 ≤ s) (hτ : 0 < τ) (hσ : σ ^ 2 = 1) (hk : k < 1)
     (hR : ∀ u ∈ Ioo (-k) k, |(saddleBandLevelCurve s τ σ u).2| < R)
@@ -261,8 +258,8 @@ theorem mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
   let ρ := Real.sqrt (2 * (τ + s * u ^ 2) / (1 - u ^ 2))
   let γ₀ : ℝ → ℝ × ℝ := fun t => (u, σ * t)
   let γ : ℝ → Plane := B ∘ γ₀
-  have hu : u ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith [hz.1.1], hz.1.2.trans hk⟩
-  have hden : 0 < 1 - u ^ 2 := by nlinarith [hu.1, hu.2]
+  have hu : u ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith only [hz.1.1, hk], hz.1.2.trans hk⟩
+  have hden : 0 < 1 - u ^ 2 := by nlinarith only [hu.1, hu.2]
   have hρ : 0 < ρ := Real.sqrt_pos.mpr
     (div_pos (mul_pos (by norm_num)
       (add_pos_of_pos_of_nonneg hτ (mul_nonneg hs (sq_nonneg u)))) hden)
@@ -294,7 +291,11 @@ theorem mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
       have ht' := hcoord ht
       have hh := hlevel (u, σ * t) ⟨⟨hz.1.1.le, hz.1.2.le⟩, ht'.1.le, ht'.2.le⟩ htC
       simp only [hsquare] at hh
-      have hsq : t ^ 2 = ρ ^ 2 := by nlinarith [hden]
+      have hsq : t ^ 2 = ρ ^ 2 := by
+        have heq : (1 - u ^ 2) * (t ^ 2 + 2 * s) =
+            (1 - u ^ 2) * (ρ ^ 2 + 2 * s) := by linarith only [hh, hroot]
+        have heq' := mul_left_cancel₀ hden.ne' heq
+        linarith only [heq']
       rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with heq | heq
       · exact heq
       · exact False.elim (hγopp.1 (heq ▸ htC))
@@ -302,7 +303,8 @@ theorem mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
       exact hγroot
   have hlow : γ '' Ioo (-R) ρ ⊆ outside C := by
     have h := (isPreconnected_Ioo.image γ hγ.continuousOn).subset_connectedComponentIn
-      (mem_image_of_mem γ (show -ρ ∈ Ioo (-R) ρ from ⟨by linarith, by linarith⟩))
+      (mem_image_of_mem γ (show -ρ ∈ Ioo (-R) ρ from
+        ⟨by linarith only [hρR], by linarith only [hρ]⟩))
       (F := Cᶜ) ?_
     · rwa [hC.connectedComponentIn_eq_outside hγopp] at h
     · rintro _ ⟨t, ht, rfl⟩ hCmem
@@ -316,15 +318,15 @@ theorem mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
     refine ⟨t, ht, (hVin _ hwV).mpr ?_⟩
     change c + s + τ < c + (1 - u ^ 2) * ((σ * t) ^ 2 + 2 * s) / 2
     rw [hsquare]
-    have hsq : ρ ^ 2 < t ^ 2 := by nlinarith [ht.1]
-    nlinarith [mul_pos hden (sub_pos.mpr hsq)]
+    have hsq : ρ ^ 2 < t ^ 2 := by nlinarith only [hρ, ht.1]
+    nlinarith only [hroot, mul_pos hden (sub_pos.mpr hsq)]
   have hhigh : γ '' Ioo ρ R ⊆ inside C := by
     obtain ⟨t, ht, htC⟩ := hseed
     have h := (isPreconnected_Ioo.image γ hγ.continuousOn).subset_connectedComponentIn
       (mem_image_of_mem γ ht) (F := Cᶜ) ?_
     · rwa [hC.connectedComponentIn_eq_inside htC] at h
     · rintro _ ⟨w, hw, rfl⟩ hCmem
-      have hwR : w ∈ Ioo (-R) R := ⟨by linarith [hw.1], hw.2⟩
+      have hwR : w ∈ Ioo (-R) R := ⟨by linarith only [hRpos, hρ, hw.1], hw.2⟩
       exact hw.1.ne' ((hcross hwR).mp hCmem)
   let w := σ * z.2
   have hw : w ∈ Ioo (-R) R := hcoord hz.2
@@ -357,67 +359,33 @@ theorem mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
     dsimp [w]
     rw [hsquare]
     dsimp [u] at hroot ⊢
-    nlinarith [hroot]
+    nlinarith only [hroot]
   rw [hin, hclosed]
   constructor
   · constructor
     · intro h
-      have hsq : ρ ^ 2 < w ^ 2 := by nlinarith
-      exact ⟨by nlinarith [mul_pos hden (sub_pos.mpr hsq)], hρ.trans h⟩
+      have hsq : ρ ^ 2 < w ^ 2 := by nlinarith only [hρ, h]
+      exact ⟨by nlinarith only [hdiff, mul_pos hden (sub_pos.mpr hsq)], hρ.trans h⟩
     · rintro ⟨hheight, hsign⟩
       by_contra h
       have hsq : w ^ 2 ≤ ρ ^ 2 := by
         have hwρ : w ≤ ρ := le_of_not_gt h
         change 0 < w at hsign
-        nlinarith
-      nlinarith [mul_nonpos_of_nonneg_of_nonpos hden.le (sub_nonpos.mpr hsq)]
+        nlinarith only [hsign, hwρ]
+      nlinarith only [hdiff, hheight,
+        mul_nonpos_of_nonneg_of_nonpos hden.le (sub_nonpos.mpr hsq)]
   · constructor
     · intro h
-      have hsq : ρ ^ 2 ≤ w ^ 2 := by nlinarith
-      exact ⟨by nlinarith [mul_nonneg hden.le (sub_nonneg.mpr hsq)], hρ.trans_le h⟩
+      have hsq : ρ ^ 2 ≤ w ^ 2 := by nlinarith only [hρ, h]
+      exact ⟨by nlinarith only [hdiff, mul_nonneg hden.le (sub_nonneg.mpr hsq)],
+        hρ.trans_le h⟩
     · rintro ⟨hheight, hsign⟩
       by_contra h
       have hsq : w ^ 2 < ρ ^ 2 := by
         have hwρ : w < ρ := lt_of_not_ge h
         change 0 < w at hsign
-        nlinarith
-      nlinarith [mul_neg_of_pos_of_neg hden (sub_neg.mpr hsq)]
-
-theorem exists_open_side_neighborhood_of_saddleBandLevelCurve
-    {C : Set Plane} (hC : IsSeparating C) (B : (ℝ × ℝ) ≃ₘ[ℝ] Plane)
-    {s τ σ c k R : ℝ} (hs : 0 ≤ s) (hτ : 0 < τ) (hσ : σ ^ 2 = 1) (hk : k < 1)
-    (hR : ∀ u ∈ Ioo (-k) k, |(saddleBandLevelCurve s τ σ u).2| < R)
-    (hselected : ∀ u ∈ Ioo (-k) k, B (saddleBandLevelCurve s τ σ u) ∈ C)
-    (hopp : ∀ u ∈ Ioo (-k) k,
-      B (saddleBandLevelCurve s τ (-σ) u) ∉ closure (inside C))
-    (hlevel : ∀ z ∈ Icc (-k) k ×ˢ Icc (-R) R, B z ∈ C →
-      c + (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 = c + s + τ) :
-    ∃ V : Set (ℝ × ℝ), IsOpen V ∧
-      saddleBandLevelCurve s τ σ '' Ioo (-k) k ⊆ V ∧
-      V ⊆ Ioo (-k) k ×ˢ Ioo (-R) R ∧
-      (∀ z ∈ V, B z ∈ inside C ↔
-        c + s + τ < c + (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2) ∧
-      (∀ z ∈ V, B z ∈ closure (inside C) ↔
-        c + s + τ ≤ c + (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2) := by
-  let V := (Ioo (-k) k ×ˢ Ioo (-R) R) ∩ {z : ℝ × ℝ | 0 < σ * z.2}
-  refine ⟨V, (isOpen_Ioo.prod isOpen_Ioo).inter
-    (isOpen_lt continuous_const (continuous_const.mul continuous_snd)), ?_, inter_subset_left,
-    ?_, ?_⟩
-  · rintro z ⟨u, hu, rfl⟩
-    refine ⟨⟨hu, abs_lt.mp (hR u hu)⟩, ?_⟩
-    change 0 < σ * (σ * Real.sqrt (2 * (τ + s * u ^ 2) / (1 - u ^ 2)))
-    rw [← mul_assoc, ← pow_two, hσ, one_mul]
-    apply Real.sqrt_pos.mpr
-    have hu' : u ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith [hu.1], hu.2.trans hk⟩
-    exact div_pos (mul_pos (by norm_num)
-      (add_pos_of_pos_of_nonneg hτ (mul_nonneg hs (sq_nonneg u))))
-      (by nlinarith [hu'.1, hu'.2])
-  · intro z hz
-    exact (mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
-      hC B hs hτ hσ hk hR hselected hopp hlevel hz.1).1.trans (and_iff_left hz.2)
-  · intro z hz
-    exact (mem_inside_and_closure_inside_iff_of_saddleBandLevelCurve
-      hC B hs hτ hσ hk hR hselected hopp hlevel hz.1).2.trans (and_iff_left hz.2)
+        nlinarith only [hsign, hwρ]
+      nlinarith only [hdiff, hheight, mul_neg_of_pos_of_neg hden (sub_neg.mpr hsq)]
 
 open Metric in
 theorem eq_saddleBandLevelCurve_of_mem_image_sphere

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
-import DifferentialGeometry.Topology.Simplex.Sphere
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
+public import DifferentialGeometry.Topology.Simplex.Sphere
+
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -22,7 +26,7 @@ theorem integralSingularChainMap_simplexSphereMap_simplexBoundarySphereChain_of_
       ((Simplex.simplexSphereMap g x hg).comp ⟨ULift.down, continuous_uliftDown⟩)).f (n + 1)
       (simplexBoundarySphereChain.{u} n) = _ at h
   rw [h, Fin.sum_univ_succ]
-  simp only [Simplex.simplexSphereFaces_zero, Simplex.simplexSphereFaces_succ,
+  simp only [Simplex.simplexSphereFaces, Fin.cons_zero, Fin.cons_succ,
     Fin.val_zero, pow_zero, one_zsmul, Fin.val_succ, pow_succ, mul_neg_one,
     neg_zsmul, Finset.sum_neg_distrib, ContinuousMap.const_comp]
   have htail : (∑ i : Fin (n + 2), (-1 : ℤ) ^ i.val •

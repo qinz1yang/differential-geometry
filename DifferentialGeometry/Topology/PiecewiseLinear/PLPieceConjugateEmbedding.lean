@@ -3,10 +3,19 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
-import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
+
+public section
 
 open Set Topology
 

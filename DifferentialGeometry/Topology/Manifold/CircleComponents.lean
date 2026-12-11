@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Flow.Circle
-import DifferentialGeometry.Topology.VectorField.OpenRestriction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import Mathlib.Topology.Connected.LocallyConnected
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Flow.Circle
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.VectorField.OpenRestriction
+
+public section
 
 open Set Manifold
 open scoped ContDiff
@@ -21,13 +25,13 @@ theorem exists_circle_embedding_connectedComponent
     (hne : ∀ x, V x ≠ 0) (x : M) :
     ∃ γ : AddCircle (1 : ℝ) → M,
       IsSmoothEmbedding 𝓘(ℝ, ℝ) I ∞ γ ∧ range γ = connectedComponent x := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let : LocallyConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyConnectedSpace
   let : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace H M
   let U : TopologicalSpace.Opens M := ⟨connectedComponent x, isOpen_connectedComponent⟩
   let : CompactSpace U := isCompact_iff_compactSpace.mp isClosed_connectedComponent.isCompact
   let : ConnectedSpace U := isConnected_iff_connectedSpace.mp isConnected_connectedComponent
-  have hW := DifferentialGeometry.VectorField.contMDiff_tangentSection_restrict_opens
+  have hW := DifferentialGeometry.VectorField.contMDiff_restrict
     U hV.contMDiffOn
   obtain ⟨D⟩ := DifferentialGeometry.Topology.Flow.exists_addCircle_diffeomorph_of_nonvanishing_vectorField
     hdim (fun y : U => V y.val) hW (fun y => hne y.val)

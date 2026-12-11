@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.PartitionOfUnity.CompactSupport
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
 
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.PartitionOfUnity.CompactSupport
+
+public section
 
 open Set
 open scoped ContDiff Manifold Topology

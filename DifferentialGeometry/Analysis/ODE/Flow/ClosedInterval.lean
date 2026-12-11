@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
-import Mathlib.Topology.Order.ProjIcc
+module
 
-noncomputable section
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
+
+public section
+
+section
 
 open Set
 open scoped Topology NNReal ContDiff

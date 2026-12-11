@@ -1,26 +1,27 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentWkpNormBoundFromH1
-import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientLpNormPerIndex
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.L2
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentWkpNormBoundFromH1
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
+public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientLpNormPerIndex
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
-open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
 
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
@@ -39,33 +40,33 @@ private theorem component_eLpNorm_six
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
-        (Idx : MIdxC E r) (Jdx : MIdxC E s),
-        eLpNorm (tensorChartComponentScalar (I := I) (M := M)
+      ∀ (S : Variational.SmoothCcTensorH1 g r s)
+        (Idx : ComponentL2.MIdxC E r) (Jdx : ComponentL2.MIdxC E s),
+        eLpNorm (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
             g r s S.toCcTensor α Idx Jdx) 6
           (riemannianVolumeMeasure (I := I) (M := M) g) ≤
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
+    DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.tensorRSRiemannianBundle (I := I) (M := M) g r s
   obtain ⟨Cgrad, hCgrad, hgrad⟩ :=
-    exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_mul_h1Norm
+    NormEstimates.TensorComponent.exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_mul_h1Norm
       (I := I) (M := M) g r s α
   obtain ⟨Cw, hCw, hw⟩ :=
-    tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
+    ChartComponent.tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
       (I := I) (M := M) g r s α hCgrad hgrad
   obtain ⟨Cs, hCs, hs⟩ :=
-    sobolev_closed (I := I) (M := M) g
+    Sobolev.Manifold.Embedding.sobolev_closed (I := I) (M := M) g
       (p := (2 : ℝ)) (by norm_num) (by rw [hDim]; norm_num)
   refine ⟨Cs * Cw, mul_nonneg hCs hCw, ?_⟩
   intro S Idx Jdx
-  let u : M → ℝ := tensorChartComponentScalar (I := I) (M := M)
+  let u : M → ℝ := ChartComponent.tensorChartComponentScalar (I := I) (M := M)
     g r s S.toCcTensor α Idx Jdx
   have hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u :=
-    tensorChartComponentScalar_contMDiff (I := I) (M := M)
+    ChartComponent.tensorChartComponentScalar_contMDiff (I := I) (M := M)
       g r s S.toCcTensor α Idx Jdx
   have hu_mem : MemWkpChart (I := I) (M := M) 1 2 u :=
-    tensorChartComponent_memWkpChart_one_two
+    ChartComponent.tensorChartComponent_memWkpChart_one_two
       (I := I) (M := M) g r s S α Idx Jdx
   have hu_mem' : MemWkpChart (I := I) (M := M) 1
       (ENNReal.ofReal (2 : ℝ)) u := by
@@ -87,38 +88,21 @@ private theorem component_eLpNorm_six
     _ = ENNReal.ofReal (Cs * Cw) * (‖S‖₊ : ℝ≥0∞) := by
       rw [ENNReal.ofReal_mul hCs, mul_assoc]
 
-private theorem sqrt_sum_sq_le_sum_abs {ι : Type*}
-    (K : Finset ι) (f : ι → ℝ) :
-    Real.sqrt (∑ i ∈ K, (f i) ^ 2) ≤ ∑ i ∈ K, |f i| := by
-  classical
-  have hsquares : ∑ i ∈ K, (f i) ^ 2 = ∑ i ∈ K, |f i| ^ 2 := by
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    exact (sq_abs (f i)).symm
-  rw [hsquares]
-  have hsum_nn : 0 ≤ ∑ i ∈ K, |f i| :=
-    Finset.sum_nonneg (fun i _ => abs_nonneg (f i))
-  calc
-    Real.sqrt (∑ i ∈ K, |f i| ^ 2)
-        ≤ Real.sqrt ((∑ i ∈ K, |f i|) ^ 2) :=
-      Real.sqrt_le_sqrt
-        (Finset.sum_sq_le_sq_sum_of_nonneg
-          (fun i _ => abs_nonneg (f i)))
-    _ = ∑ i ∈ K, |f i| := Real.sqrt_sq hsum_nn
 
 theorem h1_lp6_fiber_rs
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensorH1 g r s,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : Variational.SmoothCcTensorH1 g r s,
       lpNorm (fun x => Real.sqrt
           (riemannianFiberNormSq (I := I) (M := M) g r s x
             (S.toCcTensor.toSection x))) 6
         (riemannianVolumeMeasure (I := I) (M := M) g) ≤ C * ‖S‖ := by
   classical
   let μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
-  let K : Finset ((M × MIdxC E r) × MIdxC E s) :=
-    ((chartAtlasPOUFinset (I := I) (M := M)).product Finset.univ).product
+  let K : Finset ((M × ComponentL2.MIdxC E r) × ComponentL2.MIdxC E s) :=
+    ((Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M)).product Finset.univ).product
       Finset.univ
-  obtain ⟨Cr, hCr, hrec⟩ := fiber_sq_le_comps (E := E) (I := I) (M := M) g r s
+  obtain ⟨Cr, hCr, hrec⟩ := ComponentL2.fiber_sq_le_comps (E := E) (I := I) (M := M) g r s
   choose Ca hCa hcomp using fun α : M =>
     component_eLpNorm_six (E := E) (I := I) (M := M) hDim g r s α
   let Csum : ℝ := ∑ q ∈ K, Ca q.1.1
@@ -128,13 +112,13 @@ theorem h1_lp6_fiber_rs
   let fiber : M → ℝ := fun x => Real.sqrt
     (riemannianFiberNormSq (I := I) (M := M) g r s x
       (S.toCcTensor.toSection x))
-  let comp : ((M × MIdxC E r) × MIdxC E s) → M → ℝ := fun q =>
-    tensorChartComponentScalar (I := I) (M := M)
+  let comp : ((M × ComponentL2.MIdxC E r) × ComponentL2.MIdxC E s) → M → ℝ := fun q =>
+    ChartComponent.tensorChartComponentScalar (I := I) (M := M)
       g r s S.toCcTensor q.1.1 q.1.2 q.2
   have hsum_sq (x : M) :
-      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ∑ Idx : MIdxC E r, ∑ Jdx : MIdxC E s,
-            (tensorChartComponentScalar (I := I) (M := M)
+      ∑ α ∈ Integration.Measure.Family.chartAtlasPOUFinset (I := I) (M := M),
+          ∑ Idx : ComponentL2.MIdxC E r, ∑ Jdx : ComponentL2.MIdxC E s,
+            (ChartComponent.tensorChartComponentScalar (I := I) (M := M)
               g r s S.toCcTensor α Idx Jdx x) ^ 2 =
         ∑ q ∈ K, (comp q x) ^ 2 := by
     simp [K, comp, Finset.sum_product]
@@ -149,6 +133,21 @@ theorem h1_lp6_fiber_rs
         (I := I) (M := M) g r s x (S.toCcTensor.toSection x),
         ← SmoothCcTensor.toFun_apply (I := I) (M := M) S.toCcTensor x]
       exact hrec S.toCcTensor x
+    have hsqrt :
+        Real.sqrt (∑ q ∈ K, (comp q x) ^ 2) ≤ ∑ q ∈ K, |comp q x| := by
+      have hsquares : ∑ i ∈ K, (comp i x) ^ 2 = ∑ i ∈ K, |comp i x| ^ 2 := by
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        exact (sq_abs (comp i x)).symm
+      rw [hsquares]
+      have hsum_nn : 0 ≤ ∑ i ∈ K, |comp i x| :=
+        Finset.sum_nonneg (fun i _ => abs_nonneg (comp i x))
+      calc
+        Real.sqrt (∑ i ∈ K, |comp i x| ^ 2)
+            ≤ Real.sqrt ((∑ i ∈ K, |comp i x|) ^ 2) :=
+          Real.sqrt_le_sqrt
+            (Finset.sum_sq_le_sq_sum_of_nonneg
+              (fun i _ => abs_nonneg (comp i x)))
+        _ = ∑ i ∈ K, |comp i x| := Real.sqrt_sq hsum_nn
     calc
       fiber x ≤ Real.sqrt (Cr * ∑ q ∈ K, (comp q x) ^ 2) :=
         Real.sqrt_le_sqrt hsquare
@@ -156,7 +155,7 @@ theorem h1_lp6_fiber_rs
         Real.sqrt_mul hCr _
       _ ≤ Real.sqrt Cr * ∑ q ∈ K, |comp q x| :=
         mul_le_mul_of_nonneg_left
-          (sqrt_sum_sq_le_sum_abs K (fun q => comp q x)) (Real.sqrt_nonneg _)
+          hsqrt (Real.sqrt_nonneg _)
   have hfiber_meas : AEStronglyMeasurable fiber μ := by
     have hinner := SmoothCcTensor.continuous_inner_self
       (I := I) (M := M) S.toCcTensor
@@ -179,7 +178,7 @@ theorem h1_lp6_fiber_rs
         simpa only [Pi.smul_apply, smul_eq_mul] using hpoint x
       _ = ENNReal.ofReal (Real.sqrt Cr) *
           eLpNorm (fun x => ∑ q ∈ K, |comp q x|) 6 μ := by
-        rw [eLpNorm_const_smul, Real.enorm_eq_ofReal (Real.sqrt_nonneg _)]
+        rw [eLpNorm_const_smul, Real.eNorm_eq_ofReal (Real.sqrt_nonneg _)]
   have hsum_eLp :
       eLpNorm (fun x => ∑ q ∈ K, |comp q x|) 6 μ ≤
         ∑ q ∈ K, eLpNorm (fun x => |comp q x|) 6 μ := by
@@ -197,7 +196,7 @@ theorem h1_lp6_fiber_rs
           = ∑ q ∈ K, eLpNorm (comp q) 6 μ := by
         refine Finset.sum_congr rfl (fun q _ => ?_)
         have hraw : AEStronglyMeasurable (comp q) μ :=
-          (tensorChartComponentScalar_contMDiff (I := I) (M := M)
+          (ChartComponent.tensorChartComponentScalar_contMDiff (I := I) (M := M)
             g r s S.toCcTensor q.1.1 q.1.2 q.2).continuous.aestronglyMeasurable
         simpa only [Real.norm_eq_abs] using (eLpNorm_norm (comp q) hraw)
       _ ≤ ∑ q ∈ K, ENNReal.ofReal (Ca q.1.1) * (‖S‖₊ : ℝ≥0∞) := by
@@ -236,7 +235,7 @@ theorem h1_lp6_fiber_rs
     ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _)
       (Finset.sum_nonneg (fun q _ => hCa q.1.1))),
-    ENNReal.coe_toReal, coe_nnnorm] at hreal
+    ENNReal.coe_toReal, coe_nnNorm] at hreal
   simpa only [fiber, μ] using hreal
 
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding

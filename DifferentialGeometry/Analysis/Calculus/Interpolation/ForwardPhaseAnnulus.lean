@@ -1,15 +1,21 @@
-import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.MonotoneContinuity
-import Mathlib.Order.Hom.Set
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.MonotoneContinuity
+public import Mathlib.Order.Hom.Set
+public import DifferentialGeometry.Topology.LoopSpace.AffineLift
+public import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,9 +24,8 @@ open Set Function Filter Manifold
 open DifferentialGeometry.Topology
 open scoped Topology ContDiff NNReal
 
-namespace DifferentialGeometry.Analysis.ForwardPhaseAnnulus
+namespace DifferentialGeometry.Analysis.Calculus.Interpolation
 
-/-- The forward angular interpolation becomes the identity strictly before `b`. -/
 def cutoff (r b τ : ℝ) : ℝ :=
   1 - Real.smoothTransition ((τ - r) / ((r + b) / 2 - r))
 
@@ -29,8 +34,8 @@ theorem contDiff_cutoff (r b : ℝ) : ContDiff ℝ ∞ (cutoff r b) :=
     ((contDiff_id.sub contDiff_const).div_const _))
 
 theorem cutoff_mem_Icc (r b τ : ℝ) : cutoff r b τ ∈ Icc (0 : ℝ) 1 := by
-  have h0 := Real.smoothTransition.nonneg ((τ - r) / ((r + b) / 2 - r))
-  have h1 := Real.smoothTransition.le_one ((τ - r) / ((r + b) / 2 - r))
+  have := Real.smoothTransition.nonneg ((τ - r) / ((r + b) / 2 - r))
+  have := Real.smoothTransition.le_one ((τ - r) / ((r + b) / 2 - r))
   constructor <;> dsimp [cutoff] <;> linarith
 
 theorem cutoff_eq_one {r b τ : ℝ} (hrb : r < b) (hτ : τ ≤ r) :
@@ -42,7 +47,7 @@ theorem cutoff_eq_one {r b τ : ℝ} (hrb : r < b) (hτ : τ ≤ r) :
 theorem cutoff_lt_one {r b τ : ℝ} (hrb : r < b) (hτ : r < τ) :
     cutoff r b τ < 1 := by
   have hd : 0 < (r + b) / 2 - r := by linarith
-  have hp := Real.smoothTransition.pos_of_pos (div_pos (sub_pos.mpr hτ) hd)
+  have := Real.smoothTransition.pos_of_pos (div_pos (sub_pos.mpr hτ) hd)
   dsimp [cutoff]
   linarith
 
@@ -53,7 +58,6 @@ theorem cutoff_eq_zero {r b τ : ℝ} (hrb : r < b) (hτ : (r + b) / 2 ≤ τ) :
     ((le_div_iff₀ hd).mpr (by linarith))]
   ring
 
-/-- A real lift; no inverse phase and no positive derivative are built into it. -/
 def phaseLift (r b : ℝ) (φ : ℝ → ℝ) (τ t : ℝ) : ℝ :=
   (1 - cutoff r b τ) * t + cutoff r b τ * φ t
 
@@ -64,18 +68,9 @@ theorem phaseLift_add_one (r b : ℝ) {φ : ℝ → ℝ}
   rw [hp]
   ring
 
-private theorem displacement_periodic {φ : ℝ → ℝ}
-    (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) :
-    Periodic (fun t : ℝ => φ t - t) 1 := by
-  intro t
-  change φ (t + 1) - (t + 1) = φ t - t
-  rw [hp]
-  ring
-
-/-- The literal displacement of the supplied real lift, not a newly chosen lift. -/
 def displacement {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : C(loopCircle, ℝ) :=
-  periodicLoop (fun t : ℝ => φ t - t) (displacement_periodic hp)
+  periodicLoop (fun t : ℝ => φ t - t) (affinePeriodic_sub_id hp)
     (hφ.continuous.sub continuous_id)
 
 @[simp] theorem displacement_coe {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
@@ -112,17 +107,16 @@ private theorem radialLoopExtension_pos_smul (γ : C(loopCircle, ℝ))
       unfold radialLoopExtension₁
       rw [← smul_neg, Complex.real_smul, Complex.arg_real_mul (-z) hτ]
 
-/-- The actual planar map. Its angular displacement may be degenerate at `r`. -/
 def map (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) (z : ℂ) : ℂ :=
   z * Complex.exp (((2 * Real.pi * cutoff r b ‖z‖ *
     radialLoopExtension (displacement hφ hp) z : ℝ) : ℂ) * Complex.I)
 
-@[simp] theorem map_zero (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
+@[simp] protected theorem map_zero (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : map r b hφ hp 0 = 0 := by
   simp [map]
 
-@[simp] theorem norm_map (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
+@[simp] protected theorem norm_map (r b : ℝ) {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) (z : ℂ) :
     ‖map r b hφ hp z‖ = ‖z‖ := by
   simp [map, Complex.norm_exp, Complex.mul_re]
@@ -132,7 +126,6 @@ theorem map_eq_self {r b : ℝ} (hrb : r < b) {φ : ℝ → ℝ}
     {z : ℂ} (hz : (r + b) / 2 ≤ ‖z‖) : map r b hφ hp z = z := by
   simp [map, cutoff_eq_zero hrb hz]
 
-/-- The literal lift identity, with the originally supplied phase. -/
 theorem map_pos_smul_toCircle (r b : ℝ) {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1)
     {τ : ℝ} (hτ : 0 < τ) (t : ℝ) :
@@ -178,8 +171,6 @@ theorem contDiffOn_map (r b : ℝ) {φ : ℝ → ℝ}
     ContDiffOn ℝ ∞ (map r b hφ hp) {z : ℂ | z ≠ 0} :=
   fun _ hz => (contDiffAt_map r b hφ hp hz).contDiffWithinAt
 
-/-- A compact annulus receives a finite forward bound even if the inverse
-angular derivative is unbounded toward its inner boundary. -/
 theorem exists_lipschitzOnWith_map {r b : ℝ} (hr : 0 < r)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) :
@@ -210,8 +201,8 @@ private theorem phaseLift_strictMono (r b τ : ℝ) {φ : ℝ → ℝ}
   by_cases h1 : cutoff r b τ = 1
   · simpa [h1] using hp
   · have hlt : cutoff r b τ < 1 := lt_of_le_of_ne hα.2 h1
-    have hpos := mul_pos (sub_pos.mpr hlt) (sub_pos.mpr hxy)
-    have hnon := mul_nonneg hα.1 (sub_nonneg.mpr hp.le)
+    have := mul_pos (sub_pos.mpr hlt) (sub_pos.mpr hxy)
+    have := mul_nonneg hα.1 (sub_nonneg.mpr hp.le)
     nlinarith
 
 private theorem phaseLift_surjective (r b τ : ℝ) (φ : ℝ ≃ₜ ℝ)
@@ -233,8 +224,8 @@ private theorem phaseLift_surjective (r b τ : ℝ) (φ : ℝ ≃ₜ ℝ)
     have h1 := le_max_left y (φ.symm y)
     have h2 : y ≤ φ (max y (φ.symm y)) := by
       simpa only [φ.apply_symm_apply] using hm.monotone (le_max_right y (φ.symm y))
-    have ha := mul_nonneg (sub_nonneg.mpr hα.2) (sub_nonneg.mpr h1)
-    have hb := mul_nonneg hα.1 (sub_nonneg.mpr h2)
+    have := mul_nonneg (sub_nonneg.mpr hα.2) (sub_nonneg.mpr h1)
+    have := mul_nonneg hα.1 (sub_nonneg.mpr h2)
     dsimp [phaseLift]
     nlinarith
 
@@ -271,14 +262,12 @@ private theorem map_circle (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
   rw [phaseCircle_coe]
   exact map_pos_smul_toCircle r b hφ hp hτ t
 
-/-- Radial interpolation of an increasing circle homeomorphism is bijective,
-including when the boundary phase has zero derivative. -/
 theorem bijective_map (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
     (hφ : ContDiff ℝ ∞ (fun t : ℝ => φ t)) (hm : StrictMono φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) : Bijective (map r b hφ hp) := by
   constructor
   · intro z w hzw
-    have hnorm : ‖z‖ = ‖w‖ := by simpa only [norm_map] using congrArg norm hzw
+    have hnorm : ‖z‖ = ‖w‖ := by simpa only [Interpolation.norm_map] using congrArg norm hzw
     by_cases hz : z = 0
     · have hw : w = 0 := norm_eq_zero.mp (by simpa [hz] using hnorm.symm)
       simp [hz, hw]
@@ -311,17 +300,16 @@ theorem bijective_map (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
       ((phaseCircle r b ‖w‖ φ hm hp).symm (angle w)) : ℂ), ?_⟩
     rw [map_circle r b φ hφ hm hp hr, Homeomorph.apply_symm_apply, norm_smul_angle]
 
-/-- Every radial set is preserved pointwise in radius and bijectively in angle. -/
 theorem bijOn_map_radial (r b : ℝ) (φ : ℝ ≃ₜ ℝ)
     (hφ : ContDiff ℝ ∞ (fun t : ℝ => φ t)) (hm : StrictMono φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) (S : Set ℝ) :
     BijOn (map r b hφ hp) {z : ℂ | ‖z‖ ∈ S} {z : ℂ | ‖z‖ ∈ S} := by
   refine ⟨fun z hz => ?_, (bijective_map r b φ hφ hm hp).injective.injOn, ?_⟩
-  · simpa only [mem_ofPred_eq, norm_map] using hz
+  · simpa only [mem_ofPred_eq, Interpolation.norm_map] using hz
   · intro w hw
     obtain ⟨z, hz⟩ := (bijective_map r b φ hφ hm hp).surjective w
     refine ⟨z, ?_, hz⟩
-    have he : ‖z‖ = ‖w‖ := by simpa only [norm_map] using congrArg norm hz
+    have he : ‖z‖ = ‖w‖ := by simpa only [Interpolation.norm_map] using congrArg norm hz
     simpa only [mem_ofPred_eq, he] using hw
 
 theorem exists_annulus_homeomorph {r b : ℝ} (hr : 0 < r)
@@ -501,8 +489,6 @@ private theorem bijective_fderiv_map_polar (r b : ℝ) {φ : ℝ → ℝ}
       (bijective_fderiv_coordinates r b hφ p hangular.ne')
   exact (Function.Bijective.of_comp_iff _ (bijective_fderiv_polar p hp0)).mp hcomp
 
-/-- On the open side of the inner circle the identity term supplies all missing
-angular rank; no lower bound on the original phase derivative is assumed. -/
 theorem bijective_fderiv_map_of_radius_gt {r b : ℝ} (hr : 0 < r) (hrb : r < b)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hm : Monotone φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) {z : ℂ} (hz : r < ‖z‖) :
@@ -511,13 +497,11 @@ theorem bijective_fderiv_map_of_radius_gt {r b : ℝ} (hr : 0 < r) (hrb : r < b)
   have he : polar (‖z‖, t) = z := by rw [polar_apply, ht, norm_smul_angle]
   rw [← he]
   apply bijective_fderiv_map_polar r b hφ hp (hr.trans hz)
-  have hc := cutoff_lt_one hrb hz
-  have hn := mul_nonneg (cutoff_mem_Icc r b ‖z‖).1 (hm.deriv_nonneg (x := t))
+  have := cutoff_lt_one hrb hz
+  have := mul_nonneg (cutoff_mem_Icc r b ‖z‖).1 (hm.deriv_nonneg (x := t))
   change 0 < 1 - cutoff r b ‖z‖ + cutoff r b ‖z‖ * deriv φ t
   linarith
 
-/-- The actual inner seam is nonsingular at every point with positive phase
-speed, even when the phase speed vanishes elsewhere on the same circle. -/
 theorem bijective_fderiv_map_at_inner {r b : ℝ} (hr : 0 < r) (hrb : r < b)
     {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hp : ∀ t : ℝ, φ (t + 1) = φ t + 1) {t : ℝ} (ht : 0 < deriv φ t) :
@@ -527,4 +511,4 @@ theorem bijective_fderiv_map_at_inner {r b : ℝ} (hr : 0 < r) (hrb : r < b)
   apply bijective_fderiv_map_polar r b hφ hp hr
   simpa only [cutoff_eq_one hrb le_rfl, sub_self, zero_add, one_mul] using ht
 
-end DifferentialGeometry.Analysis.ForwardPhaseAnnulus
+end DifferentialGeometry.Analysis.Calculus.Interpolation

@@ -1,10 +1,35 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
-import DifferentialGeometry.Geometry.Exponential.Radial
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
-import Mathlib.Algebra.BigOperators.Fin
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
+public import DifferentialGeometry.Geometry.Exponential.Radial
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+public section
+
 set_option autoImplicit false
 
 noncomputable section
@@ -12,9 +37,9 @@ noncomputable section
 open Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 open scoped BigOperators
 
 universe uM uE uH
@@ -79,10 +104,10 @@ theorem sum_variation_acceleration_boundary_eq_endpoints
       hjoin.mono (fun e he => he i)
     have hpoint : F i (gamma 0) = delta 0 := hj.self_of_nhds.2
     have hgamma : ContMDiffAt 𝓘(ℝ, ℝ) I 2 gamma 0 := hf i
-    have hnat := covDerivAlong_map_of_local_isometry_on_of_mdifferentiableAt gl gr
+    have hnat := Connection.ParallelTransport.Naturality.covDerivAlong_map_of_local_isometry_on_of_mdifferentiableAt gl gr
       (F i).open_source (fun x => ⟨F i, x.property, fun _ _ => rfl⟩) hmet
       gamma (fun e => mfderiv 𝓘(ℝ, ℝ) I gamma e 1) hj.self_of_nhds.1
-      (hgamma.mdifferentiableAt (by decide)) (differentiableAt_chartRepAt_curveVelocity hgamma)
+      (hgamma.mdifferentiableAt (by decide)) (Connection.ParallelTransport.Derivative.differentiableAt_chartRepAt_curveVelocity hgamma)
     have hdiff : ∀ᶠ e in 𝓝 (0 : ℝ), MDifferentiableAt 𝓘(ℝ, ℝ) I gamma e := by
       filter_upwards [(contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by decide)).mp hgamma] with e he
       exact he.mdifferentiableAt (by decide)
@@ -92,7 +117,7 @@ theorem sum_variation_acceleration_boundary_eq_endpoints
             mfderiv 𝓘(ℝ, ℝ) I (fun z => F i (gamma z)) e 1 := by
       filter_upwards [hj, hdiff] with e he hde
       exact (mfderiv_comp_apply e ((F i).mdifferentiableAt (by simp) he.1) hde (1 : ℝ)).symm
-    have hnatVelocity := hnat.trans (covDerivAlong_congr_curve gr
+    have hnatVelocity := hnat.trans (Connection.ParallelTransport.Derivative.covDerivAlong_congr_curve gr
       (fun e => mfderiv I I (F i : M i.castSucc → M i.succ) (gamma e)
         (mfderiv 𝓘(ℝ, ℝ) I gamma e 1))
       (fun e => mfderiv 𝓘(ℝ, ℝ) I (fun z => F i (gamma z)) e 1)
@@ -119,8 +144,6 @@ theorem sum_variation_acceleration_boundary_eq_endpoints
   simp_rw [hpair]
   ring
 
-/-- A genuine terminal exponential germ has zero variation acceleration. This
-places no restriction on the velocity of the original central action curve. -/
 theorem centralVariationAcceleration_eq_zero_of_exp_germ
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H]
@@ -130,16 +153,14 @@ theorem centralVariationAcceleration_eq_zero_of_exp_germ
     (q : M) (Z : TangentSpace I q)
     (hf : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun e => f e b) 0)
     (hexp : (fun e => f e b) =ᶠ[𝓝 (0 : ℝ)]
-      (fun e => DifferentialGeometry.Geometry.Riemannian.Exponential.expMap g q (e • Z))) :
+      (fun e => DifferentialGeometry.Geometry.Exponential.expMap g q (e • Z))) :
     centralVariationAcceleration g f b = 0 := by
-  have hgeo := DifferentialGeometry.Geometry.Riemannian.Exponential.hasGeodesicEquationAt_expMap_smul
+  have hgeo := DifferentialGeometry.Geometry.Exponential.hasGeodesicEquationAt_expMap_smul
     g q Z (t := 0) (by
       rw [zero_smul]
-      exact DifferentialGeometry.Geometry.Riemannian.Exponential.zero_mem_expDomain g q)
+      exact DifferentialGeometry.Geometry.Exponential.zero_mem_expDomain g q)
   exact centralVariationAcceleration_eq_zero_of_geodesic_germ g f b hf hgeo hexp
 
-/-- Exact seam cancellation with a fixed first endpoint and a genuine terminal
-exponential germ. The central curve's final velocity is retained. -/
 theorem sum_variation_acceleration_boundary_eq_zero_of_terminal_exp
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
@@ -170,7 +191,7 @@ theorem sum_variation_acceleration_boundary_eq_zero_of_terminal_exp
     (hterminal : ContMDiffAt 𝓘(ℝ, ℝ) I 2
       (fun e => f (Fin.last n) e (b (Fin.last n))) 0)
     (hexp : (fun e => f (Fin.last n) e (b (Fin.last n))) =ᶠ[𝓝 (0 : ℝ)]
-      (fun e => DifferentialGeometry.Geometry.Riemannian.Exponential.expMap
+      (fun e => DifferentialGeometry.Geometry.Exponential.expMap
         (g (Fin.last n) (b (Fin.last n))) q (e • Z))) :
     (∑ i : Fin (n + 1),
       ((g i (b i)).inner (f i 0 (b i))
@@ -190,4 +211,61 @@ theorem sum_variation_acceleration_boundary_eq_zero_of_terminal_exp
     g a b f hf F hmetric hjoin hvelocity
   simpa only [hfirstA, hlastA, map_zero, zero_apply, sub_self] using hsum
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation
+section
+
+open Filter
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.Variation
+
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open scoped BigOperators
+
+universe uM uE uH
+
+theorem sum_variation_acceleration_boundary_eq_zero
+    {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Fin (n + 1) → Type uM} [∀ i, TopologicalSpace (M i)]
+    [∀ i, ChartedSpace H (M i)] [∀ i, IsManifold I ∞ (M i)] [∀ i, T2Space (M i)]
+    (g : (i : Fin (n + 1)) → ℝ → SmoothRiemannianMetric I (M i))
+    (a b : Fin (n + 1) → ℝ)
+    (f : (i : Fin (n + 1)) → ℝ → ℝ → M i)
+    (hf : ∀ i : Fin n, ContMDiffAt 𝓘(ℝ, ℝ) I 2
+      (fun e => f i.castSucc e (b i.castSucc)) 0)
+    (F : (i : Fin n) → PartialDiffeomorph I I (M i.castSucc) (M i.succ) ∞)
+    (hmetric : ∀ (i : Fin n) (x : M i.castSucc), x ∈ (F i).source →
+      ∀ V W : TangentSpace I x,
+      (g i.castSucc (b i.castSucc)).inner x V W =
+        (g i.succ (a i.succ)).inner (F i x)
+          (mfderiv I I (F i : M i.castSucc → M i.succ) x V)
+          (mfderiv I I (F i : M i.castSucc → M i.succ) x W))
+    (hjoin : ∀ᶠ e in 𝓝 (0 : ℝ), ∀ i : Fin n,
+      f i.castSucc e (b i.castSucc) ∈ (F i).source ∧
+      F i (f i.castSucc e (b i.castSucc)) = f i.succ e (a i.succ))
+    (hvelocity : ∀ i : Fin n,
+      (mfderiv I I (F i : M i.castSucc → M i.succ) (f i.castSucc 0 (b i.castSucc))
+        (mfderiv 𝓘(ℝ, ℝ) I (f i.castSucc 0) (b i.castSucc) 1) : E) =
+          mfderiv 𝓘(ℝ, ℝ) I (f i.succ 0) (a i.succ) 1)
+    (p : M 0) (hfirst : (fun e => f 0 e (a 0)) =ᶠ[𝓝 (0 : ℝ)] fun _ => p)
+    (hlast : mfderiv 𝓘(ℝ, ℝ) I (f (Fin.last n) 0) (b (Fin.last n)) 1 = 0) :
+    (∑ i : Fin (n + 1),
+      ((g i (b i)).inner (f i 0 (b i))
+        (covDerivAlong (I := I) (g i (b i)) (fun e => f i e (b i))
+          (fun e => mfderiv 𝓘(ℝ, ℝ) I (fun z => f i z (b i)) e 1) 0)
+        (mfderiv 𝓘(ℝ, ℝ) I (f i 0) (b i) 1) -
+      (g i (a i)).inner (f i 0 (a i))
+        (covDerivAlong (I := I) (g i (a i)) (fun e => f i e (a i))
+          (fun e => mfderiv 𝓘(ℝ, ℝ) I (fun z => f i z (a i)) e 1) 0)
+        (mfderiv 𝓘(ℝ, ℝ) I (f i 0) (a i) 1))) = 0 := by
+  have hfirstA : centralVariationAcceleration (g 0 (a 0)) (f 0) (a 0) = 0 :=
+    centralVariationAcceleration_eq_zero_of_eventually_constant
+      (g 0 (a 0)) (f 0) (a 0) p hfirst
+  have hsum := sum_variation_acceleration_boundary_eq_endpoints
+    g a b f hf F hmetric hjoin hvelocity
+  simpa only [hfirstA, hlast, map_zero, zero_apply, sub_self] using hsum
+
+end DifferentialGeometry.Geometry.Comparison.Variation
+end

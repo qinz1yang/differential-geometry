@@ -1,14 +1,16 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convolution
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import Mathlib.Topology.Order.LiminfLimsup
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Normed.Operator.NormedSpace
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convolution
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+
+public section
 
 noncomputable section
 
@@ -130,7 +132,7 @@ theorem exists_target_valued_smooth_approximation_tendsto_energy_on_ball
       (Measure.restrict_mono_set volume hBΩ)
   refine ⟨v ∘ φ, fun n => hv (φ n), fun n => hvLip (φ n), fun n => hvK (φ n),
     hval.comp hφ.tendsto_atTop, fun j => (hder j).comp hφ.tendsto_atTop, ?_⟩
-  exact tendsto_integral_target_metric_energy_of_strong_approximation
+  exact Integration.Integral.tendsto_integral_target_metric_energy_of_strong_approximation
     Metric.isOpen_ball.measurableSet Metric.ball_subset_closedBall hK A hA f (v ∘ φ)
     (fun n => (hv (φ n)).of_le (by simp)) (fun n => hvK (φ n))
     (ae_mono (Measure.restrict_mono_set volume hBΩ) hfK) hae
@@ -163,39 +165,6 @@ private theorem tendsto_integral_norm_sq_of_tendsto_eLpNorm
   have heq (y : F) : (innerSL ℝ (E := F)) y y = ‖y‖ ^ 2 :=
     real_inner_self_eq_norm_sq y
   simpa only [heq] using hq
-
-private theorem norm_plane_map_sq_le_columns
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] F) :
-    ‖A‖ ^ 2 ≤ 2 * (‖A (EuclideanSpace.single 0 1)‖ ^ 2 +
-      ‖A (EuclideanSpace.single 1 1)‖ ^ 2) := by
-  have hA : ‖A‖ ≤ ‖A (EuclideanSpace.single 0 1)‖ +
-      ‖A (EuclideanSpace.single 1 1)‖ := by
-    apply A.opNorm_le_bound (add_nonneg (norm_nonneg _) (norm_nonneg _))
-    intro x
-    have hx : x = x 0 • EuclideanSpace.single 0 (1 : ℝ) +
-        x 1 • EuclideanSpace.single 1 (1 : ℝ) := by
-      ext i
-      fin_cases i <;> simp
-    have h0 : |x 0| ≤ ‖x‖ := by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le x 0
-    have h1 : |x 1| ≤ ‖x‖ := by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le x 1
-    calc
-      ‖A x‖ = ‖x 0 • A (EuclideanSpace.single 0 1) +
-          x 1 • A (EuclideanSpace.single 1 1)‖ := by
-        apply congrArg norm
-        simpa only [map_add, map_smul] using congrArg A hx
-      _ ≤ |x 0| * ‖A (EuclideanSpace.single 0 1)‖ +
-          |x 1| * ‖A (EuclideanSpace.single 1 1)‖ := by
-        simpa only [norm_smul, Real.norm_eq_abs] using norm_add_le
-          (x 0 • A (EuclideanSpace.single 0 1)) (x 1 • A (EuclideanSpace.single 1 1))
-      _ ≤ (‖A (EuclideanSpace.single 0 1)‖ +
-          ‖A (EuclideanSpace.single 1 1)‖) * ‖x‖ := by
-        nlinarith [mul_le_mul_of_nonneg_right h0 (norm_nonneg (A (EuclideanSpace.single 0 1))),
-          mul_le_mul_of_nonneg_right h1 (norm_nonneg (A (EuclideanSpace.single 1 1)))]
-  have hAsq := (sq_le_sq₀ (norm_nonneg A)
-    (add_nonneg (norm_nonneg _) (norm_nonneg _))).mpr hA
-  nlinarith [hAsq,
-    sq_nonneg (‖A (EuclideanSpace.single 0 1)‖ - ‖A (EuclideanSpace.single 1 1)‖)]
 
 variable {ι : Type*} [Fintype ι]
 local notation "E" => EuclideanSpace ℝ (Fin 2)
@@ -314,7 +283,7 @@ theorem exists_globally_lipschitz_target_approximation_tendsto_energy_on_ball
       _ ≤ ∫ x, 2 * (‖fderiv ℝ (v n) x (EuclideanSpace.single 0 1)‖ ^ 2 +
           ‖fderiv ℝ (v n) x (EuclideanSpace.single 1 1)‖ ^ 2) ∂μ :=
         integral_mono hdLp.integrable_sq ((hj0.add hj1).const_mul 2)
-          (fun x => norm_plane_map_sq_le_columns _)
+          (fun x => norm_sq_le_two_mul_sum_norm_apply_single_sq _)
       _ = 2 * ((∫ x, ‖fderiv ℝ (v n) x (EuclideanSpace.single 0 1)‖ ^ 2 ∂μ) +
           ∫ x, ‖fderiv ℝ (v n) x (EuclideanSpace.single 1 1)‖ ^ 2 ∂μ) := by
         rw [integral_const_mul, integral_add hj0 hj1]
@@ -340,12 +309,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
-
-private theorem plane_repr_direction (j : Fin 2) :
-    Complex.orthonormalBasisOneI.repr (Complex.orthonormalBasisOneI j) =
-      EuclideanSpace.single j (1 : ℝ) :=
-  Complex.orthonormalBasisOneI.repr_self j
-
 private theorem fderiv_comp_plane_repr
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : E → F) (z : ℂ) (j : Fin 2) :
@@ -354,7 +317,7 @@ private theorem fderiv_comp_plane_repr
       fderiv ℝ f (Complex.orthonormalBasisOneI.repr z) (EuclideanSpace.single j 1) := by
   erw [Complex.orthonormalBasisOneI.repr.toContinuousLinearEquiv.comp_right_fderiv]
   simp only [ContinuousLinearMap.comp_apply, LinearIsometryEquiv.coe_coe'',
-    plane_repr_direction]
+    Complex.orthonormalBasisOneI.repr_self]
   rfl
 
 private theorem norm_fderiv_comp_plane_repr
@@ -375,7 +338,7 @@ private theorem eLpNorm_fderiv_sub_comp_plane_repr_ball
       eLpNorm (fun x => fderiv ℝ u x (EuclideanSpace.single j 1) - G x)
         2 (volume.restrict (Metric.ball (0 : E) a)) := by
   simp only [fderiv_comp_plane_repr]
-  exact eLpNorm_comp_complex_plane_repr_ball
+  exact Integration.Measure.eLpNorm_comp_complex_plane_repr_ball
     (fun x => fderiv ℝ u x (EuclideanSpace.single j 1) - G x) 2 a
 
 variable {ι : Type*} [Fintype ι]
@@ -428,7 +391,7 @@ theorem exists_lipschitz_complex_target_approximation_tendsto_energy_on_ball
     have heq (n : ℕ) : eLpNorm (fun z => v n z - f (e z)) 2
         (volume.restrict (Metric.ball (0 : ℂ) a)) =
         eLpNorm (fun x => u n x - f x) 2 (volume.restrict (Metric.ball (0 : E) a)) :=
-      eLpNorm_comp_complex_plane_repr_ball (fun x => u n x - f x) 2 a
+      Integration.Measure.eLpNorm_comp_complex_plane_repr_ball (fun x => u n x - f x) 2 a
     simpa only [heq] using hval
   have hvder (j : Fin 2) : Tendsto (fun n => eLpNorm (fun z =>
       fderiv ℝ (v n) z (Complex.orthonormalBasisOneI j) -
@@ -446,10 +409,10 @@ theorem exists_lipschitz_complex_target_approximation_tendsto_energy_on_ball
     simpa only [heq] using hder j
   have hvae : ∀ᵐ z ∂volume.restrict (Metric.ball (0 : ℂ) a),
       Tendsto (fun n => v n z) atTop (𝓝 (f (e z))) :=
-    (measurePreserving_complex_plane_repr_ball a).quasiMeasurePreserving.ae hae
+    (Integration.Measure.measurePreserving_complex_plane_repr_ball a).quasiMeasurePreserving.ae hae
   have hvbound (n : ℕ) : (∫ z in Metric.ball (0 : ℂ) a, ‖fderiv ℝ (v n) z‖ ^ 2) ≤ B := by
     simp only [v, e, norm_fderiv_comp_plane_repr]
-    rw [integral_comp_complex_plane_repr_ball (fun x => ‖fderiv ℝ (u n) x‖ ^ 2) a]
+    rw [Integration.Measure.integral_comp_complex_plane_repr_ball (fun x => ‖fderiv ℝ (u n) x‖ ^ 2) a]
     exact hbound n
   refine ⟨v, L, B, hB, hvLip, hv, hvK, hvval, hvder, hvae, hvbound, ?_⟩
   have hi (n : ℕ) (j : Fin 2) : IntegrableOn (fun x =>
@@ -491,7 +454,7 @@ theorem exists_lipschitz_complex_target_approximation_tendsto_energy_on_ball
     simp only [v, e] at hd0 hd1 ⊢
     simp_rw [hd0, hd1]
     simp only [Function.comp_apply]
-    rw [integral_div, integral_comp_complex_plane_repr_ball (fun x =>
+    rw [integral_div, Integration.Measure.integral_comp_complex_plane_repr_ball (fun x =>
       A (u n x) (fderiv ℝ (u n) x (EuclideanSpace.single 0 1))
         (fderiv ℝ (u n) x (EuclideanSpace.single 0 1)) +
       A (u n x) (fderiv ℝ (u n) x (EuclideanSpace.single 1 1))

@@ -1,39 +1,138 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentSurj
+module
 
-/-!
-# An exhaustion function of the filled base
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentMap
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
-The profile `G = coneProfile K`, `G(t) = 1/2 + 2t²/(t² + K)`, has the explicit inverse
-`innerInv K ρ = √(K (ρ - 1/2)/(5/2 - ρ))` on `t ≥ 0` (`innerInv_coneProfile`), and the final outer
-profile `R∞ = outerProfile K Y₁ Y₂`, which is `3/2 + G(√K - A/(1 + y))` for `y ≥ Y₂`,
-`A = (√K - Y₂)(1 + Y₂)`, has the explicit inverse
-`outerInv K Y₂ r = A/(√K - innerInv K (r - 3/2)) - 1` there (`outerInv_outerProfile`); both
-inverses are smooth and strictly increasing. With the ramp
-`rampFn a t = t · step(a, a + 1)(t)` (zero for `t ≤ a`, equal to `t` for `t ≥ a + 1`) the
-exhaustion of the filled base `{‖u‖ < 3, ‖u + 3/2‖ > 1/2}` is
-`exhaust u = rampFn (log (Y₂ + 1)) (log (outerInv ‖u‖))
-  + rampFn (-log (Y₂/2)) (-log (innerInv ‖u + 3/2‖))`,
-each term cut off by an `if` where the inverse is not defined. It is smooth on the filled base
-(`contDiffOn_exhaust`), invariant under conjugation, nonnegative, equal to `log y` on the outer
-cusp (`outerExhaust_outerProfile`) and to `-log η₀` on the inner cusp (`innerExhaust_coneProfile`),
-and its sublevel sets stay in `{‖u‖ ≤ R∞(Y_R), ‖u + 3/2‖ ≥ G(η_R)}`
-(`le_of_outerExhaust_le`, `le_of_innerExhaust_le`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 def innerInv (K ρ : ℝ) : ℝ := Real.sqrt (K * (ρ - 1 / 2) / (5 / 2 - ρ))
 
 def outerInv (K Y₂ r : ℝ) : ℝ :=
   (Real.sqrt K - Y₂) * (1 + Y₂) / (Real.sqrt K - innerInv K (r - 3 / 2)) - 1
 
-def rampFn (a t : ℝ) : ℝ := t * coneStep a (a + 1) t
+def rampFn (a t : ℝ) : ℝ := t * Analysis.Parabolic.Energy.timeCutoff a (a + 1) t
 
 section Inverses
 
@@ -105,7 +204,7 @@ theorem contDiffAt_outerInv (hK : 0 < K) (Y₂ : ℝ) {r : ℝ} (h1 : 2 < r) (h2
 theorem outerProfile_eq_of_le {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) {y : ℝ} (hy : Y₂ ≤ y) :
     outerProfile K Y₁ Y₂ y = 3 / 2 + coneProfile K (outerTarget K Y₂ y) := by
   unfold outerProfile outerReparam
-  rw [coneStep_eq_one hY hy]
+  rw [timeCutoff_eq_one_of_le hY hy]
   ring_nf
 
 theorem outerTarget_self (Y₂ : ℝ) (hY₂ : 0 < Y₂) : outerTarget K Y₂ Y₂ = Y₂ := by
@@ -137,24 +236,22 @@ theorem outerProfile_self {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) (hY₂0 : 0 < Y�
 end Inverses
 
 theorem contDiff_rampFn (a : ℝ) : ContDiff ℝ ∞ (rampFn a) :=
-  contDiff_id.mul (contDiff_coneStep _ _)
+  contDiff_id.mul (Analysis.Parabolic.Energy.contDiff_timeCutoff _ _)
 
 theorem rampFn_of_le {a t : ℝ} (h : t ≤ a) : rampFn a t = 0 := by
-  rw [rampFn, coneStep_eq_zero (by linarith) h, mul_zero]
+  rw [rampFn, timeCutoff_eq_zero_of_le (by linarith) h, mul_zero]
 
 theorem rampFn_of_ge {a t : ℝ} (h : a + 1 ≤ t) : rampFn a t = t := by
-  rw [rampFn, coneStep_eq_one (by linarith) h, mul_one]
+  rw [rampFn, timeCutoff_eq_one_of_le (by linarith) h, mul_one]
 
 theorem rampFn_nonneg {a : ℝ} (ha : 0 ≤ a) (t : ℝ) : 0 ≤ rampFn a t := by
   rcases le_or_gt t a with h | h
   · rw [rampFn_of_le h]
-  · exact mul_nonneg (by linarith) (coneStep_nonneg _ _ _)
+  · exact mul_nonneg (by linarith) ((timeCutoff_mem_Icc _ _ _).1)
 
 namespace ConeShape.FoldData
 
 variable {σ : ConeShape} (D : σ.FoldData)
-
-theorem constK_pos' : 0 < σ.constK := σ.constK_pos
 
 theorem outerY₂_pos : 0 < D.outerY₂ := by linarith [D.outerY₁_pos, D.outerY₁_lt]
 
@@ -181,7 +278,7 @@ theorem log_outerY₂_nonneg : 0 ≤ Real.log (D.outerY₂ + 1) :=
 theorem neg_log_outerY₂_nonneg : 0 ≤ -Real.log (D.outerY₂ / 2) := by
   have h1 : D.outerY₂ / 2 ≤ 1 := by
     have := D.outerY₂_lt
-    have := σ.sqrt_constK_le
+    have := σ.sqrt_constK_le_half
     linarith
   have := Real.log_nonpos (by linarith [D.outerY₂_pos]) h1
   linarith
@@ -204,18 +301,18 @@ theorem exhaust_nonneg (u : ℂ) : 0 ≤ D.exhaust u :=
 theorem outerProfile_props {y : ℝ} (hy : 0 < y) :
     2 < outerProfile σ.constK D.outerY₁ D.outerY₂ y ∧
       outerProfile σ.constK D.outerY₁ D.outerY₂ y < 3 :=
-  ⟨two_lt_outerProfile σ.constK_pos σ.sqrt_constK_le D.outerY₂_pos D.outerY₂_lt hy,
-    outerProfile_lt_three σ.constK_pos σ.sqrt_constK_le D.outerY₁_pos.le D.outerY₁_lt
+  ⟨two_lt_outerProfile σ.constK_pos σ.sqrt_constK_le_half D.outerY₂_pos D.outerY₂_lt hy,
+    outerProfile_lt_three σ.constK_pos σ.sqrt_constK_le_half D.outerY₁_pos.le D.outerY₁_lt
       D.outerY₂_lt hy⟩
 
 theorem outerProfile_lt_outerProfile {y y' : ℝ} (hy : 0 < y) (h : y < y') :
     outerProfile σ.constK D.outerY₁ D.outerY₂ y < outerProfile σ.constK D.outerY₁ D.outerY₂ y' :=
-  outerProfile_mono σ.constK_pos σ.sqrt_constK_le D.outerY₁_pos.le D.outerY₁_lt D.outerY₂_lt
+  outerProfile_mono σ.constK_pos σ.sqrt_constK_le_half D.outerY₁_pos.le D.outerY₁_lt D.outerY₂_lt
     hy (lt_trans hy h) h
 
 theorem outerInv_outerProfile' {y : ℝ} (hy : D.outerY₂ ≤ y) :
     outerInv σ.constK D.outerY₂ (outerProfile σ.constK D.outerY₁ D.outerY₂ y) = y :=
-  outerInv_outerProfile σ.constK_pos σ.sqrt_constK_le D.outerY₁_pos.le D.outerY₁_lt D.outerY₂_lt hy
+  outerInv_outerProfile σ.constK_pos σ.sqrt_constK_le_half D.outerY₁_pos.le D.outerY₁_lt D.outerY₂_lt hy
 
 theorem outerInv_gt_of_lt {y r : ℝ} (hy : D.outerY₂ ≤ y)
     (h : outerProfile σ.constK D.outerY₁ D.outerY₂ y < r) (hr : r < 3) :
@@ -429,4 +526,4 @@ theorem contDiffOn_exhaust : ContDiffOn ℝ ∞ D.exhaust filledBase := fun _ hu
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

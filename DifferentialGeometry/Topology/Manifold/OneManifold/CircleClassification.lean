@@ -1,37 +1,56 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
-import DifferentialGeometry.Topology.Manifold.OrientationCoverOriented
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.ModelHomeomorph
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Flow.Circle
+module
 
-/-!
-# Compact connected one-manifolds are circles
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import DifferentialGeometry.Topology.Flow.Circle
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+public import DifferentialGeometry.Topology.Manifold.ModelHomeomorph
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverOriented
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Units
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
 
-Every compact connected boundaryless smooth one-manifold `F` (model `J : ModelWithCorners ℝ E H`
-with `finrank ℝ E = 1`) is diffeomorphic to `Circle`:
-`nonempty_circle_diffeomorph_of_finrank_eq_one` has exactly the shape of
-`GC.Seifert.CircleClassification`.
-
-Route. In a line `V` a vector `w` is positive for `o : Orientation ℝ V (Fin 1)` when some basis
-`b` has `b 0 = w` and `b.orientation = o`; positive vectors form a convex set
-(`convex_basis_orientation`). The convex local-to-global principle for sections then turns a
-compatible orientation into a smooth positive, hence nowhere vanishing, vector field
-(`exists_positive_vectorField`).
-
-Orientability (`not_connectedSpace_tangentOrientationCover`). Suppose the orientation double
-cover `N` of a compact one-manifold `M` (model `𝓘(ℝ, E)`) is connected. Let `v` be a positive
-field for the canonical orientation of `N` and `τ` the deck involution, which reverses that
-orientation. Then `u = v - τ^* v` is a smooth nowhere vanishing field with `dτ (u z) = -u (τ z)`.
-Its flow `ψ` satisfies `τ (ψ z (-t)) = ψ (τ z) t`; the orbit of `z` is open, so it is all of `N`,
-whence `τ z = ψ z s` for some `s`, and `ψ z (s / 2)` is a fixed point of `τ`, which is
-impossible. Hence `M` carries a compatible orientation and a nowhere vanishing vector field, and
-the flow theorem `exists_addCircle_diffeomorph_of_nonvanishing_vectorField` identifies `M` with
-`AddCircle 1`, hence with `Circle`. A general boundaryless model `J` is reduced to `𝓘(ℝ, E)`
-through `J.toHomeomorph`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -47,11 +66,6 @@ namespace DifferentialGeometry.Topology.Manifold.OneManifold
 section LinearAlgebra
 
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
-
-theorem eq_repr_smul_basis_zero (b : Basis (Fin 1) ℝ V) (w : V) :
-    w = b.repr w 0 • b 0 := by
-  conv_lhs => rw [← b.sum_repr w]
-  simp
 
 theorem exists_basis_orientation_eq [FiniteDimensional ℝ V] (h : finrank ℝ V = 1)
     (o : Orientation ℝ V (Fin 1)) : ∃ b : Basis (Fin 1) ℝ V, b.orientation = o := by
@@ -74,7 +88,10 @@ theorem convex_basis_orientation (o : Orientation ℝ V (Fin 1)) :
     Convex ℝ {w : V | ∃ b : Basis (Fin 1) ℝ V, b 0 = w ∧ b.orientation = o} := by
   rintro w₁ ⟨b₁, rfl, h₁⟩ w₂ ⟨b₂, rfl, h₂⟩ a c ha hc hac
   set r := b₁.repr (b₂ 0) 0
-  have hr : b₂ 0 = r • b₁ 0 := eq_repr_smul_basis_zero b₁ (b₂ 0)
+  have hr : b₂ 0 = r • b₁ 0 := by
+    change b₂ 0 = (b₁.repr (b₂ 0)) 0 • b₁ 0
+    conv_lhs => rw [← b₁.sum_repr (b₂ 0)]
+    simp
   have hr0 : r ≠ 0 := by
     intro h
     apply b₂.ne_zero 0
@@ -125,7 +142,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 theorem exists_positive_vectorField [T2Space M] [SigmaCompactSpace M]
     (hdim : finrank ℝ E = 1) (o : ∀ x : M, Orientation ℝ (TangentSpace I x) (Fin 1))
-    (ho : DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E)
+    (ho : DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E)
       (TangentSpace I) o) :
     ∃ v : (x : M) → TangentSpace I x,
       ContMDiff I I.tangent ∞ (fun x => (⟨x, v x⟩ : TangentBundle I M)) ∧
@@ -167,7 +184,7 @@ section Orientability
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Analysis.ODE in
+open DifferentialGeometry.Analysis.ODE in
 theorem not_connectedSpace_tangentOrientationCover [T2Space M] [CompactSpace M]
     (hdim : finrank ℝ E = 1) :
     ¬ ConnectedSpace (tangentOrientationCover (M := M) hdim) := by
@@ -176,7 +193,7 @@ theorem not_connectedSpace_tangentOrientationCover [T2Space M] [CompactSpace M]
   have := tangentOrientation_isManifold (M := M) hdim
   have := tangentOrientationCover_t2Space (M := M) hdim
   have := tangentOrientationCover_compactSpace (M := M) hdim
-  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   obtain ⟨v, hv, hvpos⟩ := exists_positive_vectorField (I := 𝓘(ℝ, E))
     (M := tangentOrientationCover (M := M) hdim) hdim (tangentOrientationCanonical hdim)
     (tangentOrientationCanonical_compatible hdim)
@@ -281,11 +298,10 @@ theorem not_connectedSpace_tangentOrientationCover [T2Space M] [CompactSpace M]
     ring
   exact tangentOrientationDeck_ne_self hdim _ hfix
 
-open DifferentialGeometry.Topology.Manifold in
 theorem exists_compatibleOrientation_of_finrank_eq_one [T2Space M] [CompactSpace M]
     [ConnectedSpace M] (hdim : finrank ℝ E = 1) :
     ∃ o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin 1),
-      DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E)
+      DifferentialGeometry.Topology.Orientation.VectorBundle.IsCompatibleOrientation (F := E)
         (TangentSpace 𝓘(ℝ, E)) o :=
   exists_compatibleOrientation_of_orientationCover_not_connected hdim
     (not_connectedSpace_tangentOrientationCover hdim)

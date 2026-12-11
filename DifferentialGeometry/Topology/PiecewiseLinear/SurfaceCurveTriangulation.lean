@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+
+public section
 
 open Set Topology Metric
 
@@ -127,7 +129,7 @@ theorem exists_isCombinatorialManifoldWithBoundary_two_curve_eventually_mem_iff 
       obtain ⟨y, hy, hyV⟩ := exists_mem_openSimplex_mem_of_mem (K'.nonempty_of_mem_faces hσ) haσ hV
       have hyT : y ∈ T.space := by
         rw [← hK'T]
-        exact K'.convexHull_subset_space hσ (openSimplex_subset_convexHull σ hy)
+        exact K'.convexHull_subset_space hσ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hy)
       exact mem_faces_of_mem_openSimplex_of_mem_space hLK' hσ hy
         (hVL ⟨hyV, by rw [hT'space]; exact hyT⟩)
     have hcard3 : ∀ s ∈ K'.faces, a ∈ s → s.card ≤ 3 :=
@@ -208,11 +210,11 @@ theorem exists_isCombinatorialManifoldWithBoundary_two_curve_eventually_mem_iff 
       refine ⟨?_, by rw [← hK'T]; exact K'.convexHull_subset_space hσ hz⟩
       have hzy : dist z y ≤ diam (convexHull ℝ (σ : Set E)) :=
         dist_le_diam_of_mem (σ.finite_toSet.isCompact_convexHull ℝ).isBounded hz
-          (openSimplex_subset_convexHull σ hyσ)
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hyσ)
       have hyx : dist y x < δ / 4 := hyball
       apply mem_cthickening_of_dist_le z x (δ / 2) Q hx
       linarith [dist_triangle z y x, hK'diam σ hσ]
     exact (restrict L _).convexHull_subset_space ⟨hσL, subset_inter hσG.2 hσQ₁⟩
-      (openSimplex_subset_convexHull σ hyσ)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hyσ)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

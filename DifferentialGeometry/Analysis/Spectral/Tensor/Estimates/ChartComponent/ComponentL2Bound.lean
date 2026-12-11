@@ -1,30 +1,28 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+
+@[expose] public section
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.Chart
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,15 +30,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponentScalar_eLpNorm_two_lt_top
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     eLpNorm (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) 2
@@ -49,8 +45,8 @@ theorem tensorChartComponentScalar_eLpNorm_two_lt_top
   have hsmooth :=
     tensorChartComponentScalar_contMDiff (I := I) (M := M) g r s S α Idx Jdx
   have hcc :=
-    tensorChartComponentScalar_hasCompactSupport
-      (I := I) (M := M) g r s S α Idx Jdx
+    HasCompactSupport.of_compactSpace
+      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
   have hcont : Continuous
       (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
     hsmooth.continuous
@@ -64,7 +60,7 @@ theorem tensorChartComponentScalar_eLpNorm_two_lt_top
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponentScalar_eLpNorm_le_per_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
+    (S : Integration.L2.SmoothSections.SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -114,7 +110,7 @@ theorem tensorChartComponentScalar_eLpNorm_le_l2
     (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ∀ S : SmoothCcTensor g r s,
+    ∀ S : Integration.L2.SmoothSections.SmoothCcTensor g r s,
       ∃ C : ℝ, 0 ≤ C ∧
         eLpNorm (tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx) 2
@@ -125,9 +121,9 @@ theorem tensorChartComponentScalar_eLpNorm_le_l2
   tensorChartComponentScalar_eLpNorm_le_per_section
     (I := I) (M := M) g r s S α Idx Jdx
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
 end

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
+module
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Endpoint
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Comparison
+
+public section
+
 
 set_option autoImplicit false
 
@@ -10,82 +14,28 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
 
-open Set Bundle Manifold
-open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open Set _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open DifferentialGeometry.Geometry.Comparison.Convexity
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-private theorem exists_exit_time
-    {Z : Type*} [TopologicalSpace Z] {K : Set Z} (hK : IsClosed K)
-    {gamma : Real → Z} {b : Real} (hb : 0 < b)
-    (hgamma : ContinuousOn gamma (Set.Icc 0 b))
-    (hzero : gamma 0 ∈ interior K) (hone : gamma b ∉ K) :
-    ∃ t : Real, t ∈ Set.Ioc 0 b ∧
-      (∀ s ∈ Set.Icc 0 t, gamma s ∈ K) ∧ gamma t ∈ frontier K := by
-  let T := Set.Icc (0 : Real) b
-  let : CompactSpace T := isCompact_iff_compactSpace.mp isCompact_Icc
-  let gammaT : T → Z := fun t ↦ gamma t
-  let B : Set T := gammaT ⁻¹' (interior K)ᶜ
-  have hgammaT : Continuous gammaT := hgamma.domRestrict
-  have hBclosed : IsClosed B := by
-    exact isOpen_interior.isClosed_compl.preimage hgammaT
-  have honeB : (⟨b, by simp [T, hb.le]⟩ : T) ∈ B := by
-    change gamma b ∉ interior K
-    exact fun h ↦ hone (interior_subset h)
-  have hBne : B.Nonempty := ⟨⟨b, by simp [T, hb.le]⟩, honeB⟩
-  obtain ⟨t, htB, htmin⟩ :=
-    hBclosed.isCompact.exists_isMinOn hBne continuous_subtype_val.continuousOn
-  have htNot : gamma (t : Real) ∉ interior K := by
-    simpa only [B, gammaT, Set.mem_preimage, Set.mem_compl_iff] using htB
-  have htne : (t : Real) ≠ 0 := by
-    intro ht
-    apply htNot
-    simpa only [ht] using hzero
-  have htpos : (0 : Real) < t := lt_of_le_of_ne t.property.1 (Ne.symm htne)
-  have hbefore : ∀ s ∈ Set.Ico (0 : Real) t, gamma s ∈ interior K := by
-    intro s hs
-    by_contra hsNot
-    let sT : T := ⟨s, hs.1, (le_of_lt hs.2).trans t.property.2⟩
-    have hsB : sT ∈ B := by
-      change gamma s ∉ interior K
-      exact hsNot
-    exact (not_le_of_gt hs.2) (htmin hsB)
-  have htClosure : (t : Real) ∈ closure (Set.Ico (0 : Real) t) := by
-    rw [closure_Ico (Ne.symm htne)]
-    exact ⟨htpos.le, le_rfl⟩
-  have hcont : ContinuousWithinAt gamma (Set.Ico (0 : Real) t) t :=
-    (hgamma t t.property).mono fun s hs ↦
-      ⟨hs.1, (le_of_lt hs.2).trans t.property.2⟩
-  have htKclosure : gamma t ∈ closure K :=
-    hcont.mem_closure htClosure fun s hs ↦ interior_subset (hbefore s hs)
-  have htK : gamma t ∈ K := by
-    simpa only [hK.closure_eq] using htKclosure
-  refine ⟨t, ⟨htpos, t.property.2⟩, ?_, ?_⟩
-  · intro s hs
-    by_cases hst : s = t
-    · simpa only [hst] using htK
-    · exact interior_subset (hbefore s ⟨hs.1, lt_of_le_of_ne hs.2 hst⟩)
-  · rw [frontier, hK.closure_eq]
-    exact ⟨htK, htNot⟩
-
-private theorem NormalCoordMetricEquivOn.chart_join_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+private theorem NormalCoordinates.Metric.NormalCoordMetricEquivOn.chart_join_le
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn :
       letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
@@ -120,7 +70,7 @@ private theorem NormalCoordMetricEquivOn.chart_join_le
       letI : IsContinuousRiemannianBundle E
           (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
       letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-      letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+      letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
       Set.MapsTo (minJoin (I := I) Y.metric hEnorm x y)
         (Set.Icc (0 : Real) t)
         ((normalChartAt (I := I) Y.metric c).source ∩
@@ -144,7 +94,7 @@ private theorem NormalCoordMetricEquivOn.chart_join_le
     letI : IsContinuousRiemannianBundle E
         (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
     letI : EMetricSpace Y.M := Y.emetricSpace (I := I)
-    letI : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+    letI : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
     dist (normalChartAt (I := I) Y.metric c x)
         (normalChartAt (I := I) Y.metric c
           (minJoin (I := I) Y.metric hEnorm x y t)) ≤
@@ -168,135 +118,21 @@ private theorem NormalCoordMetricEquivOn.chart_join_le
   let : IsContinuousRiemannianBundle E
       (fun z : Y.M ↦ TangentSpace I z) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let w : TangentSpace I x := minimizingVec (I := I) Y.metric hEnorm x y
-  let gamma : Real → Y.M := minJoin (I := I) Y.metric hEnorm x y
-  let chi := normalChartAt (I := I) Y.metric c
-  let e := expMapDiffeo (I := I) Y.metric c
-  let eta : Real → E := chi ∘ gamma
-  let d : Real := (riemannianEDist I x y).toReal
-  have hd : 0 ≤ d := ENNReal.toReal_nonneg
-  have hgammaCont : Continuous gamma := by
-    simpa only [gamma] using minJoin_cont (I := I) Y.metric hEnorm x y
-  have hdiff : ∀ s ∈ Set.Icc (0 : Real) t,
-      DifferentiableAt Real eta s := by
-    intro s hs
-    have hgammaDiff : MDifferentiableAt 𝓘(Real, Real) I gamma s := by
-      have hsmooth := intrinsicGeodesic_contMDiffOn
-        (I := I) Y.metric hEnorm x w
-      have hm := hsmooth.mdifferentiableOn one_ne_zero s (Set.mem_univ s)
-      change MDifferentiableAt 𝓘(Real, Real) I
-        (intrinsicGeodesic (I := I) Y.metric hEnorm x w) s
-      exact hm.mdifferentiableAt (isOpen_univ.mem_nhds (Set.mem_univ s))
-    have hchiDiff : MDifferentiableAt I 𝓘(Real, E) chi (gamma s) :=
-      (chi.contMDiffOn_toFun.mdifferentiableOn one_ne_zero _
-        (hjoin hs).1).mdifferentiableAt
-          (chi.open_source.mem_nhds (hjoin hs).1)
-    exact mdifferentiableAt_iff_differentiableAt.mp
-      (by simpa only [eta] using hchiDiff.comp s hgammaDiff)
-  have hbound : ∀ s ∈ Set.Icc (0 : Real) t,
-      ‖deriv eta s‖ ≤ Real.sqrt 2 * d := by
-    intro s hs
-    have hgammaDiff : MDifferentiableAt 𝓘(Real, Real) I gamma s := by
-      have hsmooth := intrinsicGeodesic_contMDiffOn
-        (I := I) Y.metric hEnorm x w
-      have hm := hsmooth.mdifferentiableOn one_ne_zero s (Set.mem_univ s)
-      change MDifferentiableAt 𝓘(Real, Real) I
-        (intrinsicGeodesic (I := I) Y.metric hEnorm x w) s
-      exact hm.mdifferentiableAt (isOpen_univ.mem_nhds (Set.mem_univ s))
-    have hchiDiff : MDifferentiableAt I 𝓘(Real, E) chi (gamma s) :=
-      (chi.contMDiffOn_toFun.mdifferentiableOn one_ne_zero _
-        (hjoin hs).1).mdifferentiableAt
-          (chi.open_source.mem_nhds (hjoin hs).1)
-    have hetaDiff : MDifferentiableAt 𝓘(Real, Real) 𝓘(Real, E) eta s := by
-      simpa only [eta] using hchiDiff.comp s hgammaDiff
-    have hetaSource : eta s ∈ e.source := by
-      exact chi.map_source (hjoin hs).1
-    have heDiff : MDifferentiableAt 𝓘(Real, E) I e (eta s) :=
-      (e.contMDiffOn_toFun.mdifferentiableOn one_ne_zero _ hetaSource).mdifferentiableAt
-        (e.open_source.mem_nhds hetaSource)
-    have hnear : ∀ᶠ q in nhds s, gamma q ∈ chi.source :=
-      hgammaCont.continuousAt.eventually (chi.open_source.mem_nhds (hjoin hs).1)
-    have heq : e ∘ eta =ᶠ[nhds s] gamma := by
-      filter_upwards [hnear] with q hq
-      change chi.symm (chi (gamma q)) = gamma q
-      exact chi.left_inv hq
-    have hbase : e (eta s) = gamma s := heq.self_of_nhds
-    have hcomp :
-        (mfderiv 𝓘(Real, E) I e (eta s)).comp
-            (mfderiv 𝓘(Real, Real) 𝓘(Real, E) eta s) =
-          mfderiv 𝓘(Real, Real) I gamma s := by
-      have hderiv := Filter.EventuallyEq.mfderiv_eq
-        (I := 𝓘(Real, Real)) (I' := I) heq
-      rw [mfderiv_comp s heDiff hetaDiff] at hderiv
-      refine hderiv.trans ?_
-      ext
-      rfl
-    have hetaVelocity : mfderiv 𝓘(Real, Real) 𝓘(Real, E) eta s 1 =
-        deriv eta s := by
-      rw [mfderiv_eq_fderiv]
-      exact fderiv_apply_one_eq_deriv (𝕜 := Real) (f := eta) (x := s)
-    have hvel : mfderiv 𝓘(Real, E) I e (eta s) (deriv eta s) =
-        mfderiv 𝓘(Real, Real) I gamma s 1 := by
-      have hv := DFunLike.congr_fun hcomp (1 : Real)
-      change (mfderiv 𝓘(Real, E) I e (eta s))
-          (mfderiv 𝓘(Real, Real) 𝓘(Real, E) eta s 1) =
-        mfderiv 𝓘(Real, Real) I gamma s 1 at hv
-      rw [hetaVelocity] at hv
-      exact hv
-    have hlaunch : Y.metric.inner x w w = d ^ 2 := by
-      have hnonneg : 0 ≤ Y.metric.inner x w w :=
-        gInner_self_nonneg (I := I) Y.metric x w
-      calc
-        Y.metric.inner x w w = (Real.sqrt (Y.metric.inner x w w)) ^ 2 :=
-          (Real.sq_sqrt hnonneg).symm
-        _ = d ^ 2 := by
-          rw [minimizingVec_len (I := I) Y.metric hEnorm x y]
-    have hspeed : Y.metric.inner (gamma s)
-          (mfderiv 𝓘(Real, Real) I gamma s 1)
-          (mfderiv 𝓘(Real, Real) I gamma s 1) = d ^ 2 := by
-      calc
-        _ = Y.metric.inner x w w := by
-          change Y.metric.inner
-            (intrinsicGeodesic (I := I) Y.metric hEnorm x w s)
-            (mfderiv 𝓘(Real, Real) I
-              (intrinsicGeodesic (I := I) Y.metric hEnorm x w) s 1)
-            (mfderiv 𝓘(Real, Real) I
-              (intrinsicGeodesic (I := I) Y.metric hEnorm x w) s 1) =
-                Y.metric.inner x w w
-          exact intrinsicGeodesic_speedSq_eq (I := I) Y.metric hEnorm x w s
-        _ = d ^ 2 := hlaunch
-    have hmetric : normalCoordMetric (I := I) Y c (eta s)
-          (deriv eta s) (deriv eta s) = d ^ 2 := by
-      rw [normal_coord_metric_apply (I := I), hbase]
-      change Y.metric.inner (gamma s)
-          (mfderiv 𝓘(Real, E) I e (eta s) (deriv eta s))
-          (mfderiv 𝓘(Real, E) I e (eta s) (deriv eta s)) = d ^ 2
-      rw [hvel]
-      exact hspeed
-    have hlower := (h (eta s) (hjoin hs).2 (deriv eta s)).1
-    rw [hmetric] at hlower
-    have hsq : ‖deriv eta s‖ ^ 2 ≤ (Real.sqrt 2 * d) ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : Real) ≤ 2)]
-      nlinarith
-    exact le_of_sq_le_sq hsq (mul_nonneg (Real.sqrt_nonneg 2) hd)
-  have hmean := Convex.norm_image_sub_le_of_norm_deriv_le
-    (f := eta) hdiff hbound (convex_Icc (0 : Real) t)
-    (left_mem_Icc.mpr ht.1) (right_mem_Icc.mpr ht.1)
-  have hgammaZero : gamma 0 = x := by
-    change minJoin (I := I) Y.metric hEnorm x y 0 = x
-    exact minJoin_zero (I := I) Y.metric hEnorm x y
-  have hend : dist (chi x) (chi (gamma t)) = ‖eta t - eta 0‖ := by
-    change dist (chi x) (chi (gamma t)) =
-      ‖chi (gamma t) - chi (gamma 0)‖
-    rw [hgammaZero, dist_eq_norm, norm_sub_rev]
-  rw [hend]
-  have ht_abs : |t| = t := abs_of_nonneg ht.1
-  simpa only [Real.norm_eq_abs, sub_zero, ht_abs, d, mul_assoc] using hmean
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let c' : Exponential.NormalBall.NormalBallChart (I := I) c := c2RadiusNormalBallChart (I := I) Y c
+  have hc' : c'.MetricEquivOn Y.metric U :=
+    (c2_radius_normal_ball_chart_metric_equiv_iff (I := I) Y c U).mpr h
+  have hjoin' : Set.MapsTo (minJoin (I := I) Y.metric hEnorm x y)
+      (Set.Icc (0 : Real) t) (c'.hom.target ∩ c'.inv ⁻¹' U) := by
+    simpa only [c', c2_radius_normal_ball_chart_inv,
+      c2_radius_normal_ball_chart_target, normalChartAt_source_eq] using hjoin
+  simpa only [c', c2_radius_normal_ball_chart_inv] using
+    Exponential.NormalBall.dist_join_le
+      (I := I) (M := Y.M) Y.metric hEnorm c' hc' ht hjoin'
 
-theorem NormalCoordMetricEquivOn.ball_core_dist
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem NormalCoordinates.Metric.NormalCoordMetricEquivOn.ball_core_dist
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn :
       letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
@@ -356,8 +192,8 @@ theorem NormalCoordMetricEquivOn.ball_core_dist
   let : IsContinuousRiemannianBundle E
       (fun x : Y.M ↦ TangentSpace I x) := Y.riemBundle_cont (I := I)
   let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  let : MetricSpace Y.M := HopfRinow.riemMetricSpace (I := I) (M := Y.M)
+  let : CompleteSpace Y.M := CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
+  let : MetricSpace Y.M := Comparison.HopfRinow.riemMetricSpace (I := I) (M := Y.M)
   let chi := normalChartAt (I := I) Y.metric c
   let B := Metric.closedBall z eta
   let K : Set Y.M := chi.symm '' B
@@ -403,7 +239,7 @@ theorem NormalCoordMetricEquivOn.ball_core_dist
       apply hqK
       simpa only [hqzero, hgammaZero] using interior_subset hyInt
     have hqpos : 0 < q := lt_of_le_of_ne hq.1 (Ne.symm hqne)
-    obtain ⟨t, ht, hstay, hfront⟩ := exists_exit_time hKclosed hqpos
+    obtain ⟨t, ht, hstay, hfront⟩ := exists_first_exit_frontier hKclosed hqpos
       (hgammaCont.continuousOn.mono (show
         Set.Icc (0 : Real) q ⊆ Set.Icc 0 1 from by
           intro s hs
@@ -506,9 +342,9 @@ theorem NormalCoordMetricEquivOn.ball_core_dist
       _ ≤ Real.sqrt 2 * (riemannianEDist I (chi.symm z) x).toReal := hfull'
   exact ⟨hxcore, hcoord⟩
 
-theorem NormalCoordMetricEquivOn.ball_subset_symm_image_interior
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hcomplete : MetricComplete (I := I) Y)
+theorem NormalCoordinates.Metric.NormalCoordMetricEquivOn.ball_subset_symm_image_interior
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) Y)
     (hconn :
       letI : TopologicalSpace Y.M := Y.topology
       ConnectedSpace Y.M)
@@ -549,10 +385,10 @@ theorem NormalCoordMetricEquivOn.ball_subset_symm_image_interior
   exact (NormalCoordMetricEquivOn.ball_core_dist Y hcomplete hconn hEnorm
     h hCU hUtgt heta hclosed hrhoeta hx).1
 
-theorem HasSupportedCenterMapConvergence.metric_buffer
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P)
+theorem Gluing.CenterMap.Convergence.HasSupportedCenterMapConvergence.metric_buffer
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
     (r : Real) (hr : 0 ≤ r)
     {phi : Nat → Nat} {hphi : StrictMono phi}
     (U : LiveSlot L inp.pack r → Set E)
@@ -560,12 +396,12 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
     (aInf : (alpha : LiveSlot L inp.pack r) →
       Fin (inp.pack.A r) → E → Real)
     (Jinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
     (Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
+      Gluing.Transition.InterSlot L inp.pack r alpha → E → E)
     (h : HasSupportedCenterMapConvergence (I := I) inp P L r hr phi hphi U C0 C1
       aInf Jinf Jbarinf)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M) :
@@ -604,7 +440,7 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
   let : MetricSpace Yzero.M := (P (Lphi.φ 0)).ms
   have hbase : Yzero.basepoint ∈
       Lphi.hatSourceBall inp.decay P r 0 := by
-    rw [NetLimitData.hatSourceBall, Metric.mem_closedBall, dist_self]
+    rw [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Metric.mem_closedBall, dist_self]
     exact hr
   obtain ⟨alphaZero, _zZero, _hzZero, _hclosedZero⟩ :=
     hbuffer 0 Yzero.basepoint hbase
@@ -647,7 +483,7 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
     h.geom_on inp P L r hr U C0 C1 aInf Jinf Jbarinf k alpha
   let c : Y.M := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
   let chi := normalChartAt (I := I) Y.metric c
-  have hequiv : NormalCoordMetricEquivOn (I := I) Y c (U alpha) := by
+  have hequiv : NormalCoordinates.Metric.NormalCoordMetricEquivOn (I := I) Y c (U alpha) := by
     intro w hw v
     exact inp.normalBounds.metric_equiv (Lphi.φ k) c w (hUmetric hw) v
   have hUtgt : U alpha ⊆ chi.target := by
@@ -655,11 +491,11 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
     have hwBall := hUexp hw
     rw [Metric.mem_ball, dist_zero_right] at hwBall
     change w ∈ (expMapDiffeo (I := I) Y.metric c).source
-    exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric c hwBall
+    exact Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric c hwBall
   let : RiemannianBundle (fun q : Y.M ↦ TangentSpace I q) := Y.riemBundle (I := I)
-  have hcore := NormalCoordMetricEquivOn.ball_core_dist Y
+  have hcore := NormalCoordinates.Metric.NormalCoordMetricEquivOn.ball_core_dist Y
     (hcomplete (Lphi.φ k)) (hconn (Lphi.φ k))
-      (normal_enorm (I := I) Y) hequiv hC0U hUtgt
+      (NormalCoordinates.Phase.normal_enorm (I := I) Y) hequiv hC0U hUtgt
         (heta alpha) hzclosed hrhoeta
   have hcenter : chi.symm z = y := by
     change chi.symm z = y at hzy
@@ -671,7 +507,7 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
     have hxP : dist x y < rho := by
       simpa only [Metric.mem_ball] using hx
     have hdecay : inp.decay.dist (Lphi.φ k) x y < rho := by
-      rw [← ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) x y]
+      rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) x y]
       exact hxP
     have hed : riemannianEDist I x y =
         ENNReal.ofReal (inp.decay.dist (Lphi.φ k) x y) := by
@@ -694,5 +530,5 @@ theorem HasSupportedCenterMapConvergence.metric_buffer
   · intro x hx
     exact (hpoint x hx).2
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

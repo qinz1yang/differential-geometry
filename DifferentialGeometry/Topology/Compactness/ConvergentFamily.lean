@@ -1,4 +1,8 @@
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Compactness.Compact
+
+public section
 
 set_option autoImplicit false
 open Set Filter

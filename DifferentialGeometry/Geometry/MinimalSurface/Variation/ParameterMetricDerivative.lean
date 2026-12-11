@@ -1,13 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.FamilySourceDerivative
-import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
-import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
+module
 
+public import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+public import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
+public import DifferentialGeometry.Geometry.Metric.FamilySourceDerivative
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
 
+public section
 
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -16,13 +18,9 @@ variable {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
-
-
-
 theorem hasDerivAt_parameterMetricPartial
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
     {F : ℝ × A → M} {s : Set (ℝ × A)} (hs : IsOpen s)
     (hF : ContMDiffOn 𝓘(ℝ, ℝ × A) 𝓘(ℝ, E) ∞ F s)
     {z : A} (hz : (t, z) ∈ s) (v : A) :

@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.MinimalSurface DifferentialGeometry.Analysis
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology GC.Endpoint Set
+open DifferentialGeometry.Geometry.MinimalSurface
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff
-namespace GC.LongTime
+namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-def hasExteriorDiskComparisonsAfter {P : OrientedThreeStage.{u}} {g : P.Metric}
+def hasExteriorDiskComparisonsAfter {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) : Prop :=
   ∀ (t₀ : ℝ) (ht₀ : T ≤ t₀), ∀ ε > (0 : ℝ), ∃ δ > (0 : ℝ),
@@ -25,7 +28,7 @@ def hasExteriorDiskComparisonsAfter {P : OrientedThreeStage.{u}} {g : P.Metric}
           Geometry.riemannianDiskArea (postMetric O t₀) u ≤ Real.exp ε * Geometry.riemannianDiskArea (postMetric O t) v)
 
 theorem continuousOn_exteriorDiskArea_of_local_comparisons
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {P : EventData.OrientedThreeStage.{u}} {g : P.Metric}
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier)
     (hmin : hasExteriorDiskMinimizersAfter O W T γ)
@@ -42,5 +45,4 @@ theorem continuousOn_exteriorDiskArea_of_local_comparisons
     simpa only [exteriorDiskArea_eq O W T γ t₀ ht₀, exteriorDiskArea_eq O W T γ t ht]
       using hc t ht hd
 
-
-end GC.LongTime
+end DifferentialGeometry.RicciFlow.LongTime

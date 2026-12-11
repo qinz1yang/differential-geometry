@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.MetricGeodesic
-import Mathlib.Topology.Connected.TotallyDisconnected
+module
 
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.Geometry.Metric.MetricGeodesic
 
+@[expose] public section
 
 noncomputable section
 
@@ -14,21 +16,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
 
-omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-theorem subsingleton_of_zero_model [PreconnectedSpace M]
-    (h : Module.finrank ℝ E = 0) : Subsingleton M := by
-  let : Subsingleton E := Module.finrank_zero_iff.mp h
-  let : DiscreteTopology M := ChartedSpace.discreteTopology E M
-  exact subsingleton_of_preconnected_totallyDisconnected
-
-
 
 def geodesicInterpolation (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x y : M) (t : ℝ) : M :=
   if h : Module.finrank ℝ E = 0 then x else
     letI : NeZero (Module.finrank ℝ E) := ⟨h⟩
     metricShortGeodesic g x y t
-
-
 
 theorem geodesicInterpolation_spec [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
@@ -46,7 +38,9 @@ theorem geodesicInterpolation_spec [PreconnectedSpace M]
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓘(ℝ, E).prod 𝓘(ℝ, E))) 𝓘(ℝ, E) ∞
         (fun p : ℝ × (M × M) => geodesicInterpolation g p.2.1 p.2.2 p.1) W := by
   by_cases h : Module.finrank ℝ E = 0
-  · let : Subsingleton M := subsingleton_of_zero_model h
+  · let : Subsingleton E := Module.finrank_zero_iff.mp h
+    let : DiscreteTopology M := ChartedSpace.discreteTopology E M
+    let : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
     have hG : geodesicInterpolation g = fun x _ _ => x := by
       funext x y t
       simp only [geodesicInterpolation, dite_eq_left h]

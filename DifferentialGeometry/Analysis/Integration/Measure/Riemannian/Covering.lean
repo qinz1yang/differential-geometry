@@ -1,6 +1,27 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import Mathlib.Topology.Compactness.SigmaCompact
+module
+
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Countable.Basic
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Nat.Find
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +31,7 @@ open Bundle Manifold Set MeasureTheory Filter
 open scoped Topology
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Integral.Measure
+namespace DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -21,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance Covering.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 private def partialDiffeomorphOfLe (Φ : PartialDiffeomorph I I M N ∞) :
@@ -90,7 +111,7 @@ private theorem map_restrict_source_eq_restrict_target
         ψ.targetᶜ = 0 := by
       rw [Measure.restrict_apply ψ.open_target.measurableSet.compl]
       simp
-    exact measure_mono_null (fun z hz hzt => hz (hleft hzt)) hcompl
+    exact measure_mono_null (t := ψ.targetᶜ) (fun z hz hzt => hz (hleft hzt)) hcompl
   calc Measure.map p ((riemannianVolumeMeasure (I := I) (M := M) gM).restrict ψ.target)
       = Measure.map (fun z : M => ψ.invFun z)
           ((riemannianVolumeMeasure (I := I) (M := M) gM).restrict ψ.target) :=
@@ -396,7 +417,7 @@ theorem riemannianVolumeMeasure_map_eq_natCast_smul_of_localPullMetric
         ∑' i, (p '' V i).indicator (1 : N → ENNReal) y = (k : ENNReal) :=
       tsum_indicator_image_eq_natCast hVsub hinjOn hVdisj hVcover k hcard
     refine Measure.ext fun A hA => ?_
-    rw [Measure.map_apply hpmeas hA, Measure.smul_apply]
+    rw [Measure.map_apply hpmeas hA, smul_apply]
     have hdisj' : Pairwise (Function.onFun Disjoint fun i : s => p ⁻¹' A ∩ V i) :=
       fun i j hij => (hVdisj hij).mono Set.inter_subset_right Set.inter_subset_right
     have hdecomp : (riemannianVolumeMeasure (I := I) (M := M) gM) (p ⁻¹' A) =
@@ -426,4 +447,4 @@ theorem riemannianVolumeMeasure_map_eq_natCast_smul_of_localPullMetric
       _ = (k : ENNReal) • (riemannianVolumeMeasure (I := I) (M := N) gN) A :=
           (smul_eq_mul _ _).symm
 
-end DifferentialGeometry.Integral.Measure
+end DifferentialGeometry.Analysis.Integration.Measure.Riemannian

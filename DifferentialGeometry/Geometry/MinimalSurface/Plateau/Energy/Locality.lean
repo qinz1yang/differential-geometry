@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+
+public section
 
 section
 
@@ -29,7 +33,6 @@ theorem riemannianDiskEnergy_eq_integral_of_eqOn_openDisk
   apply diskMapEnergyDensity_congr_of_eventuallyEq g
   filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
   exact heq hw
-
 
 theorem riemannianDiskEnergy_comp_eq_of_extensions
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : C(closedDisk, M)} {U : ℂ → M}

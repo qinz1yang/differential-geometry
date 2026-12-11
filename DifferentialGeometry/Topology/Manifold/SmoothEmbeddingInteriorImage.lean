@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingInterior
+module
+
+public import DifferentialGeometry.Topology.Embedding.Lift
+
+public section
 
 set_option autoImplicit false
 

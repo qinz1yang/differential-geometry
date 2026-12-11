@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.RayComplement
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineSimplex
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubspaceCarriers
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+public import DifferentialGeometry.Topology.Homology.SphereModels.RayComplement
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,11 +11,11 @@ open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Mo
 open Convexity.StdSimplex (coordinateSet coordinateEquiv coordinateHomeomorph)
 open scoped Simplicial Topology
 
-namespace DifferentialGeometry.Topology.SimplexDegree
+namespace DifferentialGeometry.Topology.Homology
 
 universe u
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.ThreeManifold
 
 abbrev puncturedThreeSpace := ({(0 : liftedSphereSpace.{u} 1)}ᶜ : Set (liftedSphereSpace.{u} 1))
 
@@ -72,20 +73,19 @@ theorem standardTetrahedronSimplex_face_succ_mem_positiveDiagonalRayComplement
   exact positiveTetrahedron_face_ne_zero
     ((coordinateHomeomorph ℝ _).symm (orientedSimplexFace j.succ q)) j.succ hzero he
 
-
 def puncturedPositiveRayComplement : Set puncturedThreeSpace.{u} :=
   {x | x.val ∈ positiveDiagonalRayComplement}
 
 def puncturedNegativeRayComplement : Set puncturedThreeSpace.{u} :=
   {x | x.val ∈ negativeDiagonalRayComplement}
 
-private def tetrahedronFaceMap (i : Fin 4) :
+def tetrahedronFaceMap (i : Fin 4) :
     C(coordinateSet ℝ (Fin 3), puncturedThreeSpace.{u}) :=
   ⟨fun q => ⟨standardTetrahedronSimplex (orientedSimplexFace i q),
       standardTetrahedronSimplex_face_ne_zero i q⟩,
     (standardTetrahedronSimplex.continuous.comp (orientedSimplexFace i).continuous).subtype_mk _⟩
 
-private theorem simplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+theorem integralSimplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
     (n : ℕ) (f : C(X, Y)) (σ : C(coordinateSet ℝ (Fin (n + 1)), X)) :
     integralSimplexChain n σ ≫ (integralSingularChainMap f).f n =
       integralSimplexChain n (f.comp σ) :=
@@ -95,13 +95,13 @@ private theorem simplexChain_comp {X Y : Type u} [TopologicalSpace X] [Topologic
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm
       (σ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
 
-private def tetrahedronPositiveFace (i : Fin 3) :
+def tetrahedronPositiveFace (i : Fin 3) :
     C(coordinateSet ℝ (Fin 3), puncturedPositiveRayComplement.{u}) :=
   ⟨fun q => ⟨tetrahedronFaceMap i.succ q,
       standardTetrahedronSimplex_face_succ_mem_positiveDiagonalRayComplement.{u} i q⟩,
     (tetrahedronFaceMap i.succ).continuous.subtype_mk _⟩
 
-private def tetrahedronNegativeFace :
+def tetrahedronNegativeFace :
     C(coordinateSet ℝ (Fin 3), puncturedNegativeRayComplement.{u}) :=
   ⟨fun q => ⟨tetrahedronFaceMap 0 q,
       standardTetrahedronSimplex_face_zero_mem_negativeDiagonalRayComplement.{u} q⟩,
@@ -124,10 +124,10 @@ theorem tetrahedronFaceChain_split :
   have hpos (i : Fin 3) :
       integralSimplexChain 2 (tetrahedronPositiveFace.{u} i) ≫
         (integralSingularChainMap (singularSubspaceInclusion puncturedPositiveRayComplement)).f 2 =
-      integralSimplexChain 2 (tetrahedronFaceMap i.succ) := simplexChain_comp _ _ _
+      integralSimplexChain 2 (tetrahedronFaceMap i.succ) := integralSimplexChain_comp _ _ _
   have hneg : tetrahedronNegativeFaceChain ≫
         (integralSingularChainMap (singularSubspaceInclusion puncturedNegativeRayComplement)).f 2 =
-      integralSimplexChain 2 (tetrahedronFaceMap 0) := simplexChain_comp _ _ _
+      integralSimplexChain 2 (tetrahedronFaceMap 0) := integralSimplexChain_comp _ _ _
   rw [tetrahedronPositiveFaceChain, Preadditive.sum_comp]
   simp only [Linear.smul_comp, hpos]
   rw [hneg, euclideanStandardSimplexBoundaryChain, puncturedSimplexBoundary]
@@ -138,7 +138,6 @@ theorem tetrahedronFaceChain_split :
         ∑ i : Fin 3, (-1 : ℤ) ^ (i.val + 1) • integralSimplexChain 2 (tetrahedronFaceMap i.succ)
   simp only [pow_zero, one_smul]
   exact add_comm _ _
-
 
 private theorem split_boundary_mem_intersection {X : Type u} [TopologicalSpace X]
     (A B : Set X) (n : ℕ)
@@ -200,8 +199,7 @@ theorem tetrahedronFaceBoundaryChain_boundary :
     ((integralSingularChains puncturedNegativeRayComplement).d_comp_d 2 1 0))
       (tetrahedronNegativeFaceChain (ULift.up 1))
 
-
-private def diagonalVector : liftedSphereSpace.{u} 1 :=
+def diagonalVector : liftedSphereSpace.{u} 1 :=
   ULift.up (WithLp.toLp 2 (fun _ : Fin 3 => (1 : ℝ)))
 
 private theorem diagonalVector_ne_zero : diagonalVector.{u} ≠ 0 := by
@@ -227,7 +225,7 @@ private theorem negativeDiagonalRayComplement_eq :
 
 private theorem positiveDiagonalRayComplement_eq :
     positiveDiagonalRayComplement.{u} =
-      (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ¬ ∃ c : ℝ, 0 ≤ c ∧ x = -c • (-diagonalVector)) := by
+      (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ¬ ∃ c : ℝ, 0 ≤ c ∧ x = c • diagonalVector) := by
   ext x
   apply not_congr
   constructor
@@ -235,7 +233,7 @@ private theorem positiveDiagonalRayComplement_eq :
     refine ⟨r, hr, ?_⟩
     apply ULift.ext
     ext i
-    change x.down i = (-r) * (-1)
+    change x.down i = r * 1
     rw [hx]
     ring
   · rintro ⟨c, hc, rfl⟩
@@ -273,59 +271,25 @@ theorem puncturedNegativeRayComplement_contractibleSpace :
     ContractibleSpace puncturedNegativeRayComplement.{u} := by
   have : ContractibleSpace negativeDiagonalRayComplement.{u} := by
     rw [negativeDiagonalRayComplement_eq]
-    exact contractibleSpace_compl_nonpositive_ray diagonalVector diagonalVector_ne_zero
+    exact (puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).2.2.1
   exact negativeRayPuncturedHomeomorph.contractibleSpace
 
 theorem puncturedPositiveRayComplement_contractibleSpace :
     ContractibleSpace puncturedPositiveRayComplement.{u} := by
   have : ContractibleSpace positiveDiagonalRayComplement.{u} := by
     rw [positiveDiagonalRayComplement_eq]
-    exact contractibleSpace_compl_nonpositive_ray (-diagonalVector) (neg_ne_zero.mpr diagonalVector_ne_zero)
+    exact (puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).2.2.2.1
   exact positiveRayPuncturedHomeomorph.contractibleSpace
-
-
-private theorem isClosed_diagonal :
-    IsClosed (Set.ofPred fun x : liftedSphereSpace.{u} 1 =>
-      ∀ i : Fin 3, x.down i = x.down 0) := by
-  have hc (i : Fin 3) : Continuous (fun x : liftedSphereSpace.{u} 1 => x.down i) := by fun_prop
-  have heq : (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ∀ i : Fin 3,
-      x.down i = x.down 0) = ⋂ i, {y | y.down i = y.down 0} := by
-    ext x
-    simp only [Set.mem_iInter, Set.mem_ofPred_eq]
-  rw [heq]
-  exact isClosed_iInter fun i => isClosed_eq (hc i) (hc 0)
 
 theorem isOpen_negativeDiagonalRayComplement :
     IsOpen negativeDiagonalRayComplement.{u} := by
-  have he : negativeDiagonalRayComplement.{u} =
-      ((Set.ofPred fun x : liftedSphereSpace.{u} 1 => x.down 0 ≤ 0) ∩
-        (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ∀ i : Fin 3, x.down i = x.down 0))ᶜ := by
-    ext x
-    apply not_congr
-    constructor
-    · rintro ⟨r, hr, hx⟩
-      exact ⟨by change x.down 0 ≤ 0; rw [hx]; exact hr, fun i => (hx i).trans (hx 0).symm⟩
-    · rintro ⟨h, hx⟩
-      exact ⟨x.down 0, h, hx⟩
-  rw [he]
-  exact ((isClosed_le (show Continuous (fun x : liftedSphereSpace.{u} 1 => x.down 0) by
-    fun_prop) continuous_const).inter isClosed_diagonal).isOpen_compl
+  rw [negativeDiagonalRayComplement_eq]
+  exact (puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).1
 
 theorem isOpen_positiveDiagonalRayComplement :
     IsOpen positiveDiagonalRayComplement.{u} := by
-  have he : positiveDiagonalRayComplement.{u} =
-      ((Set.ofPred fun x : liftedSphereSpace.{u} 1 => 0 ≤ x.down 0) ∩
-        (Set.ofPred fun x : liftedSphereSpace.{u} 1 => ∀ i : Fin 3, x.down i = x.down 0))ᶜ := by
-    ext x
-    apply not_congr
-    constructor
-    · rintro ⟨r, hr, hx⟩
-      exact ⟨by change 0 ≤ x.down 0; rw [hx]; exact hr, fun i => (hx i).trans (hx 0).symm⟩
-    · rintro ⟨h, hx⟩
-      exact ⟨x.down 0, h, hx⟩
-  rw [he]
-  exact ((isClosed_le continuous_const (show Continuous (fun x : liftedSphereSpace.{u} 1 => x.down 0) by
-    fun_prop)).inter isClosed_diagonal).isOpen_compl
+  rw [positiveDiagonalRayComplement_eq]
+  exact (puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).2.1
 
 theorem isOpen_puncturedNegativeRayComplement : IsOpen puncturedNegativeRayComplement.{u} :=
   isOpen_negativeDiagonalRayComplement.preimage continuous_subtype_val
@@ -337,18 +301,21 @@ theorem puncturedRayComplements_cover :
     puncturedPositiveRayComplement.{u} ∪ puncturedNegativeRayComplement = Set.univ := by
   apply Set.eq_univ_of_forall
   intro x
-  by_contra h
-  have hp : ¬ x ∈ puncturedPositiveRayComplement := fun hx => h (Or.inl hx)
-  have hn : ¬ x ∈ puncturedNegativeRayComplement := fun hx => h (Or.inr hx)
-  obtain ⟨r, hr, hx⟩ := Classical.not_not.mp hp
-  obtain ⟨s, hs, hy⟩ := Classical.not_not.mp hn
-  have hrs : r = s := (hx 0).symm.trans (hy 0)
-  have hr0 : r = 0 := by linarith
-  apply x.property
-  apply ULift.ext
-  ext i
-  exact (hx i).trans hr0
-
+  have hmem : x.val ∈ (Set.ofPred (fun y : liftedSphereSpace.{u} 1 =>
+      ¬ ∃ c : ℝ, 0 ≤ c ∧ y = -c • diagonalVector) ∪
+      Set.ofPred (fun y : liftedSphereSpace.{u} 1 =>
+        ¬ ∃ c : ℝ, 0 ≤ c ∧ y = c • diagonalVector)) := by
+    rw [(puncturedSpace_twoRayCover diagonalVector diagonalVector_ne_zero).2.2.2.2]
+    exact x.property
+  rcases hmem with hneg | hpos
+  · right
+    change x.val ∈ negativeDiagonalRayComplement
+    rw [negativeDiagonalRayComplement_eq]
+    exact hneg
+  · left
+    change x.val ∈ positiveDiagonalRayComplement
+    rw [positiveDiagonalRayComplement_eq]
+    exact hpos
 
 private theorem tetrahedronFaceBoundaryChain_inclusion_hom :
     integralChainHom 1 tetrahedronFaceBoundaryChain.{u} ≫
@@ -358,7 +325,7 @@ private theorem tetrahedronFaceBoundaryChain_inclusion_hom :
         (integralSingularChains puncturedNegativeRayComplement).d 2 1 := by
   rw [integralChainHom_comp_map, tetrahedronFaceBoundaryChain_inclusion, ← integralChainHom_d]
   have he : integralChainHom 2 (tetrahedronNegativeFaceChain.{u} (ULift.up 1)) =
-      tetrahedronNegativeFaceChain := (integralChainHom_ext rfl).symm
+      tetrahedronNegativeFaceChain := (DifferentialGeometry.Topology.Homology.integralChainHom_ext rfl).symm
   rw [he]
 
 def tetrahedronBoundaryConnectingEquiv :
@@ -389,7 +356,6 @@ theorem tetrahedronBoundaryConnectingEquiv_euclideanStandardSimplexBoundaryClass
     (integralChainHom 1 tetrahedronFaceBoundaryChain)
     (by rw [integralChainHom_d, tetrahedronFaceBoundaryChain_boundary, integralChainHom_zero])
     tetrahedronFaceBoundaryChain_inclusion_hom
-
 
 def tetrahedronProjection : C(liftedSphereSpace.{u} 1, liftedSphereSpace.{u} 0) where
   toFun x := ULift.up (WithLp.toLp 2 ![x.down 0 - x.down 2, x.down 1 - x.down 2])
@@ -436,7 +402,7 @@ theorem tetrahedronProjection_face_zero :
     simp [standardTriangleSimplex, affineSimplexMap, standardTriangleVertex, coordinateHomeomorph, coordinateEquiv, Fin.sum_univ_succ]
     ring
 
-private theorem tetrahedronProjection_ne_zero
+theorem tetrahedronProjection_ne_zero
     (x : subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement) :
     tetrahedronProjection x.val.val.val ≠ 0 := by
   intro h
@@ -469,7 +435,7 @@ private def tetrahedronNegativeProjection :
 private theorem tetrahedronNegativeProjection_chain :
     tetrahedronNegativeFaceChain ≫ (integralSingularChainMap tetrahedronNegativeProjection).f 2 =
       integralSimplexChain 2 standardTriangleSimplex.{u} := by
-  rw [tetrahedronNegativeFaceChain, simplexChain_comp]
+  rw [tetrahedronNegativeFaceChain, integralSimplexChain_comp]
   have he : tetrahedronNegativeProjection.comp tetrahedronNegativeFace = standardTriangleSimplex.{u} :=
     tetrahedronProjection_face_zero
   rw [he]
@@ -506,7 +472,6 @@ theorem tetrahedronOverlapProjection_faceBoundaryChain :
   have hh := congrArg (fun φ : integralSingularCoefficients ⟶
     (integralSingularChains (liftedSphereSpace.{u} 0)).X 2 => φ (ULift.up 1)) tetrahedronNegativeProjection_chain
   exact congrArg ((integralSingularChains (liftedSphereSpace.{u} 0)).d 2 1) hh
-
 
 theorem standardTriangleChain_boundary_mem :
     (integralSingularChains (liftedSphereSpace.{u} 0)).d 2 1 standardTriangleChain ∈
@@ -568,4 +533,4 @@ theorem tetrahedronToTriangleHomology_euclideanStandardSimplexBoundaryClass :
     LinearEquiv.coe_coe, tetrahedronBoundaryConnectingEquiv_euclideanStandardSimplexBoundaryClass,
     tetrahedronOverlapProjection_faceBoundaryClass]
 
-end DifferentialGeometry.Topology.SimplexDegree
+end DifferentialGeometry.Topology.Homology

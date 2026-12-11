@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Strip
-import DifferentialGeometry.External.Schoenflies.Parity
-import DifferentialGeometry.External.Schoenflies.Polygonal
-import DifferentialGeometry.External.Schoenflies.Concatenate
+module
+
+public import DifferentialGeometry.External.Schoenflies.Strip
+public import DifferentialGeometry.External.Schoenflies.Parity
+public import DifferentialGeometry.External.Schoenflies.Polygonal
+public import DifferentialGeometry.External.Schoenflies.Concatenate
+
+@[expose] public section
 
 /-!
 # The polygon bridge

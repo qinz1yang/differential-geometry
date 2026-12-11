@@ -1,6 +1,13 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.ODE.PicardLindelof
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+public section
 
 noncomputable section
 
@@ -312,3 +319,69 @@ theorem le_of_upper_support
   exact hs_all ht
 
 end DifferentialGeometry
+
+end
+
+section RightDerivative
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Filter Set
+open scoped Topology
+
+namespace DifferentialGeometry.Analysis
+
+theorem deriv_pos_of_nonneg_right {q : ℝ → ℝ} (hq : DifferentiableAt ℝ q 0) (hq0 : q 0 = 0)
+    (hne : deriv q 0 ≠ 0) (hpos : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 ≤ q s) : 0 < deriv q 0 := by
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · exfalso
+    have ht := hq.hasDerivAt.tendsto_slope_zero_right
+    have hev : ∀ᶠ t in 𝓝[>] (0 : ℝ), t⁻¹ • (q (0 + t) - q 0) < 0 :=
+      ht.eventually (gt_mem_nhds hlt)
+    have hpos' : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
+    obtain ⟨t, h1, h2, h3⟩ := (hev.and (hpos.and hpos')).exists
+    rw [zero_add, hq0, sub_zero, smul_eq_mul] at h1
+    have : 0 ≤ t⁻¹ * q t := mul_nonneg (inv_nonneg.mpr h3.le) h2
+    linarith
+  · exact hgt
+
+end DifferentialGeometry.Analysis
+
+end
+
+end RightDerivative
+
+section OneSided
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter
+open scoped Topology
+
+namespace HasDerivAt
+
+theorem nonneg_of_eventually_le_left {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x)
+    (h : ∀ᶠ y in 𝓝 x, y ≤ x → f y ≤ f x) : 0 ≤ f' := by
+  have hloc : IsLocalMaxOn f (Iic x) x := by
+    filter_upwards [nhdsWithin_le_nhds h, self_mem_nhdsWithin] with y hy hyI
+    exact hy hyI
+  have hcone : (-1 : ℝ) ∈ posTangentConeAt (Iic x) x := by
+    apply mem_posTangentConeAt_of_segment_subset
+    intro r hr
+    have h := segment_subset_uIcc x (x + -1) hr
+    rw [Set.mem_uIcc] at h
+    rw [mem_Iic]
+    rcases h with h | h <;> linarith [h.1, h.2]
+  have h' := hloc.hasFDerivWithinAt_nonpos hf.hasFDerivAt.hasFDerivWithinAt hcone
+  have h'' : -f' ≤ 0 := by simpa using h'
+  linarith
+
+end HasDerivAt
+
+end
+
+end OneSided

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
-import DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Chart
+module
+
+public import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Chart
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
+
+public section
 
 section
 
@@ -20,8 +23,8 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mem_chart_ball_and_norm_symm_le_of_metric_lower_bound
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ψ : OpenPartialHomeomorph plateauCoordinateSpace M)
@@ -92,8 +95,8 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem mapsTo_chart_ball_of_lipschitz_curve_energy_lt
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ψ : OpenPartialHomeomorph plateauCoordinateSpace M)

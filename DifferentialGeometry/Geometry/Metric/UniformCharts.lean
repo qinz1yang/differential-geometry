@@ -1,13 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.UniformChartCover
-import DifferentialGeometry.Geometry.Metric.FiniteChartBounds
-import DifferentialGeometry.Geometry.Metric.AffineChartCoefficients
+module
 
+public import DifferentialGeometry.Geometry.Metric.AffineChartCoefficients
+public import DifferentialGeometry.Geometry.Metric.FiniteChartBounds
+public import DifferentialGeometry.Topology.Manifold.UniformChartCover
 
-
-
-
-
-
+public section
 
 open Set Bundle Manifold DifferentialGeometry
 open scoped ContDiff Bundle Manifold
@@ -20,10 +17,6 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [Nonempty M]
-
-
-
-
 
 theorem exists_uniform_metric_charts {J : Type*} [Finite J]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (e : V ≃L[ℝ] E) (R : ℝ) (v : J → V) :

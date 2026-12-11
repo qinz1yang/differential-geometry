@@ -1,0 +1,108 @@
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Flow.CurveShortening.ParameterSpeedBounds
+public import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.DerivativeBounds
+
+public section
+
+open scoped ContDiff
+
+open Set
+open scoped Manifold
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+private theorem exists_scalar_derivative_bound (c : CurveMap M)
+    (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
+    (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
+    (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    (hambient : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) (c.lift x t) (0 + j)
+        (iterCov (g t) 0 (Tensor0SField.fromScalarField ∞ f hf) j (c.lift x t))) ≤ C)
+    (hjets : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
+      Real.sqrt (c.normSq g (c.iteratedDs g j (c.unitTangent g)) x t) ≤ C)
+    (n : ℕ)
+    (hvb : ∀ i < n, ∃ C : ℝ, 0 ≤ C ∧ ∀ x t, t ∈ J →
+      ‖iteratedDeriv i (fun y => c.speed g y t) x‖ ≤ C) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x t, t ∈ J →
+      ‖iteratedDeriv n (fun y => f (c.lift y t)) x‖ ≤ C := by
+  have hb (k : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x t, t ∈ J →
+      ‖(c.ds g)^[k] (fun y τ => f (c.lift y τ)) x t‖ ≤ C := by
+    obtain ⟨C, hC, hb⟩ := c.exists_iterated_ds_tensor_unitTangent_bound g hc hi
+      (fun _ => Tensor0SField.fromScalarField ∞ f hf) hambient hjets k
+    refine ⟨C, hC.le, ?_⟩
+    simpa only [Tensor0SField.fromScalarField_apply, Real.norm_eq_abs] using hb
+  obtain ⟨C, hC, hb⟩ := c.exists_iteratedDeriv_bound_of_iterate_ds g
+    (fun y τ => f (c.lift y τ)) (univ ×ˢ J) n
+    (fun p hp => (c.speed_contDiff g J hc hi p.2 hp.2).contDiffAt.of_le
+      (WithTop.coe_le_coe.mpr le_top))
+    (fun p hp => by
+      have hq : ContDiffAt ℝ (∞ : ℕ∞ω)
+          (fun y => f (c.lift y p.2)) p.1 :=
+        (hf.contMDiffAt.comp p.1
+          (contMDiffWithinAt_univ.mp
+            (c.space_slice_contMDiffWithinAt J hc p.1 p.2 hp.2))).contDiffAt
+      exact hq.of_le (WithTop.coe_le_coe.mpr le_top))
+    (fun p hp => (c.speed_pos g hi p.1 p.2 hp.2).ne')
+    (fun i hi => by
+      obtain ⟨C, hC, hb⟩ := hvb i hi
+      exact ⟨C, hC, fun p hp => hb p.1 p.2 hp.2⟩)
+    (fun k _ => by
+      obtain ⟨C, hC, hb⟩ := hb k
+      exact ⟨C, hC, fun p hp => hb p.1 p.2 hp.2⟩)
+  exact ⟨C, hC, fun x t ht => hb (x, t) ⟨mem_univ _, ht⟩⟩
+
+theorem exists_iteratedDeriv_comp_lift_bound [CompactSpace M]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (c : CurveMap M) {D : Analysis.TimeInterval.RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D g)
+    {K J : Set ℝ} (hK : IsCompact K) (hKreg : K ⊆ D.regular) (hJK : J ⊆ K)
+    (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
+    (f : M → F) (hf : ContMDiff I 𝓘(ℝ, F) ∞ f)
+    (hjets : ∀ j, ∃ C : ℝ, ∀ x t, t ∈ J →
+      Real.sqrt (c.normSq g (c.iteratedDs g j (c.unitTangent g)) x t) ≤ C)
+    (n : ℕ)
+    (hvb : ∀ i < n, ∃ C : ℝ, 0 ≤ C ∧ ∀ x t, t ∈ J →
+      ‖iteratedDeriv i (fun y => c.speed g y t) x‖ ≤ C) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x t, t ∈ J →
+      ‖iteratedDeriv n (fun y => f (c.lift y t)) x‖ ≤ C := by
+  have hmap (x t : ℝ) (ht : t ∈ J) :
+      ContDiffAt ℝ n (fun y => f (c.lift y t)) x := by
+    have h : ContDiffAt ℝ ∞ (fun y => f (c.lift y t)) x :=
+      (hf.contMDiffAt.comp x
+        (contMDiffWithinAt_univ.mp (c.space_slice_contMDiffWithinAt J hc x t ht))).contDiffAt
+    exact h.of_le (WithTop.coe_le_coe.mpr le_top)
+  obtain ⟨C, hC, hb⟩ := DifferentialGeometry.Analysis.exists_iteratedDeriv_bound_of_forall_continuousLinearMap
+    n (fun p : ℝ × J => p.1) (fun p : ℝ × J => fun y => f (c.lift y p.2))
+    (fun p => hmap p.1 p.2 p.2.property) (fun L => by
+      have hLf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => L (f x)) := L.contMDiff.comp hf
+      have hambient (j : ℕ) : ∃ C : ℝ, ∀ x t, t ∈ J →
+          Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (g t) (c.lift x t) (0 + j)
+            (iterCov (g t) 0 (Tensor0SField.fromScalarField ∞ (fun x => L (f x)) hLf) j
+              (c.lift x t))) ≤ C := by
+        obtain ⟨C, _, hb⟩ := DifferentialGeometry.Geometry.Metric.Family.exists_pos_bound_iterCov_scalar_on_compact
+          hg (fun x => L (f x)) hLf j hK isCompact_univ hKreg
+        exact ⟨C, fun x t ht => hb t (hJK ht) (c.lift x t) (mem_univ _)⟩
+      obtain ⟨C, hC, hb⟩ := exists_scalar_derivative_bound c g hc hi (fun x => L (f x)) hLf
+        hambient hjets n hvb
+      exact ⟨C, hC, fun p => hb p.1 p.2 p.2.property⟩)
+  exact ⟨C, hC, fun x t ht => hb (x, ⟨t, ht⟩)⟩
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
+namespace DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] [CompactSpace M]
+    {D : Analysis.TimeInterval.RealTimeInterval} {a b : ℝ}
+
+end DifferentialGeometry.Geometry.Flow.CurveShortening.CurveMap

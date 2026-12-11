@@ -1,7 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Family.ParameterControl
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Comparison.Volume.Family.ParameterControl
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -9,10 +17,10 @@ noncomputable section
 
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Family
 
-open DifferentialGeometry.Integral.Measure
-open Bundle MeasureTheory Metric Set
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open _root_.Bundle MeasureTheory _root_.Metric Set
 
 universe u uE uH
 
@@ -26,27 +34,27 @@ variable [IsManifold I 1 M]
 variable [T3Space M] [ConnectedSpace M] [CompactSpace M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [ConnectedSpace M] [BoundarylessManifold I M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem family_vol_low
     [T2Space (TangentBundle I M)]
     {omega : Real} (h0omega : 0 < omega)
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (_hG : MetricFamilySmoothOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen 0 omega h0omega) g_fam)
+    (_hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M)
+      (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega) g_fam)
     {rho : Real} :
     ∃ tau kappa : Real, 0 < tau ∧ tau < omega ∧ 0 < kappa ∧
-      ∀ (t : RealTimeInterval.FlowTime (RealTimeInterval.closedOpen 0 omega h0omega)),
+      ∀ (t : Analysis.TimeInterval.RealTimeInterval.FlowTime (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)),
         (t : Real) ≤ tau →
         ∀ (p : M) {r : Real}, 0 < r → r ≤ rho → r ^ 2 ≤ (t : Real) →
           ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank Real E ≤
-            riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+            Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
               {x : M | riemannianEDistOf (I := I) (g_fam (t : Real)) p x <
                 ENNReal.ofReal r} := by
   classical
@@ -60,11 +68,11 @@ theorem family_vol_low
   have hlocal : ∀ a : M, ∃ tau R c L : Real,
       0 < tau ∧ tau < omega ∧ 0 < R ∧ 0 < c ∧ 1 ≤ L ∧
       Metric.closedBall (0 : E) (2 * R) ⊆ (Ψ a).source ∧
-      ∀ (t : RealTimeInterval.FlowTime
-          (RealTimeInterval.closedOpen 0 omega h0omega)),
+      ∀ (t : Analysis.TimeInterval.RealTimeInterval.FlowTime
+          (Analysis.TimeInterval.RealTimeInterval.closedOpen 0 omega h0omega)),
         (t : Real) ≤ tau →
         ∀ w ∈ Metric.closedBall (0 : E) (2 * R),
-          c ≤ paramDensity (I := I) (g_fam (t : Real)) (Ψ a) w ∧
+          c ≤ Analysis.Integration.Measure.Parametric.paramDensity (I := I) (g_fam (t : Real)) (Ψ a) w ∧
           ∀ v : E,
             Real.sqrt
               ((g_fam (t : Real)).inner ((Ψ a) w)
@@ -198,7 +206,7 @@ theorem family_vol_low
         ENNReal.ofReal r} := by
     intro x hx
     obtain ⟨z, hz, rfl⟩ := hx
-    have hdist := param_edist_le (I := I) (Ψ a)
+    have hdist := Distance.param_edist_le (I := I) (Ψ a)
       (hsource a) hspd (hseg z hz)
     rw [← hwp]
     refine lt_of_le_of_lt hdist ?_
@@ -212,16 +220,16 @@ theorem family_vol_low
     exact (ENNReal.ofReal_lt_ofReal_iff hr).2 hmul
   have hparam :
       ENNReal.ofReal (cLocal a) * (modelHaar (E := E)) B ≤
-        riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           ((Ψ a) '' B) := by
-    apply param_vol_ge (I := I) (g_fam (t : Real)) (Ψ a)
+    apply Analysis.Integration.Measure.Parametric.param_vol_ge (I := I) (g_fam (t : Real)) (Ψ a)
       measurableSet_ball hB_source
     intro z hz
     exact (hctrl_t z (hB_closed hz)).1
   have hmono :
-      riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           ((Ψ a) '' B) ≤
-        riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           {x : M | riemannianEDistOf (I := I) (g_fam (t : Real)) p x <
             ENNReal.ofReal r} :=
     measure_mono himage
@@ -253,12 +261,12 @@ theorem family_vol_low
           ENNReal.ofReal_div_of_pos hL_pos]
       simp only [div_eq_mul_inv, mul_pow]
       ac_rfl
-    _ ≤ riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+    _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           ((Ψ a) '' B) := hparam
-    _ ≤ riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
+    _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) (g_fam (t : Real))
           {x : M | riemannianEDistOf (I := I) (g_fam (t : Real)) p x <
             ENNReal.ofReal r} := hmono
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Family
 
 end

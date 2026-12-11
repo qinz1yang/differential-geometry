@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.LinearAlgebra.Basis.SMul
+module
+
+public import Mathlib.LinearAlgebra.Basis.SMul
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvature
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative
 open scoped Topology Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry
@@ -108,8 +110,6 @@ private theorem secondFundamentalForm_disk_diagonal_eq_sub_tangent
   rw [hv, hacc, hdf, hγ0] at hraw
   exact ⟨a, hraw⟩
 
-/-- Pairing with a genuine normal removes the source-connection term in the
-actual second fundamental form of the restricted disk map. -/
 theorem inner_secondFundamentalForm_disk_diagonal_eq_covariantPartial
     (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -123,8 +123,6 @@ theorem inner_secondFundamentalForm_disk_diagonal_eq_covariantPartial
   obtain ⟨a, ha⟩ := secondFundamentalForm_disk_diagonal_eq_sub_tangent N gN g U hU z v
   rw [ha, map_sub, hW a, sub_zero]
 
-/-- Harmonicity kills the coordinate trace of the actual induced second
-fundamental form. No conformality is needed for this coordinate identity. -/
 theorem secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
     (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -178,8 +176,6 @@ theorem secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
   by_contra hS
   exact (ne_of_gt (g.pos (U z) S hS)) hpair
 
-/-- Conformality converts the zero coordinate trace into a zero trace in an
-orthonormal basis for the actual induced metric. -/
 theorem exists_orthonormal_secondFundamentalForm_trace_eq_zero_of_disk_tension
     (N : TopologicalSpace.Opens ℂ)
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
@@ -248,19 +244,16 @@ theorem exists_orthonormal_secondFundamentalForm_trace_eq_zero_of_disk_tension
   have h11' : G (bC 1) (bC 1) = 1 := by
     simp only [hbC1, map_smul, _root_.smul_apply, smul_eq_mul, hGII]
     nlinarith only [hscale]
-  refine ⟨b, ?_, ?_⟩
-  · intro i j
+  have hb : ∀ i j, gN.inner z (b i) (b j) = if i = j then 1 else 0 := by
+    intro i j
     change G (bC i) (bC j) = if i = j then 1 else 0
     fin_cases i <;> fin_cases j
     · exact h00
     · exact h01
     · exact h10
     · exact h11'
-  · have hzero : II (1 : ℂ) (1 : ℂ) + II Complex.I Complex.I = 0 :=
-      secondFundamentalForm_disk_coordinate_trace_eq_zero_of_tension_eq_zero
-        N gN g U hU hmetric z htension
-    change (∑ i : Fin 2, II (b i : ℂ) (b i : ℂ)) = 0
-    simp only [Fin.sum_univ_two, hb0, hb1, map_smul, _root_.smul_apply,
-      ← smul_add, hzero, smul_zero]
+  exact ⟨b, hb,
+    DifferentialGeometry.Geometry.sum_secondFundamentalForm_orthonormal_eq_zero_of_harmonic_conformal
+      N gN g U hU hmetric z hconf htension b hb⟩
 
 end DifferentialGeometry.Geometry

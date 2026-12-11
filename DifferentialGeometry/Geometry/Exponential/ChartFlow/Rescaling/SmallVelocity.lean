@@ -1,26 +1,26 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformExistence
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Rescaling
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
+
+public section
+
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Geodesic.Maximal
 
 section UniformSmallRescaling
 
@@ -38,7 +38,7 @@ private theorem maximalGeodesic_rescaled_eq_orbit_proj
         (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E))
     (hΦ_phase : ∀ s ∈ Set.Ioo (-T) T,
       HasDerivAt (fun s' : ℝ => Φ (((extChartAt I p p, v) : E × E), s'))
-        (chartPhaseVF (I := I) g p
+        (Geodesic.Flow.chartPhaseVF (I := I) g p
           (Φ (((extChartAt I p p, v) : E × E), s))) s)
     {s : ℝ} (hs : s ∈ Set.Ioo (-T / t') (T / t')) :
     maximalGeodesic (I := I) g p (t' • v) s =
@@ -64,7 +64,7 @@ theorem foot_in_source_throughout
           maximalGeodesic (I := I) g p v t ∈ (chartAt H p).source := by
   classical
   obtain ⟨ρ₀, T, Φ, hρ₀_pos, hT_pos, hΦ_initial, hΦ_target, hΦ_phase, _hF⟩ :=
-    exists_uniform_existence_interval (I := I) (g := g) (p := p)
+    Orbit.exists_uniform_existence_interval (I := I) (g := g) (p := p)
   set t' : ℝ := T / 2 with ht'_def
   have ht'_pos : 0 < t' := by rw [ht'_def]; linarith
   have ht'_lt_T : t' < T := by rw [ht'_def]; linarith
@@ -122,7 +122,7 @@ theorem maximalGeodesic_rescale_at_one_of_small
             maximalGeodesic (I := I) g p v t := by
   classical
   obtain ⟨ρ₀, T, Φ, hρ₀_pos, hT_pos, hΦ_initial, hΦ_target, hΦ_phase, _hF⟩ :=
-    exists_uniform_existence_interval (I := I) (g := g) (p := p)
+    Orbit.exists_uniform_existence_interval (I := I) (g := g) (p := p)
   set t' : ℝ := T / 2 with ht'_def
   have ht'_pos : 0 < t' := by rw [ht'_def]; linarith
   have ht'_lt_T : t' < T := by rw [ht'_def]; linarith
@@ -199,7 +199,7 @@ theorem maximalGeodesic_continuousOn_Icc_of_norm_lt
         ContinuousOn (maximalGeodesic (I := I) g p v₀) (Set.Icc (0 : ℝ) 1) := by
   classical
   obtain ⟨ρ₀, T, Φ, hρ₀_pos, hT_pos, hΦ_initial, hΦ_target, hΦ_phase, _hF⟩ :=
-    exists_uniform_existence_interval (I := I) (g := g) (p := p)
+    Orbit.exists_uniform_existence_interval (I := I) (g := g) (p := p)
   set t' : ℝ := T / 2 with ht'_def
   have ht'_pos : 0 < t' := by rw [ht'_def]; linarith
   have ht'_lt_T : t' < T := by rw [ht'_def]; linarith
@@ -269,12 +269,11 @@ theorem maximalGeodesic_continuousOn_Icc_of_norm_lt
     (continuousOn_extChartAt_symm (I := I) p).comp h_fst hmaps_target
   exact hF_cont.congr h_eqOn
 
-
 end UniformSmallRescaling
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling
 
 end

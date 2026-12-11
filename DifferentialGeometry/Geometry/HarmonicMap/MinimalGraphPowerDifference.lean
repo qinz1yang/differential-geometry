@@ -1,21 +1,22 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphHessian
-import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphHessian
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Metric Filter Manifold MeasureTheory DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Topology ContDiff Manifold Interval
 
 namespace DifferentialGeometry.Geometry
 
-/-- The two original graph germs give a punctured equation for the literal
-root-height difference. All coefficient fields are defined from the same root
-height before the two germs are used; no equation is an input. -/
 theorem chartLeadingPlaneProjection_root_pair_height_difference
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
@@ -31,12 +32,12 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
     (L : ℂ →L[ℝ] E)
-    (hL : ∀ v, L v = (chartModelBasis E).equivFunL.symm
+    (hL : ∀ v, L v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (v * b i).re))
     {m : ℕ} (hm : 1 ≤ m)
     (eRoot e₁ e₂ : OpenPartialHomeomorph ℂ ℂ)
@@ -231,9 +232,9 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
   have hbase := chartLeadingPlaneProjection_two_graphs_height_difference
     g hs hU hconformal htension hchart N hunit hprojN hsplit
     e₁ e₂ he₁source he₂source he₁ he₂ he₁inverse he₂inverse hO hO₁ hO₂ hsegment
-  simp only [← hL] at hbase
   obtain ⟨_, _, hf, _, _, _, _, _, hbase⟩ := hbase
   obtain ⟨_, _, _, _, _, _, _, _, hbase⟩ := hbase (P w) hyO
+  simp only [← hL] at hbase
   let BaseJ : ℂ → ℝ → Jet := fun y t =>
     (1 - t) • (h₂ y, fderiv ℝ h₂ y) + t • (h₁ y, fderiv ℝ h₁ y)
   let BasePhi : ℂ → Jet → ℝ := fun y j =>
@@ -242,13 +243,10 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
     ∫ t in (0 : ℝ)..1, fderiv ℝ (BasePhi y) (BaseJ y t) (0, duals i)
   let BaseC : ℂ → ℝ := fun y =>
     ∫ t in (0 : ℝ)..1, fderiv ℝ (BasePhi y) (BaseJ y t) (1, 0)
-  change Analysis.planarScalarOperator
-    (fun y => A ((y, h₁ y), fderiv ℝ h₁ y)) BaseBeta BaseC f (P w) = 0 at hbase
   have hBaseJ : BaseJ (P w) = J zeta w := by
     funext t
     simp only [BaseJ, hheight₁, hheight₂, hgrad₁, hgrad₂]
     rfl
-  -- This is equality on EVERY jet, not just equality on the integration segment.
   have hBasePhi : BasePhi (P w) = PhiRoot zeta w := by
     funext j
     simp only [BasePhi, hsecond]
@@ -262,8 +260,13 @@ theorem chartLeadingPlaneProjection_root_pair_height_difference
     rfl
   have hbaseglobal : Analysis.planarScalarOperator (fun _ => A1 w)
       (fun _ => betaRoot zeta w) (fun _ => cRoot zeta w) f (P w) = 0 := by
-    simpa only [Analysis.planarScalarOperator, hheight₁, hgrad₁, hBaseBeta, hBaseC]
-      using hbase
+    dsimp only [P, c, F, proj, X, A, G, Y, V, Q, BaseBeta, BaseC, BasePhi, BaseJ, f, h₁, h₂,
+      dirs, duals, theta, Phi, Jet] at hbase
+    simp only [A1, ← hheight₁, ← hgrad₁, ← hBaseBeta, ← hBaseC]
+    simp only [Analysis.planarScalarOperator]
+    dsimp only [P, c, F, proj, X, A, G, Y, V, Q, BaseBeta, BaseC, BasePhi, BaseJ, f, h₁, h₂,
+      dirs, duals, theta, Phi, Jet]
+    rw [hbase]
   let beta : ℂ := (betaRoot zeta w 0 : ℂ) + (betaRoot zeta w 1 : ℂ) * Complex.I
   have hbetavec : (![beta.re, beta.im] : Fin 2 → ℝ) = betaRoot zeta w := by
     funext i

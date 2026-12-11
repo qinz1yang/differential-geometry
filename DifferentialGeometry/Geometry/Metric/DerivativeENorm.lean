@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import Mathlib.Basic.ENNReal.Real
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -53,7 +57,7 @@ theorem metricDerivENormSupOn_mono {K L : Set M} (hKL : K ⊆ L)
 @[simp] theorem metricDerivENormSupOn_self (K : Set M) (p : ℕ)
     (g gRef : SmoothRiemannianMetric I M) :
     metricDerivENormSupOn K p g g gRef = 0 := by
-  simp [metricDerivENormSupOn, metricDerivNorm_self]
+  simp [metricDerivENormSupOn, DerivativeNorm.metricDerivNorm_self]
 
 theorem metricDerivENormSupOn_eq_ofReal_of_bddAbove (K : Set M) (p : ℕ)
     (gk gInf gRef : SmoothRiemannianMetric I M)
@@ -87,7 +91,7 @@ theorem metricDerivENormSupOn_eq_ofReal_of_isCompact {K : Set M} (hK : IsCompact
     (p : ℕ) (gk gInf gRef : SmoothRiemannianMetric I M) :
     metricDerivENormSupOn K p gk gInf gRef =
       ENNReal.ofReal (metricDerivNormSupOn K p gk gInf gRef) := by
-  obtain ⟨C, _, hC⟩ := metricDerivNorm_bddOn hK p gk gInf gRef
+  obtain ⟨C, _, hC⟩ := Convergence.CovariantDerivative.metricDerivNorm_bddOn hK p gk gInf gRef
   apply metricDerivENormSupOn_eq_ofReal_of_bddAbove
   refine ⟨C, ?_⟩
   rintro r ⟨j, hj, x, hx, rfl⟩

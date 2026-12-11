@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionHomotopyIdentity
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionHomotopyIdentity
+
+@[expose] public section
 
 /-! # Original affine chains under continuous linear maps -/
 

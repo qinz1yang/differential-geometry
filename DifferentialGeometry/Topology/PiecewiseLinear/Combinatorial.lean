@@ -3,14 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangulationExistence
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkEuclidean
-import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
-import Mathlib.Topology.Baire.Lemmas
+module
+
+public import Mathlib.Topology.Baire.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangulationExistence
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+
+public section
 
 open Set Topology Metric
 open scoped Manifold
@@ -89,17 +89,11 @@ theorem exists_face_superset_card_eq_finrank_succ [FiniteDimensional ℝ E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {U : Set E}
     (hU : IsOpen U) (hK : K.space = closure U) {s : Finset E} (hs : s ∈ K.faces) :
     ∃ t ∈ K.faces, s ⊆ t ∧ t.card = Module.finrank ℝ E + 1 := by
-  have hx : s.centroid ℝ id ∈ openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
-  have hxK := K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+  have hx : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
+  have hxK := K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   obtain ⟨t, ht, hcard, hxt⟩ := exists_face_card_eq_finrank_succ_of_mem_closure K hU
     (hK.symm ▸ subset_closure) (hK ▸ hxK)
   exact ⟨t, ht, face_subset_of_mem_openSimplex_of_mem_convexHull K hs ht hx hxt, hcard⟩
-
-theorem mem_closedStar_self (K : Geometry.SimplicialComplex ℝ E) {v : E} (hv : {v} ∈ K.faces) :
-    v ∈ closedStar K v :=
-  mem_biUnion (x := ({v} : Finset E))
-    ⟨hv, subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self v))⟩
-    (subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self v)))
 
 universe u
 
@@ -178,7 +172,7 @@ theorem PLPieceIn.isPLSphere_geometricLink [FiniteDimensional ℝ E] [DecidableE
   obtain ⟨φ', hφ'⟩ := exists_isGlueIso_simplicialImage St' (e ∘ T.map) hind hinj'
   have hfinL := (simplicialImage_faces_finite St' (e ∘ T.map) hind hinj').to_subtype
   have hvSt' : {v} ∈ St'.faces := hSt'.singleton_mem hvSt
-  have hgv : T.map v ∈ e.source := hstar (mem_closedStar_self T.complex hv)
+  have hgv : T.map v ∈ e.source := hstar (mem_closedStar_of_singleton_mem T.complex hv)
   have hLnhds : (simplicialImage St' (e ∘ T.map) hind hinj').space ∈ 𝓝 ((e ∘ T.map) v) := by
     rw [simplicialImage_space, hsimp.image_eq, hSt'.space_eq, hStspace]
     obtain ⟨O, hO, hvO, hOsub⟩ := mem_nhdsWithin.mp (closedStar_mem_nhdsWithin T.complex v)
@@ -247,7 +241,7 @@ theorem PLPieceIn.isCombinatorialManifold_zero {X : Type u} [TopologicalSpace X]
     have hsrc : (chartAt (EuclideanSpace ℝ (Fin 0)) (T.map v)).source = {T.map v} := by
       apply Subset.antisymm
       · intro y hy
-        have := subsingleton_euclideanSpace_zero
+        have := (WithLp.equiv 2 (Fin 0 → ℝ)).subsingleton
         exact (chartAt (EuclideanSpace ℝ (Fin 0)) (T.map v)).injOn hy (mem_chart_source _ _)
           (Subsingleton.elim _ _)
       · rintro y rfl

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Bundle.Equiv
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+
+public section
+
 
 set_option autoImplicit false
 
@@ -9,9 +11,9 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff Topology BigOperators
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -21,7 +23,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-namespace MetricFamilySmoothOn
+
 
 omit [CompleteSpace E] in
 private lemma metricCoord_eq_sum
@@ -90,7 +92,7 @@ private lemma metricCoord_eq_sum
 
 omit [CompleteSpace E] in
 theorem metricCLMSmoothAt
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {t : Real} {x : M} (hDreg : D.regular ∈ 𝓝 t) :
@@ -146,7 +148,7 @@ theorem metricCLMSmoothAt
 
 omit [CompleteSpace E] in
 theorem pairSmoothAt
-    {D : RealTimeInterval}
+    {D : Analysis.TimeInterval.RealTimeInterval}
     {g_fam : ℝ → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     {t : Real} {x : M} (hDreg : D.regular ∈ 𝓝 t)
@@ -218,7 +220,7 @@ theorem pairSmoothAt
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
     ring
 
-end MetricFamilySmoothOn
-end DifferentialGeometry.Geometry.Curvature
+
+end DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn
 
 end

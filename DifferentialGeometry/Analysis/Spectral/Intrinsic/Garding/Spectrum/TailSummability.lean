@@ -1,7 +1,41 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity.Chart
-open DifferentialGeometry.Geometry.Curvature
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Ring.Real
+
+public section
+
+
+section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -121,9 +155,8 @@ theorem counting_summable_dyadic {ι : Type*} (w : ι → ℝ) (hw : ∀ i, 1 �
   refine (Finset.sum_le_sum hfiber).trans ?_
   exact hg_summable.sum_le_tsum _ (fun m _ => hg_nn m)
 
-open MetricRealization
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -136,13 +169,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem eigenvalueTailSummable_of_polynomial_counting_bound
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (q : ℕ) (A : ℝ) (hA : 0 ≤ A)
-    (count : ℕ → Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s))
-    (hcount_mem : ∀ (n : ℕ) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s),
+    (count : ℕ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s))
+    (hcount_mem : ∀ (n : ℕ) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s),
       1 + TensorEigenIdx.lambda (I := I) (M := M) i < 2 ^ (n + 1) → i ∈ count n)
     (hcount_card : ∀ n : ℕ, ((count n).card : ℝ) ≤ A * 2 ^ ((n + 1) * q)) :
     EigenvalueTailSummable (I := I) (M := M) g r s := by
   refine ⟨(q : ℝ) + 2, by positivity, ?_⟩
-  have hw : ∀ i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
+  have hw : ∀ i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s,
       (1 : ℝ) ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
     intro i
     have := tensor_lambda_nonneg (I := I) (M := M) i

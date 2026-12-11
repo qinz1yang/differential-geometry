@@ -1,86 +1,48 @@
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LipschitzTests
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiTimeChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTimeChartRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGradientCoefficients
-import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
-import DifferentialGeometry.Analysis.Calculus.GaussianNormalizationDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineVolumeDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedTimeDerivative
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ExponentialTransform
+module
 
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Calculus.GaussianNormalizationDerivative
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ExponentialTransform
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LipschitzTests
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGradientCoefficients
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineVolumeDensity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiTimeChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTimeChartRegularity
+public import DifferentialGeometry.Analysis.Integration.LocallyIntegrable.QuadraticForm
+public import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+public import DifferentialGeometry.Analysis.Integration.Measure.ProductHaarSlice
 
+@[expose] public section
 
 noncomputable section
 
 open Filter MeasureTheory Set
 open scoped Topology ContDiff
 
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
+attribute [local instance] Analysis.covectorNormedAddCommGroup Analysis.covectorNormedSpace
 
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorBilinNormedAddCommGroup :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorBilinNormedSpace :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance timeCovectorNormedAddCommGroup : NormedAddCommGroup ((ℝ × E) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance timeCovectorNormedSpace : NormedSpace ℝ ((ℝ × E) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance projectionNormedAddCommGroup :
-    NormedAddCommGroup (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance projectionNormedSpace :
-    NormedSpace ℝ (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance timeDualNormedAddCommGroup :
-    NormedAddCommGroup (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance timeDualNormedSpace : NormedSpace ℝ (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
+attribute [local instance] Analysis.timeCovectorNormedSpace
 
 private theorem weak_log_coefficients_measurable_bounded_on_compacts
     {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
@@ -100,105 +62,12 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
       ∀ K : Set (ℝ × E), IsCompact K → K ⊆ Ω → ∃ M N : ℝ,
         (∀ᵐ z ∂μ.restrict K, ‖b z‖ ≤ M) ∧
         (∀ᵐ z ∂μ.restrict K, ‖c z‖ ≤ N) := by
-  let d := fun z => π (fderiv ℝ f z)
-  let b := fun z => rho z • ((B z (d z)).comp π)
-  let c := fun z => rho z *
-    ((1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z)
-  change (∀ v, AEStronglyMeasurable (fun z => b z v) (μ.restrict Ω)) ∧
-    AEStronglyMeasurable c (μ.restrict Ω) ∧
-    ∀ K : Set (ℝ × E), IsCompact K → K ⊆ Ω → ∃ M N : ℝ,
-      (∀ᵐ z ∂μ.restrict K, ‖b z‖ ≤ M) ∧
-      (∀ᵐ z ∂μ.restrict K, ‖c z‖ ≤ N)
-  have hdm : AEStronglyMeasurable d (μ.restrict Ω) :=
-    π.continuous.comp_aestronglyMeasurable (measurable_fderiv ℝ f).aestronglyMeasurable
-  have hrhom : AEStronglyMeasurable rho (μ.restrict Ω) :=
-    hrho.aestronglyMeasurable hΩ.measurableSet
-  have hRm : AEStronglyMeasurable R (μ.restrict Ω) :=
-    hR.aestronglyMeasurable hΩ.measurableSet
-  have hqm : AEStronglyMeasurable q (μ.restrict Ω) :=
-    hq.aestronglyMeasurable hΩ.measurableSet
-  have hBm : AEStronglyMeasurable B (μ.restrict Ω) :=
-    hB.aestronglyMeasurable hΩ.measurableSet
-  have hBdm : AEStronglyMeasurable (fun z => B z (d z)) (μ.restrict Ω) :=
-    (isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E →L[ℝ] ℝ)
-      (F := (E →L[ℝ] ℝ) →L[ℝ] ℝ)).continuous.comp_aestronglyMeasurable
-        (hBm.prodMk hdm)
-  have hQm : AEStronglyMeasurable (fun z => B z (d z) (d z)) (μ.restrict Ω) :=
-    (isBoundedBilinearMap_apply (𝕜 := ℝ) (E := E →L[ℝ] ℝ)
-      (F := ℝ)).continuous.comp_aestronglyMeasurable (hBdm.prodMk hdm)
-  refine ⟨?_, ?_, ?_⟩
-  · intro v
-    exact (hrhom.mul (hBdm.apply_continuousLinearMap (π v))).congr
-      (Eventually.of_forall fun z => by
-        simp only [b, smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul, Pi.mul_apply])
-  · exact hrhom.mul (((hQm.const_mul (1 / 2 : ℝ)).sub (hRm.const_mul (1 / 2 : ℝ))).add hqm)
-  · intro K hK hKΩ
-    obtain ⟨L, hL, hKL, hLΩ⟩ := exists_compact_between hK hΩ hKΩ
-    obtain ⟨C, hLip⟩ := (hf.mono hLΩ).exists_lipschitzOnWith_of_compact hL
-    have hderiv (z : ℝ × E) (hz : z ∈ K) : ‖fderiv ℝ f z‖ ≤ (C : ℝ) :=
-      norm_fderiv_le_of_lipschitzOn ℝ
-        (mem_interior_iff_mem_nhds.mp (hKL hz)) hLip
-    let D : ℝ := ‖π‖ * (C : ℝ)
-    have hD : 0 ≤ D := mul_nonneg (norm_nonneg _) C.coe_nonneg
-    have hd (z : ℝ × E) (hz : z ∈ K) : ‖d z‖ ≤ D :=
-      π.le_opNorm_of_le (hderiv z hz)
-    have hcoeff : ContinuousOn
-        (fun z => ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖) K :=
-      ((((hrho.mono hKΩ).norm.add (hB.mono hKΩ).norm).add
-        (hR.mono hKΩ).norm).add (hq.mono hKΩ).norm)
-    obtain ⟨A₀, hA₀⟩ := hK.exists_bound_of_continuousOn hcoeff
-    let A : ℝ := max A₀ 0
-    have hA : 0 ≤ A := le_max_right _ _
-    have hbounds (z : ℝ × E) (hz : z ∈ K) :
-        ‖rho z‖ ≤ A ∧ ‖B z‖ ≤ A ∧ ‖R z‖ ≤ A ∧ ‖q z‖ ≤ A := by
-      have hsum : ‖‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖‖ ≤ A :=
-        (hA₀ z hz).trans (le_max_left A₀ 0)
-      have hnonneg : 0 ≤ ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖ := by positivity
-      rw [Real.norm_eq_abs, abs_of_nonneg hnonneg] at hsum
-      refine ⟨?_, ?_, ?_, ?_⟩ <;>
-        linarith only [hsum, norm_nonneg (rho z), norm_nonneg (B z),
-          norm_nonneg (R z), norm_nonneg (q z)]
-    have hBd (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z)‖ ≤ A * D := by
-      calc
-        ‖B z (d z)‖ ≤ ‖B z‖ * ‖d z‖ := (B z).le_opNorm (d z)
-        _ ≤ A * D := mul_le_mul (hbounds z hz).2.1 (hd z hz) (norm_nonneg _) hA
-    have hQ (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z) (d z)‖ ≤ A * D * D := by
-      calc
-        ‖B z (d z) (d z)‖ ≤ ‖B z (d z)‖ * ‖d z‖ :=
-          (B z (d z)).le_opNorm (d z)
-        _ ≤ A * D * D := mul_le_mul (hBd z hz) (hd z hz)
-          (norm_nonneg _) (mul_nonneg hA hD)
-    refine ⟨A * (A * D * ‖π‖), A * ((1 / 2 : ℝ) * (A * D * D) +
-      (1 / 2 : ℝ) * A + A), ?_, ?_⟩
-    · filter_upwards [ae_restrict_mem hK.measurableSet] with z hz
-      have hcomp : ‖(B z (d z)).comp π‖ ≤ A * D * ‖π‖ :=
-        ((B z (d z)).opNorm_comp_le π).trans
-          (mul_le_mul_of_nonneg_right (hBd z hz) (norm_nonneg _))
-      change ‖rho z • ((B z (d z)).comp π)‖ ≤ _
-      rw [norm_smul]
-      exact mul_le_mul (hbounds z hz).1 hcomp (norm_nonneg _) hA
-    · filter_upwards [ae_restrict_mem hK.measurableSet] with z hz
-      have hscalar :
-          ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z‖ ≤
-            (1 / 2 : ℝ) * (A * D * D) + (1 / 2 : ℝ) * A + A := by
-        calc
-          ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z‖ ≤
-              ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z‖ + ‖q z‖ :=
-            norm_add_le _ _
-          _ ≤ (‖(1 / 2 : ℝ) * B z (d z) (d z)‖ +
-              ‖(1 / 2 : ℝ) * R z‖) + ‖q z‖ :=
-            add_le_add (norm_sub_le _ _) le_rfl
-          _ = (1 / 2 : ℝ) * ‖B z (d z) (d z)‖ +
-              (1 / 2 : ℝ) * ‖R z‖ + ‖q z‖ := by norm_num [norm_mul]
-          _ ≤ (1 / 2 : ℝ) * (A * D * D) + (1 / 2 : ℝ) * A + A :=
-            add_le_add
-              (add_le_add (mul_le_mul_of_nonneg_left (hQ z hz) (by norm_num))
-                (mul_le_mul_of_nonneg_left (hbounds z hz).2.2.1 (by norm_num)))
-              (hbounds z hz).2.2.2
-      change ‖rho z * ((1 / 2 : ℝ) * B z (d z) (d z) -
-        (1 / 2 : ℝ) * R z + q z)‖ ≤ _
-      rw [norm_mul]
-      exact mul_le_mul (hbounds z hz).1 hscalar (norm_nonneg _) hA
+  dsimp only
+  obtain ⟨hbm, hcm⟩ := Analysis.aestronglyMeasurable_mul_quadraticForm_fderiv
+    hΩ rho R q B hrho hR hq hB π μ
+  refine ⟨hbm, hcm, ?_⟩
+  intro K hK hKΩ
+  exact Analysis.exists_boundOn_mul_quadraticForm_fderiv hΩ hf rho R q B hrho hR hq hB π μ hK hKΩ
 
 private theorem integrable_and_integral_weak_log_nonneg_of_smooth_tests
     {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
@@ -243,43 +112,9 @@ private theorem integrable_and_integral_weak_log_nonneg_of_smooth_tests
         0 ≤ ∫ z, b z (fderiv ℝ v z) + c z * v z ∂μ := by
     intro v hv hvc hvs hvn
     simpa only [hidentity] using hweak v hv hvc hvs hvn
-  have h := integrable_and_integral_fderiv_add_mul_nonneg_of_smooth_tests_of_measurePreserving
+  have h := Analysis.integrable_and_integral_fderiv_add_mul_nonneg_of_smooth_tests_of_measurePreserving
     e he hΩ b c hbm hcm hbound hv hψ hψc hψs hψn
   simpa only [hidentity] using h
-
-private theorem ae_weak_log_joint_eq_slice
-    {μ : Measure E} [Measure.IsAddHaarMeasure μ]
-    {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω) {f ψ : (ℝ × E) → ℝ}
-    (hf : LocallyLipschitzOn Ω f) (hψ : LocallyLipschitzOn Ω ψ)
-    (hψs : tsupport ψ ⊆ Ω) (rho R q : (ℝ × E) → ℝ)
-    (B : (ℝ × E) → (E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :
-    let dj := fun z => (fderiv ℝ f z).comp (ContinuousLinearMap.inr ℝ ℝ E)
-    let ds := fun z : ℝ × E => fderiv ℝ (fun y : E => f (z.1, y)) z.2
-    (fun z => rho z *
-      (((1 / 2 : ℝ) * B z (dj z) (dj z) - (1 / 2 : ℝ) * R z + q z) * ψ z +
-        B z (dj z) ((fderiv ℝ ψ z).comp (ContinuousLinearMap.inr ℝ ℝ E))))
-      =ᵐ[(volume : Measure ℝ).prod μ]
-    (fun z => rho z *
-      (((1 / 2 : ℝ) * B z (ds z) (ds z) - (1 / 2 : ℝ) * R z + q z) * ψ z +
-        B z (ds z) (fderiv ℝ (fun y : E => ψ (z.1, y)) z.2))) := by
-  have hspace {g : ℝ × E → ℝ} {z : ℝ × E} (hg : DifferentiableAt ℝ g z) :
-      fderiv ℝ (fun y : E => g (z.1, y)) z.2 =
-        (fderiv ℝ g z).comp (ContinuousLinearMap.inr ℝ ℝ E) :=
-    (hg.hasFDerivAt.comp z.2 (hasFDerivAt_prodMk_right z.1 z.2)).fderiv
-  filter_upwards [hf.ae_differentiableAt_of_isOpen
-    (μ := (volume : Measure ℝ).prod μ) hΩ,
-    hψ.ae_differentiableAt_of_isOpen (μ := (volume : Measure ℝ).prod μ) hΩ] with z hdf hdψ
-  by_cases hz : z ∈ Ω
-  · rw [hspace (hdf hz), hspace (hdψ hz)]
-  · have hn : z ∉ tsupport ψ := fun h => hz (hψs h)
-    have hnx : z.2 ∉ tsupport (fun y : E => ψ (z.1, y)) := by
-      intro hy
-      apply hn
-      exact tsupport_comp_subset_preimage (f := fun y : E => (z.1, y)) ψ
-        (continuous_const.prodMk continuous_id) hy
-    simp only [image_eq_zero_of_notMem_tsupport hn, fderiv_of_notMem_tsupport ℝ hn,
-      fderiv_of_notMem_tsupport ℝ hnx, ContinuousLinearMap.zero_comp, map_zero,
-      mul_zero, add_zero]
 
 private theorem integrable_and_integral_weak_log_nonneg_of_smooth_slice_tests
     {μ : Measure E} [Measure.IsAddHaarMeasure μ]
@@ -424,256 +259,23 @@ private theorem integrable_and_integral_density_residual_nonneg_of_smooth_tests
       (hvc : HasCompactSupport v) (hvs : tsupport v ⊆ Ω) (hvn : ∀ z, 0 ≤ v z) :
       0 ≤ ∫ z, b z (fderiv ℝ v z) + 0 * v z ∂μ := by
     simpa only [hidentity] using hweak v hv hvc hvs hvn
-  have h := integrable_and_integral_fderiv_add_mul_nonneg_of_smooth_tests_of_measurePreserving
+  have h := Analysis.integrable_and_integral_fderiv_add_mul_nonneg_of_smooth_tests_of_measurePreserving
     e he hΩ b (fun _ => 0) hbm aestronglyMeasurable_const hbound hv hψ hψc hψs hψn
   simpa only [hidentity] using h
 
-end DifferentialGeometry.Analysis
-
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
 
 open Filter MeasureTheory Set
 
-private theorem integral_weak_residual_eq_prod_restrict
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [Measure.IsAddHaarMeasure μ]
-    {a a' c' c : ℝ} {W : Set E} (hW : IsOpen W)
-    (haa : a < a') (hcc : c' < c)
-    {f ψ : ℝ × E → ℝ}
-    (hf : LocallyLipschitzOn (Ioo a c ×ˢ W) f)
-    (hψ : LocallyLipschitzOn (Ioo a c ×ˢ W) ψ)
-    (hψsupp : tsupport ψ ⊆ Ioo a' c' ×ˢ W)
-    (w q : ℝ × E → ℝ)
-    (H : ℝ × E → (E →L[ℝ] ℝ) → ℝ)
-    (B : ℝ × E → (E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :
-    let dj := fun z => (fderiv ℝ f z).comp (ContinuousLinearMap.inr ℝ ℝ E)
-    let ds := fun z : ℝ × E => fderiv ℝ (fun y : E => f (z.1, y)) z.2
-    (∫ z, w z * (q z * fderiv ℝ ψ z (1, 0) + H z (dj z) * ψ z +
-      B z (dj z) ((fderiv ℝ ψ z).comp (ContinuousLinearMap.inr ℝ ℝ E)))
-      ∂(volume : Measure ℝ).prod μ) =
-    ∫ z, w z * (q z * deriv (fun t : ℝ => ψ (t, z.2)) z.1 +
-      H z (ds z) * ψ z + B z (ds z) (fderiv ℝ (fun y : E => ψ (z.1, y)) z.2))
-      ∂(volume.restrict (Ioc a' c')).prod (μ.restrict W) := by
-  let ν : Measure (ℝ × E) := (volume : Measure ℝ).prod μ
-  let C : Set (ℝ × E) := Ioc a' c' ×ˢ W
-  let dj := fun z => (fderiv ℝ f z).comp (ContinuousLinearMap.inr ℝ ℝ E)
-  let ds := fun z : ℝ × E => fderiv ℝ (fun y : E => f (z.1, y)) z.2
-  let L := fun z => w z * (q z * fderiv ℝ ψ z (1, 0) + H z (dj z) * ψ z +
-    B z (dj z) ((fderiv ℝ ψ z).comp (ContinuousLinearMap.inr ℝ ℝ E)))
-  let R := fun z => w z * (q z * deriv (fun t : ℝ => ψ (t, z.2)) z.1 +
-    H z (ds z) * ψ z + B z (ds z) (fderiv ℝ (fun y : E => ψ (z.1, y)) z.2))
-  have hCΩ : C ⊆ Ioo a c ×ˢ W := fun z hz =>
-    ⟨⟨haa.trans hz.1.1, hz.1.2.trans_lt hcc⟩, hz.2⟩
-  have hψC : tsupport ψ ⊆ C := fun z hz =>
-    ⟨⟨(hψsupp hz).1.1, (hψsupp hz).1.2.le⟩, (hψsupp hz).2⟩
-  have hspace {g : ℝ × E → ℝ} {z : ℝ × E} (hg : DifferentiableAt ℝ g z) :
-      fderiv ℝ (fun y : E => g (z.1, y)) z.2 =
-        (fderiv ℝ g z).comp (ContinuousLinearMap.inr ℝ ℝ E) :=
-    (hg.hasFDerivAt.comp z.2 (hasFDerivAt_prodMk_right z.1 z.2)).fderiv
-  have htime {g : ℝ × E → ℝ} {z : ℝ × E} (hg : DifferentiableAt ℝ g z) :
-      deriv (fun t : ℝ => g (t, z.2)) z.1 = fderiv ℝ g z (1, 0) :=
-    (hg.hasFDerivAt.comp_hasDerivAt z.1
-      ((hasDerivAt_id z.1).prodMk (hasDerivAt_const z.1 z.2))).deriv
-  have hzero (z : ℝ × E) (hz : z ∉ C) : ψ z = 0 ∧ fderiv ℝ ψ z = 0 ∧
-      deriv (fun t : ℝ => ψ (t, z.2)) z.1 = 0 ∧
-      fderiv ℝ (fun y : E => ψ (z.1, y)) z.2 = 0 := by
-    have hn : z ∉ tsupport ψ := fun h => hz (hψC h)
-    have hnt : z.1 ∉ tsupport (fun t : ℝ => ψ (t, z.2)) := by
-      intro ht
-      apply hn
-      exact tsupport_comp_subset_preimage (f := fun t : ℝ => (t, z.2)) ψ
-        (continuous_id.prodMk continuous_const) ht
-    have hnx : z.2 ∉ tsupport (fun y : E => ψ (z.1, y)) := by
-      intro hy
-      apply hn
-      exact tsupport_comp_subset_preimage (f := fun y : E => (z.1, y)) ψ
-        (continuous_const.prodMk continuous_id) hy
-    exact ⟨image_eq_zero_of_notMem_tsupport hn, fderiv_of_notMem_tsupport ℝ hn,
-      deriv_of_notMem_tsupport hnt, fderiv_of_notMem_tsupport ℝ hnx⟩
-  have hLzero (z : ℝ × E) (hz : z ∉ C) : L z = 0 := by
-    have hz0 := hzero z hz
-    simp only [L, hz0.1, hz0.2.1, zero_apply, ContinuousLinearMap.zero_comp,
-      map_zero, mul_zero, add_zero]
-  have hRzero (z : ℝ × E) (hz : z ∉ C) : R z = 0 := by
-    have hz0 := hzero z hz
-    simp only [R, hz0.1, hz0.2.2.1, hz0.2.2.2, map_zero, mul_zero, add_zero]
-  have heq : L =ᵐ[ν] R := by
-    filter_upwards [hf.ae_differentiableAt_of_isOpen (μ := ν) (isOpen_Ioo.prod hW),
-      hψ.ae_differentiableAt_of_isOpen (μ := ν) (isOpen_Ioo.prod hW)] with z hdf hdψ
-    by_cases hz : z ∈ C
-    · dsimp only [L, R, dj, ds]
-      rw [htime (hdψ (hCΩ hz)), hspace (hdψ (hCΩ hz)), hspace (hdf (hCΩ hz))]
-    · exact (hLzero z hz).trans (hRzero z hz).symm
-  change (∫ z, L z ∂ν) = ∫ z, R z
-    ∂(volume.restrict (Ioc a' c')).prod (μ.restrict W)
-  calc
-    (∫ z, L z ∂ν) = ∫ z, R z ∂ν := integral_congr_ae heq
-    _ = ∫ z in C, R z ∂ν :=
-      (setIntegral_eq_integral_of_forall_compl_eq_zero hRzero).symm
-    _ = _ := by rw [Measure.prod_restrict]
-
-
-private theorem integrable_density_residual_prod_restrict
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    {μ : Measure E} [Measure.IsAddHaarMeasure μ]
-    {a a' c' c : ℝ} {W : Set E} (hW : IsOpen W)
-    (haa : a < a') (hcc : c' < c)
-    {f ψ : ℝ × E → ℝ}
-    (hf : LocallyLipschitzOn (Ioo a c ×ˢ W) f)
-    (hψ : LocallyLipschitzOn (Ioo a c ×ˢ W) ψ)
-    (w : ℝ × E → ℝ)
-    (B : ℝ × E → (E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ)
-    (hInt : Integrable (fun z => w z * (fderiv ℝ ψ z (1, 0) +
-      B z ((fderiv ℝ f z).comp (ContinuousLinearMap.inr ℝ ℝ E))
-        ((fderiv ℝ ψ z).comp (ContinuousLinearMap.inr ℝ ℝ E))))
-      ((volume : Measure ℝ).prod μ)) :
-    Integrable (fun z => w z * (deriv (fun t : ℝ => ψ (t, z.2)) z.1 +
-      B z (fderiv ℝ (fun y : E => f (z.1, y)) z.2)
-        (fderiv ℝ (fun y : E => ψ (z.1, y)) z.2)))
-      ((volume.restrict (Ioc a' c')).prod (μ.restrict W)) := by
-  let ν : Measure (ℝ × E) := (volume : Measure ℝ).prod μ
-  have hspace {g : ℝ × E → ℝ} {z : ℝ × E}
-      (hg : DifferentiableAt ℝ g z) :
-      fderiv ℝ (fun y : E => g (z.1, y)) z.2 =
-        (fderiv ℝ g z).comp (ContinuousLinearMap.inr ℝ ℝ E) :=
-    (hg.hasFDerivAt.comp z.2 (hasFDerivAt_prodMk_right z.1 z.2)).fderiv
-  have htime {g : ℝ × E → ℝ} {z : ℝ × E}
-      (hg : DifferentiableAt ℝ g z) :
-      deriv (fun t : ℝ => g (t, z.2)) z.1 = fderiv ℝ g z (1, 0) :=
-    (hg.hasFDerivAt.comp_hasDerivAt z.1
-      ((hasDerivAt_id z.1).prodMk (hasDerivAt_const z.1 z.2))).deriv
-  rw [Measure.prod_restrict]
-  apply hInt.restrict.congr
-  filter_upwards [ae_restrict_of_ae
-    (hf.ae_differentiableAt_of_isOpen (μ := ν) (isOpen_Ioo.prod hW)),
-    ae_restrict_of_ae
-      (hψ.ae_differentiableAt_of_isOpen (μ := ν) (isOpen_Ioo.prod hW)),
-    ae_restrict_mem (measurableSet_Ioc.prod hW.measurableSet)] with z hdf hdψ hz
-  have hzΩ : z ∈ Ioo a c ×ˢ W :=
-    ⟨⟨haa.trans hz.1.1, hz.1.2.trans_lt hcc⟩, hz.2⟩
-  rw [htime (hdψ hzΩ), hspace (hdf hzΩ), hspace (hdψ hzΩ)]
-
-
-noncomputable section
-
-open MeasureTheory
-
-namespace DifferentialGeometry.Integral.Measure
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E]
-
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-
-private theorem exists_measurePreserving_prod_modelHaar_euclidean :
-    ∃ d : ℕ, ∃ e : (ℝ × E) ≃L[ℝ] EuclideanSpace ℝ (Fin d),
-      MeasurePreserving e ((volume : Measure ℝ).prod (modelHaar (E := E))) volume := by
-  let Y := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-  let e₀ : (ℝ × E) ≃L[ℝ] (ℝ × Y) :=
-    (ContinuousLinearEquiv.refl ℝ ℝ).prodCongr (toEuclidean (E := E))
-  have hspace : MeasurePreserving (toEuclidean (E := E)) (modelHaar (E := E)) volume :=
-    ⟨(toEuclidean (E := E)).continuous.measurable, map_toEuclidean_modelHaar_eq_volume⟩
-  have h₀ : MeasurePreserving e₀
-      ((volume : Measure ℝ).prod (modelHaar (E := E))) (volume.prod volume) :=
-    (MeasurePreserving.id volume).prod hspace
-  let e₁ : (ℝ × Y) ≃L[ℝ] WithLp 2 (ℝ × Y) :=
-    (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ Y).symm
-  let basis := stdOrthonormalBasis ℝ (WithLp 2 (ℝ × Y))
-  refine ⟨Module.finrank ℝ (WithLp 2 (ℝ × Y)),
-    e₀.trans (e₁.trans basis.repr.toContinuousLinearEquiv), ?_⟩
-  exact basis.measurePreserving_repr.comp ((WithLp.volume_preserving_toLp ℝ Y).comp h₀)
-
-end DifferentialGeometry.Integral.Measure
-
-noncomputable section
-
-namespace DifferentialGeometry.Analysis
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter MeasureTheory Set
 open scoped _root_.Topology ContDiff
 
-private theorem integrable_clm_fderiv_of_tsupport_subset
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X]
-    {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
-    {Ω : Set X} (hΩ : IsOpen Ω) {f : X → ℝ} (hf : LocallyLipschitzOn Ω f)
-    {A : X → (X →L[ℝ] ℝ) →L[ℝ] ℝ}
-    (hA : ContinuousOn A Ω) (hAc : HasCompactSupport A) (hAs : tsupport A ⊆ Ω) :
-    Integrable (fun z => A z (fderiv ℝ f z)) μ := by
-  let covectorNormedAddCommGroup : NormedAddCommGroup (X →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let covectorNormedSpace : NormedSpace ℝ (X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  let covectorDualNormedAddCommGroup : NormedAddCommGroup ((X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let covectorDualNormedSpace : NormedSpace ℝ ((X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toNormedSpace
-  have hd := (hf.locallyIntegrableOn_fderiv (μ := μ) hΩ).integrableOn_compact_subset hAs hAc
-  have hAK := hA.mono hAs
-  obtain ⟨M, hM⟩ := hAc.exists_bound_of_continuousOn hAK
-  have hint : IntegrableOn (fun z => A z (fderiv ℝ f z)) (tsupport A) μ := by
-    apply integrable_clm_apply_of_ae_norm_le A
-    · intro v
-      exact (hAK.clm_apply continuousOn_const).aestronglyMeasurable
-        (isClosed_tsupport A).measurableSet
-    · filter_upwards [ae_restrict_mem (isClosed_tsupport A).measurableSet] with z hz
-      exact hM z hz
-    · exact hd
-  apply hint.integrable_of_forall_notMem_eq_zero
-  intro z hz
-  rw [image_eq_zero_of_notMem_tsupport hz]
-  rfl
-
-section
-
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X]
-
-private local instance : NormedAddCommGroup (X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance : NormedSpace ℝ (X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-
-private local instance : NormedAddCommGroup ((X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance : NormedSpace ℝ ((X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance :
-    NormedAddCommGroup ((X →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance :
-    NormedSpace ℝ ((X →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private theorem integrable_weighted_fderiv_bilinear_test
-    {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
-    {Ω : Set X} (hΩ : IsOpen Ω) {f : X → ℝ} (hf : LocallyLipschitzOn Ω f)
-    {rho : X → ℝ} (hrho : ContinuousOn rho Ω)
-    {B : X → (X →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ) →L[ℝ] ℝ}
-    (hB : ContinuousOn B Ω)
-    {ψ : X → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
-    (hψs : tsupport ψ ⊆ Ω) :
-    Integrable (fun z => rho z * B z (fderiv ℝ f z) (fderiv ℝ ψ z)) μ := by
-  let A := fun z => rho z • ((B z).flip (fderiv ℝ ψ z))
-  have hflip : ContinuousOn (fun z => (B z).flip) Ω :=
-    (ContinuousLinearMap.flipₗᵢ ℝ (X →L[ℝ] ℝ) (X →L[ℝ] ℝ) ℝ).continuous.comp_continuousOn hB
-  have hA : ContinuousOn A Ω :=
-    hrho.smul (hflip.clm_apply (hψ.continuous_fderiv (by norm_num)).continuousOn)
-  have hAs : tsupport A ⊆ tsupport ψ := by
-    apply closure_minimal _ (isClosed_tsupport ψ)
-    intro z hz
-    by_contra hn
-    have hdz := fderiv_of_notMem_tsupport ℝ hn
-    exact hz (by simp only [A, hdz, map_zero, smul_zero])
-  have hAc : HasCompactSupport A := hψc.of_isClosed_subset (isClosed_tsupport A) hAs
-  have h := integrable_clm_fderiv_of_tsupport_subset (μ := μ) hΩ hf hA hAc (hAs.trans hψs)
-  simpa only [A, smul_apply, ContinuousLinearMap.flip_apply, smul_eq_mul] using h
 
 omit [NormedSpace ℝ X] [FiniteDimensional ℝ X] in
 private theorem integrable_continuousOn_mul_test
@@ -687,52 +289,19 @@ private theorem integrable_continuousOn_mul_test
   intro z hz
   rw [image_eq_zero_of_notMem_tsupport hz, mul_zero]
 
-private theorem integrable_weighted_fderiv_apply_test
-    {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
-    {Ω : Set X} (hΩ : IsOpen Ω) {f : X → ℝ} (hf : LocallyLipschitzOn Ω f)
-    {rho ψ : X → ℝ} (hrho : ContinuousOn rho Ω) (hψ : ContinuousOn ψ Ω)
-    (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) (v : X) :
-    Integrable (fun z => rho z * ψ z * fderiv ℝ f z v) μ := by
-  let ev : (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ v
-  let A := fun z => (rho z * ψ z) • ev
-  have hA : ContinuousOn A Ω := (hrho.mul hψ).smul continuousOn_const
-  have hAs : tsupport A ⊆ tsupport ψ := by
-    apply closure_minimal _ (isClosed_tsupport ψ)
-    intro z hz
-    by_contra hn
-    exact hz (by simp only [A, image_eq_zero_of_notMem_tsupport hn, mul_zero, zero_smul])
-  have hAc : HasCompactSupport A := hψc.of_isClosed_subset (isClosed_tsupport A) hAs
-  have h := integrable_clm_fderiv_of_tsupport_subset (μ := μ) hΩ hf hA hAc (hAs.trans hψs)
-  simpa only [A, ev, smul_apply, ContinuousLinearMap.apply_apply, smul_eq_mul] using h
 
-omit [FiniteDimensional ℝ X] in
-private theorem integrable_weighted_test_fderiv_apply
-    {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
-    {Ω : Set X} {rho : X → ℝ} (hrho : ContinuousOn rho Ω)
-    {ψ : X → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
-    (hψs : tsupport ψ ⊆ Ω) (v : X) :
-    Integrable (fun z => rho z * fderiv ℝ ψ z v) μ := by
-  have hs : tsupport (fun z => fderiv ℝ ψ z v) ⊆ tsupport ψ :=
-    tsupport_fderiv_apply_subset ℝ v
-  apply integrable_continuousOn_mul_test hrho
-    ((hψ.continuous_fderiv (by norm_num)).clm_apply continuous_const).continuousOn
-    (hψc.of_isClosed_subset (isClosed_tsupport _) hs) (hs.trans hψs)
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
-end
-
-end DifferentialGeometry.Analysis
-
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions
 
 open Filter Set TopologicalSpace MeasureTheory
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.PDE.RicciFlow.Perelman
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.RicciFlow.Perelman
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
@@ -741,11 +310,13 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) D)
   (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
-  {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+  {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
+
+attribute [local instance] Compactness.Foundations.PointedFlowData.topology Compactness.Foundations.PointedFlowData.charted Compactness.Foundations.PointedFlowData.smooth
 
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
@@ -753,40 +324,22 @@ private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
-attribute [local instance] PointedRiemannianManifold.topology
-  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
-  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+attribute [local instance] Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.topology
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.charted Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.smooth
+  Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.t2 Compactness.CheegerGromov.Pointed.PointedRiemannianManifold.sigmaCompact
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpacePoleEndpointDensityLipschitzTests2 : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorBilinNormedAddCommGroup :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorBilinNormedSpace :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
+attribute [local instance] covectorNormedAddCommGroup covectorNormedSpace
 
 namespace HalfLineMetricConvergenceData
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem continuousOn_time_sub_product
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_product
     {V : Type*} [TopologicalSpace V] {a c : ℝ} (ha : 1 < a)
     {W T : Set E} (hWT : W ⊆ T) (f : ℝ × E → V)
     (hf : ContinuousOn f (Iio 0 ×ˢ T)) :
@@ -796,7 +349,7 @@ private theorem continuousOn_time_sub_product
   exact hf.comp hτ (fun z hz => ⟨sub_neg.mpr (ha.trans hz.1.1), hWT hz.2⟩)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem continuousOn_time_sub_chart_scalar
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_chart_scalar
     {a c : ℝ} (ha : 1 < a) (x : P.M) {W : Set E}
     (hWt : W ⊆ (extChartAt I x).target) (f : ℝ × P.M → ℝ)
     (hf : ContinuousOn f (Iio 0 ×ˢ (univ : Set P.M))) :
@@ -810,12 +363,12 @@ private theorem continuousOn_time_sub_chart_scalar
   exact hf.comp ((continuous_const.sub continuous_fst).continuousOn.prodMk hχ)
     (fun z hz => ⟨sub_neg.mpr (ha.trans hz.1.1), mem_univ _⟩)
 
-private theorem continuousOn_time_sub_chart_coefficients
-    {X : PointedFlowSeq (I := I)} {subseq : ℕ → ℕ}
-    (Phi : PointedCGHMaps X P subseq)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_chart_coefficients
+    {X : Compactness.Foundations.PointedFlowSeq (I := I)} {subseq : ℕ → ℕ}
+    (Phi : Compactness.Foundations.PointedCGHMaps X P subseq)
     (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (hcarrier : X.D.carrier = Iic 0) (hregular : Iio 0 ⊆ X.D.regular)
     {a c : ℝ} (ha : 1 < a) (x : P.M) {W : Set E}
     (hWt : W ⊆ (extChartAt I x).target) :
@@ -835,21 +388,21 @@ private theorem continuousOn_time_sub_chart_coefficients
   let S := fun z : ℝ × E => metricScalarAt (co.gInf (1 - z.1))
     ((extChartAt I x).symm z.2)
   have hρ : ContinuousOn ρ Ω :=
-    continuousOn_time_sub_product ha hWt _ (continuousOn_chartDensity Phi co hregular x)
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_product ha hWt _ (Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_chartDensity (htgt := htgt) Phi co hregular x)
   have hB : ContinuousOn B Ω :=
-    continuousOn_time_sub_product ha hWt _ (continuousOn_chartGradientBilin Phi co hregular x)
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_product ha hWt _ (Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_chartGradientBilin (htgt := htgt) Phi co hregular x)
   have hscalar : ContinuousOn (fun z : ℝ × P.M => metricScalarAt (co.gInf z.1) z.2)
       (Iio 0 ×ˢ (univ : Set P.M)) :=
-    (scalarCont_regular Phi co hcarrier hregular).mono (Set.prod_mono hregular Subset.rfl)
-  have hS : ContinuousOn S Ω := continuousOn_time_sub_chart_scalar ha x hWt _ hscalar
+    (Compactness.Fields.Open.HalfLineMetricConvergenceData.scalarCont_regular (htgt := htgt) Phi co hcarrier hregular).mono (Set.prod_mono hregular Subset.rfl)
+  have hS : ContinuousOn S Ω := Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_chart_scalar ha x hWt _ hscalar
   exact ⟨hρ, hS, hB⟩
 
-private theorem poleEndpoint_density_coefficients_continuousOn
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_density_coefficients_continuousOn
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
     (ha : 1 < a)
@@ -883,10 +436,10 @@ private theorem poleEndpoint_density_coefficients_continuousOn
     ((extChartAt I x).symm z.2)
   let q₀ := fun z : ℝ × E => ((Module.finrank ℝ E : ℝ) - f z) / (2 * z.1)
   change ContinuousOn ρ Ω ∧ ContinuousOn S Ω ∧ ContinuousOn q₀ Ω ∧ ContinuousOn B Ω
-  obtain ⟨hρ, hS, hB⟩ := continuousOn_time_sub_chart_coefficients Phi R co
+  obtain ⟨hρ, hS, hB⟩ := Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_chart_coefficients (htgt := htgt) Phi R co
     rfl (fun _ ht => ht) ha x hWt
   have hf : ContinuousOn f Ω :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    (Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hWt hWJ).continuousOn.mono
         (fun _ hz => ⟨⟨hz.1.1.le, hz.1.2.le⟩, hz.2⟩)
@@ -898,15 +451,14 @@ private theorem poleEndpoint_density_coefficients_continuousOn
     exact ne_of_gt (lt_trans (by norm_num : (0 : ℝ) < 1) (ha.trans hz.1.1))
   exact ⟨hρ, hS, hq₀, hB⟩
 
-
-private theorem integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_tests
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_tests
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
@@ -972,23 +524,23 @@ private theorem integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_test
   have hΩΩ₀ : Ω ⊆ Ω₀ := fun _ hz =>
     ⟨⟨haa.trans hz.1.1, hz.1.2.trans hcc⟩, hz.2⟩
   have hfClosed : LocallyLipschitzOn (Icc a c ×ˢ W) f :=
-    locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hWt hWJ
   have hf₀ : LocallyLipschitzOn Ω₀ f :=
     hfClosed.mono fun _ hz => ⟨⟨hz.1.1.le, hz.1.2.le⟩, hz.2⟩
   have hf : LocallyLipschitzOn Ω f := hf₀.mono hΩΩ₀
   obtain ⟨hρCont₀, hSCont₀, hqCont₀, hBCont₀⟩ :=
-    poleEndpoint_density_coefficients_continuousOn F hcar hreg b hbmem tau q hsigma
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_density_coefficients_continuousOn (htgt := htgt) F hcar hreg b hbmem tau q hsigma
       Phi R hR co kappa hF p hJ ha hbase rho hrho ell hconv x hWt hWJ
   have hρCont : ContinuousOn ρ Ω := hρCont₀.mono hΩΩ₀
   have hSCont : ContinuousOn S Ω := hSCont₀.mono hΩΩ₀
   have hqCont : ContinuousOn q₀ Ω := hqCont₀.mono hΩΩ₀
   have hBCont : ContinuousOn B Ω := hBCont₀.mono hΩΩ₀
-  have hHJ := ae_poleEndpoint_redLength_limit_hamilton_jacobi_time_chart
+  have hHJ := Compactness.Fields.Open.HalfLineMetricConvergenceData.ae_poleEndpoint_redLength_limit_hamilton_jacobi_time_chart
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co hcomplete hboundary
     kappa hF p hJ ha hbase rho hrho ell hconv x hW hWt hWJ
-  obtain ⟨m, e, he⟩ := Integral.Measure.exists_measurePreserving_prod_modelHaar_euclidean
+  obtain ⟨m, e, he⟩ := Analysis.Integration.Measure.exists_measurePreserving_prod_modelHaar_euclidean
     (E := E)
   have hweak : ∀ v : ℝ × E → ℝ, LocallyLipschitzOn Ω v →
       HasCompactSupport v → tsupport v ⊆ Ω → (∀ z, 0 ≤ v z) →
@@ -997,7 +549,7 @@ private theorem integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_test
           B z (df z) (fderiv ℝ (fun y => v (z.1, y)) z.2)) ∂ν' := by
     intro v hv hvc hvs hvn
     have hvAll := hv.locallyLipschitz_of_tsupport_subset hΩ hvs
-    have htest := Analysis.integrable_and_integral_weak_log_nonneg_of_smooth_slice_tests
+    have htest := KappaSolutions.integrable_and_integral_weak_log_nonneg_of_smooth_slice_tests
       hΩ hf ρ S q₀ B hρCont hSCont hqCont hBCont e he
       (fun v hv hvc hvs hvn => hlog v hv hvc (hvs.trans hΩΩ₀) hvn)
       hv hvc hvs hvn
@@ -1034,28 +586,14 @@ private theorem integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_test
     exact hpos
   exact hweak ψ hψ hψc hψsupp hψnonneg
 
-
-private local instance timeCovectorNormedAddCommGroup : NormedAddCommGroup ((ℝ × E) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance timeCovectorNormedSpace : NormedSpace ℝ ((ℝ × E) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance timeDualNormedAddCommGroup :
-    NormedAddCommGroup (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance timeDualNormedSpace : NormedSpace ℝ (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 open scoped Interval
 
-private theorem poleEndpoint_density_transform_integrable
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_density_transform_integrable
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
     (ha : 1 < a)
@@ -1092,34 +630,22 @@ private theorem poleEndpoint_density_transform_integrable
           S z * (w z.1 * Real.exp (-f z))) * ψ z) ν ∧
       Integrable (fun z => ρ z * (w z.1 * Real.exp (-f z)) *
         deriv (fun t => ψ (t, z.2)) z.1) ν := by
-  dsimp only
+  intro f B ρ S n w ν
   let Ω₀ : Set (ℝ × E) := Ioo a c ×ˢ W
   let Ω : Set (ℝ × E) := Ioo a' c' ×ˢ W
-  let f : ℝ × E → ℝ := fun z => ell ((extChartAt I x).symm z.2, z.1)
-  let B := fun z : ℝ × E => chartGradientBilin (co.gInf (1 - z.1)) x
-    ((extChartAt I x).symm z.2)
-  let ρ := fun z : ℝ × E => chartDensity (co.gInf (1 - z.1)) x
-    ((extChartAt I x).symm z.2)
-  let S := fun z : ℝ × E => metricScalarAt (co.gInf (1 - z.1))
-    ((extChartAt I x).symm z.2)
-  let n : ℝ := Module.finrank ℝ E
-  let w : ℝ → ℝ := fun t => Real.exp (-(n / 2) * Real.log t -
-    (n / 2) * Real.log (4 * Real.pi))
   let u : ℝ × E → ℝ := fun z => w z.1 * Real.exp (-f z)
   let ν₀ : Measure (ℝ × E) := (volume : Measure ℝ).prod (modelHaar (E := E))
-  let ν : Measure (ℝ × E) := (volume.restrict (uIoc a' c')).prod
-    ((modelHaar (E := E)).restrict W)
   have hΩ₀ : IsOpen Ω₀ := isOpen_Ioo.prod hW
   have hΩ : IsOpen Ω := isOpen_Ioo.prod hW
   have hΩΩ₀ : Ω ⊆ Ω₀ := fun _ hz =>
     ⟨⟨haa.trans hz.1.1, hz.1.2.trans hcc⟩, hz.2⟩
   have hf₀ : LocallyLipschitzOn Ω₀ f :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    (Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hWt hWJ).mono
         (fun _ hz => ⟨⟨hz.1.1.le, hz.1.2.le⟩, hz.2⟩)
   have hf : LocallyLipschitzOn Ω f := hf₀.mono hΩΩ₀
-  obtain ⟨hρ₀, hS₀, hB₀⟩ := continuousOn_time_sub_chart_coefficients Phi R co
+  obtain ⟨hρ₀, hS₀, hB₀⟩ := Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_chart_coefficients (htgt := htgt) Phi R co
     rfl (fun _ ht => ht) ha x hWt
   have hρ : ContinuousOn ρ Ω := hρ₀.mono hΩΩ₀
   have hS : ContinuousOn S Ω := hS₀.mono hΩΩ₀
@@ -1183,7 +709,7 @@ private theorem poleEndpoint_density_transform_integrable
     hψc.of_isClosed_subset (isClosed_tsupport Aψ) hAψs
   have hspaceJoint : Integrable (fun z => ρ z * u z *
       B z (π (fderiv ℝ f z)) (π (fderiv ℝ ψ z))) ν₀ := by
-    have h := DifferentialGeometry.Analysis.integrable_clm_fderiv_of_tsupport_subset
+    have h := LocallyLipschitzOn.integrable_clm_fderiv_of_tsupport_subset
       (μ := ν₀) hΩ hf hAψ hAψc (hAψs.trans hψΩ)
     simpa only [Aψ, Cπ, ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply,
       ContinuousLinearMap.comp_apply, smul_apply, smul_eq_mul] using h
@@ -1201,9 +727,9 @@ private theorem poleEndpoint_density_transform_integrable
   have htimeJoint : Integrable (fun z =>
       ρ z * u z * (S z - n / (2 * z.1)) * ψ z -
         ρ z * u z * ψ z * fderiv ℝ f z (1, 0)) ν₀ :=
-    (DifferentialGeometry.Analysis.integrable_continuousOn_mul_test
+    (DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.integrable_continuousOn_mul_test
       (μ := ν₀) (hρuc.mul (hS.sub hnc)) hψ.continuous.continuousOn hψc hψΩ).sub
-      (DifferentialGeometry.Analysis.integrable_weighted_fderiv_apply_test
+      (LocallyLipschitzOn.integrable_weighted_fderiv_apply_test
         (μ := ν₀) hΩ hf hρuc hψ.continuous.continuousOn hψc hψΩ (1, 0))
   have htime : Integrable (fun z => ρ z *
       (deriv (fun t => w t * Real.exp (-f (t, z.2))) z.1 +
@@ -1217,7 +743,7 @@ private theorem poleEndpoint_density_transform_integrable
     apply hi.congr
     filter_upwards [hνdiff, hνmem] with z hz hzΩ
     have hwz : HasDerivAt w (-(n / (2 * z.1)) * w z.1) z.1 :=
-      DifferentialGeometry.Analysis.Parabolic.Euclidean.hasDerivAt_gaussian_normalization n
+      DifferentialGeometry.Analysis.Calculus.hasDerivAt_gaussian_normalization n
         (zero_lt_one.trans (ha.trans hzΩ.1.1))
     have hfz := hz.hasFDerivAt.comp_hasDerivAt z.1
         ((hasDerivAt_id z.1).prodMk (hasDerivAt_const z.1 z.2))
@@ -1229,8 +755,10 @@ private theorem poleEndpoint_density_transform_integrable
   have htest : Integrable (fun z => ρ z * (w z.1 * Real.exp (-f z)) *
       deriv (fun t => ψ (t, z.2)) z.1) ν := by
     have hi : Integrable (fun z => ρ z * u z * fderiv ℝ ψ z (1, 0)) ν := by
-      have hj := DifferentialGeometry.Analysis.integrable_weighted_test_fderiv_apply
-        (μ := ν₀) hρuc hψ hψc hψΩ (1, 0)
+      have hj := MeasureTheory.LocallyIntegrableOn.integrable_mul_fderiv_of_hasCompactSupport
+        (μ := ν₀) (Ω := Ω) (b := fun z => ρ z * u z) (φ := ψ)
+        (hρuc.locallyIntegrableOn hΩ.measurableSet) hΩ
+        hψ.locallyLipschitz.locallyLipschitzOn hψc hψΩ (1, 0)
       dsimp only [ν]
       rw [Measure.prod_restrict]
       exact hj.restrict
@@ -1240,11 +768,10 @@ private theorem poleEndpoint_density_transform_integrable
       rw [hsliceTime (hψdiff z)]
   exact ⟨hspace, htime, htest⟩
 
-
-private theorem poleEndpoint_density_time_conditions
-    (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+private theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_density_time_conditions
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
+    {bf : Compactness.Fields.BumpFamily Phi} {hsrc : Compactness.Fields.SourceIsSigmaCompact Phi} (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     {a c a' c' : ℝ} (ha : 1 < a) (haa : a < a') (hac : a' ≤ c')
     (x : P.M) {W : Set E} (hW : MeasurableSet W)
     (hWt : W ⊆ (extChartAt I x).target) :
@@ -1274,11 +801,11 @@ private theorem poleEndpoint_density_time_conditions
   have hregY : Iio (0 : ℝ) ⊆ (Y).D.regular := fun _ ht => ht
   have hchart (y : E) (hy : y ∈ W) :
       (extChartAt I x).symm y ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
-    Tensor.Coordinates.extChartAt_symm_mem_trivializationAt_baseSet (I := I) x (hWt hy)
+    Coordinates.Frame.extChartAt_symm_mem_trivializationAt_baseSet (I := I) x (hWt hy)
   have hrhoSmooth (y : E) (hy : y ∈ W) :
       ContDiffOn ℝ 1 (fun t => ρ (t, y)) (Icc a' c') := by
-    have hs := contDiffOn_chartDensity Phi co hregY x (hchart y hy)
-    exact (hs.comp (contDiffOn_const.sub contDiffOn_id) fun t ht =>
+    have hs := Compactness.Fields.Open.HalfLineMetricConvergenceData.contDiffOn_chartDensity (htgt := htgt) Phi co hregY x (hchart y hy)
+    exact (hs.comp (contDiffOn_const.sub contDiffOn_id) fun t (ht : t ∈ Icc a' c') =>
       sub_neg.mpr ((ha.trans haa).trans_le ht.1)).of_le (by simp)
   have hrho : ∀ᵐ y ∂μ,
       AbsolutelyContinuousOnInterval (fun t => ρ (t, y)) a' c' := by
@@ -1292,7 +819,7 @@ private theorem poleEndpoint_density_time_conditions
     filter_upwards [ae_restrict_mem hW] with y hy
     filter_upwards [ae_restrict_mem measurableSet_uIoc] with t ht
     have htmem : t ∈ Ioc a' c' := by simpa only [uIoc_of_le hac] using ht
-    exact (hasDerivAt_chartDensity_time_sub Phi co hregY (a := 1)
+    exact (Compactness.Fields.Open.HalfLineMetricConvergenceData.hasDerivAt_chartDensity_time_sub (htgt := htgt) Phi co hregY (a := 1)
       ((ha.trans haa).trans htmem.1) x (hchart y hy)).deriv
   have hwAt {t : ℝ} (ht : 0 < t) : ContDiffAt ℝ 1 w t :=
     ((contDiffAt_const.mul (Real.contDiffAt_log.mpr ht.ne')).sub contDiffAt_const).exp
@@ -1313,19 +840,18 @@ private theorem poleEndpoint_density_time_conditions
       HasDerivAt w (-(n / (2 * t)) * w t) t := by
     filter_upwards [ae_restrict_mem measurableSet_uIoc] with t ht
     have htmem : t ∈ Ioc a' c' := by simpa only [uIoc_of_le hac] using ht
-    exact Analysis.Parabolic.Euclidean.hasDerivAt_gaussian_normalization n
+    exact DifferentialGeometry.Analysis.Calculus.hasDerivAt_gaussian_normalization n
       (zero_lt_one.trans ((ha.trans haa).trans htmem.1))
   exact ⟨hrho, hrhoDeriv, hw, hwLip, hwTime, hwDeriv⟩
 
-
-theorem integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
@@ -1385,26 +911,26 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequa
   have hΩΩ₀ : Ω ⊆ Ω₀ := fun _ hz =>
     ⟨⟨haa.trans hz.1.1, hz.1.2.trans hcc⟩, hz.2⟩
   have hf₀ : LocallyLipschitzOn Ω₀ f :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    (Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hWt hWJ).mono
         (fun _ hz => ⟨⟨hz.1.1.le, hz.1.2.le⟩, hz.2⟩)
   have hfTime : ∀ᵐ y ∂μ, LocallyLipschitzOn (uIcc a' c') (fun t => f (t, y)) := by
     simpa only [uIcc_of_le hac] using
-      ae_locallyLipschitzOn_poleEndpoint_redLength_limit_time_slice
+      Compactness.Fields.Open.HalfLineMetricConvergenceData.ae_locallyLipschitzOn_poleEndpoint_redLength_limit_time_slice (htgt := htgt)
         F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
         rho hrho ell hconv x hW.measurableSet hWt hWJ haa.le hcc.le
   have hfDiff : ∀ᵐ z ∂(volume.restrict (uIoc a' c')).prod μ,
       DifferentiableAt ℝ (fun t => f (t, z.2)) z.1 ∧
       DifferentiableAt ℝ (fun y => f (z.1, y)) z.2 := by
     simpa only [uIoc_of_le hac] using
-      ae_differentiableAt_poleEndpoint_redLength_limit_slices
+      Compactness.Fields.Open.HalfLineMetricConvergenceData.ae_differentiableAt_poleEndpoint_redLength_limit_slices (htgt := htgt)
         F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
         rho hrho ell hconv x hW hWt hWJ haa hcc
   obtain ⟨hρTime, hρDeriv, hw, hwLip, hwTime, hwDeriv⟩ :=
-    poleEndpoint_density_time_conditions F hcar hreg b hbmem tau q hsigma
+    Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_density_time_conditions (htgt := htgt) F hcar hreg b hbmem tau q hsigma
       Phi R co (c := c) ha haa hac x hW.measurableSet hWt
-  obtain ⟨hspace, htime, htest⟩ := poleEndpoint_density_transform_integrable
+  obtain ⟨hspace, htime, htest⟩ := Compactness.Fields.Open.HalfLineMetricConvergenceData.poleEndpoint_density_transform_integrable (htgt := htgt)
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha hbase
     rho hrho ell hconv x hW hWt hWJ haa hac hcc ψ hψ hψc hψsupp
   have hψBoundary : ∀ᵐ y ∂μ, ψ (a', y) = 0 ∧ ψ (c', y) = 0 := by
@@ -1422,7 +948,7 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequa
             (fderiv ℝ (fun y => v (z.1, y)) z.2))
         ∂(volume.restrict (uIoc a' c')).prod μ := by
     simpa only [uIoc_of_le hac] using
-      integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_tests
+      Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_logarithmic_residual_nonneg_of_smooth_tests
         F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co
         hcomplete hboundary kappa hF p hJ ha hbase rho hrho ell hconv
         x hW hWt hWJ hlog haa hcc v hv hvc hvs hvn
@@ -1439,14 +965,14 @@ theorem integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequa
     ring
   simpa only [uIoc_of_le hac, hnorm] using hfinal
 
-theorem integrable_and_integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_and_integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
-    (hcomplete : MetricComplete
-      ({ P with metric := co.gInf 0 } : PointedRiemannianManifold I))
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
+    (hcomplete : Compactness.CheegerGromov.Pointed.MetricComplete
+      ({ P with metric := co.gInf 0 } : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold I))
     (hboundary : BoundarylessManifold I P.M)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
@@ -1510,12 +1036,12 @@ theorem integrable_and_integral_poleEndpoint_redDensity_limit_subsolution_of_log
   have hΩΩ₀ : Ω ⊆ Ω₀ := fun _ hz =>
     ⟨⟨haa.trans hz.1.1, hz.1.2.trans hcc⟩, hz.2⟩
   have hf₀ : LocallyLipschitzOn Ω₀ f :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    (Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hWt hWJ).mono
         (fun _ hz => ⟨⟨hz.1.1.le, hz.1.2.le⟩, hz.2⟩)
   have hf : LocallyLipschitzOn Ω f := hf₀.mono hΩΩ₀
-  obtain ⟨hρ₀, _, hB₀⟩ := continuousOn_time_sub_chart_coefficients Phi R co
+  obtain ⟨hρ₀, _, hB₀⟩ := Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_chart_coefficients (htgt := htgt) Phi R co
     rfl (fun _ ht => ht) ha x hWt
   have hρ : ContinuousOn ρ Ω := hρ₀.mono hΩΩ₀
   have hB : ContinuousOn B Ω := hB₀.mono hΩΩ₀
@@ -1531,7 +1057,7 @@ theorem integrable_and_integral_poleEndpoint_redDensity_limit_subsolution_of_log
       0 ≤ ∫ z, w z * (fderiv ℝ v z (1, 0) +
         B z (π (fderiv ℝ f z)) (π (fderiv ℝ v z))) ∂ν₀ := by
     have hv1 : ContDiff ℝ 1 v := hv.of_le (by simp)
-    have h := integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
+    have h := Compactness.Fields.Open.HalfLineMetricConvergenceData.integral_poleEndpoint_redDensity_limit_subsolution_of_logarithmic_inequality
       F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co
       hcomplete hboundary kappa hF p hJ ha hbase rho hrho ell hconv
       x hW hWt hWJ hlog haa hac hcc v hv1 hvc hvs hvn
@@ -1547,9 +1073,9 @@ theorem integrable_and_integral_poleEndpoint_redDensity_limit_subsolution_of_log
       simpa only [π, ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply,
         one_mul, zero_mul, add_zero] using heq
     exact heq'.symm ▸ h
-  obtain ⟨d, e, he⟩ := exists_measurePreserving_prod_modelHaar_euclidean (E := E)
+  obtain ⟨d, e, he⟩ := Analysis.Integration.Measure.exists_measurePreserving_prod_modelHaar_euclidean (E := E)
   obtain ⟨hInt, hnonneg⟩ :=
-    Analysis.integrable_and_integral_density_residual_nonneg_of_smooth_tests
+    KappaSolutions.integrable_and_integral_density_residual_nonneg_of_smooth_tests
       hΩ hf w B hw hB π ν₀ e he hweak hψ hψc hψsupp hψnonneg
   have hψ₀ : LocallyLipschitzOn Ω₀ ψ :=
     (hψ.locallyLipschitz_of_tsupport_subset hΩ hψsupp).locallyLipschitzOn
@@ -1567,12 +1093,12 @@ theorem integrable_and_integral_poleEndpoint_redDensity_limit_subsolution_of_log
         one_mul, zero_mul, add_zero] using heq
     exact heq' ▸ hnonneg
 
-theorem integrable_poleEndpoint_redDensity_limit_chart_residual
+theorem _root_.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineMetricConvergenceData.integrable_poleEndpoint_redDensity_limit_chart_residual
     [ConnectedSpace P.M]
-    (Phi : PointedCGHMaps Y P phi)
+    (Phi : Compactness.Foundations.PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
-    (bf : BumpFamily Phi) (hsrc : SourceIsSigmaCompact Phi) (htgt : TargetIsSigmaCompact Phi)
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
+    (bf : Compactness.Fields.BumpFamily Phi) (hsrc : Compactness.Fields.SourceIsSigmaCompact Phi) (htgt : Compactness.Fields.TargetIsSigmaCompact Phi)
+    (co : Compactness.Fields.Open.HalfLineMetricConvergenceData Phi R bf hsrc)
     (kappa : ℕ → ℝ) (hF : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
     (p : F.M) {J : Set P.M} (hJ : IsCompact J) {a c A : ℝ}
     (ha : 1 < a)
@@ -1618,12 +1144,12 @@ theorem integrable_poleEndpoint_redDensity_limit_chart_residual
   have hΩΩ₀ : Ω ⊆ Ω₀ := fun _ hz =>
     ⟨⟨haa.trans hz.1.1, hz.1.2.trans hcc⟩, hz.2⟩
   have hf₀ : LocallyLipschitzOn Ω₀ f :=
-    (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
+    (Compactness.Fields.Open.HalfLineMetricConvergenceData.locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart (htgt := htgt)
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha.le hbase
       rho hrho ell hconv x hWt hWJ).mono
         (fun _ hz => ⟨⟨hz.1.1.le, hz.1.2.le⟩, hz.2⟩)
   have hf : LocallyLipschitzOn Ω f := hf₀.mono hΩΩ₀
-  obtain ⟨hρ₀, _, hB₀⟩ := continuousOn_time_sub_chart_coefficients Phi R co
+  obtain ⟨hρ₀, _, hB₀⟩ := Compactness.Fields.Open.HalfLineMetricConvergenceData.continuousOn_time_sub_chart_coefficients (htgt := htgt) Phi R co
     rfl (fun _ ht => ht) ha x hWt
   have hρ : ContinuousOn ρ Ω := hρ₀.mono hΩΩ₀
   have hB : ContinuousOn B Ω := hB₀.mono hΩΩ₀
@@ -1634,7 +1160,7 @@ theorem integrable_poleEndpoint_redDensity_limit_chart_residual
         continuousOn_const
     exact ne_of_gt (zero_lt_one.trans ((ha.trans haa).trans hz.1.1))
   have hw : ContinuousOn w Ω := hρ.mul hdensity
-  have hInt := Analysis.integrable_density_residual
+  have hInt := KappaSolutions.integrable_density_residual
     hΩ hf w B hw hB π ν₀ hψ hψc hψsupp
   have hψ₀ : LocallyLipschitzOn Ω₀ ψ :=
     (hψ.locallyLipschitz_of_tsupport_subset hΩ hψsupp).locallyLipschitzOn
@@ -1642,4 +1168,4 @@ theorem integrable_poleEndpoint_redDensity_limit_chart_residual
 
 end HalfLineMetricConvergenceData
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions

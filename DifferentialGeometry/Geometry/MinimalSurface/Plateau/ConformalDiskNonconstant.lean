@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
-import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
-import Mathlib.Analysis.Calculus.MeanValue
+module
 
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
 
+public section
 
 noncomputable section
 
@@ -14,9 +16,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
 
 theorem IsConformalMinimizingDisk.nonconstant
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
@@ -42,7 +41,7 @@ theorem IsConformalMinimizingDisk.nonconstant
       simp
     rw [hz] at he
     exact abs_eq_zero.mp ((mul_eq_zero.mp he.symm).resolve_right
-      (ne_of_gt (riemannianCurveSpeed_pos g (hγ.immersed (φ θ)))))
+      (ne_of_gt (Real.sqrt_pos.mpr (g.pos _ _ (hγ.immersed (φ θ))))))
   have he := is_const_of_deriv_eq_zero (hφ.differentiable (by simp)) hder (2 * Real.pi) 0
   have hh := hp 0
   rw [zero_add, he] at hh

@@ -1,25 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSliceTerminal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSliceTerminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
+
+public section
+
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Filter
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_event
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :
-    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
+    ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ DifferentialGeometry.Geometry.Neck.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
       (p₀ : CutoffParameters) (δbound ρbound : ℝ) {p : CutoffParameters}
@@ -32,7 +34,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       Λ ≤ (H.toHistory.event j).incoming.flow.scalar t y →
       Λ ≤ (H.toHistory.event j).incoming.flow.scalar t y * t →
       (∀ x, q < (H.toHistory.event j).incoming.flow.scalar t x →
-        ∃ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+        ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.metric t)
           ε C1 C2 x, W.capTubeHasNeckChart ε) →
       H.EventSlabsDerivative Ctime q j.castSucc →
       (H.toHistory.event j).incoming.DerivativeBoundBefore Ctime q t →
@@ -40,7 +42,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       H.EventSlabsPinched phi → H.NoncollapsedBefore κ ρ t →
       Λ ≤ ρ * Real.sqrt ((H.toHistory.event j).incoming.flow.scalar t y) →
       ¬ H.CapWindowPoint records j.castSucc y t Dcap θ →
-      ∀ z ∈ riemannianBallOf ((H.toHistory.event j).incoming.flow.base.metric t) y
+      ∀ z ∈ riemannianBallOf ((H.toHistory.event j).incoming.flow.metric t) y
         (A / Real.sqrt ((H.toHistory.event j).incoming.flow.scalar t y)),
         (H.toHistory.event j).incoming.flow.scalar t z ≤
           Q * (H.toHistory.event j).incoming.flow.scalar t y := by
@@ -59,7 +61,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
 
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_event
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
-    {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (H : ℕ → RetainedCoreHistory.{u})
     (p₀ : ℕ → CutoffParameters) (δbound ρbound : ℕ → ℝ) {p : ℕ → CutoffParameters}
     (records : ∀ n (i : Fin (H n).eventCount), GeometricCutoffRecord (H n).toHistory i (p n))
@@ -76,8 +78,8 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (hRt : Tendsto (fun n => ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) (y n) *
       t n) atTop atTop)
     (hW : ∀ n x, q n < ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) x →
-      ∃ W : SpatialCanonicalWitness
-        (((H n).toHistory.event (j n)).incoming.flow.base.metric (t n)) ε C1 C2 x,
+      ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+        (((H n).toHistory.event (j n)).incoming.flow.metric (t n)) ε C1 C2 x,
         W.capTubeHasNeckChart ε)
     (hslabs : ∀ n, (H n).EventSlabsDerivative Ctime (q n) (j n).castSucc)
     (hder : ∀ n, ((H n).toHistory.event (j n)).incoming.DerivativeBoundBefore Ctime (q n) (t n))
@@ -89,7 +91,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (D θ : ℕ → ℝ) (hD : Tendsto D atTop atTop) (hθ : ∀ n, θ₀ ≤ θ n)
     (hnot : ∀ n, ¬ (H n).CapWindowPoint (records n) (j n).castSucc (y n) (t n) (D n) (θ n)) :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
-      ∀ z ∈ riemannianBallOf (((H n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (y n)
+      ∀ z ∈ riemannianBallOf (((H n).toHistory.event (j n)).incoming.flow.metric (t n)) (y n)
         (A / Real.sqrt (((H n).toHistory.event (j n)).incoming.flow.scalar (t n) (y n))),
         ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((H n).toHistory.event (j n)).incoming.flow.scalar (t n) (y n) := by
@@ -105,4 +107,4 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     (j n) (ht n) (hts n) (y n) (q n) (ρ n) (hq n) (hqy n) hn3 hn4 (hW n) (hslabs n) (hder n)
     (hgrad n) (hpinch n) (hnc n) hn5 (fun hcw => hnot n (hcw.mono hn6 (hθ n)))
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

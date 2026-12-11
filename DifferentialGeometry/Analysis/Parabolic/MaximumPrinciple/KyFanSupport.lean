@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
-import DifferentialGeometry.Analysis.Spectral.LowerKyFan
-import DifferentialGeometry.Geometry.Connection.NormalSection
+module
 
-noncomputable section
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
+public import DifferentialGeometry.Analysis.InnerProductSpace.LowerKyFan
+public import DifferentialGeometry.Geometry.Connection.NormalSection
+
+public section
+
+section
 
 open Bundle CovariantDerivative Filter Set
 open scoped Manifold ContDiff Topology InnerProductSpace BigOperators
@@ -26,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V]
 
 theorem nonempty_parabolicUpperSupportAt_lowerKyFanSum_of_evolution
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (hcov : cov.IsMetricCompatible)
     {T t : ℝ} (hT : 0 < T) (ht : t ∈ Icc 0 T)
@@ -36,11 +40,11 @@ theorem nonempty_parabolicUpperSupportAt_lowerKyFanSum_of_evolution
     (x : M) (hx : I.IsInteriorPoint x)
     (X : ℝ → (y : M) → TangentSpace I y)
     (reaction : V x →L[ℝ] V x) (hreaction : reaction.IsPositive)
-    (hGconn : G.connection t = LeviCivita (G.metric t))
+    (hGconn : G.connection t = leviCivitaConnection (G.metric t))
     (hAt : DifferentiableAt ℝ (fun q => A q x) t)
     (hevolution : deriv (fun q => A q x) t =
       rawBundleEndomorphismConnLap (G.metric t) cov (fun y => A t y) x +
-        HomConnectionGen.homBundleCovariantDerivativeGen
+        HomBundle.General.homBundleCovariantDerivativeGen
           I M F V F V cov cov (fun y => A t y) x (X t x) + reaction) :
     let _ : ∀ y, FiniteDimensional ℝ (V y) :=
       fun y => VectorBundle.finiteDimensional ℝ F V y
@@ -102,7 +106,7 @@ theorem nonempty_parabolicUpperSupportAt_lowerKyFanSum_of_evolution
       (fun i => by rw [hvx i]; exact heigen i) hvNormal hunit
     have hresidual : deriv (fun q => A q x) t -
         rawBundleEndomorphismConnLap (G.metric t) cov (fun y => A t y) x -
-          HomConnectionGen.homBundleCovariantDerivativeGen
+          HomBundle.General.homBundleCovariantDerivativeGen
             I M F V F V cov cov (fun y => A t y) x (X t x) = reaction := by
       rw [hevolution]
       abel

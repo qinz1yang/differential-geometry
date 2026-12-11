@@ -6,7 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Curve
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.Curve
+
+@[expose] public section
 
 /-!
 # Gluing arcs
@@ -52,11 +58,11 @@ namespace Schoenflies
 /-! ### The two halves of the parameter interval -/
 
 /-- The lower half of the parameter interval, where the first arc runs. -/
-def lowerHalf : Set ℝ := Icc 0 (1 / 2)
+noncomputable def lowerHalf : Set ℝ := Icc 0 (1 / 2)
 
 /-- The upper half of the parameter interval, where the second arc runs. The two halves
 overlap in the midpoint: that is the seam. -/
-def upperHalf : Set ℝ := Icc (1 / 2) 1
+noncomputable def upperHalf : Set ℝ := Icc (1 / 2) 1
 
 theorem lowerHalf_subset_I : lowerHalf ⊆ I := Icc_subset_Icc le_rfl (by norm_num)
 

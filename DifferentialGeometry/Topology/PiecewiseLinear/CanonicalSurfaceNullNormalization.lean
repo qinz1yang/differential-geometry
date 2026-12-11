@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceSplit
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceSplit
+
+@[expose] public section
 
 open Set Topology
 
@@ -35,7 +39,7 @@ theorem IsCanonicalSurface.exists_window_null_normalization [DecidableEq E3]
     (he : ({u, v} : Finset E3) ∈ K.faces)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' (h '' D {u, v}) (h '' Dbd {u, v}) W
       (interior (h '' C u ∪ h '' C v)) P')
-    (havoid : ∀ k : ℤ, Disjoint (φ '' S k) ({h u, h v} : Set E3)) (h303 : Moise303)
+    (havoid : ∀ k : ℤ, Disjoint (φ '' S k) ({h u, h v} : Set E3)) (h303 : SeparationPreservingAnnularSplit)
     {X : ℤ → Geometry.SimplicialComplex ℝ E3}
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T''
       (interior (h '' C u ∪ h '' C v)) P' (h u) (h v))
@@ -56,7 +60,7 @@ theorem IsCanonicalSurface.exists_window_null_normalization [DecidableEq E3]
       towerSurface T'' (fun j => (Y j).space) P' ∩ F =
         towerSurface T'' (fun j => (X j).space) P' ∩ F := by
   induction hn : windowNullRank X T'' window using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hz : n = 0
     · exact ⟨X, hX, hn.trans hz, Relation.ReflTransGen.refl, fun _ => rfl, rfl⟩
     · have hpos : 0 < windowNullRank X T'' window := hn ▸ Nat.pos_of_ne_zero hz

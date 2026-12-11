@@ -1,47 +1,38 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
+module
 
-/-!
-# The capped solid tori on the filling disc
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCover
 
-Lane N2f, side model, step 7 (germ data). The solid torus of side `t` is `germSolid S t (x, u) =
-solMap (x, u)` on the filling disc `discPlanarBase 1` of radius `3`. The torus holonomy `sideHol`
-is `(a, b) ↦ (b⁻¹, b^(e₀ d) a^(e₁))`. On the collar of the disc of depth `s < 1/3` the solid torus
-reads the host collar of the port `sidePort` at depth `s` through `sideHol`
-(`germSolid_collar`), and for `s` below the collar width of the split data it is the side collar of
-the port in the cut carrier (`liftMap_eq_sideCollar`). The solid torus is injective, it covers the
-cap and the core points of the split region on its side, its values are cap points or core points of
-the split region, and the two solid tori meet only on their boundary tori.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open SplitTube
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily
 
 def germHol (k e : ℤ) (he : e = 1 ∨ e = -1) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where
   toFun p := (p.2⁻¹, p.2 ^ k * p.1 ^ e)
   invFun p := ((p.2 * (p.1⁻¹ ^ k)⁻¹) ^ e, p.1⁻¹)
   left_inv p := by
-    simp only [inv_inv, mul_inv_cancel_comm, zpow_zpow_unit he]
+    simp only [inv_inv, mul_inv_cancel_comm, DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he]
   right_inv p := by
     refine Prod.ext (inv_inv _) ?_
     change p.1⁻¹ ^ k * ((p.2 * (p.1⁻¹ ^ k)⁻¹) ^ e) ^ e = p.2
-    rw [zpow_zpow_unit he, mul_comm p.2, mul_inv_cancel_left]
+    rw [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he, mul_comm p.2, mul_inv_cancel_left]
   contMDiff_toFun :=
-    (contMDiff_snd.inv).prodMk (((contMDiff_circle_zpow' k).comp contMDiff_snd).mul
-      ((contMDiff_circle_zpow' e).comp contMDiff_fst))
+    (contMDiff_snd.inv).prodMk (((Circle.contMDiff_zpow k).comp contMDiff_snd).mul
+      ((Circle.contMDiff_zpow e).comp contMDiff_fst))
   contMDiff_invFun :=
-    ((contMDiff_circle_zpow' e).comp (contMDiff_snd.mul
-      (((contMDiff_circle_zpow' k).comp contMDiff_fst.inv).inv))).prodMk contMDiff_fst.inv
+    ((Circle.contMDiff_zpow e).comp (contMDiff_snd.mul
+      (((Circle.contMDiff_zpow k).comp contMDiff_fst.inv).inv))).prodMk contMDiff_fst.inv
 
 theorem germHol_apply (k e : ℤ) (he : e = 1 ∨ e = -1) (p : Torus) :
     germHol k e he p = (p.2⁻¹, p.2 ^ k * p.1 ^ e) :=
@@ -62,12 +53,6 @@ def collarHol (k e : ℤ) (he : e = 1 ∨ e = -1) :
       contMDiff_snd).prodMk
       (contMDiff_snd.comp ((germHol k e he).symm.contMDiff.comp contMDiff_fst)))
 
-theorem halfPoint_coord (σ : EuclideanHalfSpace 1) : halfPoint (σ.val 0) σ.2 = σ := by
-  apply Subtype.ext
-  ext i
-  fin_cases i
-  rfl
-
 theorem collarDepth_three_sub (s : ℝ) : collarDepth (3 - 3 * s / 2) = s := by
   unfold collarDepth
   ring
@@ -78,7 +63,7 @@ theorem norm_three_sub_smul {s : ℝ} (hs : s < 2) (θ : Circle) :
 
 section Collar
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
 
 def sideHol : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
@@ -89,15 +74,15 @@ theorem hostPt_collar_of_lt (l : Fin 3) (θ ν : Circle) {s : ℝ} (hs : 0 ≤ s
     (hδ : s < (E.splitData h).δ) :
     E.hostPt h (planarCollarFormula 3 l ((θ : ℂ), s)) ν =
       E.toTorus.sideCollar (E.standardPort (E.hostPiece j b) h.2.1 l).val
-        ((θ, ν), halfPoint s hs) := by
-  have hp : ((θ, ν), halfPoint s hs) ∈ halfCollarSource := hs1
+        ((θ, ν), halfSpacePoint s hs) := by
+  have hp : ((θ, ν), halfSpacePoint s hs) ∈ halfCollarSource := hs1
   have e1 := TorusPresentation.pieceCollar_apply E.toTorus (E.hostPiece j b)
     (E.standardPort (E.hostPiece j b) h.2.1 l) hp
-  have e2 := (E.splitData h).hH l ((θ, ν), halfPoint s hs) hp hδ
+  have e2 := (E.splitData h).hH l ((θ, ν), halfSpacePoint s hs) hp hδ
   rw [← e1, e2]
   change ((E.splitData h).ΘH (clampPants (planarCollarFormula 3 l ((θ : ℂ), s)), ν) :
       E.toTorus.cutCarrier.Carrier) =
-    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfPoint s hs), ν) :
+    ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar l (θ, halfSpacePoint s hs), ν) :
       E.toTorus.cutCarrier.Carrier)
   rw [pantsCollar_eq l hs hs1]
 
@@ -105,7 +90,7 @@ theorem liftMap_eq_sideCollar (t : Bool) (θ u : Circle) {s : ℝ} (hs : 0 ≤ s
     (hδ : s < (E.splitData h).δ) :
     (E.splitCharts h hlin).liftMap t ((3 - 3 * s / 2 : ℝ) • (θ : ℂ), u) =
       E.toTorus.cutMap (E.toTorus.sideCollar (E.portSide' h t)
-        (E.sideHol h hlin (θ, u), halfPoint s hs)) := by
+        (E.sideHol h hlin (θ, u), halfSpacePoint s hs)) := by
   have hn := norm_three_sub_smul (s := s) (by linarith) θ
   rw [SplitCharts.liftMap_of_gt _ t (by rw [hn]; linarith)]
   unfold SplitCharts.liftH
@@ -117,14 +102,14 @@ theorem liftMap_eq_sideCollar (t : Bool) (θ u : Circle) {s : ℝ} (hs : 0 ≤ s
 
 end Collar
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation (NoCuts.carrier Q)}
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation (Geometrization.carrier Q)}
   {j : Fin E.toTorus.pairing.count} {b : Bool} {h : E.IsSplitSeam j b} {hlin : E.IsLinearSeam j}
   {N : ClosedOrientedManifold.{u} 3}
   {K : SphericalCapping Q.toClosedOrientedManifold N (E.splitSeamTube j b h hlin)}
 
 theorem norm_embedding_le (x : (discPlanarBase.{u} 1).surface.Carrier) :
     ‖(discPlanarBase.{u} 1).embedding x‖ ≤ 3 :=
-  (mem_discSet_iff _).mp x.2
+  (mem_discSet_iff.{u} _).mp x.2
 
 theorem embedding_injective : Injective (discPlanarBase.{u} 1).embedding :=
   (discPlanarBase.{u} 1).isSmoothEmbedding.isEmbedding.injective
@@ -134,7 +119,7 @@ theorem embedding_clampDisc {z : ℂ} (hz : ‖z‖ ≤ 3) :
   congrArg ULift.down (clampDisc_val hz)
 
 theorem embedding_collar (θ : Circle) {s : ℝ} (hs : 0 ≤ s) (hs1 : s < 1) :
-    (discPlanarBase.{u} 1).embedding ((discPlanarBase.{u} 1).collar 0 (θ, halfPoint s hs)) =
+    (discPlanarBase.{u} 1).embedding ((discPlanarBase.{u} 1).collar 0 (θ, halfSpacePoint s hs)) =
       (3 - 3 * s / 2 : ℝ) • (θ : ℂ) := by
   rw [discCollar_eq hs hs1]
   exact embedding_clampDisc (by rw [norm_three_sub_smul (by linarith)]; linarith)
@@ -161,7 +146,7 @@ theorem germSolid_injective (t : Bool) : Injective (germSolid S t) := by
   exact Prod.ext (embedding_injective e1) e2
 
 theorem germSolid_collar (t : Bool) (p : Torus) (s : ℝ) (hs : 0 ≤ s) (hs3 : s < 1 / 3) :
-    germSolid S t ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs), p.2) =
+    germSolid S t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
       coreMap K (E.hostMap h (planarCollarFormula 3 (sidePort (E.hostSide h) t)
         (((E.sideHol h hlin p).1 : ℂ), 1 * s), (E.sideHol h hlin p).2)) := by
   have hn := norm_three_sub_smul (s := s) (by linarith) p.1
@@ -204,4 +189,4 @@ theorem germSolid_boundary_of_eq (q q' : (discPlanarBase.{u} 1).surface.Carrier 
     (norm_embedding_le q'.1) he
   exact ⟨onSolidBoundary_of_norm h1, onSolidBoundary_of_norm h2⟩
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

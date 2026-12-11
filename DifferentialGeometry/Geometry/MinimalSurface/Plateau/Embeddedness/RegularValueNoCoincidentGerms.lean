@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileFiniteCriticalSet
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CoincidentGermClosure
-import DifferentialGeometry.Topology.Maps.ProperCollisionProjection
-import DifferentialGeometry.Topology.Maps.LocalCoincidentGerms
-import DifferentialGeometry.Geometry.EuclideanDisk.FinitePunctures
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.FinitePunctures
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.CoincidentGermClosure
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FiniteFibers
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileFiniteCriticalSet
+public import DifferentialGeometry.Topology.Maps.LocalCoincidentGerms
+public import DifferentialGeometry.Topology.Maps.ProperCollisionProjection
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,13 +15,10 @@ noncomputable section
 open Bundle Filter Manifold Set Metric TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Metric
-open DifferentialGeometry.Geometry.Metric.BarrierProfile
 open scoped Manifold ContDiff Topology
 
-namespace DiskRegularity.ConsumerAudit
+namespace DiskRegularity
 
--- Private receiving mechanics for the supplied original disk and extension.
--- The final profile consumer discharges both rank and singleton assumptions.
 private theorem isLocallyInjective_regular_value_restriction
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
@@ -175,7 +174,7 @@ private theorem regular_value_coincident_germs_isClosed
   have hneC : (p.1.1.val : ℂ) ≠ (p.1.2.val : ℂ) :=
     fun h => hne p (Subtype.ext h)
   have hgerm :=
-    CuspIncompressibility.ConsumerAudit.morrey_image_germs_eq_of_regular_interior_collision_limit
+    CuspIncompressibility.morrey_image_germs_eq_of_regular_interior_collision_limit
       hq hd3 ha hb hneC hvalue
       (hrankInterior _ ha) (hrankInterior _ hb) hα hβ hgerms
   apply Filter.map_injective (Subtype.val_injective : Function.Injective (Subtype.val : V → M))
@@ -185,11 +184,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- The same original profile disk, restricted over its regular values, is proper
-and has no distinct coincident image germs. All removed fibers are finite;
-rank, analytic closure, openness and connectedness are derived for this literal
-restriction. No assertion of global rank or exclusion of transverse collisions
-is made. -/
 theorem profile_regular_value_restriction_no_coincident_germs
     (hd3 : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a)
@@ -199,11 +193,11 @@ theorem profile_regular_value_restriction_no_coincident_germs
     (hcontact : ∀ x : M, ρ x = 0 → ∀ v : TangentSpace 𝓘(ℝ, E) x,
       v ≠ 0 → 0 < hessFun g ρ x v v) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    let δ : M → ℝ := fun x => cutoff a (ρ x)
+    let δ : M → ℝ := fun x => Metric.smoothCutoff a (ρ x)
     let hδ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ δ :=
-      (cutoff_smooth a).contMDiff.comp hρ
+      (DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ
     let hU : ∀ x : M, x ∈ U ↔ 0 < δ x :=
-      fun x => (cutoff_pos_iff ha (ρ x)).symm
+      fun x => (DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha (ρ x)).symm
     let G := canonicalPositiveDomainMetric g hδ U hU
     ∀ (γU : freeLoop U) (q : C(closedDisk, U)),
       IsSmoothEmbeddedLoop (E := E) γU → IsMorreyDisk G γU q →
@@ -241,7 +235,7 @@ theorem profile_regular_value_restriction_no_coincident_germs
   have hR : IsOpen R := hV.preimage q.continuous
   have hconnected : IsPreconnected R := by
     change IsPreconnected (Dᶜ : Set closedDisk)
-    exact isPreconnected_closedDisk_compl_of_finite hD hDinner
+    exact ClosedBall.isPreconnected_closedDisk_compl_of_finite hD hDinner
   let : PreconnectedSpace R := Subtype.preconnectedSpace hconnected
   let : LocallyCompactSpace R := hR.locallyCompactSpace
   have hrank (z : closedDisk) (hz : q z ∈ V) :
@@ -280,4 +274,4 @@ theorem profile_regular_value_restriction_no_coincident_germs
     hsingle z₀ hz₀norm y.val (congrArg Subtype.val hxy.2.1).symm
   exact hxy.1 (Subtype.ext hy).symm
 
-end DiskRegularity.ConsumerAudit
+end DiskRegularity

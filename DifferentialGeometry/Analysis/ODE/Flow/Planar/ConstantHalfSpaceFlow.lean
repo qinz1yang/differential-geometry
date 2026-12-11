@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+public section
+
+section
 open Set Topology
 open scoped ContDiff
 

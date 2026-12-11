@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactAnisotropy
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactAnisotropy
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,10 +15,10 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Curvature Operator
-open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open Curvature Operator
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -155,7 +160,7 @@ theorem normalizedGradientRicciSoliton_potential_eq_three_div_two_of_compact_of_
           simp only [Pi.zero_apply, hlap x, mul_zero]] at hgreen
       simpa using hgreen
     have henergyIntegrable : Integrable (normGradSqFun (I := I) g f) mu :=
-      Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g (normGradSqFun_continuous (I := I) g f.contMDiff)
           (HasCompactSupport.of_compactSpace _)
     have hae : normGradSqFun (I := I) g f =ᵐ[mu] 0 :=

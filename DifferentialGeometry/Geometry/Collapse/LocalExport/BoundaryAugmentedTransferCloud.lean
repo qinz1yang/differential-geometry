@@ -1,26 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
+module
 
-/-!
-# The transfer layer, field `cloudy` (lane BAUG-C)
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
+public import DifferentialGeometry.Geometry.Collapse.Fibration.SlimCloud
+public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedStageData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 
-The spec field `cloudy` of `BoundaryEnhancedPlaneSpecV3` (FC27's (CS) for every selection of
-preimages) for the port table `portTable_BAUGC`, uniform in the stage, from the port clauses (M),
-(OWN), (TG value), (SEL), (LOC), (COV), (PRE) of `PortTargets v3.1` called at `(Γ, 5Σ/4, e')`
-(dry-run table in `build-logs/resume/state-BAUG-C.md`).
-
-* generic kernels `augmented_cloud_test_empty_BAUGC` (`J_∂(a) = ∅`) and
-  `augmented_bm_cloud_test_list_BAUGC` (one statement for every subsingleton list, `C = C_j + 2P_*`,
-  `e = e' + 2P_*θ`);
-* supply facts `augIntProj_stageProj_boundaryOriginalMap_BAUGC`, `stageProj_boundaryOriginalMap_inr_BAUGC`,
-  `rho_ratio_of_dist_lt_BAUGC` (`3ρ(a)/4 ≤ ρ(q) ≤ 5ρ(a)/4` on `D_a`),
-  `block_eq_boundaryBlock_of_mem_BAUGC`, `block_eq_zero_of_notMem_BAUGC`;
-* `cloud_local_BAUGC` (FC03 localization from (LOC) + (OWN)), `cloudy_at_point_BAUGC` (abstract plane),
-  `portTable_plane_eq_model_BAUGC`;
-* **`portTable_cloudy_BAUGC`**: the field `cloudy` of the port table;
-* consumer `transfer_numbers_BAUGC`: the numeric premises of the transfer (`cloudy`, `normal`) and of
-  the port called at `5Σ/4` from ProducerDP v3's numbers (`Σ < Γ/250`, `Σ < Γ³/(125(C_j + 2P_*))`,
-  `e < ΓΣ/100`, `16P_*θ ≤ e`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -28,9 +14,8 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology ENNReal
-open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
-open DifferentialGeometry GC.Endpoint DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -38,105 +23,98 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 section Kernel
 
 variable {M ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **(CS) for the augmented model with an empty list** (`J_∂(a) = ∅`): the closed graph test for
-`Φ^∂ = ι_int ∘ Ψ` with the left inverse `Pc ∘ pr_int`, when every boundary slot of the source map
-vanishes on the source set. -/
-theorem augmented_cloud_test_empty_BAUGC (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²))
-    (η : M → E) (D : Set M) (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) (Φb : κ → E → ℝ × ℝ)
-    (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖)
-    (hgraph : ∀ u, Pc (Ψ u) = u) (T : Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²)))
-    {x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)} (hx : x ∈ T) {c r Γ sg Cint eint : ℝ} (hc : 0 < c)
+theorem augmented_cloud_test_empty (F : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))
+    (η : M → E) (D : Set M) (Ψ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (Φb : κ → E → ℝ × ℝ)
+    (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖)
+    (hgraph : ∀ u, Pc (Ψ u) = u) (T : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)))
+    {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)} (hx : x ∈ T) {c r Γ sg Cint eint : ℝ} (hc : 0 < c)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200) (hCint : 0 < Cint)
     (hsgC : sg < Γ ^ 3 / (100 * Cint)) (heint : 0 ≤ eint) (heΓ : eint < Γ * sg / 100)
     (hrlo : 3 * sg / 4 ≤ r / c) (hrhi : r / c ≤ 5 * sg / 4)
-    (hΨreg : ∀ u ∈ closedBall (Pc (augIntProjCLM_BAUGC (c⁻¹ • x))) (r / c / Γ),
+    (hΨreg : ∀ u ∈ closedBall (Pc (augIntProjCLM (c⁻¹ • x))) (r / c / Γ),
       ContDiffAt ℝ 2 Ψ u)
-    (hΨ2 : ∀ u ∈ closedBall (Pc (augIntProjCLM_BAUGC (c⁻¹ • x))) (r / c / Γ),
+    (hΨ2 : ∀ u ∈ closedBall (Pc (augIntProjCLM (c⁻¹ • x))) (r / c / Γ),
       ‖iteratedFDeriv ℝ 2 Ψ u‖ ≤ Cint)
     (hlocal : ∀ y ∈ (fun z => c⁻¹ • z) '' T ∩ closedBall (c⁻¹ • x) (r / c / Γ),
-      ∃ q ∈ D, c⁻¹ • F q = y ∧ Pc (augIntProjCLM_BAUGC y) = η q)
+      ∃ q ∈ D, c⁻¹ • F q = y ∧ Pc (augIntProjCLM y) = η q)
     (hzero : ∀ q ∈ D, ∀ b, F q (Sum.inr b) = 0)
-    (hint : ∀ q ∈ D, ‖augIntProjCLM_BAUGC (c⁻¹ • F q) - Ψ (η q)‖ ≤ eint)
-    (hcover : ∀ u ∈ closedBall (Pc (augIntProjCLM_BAUGC (c⁻¹ • x))) (r / c / Γ),
+    (hint : ∀ q ∈ D, ‖augIntProjCLM (c⁻¹ • F q) - Ψ (η q)‖ ≤ eint)
+    (hcover : ∀ u ∈ closedBall (Pc (augIntProjCLM (c⁻¹ • x))) (r / c / Γ),
       ∃ q ∈ D, η q = u ∧ F q ∈ T) :
     hausdorffEDist (T ∩ ball x (r / Γ))
-      ((AffineSubspace.mk' x (fderiv ℝ (augmentedModel_BAUGC Ψ ∅ Φb)
-          (Pc (augIntProjCLM_BAUGC (c⁻¹ • x)))).range :
-          Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
+      ((AffineSubspace.mk' x (fderiv ℝ (augmentedModel Ψ ∅ Φb)
+          (Pc (augIntProjCLM (c⁻¹ • x)))).range :
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
         ENNReal.ofReal (Γ * r) := by
   classical
-  have hmodel : augmentedModel_BAUGC Ψ ∅ Φb = fun u => augIntInclCLM_BAUGC (κ := κ) (Ψ u) :=
-    augmentedModel_empty_BAUGC Ψ Φb
-  refine cloud_test_of_graph_coverage_BAUGC F η D (augmentedModel_BAUGC Ψ ∅ Φb)
-    (Pc.comp augIntProjCLM_BAUGC) (norm_comp_augIntProj_le_BAUGC Pc hPc)
-    (comp_augIntProj_augmentedModel_BAUGC Pc hgraph ∅ Φb) T hx hc hΓ hΓ1 hsg hsgΓ hCint hsgC heint
+  have hmodel : augmentedModel Ψ ∅ Φb = fun u => augIntInclCLM (κ := κ) (Ψ u) :=
+    augmentedModel_empty Ψ Φb
+  refine cloud_test_of_graph_coverage F η D (augmentedModel Ψ ∅ Φb)
+    (Pc.comp augIntProjCLM) (norm_comp_augIntProj_le Pc hPc)
+    (comp_augIntProj_augmentedModel Pc hgraph ∅ Φb) T hx hc hΓ hΓ1 hsg hsgΓ hCint hsgC heint
     heΓ hrlo hrhi (fun u hu => ?_) (fun u hu => ?_) hlocal (fun q hq => ?_) hcover
   · rw [hmodel]
-    exact (augIntInclCLM_BAUGC (ι := ι) (κ := κ)).contDiff.contDiffAt.comp u (hΨreg u hu)
+    exact (augIntInclCLM (ι := ι) (κ := κ)).contDiff.contDiffAt.comp u (hΨreg u hu)
   · rw [hmodel]
-    refine ((augIntInclCLM_BAUGC (ι := ι) (κ := κ)).norm_iteratedFDeriv_comp_left (hΨreg u hu)
+    refine ((augIntInclCLM (ι := ι) (κ := κ)).norm_iteratedFDeriv_comp_left (hΨreg u hu)
       le_rfl).trans ?_
-    calc ‖augIntInclCLM_BAUGC (ι := ι) (κ := κ)‖ * ‖iteratedFDeriv ℝ 2 Ψ u‖ ≤
+    calc ‖augIntInclCLM (ι := ι) (κ := κ)‖ * ‖iteratedFDeriv ℝ 2 Ψ u‖ ≤
           1 * Cint :=
-        mul_le_mul norm_augIntInclCLM_le_BAUGC (hΨ2 u hu) (norm_nonneg _) zero_le_one
+        mul_le_mul norm_augIntInclCLM_le (hΨ2 u hu) (norm_nonneg _) zero_le_one
       _ = Cint := one_mul _
-  · rw [dist_eq_norm, norm_eq_proj_of_slots_zero_BAUGC _ fun b => ?_, map_sub,
-      augIntProj_augmentedModel_BAUGC]
+  · rw [dist_eq_norm, norm_eq_proj_of_slots_zero _ fun b => ?_, map_sub,
+      augIntProj_augmentedModel]
     · exact hint q hq
-    · rw [PiLp.sub_apply, PiLp.smul_apply, hzero q hq b, smul_zero, augmentedModel_apply_inr_BAUGC,
-        augmentedBlocks_of_notMem_BAUGC Φb (Set.notMem_empty b), Pi.zero_apply, map_zero, sub_zero]
+    · rw [PiLp.sub_apply, PiLp.smul_apply, hzero q hq b, smul_zero, augmentedModel_apply_inr,
+        augmentedBlocks_of_notMem Φb (Set.notMem_empty b), Pi.zero_apply, map_zero, sub_zero]
 
-/-- **(CS) for the augmented (BM) model on a whole support list** (`J_∂(a)` a subsingleton; one
-statement for `J = ∅` and `J = {b₀}`): the interior inputs, the vanishing of unlisted slots, the
-listed slot `F_b = slot(𝓑(t_b))` and BCG02's value clause give the test with
-`C = C_int + 2P_*`, `e = e_int + 2P_*ϑ` (`R ≤ 1` when `J ≠ ∅`). -/
-theorem augmented_bm_cloud_test_list_BAUGC (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²))
-    (η : M → E) (D : Set M) (Ψ : E → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
+theorem augmented_bm_cloud_test_list (F : M → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))
+    (η : M → E) (D : Set M) (Ψ : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
     (hJ : J.Subsingleton) (cb : κ → ℝ) {R : ℝ} (hR : 0 < R) (hR1 : J.Nonempty → R ≤ 1)
     (Ar : κ → E →L[ℝ] ℝ) (z₀ : E) (hA : ∀ b ∈ J, ‖Ar b‖ ≤ 1)
-    (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖)
-    (hgraph : ∀ u, Pc (Ψ u) = u) (T : Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²)))
-    {x : BlockSpace (fun _ : ι ⊕ κ => ℝ²)} (hx : x ∈ T) {r Γ sg Cint eint ϑ : ℝ}
+    (Pc : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (hPc : ∀ z, ‖Pc z‖ ≤ ‖z‖)
+    (hgraph : ∀ u, Pc (Ψ u) = u) (T : Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)))
+    {x : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²)} (hx : x ∈ T) {r Γ sg Cint eint ϑ : ℝ}
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200) (hCint : 0 < Cint)
-    (hsgC : sg < Γ ^ 3 / (100 * (Cint + 2 * bmConst_BAUGC))) (heint : 0 ≤ eint) (hϑ : 0 ≤ ϑ)
-    (heΓ : eint + 2 * (bmConst_BAUGC * ϑ) < Γ * sg / 100)
+    (hsgC : sg < Γ ^ 3 / (100 * (Cint + 2 * bmConst))) (heint : 0 ≤ eint) (hϑ : 0 ≤ ϑ)
+    (heΓ : eint + 2 * (bmConst * ϑ) < Γ * sg / 100)
     (hrlo : 3 * sg / 4 ≤ r / R) (hrhi : r / R ≤ 5 * sg / 4)
-    (hΨreg : ∀ u ∈ closedBall (Pc (augIntProjCLM_BAUGC (R⁻¹ • x))) (r / R / Γ),
+    (hΨreg : ∀ u ∈ closedBall (Pc (augIntProjCLM (R⁻¹ • x))) (r / R / Γ),
       ContDiffAt ℝ 2 Ψ u)
-    (hΨ2 : ∀ u ∈ closedBall (Pc (augIntProjCLM_BAUGC (R⁻¹ • x))) (r / R / Γ),
+    (hΨ2 : ∀ u ∈ closedBall (Pc (augIntProjCLM (R⁻¹ • x))) (r / R / Γ),
       ‖iteratedFDeriv ℝ 2 Ψ u‖ ≤ Cint)
     (hlocal : ∀ y ∈ (fun z => R⁻¹ • z) '' T ∩ closedBall (R⁻¹ • x) (r / R / Γ),
-      ∃ q ∈ D, R⁻¹ • F q = y ∧ Pc (augIntProjCLM_BAUGC y) = η q)
+      ∃ q ∈ D, R⁻¹ • F q = y ∧ Pc (augIntProjCLM y) = η q)
     (hzero : ∀ q ∈ D, ∀ b ∉ J, F q (Sum.inr b) = 0)
-    (hint : ∀ q ∈ D, ‖augIntProjCLM_BAUGC (R⁻¹ • F q) - Ψ (η q)‖ ≤ eint)
+    (hint : ∀ q ∈ D, ‖augIntProjCLM (R⁻¹ • F q) - Ψ (η q)‖ ≤ eint)
     (t : κ → M → ℝ)
-    (hslotF : ∀ q ∈ D, ∀ b ∈ J, F q (Sum.inr b) = planeBlockEmbed_BAUGA (boundaryBlock (t b q)))
+    (hslotF : ∀ q ∈ D, ∀ b ∈ J, F q (Sum.inr b) = planeBlockEmbed (boundaryBlock (t b q)))
     (hval : ∀ q ∈ D, ∀ b ∈ J, |(t b q - cb b) / R - Ar b (η q - z₀)| < ϑ)
-    (hcover : ∀ u ∈ closedBall (Pc (augIntProjCLM_BAUGC (R⁻¹ • x))) (r / R / Γ),
+    (hcover : ∀ u ∈ closedBall (Pc (augIntProjCLM (R⁻¹ • x))) (r / R / Γ),
       ∃ q ∈ D, η q = u ∧ F q ∈ T) :
     hausdorffEDist (T ∩ ball x (r / Γ))
-      ((AffineSubspace.mk' x (fderiv ℝ (augmentedModel_BAUGC Ψ J (bmBlocks_BAUGC cb R Ar z₀))
-          (Pc (augIntProjCLM_BAUGC (R⁻¹ • x)))).range :
-          Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
+      ((AffineSubspace.mk' x (fderiv ℝ (augmentedModel Ψ J (bmBlocks cb R Ar z₀))
+          (Pc (augIntProjCLM (R⁻¹ • x)))).range :
+          Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
         ENNReal.ofReal (Γ * r) := by
-  have hP1 := one_le_bmConst_BAUGC
+  have hP1 := one_le_bmConst
   by_cases hJn : J.Nonempty
   · obtain ⟨b₀, hb₀⟩ := hJn
     have hR1' := hR1 ⟨b₀, hb₀⟩
     have hJeq : J = {b₀} := hJ.eq_singleton_of_mem hb₀
     subst hJeq
-    have hsgC' : sg < Γ ^ 3 / (100 * (Cint + 2 * (R * bmConst_BAUGC))) := by
+    have hsgC' : sg < Γ ^ 3 / (100 * (Cint + 2 * (R * bmConst))) := by
       refine lt_of_lt_of_le hsgC (div_le_div_of_nonneg_left (by positivity) (by positivity) ?_)
       nlinarith
-    exact augmented_bm_cloud_test_BAUGC norm_fderiv_boundaryBlock_le_bmConst_BAUGC
-      norm_fderiv_fderiv_boundaryBlock_le_bmConst_BAUGC F η D Ψ cb hR Ar z₀ (hA b₀ rfl) Pc hPc
+    exact augmented_bm_cloud_test norm_fderiv_boundaryBlock_le_bmConst
+      norm_fderiv_fderiv_boundaryBlock_le_bmConst F η D Ψ cb hR Ar z₀ (hA b₀ rfl) Pc hPc
       hgraph T hx hΓ hΓ1 hsg hsgΓ hCint hsgC' heint hϑ heΓ hrlo hrhi hΨreg hΨ2 hlocal
       (fun q hq b hb => hzero q hq b hb) hint (t b₀) (fun q hq => hslotF q hq b₀ rfl)
       (fun q hq => hval q hq b₀ rfl) hcover
@@ -146,16 +124,13 @@ theorem augmented_bm_cloud_test_list_BAUGC (F : M → BlockSpace (fun _ : ι ⊕
       refine lt_of_lt_of_le hsgC (div_le_div_of_nonneg_left (by positivity) (by positivity) ?_)
       nlinarith
     have heΓ' : eint < Γ * sg / 100 := by nlinarith
-    exact augmented_cloud_test_empty_BAUGC F η D Ψ _ Pc hPc hgraph T hx hR hΓ hΓ1 hsg hsgΓ hCint
+    exact augmented_cloud_test_empty F η D Ψ _ Pc hPc hgraph T hx hR hΓ hΓ1 hsg hsgΓ hCint
       hsgC'' heint heΓ' hrlo hrhi hΨreg hΨ2 hlocal
       (fun q hq b => hzero q hq b (Set.notMem_empty b)) hint hcover
 
 end Kernel
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
-attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
-  connectedSpace_interior_BDRY2
+attribute [local instance] DifferentialGeometry.Geometry.Boundary.interiorCharted DifferentialGeometry.Geometry.Boundary.interiorManifold
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -168,35 +143,31 @@ namespace BoundarySupply
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-/-- The interior part of a stage point: `pr_int π_j F_∂(q) = π_{Q_j}(F_int(q))` on `W°`. -/
-theorem augIntProj_stageProj_boundaryOriginalMap_BAUGC (Φ : BoundaryInteriorSlots_BIF S)
+theorem augIntProj_stageProj_boundaryOriginalMap (Φ : BoundaryInteriorSlots S)
     (st : Fin 3) (q : W.pieceInterior ⊤) :
-    augIntProjCLM_BAUGC (Φ.stageProj st (S.boundaryOriginalMap q.val)) =
-      blockRestrict (Φ.stageTags st) (S.interiorMapOn_BAUGA q) := by
-  change augIntProjCLM_BAUGC (blockRestrict ((Φ.stageTags st).disjSum Finset.univ)
+    augIntProjCLM (Φ.stageProj st (S.boundaryOriginalMap q.val)) =
+      DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn q) := by
+  change augIntProjCLM (DifferentialGeometry.Geometry.Metric.blockRestrict ((Φ.stageTags st).disjSum Finset.univ)
     (S.boundaryOriginalMap q.val)) = _
-  rw [augIntProj_blockRestrict_disjSum_BAUGC, augIntProjCLM_eq_BAUGC,
-    S.boundaryOriginalMap_interior_projection, S.interiorMapW_val_BAUGA]
+  rw [augIntProj_blockRestrict_disjSum, augIntProjCLM_eq,
+    S.boundaryOriginalMap_interior_projection, S.interiorMapW_val]
 
-/-- A boundary slot of a stage point is the plane encoding of the collar block. -/
-theorem stageProj_boundaryOriginalMap_inr_BAUGC (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3)
-    (p : W.Carrier) (i : Fin S.packet.cusp.count) :
+theorem stageProj_boundaryOriginalMap_inr (Φ : BoundaryInteriorSlots S) (st : Fin 3)
+    (p : W.Carrier) (i : Fin S.boundaryCollar.cusp.count) :
     Φ.stageProj st (S.boundaryOriginalMap p) (Sum.inr i) =
-      planeBlockEmbed_BAUGA (S.packet.toBoundaryCollarPacket.block i p) := by
-  rw [BoundaryInteriorSlots_BIF.stageProj_inr_BGR]
+      planeBlockEmbed (S.boundaryCollar.toBoundaryCollar.block i p) := by
+  rw [BoundaryInteriorSlots.stageProj_inr]
   rfl
 
-/-- **Slow variation on the reference domains**: `d_ĝ(q, a) < C ρ(a)` with `C ≤ 950000Δ` gives
-`3ρ(a)/4 ≤ ρ(q) ≤ 5ρ(a)/4`. -/
-theorem rho_ratio_of_dist_lt_BAUGC (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
+theorem rho_ratio_of_dist_lt (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) {q a : W.pieceInterior ⊤} {C : ℝ}
     (hC : C ≤ 950000 * Δ)
     (hq : letI := inducedMetricSpace S.completion.metric; dist q a < C * S.rho a) :
     3 / 4 * S.rho a ≤ S.rho q ∧ S.rho q ≤ 5 / 4 * S.rho a := by
   let _ := inducedMetricSpace S.completion.metric
-  obtain ⟨Λ', hΛ'0, -, hΛ'C, hlip'⟩ := S.exists_pos_scale_lipschitz_BAUGC hΛ hΔ hΛΔ
+  obtain ⟨Λ', hΛ'0, -, hΛ'C, hlip'⟩ := S.exists_pos_scale_lipschitz hΛ hΔ hΛΔ
   have hρa := S.rho_pos a
-  have hd := S.riemannianEDistOf_le_ofReal_dist_BAUGC q a
+  have hd := S.riemannianEDistOf_le_ofReal_dist q a
   have hCρ : 0 ≤ C * S.rho a := le_trans dist_nonneg hq.le
   have h1 : ENNReal.ofReal |S.rho q - S.rho a| ≤ ENNReal.ofReal (Λ' * (C * S.rho a)) := by
     refine (hlip' q.val a.val).trans ?_
@@ -211,28 +182,26 @@ theorem rho_ratio_of_dist_lt_BAUGC (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
   have h4 := abs_le.mp (h2.trans h3)
   constructor <;> linarith [h4.1, h4.2]
 
-/-- On the reference domain of a listed component the collar block is `𝓑(η_b)`. -/
-theorem block_eq_boundaryBlock_of_mem_BAUGC (hsep : S.SeparatedCollarZero_BIF) (hΛ : 0 ≤ Λ)
+theorem block_eq_boundaryBlock_of_mem (hsep : S.SeparatedCollarZero) (hΛ : 0 ≤ Λ)
     (hΔ : 1 ≤ Δ) (hβ1 : 0 < β 1) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (hreq : β 1 ^ 3 * (1000000 * Δ) < 1) {st : Fin 3} {a q : W.pieceInterior ⊤}
-    {i : Fin S.packet.cusp.count} (hi : i ∈ S.boundaryList_BIF st a)
+    {i : Fin S.boundaryCollar.cusp.count} (hi : i ∈ S.boundaryList st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
-      dist q a < stageDomain_BIF Δ st * S.rho a) :
-    S.packet.toBoundaryCollarPacket.block i q.val =
-      boundaryBlock (S.packet.toBoundaryCollarPacket.height i q.val) := by
+      dist q a < boundaryStageDomain Δ st * S.rho a) :
+    S.boundaryCollar.toBoundaryCollar.block i q.val =
+      boundaryBlock (S.boundaryCollar.toBoundaryCollar.height i q.val) := by
   obtain ⟨q', -, hqx, hq2, hq98⟩ :=
-    ((S.boundaryList_facts_BAUGC hsep hΛ hΔ hβ1 hΛΔ hreq st a).2 i hi).2 q hq
-  have hmem : q.val ∈ (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun ''
+    ((S.boundaryList_facts hsep hΛ hΔ hβ1 hΛΔ hreq st a).2 i hi).2 q hq
+  have hmem : q.val ∈ (S.boundaryCollar.toBoundaryCollar.cusp.collar i).toFun ''
       {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 98} := ⟨q', ⟨hq2, hq98⟩, hqx⟩
   exact indicator_of_mem hmem _
 
-/-- Off the list the collar block vanishes on the reference domain. -/
-theorem block_eq_zero_of_notMem_BAUGC {st : Fin 3} {a q : W.pieceInterior ⊤}
-    {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList_BIF st a)
+theorem block_eq_zero_of_notMem {st : Fin 3} {a q : W.pieceInterior ⊤}
+    {i : Fin S.boundaryCollar.cusp.count} (hi : i ∉ S.boundaryList st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
-      dist q a < stageDomain_BIF Δ st * S.rho a) :
-    S.packet.toBoundaryCollarPacket.block i q.val = 0 :=
-  image_eq_zero_of_notMem_tsupport (S.notMem_tsupport_block_of_notMem_BAUGC hi hq)
+      dist q a < boundaryStageDomain Δ st * S.rho a) :
+    S.boundaryCollar.toBoundaryCollar.block i q.val = 0 :=
+  image_eq_zero_of_notMem_tsupport (S.notMem_tsupport_block_of_notMem hi hq)
 
 end BoundarySupply
 
@@ -241,15 +210,13 @@ section CloudParts
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM}
 
-/-- **FC03 localization in the scaled form of the (CS) kernel** from the port clause (LOC) (radius
-`ρ_c` in the interior norm) and (OWN) on the core. -/
-theorem cloud_local_BAUGC (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) {E : Type}
+theorem cloud_local (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → E) (a : W.pieceInterior ⊤)
-    (core : W.pieceInterior ⊤ → Prop) (Pca : BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] E)
+    (core : W.pieceInterior ⊤ → Prop) (Pca : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] E)
     (hOWN : ∀ y, core y →
-      Pca ((S.rho a)⁻¹ • blockRestrict (Φ.stageTags st) (S.interiorMapOn_BAUGA y)) = eta y)
-    {C ρc r Γ : ℝ} (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
-    (hLOC : ∀ y ∈ Φ.stageCloudEnlarged st, ‖augIntProjCLM_BAUGC (y - x)‖ ≤ ρc →
+      Pca ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) = eta y)
+    {C ρc r Γ : ℝ} (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
+    (hLOC : ∀ y ∈ Φ.stageCloudEnlarged st, ‖augIntProjCLM (y - x)‖ ≤ ρc →
       ∃ q : W.pieceInterior ⊤, core q ∧
         (letI := inducedMetricSpace S.completion.metric; dist q a < C * S.rho a) ∧
         Φ.stageProj st (S.boundaryOriginalMap q.val) = y)
@@ -259,7 +226,7 @@ theorem cloud_local_BAUGC (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) {E : T
       ∃ q ∈ {q : W.pieceInterior ⊤ | core q ∧
           (letI := inducedMetricSpace S.completion.metric; dist q a < C * S.rho a)},
         (S.rho a)⁻¹ • Φ.stageProj st (S.boundaryOriginalMap q.val) = y ∧
-          Pca (augIntProjCLM_BAUGC y) = eta q := by
+          Pca (augIntProjCLM y) = eta q := by
   rintro _ ⟨⟨y', hy', rfl⟩, hyb⟩
   have hρa := S.rho_pos a
   have hd : ‖y' - x‖ ≤ r / Γ := by
@@ -270,101 +237,100 @@ theorem cloud_local_BAUGC (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) {E : T
       exact hyb
     calc ‖y' - x‖ ≤ S.rho a * (r / S.rho a / Γ) := h1
       _ = r / Γ := by field_simp
-  obtain ⟨q, hq, hqa, hqy⟩ := hLOC y' hy' ((norm_augIntProj_le_BAUGC _).trans (hd.trans hr))
+  obtain ⟨q, hq, hqa, hqy⟩ := hLOC y' hy' ((norm_augIntProj_le _).trans (hd.trans hr))
   refine ⟨q, ⟨hq, hqa⟩, by rw [hqy], ?_⟩
-  rw [← hqy, map_smul, S.augIntProj_stageProj_boundaryOriginalMap_BAUGC Φ st q]
+  rw [← hqy, map_smul, S.augIntProj_stageProj_boundaryOriginalMap Φ st q]
   exact hOWN q hq
 
-/-- **The (CS) test of the port table at one cloud point** (abstract plane
-`K = im D(Φ^∂[Ψ_a])(z)`, `z = Pc_a(pr_int(ρ(a)⁻¹x))`): from the port's model bounds, (OWN), (TG value)
-with error `e'` on the core, (LOC) / (COV) called at `5Σ/4`, a selected preimage `q̂ ∈ D_a` and
-BCG02's value clause on `D_a`, at radius `Σρ(q̂)` and quality `Γ`. -/
-theorem cloudy_at_point_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
+theorem cloudy_at_point (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
-    (hsep : S.SeparatedCollarZero_BIF) (hθ : 0 ≤ θ) (Φ : BoundaryInteriorSlots_BIF S)
+    (hsep : S.SeparatedCollarZero) (hθ : 0 ≤ θ) (Φ : BoundaryInteriorSlots S)
     (st : Fin 3) {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-    (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ)
+    (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
     (hrow : ∀ a i, ‖row a i‖ ≤ 1) (a : W.pieceInterior ⊤) (core : W.pieceInterior ⊤ → Prop)
-    (Pca : BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] E)
-    (Ψa : E → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²)) {Cj eg' Γ sg : ℝ} (hCj : 0 < Cj)
+    (Pca : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] E)
+    (Ψa : E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²)) {Cj eg' Γ sg : ℝ} (hCj : 0 < Cj)
     (hΨa : ContDiff ℝ 2 Ψa) (hΨa2 : ∀ u, ‖fderiv ℝ (fderiv ℝ Ψa) u‖ ≤ Cj)
     (hPc : ∀ z, ‖Pca z‖ ≤ ‖z‖) (hgraph : ∀ u, Pca (Ψa u) = u)
     (hOWN : ∀ y, core y →
-      Pca ((S.rho a)⁻¹ • blockRestrict (Φ.stageTags st) (S.interiorMapOn_BAUGA y)) = eta a y)
+      Pca ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) = eta a y)
     (hTGv : ∀ y, core y →
-      ‖(S.rho a)⁻¹ • blockRestrict (Φ.stageTags st) (S.interiorMapOn_BAUGA y) - Ψa (eta a y)‖ < eg')
-    (hBAv : ∀ i ∈ S.boundaryList_BIF st a,
+      ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y) - Ψa (eta a y)‖ < eg')
+    (hBAv : ∀ i ∈ S.boundaryList st a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ y : W.pieceInterior ⊤, dist y a < stageDomain_BIF Δ st * S.rho a →
-        |(S.packet.height i y - S.packet.height i a) / S.rho a -
+      ∀ y : W.pieceInterior ⊤, dist y a < boundaryStageDomain Δ st * S.rho a →
+        |(S.boundaryCollar.height i y - S.boundaryCollar.height i a) / S.rho a -
           row a i (eta a y - eta a a)| < θ)
-    (x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))
+    (x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
     (hxT : x ∈ Φ.stageCloudEnlarged st) (z : E)
-    (hz : Pca (augIntProjCLM_BAUGC ((S.rho a)⁻¹ • x)) = z) (selx : W.pieceInterior ⊤)
+    (hz : Pca (augIntProjCLM ((S.rho a)⁻¹ • x)) = z) (selx : W.pieceInterior ⊤)
     (hsel : letI := inducedMetricSpace S.completion.metric;
-      dist selx a < stageDomain_BIF Δ st * S.rho a)
+      dist selx a < boundaryStageDomain Δ st * S.rho a)
     (hLOC : ∀ y ∈ Φ.stageCloudEnlarged st,
-      ‖augIntProjCLM_BAUGC (y - x)‖ ≤ 5 / 4 * sg * S.rho a / Γ →
+      ‖augIntProjCLM (y - x)‖ ≤ 5 / 4 * sg * S.rho a / Γ →
       ∃ q : W.pieceInterior ⊤, core q ∧
         (letI := inducedMetricSpace S.completion.metric;
-          dist q a < stageDomain_BIF Δ st * S.rho a) ∧
+          dist q a < boundaryStageDomain Δ st * S.rho a) ∧
         Φ.stageProj st (S.boundaryOriginalMap q.val) = y)
     (hCOV : ∀ u : E, ‖u - z‖ ≤ 2 * (5 / 4 * sg) / Γ →
       ∃ q : W.pieceInterior ⊤, core q ∧
         (letI := inducedMetricSpace S.completion.metric;
-          dist q a < stageDomain_BIF Δ st * S.rho a) ∧
+          dist q a < boundaryStageDomain Δ st * S.rho a) ∧
         eta a q = u ∧ Φ.stageProj st (S.boundaryOriginalMap q.val) ∈ Φ.stageCloudEnlarged st)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
-    (hsgC : sg < Γ ^ 3 / (125 * (Cj + 2 * bmConst_BAUGC))) (heg' : 0 ≤ eg')
-    (heΓ : eg' + 2 * (bmConst_BAUGC * θ) < Γ * sg / 100)
-    (Kp : Submodule ℝ (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)))
-    (hK : Kp = LinearMap.range (fderiv ℝ (augmentedModel_BAUGC Ψa (S.boundaryList_BIF st a)
-      (bmBlocks_BAUGC (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a))) z :
-        E →ₗ[ℝ] BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) :
+    (hsgC : sg < Γ ^ 3 / (125 * (Cj + 2 * bmConst))) (heg' : 0 ≤ eg')
+    (heΓ : eg' + 2 * (bmConst * θ) < Γ * sg / 100)
+    (Kp : Submodule ℝ (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)))
+    (hK : Kp = LinearMap.range (fderiv ℝ (augmentedModel Ψa (S.boundaryList st a)
+      (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a))) z :
+        E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) :
     hausdorffEDist (Φ.stageCloudEnlarged st ∩ ball x (sg * S.rho selx / Γ))
       ((AffineSubspace.mk' x Kp :
-          Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) ∩
+          Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) ∩
         ball x (sg * S.rho selx / Γ)) ≤ ENNReal.ofReal (Γ * (sg * S.rho selx)) := by
   have hρa := S.rho_pos a
   have hρs := S.rho_pos selx
-  have hP1 := one_le_bmConst_BAUGC
-  have hfacts := S.boundaryList_facts_BAUGC hsep hΛ hΔ1 hβ1 hΛΔ hreq st a
-  have hC := (stageDomain_BIF_bounds_BAUGC hΔ1 st).2
-  have hrat := S.rho_ratio_of_dist_lt_BAUGC hΛ hΔ1 hΛΔ hC hsel
+  have hP1 := one_le_bmConst
+  have hfacts := S.boundaryList_facts hsep hΛ hΔ1 hβ1 hΛΔ hreq st a
+  have hC := (boundaryStageDomain_bounds hΔ1 st).2
+  have hrat := S.rho_ratio_of_dist_lt hΛ hΔ1 hΛΔ hC hsel
   have hrlo : 3 * sg / 4 ≤ sg * S.rho selx / S.rho a := by
-    rw [le_div_iff₀ hρa]; nlinarith [hrat.1]
+    rw [le_div_iff₀ hρa]
+    nlinarith only [mul_le_mul_of_nonneg_left hrat.1 hsg.le]
   have hrhi : sg * S.rho selx / S.rho a ≤ 5 * sg / 4 := by
-    rw [div_le_iff₀ hρa]; nlinarith [hrat.2]
+    rw [div_le_iff₀ hρa]
+    nlinarith only [mul_le_mul_of_nonneg_left hrat.2 hsg.le]
   have hrloc : sg * S.rho selx / Γ ≤ 5 / 4 * sg * S.rho a / Γ := by
     apply div_le_div_of_nonneg_right _ hΓ.le
-    nlinarith [hrat.2]
+    nlinarith only [mul_le_mul_of_nonneg_left hrat.2 hsg.le]
   have hrcov : sg * S.rho selx / S.rho a / Γ ≤ 2 * (5 / 4 * sg) / Γ := by
     apply div_le_div_of_nonneg_right _ hΓ.le
-    linarith
-  have hsgC' : sg < Γ ^ 3 / (100 * (Cj + 2 * bmConst_BAUGC)) :=
+    linarith only [hrhi, hsg]
+  have hsgC' : sg < Γ ^ 3 / (100 * (Cj + 2 * bmConst)) :=
     lt_of_lt_of_le hsgC (div_le_div_of_nonneg_left (by positivity) (by positivity)
-      (by nlinarith))
+      (by linarith only [hCj, hP1]))
   subst hK
   rw [← hz]
-  refine augmented_bm_cloud_test_list_BAUGC
+  refine augmented_bm_cloud_test_list
     (fun q : W.pieceInterior ⊤ => Φ.stageProj st (S.boundaryOriginalMap q.val)) (eta a)
     {q : W.pieceInterior ⊤ | core q ∧
-      (letI := inducedMetricSpace S.completion.metric; dist q a < stageDomain_BIF Δ st * S.rho a)}
-    Ψa _ hfacts.1 (fun i => S.packet.height i a) hρa (fun ⟨i, hi⟩ => (hfacts.2 i hi).1) (row a)
-    (eta a a) (fun i _ => hrow a i) Pca hPc hgraph _ hxT hΓ hΓ1 hsg (by linarith) hCj hsgC' heg' hθ
+      (letI := inducedMetricSpace S.completion.metric; dist q a < boundaryStageDomain Δ st * S.rho a)}
+    Ψa _ hfacts.1 (fun i => S.boundaryCollar.height i a) hρa (fun ⟨i, hi⟩ => (hfacts.2 i hi).1) (row a)
+    (eta a a) (fun i _ => hrow a i) Pca hPc hgraph _ hxT hΓ hΓ1 hsg
+    (by linarith only [hsgΓ, hΓ]) hCj hsgC' heg' hθ
     heΓ hrlo hrhi (fun u _ => hΨa.contDiffAt) (fun u _ => ?_)
-    (cloud_local_BAUGC Φ st (eta a) a core Pca hOWN x hLOC hrloc) (fun q hq i hi => ?_)
-    (fun q hq => ?_) (fun i q => S.packet.toBoundaryCollarPacket.height i q.val)
+    (cloud_local Φ st (eta a) a core Pca hOWN x hLOC hrloc) (fun q hq i hi => ?_)
+    (fun q hq => ?_) (fun i q => S.boundaryCollar.toBoundaryCollar.height i q.val)
     (fun q hq i hi => ?_) (fun q hq i hi => hBAv i hi q hq.2) (fun u hu => ?_)
   · rw [← norm_iteratedFDeriv_fderiv, norm_iteratedFDeriv_one]
     exact hΨa2 u
-  · rw [S.stageProj_boundaryOriginalMap_inr_BAUGC Φ st, S.block_eq_zero_of_notMem_BAUGC hi hq.2,
+  · rw [S.stageProj_boundaryOriginalMap_inr Φ st, S.block_eq_zero_of_notMem hi hq.2,
       map_zero]
-  · rw [map_smul, S.augIntProj_stageProj_boundaryOriginalMap_BAUGC Φ st q]
+  · rw [map_smul, S.augIntProj_stageProj_boundaryOriginalMap Φ st q]
     exact (hTGv q hq.1).le
-  · rw [S.stageProj_boundaryOriginalMap_inr_BAUGC Φ st,
-      S.block_eq_boundaryBlock_of_mem_BAUGC hsep hΛ hΔ1 hβ1 hΛΔ hreq hi hq.2]
+  · rw [S.stageProj_boundaryOriginalMap_inr Φ st,
+      S.block_eq_boundaryBlock_of_mem hsep hΛ hΔ1 hβ1 hΛΔ hreq hi hq.2]
   · rw [hz] at hu
     obtain ⟨q, hq, hqa, hqu, hqT⟩ := hCOV u ((mem_closedBall.mp hu).trans hrcov |>.trans_eq'
       (dist_eq_norm u z))
@@ -375,127 +341,121 @@ end CloudParts
 section Cloud
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
-  Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots_BIF S) (st : Fin 3) {E : Type}
+  Λz θ W g δn n B oM} (Φ : BoundaryInteriorSlots S) (st : Fin 3) {E : Type}
   [NormedAddCommGroup E] [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
-  (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ)
-  (Ψ : W.pieceInterior ⊤ → E → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²))
-  (Kint : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ]
-    BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²))
+  (row : W.pieceInterior ⊤ → Fin S.boundaryCollar.cusp.count → E →L[ℝ] ℝ)
+  (Ψ : W.pieceInterior ⊤ → E → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
+  (Kint : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ]
+    DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²))
   (rpre : Φ.stageCloudEnlarged st → W.pieceInterior ⊤)
   (pre ref : Φ.stageCloud st → W.pieceInterior ⊤)
-  (href : ∀ x, ref x ∈ S.stageCentres_BIF st)
+  (href : ∀ x, ref x ∈ S.stageCentres st)
   (hrpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (rpre x).val) = x.1)
   (hpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (pre x).val) = x.1 ∧
     (letI := inducedMetricSpace S.completion.metric
-     dist (pre x) (ref x) < stageDomain_BIF Δ st * S.rho (ref x)))
+     dist (pre x) (ref x) < boundaryStageDomain Δ st * S.rho (ref x)))
 
-/-- (PDEF) of the port table as the derivative image of the augmented PRUNED model
-`Φ^∂[K_int a ∘ Ψ_a]` (`K^∂ ∘ Φ^∂ = Φ^∂[K ∘ Ψ]`). -/
-theorem portTable_plane_eq_model_BAUGC
-    {x : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st) :
-    (portTable_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x =
-      LinearMap.range (fderiv ℝ (augmentedModel_BAUGC (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩))
-        (S.boundaryList_BIF st (ref ⟨x, hx⟩))
-        (bmBlocks_BAUGC (fun i => S.packet.height i (ref ⟨x, hx⟩)) (S.rho (ref ⟨x, hx⟩))
+theorem portTable_plane_eq_model
+    {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} (hx : x ∈ Φ.stageCloud st) :
+    (portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x =
+      LinearMap.range (fderiv ℝ (augmentedModel (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩))
+        (S.boundaryList st (ref ⟨x, hx⟩))
+        (bmBlocks (fun i => S.boundaryCollar.height i (ref ⟨x, hx⟩)) (S.rho (ref ⟨x, hx⟩))
           (row (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) (ref ⟨x, hx⟩))))
         (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) :
-          E →ₗ[ℝ] BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) := by
-  rw [portTable_plane_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
-  simp only [portModel_BAUGC]
-  rw [augmentedPrune_comp_model_BAUGC]
+          E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) := by
+  rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
+  simp only [portModel]
+  rw [augmentedPrune_comp_model]
 
-/-- **Field `cloudy` of the port table** (FC27's (CS) for every selection of preimages, stage
-uniform): from the port's model bounds (M), (OWN), (TG value) with error `e'` on the core, the
-model preimage in the core, (LOC) / (COV) called at `5Σ/4`, (PRE) (preimages in `D_a`), `S_j ⊆ S̃_j`
-and BCG02's value clause on `D_a`; numbers `Σ < Γ/250`, `Σ < Γ³/(125(C_j + 2P_*))`,
-`e' + 2P_*θ < ΓΣ/100`. -/
-theorem portTable_cloudy_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
+theorem portTable_cloudy (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 1)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hreq : β 1 ^ 3 * (1000000 * Δ) < 1)
-    (hsep : S.SeparatedCollarZero_BIF) (hθ : 0 ≤ θ) {Cj eg' Γ sg : ℝ} (hCj : 0 < Cj)
+    (hsep : S.SeparatedCollarZero) (hθ : 0 ≤ θ) {Cj eg' Γ sg : ℝ} (hCj : 0 < Cj)
     (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 250)
-    (hsgC : sg < Γ ^ 3 / (125 * (Cj + 2 * bmConst_BAUGC))) (heg' : 0 ≤ eg')
-    (heΓ : eg' + 2 * (bmConst_BAUGC * θ) < Γ * sg / 100)
+    (hsgC : sg < Γ ^ 3 / (125 * (Cj + 2 * bmConst))) (heg' : 0 ≤ eg')
+    (heΓ : eg' + 2 * (bmConst * θ) < Γ * sg / 100)
     (core : W.pieceInterior ⊤ → W.pieceInterior ⊤ → Prop)
-    (Pc : W.pieceInterior ⊤ → BlockSpace (fun _ : S.IntTag_BAUGA => ℝ²) →L[ℝ] E)
-    (hMc : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a) ∧
+    (Pc : W.pieceInterior ⊤ → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : S.IntTag => ℝ²) →L[ℝ] E)
+    (hMc : ∀ a ∈ S.stageCentres st, ContDiff ℝ 2 (Kint a ∘ Ψ a) ∧
       ∀ u, ‖fderiv ℝ (fderiv ℝ (Kint a ∘ Ψ a)) u‖ ≤ Cj)
-    (hOWN : ∀ a ∈ S.stageCentres_BIF st, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧
+    (hOWN : ∀ a ∈ S.stageCentres st, (∀ z, ‖Pc a z‖ ≤ ‖z‖) ∧
       (∀ u, Pc a ((Kint a ∘ Ψ a) u) = u) ∧ ∀ y, core a y →
-        Pc a ((S.rho a)⁻¹ • blockRestrict (Φ.stageTags st) (S.interiorMapOn_BAUGA y)) = eta a y)
-    (hTGv : ∀ a ∈ S.stageCentres_BIF st, ∀ y, core a y →
-      ‖(S.rho a)⁻¹ • blockRestrict (Φ.stageTags st) (S.interiorMapOn_BAUGA y) -
+        Pc a ((S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y)) = eta a y)
+    (hTGv : ∀ a ∈ S.stageCentres st, ∀ y, core a y →
+      ‖(S.rho a)⁻¹ • DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn y) -
         (Kint a ∘ Ψ a) (eta a y)‖ < eg')
     (hprecore : ∀ x, core (ref x) (pre x))
     (hLOC : ∀ x (hx : x ∈ Φ.stageCloud st), ∀ y ∈ Φ.stageCloudEnlarged st,
-      ‖augIntProjCLM_BAUGC (y - x)‖ ≤ 5 / 4 * sg * S.rho (ref ⟨x, hx⟩) / Γ →
+      ‖augIntProjCLM (y - x)‖ ≤ 5 / 4 * sg * S.rho (ref ⟨x, hx⟩) / Γ →
       ∃ q : W.pieceInterior ⊤, core (ref ⟨x, hx⟩) q ∧
         (letI := inducedMetricSpace S.completion.metric;
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ st * S.rho (ref ⟨x, hx⟩)) ∧
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ st * S.rho (ref ⟨x, hx⟩)) ∧
         Φ.stageProj st (S.boundaryOriginalMap q.val) = y)
     (hCOV : ∀ x (hx : x ∈ Φ.stageCloud st), ∀ u : E,
       ‖u - eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * (5 / 4 * sg) / Γ →
       ∃ q : W.pieceInterior ⊤, core (ref ⟨x, hx⟩) q ∧
         (letI := inducedMetricSpace S.completion.metric;
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ st * S.rho (ref ⟨x, hx⟩)) ∧
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ st * S.rho (ref ⟨x, hx⟩)) ∧
         eta (ref ⟨x, hx⟩) q = u ∧
         Φ.stageProj st (S.boundaryOriginalMap q.val) ∈ Φ.stageCloudEnlarged st)
     (hPREd : ∀ x (hx : x ∈ Φ.stageCloud st) (q : W.pieceInterior ⊤),
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
         (letI := inducedMetricSpace S.completion.metric;
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ st * S.rho (ref ⟨x, hx⟩)))
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ st * S.rho (ref ⟨x, hx⟩)))
     (hsub : Φ.stageCloud st ⊆ Φ.stageCloudEnlarged st) (hrow : ∀ a i, ‖row a i‖ ≤ 1)
-    (hBAv : ∀ a ∈ S.stageCentres_BIF st, ∀ i ∈ S.boundaryList_BIF st a,
+    (hBAv : ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ y : W.pieceInterior ⊤, dist y a < stageDomain_BIF Δ st * S.rho a →
-        |(S.packet.height i y - S.packet.height i a) / S.rho a -
+      ∀ y : W.pieceInterior ⊤, dist y a < boundaryStageDomain Δ st * S.rho a →
+        |(S.boundaryCollar.height i y - S.boundaryCollar.height i a) / S.rho a -
           row a i (eta a y - eta a a)| < θ) :
-    ∀ sel : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
+    ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
       ∀ x ∈ Φ.stageCloud st,
         hausdorffEDist (Φ.stageCloudEnlarged st ∩ ball x (sg * S.rho (sel x) / Γ))
           ((AffineSubspace.mk' x
-              ((portTable_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x) :
-              Set (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count))) ∩
+              ((portTable Φ st eta row Ψ Kint rpre pre ref href hrpre hpre).planes.plane x) :
+              Set (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) ∩
             ball x (sg * S.rho (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * S.rho (sel x))) := by
   intro sel hsel x hx
   have ha := href ⟨x, hx⟩
   have hO := hOWN _ ha
-  have hz : Pc (ref ⟨x, hx⟩) (augIntProjCLM_BAUGC ((S.rho (ref ⟨x, hx⟩))⁻¹ • x)) =
+  have hz : Pc (ref ⟨x, hx⟩) (augIntProjCLM ((S.rho (ref ⟨x, hx⟩))⁻¹ • x)) =
       eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩) := by
     have h1 : Φ.stageProj st (S.boundaryOriginalMap (pre ⟨x, hx⟩).val) = x := (hpre ⟨x, hx⟩).1
-    calc Pc (ref ⟨x, hx⟩) (augIntProjCLM_BAUGC ((S.rho (ref ⟨x, hx⟩))⁻¹ • x)) =
-        Pc (ref ⟨x, hx⟩) (augIntProjCLM_BAUGC ((S.rho (ref ⟨x, hx⟩))⁻¹ •
+    calc Pc (ref ⟨x, hx⟩) (augIntProjCLM ((S.rho (ref ⟨x, hx⟩))⁻¹ • x)) =
+        Pc (ref ⟨x, hx⟩) (augIntProjCLM ((S.rho (ref ⟨x, hx⟩))⁻¹ •
           Φ.stageProj st (S.boundaryOriginalMap (pre ⟨x, hx⟩).val))) := by rw [h1]
       _ = Pc (ref ⟨x, hx⟩) ((S.rho (ref ⟨x, hx⟩))⁻¹ •
-          blockRestrict (Φ.stageTags st) (S.interiorMapOn_BAUGA (pre ⟨x, hx⟩))) := by
-        rw [map_smul, S.augIntProj_stageProj_boundaryOriginalMap_BAUGC Φ st (pre ⟨x, hx⟩)]
+          DifferentialGeometry.Geometry.Metric.blockRestrict (Φ.stageTags st) (S.interiorMapOn (pre ⟨x, hx⟩))) := by
+        rw [map_smul, S.augIntProj_stageProj_boundaryOriginalMap Φ st (pre ⟨x, hx⟩)]
       _ = eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩) := hO.2.2 _ (hprecore ⟨x, hx⟩)
-  exact cloudy_at_point_BAUGC hΛ hΔ1 hβ1 hΛΔ hreq hsep hθ Φ st eta row hrow (ref ⟨x, hx⟩)
+  exact cloudy_at_point hΛ hΔ1 hβ1 hΛΔ hreq hsep hθ Φ st eta row hrow (ref ⟨x, hx⟩)
     (core (ref ⟨x, hx⟩)) (Pc (ref ⟨x, hx⟩)) (Kint (ref ⟨x, hx⟩) ∘ Ψ (ref ⟨x, hx⟩)) hCj
     (hMc _ ha).1 (hMc _ ha).2 hO.1 hO.2.1 hO.2.2 (hTGv _ ha) (hBAv _ ha) x (hsub hx) _ hz (sel x)
     (hPREd x hx (sel x) (hsel x (hsub hx))) (hLOC x hx) (hCOV x hx) hΓ hΓ1 hsg hsgΓ hsgC heg' heΓ
-    _ (portTable_plane_eq_model_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx)
+    _ (portTable_plane_eq_model Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx)
 
 end Cloud
 
-/-! ### Consumer: the numbers of the transfer -/
-
-/-- **The numeric premises of the transfer from ProducerDP v3's numbers**: with the port called at
-`(Γ, Σ' = 5Σ/4, e' = e/2)`, the port's own numbers hold (`Σ' < Γ/200`, `Σ' < Γ³/(100C_j)`,
-`e' < ΓΣ'/100`), and the transfer's budgets hold (`cloudy`: `e' + 2P_*θ < ΓΣ/100`; `normal`:
-`e' + 6P_*θ ≤ e`). -/
-theorem transfer_numbers_BAUGC {Γ sg eg Cj θ : ℝ} (hΓ : 0 < Γ) (hCj : 0 < Cj)
-    (hsgΓ : sg < Γ / 250) (hsgC : sg < Γ ^ 3 / (125 * (Cj + 2 * bmConst_BAUGC))) (heg : 0 < eg)
-    (hegΓ : eg < Γ * sg / 100) (h16 : 16 * bmConst_BAUGC * θ ≤ eg) :
+theorem transfer_numbers {Γ sg eg Cj θ : ℝ} (hΓ : 0 < Γ) (hCj : 0 < Cj)
+    (hsgΓ : sg < Γ / 250) (hsgC : sg < Γ ^ 3 / (125 * (Cj + 2 * bmConst))) (heg : 0 < eg)
+    (hegΓ : eg < Γ * sg / 100) (h16 : 16 * bmConst * θ ≤ eg) :
     5 / 4 * sg < Γ / 200 ∧ 5 / 4 * sg < Γ ^ 3 / (100 * Cj) ∧ eg / 2 < Γ * (5 / 4 * sg) / 100 ∧
-      eg / 2 + 2 * (bmConst_BAUGC * θ) < Γ * sg / 100 ∧ eg / 2 + 6 * bmConst_BAUGC * θ ≤ eg ∧
+      eg / 2 + 2 * (bmConst * θ) < Γ * sg / 100 ∧ eg / 2 + 6 * bmConst * θ ≤ eg ∧
       0 ≤ eg / 2 := by
-  have hP := one_le_bmConst_BAUGC
-  refine ⟨by linarith, ?_, by nlinarith, by nlinarith, by nlinarith, by positivity⟩
-  have h1 : Γ ^ 3 / (125 * (Cj + 2 * bmConst_BAUGC)) * (5 / 4) ≤ Γ ^ 3 / (100 * Cj) := by
-    rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-    have : 0 < Γ ^ 3 := by positivity
-    nlinarith
-  nlinarith
+  have hP := one_le_bmConst
+  refine ⟨by linarith only [hsgΓ], ?_, by linarith only [hegΓ, heg],
+    by linarith only [h16, hegΓ, heg], by linarith only [h16, heg], by positivity⟩
+  have h1 : Γ ^ 3 / (125 * (Cj + 2 * bmConst)) * (5 / 4) ≤ Γ ^ 3 / (100 * Cj) := by
+    calc
+      Γ ^ 3 / (125 * (Cj + 2 * bmConst)) * (5 / 4) =
+          Γ ^ 3 / (100 * (Cj + 2 * bmConst)) := by
+        have hden : Cj + 2 * bmConst ≠ 0 :=
+          ne_of_gt (by linarith only [hCj, hP])
+        field_simp [hden]; ring
+      _ ≤ Γ ^ 3 / (100 * Cj) :=
+        div_le_div_of_nonneg_left (by positivity) (by positivity)
+          (by linarith only [hP])
+  linarith only [mul_lt_mul_of_pos_right hsgC (by norm_num : (0 : ℝ) < 5 / 4), h1]
 
 end DifferentialGeometry.Geometry.Collapse

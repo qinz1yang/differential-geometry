@@ -1,26 +1,29 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
-namespace DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S
 open scoped Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private theorem curvCovDerivStep_scaleMetric (g : SmoothRiemannianMetric I M)
-    (c : ℝ) (hc : 0 < c) (a : ℕ) (A : Tensor0SField (I := I) (M := M) (n := ∞) (a + 4)) :
+    (c : ℝ) (hc : 0 < c) (a : ℕ) (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (n := ∞) (a + 4)) :
     curvCovDerivStep (scaleMetric c hc g) a A = curvCovDerivStep g a A := by
   rw [curvStep_eq_covStep, curvStep_eq_covStep]
   apply DFunLike.ext
   intro x
-  rw [covStep_apply, covStep_apply, lcConn_scaleMetric]
+  rw [DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep_apply, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep_apply, lcConn_scaleMetric]
 
 theorem curvCovDeriv_scaleMetric (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (a : ℕ) :
@@ -32,7 +35,7 @@ theorem curvCovDeriv_scaleMetric (g : SmoothRiemannianMetric I M)
     exact metricRm_scale c hc g x
   | succ a ih =>
     rw [curvCovDeriv_succ, curvCovDeriv_succ, ih, curvCovDerivStep_scaleMetric,
-      curvStep_eq_covStep, curvStep_eq_covStep, covStep_smul]
+      curvStep_eq_covStep, curvStep_eq_covStep, DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.covStep_smul]
 
 theorem curvDerivNormSq_scaleMetric (g : SmoothRiemannianMetric I M)
     (c : ℝ) (hc : 0 < c) (a : ℕ) (x : M) :
@@ -58,4 +61,4 @@ theorem curvDerivNorm_scaleMetric (g : SmoothRiemannianMetric I M)
     simp only [inv_pow, Real.sq_sqrt hc.le]
     ring
   rw [hw, div_eq_mul_inv, mul_comm]
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives

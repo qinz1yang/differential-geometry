@@ -1,24 +1,27 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
-import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+public section
 
 noncomputable section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_open_metric_equivalence_iterCov_bound_of_isCompact
     {K : Set M} (hK : IsCompact K)
@@ -27,7 +30,7 @@ theorem exists_open_metric_equivalence_iterCov_bound_of_isCompact
       (∀ x ∈ u, ∀ v : TangentSpace I x,
         C⁻¹ * R.inner x v v ≤ g.inner x v v ∧ g.inner x v v ≤ C * R.inner x v v) ∧
       (∀ x ∈ u, ∀ j : ℕ, j ≤ p →
-        Real.sqrt (normSq0S (I := I) g x (2 + j)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g x (2 + j)
           (iterCov (I := I) R 2 (metricTensorField (I := I) g) j x)) ≤ B) := by
   classical
   let _ : LocallyCompactSpace H := I.locallyCompactSpace
@@ -35,7 +38,7 @@ theorem exists_open_metric_equivalence_iterCov_bound_of_isCompact
   obtain ⟨K', hK', hKK'⟩ := exists_compact_superset hK
   obtain ⟨C, hC⟩ := equivOn_compact (I := I) hK' R g
   have hbounds : ∀ j : Fin (p + 1), ∃ B : ℝ, 0 ≤ B ∧ ∀ x ∈ K',
-      Real.sqrt (normSq0S (I := I) g x (2 + (j : ℕ))
+      Real.sqrt (TensorInner.FiberMetric.normSq0S (I := I) g x (2 + (j : ℕ))
         (iterCov (I := I) R 2 (metricTensorField (I := I) g) j x)) ≤ B := by
     intro j
     exact sqrtNormSq0S_bddOn (I := I) hK' (2 + (j : ℕ)) g
@@ -50,31 +53,21 @@ theorem exists_open_metric_equivalence_iterCov_bound_of_isCompact
     exact (hB j' x (interior_subset hx)).trans
       (Finset.single_le_sum (fun q _ => hB_nonneg q) (Finset.mem_univ j'))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 end
 
 noncomputable section
 open Bundle Filter Set
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-private theorem metric_deriv_norm_eq_iterCov
-    (A B R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    metricDerivNorm q A B R x =
-      Real.sqrt (normSq0S R x (2 + q)
-        (iterCov R 2 (metricTensorField A - metricTensorField B) q x)) := by
-  classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis R x
-  exact metricDerivNorm_eq_iterCov A B R q b
-    (metricInverseInBasis_identity_of_orthonormal R b hb)
 
 theorem exists_uniform_metric_deriv_norm_reference_bound
     (p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :
@@ -84,7 +77,7 @@ theorem exists_uniform_metric_deriv_norm_reference_bound
         C⁻¹ * gRef.inner x v v ≤ g.inner x v v ∧
           g.inner x v v ≤ C * gRef.inner x v v) →
       (∀ x ∈ u, ∀ j : ℕ, 1 ≤ j → j ≤ p →
-        Real.sqrt (normSq0S g x (2 + j)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S g x (2 + j)
           (iterCov gRef 2 (metricTensorField g) j x)) ≤ B) →
       ∀ (A B : SmoothRiemannianMetric I M), ∀ r : ℕ, r ≤ p → ∀ x ∈ u,
         metricDerivNorm r A B g x ≤
@@ -111,7 +104,7 @@ theorem exists_uniform_metric_deriv_norm_reference_bound
     Real.sqrt_le_sqrt (pow_le_pow_right₀ hC (by omega))
   by_cases hr0 : r = 0
   · subst r
-    have hzero := diffNorm_zero_change A B g gRef x hC (heq x hx)
+    have hzero := DerivativeNorm.diffNorm_zero_change A B g gRef x hC (heq x hx)
     calc
       metricDerivNorm 0 A B g x ≤
           Real.sqrt (C ^ 2) * metricDerivNorm 0 A B gRef x := hzero
@@ -119,7 +112,7 @@ theorem exists_uniform_metric_deriv_norm_reference_bound
       _ ≤ (F * (1 + Cc)) * S := by nlinarith [mul_nonneg hF (mul_nonneg hCc hS)]
   · have hc := hcomp u hu g gRef heq hb (metricTensorField A - metricTensorField B)
       x hx r (Nat.pos_of_ne_zero hr0) hr
-    simp_rw [← metric_deriv_norm_eq_iterCov] at hc
+    simp_rw [← metricDerivNorm_eq_sqrt_normSq_iterCov] at hc
     calc
       metricDerivNorm r A B g x ≤ Real.sqrt (C ^ (2 + r)) *
           (metricDerivNorm r A B gRef x + Cc *
@@ -152,10 +145,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {J : ModelWithCorners ℝ F G} {P : Type*} [TopologicalSpace P] [ChartedSpace G P]
   [IsManifold J ∞ P] [T2Space P]
 
-private local instance metricReferenceComplete : CompleteSpace F :=
-  FiniteDimensional.complete ℝ F
-
-theorem MetricCPConvergenceOn.change_reference
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCPConvergenceOn.change_reference
     {gSeq : ℕ → SmoothRiemannianMetric J P}
     {gInf gRef : SmoothRiemannianMetric J P}
     {K : Set P} {p : ℕ} (hconv : MetricCPConvergenceOn K p gSeq gInf gRef)
@@ -169,7 +159,7 @@ theorem MetricCPConvergenceOn.change_reference
   obtain ⟨N, hN⟩ := hconv δ hδ
   refine ⟨N, fun k hk => ?_⟩
   apply lt_of_le_of_lt
-    (metricDerivNormSupOn_le_of_forall K p (gSeq k) gInf g (ε / 2)
+    (Convergence.Time.metricDerivNormSupOn_le_of_forall K p (gSeq k) gInf g (ε / 2)
       (by positivity) ?_) (by linarith)
   intro r hr x hx
   have hpoint (j : ℕ) (hj : j ≤ p) : metricDerivNorm j (gSeq k) gInf gRef x ≤ δ :=
@@ -196,7 +186,7 @@ theorem MetricCPConvergenceOn.change_reference
 
 end
 
-theorem MetricCInfConvergenceOnCompacts.change_reference
+theorem _root_.DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts.change_reference
     {gSeq : ℕ → SmoothRiemannianMetric I M}
     {gInf gRef : SmoothRiemannianMetric I M}
     (hconv : MetricCInfConvergenceOnCompacts gSeq gInf gRef)
@@ -207,12 +197,12 @@ theorem MetricCInfConvergenceOnCompacts.change_reference
 
 private theorem norm_iterCov_metric_eq_metricDerivNorm
     (h g : SmoothRiemannianMetric I M) (j : ℕ) (hj : 1 ≤ j) (x : M) :
-    Real.sqrt (normSq0S g x (2 + j) (iterCov g 2 (metricTensorField h) j x)) =
+    Real.sqrt (TensorInner.FiberMetric.normSq0S g x (2 + j) (iterCov g 2 (metricTensorField h) j x)) =
       metricDerivNorm j h g g x := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  rw [metricDerivNorm_eq_iterCov h g g j b
-    (metricInverseInBasis_identity_of_orthonormal g b hb)]
+  obtain ⟨b, hb⟩ := TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g x
+  rw [DerivativeNorm.metricDerivNorm_eq_iterCov h g g j b
+    (TensorInner.Tensor0S.Coordinates.metricInverseInBasis_identity_of_orthonormal g b hb)]
   obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
   rw [iterCov_sub, iterCov_metric_zero, sub_zero]
 
@@ -220,7 +210,7 @@ theorem iterCov_metricTensorField_bound_of_metric_jets
     {U : Set M} (hU : IsOpen U) (h g : SmoothRiemannianMetric I M) (p : ℕ)
     (hjets : ∀ x ∈ U, ∀ j ≤ p, metricDerivNorm j g h h x ≤ 1 / 4) :
     ∀ x ∈ U, ∀ j : ℕ, 1 ≤ j → j ≤ p →
-      Real.sqrt (normSq0S h x (2 + j) (iterCov g 2 (metricTensorField h) j x)) ≤
+      Real.sqrt (TensorInner.FiberMetric.normSq0S h x (2 + j) (iterCov g 2 (metricTensorField h) j x)) ≤
         (2 : ℝ) ^ (2 + p) *
           (1 + metricCovariantDerivativeComparisonConstant (E := E) 2 p * (p : ℝ)) := by
   have heq : ∀ x ∈ U, ∀ v : TangentSpace I x,
@@ -229,7 +219,7 @@ theorem iterCov_metricTensorField_bound_of_metric_jets
     intro x hx v
     have hb := inner_bounds_of_metricTensorErrorNorm_le g h
       (K := U) (fun y hy => hjets y hy 0 (Nat.zero_le p)) x hx v
-    have hnonneg := metric_inner_self_nonneg h x v
+    have hnonneg := DifferentialGeometry.metric_inner_self_nonneg h x v
     norm_num at hb ⊢
     constructor <;> linarith
   have hCc : 0 ≤ metricCovariantDerivativeComparisonConstant (E := E) 2 p :=
@@ -264,7 +254,7 @@ theorem iterCov_metricTensorField_bound_of_metric_jets
     have hb := heq x hx v
     norm_num at hb ⊢
     constructor <;> linarith
-  have hn := sqrt_normSq0S_le_of_metric_equiv g h x (2 + j)
+  have hn := TensorInner.Tensor0S.Coordinates.sqrt_normSq0S_le_of_metric_equiv g h x (2 + j)
     (by norm_num) heq' (iterCov g 2 (metricTensorField h) j x)
   rw [norm_iterCov_metric_eq_metricDerivNorm h g j hj1 x] at hn
   have hfac : Real.sqrt ((2 : ℝ) ^ (2 + j)) ≤ Real.sqrt ((2 : ℝ) ^ (2 + p)) :=
@@ -286,7 +276,7 @@ theorem exists_uniform_reference_bounds_of_scaled_metric_jets
       (∀ x ∈ U, ∀ v : TangentSpace I x,
         C⁻¹ * g.inner x v v ≤ h.inner x v v ∧ h.inner x v v ≤ C * g.inner x v v) ∧
       (∀ x ∈ U, ∀ j : ℕ, 1 ≤ j → j ≤ p →
-        Real.sqrt (normSq0S h x (2 + j)
+        Real.sqrt (TensorInner.FiberMetric.normSq0S h x (2 + j)
           (iterCov g 2 (metricTensorField h) j x)) ≤ B) := by
   let C := max 1 (max (2 / qmin) (2 * qmax))
   have hC : 1 ≤ C := le_max_left _ _
@@ -303,8 +293,8 @@ theorem exists_uniform_reference_bounds_of_scaled_metric_jets
     have hb := inner_bounds_of_metricTensorErrorNorm_le (scaleMetric Q hQ g) h
       (K := U) (fun y hy => hjets y hy 0 (Nat.zero_le p)) x hx v
     rw [scaleMetric_inner] at hb
-    have hg0 := metric_inner_self_nonneg g x v
-    have hh0 := metric_inner_self_nonneg h x v
+    have hg0 := DifferentialGeometry.metric_inner_self_nonneg g x v
+    have hh0 := DifferentialGeometry.metric_inner_self_nonneg h x v
     have hratio : g.inner x v v ≤ (2 / qmin) * h.inner x v v := by
       have hq := mul_le_mul_of_nonneg_right hlower hg0
       have hq' : qmin * g.inner x v v ≤ 2 * h.inner x v v := by
@@ -320,11 +310,10 @@ theorem exists_uniform_reference_bounds_of_scaled_metric_jets
       have hbound := mul_le_mul_of_nonneg_right hChigh hg0
       nlinarith
   · intro x hx j hj1 hjp
-    rw [← DifferentialGeometry.Geometry.Tensor.iterCov_scaleMetric g Q hQ]
+    rw [← DifferentialGeometry.Geometry.Metric.Tensor.iterCov_scaleMetric g Q hQ]
     exact iterCov_metricTensorField_bound_of_metric_jets hU h (scaleMetric Q hQ g) p
       hjets x hx j hj1 hjp
 
-
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 end

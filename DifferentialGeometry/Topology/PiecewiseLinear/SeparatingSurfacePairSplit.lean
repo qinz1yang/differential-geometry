@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceSplit
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfacePairCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceSplit
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfacePairCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceMonotonicity
+
+public section
 
 open Set Topology
 
@@ -19,7 +23,7 @@ theorem exists_separating_surface_pair_split [d : DecidableEq E3]
     (hX₁ : IsCombinatorialManifoldWithBoundary 2 X₁) (hX₁o : IsOrientable 2 X₁)
     {I H K R T O F : Set E3} (htrace₀ : HasFiniteCollaredTrace X₀.space T)
     (htrace₁ : HasFiniteCollaredTrace X₁.space T) (hdis : Disjoint X₀.space X₁.space)
-    (hT : IsPLTorus T) (h303 : Moise303) (hI : IsOpen I) (hIc : IsConnected I)
+    (hT : IsPLTorus T) (h303 : SeparationPreservingAnnularSplit) (hI : IsOpen I) (hIc : IsConnected I)
     (hHI : H ⊆ I) (hKI : K ⊆ I) (hHK : Disjoint H K)
     (hH : IsClosed (((↑) : I → E3) ⁻¹' H)) (hK : IsClosed (((↑) : I → E3) ⁻¹' K))
     (hCI : R ∪ (T ∪ (X₀.space ∪ X₁.space)) ⊆ I)

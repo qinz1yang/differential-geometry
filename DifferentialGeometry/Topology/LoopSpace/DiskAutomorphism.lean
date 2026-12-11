@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Reparametrization
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,6 @@ theorem diskAutomorphism_diskBoundary (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖
   change η * Complex.diskMoebius a (AddCircle.toCircle θ) =
     (AddCircle.toCircle (diskAutomorphismBoundary a η ha hη θ) : ℂ)
   rw [diskAutomorphismBoundary_toCircle, Complex.coe_diskAutomorphismCircle_apply]
-
 
 private theorem strictMono_of_continuous_circle_lift
     (δ : loopCircle ≃ₜ loopCircle) (f : ℝ → ℝ) (hf : Continuous f)
@@ -79,7 +82,6 @@ theorem diskBoundaryArgumentLift_coe (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖�
   simp only [Circle.coe_exp, div_one]
   exact Complex.exp_diskBoundaryArgumentLift ha hη t
 
-
 theorem exists_smooth_circleDeg1Lift_diskAutomorphismBoundary
     (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
     ∃ h : CircleDeg1Lift, ContDiff ℝ ∞ h ∧ StrictMono h ∧
@@ -109,8 +111,6 @@ noncomputable section
 
 open Set
 open scoped ComplexConjugate
-
-
 
 namespace DifferentialGeometry.Topology
 

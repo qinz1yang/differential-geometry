@@ -1,17 +1,19 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakLimit
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
+
+public section
 
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
   RealInnerProductSpace
 
-namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+namespace DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity
 
 variable {d : ℕ} [NeZero d]
 
@@ -76,7 +78,7 @@ theorem uniform_nirenberg_estimate
   exact h_mul
 
 omit [NeZero d] in
-private lemma contDiff_secondPartialDeriv
+lemma contDiff_secondPartialDeriv
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (i k : Fin d) :
     ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ
@@ -102,7 +104,7 @@ private lemma contDiff_secondPartialDeriv
   exact h_apply_k_smooth.comp h_fderiv_smooth_partial
 
 omit [NeZero d] in
-private lemma hasWeakPartialDeriv_partialDeriv_of_contDiff
+lemma hasWeakPartialDeriv_partialDeriv_of_contDiff
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
     {Ω : Set E} (hΩ : IsOpen Ω)
     (i k : Fin d) :
@@ -634,4 +636,4 @@ theorem local_smooth_solution
     (ENNReal.ofReal_le_ofReal_iff hC₀_RHS_nn).mp h_lint_g_sq_le
   exact h_int_le_C₀.trans (mul_le_mul_of_nonneg_right hC₀_le_C hRHS_real_nn)
 
-end DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
+end DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.RecenteredTame
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.RecenteredTame
+
+@[expose] public section
 
 open scoped NNReal
 
@@ -126,7 +130,7 @@ theorem shifted_remainder_uniform_tame_estimate
     rw [shifted_remainder_eq_recentered_add, shifted_remainder_eq_recentered_add,
       add_sub_add_right_eq_sub, add_sub_add_right_eq_sub]
     refine hraw.trans ?_
-    simp only [NNReal.coe_add, NNReal.coe_mul, coe_nnnorm, Real.coe_toNNReal _ hCq]
+    simp only [NNReal.coe_add, NNReal.coe_mul, coe_nnNorm, Real.coe_toNNReal _ hCq]
     gcongr
   · have ha0 : ‖alpha f t 0‖ ≤ ‖q‖ + (K : ℝ) * R := by
       exact (norm_le_norm_add_norm_sub' _ q).trans

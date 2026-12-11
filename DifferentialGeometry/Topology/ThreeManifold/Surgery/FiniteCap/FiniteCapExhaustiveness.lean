@@ -1,17 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeighborhood
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSeparation
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentIncidence
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
-import Mathlib.Analysis.Normed.Module.RCLike.Real
+module
+
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentIncidence
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev Ball (L : ℝ) := {x : E3 // ‖x‖ ≤ L}
+abbrev FiniteCap.FiniteCapExhaustiveness.Ball (L : ℝ) := {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
@@ -23,8 +24,8 @@ local notation "Q" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmb
 omit [Finite ι] [T2Space M] in
 theorem finiteCap_core_inter_ball (b : ι × Bool) :
     range (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj) ∩
-      range (fun x : Ball L => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩) =
-        range (fun y : S2 => finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
+      range (fun x : FiniteCap.FiniteCapExhaustiveness.Ball L => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩) =
+        range (fun y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
           (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩)) := by
   ext q
   constructor
@@ -41,9 +42,9 @@ theorem finiteCap_core_inter_ball (b : ι × Bool) :
 
 omit [Finite ι] [T2Space M] in
 theorem finiteCap_core_sphere_eq_cap_boundary (b : ι × Bool) :
-    range (fun y : S2 => finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
+    range (fun y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
       (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩)) =
-      range (fun y : S2 => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj
+      range (fun y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj
         ⟨b, radialCapBoundary hL y⟩) := by
   congr 1
   funext y
@@ -52,17 +53,17 @@ theorem finiteCap_core_sphere_eq_cap_boundary (b : ι × Bool) :
 omit [Finite ι] [T2Space M] in
 theorem finiteCap_ball_images_disjoint :
     Pairwise (fun b c : ι × Bool => Disjoint
-      (range (fun x : Ball L => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩))
-      (range (fun x : Ball L => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨c, x⟩))) := by
+      (range (fun x : FiniteCap.FiniteCapExhaustiveness.Ball L => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩))
+      (range (fun x : FiniteCap.FiniteCapExhaustiveness.Ball L => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨c, x⟩))) := by
   intro b c hbc
   rw [Set.disjoint_left]
   rintro q ⟨x, hx⟩ ⟨y, hy⟩
   exact finiteCapQuotient_different_indices hL hδ f (fun i => (hf i).injective) hdisj b c hbc x y (hx.trans hy.symm)
 
 private theorem closure_ball_inner (hL : 0 < L) :
-    closure {x : Ball L | ‖x.val‖ < L} = univ := by
+    closure {x : FiniteCap.FiniteCapExhaustiveness.Ball L | ‖x.val‖ < L} = univ := by
   rw [_root_.Topology.IsEmbedding.subtypeVal.closure_eq_preimage_closure_image]
-  have he : (Subtype.val : Ball L → E3) '' {x : Ball L | ‖x.val‖ < L} = Metric.ball (0 : E3) L := by
+  have he : (Subtype.val : FiniteCap.FiniteCapExhaustiveness.Ball L → (EuclideanSpace ℝ (Fin 3))) '' {x : FiniteCap.FiniteCapExhaustiveness.Ball L | ‖x.val‖ < L} = Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) L := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
@@ -71,21 +72,21 @@ private theorem closure_ball_inner (hL : 0 < L) :
     · intro hx
       have h : ‖x‖ < L := by simpa only [Metric.mem_ball, dist_zero_right] using hx
       exact ⟨⟨x, h.le⟩, h, rfl⟩
-  rw [he, closure_ball (0 : E3) hL.ne']
+  rw [he, closure_ball (0 : (EuclideanSpace ℝ (Fin 3))) hL.ne']
   ext x
   simp only [mem_preimage, mem_univ, iff_true]
   simpa only [Metric.mem_closedBall, dist_zero_right] using x.property
 
-private theorem cap_not_mem_interior_core (b : ι × Bool) (x : Ball L) :
+private theorem cap_not_mem_interior_core (b : ι × Bool) (x : FiniteCap.FiniteCapExhaustiveness.Ball L) :
     finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩ ∉
       interior (range (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)) := by
-  let c : Ball L → Q := fun y => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩
+  let c : FiniteCap.FiniteCapExhaustiveness.Ball L → Q := fun y => finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩
   let K := range (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj)
   have hc : Continuous c := (isClosedEmbedding_finiteCapInclusion hL hδ f hf hdisj).continuous.comp continuous_sigmaMk
-  have hx : x ∈ closure {y : Ball L | ‖y.val‖ < L} := by rw [closure_ball_inner hL]; trivial
-  have hm : c x ∈ closure (c '' {y : Ball L | ‖y.val‖ < L}) :=
+  have hx : x ∈ closure {y : FiniteCap.FiniteCapExhaustiveness.Ball L | ‖y.val‖ < L} := by rw [closure_ball_inner hL]; trivial
+  have hm : c x ∈ closure (c '' {y : FiniteCap.FiniteCapExhaustiveness.Ball L | ‖y.val‖ < L}) :=
     image_closure_subset_closure_image hc ⟨x, hx, rfl⟩
-  have hs : c '' {y : Ball L | ‖y.val‖ < L} ⊆ Kᶜ := by
+  have hs : c '' {y : FiniteCap.FiniteCapExhaustiveness.Ball L | ‖y.val‖ < L} ⊆ Kᶜ := by
     rintro q ⟨y, hy, rfl⟩
     exact finiteCapInclusion_not_mem_core_of_norm_lt hL hδ f (fun i => (hf i).injective) hdisj b y hy
   have hn := closure_mono hs hm
@@ -137,7 +138,7 @@ variable [LocallyPathConnectedSpace M]
 theorem finiteRetained_compl_interior_core (R : Set (ConnectedComponents (cutCore f))) :
     (interior (range (finiteRetainedCoreInclusion hL hδ f hf hdisj R)))ᶜ =
       ⋃ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-        range (fun x : Ball L => (⟨finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b.val, x⟩, b.property⟩ :
+        range (fun x : FiniteCap.FiniteCapExhaustiveness.Ball L => (⟨finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b.val, x⟩, b.property⟩ :
           finiteCapRetained hL hδ f hf hdisj R)) := by
   let U := finiteCapRetained hL hδ f hf hdisj R
   let j := finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj

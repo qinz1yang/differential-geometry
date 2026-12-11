@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
-import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
-import DifferentialGeometry.Topology.Manifold.EmbeddedBallContraction
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartPalaisTransport
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -133,7 +135,7 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_same_germ_of_subset
     rw [h1, h2]
     linarith [hb₁, hcη]
   obtain ⟨H, hHexact, hHfix⟩ :=
-    DifferentialGeometry.Analysis.exists_compact_diffeomorph_scale_at (φ₀ 0) hrpos hcpos hRr hcr
+    DifferentialGeometry.Topology.Manifold.exists_compact_diffeomorph_scale_at (φ₀ 0) hrpos hcpos hRr hcr
   have hkey : ∀ x ∈ closedBall (0 : E) 2,
       H (ε₀ • A₀ x + φ₀ 0) = ε₁ • A₁ x + φ₁ 0 := by
     intro x hx

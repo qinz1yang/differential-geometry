@@ -1,15 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
 
-
-
-
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -28,8 +21,6 @@ theorem exists_open_ae_mdifferentiableAt_of_lipschitz
     (z : ℂ) : ∃ U : Set ℂ, IsOpen U ∧ z ∈ U ∧
       ∀ᵐ w ∂volume, w ∈ U → MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u w :=
   exists_open_ae_mdifferentiableAt_of_metric_lipschitz g hu z
-
-
 
 theorem ae_mdifferentiableAt_of_riemannian_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} {C : ℝ≥0}

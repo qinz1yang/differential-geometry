@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance
+
+public section
 
 set_option autoImplicit false
 
@@ -9,7 +11,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 universe u uE uH
 
@@ -21,7 +23,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-theorem PointedRiemannianConvergenceMaps.isCompact_closedBall_of_compact_source_ball_capture
+theorem isCompact_closedBall_of_compact_source_ball_capture
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {Q : PointedRiemannianManifold.{u, uE, uH} I} {chi : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X Q chi) (C : MetricConvergenceData F)
@@ -32,7 +34,7 @@ theorem PointedRiemannianConvergenceMaps.isCompact_closedBall_of_compact_source_
     IsCompact (riemannianClosedBallOf Q.metric Q.basepoint r) := by
   obtain ⟨K, hK, hcapture⟩ := hcapture
   apply hK.of_isClosed_subset
-    (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist Q.metric Q.basepoint) continuous_const)
+    (isClosed_le (Comparison.Distance.continuous_riemannianEDist Q.metric Q.basepoint) continuous_const)
   intro x hx
   have hxR : riemannianEDistOf Q.metric Q.basepoint x < ENNReal.ofReal R :=
     hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hrR)
@@ -56,6 +58,6 @@ theorem PointedRiemannianConvergenceMaps.isCompact_closedBall_of_compact_source_
   have heq : y = x := (F.partialDiffeomorph i).injOn (hKsource hy) hxsource hyx
   exact heq ▸ hy
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.PointedRiemannianConvergenceMaps
 
 end

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.ExcellentFamily
-import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
-import DifferentialGeometry.Topology.Order.FiniteSeparation
+module
+
+public import DifferentialGeometry.Topology.Morse.ExcellentFamily
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
+public import DifferentialGeometry.Topology.Order.FiniteSeparation
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +15,6 @@ namespace DifferentialGeometry.Morse
 variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-
 
 theorem exists_positive_distinct_critical_values {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -46,7 +49,6 @@ theorem exists_positive_distinct_critical_values {f : M → ℝ}
   · intro x hx
     obtain ⟨i,rfl⟩ := heC.symm ▸ (show x ∈ {x | IsCriticalPointAt I f x} from hx)
     exact ⟨p i,hgerm i p⟩
-
 
 theorem exists_positive_relative_excellent_morse {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

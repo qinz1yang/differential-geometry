@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.Class
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -18,8 +16,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
-
-
 
 theorem regularFamilyMaximum_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (c : ℝ) (hc : 0 < c)
@@ -36,9 +32,7 @@ theorem regularFamilyMaximum_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   have hl := regularLeastArea_le_familyMaximum (scaleMetric c hc g) e he hemb hi Γ j
   rw [regularLeastArea_scale] at hk hl
   rw [hj] at hl
-  exact le_antisymm (hk ▸ hu) hl
-
-
+  exact le_antisymm ((le_of_eq hk.symm).trans hu) hl
 
 theorem exists_initial_regularFamily_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))

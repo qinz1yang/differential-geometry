@@ -1,8 +1,14 @@
-import DifferentialGeometry.Topology.Attachment.Defs
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Defs.Induced
-import Mathlib.Topology.Maps.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Defs.Induced
+public import Mathlib.Topology.Maps.Basic
+public import DifferentialGeometry.Topology.Attachment.Defs
+
+@[expose] public section
+
+open scoped Topology
 
 namespace DifferentialGeometry.Topology
 
@@ -20,6 +26,17 @@ instance (n : ℕ) : CompactSpace (ClosedCell n) := by
     exact isCompact_closedBall (x := (0 : EuclideanSpace ℝ (Fin n))) (r := 1)
   exact isCompact_iff_compactSpace.mp h
 
+instance closedCellConnectedSpace (n : ℕ) : ConnectedSpace (ClosedCell n) := by
+  have hset : {x : EuclideanSpace Real (Fin n) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
+    ext x; simp
+  have hc : IsConnected {x : EuclideanSpace Real (Fin n) | ‖x‖ ≤ 1} := by
+    rw [hset]
+    exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
+  exact isConnected_iff_connectedSpace.mp hc
+
+instance connectedSpace_uliftClosedCell : ConnectedSpace (ULift.{u} (ClosedCell 3)) :=
+  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
+
 instance (n : ℕ) : CompactSpace (CellBoundary n) := by
   have h : IsCompact ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ = 1} : Set (EuclideanSpace ℝ (Fin n))) := by
     have heq : ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ = 1} : Set _) =
@@ -33,14 +50,6 @@ instance (n : ℕ) : CompactSpace (CellBoundary n) := by
 theorem continuous_cellBoundaryInclusion (n : ℕ) : Continuous (cellBoundaryInclusion n) := by
   exact continuous_subtype_val.subtype_mk (p := fun y : EuclideanSpace ℝ (Fin n) => ‖y‖ ≤ 1)
     (fun x : CellBoundary n => le_of_eq x.2)
-
-theorem injective_cellBoundaryInclusion (n : ℕ) : Function.Injective (cellBoundaryInclusion n) := by
-  intro x y h
-  have hval : (x : EuclideanSpace ℝ (Fin n)) = (y : EuclideanSpace ℝ (Fin n)) := by
-    simpa [cellBoundaryInclusion] using
-      congrArg (fun z : ClosedCell n => (z : EuclideanSpace ℝ (Fin n))) h
-  apply Subtype.ext
-  exact hval
 
 theorem range_closedCell (n : ℕ) :
     Set.range (fun x : ClosedCell n => (x : EuclideanSpace ℝ (Fin n))) =
@@ -148,6 +157,44 @@ theorem pathConnectedSpace_adjunctionSpace {A : Type*} {B : Type*} {X : Type*}
   rw [pathConnectedSpace_iff_univ, ← hcov]
   exact IsPathConnected.union (isPathConnected_range (continuous_adjunctionCell i φ))
     (isPathConnected_range (continuous_adjunctionLower i φ)) hne
+
+theorem isOpen_adjunction_image_union {A : Type v} {B : Type w} {X : Type u}
+    [TopologicalSpace B] [TopologicalSpace X] (i : A → B) (φ : A → X)
+    {U : Set B} {V : Set X} (hU : IsOpen U) (hV : IsOpen V)
+    (h : ∀ a, i a ∈ U ↔ φ a ∈ V) :
+    IsOpen (adjunctionCell i φ '' U ∪ adjunctionLower φ '' V) := by
+  let P : B ⊕ X → Prop := Sum.elim (fun b => b ∈ U) (fun x => x ∈ V)
+  have hP : ∀ a b, adjunctionRel i φ a b → (P a ↔ P b) := by
+    rintro a b ⟨x, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
+    · exact h x
+    · exact (h x).symm
+  let g : AdjunctionSpace i φ → Prop := Quot.lift P (fun a b hab => propext (hP a b hab))
+  have hpre : (adjunctionMk i φ) ⁻¹'
+      (adjunctionCell i φ '' U ∪ adjunctionLower φ '' V) = {s | P s} := by
+    ext s
+    constructor
+    · intro hs
+      rcases hs with ⟨b, hb, hbs⟩ | ⟨x, hx, hxs⟩
+      · have hgb : g (adjunctionCell i φ b) = g (adjunctionMk i φ s) := by rw [hbs]
+        change P (Sum.inl b) = P s at hgb
+        change P s
+        rwa [← hgb]
+      · have hgx : g (adjunctionLower φ x) = g (adjunctionMk i φ s) := by rw [hxs]
+        change P (Sum.inr x) = P s at hgx
+        change P s
+        rwa [← hgx]
+    · intro hs
+      cases s with
+      | inl b => exact Or.inl ⟨b, hs, rfl⟩
+      | inr x => exact Or.inr ⟨x, hs, rfl⟩
+  change IsOpen[TopologicalSpace.coinduced (adjunctionMk i φ) inferInstance]
+    (adjunctionCell i φ '' U ∪ adjunctionLower φ '' V)
+  rw [isOpen_coinduced, hpre]
+  have hset : {s : B ⊕ X | P s} = Sum.inl '' U ∪ Sum.inr '' V := by
+    ext s
+    cases s <;> simp [P]
+  rw [hset]
+  exact (isOpenMap_inl U hU).union (isOpenMap_inr V hV)
 
 end AdjunctionSpace
 

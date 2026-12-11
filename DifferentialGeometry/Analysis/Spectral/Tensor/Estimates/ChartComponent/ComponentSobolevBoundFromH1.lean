@@ -1,26 +1,26 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.IntrinsicL2Bridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+module
 
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.Defs
+
+@[expose] public section
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.Pairing
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -31,25 +31,25 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma abs_pou_mul_le_abs_local
     (β : M) (u : M → ℝ) (x : M) :
-    |((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+    |((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * u x| ≤ |u x| := by
   rw [abs_mul]
-  have hρ_nn : 0 ≤ ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+  have hρ_nn : 0 ≤ ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) x :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg β x
-  have hρ_le : ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).nonneg β x
+  have hρ_le : ((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≤ 1 :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one β x
-  have hρ_abs_le_one : |((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+    (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M).le_one β x
+  have hρ_abs_le_one : |((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) x| ≤ 1 := by
     rw [abs_of_nonneg hρ_nn]; exact hρ_le
-  calc |((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β
+  calc |((DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) x| * |u x|
       ≤ 1 * |u x| := by gcongr
     _ = |u x| := one_mul _
@@ -68,15 +68,15 @@ theorem eLpNorm_chartPushed_le_const_mul_eLpNorm_riemannianVolumeMeasure_uniform
             eLpNorm u 2 (riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   set ρ : C^∞⟮I, M; ℝ⟯ :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU I M β with hρ_def
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M β with hρ_def
   set Kβ : Set M := tsupport ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hKβ_def
   have hKβ_compact : IsCompact Kβ := (isClosed_tsupport _).isCompact
   have hKβ_sub : Kβ ⊆ (chartAt H β).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M β
+    DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU_isSubordinate I M β
   have hp_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   have hp_top : (2 : ℝ≥0∞) ≠ ⊤ := by decide
   obtain ⟨C, hC_pos, hC_bound⟩ :=
-    eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of_subset
+    Sobolev.Manifold.Measure.eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of_subset
       (I := I) (M := M) g β hKβ_compact hKβ_sub hp_one hp_top
   refine ⟨C, hC_pos.le, ?_⟩
   intro u hu_meas
@@ -91,14 +91,14 @@ theorem eLpNorm_chartPushed_le_const_mul_eLpNorm_riemannianVolumeMeasure_uniform
     exact tsupport_smul_subset_left
       (f := fun x : M => ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) (g := u)
   have h_raw_bound := hC_bound (u := f) hf_meas hf_support
-  rw [show DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-        = DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g from rfl]
+  rw [show DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianMeasure (I := I) g
+        (DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
+        = DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure I M g from rfl]
     at h_raw_bound
   have h_ae :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed_eq_chartPushedRaw_pou_ae
+    DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Chart.chartPushed_eq_chartPushedRaw_pou_ae
       (I := I) (M := M)
-      (ρ := DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
+      (ρ := DifferentialGeometry.Analysis.Integration.Measure.Riemannian.chartAtlasPOU I M)
       β u
   rw [eLpNorm_congr_ae h_ae]
   refine h_raw_bound.trans ?_
@@ -113,36 +113,36 @@ theorem eLpNorm_chartPushed_le_const_mul_eLpNorm_riemannianVolumeMeasure_uniform
 private lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
     (x : X) :
     (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
+  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (eNorm_eq_nnNorm x).symm,
     ← ofReal_norm x]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma ofReal_tensorL2Norm_toFun_eq_nnnorm_toCcTensor
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) :
+    (S : Variational.SmoothCcTensorH1 g r s) :
     ENNReal.ofReal (tensorL2Norm (I := I) (M := M) g r s S.toCcTensor.toFun) =
       (‖S.toCcTensor‖₊ : ℝ≥0∞) := by
   have h_norm_eq :
       ‖S.toCcTensor‖ = tensorL2Norm (I := I) (M := M) g r s S.toCcTensor.toFun :=
-    SmoothCcTensor.norm_def (I := I) (M := M) S.toCcTensor
+    Integration.L2.SmoothSections.SmoothCcTensor.norm_def (I := I) (M := M) S.toCcTensor
   rw [← h_norm_eq, ← coe_nnnorm_eq_ofReal_norm]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma nnnorm_toCcTensor_le_nnnorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensorH1 g r s) :
+    (S : Variational.SmoothCcTensorH1 g r s) :
     (‖S.toCcTensor‖₊ : ℝ≥0∞) ≤ (‖S‖₊ : ℝ≥0∞) := by
   have h_real : ‖S.toCcTensor‖ ≤ ‖S‖ :=
-    SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
+    Variational.SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
   rw [coe_nnnorm_eq_ofReal_norm, coe_nnnorm_eq_ofReal_norm]
   exact ENNReal.ofReal_le_ofReal h_real
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α β : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
+      ∀ (S : Variational.SmoothCcTensorH1 g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm
@@ -227,29 +227,11 @@ theorem eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm
     _ ≤ ENNReal.ofReal (C₁ * C₂) * (‖S‖₊ : ℝ≥0∞) :=
         mul_le_mul_of_nonneg_left h_le (by exact zero_le)
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm_forall
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α β : M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ S : SmoothCcTensorH1 g r s,
-        ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-          (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-          eLpNorm
-              (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-                (tensorChartComponentScalar (I := I) (M := M)
-                  g r s S.toCcTensor α Idx Jdx)) 2
-              ((volume :
-                  Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-                (chartTargetEuclid (I := I) (M := M) β)) ≤
-            ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) :=
-  eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm
-    (I := I) (M := M) g r s α β
-
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm_single_chart
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensorH1 g r s)
+      ∀ (S : Variational.SmoothCcTensorH1 g r s)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         eLpNorm
@@ -263,9 +245,9 @@ theorem eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm_singl
   eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm
     (I := I) (M := M) g r s α α
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent
 
 end

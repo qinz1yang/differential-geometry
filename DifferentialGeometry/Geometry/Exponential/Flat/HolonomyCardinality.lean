@@ -1,10 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleOrbitData
+module
 
-/-!
-The actual pole signatures restrict the cardinal of a whole free oriented lattice holonomy
-group to one, two, three, four, six, eight, twelve or twenty-four. The finite orbit equations
-and stabilizer orders are constructed internally; no group-cardinality classification is assumed.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleOrbitData
+
+public section
 
 set_option autoImplicit false
 
@@ -12,7 +10,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -314,4 +312,4 @@ theorem affineFree_holonomy_card_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   have hp (i : Fin k) : f i * d i = Nat.card H := (hdata i).2
   exact pole_card_signature_cases (Nat.card H) k Nat.card_pos hk f d hs hd hp
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

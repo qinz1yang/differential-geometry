@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
-open GC.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u
 
 def componentCarrier (C : CompactCarrier.{u}) (D : C.Components) (i : Fin D.count) :
@@ -19,7 +23,7 @@ structure TorusDecomposition (M : ConnectedClosedOrientedManifold.{u} 3) where
   carrier : CompactCarrier.{u}
   components : carrier.Components
   boundary : TorusGluing carrier
-  reconstructionAtlas : SmoothAssembly boundary
+  reconstructionAtlas : Smooth boundary
   reconstruction : reconstructionAtlas.Reconstruction M
   leftPiece : Fin boundary.count → Fin components.count
   rightPiece : Fin boundary.count → Fin components.count
@@ -39,7 +43,7 @@ def toGeometricDecomposition {M : ConnectedClosedOrientedManifold.{u} 3}
   carrier := D.carrier
   components := D.components
   boundary := D.boundary
-  assembly := D.reconstructionAtlas
+  smoothGluing := D.reconstructionAtlas
   reconstruction := D.reconstruction
   incompressible := h
   leftPiece := D.leftPiece
@@ -50,4 +54,4 @@ def toGeometricDecomposition {M : ConnectedClosedOrientedManifold.{u} 3}
 
 end TorusDecomposition
 
-end GC.Topology
+end DifferentialGeometry.Topology

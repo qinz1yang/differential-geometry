@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+public section
 
 set_option autoImplicit false
 
@@ -40,7 +43,7 @@ theorem exists_riemannianEDistOf_localPullMetric_eq_of_ball_subset_range
     (hp : riemannianEDistOf g (f z) p < ENNReal.ofReal ρ) :
     ∃ w : N, f w = p ∧
       riemannianEDistOf (localPullMetric g f hf) z w = riemannianEDistOf g (f z) p := by
-  obtain ⟨Φ, hs, ht, hΦ⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+  obtain ⟨Φ, hs, ht, hΦ⟩ := DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨z, trivial⟩ hinj.injOn
   have hΦf : (Φ : N → M) = f := hΦ
   have hsrc : Φ.source = univ := hs
@@ -62,7 +65,7 @@ theorem exists_riemannianEDistOf_localPullMetric_eq_of_ball_subset_range
       have hr : (Φ : N → M) ((Φ.symm : M → N) x) = x := Φ.right_inv' hxt
       rw [localPullMetric_inner, ← hΦf, mfderiv_apply_mfderiv_symm_apply_of_mem_target' Φ hxt,
         hr, one_pow, one_mul]
-    have hd := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+    have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
       g (localPullMetric g f hf) Φ.symm (f z) (f w) hR one_pos hsource hupper hlt
     have hzw : ∀ y : N, (Φ.symm : M → N) (f y) = y := fun y => by
       rw [← hΦf]
@@ -76,7 +79,7 @@ theorem exists_riemannianEDistOf_localPullMetric_eq_of_ball_subset_range
             (mfderiv I J (Φ : N → M) x v) ≤ 1 ^ 2 * (localPullMetric g f hf).inner x v v := by
         intro x _ v
         rw [localPullMetric_inner, hΦf, one_pow, one_mul]
-      have hd := PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
+      have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
         (localPullMetric g f hf) g Φ z w hρ one_pos (by rw [hsrc]; exact subset_univ _)
         hupper hlt
       rw [hΦf, ENNReal.ofReal_one, one_mul] at hd

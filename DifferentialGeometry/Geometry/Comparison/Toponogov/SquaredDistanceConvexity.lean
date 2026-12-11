@@ -1,7 +1,214 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
+
+public section
+
+section
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Filter Manifold Set Topology
+open scoped ContDiff ENNReal Manifold
+
+namespace DifferentialGeometry
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+  [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
+theorem calabiDist_sharp_hess_support_on
+    [RiemannianBundle (fun y : M => TangentSpace I y)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
+      tensor04SectionalNonnegativeCone (I := I) (M := M))
+    {O x : M} (hOx : O ≠ x)
+    (hfin : riemannianEDist I O x ≠ (⊤ : ENNReal))
+    (s : Real) (hs : 0 < s) (hs_half : s ≤ 1 / 2) :
+    let r := (riemannianEDist I O x).toReal
+    ∃ rho : M → Real, ∃ U : Set M,
+      IsOpen U ∧
+      x ∈ U ∧
+      ContMDiffOn I 𝓘(Real, Real) ∞ rho U ∧
+      rho x = r ∧
+      (∀ᶠ y in nhds x, (riemannianEDist I O y).toReal ≤ rho y) ∧
+      g.inner x
+          (gradientFun (I := I) g rho x)
+          (gradientFun (I := I) g rho x) = 1 ∧
+      ∀ Y : TangentSpace I x,
+        hessFun (I := I) g rho x Y Y ≤
+          (g.inner x Y Y -
+            (g.inner x (gradientFun (I := I) g rho x) Y) ^ 2) / ((1 - s) * r) := by
+  dsimp only
+  let r : Real := (riemannianEDist I O x).toReal
+  have hdist_ne : riemannianEDist I O x ≠ 0 := by
+    intro hzero
+    exact hOx (DifferentialGeometry.Geometry.Exponential.riemannianEDist_eq_zero_imp_eq (I := I) O x hzero)
+  have hr : 0 < r := ENNReal.toReal_pos hdist_ne hfin
+  have hRic : DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBoundedBelow (I := I) g 0 :=
+    DifferentialGeometry.Geometry.Comparison.BonnetMyers.ricciLower_of_sec (I := I) g hsec
+  obtain ⟨v, hexp, hlen⟩ := DifferentialGeometry.Geometry.Exponential.minExp_of_ne_top (I := I) g hEnorm O x hfin
+  obtain ⟨tail, _hleft, hell⟩ :=
+    exists_calabiTail_fraction (I := I) g hEnorm v hexp hlen hr rfl s hs hs_half
+  have hdata := calabi_support_of_tail (I := I) g hEnorm 0 le_rfl tail
+    (by
+      intro _
+      dsimp only
+      intro t _
+      simpa using hRic _ _)
+  obtain ⟨_hrho_inf, hrho_x, hupper, _hrho_ev, _hrho_grad,
+    hgrad_norm, _hlap⟩ := hdata
+  let rho : M → Real := fun y =>
+    tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y
+  have hrad_x :
+      DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch x = tail.terminalLength := by
+    calc
+      DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch x =
+          DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch
+            (expMapIntrinsic (I := I) g hEnorm tail.splitPoint tail.endpointVector) :=
+        congrArg (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) tail.exp_eq.symm
+      _ = Real.sqrt (g.inner tail.splitPoint tail.endpointVector tail.endpointVector) :=
+        DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius_exp (I := I) tail.branch tail.source_mem
+      _ = tail.terminalLength := tail.endpointVector_norm
+  have hpx_upper :
+      riemannianEDist I tail.splitPoint x ≤ ENNReal.ofReal tail.terminalLength := by
+    have h := tail.branch.edist_le_radius tail.target_mem
+    rw [hrad_x] at h
+    exact h
+  have hfull : riemannianEDist I O x = ENNReal.ofReal r := by
+    dsimp only [r]
+    exact (ENNReal.ofReal_toReal hfin).symm
+  have hsplit :
+      ENNReal.ofReal r =
+        ENNReal.ofReal tail.initialLength + ENNReal.ofReal tail.terminalLength := by
+    rw [← ENNReal.ofReal_add tail.initialLength_nonneg tail.terminalLength_pos.le, tail.length_sum]
+  have hpx_lower :
+      ENNReal.ofReal tail.terminalLength ≤ riemannianEDist I tail.splitPoint x := by
+    apply (ENNReal.add_le_add_iff_left ENNReal.ofReal_ne_top).mp
+    calc
+      ENNReal.ofReal tail.initialLength + ENNReal.ofReal tail.terminalLength =
+          ENNReal.ofReal r := hsplit.symm
+      _ = riemannianEDist I O x := hfull.symm
+      _ ≤ riemannianEDist I O tail.splitPoint + riemannianEDist I tail.splitPoint x :=
+        riemannianEDist_triangle
+      _ = ENNReal.ofReal tail.initialLength + riemannianEDist I tail.splitPoint x := by
+        rw [tail.initial_edist]
+  have hpx :
+      riemannianEDist I tail.splitPoint x = ENNReal.ofReal tail.terminalLength :=
+    le_antisymm hpx_upper hpx_lower
+  have hu_sq : g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
+    have hsq := Real.sq_sqrt
+      (DifferentialGeometry.metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+    rw [tail.endpointVector_norm] at hsq
+    exact hsq.symm
+  let e : TangentSpace I tail.splitPoint := tail.terminalLength⁻¹ • tail.endpointVector
+  have he_unit : g.inner tail.splitPoint e e = 1 := by
+    dsimp only [e]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
+    field_simp [tail.terminalLength_pos.ne']
+  have hscale : tail.terminalLength • e = tail.endpointVector := by
+    dsimp only [e]
+    rw [smul_smul, mul_inv_cancel₀ tail.terminalLength_pos.ne', one_smul]
+  let gamma : Real → M :=
+    intrinsicGeodesic (I := I) g hEnorm tail.splitPoint e
+  have hend : gamma tail.terminalLength = x := by
+    dsimp only [gamma]
+    rw [← intrinsicGeodesic_smul (I := I) g hEnorm tail.splitPoint e tail.terminalLength,
+      hscale, ← expMapIntrinsic_def]
+    exact tail.exp_eq
+  have hmin : ∀ eta : Real → M,
+      ContMDiffOn 𝓘(Real, Real) I 1 eta (Set.Icc 0 tail.terminalLength) →
+      eta 0 = tail.splitPoint → eta tail.terminalLength = gamma tail.terminalLength →
+      arcLength (I := I) g gamma 0 tail.terminalLength ≤
+        arcLength (I := I) g eta 0 tail.terminalLength := by
+    intro eta heta heta0 hetaell
+    have heta_end : eta tail.terminalLength = x := hetaell.trans hend
+    have heta_nonneg : 0 ≤ arcLength (I := I) g eta 0 tail.terminalLength := by
+      unfold arcLength
+      exact intervalIntegral.integral_nonneg tail.terminalLength_pos.le
+        (fun _ _ => Real.sqrt_nonneg _)
+    have hed :
+        riemannianEDist I (eta 0) (eta tail.terminalLength) ≤
+          ENNReal.ofReal (arcLength (I := I) g eta 0 tail.terminalLength) :=
+      DifferentialGeometry.Geometry.Comparison.Variation.Curve.riemannianEDist_le_arcLength
+        (I := I) g tail.terminalLength_pos.le heta
+        (fun t _ => hEnorm (eta t) _)
+    have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hed
+    have hell_le : tail.terminalLength ≤ arcLength (I := I) g eta 0 tail.terminalLength := by
+      rw [heta0, heta_end, hpx, ENNReal.toReal_ofReal tail.terminalLength_pos.le,
+        ENNReal.toReal_ofReal heta_nonneg] at hreal
+      exact hreal
+    dsimp only [gamma]
+    rw [DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.arcLength_radial (I := I) g hEnorm tail.splitPoint e,
+      he_unit, Real.sqrt_one, sub_zero, mul_one]
+    exact hell_le
+  have hsrc :
+      tangentSpaceModelContinuousLinearEquiv (I := I) tail.splitPoint
+          (tail.terminalLength • e) ∈ tail.branch.hom.source := by
+    rw [hscale]
+    with_unfolding_all exact tail.source_mem
+  have hsec_tail : ∀ t ∈ Set.Icc (0 : Real) tail.terminalLength,
+      metricRm04At (I := I) g (gamma t) ∈
+        tensor04SectionalNonnegativeCone (I := I) (M := M) := by
+    intro t _
+    exact hsec (gamma t)
+  have hend' :
+      intrinsicGeodesic (I := I) g hEnorm tail.splitPoint (tail.terminalLength • e) 1 = x := by
+    rw [hscale, ← expMapIntrinsic_def]
+    exact tail.exp_eq
+  have hcomp :=
+    DifferentialGeometry.Geometry.Comparison.Toponogov.branchHess_gradient_le_of_minimizing_of_sectional_curvature_nonnegative
+      (I := I) g hEnorm tail.splitPoint e tail.terminalLength tail.branch tail.terminalLength_pos he_unit
+        hsrc hmin hsec_tail
+  rw [hend'] at hcomp
+  obtain ⟨U, hUopen, hxU, hbrU⟩ :=
+    DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius_open (I := I) tail.branch tail.source_mem
+      (Real.sqrt_pos.mp (tail.endpointVector_norm.symm ▸ tail.terminalLength_pos))
+  rw [tail.exp_eq] at hxU
+  have hhess := hessFun_add_const (I := I) g tail.initialLength hUopen hbrU hxU
+  have hbrDiff := (hbrU x hxU).contMDiffAt (hUopen.mem_nhds hxU) |>.mdifferentiableAt
+    (by simp)
+  have hgrad : gradientFun (I := I) g rho x =
+      gradientFun (I := I) g (DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch) x := by
+    dsimp only [rho]
+    rw [gradientFun_add (I := I) g mdifferentiableAt_const hbrDiff,
+      gradientFun_const, zero_add]
+  refine ⟨rho, U, hUopen, hxU, contMDiffOn_const.add hbrU,
+    hrho_x, hupper, hgrad_norm, ?_⟩
+  intro Y
+  change hessFun (I := I) g
+    (fun y => tail.initialLength + DifferentialGeometry.Geometry.Exponential.Inverse.branchRadius (I := I) g tail.branch y) x Y Y ≤ _
+  rw [hhess, hgrad, ← hell]
+  exact hcomp Y
+
+end DifferentialGeometry
+
+end
+
+end
 
 set_option autoImplicit false
 
@@ -12,14 +219,13 @@ open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-private theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
+theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
     (hD : Convex ℝ D) (hf : ContinuousOn f D)
     (hsupport : ∀ x ∈ interior D, ∀ epsilon : ℝ, 0 < epsilon → ∃ psi : ℝ → ℝ,
       ContDiffAt ℝ 2 psi x ∧ psi x = f x ∧
@@ -108,12 +314,12 @@ private theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
   have hphi_second : deriv (deriv phi) m = deriv (deriv psi) m + 2 * eta := by
     rw [hphi_deriv.deriv_eq]
     exact (hpsiSecond.hasDerivAt.add hPsecond).deriv
-  have hnonpos := second_deriv_nonpos_of_isLocalMax hphimax
+  have hnonpos := IsLocalMax.deriv_deriv_nonpos hphimax
     (hpsiC.continuousAt.add hPcont.continuousAt)
   rw [hphi_second] at hnonpos
   linarith
 
-private theorem second_deriv_sq_sub_sq {f : ℝ → ℝ} {x : ℝ}
+theorem second_deriv_id_sq_sub_sq {f : ℝ → ℝ} {x : ℝ}
     (hf : ContDiffAt ℝ 2 f x) :
     deriv (deriv (fun t => t ^ 2 - f t ^ 2)) x =
       2 - 2 * (deriv f x) ^ 2 - 2 * f x * deriv (deriv f) x := by
@@ -139,8 +345,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -156,11 +362,11 @@ private theorem unit_intrinsic_dist_le_abs
       (intrinsicGeodesic (I := I) g hEnorm q u t) ≤ ENNReal.ofReal |t - s| := by
     rcases le_total s t with hst | hts
     · simpa only [hu, Real.sqrt_one, one_mul, abs_of_nonneg (sub_nonneg.mpr hst)] using
-        intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hst
+        Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hst
     · rw [riemannianEDist_comm]
       simpa only [hu, Real.sqrt_one, one_mul,
         abs_of_nonpos (sub_nonpos.mpr hts), neg_sub] using
-        intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hts
+        Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hts
   have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hbound
   rwa [ENNReal.toReal_ofReal (abs_nonneg _)] at h
 
@@ -176,18 +382,18 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
   let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm q u
   have hgamma : ContMDiff 𝓘(ℝ, ℝ) I ∞ gamma :=
     intrinsicGeodesic_contMDiff (I := I) g hEnorm q u
-  have hgeo : Geometry.Riemannian.Geodesic.IsGeodesic (I := I) g gamma :=
+  have hgeo : DifferentialGeometry.Geometry.Geodesic.Equation.IsGeodesic (I := I) g gamma :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm q u
   have hspeed (t : ℝ) : g.inner (gamma t)
-      (curveVelocity (I := I) gamma t) (curveVelocity (I := I) gamma t) = 1 := by
-    exact (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u t).trans hu
+      (ParallelTransport.curveVelocity (I := I) gamma t) (ParallelTransport.curveVelocity (I := I) gamma t) = 1 := by
+    exact (Exponential.intrinsicGeodesic_speedSq_eq (I := I) g hEnorm q u t).trans hu
   have hdistCont : Continuous (fun t => (riemannianEDist I p (gamma t)).toReal) := by
     apply continuous_iff_continuousAt.mpr
     intro t
-    apply (ENNReal.continuousAt_toReal (riemannianEDist_ne_top (I := I) p (gamma t))).comp
+    apply (ENNReal.continuousAt_toReal (Exponential.riemannianEDist_ne_top (I := I) p (gamma t))).comp
       (f := fun z : ℝ => riemannianEDist I p (gamma z))
     simpa only [Function.comp_def, riemannianEDist_comm] using
-      ((continuous_riemannianEDist_to (I := I) p).comp hgamma.continuous).continuousAt
+      ((Exponential.continuous_riemannianEDist_to (I := I) p).comp hgamma.continuous).continuousAt
   apply convexOn_of_approx_lower_support
     (f := fun t => t ^ 2 - (riemannianEDist I p (gamma t)).toReal ^ 2) hD
     ((continuous_id.pow 2).sub (hdistCont.pow 2)).continuousOn
@@ -223,10 +429,10 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
       linarith
     have hs_one : s < 1 := lt_of_le_of_lt hs_half (by norm_num)
     let r : ℝ := (riemannianEDist I p (gamma x)).toReal
-    have hfin := riemannianEDist_ne_top (I := I) p (gamma x)
+    have hfin := Exponential.riemannianEDist_ne_top (I := I) p (gamma x)
     have hdist_ne : riemannianEDist I p (gamma x) ≠ 0 := by
       intro hzero
-      exact hpx (riemannianEDist_eq_zero_imp_eq (I := I) p (gamma x) hzero)
+      exact hpx (Exponential.riemannianEDist_eq_zero_imp_eq (I := I) p (gamma x) hzero)
     have hr : 0 < r := ENNReal.toReal_pos hdist_ne hfin
     obtain ⟨rho, U, hU, hxU, hrho, hvalue, hupper, _hgrad, hhess⟩ :=
       calabiDist_sharp_hess_support_on (I := I) g hEnorm hsec hpx hfin s hs hs_half
@@ -247,7 +453,7 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
       nlinarith
     · have hfirst : deriv w x =
           g.inner (gamma x) (gradientFun (I := I) g rho (gamma x))
-            (curveVelocity (I := I) gamma x) := by
+            (ParallelTransport.curveVelocity (I := I) gamma x) := by
         rw [inner_gradientFun]
         have hd := DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along
           I rho gamma x
@@ -256,9 +462,9 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
         with_unfolding_all exact hd.deriv
       have hsecond : deriv (deriv w) x =
           hessFun (I := I) g rho (gamma x)
-            (curveVelocity (I := I) gamma x) (curveVelocity (I := I) gamma x) := by
-        exact deriv2_comp_geo_on (I := I) g hU hrho hgamma hgeo hxU
-      have hbound := hhess (curveVelocity (I := I) gamma x)
+            (ParallelTransport.curveVelocity (I := I) gamma x) (ParallelTransport.curveVelocity (I := I) gamma x) := by
+        exact Hessian.deriv2_comp_geo_on (I := I) g hU hrho hgamma hgeo hxU
+      have hbound := hhess (ParallelTransport.curveVelocity (I := I) gamma x)
       rw [hspeed x, ← hfirst, ← hsecond] at hbound
       change deriv (deriv w) x ≤ (1 - (deriv w x) ^ 2) / ((1 - s) * r) at hbound
       have hden_pos : 0 < (1 - s) * r := mul_pos (sub_pos.mpr hs_one) hr
@@ -273,7 +479,7 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
             linear_combination -(deriv (deriv w) x) * hden
           _ ≤ _ := mul_le_mul_of_nonneg_right
             ((le_div_iff₀ hden_pos).1 hbound) hdelta_two.le
-      rw [second_deriv_sq_sub_sq hw, hvalue]
+      rw [second_deriv_id_sq_sub_sq hw, hvalue]
       nlinarith [mul_nonneg hdelta.le (sq_nonneg (deriv w x))]
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

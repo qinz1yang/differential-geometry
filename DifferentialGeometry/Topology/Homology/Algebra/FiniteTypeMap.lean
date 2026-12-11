@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
-import Mathlib.Algebra.Homology.QuasiIso
+module
+
+public import Mathlib.Algebra.Homology.QuasiIso
+public import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
+
+public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits
 noncomputable section
 universe u v
-namespace DifferentialGeometry.HomologicalComplex
+namespace DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex
 variable {k : Type u} [Field k]
   {K L : ChainComplex (ModuleCat.{v} k) ℕ} (φ : K ⟶ L) [QuasiIso φ]
 
@@ -28,4 +32,4 @@ theorem homologyEulerChar_eq_of_quasiIso : K.homologyEulerChar = L.homologyEuler
   intro n
   rw [(isoOfQuasiIsoAt φ n).toLinearEquiv.finrank_eq]
 
-end DifferentialGeometry.HomologicalComplex
+end DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex

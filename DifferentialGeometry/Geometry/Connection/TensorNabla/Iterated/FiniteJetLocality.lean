@@ -1,22 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+module
 
-/-!
-# Second-order jet locality of the metric covariant derivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-For arbitrary sections whose chart representative at `x₀` is `C²` there, the first two metric
-covariant derivatives at `x₀` depend only on the second-order jet of that representative. The
-proof writes `∇T` near `x₀` in the fixed chart at `x₀` through the Leibniz evaluation, so no
-chart change of a non-smooth section is needed.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter DifferentialGeometry.TensorLieDeriv DifferentialGeometry.Tensor0SBundle
+open Bundle Set Filter DifferentialGeometry.Geometry.Connection.TensorNabla DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -27,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-/-- The derivative at a moving point, written in a fixed chart (no boundarylessness). -/
 private theorem finiteJet_mvfderiv_tangentConstInChart [IsManifold I 1 M] {f : M → ℝ}
     {x p : M} (hp : p ∈ (chartAt H x).source) (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f p) (v : E) :
     mvfderiv I f p (tangentConstInChart (𝕜 := ℝ) (I := I) x v p) =
@@ -66,13 +60,6 @@ private theorem finiteJet_mvfderiv_tangentConstInChart [IsManifold I 1 M] {f : M
   rfl
 
 omit [CompleteSpace E] in
-private theorem finiteJet_mem_baseSet {s : ℕ} {x₀ q : M} (hq : q ∈ (chartAt H x₀).source) :
-    q ∈ (trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) x₀).baseSet := by
-  change q ∈ (trivializationAt E (TangentSpace I) x₀).baseSet
-  simpa [TangentBundle.trivializationAt_baseSet] using hq
-
-omit [CompleteSpace E] in
-/-- Chart `C²` regularity at `extChartAt x₀ q` makes the section `C²` at `q`. -/
 private theorem finiteJet_section_of_chart {s : ℕ} (T : (x : M) → Tensor0SSpace s I x)
     {x₀ q : M} (hq : q ∈ (chartAt H x₀).source)
     (hT : ContDiffWithinAt ℝ 2
@@ -82,7 +69,7 @@ private theorem finiteJet_section_of_chart {s : ℕ} (T : (x : M) → Tensor0SSp
       (fun p : M => (⟨p, T p⟩ :
         TotalSpace (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p))) q := by
   let e := trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) x₀
-  refine (e.contMDiffAt_section_iff (finiteJet_mem_baseSet hq)).mpr ?_
+  refine (e.contMDiffAt_section_iff (by change q ∈ (trivializationAt E (TangentSpace I) x₀).baseSet; simpa [TangentBundle.trivializationAt_baseSet] using hq)).mpr ?_
   have hext : ContMDiffAt I 𝓘(ℝ, E) 2 (extChartAt I x₀) q :=
     (contMDiffAt_extChartAt' (I := I) (n := 2) hq)
   have hcomp : ContMDiffAt I 𝓘(ℝ, Tensor0SModel s ℝ E) 2
@@ -99,7 +86,6 @@ private theorem finiteJet_section_of_chart {s : ℕ} (T : (x : M) → Tensor0SSp
   rfl
 
 omit [CompleteSpace E] in
-/-- A `C¹` section has a differentiable representative in the chart at its own point. -/
 private theorem finiteJet_chart_center_diff {r : ℕ} (β : (x : M) → Tensor0SSpace r I x)
     (x₀ : M)
     (hβ : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E)) 2
@@ -109,7 +95,7 @@ private theorem finiteJet_chart_center_diff {r : ℕ} (β : (x : M) → Tensor0S
       (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r x₀ β)
       (Set.range I) (extChartAt I x₀ x₀) := by
   let e := trivializationAt (Tensor0SModel r ℝ E) (fun p : M => Tensor0SSpace r I p) x₀
-  have hx : x₀ ∈ e.baseSet := finiteJet_mem_baseSet (mem_chart_source H x₀)
+  have hx : x₀ ∈ e.baseSet := (by change x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet; simp [TangentBundle.trivializationAt_baseSet])
   have hcoord : ContMDiffAt I 𝓘(ℝ, Tensor0SModel r ℝ E) 2 (fun p : M => (e ⟨p, β p⟩).2) x₀ :=
     (e.contMDiffAt_section_iff hx).mp hβ
   have hsymm : ContMDiffWithinAt 𝓘(ℝ, E) I 2 (extChartAt I x₀).symm (Set.range I)
@@ -137,7 +123,6 @@ private theorem finiteJet_chart_center_diff {r : ℕ} (β : (x : M) → Tensor0S
 variable [T2Space M]
 
 omit [CompleteSpace E] in
-/-- Smooth global vector fields agreeing near `x₀` with the chart-constant fields of `x₀`. -/
 private theorem finiteJet_exists_frame (x₀ : M) :
     ∃ X : Fin (Module.finrank ℝ E) → ContMDiffSection I E ∞ (TangentSpace I : M → Type _),
       ∀ᶠ p in 𝓝 x₀, ∀ i, X i p =
@@ -160,12 +145,10 @@ private theorem finiteJet_chart_apply {s : ℕ} (A : (x : M) → Tensor0SSpace s
         (extChartAt I x₀ q) c =
       A q (fun a => tangentConstInChart (𝕜 := ℝ) (I := I) x₀ (c a) q) := by
   have hq' : q ∈ (extChartAt I x₀).source := by simpa [extChartAt_source] using hq
-  rw [tensor0SModelInChart_apply, (extChartAt I x₀).left_inv hq']
+  rw [FixedChart.tensor0SModelInChart_apply, (extChartAt I x₀).left_inv hq']
   rfl
 
-omit [T2Space M] in
-/-- **Moving-chart formula (G1.b).** Near `x₀`, the chart representative at `x₀` of `∇T`
-is the derivative of the chart representative of `T` minus smooth connection terms. -/
+omit [T2Space M] [CompleteSpace E] in
 private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (X : Fin (Module.finrank ℝ E) → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
@@ -186,7 +169,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
         ∑ a : Fin s, ∑ i : Fin (Module.finrank ℝ E),
           (Module.finBasis ℝ E).coord i
               (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀
-                (fun p : M => leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p
+                (fun p : M => leviCivitaConnection G (fun r : M => X (c a.succ) r) p
                   (X (c 0) p)) (extChartAt I x₀ q)) *
             tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x₀ T
               (extChartAt I x₀ q)
@@ -199,7 +182,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
   have hTq := finiteJet_chart_center_diff T q hsec
   have hpairC : ContMDiffAt I 𝓘(ℝ, ℝ) 1
       (fun p : M => T p (fun a : Fin s => X (c a.succ) p)) q :=
-    TensorMultilinear.contMDiffAt_section_apply_one (I := I) (M := M) (n := s) (x₀ := q)
+    Multilinear.Bundle.contMDiffAt_section_apply_one (I := I) (M := M) (n := s) (x₀ := q)
       T (hsec.of_le (by norm_num)) (fun a p => X (c a.succ) p)
       (fun a => ((X (c a.succ)).contMDiff q).of_le (by norm_num))
   have hpair : MDifferentiableAt I 𝓘(ℝ, ℝ)
@@ -207,7 +190,6 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
     hpairC.mdifferentiableAt (by norm_num)
   have hG1 := metricCovariantDerivative_apply_smooth_slots G T q hTq (X (c 0))
     (fun a => X (c a.succ)) hpair
-  -- left side
   have hlhs : tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (s + 1) x₀
       (metricCovariantDerivative G s T) (extChartAt I x₀ q) (fun a => b (c a)) =
       metricCovariantDerivative G s T q (Fin.cons (X (c 0) q) (fun a : Fin s => X (c a.succ) q)) := by
@@ -219,8 +201,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
     · simp [hXq]
   rw [hlhs, hG1]
   congr 1
-  · -- the derivative term
-    let F' : M → ℝ := fun p => tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+  · let F' : M → ℝ := fun p => tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       s x₀ T (extChartAt I x₀ p) (fun a : Fin s => b (c a.succ))
     have hsrc : ∀ᶠ p in 𝓝 q, p ∈ (chartAt H x₀).source :=
       (chartAt H x₀).open_source.mem_nhds hq
@@ -245,10 +226,9 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
       with y hy
     simp only [writtenInExtChartAt, F', Function.comp_apply, ext_chart_model_space_apply]
     rw [(extChartAt I x₀).right_inv hy]
-  · -- the connection terms
-    refine Finset.sum_congr rfl fun a _ => ?_
+  · refine Finset.sum_congr rfl fun a _ => ?_
     let W : (p : M) → TangentSpace I p := fun p =>
-      leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p (X (c 0) p)
+      leviCivitaConnection G (fun r : M => X (c a.succ) r) p (X (c 0) p)
     have hbase : q ∈ (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet := by
       simpa [TangentBundle.trivializationAt_baseSet] using hq
     have hW := (tangentField_eq_sum_modelCoord_tangentConst_eventually_of_mem (𝕜 := ℝ) (I := I)
@@ -275,8 +255,7 @@ private theorem finiteJet_moving (G : SmoothRiemannianMetric I M) {s : ℕ}
       rfl
 
 omit [T2Space M] in
-/-- Derivative of one component of the chart representative of `∇T` at `x₀`; the derivative
-is expressed through the second-order jet of the chart representative of `T` only. -/
+omit [CompleteSpace E] in
 private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetric I M) {s : ℕ}
     (T : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (X : Fin (Module.finrank ℝ E) → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
@@ -298,7 +277,7 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
         ∑ a : Fin s, ∑ i : Fin (Module.finrank ℝ E),
           ((Module.finBasis ℝ E).coord i
               (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀
-                (fun p : M => leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p
+                (fun p : M => leviCivitaConnection G (fun r : M => X (c a.succ) r) p
                   (X (c 0) p)) (extChartAt I x₀ x₀)) •
             ((ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ
               (fun a' : Fin s => Module.finBasis ℝ E
@@ -312,7 +291,7 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
                 (Function.update (fun a'' : Fin s => c a''.succ) a i a')) •
             fderivWithin ℝ (fun y : E => (Module.finBasis ℝ E).coord i
               (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀
-                (fun p : M => leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p
+                (fun p : M => leviCivitaConnection G (fun r : M => X (c a.succ) r) p
                   (X (c 0) p)) y)) (Set.range I) (extChartAt I x₀ x₀)))
       (Set.range I) (extChartAt I x₀ x₀) := by
   classical
@@ -321,7 +300,7 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
   let y₀ : E := extChartAt I x₀ x₀
   let α := tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s x₀ T
   let W : Fin s → (p : M) → TangentSpace I p := fun a p =>
-    leviCivitaConnectionOfMetric G (fun r : M => X (c a.succ) r) p (X (c 0) p)
+    leviCivitaConnection G (fun r : M => X (c a.succ) r) p (X (c 0) p)
   let κ : Fin s → Fin (Module.finrank ℝ E) → E → ℝ := fun a i y =>
     b.coord i (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ (W a) y)
   let m : Fin s → Fin (Module.finrank ℝ E) → Fin s → E := fun a i a' =>
@@ -329,7 +308,6 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
   let mt : Fin s → E := fun a => b (c a.succ)
   have hy₀R : y₀ ∈ R := extChartAt_target_subset_range x₀ (mem_extChartAt_target (I := I) x₀)
   have huniq : UniqueDiffOn ℝ R := I.uniqueDiffOn
-  -- regularity
   have hTev : ∀ᶠ y in 𝓝[R] y₀, ContDiffWithinAt ℝ 2 α R y := by
     have h := hT.eventually (by simp)
     rwa [Set.insert_eq_of_mem hy₀R] at h
@@ -339,14 +317,13 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
   have hα : DifferentiableWithinAt ℝ α R y₀ := hT.differentiableWithinAt (by norm_num)
   have hWsmooth : ∀ a, ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
       (fun p : M => (⟨p, W a p⟩ : TotalSpace E (TangentSpace I : M → Type _))) x₀ := fun a =>
-    (covariantDeriv_vectorField_contMDiff (I := I) (leviCivitaConnectionOfMetric G)
-      (leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) G) (X (c 0))
+    (covariantDeriv_vectorField_contMDiff (I := I) (leviCivitaConnection G)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) G) (X (c 0))
       (X (c a.succ))) x₀
   have hκ : ∀ a i, DifferentiableWithinAt ℝ (κ a i) R y₀ := fun a i =>
     (LinearMap.toContinuousLinearMap (b.coord i)).differentiableAt.comp_differentiableWithinAt
-      (x := y₀) (tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
+      (x := y₀) (Regularity.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
         (I := I) (W a) x₀ (hWsmooth a))
-  -- eventual formula
   have hframe : ∀ᶠ y in 𝓝[R] y₀, ∀ᶠ p in 𝓝 ((extChartAt I x₀).symm y), ∀ i, X i p =
       tangentConstInChart (𝕜 := ℝ) (I := I) x₀ (b i) p := by
     have h := hX.eventually_nhds
@@ -370,7 +347,6 @@ private theorem finiteJet_component_hasFDerivWithinAt (G : SmoothRiemannianMetri
     congr 1
     exact fderivWithin_continuousMultilinear_apply_const_apply (huniq y hyR)
       (hy.differentiableWithinAt (by norm_num)) mt (b (c 0))
-  -- derivative of the formula
   have hev : HasFDerivWithinAt (fun y : E => (fderivWithin ℝ α R y) (b (c 0)) mt)
       (((ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ mt).comp
           (ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E) (b (c 0)))).comp
@@ -395,14 +371,14 @@ private theorem finiteJet_fderivWithin_eq_pi {r : ℕ} (Ψ : E → Tensor0SModel
     (hΨ : ∀ c : Fin r → Fin (Module.finrank ℝ E),
       DifferentiableWithinAt ℝ (fun y => Ψ y (fun a => Module.finBasis ℝ E (c a))) (Set.range I) y₀) :
     fderivWithin ℝ Ψ (Set.range I) y₀ =
-      ((Tensor.Multilinear.continuousMultilinearMapBasis (Module.finBasis ℝ E) r).equivFunL.symm :
+      ((Multilinear.Bundle.continuousMultilinearMapBasis (Module.finBasis ℝ E) r).equivFunL.symm :
           ((Fin r → Fin (Module.finrank ℝ E)) → ℝ) →L[ℝ] Tensor0SModel r ℝ E).comp
         (ContinuousLinearMap.pi fun c => fderivWithin ℝ
           (fun y => Ψ y (fun a => Module.finBasis ℝ E (c a))) (Set.range I) y₀) := by
-  let L := (Tensor.Multilinear.continuousMultilinearMapBasis (Module.finBasis ℝ E) r).equivFunL
+  let L := (Multilinear.Bundle.continuousMultilinearMapBasis (Module.finBasis ℝ E) r).equivFunL
   have hL : (⇑L ∘ Ψ) = fun y c => Ψ y (fun a => Module.finBasis ℝ E (c a)) := by
     funext y c
-    exact Tensor.Multilinear.continuousMultilinearMap_basis_repr (Module.finBasis ℝ E) r (Ψ y) c
+    exact Multilinear.Bundle.continuousMultilinearMap_basis_repr (Module.finBasis ℝ E) r (Ψ y) c
   have h1 := L.comp_fderivWithin (f := Ψ) hy₀
   rw [hL, fderivWithin_pi hΨ hy₀] at h1
   rw [h1]
@@ -410,7 +386,7 @@ private theorem finiteJet_fderivWithin_eq_pi {r : ℕ} (Ψ : E → Tensor0SModel
   change _ = (L.symm (L (fderivWithin ℝ Ψ (Set.range I) y₀ v))) w
   rw [L.symm_apply_apply]
 
-omit [T2Space M] in
+omit [T2Space M] [CompleteSpace E] in
 private theorem finiteJet_congr (G : SmoothRiemannianMetric I M) {r : ℕ}
     (D D' : (x : M) → Tensor0SSpace r I x) (x₀ : M)
     (hfd : fderivWithin ℝ
@@ -424,9 +400,7 @@ private theorem finiteJet_congr (G : SmoothRiemannianMetric I M) {r : ℕ}
   unfold metricCovariantDerivative
   rw [hfd, hx]
 
-/-- **Jet locality (G1.c).** If the chart representatives at `x₀` of two arbitrary sections are
-`C²` there and have the same second-order jet, their metric covariant derivatives of order at
-most two coincide at `x₀`. -/
+omit [CompleteSpace E] in
 theorem iteratedMetricCovariantDerivative_eq_of_chart_jet (G : SmoothRiemannianMetric I M)
     {s : ℕ} (T T' : (x : M) → Tensor0SSpace s I x) (x₀ : M)
     (hT : ContDiffWithinAt ℝ 2
@@ -458,18 +432,15 @@ theorem iteratedMetricCovariantDerivative_eq_of_chart_jet (G : SmoothRiemannianM
     extChartAt_target_subset_range x₀ (mem_extChartAt_target (I := I) x₀)
   have huniq : UniqueDiffWithinAt ℝ (Set.range I) (extChartAt I x₀ x₀) :=
     I.uniqueDiffOn _ hy₀R
-  -- order zero
   have hk0 : T x₀ = T' x₀ := by
-    rw [tensor0SModelInChart_center_eq_tensor0SModelAt,
-      tensor0SModelInChart_center_eq_tensor0SModelAt] at h0
+    rw [FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt,
+      FixedChart.tensor0SModelInChart_center_eq_tensor0SModelAt] at h0
     let e := trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) x₀
-    have hx : x₀ ∈ e.baseSet := finiteJet_mem_baseSet (mem_chart_source H x₀)
+    have hx : x₀ ∈ e.baseSet := (by change x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet; simp [TangentBundle.trivializationAt_baseSet])
     have h := congrArg (e.symm x₀) h0
     rwa [tensor0SModelAt, tensor0SModelAt, e.symm_apply_apply_mk hx, e.symm_apply_apply_mk hx] at h
-  -- order one, at the centre
   have hk1 : metricCovariantDerivative G s T x₀ = metricCovariantDerivative G s T' x₀ :=
     finiteJet_congr G T T' x₀ h1 hk0
-  -- order two
   have hk2 : metricCovariantDerivative G (s + 1) (metricCovariantDerivative G s T) x₀ =
       metricCovariantDerivative G (s + 1) (metricCovariantDerivative G s T') x₀ := by
     obtain ⟨X, hX⟩ := finiteJet_exists_frame (I := I) x₀
@@ -498,5 +469,33 @@ theorem iteratedMetricCovariantDerivative_eq_of_chart_jet (G : SmoothRiemannianM
   · exact hk0
   · exact hk1
   · exact hk2
+
+omit [CompleteSpace E] [T2Space M] in
+theorem iteratedMetricCovariantDerivative_congr_open [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M) {s : ℕ}
+    (A B : (x : M) → Tensor0SSpace s I x) {V : Set M} (hV : IsOpen V)
+    (hAB : ∀ x ∈ V, A x = B x) (k : ℕ) :
+    ∀ x ∈ V, iteratedMetricCovariantDerivative g s A k x =
+      iteratedMetricCovariantDerivative g s B k x := by
+  induction k with
+  | zero => exact hAB
+  | succ k ih =>
+    intro x hx
+    change metricCovariantDerivative g (s + k) (iteratedMetricCovariantDerivative g s A k) x =
+      metricCovariantDerivative g (s + k) (iteratedMetricCovariantDerivative g s B k) x
+    apply metricCovariantDerivative_eq_of_coordinate_one_jet
+    · rw [ModelWithCorners.range_eq_univ]; exact univ_mem
+    · intro j _
+      have hev : tensor0SModelInChart (s + k) x (iteratedMetricCovariantDerivative g s A k)
+          =ᶠ[𝓝 (extChartAt I x x)]
+          tensor0SModelInChart (s + k) x (iteratedMetricCovariantDerivative g s B k) := by
+        have hc : ContinuousAt (extChartAt I x).symm (extChartAt I x x) :=
+          continuousAt_extChartAt_symm x
+        have hmem : V ∈ 𝓝 ((extChartAt I x).symm (extChartAt I x x)) := by
+          rw [extChartAt_to_inv]; exact hV.mem_nhds hx
+        filter_upwards [hc hmem] with y hy
+        simp only [tensor0SModelInChart]
+        rw [ih _ hy]
+      exact hev.iteratedFDeriv ℝ j |>.eq_of_nhds
 
 end DifferentialGeometry.Geometry.Connection

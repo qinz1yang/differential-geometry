@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -9,14 +12,13 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Manifold Set
 open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local
+open DifferentialGeometry.Geometry.Metric.TensorInner.Fiber
 
 universe u uE uH
 
@@ -34,15 +36,15 @@ omit [SigmaCompactSpace M] in
 theorem divergence_levi_eq
     (g : SmoothRiemannianMetric I M)
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergence (I := I) (LeviCivita (I := I) g) Z.toFun x =
-      divergenceG (I := I) g Z x := by
+    divergence (I := I) (leviCivitaConnection (I := I) g) Z.toFun x =
+      Formula.divergenceG (I := I) g Z x := by
   classical
   by_cases hdim : Module.finrank Real E = 0
   · have htang : Module.finrank Real (TangentSpace I x) = 0 := hdim
     let : Subsingleton (TangentSpace I x) :=
       Module.finrank_zero_iff.mp htang
     rw [divergence_eq]
-    rw [Subsingleton.elim (LeviCivita (I := I) g Z.toFun x).toLinearMap 0]
+    rw [Subsingleton.elim (leviCivitaConnection (I := I) g Z.toFun x).toLinearMap 0]
     simp only [map_zero, divergence_g_def, localDivergence_def]
     change 0 = (∑ _i : Fin (Module.finrank Real E), _) / _
     have huniv : (Finset.univ : Finset (Fin (Module.finrank Real E))) = ∅ := by
@@ -66,21 +68,21 @@ theorem divergence_levi_eq
       if i = j then (1 : Real) else 0 := by
     intro i j
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-      MetricFiberData.toCore_inner D (ob i) (ob j)
+      DifferentialGeometry.Geometry.Metric.MetricFiberData.toCore_inner D (ob i) (ob j)
     have hob := ob.inner_eq_ite i j
     change g.inner x (ob.toBasis i) (ob.toBasis j) =
       if i = j then (1 : Real) else 0
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← MetricData.TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
       (ob.toBasis i) (ob.toBasis j)]
     change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
     rw [← hinner]
     exact hob
-  have hinv : MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (fun i j => if i = j then (1 : Real) else 0) := by
     intro i j
     constructor <;> simp [hON]
   rw [divergence_eq]
-  rw [linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.linearMap_trace_eq_sum_inv_inner_apply (I := I) g x basis
     (fun i j => if i = j then 1 else 0) hinv]
   rw [← metricTracePair0SAt_nablaCov_eq_divergence (I := I) g Z x]
   rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
@@ -99,7 +101,7 @@ omit [SigmaCompactSpace M] in
 theorem laplacian_levi_eq
     (g : SmoothRiemannianMetric I M) {f : M → Real}
     (hf : ContMDiff I 𝓘(Real, Real) ∞ f) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g f x =
+    laplacian (I := I) (leviCivitaConnection (I := I) g) g f x =
       ΔG (I := I) g ⟨_, hf⟩ x := by
   have hdiv := divergence_levi_eq (I := I) g (gradG (I := I) g ⟨_, hf⟩) x
   unfold laplacian ΔG
@@ -122,7 +124,7 @@ theorem Δ_g_congr_of_eventuallyEq
   rw [← laplacian_levi_eq (I := I) g hf x]
   rw [← laplacian_levi_eq (I := I) g hh x]
   exact laplacian_congr_of_eventuallyEq (I := I)
-    (LeviCivita (I := I) g) g hf.contMDiffAt hh.contMDiffAt heq
+    (leviCivitaConnection (I := I) g) g hf.contMDiffAt hh.contMDiffAt heq
 
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
@@ -146,11 +148,11 @@ omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 omit [SigmaCompactSpace M] in
 theorem laplacianAt_eq_delta
-    (G : MetricConnectionFamily (I := I) (M := M) Real) (t : Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real) (t : Real)
     {f : M → Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
-    (hconn : G.connection t = LeviCivita (I := I) (G.metric t)) (x : M) :
-    laplacianAt (I := I) G t f x = ΔG (I := I) (G.metric t) ⟨_, hf⟩ x := by
-  unfold laplacianAt
+    (hconn : G.connection t = leviCivitaConnection (I := I) (G.metric t)) (x : M) :
+    Family.laplacianAt (I := I) G t f x = ΔG (I := I) (G.metric t) ⟨_, hf⟩ x := by
+  unfold Family.laplacianAt
   rw [hconn]
   exact laplacian_levi_eq (I := I) (G.metric t) hf x
 

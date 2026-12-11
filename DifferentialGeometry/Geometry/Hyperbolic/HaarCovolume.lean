@@ -1,22 +1,25 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Haar
-import DifferentialGeometry.Geometry.Hyperbolic.NormalizedFundamentalDomain
-import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Haar
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.NormalizedFundamentalDomain
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff Bundle ENNReal
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
-open DifferentialGeometry.ProjectiveOrthogonalGroup (PO)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
-open Riemannian.Topology (UniversalCover SemilocallySimplyConnectedSpace
+open DifferentialGeometry.Topology.Covering (UniversalCover SemilocallySimplyConnectedSpace
   manifold_semilocallySimplyConnectedSpace)
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
-
-private instance : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -27,8 +30,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace (Hyperboloid E₃) := borel (Hyperboloid E₃)
 private local instance : BorelSpace (Hyperboloid E₃) := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem hasFundamentalDomain_and_covolume_ne_top_normalized_universal_cover (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (κ : ℝ) (hκ : κ < 0) (x₀ : M)
     (hsec : ∀ (x : M) (X Y : TangentSpace I x),

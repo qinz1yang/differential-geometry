@@ -1,8 +1,13 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
-import Mathlib.Analysis.LocallyConvex.WeakSpace
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+
+@[expose] public section
 
 noncomputable section
 
@@ -95,11 +100,11 @@ private theorem memW01p_of_mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
   have hF : Tendsto (fun n => DeGiorgi.smoothFunToLp hΩ (hφ n)) atTop
       (𝓝 (hf.toLp f)) := by
     exact Tendsto.congr' (Eventually.of_forall fun n => congrArg Prod.fst (heq n))
-      ((continuous_fst.tendsto (hf.toLp f, G)).comp hlim)
+      hlim.fst_nhds
   have hV : Tendsto (fun n => DeGiorgi.smoothGradToLp hΩ (hφ n)) atTop
       (𝓝 G) := by
     exact Tendsto.congr' (Eventually.of_forall fun n => congrArg Prod.snd (heq n))
-      ((continuous_snd.tendsto (hf.toLp f, G)).comp hlim)
+      hlim.snd_nhds
   have hfun : Tendsto (fun n => eLpNorm (fun x => φ n x - f x) 2
       (volume.restrict Ω)) atTop (𝓝 0) :=
     (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (f_ℒp := fun n =>
@@ -109,7 +114,9 @@ private theorem memW01p_of_mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
     apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (f_ℒp := fun n =>
       (DeGiorgi.smoothTestWitness hΩ (hφ n)).weakGrad_memLp)
       (f_lim_ℒp := Lp.memLp G)).mp
-    simpa only [Lp.toLp_coeFn, DeGiorgi.smoothGradToLp, DeGiorgi.gradLpOfWitness] using hV
+    change Tendsto (fun n => DeGiorgi.smoothGradToLp hΩ (hφ n)) atTop
+      (𝓝 ((Lp.memLp G).toLp (fun x => G x)))
+    simpa only [Lp.toLp_coeFn] using hV
   have hcoord (i : Fin d) : Tendsto (fun n => eLpNorm (fun x =>
       fderiv ℝ (φ n) x (EuclideanSpace.single i 1) - G x i)
       2 (volume.restrict Ω)) atTop (𝓝 0) := by
@@ -122,12 +129,11 @@ private theorem memW01p_of_mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
     exact Eventually.of_forall fun x => PiLp.norm_apply_le
       (DeGiorgi.smoothGradField (φ n) x - G x) i
   have hweak (i : Fin d) : DeGiorgi.HasWeakPartialDeriv i (fun x => G x i) f Ω := by
-    apply hasWeakPartialDeriv_of_tendsto_eLpNorm (by norm_num) i
+    exact hasWeakPartialDeriv_of_tendsto_eLpNorm (by norm_num) i
       (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).memLp)
       (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).weakGrad_component_memLp i)
       hf ((Lp.memLp G).eval_piLp i)
-      (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).isWeakGrad i) hfun
-    exact hcoord i
+      (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).isWeakGrad i) hfun (hcoord i)
   let hwf : DeGiorgi.MemW1pWitness 2 f Ω :=
     { memLp := hf
       weakGrad := G
@@ -159,7 +165,7 @@ private theorem tendsto_weak_prod_of_tendsto_inner
     simp only [Prod.mk_add_mk, add_zero, zero_add]
   simpa only [hsplit, Function.comp_apply] using ((F₁.continuous.tendsto u).comp hU).add h₂
 
-theorem exists_weakly_convergent_gradients_of_tendsto_L2
+theorem exists_weakly_convergent_gradients_of_tendsto_eLpNorm
     (hΩ : IsOpen Ω) {f : ℕ → E → ℝ} {v : E → ℝ}
     (hf : ∀ n, DeGiorgi.MemW01p 2 (f n) Ω)
     (hv : MemLp v 2 (volume.restrict Ω)) {C : ℝ}
@@ -195,7 +201,7 @@ theorem exists_weakly_convergent_gradients_of_tendsto_L2
     (Eventually.of_forall fun n => ⟨(U (σ n), V (σ n)),
       mem_smoothTestGraph_closure hΩ (hf (σ n)), rfl⟩)
   obtain ⟨w, hw, heq⟩ := hmem
-  have heqw : w = (hv.toLp v, G) := (toWeakSpace ℝ (X × Y)).injective heq
+  have : w = (hv.toLp v, G) := (toWeakSpace ℝ (X × Y)).injective heq
   subst w
   obtain ⟨hv0, hvG⟩ := memW01p_of_mem_smoothTestGraph_closure hΩ hv hw
   have hGC : ‖G‖ ≤ C := by
@@ -204,10 +210,13 @@ theorem exists_weakly_convergent_gradients_of_tendsto_L2
         (mul_le_mul_of_nonneg_right (hbound (σ n)) (norm_nonneg G)))
     rw [real_inner_self_eq_norm_sq] at hvv
     have hC : 0 ≤ C := (norm_nonneg (V 0)).trans (hbound 0)
-    nlinarith [norm_nonneg G]
+    by_cases hzero : ‖G‖ = 0
+    · simpa only [hzero] using hC
+    · have hpos : 0 < ‖G‖ := lt_of_le_of_ne (norm_nonneg G) (Ne.symm hzero)
+      exact (mul_le_mul_iff_of_pos_right hpos).mp (by simpa only [pow_two] using hvv)
   exact ⟨hv0, σ, G, hσ, hGC, hG, hvG⟩
 
-theorem memW01p_sub_of_tendsto_L2
+theorem memW01p_sub_of_tendsto_eLpNorm
     {ι : Type*} [Fintype ι] (hΩ : IsOpen Ω)
     {u : ℕ → E → EuclideanSpace ℝ ι} {v b : E → EuclideanSpace ℝ ι}
     (hb : MemLp b 2 (volume.restrict Ω))
@@ -238,9 +247,10 @@ theorem memW01p_sub_of_tendsto_L2
     apply eLpNorm_mono_ae
       ((hu i n).1.1.aestronglyMeasurable.fun_sub hvb.aestronglyMeasurable)
     filter_upwards with x
-    have heq : (u n x i - b x i) - (v x i - b x i) = u n x i - v x i := by ring
+    have heq : (u n x i - b x i) - (v x i - b x i) = u n x i - v x i :=
+      sub_sub_sub_cancel_right _ _ _
     rw [heq]
     exact PiLp.norm_apply_le (u n x - v x) i
-  exact (exists_weakly_convergent_gradients_of_tendsto_L2 hΩ (hu i) hvb hnorm ht).1
+  exact (exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ (hu i) hvb hnorm ht).1
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

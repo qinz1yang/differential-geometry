@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.SmoothIntervalFlow
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SmoothIntervalFlow
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+
+public section
 
 noncomputable section
 open Set Topology Manifold

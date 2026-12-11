@@ -1,15 +1,72 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import Mathlib.Topology.Path
+module
+
+public import Mathlib.Topology.Path
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Sequences
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-
 open Filter Function Set Topology TopologicalSpace
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry
+
+theorem contMDiff_of_continuous_of_comp_isLocalDiffeomorph {E F G H H' H'' : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] [TopologicalSpace H] [TopologicalSpace H']
+    [TopologicalSpace H''] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+    {K : ModelWithCorners ℝ G H''} {M N P : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H' N] [TopologicalSpace P] [ChartedSpace H'' P]
+    {f : M → N} (hf : ∀ x, IsLocalDiffeomorphAt I J ∞ f x) {g : P → M}
+    (hg : Continuous g) (hfg : ContMDiff K J ∞ (f ∘ g)) : ContMDiff K I ∞ g := by
+  intro z
+  have hl := hf (g z)
+  have h1 : ContMDiffAt K I ∞ (hl.localInverse ∘ (f ∘ g)) z :=
+    ContMDiffAt.comp z hl.contMDiffAt_localInverse (hfg z)
+  refine h1.congr_of_eventuallyEq ?_
+  filter_upwards [hg.continuousAt.eventually hl.localInverse_eventuallyEq_left] with y hy
+  exact hy.symm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -392,7 +449,7 @@ theorem append_mid_eq
       exact hP.2.2 t ht' |>.2
   have heq := hPleft.eqOn (by norm_num) hU hloc hA'
   convert heq ⟨by norm_num, le_rfl⟩ using 1
-  all_goals norm_num
+  norm_num
 
 theorem cancel_right
     {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace Real E₁]

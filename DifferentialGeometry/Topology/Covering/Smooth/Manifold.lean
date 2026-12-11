@@ -1,27 +1,31 @@
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.ShrinkingLemma
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import DifferentialGeometry.Topology.Covering.CoveringMap
-import DifferentialGeometry.Topology.Covering.FundamentalGroup.Countability
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.ShrinkingLemma
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import DifferentialGeometry.Topology.Covering.FundamentalGroup.Countability
+public import DifferentialGeometry.Topology.Covering.UniversalCover
+
+@[expose] public section
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -30,20 +34,20 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 noncomputable def localSection
-    (xt : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (xt : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     OpenPartialHomeomorph
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) M :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) M :=
   Classical.choose
     ((UniversalCover.proj_isCoveringMap (X := M)).isLocalHomeomorph xt)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 lemma mem_source_localSection
-    (xt : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (xt : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     xt ∈ (localSection xt).source :=
   (Classical.choose_spec
     ((UniversalCover.proj_isCoveringMap (X := M)).isLocalHomeomorph xt)).1
@@ -51,24 +55,24 @@ lemma mem_source_localSection
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 lemma proj_eq_localSection
-    (xt : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (xt : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     (proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+        DifferentialGeometry.Topology.Covering.UniversalCover M → M)
       = localSection xt :=
   (Classical.choose_spec
     ((UniversalCover.proj_isCoveringMap (X := M)).isLocalHomeomorph xt)).2
 
 noncomputable def coverChartAt
-    (xt : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (xt : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     OpenPartialHomeomorph
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) H :=
   (localSection xt).trans (chartAt H (proj xt))
 
 noncomputable instance instChartedSpace :
     ChartedSpace H
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) where
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) where
   atlas := Set.range
-    (fun xt : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M
+    (fun xt : DifferentialGeometry.Topology.Covering.UniversalCover M
       => coverChartAt xt)
   chartAt := coverChartAt
   mem_chart_source xt := by
@@ -85,10 +89,10 @@ noncomputable instance instChartedSpace :
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 lemma coverChartAt_target_eq
-    (a : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (a : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     ((coverChartAt a) :
         OpenPartialHomeomorph
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).target
+          (DifferentialGeometry.Topology.Covering.UniversalCover M) H).target
       = (chartAt H (proj a)).target ∩
         (chartAt H (proj a)).symm ⁻¹' (localSection a).target := by
   unfold coverChartAt
@@ -97,10 +101,10 @@ lemma coverChartAt_target_eq
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 lemma coverChartAt_source_eq
-    (b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (b : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     ((coverChartAt b) :
         OpenPartialHomeomorph
-          (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).source
+          (DifferentialGeometry.Topology.Covering.UniversalCover M) H).source
       = (localSection b).source ∩
         (localSection b) ⁻¹' (chartAt H (proj b)).source := by
   unfold coverChartAt
@@ -109,7 +113,7 @@ lemma coverChartAt_source_eq
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [ConnectedSpace M] in
 lemma localSection_collapse
-    (a b : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+    (a b : DifferentialGeometry.Topology.Covering.UniversalCover M)
     {y : M} (hy : y ∈ (localSection a).target) :
     (localSection b) ((localSection a).symm y) = y := by
   have hfun_b := proj_eq_localSection b
@@ -128,7 +132,7 @@ lemma localSection_collapse
 
 instance instIsManifold :
     IsManifold I ∞
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) where
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) where
   compatible := by
     rintro e e' ⟨a, rfl⟩ ⟨b, rfl⟩
     set CovT : OpenPartialHomeomorph H H :=
@@ -193,7 +197,7 @@ instance instIsManifold :
 
 instance instIsManifoldTop [IsManifold I (⊤ : WithTop ℕ∞) M] :
     IsManifold I (⊤ : WithTop ℕ∞)
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) where
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) where
   compatible := by
     rintro e e' ⟨a, rfl⟩ ⟨b, rfl⟩
     set CovT : OpenPartialHomeomorph H H :=
@@ -261,8 +265,8 @@ instance instIsManifoldTop [IsManifold I (⊤ : WithTop ℕ∞) M] :
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in
 lemma extChartAt_proj_eq
-    (a : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
-    (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    (a : DifferentialGeometry.Topology.Covering.UniversalCover M)
+    (x : DifferentialGeometry.Topology.Covering.UniversalCover M) :
     extChartAt I a x =
       extChartAt I (proj (X := M) a) (proj (X := M) x) := by
   change ((coverChartAt a).extend I) x =
@@ -280,23 +284,23 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
 theorem proj_contMDiff :
     ContMDiff I I ∞
       (proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M) := by
+        DifferentialGeometry.Topology.Covering.UniversalCover M → M) := by
   apply contMDiff_of_locally_contMDiffOn
   intro xt
   refine ⟨((coverChartAt xt) :
       OpenPartialHomeomorph
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).source,
+        (DifferentialGeometry.Topology.Covering.UniversalCover M) H).source,
     ((coverChartAt xt) :
       OpenPartialHomeomorph
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).open_source,
+        (DifferentialGeometry.Topology.Covering.UniversalCover M) H).open_source,
     ?_, ?_⟩
   · exact (mem_chart_source H
       (M :=
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) xt)
+        DifferentialGeometry.Topology.Covering.UniversalCover M) xt)
   have hcongr :
       ∀ z ∈ ((coverChartAt xt) :
           OpenPartialHomeomorph
-            (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H).source,
+            (DifferentialGeometry.Topology.Covering.UniversalCover M) H).source,
         ((chartAt H (proj xt)).symm ∘ (coverChartAt xt)) z = proj z := by
     intro z hz
     rw [coverChartAt_source_eq] at hz
@@ -316,19 +320,19 @@ theorem proj_contMDiff :
     rw [hCovApp, hLSproj]
     exact (chartAt H (proj xt)).left_inv hprojSource
   set CXT : OpenPartialHomeomorph
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) H :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) H :=
     coverChartAt xt with hCXT_def
   have h_chart_xt : ContMDiffOn I I ∞ (CXT : _ → H) CXT.source := by
     have hgoal :
         ContMDiffOn I I ∞
           (chartAt H
             (M :=
-              DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+              DifferentialGeometry.Topology.Covering.UniversalCover M)
             xt :
             _ → H)
           (chartAt H
             (M :=
-              DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)
+              DifferentialGeometry.Topology.Covering.UniversalCover M)
             xt).source :=
       contMDiffOn_chart
     exact hgoal
@@ -352,10 +356,10 @@ theorem proj_contMDiff :
 
 instance instT2Space :
     T2Space
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) := by
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) := by
   have hSep : IsSeparatedMap
       (proj :
-        DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M) :=
+        DifferentialGeometry.Topology.Covering.UniversalCover M → M) :=
     UniversalCover.proj_isCoveringMap.isSeparatedMap
   refine ⟨?_⟩
   intro a b hab
@@ -365,7 +369,7 @@ instance instT2Space :
   · obtain ⟨U, V, hUopen, hVopen, hpaU, hpbV, hUVdisj⟩ := t2_separation h
     have hpcont : Continuous
         (proj :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M) :=
+          DifferentialGeometry.Topology.Covering.UniversalCover M → M) :=
       UniversalCover.proj_isCoveringMap.continuous
     refine ⟨proj ⁻¹' U, proj ⁻¹' V,
       hUopen.preimage hpcont, hVopen.preimage hpcont, hpaU, hpbV, ?_⟩
@@ -373,44 +377,25 @@ instance instT2Space :
     rintro z ⟨hzU, hzV⟩
     exact hUVdisj ⟨hzU, hzV⟩
 
-theorem fundamentalGroup_countable_of_secondCountable
-    (X : Type*) [TopologicalSpace X]
-    [SecondCountableTopology X]
-    [ConnectedSpace X] [LocallyPathConnectedSpace X]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
-    (x : X)
-    (B : ℕ → Set X)
-    (hBopen : ∀ n, IsOpen (B n))
-    (hBpc : ∀ n, IsPathConnected (B n))
-    (hBnull : ∀ n, ∀ (y : X) (_ : y ∈ B n) (γ : _root_.Path y y),
-      Set.range γ.toContinuousMap ⊆ B n →
-        (⟦γ⟧ : _root_.Path.Homotopic.Quotient y y) = ⟦_root_.Path.refl y⟧)
-    (hBbasis : TopologicalSpace.IsTopologicalBasis (Set.range B)) :
-    Countable (FundamentalGroup X x) := by
-  obtain ⟨S, hS, f, hf⟩ :=
-    fundamentalGroup_countable_surjection_of_nullHomotopic_basis
-      X x B hBopen hBpc hBnull hBbasis
-  exact Function.Surjective.countable hf
-
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem fibre_countable
     [SecondCountableTopology M]
     (x : M) :
     Countable
       ((proj :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+          DifferentialGeometry.Topology.Covering.UniversalCover M → M)
         ⁻¹' {x}) := by
   obtain ⟨B, hBopen, hBpc, hBnull, hBbasis⟩ :=
     uc_pi1_countable_basis_refinement M
   have h_pi1_countable :
       Countable (FundamentalGroup M (default : M)) :=
-    fundamentalGroup_countable_of_secondCountable
-      M default B hBopen hBpc hBnull hBbasis
+    Topology.Covering.countable_fundamentalGroup
+      M default
   have : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
   have hpath : Path (default : M) x := PathConnectedSpace.somePath default x
   let e_fibre :
       ((proj :
-          DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+          DifferentialGeometry.Topology.Covering.UniversalCover M → M)
         ⁻¹' {x}) ≃ Path.Homotopic.Quotient (default : M) x :=
     { toFun := fun p => by
         rcases p with ⟨⟨y, q⟩, hy⟩
@@ -447,7 +432,9 @@ theorem fibre_countable
           Path.Homotopic.Quotient.trans_refl] }
   have hPHQ_countable :
       Countable (Path.Homotopic.Quotient (default : M) (default : M)) :=
-    h_pi1_countable
+    haveI := h_pi1_countable
+    Function.Surjective.countable (f := fun p : FundamentalGroup M (default : M) => p.toPath)
+      (fun q => ⟨FundamentalGroup.fromPath q, rfl⟩)
   exact Countable.of_equiv _ (e_fibre.trans e_pathTrans).symm
 
 theorem sigmaCompact_from_countable_fibre
@@ -599,7 +586,7 @@ variable [SecondCountableTopology M] [Nonempty M]
 
 instance instSigmaCompactSpace :
     SigmaCompactSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) :=
   sigmaCompact_from_countable_fibre UniversalCover.proj_isCoveringMap fibre_countable
 
 omit [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -611,9 +598,9 @@ theorem locallyCompactSpaceBase (I : ModelWithCorners ℝ E H) :
 
 instance instLocallyCompactSpace [LocallyCompactSpace M] :
     LocallyCompactSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) := by
+      (DifferentialGeometry.Topology.Covering.UniversalCover M) := by
   have hLH : IsLocalHomeomorph (proj :
-      DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M) :=
+      DifferentialGeometry.Topology.Covering.UniversalCover M → M) :=
     UniversalCover.proj_isCoveringMap.isLocalHomeomorph
   refine ⟨fun xt n hn => ?_⟩
   obtain ⟨e, hxte, _hfe⟩ := hLH xt
@@ -637,10 +624,10 @@ instance instLocallyCompactSpace [LocallyCompactSpace M] :
     rw [e.left_inv ha.2]
     exact ha.1
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover
 
 end

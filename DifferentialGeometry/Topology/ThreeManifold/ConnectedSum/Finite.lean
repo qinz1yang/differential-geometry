@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+
+@[expose] public section
 
 noncomputable section
 

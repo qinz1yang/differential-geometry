@@ -1,36 +1,40 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRescaledVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackSelectedInjectivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRescaledVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
-open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
-open DifferentialGeometry.Integral.Measure
-open scoped _root_.Manifold ContDiff Bundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Comparison.Volume
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open scoped _root_.Manifold ContDiff _root_.Bundle
 
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-private local instance injTopology : TopologicalSpace F.M := F.topology
-private local instance injCharted : ChartedSpace H F.M := F.charted
-private local instance injSmooth : IsManifold I ∞ F.M := F.smooth
+local instance BackwardSliceInjectivity.injTopology : TopologicalSpace F.M := F.topology
+local instance BackwardSliceInjectivity.injCharted : ChartedSpace H F.M := F.charted
+local instance BackwardSliceInjectivity.injSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance injT2 : T2Space F.M := F.t2
 private local instance injSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_backwardSliceSequence_injRadius_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
@@ -38,8 +42,8 @@ theorem exists_backwardSliceSequence_injRadius_bound
     ∃ eta : ℝ, 0 < eta ∧ ∀ i : ℕ, ∀ x : F.M,
       riemannianEDistOf ((backwardSliceSequence F tau htau q).obj i).metric (q i) x ≤
         ENNReal.ofReal D →
-      HasInjRadiusAt (I := I) ((backwardSliceSequence F tau htau q).obj i) x eta := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+      DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) ((backwardSliceSequence F tau htau q).obj i) x eta := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let K := 1 + (Module.finrank ℝ E : ℝ) ^ 2 *
     (3 * (Real.sqrt A + Real.sqrt 3 / 2 * (D + 1)) ^ 2)
   have hK : 0 < K := by dsimp only [K]; positivity
@@ -48,7 +52,7 @@ theorem exists_backwardSliceSequence_injRadius_bound
   have hrho1 : rho ≤ 1 := min_le_left _ _
   have hrhoK : rho ≤ 1 / Real.sqrt K := min_le_right _ _
   obtain ⟨rJ, hrJ, hrJrho, herror⟩ :=
-    exists_uniform_local_jacobi_scale (Module.finrank ℝ E) hrho hK.le
+    Geometry.Comparison.Jacobi.exists_uniform_intrinsicFrame_gronwall_scale (Module.finrank ℝ E) hrho hK.le
   let R := min rJ (Real.pi / Real.sqrt K)
   have hR : 0 < R := lt_min hrJ (div_pos Real.pi_pos (Real.sqrt_pos.mpr hK))
   have hRj : R ≤ rJ := min_le_left _ _
@@ -88,14 +92,14 @@ theorem exists_backwardSliceSequence_injRadius_bound
     Y.riemBundle_cont (I := I)
   let _ : EMetricSpace Y.M := Y.emetricSpace (I := I)
   have : IsRiemannianManifold I Y.M := ⟨fun _ _ => rfl⟩
-  let _ : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
+  let _ : CompleteSpace Y.M := DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete.complete (I := I) Y hcomplete
   let _ : ConnectedSpace Y.M := hF.connected
   let hEnorm : IsMetricNorm (I := I) Y.metric := by
     intro y v
     with_unfolding_all
       exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) Y.metric y v
   have hRm : ∀ y : Y.M, _root_.Manifold.riemannianEDist I x y < ENNReal.ofReal rho →
-      Real.sqrt (Tensor0SBundle.normSq0S (I := I) Y.metric y 4
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) Y.metric y 4
         (metricRm04At (I := I) Y.metric y)) ≤ K := by
     intro y hy
     have hyOf : riemannianEDistOf Y.metric x y < ENNReal.ofReal rho := by
@@ -117,13 +121,13 @@ theorem exists_backwardSliceSequence_injRadius_bound
     have hcone : metricAlgebraicCurvatureTensorAt (I := I) Y.metric y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I) (M := Y.M) := by
       change metricAlgebraicCurvatureTensorAt
-        (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) y ∈ _
+        (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.metric (-tau i))) y ∈ _
       rw [metricAlgebraicCurvatureTensorAt_scaleMetric]
       apply algebraicCurvatureOperatorNonnegativeCone.smul_mem ?_ (inv_pos.mpr (htau i)).le
       apply (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff
-        (I := I) (F.S.base.metric (-tau i)) y).mpr
+        (I := I) (F.S.metric (-tau i)) y).mpr
       intro n c a b
-      simpa only [SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
+      simpa only [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04, metricRm04StandardAt_apply, metricRm04_apply] using
         hF.nonnegativeCurvatureOperator (-tau i) (neg_nonpos.mpr (htau i).le) y n c a b
     have h := metricRicciAt_nonnegative_of_curvatureOperator_nonnegative Y.metric y hcone v
     change (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (0 : ℝ) ^ 2)) *
@@ -139,7 +143,7 @@ theorem exists_backwardSliceSequence_injRadius_bound
       riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric
         {y : Y.M | riemannianEDistOf Y.metric x y < ENNReal.ofReal (R / 8)} at hvolOf
     simpa only [riemannianEDistOf_eq_riemannianEDist Y.metric hEnorm] using hvolOf
-  have hcgt := intrInj_ge_vol_of_ball Y.metric hEnorm x hK hR hRrho hRpi hRm
+  have hcgt := DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.intrInj_ge_vol_of_ball Y.metric hEnorm x hK hR hRrho hRpi hRm
     (fun a ha haR => herror a ha (haR.trans hRj))
     (r₀ := R / 8) (s := R / 8) hsmall hsmall (by linarith) (by linarith)
     (q := 0) (by norm_num) hRic hvol
@@ -149,4 +153,4 @@ theorem exists_backwardSliceSequence_injRadius_bound
   have hinj := (selectedCGTInjRadius_le_quotient (E := E) hF.kappa_pos.le hR).trans hcgt
   exact hinj
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

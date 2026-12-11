@@ -1,26 +1,28 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Analysis.Real.Sqrt
+module
 
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_zero_left)
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise tensorInnerPointwise_zero_left)
 
 noncomputable section
 
-open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
+open Manifold MeasureTheory Set Filter Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
+namespace DifferentialGeometry.Analysis.Integration.L2.Pairing
 
-open DifferentialGeometry.Integral.Measure
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -47,7 +49,6 @@ def MemL2
     (fun x => tensorInnerPointwise (I := I) (M := M) g r s x (S x) (S x))
     (riemannianVolumeMeasure (I := I) (M := M) g)
 
-
 lemma MemL2.integrable_inner_self
     [T2Space M] [SigmaCompactSpace M]
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -55,7 +56,6 @@ lemma MemL2.integrable_inner_self
     MeasureTheory.Integrable
       (fun x => tensorInnerPointwise (I := I) (M := M) g r s x (S x) (S x))
       (riemannianVolumeMeasure (I := I) (M := M) g) := hS
-
 
 theorem MemL2.zero
     [T2Space M] [SigmaCompactSpace M]
@@ -79,14 +79,12 @@ noncomputable def tensorL2Norm
     (S : M → TensorRSModel r s ℝ E) : ℝ :=
   Real.sqrt (tensorL2Inner (I := I) (M := M) g r s S S)
 
-
 lemma tensorL2Norm_def
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : M → TensorRSModel r s ℝ E) :
     tensorL2Norm (I := I) (M := M) g r s S =
       Real.sqrt (tensorL2Inner (I := I) (M := M) g r s S S) := rfl
-
 
 theorem tensorL2Norm_nonneg
     [T2Space M] [SigmaCompactSpace M]
@@ -95,8 +93,8 @@ theorem tensorL2Norm_nonneg
     0 ≤ tensorL2Norm (I := I) (M := M) g r s S :=
   Real.sqrt_nonneg _
 
-end L2
-end Integral
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Integration.L2.Pairing
 
 end

@@ -1,20 +1,22 @@
-import Mathlib.AlgebraicTopology.SingularSet
-import Mathlib.Topology.ContinuousMap.Sigma
-import Mathlib.CategoryTheory.Limits.Types.Coproducts
-import Mathlib.Topology.Category.TopCat.Limits.Products
+module
+
+public import Mathlib.AlgebraicTopology.SingularSet
+public import Mathlib.Topology.ContinuousMap.Sigma
+public import Mathlib.CategoryTheory.Limits.Types.Coproducts
+public import Mathlib.Topology.Category.TopCat.Limits.Products
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Opposite
-namespace DifferentialGeometry.TopCat
+namespace DifferentialGeometry.Topology.Category.TopCat
 universe u
 variable {ι : Type u} (X : ι → TopCat.{u})
-
 
 def singularSigmaCofan : Cofan (fun i => TopCat.toSSet.obj (X i)) :=
   Cofan.mk (TopCat.toSSet.obj (TopCat.of (Σ i, X i)))
     (fun i => TopCat.toSSet.map (TopCat.sigmaι X i))
-
 
 def singularSigmaCofanIsColimit : IsColimit (singularSigmaCofan X) := by
   apply evaluationJointlyReflectsColimits
@@ -44,4 +46,4 @@ def singularSigmaCofanIsColimit : IsColimit (singularSigmaCofan X) := by
     change (ContinuousMap.sigmaMk (X := fun i => ↥(X i)) i).comp ((X i).toSSetObjEquiv n (((X i).toSSetObjEquiv n).symm g)) = _
     rw [Equiv.apply_symm_apply]
     exact hg.symm
-end DifferentialGeometry.TopCat
+end DifferentialGeometry.Topology.Category.TopCat

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,8 +10,8 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold
+
 
 open Bundle
 open scoped Manifold ContDiff Bundle
@@ -18,7 +20,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 
-@[reducible] def PointedRiemannianManifold.emetricSpace
+@[reducible] def emetricSpace
     {I : ModelWithCorners Real E H}
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) : EMetricSpace Y.M := by
   letI : TopologicalSpace Y.M := Y.topology
@@ -37,7 +39,7 @@ variable {H : Type uH} [TopologicalSpace H]
     ⟨⟨Y.metric.inner, Y.metric.contMDiff.continuous, by intro x v w; rfl⟩⟩
   exact EMetricSpace.ofRiemannianMetric I Y.M
 
-@[reducible] def PointedRiemannianManifold.riemBundle
+@[reducible] def riemBundle
     {I : ModelWithCorners Real E H}
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -49,7 +51,7 @@ variable {H : Type uH} [TopologicalSpace H]
   letI : IsManifold I ∞ Y.M := Y.smooth
   exact ⟨Y.metric.toRiemannianMetric⟩
 
-@[reducible] def PointedRiemannianManifold.riemInner
+@[reducible] def riemInner
     {I : ModelWithCorners Real E H}
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -66,7 +68,7 @@ variable {H : Type uH} [TopologicalSpace H]
   exact fun _ => inferInstance
 
 omit [FiniteDimensional Real E] [CompleteSpace E] in
-theorem PointedRiemannianManifold.riemBundle_cont
+theorem riemBundle_cont
     {I : ModelWithCorners Real E H}
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     letI : TopologicalSpace Y.M := Y.topology
@@ -82,5 +84,5 @@ theorem PointedRiemannianManifold.riemBundle_cont
     Y.riemBundle (I := I)
   exact ⟨⟨Y.metric.inner, Y.metric.contMDiff.continuous, by intro x v w; rfl⟩⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.PointedRiemannianManifold

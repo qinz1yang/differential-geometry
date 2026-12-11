@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
+
+public section
 
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -55,4 +59,4 @@ theorem radial_support_test_ball_buffer {ρ η : X → ℝ} {Λ : NNReal}
   exact ⟨(le_div_iff₀ hR0).mpr (by linarith),
     (div_le_iff₀ hR0).mpr (by linarith)⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

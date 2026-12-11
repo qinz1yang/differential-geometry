@@ -1,6 +1,13 @@
-import DifferentialGeometry.Tensor.Alternating.BundleCompSmooth
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
-import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackHom
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.PullbackHom
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSmooth
+public import DifferentialGeometry.Geometry.Connection.HomBundle.Conjugation
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+public section
 
 noncomputable section
 
@@ -22,12 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, NormedAddCommGroup (V₂ x)] [∀ x, NormedSpace ℝ (V₂ x)]
   [FiberBundle F₂ V₂] [VectorBundle ℝ F₂ V₂] [ContMDiffVectorBundle ∞ F₂ V₂ I]
 
-private instance alternatingModelFiniteDimensional
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    (k : ℕ) : FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
-
 namespace CovariantDerivative
 
 theorem alternating_congrLeft
@@ -39,7 +40,7 @@ theorem alternating_congrLeft
     {a : ∀ x, V₁ x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F₁ [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     alternating cov k
         (fun y => (φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (a y)) x X =
@@ -71,7 +72,7 @@ theorem alternating_pullback_eq_pullback_congrLeft
     {a : ∀ x, V₁ x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F₁ [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     alternating
         (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov)
@@ -88,7 +89,7 @@ theorem alternating_pullback_eq_pullback_congrLeft
 
 end CovariantDerivative
 
-namespace DifferentialGeometry.HomConnectionGen
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
 
 theorem homBundleCovariantDerivativeGen_alternating_pullback_eq
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
@@ -111,20 +112,20 @@ theorem homBundleCovariantDerivativeGen_alternating_pullback_eq
       (fun y => ((φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (F := ℝ)).toLinearEquiv)
       (ContMDiff.alternating_bundle_congrLeft φ hφ k).clm_bundle_map
       (CovariantDerivative.alternating cov k)
-    homBundleCovariantDerivativeGen I M _ _ _ _ D D A x X =
-      homBundleCovariantDerivativeGen I M _ _ _ _ P P A x X := by
+    HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ D D A x X =
+      HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ P P A x X := by
   dsimp only
   ext a
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := F₁ [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   rw [← hY, ← hZ]
-  rw [homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+  rw [HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M _ _ _ _ _ _ A hA Z.mdifferentiableAt Y.mdifferentiableAt,
-    homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+    HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M _ _ _ _ _ _ A hA Z.mdifferentiableAt Y.mdifferentiableAt,
     CovariantDerivative.alternating_pullback_eq_pullback_congrLeft φ hφ cov k
       (hA.clm_bundle_apply Y.mdifferentiableAt) (Z x),
@@ -140,7 +141,7 @@ theorem homBundleCovariantDerivativeGen_alternating_congrLeft
     let D := CovariantDerivative.alternating
       (CovariantDerivative.pullbackFiberwiseLinearEquiv
         (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov) k
-    homBundleCovariantDerivativeGen I M _ _ _ _ D (CovariantDerivative.alternating cov k)
+    HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ D (CovariantDerivative.alternating cov k)
       (fun y => ((φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (F := ℝ)).toContinuousLinearMap) = 0 := by
   dsimp only
   funext x
@@ -150,13 +151,13 @@ theorem homBundleCovariantDerivativeGen_alternating_congrLeft
   intro a
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := F₁ [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   have hQ := ContMDiff.alternating_bundle_congrLeft φ hφ k
   rw [← hY, ← hZ]
-  rw [homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M _ _ _ _ _ _ _
+  rw [HomBundle.General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M _ _ _ _ _ _ _
     ((hQ x).mdifferentiableAt (by simp)) Z.mdifferentiableAt Y.mdifferentiableAt]
   change CovariantDerivative.alternating cov k
       (fun y => (φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (Y y)) x (Z x) -
@@ -187,14 +188,17 @@ theorem map_homBundleCovariantDerivativeGen_alternating_conjugate
         (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov) k
     let C := CovariantDerivative.alternating cov k
     (Q x).toContinuousLinearMap.comp
-        (homBundleCovariantDerivativeGen I M _ _ _ _ D D
+        (HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ D D
           (fun y => (Q y).symm.toContinuousLinearMap.comp
             ((A y).comp (Q y).toContinuousLinearMap)) x X) =
-      (homBundleCovariantDerivativeGen I M _ _ _ _ C C A x X).comp
+      (HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ C C A x X).comp
         (Q x).toContinuousLinearMap := by
   let Q := fun y => (φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (F := ℝ)
-  let _ : CompleteSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ) := FiniteDimensional.complete ℝ _
+  let _ : CompleteSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ) := FiniteDimensional.completeSpace ℝ _
+  let C := CovariantDerivative.alternating cov k
   have hQ := ContMDiff.alternating_bundle_congrLeft φ hφ k
+  let P := CovariantDerivative.pullbackFiberwiseLinearEquiv
+    (fun y => (Q y).toLinearEquiv) hQ.clm_bundle_map C
   have hQinv : ContMDiff I
       (I.prod 𝓘(ℝ, (F₂ [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] F₁ [⋀^Fin k]→L[ℝ] ℝ)) 1
       (fun y => (⟨y, (Q y).symm.toContinuousLinearMap⟩ : TotalSpace
@@ -202,19 +206,23 @@ theorem map_homBundleCovariantDerivativeGen_alternating_conjugate
         (fun y => (V₂ y [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] V₁ y [⋀^Fin k]→L[ℝ] ℝ))) := by
     simpa only [ContinuousLinearMap.inverse_equiv] using
       hQ.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
-  have hB := ((hQinv x).mdifferentiableAt (by simp)).clm_bundle_comp
-    (hA.clm_bundle_comp ((hQ x).mdifferentiableAt (by simp)))
+  have hQx := (hQ x).mdifferentiableAt (by simp)
+  have hQinvx := (hQinv x).mdifferentiableAt (by simp)
+  have hB := hQinvx.clm_bundle_comp (hA.clm_bundle_comp hQx)
   have heq := homBundleCovariantDerivativeGen_alternating_pullback_eq φ hφ cov k hB X
-  have h := map_homBundleCovariantDerivativeGen_conjugate Q hQ
-    (CovariantDerivative.alternating cov k) hA X
+  have hp : HomBundle.General.homBundleCovariantDerivativeGen I M _ _ _ _ P C
+      (fun y => (Q y).toContinuousLinearMap) = 0 :=
+    homBundleCovariantDerivativeGen_pullbackFiberwiseLinearEquiv Q hQ C
+  have h := HomBundle.map_homBundleCovariantDerivativeGen_conjugate_of_parallel P C Q A x
+    hQx hQinvx hA hp X
   exact (congrArg ((Q x).toContinuousLinearMap.comp) heq).trans h
 
-end DifferentialGeometry.HomConnectionGen
+end DifferentialGeometry.Geometry.Connection.TensorNabla
 
 namespace DifferentialGeometry.Geometry.Connection
 
 open CovariantDerivative
-open DifferentialGeometry.HomConnectionGen
+open DifferentialGeometry.Geometry.Connection.HomBundle.General
 open DifferentialGeometry.Geometry.Curvature (covApply)
 
 theorem map_secondCovDeriv_hom_alternating_conjugate
@@ -241,20 +249,15 @@ theorem map_secondCovDeriv_hom_alternating_conjugate
         (DE (covApply DE Y B) x X - DE B x (base Y x X)) =
       (CE (covApply CE Y (fun y => A y)) x X -
         CE (fun y => A y) x (base Y x X)).comp (Q x).toContinuousLinearMap := by
-  let Q := fun y => (φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (F := ℝ)
-  let D := alternating
-    (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov) k
-  let C := alternating cov k
-  let DE := homBundleCovariantDerivativeGen I M _ _ _ _ D D
-  let CE := homBundleCovariantDerivativeGen I M _ _ _ _ C C
-  let B := fun y => (Q y).symm.toContinuousLinearMap.comp
-    ((A y).comp (Q y).toContinuousLinearMap)
+  intro Q D C DE CE B
   let T : ContMDiffSection I
       ((F₂ [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] F₂ [⋀^Fin k]→L[ℝ] ℝ) ∞
       (fun y => (V₂ y [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] V₂ y [⋀^Fin k]→L[ℝ] ℝ) :=
-    ⟨covApply CE Y (fun y => A y), contMDiffOn_univ.mp
-      (Curvature.covApply_contMDiffOn (cov := CE) Y.contMDiff
-        (by simpa using A.contMDiff))⟩
+    ⟨covApply CE Y (fun y => A y), by
+      apply contMDiffOn_univ.mp
+      apply Curvature.covApply_contMDiffOn (cov := CE)
+      · exact Y.2
+      · exact A.2⟩
   have hfirst (S : ContMDiffSection I
       ((F₂ [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] F₂ [⋀^Fin k]→L[ℝ] ℝ) ∞
       (fun y => (V₂ y [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] V₂ y [⋀^Fin k]→L[ℝ] ℝ))
@@ -263,27 +266,23 @@ theorem map_secondCovDeriv_hom_alternating_conjugate
           (DE (fun z => (Q z).symm.toContinuousLinearMap.comp
             ((S z).comp (Q z).toContinuousLinearMap)) y v) =
         (CE (fun z => S z) y v).comp (Q y).toContinuousLinearMap :=
-    map_homBundleCovariantDerivativeGen_alternating_conjugate φ hφ cov k
+    TensorNabla.map_homBundleCovariantDerivativeGen_alternating_conjugate φ hφ cov k
       S.mdifferentiableAt v
   have hDB : covApply DE Y B = fun y => (Q y).symm.toContinuousLinearMap.comp
       ((T y).comp (Q y).toContinuousLinearMap) := by
     funext y
     apply ContinuousLinearMap.ext
     intro a
-    apply (Q y).injective
-    have h := congrArg (fun L => L a) (hfirst A y (Y y))
-    change Q y (DE B y (Y y) a) = Q y ((Q y).symm (T y (Q y a)))
-    rw [ContinuousLinearEquiv.apply_symm_apply]
-    exact h
-  change (Q x).toContinuousLinearMap.comp
-      (DE (covApply DE Y B) x X - DE B x (base Y x X)) = _
-  rw [hDB]
-  apply ContinuousLinearMap.ext
-  intro a
-  simp only [ContinuousLinearMap.comp_apply, sub_apply, map_sub]
-  exact congrArg₂ (fun u v => u - v)
-    (congrArg (fun L => L a) (hfirst T x X))
-    (congrArg (fun L => L a) (hfirst A x (base Y x X)))
+    exact (Q y).eq_symm_apply.mpr
+      (congrArg (fun L => L a) (hfirst A y (Y y)))
+  have hsecond :
+      (Q x).toContinuousLinearMap.comp (DE (covApply DE Y B) x X) =
+        (CE (fun y => T y) x X).comp (Q x).toContinuousLinearMap :=
+    (congrArg (fun S => (Q x).toContinuousLinearMap.comp (DE S x X)) hDB).trans
+      (hfirst T x X)
+  change (Q x).toContinuousLinearMap.comp _ = _
+  rw [ContinuousLinearMap.comp_sub, hsecond, hfirst A x (base Y x X), ContinuousLinearMap.sub_comp]
+  rfl
 
 theorem map_rawBundleConnLap_hom_alternating_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
@@ -309,13 +308,12 @@ theorem map_rawBundleConnLap_hom_alternating_conjugate
   dsimp only
   apply ContinuousLinearMap.ext
   intro a
-  simp only [ContinuousLinearMap.comp_apply, rawBundleConnLap_def, _root_.sum_apply,
-    sub_apply, map_sum, map_sub]
+  simp only [ContinuousLinearMap.comp_apply, rawBundleConnLap_def, _root_.sum_apply, sub_apply, map_sum, map_sub]
   apply Finset.sum_congr rfl
   intro i _
   let _ : NeZero (Module.finrank ℝ E) :=
     ⟨Nat.ne_of_gt ((Nat.zero_le i.val).trans_lt i.isLt)⟩
-  have h := map_secondCovDeriv_hom_alternating_conjugate φ hφ cov (LeviCivita g) k A
+  have h := map_secondCovDeriv_hom_alternating_conjugate φ hφ cov (leviCivitaConnection g) k A
     ⟨smoothOrthoFrame g x i, smoothOrthoFrame_smooth g x i⟩ x
     (smoothOrthoFrame g x i x)
   simpa only [ContMDiffSection.coeFn_mk, ContinuousLinearMap.comp_apply, sub_apply, map_sub] using

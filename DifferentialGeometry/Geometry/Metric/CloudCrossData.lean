@@ -1,14 +1,13 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Tactic
+module
 
-/-!
-A cross with a deleted horizontal gap gives explicit cloud data at every positive threshold.
-The complex plane carries its Euclidean real Hilbert norm, with its canonical orthonormal
-coordinate identification recording the ordinary real plane without a change of metric.
--/
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraphApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +15,7 @@ noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry.CloudCounterexample
+namespace DifferentialGeometry.Geometry.Metric
 
 def crossHeight (δ : ℝ) : ℝ := min (δ / 10) (1 / 100)
 def crossSmall (δ : ℝ) : ℝ := δ * crossHeight δ / (100 * (1 + δ))
@@ -28,11 +27,11 @@ def crossSet (δ : ℝ) : Set ℂ :=
     Complex.ofReal '' Icc (3 / 4 + crossHeight δ) (crossExtent δ) ∪
       (fun t : ℝ => crossPoint + t * Complex.I) '' Icc (-crossHeight δ) (crossHeight δ)
 def crossRadius (δ : ℝ) (z : ℂ) : ℝ := max (crossSmall δ) (1 - 2 * ‖z‖)
-def horizontalLine : Submodule ℝ ℂ := Submodule.span ℝ {(1 : ℂ)}
 def verticalLine : Submodule ℝ ℂ := Submodule.span ℝ {Complex.I}
 def crossPlane (x : crossCentres) : Submodule ℝ ℂ :=
-  if (x : ℂ) = 0 then horizontalLine else verticalLine
-noncomputable def horizontalNormal : ℂ →L[ℝ] ℂ := horizontalLineᗮ.starProjection
+  if (x : ℂ) = 0 then DifferentialGeometry.Analysis.realAxis else verticalLine
+noncomputable def horizontalNormal : ℂ →L[ℝ] ℂ :=
+  DifferentialGeometry.Analysis.realAxisᗮ.starProjection
 noncomputable def verticalNormal : ℂ →L[ℝ] ℂ := verticalLineᗮ.starProjection
 noncomputable def realPlaneIso : ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
   Complex.orthonormalBasisOneI.repr
@@ -126,8 +125,8 @@ theorem cross_radius_inequality {δ : ℝ} (hδ : 0 < δ) (x y : ℂ) :
   change |crossRadius δ y - crossRadius δ x| ≤ (2 : ℝ) * dist x y at h
   linarith
 
-theorem mem_horizontalLine {z : ℂ} : z ∈ horizontalLine ↔ z.im = 0 := by
-  rw [horizontalLine, Submodule.mem_span_singleton]
+theorem mem_realAxis {z : ℂ} : z ∈ DifferentialGeometry.Analysis.realAxis ↔ z.im = 0 := by
+  rw [DifferentialGeometry.Analysis.realAxis, Submodule.mem_span_singleton]
   constructor
   · rintro ⟨a, ha⟩
     rw [← ha]
@@ -153,7 +152,7 @@ theorem crossPlane_finrank (x : crossCentres) : Module.finrank ℝ (crossPlane x
   · rw [crossPlane, ite_eq_right hx]
     exact finrank_span_singleton Complex.I_ne_zero
 
-theorem cross_packet_bounds {δ : ℝ} (hδ : 0 < δ) :
+theorem cross_bounds {δ : ℝ} (hδ : 0 < δ) :
     IsCompact (crossSet δ) ∧ crossCentres ⊆ crossSet δ ∧
       0 < crossSmall δ ∧ crossSmall δ < 1 / 10000 ∧
       (∀ z : ℂ, crossSmall δ ≤ crossRadius δ z ∧ crossRadius δ z ≤ 1) ∧
@@ -166,4 +165,4 @@ theorem cross_packet_bounds {δ : ℝ} (hδ : 0 < δ) :
     crossRadius_bounds hδ, crossRadius_lipschitz δ, crossRadius_zero hδ,
     crossRadius_point hδ, fun x hx y hy => cross_radius_inequality hδ x y⟩
 
-end GC.MetricGeometry.CloudCounterexample
+end DifferentialGeometry.Geometry.Metric

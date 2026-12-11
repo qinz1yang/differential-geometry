@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Hom
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Hom
+public import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,14 +26,14 @@ theorem homBundleCovariantDerivativeGen_subtypeL_restrict
     (hS : DifferentialGeometry.Geometry.Connection.IsCovariantlyInvariantSubmoduleFamily cov S.fiber) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     let _ := S.contMDiffVectorBundle
-    DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M (Fin S.rank → ℝ)
+    DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M (Fin S.rank → ℝ)
       (fun x => S.fiber x) F V (cov.restrict S hS) cov
       (fun x => (S.fiber x).subtypeL) = 0 := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   funext x
   apply ContinuousLinearMap.ext
@@ -38,7 +42,7 @@ theorem homBundleCovariantDerivativeGen_subtypeL_restrict
   intro u
   obtain ⟨σ, hσ⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := Fin S.rank → ℝ) (V := fun x => S.fiber x) (n := (⊤ : ℕ∞)) x u
-  have h := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply
+  have h := DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen_apply
     I M (Fin S.rank → ℝ) (fun x => S.fiber x) F V
     (cov.restrict S hS) cov
     (⟨fun y => (S.fiber y).subtypeL,
@@ -52,7 +56,7 @@ theorem homBundleCovariantDerivativeGen_subtypeL_restrict
     cov (fun y => (S.fiber y).subtypeL (σ y)) x v at hr
   change _ = 0
   have h' :
-      ((DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M (Fin S.rank → ℝ)
+      ((DifferentialGeometry.Geometry.Connection.HomBundle.General.homBundleCovariantDerivativeGen I M (Fin S.rank → ℝ)
           (fun x => S.fiber x) F V (cov.restrict S hS) cov
           (fun y => (S.fiber y).subtypeL) x v) u) =
         cov (fun y => (S.fiber y).subtypeL (σ y)) x v -
@@ -87,7 +91,7 @@ private theorem parallel_section_endpoint_mem_iff
     Z b ∈ S.fiber (γ b) ↔ Z a ∈ S.fiber (γ a) := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   have hinc := (ContMDiff.clm_bundle_of_map
     (φ := fun x => (S.fiber x).subtypeL) S.contMDiff_subtypeVal).mdifferentiable (by simp)

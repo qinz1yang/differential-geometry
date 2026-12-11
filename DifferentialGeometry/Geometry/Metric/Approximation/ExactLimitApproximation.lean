@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry.PointedGHConverges
+namespace DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges
 
 open Filter
 
@@ -17,7 +22,7 @@ variable {Y : Type v} [MetricSpace Y] {p : ∀ i, X i} {q : Y}
 theorem eventually_kleinerLott_approx_isometric_target
     (h : PointedGHConverges p q) {Z : Type w} [MetricSpace Z]
     (e : Y ≃ᵢ Z) {ν : ℝ} (hν : 0 < ν) (hνone : ν < 1) :
-    ∀ᶠ i in atTop, Nonempty (KleinerLottApprox (p i) (e q) ν) := by
+    ∀ᶠ i in atTop, Nonempty (KleinerLottApproximation.KleinerLottApprox (p i) (e q) ν) := by
   have hsmall : 0 < ν / 4 := by linarith
   have hR : ν / 4 < ν⁻¹ + ν := by linarith [inv_pos.mpr hν]
   filter_upwards [h.eventually_approx hsmall hR] with i hi
@@ -28,7 +33,7 @@ theorem not_exists_product_isometry_of_frequently_no_kleinerLott
     (h : PointedGHConverges p q) {E : Type w} [MetricSpace E] (e₀ : E)
     {ν : ℝ} (hν : 0 < ν) (hνone : ν < 1)
     (hno : ∃ᶠ i in atTop, ¬ ∃ (W : Type z) (m : MetricSpace W), letI := m
-      ∃ (w₀ : W), Nonempty (KleinerLottApprox (p i) (WithLp.toLp 2 (e₀, w₀)) ν)) :
+      ∃ (w₀ : W), Nonempty (KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (e₀, w₀)) ν)) :
     ¬ ∃ (W : Type z) (m : MetricSpace W), letI := m
       ∃ (w₀ : W) (e : Y ≃ᵢ WithLp 2 (E × W)), e q = WithLp.toLp 2 (e₀, w₀) := by
   rintro ⟨W, m, w₀, e, he⟩
@@ -38,12 +43,11 @@ theorem not_exists_product_isometry_of_frequently_no_kleinerLott
   obtain ⟨i, hni, hi⟩ := (hno.and_eventually happ).exists
   exact hni ⟨W, m, w₀, hi⟩
 
-
 theorem not_exists_small_product_isometry_of_frequently_no_kleinerLott
     (h : PointedGHConverges p q) {E : Type w} [MetricSpace E] (e₀ : E)
     {ν : ℝ} (hν : 0 < ν) (hνone : ν < 1)
     (hno : ∃ᶠ i in atTop, ¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
-      ∃ (w₀ : W), Nonempty (KleinerLottApprox (p i) (WithLp.toLp 2 (e₀, w₀)) ν)) :
+      ∃ (w₀ : W), Nonempty (KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (e₀, w₀)) ν)) :
     ¬ ∃ (W : Type) (m : MetricSpace W), letI := m
       ∃ (w₀ : W) (e : Y ≃ᵢ WithLp 2 (E × W)), e q = WithLp.toLp 2 (e₀, w₀) := by
   rintro ⟨W, m, w₀, e, he⟩
@@ -60,4 +64,4 @@ theorem not_exists_small_product_isometry_of_frequently_no_kleinerLott
   obtain ⟨i, hni, hi⟩ := (hno.and_eventually happ).exists
   exact hni ⟨ULift.{u} W, inferInstance, ULift.up w₀, hi⟩
 
-end GC.MetricGeometry.PointedGHConverges
+end DifferentialGeometry.Geometry.Metric.Approximation.PointedGHConverges

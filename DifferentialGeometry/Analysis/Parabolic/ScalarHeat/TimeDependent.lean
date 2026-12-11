@@ -1,16 +1,16 @@
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
-open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
-
 
 open Set
 open scoped Manifold ContDiff
@@ -25,8 +25,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 structure IsHeatPotOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (V u : Real → M → Real) : Prop where
   jointSmooth :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -40,23 +40,23 @@ structure IsHeatPotOn
   equation :
     ∀ t : Real, t ∈ D.regular → ∀ x : M,
       HasDerivAt (fun s : Real => u s x)
-        (laplacianAt (I := I) G t (u t) x + V t x * u t x) t
+        (DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (u t) x + V t x * u t x) t
 
 abbrev IsHeatOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (u : Real → M → Real) : Prop :=
   IsHeatPotOn D G (fun _ _ => 0) u
 
 abbrev IsHeatOnStationary
-    (D : RealTimeInterval)
+    (D : TimeInterval.RealTimeInterval)
     (g : SmoothRiemannianMetric I M)
     (u : Real → M → Real) : Prop :=
-  IsHeatOn D (stationaryMetricFamily (I := I) (M := M) g) u
+  IsHeatOn D (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g) u
 
 structure IsHeatForcedOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (f u : Real → M → Real) : Prop where
   jointSmooth :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -70,19 +70,19 @@ structure IsHeatForcedOn
   equation :
     ∀ t : Real, t ∈ D.regular → ∀ x : M,
       HasDerivAt (fun s : Real => u s x)
-        (laplacianAt (I := I) G t (u t) x + f t x) t
+        (DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (u t) x + f t x) t
 
 abbrev IsHeatForcedOnStationary
-    (D : RealTimeInterval)
+    (D : TimeInterval.RealTimeInterval)
     (g : SmoothRiemannianMetric I M)
     (f u : Real → M → Real) : Prop :=
-  IsHeatForcedOn D (stationaryMetricFamily (I := I) (M := M) g) f u
+  IsHeatForcedOn D (DifferentialGeometry.Geometry.Metric.Family.stationaryMetricFamily (I := I) (M := M) g) f u
 
 namespace IsHeatForcedOn
 
 theorem sub_same
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {f u v : Real → M → Real}
     (hu : IsHeatForcedOn D G f u) (hv : IsHeatForcedOn D G f v) :
     IsHeatOn D G (fun t x => u t x - v t x) where
@@ -93,7 +93,7 @@ theorem sub_same
     have htcarrier := D.regular_subset ht
     have husmooth := hu.sliceSmooth t htcarrier
     have hvsmooth := hv.sliceSmooth t htcarrier
-    have hlaplacian := laplacianAt_sub (I := I) G t
+    have hlaplacian := DifferentialGeometry.Geometry.Operator.Family.laplacianAt_sub (I := I) G t
       (fun y => husmooth.mdifferentiable (by simp) y)
       (fun y => hvsmooth.mdifferentiable (by simp) y)
       (DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt
@@ -105,8 +105,8 @@ theorem sub_same
     ring
 
 theorem mono
-    {D D' : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D D' : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {f u : Real → M → Real}
     (h : IsHeatForcedOn D G f u)
     (hcarrier : D'.carrier ⊆ D.carrier)
@@ -122,8 +122,8 @@ theorem mono
 end IsHeatForcedOn
 
 structure IsHeatPotSubsolutionOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (V u : Real → M → Real) : Prop where
   jointSmooth :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -140,11 +140,11 @@ structure IsHeatPotSubsolutionOn
   equation_le :
     ∀ t : Real, t ∈ D.regular → ∀ x : M,
       deriv (fun s : Real => u s x) t ≤
-        laplacianAt (I := I) G t (u t) x + V t x * u t x
+        DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (u t) x + V t x * u t x
 
 structure IsHeatPotSupersolutionOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (V u : Real → M → Real) : Prop where
   jointSmooth :
     ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
@@ -160,26 +160,26 @@ structure IsHeatPotSupersolutionOn
       DifferentiableAt Real (fun s : Real => u s x) t
   equation_ge :
     ∀ t : Real, t ∈ D.regular → ∀ x : M,
-      laplacianAt (I := I) G t (u t) x + V t x * u t x ≤
+      DifferentialGeometry.Geometry.Operator.Family.laplacianAt (I := I) G t (u t) x + V t x * u t x ≤
         deriv (fun s : Real => u s x) t
 
 abbrev IsHeatSubsolutionOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (u : Real → M → Real) : Prop :=
   IsHeatPotSubsolutionOn D G (fun _ _ ↦ 0) u
 
 abbrev IsHeatSupersolutionOn
-    (D : RealTimeInterval)
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (D : TimeInterval.RealTimeInterval)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (u : Real → M → Real) : Prop :=
   IsHeatPotSupersolutionOn D G (fun _ _ ↦ 0) u
 
 namespace IsHeatPotOn
 
 theorem mono
-    {D D' : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D D' : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u : Real → M → Real}
     (h : IsHeatPotOn D G V u)
     (hcarrier : D'.carrier ⊆ D.carrier)
@@ -194,8 +194,8 @@ theorem mono
 
 theorem sub
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u v : Real → M → Real}
     (hu : IsHeatPotOn D G V u)
     (hv : IsHeatPotOn D G V v) :
@@ -207,7 +207,7 @@ theorem sub
     have htcarrier : t ∈ D.carrier := D.regular_subset ht
     have husmooth := hu.sliceSmooth t htcarrier
     have hvsmooth := hv.sliceSmooth t htcarrier
-    have hlaplacian := laplacianAt_sub (I := I) G t
+    have hlaplacian := DifferentialGeometry.Geometry.Operator.Family.laplacianAt_sub (I := I) G t
       (fun y => husmooth.mdifferentiable (by simp) y)
       (fun y => hvsmooth.mdifferentiable (by simp) y)
       (DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt
@@ -219,8 +219,8 @@ theorem sub
     ring
 
 theorem toSubsolution
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u : Real → M → Real}
     (h : IsHeatPotOn D G V u) :
     IsHeatPotSubsolutionOn D G V u where
@@ -231,8 +231,8 @@ theorem toSubsolution
   equation_le t ht x := (h.equation t ht x).deriv.le
 
 theorem toSupersolution
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u : Real → M → Real}
     (h : IsHeatPotOn D G V u) :
     IsHeatPotSupersolutionOn D G V u where
@@ -247,8 +247,8 @@ end IsHeatPotOn
 namespace IsHeatPotSupersolutionOn
 
 theorem mono
-    {D D' : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D D' : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u : Real → M → Real}
     (h : IsHeatPotSupersolutionOn D G V u)
     (hcarrier : D'.carrier ⊆ D.carrier)
@@ -264,8 +264,8 @@ theorem mono
 
 theorem sub
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u v : Real → M → Real}
     (hu : IsHeatPotSupersolutionOn D G V u)
     (hv : IsHeatPotSubsolutionOn D G V v) :
@@ -278,7 +278,7 @@ theorem sub
     have htcarrier : t ∈ D.carrier := D.regular_subset ht
     have husmooth := hu.sliceSmooth t htcarrier
     have hvsmooth := hv.sliceSmooth t htcarrier
-    have hlaplacian := laplacianAt_sub (I := I) G t
+    have hlaplacian := DifferentialGeometry.Geometry.Operator.Family.laplacianAt_sub (I := I) G t
       (fun y => husmooth.mdifferentiable (by simp) y)
       (fun y => hvsmooth.mdifferentiable (by simp) y)
       (DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt
@@ -294,8 +294,8 @@ theorem sub
 
 theorem neg
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u : Real → M → Real}
     (h : IsHeatPotSupersolutionOn D G V u) :
     IsHeatPotSubsolutionOn D G V (fun t x => -u t x) where
@@ -306,7 +306,7 @@ theorem neg
   equation_le t ht x := by
     have htcarrier : t ∈ D.carrier := D.regular_subset ht
     have husmooth := h.sliceSmooth t htcarrier
-    have hlaplacian := laplacianAt_smul (I := I) G t (-1)
+    have hlaplacian := DifferentialGeometry.Geometry.Operator.Family.laplacianAt_smul (I := I) G t (-1)
       (fun y => husmooth.mdifferentiable (by simp) y)
       (DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt
         (I := I) (G.metric t) husmooth x)
@@ -325,8 +325,8 @@ end IsHeatPotSupersolutionOn
 namespace IsHeatPotSubsolutionOn
 
 theorem mono
-    {D D' : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D D' : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u : Real → M → Real}
     (h : IsHeatPotSubsolutionOn D G V u)
     (hcarrier : D'.carrier ⊆ D.carrier)
@@ -342,8 +342,8 @@ theorem mono
 
 theorem neg
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamily (I := I) (M := M) Real}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real}
     {V u : Real → M → Real}
     (h : IsHeatPotSubsolutionOn D G V u) :
     IsHeatPotSupersolutionOn D G V (fun t x => -u t x) where
@@ -354,7 +354,7 @@ theorem neg
   equation_ge t ht x := by
     have htcarrier : t ∈ D.carrier := D.regular_subset ht
     have husmooth := h.sliceSmooth t htcarrier
-    have hlaplacian := laplacianAt_smul (I := I) G t (-1)
+    have hlaplacian := DifferentialGeometry.Geometry.Operator.Family.laplacianAt_smul (I := I) G t (-1)
       (fun y => husmooth.mdifferentiable (by simp) y)
       (DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt
         (I := I) (G.metric t) husmooth x)

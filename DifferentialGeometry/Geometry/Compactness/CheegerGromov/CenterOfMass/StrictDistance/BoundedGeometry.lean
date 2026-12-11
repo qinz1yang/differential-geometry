@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometryReplay
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.StrictDistance.Defs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.BoundedGeometryReplay
+public section
 
 set_option autoImplicit false
 
@@ -11,20 +12,18 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
 
-open Bundle Manifold Set TopologicalSpace
-open scoped ContDiff Manifold NNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+
+open _root_.Bundle _root_.Manifold Set TopologicalSpace
+open scoped ContDiff _root_.Manifold NNReal _root_.Topology
+open DifferentialGeometry.Geometry.Comparison.Convexity
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Exponential
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -32,21 +31,21 @@ variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-namespace BoundedGeometryNormalChartData
+
 
 theorem strict_distance_convexity
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) (k : Nat)
-    (hcomplete : MetricComplete (I := I) (X.obj k))
+    (hcomplete : CheegerGromov.Pointed.MetricComplete (I := I) (X.obj k))
     (hconn : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       ConnectedSpace (X.obj k).M)
     (x : (X.obj k).M) {q eta : NNReal} {δ ρ : Real}
     {e : OpenPartialHomeomorph (E × E) (E × E)}
     (hq : 0 < q)
-    (he : IsNormalDiag (I := I) (X.obj k) hcomplete hconn
+    (he : NormalCoordinates.Phase.IsNormalDiag (I := I) (X.obj k) hcomplete
       x q δ e (c := d.chart k x))
-    (hf : NormalDiagFence (I := I) (X.obj k) x q e
+    (hf : NormalCoordinates.Phase.NormalDiagFence (I := I) (X.obj k) x q e
       (c := d.chart k x))
     (happrox : ApproximatesLinearOn (e.symm : E × E → E × E)
       ((PhaseFlow.freeDiagCLE (E := E)).symm :
@@ -54,7 +53,7 @@ theorem strict_distance_convexity
     (heta : eta < (1 / 24 : NNReal))
     (hqAcc : 3 * d.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real))
-    {ι : Type} [Fintype ι] (points : ι → (X.obj k).M)
+    {ι : Type} (points : ι → (X.obj k).M)
     (p : (X.obj k).M) (r R : Real) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -81,9 +80,9 @@ theorem strict_distance_convexity
     letI : EMetricSpace (X.obj k).M :=
       (X.obj k).emetricSpace (I := I)
     letI : CompleteSpace (X.obj k).M :=
-      MetricComplete.complete (I := I) (X.obj k) hcomplete
+      CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
     letI : MetricSpace (X.obj k).M :=
-      HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
+      Comparison.HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
     let c := d.chart k x
     ρ ≤ c.radius / 4 →
     0 < ρ →
@@ -92,9 +91,9 @@ theorem strict_distance_convexity
     dist x p ≤ R →
     (∀ i, dist p (points i) < r) →
     ENNReal.ofReal (R + 6 * r) < ENNReal.ofReal (ρ / 2) →
-    StrictDistanceConvexity (I := I) (X.obj k).metric points
+    CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj k).metric points
       (minJoin (I := I) (X.obj k).metric
-        (normal_enorm (I := I) (X.obj k))) p r := by
+        (NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k))) p r := by
   classical
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
   let : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -121,19 +120,19 @@ theorem strict_distance_convexity
   let : EMetricSpace (X.obj k).M :=
     (X.obj k).emetricSpace (I := I)
   let : CompleteSpace (X.obj k).M :=
-    MetricComplete.complete (I := I) (X.obj k) hcomplete
+    CheegerGromov.Pointed.MetricComplete.complete (I := I) (X.obj k) hcomplete
   let : MetricSpace (X.obj k).M :=
-    HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
+    Comparison.HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
   intro hρInner hρ hρq hr hxp hpts hcage
-  let hEnorm := normal_enorm (I := I) (X.obj k)
+  let hEnorm := NormalCoordinates.Phase.normal_enorm (I := I) (X.obj k)
   let join := minJoin (I := I) (X.obj k).metric hEnorm
   let c := d.chart k x
   have hc4 : c.radius / 4 ≤ c.radius := by
     nlinarith [c.radius_pos]
   have hsub4 : Metric.ball (0 : E) (c.radius / 4) ⊆
       Metric.ball (0 : E) c.radius :=
-    Metric.ball_subset_ball hc4
+    _root_.Metric.ball_subset_ball hc4
   let mb : (d.chart k x).MetricBounds (X.obj k).metric :=
     { C := d.metricC
       C_nonneg := d.metricC_nonneg
@@ -152,7 +151,7 @@ theorem strict_distance_convexity
     have hmul : 0 ≤ (riemannianEDist I a b).toReal * t :=
       mul_nonneg ENNReal.toReal_nonneg ht
     rw [ENNReal.toReal_ofReal hmul] at hmono
-    simpa only [join, ← HopfRinow.riemMetric_dist_eq] using hmono
+    simpa only [join, ← Comparison.HopfRinow.riemMetric_dist_eq] using hmono
   have hjoin_cage (a : (X.obj k).M)
       (ha : a ∈ Metric.closedBall p (2 * r)) (b : (X.obj k).M)
       (hbmem : b ∈ Metric.closedBall p (2 * r)) {t : Real}
@@ -183,7 +182,7 @@ theorem strict_distance_convexity
       _ ≤ R + 6 * r := by linarith
   have hriem_eq (a b : (X.obj k).M) :
       riemannianEDist I a b = ENNReal.ofReal (dist a b) := by
-    rw [HopfRinow.riemMetric_dist_eq]
+    rw [Comparison.HopfRinow.riemMetric_dist_eq]
     exact (ENNReal.ofReal_toReal
       (riemannianEDist_ne_top (I := I) a b)).symm
   have hpair_cage (pt : (X.obj k).M) (hpt : dist x pt < R + 6 * r)
@@ -228,7 +227,7 @@ theorem strict_distance_convexity
     have hSopen : IsOpen S := by
       dsimp only [S]
       exact isOpen_lt
-        ((continuous_riemannianEDist (I := I) (X.obj k).metric x).max
+        ((Comparison.Distance.continuous_riemannianEDist (I := I) (X.obj k).metric x).max
           continuous_const) continuous_const
     have hsmooth : ContMDiffOn I 𝓘(Real) ∞
         (CenterOfMass.halfSqDist pt) S := by
@@ -242,7 +241,7 @@ theorem strict_distance_convexity
         exact hpair_cage pt hpt a ha b hbmem ht
     have hgeo : IsGeodesic (I := I) (X.obj k).metric γ := by
       with_unfolding_all
-        exact intrinsicGeodesic_isGeodesic
+        exact Intrinsic.Geodesic.intrinsicGeodesic_isGeodesic
           (I := I) (X.obj k).metric hEnorm a v₀
     have hγcont : Continuous γ := by
       simpa only [γ, join] using
@@ -253,10 +252,10 @@ theorem strict_distance_convexity
       intro hvzero
       apply hab
       calc
-        a = expMapIntrinsic (I := I) (X.obj k).metric hEnorm a 0 :=
+        a = Intrinsic.Geodesic.expMapIntrinsic (I := I) (X.obj k).metric hEnorm a 0 :=
           (expMapIntrinsic_zero
             (I := I) (X.obj k).metric hEnorm a).symm
-        _ = expMapIntrinsic (I := I) (X.obj k).metric hEnorm a v₀ := by
+        _ = Intrinsic.Geodesic.expMapIntrinsic (I := I) (X.obj k).metric hEnorm a v₀ := by
           rw [hvzero]
         _ = b := by
           simpa only [v₀] using
@@ -295,9 +294,9 @@ theorem strict_distance_convexity
           with_unfolding_all
             exact hmem ht) (hvel t)
     with_unfolding_all
-      exact strictConvex_geo (I := I) (X.obj k).metric hSopen hsmooth
+      exact Comparison.Hessian.strictConvex_geo (I := I) (X.obj k).metric hSopen hsmooth
         hγsmooth hgeo (convex_Icc (0 : Real) 1) hcont hmem hpos
-  change StrictDistanceConvexity (I := I) (X.obj k).metric points join p r
+  change CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj k).metric points join p r
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro a ha b hbmem hab
     have hstrictP := hstrict_pt p hpCage a ha b hbmem hab
@@ -333,7 +332,7 @@ theorem strict_distance_convexity
   · intro i a ha b hbmem hab
     exact hstrict_pt (points i) (hptsCage i) a ha b hbmem hab
 
-end BoundedGeometryNormalChartData
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

@@ -3,9 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.VanKampen.CellAttachment
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedCover
+module
+
+public import DifferentialGeometry.Topology.VanKampen.CellAttachment
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +18,6 @@ open scoped ContinuousMap
 universe u v
 
 namespace DifferentialGeometry.Topology
-
 
 theorem fundamentalGroup_map_changeBasepoint
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
@@ -27,9 +29,9 @@ theorem fundamentalGroup_map_changeBasepoint
   let F := FundamentalGroupoid.map f
   let α := (CategoryTheory.Groupoid.isoEquivHom
     (FundamentalGroupoid.mk x) (FundamentalGroupoid.mk x₀)).symm ⟦p⟧
-  change (F.mapIso α).conj (F.map g) = F.map (α.conj g)
+  change (F.mapIso α).conj (F.mapEnd _ g) = F.mapEnd _ (α.conj g)
+  apply CategoryTheory.End.ext
   exact (F.map_conj α g).symm
-
 
 theorem fundamentalGroup_map_bijective_of_path
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
@@ -55,9 +57,7 @@ theorem fundamentalGroup_map_bijective_of_pathConnected
     Function.Bijective (FundamentalGroup.map f x) :=
   fundamentalGroup_map_bijective_of_path f (PathConnectedSpace.somePath x x₀) h₀
 
-namespace CellAttachment
-
-open DifferentialGeometry.Topology
+namespace VanKampen
 
 
 noncomputable def outerPushPath
@@ -72,7 +72,6 @@ noncomputable def outerPushPath
     apply Subtype.ext
     exact outerPush_one_eq_lower_outerRetraction n φ hφ q
 
-
 theorem pathConnectedSpace_outer
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     (n : ℕ) (φ : CellBoundary n → X) (hφ : Continuous φ) :
@@ -83,7 +82,6 @@ theorem pathConnectedSpace_outer
       (outerRetraction n φ hφ q) (outerRetraction n φ hφ r)).map
         (outerLower n φ).continuous)).trans
           (outerPushPath n φ hφ r).symm⟩
-
 
 noncomputable def outerInclusion {X : Type u} [TopologicalSpace X] (n : ℕ)
     (φ : CellBoundary n → X) : C(outer n φ, CellAdjunctionSpace n φ) :=
@@ -121,7 +119,6 @@ theorem fundamentalGroup_outerInclusion_bijective_at_overlap
   rw [← heq]
   exact e.bijective
 
-
 theorem fundamentalGroup_outerInclusion_bijective
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     (φ : CellBoundary 3 → X) (hφ : Continuous φ)
@@ -133,14 +130,11 @@ theorem fundamentalGroup_outerInclusion_bijective
     q ⟨q₀, hq₀.1⟩
     (fundamentalGroup_outerInclusion_bijective_at_overlap φ hφ q₀ hq₀)
 
-
 noncomputable def cellBoundaryThreeNorth : CellBoundary 3 :=
   cellBoundaryThreeHomeomorphSphereTwo.symm sphereTwoNorth
 
-
 noncomputable def shellMidpoint : shellInterval :=
   ⟨(1 / 2 : ℝ), by norm_num⟩
-
 
 noncomputable def overlapThreeBasepoint
     {X : Type u} [TopologicalSpace X] (φ : CellBoundary 3 → X) :
@@ -148,14 +142,12 @@ noncomputable def overlapThreeBasepoint
   overlapHomeomorphDomain 3 φ
     (boundaryIntervalToOverlapDomain 3 φ (cellBoundaryThreeNorth, shellMidpoint))
 
-
 theorem fundamentalGroup_outerInclusion_bijective_everywhere
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
     (φ : CellBoundary 3 → X) (hφ : Continuous φ) (q : outer 3 φ) :
     Function.Bijective (FundamentalGroup.map (outerInclusion 3 φ) q) := by
   let q₀ : ↑(outer 3 φ ∩ inner 3 φ) := overlapThreeBasepoint φ
   exact fundamentalGroup_outerInclusion_bijective φ hφ q₀ q₀.2 q
-
 
 noncomputable def cellAdjunctionLowerContinuousMap
     {X : Type u} [TopologicalSpace X] (n : ℕ) (φ : CellBoundary n → X) :
@@ -215,6 +207,6 @@ theorem fundamentalGroupCellAdjunctionLowerEquiv_toMonoidHom
       FundamentalGroup.map (cellAdjunctionLowerContinuousMap 3 φ) x := by
   rfl
 
-end CellAttachment
+end VanKampen
 
 end DifferentialGeometry.Topology

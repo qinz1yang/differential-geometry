@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -42,7 +46,6 @@ theorem closure_image_subtype_val_positive_product
       exact hq
   · exact union_subset (image_closure_subset_closure_image continuous_subtype_val) hbase
 
-
 theorem frontier_image_subtype_val_positive_product
     {A : Type*} [TopologicalSpace A]
     {S : Set (univ ×ˢ Ioi (0 : ℝ) : Set (A × ℝ))}
@@ -72,7 +75,6 @@ theorem frontier_image_subtype_val_positive_product
     change z.val.2 = 0 at h
     exact (ne_of_gt hzpos) h
   rw [hbase]
-
 
 theorem interior_closure_image_subtype_val_positive_product
     {A : Type*} [TopologicalSpace A]

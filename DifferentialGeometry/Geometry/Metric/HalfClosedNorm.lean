@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.HalfClosedJets
-import DifferentialGeometry.Topology.ClosureSupremum
-import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
+public import DifferentialGeometry.Geometry.Metric.HalfClosedJets
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Restriction
+public import DifferentialGeometry.Topology.Order.ClosureSupremum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open Set Bundle DifferentialGeometry DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry.Metric.SmoothRiemannianMetricOn
 private theorem continuousWithinAt_of_local_eq
@@ -44,8 +48,8 @@ private theorem metricCovDeriv_restrictOpen_eq
   ext slots
   simpa only [metricCovDeriv_eq_covDerivOfField] using!
     covDerivOfField_restrictOpen gRef U
-      (Tensor0SBundle.metricTensorField (g.restrictOpen U))
-      (Tensor0SBundle.metricTensorField g) (fun y slots => rfl) m x slots
+      (Connection.MetricCompatibility.Tensor.metricTensorField (g.restrictOpen U))
+      (Connection.MetricCompatibility.Tensor.metricTensorField g) (fun y slots => rfl) m x slots
 end General
 
 section Cylinder
@@ -60,7 +64,7 @@ def halfClosedDerivNorm
     (m : ℕ) (q : S × ℝ) : ℝ := by
   classical
   exact if hq : q ∈ univ ×ˢ Ioc (-A) 0 then
-    Real.sqrt (Tensor0SBundle.normSq0S gRef q (m + 2)
+    Real.sqrt (TensorInner.FiberMetric.normSq0S gRef q (m + 2)
       (h.halfClosedCovDeriv gRef m q hq - metricCovDeriv gInf gRef m q)) else 0
 
 theorem halfClosedDerivNorm_of_mem
@@ -68,7 +72,7 @@ theorem halfClosedDerivNorm_of_mem
     (gInf gRef : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (S × ℝ))
     (m : ℕ) (q : S × ℝ) (hq : q ∈ univ ×ˢ Ioc (-A) 0) :
     h.halfClosedDerivNorm gInf gRef m q =
-      Real.sqrt (Tensor0SBundle.normSq0S gRef q (m + 2)
+      Real.sqrt (TensorInner.FiberMetric.normSq0S gRef q (m + 2)
         (h.halfClosedCovDeriv gRef m q hq - metricCovDeriv gInf gRef m q)) := by
   simp only [halfClosedDerivNorm, dite_eq_left hq]
 
@@ -91,8 +95,8 @@ theorem halfClosedDerivNorm_congr
   by_cases hq : q ∈ univ ×ˢ Ioc (-A) 0
   · rw [h₁.halfClosedDerivNorm_of_mem gInf gRef m q hq,
       h₂.halfClosedDerivNorm_of_mem gInf gRef m q hq]
-    exact congrArg (fun C : Tensor0SBundle.Tensor0SSpace (m + 2) (I.prod 𝓘(ℝ)) q =>
-      Real.sqrt (Tensor0SBundle.normSq0S gRef q (m + 2) (C - metricCovDeriv gInf gRef m q)))
+    exact congrArg (fun C : TensorField.Tensor0SSpace (m + 2) (I.prod 𝓘(ℝ)) q =>
+      Real.sqrt (TensorInner.FiberMetric.normSq0S gRef q (m + 2) (C - metricCovDeriv gInf gRef m q)))
       (h₁.halfClosedCovDeriv_congr h₂ heq gRef m q hq)
   · simp only [halfClosedDerivNorm, dite_eq_right hq]
 
@@ -104,7 +108,7 @@ theorem halfClosedDerivNorm_eq_local
       ∀ v w : TangentSpace (I.prod 𝓘(ℝ)) y, k.inner y v w = h.inner (y : S × ℝ) v w)
     (m : ℕ) (q : S × ℝ) (hq : q ∈ univ ×ˢ Ioc (-A) 0) (hqU : q ∈ U) :
     h.halfClosedDerivNorm gInf gRef m q =
-      metricDerivNorm m k (gInf.restrictOpen U) (gRef.restrictOpen U) ⟨q, hqU⟩ := by
+      Convergence.metricDerivNorm m k (gInf.restrictOpen U) (gRef.restrictOpen U) ⟨q, hqU⟩ := by
   rw [h.halfClosedDerivNorm_of_mem gInf gRef m q hq]
   have hj := h.halfClosedCovDeriv_eq_local gRef U k heq m q hq hqU
   have hi := metricCovDeriv_restrictOpen_eq gInf gRef U m ⟨q, hqU⟩
@@ -112,9 +116,9 @@ theorem halfClosedDerivNorm_eq_local
       metricCovDeriv k (gRef.restrictOpen U) m ⟨q, hqU⟩ -
         metricCovDeriv (gInf.restrictOpen U) (gRef.restrictOpen U) m ⟨q, hqU⟩ :=
     congrArg₂ (· - ·) hj hi.symm
-  exact (congrArg (fun C : Tensor0SBundle.Tensor0SSpace (m + 2) (I.prod 𝓘(ℝ)) q =>
-    Real.sqrt (Tensor0SBundle.normSq0S gRef q (m + 2) C)) hd).trans
-      (congrArg Real.sqrt (Tensor0SBundle.normSq0S_restrictOpen_apply gRef U (m + 2) ⟨q, hqU⟩ _).symm)
+  exact (congrArg (fun C : TensorField.Tensor0SSpace (m + 2) (I.prod 𝓘(ℝ)) q =>
+    Real.sqrt (TensorInner.FiberMetric.normSq0S gRef q (m + 2) C)) hd).trans
+      (congrArg Real.sqrt (TensorInner.Tensor0S.normSq0S_restrictOpen_apply gRef U (m + 2) ⟨q, hqU⟩ _).symm)
 
 theorem continuousOn_halfClosedDerivNorm
     (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
@@ -126,7 +130,7 @@ theorem continuousOn_halfClosedDerivNorm
       h.inner h.contMDiffOn h.symm h.pos q hq
   apply continuousWithinAt_of_local_eq hq U hqU
     (h.halfClosedDerivNorm gInf gRef m)
-    (fun y : U => metricDerivNorm m k (gInf.restrictOpen U) (gRef.restrictOpen U) y)
+    (fun y : U => Convergence.metricDerivNorm m k (gInf.restrictOpen U) (gRef.restrictOpen U) y)
     (metricDerivNorm_cont m k (gInf.restrictOpen U) (gRef.restrictOpen U))
   intro y hy
   exact h.halfClosedDerivNorm_eq_local gInf gRef U k heq m (y : S × ℝ) hy y.2
@@ -146,14 +150,6 @@ theorem halfClosedDerivENormSup_congr
   unfold halfClosedDerivENormSup
   refine iSup_congr fun j => iSup_congr fun _ => iSup_congr fun q => iSup_congr fun _ => ?_
   exact congrArg ENNReal.ofReal (h₁.halfClosedDerivNorm_congr h₂ heq gInf gRef j q)
-
-theorem ofReal_halfClosedDerivNorm_le_sup
-    (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
-    (gInf gRef : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (S × ℝ)) (p : ℕ)
-    {j : ℕ} (hj : j ≤ p) {q : S × ℝ} (hq : q ∈ univ ×ˢ Ioc (-A) 0) :
-    ENNReal.ofReal (h.halfClosedDerivNorm gInf gRef j q) ≤
-      h.halfClosedDerivENormSup gInf gRef p :=
-  le_iSup_of_le j (le_iSup_of_le hj (le_iSup_of_le q (le_iSup_of_le hq le_rfl)))
 
 theorem halfClosedDerivENormSup_le_iff
     (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))

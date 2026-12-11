@@ -1,8 +1,13 @@
-import Batteries.Tactic.Alias
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.LocalGeodesicSeed
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
+public import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,8 +16,8 @@ noncomputable section
 open Bundle Function Manifold Set
 open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Comparison
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 namespace DifferentialGeometry.Geometry
 
@@ -95,7 +100,7 @@ def preservesGeodesics
     IsGeodesicAt (I := IN) gN gamma t →
       IsGeodesicAt (I := I) gM (iota ∘ gamma) t
 
-namespace preservesGeodesics
+namespace PreservesGeodesics
 
 theorem is_geodesic_on
     {gN : SmoothRiemannianMetric IN N}
@@ -104,11 +109,11 @@ theorem is_geodesic_on
     {gamma : ℝ → N} {U : Set ℝ}
     (hgamma : ∀ t ∈ U, IsGeodesicAt (I := IN) gN gamma t) :
     IsGeodesicOn (I := I) gM (iota ∘ gamma) U := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro t ht
   exact (h gamma t (hgamma t ht)).hasGeodesicEquationAt gM
 
-end preservesGeodesics
+end PreservesGeodesics
 
 end ImmersionInterface
 
@@ -172,13 +177,13 @@ theorem exists_isGeodesicAt_on_ioo_at_velocity
         MDifferentiableAt 𝓘(ℝ, ℝ) IN eta t) ∧
       (∀ t ∈ Set.Ioo (-delta) delta,
         IsGeodesicAt (I := IN) gN eta t) := by
-  let _ : CompleteSpace EN := FiniteDimensional.complete ℝ EN
+  let _ : CompleteSpace EN := FiniteDimensional.completeSpace ℝ EN
   obtain ⟨eta, f, hf0, hetaProject, heta0, hfIntegral, _hgeodesic0⟩ :=
-    exists_geodesic_with_initial_velocity_at (I := IN) gN y w
+    Geodesic.Local.exists_geodesic_with_initial_velocity_at (I := IN) gN y w
   subst hetaProject
-  have hetaProject (t : ℝ) : projectCurve (I := IN) f t = (f t).proj := rfl
+  have hetaProject (t : ℝ) : Geodesic.Local.projectCurve (I := IN) f t = (f t).proj := rfl
   have hf0Project : (f 0).proj = y := by rw [hf0]
-  have hetaContinuous : ContinuousAt (projectCurve (I := IN) f) 0 := by
+  have hetaContinuous : ContinuousAt (Geodesic.Local.projectCurve (I := IN) f) 0 := by
     have hproject : Continuous (fun p : TangentBundle IN N ↦ p.proj) :=
       FiberBundle.continuous_proj EN (TangentSpace IN)
     exact hproject.continuousAt.comp hfIntegral.continuousAt
@@ -210,8 +215,8 @@ theorem exists_isGeodesicAt_on_ioo_at_velocity
     have htBoth := hdeltaSubset htBall
     exact ⟨hfOn.isMIntegralCurveAt
         (Metric.isOpen_ball.mem_nhds htBoth.1), htBoth.2⟩
-  refine ⟨projectCurve (I := IN) f, delta, hdelta, heta0, ?_, ?_, ?_⟩
-  · rw [show (projectCurve (I := IN) f) = (fun t ↦ (f t).proj) from rfl,
+  refine ⟨Geodesic.Local.projectCurve (I := IN) f, delta, hdelta, heta0, ?_, ?_, ?_⟩
+  · rw [show (Geodesic.Local.projectCurve (I := IN) f) = (fun t ↦ (f t).proj) from rfl,
       hmfderiv, hf0Velocity]
   · intro t ht
     have hfDifferentiable : MDifferentiableAt 𝓘(ℝ, ℝ) IN.tangent f t :=
@@ -241,14 +246,14 @@ private theorem exists_unit_speed_geodesic_data_at
   obtain ⟨w, hw⟩ := exists_unit_tangent_of_finrank_pos gN hdim y
   obtain ⟨eta, delta, hdelta, heta0, hvelocity, hmdiff, hgeodesicAt⟩ :=
     exists_isGeodesicAt_on_ioo_at_velocity gN y w
-  let _ : CompleteSpace EN := FiniteDimensional.complete ℝ EN
+  let _ : CompleteSpace EN := FiniteDimensional.completeSpace ℝ EN
   have hgeodesic : IsGeodesicOn (I := IN) gN eta
       (Set.Ioo (-delta) delta) := by
     intro t ht
     exact (hgeodesicAt t ht).hasGeodesicEquationAt gN
   have hsmooth : ContMDiffOn 𝓘(ℝ, ℝ) IN ∞ eta
       (Set.Ioo (-delta) delta) := by
-    apply isGeodesicOn_contMDiffOn_infty
+    apply Geodesic.Chart.isGeodesicOn_contMDiffOn_infty
       (I := IN) gN isOpen_Ioo hgeodesic
     intro t ht
     exact (hmdiff t ht).continuousAt.continuousWithinAt
@@ -311,7 +316,7 @@ theorem exists_unit_speed_geodesic_germ_in_range
   refine ⟨iota ∘ eta, by simp [heta0], epsilon, hepsilon,
     hgeodesic eta 0 (hetaGeodesicAt 0 hzero),
     hisom.contMDiff.comp_contMDiffOn hsmooth,
-    hgeodesic.is_geodesic_on hetaGeodesicAt, ?_, ?_⟩
+    PreservesGeodesics.is_geodesic_on hgeodesic hetaGeodesicAt, ?_, ?_⟩
   · intro t ht
     have hetaDifferentiable : MDifferentiableAt 𝓘(ℝ, ℝ) IN eta t :=
       (hsmooth t ht).contMDiffAt (isOpen_Ioo.mem_nhds ht)
@@ -328,11 +333,6 @@ namespace DifferentialGeometry.Geometry
 
 @[reducible] alias PreservesGeodesics := DifferentialGeometry.Geometry.preservesGeodesics
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.PreservesGeodesics
-
-alias is_geodesic_on := DifferentialGeometry.Geometry.preservesGeodesics.is_geodesic_on
-end DifferentialGeometry.Geometry.PreservesGeodesics
 
 namespace DifferentialGeometry.Geometry
 

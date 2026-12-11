@@ -1,25 +1,40 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricDifference
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferencePairingBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricComparisonSlotBound
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.DerivativePairingBounds
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionLinearity
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionJetBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.CoefficientBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.DerivativePairingBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing
 
 open DifferentialGeometry.Analysis (sq_add_sq_le_sq_add_of_nonneg)
-open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp operatorFieldComposition_sub_left operatorFieldComposition_sub_right ccInputSlotSymm
-  ccInputSlotSymm_sub ccSlotSwapField ccTensorToHs ccTensorToHs_smul covGrad_sub metricComparisonEndomorphismField permCoeff
-  pureTrace pureTrace_toSection ricciConnectionDifferenceQuadraticTerm ricciConnectionDifferenceQuadraticKernel rsDomDomCongr slotExtend slotExtendIter slotExtend_sub)
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection.OperatorField (ccOperatorFieldComp operatorFieldComposition_sub_left ccOperatorFieldComp_sub_right)
+open DifferentialGeometry.Analysis.Spectral (ccInputSlotSymm ccInputSlotSymm_sub ccSlotSwapField covGrad_sub metricComparisonEndomorphismField permCoeff pureTrace pureTrace_toSection ricciConnectionDifferenceQuadraticTerm ricciConnectionDifferenceQuadraticKernel rsDomDomCongr)
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet (ccTensorToHs ccTensorToHs_smul)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral (slotExtend)
+open DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication (slotExtendIter)
+open DifferentialGeometry.Geometry.Connection.OperatorField.Basic.Spectral (slotExtend_sub)
+
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero
 open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -28,85 +43,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private theorem exists_connectionDifferenceSection_covariantJetNormSq_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ B : ℝ → ℝ,
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
-      ∀ (gm : SmoothRiemannianMetric I M)
-        (T : SmoothCcTensor g 0 2)
-        (_hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        (_htie : ∀ (x : M) (u v : TangentSpace I x),
-          gm.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
-        {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2)) δ)
-        (R A : ℝ), 0 ≤ R → 0 ≤ A →
-        covariantJetNormSq (I := I) (M := M) g 2 T ≤ R ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-      covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gm g) ≤
-        (B R * (1 + A)) ^ 2 := by
-  obtain ⟨C0, C1, hC0, hC1, hpair⟩ :=
-    connSec_sub_tame (I := I) (M := M) hDim g
-      (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
-  let B : ℝ → ℝ := fun R => C0 0 + C1 0 * R
-  refine ⟨B, ?_, ?_⟩
-  · intro R hR
-    exact add_nonneg (hC0 0 (by norm_num))
-      (mul_nonneg (hC1 0 (by norm_num)) hR)
-  intro gm T hT htie δ hδ_le hδ0 hδT hδZ
-    R A hR hA hT2 hT3
-  have hzeroSymm : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g (0 : SmoothCcTensor g 0 2) x u v =
-        ccTensorBilin (I := I) g (0 : SmoothCcTensor g 0 2) x v u := by
-    intro x u v
-    rw [ccTensorBilin_zero, ccTensorBilin_zero]
-  have hzeroTie : ∀ (x : M) (u v : TangentSpace I x),
-      g.inner x u v =
-        g.inner x u v +
-          ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2) x u v := by
-    intro x u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
-      ccTensorBilin_zero]
-    ring
-  have h02 :
-      covariantJetNormSq (I := I) (M := M) g 2
-          (0 : SmoothCcTensor g 0 2) ≤ (0 : ℝ) ^ 2 := by
-    rw [show (0 : SmoothCcTensor g 0 2) =
-        (0 : ℝ) • T by simp, covariantJetNormSq_smul]
-    norm_num
-  have hraw :
-      covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gm g -
-            connectionDifferenceSection (I := I) g g) ≤
-        (C0 0 * A + C1 0 * R + C1 0 * A * R) ^ 2 :=
-    hpair gm g T (0 : SmoothCcTensor g 0 2) hT hzeroSymm
-      htie hzeroTie hδ_le hδ0 hδT hδ_le hδ0 hδZ
-      0 A R A (by norm_num) hA hR hA h02 hT3
-      (by simpa only [sub_zero] using hT2)
-      (by simpa only [sub_zero] using hT3)
-  rw [connectionDifferenceSection_self (I := I) (M := M) g, sub_zero] at hraw
-  have hc0 : 0 ≤ C0 0 := hC0 0 (by norm_num)
-  have hc1 : 0 ≤ C1 0 := hC1 0 (by norm_num)
-  have hold : 0 ≤ C0 0 * A + C1 0 * R + C1 0 * A * R :=
-    add_nonneg (add_nonneg (mul_nonneg hc0 hA) (mul_nonneg hc1 hR))
-      (mul_nonneg (mul_nonneg hc1 hA) hR)
-  have hlin :
-      C0 0 * A + C1 0 * R + C1 0 * A * R ≤
-        B R * (1 + A) := by
-    dsimp only [B]
-    nlinarith only [mul_nonneg hc0 (by norm_num : (0 : ℝ) ≤ 1),
-      mul_nonneg hc1 hR]
-  exact hraw.trans (pow_le_pow_left₀ hold hlin 2)
 
 private theorem exists_connectionDifferenceSection_covariantJetNormSq_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -130,10 +66,10 @@ private theorem exists_connectionDifferenceSection_covariantJetNormSq_tame_diffe
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -142,11 +78,11 @@ private theorem exists_connectionDifferenceSection_covariantJetNormSq_tame_diffe
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) ≤
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) ≤
         (B R * (D3 + D2 + A * D2)) ^ 2 := by
   obtain ⟨C0, C1, hC0, hC1, hpair⟩ :=
-    connSec_sub_tame (I := I) (M := M) hDim g hδ₀0 hδ₀
+    DifferentialGeometry.Analysis.Sobolev.exists_connectionSecondOrder_difference_tame_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   let B : ℝ → ℝ := fun R => C0 R + C1 R
   refine ⟨B, fun R hR => add_nonneg (hC0 R hR) (hC1 R hR), ?_⟩
   intro gT gU T U hT hU hTtie hUtie
@@ -168,117 +104,6 @@ private theorem exists_connectionDifferenceSection_covariantJetNormSq_tame_diffe
       mul_nonneg hc0 (mul_nonneg hA hD2),
       mul_nonneg hc1 hD3]
   exact hraw.trans (pow_le_pow_left₀ hold hlin 2)
-
-private theorem exists_connectionDifferenceContrInsertionInnerField_covariantJetNormSq_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ B : ℝ → ℝ,
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
-      ∀ (gm : SmoothRiemannianMetric I M)
-        (T : SmoothCcTensor g 0 2)
-        (_hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        (_htie : ∀ (x : M) (u v : TangentSpace I x),
-          gm.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
-        {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2)) δ)
-        (R A : ℝ), 0 ≤ R → 0 ≤ A →
-        covariantJetNormSq (I := I) (M := M) g 2 T ≤ R ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-      covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceContrInsertionInnerField (I := I) g gm) ≤
-        (B R * (1 + A)) ^ 2 := by
-  obtain ⟨C, hC, hsec⟩ := exists_connectionDifferenceSection_covariantJetNormSq_bound (I := I) (M := M) hDim g
-  let B : ℝ → ℝ := fun R => 3 * C R
-  refine ⟨B, fun R hR => mul_nonneg (by norm_num) (hC R hR), ?_⟩
-  intro gm T hT htie δ hδ_le hδ0 hδT hδZ
-    R A hR hA hT2 hT3
-  have hs := hsec gm T hT htie hδ_le hδ0 hδT hδZ
-    R A hR hA hT2 hT3
-  rw [connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
-      (I := I) (M := M) g gm,
-    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
-  calc
-    covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 1 2
-          (connectionDifferenceSection (I := I) gm g)) ≤
-      (Module.finrank ℝ E : ℝ) *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gm g) :=
-      covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 2 _
-    _ = 3 * covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gm g) := by rw [hDim]; norm_num
-    _ ≤ 3 * (C R * (1 + A)) ^ 2 :=
-      mul_le_mul_of_nonneg_left hs (by norm_num)
-    _ ≤ (B R * (1 + A)) ^ 2 := by
-      simp only [B]
-      nlinarith only [sq_nonneg (C R * (1 + A))]
-
-private theorem exists_connectionDifferenceContravariantInsertionField_covariantJetNormSq_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ B : ℝ → ℝ,
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
-      ∀ (gm : SmoothRiemannianMetric I M)
-        (T : SmoothCcTensor g 0 2)
-        (_hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        (_htie : ∀ (x : M) (u v : TangentSpace I x),
-          gm.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
-        {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2)) δ)
-        (R A : ℝ), 0 ≤ R → 0 ≤ A →
-        covariantJetNormSq (I := I) (M := M) g 2 T ≤ R ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-      covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceContravariantInsertionField (I := I) g gm) ≤
-        (B R * (1 + A)) ^ 2 := by
-  obtain ⟨C, hC, hsec⟩ := exists_connectionDifferenceSection_covariantJetNormSq_bound (I := I) (M := M) hDim g
-  let B : ℝ → ℝ := fun R => 3 * C R
-  refine ⟨B, fun R hR => mul_nonneg (by norm_num) (hC R hR), ?_⟩
-  intro gm T hT htie δ hδ_le hδ0 hδT hδZ
-    R A hR hA hT2 hT3
-  have hs := hsec gm T hT htie hδ_le hδ0 hδT hδZ
-    R A hR hA hT2 hT3
-  rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
-      (I := I) (M := M) g gm,
-    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
-  calc
-    covariantJetNormSq (I := I) (M := M) g 2
-        (slotExtend (I := I) (M := M) g 2 3
-          (slotExtend (I := I) (M := M) g 1 2
-            (connectionDifferenceSection (I := I) gm g))) ≤
-      (Module.finrank ℝ E : ℝ) *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 1 2
-            (connectionDifferenceSection (I := I) gm g)) :=
-      covariantJetNormSq_slotExtend_le (I := I) (M := M) g 2 3 _
-    _ ≤ (Module.finrank ℝ E : ℝ) *
-        ((Module.finrank ℝ E : ℝ) *
-          covariantJetNormSq (I := I) (M := M) g 2
-            (connectionDifferenceSection (I := I) gm g)) :=
-      mul_le_mul_of_nonneg_left
-        (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 2 _)
-        (Nat.cast_nonneg _)
-    _ = 9 * covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gm g) := by
-      rw [hDim]
-      ring
-    _ ≤ 9 * (C R * (1 + A)) ^ 2 :=
-      mul_le_mul_of_nonneg_left hs (by norm_num)
-    _ = (B R * (1 + A)) ^ 2 := by simp only [B]; ring
 
 private theorem exists_connectionDifferenceContrInsertionInnerField_covariantJetNormSq_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -302,10 +127,10 @@ private theorem exists_connectionDifferenceContrInsertionInnerField_covariantJet
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -337,16 +162,16 @@ private theorem exists_connectionDifferenceContrInsertionInnerField_covariantJet
   calc
     covariantJetNormSq (I := I) (M := M) g 2
         (slotExtend (I := I) (M := M) g 1 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g)) ≤
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g)) ≤
       (Module.finrank ℝ E : ℝ) *
         covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) :=
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) :=
       covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 2 _
     _ = 3 * covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) := by rw [hDim]; norm_num
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) := by rw [hDim]; norm_num
     _ ≤ 3 * (C R * (D3 + D2 + A * D2)) ^ 2 :=
       mul_le_mul_of_nonneg_left hs (by norm_num)
     _ ≤ (B R * (D3 + D2 + A * D2)) ^ 2 := by
@@ -375,10 +200,10 @@ private theorem exists_connectionDifferenceContravariantInsertionField_covariant
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δT δU : ℝ}
         (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δT)
         (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δU)
         (R A D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
@@ -387,8 +212,8 @@ private theorem exists_connectionDifferenceContravariantInsertionField_covariant
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceContravariantInsertionField (I := I) g gT -
-            connectionDifferenceContravariantInsertionField (I := I) g gU) ≤
+          (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gT -
+            TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) ≤
         (B R * (D3 + D2 + A * D2)) ^ 2 := by
   obtain ⟨C, hC, hsec⟩ :=
     exists_connectionDifferenceSection_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
@@ -400,9 +225,9 @@ private theorem exists_connectionDifferenceContravariantInsertionField_covariant
   have hs := hsec gT gU T U hT hU hTtie hUtie
     hδT_le hδT0 hδT hδU_le hδU0 hδU
     R A D2 D3 hR hA hD2 hD3 hU2 hT3 hTU2 hTU3
-  rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
+  rw [TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
       (I := I) (M := M) g gT,
-    connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
+    TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two
       (I := I) (M := M) g gU,
     ← reindexCoefficientInputSlots_sub (I := I) (M := M) g,
     covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g,
@@ -411,25 +236,25 @@ private theorem exists_connectionDifferenceContravariantInsertionField_covariant
     covariantJetNormSq (I := I) (M := M) g 2
         (slotExtend (I := I) (M := M) g 2 3
           (slotExtend (I := I) (M := M) g 1 2
-            (connectionDifferenceSection (I := I) gT g -
-              connectionDifferenceSection (I := I) gU g))) ≤
+            (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+              ConnectionDifference.connectionDifferenceSection (I := I) gU g))) ≤
       (Module.finrank ℝ E : ℝ) *
         covariantJetNormSq (I := I) (M := M) g 2
           (slotExtend (I := I) (M := M) g 1 2
-            (connectionDifferenceSection (I := I) gT g -
-              connectionDifferenceSection (I := I) gU g)) :=
+            (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+              ConnectionDifference.connectionDifferenceSection (I := I) gU g)) :=
       covariantJetNormSq_slotExtend_le (I := I) (M := M) g 2 3 _
     _ ≤ (Module.finrank ℝ E : ℝ) *
         ((Module.finrank ℝ E : ℝ) *
           covariantJetNormSq (I := I) (M := M) g 2
-            (connectionDifferenceSection (I := I) gT g -
-              connectionDifferenceSection (I := I) gU g)) :=
+            (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+              ConnectionDifference.connectionDifferenceSection (I := I) gU g)) :=
       mul_le_mul_of_nonneg_left
         (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 2 _)
         (Nat.cast_nonneg _)
     _ = 9 * covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g -
-            connectionDifferenceSection (I := I) gU g) := by
+          (ConnectionDifference.connectionDifferenceSection (I := I) gT g -
+            ConnectionDifference.connectionDifferenceSection (I := I) gU g) := by
       rw [hDim]
       ring
     _ ≤ 9 * (C R * (D3 + D2 + A * D2)) ^ 2 :=
@@ -475,28 +300,28 @@ private noncomputable def ricciQuadraticConnectionBlock
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
     (permCoeff (I := I) (M := M) g pm)
     (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm) Z)
+      (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm) Z)
 
 private noncomputable def ricciQuadraticConnectionBlockSum
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 2 4 :=
   ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo
           (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroOne) +
-        reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+        DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapBlocks
             (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroOne))
-          innerCoreInPerm10 +
+          innerContractionInputSwap +
         ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroThreeTwo
           (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs) +
-        reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+        DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
             (connectionDifferenceContrInsertionInnerField (I := I) g gm))
-          innerCoreInPerm10 +
+          innerContractionInputSwap +
         ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneTwo
           (connectionDifferenceContrInsertionInnerField (I := I) g gm) +
-        reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+        DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroTwo
             (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs))
-          innerCoreInPerm10
+          innerContractionInputSwap
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem ricciQuadraticConnectionKernel_eq_block_sum (g gm : SmoothRiemannianMetric I M) :
@@ -507,7 +332,7 @@ private theorem ricciQuadraticConnectionKernel_eq_block_sum (g gm : SmoothRieman
   intro x
   apply ContinuousLinearMap.ext
   intro D
-  apply DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.toModel_injective
+  apply DifferentialGeometry.Geometry.TensorField.Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
   unfold ricciConnectionDifferenceQuadraticKernel ricciQuadraticConnectionBlockSum
@@ -534,29 +359,31 @@ private noncomputable def ricciQuadraticConnectionJetCap
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem ricciQuadraticConnectionJetCap_nonneg (g : SmoothRiemannianMetric I M) :
     0 ≤ ricciQuadraticConnectionJetCap (I := I) (M := M) g := by
   unfold ricciQuadraticConnectionJetCap
-  have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h1 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo)
-  have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h2 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapBlocks)
-  have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h3 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeTwo)
-  have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h4 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo)
-  have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h5 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneTwo)
-  have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h6 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroTwo)
-  have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h7 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroOne)
-  have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h8 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_rotateInputs)
   linarith
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_permCoeff_four_le_ricciQuadraticConnectionJetCap
     (g : SmoothRiemannianMetric I M) (pm : Equiv.Perm (Fin 4))
     (hpm : pm = ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo ∨ pm = ricciQuadraticConnectionPermutation_swapBlocks ∨ pm = ricciQuadraticConnectionPermutation_cycleZeroThreeTwo ∨
@@ -564,48 +391,49 @@ private theorem covariantJetNormSq_permCoeff_four_le_ricciQuadraticConnectionJet
     covariantJetNormSq (I := I) (M := M) g 2
         (permCoeff (I := I) (M := M) g pm) ≤
       ricciQuadraticConnectionJetCap (I := I) (M := M) g := by
-  have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h1 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo)
-  have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h2 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapBlocks)
-  have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h3 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeTwo)
-  have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h4 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo)
-  have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h5 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneTwo)
-  have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h6 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroTwo)
-  have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h7 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroOne)
-  have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h8 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_rotateInputs)
   unfold ricciQuadraticConnectionJetCap
   rcases hpm with rfl | rfl | rfl | rfl | rfl | rfl <;> linarith
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
+omit [I.Boundaryless] in
 private theorem covariantJetNormSq_permCoeff_three_le_ricciQuadraticConnectionJetCap
     (g : SmoothRiemannianMetric I M) (ρ : Equiv.Perm (Fin 3))
     (hρ : ρ = ricciQuadraticConnectionPermutation_swapZeroOne ∨ ρ = ricciQuadraticConnectionPermutation_rotateInputs) :
     covariantJetNormSq (I := I) (M := M) g 2
         (permCoeff (I := I) (M := M) g ρ) ≤
       ricciQuadraticConnectionJetCap (I := I) (M := M) g := by
-  have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h1 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo)
-  have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h2 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapBlocks)
-  have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h3 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeTwo)
-  have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h4 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo)
-  have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h5 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneTwo)
-  have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h6 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroTwo)
-  have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h7 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroOne)
-  have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h8 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_rotateInputs)
   unfold ricciQuadraticConnectionJetCap
   rcases hρ with rfl | rfl <;> linarith
@@ -621,7 +449,7 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_bound
           C * (covariantJetNormSq (I := I) (M := M) g 2
               (permCoeff (I := I) (M := M) g pm) *
             (covariantJetNormSq (I := I) (M := M) g 2
-                (connectionDifferenceContravariantInsertionField (I := I) g gm) *
+                (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm) *
               covariantJetNormSq (I := I) (M := M) g 2 Z)) := by
   obtain ⟨C₄, hC₄, h₄⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 4 4
@@ -633,12 +461,12 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_bound
       (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
         (permCoeff (I := I) (M := M) g pm)
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-          (connectionDifferenceContravariantInsertionField (I := I) g gm) Z)) ≤ _
+          (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm) Z)) ≤ _
   refine (h₄ _ _).trans ?_
-  have hz := h₃ (connectionDifferenceContravariantInsertionField (I := I) g gm) Z
+  have hz := h₃ (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm) Z
   exact (mul_le_mul_of_nonneg_left hz
     (mul_nonneg hC₄
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
         (permCoeff (I := I) (M := M) g pm)))).trans_eq (by ring)
 
 private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_difference_bound
@@ -653,11 +481,11 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_differen
           C * (covariantJetNormSq (I := I) (M := M) g 2
               (permCoeff (I := I) (M := M) g pm) *
             (covariantJetNormSq (I := I) (M := M) g 2
-                (connectionDifferenceContravariantInsertionField (I := I) g gT -
-                  connectionDifferenceContravariantInsertionField (I := I) g gU) *
+                (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gT -
+                  TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) *
                 covariantJetNormSq (I := I) (M := M) g 2 ZT +
               covariantJetNormSq (I := I) (M := M) g 2
-                  (connectionDifferenceContravariantInsertionField (I := I) g gU) *
+                  (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) *
                 covariantJetNormSq (I := I) (M := M) g 2 (ZT - ZU))) := by
   obtain ⟨C₄, hC₄, h₄⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 4 4
@@ -665,15 +493,15 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_differen
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 4
   refine ⟨2 * C₄ * C₃, by positivity, ?_⟩
   intro gT gU pm ZT ZU
-  let OT := connectionDifferenceContravariantInsertionField (I := I) g gT
-  let OU := connectionDifferenceContravariantInsertionField (I := I) g gU
+  let OT := TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gT
+  let OU := TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU
   let X := ccOperatorFieldComp (I := I) (M := M) g 2 3 4 (OT - OU) ZT
   let Y := ccOperatorFieldComp (I := I) (M := M) g 2 3 4 OU (ZT - ZU)
   have hinner :
       ccOperatorFieldComp (I := I) (M := M) g 2 3 4 OT ZT -
           ccOperatorFieldComp (I := I) (M := M) g 2 3 4 OU ZU =
         X + Y := by
-    simp only [X, Y, OT, OU, operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
+    simp only [X, Y, OT, OU, operatorFieldComposition_sub_left, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
     module
   have hsub :
       ricciQuadraticConnectionBlock (I := I) (M := M) g gT pm ZT -
@@ -688,7 +516,7 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_differen
             (permCoeff (I := I) (M := M) g pm)
             (ccOperatorFieldComp (I := I) (M := M) g 2 3 4 OU ZU) =
         _
-    rw [← operatorFieldComposition_sub_right, hinner]
+    rw [← DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right, hinner]
   have hx :
       covariantJetNormSq (I := I) (M := M) g 2 X ≤
         C₃ * (covariantJetNormSq (I := I) (M := M) g 2 (OT - OU) *
@@ -706,17 +534,17 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_differen
               covariantJetNormSq (I := I) (M := M) g 2 ZT +
             covariantJetNormSq (I := I) (M := M) g 2 OU *
               covariantJetNormSq (I := I) (M := M) g 2 (ZT - ZU)) := by
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y).trans ?_
     linarith
   rw [hsub]
   refine (h₄ _ _).trans ?_
-  have hp0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have hp0 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g pm)
   exact (mul_le_mul_of_nonneg_left hxy (mul_nonneg hC₄ hp0)).trans_eq
     (by simp only [OT, OU]; ring)
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem covariantJetNormSq_ricciQuadraticConnectionKernel_sum_le
     (g : SmoothRiemannianMetric I M)
     (Y0 Y1 Y2 Y3 Y4 Y5 : SmoothCcTensor g 2 4)
@@ -731,22 +559,22 @@ private theorem covariantJetNormSq_ricciQuadraticConnectionKernel_sum_le
         (Y0 + Y1 + Y2 + Y3 + Y4 + Y5) ≤ 94 * Q := by
   have h01 :
       covariantJetNormSq (I := I) (M := M) g 2 (Y0 + Y1) ≤ 4 * Q :=
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2 Y0 Y1).trans (by linarith)
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 Y0 Y1).trans (by linarith)
   have h012 :
       covariantJetNormSq (I := I) (M := M) g 2 (Y0 + Y1 + Y2) ≤ 10 * Q :=
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1) Y2).trans
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1) Y2).trans
       (by linarith)
   have h0123 :
       covariantJetNormSq (I := I) (M := M) g 2 (Y0 + Y1 + Y2 + Y3) ≤ 22 * Q :=
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1 + Y2) Y3).trans
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1 + Y2) Y3).trans
       (by linarith)
   have h01234 :
       covariantJetNormSq (I := I) (M := M) g 2
           (Y0 + Y1 + Y2 + Y3 + Y4) ≤ 46 * Q :=
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1 + Y2 + Y3) Y4).trans
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1 + Y2 + Y3) Y4).trans
       (by linarith)
   exact
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2
       (Y0 + Y1 + Y2 + Y3 + Y4) Y5).trans (by linarith)
 
 private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
@@ -763,9 +591,9 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
           gm.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
+        (_hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A : ℝ), 0 ≤ R → 0 ≤ A →
@@ -779,9 +607,9 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
   obtain ⟨Ci, hCi, hinnApp⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 3
   obtain ⟨Bo, hBo, hout⟩ :=
-    exists_connectionDifferenceContravariantInsertionField_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_connectionDifferenceContravariantInsertionField_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Bi, hBi, hinn⟩ :=
-    exists_connectionDifferenceContrInsertionInnerField_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_connectionDifferenceInsertionInnerDerivativeCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   let P : ℝ := ricciQuadraticConnectionJetCap (I := I) (M := M) g
   let KZ : ℝ → ℝ := fun R => (1 + Ci * P) * Bi R ^ 2
   let L : ℝ → ℝ := fun R => 94 * Cb * P * (Bo R ^ 2 * KZ R)
@@ -805,7 +633,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
   have hS : 0 ≤ S := sq_nonneg _
   have hO :
       covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceContravariantInsertionField (I := I) g gm) ≤
+          (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm) ≤
         Bo R ^ 2 * S := by
     calc
       _ ≤ (Bo R * (1 + A)) ^ 2 :=
@@ -851,7 +679,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
               (connectionDifferenceContrInsertionInnerField (I := I) g gm) ≤
           Ci * P * (Bi R ^ 2 * S) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hpρ hCi) hI
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
         (mul_nonneg hCi hP)
     refine hmul.trans ?_
     simp only [KZ]
@@ -876,23 +704,23 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
     refine (hblk gm pm Z).trans ?_
     have hprod :
         covariantJetNormSq (I := I) (M := M) g 2
-              (connectionDifferenceContravariantInsertionField (I := I) g gm) *
+              (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm) *
             covariantJetNormSq (I := I) (M := M) g 2 Z ≤
           (Bo R ^ 2 * S) * (KZ R * S) :=
       mul_le_mul hO hZ
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Z)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Z)
         (mul_nonneg (sq_nonneg _) hS)
     have hmid :
         covariantJetNormSq (I := I) (M := M) g 2
               (permCoeff (I := I) (M := M) g pm) *
             (covariantJetNormSq (I := I) (M := M) g 2
-                (connectionDifferenceContravariantInsertionField (I := I) g gm) *
+                (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gm) *
               covariantJetNormSq (I := I) (M := M) g 2 Z) ≤
           P * ((Bo R ^ 2 * S) * (KZ R * S)) :=
       mul_le_mul hp hprod
         (mul_nonneg
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Z))
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Z))
         hP
     simpa only [Q] using mul_le_mul_of_nonneg_left hmid hCb
   have hx0 := hblkQ ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo (Or.inl rfl) _
@@ -912,41 +740,41 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
   unfold ricciQuadraticConnectionBlockSum
   set Y0 := ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroOne)
-  set Y1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  set Y1 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapBlocks
       (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroOne))
-    innerCoreInPerm10
+    innerContractionInputSwap
   set Y2 := ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroThreeTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs)
-  set Y3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  set Y3 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
       (connectionDifferenceContrInsertionInnerField (I := I) g gm))
-    innerCoreInPerm10
+    innerContractionInputSwap
   set Y4 := ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneTwo
     (connectionDifferenceContrInsertionInnerField (I := I) g gm)
-  set Y5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  set Y5 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroTwo
       (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs))
-    innerCoreInPerm10
+    innerContractionInputSwap
   have hY1 : covariantJetNormSq (I := I) (M := M) g 2 Y1 ≤ Q := by
-    rw [show Y1 = reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+    rw [show Y1 = DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
       (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapBlocks
         (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroOne))
-      innerCoreInPerm10 by rfl,
+      innerContractionInputSwap by rfl,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx1
   have hY3 : covariantJetNormSq (I := I) (M := M) g 2 Y3 ≤ Q := by
-    rw [show Y3 = reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+    rw [show Y3 = DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
       (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
         (connectionDifferenceContrInsertionInnerField (I := I) g gm))
-      innerCoreInPerm10 by rfl,
+      innerContractionInputSwap by rfl,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx3
   have hY5 : covariantJetNormSq (I := I) (M := M) g 2 Y5 ≤ Q := by
-    rw [show Y5 = reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+    rw [show Y5 = DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
       (ricciQuadraticConnectionBlock (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_swapZeroTwo
         (ricciQuadraticConnectionInner (I := I) (M := M) g gm ricciQuadraticConnectionPermutation_rotateInputs))
-      innerCoreInPerm10 by rfl,
+      innerContractionInputSwap by rfl,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx5
   have hsum :
@@ -981,11 +809,11 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
+        (_hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D2 D3 : ℝ),
@@ -1005,9 +833,9 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
   obtain ⟨Ci, hCi, hinnApp⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 3
   obtain ⟨Bo, hBo, houtB⟩ :=
-    exists_connectionDifferenceContravariantInsertionField_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_connectionDifferenceContravariantInsertionField_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Bi, hBi, hinnB⟩ :=
-    exists_connectionDifferenceContrInsertionInnerField_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    RicciDeTurckPairing.exists_connectionDifferenceInsertionInnerDerivativeCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Bod, hBod, houtD⟩ :=
     exists_connectionDifferenceContravariantInsertionField_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
@@ -1047,8 +875,8 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
   have hD : 0 ≤ D := sq_nonneg _
   have hOTU :
       covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceContravariantInsertionField (I := I) g gT -
-            connectionDifferenceContravariantInsertionField (I := I) g gU) ≤
+          (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gT -
+            TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) ≤
         Bod R ^ 2 * D := by
     calc
       _ ≤ (Bod R * (D3 + D2 + A * D2)) ^ 2 :=
@@ -1058,7 +886,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
       _ = Bod R ^ 2 * D := by simp only [D]; ring
   have hOU :
       covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceContravariantInsertionField (I := I) g gU) ≤
+          (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) ≤
         Bo R ^ 2 * S := by
     calc
       _ ≤ (Bo R * (1 + A)) ^ 2 :=
@@ -1134,7 +962,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
               (connectionDifferenceContrInsertionInnerField (I := I) g gT) ≤
           Ci * P * (Bi R ^ 2 * S) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hpρ hCi) hIT
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
         (mul_nonneg hCi hP)
     refine hmul.trans ?_
     simp only [KZ]
@@ -1161,7 +989,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
             (connectionDifferenceContrInsertionInnerField (I := I) g gT -
               connectionDifferenceContrInsertionInnerField (I := I) g gU) := by
       simp only [ricciQuadraticConnectionInner]
-      rw [operatorFieldComposition_sub_right]
+      rw [DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
     rw [heq]
     refine (hinnApp _ _).trans ?_
     have hmul :
@@ -1172,7 +1000,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
                 connectionDifferenceContrInsertionInnerField (I := I) g gU) ≤
           Ci * P * (Bid R ^ 2 * D) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hpρ hCi) hITU
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
         (mul_nonneg hCi hP)
     refine hmul.trans ?_
     simp only [KD]
@@ -1207,28 +1035,28 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
     refine (hblk gT gU pm ZT ZU).trans ?_
     have hprod1 :
         covariantJetNormSq (I := I) (M := M) g 2
-              (connectionDifferenceContravariantInsertionField (I := I) g gT -
-                connectionDifferenceContravariantInsertionField (I := I) g gU) *
+              (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gT -
+                TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) *
             covariantJetNormSq (I := I) (M := M) g 2 ZT ≤
           (Bod R ^ 2 * D) * (KZ R * S) :=
       mul_le_mul hOTU hZT
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ZT)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ZT)
         (mul_nonneg (sq_nonneg _) hD)
     have hprod2 :
         covariantJetNormSq (I := I) (M := M) g 2
-              (connectionDifferenceContravariantInsertionField (I := I) g gU) *
+              (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) *
             covariantJetNormSq (I := I) (M := M) g 2 (ZT - ZU) ≤
           (Bo R ^ 2 * S) * (KD R * D) :=
       mul_le_mul hOU hZD
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ZT - ZU))
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ZT - ZU))
         (mul_nonneg (sq_nonneg _) hS)
     have hsum :
         covariantJetNormSq (I := I) (M := M) g 2
-                (connectionDifferenceContravariantInsertionField (I := I) g gT -
-                  connectionDifferenceContravariantInsertionField (I := I) g gU) *
+                (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gT -
+                  TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) *
               covariantJetNormSq (I := I) (M := M) g 2 ZT +
             covariantJetNormSq (I := I) (M := M) g 2
-                (connectionDifferenceContravariantInsertionField (I := I) g gU) *
+                (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) *
               covariantJetNormSq (I := I) (M := M) g 2 (ZT - ZU) ≤
           (Bod R ^ 2 * D) * (KZ R * S) +
             (Bo R ^ 2 * S) * (KD R * D) :=
@@ -1237,22 +1065,22 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
         covariantJetNormSq (I := I) (M := M) g 2
               (permCoeff (I := I) (M := M) g pm) *
             (covariantJetNormSq (I := I) (M := M) g 2
-                (connectionDifferenceContravariantInsertionField (I := I) g gT -
-                  connectionDifferenceContravariantInsertionField (I := I) g gU) *
+                (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gT -
+                  TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) *
                 covariantJetNormSq (I := I) (M := M) g 2 ZT +
               covariantJetNormSq (I := I) (M := M) g 2
-                  (connectionDifferenceContravariantInsertionField (I := I) g gU) *
+                  (TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.connectionDifferenceContravariantInsertionField (I := I) g gU) *
                 covariantJetNormSq (I := I) (M := M) g 2 (ZT - ZU)) ≤
           P * ((Bod R ^ 2 * D) * (KZ R * S) +
             (Bo R ^ 2 * S) * (KD R * D)) :=
       mul_le_mul hp hsum
         (add_nonneg
           (mul_nonneg
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ZT))
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ZT))
           (mul_nonneg
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ZT - ZU))))
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ZT - ZU))))
         hP
     simpa only [Q] using mul_le_mul_of_nonneg_left hmid hCb
   have hx0 := hblkQ ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo (Or.inl rfl) _ _
@@ -1279,40 +1107,40 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
   unfold ricciQuadraticConnectionBlockSum
   let Y0 := ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroOne)
-  let Y1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  let Y1 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapBlocks
       (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroOne))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Y2 := ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroThreeTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_rotateInputs)
-  let Y3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  let Y3 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
       (connectionDifferenceContrInsertionInnerField (I := I) g gT))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Y4 := ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroOneTwo
     (connectionDifferenceContrInsertionInnerField (I := I) g gT)
-  let Y5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  let Y5 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroTwo
       (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_rotateInputs))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Z0 := ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroOne)
-  let Z1 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  let Z1 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapBlocks
       (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroOne))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Z2 := ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroThreeTwo
     (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_rotateInputs)
-  let Z3 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  let Z3 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
       (connectionDifferenceContrInsertionInnerField (I := I) g gU))
-    innerCoreInPerm10
+    innerContractionInputSwap
   let Z4 := ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroOneTwo
     (connectionDifferenceContrInsertionInnerField (I := I) g gU)
-  let Z5 := reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+  let Z5 := DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroTwo
       (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_rotateInputs))
-    innerCoreInPerm10
+    innerContractionInputSwap
   change covariantJetNormSq (I := I) (M := M) g 2
       ((Y0 + Y1 + Y2 + Y3 + Y4 + Y5) -
         (Z0 + Z1 + Z2 + Z3 + Z4 + Z5)) ≤ _
@@ -1325,40 +1153,40 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
   rw [hsplit]
   have hY1 : covariantJetNormSq (I := I) (M := M) g 2 (Y1 - Z1) ≤ Q := by
     change covariantJetNormSq (I := I) (M := M) g 2
-      (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+      (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapBlocks
             (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroOne))
-          innerCoreInPerm10 -
-        reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+          innerContractionInputSwap -
+        DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapBlocks
             (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroOne))
-          innerCoreInPerm10) ≤ Q
+          innerContractionInputSwap) ≤ Q
     rw [← reindexCoefficientInputSlots_sub (I := I) (M := M) g,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx1
   have hY3 : covariantJetNormSq (I := I) (M := M) g 2 (Y3 - Z3) ≤ Q := by
     change covariantJetNormSq (I := I) (M := M) g 2
-      (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+      (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
             (connectionDifferenceContrInsertionInnerField (I := I) g gT))
-          innerCoreInPerm10 -
-        reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+          innerContractionInputSwap -
+        DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo
             (connectionDifferenceContrInsertionInnerField (I := I) g gU))
-          innerCoreInPerm10) ≤ Q
+          innerContractionInputSwap) ≤ Q
     rw [← reindexCoefficientInputSlots_sub (I := I) (M := M) g,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx3
   have hY5 : covariantJetNormSq (I := I) (M := M) g 2 (Y5 - Z5) ≤ Q := by
     change covariantJetNormSq (I := I) (M := M) g 2
-      (reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+      (DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_swapZeroTwo
             (ricciQuadraticConnectionInner (I := I) (M := M) g gT ricciQuadraticConnectionPermutation_rotateInputs))
-          innerCoreInPerm10 -
-        reindexCoefficientInputSlots (I := I) (M := M) g 2 4
+          innerContractionInputSwap -
+        DifferentialGeometry.Geometry.Operator.Tensor.reindexCoefficientInputSlots (I := I) (M := M) g 2 4
           (ricciQuadraticConnectionBlock (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_swapZeroTwo
             (ricciQuadraticConnectionInner (I := I) (M := M) g gU ricciQuadraticConnectionPermutation_rotateInputs))
-          innerCoreInPerm10) ≤ Q
+          innerContractionInputSwap) ≤ Q
     rw [← reindexCoefficientInputSlots_sub (I := I) (M := M) g,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g]
     exact hx5
@@ -1373,283 +1201,6 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
   simp only [Q, S, D]
   rw [mul_pow, mul_pow, hBsq]
   ring
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-omit [I.Boundaryless] in
-private theorem cometricDoubleTraceCoefficient_eq_pureTrace
-    (g gm : SmoothRiemannianMetric I M) :
-    cometricDoubleTraceCoefficient (I := I) (M := M) g gm =
-      pureTrace (I := I) (M := M) g gm 2 := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [cometricDoubleTraceCoefficient_toSection, pureTrace_toSection]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem covariantJetNormSq_ricciFourTrace_reindexCombination_le
-    (g : SmoothRiemannianMetric I M) (F : SmoothCcTensor g 4 2) :
-    covariantJetNormSq (I := I) (M := M) g 2
-        (((1 : ℝ) / 2) •
-          (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F
-                fourTraceArgPerm0231 +
-            reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F
-                fourTraceArgPerm0321 -
-            F -
-            reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F
-                fourTraceArgPerm2301)) ≤
-      22 * covariantJetNormSq (I := I) (M := M) g 2 F := by
-  have h0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g F
-  have h1 := covariantJetNormSq_add_le (I := I) (M := M) g 2
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231)
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321)
-  have h2 := covariantJetNormSq_sub_le (I := I) (M := M) g 2
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
-      reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321) F
-  have h3 := covariantJetNormSq_sub_le (I := I) (M := M) g 2
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
-        reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321 - F)
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm2301)
-  rw [covariantJetNormSq_reindexCoefficientInputSlots, covariantJetNormSq_reindexCoefficientInputSlots] at h1
-  rw [covariantJetNormSq_reindexCoefficientInputSlots] at h3
-  rw [covariantJetNormSq_smul]
-  norm_num at h1 h2 h3 ⊢
-  linarith
-
-private theorem exists_ricciCometricFourTraceCastG0_covariantJetNormSq_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ ρ B : ℝ, 0 < ρ ∧ 0 ≤ B ∧
-      ∀ (T : SmoothCcTensor g 0 2)
-        (gT : SmoothRiemannianMetric I M),
-        (∀ (y : M) (v w : TangentSpace I y),
-          gT.inner y v w =
-            g.inner y v w + ccTensorBilinSymm (I := I) g T y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g gT) ≤ B ^ 2 := by
-  obtain ⟨ρ, C, hρ, hC, hbdd⟩ :=
-    RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
-  let L : ℝ := 22 * C ^ 2
-  let B : ℝ := Real.sqrt L
-  have hL : 0 ≤ L := mul_nonneg (by norm_num) (sq_nonneg C)
-  refine ⟨ρ, B, hρ, Real.sqrt_nonneg _, ?_⟩
-  intro T gT htie hTn
-  have hF : covariantJetNormSq (I := I) (M := M) g 2
-      (cometricDoubleTraceCoefficient (I := I) (M := M) g gT) ≤ C ^ 2 := by
-    rw [cometricDoubleTraceCoefficient_eq_pureTrace]
-    exact hbdd T gT htie hTn
-  rw [ricciCometricFourTraceCastG0_eq_reindex_combination
-    (I := I) (M := M) g gT]
-  refine (covariantJetNormSq_ricciFourTrace_reindexCombination_le (I := I) (M := M) g _).trans ?_
-  rw [show B ^ 2 = L by simpa only [B] using Real.sq_sqrt hL]
-  simp only [L]
-  exact mul_le_mul_of_nonneg_left hF (by norm_num)
-
-private theorem exists_ricciCometricFourTraceCastG0_covariantJetNormSq_difference_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ (T U : SmoothCcTensor g 0 2)
-        (gT gU : SmoothRiemannianMetric I M),
-        (∀ (y : M) (v w : TangentSpace I y),
-          gT.inner y v w =
-            g.inner y v w + ccTensorBilinSymm (I := I) g T y v w) →
-        (∀ (y : M) (v w : TangentSpace I y),
-          gU.inner y v w =
-            g.inner y v w + ccTensorBilinSymm (I := I) g U y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCastG0 (I := I) g gT -
-              ricciCometricFourTraceCastG0 (I := I) g gU) ≤
-          (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-            (T - U)‖) ^ 2 := by
-  obtain ⟨ρ, C0, hρ, hC0, hlip⟩ :=
-    RicciDeTurckLowOrder.trace2_pair_h2 (I := I) (M := M) hDim g
-  let L : ℝ := 22 * C0 ^ 2
-  let C : ℝ := Real.sqrt L
-  have hL : 0 ≤ L := mul_nonneg (by norm_num) (sq_nonneg C0)
-  refine ⟨ρ, C, hρ, Real.sqrt_nonneg _, ?_⟩
-  intro T U gT gU hTtie hUtie hTn hUn
-  have hF : covariantJetNormSq (I := I) (M := M) g 2
-      (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
-        cometricDoubleTraceCoefficient (I := I) (M := M) g gU) ≤
-      (C0 * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-        (T - U)‖) ^ 2 := by
-    rw [cometricDoubleTraceCoefficient_eq_pureTrace, cometricDoubleTraceCoefficient_eq_pureTrace]
-    exact hlip T U gT gU hTtie hUtie hTn hUn
-  have heq :
-      ricciCometricFourTraceCastG0 (I := I) g gT -
-          ricciCometricFourTraceCastG0 (I := I) g gU =
-        ((1 : ℝ) / 2) •
-          (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-                (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
-                  cometricDoubleTraceCoefficient (I := I) (M := M) g gU)
-                fourTraceArgPerm0231 +
-            reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-                (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
-                  cometricDoubleTraceCoefficient (I := I) (M := M) g gU)
-                fourTraceArgPerm0321 -
-            (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
-              cometricDoubleTraceCoefficient (I := I) (M := M) g gU) -
-            reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-                (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
-                  cometricDoubleTraceCoefficient (I := I) (M := M) g gU)
-                fourTraceArgPerm2301) := by
-    rw [ricciCometricFourTraceCastG0_eq_reindex_combination
-        (I := I) (M := M) g gT,
-      ricciCometricFourTraceCastG0_eq_reindex_combination
-        (I := I) (M := M) g gU,
-      reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub]
-    module
-  rw [heq]
-  refine (covariantJetNormSq_ricciFourTrace_reindexCombination_le (I := I) (M := M) g _).trans ?_
-  calc
-    22 * covariantJetNormSq (I := I) (M := M) g 2
-        (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -
-          cometricDoubleTraceCoefficient (I := I) (M := M) g gU) ≤
-      22 * (C0 * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-        (T - U)‖) ^ 2 :=
-      mul_le_mul_of_nonneg_left hF (by norm_num)
-    _ = (C *
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖) ^ 2 := by
-      simp only [C, mul_pow]
-      rw [Real.sq_sqrt hL]
-      simp only [L]
-      ring
-
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [I.Boundaryless] in
-private theorem kernelContractionMonomialField_sub
-    (g : SmoothRiemannianMetric I M)
-    (G H : SmoothCcTensor g 0 4) (σ : Equiv.Perm (Fin 4)) :
-    decompositionKernelContractionMonomialField (I := I) (M := M) g g (G - H) σ =
-      decompositionKernelContractionMonomialField (I := I) (M := M) g g G σ -
-        decompositionKernelContractionMonomialField (I := I) (M := M) g g H σ := by
-  classical
-  have hiter : ∀ D : SmoothCcTensor g 0 4,
-      slotExtendIter (I := I) (M := M) g 0 4 2 D =
-        slotExtend (I := I) (M := M) g 1 5
-          (slotExtend (I := I) (M := M) g 0 4 D) := fun _ => rfl
-  simp only [decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp, hiter]
-  rw [domDomCongrSection_sub, slotExtend_sub, slotExtend_sub, rsDomDomCongrSection_sub,
-    operatorFieldComposition_sub_right]
-
-private theorem exists_kernelContractionMonomialField_covariantJetNormSq_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ (G : SmoothCcTensor g 0 4) (σ : Equiv.Perm (Fin 4)),
-        covariantJetNormSq (I := I) (M := M) g 2
-            (decompositionKernelContractionMonomialField
-              (I := I) (M := M) g g G σ) ≤
-          K * covariantJetNormSq (I := I) (M := M) g 2 G := by
-  classical
-  obtain ⟨C, hC, happ⟩ :=
-    exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 2
-  let P : ℝ := covariantJetNormSq (I := I) (M := M) g 2
-    (movingMetricPairTraceOperator (I := I) (M := M) g g)
-  let fr : ℝ := Module.finrank ℝ E
-  let K : ℝ := C * P * (fr * fr)
-  have hP : 0 ≤ P := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
-  have hfr : 0 ≤ fr := Nat.cast_nonneg _
-  refine ⟨K, mul_nonneg (mul_nonneg hC hP)
-    (mul_nonneg hfr hfr), ?_⟩
-  intro G σ
-  have hiter : ∀ D : SmoothCcTensor g 0 4,
-      slotExtendIter (I := I) (M := M) g 0 4 2 D =
-        slotExtend (I := I) (M := M) g 1 5
-          (slotExtend (I := I) (M := M) g 0 4 D) := fun _ => rfl
-  rw [decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOperator_comp,
-    hiter (domDomCongrSection (I := I) g
-      (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3 * σ) G)]
-  refine (happ _ _).trans ?_
-  have hjet :
-      covariantJetNormSq (I := I) (M := M) g 2
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation
-            (slotExtend (I := I) (M := M) g 1 5
-              (slotExtend (I := I) (M := M) g 0 4
-                (domDomCongrSection (I := I) g
-                  (Equiv.swap (0 : Fin 4) 2 *
-                    Equiv.swap (1 : Fin 4) 3 * σ) G)))) ≤
-        fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 G) := by
-    rw [covariantJetNormSq_rsDomDomCongrSection]
-    calc
-      _ ≤ fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 0 4
-            (domDomCongrSection (I := I) g
-              (Equiv.swap (0 : Fin 4) 2 *
-                Equiv.swap (1 : Fin 4) 3 * σ) G)) := by
-        simpa only [fr] using
-          covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 5 _
-      _ ≤ fr * (fr * covariantJetNormSq (I := I) (M := M) g 2
-          (domDomCongrSection (I := I) g
-            (Equiv.swap (0 : Fin 4) 2 *
-              Equiv.swap (1 : Fin 4) 3 * σ) G)) :=
-        mul_le_mul_of_nonneg_left
-          (by simpa only [fr] using
-            covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 4 _) hfr
-      _ = fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 G) := by
-        rw [covariantJetNormSq_domDomCongrSection]
-  have hstep := mul_le_mul_of_nonneg_left hjet
-    (mul_nonneg hC hP)
-  calc
-    C * covariantJetNormSq (I := I) (M := M) g 2
-          (movingMetricPairTraceOperator (I := I) (M := M) g g) *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (rsDomDomCongrSection (I := I) (M := M) g 2 6 movingMetricPairTracePermutation
-            (slotExtend (I := I) (M := M) g 1 5
-              (slotExtend (I := I) (M := M) g 0 4
-                (domDomCongrSection (I := I) g
-                  (Equiv.swap (0 : Fin 4) 2 *
-                    Equiv.swap (1 : Fin 4) 3 * σ) G)))) ≤
-      C * P * (fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 G)) := hstep
-    _ = K * covariantJetNormSq (I := I) (M := M) g 2 G := by
-      simp only [K, P]
-      ring
-
-private theorem exists_ccInputSlotSymm_covariantJetNormSq_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ C : SmoothCcTensor g 2 2,
-        covariantJetNormSq (I := I) (M := M) g 2
-            (ccInputSlotSymm (I := I) (M := M) g C) ≤
-          K * covariantJetNormSq (I := I) (M := M) g 2 C := by
-  obtain ⟨Ca, hCa, happ⟩ :=
-    exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
-  let Ks : ℝ := covariantJetNormSq (I := I) (M := M) g 2
-    (ccSlotSwapField (I := I) (M := M) g)
-  let K : ℝ := 2 * (1 + Ca * Ks)
-  have hKs : 0 ≤ Ks := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
-  have hK : 0 ≤ K :=
-    mul_nonneg (by norm_num)
-      (add_nonneg (by norm_num) (mul_nonneg hCa hKs))
-  refine ⟨K, hK, ?_⟩
-  intro C
-  have ha :
-      covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-            (ccSlotSwapField (I := I) (M := M) g)) ≤
-        (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by
-    calc
-      _ ≤ Ca * covariantJetNormSq (I := I) (M := M) g 2 C * Ks :=
-        happ C (ccSlotSwapField (I := I) (M := M) g)
-      _ = (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by ring
-  simp only [ccInputSlotSymm, ccInputSlotSymm]
-  rw [covariantJetNormSq_smul]
-  have hsum := covariantJetNormSq_add_le (I := I) (M := M) g 2 C
-    (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-      (ccSlotSwapField (I := I) (M := M) g))
-  have hC0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g C
-  have hsum0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-      (ccSlotSwapField (I := I) (M := M) g))
-  simp only [K]
-  norm_num
-  nlinarith only [ha, hsum, hC0, hsum0]
 
 private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -1672,11 +1223,11 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
+        (_hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A A4 D2 D3 N : ℝ),
@@ -1695,9 +1246,9 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
         (B0 R * (1 + A) * (D3 + D2 + N) +
           B1 R * A4 * (D3 + N)) ^ 2 := by
   obtain ⟨ρb, Fb, hρb, hFb, htraceB⟩ :=
-    exists_ricciCometricFourTraceCastG0_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρd, Fd, hρd, hFd, htraceD⟩ :=
-    exists_ricciCometricFourTraceCastG0_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨Bk, hBk, hkerB⟩ :=
     exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Bd, hBd, hkerD⟩ :=
@@ -1754,7 +1305,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
     exact hinterp U R A4 hR hA4 hU2 hU4
   have hTU2 :
       covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
   have hTb :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρb :=
     hTn.trans (min_le_left _ _)
@@ -1767,8 +1318,8 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
   have hUd :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρd :=
     hUn.trans (min_le_right _ _)
-  let FT := ricciCometricFourTraceCastG0 (I := I) g gT
-  let FU := ricciCometricFourTraceCastG0 (I := I) g gU
+  let FT := TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gT
+  let FU := TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gU
   let KT := ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT
   let KU := ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU
   have hFU :
@@ -1800,7 +1351,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
         ccOperatorFieldComp (I := I) (M := M) g 2 4 2 (FT - FU) KT +
           ccOperatorFieldComp (I := I) (M := M) g 2 4 2 FU (KT - KU) := by
     simp only [ricciConnectionDifferenceQuadraticTerm, FT, FU, KT, KU, operatorFieldComposition_sub_left,
-      operatorFieldComposition_sub_right]
+      DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
     module
   let x : ℝ := α R * N * (1 + Ap) ^ 2
   let y : ℝ := β R * (1 + Ap) * (D3 + D3 + Ap * D3)
@@ -1819,7 +1370,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
     refine (happ (FT - FU) KT).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hFTU hCa) hKT
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
       (mul_nonneg hCa (sq_nonneg _))
   have hterm2 :
       covariantJetNormSq (I := I) (M := M) g 2
@@ -1829,7 +1380,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
     refine (happ FU (KT - KU)).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hFU hCa) hKTU
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
       (mul_nonneg hCa (sq_nonneg Fb))
   rw [heq]
   have hsum :
@@ -1837,7 +1388,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
           (ccOperatorFieldComp (I := I) (M := M) g 2 4 2 (FT - FU) KT +
             ccOperatorFieldComp (I := I) (M := M) g 2 4 2 FU (KT - KU)) ≤
         x ^ 2 + y ^ 2 := by
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have hx :
         2 * (Ca * (Fd * N) ^ 2 *
           (Bk R * (1 + Ap) ^ 2) ^ 2) = x ^ 2 := by
@@ -1998,6 +1549,84 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
       _ = Z := rfl
   exact pow_le_pow_left₀ (add_nonneg hx0 hy0) hlin 2
 
+private theorem ricciConnectionDerivativeTerm_fourthOrder_scalar_bound
+    (Sm Sg Sd Su Bd Be Bed Cj R A A4 D2 D3 Ap : ℝ)
+    (hSm : 0 ≤ Sm) (hSg : 0 ≤ Sg) (hSd : 0 ≤ Sd) (hSu : 0 ≤ Su)
+    (hBd : 0 ≤ Bd) (hBe : 0 ≤ Be) (hBed : 0 ≤ Bed)
+    (hCj : 0 ≤ Cj) (hR : 0 ≤ R) (hA : 0 ≤ A) (hA4 : 0 ≤ A4)
+    (hD2 : 0 ≤ D2) (hD3 : 0 ≤ D3)
+    (hApSq : Ap ^ 2 = Cj * (R * A4)) :
+    2 * (Sm * (Sg * Bd * Ap * (2 + Ap) * D3 +
+          Sg * Sd * (1 + Ap) * D3) * Be +
+        Sm * (Su * (1 + Ap) * Ap) * Bed * D3) ≤
+      (4 * Sm * (Sg * (Bd + Sd) * Be + Su * Bed)) *
+          (1 + A) * (D3 + D2) +
+        ((4 * Sm * (Sg * (Bd + Sd) * Be + Su * Bed)) * Cj * R) * A4 * D3 := by
+  let X : ℝ := Cj * (R * A4)
+  let K : ℝ := 4 * Sm * (Sg * (Bd + Sd) * Be + Su * Bed)
+  let L : ℝ := Sg * Bd * Be
+  let Q : ℝ := Sg * Sd * Be
+  let W : ℝ := Su * Bed
+  have hX : 0 ≤ X := mul_nonneg hCj (mul_nonneg hR hA4)
+  have hL : 0 ≤ L := mul_nonneg (mul_nonneg hSg hBd) hBe
+  have hQ : 0 ≤ Q := mul_nonneg (mul_nonneg hSg hSd) hBe
+  have hW : 0 ≤ W := mul_nonneg hSu hBed
+  have hK : 0 ≤ K :=
+    mul_nonneg (mul_nonneg (by norm_num) hSm)
+      (add_nonneg
+        (mul_nonneg (mul_nonneg hSg (add_nonneg hBd hSd)) hBe)
+        (mul_nonneg hSu hBed))
+  change Ap ^ 2 = X at hApSq
+  have hApLe : Ap ≤ (1 + X) / 2 := by
+    rw [← hApSq]
+    nlinarith only [sq_nonneg (Ap - 1)]
+  have hfac1 : Ap * (2 + Ap) ≤ 2 * (1 + X) := by
+    rw [show Ap * (2 + Ap) = 2 * Ap + X by rw [← hApSq]; ring]
+    linarith only [hApLe]
+  have hfac2 : 1 + Ap ≤ 2 * (1 + X) := by
+    linarith only [hApLe, hX]
+  have hfac3 : (1 + Ap) * Ap ≤ 2 * (1 + X) := by
+    rw [show (1 + Ap) * Ap = Ap + X by rw [← hApSq]; ring]
+    linarith only [hApLe, hX]
+  have hweighted :
+      L * (Ap * (2 + Ap)) + Q * (1 + Ap) + W * ((1 + Ap) * Ap) ≤
+        2 * (L + Q + W) * (1 + X) := by
+    calc
+      _ ≤ L * (2 * (1 + X)) + Q * (2 * (1 + X)) + W * (2 * (1 + X)) :=
+        add_le_add
+          (add_le_add
+            (mul_le_mul_of_nonneg_left hfac1 hL)
+            (mul_le_mul_of_nonneg_left hfac2 hQ))
+          (mul_le_mul_of_nonneg_left hfac3 hW)
+      _ = 2 * (L + Q + W) * (1 + X) := by ring
+  have hlo : K * D3 ≤ K * (1 + A) * (D3 + D2) := by
+    have hs : D3 ≤ (1 + A) * (D3 + D2) := by
+      calc
+        D3 ≤ D3 + D2 := le_add_of_nonneg_right hD2
+        _ ≤ (1 + A) * (D3 + D2) := by
+          calc
+            D3 + D2 = 1 * (D3 + D2) := (one_mul _).symm
+            _ ≤ (1 + A) * (D3 + D2) :=
+              mul_le_mul_of_nonneg_right
+                (le_add_of_nonneg_right hA) (add_nonneg hD3 hD2)
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hs hK
+  calc
+    2 * (Sm * (Sg * Bd * Ap * (2 + Ap) * D3 +
+          Sg * Sd * (1 + Ap) * D3) * Be +
+        Sm * (Su * (1 + Ap) * Ap) * Bed * D3) =
+        2 * Sm *
+          (L * (Ap * (2 + Ap)) + Q * (1 + Ap) + W * ((1 + Ap) * Ap)) * D3 := by
+      dsimp only [L, Q, W]
+      ring
+    _ ≤ 2 * Sm * (2 * (L + Q + W) * (1 + X)) * D3 :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hweighted (mul_nonneg (by norm_num) hSm)) hD3
+    _ = K * D3 + (K * Cj * R) * A4 * D3 := by
+      dsimp only [K, L, Q, W, X]
+      ring
+    _ ≤ K * (1 + A) * (D3 + D2) + (K * Cj * R) * A4 * D3 :=
+      add_le_add hlo le_rfl
+
 private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -2019,9 +1648,9 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
         (R A A4 D2 D3 : ℝ),
         0 ≤ R → 0 ≤ A → 0 ≤ A4 → 0 ≤ D2 → 0 ≤ D3 →
@@ -2031,26 +1660,26 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
         covariantJetNormSq (I := I) (M := M) g 4 U ≤ A4 ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
         (B0 R * (1 + A) * (D3 + D2) +
           B1 R * A4 * D3) ^ 2 := by
   obtain ⟨Kd, hKd, hdagB⟩ :=
-    exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_two_radiusFree_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_two_radiusFree_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Bd, hBd, hdagD⟩ :=
     exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Be, hBe, hslotB⟩ :=
-    RicciDeTurckLowOrder.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound (I := I) (M := M) g
+    DifferentialGeometry.Analysis.Sobolev.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound (I := I) (M := M) g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Bed, hBed, hslotD⟩ :=
-    exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Cg, hCg, happG⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨Kr, hKr, hdecomposition⟩ :=
-    exists_kernelContractionMonomialField_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    Analysis.Parabolic.RicciLinearization.ResidualCoefficient.exists_decompositionKernelContractionMonomialField_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happA⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
   obtain ⟨Cj, hCj, hinterp⟩ :=
@@ -2113,17 +1742,17 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
     exact hinterp U R A4 hR hA4 hU2 hU4
   have hTU2 :
       covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
   have hdagU0 :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
         Kd * (1 + Ap ^ 2) :=
     hdagB gU U hU hUtie hδ_le hδ0 hδU
       |>.trans (mul_le_mul_of_nonneg_left
         (add_le_add le_rfl hU3i) hKd)
   have hdagU :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
         (Sd * (1 + Ap)) ^ 2 := by
     refine hdagU0.trans ?_
     rw [mul_pow, hSdSq]
@@ -2139,32 +1768,32 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
       hT2 hU2 hT3i hU3i hTU2 hTU3
   have hdagDiff :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
-            RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
         (Bd R * (2 + Ap) * D3) ^ 2 := by
     simpa only [
       show D3 + D3 + Ap * D3 = (2 + Ap) * D3 by ring,
       mul_assoc] using hdagD0
   have hgradT :
       covariantJetNormSq (I := I) (M := M) g 2
-          (covGrad (I := I) (M := M) g 0 2 T) ≤ Ap ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g T).trans hT3i
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) ≤ Ap ^ 2 :=
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g T).trans hT3i
   have hgradU :
       covariantJetNormSq (I := I) (M := M) g 2
-          (covGrad (I := I) (M := M) g 0 2 U) ≤ Ap ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g U).trans hU3i
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U) ≤ Ap ^ 2 :=
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g U).trans hU3i
   have hgradDiff :
       covariantJetNormSq (I := I) (M := M) g 2
-          (covGrad (I := I) (M := M) g 0 2 (T - U)) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)).trans hTU3
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)) ≤ D3 ^ 2 :=
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)).trans hTU3
   let GT : SmoothCcTensor g 0 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-      (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT)
-      (covGrad (I := I) (M := M) g 0 2 T)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT)
+      (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T)
   let GU : SmoothCcTensor g 0 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-      (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-      (covGrad (I := I) (M := M) g 0 2 U)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+      (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U)
   let x : ℝ := Sg * Bd R * Ap * (2 + Ap) * D3
   let y : ℝ := Sg * Sd * (1 + Ap) * D3
   let z : ℝ := Su * (1 + Ap) * Ap
@@ -2185,40 +1814,40 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
     mul_nonneg (mul_nonneg hSu (add_nonneg zero_le_one hAp)) hAp
   have hGcomb :
       ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
-            RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-          (covGrad (I := I) (M := M) g 0 2 T) +
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) +
         ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-          (covGrad (I := I) (M := M) g 0 2 (T - U)) =
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)) =
         GT - GU := by
     simp only [GT, GU]
-    rw [operatorFieldComposition_sub_left, covGrad_sub, operatorFieldComposition_sub_right]
-    module
+    rw [operatorFieldComposition_sub_left, covGrad_sub, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
+    exact sub_add_sub_cancel _ _ _
   have hGterm1 :
       covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-            (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
-              RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-            (covGrad (I := I) (M := M) g 0 2 T)) ≤
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+            (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T)) ≤
         Cg * (Bd R * (2 + Ap) * D3) ^ 2 * Ap ^ 2 := by
     refine (happG _ _).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hdagDiff hCg) hgradT
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-        (covGrad (I := I) (M := M) g 0 2 T))
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T))
       (mul_nonneg hCg (sq_nonneg _))
   have hGterm2 :
       covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-            (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-            (covGrad (I := I) (M := M) g 0 2 (T - U))) ≤
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+            (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U))) ≤
         Cg * (Sd * (1 + Ap)) ^ 2 * D3 ^ 2 := by
     refine (happG _ _).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hdagU hCg) hgradDiff
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-        (covGrad (I := I) (M := M) g 0 2 (T - U)))
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)))
       (mul_nonneg hCg (sq_nonneg _))
   have hxSq :
       2 * (Cg * (Bd R * (2 + Ap) * D3) ^ 2 * Ap ^ 2) = x ^ 2 := by
@@ -2227,51 +1856,51 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
   have hySq :
       2 * (Cg * (Sd * (1 + Ap)) ^ 2 * D3 ^ 2) = y ^ 2 := by
     simp only [y, mul_pow, hSgSq, hSdSq]
-    ring
+    ac_rfl
   have hGdiff :
       covariantJetNormSq (I := I) (M := M) g 2 (GT - GU) ≤ (x + y) ^ 2 := by
     rw [← hGcomb]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-                (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
-                  RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-                (covGrad (I := I) (M := M) g 0 2 T)) +
+                (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
+                  DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+                (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T)) +
             covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-                (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-                (covGrad (I := I) (M := M) g 0 2 (T - U)))) ≤
+                (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+                (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)))) ≤
           2 * (Cg * (Bd R * (2 + Ap) * D3) ^ 2 * Ap ^ 2 +
             Cg * (Sd * (1 + Ap)) ^ 2 * D3 ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hGterm1 hGterm2) (by norm_num)
-      _ = x ^ 2 + y ^ 2 := by rw [← hxSq, ← hySq]; ring
+      _ = x ^ 2 + y ^ 2 := by rw [mul_add, hxSq, hySq]
       _ ≤ (x + y) ^ 2 := sq_add_sq_le_sq_add_of_nonneg hx0 hy0
   have hGU :
       covariantJetNormSq (I := I) (M := M) g 2 GU ≤ z ^ 2 := by
     calc
       covariantJetNormSq (I := I) (M := M) g 2 GU ≤
           Cg * covariantJetNormSq (I := I) (M := M) g 2
-              (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) *
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) *
             covariantJetNormSq (I := I) (M := M) g 2
-              (covGrad (I := I) (M := M) g 0 2 U) := by
+              (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U) := by
         simpa only [GU] using happG
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-          (covGrad (I := I) (M := M) g 0 2 U)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U)
       _ ≤ Cg * (Sd * (1 + Ap)) ^ 2 * Ap ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hdagU hCg) hgradU
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-            (covGrad (I := I) (M := M) g 0 2 U))
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+            (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U))
           (mul_nonneg hCg (sq_nonneg _))
       _ = z ^ 2 := by
         simp only [z, mul_pow, hSdSq, hSuSq]
-        ring
+        ac_rfl
   let ET : SmoothCcTensor g 2 2 :=
-    slotInsertEndoCc (I := I) (M := M) g 1
+    Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gT)
   let EU : SmoothCcTensor g 2 2 :=
-    slotInsertEndoCc (I := I) (M := M) g 1
+    Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gU)
   have hET :
       covariantJetNormSq (I := I) (M := M) g 2 ET ≤ (Be R) ^ 2 := by
@@ -2293,44 +1922,44 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
       (mul_nonneg (mul_nonneg hSm hz0) (hBed R hR)) hD3
   have hmono : ∀ σ : Equiv.Perm (Fin 4),
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ -
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ) ≤
         (u + v) ^ 2 := by
     intro σ
     have hfT :
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ =
           ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-            (decompositionKernelContractionMonomialField
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
               (I := I) (M := M) g g GT σ) ET := by
       rfl
     have hfU :
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ =
           ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-            (decompositionKernelContractionMonomialField
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
               (I := I) (M := M) g g GU σ) EU := by
       rfl
     have hsplit :
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ -
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ =
           ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-              (decompositionKernelContractionMonomialField
+              (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g (GT - GU) σ) ET +
             ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-              (decompositionKernelContractionMonomialField
+              (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g GU σ) (ET - EU) := by
-      rw [hfT, hfU, kernelContractionMonomialField_sub]
-      rw [operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
-      module
+      rw [hfT, hfU, DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField_sub]
+      rw [operatorFieldComposition_sub_left, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
+      exact (sub_add_sub_cancel _ _ _).symm
     have hrDiff :
         covariantJetNormSq (I := I) (M := M) g 2
-            (decompositionKernelContractionMonomialField
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
               (I := I) (M := M) g g (GT - GU) σ) ≤
           Kr * (x + y) ^ 2 :=
       (hdecomposition (GT - GU) σ).trans
         (mul_le_mul_of_nonneg_left hGdiff hKr)
     have hrU :
         covariantJetNormSq (I := I) (M := M) g 2
-            (decompositionKernelContractionMonomialField
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
               (I := I) (M := M) g g GU σ) ≤
           Kr * z ^ 2 :=
       (hdecomposition GU σ).trans
@@ -2338,238 +1967,112 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
     have hterm1 :
         covariantJetNormSq (I := I) (M := M) g 2
             (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-              (decompositionKernelContractionMonomialField
+              (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g (GT - GU) σ) ET) ≤
           Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2 := by
       refine (happA _ _).trans ?_
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left hrDiff hCa) hET
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ET)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ET)
         (mul_nonneg hCa (mul_nonneg hKr (sq_nonneg _)))
     have hterm2 :
         covariantJetNormSq (I := I) (M := M) g 2
             (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-              (decompositionKernelContractionMonomialField
+              (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g GU σ) (ET - EU)) ≤
           Ca * (Kr * z ^ 2) * (Bed R * D3) ^ 2 := by
       refine (happA _ _).trans ?_
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left hrU hCa) hEdiff
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ET - EU))
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ET - EU))
         (mul_nonneg hCa (mul_nonneg hKr (sq_nonneg z)))
     have huSq :
         2 * (Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2) = u ^ 2 := by
       simp only [u, mul_pow, hSmSq]
-      ring
+      ac_rfl
     have hvSq :
         2 * (Ca * (Kr * z ^ 2) * (Bed R * D3) ^ 2) = v ^ 2 := by
       simp only [v, mul_pow, hSmSq]
       ring
     rw [hsplit]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-                (decompositionKernelContractionMonomialField
+                (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                   (I := I) (M := M) g g (GT - GU) σ) ET) +
             covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-                (decompositionKernelContractionMonomialField
+                (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                   (I := I) (M := M) g g GU σ) (ET - EU))) ≤
           2 * (Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2 +
             Ca * (Kr * z ^ 2) * (Bed R * D3) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hterm1 hterm2) (by norm_num)
-      _ = u ^ 2 + v ^ 2 := by rw [← huSq, ← hvSq]; ring
+      _ = u ^ 2 + v ^ 2 := by rw [mul_add, huSq, hvSq]
       _ ≤ (u + v) ^ 2 := sq_add_sq_le_sq_add_of_nonneg hu0 hv0
   have hDAT :
-      RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T =
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
-          RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+            Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
     rfl
   have hDAU :
-      RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
-          RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+            Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by
     rfl
   have hsplit :
-      RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
-          RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
-        (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) -
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap) := by
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+              Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+              Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation) -
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap) := by
     rw [hDAT, hDAU]
-    abel
+    exact sub_sub_sub_comm _ _ _ _
   have hDAraw :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
         (2 * (u + v)) ^ 2 := by
     rw [hsplit]
-    refine (covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
-    have hpa := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
-    have hpb := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
+    refine (Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
+    have hpa := hmono Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation
+    have hpb := hmono DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
-              (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
-                RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) +
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+                  Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation -
+                DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+                  Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation) +
             covariantJetNormSq (I := I) (M := M) g 2
-              (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
-                RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)) ≤
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+                  DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
+                DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+                  DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)) ≤
           2 * ((u + v) ^ 2 + (u + v) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hpa hpb) (by norm_num)
       _ = (2 * (u + v)) ^ 2 := by ring
-  have hApLe : Ap ≤ (1 + X) / 2 := by
-    rw [← hApSq]
-    nlinarith only [sq_nonneg (Ap - 1)]
-  have hfac1 : Ap * (2 + Ap) ≤ 2 * (1 + X) := by
-    rw [show Ap * (2 + Ap) = 2 * Ap + X by rw [← hApSq]; ring]
-    linarith only [hApLe]
-  have hfac2 : 1 + Ap ≤ 2 * (1 + X) := by
-    linarith only [hApLe, hX]
-  have hfac3 : (1 + Ap) * Ap ≤ 2 * (1 + X) := by
-    rw [show (1 + Ap) * Ap = Ap + X by rw [← hApSq]; ring]
-    linarith only [hApLe, hX]
-  have hxlin :
-      x ≤ 2 * Sg * Bd R * (1 + X) * D3 := by
-    calc
-      x = Sg * Bd R * (Ap * (2 + Ap)) * D3 := by
-        simp only [x]
-        ring
-      _ ≤ Sg * Bd R * (2 * (1 + X)) * D3 := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hfac1
-            (mul_nonneg hSg (hBd R hR))) hD3
-      _ = 2 * Sg * Bd R * (1 + X) * D3 := by ring
-  have hylin :
-      y ≤ 2 * Sg * Sd * (1 + X) * D3 := by
-    calc
-      y ≤ Sg * Sd * (2 * (1 + X)) * D3 := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hfac2
-            (mul_nonneg hSg hSd)) hD3
-      _ = 2 * Sg * Sd * (1 + X) * D3 := by ring
-  have hzlin :
-      z ≤ 2 * Su * (1 + X) := by
-    calc
-      z = Su * ((1 + Ap) * Ap) := by
-        simp only [z]
-        ring
-      _ ≤ Su * (2 * (1 + X)) :=
-        mul_le_mul_of_nonneg_left hfac3 hSu
-      _ = 2 * Su * (1 + X) := by ring
-  have hxy :
-      x + y ≤
-        2 * Sg * (Bd R + Sd) * (1 + X) * D3 := by
-    calc
-      x + y ≤
-          2 * Sg * Bd R * (1 + X) * D3 +
-            2 * Sg * Sd * (1 + X) * D3 :=
-        add_le_add hxlin hylin
-      _ = 2 * Sg * (Bd R + Sd) * (1 + X) * D3 := by ring
-  have huLin :
-      u ≤
-        2 * Sm * (Sg * (Bd R + Sd) * Be R) *
-          (1 + X) * D3 := by
-    calc
-      u ≤ Sm *
-          (2 * Sg * (Bd R + Sd) * (1 + X) * D3) * Be R := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hxy hSm) (hBe R hR)
-      _ =
-          2 * Sm * (Sg * (Bd R + Sd) * Be R) *
-            (1 + X) * D3 := by ring
-  have hvLin :
-      v ≤
-        2 * Sm * (Su * Bed R) * (1 + X) * D3 := by
-    calc
-      v ≤ Sm * (2 * Su * (1 + X)) * Bed R * D3 := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left hzlin hSm)
-            (hBed R hR)) hD3
-      _ = 2 * Sm * (Su * Bed R) * (1 + X) * D3 := by ring
-  have huv :
-      u + v ≤
-        2 * Sm *
-          (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-          (1 + X) * D3 := by
-    calc
-      u + v ≤
-          2 * Sm * (Sg * (Bd R + Sd) * Be R) *
-              (1 + X) * D3 +
-            2 * Sm * (Su * Bed R) * (1 + X) * D3 :=
-        add_le_add huLin hvLin
-      _ =
-          2 * Sm *
-            (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-            (1 + X) * D3 := by ring
   let Z : ℝ :=
     B0 R * (1 + A) * (D3 + D2) + B1 R * A4 * D3
-  have hZ : 0 ≤ Z := by
-    exact add_nonneg
-      (mul_nonneg
-        (mul_nonneg (hK R hR) (add_nonneg zero_le_one hA))
-        (add_nonneg hD3 hD2))
-      (mul_nonneg
-        (mul_nonneg
-          (mul_nonneg (mul_nonneg (hK R hR) hCj) hR) hA4)
-        hD3)
-  have hlo :
-      K R * D3 ≤ K R * (1 + A) * (D3 + D2) := by
-    have hs : D3 ≤ (1 + A) * (D3 + D2) := by
-      calc
-        D3 ≤ D3 + D2 := le_add_of_nonneg_right hD2
-        _ ≤ (1 + A) * (D3 + D2) := by
-          calc
-            D3 + D2 = 1 * (D3 + D2) := (one_mul _).symm
-            _ ≤ (1 + A) * (D3 + D2) :=
-              mul_le_mul_of_nonneg_right
-                (le_add_of_nonneg_right hA) (add_nonneg hD3 hD2)
-    simpa only [mul_assoc] using
-      mul_le_mul_of_nonneg_left hs (hK R hR)
-  have hscale : 2 * (u + v) ≤ Z := by
-    calc
-      2 * (u + v) ≤
-          4 * Sm *
-            (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-            (1 + X) * D3 :=
-        calc
-          2 * (u + v) ≤
-              2 * (2 * Sm *
-                (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-                (1 + X) * D3) :=
-            mul_le_mul_of_nonneg_left huv (by norm_num : (0 : ℝ) ≤ 2)
-          _ =
-              4 * Sm *
-                (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-                (1 + X) * D3 := by ring
-      _ = K R * D3 + (K R * Cj * R) * A4 * D3 := by
-        simp only [K, X]
-        ring
-      _ ≤ K R * (1 + A) * (D3 + D2) +
-            (K R * Cj * R) * A4 * D3 :=
-        add_le_add hlo
-          (le_refl ((K R * Cj * R) * A4 * D3))
-      _ = Z := by rfl
+  have hscale : 2 * (u + v) ≤ Z :=
+    ricciConnectionDerivativeTerm_fourthOrder_scalar_bound
+      Sm Sg Sd Su (Bd R) (Be R) (Bed R) Cj R A A4 D2 D3 Ap
+      hSm hSg hSd hSu (hBd R hR) (hBe R hR) (hBed R hR)
+      hCj hR hA hA4 hD2 hD3 hApSq
   exact hDAraw.trans
     (pow_le_pow_left₀
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (add_nonneg hu0 hv0))
       hscale 2)
 
-theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_tame_difference_bound
+theorem exists_symmetricRicciTerm_covariantJetNormSq_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ : ℝ, ∃ B0 B1 : ℝ → ℝ,
@@ -2583,11 +2086,11 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_tame_d
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A A4 D2 D3 D4 N : ℝ),
@@ -2606,15 +2109,15 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_tame_d
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδT hδZ s) (s • T) -
-            RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) (s • U)) ≤
         (B0 R * (1 + A) * (D4 + D3 + D2 + N) +
           B1 R * A4 * (D3 + N)) ^ 2 :=
 by
   obtain ⟨Ks, hKs, hsymm⟩ :=
-    exists_ccInputSlotSymm_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
   obtain ⟨ρA, BA0, BA1, hρA, hBA0, hBA1, haa⟩ :=
     exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨BD0, BD1, hBD0, hBD1, hda⟩ :=
@@ -2656,18 +2159,18 @@ by
       ccTensorBilin (I := I) g P x u v =
         ccTensorBilin (I := I) g P x v u := by
     intro x u v
-    simp only [hcP, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [hcP, Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hT x u v
+    simpa only [Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hT x u v
   have hQsymm : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g Q x u v =
         ccTensorBilin (I := I) g Q x v u := by
     intro x u v
-    simp only [hcQ, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [hcQ, Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hU x u v
+    simpa only [Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hU x u v
   have hPtie : ∀ (x : M) (u v : TangentSpace I x),
       gmT.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
@@ -2682,7 +2185,7 @@ by
     simpa only [hgmU, hcQ, convexPerturbation, smul_zero, zero_add] using
       metricPerturbationPath_inner_of_mem
         (I := I) g U 0 hδU hδZ hs_mem x u v
-  have hδP : gFibreOpBound (I := I) (M := M) g
+  have hδP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ := by
     intro x u v
     have hraw :=
@@ -2693,7 +2196,7 @@ by
         abs_of_nonneg hs.1]
       ring
     simpa only [hcP, convexPerturbation, smul_zero, zero_add, heq] using hraw
-  have hδQ : gFibreOpBound (I := I) (M := M) g
+  have hδQ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g Q) δ := by
     intro x u v
     have hraw :=
@@ -2705,27 +2208,27 @@ by
       ring
     simpa only [hcQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
   have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ R ^ 2 := by
-    rw [hcQ, covariantJetNormSq_smul]
+    rw [hcQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
   have hP4 : covariantJetNormSq (I := I) (M := M) g 4 P ≤ A4 ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g T) hs2).trans hT4
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g T) hs2).trans hT4
   have hQ4 : covariantJetNormSq (I := I) (M := M) g 4 Q ≤ A4 ^ 2 := by
-    rw [hcQ, covariantJetNormSq_smul]
+    rw [hcQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g U) hs2).trans hU4
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g U) hs2).trans hU4
   have hPQ3 : covariantJetNormSq (I := I) (M := M) g 3 (P - Q) ≤ D3 ^ 2 := by
     have hPQ : P - Q = s • (T - U) := by
       rw [hcP, hcQ, smul_sub]
-    rw [hPQ, covariantJetNormSq_smul]
+    rw [hPQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
   have hPn :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρA := by
     rw [hcP, ccTensorToHs_smul, norm_smul]
@@ -2775,8 +2278,8 @@ by
         hP2 hQ2 hP4 hQ4 hPQ3 hPn hQn hPQn
   have hDA :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q) ≤
         SD ^ 2 := by
     simpa only [SD] using
       hda gmT gmU P Q hPsymm hQsymm hPtie hQtie
@@ -2784,35 +2287,35 @@ by
         R A A4 D2 D3 hR hA hA4 hD2 hD3
         hP2 hQ2 hP4 hQ4 hPQ3
   have hlowT :
-      RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P =
         ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT +
-          RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P := rfl
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P := rfl
   have hlowU :
-      RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
         ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU +
-          RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q := rfl
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q := rfl
   have hlow :
-      RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
-          RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
         (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT -
             ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU) +
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q) := by
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q) := by
     rw [hlowT, hlowU]
     abel
   have hgood :
-      RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
-          RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
         ccInputSlotSymm (I := I) (M := M) g
           ((ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT -
               ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU) +
-            (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-              RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) := by
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) := by
     change
       ccInputSlotSymm (I := I) (M := M) g
-            (RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P) -
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P) -
           ccInputSlotSymm (I := I) (M := M) g
-            (RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q) =
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q) =
         _
     rw [ccInputSlotSymm_sub, hlow]
   let W : ℝ :=
@@ -2876,12 +2379,12 @@ by
           (add_nonneg (hBA1 R hR) (hBD1 R hR)) hA4)
         (add_nonneg hD3 hN))
   rw [show
-      RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
             (metricPerturbationPath (I := I) g T 0 hδT hδZ s) (s • T) -
-          RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
             (metricPerturbationPath (I := I) g U 0 hδU hδZ s) (s • U) =
-        RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
-          RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q by
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q by
       rw [hgmT, hgmU, hcP, hcQ],
     hgood]
   calc
@@ -2889,17 +2392,17 @@ by
         (ccInputSlotSymm (I := I) (M := M) g
           ((ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT -
               ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU) +
-            (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-              RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q))) ≤
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q))) ≤
       Ks * covariantJetNormSq (I := I) (M := M) g 2
         ((ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT -
             ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU) +
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) :=
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) :=
       hsymm _
     _ ≤ Ks * (2 * (SA ^ 2 + SD ^ 2)) := by
       apply mul_le_mul_of_nonneg_left _ hKs
-      refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+      refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
       exact mul_le_mul_of_nonneg_left (add_le_add hAA hDA) (by norm_num)
     _ ≤ Ks * (2 * (SA + SD) ^ 2) := by
       exact mul_le_mul_of_nonneg_left
@@ -2938,11 +2441,11 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
+        (_hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D2 D3 N : ℝ),
@@ -2961,9 +2464,9 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
             ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gU) ≤
         (B R * (1 + A) ^ 2 * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨ρb, Fb, hρb, hFb, htraceB⟩ :=
-    exists_ricciCometricFourTraceCastG0_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρd, Fd, hρd, hFd, htraceD⟩ :=
-    exists_ricciCometricFourTraceCastG0_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨Bk, hBk, hkerB⟩ :=
     exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Bd, hBd, hkerD⟩ :=
@@ -2989,8 +2492,8 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
   have hUb := hUn.trans (min_le_left ρb ρd)
   have hTd := hTn.trans (min_le_right ρb ρd)
   have hUd := hUn.trans (min_le_right ρb ρd)
-  let FT := ricciCometricFourTraceCastG0 (I := I) g gT
-  let FU := ricciCometricFourTraceCastG0 (I := I) g gU
+  let FT := TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gT
+  let FU := TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.ricciCometricFourTraceCoefficient (I := I) g gU
   let KT := ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gT
   let KU := ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gU
   have hFU : covariantJetNormSq (I := I) (M := M) g 2 FU ≤ Fb ^ 2 :=
@@ -3015,7 +2518,7 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
         ccOperatorFieldComp (I := I) (M := M) g 2 4 2 (FT - FU) KT +
           ccOperatorFieldComp (I := I) (M := M) g 2 4 2 FU (KT - KU) := by
     simp only [ricciConnectionDifferenceQuadraticTerm, FT, FU, KT, KU, operatorFieldComposition_sub_left,
-      operatorFieldComposition_sub_right]
+      DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
     module
   let Q : ℝ := 1 + A
   let S : ℝ := D3 + D2 + N
@@ -3040,7 +2543,7 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
     refine (happ (FT - FU) KT).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hFTU hCa) (by simpa only [Q] using hKT)
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
       (mul_nonneg hCa (sq_nonneg _))
   have hterm2 :
       covariantJetNormSq (I := I) (M := M) g 2
@@ -3050,7 +2553,7 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
     refine (happ FU (KT - KU)).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hFU hCa) (by simpa only [Q] using hKTU)
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
       (mul_nonneg hCa (sq_nonneg Fb))
   rw [heq]
   have hsum :
@@ -3058,7 +2561,7 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
           (ccOperatorFieldComp (I := I) (M := M) g 2 4 2 (FT - FU) KT +
             ccOperatorFieldComp (I := I) (M := M) g 2 4 2 FU (KT - KU)) ≤
         x ^ 2 + y ^ 2 := by
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have hx : 2 * (Ca * (Fd * N) ^ 2 * (Bk R * Q ^ 2) ^ 2) =
         x ^ 2 := by
       simp only [x, mul_pow, hCsSq]
@@ -3133,9 +2636,9 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
           gU.inner x u v =
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
+        (_hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
+        (_hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
         (R A D3 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D3 →
         covariantJetNormSq (I := I) (M := M) g 2 T ≤ R ^ 2 →
@@ -3144,25 +2647,25 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
         covariantJetNormSq (I := I) (M := M) g 3 U ≤ A ^ 2 →
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
         (B R * (1 + A ^ 2) * D3) ^ 2 := by
   obtain ⟨Kd, hKd, hdagB⟩ :=
-    exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_two_radiusFree_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.IntrinsicSpectral.exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_two_radiusFree_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Bd, hBd, hdagD⟩ :=
     exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Be, hBe, hslotB⟩ :=
-    RicciDeTurckLowOrder.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound (I := I) (M := M) g
+    DifferentialGeometry.Analysis.Sobolev.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound (I := I) (M := M) g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Bed, hBed, hslotD⟩ :=
-    exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.TensorHilbert.exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Cg, hCg, happG⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨Kr, hKr, hdecomposition⟩ :=
-    exists_kernelContractionMonomialField_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    Analysis.Parabolic.RicciLinearization.ResidualCoefficient.exists_decompositionKernelContractionMonomialField_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happA⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
   let Sd : ℝ := Real.sqrt Kd
@@ -3207,17 +2710,17 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
   have hU3i : covariantJetNormSq (I := I) (M := M) g 3 U ≤ Ap ^ 2 := by
     simpa only [Ap] using hU3
   have hTU2 : covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
   have hdagU0 :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
         Kd * (1 + Ap ^ 2) :=
     hdagB gU U hU hUtie hδ_le hδ0 hδU
       |>.trans (mul_le_mul_of_nonneg_left
         (add_le_add le_rfl hU3i) hKd)
   have hdagU :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
         (Sd * (1 + Ap)) ^ 2 := by
     refine hdagU0.trans ?_
     rw [mul_pow, hSdSq]
@@ -3233,32 +2736,32 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
       hT2 hU2 hT3i hU3i hTU2 hTU3
   have hdagDiff :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
-            RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
         (Bd R * (2 + Ap) * D3) ^ 2 := by
     simpa only [
       show D3 + D3 + Ap * D3 = (2 + Ap) * D3 by ring,
       mul_assoc] using hdagD0
   have hgradT :
       covariantJetNormSq (I := I) (M := M) g 2
-          (covGrad (I := I) (M := M) g 0 2 T) ≤ Ap ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g T).trans hT3i
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) ≤ Ap ^ 2 :=
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g T).trans hT3i
   have hgradU :
       covariantJetNormSq (I := I) (M := M) g 2
-          (covGrad (I := I) (M := M) g 0 2 U) ≤ Ap ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g U).trans hU3i
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U) ≤ Ap ^ 2 :=
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g U).trans hU3i
   have hgradDiff :
       covariantJetNormSq (I := I) (M := M) g 2
-          (covGrad (I := I) (M := M) g 0 2 (T - U)) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)).trans hTU3
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)) ≤ D3 ^ 2 :=
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)).trans hTU3
   let GT : SmoothCcTensor g 0 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-      (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT)
-      (covGrad (I := I) (M := M) g 0 2 T)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT)
+      (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T)
   let GU : SmoothCcTensor g 0 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-      (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-      (covGrad (I := I) (M := M) g 0 2 U)
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+      (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U)
   let x : ℝ := Sg * Bd R * Ap * (2 + Ap) * D3
   let y : ℝ := Sg * Sd * (1 + Ap) * D3
   let z : ℝ := Su * (1 + Ap) * Ap
@@ -3274,40 +2777,40 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
     mul_nonneg (mul_nonneg hSu (add_nonneg zero_le_one hAp)) hAp
   have hGcomb :
       ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
-            RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-          (covGrad (I := I) (M := M) g 0 2 T) +
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T) +
         ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-          (covGrad (I := I) (M := M) g 0 2 (T - U)) =
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)) =
         GT - GU := by
     simp only [GT, GU]
-    rw [operatorFieldComposition_sub_left, covGrad_sub, operatorFieldComposition_sub_right]
+    rw [operatorFieldComposition_sub_left, covGrad_sub, DifferentialGeometry.Geometry.Connection.OperatorField.ccOperatorFieldComp_sub_right]
     module
   have hGterm1 :
       covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-            (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
-              RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-            (covGrad (I := I) (M := M) g 0 2 T)) ≤
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+            (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T)) ≤
         Cg * (Bd R * (2 + Ap) * D3) ^ 2 * Ap ^ 2 := by
     refine (happG _ _).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hdagDiff hCg) hgradT
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-        (covGrad (I := I) (M := M) g 0 2 T))
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T))
       (mul_nonneg hCg (sq_nonneg _))
   have hGterm2 :
       covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-            (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-            (covGrad (I := I) (M := M) g 0 2 (T - U))) ≤
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+            (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U))) ≤
         Cg * (Sd * (1 + Ap)) ^ 2 * D3 ^ 2 := by
     refine (happG _ _).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hdagU hCg) hgradDiff
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-        (covGrad (I := I) (M := M) g 0 2 (T - U)))
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+        (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)))
       (mul_nonneg hCg (sq_nonneg _))
   have hxSq :
       2 * (Cg * (Bd R * (2 + Ap) * D3) ^ 2 * Ap ^ 2) = x ^ 2 := by
@@ -3320,17 +2823,17 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
   have hGdiff : covariantJetNormSq (I := I) (M := M) g 2 (GT - GU) ≤
       (x + y) ^ 2 := by
     rw [← hGcomb]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-                (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
-                  RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-                (covGrad (I := I) (M := M) g 0 2 T)) +
+                (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
+                  DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+                (CovariantGradient.covGrad (I := I) (M := M) g 0 2 T)) +
             covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
-                (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-                (covGrad (I := I) (M := M) g 0 2 (T - U)))) ≤
+                (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+                (CovariantGradient.covGrad (I := I) (M := M) g 0 2 (T - U)))) ≤
           2 * (Cg * (Bd R * (2 + Ap) * D3) ^ 2 * Ap ^ 2 +
             Cg * (Sd * (1 + Ap)) ^ 2 * D3 ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hGterm1 hGterm2) (by norm_num)
@@ -3340,26 +2843,26 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
     calc
       covariantJetNormSq (I := I) (M := M) g 2 GU ≤
           Cg * covariantJetNormSq (I := I) (M := M) g 2
-              (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) *
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) *
             covariantJetNormSq (I := I) (M := M) g 2
-              (covGrad (I := I) (M := M) g 0 2 U) := by
+              (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U) := by
         simpa only [GU] using happG
-          (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
-          (covGrad (I := I) (M := M) g 0 2 U)
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU)
+          (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U)
       _ ≤ Cg * (Sd * (1 + Ap)) ^ 2 * Ap ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hdagU hCg) hgradU
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-            (covGrad (I := I) (M := M) g 0 2 U))
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+            (CovariantGradient.covGrad (I := I) (M := M) g 0 2 U))
           (mul_nonneg hCg (sq_nonneg _))
       _ = z ^ 2 := by
         simp only [z, mul_pow, hSdSq, hSuSq]
         ring
   let ET : SmoothCcTensor g 2 2 :=
-    slotInsertEndoCc (I := I) (M := M) g 1
+    Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gT)
   let EU : SmoothCcTensor g 2 2 :=
-    slotInsertEndoCc (I := I) (M := M) g 1
+    Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.slotInsertEndoCc (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gU)
   have hET : covariantJetNormSq (I := I) (M := M) g 2 ET ≤ (Be R) ^ 2 := by
     simpa only [ET] using
@@ -3378,64 +2881,64 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
     mul_nonneg (mul_nonneg (mul_nonneg hSm hz0) (hBed R hR)) hD3
   have hmono : ∀ σ : Equiv.Perm (Fin 4),
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ -
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ) ≤
         (u + v) ^ 2 := by
     intro σ
     have hfT :
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ =
           ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-            (decompositionKernelContractionMonomialField
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
               (I := I) (M := M) g g GT σ) ET := by rfl
     have hfU :
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ =
           ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-            (decompositionKernelContractionMonomialField
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
               (I := I) (M := M) g g GU σ) EU := by rfl
     have hsplit :
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ -
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT σ -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU σ =
           ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-              (decompositionKernelContractionMonomialField
+              (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g (GT - GU) σ) ET +
             ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-              (decompositionKernelContractionMonomialField
+              (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g GU σ) (ET - EU) := by
-      rw [hfT, hfU, kernelContractionMonomialField_sub]
+      rw [hfT, hfU, DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField_sub]
       exact operatorFieldComposition_sub (I := I) (M := M) g 2 2 2 _ _ _ _
     have hrDiff :
         covariantJetNormSq (I := I) (M := M) g 2
-            (decompositionKernelContractionMonomialField
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
               (I := I) (M := M) g g (GT - GU) σ) ≤
           Kr * (x + y) ^ 2 :=
       (hdecomposition (GT - GU) σ).trans
         (mul_le_mul_of_nonneg_left hGdiff hKr)
     have hrU :
         covariantJetNormSq (I := I) (M := M) g 2
-            (decompositionKernelContractionMonomialField
+            (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
               (I := I) (M := M) g g GU σ) ≤ Kr * z ^ 2 :=
       (hdecomposition GU σ).trans (mul_le_mul_of_nonneg_left hGU hKr)
     have hterm1 :
         covariantJetNormSq (I := I) (M := M) g 2
             (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-              (decompositionKernelContractionMonomialField
+              (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g (GT - GU) σ) ET) ≤
           Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2 := by
       refine (happA _ _).trans ?_
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left hrDiff hCa) hET
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ET)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ET)
         (mul_nonneg hCa (mul_nonneg hKr (sq_nonneg _)))
     have hterm2 :
         covariantJetNormSq (I := I) (M := M) g 2
             (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-              (decompositionKernelContractionMonomialField
+              (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g GU σ) (ET - EU)) ≤
           Ca * (Kr * z ^ 2) * (Bed R * D3) ^ 2 := by
       refine (happA _ _).trans ?_
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left hrU hCa) hEdiff
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ET - EU))
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ET - EU))
         (mul_nonneg hCa (mul_nonneg hKr (sq_nonneg z)))
     have huSq :
         2 * (Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2) = u ^ 2 := by
@@ -3446,15 +2949,15 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
       simp only [v, mul_pow, hSmSq]
       ring
     rw [hsplit]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-                (decompositionKernelContractionMonomialField
+                (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                   (I := I) (M := M) g g (GT - GU) σ) ET) +
             covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
-                (decompositionKernelContractionMonomialField
+                (Analysis.Parabolic.RicciLinearization.ResidualCoefficient.decompositionKernelContractionMonomialField
                   (I := I) (M := M) g g GU σ) (ET - EU))) ≤
           2 * (Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2 +
             Ca * (Kr * z ^ 2) * (Bed R * D3) ^ 2) :=
@@ -3462,50 +2965,50 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
       _ = u ^ 2 + v ^ 2 := by rw [← huSq, ← hvSq]; ring
       _ ≤ (u + v) ^ 2 := sq_add_sq_le_sq_add_of_nonneg hu0 hv0
   have hDAT :
-      RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T =
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
-          RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by rfl
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+            Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by rfl
   have hDAU :
-      RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
-        RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
-          RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by rfl
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+            Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap := by rfl
   have hsplit :
-      RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
-          RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
-        (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) -
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
-            RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-              RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap) := by
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U =
+        (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+              Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+              Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation) -
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap) := by
     rw [hDAT, hDAU]
     abel
   have hDAraw :
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
         (2 * (u + v)) ^ 2 := by
     rw [hsplit]
-    refine (covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
-    have hpa := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
-    have hpb := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
+    refine (Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
+    have hpa := hmono Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation
+    have hpb := hmono DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
-              (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation -
-                RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation) +
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+                  Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation -
+                DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+                  Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.ricciConnectionDifferenceDerivativeCyclicPermutation) +
             covariantJetNormSq (I := I) (M := M) g 2
-              (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
-                RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
-                  RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)) ≤
+              (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gT GT
+                  DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap -
+                DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
+                  DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap)) ≤
           2 * ((u + v) ^ 2 + (u + v) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hpa hpb) (by norm_num)
       _ = (2 * (u + v)) ^ 2 := by ring
@@ -3585,7 +3088,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (add_nonneg hu0 hv0))
       hscale 2)
 
-theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_difference_bound
+theorem exists_symmetricRicciTerm_covariantJetNormSq_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ : ℝ, ∃ B : ℝ → ℝ,
@@ -3598,11 +3101,11 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
           ccTensorBilin (I := I) g U x u v =
             ccTensorBilin (I := I) g U x v u)
         {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (hδT : gFibreOpBound (I := I) (M := M) g
+        (hδT : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
-        (hδU : gFibreOpBound (I := I) (M := M) g
+        (hδU : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g U) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
+        (hδZ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ)
         (R A D2 D3 N : ℝ),
@@ -3618,13 +3121,13 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ ≤ N →
         ∀ {s : ℝ}, s ∈ Set.Icc (0 : ℝ) 1 →
       covariantJetNormSq (I := I) (M := M) g 2
-          (RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hδT hδZ s) (s • T) -
-            RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) (s • U)) ≤
         (B R * (1 + A ^ 2) * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨Ks, hKs, hsymm⟩ :=
-    exists_ccInputSlotSymm_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
   obtain ⟨ρA, BA, hρA, hBA, haa⟩ :=
     exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨BD, hBD, hda⟩ :=
@@ -3660,18 +3163,18 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
       ccTensorBilin (I := I) g P x u v =
         ccTensorBilin (I := I) g P x v u := by
     intro x u v
-    simp only [P, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [P, Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hT x u v
+    simpa only [Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hT x u v
   have hQsymm : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g Q x u v =
         ccTensorBilin (I := I) g Q x v u := by
     intro x u v
-    simp only [Q, ccTensorBilin_apply, ccTensorModel_smul,
+    simp only [Q, Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply, Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorModel_smul,
       smul_apply, smul_eq_mul]
     apply congrArg (fun z : ℝ => s * z)
-    simpa only [ccTensorBilin_apply] using hU x u v
+    simpa only [Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ccTensorBilin_apply] using hU x u v
   have hPtie : ∀ (x : M) (u v : TangentSpace I x),
       gmT.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
@@ -3686,7 +3189,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
     simpa only [gmU, Q, convexPerturbation, smul_zero, zero_add] using
       metricPerturbationPath_inner_of_mem
         (I := I) g U 0 hδU hδZ hs_mem x u v
-  have hδP : gFibreOpBound (I := I) (M := M) g
+  have hδP : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ := by
     intro x u v
     have hraw := convexPerturbation_gFibreOpBound_abs
@@ -3696,7 +3199,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
         abs_of_nonneg hs.1]
       ring
     simpa only [P, convexPerturbation, smul_zero, zero_add, heq] using hraw
-  have hδQ : gFibreOpBound (I := I) (M := M) g
+  have hδQ : DifferentialGeometry.Geometry.Metric.Perturbation.gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g Q) δ := by
     intro x u v
     have hraw := convexPerturbation_gFibreOpBound_abs
@@ -3707,33 +3210,33 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
       ring
     simpa only [Q, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
-    rw [show P = s • T by rfl, covariantJetNormSq_smul]
+    rw [show P = s • T by rfl, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
   have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ R ^ 2 := by
-    rw [show Q = s • U by rfl, covariantJetNormSq_smul]
+    rw [show Q = s • U by rfl, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
   have hP3 : covariantJetNormSq (I := I) (M := M) g 3 P ≤ A ^ 2 := by
-    rw [show P = s • T by rfl, covariantJetNormSq_smul]
+    rw [show P = s • T by rfl, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
   have hQ3 : covariantJetNormSq (I := I) (M := M) g 3 Q ≤ A ^ 2 := by
-    rw [show Q = s • U by rfl, covariantJetNormSq_smul]
+    rw [show Q = s • U by rfl, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g U) hs2).trans hU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g U) hs2).trans hU3
   have hPQ2 : covariantJetNormSq (I := I) (M := M) g 2 (P - Q) ≤ D2 ^ 2 := by
     have hPQ : P - Q = s • (T - U) := by
       simp only [P, Q, smul_sub]
-    rw [hPQ, covariantJetNormSq_smul]
+    rw [hPQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (T - U)) hs2).trans hTU2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (T - U)) hs2).trans hTU2
   have hPQ3 : covariantJetNormSq (I := I) (M := M) g 3 (P - Q) ≤ D3 ^ 2 := by
     have hPQ : P - Q = s • (T - U) := by
       simp only [P, Q, smul_sub]
-    rw [hPQ, covariantJetNormSq_smul]
+    rw [hPQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
   have hPn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρA := by
     rw [show P = s • T by rfl, ccTensorToHs_smul, norm_smul]
     exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
@@ -3767,41 +3270,41 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
         hδ_le hδ0 hδP hδQ hδZ R A D2 D3 N
         hR hA hD2 hD3 hN hP2 hQ2 hP3 hQ3 hPQ2 hPQ3 hPn hQn hPQn
   have hDA : covariantJetNormSq (I := I) (M := M) g 2
-      (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-        RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q) ≤ SD ^ 2 := by
+      (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+        DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q) ≤ SD ^ 2 := by
     simpa only [SD] using
       hda gmT gmU P Q hPsymm hQsymm hPtie hQtie
         hδ_le hδ0 hδP hδQ R A D3 hR hA hD3
         hP2 hQ2 hP3 hQ3 hPQ3
   have hlowT :
-      RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P =
         ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT +
-          RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P := rfl
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P := rfl
   have hlowU :
-      RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
         ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU +
-          RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q := rfl
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q := rfl
   have hlow :
-      RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
-          RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
         (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT -
             ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU) +
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q) := by
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q) := by
     rw [hlowT, hlowU]
     abel
   have hgood :
-      RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
-          RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
+      DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P -
+          DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q =
         ccInputSlotSymm (I := I) (M := M) g
           ((ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT -
               ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU) +
-            (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-              RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) := by
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) := by
     change ccInputSlotSymm (I := I) (M := M) g
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P) -
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmT P) -
         ccInputSlotSymm (I := I) (M := M) g
-          (RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q) = _
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gmU Q) = _
     rw [ccInputSlotSymm_sub, hlow]
   have hfac : (1 + A) ^ 2 ≤ 2 * (1 + A ^ 2) := by
     nlinarith only [sq_nonneg (A - 1)]
@@ -3838,16 +3341,16 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
         (ccInputSlotSymm (I := I) (M := M) g
           ((ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT -
               ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU) +
-            (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-              RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q))) ≤
+            (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+              DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q))) ≤
       Ks * covariantJetNormSq (I := I) (M := M) g 2
         ((ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmT -
             ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gmU) +
-          (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
-            RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) := hsymm _
+          (DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmT P -
+            DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) := hsymm _
     _ ≤ Ks * (2 * (SA ^ 2 + SD ^ 2)) := by
       apply mul_le_mul_of_nonneg_left _ hKs
-      exact (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans
+      exact (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans
         (mul_le_mul_of_nonneg_left (add_le_add hAA hDA) (by norm_num))
     _ ≤ Ks * (2 * (SA + SD) ^ 2) := by
       exact mul_le_mul_of_nonneg_left
@@ -3864,6 +3367,6 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
       apply congrArg (fun x : ℝ => x ^ 2)
       ring
 
-end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing
 
 end

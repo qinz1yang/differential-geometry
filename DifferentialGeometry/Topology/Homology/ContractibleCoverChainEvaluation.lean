@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionIterationHomotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePair
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+public import DifferentialGeometry.Topology.Homology.Relative.Basic
+
+@[expose] public section
 
 noncomputable section
 

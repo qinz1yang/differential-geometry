@@ -1,20 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.LocalPullback
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowTimeJets
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Coordinates.Frame
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -23,19 +36,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
   [SigmaCompactSpace N]
 
-private local instance localTimeAmbientC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance localTimeTargetC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 private theorem local_time_tower_chart_contDiffOn_closed
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
-    {D : RealTimeInterval} (T : SolutionOn (I := I) (M := U) D) (hT : IsSolutionOn T)
+    {D : Analysis.TimeInterval.RealTimeInterval} (T : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := U)) (hT : IsSolutionOn T D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (hzero : ∀ t, ∀ x : U, ∀ v : Fin 2 → TangentSpace I x,
-      A 0 t (x : M) v = (T.base.metric t).inner x (v 0) (v 1))
+      A 0 t (x : M) v = (T.metric t).inner x (v 0) (v 1))
     (hA : ∀ q t, t ∈ Icc c b → ∀ x ∈ U,
       HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c b) t)
     (p : U) :
@@ -47,7 +55,7 @@ private theorem local_time_tower_chart_contDiffOn_closed
             ((extChartAt I (p : M)).symm z.2))) (Icc c b ×ˢ V) := by
   obtain ⟨V, hV, hpV, hVt, hjet⟩ :=
     solution_chartGram_timeJets_contDiffOn_closed T hT hac hcb hslab hreg p
-  refine ⟨V, hV, hpV, hVt.trans (extChartAt_opens_target_subset U p), ?_⟩
+  refine ⟨V, hV, hpV, hVt.trans (DifferentialGeometry.Geometry.Metric.Coordinates.extChartAt_opens_target_subset U p), ?_⟩
   intro q slots
   apply (hjet q (slots 0) (slots 1)).congr
   rintro ⟨t, z⟩ ⟨ht, hz⟩
@@ -58,22 +66,22 @@ private theorem local_time_tower_chart_contDiffOn_closed
       OpenPartialHomeomorph.subtypeRestr_source] at hxlocal
     exact hxlocal
   have hxcoe : (x : M) = (extChartAt I (p : M)).symm z :=
-    extChartAt_opens_symm_coe U p (hVt hz)
+    Geometry.Metric.extChartAt_subtype_symm_eq U p (hVt hz)
   let v : Fin 2 → TangentSpace I (x : M) :=
     fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)
   have hbase (s : ℝ) (_hs : s ∈ Icc c b) :
       iteratedDerivWithin 0
-        (fun r => chartGramOnE (I := I) (T.base.metric r) p (slots 0) (slots 1) z)
+        (fun r => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (T.metric r) p (slots 0) (slots 1) z)
         (Icc c b) s = A 0 s (x : M) v := by
     rw [iteratedDerivWithin_zero, hzero s x v]
-    change (T.base.metric s).inner x
+    change (T.metric s).inner x
       (chartBasisVecFiber (I := I) p (slots 0) x)
       (chartBasisVecFiber (I := I) p (slots 1) x) = _
-    rw [chartBasisVecFiber_restrictOpen U p x hxchart,
-      chartBasisVecFiber_restrictOpen U p x hxchart]
-  have heq := derivWithin_tower_eq_of_genuine (uniqueDiffOn_Icc hcb)
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartBasisVecFiber_open U p x hxchart,
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartBasisVecFiber_open U p x hxchart]
+  have heq := DifferentialGeometry.Analysis.derivWithin_tower_eq_of_hasDerivWithinAt (uniqueDiffOn_Icc hcb)
     (fun k s => iteratedDerivWithin k
-      (fun r => chartGramOnE (I := I) (T.base.metric r) p (slots 0) (slots 1) z) (Icc c b) s)
+      (fun r => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (T.metric r) p (slots 0) (slots 1) z) (Icc c b) s)
     (fun k s => A k s (x : M) v)
     (fun _ _ _ => by rw [iteratedDerivWithin_succ])
     (fun k s hs => (tensor0SEvalCLM (I := I) (M := M) (x := (x : M)) v).hasFDerivAt.comp_hasDerivWithinAt
@@ -82,9 +90,8 @@ private theorem local_time_tower_chart_contDiffOn_closed
   rw [hxcoe] at heq
   exact heq.symm
 
-
 theorem partial_pullback_time_tower_contDiffOn_closed
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := N) D) (hS : IsSolutionOn S)
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := N)) (hS : IsSolutionOn S D)
     {a c b : ℝ} (hac : a < c) (hcb : c < b)
     (hslab : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (Phi : PartialDiffeomorph I I M N ∞)
@@ -92,7 +99,7 @@ theorem partial_pullback_time_tower_contDiffOn_closed
     (hU : (U : Set M) ⊆ Phi.source)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (hzero : ∀ t, ∀ x ∈ U, ∀ v : Fin 2 → TangentSpace I x,
-      A 0 t x v = (S.base.metric t).inner (Phi x)
+      A 0 t x v = (S.metric t).inner (Phi x)
         (mfderiv I I Phi x (v 0)) (mfderiv I I Phi x (v 1)))
     (hA : ∀ q t, t ∈ Icc c b → ∀ x ∈ U,
       HasDerivWithinAt (fun s => A q s x) (A (q + 1) t x) (Icc c b) t)
@@ -105,19 +112,19 @@ theorem partial_pullback_time_tower_contDiffOn_closed
             ((extChartAt I (p : M)).symm z.2))) (Icc c b ×ˢ V) := by
   let W : TopologicalSpace.Opens N := ⟨Phi '' (U : Set M), image_opens_isOpen Phi hU⟩
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I W.isOpen)
-  let e : U ≃ₘ⟮I, I⟯ W := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Phi hU
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I W.isOpen)
+  let e : U ≃ₘ⟮I, I⟯ W := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Phi hU
   let T := solutionOnPullback (solutionOnRestrictOpen S W) e
-  have hT : IsSolutionOn T := isSolutionOn_pullback _ (isSolutionOn_restrictOpen S hS W) e
+  have hT : IsSolutionOn T _ := isSolutionOn_pullback _ (isSolutionOn_restrictOpen S hS W) e
   apply local_time_tower_chart_contDiffOn_closed U T hT hac hcb hslab hreg A ?_ hA p
   intro t x v
   rw [hzero t x x.property v]
-  change _ = (Diffeomorph.pullbackMetric ((S.base.metric t).restrictOpen W) e).inner x (v 0) (v 1)
-  rw [Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
-  exact (congrArg₂ (fun v' w' => (S.base.metric t).inner (Phi (x : M)) v' w')
-    (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (v 0))
-    (DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (v 1))).symm
+  change _ = (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric ((S.metric t).restrictOpen W) e).inner x (v 0) (v 1)
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner, SmoothRiemannianMetric.restrictOpen_inner]
+  exact (congrArg₂ (fun v' w' => (S.metric t).inner (Phi (x : M)) v' w')
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (v 0))
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo Phi hU x (v 1))).symm
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

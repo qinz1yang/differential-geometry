@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Analysis.Calculus.Compactness
 
-open Filter Topology
+open Filter _root_.Topology
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -75,7 +79,7 @@ theorem exists_finite_order_subseq_on
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiffOn ℝ (p : WithTop ℕ∞) Φinf U ∧
         ∀ K : Set E, IsCompact K → K ⊆ U →
-          MapCPConvergenceOn K p (fun k => Φ (φ k)) Φinf := by
+          MapConvergence.MapCPConvergenceOn K p (fun k => Φ (φ k)) Φinf := by
   classical
   have : LocallyCompactSpace U := hU.locallyCompactSpace
   have hbddW : ∀ r : ℕ, r ≤ p + 1 → ∀ K : Set E, IsCompact K → K ⊆ U →
@@ -98,7 +102,7 @@ theorem exists_finite_order_subseq_on
     intro r
     by_cases hr : r ≤ p
     · have := cmm_finiteDimensional (E := E) (F := F) r
-      refine arzelaAscoli_isCompact_closure (Fb r) ?_ (fun x => ?_)
+      refine DifferentialGeometry.Analysis.arzela_ascoli_isCompact_closure (Fb r) ?_ (fun x => ?_)
       · simpa only [Fb, dite_eq_left hr] using!
           equicontOn_finite_iteratedFDerivWithin hU p Φ hΦ hbddW r hr
       · obtain ⟨M, hM⟩ := hbddW r (hr.trans (Nat.le_succ p)) {(x : E)}
@@ -190,7 +194,7 @@ theorem exists_finite_order_subseq_on
   refine ⟨φ, Φinf, hφ, hsmooth, ?_⟩
   intro K hK hKU ε hε
   have key : ∀ r : ℕ, r ≤ p → ∀ᶠ k in atTop, ∀ x ∈ K,
-      mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε := by
+      MapConvergence.mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε := by
     intro r hr
     have huniform := hGuniformE r hr K hK hKU
     rw [Metric.tendstoUniformlyOn_iff] at huniform
@@ -206,14 +210,13 @@ theorem exists_finite_order_subseq_on
           (by exact_mod_cast hr.trans (Nat.le_succ p)))
         ((hsmooth.contDiffWithinAt hxU).of_le (by exact_mod_cast hr))
         hU.uniqueDiffOn hxU
-    rw [mapDerivNorm, e1, e2, hid r hr x hxU, ← dist_eq_norm, dist_comm]
+    rw [MapConvergence.mapDerivNorm, e1, e2, hid r hr x hxU, ← dist_eq_norm, dist_comm]
     exact le_of_lt (hk x hx)
   have hfin : ∀ᶠ k in atTop, ∀ r ∈ Set.Iic p, ∀ x ∈ K,
-      mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε :=
+      MapConvergence.mapDerivNorm r (Φ (φ k)) Φinf x ≤ ε :=
     (Set.finite_Iic p).eventually_all.2 (fun r hr => key r (Set.mem_Iic.mp hr))
   obtain ⟨k0, hk0⟩ := eventually_atTop.mp hfin
   exact ⟨k0, fun k hk r hr x hx => hk0 k hk r (Set.mem_Iic.mpr hr) x hx⟩
-
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 private theorem finite_order_bound_of_eventually_bounded
@@ -252,7 +255,7 @@ theorem exists_finite_order_subseq_on_of_eventually_bounded
     ∃ (φ : ℕ → ℕ) (Φinf : E → F),
       StrictMono φ ∧ ContDiffOn ℝ (p : WithTop ℕ∞) Φinf U ∧
         ∀ K : Set E, IsCompact K → K ⊆ U →
-          MapCPConvergenceOn K p (fun k => Φ (φ k)) Φinf :=
+          MapConvergence.MapCPConvergenceOn K p (fun k => Φ (φ k)) Φinf :=
   exists_finite_order_subseq_on hU p Φ hΦ fun r hr K hK hKU =>
     finite_order_bound_of_eventually_bounded hU (p + 1) Φ hΦ r hr hK hKU (hbdd r hr K hK hKU)
 
@@ -269,7 +272,7 @@ theorem exists_finite_order_bilinear_form_limit_subsequence
     ∃ (φ : ℕ → ℕ) (gLimit : E → E →L[ℝ] E →L[ℝ] ℝ),
       StrictMono φ ∧ ContDiffOn ℝ (p : WithTop ℕ∞) gLimit U ∧
       (∀ S : Set E, IsCompact S → S ⊆ U →
-        MapCPConvergenceOn S p (fun i => g (φ i)) gLimit) ∧
+        MapConvergence.MapCPConvergenceOn S p (fun i => g (φ i)) gLimit) ∧
       (∀ x ∈ U, ∀ v w, gLimit x v w = gLimit x w v) ∧
       (∀ x ∈ U, ∀ v,
         lower * ‖v‖ ^ 2 ≤ gLimit x v v ∧ gLimit x v v ≤ upper * ‖v‖ ^ 2) := by
@@ -277,7 +280,7 @@ theorem exists_finite_order_bilinear_form_limit_subsequence
     exists_finite_order_subseq_on_of_eventually_bounded hU p g hg hjets
   have htend : ∀ x ∈ U, Tendsto (fun i => g (φ i) x) atTop (𝓝 (gLimit x)) := by
     intro x hx
-    exact (tendstoUniformlyOn_of_cPConvergence
+    exact (MapConvergence.tendstoUniformlyOn_of_cPConvergence
       ((hconv {x} isCompact_singleton (Set.singleton_subset_iff.mpr hx)).mono_order
         (Nat.zero_le p))).tendsto_at rfl
   have heval : ∀ x ∈ U, ∀ v w,
@@ -295,4 +298,4 @@ theorem exists_finite_order_bilinear_form_limit_subsequence
       le_of_tendsto (heval x hx v v)
         (Eventually.of_forall fun i => (helliptic (φ i) x hx v).2)⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Analysis.Calculus.Compactness

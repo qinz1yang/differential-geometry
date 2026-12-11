@@ -1,31 +1,135 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+module
 
-/-!
-# The total-space fold of the one-cone block
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
+import DifferentialGeometry.Analysis.Complex.UnitCircle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
 
-In the log coordinates `p = (x, log y, s)` of `ModelCoordinates` (`logPoint p = x + i e^{log y}`),
-the fold of the block `(p, ⊤, ⊤)` is `liftMap p = coneLift (f (logPoint p), e^{2πis} Ψ⁻¹)` off the
-cone fibre, with `Ψ = foldPhase q` from `ConeFoldDescentPhase`, and the screw tube
-`tubeMap p = (3 ω e^{2πias}, e^{2πips})` on the cone fibre; `totalMap` selects between them and
-`tubeMap_eq_liftMap` shows that they agree near the apex, where `f` is the branched model and `Ψ =
-unitOf ω ^ q`. The mirror half is `mirrorMap p = conjMap (totalMap (flipMap p))` for `x < 0`, where
-`flipMap (x, Y, s) = (-x, Y, -s)` lifts the reflection `σ₀` and `conjMap (z, w) = (conj z, w⁻¹)`
-is the orientation-reversing involution of `filledSet` covering `u ↦ conj u`. Base points:
-`conePoint (liftMap p) = f (logPoint p)` and `conePoint (tubeMap p) = coneApexOne p (logPoint p)`.
-Smoothness of all pieces (as maps `𝓡 3 → PlaneCircleModel`) is proved pointwise.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Complex Set Filter Topology
-open DifferentialGeometry GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped ContDiff ComplexConjugate Manifold
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem unitOf_pos_smul {r : ℝ} (hr : 0 < r) {w : ℂ} (hw : w ≠ 0) :
     unitOf ((r : ℂ) * w) = unitOf w := by
@@ -38,23 +142,20 @@ theorem unitOf_three_mul {w : ℂ} (hw : w ≠ 0) : unitOf (3 * w) = unitOf w :=
   push_cast at h
   exact h
 
-theorem coe_logPoint' (p : ModelCoordinates) : (logPoint p : ℂ) = ⟨p 0, Real.exp (p 1)⟩ := by
-  rw [coe_logPoint]
+theorem coe_logPoint' (p : ModelCoordinates) : (Hyperbolic.logPoint p : ℂ) = ⟨p 0, Real.exp (p 1)⟩ := by
+  rw [show (Hyperbolic.logPoint p : ℂ) = (p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I from
+    UpperHalfPlane.coe_mk _ _]
   apply Complex.ext <;> simp [-Complex.ofReal_exp]
 
-theorem logPoint_im_pos (p : ModelCoordinates) : 0 < (logPoint p : ℂ).im := by
+theorem logPoint_im_pos (p : ModelCoordinates) : 0 < (Hyperbolic.logPoint p : ℂ).im := by
   rw [coe_logPoint']
   exact Real.exp_pos _
-
-theorem contMDiff_coe_logPoint' :
-    ContMDiff (𝓡 3) 𝓘(ℝ, ℂ) ∞ (fun p : ModelCoordinates => (logPoint p : ℂ)) :=
-  contDiff_coe_logPoint.contMDiff
 
 def filledBase : Set ℂ := {u | ‖u‖ < 3 ∧ 1 / 2 < ‖u + 3 / 2‖}
 
 theorem filledFunction_neg_iff (u : ℂ) :
     ConeFilling.filledFunction u < 0 ↔ u ∈ filledBase := by
-  have hc := norm_sub_real_bounds u (-(3 / 2))
+  have hc := DifferentialGeometry.Analysis.Complex.norm_sub_ofReal_bounds u (-(3 / 2))
   rw [abs_neg, abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)] at hc
   have h0 := norm_nonneg u
   have hc0 := norm_nonneg (u - ((-(3 / 2) : ℝ) : ℂ))
@@ -104,22 +205,22 @@ namespace ConeShape
 variable (σ : ConeShape) (c : ConeFilling)
 
 def tubeMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
-  (ULift.up (3 * coneDisc σ.vertexOne (logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ)),
+  (ULift.up (3 * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ)),
     Circle.exp (2 * Real.pi * c.p * p 2))
 
 theorem tubeMap_fst (p : ModelCoordinates) : (σ.tubeMap.{u} c p).1.down =
-    3 * coneDisc σ.vertexOne (logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) := rfl
+    3 * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p) * (Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) := rfl
 
 theorem tubeMap_snd (p : ModelCoordinates) :
     (σ.tubeMap.{u} c p).2 = Circle.exp (2 * Real.pi * c.p * p 2) := rfl
 
 theorem conePoint_tubeMap (p : ModelCoordinates) :
-    c.conePoint (σ.tubeMap.{u} c p) = σ.coneApexOne c.p (logPoint p) := by
+    c.conePoint (σ.tubeMap.{u} c p) = σ.coneApexOne c.p (Hyperbolic.logPoint p) := by
   simp only [ConeFilling.conePoint, tubeMap_fst, tubeMap_snd, coneApexOne, Circle.coe_zpow,
     Circle.coe_exp]
-  have h1 : (3 : ℂ) * coneDisc σ.vertexOne (logPoint p) *
+  have h1 : (3 : ℂ) * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p) *
       exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) / 3 =
-      coneDisc σ.vertexOne (logPoint p) * exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) := by
+      Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p) * exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) := by
     ring
   have h2 : exp (((2 * Real.pi * c.a * p 2 : ℝ) : ℂ) * I) ^ c.p *
       exp (((2 * Real.pi * c.p * p 2 : ℝ) : ℂ) * I) ^ (-c.a) = 1 := by
@@ -132,24 +233,29 @@ theorem conePoint_tubeMap (p : ModelCoordinates) :
   ring
 
 theorem coneDisc_ne_zero_of_ne {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOne) :
-    coneDisc σ.vertexOne z ≠ 0 := by
+    Hyperbolic.coneDisc σ.vertexOne z ≠ 0 := by
   intro h
   apply hv
-  have hne := sub_conj_ne_zero σ.vertexOne_im_pos hz
-  rw [coneDisc, div_eq_zero_iff] at h
+  have hne := Hyperbolic.sub_conj_ne_zero σ.vertexOne_im_pos hz
+  rw [Hyperbolic.coneDisc, div_eq_zero_iff] at h
   rcases h with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h hne
 
-theorem coneChart_tubeMap {p : ModelCoordinates} (hv : (logPoint p : ℂ) ≠ σ.vertexOne) :
+theorem coneChart_tubeMap {p : ModelCoordinates} (hv : (Hyperbolic.logPoint p : ℂ) ≠ σ.vertexOne) :
     c.coneChart (σ.tubeMap.{u} c p) =
-      (ULift.up (σ.coneApexOne c.p (logPoint p)),
-        Circle.exp (2 * Real.pi * p 2) * (unitOf (coneDisc σ.vertexOne (logPoint p)) ^ c.q)⁻¹) := by
+      (ULift.up (σ.coneApexOne c.p (Hyperbolic.logPoint p)),
+        Circle.exp (2 * Real.pi * p 2) * (unitOf (Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p)) ^ c.q)⁻¹) := by
   have hω := σ.coneDisc_ne_zero_of_ne (logPoint_im_pos p) hv
   refine Prod.ext (ULift.ext (σ.conePoint_tubeMap c p)) ?_
   change (linearTorusMap c.chartMatrix
     (unitOf (σ.tubeMap.{u} c p).1.down, (σ.tubeMap.{u} c p).2)).2 = _
-  rw [tubeMap_fst, tubeMap_snd, mul_comm, unitOf_circle_mul' _ (mul_ne_zero (by norm_num) hω),
+  rw [tubeMap_fst, tubeMap_snd, mul_comm,
+    show unitOf ((Circle.exp (2 * Real.pi * c.a * p 2) : ℂ) *
+        (3 * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p))) =
+      Circle.exp (2 * Real.pi * c.a * p 2) *
+        unitOf (3 * Hyperbolic.coneDisc σ.vertexOne (Hyperbolic.logPoint p)) from
+      Complex.unitOf_circle_mul _ (mul_ne_zero (by norm_num) hω),
     unitOf_three_mul hω]
   simp only [linearTorusMap, ConeFilling.chartMatrix, Matrix.of_apply, Matrix.cons_val',
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
@@ -170,23 +276,23 @@ namespace ConeShape.FoldData
 variable {σ : ConeShape} (D : σ.FoldData) (c : ConeFilling)
 
 def baseMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
-  (ULift.up (D.f (logPoint p)),
-    Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (logPoint p))⁻¹)
+  (ULift.up (D.f (Hyperbolic.logPoint p)),
+    Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (Hyperbolic.logPoint p))⁻¹)
 
 def liftMap (p : ModelCoordinates) : PlaneLift.{u} × Circle := c.coneLift (D.baseMap c p)
 
 def totalMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
-  if (logPoint p : ℂ) = σ.vertexOne then σ.tubeMap c p else D.liftMap c p
+  if (Hyperbolic.logPoint p : ℂ) = σ.vertexOne then σ.tubeMap c p else D.liftMap c p
 
-theorem baseMap_fst (p : ModelCoordinates) : (D.baseMap.{u} c p).1.down = D.f (logPoint p) := rfl
+theorem baseMap_fst (p : ModelCoordinates) : (D.baseMap.{u} c p).1.down = D.f (Hyperbolic.logPoint p) := rfl
 
 theorem baseMap_snd (p : ModelCoordinates) :
-    (D.baseMap.{u} c p).2 = Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (logPoint p))⁻¹ :=
+    (D.baseMap.{u} c p).2 = Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (Hyperbolic.logPoint p))⁻¹ :=
   rfl
 
-theorem tubeMap_eq_liftMap {p : ModelCoordinates} (hv : (logPoint p : ℂ) ≠ σ.vertexOne)
-    (hfar : (logPoint p : ℂ) ∈ σ.foldFar)
-    (hf : D.f (logPoint p) = σ.coneApexOne c.p (logPoint p)) :
+theorem tubeMap_eq_liftMap {p : ModelCoordinates} (hv : (Hyperbolic.logPoint p : ℂ) ≠ σ.vertexOne)
+    (hfar : (Hyperbolic.logPoint p : ℂ) ∈ σ.foldFar)
+    (hf : D.f (Hyperbolic.logPoint p) = σ.coneApexOne c.p (Hyperbolic.logPoint p)) :
     σ.tubeMap.{u} c p = D.liftMap c p := by
   have hω := σ.coneDisc_ne_zero_of_ne (logPoint_im_pos p) hv
   have hne : (σ.tubeMap.{u} c p).1.down ≠ 0 := by
@@ -196,11 +302,11 @@ theorem tubeMap_eq_liftMap {p : ModelCoordinates} (hv : (logPoint p : ℂ) ≠ �
   congr 1
   refine Prod.ext (ULift.ext ?_) ?_
   · exact hf.symm
-  · change _ = Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (logPoint p))⁻¹
+  · change _ = Circle.exp (2 * Real.pi * p 2) * (σ.foldPhase c.q (Hyperbolic.logPoint p))⁻¹
     rw [σ.foldPhase_eq_unitOf c.q (logPoint_im_pos p) hv hfar]
 
-theorem conePoint_liftMap {p : ModelCoordinates} (hf : D.f (logPoint p) ≠ 3 / 2) :
-    c.conePoint (D.liftMap.{u} c p) = D.f (logPoint p) := by
+theorem conePoint_liftMap {p : ModelCoordinates} (hf : D.f (Hyperbolic.logPoint p) ≠ 3 / 2) :
+    c.conePoint (D.liftMap.{u} c p) = D.f (Hyperbolic.logPoint p) := by
   rw [liftMap, c.conePoint_coneLift _ (by rw [baseMap_fst]; push_cast; exact hf)]
   rfl
 
@@ -236,7 +342,7 @@ theorem flipMap_flipMap (p : ModelCoordinates) : flipMap (flipMap p) = p := by
   fin_cases i <;> simp
 
 theorem coe_logPoint_flipMap (p : ModelCoordinates) :
-    (logPoint (flipMap p) : ℂ) = σ.refl 0 (logPoint p) := by
+    (Hyperbolic.logPoint (flipMap p) : ℂ) = σ.refl 0 (Hyperbolic.logPoint p) := by
   rw [coe_logPoint', coe_logPoint']
   apply Complex.ext <;> simp [ConeShape.refl]
 
@@ -256,4 +362,4 @@ def mirrorMap (p : ModelCoordinates) : PlaneLift.{u} × Circle :=
 
 end ConeShape.FoldData
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

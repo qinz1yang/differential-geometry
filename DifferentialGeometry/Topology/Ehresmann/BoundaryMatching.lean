@@ -1,7 +1,19 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryEndpointTransport
-import DifferentialGeometry.Topology.Ehresmann.Interval
-import DifferentialGeometry.Topology.Ehresmann.SphereBoundary
-import DifferentialGeometry.Topology.Homotopy.Cylinder
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Boundary.LevelComponents
+public import DifferentialGeometry.Topology.Ehresmann.Interval
+public import DifferentialGeometry.Topology.Ehresmann.SphereBoundary
+public import DifferentialGeometry.Topology.Homotopy.Cylinder
+
+public section
 
 noncomputable section
 open Set Filter Topology Manifold
@@ -10,7 +22,7 @@ open scoped ContDiff
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Geometry.Boundary
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -54,8 +66,8 @@ theorem exists_prescribed_boundary_matching_of_isotopy :
   intro Θ P hh hl hP η₀ η₁ A Ainv hleft hright hA hAinv hzero hone
   let Hprod := unitCylinderDiffeomorphOfProduct a b η₀ Θ
   have hheight (p : S × unitInterval) : u (Hprod p) = a + (b - a) * p.2.1 := by
-    rw [unitCylinderDiffeomorphOfProduct_apply, hh, affineIntervalDiffeomorph_apply]
-    ring
+    rw [unitCylinderDiffeomorphOfProduct_apply, hh]
+    exact (iccHomeoI_symm_apply_coe a b _ p.2).trans (add_comm _ _)
   have hδ (x : S) : η₀ (A 1 x) = P.symm (η₁ x) := by
     rw [hone]
     exact η₀.apply_symm_apply (P.symm (η₁ x))

@@ -1,36 +1,31 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.CovariantDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.CovariantDerivative
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChartDerivative
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function NormedSpace
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Laplacian
-namespace TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 theorem chartFrameNormGlobalSmoothCoordMatrix_pullback_contDiffOn_chartTarget
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -38,49 +33,25 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_pullback_contDiffOn_chartTarget
     (i k : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k
+        DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have h_chart :
-      ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) I ∞
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-    contMDiffOn_chart_symm (I := I) (M := M) α
-  have h_coord : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun b : M =>
-        chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b)
-      (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartFrameNormGlobalSmoothCoordMatrix_contMDiffOn (I := I) (M := M) g α i k
-  have h_maps :
-      MapsTo (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (chartTargetEuclid (I := I) (M := M) α)
-        (trivializationAt E (TangentSpace I) α).baseSet := by
-    intro y hy
-    have h_source : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-        (chartAt H α).source :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I)
-        (M := M) α hy
-    change (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-      (chartAt H α).source
-    exact h_source
-  have h_comp :
-      ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) 𝓘(ℝ, ℝ) ∞
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-    h_coord.comp h_chart h_maps
-  exact (contMDiffOn_iff_contDiffOn).mp h_comp
+  refine (contMDiffOn_iff_contDiffOn).mp
+    ((chartFrameNormGlobalSmoothCoordMatrix_contMDiffOn (I := I) (M := M) g α i k).comp
+      (Elliptic.contMDiffOn_chart_symm (I := I) (M := M) α) ?_)
+  intro y hy
+  change (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
+    (chartAt H α).source
+  exact DifferentialGeometry.Analysis.Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource
+    (I := I) (M := M) α hy
 
 private noncomputable def coordMatrixOnEuclid
     [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)
     (i k : Fin (Module.finrank ℝ E))
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) : ℝ :=
-  chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k
+  DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k
     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
 
 private lemma coordMatrixOnEuclid_def
@@ -89,7 +60,7 @@ private lemma coordMatrixOnEuclid_def
     (i k : Fin (Module.finrank ℝ E))
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     coordMatrixOnEuclid (I := I) (M := M) g α i k y =
-      chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k
+      DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := rfl
 
 private lemma coordMatrixOnEuclid_contDiffOn
@@ -101,87 +72,17 @@ private lemma coordMatrixOnEuclid_contDiffOn
   chartFrameNormGlobalSmoothCoordMatrix_pullback_contDiffOn_chartTarget
     (I := I) (M := M) g α i k
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma mvfderiv_apply_scalar
-    (f : M → ℝ) {x : M} (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply,
-    ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma partialDeriv_scalarOnE_eq_euclidPartial_pulled
     [I.Boundaryless]
     (f : M → ℝ) (α : M) (m : Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α f)
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α f)
         (extChartAt I α ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f)
+      DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) m (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α f)
         y := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-    toEuclidean_symm_mem_target (I := I) hy
-  have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  rw [euclidPartial_def]
-  have hpushed_eq :
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f =ᶠ[𝓝 y]
-        ((scalarOnE (I := I) α f) ∘ (toEuclidean (E := E)).symm) := by
-    have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      chartTargetEuclid_isOpen (I := I) (M := M) α
-    have hy_sob : y ∈ (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α) := hy
-    filter_upwards [hopen.mem_nhds hy] with z hz
-    have hz_sob : z ∈ (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α) := hz
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α f hz_sob]
-    rfl
-  rw [Filter.EventuallyEq.fderiv_eq hpushed_eq]
-  rw [(toEuclidean (E := E)).symm.comp_right_fderiv
-    (f := scalarOnE (I := I) α f) (x := y)]
-  rw [ContinuousLinearMap.comp_apply]
-  rw [show (toEuclidean (E := E)).symm.toContinuousLinearMap
-      (EuclideanSpace.single m (1 : ℝ)) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m from by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]; rfl]
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
-  rw [show (toEuclidean (E := E)).symm y = extChartAt I α b from hphi_b.symm]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
-    [I.Boundaryless]
-    (f : M → ℝ) (α : M) (m : Fin (Module.finrank ℝ E))
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f
-      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) :
-    mvfderiv (I := I) f
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f)
-        y := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-    toEuclidean_symm_mem_target (I := I) hy
-  have hb_chart : b ∈ (chartAt H α).source :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I)
-      (M := M) α hy
-  have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  have hb_int :
-      extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) := by
-    rw [hphi_b, (isOpen_extChartAt_target (I := I) α).interior_eq]
-    exact hy_pre
-  rw [mvfderiv_apply_scalar (I := I) f (x := b)
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
-  rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt
-    (I := I) α hf hb_chart hb_int m]
-  exact partialDeriv_scalarOnE_eq_euclidPartial_pulled
+  exact DifferentialGeometry.Analysis.Calculus.Manifold.partialDeriv_scalarOnE_eq_euclidPartial_chartPushedRaw
     (I := I) (M := M) f α m hy
 
 private lemma mvfderiv_pull_eq_euclidPartial_on_target
@@ -191,18 +92,18 @@ private lemma mvfderiv_pull_eq_euclidPartial_on_target
     Set.EqOn
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         mvfderiv I
-          (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k)
+          (DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))))
-      (euclidPartial (E := E) l
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-          (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k)))
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
+        (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
+          (DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k)))
       (chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
   set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
   have hb_chart : b ∈ (chartAt H α).source :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I)
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I)
       (M := M) α hy
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     change b ∈ (chartAt H α).source
@@ -212,20 +113,20 @@ private lemma mvfderiv_pull_eq_euclidPartial_on_target
   have h_coord_on :
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞
         (fun b : M =>
-          chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b)
+          DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b)
         (trivializationAt E (TangentSpace I) α).baseSet :=
     chartFrameNormGlobalSmoothCoordMatrix_contMDiffOn (I := I) (M := M) g α i k
   have h_coord_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun b : M =>
-        chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b) b :=
+        DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b) b :=
     (h_coord_on b hb_base).contMDiffAt (h_base_open.mem_nhds hb_base)
   have hf_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ)
       (fun b : M =>
-        chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b) b :=
+        DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b) b :=
     h_coord_at.mdifferentiableAt (by simp)
-  exact mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
+  exact DifferentialGeometry.Analysis.Calculus.Manifold.mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
     (I := I) (M := M)
-    (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k) α l hy hf_mdiff
+    (DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k) α l hy hf_mdiff
 
 private lemma coordMatrixOnEuclid_eventuallyEq_chartPushedRaw
     [T2Space M] [CompactSpace M]
@@ -233,27 +134,27 @@ private lemma coordMatrixOnEuclid_eventuallyEq_chartPushedRaw
     (i k : Fin (Module.finrank ℝ E)) :
     Set.EqOn
       (coordMatrixOnEuclid (I := I) (M := M) g α i k)
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-        (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k))
+      (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
+        (DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k))
       (chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
   rw [coordMatrixOnEuclid_def]
-  rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
-    (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k) hy]
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw_apply_of_mem (I := I) (M := M) α
+    (DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k) hy]
 
 private lemma euclidPartial_chartPushedRaw_coordMatrix_contDiffOn
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)
     (i k l : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
-      (euclidPartial (E := E) l
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-          (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k)))
+      (DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
+        (DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
+          (DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k)))
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   set u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-      (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k) with hu_def
+    DifferentialGeometry.Analysis.Integration.Measure.Chart.chartPushedRaw I α
+      (DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k) with hu_def
   set v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
     coordMatrixOnEuclid (I := I) (M := M) g α i k with hv_def
   have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
@@ -293,9 +194,9 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_dirDeriv_pullback_contDiffOn_chart
     ContDiffOn ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         mvfderiv I
-          (chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k)
+          (DifferentialGeometry.Geometry.Coordinates.chartFrameNormGlobalSmoothCoordMatrix (I := I) g α i k)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α l
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))))
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
@@ -305,9 +206,9 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_dirDeriv_pullback_contDiffOn_chart
   exact mvfderiv_pull_eq_euclidPartial_on_target
     (I := I) (M := M) g α i k l hy
 
-end TensorRegularity
-end Laplacian
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.ChartPullbackSmoothness
 
 end

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Integration.Lp.Composition
-import DifferentialGeometry.Analysis.Integration.Lp.Compact
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+public import DifferentialGeometry.Analysis.Integration.Lp.Compact
+public import DifferentialGeometry.Analysis.Integration.Lp.Composition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+
+public section
 
 noncomputable section
 
@@ -39,7 +43,7 @@ theorem exists_memW1pWitnesses_comp_contDiff_on_ball
   have hfmB : MemLp f 2 (volume.restrict B) :=
     hfm.mono_measure (Measure.restrict_mono_set volume hBΩ)
   have hglobal : LocallyIntegrable (Ω.indicator f) volume :=
-    ((memLp_indicator_iff_restrict hΩ.measurableSet).mpr hfm).locallyIntegrable (by norm_num)
+    ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hfm).locallyIntegrable (by norm_num)
   let ε (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
   have hε (n : ℕ) : 0 < ε n := by dsimp [ε]; positivity
   have hε0 : Tendsto ε atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
@@ -62,7 +66,7 @@ theorem exists_memW1pWitnesses_comp_contDiff_on_ball
     simpa only [Set.indicator_of_mem (hBΩ hxB) f] using hx
   have hC0 : 0 ≤ C := (norm_nonneg (fderiv ℝ R 0)).trans (hC 0)
   let L : ℝ≥0 := ⟨C, hC0⟩
-  have hLip : LipschitzWith L R := lipschitzWith_of_nnnorm_fderiv_le
+  have hLip : LipschitzWith L R := lipschitzWith_of_nnNorm_fderiv_le
     (hR.differentiable one_ne_zero) (fun y => hC y)
   have hRm : MemLp (fun x => R (f x)) 2 (volume.restrict B) := by
     have hsub : MemLp (fun x => R (f x) - R 0) 2 (volume.restrict B) := by

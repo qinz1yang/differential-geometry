@@ -1,8 +1,59 @@
-import DifferentialGeometry.Topology.Embedding.CylinderCap
-import DifferentialGeometry.Topology.Diffeomorph.Graph
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Diffeomorph.LocalizedGraph
+public import DifferentialGeometry.Topology.Embedding.CylinderCap
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.IntermediateValue
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -41,7 +92,7 @@ theorem cylinderCapCoordinates_apply_zero {a : ℝ} (ha : a ≠ 0) (x : E) :
   rw [h, zero_add]
   rfl
 
-theorem cylinderCapCoordinates_symm_apply (a : ℝ) (p : E × ℝ) :
+private theorem cylinderCapCoordinates_symm_apply (a : ℝ) (p : E × ℝ) :
     (cylinderCapCoordinates a).symm p =
       (Real.sqrt (Real.smoothMax (1 / 4) (1 / 2) (1 + p.2 / a)) • p.1,
         p.2 - a * (‖Real.sqrt (Real.smoothMax (1 / 4) (1 / 2) (1 + p.2 / a)) • p.1‖ ^ 2 - 1)) := by
@@ -68,10 +119,10 @@ end Diffeomorph
 
 namespace EuclideanGeometry
 
-private noncomputable def roundedCapRadiusSq (a ε w : ℝ) : ℝ :=
+noncomputable def roundedCapRadiusSq (a ε w : ℝ) : ℝ :=
   (1 + ((Real.smoothAbs ε w - w) / 2) / a) * (1 - (w + Real.smoothAbs ε w) / 2)
 
-private theorem contDiff_roundedCapRadiusSq (a ε : ℝ) :
+theorem contDiff_roundedCapRadiusSq (a ε : ℝ) :
     ContDiff ℝ ∞ (roundedCapRadiusSq a ε) :=
   (contDiff_const.add (((Real.smoothAbs.contDiff ε).sub contDiff_id).div_const 2 |>.div_const a)).mul
     (contDiff_const.sub ((contDiff_id.add (Real.smoothAbs.contDiff ε)).div_const 2))
@@ -98,7 +149,7 @@ private theorem hasDerivAt_roundedCapRadiusSq (a ε w : ℝ) :
   dsimp [roundedCapRadiusSq]
   ring
 
-private theorem deriv_roundedCapRadiusSq_neg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+theorem deriv_roundedCapRadiusSq_neg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) (w : ℝ) : deriv (roundedCapRadiusSq a ε) w < 0 := by
   rw [(hasDerivAt_roundedCapRadiusSq a ε w).deriv]
   by_cases hw : ε ≤ w
@@ -154,7 +205,7 @@ private theorem bijective_roundedCapRadiusSq {a ε : ℝ} (ha : 0 < a) (hε : 0 
     (contDiff_roundedCapRadiusSq a ε).continuous.continuousOn ⟨hyu, hyl⟩
   exact ⟨x, hx⟩
 
-private noncomputable def roundedCapRadiusDiffeomorph {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+noncomputable def roundedCapRadiusDiffeomorph {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) : ℝ ≃ₘ[ℝ] ℝ := by
   have hlocal : IsLocalDiffeomorph 𝓘(ℝ) 𝓘(ℝ) ∞ (roundedCapRadiusSq a ε) := by
     intro w
@@ -180,7 +231,7 @@ noncomputable def roundedCylinderCapGraph {a ε : ℝ} (ha : 0 < a) (hε : 0 < �
   let w := (roundedCapRadiusDiffeomorph ha hε hε1).symm (‖x‖ ^ 2)
   (a + (Real.smoothAbs ε w - w) / 2) * ((w + Real.smoothAbs ε w) / 2)
 
-theorem contDiff_roundedCylinderCapGraph [InnerProductSpace ℝ E] {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+private theorem contDiff_roundedCylinderCapGraph [InnerProductSpace ℝ E] {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) : ContDiff ℝ ∞ (roundedCylinderCapGraph (E := E) ha hε hε1) := by
   have hw := (roundedCapRadiusDiffeomorph ha hε hε1).symm.contMDiff.contDiff.comp
     (contDiff_norm_sq ℝ : ContDiff ℝ ∞ (fun x : E => ‖x‖ ^ 2))
@@ -196,7 +247,7 @@ private theorem roundedCapRadiusDiffeomorph_apply {a ε : ℝ} (ha : 0 < a) (hε
     (hε1 : ε < 1) (w : ℝ) :
     roundedCapRadiusDiffeomorph ha hε hε1 w = roundedCapRadiusSq a ε w := rfl
 
-theorem roundedCylinderCapGraph_eq_zero_of_le {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+private theorem roundedCylinderCapGraph_eq_zero_of_le {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) {x : E} (hx : 1 + ε / a ≤ ‖x‖ ^ 2) :
     roundedCylinderCapGraph ha hε hε1 x = 0 := by
   let B := roundedCapRadiusDiffeomorph ha hε hε1
@@ -241,7 +292,7 @@ private theorem cylinderCapCoordinates_apply_rounded_graph [InnerProductSpace �
       roundedCylinderCapGraph ha hε hε1 x + a * (‖x‖ ^ 2 - 1)) = _
   rw [hsecond, hmax]
 
-theorem cylinderCapCoordinates_image_graph_roundedCylinderCapGraph [InnerProductSpace ℝ E]
+private theorem cylinderCapCoordinates_image_graph_roundedCylinderCapGraph [InnerProductSpace ℝ E]
     {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε) (hε1 : ε < 1) :
     Diffeomorph.cylinderCapCoordinates a '' graphOn (roundedCylinderCapGraph ha hε hε1) univ =
       {p : E × ℝ | Real.smoothAbs ε (1 - ‖p.1‖ ^ 2 - p.2) = 1 - ‖p.1‖ ^ 2 + p.2} := by
@@ -296,13 +347,13 @@ theorem cylinderCapCoordinates_image_graph_roundedCylinderCapGraph [InnerProduct
     refine ⟨q, ⟨q.1, mem_univ _, ?_⟩, (Diffeomorph.cylinderCapCoordinates a).apply_symm_apply p⟩
     exact Prod.ext rfl hgraph
 
-theorem roundedCylinderCapGraph_nonneg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+private theorem roundedCylinderCapGraph_nonneg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) (x : E) : 0 ≤ roundedCylinderCapGraph ha hε hε1 x := by
   let w := (roundedCapRadiusDiffeomorph ha hε hε1).symm (‖x‖ ^ 2)
   exact mul_nonneg (add_nonneg ha.le (smoothAbs_sector_nonneg hε w).2)
     (smoothAbs_sector_nonneg hε w).1
 
-theorem roundedCylinderCapGraph_trace_mem_slab [InnerProductSpace ℝ E]
+private theorem roundedCylinderCapGraph_trace_mem_slab [InnerProductSpace ℝ E]
     {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε) (hε1 : ε < 1)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {x : E} (hx : ‖x‖ ^ 2 ≤ 1 + ε / a) :
     Diffeomorph.cylinderCapCoordinates a (x, t * roundedCylinderCapGraph ha hε hε1 x) ∈
@@ -382,7 +433,7 @@ theorem exists_diffeomorph_cylinderCap_rounding
       Φ '' range (EuclideanGeometry.cylinderCap (E := E) a) =
         {p : E × ℝ | Real.smoothAbs ε (1 - ‖p.1‖ ^ 2 - p.2) = 1 - ‖p.1‖ ^ 2 + p.2} ∧
       ∃ C : Set (E × ℝ), IsCompact C ∧ C ⊆ U ∧ EqOn Φ id Cᶜ ∧ EqOn Φ.symm id Cᶜ := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let G := roundedCylinderCapGraph (E := E) ha hε hε1
   let D := cylinderCapCoordinates (E := E) a
   let K := closedBall (0 : E) (Real.sqrt (1 + ε / a))

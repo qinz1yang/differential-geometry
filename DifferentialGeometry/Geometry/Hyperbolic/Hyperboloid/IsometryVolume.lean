@@ -1,15 +1,33 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianIsometry
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 open MeasureTheory
-open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance : MeasurableSpace (Hyperboloid E) := borel (Hyperboloid E)
+local instance instMeasurableSpaceIsometryVolume : MeasurableSpace (Hyperboloid E) := borel (Hyperboloid E)
 private local instance : BorelSpace (Hyperboloid E) := ⟨rfl⟩
 
 theorem measurePreserving_isometryEquiv (e : Hyperboloid E ≃ᵢ Hyperboloid E) :

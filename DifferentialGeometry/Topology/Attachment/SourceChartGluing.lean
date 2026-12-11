@@ -1,5 +1,9 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Topology.Attachment.TransitionGluing
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.Attachment.TransitionGluing
+
+@[expose] public section
 
 section
 
@@ -31,7 +35,6 @@ theorem apply_eq_iff_transition_eq
 
 end OpenPartialHomeomorph
 
-
 end
 
 section
@@ -53,23 +56,18 @@ variable {ι E : Type u} {M : Type v} [TopologicalSpace E] [TopologicalSpace M]
     (hover : ∀ i j, near i j = true → MapsTo (c i) U (c j).target)
 
 include hU hover in
-private theorem chartTransition_continuousOn (a : {a : ι × ι // near a.1 a.2 = true}) :
+theorem chartTransition_continuousOn (a : {a : ι × ι // near a.1 a.2 = true}) :
     ContinuousOn ((c a.val.2).symm ∘ c a.val.1) U :=
   (c a.val.2).continuousOn_symm.comp ((c a.val.1).continuousOn.mono (hU a.val.1))
     (hover a.val.1 a.val.2 a.property)
 
-include hU in
-private theorem chartTransition_self (i : ι) (x : E) (hx : x ∈ U) :
-    (c i).symm (c i x) = x :=
-  (c i).left_inv (hU i hx)
-
 include hU hover in
-private theorem chartTransition_inv (i j : ι) (h : near i j = true) (x : E)
+theorem chartTransition_inv (i j : ι) (h : near i j = true) (x : E)
     (hx : x ∈ U) : (c i).symm (c j ((c j).symm (c i x))) = x := by
   rw [(c j).right_inv (hover i j h hx), (c i).left_inv (hU i hx)]
 
 include hU hover hfar in
-private theorem chartTransition_trans (i j k : ι)
+theorem chartTransition_trans (i j k : ι)
     (hij : near i j = true) (hjk : near j k = true) (x : E)
     (hx : x ∈ U) (hxj : (c j).symm (c i x) ∈ U)
     (hxk : (c k).symm (c j ((c j).symm (c i x))) ∈ U) :
@@ -85,7 +83,7 @@ def ofOpenPartialHomeomorphs : TopCat.GlueData.{u} :=
   ofTransitionMaps U hUopen near
     (fun a => (c a.val.2).symm ∘ c a.val.1)
     (chartTransition_continuousOn c U hU near hover) hrefl hsymm
-    (chartTransition_self c U hU)
+    (fun i _x hx => (c i).left_inv (hU i hx))
     (fun i j h x hx _ => chartTransition_inv c U hU near hover i j h x hx)
     (chartTransition_trans c U hU near hfar hover)
 
@@ -97,7 +95,7 @@ theorem rel_ofOpenPartialHomeomorphs_iff (i j : ι) (x y : U) :
   exact (OpenPartialHomeomorph.apply_eq_iff_transition_eq c U hU near hfar hover i j x y).symm
 
 include hUopen hU in
-private theorem chartCore_isOpenEmbedding (i : ι) :
+theorem chartCore_isOpenEmbedding (i : ι) :
     IsOpenEmbedding (fun x : U => c i x) :=
   (c i).isOpenEmbedding_restrict.comp
     (Topology.IsOpenEmbedding.inclusion (hU i) (hUopen.preimage continuous_subtype_val))

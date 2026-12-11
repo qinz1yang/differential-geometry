@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.StdChart
-import DifferentialGeometry.Topology.PiecewiseLinear.Groupoid
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdChart
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold
@@ -40,14 +44,14 @@ noncomputable def starHomeo
 open Classical in
 theorem starHomeo_spec (hsph : IsPLSphere n (SimplicialComplex.geometricLink K {p}).space) :
     IsPLHomeomorphOn (starHomeo K hp hsph) (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))) (closedStar K p) ∧
-      starHomeo K hp hsph '' openSimplex (stdVertices n) = openStar K p ∧
+      starHomeo K hp hsph '' Analysis.Convex.openSimplex (stdVertices n) = openStar K p ∧
       starHomeo K hp hsph (stdCenter n) = p :=
   Classical.choose_spec (exists_starHomeo K hp hsph)
 
 theorem openSimplex_stdVertices_subset_stdSimplex :
-    openSimplex (stdVertices n) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) := by
+    Analysis.Convex.openSimplex (stdVertices n) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) := by
   rw [← convexHull_stdVertices]
-  exact openSimplex_subset_convexHull _
+  exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _
 
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
 theorem apex_mem_space' (hp : {p} ∈ K.faces) : p ∈ K.space :=
@@ -64,7 +68,7 @@ noncomputable def vertexChart
   target := stdTarget n
   map_source' := by
     intro x hx
-    have hx' : x.1 ∈ starHomeo K hp hsph '' openSimplex (stdVertices n) := by
+    have hx' : x.1 ∈ starHomeo K hp hsph '' Analysis.Convex.openSimplex (stdVertices n) := by
       rw [(starHomeo_spec K hp hsph).2.1]
       exact hx
     obtain ⟨w, hw, hxw⟩ := hx'
@@ -86,7 +90,7 @@ noncomputable def vertexChart
     exact hmem
   left_inv' := by
     intro x hx
-    have hx' : x.1 ∈ starHomeo K hp hsph '' openSimplex (stdVertices n) := by
+    have hx' : x.1 ∈ starHomeo K hp hsph '' Analysis.Convex.openSimplex (stdVertices n) := by
       rw [(starHomeo_spec K hp hsph).2.1]
       exact hx
     obtain ⟨w, hw, hxw⟩ := hx'

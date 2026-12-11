@@ -1,17 +1,79 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarFieldTransfer
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
-import DifferentialGeometry.Topology.VectorField.Pushforward
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+module
 
-/-!
-# Model fields and defining functions under a partial diffeomorphism
+public import DifferentialGeometry.Geometry.Comparison.Soul.CollarIsotopy
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.TransverseCore
+public import DifferentialGeometry.Topology.VectorField.Pushforward
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Units
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Separation.Regular
 
-The actual model field is transported using the inverse partial diffeomorphism. Its
-smoothness and strict outward derivative are retained on the image of the model collar.
-Buffered metric comparison then supplies the whole core isotopy. Postcomposition at time
-one repairs the pointed embedding on exactly its original source, keeping the selected radial
-function and original comparison embedding available.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,6 +83,8 @@ open Set Filter Bundle
 open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry.Geometry.Metric.Comparison
 
 section Transport
 
@@ -47,7 +111,7 @@ theorem modelPushedField_contMDiffOn (j : PartialDiffeomorph I I N M ∞)
     ContMDiffOn I I.tangent ∞
       (fun y => (⟨y, modelPushedField j V y⟩ : TangentBundle I M))
       ((j : N → M) '' (U ∩ j.source)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   intro y hy
   obtain ⟨x, hx, rfl⟩ := hy
   have ht := j.map_source hx.2
@@ -138,7 +202,7 @@ end Transport
 
 section Riemannian
 
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Operator
 open scoped ENNReal
 
@@ -148,8 +212,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -187,7 +251,7 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
     (hZB : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
       √(g.inner x (modelPushedField j V x) (modelPushedField j V x)) ≤ B)
     (hdir : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
-      ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+      ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
         g.inner x (modelPushedField j V x) u ≤ -α)
     (hmargin : ε * B < α) {ρ : ℝ} (hρ : ρ ∈ Icc (1 / 5 : ℝ) 2) :
     ∃ Hs : ℝ → Diffeomorph I I M M ∞,
@@ -208,13 +272,13 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
     rw [riemannianEDistOf_self]
     exact bot_le)
   have hcompact := hcpt.of_isClosed_subset hDNc hDN10
-  obtain ⟨hAD, hDb, hfrdist⟩ := transverse_core_enclosure gN g hEnorm j n hlam0 hlam1
+  obtain ⟨hAD, hDb, hfrdist⟩ := Metric.Comparison.transverse_core_enclosure gN g hEnorm j n hlam0 hlam1
     hcpt hsrc hlower hupper he hclose hDNc hin hout
   have hη : Continuous η :=
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist (j n) x))
   have : ProperSpace M :=
-    ⟨fun x r => DifferentialGeometry.Geometry.Topology.soul_isCompact_closedBall
+    ⟨fun x r => DifferentialGeometry.Geometry.Exponential.soul_isCompact_closedBall
       (I := I) g hEnorm x r⟩
   have hK : IsCompact (η ⁻¹' Icc (1 / 8 : ℝ) 3) :=
     isCompact_preimage_of_abs_sub_dist_lt hη hclose isCompact_Icc
@@ -231,9 +295,12 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
     exact lt_of_lt_of_le (sq_pos_of_pos hm) (hgrad x (hKC x hx).1 (hKC x hx).2)
   have hjclosed : IsClosed ((j : N → M) '' DN) :=
     (hcompact.image_of_continuousOn (j.contMDiffOn.continuousOn.mono hDNsrc)).isClosed
+  have hfront : frontier ((j : N → M) '' DN) ⊆ (j : N → M) '' frontier DN :=
+    (DifferentialGeometry.Topology.OpenPartialHomeomorph.frontier_image_eq_image_frontier
+      j.toOpenPartialHomeomorph hcompact hDNsrc).subset.trans (image_mono inter_subset_left)
   have hfr : frontier ((j : N → M) '' DN) ⊆ (j : N → M) '' (U ∩ j.source) := by
     intro q hq
-    obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier j hcompact hDNsrc hq
+    obtain ⟨x, hx, rfl⟩ := hfront hq
     exact ⟨x, ⟨hfrU hx, hDNsrc (hDNc.frontier_subset hx)⟩, rfl⟩
   have hnot : j n ∉ (j : N → M) '' (U ∩ j.source) := by
     rintro ⟨x, hx, heq⟩
@@ -244,19 +311,19 @@ theorem exists_model_core_collar_isotopy (gN : SmoothRiemannianMetric I N)
         ((j : N → M) '' DN) ∩ L = {x | f x ≤ 0} ∩ L ∧
         0 < mvfderiv (I := I) f q (modelPushedField j V q) := by
     intro q hq
-    obtain ⟨x, hx, rfl⟩ := frontier_image_subset_image_frontier j hcompact hDNsrc hq
+    obtain ⟨x, hx, rfl⟩ := hfront hq
     obtain ⟨L, hL, hxL, f, hf, hLf, hfv⟩ := hdef x hx
     obtain ⟨L', hL', hjL', hf', hset, hpos'⟩ := model_defining_function_pushforward j V
       hDNsrc (hDNsrc (hDNc.frontier_subset hx)) hL hxL hf hLf hfv
     exact ⟨L', hL', hjL', fun y => f (j.symm y), hf', hset, hpos'⟩
-  exact exists_isotopy_of_collar_direction_margin g hEnorm hη hW hηW
+  exact DifferentialGeometry.Geometry.Comparison.Soul.exists_isotopy_of_collar_direction_margin g hEnorm hη hW hηW
     (⟨by linarith [hρ.1], by linarith [hρ.2]⟩ : ρ ∈ Ioo (1 / 8 : ℝ) 3)
     hK hKW hpos hlip hjclosed hAD hDb
     (j.toOpenPartialHomeomorph.isOpen_image_of_subset_source (hU.inter j.open_source)
       inter_subset_right) hfr hnot (modelPushedField j V)
     (modelPushedField_contMDiffOn j V hU hV) hZB hdir hmargin hdeff
 
-theorem exists_model_core_packet_repair (gN : SmoothRiemannianMetric I N)
+theorem exists_model_core_sublevel_isotopy (gN : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ} (hlam0 : 0 ≤ lam)
     (hlam1 : lam < 1 / 10) (hcpt : IsCompact (riemannianClosedBallOf gN n 10))
@@ -289,7 +356,7 @@ theorem exists_model_core_packet_repair (gN : SmoothRiemannianMetric I N)
     (hZB : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
       √(g.inner x (modelPushedField j V x) (modelPushedField j V x)) ≤ B)
     (hdir : ∀ x ∈ (j : N → M) '' (U ∩ j.source),
-      ∀ u ∈ inwardMinimizingDirections (I := I) g hEnorm (j n) x,
+      ∀ u ∈ Comparison.Soul.inwardMinimizingDirections (I := I) g hEnorm (j n) x,
         g.inner x (modelPushedField j V x) u ≤ -α)
     (hmargin : ε * B < α) :
     ∃ Hs : ℝ → Diffeomorph I I M M ∞,
@@ -356,5 +423,207 @@ theorem exists_realDoubleModel_outward_neighborhood :
     (contMDiff_id.sub contMDiff_const).contMDiffOn hdef hout
   erw [htwo] at hc
   simpa only [id_eq] using hc
+
+end DifferentialGeometry.Geometry.Collapse
+
+open Set Filter Bundle
+open scoped Manifold ContDiff Topology ENNReal
+
+namespace DifferentialGeometry
+
+section Metric
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {N M : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
+
+theorem radial_lt_fifth_of_compact_model [CompactSpace N] [Nonempty N] [ConnectedSpace M]
+    [T2Space M] (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
+    (j : PartialDiffeomorph I I N M ∞) (hsrc : j.source = univ)
+    (hupper : ∀ z (v : TangentSpace I z),
+      g.inner (j z) (mfderiv I I (j : N → M) z v) (mfderiv I I (j : N → M) z v) ≤
+        4 * h.inner z v v)
+    (n : N) {D R e : ℝ} (hR : 0 < R) (hD0 : 0 ≤ D)
+    (hD : ∀ x, riemannianEDistOf h n x ≤ ENNReal.ofReal D)
+    {η : M → ℝ} (hη : ∀ y, |η y - (riemannianEDistOf g (j n) y).toReal / R| < e)
+    (hsmall : 2 * D / R + e < 1 / 5) (y : M) : η y < 1 / 5 := by
+  have htgt := DifferentialGeometry.Topology.Manifold.partialDiffeomorph_target_eq_univ_of_compactSpace j hsrc
+  obtain ⟨x, -, rfl⟩ : y ∈ j.toPartialEquiv '' j.source := by
+    rw [j.toPartialEquiv.image_source_eq_target, htgt]
+    exact mem_univ y
+  have hd := DifferentialGeometry.Geometry.Metric.Comparison.riemannianEDistOf_map_le_two_mul h g j hsrc hupper n x
+  have hle : (riemannianEDistOf g (j n) (j x)).toReal ≤ 2 * D := by
+    have h2 : riemannianEDistOf g (j n) (j x) ≤ ENNReal.ofReal (2 * D) := by
+      calc riemannianEDistOf g (j n) (j x) ≤ 2 * riemannianEDistOf h n x := hd
+        _ ≤ 2 * ENNReal.ofReal D := by gcongr; exact hD x
+        _ = ENNReal.ofReal (2 * D) := by
+          rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_ofNat]
+    exact ENNReal.toReal_le_of_le_ofReal (by positivity) h2
+  have hdiv : (riemannianEDistOf g (j n) (j x)).toReal / R ≤ 2 * D / R :=
+    div_le_div_of_nonneg_right hle hR.le
+  have habs := (abs_lt.mp (hη (j x))).2
+  linarith
+
+theorem exists_scale_two_mul_div_add_lt {D e R₀ : ℝ} (he : e < 1 / 5) :
+    ∃ R : ℝ, R₀ < R ∧ 0 < R ∧ 2 * D / R + e < 1 / 5 := by
+  set c := 1 / 5 - e with hc
+  have hc0 : 0 < c := by rw [hc]; linarith
+  refine ⟨max R₀ 0 + 2 * |D| / c + 1, ?_, ?_, ?_⟩
+  · have : 0 ≤ 2 * |D| / c := by positivity
+    linarith [le_max_left R₀ 0]
+  · have : 0 ≤ 2 * |D| / c := by positivity
+    linarith [le_max_right R₀ 0]
+  · set R := max R₀ 0 + 2 * |D| / c + 1 with hRdef
+    have hR0 : 0 < R := by
+      have : 0 ≤ 2 * |D| / c := by positivity
+      linarith [le_max_right R₀ 0]
+    have hgt : 2 * |D| / c < R := by linarith [le_max_right R₀ 0]
+    have h1 : 2 * |D| < R * c := (div_lt_iff₀ hc0).mp hgt
+    have h2 : 2 * D / R < c := by
+      rw [div_lt_iff₀ hR0]
+      linarith [le_abs_self D]
+    linarith
+
+end Metric
+
+end DifferentialGeometry
+
+open Bundle Manifold Set Real Filter
+open scoped Topology ContDiff Manifold
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+
+theorem exists_radial_cutoff_of_band {M : Type*} [MetricSpace M] [ChartedSpace H M]
+    [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M) (p : M) {F : M → ℝ} {ε e : ℝ}
+    (hε : 0 ≤ ε) (hFc : Continuous F) (hclose : ∀ x, |F x - Metric.infDist x {p}| < e)
+    (hgrad : ∀ q ∈ {x : M | 1 / 10 ≤ dist x p ∧ dist x p ≤ 10},
+      Real.sqrt (g.inner q (gradFun g F q) (gradFun g F q)) ≤ 1 + ε)
+    (hsub : F ⁻¹' Icc (1 / 5 : ℝ) 2 ⊆ {x : M | 1 / 10 ≤ dist x p ∧ dist x p ≤ 10})
+    {O' : Set M} (hO' : IsOpen O') (hband : F ⁻¹' Icc (1 / 5 : ℝ) 2 ⊆ O')
+    (hFO' : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F O') :
+    ∃ L : ℝ, 0 ≤ L ∧ (∀ t, |deriv (annularCutoff cutoffProfile) t| ≤ L) ∧
+      ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => annularCutoff cutoffProfile (F x)) ∧
+      (∀ x, annularCutoff cutoffProfile (F x) ∈ Icc (0 : ℝ) 1) ∧
+      (∀ x, F x ∈ Icc (3 / 10 : ℝ) (4 / 5) → annularCutoff cutoffProfile (F x) = 1) ∧
+      tsupport (fun x => annularCutoff cutoffProfile (F x)) ⊆
+        {x : M | 1 / 5 - e < dist x p ∧ dist x p < 9 / 10 + e} ∧
+      ∀ q, Real.sqrt (g.inner q (gradFun g (fun x => annularCutoff cutoffProfile (F x)) q)
+        (gradFun g (fun x => annularCutoff cutoffProfile (F x)) q)) ≤ L * (1 + ε) := by
+  obtain ⟨L, hL0, hL⟩ := exists_abs_deriv_annularCutoff_le cutoffProfile_contDiff
+    fun _ ht => cutoffProfile_eq_zero ht
+  have hclose' : ∀ x, |F x - dist x p| < e := fun x => by
+    simpa only [Metric.infDist_singleton] using hclose x
+  have hsmall : F ⁻¹' Icc (1 / 5 : ℝ) (9 / 10) ⊆ F ⁻¹' Icc (1 / 5 : ℝ) 2 :=
+    fun x hx => ⟨hx.1, hx.2.trans (by norm_num)⟩
+  obtain ⟨h1, h2, h3, h4, h5⟩ := DifferentialGeometry.Analysis.annularCutoff_comp_radial cutoffProfile_contDiff
+    cutoffProfile_mem_Icc (fun _ ht => cutoffProfile_eq_one ht)
+    (fun _ ht => cutoffProfile_eq_zero ht) g p hε hFc hO' hFO' (hsmall.trans hband) hclose'
+    (fun q hq => hgrad q (hsub (hsmall hq))) hL
+  exact ⟨L, hL0, hL, h1, h2, h3, h4, h5⟩
+
+variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+
+theorem exists_scale_eventually_cone_radial_witnesses
+    {M : ℕ → Type*} [mM : ∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
+    [∀ i, IsManifold I ∞ (M i)] [∀ i, SigmaCompactSpace (M i)] [∀ i, CompleteSpace (M i)]
+    (g : ∀ i, SmoothRiemannianMetric I (M i))
+    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
+    {N : Type*} [mN : MetricSpace N] {p : ∀ i, M i} {n : N} (hGH : PointedGHConverges p n)
+    {C : Type*} [MetricSpace C] {o : C} (Hc : DifferentialGeometry.Geometry.Metric.RadialConeData o)
+    (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox N C (mN.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+    (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
+    (hsec : ∀ i, ∀ y ∈ Metric.ball (p i) (Hb i),
+      Comparison.SectionalBoundedBelowAt (g i) y (-((Hb i)⁻¹ ^ 2)))
+    {δ ε e : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (hε1 : ε < 1) (he : 0 < e)
+    (he1 : e < 1 / 40) :
+    ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R → ∀ᶠ i in atTop,
+      Nonempty (@KleinerLottApproximation.KleinerLottApprox (M i) C ((mM i).rescale R⁻¹ (inv_pos.mpr hR)) _ (p i) o δ) ∧
+      (letI := (mM i).rescale R⁻¹ (inv_pos.mpr hR)
+      let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (g i)
+      ∃ F : M i → ℝ, LipschitzWith (Real.toNNReal (1 + ε)) F ∧
+        (∃ O : Set (M i), IsOpen O ∧ {x : M i | 1 / 10 ≤ dist x (p i) ∧ dist x (p i) ≤ 10} ⊆ O ∧
+          ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F O) ∧
+        (∀ x, |F x - Metric.infDist x {p i}| < e) ∧
+        (∀ x, x ∉ {x : M i | 1 / 20 < dist x (p i) ∧ dist x (p i) < 20} →
+          F x = Metric.infDist x {p i}) ∧
+        (∀ x y, |(F x - Metric.infDist x {p i}) - (F y - Metric.infDist y {p i})| ≤
+          ε * dist x y) ∧
+        (∀ x, 0 ≤ F x) ∧ F (p i) = 0 ∧
+        (∀ q ∈ {x : M i | 1 / 10 ≤ dist x (p i) ∧ dist x (p i) ≤ 10},
+          1 - ε ≤ Real.sqrt (gR.inner q (gradFun gR F q) (gradFun gR F q)) ∧
+            Real.sqrt (gR.inner q (gradFun gR F q) (gradFun gR F q)) ≤ 1 + ε) ∧
+        (∀ x, F x ∈ Icc (1 / 5 : ℝ) 2 → 1 / 5 - e < dist x (p i) ∧ dist x (p i) < 2 + e) ∧
+        F ⁻¹' Icc (1 / 5 : ℝ) 2 ⊆ {x : M i | 1 / 10 ≤ dist x (p i) ∧ dist x (p i) ≤ 10} ∧
+        (∃ O' : Set (M i), IsOpen O' ∧ F ⁻¹' Icc (1 / 5 : ℝ) 2 ⊆ O' ∧
+          ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F O' ∧ ∀ q ∈ O', gradFun gR F q ≠ 0) ∧
+        ∃ L : ℝ, 0 ≤ L ∧ (∀ t, |deriv (annularCutoff cutoffProfile) t| ≤ L) ∧
+          ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => annularCutoff cutoffProfile (F x)) ∧
+          (∀ x, annularCutoff cutoffProfile (F x) ∈ Icc (0 : ℝ) 1) ∧
+          (∀ x, F x ∈ Icc (3 / 10 : ℝ) (4 / 5) → annularCutoff cutoffProfile (F x) = 1) ∧
+          tsupport (fun x => annularCutoff cutoffProfile (F x)) ⊆
+            {x : M i | 1 / 5 - e < dist x (p i) ∧ dist x (p i) < 9 / 10 + e} ∧
+          ∀ q, Real.sqrt (gR.inner q (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)
+            (gradFun gR (fun x => annularCutoff cutoffProfile (F x)) q)) ≤ L * (1 + ε)) := by
+  set δ₂ : ℝ := radialSmoothingConeError (ε / 4) / 2 with hδ₂def
+  have hrs : 0 < radialSmoothingConeError (ε / 4) := radialSmoothingConeError_pos (by positivity)
+  have hrs1 : radialSmoothingConeError (ε / 4) ≤ 1 / 600 := min_le_left _ _
+  have hδ₂0 : 0 < δ₂ := by positivity
+  have hδ₂1 : δ₂ < 1 := by linarith
+  have hδ₂r : δ₂ < radialSmoothingConeError (ε / 4) := by linarith
+  have hτ (d : ℝ) (hd : 0 < d) (hd1 : d < 1) :
+      0 < min (d / 100) (1 / (2 * (2 * (d⁻¹ + d) + 4))) ∧
+        min (d / 100) (1 / (2 * (2 * (d⁻¹ + d) + 4))) < 1 :=
+    ⟨lt_min (by positivity) (by positivity),
+      lt_of_le_of_lt (min_le_left _ _) (by linarith)⟩
+  obtain ⟨R₁, hR₁⟩ := hcone _ (hτ δ hδ hδ1).1 (hτ δ hδ hδ1).2
+  obtain ⟨R₂, hR₂⟩ := hcone _ (hτ δ₂ hδ₂0 hδ₂1).1 (hτ δ₂ hδ₂0 hδ₂1).2
+  refine ⟨max (max R₁ R₂) 1, lt_of_lt_of_le one_pos (le_max_right _ _), fun R hR hRR => ?_⟩
+  have hR₁R : R₁ ≤ R := le_trans (le_max_left _ _) (le_trans (le_max_left _ _) hRR)
+  have hR₂R : R₂ ≤ R := le_trans (le_max_right _ _) (le_trans (le_max_left _ _) hRR)
+  have h1 := eventually_riemannian_rescaled_approx_fixed_target g hmetric hGH R hR hδ hδ1
+    (hR₁ R hR hR₁R).some
+  have h2 := eventually_riemannian_rescaled_approx_fixed_target g hmetric hGH R hR hδ₂0 hδ₂1
+    (hR₂ R hR hR₂R).some
+  filter_upwards [h1, h2, hHb.eventually_ge_atTop (400 * R)] with i hi1 hi2 hiH
+  refine ⟨hi1.2, ?_⟩
+  obtain ⟨φ⟩ := hi2.2
+  have hsecR : ∀ y ∈ Metric.ball (p i) (400 * R),
+      Comparison.SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * R⁻¹ ^ 2)) := by
+    intro y hy
+    have h60 : 60 * R ≤ Hb i := by linarith
+    have h60R : 0 < 60 * R := by positivity
+    have hinv : (Hb i)⁻¹ ≤ (60 * R)⁻¹ := inv_anti₀ h60R h60
+    have hsq : (Hb i)⁻¹ ^ 2 ≤ (60 * R)⁻¹ ^ 2 :=
+      pow_le_pow_left₀ (inv_nonneg.mpr (h60R.le.trans h60)) hinv 2
+    refine (hsec i y (_root_.Metric.ball_subset_ball (by linarith) hy)).mono ?_
+    have hid : (60 * R)⁻¹ ^ 2 = (1 / 60) ^ 2 * R⁻¹ ^ 2 := by
+      rw [mul_inv, ← mul_pow, one_div]
+    linarith
+  obtain ⟨F, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad, hrng, hsub, O', hO', hband, hFO',
+      hne⟩ :=
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_radialFunction_of_kleinerLottApprox_at_scale (g i) (hmetric i) hR φ Hc hsecR hε hε1
+      hδ₂r he he1
+  let := (mM i).rescale R⁻¹ (inv_pos.mpr hR)
+  obtain ⟨L, hL0, hL, hc1, hc2, hc3, hc4, hc5⟩ :=
+    exists_radial_cutoff_of_band (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (g i))
+      (p i) hε.le hFlip.continuous hclose (fun q hq => (hgrad q hq).2) hsub hO' hband hFO'
+  exact ⟨F, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad, hrng, hsub,
+    ⟨O', hO', hband, hFO', hne⟩, L, hL0, hL, hc1, hc2, hc3, hc4, hc5⟩
 
 end DifferentialGeometry.Geometry.Collapse

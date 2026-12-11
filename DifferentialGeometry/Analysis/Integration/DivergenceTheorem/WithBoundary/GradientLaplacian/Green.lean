@@ -1,13 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
 
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,10 +12,10 @@ open Bundle Manifold Set MeasureTheory
 open scoped Manifold Topology ContDiff Matrix
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry
-namespace Integral
-namespace DivergenceTheorem
-namespace WithBoundary
+namespace DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian
+
+
+
 
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 
@@ -27,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -52,10 +49,10 @@ theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
   have hX_int : tsupport (X : ∀ x, TangentSpace I x) ⊆ I.interior M :=
     tsupport_grad_g_with_boundary_section_subset_interior (I := I) g hh hh_int
   have h_ibp :=
-    integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary
+    Divergence.integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary
       (I := I) g hf hf_int X hX_cs hX_int
   have hLHS_eq : ∀ x : M,
-      tangentSectionAction (I := I) X f x =
+      DirectionalDerivative.tangentSectionAction (I := I) X f x =
         g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x) := by
     intro x
     rw [tangentSectionAction_grad_g_with_boundary_eq_inner (I := I) g X x]
@@ -63,59 +60,17 @@ theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
       g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
     exact g.symm x _ _
   have hRHS_eq : ∀ x : M,
-      f x * divergenceGWithBoundary (I := I) g X x =
+      f x * Divergence.divergenceGWithBoundary (I := I) g X x =
         f x * ΔGWithBoundary (I := I) g hh hh_int x := by
     intro x; rfl
-  have hLHS_int : ∫ x, tangentSectionAction (I := I) X f x
+  have hLHS_int : ∫ x, DirectionalDerivative.tangentSectionAction (I := I) X f x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ x, g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
     integral_congr_ae (Filter.Eventually.of_forall hLHS_eq)
-  have hRHS_int : ∫ x, f x * divergenceGWithBoundary (I := I) g X x
+  have hRHS_int : ∫ x, f x * Divergence.divergenceGWithBoundary (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ x, f x * ΔGWithBoundary (I := I) g hh hh_int x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integral_congr_ae (Filter.Eventually.of_forall hRHS_eq)
-  rw [← hLHS_int, h_ibp, hRHS_int]
-
-private theorem integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary'
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    {f h : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hh : ContMDiff I 𝓘(ℝ, ℝ) ∞ h)
-    (hf_int : tsupport f ⊆ I.interior M) (hh_int : tsupport h ⊆ I.interior M)
-    (hf_support : HasCompactSupport f) :
-    ∫ x, g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      -∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  set X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    gradGWithBoundarySection (I := I) g hf hf_int with hX_def
-  have hX_cs : HasCompactSupport X :=
-    hasCompactSupport_grad_g_with_boundary_section (I := I) g hf hf_int hf_support
-  have hX_int : tsupport (X : ∀ x, TangentSpace I x) ⊆ I.interior M :=
-    tsupport_grad_g_with_boundary_section_subset_interior (I := I) g hf hf_int
-  have h_ibp :=
-    integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_boundary
-      (I := I) g hh hh_int X hX_cs hX_int
-  have hLHS_eq : ∀ x : M,
-      tangentSectionAction (I := I) X h x =
-        g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x) := by
-    intro x
-    rw [tangentSectionAction_grad_g_with_boundary_eq_inner (I := I) g X x]
-    rfl
-  have hRHS_eq : ∀ x : M,
-      h x * divergenceGWithBoundary (I := I) g X x =
-        h x * ΔGWithBoundary (I := I) g hf hf_int x := by
-    intro x; rfl
-  have hLHS_int : ∫ x, tangentSectionAction (I := I) X h x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫ x, g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g h x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integral_congr_ae (Filter.Eventually.of_forall hLHS_eq)
-  have hRHS_int : ∫ x, h x * divergenceGWithBoundary (I := I) g X x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
     integral_congr_ae (Filter.Eventually.of_forall hRHS_eq)
   rw [← hLHS_int, h_ibp, hRHS_int]
@@ -133,8 +88,15 @@ theorem integral_smul_laplacian_sub_eq_zero_with_boundary
   have hh_cs : HasCompactSupport h := HasCompactSupport.of_compactSpace _
   have h1 := integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
     (I := I) g hf hh hf_int hh_int hh_cs
-  have h2 := integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary'
-    (I := I) g hf hh hf_int hh_int hf_cs
+  have h1sym :
+      ∫ x, g.inner x (gradFun (I := I) g h x) (gradFun (I := I) g f x)
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
+        -∫ x, f x * ΔGWithBoundary (I := I) g hh hh_int x
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+    rw [← h1]
+    exact integral_congr_ae (Filter.Eventually.of_forall fun x => g.symm x _ _)
+  have h2 := integral_inner_grad_eq_neg_integral_smul_laplacian_with_boundary
+    (I := I) g hh hf hh_int hf_int hf_cs
   have h_eq : ∫ x, f x * ΔGWithBoundary (I := I) g hh hh_int x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
         ∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
@@ -143,7 +105,7 @@ theorem integral_smul_laplacian_sub_eq_zero_with_boundary
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
           -∫ x, h x * ΔGWithBoundary (I := I) g hf hf_int x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-      rw [← h1, h2]
+      rw [← h1sym, h2]
     linarith
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
@@ -166,7 +128,7 @@ theorem integral_smul_laplacian_sub_eq_zero_with_boundary
   rw [integral_sub h_int_fΔh h_int_hΔf]
   rw [h_eq, sub_self]
 
-end WithBoundary
-end DivergenceTheorem
-end Integral
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian

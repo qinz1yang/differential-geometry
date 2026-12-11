@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietoris
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
+public import DifferentialGeometry.Topology.Homology.RelativeCochainMayerVietoris
+
+public section
 
 noncomputable section
 

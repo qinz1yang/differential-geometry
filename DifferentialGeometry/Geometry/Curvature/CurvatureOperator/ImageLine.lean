@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
-import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.EndomorphismNaturality
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ParallelImage
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,10 +12,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -51,48 +54,14 @@ theorem curvatureOperatorImage_isParallel_of_kernel_isParallel
       (fun x => curvatureOperatorKernelAt (I := I) g x ⟨A x, hA x⟩)) :
     IsParallelContinuousAlternatingSubmoduleFamily g
       (fun x => curvatureOperatorImageAt (I := I) g x ⟨A x, hA x⟩) := by
-  dsimp only [IsParallelContinuousAlternatingSubmoduleFamily]
-  intro gamma hgamma a b hab
-  let e := Riemannian.Variation.parallelTransportLinearEquivBetween
-    (I := I) g gamma hgamma hab
-  let F := e.toContinuousLinearEquiv.continuousAlternatingMapCongrLeft
-    (ι := Fin 2) (F := Real)
-  let basisA := Module.finBasis Real (TangentSpace I (gamma a))
-  let _ : FiniteDimensional Real
-      (TangentSpace I (gamma a) [⋀^Fin 2]→L[Real] Real) :=
-    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2) basisA)
-      |>.finiteDimensional_of_finite
-  let basisB := Module.finBasis Real (TangentSpace I (gamma b))
-  let _ : FiniteDimensional Real
-      (TangentSpace I (gamma b) [⋀^Fin 2]→L[Real] Real) :=
-    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2) basisB)
-      |>.finiteDimensional_of_finite
-  change Submodule.map F.toLinearMap
-      (curvatureOperatorImageAt (I := I) g (gamma a)
-        ⟨A (gamma a), hA (gamma a)⟩) =
-    curvatureOperatorImageAt (I := I) g (gamma b)
-      ⟨A (gamma b), hA (gamma b)⟩
-  rw [curvatureOperatorImageAt_eq_orthogonal_kernel,
-    curvatureOperatorImageAt_eq_orthogonal_kernel]
-  calc
-    Submodule.map F.toLinearMap
-        ((twoFormMetricData (I := I) g (gamma a)).orthogonal
-          (curvatureOperatorKernelAt (I := I) g (gamma a)
-            ⟨A (gamma a), hA (gamma a)⟩)) =
-      (twoFormMetricData (I := I) g (gamma b)).orthogonal
-        (Submodule.map F.toLinearMap
-          (curvatureOperatorKernelAt (I := I) g (gamma a)
-            ⟨A (gamma a), hA (gamma a)⟩)) := by
-      apply MetricFiberData.map_orthogonal_of_inner_eq
-      intro u v
-      apply twoFormMetricData_inner_congrLeft
-      intro X Y
-      exact Riemannian.Variation.parallelTransportLinearEquivBetween_inner
-        (I := I) g gamma hgamma hab X Y
-    _ = (twoFormMetricData (I := I) g (gamma b)).orthogonal
-        (curvatureOperatorKernelAt (I := I) g (gamma b)
-          ⟨A (gamma b), hA (gamma b)⟩) := by
-      rw [hkernel gamma hgamma hab]
+  have hker : IsParallelContinuousAlternatingSubmoduleFamily g
+      (fun x => (curvatureOperatorEndomorphismAt (I := I) g x
+        ⟨A x, hA x⟩).ker) := by
+    simpa only [curvatureOperatorEndomorphismAt_ker] using hkernel
+  exact is_parallel_image_of_is_parallel_kernel g
+    (fun x => curvatureOperatorEndomorphismAt (I := I) g x ⟨A x, hA x⟩)
+    (fun x => curvatureOperatorEndomorphismAt_isSymmetric g x ⟨A x, hA x⟩)
+    hker
 
 omit [CompleteSpace E] in
 theorem exists_smooth_parallel_curvatureOperatorImageLine
@@ -116,7 +85,7 @@ theorem exists_smooth_parallel_curvatureOperatorImageLine
   apply exists_smooth_parallel_contractionAnnihilator hE g K rfl
   intro gamma hgamma a b hab
   change Submodule.map
-      (((Riemannian.Variation.parallelTransportLinearEquivBetween
+      (((ParallelTransport.Construction.parallelTransportLinearEquivBetween
         (I := I) g gamma hgamma hab).toContinuousLinearEquiv
           |>.continuousAlternatingMapCongrLeft (ι := Fin 2)).toLinearMap)
       (curvatureOperatorImageAt (I := I) g (gamma a)

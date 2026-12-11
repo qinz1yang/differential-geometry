@@ -1,34 +1,32 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold NNReal Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private RetainedCoreHistory.exists_spatial_crossing_bad_point
-  RetainedCoreHistory.le_static_scale_of_neckRadius_le
-  RetainedCoreHistory.metricScalarAt_extendAt_eq
-  RetainedCoreHistory.exists_spatialCanonicalWitness_of_extendAt from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (exists_spatial_crossing_bad_point le_static_scale_of_neckRadius_le metricScalarAt_extendAt_eq exists_spatialCanonicalWitness_of_extendAt)
 
-/-- The crossing accuracy ceiling and spatial coefficient precede the initial
-metric. The later finite-horizon packet retains all original records and bounds. -/
 theorem exists_uniform_spatialCrossingContinuation :
   ∃ εbar : ℝ, 0 < εbar ∧ εbar ≤ coneAccuracy ∧
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
   ∃ Cx : ℝ, 1 ≤ Cx ∧
-  ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric),
+  ∀ (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric),
   ∀ B : ℝ, 0 < B →
   ∀ (C1 C2 τmin : ℝ) (Ctime Cgrad : ℝ≥0), 1 ≤ C1 → 1 ≤ C2 → 0 < τmin →
   ∀ (C1s C2s Cs : ℝ), 1 ≤ C1s → 1 ≤ C2s → 1 ≤ Cs →
-  ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ : ℝ), 0 < κ → Perelman.AdmissiblePinchingFunction phi → 0 < θ →
+  ∀ (κ : ℝ) (phi : ℝ → ℝ) (θ : ℝ), 0 < κ → DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → 0 < θ →
   ∃ (Dcap θcap q₀ : ℝ) (mcap : ℕ), 0 < Dcap ∧ θcap < 1 ∧ 0 < q₀ ∧
   ∀ qcan : ℝ, q₀ ≤ qcan →
   ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
@@ -61,8 +59,8 @@ theorem exists_uniform_spatialCrossingContinuation :
             qs < (H.toHistory.event j).incoming.flow.scalar t y →
             (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ →
             ¬ H.CapWindowPoint records j.castSucc y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness
-                ((H.toHistory.event j).incoming.flow.base.metric t) ε Cx Cx y,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+                ((H.toHistory.event j).incoming.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε) ∧
       ∀ (s : ℝ)
         (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -86,11 +84,11 @@ theorem exists_uniform_spatialCrossingContinuation :
             qs < G.flow.scalar t y →
             G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ →
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t Dcap θcap →
-            ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε Cx Cx y,
+            ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε Cx Cx y,
               W.capTubeHasNeckChart ε
  := by
   obtain ⟨epsW, hepsW, hX5⟩ :=
-    ObservedHistory.exists_eventually_spatialCanonicalWitness_of_isTracedRegion.{u}
+    EventData.ObservedHistory.exists_eventually_spatialCanonicalWitness_of_isTracedRegion.{u}
   refine ⟨min coneAccuracy (min epsW (min crossingNeckAccuracy.{u} crossingWindowNeckAccuracy.{u})),
     lt_min coneAccuracy_pos (lt_min hepsW (lt_min crossingNeckAccuracy_pos
       crossingWindowNeckAccuracy_pos)), min_le_left _ _, ?_⟩
@@ -103,15 +101,13 @@ theorem exists_uniform_spatialCrossingContinuation :
     hεbar.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
   obtain ⟨C, hC1, hX5⟩ := hX5 ε hε hε11 hεW
   refine ⟨C, hC1, ?_⟩
-  intro P₀ g₀
-  intro B hB C1 C2 τmin Ctime Cgrad hC1le hC2le hτle C1s C2s Cs hC1s hC2s hCs κ phi θ hκ hphi
-    hθ
+  intro P₀ g₀ B hB C1 C2 τmin Ctime Cgrad hC1le hC2le hτle C1s C2s Cs hC1s hC2s hCs κ phi θ hκ hphi hθ
   by_contra hneg
   push Not at hneg
   choose qcan hqcan hneg using fun n : ℕ =>
     hneg ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ((n : ℝ) + 1) (n + 2) (by positivity) (by
         have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
-        linarith) (by positivity)
+        exact sub_lt_self _ this) (by positivity)
   have hq0 : ∀ n : ℕ, 0 < qcan n := fun n =>
     (by positivity : (0 : ℝ) < (n : ℝ) + 1).trans_le (hqcan n)
   have hpack : ∀ n : ℕ, ∃ (H : RetainedCoreHistory.{u}) (s : ℝ)
@@ -140,17 +136,17 @@ theorem exists_uniform_spatialCrossingContinuation :
       (0 < η ∧ t₀ + η < s ∧ G.DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t₀ + η) ∧
         (∀ t' ∈ Icc t₀ (t₀ + η), ∀ x, G.flow.scalar t' x * η ≤ 1 / ((n : ℝ) + 1) ∧
           |G.flow.scalar t' x - G.flow.scalar t₀ x| ≤ qcan n / 4 ∧
-          ∀ v : TangentSpace ThreeModel x,
-            (G.flow.base.metric t').inner x v v ≤
-              Real.exp 1 * (G.flow.base.metric t₀).inner x v v ∧
-            (G.flow.base.metric t₀).inner x v v ≤
-              Real.exp 1 * (G.flow.base.metric t').inner x v v) ∧
+          ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x,
+            (G.flow.metric t').inner x v v ≤
+              Real.exp 1 * (G.flow.metric t₀).inner x v v ∧
+            (G.flow.metric t₀).inner x v v ≤
+              Real.exp 1 * (G.flow.metric t').inner x v v) ∧
         ∀ i b, ((records i).static b).neck.scale * η ≤ 1 / ((n : ℝ) + 2)) ∧
       (H.time (Fin.last H.eventCount) < t ∧ t₀ ≤ t ∧ t < t₀ + η ∧ qcan n < G.flow.scalar t y ∧
         G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
         ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
           (1 - 1 / ((n : ℝ) + 2))) ∧
-      ¬ ∃ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+      ¬ ∃ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
         W.capTubeHasNeckChart ε := by
     intro n
     have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
@@ -173,7 +169,7 @@ theorem exists_uniform_spatialCrossingContinuation :
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.base.metric t)
+            ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness ((H.toHistory.event j).incoming.flow.metric t)
               ε C C y, ¬ W.capTubeHasNeckChart ε)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
@@ -208,7 +204,7 @@ theorem exists_uniform_spatialCrossingContinuation :
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
-            ∀ W : SpatialCanonicalWitness (G.flow.base.metric t) ε C C y,
+            ∀ W : DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness (G.flow.metric t) ε C C y,
               ¬ W.capTubeHasNeckChart ε)
           (ζ := 1 / ((n : ℝ) + 1)) (ζ' := qcan n / 4) (ς := 1 / ((n : ℝ) + 2)) (by positivity)
           (div_pos (hq0 n) (by norm_num)) (by positivity) hη₃ (hq0 n).le ht₀ hdb hdOn
@@ -225,19 +221,21 @@ theorem exists_uniform_spatialCrossingContinuation :
         fun ⟨W, hW⟩ => hcl W hW⟩
   choose H s G p p₀ records δb ρb qs t₀ η t y hH hG hrec hq hpar hscale hpinch hslabs hbefore
     hsliver hbad hclause using hpack
+  let R : ℕ → ℝ := fun n => (G n).flow.scalar (t n) (y n)
   have hts : ∀ n, t n < s n := fun n => (hbad n).2.2.1.trans (hsliver n).2.1
-  have hRpos : ∀ n, 0 < (G n).flow.scalar (t n) (y n) := fun n =>
+  have hRpos : ∀ n, 0 < R n := fun n =>
     (lt_of_lt_of_le (by positivity) (hq n).1).trans (hbad n).2.2.2.1
   have hR := RetainedCoreHistory.tendsto_scalar_at_bad_point_atTop hq hbad
   have hRt := RetainedCoreHistory.tendsto_scalar_mul_time_atTop_of_inCutoffClass (B := fun _ => B)
     hH G (fun n => (hG n).2) y (fun n => ⟨(hbad n).1.le, hts n⟩) hR
-  have hgap : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * (t n - t₀ n)) atTop (𝓝 0) := by
-    have hup : ∀ n, (G n).flow.scalar (t n) (y n) * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
+  have hgap : Tendsto (fun n => R n * (t n - t₀ n)) atTop (𝓝 0) := by
+    have hup : ∀ n, R n * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
       intro n
       have h1 := ((hsliver n).2.2.2.1 (t n) ⟨(hbad n).2.1, (hbad n).2.2.1.le⟩ (y n)).1
-      have hgap : t n - t₀ n ≤ η n := by linarith [(hbad n).2.2.1]
+      have hgap : t n - t₀ n ≤ η n :=
+        (sub_le_iff_le_add).mpr ((hbad n).2.2.1.le.trans_eq (add_comm _ _))
       exact (mul_le_mul_of_nonneg_left hgap (hRpos n).le).trans h1
-    have hlow : ∀ n, 0 ≤ (G n).flow.scalar (t n) (y n) * (t n - t₀ n) := fun n =>
+    have hlow : ∀ n, 0 ≤ R n * (t n - t₀ n) := fun n =>
       mul_nonneg (hRpos n).le (sub_nonneg.mpr (hbad n).2.1)
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
       tendsto_one_div_add_atTop_nhds_zero_nat hlow hup
@@ -256,27 +254,23 @@ theorem exists_uniform_spatialCrossingContinuation :
   have hlt : ∀ n, (K n).toHistory.time ((K n).toHistory.activeStage (τ n)) < (τ n : ℝ) :=
     fun n => by rw [htime n]; exact (hbad n).1
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = (G n).flow.scalar (t n) (y n) :=
+      ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = R n :=
     fun n => RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
       (hbad n).1 (hts n) (y n) (ŷ n) (hŷ n)
   have hdin := fun n => (H n).derivativeBound_inputs_extendAt (hH n).2.1 (G n) (hG n).2 (hbad n).1
     (hts n) (hq0 n).le (hslabs n).2.1
     ((G n).derivativeBoundBefore_mono (hbad n).2.2.1.le (hsliver n).2.2.1)
-  obtain ⟨ψ, hψ, hdich⟩ := exists_strictMono_maximal_depth
-    (fun σ T => ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-      (fun n => (G n).flow.scalar (t n) (y n)) σ T)
-    (fun _ _ _ hT' hle h => ObservedHistory.DepthExtendable.mono_depth h hRpos hT' hle)
-    (fun _ _ _ hψ h => ObservedHistory.DepthExtendable.comp h hψ)
-    (fun _ _ _ hσ h => ObservedHistory.DepthExtendable.congr h hσ) id
+  obtain ⟨σ, hσ, hdich⟩ := exists_strictMono_maximal_depth
+    (fun σ T => EventData.ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
+      (fun n => R n) σ T)
+    (fun _ _ _ hT' hle h => EventData.ObservedHistory.DepthExtendable.mono_depth h hRpos hT' hle)
+    (fun _ _ _ hψ h => EventData.ObservedHistory.DepthExtendable.comp h hψ)
+    (fun _ _ _ hσ h => EventData.ObservedHistory.DepthExtendable.congr h hσ) id
     (RetainedCoreHistory.exists_subseq_depthExtendable_pos hε hεcone hκ hphi hCs hH hG hrec hq
       hpar hscale (fun _ => le_rfl) hpinch hslabs hbefore hsliver hbad hεN id strictMono_id ŷ hŷ)
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
-  · obtain ⟨σ, hσ, hall⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-          (fun n => (G n).flow.scalar (t n) (y n)) σ T :=
-      ⟨ψ, hψ, hall⟩
-    obtain ⟨ψ₃, hψ₃, hev⟩ := hX5 (fun m => (K (σ m)).toHistory) (fun m => τ (σ m))
-      (fun m => ŷ (σ m)) (fun m => (G (σ m)).flow.scalar (t (σ m)) (y (σ m)))
+  · obtain ⟨ψ₃, hψ₃, hev⟩ := hX5 (fun m => (K (σ m)).toHistory) (fun m => τ (σ m))
+      (fun m => ŷ (σ m)) (fun m => R (σ m))
       (fun m => hRpos (σ m)) (fun m => hscal (σ m)) (hR.comp hσ.tendsto_atTop)
       (fun m => hlt (σ m)) (fun A T hA hT => hall T hT A hA) hκ hε
       (t₀ := fun m => t₀ (σ m)) (hgap.comp hσ.tendsto_atTop)
@@ -289,7 +283,7 @@ theorem exists_uniform_spatialCrossingContinuation :
       (C1s := C1s) (C2s := C2s) (Cs := Cs) (Cq := 2) (Ctime := 2 * Ctime)
       (qs := fun m => qs (σ m)) (qcan := fun m => 2 * qcan (σ m))
       (fun m => (hq (σ m)).2.2.trans
-        (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (by linarith)))
+        (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (zero_le_one.trans hCs)))
       (fun m => mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (by norm_num))
       (fun m v hv hvk p hpq => (H (σ m)).exists_spatialCanonicalWitness_extendAt_of_before
         (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2 (hbad (σ m)).1 (hts (σ m)) (hslabs (σ m)).2.2.2.1
@@ -302,14 +296,7 @@ theorem exists_uniform_spatialCrossingContinuation :
     exact hclause (σ (ψ₃ i)) (RetainedCoreHistory.exists_spatialCanonicalWitness_of_extendAt
       (H (σ (ψ₃ i))) (hH (σ (ψ₃ i))).2.1 (G (σ (ψ₃ i))) (hG (σ (ψ₃ i))).2 (hbad (σ (ψ₃ i))).1
       (hts (σ (ψ₃ i))) (y (σ (ψ₃ i))) (ŷ (σ (ψ₃ i))) (hŷ (σ (ψ₃ i))) Wt hWt)
-  · obtain ⟨σ, hσ, hall, hmax⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        (∀ T : ℝ, 0 < T → T < Tstar → ObservedHistory.DepthExtendable (fun n => (K n).toHistory)
-          τ ŷ (fun n => (G n).flow.scalar (t n) (y n)) σ T) ∧
-        ∀ χ : ℕ → ℕ, StrictMono χ → ∀ T : ℝ, Tstar < T →
-          ¬ ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-            (fun n => (G n).flow.scalar (t n) (y n)) (σ ∘ χ) T :=
-      ⟨ψ, hψ, hall, hmax⟩
-    obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
+  · obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
       RetainedCoreHistory.exists_subseq_windowAnchorBound_of_depthExtendable hε hεcone hκ hphi hCs
         hH hG hrec hq hpar hscale hpinch hslabs hbefore hsliver hbad hεWN hσ hT ŷ hŷ hall
     refine hmax ψ₂ hψ₂ (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1)))
@@ -319,9 +306,8 @@ theorem exists_uniform_spatialCrossingContinuation :
       (fun n => (hslabs n).2.1) (fun n => (hbad n).1) hts
       (fun n => (G n).derivativeBoundBefore_mono (hbad n).2.2.1.le (hsliver n).2.2.1)
       (fun n => (hbad n).2.2.2.1) (fun n => (hbad n).2.2.2.2.2) hRt (hσ.comp hψ₂) hT hM ŷ hŷ
-      (fun T hT0 hTT => ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
+      (fun T hT0 hTT => EventData.ObservedHistory.DepthExtendable.comp (hall T hT0 hTT) hψ₂) hanc
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

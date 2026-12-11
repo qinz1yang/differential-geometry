@@ -3,13 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.CompactChainSupport
-import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
-import DifferentialGeometry.Topology.Homology.ConvexComplementFirstHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactChainSupport
+public import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
+public import DifferentialGeometry.Topology.Homology.ConvexComplementFirstHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
+
+public section
 
 open Set Topology
 
@@ -30,7 +33,7 @@ private theorem exists_ball_neighborhood_of_disk
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hDK : D ⊆ K.space := by
     rw [hKsp]
-    exact hDT.trans (openSimplex_subset_convexHull T)
+    exact hDT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   obtain ⟨K', M, -, hK'fin, hMK', hM, hMU, hMnhds⟩ :=
     hKball.isCombinatorialManifoldWithBoundary.exists_isSubdivision_neighborhood
       hD.isPolyhedron.isCompact hDK hU hDU
@@ -61,7 +64,7 @@ theorem IsPLBall.subsingleton_integralFirstHomology_complement
   exact subsingleton_integralFirstHomology_complement_of_bounded_starConvex hp
     ((convex_convexHull ℝ _).starConvex hp) hP.isPolyhedron.isCompact.isBounded
 
-namespace TorusLinking
+
 
 theorem subsingleton_firstHomology_complement_of_isPLDisk
     {Δ : Set (EuclideanSpace ℝ (Fin 3))} (hΔ : IsPLBall 2 Δ) :
@@ -73,6 +76,6 @@ theorem subsingleton_firstHomology_complement_of_isPLDisk
   exact ⟨Nᶜ, fun x hx hNx => hNK hNx hx, compl_subset_compl.mpr hDN,
     hN.subsingleton_integralFirstHomology_complement⟩
 
-end TorusLinking
+
 
 end DifferentialGeometry.Topology.PiecewiseLinear

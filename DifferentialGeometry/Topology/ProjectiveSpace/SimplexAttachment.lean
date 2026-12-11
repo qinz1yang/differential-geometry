@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.DiskAttachment
-import DifferentialGeometry.Topology.Simplex.BallHomeomorphism
-import DifferentialGeometry.Topology.Simplex.AttachmentRelativeHomology
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.DiskAttachment
+public import DifferentialGeometry.Topology.Simplex.AttachmentRelativeHomology
+public import DifferentialGeometry.Topology.Simplex.BallHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,6 @@ def simplexCellMap (n : ℕ) :
       TopCat.of (Projectivization ℝ ((Fin n → ℝ) × ℝ)) :=
   (TopCat.isoOfHomeo (DifferentialGeometry.Simplex.stdSimplexBallHomeomorph n)).hom ≫
     diskCellMap (Fin n → ℝ)
-
 
 @[reassoc]
 theorem boundarySphereHomeomorph_diskBoundaryInclusion (n : ℕ) :
@@ -51,10 +54,10 @@ def simplexRelativeChainMap (n : ℕ) :
         (DifferentialGeometry.Simplex.boundary (Fin (n + 1))) R ⟶
       DifferentialGeometry.Homology.relativeChainComplex (TopCat.of (Projectivization ℝ ((Fin n → ℝ) × ℝ)))
         (Set.range (projectiveCoordinateInclusion (Fin n → ℝ))) R :=
-  DifferentialGeometry.Simplex.Attachment.cellRelativeChainMap R (simplexAttachment_isPushout n)
+  DifferentialGeometry.Simplex.cellRelativeChainMap R (simplexAttachment_isPushout n)
 
 theorem quasiIso_simplexRelativeChainMap (n : ℕ) : QuasiIso (simplexRelativeChainMap R n) :=
-  DifferentialGeometry.Simplex.Attachment.quasiIso_cellRelativeChainMap R (simplexAttachment_isPushout n)
+  DifferentialGeometry.Simplex.quasiIso_cellRelativeChainMap R (simplexAttachment_isPushout n)
 
 @[reassoc (attr := simp)]
 theorem relativeProjection_simplexRelativeChainMap (n : ℕ) :
@@ -63,6 +66,6 @@ theorem relativeProjection_simplexRelativeChainMap (n : ℕ) :
       ((singularChainComplexFunctor (ModuleCat.{0} k)).obj R).map (simplexCellMap n) ≫
         DifferentialGeometry.Homology.relativeProjection (TopCat.of (Projectivization ℝ ((Fin n → ℝ) × ℝ)))
           (Set.range (projectiveCoordinateInclusion (Fin n → ℝ))) R :=
-  DifferentialGeometry.Simplex.Attachment.relativeProjection_cellRelativeChainMap R (simplexAttachment_isPushout n)
+  DifferentialGeometry.Simplex.relativeProjection_cellRelativeChainMap R (simplexAttachment_isPushout n)
 
 end DifferentialGeometry.ProjectiveSpace

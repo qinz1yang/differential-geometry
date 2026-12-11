@@ -1,23 +1,16 @@
-import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
-import DifferentialGeometry.Topology.Manifold.AffineCharts
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+module
 
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Topology.Manifold.AffineCharts
+public import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
 
-
-
-
-
-
+public section
 
 open Set Manifold
 open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology
-
-
-
-
 
 theorem exists_finite_translated_chart_cover
     {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]

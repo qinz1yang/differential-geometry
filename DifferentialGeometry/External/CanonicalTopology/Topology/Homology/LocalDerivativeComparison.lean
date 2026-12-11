@@ -1,13 +1,19 @@
-import DifferentialGeometry.External.CanonicalTopology.Analysis.LocalDerivativeHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalLinearMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Analysis.LocalDerivativeHomotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalLinearMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -159,7 +165,7 @@ private theorem exists_ball_local_homologyMap_eq_det_sign
   let U : Set E := Metric.ball (0 : E) r
   let J := integralLocalHomologyNeighborhoodIso (Module.finrank ℝ E) (0 : E) U
     Metric.isOpen_ball (Metric.mem_ball_self hr)
-  let L := toContinuousMap A
+  let L := ContinuousMap.ofClass A
   have hL : MapsTo L ({0}ᶜ : Set E) ({0}ᶜ : Set E) :=
     fun _ hx h => hx (A.injective (h.trans (map_zero A).symm))
   have hinc : L.comp (singularSubspaceInclusion U) = g := by
@@ -199,7 +205,7 @@ private theorem exists_ball_local_homologyMap_translation_eq_det_sign
             ({(⟨a, Metric.mem_ball_self hr⟩ : Metric.ball a r)}ᶜ : Set _)
             ({f a}ᶜ : Set E),
           (integralRelativeHomologyMap (Module.finrank ℝ E)
-              (toContinuousMap (Homeomorph.subRight (f a)))
+              (ContinuousMap.ofClass (Homeomorph.subRight (f a)))
               (show MapsTo (Homeomorph.subRight (f a)) ({f a}ᶜ : Set E) ({0}ᶜ : Set E)
                 from fun _ hx => sub_ne_zero.mpr hx)).comp
               ((integralRelativeHomologyMap (Module.finrank ℝ E) h hp).comp
@@ -207,7 +213,7 @@ private theorem exists_ball_local_homologyMap_translation_eq_det_sign
                   (Metric.ball a r) Metric.isOpen_ball (Metric.mem_ball_self hr)).inv.hom) =
             (SignType.sign (LinearMap.det A.toLinearMap) : ℤ) •
               integralRelativeHomologyMap (Module.finrank ℝ E)
-                (toContinuousMap (Homeomorph.subRight a))
+                (ContinuousMap.ofClass (Homeomorph.subRight a))
                 (show MapsTo (Homeomorph.subRight a) ({a}ᶜ : Set E) ({0}ᶜ : Set E)
                   from fun _ hx => sub_ne_zero.mpr hx) := by
   let F : E → E := fun x => f (a + x) - f a
@@ -251,8 +257,8 @@ private theorem exists_ball_local_homologyMap_translation_eq_det_sign
     change f (a + ((x : E) - a)) - f a = 0
     rw [hadd]
     exact sub_eq_zero.mpr hxa
-  let S := toContinuousMap (Homeomorph.subRight a)
-  let T := toContinuousMap (Homeomorph.subRight (f a))
+  let S := ContinuousMap.ofClass (Homeomorph.subRight a)
+  let T := ContinuousMap.ofClass (Homeomorph.subRight (f a))
   have hS : MapsTo S ({a}ᶜ : Set E) ({0}ᶜ : Set E) := fun _ hx => sub_ne_zero.mpr hx
   have hT : MapsTo T ({f a}ᶜ : Set E) ({0}ᶜ : Set E) := fun _ hx => sub_ne_zero.mpr hx
   let n := Module.finrank ℝ E
@@ -314,13 +320,13 @@ private theorem integralLocalHomologyOpenPartialHomeomorphIso_translation_eq_det
     (e : OpenPartialHomeomorph E E) (a : E) (ha : a ∈ e.source)
     (A : E ≃L[ℝ] E) (hf : HasFDerivAt e (A : E →L[ℝ] E) a) :
     (integralRelativeHomologyMap (Module.finrank ℝ E)
-        (toContinuousMap (Homeomorph.subRight (e a)))
+        (ContinuousMap.ofClass (Homeomorph.subRight (e a)))
         (show MapsTo (Homeomorph.subRight (e a)) ({e a}ᶜ : Set E) ({0}ᶜ : Set E)
           from fun _ hx => sub_ne_zero.mpr hx)).comp
         (integralLocalHomologyOpenPartialHomeomorphIso (Module.finrank ℝ E) e a ha).hom.hom =
       (SignType.sign (LinearMap.det A.toLinearMap) : ℤ) •
         integralRelativeHomologyMap (Module.finrank ℝ E)
-          (toContinuousMap (Homeomorph.subRight a))
+          (ContinuousMap.ofClass (Homeomorph.subRight a))
           (show MapsTo (Homeomorph.subRight a) ({a}ᶜ : Set E) ({0}ᶜ : Set E)
             from fun _ hx => sub_ne_zero.mpr hx) := by
   obtain ⟨r, hr, hrs, h, hh, hp, hsign⟩ :=
@@ -354,13 +360,13 @@ theorem integralLocalHomologyOpenPartialHomeomorphIso_translation_eq_det_sign
     (e : OpenPartialHomeomorph E E) (a : E) (ha : a ∈ e.source)
     (he : DifferentiableAt ℝ e a) (he' : DifferentiableAt ℝ e.symm (e a)) :
     (integralRelativeHomologyMap (Module.finrank ℝ E)
-        (toContinuousMap (Homeomorph.subRight (e a)))
+        (ContinuousMap.ofClass (Homeomorph.subRight (e a)))
         (show MapsTo (Homeomorph.subRight (e a)) ({e a}ᶜ : Set E) ({0}ᶜ : Set E)
           from fun _ hx => sub_ne_zero.mpr hx)).comp
         (integralLocalHomologyOpenPartialHomeomorphIso (Module.finrank ℝ E) e a ha).hom.hom =
       (SignType.sign (LinearMap.det (fderiv ℝ e a).toLinearMap) : ℤ) •
         integralRelativeHomologyMap (Module.finrank ℝ E)
-          (toContinuousMap (Homeomorph.subRight a))
+          (ContinuousMap.ofClass (Homeomorph.subRight a))
           (show MapsTo (Homeomorph.subRight a) ({a}ᶜ : Set E) ({0}ᶜ : Set E)
             from fun _ hx => sub_ne_zero.mpr hx) := by
   let D := fderiv ℝ e a

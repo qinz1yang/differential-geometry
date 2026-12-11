@@ -1,11 +1,25 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
-open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -14,8 +28,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_ball_subset_of_frontier_gap
     (g : SmoothRiemannianMetric I M) {A V : Set M} (hV : IsOpen V)
     (hAV : closure A ⊆ V) (f : M → ℝ) (hf : ContMDiffOn I 𝓘(ℝ) 1 f V)
@@ -52,7 +66,7 @@ theorem riemannianEDistOf_ball_subset_of_frontier_gap
       ‖mfderiv I 𝓘(ℝ) f (γ s) (mfderiv 𝓘(ℝ) I γ s 1)‖ₑ ≤
         (C : ENNReal) * ‖mfderiv 𝓘(ℝ) I γ s 1‖ₑ := by
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
-    rw [enorm_tangentSpace_vectorSpace]
+    rw [eNorm_tangentSpace_vectorSpace]
     change ‖mvfderiv I f (γ s) (mfderiv 𝓘(ℝ) I γ s 1)‖ₑ ≤
       (C : ENNReal) * ‖mfderiv 𝓘(ℝ) I γ s 1‖ₑ
     erw [tensor0SBundle_enorm_eq_riemannianBundle_enorm g]

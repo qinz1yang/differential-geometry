@@ -1,11 +1,15 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+
+public section
 
 set_option autoImplicit false
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {X : Type*} [PseudoMetricSpace X]
 
@@ -61,4 +65,4 @@ theorem slow_scale_quotient_variation {P ρ : X → ℝ} {K Λ : NNReal}
   have h2 := mul_le_mul_of_nonneg_left hrholow (show 0 ≤ 6 * L by positivity)
   nlinarith [mul_pos hL hp]
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

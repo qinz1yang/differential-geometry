@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
-import Mathlib.Analysis.Calculus.Deriv.Comp
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.Geometry.Metric.Variation
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Manifold DifferentialGeometry.Geometry.TensorField
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
@@ -22,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def metricTimeDerivWithin (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
     {r : ℕ} {x : M} (A : ℝ → Tensor0SSpace r I x) (t : ℝ) :
     Tensor0SSpace r I x :=
-  derivWithin A J t + covariantEndomorphismAction0S (A t) (ricciSharp (g t) x)
+  derivWithin A J t + TensorInner.FiberMetric.covariantEndomorphismAction0S (A t) (ricciSharp (g t) x)
 
 def iteratedMetricTimeDerivWithin (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) {r : ℕ} {x : M} (A : ℝ → Tensor0SSpace r I x) :
@@ -47,10 +50,10 @@ theorem metricTimeDerivWithin_eq_of_hasDerivWithinAt
     {t : ℝ} {A' : Tensor0SSpace r I x}
     (hA : HasDerivWithinAt A A' J t) (hJ : UniqueDiffWithinAt ℝ J t) :
     metricTimeDerivWithin g J A t =
-      A' + covariantEndomorphismAction0S (A t) (ricciSharp (g t) x) := by
+      A' + TensorInner.FiberMetric.covariantEndomorphismAction0S (A t) (ricciSharp (g t) x) := by
   exact congrArg
     (fun B : Tensor0SSpace r I x =>
-      B + covariantEndomorphismAction0S (A t) (ricciSharp (g t) x))
+      B + TensorInner.FiberMetric.covariantEndomorphismAction0S (A t) (ricciSharp (g t) x))
     (hA.derivWithin hJ)
 
 theorem metricTimeDerivWithin_apply
@@ -65,9 +68,9 @@ theorem metricTimeDerivWithin_apply
     t hA.hasDerivWithinAt
   have heq : derivWithin (fun s => A s v) J t = derivWithin A J t v :=
     hev.derivWithin hJ
-  rw [metricTimeDerivWithin, Tensor0SSpace.add_apply,
-    covariantEndomorphismAction0S_apply, heq]
+  rw [metricTimeDerivWithin, add_apply,
+    TensorInner.FiberMetric.covariantEndomorphismAction0S_apply, heq]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.Geometry.Metric.Variation
 
 end

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.FirstExit
-import DifferentialGeometry.Topology.Compactness.ConvergentFamily
-import DifferentialGeometry.Topology.Embedding.Frontier
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Compactness.ConvergentFamily
+public import DifferentialGeometry.Topology.Embedding.Frontier
+public import DifferentialGeometry.Topology.Order.FirstExitFrontier
+
+public section
 
 set_option autoImplicit false
 
@@ -52,7 +56,6 @@ theorem edist_lt_edist_add_edist_of_close_to_center
   linarith
 
 end EMetric
-
 
 namespace EMetric
 
@@ -126,9 +129,7 @@ theorem not_eball_subset_interior_of_minimizing_of_frontier_edist_lt
       (add_le_add (hfar x hx) (by simpa only [edist_comm] using hfar y hy)))
   exact hnot hcenter
 
-
 end EMetric
-
 
 namespace Metric
 
@@ -159,7 +160,6 @@ theorem not_mem_interior_of_minimizing_of_frontier_dist_lt
   intro x hx y hy
   rw [edist_dist, edist_dist, edist_dist, ← ENNReal.ofReal_add dist_nonneg dist_nonneg]
   exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg |>.mpr (hshort x hx y hy)
-
 
 theorem not_mem_interior_of_minimizing_of_diam_frontier_lt
     {γ : ℝ → X} {a t b : ℝ} (hat : a < t) (htb : t < b)

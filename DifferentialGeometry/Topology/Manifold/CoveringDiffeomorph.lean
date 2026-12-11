@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.CoveringAtlas
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
 
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.CoveringAtlas
 
+@[expose] public section
 
 noncomputable section
 open Set Manifold
@@ -34,7 +36,6 @@ def coveringProjectionDiffeomorph (U : TopologicalSpace.Opens C)
   · apply (ContMDiff.subtypeVal_comp_iff U _).mp
     exact covering_section_contMDiff hp I
       ⟨fun x => (e.symm x : C), continuous_subtype_val.comp e.symm.continuous⟩ hs
-
 
 theorem coveringProjectionDiffeomorph_apply (U : TopologicalSpace.Opens C)
     (e : U ≃ₜ M) (he : ∀ x : U, e x = p x) (x : U) :

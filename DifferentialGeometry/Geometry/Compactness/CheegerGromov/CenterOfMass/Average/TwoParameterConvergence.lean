@@ -1,22 +1,24 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Convergence
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Convergence
 
-open DifferentialGeometry.Geometry.Curvature
+public section
+
 set_option autoImplicit false
 
 noncomputable section
 
 universe u uE uH uX uY
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.centerAverage
 
-open Set Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open Set _root_.Bundle _root_.Manifold
+open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Comparison
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -27,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] [T3Space M]
 
-namespace centerAverage
+
 
 variable {g : SmoothRiemannianMetric I M} {X : Type uX} {ι : Type}
 variable [Fintype ι]
@@ -65,7 +67,7 @@ theorem uniformTwoIdRegularityOn {s : Set M} {USeq : ℕ → ℕ → ι → Set 
         (∃ i : ι, 0 < μSeq k l x i) ∧
           ∑ i : ι, μSeq k l x i = 1)
     (hstrict : ∀ k l : ℕ, ∀ x : M, x ∈ s →
-      StrictDistanceConvexity (I := I) g
+      StrictDistance.StrictDistanceConvexity (I := I) g
         (activeFill (μSeq k l) (pointsSeq k l) (fun x : M => x) x) join
         (pSeq k l x) (rSeq k l x))
     (hregion : ∀ k l : ℕ, ∀ x : M, x ∈ s → ∀ i : ι,
@@ -98,13 +100,14 @@ theorem uniformTwoIdRegularityOn {s : Set M} {USeq : ℕ → ℕ → ι → Set 
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  refine uniformTwoIdOfFillOn (I := I) (g := g) (join := join) hcomplete hr hqstar
+  exact uniformTwoIdOfFillOn (I := I) (g := g) (join := join) (s := s)
+    (μSeq := μSeq) (pointsSeq := pointsSeq) (pSeq := pSeq) (rSeq := rSeq)
+    hcomplete hr hqstar
     hactive_mem (fun k l x hx => (hμ k l x hx).1)
-    (fun k l x hx => (hμ k l x hx).2.1) hstrict ?_
-  intro i ε hε
-  obtain ⟨N, hN⟩ := hpts i ε hε
-  refine ⟨N, fun k hk l hl x hx hμx => ?_⟩
-  exact hN k hk l hl x hx (hregion k l x hx i hμx)
+    (fun k l x hx => (hμ k l x hx).2.1) hstrict
+    (fun i ε hε => (hpts i ε hε).elim (fun N hN =>
+      ⟨N, fun k hk l hl x hx hμx =>
+        hN k hk l hl x hx (hregion k l x hx i hμx)⟩))
 
 theorem uniformTwoIdDataOn {s : Set M} {USeq : ℕ → ℕ → ι → Set M}
     {μSeq : ℕ → ℕ → M → ι → ℝ} {pointsSeq : ℕ → ℕ → M → ι → M}
@@ -138,7 +141,7 @@ theorem uniformTwoIdDataOn {s : Set M} {USeq : ℕ → ℕ → ι → Set M}
           ∑ i : ι, μSeq k l x i = 1) ∧
         ∀ i : ι, μSeq k l x i ≠ 0 → x ∈ USeq k l i)
     (hstrict : ∀ k l : ℕ, ∀ x : M, x ∈ s →
-      StrictDistanceConvexity (I := I) g
+      StrictDistance.StrictDistanceConvexity (I := I) g
         (activeFill (μSeq k l) (pointsSeq k l) (fun x : M => x) x) join
         (pSeq k l x) (rSeq k l x))
     (hpts :
@@ -198,7 +201,7 @@ theorem uniformTwoIdDataSelf {s : Set M} {USeq : ℕ → ℕ → ι → Set M}
           ∑ i : ι, μSeq k l x i = 1) ∧
         ∀ i : ι, μSeq k l x i ≠ 0 → x ∈ USeq k l i)
     (hstrict : ∀ k l : ℕ, ∀ x : M, x ∈ s →
-      StrictDistanceConvexity (I := I) g
+      StrictDistance.StrictDistanceConvexity (I := I) g
         (activeFill (μSeq k l) (pointsSeq k l) (fun x : M => x) x) join x
         (rSeq k l x))
     (hpts :
@@ -348,23 +351,7 @@ theorem equation_local_on {s : Set X} {qstar : X → M}
   exact centerOfMass.expInv_equation_local (I := I) (g := g) (μ := μ x) (points := points x)
     (join := join) (p := p x) (r := r x) (hOn x hx) hdiff hsrc'
 
-end centerAverage
 
-theorem finite_cover_two_tail {J Y : Type*} [Finite J]
-    {S : J → Set Y}
-    (Q : J → Nat → Nat → Y → Prop)
-    (hlocal : ∀ j, ∃ Nj : Nat, ∀ a ≥ Nj, ∀ b ≥ Nj,
-      ∀ y ∈ S j, Q j a b y) :
-    ∃ N : Nat, ∀ a ≥ N, ∀ b ≥ N,
-      ∀ j, ∀ y ∈ S j, Q j a b y := by
-  classical
-  let := Fintype.ofFinite J
-  choose Nj hNj using hlocal
-  refine ⟨Finset.univ.sup Nj, ?_⟩
-  intro a ha b hb j y hy
-  have hj : Nj j ≤ Finset.univ.sup Nj :=
-    Finset.le_sup (f := Nj) (Finset.mem_univ j)
-  exact hNj j a (hj.trans ha) b (hj.trans hb) y hy
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.centerAverage

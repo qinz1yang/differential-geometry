@@ -3,7 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ namespace DifferentialGeometry.Topology.OpenPartialHomeomorph
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-def restrictSubtypes (e : _root_.OpenPartialHomeomorph X Y) (s : Set X) (t : Set Y)
+@[expose] def restrictSubtypes (e : _root_.OpenPartialHomeomorph X Y) (s : Set X) (t : Set Y)
     (hs : s) (ht : t) (h : ∀ x ∈ e.source, x ∈ s ↔ e x ∈ t) :
     _root_.OpenPartialHomeomorph s t := by
   classical

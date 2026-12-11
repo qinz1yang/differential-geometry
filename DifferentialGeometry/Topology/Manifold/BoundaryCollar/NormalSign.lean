@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Interval.StripHeight
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Conormal
+public import DifferentialGeometry.Topology.Manifold.Interval.StripHeight
+
+public section
 
 set_option autoImplicit false
 noncomputable section

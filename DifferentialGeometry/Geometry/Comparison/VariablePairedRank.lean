@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.RankOnePacket
-import DifferentialGeometry.Geometry.Comparison.PairedPacketReindex
-import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
-import Mathlib.Data.Nat.Find
+module
+
+public import Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+public import DifferentialGeometry.Geometry.Comparison.RankOneComparison
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 open scoped Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 variable {X : Type*} [MetricSpace X] [Nontrivial X]
 
@@ -24,18 +28,18 @@ theorem exists_maximal_paired_rank_of_quality
     (hσpos : ∀ k : ℕ, 1 ≤ k → k ≤ n + 1 → 0 < σ k)
     (hσbound : ∀ k : ℕ, 1 ≤ k → k ≤ n + 1 → σ k ≤ 1 / (200 * (k : ℝ))) :
     ∃ m : ℕ, 1 ≤ m ∧ m ≤ n ∧ ∃ q ∈ O, ∃ a b : Fin m → X,
-      PairedComparisonPacket (σ m) {q} a b ∧ range a ∪ range b ⊆ Ω ∧
+      PairedAngleComparison (σ m) {q} a b ∧ range a ∪ range b ⊆ Ω ∧
       ∀ z ∈ O, ∀ c d : Option (Fin m) → X, range c ∪ range d ⊆ Ω →
-        ¬ PairedComparisonPacket (σ (m + 1)) {z} c d := by
+        ¬ PairedAngleComparison (σ (m + 1)) {z} c d := by
   classical
   let P : ℕ → Prop := fun k => 1 ≤ k ∧ ∃ q ∈ O, ∃ a b : Fin k → X,
-    PairedComparisonPacket (σ k) {q} a b ∧ range a ∪ range b ⊆ Ω
+    PairedAngleComparison (σ k) {q} a b ∧ range a ∪ range b ⊆ Ω
   have h1top : 1 ≤ n + 1 := Nat.le_succ_of_le hn
   have hquality1 : σ 1 ≤ 1 := by
     have h := hσbound 1 le_rfl h1top
     norm_num at h
     linarith
-  obtain ⟨x, hx, y, hy, z, hz, _, hp⟩ := exists_rank_one_packet_in_open_set
+  obtain ⟨x, hx, y, hy, z, hz, _, hp⟩ := exists_rank_one_pairedAngleComparison_in_open_set
     hcurves hO hOne (hσpos 1 le_rfl h1top) hquality1
   have hP1 : P 1 := by
     refine ⟨le_rfl, z, hz, _, _, hp, ?_⟩
@@ -67,4 +71,4 @@ theorem exists_maximal_paired_rank_of_quality
   have hle := Nat.le_findGreatest (Nat.succ_le_succ hmn) hnext
   exact Nat.not_succ_le_self m hle
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

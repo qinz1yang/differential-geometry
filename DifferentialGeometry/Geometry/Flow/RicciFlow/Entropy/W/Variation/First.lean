@@ -1,16 +1,43 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
 open Filter MeasureTheory
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 open scoped Manifold ContDiff
 
 variable {M : Type*}
@@ -157,12 +184,12 @@ variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceFirst : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem weightedMeasureIntegral_hasDerivAt_at
     [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     {n : Nat} {tauPath : Real -> Real}
     {potentialPath : Real -> M -> Real}
@@ -184,12 +211,11 @@ theorem weightedMeasureIntegral_hasDerivAt_at
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
-          perelmanDensity n (tauPath s) (potentialPath s) x * phiPath s x)
-        s0) :
+          perelmanDensity n (tauPath s) (potentialPath s) x * phiPath s x)) :
     HasDerivAt
       (fun s : Real =>
         ∫ x,
@@ -246,7 +272,7 @@ theorem weightedMeasureIntegral_hasDerivAt_at
 
 theorem wEntropyBaseIntegral_hasDerivAt_at
     [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     {n : Nat} {tauPath : Real -> Real}
     {scalarCurvaturePath gradPotentialNormSqPath potentialPath :
@@ -273,14 +299,13 @@ theorem wEntropyBaseIntegral_hasDerivAt_at
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           perelmanDensity n (tauPath s) (potentialPath s) x *
             wEntropyBracket n (tauPath s) (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) (potentialPath s) x)
-        s0) :
+              (gradPotentialNormSqPath s) (potentialPath s) x)) :
     HasDerivAt
       (fun s : Real =>
         ∫ x,
@@ -359,7 +384,7 @@ theorem WEntropyHasFirstVariationAt_of_baseIntegral_hasDerivAt
 
 theorem WEntropyHasFirstVariationAt_of_volumeVariation
     [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily
       (I := I) (M := M) Real)
     {n : Nat} {tauPath : Real -> Real}
     {scalarCurvaturePath gradPotentialNormSqPath potentialPath :
@@ -398,14 +423,13 @@ theorem WEntropyHasFirstVariationAt_of_volumeVariation
         traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
     (hmetric_regularity :
       MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
+        (metricFamilyForMeasure (I := I) (M := M) G))
     (hintegrand_regularity :
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           perelmanDensity n (tauPath s) (potentialPath s) x *
             wEntropyBracket n (tauPath s) (scalarCurvaturePath s)
-              (gradPotentialNormSqPath s) (potentialPath s) x)
-        s0) :
+              (gradPotentialNormSqPath s) (potentialPath s) x)) :
     WEntropyHasFirstVariationAt
       (volumeMeasureFamily (I := I) (M := M) G)
       n tauPath scalarCurvaturePath gradPotentialNormSqPath potentialPath s0
@@ -431,4 +455,4 @@ end Geometry
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

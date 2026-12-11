@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlocksOfWallProductBlocks
-import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemCellTopology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlocksOfWallProductBlocks
+public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemCellTopology
+
+public section
 
 open Set Topology Metric
 
@@ -13,8 +17,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 universe u
 
 theorem lineMap_mem_openSimplex {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {c : Finset E} {p b : E} (hp : p ∈ convexHull ℝ (c : Set E)) (hb : b ∈ openSimplex c)
-    {s : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) : AffineMap.lineMap p b s ∈ openSimplex c := by
+    {c : Finset E} {p b : E} (hp : p ∈ convexHull ℝ (c : Set E)) (hb : b ∈ Analysis.Convex.openSimplex c)
+    {s : ℝ} (hs0 : 0 < s) (hs1 : s ≤ 1) : AffineMap.lineMap p b s ∈ Analysis.Convex.openSimplex c := by
   obtain ⟨wp, hwp0, hwp1, hwpp⟩ := (Finset.mem_convexHull' (R := ℝ)).mp hp
   obtain ⟨wb, hwb0, hwb1, hwbb⟩ := hb
   refine ⟨fun v => (1 - s) * wp v + s * wb v, fun v hv => ?_, ?_, ?_⟩
@@ -46,11 +50,11 @@ theorem exists_mem_wallSystemCellInt_of_mem_nhds [CompactSpace M]
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.mp hmap
   have hne : c.Nonempty := Finset.card_pos.mp (by rw [hc.2]; norm_num)
   set b : Ea := c.centroid ℝ id
-  have hb : b ∈ openSimplex c := centroid_mem_openSimplex hne
+  have hb : b ∈ Analysis.Convex.openSimplex c := centroid_mem_openSimplex hne
   set s : ℝ := min 1 (ε / (2 * (‖b - ρ y‖ + 1))) with hsdef
   have hs0 : 0 < s := lt_min one_pos (by positivity)
   have hs1 : s ≤ 1 := min_le_left _ _
-  have hq : AffineMap.lineMap (ρ y) b s ∈ openSimplex c := lineMap_mem_openSimplex hy hb hs0 hs1
+  have hq : AffineMap.lineMap (ρ y) b s ∈ Analysis.Convex.openSimplex c := lineMap_mem_openSimplex hy hb hs0 hs1
   have hdist : dist (AffineMap.lineMap (ρ y) b s) (ρ y) < ε := by
     rw [dist_lineMap_left, Real.norm_of_nonneg hs0.le]
     have h1 : s ≤ ε / (2 * (‖b - ρ y‖ + 1)) := min_le_right _ _
@@ -64,10 +68,10 @@ theorem exists_mem_wallSystemCellInt_of_mem_nhds [CompactSpace M]
     linarith
   have hrng : AffineMap.lineMap (ρ y) b s ∈ Set.range ρ := by
     rw [hrange]
-    exact Q.convexHull_subset_space hc.1 (openSimplex_subset_convexHull c hq)
+    exact Q.convexHull_subset_space hc.1 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull c hq)
   obtain ⟨z, hzU, hzq⟩ := hball ⟨mem_ball.mpr hdist, hrng⟩
   refine ⟨z, hzU, ?_⟩
-  change ρ z ∈ openSimplex c
+  change ρ z ∈ Analysis.Convex.openSimplex c
   rw [hzq]
   exact hq
 

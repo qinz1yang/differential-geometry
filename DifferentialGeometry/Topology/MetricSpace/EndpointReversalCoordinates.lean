@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
-import DifferentialGeometry.Topology.MetricSpace.CompactChart
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CompactChart
+public import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzHomeomorph
+
+public section
 
 set_option autoImplicit false
 
@@ -77,7 +82,6 @@ theorem exists_centered_distance_embedding_of_endpoint_reversal
   obtain ⟨e, he, _, _⟩ := exists_homeomorph_range_of_lipschitz_lower_bound
     (ε := ⟨μ, hμ.le⟩) hLip hμ hlo
   exact ⟨sub_self _, hlo, hLip, e, he⟩
-
 
 theorem isCompact_closedBall_of_endpoint_reversal
     (a : Fin (m + 1) → X) {q : X} {ρ r : ℝ} (hρ : 0 < ρ) (hr : r < ρ)

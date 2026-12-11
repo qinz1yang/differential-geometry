@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.RoughDimension
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+public import DifferentialGeometry.Topology.MetricSpace.RoughDimension
+
+public section
 
 set_option autoImplicit false
 
@@ -52,7 +56,6 @@ theorem totallyBounded_of_roughDim_lt_top {S : Set X} (hd : roughDim S < ⊤) :
   obtain ⟨y, hy, hxy⟩ := hnet x hx
   exact mem_iUnion.mpr ⟨y, mem_iUnion.mpr ⟨hy, hxy.trans hδε⟩⟩
 
-
 theorem exists_compact_closedBall_of_roughDim_lt_top {S : Set X} {p : X}
     (hS : S ∈ 𝓝 p) (hd : roughDim S < ⊤)
     (hcomplete : ∃ R : ℝ, 0 < R ∧ IsComplete (closedBall p R)) :
@@ -73,4 +76,3 @@ theorem exists_compact_closedBall_of_roughDim_lt_top {S : Set X} {p : X}
   exact ⟨r, hr, hsub, ((totallyBounded_of_roughDim_lt_top hd).subset hsub).isCompact_of_isComplete hrc⟩
 
 end Metric
-

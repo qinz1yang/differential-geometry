@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Topology
-import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Topology
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,7 +12,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Exponential
+namespace DifferentialGeometry.Geometry.Exponential.MinimizingDomain
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -17,12 +21,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
 
-private local instance tangentSpaceNormedAddCommGroup
+local instance Measure.tangentSpaceNormedAddCommGroup
     (x : M) : NormedAddCommGroup (TangentSpace I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TangentSpace I y) x
 
-private local instance tangentSpaceInnerProductSpace
+local instance Measure.tangentSpaceInnerProductSpace
     (x : M) : InnerProductSpace ℝ (TangentSpace I x) :=
   Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
 
@@ -43,4 +47,4 @@ theorem measure_minimizingDomain_sdiff_extendibleMinimizingDomain
   rintro v ⟨hv, hvnot⟩
   exact ⟨hv, fun c hc hcv => hvnot ⟨c, hc, hcv⟩⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Exponential
+end DifferentialGeometry.Geometry.Exponential.MinimizingDomain

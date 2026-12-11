@@ -1,60 +1,29 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+module
 
-/-!
-# S-PATCH: a smooth strictly outward field from pointwise outward vectors
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 
-Package CM-S (finite soul), lane CMS-H. Design `docs/geometrization/chapter13/design-finite-soul-20261004.md`
-§4.2 "S-PATCH"; blueprint master207A LFR23 proof (A:26787–26794: *upper semicontinuity of the
-direction sets extends each such vector to a smooth local field … a finite partition of unity
-patches these fields … convexity preserves both inequalities*) and LFR46 proof (A:28920–28931).
-
-Setting: a smooth carrier `M`, a metric `g` of class `C^{r+1}` (only continuity of its chart
-coefficients is used), and a family of direction sets `D x ⊆ T_x M` of `g`-length `≤ 1` whose graph
-is sequentially closed in `TM` (exactly the shape of CM3.b,
-`mem_finiteMinimizingDirectionsTo_of_tendsto`). The pointwise outward vectors are DATA `v` on a
-closed set `A`.
-
-* `exists_subseq_tendsto_of_inner_le`: `g`-bounded vectors over a convergent sequence of base
-  points have a convergent subsequence in `TM` (factored from CM-H's escape argument).
-* `exists_mem_le_inner_of_tendsto`, `eventually_forall_inner_lt`: upper semicontinuity of
-  `y ↦ max_{u ∈ D y} g(Y y, u)` along continuous sections.
-* `exists_margin_of_isCompact`: a strict pairing on a compact set has a uniform margin.
-* `exists_contMDiff_outward_field`: the smooth field (`g(V, V) < R²` everywhere, pairing `< -c` on
-  an open neighbourhood of `A`), by Mathlib's convex patching of local sections.
-* `exists_contMDiff_outward_field_minimizingDirections`: the binding to the minimizing directions
-  `g.finiteMinimizingDirectionsTo S` (CM3).
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Metric
+open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.FiniteSoul
+namespace DifferentialGeometry.Geometry.Comparison.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- `g(w, w) ≥ 0`. -/
-theorem inner_self_nonneg_finite {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (x : M)
-    (w : TangentSpace I x) : 0 ≤ g.inner x w w := by
-  by_cases hw : w = 0
-  · rw [hw]
-    simp
-  · exact (g.pos x w hw).le
-
-/-- A convex combination of two numbers below `L` is below `L`. -/
 theorem convex_combination_lt {α β p q L : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : α + β = 1)
     (hp : p < L) (hq : q < L) : α * p + β * q < L := by
   rcases eq_or_lt_of_le hα with h | h
@@ -67,8 +36,6 @@ theorem convex_combination_lt {α β p q L : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ 
     have h3 : α * L + β * L = L := by rw [← add_mul, hαβ, one_mul]
     linarith
 
-/-- **Extraction in the tangent bundle.** Vectors of bounded `g`-length over a convergent sequence
-of base points have a subsequence converging in `TM`. -/
 theorem exists_subseq_tendsto_of_inner_le
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {q : ℕ → TangentBundle I M} {y : M} (hy : Tendsto (fun k => (q k).proj) atTop (𝓝 y))
@@ -126,8 +93,6 @@ theorem exists_subseq_tendsto_of_inner_le
   filter_upwards [hqsrc] with j hj
   exact T.left_inv hj
 
-/-- **Upper semicontinuity, sequential core.** Along a sequence of directions `u_k ∈ D y_k` with
-`y_k → y` and `β_k ≤ g(Y y_k, u_k)`, `β_k → β₀`, some direction `u ∈ D y` has `β₀ ≤ g(Y y, u)`. -/
 theorem exists_mem_le_inner_of_tendsto
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (D : (x : M) → Set (TangentSpace I x)) (hDbdd : ∀ x, ∀ u ∈ D x, g.inner x u u ≤ 1)
@@ -147,7 +112,7 @@ theorem exists_mem_le_inner_of_tendsto
     FiberBundle.continuous_proj E (TangentSpace I)
   have hF : ContinuousOn (fun p : TangentBundle I M => g.inner p.proj (Y p.proj) p.snd)
       ((fun p : TangentBundle I M => p.proj) ⁻¹' N) :=
-    DifferentialGeometry.Geometry.Collapse.continuousOn_finiteInner_of_bundle (g := g) (b := fun p : TangentBundle I M => p.proj)
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.continuousOn_finiteInner_of_bundle (g := g) (b := fun p : TangentBundle I M => p.proj)
       (v := fun p => Y p.proj) (w := fun p => p.snd)
       (hY.comp hproj.continuousOn fun _ hp => hp) continuousOn_id
   have hFz : ContinuousAt (fun p : TangentBundle I M => g.inner p.proj (Y p.proj) p.snd)
@@ -157,8 +122,6 @@ theorem exists_mem_le_inner_of_tendsto
   exact le_of_tendsto_of_tendsto' (hβ.comp hψ.tendsto_atTop) (hFz.tendsto.comp hlim)
     (fun j => hle (ψ j))
 
-/-- **Upper semicontinuity.** A section continuous near `x` that pairs `< -c` with every direction
-of `D x` does so with every direction of `D y`, `y` near `x`. -/
 theorem eventually_forall_inner_lt
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (D : (x : M) → Set (TangentSpace I x)) (hDbdd : ∀ x, ∀ u ∈ D x, g.inner x u u ≤ 1)
@@ -180,8 +143,6 @@ theorem eventually_forall_inner_lt
     (q := fun k => (⟨ys k, us k⟩ : TangentBundle I M)) hus hys tendsto_const_nhds hle
   exact absurd (hx u hu) (not_lt.mpr hcu)
 
-/-- **Uniform margin on compact sets.** A continuous section pairing `< -c` with every direction
-over a compact set pairs `≤ -c'` there for some `c' > c`. -/
 theorem exists_margin_of_isCompact
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (D : (x : M) → Set (TangentSpace I x)) (hDbdd : ∀ x, ∀ u ∈ D x, g.inner x u u ≤ 1)
@@ -209,9 +170,6 @@ theorem exists_margin_of_isCompact
     (fun j => hus (φ j)) hlim hβ (fun j => (hlt (φ j)).le)
   exact absurd (hout y hyK u hu) (not_lt.mpr hcu)
 
-/-- **S-PATCH.** Pointwise vectors `v x` on a closed set `A`, of `g`-length `< R` and pairing `< -c`
-with every direction of `D x`, are replaced by ONE smooth field `V` with `g(V, V) < R²` everywhere
-and pairing `< -c` with every direction on an open neighbourhood of `A`. -/
 theorem exists_contMDiff_outward_field [SigmaCompactSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (D : (x : M) → Set (TangentSpace I x)) (hDbdd : ∀ x, ∀ u ∈ D x, g.inner x u u ≤ 1)
@@ -235,7 +193,7 @@ theorem exists_contMDiff_outward_field [SigmaCompactSpace M]
         FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
       ring
     have hsym : g.inner x w₂ w₁ = g.inner x w₁ w₂ := g.symm x w₂ w₁
-    have hdiff : 0 ≤ g.inner x (w₁ - w₂) (w₁ - w₂) := inner_self_nonneg_finite g x _
+    have hdiff : 0 ≤ g.inner x (w₁ - w₂) (w₁ - w₂) := DifferentialGeometry.Geometry.Metric.finite_inner_self_nonneg g x _
     have hdexp : g.inner x (w₁ - w₂) (w₁ - w₂) =
         g.inner x w₁ w₁ - g.inner x w₁ w₂ - g.inner x w₂ w₁ + g.inner x w₂ w₂ := by
       simp only [map_sub, sub_apply]
@@ -277,7 +235,7 @@ theorem exists_contMDiff_outward_field [SigmaCompactSpace M]
         (FiberBundle.mem_baseSet_trivializationAt' x₀) (c := c)
         (by rw [hYx₀]; exact hvout x₀ hx₀)
       have hnormc : ContinuousOn (fun x => g.inner x (Y x) (Y x)) e.baseSet :=
-        DifferentialGeometry.Geometry.Collapse.continuousOn_finiteInner_of_bundle (g := g) (b := id) hYc hYc
+        DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.continuousOn_finiteInner_of_bundle (g := g) (b := id) hYc hYc
       have hnorm : ∀ᶠ y in 𝓝 x₀, g.inner y (Y y) (Y y) < R ^ 2 :=
         (hnormc.continuousAt hbase).eventually (Iio_mem_nhds (by
           change g.inner x₀ (Y x₀) (Y x₀) < R ^ 2
@@ -307,9 +265,6 @@ section Binding
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
-/-- **S-PATCH bound to the minimizing directions** of a closed set `S` (CM3): pointwise strict
-outward vectors on a closed set `A` give one smooth field, bounded by `R`, strictly outward against
-ALL unit minimizing directions to `S` on an open neighbourhood of `A`. -/
 theorem exists_contMDiff_outward_field_minimizingDirections [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -330,4 +285,4 @@ theorem exists_contMDiff_outward_field_minimizingDirections [SigmaCompactSpace M
 
 end Binding
 
-end DifferentialGeometry.Geometry.FiniteSoul
+end DifferentialGeometry.Geometry.Comparison.FiniteSoul

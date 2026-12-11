@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
+
+public section
 
 open scoped ContDiff
 
@@ -36,7 +40,6 @@ theorem deriv_derivWithin_snd_comm {f : ℝ × ℝ → F} {U J : Set ℝ}
   exact (congrArg (fun L : ℝ →L[ℝ] F => L 1) hcomm).trans hd.symm
 
 end DifferentialGeometry.Analysis
-
 
 namespace DifferentialGeometry.Analysis
 
@@ -84,7 +87,6 @@ theorem hasDerivWithinAt_iteratedDeriv_fst {G : ℝ → ℝ → F} {U J : Set �
   exact (derivWithin_iteratedDeriv_fst_comm hU hJ hacc hG j hx ht) ▸ hd.hasDerivWithinAt
 
 end DifferentialGeometry.Analysis
-
 
 namespace DifferentialGeometry.Analysis
 

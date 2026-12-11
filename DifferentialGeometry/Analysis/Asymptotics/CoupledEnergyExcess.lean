@@ -1,15 +1,17 @@
-import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 
 namespace DifferentialGeometry.Analysis
 
-/-- Coupled scale estimates give common linear energy and cubic excess bounds.
-The constants are uniform in the supplied center family. -/
 theorem exists_uniform_linear_energy_cubic_excess_bounds
     {C : Type*} (En Ex : C → ℝ → ℝ) {σ η A B D M : ℝ}
     (hσ : 0 < σ) (hη : 0 < η)

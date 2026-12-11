@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+
 
 open Filter
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
@@ -23,15 +27,15 @@ theorem exists_canonical_metric_compact_limit_with_source_geometry_of_hasSubsequ
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
     (hsub : HasSubsequencePairwiseApproximateIsometries (I := I) X
-      (fun k => properMetricOn (I := I) (X.obj k) (hcomplete.complete k) (hconnected k))) :
-    exists P : MetricCompactLimit (I := I) X,
+      (fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (X.obj k) (hcomplete.complete k) (hconnected k))) :
+    exists P : Convergence.MetricCompactLimit (I := I) X,
       (forall k : Nat, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (forall k : Nat,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M ∧
@@ -52,15 +56,15 @@ theorem exists_canonicalMetricCompactLimit_of_hasSubsequencePairwiseApproximateI
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
     (hsub : HasSubsequencePairwiseApproximateIsometries (I := I) X
-      (fun k => properMetricOn (I := I) (X.obj k) (hcomplete.complete k) (hconnected k))) :
-    exists P : MetricCompactLimit (I := I) X,
+      (fun k => CheegerGromov.Pointed.Metric.properMetricOn (I := I) (X.obj k) (hcomplete.complete k) (hconnected k))) :
+    exists P : Convergence.MetricCompactLimit (I := I) X,
       (forall k : Nat, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧
       (forall k : Nat,
         let D := P.convergence.metrics.domain k
-        let _ : TopologicalSpace (MetricSourceDomain (I := I) P.maps k) := D.topology
-        let _ : ChartedSpace H (MetricSourceDomain (I := I) P.maps k) := D.charted
-        let _ : IsManifold I ∞ (MetricSourceDomain (I := I) P.maps k) := D.smooth
+        let _ : TopologicalSpace (Convergence.MetricSourceDomain (I := I) P.maps k) := D.topology
+        let _ : ChartedSpace H (Convergence.MetricSourceDomain (I := I) P.maps k) := D.charted
+        let _ : IsManifold I ∞ (Convergence.MetricSourceDomain (I := I) P.maps k) := D.smooth
         D.referenceMetric = D.limitMetric) ∧
       (let _ : TopologicalSpace P.limit.M := P.limit.topology
        ConnectedSpace P.limit.M) := by
@@ -69,7 +73,7 @@ theorem exists_canonicalMetricCompactLimit_of_hasSubsequencePairwiseApproximateI
       X hcomplete hconnected hsub
   exact ⟨P, hdomain, hreference, hconnected⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
 
 end

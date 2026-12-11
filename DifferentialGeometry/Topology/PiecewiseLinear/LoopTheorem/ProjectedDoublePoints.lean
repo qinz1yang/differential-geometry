@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
+
+public section
 
 open Set Topology
 
@@ -12,11 +16,16 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem hasDoublePointSheetsAt_of_isLocallyInjective [T2Space X] [T2Space Y]
+theorem exists_doublePointSheets_of_isLocallyInjective [T2Space X] [T2Space Y]
     {P : Set X} (hP : IsCompact P) {f : X → Y} (hf : ContinuousOn f P)
     (hloc : IsLocallyInjective (P.domRestrict f))
     (hcard : ∀ y, (P ∩ f ⁻¹' {y}).encard ≤ 2)
-    {y : Y} (hy : y ∈ doublePointSet f P) : HasDoublePointSheetsAt f P y := by
+    {y : Y} (hy : y ∈ doublePointSet f P) :
+    ∃ (a b : X) (A B : Set X),
+      a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧ A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧
+        A ∈ nhdsWithin a P ∧ B ∈ nhdsWithin b P ∧ IsEmbedding (A.domRestrict f) ∧
+          IsEmbedding (B.domRestrict f) ∧
+            ∀ᶠ z in nhds y, P ∩ f ⁻¹' {z} ⊆ A ∪ B := by
   let _ : CompactSpace P := isCompact_iff_compactSpace.mp hP
   obtain ⟨a, ha, b, hb, hab, hay, hby⟩ := hy
   let a' : P := ⟨a, ha⟩
@@ -80,7 +89,7 @@ theorem isCoveringMap_doublePointProjection_of_isLocallyInjective [T2Space X] [T
     (isCompact_doublePointPreimage_of_isLocallyInjective hP hf hloc)
   apply isLocalHomeomorph_iff_isCoveringMap.mp
   exact isLocalHomeomorph_doublePointProjection
-    (fun _ hy => hasDoublePointSheetsAt_of_isLocallyInjective hP hf hloc hcard hy)
+    (fun _ hy => exists_doublePointSheets_of_isLocallyInjective hP hf hloc hcard hy)
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
 theorem encard_fiber_doublePointProjection

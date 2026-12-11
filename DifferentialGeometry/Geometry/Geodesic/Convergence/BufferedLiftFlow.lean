@@ -1,14 +1,43 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
-import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+module
 
-/-!
-# The literal inverse lift is the actual source geodesic flow
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedGeodesicEquation
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-An open neighborhood of the complete minimizing interval lies in the same inverse-map domain.
-The native integral-curve uniqueness theorem identifies its velocity lift with the source flow,
-including the endpoint and a zero-length interval, without completeness of the source metric.
--/
+public section
 
 set_option autoImplicit false
 
@@ -17,10 +46,10 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Comparison.Soul
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,15 +57,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem inverseIntrinsicGeodesic_isMIntegralCurveOn
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
     (hmetric : ∀ x ∈ j.source, ∀ v w : TangentSpace I x,
       h.inner x v w =
         g.inner (j x) (mfderiv I I (j : N → M) x v) (mfderiv I I (j : N → M) x w))
@@ -47,7 +76,7 @@ theorem inverseIntrinsicGeodesic_isMIntegralCurveOn
   let gamma := intrinsicGeodesic g hNorm p v
   have hJ : IsOpen (gamma ⁻¹' j.target) :=
     j.open_target.preimage (intrinsicGeodesic_contMDiff g hNorm p v).continuous
-  have hgeo : IsGeodesicOn h (fun s => j.symm (gamma s)) (gamma ⁻¹' j.target) := by
+  have hgeo : Equation.IsGeodesicOn h (fun s => j.symm (gamma s)) (gamma ⁻¹' j.target) := by
     intro t ht
     have hAt := intrinsicGeodesic_inverse_isGeodesicAt h g hNorm j hmetric p v ht
     exact hAt.hasGeodesicEquationAt
@@ -55,11 +84,11 @@ theorem inverseIntrinsicGeodesic_isMIntegralCurveOn
     j.symm.contMDiffOn.continuousOn.comp
       (intrinsicGeodesic_contMDiff g hNorm p v).continuous.continuousOn (fun t ht => ht)
   simpa only [h.geodesicSpray_eq_geodesicVectorField_fun] using
-    isMIntegralCurveOn_velocityLift h hJ hgeo hcont
+    Geodesic.Flow.isMIntegralCurveOn_velocityLift h hJ hgeo hcont
 
 theorem inverseIntrinsicGeodesic_eq_geodesicFlow_on_interval
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞)
     (hmetric : ∀ x ∈ j.source, ∀ v w : TangentSpace I x,
       h.inner x v w =
         g.inner (j x) (mfderiv I I (j : N → M) x v) (mfderiv I I (j : N → M) x w))
@@ -104,7 +133,7 @@ theorem inverseIntrinsicGeodesic_eq_geodesicFlow_on_interval
 
 theorem bufferedMinimizingLift_eq_geodesicFlow
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : N) {lam : ℝ}
     (hlam0 : 0 ≤ lam) (hlam : lam ≤ 1 / 10)
     (hcpt : IsCompact (riemannianClosedBallOf h n 10))
     (hsrc : riemannianClosedBallOf h n 10 ⊆ j.source)
@@ -136,7 +165,7 @@ theorem bufferedMinimizingLift_eq_geodesicFlow
 
 omit [IsManifold I ∞ N] [T3Space N] in
 theorem inverseIntrinsicGeodesic_velocityLift_zero
-    (g : SmoothRiemannianMetric I M) (hNorm : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I M) (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (j : PartialDiffeomorph I I N M ∞) (q : N) (hq : q ∈ j.source)
     (w : TangentSpace I (j q)) :
     let alpha := fun s => j.symm (intrinsicGeodesic g hNorm (j q) w s)
@@ -163,29 +192,18 @@ theorem inverseIntrinsicGeodesic_velocityLift_zero
     congrArg (fun y : M => (mfderiv I I (j.symm : M → N) y : E →L[ℝ] E) w) hgamma
   exact hc.trans (hvel.trans hbase)
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
-private instance realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
-
 theorem realInverse_geodesicFlow_on_interval (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q)
     {T : ℝ} (hT : 0 ≤ T) :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-    let alpha := fun s => j.symm (intrinsicGeodesic g realMetricNorm q w s)
+    let alpha := fun s => j.symm (intrinsicGeodesic g isMetricNorm_euclideanMetric q w s)
     ∀ t ∈ Icc 0 T,
       (DifferentialGeometry.velocityLift alpha 0, t) ∈ g.geodesicFlowDomain ∧
       g.geodesicFlow (DifferentialGeometry.velocityLift alpha 0) t =
         DifferentialGeometry.velocityLift alpha t := by
   let g := euclideanMetric (E := ℝ)
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-  apply inverseIntrinsicGeodesic_eq_geodesicFlow_on_interval g g realMetricNorm j
+  apply inverseIntrinsicGeodesic_eq_geodesicFlow_on_interval g g isMetricNorm_euclideanMetric j
   · intro x hx v w'
     change g.inner x v w' = g.inner x (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id x v)
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id x w')
@@ -195,4 +213,4 @@ theorem realInverse_geodesicFlow_on_interval (q : ℝ) (w : TangentSpace 𝓘(�
   · intro t ht
     trivial
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

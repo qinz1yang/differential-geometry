@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
-import DifferentialGeometry.Analysis.Integration.CompactExhaustionIntegral
+module
+
+public import DifferentialGeometry.Analysis.Integration.CompactExhaustionIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Manifold MeasureTheory Set
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 open DifferentialGeometry.Analysis
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -40,4 +44,4 @@ theorem tendsto_forward_unique_cutoff_energy
     (f := fun x => forwardUniqueDensity (I := I) g₁ g₂ t x) hden
   simpa only [forwardUniqueEnergy] using h
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

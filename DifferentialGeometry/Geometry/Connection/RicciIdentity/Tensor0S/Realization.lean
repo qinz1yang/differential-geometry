@@ -1,18 +1,19 @@
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RicciIdentity
+namespace DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.SlotAlgebra
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -31,7 +32,7 @@ def Nabla0SRealizesAt
   ∀ (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
       (slots : Fin s → TangentSpace I x),
     nablaAlpha x (Fin.cons (X x) slots) =
-      nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov X alpha x slots
 
 def Nabla0SSectionRealizes
@@ -41,7 +42,7 @@ def Nabla0SSectionRealizes
     (nablaAlpha : Tensor0SSection (I := I) (M := M) (s + 1)) : Prop :=
   ∀ x : M, Nabla0SRealizesAt (I := I) s cov alpha (fun y => nablaAlpha y) x
 
-def Nabla20SRealizesAt
+def SecondNablaRealizesAt
     [IsManifold I 1 M] [IsManifold I 2 M]
     (s : ℕ) (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (alpha : Tensor0SSection (I := I) (M := M) s)
@@ -54,8 +55,44 @@ def Nabla20SRealizesAt
     ∀ (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
         (slots : Fin (s + 1) → TangentSpace I x),
       nabla2Alpha (Fin.cons (X x) slots) =
-        nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (s + 1) cov X nablaAlpha x slots
+
+theorem nabla0SRealizesAt_congr
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _)) {x : M}
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (s : ℕ) (alpha : Tensor0SSection (I := I) (M := M) s)
+    (nablaAlpha : (y : M) → Tensor0SSpace (𝕜 := ℝ) (I := I) (M := M) (s + 1) y) :
+    Nabla0SRealizesAt s D alpha nablaAlpha x ↔ Nabla0SRealizesAt s C alpha nablaAlpha x := by
+  unfold Nabla0SRealizesAt
+  simp_rw [TensorNabla.nabla0SFun_congr s D C _ _ x hDC]
+
+theorem nabla0SSectionRealizes_congr
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (s : ℕ) (alpha : Tensor0SSection (I := I) (M := M) s)
+    (nablaAlpha : Tensor0SSection (I := I) (M := M) (s + 1)) :
+    Nabla0SSectionRealizes s D alpha nablaAlpha ↔ Nabla0SSectionRealizes s C alpha nablaAlpha := by
+  unfold Nabla0SSectionRealizes
+  exact forall_congr' fun x => nabla0SRealizesAt_congr D C (fun σ => hDC σ x) s alpha _
+
+theorem secondNablaRealizesAt_congr
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (s : ℕ) (alpha : Tensor0SSection (I := I) (M := M) s)
+    (nablaAlpha : Tensor0SSection (I := I) (M := M) (s + 1))
+    (x : M) (nabla2Alpha : Tensor0SSpace (𝕜 := ℝ) (I := I) (M := M) (s + 2) x) :
+    SecondNablaRealizesAt s D alpha nablaAlpha x nabla2Alpha ↔
+      SecondNablaRealizesAt s C alpha nablaAlpha x nabla2Alpha := by
+  unfold SecondNablaRealizesAt
+  rw [nabla0SSectionRealizes_congr D C hDC]
+  simp_rw [TensorNabla.nabla0SFun_congr (s + 1) D C _ _ x (fun σ => hDC σ x)]
 
 theorem Nabla0SSectionRealizes.eval_smooth_slots
     [IsManifold I 1 M] [IsManifold I 2 M]
@@ -76,7 +113,7 @@ theorem Nabla0SSectionRealizes.eval_smooth_slots
               ((cov (fun p : M => V a p) x) (X x))) := by
   calc
     nablaAlpha x (Fin.cons (X x) (fun a : Fin s => V a x))
-        = nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        = TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             s cov X alpha x (fun a : Fin s => V a x) := by
           exact h x X (fun a : Fin s => V a x)
     _ = mvfderiv (I := I) (fun p : M => alpha p (fun a : Fin s => V a p))
@@ -85,7 +122,7 @@ theorem Nabla0SSectionRealizes.eval_smooth_slots
             alpha x
               (Function.update (fun b : Fin s => V b x) a
                 ((cov (fun p : M => V a p) x) (X x))) := by
-          exact nabla0SFun_eval_smooth_slots
+          exact TensorNabla.Regularity.nabla0SFun_eval_smooth_slots
             (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             cov X V alpha x
 
@@ -135,7 +172,7 @@ theorem Nabla0SSectionRealizes.eval_C1_slots
               ((cov (V a) x) (X x))) := by
   calc
     nablaAlpha x (Fin.cons (X x) (fun a : Fin s => V a x))
-        = nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        = TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             s cov X alpha x (fun a : Fin s => V a x) := by
           exact h x X (fun a : Fin s => V a x)
     _ = mvfderiv (I := I) (fun p : M => alpha p (fun a : Fin s => V a p))
@@ -144,11 +181,11 @@ theorem Nabla0SSectionRealizes.eval_C1_slots
             alpha x
               (Function.update (fun b : Fin s => V b x) a
                 ((cov (V a) x) (X x))) := by
-          exact nabla0SFun_eval_C1_slots
+          exact TensorNabla.Regularity.nabla0SFun_eval_C1_slots
             (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             cov X V alpha x hV_at
 
-theorem Nabla20SRealizesAt.eval_smooth_slots
+theorem SecondNablaRealizesAt.eval_smooth_slots
     [IsManifold I 1 M] [IsManifold I 2 M]
     {s : ℕ} {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     {alpha : Tensor0SSection (I := I) (M := M) s}
@@ -156,7 +193,7 @@ theorem Nabla20SRealizesAt.eval_smooth_slots
     {x : M}
     {nabla2Alpha :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x}
-    (h : Nabla20SRealizesAt (I := I) s cov alpha nablaAlpha x nabla2Alpha)
+    (h : SecondNablaRealizesAt (I := I) s cov alpha nablaAlpha x nabla2Alpha)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
     (V : Fin (s + 1) → ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M → Type _)) :
@@ -169,7 +206,7 @@ theorem Nabla20SRealizesAt.eval_smooth_slots
               ((cov (fun p : M => V a p) x) (X x))) := by
   calc
     nabla2Alpha (Fin.cons (X x) (fun a : Fin (s + 1) => V a x))
-        = nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+        = TensorNabla.nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (s + 1) cov X nablaAlpha x
             (fun a : Fin (s + 1) => V a x) := by
           exact h.2 X (fun a : Fin (s + 1) => V a x)
@@ -179,17 +216,15 @@ theorem Nabla20SRealizesAt.eval_smooth_slots
             nablaAlpha x
               (Function.update (fun b : Fin (s + 1) => V b x) a
                 ((cov (fun p : M => V a p) x) (X x))) := by
-          exact nabla0SFun_eval_smooth_slots
+          exact TensorNabla.Regularity.nabla0SFun_eval_smooth_slots
             (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             cov X V nablaAlpha x
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_neg_at
-    {f : M → Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x) :
+    {f : M → Real} {x : M} (v : TangentSpace I x) :
     mvfderiv (I := I) (fun y : M => -f y) x v =
       -mvfderiv (I := I) f x v := by
-  let _ := hf
   have hneg := congr($(mvfderiv_neg (I := I) (g := f) (x := x)) v)
   change mvfderiv (I := I) (-f) x v = -mvfderiv (I := I) f x v
   simpa only [neg_apply] using hneg
@@ -207,7 +242,7 @@ theorem mvfderiv_sub_at
     mvfderiv (I := I) f x v - mvfderiv (I := I) g x v
   simpa only [sub_apply] using hsub
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 lemma tensor0S_update_curvature_diag
     {s : ℕ} {x : M}
     (alpha :
@@ -238,7 +273,7 @@ lemma metricTraceInput_eq_finCons {s : ℕ} {x : M}
       Fin.cons X (Fin.cons Y tail) := by
   rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 lemma first_slot_torsionCorrection_eq
     {s : ℕ} {x : M}
     (nablaAlpha :
@@ -261,4 +296,4 @@ lemma first_slot_torsionCorrection_eq
   rw [map_sub, map_sub]
   abel
 
-end DifferentialGeometry.Tensor.RicciIdentity
+end DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S

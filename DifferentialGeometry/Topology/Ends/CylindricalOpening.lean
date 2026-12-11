@@ -1,9 +1,50 @@
-import DifferentialGeometry.Topology.Manifold.IntervalOpening
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Gluing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+public import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
+public import DifferentialGeometry.Topology.Manifold.IntervalOpening
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Gluing
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+public section
 
 noncomputable section
 
@@ -53,7 +94,6 @@ private theorem partialDiffeomorph_of_intervalDiffeomorph {R : ℝ} (hR : 0 < R)
     change ((θ.symm (B.symm y) : U) : ℝ) = _
     rw [hb]
 
-
 variable {E H M F G C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
@@ -99,7 +139,6 @@ private theorem exists_conjugate_interval_expansion
       rw [hχ]
       exact (show σ.symm (χ x).2 ∈ Ioo 0 R from hs ▸ σ.map_target' hm).1
 
-
 private theorem cylindrical_opening_cover
     {ι X : Type*} [Finite ι] [TopologicalSpace X]
     {D : ι → Type*} [∀ i, TopologicalSpace (D i)]
@@ -134,7 +173,6 @@ private theorem cylindrical_opening_cover
       obtain ⟨i, p, hp, rfl⟩ := mem_iUnion.mp (not_not.mp hi)
       change R i / 2 ≤ p.2.val at hp
       exact Or.inl (mem_iUnion.mpr ⟨i, p, (div_pos (hR i) (by norm_num : (0 : ℝ) < 2)).trans_le hp, rfl⟩)
-
 
 private theorem exists_partialDiffeomorph_cylindricalCore
     {ι : Type*} [Finite ι] {D : ι → Type*}
@@ -178,7 +216,7 @@ private theorem exists_partialDiffeomorph_cylindricalCore
   have htRange (i : ι) : (Φ i).target ⊆ range (e i) := by
     rw [hΦt' i]
     exact image_subset_range _ _
-  obtain ⟨P, hPs, hPt, hP, _⟩ := DifferentialGeometry.PartialDiffeomorph.exists_disjoint_gluing Φ
+  obtain ⟨P, hPs, hPt, hP, _⟩ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_disjoint_gluing Φ
     (fun i j hij => (hdis hij).mono (hsRange i) (hsRange j))
     (fun i j hij => (hdis hij).mono (htRange i) (htRange j))
   let V := interior (cylindricalCore e (fun i => R i / 2))
@@ -218,7 +256,7 @@ private theorem exists_partialDiffeomorph_cylindricalCore
     have hχx : x ∈ (χ i).source := (show x ∈ (χ i).source ∧ _ from hΦs i ▸ hi).1
     exact (hP i hi).trans (hlocalfix i x hi (hheight i x hχx (interior_subset hV)))
   obtain ⟨Ψ, hΨs, hΨt, hΨP, hΨV, _, _⟩ :=
-    DifferentialGeometry.PartialDiffeomorph.exists_extension_by_identity P isOpen_interior hinter hfix
+    DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.exists_extension_by_identity P isOpen_interior hinter hfix
   have hcover := cylindrical_opening_cover e he hdis R hR
   have hs : Ψ.source = interior (cylindricalCore e R) := by
     rw [hΨs, hPs]
@@ -243,7 +281,6 @@ private theorem exists_partialDiffeomorph_cylindricalCore
   have hi := Ψ.left_inv' (hs.symm ▸ hsub hx)
   rw [hfix' hx] at hi
   exact hi
-
 
 theorem exists_diffeomorph_interior_cylindricalCore
     {ι : Type*} [Finite ι] {D : ι → Type*}
@@ -330,7 +367,6 @@ private theorem isClosedEmbedding_inward_cylinder
   apply (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
   exact A.continuousOn.mono (fun p hp => hsource p.1 p.2 hp.2.1)
 
-
 private theorem exists_disjoint_inward_cylinders
     {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
     {C : ι → Type*} [∀ i, TopologicalSpace (C i)] [∀ i, CompactSpace (C i)]
@@ -400,7 +436,6 @@ private theorem exists_disjoint_inward_cylinders
   · exact hi.2 (mem_iUnion.mpr ⟨⟨j, hij.symm⟩, hj⟩)
   · exact disjoint_left.mp (hUd i j hij) hi.1 hj.1
 
-
 variable {E H M F G C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
@@ -445,7 +480,6 @@ private theorem exists_inward_cylinder_chart
     apply Ψ.left_inv'
     rw [hs]
     exact hp
-
 
 private theorem cylindricalCore_inward_shift
     {ι X : Type*} {D : ι → Type*}

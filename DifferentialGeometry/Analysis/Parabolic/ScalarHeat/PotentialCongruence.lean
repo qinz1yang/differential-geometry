@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+
+public section
+
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn
@@ -10,8 +13,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem congr
-    {D : RealTimeInterval} {G : MetricConnectionFamily (I := I) (M := M) ℝ}
+protected theorem congr
+    {D : TimeInterval.RealTimeInterval} {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ}
     {V u v : ℝ → M → ℝ} (hu : IsHeatPotOn D G V u)
     (huv : ∀ t ∈ D.carrier, ∀ x : M, u t x = v t x) :
     IsHeatPotOn D G V v where

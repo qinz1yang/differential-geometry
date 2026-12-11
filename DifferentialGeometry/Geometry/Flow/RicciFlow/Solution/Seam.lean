@@ -1,22 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Seam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Seam
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
+
+public section
 
 noncomputable section
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 private theorem metric_inner_hasDerivWithinAt_of_joint_ricciFlow
     (g : ℝ → SmoothRiemannianMetric I M) {a b t : ℝ} (hab : a < b)
@@ -30,13 +31,13 @@ private theorem metric_inner_hasDerivWithinAt_of_joint_ricciFlow
     (ht : t ∈ Icc a b) (x : M) (v w : TangentSpace I x) :
     HasDerivWithinAt (fun s => (g s).inner x v w)
       (-2 * ricciTensor (I := I) (g t) x v w) (Icc a b) t := by
-  let S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b hab.le) :=
-    { base := { metric := g } }
-  have hS : IsSolutionOn S :=
-    isSolutionOn_of_joint_metric (RealTimeInterval.closed a b hab.le) (uniqueDiffOn_Icc hab)
+  let S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M) :=
+    { metric := g }
+  have hS : IsSolutionOn S (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) :=
+    isSolutionOn_of_joint_metric (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) (uniqueDiffOn_Icc hab)
       g hg (fun s hs x v w => (hpde s hs x v w).hasDerivWithinAt)
   have hd := metric_inner_hasDerivWithinAt_on_closed_interval S hS hab subset_rfl subset_rfl ht x v w
-  simpa only [S, SolutionOn.ricciAt, SolutionFamily.ricciAt,
+  simpa only [S, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor] using hd
 
 variable (gL gR : ℝ → SmoothRiemannianMetric I M) {a c b : ℝ} (ha : a < c) (hb : c < b)
@@ -101,12 +102,12 @@ theorem metric_inner_hasDerivAt_ite_of_ricciFlow {t : ℝ} (ht : t ∈ Ioo a b)
 
 include ha hb hL hR hpdeL hpdeR hmatch in
 theorem isSolutionOn_ite_of_ricciFlow :
-    IsSolutionOn ({ base := { metric := fun t => if t ≤ c then gL t else gR t } } :
-      SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b (ha.trans hb).le)) := by
-  apply isSolutionOn_of_joint_metric (RealTimeInterval.closed a b (ha.trans hb).le)
+    IsSolutionOn ({ metric := fun t => if t ≤ c then gL t else gR t } :
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (Analysis.TimeInterval.RealTimeInterval.closed a b (ha.trans hb).le) := by
+  apply isSolutionOn_of_joint_metric (Analysis.TimeInterval.RealTimeInterval.closed a b (ha.trans hb).le)
     (uniqueDiffOn_Icc (ha.trans hb)) (fun t => if t ≤ c then gL t else gR t)
     (metricCLMSection_jointContMDiffOn_ite_of_ricciFlow gL gR ha hb hL hR hpdeL hpdeR hmatch)
   intro t ht x v w
   exact (metric_inner_hasDerivAt_ite_of_ricciFlow gL gR ha hb hL hR hpdeL hpdeR hmatch ht x v w).hasDerivWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

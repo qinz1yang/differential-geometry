@@ -279,3 +279,26 @@ Direct checks of `Moise/GeometricTriangulation.lean` and `Moise/ElementaryMove.l
 with the existing Lake setup files and `lean -E warning` exited successfully with
 no diagnostics. These checks produced no build artifacts. Complete dependent
 compilation, linter, and axiom acceptance remain coordinated repository gates.
+
+### 2026-12-06 — Lean 4.36.0 / Mathlib v4.36.0 migration
+
+**Files** (each carries a change notice at its top):
+- `Moise/CommonSubdivision.lean`: follows Mathlib v4.36.0 renamings / API replacements `g.linearMap_vsub` → `g.linear_apply_vsub`
+- `Moise/ElementaryMove.lean`: adjusts proof steps to the changed lemma forms
+- `Moise/FreeTriangleMove.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `Moise/LineSubdivision.lean`: imports `Mathlib.Basic.FunLike.Basic`, `Mathlib.Basic.FunLike.Equiv` (Mathlib v4.36.0 moved or renamed the modules holding the lemmas it uses); follows Mathlib v4.36.0 renamings / API replacements `AffineMap.coe_neg` → `FunLike.coe_neg`; adjusts proof steps to the changed lemma forms
+- `Moise/PolygonalJordan.lean`: annotates membership binders of subset / maps-to arguments; adjusts proof steps to the changed lemma forms
+- `Moise/PolygonalPolyhedron.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `Moise/PolygonalSchoenflies.lean`: adjusts proof steps to the changed lemma forms
+- `Moise/ThinKiteMove.lean`: adjusts proof steps to the changed lemma forms
+- `PrePolygonTriangulation.lean`: marks definitions `noncomputable` as Lean 4.36's compiler requires; adjusts proof steps to the changed lemma forms
+- `Topology/InvarianceOfDomain.lean`: follows Mathlib v4.36.0 renamings / API replacements `trivial` → `Set.mem_univ`, `comp_apply` → `Function.comp_apply`; uses `Set.mem_univ` / `Set.mem_ofPred` for set membership
+- `TriangleMeshGeometricFree.lean`: adjusts proof steps to the changed lemma forms
+
+**Change**: adapted to Lean 4.36.0 and Mathlib v4.36.0 (the project's move from Lean 4.35.0 and the Mathlib release it pinned). Proofs were repaired for the changed Mathlib API; no theorem, definition or mathematical argument was changed in meaning.
+Declaration headers re-expressed for the new API, with the same statement (a renamed Mathlib constant, `noncomputable`, or the new `End` / `RingHom.id` forms):
+- `Moise/FreeTriangleMove.lean`, `transportedThinKitePatch(+noncomputable)`
+- `Moise/PolygonalPolyhedron.lean`, `arrangementTriangleCarrier(+noncomputable)`
+- `PrePolygonTriangulation.lean`, `arrangementTriangleCarrier(+noncomputable)`
+Statements whose meaning changes: none. Original copyright, license headers, NOTICE and attribution are unchanged.
+

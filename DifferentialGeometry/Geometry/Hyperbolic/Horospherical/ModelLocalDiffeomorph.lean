@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ManifoldMetric
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.ManifoldMetric
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ContDiffOn
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -53,10 +57,10 @@ theorem model_isLocalDiffeomorph :
     (LinearMap.ker_eq_bot.mpr hi) (LinearMap.range_eq_top.mpr hs)
   apply
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
-      model (U := Set.univ) contMDiff_model.contMDiffOn isOpen_univ x
+      model (U := Set.univ) Horospherical.contMDiff_model.contMDiffOn isOpen_univ x
       (Set.mem_univ x) L
   change HasMFDerivAt 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) model x
     (mfderiv 𝓘(ℝ, V₃) 𝓘(ℝ, E₃) model x)
-  exact (contMDiff_model.mdifferentiableAt (by simp)).hasMFDerivAt
+  exact (Horospherical.contMDiff_model.mdifferentiableAt (by simp)).hasMFDerivAt
 
 end DifferentialGeometry.Geometry.Hyperbolic.Horospherical

@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenDistance
-import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
+module
 
-/-!
-# Actual compact buffer on the original incomplete open limit source
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
 
-Compactness follows from the actual injective metric pullback and the complete ambient buffer.
-The original restricted metric and inherited tangent norm are retained throughout.
--/
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +12,7 @@ noncomputable section
 open Set Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -24,11 +21,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem bufferedOpen_native_closedBall_compact
-    (g : SmoothRiemannianMetric I M) (hNorm : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I M) (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (U : TopologicalSpace.Opens M) (n : U)
     (hbuffer : Metric.closedBall (n : M) 10 ⊆ U) :
     IsCompact (riemannianClosedBallOf (g.restrictOpen U) n 10) := by
@@ -60,7 +57,7 @@ theorem bufferedOpen_native_closedBall_compact
   exact ⟨⟨x, hbuffer (hball ▸ hx)⟩, rfl⟩
 
 theorem bufferedOpen_native_near
-    (g : SmoothRiemannianMetric I M) (hNorm : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I M) (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (U : TopologicalSpace.Opens M) (n q : U)
     (hbuffer : Metric.closedBall (n : M) 10 ⊆ U)
     (hq : (q : M) ∈ Metric.ball (n : M) 3) :
@@ -70,20 +67,15 @@ theorem bufferedOpen_native_near
   apply ENNReal.ofReal_lt_ofReal_iff_of_nonneg dist_nonneg |>.2
   simpa only [Metric.mem_ball, dist_comm] using hq
 
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
 theorem realOpen_native_closedBall_compact :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
     let n : U := ⟨0, by constructor <;> norm_num⟩
     IsCompact (riemannianClosedBallOf ((euclideanMetric (E := ℝ)).restrictOpen U) n 10) := by
   let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
   let n : U := ⟨0, by constructor <;> norm_num⟩
-  apply bufferedOpen_native_closedBall_compact (euclideanMetric (E := ℝ)) realMetricNorm U n
+  apply bufferedOpen_native_closedBall_compact (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric U n
   intro x hx
   rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_le] at hx
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

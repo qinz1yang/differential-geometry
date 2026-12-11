@@ -3,10 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldPointTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-import Mathlib.Topology.Connected.LocallyConnected
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldPointTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+
+public section
 
 open Set Topology
 

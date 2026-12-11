@@ -1,87 +1,68 @@
-import DifferentialGeometry.Tensor.RSTensor.Field
-import DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
-import DifferentialGeometry.Tensor.RSTensor.Defs
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Fiber
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Defs
-import DifferentialGeometry.Tensor.Alternating.Composition
-import DifferentialGeometry.Tensor.Multilinear.Composition
-import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import DifferentialGeometry.Tensor.Multilinear.Smoothness.LinearIsometry
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Data.Bundle
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Tensor.Multilinear.Curry.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Section
-import DifferentialGeometry.Tensor.Product.Basis
-import DifferentialGeometry.Tensor.Product.Bundle
-import DifferentialGeometry.Tensor.Product.Pretrivialization
-import DifferentialGeometry.Tensor.Product.Defs
-import DifferentialGeometry.Tensor.Product.HomEquiv
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Contraction
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Topology.Algebra.Module.Equiv
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
-import DifferentialGeometry.Tensor.Alternating.Curry
-import DifferentialGeometry.Tensor.Alternating.Flip
-import DifferentialGeometry.Tensor.Multilinear.Flip
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Analysis.Normed.Operator.Mul
-import DifferentialGeometry.Tensor.Alternating.Reindexing.Domain
-import Mathlib.LinearAlgebra.Alternating.Basic
-import DifferentialGeometry.Tensor.Alternating.Shuffle.Decomposition
-import DifferentialGeometry.Tensor.Alternating.Shuffle.Split
-import Mathlib.GroupTheory.Perm.Option
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.GroupTheory.Perm.Finite
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.Group
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.Tactic.Cases
-import Mathlib.Topology.FiberBundle.Basic
-import DifferentialGeometry.Tensor.Product.Fiber
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import DifferentialGeometry.Bundle.Section
-import DifferentialGeometry.Tensor.Multilinear.PredualBasis
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+module
 
-namespace DifferentialGeometry.Tensor.RSTensor
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Data.Bundle
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Analysis.Normed.Operator.Mul
+public import Mathlib.LinearAlgebra.Alternating.Basic
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.GroupTheory.Perm.Finite
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Tactic.Group
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.Tactic.Cases
+public import Mathlib.Topology.FiberBundle.Basic
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Metric
 noncomputable section
 
+open _root_.Bundle Manifold DifferentialGeometry.Geometry.TensorField
 
-open _root_.Bundle Manifold DifferentialGeometry.Tensor0SBundle
-
-open scoped Manifold Topology Bundle ContDiff
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -90,38 +71,29 @@ variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
 variable (n : WithTop ℕ∞)
 variable (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-private noncomputable def to02Tensor_eCLM :
-    (E →L[ℝ] ℝ) →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin 1 => E) ℝ :=
-  (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap
-
-private noncomputable def to02Tensor_uCLM :
-    (E →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin 1 => E) ℝ) →L[ℝ]
-      ContinuousMultilinearMap ℝ (fun _ : Fin 2 => E) ℝ :=
-  (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap
-
-private noncomputable def to02TensorFiber {x : M}
+noncomputable def toTensor02Fiber {x : M}
     (A : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
     Tensor0SSpace 2 I x :=
   (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).symm
-    ((to02Tensor_eCLM (E := E)).comp A).uncurryLeft
+    ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp A).uncurryLeft
 
 private lemma to02Tensor_trivialization_eq {x₀ x : M}
     (A : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    (trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-      (fun y => Tensor0SBundle.Tensor0SSpace 2 I y) x₀
-      ⟨x, to02TensorFiber (I := I) (M := M) A⟩).2
+    (trivializationAt (TensorField.Tensor0SModel 2 ℝ E)
+      (fun y => TensorField.Tensor0SSpace 2 I y) x₀
+      ⟨x, toTensor02Fiber (I := I) (M := M) A⟩).2
       =
-    (to02Tensor_uCLM (E := E)) ((to02Tensor_eCLM (E := E)).comp
+    (((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)) ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp
       ((trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
       (fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x₀ ⟨x, A⟩).2)) := by
   let e₀ := trivializationAt E (TangentSpace I) x₀
-  rw [show to02TensorFiber (I := I) (M := M) A =
-      ((to02Tensor_eCLM (E := E)).comp A).uncurryLeft from
+  rw [show toTensor02Fiber (I := I) (M := M) A =
+      ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp A).uncurryLeft from
     tensor0SSpaceFiberContinuousLinearEquiv_symm_apply (I := I) 2 x _]
   ext m
   change (((e₀.continuousMultilinearMap ℝ 2)
-      ⟨x, ((to02Tensor_eCLM (E := E)).comp
+      ⟨x, ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp
         A).uncurryLeft⟩).2) m = _
   rw [_root_.Bundle.Trivialization.continuousMultilinearMap_apply]
   simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply,
@@ -131,10 +103,10 @@ private lemma to02Tensor_trivialization_eq {x₀ x : M}
     rw [hom_trivializationAt_baseSet]
     exact ⟨hx, by simp⟩
   rw [hom_trivializationAt_apply]
-  change (to02Tensor_eCLM (E := E)) (A
+  change (((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)) (A
       ((Trivialization.symmL ℝ e₀ x) (m 0)))
       (Fin.tail fun i => (Trivialization.symmL ℝ e₀ x) (m i)) =
-    (to02Tensor_eCLM (E := E)) (ContinuousLinearMap.inCoordinates E (TangentSpace I) (E →L[ℝ] ℝ)
+    (((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)) (ContinuousLinearMap.inCoordinates E (TangentSpace I) (E →L[ℝ] ℝ)
       (fun y => TangentSpace I y →L[ℝ] ℝ) x₀ x x₀ x
       A (m 0))
       (Fin.tail m)
@@ -148,7 +120,7 @@ private lemma to02Tensor_trivialization_eq {x₀ x : M}
     Bundle.Trivial.fiberBundle_trivializationAt', Bundle.Trivial.linearMapAt_trivialization,
     LinearMap.id_coe, id_eq]
 
-theorem joint_to02 {S : Set ℝ}
+theorem contMDiffOn_toTensor0S {S : Set ℝ}
     (A : ∀ p : M × ℝ, TangentSpace I p.1 →L[ℝ] TangentSpace I p.1 →L[ℝ] ℝ)
     (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -157,20 +129,20 @@ theorem joint_to02 {S : Set ℝ}
         p.1 (A p))
       ((Set.univ : Set M) ×ˢ S)) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-        (E := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x) p.1
+      (I.prod 𝓘(ℝ, TensorField.Tensor0SModel 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (TensorField.Tensor0SModel 2 ℝ E)
+        (E := fun x : M => TensorField.Tensor0SSpace 2 I x) p.1
         (((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap.comp
           (A p)).uncurryLeft))
       ((Set.univ : Set M) ×ˢ S) := by
-  let := Tensor0SBundle.tensor0SBundleTopology
+  let := TensorField.tensor0SBundleTopology
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
   intro p₀ hp₀
-  rw [_root_.Bundle.contMDiffWithinAt_totalSpace]
+  rw [_root_.Bundle.contMDiffWithinAt_totalSpace_iff]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
-  let eCLM := to02Tensor_eCLM (E := E)
-  let uCLM := to02Tensor_uCLM (E := E)
-  have htriv := (_root_.Bundle.contMDiffWithinAt_totalSpace
+  let eCLM := ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)
+  let uCLM := ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)
+  have htriv := (_root_.Bundle.contMDiffWithinAt_totalSpace_iff
     (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)).mp
       (hA p₀ hp₀)
@@ -183,7 +155,7 @@ theorem joint_to02 {S : Set ℝ}
       ((Set.univ : Set M) ×ˢ S) p₀ :=
     (contMDiffWithinAt_const (c := eCLM)).clm_comp htriv.2
   have hconverted : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-      𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
+      𝓘(ℝ, TensorField.Tensor0SModel 2 ℝ E) ∞
       (fun p : M × ℝ => uCLM (eCLM.comp
         ((trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
@@ -208,23 +180,23 @@ def _root_.Bundle.ContMDiffRiemannianMetric.toTensor0S
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I 1 M] [hM : IsManifold I (n + 1) M]
     (g : _root_.Bundle.ContMDiffRiemannianMetric I n E (TangentSpace I : M -> Type _)) :
-    Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (I := I) (M := M) (n := n) 2 := by
-  unfold Tensor0SBundle.Tensor0SField
-  letI := Tensor0SBundle.tensor0SBundleTopology
+    Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (I := I) (M := M) (n := n) 2 := by
+  unfold Coordinates.Field.Tensor0SField
+  letI := TensorField.tensor0SBundleTopology
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-  let eCLM := to02Tensor_eCLM (E := E)
-  let uCLM := to02Tensor_uCLM (E := E)
+  let eCLM := ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)
+  let uCLM := ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)
   let gI := _root_.Bundle.ContMDiffRiemannianMetric.inner g
-  exact ⟨fun x => to02TensorFiber (I := I) (M := M) (gI x), by
+  exact ⟨fun x => toTensor02Fiber (I := I) (M := M) (gI x), by
     rcases hM with ⟨⟩
     let : IsManifold I (n + 1) M := IsManifold.mk
-    have := Tensor0SBundle.tensor0SBundle_smooth
+    have := TensorField.tensor0SBundle_smooth
       (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (n := n) 2
     intro x₀
-    refine (contMDiffAt_section (F := Tensor0SModel 2 ℝ E)
+    refine (contMDiffAt_section_iff (F := Tensor0SModel 2 ℝ E)
       (E := fun x : M => Tensor0SSpace 2 I x)
-      (s := fun x => to02TensorFiber (I := I) (M := M) (gI x)) x₀).mpr ?_
-    have hTriv := (contMDiffAt_section (F := E →L[ℝ] E →L[ℝ] ℝ)
+      (s := fun x => toTensor02Fiber (I := I) (M := M) (gI x)) x₀).mpr ?_
+    have hTriv := (contMDiffAt_section_iff (F := E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun b : M => TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ)
         (s := gI) (x₀ := x₀)).mp (g.contMDiff.contMDiffAt (x := x₀))
     have hCurried :
@@ -256,4 +228,4 @@ theorem _root_.Bundle.ContMDiffRiemannianMetric.toTensor0S_apply
 
 end
 
-end DifferentialGeometry.Tensor.RSTensor
+end DifferentialGeometry.Geometry.Metric

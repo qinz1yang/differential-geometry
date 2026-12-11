@@ -1,46 +1,47 @@
-import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
-import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
-import DifferentialGeometry.Topology.Compactness.FrontierSurvival
-import DifferentialGeometry.Topology.Order.AntitoneSteps
-import DifferentialGeometry.Geometry.Neck.SelectedProperEnd
-import DifferentialGeometry.Geometry.Neck.SpatialBandCoverage
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarReturn
-import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
-import DifferentialGeometry.Topology.Combinatorics.FairEnumeration
-import DifferentialGeometry.Topology.Frontier
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.LabelledCylinders
-import DifferentialGeometry.Topology.Connected.InteriorUnion
-import DifferentialGeometry.Topology.Connected.ClosedAttachments
-import DifferentialGeometry.Topology.Compactness.ComplementCore
-import DifferentialGeometry.Topology.ProperMap.HalfCylinder
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
+module
+
+public import DifferentialGeometry.Geometry.Neck.SelectedProperEnd
+public import DifferentialGeometry.Geometry.Neck.SpatialBandCoverage
+public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
+public import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
+public import DifferentialGeometry.Topology.Combinatorics.FairEnumeration
+public import DifferentialGeometry.Topology.Compactness.ComplementCore
+public import DifferentialGeometry.Topology.Compactness.FrontierSurvival
+public import DifferentialGeometry.Topology.Connected.ClosedAttachments
+public import DifferentialGeometry.Topology.Manifold.ImmersionRange
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.LabelledCylinders
+public import DifferentialGeometry.Topology.Combinatorics.FairProcess
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u v
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M]
-  (g : SmoothRiemannianMetric I3 M) (eps : ℝ)
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+  (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (eps : ℝ)
 
-private structure RecordedNeckSphere where
+structure RecordedNeckSphere where
   point : M
   neck : SpatialNeck g eps point
   level : ℝ
   bound : |level| ≤ 4
-  param : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2
+  param : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2
 
-private def RecordedNeckSphere.map (S : RecordedNeckSphere g eps) (q : Sphere 2) : M :=
+def RecordedNeckSphere.map (S : RecordedNeckSphere g eps) (q : Sphere 2) : M :=
   S.neck.map (S.param q, S.level)
 
 omit [T2Space M] in
-private theorem RecordedNeckSphere.range_map (S : RecordedNeckSphere g eps) :
+theorem RecordedNeckSphere.range_map (S : RecordedNeckSphere g eps) :
     range S.map = range (fun q => S.neck.map (q, S.level)) := by
   ext x
   constructor
@@ -65,7 +66,7 @@ private theorem RecordedNeckSphere.closed_range (S : RecordedNeckSphere g eps) :
 
 variable (ι : Type v)
 
-private structure NeckFrontierState where
+structure NeckFrontierState where
   region : Set M
   compact : IsCompact region
   nonempty : region.Nonempty
@@ -92,7 +93,7 @@ private theorem RecordedNeckSphere.isPreconnected_range (S : RecordedNeckSphere 
       linarith [(abs_le.mp S.bound).1, (abs_le.mp S.bound).2]⟩)
 
 omit [T2Space M] in
-private theorem NeckFrontierState.alive_nonempty [PreconnectedSpace M] [NoncompactSpace M]
+theorem NeckFrontierState.alive_nonempty [PreconnectedSpace M] [NoncompactSpace M]
     (S : NeckFrontierState g eps ι) : S.alive.Nonempty := by
   obtain ⟨x, hx⟩ := DifferentialGeometry.Topology.frontier_nonempty_of_compact_nonempty
     S.compact S.nonempty
@@ -100,20 +101,20 @@ private theorem NeckFrontierState.alive_nonempty [PreconnectedSpace M] [Noncompa
   obtain ⟨i, hi, _⟩ := mem_iUnion₂.mp hx
   exact ⟨i, hi⟩
 
-private theorem NeckFrontierState.exists_outward_graph_of_neck
+theorem NeckFrontierState.exists_outward_graph_of_neck
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hneck : Nonempty (SpatialNeck g eps
       ((S.sphere i).neck.map ((S.sphere i).neck.center, (S.sphere i).level)))) :
     ∃ (p : M) (nk : SpatialNeck g eps p) (f : Sphere 2 → ℝ)
-      (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2),
-      ContMDiff I2 𝓘(ℝ) ∞ f ∧ (∀ q, |f q| < 1 / 10) ∧ f nk.center = 0 ∧
+      (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2),
+      ContMDiff SphereModel 𝓘(ℝ) ∞ f ∧ (∀ q, |f q| < 1 / 10) ∧ f nk.center = 0 ∧
       (∀ q, nk.map (q, f q) = RecordedNeckSphere.map g eps (S.sphere i) (η q)) ∧
       (∃ r > 0, ∀ t, 0 < t → t < r → nk.map (nk.center, t) ∉ S.region) ∧
       p ∈ range (S.sphere i).map := by
   let x := (S.sphere i).neck.map ((S.sphere i).neck.center, (S.sphere i).level)
   obtain ⟨nk₀⟩ := hneck
-  have hgraph := (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).2
+  have hgraph := (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).2
   obtain ⟨κ, f, hf, hfsmall, hfzero, _, heq⟩ :=
     hgraph eps heps M g (S.sphere i).point x (S.sphere i).neck nk₀
       (S.sphere i).neck.center nk₀.center (S.sphere i).level 0
@@ -135,7 +136,8 @@ private theorem NeckFrontierState.exists_outward_graph_of_neck
   let R : Set M := ⋃ j : {j // j ∈ S.alive ∧ j ≠ i}, range (S.sphere j.val).map
   have hRclosed : IsClosed R := by
     let _ : Finite {j // j ∈ S.alive ∧ j ≠ i} :=
-      Set.Finite.to_subtype ((S.alive.finite_toSet).subset (fun _ h => h.1))
+      Set.Finite.to_subtype ((S.alive.finite_toSet).subset
+        (t := {j | j ∈ S.alive ∧ j ≠ i}) (fun _ h => h.1))
     exact isClosed_iUnion_of_finite (fun j => (S.sphere j.val).closed_range)
   have hfront : _root_.frontier S.region = range (fun q => nk₀.map (q, f q)) ∪ R := by
     rw [S.frontier, hrange]
@@ -161,9 +163,9 @@ private theorem NeckFrontierState.exists_outward_graph_of_neck
   rw [(S.sphere i).range_map]
   exact mem_range_self _
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] in
 private theorem filled_lower_face_of_cylinder_attachment
-    (A : PartialDiffeomorph IC I3 Cylinder M ∞)
+    (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) {W R : Set M}
     (hW : closure (interior W) = W) (hR : IsClosed R)
     (hfront : _root_.frontier W = A '' (univ ×ˢ ({0} : Set ℝ)) ∪ R)
@@ -199,18 +201,18 @@ private theorem filled_lower_face_of_cylinder_attachment
   change A '' (univ ×ˢ ({0} : Set ℝ)) ⊆ interior (A '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ W) at hh
   simpa only [union_comm] using hh
 
-private def slabReparametrize (A : PartialDiffeomorph IC I3 Cylinder M ∞)
-    (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) : PartialDiffeomorph IC I3 Cylinder M ∞ :=
+private def slabReparametrize (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
+    (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞ :=
   (η.prodCongr (Diffeomorph.refl 𝓘(ℝ) ℝ ∞)).toPartialDiffeomorph.trans A
 
-omit [IsManifold I3 ∞ M] [T2Space M] in
-private theorem slabReparametrize_apply (A : PartialDiffeomorph IC I3 Cylinder M ∞)
-    (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (q : Sphere 2) (t : ℝ) :
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] in
+private theorem slabReparametrize_apply (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
+    (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (q : Sphere 2) (t : ℝ) :
     slabReparametrize A η (q, t) = A (η q, t) := rfl
 
-omit [IsManifold I3 ∞ M] [T2Space M] in
-private theorem slabReparametrize_image (A : PartialDiffeomorph IC I3 Cylinder M ∞)
-    (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2) (L : Set ℝ) :
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] in
+private theorem slabReparametrize_image (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
+    (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (L : Set ℝ) :
     slabReparametrize A η '' (univ ×ˢ L) = A '' (univ ×ˢ L) := by
   ext y
   constructor
@@ -221,16 +223,16 @@ private theorem slabReparametrize_image (A : PartialDiffeomorph IC I3 Cylinder M
     exact (congrArg (fun z => A (z, t))
       (show η (η.symm q) = q from η.apply_symm_apply q)).trans hq
 
-omit [IsManifold I3 ∞ M] [T2Space M] in
-private theorem slabReparametrize_source (A : PartialDiffeomorph IC I3 Cylinder M ∞)
-    (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] in
+private theorem slabReparametrize_source (A : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞)
+    (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source) :
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ (slabReparametrize A η).source :=
   fun _ hz => ⟨mem_univ _, hA ⟨mem_univ _, hz.2⟩⟩
 
-private def OrdinaryNeckMoveAt (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
+def OrdinaryNeckMoveAt (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
   T.alive = S.alive ∧ i ∈ S.alive ∧ ∃ (p : M) (nk : SpatialNeck g eps p)
-    (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+    (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
     T.region = S.region ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
     (∀ q, P (q, 0) = RecordedNeckSphere.map g eps (S.sphere i) q) ∧
@@ -243,12 +245,12 @@ private def OrdinaryNeckMoveAt (S T : NeckFrontierState g eps ι) (i : ι) : Pro
     p ∈ range (S.sphere i).map ∧
     P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆ nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4)
 
-private abbrev OrdinaryNeckMoveAtCentral (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
+abbrev OrdinaryNeckMoveAtCentral (S T : NeckFrontierState g eps ι) (i : ι) : Prop :=
   OrdinaryNeckMoveAt g eps ι S T i
 
-private def OrdinaryNeckMove (S T : NeckFrontierState g eps ι) : Prop :=
+def OrdinaryNeckMove (S T : NeckFrontierState g eps ι) : Prop :=
   T.alive = S.alive ∧ ∃ i ∈ S.alive, ∃ (p : M) (nk : SpatialNeck g eps p)
-    (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+    (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
     univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
     T.region = S.region ∪ P '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
     (∀ q, P (q, 0) = RecordedNeckSphere.map g eps (S.sphere i) q) ∧
@@ -269,7 +271,7 @@ omit [T2Space M] in
 private theorem NeckFrontierState.adapt_frontier
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
     {p : M} (nk : SpatialNeck g eps p) (f : Sphere 2 → ℝ)
-    (η : Sphere 2 ≃ₘ⟮I2, I2⟯ Sphere 2)
+    (η : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2)
     (hmap : ∀ q, nk.map (q, f q) = RecordedNeckSphere.map g eps (S.sphere i) (η q)) :
     _root_.frontier S.region = range (fun q => nk.map (q, f q)) ∪
       ⋃ j : {j // j ∈ S.alive ∧ j ≠ i}, range (fun q =>
@@ -294,9 +296,9 @@ private theorem NeckFrontierState.adapt_frontier
     · obtain ⟨j, hxj⟩ := mem_iUnion.mp hxr
       exact mem_iUnion₂.mpr ⟨j.val, j.property.1, (S.sphere j.val).range_map.symm ▸ hxj⟩
 
-private theorem NeckFrontierState.exists_step_at_of_neck_central
+theorem NeckFrontierState.exists_step_at_of_neck_central
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hneck : Nonempty (SpatialNeck g eps
       ((S.sphere i).neck.map ((S.sphere i).neck.center, (S.sphere i).level)))) :
@@ -311,7 +313,7 @@ private theorem NeckFrontierState.exists_step_at_of_neck_central
     NeckFrontierState.exists_outward_graph_of_neck g eps ι S i hi heps hneck
   let Other := {j // j ∈ S.alive ∧ j ≠ i}
   let _ : Finite Other := Set.Finite.to_subtype
-    (S.alive.finite_toSet.subset (fun _ h => h.1))
+    (S.alive.finite_toSet.subset (t := {j | j ∈ S.alive ∧ j ≠ i}) (fun _ h => h.1))
   have hactive : range (fun q => nk.map (q, f q)) = range (S.sphere i).map := by
     ext x
     constructor
@@ -464,6 +466,17 @@ private theorem NeckFrontierState.exists_step_at_of_neck_central
       exact DifferentialGeometry.Topology.connectedComponentIn_interior_union_collar_inter_interior_nonempty
         A.toOpenPartialHomeomorph zero_lt_one hA S.regular.symm.subset
         (hface.subset.trans hfill) hx
+    have hheightBounds (q : Sphere 2) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+        -(1 / 10 : ℝ) < f q + (3 - f q) * t ∧ f q + (3 - f q) * t ≤ 3 := by
+      have hgap : 0 ≤ 3 - f q := by
+        linarith only [(abs_lt.mp (hfsmall q)).2]
+      constructor
+      · exact lt_of_lt_of_le (abs_lt.mp (hfsmall q)).1
+          (le_add_of_nonneg_right (mul_nonneg hgap ht.1))
+      · calc
+          f q + (3 - f q) * t ≤ f q + (3 - f q) * 1 :=
+            add_le_add le_rfl (mul_le_mul_of_nonneg_left ht.2 hgap)
+          _ = 3 := by ring
     refine ⟨T, subset_union_left, hconnected, hconnectedInterior, hcomponents,
       Or.inl ⟨rfl, hi, p, nk, P, slabReparametrize_source A η.symm hA, ?_, hP0,
         hP1, hsp_ne, ?_, hfill, ?_, ?_, hpoint, ?_⟩⟩
@@ -476,20 +489,19 @@ private theorem NeckFrontierState.exists_step_at_of_neck_central
       refine ⟨(q, f q + (3 - f q) * t), ?_, (hformula q t).symm.trans htx⟩
       have hlen : (4 : ℝ) < eps⁻¹ :=
         (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith [nk.eps_small])
-      have hgap : 0 < 3 - f q := by linarith [(abs_lt.mp (hfsmall q)).2]
+      have hbounds := hheightBounds q ht.2
       constructor
       · exact mem_univ _
-      · constructor <;> nlinarith [ht.2.1, ht.2.2, (abs_lt.mp (hfsmall q)).1,
-          (abs_lt.mp (hfsmall q)).2]
+      · constructor <;> linarith only [hlen, hbounds.1, hbounds.2]
     · rw [hPimg]
       exact fun x hx => (hfresh hx).1
     · rw [hPimg]
       rintro x ⟨⟨q, t⟩, ht, htx⟩
       refine ⟨(q, f q + (3 - f q) * t), ?_, (hformula q t).symm.trans htx⟩
+      have hbounds := hheightBounds q ht.2
       constructor
       · exact mem_univ _
-      · constructor <;> nlinarith [ht.2.1, ht.2.2, (abs_lt.mp (hfsmall q)).1,
-          (abs_lt.mp (hfsmall q)).2]
+      · constructor <;> linarith only [hbounds.1, hbounds.2]
   · obtain ⟨j, κ, A, hA, hzero, hone, hcompact, hinter, hregular, hfront⟩ := hr
     let alive := (S.alive.erase i).erase j.val
     let T : NeckFrontierState g eps ι := by
@@ -577,7 +589,8 @@ private theorem NeckFrontierState.sphere_subset_closure_component_of_ordinary_ne
   let Other := {j // j ∈ NeckFrontierState.alive S ∧ j ≠ i}
   let R : Set M := ⋃ j : Other, range (RecordedNeckSphere.map g eps (NeckFrontierState.sphere S j.val))
   let _ : Finite Other := Set.Finite.to_subtype
-    ((NeckFrontierState.alive S).finite_toSet.subset (fun _ h => h.1))
+    ((NeckFrontierState.alive S).finite_toSet.subset
+      (t := {j | j ∈ NeckFrontierState.alive S ∧ j ≠ i}) (fun _ h => h.1))
   have hRclosed : IsClosed R :=
     isClosed_iUnion_of_finite (fun j : Other => RecordedNeckSphere.closed_range g eps
       (NeckFrontierState.sphere S j.val))
@@ -677,7 +690,7 @@ private theorem NeckFrontierState.incident_component_of_ordinary_neck_move
 
 private theorem NeckFrontierState.exists_step_at_of_neck_preserving_incident_components
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ NeckFrontierState.alive S)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hneck : Nonempty (SpatialNeck g eps
       ((RecordedNeckSphere.neck (NeckFrontierState.sphere S i)).map
@@ -713,10 +726,9 @@ private theorem NeckFrontierState.exists_step_at_of_neck_preserving_incident_com
     exact ⟨z, (congrFun hsphere k).symm ▸ hzF,
       closure_mono (connectedComponentIn_mono a (interior_mono hST)) hzC⟩
 
-
 private theorem NeckFrontierState.exists_step_at_of_neck
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hneck : Nonempty (SpatialNeck g eps
       ((S.sphere i).neck.map ((S.sphere i).neck.center, (S.sphere i).level)))) :
@@ -732,7 +744,7 @@ private theorem NeckFrontierState.exists_step_at_of_neck
 
 private theorem NeckFrontierState.exists_step_at_connected
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hneck : Nonempty (SpatialNeck g eps
       ((S.sphere i).neck.map ((S.sphere i).neck.center, (S.sphere i).level)))) :
@@ -753,7 +765,7 @@ private theorem NeckFrontierState.exists_step_at_connected
 
 private theorem NeckFrontierState.exists_step_at
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (allNeck : ∀ x ∈ _root_.frontier S.region, Nonempty (SpatialNeck g eps x)) :
     ∃ T : NeckFrontierState g eps ι, S.region ⊆ T.region ∧
@@ -775,7 +787,7 @@ private theorem NeckFrontierState.exists_step_at
 
 private theorem NeckFrontierState.exists_step
     (S : NeckFrontierState g eps ι) (i : ι) (hi : i ∈ S.alive)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (allNeck : ∀ x ∈ _root_.frontier S.region, Nonempty (SpatialNeck g eps x)) :
     ∃ T : NeckFrontierState g eps ι, S.region ⊆ T.region ∧
@@ -802,50 +814,56 @@ private theorem NeckFrontierState.exists_scheduled_process_of_transition
       ∃ N : ℕ, ∀ n, N ≤ n →
         OrdinaryNeckMoveAt g eps ι (S n) (S (n + 1)) (selected n) := by
   classical
-  let State := {S : NeckFrontierState g eps ι // P S}
-  let pick (n : ℕ) (S : State) : ι :=
-    if schedule n ∈ S.val.alive then schedule n
-    else (NeckFrontierState.alive_nonempty g eps ι S.val).choose
-  have hpick (n : ℕ) (S : State) : pick n S ∈ S.val.alive := by
-    dsimp only [pick]
-    split
-    · assumption
-    · exact (NeckFrontierState.alive_nonempty g eps ι S.val).choose_spec
-  have hnext (n : ℕ) (S : State) : ∃ T : State, S.val.region ⊆ T.val.region ∧
-      (OrdinaryNeckMoveAt g eps ι S.val T.val (pick n S) ∨
-        (T.val.alive ⊂ S.val.alive ∧ T.val.sphere = S.val.sphere)) := by
-    obtain ⟨T, hsub, hPT, hmove⟩ := step S.val S.property (pick n S) (hpick n S)
-    exact ⟨⟨T, hPT⟩, hsub, hmove⟩
-  choose next hnext using hnext
-  let states : ℕ → State := Nat.rec ⟨S₀, hP₀⟩ (fun n S => next n S)
-  let S : ℕ → NeckFrontierState g eps ι := fun n => (states n).val
-  let selected (n) := pick n (states n)
-  have hS (n : ℕ) : S (n + 1) = (next n (states n)).val := rfl
-  have hmono : Monotone (fun n => (S n).region) := monotone_nat_of_le_succ (by
+  let Q : NeckFrontierState g eps ι → Prop := fun W => P W ∧ S₀.region ⊆ W.region
+  let alive : {W : NeckFrontierState g eps ι // Q W} → Finset ι := fun W => W.val.alive
+  let advance : {W : NeckFrontierState g eps ι // Q W} → ι →
+      {W : NeckFrontierState g eps ι // Q W} → Prop :=
+    fun W i V => OrdinaryNeckMoveAt g eps ι W.val V.val i
+  let delete : {W : NeckFrontierState g eps ι // Q W} →
+      {W : NeckFrontierState g eps ι // Q W} → Prop :=
+    fun W V => V.val.sphere = W.val.sphere ∧ W.val.region ⊆ V.val.region
+  have hstep : ∀ W i, i ∈ alive W →
+      ∃ V, (advance W i V ∨ (delete W V ∧ alive V ⊂ alive W)) ∧
+        (alive V).Nonempty := by
+    intro W i hi
+    obtain ⟨V, hsub, hPV, hmove⟩ := step W.val W.property.1 i hi
+    refine ⟨⟨V, hPV, W.property.2.trans hsub⟩, ?_,
+      NeckFrontierState.alive_nonempty g eps ι V⟩
+    rcases hmove with hm | hd
+    · exact Or.inl hm
+    · exact Or.inr ⟨⟨hd.2, hsub⟩, hd.1⟩
+  have hadvance : ∀ ⦃W i V⦄, advance W i V → alive V = alive W :=
+    fun _ _ _ h => h.1
+  obtain ⟨S, selected, hzero, hanti, hselected, hschedule, hsteps, N, hN⟩ :=
+    FairProcess.exists_scheduled_process alive advance delete ⟨S₀, hP₀, subset_rfl⟩
+      (NeckFrontierState.alive_nonempty g eps ι S₀) hadvance hstep schedule
+  let S' : ℕ → NeckFrontierState g eps ι := fun n => (S n).val
+  have hregion : Monotone (fun n => (S' n).region) := monotone_nat_of_le_succ (by
     intro n
-    rw [hS]
-    exact (hnext n (states n)).1)
-  have hanti : Antitone (fun n => (S n).alive) := antitone_nat_of_succ_le (by
-    intro n
-    rw [hS]
-    rcases (hnext n (states n)).2 with ho | hr
-    · exact ho.1.le
-    · exact hr.1.le)
-  have hsteps (n) : OrdinaryNeckMoveAt g eps ι (S n) (S (n + 1)) (selected n) ∨
-      ((S (n + 1)).alive ⊂ (S n).alive ∧ (S (n + 1)).sphere = (S n).sphere) := by
-    rw [hS]
-    exact (hnext n (states n)).2
-  obtain ⟨N, hN⟩ := hanti.exists_forall_ge_of_or_succ_lt
-    (fun n => (hsteps n).imp_right And.left)
-  refine ⟨S, selected, rfl, hmono, hanti, fun n => (states n).property,
-    fun n => hpick n (states n), ?_, hsteps, N, hN⟩
-  intro n hn
-  exact ite_eq_left hn
+    rcases hsteps n with h | h
+    · rcases h with ⟨_, _, p, nk, P, _, heq, _⟩
+      rw [heq]
+      exact subset_union_left
+    · exact h.1.2)
+  refine ⟨S', selected, ?_, hregion, hanti, ?_, ?_, ?_, ?_, N, ?_⟩
+  · exact congrArg Subtype.val hzero
+  · intro n
+    exact (S n).property.1
+  · intro n
+    exact hselected n
+  · intro n
+    exact hschedule n
+  · intro n
+    rcases hsteps n with h | h
+    · exact Or.inl h
+    · exact Or.inr ⟨h.2, h.1.1⟩
+  · intro n hn
+    exact hN n hn
 
 private theorem NeckFrontierState.exists_scheduled_process
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι) (schedule : ℕ → ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ (S : ℕ → NeckFrontierState g eps ι) (selected : ℕ → ι), S 0 = S₀ ∧
@@ -869,7 +887,7 @@ private theorem NeckFrontierState.exists_scheduled_process
 private theorem NeckFrontierState.exists_ordinary_tail
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ S : ℕ → NeckFrontierState g eps ι, S 0 = S₀ ∧
@@ -890,7 +908,7 @@ private theorem NeckFrontierState.exists_ordinary_tail
 private theorem NeckFrontierState.exists_fair_process
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ (S : ℕ → NeckFrontierState g eps ι) (selected : ℕ → ι), S 0 = S₀ ∧
@@ -904,31 +922,81 @@ private theorem NeckFrontierState.exists_fair_process
         ∀ i ∈ (S N).alive,
           {n | OrdinaryNeckMoveAt g eps ι (S n) (S (n + 1)) i ∧ selected n = i}.Infinite := by
   classical
-  obtain ⟨schedule, _, hfair⟩ := S₀.alive.finite_toSet.countable.exists_sequence_cofinal_fibers
-    (NeckFrontierState.alive_nonempty g eps ι S₀)
-  obtain ⟨S, selected, hzero, hmono, hanti, hselected, hschedule, hsteps, N, hN⟩ :=
-    NeckFrontierState.exists_scheduled_process g eps ι S₀ schedule heps hepsstep allNeck
-  have hstable (n : ℕ) (hn : N ≤ n) : (S n).alive = (S N).alive := by
+  obtain ⟨schedule, _, hscheduleFair⟩ :=
+    S₀.alive.finite_toSet.countable.exists_sequence_cofinal_fibers
+      (NeckFrontierState.alive_nonempty g eps ι S₀)
+  have hfair : ∀ i ∈ S₀.alive, {n | schedule n = i}.Infinite := by
+    intro i hi
+    apply Set.infinite_of_forall_exists_gt
+    intro a
+    obtain ⟨n, hn, hni⟩ := hscheduleFair i hi (a + 1)
+    exact ⟨n, hni, Nat.lt_of_succ_le hn⟩
+  let Q : NeckFrontierState g eps ι → Prop := fun W => S₀.region ⊆ W.region
+  let alive : {W : NeckFrontierState g eps ι // Q W} → Finset ι := fun W => W.val.alive
+  let advance : {W : NeckFrontierState g eps ι // Q W} → ι →
+      {W : NeckFrontierState g eps ι // Q W} → Prop :=
+    fun W i V => OrdinaryNeckMoveAt g eps ι W.val V.val i
+  let delete : {W : NeckFrontierState g eps ι // Q W} →
+      {W : NeckFrontierState g eps ι // Q W} → Prop :=
+    fun W V => V.val.sphere = W.val.sphere ∧ W.val.region ⊆ V.val.region
+  have hstep : ∀ W i, i ∈ alive W →
+      ∃ V, (advance W i V ∨ (delete W V ∧ alive V ⊂ alive W)) ∧
+        (alive V).Nonempty := by
+    intro W i hi
+    obtain ⟨V, hsub, hmove⟩ :=
+      NeckFrontierState.exists_step_at g eps ι W.val i hi heps hepsstep
+        (fun x hx => allNeck x (fun hxint => hx.2 (interior_mono W.property hxint)))
+    refine ⟨⟨V, W.property.trans hsub⟩, ?_,
+      NeckFrontierState.alive_nonempty g eps ι V⟩
+    rcases hmove with hm | hd
+    · exact Or.inl hm
+    · exact Or.inr ⟨⟨hd.2, hsub⟩, hd.1⟩
+  have hadvance : ∀ ⦃W i V⦄, advance W i V → alive V = alive W :=
+    fun _ _ _ h => h.1
+  obtain ⟨S, selected, hzero, hanti, hselected, _, hsteps, N, hN, hfairSel⟩ :=
+    FairProcess.exists_fair_scheduled_process alive advance delete ⟨S₀, subset_rfl⟩
+      (NeckFrontierState.alive_nonempty g eps ι S₀) hadvance hstep schedule hfair
+  let S' : ℕ → NeckFrontierState g eps ι := fun n => (S n).val
+  have hregion : Monotone (fun n => (S' n).region) := monotone_nat_of_le_succ (by
+    intro n
+    rcases hsteps n with h | h
+    · rcases h with ⟨_, _, p, nk, P, _, heq, _⟩
+      rw [heq]
+      exact subset_union_left
+    · exact h.1.2)
+  have hstable (n : ℕ) (hn : N ≤ n) : alive (S n) = alive (S N) := by
     induction n, hn using Nat.le_induction with
     | base => rfl
-    | succ n hn ih => exact (hN n hn).1.trans ih
-  refine ⟨S, selected, hzero, hmono, hanti, hselected, hsteps, N,
-    NeckFrontierState.alive_nonempty g eps ι (S N), hstable, hN, ?_⟩
-  intro i hi
-  apply Set.infinite_of_forall_exists_gt
-  intro a
-  have hi0 : i ∈ S₀.alive := by simpa only [hzero] using hanti (Nat.zero_le N) hi
-  obtain ⟨n, hn, hsi⟩ := hfair i hi0 (max N (a + 1))
-  have hNn : N ≤ n := (le_max_left _ _).trans hn
-  have hin : i ∈ (S n).alive := (hstable n hNn).symm ▸ hi
-  have hselectedi : selected n = i := (hschedule n (hsi.symm ▸ hin)).trans hsi
-  refine ⟨n, ?_, lt_of_lt_of_le (Nat.lt_succ_self a) ((le_max_right _ _).trans hn)⟩
-  exact ⟨hselectedi ▸ hN n hNn, hselectedi⟩
+    | succ n hn ih => exact (hadvance (hN n hn)).trans ih
+  have hneN : (S' N).alive.Nonempty :=
+    NeckFrontierState.alive_nonempty g eps ι (S N)
+  refine ⟨S', selected, ?_, hregion, hanti, ?_, ?_, N, hneN, hstable, ?_, ?_⟩
+  · exact congrArg Subtype.val hzero
+  · intro n
+    exact hselected n
+  · intro n
+    rcases hsteps n with h | h
+    · exact Or.inl h
+    · exact Or.inr ⟨h.2, h.1.1⟩
+  · intro n hn
+    exact hN n hn
+  · intro i hi
+    apply Set.infinite_of_forall_exists_gt
+    intro a
+    obtain ⟨n, hsel, hgt⟩ := (hfairSel i hi).exists_gt (max N a)
+    have hNn : N ≤ n := (le_max_left _ _).trans hgt.le
+    have hAdv : OrdinaryNeckMoveAt g eps ι (S' n) (S' (n + 1)) i := by
+      have h := hN n hNn
+      dsimp only [advance] at h
+      change OrdinaryNeckMoveAt g eps ι (S n).val (S (n + 1)).val i
+      subst i
+      exact h
+    exact ⟨n, ⟨hAdv, hsel⟩, (le_max_right _ _).trans_lt hgt⟩
 
 private theorem NeckFrontierState.exists_fair_ordinary_tail
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ (S : ℕ → NeckFrontierState g eps ι) (selected : ℕ → ι), S₀.region ⊆ (S 0).region ∧
@@ -1038,7 +1106,7 @@ private theorem NeckFrontierState.exists_fair_compressed_process_of_fair_process
 private theorem NeckFrontierState.exists_fair_compressed_process
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ (seq : ℕ → NeckFrontierState g eps ι) (label : ℕ → ι),
@@ -1058,7 +1126,7 @@ private theorem NeckFrontierState.exists_fair_compressed_process
     NeckFrontierState.exists_fair_process g eps ι S₀ heps hepsstep allNeck
   exact NeckFrontierState.exists_fair_compressed_process_of_fair_process g eps ι S₀
     process selected hzero hmono hanti hselected hsteps N hne hstable hN
-    (fun i hi => (hfair i hi).mono (fun _ hn => hn.2))
+    (fun i hi => (hfair i hi).mono (fun _ hn => by exact hn.2))
 
 private theorem NeckFrontierState.exists_original_end_family_of_fair_process
     [PreconnectedSpace M]
@@ -1079,18 +1147,18 @@ private theorem NeckFrontierState.exists_original_end_family_of_fair_process
     (hfair : ∀ i ∈ (process N).alive, {n | selected n = i}.Infinite) :
     ∃ S : NeckFrontierState g eps ι, S₀.region ⊆ S.region ∧ S.alive ⊆ S₀.alive ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn IC I3 ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S₀.region = range (S₀.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S₀.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1129,11 +1197,11 @@ private theorem NeckFrontierState.exists_original_end_family_of_fair_process
     rw [(seq n).frontier]
     exact mem_iUnion₂.mpr ⟨label n, hlabelalive n, hx⟩
   have hend (i : {i // i ∈ (seq N).alive}) :=
-    exists_proper_neck_end_of_infinite_updates g hepsrec hcompact label i.val
+    Geometry.Neck.exists_proper_neck_end_of_infinite_updates g hepsrec hcompact label i.val
       (hfair i.val i.property)
       sphere (fun n hn => congrArg (RecordedNeckSphere.map g eps)
         (hunchanged n i.val (Ne.symm hn)))
-      P hsource (fun _ => Diffeomorph.refl I2 (Sphere 2) ∞) hlower hupper
+      P hsource (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞) hlower hupper
       (fun n => (seq n).region) hmono hcontained hinter hsphere hfilled
       point neck hcontrolled hband
   choose select hselect hlabel hcover Θ hsm hinj hproper hembed hwhole hinitial hfirst hbase hscalar
@@ -1280,25 +1348,25 @@ private theorem NeckFrontierState.exists_original_end_family_of_fair_process
 private theorem NeckFrontierState.exists_original_end_family
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepsrec : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ S : NeckFrontierState g eps ι, S₀.region ⊆ S.region ∧ S.alive ⊆ S₀.alive ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn IC I3 ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S₀.region = range (S₀.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S₀.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1311,10 +1379,10 @@ private theorem NeckFrontierState.exists_original_end_family
   obtain ⟨S, hsub, halive, Θ, hends, hdisjoint, hfull, _⟩ :=
     NeckFrontierState.exists_original_end_family_of_fair_process g eps ι S₀ hepsrec hcompact
     process selected hzero hmono hanti hselected hsteps N hne hstable hN
-    (fun i hi => (hfair i hi).mono (fun _ hn => hn.2))
+    (fun i hi => (hfair i hi).mono (fun _ hn => by exact hn.2))
   exact ⟨S, hsub, halive, Θ, hends, hdisjoint, hfull⟩
 
-private theorem NeckFrontierState.exists_saved_end_family_of_fair_process
+theorem NeckFrontierState.exists_saved_end_family_of_fair_process
     [PreconnectedSpace M]
     (S₀ : NeckFrontierState g eps ι)
     (hepsrec : eps ≤ 1 / 156000)
@@ -1335,18 +1403,18 @@ private theorem NeckFrontierState.exists_saved_end_family_of_fair_process
       S.sphere = S₀.sphere ∧
       IsConnected S.region ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn IC I3 ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S.region = range (S₀.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S₀.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1403,7 +1471,7 @@ private theorem NeckFrontierState.exists_saved_end_family_of_fair_process
   have hopen (i) : IsOpen (U i) := by
     let V : TopologicalSpace.Opens Cylinder :=
       ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-    have hembed : IsSmoothEmbedding IC I3 ∞ (fun z : V => Θ i z) := (hends i).2.2.2.1
+    have hembed : IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : V => Θ i z) := (hends i).2.2.2.1
     have hh := _root_.Manifold.isOpen_range_of_isSmoothEmbedding (by
       simp [ThreeSpace]) hembed
     convert hh using 1
@@ -1488,7 +1556,7 @@ private theorem NeckFrontierState.exists_saved_end_family_of_fair_process
 private theorem NeckFrontierState.exists_saved_end_family
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepsrec : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
@@ -1497,18 +1565,18 @@ private theorem NeckFrontierState.exists_saved_end_family
       S.sphere = S₀.sphere ∧
       IsConnected S.region ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn IC I3 ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S.region = range (S₀.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S₀.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1521,31 +1589,31 @@ private theorem NeckFrontierState.exists_saved_end_family
   obtain ⟨S, hsub, halive, hsphere, hconn, Θ, hends, hdisjoint, hfull, _⟩ :=
     NeckFrontierState.exists_saved_end_family_of_fair_process g eps ι S₀ hepsrec hcompact
     process selected hzero hmono hanti hselected hsteps N hne hstable hN
-    (fun i hi => (hfair i hi).mono (fun _ hn => hn.2))
+    (fun i hi => (hfair i hi).mono (fun _ hn => by exact hn.2))
   exact ⟨S, hsub, halive, hsphere, hconn, Θ, hends, hdisjoint, hfull⟩
 
 private theorem NeckFrontierState.exists_end_family
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepsrec : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ S : NeckFrontierState g eps ι, S₀.region ⊆ S.region ∧ IsConnected S.region ∧
       ∃ Θ : {i // i ∈ S.alive} → Cylinder → M,
-        (∀ i, ContMDiffOn IC I3 ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+        (∀ i, ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
           IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
           (let U : TopologicalSpace.Opens Cylinder :=
             ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-           IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ i z)) ∧
+           IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
           Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ S.region = range (S.sphere i.val).map ∧
           (∀ z, Θ i (z, 0) = RecordedNeckSphere.map g eps (S.sphere i.val) z) ∧
           (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
             T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
           ∃ (p : M) (nk : SpatialNeck g eps p)
-            (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+            (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
             p ∈ range (S.sphere i.val).map ∧
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
             (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1559,7 +1627,7 @@ private theorem NeckFrontierState.exists_end_family
   intro i
   simpa only [hsphere] using hends i
 
-private theorem NeckFrontierState.exists_proper_end_of_process
+theorem NeckFrontierState.exists_proper_end_of_process
     (S₀ : NeckFrontierState g eps ι)
     (hepsrec : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
@@ -1570,17 +1638,17 @@ private theorem NeckFrontierState.exists_proper_end_of_process
       ((seq (n + 1)).alive ⊂ (seq n).alive ∧ (seq (n + 1)).sphere = (seq n).sphere))
     (N : ℕ) (hN : ∀ n, N ≤ n → OrdinaryNeckMove g eps ι (seq n) (seq (n + 1))) :
     ∃ i ∈ S₀.alive, ∃ Θ : Cylinder → M,
-      ContMDiffOn IC I3 ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+      ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
       (let U : TopologicalSpace.Opens Cylinder :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-       IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ z)) ∧
+       IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
       Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ S₀.region = range (S₀.sphere i).map ∧
       (∀ z, Θ (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i) z) ∧
       (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
         T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ (z, t.val))) ∧
-      ∃ (p : M) (nk : SpatialNeck g eps p) (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+      ∃ (p : M) (nk : SpatialNeck g eps p) (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
         p ∈ range (S₀.sphere i).map ∧
         univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
         (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ (z, t) = P (z, t)) ∧
@@ -1631,8 +1699,8 @@ private theorem NeckFrontierState.exists_proper_end_of_process
       exact hocclabel m)
   obtain ⟨select, _, hsame, _, Θ, hcont, hinj, hproper, hembed, _, hinitial,
     hfirst, hbase, hscalar⟩ :=
-    exists_proper_neck_end_of_infinite_updates g hepsrec hcompact label i hifiber sphere
-      (fun n => hsunchanged n i) P hsource (fun _ => Diffeomorph.refl I2 (Sphere 2) ∞)
+    Geometry.Neck.exists_proper_neck_end_of_infinite_updates g hepsrec hcompact label i hifiber sphere
+      (fun n => hsunchanged n i) P hsource (fun _ => Diffeomorph.refl SphereModel (Sphere 2) ∞)
       hlower hupper'
       (fun n => (seq (s n)).region) hsmono hcontained hinter hsphere hfilled'
       point neck hcontrolled hband
@@ -1671,23 +1739,23 @@ private theorem NeckFrontierState.exists_proper_end_of_process
 private theorem NeckFrontierState.exists_proper_end
     [PreconnectedSpace M] [NoncompactSpace M]
     (S₀ : NeckFrontierState g eps ι)
-    (heps : eps ≤ Classical.choose (exists_spatial_neck_level_graph_tolerance.{u}))
+    (heps : eps ≤ Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u}))
     (hepsstep : eps ≤ Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v}))
     (hepsrec : eps ≤ 1 / 156000)
     (hcompact : ∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B})
     (allNeck : ∀ x : M, x ∉ interior S₀.region → Nonempty (SpatialNeck g eps x)) :
     ∃ i ∈ S₀.alive, ∃ Θ : Cylinder → M,
-      ContMDiffOn IC I3 ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+      ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
       (let U : TopologicalSpace.Opens Cylinder :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-       IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ z)) ∧
+       IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
       Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ S₀.region = range (S₀.sphere i).map ∧
       (∀ z, Θ (z, 0) = RecordedNeckSphere.map g eps (S₀.sphere i) z) ∧
       (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
         T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ (z, t.val))) ∧
-      ∃ (p : M) (nk : SpatialNeck g eps p) (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+      ∃ (p : M) (nk : SpatialNeck g eps p) (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
         p ∈ range (S₀.sphere i).map ∧
         univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
         (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ (z, t) = P (z, t)) ∧
@@ -1701,8 +1769,8 @@ theorem exists_spatial_neck_proper_end_with_first_slab_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          (g : SmoothRiemannianMetric I3 M) (W : Set M),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (W : Set M),
           IsCompact W → W.Nonempty → closure (interior W) = W →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -1712,28 +1780,28 @@ theorem exists_spatial_neck_proper_end_with_first_slab_tolerance :
           (∀ x : M, x ∉ interior W → Nonempty (SpatialNeck g eps x)) →
           (∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B}) →
           ∃ (i : ι) (Θ : Cylinder → M),
-            ContMDiffOn IC I3 ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+            ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
             InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
             IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
             (let U : TopologicalSpace.Opens Cylinder :=
               ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-             IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ z)) ∧
+             IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
             Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ W = range (fun z => (neck i).map (z, level i)) ∧
             (∀ z, Θ (z, 0) = (neck i).map (z, level i)) ∧
             (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
               T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ (z, t.val))) ∧
             ∃ (p : M) (nk : SpatialNeck g eps p)
-              (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+              (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
               p ∈ range (fun z => (neck i).map (z, level i)) ∧
               univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
               (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ (z, t) = P (z, t)) ∧
               P '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
                 nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
   classical
-  let eta₁ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₁ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₂ := Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})
   have heta₁ : 0 < eta₁ :=
-    (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+    (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have heta₂ : 0 < eta₂ :=
     (Classical.choose_spec (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})).1
   refine ⟨min eta₁ (min eta₂ (1 / 156000)), lt_min heta₁ (lt_min heta₂ (by norm_num)), ?_⟩
@@ -1741,7 +1809,7 @@ theorem exists_spatial_neck_proper_end_with_first_slab_tolerance :
     hfront hneck hscalar
   let _ : Fintype ι := Fintype.ofFinite ι
   let sphere : ι → RecordedNeckSphere g eps := fun i =>
-    ⟨point i, neck i, level i, hlevel i, Diffeomorph.refl I2 (Sphere 2) ∞⟩
+    ⟨point i, neck i, level i, hlevel i, Diffeomorph.refl SphereModel (Sphere 2) ∞⟩
   let S : NeckFrontierState g eps ι :=
     { region := W
       compact := hW
@@ -1764,8 +1832,8 @@ theorem exists_spatial_neck_proper_end_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          (g : SmoothRiemannianMetric I3 M) (W : Set M),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (W : Set M),
           IsCompact W → W.Nonempty → closure (interior W) = W →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -1775,12 +1843,12 @@ theorem exists_spatial_neck_proper_end_tolerance :
           (∀ x : M, x ∉ interior W → Nonempty (SpatialNeck g eps x)) →
           (∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B}) →
           ∃ (i : ι) (Θ : Cylinder → M),
-            ContMDiffOn IC I3 ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
+            ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
             InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
             IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
             (let U : TopologicalSpace.Opens Cylinder :=
               ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-             IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ z)) ∧
+             IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ z)) ∧
             Θ '' (univ ×ˢ Ici (0 : ℝ)) ∩ W = range (fun z => (neck i).map (z, level i)) ∧
             (∀ z, Θ (z, 0) = (neck i).map (z, level i)) ∧
             ∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
@@ -1797,8 +1865,8 @@ theorem exists_spatial_neck_finite_end_decomposition_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          (g : SmoothRiemannianMetric I3 M) (W : Set M),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (W : Set M),
           IsCompact W → W.Nonempty → closure (interior W) = W →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -1809,17 +1877,17 @@ theorem exists_spatial_neck_finite_end_decomposition_tolerance :
           (∀ B : ℝ, IsCompact {x : M | Geometry.Curvature.metricScalarAt g x ≤ B}) →
           ∃ (K : Set M) (m : ℕ) (Θ : Fin m → Cylinder → M),
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
-            (∀ i, ContMDiffOn IC I3 ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+            (∀ i, ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
               (let U : TopologicalSpace.Opens Cylinder :=
                 ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-               IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ i z)) ∧
+               IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
                 T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
               ∃ (p : M) (nk : SpatialNeck g eps p)
-                (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+                (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
                 (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1829,10 +1897,10 @@ theorem exists_spatial_neck_finite_end_decomposition_tolerance :
             frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
             K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ := by
   classical
-  let eta₁ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₁ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₂ := Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})
   have heta₁ : 0 < eta₁ :=
-    (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+    (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have heta₂ : 0 < eta₂ :=
     (Classical.choose_spec (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})).1
   refine ⟨min eta₁ (min eta₂ (1 / 156000)), lt_min heta₁ (lt_min heta₂ (by norm_num)), ?_⟩
@@ -1840,7 +1908,7 @@ theorem exists_spatial_neck_finite_end_decomposition_tolerance :
     hfront hneck hscalar
   let _ : Fintype ι := Fintype.ofFinite ι
   let sphere : ι → RecordedNeckSphere g eps := fun i =>
-    ⟨point i, neck i, level i, hlevel i, Diffeomorph.refl I2 (Sphere 2) ∞⟩
+    ⟨point i, neck i, level i, hlevel i, Diffeomorph.refl SphereModel (Sphere 2) ∞⟩
   let S : NeckFrontierState g eps ι :=
     { region := W
       compact := hW
@@ -1908,8 +1976,8 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
-          (g : SmoothRiemannianMetric I3 M) (W : Set M),
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M] [NoncompactSpace M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (W : Set M),
           IsCompact W → W.Nonempty → closure (interior W) = W →
           ∀ (ι : Type v) [Finite ι] (point : ι → M) (neck : ∀ i, SpatialNeck g eps (point i))
           (level : ι → ℝ), (∀ i, |level i| ≤ 4) →
@@ -1922,17 +1990,17 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
             W ⊆ K ∧ IsCompact K ∧ IsConnected K ∧ closure (interior K) = K ∧ 0 < m ∧
             Function.Injective origin ∧ frontier K ⊆ frontier W ∧
             (∀ i z, Θ i (z, 0) = (neck (origin i)).map (z, level (origin i))) ∧
-            (∀ i, ContMDiffOn IC I3 ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+            (∀ i, ContMDiffOn CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
               IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
               (let U : TopologicalSpace.Opens Cylinder :=
                 ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-               IsSmoothEmbedding IC I3 ∞ (fun z : U => Θ i z)) ∧
+               IsSmoothEmbedding CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (fun z : U => Θ i z)) ∧
               Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
               (∀ B : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
                 T ≤ t → B < Geometry.Curvature.metricScalarAt g (Θ i (z, t.val))) ∧
               ∃ (p : M) (nk : SpatialNeck g eps p)
-                (P : PartialDiffeomorph IC I3 Cylinder M ∞),
+                (P : PartialDiffeomorph CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞),
                 p ∈ range (fun z => Θ i (z, 0)) ∧
                 univ ×ˢ Icc (0 : ℝ) 1 ⊆ P.source ∧
                 (∀ z t, t ∈ Icc (0 : ℝ) 1 → Θ i (z, t) = P (z, t)) ∧
@@ -1942,10 +2010,10 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
             frontier K = ⋃ i, range (fun z => Θ i (z, 0)) ∧
             K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ := by
   classical
-  let eta₁ := Classical.choose (exists_spatial_neck_level_graph_tolerance.{u})
+  let eta₁ := Classical.choose (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})
   let eta₂ := Classical.choose (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})
   have heta₁ : 0 < eta₁ :=
-    (Classical.choose_spec (exists_spatial_neck_level_graph_tolerance.{u})).1
+    (Classical.choose_spec (Geometry.Neck.exists_spatial_neck_level_graph_tolerance.{u})).1
   have heta₂ : 0 < eta₂ :=
     (Classical.choose_spec (exists_spatial_neck_finite_frontier_step_tolerance.{u, v})).1
   refine ⟨min eta₁ (min eta₂ (1 / 156000)), lt_min heta₁ (lt_min heta₂ (by norm_num)), ?_⟩
@@ -1953,7 +2021,7 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
     hfront hneck hscalar
   let _ : Fintype ι := Fintype.ofFinite ι
   let sphere : ι → RecordedNeckSphere g eps := fun i =>
-    ⟨point i, neck i, level i, hlevel i, Diffeomorph.refl I2 (Sphere 2) ∞⟩
+    ⟨point i, neck i, level i, hlevel i, Diffeomorph.refl SphereModel (Sphere 2) ∞⟩
   let S : NeckFrontierState g eps ι :=
     { region := W
       compact := hW
@@ -1976,9 +2044,12 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
   let ends (i : Fin (Fintype.card Ind)) := Θ (e.symm i)
   have hneI : Nonempty Ind := (NeckFrontierState.alive_nonempty g eps ι T).to_subtype
   let _ : Nonempty Ind := hneI
+  have hbaseS (i : Ind) : range (fun z => Θ i (z, 0)) = range (S.sphere i.val).map :=
+    congrArg range (funext (hends i).2.2.2.2.2.1)
   have hbase (i : Ind) : range (fun z => Θ i (z, 0)) = range (T.sphere i.val).map := by
-    rw [hspheres]
-    exact congrArg range (funext (hends i).2.2.2.2.2.1)
+    exact (hbaseS i).trans
+      (congrArg (fun spheres : ι → RecordedNeckSphere g eps =>
+        range (spheres i.val).map) hspheres.symm)
   have hindices : (⋃ i : Fin (Fintype.card Ind), ends i '' (univ ×ˢ Ici (0 : ℝ))) =
       ⋃ i : Ind, Θ i '' (univ ×ˢ Ici (0 : ℝ)) := by
     ext x
@@ -2005,12 +2076,10 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
   · intro i
     obtain ⟨hsm, hinj, hp, he, hi, hb, hd, p, nk, P, hpoint, hsource, hfirst, hcontrolled⟩ :=
       hends (e.symm i)
-    refine ⟨hsm, hinj, hp, he, hi.trans (by rw [hspheres] at hbase; exact (hbase _).symm),
+    refine ⟨hsm, hinj, hp, he, hi.trans (hbaseS _).symm,
       hd, p, nk, P, ?_,
       hsource, hfirst, hcontrolled⟩
-    have hbaseS : range (fun z => Θ (e.symm i) (z, 0)) = range (S.sphere (e.symm i).val).map := by
-      simpa only [hspheres] using hbase (e.symm i)
-    exact hbaseS.symm ▸ hpoint
+    exact (hbaseS _).symm ▸ hpoint
   · intro i j hij
     exact hdisjoint (fun h => hij (e.symm.injective h))
   · rw [T.frontier]
@@ -2031,4 +2100,4 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
   · rw [hindices]
     exact hfull
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

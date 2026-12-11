@@ -1,7 +1,16 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.Common
-import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Common
+public import DifferentialGeometry.External.DeGiorgi.SobolevChainRule
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+
+@[expose] public section
 
 /-!
 # Chapter 02: Stampacchia
@@ -144,8 +153,8 @@ Proof: continuous derivative → bounded on compact [a,b] → Lipschitz → AC. 
 private theorem contDiff_ac {a b : ℝ} {φ : ℝ → ℝ} (hφ : ContDiff ℝ 1 φ) :
     AbsolutelyContinuousOnInterval φ a b := by
   obtain ⟨x₀, _, hx₀_max⟩ := isCompact_uIcc.exists_isMaxOn
-    (nonempty_uIcc) ((hφ.continuous_deriv le_rfl).nnnorm.continuousOn)
-  exact (Convex.lipschitzOnWith_of_nnnorm_hasDerivWithin_le (convex_uIcc a b)
+    (nonempty_uIcc) ((hφ.continuous_deriv le_rfl).nnNorm.continuousOn)
+  exact (Convex.lipschitzOnWith_of_nnNorm_hasDerivWithin_le (convex_uIcc a b)
     (fun x _ => (hφ.differentiable one_ne_zero).differentiableAt.hasDerivAt.hasDerivWithinAt)
     (fun x hx => hx₀_max hx)).absolutelyContinuousOnInterval
 
@@ -535,8 +544,8 @@ private theorem exists_smooth_trunc (ε : ℝ) (hε : 0 < ε) :
     Continuous.deriv_integral _ β.continuous 0 s
   have hΦ_zero : Φ 0 = 0 := integral_same
   have hΦ_lip : LipschitzWith 1 Φ := by
-    apply lipschitzWith_of_nnnorm_deriv_le (hΦ_smooth.differentiable (by norm_cast))
-    intro x; simp only [← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one, Real.norm_eq_abs,
+    apply lipschitzWith_of_nnNorm_deriv_le (hΦ_smooth.differentiable (by norm_cast))
+    intro x; simp only [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one, Real.norm_eq_abs,
       hderiv_eq]
     exact abs_le.mpr ⟨by linarith [β.nonneg' x], β.le_one⟩
   have hΦ_abs_le : ∀ s, |Φ s| ≤ |s| := fun s => by

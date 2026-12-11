@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Bundle.Section
+module
 
-noncomputable section
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+
+public section
+
+section
 
 open Bundle Filter Set
 open scoped Manifold Topology ContDiff

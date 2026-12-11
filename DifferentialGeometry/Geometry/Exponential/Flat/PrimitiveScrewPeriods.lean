@@ -1,19 +1,17 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
-import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTorusDeckQuotient
+module
 
-/-!
-The axis displacement of an actual free lattice deck motion has precisely the period of its
-actual rotation in the translation lattice. Finite torus freeness proves the forward direction;
-the constructed axis and affine linear part prove the converse without an integral axis premise.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.FiniteTorusDeckQuotient
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Module Set GC.GraphManifold.FlatTorus
+open Module Set
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -60,4 +58,4 @@ theorem affineScrew_lattice_period {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
     rw [← htr]
     exact G.pow_mem g.property m
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

@@ -1,12 +1,10 @@
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
 
-/-!
-Every faithful positive finite group action by real linear isometries of the complex plane
-is cyclic. Actual positive plane rotations make evaluation at one an injective homomorphism
-to the complex field, where the polynomial root bound proves cyclicity.
--/
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +12,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
@@ -74,4 +72,4 @@ theorem finitePositive_twoDimensionalAction_isCyclic (V : Type*)
     exact hpos g
   exact finitePositive_planeAction_isCyclic H rhoc hic hpc
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

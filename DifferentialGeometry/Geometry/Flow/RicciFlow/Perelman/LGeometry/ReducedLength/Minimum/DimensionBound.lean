@@ -1,25 +1,25 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.TimeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedLengthLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.WeakBarrier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.TimeRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.WeakBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ShortTime.ReducedLengthLimit
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function Manifold MeasureTheory Set
-open scoped ContDiff ENNReal Manifold NNReal _root_.Topology
+open _root_.Bundle Filter Function _root_.Manifold MeasureTheory Set
+open scoped ContDiff ENNReal _root_.Manifold NNReal _root_.Topology
 
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -30,18 +30,18 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 private theorem exists_redMin_seed [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma tau : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) :
     ∃ a ∈ Ioo (0 : Real) tau,
       redMinVal S T x a ≤ (Module.finrank Real E : Real) / 2 := by
@@ -50,22 +50,22 @@ private theorem exists_redMin_seed [ConnectedSpace M]
     apply hreg
     exact ⟨by linarith, le_rfl⟩
   let Z0 : TangentSpace I x := 0
-  have hzeroDom : (0 : Real) ∈ lRegularizedDomain S T x Z0 :=
+  have hzeroDom : (0 : Real) ∈ lRegularizedDomain S D T x Z0 :=
     zero_mem_lRegularizedDomain S hS T x Z0 hT
   have hdomEv : ∀ᶠ s in 𝓝[>] (0 : Real),
-      s ∈ lRegularizedDomain S T x Z0 :=
+      s ∈ lRegularizedDomain S D T x Z0 :=
     Filter.Eventually.filter_mono nhdsWithin_le_nhds
       ((lRegularizedDomain_isOpen S T x Z0).mem_nhds hzeroDom)
   have hnpos : 0 < (Module.finrank Real E : Real) := by
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E))
   have hn2 : 0 < (Module.finrank Real E : Real) / 2 := div_pos hnpos (by norm_num)
   have hlim : Tendsto
-      (fun s : Real ↦ lRegularizedAction S T (lRegularizedCurve S T x Z0) 0 s / (2 * s))
+      (fun s : Real ↦ lRegularizedAction S T (lRegularizedCurve S D T x Z0) 0 s / (2 * s))
       (𝓝[>] (0 : Real)) (nhds 0) := by
     simpa only [Z0, ContinuousLinearMap.map_zero] using
       tendsto_lRegularizedAction_div_at_zero (I := I) S hS T x Z0 hT
   have hsmall : ∀ᶠ s in 𝓝[>] (0 : Real),
-      lRegularizedAction S T (lRegularizedCurve S T x Z0) 0 s / (2 * s) <
+      lRegularizedAction S T (lRegularizedCurve S D T x Z0) 0 s / (2 * s) <
         (Module.finrank Real E : Real) / 2 :=
     hlim.eventually (Iio_mem_nhds hn2)
   have htime : ∀ᶠ s in 𝓝[>] (0 : Real),
@@ -85,34 +85,34 @@ private theorem exists_redMin_seed [ConnectedSpace M]
     apply hreg
     exact ⟨(sub_le_sub_left hasigma.le T).trans hq.1, hq.2⟩
   have hRmA : ∀ q ∈ Icc (T - a) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     intro q hq z
     exact hRm q ⟨(sub_le_sub_left hasigma.le T).trans hq.1, hq.2⟩ z
   obtain ⟨y, _Z, _hZmin, _hZend, hval, hmin⟩ :=
     exists_redMin_vec (I := I) S hS K T hg a ha hregA hRmA x
   have hbdd := lRegularizedCosts_bdd_rm (I := I) S hS K T 0 s le_rfl hstime.1.le
     (by simpa only [a] using hregA) (by simpa only [a] using hRmA)
-    x (lRegularizedCurve S T x Z0 s)
+    x (lRegularizedCurve S D T x Z0 s)
   have hcost := lCost_le_ray_bdd (I := I) S hS T x Z0 s hstime.1 hsdom hbdd
-  have hred : redLength S T x (lRegularizedCurve S T x Z0 s) a ≤
-      lRegularizedAction S T (lRegularizedCurve S T x Z0) 0 s / (2 * s) := by
+  have hred : redLength S T x (lRegularizedCurve S D T x Z0 s) a ≤
+      lRegularizedAction S T (lRegularizedCurve S D T x Z0) 0 s / (2 * s) := by
     rw [redLength, show Real.sqrt a = s by
       simpa only [a] using Real.sqrt_sq hstime.1.le]
     exact (div_le_div_iff_of_pos_right (mul_pos (by norm_num) hstime.1)).2 hcost
   refine ⟨a, ⟨ha, hatau⟩, ?_⟩
   rw [hval]
-  exact (hmin (lRegularizedCurve S T x Z0 s)).trans (hred.trans hsact.le)
+  exact (hmin (lRegularizedCurve S D T x Z0 s)).trans (hred.trans hsact.le)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_redLen_le [ConnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T sigma tau : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (htau : 0 < tau) (htausigma : tau < sigma)
     (hreg : Icc (T - sigma) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - sigma) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x : M) :
     ∃ y : M, redLength S T x y tau ≤
       (Module.finrank Real E : Real) / 2 := by
@@ -134,7 +134,7 @@ theorem exists_redLen_le [ConnectedSpace M]
       intro q hq
       exact hreg ⟨(sub_le_sub_left htsigma.le T).trans hq.1, hq.2⟩
     have hRmT : ∀ q ∈ Icc (T - t) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+        normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
       intro q hq z
       exact hRm q ⟨(sub_le_sub_left htsigma.le T).trans hq.1, hq.2⟩ z
     obtain ⟨y, _Z, _hZmin, _hZend, hval, hmin⟩ :=
@@ -163,22 +163,22 @@ theorem exists_redLen_le [ConnectedSpace M]
       exact ((hPhiSmooth z hz).contMDiffAt
         (hUopen.mem_nhds hz)).mdifferentiableAt (by simp)
     have hgrad := gradientFun_mdiffOn (E := E) (I := I) (M := M)
-      (S.base.metric (T - t)) hUopen hPhiSmooth hyU
+      (S.metric (T - t)) hUopen hPhiSmooth hyU
     have hmc : IsMetricCompatible (I := I)
-        (LeviCivita (I := I) (S.base.metric (T - t)))
-        (S.base.metric (T - t)) := by
-      simpa only [LeviCivita] using
-        (leviCivitaConnectionOfMetric_isMetricCompatible
-          (I := I) (S.base.metric (T - t)))
+        (leviCivitaConnection (I := I) (S.metric (T - t)))
+        (S.metric (T - t)) := by
+      exact
+        (leviCivitaConnection_isMetricCompatible
+          (I := I) (S.metric (T - t)))
     have hlap : 0 ≤ laplacian (I := I)
-        (LeviCivita (I := I) (S.base.metric (T - t)))
-        (S.base.metric (T - t)) (fun z : M ↦ Phi z t) y :=
+        (leviCivitaConnection (I := I) (S.metric (T - t)))
+        (S.metric (T - t)) (fun z : M ↦ Phi z t) y :=
       laplacian_nonneg_at_spatial_min_of_metricCompatible
-        (I := I) (LeviCivita (I := I) (S.base.metric (T - t)))
-        (S.base.metric (T - t)) hmc hPhiMin hPhiMD hPhiMDnear hgrad
+        (I := I) (leviCivitaConnection (I := I) (S.metric (T - t)))
+        (S.metric (T - t)) hmc hPhiMin hPhiMD hPhiMDnear hgrad
     have hbar' : d + laplacian (I := I)
-          (LeviCivita (I := I) (S.base.metric (T - t)))
-          (S.base.metric (T - t)) (fun z : M ↦ Phi z t) y ≤
+          (leviCivitaConnection (I := I) (S.metric (T - t)))
+          (S.metric (T - t)) (fun z : M ↦ Phi z t) y ≤
         ((Module.finrank Real E : Real) / 2 - f t) / t + eps := by
       simpa only [f, hval] using hbar
     have hrhs : ((Module.finrank Real E : Real) / 2 - f t) / t + eps =
@@ -196,7 +196,7 @@ theorem exists_redLen_le [ConnectedSpace M]
         intro q hq
         exact hreg ⟨(sub_le_sub_left hrange.2.le T).trans hq.1, hq.2⟩
       have hRmRho : ∀ q ∈ Icc (T - rho) T, ∀ z : M,
-          normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+          normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
         intro q hq z
         exact hRm q ⟨(sub_le_sub_left hrange.2.le T).trans hq.1, hq.2⟩ z
       obtain ⟨w, _W, _hWmin, _hWend, hvalRho, hminRho⟩ :=
@@ -217,7 +217,7 @@ theorem exists_redLen_le [ConnectedSpace M]
     intro q hq
     exact hreg ⟨(sub_le_sub_left htausigma.le T).trans hq.1, hq.2⟩
   have hRmTau : ∀ q ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     intro q hq z
     exact hRm q ⟨(sub_le_sub_left htausigma.le T).trans hq.1, hq.2⟩ z
   obtain ⟨y, hy⟩ :=
@@ -226,6 +226,6 @@ theorem exists_redLen_le [ConnectedSpace M]
   rw [← redMinVal_eq S T x y tau hy]
   simpa only [f] using hfinal
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

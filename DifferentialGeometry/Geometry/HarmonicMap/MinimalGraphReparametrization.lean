@@ -1,61 +1,23 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothRightInverse
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold Bundle DifferentialGeometry
-open DifferentialGeometry.Tensor.Coordinates
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+open DifferentialGeometry.Geometry.Geodesic.Equation
 open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
-
-private theorem exists_inverse_germ_of_smooth_rightInverse
-    {f r : ℂ → ℂ} {s O : Set ℂ} (hs : IsOpen s) (hO : IsOpen O)
-    (hf : ContDiffOn ℝ ∞ f s) (hr : ContDiffOn ℝ ∞ r O)
-    (hmaps : MapsTo r O s) (hright : ∀ y ∈ O, f (r y) = y)
-    {y : ℂ} (hy : y ∈ O) :
-    ∃ e : OpenPartialHomeomorph ℂ ℂ,
-      r y ∈ e.source ∧ e.source ⊆ s ∧ (e : ℂ → ℂ) = f ∧
-      ContDiffOn ℝ ∞ e.symm e.target ∧ y ∈ e.target ∧ e.symm =ᶠ[𝓝 y] r := by
-  have hfd := (hf.contDiffAt (hs.mem_nhds (hmaps hy))).differentiableAt (by simp)
-  have hrd := (hr.contDiffAt (hO.mem_nhds hy)).differentiableAt (by simp)
-  have hnear : f ∘ r =ᶠ[𝓝 y] id := by
-    filter_upwards [hO.mem_nhds hy] with q hq using hright q hq
-  have hder : (fderiv ℝ f (r y)).comp (fderiv ℝ r y) =
-      ContinuousLinearMap.id ℝ ℂ := by
-    rw [← fderiv_comp y hfd hrd, hnear.fderiv_eq, fderiv_id]
-  have hsurj : Function.Surjective (fderiv ℝ f (r y)) := by
-    intro v
-    exact ⟨fderiv ℝ r y v, congrArg (fun L : ℂ →L[ℝ] ℂ => L v) hder⟩
-  have hbij : Function.Bijective (fderiv ℝ f (r y)) :=
-    ⟨(LinearMap.injective_iff_surjective (f := (fderiv ℝ f (r y)).toLinearMap)).mpr hsurj,
-      hsurj⟩
-  let L : ℂ ≃L[ℝ] ℂ :=
-    (LinearEquiv.ofBijective (fderiv ℝ f (r y)).toLinearMap hbij).toContinuousLinearEquiv
-  have hL : (L : ℂ →L[ℝ] ℂ) = fderiv ℝ f (r y) := by ext v; rfl
-  obtain ⟨e, hre, hes, he, hei⟩ := Analysis.exists_smooth_localInverse hs hf (hmaps hy) L
-    (by rw [hL]; exact hfd.hasFDerivAt)
-  have hyTarget : y ∈ e.target := by
-    rw [← hright y hy, ← he]
-    exact e.map_source hre
-  have hnearSource : ∀ᶠ q in 𝓝 y, r q ∈ e.source :=
-    hrd.continuousAt.preimage_mem_nhds (e.open_source.mem_nhds hre)
-  refine ⟨e, hre, hes, he, hei, hyTarget, ?_⟩
-  filter_upwards [hO.mem_nhds hy, hnearSource] with q hq hqs
-  have h := e.left_inv hqs
-  rw [he, hright q hq] at h
-  exact h
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The scalar graph equation is invariant under the actual smooth source
-section of an original harmonic conformal map. The section is a right inverse
-of its projected original map; the local inverse and its rank are derived.
-Neither the section nor the resulting parametrized sheet is assumed conformal.
-The equation holds only on the open domain mapped into the original harmonic
-source, and the supplied height remains the literal same function. -/
 theorem chartLeadingPlaneProjection_graph_equation_of_source_section
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {U : ℂ → M} {s : Set ℂ} (hs : IsOpen s)
@@ -68,7 +30,7 @@ theorem chartLeadingPlaneProjection_graph_equation_of_source_section
     (hunit : chartGramBilin g p (U a) N N = 1)
     (hprojN : chartLeadingPlaneProjection g p (U a) b N = 0)
     (hsplit : ∀ v : E,
-      v = (chartModelBasis E).equivFunL.symm
+      v = (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
           (fun i => (2 : ℝ) *
             (chartLeadingPlaneProjection g p (U a) b v * b i).re) +
         (chartGramBilin g p (U a) N v) • N)
@@ -81,7 +43,7 @@ theorem chartLeadingPlaneProjection_graph_equation_of_source_section
     let Q := chartGramBilin g p (U a)
     let proj := chartLeadingPlaneProjection g p (U a) b
     let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+    let lift : ℂ → E := fun w => (Analysis.Multilinear.Coordinates.chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (w * b i).re)
     let Y : ℂ → E := fun y => X a + lift (y - proj (X a)) + h y • N
     let dirs : Fin 2 → ℂ := ![1, Complex.I]
@@ -110,7 +72,7 @@ theorem chartLeadingPlaneProjection_graph_equation_of_source_section
   refine ⟨hh, ?_⟩
   intro y hy
   obtain ⟨e, _, hes, he, hei, hye, hnear⟩ :=
-    exists_inverse_germ_of_smooth_rightInverse hs hO hf hr hmaps hright hy
+    Analysis.exists_smoothLocalInverse_of_rightInverse hs hO hf hr hmaps hright rfl hy
   let h₀ : ℂ → ℝ := fun q => Q N (X (e.symm q) - X a)
   have hheightNear : h₀ =ᶠ[𝓝 y] h := by
     filter_upwards [hO.mem_nhds hy, hnear] with q hq heq

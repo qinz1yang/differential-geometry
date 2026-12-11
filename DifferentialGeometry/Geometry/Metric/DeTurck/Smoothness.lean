@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.Trace
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Trace
+public import DifferentialGeometry.Geometry.Connection.ConnectionDifference.Smoothness
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+
+public section
+
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -10,12 +15,8 @@ open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
 
 namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
+namespace Geometry.Metric.DeTurck
 
-
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -23,75 +24,34 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private lemma exists_bump_tsupport_subset {U : Set M} (hU : IsOpen U) {x₀ : M}
-    (hx₀ : x₀ ∈ U) :
-    ∃ χ : SmoothBumpFunction I x₀, tsupport (χ : M → ℝ) ⊆ U := by
-  have hUnhds : U ∈ 𝓝 x₀ := hU.mem_nhds hx₀
-  exact (SmoothBumpFunction.nhds_basis_support (I := I) (c := x₀) hUnhds).ex_mem
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem connectionDifference_contMDiffOn_local (g g' : SmoothRiemannianMetric I M)
     {U : Set M} (hU : IsOpen U) {σ τ : Π x : M, TangentSpace I x}
     (hσ : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (T% σ) U)
     (hτ : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞ (T% τ) U) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M =>
-        (⟨x, connectionDifference (I := I) g g' x (σ x) (τ x)⟩ :
-          TotalSpace E (TangentSpace I))) U := by
-  classical
-  intro x₀ hx₀
-  obtain ⟨χ, hχ_tsupport⟩ := exists_bump_tsupport_subset (I := I) hU hx₀
-  set ψ : M → ℝ := (χ : M → ℝ) with hψ_def
-  have hψ_smooth : ContMDiffOn I 𝓘(ℝ) ∞ ψ U :=
-    χ.contMDiff.contMDiffOn
-  have hcut : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (ψ • σ)) :=
-    ContMDiffOn.smul_section_of_tsupport (𝕜 := ℝ) (n := ∞)
-      (V := fun x : M => TangentSpace I x) hψ_smooth hU hχ_tsupport hσ
-  have hConn : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M =>
-        (⟨x, connectionDifference (I := I) g g' x ((ψ • σ) x) (τ x)⟩ :
+        (⟨x, ConnectionDifference.connectionDifference (I := I) g g' x (σ x) (τ x)⟩ :
           TotalSpace E (TangentSpace I))) U :=
-    connectionDifference_contMDiffOn (I := I) g g' hcut hτ
-  have hConnAt : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M =>
-        (⟨x, connectionDifference (I := I) g g' x ((ψ • σ) x) (τ x)⟩ :
-          TotalSpace E (TangentSpace I))) x₀ :=
-    (hConn x₀ hx₀).contMDiffAt (hU.mem_nhds hx₀)
-  have hψ_one : ψ =ᶠ[𝓝 x₀] (1 : M → ℝ) := χ.eventuallyEq_one
-  have heventuallyEq :
-      (fun x : M =>
-        (⟨x, connectionDifference (I := I) g g' x (σ x) (τ x)⟩ :
-          TotalSpace E (TangentSpace I))) =ᶠ[𝓝 x₀]
-      (fun x : M =>
-        (⟨x, connectionDifference (I := I) g g' x ((ψ • σ) x) (τ x)⟩ :
-          TotalSpace E (TangentSpace I))) := by
-    refine hψ_one.mono (fun x hx => ?_)
-    have hx1 : ψ x = 1 := by simpa using hx
-    have hσx : (ψ • σ) x = σ x := by
-      change ψ x • σ x = σ x
-      rw [hx1, one_smul]
-    change (⟨x, connectionDifference (I := I) g g' x (σ x) (τ x)⟩ : TotalSpace E (TangentSpace I)) =
-      ⟨x, connectionDifference (I := I) g g' x ((ψ • σ) x) (τ x)⟩
-    rw [hσx]
-  have hGoalAt : ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M =>
-        (⟨x, connectionDifference (I := I) g g' x (σ x) (τ x)⟩ :
-          TotalSpace E (TangentSpace I))) x₀ :=
-    hConnAt.congr_of_eventuallyEq heventuallyEq
-  exact hGoalAt.contMDiffWithinAt
+  CovariantDerivative.difference_contMDiffOn_local
+    (E := E) (H := H) (I := I) (M := M) (F := E)
+    (V := fun x : M => TangentSpace I x)
+    (cov := leviCivitaConnection (I := I) g) (cov' := leviCivitaConnection (I := I) g')
+    (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g') hU hσ hτ
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private lemma connectionDifference_chartBasis_contMDiffOn (g g' : SmoothRiemannianMetric I M)
     (α : M) (j k : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M =>
-        (⟨x, connectionDifference (I := I) g g' x
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)⟩ :
+        (⟨x, ConnectionDifference.connectionDifference (I := I) g g' x
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)⟩ :
           TotalSpace E (TangentSpace I)))
       (chartAt H α).source := by
   have hopen : IsOpen ((chartAt H α).source) := (chartAt H α).open_source
@@ -99,10 +59,10 @@ private lemma connectionDifference_chartBasis_contMDiffOn (g g' : SmoothRiemanni
     trivializationAt_baseSet_eq_chartAt_source α
   have hframe : ∀ i : Fin (Module.finrank ℝ E),
       ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-        (T% (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x))
+        (T% (fun x : M => DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α i x))
         (chartAt H α).source := by
     intro i
-    have h := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α i
+    have h := DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α i
     rw [hbase] at h
     exact h
   exact connectionDifference_contMDiffOn_local (I := I) g g' hopen (hframe j) (hframe k)
@@ -119,6 +79,7 @@ private lemma chartInvGramMatrix_entry_contMDiffOn_source
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem deTurckChartLocal_contMDiffOn (g g' : SmoothRiemannianMetric I M) (α : M) :
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x (deTurckChartLocal (I := I) g g' α x))
@@ -132,9 +93,9 @@ theorem deTurckChartLocal_contMDiffOn (g g' : SmoothRiemannianMetric I M) (α : 
   have hterm : ∀ j k : Fin (Module.finrank ℝ E),
       ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M =>
-          (⟨x, connectionDifference (I := I) g g' x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)⟩ :
+          (⟨x, ConnectionDifference.connectionDifference (I := I) g g' x
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)⟩ :
             TotalSpace E (TangentSpace I)))
         (chartAt H α).source :=
     fun j k => connectionDifference_chartBasis_contMDiffOn (I := I) g g' α j k
@@ -142,9 +103,9 @@ theorem deTurckChartLocal_contMDiffOn (g g' : SmoothRiemannianMetric I M) (α : 
       ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E x
           (chartInvGramMatrix (I := I) g α x j k •
-            connectionDifference (I := I) g g' x
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)))
+            ConnectionDifference.connectionDifference (I := I) g g' x
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)))
         (chartAt H α).source :=
     fun j k => (hcoeff j k).smul_section (hterm j k)
   have hinner : ∀ j : Fin (Module.finrank ℝ E),
@@ -152,9 +113,9 @@ theorem deTurckChartLocal_contMDiffOn (g g' : SmoothRiemannianMetric I M) (α : 
         (fun x : M => TotalSpace.mk' E x
           (∑ k : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g α x j k •
-              connectionDifference (I := I) g g' x
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)))
+              ConnectionDifference.connectionDifference (I := I) g g' x
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)))
         (chartAt H α).source :=
     fun j => ContMDiffOn.sum_section (fun k _ => hsmul j k)
   have houter : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
@@ -162,9 +123,9 @@ theorem deTurckChartLocal_contMDiffOn (g g' : SmoothRiemannianMetric I M) (α : 
         (∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g α x j k •
-              connectionDifference (I := I) g g' x
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)))
+              ConnectionDifference.connectionDifference (I := I) g g' x
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j x)
+                (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α k x)))
       (chartAt H α).source :=
     ContMDiffOn.sum_section (fun j _ => hinner j)
   refine houter.congr (fun x _hx => ?_)
@@ -172,6 +133,7 @@ theorem deTurckChartLocal_contMDiffOn (g g' : SmoothRiemannianMetric I M) (α : 
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem deTurckFun_contMDiff_total (g g' : SmoothRiemannianMetric I M) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E x (deTurckFun (I := I) g g' x)) := by
@@ -192,6 +154,122 @@ theorem deTurckFun_contMDiff_total (g g' : SmoothRiemannianMetric I M) :
     rw [h]
   exact (hsmooth_local2 x hx_source).contMDiffAt (hsrc_open.mem_nhds hx_source)
 
-end DeTurck
-end PDE
+end Geometry.Metric.DeTurck
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Geometry.Metric.DeTurck
+
+open _root_.Bundle DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Connection.ConnectionDifference
+open DifferentialGeometry.Geometry.Operator
+open scoped Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [T2Space M] [BoundarylessManifold I M]
+
+omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
+theorem contMDiff_inner_connectionDifferenceCovDeriv
+    (g0 g1 g_bg : SmoothRiemannianMetric I M)
+    {V0 V1 V2 V3 : (x : M) → TangentSpace I x}
+    (h0 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V0))
+    (h1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V1))
+    (h2 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V2))
+    (h3 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V3)) :
+    ContMDiff I 𝓘(ℝ, ℝ) ∞
+      (fun x : M => g0.inner x
+        (((leviCivitaConnection (I := I) g1)
+            (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x (V1 x))
+          - connectionDifference (I := I) g1 g_bg x
+              ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
+          - connectionDifference (I := I) g1 g_bg x (V2 x)
+              ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x)))
+        (V0 x)) := by
+  classical
+  have hD : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun b : M => TotalSpace.mk' E b
+        (connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b))) := by
+    rw [← contMDiffOn_univ]
+    exact CovariantDerivative.difference_contMDiffOn_local
+      (E := E) (H := H) (I := I) (M := M) (F := E)
+      (V := fun x : M => TangentSpace I x)
+      (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g1)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g_bg) isOpen_univ h2.contMDiffOn h3.contMDiffOn
+  have hA : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x : M => TotalSpace.mk' E x
+        ((leviCivitaConnection (I := I) g1)
+          (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x (V1 x))) := by
+    have hcovD : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+        (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
+          ((leviCivitaConnection (I := I) g1)
+            (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x)) := by
+      rw [← contMDiffOn_univ]
+      exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g1).contMDiffOn (U := Set.univ)
+        isOpen_univ (by simpa using hD.contMDiffOn)
+    exact ContMDiff.clm_bundle_apply (b := id) hcovD h1
+  have hLV2 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
+        ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x)) := by
+    rw [← contMDiffOn_univ]
+    exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g1).contMDiffOn (U := Set.univ)
+      isOpen_univ (by simpa using h2.contMDiffOn)
+  have hLV2V1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x : M => TotalSpace.mk' E x
+        ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x))) :=
+    ContMDiff.clm_bundle_apply (b := id) hLV2 h1
+  have hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x : M => TotalSpace.mk' E x
+        (connectionDifference (I := I) g1 g_bg x
+          ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x))) := by
+    rw [← contMDiffOn_univ]
+    exact CovariantDerivative.difference_contMDiffOn_local
+      (E := E) (H := H) (I := I) (M := M) (F := E)
+      (V := fun x : M => TangentSpace I x)
+      (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g1)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g_bg) isOpen_univ (by simpa using hLV2V1.contMDiffOn) h3.contMDiffOn
+  have hLV3 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] E) x
+        ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x)) := by
+    rw [← contMDiffOn_univ]
+    exact (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g1).contMDiffOn (U := Set.univ)
+      isOpen_univ (by simpa using h3.contMDiffOn)
+  have hLV3V1 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x : M => TotalSpace.mk' E x
+        ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x))) :=
+    ContMDiff.clm_bundle_apply (b := id) hLV3 h1
+  have hC : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x : M => TotalSpace.mk' E x
+        (connectionDifference (I := I) g1 g_bg x (V2 x)
+          ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x)))) := by
+    rw [← contMDiffOn_univ]
+    exact CovariantDerivative.difference_contMDiffOn_local
+      (E := E) (H := H) (I := I) (M := M) (F := E)
+      (V := fun x : M => TangentSpace I x)
+      (cov := leviCivitaConnection (I := I) g1) (cov' := leviCivitaConnection (I := I) g_bg)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g1)
+      (leviCivitaConnection_contMDiffCovariantDerivative (I := I) g_bg) isOpen_univ h2.contMDiffOn (by simpa using hLV3V1.contMDiffOn)
+  have hsum : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
+      (fun x : M => TotalSpace.mk' E x
+        ((leviCivitaConnection (I := I) g1)
+            (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x (V1 x)
+          - connectionDifference (I := I) g1 g_bg x
+              ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
+          - connectionDifference (I := I) g1 g_bg x (V2 x)
+              ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x)))) :=
+    (hA.sub_section hB).sub_section hC
+  have hinner := contMDiff_g_inner_of_smooth_sections (I := I) (M := M) g0
+    ⟨fun x : M => (leviCivitaConnection (I := I) g1)
+        (fun b => connectionDifference (I := I) g1 g_bg b (V2 b) (V3 b)) x (V1 x)
+      - connectionDifference (I := I) g1 g_bg x
+          ((leviCivitaConnection (I := I) g1) (fun b => V2 b) x (V1 x)) (V3 x)
+      - connectionDifference (I := I) g1 g_bg x (V2 x)
+          ((leviCivitaConnection (I := I) g1) (fun b => V3 b) x (V1 x)), hsum⟩
+    ⟨V0, h0⟩
+  simpa using hinner
+
+end DifferentialGeometry.Geometry.Metric.DeTurck

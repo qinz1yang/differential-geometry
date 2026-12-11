@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
-import DifferentialGeometry.Topology.MetricSpace.FinitePacking
-import Mathlib.Basic.Real.ENatENNReal
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Basic.Real.ENatENNReal
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.SpecialFunctions.Pow.PolynomialDecay
+public import DifferentialGeometry.Topology.MetricSpace.FinitePacking
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -47,7 +51,6 @@ theorem roughVolume_eq_zero_of_polynomial_bound
       finitePackingNumber ε S ≤ (⌊(1 + C / ε) ^ m⌋₊ : ℕ∞)) : roughVolume b S = 0 :=
   (tendsto_weighted_finitePackingNumber_of_polynomial_bound hC hb hpack).limsup_eq
 
-
 theorem roughDim_le_of_polynomial_bound
     {S : Set X} {m : ℕ} {C : ℝ} (hC : 0 ≤ C)
     (hpack : ∀ ε : ℝ, 0 < ε →
@@ -61,7 +64,6 @@ theorem roughDim_le_of_polynomial_bound
     unfold roughDim
     exact iInf_le_of_le a (iInf_le_of_le hv le_rfl)
   exact hd.trans_lt hab
-
 
 theorem finitePackingNumber_le_one_of_subsingleton {S : Set X} (hS : S.Subsingleton)
     (ε : ℝ) : finitePackingNumber ε S ≤ 1 := by

@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
+
+@[expose] public section
 
 noncomputable section
 

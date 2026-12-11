@@ -1,44 +1,40 @@
-import DifferentialGeometry.Geometry.Thurston.FlatPrime
-import DifferentialGeometry.Geometry.Exponential.Flat.FlatMetricCover
+module
 
-/-!
-# Isometric covering coordinates of the original Euclidean geometric structure
+public import DifferentialGeometry.Geometry.Exponential.Flat.FlatMetricCover
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import DifferentialGeometry.Topology.Manifold.ClosedOriented
 
-The original geometric structure supplies its curvature and complete metric. Normalizing the
-actual exponential covering gives Euclidean source coordinates with isometric deck maps while
-retaining the same closed target manifold.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open DifferentialGeometry DifferentialGeometry.Topology Bundle Manifold GC GC.Endpoint
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry DifferentialGeometry.Topology Bundle Manifold DifferentialGeometry
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 theorem exists_isometricCover_of_euclidean (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
+    (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .euclidean) :
     ∃ p : E3 → P.Carrier, IsCoveringMap p ∧ Function.Surjective p ∧
       IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p ∧
       ∀ γ : coveringDeckGroup p, Isometry (γ.1 : E3 → E3) := by
-  have hsec := GC.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean
+  have hsec := DifferentialGeometry.Geometry.hasConstantSectionalCurvature_of_hasThurstonAtlas_euclidean
     (hg ▸ g.atlas)
   have hR : ∀ x (X Y Z : TangentSpace (𝓡 3) x),
-      riemannOp (LeviCivita g.metric) x X Y Z = 0 := by
+      riemannOp (leviCivitaConnection g.metric) x X Y Z = 0 := by
     intro x X Y Z
-    exact (GC.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z).trans
+    exact (DifferentialGeometry.Geometry.riemannOp_eq_smul_of_hasConstantSectionalCurvature hsec x X Y Z).trans
       (zero_smul ℝ _)
   let instManifoldOne : IsManifold (𝓡 3) 1 P.Carrier := IsManifold.of_le
     (I := 𝓡 3) (M := P.Carrier) (n := (∞ : WithTop ℕ∞)) (by decide)
@@ -71,4 +67,4 @@ theorem exists_isometricCover_of_euclidean (P : ConnectedClosedOrientedManifold.
   rw [hdim] at hex
   exact hex
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

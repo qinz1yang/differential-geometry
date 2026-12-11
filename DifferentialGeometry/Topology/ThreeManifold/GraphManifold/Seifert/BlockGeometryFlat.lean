@@ -1,38 +1,188 @@
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
+module
 
-/-!
-# The `T² × I` block is Euclidean
+public import DifferentialGeometry.Geometry.Thurston.Descent
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import DifferentialGeometry.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Homology.ConcreteCategory
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.SingleHomology
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Complex.Harmonic.MeanValue
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Strong
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.CategoryTheory.Abelian.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Integral.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import Mathlib.MeasureTheory.Measure.FiniteMeasure
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.RingTheory.Complex
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Topology.MetricSpace.Snowflaking
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Sheaves.EtaleSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
 
-Chapter 6, packet K16, first tier: the open good block `T² × I` carries a complete `.euclidean`
-geometry on its interior.
-
-`TorusTimesLine` is `E³` modulo the lattice `ℤ e₀ ⊕ ℤ e₁` (`Thurston/Descent.lean`). The map
-`flatWrap x = (ρ(x₂) e^{2πi x₀}, e^{2πi x₁}) : E³ → ℂ × S¹`, with the increasing bijection
-`flatRadius = ρ : ℝ → (1/2, 3)`, `ρ(t) = (1/2 + 3eᵗ)/(1 + eᵗ)`, inverse
-`flatHeight r = log ((r - 1/2)/(3 - r))`, is lattice invariant (`flatWrap_smul`). On the strip
-`|2π(x₀ - a₀)|, |2π(x₁ - a₁)| < π` it is a chart whose inverse uses the branch
-`liftAngle a w = a + arg (e^{-2πia} w)/(2π)` (`flatChart`). Composing with local inverses of the
-quotient map shows that the descended map `flatQuotient` is a local diffeomorphism; it is injective
-with image the open annulus `1/2 < ‖z‖ < 3` times the circle (`range_flatQuotient`), so
-`flatDiffeo : TorusTimesLine ≃ₘ flatImage`.
-
-The interior of the K06b carrier `annulusCircleCarrier = {1/2 ≤ ‖z‖ ≤ 3} × S¹` is the set where
-`planarFunction 2 < 0` (`isInteriorPoint_productSet_two_iff`), which is `flatImage` up to the
-universe lift (`annulusInteriorEquiv`). Pulling back `torusTimesLineGeometry` along
-`annulusCircleInteriorDiffeo` gives `annulusCircleBlock_interiorGeometry`, of model `.euclidean`
-(`annulusCircleBlock_interiorGeometry_model`); completeness is transported by
-`GeometricStructure.pullback`.
-
-For an arbitrary `T2Interval` block, two planar bases with the same embedded image are
-diffeomorphic (`PlanarBase.diffeomorph`, from `diffeomorphOfRangeEq`), so product-fibred pieces
-over them are diffeomorphic (`ProductFibredPiece.pieceDiffeomorph`). A diffeomorphism of pieces
-preserves interior points and restricts to their interiors (`pieceInteriorCongr`); composing with
-the model gives `T2Interval.interiorGeometry`, again `.euclidean`
-(`T2Interval.interiorGeometry_model`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -40,12 +190,12 @@ universe u v
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 attribute [local instance] finrank_real_complex_fact'
 
@@ -93,45 +243,15 @@ theorem contDiffAt_flatHeight {r : ℝ} (h1 : 1 / 2 < r) (h2 : r < 3) :
   exact ContDiffAt.comp (f := fun s : ℝ => (s - 1 / 2) / (3 - s)) r
     (Real.contDiffAt_log.2 hpos.ne') hq
 
-private theorem contDiffAt_complexArg {z : ℂ} (hz : z ∈ Complex.slitPlane) :
-    ContDiffAt ℝ ∞ Complex.arg z := by
-  have hlog := (Complex.contDiffAt_log hz (n := ∞)).restrict_scalars ℝ
-  have h := Complex.imCLM.contDiff.contDiffAt.comp z hlog
-  have hfun : (Complex.imCLM ∘ Complex.log) = Complex.arg := by
-    funext w
-    exact Complex.log_im w
-  rwa [hfun] at h
-
 def liftAngle (a : ℝ) (w : ℂ) : ℝ :=
   a + Complex.arg ((Circle.exp (-(2 * Real.pi * a)) : ℂ) * w) / (2 * Real.pi)
 
-theorem circleExp_neg_mul_real_mul (a t ρ : ℝ) :
-    (Circle.exp (-(2 * Real.pi * a)) : ℂ) * ((ρ : ℂ) * Circle.exp (2 * Real.pi * t)) =
-      (ρ : ℂ) * Circle.exp (2 * Real.pi * (t - a)) := by
-  rw [mul_left_comm, ← Circle.coe_mul, ← Circle.exp_add]
-  congr 3
-  ring
-
-theorem arg_circleExp_neg_mul {a t ρ : ℝ} (hρ : 0 < ρ) (h : |2 * Real.pi * (t - a)| < Real.pi) :
-    Complex.arg ((Circle.exp (-(2 * Real.pi * a)) : ℂ) *
-      ((ρ : ℂ) * Circle.exp (2 * Real.pi * t))) = 2 * Real.pi * (t - a) := by
-  obtain ⟨h1, h2⟩ := abs_lt.1 h
-  rw [circleExp_neg_mul_real_mul, Complex.arg_real_mul _ hρ, Circle.arg_exp h1 h2.le]
 
 theorem liftAngle_eq {a t ρ : ℝ} (hρ : 0 < ρ) (h : |2 * Real.pi * (t - a)| < Real.pi) :
     liftAngle a ((ρ : ℂ) * Circle.exp (2 * Real.pi * t)) = t := by
-  rw [liftAngle, arg_circleExp_neg_mul hρ h]
+  rw [liftAngle, DifferentialGeometry.Analysis.arg_circleExp_neg_mul hρ h]
   field_simp
   ring
-
-theorem mem_slitPlane_circleExp_neg_mul {a t ρ : ℝ} (hρ : 0 < ρ)
-    (h : |2 * Real.pi * (t - a)| < Real.pi) :
-    (Circle.exp (-(2 * Real.pi * a)) : ℂ) * ((ρ : ℂ) * Circle.exp (2 * Real.pi * t)) ∈
-      Complex.slitPlane := by
-  rw [Complex.mem_slitPlane_iff_arg, arg_circleExp_neg_mul hρ h]
-  refine ⟨(abs_lt.1 h).2.ne, ?_⟩
-  rw [circleExp_neg_mul_real_mul]
-  exact mul_ne_zero (by exact_mod_cast hρ.ne') (Circle.coe_ne_zero _)
 
 theorem norm_mul_circleExp_liftAngle (a : ℝ) (w : ℂ) :
     (‖w‖ : ℂ) * Circle.exp (2 * Real.pi * liftAngle a w) = w := by
@@ -167,7 +287,7 @@ theorem contDiffAt_liftAngle {a : ℝ} {w : ℂ}
     (hw : (Circle.exp (-(2 * Real.pi * a)) : ℂ) * w ∈ Complex.slitPlane) :
     ContDiffAt ℝ ∞ (liftAngle a) w := by
   unfold liftAngle
-  exact contDiffAt_const.add (((contDiffAt_complexArg hw).comp w
+  exact contDiffAt_const.add (((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hw).comp w
     ((contDiff_const.mul contDiff_id).contDiffAt)).div_const _)
 
 private theorem euclidean3_ext {x y : E3} (h0 : x 0 = y 0) (h1 : x 1 = y 1) (h2 : x 2 = y 2) :
@@ -261,8 +381,6 @@ theorem contMDiffAt_flatLift (x₀ : E3) {y : ℂ × Circle} (hy : y ∈ flatTar
   exact ContDiffAt.comp_contMDiffAt (x := y)
     (f := fun y : ℂ × Circle => (y.1, (y.2 : ℂ))) hG hι
 
-private theorem circle_eq_one_mul (u : Circle) : (u : ℂ) = ((1 : ℝ) : ℂ) * u := by
-  rw [Complex.ofReal_one, one_mul]
 
 def flatChart (x₀ : E3) :
     PartialDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) E3 (ℂ × Circle) ∞ where
@@ -276,10 +394,10 @@ def flatChart (x₀ : E3) :
     refine ⟨?_, ?_, ?_⟩
     · rw [norm_flatWrap_fst]
       exact hρ
-    · exact mem_slitPlane_circleExp_neg_mul (by linarith [hρ.1]) h0
+    · exact Complex.mem_slitPlane_circleExp_neg_mul (by linarith [hρ.1]) h0
     · change (Circle.exp _ : ℂ) * (Circle.exp (2 * Real.pi * x 1) : ℂ) ∈ _
-      rw [circle_eq_one_mul (Circle.exp (2 * Real.pi * x 1))]
-      exact mem_slitPlane_circleExp_neg_mul one_pos h1
+      rw [show (Circle.exp (2 * Real.pi * x 1) : ℂ) = ((1 : ℝ) : ℂ) * (Circle.exp (2 * Real.pi * x 1) : ℂ) from by rw [Complex.ofReal_one, one_mul]]
+      exact Complex.mem_slitPlane_circleExp_neg_mul one_pos h1
   map_target' y hy := by
     obtain ⟨_, h0, h1⟩ := hy
     refine ⟨?_, ?_⟩
@@ -296,7 +414,7 @@ def flatChart (x₀ : E3) :
       exact liftAngle_eq (by linarith [hρ.1]) h0
     · rw [flatLift_one]
       change liftAngle (x₀ 1) (Circle.exp (2 * Real.pi * x 1) : ℂ) = x 1
-      rw [circle_eq_one_mul (Circle.exp (2 * Real.pi * x 1))]
+      rw [show (Circle.exp (2 * Real.pi * x 1) : ℂ) = ((1 : ℝ) : ℂ) * (Circle.exp (2 * Real.pi * x 1) : ℂ) from by rw [Complex.ofReal_one, one_mul]]
       exact liftAngle_eq one_pos h1
     · rw [flatLift_two, norm_flatWrap_fst, flatHeight_flatRadius]
   right_inv' y hy := by
@@ -339,7 +457,7 @@ theorem isLocalDiffeomorph_flatQuotient :
     IsLocalDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ flatQuotient := by
   intro q
   obtain ⟨x, rfl⟩ := Quotient.mk''_surjective q
-  obtain ⟨Ψ, hx, heq⟩ := isLocalDiffeomorph_orbitMk (𝓡 3) torusTranslations E3 x
+  obtain ⟨Ψ, hx, heq⟩ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := torusTranslations) (M := E3) (n := ∞) (𝓡 3) x
   have hΨx : Ψ x = Quotient.mk'' x := (heq hx).symm
   refine ⟨Ψ.symm.trans (flatChart x), ⟨?_, ?_⟩, fun y hy => ?_⟩
   · rw [← hΨx]
@@ -349,6 +467,7 @@ theorem isLocalDiffeomorph_flatQuotient :
     exact mem_flatChart_source x
   · have hy1 : y ∈ Ψ.toPartialEquiv.target := hy.1
     have hy' : y = Quotient.mk'' (Ψ.toPartialEquiv.symm y) := by
+      change y = Quotient.mk (MulAction.orbitRel torusTranslations E3) (Ψ.toPartialEquiv.symm y)
       rw [heq (Ψ.toPartialEquiv.map_target hy1), Ψ.toPartialEquiv.right_inv hy1]
     change flatQuotient y = flatWrap (Ψ.toPartialEquiv.symm y)
     conv_lhs => rw [hy']
@@ -478,7 +597,7 @@ theorem interiorGeometryOfDiffeomorph_model {N : Type*} [TopologicalSpace N]
     (interiorGeometryOfDiffeomorph G C U f).model = G.model :=
   rfl
 
-def annulusCircleBlock_interiorGeometry :
+def annulusCircleBlockInteriorGeometry :
     annulusCircleBlock.{u}.presentation.cutCarrier.InteriorGeometry
       (annulusCircleBlock.{u}.presentation.components.piece (annulusCircleBlock.{u}.piece none)) :=
   interiorGeometryOfDiffeomorph torusTimesLineGeometry annulusCircleCarrier.{u} ⊤
@@ -493,7 +612,7 @@ theorem annulusCircleBlock_interiorGeometry_model :
       annulusCircleBlock.{u}.presentation.cutCarrier.model ∞
       (M := annulusCircleBlock.{u}.presentation.cutCarrier.pieceInterior
         (annulusCircleBlock.{u}.presentation.components.piece (annulusCircleBlock.{u}.piece none)))
-    annulusCircleBlock_interiorGeometry.{u}.model = ThurstonModel.euclidean :=
+    annulusCircleBlockInteriorGeometry.{u}.model = ThurstonModel.euclidean :=
   rfl
 
 section PieceInterior
@@ -535,7 +654,7 @@ def pieceInteriorCongr (Ψ : U ≃ₘ⟮C.model, D.model⟯ V) :
 end PieceInterior
 
 def PlanarBase.diffeomorph {k : ℕ} (P : PlanarBase.{u} k) (Q : PlanarBase.{v} k) :
-    P.surface.Carrier ≃ₘ⟮SurfaceModel.model P.surface.kind, SurfaceModel.model Q.surface.kind⟯
+    P.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind, Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind⟯
       Q.surface.Carrier :=
   P.isSmoothEmbedding.diffeomorphOfRangeEq Q.isSmoothEmbedding
     (P.range_embedding.trans Q.range_embedding.symm)
@@ -573,4 +692,4 @@ theorem T2Interval.interiorGeometry_model {W : CompactCarrier.{u}} (B : T2Interv
     B.interiorGeometry.model = ThurstonModel.euclidean :=
   rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

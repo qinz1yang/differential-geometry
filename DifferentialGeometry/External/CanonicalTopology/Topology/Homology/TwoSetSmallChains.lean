@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallRelative
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubspaceCarriers
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallRelative
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubspaceCarriers
+
+@[expose] public section
 
 /-! # The actual two-set small complex and its quotient square -/
 

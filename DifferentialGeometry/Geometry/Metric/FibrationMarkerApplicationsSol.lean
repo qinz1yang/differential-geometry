@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
-import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerRadii
+
+public section
 
 set_option autoImplicit false
 open scoped BigOperators
 open Set Metric
 
-namespace GC.MetricGeometry.X81Sol
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {ι P : Type*} [Fintype ι]
 
@@ -22,9 +26,9 @@ theorem radius_control_of_orthogonal_scalar_markers (f : P → EuclideanSpace �
   intro x y
   simpa only [NNReal.coe_one, one_mul] using PiLp.dist_apply_le x y i
 
-end GC.MetricGeometry.X81Sol
+end DifferentialGeometry.Geometry.Metric
 
-namespace Submodule.X81Sol
+namespace Submodule
 
 variable {H A : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
 
@@ -40,4 +44,4 @@ theorem finite_affine_family_high_spectral_reduction
       Vᗮ.starProjection (∑ i ∈ S, w i • Q (z - x i)) = Vᗮ.starProjection z := by
   exact finite_affine_family_normal_reduction S L x w hw hdim (Ici (1 / 2 : ℝ)) (by norm_num) z
 
-end Submodule.X81Sol
+end Submodule

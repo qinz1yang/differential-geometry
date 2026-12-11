@@ -1,17 +1,28 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.ScalarGaussTrace
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.ScalarGaussTrace
+public import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+public section
 
 set_option autoImplicit false
 noncomputable section
+
 
 open Bundle Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold _root_.Topology BigOperators
 
 namespace DifferentialGeometry.Geometry
+
+private theorem jacobi_trace_algebra (a r t k s kg : ℝ)
+    (hscalar : a = r + t) (hgauss : t = a / 2 + k + s / 2)
+    (hK : k = kg / 2) : r + s = (a + s) / 2 - kg / 2 := by
+  linarith only [hscalar, hgauss, hK]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M] [T2Space M]
@@ -38,7 +49,7 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
       mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z (b i)
     let II := secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
     ((∑ i : Fin 2, g.inner (U z)
-        ((riemannOp (LeviCivita g) (U z)) ν (P i) (P i)) ν) +
+        ((riemannOp (leviCivitaConnection g) (U z)) ν (P i) (P i)) ν) +
       ∑ i : Fin 2, ∑ j : Fin 2,
         g.inner (U z) (II (b i) (b j)) (II (b i) (b j))) =
       (metricScalarAt g (U z) +
@@ -46,7 +57,7 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
           g.inner (U z) (II (b i) (b j)) (II (b i) (b j))) / 2 -
         metricScalarAt gN z / 2 := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let gN := g.pullback (fun q : N => U q) hU hi
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (U z)
   let n : E := ν
@@ -55,7 +66,7 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
   let Q : ℂ →L[ℝ] ℂ →L[ℝ] E :=
     secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
   let S : ℝ := ∑ i : Fin 2, ∑ j : Fin 2, B (Q (b i) (b j)) (Q (b i) (b j))
-  let R : E →L[ℝ] E →L[ℝ] E →L[ℝ] E := riemannOp (LeviCivita g) (U z)
+  let R : E →L[ℝ] E →L[ℝ] E →L[ℝ] E := riemannOp (leviCivitaConnection g) (U z)
   let Ric : E →L[ℝ] E →L[ℝ] ℝ := ricciTensor g (U z)
   have hbN : ∀ i j, gN.inner z (b i) (b j) = if i = j then 1 else 0 := hb
   have hP (i j : Fin 2) : B (P i) (P j) = if i = j then 1 else 0 := hb i j
@@ -85,20 +96,22 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
     simp only [Fin.cast_inj]
   have hRic : Ric n n = ∑ i : Fin 3, B (R (F i) n n) (F i) := by
     calc
-      Ric n n = ∑ i : Fin (Module.finrank ℝ E), B (R (F' i) n n) (F' i) :=
-        ricciTensor_eq_orthonormal_trace g (U z) ν ν F' hF'
+      Ric n n = ∑ i : Fin (Module.finrank ℝ E), B (R (F' i) n n) (F' i) := by
+        have htrace := ricciTensor_eq_orthonormal_trace g (U z) ν ν F' hF'
+        exact htrace
       _ = ∑ i : Fin 3, B (R (F i) n n) (F i) :=
         Fintype.sum_equiv (finCongr hdim)
           (fun i => B (R (F' i) n n) (F' i))
           (fun i => B (R (F i) n n) (F i)) (fun _ => rfl)
   have hzero : B (R n n n) n = 0 := by
-    have hs := riemannOp_swap (LeviCivita g) (U z) ν ν ν
+    have hs := riemannOp_swap (leviCivitaConnection g) (U z) ν ν ν
     have h := congrArg (fun v : E => B v n) hs
     change B (R n n n) n = B (-(R n n n)) n at h
     simp only [map_neg, _root_.neg_apply] at h
-    linarith
-  have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n :=
-    (riemannOp_inner_pair_symm g (U z) ν (P i) (P i) ν).symm
+    exact real_eq_zero_of_eq_neg_self _ h
+  have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n := by
+    have h := (riemannOp_inner_pair_symm g (U z) ν (P i) (P i) ν).symm
+    exact h
   have hnormalRic : Ric n n = ∑ i : Fin 2, B (R n (P i) (P i)) n := by
     rw [hRic, Fin.sum_univ_succ]
     change B (R n n n) n + (∑ i : Fin 2, B (R (P i) n n) (P i)) = _
@@ -129,14 +142,14 @@ theorem normal_jacobi_coefficient_eq_scalar_gauss_of_zero_mean_curvature_complex
       metricScalarAt gN z / 2 := by
     have h := metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
       gN Complex.finrank_real_complex z (b 0) (b 1) (b 1) (b 0)
-    simpa [hbN] using h
-  rw [hK] at hgauss
-  rw [hnormalRic] at hscalar
+    simpa only [hbN, Fin.reduceEq, ite_true, ite_false, one_mul, mul_one,
+      zero_mul, mul_zero, sub_zero] using h
   dsimp only
   rw [← DifferentialGeometry.mfderiv_restrict_open
     (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, E)) U N z]
   change (∑ i : Fin 2, B (R n (P i) (P i)) n) + S =
     (metricScalarAt g (U z) + S) / 2 - metricScalarAt gN z / 2
-  linarith
+  rw [← hnormalRic]
+  exact jacobi_trace_algebra _ _ _ _ _ _ hscalar hgauss hK
 
 end DifferentialGeometry.Geometry

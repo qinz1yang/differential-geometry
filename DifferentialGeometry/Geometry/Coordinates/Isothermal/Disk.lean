@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskCoordinates
-import DifferentialGeometry.Analysis.Calculus.Inverse.Derivative
-import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
+module
+
+public import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskCoordinates
+public import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackBeltrami
+
+public section
 
 section
 

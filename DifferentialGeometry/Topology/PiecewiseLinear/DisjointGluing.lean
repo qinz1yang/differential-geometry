@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
+
+public section
 
 open Set
 

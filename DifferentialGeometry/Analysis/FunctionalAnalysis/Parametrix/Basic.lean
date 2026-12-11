@@ -1,8 +1,14 @@
-import Mathlib.Analysis.Calculus.Deriv.Linear
-import Mathlib.Analysis.Calculus.Deriv.Comp
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Linear
+
+@[expose] public section
+
 noncomputable section
 
-namespace DifferentialGeometry.Analysis.Parametrix
+namespace DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix
 
 variable
     {X Y U V : Type*}
@@ -110,9 +116,6 @@ theorem lowerTime_pos {C K : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K) :
   rw [lowerTime]
   exact lt_min one_pos (pow_pos (one_div_pos.mpr hden) 2)
 
-theorem lowerTime_le_one (C K : ℝ) : lowerTime C K ≤ 1 :=
-  min_le_left _ _
-
 theorem lowerTime_small {C K τ : ℝ}
     (hC : 0 ≤ C) (hK : 0 ≤ K) (hτ : τ ≤ lowerTime C K) :
     C * (K * Real.sqrt τ) < (1 : ℝ) / 4 := by
@@ -140,7 +143,7 @@ theorem lowerTime_small {C K τ : ℝ}
       rw [div_lt_iff₀ hden]
       nlinarith
 
-theorem b10Error_quarter
+theorem norm_lowerError_lt_quarter
     (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
     (D₁₀ : U →L[ℝ] J₁₀) (C₁₀ : J₁₀ →L[ℝ] Y)
     {C K τ : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K)
@@ -244,4 +247,4 @@ theorem parametrixError_id (T : X →L[ℝ] Y) (Q : Y →L[ℝ] X) :
   simp only [parametrixError]
   abel
 
-end DifferentialGeometry.Analysis.Parametrix
+end DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix

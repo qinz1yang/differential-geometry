@@ -1,67 +1,68 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+public section
 
 noncomputable section
 
 open Bundle Filter Manifold
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
   {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners Real E H} [I.Boundaryless]
-  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
-  {subseq : Nat → Nat} (Φ : PointedCGHMaps (I := I) X P subseq)
+  {X : Foundations.PointedFlowSeq (I := I)} {P : Compactness.CheegerGromov.Pointed.PointedRiemannianManifold (I := I)}
+  {subseq : Nat → Nat} (Φ : Foundations.PointedCGHMaps (I := I) X P subseq)
 
 theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     {R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
       SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ} {htgt : TargetIsSigmaCompact Φ}
+    {bf : BumpFamily (I := I) Φ} {hsrc : SourceIsSigmaCompact Φ}
     (k : Nat)
-    {D : RealTimeInterval}
-    (S : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomTop (I := I) Φ k
-      letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-          sourceDomCharted (I := I) Φ k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-          sourceDomSmooth (I := I) Φ k
-      SolutionOn (I := I) (M := SourceDomain (I := I) Φ k) D)
-    (hS : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomTop (I := I) Φ k
-      letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-          sourceDomCharted (I := I) Φ k
-      letI : T2Space (SourceDomain (I := I) Φ k) :=
-          sourceDomT2 (I := I) Φ k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-          sourceDomSmooth (I := I) Φ k
-      letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I) S)
-    (hmetric : letI : TopologicalSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomTop (I := I) Φ k
-      letI : ChartedSpace H (SourceDomain (I := I) Φ k) :=
-          sourceDomCharted (I := I) Φ k
-      letI : T2Space (SourceDomain (I := I) Φ k) :=
-          sourceDomT2 (I := I) Φ k
-      letI : IsManifold I ∞ (SourceDomain (I := I) Φ k) :=
-          sourceDomSmooth (I := I) Φ k
-      letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-          sourceDomSigmaOf (I := I) Φ k (hsrc k)
-      ∀ (t : Real) (x : SourceDomain (I := I) Φ k)
+    {D : Analysis.TimeInterval.RealTimeInterval}
+    (S : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomTop (I := I) Φ k
+      letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomCharted (I := I) Φ k
+      letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSmooth (I := I) Φ k
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := Foundations.SourceDomain (I := I) Φ k))
+    (hS : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomTop (I := I) Φ k
+      letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomCharted (I := I) Φ k
+      letI : T2Space (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomT2 (I := I) Φ k
+      letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSmooth (I := I) Φ k
+      letI : SigmaCompactSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+      DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S D)
+    (hmetric : letI : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomTop (I := I) Φ k
+      letI : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomCharted (I := I) Φ k
+      letI : T2Space (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomT2 (I := I) Φ k
+      letI : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSmooth (I := I) Φ k
+      letI : SigmaCompactSpace (Foundations.SourceDomain (I := I) Φ k) :=
+          Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+      ∀ (t : Real) (x : Foundations.SourceDomain (I := I) Φ k)
         (v w : TangentSpace I x),
-        (sourceMetric (I := I) Φ hsrc htgt k t).inner x v w =
-          (S.family.metric t).inner x v w)
+        (sourceMetric (I := I) Φ k t).inner x v w =
+          (S.metric t).inner x v w)
     (x₀ : P.M) (i j : Fin (Module.finrank Real E)) (q : Real × E)
     (hqt : q.1 ∈ D.regular)
     (hqtarget : letI : TopologicalSpace P.M := P.topology
@@ -76,9 +77,9 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     letI : IsManifold I ∞ P.M := P.smooth
     ContDiffAt Real ∞
       (fun p : Real × E =>
-        chartGramOnE (I := I)
-          (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j p.2) q := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I)
+          (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j p.2) q := by
+  let : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : T2Space P.M := P.t2
@@ -102,41 +103,41 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     simpa only [x] using (extChartAt I x₀).right_inv hytarget
   have hxgrow : x ∈ bf.grow k := hqgrow
   have hxsource : x ∈ Φ.source k := bf.grow_subset k hxgrow
-  obtain ⟨σi, hσi⟩ := exists_section_eqOn_compact (I := I) x₀
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) isCompact_singleton
+  obtain ⟨σi, hσi⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Compactness.exists_section_eqOn_compact (I := I) x₀
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) isCompact_singleton
     (Set.singleton_subset_iff.mpr (by simpa only [extChartAt_source] using hxchart))
-  obtain ⟨σj, hσj⟩ := exists_section_eqOn_compact (I := I) x₀
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) isCompact_singleton
+  obtain ⟨σj, hσj⟩ := DifferentialGeometry.Geometry.Metric.Convergence.Compactness.exists_section_eqOn_compact (I := I) x₀
+    ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) isCompact_singleton
     (Set.singleton_subset_iff.mpr (by simpa only [extChartAt_source] using hxchart))
-  let : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
-  let : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
-  let : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
-  let : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-  let : SigmaCompactSpace (SourceDomain (I := I) Φ k) :=
-    sourceDomSigmaOf (I := I) Φ k (hsrc k)
-  let sourceSigma : SigmaCompactSpace ↥(sourceOpen (I := I) Φ k) :=
-    sourceDomSigmaOf (I := I) Φ k (hsrc k)
-  let sourceT2 : T2Space ↥(sourceOpen (I := I) Φ k) :=
-    sourceDomT2 (I := I) Φ k
+  let : TopologicalSpace (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomTop (I := I) Φ k
+  let : ChartedSpace H (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomCharted (I := I) Φ k
+  let : T2Space (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomT2 (I := I) Φ k
+  let : IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k) := Foundations.sourceDomSmooth (I := I) Φ k
+  let : SigmaCompactSpace (Foundations.SourceDomain (I := I) Φ k) :=
+    Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+  let sourceSigma : SigmaCompactSpace ↥(Foundations.sourceOpen (I := I) Φ k) :=
+    Foundations.sourceDomSigmaOf (I := I) Φ k (hsrc k)
+  let sourceT2 : T2Space ↥(Foundations.sourceOpen (I := I) Φ k) :=
+    Foundations.sourceDomT2 (I := I) Φ k
   let Vi := @DifferentialGeometry.Geometry.Curvature.restrictOpenTangentSection E inferInstance
     inferInstance inferInstance H inferInstance I P.M P.topology P.charted P.smooth
-    (sourceOpen (I := I) Φ k) σi
+    (Foundations.sourceOpen (I := I) Φ k) σi
   let Vj := @DifferentialGeometry.Geometry.Curvature.restrictOpenTangentSection E inferInstance
     inferInstance inferInstance H inferInstance I P.M P.topology P.charted P.smooth
-    (sourceOpen (I := I) Φ k) σj
-  let : IsManifold I 1 (SourceDomain (I := I) Φ k) :=
-    IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k)
+    (Foundations.sourceOpen (I := I) Φ k) σj
+  let : IsManifold I 1 (Foundations.SourceDomain (I := I) Φ k) :=
+    IsManifold.of_le (I := I) (M := Foundations.SourceDomain (I := I) Φ k)
       (n := (∞ : WithTop ℕ∞)) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold I 2 (SourceDomain (I := I) Φ k) :=
-    IsManifold.of_le (I := I) (M := SourceDomain (I := I) Φ k)
+  let : IsManifold I 2 (Foundations.SourceDomain (I := I) Φ k) :=
+    IsManifold.of_le (I := I) (M := Foundations.SourceDomain (I := I) Φ k)
       (n := (∞ : WithTop ℕ∞)) (by decide : (2 : WithTop ℕ∞) ≤ ∞)
-  let : IsManifold I ((∞ : WithTop ℕ∞) + 1) (SourceDomain (I := I) Φ k) := by
-    change IsManifold I ∞ (SourceDomain (I := I) Φ k)
+  let : IsManifold I ((∞ : WithTop ℕ∞) + 1) (Foundations.SourceDomain (I := I) Φ k) := by
+    change IsManifold I ∞ (Foundations.SourceDomain (I := I) Φ k)
     infer_instance
   let V : Fin 2 → ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : SourceDomain (I := I) Φ k → Type _) := ![Vi, Vj]
-  let xU : SourceDomain (I := I) Φ k := ⟨x, hxsource⟩
-  let core : E → SourceDomain (I := I) Φ k := fun z =>
+      (TangentSpace I : Foundations.SourceDomain (I := I) Φ k → Type _) := ![Vi, Vj]
+  let xU : Foundations.SourceDomain (I := I) Φ k := ⟨x, hxsource⟩
+  let core : E → Foundations.SourceDomain (I := I) Φ k := fun z =>
     if hz : (extChartAt I x₀).symm z ∈ Φ.source k then
       ⟨(extChartAt I x₀).symm z, hz⟩
     else xU
@@ -145,7 +146,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     rwa [show (extChartAt I x₀).symm y = x by rfl] at h
   have hevSource : ∀ᶠ z in 𝓝 y, (extChartAt I x₀).symm z ∈ Φ.source k :=
     htend.eventually ((Φ.source_open k).mem_nhds hxsource)
-  have hcoreEq : (fun z : E => ((core z : SourceDomain (I := I) Φ k) : P.M)) =ᶠ[𝓝 y]
+  have hcoreEq : (fun z : E => ((core z : Foundations.SourceDomain (I := I) Φ k) : P.M)) =ᶠ[𝓝 y]
       (extChartAt I x₀).symm := by
     filter_upwards [hevSource] with z hz
     simp only [core, dite_eq_left hz]
@@ -154,7 +155,7 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     (contMDiffOn_extChartAt_symm (I := I) (n := (∞ : WithTop ℕ∞)) x₀).contMDiffAt
       ((isOpen_extChartAt_target (I := I) x₀).mem_nhds hytarget)
   have hcoreVal : ContMDiffAt 𝓘(Real, E) I (∞ : WithTop ℕ∞)
-      (fun z : E => ((core z : SourceDomain (I := I) Φ k) : P.M)) y :=
+      (fun z : E => ((core z : Foundations.SourceDomain (I := I) Φ k) : P.M)) y :=
     hsymm.congr_of_eventuallyEq hcoreEq
   have hcore : ContMDiffAt 𝓘(Real, E) I (∞ : WithTop ℕ∞) core y := by
     rw [contMDiffAt_iff] at hcoreVal ⊢
@@ -168,17 +169,17 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
       (𝓘(Real, Real).prod I) (∞ : WithTop ℕ∞)
       (fun p : Real × E => (p.1, core p.2)) q := by
     exact contMDiffAt_fst.prodMk (hcore.comp q contMDiffAt_snd)
-  have hsrcSmooth := solutionMetricJointAt (I := I) (x := core y) S
+  have hsrcSmooth := Compactness.Metric.Solution.solutionMetricJointAt (I := I) (x := core y) S
     hS (D.regular_isOpen.mem_nhds hqt) V
   have hlocalMD := hsrcSmooth.comp q hmap
   let G : Real × E → Real := fun p =>
-    (S.family.metric p.1).inner (core p.2)
+    (S.metric p.1).inner (core p.2)
       (V 0 (core p.2)) (V 1 (core p.2))
   have hlocalMD' : ContMDiffAt (𝓘(Real, Real).prod 𝓘(Real, E))
       𝓘(Real, Real) (∞ : WithTop ℕ∞) G q := by
     apply hlocalMD.congr_of_eventuallyEq
     filter_upwards [] with p
-    simp only [G, solutionMetricField, Tensor0SBundle.metricTensorField_apply,
+    simp only [G, Compactness.Metric.Solution.solutionMetricField, MetricCompatibility.Tensor.metricTensorField_apply,
       Function.comp_apply]
   have hlocal : ContDiffAt Real (∞ : WithTop ℕ∞) G q := by
     rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod,
@@ -186,24 +187,24 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     exact hlocalMD'
   obtain ⟨W, hWopen, hgrowW, hWone⟩ := bf.chi_one k
   have hσi0 : ∀ᶠ z in 𝓝 x,
-      σi z = TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I)
-        x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) z :=
+      σi z = TensorNabla.tangentConstInChart (𝕜 := Real) (I := I)
+        x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) z :=
     hσi.filter_mono (nhds_le_nhdsSet (Set.mem_singleton x))
   have hσj0 : ∀ᶠ z in 𝓝 x,
-      σj z = TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I)
-        x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) z :=
+      σj z = TensorNabla.tangentConstInChart (𝕜 := Real) (I := I)
+        x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j) z :=
     hσj.filter_mono (nhds_le_nhdsSet (Set.mem_singleton x))
   have hevY : ∀ᶠ z in 𝓝 y,
       z ∈ (extChartAt I x₀).target ∧
       (extChartAt I x₀).symm z ∈ Φ.source k ∧
       (extChartAt I x₀).symm z ∈ W ∧
       σi ((extChartAt I x₀).symm z) =
-        TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I)
-          x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+        TensorNabla.tangentConstInChart (𝕜 := Real) (I := I)
+          x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
           ((extChartAt I x₀).symm z) ∧
       σj ((extChartAt I x₀).symm z) =
-        TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I)
-          x₀ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+        TensorNabla.tangentConstInChart (𝕜 := Real) (I := I)
+          x₀ ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)
           ((extChartAt I x₀).symm z) := by
     filter_upwards [
       (isOpen_extChartAt_target (I := I) x₀).mem_nhds hytarget,
@@ -211,31 +212,31 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
       htend.eventually hσi0, htend.eventually hσj0] with z hzt hzs hzW hzi hzj
     exact ⟨hzt, hzs, hzW, hzi, hzj⟩
   let F : Real × E → Real := fun p =>
-    chartGramOnE (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k p.1) x₀ i j p.2
+    DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) (gSeqExt (I := I) Φ R bf hsrc k p.1) x₀ i j p.2
   have hFG : F =ᶠ[𝓝 q] G := by
     filter_upwards [(continuous_snd.tendsto q).eventually hevY] with p hp
     rcases hp with ⟨hpt, hps, hpW, hpi, hpj⟩
     set z : P.M := (extChartAt I x₀).symm p.2 with hz
-    have hcorez : core p.2 = (⟨z, hps⟩ : SourceDomain (I := I) Φ k) := by
+    have hcorez : core p.2 = (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) := by
       simp only [core, dite_eq_left hps, z]
-    have hViz : Vi (⟨z, hps⟩ : SourceDomain (I := I) Φ k) = σi z := by
+    have hViz : Vi (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) = σi z := by
       exact @DifferentialGeometry.Geometry.Curvature.restrictOpenTangentSection_apply E
         inferInstance
         inferInstance inferInstance H inferInstance I P.M P.topology P.charted P.smooth
-        (sourceOpen (I := I) Φ k) σi ⟨z, hps⟩
-    have hVjz : Vj (⟨z, hps⟩ : SourceDomain (I := I) Φ k) = σj z := by
+        (Foundations.sourceOpen (I := I) Φ k) σi ⟨z, hps⟩
+    have hVjz : Vj (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) = σj z := by
       exact @DifferentialGeometry.Geometry.Curvature.restrictOpenTangentSection_apply E
         inferInstance
         inferInstance inferInstance H inferInstance I P.M P.topology P.charted P.smooth
-        (sourceOpen (I := I) Φ k) σj ⟨z, hps⟩
-    have hV0 : V 0 (⟨z, hps⟩ : SourceDomain (I := I) Φ k) = σi z := by
+        (Foundations.sourceOpen (I := I) Φ k) σj ⟨z, hps⟩
+    have hV0 : V 0 (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) = σi z := by
       simpa only [V, Matrix.cons_val_zero] using hViz
-    have hV1 : V 1 (⟨z, hps⟩ : SourceDomain (I := I) Φ k) = σj z := by
+    have hV1 : V 1 (⟨z, hps⟩ : Foundations.SourceDomain (I := I) Φ k) = σj z := by
       simpa only [V, Matrix.cons_val_one, Matrix.cons_val_zero] using hVjz
-    simp only [F, G, chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    simp only [F, G, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_def, DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_apply]
     rw [hcorez]
-    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc htgt k p.1 z hps
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i z) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j z),
+    rw [gSeqExt_inner_of_mem (I := I) Φ R bf hsrc k p.1 z hps
+      (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ i z) (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) x₀ j z),
       hWone z hpW, hV0, hV1]
     simp only [one_smul, sub_self, zero_smul, add_zero]
     rw [hpi, hpj]
@@ -244,4 +245,4 @@ theorem contDiffAt_gSeqExt_chartGramOnE_of_solution
     hlocal.congr_of_eventuallyEq hFG
   exact hF
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields

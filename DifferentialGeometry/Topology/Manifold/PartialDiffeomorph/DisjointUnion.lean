@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+
+@[expose] public section
 
 open Set
 open scoped ContDiff
@@ -48,17 +52,5 @@ theorem disjointUnion_apply_of_mem_right (e f : PartialDiffeomorph I J M N n)
     {x : M} (hx : x ∈ f.source) : e.disjointUnion f hs ht x = f x := by
   classical
   exact ite_eq_right (fun he => disjoint_left.mp hs he hx)
-
-theorem disjointUnion_symm_apply_of_mem_left (e f : PartialDiffeomorph I J M N n)
-    (hs : Disjoint e.source f.source) (ht : Disjoint e.target f.target)
-    {x : N} (hx : x ∈ e.target) : (e.disjointUnion f hs ht).symm x = e.symm x := by
-  classical
-  exact ite_eq_left hx
-
-theorem disjointUnion_symm_apply_of_mem_right (e f : PartialDiffeomorph I J M N n)
-    (hs : Disjoint e.source f.source) (ht : Disjoint e.target f.target)
-    {x : N} (hx : x ∈ f.target) : (e.disjointUnion f hs ht).symm x = f.symm x := by
-  classical
-  exact ite_eq_right (fun he => disjoint_left.mp ht he hx)
 
 end PartialDiffeomorph

@@ -3,9 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,10 +20,9 @@ open scoped ENNReal Manifold ContDiff Topology
 namespace DifferentialGeometry.Toponogov
 
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -32,36 +34,11 @@ theorem riemannianDistance_nonneg (g : SmoothRiemannianMetric I M)
     (x y : M) : 0 ≤ riemannianDistance (I := I) g x y :=
   ENNReal.toReal_nonneg
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem riemannianEDistOf_comm (g : SmoothRiemannianMetric I M)
-    (x y : M) :
-    riemannianEDistOf (I := I) g x y =
-      riemannianEDistOf (I := I) g y x := by
-  unfold riemannianEDistOf
-  let : RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm (I := I) (x := x) (y := y)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem riemannianEDistOf_triangle (g : SmoothRiemannianMetric I M)
-    (x y z : M) :
-    riemannianEDistOf (I := I) g x z ≤
-      riemannianEDistOf (I := I) g x y +
-        riemannianEDistOf (I := I) g y z := by
-  unfold riemannianEDistOf
-  let : RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle (I := I) (x := x) (y := y) (z := z)
-
-
 @[simp] theorem riemannianDistance_self (g : SmoothRiemannianMetric I M)
     (x : M) : riemannianDistance (I := I) g x x = 0 := by
   unfold riemannianDistance
   rw [riemannianEDistOf_self]
   rfl
-
 
 theorem riemannianDistance_comm (g : SmoothRiemannianMetric I M)
     (x y : M) :
@@ -115,7 +92,7 @@ variable [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-theorem RealizedMinimizingConnector.edist_ne_top
+protected theorem RealizedMinimizingConnector.edist_ne_top
     {g : SmoothRiemannianMetric I M} {p q : M}
     (c : RealizedMinimizingConnector (I := I) g p q) :
     riemannianEDistOf (I := I) g p q ≠ ⊤ := by

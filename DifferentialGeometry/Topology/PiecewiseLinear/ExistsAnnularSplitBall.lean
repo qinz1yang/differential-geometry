@@ -3,21 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskPair
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+
+public section
 
 open Set Topology
 
@@ -111,16 +106,15 @@ end General
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_annular_split_ball
-    (M C Δ D₁ D₂ Ω : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
-    (hM : IsOpen M) (hCM : C ⊆ M) (hC : IsClosed (((↑) : M → E3) ⁻¹' C))
-    (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ) (hΔC : Δ ⊆ C)
+    (C Δ D₁ D₂ Ω : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3)
+    (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ)
     (hr₁ : IsPLHomeomorphOn r₁ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₁)
     (hr₂ : IsPLHomeomorphOn r₂ (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D₂)
     (hmeet : D₁ ∩ D₂ = Δ) (hDC : D₁ ∪ D₂ ⊆ C)
     (hnear : D₁ ∪ D₂ ∈ 𝓝ˢ[C] Δ)
     (hΔ₁ : Δ ⊆ D₁ \ r₁ '' stdSimplexBoundary 2)
     (hΔ₂ : Δ ⊆ D₂ \ r₂ '' stdSimplexBoundary 2)
-    (hΩ : IsOpen Ω) (hΔΩ : Δ ⊆ Ω) (hΩM : Ω ⊆ M) :
+    (hΩ : IsOpen Ω) (hΔΩ : Δ ⊆ Ω) :
     ∃ (A₁ Δ₁ J₁ Q O J S : Set E3) (r' : (Fin 3 → ℝ) → E3) (ψ : E3 × ℝ → E3),
       IsPLAnnulusWithEnds A₁ (r '' stdSimplexBoundary 2) J₁ ∧
       A₁ ⊆ D₁ ∩ Ω ∧ A₁ ∩ Δ = r '' stdSimplexBoundary 2 ∧
@@ -132,21 +126,16 @@ theorem exists_annular_split_ball
       frontier Q \ ((C \ (A₁ \ (r '' stdSimplexBoundary 2 ∪ J₁))) ∪ Δ₁) =
         ψ '' (J ×ˢ Ioo (0 : ℝ) 1) ∧
       Disjoint (ψ '' (J ×ˢ Ioo (0 : ℝ) 1)) C := by
-  let _ := hM
-  let _ := hCM
-  let _ := hC
-  let _ := hΔC
-  let _ := hΩM
   have hD₁ball : IsPLBall 2 D₁ := ⟨r₁, hr₁⟩
   have hD₂ball : IsPLBall 2 D₂ := ⟨r₂, hr₂⟩
   have hΔball : IsPLBall 2 Δ := ⟨r, hr⟩
   have hΔpoly : IsPolyhedron Δ := hΔball.isPolyhedron
   have hΔD₁ : Δ ⊆ D₁ := fun x hx => (hΔ₁ hx).1
   have hΔD₂ : Δ ⊆ D₂ := fun x hx => (hΔ₂ hx).1
-  have hΔint₁ : Δ ⊆ r₁ '' openSimplex (stdVertices 1) := by
+  have hΔint₁ : Δ ⊆ r₁ '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hr₁.image_openSimplex_stdVertices]
     exact hΔ₁
-  have hΔint₂ : Δ ⊆ r₂ '' openSimplex (stdVertices 1) := by
+  have hΔint₂ : Δ ⊆ r₂ '' Analysis.Convex.openSimplex (stdVertices 1) := by
     rw [hr₂.image_openSimplex_stdVertices]
     exact hΔ₂
   obtain ⟨T, hT, hTcard, hTsub⟩ := exists_affineIndependent_openSimplex_superset 3 (by simp)
@@ -157,7 +146,7 @@ theorem exists_annular_split_ball
   let _ : Finite K.faces := hKfin.to_subtype
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸ hTball
   have hK : IsCombinatorialManifoldWithBoundary 3 K := hKball.isCombinatorialManifoldWithBoundary
-  have hKint : interior K.space = openSimplex T := by
+  have hKint : interior K.space = Analysis.Convex.openSimplex T := by
     rw [hKspace]
     exact interior_convexHull_eq_openSimplex hT (by simp [hTcard])
   have hDK : D₁ ∪ D₂ ⊆ interior K.space := hKint ▸ hTsub
@@ -237,7 +226,7 @@ theorem exists_annular_split_ball
   have hG'inj := hG'.bijOn.injOn
   have hJI : J ×ˢ Icc (0 : ℝ) 1 ⊆ Δ ×ˢ Icc (0 : ℝ) 1 := prod_mono hJΔ Subset.rfl
   have hone : ({(1 : ℝ)} : Set ℝ) ⊆ Icc (0 : ℝ) 1 := singleton_subset_iff.mpr ⟨zero_le_one, le_rfl⟩
-  set A₁ := G' '' (J ×ˢ Icc (0 : ℝ) 1) with hA₁def
+  set A₁ := G' '' (J ×ˢ Icc (0 : ℝ) 1)
   have hJ₁eq : G' '' (J ×ˢ {(1 : ℝ)}) = q₁ '' stdSimplexBoundary 2 := by
     have hf := (hΔpoly.isPLHomeomorphOn_prod_const 1).trans
       (hG'.restrict (isPolyhedron_prod_singleton hΔpoly 1) (prod_mono Subset.rfl hone))

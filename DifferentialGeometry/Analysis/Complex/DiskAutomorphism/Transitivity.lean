@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
 
-noncomputable section
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+
+public section
+
+section
 
 open scoped ComplexConjugate
 
@@ -100,7 +104,7 @@ end Complex
 
 end
 
-noncomputable section
+section
 
 namespace Real
 
@@ -165,7 +169,7 @@ end Complex
 
 end
 
-noncomputable section
+section
 
 open Set
 open scoped ComplexConjugate
@@ -243,7 +247,7 @@ end Complex
 
 end
 
-noncomputable section
+section
 
 open Set
 open scoped ComplexConjugate

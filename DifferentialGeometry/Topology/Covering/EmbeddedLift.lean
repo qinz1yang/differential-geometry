@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Covering.ImmersionLift
+module
+
+public import DifferentialGeometry.Topology.Covering.ImmersionLift
+public import DifferentialGeometry.Topology.Covering.SmoothLift
+
+public section
 
 noncomputable section
 open Set Topology Manifold

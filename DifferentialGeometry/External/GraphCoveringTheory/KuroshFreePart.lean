@@ -1,7 +1,15 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: restore legacy definitional transparency for Lean4.33.1. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0. -/
-import DifferentialGeometry.External.GraphCoveringTheory.KuroshTree
+/- Modified 2026-11-07 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): compiler-warning
+cleanup; no conclusion, object or name changed: `let`/`have` for `letI`/`haveI` in proofs; unused simp arguments removed; no-op tactics removed; `theorem` for a proposition-valued `def`. See MODIFICATIONS.md. Further 2026-11-07 changes (compiled linter repairs): proof edits for the remaining compiler warnings. -/
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.GraphCoveringTheory.KuroshTree
+
+@[expose] public section
 
 -- Preserve the original standalone port elaboration setting.
 set_option autoImplicit true
@@ -604,9 +612,7 @@ theorem test_lift_pos_edge_map {ι : Type v}
               (RawBassSerreEdge.centralFactor d.1 d.2))))
         hactsrc hacttgt
         (quotientEdgeSource_orbit G H f)
-        (quotientEdgeTarget_orbit G H f)).symm using 1 <;>
-        (try rfl) <;>
-        (try (congr 1 <;> apply Subsingleton.elim))
+        (quotientEdgeTarget_orbit G H f)).symm using 1
     _ = @Quiver.Hom.cast
           (Quiver.Symmetrify (RawBassSerreOrbitVertex G H))
           (@Quiver.symmetrifyQuiver (RawBassSerreOrbitVertex G H)
@@ -746,9 +752,7 @@ theorem test_lift_neg_edge_map {ι : Type v}
               (RawBassSerreEdge.centralFactor d.1 d.2))))
         hacttgt hactsrc
         (quotientEdgeTarget_orbit G H f)
-        (quotientEdgeSource_orbit G H f)).symm using 1 <;>
-        (try rfl) <;>
-        (try (congr 1 <;> apply Subsingleton.elim))
+        (quotientEdgeSource_orbit G H f)).symm using 1
     _ = @Quiver.Hom.cast
           (Quiver.Symmetrify (RawBassSerreOrbitVertex G H))
           (@Quiver.symmetrifyQuiver (RawBassSerreOrbitVertex G H)
@@ -982,7 +986,7 @@ noncomputable def testRawOrbitFreeGroupoidFunctor {ι : Type v}
       Quiver.FreeGroupoid (RawBassSerreOrbitVertex G H) :=
   Quiver.freeGroupoidFunctor (rawBassSerreOrbitPrefunctor G H)
 
-noncomputable def testRawOrbitFreeGroupoidFunctor_obj {ι : Type v}
+theorem testRawOrbitFreeGroupoidFunctor_obj {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)]
     (H : Subgroup (FreeProduct G)) (x : RawBassSerreVertex G) :
     (testRawOrbitFreeGroupoidFunctor G H).obj
@@ -1102,11 +1106,11 @@ theorem testRawFreeGroupoid_end_subsingleton_at {ι : Type v}
     (G : ι → Type u) [∀ i, Group (G i)]
     (x : Quiver.FreeGroupoid (RawBassSerreVertex G)) :
     Subsingleton (End x) := by
-  letI : Quiver.RootedConnected
+  let : Quiver.RootedConnected
       (show Quiver.Symmetrify (RawBassSerreVertex G) from
         RawBassSerreVertex.central 1) :=
     rawBassSerre_rootedConnected G
-  letI : IsConnected (Quiver.FreeGroupoid (RawBassSerreVertex G)) :=
+  let : IsConnected (Quiver.FreeGroupoid (RawBassSerreVertex G)) :=
     testFreeGroupoid_isConnected_of_rootedConnected
       (RawBassSerreVertex.central 1)
   obtain ⟨p⟩ :=
@@ -1115,12 +1119,15 @@ theorem testRawFreeGroupoid_end_subsingleton_at {ι : Type v}
         (RawBassSerreVertex.central 1)) x
   constructor
   intro f g
-  have hroot : p ≫ f ≫ Groupoid.inv p =
-      p ≫ g ≫ Groupoid.inv p := by
-    exact @Subsingleton.elim _ (testRawFreeGroupoid_end_subsingleton G) _ _
+  have hroot : p ≫ f.asHom ≫ Groupoid.inv p =
+      p ≫ g.asHom ≫ Groupoid.inv p := by
+    exact congrArg CategoryTheory.End.asHom
+      (@Subsingleton.elim _ (testRawFreeGroupoid_end_subsingleton G)
+        (End.of (p ≫ f.asHom ≫ Groupoid.inv p))
+        (End.of (p ≫ g.asHom ≫ Groupoid.inv p)))
   have hcancel := congrArg
     (fun z => Groupoid.inv p ≫ z ≫ p) hroot
-  unfold CategoryTheory.End at f g ⊢
+  apply CategoryTheory.End.ext
   simpa [Category.assoc] using hcancel
 
 theorem test_homOfEq_id {C : Type*} [Category C]
@@ -1192,22 +1199,23 @@ theorem testQuotientFreePathHom_eq_one_of_value_one {ι : Type v}
   have hraw :
       @testFreePathHom (RawBassSerreVertex G)
         (rawBassSerreQuiver G) _ _ r' = 𝟙 _ := by
-    letI : Subsingleton (End
+    let : Subsingleton (End
         ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
           ((1 : H).1 • rawTreeRepresentative G H
             (rawBassSerreOrbitRoot G H)))) :=
       testRawFreeGroupoid_end_subsingleton_at G _
-    exact @Subsingleton.elim _
+    exact congrArg CategoryTheory.End.asHom (@Subsingleton.elim _
       (testRawFreeGroupoid_end_subsingleton_at G
         ((Quiver.FreeGroupoid.of (RawBassSerreVertex G)).obj
           ((1 : H).1 • rawTreeRepresentative G H
-            (rawBassSerreOrbitRoot G H)))) _ _
+            (rawBassSerreOrbitRoot G H))))
+      (End.of (testFreePathHom r')) (End.of (𝟙 _)))
   have hfun := testRawOrbitFreeGroupoidFunctor_map_path G H
     (a := show Quiver.Symmetrify (RawBassSerreVertex G) from
       (1 : H).1 • rawTreeRepresentative G H (rawBassSerreOrbitRoot G H))
     (b := show Quiver.Symmetrify (RawBassSerreVertex G) from
       (1 : H).1 • rawTreeRepresentative G H (rawBassSerreOrbitRoot G H)) r'
-  simp only [hraw, Functor.map_id, test_homOfEq_id] at hfun
+  simp only [hraw] at hfun
   have hproj :
       @testFreePathHom (RawBassSerreOrbitVertex G H)
         (rawBassSerreOrbitQuiver.inst G H) _ _
@@ -1256,7 +1264,7 @@ theorem testFreePathHom_eq_quotient_map
   induction p with
   | nil => rfl
   | @cons b c p e ih =>
-      simp only [testFreePathHom, Prefunctor.mapPath]
+      simp only [testFreePathHom]
       rw [ih]
       cases e using Sum.rec <;> rfl
 
@@ -1500,22 +1508,23 @@ theorem testKuroshFreePartHom_kernel
   obtain ⟨p, hp⟩ :=
     (CategoryTheory.Quotient.full_functor
       (@Quiver.FreeGroupoid.redStep
-        (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map_surjective x
+        (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map_surjective x.asHom
   have hvalue : quotientRawPathValue G H p = 1 := by
     have hq : quotientPathValue G H
         ((CategoryTheory.Quotient.functor
           (@Quiver.FreeGroupoid.redStep
             (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map p) = 1 := by
-      rw [← kuroshFreePartHom_apply G H]
       rw [hp]
+      rw [← kuroshFreePartHom_apply G H]
       exact hx
     rw [testQuotientRawPathValue_testFreePathHom G H p,
       testOrbitFreePathHom_eq_quotient_map G H p]
     exact hq
   have hpath : testFreePathHom p = 𝟙 _ :=
     testQuotientFreePathHom_eq_one_of_value_one G H (p := p) hvalue
+  apply CategoryTheory.End.ext
   calc
-    x = (CategoryTheory.Quotient.functor
+    x.asHom = (CategoryTheory.Quotient.functor
       (@Quiver.FreeGroupoid.redStep
         (RawBassSerreOrbitVertex G H) (rawBassSerreOrbitQuiver G H))).map p := hp.symm
     _ = 𝟙 _ := by

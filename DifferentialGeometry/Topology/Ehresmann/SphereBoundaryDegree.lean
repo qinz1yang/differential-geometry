@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryMatching
-import DifferentialGeometry.Topology.Manifold.SphereCylinderDegree
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryMatching
+public import DifferentialGeometry.Topology.Manifold.SphereCylinderDegree
+
+public section
 
 noncomputable section
 open Set Metric Manifold
@@ -8,7 +12,7 @@ open scoped ContDiff
 namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Geometry.Boundary DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 theorem exists_prescribed_sphere_boundary_matching_of_degree_one
     {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -66,7 +70,7 @@ theorem exists_prescribed_sphere_boundary_matching_of_degree_one
     change J (1 - 1) x = δ x
     rw [sub_self, hJ0]
 
-theorem boundary_transition_degree_one_of_prescribed_sphere_matching
+private theorem boundary_transition_degree_one_of_prescribed_sphere_matching
     {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]

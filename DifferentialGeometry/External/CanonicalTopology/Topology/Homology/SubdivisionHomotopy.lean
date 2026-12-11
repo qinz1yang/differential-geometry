@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionBoundary
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SubdivisionBoundary
+
+@[expose] public section
 
 /-! # The original affine subdivision homotopy and its carriers -/
 

@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SquareMeshFixed
-import DifferentialGeometry.External.Schoenflies.Graph.TwoPaths
+module
+
+public import DifferentialGeometry.External.Schoenflies.SquareMeshFixed
+public import DifferentialGeometry.External.Schoenflies.Graph.TwoPaths
+
+@[expose] public section
 
 /-!
 # The local source grid, and the missing hypothesis of the anchored square mesh

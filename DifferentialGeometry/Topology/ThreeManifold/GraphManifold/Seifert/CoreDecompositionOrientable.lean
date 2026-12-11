@@ -1,43 +1,31 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabClassification
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
 
-/-!
-# The incidence lemma for orientable bases
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabClassification
 
-Lane MD3. Let `D` be Morse data on an orientable base `B` and `K` the slab component of a saddle.
-If both levels of `K` were connected, lane MD2's classification
-`oneSaddleSlab_connectedLower_cases` would make `K` diffeomorphic, level-preservingly, either to
-the slab of `negPantsHeight` (whose upper level is the two hole circles:
-`not_isPreconnected_upper_of_negPants`) or to the Möbius slab of `mobiusHeight`; in the second
-case the inverse diffeomorphism, read in `B` through `opensVal`, is a local diffeomorphism from
-`MobiusBand` at every point of the critical level, which no oriented surface admits
-(`false_of_mobius_slab`, via `SurfaceOrientation.not_mobius_localDiffeomorph`). Hence
-`h11_of_orientable`, and `exists_planarDecomposition_core_of_shrink_orientable` is
-`exists_planarDecomposition_core_of_shrink` without its incidence hypothesis.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function TopologicalSpace Topology Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-variable {B : CompactSurface.{u}}
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}}
 
 section OpensVal
 
 variable (N' : Opens (Ambient B))
 
-def opensValPartialDiffeomorph (z₀ : N') :
-    PartialDiffeomorph 𝓘(ℝ, E2) (SurfaceModel.model B.kind) N' B.Carrier ∞ where
+private def opensValPartialDiffeomorph (z₀ : N') :
+    PartialDiffeomorph 𝓘(ℝ, E2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) N' B.Carrier ∞ where
   toFun := opensVal N'
   invFun := opensInv N' z₀
   source := univ
@@ -51,17 +39,14 @@ def opensValPartialDiffeomorph (z₀ : N') :
   contMDiffOn_toFun := (contMDiff_opensVal N').contMDiffOn
   contMDiffOn_invFun := contMDiffOn_opensInv N' z₀
 
-theorem isLocalDiffeomorphAt_opensVal (z : N') :
-    IsLocalDiffeomorphAt 𝓘(ℝ, E2) (SurfaceModel.model B.kind) ∞ (opensVal N') z :=
+private theorem isLocalDiffeomorphAt_opensVal (z : N') :
+    IsLocalDiffeomorphAt 𝓘(ℝ, E2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (opensVal N') z :=
   (opensValPartialDiffeomorph N' z).isLocalDiffeomorphAt _ _ _ (mem_univ z)
 
 end OpensVal
 
-theorem finrank_real_prod_real : Module.finrank ℝ (ℝ × ℝ) = 2 := by
-  rw [Module.finrank_prod, Module.finrank_self]
-
-abbrev mobiusSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℝ × ℝ) 2 (slabSet mobiusHeight 0 2) :=
-  slabAtlas finrank_real_prod_real contMDiff_mobiusHeight zero_lt_two
+private abbrev mobiusSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℝ × ℝ) 2 (slabSet mobiusHeight 0 2) :=
+  slabAtlas DifferentialGeometry.Analysis.finrank_real_prod_real contMDiff_mobiusHeight zero_lt_two
     mobiusHeight_regular_endpoints
 
 abbrev negPantsSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℂ) 2 (slabSet negPantsHeight (-1) 0) :=
@@ -71,19 +56,19 @@ abbrev negPantsSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℂ) 2 (slabSet negPant
 section Mobius
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
-  (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+  (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
   (x₀ : Ambient B)
 
-theorem mem_interior_slabSet_of_mem_Ioo {N : Type*} [TopologicalSpace N] {g : N → ℝ}
+private theorem mem_interior_slabSet_of_mem_Ioo {N : Type*} [TopologicalSpace N] {g : N → ℝ}
     (hg : Continuous g) {c d : ℝ} (hcd : c ≤ d) {z : N} (hz : g z ∈ Ioo c d) :
     z ∈ interior (slabSet g c d) := by
   refine interior_mono ?_ ((isOpen_Ioo.preimage hg).mem_nhds hz |> mem_interior_iff_mem_nhds.mpr)
   intro w hw
   exact (mem_slabSet_iff hcd w).mpr (Ioo_subset_Icc_self hw)
 
-theorem false_of_mobius_slab
-    (o : ManifoldOrientation (SurfaceModel.model B.kind) B.Carrier 2)
+private theorem false_of_mobius_slab
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model B.kind) B.Carrier 2)
     (e : letI := (pieceAtlas hf hab hreg x₀).toChartedSpace
       letI := mobiusSlabAtlas.toChartedSpace
       slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯
@@ -102,7 +87,7 @@ theorem false_of_mobius_slab
   let q : MobiusBand → B.Carrier := fun y =>
     if hy : y ∈ slabSet mobiusHeight 0 2 then g ⟨y, hy⟩ else ambientVal x₀
   have hq : ∀ y, mobiusHeight y = 1 →
-      IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) (SurfaceModel.model B.kind) ∞ q y := by
+      IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ q y := by
     intro y hy1
     have hyI : mobiusHeight y ∈ Ioo (0 : ℝ) 2 := by rw [hy1]; norm_num
     have hyint : y ∈ interior (slabSet mobiusHeight 0 2) :=
@@ -133,20 +118,20 @@ theorem false_of_mobius_slab
         norm_num at this
     have hint : (e.symm w).val ∈ interior (slabSet (pieceFun f N') a b) :=
       mem_interior_slabSet_of_mem_Ioo (contMDiff_pieceFun hf N').continuous hab.le hwI
-    have hg : IsLocalDiffeomorphAt (𝓡∂ 2) (SurfaceModel.model B.kind) ∞ g w := by
+    have hg : IsLocalDiffeomorphAt (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ g w := by
       have h1 : IsLocalDiffeomorphAt (𝓡∂ 2) (𝓡∂ 2) ∞ e.symm w := e.symm.isLocalDiffeomorph w
       have h2 := (pieceAtlas hf hab hreg x₀).isLocalDiffeomorphAt_subtype_val hint
       have h3 := isLocalDiffeomorphAt_opensVal N' (e.symm w).val
       exact (h1.comp _ _ h2).comp _ _ h3
-    have hcomp := hPD.comp (SurfaceModel.model B.kind) B.Carrier (hw ▸ hg)
-    refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
+    have hcomp := hPD.comp (Geometrization.GraphPresentation.SurfaceModel.model B.kind) B.Carrier (hw ▸ hg)
+    refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hcomp
     filter_upwards [isOpen_interior.mem_nhds hyint] with y' hy'
     change q y' = g (PD.symm y')
     rw [hPDsymm y' hy']
     simp only [q, dite_eq_left (interior_subset hy')]
-  let o' : DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SurfaceOrientation
-      (SurfaceModel.model B.kind) B.Carrier := ⟨o.orientation, o.locally_constant⟩
-  exact SurfaceOrientation.not_mobius_localDiffeomorph o' q hq
+  let o' : DifferentialGeometry.Topology.Manifold.Orientation.SurfaceOrientation
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) B.Carrier := ⟨o.orientation, o.locally_constant⟩
+  exact Seifert.not_mobius_localDiffeomorph o' q hq
 
 theorem not_isPreconnected_upper_of_negPants
     (e : letI := (pieceAtlas hf hab hreg x₀).toChartedSpace
@@ -191,11 +176,11 @@ section Orientable
 
 variable (D : BaseMorseData B)
 
-theorem h11_of_orientable (o : ManifoldOrientation (SurfaceModel.model B.kind) B.Carrier 2) :
+theorem h11_of_orientable (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model B.kind) B.Carrier 2) :
     ∀ (i : Fin D.m) (p : B.Carrier), p ∈ D.crit →
       sigNeg (chartHessianAt
-        (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-        (extChartAt (SurfaceModel.model B.kind) p p)) = 1 →
+        (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1 →
       D.f p ∈ Ioo (D.level i.castSucc) (D.level i.succ) →
       ¬ IsPreconnected (connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
         p ∩ D.f ⁻¹' {D.level i.castSucc}) ∨
@@ -239,17 +224,17 @@ theorem h11_of_orientable (o : ManifoldOrientation (SurfaceModel.model B.kind) B
   · exact false_of_mobius_slab D.smooth hab hreg x₀ o e he
 
 theorem exists_planarDecomposition_core_of_shrink_orientable
-    (o : ManifoldOrientation (SurfaceModel.model B.kind) B.Carrier 2) :
+    (o : ManifoldOrientation (Geometrization.GraphPresentation.SurfaceModel.model B.kind) B.Carrier 2) :
     ∃ D' : BaseMorseData B, D'.f = D.f ∧ D'.crit = D.crit ∧ D'.m = D.m ∧ D'.κ ≤ D.κ ∧
       (∀ i : Fin (D'.m + 1), ∃ j : Fin (D.m + 1), D'.level i = D.level j) ∧
       ∃ P : PlanarDecomposition D'.core,
         ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) →
           ∃ (x₀ : B.Carrier) (hx₀ : D'.f x₀ = D'.level 0)
             (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-              (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+              (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
                 Classical.choose (D'.exists_levelBicollar 0 hx₀) (σ t, s) :=
   exists_planarDecomposition_core_of_shrink D (h11_of_orientable D o)
 
 end Orientable
 
-end GC.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

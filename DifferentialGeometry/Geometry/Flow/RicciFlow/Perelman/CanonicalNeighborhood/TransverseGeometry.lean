@@ -1,26 +1,36 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Neck
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
-
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
 structure TransversePath (p z : M) (sphere : Set M) where
   curve : ℝ → M
   continuous : ContinuousOn curve (Set.Icc 0 1)
   start : curve 0 = p
   finish : curve 1 = z
-  collar : PartialDiffeomorph IC I3 Cylinder M ∞
+  collar : PartialDiffeomorph Geometry.Neck.CylinderModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel Cylinder M ∞
   collar_domain : Set.univ ×ˢ Set.Icc (-1) 1 ⊆ collar.source
   central_eq : sphere = collar '' (Set.univ ×ˢ ({0} : Set ℝ))
   crossings : Finset ℝ
@@ -33,14 +43,4 @@ def TransversePath.intersection {p z : M} {sphere : Set M}
     (c : TransversePath p z sphere) : ℤ :=
   ∑ s ∈ c.crossings, if 0 < deriv (fun t => (c.collar.symm (c.curve t)).2) s then 1 else -1
 
-
-structure MinimizingArm (g : SmoothRiemannianMetric I3 M) (x : M) where
-  length : ℝ
-  length_pos : 0 < length
-  point : ℝ → M
-  start : point 0 = x
-  minimizing : ∀ s ∈ Set.Icc 0 length, ∀ t ∈ Set.Icc 0 length,
-    metricDistance g (point s) (point t) = |s - t|
-
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

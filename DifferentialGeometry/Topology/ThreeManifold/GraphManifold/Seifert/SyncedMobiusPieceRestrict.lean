@@ -1,45 +1,34 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundlePieces
+module
 
-/-!
-# A circle fibration over an embedded Möbius piece
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundlePieces
 
-Lane MD5b, step (2) of `exists_syncedMobiusPiece`: the Möbius analogue of the piece atlas and the
-piece diffeomorphism of `SF/PlanarBundlePieces.lean`.
-
-Data: a `MobiusBase` `M`, a smooth embedding `ι : M → B` into the interior of the base, a bicollar
-`c : S¹ × (-1, 1) → B` of the boundary circle with `ι (M.collar (t, s)) = c (σ t, ±s)`.
-The image `K = range ι` is the closure of its interior, its frontier lies on the zero section of
-`c`, so it carries a `SmoothBoundaryAtlas` (`nonempty_mobiusAtlas`), and `mobiusDiffeo`
-identifies `M.surface` with the restricted base. Near the zero section, `K` lies on the side of
-`c` prescribed by the collar formula (`exists_side_mobius`), and a point `ι q` lies on the zero
-section of `c` exactly when `q` is on the boundary collar of `M` (`mem_zero_mobius_iff`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section MobiusAtlas
 
 private theorem mobius_collar_mem_source (M : MobiusBase.{u}) (t : Circle) {s : ℝ} (hs : 0 ≤ s)
-    (hs1 : s < 1) : (t, halfPoint s hs) ∈ M.collar.source := by
+    (hs1 : s < 1) : (t, halfSpacePoint s hs) ∈ M.collar.source := by
   rw [M.source_eq]
   exact hs1
 
 private theorem mobius_isInteriorPoint_collar (M : MobiusBase.{u}) (t : Circle) {s : ℝ}
     (hs : 0 < s) (hs1 : s < 1) :
-    (SurfaceModel.model M.surface.kind).IsInteriorPoint (M.collar (t, halfPoint s hs.le)) := by
+    (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind).IsInteriorPoint (M.collar (t, halfSpacePoint s hs.le)) := by
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
   intro hb
-  have hb' : M.collar (t, halfPoint s hs.le) ∈
-      (SurfaceModel.model M.surface.kind).boundary M.surface.Carrier := hb
+  have hb' : M.collar (t, halfSpacePoint s hs.le) ∈
+      (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind).boundary M.surface.Carrier := hb
   rw [M.boundary_exhausted] at hb'
   obtain ⟨t', hj⟩ := hb'
   have h := M.collar.toOpenPartialHomeomorph.injOn
@@ -48,17 +37,17 @@ private theorem mobius_isInteriorPoint_collar (M : MobiusBase.{u}) (t : Circle) 
   change (0 : ℝ) = s at h2
   linarith
 
-variable {B : CompactSurface.{u}} (M : MobiusBase.{u})
+variable {B : Geometrization.GraphPresentation.CompactSurface.{u}} (M : MobiusBase.{u})
   {ι : M.surface.Carrier → B.Carrier}
-  (hι : Manifold.IsSmoothEmbedding (SurfaceModel.model M.surface.kind)
-    (SurfaceModel.model B.kind) ∞ ι)
-  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+  (hι : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ ι)
+  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
     (Circle × ℝ) B.Carrier ∞)
   (hc : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (b : Bool)
   (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle)
   (hcol : ∀ t s (hs : 0 ≤ s), s < 1 →
-    ι (M.collar (t, halfPoint s hs)) = c (σ t, if b then s else -s))
-  (hint : ∀ q, (SurfaceModel.model B.kind).IsInteriorPoint (ι q))
+    ι (M.collar (t, halfSpacePoint s hs)) = c (σ t, if b then s else -s))
+  (hint : ∀ q, (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint (ι q))
 
 include hcol in
 theorem mobius_zero_eq (t : Circle) : ι (M.collar (t, halfZero)) = c (σ t, 0) := by
@@ -73,16 +62,16 @@ private theorem isClosed_range_mobius : IsClosed (range ι) :=
 
 include hι hint in
 private theorem interior_range_mobius_of_isInteriorPoint {q : M.surface.Carrier}
-    (hq : (SurfaceModel.model M.surface.kind).IsInteriorPoint q) : ι q ∈ interior (range ι) :=
+    (hq : (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind).IsInteriorPoint q) : ι q ∈ interior (range ι) :=
   mem_interior_range_of_isInteriorPoint hι hq (hint q)
 
 include hι hc hcol hint in
 private theorem closure_interior_range_mobius : closure (interior (range ι)) = range ι := by
   refine subset_antisymm (closure_minimal interior_subset (isClosed_range_mobius M hι)) ?_
   rintro _ ⟨q, rfl⟩
-  rcases (SurfaceModel.model M.surface.kind).isInteriorPoint_or_isBoundaryPoint q with hq | hq
+  rcases (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind).isInteriorPoint_or_isBoundaryPoint q with hq | hq
   · exact subset_closure (interior_range_mobius_of_isInteriorPoint M hι hint hq)
-  have hq' : q ∈ (SurfaceModel.model M.surface.kind).boundary M.surface.Carrier := hq
+  have hq' : q ∈ (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind).boundary M.surface.Carrier := hq
   rw [M.boundary_exhausted] at hq'
   obtain ⟨t, rfl⟩ := hq'
   let g : ℝ → B.Carrier := fun s => c (σ t, if b then s else -s)
@@ -120,17 +109,17 @@ private theorem frontier_range_mobius_subset :
   intro x hx
   have hxK : x ∈ range ι := (isClosed_range_mobius M hι).frontier_subset hx
   obtain ⟨q, rfl⟩ := hxK
-  rcases (SurfaceModel.model M.surface.kind).isInteriorPoint_or_isBoundaryPoint q with hq | hq
+  rcases (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind).isInteriorPoint_or_isBoundaryPoint q with hq | hq
   · exact absurd (interior_range_mobius_of_isInteriorPoint M hι hint hq) hx.2
-  have hq' : q ∈ (SurfaceModel.model M.surface.kind).boundary M.surface.Carrier := hq
+  have hq' : q ∈ (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind).boundary M.surface.Carrier := hq
   rw [M.boundary_exhausted] at hq'
   obtain ⟨t, rfl⟩ := hq'
   exact ⟨σ t, (mobius_zero_eq M c b σ hcol t).symm⟩
 
 include hι hc hcol hint in
 theorem nonempty_mobiusAtlas :
-    Nonempty (SmoothBoundaryAtlas (SurfaceModel.model B.kind) 2 (range ι)) :=
-  exists_smoothBoundaryAtlas_of_collars (fun _ : Unit => c) (fun _ q => by rw [hc]; norm_num)
+    Nonempty (SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 2 (range ι)) :=
+  DifferentialGeometry.Topology.SmoothBoundaryAtlas.exists_smoothBoundaryAtlas_of_collars (fun _ : Unit => c) (fun _ q => by rw [hc]; norm_num)
     (fun i j hij => absurd (Subsingleton.elim i j) hij)
     (closure_interior_range_mobius M hι c hc b σ hcol hint)
     (fun x hx => mem_iUnion.mpr ⟨(), frontier_range_mobius_subset M hι c b σ hcol hint hx⟩)
@@ -176,21 +165,23 @@ theorem exists_side_mobius :
     rw [M.source_eq] at hp
     exact hp
   have h1 := hcol t' (h.val 0) h.2 hp1
-  rw [halfPoint_coord_eq, hpq, hq] at h1
+  rw [halfSpacePoint_coord_eq, hpq, hq] at h1
   have hsrc : (σ t', if b then h.val 0 else -h.val 0) ∈ c.source := by
     rw [hc]
     have h0 : 0 ≤ h.val 0 := h.2
     cases b
-    · exact ⟨by simp; linarith, by simp; linarith⟩
-    · exact ⟨by simp; linarith, by simp; linarith⟩
+    · exact ⟨neg_lt_neg hp1, lt_of_le_of_lt (neg_nonpos.mpr h0) one_pos⟩
+    · exact ⟨lt_of_lt_of_le (neg_lt_zero.mpr one_pos) h0, hp1⟩
   have h2 := congrArg Prod.snd (c.toOpenPartialHomeomorph.injOn hθs.1 hsrc h1)
   change s = if b then h.val 0 else -h.val 0 at h2
   have h0 : 0 ≤ h.val 0 := h.2
   cases b
   · simp only [Bool.false_eq_true, ↓reduceIte] at h2 ⊢
-    linarith
+    rw [h2, neg_neg]
+    exact h0
   · simp only [↓reduceIte] at h2 ⊢
-    linarith
+    rw [h2]
+    exact h0
 
 include hι hcol in
 theorem mem_zero_mobius_iff (q : M.surface.Carrier) :
@@ -207,11 +198,11 @@ end MobiusAtlas
 
 section MobiusDiffeo
 
-variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : CircleFibration C U)
+variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier} (F : Geometrization.GraphPresentation.CircleFibration C U)
   (M : MobiusBase.{u}) {ι : M.surface.Carrier → F.base.Carrier}
-  (hι : Manifold.IsSmoothEmbedding (SurfaceModel.model M.surface.kind)
-    (SurfaceModel.model F.base.kind) ∞ ι)
-  (A : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
+  (hι : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind)
+    (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) ∞ ι)
+  (A : SmoothBoundaryAtlas (Geometrization.GraphPresentation.SurfaceModel.model F.base.kind) 2 (range ι)) (hK : IsClosed (range ι))
 
 include hι in
 theorem connectedSpace_range_mobius : ConnectedSpace (range ι) :=
@@ -219,9 +210,9 @@ theorem connectedSpace_range_mobius : ConnectedSpace (range ι) :=
 
 def mobiusDiffeo :
     letI := connectedSpace_range_mobius F M hι
-    M.surface.Carrier ≃ₘ⟮SurfaceModel.model M.surface.kind,
-      SurfaceModel.model (CircleFibration.restrictBase F A hK).kind⟯
-      (CircleFibration.restrictBase F A hK).Carrier :=
+    M.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model (Seifert.restrictBase F A hK).kind⟯
+      (Seifert.restrictBase F A hK).Carrier :=
   letI := connectedSpace_range_mobius F M hι
   { toEquiv := hι.isEmbedding.toHomeomorph.toEquiv
     contMDiff_toFun := by
@@ -230,7 +221,7 @@ def mobiusDiffeo :
         hι.contMDiff
     contMDiff_invFun := by
       let _ := A.toChartedSpace
-      have h : ContMDiff (𝓡∂ 2) (SurfaceModel.model M.surface.kind) ∞
+      have h : ContMDiff (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model M.surface.kind) ∞
           (fun y : range ι => hι.isEmbedding.toHomeomorph.symm y) := by
         apply (ContMDiff.iff_comp_isImmersion hι.isImmersion).mpr
         refine ⟨hι.isEmbedding.toHomeomorph.symm.continuous, ?_⟩
@@ -244,4 +235,4 @@ theorem mobiusDiffeo_apply_val (q : M.surface.Carrier) :
 
 end MobiusDiffeo
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

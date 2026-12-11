@@ -1,14 +1,23 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
 
 noncomputable section
 
 open scoped ContDiff
 
-namespace DifferentialGeometry
-namespace Analysis
+namespace DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
-
 
 def matEntryCLM (l m : Fin n) : (Fin n → Fin n → ℝ) →L[ℝ] ℝ :=
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) m).comp
@@ -37,7 +46,7 @@ theorem fderiv2_matEntry {G : E → (Fin n → Fin n → ℝ)} {y : E}
   rw [hL]
   rfl
 
-end Analysis
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet
 
 end

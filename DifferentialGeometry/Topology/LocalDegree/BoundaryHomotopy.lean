@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMapHomotopy
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+public import DifferentialGeometry.Topology.LocalDegree.SphereMapHomotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem boundaryPoint_mem {x : E} {R : ℝ} (hR : 0 < R)
+theorem boundaryPoint_mem {x : E} {R : ℝ} (hR : 0 < R)
     (v : sphere (0 : E) 1) : x + R • (v : E) ∈ sphere x R := by
   rw [mem_sphere, dist_eq_norm, add_sub_cancel_left, norm_smul,
     Real.norm_of_nonneg hR.le, norm_eq_of_mem_sphere v, mul_one]
@@ -31,7 +35,6 @@ def sphereMapHomotopyOfBoundary {f g : E → F} {x : E} {R : ℝ}
     (fun p => hn p.1 _ (boundaryPoint_mem hf.pos p.2))
     (fun v => h₀ _ (boundaryPoint_mem hf.pos v))
     (fun v => h₁ _ (boundaryPoint_mem hf.pos v))
-
 
 @[simp]
 theorem sphereMapHomotopyOfBoundary_apply {f g : E → F} {x : E} {R : ℝ}

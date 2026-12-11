@@ -1,40 +1,64 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCapped
+module
 
-/-!
-# The capped side of the split sphere near the cap
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import DifferentialGeometry.Topology.ThreeManifold.CapCollarTwist
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSphere
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-Lane N2c, tier 2 (capped sides, first part). For a spherical capping `K` of `M` along a tube
-system `T`, `coreMap K` reads a point of `M` in the core through the core inclusion; it is
-injective on the core (`coreMap_injOn`) and a local diffeomorphism at every interior point of the
-core (`isLocalDiffeomorphAt_coreMap`), which are the points off the boundary spheres
-(`isInteriorPoint_of_forall_ne`).
-
-For the split tube of `SplitCharts` the levels `1 < |h| < 3` of the tube are interior points of
-the core (`tubeMap_isInteriorPoint`), and `coreMap K ∘ tubeMap` is a local diffeomorphism there
-(`isLocalDiffeomorphAt_coreMap_tubeMap`). The cap of side `t` and the tube on that side form one
-ball chart of radius `5/2` of the capped manifold (`exists_sideBall`): a map `Φ` of Euclidean
-space, a local diffeomorphism and injective on the open ball of radius `5/2`, sending the closed
-unit ball onto the cap, reading the tube level `± ‖x‖` on the shell `1 ≤ ‖x‖ < 5/2`, and the tube
-untwisted, `Φ x = coreMap K (tubeMap (x / ‖x‖, ± ‖x‖))`, on `1 + r/2 ≤ ‖x‖ < 5/2`. It extends the
-cap ball of `exists_capBall` by the tube itself beyond the collar of the cap.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function Metric Manifold
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.SphericalCapping
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
-namespace GC.Seifert.SplitTube
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance sideFact : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance sideFact2 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 private local instance sideCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 private local instance sideCellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
@@ -87,30 +111,6 @@ theorem isLocalDiffeomorphAt_coreMap (x : T.core)
     exact hc
   exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp hc' hs
 
-theorem isInteriorPoint_of_forall_ne (x : T.core)
-    (hx : ∀ b z, T.boundarySphere b z ≠ x.val) :
-    letI := K.coreCharts; (𝓡∂ 3).IsInteriorPoint x := by
-  let _ := K.coreCharts
-  rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint x with h | h
-  · exact h
-  · have hb : x ∈ (𝓡∂ 3).boundary T.core := h
-    rw [K.core_boundary] at hb
-    obtain ⟨b, z, hz⟩ := mem_iUnion.mp hb
-    exact absurd (congrArg Subtype.val hz) (hx b z)
-
-theorem coreInclusion_ne_cap_of_forall_ne (x : T.core)
-    (hx : ∀ b z, T.boundarySphere b z ≠ x.val) (b : T.Boundary) (w : ClosedCell 3) :
-    K.coreInclusion x ≠ K.cap b w := by
-  intro h
-  let _ := K.coreCharts
-  let _ := K.coreSmooth
-  have hmem : K.coreInclusion x ∈ range K.coreInclusion ∩ range (K.cap b) :=
-    ⟨⟨x, rfl⟩, ⟨w, h.symm⟩⟩
-  rw [K.core_cap_intersection b] at hmem
-  obtain ⟨z, hz⟩ := hmem
-  have := congrArg Subtype.val (K.core_embedding.isEmbedding.injective hz)
-  exact hx b z this
-
 end CoreMap
 
 namespace SplitCharts
@@ -137,19 +137,19 @@ theorem tubeMap_mem_core {q : S2 × ℝ} (h1 : 1 ≤ |q.2|) (h3 : |q.2| < 3) :
   linarith
 
 theorem boundarySphere_eq (b : C.tubeSystem.Boundary) (z : S2) :
-    C.tubeSystem.boundarySphere b z = C.tubeMap (z, sgnR b.2) := by
+    C.tubeSystem.boundarySphere b z = C.tubeMap (z, MoveSplitCappedCharts.sgnR b.2) := by
   change C.tubeMap (z, (SphericalTubeSystem.boundaryLevel b.2 : ℝ)) = _
-  cases b.2 <;> simp [SphericalTubeSystem.boundaryLevel, sgnR]
+  cases b.2 <;> simp [SphericalTubeSystem.boundaryLevel, MoveSplitCappedCharts.sgnR]
 
 theorem tubeMap_ne_boundarySphere {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3)
     (b : C.tubeSystem.Boundary) (z : S2) : C.tubeSystem.boundarySphere b z ≠ C.tubeMap q := by
   rw [boundarySphere_eq]
   intro he
-  have hb : |sgnR b.2| < 3 := by rcases sgnR_eq b.2 with h | h <;> rw [h] <;> norm_num
+  have hb : |MoveSplitCappedCharts.sgnR b.2| < 3 := by rcases MoveSplitCappedCharts.sgnR_eq b.2 with h | h <;> rw [h] <;> norm_num
   have hq' := congrArg Prod.snd (C.tubeMap_injOn hb h3 he)
   simp only at hq'
   rw [← hq'] at h1
-  rcases sgnR_eq b.2 with h | h <;> rw [h] at h1 <;> norm_num at h1
+  rcases MoveSplitCappedCharts.sgnR_eq b.2 with h | h <;> rw [h] at h1 <;> norm_num at h1
 
 variable {N : ClosedOrientedManifold.{u} 3} (K : SphericalCapping Q N C.tubeSystem)
 
@@ -157,7 +157,7 @@ theorem tubeMap_isInteriorPoint {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3
     letI := K.coreCharts
     (𝓡∂ 3).IsInteriorPoint
       (⟨C.tubeMap q, C.tubeMap_mem_core h1.le h3⟩ : C.tubeSystem.core) :=
-  isInteriorPoint_of_forall_ne K _ fun b z => C.tubeMap_ne_boundarySphere h1 h3 b z
+  isInteriorPoint_core_of_forall_ne K _ fun b z => C.tubeMap_ne_boundarySphere h1 h3 b z
 
 theorem isLocalDiffeomorphAt_coreMap_tubeMap {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3) :
     IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (coreMap K ∘ C.tubeMap) q :=
@@ -174,31 +174,27 @@ theorem coreMap_tubeMap_ne_cap {q : S2 × ℝ} (h1 : 1 < |q.2|) (h3 : |q.2| < 3)
     (b : C.tubeSystem.Boundary) (w : ClosedCell 3) :
     coreMap K (C.tubeMap q) ≠ K.cap b w := by
   rw [coreMap_of_mem K (C.tubeMap_mem_core h1.le h3)]
-  exact coreInclusion_ne_cap_of_forall_ne K _
+  exact K.coreInclusion_ne_cap_of_forall_ne _
     (fun b' z => C.tubeMap_ne_boundarySphere h1 h3 b' z) b w
 
-theorem sgnR_ne_zero (t : Bool) : sgnR t ≠ 0 := by
-  rcases sgnR_eq t with h | h <;> rw [h] <;> norm_num
+theorem sgnR_ne_zero (t : Bool) : MoveSplitCappedCharts.sgnR t ≠ 0 := by
+  rcases MoveSplitCappedCharts.sgnR_eq t with h | h <;> rw [h] <;> norm_num
 
-theorem abs_sgnR_mul (t : Bool) (a : ℝ) : |sgnR t * a| = |a| := by
-  rcases sgnR_eq t with h | h <;> rw [h] <;> simp
+theorem abs_sgnR_mul (t : Bool) (a : ℝ) : |MoveSplitCappedCharts.sgnR t * a| = |a| := by
+  rcases MoveSplitCappedCharts.sgnR_eq t with h | h <;> rw [h] <;> simp
 
-def sideFlip (t : Bool) :
-    (S2 × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯ (S2 × ℝ) :=
-  (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit
-    (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph
 
-theorem sideFlip_apply (t : Bool) (q : S2 × ℝ) : sideFlip t q = (q.1, sgnR t * q.2) :=
+theorem sideFlip_apply (t : Bool) (q : S2 × ℝ) : (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (MoveSplitCappedCharts.sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph q = (q.1, MoveSplitCappedCharts.sgnR t * q.2) :=
   rfl
 
 theorem tube_projIcc (t : Bool) (z : S2) {a : ℝ} (ha : |a| ≤ 2) :
     C.tubeSystem.tube () (z, projIcc (-2) 2 (by norm_num) (if t then a else -a)) =
-      C.tubeMap (z, sgnR t * a) := by
+      C.tubeMap (z, MoveSplitCappedCharts.sgnR t * a) := by
   have hmem : (if t then a else -a) ∈ Icc (-2 : ℝ) 2 := by
     have h := abs_le.mp ha
     cases t <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> constructor <;> linarith
   rw [tubeSystem_tube, projIcc_of_mem _ hmem]
-  cases t <;> simp [sgnR]
+  cases t <;> simp [MoveSplitCappedCharts.sgnR]
 
 theorem exists_sideBall (t : Bool) :
     ∃ r : ℝ, 0 < r ∧ r ≤ 1 / 2 ∧ ∃ Φ : E3 → N.Carrier,
@@ -206,14 +202,14 @@ theorem exists_sideBall (t : Bool) :
       InjOn Φ (ball 0 (5 / 2)) ∧
       (∀ x, ‖x‖ ≤ 1 → ∃ w : ClosedCell 3, Φ x = K.cap ((), t) w) ∧
       (∀ w : ClosedCell 3, ∃ x, ‖x‖ ≤ 1 ∧ Φ x = K.cap ((), t) w) ∧
-      (∀ x, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 → ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, sgnR t * ‖x‖))) ∧
+      (∀ x, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 → ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, MoveSplitCappedCharts.sgnR t * ‖x‖))) ∧
       ∀ x, 1 + r / 2 ≤ ‖x‖ → ‖x‖ < 5 / 2 →
-        Φ x = coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, sgnR t * ‖x‖)) := by
-  obtain ⟨r, hr, hr2, Φ₀, hloc, hinj, hin, hsurj, hshell, hshell'⟩ := exists_capBall K ((), t)
+        Φ x = coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, MoveSplitCappedCharts.sgnR t * ‖x‖)) := by
+  obtain ⟨r, hr, hr2, Φ₀, hloc, hinj, hin, hsurj, hshell, hshell'⟩ := exists_cap_ball K ((), t)
   set G : E3 → N.Carrier := fun x =>
-    coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, sgnR t * ‖x‖)) with hG
+    coreMap K (C.tubeMap (Manifold.sphereDirection poleS2 x, MoveSplitCappedCharts.sgnR t * ‖x‖)) with hG
   have hsh : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 1 + r →
-      ∃ z : S2, Φ₀ x = coreMap K (C.tubeMap (z, sgnR t * ‖x‖)) := by
+      ∃ z : S2, Φ₀ x = coreMap K (C.tubeMap (z, MoveSplitCappedCharts.sgnR t * ‖x‖)) := by
     intro x h1 h2
     obtain ⟨z, y, hy, hΦ⟩ := hshell x h1 h2
     refine ⟨z, ?_⟩
@@ -232,7 +228,7 @@ theorem exists_sideBall (t : Bool) :
     by_cases h : ‖x‖ < 1 + r
     · rw [hΦin x h, hsh' x hx h]
     · exact ite_eq_right h
-  have hlev : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 3 → 1 ≤ |sgnR t * ‖x‖| ∧ |sgnR t * ‖x‖| < 3 := by
+  have hlev : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 3 → 1 ≤ |MoveSplitCappedCharts.sgnR t * ‖x‖| ∧ |MoveSplitCappedCharts.sgnR t * ‖x‖| < 3 := by
     intro x h1 h3
     rw [abs_sgnR_mul, abs_of_nonneg (norm_nonneg x)]
     exact ⟨h1, h3⟩
@@ -242,27 +238,27 @@ theorem exists_sideBall (t : Bool) :
     have hp : IsLocalDiffeomorphAt (𝓡 3) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
         (Manifold.spherePolarChart (n := 2) poleS2).symm x :=
       (Manifold.spherePolarChart (n := 2) poleS2).symm.isLocalDiffeomorphAt _ _ ∞ hx0
-    have hf := (sideFlip t).isLocalDiffeomorph
+    have hf := ((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (MoveSplitCappedCharts.sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph).isLocalDiffeomorph
       ((Manifold.spherePolarChart (n := 2) poleS2).symm x)
-    have hl1 : 1 < |(sideFlip t ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| := by
+    have hl1 : 1 < |(((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (MoveSplitCappedCharts.sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph) ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| := by
       rw [sideFlip_apply, Manifold.spherePolarChart_symm_apply, abs_sgnR_mul,
         abs_of_nonneg (norm_nonneg x)]
       exact h1
-    have hl3 : |(sideFlip t ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| < 3 := by
+    have hl3 : |(((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (MoveSplitCappedCharts.sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph) ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| < 3 := by
       rw [sideFlip_apply, Manifold.spherePolarChart_symm_apply, abs_sgnR_mul,
         abs_of_nonneg (norm_nonneg x)]
       exact h3
     have hc := C.isLocalDiffeomorphAt_coreMap_tubeMap K hl1 hl3
     exact (hp.comp _ _ hf).comp _ _ hc
   have hGshell : ∀ x : E3, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 →
-      ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, sgnR t * ‖x‖)) := by
+      ∃ z : S2, Φ x = coreMap K (C.tubeMap (z, MoveSplitCappedCharts.sgnR t * ‖x‖)) := by
     intro x h1 h2
     by_cases h : ‖x‖ < 1 + r
     · rw [hΦin x h]
       exact hsh x h1 h
     · exact ⟨_, ite_eq_right h⟩
   have hlevinj : ∀ x y : E3, 1 ≤ ‖x‖ → ‖x‖ < 5 / 2 → 1 ≤ ‖y‖ → ‖y‖ < 5 / 2 → ∀ z z' : S2,
-      coreMap K (C.tubeMap (z, sgnR t * ‖x‖)) = coreMap K (C.tubeMap (z', sgnR t * ‖y‖)) →
+      coreMap K (C.tubeMap (z, MoveSplitCappedCharts.sgnR t * ‖x‖)) = coreMap K (C.tubeMap (z', MoveSplitCappedCharts.sgnR t * ‖y‖)) →
         z = z' ∧ ‖x‖ = ‖y‖ := by
     intro x y hx1 hx2 hy1 hy2 z z' he
     have hx := hlev x hx1 (by linarith)
@@ -286,11 +282,11 @@ theorem exists_sideBall (t : Bool) :
   refine ⟨r, hr, hr2, Φ, ?_, ?_, ?_, ?_, hGshell, fun x h1 h2 => hΦout x h1⟩
   · intro x hx
     by_cases h : ‖x‖ < 1 + r
-    · refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hloc x h)
+    · refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hloc x h)
       exact Filter.eventuallyEq_of_mem ((isOpen_lt continuous_norm continuous_const).mem_nhds h)
         fun y hy => hΦin y hy
     · have h' : 1 + r / 2 < ‖x‖ := by push Not at h; linarith
-      refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hGloc x (by linarith) (by linarith))
+      refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_ (hGloc x (by linarith) (by linarith))
       exact Filter.eventuallyEq_of_mem ((isOpen_lt continuous_const continuous_norm).mem_nhds h')
         fun y hy => hΦout y (le_of_lt hy)
   · intro x hx y hy hxy
@@ -319,18 +315,18 @@ end SideBall
 
 end SplitCharts
 
-end GC.Seifert.SplitTube
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert.ElementaryPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation
 
-open GC.Endpoint GC.GraphManifold
+open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
 
 def OnSolidBoundary (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) : Prop :=
   ∃ p : Torus, q = ((discPlanarBase.{u} 1).collar 0 (p.1, halfZero), p.2)
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} {b : Bool} (h : E.IsSplitSeam j b)
   {T : SphericalTubeSystem Q.toClosedOrientedManifold} {N : ClosedOrientedManifold.{u} 3}
   (K : SphericalCapping Q.toClosedOrientedManifold N T) (a : T.Index)
@@ -345,22 +341,22 @@ structure SideData (δ₂ : ℝ) where
   port_false_ne_true : port false ≠ port true
   holonomy : Bool → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
   solid : Bool → (discPlanarBase.{u} 1).surface.Carrier × Circle → N.Carrier
-  smooth : ∀ t, ContMDiff ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
+  smooth : ∀ t, ContMDiff ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
     (𝓡 3) ∞ (solid t)
   mfderiv_bijective : ∀ t q, Function.Bijective (mfderiv
-    ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
+    ((Geometrization.GraphPresentation.SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1)) (𝓡 3) (solid t) q)
   injective : ∀ t, Function.Injective (solid t)
   collar : ∀ t (p : Torus) (s : ℝ) (hs : 0 ≤ s), s < 1 →
-    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfPoint s hs), p.2) =
-      SplitTube.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
+    solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfSpacePoint s hs), p.2) =
+      Seifert.coreMap K (E.hostMap h (planarCollarFormula 3 (port t)
         (((holonomy t p).1 : ℂ), δ₂ * s), (holonomy t p).2))
   cap_mem : ∀ t w, ∃ q, solid t q = K.cap (a, t) w
   core_mem : ∀ y : E.toTorus.cutCarrier.Carrier, E.InSplitRegion (j := j) (b := b) y →
-    E.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = SplitTube.coreMap K (E.toTorus.cutMap y)
+    E.toTorus.cutMap y ∈ T.core → ∃ t q, solid t q = Seifert.coreMap K (E.toTorus.cutMap y)
   image : ∀ t q, (∃ w, solid t q = K.cap (a, t) w) ∨ ∃ y : E.toTorus.cutCarrier.Carrier,
     E.InSplitRegion (j := j) (b := b) y ∧ E.toTorus.cutMap y ∈ T.core ∧
-      solid t q = SplitTube.coreMap K (E.toTorus.cutMap y)
+      solid t q = Seifert.coreMap K (E.toTorus.cutMap y)
   boundary_of_eq : ∀ q q', solid false q = solid true q' →
     OnSolidBoundary q ∧ OnSolidBoundary q'
 
-end GC.Seifert.ElementaryPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementaryPresentation

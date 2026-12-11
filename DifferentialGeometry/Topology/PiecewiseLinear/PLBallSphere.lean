@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialComplex.Simplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricEulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.Simplex
+
+@[expose] public section
 
 open Set
 
@@ -148,9 +152,5 @@ theorem IsPLBall.not_isPLSphere {n : ℕ} {P : Set E} (hB : IsPLBall n P)
   obtain ⟨f, hf⟩ := hB
   obtain ⟨g, hg⟩ := hS
   exact not_isPLHomeomorphOn_stdSimplex_stdSimplexBoundary n _ (hf.trans hg.symm)
-
-theorem IsPLSphere.not_isPLBall {n : ℕ} {P : Set E} (hS : IsPLSphere n P)
-    (hB : IsPLBall n P) : False :=
-  hB.not_isPLSphere hS
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Conformal
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
-import Mathlib.Analysis.Calculus.Gradient.Basic
+module
 
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
+public import DifferentialGeometry.Geometry.Metric.Conformal
+public import DifferentialGeometry.Geometry.Metric.Euclidean
 
+@[expose] public section
 
 noncomputable section
 
@@ -15,18 +18,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-private local instance dualNormedAddCommGroup : NormedAddCommGroup (V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-private local instance dualNormedSpace : NormedSpace ℝ (V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-private local instance conformalBilinearNormedAddCommGroup :
-    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance conformalBilinearNormedSpace :
-    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-
-
 def conformalEuclideanMetric (f : V → ℝ) (hf : ContDiff ℝ ∞ f) :
     SmoothRiemannianMetric 𝓘(ℝ, V) V :=
-  conformalMetric (euclideanMetric V) f hf.contMDiff
+  conformalMetric (DifferentialGeometry.euclideanMetric (E := V)) f hf.contMDiff
 
 @[simp] theorem conformalEuclideanMetric_inner (f : V → ℝ)
     (hf : ContDiff ℝ ∞ f) (x v w : V) :
@@ -49,19 +43,18 @@ private theorem conformal_bilinear_coercive (f : V → ℝ) (z : V) :
 
 variable [FiniteDimensional ℝ V]
 
-
 def conformalEuclideanCorrection (f : V → ℝ) (z v w : V) : V :=
   fderiv ℝ f z v • w + fderiv ℝ f z w • v - inner ℝ v w • gradient f z
 
 private theorem conformal_koszulVec {f : V → ℝ} {z : V}
     (hf : DifferentiableAt ℝ f z) (v w : V) :
-    MetricKoszul.koszulVec (conformal_bilinear_coercive f z)
+    Geodesic.Equation.koszulVec (conformal_bilinear_coercive f z)
       (fderiv ℝ (fun y => Real.exp (2 * f y) • (innerSL ℝ (E := V))) z) v w =
       conformalEuclideanCorrection f z v w := by
   apply (conformal_bilinear_coercive f z).bilin_injective
-  rw [MetricKoszul.koszulVec, IsCoercive.apply_sharp]
+  rw [Geodesic.Equation.koszulVec, IsCoercive.apply_sharp]
   ext u
-  rw [MetricKoszul.koszul_cov_apply, (conformal_bilinear_hasFDerivAt hf).fderiv]
+  rw [Geodesic.Equation.koszul_cov_apply, (conformal_bilinear_hasFDerivAt hf).fderiv]
   simp only [ContinuousLinearMap.smulRight_apply, smul_apply, smul_eq_mul]
   change (1 / 2 : ℝ) *
       (Real.exp (2 * f z) * (2 * fderiv ℝ f z v) * inner ℝ w u +
@@ -72,12 +65,9 @@ private theorem conformal_koszulVec {f : V → ℝ} {z : V}
     inner_add_left, real_inner_smul_left, inner_gradient_left]
   ring
 
-
-
-
 theorem leviCivita_conformalEuclidean {f : V → ℝ} (hf : ContDiff ℝ ∞ f)
     {Y : V → V} {z : V} (hY : DifferentiableAt ℝ Y z) (v : V) :
-    LeviCivita (conformalEuclideanMetric f hf) Y z v =
+    leviCivitaConnection (conformalEuclideanMetric f hf) Y z v =
       fderiv ℝ Y z v + conformalEuclideanCorrection f z v (Y z) := by
   let B : V → V →L[ℝ] V →L[ℝ] ℝ :=
     fun y => Real.exp (2 * f y) • innerSL ℝ
@@ -96,7 +86,7 @@ theorem leviCivita_conformalEuclidean {f : V → ℝ} (hf : ContDiff ℝ ∞ f)
     (Filter.EventuallyEq.of_eq hB)
     (conformal_bilinear_hasFDerivAt (hf.differentiable (by simp) z)).differentiableAt
     (conformal_bilinear_coercive f z) Y hYs v
-  change LeviCivita (conformalEuclideanMetric f hf) Y z v = _ at h
+  change leviCivitaConnection (conformalEuclideanMetric f hf) Y z v = _ at h
   rw [conformal_koszulVec (hf.differentiable (by simp) z)] at h
   exact h
 

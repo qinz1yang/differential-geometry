@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Local.FiniteSet
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.Data.Fintype.Order
+module
+
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.Data.Fintype.Order
+public import DifferentialGeometry.Topology.Homology.Local.FiniteSet
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,11 +15,10 @@ variable (X : TopCat.{u}) [T2Space X] (Z : Set X) (hZ : Z.Finite)
   (k : Type u) [Field k]
 include hZ
 
-
 theorem finiteHomologyType_finitePuncture
-    (h : ∀ p : Z, DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    (h : ∀ p : Z, DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex X ({p.val}ᶜ : Set X) (ModuleCat.of k k))) :
-    DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex X Zᶜ (ModuleCat.of k k)) := by
   let := hZ.to_subtype
   constructor
@@ -28,9 +31,8 @@ theorem finiteHomologyType_finitePuncture
     exact ⟨B,fun n hn => isZero_relativeHomology_finitePuncture X Z (ModuleCat.of k k) hZ n
       (fun p => hN p n ((hB p).trans_lt hn))⟩
 
-
 theorem relativeEulerChar_finitePuncture
-    (h : ∀ p : Z, DifferentialGeometry.HomologicalComplex.finiteHomologyType
+    (h : ∀ p : Z, DifferentialGeometry.Topology.Homology.Algebra.HomologicalComplex.finiteHomologyType
       (relativeChainComplex X ({p.val}ᶜ : Set X) (ModuleCat.of k k))) :
     relativeEulerChar X Zᶜ k = ∑ᶠ p : Z, relativeEulerChar X ({p.val}ᶜ : Set X) k := by
   let := hZ.fintype

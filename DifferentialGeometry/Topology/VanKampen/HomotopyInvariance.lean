@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.VanKampen.CellIdentity
-import DifferentialGeometry.Topology.VanKampen.GroupoidTelescope
+module
+
+public import DifferentialGeometry.Topology.VanKampen.CellIdentity
+public import DifferentialGeometry.Topology.VanKampen.GroupoidTelescope
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -41,14 +45,14 @@ theorem gridBottom_homotopySquare {X : Type u} [TopologicalSpace X] {x y : X}
   apply Prod.ext
   · apply Subtype.ext
     change (((cellBottom hn i j) t).1.2 : ℝ) = standardTime n j.castSucc
-    change (AffineMap.lineMap (gridCell00 hn i j).1 (gridCell10 hn i j).1 (t : ℝ)).2 = _
+    change (AffineMap.lineMap (gridCellLowerLeft hn i j).1 (gridCellLowerRight hn i j).1 (t : ℝ)).2 = _
     rw [AffineMap.lineMap_apply_module]
-    dsimp [gridCell00, gridCell10]
+    dsimp [gridCellLowerLeft, gridCellLowerRight]
     ring
   · apply Subtype.ext
     change (((cellBottom hn i j) t).1.1 : ℝ) =
       (Set.Icc.convexComb (standardTime n i.castSucc) (standardTime n i.succ) t : ℝ)
-    change (AffineMap.lineMap (gridCell00 hn i j).1 (gridCell10 hn i j).1 (t : ℝ)).1 = _
+    change (AffineMap.lineMap (gridCellLowerLeft hn i j).1 (gridCellLowerRight hn i j).1 (t : ℝ)).1 = _
     rw [AffineMap.lineMap_apply_module]
     rfl
 
@@ -63,14 +67,14 @@ theorem gridTop_homotopySquare {X : Type u} [TopologicalSpace X] {x y : X}
   apply Prod.ext
   · apply Subtype.ext
     change (((cellTop hn i j) t).1.2 : ℝ) = standardTime n j.succ
-    change (AffineMap.lineMap (gridCell01 hn i j).1 (gridCell11 hn i j).1 (t : ℝ)).2 = _
+    change (AffineMap.lineMap (gridCellUpperLeft hn i j).1 (gridCellUpperRight hn i j).1 (t : ℝ)).2 = _
     rw [AffineMap.lineMap_apply_module]
-    dsimp [gridCell01, gridCell11]
+    dsimp [gridCellUpperLeft, gridCellUpperRight]
     ring
   · apply Subtype.ext
     change (((cellTop hn i j) t).1.1 : ℝ) =
       (Set.Icc.convexComb (standardTime n i.castSucc) (standardTime n i.succ) t : ℝ)
-    change (AffineMap.lineMap (gridCell01 hn i j).1 (gridCell11 hn i j).1 (t : ℝ)).1 = _
+    change (AffineMap.lineMap (gridCellUpperLeft hn i j).1 (gridCellUpperRight hn i j).1 (t : ℝ)).1 = _
     rw [AffineMap.lineMap_apply_module]
     rfl
 
@@ -85,14 +89,14 @@ theorem gridLeft_homotopySquare {X : Type u} [TopologicalSpace X] {x y : X}
   · apply Subtype.ext
     change (((cellLeft hn i j) t).1.2 : ℝ) =
       (Set.Icc.convexComb (standardTime n j.castSucc) (standardTime n j.succ) t : ℝ)
-    change (AffineMap.lineMap (gridCell00 hn i j).1 (gridCell01 hn i j).1 (t : ℝ)).2 = _
+    change (AffineMap.lineMap (gridCellLowerLeft hn i j).1 (gridCellUpperLeft hn i j).1 (t : ℝ)).2 = _
     rw [AffineMap.lineMap_apply_module]
     rfl
   · apply Subtype.ext
     change (((cellLeft hn i j) t).1.1 : ℝ) = standardTime n i.castSucc
-    change (AffineMap.lineMap (gridCell00 hn i j).1 (gridCell01 hn i j).1 (t : ℝ)).1 = _
+    change (AffineMap.lineMap (gridCellLowerLeft hn i j).1 (gridCellUpperLeft hn i j).1 (t : ℝ)).1 = _
     rw [AffineMap.lineMap_apply_module]
-    dsimp [gridCell00, gridCell01]
+    dsimp [gridCellLowerLeft, gridCellUpperLeft]
     ring
 
 theorem gridRight_homotopySquare {X : Type u} [TopologicalSpace X] {x y : X}
@@ -106,14 +110,14 @@ theorem gridRight_homotopySquare {X : Type u} [TopologicalSpace X] {x y : X}
   · apply Subtype.ext
     change (((cellRight hn i j) t).1.2 : ℝ) =
       (Set.Icc.convexComb (standardTime n j.castSucc) (standardTime n j.succ) t : ℝ)
-    change (AffineMap.lineMap (gridCell10 hn i j).1 (gridCell11 hn i j).1 (t : ℝ)).2 = _
+    change (AffineMap.lineMap (gridCellLowerRight hn i j).1 (gridCellUpperRight hn i j).1 (t : ℝ)).2 = _
     rw [AffineMap.lineMap_apply_module]
     rfl
   · apply Subtype.ext
     change (((cellRight hn i j) t).1.1 : ℝ) = standardTime n i.succ
-    change (AffineMap.lineMap (gridCell10 hn i j).1 (gridCell11 hn i j).1 (t : ℝ)).1 = _
+    change (AffineMap.lineMap (gridCellLowerRight hn i j).1 (gridCellUpperRight hn i j).1 (t : ℝ)).1 = _
     rw [AffineMap.lineMap_apply_module]
-    dsimp [gridCell10, gridCell11]
+    dsimp [gridCellLowerRight, gridCellUpperRight]
     ring
 
 theorem LocalFunctorData.rawEvaluation_heq_of_pointwise

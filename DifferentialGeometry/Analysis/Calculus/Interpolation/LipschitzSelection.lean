@@ -3,9 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+public section
 
 open Set Filter Topology
 
@@ -117,7 +123,7 @@ theorem exists_lipschitzWith_of_continuous_finite_affine_selection [FiniteDimens
   intro x y
   have hbound : ‖(A i).linear.toContinuousLinearMap‖₊ ≤ C :=
     Finset.le_sup (f := fun i => ‖(A i).linear.toContinuousLinearMap‖₊) (Finset.mem_univ i)
-  have hdiff : A i x - A i y = (A i).linear (x - y) := ((A i).linearMap_vsub x y).symm
+  have hdiff : A i x - A i y = (A i).linear (x - y) := ((A i).linear_apply_vsub x y).symm
   calc dist (A i x) (A i y) = ‖(A i).linear (x - y)‖ := by rw [dist_eq_norm, hdiff]
     _ ≤ ‖(A i).linear.toContinuousLinearMap‖ * ‖x - y‖ :=
       (A i).linear.toContinuousLinearMap.le_opNorm _
@@ -127,3 +133,92 @@ theorem exists_lipschitzWith_of_continuous_finite_affine_selection [FiniteDimens
         NNReal.coe_le_coe.mpr hbound) (norm_nonneg _)
 
 end DifferentialGeometry.Analysis
+section FiniteClosedCover
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter Topology
+open scoped NNReal ENNReal
+
+namespace DifferentialGeometry.Analysis
+
+variable {E Q : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [PseudoEMetricSpace Q]
+
+theorem lipschitzOnWith_of_eventually_edist_le
+    {f : E → Q} {S : Set E} {K : ℝ≥0} (hS : Convex ℝ S)
+    (hlocal : ∀ x ∈ S, ∀ᶠ y in 𝓝[S] x,
+      edist (f y) (f x) ≤ (K : ℝ≥0∞) * edist y x) :
+    LipschitzOnWith K f S := by
+  classical
+  have hf : ContinuousOn f S := by
+    intro x hx
+    apply tendsto_iff_edist_tendsto_0.mpr
+    have hd : Tendsto (fun y : E => edist y x) (𝓝[S] x) (𝓝 0) :=
+      tendsto_iff_edist_tendsto_0.mp continuousWithinAt_id
+    have hb : Tendsto (fun y : E => (K : ℝ≥0∞) * edist y x) (𝓝[S] x) (𝓝 0) := by
+      simpa only [mul_zero] using
+        ENNReal.Tendsto.const_mul hd (Or.inr ENNReal.coe_ne_top)
+    exact tendsto_const_nhds.squeeze' hb
+      (Eventually.of_forall fun _ => bot_le) (hlocal x hx)
+  have hconnected : IsPreconnected (f '' S) := hS.isPreconnected.image f hf
+  have hfinite (a b : f '' S) : edist a b ≠ ⊤ := by
+    have hc : IsClopen (Metric.eball (b : Q) ⊤) :=
+      ⟨Metric.isClosed_eball_top, Metric.isOpen_eball⟩
+    have hn : ((f '' S) ∩ Metric.eball (b : Q) ⊤).Nonempty := by
+      refine ⟨b, b.property, ?_⟩
+      change edist (b : Q) b < ⊤
+      simp only [edist_self]
+      exact bot_lt_top
+    exact ne_of_lt (hconnected.subset_isClopen hc hn a.property)
+  let : PseudoMetricSpace (f '' S) := PseudoEMetricSpace.toPseudoMetricSpace hfinite
+  intro x hx y hy
+  let F : E → f '' S := fun z =>
+    if hz : z ∈ S then ⟨f z, mem_image_of_mem f hz⟩ else ⟨f x, mem_image_of_mem f hx⟩
+  have hF (z : E) (hz : z ∈ S) : (F z : Q) = f z := by
+    simp only [F, dite_eq_left hz]
+  have hbound : LipschitzOnWith K F S := by
+    apply DifferentialGeometry.Analysis.lipschitzOnWith_of_eventually_dist_le hS
+    intro z hz
+    filter_upwards [hlocal z hz, self_mem_nhdsWithin] with w hw hws
+    have he : edist (F w) (F z) ≤ (K : ℝ≥0∞) * edist w z := by
+      change edist (F w : Q) (F z : Q) ≤ (K : ℝ≥0∞) * edist w z
+      simpa only [hF w hws, hF z hz] using hw
+    have hre := ENNReal.toReal_mono
+      (ENNReal.mul_ne_top ENNReal.coe_ne_top (edist_ne_top w z)) he
+    simpa only [ENNReal.toReal_mul, ENNReal.coe_toReal, ← dist_edist] using hre
+  have hxy := hbound hx hy
+  change edist (F x : Q) (F y : Q) ≤ (K : ℝ≥0∞) * edist x y at hxy
+  simpa only [hF x hx, hF y hy] using hxy
+
+theorem lipschitzOnWith_of_finite_closed_cover
+    {ι : Type*} [Fintype ι] {f : E → Q} {S : Set E} (hS : Convex ℝ S)
+    (A : ι → Set E)
+    (hclosed : ∀ i, IsClosed ((Subtype.val : S → E) ⁻¹' A i))
+    (hcover : ∀ x ∈ S, ∃ i, x ∈ A i)
+    (K : ι → ℝ≥0) (hLip : ∀ i, LipschitzOnWith (K i) f (S ∩ A i)) :
+    LipschitzOnWith (Finset.univ.sup K) f S := by
+  classical
+  apply lipschitzOnWith_of_eventually_edist_le hS
+  intro x hx
+  have hactive (i : ι) : ∀ᶠ y in 𝓝[S] x, y ∈ A i → x ∈ A i := by
+    by_cases hxi : x ∈ A i
+    · exact Eventually.of_forall fun _ _ => hxi
+    · rw [← map_nhds_subtype_val (⟨x, hx⟩ : S)]
+      change ∀ᶠ y : S in 𝓝 (⟨x, hx⟩ : S), (y : E) ∈ A i → x ∈ A i
+      have hn : ((Subtype.val : S → E) ⁻¹' A i)ᶜ ∈ 𝓝 (⟨x, hx⟩ : S) :=
+        (hclosed i).isOpen_compl.mem_nhds hxi
+      filter_upwards [hn] with y hy
+      intro hya
+      exact (hy hya).elim
+  filter_upwards [eventually_all.mpr hactive, self_mem_nhdsWithin] with y hy hys
+  obtain ⟨i, hyi⟩ := hcover y hys
+  have hKi : (K i : ℝ≥0∞) ≤ ((Finset.univ.sup K : ℝ≥0) : ℝ≥0∞) :=
+    ENNReal.coe_le_coe.mpr (Finset.le_sup (f := K) (Finset.mem_univ i))
+  exact (hLip i ⟨hys, hyi⟩ ⟨hx, hy i hyi⟩).trans (mul_le_mul_left hKi _)
+
+end DifferentialGeometry.Analysis
+
+end
+end FiniteClosedCover

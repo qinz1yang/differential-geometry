@@ -1,28 +1,169 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Coverage
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
+
+@[expose] public section
+
+section
 
 set_option autoImplicit false
 
-/-!
-# Sides, seams and incompressibility of torus gluings
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open scoped Manifold ContDiff Topology
 
-For a torus gluing of a compact carrier, the boundary splits into the labelled sides
-`(i, false)` (left) and `(i, true)` (right), which are pairwise disjoint, exhaust the boundary,
-are exchanged by the gluing involution and carry a fixed-point-free side pairing. The torus `i`
-in the assembled space pulls back exactly to its two sides and is the image of each of them.
-For a smooth assembly, the nonnegative and nonpositive halves of each seam are the glued right
-and left collars and the open halves are disjoint. Injectivity on fundamental groups of a map
-out of a path-connected space does not depend on the basepoint, so incompressibility of a
-reconstruction may be checked at one basepoint or through the right-side parametrizations,
-and no torus of a reconstruction of a simply connected manifold is incompressible.
--/
+namespace DifferentialGeometry.Topology.ThreeManifold.TorusGluing
+universe u
+variable {C : CompactCarrier.{u}}
+
+private theorem mem_boundary_of_mem_block (G : TorusGluing C) {k : Fin G.count} {x : C.Carrier}
+    (hx : x ∈ G.gluing.block k) : x ∈ C.model.boundary C.Carrier := by
+  rw [G.boundary_exhausted]
+  exact Set.mem_iUnion.mpr ⟨k, hx⟩
+
+theorem quotientMap_mem_range_torusMap (G : TorusGluing C) {k : Fin G.count} {x : C.Carrier}
+    (hx : x ∈ G.gluing.block k) : G.quotientMap x ∈ Set.range (G.torusMap k) := by
+  rcases hx with hl | hr
+  · refine ⟨(G.leftParam k).symm ⟨x, hl⟩, ?_⟩
+    change G.quotientMap ((G.leftParam k) ((G.leftParam k).symm ⟨x, hl⟩)).val = G.quotientMap x
+    rw [Homeomorph.apply_symm_apply]
+  · let b := (G.gluing.attaching k).symm ⟨x, hr⟩
+    refine ⟨(G.leftParam k).symm b, ?_⟩
+    change G.quotientMap ((G.leftParam k) ((G.leftParam k).symm b)).val = G.quotientMap x
+    rw [Homeomorph.apply_symm_apply]
+    have h : G.quotientMap (G.gluing.attaching k b) = G.quotientMap b :=
+      Quotient.sound' (G.gluing.rel_of_attaching k b)
+    simpa only [b, Homeomorph.apply_symm_apply] using h.symm
+
+private theorem eq_of_mem_piece (D : C.Components) {a b : Fin D.count} {x : C.Carrier}
+    (ha : x ∈ D.piece a) (hb : x ∈ D.piece b) : a = b := by
+  by_contra h
+  exact (D.disjoint h).le_bot ⟨ha, hb⟩
+
+theorem disjoint_image_pieceInterior (G : TorusGluing C) (D : C.Components)
+    {i j : Fin D.count} (hij : i ≠ j) :
+    Disjoint (G.quotientMap '' (C.pieceInterior (D.piece i) : Set C.Carrier))
+      (G.quotientMap '' (C.pieceInterior (D.piece j) : Set C.Carrier)) := by
+  rw [Set.disjoint_left]
+  rintro q ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+  obtain rfl := G.interior_fiber_singleton hx.2 hxy.symm
+  exact hij (eq_of_mem_piece D hx.1 hy.1)
+
+theorem image_piece_inter_subset (G : TorusGluing C) (D : C.Components)
+    {i j : Fin D.count} (hij : i ≠ j) :
+    G.quotientMap '' (D.piece i : Set C.Carrier) ∩
+        G.quotientMap '' (D.piece j : Set C.Carrier) ⊆
+      ⋃ k, Set.range (G.torusMap k) := by
+  rintro q ⟨⟨x, hx, rfl⟩, ⟨y, hy, hxy⟩⟩
+  rcases (G.quotientMap_eq_iff y x).mp hxy with rfl | ⟨k, hyk, -⟩
+  · exact (hij (eq_of_mem_piece D hx hy)).elim
+  · rw [← hxy]
+    exact Set.mem_iUnion.mpr ⟨k, G.quotientMap_mem_range_torusMap hyk⟩
+
+theorem iUnion_image_pieceInterior (G : TorusGluing C) (D : C.Components) :
+    ⋃ i, G.quotientMap '' (C.pieceInterior (D.piece i) : Set C.Carrier) =
+      (⋃ k, Set.range (G.torusMap k))ᶜ := by
+  ext q
+  constructor
+  · rintro hq
+    obtain ⟨i, x, hx, rfl⟩ := Set.mem_iUnion.mp hq
+    rintro hk
+    obtain ⟨k, t, ht⟩ := Set.mem_iUnion.mp hk
+    have he : G.quotientMap x = G.quotientMap (G.leftParam k t).val := ht.symm
+    obtain rfl := G.interior_fiber_singleton hx.2 he
+    exact C.model.disjoint_interior_boundary.le_bot
+      ⟨hx.2, G.mem_boundary_of_mem_block (Or.inl (G.leftParam k t).property)⟩
+  · intro hq
+    rcases G.interior_or_torus q with ⟨x, rfl⟩ | ⟨k, t, rfl⟩
+    · have hx : x.val ∈ ⋃ i, (D.piece i : Set C.Carrier) := D.covers ▸ Set.mem_univ _
+      obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
+      exact Set.mem_iUnion.mpr ⟨i, x.val, ⟨hi, x.property⟩, rfl⟩
+    · exact (hq (Set.mem_iUnion.mpr ⟨k, t, rfl⟩)).elim
+
+end DifferentialGeometry.Topology.ThreeManifold.TorusGluing
+
+namespace DifferentialGeometry.Topology.TorusDecomposition
+universe u
+variable {M : ConnectedClosedOrientedManifold.{u} 3}
+
+private theorem disjoint_image_comp {X Y Z : Type*} {f : Y → Z} (hf : Function.Injective f)
+    {g : X → Y} {s t : Set X} (h : Disjoint (g '' s) (g '' t)) :
+    Disjoint ((f ∘ g) '' s) ((f ∘ g) '' t) := by
+  rw [Set.image_comp, Set.image_comp]
+  exact (Set.disjoint_image_iff hf).mpr h
+
+private theorem iUnion_image_comp_eq_compl {X Y Z ι κ : Type*} {f : Y → Z}
+    (hf : Function.Bijective f) {g : X → Y} {s : ι → Set X} {t : κ → Set Y}
+    (h : ⋃ i, g '' s i = (⋃ k, t k)ᶜ) : ⋃ i, (f ∘ g) '' s i = (⋃ k, f '' t k)ᶜ := by
+  simp only [Set.image_comp]
+  rw [← Set.image_iUnion, h, ← Set.image_iUnion, Set.image_compl_eq hf]
+
+private theorem range_torusInPrime (D : TorusDecomposition M) (k : Fin D.boundary.count) :
+    Set.range (D.reconstructionAtlas.torusInPrime D.reconstruction k) =
+      D.reconstruction.val '' Set.range (D.boundary.torusMap k) := by
+  rw [Smooth.torusInPrime, ContinuousMap.coe_comp, Set.range_comp]
+  rfl
+
+theorem disjoint_image_pieceInterior (D : TorusDecomposition M)
+    {i j : Fin D.components.count} (hij : i ≠ j) :
+    Disjoint
+      ((⇑D.reconstruction.val ∘ D.boundary.quotientMap) ''
+        (D.carrier.pieceInterior (D.components.piece i) : Set D.carrier.Carrier))
+      ((⇑D.reconstruction.val ∘ D.boundary.quotientMap) ''
+        (D.carrier.pieceInterior (D.components.piece j) : Set D.carrier.Carrier)) := by
+  exact disjoint_image_comp D.reconstruction.val.injective
+    (D.boundary.disjoint_image_pieceInterior D.components hij)
+
+theorem image_piece_inter_subset (D : TorusDecomposition M)
+    {i j : Fin D.components.count} (hij : i ≠ j) :
+    (⇑D.reconstruction.val ∘ D.boundary.quotientMap) ''
+        (D.components.piece i : Set D.carrier.Carrier) ∩
+      (⇑D.reconstruction.val ∘ D.boundary.quotientMap) ''
+        (D.components.piece j : Set D.carrier.Carrier) ⊆
+      ⋃ (k) (_ : D.leftPiece k = i ∧ D.rightPiece k = j ∨
+          D.leftPiece k = j ∧ D.rightPiece k = i),
+        Set.range (D.reconstructionAtlas.torusInPrime D.reconstruction k) := by
+  rintro q ⟨⟨x, hx, rfl⟩, ⟨y, hy, hxy⟩⟩
+  have hq : D.boundary.quotientMap y = D.boundary.quotientMap x :=
+    D.reconstruction.val.injective hxy
+  rcases (D.boundary.quotientMap_eq_iff y x).mp hq with rfl | ⟨k, hyk, hxk⟩
+  · exact (hij (TorusGluing.eq_of_mem_piece D.components hx hy)).elim
+  refine Set.mem_iUnion₂.mpr ⟨k, ?_, ?_⟩
+  · rcases hyk with hl | hr
+    · rw [D.boundary.gluing.flip_of_mem_left hl] at hxk
+      have hxr : x ∈ D.boundary.gluing.right k := hxk ▸ (D.boundary.gluing.attaching k _).2
+      exact Or.inr ⟨TorusGluing.eq_of_mem_piece D.components (D.left_owned k hl) hy,
+        TorusGluing.eq_of_mem_piece D.components (D.right_owned k hxr) hx⟩
+    · rw [D.boundary.gluing.flip_of_mem_right hr] at hxk
+      have hxl : x ∈ D.boundary.gluing.left k :=
+        hxk ▸ ((D.boundary.gluing.attaching k).symm _).2
+      exact Or.inl ⟨TorusGluing.eq_of_mem_piece D.components (D.left_owned k hxl) hx,
+        TorusGluing.eq_of_mem_piece D.components (D.right_owned k hr) hy⟩
+  · rw [range_torusInPrime]
+    obtain ⟨t, ht⟩ := D.boundary.quotientMap_mem_range_torusMap hyk
+    exact ⟨D.boundary.torusMap k t, ⟨t, rfl⟩, by rw [ht, hq]; rfl⟩
+
+theorem iUnion_image_pieceInterior (D : TorusDecomposition M) :
+    ⋃ i, (⇑D.reconstruction.val ∘ D.boundary.quotientMap) ''
+        (D.carrier.pieceInterior (D.components.piece i) : Set D.carrier.Carrier) =
+      (⋃ k, Set.range (D.reconstructionAtlas.torusInPrime D.reconstruction k))ᶜ := by
+  simp only [range_torusInPrime]
+  exact iUnion_image_comp_eq_compl D.reconstruction.val.bijective
+    (D.boundary.iUnion_image_pieceInterior D.components)
+
+end DifferentialGeometry.Topology.TorusDecomposition
+
+end
+end
+
+set_option autoImplicit false
 
 noncomputable section
 open CategoryTheory DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace GC.Topology
+namespace DifferentialGeometry.Topology
 universe u v w
 variable {X : Type u} {X' : Type w} {Y : Type v}
 variable [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y]
@@ -34,8 +175,9 @@ theorem fundamentalGroup_map_mulEquivOfPath (f : C(X, Y)) {x y : X} (γ : Path x
         (FundamentalGroup.map f x g) := by
   have h : (FundamentalGroupoid.map f).mapIso ((Groupoid.isoEquivHom _ _).symm ⟦γ⟧) =
       (Groupoid.isoEquivHom _ _).symm ⟦γ.map f.continuous⟧ := Iso.ext rfl
-  change (FundamentalGroupoid.map f).map (Iso.conj _ g) =
-    Iso.conj _ ((FundamentalGroupoid.map f).map g)
+  apply CategoryTheory.End.ext
+  change (FundamentalGroupoid.map f).map (Iso.conj _ g).asHom =
+    (Iso.conj _ ((FundamentalGroupoid.map f).mapEnd _ g)).asHom
   rw [Functor.map_conj, h]
   rfl
 
@@ -82,12 +224,12 @@ theorem forall_injective_fundamentalGroup_map_comp_iff (f : C(X', Y)) (e : X ≃
     exact (h _).comp (injective_fundamentalGroup_map_of_leftInverse (e : C(X, X'))
       (e.symm : C(X', X)) e.symm_apply_apply x)
 
-end GC.Topology
+end DifferentialGeometry.Topology
 
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold
 
 theorem halfPoint_eq (h : EuclideanHalfSpace 1) (s : ℝ) (hs : 0 ≤ s) (e : s = h.val 0) :
-    halfPoint s hs = h :=
+    halfSpacePoint s hs = h :=
   Subtype.ext (PiLp.ext fun j => by rw [Subsingleton.elim j 0]; exact e)
 
 namespace TorusGluing
@@ -97,7 +239,7 @@ variable {C : CompactCarrier.{u}}
 def side (G : TorusGluing C) (s : Fin G.count × Bool) : Set C.Carrier :=
   cond s.2 (G.gluing.right s.1) (G.gluing.left s.1)
 
-def sidePairing (G : TorusGluing C) : GC.Topology.PairedSides (Fin G.count × Bool) where
+def sidePairing (G : TorusGluing C) : DifferentialGeometry.Topology.PairedSides (Fin G.count × Bool) where
   mate s := (s.1, !s.2)
   involutive s := by simp
   no_fixed s h := by simpa using congrArg Prod.snd h
@@ -237,53 +379,53 @@ theorem range_rightCollar_zero (G : TorusGluing C) (i : Fin G.count) :
 
 end TorusGluing
 
-namespace SmoothAssembly
+namespace Smooth
 universe u
 variable {C : CompactCarrier.{u}} {G : TorusGluing C}
 
-def rightTorusInPrime (A : SmoothAssembly G) {P : ConnectedClosedOrientedManifold.{u} 3}
+def rightTorusInPrime (A : Smooth G) {P : ConnectedClosedOrientedManifold.{u} 3}
     (r : A.Reconstruction P) (i : Fin G.count) : C(Torus, P.Carrier) :=
   (show C(G.Assembled, P.Carrier) from ⟨r.val, r.val.continuous⟩).comp (G.rightTorusMap i)
 
-theorem incompressible_iff_basepoint (A : SmoothAssembly G)
+theorem incompressible_iff_basepoint (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (x₀ : Torus) :
     A.Incompressible r ↔
       ∀ i, Function.Injective (FundamentalGroup.map (A.torusInPrime r i) x₀) :=
   ⟨fun h i => h i x₀, fun h i x =>
-    (GC.Topology.injective_fundamentalGroup_map_iff _ x₀ x).mp (h i)⟩
+    (DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff _ x₀ x).mp (h i)⟩
 
-theorem torusInPrime_eq_comp_matching (A : SmoothAssembly G)
+theorem torusInPrime_eq_comp_matching (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) (i : Fin G.count) :
     A.torusInPrime r i =
       (A.rightTorusInPrime r i).comp ((G.matching i).toHomeomorph : C(Torus, Torus)) :=
   ContinuousMap.ext fun t => congrArg r.val (G.rightTorusMap_matching i t).symm
 
-theorem incompressible_iff_right (A : SmoothAssembly G)
+theorem incompressible_iff_right (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) :
     A.Incompressible r ↔
       ∀ i x, Function.Injective (FundamentalGroup.map (A.rightTorusInPrime r i) x) := by
   refine forall_congr' fun i => ?_
   rw [A.torusInPrime_eq_comp_matching r i]
-  exact GC.Topology.forall_injective_fundamentalGroup_map_comp_iff _ _
+  exact DifferentialGeometry.Topology.forall_injective_fundamentalGroup_map_comp_iff _ _
 
-theorem not_incompressible_of_simplyConnected (A : SmoothAssembly G)
+theorem not_incompressible_of_simplyConnected (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} [SimplyConnectedSpace P.Carrier]
     (r : A.Reconstruction P) (i : Fin G.count) : ¬ A.Incompressible r := by
   intro h
-  obtain ⟨p, hp⟩ := GC.Topology.torus_has_nontrivial_loop
+  obtain ⟨p, hp⟩ := DifferentialGeometry.Topology.torus_has_nontrivial_loop
   apply hp
   apply h i (1, 1)
   have hs : Subsingleton (Path.Homotopic.Quotient (A.torusInPrime r i (1, 1))
       (A.torusInPrime r i (1, 1))) := inferInstance
-  exact hs.elim _ _
+  exact CategoryTheory.End.ext (hs.elim _ _)
 
-theorem range_torusInPrime (A : SmoothAssembly G) {P : ConnectedClosedOrientedManifold.{u} 3}
+theorem range_torusInPrime (A : Smooth G) {P : ConnectedClosedOrientedManifold.{u} 3}
     (r : A.Reconstruction P) (i : Fin G.count) :
     Set.range (A.torusInPrime r i) = r.val '' Set.range (G.torusMap i) := by
   rw [torusInPrime, ContinuousMap.coe_comp, Set.range_comp]
   rfl
 
-theorem torusInPrime_pairwise_disjoint (A : SmoothAssembly G)
+theorem torusInPrime_pairwise_disjoint (A : Smooth G)
     {P : ConnectedClosedOrientedManifold.{u} 3} (r : A.Reconstruction P) :
     Pairwise (fun i j => Disjoint (Set.range (A.torusInPrime r i))
       (Set.range (A.torusInPrime r j))) := by
@@ -291,30 +433,30 @@ theorem torusInPrime_pairwise_disjoint (A : SmoothAssembly G)
   rw [A.range_torusInPrime, A.range_torusInPrime]
   exact (Set.disjoint_image_iff r.val.injective).mpr (G.torusMap_pairwise_disjoint hij)
 
-theorem seam_zero_eq_right (A : SmoothAssembly G) (i : Fin G.count) (t : Torus) :
+theorem seam_zero_eq_right (A : Smooth G) (i : Fin G.count) (t : Torus) :
     A.seam i (t, 0) = G.rightTorusMap i (G.matching i t) := by
   rw [A.seam_zero, G.rightTorusMap_matching]
 
-theorem seam_image_nonneg (A : SmoothAssembly G) (i : Fin G.count) :
+theorem seam_image_nonneg (A : Smooth G) (i : Fin G.count) :
     A.seam i '' {p | 0 ≤ p.2 ∧ p.2 < 1} =
       G.quotientMap '' (G.rightCollar i '' halfCollarSource) := by
   ext q
   constructor
   · rintro ⟨⟨t, s⟩, ⟨hs, hs1⟩, rfl⟩
-    exact ⟨_, ⟨(G.matching i t, halfPoint s hs), hs1, rfl⟩,
+    exact ⟨_, ⟨(G.matching i t, halfSpacePoint s hs), hs1, rfl⟩,
       (A.seam_positive i t s hs hs1).symm⟩
   · rintro ⟨_, ⟨⟨u, h⟩, hmem, rfl⟩, rfl⟩
     refine ⟨((G.matching i).symm u, h.val 0), ⟨h.property, hmem⟩, ?_⟩
     rw [A.seam_positive i _ _ h.property hmem, Diffeomorph.apply_symm_apply,
       halfPoint_eq h _ _ rfl]
 
-theorem seam_image_nonpos (A : SmoothAssembly G) (i : Fin G.count) :
+theorem seam_image_nonpos (A : Smooth G) (i : Fin G.count) :
     A.seam i '' {p | -1 < p.2 ∧ p.2 ≤ 0} =
       G.quotientMap '' (G.leftCollar i '' halfCollarSource) := by
   ext q
   constructor
   · rintro ⟨⟨t, s⟩, ⟨hs1, hs⟩, rfl⟩
-    refine ⟨_, ⟨(t, halfPoint (-s) (neg_nonneg.mpr hs)), ?_, rfl⟩,
+    refine ⟨_, ⟨(t, halfSpacePoint (-s) (neg_nonneg.mpr hs)), ?_, rfl⟩,
       (A.seam_negative i t s hs hs1).symm⟩
     change -s < 1
     linarith
@@ -324,7 +466,7 @@ theorem seam_image_nonpos (A : SmoothAssembly G) (i : Fin G.count) :
     refine ⟨(u, -h.val 0), ⟨by linarith, hs⟩, ?_⟩
     rw [A.seam_negative i _ _ hs (by linarith), halfPoint_eq h _ _ (neg_neg _)]
 
-theorem disjoint_seam_pos_neg (A : SmoothAssembly G) (i : Fin G.count) :
+theorem disjoint_seam_pos_neg (A : Smooth G) (i : Fin G.count) :
     Disjoint (A.seam i '' {p | 0 < p.2 ∧ p.2 < 1})
       (A.seam i '' {p | -1 < p.2 ∧ p.2 < 0}) := by
   let := A.charts
@@ -339,5 +481,5 @@ theorem disjoint_seam_pos_neg (A : SmoothAssembly G) (i : Fin G.count) :
   have he := congrArg Prod.snd ((A.seam i).toPartialEquiv.injOn hs' hs hpp)
   linarith
 
-end SmoothAssembly
-end GC.Endpoint
+end Smooth
+end DifferentialGeometry.Topology.ThreeManifold

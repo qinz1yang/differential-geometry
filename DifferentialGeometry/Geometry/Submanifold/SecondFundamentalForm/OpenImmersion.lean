@@ -1,16 +1,17 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.Geometry.Manifold.ContMDiff.Defs
-import Mathlib.Geometry.Manifold.HasGroupoid
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Geometry.Manifold.HasGroupoid
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -23,11 +24,33 @@ open DifferentialGeometry
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Connection.ParallelTransport
+open DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+noncomputable def chartSecondFundamentalForm
+    {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    (U : TopologicalSpace.Opens A) (F : A → M)
+    (g : SmoothRiemannianMetric I M)
+    (h : SmoothRiemannianMetric 𝓘(ℝ, A) U)
+    (x : U) (X Y : A) : TangentSpace I (F x) := by
+  have a : TangentSpace I (F x) := by
+    simpa only [zero_smul, add_zero] using
+      covDerivAlong g (fun t : ℝ => F ((x : A) + t • X))
+        (fun t => mfderiv 𝓘(ℝ, A) I F ((x : A) + t • X) Y) 0
+  exact a - mfderiv 𝓘(ℝ, A) I F x
+    ((metricCov h) (fun _ : U => Y) x X)
+
+end DifferentialGeometry.Geometry
+
+namespace DifferentialGeometry.Geometry.Submanifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,29 +61,26 @@ def immersionSecondFundamental {m : ℕ} (U : TopologicalSpace.Opens (EuclideanS
     (F : EuclideanSpace ℝ (Fin m) → M)
     (g : SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) U)
-    (x : U) (X Y : EuclideanSpace ℝ (Fin m)) : TangentSpace I (F x) := by
-  have a : TangentSpace I (F x) := by
-    simpa only [zero_smul, add_zero] using
-      covDerivAlong g (fun t : ℝ => F ((x : EuclideanSpace ℝ (Fin m)) + t • X))
-        (fun t => mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F
-          ((x : EuclideanSpace ℝ (Fin m)) + t • X) Y) 0
-  exact a - mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x
-    ((metricCov h) (fun _ : U => Y) x X)
+    (x : U) (X Y : EuclideanSpace ℝ (Fin m)) : TangentSpace I (F x) :=
+  DifferentialGeometry.Geometry.chartSecondFundamentalForm U F g h x X Y
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+omit [CompleteSpace E] in
+theorem immersionSecondFundamental_eq_chartSecondFundamentalForm
+    {m : ℕ} (U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin m)))
+    (F : EuclideanSpace ℝ (Fin m) → M)
+    (g : SmoothRiemannianMetric I M)
+    (h : SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) U)
+    (x : U) (X Y : EuclideanSpace ℝ (Fin m)) :
+    immersionSecondFundamental U F g h x X Y =
+      DifferentialGeometry.Geometry.chartSecondFundamentalForm U F g h x X Y := rfl
+
+end DifferentialGeometry.Geometry.Submanifold
 
 namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] in
-private theorem trivToE_self_eq_id (x : M) (v : TangentSpace I x) :
-    trivToE (I := I) x x v = v := by
-  rw [trivToE, TangentBundle.continuousLinearMapAt_trivializationAt (I := I)
-    (x₀ := x) (x := x) (mem_chart_source H x), mfderiv_extChartAt_self]
-  rfl
 
 omit [FiniteDimensional ℝ E] in
 theorem trivToE_mfderiv_eq_fderiv {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -118,18 +138,18 @@ theorem covDerivAlong_sourcePartial_chart (g : SmoothRiemannianMetric I M)
       (by norm_num)
   have hrepderiv :=
     (hdpartial.hasFDerivAt.comp_hasDerivAt_of_eq (x := 0) hl hl0.symm).congr_of_eventuallyEq hrep
-  have hcurvederiv : HasDerivAt (chartCurve (I := I) (F x) (F ∘ line))
+  have hcurvederiv : HasDerivAt (AlongCurve.chartCurve (I := I) (F x) (F ∘ line))
       (fderiv ℝ ((extChartAt I (F x)) ∘ F) x X) 0 := by
     have h2 : HasDerivAt (((extChartAt I (F x)) ∘ F) ∘ line)
         (fderiv ℝ ((extChartAt I (F x)) ∘ F) x X) 0 :=
       (hFc.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq (x := 0) hl hl0.symm
-    have hfun : chartCurve (I := I) (F x) (F ∘ line) = ((extChartAt I (F x)) ∘ F) ∘ line := by
+    have hfun : AlongCurve.chartCurve (I := I) (F x) (F ∘ line) = ((extChartAt I (F x)) ∘ F) ∘ line := by
       funext t
       rw [chartCurve_def]
       rfl
     rw [hfun]
     exact h2
-  have hcov := covDerivAlong_chartCoord (I := I) g (F ∘ line)
+  have hcov := Derivative.covDerivAlong_chartCoord (I := I) g (F ∘ line)
     (fun t => mfderiv 𝓘(ℝ, A) I F (line t) Y) 0
   rw [chartCovDerivAlong_def, hrepderiv.deriv, hrep.eq_of_nhds] at hcov
   rw [show (fun t : ℝ => F (x + t • X)) = (F ∘ line) from rfl]
@@ -200,7 +220,7 @@ theorem trivFromE_opens (x p : U) (w : EuclideanSpace ℝ (Fin m)) :
     rw [TangentBundle.trivializationAt_baseSet (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m)))
       (M := U) (x := x)]
     exact opens_chart_source_mem U x p
-  have h := trivToE_trivFromE (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x hmem w
+  have h := (trivializationAt (EuclideanSpace ℝ (Fin m)) (TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m)))) (x)).continuousLinearMapAt_symmL (R := ℝ) hmem w
   simpa only [trivToE_opens U x p] using h
 
 private theorem chartESectionRepr_const (x : U) (Y : EuclideanSpace ℝ (Fin m)) :
@@ -214,13 +234,12 @@ private theorem mdifferentiableAt_const_section (x : U) (Y : EuclideanSpace ℝ 
     MDifferentiableAt (𝓘(ℝ, EuclideanSpace ℝ (Fin m)))
       (𝓘(ℝ, EuclideanSpace ℝ (Fin m))).tangent
       (fun p : U => (⟨p, Y⟩ : TangentBundle (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) U)) x := by
-  have h := mdifferentiableAt_tangentConstAt_self (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m)))
+  have h := DifferentialGeometry.Geometry.Connection.mdifferentiableAt_tangentConstInChart_self (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m)))
     (M := U) x (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x)
   refine h.congr_of_eventuallyEq ?_
   filter_upwards with p
-  have hpt : tangentConstAt (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x
-      (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x) p = Y := by
-    rw [tangentConstAt_apply, TensorLieDeriv.tangentConstInChart_apply,
+  have hpt : DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x ((trivializationAt (EuclideanSpace ℝ (Fin m)) (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x).continuousLinearMapAt Real x (Y : TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x)) p = Y := by
+    rw [TensorNabla.tangentConstInChart_apply,
       trivToE_opens U x x Y, trivFromE_opens U x p Y]
   rw [hpt]
 
@@ -233,8 +252,8 @@ theorem metricCov_const_eq_chartChristoffel
   have hzgood : x ∈ chartLeviCivitaGoodSet (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x :=
     self_mem_chartLeviCivitaGoodSet x
   rw [show (metricCov (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (M := U) h) =
-      LeviCivita (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (M := U) h from rfl]
-  rw [LeviCivita_chart_apply (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) h x hzgood
+      leviCivitaConnection (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (M := U) h from rfl]
+  rw [leviCivitaConnection_chart_apply (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) h x hzgood
     (mdifferentiableAt_const_section U x Y) X]
   rw [chartLeviCivita_apply (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) h x
     (fun _ : U => Y) hzgood X]
@@ -251,7 +270,7 @@ theorem metricCov_const_eq_chartChristoffel
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Submanifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -287,7 +306,7 @@ theorem immersionSecondFundamental_chartCoord
         (covDerivAlong (I := I) g (fun t : ℝ => F ((x : EuclideanSpace ℝ (Fin m)) + t • X))
           (fun t => mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F
             ((x : EuclideanSpace ℝ (Fin m)) + t • X) Y) 0) :=
-    (trivToE_self_eq_id (I := I) (F x) _).symm
+    (DifferentialGeometry.Geometry.Metric.LieDerivative.trivToE_self_apply (I := I) (F x) _).symm
   have hmap : (tangentSpaceModelContinuousLinearEquiv (I := I) (F x))
       (immersionSecondFundamental U F g h x X Y)
       = (trivToE (I := I) (F x) (F x))
@@ -298,12 +317,13 @@ theorem immersionSecondFundamental_chartCoord
           (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F x
             ((metricCov (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) (M := U) h
               (fun _ : U => Y) x) X)) := by
-    rw [immersionSecondFundamental, map_sub]
+    rw [immersionSecondFundamental]
+    delta DifferentialGeometry.Geometry.chartSecondFundamentalForm
+    rw [map_sub]
     congr 1
   rw [hmap, hcov, hsrc]
 
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Submanifold
 
 namespace DifferentialGeometry.Geometry
 
@@ -475,7 +495,7 @@ end OpensChartFormula
 
 end DifferentialGeometry.Geometry
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+namespace DifferentialGeometry.Geometry.Submanifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -497,4 +517,4 @@ theorem immersionSecondFundamental_eq_secondFundamentalFormAmbientAt_of_contMDif
   rw [DifferentialGeometry.Geometry.secondFundamentalFormAmbientAt_modelCoord_opens
     U F hF g h x X Y, immersionSecondFundamental_chartCoord U F hF g h x X Y]
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
+end DifferentialGeometry.Geometry.Submanifold

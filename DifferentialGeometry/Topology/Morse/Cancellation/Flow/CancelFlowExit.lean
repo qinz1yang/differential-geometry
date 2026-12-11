@@ -1,14 +1,19 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowQ2
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowP
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancellationFlowRegionExits
+
+@[expose] public section
 
 open Set Filter
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open DifferentialGeometry DifferentialGeometry.Analysis.ODE
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_sq_eq_negPart_add_posPart morseNormalForm_split recombine_decompose)
-open CancelModel
+open DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 noncomputable section
 
@@ -69,7 +74,7 @@ theorem f_le_lo₂_of_mem_pClosedAnnulus {x : M} (hx : x ∈ c.pClosedAnnulus) :
   rw [c.f_eq_of_mem_pBall' (c.pClosedAnnulus_subset_pBall' hx)]
   have h := (c.symm_mem_of_mem_pClosedAnnulus hx).2
   have h2 := c.ρB_sq_eq
-  have := pow_le_pow_left₀ (ModelField.morseNorm_nonneg _) h 2
+  have := pow_le_pow_left₀ (Morse.Strip.Foundations.morseNorm_nonneg _) h 2
   linarith
 
 theorem a'_lt_f_of_mem_pBall' {x : M} (hx : x ∈ c.pBall') : a' < f x := by
@@ -316,10 +321,9 @@ theorem hasDerivAt_sheetAxialDefect_ζ_cancellationFlow (hk : k.Good) {x : M} {u
   rw [← (hk.hasFDerivAt_sheetAxialDefect hζ).fderiv, map_smul, smul_eq_mul] at h
   exact h
 
-theorem deriv_sheetAxialDefect_ζ_nonpos (hk : k.Good) {x : M} {u : ℝ} (hu : k.cancellationFlow u x ∈ c.orientedChartTube)
+theorem deriv_sheetAxialDefect_ζ_nonpos (hk : k.Good) {x : M} {u : ℝ}
     (hζ : ‖c.ζ (k.cancellationFlow u x)‖ < hk.δ'') :
     -(2 * (c.lam * k.βm' (k.cancellationFlow u x))) * fderiv ℝ c.sheetAxialDefect (c.ζ (k.cancellationFlow u x)) (c.ζ (k.cancellationFlow u x)) ≤ 0 := by
-  have _ := hu
   have h1 := hk.fderiv_sheetAxialDefect_self_nonneg hζ
   have h2 := k.βm'_nonneg (k.cancellationFlow u x)
   have h3 := c.lam_pos
@@ -346,7 +350,7 @@ theorem exists_right_le_lyapunovFunction_of_mem_middleTube (hk : k.Good) {x : M}
     antitoneOn_Icc_of_hasDerivAt_nonpos
       (fun u hu => k.hasDerivAt_sheetAxialDefect_ζ_cancellationFlow hk (k.middleTube_subset_orientedChartTube (hall u hu))
         (hall u hu).2.1 (hall u hu).2.2 (hζ u hu))
-      (fun u hu => k.deriv_sheetAxialDefect_ζ_nonpos hk (k.middleTube_subset_orientedChartTube (hall u hu)) (hζ u hu))
+      (fun u hu => k.deriv_sheetAxialDefect_ζ_nonpos hk (hζ u hu))
   have h1 : c.sheetAxialDefect (c.ζ (k.cancellationFlow s x)) ≤ c.sheetAxialDefect (c.ζ (k.cancellationFlow t x)) :=
     hanti (left_mem_Icc.2 hs.1) (right_mem_Icc.2 hs.1) hs.1
   rw [k.lyapunovFunction_eq_sheetAxialDefect_ζ_of_mem_middleTube hk (hall s (right_mem_Icc.2 hs.1)),
@@ -731,12 +735,12 @@ theorem leaves_of_mem_crossingRegion (hk : k.Good) {z : M} (hz : z ∈ k.crossin
   · exact k.leaves_of_mem_qPositiveRegion hk h
 
 theorem exists_exit_crossingRegion (hk : k.Good) : ∀ x ∈ k.crossingRegion, ∃ t, 0 ≤ t ∧ k.cancellationFlow t x ∉ k.crossingRegion :=
-  k.exists_exit_of_antitone_weak (k.isCompact_crossingRegion hk) (k.continuousOn_lyapunovFunction_crossingRegion hk)
+  fun x _ => k.exists_exit_of_antitone_weak (k.isCompact_crossingRegion hk) (k.continuousOn_lyapunovFunction_crossingRegion hk)
     (Z := k.lyapunovExceptionalSet) (fun _ _ hT => k.antitoneOn_lyapunovFunction_cancellationFlow hk hT)
     (fun _ hx hcon => k.exists_lyapunovFunction_lt_of_notMem_lyapunovExceptionalSet hk hx.1 hx.2 hcon)
     (fun z hz => by
       obtain ⟨t, -, h⟩ := k.leaves_of_mem_crossingRegion hk hz.1
-      exact ⟨t, h⟩)
+      exact ⟨t, h⟩) x
 
 def crossingExitSet : Set M := c.e.χ '' {y | morseNorm n y = c.ρs} ∪ (k.qPositiveRegion ∩ c.qNonpositiveChartRegion)
 
@@ -783,7 +787,7 @@ theorem local_pClosedAnnulus_sphere_out {z : M} (hz : z ∈ c.pClosedAnnulus) (h
   have hdot : dot y (k.pCancellationField y) < 0 := by
     rw [k.dot_pCancellationField hsq, k.pReversalWeight_eq_zero_of_norm_ζ (by rw [hχ]; exact hout),
       ψp_eq_zero c.ρA_pos.le c.ρA_lt_ρB hr.ge]
-    have hθ := ModelField.theta_pos c.e.hr₀ y
+    have hθ := Morse.Strip.Foundations.theta_pos c.e.hr₀ y
     have : 0 < morseNorm n y ^ 2 := by rw [hr]; exact pow_pos c.ρB_pos 2
     nlinarith [mul_pos hθ this]
   have hd := k.hasDerivAt_morseNormSq_cancellationFlow_p (x := z) (s := 0) (by rw [k.cancellationFlow_zero]; exact hp)
@@ -805,7 +809,7 @@ theorem local_pClosedAnnulus_sphere_out {z : M} (hz : z ∈ c.pClosedAnnulus) (h
     have hy'eq : c.e.χ.symm (k.cancellationFlow u z) = y' := by rw [← hy'u, c.chart_p_symm_eq' hy'.2]
     rw [hy'eq, k.cancellationFlow_zero, ← hydef, hr] at hlt
     have hlt' : morseNorm n y' < c.ρB :=
-      (pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg _) c.ρB_pos.le two_ne_zero).1 hlt
+      (pow_lt_pow_iff_left₀ (Morse.Strip.Foundations.morseNorm_nonneg _) c.ρB_pos.le two_ne_zero).1 hlt
     exact k.pClosedAnnulus_subset_crossingRegion ⟨y', ⟨hy'.1.le, hlt'.le⟩, hy'u⟩
 
 theorem c₁_sub_half_lt_lo₂ : c.c₁ - c.η / 2 < c.lo₂ := by unfold lo₂; linarith [c.η_pos]

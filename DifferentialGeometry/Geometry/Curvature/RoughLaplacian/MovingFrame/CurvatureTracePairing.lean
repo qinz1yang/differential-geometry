@@ -1,22 +1,21 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.DifferentiatedCurvature
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.CovariantDerivativeGrid
+
+@[expose] public section
 
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -25,25 +24,27 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
+omit [I.Boundaryless] in
 theorem tensorL2Inner_GcurvSection_covGrad_eq_pureRGenuineDiffOp
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+    Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (genuineCurvatureOnlySection (I := I) (M := M) g s S).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun =
-      tensorL2Inner (I := I) (M := M) g 0 (s + 1)
+      Analysis.Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (pureRGenuineDiffOp (I := I) (M := M) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s S)).toFun
         (covGrad (I := I) (M := M) g 0 s S).toFun := by
   rw [pureRGenuineDiffOp0_eq_GcurvSection (I := I) (M := M) g s S]
 
+omit [I.Boundaryless] in
 theorem exists_GcurvSection_eq_operatorFieldApplication_curvatureOpField
     (g : SmoothRiemannianMetric I M) :
     ∃ Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0),
       ∀ (s : ℕ) (S : SmoothCcTensor g 0 s),
         genuineCurvatureOnlySection (I := I) (M := M) g s S =
-          operatorFieldApply (I := I) (M := M) g ((s + 1) + 0) ((s + 1) + 0) (Φ₀ (s + 1))
+          Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g ((s + 1) + 0) ((s + 1) + 0) (Φ₀ (s + 1))
             (covGrad (I := I) (M := M) g 0 s S) := by
   obtain ⟨Φ₀, hΦ₀⟩ := exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M) g
   refine ⟨Φ₀, fun s S => ?_⟩

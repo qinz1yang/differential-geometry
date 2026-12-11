@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold
@@ -20,7 +24,7 @@ theorem contDiffOn_saddleFiberVectorField (B : (ℝ × ℝ) ≃ₘ[ℝ] E) :
   have hBi : ContDiff ℝ ∞ (B.symm : E → ℝ × ℝ) := B.symm.contMDiff.contDiff
   have hD := (hB.fderiv_right (by simp)).comp hBi
   have hW := DifferentialGeometry.Analysis.ODE.contDiffOn_saddleBandVectorField.comp
-    hBi.contDiffOn (fun _ hx => hx)
+    (s := {x | (1 - (B.symm x).1 ^ 2) * (B.symm x).2 ≠ 0}) hBi.contDiffOn (fun _ hx => hx)
   exact hD.contDiffOn.clm_apply hW
 
 theorem hasDerivAt_comp_saddleBandCurve (B : (ℝ × ℝ) ≃ₘ[ℝ] E)

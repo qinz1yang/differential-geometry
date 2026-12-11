@@ -1,35 +1,27 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+module
 
-/-!
-# Smooth selected contraction
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlongAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-The carrier is the quotient gluing only K. Ambient collar coordinates give its half-space
-atlas, smooth fold with bijective differential, retained boundary, and descended half collars.
-Hausdorffness comes from the closed selected relation; compactness and the actual local charts
-provide second countability. The boundary is exactly the quotient image of the original
-boundary minus the selected blocks. Charts keep the source intersections inside the quotient.
-
-Finite pieces consist of this quotient and the original components outside S. Their collars,
-side bijection, ambient cover, and exact selected-versus-retained overlaps feed EmbeddedCutSystem.
-The resulting contractAlong keeps every omitted seam, including the two ports of a new self-seam.
-Its connectedness input concerns the quotient's own intrinsic interior. The five count and
-reconstruction APIs compare the actual reconstructed presentations.
--/
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.TorusPresentation
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
@@ -370,9 +362,9 @@ theorem restrictAlong_isManifold
   let d := T.alongChartData S K hK hext
   exact alongPullback_isManifold W.model d.chart (fun q => ⟨q, d.mem q⟩)
     d.ambient (T.restrictAlongMap S K hK) d.source d.forward
-    (alongPullback_target_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.coe_mem_target_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
-    (alongPullback_back_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.apply_symm_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
 
 theorem contMDiff_restrictAlongMap
@@ -383,9 +375,9 @@ theorem contMDiff_restrictAlongMap
   let d := T.alongChartData S K hK hext
   exact alongPullback_contMDiff W.model d.chart (fun q => ⟨q, d.mem q⟩)
     d.ambient (T.restrictAlongMap S K hK) d.source d.forward
-    (alongPullback_target_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.coe_mem_target_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
-    (alongPullback_back_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.apply_symm_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
 
 theorem mfderiv_restrictAlongMap_bijective
@@ -398,9 +390,9 @@ theorem mfderiv_restrictAlongMap_bijective
   let d := T.alongChartData S K hK hext
   exact alongPullback_mfderiv_bijective W.model d.chart (fun x => ⟨x, d.mem x⟩)
     d.ambient (T.restrictAlongMap S K hK) d.source d.forward
-    (alongPullback_target_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.coe_mem_target_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward)
-    (alongPullback_back_of_forward W.model d.chart d.ambient
+    (PartialDiffeomorph.apply_symm_of_coe_comp_eq W.model d.chart d.ambient
       (T.restrictAlongMap S K hK) d.source d.forward) q
 
 theorem contMDiffOn_restrictAlong_of_comp
@@ -526,26 +518,6 @@ def restrictAlongBoundaryCollar
   exact (T.contMDiffOn_restrictAlongHalfCollar S K hK hext a).mono
     (le_of_eq (T.restrictAlongHalfCollar_source S K hK a))
 
-private theorem alongHalfCollar_isBoundaryPoint_iff (p : Torus × EuclideanHalfSpace 1) :
-    halfCollarModel.IsBoundaryPoint p ↔ p.2.val 0 = 0 := by
-  have hi : halfCollarModel.IsInteriorPoint p ↔ 0 < p.2.val 0 := by
-    change p ∈ halfCollarModel.interior (Torus × EuclideanHalfSpace 1) ↔ 0 < p.2.val 0
-    rw [ModelWithCorners.interior_prod]
-    constructor
-    · intro hp
-      have hh := hp.2
-      change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p.2 at hh
-      rw [ModelWithCorners.IsInteriorPoint,
-        interior_range_modelWithCornersEuclideanHalfSpace] at hh
-      exact hh
-    · intro hp
-      refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
-      change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p.2
-      rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
-      exact hp
-  rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
-  exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
-
 theorem restrictAlongHalfCollar_isBoundaryPoint_iff
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
     (hext : ∀ i, T.externalPiece i ∉ S) (a : T.AlongBoundarySide S K)
@@ -565,7 +537,7 @@ theorem restrictAlongHalfCollar_isBoundaryPoint_iff
   change halfCollarModel.IsBoundaryPoint (e.symm q) ↔
     (modelWithCornersEuclideanHalfSpace 3).IsBoundaryPoint (e (e.symm q)) at hh
   rw [e.right_inv hq] at hh
-  exact hh.symm.trans (alongHalfCollar_isBoundaryPoint_iff (e.symm q))
+  exact hh.symm.trans (surgeryHalfCollar_isBoundaryPoint_iff (e.symm q))
 
 theorem restrictAlong_secondCountable
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
@@ -723,7 +695,7 @@ theorem restrictAlongHalfCollar_zero_boundary
   have hloc := (T.restrictAlongBoundaryCollar S K hK hext a).isLocalDiffeomorphAt
     halfCollarModel (modelWithCornersEuclideanHalfSpace 3) ∞ hs
   exact (hloc.isBoundaryPoint_iff (by simp)).mp
-    ((alongHalfCollar_isBoundaryPoint_iff (t, halfZero)).mpr rfl)
+    ((surgeryHalfCollar_isBoundaryPoint_iff (t, halfZero)).mpr rfl)
 
 theorem restrictAlong_isBoundaryPoint_iff
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
@@ -797,7 +769,7 @@ theorem restrictAlongHalfCollar_disjoint
 def restrictAlongBoundaryToriDescended
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
     (hext : ∀ i, T.externalPiece i ∉ S) :
-    BoundaryTori (T.restrictAlongCarrier S K hK hext)
+    Geometrization.GraphPresentation.BoundaryTori (T.restrictAlongCarrier S K hK hext)
       (Fintype.card (T.AlongBoundarySide S K)) where
   collar j := T.restrictAlongBoundaryCollar S K hK hext (T.alongBoundarySide S K j)
   source_eq j := T.restrictAlongHalfCollar_source S K hK (T.alongBoundarySide S K j)
@@ -896,10 +868,13 @@ theorem restrictAlong_boundary_formula
           ⋃ j, (T.restrictAlongGluing S K hK).block j) := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
-  rw [← T.restrictAlongBoundaryTori_image_eq_boundary_sdiff S K hK]
-  ext q
-  change (modelWithCornersEuclideanHalfSpace 3).IsBoundaryPoint q ↔ _
-  exact T.restrictAlong_isBoundaryPoint_iff S K hK hext q
+  have hb : (modelWithCornersEuclideanHalfSpace 3).boundary
+      (T.restrictAlongPairing S K hK).QuotientSpace =
+      (T.restrictAlongPairing S K hK).quotientMap ''
+        (T.restrictAlongBoundaryTori S K).image :=
+    Set.ext (fun q => T.restrictAlong_isBoundaryPoint_iff S K hK hext q)
+  exact hb.trans (congrArg (Set.image (T.restrictAlongPairing S K hK).quotientMap)
+    (T.restrictAlongBoundaryTori_image_eq_boundary_sdiff S K hK))
 
 structure AlongPieceGeometry (W : CompactCarrier.{u}) where
   Carrier : Type u
@@ -962,7 +937,7 @@ def alongRegionGeometry
 
 def alongOldGeometry (hk : T.cutCarrier.kind = .withBoundary)
     (i : Fin T.components.count) : AlongPieceGeometry W := by
-  let C := GC.Topology.componentCarrier T.cutCarrier T.components i
+  let C := DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components i
   let D := recastCarrier C .withBoundary hk
   let : ChartedSpace (EuclideanHalfSpace 3) D.Carrier := D.charts
   let : IsManifold (modelWithCornersEuclideanHalfSpace 3) ∞ D.Carrier := D.smooth
@@ -997,7 +972,7 @@ def alongOldGeometry (hk : T.cutCarrier.kind = .withBoundary)
     change D.model.IsBoundaryPoint q ↔ _
     rw [recast_isBoundaryPoint_iff C .withBoundary hk]
     have hb := congrArg (fun A : Set C.Carrier => q ∈ A) (T.pieceBoundaryTori_image i)
-    dsimp only [BoundaryTori.image, BoundaryTori.torusMap] at hb
+    dsimp only [Geometrization.GraphPresentation.BoundaryTori.image, Geometrization.GraphPresentation.BoundaryTori.torusMap] at hb
     have he : (⋃ j, Set.range fun t =>
         recastPD C .withBoundary hk ((T.pieceBoundaryTori i).collar j) (t, halfZero)) =
         (T.pieceBoundaryTori i).image := by
@@ -1023,7 +998,7 @@ def alongPieceGeometry
 abbrev AlongLedgerRetainedSide :=
   {s : T.Side // ∀ k ∈ K, s ≠ .inl k ∧ s ≠ .inr (.inl k)}
 
-instance alongLedgerRetainedSide_fintype : Fintype (T.AlongLedgerRetainedSide K) := by
+instance alongLedgerRetainedSideFintype : Fintype (T.AlongLedgerRetainedSide K) := by
   classical
   exact Fintype.ofFinite _
 
@@ -1077,7 +1052,7 @@ def alongLedgerOwner (s : T.AlongLedgerRetainedSide K) : Fin (Sᶜ.card + 1) :=
 abbrev AlongLedgerOwnedSide (j : Fin (Sᶜ.card + 1)) :=
   {s : T.AlongLedgerRetainedSide K // T.alongLedgerOwner S K s = j}
 
-instance alongLedgerOwnedSide_fintype (j : Fin (Sᶜ.card + 1)) :
+instance alongLedgerOwnedSideFintype (j : Fin (Sᶜ.card + 1)) :
     Fintype (T.AlongLedgerOwnedSide S K j) := by
   classical
   exact Fintype.ofFinite _
@@ -1282,7 +1257,7 @@ theorem alongGeometry_map_collar (j : Fin Sᶜ.card ⊕ Unit)
   | inl j =>
     let a' := T.alongGeometryOwnedEquiv S K (.inl j) a
     change T.cutMap (Subtype.val
-      (recastPD (GC.Topology.componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j))
+      (recastPD (DifferentialGeometry.Topology.componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j))
         .withBoundary hk ((T.pieceBoundaryTori (T.subIndex Sᶜ j)).collar
           (Fintype.equivFin (T.OwnedSide (T.subIndex Sᶜ j))
             (T.alongLedgerCastOwnedEquiv S K hK j a'))) p)) = _
@@ -1530,7 +1505,7 @@ theorem alongGeometryExternal_local (i : Fin T.externalCount) (t : Torus) :
       exact zero_mem_halfCollarSource t
     convert (T.external.collar i).isLocalDiffeomorphAt halfCollarModel W.model ∞ h0 using 1
     exact d.toPartialEquiv.left_inv hp
-  refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
+  refine DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq ?_
     (hinv.comp W.model W.Carrier hextlocal)
   filter_upwards [d.open_target.mem_nhds ht] with y hy
   have hsource : d.symm y ∈ halfCollarSource := (G.collar_source s.2) ▸ d.map_target hy
@@ -1596,7 +1571,7 @@ def alongCutSystem : EmbeddedCutSystem W .withBoundary where
   seam c := T.seam ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c).val
   seam_source c := T.seam_source ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c).val
   seam_neg c t s hs h1 := by
-    have hp : (t, halfPoint (-s) (neg_nonneg.2 hs)) ∈ halfCollarSource := by
+    have hp : (t, halfSpacePoint (-s) (neg_nonneg.2 hs)) ∈ halfCollarSource := by
       change -s < 1
       linarith
     exact (T.seam_negative _ t s hs h1).trans
@@ -1605,7 +1580,7 @@ def alongCutSystem : EmbeddedCutSystem W .withBoundary where
           ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c, true))) hp).symm
   seam_pos c t s hs h1 := by
     have hp : (T.pairing.matching
-        ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c).val t, halfPoint s hs)
+        ((Fintype.equivFin (T.AlongUnpairedSeam K)).symm c).val t, halfSpacePoint s hs)
         ∈ halfCollarSource := h1
     exact (T.seam_positive _ t s hs h1).trans
       (T.alongGeometryFinite_map_collar S K hK hext hk hconn
@@ -1722,13 +1697,14 @@ theorem contractAlong_eq_contract_of_all
       (T.contractAlong S K hK hext hk hconn).externalCount =
         (T.contract S hext hk hconn').externalCount := by
   constructor
-  · rw [T.contractAlong_components_count S K hK hext hk hconn,
-      T.contract_components_count S hext hk hconn']
+  · exact (T.contractAlong_components_count S K hK hext hk hconn).trans
+      (T.contract_components_count S hext hk hconn').symm
   · constructor
-    · rw [T.contractAlong_pairing_count S K hK hext hk hconn,
-        T.contract_pairing_count S hext hk hconn', hAll]
+    · exact (T.contractAlong_pairing_count S K hK hext hk hconn).trans
+        ((congrArg (fun L : Finset (Fin T.pairing.count) => T.pairing.count - L.card)
+          hAll).trans (T.contract_pairing_count S hext hk hconn').symm)
     · rfl
 
 end ContractAlong
 
-end GC.Seifert.TorusPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation

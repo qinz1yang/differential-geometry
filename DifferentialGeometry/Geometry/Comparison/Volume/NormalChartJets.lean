@@ -1,16 +1,19 @@
-import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalGramJets
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+module
+
+public import DifferentialGeometry.Analysis.Matrix.Determinant
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalGramJets
+
+public section
 
 noncomputable section
 
 open scoped Manifold ContDiff Topology Matrix.Norms.Elementwise
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open NormalCoordinates
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,7 +41,7 @@ theorem fderiv_normalChartDensity_zero
 omit [T2Space M] in
 private theorem normalGram_inverse_zero
     (g : SmoothRiemannianMetric I M) (p : M) :
-    Tensor0SBundle.MetricInverseInBasis g p (chartModelBasis E)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis g p (chartModelBasis E)
       (fun i j => (normalGramMatrix g p 0)⁻¹ i j) := by
   have hunit := (normalGram_det_pos_zero g p).ne'.isUnit
   intro i j
@@ -65,7 +68,7 @@ private theorem iteratedDeriv_two_normalGram_radial_apply
     (i j : Fin (Module.finrank ℝ E)) :
     iteratedDeriv 2 (fun t : ℝ => normalGramMatrix g p (t • x)) 0 i j =
       -(2 / 3 : ℝ) * g.inner p
-        (Curvature.riemannOp (Connection.LeviCivita g) p (chartModelBasis E i) x x)
+        (Curvature.riemannOp (Connection.leviCivitaConnection g) p (chartModelBasis E i) x x)
         (chartModelBasis E j) := by
   let P : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ →L[ℝ]
       (Fin (Module.finrank ℝ E) → ℝ) := ContinuousLinearMap.proj i
@@ -83,12 +86,12 @@ private theorem trace_inv_normalGram_mul_second_derivative
     Matrix.trace ((normalGramMatrix g p 0)⁻¹ *
       iteratedDeriv 2 (fun t : ℝ => normalGramMatrix g p (t • x)) 0) =
       -(2 / 3 : ℝ) * Curvature.ricciTensor g p x x := by
-  have htrace := Tensor0SBundle.linearMap_trace_eq_sum_inv_inner_apply g p (chartModelBasis E)
+  have htrace := DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.linearMap_trace_eq_sum_inv_inner_apply g p (chartModelBasis E)
     (fun i j => (normalGramMatrix g p 0)⁻¹ i j) (normalGram_inverse_zero g p)
     (Curvature.ricciEndo g p x x)
   have hricci : Curvature.ricciTensor g p x x =
       ∑ i, ∑ j, (normalGramMatrix g p 0)⁻¹ i j *
-        g.inner p (Curvature.riemannOp (Connection.LeviCivita g) p (chartModelBasis E i) x x)
+        g.inner p (Curvature.riemannOp (Connection.leviCivitaConnection g) p (chartModelBasis E i) x x)
           (chartModelBasis E j) := by
     exact (Curvature.ricciTensor_apply g p x x).trans htrace
   rw [hricci, Matrix.trace, Finset.mul_sum]
@@ -99,10 +102,23 @@ private theorem trace_inv_normalGram_mul_second_derivative
   apply Finset.sum_congr rfl
   intro j _
   rw [iteratedDeriv_two_normalGram_radial_apply]
-  have hsymm := (Curvature.riemannOp_diag_symm g p x (chartModelBasis E j)
-    (chartModelBasis E i)).trans
-    (g.symm p (chartModelBasis E j)
-      (Curvature.riemannOp (Connection.LeviCivita g) p (chartModelBasis E i) x x))
+  have hsymm :
+      g.inner p (Curvature.riemannOp (Connection.leviCivitaConnection g) p
+        (chartModelBasis E j) x x) (chartModelBasis E i) =
+      g.inner p (Curvature.riemannOp (Connection.leviCivitaConnection g) p
+        (chartModelBasis E i) x x) (chartModelBasis E j) := by
+    calc
+      g.inner p (Curvature.riemannOp (Connection.leviCivitaConnection g) p
+          (chartModelBasis E j) x x) (chartModelBasis E i) =
+          g.inner p (chartModelBasis E j)
+            (Curvature.riemannOp (Connection.leviCivitaConnection g) p
+              (chartModelBasis E i) x x) := by
+        exact
+          Curvature.riemannOp_diag_symm g p x (chartModelBasis E j) (chartModelBasis E i)
+      _ = g.inner p (Curvature.riemannOp (Connection.leviCivitaConnection g) p
+            (chartModelBasis E i) x x) (chartModelBasis E j) :=
+        g.symm p (chartModelBasis E j)
+          (Curvature.riemannOp (Connection.leviCivitaConnection g) p (chartModelBasis E i) x x)
   rw [hsymm]
   ring
 
@@ -137,9 +153,9 @@ theorem iteratedFDeriv_two_normalChartDensity_zero
     iteratedFDeriv ℝ 2 (normalChartDensity g p) 0 (fun _ => x) =
       -(normalChartDensity g p 0 / 3) * Curvature.ricciTensor g p x x := by
   let L : ℝ →L[ℝ] E := (ContinuousLinearMap.id ℝ ℝ).smulRight x
-  let U := Metric.ball (0 : E) (expMapC2Radius g p)
+  let U := Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius g p)
   have hU : IsOpen U := Metric.isOpen_ball
-  have hzero : L 0 ∈ U := by simpa [L, U] using expMapC2Radius_pos g p
+  have hzero : L 0 ∈ U := by simpa [L, U] using Exponential.GaussLemma.expMapC2Radius_pos g p
   have hcomp := L.iteratedFDerivWithin_comp_right (contDiffOn_normalChartDensity g p)
     hU.uniqueDiffOn (hU.preimage L.continuous).uniqueDiffOn hzero (i := 2)
     (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
@@ -153,4 +169,4 @@ theorem iteratedFDeriv_two_normalChartDensity_zero
       Function.comp_def, L] using h
   exact heq.symm.trans (second_derivative_normalChartDensity_radial_zero g p x)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Regularity
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
+
+public section
 
 set_option autoImplicit false
 
@@ -8,11 +12,10 @@ noncomputable section
 open Bundle Filter Manifold MeasureTheory Set Topology
 open scoped ENNReal Manifold NNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine
 
-open Analysis.Sobolev.IntrinsicLp
 open Geometry.Operator
-open BonnetMyers
+open DifferentialGeometry.Geometry.Comparison.BonnetMyers
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -23,23 +26,23 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M] [ConnectedSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem IsMinimizingLine.busemann_laplacian_eq_zero
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem busemann_laplacian_eq_zero
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {γ : ℝ → M}
     (hγ : IsMinimizingLine (I := I) g γ)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (hd : 2 < Module.finrank ℝ E)
     (hRic : RicciBoundedBelow (I := I) g 0) (x : M) :
     ΔG (I := I) g
-      ⟨busemann (I := I) γ,
+      ⟨Comparison.Busemann.busemann (I := I) γ,
         hγ.busemann_contMDiff (I := I) hEnorm hd hRic⟩ x = 0 := by
   classical
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  let bp : M → ℝ := busemann (I := I) γ
-  let bn : M → ℝ := busemann (I := I) (fun t : ℝ ↦ γ (-t))
+  let bp : M → ℝ := Comparison.Busemann.busemann (I := I) γ
+  let bn : M → ℝ := Comparison.Busemann.busemann (I := I) (fun t : ℝ ↦ γ (-t))
   have hbp_smooth : ContMDiff I 𝓘(ℝ, ℝ)
       ((⊤ : ℕ∞) : WithTop ℕ∞) bp := by
     simpa only [bp] using hγ.busemann_contMDiff (I := I) hEnorm hd hRic
@@ -54,15 +57,15 @@ theorem IsMinimizingLine.busemann_laplacian_eq_zero
     rw [hbn_eq]
     exact hbp_smooth.neg
   have hd_lap : 0 < Module.finrank ℝ E - 1 := by omega
-  have hbp_distrib : IsLaplacianLEDistributionalOn (I := I) g bp
+  have hbp_distrib : Analysis.Elliptic.WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g bp
       (fun _ : M ↦ 0) univ := by
     simpa only [bp] using
-      busemann_isLaplacianLEDistributionalOn
+      Comparison.Busemann.busemann_isLaplacianLEDistributionalOn
         (I := I) g hEnorm hγ.positive_ray hd_lap hRic
-  have hbn_distrib : IsLaplacianLEDistributionalOn (I := I) g bn
+  have hbn_distrib : Analysis.Elliptic.WeakLaplacian.IsLaplacianLEDistributionalOn (I := I) g bn
       (fun _ : M ↦ 0) univ := by
     simpa only [bn] using
-      busemann_isLaplacianLEDistributionalOn
+      Comparison.Busemann.busemann_isLaplacianLEDistributionalOn
         (I := I) g hEnorm hγ.negative_ray hd_lap hRic
   have hbp_le : ΔG (I := I) g ⟨bp, hbp_smooth⟩ x ≤ 0 := by
     exact hbp_distrib.laplacian_le (I := I) hbp_smooth continuousOn_const
@@ -89,4 +92,4 @@ theorem IsMinimizingLine.busemann_laplacian_eq_zero
     le_antisymm hbp_le hbp_nonneg
   simpa only [bp] using hzero
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.IsMinimizingLine

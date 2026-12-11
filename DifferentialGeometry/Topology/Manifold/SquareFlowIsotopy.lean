@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.RelativeSquareFlow
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleDiffeomorph
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeBox
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.RelativeSquareFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
+
+public section
 
 noncomputable section
 open Set

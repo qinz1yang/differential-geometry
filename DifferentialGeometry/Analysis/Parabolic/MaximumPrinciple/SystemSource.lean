@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank.Interior
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+public section
 
 set_option autoImplicit false
 
@@ -72,30 +75,29 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t < T) (x y : M) :
     Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ∀ z, FiniteDimensional ℝ (V z) :=
     fun z => VectorBundle.finiteDimensional ℝ F V z
   have hT : 0 < T := (hs.trans_lt hst).trans ht
   have hspread : ∀ {a b : ℝ}, 0 < a → a < b → b < T → ∀ z w,
       Module.finrank ℝ (A a z).range ≤ Module.finrank ℝ (A b w).range := by
     intro a b ha hab hb z w
-    let D := (RealTimeInterval.closedOpen 0 T hT).timeShift a
-    let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+    let D := (TimeInterval.RealTimeInterval.closedOpen 0 T hT).timeShift a
+    let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
       { metric := fun q => g (q + a)
-        connection := fun q => LeviCivita (g (q + a))
+        connection := fun q => leviCivitaConnection (g (q + a))
         metricCompatible := fun q => by
-          rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-          exact leviCivitaConnectionOfMetric_isMetricCompatible (g (q + a)) }
+          exact leviCivitaConnection_isMetricCompatible (g (q + a)) }
     have hshift : ContMDiff (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
         (fun p : ℝ × M => (p.1 + a, p.2)) :=
       (contMDiff_fst.add contMDiff_const).prodMk contMDiff_snd
-    have hgshift : MetricFamilySmoothOn (I := I) (M := M) D G.metric := by
-      apply metricFamilySmoothOn_of_contMDiffOn
+    have hgshift : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric := by
+      apply DifferentialGeometry.Geometry.Metric.Family.metricFamilySmoothOn_of_contMDiffOn
       exact hg.comp hshift.contMDiffOn (fun p hp => ⟨hp.1, hp.2⟩)
     have hshiftmem {q : ℝ} (hq : q ∈ Ico 0 (T - a)) : q + a ∈ Ioo 0 T := by
       constructor <;> linarith [hq.1, hq.2]
@@ -129,7 +131,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn
         HasDerivAt (fun r => A (r + a) v)
           (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov (q + a))
               (fun w => A (q + a) w) v +
-            HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+            HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
               (cov (q + a)) (cov (q + a)) (fun w => A (q + a) w) v (X (q + a) v) +
             reaction (q + a) v (A (q + a) v)) q := by
       intro q hq v
@@ -210,7 +212,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_contMDiffOn
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
  :
@@ -289,7 +291,7 @@ theorem rank_finite_interval_partition_of_contMDiffOn
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b < T) :
@@ -363,25 +365,24 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) (x y : M) :
     Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range := by
   classical
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let _ : ∀ z, FiniteDimensional ℝ (V z) :=
     fun z => VectorBundle.finiteDimensional ℝ F V z
   let _ : IsContinuousRiemannianBundle F V :=
     IsContMDiffRiemannianBundle.isContinuousRiemannianBundle (I := I) (n := ∞)
   have hT : 0 < T := (hs.trans_lt hst).trans_le ht
   have hmid : T / 2 ∈ Ioo 0 T := ⟨half_pos hT, half_lt_self hT⟩
-  let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ :=
     { metric := g
-      connection := fun q => LeviCivita (g q)
+      connection := fun q => leviCivitaConnection (g q)
       metricCompatible := fun q => by
-        rw [LeviCivita_eq_leviCivitaConnectionOfMetric]
-        exact leviCivitaConnectionOfMetric_isMetricCompatible (g q) }
+        exact leviCivitaConnection_isMetricCompatible (g q) }
   let A' : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun z : M ↦ V z →L[ℝ] V z)⟯ :=
     fun q => if q ∈ Icc 0 T then A q else 0
   have hAeq : ∀ q ∈ Icc 0 T, A' q = A q := fun _ hq => ite_eq_left hq
@@ -391,7 +392,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     by_cases hq : q ∈ Icc 0 T
     · rw [hAeq q hq]
       exact (hApos q hq z).isSymmetric
-    · simp only [A', ite_eq_right hq]
+    · rw [show A' q = 0 from ite_eq_right hq]
       change (0 : V z →ₗ[ℝ] V z).IsSymmetric
       exact LinearMap.IsSymmetric.zero
   have hApos' : ∀ q ∈ Icc 0 T, ∀ z, (A' q z).IsPositive := by
@@ -426,9 +427,11 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
   have hnull : ∀ q z, satisfiesNullEigenvectorCondition (reaction' q z) := by
     intro q z
     by_cases hq : q ∈ Ioo 0 T
-    · simpa only [reaction', ite_eq_left hq] using hreactionNull q hq z
-    · intro B hB v hv
-      simp only [reaction', ite_eq_right hq, zero_apply, inner_zero_left, le_refl]
+    · rw [show reaction' q z = reaction q z from ite_eq_left hq]
+      exact hreactionNull q hq z
+    · rw [show reaction' q z = (fun _ => 0) from ite_eq_right hq]
+      intro B hB v hv
+      simp only [zero_apply, inner_zero_left, le_refl]
   have hlip : ∀ {a b : ℝ}, 0 ≤ a → a < b → b ≤ T →
       ∀ {K : Set M}, IsCompact K → ∀ R, ∃ Klip : NNReal,
         ∀ q ∈ Ioc a b, ∀ z ∈ K, LipschitzOnWith Klip (reaction' q z)
@@ -440,7 +443,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     refine ⟨Klip, ?_⟩
     intro q hq z hz
     by_cases hqT : q ∈ Ioo 0 T
-    · simp only [reaction', ite_eq_left hqT]
+    · rw [show reaction' q z = reaction q z from ite_eq_left hqT]
       apply LipschitzOnWith.of_dist_le_mul
       intro B hB C hC
       rw [dist_eq_norm, dist_eq_norm]
@@ -448,14 +451,14 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
       rw [hcoe]
       exact hbound q ⟨hq.1.le, hq.2⟩ z hz B C hB.1.isSymmetric hC.1.isSymmetric
         (hB.2.trans (le_max_left _ _)) (hC.2.trans (le_max_left _ _))
-    · simpa only [reaction', ite_eq_right hqT] using
-        (LipschitzWith.const (0 : V z →L[ℝ] V z)).weaken
+    · rw [show reaction' q z = (fun _ => 0) from ite_eq_right hqT]
+      exact (LipschitzWith.const (0 : V z →L[ℝ] V z)).weaken
           (show (0 : NNReal) ≤ Klip from zero_le) |>.lipschitzOnWith
   have hevol : ∀ q ∈ Ioo 0 T, ∀ z,
       HasDerivAt (fun r => A' r z)
         (rawBundleEndomorphismConnLap (I := I) (G.metric q) (cov' q)
             (fun w => A' q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov' q) (cov' q) (fun w => A' q w) z (X q z) +
           reaction' q z (A' q z)) q := by
     intro q hq z
@@ -463,26 +466,26 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     have hev : (fun r => A' r z) =ᶠ[𝓝 q] (fun r => A r z) := by
       filter_upwards [isOpen_Ioo.mem_nhds hq] with r hr
       rw [hAeq r ⟨hr.1.le, hr.2.le⟩]
-    simpa only [G, hAeq q hq', cov', reaction', ite_eq_left hq] using
-      (hevolution q hq z).congr_of_eventuallyEq hev
+    rw [hAeq q hq', show cov' q = cov q from ite_eq_left hq,
+      show reaction' q z = reaction q z from ite_eq_left hq]
+    exact (hevolution q hq z).congr_of_eventuallyEq hev
   have hbound : ∀ {a b : ℝ}, 0 ≤ a → a < b → b ≤ T → ∀ {K : Set M},
       IsCompact K → ∃ R, ∀ q ∈ Icc a b, ∀ z ∈ K, ‖A' q z‖ ≤ R := by
     intro a b ha hab hb K hK
     obtain ⟨R, -, hR⟩ := (isCompact_Icc.prod hK).exists_hom_bundle_opNorm_bound
       (hAcont'.mono fun p hp => ⟨⟨ha.trans hp.1.1, hp.1.2.trans hb⟩, mem_univ p.2⟩)
     exact ⟨R, fun q hq z hz => hR (q, z) ⟨hq, hz⟩⟩
-  have hmain := finrank_range_le_at_later_time_of_interior_evolution
+  rw [← hAeq s ⟨hs, hst.le.trans ht⟩, ← hAeq t ⟨hs.trans hst.le, ht⟩]
+  exact finrank_range_le_at_later_time_of_interior_evolution
     G cov' hcov' hT A' hAsymm' hApos'
     (fun k hk => hAcont'.lowerKyFanSum_bundle (fun p => hAsymm' p.1 p.2) hk)
     hbound X reaction' hnull hlip
-    (fun rho hrho => gradient_norm_sq_continuousOn_of_contMDiffOn g hg hrho)
+    (fun rho hrho => DifferentialGeometry.Geometry.Metric.Family.Regularity.gradient_norm_sq_continuousOn_of_contMDiffOn g hg hrho)
     (fun rho hrho => G.heatOperatorWithDrift_continuousOn_of_contMDiffOn
       hg (uniqueDiffOn_Icc hT) (fun _ _ => rfl) X hX hrho)
     (fun _ _ => rfl)
     (fun q hq z => (hevol q hq z).differentiableAt)
     (fun q hq z => (hevol q hq z).deriv) hs hst ht x y
-  rw [hAeq s ⟨hs, hst.le.trans ht⟩, hAeq t ⟨hs.trans hst.le, ht⟩] at hmain
-  exact hmain
 
 theorem finrank_range_spatially_constant_and_locally_constant_of_contMDiffOn_on_Icc
     [I.Boundaryless] [ConnectedSpace M]
@@ -523,7 +526,7 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_contMDiffOn_on_
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
  :
@@ -594,7 +597,7 @@ theorem rank_finite_interval_partition_of_contMDiffOn_on_Icc
       HasDerivAt (fun r ↦ A r z)
         (rawBundleEndomorphismConnLap (I := I) (g q) (cov q)
             (fun w ↦ A q w) z +
-          HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V
+          HomBundle.General.homBundleCovariantDerivativeGen I M F V F V
             (cov q) (cov q) (fun w ↦ A q w) z (X q z) +
           reaction q z (A q z)) q)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (hb : b ≤ T) :

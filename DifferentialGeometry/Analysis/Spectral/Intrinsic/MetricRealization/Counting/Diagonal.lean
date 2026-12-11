@@ -1,25 +1,52 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Weyl
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-open DifferentialGeometry.TensorMetric (tensorInnerPointwise)
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Weyl
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (tensorInnerPointwise)
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Spectral
-namespace MetricRealization
+namespace DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+
+
+
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,32 +58,30 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem smoothCcTensor_normSq_eq_integral
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) :
     ‖S‖ ^ 2 =
       ∫ x, tensorInnerPointwise (I := I) (M := M) g r s x (S.toFun x) (S.toFun x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [SmoothCcTensor.norm_def, tensorL2Norm_def,
-    Real.sq_sqrt (tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun)]
+  rw [SmoothCcTensor.norm_def, Integration.L2.Pairing.tensorL2Norm_def,
+    Real.sq_sqrt (Integration.L2.Pairing.tensorL2Inner_nonneg (I := I) (M := M) g r s S.toFun)]
   rfl
 
 theorem eigenvectorSmooth_norm_eq_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     ‖eigenvectorSmooth (I := I) (M := M) g r s i‖ = 1 := by
   have h_class : (eigenvectorSmooth (I := I) (M := M) g r s i :
-        TensorL2 r s g) =
-      tensorResolventEigenbasisVec (I := I) (M := M)
+        Integration.L2.Hilbert.TensorL2 r s g) =
+      Tensor.Spectrum.tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i :=
     eigenvectorSmooth_toL2 (I := I) (M := M) g r s i
-  have h_one := (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
+  have h_one := (Tensor.Spectrum.tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
     (g := g) (r := r) (s := s)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)).norm_eq_one i
   have h_coe : ‖(eigenvectorSmooth (I := I) (M := M) g r s i :
-        TensorL2 r s g)‖ =
+        Integration.L2.Hilbert.TensorL2 r s g)‖ =
       ‖eigenvectorSmooth (I := I) (M := M) g r s i‖ :=
     UniformSpace.Completion.norm_coe _
   rw [h_class, h_one] at h_coe
@@ -64,7 +89,7 @@ theorem eigenvectorSmooth_norm_eq_one
 
 theorem eigenvectorSmooth_integral_normSq_eq_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     ∫ x, tensorInnerPointwise (I := I) (M := M) g r s x
         ((eigenvectorSmooth (I := I) (M := M) g r s i).toFun x)
         ((eigenvectorSmooth (I := I) (M := M) g r s i).toFun x)
@@ -75,7 +100,7 @@ theorem eigenvectorSmooth_integral_normSq_eq_one
   rw [← h]; norm_num
 
 def diagonalKernel (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (F : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) (x : M) : ℝ :=
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)) (x : M) : ℝ :=
   ∑ i ∈ F,
     tensorInnerPointwise (I := I) (M := M) g r s x
       ((eigenvectorSmooth (I := I) (M := M) g r s i).toFun x)
@@ -83,7 +108,7 @@ def diagonalKernel (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 private lemma diagonalKernel_summand_integrable
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
+    (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s) :
     Integrable
       (fun x => tensorInnerPointwise (I := I) (M := M) g r s x
         ((eigenvectorSmooth (I := I) (M := M) g r s i).toFun x)
@@ -94,7 +119,7 @@ private lemma diagonalKernel_summand_integrable
 
 theorem finsetCard_eq_integral_diagonalKernel
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (F : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) :
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)) :
     (F.card : ℝ) =
       ∫ x, diagonalKernel (I := I) (M := M) g r s F x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
@@ -107,7 +132,7 @@ theorem finsetCard_eq_integral_diagonalKernel
 
 private lemma diagonalKernel_integrable
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (F : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)) :
+    (F : Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)) :
     Integrable (diagonalKernel (I := I) (M := M) g r s F)
       (riemannianVolumeMeasure (I := I) (M := M) g) := by
   have h : diagonalKernel (I := I) (M := M) g r s F =
@@ -122,9 +147,9 @@ private lemma diagonalKernel_integrable
 theorem eigenvalueCountingBound_of_pointwiseDiagonalKernelBound
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (q : ℕ) (B : ℝ) (hB : 0 ≤ B)
-    (count : ℝ → Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s))
-    (hmem : ∀ (Λ : ℝ) (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s),
-      1 + TensorEigenIdx.lambda (I := I) (M := M) i < Λ → i ∈ count Λ)
+    (count : ℝ → Finset (Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s))
+    (hmem : ∀ (Λ : ℝ) (i : Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx (I := I) (M := M) g r s),
+      1 + Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.TensorEigenIdx.lambda (I := I) (M := M) i < Λ → i ∈ count Λ)
     (hkernel : ∀ (Λ : ℝ) (x : M),
       diagonalKernel (I := I) (M := M) g r s (count Λ) x ≤ B * Λ ^ q) :
     EigenvalueCountingBound (I := I) (M := M) g r s := by
@@ -148,9 +173,9 @@ theorem eigenvalueCountingBound_of_pointwiseDiagonalKernelBound
   rw [MeasureTheory.integral_const, smul_eq_mul, ← hvol_def]
   ring
 
-end MetricRealization
-end Spectral
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting
 
 end

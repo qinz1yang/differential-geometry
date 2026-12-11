@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FactorTransferApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.DirectedSplittingCompatibility
+public import DifferentialGeometry.Geometry.Metric.Approximation.FactorTransferApproximation
+
+public section
 
 set_option autoImplicit false
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped Topology
 
 private theorem transverse_coordinates_dist_le
@@ -32,8 +36,8 @@ private theorem exists_compatibility_map_of_full_product_errors
     [MetricSpace Bᵢ] [MetricSpace B]
     {p : X} {aᵢ : Aᵢ} {a : A} {bᵢ : Bᵢ} {b : B}
     {j k : ℕ} {δ ν τ ε ρ : ℝ}
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), aᵢ)) δ)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), bᵢ)) ν)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), aᵢ)) δ)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), bᵢ)) ν)
     (g : PointedBallApprox aᵢ a (8 * (τ⁻¹ + 2)) ε)
     (h : PointedBallApprox bᵢ b (8 * (τ⁻¹ + 2)) ε)
     (eA : Y ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin j) × A))
@@ -51,7 +55,7 @@ private theorem exists_compatibility_map_of_full_product_errors
         (hb : dist (ψ.toFun x).snd bᵢ ≤ 8 * (τ⁻¹ + 2)),
         dist (WithLp.toLp 2 ((φ.toFun x).fst, g.toFun ⟨(φ.toFun x).snd, ha⟩)) (eA y) < ρ ∧
         dist (WithLp.toLp 2 ((ψ.toFun x).fst, h.toFun ⟨(ψ.toFun x).snd, hb⟩)) (eB y) < ρ) :
-    ∃ F : KleinerLottApprox
+    ∃ F : KleinerLottApproximation.KleinerLottApprox
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k - j))), bᵢ)) aᵢ τ,
       ∀ x ∈ ball p τ⁻¹,
         dist (WithLp.toLp 2 ((Q (ψ.toFun x).fst).fst,
@@ -125,11 +129,11 @@ private theorem exists_compatibility_map_of_full_product_errors
   change dist (WithLp.toLp 2 ((Q (ψ.toFun x).fst).fst, F.toFun z.val)) (φ.toFun x) < τ
   linarith
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
-open Set Filter Metric
+open Set Filter _root_.Metric
 open scoped Topology
 
 universe u v w z v' w'
@@ -140,11 +144,10 @@ variable [MetricSpace Y] [MetricSpace A] [MetricSpace B]
 variable {p : ∀ i, X i} {aᵢ : ∀ i, Aᵢ i} {bᵢ : ∀ i, Bᵢ i} {q : Y} {a : A} {b : B}
 variable {j k : ℕ} {δ ν R ε P α L β : ℕ → ℝ}
 
-
 theorem eventually_exists_compatibility_map_of_full_product_convergence
-    (φ : ∀ i, KleinerLottApprox (p i)
+    (φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i)
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), aᵢ i)) (δ i))
-    (ψ : ∀ i, KleinerLottApprox (p i)
+    (ψ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i)
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), bᵢ i)) (ν i))
     (hδ : Tendsto δ atTop (𝓝 0)) (hν : Tendsto ν atTop (𝓝 0))
     (f : ∀ i, PointedBallApprox (p i) q (R i) (ε i))
@@ -173,7 +176,7 @@ theorem eventually_exists_compatibility_map_of_full_product_convergence
     (hfactor : ∀ y, eA y = WithLp.toLp 2 ((Q (eB y).fst).fst,
       H (WithLp.toLp 2 ((Q (eB y).fst).snd, (eB y).snd))))
     {τ : ℝ} (hτ : 0 < τ) (hτone : τ < 1) :
-    ∀ᶠ i in atTop, ∃ F : KleinerLottApprox
+    ∀ᶠ i in atTop, ∃ F : KleinerLottApproximation.KleinerLottApprox
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k - j))), bᵢ i)) (aᵢ i) τ,
       ∀ x ∈ ball (p i) τ⁻¹,
         dist (WithLp.toLp 2 ((Q ((ψ i).toFun x).fst).fst,
@@ -213,11 +216,10 @@ theorem eventually_exists_compatibility_map_of_full_product_convergence
       (h i).toFun ⟨((ψ i).toFun x).snd, hb.trans hiL⟩)) (eB ((f i).toFun xx)) < e
     exact hB.2 _
 
-
 theorem eventually_splittingCompatible_of_full_product_convergence
-    (φ : ∀ i, KleinerLottApprox (p i)
+    (φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i)
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), aᵢ i)) (δ i))
-    (ψ : ∀ i, KleinerLottApprox (p i)
+    (ψ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i)
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), bᵢ i)) (ν i))
     (hδ : Tendsto δ atTop (𝓝 0)) (hν : Tendsto ν atTop (𝓝 0))
     (f : ∀ i, PointedBallApprox (p i) q (R i) (ε i))
@@ -254,4 +256,4 @@ theorem eventually_splittingCompatible_of_full_product_convergence
   intro x hx
   exact (hF x hx).le
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

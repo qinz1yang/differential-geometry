@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+
+public section
 
 set_option autoImplicit false
 
@@ -54,7 +59,7 @@ section TargetFlow
 
 variable [J.Boundaryless] [IsManifold J ∞ N] [T2Space N]
 
-theorem curveAt_map_of_mfderiv_eq
+private theorem curveAt_map_of_mfderiv_eq
     (hf : ContMDiff I J 1 f)
     (hX : ∀ x, ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ X)
     (hZ : ∀ y, ∃ γ, γ 0 = y ∧ IsMIntegralCurve γ Z)
@@ -74,29 +79,12 @@ theorem curveAt_map_of_mfderiv_eq
 
 end TargetFlow
 
-section IdentityRegression
-
-variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-
-theorem curveAt_map_id
-    (hX : ∀ x, ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ X)
-    (hXsmooth : ContMDiff I I.tangent 1
-      (fun x : M ↦ (⟨x, X x⟩ : TangentBundle I M)))
-    (x : M) (t : ℝ) :
-    (id : M → M) (curveAt X hX x t) =
-      curveAt X hX ((id : M → M) x) t := by
-  exact curveAt_map_of_mfderiv_eq (I := I) (J := I)
-    (f := id) (X := X) (Z := X) contMDiff_id hX hX hXsmooth
-    (by intro y; simp [mfderiv_id]) x t
-
-end IdentityRegression
-
 section CompactSupportFlow
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
 
-noncomputable def compactSupportFlowDiffeomorph
+@[expose] noncomputable def compactSupportFlowDiffeomorph
     (V : (x : M) → TangentSpace I x)
     (hV : ContMDiff I I.tangent ∞
       (fun x : M ↦ (⟨x, V x⟩ : TangentBundle I M)))
@@ -235,5 +223,15 @@ theorem compactSupportFlowDiffeomorph_map_of_mfderiv_eq
     (hZ.of_le (by norm_num)) hrel x t
 
 end CompactSupportRelatedFlow
+
+theorem compactSupportFlowDiffeomorph_eq_compactSupportFlow {E H M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] (v : (x : M) → TangentSpace I x)
+    (hv : ContMDiff I I.tangent ∞ (fun x : M ↦ (⟨x, v x⟩ : TangentBundle I M)))
+    (hsupp : IsCompact (tsupport v)) (t : ℝ) (x : M) :
+    compactSupportFlowDiffeomorph v hv hsupp t x =
+      Diffeomorph.compactSupportFlow v hv hsupp t x :=
+  rfl
 
 end DifferentialGeometry.Topology.Ehresmann

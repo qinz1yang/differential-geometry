@@ -1,0 +1,713 @@
+module
+
+public import DifferentialGeometry.Analysis.Estimates.TwoIndex
+public import DifferentialGeometry.Geometry.Connection.Convergence.IteratedTensorComparison
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.Geometry.Connection
+
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor
+open DifferentialGeometry.Geometry.Coordinates.Connection
+open DifferentialGeometry.Analysis.Estimates.IteratedCovariant
+
+open scoped Manifold ContDiff BigOperators
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable [IsManifold I 1 M] [IsManifold I 2 M]
+variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
+
+variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+
+omit [I.Boundaryless] [SigmaCompactSpace M] in
+theorem connection_difference_component_bound_in_frame {u : Set M} (hu : IsOpen u)
+    (gRef : SmoothRiemannianMetric I M)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u)
+    (hframeS : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
+      (fun y => christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+        frame hframe y d i j) u)
+    (C0 K : Real) (m : ℕ) :
+    ∀ (g : SmoothRiemannianMetric I M),
+      (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
+        (fun y => christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+          frame hframe y d i j) u) →
+      (∀ k : Fin (1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
+        (fun y => frameComp0S (I := I) (metricTensorField (I := I) g) frame y k) u) →
+    ∀ (Ginv : M → (Fin (1 + 1) → Idx) → Real),
+      (∀ x ∈ u, ∀ c e : Idx,
+        (∑ l : Idx, frameComp0S (I := I) (metricTensorField (I := I) g) frame x
+            (Fin.snoc (fun _ : Fin 1 => l) c) *
+          Ginv x (Fin.snoc (fun _ : Fin 1 => e) l)) = if c = e then 1 else 0) →
+      (∀ x ∈ u, compL2 (Ginv x) ≤ C0) →
+      (∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ m →
+        compL2 (iterCovComp (I := I) frame
+          (fun z => christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+            frame hframe z)
+          (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ K) →
+      ∀ x ∈ u,
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame
+        (fun z => christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+          frame hframe z)
+        (Metric.Convergence.christoffelDifferenceField
+          (fun z => christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+            frame hframe z)
+          (fun z => christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+            frame hframe z)) m x) ≤
+        Metric.Convergence.inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m * (1 + compL2 (iterCovComp (I := I) frame
+          (fun z => christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+            frame hframe z)
+          (frameComp0S (I := I) (metricTensorField (I := I) g) frame) (m + 1) x)) := by
+  classical
+  intro g hchrG hgsm Ginv hinv hGinv hK
+  have hDsm : ∀ k : Fin (2 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
+      (fun y => Metric.Convergence.christoffelDifferenceField
+        (fun z => christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+          frame hframe z)
+        (fun z => christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+          frame hframe z) y k) u :=
+    fun k => (hchrG _ _ _).sub (hchrH _ _ _)
+  have hmain := Metric.Convergence.iterated_covariant_tensor_bound_of_koszul_contraction hu frame
+    (fun z => christoffelSymbolInFrame
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+      frame hframe z) hframeS hchrH
+    (1 / 2) (1 / 2) (-(1 / 2))
+    (Equiv.refl (Fin 3)) (Equiv.swap (0 : Fin 3) 1) ((finRotate 3).symm)
+    C0 K m (frameComp0S (I := I) (metricTensorField (I := I) g) frame) hgsm Ginv
+    (Metric.Convergence.christoffelDifferenceField
+      (fun z => christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+        frame hframe z)
+      (fun z => christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+        frame hframe z)) hDsm hinv
+    (fun y hy => Metric.Convergence.christoffel_difference_contraction_eq_of_levi_civita hu g gRef frame hframe y hy)
+    hGinv hK
+  have hKR : |(1 / 2 : Real)| + |(1 / 2 : Real)| + |(-(1 / 2 : Real))| = 3 / 2 := by
+    norm_num
+  simpa only [hKR] using hmain
+
+omit [I.Boundaryless] [SigmaCompactSpace M] in
+theorem exists_connection_difference_component_bound_in_frame {u : Set M} (hu : IsOpen u)
+    (gRef : SmoothRiemannianMetric I M)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame u)
+    (hframeS : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
+      (fun y => christoffelSymbolInFrame
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+        frame hframe y d i j) u)
+    (C0 K : Real) (m : ℕ) :
+    ∃ C, 0 ≤ C ∧
+      ∀ (g : SmoothRiemannianMetric I M),
+        (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
+          (fun y => christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+            frame hframe y d i j) u) →
+        (∀ k : Fin (1 + 1) → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞
+          (fun y => frameComp0S (I := I) (metricTensorField (I := I) g) frame y k) u) →
+      ∀ (Ginv : M → (Fin (1 + 1) → Idx) → Real),
+        (∀ x ∈ u, ∀ c e : Idx,
+          (∑ l : Idx, frameComp0S (I := I) (metricTensorField (I := I) g) frame x
+              (Fin.snoc (fun _ : Fin 1 => l) c) *
+            Ginv x (Fin.snoc (fun _ : Fin 1 => e) l)) = if c = e then 1 else 0) →
+        (∀ x ∈ u, compL2 (Ginv x) ≤ C0) →
+        (∀ x ∈ u, ∀ j, 1 ≤ j → j ≤ m →
+          compL2 (iterCovComp (I := I) frame
+            (fun z => christoffelSymbolInFrame
+              (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+              frame hframe z)
+            (frameComp0S (I := I) (metricTensorField (I := I) g) frame) j x) ≤ K) →
+        ∀ x ∈ u,
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame
+        (fun z => christoffelSymbolInFrame
+          (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+          frame hframe z)
+        (Metric.Convergence.christoffelDifferenceField
+          (fun z => christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g)
+            frame hframe z)
+          (fun z => christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+            frame hframe z)) m x) ≤
+        C * (1 + compL2 (iterCovComp (I := I) frame
+          (fun z => christoffelSymbolInFrame
+            (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) gRef)
+            frame hframe z)
+          (frameComp0S (I := I) (metricTensorField (I := I) g) frame) (m + 1) x)) := by
+  exact ⟨Metric.Convergence.inverseContractionAffineRecurrenceConstant C0 (3 / 2) K m, Metric.Convergence.inverse_contraction_affine_recurrence_constant_nonneg C0 (3 / 2) K m,
+    connection_difference_component_bound_in_frame hu gRef frame hframe hframeS hchrH C0 K m⟩
+
+omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
+    [DecidableEq Idx] in
+theorem mixed_oneStep_top {r : ℕ} {u : Set M} (hu : IsOpen u)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (chrG chrH : M → Idx → Idx → Idx → Real)
+    (hframe : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrG : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrG y d i j) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrH y d i j) u)
+    (X : M → (Fin r → Idx) → Real)
+    (hX : ∀ k : Fin r → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => X y k) u)
+    (B : ℕ → Real) (hB : ∀ i : ℕ, 0 ≤ B i)
+    (k : ℕ)
+    (hDbound : ∀ c : ℕ, c < k → ∀ z ∈ u,
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c)
+    {x : M} (hx : x ∈ u) :
+    compL2 (iterCovComp (I := I) frame chrH X (k + 1) x) ≤
+      compL2 (iterCovComp (I := I) frame chrH
+          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
+      (r : Real) * compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) k x) *
+        compL2 (X x) +
+      oneStepConst B k r *
+        ∑ j ∈ Finset.range (k + 1),
+          compL2 (iterCovComp (I := I) frame chrH X j x) := by
+  have h := DifferentialGeometry.Geometry.Connection.iterCov_succ_le_of_connection_change_tower_lt_top
+    hu frame chrG chrH hframe hchrG hchrH X hX B hB 1 zero_le_one k
+    (fun c hc z hz => by rw [mul_one]; exact hDbound c hc z hz) hx
+  have h' : compL2 (iterCovComp (I := I) frame chrH X (k + 1) x) ≤
+      compL2 (iterCovComp (I := I) frame chrH
+          (fun y => iterCovComp (I := I) frame chrG X 1 y) k x) +
+        (r : Real) * compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+          (Metric.Convergence.christoffelDifferenceField chrG chrH) k x) * compL2 (X x) +
+        (r : Real) * (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) *
+          ∑ j ∈ Finset.range (k + 1),
+            compL2 (iterCovComp (I := I) frame chrH X j x) := by
+    simpa only [one_mul] using h
+  have hmono : (r : Real) * (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) *
+        ∑ j ∈ Finset.range (k + 1),
+          compL2 (iterCovComp (I := I) frame chrH X j x) ≤
+      oneStepConst B k r *
+        ∑ j ∈ Finset.range (k + 1),
+          compL2 (iterCovComp (I := I) frame chrH X j x) := by
+    rw [oneStepConst]
+    have hsum_le : (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) ≤
+        ∑ c ∈ Finset.range (k + 1), (k.choose c : Real) * B c :=
+      Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.range_subset_range.mpr (Nat.le_succ k))
+        (fun c _ _ => mul_nonneg (Nat.cast_nonneg _) (hB c))
+    have hfac : (r : Real) * (∑ c ∈ Finset.range k, (k.choose c : Real) * B c) ≤
+        (r : Real) * (∑ c ∈ Finset.range (k + 1), (k.choose c : Real) * B c) :=
+      mul_le_mul_of_nonneg_left hsum_le (Nat.cast_nonneg r)
+    exact mul_le_mul_of_nonneg_right hfac
+      (Finset.sum_nonneg fun j _ => compL2_nonneg _)
+  linarith [h', hmono]
+
+noncomputable def twoIndexRecurrenceUniformBound (L : ℕ) (A : ℕ → Real) (K : Real) : Real :=
+  Classical.choose <|
+    Analysis.exists_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
+      (max K 0) (le_max_right K 0)
+
+theorem two_index_recurrence_uniform_bound_nonneg (L : ℕ) (A : ℕ → Real) (K : Real) :
+    0 ≤ twoIndexRecurrenceUniformBound L A K :=
+  (Classical.choose_spec <|
+    Analysis.exists_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
+      (max K 0) (le_max_right K 0)).1
+
+theorem two_index_recurrence_uniform_bound_spec (L : ℕ) (A : ℕ → Real) (hA : ∀ n : ℕ, 0 ≤ A n)
+    (K : Real) (hK0 : 0 ≤ K)
+    (W : ℕ → ℕ → Real) (hW0 : ∀ i k, 0 ≤ W i k)
+    (hBase : ∀ i, i ≤ L → W i 0 ≤ K)
+    (hOne : ∀ i k, i + k + 1 ≤ L →
+      W i (k + 1) ≤ W (i + 1) k + A k * ∑ j ∈ Finset.range (k + 1), W i j) :
+    ∀ i k, i + k ≤ L → W i k ≤ twoIndexRecurrenceUniformBound L A K := by
+  have hAmax : ∀ n, max (A n) 0 = A n := fun n => max_eq_left (hA n)
+  have hKmax : max K 0 = K := max_eq_left hK0
+  have hBase' : ∀ i, i ≤ L → W i 0 ≤ max K 0 := by
+    intro i hi
+    simpa only [hKmax] using hBase i hi
+  have hOne' : ∀ i k, i + k + 1 ≤ L →
+      W i (k + 1) ≤
+        W (i + 1) k + max (A k) 0 * ∑ j ∈ Finset.range (k + 1), W i j := by
+    intro i k hik
+    simpa only [hAmax] using hOne i k hik
+  simpa only [twoIndexRecurrenceUniformBound] using
+    (Classical.choose_spec <|
+      Analysis.exists_uniform_bound_of_two_index_recurrence L (fun n => max (A n) 0) (fun n => le_max_right (A n) 0)
+        (max K 0) (le_max_right K 0)).2 W hW0 hBase' hOne'
+
+omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
+    [DecidableEq Idx] in
+theorem mixed_covariant_component_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (chrH : M → Idx → Idx → Idx → Real)
+    (hframe : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrH y d i j) u)
+    (B : ℕ → Real) (hB : ∀ n : ℕ, 0 ≤ B n)
+    (L : ℕ) (K : Real) (hK0 : 0 ≤ K) :
+    ∀ (chrG : M → Idx → Idx → Idx → Real),
+      (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrG y d i j) u) →
+    ∀ (T : M → (Fin r₀ → Idx) → Real),
+      (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
+      (∀ c : ℕ, c < L → ∀ z ∈ u,
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+      (∀ z ∈ u, ∀ s : ℕ, s ≤ L →
+        compL2 (iterCovComp (I := I) frame chrG T s z) ≤ K) →
+      ∀ x ∈ u, ∀ b a : ℕ, a + b ≤ L →
+        compL2 (iterCovComp (I := I) frame chrH
+          (iterCovComp (I := I) frame chrG T b) a x) ≤
+            twoIndexRecurrenceUniformBound L (fun k => oneStepConst B k (r₀ + L)) K := by
+  classical
+  intro chrG hchrG T hT hDbound hShi x hx b a hab
+  have hX_sm : ∀ i : ℕ, ∀ kk : Fin (r₀ + i) → Idx,
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => iterCovComp (I := I) frame chrG T i y kk) u :=
+    fun i => Metric.Convergence.iterCovComp_contMDiffOn hu frame chrG T hframe hchrG hT i
+  have hbase : ∀ i : ℕ, i ≤ L →
+      compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T i) 0 x) ≤ K :=
+    fun i hi => hShi x hx i hi
+  have hone : ∀ i k : ℕ, i + k + 1 ≤ L →
+      compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T i) (k + 1) x) ≤
+      compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T (i + 1)) k x) +
+      oneStepConst B k (r₀ + L) *
+        ∑ j ∈ Finset.range (k + 1),
+          compL2 (iterCovComp (I := I) frame chrH
+            (iterCovComp (I := I) frame chrG T i) j x) := by
+    intro i k hik
+    have hrev : compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T i) (k + 1) x) ≤
+        compL2 (iterCovComp (I := I) frame chrH
+          (iterCovComp (I := I) frame chrG T (i + 1)) k x) +
+        1 * oneStepConst B k (r₀ + i) *
+          ∑ j ∈ Finset.range (k + 1),
+            compL2 (iterCovComp (I := I) frame chrH
+              (iterCovComp (I := I) frame chrG T i) j x) :=
+      DifferentialGeometry.Geometry.Connection.iterCov_succ_le_of_connection_change_tower_le
+        hu frame chrG chrH hframe hchrG hchrH
+        (iterCovComp (I := I) frame chrG T i) (hX_sm i) B hB 1 zero_le_one k
+        (fun c hck z hz => by rw [mul_one]; exact hDbound c (by omega) z hz) hx
+    have hS0 : (0 : Real) ≤ ∑ a' ∈ Finset.range (k + 1), (k.choose a' : Real) * B a' :=
+      Finset.sum_nonneg fun a' _ => mul_nonneg (Nat.cast_nonneg _) (hB a')
+    have hmono : oneStepConst B k (r₀ + i) ≤ oneStepConst B k (r₀ + L) := by
+      have hcast : ((r₀ + i : ℕ) : Real) ≤ ((r₀ + L : ℕ) : Real) := by
+        exact_mod_cast Nat.add_le_add_left (show i ≤ L by omega) r₀
+      calc oneStepConst B k (r₀ + i)
+          = ((r₀ + i : ℕ) : Real) *
+              ∑ a' ∈ Finset.range (k + 1), (k.choose a' : Real) * B a' := rfl
+        _ ≤ ((r₀ + L : ℕ) : Real) *
+              ∑ a' ∈ Finset.range (k + 1), (k.choose a' : Real) * B a' :=
+            mul_le_mul_of_nonneg_right hcast hS0
+        _ = oneStepConst B k (r₀ + L) := rfl
+    have hSig0 : (0 : Real) ≤ ∑ j ∈ Finset.range (k + 1),
+        compL2 (iterCovComp (I := I) frame chrH
+          (iterCovComp (I := I) frame chrG T i) j x) :=
+      Finset.sum_nonneg fun j _ => compL2_nonneg _
+    have hconst : 1 * oneStepConst B k (r₀ + i) *
+        (∑ j ∈ Finset.range (k + 1),
+          compL2 (iterCovComp (I := I) frame chrH
+            (iterCovComp (I := I) frame chrG T i) j x)) ≤
+        oneStepConst B k (r₀ + L) *
+        ∑ j ∈ Finset.range (k + 1),
+          compL2 (iterCovComp (I := I) frame chrH
+            (iterCovComp (I := I) frame chrG T i) j x) := by
+      rw [one_mul]
+      exact mul_le_mul_of_nonneg_right hmono hSig0
+    linarith
+  exact two_index_recurrence_uniform_bound_spec L (fun k => oneStepConst B k (r₀ + L))
+    (fun k => oneStepConst_nonneg hB k (r₀ + L)) K hK0
+    (fun i k => compL2 (iterCovComp (I := I) frame chrH
+      (iterCovComp (I := I) frame chrG T i) k x))
+    (fun i k => compL2_nonneg _) hbase hone b a (by omega)
+
+omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
+    [DecidableEq Idx] in
+theorem exists_mixed_covariant_component_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (chrH : M → Idx → Idx → Idx → Real)
+    (hframe : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrH y d i j) u)
+    (B : ℕ → Real) (hB : ∀ n : ℕ, 0 ≤ B n)
+    (L : ℕ) (K : Real) (hK0 : 0 ≤ K) :
+    ∃ C, 0 ≤ C ∧
+      ∀ (chrG : M → Idx → Idx → Idx → Real),
+        (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrG y d i j) u) →
+      ∀ (T : M → (Fin r₀ → Idx) → Real),
+        (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
+        (∀ c : ℕ, c < L → ∀ z ∈ u,
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+        (∀ z ∈ u, ∀ s : ℕ, s ≤ L →
+          compL2 (iterCovComp (I := I) frame chrG T s z) ≤ K) →
+        ∀ x ∈ u, ∀ b a : ℕ, a + b ≤ L →
+          compL2 (iterCovComp (I := I) frame chrH
+            (iterCovComp (I := I) frame chrG T b) a x) ≤ C := by
+  exact ⟨twoIndexRecurrenceUniformBound L (fun k => oneStepConst B k (r₀ + L)) K,
+    two_index_recurrence_uniform_bound_nonneg L (fun k => oneStepConst B k (r₀ + L)) K,
+    mixed_covariant_component_bound hu frame chrH hframe hchrH B hB L K hK0⟩
+
+def mixedDescentConst (r₀ N : ℕ) (B : ℕ → Real) (C₂ K : Real) : Real :=
+  K + (N : Real) *
+    ((((r₀ + N : ℕ) : Real) * (1 + ∑ c ∈ Finset.range N, B c) * C₂) +
+      (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂))
+
+theorem mixedDescentConst_nonneg {r₀ N : ℕ} {B : ℕ → Real} {C₂ K : Real}
+    (hB : ∀ n, 0 ≤ B n) (hC₂ : 0 ≤ C₂) (hK : 0 ≤ K) :
+    0 ≤ mixedDescentConst r₀ N B C₂ K := by
+  have hBsum : (0 : Real) ≤ ∑ c ∈ Finset.range N, B c :=
+    Finset.sum_nonneg fun c _ => hB c
+  have hOS : (0 : Real) ≤ ∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N) :=
+    Finset.sum_nonneg fun k _ => oneStepConst_nonneg hB k _
+  rw [mixedDescentConst]
+  exact add_nonneg hK (mul_nonneg (Nat.cast_nonneg N)
+    (add_nonneg
+      (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (by linarith)) hC₂)
+      (mul_nonneg hOS (mul_nonneg (Nat.cast_nonneg N) hC₂))))
+
+omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
+    [DecidableEq Idx] in
+theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (chrH : M → Idx → Idx → Idx → Real)
+    (hframe : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrH y d i j) u)
+    (B : ℕ → Real) (hB : ∀ n : ℕ, 0 ≤ B n)
+    (N : ℕ) (hN : 1 ≤ N)
+    (C₂ : Real) (hC₂0 : 0 ≤ C₂)
+    (K : Real) (hK0 : 0 ≤ K) :
+    ∀ (chrG : M → Idx → Idx → Idx → Real),
+      (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrG y d i j) u) →
+    ∀ (T : M → (Fin r₀ → Idx) → Real),
+      (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
+      (∀ c : ℕ, c + 1 < N → ∀ z ∈ u,
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+      (∀ z ∈ u, ∀ b a : ℕ, a + b ≤ N - 1 →
+        compL2 (iterCovComp (I := I) frame chrH
+          (iterCovComp (I := I) frame chrG T b) a z) ≤ C₂) →
+      (∀ z ∈ u, compL2 (iterCovComp (I := I) frame chrG T N z) ≤ K) →
+      ∀ x ∈ u,
+        compL2 (iterCovComp (I := I) frame chrH T N x) ≤
+          mixedDescentConst r₀ N B C₂ K *
+            (1 + compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+              (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x)) := by
+  classical
+  have hBmax0 : (0 : Real) ≤ ∑ c ∈ Finset.range N, B c :=
+    Finset.sum_nonneg fun c _ => hB c
+  have hOS0 : (0 : Real) ≤ ∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N) :=
+    Finset.sum_nonneg fun k _ => oneStepConst_nonneg hB k _
+  intro chrG hchrG T hT hDlow hmix hShiN x hx
+  have hX_sm : ∀ i : ℕ, ∀ kk : Fin (r₀ + i) → Idx,
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => iterCovComp (I := I) frame chrG T i y kk) u :=
+    fun i => Metric.Convergence.iterCovComp_contMDiffOn hu frame chrG T hframe hchrG hT i
+  have hd0 : (0 : Real) ≤ compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+      (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) := compL2_nonneg _
+  have hstep : ∀ i, i < N →
+      compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T i) (N - i) x) ≤
+      compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T (i + 1)) (N - (i + 1)) x) +
+      (((r₀ + N : ℕ) : Real) *
+          (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
+            ∑ c ∈ Finset.range N, B c) * C₂ +
+        (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)) := by
+    intro i hi
+    have e1 : N - i = (N - i - 1) + 1 := by omega
+    have e2 : N - (i + 1) = N - i - 1 := by omega
+    rw [e1, e2]
+    have htop : compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T i) ((N - i - 1) + 1) x) ≤
+        compL2 (iterCovComp (I := I) frame chrH
+          (iterCovComp (I := I) frame chrG T (i + 1)) (N - i - 1) x) +
+        ((r₀ + i : ℕ) : Real) *
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - i - 1) x) *
+          compL2 (iterCovComp (I := I) frame chrG T i x) +
+        oneStepConst B (N - i - 1) (r₀ + i) *
+          ∑ j ∈ Finset.range ((N - i - 1) + 1),
+            compL2 (iterCovComp (I := I) frame chrH
+              (iterCovComp (I := I) frame chrG T i) j x) :=
+      mixed_oneStep_top hu frame chrG chrH hframe hchrG hchrH
+        (iterCovComp (I := I) frame chrG T i) (hX_sm i) B hB (N - i - 1)
+        (fun c hc z hz => hDlow c (by omega) z hz) hx
+    have hDfac : compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+        (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - i - 1) x) ≤
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
+          ∑ c ∈ Finset.range N, B c := by
+      by_cases hi0 : i = 0
+      · subst hi0
+        have he : compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+            (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 0 - 1) x) =
+            compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) := rfl
+        rw [he]
+        linarith
+      · have hDle := hDlow (N - i - 1) (by omega) x hx
+        have hBle : B (N - i - 1) ≤ ∑ c ∈ Finset.range N, B c :=
+          Finset.single_le_sum (f := fun c => B c) (fun c _ => hB c)
+            (Finset.mem_range.mpr (by omega))
+        linarith
+    have hXi : compL2 (iterCovComp (I := I) frame chrG T i x) ≤ C₂ :=
+      hmix x hx i 0 (by omega)
+    have hcast : ((r₀ + i : ℕ) : Real) ≤ ((r₀ + N : ℕ) : Real) := by
+      exact_mod_cast Nat.add_le_add_left (le_of_lt hi) r₀
+    have hmid : ((r₀ + i : ℕ) : Real) *
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - i - 1) x) *
+        compL2 (iterCovComp (I := I) frame chrG T i x) ≤
+        ((r₀ + N : ℕ) : Real) *
+          (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
+            ∑ c ∈ Finset.range N, B c) * C₂ := by
+      have h12 : ((r₀ + i : ℕ) : Real) *
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - i - 1) x) ≤
+          ((r₀ + N : ℕ) : Real) *
+            (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
+              ∑ c ∈ Finset.range N, B c) :=
+        mul_le_mul hcast hDfac (compL2_nonneg _) (Nat.cast_nonneg _)
+      exact mul_le_mul h12 hXi (compL2_nonneg _)
+        (mul_nonneg (Nat.cast_nonneg _) (by linarith))
+    have hSum : (∑ j ∈ Finset.range ((N - i - 1) + 1),
+        compL2 (iterCovComp (I := I) frame chrH
+          (iterCovComp (I := I) frame chrG T i) j x)) ≤ (N : Real) * C₂ := by
+      have hb : ∀ j ∈ Finset.range ((N - i - 1) + 1),
+          compL2 (iterCovComp (I := I) frame chrH
+            (iterCovComp (I := I) frame chrG T i) j x) ≤ C₂ :=
+        fun j hj => hmix x hx i j (by have := Finset.mem_range.mp hj; omega)
+      have h1 := Finset.sum_le_card_nsmul _ _ _ hb
+      rw [Finset.card_range, nsmul_eq_mul] at h1
+      have h2 : ((N - i - 1 + 1 : ℕ) : Real) * C₂ ≤ (N : Real) * C₂ :=
+        mul_le_mul_of_nonneg_right
+          (by exact_mod_cast (show N - i - 1 + 1 ≤ N by omega)) hC₂0
+      linarith
+    have hOSi : oneStepConst B (N - i - 1) (r₀ + i) ≤
+        ∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N) := by
+      have hS0' : (0 : Real) ≤ ∑ a ∈ Finset.range ((N - i - 1) + 1),
+          ((N - i - 1).choose a : Real) * B a :=
+        Finset.sum_nonneg fun a _ => mul_nonneg (Nat.cast_nonneg _) (hB a)
+      have hrank : oneStepConst B (N - i - 1) (r₀ + i) ≤
+          oneStepConst B (N - i - 1) (r₀ + N) := by
+        calc oneStepConst B (N - i - 1) (r₀ + i)
+            = ((r₀ + i : ℕ) : Real) * ∑ a ∈ Finset.range ((N - i - 1) + 1),
+                ((N - i - 1).choose a : Real) * B a := rfl
+          _ ≤ ((r₀ + N : ℕ) : Real) * ∑ a ∈ Finset.range ((N - i - 1) + 1),
+                ((N - i - 1).choose a : Real) * B a :=
+              mul_le_mul_of_nonneg_right hcast hS0'
+          _ = oneStepConst B (N - i - 1) (r₀ + N) := rfl
+      have hmem : oneStepConst B (N - i - 1) (r₀ + N) ≤
+          ∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N) :=
+        Finset.single_le_sum (f := fun k => oneStepConst B k (r₀ + N))
+          (fun k _ => oneStepConst_nonneg hB k _) (Finset.mem_range.mpr (by omega))
+      linarith
+    have hlast : oneStepConst B (N - i - 1) (r₀ + i) *
+        (∑ j ∈ Finset.range ((N - i - 1) + 1),
+          compL2 (iterCovComp (I := I) frame chrH
+            (iterCovComp (I := I) frame chrG T i) j x)) ≤
+        (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂) :=
+      mul_le_mul hOSi hSum (Finset.sum_nonneg fun j _ => compL2_nonneg _) hOS0
+    linarith
+  have hchain : compL2 (iterCovComp (I := I) frame chrH
+      (iterCovComp (I := I) frame chrG T 0) (N - 0) x) ≤
+      compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T N) (N - N) x) +
+      ∑ _i ∈ Finset.range N,
+        (((r₀ + N : ℕ) : Real) *
+            (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
+              ∑ c ∈ Finset.range N, B c) * C₂ +
+          (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)) := by
+    let V : ℕ → Real := fun i => compL2 (iterCovComp (I := I) frame chrH
+      (iterCovComp (I := I) frame chrG T i) (N - i) x)
+    let Q : ℕ → Real := fun _ => ((r₀ + N : ℕ) : Real) *
+        (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
+          ∑ c ∈ Finset.range N, B c) * C₂ +
+      (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)
+    have h : ∀ N' : ℕ, (∀ i, i < N' → V i ≤ V (i + 1) + Q i) →
+        V 0 ≤ V N' + ∑ i ∈ Finset.range N', Q i := by
+      intro N' hstep'
+      induction N' with
+      | zero => simp
+      | succ n ih =>
+        have h1 : V 0 ≤ V n + ∑ i ∈ Finset.range n, Q i :=
+          ih fun i hi => hstep' i (by omega)
+        have h2 : V n ≤ V (n + 1) + Q n := hstep' n (by omega)
+        rw [Finset.sum_range_succ]
+        linarith
+    exact h N hstep
+  rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hchain
+  have hVN : compL2 (iterCovComp (I := I) frame chrH
+      (iterCovComp (I := I) frame chrG T N) (N - N) x) ≤ K := by
+    rw [Nat.sub_self]
+    exact hShiN x hx
+  have hhead : compL2 (iterCovComp (I := I) frame chrH T N x) ≤
+      compL2 (iterCovComp (I := I) frame chrH
+        (iterCovComp (I := I) frame chrG T N) (N - N) x) +
+      (N : Real) * (((r₀ + N : ℕ) : Real) *
+          (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
+            ∑ c ∈ Finset.range N, B c) * C₂ +
+        (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)) := hchain
+  rw [mixedDescentConst]
+  nlinarith [hhead, hVN, hd0, hK0, hC₂0, hBmax0, hOS0,
+    mul_nonneg (mul_nonneg (Nat.cast_nonneg N) (Nat.cast_nonneg (r₀ + N))) hC₂0,
+    mul_nonneg hK0 hd0,
+    mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg N)
+      (Nat.cast_nonneg (r₀ + N))) hBmax0) hC₂0) hd0,
+    mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg N)
+      (Nat.cast_nonneg N)) hOS0) hC₂0) hd0]
+
+omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
+    [DecidableEq Idx] in
+theorem mixed_descent {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (chrH : M → Idx → Idx → Idx → Real)
+    (hframe : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrH y d i j) u)
+    (B : ℕ → Real) (hB : ∀ n : ℕ, 0 ≤ B n)
+    (N : ℕ) (hN : 1 ≤ N)
+    (C₂ : Real) (hC₂0 : 0 ≤ C₂)
+    (K : Real) (hK0 : 0 ≤ K) :
+    ∃ C, 0 ≤ C ∧
+      ∀ (chrG : M → Idx → Idx → Idx → Real),
+        (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrG y d i j) u) →
+      ∀ (T : M → (Fin r₀ → Idx) → Real),
+        (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
+        (∀ c : ℕ, c + 1 < N → ∀ z ∈ u,
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+        (∀ z ∈ u, ∀ b a : ℕ, a + b ≤ N - 1 →
+          compL2 (iterCovComp (I := I) frame chrH
+            (iterCovComp (I := I) frame chrG T b) a z) ≤ C₂) →
+        (∀ z ∈ u, compL2 (iterCovComp (I := I) frame chrG T N z) ≤ K) →
+        ∀ x ∈ u,
+          compL2 (iterCovComp (I := I) frame chrH T N x) ≤
+            C * (1 + compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH
+              (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x)) := by
+  exact ⟨mixedDescentConst r₀ N B C₂ K,
+    mixedDescentConst_nonneg hB hC₂0 hK0,
+    mixed_descent_bound hu frame chrH hframe hchrH B hB N hN C₂ hC₂0 K hK0⟩
+
+noncomputable def aNConst (r₀ N : ℕ) (B : ℕ → Real) (Ctop KShi : Real) :
+    Real × Real :=
+  let C₂ := twoIndexRecurrenceUniformBound (N - 1) (fun k => oneStepConst B k (r₀ + (N - 1))) KShi
+  let Cdesc := mixedDescentConst r₀ N B C₂ KShi
+  (Cdesc * Ctop, Cdesc * (1 + Ctop))
+
+theorem aNConst_fst_nonneg {r₀ N : ℕ} {B : ℕ → Real} {Ctop KShi : Real}
+    (hB : ∀ n, 0 ≤ B n) (hCtop : 0 ≤ Ctop) (hKShi : 0 ≤ KShi) :
+    0 ≤ (aNConst r₀ N B Ctop KShi).1 := by
+  rw [aNConst]
+  exact mul_nonneg
+    (mixedDescentConst_nonneg hB
+      (two_index_recurrence_uniform_bound_nonneg (N - 1) (fun k => oneStepConst B k (r₀ + (N - 1))) KShi)
+      hKShi)
+    hCtop
+
+theorem aNConst_snd_nonneg {r₀ N : ℕ} {B : ℕ → Real} {Ctop KShi : Real}
+    (hB : ∀ n, 0 ≤ B n) (hCtop : 0 ≤ Ctop) (hKShi : 0 ≤ KShi) :
+    0 ≤ (aNConst r₀ N B Ctop KShi).2 := by
+  rw [aNConst]
+  exact mul_nonneg
+    (mixedDescentConst_nonneg hB
+      (two_index_recurrence_uniform_bound_nonneg (N - 1) (fun k => oneStepConst B k (r₀ + (N - 1))) KShi)
+      hKShi)
+    (by linarith)
+
+omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
+    [DecidableEq Idx] in
+theorem aN_component_bound {r₀ rg : ℕ} {u : Set M} (hu : IsOpen u)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (chrH : M → Idx → Idx → Idx → Real)
+    (hframe : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrH y d i j) u)
+    (N : ℕ) (hN : 1 ≤ N)
+    (B : ℕ → Real) (hB0 : ∀ n : ℕ, 0 ≤ B n)
+    (Ctop : Real)
+    (KShi : Real) (hKShi0 : 0 ≤ KShi) :
+    ∀ (chrG : M → Idx → Idx → Idx → Real),
+      (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrG y d i j) u) →
+    ∀ (T : M → (Fin r₀ → Idx) → Real),
+      (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
+      (∀ c : ℕ, c < N - 1 → ∀ z ∈ u,
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+    ∀ (gComp : M → (Fin rg → Idx) → Real),
+      (∀ x ∈ u,
+        compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) ≤
+          Ctop * (1 + compL2 (iterCovComp (I := I) frame chrH gComp N x))) →
+      (∀ z ∈ u, ∀ s : ℕ, s ≤ N →
+        compL2 (iterCovComp (I := I) frame chrG T s z) ≤ KShi) →
+      ∀ x ∈ u,
+        compL2 (iterCovComp (I := I) frame chrH T N x) ≤
+          (aNConst r₀ N B Ctop KShi).1 *
+              compL2 (iterCovComp (I := I) frame chrH gComp N x) +
+            (aNConst r₀ N B Ctop KShi).2 := by
+  classical
+  let C₂ := twoIndexRecurrenceUniformBound (N - 1) (fun k => oneStepConst B k (r₀ + (N - 1))) KShi
+  have hC₂0 : 0 ≤ C₂ :=
+    two_index_recurrence_uniform_bound_nonneg (N - 1) (fun k => oneStepConst B k (r₀ + (N - 1))) KShi
+  let Cdesc := mixedDescentConst r₀ N B C₂ KShi
+  have hCdesc0 : 0 ≤ Cdesc := mixedDescentConst_nonneg hB0 hC₂0 hKShi0
+  intro chrG hchrG T hT hDlow gComp hDtop hShi x hx
+  have hmixU := mixed_covariant_component_bound (r₀ := r₀) hu frame chrH hframe hchrH
+    B hB0 (N - 1) KShi hKShi0
+  have hdescU := mixed_descent_bound (r₀ := r₀) hu frame chrH hframe hchrH
+    B hB0 N hN C₂ hC₂0 KShi hKShi0
+  have hmix := hmixU chrG hchrG T hT (fun c hc z hz => hDlow c hc z hz)
+    (fun z hz s hs => hShi z hz s (by omega))
+  have hdesc := hdescU chrG hchrG T hT (fun c hc z hz => hDlow c (by omega) z hz)
+    (fun z hz b a hab => hmix z hz b a hab)
+    (fun z hz => hShi z hz N le_rfl)
+  have hd := hdesc x hx
+  have ht := hDtop x hx
+  have hkey : Cdesc *
+      compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) ≤
+      Cdesc * (Ctop * (1 + compL2 (iterCovComp (I := I) frame chrH gComp N x))) :=
+    mul_le_mul_of_nonneg_left ht hCdesc0
+  change compL2 (iterCovComp (I := I) frame chrH T N x) ≤
+    Cdesc * Ctop * compL2 (iterCovComp (I := I) frame chrH gComp N x) +
+      Cdesc * (1 + Ctop)
+  nlinarith [hd, hkey]
+
+omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
+    [DecidableEq Idx] in
+theorem aN_component {r₀ rg : ℕ} {u : Set M} (hu : IsOpen u)
+    (frame : Idx → (x : M) → TangentSpace I x)
+    (chrH : M → Idx → Idx → Idx → Real)
+    (hframe : ∀ d : Idx, ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (frame d y)) u)
+    (hchrH : ∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrH y d i j) u)
+    (N : ℕ) (hN : 1 ≤ N)
+    (B : ℕ → Real) (hB0 : ∀ n : ℕ, 0 ≤ B n)
+    (Ctop : Real) (hCtop0 : 0 ≤ Ctop)
+    (KShi : Real) (hKShi0 : 0 ≤ KShi) :
+    ∃ Cpp Cppp : Real, 0 ≤ Cpp ∧ 0 ≤ Cppp ∧
+      ∀ (chrG : M → Idx → Idx → Idx → Real),
+        (∀ d i j : Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => chrG y d i j) u) →
+      ∀ (T : M → (Fin r₀ → Idx) → Real),
+        (∀ k : Fin r₀ → Idx, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => T y k) u) →
+        (∀ c : ℕ, c < N - 1 → ∀ z ∈ u,
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) c z) ≤ B c) →
+      ∀ (gComp : M → (Fin rg → Idx) → Real),
+        (∀ x ∈ u,
+          compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) ≤
+            Ctop * (1 + compL2 (iterCovComp (I := I) frame chrH gComp N x))) →
+        (∀ z ∈ u, ∀ s : ℕ, s ≤ N →
+          compL2 (iterCovComp (I := I) frame chrG T s z) ≤ KShi) →
+        ∀ x ∈ u,
+          compL2 (iterCovComp (I := I) frame chrH T N x) ≤
+            Cpp * compL2 (iterCovComp (I := I) frame chrH gComp N x) + Cppp := by
+  exact ⟨(aNConst r₀ N B Ctop KShi).1, (aNConst r₀ N B Ctop KShi).2,
+    aNConst_fst_nonneg hB0 hCtop0 hKShi0,
+    aNConst_snd_nonneg hB0 hCtop0 hKShi0,
+    aN_component_bound hu frame chrH hframe hchrH N hN B hB0 Ctop KShi hKShi0⟩
+
+end DifferentialGeometry.Geometry.Connection

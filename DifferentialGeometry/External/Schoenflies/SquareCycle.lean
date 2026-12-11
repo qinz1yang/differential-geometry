@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.ArcComplement
-import DifferentialGeometry.External.Schoenflies.FaceCycles
+module
+
+public import DifferentialGeometry.External.Schoenflies.ArcComplement
+public import DifferentialGeometry.External.Schoenflies.FaceCycles
+
+@[expose] public section
 
 /-!
 # The subdivided boundary of a square is a cycle

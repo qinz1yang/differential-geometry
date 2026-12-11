@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Covering.FiniteFundamentalGroup
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.OpenSphereCylinder
+module
+
+public import DifferentialGeometry.Topology.Covering.FiniteFundamentalGroup
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Manifold.OpenSphereCylinder
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold

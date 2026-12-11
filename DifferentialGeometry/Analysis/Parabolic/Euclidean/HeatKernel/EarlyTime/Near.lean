@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,17 +25,11 @@ def earlyCylinder (t : ℝ) (x : V) : Set (ℝ × V) :=
 
 omit [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
-  [Nontrivial V] in
-private theorem earlyCylinder_meas (t : ℝ) (x : V) :
-    MeasurableSet (earlyCylinder t x) :=
-  measurableSet_Ioc.prod measurableSet_ball
-omit [InnerProductSpace ℝ V]
-  [FiniteDimensional ℝ V]
   [MeasurableSpace V]
   [BorelSpace V]
   [Nontrivial V] in
 theorem earlyCylinder_subset {t : ℝ} (ht : 0 ≤ t) (x : V) :
-    earlyCylinder t x ⊆ forwardParabolicCylinder x (heatScale t) := by
+    earlyCylinder t x ⊆ Euclidean.kochLammCylinder x (heatScale t) := by
   rintro z ⟨hzs, hzy⟩
   refine ⟨⟨hzs.1, ?_⟩, hzy⟩
   have hhalf : t / 2 ≤ t := by linarith
@@ -39,7 +37,7 @@ theorem earlyCylinder_subset {t : ℝ} (ht : 0 ≤ t) (x : V) :
 
 def heatEarlyNear (t : ℝ) (f : ℝ × V → F) (x : V) : F :=
   ∫ z in earlyCylinder t x,
-    heatKernel (t - z.1) (x - z.2) • f z ∂(spaceTimeVolume : Measure (ℝ × V))
+    heatKernel (t - z.1) (x - z.2) • f z ∂(Euclidean.kochLammVolume : Measure (ℝ × V))
 
 def nearHeatC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     : ℝ≥0∞ :=
@@ -110,12 +108,12 @@ theorem heatEarlyNear_norm {T t : ℝ} {C : ℝ≥0∞}
       _ = ENNReal.ofReal K * ENNReal.ofReal ‖f z‖ :=
         ENNReal.ofReal_mul hK0
   have hm : AEMeasurable (fun z : ℝ × V ↦ ENNReal.ofReal ‖f z‖)
-      ((spaceTimeVolume : Measure (ℝ × V)).restrict (earlyCylinder t x)) :=
+      ((Euclidean.kochLammVolume : Measure (ℝ × V)).restrict (earlyCylinder t x)) :=
     (hsrc.ae.norm.aemeasurable.ennreal_ofReal).mono_measure
       Measure.restrict_le_self
   have hlocal :
       ∫⁻ z in earlyCylinder t x, ENNReal.ofReal ‖f z‖
-          ∂(spaceTimeVolume : Measure (ℝ × V)) ≤
+          ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) ≤
         sourceCarlesonMass f x (heatScale t) := by
     exact lintegral_mono_set (earlyCylinder_subset ht.le x)
   have hscaleT : (heatScale t) ^ 2 ≤ T := by
@@ -133,20 +131,20 @@ theorem heatEarlyNear_norm {T t : ℝ} {C : ℝ≥0∞}
     calc
       ‖∫ z in earlyCylinder t x,
           heatKernel (t - z.1) (x - z.2) • f z
-            ∂(spaceTimeVolume : Measure (ℝ × V))‖ₑ ≤
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V))‖ₑ ≤
           ∫⁻ z in earlyCylinder t x,
             ‖heatKernel (t - z.1) (x - z.2) • f z‖ₑ
-              ∂(spaceTimeVolume : Measure (ℝ × V)) :=
-        enorm_integral_le_lintegral_enorm _
+              ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) :=
+        eNorm_integral_le_lintegral_eNorm _
       _ ≤ ∫⁻ z in earlyCylinder t x,
           ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V)) := by
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
         apply lintegral_mono_ae
-        filter_upwards [ae_restrict_mem (earlyCylinder_meas t x)] with z hz
+        filter_upwards [ae_restrict_mem (measurableSet_Ioc.prod measurableSet_ball)] with z hz
         exact hpoint z hz
       _ = ENNReal.ofReal K *
           (∫⁻ z in earlyCylinder t x, ENNReal.ofReal ‖f z‖
-            ∂(spaceTimeVolume : Measure (ℝ × V))) := by
+            ∂(Euclidean.kochLammVolume : Measure (ℝ × V))) := by
         rw [lintegral_const_mul'' _ hm]
       _ ≤ ENNReal.ofReal K * sourceCarlesonMass f x (heatScale t) :=
         mul_le_mul_right hlocal _

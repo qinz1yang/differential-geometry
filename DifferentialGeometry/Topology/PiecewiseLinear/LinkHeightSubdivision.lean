@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
+
+public section
 
 open Set
 
@@ -23,31 +26,31 @@ theorem lt_height_iff_of_affine_on_faces
     (hc (subset_convexHull ℝ _ hv)).symm
   have heq := eq_height_iff_of_affine_on_faces R a b r t hfaces hside hverts hx
   rcases hside s hs with hle | hge
-  · have hax : a x ≤ r := hle (openSimplex_subset_convexHull s hxs)
+  · have hax : a x ≤ r := hle (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     have hbx : b (h x) ≤ t := by
-      rw [hc (openSimplex_subset_convexHull s hxs)]
+      rw [hc (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)]
       change (b.comp c) x ≤ t
       exact convexHull_min (fun v hv => by
           change b (c v) ≤ t
           rw [hcvert v hv]
           exact (hverts v (hvs v hv)).1 (hle (subset_convexHull ℝ _ hv)))
         ((convex_Iic t).affine_preimage (b.comp c))
-        (openSimplex_subset_convexHull s hxs)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     constructor
     · intro hlt
       exact lt_of_le_of_ne hbx fun hbt => hlt.ne (heq.mpr hbt)
     · intro hlt
       exact lt_of_le_of_ne hax fun har => hlt.ne (heq.mp har)
-  · have hax : r ≤ a x := hge (openSimplex_subset_convexHull s hxs)
+  · have hax : r ≤ a x := hge (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     have hbx : t ≤ b (h x) := by
-      rw [hc (openSimplex_subset_convexHull s hxs)]
+      rw [hc (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)]
       change t ≤ (b.comp c) x
       exact convexHull_min (fun v hv => by
           change t ≤ b (c v)
           rw [hcvert v hv]
           exact (hverts v (hvs v hv)).2.1 (hge (subset_convexHull ℝ _ hv)))
         ((convex_Ici t).affine_preimage (b.comp c))
-        (openSimplex_subset_convexHull s hxs)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     exact iff_of_false (not_lt_of_ge hax) (not_lt_of_ge hbx)
 
 theorem height_lt_iff_of_affine_on_faces
@@ -58,12 +61,12 @@ theorem height_lt_iff_of_affine_on_faces
     (hverts : ∀ v ∈ R.vertices, (a v ≤ r → b (h v) ≤ t) ∧
       (r ≤ a v → t ≤ b (h v)) ∧ (a v = r ↔ b (h v) = t))
     {x : E} (hx : x ∈ R.space) : r < a x ↔ t < b (h x) := by
-  simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_lt_neg_iff] using
+  simpa only [FunLike.coe_neg, Pi.neg_apply, neg_lt_neg_iff] using
     lt_height_iff_of_affine_on_faces R (-a) (-b) (-r) (-t) hfaces (by
       intro s hs
-      simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_le_neg_iff] using (hside s hs).symm) (by
+      simpa only [FunLike.coe_neg, Pi.neg_apply, neg_le_neg_iff] using (hside s hs).symm) (by
       intro v hv
-      simpa only [AffineMap.coe_neg, Pi.neg_apply, neg_le_neg_iff, neg_inj] using
+      simpa only [FunLike.coe_neg, Pi.neg_apply, neg_le_neg_iff, neg_inj] using
         ⟨(hverts v hv).2.1, (hverts v hv).1, (hverts v hv).2.2⟩) hx
 
 theorem isPLHomeomorphOn_simplicialMap_radialProj_of_radial [FiniteDimensional ℝ E]
@@ -98,7 +101,7 @@ theorem isPLHomeomorphOn_simplicialMap_radialProj_geometricLink_of_isSubdivision
     obtain ⟨hσne, hpσ, hins⟩ :=
       (SimplicialComplex.mem_geometricLink_singleton K' p σ).mp hσ
     obtain ⟨t, ht, hsub⟩ := h.exists_face_subset hins
-    have hpt : p ∈ t := mem_of_mem_convexHull_of_singleton_mem K hp ht
+    have hpt : p ∈ t := (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp ht).mp
       (hsub (subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_insert_self p σ))))
     refine ⟨t.erase p, ?_, fun w hw => ?_⟩
     · refine (SimplicialComplex.mem_geometricLink_singleton K p _).mpr

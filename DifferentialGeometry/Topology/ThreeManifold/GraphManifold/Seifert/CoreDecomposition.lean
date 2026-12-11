@@ -1,80 +1,131 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.ModelImmersion
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
+module
 
-/-!
-# Decomposition of the core of a Morse base
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniquenessProof
+public import DifferentialGeometry.Topology.Connected.Component
+public import DifferentialGeometry.Topology.Connected.TwoValued
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Immersion
+public import DifferentialGeometry.Topology.Morse.CriticalExtrema
+public import DifferentialGeometry.Topology.Morse.CriticalPoint
+public import DifferentialGeometry.Topology.Morse.Hessian
+public import Mathlib.Algebra.CharZero.Defs
+public import Mathlib.Algebra.Group.Action.Pi
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Group.Nat.Defs
+public import Mathlib.Algebra.Group.Semigroup
+public import Mathlib.Algebra.GroupWithZero.Action.Pi
+public import Mathlib.Algebra.GroupWithZero.Defs
+public import Mathlib.Algebra.GroupWithZero.Nat
+public import Mathlib.Algebra.GroupWithZero.NeZero
+public import Mathlib.Algebra.Module.Defs
+public import Mathlib.Algebra.Module.PUnit
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Algebra.Module.Prod
+public import Mathlib.Algebra.Order.AddGroupWithTop
+public import Mathlib.Algebra.Order.Group.Defs
+public import Mathlib.Algebra.Order.Group.Unbundled.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Defs
+public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Algebra.Order.PUnit
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Algebra.Order.Ring.Nat
+public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+public import Mathlib.Algebra.Order.Star.Basic
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.Order.ZeroLEOne
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Nat
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.LocallyConvex.SeparatingDual
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.MulAction
+public import Mathlib.Analysis.Normed.Order.Lattice
+public import Mathlib.Analysis.RCLike.Lemmas
+public import Mathlib.Basic.Finite.Sigma
+public import Mathlib.Basic.Real.Star
+public import Mathlib.Data.Finset.BooleanAlgebra
+public import Mathlib.Basic.FunLike.Basic
+public import Mathlib.Basic.FunLike.Equiv
+public import Mathlib.Data.Nat.Basic
+public import Mathlib.Order.SuccPred.Nat
+public import Mathlib.Data.Set.BooleanAlgebra
+public import Mathlib.Data.Set.Image
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Order.Notation
+public import Mathlib.Tactic.CancelDenoms.Core
+public import Mathlib.Tactic.Linarith.Lemmas
+public import Mathlib.Tactic.Linarith.Preprocessing
+public import Mathlib.Tactic.NormNum.Basic
+public import Mathlib.Tactic.NormNum.Eq
+public import Mathlib.Tactic.NormNum.Ineq
+public import Mathlib.Tactic.NormNum.Inv
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Positivity.Core
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring.Basic
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Topology.Algebra.Group.Defs
+public import Mathlib.Topology.Algebra.Monoid.Defs
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.Topology.Algebra.Order.Group
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Algebra.UniformMulAction
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.GDelta.MetrizableSpace
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Neighborhoods
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Separation.GDelta
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
-Lane MD3 of the P1 Morse-decomposition plan. The interior of a compact surface `B` is a
-boundaryless manifold `Ambient B` modelled on `ℝ²`. A compact component `K` of a regular slab
-`f⁻¹ [a, b]` with `0 < a` is the whole slab of the restriction of `f` to an open set
-`N' ⊆ Ambient B` (`componentOpens`), so the slab lemmas of `SaddleSlabUniqueness.lean` apply to
-it; with its slab charts translated so that no chart sends its centre to `0` (`shiftAtlas`), its
-inclusion into the core `D.core` of Morse data `D` is a smooth embedding
-(`isSmoothEmbedding_pieceToCore`). Nondegeneracy and index of critical points pass from `B` to
-`N'` (`isNondegenerateCriticalPointAt_piece_iff`, `chartHessianAt_piece_eq`).
-
-Pieces (`SlabPiece`: a model planar base, a diffeomorphism onto `K`, and the level of each
-boundary circle): a component without critical points is an annulus
-(`nonempty_slabPiece_of_regular`, by the classification of compact connected one-manifolds), a
-component containing an extremum is the disc of `D.thin` (`nonempty_slabPiece_of_extremum`), and
-a component containing a saddle whose lower or upper level is disconnected is the pants
-(`nonempty_slabPiece_of_saddle`, by lane MD2's slab uniqueness). Every boundary circle of a piece
-is a whole component of its level set (`range_pieceGamma`).
-
-Assembly: cuts are MD1's level bicollars at the levels `1, …, m - 1`, shrunk by a common factor
-and viewed in the core (`coreCut`); same-level bicollars meet only along common flow lines by ODE
-uniqueness (`eq_of_bicollar_eq`). The collars of every piece are replaced by halves of these
-bicollars (`halfCollar`, `matchDiffeo`, `exists_recollared_of_data`); the bottom circles use the
-unshrunk level-`0` bicollars. `exists_planarDecomposition_of_pieces` builds the planar
-decomposition of `D.core` with the frozen collar clause, given `D.κ < D.level 1 - D.level 0` and
-a piece for every slab component, and `exists_planarDecomposition_core_of_gap` discharges the
-pieces when every saddle component has a disconnected lower or upper level. Shrinking `κ`
-(`withKappa`) gives the gap for free: `exists_planarDecomposition_core_of_shrink`.
--/
-
-set_option autoImplicit false
+@[expose] public section
 
 noncomputable section
 open Set Function TopologicalSpace Topology Metric
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert.CoreDecomposition
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 abbrev E2 := EuclideanSpace ℝ (Fin 2)
 
-variable (B : CompactSurface.{u})
+variable (B : Geometrization.GraphPresentation.CompactSurface.{u})
 
 abbrev interiorOpens : Opens B.Carrier :=
-  DifferentialGeometry.Manifold.intrinsicInterior (SurfaceModel.model B.kind) ∞ (by simp)
+  DifferentialGeometry.Manifold.intrinsicInterior (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (by simp)
 
 def Ambient : Type u := interiorOpens B
 
 instance : TopologicalSpace (Ambient B) := inferInstanceAs (TopologicalSpace (interiorOpens B))
 
 instance : ChartedSpace E2 (Ambient B) :=
-  DifferentialGeometry.Manifold.interiorChartedSpace (SurfaceModel.model B.kind) ∞
+  DifferentialGeometry.Manifold.interiorChartedSpace (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
     (M := interiorOpens B)
 
 instance : IsManifold 𝓘(ℝ, E2) ∞ (Ambient B) :=
-  DifferentialGeometry.Manifold.interiorIsManifold (SurfaceModel.model B.kind) ∞
+  DifferentialGeometry.Manifold.interiorIsManifold (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
     (M := interiorOpens B)
 
 instance : T2Space (Ambient B) := inferInstanceAs (T2Space (interiorOpens B))
@@ -88,26 +139,22 @@ def ambientVal (x : Ambient B) : B.Carrier := Subtype.val (show interiorOpens B 
 
 def toAmbient (x : interiorOpens B) : Ambient B := x
 
-theorem ambientVal_toAmbient (x : interiorOpens B) : ambientVal (toAmbient x) = x.val := rfl
-
-theorem ambientVal_mem (x : Ambient B) : ambientVal x ∈ interiorOpens B :=
+private theorem ambientVal_mem (x : Ambient B) : ambientVal x ∈ interiorOpens B :=
   (show interiorOpens B from x).2
 
-theorem ambientVal_injective : Injective (ambientVal (B := B)) := Subtype.val_injective
-
-theorem isOpenEmbedding_ambientVal : IsOpenEmbedding (ambientVal (B := B)) :=
+private theorem isOpenEmbedding_ambientVal : IsOpenEmbedding (ambientVal (B := B)) :=
   (interiorOpens B).isOpen.isOpenEmbedding_subtypeVal
 
-theorem contMDiff_ambientVal :
-    ContMDiff 𝓘(ℝ, E2) (SurfaceModel.model B.kind) ∞ (ambientVal (B := B)) := by
+private theorem contMDiff_ambientVal :
+    ContMDiff 𝓘(ℝ, E2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (ambientVal (B := B)) := by
   have h := DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val
-    (SurfaceModel.model B.kind) ∞ (M := B.Carrier) (by simp)
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (M := B.Carrier) (by simp)
   exact h
 
-theorem contMDiff_toAmbient :
-    ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, E2) ∞ (toAmbient (B := B)) := by
+private theorem contMDiff_toAmbient :
+    ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, E2) ∞ (toAmbient (B := B)) := by
   have h := DifferentialGeometry.Manifold.contMDiff_id_interiorAtlas
-    (SurfaceModel.model B.kind) ∞ (M := interiorOpens B)
+    (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (M := interiorOpens B)
   exact h
 
 section Lift
@@ -115,21 +162,21 @@ section Lift
 variable {F' G' X : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [TopologicalSpace G']
   {J : ModelWithCorners ℝ F' G'} [TopologicalSpace X] [ChartedSpace G' X]
 
-theorem contMDiffOn_ambient_iff (g : X → Ambient B) (s : Set X) :
+private theorem contMDiffOn_ambient_iff (g : X → Ambient B) (s : Set X) :
     ContMDiffOn J 𝓘(ℝ, E2) ∞ g s ↔
-      ContMDiffOn J (SurfaceModel.model B.kind) ∞ (ambientVal ∘ g) s := by
+      ContMDiffOn J (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (ambientVal ∘ g) s := by
   constructor
   · intro h
     exact contMDiff_ambientVal.comp_contMDiffOn h
   · intro h
-    have h' : ContMDiffOn J (SurfaceModel.model B.kind) ∞
+    have h' : ContMDiffOn J (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
         (fun x => (show interiorOpens B from g x)) s :=
       (DifferentialGeometry.Manifold.contMDiffOn_subtypeVal_comp_iff (interiorOpens B) _ s).mp h
     exact contMDiff_toAmbient.comp_contMDiffOn h'
 
 theorem contMDiffOn_opens_ambient_iff (N' : Opens (Ambient B)) (g : X → N') (s : Set X) :
     ContMDiffOn J 𝓘(ℝ, E2) ∞ g s ↔
-      ContMDiffOn J (SurfaceModel.model B.kind) ∞ (fun x => ambientVal (g x).val) s := by
+      ContMDiffOn J (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (fun x => ambientVal (g x).val) s := by
   rw [← DifferentialGeometry.Manifold.contMDiffOn_subtypeVal_comp_iff N' g s]
   exact contMDiffOn_ambient_iff _ s
 
@@ -145,15 +192,12 @@ theorem isOpenEmbedding_opensVal : IsOpenEmbedding (opensVal N') :=
   isOpenEmbedding_ambientVal.comp N'.isOpen.isOpenEmbedding_subtypeVal
 
 theorem contMDiff_opensVal :
-    ContMDiff 𝓘(ℝ, E2) (SurfaceModel.model B.kind) ∞ (opensVal N') :=
+    ContMDiff 𝓘(ℝ, E2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (opensVal N') :=
   contMDiff_ambientVal.comp contMDiff_subtype_val
 
 def opensRange : Set B.Carrier := range (opensVal N')
 
 theorem isOpen_opensRange : IsOpen (opensRange N') := (isOpenEmbedding_opensVal N').isOpen_range
-
-theorem exists_opensVal_eq {y : B.Carrier} (hy : y ∈ opensRange N') :
-    ∃ x : N', opensVal N' x = y := hy
 
 open Classical in
 def opensInv (x₀ : N') (y : B.Carrier) : N' :=
@@ -170,17 +214,17 @@ theorem opensInv_opensVal (x₀ x : N') : opensInv N' x₀ (opensVal N' x) = x :
   (isOpenEmbedding_opensVal N').injective (opensVal_opensInv N' x₀ ⟨x, rfl⟩)
 
 theorem contMDiffOn_opensInv (x₀ : N') :
-    ContMDiffOn (SurfaceModel.model B.kind) 𝓘(ℝ, E2) ∞ (opensInv N' x₀) (opensRange N') := by
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, E2) ∞ (opensInv N' x₀) (opensRange N') := by
   rw [contMDiffOn_opens_ambient_iff]
   exact contMDiffOn_id.congr fun y hy => opensVal_opensInv N' x₀ hy
 
-theorem mfderiv_opens_ne_zero {f : B.Carrier → ℝ}
-    (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (x : N')
-    (h : mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (opensVal N' x) ≠ 0) :
+private theorem mfderiv_opens_ne_zero {f : B.Carrier → ℝ}
+    (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (x : N')
+    (h : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (opensVal N' x) ≠ 0) :
     mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) (fun z : N' => f (opensVal N' z)) x ≠ 0 := by
   have hO : opensRange N' ∈ 𝓝 (opensVal N' x) :=
     (isOpen_opensRange N').mem_nhds ⟨x, rfl⟩
-  have hs : MDifferentiableAt (SurfaceModel.model B.kind) 𝓘(ℝ, E2) (opensInv N' x)
+  have hs : MDifferentiableAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, E2) (opensInv N' x)
       (opensVal N' x) :=
     ((contMDiffOn_opensInv N' x).contMDiffAt hO).mdifferentiableAt (by simp)
   have hG : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) ∞ (fun z : N' => f (opensVal N' z)) :=
@@ -189,42 +233,14 @@ theorem mfderiv_opens_ne_zero {f : B.Carrier → ℝ}
     filter_upwards [hO] with y hy
     change f (opensVal N' (opensInv N' x y)) = f y
     rw [opensVal_opensInv N' x hy]
-  have h' : mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ)
+  have h' : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ)
       ((fun z : N' => f (opensVal N' z)) ∘ opensInv N' x) (opensVal N' x) ≠ 0 := by
     rwa [heq.mfderiv_eq]
   have hx : opensInv N' x (opensVal N' x) = x := opensInv_opensVal N' x x
-  have hres := mfderiv_ne_zero_of_comp (hG.mdifferentiableAt (by simp)) hs h'
+  have hres := DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp (hG.mdifferentiableAt (by simp)) hs h'
   rwa [hx] at hres
 
 end Opens
-
-theorem image_connectedComponentIn_of_isEmbedding {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] {e : X → Y} (he : IsEmbedding e) (S : Set X) (x : X) :
-    e '' connectedComponentIn S x = connectedComponentIn (e '' S) (e x) := by
-  by_cases hx : x ∈ S
-  · apply Subset.antisymm
-    · refine (isPreconnected_connectedComponentIn.image e he.continuous.continuousOn)
-        |>.subset_connectedComponentIn (mem_image_of_mem e (mem_connectedComponentIn hx))
-        (image_mono (connectedComponentIn_subset S x))
-    · have hsub : connectedComponentIn (e '' S) (e x) ⊆ range e :=
-        (connectedComponentIn_subset _ _).trans (image_subset_range e S)
-      have hpre : IsPreconnected (e ⁻¹' connectedComponentIn (e '' S) (e x)) := by
-        rw [← he.isInducing.isPreconnected_image, image_preimage_eq_of_subset hsub]
-        exact isPreconnected_connectedComponentIn
-      have hS : e ⁻¹' connectedComponentIn (e '' S) (e x) ⊆ S := by
-        intro z hz
-        obtain ⟨w, hw, hwz⟩ := connectedComponentIn_subset _ _ hz
-        rwa [← he.injective hwz]
-      have hxmem : x ∈ e ⁻¹' connectedComponentIn (e '' S) (e x) :=
-        mem_connectedComponentIn (mem_image_of_mem e hx)
-      have h := hpre.subset_connectedComponentIn hxmem hS
-      calc connectedComponentIn (e '' S) (e x)
-          = e '' (e ⁻¹' connectedComponentIn (e '' S) (e x)) :=
-            (image_preimage_eq_of_subset hsub).symm
-        _ ⊆ e '' connectedComponentIn S x := image_mono h
-  · rw [connectedComponentIn_eq_empty hx, image_empty, connectedComponentIn_eq_empty]
-    rintro ⟨w, hw, hwx⟩
-    exact hx (he.injective hwx ▸ hw)
 
 section Shift
 
@@ -235,14 +251,17 @@ def shiftAtlas (C : SmoothBoundaryAtlas I 2 K) : SmoothBoundaryAtlas I 2 K where
   ambientChart y := (C.ambientChart y).trans (SmoothBoundaryAtlas.affineDiffeomorph
     (ContinuousLinearEquiv.refl ℝ E2)
     ((1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1)).toPartialDiffeomorph
-  mem_source y := ⟨C.mem_source y, mem_univ _⟩
+  mem_source y := by
+    refine ⟨C.mem_source y, ?_⟩
+    rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+    exact mem_univ _
   mem_iff y z hz := by
     rw [C.mem_iff y z hz.1]
     change 0 ≤ C.ambientChart y z 0 ↔
       0 ≤ (C.ambientChart y z + (1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1 : E2) 0
     simp
 
-theorem shiftAtlas_apply_self (C : SmoothBoundaryAtlas I 2 K) (y : K) :
+private theorem shiftAtlas_apply_self (C : SmoothBoundaryAtlas I 2 K) (y : K) :
     (shiftAtlas C).ambientChart y y.val 1 = 1 := by
   change (C.ambientChart y y.val + (1 - C.ambientChart y y.val 1) • EuclideanSpace.single 1 1 :
     E2) 1 = 1
@@ -256,67 +275,67 @@ variable {f : B.Carrier → ℝ} {a b : ℝ}
 
 def ambientFun (f : B.Carrier → ℝ) (x : Ambient B) : ℝ := f (ambientVal x)
 
-theorem contMDiff_ambientFun (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) :
+private theorem contMDiff_ambientFun (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) :
     ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) ∞ (ambientFun f) :=
   hf.comp contMDiff_ambientVal
 
 open Classical in
-def ambientInv (x₀ : Ambient B) (y : B.Carrier) : Ambient B :=
+private def ambientInv (x₀ : Ambient B) (y : B.Carrier) : Ambient B :=
   if h : y ∈ interiorOpens B then toAmbient ⟨y, h⟩ else x₀
 
-theorem ambientVal_ambientInv (x₀ : Ambient B) {y : B.Carrier} (hy : y ∈ interiorOpens B) :
+private theorem ambientVal_ambientInv (x₀ : Ambient B) {y : B.Carrier} (hy : y ∈ interiorOpens B) :
     ambientVal (ambientInv x₀ y) = y := by
   unfold ambientInv
   split_ifs with h
   · rfl
   · exact absurd hy h
 
-theorem contMDiffOn_ambientInv (x₀ : Ambient B) :
-    ContMDiffOn (SurfaceModel.model B.kind) 𝓘(ℝ, E2) ∞ (ambientInv x₀)
+private theorem contMDiffOn_ambientInv (x₀ : Ambient B) :
+    ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, E2) ∞ (ambientInv x₀)
       (interiorOpens B : Set B.Carrier) := by
   rw [contMDiffOn_ambient_iff]
   exact contMDiffOn_id.congr fun y hy => ambientVal_ambientInv x₀ hy
 
-theorem mfderiv_ambientFun_ne_zero (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
-    (x : Ambient B) (h : mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal x) ≠ 0) :
+private theorem mfderiv_ambientFun_ne_zero (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+    (x : Ambient B) (h : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal x) ≠ 0) :
     mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) (ambientFun f) x ≠ 0 := by
   have hO : (interiorOpens B : Set B.Carrier) ∈ 𝓝 (ambientVal x) :=
     (interiorOpens B).isOpen.mem_nhds (ambientVal_mem x)
-  have hs : MDifferentiableAt (SurfaceModel.model B.kind) 𝓘(ℝ, E2) (ambientInv x)
+  have hs : MDifferentiableAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, E2) (ambientInv x)
       (ambientVal x) :=
     ((contMDiffOn_ambientInv x).contMDiffAt hO).mdifferentiableAt (by simp)
   have heq : ambientFun f ∘ ambientInv x =ᶠ[𝓝 (ambientVal x)] f := by
     filter_upwards [hO] with y hy
     change f (ambientVal (ambientInv x y)) = f y
     rw [ambientVal_ambientInv x hy]
-  have h' : mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) (ambientFun f ∘ ambientInv x)
+  have h' : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) (ambientFun f ∘ ambientInv x)
       (ambientVal x) ≠ 0 := by
     rwa [heq.mfderiv_eq]
-  have hx : ambientInv x (ambientVal x) = x := ambientVal_injective
+  have hx : ambientInv x (ambientVal x) = x := Subtype.val_injective
     (ambientVal_ambientInv x (ambientVal_mem x))
-  have hres := mfderiv_ne_zero_of_comp
+  have hres := DifferentialGeometry.Topology.Manifold.mfderiv_ne_zero_of_comp
     ((contMDiff_ambientFun hf).mdifferentiableAt (by simp)) hs h'
   rwa [hx] at hres
 
-theorem ambientFun_regular (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0) :
+private theorem ambientFun_regular (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0) :
     ∀ x, ambientFun f x = a ∨ ambientFun f x = b →
       mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) (ambientFun f) x ≠ 0 :=
   fun x hx => mfderiv_ambientFun_ne_zero hf x (hreg (ambientVal x) hx)
 
-def ambientSlabAtlas (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0) :
+private def ambientSlabAtlas (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0) :
     SmoothBoundaryAtlas 𝓘(ℝ, E2) 2 (slabSet (ambientFun f) a b) :=
   slabAtlas finrank_euclideanSpace_fin (contMDiff_ambientFun hf) hab (ambientFun_regular hf hreg)
 
-theorem isClosed_ambientSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem isClosed_ambientSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b) : IsClosed (slabSet (ambientFun f) a b) := by
   rw [slabSet_eq hab.le]
   exact isClosed_Icc.preimage (contMDiff_ambientFun hf).continuous
 
-theorem isClosed_slab_diff_component (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+theorem isClosed_slab_diff_component (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (x₀ : Ambient B) :
     IsClosed (slabSet (ambientFun f) a b \
       connectedComponentIn (slabSet (ambientFun f) a b) x₀) := by
@@ -334,28 +353,28 @@ theorem isClosed_slab_diff_component (hf : ContMDiff (SurfaceModel.model B.kind)
   · rw [connectedComponentIn_eq_empty hx, sdiff_empty]
     exact hSc
 
-def componentOpens (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+def componentOpens (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (x₀ : Ambient B) : Opens (Ambient B) :=
   ⟨(slabSet (ambientFun f) a b \ connectedComponentIn (slabSet (ambientFun f) a b) x₀)ᶜ,
     (isClosed_slab_diff_component hf hab hreg x₀).isOpen_compl⟩
 
 def pieceFun (f : B.Carrier → ℝ) (N' : Opens (Ambient B)) (z : N') : ℝ := f (opensVal N' z)
 
-theorem contMDiff_pieceFun (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+theorem contMDiff_pieceFun (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (N' : Opens (Ambient B)) : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) ∞ (pieceFun f N') :=
   hf.comp (contMDiff_opensVal N')
 
-theorem pieceFun_regular (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+theorem pieceFun_regular (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (N' : Opens (Ambient B)) :
     ∀ z, pieceFun f N' z = a ∨ pieceFun f N' z = b →
       mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) (pieceFun f N') z ≠ 0 :=
   fun z hz => mfderiv_opens_ne_zero N' hf z (hreg (opensVal N' z) hz)
 
-theorem val_image_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem val_image_pieceSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (x₀ : Ambient B) :
     Subtype.val '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b =
       connectedComponentIn (slabSet (ambientFun f) a b) x₀ := by
@@ -374,15 +393,15 @@ theorem val_image_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ
     rw [mem_slabSet_iff hab.le] at hzS ⊢
     exact hzS
 
-theorem pieceSlab_eq_preimage (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem pieceSlab_eq_preimage (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (x₀ : Ambient B) :
     slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b =
       Subtype.val ⁻¹' connectedComponentIn (slabSet (ambientFun f) a b) x₀ := by
   rw [← val_image_pieceSlab hf hab hreg x₀, preimage_image_eq _ Subtype.val_injective]
 
-theorem isCompact_ambientSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem isCompact_ambientSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b) (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) :
     IsCompact (slabSet (ambientFun f) a b) := by
   have hK : IsCompact (f ⁻¹' Icc a b) :=
@@ -393,7 +412,7 @@ theorem isCompact_ambientSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(�
   rw [slabSet_eq hab.le]
   exact isOpenEmbedding_ambientVal.isInducing.isCompact_preimage' hK hsub
 
-theorem isCompact_component (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem isCompact_component (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b) (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) (x₀ : Ambient B) :
     IsCompact (connectedComponentIn (slabSet (ambientFun f) a b) x₀) := by
   by_cases hx : x₀ ∈ slabSet (ambientFun f) a b
@@ -404,9 +423,9 @@ theorem isCompact_component (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ
   · rw [connectedComponentIn_eq_empty hx]
     exact isCompact_empty
 
-theorem isCompact_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+theorem isCompact_pieceSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) (x₀ : Ambient B) :
     IsCompact (slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) := by
   rw [pieceSlab_eq_preimage hf hab hreg x₀]
@@ -416,9 +435,9 @@ theorem isCompact_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ
   intro z hz h
   exact h.2 hz
 
-theorem isConnected_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+theorem isConnected_pieceSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     {x₀ : Ambient B} (hx₀ : x₀ ∈ slabSet (ambientFun f) a b) :
     IsConnected (slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) := by
   have h := isConnected_connectedComponentIn_iff.mpr hx₀
@@ -426,40 +445,29 @@ theorem isConnected_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(�
   exact ⟨h.nonempty.of_image,
     Topology.IsInducing.subtypeVal.isPreconnected_image.mp h.isPreconnected⟩
 
-def pieceAtlas (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+def pieceAtlas (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (x₀ : Ambient B) :
     SmoothBoundaryAtlas 𝓘(ℝ, E2) 2
       (slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :=
   slabAtlas finrank_euclideanSpace_fin (contMDiff_pieceFun hf _) hab (pieceFun_regular hf hreg _)
 
-def slabSurface (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
-    (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) {x₀ : Ambient B}
-    (hx₀ : x₀ ∈ slabSet (ambientFun f) a b) : CompactSurface.{u} where
-  kind := .withBoundary
-  Carrier := slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b
-  charts := (pieceAtlas hf hab hreg x₀).toChartedSpace
-  smooth := (pieceAtlas hf hab hreg x₀).isManifold
-  compact := isCompact_iff_compactSpace.mp (isCompact_pieceSlab hf hab hreg hint x₀)
-  connected := isConnected_iff_connectedSpace.mp (isConnected_pieceSlab hf hab hreg hx₀)
-
-theorem mem_component_of_mem_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem mem_component_of_mem_pieceSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (x₀ : Ambient B) (z : componentOpens hf hab hreg x₀)
     (hz : pieceFun f (componentOpens hf hab hreg x₀) z ∈ Icc a b) :
     z.val ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀ := by
   rw [← val_image_pieceSlab hf hab hreg x₀]
   exact ⟨z, (mem_slabSet_iff hab.le z).mpr hz, rfl⟩
 
-theorem exists_annulus_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem exists_annulus_pieceSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) {x₀ : Ambient B}
     (hx₀ : x₀ ∈ slabSet (ambientFun f) a b)
     (hnc : ∀ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀,
-      mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0)
+      mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0)
     (ha : ∃ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀, ambientFun f y = a)
     (hb : ∃ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀, ambientFun f y = b) :
     letI := (pieceAtlas hf hab hreg x₀).toChartedSpace
@@ -489,13 +497,13 @@ theorem exists_annulus_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) �
     finrank_euclideanSpace_fin (contMDiff_pieceFun hf N') hab hreg' hcpt hconn
     ⟨⟨ya, hN ya hya⟩, hfa⟩ ⟨⟨yb, hN yb hyb⟩, hfb⟩
 
-theorem exists_annulus_pieceSlab_shift {f : B.Carrier → ℝ}
-    (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+private theorem exists_annulus_pieceSlab_shift {f : B.Carrier → ℝ}
+    (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) {x₀ : Ambient B}
     (hx₀ : x₀ ∈ slabSet (ambientFun f) a b)
     (hnc : ∀ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀,
-      mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0)
+      mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0)
     (ha : ∃ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀, ambientFun f y = a)
     (hb : ∃ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀, ambientFun f y = b) :
     letI := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
@@ -516,113 +524,31 @@ theorem exists_annulus_pieceSlab_shift {f : B.Carrier → ℝ}
 
 end Slab
 
-section Immersion
-
-theorem contMDiffOn_trans_partialHomeomorph {E₁ E₂ E₃ H₁ H₂ H₃ M₁ M₂ M₃ : Type*}
-    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-    [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [TopologicalSpace H₁] [TopologicalSpace H₂]
-    [TopologicalSpace H₃] {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
-    {I₃ : ModelWithCorners ℝ E₃ H₃} [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
-    [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [TopologicalSpace M₃] [ChartedSpace H₃ M₃]
-    {e : OpenPartialHomeomorph M₁ M₂} {e' : OpenPartialHomeomorph M₂ M₃}
-    (he : ContMDiffOn I₁ I₂ ∞ e e.source) (he' : ContMDiffOn I₂ I₃ ∞ e' e'.source) :
-    ContMDiffOn I₁ I₃ ∞ (e.trans e') (e.trans e').source :=
-  he'.comp (he.mono inter_subset_left) (by intro y hy; exact hy.2)
-
-theorem contMDiffOn_trans_symm_partialHomeomorph {E₁ E₂ E₃ H₁ H₂ H₃ M₁ M₂ M₃ : Type*}
-    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-    [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [TopologicalSpace H₁] [TopologicalSpace H₂]
-    [TopologicalSpace H₃] {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
-    {I₃ : ModelWithCorners ℝ E₃ H₃} [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
-    [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [TopologicalSpace M₃] [ChartedSpace H₃ M₃]
-    {e : OpenPartialHomeomorph M₁ M₂} {e' : OpenPartialHomeomorph M₂ M₃}
-    (he : ContMDiffOn I₂ I₁ ∞ e.symm e.target) (he' : ContMDiffOn I₃ I₂ ∞ e'.symm e'.target) :
-    ContMDiffOn I₃ I₁ ∞ (e.trans e').symm (e.trans e').target :=
-  he.comp (he'.mono inter_subset_left) (by intro y hy; exact hy.2)
-
-variable {X Y : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 2) X]
-  [IsManifold (𝓡∂ 2) ∞ X] [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 2) Y]
-  [IsManifold (𝓡∂ 2) ∞ Y]
-
-def localInverseHomeomorph (ι : X → Y) (hι : Continuous ι) (hinj : Injective ι) {U : Set Y}
-    (hU : IsOpen U) {g : Y → X} (hg : ContinuousOn g U) (hιg : ∀ y ∈ U, ι (g y) = y) :
-    OpenPartialHomeomorph X Y where
-  toFun := ι
-  invFun := g
-  source := ι ⁻¹' U
-  target := U
-  map_source' _ hz := hz
-  map_target' y hy := by
-    change ι (g y) ∈ U
-    rw [hιg y hy]
-    exact hy
-  left_inv' z hz := hinj (hιg (ι z) hz)
-  right_inv' y hy := hιg y hy
-  open_source := hU.preimage hι
-  open_target := hU
-  continuousOn_toFun := hι.continuousOn
-  continuousOn_invFun := hg
-
-theorem isImmersionAtOfComplement_of_localInverse (ι : X → Y)
-    (hι : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ ι) (hinj : Injective ι) (x : X) {U : Set Y}
-    (hU : IsOpen U) (hxU : ι x ∈ U) {g : Y → X} (hg : ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ g U)
-    (hιg : ∀ y ∈ U, ι (g y) = y) :
-    Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) (𝓡∂ 2) ∞ ι x := by
-  let R := localInverseHomeomorph ι hι.continuous hinj hU hg.continuousOn hιg
-  let ψ := chartAt (EuclideanHalfSpace 2) (ι x)
-  let φ := R.trans ψ
-  have hφ : φ ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ X := by
-    refine DifferentialGeometry.OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn φ ?_ ?_
-    · exact contMDiffOn_trans_partialHomeomorph (e := R) (e' := ψ) hι.contMDiffOn
-        contMDiffOn_chart
-    · exact contMDiffOn_trans_symm_partialHomeomorph (e := R) (e' := ψ) hg contMDiffOn_chart_symm
-  refine Manifold.IsImmersionAtOfComplement.mk_of_continuousAt hι.continuous.continuousAt
-    (ContinuousLinearEquiv.prodUnique ℝ E2 PUnit.{1}) φ ψ ⟨hxU, mem_chart_source _ _⟩
-    (mem_chart_source _ _) hφ (IsManifold.chart_mem_maximalAtlas _) ?_
-  intro u hu
-  rw [OpenPartialHomeomorph.extend_target] at hu
-  obtain ⟨hφt, hrange⟩ := hu
-  have hψt : (𝓡∂ 2).symm u ∈ ψ.target := hφt.1
-  have hU' : ψ.symm ((𝓡∂ 2).symm u) ∈ U := hφt.2
-  change (𝓡∂ 2) (ψ (ι (g (ψ.symm ((𝓡∂ 2).symm u))))) = u
-  rw [hιg _ hU', ψ.right_inv hψt, (𝓡∂ 2).right_inv hrange]
-
-end Immersion
-
 section Core
 
 variable (D : BaseMorseData B) {a b : ℝ}
 
 def pieceToCore (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a)
     (x : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b) : D.core.Carrier :=
   ⟨opensVal _ x.val, ha.trans ((mem_slabSet_iff hab.le x.val).mp x.2).1⟩
 
-theorem val_pieceToCore (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+private theorem val_pieceToCore (hab : a < b)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a)
     (x : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b) :
     (pieceToCore D hab hreg x₀ ha x).val = opensVal _ x.val := rfl
 
 theorem injective_pieceToCore (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a) : Injective (pieceToCore D hab hreg x₀ ha) := by
   intro x y h
   have h' := congrArg Subtype.val h
   exact Subtype.val_injective ((isOpenEmbedding_opensVal _).injective h')
 
-theorem contMDiff_pieceToCore (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
-    (x₀ : Ambient B) (ha : D.level 0 ≤ a) :
-    letI := (pieceAtlas D.smooth hab hreg x₀).toChartedSpace
-    ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ (pieceToCore D hab hreg x₀ ha) := by
-  let := (pieceAtlas D.smooth hab hreg x₀).toChartedSpace
-  exact (D.coreAtlas.contMDiff_iff_subtype_val _).mpr
-    ((contMDiff_opensVal _).comp (pieceAtlas D.smooth hab hreg x₀).contMDiff_subtype_val)
-
-theorem isEmbedding_pieceToCore (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+private theorem isEmbedding_pieceToCore (hab : a < b)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a) : IsEmbedding (pieceToCore D hab hreg x₀ ha) := by
   have h : IsEmbedding (Subtype.val ∘ pieceToCore D hab hreg x₀ ha) :=
     (isOpenEmbedding_opensVal _).isEmbedding.comp IsEmbedding.subtypeVal
@@ -630,7 +556,7 @@ theorem isEmbedding_pieceToCore (hab : a < b)
 
 open Classical in
 def coreToPiece (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (z : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b)
     (y : D.core.Carrier) : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b :=
   if h : y.val ∈ opensRange (componentOpens D.smooth hab hreg x₀) ∧ a ≤ D.f y.val ∧
@@ -642,21 +568,21 @@ def coreToPiece (hab : a < b)
   else z
 
 def coreLocalSet (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) : Set D.core.Carrier :=
   {y | y.val ∈ opensRange (componentOpens D.smooth hab hreg x₀) ∧ D.f y.val < b ∧
     (a < D.f y.val ∨ a ≤ D.level 0)}
 
 theorem isOpen_coreLocalSet (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) : IsOpen (coreLocalSet D hab hreg x₀) := by
   have hc : Continuous fun y : D.core.Carrier => D.f y.val :=
     D.smooth.continuous.comp continuous_subtype_val
   exact ((isOpen_opensRange _).preimage continuous_subtype_val).inter
     ((isOpen_lt hc continuous_const).inter ((isOpen_lt continuous_const hc).union isOpen_const))
 
-theorem coreLocalSet_cond (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+private theorem coreLocalSet_cond (hab : a < b)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) {y : D.core.Carrier} (hy : y ∈ coreLocalSet D hab hreg x₀) :
     y.val ∈ opensRange (componentOpens D.smooth hab hreg x₀) ∧ a ≤ D.f y.val ∧
       D.f y.val ≤ b := by
@@ -666,7 +592,7 @@ theorem coreLocalSet_cond (hab : a < b)
   · exact h.trans y.2
 
 theorem pieceToCore_coreToPiece (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a)
     (z : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b)
     {y : D.core.Carrier} (hy : y ∈ coreLocalSet D hab hreg x₀) :
@@ -678,14 +604,14 @@ theorem pieceToCore_coreToPiece (hab : a < b)
   · exact opensVal_opensInv _ _ h.1
   · exact absurd (coreLocalSet_cond D hab hreg x₀ hy) h
 
-theorem contMDiffOn_coreToPiece (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+private theorem contMDiffOn_coreToPiece (hab : a < b)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (z : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b) :
     letI := (pieceAtlas D.smooth hab hreg x₀).toChartedSpace
     ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ (coreToPiece D hab hreg x₀ z) (coreLocalSet D hab hreg x₀) := by
   let := (pieceAtlas D.smooth hab hreg x₀).toChartedSpace
   refine ((pieceAtlas D.smooth hab hreg x₀).contMDiffOn_iff_subtype_val _ _).mpr ?_
-  have hv : ContMDiff (𝓡∂ 2) (SurfaceModel.model B.kind) ∞
+  have hv : ContMDiff (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
       (fun y : D.core.Carrier => y.val) :=
     (D.coreAtlas.contMDiff_iff_subtype_val (fun y : D.core.Carrier => y)).mp contMDiff_id
   have h := (contMDiffOn_opensInv (componentOpens D.smooth hab hreg x₀) z.val).comp
@@ -697,32 +623,17 @@ theorem contMDiffOn_coreToPiece (hab : a < b)
   · rfl
   · exact absurd (coreLocalSet_cond D hab hreg x₀ hy) h'
 
-theorem isImmersionAt_pieceToCore_of_mem (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
-    (x₀ : Ambient B) (ha : D.level 0 ≤ a)
-    (x : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b)
-    (hx : pieceToCore D hab hreg x₀ ha x ∈ coreLocalSet D hab hreg x₀) :
-    letI := (pieceAtlas D.smooth hab hreg x₀).toChartedSpace
-    Manifold.IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) (𝓡∂ 2) ∞
-      (pieceToCore D hab hreg x₀ ha) x := by
-  let := (pieceAtlas D.smooth hab hreg x₀).toChartedSpace
-  have := (pieceAtlas D.smooth hab hreg x₀).isManifold
-  exact isImmersionAtOfComplement_of_localInverse _ (contMDiff_pieceToCore D hab hreg x₀ ha)
-    (injective_pieceToCore D hab hreg x₀ ha) x (isOpen_coreLocalSet D hab hreg x₀) hx
-    (contMDiffOn_coreToPiece D hab hreg x₀ x)
-    (fun y hy => pieceToCore_coreToPiece D hab hreg x₀ ha x hy)
-
 end Core
 
 section CoreChart
 
 variable (D : BaseMorseData B) (N' : Opens (Ambient B))
 
-def coreInteriorSet (x₀ : N')
+private def coreInteriorSet (x₀ : N')
     (A : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) N' E2 ∞) : Set D.core.Carrier :=
   {y | D.level 0 < D.f y.val ∧ y.val ∈ opensRange N' ∧ opensInv N' x₀ y.val ∈ A.source}
 
-theorem isOpen_coreInteriorSet (x₀ : N')
+private theorem isOpen_coreInteriorSet (x₀ : N')
     (A : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) N' E2 ∞) :
     IsOpen (coreInteriorSet D N' x₀ A) := by
   have hc : Continuous fun y : D.core.Carrier => D.f y.val :=
@@ -739,22 +650,22 @@ theorem isOpen_coreInteriorSet (x₀ : N')
   ext y
   simp only [coreInteriorSet, mem_ofPred_eq, mem_inter_iff, mem_preimage]
 
-theorem coreVal_contMDiff : ContMDiff (𝓡∂ 2) (SurfaceModel.model B.kind) ∞
+theorem coreVal_contMDiff : ContMDiff (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
     (fun y : D.core.Carrier => y.val) :=
   (D.coreAtlas.contMDiff_iff_subtype_val (fun y : D.core.Carrier => y)).mp contMDiff_id
 
 open Classical in
-def coreChartInv (y₀ : D.core.Carrier) (A : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) N' E2 ∞)
+private def coreChartInv (y₀ : D.core.Carrier) (A : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) N' E2 ∞)
     (v : E2) : D.core.Carrier :=
   if h : D.level 0 ≤ D.f (opensVal N' (A.symm v)) then ⟨opensVal N' (A.symm v), h⟩ else y₀
 
-theorem coreChartInv_val (y₀ : D.core.Carrier)
+private theorem coreChartInv_val (y₀ : D.core.Carrier)
     (A : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) N' E2 ∞) {v : E2}
     (hv : D.level 0 ≤ D.f (opensVal N' (A.symm v))) :
     (coreChartInv D N' y₀ A v).val = opensVal N' (A.symm v) := by
   simp only [coreChartInv, hv, ↓reduceDIte]
 
-def coreChartE (x₀ : N') (y₀ : D.core.Carrier)
+private def coreChartE (x₀ : N') (y₀ : D.core.Carrier)
     (A : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) N' E2 ∞) :
     PartialDiffeomorph (𝓡∂ 2) 𝓘(ℝ, E2) D.core.Carrier E2 ∞ where
   toFun y := A (opensInv N' x₀ y.val)
@@ -800,7 +711,7 @@ def coreChartE (x₀ : N') (y₀ : D.core.Carrier)
       (A.symm.contMDiffOn.mono inter_subset_left)).congr fun v hv => ?_
     exact coreChartInv_val D N' y₀ A hv.2.le
 
-def halfInteriorInverse :
+private def halfInteriorInverse :
     PartialDiffeomorph 𝓘(ℝ, E2) (𝓡∂ 2) E2 (EuclideanHalfSpace 2) ∞ where
   toFun := (𝓡∂ 2).symm
   invFun := 𝓡∂ 2
@@ -823,7 +734,7 @@ section CaseC
 
 variable (D : BaseMorseData B) {a b : ℝ}
 
-theorem exists_interior_halfSpace_ne_zero :
+private theorem exists_interior_halfSpace_ne_zero :
     ∃ w ∈ interior (range (𝓡∂ 2)), w ≠ (0 : E2) := by
   obtain ⟨p, hp⟩ := (𝓡∂ 2).nonempty_interior
   by_cases hp0 : p = 0
@@ -834,8 +745,8 @@ theorem exists_interior_halfSpace_ne_zero :
     exact ⟨y, hy1, hp0 ▸ hy2⟩
   · exact ⟨p, hp, hp0⟩
 
-theorem isImmersionAt_pieceToCore_of_lt (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+private theorem isImmersionAt_pieceToCore_of_lt (hab : a < b)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a)
     (x : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b)
     (hx : D.level 0 < D.f (opensVal _ x.val)) :
@@ -853,6 +764,8 @@ theorem isImmersionAt_pieceToCore_of_lt (hab : a < b)
     rw [h] at h1
     exact zero_ne_one h1
   obtain ⟨w, hw, hw0⟩ := exists_interior_halfSpace_ne_zero
+  have : SeparatingDual ℝ E2 := inferInstance
+  have : ContinuousSMul ℝ E2 := inferInstance
   obtain ⟨L, hL⟩ := SeparatingDual.exists_continuousLinearEquiv_apply_eq (R := ℝ) hAx hw0
   let y₀ := pieceToCore D hab hreg x₀ ha x
   let bb := ((coreChartE D N' x.val y₀ A).trans L.toDiffeomorph.toPartialDiffeomorph).trans
@@ -903,7 +816,7 @@ theorem isImmersionAt_pieceToCore_of_lt (hab : a < b)
   exact congrArg L ((d.extend (𝓡∂ 2)).right_inv hu)
 
 theorem contMDiff_pieceToCore_shift (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a) :
     letI := (shiftAtlas (pieceAtlas D.smooth hab hreg x₀)).toChartedSpace
     ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ (pieceToCore D hab hreg x₀ ha) := by
@@ -913,7 +826,7 @@ theorem contMDiff_pieceToCore_shift (hab : a < b)
       (shiftAtlas (pieceAtlas D.smooth hab hreg x₀)).contMDiff_subtype_val)
 
 theorem contMDiffOn_coreToPiece_shift (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (z : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b) :
     letI := (shiftAtlas (pieceAtlas D.smooth hab hreg x₀)).toChartedSpace
     ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ (coreToPiece D hab hreg x₀ z) (coreLocalSet D hab hreg x₀) := by
@@ -922,8 +835,8 @@ theorem contMDiffOn_coreToPiece_shift (hab : a < b)
   have h := (contMDiffOn_coreToPiece D hab hreg x₀ z)
   exact ((pieceAtlas D.smooth hab hreg x₀).contMDiffOn_iff_subtype_val _ _).mp h
 
-theorem isImmersionAt_pieceToCore_of_mem_shift (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+private theorem isImmersionAt_pieceToCore_of_mem_shift (hab : a < b)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a)
     (x : slabSet (pieceFun D.f (componentOpens D.smooth hab hreg x₀)) a b)
     (hx : pieceToCore D hab hreg x₀ ha x ∈ coreLocalSet D hab hreg x₀) :
@@ -932,13 +845,13 @@ theorem isImmersionAt_pieceToCore_of_mem_shift (hab : a < b)
       (pieceToCore D hab hreg x₀ ha) x := by
   let := (shiftAtlas (pieceAtlas D.smooth hab hreg x₀)).toChartedSpace
   have := (shiftAtlas (pieceAtlas D.smooth hab hreg x₀)).isManifold
-  exact isImmersionAtOfComplement_of_localInverse _ (contMDiff_pieceToCore_shift D hab hreg x₀ ha)
+  exact DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.isImmersionAtOfComplement_of_localInverse _ (contMDiff_pieceToCore_shift D hab hreg x₀ ha)
     (injective_pieceToCore D hab hreg x₀ ha) x (isOpen_coreLocalSet D hab hreg x₀) hx
     (contMDiffOn_coreToPiece_shift D hab hreg x₀ x)
     (fun y hy => pieceToCore_coreToPiece D hab hreg x₀ ha x hy)
 
 theorem isSmoothEmbedding_pieceToCore (hab : a < b)
-    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
+    (hreg : ∀ y, D.f y = a ∨ D.f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0)
     (x₀ : Ambient B) (ha : D.level 0 ≤ a) :
     letI := (shiftAtlas (pieceAtlas D.smooth hab hreg x₀)).toChartedSpace
     Manifold.IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 2) ∞ (pieceToCore D hab hreg x₀ ha) := by
@@ -959,17 +872,17 @@ end CaseC
 section Transport
 
 variable {k : ℕ} (P : PlanarBase.{u} k) (X : Type u) [TopologicalSpace X]
-  [hX : ChartedSpace (SurfaceModel.Space P.surface.kind) X]
-  [hXm : IsManifold (SurfaceModel.model P.surface.kind) ∞ X] [T2Space X] [CompactSpace X]
+  [hX : ChartedSpace (Geometrization.GraphPresentation.SurfaceModel.Space P.surface.kind) X]
+  [hXm : IsManifold (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind) ∞ X] [T2Space X] [CompactSpace X]
   [SecondCountableTopology X] [ConnectedSpace X]
 
-def transportSurface : CompactSurface.{u} where
+private def transportSurface : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := P.surface.kind
   Carrier := X
 
-def transportBase
-    (e : P.surface.Carrier ≃ₘ⟮SurfaceModel.model P.surface.kind,
-      SurfaceModel.model P.surface.kind⟯ X) : PlanarBase.{u} k where
+private def transportBase
+    (e : P.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind,
+      Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind⟯ X) : PlanarBase.{u} k where
   surface := transportSurface P X
   collar j := (P.collar j).trans e.toPartialDiffeomorph
   source_eq j := by
@@ -979,7 +892,7 @@ def transportBase
     have h := P.boundary_zero j t
     have himg := e.image_boundary (by simp)
     have hmem : e (P.collar j (t, halfZero)) ∈
-        (SurfaceModel.model P.surface.kind).boundary X := by
+        (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).boundary X := by
       rw [← himg]
       exact mem_image_of_mem e h
     exact hmem
@@ -991,7 +904,7 @@ def transportBase
     exact h.preimage _
   boundary_exhausted := by
     have himg := e.image_boundary (by simp)
-    change (SurfaceModel.model P.surface.kind).boundary X =
+    change (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind).boundary X =
       ⋃ j, range fun t => e (P.collar j (t, halfZero))
     rw [← himg, P.boundary_exhausted, image_iUnion]
     congr 1
@@ -1017,27 +930,27 @@ section AnnulusPiece
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
 
-theorem compactSpace_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+theorem compactSpace_pieceSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) (x₀ : Ambient B) :
     CompactSpace (slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :=
   isCompact_iff_compactSpace.mp (isCompact_pieceSlab hf hab hreg hint x₀)
 
-theorem connectedSpace_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+theorem connectedSpace_pieceSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     {x₀ : Ambient B} (hx₀ : x₀ ∈ slabSet (ambientFun f) a b) :
     ConnectedSpace (slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :=
   isConnected_iff_connectedSpace.mp (isConnected_pieceSlab hf hab hreg hx₀)
 
-theorem exists_annulus_planarBase (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem exists_annulus_planarBase (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) {x₀ : Ambient B}
     (hx₀ : x₀ ∈ slabSet (ambientFun f) a b)
     (hnc : ∀ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀,
-      mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0)
+      mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0)
     (ha : ∃ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀, ambientFun f y = a)
     (hb : ∃ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀, ambientFun f y = b) :
     ∃ (Q : PlanarBase.{u} 2)
@@ -1059,31 +972,29 @@ end AnnulusPiece
 
 section Disc
 
-def planeToE2 : ℂ ≃ₗᵢ[ℝ] E2 := Complex.orthonormalBasisOneI.repr
+private def discScale (R : ℝ) (z : discSet.{u}) : E2 := (R / 3) • Analysis.Elliptic.Euclidean.cplxEquiv z.val.down
 
-def discScale (R : ℝ) (z : discSet.{u}) : E2 := (R / 3) • planeToE2 z.val.down
-
-theorem norm_discScale {R : ℝ} (hR : 0 < R) (z : discSet.{u}) : ‖discScale R z‖ ≤ R := by
+private theorem norm_discScale {R : ℝ} (hR : 0 < R) (z : discSet.{u}) : ‖discScale R z‖ ≤ R := by
   have hz := (mem_discSet_iff z.val).mp z.2
   rw [discScale, norm_smul, LinearIsometryEquiv.norm_map, Real.norm_of_nonneg (by positivity)]
   calc R / 3 * ‖z.val.down‖ ≤ R / 3 * 3 := by gcongr
     _ = R := by ring
 
-theorem contMDiff_discScale (R : ℝ) :
+private theorem contMDiff_discScale (R : ℝ) :
     ContMDiff (𝓡∂ 2) 𝓘(ℝ, E2) ∞ (discScale.{u} R) := by
   have h1 : ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℂ) ∞ (fun z : discSet.{u} => z.val.down) :=
     (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).symm.contMDiff.comp discAtlas.contMDiff_subtype_val
-  have h2 : ContDiff ℝ ∞ (fun w : ℂ => (R / 3) • planeToE2 w) :=
-    planeToE2.toContinuousLinearEquiv.contDiff.const_smul (R / 3)
+  have h2 : ContDiff ℝ ∞ (fun w : ℂ => (R / 3) • Analysis.Elliptic.Euclidean.cplxEquiv w) :=
+    Analysis.Elliptic.Euclidean.cplxEquiv.toContinuousLinearEquiv.contDiff.const_smul (R / 3)
   exact h2.contMDiff.comp h1
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
-  (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+  (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
   (x₀ : Ambient B) {R : ℝ}
-  (χ : PartialDiffeomorph 𝓘(ℝ, E2) (SurfaceModel.model B.kind) E2 B.Carrier ∞)
+  (χ : PartialDiffeomorph 𝓘(ℝ, E2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) E2 B.Carrier ∞)
 
-theorem exists_piece_of_mem_ball
+private theorem exists_piece_of_mem_ball
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     {w : E2} (hw : w ∈ closedBall 0 R) :
@@ -1094,14 +1005,14 @@ theorem exists_piece_of_mem_ball
   obtain ⟨y, hy, hyw⟩ := h
   exact ⟨⟨y, hy⟩, hyw⟩
 
-def discToPiece (hR : 0 < R)
+private def discToPiece (hR : 0 < R)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     (z : discSet.{u}) : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b :=
   Classical.choose (exists_piece_of_mem_ball hf hab hreg x₀ χ himg
     (mem_closedBall_zero_iff.mpr (norm_discScale hR z)))
 
-theorem opensVal_discToPiece (hR : 0 < R)
+private theorem opensVal_discToPiece (hR : 0 < R)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     (z : discSet.{u}) :
@@ -1109,7 +1020,7 @@ theorem opensVal_discToPiece (hR : 0 < R)
   Classical.choose_spec (exists_piece_of_mem_ball hf hab hreg x₀ χ himg
     (mem_closedBall_zero_iff.mpr (norm_discScale hR z)))
 
-theorem exists_ball_of_piece
+private theorem exists_ball_of_piece
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     (y : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :
@@ -1119,7 +1030,7 @@ theorem exists_ball_of_piece
     exact mem_image_of_mem _ y.2
   exact h
 
-theorem symm_opensVal_mem_ball (hball : closedBall 0 R ⊆ χ.source)
+private theorem symm_opensVal_mem_ball (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     (y : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :
@@ -1129,26 +1040,26 @@ theorem symm_opensVal_mem_ball (hball : closedBall 0 R ⊆ χ.source)
   rw [← hwy, hl]
   exact ⟨hw, χ.map_source (hball hw)⟩
 
-def pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
+private def pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     (y : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) : discSet.{u} :=
-  ⟨ULift.up (planeToE2.symm ((3 / R) • χ.symm (opensVal _ y.val))), by
+  ⟨ULift.up (Analysis.Elliptic.Euclidean.cplxEquiv.symm ((3 / R) • χ.symm (opensVal _ y.val))), by
     rw [mem_discSet_iff]
     have h := mem_closedBall_zero_iff.mp (symm_opensVal_mem_ball hf hab hreg x₀ χ hball himg y).1
-    change ‖planeToE2.symm ((3 / R) • χ.symm (opensVal _ y.val))‖ ≤ 3
+    change ‖Analysis.Elliptic.Euclidean.cplxEquiv.symm ((3 / R) • χ.symm (opensVal _ y.val))‖ ≤ 3
     rw [LinearIsometryEquiv.norm_map, norm_smul, Real.norm_of_nonneg (by positivity)]
     calc 3 / R * ‖χ.symm (opensVal _ y.val)‖ ≤ 3 / R * R := by gcongr
       _ = 3 := by field_simp⟩
 
-theorem pieceToDisc_discToPiece (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
+private theorem pieceToDisc_discToPiece (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     (z : discSet.{u}) :
     pieceToDisc hf hab hreg x₀ χ hR hball himg (discToPiece hf hab hreg x₀ χ hR himg z) = z := by
   apply Subtype.ext
   apply ULift.ext
-  change planeToE2.symm ((3 / R) • χ.symm (opensVal _
+  change Analysis.Elliptic.Euclidean.cplxEquiv.symm ((3 / R) • χ.symm (opensVal _
     (discToPiece hf hab hreg x₀ χ hR himg z).val)) = z.val.down
   rw [opensVal_discToPiece]
   have hl : χ.symm (χ (discScale R z)) = discScale R z :=
@@ -1156,7 +1067,7 @@ theorem pieceToDisc_discToPiece (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.sour
   rw [hl, discScale, smul_smul, div_mul_div_comm, mul_comm 3 R, div_self (by positivity),
     one_smul, LinearIsometryEquiv.symm_apply_apply]
 
-theorem discToPiece_pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
+private theorem discToPiece_pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b)
     (y : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :
@@ -1164,12 +1075,12 @@ theorem discToPiece_pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.sour
   apply Subtype.ext
   apply (isOpenEmbedding_opensVal _).injective
   rw [opensVal_discToPiece]
-  change χ ((R / 3) • planeToE2 (planeToE2.symm ((3 / R) • χ.symm (opensVal _ y.val)))) = _
+  change χ ((R / 3) • Analysis.Elliptic.Euclidean.cplxEquiv (Analysis.Elliptic.Euclidean.cplxEquiv.symm ((3 / R) • χ.symm (opensVal _ y.val)))) = _
   rw [LinearIsometryEquiv.apply_symm_apply, smul_smul, div_mul_div_comm, mul_comm R 3,
     div_self (by positivity), one_smul]
   exact χ.right_inv (symm_opensVal_mem_ball hf hab hreg x₀ χ hball himg y).2
 
-theorem contMDiff_discToPiece (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
+private theorem contMDiff_discToPiece (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :
     letI := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
@@ -1177,29 +1088,29 @@ theorem contMDiff_discToPiece (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source
   let := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
   refine ((shiftAtlas (pieceAtlas hf hab hreg x₀)).contMDiff_iff_subtype_val _).mpr ?_
   rw [← contMDiffOn_univ, contMDiffOn_opens_ambient_iff, contMDiffOn_univ]
-  have h : ContMDiff (𝓡∂ 2) (SurfaceModel.model B.kind) ∞ (fun z => χ (discScale.{u} R z)) :=
+  have h : ContMDiff (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (fun z => χ (discScale.{u} R z)) :=
     χ.contMDiffOn.comp_contMDiff (contMDiff_discScale R)
       fun z => hball (mem_closedBall_zero_iff.mpr (norm_discScale hR z))
   refine h.congr fun z => ?_
   exact opensVal_discToPiece hf hab hreg x₀ χ hR himg z
 
-theorem contMDiff_pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
+private theorem contMDiff_pieceToDisc (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :
     letI := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
     ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ (pieceToDisc hf hab hreg x₀ χ hR hball himg) := by
   let := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
   refine (discAtlas.contMDiff_iff_subtype_val _).mpr ?_
-  have h1 : ContMDiff (𝓡∂ 2) (SurfaceModel.model B.kind) ∞
+  have h1 : ContMDiff (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
       (fun y : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b => opensVal _ y.val) :=
     (contMDiff_opensVal _).comp (shiftAtlas (pieceAtlas hf hab hreg x₀)).contMDiff_subtype_val
   have h2 := χ.symm.contMDiffOn.comp_contMDiff h1
     fun y => (symm_opensVal_mem_ball hf hab hreg x₀ χ hball himg y).2
-  have h3 : ContDiff ℝ ∞ (fun w : E2 => planeToE2.symm ((3 / R) • w)) :=
-    planeToE2.symm.toContinuousLinearEquiv.contDiff.comp (contDiff_id.const_smul (3 / R))
+  have h3 : ContDiff ℝ ∞ (fun w : E2 => Analysis.Elliptic.Euclidean.cplxEquiv.symm ((3 / R) • w)) :=
+    Analysis.Elliptic.Euclidean.cplxEquiv.symm.toContinuousLinearEquiv.contDiff.comp (contDiff_id.const_smul (3 / R))
   exact (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).contMDiff.comp (h3.contMDiff.comp h2)
 
-def discPieceDiffeo (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
+private def discPieceDiffeo (hR : 0 < R) (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R =
       opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :
     letI := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
@@ -1216,7 +1127,7 @@ end Disc
 
 section DiscPiece
 
-theorem shiftAtlas_isBoundaryPoint_iff {H M : Type*} [TopologicalSpace H]
+private theorem shiftAtlas_isBoundaryPoint_iff {H M : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E2 H} [TopologicalSpace M] [ChartedSpace H M] {K : Set M}
     (C : SmoothBoundaryAtlas I 2 K) (x : K) :
     @ModelWithCorners.IsBoundaryPoint ℝ _ E2 _ _ (EuclideanHalfSpace 2) _ (𝓡∂ 2) K _
@@ -1230,9 +1141,9 @@ theorem shiftAtlas_isBoundaryPoint_iff {H M : Type*} [TopologicalSpace H]
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
 
-theorem opensVal_image_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+theorem opensVal_image_pieceSlab (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) (x₀ : Ambient B) :
     opensVal _ '' slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b =
       connectedComponentIn (f ⁻¹' Icc a b) (ambientVal x₀) := by
@@ -1248,9 +1159,9 @@ theorem opensVal_image_pieceSlab (hf : ContMDiff (SurfaceModel.model B.kind) �
   rw [h1, image_comp, val_image_pieceSlab, image_connectedComponentIn_of_isEmbedding
     isOpenEmbedding_ambientVal.isEmbedding, h2]
 
-theorem pieceSlab_boundary_iff (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem pieceSlab_boundary_iff (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (x₀ : Ambient B) (x : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) :
     letI := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
     (𝓡∂ 2).IsBoundaryPoint x ↔
@@ -1259,8 +1170,8 @@ theorem pieceSlab_boundary_iff (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(
   rw [shiftAtlas_isBoundaryPoint_iff]
   exact slab_isBoundaryPoint x
 
-theorem pos_radius_of_image_eq (hf : Continuous f) {p : B.Carrier} (hp : f p ∈ Ioo a b) {R : ℝ}
-    (χ : PartialDiffeomorph 𝓘(ℝ, E2) (SurfaceModel.model B.kind) E2 B.Carrier ∞)
+private theorem pos_radius_of_image_eq (hf : Continuous f) {p : B.Carrier} (hp : f p ∈ Ioo a b) {R : ℝ}
+    (χ : PartialDiffeomorph 𝓘(ℝ, E2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) E2 B.Carrier ∞)
     (hχ0 : χ 0 = p) (hball : closedBall 0 R ⊆ χ.source)
     (himg : χ '' closedBall 0 R = connectedComponentIn (f ⁻¹' Icc a b) p) : 0 < R := by
   have hpK : p ∈ connectedComponentIn (f ⁻¹' Icc a b) p :=
@@ -1310,8 +1221,8 @@ variable (D : BaseMorseData B)
 theorem level_castSucc_lt_succ (i : Fin D.m) : D.level i.castSucc < D.level i.succ :=
   D.level_strictMono Fin.castSucc_lt_succ
 
-theorem mfderiv_ne_zero_of_eq_level (j : Fin (D.m + 1)) {y : B.Carrier}
-    (hy : D.f y = D.level j) : mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0 := by
+private theorem mfderiv_ne_zero_of_eq_level (j : Fin (D.m + 1)) {y : B.Carrier}
+    (hy : D.f y = D.level j) : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0 := by
   intro h
   have h1 := D.field_unit j y (by rw [hy, sub_self, abs_zero]; linarith [D.κ_pos])
   rw [h] at h1
@@ -1320,7 +1231,7 @@ theorem mfderiv_ne_zero_of_eq_level (j : Fin (D.m + 1)) {y : B.Carrier}
 
 theorem slab_regular (i : Fin D.m) :
     ∀ y, D.f y = D.level i.castSucc ∨ D.f y = D.level i.succ →
-      mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0 := by
+      mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f y ≠ 0 := by
   rintro y (hy | hy)
   · exact mfderiv_ne_zero_of_eq_level D _ hy
   · exact mfderiv_ne_zero_of_eq_level D _ hy
@@ -1333,23 +1244,10 @@ theorem slab_interior (i : Fin D.m) :
 abbrev slabOpens (i : Fin D.m) (x₀ : Ambient B) : Opens (Ambient B) :=
   componentOpens D.smooth (level_castSucc_lt_succ D i) (slab_regular D i) x₀
 
-theorem eq_or_eq_of_two_valued {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
-    {g : X → ℝ} (hg : Continuous g) {a b : ℝ} (hab : a < b) (h : ∀ x, g x = a ∨ g x = b) :
-    (∀ x, g x = a) ∨ ∀ x, g x = b := by
-  by_contra hne
-  push Not at hne
-  obtain ⟨⟨x₁, hx₁⟩, ⟨x₂, hx₂⟩⟩ := hne
-  have h₁ : g x₁ = b := (h x₁).resolve_left hx₁
-  have h₂ : g x₂ = a := (h x₂).resolve_right hx₂
-  have hm : (a + b) / 2 ∈ range g :=
-    (isPreconnected_range hg).Icc_subset ⟨x₂, h₂⟩ ⟨x₁, h₁⟩ ⟨by linarith, by linarith⟩
-  obtain ⟨x, hx⟩ := hm
-  rcases h x with h' | h' <;> rw [h'] at hx <;> linarith
-
 theorem exists_disc_planarBase {p : B.Carrier} (hp : p ∈ D.crit)
     (hidx : sigNeg (chartHessianAt
-      (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-      (extChartAt (SurfaceModel.model B.kind) p p)) ≠ 1)
+      (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+      (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) ≠ 1)
     (i : Fin D.m) (hpi : D.f p ∈ Ioo (D.level i.castSucc) (D.level i.succ)) :
     ∃ (x₀ : Ambient B) (Q : PlanarBase.{u} 1)
       (h : Q.surface.Carrier =
@@ -1386,7 +1284,7 @@ theorem exists_disc_planarBase {p : B.Carrier} (hp : p ∈ D.crit)
       rw [Q.source_eq 0]
       exact halfZero_mem_circleCollarSource t
     exact (contMDiff_pieceFun D.smooth _).continuous.comp (continuous_subtype_val.comp hcol)
-  refine eq_or_eq_of_two_valued hcont hab fun t => ?_
+  refine eq_const_or_eq_const_of_two_valued hcont hab fun t => ?_
   have hbd := Q.boundary_zero 0 t
   exact (pieceSlab_boundary_iff D.smooth hab hreg x₀ (Q.collar 0 (t, halfZero))).mp hbd
 
@@ -1396,9 +1294,9 @@ section LevelsMet
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
 
-theorem exists_open_inter_slab_eq_component
-    (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+private theorem exists_open_inter_slab_eq_component
+    (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     {x₀ : Ambient B} (hx₀ : x₀ ∈ slabSet (ambientFun f) a b) :
     ∃ W : Set (Ambient B), IsOpen W ∧
       W ∩ slabSet (ambientFun f) a b = connectedComponentIn (slabSet (ambientFun f) a b) x₀ := by
@@ -1417,9 +1315,9 @@ theorem exists_open_inter_slab_eq_component
   · rintro ⟨w, hw, rfl⟩
     exact ⟨hw, w.2⟩
 
-theorem exists_min_level_mem_component
-    (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+private theorem exists_min_level_mem_component
+    (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B)
     {x₀ : Ambient B} (hx₀ : x₀ ∈ slabSet (ambientFun f) a b)
     (hnmin : ∀ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀,
@@ -1452,9 +1350,9 @@ theorem exists_min_level_mem_component
     exact hymin hzK
   · exact (hyab.2.trans (not_le.mp hzb).le)
 
-theorem exists_max_level_mem_component
-    (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+private theorem exists_max_level_mem_component
+    (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B)
     {x₀ : Ambient B} (hx₀ : x₀ ∈ slabSet (ambientFun f) a b)
     (hnmax : ∀ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀,
@@ -1487,9 +1385,9 @@ theorem exists_max_level_mem_component
     exact hymax hzK
   · exact ((not_le.mp hza).le.trans hyab.1)
 
-theorem not_isLocalMin_of_mfderiv_ne_zero
-    (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) {y : Ambient B}
-    (hy : mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0) :
+private theorem not_isLocalMin_of_mfderiv_ne_zero
+    (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) {y : Ambient B}
+    (hy : mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0) :
     ¬ IsLocalMin (ambientFun f) y ∧ ¬ IsLocalMax (ambientFun f) y := by
   have h := mfderiv_ambientFun_ne_zero hf y hy
   refine ⟨fun hmin => h ?_, fun hmax => h ?_⟩
@@ -1499,12 +1397,12 @@ theorem not_isLocalMin_of_mfderiv_ne_zero
       BoundarylessManifold.isInteriorPoint
 
 theorem exists_annulus_planarBase_of_regular
-    (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+    (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+    (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
     (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) {x₀ : Ambient B}
     (hx₀ : x₀ ∈ slabSet (ambientFun f) a b)
     (hnc : ∀ y ∈ connectedComponentIn (slabSet (ambientFun f) a b) x₀,
-      mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0) :
+      mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f (ambientVal y) ≠ 0) :
     ∃ (Q : PlanarBase.{u} 2)
       (h : Q.surface.Carrier = slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b),
       (∀ x, pieceFun f (componentOpens hf hab hreg x₀) (cast h x).val ∈ Icc a b) ∧
@@ -1525,7 +1423,7 @@ section Recollar
 variable {k : ℕ}
 
 def recollarBase (P : PlanarBase.{u} k)
-    (c : Fin k → PartialDiffeomorph circleCollarModel (SurfaceModel.model P.surface.kind)
+    (c : Fin k → PartialDiffeomorph circleCollarModel (Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind)
       (Circle × EuclideanHalfSpace 1) P.surface.Carrier ∞)
     (hsrc : ∀ j, (c j).source = circleCollarSource)
     (hzero : ∀ j t, c j (t, halfZero) = P.collar j (t, halfZero))
@@ -1549,43 +1447,15 @@ def recollarBase (P : PlanarBase.{u} k)
 
 end Recollar
 
-section Finite
-
-theorem finite_components_of_compact {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    [LocallyConnectedSpace X] : Finite (ConnectedComponents X) := by
-  have hcover : (univ : Set X) ⊆ ⋃ x : X, connectedComponent x := by
-    intro x hx
-    exact mem_iUnion.mpr ⟨x, mem_connectedComponent⟩
-  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x : X => connectedComponent x)
-    (fun x => isOpen_connectedComponent) hcover
-  have hsurj : Surjective fun x : t => ConnectedComponents.mk (x : X) := by
-    intro c
-    obtain ⟨y, rfl⟩ := ConnectedComponents.surjective_coe c
-    have hy := ht (mem_univ y)
-    obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
-    refine ⟨⟨x, hx⟩, ?_⟩
-    exact ConnectedComponents.coe_eq_coe.mpr (connectedComponent_eq hyx)
-  exact Finite.of_surjective _ hsurj
-
-end Finite
-
 section HalfCollar
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
-  (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+  (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
   (x₀ : Ambient B)
-  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
     B.Carrier ∞)
   (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle) (ε : ℝ)
-
-theorem halfSpaceOneLift_val_zero (h : EuclideanHalfSpace 1) :
-    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (h.val 0) = h := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change max (h.val 0) 0 = h.val 0
-  exact max_eq_left h.2
 
 def collarClamp (q : Circle × EuclideanHalfSpace 1) : ℝ := if q.2.val 0 < 1 then q.2.val 0 else 0
 
@@ -1673,7 +1543,7 @@ def halfCollar (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hε : ε = 1 ∨ �
         DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
           (ε * (c.symm (opensVal _ (halfCollarFun hf hab hreg x₀ c σ ε hin q).val)).2)) = q
       rw [hval q hq, hl]
-      simp only [Diffeomorph.symm_apply_apply, eps_mul_eps hε, halfSpaceOneLift_val_zero]
+      simp only [Diffeomorph.symm_apply_apply, eps_mul_eps hε, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     right_inv' := fun y hy => by
       have hs := hside y hy
       have hr : c (c.symm (opensVal _ y.val)) = opensVal _ y.val := c.right_inv hy
@@ -1707,7 +1577,7 @@ def halfCollar (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hε : ε = 1 ∨ �
       refine (c.contMDiffOn.comp hg.contMDiffOn fun q hq => hsrc q hq).congr fun q hq => ?_
       exact hval q hq
     contMDiffOn_invFun := by
-      have h1 : ContMDiff (𝓡∂ 2) (SurfaceModel.model B.kind) ∞
+      have h1 : ContMDiff (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
           (fun y : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b =>
             opensVal _ y.val) :=
         (contMDiff_opensVal _).comp (shiftAtlas (pieceAtlas hf hab hreg x₀)).contMDiff_subtype_val
@@ -1729,7 +1599,7 @@ section Bicollar
 variable (D : BaseMorseData B)
 
 theorem eq_of_bicollar_eq {i : Fin (D.m + 1)}
-    {c₁ c₂ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+    {c₁ c₂ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
       B.Carrier ∞}
     (hf₁ : ∀ t s, -1 < s → s < 1 → D.f (c₁ (t, s)) = D.level i + D.κ * s)
     (hf₂ : ∀ t s, -1 < s → s < 1 → D.f (c₂ (t, s)) = D.level i + D.κ * s)
@@ -1743,19 +1613,19 @@ theorem eq_of_bicollar_eq {i : Fin (D.m + 1)}
     have hf₂ := hf₂ t₂ s₂ hs₂.1 hs₂.2
     rw [heq] at hf₁
     have hκ := D.κ_pos
-    have h : D.κ * s₁ = D.κ * s₂ := by linarith
+    have h : D.κ * s₁ = D.κ * s₂ := by linarith only [hf₁, hf₂]
     exact mul_left_cancel₀ hκ.ne' h
   refine ⟨hss, ?_⟩
   have hℓ : 2 * D.κ < D.level i :=
     D.two_κ_lt_level.trans_le (D.level_strictMono.monotone (Fin.zero_le i))
-  have hint : ∀ r ∈ Ioo (-1 : ℝ) 1, (SurfaceModel.model B.kind).IsInteriorPoint (c₁ (t₁, r)) := by
+  have hint : ∀ r ∈ Ioo (-1 : ℝ) 1, (Geometrization.GraphPresentation.SurfaceModel.model B.kind).IsInteriorPoint (c₁ (t₁, r)) := by
     intro r hr
     apply D.isInteriorPoint_of_pos
     rw [hf₁ t₁ r hr.1 hr.2]
     nlinarith [D.κ_pos, hr.1]
-  have hv : ContMDiff (SurfaceModel.model B.kind) (SurfaceModel.model B.kind).tangent 1
+  have hv : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Geometrization.GraphPresentation.SurfaceModel.model B.kind).tangent 1
       (fun x => (⟨x, D.κ • D.field x⟩ :
-        TangentBundle (SurfaceModel.model B.kind) B.Carrier)) :=
+        TangentBundle (Geometrization.GraphPresentation.SurfaceModel.model B.kind) B.Carrier)) :=
     (contMDiff_const.smul_section D.field_smooth).of_le (by norm_cast)
   have heq' : c₁ (t₁, s₁) = c₂ (t₂, s₁) := by rw [heq, hss]
   have h := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff hs₁ hint hv (hc₁ t₁) (hc₂ t₂) heq'
@@ -1766,7 +1636,7 @@ end Bicollar
 section CoreCut
 
 variable (D : BaseMorseData B)
-  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
     B.Carrier ∞) (lam : ℝ)
 
 open Classical in
@@ -1846,7 +1716,7 @@ def coreCut (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hlam : 0 < lam) (hlam
       refine (c.contMDiffOn.comp hg.contMDiffOn fun p hp => hsrc p hp).congr fun p hp => ?_
       exact hval p hp
     contMDiffOn_invFun := by
-      have hv : ContMDiff (𝓡∂ 2) (SurfaceModel.model B.kind) ∞
+      have hv : ContMDiff (𝓡∂ 2) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
           (fun y : D.core.Carrier => y.val) :=
         (D.coreAtlas.contMDiff_iff_subtype_val (fun y : D.core.Carrier => y)).mp contMDiff_id
       have h2 : ContMDiffOn (𝓡∂ 2) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
@@ -1861,18 +1731,18 @@ end CoreCut
 section Matching
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
-  (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+  (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
   (x₀ : Ambient B)
-  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+  (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
     B.Carrier ∞)
 
-theorem contMDiff_collar_zero
+private theorem contMDiff_collar_zero
     (col : letI := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
       PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)
         (slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b) ∞)
     (hcol : col.source = circleCollarSource) :
-    ContMDiff (𝓡 1) (SurfaceModel.model B.kind) ∞
+    ContMDiff (𝓡 1) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞
       (fun t => opensVal _ (col (t, halfZero)).val) := by
   let := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
   have h1 : ContMDiff (𝓡 1) circleCollarModel ∞ (fun t : Circle => (t, halfZero)) :=
@@ -1884,10 +1754,10 @@ theorem contMDiff_collar_zero
   exact (contMDiff_opensVal _).comp
     ((shiftAtlas (pieceAtlas hf hab hreg x₀)).contMDiff_subtype_val.comp h2)
 
-theorem self_mem_componentOpens : x₀ ∈ componentOpens hf hab hreg x₀ := fun h =>
+private theorem self_mem_componentOpens : x₀ ∈ componentOpens hf hab hreg x₀ := fun h =>
   h.2 (mem_connectedComponentIn h.1)
 
-def componentBase : componentOpens hf hab hreg x₀ := ⟨x₀, self_mem_componentOpens hf hab hreg x₀⟩
+private def componentBase : componentOpens hf hab hreg x₀ := ⟨x₀, self_mem_componentOpens hf hab hreg x₀⟩
 
 variable (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1})
   (col : letI := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
@@ -1898,24 +1768,24 @@ variable (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1})
   (hrange' : ∀ t, ∃ t', opensVal _ (col (t, halfZero)).val = c (t', 0))
 
 include hrange in
-theorem opensInv_mem_of_range (t' : Circle) :
+private theorem opensInv_mem_of_range (t' : Circle) :
     opensInv (componentOpens hf hab hreg x₀) (componentBase hf hab hreg x₀) (c (t', 0)) ∈
       slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b := by
   obtain ⟨t, ht⟩ := hrange t'
   rw [← ht, opensInv_opensVal]
   exact (col (t, halfZero)).2
 
-def matchPoint (t' : Circle) : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b :=
+private def matchPoint (t' : Circle) : slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b :=
   ⟨opensInv _ (componentBase hf hab hreg x₀) (c (t', 0)),
     opensInv_mem_of_range hf hab hreg x₀ c col hrange t'⟩
 
-theorem matchPoint_eq {t' t : Circle} (h : opensVal _ (col (t, halfZero)).val = c (t', 0)) :
+private theorem matchPoint_eq {t' t : Circle} (h : opensVal _ (col (t, halfZero)).val = c (t', 0)) :
     matchPoint hf hab hreg x₀ c col hrange t' = col (t, halfZero) := by
   apply Subtype.ext
   change opensInv _ (componentBase hf hab hreg x₀) (c (t', 0)) = (col (t, halfZero)).val
   rw [← h, opensInv_opensVal]
 
-def matchDiffeo : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle :=
+private def matchDiffeo : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle :=
   letI := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
   have hsrc0 (t' : Circle) : (t', (0 : ℝ)) ∈ c.source := by
     rw [hcs]
@@ -1950,7 +1820,7 @@ def matchDiffeo : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle :=
       rw [ht'']
       exact c.map_source (hsrc0 t'')
     contMDiff_invFun := by
-      have hc0 : ContMDiff (𝓡 1) (SurfaceModel.model B.kind) ∞ (fun t' : Circle => c (t', 0)) :=
+      have hc0 : ContMDiff (𝓡 1) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ∞ (fun t' : Circle => c (t', 0)) :=
         c.contMDiffOn.comp_contMDiff (contMDiff_id.prodMk contMDiff_const) fun t' => hsrc0 t'
       have hmp : ContMDiff (𝓡 1) (𝓡∂ 2) ∞ (matchPoint hf hab hreg x₀ c col hrange) := by
         refine ((shiftAtlas (pieceAtlas hf hab hreg x₀)).contMDiff_iff_subtype_val _).mpr ?_
@@ -1963,7 +1833,7 @@ def matchDiffeo : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle :=
       rw [matchPoint_eq hf hab hreg x₀ c col hrange ht]
       exact col.map_source (hcolsrc t) }
 
-theorem matchDiffeo_spec (t : Circle) :
+private theorem matchDiffeo_spec (t : Circle) :
     c (matchDiffeo hf hab hreg x₀ c hcs col hcol hrange hrange' t, 0) =
       opensVal _ (col (t, halfZero)).val := by
   obtain ⟨t'', ht''⟩ := hrange' t
@@ -1977,12 +1847,12 @@ end Matching
 section PieceSurface
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
-  (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
-  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
+  (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (hab : a < b)
+  (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
   (hint : ∀ y, a ≤ f y → y ∈ interiorOpens B) {x₀ : Ambient B}
   (hx₀ : x₀ ∈ slabSet (ambientFun f) a b)
 
-def pieceSurface : CompactSurface.{u} where
+def pieceSurface : Geometrization.GraphPresentation.CompactSurface.{u} where
   kind := .withBoundary
   Carrier := slabSet (pieceFun f (componentOpens hf hab hreg x₀)) a b
   charts := (shiftAtlas (pieceAtlas hf hab hreg x₀)).toChartedSpace
@@ -1990,12 +1860,12 @@ def pieceSurface : CompactSurface.{u} where
   compact := compactSpace_pieceSlab hf hab hreg hint x₀
   connected := connectedSpace_pieceSlab hf hab hreg hx₀
 
-theorem isSmoothEmbedding_comp_symm_of_kind {S : CompactSurface.{u}}
+private theorem isSmoothEmbedding_comp_symm_of_kind {S : Geometrization.GraphPresentation.CompactSurface.{u}}
     (hS : S.kind = .withBoundary) (emb : S.Carrier → ℂ)
-    (hemb : Manifold.IsSmoothEmbedding (SurfaceModel.model S.kind) 𝓘(ℝ, ℂ) ∞ emb)
-    (e : S.Carrier ≃ₘ⟮SurfaceModel.model S.kind, SurfaceModel.model (pieceSurface hf hab hreg
+    (hemb : Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model S.kind) 𝓘(ℝ, ℂ) ∞ emb)
+    (e : S.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model S.kind, Geometrization.GraphPresentation.SurfaceModel.model (pieceSurface hf hab hreg
       hint hx₀).kind⟯ (pieceSurface hf hab hreg hint hx₀).Carrier) :
-    Manifold.IsSmoothEmbedding (SurfaceModel.model (pieceSurface hf hab hreg hint hx₀).kind)
+    Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model (pieceSurface hf hab hreg hint hx₀).kind)
       𝓘(ℝ, ℂ) ∞ (fun x => emb (e.symm x)) := by
   obtain ⟨⟨kind, Carrier, top, charts, smooth, t2, cpt, sc⟩, conn⟩ := S
   subst hS
@@ -2006,8 +1876,8 @@ theorem isSmoothEmbedding_comp_symm_of_kind {S : CompactSurface.{u}}
   exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp emb hemb
     e.symm
 
-def transportBaseW {k : ℕ} (P : PlanarBase.{u} k) (hP : P.surface.kind = .withBoundary)
-    (e : P.surface.Carrier ≃ₘ⟮SurfaceModel.model P.surface.kind, SurfaceModel.model
+private def transportBaseW {k : ℕ} (P : PlanarBase.{u} k) (hP : P.surface.kind = .withBoundary)
+    (e : P.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind, Geometrization.GraphPresentation.SurfaceModel.model
       (pieceSurface hf hab hreg hint hx₀).kind⟯ (pieceSurface hf hab hreg hint hx₀).Carrier) :
     PlanarBase.{u} k where
   surface := pieceSurface hf hab hreg hint hx₀
@@ -2019,7 +1889,7 @@ def transportBaseW {k : ℕ} (P : PlanarBase.{u} k) (hP : P.surface.kind = .with
     have h := P.boundary_zero j t
     have himg := e.image_boundary (by simp)
     have hmem : e (P.collar j (t, halfZero)) ∈
-        (SurfaceModel.model (pieceSurface hf hab hreg hint hx₀).kind).boundary
+        (Geometrization.GraphPresentation.SurfaceModel.model (pieceSurface hf hab hreg hint hx₀).kind).boundary
           (pieceSurface hf hab hreg hint hx₀).Carrier := by
       rw [← himg]
       exact mem_image_of_mem e h
@@ -2032,7 +1902,7 @@ def transportBaseW {k : ℕ} (P : PlanarBase.{u} k) (hP : P.surface.kind = .with
     exact h.preimage _
   boundary_exhausted := by
     have himg := e.image_boundary (by simp)
-    change (SurfaceModel.model (pieceSurface hf hab hreg hint hx₀).kind).boundary
+    change (Geometrization.GraphPresentation.SurfaceModel.model (pieceSurface hf hab hreg hint hx₀).kind).boundary
       (pieceSurface hf hab hreg hint hx₀).Carrier =
       ⋃ j, range fun t => e (P.collar j (t, halfZero))
     rw [← himg, P.boundary_exhausted, image_iUnion]
@@ -2059,7 +1929,7 @@ variable (D : BaseMorseData B)
 
 abbrev slabPieceSurface (i : Fin D.m) {x₀ : Ambient B}
     (hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)) :
-    CompactSurface.{u} :=
+    Geometrization.GraphPresentation.CompactSurface.{u} :=
   pieceSurface D.smooth (level_castSucc_lt_succ D i) (slab_regular D i) (slab_interior D i) hx₀
 
 structure SlabPiece (i : Fin D.m) {x₀ : Ambient B}
@@ -2068,8 +1938,8 @@ structure SlabPiece (i : Fin D.m) {x₀ : Ambient B}
   hk : k ∈ ({1, 2, 3} : Finset ℕ)
   P : PlanarBase.{u} k
   hP : P.surface.kind = .withBoundary
-  e : P.surface.Carrier ≃ₘ⟮SurfaceModel.model P.surface.kind,
-    SurfaceModel.model (slabPieceSurface D i hx₀).kind⟯ (slabPieceSurface D i hx₀).Carrier
+  e : P.surface.Carrier ≃ₘ⟮Geometrization.GraphPresentation.SurfaceModel.model P.surface.kind,
+    Geometrization.GraphPresentation.SurfaceModel.model (slabPieceSurface D i hx₀).kind⟯ (slabPieceSurface D i hx₀).Carrier
   lev : Fin k → Bool
   hlev : ∀ l t, D.f (opensVal _ (e (P.collar l (t, halfZero))).val) =
     if lev l then D.level i.succ else D.level i.castSucc
@@ -2078,7 +1948,7 @@ theorem nonempty_slabPiece_of_regular (i : Fin D.m) {x₀ : Ambient B}
     (hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ))
     (hnc : ∀ y ∈ connectedComponentIn
       (slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)) x₀,
-      mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f (ambientVal y) ≠ 0) :
+      mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f (ambientVal y) ≠ 0) :
     Nonempty (SlabPiece D i hx₀) := by
   have hab := level_castSucc_lt_succ D i
   have hreg := slab_regular D i
@@ -2094,7 +1964,7 @@ theorem nonempty_slabPiece_of_regular (i : Fin D.m) {x₀ : Ambient B}
   · exact h3 t
   · exact h2 t
 
-theorem crit_value_ne_level {p : B.Carrier} (hp : p ∈ D.crit) (j : Fin (D.m + 1)) :
+private theorem crit_value_ne_level {p : B.Carrier} (hp : p ∈ D.crit) (j : Fin (D.m + 1)) :
     D.f p ≠ D.level j := fun h =>
   mfderiv_ne_zero_of_eq_level D j h ((D.mem_crit p).mp hp)
 
@@ -2103,8 +1973,8 @@ theorem nonempty_slabPiece_of_extremum (i : Fin D.m) {x₀ : Ambient B}
     (hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ))
     {p : B.Carrier} (hp : p ∈ D.crit)
     (hidx : sigNeg (chartHessianAt
-      (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-      (extChartAt (SurfaceModel.model B.kind) p p)) ≠ 1)
+      (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+      (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) ≠ 1)
     (hpK : p ∈ connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
       (ambientVal x₀)) :
     Nonempty (SlabPiece D i hx₀) := by
@@ -2144,7 +2014,7 @@ theorem nonempty_slabPiece_of_extremum (i : Fin D.m) {x₀ : Ambient B}
       exact halfZero_mem_circleCollarSource t
     exact D.smooth.continuous.comp ((isOpenEmbedding_opensVal _).continuous.comp
       (continuous_subtype_val.comp (E.continuous.comp hcol)))
-  have h2 := eq_or_eq_of_two_valued hcont hab hbd
+  have h2 := eq_const_or_eq_const_of_two_valued hcont hab hbd
   refine ⟨⟨1, by decide, P, rfl, E, Function.const (Fin 1) (decide (∀ t, D.f (opensVal _
     (E (P.collar 0 (t, halfZero))).val) = D.level i.succ)), ?_⟩⟩
   intro l t
@@ -2158,91 +2028,54 @@ theorem nonempty_slabPiece_of_extremum (i : Fin D.m) {x₀ : Ambient B}
 
 end SlabPiece
 
-section Transfer
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-  (I : ModelWithCorners ℝ E H)
-
-theorem isCriticalPointAt_opens_iff {U : TopologicalSpace.Opens M} {f : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : U) (hx : I.IsInteriorPoint (x : M)) :
-    IsCriticalPointAt I (fun y : U => f y) x ↔ IsCriticalPointAt I f (x : M) := by
-  change (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) (fun y : U => f y) x) = 0 ↔
-    (show E →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) f (x : M)) = 0
-  erw [DifferentialGeometry.Manifold.mfderiv_openRestriction I hf x hx]
-
-theorem chartHessianAt_opens_eq (U : TopologicalSpace.Opens M) (f : M → ℝ) (x : U) :
-    chartHessianAt (fun y => f (((extChartAt I x).symm y : U) : M)) (extChartAt I x x) =
-      chartHessianAt (fun y => f ((extChartAt I (x : M)).symm y)) (extChartAt I (x : M) x) := by
-  have h : fderiv ℝ (fderiv ℝ (fun y => f ((extChartAt I (x : M)).symm y)))
-      (extChartAt I (x : M) x) =
-      fderiv ℝ (fderiv ℝ (fun y => f (((extChartAt I x).symm y : U) : M)))
-        (extChartAt I (x : M) x) :=
-    ((DifferentialGeometry.Manifold.extChartAt_subtype_val_symm_eventuallyEq I U x).fun_comp
-      f).fderiv.fderiv_eq
-  ext v
-  change (fderiv ℝ (fderiv ℝ (fun y => f (((extChartAt I x).symm y : U) : M)))
-    (extChartAt I (x : M) x)) v v = _
-  rw [← h]
-  rfl
-
-theorem isNondegenerateCriticalPointAt_opens_iff {U : TopologicalSpace.Opens M} {f : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : U) (hx : I.IsInteriorPoint (x : M)) :
-    IsNondegenerateCriticalPointAt I (fun y : U => f y) x ↔
-      IsNondegenerateCriticalPointAt I f (x : M) := by
-  unfold IsNondegenerateCriticalPointAt
-  rw [isCriticalPointAt_opens_iff I hf x hx, chartHessianAt_opens_eq I U f x]
-
-end Transfer
-
 section AmbientTransfer
 
 variable {f : B.Carrier → ℝ}
 
-theorem isCriticalPointAt_ambient_iff (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem isCriticalPointAt_ambient_iff (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (x : Ambient B) :
     IsCriticalPointAt 𝓘(ℝ, E2) (ambientFun f) x ↔
-      IsCriticalPointAt (SurfaceModel.model B.kind) f (ambientVal x) := by
-  have h1 : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞
+      IsCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) f (ambientVal x) := by
+  have h1 : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞
       (fun y : interiorOpens B => f y) := hf.comp contMDiff_subtype_val
-  have h2 := DifferentialGeometry.Manifold.mfderiv_interiorAtlas (SurfaceModel.model B.kind) h1
+  have h2 := DifferentialGeometry.Manifold.mfderiv_interiorAtlas (Geometrization.GraphPresentation.SurfaceModel.model B.kind) h1
     (show interiorOpens B from x)
-  have h3 := isCriticalPointAt_opens_iff (SurfaceModel.model B.kind) hf
-    (show interiorOpens B from x) (show interiorOpens B from x).2
+  have h3 := Morse.isCriticalPointAt_subtype_iff (interiorOpens B) (I := Geometrization.GraphPresentation.SurfaceModel.model B.kind)
+    (f := f) (x := (show interiorOpens B from x))
   refine Iff.trans ?_ h3
   change (show E2 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, ℝ) (ambientFun f) x) = 0 ↔
-    (show E2 →L[ℝ] ℝ from mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ)
+    (show E2 →L[ℝ] ℝ from mfderiv (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ)
       (fun y : interiorOpens B => f y) x) = 0
   erw [h2]
 
-theorem chartHessianAt_ambient_eq (x : Ambient B) :
+private theorem chartHessianAt_ambient_eq (x : Ambient B) :
     chartHessianAt (fun y => ambientFun f ((extChartAt 𝓘(ℝ, E2) x).symm y))
         (extChartAt 𝓘(ℝ, E2) x x) =
-      chartHessianAt (fun y => f ((extChartAt (SurfaceModel.model B.kind) (ambientVal x)).symm y))
-        (extChartAt (SurfaceModel.model B.kind) (ambientVal x) (ambientVal x)) :=
-  chartHessianAt_opens_eq (SurfaceModel.model B.kind) (interiorOpens B) f
+      chartHessianAt (fun y => f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (ambientVal x)).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (ambientVal x) (ambientVal x)) :=
+  Morse.chartHessianAt_subtype (I := Geometrization.GraphPresentation.SurfaceModel.model B.kind) (interiorOpens B) f
     (show interiorOpens B from x)
 
-theorem isCriticalPointAt_piece_iff (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
+private theorem isCriticalPointAt_piece_iff (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f)
     (N' : Opens (Ambient B)) (z : N') :
     IsCriticalPointAt 𝓘(ℝ, E2) (pieceFun f N') z ↔
-      IsCriticalPointAt (SurfaceModel.model B.kind) f (opensVal N' z) := by
-  have h := isCriticalPointAt_opens_iff 𝓘(ℝ, E2) (contMDiff_ambientFun hf) z
-    BoundarylessManifold.isInteriorPoint
+      IsCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) f (opensVal N' z) := by
+  have h := Morse.isCriticalPointAt_subtype_iff N' (I := 𝓘(ℝ, E2)) (f := ambientFun f) (x := z)
   exact h.trans (isCriticalPointAt_ambient_iff hf z.val)
 
 theorem chartHessianAt_piece_eq (N' : Opens (Ambient B)) (z : N') :
     chartHessianAt (fun y => pieceFun f N' ((extChartAt 𝓘(ℝ, E2) z).symm y))
         (extChartAt 𝓘(ℝ, E2) z z) =
-      chartHessianAt (fun y => f ((extChartAt (SurfaceModel.model B.kind)
-        (opensVal N' z)).symm y)) (extChartAt (SurfaceModel.model B.kind) (opensVal N' z)
+      chartHessianAt (fun y => f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
+        (opensVal N' z)).symm y)) (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (opensVal N' z)
           (opensVal N' z)) :=
-  (chartHessianAt_opens_eq 𝓘(ℝ, E2) N' (ambientFun f) z).trans (chartHessianAt_ambient_eq z.val)
+  (Morse.chartHessianAt_subtype (I := 𝓘(ℝ, E2)) N' (ambientFun f) z).trans
+    (chartHessianAt_ambient_eq z.val)
 
-theorem isNondegenerateCriticalPointAt_piece_iff
-    (hf : ContMDiff (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (N' : Opens (Ambient B)) (z : N') :
+private theorem isNondegenerateCriticalPointAt_piece_iff
+    (hf : ContMDiff (Geometrization.GraphPresentation.SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) ∞ f) (N' : Opens (Ambient B)) (z : N') :
     IsNondegenerateCriticalPointAt 𝓘(ℝ, E2) (pieceFun f N') z ↔
-      IsNondegenerateCriticalPointAt (SurfaceModel.model B.kind) f (opensVal N' z) := by
+      IsNondegenerateCriticalPointAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) f (opensVal N' z) := by
   unfold IsNondegenerateCriticalPointAt
   rw [isCriticalPointAt_piece_iff hf N' z, chartHessianAt_piece_eq N' z]
 
@@ -2252,7 +2085,7 @@ section PantsPiece
 
 variable (D : BaseMorseData B)
 
-theorem slab_index_unique {x : ℝ} {i j : Fin D.m}
+private theorem slab_index_unique {x : ℝ} {i j : Fin D.m}
     (hi : x ∈ Ioo (D.level i.castSucc) (D.level i.succ))
     (hj : x ∈ Ioo (D.level j.castSucc) (D.level j.succ)) : i = j := by
   by_contra hne
@@ -2305,8 +2138,8 @@ theorem nonempty_slabPiece_of_saddle (i : Fin D.m) {x₀ : Ambient B}
     (hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ))
     {p : B.Carrier} (hp : p ∈ D.crit)
     (hidx : sigNeg (chartHessianAt
-      (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-      (extChartAt (SurfaceModel.model B.kind) p p)) = 1)
+      (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+      (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1)
     (hpK : p ∈ connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
       (ambientVal x₀))
     (hdis : ¬ IsPreconnected (pieceFun D.f (slabOpens D i x₀) ⁻¹' {D.level i.castSucc}) ∨
@@ -2395,7 +2228,7 @@ def pieceGamma (i : Fin D.m) {x₀ : Ambient B}
     (sp : SlabPiece D i hx₀) (l : Fin sp.k) (t : Circle) : B.Carrier :=
   opensVal _ (sp.e (sp.P.collar l (t, halfZero))).val
 
-theorem continuous_pieceGamma (i : Fin D.m) {x₀ : Ambient B}
+private theorem continuous_pieceGamma (i : Fin D.m) {x₀ : Ambient B}
     {hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)}
     (sp : SlabPiece D i hx₀) (l : Fin sp.k) : Continuous (pieceGamma D i sp l) := by
   have hcol : Continuous fun t : Circle => sp.P.collar l (t, halfZero) := by
@@ -2406,7 +2239,7 @@ theorem continuous_pieceGamma (i : Fin D.m) {x₀ : Ambient B}
   exact (isOpenEmbedding_opensVal _).continuous.comp
     (continuous_subtype_val.comp (sp.e.continuous.comp hcol))
 
-theorem pieceGamma_mem_target (i : Fin D.m) {x₀ : Ambient B}
+private theorem pieceGamma_mem_target (i : Fin D.m) {x₀ : Ambient B}
     {hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)}
     (sp : SlabPiece D i hx₀) (l : Fin sp.k) (t : Circle) :
     sp.P.collar l (t, halfZero) ∈ (sp.P.collar l).target :=
@@ -2436,20 +2269,20 @@ theorem exists_pieceGamma_of_level (i : Fin D.m) {x₀ : Ambient B}
   have hb : (𝓡∂ 2).IsBoundaryPoint w :=
     (pieceSlab_boundary_iff D.smooth (level_castSucc_lt_succ D i) (slab_regular D i) x₀ w).mpr hw
   have himg := sp.e.image_boundary (by simp)
-  have hmem : w ∈ (SurfaceModel.model (slabPieceSurface D i hx₀).kind).boundary
+  have hmem : w ∈ (Geometrization.GraphPresentation.SurfaceModel.model (slabPieceSurface D i hx₀).kind).boundary
       (slabPieceSurface D i hx₀).Carrier := hb
   rw [← himg, sp.P.boundary_exhausted] at hmem
   obtain ⟨z, hz, hzw⟩ := hmem
   obtain ⟨l, t, rfl⟩ := mem_iUnion.mp hz
   exact ⟨l, t, by rw [pieceGamma, hzw]⟩
 
-theorem pieceGamma_level (i : Fin D.m) {x₀ : Ambient B}
+private theorem pieceGamma_level (i : Fin D.m) {x₀ : Ambient B}
     {hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)}
     (sp : SlabPiece D i hx₀) (l : Fin sp.k) (t : Circle) :
     D.f (pieceGamma D i sp l t) = if sp.lev l then D.level i.succ else D.level i.castSucc :=
   sp.hlev l t
 
-theorem range_pieceGamma (i : Fin D.m) {x₀ : Ambient B}
+private theorem range_pieceGamma (i : Fin D.m) {x₀ : Ambient B}
     {hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)}
     (sp : SlabPiece D i hx₀) (l : Fin sp.k) :
     range (pieceGamma D i sp l) = connectedComponentIn
@@ -2517,12 +2350,12 @@ end Glue
 
 section Shrink
 
-variable (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+variable (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
     B.Carrier ∞) (lam : ℝ)
 
 def shrinkBicollar (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hlam : 0 < lam)
     (hlam1 : lam ≤ 1) :
-    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+    PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
       B.Carrier ∞ :=
   have hsrc (p : Circle × ℝ) (hp : -1 < p.2 ∧ p.2 < 1) : (p.1, lam * p.2) ∈ c.source := by
     rw [hcs]
@@ -2571,13 +2404,13 @@ def shrinkBicollar (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hlam : 0 < lam
         contMDiff_fst.prodMk (contMDiff_const.mul contMDiff_snd)
       exact c.contMDiffOn.comp hg.contMDiffOn fun p hp => hsrc p hp
     contMDiffOn_invFun := by
-      have h2 : ContMDiffOn (SurfaceModel.model B.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
+      have h2 : ContMDiffOn (Geometrization.GraphPresentation.SurfaceModel.model B.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
           (fun y => c.symm y) {y | y ∈ c.target ∧ |(c.symm y).2| < lam} :=
         c.symm.contMDiffOn.mono fun y hy => hy.1
       exact (contMDiff_fst.comp_contMDiffOn h2).prodMk
         ((contMDiff_id.div_const lam).comp_contMDiffOn (contMDiff_snd.comp_contMDiffOn h2)) }
 
-theorem shrinkBicollar_apply (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hlam : 0 < lam)
+private theorem shrinkBicollar_apply (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hlam : 0 < lam)
     (hlam1 : lam ≤ 1) (p : Circle × ℝ) :
     shrinkBicollar c lam hcs hlam hlam1 p = c (p.1, lam * p.2) := rfl
 
@@ -2587,10 +2420,10 @@ section Recollared
 
 variable (D : BaseMorseData B)
 
-theorem exists_recollared_piece (i : Fin D.m) {x₀ : Ambient B}
+private theorem exists_recollared_piece (i : Fin D.m) {x₀ : Ambient B}
     {hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)}
     (sp : SlabPiece D i hx₀)
-    (c : Fin sp.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+    (c : Fin sp.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
       (Circle × ℝ) B.Carrier ∞)
     (ε : Fin sp.k → ℝ)
     (hcs : ∀ l, (c l).source = {p | -1 < p.2 ∧ p.2 < 1})
@@ -2605,10 +2438,10 @@ theorem exists_recollared_piece (i : Fin D.m) {x₀ : Ambient B}
         0 ≤ ε l * ((c l).symm (opensVal _ y.val)).2)
     (hdisj : ∀ l l', l ≠ l' → ∀ y : B.Carrier, y ∈ (c l).target → y ∉ (c l').target) :
     ∃ (Q : PlanarBase.{u} sp.k) (ι : Q.surface.Carrier → D.core.Carrier),
-      Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
-        (SurfaceModel.model D.core.kind) ∞ ι ∧
+      Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind)
+        (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ ι ∧
       (∀ l, ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-        (ι (Q.collar l (t, halfPoint s hs))).val = c l (σ t, ε l * s)) ∧
+        (ι (Q.collar l (t, halfSpacePoint s hs))).val = c l (σ t, ε l * s)) ∧
       (∀ x, (ι x).val ∈ connectedComponentIn
         (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x₀)) ∧
       (∀ y ∈ connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
@@ -2654,10 +2487,10 @@ theorem exists_recollared_piece (i : Fin D.m) {x₀ : Ambient B}
   let ι := pieceToCore D hab hreg x₀ ha
   refine ⟨Q, ι, isSmoothEmbedding_pieceToCore D hab hreg x₀ ha, fun l => ⟨σ l, ?_⟩, ?_, ?_, ?_, ?_⟩
   · intro t s hs hs1
-    change opensVal _ (col l (t, halfPoint s hs)).val = c l (σ l t, ε l * s)
+    change opensVal _ (col l (t, halfSpacePoint s hs)).val = c l (σ l t, ε l * s)
     rw [hcolval l]
-    have hc : collarClamp (t, halfPoint s hs) = s := by
-      rw [collarClamp_of_mem (show (t, halfPoint s hs) ∈ circleCollarSource from hs1)]
+    have hc : collarClamp (t, halfSpacePoint s hs) = s := by
+      rw [collarClamp_of_mem (show (t, halfSpacePoint s hs) ∈ circleCollarSource from hs1)]
       rfl
     rw [hc]
   · intro x
@@ -2733,7 +2566,7 @@ theorem ambientVal_image_slabComponent (i : Fin D.m) (x : Ambient B) :
       exact ⟨toAmbient ⟨y, slab_interior D i y hy.1⟩, hy, rfl⟩
   rw [image_connectedComponentIn_of_isEmbedding isOpenEmbedding_ambientVal.isEmbedding, h2]
 
-theorem mk_eq_of_component_inter (i : Fin D.m) {x x' : Ambient B} (hx : x ∈ slabS D i)
+private theorem mk_eq_of_component_inter (i : Fin D.m) {x x' : Ambient B} (hx : x ∈ slabS D i)
     (hx' : x' ∈ slabS D i)
     (h : (connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x) ∩
       connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
@@ -2748,7 +2581,7 @@ theorem mk_eq_of_component_inter (i : Fin D.m) {x x' : Ambient B} (hx : x ∈ sl
     exact (mem_slabSet_iff (level_castSucc_lt_succ D i).le x').mp hx'
   rw [← ambientVal_image_slabComponent] at hx'm
   obtain ⟨y, hy, hyx⟩ := hx'm
-  have hyx' : y = x' := ambientVal_injective hyx
+  have hyx' : y = x' := Subtype.val_injective hyx
   subst hyx'
   rw [connectedComponentIn_eq_image hx] at hy
   obtain ⟨z, hz, hzy⟩ := hy
@@ -2758,11 +2591,11 @@ theorem mk_eq_of_component_inter (i : Fin D.m) {x x' : Ambient B} (hx : x ∈ sl
 
 def slabRep (i : Fin D.m) (c : ConnectedComponents (slabS D i)) : slabS D i := Quotient.out c
 
-theorem mk_slabRep (i : Fin D.m) (c : ConnectedComponents (slabS D i)) :
+private theorem mk_slabRep (i : Fin D.m) (c : ConnectedComponents (slabS D i)) :
     ConnectedComponents.mk (slabRep D i c) = c :=
   Quotient.out_eq c
 
-theorem mem_component_slabRep (i : Fin D.m) {x : Ambient B} (hx : x ∈ slabS D i) :
+private theorem mem_component_slabRep (i : Fin D.m) {x : Ambient B} (hx : x ∈ slabS D i) :
     ambientVal x ∈ connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
       (ambientVal (slabRep D i (ConnectedComponents.mk ⟨x, hx⟩)).val) := by
   set r := slabRep D i (ConnectedComponents.mk ⟨x, hx⟩)
@@ -2778,14 +2611,14 @@ theorem finite_slabComponents (i : Fin D.m) : Finite (ConnectedComponents (slabS
     ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 2) _
   have : CompactSpace (slabS D i) := isCompact_iff_compactSpace.mp
     (isCompact_ambientSlab D.smooth (level_castSucc_lt_succ D i) (slab_interior D i))
-  exact finite_components_of_compact
+  exact inferInstance
 
 end Glue2
 
 section Geo
 
 variable {f : B.Carrier → ℝ}
-  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
+  {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ)
     B.Carrier ∞} {L κ' : ℝ}
 
 theorem abs_sub_lt_of_mem_target (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hκ' : 0 < κ')
@@ -2887,14 +2720,14 @@ theorem range_pGam (π : PIdx D) (l : Fin (pSp D sp π).k) :
   rw [hL] at h
   exact h
 
-theorem pGam_mem_pK (π : PIdx D) (l : Fin (pSp D sp π).k) (t : Circle) :
+private theorem pGam_mem_pK (π : PIdx D) (l : Fin (pSp D sp π).k) (t : Circle) :
     pGam D sp π l t ∈ pK D π := by
   have h := opensVal_image_pieceSlab D.smooth (level_castSucc_lt_succ D π.1)
     (slab_regular D π.1) (slab_interior D π.1) (pRep D π).val
   rw [pK, ← h]
   exact mem_image_of_mem _ ((pSp D sp π).e ((pSp D sp π).P.collar l (t, halfZero))).2
 
-theorem eq_of_pK_inter (i : Fin D.m) (c c' : ConnectedComponents (slabS D i))
+private theorem eq_of_pK_inter (i : Fin D.m) (c c' : ConnectedComponents (slabS D i))
     (h : (pK D ⟨i, c⟩ ∩ pK D ⟨i, c'⟩).Nonempty) : c = c' := by
   have h1 := mk_eq_of_component_inter D i (pRep D ⟨i, c⟩).2 (pRep D ⟨i, c'⟩).2 h
   rw [show (⟨(pRep D ⟨i, c⟩).val, (pRep D ⟨i, c⟩).2⟩ : slabS D i) = pRep D ⟨i, c⟩ from rfl,
@@ -2910,7 +2743,7 @@ theorem exists_pK_of_mem (i : Fin D.m) {y : B.Carrier}
     (mem_slabSet_iff (level_castSucc_lt_succ D i).le _).mpr hy
   exact ⟨ConnectedComponents.mk ⟨_, hyS⟩, mem_component_slabRep D i hyS⟩
 
-theorem exists_pGam_of_mem (π : PIdx D) {y : B.Carrier} (hy : y ∈ pK D π)
+private theorem exists_pGam_of_mem (π : PIdx D) {y : B.Carrier} (hy : y ∈ pK D π)
     (hyl : D.f y = D.level π.1.castSucc ∨ D.f y = D.level π.1.succ) :
     ∃ l t, pGam D sp π l t = y := by
   have h := opensVal_image_pieceSlab D.smooth (level_castSucc_lt_succ D π.1)
@@ -2935,7 +2768,7 @@ theorem pLvl_eq_of_meet {π π' : PIdx D} {l : Fin (pSp D sp π).k} {l' : Fin (p
   rw [ht'] at h2
   exact D.level_strictMono.injective (h1.symm.trans h2)
 
-theorem pIdx_eq_of_meet {π π' : PIdx D} {l : Fin (pSp D sp π).k} {l' : Fin (pSp D sp π').k}
+private theorem pIdx_eq_of_meet {π π' : PIdx D} {l : Fin (pSp D sp π).k} {l' : Fin (pSp D sp π').k}
     (h : (range (pGam D sp π l) ∩ range (pGam D sp π' l')).Nonempty) (hi : π.1 = π'.1) :
     π = π' := by
   obtain ⟨i, c⟩ := π
@@ -2980,7 +2813,7 @@ theorem lev_false_of_level {π : PIdx D} {l : Fin (pSp D sp π).k} {t : Circle}
   rw [(lev_eq_of_pLvl D sp).mp hl, h] at h1
   exact (level_castSucc_lt_succ D π.1).ne h1
 
-theorem lev_true_of_level {π : PIdx D} {l : Fin (pSp D sp π).k} {t : Circle}
+private theorem lev_true_of_level {π : PIdx D} {l : Fin (pSp D sp π).k} {t : Circle}
     (h : D.f (pGam D sp π l t) = D.level π.1.succ) : (pSp D sp π).lev l = true := by
   by_contra hl
   rw [Bool.not_eq_true] at hl
@@ -2989,7 +2822,7 @@ theorem lev_true_of_level {π : PIdx D} {l : Fin (pSp D sp π).k} {t : Circle}
   rw [hp, h] at h1
   exact (level_castSucc_lt_succ D π.1).ne h1.symm
 
-theorem exists_circle_at {n : ℕ} (eP : Fin n ≃ PIdx D) (i : Fin D.m) {y : B.Carrier}
+private theorem exists_circle_at {n : ℕ} (eP : Fin n ≃ PIdx D) (i : Fin D.m) {y : B.Carrier}
     (hy : D.f y ∈ Icc (D.level i.castSucc) (D.level i.succ))
     (hyl : D.f y = D.level i.castSucc ∨ D.f y = D.level i.succ) :
     ∃ (j : Fin n) (l : Fin (pSp D sp (eP j)).k) (t : Circle), (eP j).1 = i ∧
@@ -3059,7 +2892,7 @@ section Hyps
 
 variable (D : BaseMorseData B)
 
-theorem shrink_f (U : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+theorem shrink_f (U : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
     (Circle × ℝ) B.Carrier ∞) (hUs : U.source = {p | -1 < p.2 ∧ p.2 < 1}) {I : Fin (D.m + 1)}
     (hUf : ∀ t s, -1 < s → s < 1 → D.f (U (t, s)) = D.level I + D.κ * s) {lam : ℝ}
     (hlam0 : 0 < lam) (hlam1 : lam ≤ 1) (t : Circle) (s : ℝ) (hs1 : -1 < s) (hs2 : s < 1) :
@@ -3072,7 +2905,7 @@ theorem shrink_f (U : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Surface
   rw [hUf t (lam * s) (abs_lt.mp h).1 (abs_lt.mp h).2]
   ring
 
-theorem pieceGamma_mem_image (i : Fin D.m) {x₀ : Ambient B}
+private theorem pieceGamma_mem_image (i : Fin D.m) {x₀ : Ambient B}
     {hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)}
     (sp' : SlabPiece D i hx₀) (l : Fin sp'.k) (t : Circle) :
     pieceGamma D i sp' l t ∈ connectedComponentIn
@@ -3086,7 +2919,7 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
     (sp' : SlabPiece D i hx₀) {lam : ℝ} (hlam0 : 0 < lam) (hlam1 : lam ≤ 1)
     (hlamb : D.level 0 + D.κ < D.level 1 - D.κ * lam)
     (hlamg : ∀ i : Fin D.m, 2 * (D.κ * lam) < D.level i.succ - D.level i.castSucc)
-    (U : Fin sp'.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
+    (U : Fin sp'.k → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (Geometrization.GraphPresentation.SurfaceModel.model B.kind)
       (Circle × ℝ) B.Carrier ∞)
     (I : Fin sp'.k → Fin (D.m + 1)) (lam' : Fin sp'.k → ℝ)
     (hlam' : ∀ l, lam' l = if sp'.lev l = false ∧ i.val = 0 then 1 else lam)
@@ -3097,10 +2930,10 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
       (Ioo (-1) 1))
     (hI : ∀ l, D.level (I l) = if sp'.lev l then D.level i.succ else D.level i.castSucc) :
     ∃ (Q : PlanarBase.{u} sp'.k) (ι : Q.surface.Carrier → D.core.Carrier),
-      Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind)
-        (SurfaceModel.model D.core.kind) ∞ ι ∧
+      Manifold.IsSmoothEmbedding (Geometrization.GraphPresentation.SurfaceModel.model Q.surface.kind)
+        (Geometrization.GraphPresentation.SurfaceModel.model D.core.kind) ∞ ι ∧
       (∀ l, ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
-        (ι (Q.collar l (t, halfPoint s hs))).val =
+        (ι (Q.collar l (t, halfSpacePoint s hs))).val =
           U l (σ t, lam' l * ((if sp'.lev l then -1 else 1) * s))) ∧
       (∀ x, (ι x).val ∈ connectedComponentIn
         (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x₀)) ∧
@@ -3140,14 +2973,14 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
     rw [e', hlam' l]
     split_ifs with h
     · rw [(hbot h.2).1, (hbot h.2).2, mul_one]
-      linarith
-    · nlinarith [hlamg i]
+      linarith only [hlamb]
+    · nlinarith only [hlamg i]
   have hgapl (l : Fin sp'.k) : D.κ * lam' l < D.level i.succ - D.level i.castSucc := by
     rw [hlam' l]
     split_ifs with h
     · rw [(hbot h.2).1, (hbot h.2).2, mul_one]
-      nlinarith [mul_pos hκ hlam0]
-    · nlinarith [hlamg i]
+      nlinarith only [hlamb, mul_pos hκ hlam0]
+    · nlinarith only [hlamg i, mul_pos hκ hlam0]
   have hrange (l : Fin sp'.k) (t' : Circle) : ∃ t, pieceGamma D i sp' l t = c l (t', 0) := by
     have h : U l (t', 0) ∈ range (pieceGamma D i sp' l) := hUr l ▸ mem_range_self t'
     obtain ⟨t, ht⟩ := h
@@ -3171,10 +3004,10 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
         split_ifs with hlev
         · simp only [hlev, ↓reduceIte] at hIl
           rw [hIl]
-          constructor <;> nlinarith [hκl l, hgapl l]
+          constructor <;> nlinarith only [hκl l, hgapl l, hs0, hs1]
         · simp only [hlev, Bool.false_eq_true, ↓reduceIte] at hIl
           rw [hIl]
-          constructor <;> nlinarith [hκl l, hgapl l]) (hzeroK l) t h0 h1
+          constructor <;> nlinarith only [hκl l, hgapl l, hs0, hs1]) (hzeroK l) t h0 h1
     rw [← opensVal_image_pieceSlab D.smooth hab (slab_regular D i) (slab_interior D i) x₀] at hmem
     obtain ⟨w, hw, hw'⟩ := hmem
     exact ⟨⟨w, hw⟩, hw'⟩
@@ -3205,11 +3038,11 @@ theorem exists_recollared_of_data (i : Fin D.m) {x₀ : Ambient B}
       have hb1 : |lam' l * ((c l).symm y).2| < 1 := by
         rw [abs_mul, abs_of_pos (hl0 l)]
         have : |((c l).symm y).2| < 1 := abs_lt.mpr hp
-        nlinarith [abs_nonneg ((c l).symm y).2, hl1 l]
+        nlinarith only [hl0 l, hl1 l, this, abs_nonneg ((c l).symm y).2]
       have hb2 : |lam' l' * ((c l').symm y).2| < 1 := by
         rw [abs_mul, abs_of_pos (hl0 l')]
         have : |((c l').symm y).2| < 1 := abs_lt.mpr hp'
-        nlinarith [abs_nonneg ((c l').symm y).2, hl1 l']
+        nlinarith only [hl0 l', hl1 l', this, abs_nonneg ((c l').symm y).2]
       have heq : U l (((c l).symm y).1, lam' l * ((c l).symm y).2) =
           U l' (((c l').symm y).1, lam' l' * ((c l').symm y).2) := hr.trans hr'.symm
       have hUf' : ∀ t s, -1 < s → s < 1 → D.f (U l' (t, s)) = D.level (I l) + D.κ * s := by
@@ -3272,11 +3105,11 @@ theorem pIdx_eq_of_pK_meet {π π' : PIdx D} (h : (pK D π ∩ pK D π').Nonempt
   rw [eq_of_pK_inter D i c c' h]
 
 include sp in
-theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
+private theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
     ∃ P : PlanarDecomposition D.core,
       ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) → ∃ (x₀ : B.Carrier) (hx₀ : D.f x₀ = D.level 0)
         (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-          (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+          (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
             Classical.choose (D.exists_levelBicollar 0 hx₀) (σ t, s) := by
   classical
   obtain ⟨lam, hlam0, hlam1, hlamb, hlamg⟩ := exists_shrink_factor D hgap
@@ -3292,7 +3125,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
       (pSp D sp (eP j)).lev l = false ∧ (eP j).1.val = 0 →
         D.f (pGam D sp (eP j) l 1) = D.level 0 := fun j l h => bottom_level D sp h.1 h.2 1
   let U : (j : Fin n) → (l : Fin (pSp D sp (eP j)).k) → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ))
-      (SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞ := fun j l =>
+      (Geometrization.GraphPresentation.SurfaceModel.model B.kind) (Circle × ℝ) B.Carrier ∞ := fun j l =>
     if hl : (pSp D sp (eP j)).lev l = true then bc (eP (above j l hl).1.1) (above j l hl).1.2
     else if hb : (pSp D sp (eP j)).lev l = false ∧ (eP j).1.val = 0 then
       Classical.choose (D.exists_levelBicollar 0 (hbl j l hb))
@@ -3324,11 +3157,14 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
         exact range_eq_of_meet D sp hmeet
       · rw [pLvl_eq_of_meet D sp hmeet, (lev_eq_of_pLvl D sp).mp hl]
         simp only [hl, ↓reduceIte]
-    · have hl' : (pSp D sp (eP j)).lev l = false := by simpa using hl
+    · have hl' : (pSp D sp (eP j)).lev l = false := Bool.eq_false_iff.mpr hl
       by_cases hb : (pSp D sp (eP j)).lev l = false ∧ (eP j).1.val = 0
       · have hU : U j l = Classical.choose (D.exists_levelBicollar 0 (hbl j l hb)) := by
-          simp [U, hl', hb]
-        have hI : I j l = 0 := by simp [I, hl', hb]
+          dsimp only [U]
+          rw [dite_eq_right hl, dite_eq_left hb]
+        have hI : I j l = 0 := by
+          dsimp only [I]
+          rw [dite_eq_right hl, ite_eq_left hb]
         rw [hU, hI]
         obtain ⟨h1, h2, h3, h4⟩ := Classical.choose_spec (D.exists_levelBicollar 0 (hbl j l hb))
         refine ⟨h1, ?_, h3, h4, ?_⟩
@@ -3340,14 +3176,17 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           simp only [Bool.false_eq_true, ↓reduceIte]
           congr 1
           exact Fin.ext (by simp [hb.2])
-      · have hb' : ¬ (eP j).1.val = 0 := fun h => hb ⟨hl', h⟩
-        have hU : U j l = bc (eP j) l := by simp [U, hl', hb']
-        have hI : I j l = pLvl D sp (eP j) l := by simp [I, hl', hb']
+      · have hU : U j l = bc (eP j) l := by
+          dsimp only [U]
+          rw [dite_eq_right hl, dite_eq_right hb]
+        have hI : I j l = pLvl D sp (eP j) l := by
+          dsimp only [I]
+          rw [dite_eq_right hl, ite_eq_right hb]
         rw [hU, hI]
         refine ⟨hbcs _ _, ?_, hbcf _ _, hbcc _ _, ?_⟩
         · rw [hbcr, ← range_pGam]
         · rw [pLvl, hl']
-          simp
+          simp only [Bool.false_eq_true, ↓reduceIte]
   choose Q ι hιe hιc hιK hιs hιb hιz using fun j : Fin n =>
     exists_recollared_of_data D (eP j).1 (pSp D sp (eP j)) hlam0 hlam1 hlamb hlamg (U j) (I j)
       (lam' j) (fun l => rfl) (fun l => (hdata j l).1) (fun l => (hdata j l).2.1)
@@ -3367,7 +3206,8 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
     intro q
     apply D.level_strictMono.monotone
     rw [Fin.le_def]
-    have hm : 1 < D.m + 1 := by have := (eP q.1.1).1.2; omega
+    have hm : 1 < D.m + 1 :=
+      Nat.succ_lt_succ (lt_of_le_of_lt (Nat.zero_le _) (eP q.1.1).1.2)
     simp only [Fin.val_one', Nat.mod_eq_of_lt hm]
     exact (hcutlev q).1
   have hpos : ∀ q : CIdx D sp eP, ∀ t s, -1 < s → s < 1 →
@@ -3375,11 +3215,18 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
     intro q t s h1 h2
     have hb : |lam * s| < 1 := by
       rw [abs_mul, abs_of_pos hlam0]
-      have : |s| < 1 := abs_lt.mpr ⟨h1, h2⟩
-      nlinarith [abs_nonneg s]
+      exact (mul_le_mul_of_nonneg_right hlam1 (abs_nonneg s)).trans_lt
+        (by simpa only [one_mul] using (abs_lt.mpr ⟨h1, h2⟩ : |s| < 1))
     rw [hbcf _ _ t _ (abs_lt.mp hb).1 (abs_lt.mp hb).2]
-    have := hlev1 q
-    nlinarith [mul_pos hκ hlam0]
+    have hs := mul_lt_mul_of_pos_left h1 (mul_pos hκ hlam0)
+    simp only [mul_neg_one, mul_assoc] at hs
+    calc
+      D.level 0 < D.level 1 - D.κ * lam := (lt_add_of_pos_right _ hκ).trans hlamb
+      _ ≤ D.level (pLvl D sp (eP q.1.1) q.1.2) - D.κ * lam :=
+        sub_le_sub_right (hlev1 q) _
+      _ < D.level (pLvl D sp (eP q.1.1) q.1.2) + D.κ * (lam * s) := by
+        simpa only [sub_eq_add_neg, add_comm] using
+          add_lt_add_left hs (D.level (pLvl D sp (eP q.1.1) q.1.2))
   let cut : Fin nc → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ)
       D.core.Carrier ∞ := fun k =>
     coreCut D (bc (eP (eC k).1.1) (eC k).1.2) lam (hbcs _ _) hlam0 hlam1 (hpos (eC k))
@@ -3403,13 +3250,15 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
     exact Subtype.ext (eq_of_meet_same_slab D sp eP h hi)
   have hlevgap : ∀ a b : Fin (D.m + 1), a < b → 2 * (D.κ * lam) < D.level b - D.level a := by
     intro a b hab
-    have ha : a.val < D.m := by have := b.2; omega
+    have ha : a.val < D.m :=
+      lt_of_lt_of_le (Fin.lt_def.mp hab) (Nat.le_of_lt_succ b.2)
     have h1 := hlamg ⟨a.val, ha⟩
     have e1 : (⟨a.val, ha⟩ : Fin D.m).castSucc = a := Fin.ext rfl
-    have e2 : (⟨a.val, ha⟩ : Fin D.m).succ ≤ b := by rw [Fin.le_def]; simp; omega
+    have e2 : (⟨a.val, ha⟩ : Fin D.m).succ ≤ b := by
+      change a.val + 1 ≤ b.val
+      exact Nat.succ_le_of_lt (Fin.lt_def.mp hab)
     rw [e1] at h1
-    have := D.level_strictMono.monotone e2
-    linarith
+    exact h1.trans_le (sub_le_sub_right (D.level_strictMono.monotone e2) _)
   have hshrink : ∀ (q : CIdx D sp eP) (y : B.Carrier), y ∈ (bc (eP q.1.1) q.1.2).target →
       |((bc (eP q.1.1) q.1.2).symm y).2| < lam →
         |D.f y - D.level (pLvl D sp (eP q.1.1) q.1.2)| < D.κ * lam := by
@@ -3442,7 +3291,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
       have hL := pLvl_eq_of_meet D sp hmeet
       rw [(lev_eq_of_pLvl D sp).mp (hbelow1 _), (lev_eq_of_pLvl D sp).mp hl] at hL
       exact eq_of_meet_same_slab D sp eP hmeet (Fin.succ_injective _ hL)
-    · have hl' : (pSp D sp (eP j)).lev l = false := by simpa using hl
+    · have hl' : (pSp D sp (eP j)).lev l = false := Bool.eq_false_iff.mpr hl
       have h0 : (eP j).1.val ≠ 0 := fun h => hnb ⟨hl', h⟩
       apply hns (eC.symm ⟨⟨j, l⟩, hl', h0⟩) true
       exact congrArg Subtype.val (Equiv.apply_symm_apply eC ⟨⟨j, l⟩, hl', h0⟩)
@@ -3457,8 +3306,8 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
         have hne : D.f y.val ≠ D.level 0 := by
           intro h0
           rw [h0, abs_lt] at h
-          nlinarith [mul_pos hκ hlam0]
-        exact ((SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint y).mpr
+          linarith only [h.1, h1, hlamb, mul_pos hκ hlam0]
+        exact ((Geometrization.GraphPresentation.SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint y).mpr
           fun hb => hne ((D.core_isBoundaryPoint_iff y).mp hb)
       cut_disjoint := by
         intro k k' hkk
@@ -3485,10 +3334,8 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           have h2 := hshrink q' y.val hy'.1 hy'.2
           rw [abs_lt] at h1 h2
           rcases lt_or_gt_of_ne hL with h | h
-          · have := hlevgap _ _ h
-            linarith
-          · have := hlevgap _ _ h
-            linarith
+          · linarith only [h1.2, h2.1, hlevgap _ _ h]
+          · linarith only [h2.2, h1.1, hlevgap _ _ h]
       pieceCount := n
       piece := fun j => ElementaryBase.planar (pSp D sp (eP j)).k (pSp D sp (eP j)).hk (Q j)
       inclusion := ι
@@ -3543,32 +3390,34 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           have hU : U (below (eC k)).1 (below (eC k)).2 = bc (eP (eC k).1.1) (eC k).1.2 := by
             simp only [U, hl, ↓reduceDIte]
             rw [hab]
-          have hlam : lam' (below (eC k)).1 (below (eC k)).2 = lam := by simp [lam', hl]
+          have hlam : lam' (below (eC k)).1 (below (eC k)).2 = lam := by
+            simp only [lam', hl, Bool.true_eq_false, false_and, ↓reduceIte]
           have h := hσ t s hs hs1
           rw [hU, hlam] at h
-          simp only [hl, ↓reduceIte] at h
+          simp only [hl, ↓reduceIte, neg_one_mul] at h
           apply Subtype.ext
           change (ι (below (eC k)).1 ((Q (below (eC k)).1).collar (below (eC k)).2
-            (t, halfPoint s hs))).val = (cut k (σ t, -s)).val
-          rw [h, hcutval (σ t) (-s) (by linarith) (by linarith)]
-          ring_nf
+            (t, halfSpacePoint s hs))).val = (cut k (σ t, -s)).val
+          rw [h, hcutval (σ t) (-s) (by linarith only [hs1])
+            (by linarith only [hs])]
         · obtain ⟨σ, hσ⟩ := hιc (eC k).1.1 (eC k).1.2
           refine ⟨σ, fun t s hs hs1 => ?_⟩
           have hl : (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = false := (eC k).2.1
-          have hl' : ¬ (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = true := by simp [hl]
+          have hl' : ¬ (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = true :=
+            Bool.eq_false_iff.mp hl
           have hb : ¬ ((pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = false ∧
               (eP (eC k).1.1).1.val = 0) := fun h => (eC k).2.2 h.2
-          have hb' : ¬ (eP (eC k).1.1).1.val = 0 := (eC k).2.2
           have hU : U (eC k).1.1 (eC k).1.2 = bc (eP (eC k).1.1) (eC k).1.2 := by
-            simp [U, hl, hb']
+            dsimp only [U]
+            rw [dite_eq_right hl', dite_eq_right hb]
           have hlam : lam' (eC k).1.1 (eC k).1.2 = lam := by simp only [lam', hb, ↓reduceIte]
           have h := hσ t s hs hs1
           rw [hU, hlam] at h
           simp only [hl, Bool.false_eq_true, ↓reduceIte, one_mul] at h
           apply Subtype.ext
           change (ι (eC k).1.1 ((Q (eC k).1.1).collar (eC k).1.2
-            (t, halfPoint s hs))).val = (cut k (σ t, s)).val
-          rw [h, hcutval (σ t) s (by linarith) hs1]
+            (t, halfSpacePoint s hs))).val = (cut k (σ t, s)).val
+          rw [h, hcutval (σ t) s (by linarith only [hs]) hs1]
       boundary_side := by
         intro j l hns t
         have hbot := hbotOf j l hns
@@ -3612,21 +3461,22 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           · have hle : D.level (eP j).1.succ ≤ D.level (eP j').1.castSucc :=
               D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hlt)
             have hfa : D.f (ι j' x').val = D.level (eP j').1.castSucc := by
-              rw [← hy']; linarith [hfy.2, hfy'.1]
-            have h0 : (eP j').1.val ≠ 0 := by
-              have := Fin.lt_def.mp hlt; omega
+              rw [← hy']
+              exact le_antisymm (hfy.2.trans hle) hfy'.1
+            have h0 : (eP j').1.val ≠ 0 :=
+              Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le _) (Fin.lt_def.mp hlt))
             obtain ⟨k, t, hk⟩ := hlow j' x' hfa h0
             exact ⟨k, t, h.trans hk⟩
           · have hle : D.level (eP j').1.succ ≤ D.level (eP j).1.castSucc :=
               D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hgt)
             have hfa : D.f (ι j x).val = D.level (eP j).1.castSucc := by
-              linarith [hfy.1, hfy'.2]
-            have h0 : (eP j).1.val ≠ 0 := by
-              have := Fin.lt_def.mp hgt; omega
+              exact le_antisymm (hfy'.2.trans hle) hfy.1
+            have h0 : (eP j).1.val ≠ 0 :=
+              Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le _) (Fin.lt_def.mp hgt))
             exact hlow j x hfa h0 }
   refine ⟨P, fun j l hns => ?_⟩
   have hb := hbotOf j l hns
-  have hl' : ¬ (pSp D sp (eP j)).lev l = true := by simp [hb.1]
+  have hl' : ¬ (pSp D sp (eP j)).lev l = true := Bool.eq_false_iff.mp hb.1
   refine ⟨pGam D sp (eP j) l 1, hbl j l hb, ?_⟩
   obtain ⟨σ, hσ⟩ := hιc j l
   refine ⟨σ, fun t s hs hs1 => ?_⟩
@@ -3671,8 +3521,8 @@ theorem isPreconnected_pieceLevel_iff (i : Fin D.m) (x₀ : Ambient B) {L : ℝ}
 theorem nonempty_slabPiece
     (h11 : ∀ (i : Fin D.m) (p : B.Carrier), p ∈ D.crit →
       sigNeg (chartHessianAt
-        (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-        (extChartAt (SurfaceModel.model B.kind) p p)) = 1 →
+        (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1 →
       D.f p ∈ Ioo (D.level i.castSucc) (D.level i.succ) →
       ¬ IsPreconnected (connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
         p ∩ D.f ⁻¹' {D.level i.castSucc}) ∨
@@ -3683,8 +3533,8 @@ theorem nonempty_slabPiece
       (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) (ambientVal x₀)
   · obtain ⟨p, hp, hpK⟩ := hcrit
     by_cases hidx : sigNeg (chartHessianAt
-        (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-        (extChartAt (SurfaceModel.model B.kind) p p)) = 1
+        (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1
     · have hpI : D.f p ∈ Icc (D.level i.castSucc) (D.level i.succ) :=
         connectedComponentIn_subset (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ)) _ hpK
       have hpi : D.f p ∈ Ioo (D.level i.castSucc) (D.level i.succ) :=
@@ -3702,11 +3552,11 @@ theorem nonempty_slabPiece
     · rw [← ambientVal_image_slabComponent]
       exact mem_image_of_mem _ hy
 
-theorem exists_planarDecomposition_core_of_gap (hgap : D.κ < D.level 1 - D.level 0)
+private theorem exists_planarDecomposition_core_of_gap (hgap : D.κ < D.level 1 - D.level 0)
     (h11 : ∀ (i : Fin D.m) (p : B.Carrier), p ∈ D.crit →
       sigNeg (chartHessianAt
-        (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-        (extChartAt (SurfaceModel.model B.kind) p p)) = 1 →
+        (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1 →
       D.f p ∈ Ioo (D.level i.castSucc) (D.level i.succ) →
       ¬ IsPreconnected (connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
         p ∩ D.f ⁻¹' {D.level i.castSucc}) ∨
@@ -3715,7 +3565,7 @@ theorem exists_planarDecomposition_core_of_gap (hgap : D.κ < D.level 1 - D.leve
     ∃ P : PlanarDecomposition D.core,
       ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) → ∃ (x₀ : B.Carrier) (hx₀ : D.f x₀ = D.level 0)
         (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-          (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+          (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
             Classical.choose (D.exists_levelBicollar 0 hx₀) (σ t, s) :=
   exists_planarDecomposition_of_pieces D
     (fun i x₀ hx₀ => Classical.choice (nonempty_slabPiece D h11 i x₀ hx₀)) hgap
@@ -3735,8 +3585,8 @@ def withKappa (D : BaseMorseData B) (κ' : ℝ) (hκ' : 0 < κ') (hκ'κ : κ' �
 theorem exists_planarDecomposition_core_of_shrink (D : BaseMorseData B)
     (h11 : ∀ (i : Fin D.m) (p : B.Carrier), p ∈ D.crit →
       sigNeg (chartHessianAt
-        (fun y => D.f ((extChartAt (SurfaceModel.model B.kind) p).symm y))
-        (extChartAt (SurfaceModel.model B.kind) p p)) = 1 →
+        (fun y => D.f ((extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p).symm y))
+        (extChartAt (Geometrization.GraphPresentation.SurfaceModel.model B.kind) p p)) = 1 →
       D.f p ∈ Ioo (D.level i.castSucc) (D.level i.succ) →
       ¬ IsPreconnected (connectedComponentIn (D.f ⁻¹' Icc (D.level i.castSucc) (D.level i.succ))
         p ∩ D.f ⁻¹' {D.level i.castSucc}) ∨
@@ -3748,7 +3598,7 @@ theorem exists_planarDecomposition_core_of_shrink (D : BaseMorseData B)
         ∀ j l, (∀ c b, P.cutSide c b ≠ ⟨j, l⟩) →
           ∃ (x₀ : B.Carrier) (hx₀ : D'.f x₀ = D'.level 0)
             (σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle), ∀ t s (hs : 0 ≤ s), s < 1 →
-              (P.inclusion j ((P.piece j).collar l (t, halfPoint s hs))).val =
+              (P.inclusion j ((P.piece j).collar l (t, halfSpacePoint s hs))).val =
                 Classical.choose (D'.exists_levelBicollar 0 hx₀) (σ t, s) := by
   have hm : 0 < D.m := by
     obtain ⟨x, hx⟩ := D.exists_level_zero_lt
@@ -3774,4 +3624,4 @@ theorem exists_planarDecomposition_core_of_shrink (D : BaseMorseData B)
 
 end Kappa
 
-end GC.Seifert.CoreDecomposition
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

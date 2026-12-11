@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainSupport
+
+@[expose] public section
 
 /-! # Exact carriers of chains in an original subspace -/
 

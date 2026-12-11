@@ -3,10 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalShell
-import DifferentialGeometry.Topology.Connected.BoundaryReplacement
+module
+
+public import DifferentialGeometry.Topology.Connected.BoundaryReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalShell
+
+public section
 
 open Set Topology
 

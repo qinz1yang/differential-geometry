@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakDerivativeAffine
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,10 +31,10 @@ private def spaceTimeEquiv : X ≃L[ℝ] ℝ × E :=
         intro p
         ext i <;> rfl
       map_add' := by
-        intro x y
+        intro x _
         ext i <;> rfl
       map_smul' := by
-        intro a x
+        intro _ x
         ext i <;> rfl }
 
 private theorem spaceTimeEquiv_measurePreserving :
@@ -164,7 +168,7 @@ theorem exists_contDiffOn_ae_eq_of_mixed_weak_partial_trees
     have hp : 1 ≤ (2 : ℝ≥0∞) := by norm_num
     have hreg := memWkp_comp_spaceTimeEquiv_of_mixed_weak_partial_trees hJ hΩ hp N P hPw hPt
     exact (MemWkp_congr_ae hp hO (hν.quasiMeasurePreserving.ae hP)).mp hreg
-  obtain ⟨v, hv, huv⟩ := EuclideanIteratedEmbedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two hO hsob
+  obtain ⟨v, hv, huv⟩ := Sobolev.Euclidean.Embedding.exists_contDiffOn_ae_eq_of_forall_memWkp_two hO hsob
   refine ⟨fun p => v (e.symm p), ?_, ?_⟩
   · exact hv.comp e.symm.contDiff.contDiffOn (fun p hp => by
       change e (e.symm p) ∈ J ×ˢ Ω

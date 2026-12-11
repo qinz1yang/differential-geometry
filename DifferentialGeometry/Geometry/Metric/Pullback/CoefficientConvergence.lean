@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalPullback
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalGerm
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalGerm
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalPullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+public section
 
 section
 
@@ -25,13 +29,13 @@ theorem pullbackMetricCoefficients_convergence_of_chart_convergence
     (P : ∀ k, E → M k) (hP : ∀ k, ContMDiffOn 𝓘(ℝ, E) I ∞ (P k) U)
     (hcapture : ∀ K, IsCompact K → K ⊆ U →
       ∀ᶠ k in atTop, MapsTo (P k) K (Φ k).target)
-    (hcoord : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (hcoord : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => (Φ k).symm ∘ P k) id)
     {B : E → E →L[ℝ] E →L[ℝ] ℝ}
-    (hB : CheegerGromovCompactness.MapCInfConvergenceOnCompacts V
+    (hB : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts V
       (fun k => pullbackMetricCoefficients (g k) (Φ k)) B)
     (hBC : ContDiffOn ℝ ∞ B V) :
-    CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => pullbackMetricCoefficients (g k) (P k)) B := by
   let A : ℕ → E → E := fun k => (Φ k).symm ∘ P k
   have hlocal : ∀ K, IsCompact K → K ⊆ U →
@@ -102,7 +106,7 @@ theorem pullbackMetricCoefficients_convergence_of_local_inclusion
     (hsource : ∀ k, (Φ k).source = W)
     (F : ∀ k, Q → M k) (hF : ∀ k, ContMDiffOn 𝓘(ℝ, E) I ∞ (F k) V)
     {B : E → E →L[ℝ] E →L[ℝ] ℝ}
-    (hB : CheegerGromovCompactness.MapCInfConvergenceOnCompacts W
+    (hB : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts W
       (fun k => pullbackMetricCoefficients (g k) (Φ k)) B)
     (hBC : ContDiffOn ℝ ∞ B W)
     (hmetric : ∀ (z : U) (v w : E),
@@ -110,10 +114,10 @@ theorem pullbackMetricCoefficients_convergence_of_local_inclusion
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) j z w) = B z v w)
     (hcapture : ∀ K, IsCompact K → K ⊆ Subtype.val '' (j ⁻¹' (V : Set Q)) →
       ∀ᶠ k in atTop, MapsTo (F k ∘ jbar) K (Φ k).target)
-    (hcoord : CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    (hcoord : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Subtype.val '' (j ⁻¹' (V : Set Q)))
       (fun k => (Φ k).symm ∘ (F k ∘ jbar)) id) :
-    CheegerGromovCompactness.MapCInfConvergenceOnCompacts
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts
       (Subtype.val '' (j ⁻¹' (V : Set Q)))
       (fun k => pullbackMetricCoefficients (g k) (F k ∘ jbar))
       (pullbackMetricCoefficients gQ jbar) := by
@@ -187,7 +191,6 @@ theorem pullbackMetricCoefficients_eventuallyEq_of_eventuallyEq
 
 end DifferentialGeometry.Geometry
 
-
 end
 
 section
@@ -206,11 +209,11 @@ variable {V E H : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 theorem pullbackMetricCoefficients_convergence_congr_eventually_germ
     {U : Set V} (g : ∀ k, SmoothRiemannianMetric I (M k))
     {P Q : ∀ k, V → M k} {B : V → V →L[ℝ] V →L[ℝ] ℝ}
-    (h : CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    (h : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => pullbackMetricCoefficients (g k) (P k)) B)
     (heq : ∀ K, IsCompact K → K ⊆ U →
       ∀ᶠ k in atTop, ∀ z ∈ K, Q k =ᶠ[𝓝 z] P k) :
-    CheegerGromovCompactness.MapCInfConvergenceOnCompacts U
+    Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts U
       (fun k => pullbackMetricCoefficients (g k) (Q k)) B := by
   apply h.congr_eventually_germ
   · intro K hK hKU
@@ -220,6 +223,5 @@ theorem pullbackMetricCoefficients_convergence_congr_eventually_germ
   · exact fun _ _ => Filter.EventuallyEq.rfl
 
 end DifferentialGeometry.Geometry
-
 
 end

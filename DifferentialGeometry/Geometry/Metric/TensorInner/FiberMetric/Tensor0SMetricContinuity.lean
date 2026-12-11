@@ -1,17 +1,21 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+public import DifferentialGeometry.Geometry.TensorField.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry
-namespace Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+
 
 noncomputable section
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -21,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [IsManifold I 1 M]
 
 theorem tensor0SField_eval_cmdAt_slots {s : ℕ}
-    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (α : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     {x₀ : M} (v : Fin s -> (∀ y : M, TangentSpace I y))
     (hv : ∀ a : Fin s, ContMDiffAt I (I.prod 𝓘(ℝ, E)) (∞ : WithTop ℕ∞)
@@ -29,7 +33,7 @@ theorem tensor0SField_eval_cmdAt_slots {s : ℕ}
     ContMDiffAt I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
       (fun y : M => α y (fun a : Fin s => v a y)) x₀ := by
   have hα_top := α.contMDiff x₀
-  have hEval := TensorMultilinear.contMDiffAt_section_apply
+  have hEval := TensorField.Multilinear.Bundle.contMDiffAt_section_apply
     (I := I) (M := M) (n := s) (x₀ := x₀)
     (T := fun y : M => α y) hα_top (v := v) (hv := hv)
   let h : ContMDiffAt I 𝓘(ℝ, ℝ) (∞ : WithTop ℕ∞)
@@ -99,7 +103,7 @@ private theorem gramMatrix_metricInverseInBasis
     [MemTrivializationAtlas e]
     (b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E)
     {y : M} (hy : y ∈ e.baseSet) :
-    MetricInverseInBasis (I := I) g y (e.basisAt b hy)
+    TensorInner.Cotangent.MetricInverseInBasis (I := I) g y (e.basisAt b hy)
       (fun i j => (gramMatrix (I := I) (M := M) g e b y)⁻¹ i j) := by
   have hunit : IsUnit (gramMatrix (I := I) (M := M) g e b y).det :=
     isUnit_iff_ne_zero.2 (gramMatrix_det_ne_zero (I := I) (M := M) g e b hy)
@@ -135,16 +139,16 @@ private theorem continuousAt_gramMatrix_inv
       ContinuousAt (fun y : M => gramMatrix (I := I) (M := M) g e b y i j) x₀ := by
     intro i j
     have h2 := (tensor0SField_eval_cmdAt_slots (I := I) (M := M)
-      (α := metricTensorField (I := I) g)
+      (α := Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g)
       (v := fun a y => e.localFrame b ((![i, j] : Fin 2 → Fin (Module.finrank ℝ E)) a) y)
       (hv := fun a => contMDiffAt_localFrame_of_mem (I := I)
         (n := (∞ : WithTop ℕ∞)) (e := e) (b := b)
         (i := (![i, j] : Fin 2 → Fin (Module.finrank ℝ E)) a) hx₀)).continuousAt
-    have heq : (fun y : M => metricTensorField (I := I) g y
+    have heq : (fun y : M => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) g y
         (fun a : Fin 2 => e.localFrame b ((![i, j] : Fin 2 → _) a) y)) =
         fun y : M => gramMatrix (I := I) (M := M) g e b y i j := by
       funext y
-      rw [metricTensorField_apply]
+      rw [Connection.MetricCompatibility.Tensor.metricTensorField_apply]
       simp [gramMatrix]
     rwa [heq] at h2
   have hGmc : ContinuousAt (gramMatrix (I := I) (M := M) g e b) x₀ :=
@@ -166,7 +170,7 @@ private theorem continuousAt_gramMatrix_inv
   exact h1
 
 theorem normSq0S_contAt {s : ℕ}
-    (T : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
     (x₀ : M) :
     ContinuousAt (fun y : M => normSq0S (I := I) g y s (T y)) x₀ := by
@@ -178,7 +182,7 @@ theorem normSq0S_contAt {s : ℕ}
     fun y => Matrix.of fun i j =>
       g.inner y (e.localFrame b i y) (e.localFrame b j y) with hGm
   have hslots : ∀ (s' : ℕ)
-      (A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) s')
       (I0 : Fin s' -> Fin (Module.finrank ℝ E)),
       ContinuousAt (fun y : M => A y (fun a : Fin s' => e.localFrame b (I0 a) y)) x₀ := by
@@ -196,7 +200,7 @@ theorem normSq0S_contAt {s : ℕ}
       continuousAt_pi.1 (continuousAt_pi.1 h i) j
     simpa only [hGm, gramMatrix] using h'
   have hinvw : ∀ y (hy : y ∈ e.baseSet),
-      MetricInverseInBasis (I := I) g y (e.basisAt b hy) (fun i j => (Gm y)⁻¹ i j) := by
+      TensorInner.Cotangent.MetricInverseInBasis (I := I) g y (e.basisAt b hy) (fun i j => (Gm y)⁻¹ i j) := by
     intro y hy
     have h := gramMatrix_metricInverseInBasis (I := I) (M := M) g e b hy
     simpa only [hGm, gramMatrix] using h
@@ -233,14 +237,21 @@ theorem normSq0S_contAt {s : ℕ}
   exact hF.congr hev.symm
 
 theorem normSq0S_cont {s : ℕ}
-    (T : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+    (T : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
     Continuous (fun y : M => normSq0S (I := I) g y s (T y)) :=
   continuous_iff_continuousAt.2 fun x₀ => normSq0S_contAt (I := I) g T x₀
 
+
+theorem inner0S_continuous {s : ℕ} (g : SmoothRiemannianMetric I M)
+    (A B : TensorField.Coordinates.Field.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) :
+    Continuous (fun x : M => inner0S (I := I) g x s (A x) (B x)) :=
+  (DifferentialGeometry.Geometry.TensorField.contMDiff_inner0S (I := I) g A B).continuous
+
 theorem normSq0S_total_cont {s : ℕ} :
-    Continuous (fun p : Bundle.TotalSpace (Tensor0SModel s ℝ E)
-        (fun x : M => Tensor0SSpace s I x) =>
+    Continuous (fun p : Bundle.TotalSpace (TensorField.Tensor0SModel s ℝ E)
+        (fun x : M => TensorField.Tensor0SSpace s I x) =>
       normSq0S (I := I) g p.proj s p.2) := by
   classical
   rw [continuous_iff_continuousAt]
@@ -249,19 +260,19 @@ theorem normSq0S_total_cont {s : ℕ} :
   set e := trivializationAt E (TangentSpace I : M → Type _) x₀ with he
   set b := Module.finBasis ℝ E with hb
   have hx₀ : x₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' x₀
-  let P := Bundle.TotalSpace (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
+  let P := Bundle.TotalSpace (TensorField.Tensor0SModel s ℝ E) (fun x : M => TensorField.Tensor0SSpace s I x)
   let Q := {p : P // p.proj ∈ e.baseSet}
   have hproj : Continuous (fun p : P => p.proj) := by
     simpa only [P] using
-      (FiberBundle.continuous_proj (F := Tensor0SModel s ℝ E)
-        (E := fun x : M => Tensor0SSpace s I x))
+      (FiberBundle.continuous_proj (F := TensorField.Tensor0SModel s ℝ E)
+        (E := fun x : M => TensorField.Tensor0SSpace s I x))
   have hbase : {p : P | p.proj ∈ e.baseSet} ∈ nhds p₀ :=
     hproj.continuousAt.preimage_mem_nhds (e.open_baseSet.mem_nhds hx₀)
   have hbQ : Continuous (fun q : Q => q.1.proj) := hproj.comp continuous_subtype_val
-  have hT : Continuous (fun q : Q => Bundle.TotalSpace.mk' (Tensor0SModel s ℝ E)
-      (E := fun x : M => Tensor0SSpace s I x) q.1.proj q.1.2) := by
-    have hfun : (fun q : Q => Bundle.TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun x : M => Tensor0SSpace s I x) q.1.proj q.1.2) =
+  have hT : Continuous (fun q : Q => Bundle.TotalSpace.mk' (TensorField.Tensor0SModel s ℝ E)
+      (E := fun x : M => TensorField.Tensor0SSpace s I x) q.1.proj q.1.2) := by
+    have hfun : (fun q : Q => Bundle.TotalSpace.mk' (TensorField.Tensor0SModel s ℝ E)
+        (E := fun x : M => TensorField.Tensor0SSpace s I x) q.1.proj q.1.2) =
         fun q : Q => q.1 := rfl
     rw [hfun]
     exact continuous_subtype_val
@@ -269,7 +280,7 @@ theorem normSq0S_total_cont {s : ℕ} :
       Continuous (fun q : Q =>
         q.1.2 (fun a : Fin s => e.localFrame b (I0 a) q.1.proj)) := by
     intro I0
-    refine TensorMultilinear.continuous_section_apply_base (𝕜 := ℝ) (I := I) (M := M)
+    refine TensorField.Multilinear.Bundle.continuous_section_apply_base (𝕜 := ℝ) (I := I) (M := M)
       (fun q : Q => q.1.proj) hbQ (fun q : Q => q.1.2) hT
       (fun a q => e.localFrame b (I0 a) q.1.proj) ?_
     intro a
@@ -325,5 +336,5 @@ end NormSqContinuity
 
 end
 
-end Tensor0SBundle
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric

@@ -1,9 +1,14 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-23: made affine rescaling identities explicit for the Mathlib 4.33 API
-import DifferentialGeometry.External.DeGiorgi.BallScaling
-import DifferentialGeometry.External.DeGiorgi.Localization
-import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
 
+public import DifferentialGeometry.External.DeGiorgi.BallScaling
+public import DifferentialGeometry.External.DeGiorgi.Localization
+public import DifferentialGeometry.External.DeGiorgi.WeakHarnack
+
+@[expose] public section
 
 /-!
 # Chapter 07: Scaled Moser Corollaries
@@ -264,7 +269,7 @@ theorem linfty_subsolution_Moser_on_ball
             ((R ^ Module.finrank ℝ E)⁻¹ *
               ∫ x in Metric.ball x₀ R, |max (u x) 0| ^ p₀ ∂volume) := by
     rw [ae_iff]
-    rw [Measure.smul_apply]
+    rw [smul_apply]
     rw [ae_iff] at hunit
     rw [hunit]
     simp

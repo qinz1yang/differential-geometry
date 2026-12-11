@@ -1,24 +1,28 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.L2Product
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 variable {p : X} {a : A} {b : B} {j k : ℕ} {δ ε τ : ℝ}
 
 def SplittingCompatible
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) δ)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) δ)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε)
     (τ : ℝ) : Prop :=
   j ≤ k ∧ ∃ Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
       WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j))),
-    ∃ E : KleinerLottApprox (0 : EuclideanSpace ℝ (Fin j)) 0 τ,
-    ∃ F : KleinerLottApprox
+    ∃ E : KleinerLottApproximation.KleinerLottApprox (0 : EuclideanSpace ℝ (Fin j)) 0 τ,
+    ∃ F : KleinerLottApproximation.KleinerLottApprox
       (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k - j))), b)) a τ,
     ∀ x ∈ ball p τ⁻¹,
       dist (WithLp.toLp 2 (E.toFun (Q (ψ.toFun x).fst).fst,
@@ -26,8 +30,8 @@ def SplittingCompatible
         (φ.toFun x) ≤ τ
 
 theorem splittingCompatible_of_exact_factorization
-    (φ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) δ)
-    (ψ : KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε)
+    (φ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a)) δ)
+    (ψ : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b)) ε)
     (hjk : j ≤ k) (hτ : 0 < τ) (hτone : τ < 1)
     (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
       WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j))))
@@ -45,4 +49,4 @@ theorem splittingCompatible_of_exact_factorization
   rw [← hfactor x hx, dist_self]
   exact hτ.le
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

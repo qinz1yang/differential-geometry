@@ -1,12 +1,11 @@
-import DifferentialGeometry.Topology.Homotopy.CubePrismImage
-import DifferentialGeometry.Topology.Homotopy.LoopTopology
-import Mathlib.Topology.Piecewise
+module
 
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import DifferentialGeometry.Topology.Homotopy.CubePrismImage
 
-
-
-
-
+@[expose] public section
 
 noncomputable section
 
@@ -17,13 +16,10 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {x y : X}
 
-
-
 def cubePathExtension (n : ℕ) (p : Path x y) (Γ : GenLoop (Fin (n + 1)) X x)
     (z : unitInterval × (Fin (n + 1) → unitInterval)) : X :=
   if cubeRadius n z.2 ≤ 1 - z.1.val / 2 then Γ (cubePrismRetract n z).2
   else p (cubePrismRetract n z).1
-
 
 theorem cubePathExtension_interface (n : ℕ) (p : Path x y) (Γ : GenLoop (Fin (n + 1)) X x)
     (z : unitInterval × (Fin (n + 1) → unitInterval))
@@ -31,8 +27,6 @@ theorem cubePathExtension_interface (n : ℕ) (p : Path x y) (Γ : GenLoop (Fin 
     Γ (cubePrismRetract n z).2 = p (cubePrismRetract n z).1 := by
   rw [GenLoop.boundary Γ _ (cubePrismRetract_position_boundary n z hz.ge),
     cubePrismRetract_time_zero n z hz.le, p.source]
-
-
 
 theorem continuous_cubePathExtension_joint (n : ℕ) :
     Continuous (fun z : (Path x y × GenLoop (Fin (n + 1)) X x) ×
@@ -57,7 +51,6 @@ theorem continuous_cubePathExtension (n : ℕ) (p : Path x y)
   exact (continuous_cubePathExtension_joint (X := X) (x := x) (y := y) n).comp
     (f := fun z => ((p, Γ), z)) (continuous_const.prodMk continuous_id)
 
-
 theorem cubePathExtension_zero (n : ℕ) (p : Path x y) (Γ : GenLoop (Fin (n + 1)) X x)
     (v : Fin (n + 1) → unitInterval) : cubePathExtension n p Γ (0, v) = Γ v := by
   have hc : cubeRadius n v ≤ 1 - (0 : ℝ) / 2 := by
@@ -65,8 +58,6 @@ theorem cubePathExtension_zero (n : ℕ) (p : Path x y) (Γ : GenLoop (Fin (n + 
   change (if cubeRadius n v ≤ 1 - (0 : ℝ) / 2 then Γ (cubePrismRetract n (0, v)).2
     else p (cubePrismRetract n (0, v)).1) = Γ v
   rw [ite_eq_left hc, cubePrismRetract_bottom]
-
-
 
 theorem cubePathExtension_boundary (n : ℕ) (p : Path x y)
     (Γ : GenLoop (Fin (n + 1)) X x) (t : unitInterval)
@@ -83,7 +74,6 @@ theorem cubePathExtension_boundary (n : ℕ) (p : Path x y)
       linarith)
     rw [ht, p.source, GenLoop.boundary Γ v hv]
   · rfl
-
 
 def genLoopTransport (n : ℕ) (p : Path x y) (Γ : GenLoop (Fin (n + 1)) X x) :
     GenLoop (Fin (n + 1)) X y :=

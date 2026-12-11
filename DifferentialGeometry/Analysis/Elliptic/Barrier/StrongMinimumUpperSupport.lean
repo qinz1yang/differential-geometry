@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Closure
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Geometry.Manifold.BumpFunction
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Closure
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,17 +23,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-private theorem norm_distance_le_transported_distance (z w : E) :
-    dist z w ≤ ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ *
-      Euclidean.dist z w := by
-  have he : Euclidean.dist z w = ‖toEuclidean (z - w)‖ := by
-    rw [Euclidean.dist, dist_eq_norm, map_sub]
-  rw [dist_eq_norm, he]
-  simpa only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] using
-    (toEuclidean (E := E)).symm.toContinuousLinearMap.le_opNorm (toEuclidean (z - w))
-
 omit [IsManifold I ∞ M] [T2Space M] in
 private theorem coordinate_target_of_fit (a : M) (b : SmoothBumpFunction I a)
     (z : E) (R : ℝ)
@@ -37,7 +30,7 @@ private theorem coordinate_target_of_fit (a : M) (b : SmoothBumpFunction I a)
       dist z (extChartAt I a a) < b.rIn)
     {w : E} (hw : w ∈ Euclidean.closedBall z R) :
     w ∈ (extChartAt I a).target := by
-  have hnorm := norm_distance_le_transported_distance w z
+  have hnorm := dist_le_toEuclidean_symm_opNorm_mul_euclidean_dist w z
   have hbound := mul_le_mul_of_nonneg_left hw
     (norm_nonneg (toEuclidean (E := E)).symm.toContinuousLinearMap)
   have hcore : dist w (extChartAt I a a) < b.rIn :=
@@ -109,7 +102,7 @@ private theorem exists_fitted_positive_center
     (mul_lt_mul_of_pos_right hdδ hdenom).trans_eq hδeq
   have hfit : ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ * (2 * d) +
       dist z (extChartAt I q q) < b.rIn := by
-    have hnorm := norm_distance_le_transported_distance z (extChartAt I q q)
+    have hnorm := dist_le_toEuclidean_symm_opNorm_mul_euclidean_dist z (extChartAt I q q)
     change dist z (extChartAt I q q) ≤ A * d at hnorm
     change A * (2 * d) + dist z (extChartAt I q q) < b.rIn
     exact annulus_fit_arithmetic A d (dist z (extChartAt I q q)) b.rIn hA hd hsmall hnorm
@@ -182,7 +175,7 @@ private theorem no_zero_in_closure_positive_of_upper_supports
       ∃ U : Set M, ∃ φ : M → ℝ,
         IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ U ∧
           φ x = u x ∧ (∀ y ∈ U, u y ≤ φ y) ∧
-            laplacian (LeviCivita g) g φ x ≤ ε)
+            laplacian (leviCivitaConnection g) g φ x ≤ ε)
     (q : M) (hq : q ∈ closure {x : M | 0 < u x}) (huq : u q = 0) : False := by
   let b : SmoothBumpFunction I q := Classical.choice inferInstance
   obtain ⟨z, r, R, η, hr, hfit, hη, hqK, hqR, hinner⟩ :=
@@ -201,7 +194,7 @@ theorem eq_zero_of_laplacian_upper_supports [PreconnectedSpace M]
       ∃ U : Set M, ∃ φ : M → ℝ,
         IsOpen U ∧ x ∈ U ∧ ContMDiffOn I 𝓘(ℝ, ℝ) ∞ φ U ∧
           φ x = u x ∧ (∀ y ∈ U, u y ≤ φ y) ∧
-            laplacian (LeviCivita g) g φ x ≤ ε)
+            laplacian (leviCivitaConnection g) g φ x ≤ ε)
     (x₀ : M) (hzero : u x₀ = 0) : ∀ x, u x = 0 := by
   have hopen : IsOpen {x : M | 0 < u x} := isOpen_lt continuous_const hu
   have hclosed : IsClosed {x : M | 0 < u x} := by
@@ -225,7 +218,7 @@ theorem eq_zero_of_laplacian_upper_supports [PreconnectedSpace M]
 theorem eq_zero_of_nonneg_laplacian_nonpos [PreconnectedSpace M]
     (g : SmoothRiemannianMetric I M) (u : M → ℝ)
     (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (hnonneg : ∀ x, 0 ≤ u x)
-    (hlap : ∀ x, laplacian (LeviCivita g) g u x ≤ 0)
+    (hlap : ∀ x, laplacian (leviCivitaConnection g) g u x ≤ 0)
     (x₀ : M) (hzero : u x₀ = 0) : ∀ x, u x = 0 := by
   apply eq_zero_of_laplacian_upper_supports g u hu.continuous hnonneg ?_ x₀ hzero
   intro x ε hε

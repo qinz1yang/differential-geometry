@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
-import DifferentialGeometry.Topology.LocalDegree.CoordinateChangeHomotopy
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.AffineCoordinate
+public import DifferentialGeometry.Topology.LocalDegree.CoordinateChangeHomotopy
+
+public section
 
 set_option autoImplicit false
 open Metric Set

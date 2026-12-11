@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import DifferentialGeometry.Analysis.Matrix.CovectorBilinear
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,7 +11,7 @@ open scoped Manifold ContDiff Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry.Geometry.Operator
 
-open Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

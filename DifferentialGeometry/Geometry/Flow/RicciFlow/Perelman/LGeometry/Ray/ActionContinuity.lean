@@ -1,17 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function MeasureTheory Set
-open scoped ContDiff Manifold Topology
+open _root_.Bundle Filter Function MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -22,20 +24,20 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 private theorem continuousOn_lRegularizedLagrangian_variation
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) {x : M} {alpha : E × Real → M} {V : Set E} {K : Set Real}
     (hVopen : IsOpen V) (hKopen : IsOpen K)
     (halpha : ContMDiffOn
       (𝓘(Real, E).prod 𝓘(Real, Real)) I ∞ alpha (V ×ˢ K))
     (hcurves : ∀ Z ∈ V,
-      IsLRegularizedCurveOn S T (fun s ↦ alpha (Z, s)) K x Z) :
+      IsLRegularizedCurveOn S D T (fun s ↦ alpha (Z, s)) K x Z) :
     ContinuousOn
       (fun q : E × Real ↦ lRegularizedLagrangian S T (fun s ↦ alpha (q.1, s)) q.2)
       (V ×ˢ K) := by
@@ -72,7 +74,7 @@ private theorem continuousOn_lRegularizedLagrangian_variation
   have hvelSmooth : ContMDiffOn J I.tangent ∞
       (fun q : E × Real ↦
         (TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-          (F q) (lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) :
+          (F q) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) :
             TangentBundle I M)) U := by
     have hcomp : ContMDiffOn J I.tangent ∞
         (fun q : E × Real ↦
@@ -92,10 +94,10 @@ private theorem continuousOn_lRegularizedLagrangian_variation
         (fun z : E ↦ F (z, q.2)) q.1 (0 : E) = 0 := map_zero _
     rw [hzero, zero_add] at hsplit
     have hjoint : mfderiv J I F q ((0 : E), (1 : Real)) =
-        lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2 := by
-      simpa only [lVelocity] using hsplit
+        DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2 := by
+      simpa only [DifferentialGeometry.Geometry.Metric.Defs.lVelocity] using hsplit
     change TotalSpace.mk' E (E := fun y : M ↦ TangentSpace I y)
-        (F q) (lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) =
+        (F q) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1, s)) q.2) =
       tangentMapWithin J I F U
         (TotalSpace.mk' (E × Real) q ((0 : E), (1 : Real)))
     simp only [tangentMapWithin, hwithin, hjoint]
@@ -103,7 +105,7 @@ private theorem continuousOn_lRegularizedLagrangian_variation
   let timeLift : P → {t : Real // t ∈ D.carrier} := fun q ↦
     ⟨T - q.1.2 ^ 2, D.regular_subset ((hcurves q.1.1 q.2.1).2.2 q.1.2 q.2.2).1⟩
   let velocityLift : P → TangentBundle I M := fun q ↦
-    ⟨F q.1, lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2⟩
+    ⟨F q.1, DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2⟩
   have htime : Continuous timeLift := by
     exact ((continuous_const.sub
       ((continuous_snd.comp continuous_subtype_val).pow 2)).subtype_mk _)
@@ -118,26 +120,26 @@ private theorem continuousOn_lRegularizedLagrangian_variation
     change Continuous (fun q : P ↦ F q.1) at hbaseOn
     exact hbaseOn
   have hquad :=
-    metricTimeBundleQuad_cont_of_metricFamilySmoothOn
-      (I := I) (M := M) S.family.metric hS.smoothMetric
+    DifferentialGeometry.Geometry.Metric.Family.metricTimeBundleQuad_cont_of_metricFamilySmoothOn
+      (I := I) (M := M) S.metric hS.smoothMetric
       (K := D.carrier) (fun _ ht ↦ ht)
   have hkin0 := hquad.comp (htime.prodMk hvel)
   have hkin : Continuous (fun q : P ↦
-      (S.base.metric (T - q.1.2 ^ 2)).inner (F q.1)
-        (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
-        (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) := by
+      (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) := by
     change Continuous (fun q : P ↦
-      (S.base.metric (T - q.1.2 ^ 2)).inner (F q.1)
-        (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
-        (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) at hkin0
+      (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)) at hkin0
     exact hkin0
-  let hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  let hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hscalar := hSc.continuous_subtype.comp (htime.prodMk hbase)
   have hlag : Continuous (fun q : P ↦
       (1 / 2 : Real) *
-          (S.base.metric (T - q.1.2 ^ 2)).inner (F q.1)
-            (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
-            (lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2) +
+          (S.metric (T - q.1.2 ^ 2)).inner (F q.1)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2)
+            (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (fun s ↦ F (q.1.1, s)) q.1.2) +
         2 * q.1.2 ^ 2 * S.scalar (T - q.1.2 ^ 2) (F q.1)) :=
     continuous_const.mul hkin |>.add
       ((continuous_const.mul
@@ -147,21 +149,21 @@ private theorem continuousOn_lRegularizedLagrangian_variation
     (fun q : E × Real ↦ lRegularizedLagrangian S T (fun s ↦ alpha (q.1, s)) q.2)) at hlag
   exact hlag
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem tendsto_lRegularizedAction_lRegularizedCurve_sequence
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : Nat → TangentSpace I x}
     {Z₀ : TangentSpace I x} {b : Nat → Real} {b₀ : Real}
-    (hb₀ : 0 < b₀) (hdom : b₀ ∈ lRegularizedDomain S T x Z₀)
+    (hb₀ : 0 < b₀) (hdom : b₀ ∈ lRegularizedDomain S D T x Z₀)
     (hZ : Tendsto Z atTop (nhds Z₀))
     (hb : Tendsto b atTop (nhds b₀)) :
     Tendsto
-      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S T x (Z n)) 0 (b n))
+      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S D T x (Z n)) 0 (b n))
       atTop
-      (nhds (lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0 b₀)) := by
+      (nhds (lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0 b₀)) := by
   obtain ⟨J₀, hJ₀open, hJ₀conn, h0J₀, hb₀J₀, hchosen⟩ :=
     lRegularizedChosen_spec S T x Z₀ hdom
   obtain ⟨V, hVopen, hZ₀V, K, hKopen, hKconn, h0K, hb₀K,
@@ -316,40 +318,40 @@ private theorem tendsto_lRegularizedAction_lRegularizedCurve_sequence
       simpa only [add_zero] using hact'
     simpa only [lRegularizedAction, F] using hact
   have hlimitEq :
-      lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0 b₀ =
+      lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0 b₀ =
         lRegularizedAction S T (fun s ↦ alpha (Z₀, s)) 0 b₀ := by
     have heq := lRegularizedCurve_eqOn S hS T hKopen hKconn h0K
       (hcurves Z₀ hZ₀V)
     exact lRegularizedAction_congr (I := I) S T
-      (lRegularizedCurve S T x Z₀) (fun s ↦ alpha (Z₀, s)) 0 b₀
+      (lRegularizedCurve S D T x Z₀) (fun s ↦ alpha (Z₀, s)) 0 b₀
       (heq.mono (Set.uIoo_subset_uIcc_self.trans
         (hKconn.ordConnected.uIcc_subset h0K hb₀K)))
   have hrayShift : Tendsto
-      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S T x (Zs n)) 0 (bs n))
-      atTop (nhds (lRegularizedAction S T (lRegularizedCurve S T x Z₀) 0 b₀)) := by
+      (fun n ↦ lRegularizedAction S T (lRegularizedCurve S D T x (Zs n)) 0 (bs n))
+      atTop (nhds (lRegularizedAction S T (lRegularizedCurve S D T x Z₀) 0 b₀)) := by
     rw [hlimitEq]
     apply halphaLim.congr'
     filter_upwards with n
     have heq := lRegularizedCurve_eqOn S hS T hKopen hKconn h0K
       (hcurves (Zs n) (htailGood n).1)
     exact (lRegularizedAction_congr (I := I) S T
-      (lRegularizedCurve S T x (Zs n)) (fun s ↦ alpha (Zs n, s)) 0 (bs n)
+      (lRegularizedCurve S D T x (Zs n)) (fun s ↦ alpha (Zs n, s)) 0 (bs n)
       (heq.mono (Set.uIoo_subset_uIcc_self.trans
         (hKconn.ordConnected.uIcc_subset h0K (hLK (hbsL n)))))).symm
   exact (tendsto_add_atTop_iff_nat N).1 (by
     simpa only [Zs, bs] using hrayShift)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem continuousAt_lRegularizedAction_lRegularizedCurve
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (T : Real) (x : M) {Z : TangentSpace I x} {b : Real}
-    (hb : 0 < b) (hdom : b ∈ lRegularizedDomain S T x Z) :
+    (hb : 0 < b) (hdom : b ∈ lRegularizedDomain S D T x Z) :
     ContinuousAt
       (fun p : E × Real ↦
-        lRegularizedAction S T (lRegularizedCurve S T x p.1) 0 p.2)
+        lRegularizedAction S T (lRegularizedCurve S D T x p.1) 0 p.2)
       (Z, b) := by
   rw [ContinuousAt, tendsto_nhds_iff_seq_tendsto]
   intro p hp
@@ -360,4 +362,4 @@ theorem continuousAt_lRegularizedAction_lRegularizedCurve
   simpa only [Function.comp_def] using
     tendsto_lRegularizedAction_lRegularizedCurve_sequence S hS T x hb hdom hZ hb'
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

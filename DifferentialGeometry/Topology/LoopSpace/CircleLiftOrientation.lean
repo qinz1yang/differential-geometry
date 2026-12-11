@@ -3,7 +3,11 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.HomeomorphismOrientation
+
+@[expose] public section
 
 noncomputable section
 
@@ -208,7 +212,7 @@ theorem image_coe_Icc_zero_half_eq_of_hasIncreasingCircleLift {ψ : loopCircle �
       linarith [hs.2]
     exact ⟨((t : ℝ) : loopCircle), ⟨t, htmem, rfl⟩, by rw [← hFl t, hFt]⟩
 
-theorem HasIncreasingCircleLift.congr {ψ χ : loopCircle → loopCircle}
+protected theorem HasIncreasingCircleLift.congr {ψ χ : loopCircle → loopCircle}
     (h : HasIncreasingCircleLift ψ) (hc : ∀ theta, χ theta = ψ theta) :
     HasIncreasingCircleLift χ := by
   obtain ⟨F, hFm, hFp, hFl⟩ := h

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.BufferHigherRegularity
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.HigherRegularity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.BufferHigherRegularity
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.HigherRegularity
+public section
 
 set_option autoImplicit false
 
@@ -11,42 +12,41 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData
 
-open Set Filter Topology Bundle Manifold
-open scoped ContDiff Manifold Topology
 
-open DifferentialGeometry.Geometry.Riemannian
+open Set Filter _root_.Topology _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold _root_.Topology
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-theorem BoundedGeometryNormalChartData.inj_tail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
+theorem inj_tail
+    (inp : Gluing.MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) {s : Real} (hs : 0 ≤ s)
     (phi : Nat → Nat) (hphi : StrictMono phi)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
-    (V U C0 C1 : LiveSlot L inp.pack s → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack s) →
+    (V U C0 C1 : Gluing.CenterMap.LiveSlot L inp.pack s → Set E)
+    (aInf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack s) →
       Fin (inp.pack.A s) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack s) →
-      InterSlot L inp.pack s alpha → E → E)
-    (gInf : LiveSlot L inp.pack s →
+    (Jinf Jbarinf : (alpha : Gluing.CenterMap.LiveSlot L inp.pack s) →
+      Gluing.Transition.InterSlot L inp.pack s alpha → E → E)
+    (gInf : Gluing.CenterMap.LiveSlot L inp.pack s →
       E → (E →L[Real] E →L[Real] Real))
-    (hstage : HasStageJetConvergenceOn (I := I) inp P L hs phi hphi
+    (hstage : Gluing.StageComparison.HasStageJetConvergenceOn (I := I) inp P L hs phi hphi
       d.chart V U C0 C1 aInf Jinf Jbarinf gInf)
     (R0 R1 : Real)
     (hroom : R0 + (4 + 8 * Real.sqrt 2) * inp.decay.lambda inp.D 0 < R1)
@@ -56,13 +56,13 @@ theorem BoundedGeometryNormalChartData.inj_tail
       let Yk := X.obj (Lphi.φ k)
       letI : MetricSpace Yk.M := (P (Lphi.φ k)).ms
       Set.InjOn
-        (stageComparisonMap inp P Lphi s hs k l (chart := d.chart))
+        (Gluing.StageComparison.stageComparisonMap inp P Lphi s hs k l (chart := d.chart))
         (Lphi.hatSourceBall inp.decay P R0 k) := by
   classical
   have hstage0 := hstage
   rcases hstage with ⟨hdata, _hmetric, hjets, _hbase⟩
   have hraw := hdata
-  dsimp only [HasSupportedCenterMapConvergenceOn] at hraw
+  dsimp only [Gluing.CenterMap.Convergence.HasSupportedCenterMapConvergenceOn] at hraw
   rcases hraw with
     ⟨_hU, _hU8, _hC0, _hC1, _hC01, _hC1U, hconvex, _hzero,
       _hbuffer, _hcore, _hgeom, _hlim, _hweight, _htrans, _hsmooth⟩
@@ -109,8 +109,8 @@ theorem BoundedGeometryNormalChartData.inj_tail
   let : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   let : MetricSpace Yl.M := (P (Lphi.φ l)).ms
-  let F := stageComparisonMap inp P Lphi s hs k l (chart := d.chart)
-  let Hret := stageComparisonMap inp P Lphi s hs l k
+  let F := Gluing.StageComparison.stageComparisonMap inp P Lphi s hs k l (chart := d.chart)
+  let Hret := Gluing.StageComparison.stageComparisonMap inp P Lphi s hs l k
     (chart := d.chart)
   intro x hx y hy hFxy
   have hFxy' : F x = F y := by
@@ -129,10 +129,10 @@ theorem BoundedGeometryNormalChartData.inj_tail
   have hxy : dist y x < rho0 :=
     hxyHalf.trans_le (by linarith [hrho, hrho_le])
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
-    cball_subset_of_le hR0s.le hx
+    Metric.closedBall_subset_closedBall hR0s.le hx
   obtain ⟨alpha, z, hzx, hball, hcoord⟩ := hbuffer k x hxLarge
-  let ck := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
-  let cl := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
+  let ck := Gluing.CenterMap.seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
+  let cl := Gluing.CenterMap.seqCenterD inp.decay P Lphi l (alpha.1 : Nat)
   let chiK := d.chart (Lphi.φ k) ck
   let chiL := d.chart (Lphi.φ l) cl
   have hxBall : x ∈ Metric.ball x rho0 := Metric.mem_ball_self hrho0
@@ -157,7 +157,7 @@ theorem BoundedGeometryNormalChartData.inj_tail
     rw [← hzyEq]
     exact chiK.hom.left_inv (hUsrc (hIntU hzyInt))
   have hcoordX0 := hcoord x hxBall
-  rw [← ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) x x,
+  rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) x x,
       dist_self, mul_zero] at hcoordX0
   have hcoordX0' : dist (chiK.inv x) z ≤ 0 := by
     simpa only [chiK, ck, Yk, Lphi] using hcoordX0
@@ -165,7 +165,7 @@ theorem BoundedGeometryNormalChartData.inj_tail
     apply dist_le_zero.mp
     simpa only [hchiX] using hcoordX0'
   have hcoordY0 := hcoord y hyBall
-  rw [← ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) y x]
+  rw [← CheegerGromov.Pointed.Metric.ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ k) y x]
       at hcoordY0
   have hcoordYX : dist zy zx ≤ Real.sqrt 2 * dist y x := by
     rw [hzxCoord]
@@ -189,7 +189,7 @@ theorem BoundedGeometryNormalChartData.inj_tail
       intro q hq
       exact hIntU
         ((hconvex alpha).interior.segment_subset hwInt hzxInt hq)
-    have hchart := NormalBallChart.MetricEquivOn.hom_dist_le
+    have hchart := CheegerGromov.NormalCoordinates.hom_dist_le
       (J := I) Yk (P (Lphi.φ k)) chiK hEquiv hUsrc hsegU
     have hlocal : dist (chiK.hom w) x < rho := by
       rw [← hzxEq]
@@ -204,7 +204,7 @@ theorem BoundedGeometryNormalChartData.inj_tail
           rw [← mul_assoc,
             Real.mul_self_sqrt (by norm_num : (0 : Real) ≤ 2)]
         _ < rho := by linarith
-    rw [NetLimitData.hatSourceBall, Metric.mem_closedBall]
+    rw [Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall, Metric.mem_closedBall]
     have hxR0 : dist x Yk.basepoint ≤ R0 := by
       change dist x Yk.basepoint ≤ R0 at hx
       exact hx
@@ -235,12 +235,12 @@ theorem BoundedGeometryNormalChartData.inj_tail
     have hout := hjet k hkJet l hlJet alpha w
       (interior_subset hwInt) hwInt hwR1
     have hdiff : DifferentiableAt Real G w := hsegDiff w hw
-    have hraw : mapDerivNorm 1 G id w ≤ (1 / 2 : Real) := by
+    have hraw : Analysis.Calculus.MapConvergence.mapDerivNorm 1 G id w ≤ (1 / 2 : Real) := by
       simpa only [G, F, chiK, chiL, ck, cl, Yk, Yl, Lphi] using
         hout.2.2 1 le_rfl
-    exact neumannOfDerivNorm hdiff hraw
+    exact Analysis.Calculus.Inverse.neumannOfDerivNorm hdiff hraw
   have hGinj : Set.InjOn G (segment Real zx zy) :=
-    Coordinates.injOn_of_fderiv_near_id (convex_segment zx zy)
+    DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.injOn_of_fderiv_near_id (convex_segment zx zy)
       (by norm_num) hsegDiff hsegBd
   have hGxy : G zx = G zy := by
     dsimp only [G]
@@ -253,5 +253,5 @@ theorem BoundedGeometryNormalChartData.inj_tail
     _ = chiK.hom zy := congrArg chiK.hom hzyeq
     _ = y := hzyEq
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BoundedGeometryNormalChartData

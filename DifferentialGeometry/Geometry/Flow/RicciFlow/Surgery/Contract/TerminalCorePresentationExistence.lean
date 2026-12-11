@@ -1,37 +1,41 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Topology.Manifold.OpenSubsetImage
-import DifferentialGeometry.Topology.ProperMap.HalfCylinder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalComponentEnds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutoffScale
-import DifferentialGeometry.Geometry.Neck.NormalizedOpen
-import DifferentialGeometry.Geometry.Neck.SpatialRestriction
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutoffScale
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransitionInstance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
+public import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckGeometry
+public import DifferentialGeometry.Geometry.Neck.NormalizedOpen
+public import DifferentialGeometry.Topology.Manifold.OpenSubsetImage
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff Topology NNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 private structure ComponentEndPresentation
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (C : Set M) (A B ε : ℝ) where
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (C : Set M) (A B ε : ℝ) where
   core : Set M
   compact : IsCompact core
   connected : C.Nonempty → IsConnected core
   charts : ChartedSpace (EuclideanHalfSpace 3) core
   smooth : letI := charts; IsManifold (𝓡∂ 3) ∞ core
   induced : letI := charts
-    IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : core → M)
+    IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Subtype.val : core → M)
   interior_eq : letI := charts
     (Subtype.val : core → M) '' (𝓡∂ 3).interior core = interior core
   boundary_eq : letI := charts
@@ -39,45 +43,45 @@ private structure ComponentEndPresentation
   low : {x | x ∈ C ∧ metricScalarAt g x ≤ A} ⊆ interior core
   Index : Type u
   finite : Finite Index
-  horn : Index → NeckCylinder → M
-  base_neck : ∀ i, ∃ (p : M) (N : SpatialNeck g (1 / 156000) p) (level : ℝ),
+  horn : Index → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → M
+  base_neck : ∀ i, ∃ (p : M) (N : Geometry.Neck.SpatialNeck g (1 / 156000) p) (level : ℝ),
     |level| ≤ 3 ∧ ∀ y, horn i (y, 0) = N.map (y, level)
-  horn_smooth : ∀ i, ContMDiffOn NeckCylinderModel ThreeModel ∞ (horn i) (univ ×ˢ Ici (0 : ℝ))
+  horn_smooth : ∀ i, ContMDiffOn DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (horn i) (univ ×ˢ Ici (0 : ℝ))
   horn_embedding : ∀ i,
-    let U : TopologicalSpace.Opens NeckCylinder :=
+    let U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder :=
       ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-    IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (fun p : U => horn i p)
+    IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun p : U => horn i p)
   horn_injOn : ∀ i, InjOn (horn i) (univ ×ˢ Ici (0 : ℝ))
   horn_proper : ∀ i, IsProperMap (fun p : HalfNeckCylinder => horn i p.val)
   horn_disjoint : Pairwise (fun i j => Disjoint
     (range (fun p : HalfNeckCylinder => horn i p.val))
     (range (fun p : HalfNeckCylinder => horn j p.val)))
   horn_meets : ∀ i, (range (fun p : HalfNeckCylinder => horn i p.val)) ∩ core =
-    range (fun y : Sphere 2 => horn i (y, 0))
-  frontier_eq : frontier core = ⋃ i, range (fun y : Sphere 2 => horn i (y, 0))
-  collar : ∀ i, SmoothTwoSidedCollar (𝓡 2) ThreeModel (fun y : Sphere 2 => horn i (y, 0))
-  collar_side : ∀ i (p : Sphere 2 × symmetricOpenInterval (collar i).radius),
+    range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => horn i (y, 0))
+  frontier_eq : frontier core = ⋃ i, range (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => horn i (y, 0))
+  collar : ∀ i, SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => horn i (y, 0))
+  collar_side : ∀ i (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (collar i).radius),
     (collar i).toFun p ∈ core ↔ (p.2 : ℝ) ≤ 0
-  collar_eq : ∀ i (p : Sphere 2 × symmetricOpenInterval (collar i).radius),
+  collar_eq : ∀ i (p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (collar i).radius),
     0 ≤ (p.2 : ℝ) → (collar i).toFun p = horn i (p.1, p.2)
   cover : C = core ∪ ⋃ i, range (fun p : HalfNeckCylinder => horn i p.val)
   scalar_large : ∀ i y t, 0 ≤ t → A < metricScalarAt g (horn i (y, t))
   scalar_base : ∀ i y, metricScalarAt g (horn i (y, 0)) ≤ B
   scalar_diverges : ∀ i L, ∃ T : ℝ, ∀ y t, T ≤ t → L < metricScalarAt g (horn i (y, t))
   spatial_neck : ∀ i x, x ∈ interior (range (fun p : HalfNeckCylinder => horn i p.val)) →
-    ∃ (δ : ℝ) (k : ℕ) (N : NormalizedNeck g δ k),
+    ∃ (δ : ℝ) (k : ℕ) (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k),
       N.center = x ∧ δ ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k
 
 private def compactComponentPresentation
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (C : Set M) (A B ε : ℝ)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M) (C : Set M) (A B ε : ℝ)
     (hopen : IsOpen C) (hclosed : IsClosed C) (hcpt : IsCompact C)
     (hconn : C.Nonempty → IsConnected C) : ComponentEndPresentation g C A B ε := by
-  have hboundary : let _ := subsetChartedSpace C hopen; (𝓡∂ 3).boundary C = ∅ :=
-    subset_boundary_eq_empty C hopen
-  have hinterior : let _ := subsetChartedSpace C hopen;
+  have hboundary : let _ := ThreeManifold.Surgery.subsetChartedSpace C hopen; (𝓡∂ 3).boundary C = ∅ :=
+    ThreeManifold.Surgery.subset_boundary_eq_empty C hopen
+  have hinterior : let _ := ThreeManifold.Surgery.subsetChartedSpace C hopen;
       (Subtype.val : C → M) '' (𝓡∂ 3).interior C = interior C := by
-    let _ := subsetChartedSpace C hopen
+    let _ := ThreeManifold.Surgery.subsetChartedSpace C hopen
     have hb := hboundary
     have hi : (𝓡∂ 3).interior C = (univ : Set C) := by
       simpa only [hb, union_empty] using
@@ -89,9 +93,9 @@ private def compactComponentPresentation
     core := C
     compact := hcpt
     connected := hconn
-    charts := subsetChartedSpace C hopen
-    smooth := subsetIsManifold C hopen
-    induced := subset_inclusion_isSmoothEmbedding C hopen
+    charts := ThreeManifold.Surgery.subsetChartedSpace C hopen
+    smooth := ThreeManifold.Surgery.subsetIsManifold C hopen
+    induced := ThreeManifold.Surgery.subset_inclusion_isSmoothEmbedding C hopen
     interior_eq := hinterior
     boundary_eq := by rw [hboundary, image_empty, hfront]
     low := fun _ hx => hopen.interior_eq.symm ▸ hx.1
@@ -116,29 +120,29 @@ private def compactComponentPresentation
     spatial_neck := fun i => isEmptyElim i }
 
 private def ComponentEndPresentation.toAmbient
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric ThreeModel M} {U : TopologicalSpace.Opens M}
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {U : TopologicalSpace.Opens M}
     (hUclosed : IsClosed (U : Set M)) {A B ε : ℝ}
     (P : ComponentEndPresentation (g.restrictOpen U) (univ : Set U) A B ε) :
     ComponentEndPresentation g (U : Set M) A B ε := by
   let _ := P.charts
   let _ := P.smooth
   let hex := DifferentialGeometry.Topology.Manifold.exists_manifold_image_open_subtype
-    (𝓡∂ 3) ThreeModel U P.core (P.compact.image continuous_subtype_val).isClosed
+    (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel U P.core (P.compact.image continuous_subtype_val).isClosed
     P.induced P.interior_eq
   let charts := hex.choose
   obtain ⟨hmanifold, hinduced, hinterior, hboundary⟩ := hex.choose_spec
   let core : Set M := Subtype.val '' P.core
-  let horn (i : P.Index) (p : NeckCylinder) : M := (P.horn i p).val
-  let collar (i : P.Index) : SmoothTwoSidedCollar (𝓡 2) ThreeModel
-      (fun z : Sphere 2 => horn i (z, 0)) :=
+  let horn (i : P.Index) (p : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder) : M := (P.horn i p).val
+  let collar (i : P.Index) : SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel
+      (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => horn i (z, 0)) :=
     (P.collar i).mapAmbient Subtype.val (DifferentialGeometry.isLocalDiffeomorph_subtype_val U)
       Subtype.val_injective
   have hrange (i : P.Index) : range (fun p : HalfNeckCylinder => horn i p.val) =
       Subtype.val '' range (fun p : HalfNeckCylinder => P.horn i p.val) := by
     exact Set.range_comp _ _
-  have hbase (i : P.Index) : range (fun z : Sphere 2 => horn i (z, 0)) =
-      Subtype.val '' range (fun z : Sphere 2 => P.horn i (z, 0)) := by
+  have hbase (i : P.Index) : range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => horn i (z, 0)) =
+      Subtype.val '' range (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => P.horn i (z, 0)) := by
     exact Set.range_comp _ _
   have hcoremem (x : U) : x.val ∈ core ↔ x ∈ P.core := by
     constructor
@@ -193,12 +197,12 @@ private def ComponentEndPresentation.toAmbient
     rw [hint]
     let z : U := ⟨x, hx.1⟩
     refine ⟨z, P.low ⟨mem_univ z, ?_⟩, rfl⟩
-    simpa only [CheegerGromovCompactness.metricScalarAt_restrictOpen] using hx.2
+    simpa only [RicciRestriction.metricScalarAt_restrictOpen] using hx.2
   · intro i
-    exact (contMDiff_subtype_val (I := ThreeModel) (U := U)).comp_contMDiffOn (P.horn_smooth i)
+    exact (contMDiff_subtype_val (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (U := U)).comp_contMDiffOn (P.horn_smooth i)
   · intro i
     exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen
-      NeckCylinderModel ThreeModel U _ (P.horn_embedding i)
+      DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel U _ (P.horn_embedding i)
   · intro i x hx y hy hxy
     exact P.horn_injOn i hx hy (Subtype.ext hxy)
   · intro i
@@ -223,13 +227,13 @@ private def ComponentEndPresentation.toAmbient
     rw [image_univ, Subtype.range_coe, image_union, image_iUnion] at hc
     exact hc.trans (congrArg (fun E => core ∪ E) (iUnion_congr (fun i => (hrange i).symm)))
   · intro i y t ht
-    simpa only [horn, CheegerGromovCompactness.metricScalarAt_restrictOpen] using P.scalar_large i y t ht
+    simpa only [horn, RicciRestriction.metricScalarAt_restrictOpen] using P.scalar_large i y t ht
   · intro i y
-    simpa only [horn, CheegerGromovCompactness.metricScalarAt_restrictOpen] using P.scalar_base i y
+    simpa only [horn, RicciRestriction.metricScalarAt_restrictOpen] using P.scalar_base i y
   · intro i L
     obtain ⟨T, hT⟩ := P.scalar_diverges i L
     refine ⟨T, fun y t ht => ?_⟩
-    simpa only [horn, CheegerGromovCompactness.metricScalarAt_restrictOpen] using hT y t ht
+    simpa only [horn, RicciRestriction.metricScalarAt_restrictOpen] using hT y t ht
   · intro i x hx
     have hxrange := interior_subset hx
     rw [hrange] at hxrange
@@ -244,45 +248,45 @@ private def ComponentEndPresentation.toAmbient
     exact ⟨δ, k, N.toAmbient, congrArg Subtype.val hcenter, hδ, hk⟩
 
 private def componentPresentationOfHalfCylinders
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    {g : SmoothRiemannianMetric ThreeModel M} {A B ε : ℝ}
-    (K : Set M) (m : ℕ) (Θ : Fin m → NeckCylinder → M)
+    {M : Type u} [TopologicalSpace M] [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace M] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel M} {A B ε : ℝ}
+    (K : Set M) (m : ℕ) (Θ : Fin m → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder → M)
     (charts : ChartedSpace (EuclideanHalfSpace 3) K)
-    (collar : ∀ i, SmoothTwoSidedCollar (𝓡 2) ThreeModel (fun y : Sphere 2 => Θ i (y, 0)))
+    (collar : ∀ i, SmoothTwoSidedCollar (𝓡 2) DifferentialGeometry.Topology.Manifold.Background.ThreeModel (fun y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 => Θ i (y, 0)))
     (hcompact : IsCompact K) (hconnected : IsConnected K)
     (hlow : {x | metricScalarAt g x ≤ A} ⊆ interior K)
-    (hends : ∀ i, ContMDiffOn NeckCylinderModel ThreeModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
+    (hends : ∀ i, ContMDiffOn DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn (Θ i) (univ ×ˢ Ici (0 : ℝ)) ∧
-      IsProperMap (fun z : Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
-      (let V : TopologicalSpace.Opens NeckCylinder :=
+      IsProperMap (fun z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × ℝ≥0 => Θ i (z.1, z.2.val)) ∧
+      (let V : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
-       IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (fun z : V => Θ i z)) ∧
+       IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (fun z : V => Θ i z)) ∧
       Θ i '' (univ ×ˢ Ici (0 : ℝ)) ∩ K = range (fun z => Θ i (z, 0)) ∧
-      (∀ L : ℝ, ∃ T : ℝ≥0, ∀ (z : Sphere 2) (t : ℝ≥0),
+      (∀ L : ℝ, ∃ T : ℝ≥0, ∀ (z : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (t : ℝ≥0),
         T ≤ t → L < metricScalarAt g (Θ i (z, t.val))) ∧
       (∀ z t, 0 ≤ t → A < metricScalarAt g (Θ i (z, t))) ∧
       (∀ z, metricScalarAt g (Θ i (z, 0)) ≤ B) ∧
       ∀ x, x ∈ Θ i '' (univ ×ˢ Ici (0 : ℝ)) →
-        ∃ (δ : ℝ) (k : ℕ) (N : NormalizedNeck g δ k),
+        ∃ (δ : ℝ) (k : ℕ) (N : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck g δ k),
           N.center = x ∧ δ ≤ ε ∧ ⌊ε⁻¹⌋₊ + 1 ≤ k)
-    (hbase : ∀ i, ∃ (p : M) (N : SpatialNeck g (1 / 156000) p) (level : ℝ),
+    (hbase : ∀ i, ∃ (p : M) (N : Geometry.Neck.SpatialNeck g (1 / 156000) p) (level : ℝ),
       |level| ≤ 3 ∧ ∀ y, Θ i (y, 0) = N.map (y, level))
     (hdisjoint : Pairwise fun i j => Disjoint (Θ i '' (univ ×ˢ Ici (0 : ℝ)))
       (Θ j '' (univ ×ˢ Ici (0 : ℝ))))
     (hfrontier : frontier K = ⋃ i, range (fun z => Θ i (z, 0)))
     (hcover : K ∪ (⋃ i, Θ i '' (univ ×ˢ Ici (0 : ℝ))) = univ)
     (hcharts : let _ := charts
-      IsManifold (𝓡∂ 3) ∞ K ∧ IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : K → M) ∧
+      IsManifold (𝓡∂ 3) ∞ K ∧ IsSmoothEmbedding (𝓡∂ 3) DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (Subtype.val : K → M) ∧
       (∀ x : K, (𝓡∂ 3).IsBoundaryPoint x ↔ x.val ∈ frontier K) ∧
       (∀ x : K, (𝓡∂ 3).IsInteriorPoint x ↔ x.val ∈ interior K) ∧
       Subtype.val '' ((𝓡∂ 3).boundary K) = frontier K ∧
       Subtype.val '' ((𝓡∂ 3).interior K) = interior K)
     (hcollar : ∀ i, (collar i).radius < 1 ∧
-      (∀ p : Sphere 2 × symmetricOpenInterval (collar i).radius,
+      (∀ p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (collar i).radius,
         (collar i).toFun p ∈ K ↔ p.2.val ≤ 0) ∧
-      (∀ p : Sphere 2 × symmetricOpenInterval (collar i).radius,
+      (∀ p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (collar i).radius,
         p.2.val < 0 → (collar i).toFun p ∈ interior K) ∧
-      ∀ p : Sphere 2 × symmetricOpenInterval (collar i).radius,
+      ∀ p : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 × symmetricOpenInterval (collar i).radius,
         0 ≤ p.2.val → (collar i).toFun p = Θ i (p.1, p.2.val)) :
     ComponentEndPresentation g (univ : Set M) A B ε := by
   let Ind := ULift.{u} (Fin m)
@@ -349,7 +353,7 @@ private def assembleTerminalCorePresentation
         {x | ConnectedComponents.mk x = c} (r ^ 2)⁻¹ (Λ * (r ^ 2)⁻¹) ε)) :
     {P : TerminalCorePresentation D ε Λ //
       ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-        (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+        (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
         |level| ≤ 3 ∧ ∀ y, P.horn c e (y, 0) = N.map (y, level)} := by
   classical
   let component : Set (ConnectedComponents D.slab.terminalRegularOpen) :=
@@ -417,7 +421,7 @@ private def assembleTerminalCorePresentation
     have h := (data c).cover.symm.trans (ite_eq_right hc)
     have he := (union_empty_iff.mp h).2
     refine ⟨fun i => ?_⟩
-    let q : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
+    let q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
     have hm : (data c).horn i (q, 0) ∈ ⋃ j, range (fun p : HalfNeckCylinder => (data c).horn j p.val) :=
       mem_iUnion.mpr ⟨i, ⟨(q, 0), le_rfl⟩, rfl⟩
     exact Set.notMem_empty _ (he.subset hm)
@@ -427,6 +431,7 @@ private def assembleTerminalCorePresentation
     exact (data c).base_neck e
 
 namespace OneStepIncoming
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_neighborhoods
     {ε : ℝ} (hε : 0 < ε) :
@@ -435,15 +440,15 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
       ∃ C Λ : ℝ, 1 ≤ C ∧ 1 ≤ Λ ∧ ∀ q : ℝ, 0 < q →
       ∀ D : OneStepIncoming.{u},
         (∀ x t, t ∈ Ioo D.startTime D.endTime → q < D.slab.flow.scalar t x →
-          ∃ W : CanonicalWitness D.slab.flow εcan C1 C2 x t,
+          ∃ W : CanonicalWitness D.slab.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ D.slab.lt) εcan C1 C2 x t,
             W.capTubeHasNeckChart εcan) →
         ∀ q' : ℝ, q ≤ q' →
       ∃ (ρ : ℝ → ℝ) (hρ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
         (AntitoneOn D.parameters.neckRadius (Ici 0) → AntitoneOn ρ (Ici 0)) ∧
-        (HasRecenterConstants.{u} D.parameters →
-          HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
+        (Surgery.Topology.HasRecenterConstants.{u} D.parameters →
+          Surgery.Topology.HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
         D.parameters.delta D.endTime * ρ D.endTime ≤ D.parameters.protectedRadius D.endTime ∧
         ∃ P : TerminalCorePresentation (D.withNeckRadius ρ hρ) ε Λ,
           P.coreRadius = D.parameters.delta D.endTime * ρ D.endTime ∧
@@ -455,7 +460,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
             metricScalarAt D.terminal.metric x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹ →
               ∃ c ∈ P.component, x ∈ interior (P.core c)) ∧
           ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-            (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+            (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
             |level| ≤ 3 ∧ metricScalarAt D.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹ ∧
             ∀ y, P.horn c e (y, 0) = N.map (y, level) := by
   classical
@@ -469,19 +474,19 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
   have hδε : 26000 * δ ≤ ε := by
     have hh : δ ≤ ε / 26000 := (min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
+    linarith only [hh]
   have hδsmall : δ ≤ 1 / 156000 := (min_le_right _ _).trans
     ((min_le_right _ _).trans (min_le_right _ _))
-  refine ⟨δ / 4, by positivity, by linarith, ?_⟩
+  refine ⟨δ / 4, by positivity, by linarith only [hδsmall], ?_⟩
   intro C1 C2 hC2
   let C := 2 * C2
   let Λ := 8 * C2 ^ 2 * C
-  have hC : 1 ≤ C := by dsimp [C]; linarith
+  have hC : 1 ≤ C := by dsimp [C]; linarith only [hC2]
   have hΛ : 1 ≤ Λ := by
     dsimp [Λ]
-    have hsq : 1 ≤ C2 ^ 2 := by nlinarith
+    have hsq : 1 ≤ C2 ^ 2 := by nlinarith only [hC2]
     have hp := mul_le_mul hsq hC (by norm_num : (0 : ℝ) ≤ 1) (sq_nonneg C2)
-    nlinarith
+    nlinarith only [hp]
   refine ⟨C, Λ, hC, hΛ, ?_⟩
   intro q hq D hcanonical q' hqq'
   obtain ⟨ρ, hρ, hρle, hmono, hmonoOn, hrecenter, hprotect, hscale, hscaleBound, hregions⟩ :=
@@ -498,7 +503,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
       Nonempty (ComponentEndPresentation D'.terminal.metric
         {x | ConnectedComponents.mk x = c} A (Λ * A) ε) := by
     obtain ⟨y, hyc, hyA⟩ := hc
-    let U := connectedComponentOpen (I := ThreeModel) y
+    let U := connectedComponentOpen (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) y
     have hUeq : (U : Set D'.slab.terminalRegularOpen) = {x | ConnectedComponents.mk x = c} := by
       ext x
       exact ⟨fun hx => (ConnectedComponents.coe_eq_coe'.mpr hx).trans hyc,
@@ -513,15 +518,13 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
         hUeq ▸ hUclosed
       exact ⟨compactComponentPresentation D'.terminal.metric _ A (Λ * A) ε
         hopen hclosed hcompact' (fun _ => hUeq ▸ isConnected_connectedComponent)⟩
-    · obtain ⟨ι, hi, hne, v, neck, level, W, hW, hreg, hlow, hprotected,
+    · obtain ⟨ι, _hi, _hne, v, neck, level, W, hW, hreg, hlow, hprotected,
         hupper, hpair, hfront, hlevel, _, _, hexterior⟩ := hregions y hyA hcompact
-      let _ := hi
-      let _ := hne
       obtain ⟨K, m, origin, Θ, charts, collar, _, hK, hconn, _, _, _, _, hzero,
         hlowK, _, hendsK, hdisjoint, hfrontK, hcover, hcharts, hcollar⟩ :=
         hends D' δ ε A C Λ hδ₂ hδε hA.le hC y hyA hcompact ι v neck level W hW hreg
           hlow hprotected hupper (fun i => (hlevel i).trans (by norm_num)) hpair hfront hexterior
-      have hbase : ∀ i, ∃ (p : U) (N : SpatialNeck (D'.terminal.metric.restrictOpen U)
+      have hbase : ∀ i, ∃ (p : U) (N : Geometry.Neck.SpatialNeck (D'.terminal.metric.restrictOpen U)
           (1 / 156000) p) (level : ℝ), |level| ≤ 3 ∧ ∀ z, Θ i (z, 0) = N.map (z, level) := by
         intro i
         exact ⟨v (origin i), (neck (origin i)).mono hδsmall (by norm_num),
@@ -532,7 +535,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
   let assembled := assembleTerminalCorePresentation D' hε hΛ hr rfl hproducer
   let P := assembled.val
   have hbase : ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-      (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+      (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
       |level| ≤ 3 ∧ metricScalarAt D.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹ ∧
       ∀ y, P.horn c e (y, 0) = N.map (y, level) := by
     intro c e
@@ -547,7 +550,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
     have hhalf : (1 / 2 : ℝ) ≤ 1 - 4323 * (1 / 156000) := by norm_num
     have hscale := mul_le_mul_of_nonneg_right hhalf N.Q_pos.le
     change metricScalarAt D'.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹
-    nlinarith
+    nlinarith only [hlo, hupper, hscale]
   refine ⟨ρ, hρ, hρle, hmono, hmonoOn, hrecenter, hprotect, P, P.coreRadius_eq, ?_, ?_, ?_, hbase⟩
   · rw [P.coreRadius_eq]
     exact hscale
@@ -558,7 +561,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
       apply inv_anti₀ (sq_pos_of_pos hr)
       have hp := D.parameters.protectedRadius_pos D.endTime hs
       change r ≤ D.parameters.protectedRadius D.endTime at hprotect
-      nlinarith
+      nlinarith only [hprotect, hr, hp]
     have hxA : metricScalarAt D'.terminal.metric x ≤ (P.coreRadius ^ 2)⁻¹ := by
       rw [P.coreRadius_eq]
       exact hx.trans hprotectA
@@ -573,8 +576,8 @@ theorem exists_neckRadius_terminalCorePresentation_with_scale_bound_and_base_nec
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
         (AntitoneOn D.parameters.neckRadius (Ici 0) → AntitoneOn ρ (Ici 0)) ∧
-        (HasRecenterConstants.{u} D.parameters →
-          HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
+        (Surgery.Topology.HasRecenterConstants.{u} D.parameters →
+          Surgery.Topology.HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
         D.parameters.delta D.endTime * ρ D.endTime ≤ D.parameters.protectedRadius D.endTime ∧
         ∃ P : TerminalCorePresentation (D.withNeckRadius ρ hρ) ε Λ,
           P.coreRadius = D.parameters.delta D.endTime * ρ D.endTime ∧
@@ -586,13 +589,13 @@ theorem exists_neckRadius_terminalCorePresentation_with_scale_bound_and_base_nec
             metricScalarAt D.terminal.metric x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹ →
               ∃ c ∈ P.component, x ∈ interior (P.core c)) ∧
           ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-            (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+            (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
             |level| ≤ 3 ∧ metricScalarAt D.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹ ∧
             ∀ y, P.horn c e (y, 0) = N.map (y, level) := by
   obtain ⟨εcan, hεcan, hsmall, hproduce⟩ :=
     exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_neighborhoods.{u} hε
   obtain ⟨C2, hC2, hcanonical⟩ :=
-    OrientedThreeStage.IncomingSlab.exists_uniform_canonical_constants_with_cap_neck_charts.{u} hεcan hsmall
+    ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_uniform_canonical_constants_with_cap_neck_charts.{u} hεcan hsmall
   obtain ⟨C, Λ, hC, hΛ, hproduce⟩ := hproduce C2 C2 hC2
   refine ⟨C, Λ, hC, hΛ, ?_⟩
   intro D
@@ -607,8 +610,8 @@ theorem exists_neckRadius_terminalCorePresentation_with_scale_bound {ε : ℝ} (
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
         (AntitoneOn D.parameters.neckRadius (Ici 0) → AntitoneOn ρ (Ici 0)) ∧
-        (HasRecenterConstants.{u} D.parameters →
-          HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
+        (Surgery.Topology.HasRecenterConstants.{u} D.parameters →
+          Surgery.Topology.HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
         D.parameters.delta D.endTime * ρ D.endTime ≤ D.parameters.protectedRadius D.endTime ∧
         ∃ P : TerminalCorePresentation (D.withNeckRadius ρ hρ) ε Λ,
           P.coreRadius = D.parameters.delta D.endTime * ρ D.endTime ∧
@@ -636,8 +639,8 @@ theorem exists_neckRadius_terminalCorePresentation {ε : ℝ} (hε : 0 < ε) :
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
         (AntitoneOn D.parameters.neckRadius (Ici 0) → AntitoneOn ρ (Ici 0)) ∧
-        (HasRecenterConstants.{u} D.parameters →
-          HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
+        (Surgery.Topology.HasRecenterConstants.{u} D.parameters →
+          Surgery.Topology.HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
         D.parameters.delta D.endTime * ρ D.endTime ≤ D.parameters.protectedRadius D.endTime ∧
         ∃ P : TerminalCorePresentation (D.withNeckRadius ρ hρ) ε Λ,
           P.coreRadius = D.parameters.delta D.endTime * ρ D.endTime ∧
@@ -664,14 +667,14 @@ theorem exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_ca
         originalCoreFloor ≤ D.parameters.delta D.endTime * D.parameters.neckRadius D.endTime →
         protectedFloor ≤ D.parameters.protectedRadius D.endTime →
         (∀ x t, t ∈ Ioo D.startTime D.endTime → q < D.slab.flow.scalar t x →
-          ∃ W : CanonicalWitness D.slab.flow εcan C1 C2 x t,
+          ∃ W : CanonicalWitness D.slab.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ D.slab.lt) εcan C1 C2 x t,
             W.capTubeHasNeckChart εcan) →
       ∃ (ρ : ℝ → ℝ) (hρ : ∀ t, 0 ≤ t → 0 < ρ t),
         (∀ t, 0 ≤ t → ρ t ≤ D.parameters.neckRadius t) ∧
         (Antitone D.parameters.neckRadius → Antitone ρ) ∧
         (AntitoneOn D.parameters.neckRadius (Ici 0) → AntitoneOn ρ (Ici 0)) ∧
-        (HasRecenterConstants.{u} D.parameters →
-          HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
+        (Surgery.Topology.HasRecenterConstants.{u} D.parameters →
+          Surgery.Topology.HasRecenterConstants.{u} (D.withNeckRadius ρ hρ).parameters) ∧
         D.parameters.delta D.endTime * ρ D.endTime ≤ D.parameters.protectedRadius D.endTime ∧
         ∃ P : TerminalCorePresentation (D.withNeckRadius ρ hρ) ε Λ,
           P.coreRadius = D.parameters.delta D.endTime * ρ D.endTime ∧
@@ -684,7 +687,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_ca
             metricScalarAt D.terminal.metric x ≤ ((D.parameters.protectedRadius D.endTime)^2)⁻¹ →
               ∃ c ∈ P.component, x ∈ interior (P.core c)) ∧
           ∀ c e, ∃ (p : D.slab.terminalRegularOpen)
-            (N : SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
+            (N : Geometry.Neck.SpatialNeck D.terminal.metric (1 / 156000) p) (level : ℝ),
             |level| ≤ 3 ∧ metricScalarAt D.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹ ∧
             ∀ y, P.horn c e (y, 0) = N.map (y, level) := by
   obtain ⟨εcan, hεcan, hεsmall, hproduce⟩ :=
@@ -706,10 +709,10 @@ theorem exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_ca
   have hs : 0 ≤ D.endTime := D.startTime_nonneg.trans D.startTime_lt_endTime.le
   have hcoreInv : ((D.parameters.delta D.endTime * D.parameters.neckRadius D.endTime) ^ 2)⁻¹ ≤
       (originalCoreFloor ^ 2)⁻¹ :=
-    inv_anti₀ (sq_pos_of_pos hcoreFloor) (by nlinarith)
+    inv_anti₀ (sq_pos_of_pos hcoreFloor) (by nlinarith only [hcore, hcoreFloor])
   have hprotectedInv : (D.parameters.protectedRadius D.endTime ^ 2)⁻¹ ≤
       (protectedFloor ^ 2)⁻¹ :=
-    inv_anti₀ (sq_pos_of_pos hprotectedFloor) (by nlinarith)
+    inv_anti₀ (sq_pos_of_pos hprotectedFloor) (by nlinarith only [hprotected, hprotectedFloor])
   have hupperM : (P.coreRadius ^ 2)⁻¹ ≤ M :=
     hupper.trans (max_le_max (max_le_max hcoreInv hprotectedInv) le_rfl)
   have hroot : Real.sqrt M⁻¹ ≤ P.coreRadius := by
@@ -722,10 +725,10 @@ theorem exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_ca
   have hneck : P.coreRadius ≤ ρ D.endTime := by
     have hd := D.parameters.delta_lt_one D.endTime hs
     have hn := hρ D.endTime hs
-    nlinarith [hradius]
+    nlinarith only [hradius, hd, hn]
   exact ⟨ρ, hρ, hρle, hmono, hmonoOn, hrecenter, hprotect, P, hradius,
     hroot, hroot.trans hneck, hscale, hupper, hlow, hbase⟩
 
 end OneStepIncoming
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

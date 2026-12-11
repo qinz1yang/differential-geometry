@@ -1,14 +1,18 @@
-import Mathlib.Order.Interval.Set.Disjoint
-import Mathlib.Order.Interval.Set.IsoIoo
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.Field
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Order.MonotoneContinuity
+module
+
+public import Mathlib.Order.Interval.Set.Disjoint
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.Field
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Order.MonotoneContinuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,8 +22,7 @@ universe u v w
 
 namespace DifferentialGeometry.Topology
 
-
-private def realIooHomeomorph (a b : ℝ) (h : a < b) : ℝ ≃ₜ Set.Ioo a b := by
+def realIooHomeomorph (a b : ℝ) (h : a < b) : ℝ ≃ₜ Set.Ioo a b := by
   let r := (b - a) / 2
   let c := (a + b) / 2
   have hr : 0 < r := by
@@ -41,7 +44,6 @@ def piIooHomeomorph {ι : Type*} (a b : ι → ℝ) (h : ∀ i, a i < b i) :
       continuous_invFun := continuous_pi fun i =>
         ((continuous_apply i).comp continuous_subtype_val).subtype_mk _ }
 
-
 theorem isTopologicalBasis_pi_Ioo {ι : Type u} [Finite ι] {X : ι → Type v}
     [∀ i, LinearOrder (X i)] [∀ i, TopologicalSpace (X i)]
     [∀ i, OrderTopology (X i)] [∀ i, NoMinOrder (X i)] [∀ i, NoMaxOrder (X i)] :
@@ -58,8 +60,6 @@ theorem isTopologicalBasis_pi_Ioo {ι : Type u} [Finite ι] {X : ι → Type v}
     refine ⟨Set.pi Set.univ (fun i => Set.Ioo (a i) (b i)), ⟨a, b, rfl⟩, ?_, ?_⟩
     · exact fun i _ => hx i
     · exact (Set.pi_mono fun i _ => hab i).trans hUs
-
-
 
 variable {ι κ : Type*}
 
@@ -87,7 +87,6 @@ private theorem exists_pi_Ioo_eq_biInter (s : Finset κ) (hs : s.Nonempty)
       subst s
       exact ⟨a j, b j, by simp⟩
 
-
 theorem nonempty_homeomorph_biInter_pi_Ioo (s : Finset κ) (a b : κ → ι → ℝ)
     (h : (⋂ j ∈ s, univ.pi (fun i => Ioo (a j i) (b j i))).Nonempty) :
     Nonempty ((⋂ j ∈ s, univ.pi (fun i => Ioo (a j i) (b j i))) ≃ₜ (ι → ℝ)) := by
@@ -102,7 +101,6 @@ theorem nonempty_homeomorph_biInter_pi_Ioo (s : Finset κ) (a b : κ → ι → 
     exact ⟨(Homeomorph.setCongr (show (⋂ j ∈ (∅ : Finset κ),
       univ.pi (fun i => Ioo (a j i) (b j i))) = univ from by ext; simp)).trans
       (Homeomorph.Set.univ _)⟩
-
 
 theorem exists_isTopologicalBasis_inter_homeomorph_of_homeomorph_pi
     {X : Type u} [TopologicalSpace X] [Finite ι] (e : X ≃ₜ (ι → ℝ)) :
@@ -119,7 +117,6 @@ theorem exists_isTopologicalBasis_inter_homeomorph_of_homeomorph_pi
   · rintro S ⟨S', ⟨a, b, rfl⟩, rfl⟩ ⟨x, hx⟩
     have hab (i : ι) : a i < b i := (hx i (mem_univ i)).1.trans (hx i (mem_univ i)).2
     exact ⟨(e.sets rfl).trans ((piIooHomeomorph a b hab).symm.trans e.symm)⟩
-
 
 theorem exists_isTopologicalBasis_inter_homeomorph_of_finiteDimensional
     {E : Type u} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]

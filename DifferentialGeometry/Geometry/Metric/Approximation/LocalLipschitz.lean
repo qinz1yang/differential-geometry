@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanChart
-import DifferentialGeometry.Analysis.Calculus.LipschitzApproximation
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +29,6 @@ private theorem norm_mvfderiv_model_le
       exact (fderiv ℝ q z).le_opNorm (v : F)
     _ ≤ (C : ℝ) * ‖(v : F)‖ :=
       mul_le_mul_of_nonneg_right (norm_fderiv_le_of_lipschitz ℝ hq) (norm_nonneg _)
-
 
 theorem exists_contMDiffOn_approx_of_riemannian_lipschitz [RegularSpace M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}

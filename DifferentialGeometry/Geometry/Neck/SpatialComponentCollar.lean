@@ -1,20 +1,24 @@
-import DifferentialGeometry.Geometry.Neck.BoundaryAtlas
-import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
-import DifferentialGeometry.Topology.Connected.ComponentCollar
-import DifferentialGeometry.Geometry.Neck.Spatial
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
+public import DifferentialGeometry.Topology.Connected.ComponentCollar
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
+public import DifferentialGeometry.Topology.Manifold.SphereFrontierRegion
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
 
 theorem SpatialNeck.signed_collar_connectedComponentIn
     {K : Set M} {x : M} {level σ r : ℝ}
@@ -40,18 +44,18 @@ theorem SpatialNeck.signed_collar_connectedComponentIn
   · exact hinterior
   · simpa only [mul_zero, add_zero] using hzero
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem spatial_neck_component_union_meeting
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M] {ι : Type*} [Finite ι]
-    (g : SmoothRiemannianMetric I3 M) {eps : ℝ} (point : ι → M)
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {ι : Type*} [Finite ι]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {eps : ℝ} (point : ι → M)
     (neck : ∀ i, SpatialNeck g eps (point i)) (level : ι → ℝ)
     (hlevel : ∀ i, |level i| < eps⁻¹)
     (hdisjoint : Pairwise (fun i j => Disjoint
@@ -65,7 +69,7 @@ theorem spatial_neck_component_union_meeting
     IsCompact R ∧ R ⊆ W ∧ L ⊆ interior R ∧ closure (interior R) = R ∧
       frontier R = ⋃ i ∈ alive, range (fun q : Sphere 2 => (neck i).map (q, level i)) ∧
       (∀ x ∈ interior R, ∃ a ∈ connectedComponentIn (interior R) x, a ∈ L) ∧
-      (∃ atlas : DifferentialGeometry.Topology.SmoothBoundaryAtlas I3 3 R,
+      (∃ atlas : DifferentialGeometry.Topology.SmoothBoundaryAtlas DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 3 R,
         ∀ x : R, atlas.ambientChart x x.val 0 = 0 ↔ x.val ∈ frontier R) ∧
       ∀ i ∈ alive, ∀ (r σ : ℝ),
         (∀ q t, t ∈ Ioo (-r) r → (q, level i + σ * t) ∈ (neck i).map.source) →
@@ -75,10 +79,9 @@ theorem spatial_neck_component_union_meeting
         (∀ q t, t ∈ Ioo (-r) r → ((neck i).map (q, level i + σ * t) ∈ R ↔ t ≤ 0)) ∧
         (∀ q t, t ∈ Ioo (-r) r →
           ((neck i).map (q, level i + σ * t) ∈ interior R ↔ t < 0)) := by
-  obtain ⟨atlasW, _⟩ := exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels
-    g point neck level hlevel (fun _ => Diffeomorph.refl I2 (Sphere 2) ∞)
-    (by simpa only [Diffeomorph.coe_refl, id_eq] using hdisjoint) hWregular (by
-      simpa only [Diffeomorph.coe_refl, id_eq] using hfrontier.subset)
+  obtain ⟨atlasW, _⟩ := DifferentialGeometry.Topology.Manifold.exists_smoothBoundaryAtlas_of_sphere_frontier
+    (fun i : ι => fun q : Sphere 2 => (neck i).map (q, level i))
+    hWregular hfrontier (fun i => (neck i).isSmoothEmbedding_level (hlevel i)) hdisjoint
   let _ := atlasW.toChartedSpace
   let _ := atlasW.isManifold
   let _ : LocallyConnectedSpace W :=
@@ -97,10 +100,29 @@ theorem spatial_neck_component_union_meeting
     (L := L) hWcompact.isClosed F hF hfrontier
   have hanchor := DifferentialGeometry.Topology.component_union_meeting_interior_anchor hL
     (fun y _ => atlasW.isPreconnected_interior_connectedComponentIn y)
-  have hatlas := exists_smoothBoundaryAtlas_of_finite_spatial_neck_levels
-    g point neck level hlevel (fun _ => Diffeomorph.refl I2 (Sphere 2) ∞)
-    (by simpa only [Diffeomorph.coe_refl, id_eq] using hdisjoint) hRregular (by
-      simpa only [Diffeomorph.coe_refl, id_eq] using hRfrontsub.trans hfrontier.subset)
+  have hfrontR : frontier R = ⋃ i : {i : ι | (range (fun q : Sphere 2 =>
+      (neck i).map (q, level i)) ∩ R).Nonempty},
+      range (fun q : Sphere 2 => (neck i.val).map (q, level i.val)) := by
+    rw [hRfront]
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx
+      exact mem_iUnion.mpr ⟨⟨i, hi⟩, hxi⟩
+    · intro hx
+      obtain ⟨i, hxi⟩ := mem_iUnion.mp hx
+      exact mem_iUnion₂.mpr ⟨i.val, i.property, hxi⟩
+  have hpairR : Pairwise (fun i j : {i : ι | (range (fun q : Sphere 2 =>
+      (neck i).map (q, level i)) ∩ R).Nonempty} =>
+      Disjoint (range (fun q : Sphere 2 => (neck i.val).map (q, level i.val)))
+        (range (fun q : Sphere 2 => (neck j.val).map (q, level j.val)))) := by
+    intro i j hij
+    exact hdisjoint (fun h => hij (Subtype.ext h))
+  have hatlas := DifferentialGeometry.Topology.Manifold.exists_smoothBoundaryAtlas_of_sphere_frontier
+    (fun i : {i : ι | (range (fun q : Sphere 2 => (neck i).map (q, level i)) ∩ R).Nonempty} =>
+      fun q : Sphere 2 => (neck i.val).map (q, level i.val))
+    hRregular hfrontR
+    (fun i => (neck i.val).isSmoothEmbedding_level (hlevel i.val)) hpairR
   refine ⟨hRcompact, hRW, hLR, hRregular, hRfront, hanchor, hatlas, ?_⟩
   intro i hi r σ hsource hside hinside
   obtain ⟨z, hzF, hzR⟩ := hi
@@ -112,7 +134,7 @@ theorem spatial_neck_component_union_meeting
     rw [connectedComponentIn_eq hzy]
     exact (hF i).subset_connectedComponentIn hzF hFW
   have hCsub : connectedComponentIn W y ⊆ R := subset_iUnion₂_of_subset y hyL subset_rfl
-  obtain ⟨hclosedside, hopenSide⟩ := (neck i).signed_collar_connectedComponentIn
+  obtain ⟨hclosedside, hopenSide⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.signed_collar_connectedComponentIn (neck i)
     hsource hside hinside (fun q => hFC (mem_range_self q))
   constructor
   · intro q t ht
@@ -122,4 +144,4 @@ theorem spatial_neck_component_union_meeting
     exact ⟨fun h => (hinside q t ht).mp (interior_mono hRW h),
       fun h => interior_mono hCsub ((hopenSide q t ht).mpr h)⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

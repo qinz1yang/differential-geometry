@@ -1,14 +1,18 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+
+public section
 
 noncomputable section
 
 open scoped BigOperators
 
-namespace DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+namespace DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm
 
 variable {K L I J M I' J' : Type*}
 
@@ -116,4 +120,4 @@ theorem single_eq_sum_diracPair
           refine Finset.sum_congr rfl (fun i' _ => ?_)
           exact (hJ i').symm
 
-end DifferentialGeometry.Analysis.Laplacian.TensorRegularity
+end DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSource
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSource
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
+
+public section
 
 noncomputable section
 
@@ -10,9 +14,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 namespace DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -70,18 +72,21 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
       (Icc 0 T ×ˢ (univ : Set M)) :=
     ((Bundle.contMDiff_zeroSection ℝ (TangentSpace I) (IB := I) (F := E)
       (n := ∞)).continuous.comp continuous_snd).continuousOn
+  have hReactionLipschitz (R : ℝ) :
+      ∃ L : NNReal, ∀ x : M, LipschitzOnWith L (Q x) (Metric.closedBall 0 R) :=
+    curvatureOperatorReactionEndomorphism3_exists_uniform_lipschitzOn_closedBall
+      V (Module.finrank ℝ F) (fun x => VectorBundle.finrank_eq ℝ F V x) R
   apply PositiveSystem.finrank_range_spatially_constant_and_locally_constant_of_contMDiffOn_on_Icc
     g cov hT hg hcovsmooth hcov A hApos hA (fun _ _ => 0) hzero
     (fun _ x B => Q x B) ?_ ?_ ?_
-  · intro q hq x B hB v hv
+  · intro q hq x B hB v _
     exact (curvatureOperatorReactionEndomorphism3_isPositive hB.toLinearMap).inner_nonneg_left v
-  · intro s t hs hst ht K hK R hR
-    obtain ⟨L, hL⟩ := curvatureOperatorReactionEndomorphism3_exists_uniform_lipschitzOn_closedBall
-      V (Module.finrank ℝ F) (fun x => VectorBundle.finrank_eq ℝ F V x) R
+  · intro s t _ _ _ _ _ R _
+    obtain ⟨L, hL⟩ := hReactionLipschitz R
     refine ⟨L, L.coe_nonneg, ?_⟩
-    intro q hq x hx B C hB hC hBR hCR
-    simpa only [dist_eq_norm] using (hL x).dist_le_mul B
-      (mem_closedBall_zero_iff.mpr hBR) C (mem_closedBall_zero_iff.mpr hCR)
+    intro q hq x _ B C hB _ hBR hCR
+    exact (hL x).norm_sub_le
+      (mem_closedBall_zero_iff.mpr hBR) (mem_closedBall_zero_iff.mpr hCR)
   · intro q hq x
     simpa only [map_zero, add_zero] using hevolution q hq x
 

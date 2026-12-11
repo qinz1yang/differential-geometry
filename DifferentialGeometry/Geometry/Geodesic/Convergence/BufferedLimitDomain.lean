@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+module
 
-/-!
-# Actual limit geodesic-flow domain on a buffered open source
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
+public import DifferentialGeometry.Geometry.Geodesic.DistanceBound
 
-The complete ambient geodesic remains in the original buffered image by its unit-speed bound.
-The native inverse equation then supplies the incomplete source flow on the entire interval.
--/
+public section
 
 set_option autoImplicit false
 
@@ -16,10 +12,9 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.Geometry.Collapse
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -27,15 +22,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T3Space N]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 theorem bufferedLimit_geodesicFlow_domain
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (hNorm : IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : M)
+    (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g) (j : PartialDiffeomorph I I N M ∞) (n : M)
     (hbuffer : Metric.ball n 10 ⊆ j.target)
     (hmetric : ∀ x ∈ j.source, ∀ v w : TangentSpace I x,
       h.inner x v w = g.inner (j x)
@@ -85,7 +80,7 @@ theorem bufferedLimit_geodesicFlow_domain
   exact j.right_inv (hfull t ht)
 
 theorem bufferedOpenLimit_geodesicFlow_domain
-    (g : SmoothRiemannianMetric I M) (hNorm : IsMetricNorm g)
+    (g : SmoothRiemannianMetric I M) (hNorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm g)
     (U : TopologicalSpace.Opens M) (n : M) (hbuffer : Metric.ball n 10 ⊆ U)
     (q : U) (hnear : (q : M) ∈ Metric.ball n 3) (v : TangentSpace I q)
     (hunit : (g.restrictOpen U).inner q v v = 1)
@@ -117,18 +112,6 @@ theorem bufferedOpenLimit_geodesicFlow_domain
   rw [hjFun, DifferentialGeometry.mfderiv_subtype_val_apply] at heq
   exact heq
 
-
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem realMetricNorm : IsMetricNorm (euclideanMetric (E := ℝ)) := by
-  intro x v
-  rw [← ofReal_norm, euclideanMetric_inner, real_inner_self_eq_norm_sq,
-    Real.sqrt_sq_eq_abs, abs_of_nonneg (norm_nonneg v)]
-
-private instance realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
-
 theorem realOpenUnit_geodesicFlow_domain :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-10) 10, isOpen_Ioo⟩
     let q : U := ⟨0, by constructor <;> norm_num⟩
@@ -146,8 +129,8 @@ theorem realOpenUnit_geodesicFlow_domain :
     rw [real_inner_self_eq_norm_sq]
     norm_num
   have hflow := bufferedOpenLimit_geodesicFlow_domain (euclideanMetric (E := ℝ))
-    realMetricNorm U 0 hbuffer q (by simp [q]) (1 : ℝ) hunit
+    isMetricNorm_euclideanMetric U 0 hbuffer q (by simp [q]) (1 : ℝ) hunit
     (L := 6) (by norm_num) (by norm_num)
   exact fun t ht => (hflow t ht).1
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

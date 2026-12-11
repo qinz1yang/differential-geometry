@@ -1,13 +1,17 @@
-import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
-import DifferentialGeometry.Topology.Handle.Embedding
-import DifferentialGeometry.Topology.Handle.Collar
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Handle.Collar
+public import DifferentialGeometry.Topology.Handle.Embedding
+public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 
-namespace DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+namespace DifferentialGeometry.Topology.Morse
 
-open CellAttachment
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 open DifferentialGeometry.Topology.Handle
 
 noncomputable section
@@ -53,13 +57,13 @@ private theorem continuous_collarModelPoint {n k : ℕ} (hk : k ≤ n) (ε r : �
   have hs : Continuous (fun p : CollarDomain k (n - k) =>
       Real.sqrt (collarRadicand ε r p)) :=
     Real.continuous_sqrt.comp (continuous_collarRadicand ε r)
-  exact (continuous_recombine hk).comp
+  exact (Attachment.continuous_recombine hk).comp
     ((hs.smul hu).prodMk ((continuous_const (y := r)).smul hv))
 
 private theorem collarModelPoint_neg_norm {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : CollarDomain k (n - k)) :
     ‖negPart hk (collarModelPoint hk ε r p)‖ = Real.sqrt (collarRadicand ε r p) := by
-  rw [collarModelPoint, negPart_recombine, norm_smul, p.1.1.property, mul_one,
+  rw [collarModelPoint, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine, norm_smul, p.1.1.property, mul_one,
     Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
 
 private theorem collarModelPoint_neg_ne_zero {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
@@ -89,7 +93,7 @@ private theorem collarModelInverse_left {n k : ℕ} (hk : k ≤ n) [NeZero k]
     · apply Subtype.ext
       change (collarUnit hk (collarModelPoint hk ε r p)).val = p.1.1.val
       rw [collarUnit_val hk (collarModelPoint_neg_ne_zero hk ε r p hp),
-        collarModelPoint_neg_norm, collarModelPoint, negPart_recombine,
+        collarModelPoint_neg_norm, collarModelPoint, DifferentialGeometry.Topology.Morse.Attachment.ModelCell.negPart_recombine,
         smul_smul, inv_mul_cancel₀ hpos.ne', one_smul]
     · change r⁻¹ • posPart hk (collarModelPoint hk ε r p) = p.1.2
       rw [collarModelPoint, posPart_recombine, smul_smul, inv_mul_cancel₀ hr, one_smul]
@@ -121,22 +125,22 @@ private theorem collarModelInverse_right {n k : ℕ} (hk : k ≤ n) [NeZero k]
 
 private theorem continuousOn_collarUnit {n k : ℕ} (hk : k ≤ n) [NeZero k] :
     ContinuousOn (collarUnit hk) {y : MorseModel n | negPart hk y ≠ 0} := by
-  apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+  apply Topology.IsEmbedding.subtypeVal.continuousOn_iff.mpr
   have h : ContinuousOn (fun y : MorseModel n => ‖negPart hk y‖⁻¹ • negPart hk y)
       {y : MorseModel n | negPart hk y ≠ 0} :=
-    ((continuous_negPart hk).norm.continuousOn.inv₀
-      (fun y hy => norm_ne_zero_iff.mpr hy)).smul (continuous_negPart hk).continuousOn
+    ((Attachment.continuous_negPart hk).norm.continuousOn.inv₀
+      (fun y hy => norm_ne_zero_iff.mpr hy)).smul (Attachment.continuous_negPart hk).continuousOn
   exact h.congr (fun y hy => collarUnit_val hk hy)
 
 private theorem continuousOn_collarModelInverse {n k : ℕ} (hk : k ≤ n) [NeZero k]
     (ε r : ℝ) :
     ContinuousOn (collarModelInverse hk ε r) {y : MorseModel n | negPart hk y ≠ 0} := by
   have hv : Continuous (fun y : MorseModel n => r⁻¹ • posPart hk y) :=
-    (continuous_const (y := r⁻¹)).smul (continuous_posPart hk)
+    (continuous_const (y := r⁻¹)).smul (Attachment.continuous_posPart hk)
   have ht : Continuous (fun y : MorseModel n =>
       ε + (‖posPart hk y‖ ^ 2 - ‖negPart hk y‖ ^ 2) / 2) := by
-    exact continuous_const.add (((continuous_posPart hk).norm.pow 2).sub
-      ((continuous_negPart hk).norm.pow 2) |>.div_const 2)
+    exact continuous_const.add (((Attachment.continuous_posPart hk).norm.pow 2).sub
+      ((Attachment.continuous_negPart hk).norm.pow 2) |>.div_const 2)
   exact ((continuousOn_collarUnit hk).prodMk hv.continuousOn).prodMk ht.continuousOn
 
 private def collarModelChart {n k : ℕ} (hk : k ≤ n) [NeZero k]
@@ -154,7 +158,7 @@ private def collarModelChart {n k : ℕ} (hk : k ≤ n) [NeZero k]
   left_inv' := collarModelInverse_left hk ε r hr
   right_inv' := collarModelInverse_right hk ε r hr
   open_source := isOpen_lt continuous_const (continuous_collarRadicand ε r)
-  open_target := isOpen_ne_fun (continuous_negPart hk) continuous_const
+  open_target := isOpen_ne_fun (Attachment.continuous_negPart hk) continuous_const
   continuousOn_toFun := (continuous_collarModelPoint hk ε r).continuousOn
   continuousOn_invFun := continuousOn_collarModelInverse hk ε r
 
@@ -172,17 +176,6 @@ private theorem contDiff_collarPosPart {n k : ℕ} (hk : k ≤ n) :
   change ContDiff ℝ ∞ (fun y : MorseModel n => y (posIdx hk i))
   fun_prop
 
-private theorem contDiff_collarRecombine {n k : ℕ} (hk : k ≤ n) :
-    ContDiff ℝ ∞ (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-      recombine hk p.1 p.2) := by
-  apply contDiff_pi.2
-  intro i
-  by_cases hi : i.val < k
-  · simp only [recombine, dite_eq_left hi]
-    fun_prop
-  · simp only [recombine, dite_eq_right hi]
-    fun_prop
-
 section Smooth
 
 variable {n k : ℕ} (hk : k ≤ n) [NeZero k]
@@ -196,7 +189,7 @@ private theorem contMDiffOn_collarUnit :
     ContMDiffOn 𝓘(ℝ, MorseModel n) (𝓡 (k - 1)) ∞ (collarUnit hk)
       {y : MorseModel n | negPart hk y ≠ 0} := by
   let U : TopologicalSpace.Opens (MorseModel n) :=
-    ⟨{y | negPart hk y ≠ 0}, isOpen_ne_fun (continuous_negPart hk) continuous_const⟩
+    ⟨{y | negPart hk y ≠ 0}, isOpen_ne_fun (Attachment.continuous_negPart hk) continuous_const⟩
   have hnorm : ContDiffOn ℝ ∞ (fun y : MorseModel n => ‖negPart hk y‖) U :=
     (contDiff_collarNegPart hk).contDiffOn.norm ℝ (fun y hy => hy)
   have ha : ContDiffOn ℝ ∞ (fun y : MorseModel n => ‖negPart hk y‖⁻¹ • negPart hk y) U :=
@@ -257,15 +250,15 @@ private theorem contMDiffOn_collarModelPoint (ε r : ℝ) :
       {p | 0 < collarRadicand ε r p} := by
     apply (contMDiffOn_prod_module_iff _).mpr
     exact ⟨hs.smul hu.contMDiffOn, (hrconst.smul hv).contMDiffOn⟩
-  exact (contDiff_collarRecombine hk).contMDiff.comp_contMDiffOn hpair
+  exact (Attachment.ModelHandle.recombine_pair_contDiff hk).contMDiff.comp_contMDiffOn hpair
 
 end Smooth
 
 private theorem collarModelPoint_zero {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
     (p : AttachingRegion k (n - k)) :
-    collarModelPoint hk ε r ((p.1, p.2.val), 0) = cocoreModelPoint hk ε r p := by
-  simp only [collarModelPoint, collarRadicand, mul_zero, sub_zero, cocoreModelPoint,
-    negPart_cellMap_smul]
+    collarModelPoint hk ε r ((p.1, p.2.val), 0) = Attachment.ManifoldHandle.cocoreModelPoint hk ε r p := by
+  simp only [collarModelPoint, collarRadicand, mul_zero, sub_zero, Attachment.ManifoldHandle.cocoreModelPoint,
+    Attachment.negPart_cellMap_smul]
 
 private theorem exists_product_interval_subset {X : Type*}
     [TopologicalSpace X] [CompactSpace X] (ε : ℝ) (hε : 0 < ε)
@@ -297,13 +290,11 @@ private theorem modelHandleRoundMap_eq_modelHandleMap_of_flat
     (p : StandardHandle k (n - k))
     (hflatδ : ‖p.2.val‖ ^ 2 < 1 - δ / r ^ 2)
     (hflatθ : ‖p.2.val‖ ^ 2 < 1 - θ / r ^ 2) :
-    modelHandleRoundMap hk ε r δ θ p = modelHandleMap hk ε r p := by
-  have hnorm : ‖p.1.val‖ ^ 2 ≤ 1 := by
-    have hneg : -1 ≤ ‖p.1.val‖ := by linarith [norm_nonneg p.1.val]
-    simpa using sq_le_sq' hneg p.1.property
-  have hq := modelRoundCapQ_eq_r2b_of_flat hε hδ hθ hr hnorm
+    Attachment.modelHandleRoundMap hk ε r δ θ p = Attachment.modelHandleMap hk ε r p := by
+  have hnorm : ‖p.1.val‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) p.1.property
+  have hq := Attachment.modelRoundCapQ_eq_r2b_of_flat hε hδ hθ hr hnorm
     (sq_nonneg ‖p.2.val‖) hflatδ hflatθ
-  have hpos : (Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1.val‖ ^ 2) (‖p.2.val‖ ^ 2)) /
+  have hpos : (Real.sqrt (Attachment.modelRoundCapQ ε r δ θ (‖p.1.val‖ ^ 2) (‖p.2.val‖ ^ 2)) /
       ‖p.2.val‖) • p.2.val = r • p.2.val := by
     by_cases hv : p.2.val = 0
     · simp [hv]
@@ -313,7 +304,7 @@ private theorem modelHandleRoundMap_eq_modelHandleMap_of_flat
       rw [hq, hsqrt]
       congr 1
       exact mul_div_cancel_right₀ r hne
-  simp only [modelHandleRoundMap, modelHandleMap, hpos]
+  simp only [Attachment.modelHandleRoundMap, Attachment.modelHandleMap, hpos]
 
 private theorem flat_collar_time_mem {ε r Δ b : ℝ}
     (hε : 0 < ε) (hΔ : 0 < Δ) (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
@@ -321,23 +312,30 @@ private theorem flat_collar_time_mem {ε r Δ b : ℝ}
     (2 * ε + r ^ 2 * b) * (2 * s.val - s.val ^ 2) / 2 ∈ Set.Ioo (-Δ) Δ := by
   let B := 2 * ε + r ^ 2 * b
   let C := 2 * ε + r ^ 2
-  have hB : 0 < B := by dsimp [B]; positivity
-  have hC : 0 < C := by dsimp [C]; positivity
+  have hB : 0 < B := by
+    dsimp [B]
+    exact add_pos_of_pos_of_nonneg (mul_pos two_pos hε) (mul_nonneg (sq_nonneg r) hb0)
+  have hC : 0 < C := by
+    dsimp [C]
+    exact add_pos_of_pos_of_nonneg (mul_pos two_pos hε) (sq_nonneg r)
   have hBC : B ≤ C := by
     dsimp [B, C]
-    nlinarith [mul_le_mul_of_nonneg_left hb1 (sq_nonneg r)]
+    exact add_le_add (le_refl (2 * ε)) (mul_le_of_le_one_right (sq_nonneg r) hb1)
   have hs0 : 0 ≤ s.val := s.property.1
   have hs1 : s.val < 1 := s.property.2
   have hCs : C * s.val < Δ := by
     have h := (lt_div_iff₀ hC).mp hs
     simpa only [mul_comm] using h
   have hτ0 : 0 ≤ B * (2 * s.val - s.val ^ 2) / 2 := by
-    have hprod : 0 ≤ s.val * (2 - s.val) := mul_nonneg hs0 (by linarith)
-    exact div_nonneg (mul_nonneg hB.le (by nlinarith)) (by norm_num)
+    have h2 : 0 ≤ 2 * s.val - s.val ^ 2 :=
+      sub_nonneg.mpr (by
+        rw [pow_two]
+        exact mul_le_mul_of_nonneg_right (by linarith only [hs1]) hs0)
+    exact div_nonneg (mul_nonneg hB.le h2) (by norm_num)
   have hτs : B * (2 * s.val - s.val ^ 2) / 2 ≤ B * s.val := by
-    nlinarith [mul_nonneg hB.le (sq_nonneg s.val)]
+    nlinarith only [mul_nonneg hB.le (sq_nonneg s.val)]
   have hBs : B * s.val ≤ C * s.val := mul_le_mul_of_nonneg_right hBC hs0
-  exact ⟨by change -Δ < B * (2 * s.val - s.val ^ 2) / 2; linarith,
+  exact ⟨by change -Δ < B * (2 * s.val - s.val ^ 2) / 2; linarith only [hΔ, hτ0],
     lt_of_le_of_lt (hτs.trans hBs) hCs⟩
 
 private theorem flat_collar_parameter_inverse {ε r b : ℝ}
@@ -345,20 +343,21 @@ private theorem flat_collar_parameter_inverse {ε r b : ℝ}
     1 - Real.sqrt (1 -
       2 * ((2 * ε + r ^ 2 * b) * (2 * s.val - s.val ^ 2) / 2) /
         (2 * ε + r ^ 2 * b)) = s.val := by
-  have hB : 2 * ε + r ^ 2 * b ≠ 0 := by positivity
+  have hB : 2 * ε + r ^ 2 * b ≠ 0 :=
+    (add_pos_of_pos_of_nonneg (mul_pos two_pos hε) (mul_nonneg (sq_nonneg r) hb0)).ne'
   have he : 1 -
       2 * ((2 * ε + r ^ 2 * b) * (2 * s.val - s.val ^ 2) / 2) /
         (2 * ε + r ^ 2 * b) = (1 - s.val) ^ 2 := by
     field_simp [hB]
     ring
-  rw [he, Real.sqrt_sq (by linarith [s.property.2] : 0 ≤ 1 - s.val)]
+  rw [he, Real.sqrt_sq (sub_nonneg.mpr s.property.2.le)]
   ring
 
 private theorem handleRoundEmbedding_attachingCollar_eq_cocore_collar_of_flat
     {n k : ℕ} (hk : k ≤ n) (c ε r δ θ : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel n) H} {f : M → ℝ}
-    (data : MorseChart n k hk c I f)
+    (data : Attachment.ManifoldHandle.MorseChart n k hk c I f)
     (hε : 0 < ε) (hδ : 0 < δ) (hθ : 0 < θ) (hr : 0 < r)
     (Δ : ℝ) (hΔ : 0 < Δ)
     (Φ : OpenPartialHomeomorph ((CellBoundary k × EuclideanSpace ℝ (Fin (n - k))) × ℝ) M)
@@ -375,9 +374,9 @@ private theorem handleRoundEmbedding_attachingCollar_eq_cocore_collar_of_flat
     let q : StandardHandle k (n - k) := (Handle.attachingCollar k (n - k)) (p, s)
     τ ∈ Set.Ioo (-Δ) Δ ∧
       ((p.1, p.2.val), τ) ∈ Φ.source ∧
-      handleRoundEmbedding hk c ε r δ θ data q = Φ ((p.1, p.2.val), τ) ∧
-      Φ.symm (handleRoundEmbedding hk c ε r δ θ data q) = ((p.1, p.2.val), τ) ∧
-      f (handleRoundEmbedding hk c ε r δ θ data q) = c - ε + τ ∧
+      Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ θ data q = Φ ((p.1, p.2.val), τ) ∧
+      Φ.symm (Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ θ data q) = ((p.1, p.2.val), τ) ∧
+      f (Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ θ data q) = c - ε + τ ∧
       1 - Real.sqrt (1 - 2 * τ / (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2)) = s.val := by
   let τ := (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) * (2 * s.val - s.val ^ 2) / 2
   let q : StandardHandle k (n - k) := (Handle.attachingCollar k (n - k)) (p, s)
@@ -385,22 +384,21 @@ private theorem handleRoundEmbedding_attachingCollar_eq_cocore_collar_of_flat
       (cellBoundaryInclusion k p.1), p.2) := Handle.attachingCollar_apply k (n - k) p s
   have hq₁ : q.1.val = (1 - s.val) • p.1.val := by rw [hq]; rfl
   have hq₂ : q.2 = p.2 := by rw [hq]
-  have hb1 : ‖p.2.val‖ ^ 2 ≤ 1 := by
-    have hneg : -1 ≤ ‖p.2.val‖ := by linarith [norm_nonneg p.2.val]
-    simpa using sq_le_sq' hneg p.2.property
+  have hb1 : ‖p.2.val‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) p.2.property
   have hτ := flat_collar_time_mem hε hΔ (sq_nonneg ‖p.2.val‖) hb1 s hs
   have hsource := hwidth p τ hτ
-  have hB : 0 ≤ 2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 := by positivity
+  have hB : 0 ≤ 2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 :=
+    add_nonneg (mul_pos two_pos hε).le (mul_nonneg (sq_nonneg r) (sq_nonneg _))
   have hsqrt : Real.sqrt (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 - 2 * τ) =
       Real.sqrt (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) * (1 - s.val) := by
     have he : 2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2 - 2 * τ =
         (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) * (1 - s.val) ^ 2 := by dsimp [τ]; ring
-    rw [he, Real.sqrt_mul hB, Real.sqrt_sq (by linarith [s.property.2])]
-  have hagree : handleRoundEmbedding hk c ε r δ θ data q = Φ ((p.1, p.2.val), τ) := by
-    rw [handleRoundEmbedding, modelHandleRoundMap_eq_modelHandleMap_of_flat hk hε hδ hθ hr q
+    rw [he, Real.sqrt_mul hB, Real.sqrt_sq (sub_nonneg.mpr s.property.2.le)]
+  have hagree : Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ θ data q = Φ ((p.1, p.2.val), τ) := by
+    rw [Attachment.ManifoldHandle.handleRoundEmbedding, modelHandleRoundMap_eq_modelHandleMap_of_flat hk hε hδ hθ hr q
       (by simpa only [hq₂] using hflatδ) (by simpa only [hq₂] using hflatθ), hformula]
     congr 1
-    dsimp only [modelHandleMap]
+    dsimp only [Attachment.modelHandleMap]
     rw [hq₁, hq₂, smul_smul, hsqrt]
   exact ⟨hτ, hsource, hagree, by rw [hagree, Φ.left_inv hsource],
     by rw [hagree]; exact hheight _ hsource,
@@ -411,7 +409,7 @@ section Ambient
 variable {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ)
   {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ (MorseModel n) H} {f : M → ℝ}
-  (data : MorseChart n k hk c I f)
+  (data : Attachment.ManifoldHandle.MorseChart n k hk c I f)
 
 private def collarChartNeighborhood : Set (MorseModel n) :=
   {y | morseNorm n y < data.R ∧ ‖y‖ < data.smoothRadius}
@@ -485,9 +483,9 @@ private theorem collarAmbientChart_source_zero (hr : r ≠ 0) (hε : 0 < ε)
     (hR' : Real.sqrt (2 * ε + 2 * r ^ 2) < data.smoothRadius)
     (p : AttachingRegion k (n - k)) :
     ((p.1, p.2.val), 0) ∈ (collarAmbientChart hk c ε r data hr).source := by
-  have hpR := (cocoreModelPoint_norm_le hk ε r hε.le p).trans_lt hR
-  have hpR' := (morseNorm_piNorm_le (cocoreModelPoint hk ε r p)).trans_lt
-    ((cocoreModelPoint_norm_le hk ε r hε.le p).trans_lt hR')
+  have hpR := (Attachment.ManifoldHandle.cocoreModelPoint_norm_le hk ε r hε.le p).trans_lt hR
+  have hpR' := (morseNorm_piNorm_le (Attachment.ManifoldHandle.cocoreModelPoint hk ε r p)).trans_lt
+    ((Attachment.ManifoldHandle.cocoreModelPoint_norm_le hk ε r hε.le p).trans_lt hR')
   change 0 < collarRadicand ε r ((p.1, p.2.val), 0) ∧
     collarModelPoint hk ε r ((p.1, p.2.val), 0) ∈ data.χ.source ∧
       collarModelPoint hk ε r ((p.1, p.2.val), 0) ∈ collarChartNeighborhood hk c data
@@ -527,7 +525,7 @@ theorem exists_cocore_collar (hr : r ≠ 0) (hε : 0 < ε)
         (∀ (p : AttachingRegion k (n - k)) (t : ℝ), t ∈ Set.Ioo (-δ) δ →
           ((p.1, p.2.val), t) ∈ Φ.source) ∧
         (∀ p : AttachingRegion k (n - k),
-          Φ ((p.1, p.2.val), 0) = (cocoreAttachingEmbedding hk c ε r data hε hR.le p).val) ∧
+          Φ ((p.1, p.2.val), 0) = (Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hR.le p).val) ∧
         (∀ (δ₁ θ : ℝ), 0 < δ₁ → 0 < θ → 0 < r →
           ∀ (p : AttachingRegion k (n - k)) (s : Set.Ico (0 : ℝ) 1),
             ‖p.2.val‖ ^ 2 < 1 - δ₁ / r ^ 2 →
@@ -535,9 +533,9 @@ theorem exists_cocore_collar (hr : r ≠ 0) (hε : 0 < ε)
             let τ := (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) * (2 * s.val - s.val ^ 2) / 2
             let q : StandardHandle k (n - k) := (Handle.attachingCollar k (n - k)) (p, s)
             τ ∈ Set.Ioo (-δ) δ ∧ ((p.1, p.2.val), τ) ∈ Φ.source ∧
-              handleRoundEmbedding hk c ε r δ₁ θ data q = Φ ((p.1, p.2.val), τ) ∧
-              Φ.symm (handleRoundEmbedding hk c ε r δ₁ θ data q) = ((p.1, p.2.val), τ) ∧
-              f (handleRoundEmbedding hk c ε r δ₁ θ data q) = c - ε + τ ∧
+              Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ₁ θ data q = Φ ((p.1, p.2.val), τ) ∧
+              Φ.symm (Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ₁ θ data q) = ((p.1, p.2.val), τ) ∧
+              f (Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ₁ θ data q) = c - ε + τ ∧
               1 - Real.sqrt (1 - 2 * τ / (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2)) = s.val) := by
   obtain ⟨δ, hδ, hδε, hwidth⟩ := exists_collarAmbientChart_width hk c ε r data hr hε hR hR'
   refine ⟨δ, hδ, hδε, collarAmbientChart hk c ε r data hr,
@@ -624,7 +622,7 @@ theorem exists_isSmoothEmbedding_cocore_collar (hr : r ≠ 0) (hε : 0 < ε)
         (∀ (p : AttachingRegion k (n - k)) (t : ℝ), t ∈ Set.Ioo (-δ) δ →
           ((p.1, p.2.val), t) ∈ Φ.source) ∧
         (∀ p : AttachingRegion k (n - k),
-          Φ ((p.1, p.2.val), 0) = (cocoreAttachingEmbedding hk c ε r data hε hR.le p).val) ∧
+          Φ ((p.1, p.2.val), 0) = (Attachment.ManifoldHandle.cocoreAttachingEmbedding hk c ε r data hε hR.le p).val) ∧
         (let T : TopologicalSpace.Opens ℝ := ⟨Set.Ioo (-δ) δ, isOpen_Ioo⟩
          Manifold.IsSmoothEmbedding Iclosed I ∞
            (fun p : AttachingRegion k (n - k) × T => Φ ((p.1.1, p.1.2.val), p.2.val))) ∧
@@ -635,9 +633,9 @@ theorem exists_isSmoothEmbedding_cocore_collar (hr : r ≠ 0) (hε : 0 < ε)
             let τ := (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2) * (2 * s.val - s.val ^ 2) / 2
             let q : StandardHandle k (n - k) := (Handle.attachingCollar k (n - k)) (p, s)
             τ ∈ Set.Ioo (-δ) δ ∧ ((p.1, p.2.val), τ) ∈ Φ.source ∧
-              handleRoundEmbedding hk c ε r δ₁ θ data q = Φ ((p.1, p.2.val), τ) ∧
-              Φ.symm (handleRoundEmbedding hk c ε r δ₁ θ data q) = ((p.1, p.2.val), τ) ∧
-              f (handleRoundEmbedding hk c ε r δ₁ θ data q) = c - ε + τ ∧
+              Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ₁ θ data q = Φ ((p.1, p.2.val), τ) ∧
+              Φ.symm (Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ₁ θ data q) = ((p.1, p.2.val), τ) ∧
+              f (Attachment.ManifoldHandle.handleRoundEmbedding hk c ε r δ₁ θ data q) = c - ε + τ ∧
               1 - Real.sqrt (1 - 2 * τ / (2 * ε + r ^ 2 * ‖p.2.val‖ ^ 2)) = s.val) := by
   obtain ⟨δ, hδ, hδε, Φ, hΦ, hΦsymm, hformula, hinverse, hheight, hwidth, hzero, hflat⟩ :=
     exists_cocore_collar hk c ε r data hr hε hR hR'
@@ -650,4 +648,4 @@ end Ambient
 
 end
 
-end DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+end DifferentialGeometry.Topology.Morse

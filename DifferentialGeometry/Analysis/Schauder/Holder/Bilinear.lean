@@ -1,9 +1,41 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
-import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+public import DifferentialGeometry.Analysis.Schauder.Holder.NormedSpace
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 noncomputable section
-
 
 open scoped ENNReal NNReal
 
@@ -275,7 +307,7 @@ section BoundedHolderSpace
 variable {X F : Type*} [MetricSpace X]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
-private theorem eHolderGauge_boundedHolderSpace_smul_le
+theorem eHolderGauge_boundedHolderSpace_smul_le
     {alpha : NNReal}
     (f : BoundedHolderSpace (X := X) (F := Real) alpha)
     (g : BoundedHolderSpace (X := X) (F := F) alpha) :
@@ -285,7 +317,7 @@ private theorem eHolderGauge_boundedHolderSpace_smul_le
       (boundedHolderSpaceFun f • boundedHolderSpaceFun g) ≤
       ((‖f‖₊ * ‖g‖₊ : NNReal) : ENNReal) := by
     rw [eSupNormOn_le]
-    intro x _hx
+    intro x _
     rw [ENNReal.ofReal_le_coe]
     change ‖f x • g x‖ ≤ _
     rw [norm_smul]
@@ -313,7 +345,7 @@ private theorem eHolderGauge_boundedHolderSpace_smul_le
       push_cast
       ring
 
-private def boundedHolderSpaceSmuLinearMap
+def boundedHolderSpaceSmuLinearMap
     (alpha : NNReal) :
     BoundedHolderSpace (X := X) (F := Real) alpha →ₗ[Real]
       BoundedHolderSpace (X := X) (F := F) alpha →ₗ[Real]
@@ -340,7 +372,7 @@ private def boundedHolderSpaceSmuLinearMap
       change f x • (c • g x) = c • (f x • g x)
       rw [smul_smul, smul_smul, mul_comm])
 
-private theorem norm_boundedHolderSpaceSmuLinearMap_le
+theorem norm_boundedHolderSpaceSmuLinearMap_le
     {alpha : NNReal}
     (f : BoundedHolderSpace (X := X) (F := Real) alpha)
     (g : BoundedHolderSpace (X := X) (F := F) alpha) :

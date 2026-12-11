@@ -2,18 +2,73 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.PseudoIsometry
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
-import Mathlib.Algebra.Order.Ring.Star
+module
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup Filter
+public import Mathlib.Algebra.Order.Ring.Star
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.CoarseGeometry.PseudoIsometry
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Metric
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import DifferentialGeometry.Topology.MetricSpace.GromovProduct
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Filter.AtTopBot.Archimedean
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.MinMax
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Order.Field
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.GromovProduct
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-namespace DifferentialGeometry.GromovBoundary
+@[expose] public section
 
-open DifferentialGeometry.Hyperbolic DifferentialGeometry.HyperbolicAction DifferentialGeometry.HyperbolicFaithful
-open DifferentialGeometry.HyperbolicBoundary DifferentialGeometry.BoundaryTopology
-open DifferentialGeometry.HyperbolicConvexity DifferentialGeometry.HyperbolicGeometry
+open Filter
+
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic
 
 variable {n : ℕ}
 
@@ -62,12 +117,8 @@ theorem gromovProduct_le_dist_geodFromTo (o x y : HUpper n) (hd : x ≠ y) {t : 
 
 theorem abs_gromovProduct_sub_le (o o' x y : HUpper n) :
     |gromovProduct o x y - gromovProduct o' x y| ≤ dist o o' := by
-  have h1 : |dist o x - dist o' x| ≤ dist o o' := abs_dist_sub_le o o' x
-  have h2 : |dist o y - dist o' y| ≤ dist o o' := abs_dist_sub_le o o' y
-  rw [abs_le] at h1 h2
-  unfold gromovProduct
-  rw [abs_le]
-  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+  simpa only [gromovProduct, Metric.gromovProduct] using
+    Metric.abs_gromovProduct_sub_le o o' x y
 
 noncomputable def radial (x : HUpper n) : LorVec n := (tc x.val)⁻¹ • x.val
 
@@ -119,12 +170,6 @@ theorem cosh_dist_basepoint (x : HUpper n) :
   rw [hsd, htc]
   ring
 
-theorem sinh_nonneg_of_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ Real.sinh t := by
-  rw [Real.sinh_eq]
-  have h : Real.exp (-t) ≤ Real.exp t := Real.exp_le_exp.mpr (by linarith [ht])
-  have h2 := Real.exp_pos t
-  linarith [h, h2]
-
 theorem sinh_le_cosh (t : ℝ) : Real.sinh t ≤ Real.cosh t := by
   rw [Real.sinh_eq, Real.cosh_eq]
   have h := Real.exp_pos (-t)
@@ -171,8 +216,8 @@ theorem sdot_radial_sub_radial_le {x y : HUpper n} {R : ℝ}
       ≤ 2 * (Real.cosh (dist basepointH x - R) * Real.cosh (dist basepointH y - R)) := by
     rw [show dist basepointH x + dist basepointH y - 2 * R
         = (dist basepointH x - R) + (dist basepointH y - R) from by ring, Real.cosh_add]
-    have h1 := sinh_nonneg_of_nonneg (sub_nonneg.mpr hx)
-    have h2 := sinh_nonneg_of_nonneg (sub_nonneg.mpr hy)
+    have h1 := Mathlib.Meta.Positivity.sinh_nonneg_of_nonneg (sub_nonneg.mpr hx)
+    have h2 := Mathlib.Meta.Positivity.sinh_nonneg_of_nonneg (sub_nonneg.mpr hy)
     have h5 : Real.sinh (dist basepointH x - R) * Real.sinh (dist basepointH y - R)
         ≤ Real.cosh (dist basepointH x - R) * Real.cosh (dist basepointH y - R) :=
       mul_le_mul (sinh_le_cosh _) (sinh_le_cosh _) h2 (Real.cosh_pos _).le
@@ -412,13 +457,6 @@ theorem gromovCauchy_geodesicRay (ξ : BoundaryH n) :
       rw [h]
       exact hkR
 
-theorem convergesToBoundary_geodesicRay (ξ : BoundaryH n) :
-    ConvergesToBoundary (fun m => geodesicRay ξ (m : ℝ)) ξ := by
-  obtain ⟨η, hη⟩ := exists_convergesToBoundary (gromovCauchy_geodesicRay ξ)
-  have hηξ : η = ξ := convergesToBoundary_unique hη (tendsto_geodesicRay ξ)
-  subst hηξ
-  exact hη
-
 theorem tendsto_atTop_of_isPseudoIsometry {K C : ℝ} {Φ : HUpper n → HUpper n}
     (hΦ : PseudoIsometry.IsPseudoIsometry K C Φ) {o : HUpper n} {x : ℕ → HUpper n}
     (hdiv : Tendsto (fun m => dist o (x m)) atTop atTop) :
@@ -524,7 +562,7 @@ theorem tendsto_atTop_tc_of_convergesToBoundary {x : ℕ → HUpper n} {ξ : Bou
       exact h5
     exact (le_max_left B 1).trans h7.le
 
-theorem ConvergesToBoundary.of_bounded_dist {x y : ℕ → HUpper n} {ξ : BoundaryH n} {B : ℝ}
+theorem of_bounded_dist {x y : ℕ → HUpper n} {ξ : BoundaryH n} {B : ℝ}
     (hx : ConvergesToBoundary x ξ) (hB : ∀ m, dist (x m) (y m) ≤ B)
     (hy : Tendsto (fun m => dist basepointH (y m)) atTop atTop) :
     ConvergesToBoundary y ξ := by
@@ -608,4 +646,4 @@ theorem ConvergesToBoundary.of_bounded_dist {x y : ℕ → HUpper n} {ξ : Bound
   exact hsum.congr' (Filter.Eventually.of_forall fun m =>
     add_sub_cancel (radial (x m)) (radial (y m)))
 
-end DifferentialGeometry.GromovBoundary
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary

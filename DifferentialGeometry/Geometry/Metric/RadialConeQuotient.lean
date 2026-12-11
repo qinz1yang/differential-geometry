@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.RadialConeData
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.RadialConeData
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open scoped NNReal
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 noncomputable def radialConeDataSeparationQuotient
     {X : Type*} [PseudoMetricSpace X] (p : X) (H : ℝ≥0 → X → X)
@@ -52,4 +56,4 @@ noncomputable def radialConeDataSeparationQuotient
     (radialConeDataSeparationQuotient p H hzero hone hsq).map t (SeparationQuotient.mk x) =
       SeparationQuotient.mk (H t x) := rfl
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

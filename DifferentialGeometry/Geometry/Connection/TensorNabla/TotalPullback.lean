@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Tensor.RSTensor.Functoriality.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
+public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor0SBundle
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla
 
-open Bundle
+open _root_.Bundle
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -20,17 +24,17 @@ variable [IsManifold I ∞ M] [T2Space M]
 
 theorem totalNabla0SFun_apply_eq_multilinear
     (s : Nat) (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) s)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) s)
     (x : M) (X : TangentSpace I x) (tail : Fin s → TangentSpace I x) :
-    totalNabla0SFun s cov A x (Fin.cons X tail) =
+    Iterated.totalNabla0SFun s cov A x (Fin.cons X tail) =
       cov.multilinear s (fun y => A y) x X tail := by
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   choose V hV using fun i : Fin s => ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (tail i)
   have htail : (fun i => V i x) = tail := funext hV
-  rw [← hY, ← htail, totalNabla0SFun_apply_section,
-    nabla0SFun_eval_smooth_slots]
+  rw [← hY, ← htail, Iterated.totalNabla0SFun_apply_section,
+    Regularity.nabla0SFun_eval_smooth_slots]
   exact (CovariantDerivative.multilinear_apply cov s (fun i y => V i y)
     A.mdifferentiableAt (fun i => (V i).mdifferentiableAt) (Y x)).symm
 
@@ -41,7 +45,7 @@ theorem multilinear_pullback_eq_totalNabla0SFun
         TotalSpace (E →L[Real] E)
           (fun x => TangentSpace I x →L[Real] TangentSpace I x))))
     (s : Nat) (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) s)
+    (A : TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (I := I) (M := M) (n := ∞) s)
     (x : M) (X : TangentSpace I x) (tail : Fin s → TangentSpace I x) :
     CovariantDerivative.multilinear
         (CovariantDerivative.pullbackFiberwiseLinearEquiv
@@ -49,13 +53,13 @@ theorem multilinear_pullback_eq_totalNabla0SFun
         (fun y => tensor0SPullbackCLE (I := I) (M := M) s (φ y).toLinearEquiv (A y))
         x (φ x X) tail =
       tensor0SPullbackCLE (I := I) (M := M) (s + 1) (φ x).toLinearEquiv
-        (totalNabla0SFun s cov A x) (Fin.cons X tail) := by
+        (Iterated.totalNabla0SFun s cov A x) (Fin.cons X tail) := by
   have hp := CovariantDerivative.multilinear_pullbackFiberwiseLinearEquiv
     φ hφ cov s A.mdifferentiableAt (φ x X)
   have hpull (y : M) :
       tensor0SPullbackCLE (I := I) (M := M) s (φ y).toLinearEquiv (A y) =
         (A y).compContinuousLinearMap (fun _ => (φ y).toContinuousLinearMap) := by
-    apply tensor0SSpace_ext s y
+    apply TensorField.tensor0SSpace_ext s y
     intro v
     simp only [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply]
     rfl
@@ -70,4 +74,4 @@ theorem multilinear_pullback_eq_totalNabla0SFun
   rw [hslots, totalNabla0SFun_apply_eq_multilinear]
   rfl
 
-end DifferentialGeometry.Tensor0SBundle
+end DifferentialGeometry.Geometry.Connection.TensorNabla

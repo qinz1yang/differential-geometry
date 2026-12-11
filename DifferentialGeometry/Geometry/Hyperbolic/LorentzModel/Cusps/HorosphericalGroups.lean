@@ -2,19 +2,23 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Affine.Crystallographic.CocompactActions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ParabolicRegions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
+module
+
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.CocompactActions
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ParabolicRegions
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
+
+@[expose] public section
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.HorosphereGroups
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HorosphericalGroups
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary Horospherical
-open BusemannCocycle MobiusBoundary DifferentialGeometry.CrystallographicActions
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Busemann DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Affine.Crystallographic
 
 variable {m : ℕ}
 
@@ -70,7 +74,7 @@ theorem eq_of_coords_action_eq (g h : PO (m + 1) 1)
     have hX := he (horizontal X) (height X) (height_pos X)
     rw [ofCoords_horizontal_height] at hX
     exact hX
-  have hk : h⁻¹ * g = 1 := HyperbolicFaithful.po_smul_eq_one (by omega) (fun X => by
+  have hk : h⁻¹ * g = 1 := LorentzModel.po_smul_eq_one (by omega) (fun X => by
     change (h⁻¹ * g) • X = X
     rw [mul_smul, hpoint, inv_smul_smul])
   exact (inv_mul_eq_one.mp hk).symm
@@ -90,7 +94,7 @@ theorem affineAction_injective : Function.Injective (affineAction Γ hfix) := by
 theorem finite_affine_displacement (hΓ : IsDiscrete (SetLike.coe Γ)) (B : ℝ) :
     {γ : Γ | ‖affineAction Γ hfix γ 0‖ ≤ B}.Finite := by
   let p := ofCoords (0 : Horizontal m) 1 zero_lt_one
-  apply (BoundaryStabilizer.finite_setOf_displacement_le (by omega) Γ hΓ p
+  apply (LorentzModel.Boundary.finite_setOf_displacement_le (by omega) Γ hΓ p
     (Real.arcosh (1 + B ^ 2 / 2))).subset
   intro γ hγ
   change dist ((γ : PO (m + 1) 1) • p) p ≤ _
@@ -179,7 +183,7 @@ theorem exists_full_translation_lattice (hΓ : IsDiscrete (SetLike.coe Γ))
 
 theorem fg_of_cobounded (hΓ : IsDiscrete (SetLike.coe Γ))
     (hco : CoboundedOrbit (affineAction Γ hfix)) : Group.FG Γ :=
-  DifferentialGeometry.CrystallographicActions.fg_of_coboundedOrbit (affineAction Γ hfix) hco
+  DifferentialGeometry.Geometry.Affine.Crystallographic.fg_of_coboundedOrbit (affineAction Γ hfix) hco
     (finite_affine_displacement Γ hfix hΓ)
 
 theorem virtuallyNilpotent_of_cobounded (hΓ : IsDiscrete (SetLike.coe Γ))
@@ -195,4 +199,4 @@ theorem exists_full_translation_lattice_of_cobounded (hΓ : IsDiscrete (SetLike.
         ((TranslationLattices.latticeGroup D).subgroupOf Γ).FiniteIndex :=
   exists_full_translation_lattice Γ hfix hΓ hco (virtuallyNilpotent_of_cobounded Γ hfix hΓ hco)
 
-end DifferentialGeometry.HorosphereGroups
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HorosphericalGroups

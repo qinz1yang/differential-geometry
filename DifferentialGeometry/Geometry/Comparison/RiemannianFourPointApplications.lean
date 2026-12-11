@@ -1,26 +1,44 @@
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+module
 
-/-!
-# Four-point comparison for an arbitrary metric on a compact manifold
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
 
-The induced-metric package and the completeness adapter supply the metric-space inputs
-of the eight-ball comparison theorem from the given smooth metric.
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Bundle Manifold Set
-open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
+open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -35,7 +53,7 @@ theorem fourPointComparison_of_sectional_lower_bound_on_compact_induced_ball
     fourPointComparison κ (riemannianBallOf g o R) := by
   have hg : RiemannianMetricComplete (I := I) g :=
     riemannianMetricComplete_iff_inducedEMetricSpace.mpr
-      (inducedEMetricSpace_completeSpace g)
+      (by let := inducedEMetricSpace g; exact complete_of_compact)
   let := inducedMetricSpace g
   let : CompleteSpace M := riemannianMetricComplete_iff_inducedMetricSpace.mp hg
   rw [← inducedMetricSpace_ball g o R]
@@ -45,4 +63,4 @@ theorem fourPointComparison_of_sectional_lower_bound_on_compact_induced_ball
   rw [inducedMetricSpace_ball g o (8 * R)] at hy
   exact hsec y hy
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

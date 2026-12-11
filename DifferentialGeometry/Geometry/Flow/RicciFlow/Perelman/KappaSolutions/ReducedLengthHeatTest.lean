@@ -1,14 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HeatTest
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
-import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
-import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthBaseTime
-import DifferentialGeometry.Analysis.Viscosity.Stability
-import DifferentialGeometry.Topology.LocallyUniformConvergence
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import DifferentialGeometry.Analysis.Viscosity.Stability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCostBaseTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HeatTest
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
+public import DifferentialGeometry.Topology.UniformConvergence.LocallyUniformConvergence
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,20 +18,101 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
+
+section ReducedLengthBaseTime
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+theorem exists_redLength_base_time_bounds_of_ancient
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
+    ∃ C K : ℝ, 0 ≤ C ∧ 0 ≤ K ∧ ∀ {R T tau : ℝ}, R ≤ T → T ≤ 0 → 0 < tau →
+      ∀ p q : F.M,
+        redLength F.S T p q tau - tau * C * (T - R) ≤ redLength F.S R p q tau ∧
+        redLength F.S R p q tau ≤ Real.exp (K * (T - R)) * redLength F.S T p q tau := by
+  obtain ⟨C, hC, hlo⟩ := exists_lCost_base_time_bound_of_ancient F hF
+  obtain ⟨K, hK, hhi⟩ := exists_lCost_base_time_exp_bound_of_ancient F hF
+  refine ⟨C, K, hC, hK, ?_⟩
+  intro R T tau hRT hT htau p q
+  have hs : 0 < Real.sqrt tau := Real.sqrt_pos.mpr htau
+  have hs2 : Real.sqrt tau ^ 2 = tau := Real.sq_sqrt htau.le
+  have hd : 0 < 2 * Real.sqrt tau := mul_pos (by norm_num) hs
+  constructor
+  · have h := div_le_div_of_nonneg_right (hlo hRT hT htau p q) hd.le
+    rw [add_div] at h
+    have heq : (2 * Real.sqrt tau ^ 3 * C * (T - R)) / (2 * Real.sqrt tau) =
+        tau * C * (T - R) := by
+      conv_rhs => rw [← hs2]
+      field_simp
+    rw [heq] at h
+    change lCost F.S T p q tau / (2 * Real.sqrt tau) - tau * C * (T - R) ≤
+      lCost F.S R p q tau / (2 * Real.sqrt tau)
+    exact sub_le_iff_le_add.mpr h
+  · have h := div_le_div_of_nonneg_right (hhi hRT hT htau p q) hd.le
+    simpa only [redLength, mul_div_assoc] using h
+
+theorem tendstoLocallyUniformlyOn_redLength_terminal_base_time
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M) :
+    TendstoLocallyUniformlyOn
+      (fun R (z : ℝ × F.M) => redLength F.S R p z.2 z.1)
+      (fun z => redLength F.S 0 p z.2 z.1) (𝓝[≤] (0 : ℝ)) (Ioi 0 ×ˢ univ) := by
+  obtain ⟨C, K, hC, hK, hbounds⟩ := exists_redLength_base_time_bounds_of_ancient F hF
+  rw [Metric.tendstoLocallyUniformlyOn_iff]
+  intro epsilon hepsilon x hx
+  let A := |redLength F.S 0 p x.2 x.1| + 1
+  let B := |x.1| + 1
+  have hA : 0 ≤ A := by dsimp only [A]; positivity
+  have hB : 0 ≤ B := by dsimp only [B]; positivity
+  let V := {z : ℝ × F.M | z ∈ Ioi 0 ×ˢ univ ∧ redLength F.S 0 p z.2 z.1 < A ∧ z.1 < B}
+  have hV : V ∈ 𝓝[Ioi 0 ×ˢ univ] x := by
+    have hv := (continuousOn_redLength_space_time_of_ancient F hF p x hx).eventually
+      (Iio_mem_nhds (show redLength F.S 0 p x.2 x.1 < A by dsimp only [A]; linarith [le_abs_self (redLength F.S 0 p x.2 x.1)]))
+    have ht : ∀ᶠ z : ℝ × F.M in 𝓝[Ioi 0 ×ˢ univ] x, z.1 < B :=
+      (continuousAt_fst.eventually (Iio_mem_nhds
+        (show x.1 < B by dsimp only [B]; linarith [le_abs_self x.1]))).filter_mono nhdsWithin_le_nhds
+    exact (show ∀ᶠ z in 𝓝[Ioi 0 ×ˢ univ] x, z ∈ Ioi 0 ×ˢ univ from
+      self_mem_nhdsWithin).and (hv.and ht)
+  let err : ℝ → ℝ := fun R => (Real.exp (K * (-R)) - 1) * A + B * C * (-R)
+  have herr : Continuous err := by dsimp only [err]; fun_prop
+  have hezero : err 0 = 0 := by simp only [err, neg_zero, mul_zero, Real.exp_zero, sub_self, zero_mul, add_zero]
+  have hevent : ∀ᶠ R in 𝓝[≤] (0 : ℝ), err R < epsilon :=
+    (herr.continuousAt.eventually (Iio_mem_nhds (show err 0 < epsilon by rw [hezero]; exact hepsilon))).filter_mono nhdsWithin_le_nhds
+  refine ⟨V, hV, ?_⟩
+  filter_upwards [self_mem_nhdsWithin, hevent] with R hR hsmall
+  intro z hz
+  obtain ⟨hzt, hzA, hzB⟩ := hz
+  have hb := hbounds hR le_rfl hzt.1 p z.2
+  simp only [zero_sub] at hb
+  have he : 0 ≤ Real.exp (K * (-R)) - 1 := sub_nonneg.mpr
+    (Real.one_le_exp (mul_nonneg hK (neg_nonneg.mpr hR)))
+  have hu := mul_le_mul_of_nonneg_left hzA.le he
+  have hl := mul_le_mul_of_nonneg_right hzB.le (mul_nonneg hC (neg_nonneg.mpr hR))
+  have hupperpos : 0 ≤ (Real.exp (K * (-R)) - 1) * A := mul_nonneg he hA
+  have hlowerpos : 0 ≤ B * C * (-R) := mul_nonneg (mul_nonneg hB hC) (neg_nonneg.mpr hR)
+  rw [Real.dist_eq]
+  apply lt_of_le_of_lt _ hsmall
+  apply abs_le.mpr
+  dsimp only [err]
+  constructor <;> nlinarith only [hb.1, hb.2, hu, hl, hupperpos, hlowerpos]
+
+end ReducedLengthBaseTime
 
 section RegularBase
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData (I := I) D)
+  {D : Analysis.TimeInterval.RealTimeInterval} (F : PointedFlowData (I := I) D)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
@@ -41,12 +124,12 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_of_regular_base
     (hphi : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (fun y => phi (tau, y)) q)
     (hdt : HasDerivAt (fun t => phi (t, q)) d tau)
     (hmin : IsLocalMin (fun z : ℝ × F.M => redLength F.S T p z.2 z.1 - phi z) (tau, q)) :
-    d + laplacian (I := I) (LeviCivita (I := I) (F.S.base.metric (T - tau)))
-        (F.S.base.metric (T - tau)) (fun y => phi (tau, y)) q ≤
+    d + laplacian (I := I) (leviCivitaConnection (I := I) (F.S.metric (T - tau)))
+        (F.S.metric (T - tau)) (fun y => phi (tau, y)) q ≤
       ((Module.finrank ℝ E : ℝ) / 2 - redLength F.S T p q tau) / tau := by
   let _ : ConnectedSpace F.M := hF.connected
   have hTc : T ∈ D.carrier := by simpa only [hF.carrier_eq, mem_Iic] using hT.le
-  have hg : RiemannianMetricComplete (I := I) (F.S.base.metric T) := ⟨hF.complete T hTc⟩
+  have hg : RiemannianMetricComplete (I := I) (F.S.metric T) := ⟨hF.complete T hTc⟩
   obtain ⟨K, hK⟩ := ancientKappa_rmNormSqBounded_finrank F hF
   apply redLength_time_deriv_add_laplacian_lower_test F.S F.isSolution K T (tau + 1) tau
     hg htau (by linarith) ?_ ?_ p q phi d hphi hdt hmin
@@ -57,11 +140,10 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_of_regular_base
 
 end RegularBase
 
-
 section Ancient
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData (I := I) ancientTimeInterval)
+  (F : PointedFlowData (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
@@ -73,10 +155,10 @@ private theorem redLength_heat_lower_test_in_chart_of_regular_base
       (tau, extChartAt I a q)) :
     fderiv ℝ phi (tau, extChartAt I a q) (1, 0) +
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (F.S.base.metric (T - tau)) a i j (extChartAt I a q) *
+        chartInvGramOnE (I := I) (F.S.metric (T - tau)) a i j (extChartAt I a q) *
           (fderiv ℝ (fderiv ℝ phi) (tau, extChartAt I a q) (0, chartModelBasis E i) (0, chartModelBasis E j) -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (F.S.base.metric (T - tau)) a i j k (extChartAt I a q) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (T - tau)) a i j k (extChartAt I a q) *
                 fderiv ℝ phi (tau, extChartAt I a q) (0, chartModelBasis E k))) ≤
       ((Module.finrank ℝ E : ℝ) / 2 - redLength F.S T p q tau) / tau := by
   have hqs : q ∈ (extChartAt I a).source := by simpa only [extChartAt_source] using hq
@@ -99,26 +181,26 @@ private theorem redLength_heat_lower_test_in_chart_of_regular_base
   have h := ancient_redLength_time_deriv_add_laplacian_lower_test_of_regular_base F hF hT htau p q
     (fun z => phi (z.1, extChartAt I a z.2)) (fderiv ℝ phi (tau, extChartAt I a q) (1, 0))
     hsM (by simpa only [Function.comp_def, id_eq] using ht) htest
-  rwa [laplacian_time_slice_comp_extChartAt (F.S.base.metric (T - tau)) a hq phi hphi] at h
+  rwa [laplacian_time_slice_comp_extChartAt (F.S.metric (T - tau)) a hq phi hphi] at h
 
 private def reducedLengthHeatOperatorInChart (a : F.M) (T : ℝ) (z : ℝ × E) (r : ℝ)
     (P : (ℝ × E) →L[ℝ] ℝ) (A : (ℝ × E) →L[ℝ] (ℝ × E) →L[ℝ] ℝ) : ℝ :=
   ((Module.finrank ℝ E : ℝ) / 2 - r) / z.1 - P (1, 0) -
     ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      chartInvGramOnE (I := I) (F.S.base.metric (T - z.1)) a i j z.2 *
+      chartInvGramOnE (I := I) (F.S.metric (T - z.1)) a i j z.2 *
         (A (0, chartModelBasis E i) (0, chartModelBasis E j) -
           ∑ k : Fin (Module.finrank ℝ E),
-            chartChristoffel (I := I) (F.S.base.metric (T - z.1)) a i j k z.2 * P (0, chartModelBasis E k))
+            ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (T - z.1)) a i j k z.2 * P (0, chartModelBasis E k))
 
 omit [I.Boundaryless] in
 private theorem ancient_metric_joint_smooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-    (fun z : ℝ × F.M => (⟨z.2, (F.S.base.metric z.1).inner z.2⟩ :
+    (fun z : ℝ × F.M => (⟨z.2, (F.S.metric z.1).inner z.2⟩ :
       Bundle.TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
     (Iio 0 ×ˢ univ) := by
   intro z hz
   exact (F.isSolution.smoothMetric.metricCLMSmoothAt
-    (ancientTimeInterval.regular_isOpen.mem_nhds hz.1)).contMDiffWithinAt
+    (DifferentialGeometry.Geometry.Neck.ancientTimeInterval.regular_isOpen.mem_nhds hz.1)).contMDiffWithinAt
 
 private theorem reducedLengthHeatOperatorInChart_continuousOn (a : F.M) :
     ContinuousOn (fun w : ℝ × ((ℝ × E) × ℝ × ((ℝ × E) →L[ℝ] ℝ) ×
@@ -138,27 +220,26 @@ private theorem reducedLengthHeatOperatorInChart_continuousOn (a : F.M) :
     exact ⟨sub_neg.mpr (show w.1 < w.2.1.1 from hw.1.trans_lt hw.2.1.1),
       by simpa only [(isOpen_extChartAt_target (I := I) a).interior_eq] using hw.2.1.2⟩
   have hA (i j : Fin (Module.finrank ℝ E)) : ContinuousOn
-      (fun w : ℝ × Z => chartInvGramOnE (I := I) (F.S.base.metric (w.1 - w.2.1.1)) a i j w.2.1.2) V := by
-    have hh := (chartInvGramOnE_continuousOn_of_contMDiffOn F.S.base.metric (ancient_metric_joint_smooth F) a i j).comp hmap hmaps
+      (fun w : ℝ × Z => chartInvGramOnE (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j w.2.1.2) V := by
+    have hh := (DifferentialGeometry.Geometry.Metric.Family.Regularity.chartInvGramOnE_continuousOn_of_contMDiffOn F.S.metric (ancient_metric_joint_smooth F) a i j).comp hmap hmaps
     exact hh
   have hC (i j k : Fin (Module.finrank ℝ E)) : ContinuousOn
-      (fun w : ℝ × Z => chartChristoffel (I := I) (F.S.base.metric (w.1 - w.2.1.1)) a i j k w.2.1.2) V := by
-    have hh := (chartChristoffelOnE_continuousOn_of_contMDiffOn F.S.base.metric (ancient_metric_joint_smooth F) (uniqueDiffOn_Iio 0) a i j k).comp hmap hmaps
+      (fun w : ℝ × Z => ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j k w.2.1.2) V := by
+    have hh := (DifferentialGeometry.Geometry.Metric.Family.Regularity.chartChristoffelOnE_continuousOn_of_contMDiffOn F.S.metric (ancient_metric_joint_smooth F) (uniqueDiffOn_Iio 0) a i j k).comp hmap hmaps
     exact hh
   change ContinuousOn (fun w : ℝ × Z =>
     ((Module.finrank ℝ E : ℝ) / 2 - w.2.2.1) / w.2.1.1 - w.2.2.2.1 (1, 0) -
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (F.S.base.metric (w.1 - w.2.1.1)) a i j w.2.1.2 *
+        chartInvGramOnE (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j w.2.1.2 *
           (w.2.2.2.2 (0, chartModelBasis E i) (0, chartModelBasis E j) -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (F.S.base.metric (w.1 - w.2.1.1)) a i j k w.2.1.2 *
+              ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (w.1 - w.2.1.1)) a i j k w.2.1.2 *
                 w.2.2.2.1 (0, chartModelBasis E k))) V
   refine ContinuousOn.sub (ContinuousOn.sub ?_ (by dsimp only [Z]; fun_prop)) ?_
   · exact ContinuousOn.div (by dsimp only [Z]; fun_prop) (by dsimp only [Z]; fun_prop) (fun w hw => hw.2.1.1.ne')
   · refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
     refine (hA i j).mul (ContinuousOn.sub (by dsimp only [Z]; fun_prop) ?_)
     exact continuousOn_finsetSum _ fun k _ => (hC i j k).mul (by dsimp only [Z]; fun_prop)
-
 
 theorem ancient_redLength_time_deriv_add_laplacian_lower_test_in_chart
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) {tau : ℝ} (htau : 0 < tau)
@@ -168,10 +249,10 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test_in_chart
       (tau, extChartAt I a q)) :
     fderiv ℝ phi (tau, extChartAt I a q) (1, 0) +
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (F.S.base.metric (-tau)) a i j (extChartAt I a q) *
+        chartInvGramOnE (I := I) (F.S.metric (-tau)) a i j (extChartAt I a q) *
           (fderiv ℝ (fderiv ℝ phi) (tau, extChartAt I a q) (0, chartModelBasis E i) (0, chartModelBasis E j) -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) (F.S.base.metric (-tau)) a i j k (extChartAt I a q) *
+              ChartBridge.Christoffel.chartChristoffel (I := I) (F.S.metric (-tau)) a i j k (extChartAt I a q) *
                 fderiv ℝ phi (tau, extChartAt I a q) (0, chartModelBasis E k))) ≤
       ((Module.finrank ℝ E : ℝ) / 2 - redLength F.S 0 p q tau) / tau := by
   let U : Set (ℝ × E) := Ioi 0 ×ˢ (extChartAt I a).target
@@ -235,7 +316,7 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test
     (hphi : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2 phi (tau, q))
     (hmin : IsLocalMin (fun z : ℝ × F.M => redLength F.S 0 p z.2 z.1 - phi z) (tau, q)) :
     deriv (fun t => phi (t, q)) tau +
-      laplacian (I := I) (LeviCivita (I := I) (F.S.base.metric (-tau))) (F.S.base.metric (-tau))
+      laplacian (I := I) (leviCivitaConnection (I := I) (F.S.metric (-tau))) (F.S.metric (-tau))
         (fun y => phi (tau, y)) q ≤
       ((Module.finrank ℝ E : ℝ) / 2 - redLength F.S 0 p q tau) / tau := by
   let psi : ℝ × E → ℝ := fun z => phi (z.1, (extChartAt I q).symm z.2)
@@ -277,24 +358,19 @@ theorem ancient_redLength_time_deriv_add_laplacian_lower_test
     filter_upwards [hsrc] with y hy
     exact (congrArg (fun z => phi (tau, z)) ((extChartAt I q).left_inv hy)).symm
   have heq0 : phi (tau, q) = psi (tau, extChartAt I q q) := heq.self_of_nhds
-  have hcov : IsMetricCompatible (I := I) (LeviCivita (I := I) (F.S.base.metric (-tau)))
-      (F.S.base.metric (-tau)) := by
-    simpa only [LeviCivita] using
-      leviCivitaConnectionOfMetric_isMetricCompatible (I := I) (F.S.base.metric (-tau))
-  have hminEq : IsLocalMin (fun y => phi (tau, y) - psi (tau, extChartAt I q y)) q := by
-    filter_upwards [heq] with y hy
-    change phi (tau, q) - psi (tau, extChartAt I q q) ≤ phi (tau, y) - psi (tau, extChartAt I q y)
-    rw [heq0, hy, sub_self, sub_self]
+  have hcov : IsMetricCompatible (I := I) (leviCivitaConnection (I := I) (F.S.metric (-tau)))
+      (F.S.metric (-tau)) := by
+    simpa only [leviCivitaConnection] using
+      leviCivitaConnection_isMetricCompatible (I := I) (F.S.metric (-tau))
   have hminEq' : IsLocalMin (fun y => psi (tau, extChartAt I q y) - phi (tau, y)) q := by
     filter_upwards [heq] with y hy
     change psi (tau, extChartAt I q q) - phi (tau, q) ≤ psi (tau, extChartAt I q y) - phi (tau, y)
     rw [heq0, hy, sub_self, sub_self]
-  have hlap := le_antisymm
-    (laplacian_le_of_isLocalMin_sub (LeviCivita (I := I) (F.S.base.metric (-tau)))
-      (F.S.base.metric (-tau)) hcov BoundarylessManifold.isInteriorPoint hspacepsi hspace hminEq')
-    (laplacian_le_of_isLocalMin_sub (LeviCivita (I := I) (F.S.base.metric (-tau)))
-      (F.S.base.metric (-tau)) hcov BoundarylessManifold.isInteriorPoint hspace hspacepsi hminEq)
-  rw [hdt, hlap, laplacian_time_slice_comp_extChartAt (F.S.base.metric (-tau)) q hq psi hpsi]
+  have hlap := laplacian_le_of_isLocalMin_sub (leviCivitaConnection (I := I) (F.S.metric (-tau)))
+    (F.S.metric (-tau)) hcov BoundarylessManifold.isInteriorPoint hspacepsi hspace hminEq'
+  apply (add_le_add le_rfl hlap).trans
+  rw [hdt,
+    laplacian_time_slice_comp_extChartAt (F.S.metric (-tau)) q hq psi hpsi]
   exact htest
 
 theorem ancient_redLength_conjugate_heat_lower_test
@@ -303,11 +379,11 @@ theorem ancient_redLength_conjugate_heat_lower_test
     (hphi : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2 phi (tau, q))
     (hmin : IsLocalMin (fun z : ℝ × F.M => redLength F.S 0 p z.2 z.1 - phi z) (tau, q)) :
     0 ≤ deriv (fun t => phi (t, q)) tau -
-      laplacian (I := I) (LeviCivita (I := I) (F.S.base.metric (-tau))) (F.S.base.metric (-tau))
+      laplacian (I := I) (leviCivitaConnection (I := I) (F.S.metric (-tau))) (F.S.metric (-tau))
         (fun y => phi (tau, y)) q +
-      (F.S.base.metric (-tau)).inner q
-        (gradientFun (F.S.base.metric (-tau)) (fun y => phi (tau, y)) q)
-        (gradientFun (F.S.base.metric (-tau)) (fun y => phi (tau, y)) q) -
+      (F.S.metric (-tau)).inner q
+        (gradientFun (F.S.metric (-tau)) (fun y => phi (tau, y)) q)
+        (gradientFun (F.S.metric (-tau)) (fun y => phi (tau, y)) q) -
       F.S.scalar (-tau) q + (Module.finrank ℝ E : ℝ) / (2 * tau) := by
   let c := redLength F.S 0 p q tau - phi (tau, q)
   let psi : ℝ → F.M → ℝ := fun t y => phi (t, y) + c
@@ -326,10 +402,10 @@ theorem ancient_redLength_conjugate_heat_lower_test
     exact deriv_add_const c
   have hspace : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => phi (tau, y)) q :=
     hd.comp q (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
-  have hgrad : gradientFun (F.S.base.metric (-tau)) (psi tau) q =
-      gradientFun (F.S.base.metric (-tau)) (fun y => phi (tau, y)) q := by
+  have hgrad : gradientFun (F.S.metric (-tau)) (psi tau) q =
+      gradientFun (F.S.metric (-tau)) (fun y => phi (tau, y)) q := by
     dsimp [psi]
-    rw [gradientFun_add (F.S.base.metric (-tau)) hspace mdifferentiableAt_const,
+    rw [gradientFun_add (F.S.metric (-tau)) hspace mdifferentiableAt_const,
       gradientFun_const, add_zero]
   rw [hdt, hgrad, ← heq] at hHJ
   have hheat := ancient_redLength_time_deriv_add_laplacian_lower_test F hF htau p q phi hphi hmin
@@ -345,13 +421,13 @@ theorem ancient_redLength_conjugate_heat_lower_test_in_chart
       (tau, extChartAt I a q)) :
     0 ≤ fderiv ℝ phi (tau, extChartAt I a q) (1, 0) -
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (F.S.base.metric (-tau)) a i j (extChartAt I a q) *
+        chartInvGramOnE (F.S.metric (-tau)) a i j (extChartAt I a q) *
           (fderiv ℝ (fderiv ℝ phi) (tau, extChartAt I a q) (0, chartModelBasis E i) (0, chartModelBasis E j) -
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (F.S.base.metric (-tau)) a i j k (extChartAt I a q) *
+              ChartBridge.Christoffel.chartChristoffel (F.S.metric (-tau)) a i j k (extChartAt I a q) *
                 fderiv ℝ phi (tau, extChartAt I a q) (0, chartModelBasis E k))) +
       (∑ k : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (F.S.base.metric (-tau)) a k j (extChartAt I a q) *
+        chartInvGramOnE (F.S.metric (-tau)) a k j (extChartAt I a q) *
           fderiv ℝ phi (tau, extChartAt I a q) (0, chartModelBasis E j) *
           fderiv ℝ phi (tau, extChartAt I a q) (0, chartModelBasis E k)) -
       F.S.scalar (-tau) q + (Module.finrank ℝ E : ℝ) / (2 * tau) := by
@@ -388,17 +464,18 @@ theorem ancient_redLength_conjugate_heat_lower_test_in_chart
   have hqi : extChartAt I a q ∈ interior (extChartAt I a).target := by
     rw [(isOpen_extChartAt_target (I := I) a).interior_eq]
     exact (extChartAt I a).map_source hqs
-  have hgrad := normGradSqFun_comp_extChartAt (F.S.base.metric (-tau)) a
+  have hgrad := normGradSqFun_comp_extChartAt (F.S.metric (-tau)) a
     (f := fun y => phi (tau, y)) hq hqi
   simp_rw [hp] at hgrad
   dsimp only [Function.comp_def] at hgrad
   change 0 ≤ deriv (fun t => phi (t, extChartAt I a q)) tau -
-      laplacian (LeviCivita (F.S.base.metric (-tau))) (F.S.base.metric (-tau))
+      laplacian (leviCivitaConnection (F.S.metric (-tau))) (F.S.metric (-tau))
         (fun y => phi (tau, extChartAt I a y)) q +
-      normGradSqFun (F.S.base.metric (-tau)) (fun y => phi (tau, extChartAt I a y)) q -
+      normGradSqFun (F.S.metric (-tau)) (fun y => phi (tau, extChartAt I a y)) q -
       F.S.scalar (-tau) q + (Module.finrank ℝ E : ℝ) / (2 * tau) at hh
-  rwa [hdt, laplacian_time_slice_comp_extChartAt (F.S.base.metric (-tau)) a hq phi hphi,
+  rwa [hdt,
+    laplacian_time_slice_comp_extChartAt (F.S.metric (-tau)) a hq phi hphi,
     hgrad] at hh
 
 end Ancient
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

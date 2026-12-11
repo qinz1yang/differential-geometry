@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.FDeriv.Mul
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis
@@ -14,7 +18,6 @@ open ContinuousLinearMap Ring Set
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {R : Type*} [NormedRing R] [NormedAlgebra 𝕜 R] [HasSummableGeomSeries R]
-
 
 theorem contDiffOn_ringInverse (n : WithTop ℕ∞) :
     ContDiffOn 𝕜 n Ring.inverse {y : R | IsUnit y} := by
@@ -92,7 +95,6 @@ theorem norm_iteratedFDerivWithin_ringInverse_le : ∀ (i : ℕ) (x : Rˣ),
     exact (mul_le_mul ((opNorm_neg _).trans_le (opNorm_mulLeftRight_le 𝕜 R)) hsum
       (Finset.sum_nonneg fun k _ => by positivity) zero_le_one).trans_eq (one_mul _)
 
-
 theorem norm_iteratedFDeriv_ringInverse_le (i : ℕ) (x : Rˣ) :
     ‖iteratedFDeriv 𝕜 i Ring.inverse (x : R)‖ ≤
       (i.factorial : ℝ) * ‖(↑x⁻¹ : R)‖ ^ (i + 1) := by
@@ -157,6 +159,21 @@ theorem norm_iteratedFDeriv_inverse_comp_le
       (contDiffOn_ringInverse (𝕜 := ℝ) (m : WithTop ℕ∞)) hAs le_rfl
       Units.isOpen.uniqueDiffOn hs_open.uniqueDiffOn hmaps hxs hC hD'
   rwa [iteratedFDerivWithin_of_isOpen m hs_open hxs] at hcomp
+
+
+variable {Idx : Type*} [Fintype Idx]
+
+theorem continuousLinearMap_hasFDerivAt_inverse
+    (A : (Idx -> Real) →L[Real] (Idx -> Real))
+    (hA : A.IsInvertible) :
+    HasFDerivAt ContinuousLinearMap.inverse
+      (-(ContinuousLinearMap.mulLeftRight Real
+          ((Idx -> Real) →L[Real] (Idx -> Real)) A.inverse A.inverse))
+      A := by
+  rcases hA with ⟨e, rfl⟩
+  rw [← ContinuousLinearMap.ringInverse_eq_inverse]
+  simpa [ContinuousLinearMap.inverse_equiv, ContinuousLinearEquiv.toUnit] using
+    (hasFDerivAt_ringInverse (ContinuousLinearEquiv.toUnit e))
 
 end Analysis
 end DifferentialGeometry

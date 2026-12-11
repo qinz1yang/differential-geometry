@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+
+public section
 
 set_option autoImplicit false
 
@@ -40,7 +44,7 @@ theorem exists_unitSpeed_near_compact_regularSet
       (closure U) hUc hreg
   exact ⟨U, hU, hKU, V, hV, hsupp, fun x hx => hdf x (subset_closure hx)⟩
 
-private theorem exists_uniform_flow_time
+theorem exists_uniform_flow_time
     {E : Type*} [TopologicalSpace E]
     {F : E × ℝ → E} (hF : Continuous F) (hzero : ∀ x, F (x, 0) = x)
     {K U : Set E} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :

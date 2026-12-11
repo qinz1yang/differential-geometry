@@ -1,23 +1,27 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Analysis.Laplacian
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Analysis.Real
+open DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
 
 universe u uE uH
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff _root_.Topology
-
-
 
 def scalarComparisonC (n : ℕ) (eps Kb : ℝ) : ℝ :=
   (n : ℝ) ^ 2 * witnessLambda eps * witnessRiemannC eps +
@@ -81,10 +85,10 @@ theorem scalarComparisonC_tendsto (n : ℕ) (Kb : ℝ) :
     Filter.Tendsto (fun e : ℝ => scalarComparisonC n e Kb)
       (nhdsWithin 0 (Set.Ioi (0 : ℝ))) (nhds 0) := by
   have hcont : ContinuousAt (fun e : ℝ => scalarComparisonC n e Kb) 0 := by
-    unfold scalarComparisonC witnessRiemannC riemannDiffC witnessLambda
+    unfold scalarComparisonC witnessRiemannC Bounds.riemannDiffC witnessLambda
     fun_prop (disch := norm_num)
   have hval : scalarComparisonC n 0 Kb = 0 := by
-    unfold scalarComparisonC witnessRiemannC riemannDiffC witnessLambda
+    unfold scalarComparisonC witnessRiemannC Bounds.riemannDiffC witnessLambda
     norm_num
   have hten := hcont.tendsto
   rw [hval] at hten
@@ -98,229 +102,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 variable [T2Space M'] [BoundarylessManifold I M']
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-
-
-private theorem sum_diagonalInvMetric_mul {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (μ : Idx → ℝ) (i : Idx) (F : Idx → ℝ) :
-    (∑ k : Idx, diagonalInvMetric μ i k * F k) = μ i * F i := by
-  classical
-  rw [Finset.sum_eq_single i]
-  · rw [diagonalInvMetric_apply_self]
-  · intro j _ hj
-    rw [diagonalInvMetric_eq_zero_of_ne (fun hh => hj hh.symm), zero_mul]
-  · intro hi
-    exact absurd (Finset.mem_univ i) hi
-
-theorem metricScalarAt_eq_sum_ricciTensor
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M') {z : M'}
-    (basis : Module.Basis Idx ℝ (TangentSpace I z))
-    (gInv : Idx → Idx → ℝ)
-    (hinv : MetricInverseInBasis (I := I) g z basis gInv) :
-    metricScalarAt (I := I) g z =
-      ∑ i : Idx, ∑ j : Idx,
-        gInv i j * ricciTensor (I := I) g z (basis i) (basis j) := by
-  rw [metricScalarAt_def,
-    metricTracePair0SAt_eq_sum_basis (I := I) g basis gInv hinv
-      (metricRicciAt (I := I) g z)]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [metricRicciAt_apply_eq_ricciTensor (I := I) g z (basis i) (basis j)]
-
-theorem metricScalarAt_eq_sum_ricciTensor_diagonal
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M') {z : M'}
-    (basis : Module.Basis Idx ℝ (TangentSpace I z)) (μ : Idx → ℝ)
-    (hinv : MetricInverseInBasis (I := I) g z basis (diagonalInvMetric μ)) :
-    metricScalarAt (I := I) g z =
-      ∑ i : Idx, μ i * ricciTensor (I := I) g z (basis i) (basis i) := by
-  classical
-  rw [metricScalarAt_eq_sum_ricciTensor (I := I) g basis (diagonalInvMetric μ) hinv]
-  exact Finset.sum_congr rfl fun i _ =>
-    sum_diagonalInvMetric_mul μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
-
-
-theorem metricScalarAt_eq_sum_ricciTensor_orthonormal
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M') {z : M'}
-    (basis : Module.Basis Idx ℝ (TangentSpace I z))
-    (hON : ∀ i j : Idx, g.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0) :
-    metricScalarAt (I := I) g z =
-      ∑ i : Idx, ricciTensor (I := I) g z (basis i) (basis i) := by
-  classical
-  have hinv : MetricInverseInBasis (I := I) g z basis
-      (diagonalInvMetric (fun _ : Idx => (1 : ℝ))) :=
-    metricInverseInBasis_of_orthonormal (I := I) g basis hON
-  rw [metricScalarAt_eq_sum_ricciTensor_diagonal (I := I) g basis
-    (fun _ : Idx => (1 : ℝ)) hinv]
-  exact Finset.sum_congr rfl fun i _ => one_mul _
-
-
-
-private theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
-    Real.sqrt A ≤ F * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
-  have hprod : F ^ 2 * a * b * c = (F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
-    rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb, Real.sq_sqrt hc]
-  calc Real.sqrt A ≤ Real.sqrt ((F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2) := by
-        rw [← hprod]
-        exact Real.sqrt_le_sqrt hA
-    _ = F * Real.sqrt a * Real.sqrt b * Real.sqrt c := Real.sqrt_sq (by positivity)
-
-omit [T2Space M'] [BoundarylessManifold I M'] in
-private theorem exists_orthoFrame_finrank (g : SmoothRiemannianMetric I M') (z : M') :
-    ∃ B : Fin (Module.finrank ℝ E) → TangentSpace I z,
-      ∀ i j : Fin (Module.finrank ℝ E),
-        g.inner z (B i) (B j) = if i = j then (1 : ℝ) else 0 := by
-  classical
-  obtain ⟨b0, hb0⟩ := exists_orthonormal_basis (I := I) g z
-  have hdim : Module.finrank ℝ E = Module.finrank ℝ (TangentSpace I z) := rfl
-  refine ⟨fun i => b0 (Fin.cast hdim i), fun i j => ?_⟩
-  by_cases hij : i = j
-  · subst hij
-    simpa only [ite_eq_left rfl] using hb0 (Fin.cast hdim i) (Fin.cast hdim i)
-  · have hcast : Fin.cast hdim i ≠ Fin.cast hdim j := by
-      intro hh
-      apply hij
-      apply Fin.ext
-      exact congrArg Fin.val hh
-    simpa only [ite_eq_right hij, ite_eq_right hcast] using hb0 (Fin.cast hdim i) (Fin.cast hdim j)
-
-private theorem riemannDiffC_nonneg {Λ Λ' Λ'' : ℝ} (hL : 0 ≤ Λ)
-    (hL'' : 0 ≤ Λ'') : 0 ≤ riemannDiffC Λ Λ' Λ'' := by
-  have hX : 0 ≤ Λ'' + Λ * Λ' ^ 2 := add_nonneg hL'' (mul_nonneg hL (sq_nonneg Λ'))
-  have h4 : (0 : ℝ) ≤ Λ ^ 4 := pow_nonneg hL 4
-  unfold riemannDiffC
-  nlinarith [sq_nonneg (3 / 2 * Λ ^ 3 * Λ'),
-    mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 3 / 2) h4) hX]
-
-theorem ricciTensor_sub_le_of_jetBounds
-    {K : Set M'} (g₂ g₁ : SmoothRiemannianMetric I M') {Λ Λ' Λ'' : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) K g₂ g₁ Λ)
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
-    {z : M'} (hz : z ∈ K) (v w : TangentSpace I z) :
-    |ricciTensor (I := I) g₁ z v w - ricciTensor (I := I) g₂ z v w| ≤
-      (Module.finrank ℝ E : ℝ) * riemannDiffC Λ Λ' Λ'' *
-        Real.sqrt (g₂.inner z v v) * Real.sqrt (g₂.inner z w w) := by
-  classical
-  have hL1 : (1 : ℝ) ≤ Λ := hEq.1
-  have hL0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hL1
-  have hL''0 : (0 : ℝ) ≤ Λ'' := le_trans (Real.sqrt_nonneg _) (hJet2 z hz)
-  have hCnn : (0 : ℝ) ≤ riemannDiffC Λ Λ' Λ'' := riemannDiffC_nonneg hL0 hL''0
-  obtain ⟨B, hB⟩ := exists_orthoFrame_finrank (I := I) g₂ z
-  have hBii : ∀ i, g₂.inner z (B i) (B i) = 1 := by
-    intro i
-    rw [hB i i, ite_eq_left rfl]
-  have hsplit : ricciTensor (I := I) g₁ z v w - ricciTensor (I := I) g₂ z v w =
-      ∑ i : Fin (Module.finrank ℝ E),
-        g₂.inner z ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))
-          (B i) := by
-    rw [ricciTensor_apply, ricciTensor_apply,
-      ← map_sub (LinearMap.trace ℝ (TangentSpace I z)) (ricciEndo (I := I) g₁ z v w)
-        (ricciEndo (I := I) g₂ z v w),
-      trace_eq_ortho_sum (I := I) g₂ z
-        (ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) B hB]
-  have hterm : ∀ i : Fin (Module.finrank ℝ E),
-      |g₂.inner z ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))
-        (B i)| ≤
-        riemannDiffC Λ Λ' Λ'' * Real.sqrt (g₂.inner z v v) *
-          Real.sqrt (g₂.inner z w w) := by
-    intro i
-    have hval : (ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i) =
-        riemannOp (cov := LeviCivita (I := I) g₁) z (B i) v w -
-          riemannOp (cov := LeviCivita (I := I) g₂) z (B i) v w := rfl
-    have hsq := riemannDiff_gJet_le (I := I) g₂ g₁ hEq hJet1 hJet2 hz (B i) v w
-    have hnorm : Real.sqrt (g₂.inner z
-          (riemannOp (cov := LeviCivita (I := I) g₁) z (B i) v w -
-            riemannOp (cov := LeviCivita (I := I) g₂) z (B i) v w)
-          (riemannOp (cov := LeviCivita (I := I) g₁) z (B i) v w -
-            riemannOp (cov := LeviCivita (I := I) g₂) z (B i) v w)) ≤
-        riemannDiffC Λ Λ' Λ'' * Real.sqrt (g₂.inner z (B i) (B i)) *
-          Real.sqrt (g₂.inner z v v) * Real.sqrt (g₂.inner z w w) :=
-      sqrt_le_of_sq_bound hCnn
-        (metric_inner_self_nonneg (I := I) (M := M') g₂ z (B i))
-        (metric_inner_self_nonneg (I := I) (M := M') g₂ z v)
-        (metric_inner_self_nonneg (I := I) (M := M') g₂ z w) hsq
-    rw [hBii i, Real.sqrt_one, mul_one] at hnorm
-    calc |g₂.inner z ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))
-            (B i)|
-        ≤ Real.sqrt (g₂.inner z
-              ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))
-              ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))) *
-            Real.sqrt (g₂.inner z (B i) (B i)) :=
-          SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g₂ z _ _
-      _ = Real.sqrt (g₂.inner z
-              ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))
-              ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))) := by
-          rw [hBii i, Real.sqrt_one, mul_one]
-      _ ≤ riemannDiffC Λ Λ' Λ'' * Real.sqrt (g₂.inner z v v) *
-            Real.sqrt (g₂.inner z w w) := by
-          rw [hval]
-          exact hnorm
-  rw [hsplit]
-  calc |∑ i : Fin (Module.finrank ℝ E),
-          g₂.inner z ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))
-            (B i)|
-      ≤ ∑ i : Fin (Module.finrank ℝ E),
-          |g₂.inner z ((ricciEndo (I := I) g₁ z v w - ricciEndo (I := I) g₂ z v w) (B i))
-            (B i)| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : Fin (Module.finrank ℝ E),
-          riemannDiffC Λ Λ' Λ'' * Real.sqrt (g₂.inner z v v) *
-            Real.sqrt (g₂.inner z w w) := Finset.sum_le_sum (fun i _ => hterm i)
-    _ = (Module.finrank ℝ E : ℝ) * riemannDiffC Λ Λ' Λ'' *
-          Real.sqrt (g₂.inner z v v) * Real.sqrt (g₂.inner z w w) := by
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-        ring
-
-theorem abs_ricciTensor_le_of_riemannOp_le
-    (g : SmoothRiemannianMetric I M') {z : M'} {Kr : ℝ}
-    (hKr : ∀ a b c : TangentSpace I z,
-      Real.sqrt (g.inner z (riemannOp (cov := LeviCivita (I := I) g) z a b c)
-          (riemannOp (cov := LeviCivita (I := I) g) z a b c)) ≤
-        Kr * Real.sqrt (g.inner z a a) * Real.sqrt (g.inner z b b) *
-          Real.sqrt (g.inner z c c))
-    (v w : TangentSpace I z) :
-    |ricciTensor (I := I) g z v w| ≤
-      (Module.finrank ℝ E : ℝ) * Kr * Real.sqrt (g.inner z v v) *
-        Real.sqrt (g.inner z w w) := by
-  classical
-  obtain ⟨B, hB⟩ := exists_orthoFrame_finrank (I := I) g z
-  have hBii : ∀ i, g.inner z (B i) (B i) = 1 := by
-    intro i
-    rw [hB i i, ite_eq_left rfl]
-  have hterm : ∀ i : Fin (Module.finrank ℝ E),
-      |g.inner z (riemannOp (cov := LeviCivita (I := I) g) z (B i) v w) (B i)| ≤
-        Kr * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) := by
-    intro i
-    have hbnd := hKr (B i) v w
-    rw [hBii i, Real.sqrt_one, mul_one] at hbnd
-    calc |g.inner z (riemannOp (cov := LeviCivita (I := I) g) z (B i) v w) (B i)|
-        ≤ Real.sqrt (g.inner z (riemannOp (cov := LeviCivita (I := I) g) z (B i) v w)
-              (riemannOp (cov := LeviCivita (I := I) g) z (B i) v w)) *
-            Real.sqrt (g.inner z (B i) (B i)) :=
-          SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g z _ _
-      _ = Real.sqrt (g.inner z (riemannOp (cov := LeviCivita (I := I) g) z (B i) v w)
-              (riemannOp (cov := LeviCivita (I := I) g) z (B i) v w)) := by
-          rw [hBii i, Real.sqrt_one, mul_one]
-      _ ≤ Kr * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) := hbnd
-  rw [ricciTensor_eq_orthonormal_trace (I := I) g z v w B hB]
-  calc |∑ i : Fin (Module.finrank ℝ E),
-          g.inner z (riemannOp (LeviCivita (I := I) g) z (B i) v w) (B i)|
-      ≤ ∑ i : Fin (Module.finrank ℝ E),
-          |g.inner z (riemannOp (LeviCivita (I := I) g) z (B i) v w) (B i)| :=
-        Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : Fin (Module.finrank ℝ E),
-          Kr * Real.sqrt (g.inner z v v) * Real.sqrt (g.inner z w w) :=
-        Finset.sum_le_sum (fun i _ => hterm i)
-    _ = (Module.finrank ℝ E : ℝ) * Kr * Real.sqrt (g.inner z v v) *
-          Real.sqrt (g.inner z w w) := by
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-        ring
-
-
 
 def ScalarCurvatureComparisonOfRicciBound (I : ModelWithCorners ℝ E H)
     (scalarC : ℝ → ℝ → ℝ) : Prop :=
@@ -336,134 +117,7 @@ def ScalarCurvatureComparisonOfRicciBound (I : ModelWithCorners ℝ E H)
     ∀ z ∈ K, |metricScalarAt (I := I) g₁ z - metricScalarAt (I := I) g₂ z| ≤
       scalarC eps Kb
 
-theorem abs_metricScalarAt_sub_le_of_jetBounds
-    {K : Set M'} (g₂ g₁ : SmoothRiemannianMetric I M') {Λ Λ' Λ'' Kb : ℝ}
-    (hEq : MetricUniformEquivalentOn (I := I) K g₂ g₁ Λ)
-    (hJet1 : MetricCovDerivOrderBoundOn (I := I) K 1 g₁ g₂ Λ')
-    (hJet2 : MetricCovDerivOrderBoundOn (I := I) K 2 g₁ g₂ Λ'')
-    {z : M'} (hz : z ∈ K)
-    (hKb : ∀ v w : TangentSpace I z,
-      |ricciTensor (I := I) g₂ z v w| ≤
-        Kb * Real.sqrt (g₂.inner z v v) * Real.sqrt (g₂.inner z w w)) :
-    |metricScalarAt (I := I) g₁ z - metricScalarAt (I := I) g₂ z| ≤
-      (Module.finrank ℝ E : ℝ) ^ 2 * Λ * riemannDiffC Λ Λ' Λ'' +
-        (Module.finrank ℝ E : ℝ) * (Λ - 1) * Kb := by
-  classical
-  have hL1 : (1 : ℝ) ≤ Λ := hEq.1
-  have hL0 : (0 : ℝ) < Λ := lt_of_lt_of_le zero_lt_one hL1
-  obtain ⟨μ, basis, hginv, hhinv, hμ0, hμΛ⟩ :=
-    exists_diagInv_of_metricUniformEquivalentOn (I := I) (K := K) (g := g₂) (h := g₁)
-      (C := Λ) hEq hz
-  have hginvGen : MetricInverseInBasis (I := I) g₂ z basis
-      (diagonalInvMetric
-        (fun _ : Fin (Module.finrank ℝ (TangentSpace I z)) => (1 : ℝ))) := hginv
-  have hhinvGen : MetricInverseInBasis (I := I) g₁ z basis
-      (diagonalInvMetric μ) := hhinv
-  have hON2 : ∀ i j : Fin (Module.finrank ℝ (TangentSpace I z)),
-      g₂.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
-    intro i j
-    have hh := (hginvGen i j).1
-    rw [sum_diagonalInvMetric_mul] at hh
-    simpa using hh
-  have hONd : ∀ i j : Fin (Module.finrank ℝ (TangentSpace I z)),
-      μ i * g₁.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
-    intro i j
-    have hh := (hhinvGen i j).1
-    rw [sum_diagonalInvMetric_mul] at hh
-    exact hh
-  have hBii : ∀ i, g₂.inner z (basis i) (basis i) = 1 := by
-    intro i
-    rw [hON2 i i, ite_eq_left rfl]
-  have hμlow : ∀ i, Λ⁻¹ ≤ μ i := by
-    intro i
-    have h1 := hONd i i
-    rw [ite_eq_left rfl] at h1
-    have h2 := (hEq.2 z hz (basis i)).2
-    rw [hBii i, mul_one] at h2
-    have h3 : 1 ≤ μ i * Λ := by nlinarith [hμ0 i]
-    rw [inv_le_iff_one_le_mul₀ hL0]
-    linarith
-  have hμabs : ∀ i, |μ i - 1| ≤ Λ - 1 := by
-    intro i
-    have hlow := hμlow i
-    have hhigh := hμΛ i
-    have hmul : 1 ≤ μ i * Λ := by
-      have := mul_le_mul_of_nonneg_right hlow hL0.le
-      rw [inv_mul_cancel₀ (ne_of_gt hL0)] at this
-      exact this
-    rw [abs_le]
-    constructor
-    · nlinarith [sq_nonneg (Λ - 1)]
-    · linarith
-  have hs2 : metricScalarAt (I := I) g₂ z =
-      ∑ i : Fin (Module.finrank ℝ (TangentSpace I z)),
-        ricciTensor (I := I) g₂ z (basis i) (basis i) :=
-    metricScalarAt_eq_sum_ricciTensor_orthonormal (I := I) g₂ basis hON2
-  have hs1 : metricScalarAt (I := I) g₁ z =
-      ∑ i : Fin (Module.finrank ℝ (TangentSpace I z)),
-        μ i * ricciTensor (I := I) g₁ z (basis i) (basis i) :=
-    metricScalarAt_eq_sum_ricciTensor_diagonal (I := I) g₁ basis μ hhinvGen
-  have hdiff : metricScalarAt (I := I) g₁ z - metricScalarAt (I := I) g₂ z =
-      ∑ i : Fin (Module.finrank ℝ (TangentSpace I z)),
-        (μ i * (ricciTensor (I := I) g₁ z (basis i) (basis i) -
-            ricciTensor (I := I) g₂ z (basis i) (basis i)) +
-          (μ i - 1) * ricciTensor (I := I) g₂ z (basis i) (basis i)) := by
-    rw [hs1, hs2, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i _ => by ring
-  have hterm : ∀ i : Fin (Module.finrank ℝ (TangentSpace I z)),
-      |μ i * (ricciTensor (I := I) g₁ z (basis i) (basis i) -
-          ricciTensor (I := I) g₂ z (basis i) (basis i)) +
-        (μ i - 1) * ricciTensor (I := I) g₂ z (basis i) (basis i)| ≤
-        Λ * ((Module.finrank ℝ E : ℝ) * riemannDiffC Λ Λ' Λ'') + (Λ - 1) * Kb := by
-    intro i
-    have hRic := ricciTensor_sub_le_of_jetBounds (I := I) g₂ g₁ hEq hJet1 hJet2 hz
-      (basis i) (basis i)
-    rw [hBii i, Real.sqrt_one, mul_one, mul_one] at hRic
-    have hRic2 := hKb (basis i) (basis i)
-    rw [hBii i, Real.sqrt_one, mul_one, mul_one] at hRic2
-    have hKb0 : 0 ≤ Kb := le_trans (abs_nonneg _) hRic2
-    have h1 : |μ i * (ricciTensor (I := I) g₁ z (basis i) (basis i) -
-        ricciTensor (I := I) g₂ z (basis i) (basis i))| ≤
-        Λ * ((Module.finrank ℝ E : ℝ) * riemannDiffC Λ Λ' Λ'') := by
-      rw [abs_mul, abs_of_nonneg (hμ0 i)]
-      exact mul_le_mul (hμΛ i) hRic (abs_nonneg _) hL0.le
-    have h2 : |(μ i - 1) * ricciTensor (I := I) g₂ z (basis i) (basis i)| ≤
-        (Λ - 1) * Kb := by
-      rw [abs_mul]
-      exact mul_le_mul (hμabs i) hRic2 (abs_nonneg _) (by linarith [hL1])
-    exact le_trans (abs_add_le _ _) (add_le_add h1 h2)
-  rw [hdiff]
-  calc |∑ i : Fin (Module.finrank ℝ (TangentSpace I z)),
-          (μ i * (ricciTensor (I := I) g₁ z (basis i) (basis i) -
-              ricciTensor (I := I) g₂ z (basis i) (basis i)) +
-            (μ i - 1) * ricciTensor (I := I) g₂ z (basis i) (basis i))|
-      ≤ ∑ i : Fin (Module.finrank ℝ (TangentSpace I z)),
-          |μ i * (ricciTensor (I := I) g₁ z (basis i) (basis i) -
-              ricciTensor (I := I) g₂ z (basis i) (basis i)) +
-            (μ i - 1) * ricciTensor (I := I) g₂ z (basis i) (basis i)| :=
-        Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : Fin (Module.finrank ℝ (TangentSpace I z)),
-          (Λ * ((Module.finrank ℝ E : ℝ) * riemannDiffC Λ Λ' Λ'') + (Λ - 1) * Kb) :=
-        Finset.sum_le_sum (fun i _ => hterm i)
-    _ = (Module.finrank ℝ E : ℝ) ^ 2 * Λ * riemannDiffC Λ Λ' Λ'' +
-          (Module.finrank ℝ E : ℝ) * (Λ - 1) * Kb := by
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-        have hn : (Module.finrank ℝ (TangentSpace I z) : ℝ) = (Module.finrank ℝ E : ℝ) := rfl
-        rw [hn]
-        ring
-
-
-theorem scalarCurvatureComparison :
-    ScalarCurvatureComparisonOfRicciBound.{u, uE, uH} I
-      (scalarComparisonC (Module.finrank ℝ E)) := by
-  intro N' _ _ _ _ _ g₁ g₂ K eps Kb heps0 heps1 _ hEq hJet1 hJet2 hRic z hz
-  have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := I) (M' := N') g₂ g₁
-    hEq hJet1 hJet2 hz (fun v w => hRic z hz v w)
-  exact hmain
-
 end General
-
-
 
 section Transport
 
@@ -475,8 +129,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 variable [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem modelComparison_scalar_sub_le_of_ricciBound
@@ -496,14 +148,14 @@ theorem modelComparison_scalar_sub_le_of_ricciBound
       scalarComparisonC (Module.finrank ℝ E) eps Kb := by
   let _ : SigmaCompactSpace (sourceOpen (I := I) F) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen I (sourceOpen (I := I) F).isOpen)
+      (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I (sourceOpen (I := I) F).isOpen)
   have horder := three_le_modelOrder heps0 heps1
   have hEq := modelComparison_metricUniformEquivalentOn (I := I) heps0.le (by linarith) C hs
   have hJet1 := modelComparison_metricCovDerivOrderBoundOn (I := I) C hs
     (a := 1) le_rfl (by omega)
   have hJet2 := modelComparison_metricCovDerivOrderBoundOn (I := I) C hs
     (a := 2) (by omega) (by omega)
-  have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := I)
+  have hmain := DifferentialGeometry.Geometry.Metric.Convergence.Curvature.abs_metricScalarAt_sub_le_of_jetBounds (I := I)
     (M' := ↥(sourceOpen (I := I) F))
     (witnessModelMetric (I := I) F h s) (witnessPullbackMetric (I := I) F ghat s)
     hEq hJet1 hJet2 hy hKb
@@ -513,7 +165,7 @@ theorem modelComparison_scalar_sub_le_of_ricciBound
       (ghat s) y
   have hmod : metricScalarAt (I := I) (witnessModelMetric (I := I) F h s) y =
       metricScalarAt (I := I) (h s) (y : N) :=
-    metricScalarAt_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y
+    RicciRestriction.metricScalarAt_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y
   rw [hsrc, hmod] at hmain
   exact hmain
 
@@ -528,9 +180,9 @@ theorem modelComparison_scalar_sub_le_of_riemannBound
     {Kb : ℝ} (hKb0 : 0 ≤ Kb)
     (hKb : ∀ a b c : TangentSpace I y,
       (witnessModelMetric (I := I) F h s).inner y
-          (riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
+          (riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessModelMetric (I := I) F h s))
             y a b c)
-          (riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
+          (riemannOp (cov := leviCivitaConnection (I := I) (witnessModelMetric (I := I) F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (I := I) (witnessModelMetric (I := I) F h s))
             y a b c) ≤
         Kb * (witnessModelMetric (I := I) F h s).inner y a a *
           (witnessModelMetric (I := I) F h s).inner y b b *
@@ -541,10 +193,10 @@ theorem modelComparison_scalar_sub_le_of_riemannBound
         ((Module.finrank ℝ E : ℝ) * Real.sqrt Kb) := by
   refine modelComparison_scalar_sub_le_of_ricciBound (I := I) heps0 heps1 C hs hy ?_
   intro v w
-  refine abs_ricciTensor_le_of_riemannOp_le (I := I) (witnessModelMetric (I := I) F h s)
+  refine DifferentialGeometry.Geometry.Metric.Convergence.Curvature.abs_ricciTensor_le_of_riemannOp_le (I := I) (witnessModelMetric (I := I) F h s)
     ?_ v w
   intro a b c
-  refine sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb)
+  refine sqrt_le_mul_sqrt_of_le_sq_mul (Real.sqrt_nonneg Kb)
     (metric_inner_self_nonneg (I := I) (witnessModelMetric (I := I) F h s) y a)
     (metric_inner_self_nonneg (I := I) (witnessModelMetric (I := I) F h s) y b)
     (metric_inner_self_nonneg (I := I) (witnessModelMetric (I := I) F h s) y c) ?_
@@ -555,4 +207,4 @@ end Transport
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

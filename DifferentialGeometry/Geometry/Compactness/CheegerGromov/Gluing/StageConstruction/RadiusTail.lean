@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Diagonal
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Injectivity
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.LocalDiffeomorphism
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.InjectivityHigherRegularity
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Injectivity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.InjectivityHigherRegularity
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.LocalDiffeomorphism
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Diagonal
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction.Diagonal
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -12,38 +15,38 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction
 
-open Set Filter Topology Bundle Manifold
-open scoped ContDiff Manifold Topology
+
+open Set Filter _root_.Topology _root_.Bundle _root_.Manifold
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 noncomputable def stageMapCast
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (k l K L' : Nat) (hk : L.φ k = K) (hl : L.φ l = L')
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) :
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X) :
     (X.obj K).M → (X.obj L').M := by
   subst K
   subst L'
-  exact stageComparisonMap inp P L s hs k l (chart := chart)
+  exact StageComparison.stageComparisonMap inp P L s hs k l (chart := chart)
 
 private theorem cast_geom
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (k l K L' : Nat) (hk : L.φ k = K) (hl : L.φ l = L') (R : Real)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X :=
+      NormalCoordinates.c2RadiusNormalChartFamily (I := I) X)
     (hgeom :
       let Yk := X.obj (L.φ k)
       let Yl := X.obj (L.φ l)
@@ -60,12 +63,12 @@ private theorem cast_geom
       letI : MetricSpace Yk.M := (P (L.φ k)).ms
       letI : MetricSpace Yl.M := (P (L.φ l)).ms
       IsLocalDiffeomorphOn I I (∞ : WithTop ℕ∞)
-          (stageComparisonMap inp P L s hs k l (chart := chart))
+          (StageComparison.stageComparisonMap inp P L s hs k l (chart := chart))
           (Metric.closedBall Yk.basepoint R) ∧
         Set.InjOn
-          (stageComparisonMap inp P L s hs k l (chart := chart))
+          (StageComparison.stageComparisonMap inp P L s hs k l (chart := chart))
           (Metric.closedBall Yk.basepoint R) ∧
-        stageComparisonMap inp P L s hs k l
+        StageComparison.stageComparisonMap inp P L s hs k l
             Yk.basepoint (chart := chart) =
           Yl.basepoint) :
     let YK := X.obj K
@@ -98,11 +101,11 @@ private theorem cast_geom
   simpa only [stageMapCast] using hgeom
 
 private theorem cast_local
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P) (s : Real) (hs : 0 ≤ s)
     (k l K L' : Nat) (hk : L.φ k = K) (hl : L.φ l = L') (R : Real)
-    (chart : NormalChartFamily (I := I) X)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hgeom :
       let Yk := X.obj (L.φ k)
       let Yl := X.obj (L.φ l)
@@ -119,9 +122,9 @@ private theorem cast_local
       letI : MetricSpace Yk.M := (P (L.φ k)).ms
       letI : MetricSpace Yl.M := (P (L.φ l)).ms
       IsLocalDiffeomorphOn I I (∞ : WithTop ℕ∞)
-          (stageComparisonMap inp P L s hs k l (chart := chart))
+          (StageComparison.stageComparisonMap inp P L s hs k l (chart := chart))
           (Metric.closedBall Yk.basepoint R) ∧
-        stageComparisonMap inp P L s hs k l
+        StageComparison.stageComparisonMap inp P L s hs k l
             Yk.basepoint (chart := chart) =
           Yl.basepoint) :
     let YK := X.obj K
@@ -150,10 +153,10 @@ private theorem cast_local
   simpa only [stageMapCast] using hgeom
 
 theorem HasRadiusTailOn.local_tail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (chart : NormalChartFamily (I := I) X)
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (chart : NormalCoordinates.NormalChartFamily (I := I) X)
     (hseed : HasStageSeedOn inp P L0 chart)
     (psi : Nat → Nat) (q : Nat)
     (htail : HasRadiusTailOn inp P L0 chart hseed psi q)
@@ -164,13 +167,13 @@ theorem HasRadiusTailOn.local_tail
         (hindex : ∀ n,
           (((L0.subseq S.sigma_strict).subseq
             (d.phi_strict.comp hrho)).φ n) = psi (q + n)),
-      HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
+      StageComparison.HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
           (Nat.cast_nonneg q) (d.phi ∘ rho) (d.phi_strict.comp hrho)
           chart d.V d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf ∧
         ∃ (N : Nat) (hNq : q ≤ N), ∀ (k : Nat) (hk : N ≤ k)
           (l : Nat) (hl : N ≤ l),
         let Xpsi := X.subseq psi
-        let Ppsi : ∀ n : Nat, ProperMetricOn (I := I) (Xpsi.obj n) :=
+        let Ppsi : ∀ n : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (Xpsi.obj n) :=
           fun n => P (psi n)
         let Yk := Xpsi.obj k
         let Yl := Xpsi.obj l
@@ -214,12 +217,12 @@ theorem HasRadiusTailOn.local_tail
     (Nat.cast_nonneg q) (d.phi ∘ rho) (d.phi_strict.comp hrho)
       chart d.V d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf R hRq
   rcases hstage with ⟨hdata, hmetric, hjets, hbase⟩
-  dsimp only [HasStageBaseTail] at hbase
+  dsimp only [StageComparison.HasStageBaseTail] at hbase
   obtain ⟨Nbase, hbase⟩ := eventually_atTop.mp hbase
   let Nt := max Nloc Nbase
   refine ⟨rho, hrho, hindex, ?_, q + Nt, Nat.le_add_right q Nt, ?_⟩
   · exact ⟨hdata, hmetric, hjets, by
-      dsimp only [HasStageBaseTail]
+      dsimp only [StageComparison.HasStageBaseTail]
       exact eventually_atTop.mpr ⟨Nbase, hbase⟩⟩
   intro k hk l hl
   have hkq : q ≤ k := (Nat.le_add_right q Nt).trans hk
@@ -240,15 +243,15 @@ theorem HasRadiusTailOn.local_tail
     (k - q) (l - q) (psi k) (psi l) hki hli R chart
   dsimp only
   exact ⟨by
-    simpa only [Lq, Lbase, NetLimitData.hatSourceBall] using hloc0,
+    simpa only [Lq, Lbase, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall] using hloc0,
     by simpa only [Lq, Lbase] using hbase0⟩
 
 theorem HasRadiusTailOn.geom_tail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (inp : MetricCompactness.MetricCompactSeedWithDivisor (I := I) X)
+    (d : BoundedGeometry.NormalChart.BoundedGeometryNormalChartData (I := I) X inp.decay)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -264,13 +267,13 @@ theorem HasRadiusTailOn.geom_tail
         (hindex : ∀ n,
           (((L0.subseq S.sigma_strict).subseq
             (a.phi_strict.comp hrho)).φ n) = psi (q + n)),
-      HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
+      StageComparison.HasStageJetConvergenceOn inp P (L0.subseq S.sigma_strict)
           (Nat.cast_nonneg q) (a.phi ∘ rho) (a.phi_strict.comp hrho)
           d.chart a.V a.U a.C0 a.C1 a.aInf a.Jinf a.Jbarinf a.gInf ∧
         ∃ (N : Nat) (hNq : q ≤ N), ∀ (k : Nat) (hk : N ≤ k)
           (l : Nat) (hl : N ≤ l),
         let Xpsi := X.subseq psi
-        let Ppsi : ∀ n : Nat, ProperMetricOn (I := I) (Xpsi.obj n) :=
+        let Ppsi : ∀ n : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (Xpsi.obj n) :=
           fun n => P (psi n)
         let Yk := Xpsi.obj k
         let Yl := Xpsi.obj l
@@ -327,12 +330,12 @@ theorem HasRadiusTailOn.geom_tail
       hcomplete hconn a.V a.U a.C0 a.C1 a.aInf a.Jinf a.Jbarinf a.gInf
       hstage R0 R1 hroom hR1q
   rcases hstage with ⟨hdata, hmetric, hjets, hbase⟩
-  dsimp only [HasStageBaseTail] at hbase
+  dsimp only [StageComparison.HasStageBaseTail] at hbase
   obtain ⟨Nbase, hbase⟩ := eventually_atTop.mp hbase
   let Nt := max Nloc (max Ninj Nbase)
   refine ⟨rho, hrho, hindex, ?_, q + Nt, Nat.le_add_right q Nt, ?_⟩
   · exact ⟨hdata, hmetric, hjets, by
-      dsimp only [HasStageBaseTail]
+      dsimp only [StageComparison.HasStageBaseTail]
       exact eventually_atTop.mpr ⟨Nbase, hbase⟩⟩
   intro k hk l hl
   have hkq : q ≤ k := (Nat.le_add_right q Nt).trans hk
@@ -364,15 +367,15 @@ theorem HasRadiusTailOn.geom_tail
       (chart := d.chart)
   dsimp only
   exact ⟨by
-    simpa only [Lq, Lbase, NetLimitData.hatSourceBall] using hloc0,
-    by simpa only [Lq, Lbase, NetLimitData.hatSourceBall] using hinj0,
+    simpa only [Lq, Lbase, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall] using hloc0,
+    by simpa only [Lq, Lbase, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall] using hinj0,
     by simpa only [Lq, Lbase] using hbase0⟩
 
 theorem HasRadiusTail.geom_tail
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L0 : NetLimitData inp.decay inp.D P)
-    (hcomplete : ∀ j, MetricComplete (I := I) (X.obj j))
+    (inp : MetricCompactness.MetricCompactnessAssumptions (I := I) X)
+    (P : ∀ k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L0 : Covering.GoodCovering.Sequence.NetLimitData inp.decay inp.D P)
+    (hcomplete : ∀ j, CheegerGromov.Pointed.MetricComplete (I := I) (X.obj j))
     (hconn : ∀ j,
       letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
       ConnectedSpace (X.obj j).M)
@@ -388,13 +391,13 @@ theorem HasRadiusTail.geom_tail
         (hindex : ∀ n,
           (((L0.subseq S.sigma_strict).subseq
             (d.phi_strict.comp hrho)).φ n) = psi (q + n)),
-      HasStageJetConvergence inp P (L0.subseq S.sigma_strict)
+      StageComparison.HasStageJetConvergence inp P (L0.subseq S.sigma_strict)
           (Nat.cast_nonneg q) (d.phi ∘ rho) (d.phi_strict.comp hrho)
           d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf ∧
         ∃ (N : Nat) (hNq : q ≤ N), ∀ (k : Nat) (hk : N ≤ k)
           (l : Nat) (hl : N ≤ l),
         let Xpsi := X.subseq psi
-        let Ppsi : ∀ n : Nat, ProperMetricOn (I := I) (Xpsi.obj n) :=
+        let Ppsi : ∀ n : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (Xpsi.obj n) :=
           fun n => P (psi n)
         let Yk := Xpsi.obj k
         let Yl := Xpsi.obj l
@@ -449,12 +452,12 @@ theorem HasRadiusTail.geom_tail
       hcomplete hconn d.U d.C0 d.C1 d.aInf d.Jinf d.Jbarinf d.gInf
       R0 R1 hroom hR1q
   rcases hstage with ⟨_hdata, _hmetric, _hjets, hbase⟩
-  dsimp only [HasStageBaseTail] at hbase
+  dsimp only [StageComparison.HasStageBaseTail] at hbase
   obtain ⟨Nbase, hbase⟩ := eventually_atTop.mp hbase
   let Nt := max Nloc (max Ninj Nbase)
   refine ⟨rho, hrho, hindex, ?_, q + Nt, Nat.le_add_right q Nt, ?_⟩
   · exact ⟨_hdata, _hmetric, _hjets, by
-      dsimp only [HasStageBaseTail]
+      dsimp only [StageComparison.HasStageBaseTail]
       exact eventually_atTop.mpr ⟨Nbase, hbase⟩⟩
   intro k hk l hl
   have hkq : q ≤ k := (Nat.le_add_right q Nt).trans hk
@@ -480,10 +483,10 @@ theorem HasRadiusTail.geom_tail
     (k - q) (l - q) (psi k) (psi l) hki hli R0
   dsimp only
   exact ⟨by
-    simpa only [Lq, Lbase, NetLimitData.hatSourceBall] using hloc0,
-    by simpa only [Lq, Lbase, NetLimitData.hatSourceBall] using hinj0,
+    simpa only [Lq, Lbase, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall] using hloc0,
+    by simpa only [Lq, Lbase, Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall] using hinj0,
     by
       convert hbase0 using 1 <;> rfl⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageConstruction

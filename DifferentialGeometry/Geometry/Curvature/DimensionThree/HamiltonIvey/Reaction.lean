@@ -1,14 +1,15 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
-import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
-import DifferentialGeometry.Analysis.Convex.SupportFunction
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
+public import DifferentialGeometry.Analysis.Convex.SupportFunctionDerivative
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.SectionalReactionInequalities
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,23 +17,19 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
-open DifferentialGeometry.Dim3Reaction
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators NNReal
+open DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators NNReal
 open scoped Matrix.Norms.Frobenius
-
-def hamiltonIveyMatrixReaction (A : Matrix (Fin 3) (Fin 3) Real) :
-    Matrix (Fin 3) (Fin 3) Real :=
-  2 • (A * A + A.adjugate)
 
 def hamiltonIveyMatrixReactionEuclidean
     (A : EuclideanSpace ℝ (Fin 3 × Fin 3)) :
     EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   matrixToEuclidean (hamiltonIveyMatrixReaction (euclideanToMatrix A))
 
-private lemma diagProduct_erase (l1 l2 l3 : ℝ) (i : Fin 3) :
+lemma prod_erase_eq_ite (l1 l2 l3 : ℝ) (i : Fin 3) :
     (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase i, ![l1, l2, l3] j) =
       (if i = 0 then l2 * l3 else if i = 1 then l1 * l3 else l1 * l2) := by
   fin_cases i
@@ -59,7 +56,7 @@ theorem hamiltonIveyMatrixReaction_diagonal
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.diagonal, Matrix.mul_apply] <;>
-    simp [diagProduct_erase, Fin.reduceEq, ↓reduceIte] <;> ring
+    simp [prod_erase_eq_ite, Fin.reduceEq, ↓reduceIte] <;> ring
 
 private lemma small_order_ge
     (a b a' b' : Real) (hab : b ≤ a)
@@ -312,7 +309,6 @@ private lemma concave {K tau t : Real} (hK : 0 < K) (htau : 0 <= tau) (ht : 0 <=
   rw [hconv1, hconv2]
   linarith [hmain]
 
-
 private lemma scalarBarrier_ineq_small
     {K tau : Real} (hK : 0 < K) (htau : 0 <= tau)
     (S S' : Real) (hSb : scalarSectionalLowerBarrier3 K tau <= S) (hS' : 0 <= S') (hS'ge : 4 * S ^ 2 / 3 <= S') :
@@ -468,9 +464,9 @@ private lemma barrier_ineq_small
         (l1 := l1) (l2 := l2) (l3 := l3) (K := K) (τ := tau)
         h21 h32 hl3 hK hden hboundary
       simpa [S', X, X', reactionSectionalSum3, reactionPinchHeight3,
-        DifferentialGeometry.Dim3Reaction.sectionalReaction12,
-        DifferentialGeometry.Dim3Reaction.sectionalReaction13,
-        DifferentialGeometry.Dim3Reaction.sectionalReaction23] using hmain
+        DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12,
+        DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13,
+        DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23] using hmain
     have hg_deriv : HasDerivAt g (S' - (Real.log (X / K) + Real.log (1 + 2 * K * tau) - 2) * X' -
         X * (2 * K / (1 + 2 * K * tau))) 0 := by
       have hBderiv := hasDerivAt_barrier_comp (K := K) (τ := tau) (X := X) (X' := X') hK htau hX
@@ -518,15 +514,14 @@ private lemma barrier_ineq_small
       ring_nf at hB' ⊢
       exact hB'
 
-
 private lemma reactionDiagonal_trace (l1 l2 l3 : ℝ) :
     (hamiltonIveyMatrixReaction (Matrix.diagonal ![l1, l2, l3])).trace =
       reactionSectionalSum3 l1 l2 l3 := by
   rw [hamiltonIveyMatrixReaction_diagonal]
   unfold reactionSectionalSum3
-  simp [DifferentialGeometry.Dim3Reaction.sectionalReaction12,
-    DifferentialGeometry.Dim3Reaction.sectionalReaction13,
-    DifferentialGeometry.Dim3Reaction.sectionalReaction23, Fin.sum_univ_three]
+  simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13,
+    DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23, Fin.sum_univ_three]
 
 private lemma diagonal_add_smul_reaction
     (l1 l2 l3 t : ℝ) :
@@ -610,9 +605,9 @@ private theorem hamiltonIveyConvexMatrixRegion_reaction_small_time_diagonal
   let X : ℝ := max (-l3) 0
   have hS'eq : S' = 2 * (l1 ^ 2 + l2 * l3) + 2 * (l2 ^ 2 + l1 * l3) + 2 * (l3 ^ 2 + l1 * l2) := by
     dsimp [S', reactionSectionalSum3]
-    simp [DifferentialGeometry.Dim3Reaction.sectionalReaction12,
-      DifferentialGeometry.Dim3Reaction.sectionalReaction13,
-      DifferentialGeometry.Dim3Reaction.sectionalReaction23]
+    simp [DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction12,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction13,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.sectionalReaction23]
   have hmin0 : minimumRayleighQuotient3 D = l3 := by
     dsimp [D]
     exact minimumRayleighQuotient3_diagonal_eq_last l1 l2 l3 h21 h32
@@ -1046,201 +1041,19 @@ theorem hamiltonIveyConvexMatrixRegionEuclidean_fiber_tangent
 
 def curvatureOperatorMatrixOfRicci (R : Fin 3 → Fin 3 → ℝ) :
     Matrix (Fin 3) (Fin 3) ℝ :=
-  fun i j => rm R (bivectorIndex3 i).1 (bivectorIndex3 i).2 (bivectorIndex3 j).2 (bivectorIndex3 j).1
+  fun i j => rm R (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2 (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1
 
 lemma curvatureOperatorReactionMatrix_eq_hamiltonIveyMatrixReaction
     (R : Fin 3 → Fin 3 → ℝ) (hR : ∀ i j, R i j = R j i) :
-    (fun i j : Fin 3 => -2 * Bsharp R (bivectorIndex3 i).1 (bivectorIndex3 i).2
-        (bivectorIndex3 j).2 (bivectorIndex3 j).1) =
+    (fun i j : Fin 3 => -2 * Bsharp R (Analysis.LinearAlgebra.bivectorIndex3 i).1 (Analysis.LinearAlgebra.bivectorIndex3 i).2
+        (Analysis.LinearAlgebra.bivectorIndex3 j).2 (Analysis.LinearAlgebra.bivectorIndex3 j).1) =
       hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Bsharp, Bt, rm, curvatureOperatorMatrixOfRicci, hamiltonIveyMatrixReaction, Matrix.mul_apply,
-      Matrix.adjugate_apply, bivectorIndex3, kd, sc, Fin.sum_univ_three,
+      Matrix.adjugate_apply, Analysis.LinearAlgebra.bivectorIndex3, kd, sc, Fin.sum_univ_three,
       Matrix.det_fin_three, Matrix.updateRow_apply,
       hR] <;> ring
-
-private lemma euclid_norm_le_of_entry_le {D : Matrix (Fin 3) (Fin 3) ℝ} {C : ℝ} (hC : 0 ≤ C)
-    (hD : ∀ i j, |D i j| ≤ C) : ‖matrixToEuclidean D‖ ≤ 3 * C := by
-  rw [matrixToEuclidean_norm, Matrix.frobenius_norm_def, ← Real.sqrt_eq_rpow]
-  rw [← Real.sqrt_sq (by positivity : 0 ≤ 3 * C)]
-  apply Real.sqrt_le_sqrt
-  calc
-      (∑ i, ∑ j, ‖D i j‖ ^ (2 : ℝ)) = ∑ i, ∑ j, ‖D i j‖ ^ 2 := by
-        simp_rw [Real.rpow_two]
-    _ = ∑ ij : Fin 3 × Fin 3, ‖D ij.1 ij.2‖ ^ 2 := by
-        rw [← Finset.sum_product', Finset.univ_product_univ]
-    _ ≤ ∑ ij : Fin 3 × Fin 3, C ^ 2 := by
-        apply Finset.sum_le_sum
-        intro ij hij
-        exact pow_le_pow_left₀ (by positivity) (by simpa [abs_of_nonneg] using hD ij.1 ij.2) 2
-    _ = (3 * C) ^ 2 := by
-        simp [Finset.sum_const, Finset.card_univ]
-        ring
-
-private lemma matrix_product_entry_sub_abs_le
-    (A B : Matrix (Fin 3) (Fin 3) ℝ) (R : ℝ) (hR : 0 ≤ R)
-    (hA : ‖matrixToEuclidean A‖ ≤ R) (hB : ‖matrixToEuclidean B‖ ≤ R)
-    (p q r s : Fin 3) :
-    |A p q * A r s - B p q * B r s| ≤ 2 * R * ‖matrixToEuclidean (A - B)‖ := by
-  have h1 : |A p q - B p q| ≤ ‖matrixToEuclidean (A - B)‖ := by
-    have h := euclid_entry_le_norm (matrixToEuclidean (A - B)) (p, q)
-    simpa [matrixToEuclidean_sub] using h
-  have h2 : |A r s| ≤ R := by
-    have h := euclid_entry_le_norm (matrixToEuclidean A) (r, s)
-    simpa using le_trans h hA
-  have h3 : |B p q| ≤ R := by
-    have h := euclid_entry_le_norm (matrixToEuclidean B) (p, q)
-    simpa using le_trans h hB
-  have h4 : |A r s - B r s| ≤ ‖matrixToEuclidean (A - B)‖ := by
-    have h := euclid_entry_le_norm (matrixToEuclidean (A - B)) (r, s)
-    simpa [matrixToEuclidean_sub] using h
-  calc
-    |A p q * A r s - B p q * B r s| ≤
-        |A p q * A r s - B p q * A r s| + |B p q * A r s - B p q * B r s| := by
-      simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-        abs_sub_le (A p q * A r s) (B p q * A r s) (B p q * B r s)
-    _ = |A p q - B p q| * |A r s| + |B p q| * |A r s - B r s| := by
-      rw [← sub_mul, ← mul_sub, abs_mul, abs_mul]
-    _ ≤ ‖matrixToEuclidean (A - B)‖ * R + R * ‖matrixToEuclidean (A - B)‖ := by
-      exact add_le_add (mul_le_mul h1 h2 (abs_nonneg _) (norm_nonneg _))
-        (mul_le_mul h3 h4 (abs_nonneg _) hR)
-    _ = 2 * R * ‖matrixToEuclidean (A - B)‖ := by ring
-
-private lemma two_monomial_sub_abs_le (x1 x2 y1 y2 z1 z2 w1 w2 : ℝ) :
-    |(x1 * x2 - y1 * y2) - (z1 * z2 - w1 * w2)| ≤
-      |x1 * x2 - z1 * z2| + |y1 * y2 - w1 * w2| := by
-  have h : (x1 * x2 - y1 * y2) - (z1 * z2 - w1 * w2) =
-      (x1 * x2 - z1 * z2) - (y1 * y2 - w1 * w2) := by ring
-  rw [h]
-  simpa [sub_zero, abs_neg, abs_sub_comm] using
-    (abs_sub_le (x1 * x2 - z1 * z2) (0 : ℝ) (y1 * y2 - w1 * w2))
-
-private lemma two_monomial_sub_abs_le' (x1 x2 y1 y2 z1 z2 w1 w2 : ℝ) :
-    |-(x1 * x2) + y1 * y2 - (-(z1 * z2) + w1 * w2)| ≤
-      |x1 * x2 - z1 * z2| + |y1 * y2 - w1 * w2| := by
-  have h : -(x1 * x2) + y1 * y2 - (-(z1 * z2) + w1 * w2) =
-      (y1 * y2 - x1 * x2) - (w1 * w2 - z1 * z2) := by ring
-  rw [h]
-  simpa [add_comm] using two_monomial_sub_abs_le y1 y2 x1 x2 w1 w2 z1 z2
-
-private lemma matrix_adjugate_sub_norm_le
-    (A B : Matrix (Fin 3) (Fin 3) ℝ) (R : ℝ) (hR : 0 ≤ R)
-    (hA : ‖matrixToEuclidean A‖ ≤ R) (hB : ‖matrixToEuclidean B‖ ≤ R) :
-    ‖matrixToEuclidean (A.adjugate - B.adjugate)‖ ≤
-      12 * R * ‖matrixToEuclidean (A - B)‖ := by
-  have hnorm : ‖matrixToEuclidean (A.adjugate - B.adjugate)‖ ≤
-      3 * (4 * R * ‖matrixToEuclidean (A - B)‖) := by
-    apply euclid_norm_le_of_entry_le
-    · positivity
-    · intro i j
-      simp_rw [Matrix.adjugate_fin_three]
-      fin_cases i <;> fin_cases j <;> simp
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 1 1 2 2
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 1 2 2 1
-        have h := two_monomial_sub_abs_le (A 1 1) (A 2 2) (A 1 2) (A 2 1)
-          (B 1 1) (B 2 2) (B 1 2) (B 2 1)
-        nlinarith
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 2 2 1
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 1 2 2
-        have h := two_monomial_sub_abs_le' (A 0 1) (A 2 2) (A 0 2) (A 2 1)
-          (B 0 1) (B 2 2) (B 0 2) (B 2 1)
-        nlinarith
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 1 1 2
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 2 1 1
-        have h := two_monomial_sub_abs_le (A 0 1) (A 1 2) (A 0 2) (A 1 1)
-          (B 0 1) (B 1 2) (B 0 2) (B 1 1)
-        nlinarith
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 1 2 2 0
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 1 0 2 2
-        have h := two_monomial_sub_abs_le' (A 1 0) (A 2 2) (A 1 2) (A 2 0)
-          (B 1 0) (B 2 2) (B 1 2) (B 2 0)
-        nlinarith
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 0 2 2
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 2 2 0
-        have h := two_monomial_sub_abs_le (A 0 0) (A 2 2) (A 0 2) (A 2 0)
-          (B 0 0) (B 2 2) (B 0 2) (B 2 0)
-        nlinarith
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 2 1 0
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 0 1 2
-        have h := two_monomial_sub_abs_le' (A 0 0) (A 1 2) (A 0 2) (A 1 0)
-          (B 0 0) (B 1 2) (B 0 2) (B 1 0)
-        nlinarith
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 1 0 2 1
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 1 1 2 0
-        have h := two_monomial_sub_abs_le (A 1 0) (A 2 1) (A 1 1) (A 2 0)
-          (B 1 0) (B 2 1) (B 1 1) (B 2 0)
-        nlinarith
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 1 2 0
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 0 2 1
-        have h := two_monomial_sub_abs_le' (A 0 0) (A 2 1) (A 0 1) (A 2 0)
-          (B 0 0) (B 2 1) (B 0 1) (B 2 0)
-        nlinarith
-      · have h1 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 0 1 1
-        have h2 := matrix_product_entry_sub_abs_le A B R hR hA hB 0 1 1 0
-        have h := two_monomial_sub_abs_le (A 0 0) (A 1 1) (A 0 1) (A 1 0)
-          (B 0 0) (B 1 1) (B 0 1) (B 1 0)
-        nlinarith
-  nlinarith [hnorm]
-
-private lemma matrix_square_sub_norm_le
-    (A B : Matrix (Fin 3) (Fin 3) ℝ) (R : ℝ)
-    (hA : ‖matrixToEuclidean A‖ ≤ R) (hB : ‖matrixToEuclidean B‖ ≤ R) :
-    ‖matrixToEuclidean (A * A - B * B)‖ ≤ 2 * R * ‖matrixToEuclidean (A - B)‖ := by
-  have hident : A * A - B * B = A * (A - B) + (A - B) * B := by
-    ext i j
-    simp [Matrix.mul_apply, sub_mul, mul_sub]
-  calc
-    ‖matrixToEuclidean (A * A - B * B)‖ = ‖matrixToEuclidean (A * (A - B) + (A - B) * B)‖ := by
-      rw [hident]
-    _ ≤ ‖matrixToEuclidean (A * (A - B))‖ + ‖matrixToEuclidean ((A - B) * B)‖ := by
-      rw [matrixToEuclidean_add]
-      exact norm_add_le _ _
-    _ ≤ ‖matrixToEuclidean A‖ * ‖matrixToEuclidean (A - B)‖ +
-        ‖matrixToEuclidean (A - B)‖ * ‖matrixToEuclidean B‖ := by
-      exact add_le_add (matrixToEuclidean_mul_norm_le A (A - B))
-        (matrixToEuclidean_mul_norm_le (A - B) B)
-    _ ≤ R * ‖matrixToEuclidean (A - B)‖ + ‖matrixToEuclidean (A - B)‖ * R := by
-      have h1 : ‖matrixToEuclidean A‖ * ‖matrixToEuclidean (A - B)‖ ≤
-          R * ‖matrixToEuclidean (A - B)‖ :=
-        mul_le_mul_of_nonneg_right hA (norm_nonneg _)
-      have h2 : ‖matrixToEuclidean (A - B)‖ * ‖matrixToEuclidean B‖ ≤
-          ‖matrixToEuclidean (A - B)‖ * R :=
-        mul_le_mul_of_nonneg_left hB (norm_nonneg _)
-      exact add_le_add h1 h2
-    _ = 2 * R * ‖matrixToEuclidean (A - B)‖ := by ring
-
-private lemma hamiltonIveyMatrixReaction_sub_norm_le
-    (A B : Matrix (Fin 3) (Fin 3) ℝ) (R : ℝ) (hR : 0 ≤ R)
-    (hA : ‖matrixToEuclidean A‖ ≤ R) (hB : ‖matrixToEuclidean B‖ ≤ R) :
-    ‖matrixToEuclidean (hamiltonIveyMatrixReaction A - hamiltonIveyMatrixReaction B)‖ ≤
-      28 * R * ‖matrixToEuclidean (A - B)‖ := by
-  have hsq := matrix_square_sub_norm_le A B R hA hB
-  have hadj := matrix_adjugate_sub_norm_le A B R hR hA hB
-  have hsum : matrixToEuclidean (A * A - B * B + (A.adjugate - B.adjugate)) =
-      matrixToEuclidean (A * A - B * B) + matrixToEuclidean (A.adjugate - B.adjugate) := by
-    exact matrixToEuclidean_add (A * A - B * B) (A.adjugate - B.adjugate)
-  have hnorm : ‖matrixToEuclidean (A * A - B * B + (A.adjugate - B.adjugate))‖ ≤
-      2 * R * ‖matrixToEuclidean (A - B)‖ + 12 * R * ‖matrixToEuclidean (A - B)‖ := by
-    rw [hsum]
-    exact (norm_add_le (matrixToEuclidean (A * A - B * B))
-      (matrixToEuclidean (A.adjugate - B.adjugate))).trans (add_le_add hsq hadj)
-  calc
-    ‖matrixToEuclidean (hamiltonIveyMatrixReaction A - hamiltonIveyMatrixReaction B)‖ = ‖
-        matrixToEuclidean ((2 : ℝ) • (A * A - B * B + (A.adjugate - B.adjugate)))‖ := by
-      congr 1
-      ext ij
-      unfold hamiltonIveyMatrixReaction
-      simp only [matrixToEuclidean, WithLp.ofLp_toLp, Matrix.sub_apply, Matrix.smul_apply,
-        Matrix.add_apply, smul_eq_mul]
-      ring
-    _ = 2 * ‖matrixToEuclidean (A * A - B * B + (A.adjugate - B.adjugate))‖ := by
-      rw [matrixToEuclidean_smul (2 : ℝ)]
-      rw [norm_smul]
-      norm_num
-    _ ≤ 2 * (2 * R * ‖matrixToEuclidean (A - B)‖ + 12 * R * ‖matrixToEuclidean (A - B)‖) := by
-      exact mul_le_mul_of_nonneg_left hnorm (by norm_num)
-    _ = 28 * R * ‖matrixToEuclidean (A - B)‖ := by ring
 
 private lemma hamiltonIveyMatrixReactionEuclidean_sub_norm_le
     (a b : EuclideanSpace ℝ (Fin 3 × Fin 3))
@@ -1257,7 +1070,7 @@ private lemma hamiltonIveyMatrixReactionEuclidean_sub_norm_le
     simpa [euclideanToMatrix_norm_eq] using hb
   have hmain : ‖matrixToEuclidean (hamiltonIveyMatrixReaction A - hamiltonIveyMatrixReaction B)‖ ≤
       28 * R * ‖matrixToEuclidean (A - B)‖ :=
-    hamiltonIveyMatrixReaction_sub_norm_le A B R hR hA hB
+    norm_hamiltonIveyMatrixReaction_sub_le A B R hR hA hB
   have hdiff : matrixToEuclidean (A - B) = a - b := by
     dsimp [A, B]
     rw [matrixToEuclidean_sub]
@@ -1318,11 +1131,6 @@ private lemma hamiltonIveyConvexBarrier_eq_scalarLower_at_feasible_point
     simpa [hEq] using hbar_le
   rw [max_eq_left hbarsc]
 
-private lemma barrier_ge_scalar (K τ X : ℝ) :
-    scalarSectionalLowerBarrier3 K τ ≤ hamiltonIveyConvexBarrier K τ X := by
-  unfold hamiltonIveyConvexBarrier
-  exact le_max_left _ _
-
 private lemma support_formula_le_at_feasible_point
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
     {ν : Fin 3 → ℝ} (hν : Antitone ν) (hν0 : ν 0 < 0)
@@ -1335,7 +1143,7 @@ private lemma support_formula_le_at_feasible_point
     have hB0 : B (K / (1 + 4 * K * τ)) = scalarSectionalLowerBarrier3 K τ := by
       simpa [B] using hamiltonIveyConvexBarrier_eq_scalarLower_at_feasible_point hK hτ
     have hB : scalarSectionalLowerBarrier3 K τ ≤ B X := by
-      simpa [B] using barrier_ge_scalar K τ X
+      simpa [B] using scalarSectionalLowerBarrier3_le_hamiltonIveyConvexBarrier K τ X
     rw [hB0]
     exact hB
   have hc_nonneg : 0 ≤ 2 * ν 0 - ν 1 - ν 2 := by
@@ -1356,65 +1164,22 @@ private lemma diagonal_extremal_mem_region
     {X : ℝ} (hX : K / (1 + 4 * K * τ) ≤ X) :
     Matrix.diagonal ![hamiltonIveyConvexBarrier K τ X + 2 * X, -X, -X] ∈
       hamiltonIveyConvexMatrixRegion K τ := by
-  let D : Matrix (Fin 3) (Fin 3) ℝ :=
-    Matrix.diagonal ![hamiltonIveyConvexBarrier K τ X + 2 * X, -X, -X]
-  let d : Fin 3 → ℝ := ![hamiltonIveyConvexBarrier K τ X + 2 * X, -X, -X]
-  have hd_antitone : Antitone d := by
-    have hB : -3 * X ≤ hamiltonIveyConvexBarrier K τ X := by
-      have hsc : scalarSectionalLowerBarrier3 K τ ≤ hamiltonIveyConvexBarrier K τ X :=
-        barrier_ge_scalar K τ X
-      have hsc_le : -3 * X ≤ scalarSectionalLowerBarrier3 K τ := by
-        unfold scalarSectionalLowerBarrier3
-        have hden : 0 < 1 + 4 * K * τ := by
-          have hKτ : 0 ≤ 4 * K * τ := by
-            have h1 : 0 ≤ K * τ := mul_nonneg hK.le hτ
-            nlinarith
-          nlinarith
-        have hX₀ : K ≤ X * (1 + 4 * K * τ) := by
-          exact (div_le_iff₀ hden).mp hX
-        rw [le_div_iff₀ hden]
-        nlinarith
-      exact hsc_le.trans hsc
-    intro i j hij
-    fin_cases i <;> fin_cases j
-    · simp [d]
-    · dsimp [d]
-      nlinarith [hB]
-    · dsimp [d]
-      nlinarith [hB]
-    · norm_num at hij
-    · simp [d]
-    · simp [d]
-    · norm_num at hij
-    · simp [d]
-    · simp [d]
-  rw [hamiltonIveyConvexMatrixRegion]
-  refine ⟨?_, ?_⟩
-  · exact Matrix.isHermitian_diagonal d
-  · have hmin : minimumRayleighQuotient3 D = -X := by
-      have heig : (Matrix.isHermitian_diagonal d).eigenvalues₀ = d :=
-        diagonal_eigenvalues₀_eq_of_antitone d hd_antitone
-      have hmineig : minimumRayleighQuotient3 D = (Matrix.isHermitian_diagonal d).eigenvalues₀ 2 := by
-        exact minimumRayleighQuotient3_eq_min_eigenvalue (hA := Matrix.isHermitian_diagonal d)
-      rw [hmineig, heig]
-      simp [d]
-    rw [hmin]
-    have htrace : D.trace = hamiltonIveyConvexBarrier K τ X := by
-      dsimp [D, d]
-      rw [Matrix.trace]
-      simp [Matrix.diag, Fin.sum_univ_three]
-      ring
-    rw [htrace]
-    have hX0 : 0 ≤ X := by
-      have hX₀pos : 0 < K / (1 + 4 * K * τ) := by
-        have hden : 0 < 1 + 4 * K * τ := by
-          have hKτ : 0 ≤ 4 * K * τ := by
-            have h1 : 0 ≤ K * τ := mul_nonneg hK.le hτ
-            nlinarith
-          nlinarith
-        exact div_pos hK hden
-      linarith
-    simp [hX0]
+  have hden : 0 < 1 + 4 * K * τ := by
+    nlinarith [mul_nonneg (mul_pos (by norm_num : (0 : ℝ) < 4) hK).le hτ]
+  have hX0 : 0 ≤ X := by
+    have hpos : 0 < K / (1 + 4 * K * τ) := div_pos hK hden
+    linarith
+  have hscalar : -3 * X ≤ scalarSectionalLowerBarrier3 K τ := by
+    unfold scalarSectionalLowerBarrier3
+    rw [le_div_iff₀ hden]
+    have hmul := mul_le_mul_of_nonneg_right hX hden.le
+    rw [div_mul_cancel₀ K hden.ne'] at hmul
+    nlinarith
+  have hphi : -3 * X ≤ hamiltonIveyConvexBarrier K τ X :=
+    hscalar.trans (scalarSectionalLowerBarrier3_le_hamiltonIveyConvexBarrier K τ X)
+  have h := diagonal_mem_setOf_trace_ge_barrier
+    (φ := fun x : ℝ => hamiltonIveyConvexBarrier K τ x) hX0 hphi
+  simpa [hamiltonIveyConvexMatrixRegion, ge_iff_le] using h
 
 private lemma inner_le_support_formula_of_mem_region
     {K τ : ℝ}
@@ -1441,7 +1206,6 @@ private lemma inner_le_support_formula_of_mem_region
     rw [mul_comm (hamiltonIveyConvexBarrier K τ (max (-minimumRayleighQuotient3 A) 0)) (ν 0)]
     nlinarith [hmul]
   exact le_trans hle' hmain
-
 
 private lemma support_formula_tail_nonpos
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
@@ -1549,7 +1313,6 @@ private lemma support_formula_bddAbove
   · have hX₁le' : X₁ ≤ X := le_of_lt (lt_of_not_ge hX₁le)
     exact le_trans (htail X hX₁le') (le_max_right _ _)
 
-
 private lemma support_formula_feasible_le_supportFunction
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
     {ν : Fin 3 → ℝ} (hν : Antitone ν) (hν0 : ν 0 < 0)
@@ -1620,7 +1383,7 @@ private lemma hamiltonIveyConvexMatrixRegionSupportEuclidean_diag_eq_supportFunc
     ext i j
     dsimp [euclideanMatrixSymmetrization, euclideanToMatrix]
     by_cases h : i = j
-    · simp [h, matrixToEuclidean, Matrix.diagonal]
+    · simp [h, matrixToEuclidean, Matrix.diagonal, Function.swap]
       ring
     · simp [h, matrixToEuclidean, Matrix.diagonal, Ne.symm h]
   have hν' : (euclideanMatrixSymmetrization_isHermitian (matrixToEuclidean (Matrix.diagonal ν))).eigenvalues₀ = ν := by
@@ -1870,310 +1633,38 @@ private lemma hamiltonIveyConvexMatrixRegionSupportEuclidean_rotate_diag
   unfold hamiltonIveyConvexMatrixRegionSupportEuclidean
   rw [euclideanMatrixSymmetrization_diag_eigenvalues₀ nv hnv_anti]
 
-private lemma inner_le_supportFunction_of_mem_region
-    {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
-    (v : EuclideanSpace ℝ (Fin 3 × Fin 3))
-    (hv : (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀ 0 < 0)
-    (A : EuclideanSpace ℝ (Fin 3 × Fin 3))
-    (hA : A ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ) :
-    inner ℝ v A ≤ hamiltonIveyConvexMatrixRegionSupportEuclidean K τ v := by
-  rcases exists_rotate_diag_of_mem_region v A hA with ⟨B, hB, hinner⟩
-  let nv : Fin 3 → ℝ := (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀
-  have hnv_anti : Antitone nv := by
-    dsimp [nv]
-    exact (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀_antitone
-  have hnv0 : nv 0 < 0 := by
-    exact hv
-  have hBle : inner ℝ (matrixToEuclidean (Matrix.diagonal nv)) B ≤
-      hamiltonIveyConvexMatrixRegionSupportEuclidean K τ (matrixToEuclidean (Matrix.diagonal nv)) := by
-    have hBm : euclideanToMatrix B ∈ hamiltonIveyConvexMatrixRegion K τ :=
-      (mem_hamiltonIveyConvexMatrixRegionEuclidean_iff K τ B).1 hB
-    have hle1 := inner_le_support_formula_of_mem_region hnv_anti hnv0 (euclideanToMatrix B) hBm
-    have hFle := support_formula_le_supportFunction_diag hK hτ hnv_anti hnv0
-      (max (-minimumRayleighQuotient3 (euclideanToMatrix B)) 0)
-    have hdef : hamiltonIveyConvexMatrixRegionSupportEuclidean K τ (matrixToEuclidean (Matrix.diagonal nv)) =
-        supportFunction (hamiltonIveyConvexMatrixRegionEuclidean K τ) (matrixToEuclidean (Matrix.diagonal nv)) :=
-      hamiltonIveyConvexMatrixRegionSupportEuclidean_diag_eq_supportFunction hK hτ hnv_anti hnv0
-    have hle2 : hamiltonIveyConvexBarrier K τ (max (-minimumRayleighQuotient3 (euclideanToMatrix B)) 0) * nv 0 +
-          max (-minimumRayleighQuotient3 (euclideanToMatrix B)) 0 * (2 * nv 0 - nv 1 - nv 2) ≤
-        hamiltonIveyConvexMatrixRegionSupportEuclidean K τ (matrixToEuclidean (Matrix.diagonal nv)) := by
-      rw [hdef]
-      exact hFle
-    exact le_trans hle1 hle2
-  have hinner' : inner ℝ v A = inner ℝ (matrixToEuclidean (Matrix.diagonal nv)) B := by
-    exact hinner
-  rw [hamiltonIveyConvexMatrixRegionSupportEuclidean_rotate_diag]
-  rw [hinner']
-  exact hBle
-
-private lemma support_formula_unbounded_of_nonneg_top
-    {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
-    {ν : Fin 3 → ℝ} (hν : Antitone ν) (hν0 : 0 ≤ ν 0)
-    (hne : ν ≠ 0) :
-    ¬ BddAbove {x : ℝ | ∃ X : ℝ, K / (1 + 4 * K * τ) ≤ X ∧
-      x = hamiltonIveyConvexBarrier K τ X * ν 0 + X * (2 * ν 0 - ν 1 - ν 2)} := by
-  intro hbdd
-  rcases hbdd with ⟨C, hC⟩
-  have hc_nonneg : 0 ≤ 2 * ν 0 - ν 1 - ν 2 := by
-    have h1 : ν 1 ≤ ν 0 := hν (by decide : (0 : Fin 3) ≤ 1)
-    have h2 : ν 2 ≤ ν 0 := hν (by decide : (0 : Fin 3) ≤ 2)
-    nlinarith
-  have hsum_nonneg : 0 ≤ ν 0 + (2 * ν 0 - ν 1 - ν 2) := by nlinarith
-  have hsum_pos : 0 < ν 0 + (2 * ν 0 - ν 1 - ν 2) := by
-    rcases lt_or_eq_of_le hsum_nonneg with hlt | heq
-    · exact hlt
-    · exfalso
-      apply hne
-      funext i
-      fin_cases i
-      · change ν 0 = 0
-        nlinarith [hν0, heq, hν (by decide : (0 : Fin 3) ≤ 1), hν (by decide : (0 : Fin 3) ≤ 2)]
-      · change ν 1 = 0
-        have hν0eq : ν 0 = 0 := by
-          nlinarith [hν0, heq, hν (by decide : (0 : Fin 3) ≤ 1), hν (by decide : (0 : Fin 3) ≤ 2)]
-        nlinarith [hν0eq, heq, hν (by decide : (0 : Fin 3) ≤ 1), hν (by decide : (1 : Fin 3) ≤ 2)]
-      · change ν 2 = 0
-        have hν0eq : ν 0 = 0 := by
-          nlinarith [hν0, heq, hν (by decide : (0 : Fin 3) ≤ 1), hν (by decide : (0 : Fin 3) ≤ 2)]
-        have hν1eq : ν 1 = 0 := by
-          nlinarith [hν0eq, heq, hν (by decide : (0 : Fin 3) ≤ 1), hν (by decide : (1 : Fin 3) ≤ 2)]
-        nlinarith [hν0eq, hν1eq, hν (by decide : (1 : Fin 3) ≤ 2)]
-  let X₀ : ℝ := K / (1 + 4 * K * τ)
-  let X₁ : ℝ := K * Real.exp 4 / (1 + 2 * K * τ)
-  let X : ℝ := max X₀ (max X₁ (C / (ν 0 + (2 * ν 0 - ν 1 - ν 2)) + 1))
-  have hX₀le : X₀ ≤ X := le_max_left _ _
-  have hX₁le : X₁ ≤ X := le_trans (le_max_left _ _) (le_max_right _ _)
-  have hX₁pos : 0 < X₁ := by
-    dsimp [X₁]
-    have hden : 0 < 1 + 2 * K * τ := by
-      have hKτ : 0 ≤ 2 * K * τ := by
-        have h1 : 0 ≤ K * τ := mul_nonneg hK.le hτ
-        nlinarith
-      nlinarith
-    positivity
-  have hXpos : 0 < X := lt_of_lt_of_le hX₁pos hX₁le
-  have hB : X ≤ hamiltonIveyConvexBarrier K τ X := by
-    have hBh : X ≤ hamiltonIveyBarrier K τ X := by
-      have hden : 0 < 1 + 2 * K * τ := by
-        have hKτ : 0 ≤ 2 * K * τ := by
-          have h1 : 0 ≤ K * τ := mul_nonneg hK.le hτ
-          nlinarith
-        nlinarith
-      have hL : 4 ≤ Real.log (X * (1 + 2 * K * τ) / K) := by
-        have harg1 : 0 < X₁ * (1 + 2 * K * τ) / K := by positivity
-        have harg2 : 0 < X * (1 + 2 * K * τ) / K := by positivity
-        have hmono : Real.log (X₁ * (1 + 2 * K * τ) / K) ≤ Real.log (X * (1 + 2 * K * τ) / K) := by
-          refine (Real.log_le_log_iff harg1 harg2).mpr ?_
-          have hmul : X₁ * (1 + 2 * K * τ) ≤ X * (1 + 2 * K * τ) :=
-            mul_le_mul_of_nonneg_right hX₁le (by positivity : 0 ≤ (1 + 2 * K * τ))
-          exact div_le_div_of_nonneg_right hmul hK.le
-        have hlogX₁ : Real.log (X₁ * (1 + 2 * K * τ) / K) = 4 := by
-          have hX₁eq : X₁ * (1 + 2 * K * τ) / K = Real.exp 4 := by
-            dsimp [X₁]
-            field_simp [hK.ne', hden.ne']
-          rw [hX₁eq]
-          exact Real.log_exp 4
-        linarith
-      have hlog : Real.log (X / K) + Real.log (1 + 2 * K * τ) = Real.log (X * (1 + 2 * K * τ) / K) := by
-        have h1 : Real.log (X / K) = Real.log X - Real.log K := Real.log_div hXpos.ne' hK.ne'
-        have h2 : Real.log ((X * (1 + 2 * K * τ)) / K) = Real.log (X * (1 + 2 * K * τ)) - Real.log K :=
-          Real.log_div (mul_pos hXpos hden).ne' hK.ne'
-        have h3 : Real.log (X * (1 + 2 * K * τ)) = Real.log X + Real.log (1 + 2 * K * τ) :=
-          Real.log_mul hXpos.ne' hden.ne'
-        rw [h1, h2, h3]
-        ring
+private lemma tendsto_hamiltonIveyConvexBarrier_div_atTop {K τ : ℝ}
+    (hK : 0 < K) (hτ : 0 ≤ τ) :
+    Tendsto (fun X : ℝ => hamiltonIveyConvexBarrier K τ X / X) atTop atTop := by
+  have hDpos : 0 < 1 + 2 * K * τ := by
+    nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
+  have hbar : Tendsto (fun X : ℝ => hamiltonIveyBarrier K τ X / X) atTop atTop := by
+    have hEq : (fun X : ℝ => hamiltonIveyBarrier K τ X / X) =ᶠ[atTop]
+        fun X : ℝ => Real.log X + (Real.log (1 + 2 * K * τ) - 3 - Real.log K) := by
+      filter_upwards [eventually_gt_atTop (0 : ℝ)] with X hX
       unfold hamiltonIveyBarrier
-      rw [hlog]
-      nlinarith [hL]
-    exact hBh.trans (hamiltonIveyBarrier_le_hamiltonIveyConvexBarrier K τ X)
-  have hF : C < hamiltonIveyConvexBarrier K τ X * ν 0 + X * (2 * ν 0 - ν 1 - ν 2) := by
-    have h1 : C < (ν 0 + (2 * ν 0 - ν 1 - ν 2)) * X := by
-      have hXbig : C / (ν 0 + (2 * ν 0 - ν 1 - ν 2)) + 1 ≤ X := by
-        dsimp [X]
-        exact le_trans (le_max_right _ _) (le_max_right _ _)
-      have hpos : 0 < ν 0 + (2 * ν 0 - ν 1 - ν 2) := hsum_pos
-      have hlt : C / (ν 0 + (2 * ν 0 - ν 1 - ν 2)) < X := by linarith
-      have hmul := mul_lt_mul_of_pos_left hlt hpos
-      have hred : (ν 0 + (2 * ν 0 - ν 1 - ν 2)) * (C / (ν 0 + (2 * ν 0 - ν 1 - ν 2))) = C :=
-        mul_div_cancel₀ C hpos.ne'
-      nlinarith
-    have hmul : (ν 0 + (2 * ν 0 - ν 1 - ν 2)) * X ≤
-        hamiltonIveyConvexBarrier K τ X * ν 0 + X * (2 * ν 0 - ν 1 - ν 2) := by
-      have h1' : ν 0 * X ≤ ν 0 * hamiltonIveyConvexBarrier K τ X :=
-        mul_le_mul_of_nonneg_left hB hν0
-      calc
-        (ν 0 + (2 * ν 0 - ν 1 - ν 2)) * X
-            = ν 0 * X + (2 * ν 0 - ν 1 - ν 2) * X := by ring
-        _ ≤ ν 0 * hamiltonIveyConvexBarrier K τ X + (2 * ν 0 - ν 1 - ν 2) * X := by
-              nlinarith [h1']
-        _ = hamiltonIveyConvexBarrier K τ X * ν 0 + X * (2 * ν 0 - ν 1 - ν 2) := by ring
-    exact lt_of_lt_of_le h1 hmul
-  have hFle : hamiltonIveyConvexBarrier K τ X * ν 0 + X * (2 * ν 0 - ν 1 - ν 2) ≤ C :=
-    hC ⟨X, hX₀le, rfl⟩
-  linarith
-
-private lemma exists_rotate_preimage_of_mem_region
-    {K τ : ℝ}
-    (v B : EuclideanSpace ℝ (Fin 3 × Fin 3))
-    (hB : B ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ) :
-    ∃ A : EuclideanSpace ℝ (Fin 3 × Fin 3),
-      A ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ∧
-      inner ℝ v A =
-        inner ℝ (matrixToEuclidean (Matrix.diagonal (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀)) B := by
-  rcases hermitian_orthogonal_diagonalization (euclideanMatrixSymmetrization_isHermitian v) with ⟨O, hOorth, hdiag⟩
-  have hOorth2 : O.transpose * O = 1 := matrixTransposeMul_orthogonal O hOorth
-  let A : EuclideanSpace ℝ (Fin 3 × Fin 3) := matrixToEuclidean (O * euclideanToMatrix B * O.transpose)
-  have hA : A ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ := by
-    have hBm : euclideanToMatrix B ∈ hamiltonIveyConvexMatrixRegion K τ :=
-      (mem_hamiltonIveyConvexMatrixRegionEuclidean_iff K τ B).1 hB
-    have hconj := (hamiltonIveyConvexMatrixRegion_orthogonal_conj
-      (Q := O.transpose) (by simpa using hOorth) (by simpa using hOorth2)).1 hBm
-    rw [mem_hamiltonIveyConvexMatrixRegionEuclidean_iff]
-    dsimp [A]
-    simpa [euclideanToMatrix_matrixToEuclidean, Matrix.transpose_transpose] using hconj
-  have hinner : inner ℝ v A =
-      inner ℝ (matrixToEuclidean (Matrix.diagonal (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀)) B := by
-    have hBm : euclideanToMatrix B ∈ hamiltonIveyConvexMatrixRegion K τ :=
-      (mem_hamiltonIveyConvexMatrixRegionEuclidean_iff K τ B).1 hB
-    have hBh : (euclideanToMatrix B).IsHermitian := by
-      rw [hamiltonIveyConvexMatrixRegion] at hBm
-      exact hBm.1
-    have hsymm : inner ℝ v A = inner ℝ (matrixToEuclidean (euclideanMatrixSymmetrization v)) (matrixToEuclidean (euclideanToMatrix A)) := by
-      have hAh : (euclideanToMatrix A).IsHermitian := by
-        have hAm : euclideanToMatrix A ∈ hamiltonIveyConvexMatrixRegion K τ :=
-          (mem_hamiltonIveyConvexMatrixRegionEuclidean_iff K τ A).1 hA
-        rw [hamiltonIveyConvexMatrixRegion] at hAm
-        exact hAm.1
-      simpa [matrixToEuclidean_euclideanToMatrix] using inner_matrixToEuclidean_symm v (euclideanToMatrix A) hAh
-    have hconj := inner_matrixToEuclidean_orthogonal_conj (euclideanMatrixSymmetrization v) (euclideanToMatrix A) O hOorth
-    have hdiag' : O.transpose * euclideanMatrixSymmetrization v * O =
-        Matrix.diagonal (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀ := by
-      exact hdiag
-    calc
-      inner ℝ v A = inner ℝ (matrixToEuclidean (euclideanMatrixSymmetrization v)) (matrixToEuclidean (euclideanToMatrix A)) := hsymm
-      _ = inner ℝ (matrixToEuclidean (O.transpose * euclideanMatrixSymmetrization v * O))
-            (matrixToEuclidean (O.transpose * euclideanToMatrix A * O)) := hconj
-      _ = inner ℝ (matrixToEuclidean (Matrix.diagonal (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀))
-            (matrixToEuclidean (O.transpose * euclideanToMatrix A * O)) := by
-            rw [hdiag']
-            rfl
-      _ = inner ℝ (matrixToEuclidean (Matrix.diagonal (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀)) B := by
-            dsimp [A]
-            rw [euclideanToMatrix_matrixToEuclidean]
-            have hmat : O.transpose * (O * euclideanToMatrix B * O.transpose) * O = euclideanToMatrix B := by
-              simp only [Matrix.mul_assoc]
-              rw [hOorth2]
-              simp only [Matrix.mul_one]
-              rw [← Matrix.mul_assoc]
-              rw [hOorth2]
-              simp only [Matrix.one_mul]
-            rw [hmat]
-            congr 1
-  exact ⟨A, hA, hinner⟩
+      rw [Real.log_div hX.ne' hK.ne']
+      field_simp [hX.ne']
+      ring_nf
+    exact Tendsto.congr' hEq.symm
+      (tendsto_atTop_add_const_right atTop _
+        Real.tendsto_log_atTop)
+  refine tendsto_atTop_mono' atTop ?_ hbar
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with X hX
+  exact div_le_div_of_nonneg_right
+    (hamiltonIveyBarrier_le_hamiltonIveyConvexBarrier K τ X) hX.le
 
 lemma mem_finiteSupportDirections_hamiltonIvey_region_iff
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
     (v : EuclideanSpace ℝ (Fin 3 × Fin 3)) :
     v ∈ finiteSupportDirections (hamiltonIveyConvexMatrixRegionEuclidean K τ) ↔
       (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀ 0 < 0 ∨ euclideanMatrixSymmetrization v = 0 := by
-  constructor
-  · intro hv
-    by_contra h
-    have hν0ge : ¬ (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀ 0 < 0 := by
-      intro hneg
-      exact h (Or.inl hneg)
-    have hsymm_ne : euclideanMatrixSymmetrization v ≠ 0 := by
-      intro hz
-      exact h (Or.inr hz)
-    have hν0 : 0 ≤ (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀ 0 := le_of_not_gt hν0ge
-    let nv : Fin 3 → ℝ := (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀
-    have hnv_anti : Antitone nv := by
-      dsimp [nv]
-      exact (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀_antitone
-    have hnv_ne : nv ≠ 0 := by
-      intro hnv0
-      apply hsymm_ne
-      rcases hermitian_orthogonal_diagonalization (euclideanMatrixSymmetrization_isHermitian v) with ⟨O, hOorth, hdiag⟩
-      have hOorth2 : O.transpose * O = 1 := matrixTransposeMul_orthogonal O hOorth
-      have hnv0' : (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀ = 0 := by
-        exact hnv0
-      have hd : Matrix.diagonal (euclideanMatrixSymmetrization_isHermitian v).eigenvalues₀ = 0 := by
-        rw [hnv0']
-        ext i j
-        simp [Matrix.diagonal]
-      have hdiag0 : O.transpose * euclideanMatrixSymmetrization v * O = 0 := by
-        rw [hdiag, hd]
-        rfl
-      calc
-        euclideanMatrixSymmetrization v = O * (O.transpose * euclideanMatrixSymmetrization v * O) * O.transpose := by
-          simp only [Matrix.mul_assoc]
-          rw [hOorth]
-          simp only [Matrix.mul_one]
-          rw [← Matrix.mul_assoc]
-          rw [hOorth]
-          simp
-        _ = O * 0 * O.transpose := by rw [hdiag0]
-        _ = 0 := by simp
-    have hbdd_diag : BddAbove {x : ℝ | ∃ B : EuclideanSpace ℝ (Fin 3 × Fin 3),
-        B ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ∧
-          x = inner ℝ (matrixToEuclidean (Matrix.diagonal nv)) B} := by
-      rcases hv with ⟨C, hC⟩
-      refine ⟨C, ?_⟩
-      rintro x ⟨B, hB, rfl⟩
-      rcases exists_rotate_preimage_of_mem_region v B hB with ⟨A, hA, hinner⟩
-      have hinner' : inner ℝ v A = inner ℝ (matrixToEuclidean (Matrix.diagonal nv)) B := by
-        exact hinner
-      have hle : inner ℝ v A ≤ C := hC ⟨A, hA, rfl⟩
-      rwa [hinner'] at hle
-    have hFsubset : {x : ℝ | ∃ X : ℝ, K / (1 + 4 * K * τ) ≤ X ∧
-          x = hamiltonIveyConvexBarrier K τ X * nv 0 + X * (2 * nv 0 - nv 1 - nv 2)} ⊆
-        {x : ℝ | ∃ B : EuclideanSpace ℝ (Fin 3 × Fin 3),
-          B ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ∧
-            x = inner ℝ (matrixToEuclidean (Matrix.diagonal nv)) B} := by
-      rintro x ⟨X, hX₀le, rfl⟩
-      let l : Fin 3 → ℝ := ![hamiltonIveyConvexBarrier K τ X + 2 * X, -X, -X]
-      have hDmem : Matrix.diagonal l ∈ hamiltonIveyConvexMatrixRegion K τ :=
-        diagonal_extremal_mem_region hK hτ hX₀le
-      have hDmemE : matrixToEuclidean (Matrix.diagonal l) ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ := by
-        rw [mem_hamiltonIveyConvexMatrixRegionEuclidean_iff]
-        simpa [l, euclideanToMatrix_matrixToEuclidean] using hDmem
-      have hinner : inner ℝ (matrixToEuclidean (Matrix.diagonal nv)) (matrixToEuclidean (Matrix.diagonal l)) =
-          hamiltonIveyConvexBarrier K τ X * nv 0 + X * (2 * nv 0 - nv 1 - nv 2) := by
-        have hdd := inner_diag_diag nv l
-        rw [hdd]
-        simp [l, Fin.sum_univ_three]
-        ring
-      exact ⟨matrixToEuclidean (Matrix.diagonal l), hDmemE, hinner.symm⟩
-    have hbddF : BddAbove {x : ℝ | ∃ X : ℝ, K / (1 + 4 * K * τ) ≤ X ∧
-          x = hamiltonIveyConvexBarrier K τ X * nv 0 + X * (2 * nv 0 - nv 1 - nv 2)} :=
-      BddAbove.mono hFsubset hbdd_diag
-    exact (support_formula_unbounded_of_nonneg_top hK hτ hnv_anti hν0 hnv_ne) hbddF
-  · rintro (hv | hsymm0)
-    · have hbdd : BddAbove {x : ℝ | ∃ A : EuclideanSpace ℝ (Fin 3 × Fin 3),
-          A ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ∧ x = inner ℝ v A} := by
-        refine ⟨hamiltonIveyConvexMatrixRegionSupportEuclidean K τ v, ?_⟩
-        rintro x ⟨A, hA, rfl⟩
-        exact inner_le_supportFunction_of_mem_region hK hτ v hv A hA
-      exact hbdd
-    · have hbdd : BddAbove {x : ℝ | ∃ A : EuclideanSpace ℝ (Fin 3 × Fin 3),
-          A ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ∧ x = inner ℝ v A} := by
-        refine ⟨0, ?_⟩
-        rintro x ⟨A, hA, rfl⟩
-        have hAh : (euclideanToMatrix A).IsHermitian := by
-          have hAm : euclideanToMatrix A ∈ hamiltonIveyConvexMatrixRegion K τ :=
-            (mem_hamiltonIveyConvexMatrixRegionEuclidean_iff K τ A).1 hA
-          rw [hamiltonIveyConvexMatrixRegion] at hAm
-          exact hAm.1
-        have hz : inner ℝ v A = 0 := by
-          have h := inner_matrixToEuclidean_symm v (euclideanToMatrix A) hAh
-          rw [hsymm0] at h
-          have hzero : inner ℝ (matrixToEuclidean 0) (matrixToEuclidean (euclideanToMatrix A)) = 0 := by
-            rw [inner_matrixToEuclidean]
-            simp [matrixToEuclidean]
-          have hmain : inner ℝ v (matrixToEuclidean (euclideanToMatrix A)) = 0 := h.trans hzero
-          simpa [matrixToEuclidean_euclideanToMatrix] using hmain
-        rw [hz]
-      exact hbdd
+  have h := finiteSupportDirections_setOf_trace_ge_barrier
+    (φ := fun X : ℝ => hamiltonIveyConvexBarrier K τ X)
+    (continuous_hamiltonIveyConvexBarrier hK)
+    (tendsto_hamiltonIveyConvexBarrier_div_atTop hK hτ) v
+  simpa [hamiltonIveyConvexMatrixRegionEuclidean, spectralRegionEuclidean,
+    spectralRegion, hamiltonIveyConvexMatrixRegion, ge_iff_le] using h
 
 private lemma continuousOn_sSup_image_Icc
     {T Xmax : ℝ} (hX : 0 ≤ Xmax)
@@ -2237,7 +1728,6 @@ private lemma continuousOn_sSup_image_Icc
   rw [Real.norm_eq_abs]
   rw [abs_sub_lt_iff]
   constructor <;> linarith
-
 
 private lemma support_formula_continuousOn
     {K T : ℝ} (hK : 0 < K)
@@ -2427,7 +1917,6 @@ private lemma support_formula_min_branch
         rw [min_eq_right h', min_eq_right (add_le_add_left h' c)]
   exact hdist
 
-
 private lemma hamiltonIveyBarrier_at_star_point
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
     {ν : Fin 3 → ℝ} :
@@ -2598,7 +2087,6 @@ private lemma deriv_hamiltonIveyBarrier_x
     deriv (fun Y : ℝ => hamiltonIveyBarrier K τ Y) X =
       Real.log (X / K) + Real.log (1 + 2 * K * τ) - 2 :=
   (hasDerivAt_hamiltonIveyBarrier_x hK hX).deriv
-
 
 private lemma monotoneOn_Fh_left
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
@@ -3063,7 +2551,7 @@ private lemma hamiltonIveyBarrier_lt_scalarLower_at_E
   unfold scalarSectionalLowerBarrier3
   exact hconv
 
-private lemma exists_kink_point
+lemma exists_kink_point
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) :
     ∃ X : ℝ, K * Real.exp 2 / (1 + 2 * K * τ) < X ∧
       hamiltonIveyBarrier K τ X = scalarSectionalLowerBarrier3 K τ := by
@@ -3100,7 +2588,7 @@ private lemma exists_kink_point
     exact (ne_of_lt hElt) this
   exact lt_of_le_of_ne hXge (Ne.symm hXne)
 
-private noncomputable def hamiltonIveyKinkPoint {K : ℝ} (hK : 0 < K) (τ : ℝ) : ℝ :=
+noncomputable def hamiltonIveyKinkPoint {K : ℝ} (hK : 0 < K) (τ : ℝ) : ℝ :=
   if hτ : 0 ≤ τ then Classical.choose (exists_kink_point hK hτ) else 0
 
 private lemma hamiltonIveyKinkPoint_spec
@@ -3535,6 +3023,17 @@ private lemma exists_hamiltonIveyBarrier_x_deriv_eq_slope
       rw [neg_div_neg_eq]
     exact hηeq.trans hmain
 
+private lemma kinkPoint_abs_sub_le_of_mem_Icc (a b c : ℝ)
+    (hc : c ∈ Set.Icc (min a b) (max a b)) : |c - a| ≤ |b - a| := by
+  by_cases hab : a ≤ b
+  · rw [min_eq_left hab, max_eq_right hab] at hc
+    rw [abs_of_nonneg (sub_nonneg.mpr hab)]
+    exact abs_le.mpr ⟨by linarith only [hc.1, hc.2], by linarith only [hc.1, hc.2]⟩
+  · have hba : b ≤ a := (lt_of_not_ge hab).le
+    rw [min_eq_right hba, max_eq_left hba] at hc
+    rw [abs_of_nonpos (sub_nonpos.mpr hba)]
+    exact abs_le.mpr ⟨by linarith only [hc.1, hc.2], by linarith only [hc.1, hc.2]⟩
+
 private lemma hasDerivAt_hamiltonIveyKinkPoint
     {K τ₀ : ℝ} (hK : 0 < K) (hτ₀ : 0 < τ₀) :
     HasDerivAt (fun τ : ℝ => hamiltonIveyKinkPoint hK τ)
@@ -3556,14 +3055,8 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
   have hXpos : 0 < X := lt_of_lt_of_le hEpos (le_of_lt hXgtE)
   have hX2_cont : ContinuousAt X₂ τ₀ := by
     simpa [X₂] using continuousAt_kink_point hK hτ₀
-  have hX2E : ∀ᶠ τ in 𝓝 τ₀, E₀ < X₂ τ := by
-    have hgap : 0 < X - E₀ := by linarith
-    have hev : ∀ᶠ τ in 𝓝 τ₀, dist (X₂ τ) X < X - E₀ :=
-      (Metric.tendsto_nhds.mp hX2_cont.tendsto) (X - E₀) hgap
-    filter_upwards [hev] with τ hτ
-    have habs : |X₂ τ - X| < X - E₀ := by simpa [dist_eq_norm, Real.norm_eq_abs] using hτ
-    have h1 : -(X - E₀) < X₂ τ - X := (abs_lt.mp habs).1
-    linarith
+  have hX2E : ∀ᶠ τ in 𝓝 τ₀, E₀ < X₂ τ :=
+    hX2_cont.tendsto.eventually (Ioi_mem_nhds hXgtE)
   have hτpos_nhd : ∀ᶠ τ in 𝓝 τ₀, τ₀ / 2 < τ := Ioi_mem_nhds (half_lt_self hτ₀)
   have hXpos0 : 0 < hX X := by
     dsimp [hX]
@@ -3609,20 +3102,8 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     · have hk : hamiltonIveyBarrier K τ₀ X = s τ₀ := by
         dsimp [s, X]
         exact kink_point_eq hK hτ₀.le
-      have hXden : X₂ τ - X ≠ 0 := sub_ne_zero.mpr hX2ne
-      have hmain : hX (Classical.choose (exists_hamiltonIveyBarrier_x_deriv_eq_slope (τ₀ := τ₀) hK hXpos hX2pos (Ne.symm hX2ne))) *
-            (X₂ τ - X) = hamiltonIveyBarrier K τ₀ (X₂ τ) - hamiltonIveyBarrier K τ₀ X := by
-        have h : hX (Classical.choose (exists_hamiltonIveyBarrier_x_deriv_eq_slope (τ₀ := τ₀) hK hXpos hX2pos (Ne.symm hX2ne))) =
-            (hamiltonIveyBarrier K τ₀ (X₂ τ) - hamiltonIveyBarrier K τ₀ X) / (X₂ τ - X) := by
-          dsimp [hX]
-          exact hspec.2
-        calc
-          hX (Classical.choose (exists_hamiltonIveyBarrier_x_deriv_eq_slope (τ₀ := τ₀) hK hXpos hX2pos (Ne.symm hX2ne))) * (X₂ τ - X)
-              = ((hamiltonIveyBarrier K τ₀ (X₂ τ) - hamiltonIveyBarrier K τ₀ X) / (X₂ τ - X)) *
-                  (X₂ τ - X) := by rw [h]
-          _ = hamiltonIveyBarrier K τ₀ (X₂ τ) - hamiltonIveyBarrier K τ₀ X := by
-                exact div_mul_cancel₀ _ hXden
-      simpa [hk, s] using hmain
+      have hmain := (eq_div_iff (sub_ne_zero.mpr hX2ne)).mp hspec.2
+      exact hmain.trans (congrArg (fun z : ℝ => hamiltonIveyBarrier K τ₀ (X₂ τ) - z) hk)
   have hx_identity : ∀ τ : ℝ, τ₀ / 2 < τ → E₀ < X₂ τ → τ ≠ τ₀ →
       hamiltonIveyBarrier K τ₀ (X₂ τ) - s τ₀ = hX (η τ) * (X₂ τ - X) := by
     intro τ hτpos hτE hτne
@@ -3630,35 +3111,19 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     · have hspec := hη_spec τ hτpos hτE hτne hX2ne
       exact hspec.2.symm
     · have hX2eq : X₂ τ = X := not_not.mp hX2ne
-      have hηdef : η τ = X := by
-        dsimp [η]
-        rw [dite_eq_right]
-        intro hg
-        exact hX2ne hg.2.2.2
-      rw [hX2eq, hηdef]
       have hk : hamiltonIveyBarrier K τ₀ X = s τ₀ := by
         dsimp [s, X]
         exact kink_point_eq hK hτ₀.le
-      simp [hk]
+      simp only [hX2eq, hk, sub_self, mul_zero]
   have hτ_identity : ∀ τ : ℝ, τ₀ / 2 < τ → E₀ < X₂ τ → τ ≠ τ₀ →
       s τ - hamiltonIveyBarrier K τ₀ (X₂ τ) = hτfun (ξ τ, X₂ τ) * (τ - τ₀) := by
     intro τ hτpos hτE hτne
     have hτ0 : 0 < τ := lt_of_lt_of_le (half_pos hτ₀) (le_of_lt hτpos)
-    have hguard : τ₀ / 2 < τ ∧ E₀ < X₂ τ ∧ τ ≠ τ₀ := ⟨hτpos, hτE, hτne⟩
-    have hspec := Classical.choose_spec (exists_hamiltonIveyBarrier_tau_deriv_eq_slope hK hτ₀ hτ0 hτne (X₂ τ))
-    have hξdef : ξ τ = Classical.choose (exists_hamiltonIveyBarrier_tau_deriv_eq_slope hK hτ₀ hτ0 hτne (X₂ τ)) := by
-      dsimp [ξ]
-      rw [dite_eq_left hguard]
-    rw [hξdef]
     have hk : hamiltonIveyBarrier K τ (X₂ τ) = s τ := by
       dsimp [s, X₂]
-      exact kink_point_eq hK (le_of_lt hτ0)
-    have hspec2' : hτfun (Classical.choose (exists_hamiltonIveyBarrier_tau_deriv_eq_slope hK hτ₀ hτ0 hτne (X₂ τ)), X₂ τ) =
-        (hamiltonIveyBarrier K τ (X₂ τ) - hamiltonIveyBarrier K τ₀ (X₂ τ)) / (τ - τ₀) := by
-      simpa [hτfun] using hspec.2
-    rw [hspec2']
-    rw [div_mul_cancel₀ _ (sub_ne_zero.mpr hτne)]
-    rw [hk]
+      exact kink_point_eq hK hτ0.le
+    rw [(hξ_spec τ hτpos hτE hτne).2,
+      div_mul_cancel₀ _ (sub_ne_zero.mpr hτne), hk]
   have hidentity : ∀ᶠ τ in 𝓝 τ₀, τ ≠ τ₀ → slope X₂ τ₀ τ =
       (slope s τ₀ τ - hτfun (ξ τ, X₂ τ)) / hX (η τ) := by
     filter_upwards [hτpos_nhd, hX2E] with τ hτpos hτE
@@ -3671,7 +3136,7 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
         have hηlo : min X (X₂ τ) < η τ := hspec.1.1
         have hmin_gt : E₀ < min X (X₂ τ) := lt_min hXgtE hτE
         dsimp [hX]
-        exact hamiltonIveyBarrier_x_deriv_pos hK hτ₀.le (by linarith [hmin_gt, hηlo])
+        exact hamiltonIveyBarrier_x_deriv_pos hK hτ₀.le (lt_trans hmin_gt hηlo)
       · have hX2eq : X₂ τ = X := not_not.mp hX2ne
         have hηdef : η τ = X := by
           dsimp [η]
@@ -3692,11 +3157,11 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
         rw [slope_def_field]
       have hsum2 : (s τ - s τ₀) / (τ - τ₀) =
           hτfun (ξ τ, X₂ τ) + hX (η τ) * ((X₂ τ - X) / (τ - τ₀)) := by
-        rw [hsum]
-        field_simp [sub_ne_zero.mpr hτne]
+        rw [hsum, add_div, mul_div_assoc, div_self (sub_ne_zero.mpr hτne),
+          mul_one, mul_div_assoc]
       have hqeq : hX (η τ) * ((X₂ τ - X) / (τ - τ₀)) = slope s τ₀ τ - hτfun (ξ τ, X₂ τ) := by
         rw [hs_slope]
-        linarith [hsum2]
+        linarith only [hsum2]
       rw [eq_div_iff hηne]
       rw [mul_comm]
       exact hqeq
@@ -3708,24 +3173,10 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     intro τ
     by_cases hg : τ₀ / 2 < τ ∧ E₀ < X₂ τ ∧ τ ≠ τ₀
     · have hspec := hξ_spec τ hg.1 hg.2.1 hg.2.2
-      have hξlo : min τ τ₀ < ξ τ := hspec.1.1
-      have hξhi : ξ τ < max τ τ₀ := hspec.1.2
-      by_cases hle : τ ≤ τ₀
-      · have hmin : min τ τ₀ = τ := min_eq_left hle
-        have hmax : max τ τ₀ = τ₀ := max_eq_right hle
-        have hlo : τ < ξ τ := by simpa [hmin] using hξlo
-        have hhi : ξ τ < τ₀ := by simpa [hmax] using hξhi
-        rw [abs_of_neg (sub_neg.mpr hhi)]
-        rw [abs_of_neg (sub_neg.mpr (lt_of_le_of_ne hle hg.2.2))]
-        linarith
-      · have hgt : τ₀ < τ := lt_of_not_ge hle
-        have hmin : min τ τ₀ = τ₀ := min_eq_right (le_of_lt hgt)
-        have hmax : max τ τ₀ = τ := max_eq_left (le_of_lt hgt)
-        have hlo : τ₀ < ξ τ := by simpa [hmin] using hξlo
-        have hhi : ξ τ < τ := by simpa [hmax] using hξhi
-        rw [abs_of_pos (sub_pos.mpr hlo)]
-        rw [abs_of_pos (sub_pos.mpr hgt)]
-        linarith
+      apply kinkPoint_abs_sub_le_of_mem_Icc
+      simpa only [min_comm, max_comm] using
+        (show ξ τ ∈ Set.Icc (min τ τ₀) (max τ τ₀) from
+          ⟨hspec.1.1.le, hspec.1.2.le⟩)
     · have hξdef : ξ τ = τ₀ := by
         dsimp [ξ]
         rw [dite_eq_right hg]
@@ -3735,24 +3186,8 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     intro τ
     by_cases hg : τ₀ / 2 < τ ∧ E₀ < X₂ τ ∧ τ ≠ τ₀ ∧ X₂ τ ≠ X
     · have hspec := hη_spec τ hg.1 hg.2.1 hg.2.2.1 hg.2.2.2
-      have hηlo : min X (X₂ τ) < η τ := hspec.1.1
-      have hηhi : η τ < max X (X₂ τ) := hspec.1.2
-      by_cases hle : X ≤ X₂ τ
-      · have hmin : min X (X₂ τ) = X := min_eq_left hle
-        have hmax : max X (X₂ τ) = X₂ τ := max_eq_right hle
-        have hlo : X < η τ := by simpa [hmin] using hηlo
-        have hhi : η τ < X₂ τ := by simpa [hmax] using hηhi
-        rw [abs_of_pos (sub_pos.mpr hlo)]
-        rw [abs_of_pos (sub_pos.mpr (lt_of_lt_of_le hlo (le_of_lt hhi)))]
-        linarith
-      · have hgt : X₂ τ < X := lt_of_not_ge hle
-        have hmin : min X (X₂ τ) = X₂ τ := min_eq_right (le_of_lt hgt)
-        have hmax : max X (X₂ τ) = X := max_eq_left (le_of_lt hgt)
-        have hlo : X₂ τ < η τ := by simpa [hmin] using hηlo
-        have hhi : η τ < X := by simpa [hmax] using hηhi
-        rw [abs_of_neg (sub_neg.mpr hhi)]
-        rw [abs_of_neg (sub_neg.mpr hgt)]
-        linarith
+      exact kinkPoint_abs_sub_le_of_mem_Icc X (X₂ τ) (η τ)
+        ⟨hspec.1.1.le, hspec.1.2.le⟩
     · have hηdef : η τ = X := by
         dsimp [η]
         rw [dite_eq_right hg]
@@ -3763,11 +3198,8 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
       simpa using (Continuous.tendsto continuous_id τ₀).sub (tendsto_const_nhds (x := τ₀))
     simpa [Real.norm_eq_abs] using hτ.norm
   have hX₂_zero : Filter.Tendsto (fun τ : ℝ => |X₂ τ - X|) (𝓝 τ₀) (𝓝 (0 : ℝ)) := by
-    rw [Metric.tendsto_nhds]
-    intro ε hε
-    have h := (Metric.tendsto_nhds.mp hX2_cont.tendsto) ε hε
-    filter_upwards [h] with τ hτ
-    simpa [dist_eq_norm, Real.norm_eq_abs] using hτ
+    have h := hX2_cont.tendsto.sub (tendsto_const_nhds (x := X))
+    simpa only [show X₂ τ₀ = X from rfl, sub_self, norm_zero, Real.norm_eq_abs] using h.norm
   have hξ_zero : Filter.Tendsto (fun τ : ℝ => |ξ τ - τ₀|) (𝓝 τ₀) (𝓝 (0 : ℝ)) :=
     squeeze_zero (fun τ => abs_nonneg _) hξ_bound hτdiff_zero
   have hη_zero : Filter.Tendsto (fun τ : ℝ => |η τ - X|) (𝓝 τ₀) (𝓝 (0 : ℝ)) :=
@@ -3784,26 +3216,11 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     have h := (Metric.tendsto_nhds.mp hη_zero) ε hε
     filter_upwards [h] with τ hτ
     simpa [dist_eq_norm, Real.norm_eq_abs] using hτ
-  have hξval : ξ τ₀ = τ₀ := by simp [ξ]
-  have hX₂val : X₂ τ₀ = X := rfl
-  have hξ_cont : ContinuousAt ξ τ₀ := by
-    change Filter.Tendsto ξ (𝓝 τ₀) (𝓝 (ξ τ₀))
-    rw [hξval]
-    exact hξ_tendsto
-  have hX₂_cont' : ContinuousAt X₂ τ₀ := by
-    change Filter.Tendsto X₂ (𝓝 τ₀) (𝓝 (X₂ τ₀))
-    rw [hX₂val]
-    exact hX2_cont.tendsto
-  have hprod_tendsto : Filter.Tendsto (fun τ : ℝ => (ξ τ, X₂ τ)) (𝓝 τ₀) (𝓝 (τ₀, X)) := by
-    have h := (ContinuousAt.prodMk hξ_cont hX₂_cont').tendsto
-    simpa [hξval, hX₂val] using h
+  have hprod_tendsto : Filter.Tendsto (fun τ : ℝ => (ξ τ, X₂ τ)) (𝓝 τ₀) (𝓝 (τ₀, X)) :=
+    hξ_tendsto.prodMk_nhds hX2_cont.tendsto
   have hτfun_cont : ContinuousAt hτfun (τ₀, X) := by
     dsimp [hτfun]
-    have hden : (1 + 2 * K * τ₀ : ℝ) ≠ 0 := by
-      have hpos : 0 < 1 + 2 * K * τ₀ := by
-        have hKτ : 0 ≤ K * τ₀ := mul_nonneg hK.le hτ₀.le
-        nlinarith
-      exact ne_of_gt hpos
+    have hden : (1 + 2 * K * τ₀ : ℝ) ≠ 0 := (by positivity : (0 : ℝ) < 1 + 2 * K * τ₀).ne'
     have hc : ContinuousAt (fun p : ℝ × ℝ => (p.2 * (2 * K) : ℝ)) (τ₀, X) := by fun_prop
     have hd : ContinuousAt (fun p : ℝ × ℝ => (1 + 2 * K * p.1 : ℝ)) (τ₀, X) := by fun_prop
     have hdinv : ContinuousAt (fun p : ℝ × ℝ => ((1 + 2 * K * p.1 : ℝ)⁻¹)) (τ₀, X) := hd.inv₀ hden
@@ -3814,13 +3231,7 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     have hXK : X / K ≠ 0 := div_ne_zero hXpos.ne' hK.ne'
     have hdiv : ContinuousAt (fun y : ℝ => y / K) X := (continuousAt_id.div₀ continuousAt_const hK.ne')
     have hlog : ContinuousAt (fun y : ℝ => Real.log (y / K)) X := hdiv.log hXK
-    have hlogc : ContinuousAt (fun y : ℝ => Real.log (1 + 2 * K * τ₀)) X := by fun_prop
-    have hsum : ContinuousAt (fun y : ℝ => Real.log (y / K) + Real.log (1 + 2 * K * τ₀)) X :=
-      hlog.add hlogc
-    have hsub : ContinuousAt (fun y : ℝ => Real.log (y / K) + Real.log (1 + 2 * K * τ₀) - 2) X :=
-      hsum.sub continuousAt_const
-    change ContinuousAt (fun y : ℝ => Real.log (y / K) + Real.log (1 + 2 * K * τ₀) - 2) X
-    exact hsub
+    exact (hlog.add_const (Real.log (1 + 2 * K * τ₀))).sub_const 2
   have hτcomp : Filter.Tendsto (fun τ : ℝ => hτfun (ξ τ, X₂ τ)) (𝓝 τ₀) (𝓝 (hτfun (τ₀, X))) :=
     hτfun_cont.tendsto.comp hprod_tendsto
   have hXcomp : Filter.Tendsto (fun τ : ℝ => hX (η τ)) (𝓝 τ₀) (𝓝 (hX X)) :=
@@ -3846,7 +3257,7 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     hquot.congr' hq_eq.symm
   have hmain : HasDerivAt X₂ ((s' - hτfun (τ₀, X)) / hX X) τ₀ :=
     (hasDerivAt_iff_tendsto_slope).mpr hq
-  convert hmain using 1
+  exact hmain
 
 private lemma hamiltonIveyBarrierStarPoint_fhValue
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)
@@ -3963,7 +3374,7 @@ private lemma support_formula_eq_kink_or_star
       ext i j
       dsimp [euclideanMatrixSymmetrization, euclideanToMatrix]
       by_cases h : i = j
-      · simp [h, matrixToEuclidean, Matrix.diagonal]
+      · simp [h, matrixToEuclidean, Matrix.diagonal, Function.swap]
         ring
       · simp [h, matrixToEuclidean, Matrix.diagonal, Ne.symm h]
     have hν' : (euclideanMatrixSymmetrization_isHermitian (matrixToEuclidean (Matrix.diagonal ν))).eigenvalues₀ = ν := by
@@ -4555,59 +3966,37 @@ lemma hamiltonIveyConvexMatrixRegionSupportEuclidean_reaction_le_deriv
     (support' : ℝ)
     (hderiv : HasDerivAt (fun τ : ℝ => hamiltonIveyConvexMatrixRegionSupportEuclidean K τ v) support' τ₀) :
     inner ℝ (hamiltonIveyMatrixReactionEuclidean p) v ≤ support' := by
-  rcases hamiltonIveyConvexMatrixRegionEuclidean_reaction_small_time hK hτ₀ p hp with ⟨ε, hε, hstep⟩
-  have hmain : ∀ᶠ s in 𝓝[>] (0 : ℝ),
-      inner ℝ (hamiltonIveyMatrixReactionEuclidean p) v ≤
-        (hamiltonIveyConvexMatrixRegionSupportEuclidean K (τ₀ + s) v -
-          hamiltonIveyConvexMatrixRegionSupportEuclidean K τ₀ v) / s := by
-    have hspos : ∀ᶠ s in 𝓝[>] (0 : ℝ), 0 < s := by
-      rw [eventually_nhdsWithin_iff]
-      exact Filter.Eventually.of_forall (fun s hs => hs)
-    have hslt : ∀ᶠ s in 𝓝[>] (0 : ℝ), s < ε :=
-      (show ∀ᶠ s in 𝓝 (0 : ℝ), s < ε from Iio_mem_nhds hε).filter_mono nhdsWithin_le_nhds
-    filter_upwards [hspos, hslt] with s hs hsε
-    have hstep' : p + s • hamiltonIveyMatrixReactionEuclidean p ∈
-        hamiltonIveyConvexMatrixRegionEuclidean K (τ₀ + s) := hstep s ⟨hs.le, hsε.le⟩
-    have hle := inner_le_supportFunction_of_mem_region hK (by linarith) v hv
-      (p + s • hamiltonIveyMatrixReactionEuclidean p) hstep'
-    have hinner : inner ℝ v (p + s • hamiltonIveyMatrixReactionEuclidean p) =
-        inner ℝ v p + s * inner ℝ v (hamiltonIveyMatrixReactionEuclidean p) := by
-      rw [inner_add_right, inner_smul_right]
-    have hle' : inner ℝ v p + s * inner ℝ v (hamiltonIveyMatrixReactionEuclidean p) ≤
-        hamiltonIveyConvexMatrixRegionSupportEuclidean K (τ₀ + s) v := by
-      rwa [hinner] at hle
-    rw [← htangent] at hle'
-    rw [le_div_iff₀ hs]
-    have hc : inner ℝ (hamiltonIveyMatrixReactionEuclidean p) v * s ≤
-        hamiltonIveyConvexMatrixRegionSupportEuclidean K (τ₀ + s) v -
-          hamiltonIveyConvexMatrixRegionSupportEuclidean K τ₀ v := by
-      have hc2 : inner ℝ (hamiltonIveyMatrixReactionEuclidean p) v =
-          inner ℝ v (hamiltonIveyMatrixReactionEuclidean p) := real_inner_comm _ _
-      rw [hc2, mul_comm]
-      nlinarith [hle']
-    exact hc
-  have hshift : Filter.Tendsto (fun s : ℝ => τ₀ + s) (𝓝[>] (0 : ℝ)) (𝓝[≠] τ₀) := by
-    rw [tendsto_nhdsWithin_iff]
-    constructor
-    · have h : Filter.Tendsto (fun s : ℝ => τ₀ + s) (𝓝 (0 : ℝ)) (𝓝 (τ₀ + 0)) :=
-        (continuous_const.add continuous_id).tendsto 0
-      simpa using h.mono_left nhdsWithin_le_nhds
-    · rw [eventually_nhdsWithin_iff]
-      exact Filter.Eventually.of_forall (fun s hs => by
-        have hs0 : s ≠ 0 := ne_of_gt hs
-        intro h
-        have h' : s + τ₀ = 0 + τ₀ := by simpa [add_comm] using h
-        exact hs0 (add_right_cancel h'))
-  have hquot : Filter.Tendsto (fun s : ℝ =>
-      (hamiltonIveyConvexMatrixRegionSupportEuclidean K (τ₀ + s) v -
-        hamiltonIveyConvexMatrixRegionSupportEuclidean K τ₀ v) / s) (𝓝[>] (0 : ℝ)) (𝓝 support') := by
-    have h := hderiv.tendsto_slope.comp hshift
-    convert h using 1
-    funext s
-    simp only [Function.comp_def]
-    rw [slope_def_field]
-    ring
-  exact ge_of_tendsto hquot hmain
+  let C : ℝ → Set (EuclideanSpace ℝ (Fin 3 × Fin 3)) :=
+    fun τ => hamiltonIveyConvexMatrixRegionEuclidean K τ
+  have hderiv' : HasDerivWithinAt (fun τ : ℝ => supportFunction (C τ) v) support'
+      (Set.Ici τ₀) τ₀ := by
+    have heq : (fun τ : ℝ => hamiltonIveyConvexMatrixRegionSupportEuclidean K τ v)
+        =ᶠ[𝓝[Set.Ici τ₀] τ₀] fun τ : ℝ => supportFunction (C τ) v := by
+      filter_upwards [self_mem_nhdsWithin] with τ hτ
+      exact hamiltonIveyConvexMatrixRegionSupportEuclidean_eq_supportFunction hK
+        (le_trans hτ₀ hτ) v hv
+    exact (hderiv.hasDerivWithinAt).congr_of_eventuallyEq_of_mem heq.symm (le_refl τ₀)
+  have hfin : ∀ᶠ s : ℝ in 𝓝[>] (0 : ℝ),
+      v ∈ finiteSupportDirections (C (τ₀ + s)) := by
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    have hs0 : 0 < s := hs
+    rw [mem_finiteSupportDirections_hamiltonIvey_region_iff hK (by linarith)]
+    exact Or.inl hv
+  rcases hamiltonIveyConvexMatrixRegionEuclidean_reaction_small_time hK hτ₀ p hp with
+    ⟨ε, hε, hstep⟩
+  have hmem : ∀ᶠ s : ℝ in 𝓝[>] (0 : ℝ),
+      p + s • hamiltonIveyMatrixReactionEuclidean p ∈ C (τ₀ + s) := by
+    have hbase : ∀ᶠ s : ℝ in 𝓝 (0 : ℝ), s < ε := Iio_mem_nhds hε
+    have hslt : ∀ᶠ s : ℝ in 𝓝[>] (0 : ℝ), s < ε :=
+      hbase.filter_mono nhdsWithin_le_nhds
+    filter_upwards [self_mem_nhdsWithin, hslt] with s hs hsε
+    exact hstep s ⟨hs.le, hsε.le⟩
+  have hsupp : supportFunction (C τ₀) v = inner ℝ v p := by
+    rw [← hamiltonIveyConvexMatrixRegionSupportEuclidean_eq_supportFunction hK hτ₀ v hv]
+    exact htangent
+  exact inner_le_deriv_supportFunction_of_eventually_add_smul_mem
+    (C := C) (p := p) (v := v) (f := hamiltonIveyMatrixReactionEuclidean p)
+    (tau0 := τ₀) (h' := support') hmem hfin hsupp hderiv'
 
 lemma hamiltonIveyMatrixReaction_isHermitian
     {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A.IsHermitian) :

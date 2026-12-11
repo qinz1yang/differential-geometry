@@ -1,37 +1,33 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
 
-/-!
-# A Euclidean inhabitant of the zero-model ball certificate
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
-The unit-radius model uses the actual Euclidean metric and identity cone approximation.
-The buffered radial function is the existing scaled LC30 and LC31 producer. Each model chart
-is the smooth inverse of the standard whole-space-to-ball partial homeomorphism.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry Set Metric
+open DifferentialGeometry.Geometry.Comparison DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation Set Metric
+open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance euclideanZero_modelMetric : (b : Unit) → MetricSpace (Function.const Unit E3 b) :=
+local instance euclideanZeroModelMetric : (b : Unit) → MetricSpace (Function.const Unit E3 b) :=
   fun _b => inferInstanceAs (MetricSpace E3)
 
-local instance euclideanZero_modelChart : (b : Unit) → ChartedSpace E3 (Function.const Unit E3 b) :=
+local instance euclideanZeroModelChart : (b : Unit) → ChartedSpace E3 (Function.const Unit E3 b) :=
   fun _b => inferInstanceAs (ChartedSpace E3 E3)
-
-local instance euclideanZero_nonzero : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
 
 private def euclideanZeroConeMap {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     @KleinerLottApprox E3 E3 ((inferInstance : MetricSpace E3).rescale (1 : ℝ)⁻¹
@@ -89,9 +85,9 @@ theorem exists_euclideanZeroModelBall {ε e : ℝ} (hε : 0 < ε) (hε1 : ε < 1
     dsimp [δ]
     linarith
   let φ := euclideanZeroConeMap hδ hδ1
-  obtain ⟨radial, hradial⟩ := exists_buffered_radial_cutoff_at_scale
+  obtain ⟨radial, hradial⟩ := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_buffered_radial_cutoff_of_kleinerLottApprox_at_scale
     (euclideanMetric (E := E3)) euclideanZero_metric (R := 1) (by norm_num) φ
-    (RadialConeData.ofInnerProductSpace E3)
+    (DifferentialGeometry.Geometry.Metric.RadialConeData.ofInnerProductSpace E3)
     (fun y _hy => (euclideanZero_sectional y).mono (by norm_num)) hε hε1 hδs he he1
   let z : ZeroModelBall (𝓡 3) E3 (euclideanMetric (E := E3))
       (Function.const Unit E3) (Function.const Unit E3) (Function.const Unit (0 : E3)) δ ε e :=

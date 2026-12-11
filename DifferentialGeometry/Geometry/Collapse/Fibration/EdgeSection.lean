@@ -1,0 +1,48 @@
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+public section
+
+
+set_option autoImplicit false
+
+noncomputable section
+
+open scoped ContDiff Manifold
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+universe u
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+section Physical
+
+variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
+
+theorem EdgeFamily.physical_section
+    (EF : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) {j : X}
+    {x : X} (hheight : EF.smoothing x / ρ j / (ρ x / ρ j) < Δ / 100)
+    (hdist : (ρ j)⁻¹ * dist x j < 10 * Δ) :
+    0 ≤ EF.smoothing x / ρ x ∧ EF.smoothing x / ρ x < Δ / 100 ∧ dist x j < 10 * Δ * ρ j := by
+  have hrj := hρ j
+  have hrx := hρ x
+  refine ⟨div_nonneg (EF.smoothing_nonneg x) hrx.le, ?_, ?_⟩
+  · have hq : EF.smoothing x / ρ j / (ρ x / ρ j) = EF.smoothing x / ρ x := by
+      field_simp
+    rwa [hq] at hheight
+  · rw [inv_mul_lt_iff₀ hrj] at hdist
+    linarith
+
+end Physical
+
+end DifferentialGeometry.Geometry.Collapse

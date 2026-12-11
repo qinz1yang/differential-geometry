@@ -1,12 +1,8 @@
-import DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 
-
-
-
-
+public section
 
 noncomputable section
 
@@ -18,8 +14,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-
 
 theorem IsMorreyDisk.exists_smooth_extension (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hd : Module.finrank ℝ E = 3) {γ : freeLoop M}
@@ -53,8 +47,6 @@ theorem IsMorreyDisk.exists_smooth_extension (g : SmoothRiemannianMetric 𝓘(�
     (u.continuous.comp diskRetraction_lipschitz.continuous).continuousOn
     Metric.ball_subset_closedBall (by rw [closure_ball (0 : ℂ) (by norm_num : (1 : ℝ) ≠ 0)])
   exact ⟨U, fun z => (hc z.property).trans (diskExtension_coe u z), N, hN, hDN, hU⟩
-
-
 
 theorem selectedMorreyDisk_smoothUpToBoundary (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hd : Module.finrank ℝ E = 3) (hcomplete : RiemannianMetricComplete g)

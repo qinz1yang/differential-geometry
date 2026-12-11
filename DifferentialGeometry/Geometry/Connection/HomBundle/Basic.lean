@@ -1,21 +1,21 @@
-import DifferentialGeometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Connection.HomBundle.General
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import DifferentialGeometry.Geometry.Bundle.Hom
+public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+public import DifferentialGeometry.Geometry.Connection.Subbundle
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 
-
 noncomputable section
-
 
 open scoped Manifold ContDiff Topology
 open Bundle CovariantDerivative
 
-namespace DifferentialGeometry
-namespace HomConnection
+namespace DifferentialGeometry.Geometry.Connection.HomBundle
+namespace Basic
 
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -38,11 +38,6 @@ variable
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [ContMDiffVectorBundle ∞ F V I]
 
-private abbrev MDiffAtHom
-    (τ : Π x : M, (U x →L[ℝ] V x)) (x : M) : Prop :=
-  MDifferentiableAt I (I.prod 𝓘(ℝ, E_U →L[ℝ] F))
-    (fun y => TotalSpace.mk' (E_U →L[ℝ] F)
-      (E := fun x : M => (U x →L[ℝ] V x)) y (τ y)) x
 
 private abbrev MDiffAtU (Y : Π x : M, U x) (x : M) : Prop :=
   MDifferentiableAt I (I.prod 𝓘(ℝ, E_U))
@@ -51,25 +46,6 @@ private abbrev MDiffAtU (Y : Π x : M, U x) (x : M) : Prop :=
 private abbrev MDiffAtV (σ : Π x : M, V x) (x : M) : Prop :=
   MDifferentiableAt I (I.prod 𝓘(ℝ, F))
     (fun y => TotalSpace.mk' F (E := V) y (σ y)) x
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [∀ (x : M), IsTopologicalAddGroup (U x)]
-    [∀ (x : M), ContinuousSMul ℝ (U x)] [ContMDiffVectorBundle ∞ E_U U I] [FiniteDimensional ℝ F]
-    [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
-private theorem mdiffAt_apply
-    {τ : Π x : M, (U x →L[ℝ] V x)}
-    {Y : Π x : M, U x} {x : M}
-    (hτ : MDiffAtHom I M E_U U F V τ x) (hY : MDiffAtU I M E_U U Y x) :
-    MDiffAtV I M F V (fun y => τ y (Y y)) x := by
-  exact MDifferentiableAt.clm_bundle_apply (b := id) hτ hY
-
-private def Psi
-    (cov_U : CovariantDerivative I E_U U)
-    (cov_V : CovariantDerivative I F V)
-    (τ : Π x : M, (U x →L[ℝ] V x))
-    (V_field : Π x : M, TangentSpace I x)
-    (Y : Π x : M, U x) (x : M) : V x :=
-  cov_V (fun y => τ y (Y y)) x (V_field x) - τ x (cov_U Y x (V_field x))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
     [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [VectorBundle ℝ E_U U]
@@ -113,13 +89,13 @@ private theorem Psi_add_right
     (τ : Π x : M, (U x →L[ℝ] V x))
     {V_field : Π x : M, TangentSpace I x}
     {Y Y' : Π x : M, U x} {x : M}
-    (hτ : MDiffAtHom I M E_U U F V τ x)
+    (hτ : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V τ x)
     (hY : MDiffAtU I M E_U U Y x) (hY' : MDiffAtU I M E_U U Y' x) :
     Psi I M E_U U F V cov_U cov_V τ V_field (Y + Y') x =
       Psi I M E_U U F V cov_U cov_V τ V_field Y x +
         Psi I M E_U U F V cov_U cov_V τ V_field Y' x := by
-  have hτY : MDiffAtV I M F V (fun y => τ y (Y y)) x := mdiffAt_apply I M E_U U F V hτ hY
-  have hτY' : MDiffAtV I M F V (fun y => τ y (Y' y)) x := mdiffAt_apply I M E_U U F V hτ hY'
+  have hτY : MDiffAtV I M F V (fun y => τ y (Y y)) x := MDifferentiableAt.clm_bundle_apply (b := id) hτ hY
+  have hτY' : MDiffAtV I M F V (fun y => τ y (Y' y)) x := MDifferentiableAt.clm_bundle_apply (b := id) hτ hY'
   have h_add_fun : (fun y => τ y ((Y + Y') y)) =
       (fun y => τ y (Y y)) + (fun y => τ y (Y' y)) := by
     funext y
@@ -127,9 +103,9 @@ private theorem Psi_add_right
   have hY_T : MDiffAt (T% fun y => Y y) x := hY
   have hY'_T : MDiffAt (T% fun y => Y' y) x := hY'
   simp only [Psi]
-  rw [h_add_fun, cov_V.isCovariantDerivativeOn.add hτY hτY']
+  rw [h_add_fun, cov_V.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hτY hτY']
   rw [show (Y + Y' : Π x : M, U x) = (fun x => Y x) + (fun x => Y' x) from rfl,
-      cov_U.isCovariantDerivativeOn.add hY_T hY'_T]
+      cov_U.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hY_T hY'_T]
   simp only [add_apply, ContinuousLinearMap.map_add]
   abel
 
@@ -142,44 +118,31 @@ private theorem Psi_smul_right
     (τ : Π x : M, (U x →L[ℝ] V x))
     {V_field : Π x : M, TangentSpace I x}
     {Y : Π x : M, U x} {f : M → ℝ} {x : M}
-    (hτ : MDiffAtHom I M E_U U F V τ x)
+    (hτ : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V τ x)
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
     (hY : MDiffAtU I M E_U U Y x) :
     Psi I M E_U U F V cov_U cov_V τ V_field (f • Y) x =
       f x • Psi I M E_U U F V cov_U cov_V τ V_field Y x := by
-  have hτY : MDiffAtV I M F V (fun y => τ y (Y y)) x := mdiffAt_apply I M E_U U F V hτ hY
+  have hτY : MDiffAtV I M F V (fun y => τ y (Y y)) x := MDifferentiableAt.clm_bundle_apply (b := id) hτ hY
   have h_fun : (fun y => τ y ((f • Y) y)) = f • (fun y => τ y (Y y)) := by
     funext y
     exact ContinuousLinearMap.map_smul (τ y) (f y) (Y y)
   have hY_T : MDiffAt (T% fun y => Y y) x := hY
   simp only [Psi]
   rw [h_fun]
-  rw [cov_V.isCovariantDerivativeOn.leibniz hτY hf]
+  rw [cov_V.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hτY hf]
   rw [show (f • Y : Π x : M, U x) = f • (fun x => Y x) from rfl,
-      cov_U.isCovariantDerivativeOn.leibniz hY_T hf]
+      cov_U.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hY_T hf]
   simp only [add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.map_add,
     ContinuousLinearMap.map_smul]
   rw [smul_sub]
   abel
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [VectorBundle ℝ E_U U]
-    [ContMDiffVectorBundle ∞ E_U U I] [FiniteDimensional ℝ F] [CompleteSpace F] [VectorBundle ℝ F V]
-    [ContMDiffVectorBundle ∞ F V I] in
-private theorem Psi_tensorialAt_left
-    (cov_U : CovariantDerivative I E_U U)
-    (cov_V : CovariantDerivative I F V)
-    (τ : Π x : M, (U x →L[ℝ] V x))
-    {x : M} (Y : Π x : M, U x) :
-    TensorialAt I E (fun V_field => Psi I M E_U U F V cov_U cov_V τ V_field Y x) x where
-  smul := fun _ _ => Psi_smul_left I M E_U U F V cov_U cov_V τ
-  add := fun _ _ => Psi_add_left I M E_U U F V cov_U cov_V τ
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
     [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [ContMDiffVectorBundle ∞ E_U U I]
     [FiniteDimensional ℝ F] [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
-private theorem Psi_tensorialAt_right
+theorem Psi_tensorialAt_right
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V)
     (τ : Π x : M, (U x →L[ℝ] V x))
@@ -198,7 +161,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaComp
     [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
 private theorem hom_section_mdiff
     (τ : Cₛ^∞⟮I; E_U →L[ℝ] F, (fun x => U x →L[ℝ] V x)⟯)
-    (x : M) : MDiffAtHom I M E_U U F V (τ : Π x : M, (U x →L[ℝ] V x)) x :=
+    (x : M) : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V (τ : Π x : M, (U x →L[ℝ] V x)) x :=
   τ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
@@ -212,13 +175,6 @@ private theorem u_section_mdiff
     MDiffAtU I M E_U U (Y : Π x : M, U x) x :=
   Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem vec_section_mdiff
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
-  Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-
 noncomputable def homBundleCovariantDerivativeFun
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V)
@@ -226,12 +182,12 @@ noncomputable def homBundleCovariantDerivativeFun
     (x : M) :
     TangentSpace I x →L[ℝ] (U x →L[ℝ] V x) := by
   classical
-  by_cases hτ : MDiffAtHom I M E_U U F V τ x
+  by_cases hτ : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V τ x
   · exact TensorialAt.mkHom₂ (F := E) (F' := E_U)
       (V := (TangentSpace I : M → Type _)) (V' := U)
       (A := V x)
       (fun V_field Y => Psi I M E_U U F V cov_U cov_V τ V_field Y x) x
-      (fun Y _ => Psi_tensorialAt_left I M E_U U F V cov_U cov_V τ Y)
+      (fun Y _ => DifferentialGeometry.Geometry.Connection.HomBundle.General.Psi_tensorialAt_left I M E_U U F V cov_U cov_V τ Y)
       (fun V_field _ => Psi_tensorialAt_right I M E_U U F V cov_U cov_V τ hτ V_field)
   · exact 0
 
@@ -241,7 +197,7 @@ private theorem homBundleCovariantDerivativeFun_apply
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V)
     (τ : Π x : M, (U x →L[ℝ] V x))
-    {x : M} (hτ : MDiffAtHom I M E_U U F V τ x)
+    {x : M} (hτ : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V τ x)
     {V_field : Π x : M, TangentSpace I x}
     {Y : Π x : M, U x}
     (hV : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
@@ -254,7 +210,7 @@ private theorem homBundleCovariantDerivativeFun_apply
   rw [dite_eq_left hτ]
   exact TensorialAt.mkHom₂_apply
     (Φ := fun V_field Y => Psi I M E_U U F V cov_U cov_V τ V_field Y x)
-    (fun Y _ => Psi_tensorialAt_left I M E_U U F V cov_U cov_V τ Y)
+    (fun Y _ => DifferentialGeometry.Geometry.Connection.HomBundle.General.Psi_tensorialAt_left I M E_U U F V cov_U cov_V τ Y)
     (fun V_field _ => Psi_tensorialAt_right I M E_U U F V cov_U cov_V τ hτ V_field) hV hY
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E_U] [FiniteDimensional ℝ F]
@@ -284,30 +240,30 @@ private theorem homBundleCovariantDerivativeFun_of_not_mdiff
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V)
     (τ : Π x : M, (U x →L[ℝ] V x))
-    {x : M} (hτ : ¬ MDiffAtHom I M E_U U F V τ x) :
+    {x : M} (hτ : ¬ DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V τ x) :
     homBundleCovariantDerivativeFun I M E_U U F V cov_U cov_V τ x = 0 := by
   unfold homBundleCovariantDerivativeFun
   rw [dite_eq_right hτ]
 
 omit [FiniteDimensional ℝ F] [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
 omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace E_U] in
-private theorem homBundleCovariantDerivativeFun_isCovOn
+theorem homBundleCovariantDerivativeFun_isCovOn
     (cov_U : CovariantDerivative I E_U U)
     (cov_V : CovariantDerivative I F V) :
     IsCovariantDerivativeOn (E_U →L[ℝ] F)
       (homBundleCovariantDerivativeFun I M E_U U F V cov_U cov_V) Set.univ where
   add := by
     intro τ₁ τ₂ x hτ₁ hτ₂ _hx
-    have hτ₁' : MDiffAtHom I M E_U U F V τ₁ x := hτ₁
-    have hτ₂' : MDiffAtHom I M E_U U F V τ₂ x := hτ₂
-    have hτ_sum : MDiffAtHom I M E_U U F V (τ₁ + τ₂) x :=
+    have hτ₁' : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V τ₁ x := hτ₁
+    have hτ₂' : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V τ₂ x := hτ₂
+    have hτ_sum : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V (τ₁ + τ₂) x :=
       mdifferentiableAt_add_section (F := E_U →L[ℝ] F) hτ₁ hτ₂
     ext v w
     obtain ⟨V_field, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
     obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E_U)
       (V := U) (n := (⊤ : ℕ∞)) x w
-    have hV_diff := vec_section_mdiff I M V_field x
+    have hV_diff := General.mdifferentiableAt_tangentSection I M V_field x
     have hY_diff := u_section_mdiff I M E_U U Y x
     rw [show (v : TangentSpace I x) = (V_field : Π x : M, TangentSpace I x) x from hVx.symm]
     rw [show (w : U x) = (Y : Π x : M, U x) x from hYx.symm]
@@ -323,24 +279,24 @@ private theorem homBundleCovariantDerivativeFun_isCovOn
       funext y
       simp [Pi.add_apply, add_apply]
     have hτ₁Y : MDiffAtV I M F V (fun y => τ₁ y (Y y)) x :=
-      mdiffAt_apply I M E_U U F V hτ₁' hY_diff
+      MDifferentiableAt.clm_bundle_apply (b := id) hτ₁' hY_diff
     have hτ₂Y : MDiffAtV I M F V (fun y => τ₂ y (Y y)) x :=
-      mdiffAt_apply I M E_U U F V hτ₂' hY_diff
+      MDifferentiableAt.clm_bundle_apply (b := id) hτ₂' hY_diff
     simp only [Psi]
-    rw [h_funeq, cov_V.isCovariantDerivativeOn.add hτ₁Y hτ₂Y]
+    rw [h_funeq, cov_V.isCovariantDerivativeOn.add (hx := Set.mem_univ _) hτ₁Y hτ₂Y]
     simp only [add_apply, Pi.add_apply]
     abel
   leibniz := by
     intro τ g x hτ hg _hx
-    have hτ' : MDiffAtHom I M E_U U F V τ x := hτ
-    have hgτ : MDiffAtHom I M E_U U F V (g • τ) x :=
+    have hτ' : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V τ x := hτ
+    have hgτ : DifferentialGeometry.Geometry.Connection.HomBundle.General.MDiffAtHom I M E_U U F V (g • τ) x :=
       hg.smul_section (F := E_U →L[ℝ] F) hτ
     ext v w
     obtain ⟨V_field, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
     obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E_U)
       (V := U) (n := (⊤ : ℕ∞)) x w
-    have hV_diff := vec_section_mdiff I M V_field x
+    have hV_diff := General.mdifferentiableAt_tangentSection I M V_field x
     have hY_diff := u_section_mdiff I M E_U U Y x
     rw [show (v : TangentSpace I x) = (V_field : Π x : M, TangentSpace I x) x from hVx.symm]
     rw [show (w : U x) = (Y : Π x : M, U x) x from hYx.symm]
@@ -354,10 +310,10 @@ private theorem homBundleCovariantDerivativeFun_isCovOn
       funext y
       rfl
     have hτY : MDiffAtV I M F V (fun y => τ y (Y y)) x :=
-      mdiffAt_apply I M E_U U F V hτ' hY_diff
+      MDifferentiableAt.clm_bundle_apply (b := id) hτ' hY_diff
     simp only [Psi]
     rw [h_funeq]
-    rw [cov_V.isCovariantDerivativeOn.leibniz hτY hg]
+    rw [cov_V.isCovariantDerivativeOn.leibniz (hx := Set.mem_univ _) hτY hg]
     have hgτ_apply : (g • τ) x = g x • τ x := rfl
     rw [hgτ_apply]
     simp only [add_apply, smul_apply,
@@ -398,36 +354,23 @@ theorem homBundleCovariantDerivative_apply_of_mdifferentiableAt
   exact homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ
     hτ hV hY
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [∀ (x : M), IsTopologicalAddGroup (U x)]
-    [∀ (x : M), ContinuousSMul ℝ (U x)] [ContMDiffVectorBundle ∞ E_U U I] [FiniteDimensional ℝ F]
-    [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
-private theorem contMDiff_hom_apply_section
-    (τ : Cₛ^∞⟮I; E_U →L[ℝ] F, (fun x => U x →L[ℝ] V x)⟯)
-    (Y : Cₛ^∞⟮I; E_U, U⟯) :
-    ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
-      (fun y => TotalSpace.mk' F (E := V) y (τ y (Y y))) :=
-  ContMDiff.clm_bundle_apply (b := id) τ.contMDiff Y.contMDiff
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [ContMDiffVectorBundle ∞ E_U U I] in
-private theorem contMDiff_cov_U_apply_section
-    (cov_U : CovariantDerivative I E_U U)
-    [ContMDiffCovariantDerivative cov_U ∞]
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (Z : Cₛ^∞⟮I; E_U, U⟯) :
-    ContMDiff I (I.prod 𝓘(ℝ, E_U)) ∞
-      (fun x => TotalSpace.mk' E_U (E := U) x (cov_U Z x (Y x))) := by
-  have hZ_plus : ContMDiff I (I.prod 𝓘(ℝ, E_U)) (∞ + 1) (T% fun x => Z x) := by
-    rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from by simp]
-    exact Z.contMDiff
-  have hcov_U_smooth :=
-    (‹ContMDiffCovariantDerivative cov_U ∞›).contMDiff.contMDiff hZ_plus.contMDiffOn
-  have hcov_U_global : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E_U)) ∞
-      (fun x => TotalSpace.mk' (E →L[ℝ] E_U)
-        (E := fun x : M => TangentSpace I x →L[ℝ] U x) x (cov_U Z x)) := by
-    rwa [← contMDiffOn_univ]
-  exact ContMDiff.clm_bundle_apply (b := id) hcov_U_global Y.contMDiff
+omit [FiniteDimensional ℝ F] [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace E_U] in
+theorem homBundleCovariantDerivative_congr
+    (D_U C_U : CovariantDerivative I E_U U)
+    (D_V C_V : CovariantDerivative I F V) {x : M}
+    (hDC_U : ∀ σ : (y : M) → U y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E_U)) (T% σ) x → D_U σ x = C_U σ x)
+    (hDC_V : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D_V σ x = C_V σ x)
+    (τ : (y : M) → U y →L[ℝ] V y)
+    (hτ : MDifferentiableAt I (I.prod 𝓘(ℝ, E_U →L[ℝ] F))
+      (fun y => (⟨y, τ y⟩ : TotalSpace (E_U →L[ℝ] F)
+        (fun z => U z →L[ℝ] V z))) x) :
+    homBundleCovariantDerivative I M E_U U F V D_U D_V τ x =
+      homBundleCovariantDerivative I M E_U U F V C_U C_V τ x := by
+  exact General.homBundleCovariantDerivativeGen_congr
+    I M E_U U F V D_U C_U D_V C_V hDC_U hDC_V τ hτ
 
 omit [FiniteDimensional ℝ F] [CompleteSpace F] in
 omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace E_U] in
@@ -449,23 +392,14 @@ private theorem homBundleCovariantDerivative_section_smooth
   intro Z
   have hτZ_section : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun y => TotalSpace.mk' F (E := V) y (τ y (Z y))) :=
-    contMDiff_hom_apply_section I M E_U U F V τ Z
+    ContMDiff.clm_bundle_apply (b := id) τ.contMDiff Z.contMDiff
   let τZ : Cₛ^∞⟮I; F, V⟯ := ⟨fun y => τ y (Z y), hτZ_section⟩
-  have hcov_V_τZ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
-      (fun x => TotalSpace.mk' (E →L[ℝ] F)
-        (E := fun x : M => (TangentSpace I x →L[ℝ] V x)) x (cov_V τZ x)) := by
-    have hτZ_plus : ContMDiff I (I.prod 𝓘(ℝ, F)) (∞ + 1) (T% fun x => τZ x) := by
-      rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from by simp]
-      exact τZ.contMDiff
-    have hcov_V_smooth :=
-      (‹ContMDiffCovariantDerivative cov_V ∞›).contMDiff.contMDiff hτZ_plus.contMDiffOn
-    rwa [← contMDiffOn_univ]
   have h_first : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun x => TotalSpace.mk' F (E := V) x (cov_V τZ x (Y x))) :=
-    ContMDiff.clm_bundle_apply (b := id) hcov_V_τZ Y.contMDiff
+    General.contMDiff_covariantDerivative_apply_section I M F V cov_V Y τZ
   have h_covUZY : ContMDiff I (I.prod 𝓘(ℝ, E_U)) ∞
       (fun x => TotalSpace.mk' E_U (E := U) x (cov_U Z x (Y x))) :=
-    contMDiff_cov_U_apply_section I M E_U U cov_U Y Z
+    General.contMDiff_covariantDerivative_apply_section I M E_U U cov_U Y Z
   have h_second : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun x => TotalSpace.mk' F (E := V) x (τ x (cov_U Z x (Y x)))) :=
     ContMDiff.clm_bundle_apply (b := id) τ.contMDiff h_covUZY
@@ -474,30 +408,18 @@ private theorem homBundleCovariantDerivative_section_smooth
       cov_V τZ x (Y x) - τ x (cov_U Z x (Y x)) := by
     intro x
     have hτ_diff := hom_section_mdiff I M E_U U F V τ x
-    have hY_diff := vec_section_mdiff I M Y x
+    have hY_diff := General.mdifferentiableAt_tangentSection I M Y x
     have hZ_diff := u_section_mdiff I M E_U U Z x
-    rw [homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ
-      hτ_diff hY_diff hZ_diff]
-    rfl
+    exact homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ
+      hτ_diff hY_diff hZ_diff
   have h_diff : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun x => TotalSpace.mk' F (E := V) x
         (cov_V τZ x (Y x) - τ x (cov_U Z x (Y x)))) := by
     let s₁ : Cₛ^∞⟮I; F, V⟯ := ⟨fun x => cov_V τZ x (Y x), h_first⟩
     let s₂ : Cₛ^∞⟮I; F, V⟯ := ⟨fun x => τ x (cov_U Z x (Y x)), h_second⟩
-    have : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
-        (fun x => TotalSpace.mk' F (E := V) x ((s₁ - s₂) x)) := (s₁ - s₂).contMDiff
-    exact this.congr fun x => by
-      change TotalSpace.mk' F (E := V) x
-        (cov_V τZ x (Y x) - τ x (cov_U Z x (Y x))) =
-          TotalSpace.mk' F (E := V) x (s₁ x - s₂ x)
-      rfl
-  intro x₀
-  rw [contMDiffAt_section]
-  have h_diff_at := h_diff x₀
-  rw [contMDiffAt_section] at h_diff_at
-  refine h_diff_at.congr_of_eventuallyEq ?_
-  filter_upwards with x
-  rw [h_eq]
+    exact (s₁ - s₂).contMDiff
+  exact h_diff.congr fun x =>
+    congrArg (fun v : V x => TotalSpace.mk' F (E := V) x v) (h_eq x)
 
 noncomputable instance homBundleCovariantDerivative_contMDiff
     (cov_U : CovariantDerivative I E_U U)
@@ -538,16 +460,16 @@ theorem homBundleCovariantDerivative_apply
   obtain ⟨V_field, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
   have hτ_diff := hom_section_mdiff I M E_U U F V τ x
-  have hV_diff := vec_section_mdiff I M V_field x
+  have hV_diff := General.mdifferentiableAt_tangentSection I M V_field x
   have hY_diff := u_section_mdiff I M E_U U Y x
   rw [show v = (V_field : Π x : M, TangentSpace I x) x from hVx.symm]
   rw [homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ
     hτ_diff hV_diff hY_diff]
   rfl
 
-end HomConnection
+end Basic
 
-namespace HomConnectionGen
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -569,7 +491,7 @@ theorem homBundleCovariantDerivativeGen_apply_of_eventually_mem_ker
     (w : Cₛ^∞⟮I; F, V⟯) {x : M} {U : Set M}
     (hU : IsOpen U) (hxU : x ∈ U) (hw : ∀ y ∈ U, A y (w y) = 0)
     (v : TangentSpace I x) :
-    (homBundleCovariantDerivativeGen I M F V F V cov cov A x v) (w x) =
+    (General.homBundleCovariantDerivativeGen I M F V F V cov cov A x v) (w x) =
       -A x (cov w x v) := by
   let Aw : Cₛ^∞⟮I; F, V⟯ :=
     ⟨fun y => A y (w y),
@@ -583,10 +505,10 @@ theorem homBundleCovariantDerivativeGen_apply_of_eventually_mem_ker
       Aw.mdifferentiableAt hzeroDiff Filter.univ_mem hEq
     rw [hcovEq]
     exact congrArg (fun phi => phi x) cov.zero
-  have happly := homBundleCovariantDerivativeGen_apply
+  have happly := General.homBundleCovariantDerivativeGen_apply
     I M F V F V cov cov A w x v
   change
-    (homBundleCovariantDerivativeGen I M F V F V cov cov
+    (General.homBundleCovariantDerivativeGen I M F V F V cov cov
         (fun y => A y) x v) (w x) =
       cov (fun y => Aw y) x v - A x (cov (fun y => w y) x v) at happly
   rw [hcovAw] at happly
@@ -601,7 +523,7 @@ theorem inner_homBundleCovariantDerivativeGen_apply_of_eventually_mem_ker
     (hU : IsOpen U) (hxU : x ∈ U) (hw : ∀ y ∈ U, A y (w y) = 0)
     (v : TangentSpace I x) :
     inner ℝ
-      ((homBundleCovariantDerivativeGen I M F V F V cov cov A x v) (w x))
+      ((General.homBundleCovariantDerivativeGen I M F V F V cov cov A x v) (w x))
       (w x) = 0 := by
   rw [homBundleCovariantDerivativeGen_apply_of_eventually_mem_ker
     cov A w hU hxU hw v, inner_neg_left]
@@ -616,7 +538,7 @@ theorem homBundleCovariantDerivativeGen_isSymmetric_of_eventually
     (A : Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     {x : M} (hA : ∀ᶠ y in 𝓝 x, (A y : V y →ₗ[ℝ] V y).IsSymmetric)
     (v : TangentSpace I x) :
-    ((homBundleCovariantDerivativeGen I M F V F V cov cov A x v :
+    ((General.homBundleCovariantDerivativeGen I M F V F V cov cov A x v :
       V x →L[ℝ] V x) : V x →ₗ[ℝ] V x).IsSymmetric := by
   intro a b
   have hAx := hA.self_of_nhds
@@ -642,8 +564,8 @@ theorem homBundleCovariantDerivativeGen_isSymmetric_of_eventually
     Y.mdifferentiableAt AZ.mdifferentiableAt
   rw [hleft, hright] at hderiv
   rw [← hXx, ← hYx, ← hZx]
-  have hDY := homBundleCovariantDerivativeGen_apply I M F V F V cov cov A Y x (X x)
-  have hDZ := homBundleCovariantDerivativeGen_apply I M F V F V cov cov A Z x (X x)
+  have hDY := General.homBundleCovariantDerivativeGen_apply I M F V F V cov cov A Y x (X x)
+  have hDZ := General.homBundleCovariantDerivativeGen_apply I M F V F V cov cov A Z x (X x)
   have hcovY : inner ℝ (A x (cov Y x (X x))) (Z x) =
       inner ℝ (cov Y x (X x)) (A x (Z x)) := hAx _ _
   have hcovZ : inner ℝ (A x (Y x)) (cov Z x (X x)) =
@@ -654,14 +576,14 @@ theorem homBundleCovariantDerivativeGen_isSymmetric_of_eventually
       inner ℝ (Y x) (cov (fun y => A y (Z y)) x (X x)) at hderiv
   rw [hcovZ, ← hcovY] at hderiv
   calc
-    inner ℝ ((homBundleCovariantDerivativeGen I M F V F V cov cov A x (X x)) (Y x))
+    inner ℝ ((General.homBundleCovariantDerivativeGen I M F V F V cov cov A x (X x)) (Y x))
         (Z x) = inner ℝ (cov (fun y => A y (Y y)) x (X x) - A x (cov Y x (X x)))
         (Z x) := congrArg (fun q : V x => inner ℝ q (Z x)) hDY
     _ = inner ℝ (Y x) (cov (fun y => A y (Z y)) x (X x) - A x (cov Z x (X x))) := by
       simp only [inner_sub_left, inner_sub_right]
       linear_combination hderiv
     _ = inner ℝ (Y x)
-        ((homBundleCovariantDerivativeGen I M F V F V cov cov A x (X x)) (Z x)) :=
+        ((General.homBundleCovariantDerivativeGen I M F V F V cov cov A x (X x)) (Z x)) :=
       congrArg (fun q : V x => inner ℝ (Y x) q) hDZ.symm
 
 theorem homBundleCovariantDerivativeGen_isSymmetric
@@ -669,7 +591,7 @@ theorem homBundleCovariantDerivativeGen_isSymmetric
     (A : Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (hA : ∀ y, (A y : V y →ₗ[ℝ] V y).IsSymmetric)
     (x : M) (v : TangentSpace I x) :
-    ((homBundleCovariantDerivativeGen I M F V F V cov cov A x v :
+    ((General.homBundleCovariantDerivativeGen I M F V F V cov cov A x v :
       V x →L[ℝ] V x) : V x →ₗ[ℝ] V x).IsSymmetric :=
   homBundleCovariantDerivativeGen_isSymmetric_of_eventually cov hcov A
     (Filter.Eventually.of_forall hA) v
@@ -678,23 +600,23 @@ theorem homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint
     (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible) :
     letI : ∀ x, FiniteDimensional ℝ (V x) :=
       fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+    letI : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
     Geometry.Connection.IsCovariantlyInvariantSubmoduleFamily
-      (homBundleCovariantDerivativeGen I M F V F V cov cov)
+      (General.homBundleCovariantDerivativeGen I M F V F V cov cov)
       (fun x => selfAdjoint.submodule ℝ (V x →L[ℝ] V x)) := by
   let : ∀ x, FiniteDimensional ℝ (V x) :=
     fun x => VectorBundle.finiteDimensional ℝ F V x
-  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.complete ℝ (V x)
+  let : ∀ x, CompleteSpace (V x) := fun x => FiniteDimensional.completeSpace ℝ (V x)
   intro A U hU hA x hx v
-  change IsSelfAdjoint (homBundleCovariantDerivativeGen I M F V F V cov cov A x v)
+  change IsSelfAdjoint (General.homBundleCovariantDerivativeGen I M F V F V cov cov A x v)
   apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
   apply homBundleCovariantDerivativeGen_isSymmetric_of_eventually cov hcov A
   filter_upwards [hU.mem_nhds hx] with y hy
   exact ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (hA y hy)
 
-end HomConnectionGen
 
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.HomBundle
 end
 
 noncomputable section
@@ -702,7 +624,7 @@ noncomputable section
 open Bundle
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.HomConnectionGen
+namespace DifferentialGeometry.Geometry.Connection.HomBundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -741,10 +663,10 @@ theorem homBundleCovariantDerivativeGen_comp
       (fun y => (⟨y, ψ y⟩ : TotalSpace (F₂ →L[ℝ] F₃)
         (fun y => V₂ y →L[ℝ] V₃ y))) x)
     (v : TangentSpace I x) :
-    homBundleCovariantDerivativeGen I M F₁ V₁ F₃ V₃ cov₁ cov₃
+    General.homBundleCovariantDerivativeGen I M F₁ V₁ F₃ V₃ cov₁ cov₃
         (fun y => (ψ y).comp (φ y)) x v =
-      (homBundleCovariantDerivativeGen I M F₂ V₂ F₃ V₃ cov₂ cov₃ ψ x v).comp (φ x) +
-        (ψ x).comp (homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂ cov₁ cov₂ φ x v) := by
+      (General.homBundleCovariantDerivativeGen I M F₂ V₂ F₃ V₃ cov₂ cov₃ ψ x v).comp (φ x) +
+        (ψ x).comp (General.homBundleCovariantDerivativeGen I M F₁ V₁ F₂ V₂ cov₁ cov₂ φ x v) := by
   ext w
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) x v
@@ -752,13 +674,13 @@ theorem homBundleCovariantDerivativeGen_comp
     (V := V₁) (n := (⊤ : ℕ∞)) x w
   rw [← hX, ← hY]
   simp only [add_apply, ContinuousLinearMap.comp_apply]
-  rw [homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F₁ V₁ F₃ V₃
+  rw [General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F₁ V₁ F₃ V₃
     cov₁ cov₃ _ (hψ.clm_bundle_comp hφ) X.mdifferentiableAt Y.mdifferentiableAt]
-  rw [homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F₂ V₂ F₃ V₃
+  rw [General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F₂ V₂ F₃ V₃
     cov₂ cov₃ _ hψ X.mdifferentiableAt (hφ.clm_bundle_apply Y.mdifferentiableAt)]
-  rw [homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F₁ V₁ F₂ V₂
+  rw [General.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F₁ V₁ F₂ V₂
     cov₁ cov₂ _ hφ X.mdifferentiableAt Y.mdifferentiableAt]
   simp only [ContinuousLinearMap.comp_apply, map_sub]
   abel
 
-end DifferentialGeometry.HomConnectionGen
+end DifferentialGeometry.Geometry.Connection.HomBundle

@@ -1,7 +1,17 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedStep
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGeneralPosition
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanExpansion
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.SimplexAttachmentModel
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData.Defs
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGeneralPosition
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 
@@ -14,7 +24,7 @@ variable {E M : Type*} [DecidableEq E]
 
 structure NewmanInnerModel (K L H : SimplicialComplex ℝ E) (F : C(K.space, M))
     (X : Set M) (raw : E → EuclideanSpace ℝ (Fin n)) (Y : Set E) (p : ℕ) where
-  gp : FiniteGPFaceModel K raw
+  gp : FiniteGeneralPositionFaceModel K raw
   affine : ∀ s ∈ K.faces, ∃ A : E →ᵃ[ℝ] EuclideanSpace ℝ (Fin n),
     EqOn raw A (convexHull ℝ (s : Set E))
   injective : ∀ s ∈ K.faces, InjOn raw (convexHull ℝ (s : Set E))
@@ -97,7 +107,7 @@ theorem exists_near_margin (hK : K.faces.Finite) {g : C(K.space, M)}
     ∃ δ : ℝ, 0 < δ ∧ ∀ g' : C(K.space, M),
       (∀ x, dist (g' x) (g x) < δ) → ∀ x, dist (g' x) (F x) < d.tolerance := by
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_space_of_finite_faces K hK)
+    (PiecewiseLinear.Approximation.isCompact_space_of_finite_faces K hK)
   cases isEmpty_or_nonempty K.space with
   | inl he =>
     let : IsEmpty K.space := he

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Support
+module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Support
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Cage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -10,24 +14,22 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence
 
-open Filter Set Bundle Manifold
-open scoped Topology Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+open Filter Set _root_.Bundle _root_.Manifold
+open scoped _root_.Topology _root_.Manifold ContDiff ENNReal
+open DifferentialGeometry.Geometry.Comparison
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
 noncomputable local instance centerAverageModelDualNormedAddCommGroup :
     NormedAddCommGroup (E →L[ℝ] ℝ) :=
@@ -45,9 +47,9 @@ noncomputable local instance centerAverageModelBilinearNormedSpace :
     NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+theorem uniform_center_average_convergence (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (rho :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
@@ -66,7 +68,7 @@ theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I)
       letI : T2Space (X.obj (L.φ n)).M := (X.obj (L.φ n)).t2
       letI : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
       rho.IsSubordinate (fun gamma : Fin (pb.A r) =>
-        (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
+        (Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
           (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
           Set (X.obj (L.φ n)).M)))
     (join : (X.obj (L.φ n)).M -> (X.obj (L.φ n)).M -> Real -> (X.obj (L.φ n)).M)
@@ -80,12 +82,12 @@ theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I)
     (hconn :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       ConnectedSpace (X.obj (L.φ n)).M)
-    (hX : SeqMetricComplete (I := I) X)
+    (hX : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hcenter : forall gamma : Fin (pb.A r),
-      seqCenter hd D P (L.φ n) (gamma : Nat) = some (center gamma))
-    (hgp : ExponentialRadiusScaleAt (I := I) hd D P L pb r n)
+      Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ n) (gamma : Nat) = some (center gamma))
+    (hgp : Covering.ExponentialRadiusScaleAt (I := I) hd D P L pb r n)
     (hrad : forall a b : Nat, forall x : (X.obj (L.φ n)).M,
-      x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n -> 0 < radSeq a b x)
+      x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n -> 0 < radSeq a b x)
     (hactive_mem :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
@@ -104,9 +106,9 @@ theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I)
           rfl⟩
       letI : MetricSpace (X.obj (L.φ n)).M := HopfRinow.riemMetricSpace (I := I)
         (M := (X.obj (L.φ n)).M)
-      let pointsSeq := NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
+      let pointsSeq := Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
       forall a b : Nat, forall x : (X.obj (L.φ n)).M,
-        x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
           forall gamma : Fin (pb.A r), rho gamma x ≠ 0 ->
             dist x (pointsSeq a b x gamma) < radSeq a b x)
     (hstrict :
@@ -120,17 +122,17 @@ theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I)
       letI : TopologicalSpace.MetrizableSpace (X.obj (L.φ n)).M :=
         Manifold.metrizableSpace I (X.obj (L.φ n)).M
       letI : T3Space (X.obj (L.φ n)).M := inferInstance
-      let pointsSeq := NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
+      let pointsSeq := Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
       forall a b : Nat, forall x : (X.obj (L.φ n)).M,
-        x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
-          StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
-            (centerAverage.activeFill
+        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+          CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+            (CenterOfMass.Average.centerAverage.activeFill
               (fun y : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma y)
               (pointsSeq a b) (fun y : (X.obj (L.φ n)).M => y) x)
             join x (radSeq a b x))
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
-    (hB : forall gamma : Fin (pb.A r), MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
-    (hA : forall gamma : Fin (pb.A r), MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+    (hB : forall gamma : Fin (pb.A r), Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+    (hA : forall gamma : Fin (pb.A r), Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -142,7 +144,7 @@ theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I)
       letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) := (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r),
         (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric (center gamma)) ''
-            NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ⊆ U gamma)
+            Covering.GoodCovering.Sequence.NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ⊆ U gamma)
     (V' : Fin (pb.A r) -> Set E)
     (hV'closed : forall gamma : Fin (pb.A r), IsClosed (V' gamma))
     (hV'sub : forall gamma : Fin (pb.A r), V' gamma ⊆ V gamma)
@@ -153,9 +155,9 @@ theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I)
       letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) := (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r), forall v : E,
         v ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric (center gamma)) ''
-            NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
+            Covering.GoodCovering.Sequence.NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
         forall a : Nat, B gamma a v ∈ V' gamma) :
-    let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+    let hcomplete := Covering.GoodCovering.Sequence.NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -172,44 +174,44 @@ theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I)
       ⟨(X.obj (L.φ n)).metric.inner, (X.obj (L.φ n)).metric.contMDiff.continuous, fun _ _ _ => rfl⟩
     letI : MetricSpace (X.obj (L.φ n)).M := HopfRinow.riemMetricSpace (I := I)
       (M := (X.obj (L.φ n)).M)
-    let pointsSeq := NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
+    let pointsSeq := Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
     forall eps : Real, eps > 0 -> exists N : Nat,
       forall a : Nat, a >= N -> forall b : Nat, b >= N ->
         forall x : (X.obj (L.φ n)).M,
-          x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+          x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
             dist x
-              (centerAverageOn (I := I) (X.obj (L.φ n)).metric
-                (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
+              (CenterOfMass.Average.centerAverageOn (I := I) (X.obj (L.φ n)).metric
+                (Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
                 (fun y : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma y)
-                (centerAverage.activeFill
+                (CenterOfMass.Average.centerAverage.activeFill
                   (fun y : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma y)
                   (pointsSeq a b) (fun y : (X.obj (L.φ n)).M => y))
                 join (fun y : (X.obj (L.φ n)).M => y) (radSeq a b)
                 (fun y : (X.obj (L.φ n)).M => y)
-                (fun y hy => centerAverage.inputOfFillSelf (I := I)
+                (fun y hy => CenterOfMass.Average.centerAverage.inputOfFillSelf (I := I)
                   (g := (X.obj (L.φ n)).metric)
                   (μ := fun y : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma y)
                   (points := pointsSeq a b) (join := join)
                   (r := radSeq a b) (qstar := fun y : (X.obj (L.φ n)).M => y)
                   y hcomplete (hrad a b y hy) (hactive_mem a b y hy)
-                  ((NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd)
+                  ((Covering.GoodCovering.Sequence.NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd)
                     (D := D) (P := P) (L := L) (pb := pb) (r := r) (n := n)
                     (rho := rho) (hrho := hrho) hy).1.1)
-                  ((NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd)
+                  ((Covering.GoodCovering.Sequence.NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd)
                     (D := D) (P := P) (L := L) (pb := pb) (r := r) (n := n)
                     (rho := rho) (hrho := hrho) hy).1.2.1)
                   (hstrict a b y hy)) x) < eps := by
-  exact NetLimitData.uniformHatCageSelfComp hd P L pb r n rho hrho join radSeq center U V
+  exact Covering.GoodCovering.Sequence.NetLimitData.uniformHatCageSelfComp hd P L pb r n rho hrho join radSeq center U V
     B Binf A Ainf hconn hX hcenter
     (fun gamma => hgp gamma (center gamma) (hcenter gamma))
     hrad hactive_mem hstrict hVopen hB hA hBcont hAcont hid hKU
     (fun gamma v hv =>
-      hV'sub gamma (binfMemClosed (hB gamma) (hKU gamma hv) (hV'closed gamma)
+      hV'sub gamma (Selection.binfMemClosed (hB gamma) (hKU gamma hv) (hV'closed gamma)
         (Filter.Eventually.of_forall (hKV0 gamma v hv))))
 
-theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+theorem uniform_center_average_convergence_of_weight_data (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
     (mu : (X.obj (L.φ n)).M -> Fin (pb.A r) -> Real)
     (hmu :
@@ -219,10 +221,10 @@ theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiu
       letI : SigmaCompactSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).sigmaCompact
       letI : T2Space (X.obj (L.φ n)).M := (X.obj (L.φ n)).t2
       letI : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
-      centerAverage.WeightDataOn
-        (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
+      CenterOfMass.Average.centerAverage.WeightDataOn
+        (Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
         (fun gamma : Fin (pb.A r) =>
-          (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
+          (Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
             (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
             Set (X.obj (L.φ n)).M)) mu)
     (join : (X.obj (L.φ n)).M -> (X.obj (L.φ n)).M -> Real ->
@@ -237,12 +239,12 @@ theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiu
     (hconn :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       ConnectedSpace (X.obj (L.φ n)).M)
-    (hX : SeqMetricComplete (I := I) X)
+    (hX : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
     (hcenter : forall gamma : Fin (pb.A r),
-      seqCenter hd D P (L.φ n) (gamma : Nat) = some (center gamma))
-    (hgp : ExponentialRadiusScaleAt (I := I) hd D P L pb r n)
+      Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ n) (gamma : Nat) = some (center gamma))
+    (hgp : Covering.ExponentialRadiusScaleAt (I := I) hd D P L pb r n)
     (hrad : forall a b : Nat, forall x : (X.obj (L.φ n)).M,
-      x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n -> 0 < radSeq a b x)
+      x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n -> 0 < radSeq a b x)
     (hactive_mem :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
@@ -261,9 +263,9 @@ theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiu
           rfl⟩
       letI : MetricSpace (X.obj (L.φ n)).M := HopfRinow.riemMetricSpace (I := I)
         (M := (X.obj (L.φ n)).M)
-      let pointsSeq := NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
+      let pointsSeq := Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
       forall a b : Nat, forall x : (X.obj (L.φ n)).M,
-        x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
           forall gamma : Fin (pb.A r), mu x gamma ≠ 0 ->
             dist x (pointsSeq a b x gamma) < radSeq a b x)
     (hstrict :
@@ -277,16 +279,16 @@ theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiu
       letI : TopologicalSpace.MetrizableSpace (X.obj (L.φ n)).M :=
         Manifold.metrizableSpace I (X.obj (L.φ n)).M
       letI : T3Space (X.obj (L.φ n)).M := inferInstance
-      let pointsSeq := NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
+      let pointsSeq := Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
       forall a b : Nat, forall x : (X.obj (L.φ n)).M,
-        x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
-          StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
-            (centerAverage.activeFill mu (pointsSeq a b)
+        x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+          CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+            (CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b)
               (fun y : (X.obj (L.φ n)).M => y) x)
             join x (radSeq a b x))
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
-    (hB : forall gamma : Fin (pb.A r), MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
-    (hA : forall gamma : Fin (pb.A r), MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
+    (hB : forall gamma : Fin (pb.A r), Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma) (B gamma) (Binf gamma))
+    (hA : forall gamma : Fin (pb.A r), Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma) (A gamma) (Ainf gamma))
     (hBcont : forall gamma : Fin (pb.A r), ContinuousOn (Binf gamma) (U gamma))
     (hAcont : forall gamma : Fin (pb.A r), ContinuousOn (Ainf gamma) (V gamma))
     (hid : forall gamma : Fin (pb.A r), forall v : E, v ∈ U gamma ->
@@ -298,7 +300,7 @@ theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiu
       letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) := (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r),
         (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric (center gamma)) ''
-            NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ⊆ U gamma)
+            Covering.GoodCovering.Sequence.NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ⊆ U gamma)
     (V' : Fin (pb.A r) -> Set E)
     (hV'closed : forall gamma : Fin (pb.A r), IsClosed (V' gamma))
     (hV'sub : forall gamma : Fin (pb.A r), V' gamma ⊆ V gamma)
@@ -309,9 +311,9 @@ theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiu
       letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) := (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r), forall v : E,
         v ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric (center gamma)) ''
-            NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
+            Covering.GoodCovering.Sequence.NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
         forall a : Nat, B gamma a v ∈ V' gamma) :
-    let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+    let hcomplete := Covering.GoodCovering.Sequence.NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
     letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
     letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
     letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -328,39 +330,39 @@ theorem uniform_center_average_convergence_of_weight_data (hd : InjectivityRadiu
       ⟨(X.obj (L.φ n)).metric.inner, (X.obj (L.φ n)).metric.contMDiff.continuous, fun _ _ _ => rfl⟩
     letI : MetricSpace (X.obj (L.φ n)).M := HopfRinow.riemMetricSpace (I := I)
       (M := (X.obj (L.φ n)).M)
-    let pointsSeq := NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
+    let pointsSeq := Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
     forall eps : Real, eps > 0 -> exists N : Nat,
       forall a : Nat, a >= N -> forall b : Nat, b >= N ->
         forall x : (X.obj (L.φ n)).M,
-          x ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+          x ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
             dist x
-              (centerAverageOn (I := I) (X.obj (L.φ n)).metric
-                (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
+              (CenterOfMass.Average.centerAverageOn (I := I) (X.obj (L.φ n)).metric
+                (Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
                 mu
-                (centerAverage.activeFill mu (pointsSeq a b)
+                (CenterOfMass.Average.centerAverage.activeFill mu (pointsSeq a b)
                   (fun y : (X.obj (L.φ n)).M => y))
                 join (fun y : (X.obj (L.φ n)).M => y) (radSeq a b)
                 (fun y : (X.obj (L.φ n)).M => y)
-                (fun y hy => centerAverage.inputOfFillSelf (I := I)
+                (fun y hy => CenterOfMass.Average.centerAverage.inputOfFillSelf (I := I)
                   (g := (X.obj (L.φ n)).metric) (μ := mu)
                   (points := pointsSeq a b) (join := join)
                   (r := radSeq a b) (qstar := fun y : (X.obj (L.φ n)).M => y)
                   y hcomplete (hrad a b y hy) (hactive_mem a b y hy)
                   (hmu.nonneg y hy) (hmu.pos y hy)
                   (hstrict a b y hy)) x) < eps := by
-  exact NetLimitData.center_average_uniformly_converges_to_identity_of_hat_cages hd P L pb r n mu hmu join radSeq center U V
+  exact Covering.GoodCovering.Sequence.NetLimitData.center_average_uniformly_converges_to_identity_of_hat_cages hd P L pb r n mu hmu join radSeq center U V
     B Binf A Ainf hconn hX hcenter
     (fun gamma => hgp gamma (center gamma) (hcenter gamma))
     hrad hactive_mem hstrict hVopen hB hA hBcont hAcont hid hKU
     (fun gamma v hv =>
-      hV'sub gamma (binfMemClosed (hB gamma) (hKU gamma hv) (hV'closed gamma)
+      hV'sub gamma (Selection.binfMemClosed (hB gamma) (hKU gamma hv) (hV'closed gamma)
         (Filter.Eventually.of_forall (hKV0 gamma v hv))))
 
-theorem exists_center_average_identity_convergence_subsequence (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
-    (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : DifferentialGeometry.CheegerGromovCompactness.NetLimitData (X := X) hd D P)
+theorem exists_center_average_identity_convergence_subsequence (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
+    (P : forall k : Nat, CheegerGromov.Pointed.Metric.ProperMetricOn (I := I) (X.obj k))
+    (L : DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.NetLimitData (X := X) hd D P)
     (pb : hd.PackingBound D) (r : Real) (n : Nat)
-    (metricInput : NormalCoordMetricBounds (I := I) X)
+    (metricInput : NormalCoordinates.Metric.NormalCoordMetricBounds (I := I) X)
     (x y : Fin (pb.A r) -> forall k : Nat, (X.obj (L.φ k)).M)
     (U V Ua Va : Fin (pb.A r) -> Set E)
     (rho :
@@ -380,7 +382,7 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
       letI : T2Space (X.obj (L.φ n)).M := (X.obj (L.φ n)).t2
       letI : MetricSpace (X.obj (L.φ n)).M := (P (L.φ n)).ms
       rho.IsSubordinate (fun gamma : Fin (pb.A r) =>
-        (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
+        (Covering.GoodCovering.Sequence.NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
           (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
           Set (X.obj (L.φ n)).M)))
     (join : (X.obj (L.φ n)).M -> (X.obj (L.φ n)).M -> Real -> (X.obj (L.φ n)).M)
@@ -388,12 +390,12 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
     (hconn :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       ConnectedSpace (X.obj (L.φ n)).M)
-    (hX : SeqMetricComplete (I := I) X)
-    (hgp : ExponentialRadiusScaleAt (I := I) hd D P L pb r n)
+    (hX : CheegerGromov.Pointed.SeqMetricComplete (I := I) X)
+    (hgp : Covering.ExponentialRadiusScaleAt (I := I) hd D P L pb r n)
     (hcenter : forall gamma : Fin (pb.A r),
-      seqCenter hd D P (L.φ n) (gamma : Nat) = some (x gamma n))
+      Covering.GoodCovering.Sequence.seqCenter hd D P (L.φ n) (gamma : Nat) = some (x gamma n))
     (hrad : forall a b : Nat, forall xx : (X.obj (L.φ n)).M,
-      xx ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n -> 0 < radSeq a b xx)
+      xx ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n -> 0 < radSeq a b xx)
     (hU : forall gamma : Fin (pb.A r), IsOpen (U gamma))
     (hVopen : forall gamma : Fin (pb.A r), IsOpen (V gamma))
     (hUa : forall gamma : Fin (pb.A r), IsOpen (Ua gamma))
@@ -421,7 +423,7 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
       U gamma ⊆ Metric.ball (0 : E)
-        (expMapC2Radius (I := I) (X.obj (L.φ k)).metric (x gamma k)))
+        (Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj (L.φ k)).metric (x gamma k)))
     (hVexp : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -429,7 +431,7 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
       V gamma ⊆ Metric.ball (0 : E)
-        (expMapC2Radius (I := I) (X.obj (L.φ k)).metric (y gamma k)))
+        (Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj (L.φ k)).metric (y gamma k)))
     (hUaexp : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -437,7 +439,7 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
       Ua gamma ⊆ Metric.ball (0 : E)
-        (expMapC2Radius (I := I) (X.obj (L.φ k)).metric (x gamma k)))
+        (Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj (L.φ k)).metric (x gamma k)))
     (hVaexp : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
       letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
       letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
@@ -445,33 +447,33 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
       letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
         (X.obj (L.φ k)).t2TangentBundle
       Va gamma ⊆ Metric.ball (0 : E)
-        (expMapC2Radius (I := I) (X.obj (L.φ k)).metric (y gamma k)))
+        (Exponential.GaussLemma.expMapC2Radius (I := I) (X.obj (L.φ k)).metric (y gamma k)))
     (hJ : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
       ContDiffOn Real (⊤ : ℕ∞)
-        (normalTransition (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k))
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k))
         (U gamma))
     (hJbar : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
       ContDiffOn Real (⊤ : ℕ∞)
-        (normalTransition (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k))
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k))
         (V gamma))
     (hovlJ : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
-      NormalOverlapOn (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k) (U gamma))
+      NormalCoordinates.Transition.NormalOverlapOn (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k) (U gamma))
     (hovlJbar : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
-      NormalOverlapOn (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k) (V gamma))
+      NormalCoordinates.Transition.NormalOverlapOn (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k) (V gamma))
     (hmapJ : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
       Set.MapsTo
-        (normalTransition (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k))
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k))
         (U gamma) (Va gamma))
     (hmapJbar : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop,
       Set.MapsTo
-        (normalTransition (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k))
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k))
         (V gamma) (Ua gamma))
     (hLeft : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop, forall z, z ∈ U gamma ->
-      normalTransition (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k)
-        (normalTransition (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k) z) = z)
+      NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k)
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k) z) = z)
     (hRight : forall gamma : Fin (pb.A r), ∀ᶠ k in atTop, forall w, w ∈ V gamma ->
-      normalTransition (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k)
-        (normalTransition (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k) w) = w)
+      NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ k)) (x gamma k) (y gamma k)
+        (NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ k)) (y gamma k) (x gamma k) w) = w)
     (hactive0 :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
       letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
@@ -491,12 +493,12 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
       letI : MetricSpace (X.obj (L.φ n)).M := HopfRinow.riemMetricSpace (I := I)
         (M := (X.obj (L.φ n)).M)
       forall a b : Nat, forall xx : (X.obj (L.φ n)).M,
-        xx ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+        xx ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
           forall gamma : Fin (pb.A r), rho gamma xx ≠ 0 ->
-            dist xx (NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric
+            dist xx (Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric
               (fun gamma => x gamma n)
-              (fun gamma a => normalTransition (I := I) (X.obj (L.φ a)) (x gamma a) (y gamma a))
-              (fun gamma b => normalTransition (I := I) (X.obj (L.φ b)) (y gamma b) (x gamma b))
+              (fun gamma a => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ a)) (x gamma a) (y gamma a))
+              (fun gamma b => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ b)) (y gamma b) (x gamma b))
               a b xx gamma) < radSeq a b xx)
     (hstrict0 :
       letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
@@ -510,14 +512,14 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
         Manifold.metrizableSpace I (X.obj (L.φ n)).M
       letI : T3Space (X.obj (L.φ n)).M := inferInstance
       forall a b : Nat, forall xx : (X.obj (L.φ n)).M,
-        xx ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
-          StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
-            (centerAverage.activeFill
+        xx ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+          CenterOfMass.StrictDistance.StrictDistanceConvexity (I := I) (X.obj (L.φ n)).metric
+            (CenterOfMass.Average.centerAverage.activeFill
               (fun yy : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma yy)
-              (NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric
+              (Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric
                 (fun gamma => x gamma n)
-                (fun gamma a => normalTransition (I := I) (X.obj (L.φ a)) (x gamma a) (y gamma a))
-                (fun gamma b => normalTransition (I := I) (X.obj (L.φ b)) (y gamma b) (x gamma b))
+                (fun gamma a => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ a)) (x gamma a) (y gamma a))
+                (fun gamma b => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ b)) (y gamma b) (x gamma b))
                 a b)
               (fun yy : (X.obj (L.φ n)).M => yy) xx)
             join xx (radSeq a b xx))
@@ -528,7 +530,7 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
       letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) := (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r),
         (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric (x gamma n)) ''
-            NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ⊆ U gamma)
+            Covering.GoodCovering.Sequence.NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ⊆ U gamma)
     (V' : Fin (pb.A r) -> Set E)
     (hV'closed : forall gamma : Fin (pb.A r), IsClosed (V' gamma))
     (hV'sub : forall gamma : Fin (pb.A r), V' gamma ⊆ V gamma)
@@ -539,11 +541,11 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
       letI : T2Space (TangentBundle I (X.obj (L.φ n)).M) := (X.obj (L.φ n)).t2TangentBundle
       forall gamma : Fin (pb.A r), forall v : E,
         v ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric (x gamma n)) ''
-            NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
-        forall a : Nat, normalTransition (I := I) (X.obj (L.φ a)) (x gamma a) (y gamma a) v ∈ V'
+            Covering.GoodCovering.Sequence.NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma ->
+        forall a : Nat, NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ a)) (x gamma a) (y gamma a) v ∈ V'
           gamma) :
     exists phi : Nat -> Nat, StrictMono phi /\
-      (let hcomplete := NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX hconn
+      (let hcomplete := Covering.GoodCovering.Sequence.NetLimitData.sourceComplete (I := I) (X := X) hd P L n hX
        letI : TopologicalSpace (X.obj (L.φ n)).M := (X.obj (L.φ n)).topology
        letI : ChartedSpace H (X.obj (L.φ n)).M := (X.obj (L.φ n)).charted
        letI : IsManifold I ∞ (X.obj (L.φ n)).M := (X.obj (L.φ n)).smooth
@@ -561,44 +563,44 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
            rfl⟩
        letI : MetricSpace (X.obj (L.φ n)).M := HopfRinow.riemMetricSpace (I := I)
          (M := (X.obj (L.φ n)).M)
-       let pointsSeq := NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric
+       let pointsSeq := Covering.GoodCovering.Sequence.NetLimitData.decodedCompPoints (I := I) (X.obj (L.φ n)).metric
          (fun gamma => x gamma n)
-         (fun gamma a => normalTransition (I := I) (X.obj (L.φ (phi a))) (x gamma (phi a))
+         (fun gamma a => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ (phi a))) (x gamma (phi a))
            (y gamma (phi a)))
-         (fun gamma b => normalTransition (I := I) (X.obj (L.φ (phi b))) (y gamma (phi b))
+         (fun gamma b => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ (phi b))) (y gamma (phi b))
            (x gamma (phi b)))
        forall eps : Real, eps > 0 -> exists N : Nat,
          forall a : Nat, a >= N -> forall b : Nat, b >= N ->
            forall xx : (X.obj (L.φ n)).M,
-             xx ∈ NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
+             xx ∈ Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ->
                dist xx
-                 (centerAverageOn (I := I) (X.obj (L.φ n)).metric
-                   (NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
+                 (CenterOfMass.Average.centerAverageOn (I := I) (X.obj (L.φ n)).metric
+                   (Covering.GoodCovering.Sequence.NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
                    (fun yy : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma yy)
-                   (centerAverage.activeFill
+                   (CenterOfMass.Average.centerAverage.activeFill
                      (fun yy : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma yy)
                      (pointsSeq a b) (fun yy : (X.obj (L.φ n)).M => yy))
                    join (fun yy : (X.obj (L.φ n)).M => yy)
                    (fun xx => radSeq (phi a) (phi b) xx)
                    (fun yy : (X.obj (L.φ n)).M => yy)
-                   (fun yy hy => centerAverage.inputOfFillSelf (I := I)
+                   (fun yy hy => CenterOfMass.Average.centerAverage.inputOfFillSelf (I := I)
                      (g := (X.obj (L.φ n)).metric)
                      (μ := fun yy : (X.obj (L.φ n)).M => fun gamma : Fin (pb.A r) => rho gamma yy)
                      (points := pointsSeq a b) (join := join)
                      (r := fun xx => radSeq (phi a) (phi b) xx)
                        (qstar := fun yy : (X.obj (L.φ n)).M => yy)
                      yy hcomplete (hrad (phi a) (phi b) yy hy) (hactive0 (phi a) (phi b) yy hy)
-                     ((NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd)
+                     ((Covering.GoodCovering.Sequence.NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd)
                        (D := D) (P := P) (L := L) (pb := pb) (r := r) (n := n)
                        (rho := rho) (hrho := hrho) hy).1.1)
-                     ((NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd)
+                     ((Covering.GoodCovering.Sequence.NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd)
                        (D := D) (P := P) (L := L) (pb := pb) (r := r) (n := n)
                        (rho := rho) (hrho := hrho) hy).1.2.1)
                      (hstrict0 (phi a) (phi b) yy hy)) xx) < eps) := by
   classical
   have htail (gamma : Fin (pb.A r)) : ∀ᶠ k in atTop,
-      NormalTransAt (I := I)
-        (NormalCoordMetricBounds.subseq (I := I) metricInput L.φ)
+      Gluing.Transition.NormalTransAt (I := I) (X := X.subseq L.φ)
+        (NormalCoordinates.Metric.NormalCoordMetricBounds.subseq (I := I) metricInput L.φ)
         x y U V Ua Va gamma k := by
     filter_upwards
       [hUmetric gamma, hVmetric gamma, hUametric gamma, hVametric gamma,
@@ -625,33 +627,41 @@ theorem exists_center_average_identity_convergence_subsequence (hd : Injectivity
         left := hkLeft
         right := hkRight }
   obtain ⟨phi, hphi, Jinf, Jbarinf, hspec⟩ :=
-    existsTransTail (I := I) (X := X.subseq L.φ)
-      (NormalCoordMetricBounds.subseq (I := I) metricInput L.φ)
+    Gluing.Transition.existsTransTail (I := I) (X := X.subseq L.φ)
+      (NormalCoordinates.Metric.NormalCoordMetricBounds.subseq (I := I) metricInput L.φ)
       x y U V Ua Va hU hVopen hUa hVa hUanorm hVanorm htail
+  have hB (gamma : Fin (pb.A r)) : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (U gamma)
+      (fun a => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ (phi a)))
+        (x gamma (phi a)) (y gamma (phi a))) (Jinf gamma) :=
+    (hspec gamma).2.2.2.2.1
+  have hA (gamma : Fin (pb.A r)) : Analysis.Calculus.MapConvergence.MapCInfConvergenceOnCompacts (V gamma)
+      (fun b => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ (phi b)))
+        (y gamma (phi b)) (x gamma (phi b))) (Jbarinf gamma) :=
+    (hspec gamma).2.2.2.2.2.1
+  have hBcont (gamma : Fin (pb.A r)) : ContinuousOn (Jinf gamma) (U gamma) :=
+    (hspec gamma).2.2.1
+  have hAcont (gamma : Fin (pb.A r)) : ContinuousOn (Jbarinf gamma) (V gamma) :=
+    (hspec gamma).2.2.2.1
+  have hid (gamma : Fin (pb.A r)) : ∀ v : E, v ∈ U gamma →
+      Jinf gamma v ∈ V gamma → Jbarinf gamma (Jinf gamma v) = v :=
+    (hspec gamma).2.2.2.2.2.2.1
   refine ⟨phi, hphi, ?_⟩
-  exact uniform_center_average_convergence hd P L pb r n rho hrho join
+  exact uniform_center_average_convergence (I := I) (X := X) hd P L pb r n rho hrho join
     (fun a b => radSeq (phi a) (phi b))
     (fun gamma => x gamma n) U V
-    (fun gamma a => normalTransition (I := I) (X.obj (L.φ (phi a))) (x gamma (phi a))
+    (fun gamma a => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ (phi a))) (x gamma (phi a))
       (y gamma (phi a)))
     Jinf
-    (fun gamma b => normalTransition (I := I) (X.obj (L.φ (phi b))) (y gamma (phi b))
+    (fun gamma b => NormalCoordinates.Metric.normalTransition (I := I) (X.obj (L.φ (phi b))) (y gamma (phi b))
       (x gamma (phi b)))
     Jbarinf
     hconn hX hcenter hgp
     (fun a b => hrad (phi a) (phi b))
     (fun a b => hactive0 (phi a) (phi b))
     (fun a b => hstrict0 (phi a) (phi b))
-    hVopen
-    (fun gamma => by
-      simpa only [PointedRiemannianSeq.subseq] using (hspec gamma).2.2.2.2.1)
-    (fun gamma => by
-      simpa only [PointedRiemannianSeq.subseq] using (hspec gamma).2.2.2.2.2.1)
-    (fun gamma => (hspec gamma).2.2.1)
-    (fun gamma => (hspec gamma).2.2.2.1)
-    (fun gamma => (hspec gamma).2.2.2.2.2.2.1)
+    hVopen hB hA hBcont hAcont hid
     hKU V' hV'closed hV'sub
     (fun gamma v hv a => hKV0 gamma v hv (phi a))
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence

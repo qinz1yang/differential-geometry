@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkRadial
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkRadial
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+
+@[expose] public section
 
 open Set
 
@@ -42,7 +46,7 @@ theorem starAvoiding_space_subset [DecidableEq E] (K : Geometry.SimplicialComple
   exact K.convexHull_subset_space hs.1 hys
 
 theorem not_radial_lt_one_starAvoiding [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E)
-    {t : Finset E} {x : E} (hx : x ∈ openSimplex t) {x₁ x₂ : E}
+    {t : Finset E} {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) {x₁ x₂ : E}
     (h₁ : x₁ ∈ (starAvoiding K t).space) (h₂ : x₂ ∈ (starAvoiding K t).space) {r : ℝ}
     (hr0 : 0 < r) (hr1 : r < 1) (hx₂ : x₂ = x + r • (x₁ - x)) : False := by
   obtain ⟨s₁, hs₁, hx₁s⟩ := (starAvoiding K t).mem_space_iff.mp h₁
@@ -51,7 +55,7 @@ theorem not_radial_lt_one_starAvoiding [DecidableEq E] (K : Geometry.SimplicialC
   have hTi : AffineIndependent ℝ ((↑) : (s₁ ∪ t : Finset E) → E) := K.indep hTK
   have hxT : x ∈ convexHull ℝ ((s₁ ∪ t : Finset E) : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right)
-      (openSimplex_subset_convexHull _ hx)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx)
   have hx₁T : x₁ ∈ convexHull ℝ ((s₁ ∪ t : Finset E) : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left) hx₁s
   have hx₂T : x₂ ∈ convexHull ℝ ((s₁ ∪ t : Finset E) : Set E) := by
@@ -74,7 +78,7 @@ theorem not_radial_lt_one_starAvoiding [DecidableEq E] (K : Geometry.SimplicialC
   nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - r) hpos, mul_nonneg hr0.le hnn]
 
 theorem isConeBase_starAvoiding [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E)
-    {t : Finset E} (ht : t ∈ K.faces) {x : E} (hx : x ∈ openSimplex t) :
+    {t : Finset E} (ht : t ∈ K.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) :
     IsConeBase x (starAvoiding K t) where
   notMem_space := by
     intro hmem
@@ -97,7 +101,7 @@ theorem isConeBase_starAvoiding [DecidableEq E] (K : Geometry.SimplicialComplex 
 
 theorem exists_isPLHomeomorphOn_geometricLink_starAvoiding [FiniteDimensional ℝ E] [DecidableEq E]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {t : Finset E} (ht : t ∈ K.faces)
-    {x : E} (hx : x ∈ openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
+    {x : E} (hx : x ∈ Analysis.Convex.openSimplex t) {K' : Geometry.SimplicialComplex ℝ E} [Finite K'.faces]
     (hK' : IsSubdivision K' K) (hx' : {x} ∈ K'.faces) :
     ∃ f : E → E, IsPLHomeomorphOn f (SimplicialComplex.geometricLink K' {x}).space
       (starAvoiding K t).space := by
@@ -134,12 +138,12 @@ theorem exists_isPLHomeomorphOn_geometricLink_starAvoiding [FiniteDimensional �
     refine K.convexHull_subset_space hs.2.1 ((convex_convexHull ℝ _) ?_ ?_ (by linarith) hr0.le
       (by ring))
     · exact convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right)
-        (openSimplex_subset_convexHull _ hx)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx)
     · exact convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left) hys
 
 theorem exists_isPLHomeomorphOn_geometricLink_of_mem_openSimplex [FiniteDimensional ℝ E]
     [DecidableEq E] (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {t : Finset E}
-    (ht : t ∈ K.faces) {x y : E} (hx : x ∈ openSimplex t) (hy : y ∈ openSimplex t)
+    (ht : t ∈ K.faces) {x y : E} (hx : x ∈ Analysis.Convex.openSimplex t) (hy : y ∈ Analysis.Convex.openSimplex t)
     {K₁ K₂ : Geometry.SimplicialComplex ℝ E} [Finite K₁.faces] [Finite K₂.faces]
     (hK₁ : IsSubdivision K₁ K) (hK₂ : IsSubdivision K₂ K) (hx' : {x} ∈ K₁.faces)
     (hy' : {y} ∈ K₂.faces) :

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+module
+
+public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSum
+
+public section
 
 set_option autoImplicit false
 
@@ -85,6 +88,5 @@ theorem nonempty_homeomorph_finiteConnectedSum_of_simplyConnected
   subst k
   rw [List.replicate_zero, List.append_nil] at H
   exact ⟨H⟩
-
 
 end DifferentialGeometry.Topology

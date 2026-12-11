@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y]
 variable [TopologicalSpace Z] [CompactSpace Z]
@@ -63,7 +67,7 @@ theorem exists_kleinerLott_approx_of_compact_parameters
     (hcontraction : ∀ z w, dist (q z) (q w) ≤ dist (Γ z) (Γ w))
     (herror : ∀ z w, dist (Γ z) (Γ w) - dist (q z) (q w) ≤ ω)
     (hdensity : ∀ x ∈ closedBall (Γ z₀) δ⁻¹, infDist x (range Γ) ≤ β) :
-    ∃ f : KleinerLottApprox (Γ z₀) (q z₀) δ, (∀ z, f.toFun (Γ z) = q z) ∧
+    ∃ f : KleinerLottApproximation.KleinerLottApprox (Γ z₀) (q z₀) δ, (∀ z, f.toFun (Γ z) = q z) ∧
       (∀ x, f.toFun x ∈ closedBall (q z₀) δ⁻¹) ∧
       ∀ y ∈ closedBall (q z₀) δ⁻¹, ∃ x ∈ closedBall (Γ z₀) δ⁻¹,
         f.toFun x = y ∧ dist x (Γ z₀) = dist y (q z₀) := by
@@ -80,4 +84,4 @@ theorem exists_kleinerLott_approx_of_compact_parameters
     rw [infDist_zero_of_mem hm]
     exact hδ.le
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

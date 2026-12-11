@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Framed
+public import DifferentialGeometry.Analysis.Estimates.BilinearFormStability
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,15 +12,14 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric
 
-open Bundle Set
-open scoped Manifold ContDiff Topology Bundle
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
+open DifferentialGeometry.Geometry.Exponential.GaussLemma
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)]
@@ -30,50 +34,9 @@ local instance framedBoundsFormNormedSpace :
     NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-omit [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)] H I in
-theorem metricEquivOn_ball_of_norm_fderiv_le_innerSL
-    {F : E → E →L[Real] E →L[Real] Real} {s C : Real} (hs : 0 < s) (hC : 0 ≤ C)
-    (hzero : F 0 = (innerSL Real : E →L[Real] E →L[Real] Real))
-    (hdiff : ∀ z ∈ Metric.ball (0 : E) s, DifferentiableAt Real F z)
-    (hderiv : ∀ z ∈ Metric.ball (0 : E) s, ‖fderiv Real F z‖ ≤ C) :
-    ∀ z ∈ Metric.ball (0 : E) (min s (1 / (2 * C + 1))), ∀ v : E,
-      (1 / 2 : Real) * ‖v‖ ^ 2 ≤ F z v v ∧ F z v v ≤ 2 * ‖v‖ ^ 2 := by
-  have hden : 0 < 2 * C + 1 := by linarith
-  have h0 : (0 : E) ∈ Metric.ball (0 : E) s := Metric.mem_ball_self hs
-  intro z hz v
-  have hzs : z ∈ Metric.ball (0 : E) s :=
-    Metric.ball_subset_ball (min_le_left _ _) hz
-  have hzr : ‖z‖ ≤ 1 / (2 * C + 1) := by
-    have h := Metric.mem_ball.mp hz
-    rw [dist_zero_right] at h
-    exact le_of_lt (lt_of_lt_of_le h (min_le_right _ _))
-  have hnorm : ‖F z - F 0‖ ≤ C * ‖z‖ := by
-    have hmean := (convex_ball (0 : E) s).norm_image_sub_le_of_norm_fderiv_le
-      (𝕜 := Real) hdiff hderiv h0 hzs
-    rw [sub_zero] at hmean
-    exact hmean
-  have hdist : ‖F z - F 0‖ ≤ 1 / 2 := by
-    calc ‖F z - F 0‖ ≤ C * ‖z‖ := hnorm
-      _ ≤ C * (1 / (2 * C + 1)) := mul_le_mul_of_nonneg_left hzr hC
-      _ ≤ 1 / 2 := by
-        rw [mul_one_div, div_le_iff₀ hden]
-        nlinarith
-  have h0vv : F 0 v v = ‖v‖ ^ 2 := by
-    rw [hzero, innerSL_apply_apply, real_inner_self_eq_norm_sq]
-  have hbound : |F z v v - ‖v‖ ^ 2| ≤ (1 / 2) * ‖v‖ ^ 2 := by
-    calc |F z v v - ‖v‖ ^ 2| = ‖F z v v - ‖v‖ ^ 2‖ := (Real.norm_eq_abs _).symm
-      _ = ‖(F z - F 0) v v‖ := by
-        rw [sub_apply, sub_apply, h0vv]
-      _ ≤ ‖F z - F 0‖ * ‖v‖ * ‖v‖ := ContinuousLinearMap.le_opNorm₂ _ v v
-      _ ≤ (1 / 2) * ‖v‖ * ‖v‖ := by gcongr
-      _ = (1 / 2) * ‖v‖ ^ 2 := by ring
-  have hle := (abs_le.mp hbound).1
-  have hge := (abs_le.mp hbound).2
-  constructor <;> nlinarith [sq_nonneg ‖v‖]
-
 omit [NeZero (Module.finrank Real E)] in
 def FramedCoordMetricDerivBound
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (U : Set E) (p : Nat) (C : Real) : Prop :=
   ∀ z ∈ U, ‖iteratedFDeriv Real p (framedCoordMetric (I := I) Y x) z‖ ≤ C
 
@@ -81,7 +44,7 @@ namespace FramedCoordMetricDerivBound
 
 omit [NeZero (Module.finrank Real E)] in
 theorem of_eqOn
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     {U : Set E} (hU : IsOpen U)
     {f : E → E →L[Real] E →L[Real] Real} {p : Nat} {C : Real}
     (heq : Set.EqOn (framedCoordMetric (I := I) Y x) f U)
@@ -97,7 +60,7 @@ end FramedCoordMetricDerivBound
 
 omit [NeZero (Module.finrank Real E)] in
 theorem framedCoordMetricEquivOn_ball_of_iteratedFDeriv_one_le
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     {s C : Real} (hs : 0 < s) (hC : 0 ≤ C)
     (hsm : ContDiffOn Real ∞ (framedCoordMetric (I := I) Y x) (Metric.ball (0 : E) s))
     (hderiv : ∀ z ∈ Metric.ball (0 : E) s,
@@ -105,7 +68,8 @@ theorem framedCoordMetricEquivOn_ball_of_iteratedFDeriv_one_le
     FramedCoordMetricEquivOn (I := I) Y x
       (Metric.ball (0 : E) (min s (1 / (2 * C + 1)))) := by
   intro z hz v
-  exact metricEquivOn_ball_of_norm_fderiv_le_innerSL hs hC (framedCoordMetric_zero Y x)
+  exact DifferentialGeometry.Analysis.bilinearForm_equivOn_ball_of_norm_fderiv_le
+    hs hC (framedCoordMetric_zero Y x)
     (fun w hw =>
       ((hsm w hw).contDiffAt (Metric.isOpen_ball.mem_nhds hw)).differentiableAt (by simp))
     (fun w hw => by
@@ -114,7 +78,7 @@ theorem framedCoordMetricEquivOn_ball_of_iteratedFDeriv_one_le
     z hz v
 
 theorem framedExp_ball_subset_source
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -135,12 +99,12 @@ theorem framedExp_ball_subset_source
   exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) Y.metric x hzRaw
 
 noncomputable def framedNormalBallChart
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
     letI : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-    NormalBallChart (I := I) x := by
+    Exponential.NormalBall.NormalBallChart (I := I) x := by
   letI : TopologicalSpace Y.M := Y.topology
   letI : ChartedSpace H Y.M := Y.charted
   letI : IsManifold I ∞ Y.M := Y.smooth
@@ -163,7 +127,7 @@ noncomputable def framedNormalBallChart
         exact framedChart_smooth (I := I) Y x }
 
 theorem framed_normal_ball_chart_metric
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -175,12 +139,12 @@ theorem framed_normal_ball_chart_metric
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
   ext z v w
-  rw [NormalBallChart.metric_apply (I := I), framedCoordMetric_apply (I := I)]
+  rw [Exponential.NormalBall.NormalBallChart.metric_apply (I := I), framedCoordMetric_apply (I := I)]
   simp only [framedNormalBallChart]
   rfl
 
 theorem framed_normal_ball_chart_metricEquivOn_iff
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) (U : Set E) :
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M) (U : Set E) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
     letI : IsManifold I ∞ Y.M := Y.smooth
@@ -191,11 +155,11 @@ theorem framed_normal_ball_chart_metricEquivOn_iff
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  simp only [NormalBallChart.MetricEquivOn, FramedCoordMetricEquivOn,
+  simp only [Exponential.NormalBall.NormalBallChart.MetricEquivOn, FramedCoordMetricEquivOn,
     framed_normal_ball_chart_metric (I := I) Y x]
 
 theorem framed_normal_ball_chart_metricDerivBound_iff
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
+    (Y : CheegerGromov.Pointed.PointedRiemannianManifold.{u, uE, uH} (I := I)) (x : Y.M)
     (U : Set E) (p : Nat) (C : Real) :
     letI : TopologicalSpace Y.M := Y.topology
     letI : ChartedSpace H Y.M := Y.charted
@@ -207,11 +171,11 @@ theorem framed_normal_ball_chart_metricDerivBound_iff
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  simp only [NormalBallChart.MetricDerivBound, FramedCoordMetricDerivBound,
+  simp only [Exponential.NormalBall.NormalBallChart.MetricDerivBound, FramedCoordMetricDerivBound,
     framed_normal_ball_chart_metric (I := I) Y x]
 
 structure FramedCoordMetricBounds
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) where
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) where
   A : Real
   A_pos : 0 < A
   metricC : Nat → Real
@@ -239,7 +203,7 @@ structure FramedCoordMetricBounds
 namespace FramedCoordMetricBounds
 
 def subseq
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : FramedCoordMetricBounds (I := I) X) (f : Nat → Nat) :
     FramedCoordMetricBounds (I := I) (X.subseq f) where
   A := h.A
@@ -257,7 +221,7 @@ def subseq
     with_unfolding_all exact h.metric_deriv (f k) p x hx
 
 def metricBounds
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : FramedCoordMetricBounds (I := I) X) (k : Nat) (x : (X.obj k).M)
     (hx : letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
       letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
@@ -288,12 +252,12 @@ def metricBounds
 end FramedCoordMetricBounds
 
 noncomputable def framedNormalChartFamily
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) :
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) :
     NormalChartFamily (I := I) X :=
   fun k x => framedNormalBallChart (I := I) (X.obj k) x
 
 theorem framed_normal_chart_family_metric
-    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) (k : Nat) (x : (X.obj k).M) :
+    (X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)) (k : Nat) (x : (X.obj k).M) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
     letI : ChartedSpace H (X.obj k).M := (X.obj k).charted
     letI : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -307,5 +271,5 @@ theorem framed_normal_chart_family_metric
   simpa only [NormalChartFamily.metric, framedNormalChartFamily] using
     framed_normal_ball_chart_metric (I := I) (X.obj k) x
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric

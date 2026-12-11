@@ -1,16 +1,43 @@
-import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
-import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+module
 
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+public import DifferentialGeometry.Analysis.Calculus.Retraction.RadialMixedBound
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
+public import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
 
-
-
-
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -20,7 +47,6 @@ open scoped Topology ContDiff Manifold Bundle ENNReal NNReal
 namespace DifferentialGeometry.Topology
 
 variable {K Q : Type*} [TopologicalSpace K] [TopologicalSpace Q]
-
 
 theorem familyHomotopy_nullhomotopic {Γ S : C(K, freeLoop Q)} (H : Γ.Homotopy S)
     {k : K} (hk : (Γ k).Nullhomotopic) (t : unitInterval) :
@@ -37,8 +63,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M] [CompactSpace M] [Nonempty M] [CompactSpace K]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [Nonempty M] [FiniteDimensional ℝ E] in
 theorem exists_uniform_retracted_loop_homotopy
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}
@@ -143,10 +169,6 @@ theorem exists_uniform_retracted_loop_homotopy
     change r (e (Γ k θ) + (t : ℝ) • (B k θ - e (Γ k θ))) = q
     rw [hk, hBk]
     simp only [ContinuousMap.const_apply, sub_self, smul_zero, add_zero, hleft]
-
-
-
-
 
 theorem exists_uniform_smooth_loop_homotopy
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (Γ : C(K, freeLoop M))

@@ -1,24 +1,15 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinConvergence
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.GeodesicBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryStabilizer
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryStabilizer
+public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Displacement
+
+public section
 
 open scoped Topology
 
 namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-theorem boundaryHomeomorph_eq_self_of_tendsto_kleinHomeomorph_of_dist_bounded
-    {α : Type*} {l : Filter α} [l.NeBot]
-    (f : Hyperboloid E ≃ᵢ Hyperboloid E) {x : α → Hyperboloid E}
-    {ξ : Metric.sphere (0 : E) 1} {C : ℝ}
-    (hx : Filter.Tendsto (fun i => (kleinHomeomorph (x i) : E)) l (𝓝 (ξ : E)))
-    (hdisp : ∀ᶠ i in l, dist (x i) (f (x i)) ≤ C) :
-    boundaryHomeomorph f ξ = ξ := by
-  apply Subtype.ext
-  exact tendsto_nhds_unique (tendsto_kleinHomeomorph_isometry f hx)
-    (tendsto_kleinHomeomorph_of_dist_bounded hdisp hx)
 
 theorem tendsto_dist_isometry_atTop_of_tendsto_kleinHomeomorph
     {α : Type*} {l : Filter α}
@@ -39,7 +30,9 @@ theorem tendsto_dist_isometry_atTop_of_tendsto_kleinHomeomorph
   have hd : ∀ᶠ i in l', dist (x i) (f (x i)) ≤ C := by
     apply Filter.eventually_inf_principal.mpr
     exact Filter.Eventually.of_forall fun i hi => hi.le
-  exact hne (boundaryHomeomorph_eq_self_of_tendsto_kleinHomeomorph_of_dist_bounded f hx' hd)
+  exact hne
+    (DifferentialGeometry.Geometry.Hyperbolic.boundaryHomeomorph_eq_self_of_tendsto_kleinHomeomorph_of_dist_bounded
+      f hx' hd)
 
 theorem tendsto_dist_geodesicLine_isometry_atTop
     (f : Hyperboloid E ≃ᵢ Hyperboloid E) (x : Hyperboloid E) (v : ℝ × E)

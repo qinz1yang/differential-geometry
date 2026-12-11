@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall.ChartMap
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.ChartMap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,10 +19,10 @@ local notation "D" =>
     TopologicalSpace.Opens ℂ)
 local notation "C" => DifferentialGeometry.Topology.ClosedCell 2
 
-private local instance : ChartedSpace (EuclideanHalfSpace 2) C :=
+local instance CompactDiskDomain.instChartedSpaceEuclideanHalfSpaceOfNatNatClosedCell : ChartedSpace (EuclideanHalfSpace 2) C :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-private local instance : IsManifold (𝓡∂ 2) ∞ C :=
+local instance CompactDiskDomain.instIsManifoldRealEuclideanSpaceFinOfNatNatEuclideanHalfSpaceModelWithCornersEuclideanHalfSpaceSomeENatTopClosedCell : IsManifold (𝓡∂ 2) ∞ C :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -31,8 +34,6 @@ private theorem mem_closedCell_two_interior_iff (x : C) :
   change ‖x.val‖ ≠ 1 ↔ ‖x.val‖ < 1
   exact ⟨fun hx => lt_of_le_of_ne x.property hx, ne_of_lt⟩
 
-/-- A compact ball for the original metric lies in the interior of a scaled
-closed disk carrying the literal pullback of that same metric. -/
 theorem exists_closedCell_pullback_containing_riemannianClosedBallOf
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (p : D) {r : ℝ}
     (hcompact : IsCompact (riemannianClosedBallOf g p r)) :

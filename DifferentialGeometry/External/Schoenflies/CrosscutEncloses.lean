@@ -6,8 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.OuterChain
-import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): a structure parameter that no field
+uses was removed; the statements so changed are listed in this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.Schoenflies.OuterChain
+public import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
+
+@[expose] public section
 
 /-!
 # `thm:polygonal-crosscut` at the level of sets, and the geometric half of the outer-chain descent
@@ -408,7 +414,7 @@ def CrosscutEnclosesOff (drawing : β → ℝ → Plane) (x : Plane) : Prop :=
   ∀ (H F : Graph Plane β), H.Finite → IsDrawing H drawing →
     (∀ g ∈ E(H), IsPolygonal (edgeArc drawing g)) → x ∈ exterior H drawing →
     ∀ (e : β) (u v a b : Plane) (D R D₁ D₂ : List β),
-      H.IsCycleThrough e u v D → IsCycleCrosscut H F e u v D a b R D₁ D₂ →
+      H.IsCycleThrough e u v D → IsCycleCrosscut H F e u D a b R D₁ D₂ →
       x ∈ inside (edgesCover drawing (e :: D)) →
       ∀ (e₁ e₂ : β) (u₁ v₁ u₂ v₂ : Plane) (T₁ T₂ : List β),
         H.IsCycleThrough e₁ u₁ v₁ T₁ → H.IsCycleThrough e₂ u₂ v₂ T₂ →

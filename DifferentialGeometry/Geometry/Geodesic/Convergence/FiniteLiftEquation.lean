@@ -1,35 +1,13 @@
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.PullbackGeodesics
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
-import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+module
 
-/-!
-# LC50′, lift step: the chart equation of an inverse-lifted geodesic
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.PullbackGeodesics
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
 
-Finite-order twin of X84's `intrinsicGeodesic_inverse_isGeodesicAt` (BufferedGeodesicEquation),
-in chart form. Let `g` be a smooth metric on `M`, `j : N → M` a partial diffeomorphism of finite
-order `K ≥ 2`, and `V = g.geodesicFlow p` CM-P's geodesic flow of `g`. While `V` stays over
-`j.target`, the inverse lift
-`Γ s = ⟨j⁻¹ (V s).proj, d(j⁻¹) (V s).snd⟩ ∈ TN`
-solves, in every tangent chart of `N` at `q`, the metric-spray equation of the ACTUAL pulled-back
-coefficients `pullbackMetricCoefficients g (j ∘ (extChartAt I q.proj)⁻¹)`. No metric on `N` and no
-flow on `N` is used.
-
-Route: the `M`-chart equation of `V` (CM-P `hasDerivAt_geodesicFlow_chart`, `g` smooth, `r := ⊤`);
-the coordinate change `τ = φ_N ∘ j⁻¹ ∘ ψ_M⁻¹`, a partial diffeomorphism `E → E` of order `K`
-(Mathlib `PartialDiffeomorph.trans`); the chain rule `c = τ^* b` for the coefficients
-(`pullbackMetricCoefficients_comp_eq_pullbackForm`); CM-L's chart naturality
-`hasDerivWithinAt_pushforward_geodesic`; and the identification of the tangent-chart reading of
-`Γ` with `(τ ∘ X, Dτ X')`.
-
-* `hasDerivAt_chart_inverseLift`: the chart equation at every time of the flow domain over
-  `j.target`.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,26 +16,24 @@ noncomputable section
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.MetricKoszul
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
+open DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
-private local instance liftEquationDual : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance liftEquationDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- Reading of a tangent-bundle chart (the tree's `extChartAt_tangent_apply_eq`, here without a
-metric on the manifold). -/
 theorem extChartAt_tangent_apply_eq_mfderiv (a p : TangentBundle I N)
     (hp : p.proj ∈ (chartAt H a.proj).source) :
     extChartAt I.tangent a p =
@@ -68,12 +44,6 @@ theorem extChartAt_tangent_apply_eq_mfderiv (a p : TangentBundle I N)
       TangentBundle.continuousLinearMapAt_trivializationAt hp]
     rfl
 
-/-- **Chart equation of the inverse lift.** For a smooth metric `g` on `M`, a partial
-diffeomorphism `j : N → M` of order `K ≥ 2`, and a time `t` of the flow domain of `p` with
-`(g.geodesicFlow p t).proj ∈ j.target`, the curve
-`s ↦ ⟨j⁻¹ (V s).proj, d(j⁻¹) (V s).snd⟩` read in the tangent chart of `N` at `q` (whose base chart
-contains the lifted point) has derivative at `t` the metric spray of the pulled-back coefficients
-`pullbackMetricCoefficients g (j ∘ (extChartAt I q.proj).symm)`. -/
 theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} (hK : 2 ≤ K)
     (j : PartialDiffeomorph I I N M K) {p : TangentBundle I M} {t : ℝ}
     (ht : (p, t) ∈ g.geodesicFlowDomain) (htarget : (g.geodesicFlow p t).proj ∈ j.target)
@@ -95,9 +65,8 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
   set x₀ : N := q.proj with hx₀
   set ψ := extChartAt I a with hψ
   set φ := extChartAt I x₀ with hφ
-  -- the coordinate change and the pulled-back parametrization, as partial diffeomorphisms
-  let Pψ := DifferentialGeometry.PartialDiffeomorph.extChartAt I (K : ℕ∞ω) a
-  let Pφ := DifferentialGeometry.PartialDiffeomorph.extChartAt I (K : ℕ∞ω) x₀
+  let Pψ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I (K : ℕ∞ω) a
+  let Pφ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I (K : ℕ∞ω) x₀
   let T : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E K := Pψ.symm.trans (j.symm.trans Pφ)
   let F : PartialDiffeomorph 𝓘(ℝ, E) I E M K := Pφ.symm.trans j
   have hTapp (x : E) : T x = φ (j.symm (ψ.symm x)) := rfl
@@ -111,7 +80,6 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
     rfl
   let b : E → E →L[ℝ] E →L[ℝ] ℝ := pullbackMetricCoefficients g (F : E → M)
   have hbdef : b = pullbackMetricCoefficients g ((j : N → M) ∘ (extChartAt I q.proj).symm) := rfl
-  -- the open time interval where everything is in the charts
   have hVcont : ContinuousAt V t :=
     ((g.isMIntegralCurveOn_geodesicFlow (r := ⊤) le_top p t ht).hasMFDerivAt
       (isOpen_maximalIntegralCurveInterval.mem_nhds ht)).continuousAt
@@ -130,7 +98,6 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
     exact hprojcont.eventually (hjsymm.preimage_mem_nhds
       ((isOpen_extChartAt_source x₀).mem_nhds (by rw [extChartAt_source]; exact hq)))
   obtain ⟨O, hOP, hOo, htO⟩ := eventually_nhds_iff.1 hev
-  -- the `M`-chart equation of the flow
   let X : ℝ → E := fun s => ψ (V s).proj
   let X' : ℝ → E := fun s => mfderiv I 𝓘(ℝ, E) ψ (V s).proj (V s).snd
   let c : E → E →L[ℝ] E →L[ℝ] ℝ := chartCoeff g a
@@ -158,7 +125,6 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
   have hx' := fun s (hs : s ∈ O) =>
     ((hasFDerivAt_snd (𝕜 := ℝ) (E := E) (F := E) (p := (X s, X' s))).comp_hasDerivAt s
       (hpair s hs)).hasDerivWithinAt (s := O)
-  -- the coordinate change `T`
   have hXT : ∀ s ∈ O, X s ∈ T.source := by
     intro s hs
     obtain ⟨-, hsψ, hsj, hsφ⟩ := hOP s hs
@@ -187,7 +153,6 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
     change j (φ.symm (φ (j.symm (ψ.symm y)))) = ψ.symm y
     rw [φ.left_inv hyφ]
     exact j.toPartialEquiv.right_inv hyj
-  -- the coefficient fields
   have hb : ContDiffOn ℝ 1 b F.source :=
     Bundle.ContMDiffRiemannianMetric.contDiffOn_pullback_inner g (r := 1) (s := (K : ℕ∞ω))
       (by exact_mod_cast le_top) (by exact_mod_cast hK) F.open_source F.contMDiffOn
@@ -197,7 +162,7 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
   have hbco : ∀ y ∈ F.source, IsCoercive (b y) := by
     intro y hy
     obtain ⟨e, he⟩ := (F.isLocalDiffeomorphAt 𝓘(ℝ, E) I (K : ℕ∞ω) hy).isInvertible_mfderiv hK0
-    refine DifferentialGeometry.Analysis.isCoercive_of_pos_diagonal _ fun v hv => ?_
+    refine ContinuousLinearMap.isCoercive_of_posDef _ fun v hv => ?_
     have hne : mfderiv 𝓘(ℝ, E) I (F : E → M) y v ≠ 0 := by
       rw [← he]
       exact e.map_ne_zero_iff.mpr hv
@@ -213,15 +178,13 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
     have hcomp := pullbackMetricCoefficients_comp_eq_pullbackForm g hFx hTx
     rw [pullbackMetricCoefficients_eq_of_eventuallyEq g (hFT x hx)] at hcomp
     have h := congrArg (fun B : E →L[ℝ] E →L[ℝ] ℝ => B u v) hcomp
-    simp only [pullbackForm_apply] at h
+    simp only [Analysis.Calculus.MapConvergence.pullbackForm_apply] at h
     exact h
-  -- CM-L's chart naturality along the coordinate change
   have hpush := DifferentialGeometry.Analysis.ODE.GeodesicLimits.hasDerivWithinAt_pushforward_geodesic
     F.open_source T.open_source hb hbsymm hbco hTsmooth hTmaps hTinv hpull hXT hx hx' t htO
   have hd1 : HasDerivAt (fun s => T (X s)) (fderiv ℝ T (X t) (X' t)) t :=
     hpush.1.hasDerivAt (hOo.mem_nhds htO)
   have hd2 := hpush.2.hasDerivAt (hOo.mem_nhds htO)
-  -- the tangent-chart reading of the lift
   have hident : ∀ s ∈ O, extChartAt I.tangent q
       (⟨j.symm (V s).proj, mfderiv I I (j.symm : M → N) (V s).proj (V s).snd⟩ :
         TangentBundle I N) = (T (X s), fderiv ℝ T (X s) (X' s)) := by
@@ -257,4 +220,4 @@ theorem hasDerivAt_chart_inverseLift (g : SmoothRiemannianMetric I M) {K : ℕ} 
   filter_upwards [hOo.mem_nhds htO] with s hs
   exact hident s hs
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

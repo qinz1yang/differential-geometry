@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
 
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Analysis.LinearAlgebra.Bivector
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,9 +15,9 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Bundle Tensor0SBundle
-open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Analysis.LinearAlgebra
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -24,9 +25,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M]
-
-def bivectorIndex3 (i : Fin 3) : Fin 3 × Fin 3 :=
-  if i = 0 then (0, 1) else if i = 1 then (0, 2) else (1, 2)
 
 noncomputable def curvatureOperatorMatrixAt
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -38,7 +36,7 @@ noncomputable def curvatureOperatorMatrixAt
       (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_isHermitian
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -68,6 +66,7 @@ theorem curvatureOperatorMatrixAt_isHermitian
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_trace_eq_sectionalSum
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -80,7 +79,7 @@ theorem curvatureOperatorMatrixAt_trace_eq_sectionalSum
   simp [Matrix.diag]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_eigenvalues_trace_eq_sectionalSum
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -106,7 +105,7 @@ noncomputable def orderedSectionalCurvaturesAt
   (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues₀
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -131,7 +130,7 @@ theorem curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
     _ = ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := hperm.symm
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem orderedSectionalCurvaturesAt_antitone
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -139,7 +138,7 @@ theorem orderedSectionalCurvaturesAt_antitone
   (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues₀_antitone
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem orderedSectionalCurvaturesAt_two_le_one
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -148,7 +147,7 @@ theorem orderedSectionalCurvaturesAt_two_le_one
   (orderedSectionalCurvaturesAt_antitone (I := I) x basis A) (by decide : (1 : Fin 3) ≤ 2)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem orderedSectionalCurvaturesAt_one_le_zero
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
@@ -158,6 +157,7 @@ theorem orderedSectionalCurvaturesAt_one_le_zero
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem algebraicCurvatureOperatorQuadraticEval_eq_matrixQuad
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -539,7 +539,7 @@ theorem algebraicCurvatureIdentityQuadraticEval_nonneg
         exact sq_nonneg _)))
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_rayleigh_lower
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -655,6 +655,7 @@ private theorem sum_antisym_pair_eq_bivectorSum {F : Fin 3 → Fin 3 → Real}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_first {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -668,6 +669,7 @@ private theorem tensor04StandardAt_expand_first {x : M}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_second {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -690,6 +692,7 @@ private theorem tensor04StandardAt_expand_second {x : M}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_third {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -709,7 +712,7 @@ private theorem tensor04StandardAt_expand_third {x : M}
     hForm.pair_swap v w (basis p) q]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_fourth {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -729,7 +732,7 @@ private theorem tensor04StandardAt_expand_fourth {x : M}
     hForm.pair_swap v w z (basis p)]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_expand_repr {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -764,7 +767,7 @@ private theorem tensor04StandardAt_expand_repr {x : M}
   ring
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 private theorem tensor04StandardAt_bivectorQuad_expand {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -841,7 +844,7 @@ private theorem tensor04StandardAt_bivectorQuad_expand {x : M}
   ring
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
+  [SigmaCompactSpace M] [T2Space M] [IsManifold I ∞ M] in
 theorem algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -855,17 +858,15 @@ theorem algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad
           basis.repr (w k) (bivectorIndex3 j).2 -
           basis.repr (v k) (bivectorIndex3 j).2 * basis.repr (w k) (bivectorIndex3 j).1)) *
         curvatureOperatorMatrixAt (I := I) x basis A i j := by
-  unfold algebraicCurvatureOperatorQuadraticEval
-  have hexp : ∀ k l : Fin n, c k * c l *
-      tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x) (v k) (w k) (w l) (v l) =
-      ∑ i : Fin 3, ∑ j : Fin 3, c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) := by
-    intro k l
+  let d : Fin n → Fin 3 → Real := fun k i =>
+    basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
+      basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1
+  let N : Matrix (Fin 3) (Fin 3) Real := curvatureOperatorMatrixAt (I := I) x basis A
+  have hForm := mem_algebraicCurvatureTensorSubmodule.mp A.2
+  have hexp (k l : Fin n) : c k * c l *
+      tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
+        (v k) (w k) (w l) (v l) =
+      ∑ i : Fin 3, ∑ j : Fin 3, c k * c l * d k i * d l j * N i j := by
     rw [tensor04StandardAt_bivectorQuad_expand A.2 basis (v k) (w k) (w l) (v l)]
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
@@ -873,178 +874,55 @@ theorem algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j _
-    ring
-  simp_rw [hexp]
-  have hswap : (∑ k : Fin n, ∑ l : Fin n, ∑ i : Fin 3, ∑ j : Fin 3,
-      c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) =
-      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n,
-        c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (v l) (bivectorIndex3 j).1 * basis.repr (w l) (bivectorIndex3 j).2 -
-            basis.repr (v l) (bivectorIndex3 j).2 * basis.repr (w l) (bivectorIndex3 j).1) *
-          curvatureOperatorMatrixAt (I := I) x basis A i j := by
-    have h1 : (∑ k : Fin n, ∑ l : Fin n, ∑ i : Fin 3, ∑ j : Fin 3, (fun k l i j => c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-        ∑ k : Fin n, ∑ i : Fin 3, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-      apply Finset.sum_congr rfl
-      intro k _
-      simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-        (f := fun l i => ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j))
-    have h2 : (∑ k : Fin n, ∑ i : Fin 3, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-        ∑ i : Fin 3, ∑ k : Fin n, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-      simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-        (f := fun k i => ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j))
-    have h3 : (∑ i : Fin 3, ∑ k : Fin n, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-        ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-      apply Finset.sum_congr rfl
-      intro i _
-      have h3a : (∑ k : Fin n, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-          ∑ k : Fin n, ∑ j : Fin 3, ∑ l : Fin n, (fun k l i j => c k * c l *
-            (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-              basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-            (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-              basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-            tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-              (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-        apply Finset.sum_congr rfl
-        intro k _
-        simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-          (f := fun l j => (fun k l i j => c k * c l *
-            (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-              basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-            (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-              basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-            tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-              (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j))
-      have h3b : (∑ k : Fin n, ∑ j : Fin 3, ∑ l : Fin n, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-          ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n, (fun k l i j => c k * c l *
-            (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-              basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-            (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-              basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-            tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-              (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-        simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-          (f := fun k j => ∑ l : Fin n, (fun k l i j => c k * c l *
-            (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-              basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-            (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-              basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-            tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-              (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j))
-      rw [h3a, h3b]
-    rw [h1, h2, h3]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
-    apply Finset.sum_congr rfl
-    intro k _
-    apply Finset.sum_congr rfl
-    intro l _
-    change c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) =
-      c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (v l) (bivectorIndex3 j).1 * basis.repr (w l) (bivectorIndex3 j).2 -
-          basis.repr (v l) (bivectorIndex3 j).2 * basis.repr (w l) (bivectorIndex3 j).1) *
-        curvatureOperatorMatrixAt (I := I) x basis A i j
-    rw [show tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) =
-        -tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) from
-      (mem_algebraicCurvatureTensorSubmodule.mp A.2).anti_last
+    rw [show tensor04StandardAt (I := I) (M := M) A
         (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
+        (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) =
+        -tensor04StandardAt (I := I) (M := M) A
+          (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
+          (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) from
+      hForm.anti_last (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
         (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)]
-    rw [show (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-        basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) =
-        -(basis.repr (v l) (bivectorIndex3 j).1 * basis.repr (w l) (bivectorIndex3 j).2 -
-          basis.repr (v l) (bivectorIndex3 j).2 * basis.repr (w l) (bivectorIndex3 j).1) by
-      ring]
-    dsimp [curvatureOperatorMatrixAt]
+    dsimp [d, N, curvatureOperatorMatrixAt]
     ring
+  have hswap (f : Fin n → Fin n → Fin 3 → Fin 3 → Real) :
+      (∑ k : Fin n, ∑ l : Fin n, ∑ i : Fin 3, ∑ j : Fin 3, f k l i j) =
+      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n, f k l i j := by
+    calc
+      (∑ k : Fin n, ∑ l : Fin n, ∑ i : Fin 3, ∑ j : Fin 3, f k l i j) =
+          ∑ k : Fin n, ∑ i : Fin 3, ∑ l : Fin n, ∑ j : Fin 3, f k l i j := by
+            apply Finset.sum_congr rfl
+            intro k _
+            exact Finset.sum_comm (s := (Finset.univ : Finset (Fin n)))
+              (t := (Finset.univ : Finset (Fin 3))) (f := fun l i => ∑ j : Fin 3, f k l i j)
+      _ = ∑ i : Fin 3, ∑ k : Fin n, ∑ l : Fin n, ∑ j : Fin 3, f k l i j :=
+        Finset.sum_comm (s := (Finset.univ : Finset (Fin n)))
+          (t := (Finset.univ : Finset (Fin 3)))
+          (f := fun k i => ∑ l : Fin n, ∑ j : Fin 3, f k l i j)
+      _ = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n, f k l i j := by
+        apply Finset.sum_congr rfl
+        intro i _
+        calc
+          (∑ k : Fin n, ∑ l : Fin n, ∑ j : Fin 3, f k l i j) =
+              ∑ k : Fin n, ∑ j : Fin 3, ∑ l : Fin n, f k l i j := by
+                apply Finset.sum_congr rfl
+                intro k _
+                exact Finset.sum_comm (s := (Finset.univ : Finset (Fin n)))
+                  (t := (Finset.univ : Finset (Fin 3))) (f := fun l j => f k l i j)
+          _ = ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n, f k l i j :=
+            Finset.sum_comm (s := (Finset.univ : Finset (Fin n)))
+              (t := (Finset.univ : Finset (Fin 3))) (f := fun k j => ∑ l : Fin n, f k l i j)
+  unfold algebraicCurvatureOperatorQuadraticEval
+  simp_rw [hexp]
+  change (∑ k : Fin n, ∑ l : Fin n, ∑ i : Fin 3, ∑ j : Fin 3,
+      c k * c l * d k i * d l j * N i j) =
+    ∑ i : Fin 3, ∑ j : Fin 3,
+      (∑ k : Fin n, c k * d k i) * (∑ l : Fin n, c l * d l j) * N i j
   rw [hswap]
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  rw [Finset.sum_mul_sum (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin n)))
-    (f := fun k => c k * (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-      basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1))
-    (g := fun l => c l * (basis.repr (v l) (bivectorIndex3 j).1 * basis.repr (w l) (bivectorIndex3 j).2 -
-      basis.repr (v l) (bivectorIndex3 j).2 * basis.repr (w l) (bivectorIndex3 j).1))]
+  rw [Finset.sum_mul_sum]
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro k _
@@ -1052,7 +930,6 @@ theorem algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad
   apply Finset.sum_congr rfl
   intro l _
   ring
-
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -1121,6 +998,7 @@ theorem algebraicCurvatureOperatorQuadraticEval_rayleighLower
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
+omit [IsManifold I ∞ M] in
 theorem curvatureOperatorMatrixAt_quad_eq_inner
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
@@ -1446,7 +1324,7 @@ theorem exists_pos_curvatureOperatorLowerBound
     ∃ K : Real, 0 < K ∧ ∀ x : M,
       curvatureOperatorLowerBoundAt (I := I) g x
         (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x) K := by
-  obtain ⟨C, _, hRm⟩ := exists_rm04_bound (I := I) (M := M) g
+  obtain ⟨C, _, hRm⟩ := exists_normSq_metricRm04_bound (I := I) (M := M) g
   refine ⟨9 * Real.sqrt C + 1, by positivity, fun x => ?_⟩
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x
     (by change Module.finrank Real E = 3; exact hdim)
@@ -1475,11 +1353,11 @@ theorem exists_pos_curvatureOperatorLowerBound
   have hON : ∀ i j : Fin 3,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     simpa [OrthonormalBasisAt, delta3] using horth
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin 3)) := by
-    change MetricInverseInBasis (I := I) g x basis
+  have hinv : DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+      (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.identityInvMetric (Idx := Fin 3)) := by
+    change DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
       (fun a k : Fin 3 => if a = k then 1 else 0)
-    exact metricInverseInBasis_of_orthonormal (I := I) g basis hON
+    exact DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hcomponent : ∀ i j : Fin 3,
       |metricRm04StandardAt (I := I) (M := M) g x (v i) (w i) (w j) (v j)| ≤
         Real.sqrt (normSq0S (I := I) g x 4

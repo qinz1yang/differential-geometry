@@ -1,22 +1,28 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+module
 
-/-!
-# Native compact pieces in a cut-cap assembly
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
 
-A native piece has its actual compact carrier and the orientation pulled back from its canonical
-map into the assembled cut carrier. The native-to-component diffeomorphism is positive. Explicit
-surface products construct circle fibrations without assuming a Raw descendant presentation.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.Topology GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 variable {W : CompactCarrier.{u}} {kind : CarrierModel}
 
 def relativeCapNativePieceCarrier (S : EmbeddedCutSystem W kind) (i : Fin S.count) :
@@ -28,7 +34,7 @@ def relativeCapNativePieceCarrier (S : EmbeddedCutSystem W kind) (i : Fin S.coun
   compact := inferInstance
   orientation := Manifold.manifoldOrientationPullback kind.model kind.model
     finrank_euclideanSpace_fin (S.pieceDiffeomorph i) (S.pieceDiffeomorph i).contMDiff
-    (fun q => ((S.pieceDiffeomorph i).mfderivToContinuousLinearEquiv (by simp) q).bijective)
+    (fun q => (Diffeomorph.isInvertible_mfderiv (S.pieceDiffeomorph i) (by simp)).bijective)
     (componentCarrier S.cutCarrier S.components i).orientation
 
 def relativeCapNativePieceDiffeomorph (S : EmbeddedCutSystem W kind) (i : Fin S.count) :
@@ -47,7 +53,7 @@ theorem relativeCapNativePieceDiffeomorph_positive (S : EmbeddedCutSystem W kind
   intro q
   let f := S.pieceDiffeomorph i
   let hb : ∀ z, Bijective (mfderiv kind.model kind.model f z) :=
-    fun z => (f.mfderivToContinuousLinearEquiv (by simp) z).bijective
+    fun z => (Diffeomorph.isInvertible_mfderiv (x := z) f (by simp)).bijective
   have he : (f.mfderivToContinuousLinearEquiv (by simp) q).toLinearEquiv =
       (Manifold.differentialEquivOfBijective kind.model kind.model f hb q).toLinearEquiv := by
     ext v
@@ -62,21 +68,22 @@ theorem relativeCapNativePieceDiffeomorph_positive (S : EmbeddedCutSystem W kind
 
 theorem relativeCapNativePieceDiffeomorph_apply (S : EmbeddedCutSystem W kind)
     (i : Fin S.count) (q : (relativeCapNativePieceCarrier S i).Carrier) :
-    (relativeCapNativePieceDiffeomorph S i q).val = ⟨i, q⟩ := rfl
+    (relativeCapNativePieceDiffeomorph S i q).val = ⟨i, q⟩ :=
+  S.pieceDiffeomorph_apply i q
 
 def relativeCapProductFibration (S : EmbeddedCutSystem W kind) (i : Fin S.count)
-    (B : CompactSurface.{u})
-    (e : (B.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.kind).prod (𝓡 1),
+    (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (e : (B.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.kind).prod (𝓡 1),
       (relativeCapNativePieceCarrier S i).model⟯ (relativeCapNativePieceCarrier S i).Carrier) :
-    CircleFibration S.cutCarrier (S.components.piece i) :=
-  CircleFibration.ofProductDiffeomorph B
+    Geometrization.GraphPresentation.CircleFibration S.cutCarrier (S.components.piece i) :=
+  Geometrization.GraphPresentation.CircleFibration.ofProductDiffeomorph B
     (e.trans (relativeCapNativePieceDiffeomorph S i)).symm
 
 def relativeCapProductRaw (S : EmbeddedCutSystem W kind) (i : Fin S.count)
-    (B : CompactSurface.{u})
-    (e : (B.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.kind).prod (𝓡 1),
+    (B : Geometrization.GraphPresentation.CompactSurface.{u})
+    (e : (B.Carrier × Circle) ≃ₘ⟮(Geometrization.GraphPresentation.SurfaceModel.model B.kind).prod (𝓡 1),
       (relativeCapNativePieceCarrier S i).model⟯ (relativeCapNativePieceCarrier S i).Carrier) :
-    RawGraphPresentation (componentCarrier S.cutCarrier S.components i) :=
+    Geometrization.GraphPresentation.RawGraphPresentation (componentCarrier S.cutCarrier S.components i) :=
   (S.toTorusPresentation.ofPiece i).withFibration fun j =>
     Fin.cases ((relativeCapProductFibration S i B e).toComponent S.components i)
       (fun r => r.elim0) j
@@ -87,7 +94,7 @@ def relativeCapHyperbolicGeometry {C : CompactCarrier.{u}}
       (relativeCapNativePieceCarrier S i).Carrier) (g : C.InteriorGeometry ⊤) :
     S.cutCarrier.InteriorGeometry (S.components.piece i) :=
   transportInteriorGeometry (pieceInteriorCongr
-    ((topOpensDiffeomorph (I := C.model) C.Carrier).trans
+    ((Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
       (e.trans (relativeCapNativePieceDiffeomorph S i)))).symm g
 
 theorem relativeCapTransportInteriorGeometry_model {C D : CompactCarrier.{u}}
@@ -100,4 +107,4 @@ theorem relativeCapTransportInteriorGeometry_model {C D : CompactCarrier.{u}}
     letI := Manifold.interiorIsManifold D.model ∞ (M := D.pieceInterior V)
     (transportInteriorGeometry e g).model = g.model := rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

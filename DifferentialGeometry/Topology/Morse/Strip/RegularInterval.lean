@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+
+public section
 
 namespace DifferentialGeometry.Topology
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 open Set
 
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]

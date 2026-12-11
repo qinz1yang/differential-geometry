@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.FiberwiseHomeomorph
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Logic.Equiv.Prod
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Logic.Equiv.Prod
+public import DifferentialGeometry.Topology.Homeomorph.FiberwiseHomeomorph
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 
@@ -139,7 +143,6 @@ def prodCongrLeft (e : P → Diffeomorph J K M N n)
     (he : ContMDiff (J.prod I) K n (fun z : M × P => e z.2 z.1))
     (hi : ContMDiff (K.prod I) J n (fun z : N × P => (e z.2).symm z.1)) (p : N × P) :
     (prodCongrLeft e he hi).symm p = ((e p.2).symm p.1, p.2) := rfl
-
 
 end ProdCongrRight
 

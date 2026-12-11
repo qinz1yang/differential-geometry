@@ -1,29 +1,19 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingCutMaps
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+module
 
-/-!
-# Labelled actual piece maps for primitive filling
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingCutMaps
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingData
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-The full finite filling correspondence reindexes actual host and solid maps into a diffeomorphism
-of the whole cut carrier. Its formula on each labelled piece is literal. A positive host map
-therefore gives the real ambient orientation equality at every point of that host.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
 
-namespace GC.Seifert.PrimitiveFillingPresentation
-
-private theorem label_point_eq {C : CompactCarrier.{u}} {I : Type*}
-    (S : I → TopologicalSpace.Opens C.Carrier) (x : C.Carrier) (i j : I)
-    (hij : i = j) (hi : x ∈ S i) (hj : x ∈ S j) :
-    (⟨i, ⟨x, hi⟩⟩ : (a : I) × S a) = ⟨j, ⟨x, hj⟩⟩ := by
-  subst j
-  rfl
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPresentation
 
 variable {W W' : CompactCarrier.{u}} {n r : ℕ}
   (B : PrimitiveFillingPresentation W n r) (B' : PrimitiveFillingPresentation W' n r)
@@ -60,17 +50,20 @@ def labelledPieceDiffeomorph (i : Fin B.presentation.components.count) :
 def cutDiffeomorph : B.presentation.cutCarrier.Carrier ≃ₘ⟮B.presentation.cutCarrier.model,
     B'.presentation.cutCarrier.model⟯
       B'.presentation.cutCarrier.Carrier :=
-  PrimitiveFillingComponents.diffeomorph B.presentation.components B'.presentation.components
+  Seifert.diffeomorph B.presentation.components B'.presentation.components
     (B.piece.symm.trans B'.piece) (B.labelledPieceDiffeomorph B' g)
 
 theorem cutDiffeomorph_piece (i : Option (Fin n))
     (x : B.presentation.components.piece (B.piece i)) :
     B.cutDiffeomorph B' g x.val = (g i x).val := by
-  rw [cutDiffeomorph, PrimitiveFillingComponents.diffeomorph_piece]
+  rw [cutDiffeomorph, Seifert.diffeomorph_piece]
   change (g (B.piece.symm (B.piece i)) ⟨x.val, _⟩).val = (g i x).val
-  have he := label_point_eq (fun a => B.presentation.components.piece (B.piece a)) x.val
-    (B.piece.symm (B.piece i)) i (B.piece.symm_apply_apply i)
-    (by rw [Equiv.apply_symm_apply]; exact x.property) x.property
+  have he :
+      (⟨B.piece.symm (B.piece i),
+        ⟨x.val, by rw [Equiv.apply_symm_apply]; exact x.property⟩⟩ :
+        (a : Option (Fin n)) × B.presentation.components.piece (B.piece a)) =
+        ⟨i, ⟨x.val, x.property⟩⟩ :=
+    Sigma.subtype_ext (B.piece.symm_apply_apply i) rfl
   exact congrArg (fun z : (a : Option (Fin n)) ×
     B.presentation.components.piece (B.piece a) => (g z.1 z.2).val) he
 
@@ -79,7 +72,7 @@ theorem cutDiffeomorph_image_piece (i : Option (Fin n)) :
       (B.presentation.components.piece (B.piece i) : Set B.presentation.cutCarrier.Carrier) =
         (B'.presentation.components.piece (B'.piece i) :
           Set B'.presentation.cutCarrier.Carrier) := by
-  rw [cutDiffeomorph, PrimitiveFillingComponents.diffeomorph_image_piece]
+  rw [cutDiffeomorph, Seifert.diffeomorph_image_piece]
   simp only [Equiv.trans_apply, Equiv.symm_apply_apply]
 
 theorem cutDiffeomorph_host_orientation
@@ -116,4 +109,4 @@ theorem cutDiffeomorph_host_orientation
   rw [he]
   exact ho x
 
-end GC.Seifert.PrimitiveFillingPresentation
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PrimitiveFillingPresentation

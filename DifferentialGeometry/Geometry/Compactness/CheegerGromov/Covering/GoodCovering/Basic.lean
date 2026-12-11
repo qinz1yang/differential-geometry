@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.BallMultiplicityBound
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.BallMultiplicityBound
+public import DifferentialGeometry.Topology.MetricSpace.Packing
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -8,11 +12,11 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov
+namespace Covering
 
-open Bundle
-open scoped Manifold ContDiff Topology
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E]
 variable [InnerProductSpace Real E] [FiniteDimensional Real E]
@@ -23,61 +27,54 @@ variable [I.Boundaryless]
 
 namespace InjectivityRadiusDecay
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-noncomputable def lambda (hd : InjectivityRadiusDecay (I := I) X) (D r : Real) : Real :=
+noncomputable def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D r : Real) : Real :=
   hd.mu r / D
 
-
-theorem mu_hasInj_of_le (hd : InjectivityRadiusDecay (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.mu_hasInj_of_le (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X)
     {k : Nat} {x : (X.obj k).M} {R : Real}
     (hx : hd.dist k x (X.obj k).basepoint <= R) :
-    HasInjRadiusAt (I := I) (X.obj k) x (hd.mu R) := by
-  have hdecay : HasInjRadiusAt (I := I) (X.obj k) x
+    CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x (hd.mu R) := by
+  have hdecay : CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x
       (hd.mu (hd.dist k x (X.obj k).basepoint)) := by
-    simpa [mu] using hd.decay k x
-  exact HasInjRadiusAt.mono (I := I) hdecay (hd.mu_pos R) (hd.mu_antitone hx)
+    simpa [BoundedGeometry.InjectivityRadiusDecay.mu] using hd.decay k x
+  exact CheegerGromov.Pointed.Bounds.HasInjRadiusAt.mono (I := I) hdecay (hd.mu_pos R) (hd.mu_antitone hx)
 
-
-theorem lambda_pos (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_pos (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
     (r : Real) : 0 < hd.lambda D r :=
   div_pos (hd.mu_pos r) hD
 
-
-theorem lambda_antitone (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D) :
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_antitone (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D) :
     Antitone (hd.lambda D) := by
   intro r₁ r₂ h
   exact mul_le_mul_of_nonneg_right (hd.mu_antitone h) (inv_nonneg.mpr hD.le)
 
-
-theorem lambda_le_mu (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 1 ≤ D)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_le_mu (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 1 ≤ D)
     (r : Real) : hd.lambda D r ≤ hd.mu r :=
   div_le_self (hd.mu_nonneg r) hD
 
-
-theorem lambda_continuous (hd : InjectivityRadiusDecay (I := I) X) (D : Real) :
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_continuous (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) :
     Continuous (hd.lambda D) := by
-  unfold InjectivityRadiusDecay.lambda InjectivityRadiusDecay.mu
+  unfold BoundedGeometry.InjectivityRadiusDecay.lambda BoundedGeometry.InjectivityRadiusDecay.mu
   fun_prop
 
-
-theorem lambda_le_one_at_zero (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_le_one_at_zero (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : hd.a * (min hd.baseInj.ρ 1) ^ (Module.finrank Real E) ≤ D) :
     hd.lambda D 0 ≤ 1 := by
   have hpos : 0 < hd.a * (min hd.baseInj.ρ 1) ^ (Module.finrank Real E) :=
     mul_pos hd.a_pos (pow_pos (lt_min hd.baseInj.pos one_pos) _)
   have hDpos : 0 < D := lt_of_lt_of_le hpos hD
-  unfold lambda mu
+  unfold BoundedGeometry.InjectivityRadiusDecay.lambda BoundedGeometry.InjectivityRadiusDecay.mu
   rw [mul_zero, Real.exp_zero, mul_one]
   exact (div_le_one hDpos).mpr hD
 
-
-theorem lambda_hasInjRadiusAt (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_hasInjRadiusAt (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real}
     (hD : 1 ≤ D) (k : Nat) (x : (X.obj k).M) :
-    HasInjRadiusAt (I := I) (X.obj k) x
+    CheegerGromov.Pointed.Bounds.HasInjRadiusAt (I := I) (X.obj k) x
       (hd.lambda D (hd.dist k x (X.obj k).basepoint)) := by
   have hdecay := hd.decay k x
-  rw [hasInjRadiusAt_iff] at hdecay ⊢
+  rw [CheegerGromov.Pointed.Bounds.hasInjRadiusAt_iff] at hdecay ⊢
   refine ⟨hd.lambda_pos (lt_of_lt_of_le one_pos hD) _, ?_⟩
   intro hcomplete
   exact le_trans (ENNReal.ofReal_le_ofReal (hd.lambda_le_mu hD _))
@@ -121,23 +118,45 @@ end Packing
 
 namespace InjectivityRadiusDecay
 
-variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+variable {X : CheegerGromov.Pointed.PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-def lambdaBall (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambdaBall (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
     (x : (X.obj k).M) : Set ((X.obj k).M) :=
   letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
   Metric.eball x (ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint)))
 
-
-theorem exists_lambdaNet (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat) :
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.exists_lambdaNet (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat) :
     ∃ S : Set ((X.obj k).M),
       S.PairwiseDisjoint (hd.lambdaBall D k) ∧
       ∀ T : Set ((X.obj k).M),
-        S ⊆ T → T.PairwiseDisjoint (hd.lambdaBall D k) → T ⊆ S :=
-  exists_maximal_pairwiseDisjoint (hd.lambdaBall D k)
+        S ⊆ T → T.PairwiseDisjoint (hd.lambdaBall D k) → T ⊆ S := by
+  by_cases hD : 0 < D
+  · let ρ : (X.obj k).M → ENNReal :=
+      fun x => ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint))
+    have hρ : ∀ x, 0 < ρ x :=
+      fun x => ENNReal.ofReal_pos.mpr (hd.lambda_pos hD (hd.dist k x (X.obj k).basepoint))
+    let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
+    obtain ⟨S, hS, hmax, -, -⟩ :=
+      Metric.exists_maximal_disjoint_eball_net (X := (X.obj k).M) (ρ := ρ) hρ
+    refine ⟨S, ?_, ?_⟩
+    · exact hS
+    · intro T hST hT
+      exact hmax T hST hT
+  · let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
+    have hball : ∀ x, hd.lambdaBall D k x = ∅ := by
+      intro x
+      rw [BoundedGeometry.InjectivityRadiusDecay.lambdaBall, Metric.eball_eq_empty_iff, ENNReal.ofReal_eq_zero]
+      unfold BoundedGeometry.InjectivityRadiusDecay.lambda
+      exact div_nonpos_of_nonneg_of_nonpos (hd.mu_nonneg _) (le_of_not_gt hD)
+    refine ⟨Set.univ, ?_, ?_⟩
+    · intro x _ y _ _
+      change Disjoint (hd.lambdaBall D k x) (hd.lambdaBall D k y)
+      rw [hball x, hball y]
+      simp
+    · intro T _ _
+      exact Set.subset_univ T
 
-
-theorem lambdaNet_cover (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambdaNet_cover (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
     (hD : 0 < D) {S : Set ((X.obj k).M)}
     (hS : S.PairwiseDisjoint (hd.lambdaBall D k))
     (hmax : ∀ T : Set ((X.obj k).M),
@@ -147,40 +166,35 @@ theorem lambdaNet_cover (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k :
     ∃ x ∈ S, edist z x <
       ENNReal.ofReal (hd.lambda D (hd.dist k z (X.obj k).basepoint)) +
       ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint)) := by
+  let ρ : (X.obj k).M → ENNReal :=
+    fun x => ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint))
+  have hρ : ∀ x, 0 < ρ x :=
+    fun x => ENNReal.ofReal_pos.mpr (hd.lambda_pos hD (hd.dist k x (X.obj k).basepoint))
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
-  by_cases hz : z ∈ S
-  · refine ⟨z, hz, ?_⟩
-    rw [edist_self]
-    exact lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (hd.lambda_pos hD _)) le_self_add
-  · obtain ⟨x, hxS, hndis⟩ :=
-      exists_not_disjoint_of_maximal_pairwiseDisjoint (hd.lambdaBall D k) hS hmax hz
-    obtain ⟨w, hwz, hwx⟩ := Set.not_disjoint_iff.mp hndis
-    refine ⟨x, hxS, ?_⟩
-    have e1 : edist w z <
-        ENNReal.ofReal (hd.lambda D (hd.dist k z (X.obj k).basepoint)) := hwz
-    have e2 : edist w x <
-        ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint)) := hwx
-    calc edist z x ≤ edist z w + edist w x := edist_triangle z w x
-      _ < _ := by rw [edist_comm z w]; exact ENNReal.add_lt_add e1 e2
+  have hSρ : S.PairwiseDisjoint (fun x => Metric.eball x (ρ x)) := hS
+  have hmaxρ : ∀ T : Set ((X.obj k).M),
+      S ⊆ T → T.PairwiseDisjoint (fun x => Metric.eball x (ρ x)) → T ⊆ S := by
+    intro T hST hT
+    exact hmax T hST hT
+  obtain ⟨x, hx, hlt⟩ := Metric.exists_edist_lt_add_of_maximal_disjoint_eball hρ hSρ hmaxρ z
+  exact ⟨x, hx, by simpa only [ρ] using hlt⟩
 
-
-theorem lambdaNet_separated (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambdaNet_separated (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
     (hD : 0 < D) {S : Set ((X.obj k).M)}
     (hS : S.PairwiseDisjoint (hd.lambdaBall D k))
     {x y : (X.obj k).M} (hx : x ∈ S) (hy : y ∈ S) (hxy : x ≠ y) :
     letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
     ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint)) ≤ edist x y := by
+  let ρ : (X.obj k).M → ENNReal :=
+    fun x => ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint))
+  have hρ : ∀ x, 0 < ρ x :=
+    fun x => ENNReal.ofReal_pos.mpr (hd.lambda_pos hD (hd.dist k x (X.obj k).basepoint))
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
-  have hdisj := Set.disjoint_left.mp (hS hx hy hxy)
-  by_contra hlt
-  push Not at hlt
-  have hyx : y ∈ hd.lambdaBall D k x :=
-    lt_of_eq_of_lt (edist_comm y x) hlt
-  have hyy : y ∈ hd.lambdaBall D k y :=
-    lt_of_eq_of_lt (edist_self y) (ENNReal.ofReal_pos.mpr (hd.lambda_pos hD _))
-  exact hdisj hyx hyy
+  have hSρ : S.PairwiseDisjoint (fun x => Metric.eball x (ρ x)) := hS
+  have h := Metric.edist_le_of_pairwiseDisjoint_eball hρ hSρ hx hy hxy
+  simpa only [ρ] using h
 
-theorem RealizesDistance.dist_comm {hd : InjectivityRadiusDecay (I := I) X}
+protected theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.RealizesDistance.dist_comm {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
     (hre : hd.RealizesDistance) (k : Nat) (x y : (X.obj k).M) :
     hd.dist k x y = hd.dist k y x := by
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
@@ -189,8 +203,7 @@ theorem RealizesDistance.dist_comm {hd : InjectivityRadiusDecay (I := I) X}
   exact (ENNReal.ofReal_eq_ofReal_iff (hre.dist_nonneg k x y)
     (hre.dist_nonneg k y x)).mp this
 
-
-theorem RealizesDistance.dist_triangle {hd : InjectivityRadiusDecay (I := I) X}
+protected theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.RealizesDistance.dist_triangle {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
     (hre : hd.RealizesDistance) (k : Nat) (x y z : (X.obj k).M) :
     hd.dist k x z ≤ hd.dist k x y + hd.dist k y z := by
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
@@ -202,23 +215,20 @@ theorem RealizesDistance.dist_triangle {hd : InjectivityRadiusDecay (I := I) X}
   exact (ENNReal.ofReal_le_ofReal_iff
     (add_nonneg (hre.dist_nonneg k x y) (hre.dist_nonneg k y z))).mp h1
 
-
-theorem RealizesDistance.distO_sub_le {hd : InjectivityRadiusDecay (I := I) X}
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.RealizesDistance.distO_sub_le {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X}
     (hre : hd.RealizesDistance) (k : Nat) (x y : (X.obj k).M) :
     hd.dist k y (X.obj k).basepoint - hd.dist k x (X.obj k).basepoint ≤ hd.dist k x y := by
   have h := hre.dist_triangle k y x (X.obj k).basepoint
   have hc := hre.dist_comm k y x
   linarith
 
-
-theorem lambda_eq (hd : InjectivityRadiusDecay (I := I) X) (D r : Real) :
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_eq (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D r : Real) :
     hd.lambda D r =
       (hd.a * (min hd.baseInj.ρ 1) ^ (Module.finrank Real E) / D) * Real.exp (-hd.C * r) := by
-  unfold InjectivityRadiusDecay.lambda InjectivityRadiusDecay.mu
+  unfold BoundedGeometry.InjectivityRadiusDecay.lambda BoundedGeometry.InjectivityRadiusDecay.mu
   ring
 
-
-theorem lambda_exp_le (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_exp_le (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
     {s t d : Real} (h : s - t ≤ d) :
     hd.lambda D t ≤ Real.exp (hd.C * d) * hd.lambda D s := by
   rw [hd.lambda_eq D, hd.lambda_eq D]
@@ -234,8 +244,7 @@ theorem lambda_exp_le (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 
   apply Real.exp_le_exp.mpr
   nlinarith [mul_le_mul_of_nonneg_left h hd.C_nonneg]
 
-
-theorem lambda_ratio_le (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambda_ratio_le (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
     (D : Real) (k : Nat) (hD : 0 < D) (x y : (X.obj k).M) :
     hd.lambda D (hd.dist k x (X.obj k).basepoint) ≤
       Real.exp (hd.C * hd.dist k x y) *
@@ -253,8 +262,7 @@ theorem lambda_ratio_le (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.Reali
   apply Real.exp_le_exp.mpr
   nlinarith [mul_le_mul_of_nonneg_left (hre.distO_sub_le k x y) hd.C_nonneg]
 
-
-theorem lambdaNet_dist_separated (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambdaNet_dist_separated (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
     (k : Nat) (hD : 0 < D) (hre : hd.RealizesDistance) {S : Set ((X.obj k).M)}
     (hS : S.PairwiseDisjoint (hd.lambdaBall D k))
     {x y : (X.obj k).M} (hx : x ∈ S) (hy : y ∈ S) (hxy : x ≠ y) :
@@ -264,7 +272,7 @@ theorem lambdaNet_dist_separated (hd : InjectivityRadiusDecay (I := I) X) (D : R
   exact (ENNReal.ofReal_le_ofReal_iff (hre.dist_nonneg k x y)).mp
     (le_of_le_of_eq hsep (hre.edist_eq k x y))
 
-theorem net_multiplicity (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.net_multiplicity (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
     (hD : 0 < D) (hre : hd.RealizesDistance)
     (vc : BallMultiplicityBound (I := I) X) (hvc : vc.dist = hd.dist) (R : Real)
     (hRcap : 4 * hd.lambda D R ≤ vc.r0)
@@ -292,7 +300,7 @@ theorem net_multiplicity (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k 
     (fun j _ => by rw [hvc]; exact hJz j j.2)
   rwa [Finset.card_univ, Fintype.card_coe] at hmul
 
-structure PackingBound (hd : InjectivityRadiusDecay (I := I) X) (D : Real) where
+structure _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.PackingBound (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) where
   A : Real → Nat
   card_le : ∀ (k : Nat) (r : Real) (J : Finset ((X.obj k).M)),
     (∀ x ∈ J, hd.dist k x (X.obj k).basepoint ≤ r) →
@@ -301,7 +309,7 @@ structure PackingBound (hd : InjectivityRadiusDecay (I := I) X) (D : Real) where
 
 namespace PackingBound
 
-def subseq {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.PackingBound.subseq {hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X} {D : Real}
     (pb : hd.PackingBound D) (f : Nat -> Nat) :
     (hd.subseq f).PackingBound D where
   A := pb.A
@@ -309,41 +317,68 @@ def subseq {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
     intro k r J hJr hsep
     refine pb.card_le (f k) r J ?_ ?_
     · intro x hx
-      simpa [InjectivityRadiusDecay.subseq, PointedRiemannianSeq.subseq] using hJr x hx
+      simpa [BoundedGeometry.InjectivityRadiusDecay.subseq, CheegerGromov.Pointed.PointedRiemannianSeq.subseq] using hJr x hx
     · intro x hx y hy hxy
-      simpa only [InjectivityRadiusDecay.lambda, InjectivityRadiusDecay.mu,
-        InjectivityRadiusDecay.subseq, BaseInjBound.subseq, PointedRiemannianSeq.subseq] using
+      simpa only [BoundedGeometry.InjectivityRadiusDecay.lambda, BoundedGeometry.InjectivityRadiusDecay.mu,
+        BoundedGeometry.InjectivityRadiusDecay.subseq, CheegerGromov.Pointed.Bounds.BaseInjBound.subseq, CheegerGromov.Pointed.PointedRiemannianSeq.subseq] using
         hsep x hx y hy hxy
 
 end PackingBound
 
-theorem net_count_le (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.net_count_le (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
     (D : Real) (k : Nat) (hD : 0 < D) (pb : hd.PackingBound D)
     {S : Set ((X.obj k).M)} (hS : S.PairwiseDisjoint (hd.lambdaBall D k))
     (r : Real) (J : Finset ((X.obj k).M)) (hJS : ↑J ⊆ S)
     (hJr : ∀ x ∈ J, hd.dist k x (X.obj k).basepoint ≤ r) :
     J.card ≤ pb.A r := by
-  refine pb.card_le k r J hJr (fun x hx y hy hxy => ?_)
-  calc hd.lambda D r
-      ≤ hd.lambda D (hd.dist k x (X.obj k).basepoint) :=
-        hd.lambda_antitone hD (hJr x hx)
-    _ ≤ hd.dist k x y :=
-        hd.lambdaNet_dist_separated D k hD hre hS (hJS (Finset.mem_coe.mpr hx))
-          (hJS (Finset.mem_coe.mpr hy)) hxy
+  let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
+  let : MetricSpace (X.obj k).M :=
+    EMetricSpace.toMetricSpaceOfDist (fun x y => hd.dist k x y)
+      (fun x y => hre.dist_nonneg k x y)
+      (fun x y => hre.edist_eq k x y)
+  let ρ : (X.obj k).M → ℝ :=
+    fun x => hd.lambda D (hd.dist k x (X.obj k).basepoint)
+  have hρ : ∀ x, 0 < ρ x := fun x => hd.lambda_pos hD _
+  have hpack : ∀ r' (J' : Finset (X.obj k).M),
+      (∀ x ∈ J', Dist.dist x (X.obj k).basepoint ≤ r') →
+      (∀ x ∈ J', ∀ y ∈ J', x ≠ y → ρ x ≤ Dist.dist x y) → J'.card ≤ pb.A r' := by
+    intro r' J' hJ'r hsep'
+    refine pb.card_le k r' J' ?_ ?_
+    · intro x hx
+      exact hJ'r x hx
+    · intro x hx y hy hxy
+      exact le_trans (hd.lambda_antitone hD (hJ'r x hx)) (hsep' x hx y hy hxy)
+  have hSball : S.PairwiseDisjoint (fun x => Metric.ball x (ρ x)) := by
+    have hS' : S.PairwiseDisjoint (fun x => Metric.eball x
+        (ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint)))) := hS
+    have hfun : (fun x => Metric.eball x
+        (ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint)))) =
+        (fun x => Metric.ball x (hd.lambda D (hd.dist k x (X.obj k).basepoint))) := by
+      funext x
+      exact Metric.eball_ofReal
+    rw [hfun] at hS'
+    exact hS'
+  have hmain := Metric.finite_and_card_le_of_packingBound (X := (X.obj k).M)
+    (X.obj k).basepoint hρ hpack hSball r
+  have hJsub : (↑J : Set (X.obj k).M) ⊆ {x ∈ S | Dist.dist x (X.obj k).basepoint ≤ r} := by
+    intro x hx
+    exact ⟨hJS (Finset.mem_coe.mpr hx), hJr x hx⟩
+  have hle := Set.ncard_le_ncard hJsub hmain.1
+  simpa using hle.trans hmain.2
 
-theorem net_finite_in_ball (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.net_finite_in_ball (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
     (D : Real) (k : Nat) (hD : 0 < D) (pb : hd.PackingBound D)
     {S : Set ((X.obj k).M)} (hS : S.PairwiseDisjoint (hd.lambdaBall D k)) (r : Real) :
     (S ∩ {x | hd.dist k x (X.obj k).basepoint ≤ r}).Finite := by
   by_contra hinf
   have hinf' : (S ∩ {x | hd.dist k x (X.obj k).basepoint ≤ r}).Infinite := hinf
   obtain ⟨t, hts, htcard⟩ := hinf'.exists_subset_card_eq (pb.A r + 1)
-  have hcard := net_count_le hd hre D k hD pb hS r t
+  have hcard := BoundedGeometry.InjectivityRadiusDecay.net_count_le hd hre D k hD pb hS r t
     (hts.trans Set.inter_subset_left)
     (fun x hx => (hts (Finset.mem_coe.mpr hx)).2)
   omega
 
-theorem exists_finite_cover (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.exists_finite_cover (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
     (D : Real) (k : Nat) (hD : 0 < D) (pb : hd.PackingBound D)
     {S : Set ((X.obj k).M)} (hSdisj : S.PairwiseDisjoint (hd.lambdaBall D k))
     (hSmax : ∀ T : Set ((X.obj k).M),
@@ -376,8 +411,7 @@ theorem exists_finite_cover (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.R
   simp only [Set.mem_ofPred_eq]
   linarith
 
-structure GoodCovering (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
-    (hD : 0 < D) where
+structure _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.GoodCovering (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat) where
   centers : Set ((X.obj k).M)
   disjoint : centers.PairwiseDisjoint (hd.lambdaBall D k)
   maximal : ∀ T : Set ((X.obj k).M),
@@ -390,9 +424,8 @@ structure GoodCovering (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : 
     (letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
      ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint)) ≤ edist x y)
 
-
-theorem exists_goodCovering (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
-    (hD : 0 < D) : Nonempty (hd.GoodCovering D k hD) := by
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.exists_goodCovering (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
+    (hD : 0 < D) : Nonempty (hd.GoodCovering D k) := by
   obtain ⟨S, hSdisj, hSmax⟩ := hd.exists_lambdaNet D k
   exact ⟨{ centers := S
            disjoint := hSdisj
@@ -400,13 +433,12 @@ theorem exists_goodCovering (hd : InjectivityRadiusDecay (I := I) X) (D : Real) 
            cover := fun z => hd.lambdaNet_cover D k hD hSdisj hSmax z
            separated := fun hx hy hxy => hd.lambdaNet_separated D k hD hSdisj hx hy hxy }⟩
 
-def lambdaBallC (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat) (c : Real)
+def _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambdaBallC (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat) (c : Real)
     (x : (X.obj k).M) : Set ((X.obj k).M) :=
   letI : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
   Metric.eball x (ENNReal.ofReal (c * hd.lambda D (hd.dist k x (X.obj k).basepoint)))
 
-
-theorem lambdaBallC_subset (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambdaBallC_subset (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
     (hD : 0 < D) {c : Real} (hc : c ≤ 1) (x : (X.obj k).M) :
     hd.lambdaBallC D k c x ⊆ hd.lambdaBall D k x := by
   let : EMetricSpace (X.obj k).M := (X.obj k).emetricSpace
@@ -414,15 +446,13 @@ theorem lambdaBallC_subset (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (
   exact lt_of_lt_of_le hw (ENNReal.ofReal_le_ofReal (by
     nlinarith [hd.lambda_pos hD (hd.dist k x (X.obj k).basepoint)]))
 
-
-theorem lambdaBallC_pairwiseDisjoint (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambdaBallC_pairwiseDisjoint (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (D : Real)
     (k : Nat) (hD : 0 < D) {c : Real} (hc : c ≤ 1) {S : Set ((X.obj k).M)}
     (hS : S.PairwiseDisjoint (hd.lambdaBall D k)) :
     S.PairwiseDisjoint (hd.lambdaBallC D k c) :=
   hS.mono (fun x => hd.lambdaBallC_subset D k hD hc x)
 
-
-theorem mem_lambdaBallC_dist (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.mem_lambdaBallC_dist (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X) (hre : hd.RealizesDistance)
     (D : Real) (k : Nat) (c : Real) (x z : (X.obj k).M) :
     z ∈ hd.lambdaBallC D k c x ↔
       hd.dist k z x < c * hd.lambda D (hd.dist k x (X.obj k).basepoint) := by
@@ -431,8 +461,7 @@ theorem mem_lambdaBallC_dist (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.
   rw [hre.edist_eq k z x]
   exact ENNReal.ofReal_lt_ofReal_iff_of_nonneg (hre.dist_nonneg k z x)
 
-
-theorem lambdaBallC_subset_of_inter (hd : InjectivityRadiusDecay (I := I) X)
+theorem _root_.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.lambdaBallC_subset_of_inter (hd : BoundedGeometry.InjectivityRadiusDecay (I := I) X)
     (hre : hd.RealizesDistance) (D : Real) (k : Nat) {c₁ c₂ : Real} (x y : (X.obj k).M)
     (hinter : (hd.lambdaBallC D k c₁ x ∩ hd.lambdaBallC D k c₁ y).Nonempty)
     (hc : 2 * (c₁ * hd.lambda D (hd.dist k x (X.obj k).basepoint)) +
@@ -454,5 +483,5 @@ theorem lambdaBallC_subset_of_inter (hd : InjectivityRadiusDecay (I := I) X)
 
 end InjectivityRadiusDecay
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+end Covering
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov

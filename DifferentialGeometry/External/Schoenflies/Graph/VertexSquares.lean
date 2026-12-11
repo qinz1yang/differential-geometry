@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Square
-import DifferentialGeometry.External.Schoenflies.UniformBound
-import DifferentialGeometry.External.Schoenflies.Subarc
-import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+module
+
+public import DifferentialGeometry.External.Schoenflies.Square
+public import DifferentialGeometry.External.Schoenflies.UniformBound
+public import DifferentialGeometry.External.Schoenflies.Subarc
+public import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+
+@[expose] public section
 
 /-!
 # The vertex squares, the last parameter inside a closed set, and the cores

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
-import DifferentialGeometry.Geometry.Neck.SpatialChart
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,11 +11,12 @@ open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x y : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x y : M}
 
 theorem SpatialNeck.edist_lower_bound_of_scalar_gt
     (nk : SpatialNeck g eps x)
@@ -38,12 +43,18 @@ theorem SpatialNeck.edist_lower_bound_of_scalar_gt
   filter_upwards [Ioo_mem_nhdsLT (inv_pos.mpr nk.eps_pos)] with r hr
   exact hb r hr.1 hr.2
 
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 universe u
 
 theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
     (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
-    [∀ n, IsManifold I3 ∞ (M n)] [∀ n, T2Space (M n)]
-    (g : ∀ n, SmoothRiemannianMetric I3 (M n)) (x y : ∀ n, M n)
+    [∀ n, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (M n)] [∀ n, T2Space (M n)]
+    (g : ∀ n, SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (M n)) (x y : ∀ n, M n)
     {eps R d : ℝ} (hR : 0 < R)
     (hnecks : ∀ᶠ n in atTop, Nonempty (SpatialNeck (g n) eps (x n)))
     (hx : Tendsto (fun n => metricScalarAt (g n) (x n)) atTop (𝓝 R))
@@ -63,7 +74,7 @@ theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
         ENNReal.ofReal (ell n) := by
     filter_upwards [hnecks, hdist, hhigh, hlow] with n hn hd hb ha
     obtain ⟨nk⟩ := hn
-    exact (nk.edist_lower_bound_of_scalar_gt
+    exact (DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_lower_bound_of_scalar_gt nk
       ((mul_lt_mul_of_pos_left ha hfactor).trans hb)).trans hd
   have hleft : Tendsto (fun n => ENNReal.ofReal
       (eps⁻¹ * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt (g n) (x n)))) atTop
@@ -76,6 +87,12 @@ theorem endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
   have hd : 0 < d := ENNReal.ofReal_pos.mp ((ENNReal.ofReal_pos.mpr hnum).trans_le hlim)
   exact (ENNReal.ofReal_le_ofReal_iff hd.le).mp hlim
 
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Neck
+
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 private theorem window_radius_lt_half_neck_depth
     {eps alpha : ℝ} (heps : 0 < eps)
@@ -104,11 +121,18 @@ private theorem window_radius_lt_half_neck_depth
       have h := mul_lt_mul_of_pos_left hminus (inv_pos.mpr heps)
       linarith
 
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+universe u
 
 theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
     (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)] [∀ n, ChartedSpace ThreeSpace (M n)]
-    [∀ n, IsManifold I3 ∞ (M n)] [∀ n, T2Space (M n)]
-    (g : ∀ n, SmoothRiemannianMetric I3 (M n)) (base x y : ∀ n, M n)
+    [∀ n, IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ (M n)] [∀ n, T2Space (M n)]
+    (g : ∀ n, SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (M n)) (base x y : ∀ n, M n)
     {eps alpha R rho t : ℝ} (halpha1 : alpha ≤ 1)
     (hsmall : 64 * eps ≤ alpha) (hR : 0 < R) (ht : 0 ≤ t) (htrho : t < rho)
     (hnecks : ∀ᶠ n in atTop, Nonempty (SpatialNeck (g n) eps (x n)))
@@ -125,7 +149,7 @@ theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
   obtain ⟨nk⟩ := hn
   have heps := nk.eps_pos
   have halpha : 0 < alpha := (by positivity : 0 < 64 * eps).trans_le hsmall
-  have hepsalpha : eps < alpha := by linarith
+  have hepsalpha : eps < alpha := by linarith only [heps, hsmall]
   have hdepth := endpoint_distance_lower_bound_of_spatial_necks_of_scalar_tendsto_atTop
     M g x y hR hnecks hx hy (fun n => ell n - t) (hell.sub_const t) hdist
   let W : ℝ := (alpha⁻¹ + 6) * Real.sqrt (1 + eps)
@@ -135,11 +159,13 @@ theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
     have hh := (div_lt_div_of_pos_right hnum (Real.sqrt_pos.mpr hR)).trans_le hdepth
     rw [mul_div_assoc] at hh
     dsimp only [W]
-    linarith
+    linarith only [hh]
   let r : ℝ := t + 3 * (rho - t) / 4
-  have htr : t < r := by dsimp only [r]; linarith
-  have hrrho : r < rho := by dsimp only [r]; linarith
-  have hspace : t + W / Real.sqrt R < r := by dsimp only [r]; linarith
+  have htr : t < r := by dsimp only [r]; linarith only [htrho]
+  have hrrho : r < rho := by dsimp only [r]; linarith only [htrho]
+  have hspace : t + W / Real.sqrt R < r := by
+    dsimp only [r]
+    linarith only [hhalf, htrho]
   have hwidth : Tendsto (fun n => t + W / Real.sqrt (metricScalarAt (g n) (x n))) atTop
       (𝓝 (t + W / Real.sqrt R)) :=
     tendsto_const_nhds.add (tendsto_const_nhds.div
@@ -161,10 +187,17 @@ theorem eventually_spatial_neck_window_subset_inner_ball_of_endpoint_blowup
       (ENNReal.ofReal_add ht (by positivity)).symm
     _ < ENNReal.ofReal r := (ENNReal.ofReal_lt_ofReal_iff (ht.trans_lt htr)).mpr hwidthn
 
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Neck
+
+
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
 section
 
 variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x : M}
   {ι : Type*} {l : Filter ι} [l.NeBot] {y : ι → M} {q : UniformSpace.Completion M}
 
 theorem SpatialNeck.completion_dist_lower_bound_of_scalar_tendsto_atTop
@@ -177,7 +210,7 @@ theorem SpatialNeck.completion_dist_lower_bound_of_scalar_tendsto_atTop
   have hsep : ∀ᶠ i in l,
       eps⁻¹ * Real.sqrt (1 - eps) / Real.sqrt (metricScalarAt g x) ≤ dist x (y i) := by
     filter_upwards [hscalar.eventually_gt_atTop ((1 + 4323 * eps) * metricScalarAt g x)] with i hi
-    have hbound := nk.edist_lower_bound_of_scalar_gt hi
+    have hbound := DifferentialGeometry.Geometry.Neck.SpatialNeck.edist_lower_bound_of_scalar_gt nk hi
     rw [← hmetric, edist_dist] at hbound
     exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hbound
   apply ge_of_tendsto ((tendsto_const_nhds (x := (x : UniformSpace.Completion M))).dist hy)
@@ -192,7 +225,7 @@ theorem SpatialNeck.scalar_mul_completion_dist_sq_lower_bound_of_scalar_tendsto_
       metricScalarAt g x * dist (x : UniformSpace.Completion M) q ^ 2 := by
   have heps1 : eps < 1 := nk.eps_small.trans (by norm_num)
   have hroot := (div_le_iff₀ (Real.sqrt_pos.mpr nk.Q_pos)).mp
-    (nk.completion_dist_lower_bound_of_scalar_tendsto_atTop hmetric hy hscalar)
+    (DifferentialGeometry.Geometry.Neck.SpatialNeck.completion_dist_lower_bound_of_scalar_tendsto_atTop nk hmetric hy hscalar)
   have hsq := pow_le_pow_left₀
     (mul_nonneg (inv_nonneg.mpr nk.eps_pos.le) (Real.sqrt_nonneg (1 - eps))) hroot 2
   rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith : 0 ≤ 1 - eps),
@@ -201,4 +234,4 @@ theorem SpatialNeck.scalar_mul_completion_dist_sq_lower_bound_of_scalar_tendsto_
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Neck

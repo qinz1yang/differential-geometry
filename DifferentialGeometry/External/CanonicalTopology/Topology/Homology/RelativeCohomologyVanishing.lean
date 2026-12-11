@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroCohomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CohomologyVanishing
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ConnectedZeroCohomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CohomologyVanishing
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
+
+@[expose] public section
 
 noncomputable section
 

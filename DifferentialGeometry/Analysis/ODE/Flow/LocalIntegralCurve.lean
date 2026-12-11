@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.EuclideanLocalCk
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.EuclideanLocalCk
+
+public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Metric
 open scoped Topology NNReal ContDiff

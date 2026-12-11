@@ -3,15 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostCleanDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskMeetsPseudoCells
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPushOff
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCircleDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskMeetsPseudoCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPushOff
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCircleDisk
+
+public section
 
 open Set Topology
 
@@ -49,7 +50,7 @@ theorem IsPLHomeomorphOn.exists_planarModel {F : Type*} [NormedAddCommGroup F]
   refine ⟨convexHull ℝ (T : Set (EuclideanSpace ℝ (Fin 2))),
     r ∘ Function.invFunOn u (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)),
     ⟨u, hu⟩, hu.symm.trans hr, ?_⟩
-  rw [← hu.image_stdSimplexBoundary_eq_frontier (n := 1)]
+  rw [← hu.image_stdSimplexBoundary (n := 1)]
   ext y
   constructor
   · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
@@ -180,7 +181,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_circleStep
     rw [← self_sdiff_frontier]
     exact ⟨hσρ.bijOn.mapsTo (hCsΔ S hS.1 hy), fun hx =>
       Set.disjoint_left.mp hS.2.2 hy ((hbdry y (hCsΔ S hS.1 hy)).mpr hx)⟩
-  have hC'fin : ((fun S => σρ '' S) '' Circ).Finite := (hfin.subset fun S hS => hS.1).image _
+  have hC'fin : ((fun S => σρ '' S) '' Circ).Finite := (hfin.subset fun S hS => by exact hS.1).image _
   have hC'ne : ((fun S => σρ '' S) '' Circ).Nonempty := by
     obtain ⟨S, hS, hSs⟩ := hcirc
     exact ⟨_, S, ⟨hS, hSs⟩, rfl⟩
@@ -225,7 +226,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_circleStep
   have hr₀ : IsPLHomeomorphOn (ρ ∘ q₀) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (ρ '' Q) :=
     hq₀.trans (hρ.restrict hQpoly hQPl)
   have hr₀b : (ρ ∘ q₀) '' stdSimplexBoundary 2 = J₀ := by
-    rw [image_comp, hq₀.image_stdSimplexBoundary_eq_frontier (n := 1), hfrQ, hρσimg J₀ hJ₀Cs]
+    rw [image_comp, hq₀.image_stdSimplexBoundary (n := 1), hfrQ, hρσimg J₀ hJ₀Cs]
   have hΔ₀A : ρ '' Q ∩ A = J₀ := by
     apply Subset.antisymm
     · rintro _ ⟨⟨x, hxQ, rfl⟩, hxA⟩
@@ -306,7 +307,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_circleStep
   set Pc' := closure (Pl \ Qc) with hPc'def
   have hPc'Pl : Pc' ⊆ Pl := closure_minimal sdiff_subset hPlcl
   have hPc'int : Disjoint Pc' (interior Qc) :=
-    ((Set.disjoint_left.mpr fun x hx hx' => hx'.2 (interior_subset hx)).closure_right
+    ((Set.disjoint_left.mpr fun x hx hx' => by exact hx'.2 (interior_subset hx)).closure_right
       isOpen_interior).symm
   have hPc'Qc : Pc' ∩ Qc = σρ '' c := by
     apply Subset.antisymm
@@ -344,7 +345,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_circleStep
   have hrΔc : IsPLHomeomorphOn (ρ ∘ qc) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (ρ '' Qc) :=
     hqc.trans (hρ.restrict hQc.isPolyhedron hQcPl)
   have hrΔcb : (ρ ∘ qc) '' stdSimplexBoundary 2 = c := by
-    rw [image_comp, hqc.image_stdSimplexBoundary_eq_frontier (n := 1), hfrQc, hρσimg c hcCs]
+    rw [image_comp, hqc.image_stdSimplexBoundary (n := 1), hfrQc, hρσimg c hcCs]
   have hcPc : c ⊆ ρ '' Pc' := by
     rw [← hρσimg c hcCs]
     exact image_mono (hPc'Qc ▸ inter_subset_left)

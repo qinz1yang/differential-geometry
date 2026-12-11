@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.Principal
-import DifferentialGeometry.Bundle.Associated.Smooth
-import DifferentialGeometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Topology.GroupAction.Module
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Bundle.Associated.Smooth
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Connection.Principal
+public import DifferentialGeometry.Topology.GroupAction.Module
+
+@[expose] public section
 
 noncomputable section
 
@@ -164,7 +168,6 @@ private theorem mdifferentiableAt_associated_section_eval
   rw [e.sdiv_principalSection (e.mem_source.mp hq)] at h
   exact h
 
-
 private theorem covariantDifferential_principalSection [ContMDiffMul IG 1 G]
     (ρ : ContRepresentation k G W)
     (hρ : MDifferentiableAt IG 𝓘(k, W →L[k] W) (fun g => ρ g) 1)
@@ -264,7 +267,7 @@ theorem associatedCovariantDerivativeOfLocalSections_eval_principalSection [Cont
   have hs : MDifferentiableAt I IP s x :=
     ((e'.contMDiffOn_principalSection (hP e' (he₀ x)).2).contMDiffAt
       (e'.open_baseSet.mem_nhds (hx₀ x))).mdifferentiableAt (by simp)
-  have hcomp := hf.mvfderiv_comp_apply hs X
+  have hcomp := _root_.mvfderiv_comp_apply x hf hs X
   have hc := ρ.covariantDifferential_principalSection I IG IP
     (hρ.contMDiffAt.mdifferentiableAt (by simp)) form hform e' e
     (hP e' (he₀ x)).1 (hP e' (he₀ x)).2 (hP e he).2 (hx₀ x) hx heq hf (hnorm (s x)) X
@@ -317,7 +320,7 @@ theorem associatedCovariantDerivativeOfLocalSections_eq [ContMDiffMul IG 1 G]
   have hs : MDifferentiableAt I IP s x :=
     ((e.contMDiffOn_principalSection (hP e (he₁ x)).2).contMDiffAt
       (e.open_baseSet.mem_nhds (hx₁ x))).mdifferentiableAt (by simp)
-  have hcomp := hf.mvfderiv_comp_apply hs X
+  have hcomp := _root_.mvfderiv_comp_apply x hf hs X
   apply (ρ.toRepresentation.evalContinuousLinearEquiv (fun g => (ρ g).continuous)
     (e.principalSection x)).injective
   change
@@ -400,7 +403,7 @@ theorem contMDiff_associatedCovariantDerivativeOfLocalSections
       unfold tangentMap tangentMapWithin
       rw [mfderivWithin_of_mem_nhds (e.open_baseSet.mem_nhds hy)]
     have hc := (hD _).comp z ht'
-    rw [contMDiffAt_totalSpace]
+    rw [contMDiffAt_totalSpace_iff]
     refine ⟨contMDiffAt_proj (TangentSpace I), ?_⟩
     apply hc.congr_of_eventuallyEq
     filter_upwards [hopen.mem_nhds hz] with y hy
@@ -550,6 +553,6 @@ theorem associatedCovariantDerivativeOfLocalSections_eval_eq [ContMDiffMul IG 1 
   rw [ρ.associatedCovariantDerivativeOfLocalSections_eval_principalSection
     I IG IP hρ A hA e₀ he₀ hx₀ hP form hform hnorm σ e he hx X hσ,
     ρ.covariantDifferential_apply]
-  exact congrArg (fun z => z - _) (hf.mvfderiv_comp_apply hs X).symm
+  exact congrArg (fun z => z - _) (_root_.mvfderiv_comp_apply x hf hs X).symm
 
 end ContRepresentation

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Order.DisjointGraphs
-import DifferentialGeometry.Topology.Manifold.GraphBand
+module
+
+public import DifferentialGeometry.Topology.Manifold.GraphBand
+
+public section
 
 set_option autoImplicit false
 noncomputable section

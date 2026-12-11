@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+module
+
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+
+@[expose] public section
 
 open scoped ENNReal
 
@@ -16,11 +20,11 @@ def piLpMapL (p : ℝ≥0∞) [Fact (1 ≤ p)] :
   let L : (∀ i, E i →L[𝕜] F i) →ₗ[𝕜] (PiLp p E →L[𝕜] PiLp p F) :=
     { toFun := piLpMap p
       map_add' := by
-        intro f g
+        intro f _
         ext x i
         rfl
       map_smul' := by
-        intro c f
+        intro _ f
         ext x i
         rfl }
   { toLinearMap := L

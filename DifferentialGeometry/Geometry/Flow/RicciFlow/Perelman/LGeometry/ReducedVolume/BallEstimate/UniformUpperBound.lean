@@ -1,17 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.FlowBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.DimensionZero
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.BallEstimate.SourceTailControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.VolumeComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.FlowBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.BallEstimate.SourceTailControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.DimensionZero
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.VolumeComparison
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle MeasureTheory Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open scoped ContDiff ENNReal Manifold _root_.Topology
+open _root_.Bundle MeasureTheory Set
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 universe u uE uH
 
@@ -21,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {D : RealTimeInterval}
+  {D : Analysis.TimeInterval.RealTimeInterval}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
@@ -31,8 +34,8 @@ variable [SigmaCompactSpace M]
 private theorem redVolume_le_flowMetricBall_volume_of_finrank_eq_zero
     [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 0)
-    {S : SolutionOn (I := I) (M := M) D}
-    {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time) (tau : ℝ) :
+    {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)}
+    {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time) (tau : ℝ) :
     redVolume S (time : ℝ) B.center tau ≤ B.volume := by
   let : Subsingleton E := Module.finrank_zero_iff.mp hdim
   let : Subsingleton H := I.injective.subsingleton
@@ -44,19 +47,19 @@ private theorem redVolume_le_flowMetricBall_volume_of_finrank_eq_zero
   have hB : B.set = Set.univ := by
     apply Set.eq_univ_of_forall
     intro x
-    change riemannianEDistOf (S.base.metric (time : ℝ)) B.center x < ENNReal.ofReal B.radius
+    change riemannianEDistOf (S.metric (time : ℝ)) B.center x < ENNReal.ofReal B.radius
     rw [Subsingleton.elim x B.center, riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr B.radius_pos
-  have hmeasure := volumeMeasure_le (I := I) (M := M)
-    (S.base.metric (time : ℝ)) (S.base.metric ((time : ℝ) - tau))
+  have hmeasure := Analysis.Integration.Measure.Riemannian.volumeMeasure_le (I := I) (M := M)
+    (S.metric (time : ℝ)) (S.metric ((time : ℝ) - tau))
     (Q := 1) zero_lt_one (fun x v => by rw [hv x v]; simp)
   rw [redVolume_eq_volume_of_finrank_eq_zero hdim]
   calc
-    _ ≤ riemannianVolumeMeasure (I := I) (M := M)
-        (S.base.metric (time : ℝ)) Set.univ := by
-      simpa only [one_pow, Real.sqrt_one, ENNReal.ofReal_one, one_smul] using hmeasure Set.univ
+    _ ≤ Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+        (S.metric (time : ℝ)) Set.univ := by
+      simpa only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_smul] using hmeasure Set.univ
     _ = B.volume := by
-      simp only [FlowMetricBall.volume, volumeMeasureOn_eq_metric, SolutionOn.family_metric, hB]
+      simp only [Noncollapsing.FlowMetricBall.volume, Analysis.Integration.Measure.Family.volumeMeasureOn_eq_metric, hB]
 
 end DimensionZero
 
@@ -74,13 +77,13 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_lintegral_lReducedJacobian_le_on_flowMetricBall :
     ∀ rho : Real, 0 < rho → ∃ eps₀ : Real, 0 < eps₀ ∧
-        ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-          IsSolutionOn (I := I) S →
-          ∀ {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time),
+        ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
+          IsSolutionOn (I := I) S D →
+          ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time),
             B.radius ≤ rho → B.IsRmControlled →
             Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
             ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
@@ -90,20 +93,20 @@ theorem exists_pos_lintegral_lReducedJacobian_le_on_flowMetricBall :
                   ((Module.finrank Real E : Real) / 2) * Real.log tau -
                   ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi))
               let K : Set M := {y | riemannianEDistOf (I := I)
-                (S.base.metric (time : Real)) B.center y ≤
+                (S.metric (time : Real)) B.center y ≤
                   ENNReal.ofReal (B.radius / 32)}
               (∫⁻ Z : E in
-                  lInjDomain S (time : Real) B.center tau ∩
+                  lInjDomain S D (time : Real) B.center tau ∩
                     {Z | Real.sqrt
-                      ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+                      ((S.metric (time : Real)).inner B.center Z Z) ≤
                         1 / (128 * Real.sqrt eps)},
                   ENNReal.ofReal
-                    (lReducedJacobian S (time : Real) B.center Z tau *
+                    (lReducedJacobian S D (time : Real) B.center Z tau *
                       lSourceDensity S (time : Real) B.center)
                     ∂(modelHaar (E := E))) ≤
                 ENNReal.ofReal c *
-                  riemannianVolumeMeasure (I := I) (M := M)
-                    (S.base.metric ((time : Real) - tau)) K := by
+                  Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+                    (S.metric ((time : Real) - tau)) K := by
   obtain ⟨theta, htheta, hthetaOne, hrange⟩ :=
     exists_pos_lRegularizedCurve_mem_ball (E := E) (I := I) (M := M)
   intro rho hrho
@@ -121,12 +124,12 @@ theorem exists_pos_lintegral_lReducedJacobian_le_on_flowMetricBall :
     ((Module.finrank Real E : Real) ^ 2 * eps / 3 -
       ((Module.finrank Real E : Real) / 2) * Real.log tau -
       ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi))
-  let U : Set E := lInjDomain S (time : Real) B.center tau
+  let U : Set E := lInjDomain S D (time : Real) B.center tau
   let A : Set E := U ∩
-    {Z | Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+    {Z | Real.sqrt ((S.metric (time : Real)).inner B.center Z Z) ≤
       1 / (128 * Real.sqrt eps)}
   let K : Set M := {y | riemannianEDistOf (I := I)
-    (S.base.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
+    (S.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
   have htau : 0 < tau := by
     dsimp only [tau]
     exact mul_pos heps (sq_pos_of_pos B.radius_pos)
@@ -136,14 +139,14 @@ theorem exists_pos_lintegral_lReducedJacobian_le_on_flowMetricBall :
     rw [Real.sqrt_mul heps.le, Real.sqrt_sq_eq_abs, abs_of_pos B.radius_pos]
   have hcomplete : ∀ q ∈ Set.Icc
       ((time : Real) - theta * B.radius ^ 2) (time : Real),
-      RiemannianMetricComplete (I := I) (S.base.metric q) := by
+      RiemannianMetricComplete (I := I) (S.metric q) := by
     intro q hq
-    exact RiemannianMetricComplete.of_compact (I := I) (S.base.metric q)
+    exact RiemannianMetricComplete.of_compact (I := I) (S.metric q)
   have hnormMeas : MeasurableSet
       {Z : E | Real.sqrt
-        ((S.base.metric (time : Real)).inner B.center Z Z) ≤
+        ((S.metric (time : Real)).inner B.center Z Z) ≤
           1 / (128 * Real.sqrt eps)} := by
-    let F : E →L[ℝ] E →L[ℝ] ℝ := (S.base.metric (time : Real)).inner B.center
+    let F : E →L[ℝ] E →L[ℝ] ℝ := (S.metric (time : Real)).inner B.center
     have hc : Continuous (fun Z : E => F Z Z) := F.continuous.clm_apply continuous_id
     exact measurableSet_le (Real.continuous_sqrt.comp hc).measurable measurable_const
   have hAmeas : MeasurableSet A := by
@@ -152,48 +155,48 @@ theorem exists_pos_lintegral_lReducedJacobian_le_on_flowMetricBall :
         (lExpPartial_source S hS (time : Real) B.center tau htau).symm]
       exact (lExpPartial S hS (time : Real) B.center tau htau).open_source
     exact hUopen.measurableSet.inter hnormMeas
-  have hAinj : A ⊆ lInjDomain S (time : Real) B.center tau := inter_subset_left
+  have hAinj : A ⊆ lInjDomain S D (time : Real) B.center tau := inter_subset_left
   have hrangeZ : ∀ Z ∈ A, ∀ s ∈ Set.Icc (0 : Real) b,
-      s ∈ lRegularizedDomain S (time : Real) B.center Z ∧
-        riemannianEDistOf (I := I) (S.base.metric (time : Real)) B.center
-            (lRegularizedCurve S (time : Real) B.center Z s) <
+      s ∈ lRegularizedDomain S D (time : Real) B.center Z ∧
+        riemannianEDistOf (I := I) (S.metric (time : Real)) B.center
+            (lRegularizedCurve S D (time : Real) B.center Z s) <
           ENNReal.ofReal (B.radius / 32) ∧
         riemannianEDistOf (I := I)
-            (S.base.metric ((time : Real) - s ^ 2)) B.center
-            (lRegularizedCurve S (time : Real) B.center Z s) <
+            (S.metric ((time : Real) - s ^ 2)) B.center
+            (lRegularizedCurve S D (time : Real) B.center Z s) <
           ENNReal.ofReal (B.radius / 16) := by
     intro Z hZA
     simpa only [b] using
       hrange' hS B hBrho hB hreg hcomplete eps heps hepsR' Z hZA.2
   have hImage : ∀ Z ∈ A,
-      lExp S (time : Real) B.center Z tau ∈ K := by
+      lExp S D (time : Real) B.center Z tau ∈ K := by
     intro Z hZA
     have h := (hrangeZ Z hZA b ⟨hbpos.le, le_rfl⟩).2.1
-    change riemannianEDistOf (I := I) (S.base.metric (time : Real)) B.center
-      (lExp S (time : Real) B.center Z tau) ≤ ENNReal.ofReal (B.radius / 32)
-    change riemannianEDistOf (I := I) (S.base.metric (time : Real)) B.center
-      (lRegularizedCurve S (time : Real) B.center Z (Real.sqrt tau)) ≤ _
+    change riemannianEDistOf (I := I) (S.metric (time : Real)) B.center
+      (lExp S D (time : Real) B.center Z tau) ≤ ENNReal.ofReal (B.radius / 32)
+    change riemannianEDistOf (I := I) (S.metric (time : Real)) B.center
+      (lRegularizedCurve S D (time : Real) B.center Z (Real.sqrt tau)) ≤ _
     rw [hb]
     exact h.le
   have hden : ∀ Z ∈ A,
       redDensity S (time : Real) B.center
-          (lExp S (time : Real) B.center Z tau) tau ≤ c := by
+          (lExp S D (time : Real) B.center Z tau) tau ≤ c := by
     intro Z hZA
     apply redDensity_le_of_redLength_ge (I := I) S (time : Real) B.center
-      (lExp S (time : Real) B.center Z tau) tau
+      (lExp S D (time : Real) B.center Z tau) tau
       ((Module.finrank Real E : Real) ^ 2 * eps / 3)
     apply redLength_lExp_ge_of_range_subset_flowMetricBall (J := I) S hS time heps heps1 B hB Z hZA.1
     dsimp only
     intro s hs
     have hsMove := (hrangeZ Z hZA s hs).2.2
     change riemannianEDistOf (I := I)
-      (S.base.metric ((time : Real) - s ^ 2)) B.center
-        (lRegularizedCurve S (time : Real) B.center Z s) < ENNReal.ofReal B.radius
+      (S.metric ((time : Real) - s ^ 2)) B.center
+        (lRegularizedCurve S D (time : Real) B.center Z s) < ENNReal.ofReal B.radius
     exact hsMove.trans ((ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 (by
       nlinarith only [B.radius_pos]))
   change (∫⁻ Z in A,
       ENNReal.ofReal
-        (lReducedJacobian S (time : Real) B.center Z tau *
+        (lReducedJacobian S D (time : Real) B.center Z tau *
           lSourceDensity S (time : Real) B.center)
         ∂(modelHaar (E := E))) ≤ _
   simpa only [c] using
@@ -216,15 +219,15 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem exists_pos_redVolume_le_on_flowMetricBall [ConnectedSpace M]
     {Q : ℝ} (hQ : 1 < Q) :
     ∀ rho : Real, 0 < rho → ∀ eta : ENNReal, 0 < eta →
       ∃ eps₀ : Real, 0 < eps₀ ∧
-        ∀ {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D},
-          IsSolutionOn (I := I) S →
-          ∀ {time : RealTimeInterval.FlowTime D} (B : FlowMetricBall S time),
+        ∀ {D : Analysis.TimeInterval.RealTimeInterval} {S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)},
+          IsSolutionOn (I := I) S D →
+          ∀ {time : Analysis.TimeInterval.RealTimeInterval.FlowTime D} (B : Noncollapsing.FlowMetricBall S time),
             B.radius ≤ rho → B.IsRmControlled →
             Set.Ioc ((time : Real) - B.radius ^ 2) (time : Real) ⊆ D.regular →
             ∀ eps : Real, 0 < eps → eps ≤ eps₀ →
@@ -248,14 +251,14 @@ theorem exists_pos_redVolume_le_on_flowMetricBall [ConnectedSpace M]
     dsimp only
     simpa only [hdim, Nat.cast_zero, zero_pow two_ne_zero, zero_mul,
       zero_div, sub_zero, zero_sub, neg_zero, Real.exp_zero,
-      ENNReal.ofReal_one, pow_zero, Real.sqrt_one, one_mul] using
+      _root_.ENNReal.ofReal_one, pow_zero, Real.sqrt_one, one_mul] using
       (redVolume_le_flowMetricBall_volume_of_finrank_eq_zero hdim B (eps * B.radius ^ 2)).trans
         (le_add_of_nonneg_right heta.le)
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   have hsmall := exists_pos_lintegral_lReducedJacobian_le_on_flowMetricBall
     (E := E) (I := I) (M := M)
   obtain ⟨epsV, hepsV, hmove⟩ :=
-    FlowMetricBall.exists_pos_volume_le_on_terminal_ball
+    Noncollapsing.FlowMetricBall.exists_pos_volume_le_on_terminal_ball
       (E := E) (I := I) (M := M) hQ
   obtain ⟨epsJ, hepsJ, hsmall'⟩ := hsmall rho hrho
   obtain ⟨R, hR, htail⟩ :=
@@ -304,23 +307,23 @@ theorem exists_pos_redVolume_le_on_flowMetricBall [ConnectedSpace M]
       ((Module.finrank Real E : Real) / 2) * Real.log tau -
       ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi))
   let q : E → Real := fun Z ↦
-    Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z)
-  let U : Set E := lInjDomain S (time : Real) B.center tau
+    Real.sqrt ((S.metric (time : Real)).inner B.center Z Z)
+  let U : Set E := lInjDomain S D (time : Real) B.center tau
   let A : Set E := U ∩ {Z | q Z ≤ 1 / (128 * Real.sqrt eps)}
   let C : Set E := U ∩ {Z | 1 / (128 * Real.sqrt eps) < q Z}
   let f : E → ENNReal := fun Z ↦
     ENNReal.ofReal
-      (lReducedJacobian S (time : Real) B.center Z tau *
+      (lReducedJacobian S D (time : Real) B.center Z tau *
         lSourceDensity S (time : Real) B.center)
   let K : Set M := {y | riemannianEDistOf (I := I)
-    (S.base.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
+    (S.metric (time : Real)) B.center y ≤ ENNReal.ofReal (B.radius / 32)}
   have htau : 0 < tau := by
     dsimp only [tau]
     exact mul_pos heps (sq_pos_of_pos B.radius_pos)
   have hCmeas : MeasurableSet C := by
     apply (lInj_isOpen S hS (time : Real) B.center tau).measurableSet.inter
     apply measurableSet_lt measurable_const
-    let F : E →L[ℝ] E →L[ℝ] ℝ := (S.base.metric (time : Real)).inner B.center
+    let F : E →L[ℝ] E →L[ℝ] ℝ := (S.metric (time : Real)).inner B.center
     exact (Real.continuous_sqrt.comp (F.continuous.clm_apply continuous_id)).measurable
   have hunion : A ∪ C = U := by
     ext Z
@@ -338,19 +341,19 @@ theorem exists_pos_redVolume_le_on_flowMetricBall [ConnectedSpace M]
       (show 1 / (128 * Real.sqrt eps) < q Z from hZC.2)
   have hsmallK : (∫⁻ Z in A, f Z ∂(modelHaar (E := E))) ≤
       ENNReal.ofReal c *
-        riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric ((time : Real) - tau)) K := by
+        Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+          (S.metric ((time : Real) - tau)) K := by
     simpa only [A, U, q, f, tau, c, K] using
       hsmall' hS B hBrho hB hreg eps heps hepsJ'
   have hmove' :
-      riemannianVolumeMeasure (I := I) (M := M)
-          (S.base.metric ((time : Real) - tau)) K ≤
+      Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
+          (S.metric ((time : Real) - tau)) K ≤
         ENNReal.ofReal
             (Real.sqrt (Q ^ Module.finrank Real E)) *
           B.volume := by
     simpa only [tau, K] using hmove hS B hB
       (fun t ht => hreg ⟨ht.1, ht.2.le⟩)
-      (RiemannianMetricComplete.of_compact (S.base.metric (time : Real))) eps heps hepsV'
+      (RiemannianMetricComplete.of_compact (S.metric (time : Real))) eps heps hepsV'
   have hsmallFinal : (∫⁻ Z in A, f Z ∂(modelHaar (E := E))) ≤
       ENNReal.ofReal c *
         (ENNReal.ofReal
@@ -394,4 +397,4 @@ theorem exists_pos_redVolume_le_on_flowMetricBall [ConnectedSpace M]
 
 end ReducedVolume
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

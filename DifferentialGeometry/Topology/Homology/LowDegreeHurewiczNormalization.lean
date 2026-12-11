@@ -1,11 +1,12 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
-import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
-import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
-import DifferentialGeometry.Topology.Homology.Relative.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LowDegreeHurewiczCubeBridge
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeCriterion
+public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
+public import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
+public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
+
+public section
 
 noncomputable section
 
@@ -113,9 +114,8 @@ theorem subsingleton_integralSingularHomology_two_of_noncompactPoincareDuality_p
 
 end DifferentialGeometry.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.Topology
 
-open DifferentialGeometry.Topology
 
 variable {M : Type u} [TopologicalSpace M] [SimplyConnectedSpace M]
 
@@ -143,4 +143,4 @@ theorem rfs_homotopy_groups_of_lowDegreeHurewiczFrontier (q : M)
   exact DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
     q hH₂ hgenCube hcanonTwo hcanonThree
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.Topology

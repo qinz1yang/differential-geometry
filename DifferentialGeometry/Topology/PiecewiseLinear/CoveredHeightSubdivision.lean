@@ -3,8 +3,28 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkUnionSection
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+public section
 
 open Set
 
@@ -35,7 +55,7 @@ theorem exists_triangulation_union_with_face_cover_and_halfSpace_faces
     rintro ⟨j, b⟩
     cases b
     · exact (hA j).inter_affine_le a r
-    · simpa only [C, Bool.true_eq, ↓reduceIte, AffineMap.coe_neg, Pi.neg_apply,
+    · simpa only [C, Bool.true_eq, ↓reduceIte, FunLike.coe_neg, Pi.neg_apply,
         neg_le_neg_iff] using (hA j).inter_affine_le (-a) (-r)
   have hCA : ∀ j, C j ⊆ A j.1 := by
     rintro ⟨j, b⟩
@@ -88,7 +108,7 @@ theorem exists_triangulation_union_with_face_cover_and_halfSpace_faces
   have hcarrier (s : Finset E) (hs : s ∈ R.faces) :
       ∃ j b, convexHull ℝ (s : Set E) ⊆ C (j, b) := by
     have hx := centroid_mem_openSimplex (R.nonempty_of_mem_faces hs)
-    have hxR := R.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+    have hxR := R.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     obtain ⟨⟨j, b⟩, hxC⟩ := mem_iUnion.mp (hRspace.subset hxR)
     rw [hcover (j, b)] at hxC
     obtain ⟨t, ⟨ht, htC⟩, hxt⟩ := mem_iUnion₂.mp hxC
@@ -111,5 +131,16 @@ theorem exists_triangulation_union_with_face_cover_and_halfSpace_faces
   cases b
   · exact Or.inl (hsC.trans inter_subset_right)
   · exact Or.inr (hsC.trans inter_subset_right)
+
+theorem exists_triangulation_union_with_halfSpace_faces
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {D : Set E} (hD : IsPolyhedron D)
+    (a : E →ᵃ[ℝ] ℝ) (r : ℝ) :
+    ∃ R : Geometry.SimplicialComplex ℝ E, R.faces.Finite ∧ R.space = K.space ∪ D ∧
+      IsSubdivision (restrict R K.space) K ∧ (restrict R D).space = D ∧
+      ∀ s ∈ R.faces, convexHull ℝ (s : Set E) ⊆ {x | a x ≤ r} ∨
+        convexHull ℝ (s : Set E) ⊆ {x | r ≤ a x} := by
+  obtain ⟨R, hRfin, hspace, hsub, hDspace, -, hfaces⟩ :=
+    exists_triangulation_union_with_face_cover_and_halfSpace_faces K hD a r
+  exact ⟨R, hRfin, hspace, hsub, hDspace, hfaces⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -3,14 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+
+public section
 
 open Set Topology
 
@@ -136,7 +135,7 @@ private theorem isCoboundary_of_barycentricSubdivision_union
   let I := intersectionComplex A B
   let _ : Finite I.faces := Finite.Set.subset A.faces fun _ h => h.1
   have hIconn : (SimplicialComplex.edgeGraph (barycentricSubdivision I)).Preconnected := by
-    apply edgeGraph_preconnected_of_isPreconnected_space
+    apply DifferentialGeometry.Topology.SimplicialComplex.edgeGraph_preconnected_of_isPreconnected_space
     rw [(barycentricSubdivision_isSubdivision I).space_eq,
       intersectionComplex_space A B fun s hs t ht => R.inter_subset_convexHull (hAR hs) (hBR ht)]
     exact hconn
@@ -149,10 +148,6 @@ private theorem isCoboundary_of_barycentricSubdivision_union
     hIconn hA hB
 
 variable [FiniteDimensional ℝ E]
-
-local instance finite_faceStarComplex_faces_orientableGluing
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
 
 open Classical in
 private theorem isCoboundary_ofLe_orientationCocycle {n : ℕ}

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.Engulfing.EngulfingSequence
+
+public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

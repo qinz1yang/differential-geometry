@@ -1,19 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+module
 
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-import DifferentialGeometry.Topology.SigmaCompactOpen
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
 
+@[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
 
-open scoped Manifold ContDiff Topology
+
+open scoped Manifold ContDiff _root_.Topology
 open TopologicalSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -25,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem codRestr_mdiffAt
+theorem codRestr_contMDiffAt
     {A B : Type*} [TopologicalSpace A] [ChartedSpace H A]
     [TopologicalSpace B] [ChartedSpace H B]
     {W : Opens B} {f : A → B} (hmem : ∀ y, f y ∈ W) {x : A}
@@ -42,7 +43,7 @@ private theorem codRestr_mdiffAt
 def nestedOpen {U V : Opens M} : Opens U :=
   ⟨Subtype.val ⁻¹' (V : Set M), V.isOpen.preimage continuous_subtype_val⟩
 
-private def flatNestedEquiv {U V : Opens M} (hVU : V ≤ U) :
+def flatNestedEquiv {U V : Opens M} (hVU : V ≤ U) :
     V ≃ nestedOpen (M := M) (U := U) (V := V) where
   toFun x := ⟨⟨x.1, hVU x.2⟩, x.2⟩
   invFun y := ⟨y.1.1, y.2⟩
@@ -57,10 +58,10 @@ noncomputable def flatNestedDiffeo {U V : Opens M} (hVU : V ≤ U) :
   toEquiv := flatNestedEquiv (M := M) hVU
   contMDiff_toFun := by
     intro x
-    exact codRestr_mdiffAt (fun y => y.2) (contMDiff_inclusion hVU).contMDiffAt
+    exact codRestr_contMDiffAt (fun y => y.2) (contMDiff_inclusion hVU).contMDiffAt
   contMDiff_invFun := by
     intro x
-    apply codRestr_mdiffAt (fun y => y.2)
+    apply codRestr_contMDiffAt (fun y => y.2)
     exact ((contMDiff_subtype_val (I := I) (U := U)).comp
       (contMDiff_subtype_val (I := I)
         (U := nestedOpen (M := M) (U := U) (V := V)))).contMDiffAt
@@ -111,23 +112,21 @@ theorem restrictSubset_pull
     {U V : Opens M} (hVU : V ≤ U)
     [T2Space U]
     [T2Space V]
-    [hSigmaNested : SigmaCompactSpace (nestedOpen (M := M) (U := U) (V := V))]
     (g : SmoothRiemannianMetric I U) :
     g.restrictOpenOfSubset (I := I) hVU =
-      Diffeomorph.pullbackMetric (I := I)
+      DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I)
         (g.restrictOpen (I := I) (nestedOpen (M := M) (U := U) (V := V)))
         (flatNestedDiffeo (H := H) (I := I) (M := M) hVU) := by
-  let _ := hSigmaNested
   apply metric_ext
   intro x v w
   rw [SmoothRiemannianMetric.restrictSubset_inner,
-    Diffeomorph.pullbackMetric_inner,
+    DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric_inner,
     SmoothRiemannianMetric.restrictOpen_inner,
     flatNested_mfderiv (I := I)]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem norm_eq_of_pull
+theorem metricDerivNorm_eq_of_pullbackMetric
     {P Q : Type*} [TopologicalSpace P] [ChartedSpace H P]
     [TopologicalSpace Q] [ChartedSpace H Q]
     [IsManifold I ∞ P] [IsManifold I ∞ Q]
@@ -140,16 +139,16 @@ private theorem norm_eq_of_pull
     (A B C : SmoothRiemannianMetric I P)
     (gk gInf gRef : SmoothRiemannianMetric I Q)
     (F : P ≃ₘ⟮I, I⟯ Q)
-    (hA : A = Diffeomorph.pullbackMetric (I := I) gk F)
-    (hB : B = Diffeomorph.pullbackMetric (I := I) gInf F)
-    (hC : C = Diffeomorph.pullbackMetric (I := I) gRef F)
+    (hA : A = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gk F)
+    (hB : B = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gInf F)
+    (hC : C = DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetric (I := I) gRef F)
     (a : Nat) (x : P) :
     metricDerivNorm (I := I) a A B C x =
       metricDerivNorm (I := I) a gk gInf gRef (F x) := by
   subst A
   subst B
   subst C
-  exact metricDerivNorm_pullback (E := E) (H := H) (I := I)
+  exact Convergence.CovariantDerivative.metricDerivNorm_pullback (E := E) (H := H) (I := I)
     (M := P) (N := Q) gk gInf gRef F a x
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -166,7 +165,7 @@ theorem metricDerivNorm_flat
       metricDerivNorm (I := I) a gk gInf gRef (Opens.inclusion hVU x) := by
   let W := nestedOpen (M := M) (U := U) (V := V)
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen I W.isOpen)
+    (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen I W.isOpen)
   let : IsManifold I 1 V :=
     IsManifold.of_le (I := I) (M := V) (n := ∞) (by decide)
   let : IsManifold I 2 V :=
@@ -190,7 +189,7 @@ theorem metricDerivNorm_flat
       metricDerivNorm (I := I) a (gk.restrictOpen (I := I) W)
         (gInf.restrictOpen (I := I) W)
         (gRef.restrictOpen (I := I) W) (F x) :=
-      norm_eq_of_pull (E := E) (H := H) (I := I)
+      metricDerivNorm_eq_of_pullbackMetric (E := E) (H := H) (I := I)
         (gk.restrictOpenOfSubset (I := I) hVU)
         (gInf.restrictOpenOfSubset (I := I) hVU)
         (gRef.restrictOpenOfSubset (I := I) hVU)
@@ -201,9 +200,9 @@ theorem metricDerivNorm_flat
         (restrictSubset_pull (I := I) hVU gInf)
         (restrictSubset_pull (I := I) hVU gRef) a x
     _ = metricDerivNorm (I := I) a gk gInf gRef ((F x : W) : U) :=
-      metricDerivNorm_restrictOpen (I := I) gk gInf gRef W a (F x)
+      DerivativeNorm.Restriction.metricDerivNorm_restrictOpen (I := I) gk gInf gRef W a (F x)
     _ = metricDerivNorm (I := I) a gk gInf gRef (Opens.inclusion hVU x) := by
       rfl
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat

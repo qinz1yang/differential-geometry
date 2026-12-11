@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
+module
+
+public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
+
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -11,7 +15,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} [I.Boundaryless] [IsManifold I ∞ M]
   {f : M → ℝ} {a b : ℝ}
 
-namespace DistinctSelfIndexing
+namespace Morse.Rearrangement
 
 theorem exists_pos_le_of_finite {D : Set ℝ} (hD : D.Finite) (hpos : ∀ d ∈ D, 0 < d) :
     ∃ δ > 0, ∀ d ∈ D, δ ≤ d := by
@@ -65,9 +69,9 @@ theorem isSelfIndexing_of_close {g : M → ℝ} {δ : ℝ}
   have h3 := abs_sub_lt_iff.1 (hclose q hfq hcq')
   linarith [h2.1, h3.2]
 
-end DistinctSelfIndexing
+end Morse.Rearrangement
 
-open DistinctValues DistinctSelfIndexing in
+open DifferentialGeometry.Topology.Morse.Rearrangement DifferentialGeometry.Topology.Morse.Rearrangement in
 variable (I) in
 theorem exists_distinct_selfIndexing [T2Space M] (hf : MorseStrip I f a b)
     (hsi : isSelfIndexing I f a b) :

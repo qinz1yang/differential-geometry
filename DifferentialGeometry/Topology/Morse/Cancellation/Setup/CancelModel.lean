@@ -1,47 +1,53 @@
-import DifferentialGeometry.Topology.Morse.Strip.Substrip
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
+public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
+
+open DifferentialGeometry.Topology.Morse.Strip.Foundations
+
+@[expose] public section
 
 open Set Filter
 
-namespace DifferentialGeometry.Topology.CancelModel
+namespace DifferentialGeometry.Topology.Morse.Cancellation.Setup
 
 open scoped ContDiff _root_.Topology RealInnerProductSpace
-open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
+open DifferentialGeometry.Topology.Morse.Attachment.ModelCell (morseNorm morseNormalForm negPart posPart
   recombine morseNorm_piNorm_le morseNorm_sq_eq_negPart_add_posPart)
-open DifferentialGeometry.Topology.ModelField
+open DifferentialGeometry.Topology.Morse.Strip.Foundations
+open DifferentialGeometry.Analysis.Calculus (cutoffProfile)
 
 noncomputable section
 
-def decreasingTransition (t : ℝ) : ℝ := Real.smoothTransition (1 - t)
-
-theorem contDiff_decreasingTransition : ContDiff ℝ ∞ decreasingTransition :=
+theorem contDiff_decreasingTransition : ContDiff ℝ ∞ cutoffProfile :=
   Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id)
 
-theorem continuous_decreasingTransition : Continuous decreasingTransition := contDiff_decreasingTransition.continuous
+theorem continuous_decreasingTransition : Continuous cutoffProfile := contDiff_decreasingTransition.continuous
 
-theorem decreasingTransition_nonneg (t : ℝ) : 0 ≤ decreasingTransition t := Real.smoothTransition.nonneg _
+theorem decreasingTransition_nonneg (t : ℝ) : 0 ≤ cutoffProfile t := Real.smoothTransition.nonneg _
 
-theorem decreasingTransition_le_one (t : ℝ) : decreasingTransition t ≤ 1 := Real.smoothTransition.le_one _
+theorem decreasingTransition_le_one (t : ℝ) : cutoffProfile t ≤ 1 := Real.smoothTransition.le_one _
 
-theorem decreasingTransition_eq_one {t : ℝ} (ht : t ≤ 0) : decreasingTransition t = 1 :=
-  Real.smoothTransition.one_of_one_le (by linarith)
 
-theorem decreasingTransition_eq_zero {t : ℝ} (ht : 1 ≤ t) : decreasingTransition t = 0 :=
-  Real.smoothTransition.zero_of_nonpos (by linarith)
 
-theorem decreasingTransition_eq_one_iff {t : ℝ} : decreasingTransition t = 1 ↔ t ≤ 0 := by
-  rw [decreasingTransition, Real.smoothTransition.eq_one_iff_one_le]; constructor <;> intro h <;> linarith
+theorem decreasingTransition_eq_one_iff {t : ℝ} : cutoffProfile t = 1 ↔ t ≤ 0 := by
+  rw [cutoffProfile, Real.smoothTransition.eq_one_iff_one_le]; constructor <;> intro h <;> linarith
 
-theorem decreasingTransition_eq_zero_iff {t : ℝ} : decreasingTransition t = 0 ↔ 1 ≤ t := by
-  rw [decreasingTransition, Real.smoothTransition.zero_iff_nonpos]; constructor <;> intro h <;> linarith
+theorem decreasingTransition_eq_zero_iff {t : ℝ} : cutoffProfile t = 0 ↔ 1 ≤ t := by
+  rw [cutoffProfile, Real.smoothTransition.zero_iff_nonpos]; constructor <;> intro h <;> linarith
 
-theorem decreasingTransition_pos_of_lt_one {t : ℝ} (ht : t < 1) : 0 < decreasingTransition t :=
+theorem decreasingTransition_pos_of_lt_one {t : ℝ} (ht : t < 1) : 0 < cutoffProfile t :=
   Real.smoothTransition.pos_of_pos (by linarith)
 
-theorem decreasingTransition_lt_one_of_pos {t : ℝ} (ht : 0 < t) : decreasingTransition t < 1 :=
+theorem decreasingTransition_lt_one_of_pos {t : ℝ} (ht : 0 < t) : cutoffProfile t < 1 :=
   Real.smoothTransition.lt_one_of_lt_one (by linarith)
 
-theorem decreasingTransition_antitone : Antitone decreasingTransition := fun s t hst =>
-  Real.smoothTransition.monotone (by linarith)
 
 theorem smoothTransition_add_one_sub (x : ℝ) :
     Real.smoothTransition x + Real.smoothTransition (1 - x) = 1 := by
@@ -49,9 +55,9 @@ theorem smoothTransition_add_one_sub (x : ℝ) :
   simp only [Real.smoothTransition, sub_sub_cancel]
   rw [add_comm (expNegInvGlue (1 - x)), ← add_div, div_self h.ne']
 
-theorem decreasingTransition_add_decreasingTransition_one_sub (t : ℝ) : decreasingTransition t + decreasingTransition (1 - t) = 1 := by
+theorem decreasingTransition_add_decreasingTransition_one_sub (t : ℝ) : cutoffProfile t + cutoffProfile (1 - t) = 1 := by
   have := smoothTransition_add_one_sub (1 - t)
-  simp only [decreasingTransition, sub_sub_cancel] at this ⊢
+  simp only [cutoffProfile, sub_sub_cancel] at this ⊢
   linarith
 
 theorem smoothTransition_ge_half {x : ℝ} (hx : 1 / 2 ≤ x) :
@@ -61,7 +67,7 @@ theorem smoothTransition_ge_half {x : ℝ} (hx : 1 / 2 ≤ x) :
     Real.smoothTransition.monotone (by linarith)
   linarith
 
-def cut (lo hi t : ℝ) : ℝ := decreasingTransition ((t - lo) / (hi - lo))
+def cut (lo hi t : ℝ) : ℝ := cutoffProfile ((t - lo) / (hi - lo))
 
 theorem contDiff_cut (lo hi : ℝ) : ContDiff ℝ ∞ (cut lo hi) :=
   contDiff_decreasingTransition.comp ((contDiff_id.sub contDiff_const).div_const _)
@@ -71,10 +77,10 @@ theorem cut_nonneg (lo hi t : ℝ) : 0 ≤ cut lo hi t := decreasingTransition_n
 theorem cut_le_one (lo hi t : ℝ) : cut lo hi t ≤ 1 := decreasingTransition_le_one _
 
 theorem cut_eq_one {lo hi t : ℝ} (h : lo < hi) (ht : t ≤ lo) : cut lo hi t = 1 :=
-  decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))
+  DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))
 
 theorem cut_eq_zero {lo hi t : ℝ} (h : lo < hi) (ht : hi ≤ t) : cut lo hi t = 0 :=
-  decreasingTransition_eq_zero (by rw [le_div_iff₀ (by linarith)]; linarith)
+  DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (by rw [le_div_iff₀ (by linarith)]; linarith)
 
 theorem cut_eq_one_iff {lo hi t : ℝ} (h : lo < hi) : cut lo hi t = 1 ↔ t ≤ lo := by
   rw [cut, decreasingTransition_eq_one_iff, div_nonpos_iff]
@@ -94,7 +100,7 @@ theorem lt_of_cut_ne_zero {lo hi t : ℝ} (h : lo < hi) (ht : cut lo hi t ≠ 0)
   exact ht (cut_eq_zero h (not_lt.1 h'))
 
 theorem cut_antitone {lo hi : ℝ} (h : lo < hi) : Antitone (cut lo hi) := fun s t hst =>
-  decreasingTransition_antitone (div_le_div_of_nonneg_right (by linarith) (by linarith))
+  DifferentialGeometry.Analysis.Calculus.cutoffProfile_antitone (div_le_div_of_nonneg_right (by linarith) (by linarith))
 
 theorem one_sub_cut {lo hi : ℝ} (h : lo ≠ hi) (t : ℝ) : 1 - cut lo hi t = cut hi lo t := by
   have hne : hi - lo ≠ 0 := sub_ne_zero.2 (Ne.symm h)
@@ -395,8 +401,8 @@ section PSide
 variable (δ τ : ℝ) (e₁ : Fin n → ℝ)
 
 def βp (y : Fin n → ℝ) : ℝ :=
-  decreasingTransition ((perpSq e₁ y - τ ^ 2 * axial e₁ y ^ 2 - δ ^ 2) / δ ^ 2) *
-    decreasingTransition ((-axial e₁ y - δ / 2) / (δ / 2))
+  cutoffProfile ((perpSq e₁ y - τ ^ 2 * axial e₁ y ^ 2 - δ ^ 2) / δ ^ 2) *
+    cutoffProfile ((-axial e₁ y - δ / 2) / (δ / 2))
 
 theorem contDiff_βp : ContDiff ℝ ∞ (βp δ τ e₁) :=
   (contDiff_decreasingTransition.comp ((((contDiff_perpSq e₁).sub
@@ -428,16 +434,16 @@ theorem βp_le_one (y : Fin n → ℝ) : βp δ τ e₁ y ≤ 1 :=
 theorem βp_eq_one (hδ : 0 < δ) {y : Fin n → ℝ}
     (h1 : perpSq e₁ y ≤ τ ^ 2 * axial e₁ y ^ 2 + δ ^ 2) (h2 : -(δ / 2) ≤ axial e₁ y) :
     βp δ τ e₁ y = 1 := by
-  rw [βp, decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)),
-    decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), mul_one]
+  rw [βp, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)),
+    DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), mul_one]
 
 theorem βp_eq_zero_of_perpSq (hδ : 0 < δ) {y : Fin n → ℝ}
     (h : τ ^ 2 * axial e₁ y ^ 2 + 2 * δ ^ 2 ≤ perpSq e₁ y) : βp δ τ e₁ y = 0 := by
-  rw [βp, decreasingTransition_eq_zero (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
+  rw [βp, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
 
 theorem βp_eq_zero_of_axial (hδ : 0 < δ) {y : Fin n → ℝ} (h : axial e₁ y ≤ -δ) :
     βp δ τ e₁ y = 0 := by
-  rw [βp, decreasingTransition_eq_zero (t := (-axial e₁ y - δ / 2) / (δ / 2))
+  rw [βp, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (t := (-axial e₁ y - δ / 2) / (δ / 2))
     (by rw [le_div_iff₀ (by positivity)]; linarith), mul_zero]
 
 theorem lt_of_βp_ne_zero (hδ : 0 < δ) {y : Fin n → ℝ} (h : βp δ τ e₁ y ≠ 0) :
@@ -594,13 +600,20 @@ def e₀ : Fin n → ℝ := recombine hk (EuclideanSpace.single ⟨0, by omega�
 theorem uq_apply (y : Fin n → ℝ) : uq hk hk1 y = negPart hk y ⟨0, by omega⟩ := rfl
 
 theorem uq_add (y z : Fin n → ℝ) : uq hk hk1 (y + z) = uq hk hk1 y + uq hk hk1 z := by
-  simp only [uq, negPart_add]; rfl
+  simp only [uq]
+  rw [← negPartL_apply (y := y + z), ContinuousLinearMap.map_add,
+    negPartL_apply, negPartL_apply]
+  rfl
 
 theorem uq_smul (a : ℝ) (y : Fin n → ℝ) : uq hk hk1 (a • y) = a * uq hk hk1 y := by
-  simp only [uq, negPart_smul]; rfl
+  simp only [uq]
+  rw [← negPartL_apply (y := a • y), ContinuousLinearMap.map_smul, negPartL_apply]
+  rfl
 
 theorem uq_neg (y : Fin n → ℝ) : uq hk hk1 (-y) = -uq hk hk1 y := by
-  simp only [uq, negPart_neg]; rfl
+  simp only [uq]
+  rw [← negPartL_apply (y := -y), ContinuousLinearMap.map_neg, negPartL_apply]
+  rfl
 
 theorem uq_zero : uq hk hk1 (0 : Fin n → ℝ) = 0 := rfl
 
@@ -638,28 +651,29 @@ theorem morseNorm_eq_abs_uq {y : Fin n → ℝ} (hv : posPart hk y = 0) :
   simp
 
 theorem negPart_e₀ : negPart hk (e₀ hk hk1) = EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ) :=
-  negPart_recombine hk _ _
+  Attachment.ModelCell.negPart_recombine hk _ _
 
-theorem posPart_e₀ : posPart hk (e₀ hk hk1) = 0 := posPart_recombine hk _ _
+theorem posPart_e₀ : posPart hk (e₀ hk hk1) = 0 := Attachment.ModelCell.posPart_recombine hk _ _
 
 theorem uq_e₀ : uq hk hk1 (e₀ hk hk1) = 1 := by
   rw [uq_apply, negPart_e₀]
   simp
 
 theorem posPart_smul_e₀ (a : ℝ) : posPart hk (a • e₀ hk hk1) = 0 := by
-  rw [posPart_smul, posPart_e₀, smul_zero]
+  rw [← posPartL_apply (y := a • e₀ hk hk1), ContinuousLinearMap.map_smul,
+    posPartL_apply, posPart_e₀, smul_zero]
 
 theorem uq_smul_e₀ (a : ℝ) : uq hk hk1 (a • e₀ hk hk1) = a := by
   rw [uq_smul, uq_e₀, mul_one]
 
 omit hk1 in
-theorem posPart_zero : posPart hk (0 : Fin n → ℝ) = 0 := by ext j; rfl
+protected theorem posPart_zero : posPart hk (0 : Fin n → ℝ) = 0 := by ext j; rfl
 
 variable (δ τ σ : ℝ)
 
 def βq (y : Fin n → ℝ) : ℝ :=
-  decreasingTransition ((‖posPart hk y‖ ^ 2 - τ ^ 2 * uq hk hk1 y ^ 2 - δ ^ 2) / δ ^ 2) *
-    decreasingTransition ((-(σ * uq hk hk1 y) - δ / 2) / (δ / 2))
+  cutoffProfile ((‖posPart hk y‖ ^ 2 - τ ^ 2 * uq hk hk1 y ^ 2 - δ ^ 2) / δ ^ 2) *
+    cutoffProfile ((-(σ * uq hk hk1 y) - δ / 2) / (δ / 2))
 
 theorem contDiff_βq : ContDiff ℝ ∞ (βq hk hk1 δ τ σ) :=
   (contDiff_decreasingTransition.comp ((((contDiff_normSq_posPart hk).sub
@@ -693,16 +707,16 @@ theorem βq_le_one (y : Fin n → ℝ) : βq hk hk1 δ τ σ y ≤ 1 :=
 theorem βq_eq_one (hδ : 0 < δ) {y : Fin n → ℝ}
     (h1 : ‖posPart hk y‖ ^ 2 ≤ τ ^ 2 * uq hk hk1 y ^ 2 + δ ^ 2)
     (h2 : -(δ / 2) ≤ σ * uq hk hk1 y) : βq hk hk1 δ τ σ y = 1 := by
-  rw [βq, decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)),
-    decreasingTransition_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), mul_one]
+  rw [βq, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)),
+    DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_one (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), mul_one]
 
 theorem βq_eq_zero_of_posPart (hδ : 0 < δ) {y : Fin n → ℝ}
     (h : τ ^ 2 * uq hk hk1 y ^ 2 + 2 * δ ^ 2 ≤ ‖posPart hk y‖ ^ 2) : βq hk hk1 δ τ σ y = 0 := by
-  rw [βq, decreasingTransition_eq_zero (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
+  rw [βq, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
 
 theorem βq_eq_zero_of_uq (hδ : 0 < δ) {y : Fin n → ℝ} (h : σ * uq hk hk1 y ≤ -δ) :
     βq hk hk1 δ τ σ y = 0 := by
-  rw [βq, decreasingTransition_eq_zero (t := (-(σ * uq hk hk1 y) - δ / 2) / (δ / 2))
+  rw [βq, DifferentialGeometry.Analysis.Calculus.cutoffProfile_eq_zero (t := (-(σ * uq hk hk1 y) - δ / 2) / (δ / 2))
     (by rw [le_div_iff₀ (by positivity)]; linarith), mul_zero]
 
 theorem lt_of_βq_ne_zero (hδ : 0 < δ) {y : Fin n → ℝ} (h : βq hk hk1 δ τ σ y ≠ 0) :
@@ -713,7 +727,7 @@ theorem lt_of_βq_ne_zero (hδ : 0 < δ) {y : Fin n → ℝ} (h : βq hk hk1 δ 
 
 theorem βq_zero (hδ : 0 < δ) : βq hk hk1 δ τ σ (0 : Fin n → ℝ) = 1 :=
   βq_eq_one hk hk1 hδ
-    (by rw [uq_zero, posPart_zero, norm_zero]; nlinarith [sq_nonneg δ, sq_nonneg τ])
+    (by rw [uq_zero, Setup.posPart_zero, norm_zero]; nlinarith [sq_nonneg δ, sq_nonneg τ])
     (by rw [uq_zero, mul_zero]; linarith)
 
 theorem βq_axis (hδ : 0 < δ) {y : Fin n → ℝ} (hv : posPart hk y = 0)
@@ -808,7 +822,10 @@ theorem uq_modelField (r₀ : ℝ) (y : Fin n → ℝ) :
 theorem posPart_modelField_add_qPerturbationField (r₀ : ℝ) (y : Fin n → ℝ) :
     posPart hk (modelField k r₀ y + qPerturbationField hk hk1 δ τ σ m ua ub y) =
       -(theta r₀ y • posPart hk y) := by
-  rw [posPart_add, posPart_qPerturbationField, add_zero, posPart_modelField]
+  rw [← posPartL_apply (y := modelField k r₀ y +
+      qPerturbationField hk hk1 δ τ σ m ua ub y), ContinuousLinearMap.map_add]
+  simp only [posPartL_apply]
+  rw [posPart_qPerturbationField, add_zero, posPart_modelField]
 
 theorem uq_modelField_add_qPerturbationField (r₀ : ℝ) (y : Fin n → ℝ) :
     uq hk hk1 (modelField k r₀ y + qPerturbationField hk hk1 δ τ σ m ua ub y) =
@@ -819,7 +836,7 @@ theorem qPerturbationField_add_model_ne_zero_of_posPart_ne_zero {r₀ : ℝ} (hr
     (hv : posPart hk y ≠ 0) : modelField k r₀ y + qPerturbationField hk hk1 δ τ σ m ua ub y ≠ 0 := by
   intro h
   have h1 := congrArg (posPart hk) h
-  rw [posPart_modelField_add_qPerturbationField, posPart_zero, neg_eq_zero, smul_eq_zero] at h1
+  rw [posPart_modelField_add_qPerturbationField, Setup.posPart_zero, neg_eq_zero, smul_eq_zero] at h1
   rcases h1 with h1 | h1
   · exact (theta_pos hr₀ y).ne' h1
   · exact hv h1
@@ -894,7 +911,7 @@ theorem cut_le_cut_of_le {lo lo' w : ℝ} (hw : 0 < w) (h : lo ≤ lo') (t : ℝ
     cut lo (lo + w) t ≤ cut lo' (lo' + w) t := by
   unfold cut
   simp only [add_sub_cancel_left]
-  exact decreasingTransition_antitone (div_le_div_of_nonneg_right (by linarith) hw.le)
+  exact DifferentialGeometry.Analysis.Calculus.cutoffProfile_antitone (div_le_div_of_nonneg_right (by linarith) hw.le)
 
 def plateau (lo₁ lo₂ hi₁ hi₂ t : ℝ) : ℝ := cut lo₂ lo₁ t * cut hi₁ hi₂ t
 
@@ -1117,4 +1134,4 @@ theorem axialDefect_eq_zero_iff {e₁ : Fin n → ℝ} (he₁ : morseNorm n e₁
 
 end
 
-end DifferentialGeometry.Topology.CancelModel
+end DifferentialGeometry.Topology.Morse.Cancellation.Setup

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
+module
 
+public import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
 
+@[expose] public section
 
 noncomputable section
 
@@ -11,22 +13,15 @@ namespace DifferentialGeometry.Topology
 
 variable {K X : Type*} [TopologicalSpace K] [TopologicalSpace X]
 
-
-
 theorem cubeSphereProjection_prod_quotient (n : ℕ) (K : Type*) [TopologicalSpace K] :
-    _root_.Topology.IsQuotientMap (Prod.map (id : K → K) (cubeSphereProjection n)) := by
-  have hp : IsProperMap (Prod.map (id : K → K) (cubeSphereProjection n)) :=
-    isProperMap_id.prodMap (cubeSphereProjection n).continuous.isProperMap
-  exact hp.isClosedMap.isQuotientMap hp.continuous
-    ((surjective_id : Surjective (id : K → K)).prodMap (cubeSphereProjection_surjective n))
-
-
+    _root_.Topology.IsQuotientMap (Prod.map (id : K → K) (cubeSphereProjection n)) :=
+  isQuotientMap_prodMap_id_of_isProperMap
+    (cubeSphereProjection n).continuous.isProperMap (cubeSphereProjection_surjective n) K
 
 def sphereFamilyDescendValue (n : ℕ)
     (F : C(K × (Fin (n + 1) → unitInterval), X)) (b : C(K, X))
     (z : K × Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1) : X :=
   ((cubeInteriorSphereHomeomorph n).symm z.2).elim (b z.1) (fun u => F (z.1, u.val))
-
 
 theorem sphereFamilyDescendValue_projection (n : ℕ)
     (F : C(K × (Fin (n + 1) → unitInterval), X)) (b : C(K, X))
@@ -43,8 +38,6 @@ theorem sphereFamilyDescendValue_projection (n : ℕ)
     exact (hb k v (by
       simpa only [cubeInterior_eq_compl_boundary, mem_compl_iff, not_not] using hv)).symm
 
-
-
 theorem continuous_sphereFamilyDescendValue (n : ℕ)
     (F : C(K × (Fin (n + 1) → unitInterval), X)) (b : C(K, X))
     (hb : ∀ k v, v ∈ Cube.boundary (Fin (n + 1)) → F (k, v) = b k) :
@@ -53,7 +46,6 @@ theorem continuous_sphereFamilyDescendValue (n : ℕ)
   apply F.continuous.congr
   intro z
   exact (sphereFamilyDescendValue_projection n F b hb z.1 z.2).symm
-
 
 theorem sphereFamilyDescendValue_basepoint (n : ℕ)
     (F : C(K × (Fin (n + 1) → unitInterval), X)) (b : C(K, X)) (k : K) :

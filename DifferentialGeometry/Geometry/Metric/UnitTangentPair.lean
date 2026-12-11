@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+module
+
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 abbrev SameBaseUnitTangentPair (g : SmoothRiemannianMetric I M) :=
   {p : MetricUnitTangent g × MetricUnitTangent g //
@@ -20,13 +23,10 @@ namespace SameBaseUnitTangentPair
 
 variable (g : SmoothRiemannianMetric I M)
 
-
 def base (p : SameBaseUnitTangentPair g) : M := MetricUnitTangent.base p.val.1
-
 
 def first (p : SameBaseUnitTangentPair g) : TangentSpace I (base g p) :=
   MetricUnitTangent.vec p.val.1
-
 
 def second (p : SameBaseUnitTangentPair g) : TangentSpace I (base g p) :=
   (MetricUnitTangent.vec p.val.2 : E)
@@ -73,7 +73,7 @@ theorem compactSpace [T2Space M] [CompactSpace M] : CompactSpace (SameBaseUnitTa
     (isClosed_eq (hb.comp continuous_fst) (hb.comp continuous_snd)).isCompact
 
 omit [FiniteDimensional ℝ E] in
-theorem continuous_inner : Continuous (fun p : SameBaseUnitTangentPair g =>
+protected theorem continuous_inner : Continuous (fun p : SameBaseUnitTangentPair g =>
     g.inner (base g p) (first g p) (second g p)) := by
   have h := Continuous.clm_bundle_apply₂ (𝕜 := ℝ) (E₃ := fun _ : M => ℝ) (F₁ := E) (F₂ := E) (F₃ := ℝ)
     (g.contMDiff.continuous.comp (continuous_base g)) (continuous_first g) (continuous_second g)
@@ -86,11 +86,4 @@ abbrev OrthonormalTangentPair (g : SmoothRiemannianMetric I M) :=
     g.inner (SameBaseUnitTangentPair.base g p)
       (SameBaseUnitTangentPair.first g p) (SameBaseUnitTangentPair.second g p) = 0}
 
-
-theorem orthonormalTangentPair_compactSpace [T2Space M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) : CompactSpace (OrthonormalTangentPair g) := by
-  let := SameBaseUnitTangentPair.compactSpace g
-  exact isCompact_iff_compactSpace.mp
-    (isClosed_eq (SameBaseUnitTangentPair.continuous_inner g) continuous_const).isCompact
-
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Metric

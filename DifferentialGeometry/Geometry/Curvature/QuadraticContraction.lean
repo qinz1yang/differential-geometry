@@ -1,12 +1,19 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+
+
+
+namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped BigOperators
 
@@ -15,30 +22,23 @@ section Algebra
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 structure Rm04Symm (Rm : ι → ι → ι → ι → Real) : Prop where
-
-  swap12 : ∀ a b c d : ι, Rm a b c d = -Rm b a c d
-
-  swap34 : ∀ a b c d : ι, Rm a b c d = -Rm a b d c
-
+  antisymm12 : ∀ a b c d : ι, Rm a b c d = -Rm b a c d
+  antisymm34 : ∀ a b c d : ι, Rm a b c d = -Rm a b d c
   pair : ∀ a b c d : ι, Rm a b c d = Rm c d a b
-
   bianchi : ∀ a b c d : ι, Rm a b c d + Rm b c a d + Rm c a b d = 0
 
 structure Rm04PairSymm (Rm : ι → ι → ι → ι → Real) : Prop where
-
-  swap12 : ∀ a b c d : ι, Rm a b c d = -Rm b a c d
-
-  swap34 : ∀ a b c d : ι, Rm a b c d = -Rm a b d c
-
+  antisymm12 : ∀ a b c d : ι, Rm a b c d = -Rm b a c d
+  antisymm34 : ∀ a b c d : ι, Rm a b c d = -Rm a b d c
   pair : ∀ a b c d : ι, Rm a b c d = Rm c d a b
 
 omit [Fintype ι] [DecidableEq ι] in
 theorem Rm04Symm.pair_symm {Rm : ι → ι → ι → ι → Real}
     (hRm : Rm04Symm Rm) : Rm04PairSymm Rm :=
-  ⟨hRm.swap12, hRm.swap34, hRm.pair⟩
+  ⟨hRm.antisymm12, hRm.antisymm34, hRm.pair⟩
 
 omit [DecidableEq ι] in
-private theorem sum4Swap (F : ι → ι → ι → ι → Real) :
+theorem sum_four_swap (F : ι → ι → ι → ι → Real) :
     (∑ a : ι, ∑ b : ι, ∑ c : ι, ∑ d : ι, F a b c d)
       = ∑ c : ι, ∑ d : ι, ∑ a : ι, ∑ b : ι, F a b c d := by
   calc (∑ a : ι, ∑ b : ι, ∑ c : ι, ∑ d : ι, F a b c d)
@@ -93,7 +93,7 @@ private theorem quadSwapPR (gInv : ι → ι → Real) (X : ι → ι → ι →
   unfold quadSum
   calc (∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ s : ι, gInv p q * gInv r s * X p q r s)
       = ∑ r : ι, ∑ s : ι, ∑ p : ι, ∑ q : ι, gInv p q * gInv r s * X p q r s :=
-        sum4Swap _
+        sum_four_swap _
     _ = ∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ s : ι, gInv p q * gInv r s * X r s p q :=
         Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
           Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
@@ -148,17 +148,17 @@ theorem bComp_swap (gInv : ι → ι → Real) {Rm : ι → ι → ι → ι →
         quadSum_congr gInv fun p q r s => by rw [hsym.pair a r b p, hsym.pair c s d q]
     _ = bComp gInv Rm b a d c := (bComp_quad gInv Rm b a d c).symm
 
-def rmQ1 (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real) (i j k l : ι) : Real :=
+def rmQuadraticFirstPairing (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real) (i j k l : ι) : Real :=
   quadSum gInv (fun p q r s => Rm i j p s * Rm r q k l)
 
-def rmQ2 (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real) (i j k l : ι) : Real :=
+def rmQuadraticSecondPairing (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real) (i j k l : ι) : Real :=
   quadSum gInv (fun p q r s => Rm p i k s * Rm j q r l)
 
-def rmQ4 (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real) (i j k l : ι) : Real :=
+def rmQuadraticThirdPairing (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real) (i j k l : ι) : Real :=
   quadSum gInv (fun p q r s => Rm p i r l * Rm j q k s)
 
 def rmQuad (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real) (i j k l : ι) : Real :=
-  rmQ1 gInv Rm i j k l - 2 * rmQ2 gInv Rm i j k l + 2 * rmQ4 gInv Rm i j k l
+  rmQuadraticFirstPairing gInv Rm i j k l - 2 * rmQuadraticSecondPairing gInv Rm i j k l + 2 * rmQuadraticThirdPairing gInv Rm i j k l
 
 omit [DecidableEq ι] in
 theorem rmQuad_eq_sum_raised
@@ -169,7 +169,7 @@ theorem rmQuad_eq_sum_raised
       ∑ p, ∑ q, ∑ r, gInv p q *
         (Rm13 i j p r * Rm r q k l - 2 * Rm13 p i k r * Rm j q r l +
           2 * Rm p i r l * Rm13 j q k r) := by
-  simp only [rmQuad, rmQ1, rmQ2, rmQ4, quadSum, hraise,
+  simp only [rmQuad, rmQuadraticFirstPairing, rmQuadraticSecondPairing, rmQuadraticThirdPairing, quadSum, hraise,
     Finset.mul_sum, Finset.sum_mul, mul_add, mul_sub,
     Finset.sum_add_distrib, Finset.sum_sub_distrib]
   ring_nf
@@ -185,48 +185,48 @@ theorem rmQuad_eq_sum_raised
   ring
 
 omit [DecidableEq ι] in
-theorem rmQ2_eq_b (gInv : ι → ι → Real) {Rm : ι → ι → ι → ι → Real}
+theorem rmQuadraticSecondPairing_eq_bComp (gInv : ι → ι → Real) {Rm : ι → ι → ι → ι → Real}
     (hsym : Rm04Symm Rm) (hgi : ∀ a b : ι, gInv a b = gInv b a) (i j k l : ι) :
-    rmQ2 gInv Rm i j k l = bComp gInv Rm i k j l := by
-  calc rmQ2 gInv Rm i j k l
+    rmQuadraticSecondPairing gInv Rm i j k l = bComp gInv Rm i k j l := by
+  calc rmQuadraticSecondPairing gInv Rm i j k l
       = quadSum gInv (fun p q r s => Rm i p k s * Rm j q l r) :=
         quadSum_congr gInv fun p q r s => by
-          rw [hsym.swap12 p i k s, hsym.swap34 j q r l]; ring
+          rw [hsym.antisymm12 p i k s, hsym.antisymm34 j q r l]; ring
     _ = quadSum gInv (fun p q r s => Rm i p k r * Rm j q l s) :=
         quadSwapRS gInv hgi (fun p q r s => Rm i p k s * Rm j q l r)
     _ = bComp gInv Rm i k j l := (bComp_quad gInv Rm i k j l).symm
 
 omit [DecidableEq ι] in
-theorem rmQ4_eq_b (gInv : ι → ι → Real) {Rm : ι → ι → ι → ι → Real}
+theorem rmQuadraticThirdPairing_eq_bComp (gInv : ι → ι → Real) {Rm : ι → ι → ι → ι → Real}
     (hsym : Rm04Symm Rm) (i j k l : ι) :
-    rmQ4 gInv Rm i j k l = bComp gInv Rm i l j k := by
-  calc rmQ4 gInv Rm i j k l
+    rmQuadraticThirdPairing gInv Rm i j k l = bComp gInv Rm i l j k := by
+  calc rmQuadraticThirdPairing gInv Rm i j k l
       = quadSum gInv (fun p q r s => Rm i p l r * Rm j q k s) :=
         quadSum_congr gInv fun p q r s => by
-          rw [hsym.swap12 p i r l, hsym.swap34 i p r l]; ring
+          rw [hsym.antisymm12 p i r l, hsym.antisymm34 i p r l]; ring
     _ = bComp gInv Rm i l j k := (bComp_quad gInv Rm i l j k).symm
 
 omit [DecidableEq ι] in
-theorem rmQ1_eq_b (gInv : ι → ι → Real) {Rm : ι → ι → ι → ι → Real}
+theorem rmQuadraticFirstPairing_eq_bComp (gInv : ι → ι → Real) {Rm : ι → ι → ι → ι → Real}
     (hsym : Rm04Symm Rm) (hgi : ∀ a b : ι, gInv a b = gInv b a) (i j k l : ι) :
-    rmQ1 gInv Rm i j k l = -2 * (bComp gInv Rm i j k l - bComp gInv Rm i j l k) := by
+    rmQuadraticFirstPairing gInv Rm i j k l = -2 * (bComp gInv Rm i j k l - bComp gInv Rm i j l k) := by
   have hA : ∀ p s : ι, Rm i j p s = Rm s p j i := by
     intro p s
-    rw [hsym.pair i j p s, hsym.swap12 p s i j, hsym.swap34 s p i j]
+    rw [hsym.pair i j p s, hsym.antisymm12 p s i j, hsym.antisymm34 s p i j]
     ring
   have hB1 : ∀ r p : ι, Rm r p j i = -Rm i r j p + Rm j r i p := by
     intro r p
     have h : Rm j i r p + Rm i r j p + Rm r j i p = 0 := hsym.bianchi j i r p
-    have h2 : Rm r j i p = -Rm j r i p := hsym.swap12 r j i p
+    have h2 : Rm r j i p = -Rm j r i p := hsym.antisymm12 r j i p
     rw [hsym.pair r p j i]
     linarith
   have hB2 : ∀ s q : ι, Rm s q k l = -Rm l s k q + Rm k s l q := by
     intro s q
     have h : Rm k l s q + Rm l s k q + Rm s k l q = 0 := hsym.bianchi k l s q
-    have h2 : Rm s k l q = -Rm k s l q := hsym.swap12 s k l q
+    have h2 : Rm s k l q = -Rm k s l q := hsym.antisymm12 s k l q
     rw [hsym.pair s q k l]
     linarith
-  calc rmQ1 gInv Rm i j k l
+  calc rmQuadraticFirstPairing gInv Rm i j k l
       = quadSum gInv (fun p q r s => Rm s p j i * Rm r q k l) :=
         quadSum_congr gInv fun p q r s => by rw [hA p s]
     _ = quadSum gInv (fun p q r s => Rm r p j i * Rm s q k l) :=
@@ -254,8 +254,8 @@ theorem rmQuad_eq_b (gInv : ι → ι → Real) {Rm : ι → ι → ι → ι �
     rmQuad gInv Rm i j k l
       = -2 * (bComp gInv Rm i j k l - bComp gInv Rm i j l k
           + bComp gInv Rm i k j l - bComp gInv Rm i l j k) := by
-  rw [rmQuad, rmQ1_eq_b gInv hsym hgi i j k l, rmQ2_eq_b gInv hsym hgi i j k l,
-    rmQ4_eq_b gInv hsym i j k l]
+  rw [rmQuad, rmQuadraticFirstPairing_eq_bComp gInv hsym hgi i j k l, rmQuadraticSecondPairing_eq_bComp gInv hsym hgi i j k l,
+    rmQuadraticThirdPairing_eq_bComp gInv hsym i j k l]
   ring
 
 def rmLap (gInv : ι → ι → Real) (n2Rm : ι → ι → ι → ι → ι → ι → Real)
@@ -364,32 +364,25 @@ theorem comm_eq_drift (gInv : ι → ι → Real) (Ric Rup : ι → ι → Real)
     exact contractRm13 gInv Ric Rup Rm13 Rm hraise hRup hgi i j k l
   have hsecond : (∑ p : ι, Rm13 i j l p * Ric k p) = -∑ p : ι, Rup k p * Rm i j p l := by
     rw [contractRm13 gInv Ric Rup Rm13 Rm hraise hRup hgi i j l k, ← Finset.sum_neg_distrib]
-    exact Finset.sum_congr rfl fun p _ => by rw [hsym.swap34 i j l p]; ring
+    exact Finset.sum_congr rfl fun p _ => by rw [hsym.antisymm34 i j l p]; ring
   rw [hcomm i j k l, hfirst, hsecond]
   ring
 
 structure Rm04LapIn (gInv : ι → ι → Real) (Rm : ι → ι → ι → ι → Real)
     (Ric : ι → ι → Real) (n2Ric : ι → ι → ι → ι → Real)
     (n2Rm : ι → ι → ι → ι → ι → ι → Real) : Prop where
-
   bianchi2 : ∀ p a b c d e : ι,
     n2Rm p a b c d e + n2Rm p b c a d e + n2Rm p c a b d e = 0
-
   ricciId : ∀ a b c d e f : ι,
     n2Rm a b c d e f - n2Rm b a c d e f
       = -∑ q : ι, ∑ r : ι, gInv q r *
           (Rm a b c r * Rm q d e f + Rm a b d r * Rm c q e f +
             Rm a b e r * Rm c d q f + Rm a b f r * Rm c d e q)
-
   ricTrace : ∀ a b : ι, Ric a b = ∑ p : ι, ∑ q : ι, gInv p q * Rm p a b q
-
   n2RicTrace : ∀ a b c d : ι,
     n2Ric a b c d = ∑ p : ι, ∑ q : ι, gInv p q * n2Rm a b p c d q
-
-  n2RmSwap12 : ∀ a b c d e f : ι, n2Rm a b c d e f = -n2Rm a b d c e f
-
+  n2RmAntisymmFirstDerivativePair : ∀ a b c d e f : ι, n2Rm a b c d e f = -n2Rm a b d c e f
   n2RmPair : ∀ a b c d e f : ι, n2Rm a b c d e f = n2Rm a b e f c d
-
   n2RicSym : ∀ a b c d : ι, n2Ric a b c d = n2Ric a b d c
 
 omit [DecidableEq ι] in
@@ -400,7 +393,7 @@ private theorem traceMid (gInv : ι → ι → Real) {Ric : ι → ι → Real}
   rw [hric a b, ← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun p _ => ?_
   rw [← Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun q _ => by rw [hsym.swap34 p a q b]; ring
+  exact Finset.sum_congr rfl fun q _ => by rw [hsym.antisymm34 p a q b]; ring
 
 omit [DecidableEq ι] in
 private theorem quadTr (gInv : ι → ι → Real) {Ric : ι → ι → Real}
@@ -412,7 +405,7 @@ private theorem quadTr (gInv : ι → ι → Real) {Ric : ι → ι → Real}
   unfold quadSum
   calc (∑ p : ι, ∑ q : ι, ∑ u : ι, ∑ v : ι, gInv p q * gInv u v * (Rm p a q v * F u))
       = ∑ u : ι, ∑ v : ι, ∑ p : ι, ∑ q : ι,
-          gInv p q * gInv u v * (Rm p a q v * F u) := sum4Swap _
+          gInv p q * gInv u v * (Rm p a q v * F u) := sum_four_swap _
     _ = ∑ u : ι, ∑ v : ι, gInv u v * (∑ p : ι, ∑ q : ι, gInv p q * Rm p a q v) * F u := by
         refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
         simp only [Finset.sum_mul, Finset.mul_sum]
@@ -445,7 +438,7 @@ private theorem tracedBi (gInv : ι → ι → Real) {Ric : ι → ι → Real}
     intro p q
     have hb := hin.bianchi2 d p k l a q
     have h1 : n2Rm d p a q k l = n2Rm d p k l a q := hin.n2RmPair d p a q k l
-    have h2 : n2Rm d k l p a q = -n2Rm d k p l a q := hin.n2RmSwap12 d k l p a q
+    have h2 : n2Rm d k l p a q = -n2Rm d k p l a q := hin.n2RmAntisymmFirstDerivativePair d k l p a q
     rw [h1]
     linarith
   calc (∑ p : ι, ∑ q : ι, gInv p q * n2Rm d p a q k l)
@@ -514,7 +507,7 @@ private theorem lapHessW (gInv : ι → ι → Real) {Ric : ι → ι → Real}
     rw [← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [← Finset.sum_neg_distrib]
-    exact Finset.sum_congr rfl fun q _ => by rw [hin.n2RmSwap12 j p q i k l]; ring
+    exact Finset.sum_congr rfl fun q _ => by rw [hin.n2RmAntisymmFirstDerivativePair j p q i k l]; ring
   rw [hsplit, hswap, tracedBi gInv hin i j k l, tracedBi gInv hin j i k l, rmHess]
   ring
 
@@ -529,40 +522,40 @@ private theorem wEq (gInv : ι → ι → Real) {Ric Rup : ι → ι → Real}
         - rmQuad gInv Rm i j k l := by
   have h16 : quadSum gInv (fun p q u v => Rm p i j v * Rm u q k l)
         + quadSum gInv (fun p q u v => Rm p j i v * Rm q u k l)
-      = -rmQ1 gInv Rm i j k l := by
+      = -rmQuadraticFirstPairing gInv Rm i j k l := by
     rw [← quadSumAdd gInv (fun p q u v => Rm p i j v * Rm u q k l)
-      (fun p q u v => Rm p j i v * Rm q u k l), rmQ1, ← quadSumNeg]
+      (fun p q u v => Rm p j i v * Rm q u k l), rmQuadraticFirstPairing, ← quadSumNeg]
     refine quadSum_congr gInv fun p q u v => ?_
     have hb := hsym.bianchi p i j v
-    have hs : Rm j p i v = -Rm p j i v := hsym.swap12 j p i v
-    have hq : Rm q u k l = -Rm u q k l := hsym.swap12 q u k l
+    have hs : Rm j p i v = -Rm p j i v := hsym.antisymm12 j p i v
+    have hq : Rm q u k l = -Rm u q k l := hsym.antisymm12 q u k l
     have hx : Rm p i j v = -Rm i j p v + Rm p j i v := by linarith
     rw [hq, hx]
     ring
   have h2 : quadSum gInv (fun p q u v => Rm p i q v * Rm j u k l)
       = ∑ u : ι, Rup i u * Rm u j k l :=
     quadTrDrift gInv hsym hric hRup (fun u => Rm j u k l) (fun u => Rm u j k l)
-      (fun u => hsym.swap12 j u k l) i
+      (fun u => hsym.antisymm12 j u k l) i
   have h5 : quadSum gInv (fun p q u v => Rm p j q v * Rm u i k l)
       = ∑ u : ι, Rup j u * Rm i u k l :=
     quadTrDrift gInv hsym hric hRup (fun u => Rm u i k l) (fun u => Rm i u k l)
-      (fun u => hsym.swap12 u i k l) j
+      (fun u => hsym.antisymm12 u i k l) j
   have h3 : quadSum gInv (fun p q u v => Rm p i k v * Rm j q u l)
-      = rmQ2 gInv Rm i j k l := rfl
+      = rmQuadraticSecondPairing gInv Rm i j k l := rfl
   have h4 : quadSum gInv (fun p q u v => Rm p i l v * Rm j q k u)
-      = -rmQ4 gInv Rm i j k l := by
-    rw [quadSwapRS gInv hgi (fun p q u v => Rm p i l v * Rm j q k u), rmQ4, ← quadSumNeg]
-    exact quadSum_congr gInv fun p q r s => by rw [hsym.swap34 p i l r]; ring
+      = -rmQuadraticThirdPairing gInv Rm i j k l := by
+    rw [quadSwapRS gInv hgi (fun p q u v => Rm p i l v * Rm j q k u), rmQuadraticThirdPairing, ← quadSumNeg]
+    exact quadSum_congr gInv fun p q r s => by rw [hsym.antisymm34 p i l r]; ring
   have h7 : quadSum gInv (fun p q u v => Rm p j k v * Rm q i u l)
-      = -rmQ4 gInv Rm i j k l := by
-    rw [quadSwapPQ gInv hgi (fun p q u v => Rm p j k v * Rm q i u l), rmQ4, ← quadSumNeg]
-    exact quadSum_congr gInv fun p q r s => by rw [hsym.swap12 q j k s]; ring
+      = -rmQuadraticThirdPairing gInv Rm i j k l := by
+    rw [quadSwapPQ gInv hgi (fun p q u v => Rm p j k v * Rm q i u l), rmQuadraticThirdPairing, ← quadSumNeg]
+    exact quadSum_congr gInv fun p q r s => by rw [hsym.antisymm12 q j k s]; ring
   have h8 : quadSum gInv (fun p q u v => Rm p j l v * Rm q i k u)
-      = rmQ2 gInv Rm i j k l := by
+      = rmQuadraticSecondPairing gInv Rm i j k l := by
     rw [quadSwapPQ gInv hgi (fun p q u v => Rm p j l v * Rm q i k u)]
-    rw [quadSwapRS gInv hgi (fun p q r s => Rm q j l s * Rm p i k r), rmQ2]
+    rw [quadSwapRS gInv hgi (fun p q r s => Rm q j l s * Rm p i k r), rmQuadraticSecondPairing]
     refine quadSum_congr gInv fun p q r s => ?_
-    rw [hsym.swap12 q j l r, hsym.swap34 j q l r]
+    rw [hsym.antisymm12 q j l r, hsym.antisymm34 j q l r]
     ring
   rw [rmW, quadSumA4 gInv (fun p q u v => Rm p i j v * Rm u q k l)
       (fun p q u v => Rm p i q v * Rm j u k l) (fun p q u v => Rm p i k v * Rm j q u l)
@@ -613,4 +606,4 @@ theorem rmVar_eq_uhl (g gInv : ι → ι → Real) (Ric Rup : ι → ι → Real
 
 end Algebra
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Geometry.Curvature

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CompactComparison
-import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
-import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.CompactComparison
+public import DifferentialGeometry.Topology.MetricSpace.CurveMidpoint
+public import DifferentialGeometry.Topology.MetricSpace.GeodesicMidpoint
+
+public section
 
 open Set Filter
 open scoped Topology
@@ -40,12 +44,7 @@ theorem exists_radial_trimming_of_metric_segments {Y : Type v} [MetricSpace Y]
 
 end Metric
 
-namespace GC.MetricGeometry
-
-instance BallCarrier.compactSpace {X : Type u} [MetricSpace X] [ProperSpace X]
-    (p : X) (R : ℝ) : CompactSpace (BallCarrier p R) := by
-  change CompactSpace (Metric.closedBall p R)
-  infer_instance
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem PointedBallApprox.ghDist_closedBall_le_of_metric_segments
     {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
@@ -55,8 +54,16 @@ theorem PointedBallApprox.ghDist_closedBall_le_of_metric_segments
     (hsegments : ∀ a b : Y, ∃ g : Icc (0 : ℝ) 1 → Y, Continuous g ∧
       g ⟨0, by norm_num⟩ = a ∧ g ⟨1, by norm_num⟩ = b ∧
       ∀ s t, dist (g s) (g t) = dist a b * dist s t) :
+    letI : CompactSpace (BallCarrier p R) :=
+      inferInstanceAs (CompactSpace (Metric.closedBall p R))
+    letI : CompactSpace (BallCarrier q R) :=
+      inferInstanceAs (CompactSpace (Metric.closedBall q R))
     GromovHausdorff.ghDist (BallCarrier p R) (BallCarrier q R) ≤ 9 * ε / 2 := by
   classical
+  have : CompactSpace (BallCarrier p R) :=
+    inferInstanceAs (CompactSpace (Metric.closedBall p R))
+  have : CompactSpace (BallCarrier q R) :=
+    inferInstanceAs (CompactSpace (Metric.closedBall q R))
   have hR : 0 ≤ R := (f.error_pos.trans f.error_lt_radius).le
   have htrim : ∀ x : BallCarrier p R, ∃ z : Y,
       dist z q ≤ R ∧ dist (f.toFun x) z ≤ ε := by
@@ -104,11 +111,19 @@ theorem PointedGHConverges.tendsto_ghDist_closedBall_of_metric_segments
     letI : ∀ n, Nonempty (BallCarrier (p n) R) :=
       fun n => ⟨⟨p n, by simpa using hR.le⟩⟩
     letI : Nonempty (BallCarrier q R) := ⟨⟨q, by simpa using hR.le⟩⟩
+    letI : ∀ n, CompactSpace (BallCarrier (p n) R) := fun n =>
+      inferInstanceAs (CompactSpace (Metric.closedBall (p n) R))
+    letI : CompactSpace (BallCarrier q R) :=
+      inferInstanceAs (CompactSpace (Metric.closedBall q R))
     Tendsto (fun n => GromovHausdorff.ghDist (BallCarrier (p n) R) (BallCarrier q R))
       atTop (𝓝 0) := by
   let : ∀ n, Nonempty (BallCarrier (p n) R) :=
     fun n => ⟨⟨p n, by simpa using hR.le⟩⟩
   let : Nonempty (BallCarrier q R) := ⟨⟨q, by simpa using hR.le⟩⟩
+  have : ∀ n, CompactSpace (BallCarrier (p n) R) := fun n =>
+    inferInstanceAs (CompactSpace (Metric.closedBall (p n) R))
+  have : CompactSpace (BallCarrier q R) :=
+    inferInstanceAs (CompactSpace (Metric.closedBall q R))
   rw [Metric.tendsto_atTop]
   intro η hη
   let ε := min (η / 10) (R / 2)
@@ -133,6 +148,10 @@ theorem PointedGHConverges.tendsto_ghDist_closedBall_of_approximate_midpoints
     letI : ∀ n, Nonempty (BallCarrier (p n) R) :=
       fun n => ⟨⟨p n, by simpa using hR.le⟩⟩
     letI : Nonempty (BallCarrier q R) := ⟨⟨q, by simpa using hR.le⟩⟩
+    letI : ∀ n, CompactSpace (BallCarrier (p n) R) := fun n =>
+      inferInstanceAs (CompactSpace (Metric.closedBall (p n) R))
+    letI : CompactSpace (BallCarrier q R) :=
+      inferInstanceAs (CompactSpace (Metric.closedBall q R))
     Tendsto (fun n => GromovHausdorff.ghDist (BallCarrier (p n) R) (BallCarrier q R))
       atTop (𝓝 0) :=
   h.tendsto_ghDist_closedBall_of_metric_segments hR
@@ -148,9 +167,13 @@ theorem PointedGHConverges.tendsto_ghDist_closedBall_of_arbitrarily_short_curves
     letI : ∀ n, Nonempty (BallCarrier (p n) R) :=
       fun n => ⟨⟨p n, by simpa using hR.le⟩⟩
     letI : Nonempty (BallCarrier q R) := ⟨⟨q, by simpa using hR.le⟩⟩
+    letI : ∀ n, CompactSpace (BallCarrier (p n) R) := fun n =>
+      inferInstanceAs (CompactSpace (Metric.closedBall (p n) R))
+    letI : CompactSpace (BallCarrier q R) :=
+      inferInstanceAs (CompactSpace (Metric.closedBall q R))
     Tendsto (fun n => GromovHausdorff.ghDist (BallCarrier (p n) R) (BallCarrier q R))
       atTop (𝓝 0) :=
   h.tendsto_ghDist_closedBall_of_approximate_midpoints hR
     (Metric.approximate_midpoints_of_arbitrarily_short_curves hcurves)
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

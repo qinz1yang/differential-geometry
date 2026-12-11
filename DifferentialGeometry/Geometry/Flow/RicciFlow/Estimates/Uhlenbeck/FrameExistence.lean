@@ -1,18 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Isometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.InverseMetric
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.InverseMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Isometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 open Set Filter
-open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open scoped BigOperators Topology NNReal Manifold ContDiff
+open scoped BigOperators _root_.Topology NNReal _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -25,16 +27,16 @@ variable [SigmaCompactSpace M] [T2Space M]
 omit [SigmaCompactSpace M] in
 theorem ricciAt_continuousOn_time
     {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (x : M) (v w : TangentSpace I x) :
     ContinuousOn (fun t : ℝ => S.ricciAt t x (vec2 v w)) (Set.Icc 0 T) := by
   exact hS.continuousOn_ricciAt x v w
 
 noncomputable def solutionUhlenbeckIota
     {T : ℝ} (hT : 0 < T) [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x)) :
     MatrixComp M Idx :=
@@ -53,8 +55,8 @@ noncomputable def solutionUhlenbeckIota
 omit [SigmaCompactSpace M] in
 theorem solutionUhlenbeckIota_spec
     {T : ℝ} (hT : 0 < T) [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] [Nonempty Idx]
     (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x)) :
     (∀ x : M, ∀ a k : Idx,
@@ -69,7 +71,7 @@ theorem solutionUhlenbeckIota_spec
               (fun a x => basisAt x a) t x l k *
             solutionUhlenbeckIota hT S hS basisAt t x a l)
         (Set.Ici 0) t) ∧
-    FrameRicciODEInFrameOn (D := RealTimeInterval.closed 0 T hT.le)
+    FrameRicciODEInFrameOn (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le)
       (solutionUhlenbeckIota hT S hS basisAt)
       (uhlenbeckRupOfSolution (I := I) S (solutionInverseMetricComponents S basisAt)
         (fun a x => basisAt x a)) ∧
@@ -94,10 +96,10 @@ theorem solutionUhlenbeckIota_spec
 omit [SigmaCompactSpace M] in
 theorem solutionUhlenbeckIota_identity_initial_gram
     {T : ℝ} (hT : 0 < T) [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x))
+    (horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x))
     (t : ℝ) (ht : t ∈ Set.Icc 0 T) (x : M) (a b : Fin 3) :
     movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a))
       (solutionUhlenbeckIota hT S hS basisAt) t x a b = if a = b then 1 else 0 := by
@@ -107,7 +109,7 @@ theorem solutionUhlenbeckIota_identity_initial_gram
   rw [hgram]
   have hiota0 := hspec.1 x
   have horth : ∀ i j : Fin 3,
-      (S.base.metric 0).inner x (basisAt x i) (basisAt x j) = if i = j then 1 else 0 := by
+      (S.metric 0).inner x (basisAt x i) (basisAt x j) = if i = j then 1 else 0 := by
     intro i j
     simpa [delta3] using horth0 x i j
   simp [movingFrameGramInFrame, hiota0, horth, Finset.sum_ite_eq]
@@ -115,14 +117,14 @@ theorem solutionUhlenbeckIota_identity_initial_gram
 omit [SigmaCompactSpace M] in
 theorem exists_uhlenbeckFrame_of_finrank
     {T : ℝ} (hT : 0 < T) [I.Boundaryless]
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S (Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le))
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3) :
     ∃ basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x),
-      (∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt x)) ∧
+      (∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt x)) ∧
       ∃ iota : MatrixComp M (Fin 3),
         (∀ x : M, ∀ a k : Fin 3, iota 0 x a k = if a = k then 1 else 0) ∧
-        FrameRicciODEInFrameOn (D := RealTimeInterval.closed 0 T hT.le) iota
+        FrameRicciODEInFrameOn (D := Analysis.TimeInterval.RealTimeInterval.closed 0 T hT.le) iota
           (uhlenbeckRupOfSolution (I := I) S
             (solutionInverseMetricComponents S basisAt) (fun a x => basisAt x a)) ∧
         (∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
@@ -130,10 +132,10 @@ theorem exists_uhlenbeckFrame_of_finrank
             iota t x a b = if a = b then 1 else 0) := by
   classical
   let basisAt₀ : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x) :=
-    fun x => Classical.choose (exists_orthonormalBasisAt (I := I) (S.base.metric 0) x (hdim x))
-  have horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.base.metric 0) x (basisAt₀ x) := by
+    fun x => Classical.choose (exists_orthonormalBasisAt (I := I) (S.metric 0) x (hdim x))
+  have horth0 : ∀ x : M, OrthonormalBasisAt (I := I) (S.metric 0) x (basisAt₀ x) := by
     intro x
-    exact Classical.choose_spec (exists_orthonormalBasisAt (I := I) (S.base.metric 0) x (hdim x))
+    exact Classical.choose_spec (exists_orthonormalBasisAt (I := I) (S.metric 0) x (hdim x))
   let iota : MatrixComp M (Fin 3) := solutionUhlenbeckIota hT S hS basisAt₀
   have hspec := solutionUhlenbeckIota_spec (I := I) (M := M) hT S hS basisAt₀
   refine ⟨basisAt₀, horth0, iota, ?_, ?_, ?_⟩
@@ -147,4 +149,4 @@ theorem exists_uhlenbeckFrame_of_finrank
     exact solutionUhlenbeckIota_identity_initial_gram
       (I := I) (M := M) hT S hS basisAt₀ horth0 t ht x a b
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

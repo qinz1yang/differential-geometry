@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Topology.Order.Compact
+
+public section
 
 set_option autoImplicit false
 
@@ -129,7 +133,7 @@ theorem tendsto_gronwallBound_zero_zero (L T : ℝ) :
     hcont.continuousAt
   simpa only [gronwallBound_ε0_δ0] using hzero.tendsto
 
-private theorem exists_pos_gronwallBound_lt
+theorem exists_pos_gronwallBound_lt
     (L T R : ℝ) (hR : 0 < R) :
     ∃ θ : ℝ, 0 < θ ∧ θ < R ∧ gronwallBound θ L θ T < R := by
   let e : ℕ → ℝ := fun n => 1 / (n + 1 : ℝ)
@@ -287,7 +291,7 @@ theorem integralCurve_tendstoUniformlyOn_of_limit_tube
 
 end DifferentialGeometry.Analysis.ODE
 
-noncomputable section
+section
 
 open Filter Metric Set
 open scoped NNReal
@@ -347,7 +351,7 @@ theorem integralCurve_tendstoUniformlyOn_of_fderiv_compact
   filter_upwards [hd, hderiv] with i hdi hi
   intro p hp t ht
   have htI : t ∈ Icc a b := Ico_subset_Icc_self ht
-  apply Convex.lipschitzOnWith_of_nnnorm_fderiv_le
+  apply Convex.lipschitzOnWith_of_nnNorm_fderiv_le
     (fun x _ => hdi t htI x) ?_ (convex_closedBall _ _)
   intro x hx
   rw [← NNReal.coe_le_coe]

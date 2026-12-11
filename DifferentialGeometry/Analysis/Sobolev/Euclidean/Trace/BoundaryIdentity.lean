@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+
+public section
 
 section
 
-noncomputable section
+section
 
 open Filter MeasureTheory
 open scoped Topology NNReal

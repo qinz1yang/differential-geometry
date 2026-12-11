@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SmallChains
+module
+
+public import DifferentialGeometry.Topology.Homology.SmallChains
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,6 @@ variable (X : TopCat.{u}) (s : Set X)
 local notation "A" => smallSingularSimplices X (fun _ : Unit ↦ s)
 local notation "j" => TopCat.toSSet.map (TopCat.ofHom
   (ContinuousMap.mk Subtype.val (continuous_subtype_val : Continuous (Subtype.val : s → X))))
-
 
 def singularSubspaceEquiv (n : SimplexCategoryᵒᵖ) :
     (TopCat.toSSet.obj (TopCat.of s)).obj n ≃ (A : SSet).obj n where
@@ -36,7 +39,6 @@ def singularSubspaceEquiv (n : SimplexCategoryᵒᵖ) :
     ext z
     rfl
 
-
 def singularSubspaceIso : TopCat.toSSet.obj (TopCat.of s) ≅ (A : SSet) :=
   NatIso.ofComponents (fun n ↦ (singularSubspaceEquiv X s n).toIso) (by
     intro n m f
@@ -44,11 +46,9 @@ def singularSubspaceIso : TopCat.toSSet.obj (TopCat.of s) ≅ (A : SSet) :=
     apply Subtype.ext
     exact ConcreteCategory.congr_hom ((j).naturality f) σ)
 
-
 @[reassoc (attr := simp)]
 theorem singularSubspaceIso_hom_ι :
     (singularSubspaceIso X s).hom ≫ (A).ι = (j) := rfl
-
 
 @[reassoc (attr := simp)]
 theorem singularSubspaceIso_inv_inclusion :
@@ -57,12 +57,10 @@ theorem singularSubspaceIso_inv_inclusion :
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-
 def singularSubspaceChainIso :
     (((singularChainComplexFunctor (ModuleCat.{u} k)).obj R).obj (TopCat.of s)) ≅
       (A : SSet).chainComplex R :=
   ((SSet.chainComplexFunctor (ModuleCat.{u} k)).obj R).mapIso (singularSubspaceIso X s)
-
 
 @[reassoc]
 theorem ι_singularSubspaceChainIso_hom_f {n : ℕ}
@@ -71,7 +69,6 @@ theorem ι_singularSubspaceChainIso_hom_f {n : ℕ}
         (singularSubspaceChainIso X s R).hom.f n =
       (A : SSet).ιChainComplex (singularSubspaceEquiv X s (op ⦋n⦌) σ) :=
   SSet.ι_chainComplexMap_f _ _ _ R σ
-
 
 @[reassoc]
 theorem ι_singularSubspaceChainIso_inv_f {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
@@ -89,7 +86,6 @@ theorem singularSubspaceChainIso_hom_inclusion :
       ((SSet.chainComplexFunctor _).obj R).map _ =
     ((SSet.chainComplexFunctor _).obj R).map _
   rw [← Functor.map_comp, singularSubspaceIso_hom_ι]
-
 
 @[reassoc (attr := simp)]
 theorem singularSubspaceChainIso_inv_inclusion :

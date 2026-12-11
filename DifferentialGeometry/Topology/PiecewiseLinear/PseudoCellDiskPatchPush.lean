@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+
+public section
 
 open Set Topology
 
@@ -17,7 +20,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem IsPseudoCell.exists_disk_push_of_coincident_patch {Ec Eint Ebd Γ D T Ω : Set E3}
     {P : E3} (hpc : IsPseudoCell Ec Eint Ebd P) {r : (Fin 3 → ℝ) → E3}
     (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Γ)
-    (hD : IsPLBall 2 D) (hDΓ : D ⊆ r '' openSimplex (stdVertices 1))
+    (hD : IsPLBall 2 D) (hDΓ : D ⊆ r '' Analysis.Convex.openSimplex (stdVertices 1))
     (hDE : D ⊆ Eint \ {P}) (hT : IsClosed T) (hDT : Disjoint D T)
     (hΓE : Γ ∩ Ec ⊆ D ∪ T) (hΩ : IsOpen Ω) (hΓΩ : Γ ⊆ Ω) :
     ∃ (Γ' : Set E3) (q : (Fin 3 → ℝ) → E3),
@@ -64,7 +67,7 @@ theorem IsPseudoCell.exists_disk_push_of_coincident_patch {Ec Eint Ebd Γ D T Ω
   have hKball : IsPLBall 3 K.space := hKspace.symm ▸
     isPLBall_convexHull_of_affineIndependent F hF hFcard
   have hK := hKball.isCombinatorialManifoldWithBoundary
-  have hint : interior K.space = openSimplex F := by
+  have hint : interior K.space = Analysis.Convex.openSimplex F := by
     rw [hKspace, interior_convexHull_eq_openSimplex hF (by omega)]
   have hΓint : Γ ⊆ interior K.space :=
     (subset_union_left.trans hFM).trans hint.symm.subset
@@ -105,8 +108,8 @@ theorem IsPseudoCell.exists_disk_push_of_coincident_patch {Ec Eint Ebd Γ D T Ω
   have hDO : D ⊆ O := fun x hx =>
     ⟨⟨mem_interior_iff_mem_nhds.mpr (hNnhds' x hx), hDV hx⟩,
       disjoint_left.mp hDΔ₁ hx⟩
-  have hOV : O ⊆ V := inter_subset_left.trans inter_subset_right
-  have hON : O ⊆ N := (inter_subset_left.trans inter_subset_left).trans interior_subset
+  have hOV : O ⊆ V := sdiff_subset.trans inter_subset_right
+  have hON : O ⊆ N := (sdiff_subset.trans inter_subset_left).trans interior_subset
   have hfrontO : O ∩ Ec = O ∩ frontier B.space := by
     rw [frontier_space_eq_boundaryComplex_space_of_finrank hdim B
       hB.isCombinatorialManifoldWithBoundary, hfront]

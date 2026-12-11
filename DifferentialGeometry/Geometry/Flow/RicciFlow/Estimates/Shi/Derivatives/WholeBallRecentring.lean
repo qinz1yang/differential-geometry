@@ -1,19 +1,40 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+module
 
-/-!
-# Whole-ball Shi estimates by recentring (chapters 9–10, adapter A11a)
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalBall
+public import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
 
-The terminal Shi estimate `shi_curvDerivNorm_terminal_of_terminal_ball`
-(`Estimates/Shi/Derivatives/TerminalBall.lean`) bounds the derivatives of the curvature at the
-centre of a compact closed ball.  Recentring it at every point `q` of the ball `B(p, s)`, on the
-closed ball `B̄(q, s/2) ⊆ B̄(p, 3s/2)` (closed in the compact `B̄(p, 3s/2)`), with the left end
-`a' = t - τ s²/2`, the constant `K = C₀/s²` and the radius `R = s/2`, gives a bound on the whole
-ball whose constant does not depend on `q` (the ratio `β = 1/2` is uniform).
-
-Only `Ioo` regularity on the original window is used: after the shift, `Ico a' t ⊆ Ioo (t - τ s²) t`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -25,7 +46,7 @@ open scoped Manifold ContDiff ENNReal
 namespace FILL910
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives
 
 section Shi
 
@@ -34,8 +55,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- The constant bookkeeping of A11a: the terminal Shi constant with `K = C₀/s²`,
-`b - a = τ s²/2` and `R = s/2` is the scale-free coefficient times `s^{-(m+2)}`. -/
 theorem shiLocalUniformBound_recentred_eq (n m : ℕ) {τ s C₀ : ℝ} (hτ : 0 < τ) (hs : 0 < s) :
     shiLocalUniformBound n m (C₀ / s ^ 2 * (τ * s ^ 2 / 2))
         (s / 2 * Real.sqrt (C₀ / s ^ 2) /
@@ -64,22 +83,18 @@ theorem shiLocalUniformBound_recentred_eq (n m : ℕ) {τ s C₀ : ℝ} (hτ : 0
   field_simp
   ring
 
-/-- A11a (I11, M): whole-ball Shi by recentring with the uniform ratio `β = 1/2`.
-For `q ∈ B(p, s)` apply `shi_curvDerivNorm_terminal_of_terminal_ball` on the closed ball
-`B̄_{g(t)}(q, s/2) ⊆ B̄_{g(t)}(p, 3s/2)` (closed in a compact set), with left end
-`a' = t - τ s²/2`, `K = C₀/s²` and `b - a' = τ s²/2`.  The constant does not depend on `q`. -/
-theorem A11a_shi_whole_ball_of_uniform_bound
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+theorem _root_.DifferentialGeometry.RicciFlow.shi_curvDerivNorm_le_on_ball_of_uniform_curvature_bound
+    {D : Analysis.TimeInterval.RealTimeInterval} (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     {t τ s C₀ : ℝ} (hτ : 0 < τ) (hs : 0 < s) (hC₀ : 0 < C₀)
     (hcarrier : Icc (t - τ * s ^ 2) t ⊆ D.carrier)
     (hregular : Ioo (t - τ * s ^ 2) t ⊆ D.regular)
-    (p : M) (hcompact : IsCompact (riemannianClosedBallOf (S.base.metric t) p (3 * s / 2)))
+    (p : M) (hcompact : IsCompact (riemannianClosedBallOf (S.metric t) p (3 * s / 2)))
     (hcurv : ∀ u ∈ Icc (t - τ * s ^ 2) t,
-      ∀ y ∈ riemannianClosedBallOf (S.base.metric t) p (3 * s / 2),
-        curvDerivNormSq (I := I) 0 (S.base.metric u) y ≤ (C₀ / s ^ 2) ^ 2)
+      ∀ y ∈ riemannianClosedBallOf (S.metric t) p (3 * s / 2),
+        curvDerivNormSq (I := I) 0 (S.metric u) y ≤ (C₀ / s ^ 2) ^ 2)
     (m : ℕ) :
-    ∀ q ∈ riemannianBallOf (S.base.metric t) p s,
-      curvDerivNorm (I := I) m (S.base.metric t) q ≤
+    ∀ q ∈ riemannianBallOf (S.metric t) p s,
+      curvDerivNorm (I := I) m (S.metric t) q ≤
         shiLocalUniformBound (Module.finrank ℝ E) m (C₀ * τ / 2)
             (Real.sqrt C₀ / (8 * Real.exp ((Module.finrank ℝ E : ℝ) ^ 2 * (C₀ * τ / 2)))) *
           C₀ / Real.sqrt (τ / 2) ^ m / s ^ (m + 2) := by
@@ -88,11 +103,11 @@ theorem A11a_shi_whole_ball_of_uniform_bound
   have hlt : t - τ * s ^ 2 / 2 < t := by linarith
   have hK : 0 < C₀ / s ^ 2 := by positivity
   have hR : 0 < s / 2 := by positivity
-  have hsub : riemannianClosedBallOf (S.base.metric t) q (s / 2) ⊆
-      riemannianClosedBallOf (S.base.metric t) p (3 * s / 2) :=
+  have hsub : riemannianClosedBallOf (S.metric t) q (s / 2) ⊆
+      riemannianClosedBallOf (S.metric t) p (3 * s / 2) :=
     riemannianClosedBallOf_subset_of_add_radius_le _ hs.le hR.le (by linarith)
-      (show riemannianEDistOf (S.base.metric t) p q ≤ ENNReal.ofReal s from le_of_lt hq)
-  have hcpt : IsCompact (riemannianClosedBallOf (S.base.metric t) q (s / 2)) :=
+      (show riemannianEDistOf (S.metric t) p q ≤ ENNReal.ofReal s from le_of_lt hq)
+  have hcpt : IsCompact (riemannianClosedBallOf (S.metric t) q (s / 2)) :=
     hcompact.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hsub
   have hIcc : Icc (t - τ * s ^ 2 / 2) t ⊆ Icc (t - τ * s ^ 2) t :=
     Icc_subset_Icc (by linarith) le_rfl

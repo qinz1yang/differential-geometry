@@ -1,48 +1,52 @@
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Topology.Order.DisjointGraphs
-import DifferentialGeometry.Geometry.Neck.SpatialOscillation
-import DifferentialGeometry.Geometry.Neck.OverlapBand
-import DifferentialGeometry.Geometry.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckImageRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderBallCapture
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
+public import DifferentialGeometry.Geometry.Neck.SpatialImageRadius
+public import DifferentialGeometry.Geometry.Neck.OverlapBand
+public import DifferentialGeometry.Geometry.Neck.SpatialOscillation
+public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
+public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
+
+public section
 
 noncomputable section
+
 
 open Set Bundle
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Neck
 
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 
 universe u
 
 theorem SpatialNeck.ball_subset_closed_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] [T2Space M]
-    {g : SmoothRiemannianMetric I3 M} {p : M} {eps r : ℝ}
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {p : M} {eps r : ℝ}
     (nk : SpatialNeck g eps p) (hr : 0 < r) (hreps : r < eps⁻¹) :
     riemannianBallOf (DifferentialGeometry.scaleMetric (metricScalarAt g p) nk.Q_pos g) p (r / 2) ⊆
       nk.map '' (univ ×ˢ Icc (-r) r) := by
   have hslab : (univ ×ˢ Icc (-r) r : Set Cylinder) ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro z hz
     exact ⟨hz.1, (neg_lt_neg hreps).trans_le hz.2.1, hz.2.2.trans_lt hreps⟩
-  have h := collar_ball_subset_image nk.cylinder _ nk.map nk.comparison rfl
+  have h := Geometry.Neck.collar_ball_subset_image nk.cylinder _ nk.map nk.comparison rfl
     (by linarith [nk.eps_small]) (by simp) hr nk.domain hslab nk.center
   simpa only [nk.center_eq] using h
 
 private theorem exists_uniform_closed_slab_radius :
     ∃ R : ℝ, 0 < R ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-        (g : SmoothRiemannianMetric I3 M) (p : M) (eps : ℝ),
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+        (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p : M) (eps : ℝ),
         eps ≤ 1 / 32 → ∀ nk : SpatialNeck g eps p,
           ∀ z ∈ univ ×ˢ Icc (-1 : ℝ) 1,
             riemannianEDistOf (scaleMetric (metricScalarAt g p) nk.Q_pos g)
               p (nk.map z) ≤ ENNReal.ofReal R := by
-  obtain ⟨R, hR, hbound⟩ := exists_uniform_spatial_neck_image_radius.{u}
+  obtain ⟨R, hR, hbound⟩ := Geometry.Neck.exists_uniform_spatial_neck_image_radius.{u}
     (by norm_num : (0 : ℝ) < 1 / 32) (by norm_num : (1 / 32 : ℝ) < 1 / 2)
   refine ⟨R, hR, ?_⟩
   intro M _ _ _ g p eps heps nk z hz
@@ -52,8 +56,8 @@ private theorem exists_uniform_closed_slab_radius :
   constructor <;> linarith [hz.2.1, hz.2.2]
 
 private theorem scaled_edist_le_twice
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hab : a ≤ 4 * b) (x y : M) :
     riemannianEDistOf (scaleMetric a ha g) x y ≤
       2 * riemannianEDistOf (scaleMetric b hb g) x y := by
@@ -66,30 +70,75 @@ private theorem scaled_edist_le_twice
   norm_num only [ENNReal.ofReal_ofNat] at h
   exact h
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem intrinsic_edist_triangle
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (x y z : M) :
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (x y z : M) :
     riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z := by
-  let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle (I := I3) (x := x) (y := y) (z := z)
+  let : RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_triangle (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (x := x) (y := y) (z := z)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem intrinsic_edist_comm
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (x y : M) :
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+theorem intrinsic_edist_comm
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (x y : M) :
     riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm (I := I3) (x := x) (y := y)
+  let : RiemannianBundle (TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.riemannianEDist_comm (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (x := x) (y := y)
+
+private theorem spatial_unit_slab_subset_closed_slab_of_common_point
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps R B : ℝ}
+    (hB : 1 < B) (hBinv : B + 1 < eps⁻¹) (hRB : 5 * R < B / 2)
+    (himage : ∀ (p : M) (np : SpatialNeck g eps p) (y : M),
+      y ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
+        riemannianEDistOf (scaleMetric (metricScalarAt g p) np.Q_pos g) p y ≤
+          ENNReal.ofReal R)
+    {p q x : M} (np : SpatialNeck g eps p) (nq : SpatialNeck g eps q)
+    (hscalar : metricScalarAt g q ≤ 4 * metricScalarAt g p)
+    (hxnp : x ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1))
+    (hxnq : x ∈ nq.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
+    np.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆ nq.map '' (univ ×ˢ Icc (-B) B) := by
+  intro y hy
+  apply DifferentialGeometry.Geometry.Neck.SpatialNeck.ball_subset_closed_slab nq (zero_lt_one.trans hB) ((lt_add_one B).trans hBinv)
+  let gq := scaleMetric (metricScalarAt g q) nq.Q_pos g
+  have hqx := himage q nq x hxnq
+  have hpx := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p x).trans
+    (mul_le_mul' le_rfl (himage p np x hxnp))
+  have hpy := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p y).trans
+    (mul_le_mul' le_rfl (himage p np y hy))
+  have hqp : riemannianEDistOf gq q p ≤ ENNReal.ofReal R + 2 * ENNReal.ofReal R := by
+    apply (intrinsic_edist_triangle gq q x p).trans
+    rw [intrinsic_edist_comm gq x p]
+    exact add_le_add hqx hpx
+  have hqy : riemannianEDistOf gq q y ≤
+      (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R :=
+    (intrinsic_edist_triangle gq q p y).trans (add_le_add hqp hpy)
+  have hreal : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
+      ENNReal.ofReal (5 * R) := by
+    have heq : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
+        5 * ENNReal.ofReal R := by ring
+    rw [heq, ← ENNReal.ofReal_ofNat 5, ← ENNReal.ofReal_mul (by norm_num)]
+  rw [hreal] at hqy
+  exact hqy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
+    (div_pos (zero_lt_one.trans hB) (by norm_num))).mpr hRB)
+
+private theorem spatial_unit_slab_isPreconnected :
+    IsPreconnected (univ ×ˢ Icc (-1 : ℝ) 1 : Set Cylinder) := by
+  let : PreconnectedSpace (Sphere 2) := Subtype.preconnectedSpace
+    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
+      (0 : ThreeSpace) 1)
+  exact isPreconnected_univ.prod isPreconnected_Icc
 
 theorem exists_spatial_neck_intersection_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
@@ -106,30 +155,30 @@ theorem exists_spatial_neck_intersection_tolerance :
                 σ • Geometry.Operator.gradFun g nk₁.cylindricalChart.axial x)) ≤ 369424 * eps := by
   obtain ⟨R, hR, hbound⟩ := exists_uniform_closed_slab_radius.{u}
   let B : ℝ := 12 * (R + 1)
-  have hB : 1 < B := by dsimp only [B]; linarith
+  have hB : 1 < B := by dsimp only [B]; linarith only [hR]
   let eta : ℝ := min (1 / 400000) (min (1 / 32) (1 / (2 * B)))
   have heta : 0 < eta := by dsimp only [eta]; positivity
   have heta_small : eta < 1 / 200000 := by
     have := min_le_left (1 / 400000 : ℝ) (min (1 / 32) (1 / (2 * B)))
     dsimp only [eta]
-    linarith
+    linarith only [this]
   refine ⟨eta, heta, heta_small, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ hmeet
   have hsmall : eps < 1 / 200000 := heps.trans_lt heta_small
   have heps32 : eps ≤ 1 / 32 := heps.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hepsB : eps ≤ 1 / (2 * B) := heps.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hBinv : B + 1 < eps⁻¹ := by
-    have hbpos : 0 < 2 * B := by linarith
+    have hbpos : 0 < 2 * B := by linarith only [hB]
     have hm := (le_div_iff₀ hbpos).mp hepsB
-    apply (lt_inv_comm₀ (by linarith : 0 < B + 1) nk₀.eps_pos).mpr
+    apply (lt_inv_comm₀ (by linarith only [hB] : 0 < B + 1) nk₀.eps_pos).mpr
     rw [inv_eq_one_div]
-    apply (lt_div_iff₀ (by linarith : 0 < B + 1)).mpr
-    nlinarith [nk₀.eps_pos]
-  have hunit : (1 : ℝ) < eps⁻¹ := by linarith
+    apply (lt_div_iff₀ (by linarith only [hB] : 0 < B + 1)).mpr
+    nlinarith only [hm, hB, nk₀.eps_pos]
+  have hunit : (1 : ℝ) < eps⁻¹ := hB.trans ((lt_add_one B).trans hBinv)
   have hunitCore : (univ ×ˢ Icc (-1 : ℝ) 1 : Set Cylinder) ⊆
       univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, (neg_lt_neg hunit).trans_le hz.2.1, hz.2.2.trans_lt hunit⟩
   obtain ⟨x, hx₀, hx₁⟩ := hmeet
   have hratio₁ := nk₁.scalar_ratio_of_common_point nk₀ hsmall
     ((image_mono hunitCore) hx₁) ((image_mono hunitCore) hx₀)
@@ -137,11 +186,13 @@ theorem exists_spatial_neck_intersection_tolerance :
     ((image_mono hunitCore) hx₀) ((image_mono hunitCore) hx₁)
   have hscalar₁ : metricScalarAt g p₁ ≤ 4 * metricScalarAt g p₀ := by
     have h := (abs_le.mp hratio₁).2
-    have hdiv : metricScalarAt g p₁ / metricScalarAt g p₀ ≤ 4 := by linarith
+    have hdiv : metricScalarAt g p₁ / metricScalarAt g p₀ ≤ 4 := by
+      linarith only [h, hsmall]
     exact (div_le_iff₀ nk₀.Q_pos).mp hdiv
   have hscalar₀ : metricScalarAt g p₀ ≤ 4 * metricScalarAt g p₁ := by
     have h := (abs_le.mp hratio₀).2
-    have hdiv : metricScalarAt g p₀ / metricScalarAt g p₁ ≤ 4 := by linarith
+    have hdiv : metricScalarAt g p₀ / metricScalarAt g p₁ ≤ 4 := by
+      linarith only [h, hsmall]
     exact (div_le_iff₀ nk₁.Q_pos).mp hdiv
   have himage (p : M) (np : SpatialNeck g eps p) (y : M)
       (hy : y ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
@@ -154,36 +205,15 @@ theorem exists_spatial_neck_intersection_tolerance :
       (hxnp : x ∈ np.map '' (univ ×ˢ Icc (-1 : ℝ) 1))
       (hxnq : x ∈ nq.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) :
       np.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆ nq.map '' (univ ×ˢ Icc (-B) B) := by
-    intro y hy
-    apply nq.ball_subset_closed_slab (by linarith) (by linarith)
-    let gq := scaleMetric (metricScalarAt g q) nq.Q_pos g
-    have hqx := himage q nq x hxnq
-    have hpx := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p x).trans
-      (mul_le_mul' le_rfl (himage p np x hxnp))
-    have hpy := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p y).trans
-      (mul_le_mul' le_rfl (himage p np y hy))
-    have hqp : riemannianEDistOf gq q p ≤ ENNReal.ofReal R + 2 * ENNReal.ofReal R := by
-      apply (intrinsic_edist_triangle gq q x p).trans
-      rw [intrinsic_edist_comm gq x p]
-      exact add_le_add hqx hpx
-    have hqy : riemannianEDistOf gq q y ≤
-        (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R :=
-      (intrinsic_edist_triangle gq q p y).trans (add_le_add hqp hpy)
-    have hreal : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
-        ENNReal.ofReal (5 * R) := by
-      have heq : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
-          5 * ENNReal.ofReal R := by ring
-      rw [heq, ← ENNReal.ofReal_ofNat 5, ← ENNReal.ofReal_mul (by norm_num)]
-    rw [hreal] at hqy
-    exact hqy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity : 0 < B / 2)).mpr
-      (by dsimp only [B]; linarith))
+    exact spatial_unit_slab_subset_closed_slab_of_common_point hB hBinv
+      (by dsimp only [B]; linarith only [hR]) himage np nq hscalar hxnp hxnq
   have hBcore : (univ ×ˢ Icc (-B) B : Set Cylinder) ⊆
       univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1) := by
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, by constructor <;> linarith only [hBinv, hz.2.1, hz.2.2]⟩
   have hunitB : (univ ×ˢ Icc (-1 : ℝ) 1 : Set Cylinder) ⊆ univ ×ˢ Icc (-B) B := by
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, (neg_le_neg hB.le).trans hz.2.1, hz.2.2.trans hB.le⟩
   let S := nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∪ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)
   have hsub₀ : S ⊆ nk₀.map '' (univ ×ˢ Ioo (-eps⁻¹ + 1) (eps⁻¹ - 1)) :=
     union_subset ((image_mono hunitB).trans (image_mono hBcore))
@@ -197,10 +227,7 @@ theorem exists_spatial_neck_intersection_tolerance :
       (nk.map.contMDiffOn_toFun.continuousOn.mono (hunitCore.trans nk.domain))
   have hpre (p : M) (nk : SpatialNeck g eps p) :
       IsPreconnected (nk.map '' (univ ×ˢ Icc (-1 : ℝ) 1)) := by
-    let : PreconnectedSpace (Sphere 2) := Subtype.preconnectedSpace
-      (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
-        (0 : ThreeSpace) 1)
-    exact (isPreconnected_univ.prod isPreconnected_Icc).image nk.map
+    exact spatial_unit_slab_isPreconnected.image nk.map
       (nk.map.contMDiffOn_toFun.continuousOn.mono (hunitCore.trans nk.domain))
   have hSpre : IsPreconnected S := IsPreconnected.union x hx₀ hx₁ (hpre p₀ nk₀) (hpre p₁ nk₁)
   have hSin (p : M) (nk : SpatialNeck g eps p)
@@ -208,7 +235,7 @@ theorem exists_spatial_neck_intersection_tolerance :
       S ⊆ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
     apply hs.trans (image_mono _)
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, by constructor <;> linarith only [hz.2.1, hz.2.2]⟩
   obtain ⟨σ, hσ, hgrad⟩ := nk₀.exists_sign_axial_gradient_bound_on_preconnected nk₁
     hsmall hsmall hSpre (hSin p₀ nk₀ hsub₀) (hSin p₁ nk₁ hsub₁)
   refine ⟨(hcompact p₀ nk₀).union (hcompact p₁ nk₁),
@@ -221,8 +248,8 @@ theorem exists_spatial_neck_overlap_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           riemannianEDistOf (scaleMetric (metricScalarAt g p₀) nk₀.Q_pos g) p₀ p₁ <
             ENNReal.ofReal (1 / 8 : ℝ) →
@@ -249,7 +276,7 @@ theorem exists_spatial_neck_overlap_tolerance :
     intro z hz
     exact ⟨hz.1, (neg_lt_neg hunit).trans_le hz.2.1, hz.2.2.trans_lt hunit⟩
   have h₁₀ : p₁ ∈ nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) := by
-    apply nk₀.ball_subset_closed_slab (by norm_num : (0 : ℝ) < 1) hunit
+    apply DifferentialGeometry.Geometry.Neck.SpatialNeck.ball_subset_closed_slab nk₀ (by norm_num : (0 : ℝ) < 1) hunit
     exact hnear.trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 1 / 2)).mpr
       (by norm_num))
   have h₁₁ : p₁ ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) :=
@@ -261,7 +288,7 @@ theorem exists_spatial_neck_overlap_tolerance :
     apply (div_le_iff₀ nk₀.Q_pos).mp
     linarith [heps.trans_lt heta_small]
   have h₀₁ : p₀ ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) := by
-    apply nk₁.ball_subset_closed_slab (by norm_num : (0 : ℝ) < 1) hunit
+    apply DifferentialGeometry.Geometry.Neck.SpatialNeck.ball_subset_closed_slab nk₁ (by norm_num : (0 : ℝ) < 1) hunit
     change riemannianEDistOf (scaleMetric (metricScalarAt g p₁) nk₁.Q_pos g) p₁ p₀ < _
     rw [intrinsic_edist_comm _ p₁ p₀]
     have hle := scaled_edist_le_twice g nk₁.Q_pos nk₀.Q_pos hscalar p₀ p₁
@@ -276,11 +303,11 @@ theorem exists_spatial_neck_overlap_tolerance :
   exact ⟨hcompact, hconnected, h₀₁, h₁₀, hsub₀, hsub₁, hgrad⟩
 
 private theorem axial_contMDiffAt
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [T2Space M] {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p x : M}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    [T2Space M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {p x : M}
     (nk : SpatialNeck g eps p) (heps : eps < 1 / 200000)
     (hx : x ∈ nk.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)) :
-    ContMDiffAt I3 𝓘(ℝ) 1 nk.cylindricalChart.axial x := by
+    ContMDiffAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ) 1 nk.cylindricalChart.axial x := by
   obtain ⟨_, _, hsmooth, _⟩ := nk.cylindricalChart.exists_least_ricci_field_close_to_gradient g
     isOpen_univ eps heps nk.cylindricalChart_metricCloseOn
   have hmem : x ∈ nk.cylindricalChart.target := hx
@@ -288,24 +315,24 @@ private theorem axial_contMDiffAt
     (nk.cylindricalChart.target.isOpen.mem_nhds hmem)).of_le (by simp)
 
 private theorem signed_axial_mfderiv_bound
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) {u v : M → ℝ} {σ L : ℝ} {x : M}
-    (hu : MDifferentiableAt I3 𝓘(ℝ) u x) (hv : MDifferentiableAt I3 𝓘(ℝ) v x)
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) {u v : M → ℝ} {σ L : ℝ} {x : M}
+    (hu : MDifferentiableAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ) u x) (hv : MDifferentiableAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ) v x)
     (hgrad : Real.sqrt (g.inner x
       (Geometry.Operator.gradFun g u x - σ • Geometry.Operator.gradFun g v x)
       (Geometry.Operator.gradFun g u x - σ • Geometry.Operator.gradFun g v x)) ≤ L) :
-    ∀ w : TangentSpace I3 x,
-      |(show ℝ from mfderiv I3 𝓘(ℝ) (fun y => u y - σ * v y) x w)| ≤
+    ∀ w : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel x,
+      |(show ℝ from mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ) (fun y => u y - σ * v y) x w)| ≤
         L * Real.sqrt (g.inner x w w) := by
   intro w
-  have hh := (Geometry.Gradient.abs_mvfderiv_signed_difference_le_gradient_norm g u v σ x w).trans
+  have hh := (Operator.Gradient.abs_mvfderiv_signed_difference_le_gradient_norm g u v σ x w).trans
     (mul_le_mul_of_nonneg_right hgrad (Real.sqrt_nonneg _))
-  have heq : mvfderiv I3 (fun y => u y - σ * v y) x w =
-      mvfderiv I3 u x w - σ * mvfderiv I3 v x w := by
-    have hconst : MDifferentiableAt I3 𝓘(ℝ) (fun y => σ * v y) x :=
+  have heq : mvfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (fun y => u y - σ * v y) x w =
+      mvfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel u x w - σ * mvfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel v x w := by
+    have hconst : MDifferentiableAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ) (fun y => σ * v y) x :=
       mdifferentiableAt_const.mul hv
     rw [mvfderiv_fun_sub hu hconst]
-    rw [DifferentialGeometry.mvfderiv_const_mul I3 σ hv]
+    rw [DifferentialGeometry.mvfderiv_const_mul DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel σ hv]
     rfl
   exact heq ▸ hh
 
@@ -313,8 +340,8 @@ theorem exists_spatial_neck_anchored_overlap_estimates :
     ∃ eta C : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧ 0 < C ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (z : M), z ∈ nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
           z ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
@@ -331,7 +358,7 @@ theorem exists_spatial_neck_anchored_overlap_estimates :
                   σ • Geometry.Operator.gradFun g nk₁.cylindricalChart.axial x)) ≤
                 369424 * eps := by
   obtain ⟨eta, heta, heta_small, hcontrol⟩ := exists_spatial_neck_intersection_tolerance.{u}
-  obtain ⟨D, hD, hosc⟩ := exists_spatial_neck_slab_oscillation_constant.{u}
+  obtain ⟨D, hD, hosc⟩ := Geometry.Neck.exists_spatial_neck_slab_oscillation_constant.{u}
   refine ⟨eta, 2 * D * 369424, heta, heta_small, by positivity, ?_⟩
   intro eps heps M _ _ _ _ g p₀ p₁ nk₀ nk₁ z hz₀ hz₁
   have hepspos := nk₀.eps_pos
@@ -349,7 +376,7 @@ theorem exists_spatial_neck_anchored_overlap_estimates :
   let f : M → ℝ := fun x => nk₀.cylindricalChart.axial x - σ * nk₁.cylindricalChart.axial x
   have hf₀ (x : M) (hx : x ∈ S) := axial_contMDiffAt nk₀ (heps.trans_lt heta_small) (hfull x hx).1
   have hf₁ (x : M) (hx : x ∈ S) := axial_contMDiffAt nk₁ (heps.trans_lt heta_small) (hfull x hx).2
-  have hf (x : M) (hx : x ∈ S) : ContMDiffAt I3 𝓘(ℝ) 1 f x :=
+  have hf (x : M) (hx : x ∈ S) : ContMDiffAt DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel 𝓘(ℝ) 1 f x :=
     (hf₀ x hx).sub (contMDiffAt_const.mul (hf₁ x hx))
   have hb (x : M) (hx : x ∈ S) := signed_axial_mfderiv_bound g
     ((hf₀ x hx).mdifferentiableAt one_ne_zero) ((hf₁ x hx).mdifferentiableAt one_ne_zero)
@@ -385,8 +412,8 @@ theorem exists_spatial_neck_ordered_overlap_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (z : M), z ∈ nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
           z ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) →
@@ -464,8 +491,8 @@ theorem exists_spatial_neck_graph_band_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
             nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1)).Nonempty →
@@ -520,8 +547,8 @@ theorem exists_spatial_neck_triple_gap_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ p₂ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ p₂ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (nk₂ : SpatialNeck g eps p₂),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
@@ -591,8 +618,8 @@ theorem exists_spatial_neck_triple_order_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
         ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-          [IsManifold I3 ∞ M] [T2Space M]
-          (g : SmoothRiemannianMetric I3 M) (p₀ p₁ p₂ : M)
+          [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+          (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M) (p₀ p₁ p₂ : M)
           (nk₀ : SpatialNeck g eps p₀) (nk₁ : SpatialNeck g eps p₁)
           (nk₂ : SpatialNeck g eps p₂),
           (nk₀.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∩
@@ -618,4 +645,110 @@ theorem exists_spatial_neck_triple_order_tolerance :
   rw [hxy] at hl
   linarith
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M}
+  {eps : ℝ} {x y : M}
+
+private theorem neck_slab_subset_window {r : ℝ} (hr : r < eps⁻¹) :
+    (univ : Set (Sphere 2)) ×ˢ Icc (-r) r ⊆ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
+  intro z hz
+  exact ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩
+
+theorem SpatialNeck.image_slab_subset_of_center_mem_slab
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x y : M}
+    (nk₀ : SpatialNeck g eps x) (nk₁ : SpatialNeck g eps y)
+    (hsmall : eps < 1 / 1000000) {r₀ r₁ : ℝ}
+    (hr₀ : 0 ≤ r₀) (hr₁ : 0 ≤ r₁)
+    (hfit₀ : r₀ ≤ eps⁻¹ / 10) (hfit₁ : r₁ ≤ eps⁻¹ / 10)
+    (hy : y ∈ nk₀.map '' (univ ×ˢ Icc (-r₀) r₀)) :
+    nk₁.map '' (univ ×ˢ Icc (-r₁) r₁) ⊆
+      nk₀.map '' (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹) := by
+  have hi : (1000000 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk₀.eps_pos).mpr
+    (by simpa only [one_div] using hsmall)
+  have hr₀' : r₀ < eps⁻¹ := by linarith only [hfit₀, hi]
+  have hr₁' : r₁ < eps⁻¹ := by linarith only [hfit₁, hi]
+  have hratio : |metricScalarAt g y / metricScalarAt g x - 1| ≤ 4323 * eps := by
+    obtain ⟨z, hz, rfl⟩ := hy
+    exact nk₀.abs_scalar_ratio_sub_one_le (neck_slab_subset_window hr₀' hz)
+  have hQ : metricScalarAt g x ≤ 4 * metricScalarAt g y := by
+    have hl := (abs_le.mp hratio).1
+    have hr : (1 : ℝ) / 2 ≤ metricScalarAt g y / metricScalarAt g x := by
+      linarith only [hl, hsmall]
+    have hh := (le_div_iff₀ nk₀.Q_pos).mp hr
+    linarith only [hh, nk₁.Q_pos]
+  have hsQ : Real.sqrt (metricScalarAt g x) ≤ 2 * Real.sqrt (metricScalarAt g y) := by
+    have hx := Real.sq_sqrt nk₀.Q_pos.le
+    have hy' := Real.sq_sqrt nk₁.Q_pos.le
+    nlinarith only [hQ, hx, hy', Real.sqrt_nonneg (metricScalarAt g x),
+      Real.sqrt_nonneg (metricScalarAt g y)]
+  let d₀ := (r₀ + 6) * Real.sqrt (1 + eps)
+  let d₁ := (r₁ + 6) * Real.sqrt (1 + eps)
+  have hd₀ : 0 ≤ d₀ := by dsimp only [d₀]; positivity
+  have hd₁ : 0 ≤ d₁ := by dsimp only [d₁]; positivity
+  have hdiv : d₁ / Real.sqrt (metricScalarAt g y) ≤
+      2 * d₁ / Real.sqrt (metricScalarAt g x) := by
+    apply (div_le_div_iff₀ (Real.sqrt_pos.mpr nk₁.Q_pos) (Real.sqrt_pos.mpr nk₀.Q_pos)).mpr
+    nlinarith only [mul_le_mul_of_nonneg_left hsQ hd₁]
+  have hroot : d₀ + 2 * d₁ < (eps⁻¹ / 2) * Real.sqrt (1 - eps) := by
+    have hp : Real.sqrt (1 + eps) ≤ 11 / 10 := by
+      have hh := Real.sq_sqrt (by linarith only [nk₀.eps_pos] : 0 ≤ 1 + eps)
+      nlinarith only [hh, hsmall, Real.sqrt_nonneg (1 + eps)]
+    have hm : 9 / 10 ≤ Real.sqrt (1 - eps) := by
+      have hh := Real.sq_sqrt (by linarith only [hsmall] : 0 ≤ 1 - eps)
+      nlinarith only [hh, hsmall, Real.sqrt_nonneg (1 - eps)]
+    have hu := mul_le_mul_of_nonneg_left hp
+      (by linarith only [hr₀, hr₁] : 0 ≤ r₀ + 2 * r₁ + 18)
+    have hl := mul_le_mul_of_nonneg_left hm (by linarith only [hi] : 0 ≤ eps⁻¹ / 2)
+    dsimp only [d₀, d₁]
+    nlinarith only [hu, hl, hfit₀, hfit₁, hi]
+  intro z hz
+  apply image_mono (neck_slab_subset_window (by linarith only [hi] : eps⁻¹ / 2 < eps⁻¹))
+  apply nk₀.ball_subset_image_slab (by linarith only [hi] : 0 < eps⁻¹ / 2)
+    (by linarith only [hi])
+  have hcenter := nk₀.image_slab_subset_closedBall hr₀ hr₀' hy
+  have hpoint := nk₁.image_slab_subset_closedBall hr₁ hr₁' hz
+  have hdist := (riemannianEDistOf_triangle g x y z).trans
+    (add_le_add hcenter (hpoint.trans (ENNReal.ofReal_le_ofReal hdiv)))
+  change riemannianEDistOf g x z ≤ ENNReal.ofReal (d₀ / Real.sqrt (metricScalarAt g x)) +
+    ENNReal.ofReal (2 * d₁ / Real.sqrt (metricScalarAt g x)) at hdist
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity), ← add_div] at hdist
+  exact hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff
+    (div_pos (lt_of_le_of_lt (by positivity) hroot) (Real.sqrt_pos.mpr nk₀.Q_pos))).mpr
+    (div_lt_div_of_pos_right hroot (Real.sqrt_pos.mpr nk₀.Q_pos)))
+
+end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Topology.Homotopy.LoopModel
+
+theorem SpatialNeck.exists_graph_in_nearby_neck
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel M} {eps : ℝ} {x y : M}
+    (nk₀ : SpatialNeck g eps x) (nk₁ : SpatialNeck g eps y)
+    (hsmall : eps < 1 / 1000000)
+    (hy : y ∈ nk₀.map '' (univ ×ˢ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10)))
+    {t : ℝ} (ht : t ∈ Icc (-(eps⁻¹ / 10)) (eps⁻¹ / 10)) :
+    ∃ (eta : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (a : Sphere 2 → ℝ),
+      ContMDiff SphereModel 𝓘(ℝ, ℝ) ∞ a ∧
+      (∀ p, a p ∈ Ioo (-eps⁻¹) eps⁻¹) ∧
+      ∀ p, nk₀.map (p, a p) = nk₁.map (eta p, t) := by
+  have hi : 0 < eps⁻¹ := inv_pos.mpr nk₀.eps_pos
+  have hsection (p : Sphere 2) : (p, t) ∈ nk₁.cylindricalChart.domain :=
+    neck_slab_subset_window (by linarith : eps⁻¹ / 10 < eps⁻¹) ⟨mem_univ _, ht⟩
+  have htarget (p : Sphere 2) :
+      (nk₁.cylindricalChart.chart ⟨(p, t), hsection p⟩ : M) ∈ nk₀.cylindricalChart.target :=
+    DifferentialGeometry.Geometry.Neck.SpatialNeck.image_slab_subset_of_center_mem_slab nk₀ nk₁ hsmall
+      (by positivity) (by positivity) le_rfl le_rfl hy ⟨(p, t), ⟨mem_univ _, ht⟩, rfl⟩
+  obtain ⟨eta, a, ha, hmem, heq, _⟩ :=
+    nk₁.cylindricalChart.exists_smoothTwoSidedCollar_of_full_cross_section_of_metric_close
+      nk₀.cylindricalChart g t hsection htarget isOpen_univ isOpen_univ eps hsmall
+      nk₁.cylindricalChart_metricCloseOn nk₀.cylindricalChart_metricCloseOn
+      (fun _ => mem_univ _) (fun _ => mem_univ _) (by norm_num : (0 : ℝ) < 1)
+  exact ⟨eta, a, ha, fun p => (hmem p).2, heq⟩
+
+end DifferentialGeometry.Geometry.Neck

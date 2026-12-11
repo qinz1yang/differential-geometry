@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.SurfaceSimplicialSkeleton
-import DifferentialGeometry.Topology.Manifold.SurfaceTriangleReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+module
+
+public import DifferentialGeometry.Topology.Manifold.SurfaceSimplicialSkeleton
+public import DifferentialGeometry.Topology.Manifold.SurfaceTriangleReplacement
+
+public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold
@@ -35,7 +37,7 @@ theorem exists_diffeomorph_of_planar_triangulation
   have hgΩ : IsLocalDiffeomorphOn 𝓘(ℝ, Plane) 𝓘(ℝ, Plane) ∞ g
       (a.symm '' interior K.space)ᶜ := by
     intro x
-    apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ (hout x)
+    apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq (g := h) _ (hout x)
     filter_upwards [hL.isClosed.isOpen_compl.mem_nhds (fun hxL => x.property (hLΩ hxL))] with y hy
     exact hgout hy
   let F := {s : K.faces // s.val.card = 3}

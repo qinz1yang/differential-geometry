@@ -3,53 +3,37 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+public import Mathlib.Order.CompletePartialOrder
+
+public section
 
 noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry DifferentialGeometry.Topology
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.Within
-open DifferentialGeometry.Geometry.ImmersedDiskDivergence.HalfDisk
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
+open DifferentialGeometry.Geometry.MinimalSurface.Variation
 open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-private theorem equalAreaFold_uniqueDiffOn (p : ℝ) {r : ℝ} (hr : 0 < r) :
-    UniqueDiffOn ℝ (closedHalfDisk p r) := by
-  apply uniqueDiffOn_convex
-    ((convex_halfSpace_im_ge 0).inter (convex_closedBall (p : ℂ) r))
-  let q : ℂ := (p : ℂ) + (r / 2 : ℂ) * Complex.I
-  have hq : q ∈ (openHalfDisk p r : Set ℂ) := by
-    constructor
-    · change 0 < q.im
-      simp only [q, Complex.add_im, Complex.ofReal_im, Complex.mul_I_im,
-        Complex.div_ofNat_re, Complex.ofReal_re, zero_add]
-      positivity
-    · rw [Metric.mem_ball, dist_eq_norm]
-      simp only [q, add_sub_cancel_left, norm_mul, Complex.norm_I, mul_one,
-        norm_div, Complex.norm_real, Real.norm_eq_abs, Complex.norm_ofNat]
-      rw [abs_of_pos hr]
-      linarith
-  refine ⟨q, mem_interior_iff_mem_nhds.mpr ?_⟩
-  exact mem_of_superset ((openHalfDisk p r).isOpen.mem_nhds hq)
-    (fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩)
+private theorem equalAreaFold_injective_congr {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {D D' : V →L[ℝ] W} (h : D = D') (hi : Function.Injective D') :
+    Function.Injective D := by
+  intro a b hab
+  apply hi
+  exact (congrArg (fun A : V →L[ℝ] W => A a) h).symm.trans
+    (hab.trans (congrArg (fun A : V →L[ℝ] W => A b) h))
 
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in
-private theorem equalAreaFold_mfderivWithin_congr {F V : ℂ → M} {K : Set ℂ}
-    (heq : EqOn F V K) {z : ℂ} (hz : z ∈ K) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F K z) =
-      (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) V K z) := by
-  have hd := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, E)) heq hz
-  ext w
-  simpa only [ContinuousLinearMap.comp_apply] using!
-    congrArg (fun D : ℂ →L[ℝ] E => D w) hd
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem equalAreaFold_conormal_eq
@@ -65,10 +49,6 @@ private theorem equalAreaFold_conormal_eq
   have h := congrArg₂ Q hvalue hderiv
   simpa only [Q, inwardConormalWithin, gramWithin, densityWithin, partialWithin] using! h
 
-/-- The two regular local sheets of an equal-area, equal-trace Lipschitz competitor
-have opposite metric conormals on a nontrivial seam arc. Both sheets are actual
-reparametrizations of the supplied harmonic conformal maps. Only the original
-Morrey disk's minimum is used, for the same metric throughout. -/
 theorem IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {q : C(closedDisk, M)}
     (hq : IsMorreyDisk G γ q) (F : C(closedDisk, M)) {L : ℝ≥0}
@@ -149,46 +129,45 @@ theorem IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
       (closedHalfDisk 0 (1 / 4)) := (hV₁.mono hKball).of_le (by simp)
   have hV₂K : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (U₂ ∘ ψ₂)
       (closedHalfDisk 0 (1 / 4)) := (hV₂.mono hKball).of_le (by simp)
+  have hunique : UniqueDiffOn ℝ (closedHalfDisk x (1 / 8)) :=
+    uniqueDiffOn_closedHalfDisk x (by norm_num : (0 : ℝ) < 1 / 8)
   have hderiv₁ (z : ℂ) (hz : z ∈ closedHalfDisk x (1 / 8)) :
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
         (diskExtension d) (closedHalfDisk x (1 / 8)) z) =
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
         (U₁ ∘ ψ₁) (closedHalfDisk 0 (1 / 4)) z) := by
-    exact (equalAreaFold_mfderivWithin_congr (hd₁.mono hsub) hz).trans
+    exact (seam_mfderivWithin_congr (hd₁.mono hsub) hz).trans
       (mfderivWithin_subset hsub
-        ((equalAreaFold_uniqueDiffOn x (by norm_num : (0 : ℝ) < 1 / 8)).uniqueMDiffOn z hz)
+        (hunique.uniqueMDiffOn z hz)
         ((hV₁K z (hsub hz)).mdifferentiableWithinAt one_ne_zero))
   have hderiv₂ (z : ℂ) (hz : z ∈ closedHalfDisk x (1 / 8)) :
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
         (diskExtension d ∘ conj) (closedHalfDisk x (1 / 8)) z) =
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
         (U₂ ∘ ψ₂) (closedHalfDisk 0 (1 / 4)) z) := by
-    exact (equalAreaFold_mfderivWithin_congr (hd₂.mono hsub) hz).trans
+    exact (seam_mfderivWithin_congr (hd₂.mono hsub) hz).trans
       (mfderivWithin_subset hsub
-        ((equalAreaFold_uniqueDiffOn x (by norm_num : (0 : ℝ) < 1 / 8)).uniqueMDiffOn z hz)
+        (hunique.uniqueMDiffOn z hz)
         ((hV₂K z (hsub hz)).mdifferentiableWithinAt one_ne_zero))
   have hdi₁ : ∀ z ∈ closedHalfDisk x (1 / 8), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk x (1 / 8)) z) := by
-    intro z hz a b hab
-    apply hi₁ z (hsub hz)
-    exact (congrArg (fun D : ℂ →L[ℝ] E => D a) (hderiv₁ z hz)).symm.trans
-      (hab.trans (congrArg (fun D : ℂ →L[ℝ] E => D b) (hderiv₁ z hz)))
+    intro z hz
+    exact equalAreaFold_injective_congr (hderiv₁ z hz) (hi₁ z (hsub hz))
   have hdi₂ : ∀ z ∈ closedHalfDisk x (1 / 8), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj)
         (closedHalfDisk x (1 / 8)) z) := by
-    intro z hz a b hab
-    apply hi₂ z (hsub hz)
-    exact (congrArg (fun D : ℂ →L[ℝ] E => D a) (hderiv₂ z hz)).symm.trans
-      (hab.trans (congrArg (fun D : ℂ →L[ℝ] E => D b) (hderiv₂ z hz)))
+    intro z hz
+    exact equalAreaFold_injective_congr (hderiv₂ z hz) (hi₂ z (hsub hz))
   have hfold : inwardConormalWithin G (diskExtension d) (closedHalfDisk x (1 / 8)) (x : ℂ) +
       tangentSpaceCast 𝓘(ℝ, E) ((diskExtension d ∘ conj) (x : ℂ)) (diskExtension d (x : ℂ))
         (inwardConormalWithin G (diskExtension d ∘ conj) (closedHalfDisk x (1 / 8)) (x : ℂ)) ≠ 0 := by
     change (fun a b : E => a + b)
       (inwardConormalWithin G (diskExtension d) (closedHalfDisk x (1 / 8)) (x : ℂ))
       (inwardConormalWithin G (diskExtension d ∘ conj) (closedHalfDisk x (1 / 8)) (x : ℂ)) ≠ 0
-    rw [equalAreaFold_conormal_eq G (hd₁ hxK) (hderiv₁ _ hcenter),
-      equalAreaFold_conormal_eq G (hd₂ hxK) (hderiv₂ _ hcenter)]
-    exact hnonzero
+    have hsum := congrArg₂ (fun a b : E => a + b)
+      (equalAreaFold_conormal_eq G (hd₁ hxK) (hderiv₁ _ hcenter))
+      (equalAreaFold_conormal_eq G (hd₂ hxK) (hderiv₂ _ hcenter))
+    exact fun hzero => hnonzero (hsum.symm.trans hzero)
   have hdSmooth₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d)
       (closedHalfDisk x (1 / 8)) :=
     (hV₁.mono (hsub.trans hKball)).congr (hd₁.mono hsub)

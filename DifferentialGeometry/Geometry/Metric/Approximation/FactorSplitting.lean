@@ -1,13 +1,36 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
-import DifferentialGeometry.Geometry.Metric.Approximation.LineSplitting
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Comparison.LineSplitting
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+public section
+
 
 open Set Filter MeasureTheory
 open scoped Topology
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 universe u v w
 variable {X : ℕ → Type u} {Y : Type v} {Z : Type w}
@@ -49,7 +72,7 @@ theorem PointedGHConverges.exists_isometryEquiv_real_prod_dimH_le [ProperSpace Y
         ∀ᶠ i in atTop, ∃ F : Finset (X i), (F.card : ℝ) ≤ C * η ^ (-(n : ℝ)) ∧
           (∀ x ∈ F, dist x (p i) ≤ R) ∧
           ∀ x : X i, dist x (p i) ≤ R → ∃ y ∈ F, dist x y ≤ η)
-    (hs : fourPointComparison 0 (univ : Set Y))
+    (hs : Comparison.fourPointComparison 0 (univ : Set Y))
     (hsegments : ∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y,
       Continuous f ∧ f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
       ∀ s t, dist (f s) (f t) = dist a b * dist s t)
@@ -57,13 +80,13 @@ theorem PointedGHConverges.exists_isometryEquiv_real_prod_dimH_le [ProperSpace Y
     ∃ (Z : Type v) (m : MetricSpace Z), letI := m
       ∃ (z : Z) (e : Y ≃ᵢ WithLp 2 (ℝ × Z)),
         (∀ t, e (γ t) = WithLp.toLp 2 (t, z)) ∧
-        ProperSpace Z ∧ CompleteSpace Z ∧ fourPointComparison 0 (univ : Set Z) ∧
+        ProperSpace Z ∧ CompleteSpace Z ∧ Comparison.fourPointComparison 0 (univ : Set Z) ∧
         (∀ a b : Z, ∃ f : Icc (0 : ℝ) 1 → Z,
           Continuous f ∧ f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
         dimH (univ : Set Z) ≤ ENNReal.ofReal ((n - 1 : ℕ) : ℝ) := by
   obtain ⟨Z, m, z, e, halign, hp, hc, hfour, hseg, _⟩ :=
-    DifferentialGeometry.Geometry.Comparison.Toponogov.exists_isometryEquiv_real_prod hs hγ hsegments
+    DifferentialGeometry.Geometry.Comparison.exists_isometryEquiv_real_prod hs hγ hsegments
   exact ⟨Z, m, z, e, halign, hp, hc, hfour, hseg, h.dimH_real_factor_le hn hcover e z⟩
 
 theorem exists_pointedGHConverges_with_line_factor_dimension
@@ -78,12 +101,12 @@ theorem exists_pointedGHConverges_with_line_factor_dimension
         eVariationOn c univ < ENNReal.ofReal (dist a b + ε))
     {κ : ℕ → ℝ} (hκ : ∀ i, 0 ≤ κ i) (hκzero : Tendsto κ atTop (𝓝 0))
     (hcompare : ∀ R : ℝ, 0 < R →
-      ∀ᶠ i in atTop, fourPointComparison (κ i) (Metric.ball (p i) R)) :
+      ∀ᶠ i in atTop, Comparison.fourPointComparison (κ i) (Metric.ball (p i) R)) :
     ∃ (Y : Type) (m : MetricSpace Y), letI := m
       ∃ (q : Y) (φ : ℕ → ℕ), StrictMono φ ∧ ProperSpace Y ∧
         PointedGHConverges (fun i => p (φ i)) q ∧
         dimH (univ : Set Y) ≤ ENNReal.ofReal (n : ℝ) ∧
-        fourPointComparison 0 (univ : Set Y) ∧
+        Comparison.fourPointComparison 0 (univ : Set Y) ∧
         (∀ a b : Y, ∃ f : Icc (0 : ℝ) 1 → Y,
           Continuous f ∧ f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
           ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -91,7 +114,7 @@ theorem exists_pointedGHConverges_with_line_factor_dimension
           ∃ (Z : Type) (mZ : MetricSpace Z), letI := mZ
             ∃ (z : Z) (e : Y ≃ᵢ WithLp 2 (ℝ × Z)),
               (∀ t, e (γ t) = WithLp.toLp 2 (t, z)) ∧
-              ProperSpace Z ∧ CompleteSpace Z ∧ fourPointComparison 0 (univ : Set Z) ∧
+              ProperSpace Z ∧ CompleteSpace Z ∧ Comparison.fourPointComparison 0 (univ : Set Z) ∧
               (∀ a b : Z, ∃ f : Icc (0 : ℝ) 1 → Z,
                 Continuous f ∧ f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
                 ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
@@ -112,4 +135,4 @@ theorem exists_pointedGHConverges_with_line_factor_dimension
   exact ⟨Y, m, q, φ, hφ, hproper, hconv, hdim, hcomp, hsegments,
     fun γ hγ => hconv.exists_isometryEquiv_real_prod_dimH_le hn hcoverφ hcomp hsegments hγ⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

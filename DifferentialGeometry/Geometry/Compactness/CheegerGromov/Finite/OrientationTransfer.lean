@@ -1,18 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.Orientation
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
 
-/-!
-# LFR14, orientation preservation from positive chart Jacobians
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.Orientation
 
-Blueprint LFR14 (master207A.tex:25869), step 5 (orientation). If a chart parametrization `σ` of
-`N` and a chart `d` of `Y` are oriented against one fixed orientation `oE` of the model (in the
-pointwise form of interface I-LIM-OR), and the chart representation `d⁻¹ ∘ f ∘ σ` of a partial
-diffeomorphism `f : N → Y` has positive Jacobian at `u`, then the differential of `f` at `σ u`
-carries the orientation of `N` to that of `Y`.
-
-* `orientation_map_mfderiv_eq_of_det_pos`: the pointwise statement (chain rule
-  `Df ∘ Dσ = Dd ∘ D(d⁻¹ ∘ f ∘ σ)` near `u`, and `Orientation.map_eq_iff_det_pos`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -21,9 +12,8 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-/-- **Orientation preservation from a positive chart Jacobian.** -/
 theorem orientation_map_mfderiv_eq_of_det_pos
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
     {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
@@ -56,12 +46,10 @@ theorem orientation_map_mfderiv_eq_of_det_pos
     d.symm.mdifferentiableAt hinf ht
   have hcd : DifferentiableAt ℝ c u :=
     mdifferentiableAt_iff_differentiableAt.mp (hdsd.comp u (hfd.comp u hσd))
-  -- `f ∘ σ = d ∘ c` near `u`
   have hgerm : (f ∘ σ : E → Y) =ᶠ[𝓝 u] (d ∘ c : E → Y) := by
     have hcont : ContinuousAt (f ∘ σ : E → Y) u := hfd.continuousAt.comp hσd.continuousAt
     filter_upwards [hcont.preimage_mem_nhds (d.open_target.mem_nhds ht)] with y hy
     exact (d.toPartialEquiv.right_inv hy).symm
-  -- the chain rule
   have hchain : ∀ v : E, (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f (σ u)
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) σ u v) : E) =
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) d (c u) (fderiv ℝ c u v) : E) := by
@@ -110,12 +98,12 @@ theorem orientation_map_mfderiv_eq_of_det_pos
     rfl
   have s1 : Orientation.map (Fin n) B (oN.orientation (σ u)) =
       Orientation.map (Fin n) B (Orientation.map (Fin n) A oE) := by rw [hσ u hu]
-  have s2 := DifferentialGeometry.VectorBundle.map_orientation_trans_between A B oE
+  have s2 := DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between A B oE
   have s3 : Orientation.map (Fin n) (A.trans B) oE = Orientation.map (Fin n) (M.trans C) oE :=
     congrArg (fun e => Orientation.map (Fin n) e oE) hAB
-  have s4 := (DifferentialGeometry.VectorBundle.map_orientation_trans_between M C oE).symm
+  have s4 := (DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between M C oE).symm
   have s5 : Orientation.map (Fin n) C (Orientation.map (Fin n) M oE) =
       Orientation.map (Fin n) C oE := by rw [hMpos]
   exact s1.trans (s2.trans (s3.trans (s4.trans (s5.trans ((hd (c u) hcu).trans (key _ _ hdc))))))
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

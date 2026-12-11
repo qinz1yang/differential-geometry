@@ -1,15 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
-import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+module
 
-/-!
-# Consumer: LFR34's smoothing is pinned to the anchor directions (LFR36 with the smoothing chosen)
+public import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
 
-The LFR34 producer `exists_edge_low_collar_smoothing` composed with the LFR36 row
-`exists_edge_prescribed_gradient_pinning` at `ι = 1/1000`: ONE nonnegative `(1+ε)`-Lipschitz `F`,
-`μΔ`-close to `d_A`, such that for EVERY LFR19-type coordinate `f`, at every band point `x`, anchors of
-LFR35's shape exist and, for all of them and all minimizing unit directions, both gradients are pinned
-in the point's own scale (`edgeLowCollarSmoothing_gradient_pinning`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -17,21 +10,20 @@ noncomputable section
 
 open Set Metric Bundle Manifold
 open scoped Manifold ContDiff Topology NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Topology
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Soul
 open DifferentialGeometry.Geometry.Comparison
 open DifferentialGeometry.Geometry.Operator
-open GC.MetricGeometry
+open DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 universe uE uH uM uY
 
-/-- **Concrete consumer.** LFR34's smoothing, chosen once, satisfies LFR36 on the whole band. -/
 theorem edgeLowCollarSmoothing_gradient_pinning :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ Δ : ℝ, Δ₀ ≤ Δ →
       ∃ τ₀ : ℝ, 0 < τ₀ ∧ ∃ κ₀ : ℝ, 0 < κ₀ ∧ ∃ b₀ : ℝ, 0 < b₀ ∧
@@ -99,17 +91,17 @@ theorem edgeLowCollarSmoothing_gradient_pinning :
   have hκΔ : κ * Δ ≤ 1 / 100 := by
     have h : κ ≤ 1 / (100 * Δ) := hκκ₀.trans (min_le_right _ _)
     rw [le_div_iff₀ (by positivity)] at h
-    linarith
+    linarith only [h]
   have hτsmall : τ < 1 / 10000 :=
     (hττ₀.trans (min_le_right _ _)).trans_lt (by norm_num)
   obtain ⟨F, O, hO, hCO, hFO, hF0, hFL, hval, -, -, hgrad, -⟩ :=
-    exists_edge_low_collar_smoothing g hEnorm hA hΔpos hτ hτsmall hQp hdist hheight hcover hpA
-      hborder hbordercover hκ hκΔ (fun z hz => hsecκ z (ball_subset_ball (by linarith) hz))
-      hε hε1 hμ (by linarith) hθ hρ hρp hρs.contMDiffOn (by linarith)
+    DifferentialGeometry.Geometry.Metric.Approximation.exists_edge_low_collar_smoothing g hEnorm hA hΔpos hτ hτsmall hQp hdist hheight hcover hpA
+      hborder hbordercover hκ hκΔ (fun z hz => hsecκ z (_root_.Metric.ball_subset_ball (by linarith only [hΔpos]) hz))
+      hε hε1 hμ (by linarith only [hμ1]) hθ hρ hρp hρs.contMDiffOn (by linarith only [hlam])
   refine ⟨F, hF0, hFL, hval, fun f hfs hfL hfval htest x hx hfx hη hη' => ?_⟩
   obtain ⟨-, -, -, -, h1, h2, h3, h4⟩ := hΔcollar σ ε μ τ κ b Λ hσ hσσ₀ hε.le hε1 hμ1
     (hττ₀.trans (min_le_left _ _)) hκ (hκκ₀.trans (min_le_left _ _)) hb hbb₀ hlam
-    (by linarith) E H I M g hEnorm Y p y₀ α Q A ρ F f O hsecκ hsecb hA hQp hdist hheight hcover
+    hbudget E H I M g hEnorm Y p y₀ α Q A ρ F f O hsecκ hsecb hA hQp hdist hheight hcover
     hpA hborder hbordercover hQα hρ hρp hρs hO hCO hFO hFL (fun y => (hval y).le) hgrad hfs
     hfL hfval htest x hx hfx hη hη'
   exact ⟨h1, h2, h3, h4⟩

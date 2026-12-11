@@ -1,13 +1,18 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
-import DifferentialGeometry.Analysis.InnerProductSpace.AlmostAntipodal
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AlmostAntipodal
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold
 open scoped Manifold ContDiff ENNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -17,8 +22,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [CompleteSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M]
@@ -40,7 +45,7 @@ theorem abs_inner_sub_le_of_minimizing_comparison_cosines
     |g.inner x U W - t| ≤ ε + Real.sqrt (2 * ε) := by
   have hd (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
     rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  obtain ⟨V, hV, hVB⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
+  obtain ⟨V, hV, hVB⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
     (by rw [hd]; exact dist_pos.mpr hBx.symm)
   rw [hd] at hVB
   have huv := (inner_le_hyperbolicComparisonCosine_of_sectional_lower_bound_on_eight_ball
@@ -69,7 +74,7 @@ theorem arccos_inner_le_of_minimizing_opposite_comparison_cosine
     Real.arccos (g.inner x U U') ≤ Real.pi * Real.sqrt (2 * ε) := by
   have hd (a b : M) : (riemannianEDist I a b).toReal = dist a b := by
     rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  obtain ⟨V, hV, hVB⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
+  obtain ⟨V, hV, hVB⟩ := Exponential.exists_unit_intrinsic_vector_of_pos_distance g hEnorm x B
     (by rw [hd]; exact dist_pos.mpr hBx.symm)
   rw [hd] at hVB
   have huv := (inner_le_hyperbolicComparisonCosine_of_sectional_lower_bound_on_eight_ball

@@ -1,30 +1,28 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Existence
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Geometry.Exponential.Defs
-import Mathlib.Analysis.ODE.Gronwall
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+
+@[expose] public section
+
 
 noncomputable section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology NNReal Manifold ContDiff
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
+namespace DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Geodesic.Flow
 
 section ChartPhaseODE
 
@@ -275,7 +273,7 @@ theorem exists_chartFlow_orbit_eq_chartPhase_solution_eventually
   have hball_sub_chart : Metric.closedBall ((x₀, v_chart) : E × E) b.rIn ⊆
       (interior (extChartAt I p).target) ×ˢ (Set.univ : Set E) := by
     refine Subset.trans ?_ hb_sub
-    exact Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
+    exact _root_.Metric.closedBall_subset_closedBall (le_of_lt b.rIn_lt_rOut)
   have hΦorbit_deriv : ∀ t ∈ Set.Ioo (-ε) ε,
       HasDerivAt Φorbit
         (chartPhaseVFCutoff (I := I) g p (x₀, v_chart) b (Φorbit t)) t := by
@@ -360,9 +358,9 @@ theorem chartFlowGeodesicCurve_zero_velocity_eq_const
 
 end ManifoldBridge
 
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit
 
 end

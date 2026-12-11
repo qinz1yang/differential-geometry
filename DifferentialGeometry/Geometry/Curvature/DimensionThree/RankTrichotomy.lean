@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
-import Mathlib.Analysis.Matrix.Order
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+public section
 
 set_option autoImplicit false
 
@@ -43,19 +47,8 @@ theorem curvatureReactionSumSquares3_ordered_rank_trichotomy
         exact Or.inl ⟨hlambda_zero, hmu_zero, hnu_zero⟩
 
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Tensor0SBundle
-open scoped ContDiff Manifold
-
-noncomputable local instance rankTrichotomyTwoFormFiniteDimensional
-    {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-    [FiniteDimensional Real E]
-    {H : Type uH} [TopologicalSpace H]
-    {I : ModelWithCorners Real E H}
-    {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
-    (x : M) :
-    FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
+open DifferentialGeometry.Geometry.Metric
+open scoped ContDiff _root_.Manifold
 
 private theorem inner_pos_of_isPositive_of_finrank_range_eq
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace Real V]
@@ -112,7 +105,7 @@ private theorem inner_pos_of_isPositive_of_finrank_range_eq
   rw [EuclideanSpace.inner_eq_star_dotProduct]
   simpa [dotProduct_comm] using hcoord
 
-private theorem MetricFiberData.inner_pos_of_nonnegative_of_finrank_range_eq
+private theorem DimensionThree.inner_pos_of_nonnegative_of_finrank_range_eq
     {V : Type*} [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
     (D : MetricFiberData V) (A : V →ₗ[Real] V)
     (hA_symm : D.IsSymmetric A)
@@ -152,7 +145,7 @@ theorem curvatureOperator_time_slice_trichotomy_of_nonnegative_reaction_constant
     [IsManifold I ∞ M] [T2Space M] [Nonempty M]
     (hE : Module.finrank Real E = 3)
     (g : SmoothRiemannianMetric I M)
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
+    (A : TensorField.Coordinates.Field.Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) 4)
     (hA : ∀ x, A x ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (hpositive : ∀ x,
       ∀ a : TangentSpace I x [⋀^Fin 2]→L[Real] Real,
@@ -224,7 +217,7 @@ theorem curvatureOperator_time_slice_trichotomy_of_nonnegative_reaction_constant
     have hTwoFormDim : Module.finrank Real
         (TangentSpace I x [⋀^Fin 2]→L[Real] Real) = 3 := by
       rw [Module.finrank_eq_card_basis twoFormBasis, Fintype.card_fin]
-    exact MetricFiberData.inner_pos_of_nonnegative_of_finrank_range_eq
+    exact DimensionThree.inner_pos_of_nonnegative_of_finrank_range_eq
       (twoFormMetricData (I := I) g x)
       (curvatureOperatorEndomorphismAt
         (I := I) g x ⟨A x, hA x⟩).toLinearMap

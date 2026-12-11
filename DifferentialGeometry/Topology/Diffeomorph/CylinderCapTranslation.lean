@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Embedding.CylinderCap
-import DifferentialGeometry.Topology.Diffeomorph.Translation
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Diffeomorph.Translation
+public import DifferentialGeometry.Topology.Embedding.CylinderCap
+
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -249,6 +253,5 @@ theorem exists_isotopy_cylinderCap_translation_in_chart
       change Ψ ((G t).symm (Ψ.symm z)) = z
       rw [(hfix t).2 hinv]
       exact Ψ.apply_symm_apply z
-
 
 end Diffeomorph

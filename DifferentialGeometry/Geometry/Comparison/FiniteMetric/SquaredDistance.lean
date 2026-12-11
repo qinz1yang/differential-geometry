@@ -1,63 +1,46 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
-import DifferentialGeometry.Geometry.Comparison.GermAngle
+module
 
-/-!
-# CM5.d: squared-distance comparison and arm-wise monotonicity for a finite metric (LFR55)
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-Lane CM-A2, 2026-10-04 (addition requested by the lead after the external review of the
-foundations design, §2.8). For a complete finite-regularity metric with `sec_g ≥ 0` everywhere
-(LFR55's setting), with the global four-point comparison of CM-A
-(`fourPointComparison_zero_univ_finite`):
-
-* `convexOn_sq_sub_sq_dist_of_fourPointComparison` (metric kernel) and
-  `convexOn_sq_sub_sq_dist_finite`: along every isometric segment `σ` (unit-speed minimizing
-  geodesic) and for every `q`, `t ↦ t² - d(q, σ t)²` is convex;
-* `sq_dist_le_point_on_side_finite`: the point-on-side inequality it comes from;
-* `sq_dist_expMap_le_finite`: the hinge in distance form,
-  `d(exp_p (a v), exp_p (b w))² ≤ a² + b² - 2ab g_p(v,w) = |a v - b w|²_{g_p}` (from CM5.b);
-* `comparisonAngle_expMap_antitone_finite`: the comparison angle `θ_{v,w}(s, t)` of the hinge is
-  nonincreasing in EACH arm length separately while both arms stay minimizing (the tree's
-  `comparisonAngleNegCurvature_antitone_on_segments`).
-
-Not covered here: LFR55's convexity along NON-minimizing unit-speed geodesics (needs: short
-geodesic arcs minimize, CM-N's CM1.d/e, and local-to-global convexity on an interval).
--/
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter
+open Bundle Set
 open scoped Manifold ContDiff ENNReal Topology
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-/-- **Metric kernel.** Under the four-point comparison at curvature `0`, `t ↦ t² - d(q, σ t)²` is
-convex along every isometric segment `σ` of the comparison set. -/
 theorem convexOn_sq_sub_sq_dist_of_fourPointComparison {X : Type*} [MetricSpace X] {S : Set X}
     (hS : fourPointComparison 0 S) {J : Set ℝ} (hJ : Convex ℝ J) {σ : ℝ → X}
     (hσ : ∀ s ∈ J, ∀ t ∈ J, dist (σ s) (σ t) = |s - t|) (hmem : ∀ t ∈ J, σ t ∈ S)
     {q : X} (hq : q ∈ S) :
     ConvexOn ℝ J (fun t => t ^ 2 - dist q (σ t) ^ 2) := by
-  refine ⟨hJ, fun x hx y hy a b ha hb hab => ?_⟩
-  have hm : a • x + b • y ∈ J := hJ hx hy ha hb hab
-  simp only [smul_eq_mul] at hm ⊢
-  have ha' : a = 1 - b := by linarith
-  subst ha'
-  have hxm : dist (σ x) (σ ((1 - b) * x + b * y)) = b * dist (σ x) (σ y) := by
-    rw [hσ x hx _ hm, hσ x hx y hy, show x - ((1 - b) * x + b * y) = b * (x - y) by ring,
-      abs_mul, abs_of_nonneg hb]
-  have hmy : dist (σ ((1 - b) * x + b * y)) (σ y) = (1 - b) * dist (σ x) (σ y) := by
-    rw [hσ _ hm y hy, hσ x hx y hy, show (1 - b) * x + b * y - y = (1 - b) * (x - y) by ring,
-      abs_mul, abs_of_nonneg ha]
-  have hk := quadratic_side_comparison_of_fourPointComparison hS (hmem x hx) (hmem y hy)
-    (hmem _ hm) hq ⟨hb, by linarith⟩ hxm hmy
-  rw [hσ x hx y hy, sq_abs] at hk
-  nlinarith
+  exact convexOn_sq_sub_sq_dist_of_quadratic_side hJ hσ q
+    (fun a ha b hb z hz _ ht haz hzb =>
+      quadratic_side_comparison_of_fourPointComparison hS (hmem a ha) (hmem b hb)
+        (hmem z hz) hq ht haz hzb)
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
-namespace DifferentialGeometry.Geometry.FiniteComparison
+namespace DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -68,14 +51,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
   [CompleteSpace M]
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace
 
 variable {r : ℕ∞}
 
-/-- **Point-on-side comparison** for a complete finite metric with `sec ≥ 0`: if `z` divides a
-segment `[a, b]` in the ratio `t : 1 - t`, then
-`(1 - t) d(v,a)² + t d(v,b)² - t(1 - t) d(a,b)² ≤ d(v,z)²`. -/
 theorem sq_dist_le_point_on_side_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -92,8 +72,6 @@ theorem sq_dist_le_point_on_side_finite
     (fourPointComparison_zero_univ_finite g hn hnorm hsec)
     (mem_univ a) (mem_univ b) (mem_univ z) (mem_univ v) ht haz hzb
 
-/-- **LFR55, convexity of `t² - d(q, σ t)²`** along every isometric segment (unit-speed minimizing
-geodesic) of a complete finite metric with `sec ≥ 0`. -/
 theorem convexOn_sq_sub_sq_dist_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -110,8 +88,6 @@ theorem convexOn_sq_sub_sq_dist_finite
     (fourPointComparison_zero_univ_finite g hn hnorm hsec) hJ hσ (fun _ _ => mem_univ _)
     (mem_univ q)
 
-/-- **LFR55 on a minimizing exponential ray**: if `t ↦ exp_o (t u)` (unit `u`) realizes the
-distance at time `a`, then `t ↦ t² - d(q, exp_o (t u))²` is convex on `[0, a]`. -/
 theorem convexOn_sq_sub_sq_dist_expMap_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -124,9 +100,6 @@ theorem convexOn_sq_sub_sq_dist_expMap_finite
   convexOn_sq_sub_sq_dist_finite g hr hnorm hsec (convex_Icc 0 a)
     (g.dist_expMap_smul_eq_of_dist_eq hr hnorm hu hmin).2 q
 
-/-- **LFR55, the hinge in distance form**: for a minimizing hinge at `o` with unit initial vectors
-`u, v` and arm lengths `a, b`, `d(exp_o (a u), exp_o (b v))² ≤ a² + b² - 2ab g_o(u, v)`
-(`= |a u - b v|²_{g_o}`). -/
 theorem sq_dist_expMap_le_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -145,7 +118,7 @@ theorem sq_dist_expMap_le_finite
   have hup := dist_triangle (g.expMap (⟨o, a • u⟩ : TangentBundle I M)) o
     (g.expMap (⟨o, b • v⟩ : TangentBundle I M))
   rw [dist_comm _ o, hminA, hminB] at hup
-  have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g o u v
+  have hcs := DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.abs_finite_inner_le g o u v
   rw [hu, hv, Real.sqrt_one, one_mul] at hcs
   have hcos := Real.cos_le_cos_of_nonneg_of_le_pi (comparisonAngle_mem_Icc _ _ _).1
     (Real.arccos_le_pi _) h
@@ -153,9 +126,6 @@ theorem sq_dist_expMap_le_finite
     le_div_iff₀ (by positivity)] at hcos
   linarith
 
-/-- **LFR55, arm-wise monotonicity**: the comparison angle `θ(s, t)` of a minimizing hinge
-`(exp_o (s u), o, exp_o (t v))` is nonincreasing in EACH arm length separately on
-`(0, a] × (0, b]` (in particular `0 < a' ≤ a'' ≤ a ⇒ θ(a'', t) ≤ θ(a', t)`, and symmetrically). -/
 theorem comparisonAngle_expMap_antitone_finite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r)
@@ -183,4 +153,4 @@ theorem comparisonAngle_expMap_antitone_finite
     (fun _ _ => mem_univ _) (fun _ _ => mem_univ _)
   simpa only [comparisonAngleNegCurvature_zero] using h
 
-end DifferentialGeometry.Geometry.FiniteComparison
+end DifferentialGeometry.Geometry.Comparison.FiniteMetric

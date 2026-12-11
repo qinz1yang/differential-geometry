@@ -1,8 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerRiemannian
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerDualityBundle
-import DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerRiemannian
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+public section
 
 set_option autoImplicit false
 
@@ -28,19 +38,19 @@ theorem contMDiffAt_ιMulti (k : ℕ) (n : ℕ∞ω) (Y : Fin k → ∀ x, V x) 
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiffAt IB (IB.prod 𝓘(ℝ, ⋀[ℝ]^k F)) n
       (fun y => (⟨y, exteriorPower.ιMulti ℝ k (fun i => Y i y)⟩ :
         TotalSpace (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)))) x := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
-  rw [contMDiffAt_section]
-  have hYc := fun i => (contMDiffAt_section _).mp (hY i)
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
+  rw [contMDiffAt_section_iff]
+  have hYc := fun i => (contMDiffAt_section_iff _).mp (hY i)
   have hpi : ContMDiffAt IB 𝓘(ℝ, Fin k → F) n
       (fun y i => (trivializationAt F V x ⟨y, Y i y⟩).2) x :=
-    contMDiffAt_pi_space.mpr hYc
+    contMDiffAt_pi_module_iff.mpr hYc
   have h := ((exteriorPower.contDiff_ιMulti (E := F) k n).contMDiff.contMDiffAt).comp x hpi
   apply h.congr_of_eventuallyEq
   let e := trivializationAt F V x
@@ -61,7 +71,7 @@ theorem contMDiff_endomorphismTensor (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ∀ (R : ∀ x, (⋀[ℝ]^k (V x)) →L[ℝ] ⋀[ℝ]^k (V x)),
     ContMDiff IB (IB.prod 𝓘(ℝ, (⋀[ℝ]^k F) →L[ℝ] ⋀[ℝ]^k F)) n
       (fun x => TotalSpace.mk' ((⋀[ℝ]^k F) →L[ℝ] ⋀[ℝ]^k F) x (R x)) →
@@ -74,12 +84,12 @@ theorem contMDiff_endomorphismTensor (k : ℕ) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := contMDiffVectorBundle (IB := IB) (n := n) F V k
   let := isContMDiffRiemannianBundle (IB := IB) (n := n) F V k
   intro R hR
   let b := Module.finBasis ℝ F
-  rw [DifferentialGeometry.Tensor.Multilinear.contMDiff_multilinearSection_iff_coord V n b]
+  rw [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.contMDiff_multilinearSection_iff_coord V n b]
   intro σ x
   let e := trivializationAt F V x
   let Y (i : Fin (k + k)) := e.localFrame b (σ i)
@@ -92,7 +102,7 @@ theorem contMDiff_endomorphismTensor (k : ℕ) :
   have h := ((hR x).clm_bundle_apply hleft).inner_bundle hright
   apply h.congr_of_eventuallyEq
   filter_upwards [e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F V x)] with y hy
-  rw [DifferentialGeometry.Tensor.Multilinear.continuousMultilinearMap_basis_repr]
+  rw [DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.continuousMultilinearMap_basis_repr]
   change exteriorPower.endomorphismTensor k (R y)
       (fun i => e.symmL ℝ y (b (σ i))) = _
   rw [exteriorPower.endomorphismTensor_apply]

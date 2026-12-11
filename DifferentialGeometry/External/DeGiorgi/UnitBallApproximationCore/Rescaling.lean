@@ -1,6 +1,10 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Profiles
+module
+
+public import DifferentialGeometry.External.DeGiorgi.UnitBallApproximationCore.Profiles
+
+@[expose] public section
 
 /-!
 # Chapter 02: Unit-Ball Rescaling Layer

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,9 +13,8 @@ open Manifold
 open TopologicalSpace (Opens)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
-open DifferentialGeometry.Topology.Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -82,4 +84,4 @@ theorem pullbackSmoothOrientation_map
   rw [tangentOrientationEquiv_self] at h
   exact h
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

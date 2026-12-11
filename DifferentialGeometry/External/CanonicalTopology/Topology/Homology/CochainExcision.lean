@@ -1,16 +1,20 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallHomology
-import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainHomotopy
-import Mathlib.CategoryTheory.Linear.Yoneda
-import Mathlib.Algebra.Homology.Opposite
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallRelative
-import Mathlib.CategoryTheory.Limits.Yoneda
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeComparison
-import Mathlib.Topology.Sets.Compacts
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallHomology
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainHomotopy
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Algebra.Homology.Opposite
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCochains
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallRelative
+public import Mathlib.CategoryTheory.Limits.Yoneda
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeComparison
+public import Mathlib.Topology.Sets.Compacts
+
+@[expose] public section
 
 noncomputable section
 

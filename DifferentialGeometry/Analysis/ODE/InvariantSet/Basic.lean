@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Convex.Cone.Basic
-import Mathlib.Analysis.ODE.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Convex.Cone.Basic
+public import Mathlib.Analysis.ODE.Basic
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology NNReal
@@ -31,7 +35,6 @@ theorem IsForwardInvariantForODEOn.mono {f : ℝ → E → E} {C : Set E} {J K :
     (h : IsForwardInvariantForODEOn f C J) (hKJ : K ⊆ J) :
     IsForwardInvariantForODEOn f C K :=
   fun a b hab hsub γ hγ hinit => h a b hab (hsub.trans hKJ) γ hγ hinit
-
 
 theorem HasDerivAt.mem_posTangentConeAt_of_eventually_mem_right
     {γ : ℝ → E} {t : ℝ} {v : E} {C : Set E}
@@ -77,7 +80,7 @@ theorem IsIntegralCurve.mem_posTangentConeAt_of_mapsTo_Icc
   apply hC
   constructor
   · exact le_add_of_nonneg_right hpos.le
-  · have hlt' : h < b - a := hlt
+  · have : h < b - a := hlt
     linarith
 
 theorem HasDerivWithinAt.mem_posTangentConeAt_of_eventually_mem_right
@@ -139,7 +142,6 @@ theorem IsForwardInvariantForODE.vectorFieldTangentTo_of_exists_isIntegralCurveA
   simpa [hγt] using
     IsIntegralCurveOn.mem_posTangentConeAt_of_mapsTo_Icc hγIcc (by linarith) hmap
 
-
 theorem IsForwardInvariantForODE.vectorFieldTangentTo_of_exists_isIntegralCurve
     {f : ℝ → E → E} {C : Set E} (hC : IsForwardInvariantForODE f C)
     (hex : ∀ t x, ∃ γ : ℝ → E, IsIntegralCurve γ f ∧ γ t = x) :
@@ -158,7 +160,7 @@ theorem IsForwardInvariantForODE.inter
 
 theorem isForwardInvariantForODE_univ (f : ℝ → E → E) :
     IsForwardInvariantForODE f univ := by
-  intro a b hab γ hγ ha
+  intro a b hab γ hγ _
   exact mapsTo_univ γ _
 
 theorem Convex.vectorFieldTangentTo_of_sub_mem

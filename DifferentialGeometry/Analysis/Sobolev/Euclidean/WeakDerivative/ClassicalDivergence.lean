@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+
+public section
 
 section
 
@@ -13,30 +18,28 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem integrable_mul_test
-    {Ω : Set E} (hΩ : IsOpen Ω) {f φ : E → ℝ}
-    (hf : ContinuousOn f Ω) (hφ : Continuous φ)
-    (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ω) :
-    Integrable (fun x => f x * φ x) :=
-  ((hf.mul hφ.continuousOn).continuous_of_tsupport_subset hΩ
-    (tsupport_mul_subset_right.trans hφs)).integrable_of_hasCompactSupport hφc.mul_left
-
 theorem hasWeakDiv_of_contDiffOn
     {Ω : Set E} (hΩ : IsOpen Ω) {F : E → E}
     (hF : ∀ i : Fin d, ContDiffOn ℝ 1 (fun x => F x i) Ω) :
     HasWeakDiv (fun x => ∑ i : Fin d,
       fderiv ℝ (fun y => F y i) x (EuclideanSpace.single i 1)) F Ω := by
   intro φ hφ hφc hφs
+  have hInt (f φ : E → ℝ) (hf : ContinuousOn f Ω) (hφ : Continuous φ)
+      (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ω) :
+      Integrable (fun x => f x * φ x) :=
+    ((hf.mul hφ.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hφs)).integrable_of_hasCompactSupport hφc.mul_left
   have hI (i : Fin d) : Integrable (fun x =>
       F x i * fderiv ℝ φ x (EuclideanSpace.single i 1)) (volume.restrict Ω) :=
-    (integrable_mul_test hΩ (hF i).continuousOn
+    (hInt (fun x => F x i) (fun x => fderiv ℝ φ x (EuclideanSpace.single i 1))
+      (hF i).continuousOn
       ((hφ.continuous_fderiv (by simp)).clm_apply continuous_const)
       (hφc.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1))
       ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1)).trans hφs)).restrict
   have hD (i : Fin d) : Integrable (fun x =>
       fderiv ℝ (fun y => F y i) x (EuclideanSpace.single i 1) * φ x)
       (volume.restrict Ω) :=
-    (integrable_mul_test hΩ
+    (hInt (fun x => fderiv ℝ (fun y => F y i) x (EuclideanSpace.single i 1)) φ
       (((hF i).continuousOn_fderiv_of_isOpen hΩ le_rfl).clm_apply continuousOn_const)
       hφ.continuous hφc hφs).restrict
   rw [integral_finsetSum _ (fun i _ => hI i)]
@@ -57,8 +60,13 @@ theorem HasWeakDiv.eqOn_of_continuousOn
       have h₁ := hf φ hφ hφc hφs
       have h₂ := hg φ hφ hφc hφs
       linarith only [h₁, h₂]
-    have hfi := integrable_mul_test hΩ hfc hφ.continuous hφc hφs
-    have hgi := integrable_mul_test hΩ hgc hφ.continuous hφc hφs
+    have hInt (f φ : E → ℝ) (hf : ContinuousOn f Ω) (hφ : Continuous φ)
+        (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ω) :
+        Integrable (fun x => f x * φ x) :=
+      ((hf.mul hφ.continuousOn).continuous_of_tsupport_subset hΩ
+        (tsupport_mul_subset_right.trans hφs)).integrable_of_hasCompactSupport hφc.mul_left
+    have hfi := hInt f φ hfc hφ.continuous hφc hφs
+    have hgi := hInt g φ hgc hφ.continuous hφc hφs
     rw [← setIntegral_eq_integral_of_forall_compl_eq_zero
       (fun x hx => show φ x • (f - g) x = 0 by
         rw [image_eq_zero_of_notMem_tsupport (fun h => hx (hφs h)), zero_smul])]
@@ -97,7 +105,6 @@ open Set Filter MeasureTheory
 open scoped Topology ContDiff
 
 namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin d)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Handle.ClosedCell.InteriorCoordinates
-import Mathlib.Analysis.Normed.Module.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import DifferentialGeometry.Topology.Handle.ClosedCell.InteriorCoordinates
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ open scoped Manifold
 
 namespace DifferentialGeometry.Topology.Handle
 
-private local instance (m : ℕ) :
+local instance ClosedCell.ChartNeighborhood.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 

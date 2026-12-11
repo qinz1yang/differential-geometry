@@ -1,13 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
 
-/-!
-Ambient geodesic equations for the original chart tensor return to the same metric
-through a diffeomorphism between genuine interior opens, including boundary models.
--/
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+public section
 
 set_option autoImplicit false
 
@@ -16,9 +16,9 @@ noncomputable section
 open Bundle Filter Manifold Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
@@ -42,7 +42,7 @@ theorem boundaryChart_geodesicEquation (g : SmoothRiemannianMetric I M) (p : M)
   let V : Opens E := ⟨(U : Set E) ∩ Φ.source, U.isOpen.inter Φ.open_source⟩
   have hV : (V : Set E) ⊆ Φ.source := inter_subset_right
   let W : Opens M := ⟨Φ '' (V : Set E), image_opens_isOpen Φ hV⟩
-  let Ψ : Diffeomorph 𝓘(ℝ, E) I V W ∞ := PartialDiffeomorph.toOpensDiffeo Φ hV
+  let Ψ : Diffeomorph 𝓘(ℝ, E) I V W ∞ := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo Φ hV
   let imageBoundaryless : BoundarylessManifold I W := Ψ.boundarylessManifold (by simp)
   let z : V := ⟨γ t, ht⟩
   let η : ℝ → V := fun s => if hs : γ s ∈ (V : Set E) then ⟨γ s, hs⟩ else z
@@ -55,12 +55,12 @@ theorem boundaryChart_geodesicEquation (g : SmoothRiemannianMetric I M) (p : M)
     have hb := hγ.congr_of_eventuallyEq hη
     simpa only [Subtype.coe_eta] using codRestr_contMDiffAt
       (fun s => (η s).property) hb
-  have hmetric : G.restrictOpen V = Diffeomorph.pullbackMetricCross (g.restrictOpen W) Ψ := by
+  have hmetric : G.restrictOpen V = DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (g.restrictOpen W) Ψ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [SmoothRiemannianMetric.restrictOpen_inner, Diffeomorph.pullbackMetricCross_inner,
-      SmoothRiemannianMetric.restrictOpen_inner, PartialDiffeomorph.mfderiv_toOpensDiffeo,
-      PartialDiffeomorph.mfderiv_toOpensDiffeo]
+    rw [SmoothRiemannianMetric.restrictOpen_inner, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner,
+      SmoothRiemannianMetric.restrictOpen_inner, DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo,
+      DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.mfderiv_toOpensDiffeo]
     have hy : (y : E) ∈ interior (extChartAt I p).target := y.property.2
     change G.inner (y : E) (v : E) (w : E) =
       g.inner ((extChartAt I p).symm (y : E))
@@ -75,7 +75,7 @@ theorem boundaryChart_geodesicEquation (g : SmoothRiemannianMetric I M) (p : M)
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at hη.eq_of_nhds hη hgeo
   have hmap : HasGeodesicEquationAt (g.restrictOpen W) (fun s => Ψ (η s)) t := by
     rw [hmetric] at heq
-    exact geoEq_mapCrossAt (g.restrictOpen W) Ψ η t hsmooth heq
+    exact Geodesic.Naturality.geoEq_mapCrossAt (g.restrictOpen W) Ψ η t hsmooth heq
   have horiginal : HasGeodesicEquationAt g (fun s => (Ψ (η s) : M)) t :=
     (boundaryOpen_geodesicEquation_iff (g := g) (U := W)
       (γ := fun s => Ψ (η s)) (t := t)
@@ -88,4 +88,4 @@ theorem boundaryChart_geodesicEquation (g : SmoothRiemannianMetric I M) (p : M)
     rw [hs]
   exact HasGeodesicEquationAt.congr_of_eventuallyEq_at hreturn.eq_of_nhds hreturn horiginal
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Attachment.Basic
+module
+
+public import DifferentialGeometry.Topology.Attachment.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ universe uA uB uC uD uX uY
 
 variable {A : Type uA} {B : Type uB} {C : Type uC} {D : Type uD} {X : Type uX}
 
-private def adjunctionDesc {Y : Type uY} (i : A → B) (φ : A → X)
+def adjunctionDesc {Y : Type uY} (i : A → B) (φ : A → X)
     (f : B → Y) (g : X → Y) (h : ∀ a, f (i a) = g (φ a)) :
     AdjunctionSpace i φ → Y :=
   Quot.lift (Sum.elim f g) (by
@@ -25,7 +29,7 @@ private theorem continuous_adjunctionDesc {Y : Type uY}
     Continuous (adjunctionDesc i φ f g h) :=
   continuous_adjunction_lift i φ _ (Continuous.sumElim hf hg)
 
-private def adjunctionInnerSwap (i : A → B) (φ : A → X) (j : C → D) (ψ : C → X) :
+def adjunctionInnerSwap (i : A → B) (φ : A → X) (j : C → D) (ψ : C → X) :
     AdjunctionSpace i φ → AdjunctionSpace i (adjunctionLower (i := j) ψ ∘ φ) :=
   adjunctionDesc i φ
     (adjunctionCell i (adjunctionLower (i := j) ψ ∘ φ))
@@ -33,7 +37,7 @@ private def adjunctionInnerSwap (i : A → B) (φ : A → X) (j : C → D) (ψ :
       adjunctionLower (i := j) ψ)
     (fun a => adjunction_coherence i (adjunctionLower (i := j) ψ ∘ φ) a)
 
-private def adjunctionSwap (i : A → B) (φ : A → X) (j : C → D) (ψ : C → X) :
+def adjunctionSwap (i : A → B) (φ : A → X) (j : C → D) (ψ : C → X) :
     AdjunctionSpace j (adjunctionLower (i := i) φ ∘ ψ) →
       AdjunctionSpace i (adjunctionLower (i := j) ψ ∘ φ) :=
   adjunctionDesc j (adjunctionLower (i := i) φ ∘ ψ)
@@ -42,7 +46,7 @@ private def adjunctionSwap (i : A → B) (φ : A → X) (j : C → D) (ψ : C �
     (fun a => congrArg (adjunctionLower (i := i) (adjunctionLower (i := j) ψ ∘ φ))
       (adjunction_coherence j ψ a))
 
-private theorem adjunctionSwap_leftInverse
+theorem adjunctionSwap_leftInverse
     (i : A → B) (φ : A → X) (j : C → D) (ψ : C → X) :
     LeftInverse (adjunctionSwap j ψ i φ) (adjunctionSwap i φ j ψ) := by
   intro q
@@ -62,7 +66,7 @@ private theorem continuous_adjunctionInnerSwap
   continuous_adjunctionDesc _ _ _ _ _ (continuous_adjunctionCell _ _)
     ((continuous_adjunctionLower _ _).comp (continuous_adjunctionLower _ _))
 
-private theorem continuous_adjunctionSwap
+theorem continuous_adjunctionSwap
     (i : A → B) (φ : A → X) (j : C → D) (ψ : C → X) :
     Continuous (adjunctionSwap i φ j ψ) :=
   continuous_adjunctionDesc _ _ _ _ _

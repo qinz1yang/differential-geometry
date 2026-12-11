@@ -1,7 +1,37 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.BoundaryLocalInverse
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import Mathlib.Geometry.Manifold.Instances.Icc
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import DifferentialGeometry.Analysis.Calculus.Inverse.BoundaryLocalInverse
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +40,7 @@ open scoped Manifold ContDiff Topology
 
 namespace Manifold
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Model
 
 section Comp
 
@@ -40,9 +70,9 @@ theorem IsImmersionAtOfComplement.comp_of_smoothBoundary
   set ef : (E × F) ≃L[ℝ] E' := hf.equiv with hef
   set eg : (E' × F') ≃L[ℝ] E'' := hg.equiv with heg
   have hfOn : ContMDiffOn I J ∞ f A.source := by
-    rw [hA]; exact hf.contMDiffOn_domChart
+    rw [hA]; exact hf.contMDiffOn
   have hgOn : ContMDiffOn J J' ∞ g C.source := by
-    rw [hC]; exact hg.contMDiffOn_domChart
+    rw [hC]; exact hg.contMDiffOn
   set s₀ : Set M := A.source ∩ f ⁻¹' C.source with hs₀
   have hs₀open : IsOpen s₀ := by
     rw [hs₀]
@@ -466,12 +496,8 @@ variable {E : Type v} {E' E'' F F' : Type u}
 
 theorem IsImmersion.comp_of_smoothBoundary (hf : IsImmersion I J ∞ f) (hg : IsImmersion J J' ∞ g) :
     IsImmersion I J' ∞ (g ∘ f) := by
-  obtain ⟨F, hFc, hFs, hf⟩ := hf
-  obtain ⟨F', hF'c, hF's, hg⟩ := hg
-  let _ := hFc
-  let _ := hFs
-  let _ := hF'c
-  let _ := hF's
+  obtain ⟨F, _hFc, _hFs, hf⟩ := hf
+  obtain ⟨F', _hF'c, _hF's, hg⟩ := hg
   by_cases hM : IsEmpty M
   · exact ⟨PUnit, inferInstance, inferInstance, fun x => (hM.false x).elim⟩
   · have hne : Nonempty M := not_isEmpty_iff.mp hM
@@ -487,11 +513,5 @@ theorem IsSmoothEmbedding.comp_of_smoothBoundary (hg : IsSmoothEmbedding J J' �
     hg.isEmbedding.comp hf.isEmbedding⟩
 
 end CompSameUniverse
-
-example : IsImmersionOfComplement (PUnit × Unit) (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞
-    (fun z : Set.Icc (0 : ℝ) 1 => (z : ℝ)) :=
-  IsImmersionOfComplement.comp_of_smoothBoundary (F := PUnit) (F' := Unit)
-    (f := id) (g := fun z : Set.Icc (0 : ℝ) 1 => (z : ℝ))
-    IsImmersionOfComplement.id (isImmersionOfComplement_subtypeVal_Icc (x := 0) (y := 1))
 
 end Manifold

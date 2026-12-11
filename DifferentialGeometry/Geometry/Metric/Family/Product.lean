@@ -1,15 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Metric.Product
+
+public section
 
 noncomputable section
 
 open Bundle Manifold
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -17,24 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-
-set_option backward.isDefEq.respectTransparency false in
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-    [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] in
-private theorem mfderiv_fst_apply
-    (x : M × N) (v : TangentSpace (I.prod J) x) :
-    mfderiv (I.prod J) I Prod.fst x v = v.1 := by
-  rw [mfderiv_fst]
-  rfl
-
-set_option backward.isDefEq.respectTransparency false in
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-    [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] in
-private theorem mfderiv_snd_apply
-    (x : M × N) (v : TangentSpace (I.prod J) x) :
-    mfderiv (I.prod J) J Prod.snd x v = v.2 := by
-  rw [mfderiv_snd]
-  rfl
 
 private theorem prod_inner_mfderiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -47,9 +32,11 @@ private theorem prod_inner_mfderiv
   (SmoothRiemannianMetric.prod_inner g h x v w).trans <|
     congrArg₂ (· + ·)
       (congrArg₂ (fun a b => g.inner x.1 a b)
-        (mfderiv_fst_apply x v).symm (mfderiv_fst_apply x w).symm)
+        (show mfderiv (I.prod J) I Prod.fst x v = v.1 from by rw [mfderiv_fst]; rfl).symm
+        (show mfderiv (I.prod J) I Prod.fst x w = w.1 from by rw [mfderiv_fst]; rfl).symm)
       (congrArg₂ (fun a b => h.inner x.2 a b)
-        (mfderiv_snd_apply x v).symm (mfderiv_snd_apply x w).symm)
+        (show mfderiv (I.prod J) J Prod.snd x v = v.2 from by rw [mfderiv_snd]; rfl).symm
+        (show mfderiv (I.prod J) J Prod.snd x w = w.2 from by rw [mfderiv_snd]; rfl).symm)
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem prod_frame_contMDiffOn_of_joint
@@ -99,7 +86,7 @@ private theorem prod_frame_contMDiffOn_of_joint
         (mfderiv (I.prod J) I Prod.fst p.2 (frame j p.2))) (A ×ˢ u) := by
     intro p hp
     have hs := hpg p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hs
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs
     exact hs.2
   have hphscalar : ContMDiffOn (𝓘(ℝ, ℝ).prod (I.prod J)) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × (M × N) => (h p.1).inner p.2.2
@@ -107,12 +94,11 @@ private theorem prod_frame_contMDiffOn_of_joint
         (mfderiv (I.prod J) J Prod.snd p.2 (frame j p.2))) (A ×ˢ u) := by
     intro p hp
     have hs := hph p hp
-    rw [Bundle.contMDiffWithinAt_totalSpace] at hs
+    rw [Bundle.contMDiffWithinAt_totalSpace_iff] at hs
     exact hs.2
   apply (hpgscalar.add hphscalar).congr
   intro p hp
   exact prod_inner_mfderiv (g p.1) (h p.1) p.2 (frame i p.2) (frame j p.2)
-
 
 theorem metricCLMSection_jointContMDiffOn_prod
     (g : ℝ → SmoothRiemannianMetric I M) (h : ℝ → SmoothRiemannianMetric J N)
@@ -139,7 +125,7 @@ theorem metricCLMSection_jointContMDiffOn_prod
     (chartBasisVec_contMDiffOn (I := I.prod J) x₀) i j
 
 private theorem prod_frame_contMDiffOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     {h : ℝ → SmoothRiemannianMetric J N}
     (hg : MetricFamilySmoothOn D g) (hh : MetricFamilySmoothOn D h)
     {Idx : Type}
@@ -215,7 +201,7 @@ private theorem prod_metricTensor_cont
 
 set_option backward.isDefEq.respectTransparency false in
 theorem MetricFamilySmoothOn.prod
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
+    {D : Analysis.TimeInterval.RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     {h : ℝ → SmoothRiemannianMetric J N}
     (hg : MetricFamilySmoothOn D g) (hh : MetricFamilySmoothOn D h) :
     MetricFamilySmoothOn D (fun t => (g t).prod (h t)) where
@@ -240,4 +226,4 @@ theorem MetricFamilySmoothOn.prod
     intro Idx _ frame u hframe i j
     exact prod_frame_contMDiffOn hg hh frame hframe i j
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

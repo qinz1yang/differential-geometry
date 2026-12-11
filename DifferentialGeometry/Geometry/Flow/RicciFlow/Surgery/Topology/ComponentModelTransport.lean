@@ -1,21 +1,26 @@
-import DifferentialGeometry.Geometry.Metric.Restriction.Ball
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComponentTimeShift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
+public import DifferentialGeometry.Geometry.Metric.Restriction.Ball
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComponentTimeShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open Set Bundle Manifold
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
+open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+namespace DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood
+open RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
@@ -25,8 +30,8 @@ theorem componentTimeShift_rescaledMetric (c : ConnectedComponents P.Carrier)
     (t Q : ℝ) (hQ : 0 < Q) (v : ℝ) :
     rescaledMetric (G.componentTimeShift c) t Q hQ v =
       (rescaledMetric G.flow (t + a) Q hQ v).restrictOpen (P.componentOpen c) := by
-  have ht : parabolicTime t Q v + a = parabolicTime (t + a) Q v := by
-    dsimp only [parabolicTime]
+  have ht : RicciFlow.parabolicTime t Q v + a = RicciFlow.parabolicTime (t + a) Q v := by
+    dsimp only [RicciFlow.parabolicTime]
     ring
   apply SmoothRiemannianMetric.ext_inner
   intro x V W
@@ -34,23 +39,24 @@ theorem componentTimeShift_rescaledMetric (c : ConnectedComponents P.Carrier)
     SmoothRiemannianMetric.restrictOpen_inner, ht]
   rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
+end DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
   {c : ConnectedComponents P.Carrier} {eps kappa t : ℝ} {x : P.componentOpen c}
 
 def WindowedModelWitness.ofComponentTimeShift
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
-    WindowedModelWitness eps kappa G.flow x.val (t + a) := by
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
+    WindowedModelWitness eps kappa G.flow (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen _ _ G.lt) x.val (t + a) := by
   let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-    (I := I3) (P.componentOpen c) ⟨x⟩
+    (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (P.componentOpen c) ⟨x⟩
   let F := W.embedding.trans j
   have hsc : (G.componentTimeShift c).scalar t x = G.flow.scalar (t + a) x.val :=
     G.componentTimeShift_scalar c t x
@@ -66,7 +72,7 @@ def WindowedModelWitness.ofComponentTimeShift
     change (y ∈ W.embedding.source ∧ W.embedding y ∈ (Set.univ : Set (P.componentOpen c))) ↔
       y ∈ W.embedding.source
     simp only [mem_univ, and_true]
-  have hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+  have hball : riemannianClosedBallOf (W.model.S.metric 0) W.model.basepoint
       (modelRadius eps) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith : modelRadius eps ≤ modelRadius eps + 1)).trans
       W.buffered_ball
@@ -106,9 +112,9 @@ def WindowedModelWitness.ofComponentTimeShift
   · exact congrArg Subtype.val W.base_map
   · intro v y hy V
     rw [W.comparison.pullback_eq v y hy V, hmetric]
-    have hder : mfderiv I3 I3 (F : W.model.M → P.Carrier) y =
-        (mfderiv I3 I3 (Subtype.val : P.componentOpen c → P.Carrier) (W.embedding y)).comp
-          (mfderiv I3 I3 W.embedding y) :=
+    have hder : mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (F : W.model.M → P.Carrier) y =
+        (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (Subtype.val : P.componentOpen c → P.Carrier) (W.embedding y)).comp
+          (mfderiv DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel W.embedding y) :=
       mfderiv_comp y (hasMFDerivAt_subtype_val (P.componentOpen c) (W.embedding y)).mdifferentiableAt
         (W.embedding.mdifferentiableAt (by decide) (hball hy))
     rw [hder]
@@ -128,21 +134,25 @@ def WindowedModelWitness.ofComponentTimeShift
     exact ⟨w, hsource.symm ▸ hw, congrArg Subtype.val hweq⟩
 
 @[simp] theorem WindowedModelWitness.ofComponentTimeShift_model
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
     W.ofComponentTimeShift.model = W.model := rfl
 
 @[simp] theorem WindowedModelWitness.ofComponentTimeShift_embedding_apply
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) (y : W.model.M) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) (y : W.model.M) :
     W.ofComponentTimeShift.embedding y = (W.embedding y).val := rfl
 
 theorem WindowedModelWitness.ofComponentTimeShift_embedding
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
     W.ofComponentTimeShift.embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
-        (I := I3) (P.componentOpen c) ⟨x⟩) := rfl
+        (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (P.componentOpen c) ⟨x⟩) := rfl
 
 theorem WindowedModelWitness.ofComponentTimeShift_source
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
     W.ofComponentTimeShift.embedding.source = W.embedding.source := by
   ext y
   change (y ∈ W.embedding.source ∧ W.embedding y ∈ (Set.univ : Set (P.componentOpen c))) ↔
@@ -150,7 +160,8 @@ theorem WindowedModelWitness.ofComponentTimeShift_source
   simp only [mem_univ, and_true]
 
 theorem WindowedModelWitness.ofComponentTimeShift_target
-    (W : WindowedModelWitness eps kappa (G.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa (G.componentTimeShift c)
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 (s - a) (sub_pos.mpr G.lt)) x t) :
     W.ofComponentTimeShift.embedding.target = Subtype.val '' W.embedding.target := by
   rw [← W.ofComponentTimeShift.embedding.toPartialEquiv.image_source_eq_target,
     W.ofComponentTimeShift_source]
@@ -161,26 +172,29 @@ theorem WindowedModelWitness.ofComponentTimeShift_target
     _ = Subtype.val '' W.embedding.target :=
       congrArg (Set.image Subtype.val) W.embedding.toPartialEquiv.image_source_eq_target
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+namespace DifferentialGeometry.RicciFlow.EventData.ObservedHistory
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open Perelman.CanonicalNeighborhood.FiniteHorn
+open Perelman.CanonicalNeighborhood
 
 universe u
 
 theorem componentTimeShift_model_activeStage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {c : ConnectedComponents (H.stage i.castSucc).Carrier}
     {eps kappa t : ℝ} {x : (H.stage i.castSucc).componentOpen c}
-    (W : WindowedModelWitness eps kappa ((H.event i).incoming.componentTimeShift c) x t) :
+    (W : WindowedModelWitness eps kappa ((H.event i).incoming.componentTimeShift c)
+      (DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval.closedOpen 0 _
+        (sub_pos.mpr (H.event i).incoming.lt)) x t) :
     ∃ ht : t + H.time i.castSucc ∈ Icc (0 : ℝ) H.horizon,
       H.activeStage ⟨t + H.time i.castSucc, ht⟩ = i.castSucc ∧
         H.stageMetric i.castSucc (t + H.time i.castSucc) =
-          (H.event i).incoming.flow.base.metric (t + H.time i.castSucc) := by
+          (H.event i).incoming.flow.metric (t + H.time i.castSucc) := by
   have ht : t + H.time i.castSucc ∈ H.stageDomain i.castSucc := by
-    simpa only [stageDomain, Fin.lastCases_castSucc, RealTimeInterval.closedOpen] using
+    simpa only [stageDomain, Fin.lastCases_castSucc, Analysis.TimeInterval.RealTimeInterval.closedOpen] using
       W.ofComponentTimeShift.time_mem
   refine ⟨H.stageDomain_subset i.castSucc ht, (H.mem_stageDomain_iff _ i.castSucc).mp ht, ?_⟩
   simp only [stageMetric, Fin.lastCases_castSucc]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
+end DifferentialGeometry.RicciFlow.EventData.ObservedHistory

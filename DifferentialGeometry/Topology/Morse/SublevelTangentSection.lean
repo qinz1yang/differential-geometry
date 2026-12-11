@@ -1,10 +1,14 @@
-import DifferentialGeometry.Bundle.TangentSectionPullback
-import DifferentialGeometry.Topology.Morse.SublevelEuclidean
+module
+
+public import DifferentialGeometry.Geometry.Bundle.TangentSectionPullback
+public import DifferentialGeometry.Topology.Morse.SublevelEuclidean
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse
 
 open Bundle
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 noncomputable section
 
@@ -12,7 +16,7 @@ variable {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace 
   [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M]
 
-private theorem sublevelInclusion_isInvertible (f : M → ℝ) (a : ℝ)
+theorem sublevelInclusion_isInvertible (f : M → ℝ) (a : ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x : M, f x = a → ¬ IsCriticalPointAt I f x) :
     letI := manifoldSublevelEuclideanChartedSpace I f a hf hreg

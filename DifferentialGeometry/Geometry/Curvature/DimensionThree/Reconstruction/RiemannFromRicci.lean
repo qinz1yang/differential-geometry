@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
-import DifferentialGeometry.Geometry.Curvature.Components.Basic
-import DifferentialGeometry.Geometry.Curvature.Components.Lowering
-import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
-import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci.Defs
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
+public import DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -17,7 +21,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -26,38 +30,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
-
-
-def OrthonormalBasisAt
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) : Prop :=
-  forall i j : Fin 3, g.inner x (basis i) (basis j) = delta3 i j
-
-def standardRmCompAt
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (Rm04 : Tensor04At (I := I) (M := M) x)
-    (i j k l : Fin 3) : Real :=
-  rm04CompAt (I := I) basis Rm04 i j k l
-
-
-def RicciSymAt
-    (Ric : Tensor02At (I := I) (M := M) x) : Prop :=
-  forall X Y : TangentSpace I x,
-    Ric (vec2 X Y) = Ric (vec2 Y X)
-
-private theorem sum_fin_two_fun {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α]
-    (F : (Fin 2 -> Idx) -> α) :
-    (∑ I0 : Fin 2 -> Idx, F I0) =
-      ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
-    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro I0
-    congr
-    funext a
-    fin_cases a <;> simp [finTwoArrowEquiv]
 
 private def fin4SlotsEquiv :
     (Fin 4 -> Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where
@@ -98,7 +70,7 @@ theorem inner_eq_sum_repr3
       ∑ i : Fin 3, basis.repr X i * basis.repr Y i := by
   calc
     g.inner x X Y =
-        tangentFlatLinear (I := I) g x
+        DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.tangentFlatLinear (I := I) g x
           (∑ i : Fin 3, basis.repr X i • basis i) Y := by
           rw [basis.sum_repr X]
           rfl
@@ -134,7 +106,7 @@ theorem inner_eq_sum_repr3
           simp [Fin.sum_univ_three, delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem vec2_update_zero {x : M}
+theorem vec2_update_zero {x : M}
     (X Y X' : TangentSpace I x) :
     Function.update (vec2 (I := I) X Y) (0 : Fin 2) X' =
       vec2 (I := I) X' Y := by
@@ -142,13 +114,12 @@ private theorem vec2_update_zero {x : M}
   fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem vec2_update_one {x : M}
+theorem vec2_update_one {x : M}
     (X Y Y' : TangentSpace I x) :
     Function.update (vec2 (I := I) X Y) (1 : Fin 2) Y' =
       vec2 (I := I) X Y' := by
   funext a
   fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-
 
 omit [FiniteDimensional ℝ E] in
 theorem ricciSym_of_basis
@@ -236,7 +207,7 @@ theorem ricciSym_of_basis
     rw [← hfun]
     exact hsum
   rw [hXY, hYX]
-  rw [sum_fin_two_fun, sum_fin_two_fun]
+  rw [DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun, DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -308,139 +279,14 @@ theorem ricciSym_of_basis
   rw [hL, hR, hsym j i]
   ring
 
-
-def RicciNonnegAt
-    (Ric : Tensor02At (I := I) (M := M) x) : Prop :=
-  forall X : TangentSpace I x, 0 <= Ric (vec2 X X)
-
-
-def ricciCovAt
-    (Ric : Tensor02At (I := I) (M := M) x)
-    (X : TangentSpace I x) :
-    Module.Dual Real (TangentSpace I x) where
-  toFun := fun Y => Ric (vec2 X Y)
-  map_add' := by
-    intro Y Z
-    classical
-    let m : Fin 2 -> TangentSpace I x := vec2 X Y
-    have hmap := Ric.map_update_add m 1 Y Z
-    have hleft :
-        Function.update m (1 : Fin 2) (Y + Z) = vec2 X (Y + Z) := by
-      funext i
-      fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-    have hY : Function.update m (1 : Fin 2) Y = vec2 X Y := by
-      funext i
-      fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-    have hZ : Function.update m (1 : Fin 2) Z = vec2 X Z := by
-      funext i
-      fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-    simpa [hleft, hY, hZ] using hmap
-  map_smul' := by
-    intro c Y
-    classical
-    let m : Fin 2 -> TangentSpace I x := vec2 X Y
-    have hmap := Ric.map_update_smul m 1 c Y
-    have hleft :
-        Function.update m (1 : Fin 2) (c • Y) = vec2 X (c • Y) := by
-      funext i
-      fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-    have hY : Function.update m (1 : Fin 2) Y = vec2 X Y := by
-      funext i
-      fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-    simpa [hleft, hY] using hmap
-
-omit [FiniteDimensional ℝ E] in
-private theorem ricciCovAt_add
-    (Ric : Tensor02At (I := I) (M := M) x)
-    (X Y : TangentSpace I x) :
-    ricciCovAt (I := I) Ric (X + Y) =
-      ricciCovAt (I := I) Ric X + ricciCovAt (I := I) Ric Y := by
-  ext Z
-  classical
-  let m : Fin 2 -> TangentSpace I x := vec2 X Z
-  have hmap := Ric.map_update_add m 0 X Y
-  have hleft :
-      Function.update m (0 : Fin 2) (X + Y) = vec2 (X + Y) Z := by
-    funext i
-    fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-  have hX : Function.update m (0 : Fin 2) X = vec2 X Z := by
-    funext i
-    fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-  have hY : Function.update m (0 : Fin 2) Y = vec2 Y Z := by
-    funext i
-    fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-  simpa [ricciCovAt, hleft, hX, hY] using hmap
-
-omit [FiniteDimensional ℝ E] in
-private theorem ricciCovAt_smul
-    (Ric : Tensor02At (I := I) (M := M) x)
-    (c : Real) (X : TangentSpace I x) :
-    ricciCovAt (I := I) Ric (c • X) =
-      c • ricciCovAt (I := I) Ric X := by
-  ext Z
-  classical
-  let m : Fin 2 -> TangentSpace I x := vec2 X Z
-  have hmap := Ric.map_update_smul m 0 c X
-  have hleft :
-      Function.update m (0 : Fin 2) (c • X) = vec2 (c • X) Z := by
-    funext i
-    fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-  have hX : Function.update m (0 : Fin 2) X = vec2 X Z := by
-    funext i
-    fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-  simpa [ricciCovAt, hleft, hX] using hmap
-
-
-def ricciEndAt
-    (g : SmoothRiemannianMetric I M)
-    (Ric : Tensor02At (I := I) (M := M) x) :
-    TangentSpace I x →ₗ[Real] TangentSpace I x where
-  toFun := fun X =>
-    cotangentSharp (I := I) g x
-      (dualToCotangent (I := I) (ricciCovAt (I := I) Ric X))
-  map_add' := by
-    intro X Y
-    change
-      cotangentSharpLinear (I := I) g x
-          (dualToCotangent (I := I) (ricciCovAt (I := I) Ric (X + Y))) =
-        cotangentSharpLinear (I := I) g x
-          (dualToCotangent (I := I) (ricciCovAt (I := I) Ric X)) +
-          cotangentSharpLinear (I := I) g x
-          (dualToCotangent (I := I) (ricciCovAt (I := I) Ric Y))
-    rw [ricciCovAt_add (I := I) Ric X Y]
-    change
-      cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I)
-            (ricciCovAt (I := I) Ric X + ricciCovAt (I := I) Ric Y)) =
-        cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric X)) +
-          cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric Y))
-    rw [map_add, map_add]
-  map_smul' := by
-    intro c X
-    change
-      cotangentSharpLinear (I := I) g x
-          (dualToCotangent (I := I) (ricciCovAt (I := I) Ric (c • X))) =
-        c • cotangentSharpLinear (I := I) g x
-          (dualToCotangent (I := I) (ricciCovAt (I := I) Ric X))
-    rw [ricciCovAt_smul (I := I) Ric c X]
-    change
-      cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I)
-            (c • ricciCovAt (I := I) Ric X)) =
-        c • cotangentSharpLinear (I := I) g x
-          (dualToCotangentLinear (I := I) (ricciCovAt (I := I) Ric X))
-    rw [map_smul, map_smul]
-
 theorem ricciEnd_inner
     (g : SmoothRiemannianMetric I M)
     (Ric : Tensor02At (I := I) (M := M) x)
     (X Y : TangentSpace I x) :
     g.inner x (ricciEndAt (I := I) g Ric X) Y = Ric (vec2 X Y) := by
-  simp [ricciEndAt, ricciCovAt, cotangentSharp_inner]
+  simp [ricciEndAt, ricciCovAt, DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.cotangentSharp_inner]
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp]
 theorem standardRmCompAt_apply
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -449,7 +295,7 @@ theorem standardRmCompAt_apply
     standardRmCompAt basis Rm04 i j k l =
       rm04CompAt (I := I) basis Rm04 i j k l := rfl
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem rm04Comp_displayedRiemannFromRicci3D_at_of_curvature_symmetries
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
     {Rm04 : Tensor04At (I := I) (M := M) x}
@@ -498,7 +344,7 @@ theorem algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm04)
     {x : M} (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) :
     AlgebraicCurvatureSymmetries3 (standardRmCompAt (I := I) basis (Rm04 x)) := by
   refine ⟨?_, ?_, ?_⟩
@@ -526,7 +372,7 @@ theorem rm04Comp_displayedRiemannFromRicci3D_at_of_leviCivita_realizes
     (g : SmoothRiemannianMetric I M)
     (Rm04 : Tensor04Section (I := I) (M := M))
     (hRm04 : rm04RealizesConnection (I := I) g
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric (I := I) g) Rm04)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) Rm04)
     {x : M} (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) :
     forall i j k l : Fin 3,
       rm04CompAt (I := I) basis (Rm04 x) i j l k =
@@ -540,22 +386,7 @@ theorem rm04Comp_displayedRiemannFromRicci3D_at_of_leviCivita_realizes
     (algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
       (I := I) g Rm04 hRm04 basis)
 
-structure RiemannFromRicci3DTraceDataAt
-    (g : SmoothRiemannianMetric I M)
-    (Ric : Tensor02At (I := I) (M := M) x)
-    (scalar : Real)
-    (Rm04 : Tensor04At (I := I) (M := M) x)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) : Prop where
-  orthonormal : OrthonormalBasisAt g x basis
-  curvature_symmetries :
-    AlgebraicCurvatureSymmetries3 (standardRmCompAt basis Rm04)
-  ricci_trace : forall i j : Fin 3,
-    ricciCompAt (I := I) basis Ric i j =
-      standardRicci3 (standardRmCompAt basis Rm04) i j
-  scalar_trace :
-    scalar = standardScalar3 (standardRmCompAt basis Rm04)
-
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem firstTrace_delta3_eq_neg_standardRicci3
     {Rm04 : Tensor04At (I := I) (M := M) x}
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
@@ -695,7 +526,7 @@ theorem rm04Comp_einstein3_at
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [delta3] <;> ring
 
-theorem rm04_einstein3_at
+theorem riemannTensor_apply_eq_neg_scalar_div_six_of_einstein
     {g : SmoothRiemannianMetric I M}
     {Ric : Tensor02At (I := I) (M := M) x}
     {scalar : Real}
@@ -719,7 +550,7 @@ theorem rm04_einstein3_at
     intro a b c d
     simpa [mul_comm, mul_left_comm, mul_assoc] using hcomp a b d c
   have hcompSlots : ∀ a b c d : Fin 3,
-      component0S (I := I) basis Rm04 (slots4 a b c d) =
+      Coordinates.component0S (I := I) basis Rm04 (slots4 a b c d) =
         (scalar / 6) *
           (delta3 a c * delta3 b d - delta3 b c * delta3 a d) := by
     intro a b c d
@@ -730,7 +561,7 @@ theorem rm04_einstein3_at
   have hXX := inner_eq_sum_repr3 (I := I) h.orthonormal X X
   have hYY := inner_eq_sum_repr3 (I := I) h.orthonormal Y Y
   have hXY := inner_eq_sum_repr3 (I := I) h.orthonormal X Y
-  rw [tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Y X)]
+  rw [Coordinates.tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Y X)]
   rw [sum_fin_four_fun]
   rw [hXX, hYY, hXY]
   simp_rw [hcompSlots]
@@ -738,7 +569,7 @@ theorem rm04_einstein3_at
     Fin.prod_univ_four]
   ring
 
-theorem rm04_firstTrace_einstein3_at
+theorem riemannTensor_apply_eq_scalar_div_six_of_einstein
     {g : SmoothRiemannianMetric I M}
     {Ric : Tensor02At (I := I) (M := M) x}
     {scalar : Real}
@@ -771,10 +602,9 @@ theorem rm04_firstTrace_einstein3_at
     rw [hij]
     ring
   have hRm :=
-    rm04_einstein3_at (I := I) htrace hEinNeg X Y
+    riemannTensor_apply_eq_neg_scalar_div_six_of_einstein (I := I) htrace hEinNeg X Y
   rw [hRm]
   ring
-
 
 theorem rm04Standard_ein3_at
     {g : SmoothRiemannianMetric I M}
@@ -794,8 +624,7 @@ theorem rm04Standard_ein3_at
       (scalar / 6) *
         (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y) :=
-  rm04_firstTrace_einstein3_at (I := I) horth hcurv hRic hScalar hEin X Y
-
+  riemannTensor_apply_eq_scalar_div_six_of_einstein (I := I) horth hcurv hRic hScalar hEin X Y
 
 theorem rm04Comp_displayedRiemannFromRicci3D_frame
     {g : SmoothRiemannianMetric I M}
@@ -818,7 +647,7 @@ theorem rm04Comp_displayedRiemannFromRicci3D_frame
               (delta3 i l * delta3 j k - delta3 j l * delta3 i k) :=
   rm04Comp_displayedRiemannFromRicci3D_at (I := I) h
 
-theorem rm04_kn_gform
+theorem kn_gform
     {g : SmoothRiemannianMetric I M}
     {Ric : Tensor02At (I := I) (M := M) x}
     {scalar : Real}
@@ -836,7 +665,7 @@ theorem rm04_kn_gform
   classical
   have horth := h.orthonormal
   have hcomp : ∀ a b c d : Fin 3,
-      component0S (I := I) basis Rm04 (slots4 a b c d) =
+      Coordinates.component0S (I := I) basis Rm04 (slots4 a b c d) =
         ricciCompAt (I := I) basis Ric a c * delta3 b d
           - ricciCompAt (I := I) basis Ric b c * delta3 a d
           - ricciCompAt (I := I) basis Ric a d * delta3 b c
@@ -854,14 +683,114 @@ theorem rm04_kn_gform
         ∑ a : Fin 3, ∑ c : Fin 3,
           ricciCompAt (I := I) basis Ric a c * (basis.repr P a * basis.repr Q c) := by
     intro P Q
-    rw [tensor0S_apply_eq_sum (I := I) basis Ric (vec2 (I := I) P Q), sum_fin_two_fun]
+    rw [Coordinates.tensor0S_apply_eq_sum (I := I) basis Ric (vec2 (I := I) P Q), DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.sum_fin_two_fun]
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun c _ => ?_
     simp [ricciCompAt, slots2, DifferentialGeometry.Geometry.Curvature.vec2,
       Fin.prod_univ_two, Module.Basis.coord_apply, mul_comm, mul_assoc]
-  rw [tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Z W), sum_fin_four_fun]
+  rw [Coordinates.tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Z W), sum_fin_four_fun]
   simp_rw [hcomp, hg, hric]
   simp [DifferentialGeometry.Geometry.Curvature.vec4, slots4, Fin.prod_univ_four,
     Module.Basis.coord_apply, delta3, Fin.sum_univ_three]
   ring
 
+theorem ric_trace (R : Fin 3 → Fin 3 → ℝ) (a c : Fin 3) :
+    ∑ b : Fin 3, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm R a b c b = - R a c := by
+  fin_cases a <;> fin_cases c <;>
+    simp only [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm,
+      DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.sc, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.kd,
+      Fin.isValue, Fin.reduceFinMk, Fin.reduceEq, reduceIte] <;>
+    ring
+
+theorem drift_piece (R : Fin 3 → Fin 3 → ℝ) (a : Fin 3) (g : Fin 3 → ℝ) :
+    (∑ e : Fin 3, ∑ f : Fin 3, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm R a e f e * g f) =
+      - ∑ p : Fin 3, R a p * g p := by
+  rw [Finset.sum_comm]
+  have h : ∀ f : Fin 3,
+      (∑ e : Fin 3, DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.rm R a e f e * g f) = -(R a f * g f) := by
+    intro f
+    rw [← Finset.sum_mul, ric_trace, neg_mul]
+  simp only [h, Finset.sum_neg_distrib]
+
+
+omit [FiniteDimensional ℝ E] in
+theorem orthonormal_invBasis3
+    (g : SmoothRiemannianMetric I M)
+    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
+    (horth : OrthonormalBasisAt (I := I) g x basis) :
+    DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis delta3 := by
+  have h00 : g.inner x (basis 0) (basis 0) = 1 := by
+    simpa [delta3] using horth 0 0
+  have h01 : g.inner x (basis 0) (basis 1) = 0 := by
+    simpa [delta3] using horth 0 1
+  have h02 : g.inner x (basis 0) (basis 2) = 0 := by
+    simpa [delta3] using horth 0 2
+  have h10 : g.inner x (basis 1) (basis 0) = 0 := by
+    simpa [delta3] using horth 1 0
+  have h11 : g.inner x (basis 1) (basis 1) = 1 := by
+    simpa [delta3] using horth 1 1
+  have h12 : g.inner x (basis 1) (basis 2) = 0 := by
+    simpa [delta3] using horth 1 2
+  have h20 : g.inner x (basis 2) (basis 0) = 0 := by
+    simpa [delta3] using horth 2 0
+  have h21 : g.inner x (basis 2) (basis 1) = 0 := by
+    simpa [delta3] using horth 2 1
+  have h22 : g.inner x (basis 2) (basis 2) = 1 := by
+    simpa [delta3] using horth 2 2
+  intro i j
+  constructor <;>
+    fin_cases i <;> fin_cases j <;>
+      simp [delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
+
+theorem ricciEndAt_metricRicciAt_eq_ricciSharp
+    [T2Space M] [BoundarylessManifold I M]
+    (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
+    ricciEndAt (I := I) g (metricRicciAt (I := I) g x) w = ricciSharp (I := I) g x w := by
+  refine DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq g (fun z => ?_)
+  rw [ricciEnd_inner (I := I) g (metricRicciAt (I := I) g x) w z,
+    metricRicciAt_apply_eq_ricciTensor (I := I) g x w z,
+    inner_ricciSharp (I := I) g x w z]
+
+theorem ricciRealizesRm04FirstTraceAt_delta3
+    {x : M} (g : SmoothRiemannianMetric I M)
+    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
+    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis)
+    (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
+    (Rm13 : DifferentialGeometry.Geometry.Curvature.Tensor13At (I := I) (M := M) x)
+    (Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
+    (hRic : Ric = DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M) Rm13)
+    (hLower : DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) g x Rm13 Rm04) :
+    DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I) Ric Rm04
+      DifferentialGeometry.Geometry.Curvature.delta3 basis := by
+  classical
+  have hinv :
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) g x basis
+        DifferentialGeometry.Geometry.Curvature.delta3 :=
+    DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
+  exact DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13 (I := I) g basis
+    DifferentialGeometry.Geometry.Curvature.delta3 hinv Ric Rm13 Rm04 hRic hLower
+
+omit [FiniteDimensional ℝ E] in
+theorem ricciSymAt_of_rm04
+    {Idx : Type*} [Fintype Idx]
+    {x : M}
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (gInv : Idx -> Idx -> Real)
+    (Ric : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)
+    (Rm04 : DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x)
+    (hTrace : DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I) Ric
+      Rm04
+      gInv basis)
+    (hPair : ∀ W X Y Z : TangentSpace I x,
+      Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) W X Y Z) =
+        Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) Y Z W X))
+    (hOutput : DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) Rm04)
+    (hInput : ∀ X Y Z W : TangentSpace I x,
+      Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) Y X Z W) =
+        -Rm04 (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z W))
+    (hInv : ∀ i j : Idx, gInv i j = gInv j i) :
+    DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) Ric := by
+  exact ricciSym_of_basis (I := I) basis Ric
+    (fun i j =>
+      DifferentialGeometry.Geometry.Curvature.ricciSymm_of_rm04 (I := I) basis gInv Ric Rm04 hTrace
+        hPair hOutput hInput hInv i j)
 end DifferentialGeometry.Geometry.Curvature

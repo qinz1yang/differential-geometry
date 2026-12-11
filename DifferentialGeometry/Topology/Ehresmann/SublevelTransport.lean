@@ -1,23 +1,12 @@
-import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
+module
 
-/-!
-# Ambient transport of sublevel sets (FC34, face form on a closed carrier)
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
+public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 
-Let `M` be a compact boundaryless manifold and `g : M × ℝ → ℝ` smooth.  Suppose that, for every `τ ∈ [0,1]`, the
-slice `g (·, τ)` is a submersion on the band `|g (·, τ) - c| < ε` (a positive quantitative transversality margin
-for the face `{g = c}`).  Then there is a diffeomorphism `Ψ` of `M` with `g (Ψ p, 1) < c ↔ g (p, 0) < c` and
-`g (Ψ p, 1) = c ↔ g (p, 0) = c` for every `p`; hence `Ψ` carries the sublevel domain and the level set at time `0`
-onto those at time `1`.
-
-Proof: reparametrize time by `Real.smoothTransition`; lift the field `∂_τ` through `(φ ∘ G, τ)`, where `φ` is a
-smooth monotone profile which is the identity-like near `c` and constant outside the band, so that the lift is
-tangent to the levels of `G` on the band.  The related flow (`exists_compactlySupported_relatedFlow_of_local`)
-preserves `φ ∘ G` and moves `τ` by translation; `Ψ` is its time-one map on the slice `τ = 0`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -38,7 +27,7 @@ theorem expNegInvGlue_lt_of_nonneg_of_lt {a b : ℝ} (ha : 0 ≤ a) (hab : a < b
   · simp only [expNegInvGlue, not_le.mpr ha', not_le.mpr hb, ite_false]
     exact Real.exp_lt_exp.mpr (neg_lt_neg ((inv_lt_inv₀ hb ha').mpr hab))
 
-theorem smoothTransition_lt_half {x : ℝ} (hx : x < 1 / 2) : Real.smoothTransition x < 1 / 2 := by
+private theorem smoothTransition_lt_half {x : ℝ} (hx : x < 1 / 2) : Real.smoothTransition x < 1 / 2 := by
   rcases le_or_gt x 0 with h0 | h0
   · rw [Real.smoothTransition.zero_of_nonpos h0]
     norm_num
@@ -46,7 +35,7 @@ theorem smoothTransition_lt_half {x : ℝ} (hx : x < 1 / 2) : Real.smoothTransit
     rw [Real.smoothTransition, div_lt_iff₀ (Real.smoothTransition.pos_denom x)]
     linarith
 
-theorem half_lt_smoothTransition {x : ℝ} (hx : 1 / 2 < x) : 1 / 2 < Real.smoothTransition x := by
+private theorem half_lt_smoothTransition {x : ℝ} (hx : 1 / 2 < x) : 1 / 2 < Real.smoothTransition x := by
   rcases le_or_gt 1 x with h1 | h1
   · rw [Real.smoothTransition.one_of_one_le h1]
     norm_num
@@ -55,8 +44,7 @@ theorem half_lt_smoothTransition {x : ℝ} (hx : 1 / 2 < x) : 1 / 2 < Real.smoot
     rw [Real.smoothTransition, lt_div_iff₀ (Real.smoothTransition.pos_denom x)]
     linarith
 
-/-- Values of the band profile `s ↦ smoothTransition ((s - c)/ε + 1/2)` decide the side of `c`. -/
-theorem bandProfile_side {c ε s₁ s₂ : ℝ} (hε : 0 < ε)
+private theorem bandProfile_side {c ε s₁ s₂ : ℝ} (hε : 0 < ε)
     (h : Real.smoothTransition ((s₁ - c) / ε + 1 / 2) =
       Real.smoothTransition ((s₂ - c) / ε + 1 / 2)) :
     (s₁ < c ↔ s₂ < c) ∧ (s₁ = c ↔ s₂ = c) := by
@@ -68,7 +56,7 @@ theorem bandProfile_side {c ε s₁ s₂ : ℝ} (hε : 0 < ε)
     · have : (s - c) / ε < 0 := div_neg_of_neg_of_pos (by linarith) hε
       linarith
     · rw [hs, sub_self, zero_div, zero_add]
-      exact DifferentialGeometry.Topology.smoothTransition_half
+      exact DifferentialGeometry.Analysis.smoothTransition_half
     · have : 0 < (s - c) / ε := div_pos (by linarith) hε
       linarith
   rcases lt_trichotomy s₁ c with h1 | h1 | h1 <;> rcases lt_trichotomy s₂ c with h2 | h2 | h2
@@ -108,7 +96,6 @@ theorem mfderiv_apply_snd_of_prodSpace {Fm : X → ℝ × ℝ} {y : X}
   rw [hc, mfderiv_eq_fderiv, fderiv_snd]
   rfl
 
-/-- The flow of the field `(s, τ) ↦ (0, α s * β τ)` translates `τ` where both bumps equal one. -/
 theorem flow_eq_of_bump_eq_one
     (Z : (y : ℝ × ℝ) → TangentSpace 𝓘(ℝ, ℝ × ℝ) y)
     (hZ : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ).tangent ∞
@@ -142,10 +129,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
-/-- **FC34b (closed carrier, face form).** If every slice `g (·, τ)`, `τ ∈ [0,1]`, is a submersion on the band
-`|g (·, τ) - c| < ε`, a diffeomorphism of `M` carries `{g (·, 0) < c}` and `{g (·, 0) = c}` onto
-`{g (·, 1) < c}` and `{g (·, 1) = c}`. -/
-theorem exists_diffeomorph_sublevel_of_band_transport
+private theorem exists_diffeomorph_sublevel_of_band_transport
     (g : M × ℝ → ℝ) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g) (c : ℝ) {ε : ℝ} (hε : 0 < ε)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ p, |g (p, τ) - c| < ε →
       Surjective (mfderiv I 𝓘(ℝ) (fun z => g (z, τ)) p)) :
@@ -164,13 +148,11 @@ theorem exists_diffeomorph_sublevel_of_band_transport
     Real.smoothTransition.contDiff.comp
       (((contDiff_id.sub contDiff_const).div_const ε).add contDiff_const)
   have hφI : ∀ s, φ s ∈ Icc (0 : ℝ) 1 := fun s => hσI _
-  -- the two maps to the plane
   let F : M × ℝ → ℝ × ℝ := fun x => (G x, x.2)
   let Ft : M × ℝ → ℝ × ℝ := fun x => (φ (G x), x.2)
   have hF : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞ F := hG.prodMk_space contMDiff_snd
   have hFt : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞ Ft :=
     (hφ.contMDiff.comp hG).prodMk_space contMDiff_snd
-  -- bumps and fields
   let α : ContDiffBump (1 / 2 : ℝ) := ⟨3 / 2, 2, by norm_num, by norm_num⟩
   let β : ContDiffBump (1 / 2 : ℝ) := ⟨3 / 2, 2, by norm_num, by norm_num⟩
   have hα1 : ∀ s ∈ Icc (-1 : ℝ) 2, α s = 1 := by
@@ -213,7 +195,6 @@ theorem exists_diffeomorph_sublevel_of_band_transport
     fun x => (hFt x).mdifferentiableAt (by simp)
   have hFd : ∀ x, MDifferentiableAt (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) F x :=
     fun x => (hF x).mdifferentiableAt (by simp)
-  -- local lifts of `Z` through `Ft`
   have Hloc : ∀ x₀ : M × ℝ, ∃ U ∈ 𝓝 x₀, ∃ Xloc : (x : M × ℝ) → TangentSpace (I.prod 𝓘(ℝ)) x,
       ContMDiffOn (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)).tangent ∞
           (fun x ↦ (⟨x, Xloc x⟩ : TangentBundle (I.prod 𝓘(ℝ)) (M × ℝ))) U ∧
@@ -221,8 +202,7 @@ theorem exists_diffeomorph_sublevel_of_band_transport
         (∀ x ∈ U, Z (Ft x) = 0 → Xloc x = 0) := by
     intro x₀
     by_cases hx₀ : |G x₀ - c| < ε
-    · -- on the band: lift through `F = (G, τ)`, tangent to the levels of `G`
-      have hsurj : Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) F x₀) := by
+    · have hsurj : Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) F x₀) := by
         have hslice := hreg (σ x₀.2) (hσI x₀.2) x₀.1 hx₀
         have hι : MDifferentiableAt I (I.prod 𝓘(ℝ)) (fun z : M => (z, x₀.2)) x₀.1 :=
           ((contMDiff_id.prodMk contMDiff_const : ContMDiff I (I.prod 𝓘(ℝ)) ∞
@@ -260,7 +240,7 @@ theorem exists_diffeomorph_sublevel_of_band_transport
           change (v • ((0 : E), (1 : ℝ)) + L w).2 = v
           rw [Prod.snd_add, Prod.smul_snd, hLw, smul_eq_mul, mul_one, add_zero]
       obtain ⟨U, hU, Xl, hXs, hXrel, hXzero⟩ :=
-        exists_local_smoothDerivativeLift_of_surjective F hF Z' hZ' x₀ hsurj
+        DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective F hF Z' hZ' x₀ hsurj
       refine ⟨U, hU, Xl, hXs, fun x hx => ?_, fun x hx hz => ?_⟩
       · have h := hXrel x hx
         have h1 : mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) G x (Xl x) = 0 := by
@@ -288,14 +268,13 @@ theorem exists_diffeomorph_sublevel_of_band_transport
         change ((0 : ℝ), β x.2) = 0 at hz
         change ((0 : ℝ), β (F x).2) = 0
         exact hz
-    · -- off the band: `φ ∘ G` is locally constant, lift through `τ`
-      have hsurjS : Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) (Prod.snd : M × ℝ → ℝ) x₀) := by
+    · have hsurjS : Surjective (mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) (Prod.snd : M × ℝ → ℝ) x₀) := by
         intro r
         refine ⟨(((0 : E), r) : E × ℝ), ?_⟩
         rw [mfderiv_snd]
         rfl
       obtain ⟨U, hU, Xl, hXs, hXrel, hXzero⟩ :=
-        exists_local_smoothDerivativeLift_of_surjective (Prod.snd : M × ℝ → ℝ) contMDiff_snd Zβ hZβ
+        DifferentialGeometry.Geometry.Manifold.Submersion.exists_local_vector_field_lift_of_surjective (Prod.snd : M × ℝ → ℝ) contMDiff_snd Zβ hZβ
           x₀ hsurjS
       have hopen : IsOpen {x : M × ℝ | ε / 2 < |G x - c|} :=
         isOpen_lt continuous_const ((hG.continuous.sub continuous_const).abs)
@@ -304,8 +283,7 @@ theorem exists_diffeomorph_sublevel_of_band_transport
         linarith [not_lt.mp hx₀]
       refine ⟨U ∩ {x | ε / 2 < |G x - c|}, inter_mem hU (hopen.mem_nhds hmem), Xl,
         hXs.mono inter_subset_left, fun x hx => ?_, fun x hx hz => ?_⟩
-      · -- `φ ∘ G` is locally constant near `x`
-        have hlc : (fun z => φ (G z)) =ᶠ[𝓝 x] fun _ => φ (G x) := by
+      · have hlc : (fun z => φ (G z)) =ᶠ[𝓝 x] fun _ => φ (G x) := by
           have hxb : ε / 2 < |G x - c| := hx.2
           rcases lt_abs.mp hxb with hpos | hneg
           · filter_upwards [hopen.mem_nhds hx.2,
@@ -345,9 +323,8 @@ theorem exists_diffeomorph_sublevel_of_band_transport
         rw [hZFt] at hz
         have := congrArg Prod.snd hz
         exact this
-  -- properness of `Ft`
   have hproper : IsProperMap Ft := by
-    rw [isProperMap_iff_isCompact_preimage]
+    rw [_root_.isProperMap_iff_isCompact_preimage]
     refine ⟨hFt.continuous, fun K hK => ?_⟩
     apply (isCompact_univ.prod (hK.image continuous_snd)).of_isClosed_subset
       (hK.isClosed.preimage hFt.continuous)
@@ -410,8 +387,6 @@ theorem exists_diffeomorph_sublevel_of_band_transport
   rw [hG1, hG0] at hinv
   exact bandProfile_side hε hinv
 
-/-- Consumer (the ZSP02 sublevel-domain form): the diffeomorphism carries the closed sublevel domain and its
-boundary level at time `0` onto those at time `1`. -/
 theorem exists_diffeomorph_image_sublevel_of_band_transport
     (g : M × ℝ → ℝ) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g) (c : ℝ) {ε : ℝ} (hε : 0 < ε)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ p, |g (p, τ) - c| < ε →

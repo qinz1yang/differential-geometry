@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyEstimate
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeightedEnergy
+
+public section
 
 set_option autoImplicit false
 
@@ -10,10 +14,9 @@ open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -22,9 +25,9 @@ variable {M : Type*} [TopologicalSpace M]
   [T2Space M] [CompactSpace M]
 
 variable {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-variable {D : RealTimeInterval}
-variable {G : MetricConnectionFamilyOn (I := (modelWithCornersEuclideanHalfSpace n)) (M := M) D}
-variable {hG : MetricFamilySmoothOn (I := (modelWithCornersEuclideanHalfSpace n)) (M := M) D G.metric}
+variable {D : TimeInterval.RealTimeInterval}
+variable {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := (modelWithCornersEuclideanHalfSpace n)) (M := M) D}
+variable {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := (modelWithCornersEuclideanHalfSpace n)) (M := M) D G.metric}
 variable {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
 variable {X : ℝ → Cₛ^∞⟮(modelWithCornersEuclideanHalfSpace n); EuclideanSpace ℝ (Fin n),
     (TangentSpace (modelWithCornersEuclideanHalfSpace n) : M → Type _)⟯}
@@ -32,7 +35,7 @@ variable {a : ℝ → ℝ} {Bx Bv : ℝ}
 variable {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
     (G.metric t).inner x (X t x) (X t x) ≤ Bx}
 variable {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-    |traceTimeDerivMetric (I := (modelWithCornersEuclideanHalfSpace n)) G.metric t x| ≤ Bv}
+    |Integration.Measure.Family.traceTimeDerivMetric (I := (modelWithCornersEuclideanHalfSpace n)) G.metric t x| ≤ Bv}
 
 theorem exists_uniform_weak_evolution_dist_le_initial
     (hXcont : ContinuousOn

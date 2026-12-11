@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
-import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
+module
 
-/-!
-Every actual order-three rotation normalizer in a free positive lattice affine point group
-fixes its screw axis. Its finite point subgroup is cyclic and centralizes the cubic subgroup,
-providing actual normalizer data for the normal-complement theorem.
--/
+public import Mathlib.GroupTheory.IndexNormal
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
+
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +12,7 @@ noncomputable section
 open Module
 open scoped IsMulCommutative
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -52,7 +50,7 @@ theorem cube_normalizer_conjugate_cases (H : Type*) [instH : Group H]
     exact hp.symm.trans hri
 
 theorem affineFree_orderThree_normalizer_fixes_axis (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
@@ -163,4 +161,4 @@ theorem affineFree_orderThree_normalizer_le_centralizer (G : Subgroup (E3 ≃ᵃ
   let nk : N := ⟨k, (Subgroup.zpowers r).le_normalizer hk⟩
   exact congrArg Subtype.val (mul_comm nk na)
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

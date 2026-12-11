@@ -1,21 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
-import DifferentialGeometry.Geometry.Metric.MarkerRecovery
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.Analysis.Calculus.FDeriv.Linear
+module
 
-/-! GAF04 (master207B, B:5896): actual full-marker control at every contributor.
-(FD) every contributing centre is within `R_i/50` of the core centre (CFS07 + CFS26 inputs);
-(FV) marker division at the model preimage; the affine model cutoff argument; and the plane part
-of (FM): a locally constant scalar marker kills the tangent plane of the model. -/
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Analysis.Calculus.FDeriv.Linear
+public import DifferentialGeometry.Geometry.Metric.MarkerRecovery
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
+
+public section
 
 set_option autoImplicit false
 open Metric Filter Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
-/-- (FD): with `Σ ≤ ε/10000` and `b = ε⁻¹`, every selected centre whose closed `80 b r` support
-meets the core ball `B(x, 8 b r_x)` of a full-`i`-marker centre is within `R_i/50` of it. -/
 theorem contributor_dist_lt_fiftieth_of_full_marker {P X A : Type*} [PseudoMetricSpace X]
     (f : P → X) (ρ : P → ℝ) (marker : A → X → ℝ) (R : A → ℝ)
     (hR : ∀ i, 0 < R i) (hmarker : ∀ i, LipschitzWith 1 (marker i))
@@ -62,8 +59,6 @@ theorem contributor_dist_lt_fiftieth_of_full_marker {P X A : Type*} [PseudoMetri
   have hRi := hR i
   linarith
 
-/-- (FV): marker division at a model preimage whose normalized block is within `1/50` of the
-full-marker block `(u, 1)` with `|u| ≤ 7ℓ`. -/
 theorem norm_coordinate_lt_of_block_near_full_marker {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {u v : E} {ζ ℓ : ℝ} (hℓ : 1 ≤ ℓ) (hu : ‖u‖ ≤ 7 * ℓ)
     (hblock : dist (WithLp.toLp 2 (ζ • v, ζ)) (WithLp.toLp 2 (u, (1 : ℝ))) < 1 / 50) :
@@ -78,8 +73,6 @@ theorem norm_coordinate_lt_of_block_near_full_marker {E : Type*} [NormedAddCommG
     linarith
   linarith
 
-/-- The affine model comparison at tolerance `1/100` with ratio `s > .99` gives tolerance `1/50`
-after division by `s`. -/
 theorem norm_inv_smul_sub_lt_of_comparison {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {l η : E} {s : ℝ} (hs : 99 / 100 < s) (hcmp : ‖l - s • η‖ < 1 / 100) :
     ‖s⁻¹ • l - η‖ < 1 / 50 := by
@@ -96,7 +89,6 @@ theorem norm_inv_smul_sub_lt_of_comparison {E : Type*} [NormedAddCommGroup E] [N
     _ < 100 / 99 * (1 / 100) := by linarith
     _ < 1 / 50 := by norm_num
 
-/-- The model cutoff argument has norm below `7.22 ℓ < 8 ℓ`. -/
 theorem norm_lt_of_affine_comparison {E : Type*} [NormedAddCommGroup E]
     {a η : E} {ℓ : ℝ} (hℓ : 1 ≤ ℓ) (hη : ‖η‖ < 351 / 49 * ℓ) (hcmp : ‖a - η‖ < 1 / 50) :
     ‖a‖ < 361 / 50 * ℓ ∧ ‖a‖ < 8 * ℓ := by
@@ -105,8 +97,6 @@ theorem norm_lt_of_affine_comparison {E : Type*} [NormedAddCommGroup E]
     rwa [add_sub_cancel] at this
   constructor <;> linarith
 
-/-- Plane part of (FM): a scalar (or block) marker that is locally constant along the model map
-annihilates the image of its derivative, hence the tangent plane chosen from that model. -/
 theorem range_fderiv_le_ker_of_eventually_const {E F G : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -123,4 +113,4 @@ theorem range_fderiv_le_ker_of_eventually_const {E F G : Type*}
   have := congrArg (fun T : E →L[ℝ] G => T t) h
   simpa using this
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

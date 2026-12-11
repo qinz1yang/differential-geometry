@@ -1,8 +1,18 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+module
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+public import DifferentialGeometry.Analysis.Integration.Lp.FiniteSum
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.BilinearH1Compl
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 
 noncomputable section
@@ -11,10 +21,10 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -22,16 +32,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.Chart
-  hiding chartTargetEuclid chartTargetEuclid_isOpen
+open DifferentialGeometry.Analysis.Elliptic
+
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 private local instance : MeasurableSpace E := borel E
@@ -92,7 +95,7 @@ lemma eLpNorm_volume_restrict_contDiffOn_mul_le
       eLpNorm (fun y => (C : ℝ) • w y) 2 μ
         = ENNReal.ofReal C * eLpNorm w 2 μ := by
     have h := eLpNorm_const_smul (μ := μ) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
+    rw [Real.eNorm_of_nonneg hC_nn] at h
     change eLpNorm (fun y => (C : ℝ) • w y) 2 μ =
       ENNReal.ofReal C * eLpNorm w 2 μ at h
     exact h
@@ -102,48 +105,18 @@ lemma eLpNorm_volume_restrict_contDiffOn_mul_le
     _ = ENNReal.ofReal C * eLpNorm w 2 μ := h_smul
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
+  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma eLpNorm_sum_le_const_mul_aggregate
     {ι : Type*} [Fintype ι] {μ : Measure EuclN} (F : ι → EuclN → ℝ)
     (A : ℝ≥0∞)
     (hbd : ∀ j : ι, ∃ C : ℝ, 0 ≤ C ∧ eLpNorm (F j) 2 μ ≤ ENNReal.ofReal C * A) :
     ∃ C : ℝ, 0 ≤ C ∧
       eLpNorm (fun y => ∑ j : ι, F j y) 2 μ ≤ ENNReal.ofReal C * A := by
-  classical
-  choose Cf hCf_nn hCf using hbd
-  refine ⟨(∑ j : ι, Cf j) * (Fintype.card ι : ℝ),
-    mul_nonneg (Finset.sum_nonneg (fun j _ => hCf_nn j)) (by positivity), ?_⟩
-  have h_fun : (fun y => ∑ j : ι, F j y) = ∑ j : ι, F j := by
-    funext y
-    exact (Finset.sum_apply y Finset.univ F).symm
-  rw [h_fun]
-  have h_tri : eLpNorm (∑ j : ι, F j) 2 μ ≤ ∑ j : ι, eLpNorm (F j) 2 μ :=
-    eLpNorm_sum_le (by norm_num)
-  have h_step : ∑ j : ι, eLpNorm (F j) 2 μ
-      ≤ ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A := by
-    refine Finset.sum_le_sum (fun j _ => ?_)
-    refine (hCf j).trans ?_
-    gcongr
-    exact Finset.single_le_sum (fun k _ => hCf_nn k) (Finset.mem_univ j)
-  have h_const : ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A
-      = (Fintype.card ι : ℝ≥0∞) *
-          (ENNReal.ofReal (∑ k : ι, Cf k) * A) := by
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have h_cast : (Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (∑ k : ι, Cf k)
-      = ENNReal.ofReal ((∑ j : ι, Cf j) * (Fintype.card ι : ℝ)) := by
-    rw [mul_comm (∑ j : ι, Cf j), ENNReal.ofReal_mul (by positivity),
-      ENNReal.ofReal_natCast]
-  calc
-    eLpNorm (∑ j : ι, F j) 2 μ
-        ≤ ∑ j : ι, eLpNorm (F j) 2 μ := h_tri
-    _ ≤ ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A := h_step
-    _ = (Fintype.card ι : ℝ≥0∞) *
-          (ENNReal.ofReal (∑ k : ι, Cf k) * A) := h_const
-    _ = ((Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (∑ k : ι, Cf k)) * A := by
-        rw [mul_assoc]
-    _ = ENNReal.ofReal ((∑ j : ι, Cf j) * (Fintype.card ι : ℝ)) * A := by
-        rw [h_cast]
+  simpa using DifferentialGeometry.Analysis.Integration.Lp.exists_eLpNorm_sum_le_mul_uniform
+    (μ := μ) (ν := Unit) (F := fun j (_ : Unit) => F j) (A := fun _ => A)
+    (fun j => by
+      obtain ⟨C, hC_nn, hC⟩ := hbd j
+      exact ⟨C, hC_nn, fun _ => hC⟩)
 
 section MainBoundUniform
 
@@ -197,7 +170,7 @@ lemma eLpNorm_volume_restrict_contDiffOn_mul_le_uniform
       eLpNorm (fun y => (C : ℝ) • w y) 2 μ
         = ENNReal.ofReal C * eLpNorm w 2 μ := by
     have h := eLpNorm_const_smul (μ := μ) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
+    rw [Real.eNorm_of_nonneg hC_nn] at h
     change eLpNorm (fun y => (C : ℝ) • w y) 2 μ =
       ENNReal.ofReal C * eLpNorm w 2 μ at h
     exact h
@@ -215,42 +188,8 @@ lemma eLpNorm_sum_le_const_mul_aggregate_uniform
       ∀ n : ν, eLpNorm (F j n) 2 μ ≤ ENNReal.ofReal C * A n) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ n : ν,
-        eLpNorm (fun y => ∑ j : ι, F j n y) 2 μ ≤ ENNReal.ofReal C * A n := by
-  classical
-  choose Cf hCf_nn hCf using hbd
-  refine ⟨(∑ j : ι, Cf j) * (Fintype.card ι : ℝ),
-    mul_nonneg (Finset.sum_nonneg (fun j _ => hCf_nn j)) (by positivity),
-    fun n => ?_⟩
-  have h_fun : (fun y => ∑ j : ι, F j n y) = ∑ j : ι, F j n := by
-    funext y
-    exact (Finset.sum_apply y Finset.univ (fun j => F j n)).symm
-  rw [h_fun]
-  have h_tri : eLpNorm (∑ j : ι, F j n) 2 μ ≤ ∑ j : ι, eLpNorm (F j n) 2 μ :=
-    eLpNorm_sum_le (by norm_num)
-  have h_step : ∑ j : ι, eLpNorm (F j n) 2 μ
-      ≤ ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A n := by
-    refine Finset.sum_le_sum (fun j _ => ?_)
-    refine (hCf j n).trans ?_
-    gcongr
-    exact Finset.single_le_sum (fun k _ => hCf_nn k) (Finset.mem_univ j)
-  have h_const : ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A n
-      = (Fintype.card ι : ℝ≥0∞) *
-          (ENNReal.ofReal (∑ k : ι, Cf k) * A n) := by
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have h_cast : (Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (∑ k : ι, Cf k)
-      = ENNReal.ofReal ((∑ j : ι, Cf j) * (Fintype.card ι : ℝ)) := by
-    rw [mul_comm (∑ j : ι, Cf j), ENNReal.ofReal_mul (by positivity),
-      ENNReal.ofReal_natCast]
-  calc
-    eLpNorm (∑ j : ι, F j n) 2 μ
-        ≤ ∑ j : ι, eLpNorm (F j n) 2 μ := h_tri
-    _ ≤ ∑ _j : ι, ENNReal.ofReal (∑ k : ι, Cf k) * A n := h_step
-    _ = (Fintype.card ι : ℝ≥0∞) *
-          (ENNReal.ofReal (∑ k : ι, Cf k) * A n) := h_const
-    _ = ((Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (∑ k : ι, Cf k)) * A n := by
-        rw [mul_assoc]
-    _ = ENNReal.ofReal ((∑ j : ι, Cf j) * (Fintype.card ι : ℝ)) * A n := by
-        rw [h_cast]
+        eLpNorm (fun y => ∑ j : ι, F j n y) 2 μ ≤ ENNReal.ofReal C * A n :=
+  DifferentialGeometry.Analysis.Integration.Lp.exists_eLpNorm_sum_le_mul_uniform F A hbd
 
 end MainBoundUniform
 
@@ -278,9 +217,9 @@ lemma chosenWp_memLp_volume_restrict
 
 end SharpAtomBounds
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp
 
 end

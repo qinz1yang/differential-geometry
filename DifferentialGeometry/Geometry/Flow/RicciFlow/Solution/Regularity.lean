@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Norm
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 
-open DifferentialGeometry.Tensor.RicciIdentity
-open DifferentialGeometry.PDE.RicciFlow
+public section
+
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
@@ -12,10 +13,10 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -27,39 +28,19 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 omit [SigmaCompactSpace M] in
 theorem scalarSmoothOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) :
     ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) (S.scalar t) := by
   change ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-    (fun x => metricScalarAt (I := I) (M := M) (S.family.metric t) x)
-  exact metricScalar_smooth (I := I) (M := M) (S.family.metric t)
-
-omit [SigmaCompactSpace M] in
-theorem scalarContOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
-    ContinuousOn (fun q : Real × M => S.scalar q.1 q.2)
-      (D.carrier ×ˢ (Set.univ : Set M)) := by
-  exact hS.scalarCont
-
-omit [SigmaCompactSpace M] in
-theorem scalarTimeOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    {K : Set Real} {t : Real} (ht : t ∈ K) (hK : K ⊆ D.carrier)
-    (x : M) :
-    DifferentiableWithinAt Real (fun s : Real => S.scalar s x) K t := by
-  exact hS.scalarTime ht hK x
+    (fun x => metricScalarAt (I := I) (M := M) (S.metric t) x)
+  exact metricScalar_smooth (I := I) (M := M) (S.metric t)
 
 omit [SigmaCompactSpace M] in
 theorem scalarRegularityOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
-    CanonicalScalarRegularOn (I := I) (M := M) S := by
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
+    CanonicalScalarRegularOn (I := I) (M := M) S D := by
   classical
   refine
     { scalar_continuousOn := ?_
@@ -73,14 +54,14 @@ theorem scalarRegularityOfSolution
       scalar_sq_div_grad := ?_
       scalar_grad_sub_const := ?_
       scalar_grad_const_mul_sub_const := ?_ }
-  · exact scalarContOfSolution (I := I) S hS
+  · exact hS.scalarCont
   · intro K t ht hK x
-    exact scalarTimeOfSolution (I := I) S hS ht hK x
+    exact hS.scalarTime ht hK x
   · intro t ht x
     exact ((scalarSmoothOfSolution (I := I) S t).contMDiffAt).mdifferentiableAt
       (by simp)
   · intro t ht x
-    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.family.metric t)
+    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.metric t)
       (scalarSmoothOfSolution (I := I) S t) x
   · intro t ht x
     have hsmooth := scalarSmoothOfSolution (I := I) S t
@@ -90,13 +71,13 @@ theorem scalarRegularityOfSolution
       exact hsmooth.contMDiffAt.mdifferentiableAt (by simp)
     have hgrad : ∀ y : M,
         MDiffAt (T% fun z : M =>
-          DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (S.family.metric t)
+          DifferentialGeometry.Geometry.Operator.gradientFun (I := I) (S.metric t)
             (S.scalar t) z) y := by
       intro y
       exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I)
-        (S.family.metric t) hsmooth y
+        (S.metric t) hsmooth y
     exact DifferentialGeometry.Geometry.Operator.scalar_mul_grad_mdiffAt (I := I)
-      (S.family.metric t)
+      (S.metric t)
       hspace hgrad
   · intro t ht x
     have hsmooth := scalarSmoothOfSolution (I := I) S t
@@ -115,7 +96,7 @@ theorem scalarRegularityOfSolution
           (fun y : M => S.scalar t y * S.scalar t y) :=
         hsmooth.mul hsmooth
       simpa [pow_two] using hmul
-    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.family.metric t)
+    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.metric t)
       hsq x
   · intro t ht x
     have hsmooth := scalarSmoothOfSolution (I := I) S t
@@ -144,14 +125,14 @@ theorem scalarRegularityOfSolution
       have hconst : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
           (fun _ : M => (3 : Real)⁻¹) := contMDiff_const
       exact (hsq.mul hconst).congr (fun _ => by simp [div_eq_mul_inv])
-    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.family.metric t)
+    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.metric t)
       hsqDiv x
   · intro t ht c x
     have hsmooth := scalarSmoothOfSolution (I := I) S t
     have hshift : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun z : M => S.scalar t z - c) :=
       hsmooth.sub contMDiff_const
-    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.family.metric t)
+    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.metric t)
       hshift x
   · intro t ht a c x
     have hsmooth := scalarSmoothOfSolution (I := I) S t
@@ -161,427 +142,112 @@ theorem scalarRegularityOfSolution
     have hscaled : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞)
         (fun z : M => a * (S.scalar t z - c)) :=
       contMDiff_const.mul hshift
-    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.family.metric t)
+    exact DifferentialGeometry.Geometry.Operator.gradientFun_mdiffAt (I := I) (S.metric t)
       hscaled x
 
 omit [SigmaCompactSpace M] in
-theorem scalarSTContOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
-    ScalarSTContOn (I := I) (M := M) S := by
-  exact CanonicalScalarRegularOn.toScalarSTCont (I := I) (M := M)
+theorem scalarContinuousOnOfSolution
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
+    ScalarContinuousOn (I := I) (M := M) S D := by
+  exact CanonicalScalarRegularOn.toScalarContinuousOn (I := I) (M := M)
     (scalarRegularityOfSolution (I := I) S hS)
 
 omit [SigmaCompactSpace M] in
 theorem ricciRegularityOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
-    CanonicalRicciRegularOn (I := I) (M := M) S := by
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
+    CanonicalRicciRegularOn (I := I) (M := M) S D := by
   exact
     { ricci_cont := hS.ricciCont
-      rm04_cont := hS.rm04Cont
+      riemann_tensor_family_continuousOnSet := hS.rm04Cont
       ricci_norm_space := hS.ricciNormSpace
       ricci_norm_grad := hS.ricciNormGrad }
 
-omit [SigmaCompactSpace M] in
-theorem invEvolutionOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (x0 : M) :
-    InverseMetricEvolutionEquationInFrame
-      (I := I) S (coordInv (I := I) S x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) := by
-  exact coordInvEvolution (I := I) S hS x0
-
-omit [SigmaCompactSpace M] in
-theorem ricciEvolutionOfSolution
-    [I.Boundaryless]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (x0 : M) (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-    (i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
-    HasDerivWithinAt
-      (fun s : Real =>
-        ricciCompInFrame (I := I) S
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0) s x0 i j)
-      (ricciEvolutionRHSInFrame
-        (I := I) S S.base.rm04 (coordInv (I := I) S x0)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
-        (coordRoughRic (I := I) S x0 (coordNab2Ric (I := I) S x0))
-        (t : Real) x0 i j)
-      D.carrier
-      (t : Real) := by
-  exact coordRicciEvolution (I := I) S hS x0 t i j
-
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] [IsManifold I 1 M] in
 theorem invSymmOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x0 : M) :
     ∀ t i j,
       coordInv (I := I) S x0 t x0 i j =
         coordInv (I := I) S x0 t x0 j i := by
   intro t i j
   simpa [coordInv] using
-    DifferentialGeometry.Tensor.Coordinates.gInvChart_symm (I := I) (S.family.metric t) x0
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x0) i j
+    DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.gInvChart_symm (I := I) (S.metric t) x0
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_mem (I := I) x0) i j
 
 omit [SigmaCompactSpace M] in
 theorem ricciSymmOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (x0 : M) :
     ∀ t i j,
       ricciCompInFrame (I := I) S
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0) t x0 i j =
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x0) t x0 i j =
         ricciCompInFrame (I := I) S
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0) t x0 j i := by
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x0) t x0 j i := by
   intro t i j
   have hinv := coordInvReal (I := I) S x0 t
   have hsym :=
-    DifferentialGeometry.Geometry.Curvature.metricRicciSymm (I := I) (M := M) (S.family.metric t)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x0)
+    DifferentialGeometry.Geometry.Curvature.metricRicciSymm (I := I) (M := M) (S.metric t)
+      (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x0)
       (fun a b => coordInv (I := I) S x0 t x0 a b) hinv i j
-  simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt] using hsym
-
-omit [SigmaCompactSpace M] in
-theorem coordinate_second_ricci_covariant_derivative_of_realization
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (t : Real) (x0 : M)
-    (nablaA :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (n := (∞ : WithTop ℕ∞)) 3)
-    (nabla2A :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        (n := (∞ : WithTop ℕ∞)) 4)
-    (h2 : TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
-      (M := M) 3 (S.family.connection t) nablaA nabla2A)
-    (hnabla : ∀ y a i j,
-      nablaA y
-          (DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0 a y)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0 i y)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0 j y)) =
-        nablaRicComp (I := I) S
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0) t y a i j) :
-    ∀ d a i j,
-      nabla2A x0
-          (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0 d x0)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0 a x0)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0 i x0)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0 j x0)) =
-        coordNab2Ric (I := I) S x0 t x0 d a i j := by
-  classical
-  intro d a i j
-  let Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E
-  let frame : Idx -> (x : M) -> TangentSpace I x :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0
-  let hframe : IsLocalFrameOn I E (1 : WithTop ℕ∞) frame
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I) x0
-  have hx0 : x0 ∈ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0 :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x0
-  let V : Fin 3 -> (x : M) -> TangentSpace I x :=
-    fun q y => if q = 0 then frame a y else if q = 1 then frame i y else frame j y
-  let X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
-    (ContMDiffSection.exists_eq_at
-      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
-      x0 (frame d x0)).choose
-  have hX : X x0 = frame d x0 := by
-    dsimp [X]
-    exact
-      (ContMDiffSection.exists_eq_at
-        (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
-        x0 (frame d x0)).choose_spec
-  have hframeAt (r : Idx) :
-      ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
-        (fun y : M => (⟨y, frame r y⟩ : TotalSpace E (TangentSpace I : M -> Type _)))
-        x0 := by
-    have htop :
-        ContMDiffAt I (I.prod 𝓘(Real, E)) (∞ : WithTop ℕ∞)
-          (fun y : M =>
-            (⟨y, frame r y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x0 := by
-      simpa [frame] using
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame (I := I)
-          x0).contMDiffAt
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open (I := I) x0)
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_mem (I := I) x0) r
-    exact htop.of_le (by simp)
-  have hV_at : ∀ q : Fin 3,
-      ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
-        (fun y : M => (⟨y, V q y⟩ : TotalSpace E (TangentSpace I : M -> Type _)))
-        x0 := by
-    intro q
-    fin_cases q
-    · simpa [V] using hframeAt a
-    · simpa [V] using hframeAt i
-    · simpa [V] using hframeAt j
-  have hslots3 : ∀ y,
-      (fun q : Fin 3 => V q y) =
-        DifferentialGeometry.Geometry.Curvature.vec3 (I := I) (frame a y) (frame i y)
-          (frame j y) := by
-    intro y
-    funext q
-    fin_cases q <;> simp [V, DifferentialGeometry.Geometry.Curvature.vec3,
-      DifferentialGeometry.Geometry.Curvature.vec3]
-  have hslots4 :
-      Fin.cons (X x0) (fun q : Fin 3 => V q x0) =
-        DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (frame d x0) (frame a x0)
-          (frame i x0)
-          (frame j x0) := by
-    rw [hX, hslots3 x0]
-    funext q
-    fin_cases q <;> rfl
-  have hfun :
-      (fun y : M => nablaA y (fun q : Fin 3 => V q y)) =
-        fun y : M =>
-          nablaRicComp (I := I) S (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt
-            (I := I) x0)
-            t y a i j := by
-    funext y
-    rw [hslots3 y]
-    simpa [frame] using hnabla y a i j
-  have heval :=
-    TotalNabla0SRealizes.eval_C1_slots (I := I) h2 X V x0 hV_at
-  rw [hslots4, hfun, hX] at heval
-  let Γ : Idx -> Idx -> Idx -> Real :=
-    fun u v p =>
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection t) frame hframe x0 u v p
-  let N : Idx -> Idx -> Idx -> Real :=
-    fun u v w =>
-      nablaRicComp (I := I) S (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I)
-        x0)
-        t x0 u v w
-  have hterm0 :
-      nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (0 : Fin 3)
-            ((S.family.connection t) (V 0) x0 (frame d x0))) =
-        ∑ p : Idx, Γ d a p * N p i j := by
-    have hV0 : V 0 = frame a := by
-      funext y
-      simp [V]
-    have hcov :
-        (S.family.connection t) (V 0) x0 (frame d x0) =
-          ∑ p : Idx, Γ d a p • frame p x0 := by
-      rw [hV0]
-      simpa [Γ] using
-        DifferentialGeometry.Tensor.Coordinates.covariantDerivative_eq_sum_christoffel
-          (𝕜 := Real) (I := I) (cov := S.family.connection t)
-          (frame := frame) (hframe := hframe) hx0 d a
-    have hsum := (nablaA x0).toMultilinearMap.map_update_sum
-      (Finset.univ : Finset Idx) (0 : Fin 3)
-      (fun p : Idx => Γ d a p • frame p x0)
-      (fun b : Fin 3 => V b x0)
-    calc
-      nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (0 : Fin 3)
-            ((S.family.connection t) (V 0) x0 (frame d x0))) =
-        nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (0 : Fin 3)
-            (∑ p : Idx, Γ d a p • frame p x0)) := by
-          rw [hcov]
-      _ = ∑ p : Idx,
-            nablaA x0
-              (Function.update (fun b : Fin 3 => V b x0) (0 : Fin 3)
-                (Γ d a p • frame p x0)) := by
-          exact hsum
-      _ = ∑ p : Idx, Γ d a p * N p i j := by
-          refine Finset.sum_congr rfl fun p _ => ?_
-          rw [(nablaA x0).map_update_smul]
-          have hslot :
-              Function.update (fun b : Fin 3 => V b x0) (0 : Fin 3) (frame p x0) =
-                DifferentialGeometry.Geometry.Curvature.vec3 (I := I) (frame p x0) (frame i x0)
-                  (frame j x0) := by
-            funext q
-            fin_cases q <;> simp [V, DifferentialGeometry.Geometry.Curvature.vec3,
-              DifferentialGeometry.Geometry.Curvature.vec3]
-          rw [hslot]
-          rw [hnabla x0 p i j]
-          simp [N, smul_eq_mul]
-  have hterm1 :
-      nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (1 : Fin 3)
-            ((S.family.connection t) (V 1) x0 (frame d x0))) =
-        ∑ p : Idx, Γ d i p * N a p j := by
-    have hV1 : V 1 = frame i := by
-      funext y
-      simp [V]
-    have hcov :
-        (S.family.connection t) (V 1) x0 (frame d x0) =
-          ∑ p : Idx, Γ d i p • frame p x0 := by
-      rw [hV1]
-      simpa [Γ] using
-        DifferentialGeometry.Tensor.Coordinates.covariantDerivative_eq_sum_christoffel
-          (𝕜 := Real) (I := I) (cov := S.family.connection t)
-          (frame := frame) (hframe := hframe) hx0 d i
-    have hsum := (nablaA x0).toMultilinearMap.map_update_sum
-      (Finset.univ : Finset Idx) (1 : Fin 3)
-      (fun p : Idx => Γ d i p • frame p x0)
-      (fun b : Fin 3 => V b x0)
-    calc
-      nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (1 : Fin 3)
-            ((S.family.connection t) (V 1) x0 (frame d x0))) =
-        nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (1 : Fin 3)
-            (∑ p : Idx, Γ d i p • frame p x0)) := by
-          rw [hcov]
-      _ = ∑ p : Idx,
-            nablaA x0
-              (Function.update (fun b : Fin 3 => V b x0) (1 : Fin 3)
-                (Γ d i p • frame p x0)) := by
-          exact hsum
-      _ = ∑ p : Idx, Γ d i p * N a p j := by
-          refine Finset.sum_congr rfl fun p _ => ?_
-          rw [(nablaA x0).map_update_smul]
-          have hslot :
-              Function.update (fun b : Fin 3 => V b x0) (1 : Fin 3) (frame p x0) =
-                DifferentialGeometry.Geometry.Curvature.vec3 (I := I) (frame a x0) (frame p x0)
-                  (frame j x0) := by
-            funext q
-            fin_cases q <;> simp [V, DifferentialGeometry.Geometry.Curvature.vec3,
-              DifferentialGeometry.Geometry.Curvature.vec3]
-          rw [hslot]
-          rw [hnabla x0 a p j]
-          simp [N, smul_eq_mul]
-  have hterm2 :
-      nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (2 : Fin 3)
-            ((S.family.connection t) (V 2) x0 (frame d x0))) =
-        ∑ p : Idx, Γ d j p * N a i p := by
-    have hV2 : V 2 = frame j := by
-      funext y
-      simp [V]
-    have hcov :
-        (S.family.connection t) (V 2) x0 (frame d x0) =
-          ∑ p : Idx, Γ d j p • frame p x0 := by
-      rw [hV2]
-      simpa [Γ] using
-        DifferentialGeometry.Tensor.Coordinates.covariantDerivative_eq_sum_christoffel
-          (𝕜 := Real) (I := I) (cov := S.family.connection t)
-          (frame := frame) (hframe := hframe) hx0 d j
-    have hsum := (nablaA x0).toMultilinearMap.map_update_sum
-      (Finset.univ : Finset Idx) (2 : Fin 3)
-      (fun p : Idx => Γ d j p • frame p x0)
-      (fun b : Fin 3 => V b x0)
-    calc
-      nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (2 : Fin 3)
-            ((S.family.connection t) (V 2) x0 (frame d x0))) =
-        nablaA x0
-          (Function.update (fun b : Fin 3 => V b x0) (2 : Fin 3)
-            (∑ p : Idx, Γ d j p • frame p x0)) := by
-          rw [hcov]
-      _ = ∑ p : Idx,
-            nablaA x0
-              (Function.update (fun b : Fin 3 => V b x0) (2 : Fin 3)
-                (Γ d j p • frame p x0)) := by
-          exact hsum
-      _ = ∑ p : Idx, Γ d j p * N a i p := by
-          refine Finset.sum_congr rfl fun p _ => ?_
-          rw [(nablaA x0).map_update_smul]
-          have hslot :
-              Function.update (fun b : Fin 3 => V b x0) (2 : Fin 3) (frame p x0) =
-                DifferentialGeometry.Geometry.Curvature.vec3 (I := I) (frame a x0) (frame i x0)
-                  (frame p x0) := by
-            funext q
-            fin_cases q <;> simp [V, DifferentialGeometry.Geometry.Curvature.vec3,
-              DifferentialGeometry.Geometry.Curvature.vec3]
-          rw [hslot]
-          rw [hnabla x0 a i p]
-          simp [N, smul_eq_mul]
-  have hcorr :
-      (∑ q : Fin 3,
-          nablaA x0
-            (Function.update (fun b : Fin 3 => V b x0) q
-            ((S.family.connection t) (V q) x0 (frame d x0)))) =
-        (∑ p : Idx, Γ d a p * N p i j) +
-          (∑ p : Idx, Γ d i p * N a p j) +
-            (∑ p : Idx, Γ d j p * N a i p) := by
-    rw [Fin.sum_univ_three]
-    rw [hterm0, hterm1, hterm2]
-  calc
-    nabla2A x0
-        (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) (frame d x0) (frame a x0)
-          (frame i x0)
-          (frame j x0)) =
-        mvfderiv (I := I)
-          (fun y : M =>
-            nablaRicComp (I := I) S (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt
-              (I := I) x0)
-              t y a i j) x0 (frame d x0) -
-          (∑ q : Fin 3,
-            nablaA x0
-              (Function.update (fun b : Fin 3 => V b x0) q
-                ((S.family.connection t) (V q) x0 (frame d x0)))) := heval
-    _ = coordNab2Ric (I := I) S x0 t x0 d a i j := by
-          rw [coordNab2Ric]
-          dsimp [frame, Γ, N]
-          rw [hcorr]
-          ring
+  simpa [ricciCompInFrame, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.ricciAt] using hsym
 
 omit [SigmaCompactSpace M] in
 theorem rough_laplacian_ricci_component_of_coordinate_realization
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
     (t : Real) (x : M)
     (nabla2A :
-      Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) 4)
     (hnab2 : ∀ a b i j,
       nabla2A x
           (DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x b x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)) =
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x a x)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x b x)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x)) =
         coordNab2Ric (I := I) S x t x a b i j)
-    (i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
-    DifferentialGeometry.Geometry.Operator.roughLap0STensor (I := I) (S.family.metric t)
+    (i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+    DifferentialGeometry.Geometry.Operator.roughLap0STensor (I := I) (S.metric t)
       (nabla2A x)
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)) =
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x)) =
       coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x) t x i j := by
   classical
-  let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+  let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+      DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
     fun a b => coordInv (I := I) S x t x a b
   have htrace :=
     DifferentialGeometry.Geometry.Operator.metricTraceFirstTwo0SAt_eq_sum_basis
-      (I := I) (S.family.metric t) basis gInv
+      (I := I) (S.metric t) basis gInv
       (coordInvReal (I := I) S x t) (nabla2A x)
       (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x))
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+        (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x))
   calc
-    DifferentialGeometry.Geometry.Operator.roughLap0STensor (I := I) (S.family.metric t)
+    DifferentialGeometry.Geometry.Operator.roughLap0STensor (I := I) (S.metric t)
       (nabla2A x)
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)) =
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+          (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x)) =
         DifferentialGeometry.Geometry.Operator.metricTraceFirstTwo0SAt (I := I)
-          (S.family.metric t)
+          (S.metric t)
           (nabla2A x)
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)) := by
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x)) := by
           rw [DifferentialGeometry.Geometry.Operator.roughLap0STensor_apply]
     _ =
         DifferentialGeometry.Geometry.Operator.metricTrace0S2InBasis (I := I) basis gInv
           (nabla2A x)
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)) := htrace
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x)) := htrace
     _ = coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x) t x i j := by
           unfold DifferentialGeometry.Geometry.Operator.metricTrace0S2InBasis coordRoughRic basis
             gInv
@@ -589,85 +255,84 @@ theorem rough_laplacian_ricci_component_of_coordinate_realization
           refine Finset.sum_congr rfl fun b _ => ?_
           have hinput :
               DifferentialGeometry.Geometry.Operator.metricTraceInput (I := I)
-                  ((DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x) a)
-                  ((DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x) b)
+                  ((DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x) a)
+                  ((DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x) b)
                   (DifferentialGeometry.Geometry.Curvature.vec2 (I := I)
-                    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-                    (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x)) =
+                    (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+                    (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x)) =
                 DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x b x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x)
-                  (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x j x) := by
-            rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply,
-              DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+                  (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x a x)
+                  (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x b x)
+                  (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x)
+                  (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x j x) := by
+            rw [DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply,
+              DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply]
             funext q
             fin_cases q <;> rfl
           rw [hinput, hnab2 a b i j]
 
 omit [SigmaCompactSpace M] in
 theorem ricciLapOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) :
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) :
     ∀ t x,
-      ricciNormLap (I := I) S t x =
+      DifferentialGeometry.Geometry.Metric.Family.ricciNormLap (I := I) S t x =
         2 *
             roughLapRicciInnerInFrame
               (I := I) S (coordRoughRic (I := I) S x (coordNab2Ric (I := I) S x))
               (coordInv (I := I) S x)
-              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t x +
-          2 * ricciGradSq (I := I) S t x := by
+              (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x) t x +
+          2 * DifferentialGeometry.Geometry.Metric.Family.ricciGradSq (I := I) S t x := by
   classical
   intro t x
-  let Idx := DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E
-  let G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real :=
-    flowG (I := I) S
+  let Idx := DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E
+  let G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real :=
+    DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S
   let basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x) :=
-    fun x => DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
+    fun x => DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis (I := I) x
   let frame : Idx -> (x : M) -> TangentSpace I x :=
-    fun i x => DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x i x
+    fun i x => DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x i x
   let gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx :=
     fun t x i j => coordInv (I := I) S x t x i j
   have hcov : ∀ t : Real,
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (S.base.connection t) (∞ : WithTop ℕ∞) := by
+        (S.connection t) (∞ : WithTop ℕ∞) := by
     intro t
-    simpa [SolutionFamily.connection, metricCov] using
-      metricCov_smooth (I := I) (M := M) (S.base.metric t)
+    simpa [DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.connection, metricCov] using
+      metricCov_smooth (I := I) (M := M) (S.metric t)
   let derivs : (t : Real) ->
       CanonicalSpatialDerivs0S (𝕜 := Real) (E := E) (H := H) (I := I)
-        (M := M) (S.base.connection t) (S.ricci t) :=
+        (M := M) (S.connection t) (S.ricci t) :=
     fun t =>
       CanonicalSpatialDerivs0S.ofSmoothConnection
         (E := E) (H := H) (I := I) (M := M)
-        (S.base.connection t) (hcov t) (S.ricci t)
-  let A : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
+        (S.connection t) (hcov t) (S.ricci t)
+  let A : Real -> DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2 :=
     fun t => S.ricci t
-  let nablaA : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let nablaA : Real -> DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 3 :=
     fun t => (derivs t).nablaA
-  let nabla2A : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let nabla2A : Real -> DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 4 :=
     fun t => (derivs t).nabla2A
   let roughA : Real -> (x : M) -> DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) x :=
-    fun t x => DifferentialGeometry.Geometry.Operator.roughLap0STensor (I := I) (S.base.metric t)
+    fun t x => DifferentialGeometry.Geometry.Operator.roughLap0STensor (I := I) (S.metric t)
                  (nabla2A t x)
   let f : Real -> M -> Real :=
-    fun t y => DifferentialGeometry.Geometry.Curvature.normSq02 (I := I) (S.base.metric t) y
+    fun t y => DifferentialGeometry.Geometry.Curvature.tensorNormSqAt (I := I) (S.metric t) y
                  (A t y)
   have hf : ∀ t : Real,
       ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) (f t) := by
     intro t
     simpa [f, A] using
-      DifferentialGeometry.Geometry.Curvature.norm02_smooth (I := I) (M := M) (S.base.metric t)
+      DifferentialGeometry.Geometry.Curvature.smooth (I := I) (M := M) (S.metric t)
         (S.ricci t)
-  let du : Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H)
+  let du : Real -> DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 1 :=
     fun t => DifferentialGeometry.Geometry.Operator.duSec (I := I) (f t) (hf t)
   let normSecond : Real -> (y : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y :=
-    fun t y => DifferentialGeometry.Geometry.Operator.hessianSec (I := I) (S.base.connection t)
+      DifferentialGeometry.Geometry.TensorField.Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 y :=
+    fun t y => DifferentialGeometry.Geometry.Operator.hessianSec (I := I) (S.connection t)
                  (hcov t)
       (f t) (hf t) y
   let X : (x : M) -> Idx ->
@@ -678,12 +343,12 @@ theorem ricciLapOfSolution
         x (basis x i)).choose
   have hframe : ∀ x i, basis x i = frame i x := by
     intro x i
-    exact DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply (I := I) x i
+    exact DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt_toBasis_apply (I := I) x i
   have hinv : ∀ t x,
-      Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
+      DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.MetricInverseInBasis (I := I) (M := M) (G.metric t) x
         (basis x) (gInv t x) := by
     intro t x
-    simpa [G, basis, gInv, flowG] using coordInvReal (I := I) S x t
+    simpa [G, basis, gInv, DifferentialGeometry.Geometry.Metric.Family.flowG] using coordInvReal (I := I) S x t
   have hfields : ∀ x, DifferentialGeometry.Geometry.Operator.SmoothBasisFieldsAt (I := I)
     (basis x) (X x) := by
     intro x i
@@ -693,34 +358,34 @@ theorem ricciLapOfSolution
         (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞))
         x (basis x i)).choose_spec
   have hlapTrace : ∀ t x,
-      ricciNormLap (I := I) S t x =
+      DifferentialGeometry.Geometry.Metric.Family.ricciNormLap (I := I) S t x =
         DifferentialGeometry.Geometry.Operator.metricTrace0S2InBasis (I := I) (basis x) (gInv t x)
           (normSecond t x) Fin.elim0 := by
     intro t x
     have hlap :=
       DifferentialGeometry.Geometry.Operator.scalarLap_smooth (I := I) (x := x)
-        (S.base.connection t) (hcov t)
-        (S.base.metric t) (G.metricCompatible t) (f t) (hf t)
+        (S.connection t) (hcov t)
+        (S.metric t) (G.metricCompatible t) (f t) (hf t)
     have hbasis :=
       DifferentialGeometry.Geometry.Operator.ScalarLaplacianRealizesTraceAt.toInBasis
-        (I := I) (S.base.connection t) (S.base.metric t) (basis x)
+        (I := I) (S.connection t) (S.metric t) (basis x)
         (gInv t x) (hinv t x) (f t) (normSecond t x) hlap
-    have hfricci : f t = ricciNorm (I := I) S t := by
+    have hfricci : f t = DifferentialGeometry.Geometry.Metric.Family.ricciNorm (I := I) S t := by
       funext y
       rfl
     unfold DifferentialGeometry.Geometry.Operator.ScalarLaplacianRealizesTraceAtInBasis at hbasis
-    rw [ricciNormLap, DifferentialGeometry.Geometry.Curvature.laplacianAt, ← hfricci]
-    simpa only [flowG, G, normSecond] using hbasis
+    rw [DifferentialGeometry.Geometry.Metric.Family.ricciNormLap, DifferentialGeometry.Geometry.Operator.Family.laplacianAt, ← hfricci]
+    simpa only [DifferentialGeometry.Geometry.Metric.Family.flowG, G, normSecond] using hbasis
   have hA : ∀ t,
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
         (M := M) 2 (G.connection t) (A t) (nablaA t) := by
     intro t
-    simpa [G, flowG, A, nablaA, derivs] using (derivs t).first
+    simpa [G, DifferentialGeometry.Geometry.Metric.Family.flowG, A, nablaA, derivs] using (derivs t).first
   have h2 : ∀ t,
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I)
         (M := M) 3 (G.connection t) (nablaA t) (nabla2A t) := by
     intro t
-    simpa [G, flowG, nablaA, nabla2A, derivs] using (derivs t).second
+    simpa [G, DifferentialGeometry.Geometry.Metric.Family.flowG, nablaA, nabla2A, derivs] using (derivs t).second
   have hdu : ∀ t,
       DifferentialGeometry.Geometry.Operator.DuFieldRealizes (I := I) (f t) (du t) := by
     intro t
@@ -730,8 +395,8 @@ theorem ricciLapOfSolution
         (du t)
         (normSecond t) x := by
     intro t x
-    simpa [G, flowG, du, normSecond] using
-      DifferentialGeometry.Geometry.Operator.hessianSec_realizesAt (I := I) (S.base.connection t)
+    simpa [G, DifferentialGeometry.Geometry.Metric.Family.flowG, du, normSecond] using
+      DifferentialGeometry.Geometry.Operator.hessianSec_realizesAt (I := I) (S.connection t)
         (hcov t)
         (f t) (hf t) x
   have hrough : ∀ t x,
@@ -739,12 +404,12 @@ theorem ricciLapOfSolution
         (basis x) (gInv t x) (s := 2) (roughA t x) (nabla2A t x) := by
     intro t x tail
     exact
-      DifferentialGeometry.Geometry.Operator.rough_lap_0s_apply_basis (I := I) (S.base.metric t)
+      DifferentialGeometry.Geometry.Operator.rough_lap_0s_apply_basis (I := I) (S.metric t)
         (basis x) (gInv t x) (nabla2A t x) (roughA t x)
         (DifferentialGeometry.Geometry.Operator.roughLap0STensor_realizes (I := I)
-          (S.base.metric t)
+          (S.metric t)
           (nabla2A t x))
-        (by simpa [G, flowG] using hinv t x) tail
+        (by simpa [G, DifferentialGeometry.Geometry.Metric.Family.flowG] using hinv t x) tail
   have hAComp : ∀ t x i j,
       A t x (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame i x) (frame j x)) =
         ricciTwoTensorField (I := I) S t x (frame i x) (frame j x) := by
@@ -766,36 +431,36 @@ theorem ricciLapOfSolution
     have hnablaFixed : ∀ y a b c,
         nablaA t y
             (DifferentialGeometry.Geometry.Curvature.vec3 (I := I)
-              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x a y)
-              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x b y)
-              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x c y)) =
+              (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x a y)
+              (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x b y)
+              (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x c y)) =
           nablaRicComp (I := I) S
-            (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t y a b c := by
+            (DifferentialGeometry.Geometry.Coordinates.coordinateFrameAt (I := I) x) t y a b c := by
       intro y a b c
       simp [nablaA, derivs, nablaRicComp,
         CanonicalSpatialDerivs0S.ofSmoothConnection]
     have hnab2 :=
-      coordinate_second_ricci_covariant_derivative_of_realization
+      coordNab2Can
         (I := I) S t x (nablaA t) (nabla2A t)
-        (by simpa [G, flowG] using h2 t)
+        (by simpa [G, DifferentialGeometry.Geometry.Metric.Family.flowG] using h2 t)
         hnablaFixed
     simpa [roughA, roughLapRic, frame] using
       rough_laplacian_ricci_component_of_coordinate_realization
         (I := I) S t x (nabla2A t) hnab2 i j
   have h_lap :
       DifferentialGeometry.Geometry.Curvature.RicciNormScalarLaplacianExpansionInFrame
-        (I := I) (M := M) (Time := Real) (ricciNormLap (I := I) S)
+        (I := I) (M := M) (Time := Real) (DifferentialGeometry.Geometry.Metric.Family.ricciNormLap (I := I) S)
         roughLapRic (ricciTwoTensorField (I := I) S) gInv frame
         (nablaRicComp (I := I) S frame) := by
     exact
       DifferentialGeometry.Geometry.Curvature.ricci_lap_mc (I := I) (M := M) (Time := Real) G
-        (ricciNormLap (I := I) S) roughLapRic (ricciTwoTensorField (I := I) S)
+        (DifferentialGeometry.Geometry.Metric.Family.ricciNormLap (I := I) S) roughLapRic (ricciTwoTensorField (I := I) S)
         gInv frame (nablaRicComp (I := I) S frame) basis X A roughA
         nablaA nabla2A du normSecond hframe hinv hfields hlapTrace hA h2 hdu
         hHess hrough hAComp hroughComp hnablaComp
   have hcomp :=
     ricciNormLaplacianComponentsOn_of_normSq_laplacian_expansion
-      (I := I) S gInv frame roughLapRic (ricciNormLap (I := I) S)
+      (I := I) S gInv frame roughLapRic (DifferentialGeometry.Geometry.Metric.Family.ricciNormLap (I := I) S)
       (nablaRicComp (I := I) S frame) h_lap
   have hnabla :=
     nabla_ricci_norm_sq_in_frame_eq_gradient_norm_sq
@@ -808,20 +473,20 @@ theorem ricciLapOfSolution
 omit [SigmaCompactSpace M] in
 theorem smoothOfSolution
     [I.Boundaryless]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
-    IsSmoothSolutionOn (I := I) (M := M) S := by
+    {D : DifferentialGeometry.Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) :
+    IsSmoothSolutionOn (I := I) (M := M) S D := by
   exact
     { isSolution := hS
-      scalarSTCont := scalarSTContOfSolution (I := I) S hS
+      scalarContinuousOn := scalarContinuousOnOfSolution (I := I) S hS
       scalarRegular := scalarRegularityOfSolution (I := I) S hS
       ricciRegular := ricciRegularityOfSolution (I := I) S hS
       scalarEvolution := scalarEvolution_of_isSolution (I := I) S hS
-      invEvolution := invEvolutionOfSolution (I := I) S hS
-      ricciEvolution := ricciEvolutionOfSolution (I := I) S hS
+      invEvolution := coordInvEvolution (I := I) S hS
+      ricciEvolution := coordRicciEvolution (I := I) S hS
       invSymm := invSymmOfSolution (I := I) S
       ricciSymm := ricciSymmOfSolution (I := I) S
       ricciLap := ricciLapOfSolution (I := I) S }
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

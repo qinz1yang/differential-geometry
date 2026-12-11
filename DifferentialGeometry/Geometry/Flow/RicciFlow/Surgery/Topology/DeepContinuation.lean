@@ -1,82 +1,86 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingToSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabContinuationDeepInside
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ForwardTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCapCollar
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingToSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPicking
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformKappaCanonicalThreshold
+public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+
+public section
 
 noncomputable section
 
 open Set
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace OrientedThreeStage.IncomingSlab
 
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
+variable {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-theorem inner_le_exp_two_mul_inner_of_normSq_le {t₀ τ b K : ℝ} (ha : a ≤ t₀) (hτ : t₀ ≤ τ)
-    (hτb : τ ≤ b) (hbs : b < s) (hK : 0 ≤ K)
-    (hRm : ∀ u ∈ Icc t₀ b, ∀ x : P.Carrier,
-      Tensor0SBundle.normSq0S (G.flow.base.metric u) x 4 (G.flow.base.rm04 u x) ≤ K ^ 2)
-    (hKτ : 9 * K * (τ - t₀) ≤ 1) (x : P.Carrier) (v : TangentSpace ThreeModel x) :
-    (G.flow.base.metric τ).inner x v v ≤ Real.exp 2 * (G.flow.base.metric t₀).inner x v v := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hcar : Icc t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
-    fun u hu => ⟨ha.trans hu.1, hu.2.trans_lt hbs⟩
-  have hreg : Ioo t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).regular :=
-    fun u hu => ⟨ha.trans_lt hu.1, hu.2.trans hbs⟩
-  have h := (metric_inner_exp_bounds_of_curvature_bound G.flow G.equation hcar hreg x
-    (s := τ) (t := t₀) (fun u hu => hRm u hu x) ⟨hτ, hτb⟩ ⟨le_rfl, hτ.trans hτb⟩ v).2
-  refine h.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_)
-    (metric_inner_self_nonneg _ _ _))
-  rw [hdim, Real.sqrt_sq hK, abs_of_nonneg (sub_nonneg.mpr hτ)]
-  push_cast
-  nlinarith
-
-theorem riemannianBallOf_subset_exp_one_mul_of_normSq_le {t₀ τ b K : ℝ} (ha : a ≤ t₀)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.riemannianBallOf_subset_exp_one_mul_of_normSq_le {t₀ τ b K : ℝ} (ha : a ≤ t₀)
     (hτ : t₀ ≤ τ) (hτb : τ ≤ b) (hbs : b < s) (hK : 0 ≤ K)
     (hRm : ∀ u ∈ Icc t₀ b, ∀ x : P.Carrier,
-      Tensor0SBundle.normSq0S (G.flow.base.metric u) x 4 (G.flow.base.rm04 u x) ≤ K ^ 2)
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (G.flow.metric u) x 4 (G.flow.rm04 u x) ≤ K ^ 2)
     (hKτ : 9 * K * (τ - t₀) ≤ 1) (p : P.Carrier) (ρ : ℝ) :
-    riemannianBallOf (G.flow.base.metric t₀) p ρ ⊆
-      riemannianBallOf (G.flow.base.metric τ) p (Real.exp 1 * ρ) := by
+    riemannianBallOf (G.flow.metric t₀) p ρ ⊆
+      riemannianBallOf (G.flow.metric τ) p (Real.exp 1 * ρ) := by
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hcar : Icc t₀ b ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier :=
+    fun u hu => ⟨ha.trans hu.1, hu.2.trans_lt hbs⟩
+  have hreg : Ioo t₀ b ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular :=
+    fun u hu => ⟨ha.trans_lt hu.1, hu.2.trans hbs⟩
   have h2 : Real.sqrt (Real.exp 2) = Real.exp 1 := by
     rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add, Real.sqrt_mul_self (Real.exp_pos 1).le]
-  have h := riemannianBallOf_subset_of_inner_le_mul (G.flow.base.metric t₀)
-    (G.flow.base.metric τ) p (r := ρ) (Real.exp_pos 2)
-    (fun q _ v => G.inner_le_exp_two_mul_inner_of_normSq_le ha hτ hτb hbs hK hRm hKτ q v)
+  have h := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul (G.flow.metric t₀)
+    (G.flow.metric τ) p (r := ρ) (Real.exp_pos 2)
+    (fun q _ v =>
+      DifferentialGeometry.RicciFlow.Estimates.inner_le_exp_two_mul_inner_of_normSq_le
+        G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ q v)
   rwa [h2] at h
 
-theorem volume_riemannianBallOf_le_exp_three_mul_of_normSq_le {t₀ τ b K : ℝ} (ha : a ≤ t₀)
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.volume_riemannianBallOf_le_exp_three_mul_of_normSq_le {t₀ τ b K : ℝ} (ha : a ≤ t₀)
     (hτ : t₀ ≤ τ) (hτb : τ ≤ b) (hbs : b < s) (hK : 0 ≤ K)
     (hRm : ∀ u ∈ Icc t₀ b, ∀ x : P.Carrier,
-      Tensor0SBundle.normSq0S (G.flow.base.metric u) x 4 (G.flow.base.rm04 u x) ≤ K ^ 2)
-    (hKτ : 9 * K * (τ - t₀) ≤ 1) (p : P.Carrier) {ρ : ℝ} (hρ : 0 ≤ ρ) :
-    riemannianVolumeMeasure ThreeModel P.Carrier (G.flow.base.metric t₀)
-        (riemannianBallOf (G.flow.base.metric t₀) p ρ) ≤
-      ENNReal.ofReal (Real.exp 3) * riemannianVolumeMeasure ThreeModel P.Carrier
-        (G.flow.base.metric τ) (riemannianBallOf (G.flow.base.metric τ) p (Real.exp 1 * ρ)) := by
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  have hcar : Icc t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).carrier :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (G.flow.metric u) x 4 (G.flow.rm04 u x) ≤ K ^ 2)
+    (hKτ : 9 * K * (τ - t₀) ≤ 1) (p : P.Carrier) {ρ : ℝ} :
+    riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier (G.flow.metric t₀)
+        (riemannianBallOf (G.flow.metric t₀) p ρ) ≤
+      ENNReal.ofReal (Real.exp 3) * riemannianVolumeMeasure DifferentialGeometry.Topology.Manifold.Background.ThreeModel P.Carrier
+        (G.flow.metric τ) (riemannianBallOf (G.flow.metric τ) p (Real.exp 1 * ρ)) := by
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
+  have hcar : Icc t₀ b ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).carrier :=
     fun u hu => ⟨ha.trans hu.1, hu.2.trans_lt hbs⟩
-  have hreg : Ioo t₀ b ⊆ (RealTimeInterval.closedOpen a s G.lt).regular :=
+  have hreg : Ioo t₀ b ⊆ (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).regular :=
     fun u hu => ⟨ha.trans_lt hu.1, hu.2.trans hbs⟩
-  have h := riemannianVolumeMeasure_ball_le_exp_mul_of_curvature_bound G.flow G.equation
-    (s := t₀) (t := τ) hcar hreg hRm ⟨le_rfl, hτ.trans hτb⟩ ⟨hτ, hτb⟩ p ρ
-  rw [hdim, Real.sqrt_sq hK, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hτ)] at h
-  push_cast at h
-  refine h.trans (mul_le_mul' (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr ?_))
-    (MeasureTheory.measure_mono (riemannianBallOf_mono _ _
-      (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hρ))))
-  · nlinarith
-  · nlinarith
+  have hlow (x : P.Carrier) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+      (G.flow.metric t₀).inner x v v ≤
+        Real.exp 2 * (G.flow.metric τ).inner x v v :=
+    DifferentialGeometry.RicciFlow.Estimates.inner_le_exp_two_mul_inner_of_normSq_le_reverse
+      G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ x v
+  have hupp (x : P.Carrier) (v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
+      (G.flow.metric τ).inner x v v ≤
+        Real.exp 2 * (G.flow.metric t₀).inner x v v :=
+    DifferentialGeometry.RicciFlow.Estimates.inner_le_exp_two_mul_inner_of_normSq_le
+      G.flow G.equation hdim hK hcar hreg hτ hτb hRm hKτ x v
+  have h := Geometry.Measure.riemannianVolumeMeasure_ball_le_of_inner_bounds
+    (G.flow.metric t₀) (G.flow.metric τ) (Real.exp_pos 2) (Real.exp_pos 2)
+    p ρ (fun x _ v => hlow x v) (fun x v => hupp x v)
+  have hsqrt : Real.sqrt (Real.exp 2 ^ Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace) = Real.exp 3 := by
+    rw [hdim, ← Real.exp_nat_mul, ← Real.exp_half]
+    norm_num
+  have hradius : Real.sqrt (Real.exp 2) * ρ = Real.exp 1 * ρ := by
+    rw [← Real.exp_half]
+    norm_num
+  simpa only [hsqrt, hradius] using h
 
-private theorem ofReal_mul_exp_neg_six_mul_pow_le {κ r : ℝ} {V : ENNReal} (hκ : 0 < κ)
+private theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.ofReal_mul_exp_neg_six_mul_pow_le {κ r : ℝ} {V : ENNReal} (hκ : 0 < κ)
     (hr : 0 < r)
     (h : ENNReal.ofReal κ * ENNReal.ofReal (r / Real.exp 1) ^ 3 ≤
       ENNReal.ofReal (Real.exp 3) * V) :
@@ -103,12 +107,12 @@ private theorem ofReal_mul_exp_neg_six_mul_pow_le {κ r : ℝ} {V : ENNReal} (h�
       rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
       norm_num
 
-theorem exists_isKappaNoncollapsed_forward_of_before {κ ρ t₀ : ℝ} (ht₀ : a < t₀) (ht₀s : t₀ < s)
-    (hnc : ∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-      (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) ≤ t₀ → B.radius ≤ ρ →
+theorem _root_.DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.exists_isKappaNoncollapsed_forward_of_before {κ ρ t₀ : ℝ} (ht₀ : a < t₀) (ht₀s : t₀ < s)
+    (hnc : ∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+      (B : Noncollapsing.FlowMetricBall G.flow τ), (τ : ℝ) ≤ t₀ → B.radius ≤ ρ →
         B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) :
-    ∃ η : ℝ, 0 < η ∧ ∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-      (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ ρ →
+    ∃ η : ℝ, 0 < η ∧ ∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+      (B : Noncollapsing.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ ρ →
         B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed (κ * Real.exp (-6)) := by
   obtain ⟨b, hbdef⟩ : ∃ b : ℝ, b = (t₀ + s) / 2 := ⟨_, rfl⟩
   have hbs : b < s := by rw [hbdef]; linarith
@@ -119,9 +123,9 @@ theorem exists_isKappaNoncollapsed_forward_of_before {κ ρ t₀ : ℝ} (ht₀ :
   have hK₀K : K₀ ≤ K := by rw [hKdef]; exact le_max_left _ _
   have hK : 0 < K := one_pos.trans_le hK1
   have hsq : ∀ u ∈ Icc a b, ∀ x : P.Carrier,
-      Perelman.FlowMetricBall.rmNormSq G.flow u x ≤ K ^ 2 := by
+      Noncollapsing.FlowMetricBall.rmNormSq G.flow u x ≤ K ^ 2 := by
     intro u hu x
-    have h1 : Real.sqrt (Perelman.FlowMetricBall.rmNormSq G.flow u x) ≤ K :=
+    have h1 : Real.sqrt (Noncollapsing.FlowMetricBall.rmNormSq G.flow u x) ≤ K :=
       (hK₀ u hu x).trans hK₀K
     exact (Real.sqrt_le_iff.mp h1).2
   obtain ⟨η, hηdef⟩ : ∃ η : ℝ, η = min (min ((t₀ - a) / 2) (b - t₀)) (1 / (9 * K)) :=
@@ -154,22 +158,22 @@ theorem exists_isKappaNoncollapsed_forward_of_before {κ ρ t₀ : ℝ} (ht₀ :
   have hcancel : Real.exp 1 * (r / Real.exp 1) = r := mul_div_cancel₀ _ he.ne'
   have hτb : (τ : ℝ) ≤ b := by linarith
   have hRm : ∀ u ∈ Icc t₀ b, ∀ x : P.Carrier,
-      Tensor0SBundle.normSq0S (G.flow.base.metric u) x 4 (G.flow.base.rm04 u x) ≤ K ^ 2 :=
+      DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (G.flow.metric u) x 4 (G.flow.rm04 u x) ≤ K ^ 2 :=
     fun u hu x => hsq u ⟨ht₀.le.trans hu.1, hu.2⟩ x
   have hKgap : 9 * K * ((τ : ℝ) - t₀) ≤ 1 := by
     have h := mul_le_mul_of_nonneg_left (show (τ : ℝ) - t₀ ≤ η by linarith)
       (by positivity : (0 : ℝ) ≤ 9 * K)
     linarith
-  have hsub : riemannianBallOf (G.flow.base.metric t₀) B.center (r / Real.exp 1) ⊆
-      riemannianBallOf (G.flow.base.metric τ) B.center r := by
+  have hsub : riemannianBallOf (G.flow.metric t₀) B.center (r / Real.exp 1) ⊆
+      riemannianBallOf (G.flow.metric τ) B.center r := by
     have h := G.riemannianBallOf_subset_exp_one_mul_of_normSq_le ht₀.le hτt.le hτb hbs hK.le
       hRm hKgap B.center (r / Real.exp 1)
     rwa [hcancel] at h
   have hvol := G.volume_riemannianBallOf_le_exp_three_mul_of_normSq_le ht₀.le hτt.le hτb hbs
-    hK.le hRm hKgap B.center hre0.le
+    hK.le hRm hKgap B.center (ρ := r / Real.exp 1)
   rw [hcancel] at hvol
-  let τ₀ : (RealTimeInterval.closedOpen a s G.lt).FlowTime := ⟨t₀, ⟨ht₀.le, ht₀s⟩⟩
-  let B₀ : Perelman.FlowMetricBall G.flow τ₀ := ⟨B.center, r / Real.exp 1, hre0⟩
+  let τ₀ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime := ⟨t₀, ⟨ht₀.le, ht₀s⟩⟩
+  let B₀ : Noncollapsing.FlowMetricBall G.flow τ₀ := ⟨B.center, r / Real.exp 1, hre0⟩
   have hB₀ : B₀.IsParabolicallyRmControlled := by
     by_cases hwin : (τ : ℝ) - r ^ 2 ≤ t₀ - (r / Real.exp 1) ^ 2
     · have hwin' : Icc (t₀ - (r / Real.exp 1) ^ 2) t₀ ⊆ Icc ((τ : ℝ) - r ^ 2) τ :=
@@ -178,7 +182,7 @@ theorem exists_isKappaNoncollapsed_forward_of_before {κ ρ t₀ : ℝ} (ht₀ :
       have h := hB.2 u (hwin' hu) x (hsub hx)
       have hpow : (r / Real.exp 1) ^ 4 ≤ r ^ 4 := pow_le_pow_left₀ hre0.le hre 4
       exact le_trans (mul_le_mul_of_nonneg_right hpow
-        (Tensor0SBundle.normSq0S_nonneg _ _ _ _)) h
+        (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S_nonneg _ _ _ _)) h
     · have hwin2 := not_le.mp hwin
       have hq : (r / Real.exp 1) ^ 2 ≤ r ^ 2 / 4 :=
         (pow_le_pow_left₀ hre0.le hre2 2).trans_eq (by ring)
@@ -194,23 +198,23 @@ theorem exists_isKappaNoncollapsed_forward_of_before {κ ρ t₀ : ℝ} (ht₀ :
         have hwK : (r / Real.exp 1) ^ 2 * K ≤ 1 := by
           have h := mul_le_mul_of_nonneg_right (hre4.trans hsmall.le) hK.le
           linarith
-        change (r / Real.exp 1) ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow u x ≤ 1
-        calc (r / Real.exp 1) ^ 4 * Perelman.FlowMetricBall.rmNormSq G.flow u x
+        change (r / Real.exp 1) ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq G.flow u x ≤ 1
+        calc (r / Real.exp 1) ^ 4 * Noncollapsing.FlowMetricBall.rmNormSq G.flow u x
             ≤ (r / Real.exp 1) ^ 4 * K ^ 2 := mul_le_mul_of_nonneg_left hx (by positivity)
           _ = ((r / Real.exp 1) ^ 2 * K) ^ 2 := by ring
           _ ≤ 1 := pow_le_one₀ hw0 hwK
   have h0 := hnc τ₀ B₀ le_rfl (hre.trans hr) hB₀
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  have hdim : Module.finrank ℝ DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace = 3 := by simp [DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace]
   obtain ⟨hκ, h0v⟩ := h0
   refine ⟨mul_pos hκ (Real.exp_pos _), ?_⟩
   rw [hdim] at h0v ⊢
-  exact ofReal_mul_exp_neg_six_mul_pow_le hκ hr0 (h0v.trans hvol)
+  exact DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab.ofReal_mul_exp_neg_six_mul_pow_le hκ hr0 (h0v.trans hvol)
 
 end OrientedThreeStage.IncomingSlab
 
-open OrientedThreeStage.IncomingSlab
+open DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.IncomingSlab
   (exists_uniform_canonical_threshold_of_parabolically_noncollapsed) in
-theorem deepContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
+theorem deepContinuation (P₀ : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     DeepContinuation P₀ g₀ := by
   intro B ε _ hε hε'
   obtain ⟨C, hC, -, hU⟩ :=
@@ -222,16 +226,16 @@ theorem deepContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
   have hCg' : C ≤ (Cgrad : ℝ) := NNReal.coe_le_coe.mpr hCg
   obtain ⟨Q₀, theta, hQ₀, htheta, hW⟩ :=
     hU (κ * Real.exp (-6)) (mul_pos hκ (Real.exp_pos _)) ε hε phi hphi
-  have key : ∀ (P : OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s) (qcan t₀ : ℝ),
+  have key : ∀ (P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}) (a s : ℝ) (G : P.IncomingSlab a s) (qcan t₀ : ℝ),
       Q₀ ≤ qcan → Perelman.PhiAlmostNonnegative G.flow (Ico a s) phi → t₀ ∈ Ico a s →
-      (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-        (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) ≤ t₀ → B.radius ≤ ε →
+      (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+        (B : Noncollapsing.FlowMetricBall G.flow τ), (τ : ℝ) ≤ t₀ → B.radius ≤ ε →
           B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed κ) →
       ∃ η : ℝ, 0 < η ∧ G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
         fun y t => 2 * theta ≤ G.flow.scalar t y * (t - a) := by
     intro P a s G qcan t₀ hq hpinch ht₀ hnc
-    have hbounds : ∀ η : ℝ, (∀ (τ : (RealTimeInterval.closedOpen a s G.lt).FlowTime)
-        (B : Perelman.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ ε →
+    have hbounds : ∀ η : ℝ, (∀ (τ : (Analysis.TimeInterval.RealTimeInterval.closedOpen a s G.lt).FlowTime)
+        (B : Noncollapsing.FlowMetricBall G.flow τ), (τ : ℝ) < t₀ + η → B.radius ≤ ε →
           B.IsParabolicallyRmControlled → B.IsKappaNoncollapsed (κ * Real.exp (-6))) →
         G.CanonicalBoundsOn ε C1 C2 qcan τmin Ctime Cgrad t₀ η
           fun y t => 2 * theta ≤ G.flow.scalar t y * (t - a) := by
@@ -280,6 +284,6 @@ theorem deepContinuation (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
   · exact key _ _ _ G qcan t₀ hq hpG ht₀
       (H.isKappaNoncollapsed_of_terminalNoncollapsedBefore hH.2.1 G hG.2 hκ hnc)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end

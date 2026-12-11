@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,8 +28,11 @@ theorem scaledProduct_dist (mY : MetricSpace Y) (mF : MetricSpace F)
         t ^ 2 * (@dist F mF.toDist a.snd b.snd) ^ 2) := by
   let : MetricSpace Y := mY
   let : MetricSpace F := mF.rescale t ht
+  have hdist : dist a b = Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) a b)
   rw [show @dist (WithLp 2 (Y × F)) (scaledProduct mY mF t ht).toDist a b = dist a b
-    from rfl, WithLp.prod_dist_eq_sqrt_sq_add_sq]
+    from rfl, hdist]
   change Real.sqrt ((dist a.fst b.fst) ^ 2 +
       (t * @dist F mF.toDist a.snd b.snd) ^ 2) = _
   rw [mul_pow]
@@ -60,7 +67,7 @@ theorem tendsto_ghDist_scaledProduct [CompactSpace Y] [CompactSpace F]
 
 end GromovHausdorff
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 theorem pointedGHConverges_scaledProduct
     {Y F : Type*} [mY : MetricSpace Y] [mF : MetricSpace F]
@@ -78,4 +85,4 @@ theorem pointedGHConverges_scaledProduct
   let : MetricSpace F := mF.rescale (t n) (ht n)
   exact ⟨productFstApprox p q hε hεR (hdiam.trans_lt hn)⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

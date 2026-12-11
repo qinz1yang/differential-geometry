@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+
+public section
+
+section
 
 theorem ContinuousLinearEquiv.comp_right_fderiv_fderiv
     {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]

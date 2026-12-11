@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
-import DifferentialGeometry.Topology.MetricSpace.CircleDistance
-import Mathlib.Topology.MetricSpace.IsometricSMul
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import DifferentialGeometry.Topology.MetricSpace.CircleDistance
+public import DifferentialGeometry.Topology.MetricSpace.MetricEndpoint
+
+public section
 
 set_option autoImplicit false
-
 
 namespace Metric
 

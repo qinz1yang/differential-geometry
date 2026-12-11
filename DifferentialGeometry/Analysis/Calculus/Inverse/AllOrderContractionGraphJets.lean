@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
+
+public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Filter Metric
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Analysis

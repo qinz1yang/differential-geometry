@@ -1,20 +1,22 @@
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanCharts
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
-import DifferentialGeometry.Topology.Manifold.InverseFunction
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import Mathlib.Analysis.Calculus.FDeriv.Norm
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCollarStraightening
+module
 
-/-!
-# Absorbing normal fillings in two-port Seifert blocks
+public import Mathlib.Analysis.Calculus.FDeriv.Norm
+import DifferentialGeometry.Analysis.Complex.UnitCircle
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.AtlasGluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanUnfilled
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+public import DifferentialGeometry.Analysis.Calculus.RadialScale
+public import DifferentialGeometry.Analysis.Complex.Mobius
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Torus.LinearAutomorphism
+public import DifferentialGeometry.Analysis.Calculus.MonotoneQuotient
+public import DifferentialGeometry.Analysis.Calculus.RadialSmooth
 
-The shape bound leaves at most one normal filling. Its integral fibre twist is absorbed by a
-smooth fibre shear on the punctured product and an extending solid-torus basis change.
--/
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
+open DifferentialGeometry.Topology.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,14 +24,14 @@ noncomputable section
 
 open Set Metric
 open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold GC.Geometry
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Geometry
 open scoped Manifold ContDiff Topology ComplexConjugate
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-def normalT2IntervalDatum (q : ℤ) : SeifertData where
+def normalT2IntervalDatum (q : ℤ) : Seifert.Data.SeifertData where
   k := 3
   ports := 2
   cones := []
@@ -42,7 +44,7 @@ def normalT2IntervalDatum (q : ℤ) : SeifertData where
 
 instance normalT2IntervalDatum_fillingCount_neZero (q : ℤ) :
     NeZero (normalT2IntervalDatum q).fillingCount :=
-  ⟨by simp [normalT2IntervalDatum, SeifertData.fillingCount]⟩
+  ⟨by simp [normalT2IntervalDatum, Seifert.Data.SeifertData.fillingCount]⟩
 
 theorem normalT2IntervalDatum_fillingSlope (q : ℤ)
     (m : Fin (normalT2IntervalDatum q).fillingCount) :
@@ -51,7 +53,7 @@ theorem normalT2IntervalDatum_fillingSlope (q : ℤ)
   subst m
   rfl
 
-theorem normalT2IntervalShape (d : SeifertData) (h : d.ports = 2 ∧ d.cones = []) :
+theorem normalT2IntervalShape (d : Seifert.Data.SeifertData) (h : d.ports = 2 ∧ d.cones = []) :
     (d.k = 2 ∧ d.normals = [] ∧ d.fillingCount = 0) ∨
       (d.k = 3 ∧ ∃ q : ℤ, d.normals = [q] ∧ d.fillingCount = 1) := by
   have hcount := d.ports_add_length_add_length
@@ -59,12 +61,12 @@ theorem normalT2IntervalShape (d : SeifertData) (h : d.ports = 2 ∧ d.cones = [
   simp only [h.1, h.2, List.length_nil, add_zero] at hcount
   by_cases hn : d.normals.length = 0
   · have hnil := List.eq_nil_of_length_eq_zero hn
-    exact Or.inl ⟨by omega, hnil, by simp [SeifertData.fillingCount, h.2, hnil]⟩
+    exact Or.inl ⟨by omega, hnil, by simp [Seifert.Data.SeifertData.fillingCount, h.2, hnil]⟩
   · have hone : d.normals.length = 1 := by omega
     obtain ⟨q, hq⟩ := List.length_eq_one_iff.mp hone
-    exact Or.inr ⟨by omega, q, hq, by simp [SeifertData.fillingCount, h.2, hq]⟩
+    exact Or.inr ⟨by omega, q, hq, by simp [Seifert.Data.SeifertData.fillingCount, h.2, hq]⟩
 
-theorem normalT2IntervalDatum_eq (d : SeifertData) (q : ℤ)
+theorem normalT2IntervalDatum_eq (d : Seifert.Data.SeifertData) (q : ℤ)
     (hk : d.k = 3) (hp : d.ports = 2) (hc : d.cones = []) (hn : d.normals = [q]) :
     d = normalT2IntervalDatum q := by
   cases d with
@@ -79,7 +81,7 @@ theorem normalT2IntervalDatum_eq (d : SeifertData) (q : ℤ)
     subst normals
     rfl
 
-def normalT2IntervalUnfilledGeometry {W : CompactCarrier.{u}} {d : SeifertData}
+def normalT2IntervalUnfilledGeometry {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = [])
     (h0 : d.fillingCount = 0) : W.InteriorGeometry ⊤ :=
   unfilledT2IntervalGeometry C h0 (by
@@ -87,18 +89,18 @@ def normalT2IntervalUnfilledGeometry {W : CompactCarrier.{u}} {d : SeifertData}
     rw [h.1, h0, add_zero] at hc
     exact hc.symm)
 
-theorem normalT2IntervalUnfilledGeometry_model {W : CompactCarrier.{u}} {d : SeifertData}
+theorem normalT2IntervalUnfilledGeometry_model {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = [])
     (h0 : d.fillingCount = 0) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (normalT2IntervalUnfilledGeometry C h h0).model = ThurstonModel.euclidean := rfl
 
-theorem normalFillingSlope_fst (d : SeifertData) (hc : d.cones = [])
+theorem normalFillingSlope_fst (d : Seifert.Data.SeifertData) (hc : d.cones = [])
     (m : Fin d.fillingCount) : (d.fillingSlope m).1 = 1 := by
   induction m using Fin.addCases with
   | left c => exact Fin.elim0 (Fin.cast (congrArg List.length hc) c)
-  | right n => simp only [SeifertData.fillingSlope, Fin.append_right]
+  | right n => simp only [Seifert.Data.SeifertData.fillingSlope, Fin.append_right]
 
 def normalInnerPhase {k : ℕ} (j : Fin k) (q : ℤ) (z : planarOpen k) : Circle :=
   unitOf (z.val - planarCenter k j) ^ q
@@ -111,7 +113,7 @@ theorem normalInnerPhase_smooth {k : ℕ} (j : Fin k) (hj : j.val ≠ 0) (q : �
     intro he
     rw [he, norm_zero] at hz
     norm_num at hz
-  exact (contMDiff_circle_zpow q).contMDiffAt.comp z
+  exact (Circle.contMDiff_zpow q).contMDiffAt.comp z
     ((contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hne)).comp z
       ((contMDiff_subtype_val.sub contMDiff_const).contMDiffAt))
 
@@ -122,15 +124,25 @@ def normalInnerFibreShear {k : ℕ} (j : Fin k) (hj : j.val ≠ 0) (q : ℤ) :
   invFun y := (y.1, (normalInnerPhase j q y.1)⁻¹ * y.2)
   left_inv x := by simp
   right_inv y := by simp
-  contMDiff_toFun := contMDiff_fst.prodMk
-    (((normalInnerPhase_smooth j hj q).comp contMDiff_fst).mul contMDiff_snd)
-  contMDiff_invFun := contMDiff_fst.prodMk
-    (((normalInnerPhase_smooth j hj q).inv.comp contMDiff_fst).mul contMDiff_snd)
+  contMDiff_toFun := by
+    have h := (Seifert.fibreRotate (normalInnerPhase j q)
+      (normalInnerPhase_smooth j hj q) 1 (Or.inl rfl)).contMDiff
+    exact h.congr (fun x => by
+      change (x.1, normalInnerPhase j q x.1 * x.2) =
+        (x.1, normalInnerPhase j q x.1 * x.2 ^ (1 : ℤ))
+      rw [zpow_one])
+  contMDiff_invFun := by
+    have h := (Seifert.fibreRotate (normalInnerPhase j q)
+      (normalInnerPhase_smooth j hj q) 1 (Or.inl rfl)).symm.contMDiff
+    exact h.congr (fun x => by
+      change (x.1, (normalInnerPhase j q x.1)⁻¹ * x.2) =
+        (x.1, ((normalInnerPhase j q x.1)⁻¹ * x.2) ^ (1 : ℤ))
+      rw [zpow_one])
 
 def normalInnerTubeMap {k : ℕ} (j : Fin k) (a : ℤ) (y : ℂ × Circle) : ℂ × Circle :=
   (planarCenter k j + (solidBasisExtension false false (-a) y).1 / 2, y.2)
 
-theorem normalInnerSeamModel {d : SeifertData} (m : Fin d.fillingCount)
+theorem normalInnerSeamModel {d : Seifert.Data.SeifertData} (m : Fin d.fillingCount)
     (hp : (d.fillingSlope m).1 = 1) (j : Fin d.k) (hj : j.val ≠ 0)
     (a b : ℤ) (hb : b - a * (d.fillingSlope m).2 = 1)
     (A : GL (Fin 2) ℤ)
@@ -179,7 +191,7 @@ theorem normalInnerSeamModel {d : SeifertData} (m : Fin d.fillingCount)
     simp only [t, mul_zpow]
     rw [mul_mul_mul_comm, ← zpow_add, add_neg_cancel, zpow_zero, one_mul]
     rw [← zpow_mul, ← zpow_add]
-    have he : -a * (d.fillingSlope m).2 + b = 1 := by linarith
+    have he : -a * (d.fillingSlope m).2 + b = 1 := by linarith only [hb]
     rw [he, zpow_one]
 
 theorem normalInnerZeroSeam (j : Fin 3) (hj : j.val ≠ 0)
@@ -273,9 +285,9 @@ theorem normalInnerTubeDiffeomorph_apply {k : ℕ} (j : Fin k) (a : ℤ) (y : �
 
 theorem normalConePoint_basis (c : ConeFilling) (hp : c.p = 1)
     (x : PlaneLift.{u} × Circle) :
-    (Merge.sectionFilling 0).conePoint (solidBasisLift false false (-c.a) x) =
+    (Seifert.sectionFilling 0).conePoint (solidBasisLift false false (-c.a) x) =
       c.conePoint x := by
-  rw [Merge.conePoint_sectionFilling]
+  rw [Seifert.conePoint_sectionFilling]
   change ((3 / 2 : ℝ) : ℂ) + (x.1.down * ((x.2 ^ (-c.a) : Circle) : ℂ)) / 6 = _
   rw [ConeFilling.conePoint, hp, pow_one]
   push_cast
@@ -283,15 +295,15 @@ theorem normalConePoint_basis (c : ConeFilling) (hp : c.p = 1)
 
 theorem normalConeFilled_basis_mem (c : ConeFilling) (hp : c.p = 1)
     (x : PlaneLift.{u} × Circle) :
-    solidBasisLift false false (-c.a) x ∈ (Merge.sectionFilling 0).filledSet ↔
+    solidBasisLift false false (-c.a) x ∈ (Seifert.sectionFilling 0).filledSet ↔
       x ∈ c.filledSet := by
-  change ConeFilling.filledFunction ((Merge.sectionFilling 0).conePoint
+  change ConeFilling.filledFunction ((Seifert.sectionFilling 0).conePoint
     (solidBasisLift false false (-c.a) x)) ≤ 0 ↔
       ConeFilling.filledFunction (c.conePoint x) ≤ 0
   rw [normalConePoint_basis c hp x]
 
 def normalConeFilledDiffeomorph (c : ConeFilling) (hp : c.p = 1) :
-    c.filledSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ (Merge.sectionFilling 0).filledSet.{u} where
+    c.filledSet.{u} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ (Seifert.sectionFilling 0).filledSet.{u} where
   toFun x := ⟨solidBasisLift false false (-c.a) x.val,
     (normalConeFilled_basis_mem c hp x.val).mpr x.property⟩
   invFun y := ⟨(solidBasisLift false false (-c.a)).symm y.val,
@@ -301,13 +313,13 @@ def normalConeFilledDiffeomorph (c : ConeFilling) (hp : c.p = 1) :
   left_inv x := Subtype.ext ((solidBasisLift false false (-c.a)).symm_apply_apply x.val)
   right_inv y := Subtype.ext ((solidBasisLift false false (-c.a)).apply_symm_apply y.val)
   contMDiff_toFun := by
-    apply ((Merge.sectionFilling 0).filledAtlas.contMDiff_iff_subtype_val _).mpr
+    apply ((Seifert.sectionFilling 0).filledAtlas.contMDiff_iff_subtype_val _).mpr
     exact (solidBasisLift false false (-c.a)).contMDiff.comp
       c.filledAtlas.contMDiff_subtype_val
   contMDiff_invFun := by
     apply (c.filledAtlas.contMDiff_iff_subtype_val _).mpr
     exact (solidBasisLift false false (-c.a)).symm.contMDiff.comp
-      (Merge.sectionFilling 0).filledAtlas.contMDiff_subtype_val
+      (Seifert.sectionFilling 0).filledAtlas.contMDiff_subtype_val
 
 def normalConeAnnulusDiffeomorph (c : ConeFilling) (hp : c.p = 1) :
     c.filledCarrier.{u}.Carrier ≃ₘ⟮c.filledCarrier.{u}.model, annulusCircleCarrier.{u}.model⟯
@@ -438,7 +450,7 @@ theorem normalInnerReferenceSeam_domain (hp : c.p = 1)
     rw [c.chartTube_apply_val y hy.2]
     change 3 < ‖3 * y.1‖
     simp only [norm_mul, Complex.norm_ofNat]
-    linarith [hy.1]
+    linarith only [hy.1]
   obtain ⟨x, hx⟩ := hp'
   rw [c.normalInnerReferenceSeam_eq.{0} hp m y]
   change c.conePoint (chartTubeScale.{0} y) ∈ planarOpen 3
@@ -462,7 +474,7 @@ theorem normalInnerReferenceSeam_transition (hp : c.p = 1)
   rw [c.normalInnerReferenceSeam_eq.{u} hp m y]
   exact (c.coneLift_coneChart (chartTubeScale.{u} y) (by
     change 3 * y.1 ≠ 0
-    exact mul_ne_zero (by norm_num) (norm_pos_iff.mp (by linarith [hy.1])))).symm
+    exact mul_ne_zero (by norm_num) (norm_pos_iff.mp (by linarith only [hy.1])))).symm
 
 def normalInnerReferenceCharts (hp : c.p = 1) (port : Fin 2 ⊕ Fin 1 ≃ Fin 3)
     (hport : port (.inr 0) = 1) :
@@ -484,7 +496,7 @@ def normalInnerReferenceCharts (hp : c.p = 1) (port : Fin 2 ⊕ Fin 1 ≃ Fin 3)
   productRegion_interior := c.chartProductRegion_interior
   product := c.chartProduct
   ε := c.chartTubeRadius - 1
-  ε_pos := by linarith [c.chartTubeRadius_gt_one]
+  ε_pos := by linarith only [c.chartTubeRadius_gt_one]
   tube m := c.chartTube
   tube_source m := by
     rw [c.chartTube_source]
@@ -520,7 +532,7 @@ def normalInnerReferenceCharts (hp : c.p = 1) (port : Fin 2 ⊕ Fin 1 ≃ Fin 3)
     exact (c.coneLift_coneChart (chartTubeScale.{u} y) (by
       change 3 * y.1 ≠ 0
       exact mul_ne_zero (by norm_num)
-        (norm_pos_iff.mp (by linarith [hy.1])))).symm.trans (hs.symm.trans he.symm)
+        (norm_pos_iff.mp (by linarith only [hy.1])))).symm.trans (hs.symm.trans he.symm)
   tube_product_overlap m := c.chartTube_product_overlap
   disjoint := by
     intro m n hmn
@@ -562,47 +574,50 @@ theorem normalOuterRadialDenominator_collar {r : ℝ} (hr : 1 / 2 ≤ r) :
     normalOuterRadialDenominator r = r * (7 - r) / 2 := by
   simp [normalOuterRadialDenominator, seamCut_of_ge hr]
 
+private theorem normalOuterRadialDenominator_contDiff :
+    ContDiff ℝ ∞ normalOuterRadialDenominator := by
+  have h2 : ContDiff ℝ ∞ (fun r : ℝ => r * (7 - r) / 2) :=
+    (contDiff_id.mul ((contDiff_const : ContDiff ℝ ∞ fun _ : ℝ => (7 : ℝ)).sub
+      contDiff_id)).div_const 2
+  have h3 : ContDiff ℝ ∞ (fun r : ℝ => 1 - seamCut r) :=
+    (contDiff_const : ContDiff ℝ ∞ fun _ : ℝ => (1 : ℝ)).sub contDiff_seamCut
+  have h4 : ContDiff ℝ ∞ (fun _ : ℝ => (3 : ℝ)) := contDiff_const
+  have h := (contDiff_seamCut.mul h2).add (h3.mul h4)
+  change ContDiff ℝ ∞ (fun r : ℝ =>
+    seamCut r * (r * (7 - r) / 2) + (1 - seamCut r) * 3)
+  exact h
+
 theorem normalOuterRadialDenominator_smooth :
     ContDiff ℝ ∞ (fun z : ℂ => normalOuterRadialDenominator ‖z‖) := by
-  rw [contDiff_iff_contDiffAt]
-  intro z
-  by_cases hz : z = 0
-  · subst z
-    have he : (fun w : ℂ => normalOuterRadialDenominator ‖w‖) =ᶠ[𝓝 (0 : ℂ)]
-        fun w => (3 : ℝ) := by
-      filter_upwards [continuous_norm.continuousAt.eventually_lt_const
-        (by norm_num : ‖(0 : ℂ)‖ < 1 / 4)] with w hw
-      exact normalOuterRadialDenominator_core hw.le
-    have hc : ContDiffAt ℝ ∞ (fun w : ℂ => (3 : ℝ)) 0 := contDiffAt_const
-    exact hc.congr_of_eventuallyEq he
-  · have hn : ContDiffAt ℝ ∞ (norm : ℂ → ℝ) z := contDiffAt_norm ℝ hz
-    have hc := contDiff_seamCut.contDiffAt.comp z hn
-    exact (hc.mul ((hn.mul (contDiffAt_const.sub hn)).div_const 2)).add
-      ((contDiffAt_const.sub hc).mul contDiffAt_const)
+  exact contDiff_radial_of_eventually_const (f := normalOuterRadialDenominator)
+    (ε := 1 / 4) (by norm_num) normalOuterRadialDenominator_contDiff.contDiffOn (by
+      intro r hr
+      rw [normalOuterRadialDenominator_core hr.2.le]
+      exact (normalOuterRadialDenominator_core (r := 0) (by norm_num)).symm)
 
 theorem normalOuterRadialDenominator_gt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 5 / 4) :
     (3 / 2) * r < normalOuterRadialDenominator r := by
   by_cases hsmall : r ≤ 1 / 4
   · rw [normalOuterRadialDenominator_core hsmall]
-    linarith
+    linarith only [hr1]
   · have hc0 : 0 ≤ seamCut r := Real.smoothTransition.nonneg _
     have hc1 : seamCut r ≤ 1 := Real.smoothTransition.le_one _
-    have hrp : 0 < r := by linarith
-    have ha : (3 / 2) * r < r * (7 - r) / 2 := by nlinarith
-    have hb : (3 / 2) * r < 3 := by linarith
+    have hrp : 0 < r := lt_of_le_of_ne hr0 (by rintro rfl; norm_num at hsmall)
+    have ha : (3 / 2) * r < r * (7 - r) / 2 := by nlinarith only [hrp, hr1]
+    have hb : (3 / 2) * r < 3 := by linarith only [hr1]
     have h1 := mul_nonneg hc0 (sub_nonneg.mpr ha.le)
     have h2 := mul_nonneg (sub_nonneg.mpr hc1) (sub_nonneg.mpr hb.le)
     have hpos : 0 < seamCut r ∨ 0 < 1 - seamCut r := by
       by_cases hc : 0 < seamCut r
       · exact Or.inl hc
-      · exact Or.inr (by linarith)
+      · exact Or.inr (by linarith only [hc])
     rcases hpos with hpos | hpos
     · have ht := mul_pos hpos (sub_pos.mpr ha)
       dsimp [normalOuterRadialDenominator]
-      nlinarith
+      nlinarith only [ht, h2]
     · have ht := mul_pos hpos (sub_pos.mpr hb)
       dsimp [normalOuterRadialDenominator]
-      nlinarith
+      nlinarith only [ht, h1]
 
 def normalOuterRadialMap (z : ℂ) : ℂ :=
   z / ((normalOuterRadialDenominator ‖z‖ : ℝ) - (3 / 2 : ℂ) * z)
@@ -616,7 +631,7 @@ theorem normalOuterRadialMap_denominator {z : ℂ} (hz : ‖z‖ < 5 / 4) :
     lt_of_le_of_lt (mul_nonneg (by norm_num) (norm_nonneg z)) hp
   rw [Complex.norm_real, Real.norm_of_nonneg hpos.le, norm_mul] at hnorm
   norm_num at hnorm
-  linarith
+  linarith only [hnorm, hp]
 
 theorem normalOuterRadialMap_smooth :
     ContDiffOn ℝ ∞ normalOuterRadialMap {z : ℂ | ‖z‖ < 5 / 4} := by
@@ -634,7 +649,7 @@ theorem normalOuterRadialMap_smooth :
 
 theorem normalOuterRadialMap_collar {z : ℂ} (hz : 1 < ‖z‖) :
     normalOuterRadialMap z = z / ((‖z‖ * (7 - ‖z‖) / 2 : ℝ) - (3 / 2 : ℂ) * z) := by
-  rw [normalOuterRadialMap, normalOuterRadialDenominator_collar (by linarith)]
+  rw [normalOuterRadialMap, normalOuterRadialDenominator_collar (by linarith only [hz])]
 
 def normalOuterHostPhase (q : ℤ) (z : planarOpen 3) : Circle :=
   unitOf (z.val - (3 / 2 : ℂ)) ^ (-q)
@@ -657,7 +672,7 @@ theorem normalOuterTubePhase_smooth (q : ℤ) :
       (normalOuterRadialDenominator ‖w‖ : ℂ) - (3 / 2 : ℂ) * w) z :=
     (Complex.ofRealCLM.contDiff.comp normalOuterRadialDenominator_smooth).contDiffAt.sub
       (contDiffAt_const.mul contDiffAt_id)
-  exact (contMDiff_circle_zpow (-q)).contMDiffAt.comp z
+  exact (Circle.contMDiff_zpow (-q)).contMDiffAt.comp z
     ((contMDiffOn_unitOf.contMDiffAt
       (isOpen_ne.mem_nhds (normalOuterRadialMap_denominator hz))).comp z hd.contMDiffAt)
 
@@ -670,81 +685,12 @@ theorem normalOuterShear_cancel (τ w v : Circle) (q a b : ℤ) (hb : b - a * q 
   have hi : ((τ * w ^ (-a))⁻¹) ^ (-q) = (τ * w ^ (-a)) ^ q := by
     simp only [inv_zpow', neg_neg]
   rw [mul_zpow, hi, mul_zpow, ← zpow_mul]
-  have he : -a * q + b = 1 := by linarith
+  have he : -a * q + b = 1 := by linarith only [hb]
   calc
     _ = v ^ (-q) * (τ ^ q * τ ^ (-q)) * (w ^ (-a * q) * w ^ b) := by
       simp only [mul_assoc, mul_left_comm, mul_comm]
     _ = _ := by rw [← zpow_add, add_neg_cancel, zpow_zero, mul_one,
       ← zpow_add, he, zpow_one]
-
-theorem normalOuterTubeRatio_eq {r : ℝ} (hr : 0 < r) :
-    normalOuterRadialDenominator r / r =
-      seamCut r * ((7 - r) / 2) + (1 - seamCut r) * (3 / r) := by
-  dsimp [normalOuterRadialDenominator]
-  field_simp
-
-theorem normalOuterTubeRatio_gap {r : ℝ} (hr : 0 < r) (hrh : r < 1 / 2) :
-    (7 - r) / 2 < 3 / r := by
-  apply (lt_div_iff₀ hr).mpr
-  nlinarith
-
-theorem normalOuterTubeRatio_strictAnti :
-    StrictAntiOn (fun r => normalOuterRadialDenominator r / r) (Set.Ioo (0 : ℝ) (5 / 4)) := by
-  intro x hx y hy hxy
-  change normalOuterRadialDenominator y / y < normalOuterRadialDenominator x / x
-  rw [normalOuterTubeRatio_eq hx.1, normalOuterTubeRatio_eq hy.1]
-  have hcx0 : 0 ≤ seamCut x := Real.smoothTransition.nonneg _
-  have hcx1 : seamCut x ≤ 1 := Real.smoothTransition.le_one _
-  have hcxy : seamCut x ≤ seamCut y :=
-    Real.smoothTransition.monotone (by linarith)
-  have hb : (7 - y) / 2 < (7 - x) / 2 := by linarith
-  by_cases hyh : 1 / 2 ≤ y
-  · rw [seamCut_of_ge hyh]
-    simp only [one_mul, sub_self, zero_mul, add_zero]
-    by_cases hxh : 1 / 2 ≤ x
-    · rw [seamCut_of_ge hxh]
-      simp only [one_mul, sub_self, zero_mul, add_zero]
-      exact hb
-    · have hgap := (normalOuterTubeRatio_gap hx.1 (not_le.mp hxh)).le
-      have hmul := mul_nonneg (sub_nonneg.mpr hcx1) (sub_nonneg.mpr hgap)
-      nlinarith
-  · have hgap := (normalOuterTubeRatio_gap hy.1 (not_le.mp hyh)).le
-    have ha : 3 / y < 3 / x := by
-      apply (div_lt_div_iff₀ hy.1 hx.1).mpr
-      linarith
-    have hfirst : 0 < seamCut x * ((7 - x) / 2 - (7 - y) / 2) +
-        (1 - seamCut x) * (3 / x - 3 / y) := by
-      by_cases hc : seamCut x = 0
-      · simp only [hc, zero_mul, sub_zero, one_mul, zero_add]
-        exact sub_pos.mpr ha
-      · exact add_pos_of_pos_of_nonneg
-          (mul_pos (lt_of_le_of_ne hcx0 (Ne.symm hc)) (sub_pos.mpr hb))
-          (mul_nonneg (sub_nonneg.mpr hcx1) (sub_nonneg.mpr ha.le))
-    have hthird := mul_nonneg (sub_nonneg.mpr hcxy) (sub_nonneg.mpr hgap)
-    nlinarith
-
-def normalOuterTubeRadius (r : ℝ) : ℝ := r / normalOuterRadialDenominator r
-
-theorem normalOuterTubeRadius_strictMono :
-    StrictMonoOn normalOuterTubeRadius (Set.Ico (0 : ℝ) (5 / 4)) := by
-  intro x hx y hy hxy
-  have hyp : 0 < y := lt_of_le_of_lt hx.1 hxy
-  have hyH : 0 < normalOuterRadialDenominator y := lt_of_le_of_lt
-    (mul_nonneg (by norm_num) hy.1)
-    (normalOuterRadialDenominator_gt hy.1 (by linarith [hy.2]))
-  by_cases hx0 : x = 0
-  · subst x
-    change 0 / normalOuterRadialDenominator 0 < y / normalOuterRadialDenominator y
-    rw [zero_div]
-    exact div_pos hyp hyH
-  · have hxp : 0 < x := lt_of_le_of_ne hx.1 (Ne.symm hx0)
-    have hxH : 0 < normalOuterRadialDenominator x := lt_of_le_of_lt
-      (mul_nonneg (by norm_num) hx.1)
-      (normalOuterRadialDenominator_gt hx.1 (by linarith [hx.2]))
-    have hF := normalOuterTubeRatio_strictAnti ⟨hxp, hx.2⟩ ⟨hyp, hy.2⟩ hxy
-    have hcross := (div_lt_div_iff₀ hyp hxp).mp hF
-    change x / normalOuterRadialDenominator x < y / normalOuterRadialDenominator y
-    exact (div_lt_div_iff₀ hxH hyH).mpr (by nlinarith)
 
 theorem normalOuterRadialDenominator_hasDerivAt (r : ℝ) :
     HasDerivAt normalOuterRadialDenominator
@@ -759,14 +705,13 @@ theorem normalOuterRadialDenominator_hasDerivAt (r : ℝ) :
     ring
   · dsimp
     ring
-
 theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
     0 < normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r := by
   have hc0 : 0 ≤ seamCut r := Real.smoothTransition.nonneg _
   have hc1 : seamCut r ≤ 1 := Real.smoothTransition.le_one _
   have hd0 : 0 ≤ deriv seamCut r :=
     (show Monotone seamCut from fun x y hxy =>
-      Real.smoothTransition.monotone (by linarith)).deriv_nonneg
+      Real.smoothTransition.monotone (by linarith only [hxy])).deriv_nonneg
   rw [(normalOuterRadialDenominator_hasDerivAt r).deriv]
   have he : normalOuterRadialDenominator r - r *
       (deriv seamCut r * (r * (7 - r) / 2 - 3) + seamCut r * (7 - 2 * r) / 2) =
@@ -776,7 +721,7 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
     ring
   rw [he]
   by_cases hrh : r ≤ 1 / 2
-  · have hpoly : r * (7 - r) / 2 - 3 ≤ 0 := by nlinarith
+  · have hpoly : r * (7 - r) / 2 - 3 ≤ 0 := by nlinarith only [hr, hrh]
     have hfirst : 0 ≤ -(deriv seamCut r * r * (r * (7 - r) / 2 - 3)) :=
       neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hd0 hr) hpoly)
     have hmiddle : 0 ≤ seamCut r * r ^ 2 / 2 :=
@@ -784,7 +729,7 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
     by_cases hrq : r ≤ 1 / 4
     · rw [seamCut_of_le hrq]
       simpa using add_pos_of_nonneg_of_pos hfirst (by norm_num : (0 : ℝ) < 3)
-    · have hrp : 0 < r := by linarith [not_le.mp hrq]
+    · have hrp : 0 < r := by linarith only [not_le.mp hrq]
       by_cases hc : seamCut r = 0
       · rw [hc]
         simpa using add_pos_of_nonneg_of_pos hfirst (by norm_num : (0 : ℝ) < 3)
@@ -799,40 +744,119 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
       exact seamCut_of_ge hx.le
     have hdz : deriv seamCut r = 0 := by rw [hE.deriv_eq, deriv_const]
     rw [hdz, seamCut_of_ge hrg.le]
-    have hrp : 0 < r := by linarith
+    have hrp : 0 < r := by linarith only [hrg]
     simp only [zero_mul, neg_zero, one_mul, sub_self, mul_zero, zero_add, add_zero]
     exact div_pos (sq_pos_of_pos hrp) (by norm_num)
+theorem normalOuterTubeRatio_eq {r : ℝ} (hr : 0 < r) :
+    normalOuterRadialDenominator r / r =
+      seamCut r * ((7 - r) / 2) + (1 - seamCut r) * (3 / r) := by
+  dsimp [normalOuterRadialDenominator]
+  field_simp
+
+theorem normalOuterTubeRatio_gap {r : ℝ} (hr : 0 < r) (hrh : r < 1 / 2) :
+    (7 - r) / 2 < 3 / r := by
+  apply (lt_div_iff₀ hr).mpr
+  nlinarith only [hr, hrh]
+
+theorem normalOuterTubeRatio_strictAnti :
+    StrictAntiOn (fun r => normalOuterRadialDenominator r / r) (Set.Ioo (0 : ℝ) (5 / 4)) := by
+  have hmono : StrictMonoOn (fun r => r / normalOuterRadialDenominator r)
+      (Set.Ioo (0 : ℝ) (5 / 4)) := by
+    refine strictMonoOn_div_of_pos_sub_mul_deriv (H := normalOuterRadialDenominator)
+      (s := Set.Ioo (0 : ℝ) (5 / 4)) (convex_Ioo 0 (5 / 4)) ?_ ?_ ?_
+    · intro r hr
+      exact lt_of_le_of_lt (mul_nonneg (by norm_num) hr.1.le)
+        (normalOuterRadialDenominator_gt hr.1.le hr.2)
+    · intro r _
+      exact (normalOuterRadialDenominator_hasDerivAt r).differentiableAt.hasDerivAt
+    · intro r hr
+      exact normalOuterRadialDenominator_deriv_margin hr.1.le
+  intro x hx y hy hxy
+  have hxH : 0 < normalOuterRadialDenominator x := lt_of_le_of_lt
+    (mul_nonneg (by norm_num) hx.1.le) (normalOuterRadialDenominator_gt hx.1.le hx.2)
+  have hyH : 0 < normalOuterRadialDenominator y := lt_of_le_of_lt
+    (mul_nonneg (by norm_num) hy.1.le) (normalOuterRadialDenominator_gt hy.1.le hy.2)
+  have h := hmono hx hy hxy
+  change normalOuterRadialDenominator y / y < normalOuterRadialDenominator x / x
+  rw [div_lt_div_iff₀ hy.1 hx.1]
+  rw [div_lt_div_iff₀ hxH hyH] at h
+  nlinarith only [h]
+
+def normalOuterTubeRadius (r : ℝ) : ℝ := r / normalOuterRadialDenominator r
+
+theorem normalOuterTubeRadius_strictMono :
+    StrictMonoOn normalOuterTubeRadius (Set.Ico (0 : ℝ) (5 / 4)) := by
+  change StrictMonoOn (fun r => r / normalOuterRadialDenominator r)
+    (Set.Ico (0 : ℝ) (5 / 4))
+  refine strictMonoOn_div_of_pos_sub_mul_deriv (H := normalOuterRadialDenominator)
+    (s := Set.Ico (0 : ℝ) (5 / 4)) (convex_Ico 0 (5 / 4)) ?_ ?_ ?_
+  · intro r hr
+    exact lt_of_le_of_lt (mul_nonneg (by norm_num) hr.1)
+      (normalOuterRadialDenominator_gt hr.1 hr.2)
+  · intro r _
+    exact (normalOuterRadialDenominator_hasDerivAt r).differentiableAt.hasDerivAt
+  · intro r hr
+    exact normalOuterRadialDenominator_deriv_margin hr.1
 
 theorem normalOuterTubeRadius_deriv_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     0 < deriv normalOuterTubeRadius r := by
   have hH : 0 < normalOuterRadialDenominator r := lt_of_le_of_lt
-    (mul_nonneg (by norm_num) hr) (normalOuterRadialDenominator_gt hr (by linarith))
-  have hD := (hasDerivAt_id r).div (normalOuterRadialDenominator_hasDerivAt r) hH.ne'
-  have hder : deriv normalOuterTubeRadius r =
+    (mul_nonneg (by norm_num) hr) (normalOuterRadialDenominator_gt hr hr2)
+  change 0 < deriv (fun t => t / normalOuterRadialDenominator t) r
+  have hd : HasDerivAt normalOuterRadialDenominator
+      (deriv normalOuterRadialDenominator r) r :=
+    (normalOuterRadialDenominator_hasDerivAt r).differentiableAt.hasDerivAt
+  have hderiv : deriv (fun t => t / normalOuterRadialDenominator t) r =
       (normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
         normalOuterRadialDenominator r ^ 2 := by
-    rw [(show HasDerivAt normalOuterTubeRadius
-      ((normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
-        normalOuterRadialDenominator r ^ 2) r from by
-      convert hD using 1
-      · rfl
-      · rw [(normalOuterRadialDenominator_hasDerivAt r).deriv]
-        simp only [id_eq, one_mul]).deriv]
-  rw [hder]
+    change deriv ((id : ℝ → ℝ) / normalOuterRadialDenominator) r =
+      (normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
+        normalOuterRadialDenominator r ^ 2
+    have h := (hasDerivAt_id r).div hd hH.ne'
+    have h2 : deriv ((id : ℝ → ℝ) / normalOuterRadialDenominator) r =
+        (normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
+          normalOuterRadialDenominator r ^ 2 := by
+      rw [h.deriv]
+      simp only [id_eq]
+      ring
+    simpa only [Pi.div_apply, id_eq] using h2
+  rw [hderiv]
   exact div_pos (normalOuterRadialDenominator_deriv_margin hr) (sq_pos_of_pos hH)
 
-
 def normalOuterRadialNormalize (z : ℂ) : ℂ :=
-  (normalOuterRadialDenominator ‖z‖)⁻¹ • z
+  DifferentialGeometry.radialScale normalOuterRadialDenominator z
+
+theorem normalOuterRadialNormalize_apply (z : ℂ) :
+    normalOuterRadialNormalize z =
+      (normalOuterRadialDenominator ‖z‖)⁻¹ • z :=
+  DifferentialGeometry.radialScale_apply normalOuterRadialDenominator z
 
 theorem normalOuterRadialNormalize_smooth :
     ContDiffOn ℝ ∞ normalOuterRadialNormalize {z : ℂ | ‖z‖ < 5 / 4} := by
-  intro z hz
-  have hH : 0 < normalOuterRadialDenominator ‖z‖ := lt_of_le_of_lt
-    (mul_nonneg (by norm_num) (norm_nonneg z))
-    (normalOuterRadialDenominator_gt (norm_nonneg z) hz)
-  exact ((normalOuterRadialDenominator_smooth.contDiffAt.inv hH.ne').smul
-    contDiffAt_id).contDiffWithinAt
+  have hf : ContDiffOn ℝ ∞ (fun r => (normalOuterRadialDenominator r)⁻¹)
+      (Set.Ioo 0 (5 / 4)) := by
+    refine (normalOuterRadialDenominator_contDiff.contDiffOn.inv ?_)
+    intro r hr
+    exact ne_of_gt (lt_of_le_of_lt (mul_nonneg (by norm_num) hr.1.le)
+      (normalOuterRadialDenominator_gt hr.1.le hr.2))
+  have hconst : ∀ r ∈ Set.Ioo 0 (1 / 4),
+      (normalOuterRadialDenominator r)⁻¹ = (normalOuterRadialDenominator 0)⁻¹ := by
+    intro r hr
+    rw [normalOuterRadialDenominator_core hr.2.le]
+    have h0 : normalOuterRadialDenominator 0 = 3 :=
+      normalOuterRadialDenominator_core (r := 0) (by norm_num)
+    rw [h0]
+  have h := contDiffOn_radial_of_eventually_const
+    (f := fun r => (normalOuterRadialDenominator r)⁻¹) (ε := 1 / 4) (R := 5 / 4)
+    (by norm_num) hf hconst
+  have hc : ContDiffOn ℝ ∞
+      (fun z : ℂ => Complex.ofReal ((normalOuterRadialDenominator ‖z‖)⁻¹))
+      {z : ℂ | ‖z‖ < 5 / 4} :=
+    Complex.ofRealCLM.contDiff.comp_contDiffOn h
+  convert hc.mul contDiff_id.contDiffOn using 1
+  ext z
+  simp [normalOuterRadialNormalize, DifferentialGeometry.radialScale, Complex.ofReal_inv,
+    Complex.real_smul]
 
 theorem normalOuterRadialNormalize_hasFDerivAt {z : ℂ} (hz : z ≠ 0)
     (hH : normalOuterRadialDenominator ‖z‖ ≠ 0) :
@@ -891,58 +915,15 @@ theorem normalOuterRadialNormalize_fderiv_injective {z : ℂ}
   exact (smul_eq_zero.mp hval).resolve_left (inv_ne_zero hH.ne')
 
 def normalOuterMobius (a : ℂ) :
-    PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ where
-  toFun z := z / (1 - a * z)
-  invFun z := z / (1 + a * z)
-  source := {z | 1 - a * z ≠ 0}
-  target := {z | 1 + a * z ≠ 0}
-  map_source' z hz := by
-    have he : 1 + a * (z / (1 - a * z)) = (1 - a * z)⁻¹ := by
-      field_simp [show 1 - a * z ≠ 0 from hz]
-      ring
-    change 1 + a * (z / (1 - a * z)) ≠ 0
-    rw [he]
-    exact inv_ne_zero hz
-  map_target' z hz := by
-    have he : 1 - a * (z / (1 + a * z)) = (1 + a * z)⁻¹ := by
-      field_simp [show 1 + a * z ≠ 0 from hz]
-      ring
-    change 1 - a * (z / (1 + a * z)) ≠ 0
-    rw [he]
-    exact inv_ne_zero hz
-  left_inv' z hz := by
-    have he : 1 + a * (z / (1 - a * z)) = (1 - a * z)⁻¹ := by
-      field_simp [show 1 - a * z ≠ 0 from hz]
-      ring
-    rw [he, div_inv_eq_mul]
-    exact div_mul_cancel₀ z hz
-  right_inv' z hz := by
-    have he : 1 - a * (z / (1 + a * z)) = (1 + a * z)⁻¹ := by
-      field_simp [show 1 + a * z ≠ 0 from hz]
-      ring
-    rw [he, div_inv_eq_mul]
-    exact div_mul_cancel₀ z hz
-  open_source := isOpen_ne_fun (continuous_const.sub (continuous_const.mul continuous_id))
-    continuous_const
-  open_target := isOpen_ne_fun (continuous_const.add (continuous_const.mul continuous_id))
-    continuous_const
-  contMDiffOn_toFun := by
-    intro z hz
-    have hc : ContDiffAt ℂ ∞ (fun z : ℂ => z / (1 - a * z)) z :=
-      contDiffAt_id.div (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)) hz
-    exact (hc.restrict_scalars ℝ).contMDiffAt.contMDiffWithinAt
-  contMDiffOn_invFun := by
-    intro z hz
-    have hc : ContDiffAt ℂ ∞ (fun z : ℂ => z / (1 + a * z)) z :=
-      contDiffAt_id.div (contDiffAt_const.add (contDiffAt_const.mul contDiffAt_id)) hz
-    exact (hc.restrict_scalars ℝ).contMDiffAt.contMDiffWithinAt
+    PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ :=
+  Complex.mobiusPartialDiffeomorph a
 
 theorem normalOuterRadialNormalize_fderiv_injective_zero :
     Function.Injective (fderiv ℝ normalOuterRadialNormalize 0) := by
   have hE : normalOuterRadialNormalize =ᶠ[𝓝 (0 : ℂ)] fun w => (1 / 3 : ℝ) • w := by
     filter_upwards [continuous_norm.continuousAt.eventually_lt_const
       (by norm_num : ‖(0 : ℂ)‖ < (1 / 4 : ℝ))] with w hw
-    rw [normalOuterRadialNormalize, normalOuterRadialDenominator_core hw.le]
+    rw [normalOuterRadialNormalize_apply, normalOuterRadialDenominator_core hw.le]
     norm_num
   rw [hE.fderiv_eq]
   have hd : HasFDerivAt (fun w : ℂ => (1 / 3 : ℝ) • w)
@@ -1005,7 +986,7 @@ theorem normalOuterRadialMap_local :
     exact div_ne_zero hd (Complex.ofReal_ne_zero.mpr hH.ne')
   have hloc := (normalOuterRadialNormalize_local ⟨z, hz⟩).comp 𝓘(ℝ, ℂ) ℂ
     ((normalOuterMobius (3 / 2 : ℂ)).isLocalDiffeomorphAt _ _ ∞ hsrc)
-  apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hloc
+  apply DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.IsLocalDiffeomorphAt.of_eventuallyEq _ hloc
   filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hz] with w hw
   exact normalOuterRadialMap_factor (ne_of_gt (lt_of_le_of_lt
     (mul_nonneg (by norm_num) (norm_nonneg w))
@@ -1016,7 +997,7 @@ theorem normalOuterRadialNormalize_norm {z : ℂ} (hz : ‖z‖ < 5 / 4) :
   have hH : 0 < normalOuterRadialDenominator ‖z‖ := lt_of_le_of_lt
     (mul_nonneg (by norm_num) (norm_nonneg z))
     (normalOuterRadialDenominator_gt (norm_nonneg z) hz)
-  rw [normalOuterRadialNormalize, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hH.le)]
+  rw [normalOuterRadialNormalize_apply, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hH.le)]
   dsimp [normalOuterTubeRadius]
   ring
 
@@ -1030,7 +1011,7 @@ theorem normalOuterRadialNormalize_injective :
   have hH : 0 < normalOuterRadialDenominator ‖w‖ := lt_of_le_of_lt
     (mul_nonneg (by norm_num) (norm_nonneg w))
     (normalOuterRadialDenominator_gt (norm_nonneg w) hw)
-  dsimp [normalOuterRadialNormalize] at he
+  rw [normalOuterRadialNormalize_apply] at he
   rw [hr] at he
   exact smul_right_injective ℂ (inv_ne_zero hH.ne') he
 
@@ -1042,7 +1023,7 @@ theorem normalOuterRadialNormalize_norm_lt {z : ℂ} (hz : ‖z‖ < 5 / 4) :
   rw [normalOuterRadialNormalize_norm hz]
   change ‖z‖ / normalOuterRadialDenominator ‖z‖ < 2 / 3
   apply (div_lt_iff₀ hH).mpr
-  linarith
+  linarith only [hgt]
 
 theorem normalOuterRadialNormalize_mobiusSource {z : ℂ} (hz : ‖z‖ < 5 / 4) :
     normalOuterRadialNormalize z ∈ (normalOuterMobius (3 / 2 : ℂ)).source := by
@@ -1050,7 +1031,7 @@ theorem normalOuterRadialNormalize_mobiusSource {z : ℂ} (hz : ‖z‖ < 5 / 4)
   intro he
   have hn := congrArg norm (sub_eq_zero.mp he)
   norm_num [norm_mul] at hn
-  linarith [normalOuterRadialNormalize_norm_lt hz]
+  linarith only [hn, normalOuterRadialNormalize_norm_lt hz]
 
 theorem normalOuterRadialMap_injective :
     Set.InjOn normalOuterRadialMap {z : ℂ | ‖z‖ < 5 / 4} := by
@@ -1065,7 +1046,6 @@ theorem normalOuterRadialMap_injective :
   apply normalOuterRadialNormalize_injective hz hw
   exact (normalOuterMobius (3 / 2 : ℂ)).toPartialEquiv.injOn
     (normalOuterRadialNormalize_mobiusSource hz) (normalOuterRadialNormalize_mobiusSource hw) he
-
 
 theorem normalPlanarOpen_nonempty (k : ℕ) : Nonempty (planarOpen k) := by
   let U : Set ℂ := {z | ‖z‖ < 3 ∧ 1 / 2 < |z.im|}
@@ -1083,7 +1063,7 @@ theorem normalPlanarOpen_nonempty (k : ℕ) : Nonempty (planarOpen k) := by
     norm_num
   exact ⟨⟨2 * Complex.I, interior_mono hsub (hU.interior_eq.symm ▸ hm)⟩⟩
 
-def SeifertBlockCharts.productAmbient {W : CompactCarrier.{u}} {d : SeifertData}
+def BlockCharts.SeifertBlockCharts.productAmbient {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) :
     PartialDiffeomorph PlaneCircleModel W.model (planarOpen d.k × Circle) W.Carrier ∞ :=
   C.product.toPartialDiffeomorph.trans
@@ -1092,17 +1072,19 @@ def SeifertBlockCharts.productAmbient {W : CompactCarrier.{u}} {d : SeifertData}
         obtain ⟨z⟩ := normalPlanarOpen_nonempty d.k
         exact ⟨C.product (z, 1)⟩))
 
-theorem SeifertBlockCharts.productAmbient_source {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.productAmbient_source {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) : C.productAmbient.source = univ := by
   ext x
   change x ∈ univ ∧ C.product x ∈ univ ↔ x ∈ univ
   simp
 
-theorem SeifertBlockCharts.productAmbient_apply {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.productAmbient_apply {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (x : planarOpen d.k × Circle) :
-    C.productAmbient x = (C.product x : W.Carrier) := rfl
+    C.productAmbient x = (C.product x : W.Carrier) := by
+  change C.productRegion.openPartialHomeomorphSubtypeCoe ⟨C.product x⟩ (C.product x) = _
+  rw [TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_coe]
 
-theorem SeifertBlockCharts.productAmbient_target {W : CompactCarrier.{u}} {d : SeifertData}
+theorem BlockCharts.SeifertBlockCharts.productAmbient_target {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) : C.productAmbient.target = C.productRegion := by
   ext x
   constructor
@@ -1119,15 +1101,15 @@ theorem SeifertBlockCharts.productAmbient_target {W : CompactCarrier.{u}} {d : S
 section Compare
 
 universe v
-variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {W' : CompactCarrier.{v}} {d : Seifert.Data.SeifertData}
 
-def SeifertBlockCharts.comparisonPatch (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.comparisonPatch (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) : Option (Fin d.fillingCount) →
       PartialDiffeomorph W.model W'.model W.Carrier W'.Carrier ∞
   | none => C.productAmbient.symm.trans D.productAmbient
   | some m => (C.tube m).symm.trans (D.tube m)
 
-theorem SeifertBlockCharts.comparisonPatch_none_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_none_source (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) :
     (C.comparisonPatch D none).source = C.productRegion := by
   ext x
@@ -1136,7 +1118,7 @@ theorem SeifertBlockCharts.comparisonPatch_none_source (C : SeifertBlockCharts W
   rw [C.productAmbient_target, D.productAmbient_source]
   simp
 
-theorem SeifertBlockCharts.comparisonPatch_some_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_some_source (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (m : Fin d.fillingCount) (x : W.Carrier) :
     x ∈ (C.comparisonPatch D (some m)).source ↔
       x ∈ (C.tube m).target ∧ ‖((C.tube m).symm x).1‖ < 1 + D.ε := by
@@ -1144,7 +1126,7 @@ theorem SeifertBlockCharts.comparisonPatch_some_source (C : SeifertBlockCharts W
   rw [D.tube_source]
   rfl
 
-theorem SeifertBlockCharts.comparisonPatch_source_cover (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_source_cover (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (x : W.Carrier) (hx : x ∈ W.interior) :
     ∃ i, x ∈ (C.comparisonPatch D i).source := by
   rcases C.covers x hx with hp | ⟨m, hm⟩
@@ -1155,14 +1137,14 @@ theorem SeifertBlockCharts.comparisonPatch_source_cover (C : SeifertBlockCharts 
       rw [C.tube_source] at hsrc
       have htrans : (C.tube m).symm x ∈ C.transitionDomain := by
         rw [C.transitionDomain_eq]
-        exact ⟨by linarith [D.ε_pos], hsrc⟩
+        exact ⟨by linarith only [hd, D.ε_pos], hsrc⟩
       have hp : x ∈ C.productRegion := by
         have himage : x ∈ C.tube m '' C.transitionDomain :=
           ⟨(C.tube m).symm x, htrans, (C.tube m).apply_symm_apply hm⟩
         rw [← C.tube_product_overlap m] at himage
         exact himage.2
       exact ⟨none, (C.comparisonPatch_none_source D).symm ▸ hp⟩
-theorem SeifertBlockCharts.comparisonPatch_none_tube (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_none_tube (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (hport : C.port = D.port)
     (hmatrix : ∀ m, C.matrix m = D.matrix m) (m : Fin d.fillingCount)
     (y : ℂ × Circle) (hc : y ∈ C.transitionDomain) (hd : y ∈ D.transitionDomain) :
@@ -1186,7 +1168,7 @@ theorem SeifertBlockCharts.comparisonPatch_none_tube (C : SeifertBlockCharts W d
     simp only [hport, hmatrix m]
   · simp only [hport, hmatrix m]
 
-theorem SeifertBlockCharts.comparisonPatch_product_tube (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_product_tube (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (hport : C.port = D.port)
     (hmatrix : ∀ m, C.matrix m = D.matrix m) (m : Fin d.fillingCount) (x : W.Carrier)
     (hp : x ∈ (C.comparisonPatch D none).source)
@@ -1213,7 +1195,7 @@ theorem SeifertBlockCharts.comparisonPatch_product_tube (C : SeifertBlockCharts 
   rw [(C.tube m).apply_symm_apply ht.1] at he
   exact he
 
-theorem SeifertBlockCharts.comparisonPatch_forward (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_forward (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (hport : C.port = D.port)
     (hmatrix : ∀ m, C.matrix m = D.matrix m)
     (i j : Option (Fin d.fillingCount)) (x : W.Carrier)
@@ -1236,12 +1218,12 @@ theorem SeifertBlockCharts.comparisonPatch_forward (C : SeifertBlockCharts W d)
         have hn := ((C.comparisonPatch_some_source D n x).mp hj).1
         exact False.elim (Set.disjoint_left.mp (C.disjoint hmn) hm hn)
 
-theorem SeifertBlockCharts.comparisonPatch_symm (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_symm (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (i : Option (Fin d.fillingCount)) :
     (C.comparisonPatch D i).symm = D.comparisonPatch C i := by
   cases i <;> rfl
 
-theorem SeifertBlockCharts.comparisonPatch_source_interior (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.comparisonPatch_source_interior (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (i : Option (Fin d.fillingCount)) :
     (C.comparisonPatch D i).source ⊆ W.pieceInterior ⊤ := by
   intro x hx
@@ -1253,7 +1235,7 @@ theorem SeifertBlockCharts.comparisonPatch_source_interior (C : SeifertBlockChar
   | some m =>
     exact C.tube_interior m (((C.comparisonPatch_some_source D m x).mp hx).1)
 
-def SeifertBlockCharts.compareInterior (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.compareInterior (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts W' d) (hport : C.port = D.port)
     (hmatrix : ∀ m, C.matrix m = D.matrix m) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, W'.model⟯ W'.pieceInterior ⊤ := by
@@ -1284,7 +1266,6 @@ def SeifertBlockCharts.compareInterior (C : SeifertBlockCharts W d)
     exact D.comparisonPatch_forward C hport.symm (fun m => (hmatrix m).symm) i j y hi hj
 
 end Compare
-
 
 def normalInnerOneInteriorDiffeomorph {W : CompactCarrier.{u}} {q : ℤ}
     (C : SeifertBlockCharts W (normalT2IntervalDatum q)) (hport : C.port (.inr 0) = (1 : Fin 3)) :
@@ -1347,11 +1328,15 @@ theorem normalTubeTranslation_norm (v : Torus) (y : ℂ × Circle) :
   change ‖(v.1 : ℂ) * y.1‖ = _
   rw [norm_mul, Circle.norm_coe, one_mul]
 
+theorem linearTorusMap_eq_continuousMonoidHom (A : Matrix (Fin 2) (Fin 2) ℤ) :
+    linearTorusMap A =
+      (DifferentialGeometry.Topology.Torus.linearTorusContinuousMonoidHom A : Torus → Torus) :=
+  rfl
+
 theorem normalLinearTorusMap_mul_point (A : Matrix (Fin 2) (Fin 2) ℤ) (v w : Torus) :
     linearTorusMap A (v * w) = linearTorusMap A v * linearTorusMap A w := by
-  apply Prod.ext <;> simp only [linearTorusMap, Prod.fst_mul, Prod.snd_mul, mul_zpow]
-  · exact mul_mul_mul_comm _ _ _ _
-  · exact mul_mul_mul_comm _ _ _ _
+  rw [linearTorusMap_eq_continuousMonoidHom]
+  exact map_mul (DifferentialGeometry.Topology.Torus.linearTorusContinuousMonoidHom A) v w
 
 def normalPantsTubeNegation (A : GL (Fin 2) ℤ) : Torus :=
   (linearTorusDiffeomorph A).symm (circleI ^ 2, 1)
@@ -1371,7 +1356,8 @@ theorem normalPantsSeamNeg (q : ℤ) (m : Fin (normalT2IntervalDatum q).fillingC
       (unitOf (normalTubeTranslation v y).1, (normalTubeTranslation v y).2) =
         (circleI ^ 2, 1) * linearTorusMap A (unitOf y.1, y.2) := by
     change linearTorusMap A (unitOf ((v.1 : ℂ) * y.1), v.2 * y.2) = _
-    rw [unitOf_mul (Circle.coe_ne_zero v.1) hy, unitOf_circle]
+    rw [show unitOf ((v.1 : ℂ) * y.1) = unitOf (v.1 : ℂ) * unitOf y.1 from
+      Complex.unitOf_mul (Circle.coe_ne_zero v.1) hy, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
     change linearTorusMap A (v * (unitOf y.1, y.2)) = _
     rw [normalLinearTorusMap_mul_point, normalPantsTubeNegation_image]
   dsimp only [v] at ht
@@ -1438,7 +1424,7 @@ def normalInnerTwoCharts {W : CompactCarrier.{u}} {q : ℤ}
     have hold := C.transition_domain 0 hQ
     have hnorm : y.1 ≠ 0 := by
       rw [C.transitionDomain_eq] at hy
-      exact norm_pos_iff.mp (by linarith [hy.1])
+      exact norm_pos_iff.mp (by linarith only [hy.1])
     rw [hport] at hold
     have hs := congrArg Prod.fst (normalPantsSeamNeg q 0 (C.matrix 0) y hnorm)
     change (seamModel (normalT2IntervalDatum q) 0
@@ -1460,7 +1446,7 @@ def normalInnerTwoCharts {W : CompactCarrier.{u}} {q : ℤ}
     apply congrArg (fun z : planarOpen 3 × Circle => (C.product z : W.Carrier))
     have hnorm : y.1 ≠ 0 := by
       rw [C.transitionDomain_eq] at hy
-      exact norm_pos_iff.mp (by linarith [hy.1])
+      exact norm_pos_iff.mp (by linarith only [hy.1])
     have hs := normalPantsSeamNeg q 0 (C.matrix 0) y hnorm
     apply Prod.ext
     · apply Subtype.ext
@@ -1557,7 +1543,7 @@ theorem normalRetainedInnerPhase_smooth (q : ℤ) :
     rw [planarCollar_zero_val] at hf
     apply norm_pos_iff.mp
     exact lt_trans (by norm_num : (0 : ℝ) < 5 / 4) (by simpa using hf)
-  exact (contMDiff_circle_zpow q).comp
+  exact (Circle.contMDiff_zpow q).comp
     (contMDiffOn_unitOf.comp_contMDiff hs hne)
 
 def normalRetainedInnerTwist (q : ℤ) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where
@@ -1631,37 +1617,37 @@ theorem normalAnnulusInnerUntwistCarrier_zero (q : ℤ) (t : Torus) :
 theorem normalConeFilledDiffeomorph_retained_zero (c : ConeFilling) (hp : c.p = 1)
     (t : Torus) :
     normalConeFilledDiffeomorph c hp (c.externalCollar.{u} 1 (t, halfZero)) =
-      (Merge.sectionFilling 0).externalCollar.{u} 1
+      (Seifert.sectionFilling 0).externalCollar.{u} 1
         (normalRetainedInnerTwist c.q t, halfZero) := by
   apply Subtype.ext
   apply Prod.ext
   · apply ULift.ext
     have he := normalConePoint_basis c hp (c.externalCollar.{u} 1 (t, halfZero)).val
     rw [c.conePoint_externalCollar_zero,
-      Merge.conePoint_sectionFilling] at he
-    have ht := (Merge.sectionFilling 0).conePoint_externalCollar_zero.{u} 1
+      Seifert.conePoint_sectionFilling] at he
+    have ht := (Seifert.sectionFilling 0).conePoint_externalCollar_zero.{u} 1
       (normalRetainedInnerTwist c.q t)
-    rw [Merge.conePoint_sectionFilling] at ht
+    rw [Seifert.conePoint_sectionFilling] at ht
     change (solidBasisLift false false (-c.a)
       (c.externalCollar.{u} 1 (t, halfZero)).val).1.down =
-        ((Merge.sectionFilling 0).externalCollar.{u} 1
+        ((Seifert.sectionFilling 0).externalCollar.{u} 1
         (normalRetainedInnerTwist c.q t, halfZero)).val.1.down
     change ((3 / 2 : ℝ) : ℂ) +
-      ((Merge.sectionFilling 0).externalCollar.{u} 1
+      ((Seifert.sectionFilling 0).externalCollar.{u} 1
         (normalRetainedInnerTwist c.q t, halfZero)).val.1.down / 6 =
           planarCircleMap 3 (ConeFilling.externalPort 1) t.1 at ht
     linear_combination (6 : ℂ) * he - (6 : ℂ) * ht
   · change (c.externalCollar.{u} 1 (t, halfZero)).val.2 =
-      ((Merge.sectionFilling 0).externalCollar.{u} 1
+      ((Seifert.sectionFilling 0).externalCollar.{u} 1
         (normalRetainedInnerTwist c.q t, halfZero)).val.2
     rw [c.externalCollar_apply_val 1 (zero_mem_halfCollarSource t),
-      (Merge.sectionFilling 0).externalCollar_apply_val 1
+      (Seifert.sectionFilling 0).externalCollar_apply_val 1
         (zero_mem_halfCollarSource (normalRetainedInnerTwist c.q t))]
     have hs (x : PlaneLift.{u} × Circle) : (c.coneLift x).2 =
         unitOf (x.1.down - (3 / 2 : ℂ)) ^ c.q * x.2 := by
       simp [ConeFilling.coneLift, ConeFilling.coneTorus, ConeFilling.liftMatrix,
         linearTorusMap, hp]
-    rw [hs, Merge.coneLift_snd_sectionFilling]
+    rw [hs, Seifert.coneLift_snd_sectionFilling]
     simp only [zpow_zero, one_mul]
     change unitOf ((planarCollar.{u} 3 (Or.inr rfl) 2
       (t.1, halfZero)).val.down - (3 / 2 : ℂ)) ^ c.q * t.2 =
@@ -1672,7 +1658,7 @@ theorem normalConeFilledDiffeomorph_retained_zero (c : ConeFilling) (hp : c.p = 
 theorem sectionCappingAnnulusProductDiffeomorph_inner_zero (t : Torus) :
     ElementaryPresentation.sectionCappingAnnulusProductDiffeomorph.{u} 0
       (planarCollar 2 (Or.inl rfl) 1 (t.1, halfZero), t.2) =
-        (Merge.sectionFilling 0).externalCollar.{u} 1 (t, halfZero) := by
+        (Seifert.sectionFilling 0).externalCollar.{u} 1 (t, halfZero) := by
   apply (ElementaryPresentation.sectionCappingDiffeomorph 0).symm.injective
   change (ElementaryPresentation.sectionCappingDiffeomorph 0).symm
     ((ElementaryPresentation.sectionCappingDiffeomorph 0)
@@ -1815,13 +1801,13 @@ theorem selectedPlanarOpenCast_symm {k l : ℕ} (h : k = l) :
   subst l
   rfl
 
-variable {W : CompactCarrier.{u}} {V : CompactCarrier.{v}} {d e : SeifertData}
+variable {W : CompactCarrier.{u}} {V : CompactCarrier.{v}} {d e : Seifert.Data.SeifertData}
 
-def SeifertBlockCharts.selectedFilledRegion (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.selectedFilledRegion (C : SeifertBlockCharts W d)
     (m : Fin d.fillingCount) : TopologicalSpace.Opens W.Carrier :=
   C.productRegion ⊔ ⟨(C.tube m).target, (C.tube m).open_target⟩
 
-def SeifertBlockCharts.selectedComparisonProduct (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.selectedComparisonProduct (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k) :
     PartialDiffeomorph W.model V.model W.Carrier V.Carrier ∞ :=
   C.productAmbient.symm.trans
@@ -1829,7 +1815,7 @@ def SeifertBlockCharts.selectedComparisonProduct (C : SeifertBlockCharts W d)
       ((selectedPlanarOpenCast hk).prodCongr
         (Diffeomorph.refl (𝓡 1) Circle ∞)).toPartialDiffeomorph D.productAmbient)
 
-theorem SeifertBlockCharts.selectedComparisonProduct_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonProduct_source (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k) :
     (C.selectedComparisonProduct D hk).source = C.productRegion := by
   ext x
@@ -1840,7 +1826,7 @@ theorem SeifertBlockCharts.selectedComparisonProduct_source (C : SeifertBlockCha
   rw [C.productAmbient_target, D.productAmbient_source]
   simp
 
-theorem SeifertBlockCharts.selectedComparisonProduct_target (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonProduct_target (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k) :
     (C.selectedComparisonProduct D hk).target = D.productRegion := by
   ext x
@@ -1850,7 +1836,7 @@ theorem SeifertBlockCharts.selectedComparisonProduct_target (C : SeifertBlockCha
   rw [D.productAmbient_target, C.productAmbient_source]
   simp
 
-theorem SeifertBlockCharts.selectedComparisonProduct_symm_apply
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonProduct_symm_apply
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (x : V.Carrier) :
     (C.selectedComparisonProduct D hk).symm x = D.selectedComparisonProduct C hk.symm x := by
@@ -1871,13 +1857,13 @@ theorem selectedSeamModel_eq (C : SeifertBlockCharts W d) (D : SeifertBlockChart
     congrArg Fin.val hp
   simp only [seamModel, hs, hA, planarCenter, planarRadius, hk, hj]
 
-def SeifertBlockCharts.selectedComparisonPatch (C : SeifertBlockCharts W d)
+def BlockCharts.SeifertBlockCharts.selectedComparisonPatch (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) :
     PartialDiffeomorph W.model V.model W.Carrier V.Carrier ∞ :=
   if b then (C.tube m).symm.trans (D.tube n) else C.selectedComparisonProduct D hk
 
-theorem SeifertBlockCharts.selectedComparisonPatch_source (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_source (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) (x : W.Carrier) :
     x ∈ (C.selectedComparisonPatch D hk m n b).source ↔
@@ -1891,7 +1877,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_source (C : SeifertBlockChart
     rw [D.tube_source]
     rfl
 
-theorem SeifertBlockCharts.selectedComparisonPatch_target (C : SeifertBlockCharts W d)
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_target (C : SeifertBlockCharts W d)
     (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) (x : V.Carrier) :
     x ∈ (C.selectedComparisonPatch D hk m n b).target ↔
@@ -1901,7 +1887,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_target (C : SeifertBlockChart
     rw [C.selectedComparisonProduct_target, D.selectedComparisonProduct_source]
   · rfl
 
-theorem SeifertBlockCharts.selectedComparisonPatch_symm_apply
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_symm_apply
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) (x : V.Carrier) :
     (C.selectedComparisonPatch D hk m n b).symm x =
@@ -1910,7 +1896,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_symm_apply
   · exact C.selectedComparisonProduct_symm_apply D hk x
   · rfl
 
-theorem SeifertBlockCharts.selectedComparisonPatch_source_cover
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_source_cover
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (x : W.Carrier) (hx : x ∈ C.selectedFilledRegion m) :
@@ -1923,7 +1909,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_source_cover
       rw [C.tube_source] at hsrc
       have htrans : (C.tube m).symm x ∈ C.transitionDomain := by
         rw [C.transitionDomain_eq]
-        exact ⟨by linarith [D.ε_pos], hsrc⟩
+        exact ⟨by linarith only [hd, D.ε_pos], hsrc⟩
       have hp : x ∈ C.productRegion := by
         have himage : x ∈ C.tube m '' C.transitionDomain :=
           ⟨(C.tube m).symm x, htrans, (C.tube m).apply_symm_apply hm⟩
@@ -1931,7 +1917,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_source_cover
         exact himage.2
       exact ⟨false, (C.selectedComparisonPatch_source D hk m n false x).mpr hp⟩
 
-theorem SeifertBlockCharts.selectedComparisonProduct_tube
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonProduct_tube
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -1961,7 +1947,7 @@ theorem SeifertBlockCharts.selectedComparisonProduct_tube
       (seamModel e n (D.port (.inr n)) (D.matrix n) y).2
     exact congrArg Prod.snd (selectedSeamModel_eq C D hk m n hs hp hA y)
 
-theorem SeifertBlockCharts.selectedComparisonPatch_product_tube
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_product_tube
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -1991,7 +1977,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_product_tube
   rw [(C.tube m).apply_symm_apply htube.1] at he
   exact he
 
-theorem SeifertBlockCharts.selectedComparisonPatch_forward
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_forward
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2006,7 +1992,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_forward
   · exact (C.selectedComparisonPatch_product_tube D hk m n hs hp hA x hb ha).symm
   · rfl
 
-theorem SeifertBlockCharts.selectedComparisonPatch_source_region
+theorem BlockCharts.SeifertBlockCharts.selectedComparisonPatch_source_region
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount) (b : Bool) :
     (C.selectedComparisonPatch D hk m n b).source ⊆ C.selectedFilledRegion m := by
@@ -2016,7 +2002,7 @@ theorem SeifertBlockCharts.selectedComparisonPatch_source_region
   · exact Or.inl hx
   · exact Or.inr hx.1
 
-def SeifertBlockCharts.compareSelectedFilling
+def BlockCharts.SeifertBlockCharts.compareSelectedFilling
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2049,7 +2035,7 @@ def SeifertBlockCharts.compareSelectedFilling
       ((C.selectedComparisonPatch_target D hk m n a x).mp ha)
       ((C.selectedComparisonPatch_target D hk m n b x).mp hb)
 
-theorem SeifertBlockCharts.selectedFilledRegion_eq_wholeInterior
+theorem BlockCharts.SeifertBlockCharts.selectedFilledRegion_eq_wholeInterior
     (D : SeifertBlockCharts V e) (hf : e.fillingCount = 1) (n : Fin e.fillingCount) :
     D.selectedFilledRegion n = V.pieceInterior ⊤ := by
   apply TopologicalSpace.Opens.ext
@@ -2075,7 +2061,7 @@ def selectedCarrierOpenCast {A : CompactCarrier.{u}}
   subst V
   exact Diffeomorph.refl _ _ _
 
-def SeifertBlockCharts.compareSelectedFillingInterior
+def BlockCharts.SeifertBlockCharts.compareSelectedFillingInterior
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2106,7 +2092,7 @@ theorem selectedGlue_apply
   rw [gluePartialDiffeomorphs_apply (i := b) (hx := hxi)]
   exact partialDiffeomorphOnOpens_apply (f b) U R hU hR (htarget b) x hx
 
-theorem SeifertBlockCharts.compareSelectedFilling_apply
+theorem BlockCharts.SeifertBlockCharts.compareSelectedFilling_apply
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2124,7 +2110,7 @@ theorem selectedCarrierOpenCast_val {A : CompactCarrier.{u}}
   subst R
   rfl
 
-theorem SeifertBlockCharts.compareSelectedFillingInterior_apply
+theorem BlockCharts.SeifertBlockCharts.compareSelectedFillingInterior_apply
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2139,7 +2125,7 @@ theorem SeifertBlockCharts.compareSelectedFillingInterior_apply
       (C.compareSelectedFilling D hk m n hs hp hA x)).val = _
   rw [selectedCarrierOpenCast_val, C.compareSelectedFilling_apply D hk m n hs hp hA b x hx]
 
-theorem SeifertBlockCharts.compareSelectedFillingInterior_product
+theorem BlockCharts.SeifertBlockCharts.compareSelectedFillingInterior_product
     (C : SeifertBlockCharts W d) (D : SeifertBlockCharts V e) (hk : d.k = e.k)
     (m : Fin d.fillingCount) (n : Fin e.fillingCount)
     (hs : d.fillingSlope m = e.fillingSlope n)
@@ -2177,13 +2163,15 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
   have hy0 : y.1 ≠ 0 := norm_pos_iff.mp (lt_trans zero_lt_one hy.1)
   have hunit : unitOf z = unitOf y.1 * y.2 ^ (-a) := by
     change unitOf (y.1 * ((y.2 ^ (-a) : Circle) : ℂ)) = _
-    rw [unitOf_mul hy0 (Circle.coe_ne_zero _), unitOf_circle]
+    rw [show unitOf (y.1 * ((y.2 ^ (-a) : Circle) : ℂ)) =
+        unitOf y.1 * unitOf ((y.2 ^ (-a) : Circle) : ℂ) from
+      Complex.unitOf_mul hy0 (Circle.coe_ne_zero _), show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle]
   have hs : s =
       ((((7 - r) / 2 : ℝ) : ℂ) * (((unitOf z)⁻¹ : Circle) : ℂ),
         unitOf y.1 ^ (-q) * y.2 ^ b) := by
     dsimp [s, A]
     simp only [seamModel, normalT2IntervalDatum_fillingSlope, Int.natAbs_one,
-      pow_one, chartConventionUnit, PrimitiveSlope.val_unitOfDet,
+      pow_one, chartConventionUnit, DehnFilling.PrimitiveSlope.val_unitOfDet,
       chartConventionMatrix, linearTorusMap, Fin.val_zero, ite_true,
       planarCenter, planarRadius]
     rw [hunit]
@@ -2197,7 +2185,7 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
     · rfl
   have hpolar : z = (r : ℂ) * (unitOf z : ℂ) := by
     rw [← hzn]
-    exact (coe_norm_mul_unitOf z).symm
+    exact (Complex.norm_mul_unitOf z).symm
   have hinv : (((unitOf z)⁻¹ : Circle) : ℂ) * z = (r : ℂ) := by
     calc
       _ = (((unitOf z)⁻¹ : Circle) : ℂ) * ((r : ℂ) * (unitOf z : ℂ)) :=
@@ -2207,7 +2195,7 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
   have hbase : s.1 - (3 / 2 : ℂ) =
       ((normalOuterRadialDenominator ‖z‖ : ℂ) - (3 / 2 : ℂ) * z) / z := by
     apply (eq_div_iff hz).mpr
-    rw [hs, hzn, normalOuterRadialDenominator_collar (by dsimp [r]; linarith [hy.1])]
+    rw [hs, hzn, normalOuterRadialDenominator_collar (by dsimp [r]; linarith only [hy.1])]
     change ((((7 - r) / 2 : ℝ) : ℂ) * (((unitOf z)⁻¹ : Circle) : ℂ) -
       (3 / 2 : ℂ)) * z = ((r * (7 - r) / 2 : ℝ) : ℂ) - (3 / 2 : ℂ) * z
     calc
@@ -2222,7 +2210,9 @@ theorem normalOuterTubeMap_seam (q a b : ℤ) (hb : b - a * q = 1)
     rfl
   · change normalOuterTubePhase q z * y.2 =
       unitOf (s.1 - (3 / 2 : ℂ)) ^ (-q) * s.2
-    rw [hbase, unitOf_div hden hz, hunit, hs]
+    rw [hbase, show unitOf (((normalOuterRadialDenominator ‖z‖ : ℂ) - (3 / 2 : ℂ) * z) / z) =
+        unitOf ((normalOuterRadialDenominator ‖z‖ : ℂ) - (3 / 2 : ℂ) * z) * (unitOf z)⁻¹ from
+      Complex.unitOf_div hden hz, hunit, hs]
     dsimp only [normalOuterTubePhase, Prod.snd]
     rw [mul_comm (unitOf _) ((unitOf y.1 * y.2 ^ (-a))⁻¹)]
     exact (normalOuterShear_cancel (unitOf y.1) y.2
@@ -2324,18 +2314,18 @@ theorem normalOuterFunction_neg_iff (w : ℂ) :
       norm_num at h
   · intro h
     rw [he]
-    exact mul_neg_of_neg_of_pos (by nlinarith [norm_nonneg w])
-      (by nlinarith [norm_nonneg (w + (12 / 35 : ℂ))])
+    exact mul_neg_of_neg_of_pos (by nlinarith only [h.1, norm_nonneg w])
+      (by nlinarith only [h.2, norm_nonneg (w + (12 / 35 : ℂ))])
 
 theorem normalOuterInverse_function_neg (z : ℂ)
     (hp : 1 / 2 < ‖z - (3 / 2 : ℂ)‖) (hm : 1 / 2 < ‖z + (3 / 2 : ℂ)‖) :
     ElementaryPresentation.outerCappingFunction ((z - (3 / 2 : ℂ))⁻¹) < 0 := by
-  have hne : z - (3 / 2 : ℂ) ≠ 0 := norm_pos_iff.mp (by linarith)
+  have hne : z - (3 / 2 : ℂ) ≠ 0 := norm_pos_iff.mp (by linarith only [hp])
   have hd : 0 < ‖z - (3 / 2 : ℂ)‖ := norm_pos_iff.mpr hne
   apply (normalOuterFunction_neg_iff _).mpr
   refine ⟨?_, ?_⟩
   · rw [norm_inv, inv_eq_one_div]
-    exact (div_lt_iff₀ hd).mpr (by linarith)
+    exact (div_lt_iff₀ hd).mpr (by linarith only [hp])
   · have he : ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)) * (z - (3 / 2 : ℂ)) =
         1 + (12 / 35 : ℂ) * (z - (3 / 2 : ℂ)) := by
       rw [add_mul, inv_mul_cancel₀ hne]
@@ -2345,11 +2335,22 @@ theorem normalOuterInverse_function_neg (z : ℂ)
     have hs : z - (3 / 2 : ℂ) + 3 = z + (3 / 2 : ℂ) := by ring
     rw [hs] at hi
     by_contra hbad
+    have hbad' : ‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ≤ 2 / 35 := not_lt.mp hbad
     have hh : ‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 ≤ (2 / 35 : ℝ) ^ 2 := by
-      nlinarith [norm_nonneg ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ))]
+      nlinarith only [hbad', norm_nonneg ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ))]
     have hprod := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hh)
       (sq_nonneg ‖z - (3 / 2 : ℂ)‖)
-    nlinarith [hi, hn, hprod, norm_nonneg (z + (3 / 2 : ℂ))]
+    have hkey : (4 / 35 : ℝ) * (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) =
+        (‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 - (2 / 35 : ℝ) ^ 2) *
+          ‖z - (3 / 2 : ℂ)‖ ^ 2 := by
+      rw [← hi, ← hn]
+      ring
+    have hle : (4 / 35 : ℝ) * (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) ≤ 0 := by
+      rw [hkey]
+      exact hprod
+    have hsq : (1 / 2 : ℝ) ^ 2 < ‖z + (3 / 2 : ℂ)‖ ^ 2 := by
+      nlinarith only [hm, norm_nonneg (z + (3 / 2 : ℂ))]
+    linarith only [hle, hsq]
 
 theorem normalOuterRadialDenominator_gt_two {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     2 * r < normalOuterRadialDenominator r := by
@@ -2361,11 +2362,11 @@ theorem normalOuterRadialDenominator_gt_two {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 
     by_cases hs : r ≤ 1 / 2
     · have hd := mul_nonneg
         (sub_nonneg.mpr (show seamCut r ≤ 1 from Real.smoothTransition.le_one _))
-        (show 0 ≤ 3 - r * (7 - r) / 2 by nlinarith)
+        (show 0 ≤ 3 - r * (7 - r) / 2 by nlinarith only [hr, hs])
       unfold normalOuterRadialDenominator
-      nlinarith
+      nlinarith only [hr, hrp, hs, hd]
     · rw [normalOuterRadialDenominator_collar (not_le.mp hs).le]
-      nlinarith
+      nlinarith only [hrp, hr2]
 
 theorem normalOuterRadialMap_function_neg {z : ℂ} (hz : ‖z‖ < 5 / 4) :
     ElementaryPresentation.outerCappingFunction (normalOuterRadialMap z) < 0 := by
@@ -2384,11 +2385,11 @@ theorem normalOuterRadialMap_function_neg {z : ℂ} (hz : ‖z‖ < 5 / 4) :
     have hp : 1 / 2 < ‖v - (3 / 2 : ℂ)‖ := by
       have hh := norm_sub_norm_le v (3 / 2 : ℂ)
       norm_num at hh
-      linarith
+      linarith only [hh, hv]
     have hm : 1 / 2 < ‖v + (3 / 2 : ℂ)‖ := by
       have hh := norm_sub_norm_le v (-(3 / 2 : ℂ))
       norm_num at hh
-      linarith
+      linarith only [hh, hv]
     have he : normalOuterRadialMap z = (v - (3 / 2 : ℂ))⁻¹ := by
       have hd : v - (3 / 2 : ℂ) =
           ((normalOuterRadialDenominator ‖z‖ : ℂ) - (3 / 2 : ℂ) * z) / z := by
@@ -2497,11 +2498,11 @@ theorem normalOuterRadialDenominator_pos_closed {r : ℝ} (hr : 0 ≤ r) (hr2 : 
     0 < normalOuterRadialDenominator r := by
   by_cases hrh : 1 / 2 ≤ r
   · rw [normalOuterRadialDenominator_collar hrh]
-    have hrp : 0 < r := by linarith
-    have hdiff : 0 < 7 - r := by linarith
+    have hrp : 0 < r := by linarith only [hr, hrh]
+    have hdiff : 0 < 7 - r := by linarith only [hr2]
     exact div_pos (mul_pos hrp hdiff) (by norm_num)
   · exact lt_of_le_of_lt (mul_nonneg (by norm_num) hr)
-      (normalOuterRadialDenominator_gt hr (by linarith [not_le.mp hrh]))
+      (normalOuterRadialDenominator_gt hr (by linarith only [not_le.mp hrh]))
 
 theorem normalOuterTubeRadius_zero : normalOuterTubeRadius 0 = 0 := by
   simp [normalOuterTubeRadius]
@@ -2532,24 +2533,24 @@ theorem exists_normalOuterTubeRadius {s : ℝ} (hs : 0 ≤ s) (hs2 : s < 8 / 23)
   intro hrb
   subst r
   rw [normalOuterTubeRadius_endpoint] at he
-  linarith
+  linarith only [he, hs2]
 
 theorem normalOuterTubeRadius_lt_endpoint {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     normalOuterTubeRadius r < 8 / 23 := by
   by_cases hrh : 1 / 2 ≤ r
   · rw [normalOuterTubeRadius, normalOuterRadialDenominator_collar hrh]
-    have hrp : 0 < r := by linarith
+    have hrp : 0 < r := by linarith only [hr, hrh]
     have hden : 0 < r * (7 - r) / 2 :=
-      div_pos (mul_pos hrp (by linarith)) (by norm_num)
+      div_pos (mul_pos hrp (by linarith only [hr2])) (by norm_num)
     apply (div_lt_iff₀ hden).mpr
-    nlinarith
+    nlinarith only [hr, hrp, hr2]
   · have hm := normalOuterTubeRadius_strictMono
       ⟨hr, hr2⟩ ⟨by norm_num, by norm_num⟩ (not_le.mp hrh)
     have hh : normalOuterTubeRadius (1 / 2) = 4 / 13 := by
       rw [normalOuterTubeRadius, normalOuterRadialDenominator_collar (by norm_num)]
       norm_num
     rw [hh] at hm
-    linarith
+    linarith only [hm]
 
 theorem normalOuterTubeRadius_lt_one_iff {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     normalOuterTubeRadius r < 1 / 3 ↔ r < 1 := by
@@ -2570,7 +2571,7 @@ theorem normalOuterRadialNormalize_polar {r : ℝ} (hr : 0 ≤ r) (t : Circle) :
     normalOuterRadialNormalize (r • (t : ℂ)) = normalOuterTubeRadius r • (t : ℂ) := by
   have hn : ‖r • (t : ℂ)‖ = r := by
     rw [norm_smul, Real.norm_of_nonneg hr, Circle.norm_coe, mul_one]
-  rw [normalOuterRadialNormalize, hn, smul_smul, normalOuterTubeRadius, div_eq_mul_inv,
+  rw [normalOuterRadialNormalize_apply, hn, smul_smul, normalOuterTubeRadius, div_eq_mul_inv,
     mul_comm (normalOuterRadialDenominator r)⁻¹ r]
 
 theorem exists_normalOuterRadialNormalize {w : ℂ} (hw : ‖w‖ < 8 / 23) :
@@ -2740,7 +2741,7 @@ theorem normalOuterRadialMap_transition_image :
     rw [normalOuterRadialMap_factor hH.ne', he]
     exact (normalOuterMobius (3 / 2 : ℂ)).right_inv hw.1
 
-private theorem normalOuterNormalizePDiff_exists :
+theorem normalOuterNormalizePDiff_exists :
     ∃ P : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞,
       P.source = {z : ℂ | ‖z‖ < 5 / 4} ∧
       P.target = {w : ℂ | ‖w‖ < 8 / 23} ∧ P.toFun = normalOuterRadialNormalize := by
@@ -2749,10 +2750,10 @@ private theorem normalOuterNormalizePDiff_exists :
     normalOuterRadialNormalize_injective
   exact ⟨P, hs, normalOuterRadialNormalize_image ▸ ht, hf⟩
 
-private def normalOuterNormalizePDiff :
+def normalOuterNormalizePDiff :
     PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ := normalOuterNormalizePDiff_exists.choose
 
-private theorem normalOuterNormalizePDiff_source :
+theorem normalOuterNormalizePDiff_source :
     normalOuterNormalizePDiff.source = {z : ℂ | ‖z‖ < 5 / 4} :=
   normalOuterNormalizePDiff_exists.choose_spec.1
 
@@ -2760,43 +2761,43 @@ private theorem normalOuterNormalizePDiff_target :
     normalOuterNormalizePDiff.target = {w : ℂ | ‖w‖ < 8 / 23} :=
   normalOuterNormalizePDiff_exists.choose_spec.2.1
 
-private theorem normalOuterNormalizePDiff_apply (z : ℂ) :
+theorem normalOuterNormalizePDiff_apply (z : ℂ) :
     normalOuterNormalizePDiff z = normalOuterRadialNormalize z :=
   congrFun normalOuterNormalizePDiff_exists.choose_spec.2.2 z
 
-private theorem normalOuterDisc_val_norm (x : UnitDisc.{0}) : ‖x.down.val‖ ≤ 1 := by
+theorem normalOuterDisc_val_norm (x : UnitDisc.{0}) : ‖x.down.val‖ ≤ 1 := by
   have h := x.down.property
   change ‖x.down.val‖ ^ 2 ≤ 1 at h
-  nlinarith [norm_nonneg x.down.val]
+  nlinarith only [h, norm_nonneg x.down.val]
 
 def normalOuterDiscReparam (x : UnitDisc.{0}) : UnitDisc.{0} :=
   ULift.up ⟨(3 : ℝ) • normalOuterRadialNormalize x.down.val, by
     have hx := normalOuterDisc_val_norm x
-    have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith
+    have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith only [hx]
     have hN : ‖normalOuterRadialNormalize x.down.val‖ ≤ 1 / 3 := by
       rw [normalOuterRadialNormalize_norm hx2]
       exact (normalOuterTubeRadius_le_one_iff (norm_nonneg _) hx2).mpr hx
     change ‖(3 : ℝ) • normalOuterRadialNormalize x.down.val‖ ^ 2 ≤ 1
     rw [norm_smul]
     norm_num
-    nlinarith [norm_nonneg (normalOuterRadialNormalize x.down.val)]⟩
+    nlinarith only [hN, norm_nonneg (normalOuterRadialNormalize x.down.val)]⟩
 
-private theorem normalOuterDisc_scaled_target (x : UnitDisc.{0}) :
+theorem normalOuterDisc_scaled_target (x : UnitDisc.{0}) :
     (1 / 3 : ℝ) • x.down.val ∈ normalOuterNormalizePDiff.target := by
   rw [normalOuterNormalizePDiff_target]
   change ‖(1 / 3 : ℝ) • x.down.val‖ < 8 / 23
   rw [norm_smul]
   norm_num
-  linarith [normalOuterDisc_val_norm x]
+  linarith only [normalOuterDisc_val_norm x]
 
-private theorem normalOuterDisc_inverse_normalize (x : UnitDisc.{0}) :
+theorem normalOuterDisc_inverse_normalize (x : UnitDisc.{0}) :
     normalOuterRadialNormalize
       (normalOuterNormalizePDiff.symm ((1 / 3 : ℝ) • x.down.val)) =
         (1 / 3 : ℝ) • x.down.val := by
   rw [← normalOuterNormalizePDiff_apply]
   exact normalOuterNormalizePDiff.right_inv (normalOuterDisc_scaled_target x)
 
-private def normalOuterDiscReparamInverse (x : UnitDisc.{0}) : UnitDisc.{0} :=
+def normalOuterDiscReparamInverse (x : UnitDisc.{0}) : UnitDisc.{0} :=
   ULift.up ⟨normalOuterNormalizePDiff.symm ((1 / 3 : ℝ) • x.down.val), by
     have hsrc := normalOuterNormalizePDiff.map_target (normalOuterDisc_scaled_target x)
     rw [normalOuterNormalizePDiff_source] at hsrc
@@ -2809,7 +2810,7 @@ private def normalOuterDiscReparamInverse (x : UnitDisc.{0}) : UnitDisc.{0} :=
     have hn1 : normalOuterTubeRadius
         ‖normalOuterNormalizePDiff.symm ((1 / 3 : ℝ) • x.down.val)‖ ≤ 1 / 3 := by
       rw [hn]
-      linarith [normalOuterDisc_val_norm x]
+      linarith only [normalOuterDisc_val_norm x]
     have hr1 := (normalOuterTubeRadius_le_one_iff (norm_nonneg _) hsrc).mp hn1
     change ‖normalOuterNormalizePDiff.symm ((1 / 3 : ℝ) • x.down.val)‖ ^ 2 ≤ 1
     simpa only [one_pow] using pow_le_pow_left₀
@@ -2821,13 +2822,13 @@ theorem normalOuterDiscReparam_smooth :
       (fun x : UnitDisc.{0} => (3 : ℝ) • normalOuterRadialNormalize x.down.val) :=
     (((3 : ℝ) • ContinuousLinearMap.id ℝ ℂ).contDiff.contMDiff).comp
       (normalOuterRadialNormalize_smooth.contMDiffOn.comp_contMDiff contMDiff_disc_val
-        (fun x => by change ‖x.down.val‖ < 5 / 4; linarith [normalOuterDisc_val_norm x]))
+        (fun x => by change ‖x.down.val‖ < 5 / 4; linarith only [normalOuterDisc_val_norm x]))
   have hd : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞
       (fun x : UnitDisc.{0} => (normalOuterDiscReparam x).down) :=
     (unitDiscAtlas.contMDiff_iff_subtype_val _).mpr hv
   exact (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).contMDiff.comp hd
 
-private theorem normalOuterDiscReparamInverse_smooth :
+theorem normalOuterDiscReparamInverse_smooth :
     ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ normalOuterDiscReparamInverse := by
   have hv : ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℂ) ∞
       (fun x : UnitDisc.{0} =>
@@ -2854,7 +2855,7 @@ def normalOuterDiscReparamDiffeomorph : UnitDisc.{0} ≃ₘ⟮𝓡∂ 2, 𝓡∂
     apply normalOuterNormalizePDiff.left_inv
     rw [normalOuterNormalizePDiff_source]
     change ‖x.down.val‖ < 5 / 4
-    linarith [normalOuterDisc_val_norm x]
+    linarith only [normalOuterDisc_val_norm x]
   right_inv x := by
     apply ULift.ext
     apply Subtype.ext
@@ -2871,7 +2872,7 @@ theorem normalOuterDiscReparamDiffeomorph_boundary (t : Circle) :
   apply ULift.ext
   apply Subtype.ext
   change (3 : ℝ) • normalOuterRadialNormalize (t : ℂ) = t
-  rw [normalOuterRadialNormalize, Circle.norm_coe,
+  rw [normalOuterRadialNormalize_apply, Circle.norm_coe,
     normalOuterRadialDenominator_collar (by norm_num), smul_smul]
   norm_num
 
@@ -2879,7 +2880,7 @@ theorem normalOuterDiscReparamDiffeomorph_map (x : UnitDisc.{0}) :
     ElementaryPresentation.cappingOuterDiscMap (normalOuterDiscReparamDiffeomorph x) =
       normalOuterRadialMap x.down.val := by
   have hx := normalOuterDisc_val_norm x
-  have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith
+  have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith only [hx]
   have hH := normalOuterRadialDenominator_pos_closed (norm_nonneg x.down.val) hx2.le
   rw [normalOuterRadialMap_factor hH.ne']
   change ((3 : ℝ) • normalOuterRadialNormalize x.down.val) /
@@ -2896,12 +2897,12 @@ theorem normalOuterDiscReparamDiffeomorph_phase (q : ℤ) (x : UnitDisc.{0}) :
     ElementaryPresentation.outerCappingCapPhase q (normalOuterDiscReparamDiffeomorph x) =
       normalOuterTubePhase q x.down.val := by
   have hx := normalOuterDisc_val_norm x
-  have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith
+  have hx2 : ‖x.down.val‖ < 5 / 4 := by linarith only [hx]
   have hH := normalOuterRadialDenominator_pos_closed (norm_nonneg x.down.val) hx2.le
   have he : 3 - (3 / 2 : ℂ) * ((3 : ℝ) • normalOuterRadialNormalize x.down.val) =
       (3 / normalOuterRadialDenominator ‖x.down.val‖ : ℝ) •
         ((normalOuterRadialDenominator ‖x.down.val‖ : ℂ) - (3 / 2 : ℂ) * x.down.val) := by
-    rw [normalOuterRadialNormalize, Complex.real_smul, Complex.real_smul,
+    rw [normalOuterRadialNormalize_apply, Complex.real_smul, Complex.real_smul,
       Complex.real_smul]
     push_cast
     field_simp [Complex.ofReal_ne_zero.mpr hH.ne']
@@ -3091,9 +3092,19 @@ theorem normalOuterInverse_function_neg_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) �
       rw [hs] at hi
       have hprod := mul_pos
         (show 0 < ‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 - (2 / 35 : ℝ) ^ 2 by
-          nlinarith [hw.2, norm_nonneg ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ))])
+          nlinarith only [hw.2, norm_nonneg ((z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ))])
         (sq_pos_of_pos hd)
-      nlinarith [hi, hn, hprod, norm_nonneg (z + (3 / 2 : ℂ))]
+      have hkey : (4 / 35 : ℝ) * (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) =
+          (‖(z - (3 / 2 : ℂ))⁻¹ + (12 / 35 : ℂ)‖ ^ 2 - (2 / 35 : ℝ) ^ 2) *
+            ‖z - (3 / 2 : ℂ)‖ ^ 2 := by
+        rw [← hi, ← hn]
+        ring
+      have hpos : 0 < (4 / 35 : ℝ) * (‖z + (3 / 2 : ℂ)‖ ^ 2 - (1 / 2 : ℝ) ^ 2) := by
+        rw [hkey]
+        exact hprod
+      have hsq : (1 / 2 : ℝ) ^ 2 < ‖z + (3 / 2 : ℂ)‖ ^ 2 := by
+        linarith only [hpos]
+      nlinarith only [hsq, norm_nonneg (z + (3 / 2 : ℂ))]
   · exact fun h => normalOuterInverse_function_neg z h.1 h.2
 
 theorem normalOuterProduct_isInteriorPoint_iff
@@ -3101,7 +3112,7 @@ theorem normalOuterProduct_isInteriorPoint_iff
     (𝓡∂ 3).IsInteriorPoint x ↔
       ElementaryPresentation.outerCappingFunction x.val.1.down < 0 :=
   SmoothBoundaryAtlas.regularSublevel_isInteriorPoint_iff PlaneCircleModel (n := 2)
-    finrank_planeCircleModel ElementaryPresentation.outerCappingProductFunction_smooth 0
+    EuclideanSpace.finrank_complex_prod_euclideanOne ElementaryPresentation.outerCappingProductFunction_smooth 0
     ElementaryPresentation.outerCappingProductFunction_regular x
 
 theorem normalOuterHostAtlas_target_iff (q : ℤ)
@@ -3162,7 +3173,7 @@ theorem normalOuterTubeRatio_lt_three_iff {r : ℝ} (hr : 0 < r) (hr2 : r < 5 / 
     have ha := normalOuterTubeRatio_strictAnti.antitoneOn ⟨hr, hr2⟩ hone (not_lt.mp hn)
     change normalOuterRadialDenominator 1 / 1 ≤ normalOuterRadialDenominator r / r at ha
     rw [hval] at ha
-    linarith
+    linarith only [h, ha]
   · intro h
     have ha := normalOuterTubeRatio_strictAnti hone ⟨hr, hr2⟩ h
     change normalOuterRadialDenominator r / r < normalOuterRadialDenominator 1 / 1 at ha
@@ -3223,7 +3234,6 @@ theorem normalOuterTubeAtlas_product_overlap (q a : ℤ) :
       ((normalOuterTubeAtlas_source.{u} q a).symm ▸ hy.2),
       (normalOuterTubeAtlas_product_iff q a y hy.2).mpr hy.1⟩
 
-
 theorem normalOuterAnnulusHost_target (q : ℤ) (x : annulusCircleCarrier.{u}.Carrier) :
     x ∈ (normalOuterAnnulusHost.{u} q).target ↔
       normalOuterAnnulusModelDiffeomorph.{u}.symm x ∈ (normalOuterHostAtlas.{u} q).target := by
@@ -3269,12 +3279,12 @@ theorem exists_normalOuterRawCap (x : ℂ) (hx : ‖x‖ ≤ 1) :
     ∃ z : ℂ, ‖z‖ < 5 / 4 ∧ normalOuterRadialMap z = x / (3 - (3 / 2 : ℂ) * x) := by
   let X : UnitDisc.{0} := ULift.up ⟨x, by
     change ‖x‖ ^ 2 ≤ 1
-    nlinarith [norm_nonneg x]⟩
+    nlinarith only [hx, norm_nonneg x]⟩
   let Y := normalOuterDiscReparamDiffeomorph.symm X
   have hY : ‖Y.down.val‖ ≤ 1 := by
     have h := Y.down.property
     change ‖Y.down.val‖ ^ 2 ≤ 1 at h
-    nlinarith [norm_nonneg Y.down.val]
+    nlinarith only [h, norm_nonneg Y.down.val]
   refine ⟨Y.down.val, lt_of_le_of_lt hY (by norm_num), ?_⟩
   have he := normalOuterDiscReparamDiffeomorph_map Y
   change ElementaryPresentation.cappingOuterDiscMap
@@ -3322,7 +3332,7 @@ theorem normalOuterAtlas_cover (q a : ℤ)
   · have hmodel := (mem_planarModel_three z).mp hz
     norm_num only [Complex.ofReal_div, Complex.ofReal_ofNat, Complex.ofReal_neg,
       sub_neg_eq_add] at hmodel
-    have hne : z - (3 / 2 : ℂ) ≠ 0 := norm_pos_iff.mp (by linarith [hmodel.2.1])
+    have hne : z - (3 / 2 : ℂ) ≠ 0 := norm_pos_iff.mp (by linarith only [hmodel.2.1])
     by_cases hlt : ‖z‖ < 3
     · left
       apply (normalOuterHostAtlas_target_iff q x hx).mpr
@@ -3364,7 +3374,7 @@ theorem normalOuterSeam_norm (q : ℤ) (m : Fin (normalT2IntervalDatum q).fillin
     ((linearTorusMap A (unitOf y.1, y.2)).1 : ℂ)‖ = _
   simp only [zero_add, norm_mul,
     Circle.norm_coe, mul_one, Complex.norm_real]
-  rw [Real.norm_of_nonneg (by linarith [hy.2])]
+  rw [Real.norm_of_nonneg (by linarith only [hy.2])]
   ring
 
 theorem normalOuterSeam_domain (q : ℤ) (m : Fin (normalT2IntervalDatum q).fillingCount)
@@ -3377,7 +3387,8 @@ theorem normalOuterSeam_domain (q : ℤ) (m : Fin (normalT2IntervalDatum q).fill
   have hp := norm_sub_norm_le z (3 / 2 : ℂ)
   have hm := norm_sub_norm_le z (-3 / 2 : ℂ)
   norm_num at hp hm
-  exact ⟨by linarith [hy.1], by linarith [hy.2], by linarith [hy.2]⟩
+  exact ⟨by linarith only [hn, hy.1], by linarith only [hn, hp, hy.2],
+    by linarith only [hn, hm, hy.2]⟩
 
 theorem normalOuterMatchingUnit (c : ConeFilling) (hp : c.p = 1) :
     c.matchingUnit = chartConventionUnit 1 c.q c.a c.b (by
@@ -3505,7 +3516,7 @@ def normalOuterInteriorDiffeomorph {W : CompactCarrier.{u}} {q : ℤ}
   exact (C.compareInterior D rfl (normalChartFilling_matrix C)).trans
     annulusCircleInteriorDiffeo
 
-def normalT2IntervalInteriorDiffeomorph {W : CompactCarrier.{u}} {d : SeifertData}
+def normalT2IntervalInteriorDiffeomorph {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = []) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, 𝓡 3⟯ TorusTimesLine := by
   classical
@@ -3545,15 +3556,15 @@ def normalT2IntervalInteriorDiffeomorph {W : CompactCarrier.{u}} {d : SeifertDat
           omega
         exact normalInnerTwoInteriorDiffeomorph D hp2
 
-def normalT2IntervalGeometry {W : CompactCarrier.{u}} {d : SeifertData}
+def normalT2IntervalGeometry {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = []) :
     W.InteriorGeometry ⊤ :=
   normalTorusIntervalGeometryOfDiffeomorph (normalT2IntervalInteriorDiffeomorph C h)
 
-theorem normalT2IntervalGeometry_model {W : CompactCarrier.{u}} {d : SeifertData}
+theorem normalT2IntervalGeometry_model {W : CompactCarrier.{u}} {d : Seifert.Data.SeifertData}
     (C : SeifertBlockCharts W d) (h : d.ports = 2 ∧ d.cones = []) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (normalT2IntervalGeometry C h).model = ThurstonModel.euclidean := rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

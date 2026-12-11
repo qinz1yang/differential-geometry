@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.Homology.SingularSubcomplex
-import DifferentialGeometry.Topology.Homology.MayerVietoris.ShortExact
-import DifferentialGeometry.Topology.Homology.Subdivision.SmallSimplices
-import DifferentialGeometry.Topology.Homology.MayerVietoris.MayerVietoris
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
+module
+
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.MayerVietoris
+
+@[expose] public section
 
 open CategoryTheory Limits HomologicalComplex
 
@@ -10,7 +12,7 @@ noncomputable section
 
 universe u
 
-namespace DifferentialGeometry.Topology.SingularPair
+namespace DifferentialGeometry.Topology.Homology.Relative
 
 variable (R : ModuleCat.{u} ℤ)
 
@@ -24,7 +26,7 @@ def pairShortComplexMap : P.chainComplexShortComplex R ⟶ P'.chainComplexShortC
     (by
       dsimp only [SSetPair.chainComplexShortComplex]
       rw [← Functor.map_comp, ← Functor.map_comp, MorphismProperty.Arrow.w])
-    (chainComplexMap_right_chainComplexπ R φ)
+    (MayerVietoris.chainComplexMap_right_chainComplexπ R φ)
 
 @[simp] lemma pairShortComplexMap_τ₁ :
     (pairShortComplexMap R φ).τ₁ = SSet.chainComplexMap φ.left R := rfl
@@ -56,14 +58,12 @@ end PairQuasiIso
 
 variable {X : TopCat.{u}} (U V : Set X)
 
-lemma mapsTo_incl : Set.MapsTo (incl X U) (Subtype.val ⁻¹' V) V := fun _ hx ↦ hx
-
 lemma singSub_inter_eq_inf_swap : singSub X (U ∩ V) = singSub X V ⊓ singSub X U := by
   rw [singSub_inf, inf_comm]
 
 def infPairIso :
     SSetPair.of (SSet.Subcomplex.homOfLE (singSub_inter_le_left U V)) ≅
-      pairInf (singSub X V) (singSub X U) :=
+      MayerVietoris.pairInf (singSub X V) (singSub X U) :=
   MorphismProperty.Arrow.isoMk (SSet.Subcomplex.eqToIso (singSub_inter_eq_inf_swap U V))
     (Iso.refl _) (by
       rw [Iso.refl_hom]
@@ -75,7 +75,7 @@ def infPairIso :
 
 @[simp] lemma infPairIso_hom_right : (infPairIso U V).hom.right = 𝟙 _ := rfl
 
-def supPairMap : pairSup (singSub X V) (singSub X U) ⟶ pair X V :=
+def supPairMap : MayerVietoris.pairSup (singSub X V) (singSub X U) ⟶ pair X V :=
   SSetPair.homMk (singSubIso X V).hom (singSub X V ⊔ singSub X U).ι (by
     change (singSubIso X V).hom ≫ TopCat.toSSet.map (incl X V) =
       SSet.Subcomplex.homOfLE (le_sup_left : singSub X V ≤ singSub X V ⊔ singSub X U) ≫
@@ -86,14 +86,18 @@ def supPairMap : pairSup (singSub X V) (singSub X U) ⟶ pair X V :=
 
 @[simp] lemma supPairMap_right : (supPairMap U V).right = (singSub X V ⊔ singSub X U).ι := rfl
 
+lemma mapsTo_incl_subtype {X : TopCat.{u}} (U V : Set X) :
+    Set.MapsTo (incl X U) (Subtype.val ⁻¹' V) V := by
+  simpa [incl] using Set.mapsTo_preimage (incl X U) V
+
 abbrev inclRestr : TopCat.of (Subtype.val ⁻¹' V : Set (TopCat.of U)) ⟶ TopCat.of V :=
-  TopCat.ofHom ⟨(mapsTo_incl U V).restrict, by fun_prop⟩
+  TopCat.ofHom ⟨(mapsTo_incl_subtype U V).restrict, by fun_prop⟩
 
 lemma pairMap_incl_left :
-    (pairMap (incl X U) (mapsTo_incl U V)).left = TopCat.toSSet.map (inclRestr U V) := rfl
+    (pairMap (incl X U) (mapsTo_incl_subtype U V)).left = TopCat.toSSet.map (inclRestr U V) := rfl
 
 lemma pairMap_incl_right :
-    (pairMap (incl X U) (mapsTo_incl U V)).right = TopCat.toSSet.map (incl X U) := rfl
+    (pairMap (incl X U) (mapsTo_incl_subtype U V)).right = TopCat.toSSet.map (incl X U) := rfl
 
 lemma restrictPairIso_hom_left :
     (restrictPairIso U V).hom.left = (restrictIso U V).hom := rfl
@@ -121,9 +125,9 @@ lemma factorisation_right :
   rw [Category.id_comp, SSet.Subcomplex.homOfLE_ι, singSubIso_inv_ι]
 
 theorem pairMap_incl_factorisation :
-    pairMap (incl X U) (mapsTo_incl U V) =
+    pairMap (incl X U) (mapsTo_incl_subtype U V) =
       (restrictPairIso U V).hom ≫ (infPairIso U V).hom ≫
-        excisionPairMap (singSub X V) (singSub X U) ≫ supPairMap U V := by
+        MayerVietoris.excisionPairMap (singSub X V) (singSub X U) ≫ supPairMap U V := by
   apply MorphismProperty.Arrow.Hom.ext
   · simp only [MorphismProperty.Comma.comp_hom, Comma.comp_left]
     exact factorisation_left U V
@@ -135,7 +139,7 @@ section excision
 variable {U V}
 
 lemma iUnion_interior_coverFam_of_union (h : interior U ∪ interior V = Set.univ) :
-    ⋃ b, interior (coverFam X U V b) = Set.univ := by
+    ⋃ b, interior (MayerVietoris.coverFam X U V b) = Set.univ := by
   apply Set.eq_univ_of_forall
   intro x
   have hx : x ∈ interior U ∪ interior V := h ▸ Set.mem_univ x
@@ -146,8 +150,8 @@ lemma iUnion_interior_coverFam_of_union (h : interior U ∪ interior V = Set.uni
 
 theorem quasiIso_sup_ι (h : interior U ∪ interior V = Set.univ) :
     QuasiIso (SSet.chainComplexMap (singSub X U ⊔ singSub X V).ι R) := by
-  rw [← small_coverFam]
-  exact quasiIso_smallChainMap R _ (iUnion_interior_coverFam_of_union h)
+  rw [← MayerVietoris.small_coverFam]
+  exact Subdivision.quasiIso_smallChainMap R _ (iUnion_interior_coverFam_of_union h)
 
 theorem quasiIso_supPairMap_left :
     QuasiIso (SSet.chainComplexMap (supPairMap U V).left R) :=
@@ -165,7 +169,7 @@ theorem isIso_homologyMap_supPairMap (h : interior U ∪ interior V = Set.univ) 
     (quasiIso_supPairMap_right R h) n
 
 theorem excision (h : interior U ∪ interior V = Set.univ) (n : ℕ) :
-    IsIso (relativeHomologyMap R (incl X U) (mapsTo_incl U V) n) := by
+    IsIso (relativeHomologyMap R (incl X U) (mapsTo_incl_subtype U V) n) := by
   have := isIso_homologyMap_supPairMap R h n
   rw [relativeHomologyMap, pairMap_incl_factorisation, SSetPair.homologyMap_comp,
     SSetPair.homologyMap_comp, SSetPair.homologyMap_comp]
@@ -176,10 +180,10 @@ def excisionIso (h : interior U ∪ interior V = Set.univ) (n : ℕ) :
   @asIso _ _ _ _ _ (excision R h n)
 
 lemma excisionIso_hom (h : interior U ∪ interior V = Set.univ) (n : ℕ) :
-    (excisionIso R h n).hom = relativeHomologyMap R (incl X U) (mapsTo_incl U V) n := rfl
+    (excisionIso R h n).hom = relativeHomologyMap R (incl X U) (mapsTo_incl_subtype U V) n := rfl
 
 theorem excision_open (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) (n : ℕ) :
-    IsIso (relativeHomologyMap R (incl X U) (mapsTo_incl U V) n) :=
+    IsIso (relativeHomologyMap R (incl X U) (mapsTo_incl_subtype U V) n) :=
   excision R (by rwa [hU.interior_eq, hV.interior_eq]) n
 
 def excisionOpenIso (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ) (n : ℕ) :
@@ -198,7 +202,7 @@ lemma interior_compl_union_interior_of_closure_subset (hZ : closure Z ⊆ interi
   · exact Or.inl hx
 
 theorem excision_closed (hZ : closure Z ⊆ interior A) (n : ℕ) :
-    IsIso (relativeHomologyMap R (incl X Zᶜ) (mapsTo_incl Zᶜ A) n) :=
+    IsIso (relativeHomologyMap R (incl X Zᶜ) (mapsTo_incl_subtype Zᶜ A) n) :=
   excision R (interior_compl_union_interior_of_closure_subset Z A hZ) n
 
 def excisionClosedIso (hZ : closure Z ⊆ interior A) (n : ℕ) :
@@ -207,4 +211,4 @@ def excisionClosedIso (hZ : closure Z ⊆ interior A) (n : ℕ) :
 
 end excision
 
-end DifferentialGeometry.Topology.SingularPair
+end DifferentialGeometry.Topology.Homology.Relative

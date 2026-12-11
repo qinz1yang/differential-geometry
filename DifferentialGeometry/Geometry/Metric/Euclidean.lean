@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Completeness
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Metric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,8 +30,8 @@ omit [FiniteDimensional Real E] in
     euclideanMetric.inner x v w = inner Real v w := by
   rfl
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 theorem euclideanMetric_complete :
     RiemannianMetricComplete (I := 𝓘(Real, E)) (euclideanMetric (E := E)) := by
   let sourceEMetric : EMetricSpace E := inferInstance

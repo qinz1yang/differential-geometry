@@ -1,5 +1,39 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.FiniteMetric
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Flow
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric.Defs
+public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
+public import DifferentialGeometry.Geometry.Geodesic.Equation.FiniteMetric
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.MFDeriv.Curve
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.AddGroupWithTop
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+public section
 
 set_option autoImplicit false
 
@@ -13,16 +47,6 @@ namespace Bundle.ContMDiffRiemannianMetric
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def geodesicFlow {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (p : TangentBundle I M) (t : ℝ) : TangentBundle I M :=
-  maximalIntegralCurve g.geodesicSpray p t
-
-def geodesicFlowDomain {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
-    Set (TangentBundle I M × ℝ) :=
-  TauCeti.maximalIntegralCurveFlowDomain g.geodesicSpray
 
 omit [I.Boundaryless] in
 theorem mem_geodesicFlowDomain_zeroSection {n : ℕ∞ω}
@@ -51,7 +75,7 @@ theorem contMDiffOn_geodesicFlow (hr : 1 ≤ r) :
 omit [T2Space M] in
 theorem mem_geodesicFlowDomain_zero (hr : 1 ≤ r) (p : TangentBundle I M) :
     (p, 0) ∈ g.geodesicFlowDomain := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact zero_mem_maximalIntegralCurveInterval
     (g.contMDiff_geodesicSpray.of_le (by exact_mod_cast hr)).contMDiffAt
 
@@ -101,20 +125,17 @@ theorem hasMFDerivAt_geodesicFlow_proj (hr : 1 ≤ r) {p : TangentBundle I M} {t
       ContinuousLinearMap.comp_toSpanSingleton, g.mfderiv_proj_geodesicSpray]
   exact hproj.congr_mfderiv hder
 
-local instance : DifferentialGeometry.ContinuousDualEquiv E :=
-  IsCoercive.continuousDualEquivOfFiniteDimensional
-
 theorem hasDerivAt_geodesicFlow_chart
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 1 ≤ r) {p : TangentBundle I M} {t : ℝ}
     (ht : (p, t) ∈ g.geodesicFlowDomain) (q : TangentBundle I M)
     (hq : (g.geodesicFlow p t).proj ∈ (chartAt H q.proj).source) :
     HasDerivAt (fun s => extChartAt I.tangent q (g.geodesicFlow p s))
-      (DifferentialGeometry.MetricKoszul.metricSpray
-        (fun x => (g.inner ((extChartAt I q.proj).symm x) :
-          E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E) (F' := E)
-          (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E)
-            (mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E))
+      (DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.metricSpray
+        (fun x => (by exact g.inner ((extChartAt I q.proj).symm x) :
+          E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E' := E) (F' := E) (E'' := E) (F'' := E)
+          (by exact mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E)
+            (by exact mfderiv 𝓘(ℝ, E) I (extChartAt I q.proj).symm x : E →L[ℝ] E))
         (extChartAt I.tangent q (g.geodesicFlow p t))) t := by
   have hqT : g.geodesicFlow p t ∈ (chartAt (ModelProd H E) q).source := by
     simpa only [TangentBundle.mem_chart_source_iff] using hq
@@ -127,7 +148,6 @@ theorem hasDerivAt_geodesicFlow_chart
       (g.geodesicSpray (g.geodesicFlow p t))) t at hchart
   rwa [g.mfderiv_geodesicSpray_chart
     (le_add_of_nonneg_left (show (0 : ℕ∞ω) ≤ r from zero_le)) q (g.geodesicFlow p t) hq] at hchart
-
 
 end Bundle.ContMDiffRiemannianMetric
 

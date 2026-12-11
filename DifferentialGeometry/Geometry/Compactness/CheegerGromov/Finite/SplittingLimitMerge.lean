@@ -1,25 +1,23 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
-import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
+module
 
-/-!
-# The L-CONS merge: one subsequence, one limit, curvature sign and exact splitting
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualCurvatureBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
+public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-LFR15 (A:26086) and LFR16 (A:26159) need the conclusions of the L-CONS adapters (a) (coordinate
-pullback of the splittings `Φᵢ`), (b) (eventual curvature-derivative bounds) and (c) (`sec ≥ 0`
-from expanding-ball lower bounds) on ONE subsequence and ONE limit. No re-run of T0 is needed:
-* (a) already produces T0's package, the product `e : N ≃ᵢ F × W` and the coordinate convergence,
-  the latter along a further subsequence `χ`; T0's clauses are re-indexed by `χ`;
-* `sec ≥ 0` is a property of the limit metric, proved post hoc on T0's package
-  (`sectionalCurvature_nonneg_of_finite_comparison`);
-* eventual bounds become uniform ones (`exists_uniform_curvature_bound_of_eventual`);
-* a uniform diameter bound `D` on the residual factors passes to the factor limit `W`
-  (`PointedGHConverges.dist_le_of_uniform_bound`), which is then compact.
-
-* `exists_finite_cheeger_gromov_limit_with_nonneg_splitting` — the LFR15 merge (uniform bounds);
-* `exists_finite_cheeger_gromov_limit_with_compact_splitting` — the LFR16 merge (eventual bounds,
-  residual diameter `≤ D`; `W` compact with `diam W ≤ D`).
--/
+public section
 
 set_option autoImplicit false
 
@@ -28,19 +26,14 @@ noncomputable section
 open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.Integral.Measure GC.MetricGeometry
-open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian DifferentialGeometry.Geometry.Metric.Approximation
+open DifferentialGeometry.Geometry.Comparison
 
 universe u v w
 
-/-- **The LFR15 merge.** Under T0's hypotheses (uniform curvature-derivative bounds), the
-expanding-ball sectional lower bounds `sec ≥ -ηᵢ` on `B(pᵢ, Lᵢ)` (`ηᵢ → 0`, `Lᵢ → ∞`) and LFR15's
-splittings `Φᵢ` of the sources (errors `δᵢ → 0`), ONE subsequence `φ` and ONE limit `(N, G, q, j)`
-carry T0's package, `sec_G ≥ 0`, an exact product `e : N ≃ᵢ F × W` with `W` the pointed limit of
-the residual factors, and `(Φ_{φ i} ∘ jᵢ)_F → e_F` uniformly on bounded sets. -/
 theorem exists_finite_cheeger_gromov_limit_with_nonneg_splitting
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R)
@@ -56,13 +49,13 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_splitting
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ i, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
     {F : Type v} [MetricSpace F] [ProperSpace F] {a : F} {Z : ℕ → Type w}
     [∀ i, MetricSpace (Z i)] {b : ∀ i, Z i} {δ : ℕ → ℝ}
-    (Φ : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
@@ -84,7 +77,7 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_splitting
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin n))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -118,10 +111,6 @@ theorem exists_finite_cheeger_gromov_limit_with_nonneg_splitting
     fun R ε hε => hT.eventually (hdist R ε hε), fun a b ha hab => hT.eventually (hcov a b ha hab),
     hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord⟩
 
-/-- **The LFR16 merge.** Under T0's hypotheses with EVENTUAL ballwise curvature-derivative bounds,
-the expanding-ball lower bounds and LFR15's splittings with residual factors of diameter `≤ D`,
-ONE subsequence and ONE limit carry T0's package, `sec_G ≥ 0`, and an exact product
-`e : N ≃ᵢ F × W` with `W` COMPACT of diameter `≤ D`, tracked by the actual comparison maps. -/
 theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ)
@@ -137,13 +126,13 @@ theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
     (hvol : ∀ i, ENNReal.ofReal v ≤ riemannianVolumeMeasure 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       (X i) (g i) (riemannianBallOf (g i) (p i) r))
     (hcurv : ∀ R > 0, ∀ᶠ i in atTop, ∀ k ≤ K, ∀ y ∈ riemannianBallOf (g i) (p i) R,
-      curvDerivNorm k (g i) y ≤ A R)
+      Curvature.CurvatureOperator.Derivatives.curvDerivNorm k (g i) y ≤ A R)
     {η L : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) (hL : Tendsto L atTop atTop)
     (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
       SectionalBoundedBelowAt (g i) y (-η i))
     {F : Type v} [MetricSpace F] [ProperSpace F] {a : F} {Z : ℕ → Type w}
     [∀ i, MetricSpace (Z i)] {b : ∀ i, Z i} {δ : ℕ → ℝ}
-    (Φ : ∀ i, KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
+    (Φ : ∀ i, KleinerLottApproximation.KleinerLottApprox (p i) (WithLp.toLp 2 (a, b i)) (δ i))
     (hδ : Tendsto δ atTop (𝓝 0)) {D : ℝ} (hD : ∀ i, ∀ x y : Z i, dist x y ≤ D) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace (EuclideanSpace ℝ (Fin n)) N),
@@ -165,7 +154,7 @@ theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
         (∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source) ∧
         (∀ (x : N) (L' : Set (EuclideanSpace ℝ (Fin n))), IsCompact L' →
           L' ⊆ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).target →
-          MapCPConvergenceOn L' (K - 1)
+          Analysis.Calculus.MapConvergence.MapCPConvergenceOn L' (K - 1)
             (fun i => pullbackMetricCoefficients (g (φ i))
               ((j i : N → X (φ i)) ∘ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm))
             (chartCoeff G x)) ∧
@@ -191,8 +180,11 @@ theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
       (fun R _ => hA'pos R) g hmetric p hvol hA' hη hL hsec Φ hδ
   let := m
   have hdiam : ∀ x y : W, dist x y ≤ D := hzW.dist_le_of_uniform_bound (fun i => hD (φ i))
-  have hcpt : CompactSpace W := hzW.compactSpace_of_uniform_bound (fun i => hD (φ i))
+  have hcpt : CompactSpace W :=
+    Metric.compactSpace_iff_isBounded_univ.mpr
+      (Metric.isBounded_iff.mpr
+        ⟨D, fun x _ y _ => hzW.dist_le_of_uniform_bound (fun i => hD (φ i)) x y⟩)
   exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
     hcov, hsecG, W, m, w, hWp, hcpt, hdiam, hzW, e, he, hcoord⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
-import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
+public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -123,7 +127,7 @@ theorem exists_compact_isotopy_straightening_fiber_germ
     exact ⟨hz₀, hV₀⟩
   let g : ℂ → ℂ := fun z => f (A.symm z + z₀) - f z₀
   have hg : ContDiffOn ℝ ∞ g W :=
-    (hf.comp (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => hz.1)).sub
+    (hf.comp (A.symm.contDiff.add contDiff_const).contDiffOn (fun _ hz => by exact hz.1)).sub
       contDiffOn_const
   have hg0 : g 0 = 0 := by simp only [g, map_zero, zero_add, sub_self]
   have hgd : HasFDerivAt g (ContinuousLinearMap.id ℝ ℂ) 0 := by

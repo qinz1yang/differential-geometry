@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
-import DifferentialGeometry.Topology.LoopSpace.RadialProfile
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
+public import DifferentialGeometry.Topology.LoopSpace.RadialProfile
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 
 open Set Filter Function MeasureTheory Manifold Metric
-open DifferentialGeometry.Topology DifferentialGeometry.Analysis
+open DifferentialGeometry.Topology
 open scoped Topology ContDiff Manifold ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
@@ -14,9 +18,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-/-- The original-metric area of the relative phase pasting is the area of the same disk.
-The radial change is only Lipschitz, including at zero. The annular contribution is
-computed from the actual smooth curve and phase, not supplied as an assumption. -/
 theorem riemannianArea_relative_tracePhase_pasting
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {u F : ℂ → M} {Cu CF : ℝ≥0}
@@ -84,7 +85,7 @@ theorem riemannianArea_relative_tracePhase_pasting
   have hFi : IntegrableOn (riemannianAreaDensity g F) (closedBall (0 : ℂ) 1) :=
     integrableOn_riemannianAreaDensity_of_lipschitz g hF _
   have hhalfD : closedBall (0 : ℂ) (1 / 2) ⊆ closedBall (0 : ℂ) 1 :=
-    closedBall_subset_closedBall (by norm_num)
+    _root_.Metric.closedBall_subset_closedBall (by norm_num)
   have hshell : riemannianArea g A
       (closedBall (0 : ℂ) 1 \ closedBall (0 : ℂ) (1 / 2)) = 0 := by
     change (∫ z in closedBall (0 : ℂ) 1 \ closedBall (0 : ℂ) (1 / 2),

@@ -1,0 +1,101 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegional
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter DifferentialGeometry MeasureTheory
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff ENNReal NNReal Topology
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem regionalKappa_of_window_center {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 ≤ κ)
+    (hW : LocalKappaWindowAt F (fun _ => 0) A κ) :
+    ∃ T : ℝ, 0 < T ∧ ∀ n, let H := (F.tower.history n).toHistory;
+    ∀ (t₀ : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t₀).Carrier) (r : ℝ),
+      T ≤ (t₀ : ℝ) → 2 * r ^ 2 < (t₀ : ℝ) → hasSmallParabolicCurvature H t₀ p r →
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t₀) t₀) p r →
+      ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t₀), (aSeed : ℝ) = (t₀ : ℝ) - r ^ 2 →
+      ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t₀)
+        (H.activeStage_mono haT) p,
+      ∀ (j : Fin (F.tower.history n).eventCount)
+        (c : ((F.tower.history n).stage j.castSucc).Carrier)
+        (U : Set ((F.tower.history n).stage j.castSucc).Carrier) (a t ρ ρU : ℝ),
+        (t₀ : ℝ) - r ^ 2 / 2 ≤ a → t ≤ (t₀ : ℝ) → ρ < r / 100 →
+        (∀ (τ : Icc (0 : ℝ) H.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (F.tower.history n).time j.castSucc < τ → (τ : ℝ) < (F.tower.history n).time j.succ →
+          ∀ z ∈ U, ∀ zz cc : (H.stageAt τ).Carrier, HEq zz z → HEq cc c →
+            riemannianEDistOf (H.stageMetric (H.activeStage τ) τ) cc zz <
+              ENNReal.ofReal ρU) →
+        (∀ (τ : Icc (0 : ℝ) H.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (F.tower.history n).time j.castSucc < τ → (τ : ℝ) < (F.tower.history n).time j.succ →
+          ∀ (hav : aSeed ≤ τ) (hvt : τ ≤ t₀), ∀ cc : (H.stageAt τ).Carrier, HEq cc c →
+            riemannianEDistOf (H.stageMetric (H.activeStage τ) τ)
+                (seedTrace.point (H.activeStage τ) (H.activeStage_mono hav)
+                  (H.activeStage_mono hvt)) cc + ENNReal.ofReal ρU ≤
+              ENNReal.ofReal (A * r)) →
+        RegionalKappa (F.tower.history n) j U a t ρ κ := by
+  obtain ⟨T, hT, hK⟩ := hW
+  refine ⟨T, hT, ?_⟩
+  intro n H t₀ p r hTt hr hsmall hvol aSeed haT hclock seedTrace j c U a t ρ ρU ha ht hρ hUc
+    hdistV τ haτ hτt hs1 hs2 z hz zz hzz b hb hbρ hball
+  have hr0 : 0 < r := hsmall.1
+  have hav : aSeed ≤ τ := by
+    change (aSeed : ℝ) ≤ (τ : ℝ)
+    rw [hclock]
+    nlinarith
+  have hvt : τ ≤ t₀ := by
+    change (τ : ℝ) ≤ (t₀ : ℝ)
+    linarith
+  have hcc : HEq (cast (type_eq_of_heq hzz).symm c) c := cast_heq _ _
+  have hx := riemannianEDistOf_lt_of_add_le (H.stageMetric (H.activeStage τ) τ)
+    (hUc τ haτ hτt hs1 hs2 z hz zz _ hzz hcc) (hdistV τ haτ hτt hs1 hs2 hav hvt _ hcc)
+  have h := hK n t₀ p r hTt hr hsmall hvol aSeed haT hclock seedTrace τ hav hvt (by linarith)
+    zz hx b (by simpa using hb.le) (hbρ.trans_lt hρ) hball
+  rw [ENNReal.ofReal_mul hκ, ENNReal.ofReal_pow hb.le] at h
+  exact h
+
+theorem regionalKappa_of_window_center_half {P : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {A κ : ℝ} (hκ : 0 ≤ κ)
+    (hW : LocalKappaWindowAt F (fun _ => 0) A κ) :
+    ∃ T : ℝ, 0 < T ∧ ∀ n, let H := (F.tower.history n).toHistory;
+    ∀ (t₀ : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t₀).Carrier) (r : ℝ),
+      T ≤ (t₀ : ℝ) → 2 * r ^ 2 < (t₀ : ℝ) → hasSmallParabolicCurvature H t₀ p r →
+      ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ DifferentialGeometry.Geometry.Measure.ballVolume (H.stageMetric (H.activeStage t₀) t₀) p r →
+      ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t₀), (aSeed : ℝ) = (t₀ : ℝ) - r ^ 2 →
+      ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t₀)
+        (H.activeStage_mono haT) p,
+      ∀ (j : Fin (F.tower.history n).eventCount)
+        (c : ((F.tower.history n).stage j.castSucc).Carrier)
+        (U : Set ((F.tower.history n).stage j.castSucc).Carrier) (a t ρU : ℝ),
+        (t₀ : ℝ) - r ^ 2 / 2 ≤ a → t ≤ (t₀ : ℝ) →
+        (∀ (τ : Icc (0 : ℝ) H.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (F.tower.history n).time j.castSucc < τ → (τ : ℝ) < (F.tower.history n).time j.succ →
+          ∀ z ∈ U, ∀ zz cc : (H.stageAt τ).Carrier, HEq zz z → HEq cc c →
+            riemannianEDistOf (H.stageMetric (H.activeStage τ) τ) cc zz <
+              ENNReal.ofReal ρU) →
+        (∀ (τ : Icc (0 : ℝ) H.horizon), a ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
+          (F.tower.history n).time j.castSucc < τ → (τ : ℝ) < (F.tower.history n).time j.succ →
+          ∀ (hav : aSeed ≤ τ) (hvt : τ ≤ t₀), ∀ cc : (H.stageAt τ).Carrier, HEq cc c →
+            riemannianEDistOf (H.stageMetric (H.activeStage τ) τ)
+                (seedTrace.point (H.activeStage τ) (H.activeStage_mono hav)
+                  (H.activeStage_mono hvt)) cc + ENNReal.ofReal ρU ≤
+              ENNReal.ofReal (A * r)) →
+        RegionalKappa (F.tower.history n) j U a t (r / 200) κ := by
+  obtain ⟨T, hT, hK⟩ := regionalKappa_of_window_center hκ hW
+  refine ⟨T, hT, ?_⟩
+  intro n H t₀ p r hTt hr hsmall hvol aSeed haT hclock seedTrace j c U a t ρU ha ht hUc hdistV
+  have hr0 : 0 < r := hsmall.1
+  exact hK n t₀ p r hTt hr hsmall hvol aSeed haT hclock seedTrace j c U a t (r / 200) ρU ha ht
+    (by linarith) hUc hdistV
+
+end DifferentialGeometry.RicciFlow.LongTime

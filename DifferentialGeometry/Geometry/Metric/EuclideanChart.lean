@@ -1,13 +1,25 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Metric.LocalChartDistance
-import DifferentialGeometry.Topology.Manifold.ChartDifferential
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Metric.LocalChartDistance
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+public import DifferentialGeometry.Topology.Manifold.ChartDifferential
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -15,14 +27,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private def metricBasis (g : SmoothRiemannianMetric I M) (p : M) :
+def metricBasis (g : SmoothRiemannianMetric I M) (p : M) :
     Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I p) := by
-  exact (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g p).choose
+  exact (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g p).choose
 
 private theorem metricBasis_inner (g : SmoothRiemannianMetric I M) (p : M)
     (i j : Fin (Module.finrank ℝ E)) :
     g.inner p (metricBasis g p i) (metricBasis g p j) = if i = j then 1 else 0 :=
-  (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g p).choose_spec i j
+  (DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.exists_orthonormal_basis g p).choose_spec i j
 
 def metricEuclideanFrame (g : SmoothRiemannianMetric I M) (p : M) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) ≃L[ℝ] TangentSpace I p :=
@@ -45,16 +57,11 @@ theorem metricEuclideanFrame_inner (g : SmoothRiemannianMetric I M) (p : M)
   simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
 
-theorem metricEuclideanFrame_sqrt (g : SmoothRiemannianMetric I M) (p : M)
-    (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Real.sqrt (g.inner p (metricEuclideanFrame g p v) (metricEuclideanFrame g p v)) = ‖v‖ := by
-  rw [metricEuclideanFrame_inner, real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg v)]
-
 theorem metricEuclideanFrame_symm_norm (g : SmoothRiemannianMetric I M) (p : M)
     (v : TangentSpace I p) :
     ‖(metricEuclideanFrame g p).symm v‖ = Real.sqrt (g.inner p v v) := by
-  simpa only [ContinuousLinearEquiv.apply_symm_apply] using
-    (metricEuclideanFrame_sqrt g p ((metricEuclideanFrame g p).symm v)).symm
+  conv_rhs => rw [← ContinuousLinearEquiv.apply_symm_apply (metricEuclideanFrame g p) v]
+  rw [metricEuclideanFrame_inner, norm_eq_sqrt_real_inner]
 
 def metricChartEuclideanEquiv (g : SmoothRiemannianMetric I M) (p : M) :
     E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
@@ -143,7 +150,7 @@ theorem eventually_norm_fderiv_euclideanChartExpression_le
   have h3 := mul_le_mul_of_nonneg_left (hgback (metricEuclideanFrame g p v)) hK0
   have hlast : K * (K * Real.sqrt (g.inner p
       (metricEuclideanFrame g p v) (metricEuclideanFrame g p v))) = K ^ 2 * ‖v‖ := by
-    rw [metricEuclideanFrame_sqrt]
+    rw [metricEuclideanFrame_inner, real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg v)]
     ring
   exact h1.trans (h2.trans (h3.trans_eq hlast))
 

@@ -1,15 +1,17 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+public section
 
 set_option autoImplicit false
 
 open Set Filter Metric
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Splitting
 
 variable {X : Type*} [MetricSpace X]
 
@@ -70,4 +72,4 @@ theorem exists_isometry_of_two_sided_minimizing_segments [ProperSpace X]
   · rw [dist_comm (gamma s) (gamma t), hdist t s hts, Real.dist_eq,
       abs_of_nonneg (sub_nonneg.mpr hts)]
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Splitting

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.BoundaryGluing
-import DifferentialGeometry.Topology.Combinatorics.OrderedSpanningTree
+module
+
+public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+public import DifferentialGeometry.Topology.Combinatorics.OrderedSpanningTree
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,6 +15,7 @@ namespace BoundaryGluing
 
 variable {X : Type*} {ι : Type*} [TopologicalSpace X] [Finite ι]
 
+omit [Finite ι] in
 theorem rel_restrict_union_iff (G : BoundaryGluing X ι) (s t : Set ι) (x y : X) :
     (G.restrict (s ∪ t)).rel x y ↔ (G.restrict s).rel x y ∨ (G.restrict t).rel x y := by
   rw [rel_restrict_iff, rel_restrict_iff, rel_restrict_iff]
@@ -28,6 +33,7 @@ theorem rel_restrict_union_iff (G : BoundaryGluing X ι) (s t : Set ι) (x y : X
       · exact Or.inl h
       · exact Or.inr ⟨⟨i.1, Or.inr i.2⟩, hx, hy⟩
 
+omit [Finite ι] in
 theorem setoid_restrict_mono (G : BoundaryGluing X ι) {s t : Set ι} (h : s ⊆ t) :
     (G.restrict s).setoid ≤ (G.restrict t).setoid := by
   intro x y hxy
@@ -38,6 +44,7 @@ theorem setoid_restrict_mono (G : BoundaryGluing X ι) {s t : Set ι} (h : s ⊆
   · exact Or.inl hxy
   · exact Or.inr ⟨⟨i.1, h i.2⟩, hx, hy⟩
 
+omit [Finite ι] in
 theorem setoid_restrict_union (G : BoundaryGluing X ι) (s t : Set ι) :
     (G.restrict (s ∪ t)).setoid = (G.restrict s).setoid ⊔ (G.restrict t).setoid := by
   have hleft : (G.restrict s).setoid ≤ (G.restrict s).setoid ⊔ (G.restrict t).setoid :=
@@ -56,12 +63,14 @@ theorem setoid_restrict_union (G : BoundaryGluing X ι) (s t : Set ι) :
   · exact sup_le (G.setoid_restrict_mono Set.subset_union_left)
       (G.setoid_restrict_mono Set.subset_union_right)
 
+omit [Finite ι] in
 theorem rel_restrict_insert_iff (G : BoundaryGluing X ι) (s : Set ι) (i : ι) (x y : X) :
     (G.restrict (insert i s)).rel x y ↔ (G.restrict s).rel x y ∨ (G.restrict {i}).rel x y := by
   have h : insert i s = s ∪ ({i} : Set ι) := by
     rw [Set.insert_eq, Set.union_comm]
   rw [h, G.rel_restrict_union_iff]
 
+omit [Finite ι] in
 theorem setoid_restrict_insert (G : BoundaryGluing X ι) (s : Set ι) (i : ι) :
     (G.restrict (insert i s)).setoid =
       (G.restrict s).setoid ⊔ (G.restrict ({i} : Set ι)).setoid := by
@@ -69,6 +78,7 @@ theorem setoid_restrict_insert (G : BoundaryGluing X ι) (s : Set ι) (i : ι) :
     rw [Set.insert_eq, Set.union_comm]
   rw [h, G.setoid_restrict_union]
 
+omit [Finite ι] in
 theorem setoid_restrict_finset (G : BoundaryGluing X ι) (s : Finset ι) :
     (G.restrict (s : Set ι)).setoid = s.sup (fun i => (G.restrict ({i} : Set ι)).setoid) := by
   classical
@@ -83,11 +93,13 @@ section
 
 variable [DecidableEq ι]
 
+omit [Finite ι] in
 theorem setoid_restrict_list (G : BoundaryGluing X ι) (L : List ι) :
     (G.restrict (L.toFinset : Set ι)).setoid =
       L.toFinset.sup (fun i => (G.restrict ({i} : Set ι)).setoid) :=
   G.setoid_restrict_finset L.toFinset
 
+omit [Finite ι] in
 theorem setoid_restrict_append_singleton (G : BoundaryGluing X ι) (L : List ι) (i : ι) :
     (G.restrict ((L ++ [i]).toFinset : Set ι)).setoid =
       (G.restrict (L.toFinset : Set ι)).setoid ⊔ (G.restrict ({i} : Set ι)).setoid := by
@@ -98,6 +110,7 @@ theorem setoid_restrict_append_singleton (G : BoundaryGluing X ι) (L : List ι)
     tauto
   rw [hfin, Finset.coe_insert, G.setoid_restrict_insert]
 
+omit [Finite ι] in
 theorem setoid_restrict_take_succ (G : BoundaryGluing X ι) (L : List ι) (k : ℕ)
     (hk : k < L.length) :
     (G.restrict ((L.take (k + 1)).toFinset : Set ι)).setoid =
@@ -106,6 +119,7 @@ theorem setoid_restrict_take_succ (G : BoundaryGluing X ι) (L : List ι) (k : �
   rw [← List.take_concat_get' L k hk]
   exact G.setoid_restrict_append_singleton (L.take k) L[k]
 
+omit [Finite ι] in
 theorem foldl_sup_eq_restrict_list (G : BoundaryGluing X ι) (s : Set ι) (L : List ι) :
     L.foldl (fun acc i => acc ⊔ (G.restrict ({i} : Set ι)).setoid)
         (G.restrict s).setoid =
@@ -133,13 +147,16 @@ def stepSetoid : Setoid (Quotient (G.restrict s).setoid) :=
 def stepMap : Quotient (G.restrict s).setoid → Quotient (G.restrict (insert i s)).setoid :=
   Quot.mapRight (G.setoid_restrict_mono (Set.subset_insert i s))
 
+omit [Finite ι] in
 theorem stepMap_mk (x : X) :
     G.stepMap s i (Quotient.mk'' x) =
       (Quotient.mk'' x : Quotient (G.restrict (insert i s)).setoid) := rfl
 
+omit [Finite ι] in
 theorem continuous_stepMap : Continuous (G.stepMap s i) :=
   continuous_quot_map (G.setoid_restrict_mono (Set.subset_insert i s)) continuous_id
 
+omit [Finite ι] in
 theorem stepSetoid_iff (a b : Quotient (G.restrict s).setoid) :
     G.stepSetoid s i a b ↔ a = b ∨ ∃ x : X, x ∈ G.block i ∧
       Quotient.mk'' x = a ∧ Quotient.mk'' (G.flip i x) = b := by
@@ -178,6 +195,7 @@ def stepQuotientHomeomorph :
     Quotient (G.stepSetoid s i) ≃ₜ Quotient (G.restrict (insert i s)).setoid :=
   quotientQuotientHomeomorph (G.setoid_restrict_mono (Set.subset_insert i s))
 
+omit [Finite ι] in
 theorem stepSetoid_iff_block (a b : Quotient (G.restrict s).setoid) :
     G.stepSetoid s i a b ↔
       Relation.Map (G.restrict ({i} : Set ι)).rel

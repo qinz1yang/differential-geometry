@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Tensor.RSTensor.Defs
+module
 
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,75 +29,23 @@ lemma metric_inner_smul_self
 lemma metric_inner_cauchy_schwarz_sq
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     (g.inner x v w) ^ 2 ≤ g.inner x v v * g.inner x w w := by
-  classical
-  set a := g.inner x v v
-  set b := g.inner x w w
-  set c := g.inner x v w
-  have ha_nn : 0 ≤ a := by
-    rcases eq_or_ne v 0 with hv0 | hv0
-    · have heq : a = 0 := by change g.inner x v v = 0; rw [hv0]; simp
-      rw [heq]
-    · exact (g.pos x v hv0).le
-  have hb_nn : 0 ≤ b := by
-    rcases eq_or_ne w 0 with hw0 | hw0
-    · have heq : b = 0 := by change g.inner x w w = 0; rw [hw0]; simp
-      rw [heq]
-    · exact (g.pos x w hw0).le
-  have hquad : ∀ t : ℝ, 0 ≤ t * t * a + 2 * t * c + b := by
-    intro t
-    have hpos : 0 ≤ g.inner x (t • v + w) (t • v + w) := by
-      rcases eq_or_ne (t • v + w) 0 with hz | hnz
-      · have heqz : g.inner x (t • v + w) (t • v + w) = 0 := by rw [hz]; simp
-        rw [heqz]
-      · exact (g.pos x _ hnz).le
-    have h_expand : g.inner x (t • v + w) (t • v + w) =
-        t * t * a + 2 * t * c + b := by
-      have h1 : g.inner x (t • v + w) (t • v + w) =
-          g.inner x (t • v) (t • v + w) + g.inner x w (t • v + w) := by
-        rw [map_add (g.inner x), add_apply]
-      have h2 : g.inner x (t • v) (t • v + w) =
-          g.inner x (t • v) (t • v) + g.inner x (t • v) w :=
-        map_add (g.inner x (t • v)) (t • v) w
-      have h3 : g.inner x w (t • v + w) =
-          g.inner x w (t • v) + g.inner x w w :=
-        map_add (g.inner x w) (t • v) w
-      have h4 : g.inner x (t • v) (t • v) = t * (t * a) := by
-        rw [map_smul (g.inner x), smul_apply,
-          map_smul (g.inner x v), smul_eq_mul, smul_eq_mul]
-      have h5 : g.inner x (t • v) w = t * c := by
-        rw [map_smul (g.inner x), smul_apply, smul_eq_mul]
-      have h6 : g.inner x w (t • v) = t * c := by
-        rw [map_smul (g.inner x w), smul_eq_mul, g.symm x w v]
-      rw [h1, h2, h3, h4, h5, h6]
-      ring
-    rw [h_expand] at hpos
-    exact hpos
-  rcases lt_or_eq_of_le ha_nn with ha_pos | ha_zero
-  · have hroot := hquad (-c / a)
-    have hsimp : -c / a * (-c / a) * a + 2 * (-c / a) * c + b = b - c^2 / a := by
-      field_simp
-      ring
-    rw [hsimp] at hroot
-    have hcsa : c ^ 2 / a ≤ b := by linarith
-    have h1 : c ^ 2 = a * (c ^ 2 / a) := by field_simp
-    rw [h1]
-    exact mul_le_mul_of_nonneg_left hcsa ha_nn
-  · have ha_eq : a = 0 := ha_zero.symm
-    have hv_zero : v = 0 := by
-      by_contra hne
-      exact (lt_irrefl (0 : ℝ)) (ha_eq ▸ g.pos x v hne)
-    have hc_eq : c = 0 := by
-      change g.inner x v w = 0
-      rw [hv_zero]; simp
-    rw [hc_eq, ha_eq]
-    simp
+  let : InnerProductSpace.Core ℝ (TangentSpace I x) :=
+    g.toRiemannianMetric.toCore x
+  have h := InnerProductSpace.Core.inner_mul_inner_self_le (𝕜 := ℝ)
+    (F := TangentSpace I x) v w
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, RCLike.re_to_real,
+    RCLike.re_to_real] at h
+  change |g.inner x v w| * |g.inner x w v| ≤
+    g.inner x v v * g.inner x w w at h
+  rw [g.symm x w v] at h
+  rwa [← sq_abs, sq]
 
 lemma abs_metric_inner_le_sqrt_metric_quadratic
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
   have ha_nn : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g x v
   have hb_nn : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) (M := M) g x w
-  have hCS_sq := metric_inner_cauchy_schwarz_sq (I := I) (M := M) g x v w
+  have hCS_sq := _root_.DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq (I := I) (M := M) g x v w
   have h_abs_sq : |g.inner x v w| ^ 2 ≤ g.inner x v v * g.inner x w w := by
     rw [sq_abs]; exact hCS_sq
   have hsqrt_mul : Real.sqrt (g.inner x v v * g.inner x w w) =
@@ -106,6 +58,24 @@ lemma abs_metric_inner_le_sqrt_metric_quadratic
     exact Real.sqrt_le_sqrt h_abs_sq
   rw [hsqrt_mul] at h_le_sqrt
   exact h_le_sqrt
+
+lemma sqrt_inner_sub_lt_of_one_add_inner_lt_finite {n : ℕ∞ω}
+    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
+    (x : M) {v v' w : TangentSpace I x} {c : ℝ}
+    (hv : g.inner x v v = 1) (hv' : g.inner x v' v' = 1) (hw : g.inner x w w = 1)
+    (h : 1 + g.inner x v w < c) (h' : 1 + g.inner x v' w < c) :
+    Real.sqrt (g.inner x (v - v') (v - v')) < 2 * Real.sqrt (2 * c) := by
+  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+      (E := fun y : M => TangentSpace I y) x
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
+  have hn (z : TangentSpace I x) (hz : g.inner x z z = 1) : ‖z‖ = 1 := by
+    rw [norm_eq_sqrt_real_inner]
+    exact (congrArg Real.sqrt hz).trans Real.sqrt_one
+  have hk := Analysis.norm_sub_lt_of_one_add_inner_lt (hn v hv) (hn v' hv') (hn w hw) h h'
+  rwa [norm_eq_sqrt_real_inner] at hk
 
 lemma gNorm_add_le
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
@@ -134,9 +104,9 @@ lemma gNorm_add_le
 noncomputable def metricInnerOpNorm
     (g : SmoothRiemannianMetric I M) (x : M) : ℝ :=
   letI : NormedAddCommGroup (TangentSpace I x) :=
-    DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup x
+    DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup x
   letI : NormedSpace ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace x
+    DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace x
   ContinuousLinearMap.opNorm (g.inner x)
 
 lemma metricInnerOpNorm_nonneg
@@ -144,17 +114,6 @@ lemma metricInnerOpNorm_nonneg
     0 ≤ metricInnerOpNorm (I := I) (M := M) g x := by
   unfold metricInnerOpNorm
   exact ContinuousLinearMap.opNorm_nonneg _
-
-lemma abs_metric_inner_le_metricInnerOpNorm
-    (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
-    |g.inner x v w| ≤ metricInnerOpNorm (I := I) (M := M) g x * ‖v‖ * ‖w‖ := by
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup x
-  let : NormedSpace ℝ (TangentSpace I x) :=
-    DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace x
-  have h := ContinuousLinearMap.le_opNorm₂ (g.inner x) v w
-  change |g.inner x v w| ≤ ContinuousLinearMap.opNorm (g.inner x) * ‖v‖ * ‖w‖
-  rwa [Real.norm_eq_abs] at h
 
 end SmoothRiemannianMetric
 end DifferentialGeometry

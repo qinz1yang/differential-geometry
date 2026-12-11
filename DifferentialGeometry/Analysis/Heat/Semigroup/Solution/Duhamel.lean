@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,18 +13,19 @@ open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace HeatEquation
+namespace DifferentialGeometry.Analysis.Heat.Semigroup.Solution
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Spectral.Scalar
+open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -502,16 +508,34 @@ noncomputable def mildSolution
   heatSemigroup (I := I) (M := M) g t u_0 +
     ∫ s in (0 : ℝ)..t, heatSemigroup (I := I) (M := M) g (t - s) (f s)
 
+private theorem mildSolution_eq_duhamel
+    (g : SmoothRiemannianMetric I M)
+    (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (t : ℝ) :
+    mildSolution (I := I) (M := M) g u_0 f t =
+      duhamel (abstractSpectralBoundedC0Semigroup
+        (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+        (fun i => lambda_nonneg (I := I) (M := M) (g := g) i)) u_0 f t := by
+  let b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
+  let hlam : ∀ i, 0 ≤ EigenIdx.lambda (I := I) (M := M) (g := g) i :=
+    fun i => lambda_nonneg (I := I) (M := M) (g := g) i
+  change heatSemigroup (I := I) (M := M) g t u_0 +
+      ∫ s in (0 : ℝ)..t, heatSemigroup (I := I) (M := M) g (t - s) (f s) =
+    duhamel (abstractSpectralBoundedC0Semigroup b hlam) u_0 f t
+  unfold duhamel
+  rfl
+
 @[simp]
 theorem mildSolution_zero
     (g : SmoothRiemannianMetric I M)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     mildSolution (I := I) (M := M) g u_0 f 0 = u_0 := by
-  unfold mildSolution
-  rw [intervalIntegral.integral_same, add_zero]
-  rw [heatSemigroup_zero (I := I) (M := M) g]
-  rfl
+  rw [mildSolution_eq_duhamel (I := I) (M := M) g u_0 f 0]
+  exact duhamel_zero (abstractSpectralBoundedC0Semigroup
+    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+    (fun i => lambda_nonneg (I := I) (M := M) (g := g) i)) u_0 f
 
 private lemma integrable_heatSemigroup_apply_f
     (g : SmoothRiemannianMetric I M)
@@ -520,10 +544,12 @@ private lemma integrable_heatSemigroup_apply_f
     IntervalIntegrable
       (fun s : ℝ => heatSemigroup (I := I) (M := M) g (t - s) (f s))
       MeasureTheory.volume 0 t := by
-  have h_cont := heatSemigroup_apply_f_continuous (I := I) (M := M) g hf t
-  have h_uIcc : Set.uIcc (0 : ℝ) t = Set.Icc 0 t := Set.uIcc_of_le ht
-  rw [← h_uIcc] at h_cont
-  exact h_cont.intervalIntegrable
+  let S := abstractSpectralBoundedC0Semigroup
+    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+    (fun i => lambda_nonneg (I := I) (M := M) (g := g) i)
+  convert duhamel_integrable S hf ht using 1
+  funext s
+  rfl
 
 theorem mildSolution_add_initial
     (g : SmoothRiemannianMetric I M)
@@ -617,167 +643,20 @@ private noncomputable def clippedKernel
     (t s : ℝ) : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
   heatSemigroup (I := I) (M := M) g (max 0 (t - s)) (f s)
 
-private lemma continuous_clippedKernel
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : Continuous f) :
-    Continuous
-      (Function.uncurry (clippedKernel (I := I) (M := M) g f)) := by
-  refine continuous_iff_continuousAt.mpr (fun ⟨t₀, s₀⟩ => ?_)
-  set τ₀ : ℝ := max 0 (t₀ - s₀) with hτ₀_def
-  have hτ₀_nn : 0 ≤ τ₀ := le_max_left _ _
-  set K : ℝ × ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Function.uncurry (clippedKernel (I := I) (M := M) g f) with hK_def
-  have h_bound : ∀ p : ℝ × ℝ,
-      ‖K p - K (t₀, s₀)‖ ≤
-        ‖f p.2 - f s₀‖ +
-        ‖heatSemigroup (I := I) (M := M) g (max 0 (p.1 - p.2)) (f s₀) -
-          heatSemigroup (I := I) (M := M) g τ₀ (f s₀)‖ := by
-    rintro ⟨t, s⟩
-    have hτ_nn : 0 ≤ max 0 (t - s) := le_max_left _ _
-    have h_decomp : K (t, s) - K (t₀, s₀) =
-        heatSemigroup (I := I) (M := M) g (max 0 (t - s)) (f s - f s₀) +
-        (heatSemigroup (I := I) (M := M) g (max 0 (t - s)) (f s₀) -
-          heatSemigroup (I := I) (M := M) g τ₀ (f s₀)) := by
-      change heatSemigroup (I := I) (M := M) g (max 0 (t - s)) (f s) -
-            heatSemigroup (I := I) (M := M) g τ₀ (f s₀) = _
-      rw [(heatSemigroup (I := I) (M := M) g (max 0 (t - s))).map_sub]
-      abel
-    rw [h_decomp]
-    have h_norm_sum :=
-      norm_add_le
-        (heatSemigroup (I := I) (M := M) g (max 0 (t - s)) (f s - f s₀))
-        (heatSemigroup (I := I) (M := M) g (max 0 (t - s)) (f s₀) -
-          heatSemigroup (I := I) (M := M) g τ₀ (f s₀))
-    have h_first_bound :
-        ‖heatSemigroup (I := I) (M := M) g (max 0 (t - s)) (f s - f s₀)‖ ≤
-          ‖f s - f s₀‖ := by
-      have h_op := heatSemigroup_opNorm_le_one (I := I) (M := M) g hτ_nn
-      have h_le := ContinuousLinearMap.le_opNorm
-        (heatSemigroup (I := I) (M := M) g (max 0 (t - s))) (f s - f s₀)
-      have h_nn : 0 ≤ ‖f s - f s₀‖ := norm_nonneg _
-      calc ‖heatSemigroup (I := I) (M := M) g (max 0 (t - s)) (f s - f s₀)‖
-          ≤ ‖heatSemigroup (I := I) (M := M) g (max 0 (t - s))‖ *
-              ‖f s - f s₀‖ := h_le
-        _ ≤ 1 * ‖f s - f s₀‖ := mul_le_mul_of_nonneg_right h_op h_nn
-        _ = ‖f s - f s₀‖ := one_mul _
-    linarith [h_norm_sum]
-  have h_rhs_to_zero :
-      Tendsto (fun p : ℝ × ℝ =>
-          ‖f p.2 - f s₀‖ +
-          ‖heatSemigroup (I := I) (M := M) g (max 0 (p.1 - p.2)) (f s₀) -
-            heatSemigroup (I := I) (M := M) g τ₀ (f s₀)‖)
-        (𝓝 (t₀, s₀)) (𝓝 0) := by
-    have h_f_compose :
-        Tendsto (fun p : ℝ × ℝ => f p.2) (𝓝 (t₀, s₀)) (𝓝 (f s₀)) :=
-      hf.continuousAt.tendsto.comp continuous_snd.continuousAt.tendsto
-    have h_term1 :
-        Tendsto (fun p : ℝ × ℝ => ‖f p.2 - f s₀‖) (𝓝 (t₀, s₀)) (𝓝 0) := by
-      have h_diff : Tendsto (fun p : ℝ × ℝ => f p.2 - f s₀)
-          (𝓝 (t₀, s₀)) (𝓝 0) := by
-        have := h_f_compose.sub (tendsto_const_nhds (x := f s₀))
-        simpa using this
-      have := h_diff.norm
-      simpa using this
-    have h_max_cont : Continuous (fun p : ℝ × ℝ => max 0 (p.1 - p.2)) := by
-      have h_sub : Continuous (fun p : ℝ × ℝ => p.1 - p.2) :=
-        continuous_fst.sub continuous_snd
-      exact continuous_const.max h_sub
-    have h_max_to_τ₀ :
-        Tendsto (fun p : ℝ × ℝ => max 0 (p.1 - p.2)) (𝓝 (t₀, s₀)) (𝓝 τ₀) :=
-      h_max_cont.continuousAt
-    have h_max_into_Ici :
-        ∀ᶠ p : ℝ × ℝ in 𝓝 (t₀, s₀), max 0 (p.1 - p.2) ∈ Set.Ici (0 : ℝ) :=
-      Eventually.of_forall (fun _ => Set.mem_Ici.mpr (le_max_left _ _))
-    have h_max_to_τ₀_within :
-        Tendsto (fun p : ℝ × ℝ => max 0 (p.1 - p.2))
-          (𝓝 (t₀, s₀)) (𝓝[Set.Ici (0 : ℝ)] τ₀) := by
-      rw [tendsto_nhdsWithin_iff]
-      exact ⟨h_max_to_τ₀, h_max_into_Ici⟩
-    have h_strong :=
-      heatSemigroup_continuous_on_nonneg (I := I) (M := M) g (f s₀) τ₀
-        (Set.mem_Ici.mpr hτ₀_nn)
-    have h_compose :
-        Tendsto (fun p : ℝ × ℝ =>
-            heatSemigroup (I := I) (M := M) g (max 0 (p.1 - p.2)) (f s₀))
-          (𝓝 (t₀, s₀))
-          (𝓝 (heatSemigroup (I := I) (M := M) g τ₀ (f s₀))) :=
-      h_strong.tendsto.comp h_max_to_τ₀_within
-    have h_term2 :
-        Tendsto (fun p : ℝ × ℝ =>
-            ‖heatSemigroup (I := I) (M := M) g (max 0 (p.1 - p.2)) (f s₀) -
-              heatSemigroup (I := I) (M := M) g τ₀ (f s₀)‖)
-          (𝓝 (t₀, s₀)) (𝓝 0) := by
-      have h_diff : Tendsto (fun p : ℝ × ℝ =>
-          heatSemigroup (I := I) (M := M) g (max 0 (p.1 - p.2)) (f s₀) -
-            heatSemigroup (I := I) (M := M) g τ₀ (f s₀))
-          (𝓝 (t₀, s₀)) (𝓝 0) := by
-        have := h_compose.sub
-          (tendsto_const_nhds (x := heatSemigroup (I := I) (M := M) g τ₀ (f s₀)))
-        simpa using this
-      have := h_diff.norm
-      simpa using this
-    have := h_term1.add h_term2
-    simpa using this
-  have h_diff_to_zero :
-      Tendsto (fun p : ℝ × ℝ => K p - K (t₀, s₀)) (𝓝 (t₀, s₀)) (𝓝 0) :=
-    squeeze_zero_norm h_bound h_rhs_to_zero
-  have h_target :
-      Tendsto K (𝓝 (t₀, s₀)) (𝓝 (K (t₀, s₀))) := by
-    have h_added := h_diff_to_zero.add (tendsto_const_nhds (x := K (t₀, s₀)))
-    simpa using h_added
-  exact h_target
-
 theorem mildSolution_continuous
     (g : SmoothRiemannianMetric I M)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (hf : Continuous f) :
     ContinuousOn (mildSolution (I := I) (M := M) g u_0 f) (Set.Ici (0 : ℝ)) := by
-  have h_first_cont :=
-    heatSemigroup_continuous_on_nonneg (I := I) (M := M) g u_0
-  have h_clip_eq : ∀ t : ℝ, 0 ≤ t →
-      mildSolution (I := I) (M := M) g u_0 f t =
-        heatSemigroup (I := I) (M := M) g t u_0 +
-          ∫ s in (0 : ℝ)..t, clippedKernel (I := I) (M := M) g f t s := by
-    intro t ht
-    unfold mildSolution
-    congr 1
-    apply intervalIntegral.integral_congr
-    intro s hs
-    rw [Set.uIcc_of_le ht] at hs
-    have h_t_minus_s_nn : 0 ≤ t - s := sub_nonneg.mpr hs.2
-    change heatSemigroup (I := I) (M := M) g (t - s) (f s) =
-      clippedKernel (I := I) (M := M) g f t s
-    unfold clippedKernel
-    rw [max_eq_right h_t_minus_s_nn]
-  have h_kernel_cont := continuous_clippedKernel (I := I) (M := M) g hf
-  have h_int_cont :
-      Continuous (fun t : ℝ =>
-        ∫ s in (0 : ℝ)..t, clippedKernel (I := I) (M := M) g f t s) := by
-    have h := intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
-      (μ := MeasureTheory.volume) (a₀ := (0 : ℝ))
-      (f := clippedKernel (I := I) (M := M) g f) h_kernel_cont
-      (s := id) (continuous_id)
-    exact h
-  intro t₀ ht₀
-  have h_t₀_nn : 0 ≤ t₀ := Set.mem_Ici.mp ht₀
-  have h_clipped_cont : ContinuousWithinAt
-      (fun t : ℝ =>
-        heatSemigroup (I := I) (M := M) g t u_0 +
-          ∫ s in (0 : ℝ)..t, clippedKernel (I := I) (M := M) g f t s)
-      (Set.Ici (0 : ℝ)) t₀ := by
-    have h1 := h_first_cont t₀ ht₀
-    have h2 : ContinuousWithinAt (fun t : ℝ =>
-        ∫ s in (0 : ℝ)..t, clippedKernel (I := I) (M := M) g f t s)
-        (Set.Ici (0 : ℝ)) t₀ := h_int_cont.continuousWithinAt
-    exact h1.add h2
-  apply h_clipped_cont.congr_of_eventuallyEq
-  · rw [Filter.eventuallyEq_iff_exists_mem]
-    refine ⟨Set.Ici (0 : ℝ), self_mem_nhdsWithin, ?_⟩
-    intro t ht
-    exact h_clip_eq t (Set.mem_Ici.mp ht)
-  · exact h_clip_eq t₀ h_t₀_nn
+  let S := abstractSpectralBoundedC0Semigroup
+    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
+    (fun i => lambda_nonneg (I := I) (M := M) (g := g) i)
+  have hsol : mildSolution (I := I) (M := M) g u_0 f = duhamel S u_0 f := by
+    funext t
+    exact mildSolution_eq_duhamel (I := I) (M := M) g u_0 f t
+  rw [hsol]
+  exact duhamel_continuousOn S u_0 hf
 
 theorem mildSolution_zero_forcing
     (g : SmoothRiemannianMetric I M)
@@ -799,8 +678,8 @@ theorem mildSolution_zero_forcing
     rw [h_eq, intervalIntegral.integral_zero]
   rw [h_zero_int, add_zero]
 
-end HeatEquation
-end Analysis
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Heat.Semigroup.Solution
 
 end

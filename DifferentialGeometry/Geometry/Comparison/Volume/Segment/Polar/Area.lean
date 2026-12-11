@@ -1,7 +1,135 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Density
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.Intrinsic
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+public import DifferentialGeometry.Analysis.Integration.Measure.AreaFormula
+
+@[expose] public section
+
+section
+
+
+noncomputable section
+
+open Set Function Filter Bundle Manifold MeasureTheory
+open scoped Topology Manifold ContDiff ENNReal Matrix
+
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar
+
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
+variable [riemannianBundle : RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
+
+omit riemannianBundle
+  [NeZero (Module.finrank ℝ E)]
+  [CompleteSpace E]
+  [I.Boundaryless]
+  [T2Space M]
+  [T2Space (TangentBundle I M)]
+  [SigmaCompactSpace M] in
+theorem mfderiv_chartBasis
+    (f : E → M) {w : E} (hf : MDifferentiableAt 𝓘(ℝ, E) I f w)
+    (y₀ : M) (hx : f w ∈ (trivializationAt E (TangentSpace I) y₀).baseSet)
+    (i : Fin (Module.finrank ℝ E)) :
+    mfderiv 𝓘(ℝ, E) I f w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) =
+      ∑ k, (LinearMap.toMatrix (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E)
+            (fderiv ℝ (fun u : E => extChartAt I y₀ (f u)) w).toLinearMap) k i •
+        DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) y₀ k (f w) := by
+  exact DifferentialGeometry.Geometry.Coordinates.Frame.mfderiv_chartModelBasis_eq_sum
+    (I := I) f hf y₀ hx i
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit riemannianBundle
+  [NeZero (Module.finrank ℝ E)]
+  [CompleteSpace E]
+  [I.Boundaryless]
+  [T2Space M]
+  [T2Space (TangentBundle I M)]
+  [SigmaCompactSpace M] in
+theorem gramDiff_det
+    (g : SmoothRiemannianMetric I M)
+    (f : E → M) {w : E} (hf : MDifferentiableAt 𝓘(ℝ, E) I f w)
+    (y₀ : M) (hx : f w ∈ (trivializationAt E (TangentSpace I) y₀).baseSet) :
+    (Matrix.of fun i j =>
+        g.inner (f w) (mfderiv 𝓘(ℝ, E) I f w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+          (mfderiv 𝓘(ℝ, E) I f w ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j))).det =
+      (fderiv ℝ (fun u : E => extChartAt I y₀ (f u)) w).det ^ 2
+        * (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix g y₀ (f w)).det := by
+  exact Analysis.Integration.Measure.Parametric.paramGramMatrix_det_eq_sq_det_mul (I := I) g f hf y₀ hx
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
+omit [CompleteSpace E]
+  [T2Space (TangentBundle I M)] in
+theorem exp_density_curve
+    [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
+    (x : M) (v : E) (y₀ : M)
+    (hy : expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from v)
+      ∈ (chartAt H y₀).source) :
+    Analysis.Integration.Measure.Chart.chartDensity g y₀
+          (expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from v))
+        * |(fderiv ℝ (fun b : E => extChartAt I y₀
+            (expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from b))) v).det|
+      = curveDensity (I := I) g
+          (intrinsicGeodesic (I := I) g hEnorm x (show TangentSpace I x from v))
+          (fun (i : Fin (Module.finrank ℝ E)) (t : ℝ) =>
+            Exponential.Variation.intrinsicJacobi g hEnorm x (show TangentSpace I x from v)
+              (show TangentSpace I x from (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) t) 1 := by
+  classical
+  set F : E → M := fun b : E =>
+    expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from b) with hF
+  have hFdiff : MDifferentiableAt 𝓘(ℝ, E) I F v :=
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm x).contMDiffAt.mdifferentiableAt (by decide)
+  have hxbase : F v ∈ (trivializationAt E (TangentSpace I) y₀).baseSet := by
+    rw [trivializationAt_baseSet_eq_chartAt_source (I := I) y₀]
+    exact hy
+  have hcol : ∀ i : Fin (Module.finrank ℝ E),
+      Exponential.Variation.intrinsicJacobi g hEnorm x (show TangentSpace I x from v)
+          (show TangentSpace I x from (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) 1
+        = mfderiv 𝓘(ℝ, E) I F v ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i) := by
+    intro i
+    exact Exponential.Variation.intrinsic_jacobi_one (I := I) g hEnorm x v ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i)
+  have hgram :
+      curveGram (I := I) g
+          (intrinsicGeodesic (I := I) g hEnorm x (show TangentSpace I x from v))
+          (fun (i : Fin (Module.finrank ℝ E)) (t : ℝ) =>
+            Exponential.Variation.intrinsicJacobi g hEnorm x (show TangentSpace I x from v)
+              (show TangentSpace I x from (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) t) 1
+        = Matrix.of fun i j =>
+            g.inner (F v) (mfderiv 𝓘(ℝ, E) I F v ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) i))
+              (mfderiv 𝓘(ℝ, E) I F v ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) j)) := by
+    ext i j
+    simp only [curveGram, Matrix.of_apply]
+    rw [hcol i, hcol j]
+    rfl
+  rw [curveDensity, hgram, gramDiff_det (I := I) g F hFdiff y₀ hxbase,
+    Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
+  rw [Analysis.Integration.Measure.Chart.chartDensity]
+  ring
+
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar
+
+end
+
+end
 
 set_option autoImplicit false
 
@@ -10,11 +138,11 @@ noncomputable section
 open Set Function Filter Bundle Manifold MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -27,11 +155,11 @@ variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 def expJacobianDensity
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -42,38 +170,37 @@ def expJacobianDensity
   curveDensity (I := I) g
     (intrinsicGeodesic (I := I) g hEnorm x (show TangentSpace I x from v))
     (fun (i : Fin (Module.finrank ℝ E)) (t : ℝ) =>
-      intrinsicJacobi g hEnorm x (show TangentSpace I x from v)
-        (show TangentSpace I x from (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) t) 1
+      Exponential.Variation.intrinsicJacobi g hEnorm x (show TangentSpace I x from v)
+        (show TangentSpace I x from (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) t) 1
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem expJacobianDensity_eq_paramDensity
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
+    (g : SmoothRiemannianMetric I M) (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) g)
     (p : M) (v : E) :
     expJacobianDensity (I := I) g hEnorm p v =
-      paramDensity (I := I) g (fun w : E => expMapIntrinsic (I := I) g hEnorm p w) v := by
-  have hdom : (show TangentSpace I p from v) ∈ expDomain (I := I) g p := by
-    rw [expDomain_eq_univ_of_completeSpace g hEnorm p]
+      Analysis.Integration.Measure.Parametric.paramDensity (I := I) g (fun w : E => expMapIntrinsic (I := I) g hEnorm p w) v := by
+  have hdom : (show TangentSpace I p from v) ∈ Exponential.expDomain (I := I) g p := by
+    rw [Exponential.Intrinsic.expDomain_eq_univ_of_completeSpace g hEnorm p]
     exact mem_univ _
-  have h := paramDensity_expMap_eq_curveDensity (I := I) g p v hdom
-  rw [expMap_eq_expMapIntrinsic g hEnorm p] at h
+  have h := Exponential.paramDensity_expMap_eq_curveDensity (I := I) g p v hdom
+  rw [Exponential.Intrinsic.expMap_eq_expMapIntrinsic g hEnorm p] at h
   rw [h]
   unfold expJacobianDensity
-  have hcurve : radialCurve (I := I) g p v =
+  have hcurve : Exponential.radialCurve (I := I) g p v =
       intrinsicGeodesic (I := I) g hEnorm p v :=
-    radialCurve_eq_intrinsicGeodesic g hEnorm p v
+    Exponential.Intrinsic.radialCurve_eq_intrinsicGeodesic g hEnorm p v
   rw [hcurve]
   congr 1
   funext i t
   exact congrArg (fun z : TangentBundle I M => (z.snd : E))
-    (congrFun (intrinsicJacobi_eq_radialJacobiField g hEnorm p v (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) t)
+    (congrFun (Exponential.Variation.intrinsicJacobi_eq_radialJacobiField g hEnorm p v (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E i)) t)
 
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 private theorem pou_term_exp_eq
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -89,7 +216,7 @@ private theorem pou_term_exp_eq
       (fun b : E => expMapIntrinsic (I := I) g hEnorm x
         (show TangentSpace I x from b)) K)
     (α : M) :
-    ((chartLocalMeasure (I := I) g α).withDensity
+    ((Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g α).withDensity
         (fun y : M => ENNReal.ofReal (chartAtlasPOU I M α y)))
         ((fun b : E => expMapIntrinsic (I := I) g hEnorm x
           (show TangentSpace I x from b)) '' K)
@@ -98,7 +225,7 @@ private theorem pou_term_exp_eq
             (expMapIntrinsic (I := I) g hEnorm x
               (show TangentSpace I x from v)))
             * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
   classical
   set Fmap : E → M :=
     fun b => expMapIntrinsic (I := I) g hEnorm x
@@ -107,7 +234,7 @@ private theorem pou_term_exp_eq
   set Uα : Set E := Fmap ⁻¹' S with hUα
   set Kα : Set E := K ∩ Uα with hKα
   have hFcont : Continuous Fmap :=
-    (intrinsicFiber_smooth (I := I) g hEnorm x).continuous
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm x).continuous
   have hUαopen : IsOpen Uα :=
     (chartAt H α).open_source.preimage hFcont
   have hKαmeas : MeasurableSet Kα :=
@@ -121,12 +248,12 @@ private theorem pou_term_exp_eq
   set Wα : E → ℝ≥0∞ :=
     (extChartAt I α).target.piecewise
       (fun q => ENNReal.ofReal
-        (chartDensity g α ((extChartAt I α).symm q)
+        (Analysis.Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm q)
           * chartAtlasPOU I M α ((extChartAt I α).symm q))) 0 with hWα
   have hFmapeq : ∀ w : E, Fmap w =
       expMapIntrinsic (I := I) g hEnorm x
         (show TangentSpace I x from w) := fun _ => rfl
-  have hcdnn : ∀ y : M, (0 : ℝ) ≤ chartDensity g α y :=
+  have hcdnn : ∀ y : M, (0 : ℝ) ≤ Analysis.Integration.Measure.Chart.chartDensity g α y :=
     fun _ => Real.sqrt_nonneg _
   have hpw : ∀ w ∈ Uα, fα w = extChartAt I α (Fmap w) :=
     fun w hw => by
@@ -134,7 +261,7 @@ private theorem pou_term_exp_eq
       exact Set.piecewise_eq_of_mem _ _ _ hw
   have hWpw : ∀ q ∈ (extChartAt I α).target,
       Wα q = ENNReal.ofReal
-        (chartDensity g α ((extChartAt I α).symm q)
+        (Analysis.Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm q)
           * chartAtlasPOU I M α ((extChartAt I α).symm q)) :=
     fun q hq => by
       rw [hWα]
@@ -146,7 +273,7 @@ private theorem pou_term_exp_eq
     have hFvS : Fmap v ∈ S := hvUα
     have hcd :
         ContDiffAt ℝ ∞ (fun b => extChartAt I α (Fmap b)) v :=
-      expChart_contDiffAt (I := I) g hEnorm x v α hFvS
+      Exponential.Smoothness.AwayFromZero.expChart_contDiffAt (I := I) g hEnorm x v α hFvS
     have hHF :
         HasFDerivAt (fun b => extChartAt I α (Fmap b))
           (fα' v) v :=
@@ -182,7 +309,7 @@ private theorem pou_term_exp_eq
       (chartAtlasPOU I M α).contMDiff.continuous.measurable
   have hHeq : ∀ p ∈ (extChartAt I α).target,
       ENNReal.ofReal
-          (chartDensity g α ((extChartAt I α).symm p))
+          (Analysis.Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm p))
         * (Fmap '' K).indicator
             (fun y : M => ENNReal.ofReal (chartAtlasPOU I M α y))
             ((extChartAt I α).symm p)
@@ -243,28 +370,28 @@ private theorem pou_term_exp_eq
   calc
     ∫⁻ p in (extChartAt I α).target,
           ENNReal.ofReal
-              (chartDensity g α ((extChartAt I α).symm p))
+              (Analysis.Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm p))
             * (Fmap '' K).indicator
                 (fun y : M =>
                   ENNReal.ofReal (chartAtlasPOU I M α y))
                 ((extChartAt I α).symm p)
-          ∂(modelHaar (E := E))
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))
         = ∫⁻ p in (extChartAt I α).target,
             (fα '' Kα).indicator Wα p
-          ∂(modelHaar (E := E)) :=
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
       setLIntegral_congr_fun hTmeas hHeq
     _ = ∫⁻ p in fα '' Kα, Wα p
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       rw [setLIntegral_indicator hImageMeas,
         inter_eq_left.mpr hImageTarget]
     _ = ∫⁻ v in Kα,
           ENNReal.ofReal |(fα' v).det| * Wα (fα v)
-          ∂(modelHaar (E := E)) :=
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
       lintegral_image_eq_lintegral_abs_det_fderiv_mul
-        (μ := modelHaar (E := E)) hKαmeas hderiv hfαinj Wα
+        (μ := Analysis.Integration.Measure.Chart.modelHaar (E := E)) hKαmeas hderiv hfαinj Wα
     _ = ∫⁻ v in Kα,
           Wα (fα v) * ENNReal.ofReal |(fα' v).det|
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       refine setLIntegral_congr_fun hKαmeas (fun v _ => ?_)
       exact mul_comm _ _
     _ = ∫⁻ v in Kα,
@@ -273,7 +400,7 @@ private theorem pou_term_exp_eq
               (show TangentSpace I x from v)))
             * ENNReal.ofReal
                 (expJacobianDensity (I := I) g hEnorm x v)
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       refine setLIntegral_congr_fun hKαmeas (fun v hv => ?_)
       have hvUα : v ∈ Uα := hv.2
       have hFvS : Fmap v ∈ S := hvUα
@@ -291,11 +418,11 @@ private theorem pou_term_exp_eq
       have hWαv :
           Wα (fα v) =
             ENNReal.ofReal
-              (chartDensity g α (Fmap v)
+              (Analysis.Integration.Measure.Chart.chartDensity g α (Fmap v)
                 * chartAtlasPOU I M α (Fmap v)) := by
         rw [hfαv, hWpw _ hmap, hsymmv]
       have hden :
-          chartDensity g α (Fmap v) * |(fα' v).det| =
+          Analysis.Integration.Measure.Chart.chartDensity g α (Fmap v) * |(fα' v).det| =
             expJacobianDensity (I := I) g hEnorm x v :=
         exp_density_curve (I := I) g hEnorm x v α hFvS
       rw [hWαv,
@@ -314,7 +441,7 @@ private theorem pou_term_exp_eq
               (show TangentSpace I x from v)))
             * ENNReal.ofReal
                 (expJacobianDensity (I := I) g hEnorm x v)
-          ∂(modelHaar (E := E)) := by
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
       rw [hKα, inter_comm,
         ← setLIntegral_indicator hUαopen.measurableSet]
       refine setLIntegral_congr_fun hK (fun v _ => ?_)
@@ -333,8 +460,8 @@ private theorem pou_term_exp_eq
         rw [hρzero, ENNReal.ofReal_zero, zero_mul]
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem expJacobian_continuous
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -347,26 +474,26 @@ theorem expJacobian_continuous
   intro v₀
   set F : E → M := fun b => expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from b)
     with hF
-  have hFcont : Continuous F := (intrinsicFiber_smooth (I := I) g hEnorm x).continuous
+  have hFcont : Continuous F := (Exponential.Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm x).continuous
   set y₀ : M := F v₀ with hy₀
   have hsrc0 : F v₀ ∈ (chartAt H y₀).source := mem_chart_source H y₀
   set φ : E → E := fun b => extChartAt I y₀ (F b) with hφ
-  set ψ : E → ℝ := fun v => chartDensity g y₀ (F v) * |(fderiv ℝ φ v).det| with hψ
+  set ψ : E → ℝ := fun v => Analysis.Integration.Measure.Chart.chartDensity g y₀ (F v) * |(fderiv ℝ φ v).det| with hψ
   have hUnhds : F ⁻¹' (chartAt H y₀).source ∈ 𝓝 v₀ :=
     hFcont.continuousAt.preimage_mem_nhds ((chartAt H y₀).open_source.mem_nhds hsrc0)
   have heq : (fun v : E => expJacobianDensity (I := I) g hEnorm x v) =ᶠ[𝓝 v₀] ψ := by
     filter_upwards [hUnhds] with v hv
-    change expJacobianDensity (I := I) g hEnorm x v = chartDensity g y₀ (F v) * |(fderiv ℝ φ v).det|
+    change expJacobianDensity (I := I) g hEnorm x v = Analysis.Integration.Measure.Chart.chartDensity g y₀ (F v) * |(fderiv ℝ φ v).det|
     exact (exp_density_curve (I := I) g hEnorm x v y₀ hv).symm
-  have hcd : ContinuousAt (fun v : E => chartDensity g y₀ (F v)) v₀ := by
-    have h1 : ContinuousAt (chartDensity g y₀) (F v₀) := by
+  have hcd : ContinuousAt (fun v : E => Analysis.Integration.Measure.Chart.chartDensity g y₀ (F v)) v₀ := by
+    have h1 : ContinuousAt (Analysis.Integration.Measure.Chart.chartDensity g y₀) (F v₀) := by
       refine (chartDensity_continuousOn (I := I) g y₀).continuousAt ?_
       refine (trivializationAt E (TangentSpace I) y₀).open_baseSet.mem_nhds ?_
       rw [trivializationAt_baseSet_eq_chartAt_source (I := I) y₀]
       exact hsrc0
     exact h1.comp hFcont.continuousAt
   have hdet : ContinuousAt (fun v : E => |(fderiv ℝ φ v).det|) v₀ := by
-    have hφc : ContDiffAt ℝ ∞ φ v₀ := expChart_contDiffAt (I := I) g hEnorm x v₀ y₀ hsrc0
+    have hφc : ContDiffAt ℝ ∞ φ v₀ := Exponential.Smoothness.AwayFromZero.expChart_contDiffAt (I := I) g hEnorm x v₀ y₀ hsrc0
     have hfd : ContinuousAt (fun v : E => fderiv ℝ φ v) v₀ :=
       hφc.continuousAt_fderiv (by simp)
     exact continuous_abs.continuousAt.comp
@@ -374,8 +501,8 @@ theorem expJacobian_continuous
   exact (hcd.mul hdet).congr heq.symm
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 private theorem pou_term_exp_le
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -386,20 +513,20 @@ private theorem pou_term_exp_le
     (hKimg : MeasurableSet
       ((fun b : E => expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from b)) '' K))
     (α : M) :
-    ((chartLocalMeasure (I := I) g α).withDensity
+    ((Analysis.Integration.Measure.Chart.chartLocalMeasure (I := I) g α).withDensity
         (fun y : M => ENNReal.ofReal (chartAtlasPOU I M α y)))
         ((fun b : E => expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from b)) '' K)
       ≤ ∫⁻ v in K,
           ENNReal.ofReal (chartAtlasPOU I M α
             (expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from v)))
-            * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(modelHaar (E := E)) := by
+            * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
   classical
   set Fmap : E → M :=
     fun b => expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from b) with hFmap
   set S : Set M := (chartAt H α).source with hS
   set Uα : Set E := Fmap ⁻¹' S with hUα
   set Kα : Set E := K ∩ Uα with hKα
-  have hFcont : Continuous Fmap := (intrinsicFiber_smooth (I := I) g hEnorm x).continuous
+  have hFcont : Continuous Fmap := (Exponential.Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm x).continuous
   have hUαopen : IsOpen Uα := (chartAt H α).open_source.preimage hFcont
   have hKαmeas : MeasurableSet Kα := hK.inter hUαopen.measurableSet
   have hTmeas : MeasurableSet (extChartAt I α).target :=
@@ -407,15 +534,15 @@ private theorem pou_term_exp_le
   set fα : E → E := Uα.piecewise (fun b => extChartAt I α (Fmap b)) 0 with hfα
   set fα' : E → (E →L[ℝ] E) := fun v => fderiv ℝ (fun b => extChartAt I α (Fmap b)) v with hfα'
   set Wα : E → ℝ≥0∞ := (extChartAt I α).target.piecewise
-    (fun q => ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm q)
+    (fun q => ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm q)
       * chartAtlasPOU I M α ((extChartAt I α).symm q))) 0 with hWα
   have hFmapeq : ∀ w : E, Fmap w
       = expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from w) := fun _ => rfl
-  have hcdnn : ∀ y : M, (0 : ℝ) ≤ chartDensity g α y := fun _ => Real.sqrt_nonneg _
+  have hcdnn : ∀ y : M, (0 : ℝ) ≤ Analysis.Integration.Measure.Chart.chartDensity g α y := fun _ => Real.sqrt_nonneg _
   have hpw : ∀ w ∈ Uα, fα w = extChartAt I α (Fmap w) := fun w hw => by
     rw [hfα]; exact Set.piecewise_eq_of_mem _ _ _ hw
   have hWpw : ∀ q ∈ (extChartAt I α).target,
-      Wα q = ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm q)
+      Wα q = ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm q)
         * chartAtlasPOU I M α ((extChartAt I α).symm q)) := fun q hq => by
     rw [hWα]; exact Set.piecewise_eq_of_mem _ _ _ hq
   have hfα_meas : Measurable fα := by
@@ -439,7 +566,7 @@ private theorem pou_term_exp_le
     have hvUα : v ∈ Uα := hv.2
     have hFvS : Fmap v ∈ S := hvUα
     have hcd : ContDiffAt ℝ ∞ (fun b => extChartAt I α (Fmap b)) v :=
-      expChart_contDiffAt (I := I) g hEnorm x v α hFvS
+      Exponential.Smoothness.AwayFromZero.expChart_contDiffAt (I := I) g hEnorm x v α hFvS
     have hHF : HasFDerivAt (fun b => extChartAt I α (Fmap b)) (fα' v) v :=
       (hcd.differentiableAt (by simp)).hasFDerivAt
     have hEq : fα =ᶠ[𝓝 v] (fun b => extChartAt I α (Fmap b)) := by
@@ -448,7 +575,7 @@ private theorem pou_term_exp_le
   have hραmeas : Measurable (fun y : M => ENNReal.ofReal (chartAtlasPOU I M α y)) :=
     ENNReal.measurable_ofReal.comp (chartAtlasPOU I M α).contMDiff.continuous.measurable
   have hHeq : ∀ p ∈ (extChartAt I α).target,
-      ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm p))
+      ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm p))
         * (Fmap '' K).indicator (fun y : M => ENNReal.ofReal (chartAtlasPOU I M α y))
             ((extChartAt I α).symm p)
       = (fα '' Kα).indicator Wα p := by
@@ -486,19 +613,19 @@ private theorem pou_term_exp_le
   rw [withDensity_apply _ hKimg,
     chartLocalMeasure_setLintegral_indicator (I := I) g α hKimg hραmeas]
   calc ∫⁻ p in (extChartAt I α).target,
-          ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm p))
+          ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity g α ((extChartAt I α).symm p))
             * (Fmap '' K).indicator (fun y : M => ENNReal.ofReal (chartAtlasPOU I M α y))
-                ((extChartAt I α).symm p) ∂(modelHaar (E := E))
-      = ∫⁻ p in (extChartAt I α).target, (fα '' Kα).indicator Wα p ∂(modelHaar (E := E)) :=
+                ((extChartAt I α).symm p) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))
+      = ∫⁻ p in (extChartAt I α).target, (fα '' Kα).indicator Wα p ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
         setLIntegral_congr_fun hTmeas hHeq
-    _ ≤ ∫⁻ p, (fα '' Kα).indicator Wα p ∂(modelHaar (E := E)) :=
+    _ ≤ ∫⁻ p, (fα '' Kα).indicator Wα p ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
         setLIntegral_le_lintegral _ _
-    _ ≤ ∫⁻ q in fα '' Kα, Wα q ∂(modelHaar (E := E)) := lintegral_indicator_le _ _
-    _ ≤ ∫⁻ v in Kα, Wα (fα v) * ENNReal.ofReal |(fα' v).det| ∂(modelHaar (E := E)) :=
-        image_lintegral_le (modelHaar (E := E)) hKαmeas hfα_meas hderiv hWα_meas
+    _ ≤ ∫⁻ q in fα '' Kα, Wα q ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := lintegral_indicator_le _ _
+    _ ≤ ∫⁻ v in Kα, Wα (fα v) * ENNReal.ofReal |(fα' v).det| ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
+        image_lintegral_le (Analysis.Integration.Measure.Chart.modelHaar (E := E)) hKαmeas hfα_meas hderiv hWα_meas
     _ = ∫⁻ v in Kα, ENNReal.ofReal (chartAtlasPOU I M α
             (expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from v)))
-          * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(modelHaar (E := E)) := by
+          * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
         refine setLIntegral_congr_fun hKαmeas (fun v hv => ?_)
         have hvUα : v ∈ Uα := hv.2
         have hFvS : Fmap v ∈ S := hvUα
@@ -508,9 +635,9 @@ private theorem pou_term_exp_le
         have hsymmv : (extChartAt I α).symm (extChartAt I α (Fmap v)) = Fmap v :=
           (extChartAt I α).left_inv (by rw [extChartAt_source]; exact hFvS)
         have hWαv : Wα (fα v)
-            = ENNReal.ofReal (chartDensity g α (Fmap v) * chartAtlasPOU I M α (Fmap v)) := by
+            = ENNReal.ofReal (Analysis.Integration.Measure.Chart.chartDensity g α (Fmap v) * chartAtlasPOU I M α (Fmap v)) := by
           rw [hfαv, hWpw _ hmap, hsymmv]
-        have hden : chartDensity g α (Fmap v) * |(fα' v).det|
+        have hden : Analysis.Integration.Measure.Chart.chartDensity g α (Fmap v) * |(fα' v).det|
             = expJacobianDensity (I := I) g hEnorm x v :=
           exp_density_curve (I := I) g hEnorm x v α hFvS
         rw [hWαv,
@@ -522,12 +649,12 @@ private theorem pou_term_exp_le
         ring
     _ ≤ ∫⁻ v in K, ENNReal.ofReal (chartAtlasPOU I M α
             (expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from v)))
-          * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(modelHaar (E := E)) :=
+          * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
         lintegral_mono_set Set.inter_subset_left
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem riemVol_exp_image_le
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
@@ -537,11 +664,11 @@ theorem riemVol_exp_image_le
     (x : M) {K : Set E} (hK : IsCompact K) :
     riemannianVolumeMeasure (I := I) (M := M) g
         ((fun b : E => expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from b)) '' K)
-      ≤ ∫⁻ v in K, ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(modelHaar (E := E)) := by
+      ≤ ∫⁻ v in K, ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
   classical
   have hFcont : Continuous
       (fun b : E => expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from b)) :=
-    (intrinsicFiber_smooth (I := I) g hEnorm x).continuous
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm x).continuous
   have hDcont : Continuous (fun v : E => expJacobianDensity (I := I) g hEnorm x v) :=
     expJacobian_continuous (I := I) g hEnorm x
   have himg : MeasurableSet
@@ -561,7 +688,7 @@ theorem riemVol_exp_image_le
   have hsupp : Function.support (fun α : M => ∫⁻ v in K,
       ENNReal.ofReal (chartAtlasPOU I M α
           (expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from v)))
-        * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(modelHaar (E := E))) ⊆ Tρ := by
+        * ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v) ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) ⊆ Tρ := by
     intro α hα
     by_contra hαT
     refine hα ?_
@@ -587,21 +714,21 @@ theorem riemVol_exp_image_le
       rw [hempty] at hmem; exact hmem
     simp only [Function.mem_support, ne_eq, hval, ENNReal.ofReal_zero, not_true_eq_false] at hα
   rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply _ himg]
-  refine le_trans (ENNReal.tsum_le_tsum (fun α =>
+  refine le_trans (tsum_le_tsum (fun α =>
     pou_term_exp_le (I := I) g hEnorm x hK.measurableSet himg α)) ?_
-  rw [DifferentialGeometry.Integral.Measure.tsum_subtype_eq_of_support_subset hsupp,
+  rw [DifferentialGeometry.Analysis.Integration.Measure.Riemannian.tsum_subtype_eq_of_support_subset hsupp,
     ← lintegral_tsum (fun α : Tρ => (hsm α.val).aemeasurable)]
   refine le_of_eq (lintegral_congr (fun v => ?_))
   rw [ENNReal.tsum_mul_right]
   have h1 : (∑' α : Tρ, ENNReal.ofReal (chartAtlasPOU I M α.val
       (expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from v)))) = 1 := by
-    rw [← DifferentialGeometry.Integral.Measure.tsum_subtype_eq_of_support_subset (hsuppρ v)]
+    rw [← DifferentialGeometry.Analysis.Integration.Measure.Riemannian.tsum_subtype_eq_of_support_subset (hsuppρ v)]
     exact tsum_ofReal_pou_eq_one (I := I) (chartAtlasPOU I M)
       (expMapIntrinsic (I := I) g hEnorm x (show TangentSpace I x from v))
   rw [h1, one_mul]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem riemVol_exp_image_eq
     [PseudoEMetricSpace M]
@@ -620,12 +747,12 @@ theorem riemVol_exp_image_eq
           (show TangentSpace I x from b)) '' K)
       = ∫⁻ v in K,
           ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E)) := by
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
   classical
   have hFcont : Continuous
       (fun b : E => expMapIntrinsic (I := I) g hEnorm x
         (show TangentSpace I x from b)) :=
-    (intrinsicFiber_smooth (I := I) g hEnorm x).continuous
+    (Exponential.Intrinsic.intrinsicFiber_smooth (I := I) g hEnorm x).continuous
   have hDcont : Continuous
       (fun v : E => expJacobianDensity (I := I) g hEnorm x v) :=
     expJacobian_continuous (I := I) g hEnorm x
@@ -659,7 +786,7 @@ theorem riemVol_exp_image_eq
               (show TangentSpace I x from v)))
           * ENNReal.ofReal
               (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E))) ⊆ Tρ := by
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E))) ⊆ Tρ := by
     intro α hα
     by_contra hαT
     refine hα ?_
@@ -708,14 +835,14 @@ theorem riemVol_exp_image_eq
                 (show TangentSpace I x from v)))
             * ENNReal.ofReal
                 (expJacobianDensity (I := I) g hEnorm x v)
-          ∂(modelHaar (E := E)) :=
+          ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) :=
       tsum_congr fun α =>
         pou_term_exp_eq (I := I) g hEnorm x hK himg hinj α
     _ = ∫⁻ v in K,
           ENNReal.ofReal
             (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E)) := by
-      rw [DifferentialGeometry.Integral.Measure.tsum_subtype_eq_of_support_subset
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
+      rw [DifferentialGeometry.Analysis.Integration.Measure.Riemannian.tsum_subtype_eq_of_support_subset
           hsupp,
         ← lintegral_tsum
           (fun α : Tρ => (hsm α.val).aemeasurable)]
@@ -726,7 +853,7 @@ theorem riemVol_exp_image_eq
             ENNReal.ofReal (chartAtlasPOU I M α.val
               (expMapIntrinsic (I := I) g hEnorm x
                 (show TangentSpace I x from v)))) = 1 := by
-        rw [← DifferentialGeometry.Integral.Measure.tsum_subtype_eq_of_support_subset
+        rw [← DifferentialGeometry.Analysis.Integration.Measure.Riemannian.tsum_subtype_eq_of_support_subset
           (hsuppρ v)]
         exact tsum_ofReal_pou_eq_one
           (I := I) (chartAtlasPOU I M)
@@ -734,66 +861,8 @@ theorem riemVol_exp_image_eq
             (show TangentSpace I x from v))
       rw [h1, one_mul]
 
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-private theorem exists_inj_parts
-    {F : E → M} {U : Set E} (hU : MeasurableSet U)
-    (hloc : IsLocalHomeomorphOn F U) :
-    ∃ P : ℕ → Set E,
-      (∀ n, MeasurableSet (P n)) ∧
-      Pairwise (Disjoint on P) ∧
-      (⋃ n, P n) = U ∧
-      ∀ n, Set.InjOn F (P n) := by
-  classical
-  choose e he hFe using hloc
-  let V : E → Set E := fun x =>
-    if hx : x ∈ U then (e x hx).source else ∅
-  have hVopen : ∀ x, IsOpen (V x) := by
-    intro x
-    by_cases hx : x ∈ U
-    · simpa only [V, dite_eq_left hx] using (e x hx).open_source
-    · simp only [V, dite_eq_right hx, isOpen_empty]
-  have hxV : ∀ x (hx : x ∈ U), x ∈ V x := by
-    intro x hx
-    simpa only [V, dite_eq_left hx] using he x hx
-  have hVinj : ∀ x, Set.InjOn F (V x) := by
-    intro x
-    by_cases hx : x ∈ U
-    · simpa only [V, dite_eq_left hx, hFe x hx] using (e x hx).injOn
-    · simp only [V, dite_eq_right hx, Set.injOn_empty]
-  have hVnhds : ∀ x ∈ U, V x ∈ 𝓝[U] x := by
-    intro x hx
-    exact mem_nhdsWithin_of_mem_nhds ((hVopen x).mem_nhds (hxV x hx))
-  obtain ⟨t, _htU, htc, hcover⟩ :=
-    TopologicalSpace.countable_cover_nhdsWithin hVnhds
-  let enum : ℕ → E := Set.enumerateCountable htc 0
-  have ht_range : t ⊆ Set.range enum := by
-    intro x hx
-    simpa only [enum] using Set.subset_range_enumerate htc 0 hx
-  have hcoverV : U ⊆ ⋃ n, V (enum n) := by
-    intro x hx
-    rcases Set.mem_iUnion.mp (hcover hx) with ⟨z, hz⟩
-    rcases Set.mem_iUnion.mp hz with ⟨hzt, hxVz⟩
-    rcases ht_range hzt with ⟨n, hn⟩
-    exact Set.mem_iUnion.mpr ⟨n, hn ▸ hxVz⟩
-  let W : ℕ → Set E := fun n => V (enum n)
-  let P : ℕ → Set E := fun n => U ∩ disjointed W n
-  refine ⟨P, ?_, ?_, ?_, ?_⟩
-  · intro n
-    exact hU.inter
-      (MeasurableSet.disjointed
-        (fun k => (hVopen (enum k)).measurableSet) n)
-  · exact (disjoint_disjointed W).mono fun _ _ hij =>
-      hij.mono inter_subset_right inter_subset_right
-  · change (⋃ n, U ∩ disjointed W n) = U
-    rw [← Set.inter_iUnion, iUnion_disjointed,
-      Set.inter_eq_left]
-    simpa only [W] using hcoverV
-  · intro n
-    exact (hVinj (enum n)).mono
-      (inter_subset_right.trans (disjointed_subset W n))
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem riemVol_mul_le_area
     [PseudoEMetricSpace M]
@@ -816,111 +885,29 @@ theorem riemVol_mul_le_area
         riemannianVolumeMeasure (I := I) (M := M) g S
       ≤ ∫⁻ v in U,
           ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E)) := by
+        ∂(Analysis.Integration.Measure.Chart.modelHaar (E := E)) := by
   classical
-  let F : E → M := fun b =>
-    expMapIntrinsic (I := I) g hEnorm x
-      (show TangentSpace I x from b)
-  change IsLocalHomeomorphOn F U at hloc
-  change ∀ y ∈ S, m ≤ {v : E | v ∈ U ∧ F v = y}.encard at hcount
-  obtain ⟨P, hPmeas, hPdisj, hPcover, hPinj⟩ :=
-    exists_inj_parts hU hloc
-  have hFcont : Continuous F :=
-    (intrinsicFiber_smooth (I := I) g hEnorm x).continuous
-  have hQmeas : ∀ n, MeasurableSet (F '' P n) := fun n =>
-    (hPmeas n).image_of_continuousOn_injOn
-      hFcont.continuousOn (hPinj n)
-  have hpoint : ∀ y ∈ S,
-      m.toENNReal ≤ ∑' n : ℕ, (F '' P n).indicator 1 y := by
-    intro y hy
-    let Fib : Set E := {v : E | v ∈ U ∧ F v = y}
-    let J : Set ℕ := {n : ℕ | y ∈ F '' P n}
-    have hvpart : ∀ v : Fib, ∃ n, v.1 ∈ P n := by
-      intro v
-      have hv : v.1 ∈ ⋃ n, P n := hPcover.symm ▸ v.2.1
-      exact Set.mem_iUnion.mp hv
-    let idx : Fib → ℕ := fun v => Classical.choose (hvpart v)
-    have hidx : ∀ v : Fib, v.1 ∈ P (idx v) := fun v =>
-      Classical.choose_spec (hvpart v)
-    let emb : Fib ↪ J :=
-      { toFun := fun v =>
-          ⟨idx v, ⟨v.1, hidx v, v.2.2⟩⟩
-        inj' := by
-          intro v w hvw
-          have hn : idx v = idx w := congrArg Subtype.val hvw
-          apply Subtype.ext
-          apply hPinj (idx v) (hidx v)
-          · simpa only [hn] using hidx w
-          · exact v.2.2.trans w.2.2.symm }
-    have hcard : m.toENNReal ≤ J.encard.toENNReal :=
-      (ENat.toENNReal_mono (hcount y hy)).trans
-        (ENat.toENNReal_mono emb.encard_le)
-    calc
-      m.toENNReal ≤ J.encard.toENNReal := hcard
-      _ = ∑' _ : J, (1 : ENNReal) :=
-        (ENNReal.tsum_set_one J).symm
-      _ = ∑' n : ℕ, J.indicator 1 n :=
-        tsum_subtype J (fun _ : ℕ => (1 : ENNReal))
-      _ = ∑' n : ℕ, (F '' P n).indicator 1 y := by
-        apply tsum_congr
-        intro n
-        simp only [J, Set.indicator, Set.mem_ofPred_eq, Pi.one_apply]
-  calc
-    m.toENNReal *
-          riemannianVolumeMeasure (I := I) (M := M) g S =
-        ∫⁻ _y in S, m.toENNReal
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-      (setLIntegral_const S m.toENNReal).symm
-    _ ≤ ∫⁻ y in S, ∑' n : ℕ,
-          (F '' P n).indicator (fun _ => (1 : ENNReal)) y
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-      setLIntegral_mono' hS hpoint
-    _ ≤ ∫⁻ y, ∑' n : ℕ,
-          (F '' P n).indicator (fun _ => (1 : ENNReal)) y
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-      setLIntegral_le_lintegral S _
-    _ = ∑' n : ℕ,
-        ∫⁻ y, (F '' P n).indicator (fun _ => (1 : ENNReal)) y
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-      exact lintegral_tsum
-        (μ := riemannianVolumeMeasure (I := I) (M := M) g)
-        (f := fun n y =>
-          (F '' P n).indicator (fun _ => (1 : ENNReal)) y)
-        (fun n =>
-          (measurable_const.indicator (hQmeas n)).aemeasurable)
-    _ = ∑' n : ℕ,
-        riemannianVolumeMeasure (I := I) (M := M) g (F '' P n) := by
-      apply tsum_congr
-      intro n
-      exact lintegral_indicator_one (hQmeas n)
-    _ = ∑' n : ℕ,
-        ∫⁻ v in P n,
-          ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E)) := by
-      apply tsum_congr
-      intro n
-      simpa only [F] using
-        riemVol_exp_image_eq (I := I) g hEnorm x
-          (hPmeas n) (hPinj n)
-    _ = ∫⁻ v in ⋃ n, P n,
-          ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E)) :=
-      (lintegral_iUnion hPmeas hPdisj _).symm
-    _ = ∫⁻ v in U,
-          ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
-        ∂(modelHaar (E := E)) := by
-      rw [hPcover]
+  refine Analysis.Integration.Measure.mul_measure_le_lintegral_of_localInj
+    (lambda := Analysis.Integration.Measure.Chart.modelHaar (E := E))
+    (Phi := fun b : E => expMapIntrinsic (I := I) g hEnorm x
+      (show TangentSpace I x from b))
+    (rho := fun v => ENNReal.ofReal
+      (expJacobianDensity (I := I) g hEnorm x v))
+    (mu := riemannianVolumeMeasure (I := I) (M := M) g)
+    (U := U) (S := S) (m := m) hU hS hloc ?_ hcount
+  · intro A _hAU hA hAinj
+    exact le_of_eq (riemVol_exp_image_eq (I := I) g hEnorm x hA hAinj)
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem expJacobianDensity_continuous
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (x : M) :
     Continuous (fun v : E => expJacobianDensity (I := I) g hEnorm x v) :=
   expJacobian_continuous (I := I) g hEnorm x
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar

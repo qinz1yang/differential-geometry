@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartJets
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartJets
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open NormalCoordinates
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Parametric
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -31,7 +35,7 @@ theorem normalJacobian_pos (g : SmoothRiemannianMetric I M) (p : M) {v : E}
   div_pos (paramDensity_pos g (expMapDiffeo g p) hv) (normalChartDensity_pos_zero g p)
 
 theorem contDiffOn_normalJacobian (g : SmoothRiemannianMetric I M) (p : M) :
-    ContDiffOn ℝ ∞ (normalJacobian g p) (Metric.ball 0 (expMapC2Radius g p)) :=
+    ContDiffOn ℝ ∞ (normalJacobian g p) (Metric.ball 0 (Exponential.GaussLemma.expMapC2Radius g p)) :=
   (contDiffOn_normalChartDensity g p).div_const (normalChartDensity g p 0)
 
 theorem contDiffAt_normalJacobian_zero (g : SmoothRiemannianMetric I M) (p : M) :
@@ -45,10 +49,10 @@ theorem normalJacobian_inv_sqrt_zero (g : SmoothRiemannianMetric I M) (p : M) :
 theorem contDiffOn_normalJacobian_inv_sqrt
     (g : SmoothRiemannianMetric I M) (p : M) :
     ContDiffOn ℝ ∞ (fun v => (Real.sqrt (normalJacobian g p v))⁻¹)
-      (Metric.ball 0 (expMapC2Radius g p)) := by
-  have hpos : ∀ v ∈ Metric.ball (0 : E) (expMapC2Radius g p), 0 < normalJacobian g p v :=
+      (Metric.ball 0 (Exponential.GaussLemma.expMapC2Radius g p)) := by
+  have hpos : ∀ v ∈ Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius g p), 0 < normalJacobian g p v :=
     fun v hv => normalJacobian_pos g p
-      (mem_expMapDiffeo_source_of_norm_lt_radius g p (by simpa using hv))
+      (Exponential.GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius g p (by simpa using hv))
   exact ((contDiffOn_normalJacobian g p).sqrt (fun v hv => (hpos v hv).ne')).inv
     (fun v hv => Real.sqrt_ne_zero'.mpr (hpos v hv))
 
@@ -56,7 +60,7 @@ theorem contDiffAt_normalJacobian_inv_sqrt_zero
     (g : SmoothRiemannianMetric I M) (p : M) :
     ContDiffAt ℝ ∞ (fun v => (Real.sqrt (normalJacobian g p v))⁻¹) 0 :=
   (contDiffOn_normalJacobian_inv_sqrt g p).contDiffAt
-    (Metric.ball_mem_nhds 0 (expMapC2Radius_pos g p))
+    (Metric.ball_mem_nhds 0 (Exponential.GaussLemma.expMapC2Radius_pos g p))
 
 variable [T2Space M]
 
@@ -131,9 +135,9 @@ theorem iteratedFDeriv_two_normalJacobian_inv_sqrt_zero
     iteratedFDeriv ℝ 2 (fun v => (Real.sqrt (normalJacobian g p v))⁻¹) 0 (fun _ => x) =
       (1 / 6 : ℝ) * Curvature.ricciTensor g p x x := by
   let L : ℝ →L[ℝ] E := (ContinuousLinearMap.id ℝ ℝ).smulRight x
-  let U := Metric.ball (0 : E) (expMapC2Radius g p)
+  let U := Metric.ball (0 : E) (Exponential.GaussLemma.expMapC2Radius g p)
   have hU : IsOpen U := Metric.isOpen_ball
-  have hzero : L 0 ∈ U := by simpa [L, U] using expMapC2Radius_pos g p
+  have hzero : L 0 ∈ U := by simpa [L, U] using Exponential.GaussLemma.expMapC2Radius_pos g p
   have hcomp := L.iteratedFDerivWithin_comp_right (contDiffOn_normalJacobian_inv_sqrt g p)
     hU.uniqueDiffOn (hU.preimage L.continuous).uniqueDiffOn hzero (i := 2)
     (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
@@ -147,4 +151,4 @@ theorem iteratedFDeriv_two_normalJacobian_inv_sqrt_zero
       Function.comp_def, L] using h
   exact heq.symm.trans (second_derivative_normalJacobian_inv_sqrt_radial_zero g p x)
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

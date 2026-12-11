@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceSubsurface
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceEssentialSeams
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceEssentialSeams
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentSubsurfaceEmbedding
+
+public section
 
 open Set Topology
 
@@ -19,7 +24,7 @@ theorem IsCanonicalSurface.component_boundary_empty_or_annulus [d : DecidableEq 
     {X : ℤ → Geometry.SimplicialComplex ℝ E3}
     (hX : IsCanonicalSurface X (fun j => φ '' S j) T'' I P' a b)
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (h286 : Moise286) (h314 : Moise314) (i : ℤ)
+    (h286 : AnnularComponentBetweenPLSpheres) (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ)
     (hmodel : HasEssentialBoundaryPLEmbeddings (X i) (T'' (2 * i + 1)))
     (hzero₀ : nullTraceCount ((X (i - 1)).space ∪ (X i).space) (T'' (2 * i)) = 0)
     (hzero₁ : nullTraceCount ((X i).space ∪ (X (i + 1)).space) (T'' (2 * (i + 1))) = 0)
@@ -36,6 +41,12 @@ theorem IsCanonicalSurface.component_boundary_empty_or_annulus [d : DecidableEq 
   subst d
   classical
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hbe : ∀ n : ℤ, T'' n = frontier (S'' n) :=
+    fun n => IsCanonicalTower.boundary_eq dtw hconfig n
   let _ : Finite (X i).faces := (hX.finiteFaces i).to_subtype
   let L := connectedComponentComplex (X i) c
   let _ : Finite L.faces := (connectedComponentComplex_faces_finite (X i) c).to_subtype
@@ -109,12 +120,12 @@ theorem IsCanonicalSurface.component_boundary_empty_or_annulus [d : DecidableEq 
         exact hcover.symm.subset (mem_iUnion₂.mpr ⟨G k, hGmem k, hyG⟩)
     have hS : IsCombinatorialSolidTorus (S'' (2 * i + 1)) := by
       simpa using (htw.config (2 * i + 1)).isPolyhedralSolidTorus 0
-    rw [htw.boundary_eq (2 * i + 1)] at hmodelL
+    rw [hbe (2 * i + 1)] at hmodelL
     obtain ⟨j, k, hjk, hann⟩ := hmodelL.exists_annulus_of_essential_boundary L
       ((hX.manifold i).connectedComponentComplex c)
       (isConnected_connectedComponentComplex_space _ _)
       hS h286 n G hn (fun k => hsphere _ (hGmem k)) hGdis hGcover (fun k => by
-        rw [← htw.boundary_eq (2 * i + 1)]
+        rw [← hbe (2 * i + 1)]
         exact hessential _ (hGmem k))
     exact ⟨G j, G k, hann, hGdis hjk, hGmem j, hGmem k,
       hessential _ (hGmem j), hessential _ (hGmem k)⟩

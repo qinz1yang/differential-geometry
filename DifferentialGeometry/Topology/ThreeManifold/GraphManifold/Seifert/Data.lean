@@ -1,67 +1,18 @@
-import DifferentialGeometry.Geometry.Thurston.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SeifertArithmetic
+module
 
-/-!
-# Seifert data and the model tables
+public import DifferentialGeometry.Geometry.Thurston.Models
+public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.Defs
 
-Chapter 6, S3 and the closed and open model tables. `SeifertData` is a product-fibred piece over
-the planar surface `Pₖ`, `k ∈ {1, 2, 3}`: `ports` boundary circles stay free, the others are
-filled by genuine cones `(p, q)`, `p ≥ 2`, `gcd (p, q) = 1`, or by normal fillings `(1, q)`,
-recorded by `q`; a filling sends the meridian to `p • s + q • f` (the convention of `Slope.lean`).
-`orbChi = 2 - ports - ∑ (1 - 1/pᵢ)` over the cones and `euler = -∑ qᵢ/pᵢ` over all fillings.
-Changing the trivialization by `Pₖ → S¹` with boundary degrees `δᵢ`, `∑ δᵢ = 0`, sends `qᵢ` to
-`qᵢ - pᵢ δᵢ` (`retwist`) and fixes both invariants (`orbChi_retwist`, `euler_retwist`).
-
-The tables are typed by their domains: `closedTable` on `ClosedData` (`ports = 0`) reads the sign
-of `orbChi` and whether `euler = 0` (Scott, Table 4.1); `openTable` on `OpenGoodData` (`ports > 0`,
-not a solid torus, equivalently `orbChi ≤ 0`) gives `.euclidean` exactly for `T² × I` and
-`D²(2, 2)`, else `.hyperbolicProduct` with `orbChi < 0`. Three genuine cones never give
-`.sphericalProduct` (`modelOf_three_cones_ne_sphericalProduct`).
--/
+public section
 
 set_option autoImplicit false
 
-open GC.Geometry
+open DifferentialGeometry.Geometry
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData
 
-structure SeifertData where
-  k : ℕ
-  ports : ℕ
-  cones : List (ℕ × ℤ)
-  normals : List ℤ
-  one_le_k : 1 ≤ k
-  k_le_three : k ≤ 3
-  two_le_of_mem_cones : ∀ c ∈ cones, 2 ≤ c.1
-  gcd_eq_one_of_mem_cones : ∀ c ∈ cones, Int.gcd (c.1 : ℤ) c.2 = 1
-  ports_add_length_add_length : ports + cones.length + normals.length = k
 
-namespace SeifertData
-
-def orbChi (d : SeifertData) : ℚ :=
-  2 - d.ports - (d.cones.map fun c : ℕ × ℤ => 1 - 1 / (c.1 : ℚ)).sum
-
-def euler (d : SeifertData) : ℚ :=
-  -((d.cones.map fun c : ℕ × ℤ => (c.2 : ℚ) / c.1).sum +
-    (d.normals.map fun q : ℤ => (q : ℚ)).sum)
-
-def retwist (d : SeifertData) (δ : Fin (d.cones.length + d.normals.length) → ℤ) :
-    SeifertData where
-  k := d.k
-  ports := d.ports
-  cones := List.ofFn fun i : Fin d.cones.length =>
-    (d.cones[i].1, d.cones[i].2 - d.cones[i].1 * δ (Fin.castAdd _ i))
-  normals := List.ofFn fun j : Fin d.normals.length => d.normals[j] - δ (Fin.natAdd _ j)
-  one_le_k := d.one_le_k
-  k_le_three := d.k_le_three
-  two_le_of_mem_cones c hc := by
-    obtain ⟨i, rfl⟩ := List.mem_ofFn.1 hc
-    exact d.two_le_of_mem_cones d.cones[i] (List.getElem_mem _)
-  gcd_eq_one_of_mem_cones c hc := by
-    obtain ⟨i, rfl⟩ := List.mem_ofFn.1 hc
-    rw [Int.gcd_sub_mul_left_right]
-    exact d.gcd_eq_one_of_mem_cones d.cones[i] (List.getElem_mem _)
-  ports_add_length_add_length := by simpa using d.ports_add_length_add_length
 
 private lemma sum_map_eq_sum_fin {α : Type*} (l : List α) (f : α → ℚ) :
     (l.map f).sum = ∑ i : Fin l.length, f l[i] := by
@@ -93,30 +44,9 @@ theorem euler_retwist (d : SeifertData) (δ : Fin (d.cones.length + d.normals.le
   simp only [Int.cast_sub, Finset.sum_sub_distrib]
   linarith
 
-def IsSolidTorus (d : SeifertData) : Prop := d.ports = 1 ∧ d.cones.length ≤ 1
 
-end SeifertData
 
-abbrev ClosedData : Type := {d : SeifertData // d.ports = 0}
 
-abbrev OpenGoodData : Type := {d : SeifertData // 0 < d.ports ∧ ¬ d.IsSolidTorus}
-
-def closedTable (d : ClosedData) : ThurstonModel :=
-  if 0 < d.1.orbChi then (if d.1.euler = 0 then .sphericalProduct else .spherical)
-  else if d.1.orbChi = 0 then (if d.1.euler = 0 then .euclidean else .nil)
-  else if d.1.euler = 0 then .hyperbolicProduct else .universalSL2
-
-def openTable (d : OpenGoodData) : ThurstonModel :=
-  if d.1.orbChi = 0 then .euclidean else .hyperbolicProduct
-
-namespace SeifertData
-
-def modelOf (d : SeifertData) (hclosed : d.ports = 0) : ThurstonModel :=
-  closedTable ⟨d, hclosed⟩
-
-def openModelOf (d : SeifertData) (hopen : 0 < d.ports) (hgood : ¬ d.IsSolidTorus) :
-    ThurstonModel :=
-  openTable ⟨d, hopen, hgood⟩
 
 theorem modelOf_retwist (d : SeifertData) (hclosed : d.ports = 0)
     (δ : Fin (d.cones.length + d.normals.length) → ℤ) (hδ : ∑ i, δ i = 0) :
@@ -139,10 +69,10 @@ theorem euler_ne_zero_of_three_cones (d : SeifertData) (hclosed : d.ports = 0)
     simp only [Fin.sum_univ_three]
     norm_num at hχ ⊢
     linarith
-  have h := sum_div_ne_zero_of_three_cones _ _ hp hcop hsum
+  have h := Analysis.sum_div_ne_zero_of_three_cones _ _ hp hcop hsum
   norm_num [Fin.sum_univ_three] at h
   norm_num [euler, hl, hn]
-  contrapose! h
+  contrapose h
   linarith
 
 theorem modelOf_eq_spherical_of_three_cones (d : SeifertData) (hclosed : d.ports = 0)
@@ -246,54 +176,6 @@ theorem openModelOf_eq_hyperbolicProduct_iff (d : SeifertData) (hopen : 0 < d.po
   simp only [openModelOf, openTable]
   split_ifs with h <;> simp [h, lt_iff_le_and_ne, this]
 
-private def sphereProductExample : SeifertData :=
-  ⟨3, 0, [(2, 1), (2, -1)], [0], by norm_num, le_rfl, by decide, by decide, rfl⟩
 
-example : sphereProductExample.orbChi = 1 ∧ sphereProductExample.euler = 0 ∧
-    sphereProductExample.modelOf rfl = .sphericalProduct := by
-  norm_num [sphereProductExample, orbChi, euler, modelOf, closedTable]
 
-private def flatTriangleExample : SeifertData :=
-  ⟨3, 0, [(3, 1), (3, 1), (3, -2)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩
-
-example : flatTriangleExample.orbChi = 0 ∧ flatTriangleExample.euler = 0 ∧
-    flatTriangleExample.modelOf rfl = .euclidean := by
-  norm_num [flatTriangleExample, orbChi, euler, modelOf, closedTable]
-
-private def hyperbolicTriangleExample : SeifertData :=
-  ⟨3, 0, [(5, 1), (5, 1), (5, -2)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩
-
-example : hyperbolicTriangleExample.orbChi = -2 / 5 ∧ hyperbolicTriangleExample.euler = 0 ∧
-    hyperbolicTriangleExample.modelOf rfl = .hyperbolicProduct := by
-  norm_num [hyperbolicTriangleExample, orbChi, euler, modelOf, closedTable]
-
-private def platonicExample : SeifertData :=
-  ⟨3, 0, [(2, 1), (3, 1), (5, 1)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩
-
-example : platonicExample.orbChi = 1 / 30 ∧ platonicExample.euler = -31 / 30 ∧
-    platonicExample.modelOf rfl = .spherical := by
-  norm_num [platonicExample, orbChi, euler, modelOf, closedTable]
-
-private def collarExample : SeifertData :=
-  ⟨2, 2, [], [], by norm_num, by norm_num, by decide, by decide, rfl⟩
-
-example : collarExample.openModelOf (by decide) (by simp [IsSolidTorus, collarExample]) =
-    .euclidean := (openModelOf_eq_euclidean_iff _ _ _).2 (Or.inl ⟨rfl, rfl⟩)
-
-private def twistedBundleExample : SeifertData :=
-  ⟨3, 1, [(2, 1), (2, 1)], [], by norm_num, le_rfl, by decide, by decide, rfl⟩
-
-example : twistedBundleExample.openModelOf (by decide)
-    (by simp [IsSolidTorus, twistedBundleExample]) = .euclidean :=
-  (openModelOf_eq_euclidean_iff _ _ _).2 (Or.inr ⟨rfl, rfl⟩)
-
-private def pantsExample : SeifertData :=
-  ⟨3, 3, [], [], by norm_num, le_rfl, by decide, by decide, rfl⟩
-
-example : pantsExample.openModelOf (by decide) (by simp [IsSolidTorus, pantsExample]) =
-    .hyperbolicProduct :=
-  (openModelOf_eq_hyperbolicProduct_iff _ _ _).2 (by norm_num [pantsExample, orbChi])
-
-end SeifertData
-
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.SeifertData

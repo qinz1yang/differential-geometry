@@ -1,28 +1,50 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszul
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.DifferenceKoszul
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.CcTensorBilinForm
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
+
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter DifferentialGeometry.Geometry.TensorField
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
+
+
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+
+open DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -31,140 +53,125 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensorSectionMDiffAt_curriedSection_apply_local
-    (s : ℕ) (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
-    (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    TensorSectionMDiffAt (I := I) s
-      (fun y : M => Tensor0SNabla.curriedSection I M W y (Y y)) x := by
-  classical
-  unfold TensorSectionMDiffAt
-  have hCurried := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
-  have hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  exact MDifferentiableAt.clm_bundle_apply (𝕜 := ℝ)
-    (F₁ := E) (F₂ := Tensor0SModel s ℝ E)
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => Tensor0SSpace s I x)
-    (IM := I) (IB := I)
-    (b := id) (ϕ := fun y : M => Tensor0SNabla.curriedSection I M W y)
-    (v := fun y : M => Y y) hCurried hY
-
-private def bilinEvalFn (V : Π b : M, Tensor0SSpace 2 I b)
+def bilinEvalFn (V : Π b : M, Tensor0SSpace 2 I b)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : M → ℝ :=
   fun b => Tensor0SSpace.eval (V b) (Fin.cons (Y b) ![Z b])
 
 private def bilinCurriedSec (V : Π b : M, Tensor0SSpace 2 I b)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Π b : M, Tensor0SSpace 0 I b :=
-  fun b => Tensor0SNabla.curriedSection I M
-    (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) b (Z b)
+  fun b => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M
+    (fun y : M => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M V y (Y y)) b (Z b)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma scalarFn_bilinCurriedSec
     (V : Π b : M, Tensor0SSpace 2 I b)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Tensor0SNabla.scalarFn I M (bilinCurriedSec (I := I) (M := M) V Y Z) =
+    DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.scalarFn I M (bilinCurriedSec (I := I) (M := M) V Y Z) =
       bilinEvalFn (I := I) (M := M) V Y Z := by
   funext b
   rw [scalarFn_eq_toModel_elim0 (I := I) (M := M), bilinCurriedSec, bilinEvalFn]
   rw [show (fun i : Fin 0 => Fin.elim0 i) =
       (fun i : Fin 0 => tangentSpaceModelContinuousLinearEquiv (I := I) b i.elim0) from
     Subsingleton.elim _ _, Tensor0SSpace.toModel_apply_tangent]
-  rw [Tensor0SNabla.curriedSection_apply (s := 0)
-        (T := fun y : M => Tensor0SNabla.curriedSection I M V y (Y y))]
-  rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-        (T := Tensor0SNabla.curriedSection I M V b (Y b)) (v0 := Z b)
+  rw [DifferentialGeometry.Geometry.Connection.Realization.curriedSection_apply (s := 0)
+        (T := fun y : M => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M V y (Y y))]
+  rw [Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
+        (T := DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M V b (Y b)) (v0 := Z b)
         (vs := (fun i => Fin.elim0 i))]
-  rw [Tensor0SNabla.curriedSection_apply (s := 1) (T := V)]
-  rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+  rw [DifferentialGeometry.Geometry.Connection.Realization.curriedSection_apply (s := 1) (T := V)]
+  rw [Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
         (T := V b) (v0 := Y b) (vs := Fin.cons (Z b) (fun i => Fin.elim0 i))]
   congr 1
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
     (g₀ : SmoothRiemannianMetric I M) (V : Π b : M, Tensor0SSpace 2 I b) {x : M}
     (hV : TensorSectionMDiffAt (I := I) 2 V x)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
     Tensor0SSpace.eval
-        ((Tensor0SNabla.tensor0SCovariantDerivative I M 2 (LeviCivita (I := I) g₀)).toFun V x v)
+        ((TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 2 (leviCivitaConnection (I := I) g₀)).toFun V x v)
         (Fin.cons (Y x) ![Z x]) =
-      directionalDeriv (I := I) (bilinEvalFn (I := I) (M := M) V Y Z) x v
+      NormedSpace.fromTangentSpace (bilinEvalFn (I := I) (M := M) V Y Z x)
+        (mfderiv I 𝓘(ℝ) (bilinEvalFn (I := I) (M := M) V Y Z) x v)
         - Tensor0SSpace.eval (V x)
-            (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x v) ![Z x])
+            (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v) ![Z x])
         - Tensor0SSpace.eval (V x)
-            (Fin.cons (Y x) ![(LeviCivita (I := I) g₀).toFun (fun b => Z b) x v]) := by
+            (Fin.cons (Y x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v]) := by
   classical
   set W₁ : Π b : M, Tensor0SSpace 1 I b :=
-    fun b => Tensor0SNabla.curriedSection I M V b (Y b) with hW₁
+    fun b => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M V b (Y b) with hW₁
   have hW₁_mdiff : TensorSectionMDiffAt (I := I) 1 W₁ x :=
-    tensorSectionMDiffAt_curriedSection_apply_local (I := I) (M := M) 1 V hV Y
+    tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) 1 V hV Y
   have hpeel1 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 1 V hV Y v ![Z x]
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 0 W₁ hW₁_mdiff Z v (fun i => Fin.elim0 i)
   have hbase : Tensor0SSpace.eval
-      ((Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀)).toFun
-        (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x v)
+      ((TensorNabla.Tensor0S.tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g₀)).toFun
+        (fun b : M => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M W₁ b (Z b)) x v)
       (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I) (bilinEvalFn (I := I) (M := M) V Y Z) x v := by
+      NormedSpace.fromTangentSpace (bilinEvalFn (I := I) (M := M) V Y Z x)
+        (mfderiv I 𝓘(ℝ) (bilinEvalFn (I := I) (M := M) V Y Z) x v) := by
     rw [tensor0SCovariantDerivative_zero_eval_apply (I := I) (M := M) g₀
-      (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) x v]
-    rw [show (fun b : M => Tensor0SNabla.curriedSection I M W₁ b (Z b)) =
+      (fun b : M => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M W₁ b (Z b)) x v]
+    rw [show (fun b : M => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M W₁ b (Z b)) =
         bilinCurriedSec (I := I) (M := M) V Y Z from rfl]
     rw [scalarFn_bilinCurriedSec (I := I) (M := M) V Y Z]
+    rfl
   have hcorr2 : Tensor0SSpace.eval (W₁ x)
-        (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x v) (fun i => Fin.elim0 i)) =
+        (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v) (fun i => Fin.elim0 i)) =
       Tensor0SSpace.eval (V x)
-        (Fin.cons (Y x) ![(LeviCivita (I := I) g₀).toFun (fun b => Z b) x v]) := by
-    have hW₁x : W₁ x = Tensor0SNabla.curriedSection I M V x (Y x) := rfl
-    rw [hW₁x, Tensor0SNabla.curriedSection_apply]
-    rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
+        (Fin.cons (Y x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v]) := by
+    have hW₁x : W₁ x = DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M V x (Y x) := rfl
+    rw [hW₁x, DifferentialGeometry.Geometry.Connection.Realization.curriedSection_apply]
+    rw [Multilinear.Bundle.tensor0S_curry_apply_eval (I := I) (M := M)
       (T := V x) (v0 := Y x)
-      (vs := Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x v)
+      (vs := Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v)
         (fun i => Fin.elim0 i))]
     refine congrArg _ ?_
     funext k
     fin_cases k <;> rfl
   rw [hpeel1]
-  rw [show (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) = W₁ from rfl]
+  rw [show (fun y : M => DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.curriedSection I M V y (Y y)) = W₁ from rfl]
   rw [show (![Z x] : Fin 1 → TangentSpace I x) =
       Fin.cons (Z x) (fun i => Fin.elim0 i) from by
     funext k; refine Fin.cases rfl (fun j => j.elim0) k]
   rw [hpeel2, hbase, hcorr2]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-theorem covGrad02_unitModel_eval_eq_leibnizDefect
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem covGrad_unitModel_eval_eq_leibnizDefect
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (x : M) (v : TangentSpace I x)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons v (Fin.cons (Y x) ![Z x])) =
-      directionalDeriv (I := I)
+      NormedSpace.fromTangentSpace
           (bilinEvalFn (I := I) (M := M)
-            (unitEvalSection (I := I) (M := M) g₀ 2 S) Y Z) x v
+            (unitEvalSection (I := I) (M := M) g₀ 2 S) Y Z x)
+          (mfderiv I 𝓘(ℝ)
+            (bilinEvalFn (I := I) (M := M)
+              (unitEvalSection (I := I) (M := M) g₀ 2 S) Y Z) x v)
         - Tensor0SSpace.eval
             (unitEvalSection (I := I) (M := M) g₀ 2 S x)
-            (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x v) ![Z x])
+            (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v) ![Z x])
         - Tensor0SSpace.eval
             (unitEvalSection (I := I) (M := M) g₀ 2 S x)
-            (Fin.cons (Y x) ![(LeviCivita (I := I) g₀).toFun (fun b => Z b) x v]) := by
+            (Fin.cons (Y x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v]) := by
   classical
   have hV : TensorSectionMDiffAt (I := I) 2 (unitEvalSection (I := I) (M := M) g₀ 2 S) x :=
     ((contMDiff_unitEvalSection (I := I) (M := M) g₀ 2 S) x).mdifferentiableAt (by simp)
-  rw [covGrad_toSection_apply_natural (I := I) (M := M) g₀ 0 2 S x
-    (unitZeroSec (I := I) (M := M) x) (Fin.cons v (Fin.cons (Y x) ![Z x]))]
+  rw [CovariantGradient.covGrad_toSection_apply_natural (I := I) (M := M) g₀ 0 2 S x
+    (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x) (Fin.cons v (Fin.cons (Y x) ![Z x]))]
   rw [show (Fin.cons v (Fin.cons (Y x) ![Z x]) : Fin 3 → TangentSpace I x) 0 = v from rfl]
   rw [show Matrix.vecTail (Fin.cons v (Fin.cons (Y x) ![Z x]) : Fin 3 → TangentSpace I x)
         = Fin.cons (Y x) ![Z x] from by
@@ -172,7 +179,7 @@ theorem covGrad02_unitModel_eval_eq_leibnizDefect
       refine Fin.cases rfl (fun j => ?_) k
       refine Fin.cases rfl (fun j' => ?_) j
       exact j'.elim0]
-  rw [tensorCovDerivAt_def (I := I) (M := M) g₀ 0 2 S x
+  rw [CovariantGradient.tensorCovDerivAt_def (I := I) (M := M) g₀ 0 2 S x
     (tangentSpaceModelContinuousLinearEquiv (I := I) x v)]
   rw [ContinuousLinearEquiv.symm_apply_apply]
   rw [covDeriv_unit_eval_eq (I := I) (M := M) g₀ 2 S.toSection x v]
@@ -188,16 +195,17 @@ private lemma unitEvalSection_eval_eq_ccTensorBilin
       smoothCcTensorBilinForm (I := I) g₀ S b Y Z := by
   rw [ccTensorBilin_apply (I := I) g₀ S b Y Z]
   rw [ccTensorModel]
-  rw [show ccTensorMultilinear (I := I) g₀ S b =
+  rw [show Mixed.ccTensorMultilinear (I := I) g₀ S b =
       (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from S.toSection b)
-        (unitZeroSec (I := I) (M := M) b) from rfl]
+        (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) b) from rfl]
   rw [unitEvalSection]
   refine congrArg _ ?_
   funext k
   fin_cases k <;> rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem covGrad_unitModel_eval_eq_metricCovariantDerivative_sub
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),
       smoothCcTensorBilinForm (I := I) g₀ S b u w =
@@ -205,15 +213,15 @@ theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons (X x) (Fin.cons (Y x) ![Z x])) =
-      metricCovDeriv (I := I) g₁ (LeviCivita (I := I) g₀)
+      metricCovDeriv (I := I) g₁ (leviCivitaConnection (I := I) g₀)
           (fun b => X b) (fun b => Y b) (fun b => Z b) x
-        - metricCovDeriv (I := I) g₁' (LeviCivita (I := I) g₀)
+        - metricCovDeriv (I := I) g₁' (leviCivitaConnection (I := I) g₀)
           (fun b => X b) (fun b => Y b) (fun b => Z b) x := by
   classical
-  rw [covGrad02_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀ S x (X x) Y Z]
+  rw [covGrad_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀ S x (X x) Y Z]
   have hfun : bilinEvalFn (I := I) (M := M) (unitEvalSection (I := I) (M := M) g₀ 2 S) Y Z =
       fun b : M => g₁.inner b (Y b) (Z b) - g₁'.inner b (Y b) (Z b) := by
     funext b
@@ -221,17 +229,17 @@ theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
       hbil b (Y b) (Z b)]
   rw [hfun]
   have hcorrY : Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 2 S x)
-        (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) ![Z x]) =
-      g₁.inner x ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)
-        - g₁'.inner x ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) := by
+        (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) ![Z x]) =
+      g₁.inner x ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x)
+        - g₁'.inner x ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) := by
     rw [unitEvalSection_eval_eq_ccTensorBilin (I := I) (M := M) g₀ S x
-      ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x), hbil]
+      ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x), hbil]
   have hcorrZ : Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 2 S x)
-        (Fin.cons (Y x) ![(LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)]) =
-      g₁.inner x (Y x) ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x))
-        - g₁'.inner x (Y x) ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)) := by
+        (Fin.cons (Y x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x)]) =
+      g₁.inner x (Y x) ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x))
+        - g₁'.inner x (Y x) ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x)) := by
     rw [unitEvalSection_eval_eq_ccTensorBilin (I := I) (M := M) g₀ S x (Y x)
-      ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)), hbil]
+      ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x (X x)), hbil]
   rw [hcorrY, hcorrZ]
   have hg₁ : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun b : M => g₁.inner b (Y b) (Z b)) x :=
     (DifferentialGeometry.Geometry.Operator.contMDiff_g_inner_of_smooth_sections
@@ -239,11 +247,14 @@ theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
   have hg₁' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun b : M => g₁'.inner b (Y b) (Z b)) x :=
     (DifferentialGeometry.Geometry.Operator.contMDiff_g_inner_of_smooth_sections
       (I := I) (M := M) g₁' Y Z x).mdifferentiableAt (by simp)
-  have hsplit : directionalDeriv (I := I)
-        (fun b : M => g₁.inner b (Y b) (Z b) - g₁'.inner b (Y b) (Z b)) x (X x) =
-      directionalDeriv (I := I) (fun b : M => g₁.inner b (Y b) (Z b)) x (X x)
-        - directionalDeriv (I := I) (fun b : M => g₁'.inner b (Y b) (Z b)) x (X x) := by
-    rw [directionalDeriv_eq, directionalDeriv_eq, directionalDeriv_eq]
+  have hsplit : NormedSpace.fromTangentSpace
+        (g₁.inner x (Y x) (Z x) - g₁'.inner x (Y x) (Z x))
+        (mfderiv I 𝓘(ℝ)
+          (fun b : M => g₁.inner b (Y b) (Z b) - g₁'.inner b (Y b) (Z b)) x (X x)) =
+      NormedSpace.fromTangentSpace (g₁.inner x (Y x) (Z x))
+          (mfderiv I 𝓘(ℝ) (fun b : M => g₁.inner b (Y b) (Z b)) x (X x))
+        - NormedSpace.fromTangentSpace (g₁'.inner x (Y x) (Z x))
+            (mfderiv I 𝓘(ℝ) (fun b : M => g₁'.inner b (Y b) (Z b)) x (X x)) := by
     rw [show (fun b : M => g₁.inner b (Y b) (Z b) - g₁'.inner b (Y b) (Z b)) =
         (fun b : M => g₁.inner b (Y b) (Z b)) - (fun b : M => g₁'.inner b (Y b) (Z b)) from rfl]
     rw [mfderiv_sub hg₁ hg₁']
@@ -252,8 +263,9 @@ theorem covGrad02_unitModel_eval_eq_metricCovDeriv_sub
   rw [metricCovDeriv, metricCovDeriv]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-theorem covGrad02_unitModel_eval_eq_metricDiffCovDeriv_sub
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem covGrad_unitModel_eval_eq_metricDifferenceCovariantDerivative_sub
     (g₀ g₁ g₁' : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (hbil : ∀ (b : M) (u w : TangentSpace I b),
       smoothCcTensorBilinForm (I := I) g₀ S b u w =
@@ -261,14 +273,14 @@ theorem covGrad02_unitModel_eval_eq_metricDiffCovDeriv_sub
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons (X x) (Fin.cons (Y x) ![Z x])) =
       metricDiffCovDeriv (I := I) g₁ g₀
           (fun b => X b) (fun b => Y b) (fun b => Z b) x
         - metricDiffCovDeriv (I := I) g₁' g₀
           (fun b => X b) (fun b => Y b) (fun b => Z b) x := by
-  rw [covGrad02_unitModel_eval_eq_metricCovDeriv_sub (I := I) (M := M) g₀ g₁ g₁' S hbil X Y Z x]
+  rw [covGrad_unitModel_eval_eq_metricCovariantDerivative_sub (I := I) (M := M) g₀ g₁ g₁' S hbil X Y Z x]
   rw [metricDiffCovDeriv_eq_metricCovDeriv (I := I) g₁ g₀
         (Y := fun b => Y b) (Z := fun b => Z b) Y.mdifferentiableAt Z.mdifferentiableAt,
       metricDiffCovDeriv_eq_metricCovDeriv (I := I) g₁' g₀
@@ -283,49 +295,50 @@ private lemma bilinEvalFn_unitEvalSection_eq_eval
       Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 2 S b)
         (Fin.cons (Y b) ![Z b]) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem covGrad_domDomCongrSection_swap_eval
     (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (x : M) (v : TangentSpace I x)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 0 2
-            (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S)).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2
+            (RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S)).toSection x)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons v (Fin.cons (Y x) ![Z x])) =
       Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
+          (CovariantGradient.covGrad (I := I) (M := M) g₀ 0 2 S).toSection x)
+          (DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.unitZeroSec (I := I) (M := M) x))
         (Fin.cons v (Fin.cons (Z x) ![Y x])) := by
   classical
   have hswap : ∀ b : M, ∀ (P Q : TangentSpace I b),
       Tensor0SSpace.eval
           (unitEvalSection (I := I) (M := M) g₀ 2
-            (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) b) (Fin.cons P ![Q]) =
+            (RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) b) (Fin.cons P ![Q]) =
         Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 2 S b)
           (Fin.cons Q ![P]) := by
     intro b P Q
     rw [← Tensor0SSpace.toModel_apply_tangent, ← Tensor0SSpace.toModel_apply_tangent]
-    change unitModel (I := I) (M := M) g₀ 2
-        (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) b
+    change UnitModel.unitModel (I := I) (M := M) g₀ 2
+        (RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) b
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) b
             (((Fin.cons P ![Q]) : Fin 2 → TangentSpace I b) i)) =
-      unitModel (I := I) (M := M) g₀ 2 S b
+      UnitModel.unitModel (I := I) (M := M) g₀ 2 S b
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) b
           (((Fin.cons Q ![P]) : Fin 2 → TangentSpace I b) i))
-    rw [domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap 0 1) S b]
+    rw [RicciDeTurck.domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap 0 1) S b]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     congr 1
     funext k
     fin_cases k <;> simp [Equiv.swap_apply_left, Equiv.swap_apply_right]
-  rw [covGrad02_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀
-        (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) x v Y Z,
-      covGrad02_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀ S x v Z Y]
+  rw [covGrad_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀
+        (RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) x v Y Z,
+      covGrad_unitModel_eval_eq_leibnizDefect (I := I) (M := M) g₀ S x v Z Y]
   have hbil : bilinEvalFn (I := I) (M := M)
         (unitEvalSection (I := I) (M := M) g₀ 2
-          (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S)) Y Z =
+          (RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S)) Y Z =
       bilinEvalFn (I := I) (M := M) (unitEvalSection (I := I) (M := M) g₀ 2 S) Z Y := by
     funext b
     rw [bilinEvalFn_unitEvalSection_eq_eval, bilinEvalFn_unitEvalSection_eq_eval]
@@ -333,24 +346,24 @@ theorem covGrad_domDomCongrSection_swap_eval
   rw [hbil]
   have hcorr1 : Tensor0SSpace.eval
         (unitEvalSection (I := I) (M := M) g₀ 2
-          (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) x)
-        (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x v) ![Z x]) =
+          (RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) x)
+        (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v) ![Z x]) =
       Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 2 S x)
-        (Fin.cons (Z x) ![(LeviCivita (I := I) g₀).toFun (fun b => Y b) x v]) :=
-    hswap x ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x v) (Z x)
+        (Fin.cons (Z x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v]) :=
+    hswap x ((leviCivitaConnection (I := I) g₀).toFun (fun b => Y b) x v) (Z x)
   have hcorr2 : Tensor0SSpace.eval
         (unitEvalSection (I := I) (M := M) g₀ 2
-          (domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) x)
-        (Fin.cons (Y x) ![(LeviCivita (I := I) g₀).toFun (fun b => Z b) x v]) =
+          (RicciDeTurck.domDomCongrSection (I := I) g₀ (Equiv.swap 0 1) S) x)
+        (Fin.cons (Y x) ![(leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v]) =
       Tensor0SSpace.eval (unitEvalSection (I := I) (M := M) g₀ 2 S x)
-        (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x v) ![Y x]) :=
-    hswap x (Y x) ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x v)
+        (Fin.cons ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v) ![Y x]) :=
+    hswap x (Y x) ((leviCivitaConnection (I := I) g₀).toFun (fun b => Z b) x v)
   rw [hcorr1, hcorr2]
   ring
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference
 
 end

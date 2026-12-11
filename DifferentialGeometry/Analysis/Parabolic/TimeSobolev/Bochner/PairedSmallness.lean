@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
+
+public section
 
 open scoped NNReal
 
@@ -18,13 +22,13 @@ theorem exists_pos_l2_slice_norm_lt {X : Type*} [NormedAddCommGroup X]
   obtain ⟨δ, hδ, hδT, hs⟩ := exists_pos_l2_slice_contraction_lt hT f C hC
   refine ⟨δ, hδ, hδT, ?_⟩
   intro a b ha hbT hd hdδ
-  have hsmall := hs a b ha hbT hd hdδ
+  have := hs a b ha hbT hd hdδ
   have hsqrt : 1 ≤ Real.sqrt (1 + (b - a)) :=
     Real.one_le_sqrt.mpr (by linarith)
   have hbase : (C : ℝ) ≤ (C : ℝ) * (1 + (b - a)) := by
     nlinarith [C.coe_nonneg]
   have hn := norm_nonneg (timeL2.slice f a b ha hbT)
-  have hnorm : ‖timeL2.slice f a b ha hbT‖ ≤
+  have : ‖timeL2.slice f a b ha hbT‖ ≤
       Real.sqrt (1 + (b - a)) * ‖timeL2.slice f a b ha hbT‖ := by
     nlinarith
   have htarget : ‖timeL2.slice f a b ha hbT‖ < ε₀ := by
@@ -66,8 +70,8 @@ theorem exists_pos_l2_slice_pair_contraction_lt
   have hn₂ := hs₂ a b ha hbT hd hd₂
   have hsum : ‖timeL2.slice f a b ha hbT‖ + ‖timeL2.slice g a b ha hbT‖ ≤ 2 * ε := by
     linarith
-  have hBt := mul_le_mul_of_nonneg_left hsqrt hB
-  have hCt := mul_le_mul_of_nonneg_left hsum hC
+  have := mul_le_mul_of_nonneg_left hsqrt hB
+  have := mul_le_mul_of_nonneg_left hsum hC
   dsimp only [gap] at hεeq hηeq hgap
   nlinarith
 

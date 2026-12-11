@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Atlas
+
+public section
 
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PartialDiffeomorph
+namespace DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -16,11 +20,11 @@ theorem pullbackMetricOn_transDiffeomorph
     (Φ : PartialDiffeomorph I I M N ∞) (e : N ≃ₘ⟮I, I⟯ P)
     (U : TopologicalSpace.Opens M) (hU : (U : Set M) ⊆ Φ.source)
     (k : SmoothRiemannianMetric I P) :
-    pullbackMetricOn (transDiffeomorph Φ e) U hU k =
+    pullbackMetricOn (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.transDiffeomorph Φ e) U hU k =
       pullbackMetricOn Φ U hU (Diffeomorph.pullbackMetric k e) := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [pullbackMetricOn_inner (transDiffeomorph Φ e) U hU k,
+  rw [pullbackMetricOn_inner (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.transDiffeomorph Φ e) U hU k,
     pullbackMetricOn_inner Φ U hU (Diffeomorph.pullbackMetric k e),
     Diffeomorph.pullbackMetric_inner]
   have hΦ : MDifferentiableAt I I (Φ : M → N) (x : M) :=
@@ -33,4 +37,4 @@ theorem pullbackMetricOn_transDiffeomorph
   rw [mfderiv_comp (x : M) he hΦ]
   rfl
 
-end DifferentialGeometry.PartialDiffeomorph
+end DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph

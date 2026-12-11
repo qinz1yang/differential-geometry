@@ -1,9 +1,21 @@
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+public section
+
 
 set_option autoImplicit false
 
@@ -12,9 +24,9 @@ open scoped Topology Manifold ContDiff
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
+namespace DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+
+
 
 section GenericGlue
 
@@ -86,13 +98,14 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)]
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Exponential
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
 theorem exists_exponential_ball_partial_diffeomorph
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
-    (hr : ENNReal.ofReal r < injRadius (I := I) g p)
+    (hr : ENNReal.ofReal (Real.sqrt (InjectivityRadius.metricUpperConst (I := I) g p) * r) <
+      InjectivityRadius.injRadius (I := I) g p)
     (hloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) I 1
       (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
       (Metric.ball (0 : E) r)) :
@@ -104,12 +117,12 @@ theorem exists_exponential_ball_partial_diffeomorph
       EqOn Φ (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
         (Metric.ball (0 : E) r) :=
   exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on hloc Metric.isOpen_ball
-    (injOn_expMap_ball_of_ofReal_lt_injRadius (I := I) g p hr)
+    (InjectivityRadius.injOn_expMap_modelBall_of_ofReal_lt_injRadius (I := I) g p hr)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exponential_map_is_local_diffeomorph_on_ball
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
-    (hr : r ≤ expMapC2Radius (I := I) g p) :
+    (hr : r ≤ GaussLemma.expMapC2Radius (I := I) g p) :
     IsLocalDiffeomorphOn 𝓘(ℝ, E) I 1
       (fun v : E => (expMap (I := I) g p (show TangentSpace I p from v) : M))
       (Metric.ball (0 : E) r) := by
@@ -118,9 +131,9 @@ theorem exponential_map_is_local_diffeomorph_on_ball
     exact IsManifold.of_le h1
   rintro ⟨x, hx⟩
   rw [Metric.mem_ball, dist_zero_right] at hx
-  have hxR : ‖x‖ < expMapC2Radius (I := I) g p := lt_of_lt_of_le hx hr
+  have hxR : ‖x‖ < GaussLemma.expMapC2Radius (I := I) g p := lt_of_lt_of_le hx hr
   have hsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source := by
-    have h := ball_subset_normalChartAt_target (I := I) g p hxR
+    have h := GaussLemma.ball_subset_normalChartAt_target (I := I) g p hxR
     rwa [NormalCoordinates.normalChartAt_target_eq] at h
   exact ⟨NormalCoordinates.expMapDiffeo (I := I) g p, hsrc,
     fun y hy => (NormalCoordinates.expMapDiffeo_apply_eq (I := I) g p hy).symm⟩
@@ -128,8 +141,9 @@ theorem exponential_map_is_local_diffeomorph_on_ball
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_exponential_ball_partial_diffeomorph_of_lt
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
-    (hrinj : ENNReal.ofReal r < injRadius (I := I) g p)
-    (hrC2 : r ≤ expMapC2Radius (I := I) g p) :
+    (hrinj : ENNReal.ofReal (Real.sqrt (InjectivityRadius.metricUpperConst (I := I) g p) * r) <
+      InjectivityRadius.injRadius (I := I) g p)
+    (hrC2 : r ≤ GaussLemma.expMapC2Radius (I := I) g p) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1,
       Φ.source = Metric.ball (0 : E) r ∧
       Φ.target = (fun v : E =>
@@ -151,14 +165,14 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)]
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
+open DifferentialGeometry.Geometry.Exponential
+open DifferentialGeometry.Geometry.Exponential.NormalCoordinates
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
 theorem exists_framed_exponential_ball_partial_diffeomorph
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
-    (hr : ENNReal.ofReal r < framedInjRadius (I := I) g p)
+    (hr : ENNReal.ofReal r < InjectivityRadius.framedInjRadius (I := I) g p)
     (hloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) I 1
       (framedExpMap (I := I) g p)
       (Metric.ball (0 : E) r)) :
@@ -168,11 +182,11 @@ theorem exists_framed_exponential_ball_partial_diffeomorph
       EqOn Φ (framedExpMap (I := I) g p)
         (Metric.ball (0 : E) r) :=
   exists_partial_diffeomorph_of_is_local_diffeomorph_on_inj_on hloc Metric.isOpen_ball
-    (injOn_framedExpMap_ball_of_ofReal_lt_framedInjRadius (I := I) g p hr)
+    (InjectivityRadius.injOn_framedExpMap_ball_of_ofReal_lt_framedInjRadius (I := I) g p hr)
 
 theorem framed_exponential_map_is_local_diffeomorph_on_ball
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
-    (hr : r ≤ metricCoerciveExpRadius (I := I) g p) :
+    (hr : r ≤ GaussLemma.metricCoerciveExpRadius (I := I) g p) :
     IsLocalDiffeomorphOn 𝓘(ℝ, E) I 1
       (framedExpMap (I := I) g p)
       (Metric.ball (0 : E) r) := by
@@ -181,21 +195,21 @@ theorem framed_exponential_map_is_local_diffeomorph_on_ball
     exact IsManifold.of_le h1
   rintro ⟨x, hx⟩
   rw [Metric.mem_ball, dist_zero_right] at hx
-  have hxGp : ‖x‖ < metricCoerciveExpRadius (I := I) g p := lt_of_lt_of_le hx hr
+  have hxGp : ‖x‖ < GaussLemma.metricCoerciveExpRadius (I := I) g p := lt_of_lt_of_le hx hr
   have hxR : ‖normalFrame (I := I) g p x‖ <
-      expMapC2Radius (I := I) g p := by
-    apply norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p
+      GaussLemma.expMapC2Radius (I := I) g p := by
+    apply GaussLemma.norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p
     simpa only [normalFrame_sqrt] using hxGp
   have hsrc : x ∈ (framedExpDiffeo (I := I) g p).source := by
     rw [framedExp_source]
-    exact mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hxR
+    exact GaussLemma.mem_expMapDiffeo_source_of_norm_lt_radius (I := I) g p hxR
   exact ⟨framedExpDiffeo (I := I) g p, hsrc,
     fun y hy => (framedExp_eq_expMap (I := I) g p hy).symm⟩
 
 theorem exists_framed_exponential_ball_partial_diffeomorph_of_lt
     (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ}
-    (hrinj : ENNReal.ofReal r < framedInjRadius (I := I) g p)
-    (hrC2 : r ≤ metricCoerciveExpRadius (I := I) g p) :
+    (hrinj : ENNReal.ofReal r < InjectivityRadius.framedInjRadius (I := I) g p)
+    (hrC2 : r ≤ GaussLemma.metricCoerciveExpRadius (I := I) g p) :
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1,
       Φ.source = Metric.ball (0 : E) r ∧
       Φ.target = framedExpMap (I := I) g p '' Metric.ball (0 : E) r ∧
@@ -206,6 +220,6 @@ theorem exists_framed_exponential_ball_partial_diffeomorph_of_lt
 
 end FramedExpBall
 
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Geometry.Comparison.NormalCoordinates

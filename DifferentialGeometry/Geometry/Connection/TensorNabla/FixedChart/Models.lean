@@ -1,17 +1,18 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Smooth
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
-import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+module
 
-namespace DifferentialGeometry
-namespace TensorLieDeriv
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+
+@[expose] public section
+
+namespace DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart
+
 
 noncomputable section
 
-
-open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
-    DifferentialGeometry.Tensor0SBundle Function
-open scoped Manifold Topology Bundle ContDiff
+open _root_.Bundle Set IsManifold ContinuousLinearMap VectorField Filter
+    DifferentialGeometry.Geometry.TensorField Function
+open scoped Manifold Topology _root_.Bundle ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -74,23 +75,6 @@ noncomputable def tensorRSModelAt (r s : ℕ) (x₀ x : M)
   exact ((trivializationAt (TensorRSModel r s 𝕜 E)
     (fun x => TensorRSSpace r s I x) x₀) ⟨x, T⟩).2
 
-omit [CompleteSpace 𝕜] in
-theorem tensorRSModelAt_trivializationAt_symm (r s : ℕ) (x₀ : M)
-    (T : TensorRSModel r s 𝕜 E) :
-    letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
-    tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
-        r s x₀ x₀
-        ((trivializationAt (TensorRSModel r s 𝕜 E)
-          (fun x => TensorRSSpace r s I x) x₀).symm x₀ T) = T := by
-  let := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
-  unfold tensorRSModelAt
-  exact congrArg Prod.snd
-    ((trivializationAt (TensorRSModel r s 𝕜 E)
-      (fun x => TensorRSSpace r s I x) x₀).apply_mk_symm
-        (mem_baseSet_trivializationAt (TensorRSModel r s 𝕜 E)
-          (fun x => TensorRSSpace r s I x) x₀)
-        T)
-
 noncomputable def tensorRSModelInChart (r s : ℕ) (x₀ : M)
     (T : (x : M) →
       TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x)
@@ -101,5 +85,5 @@ end SmoothVectorFieldRSNabla
 
 end
 
-end TensorLieDeriv
-end DifferentialGeometry
+
+end DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart

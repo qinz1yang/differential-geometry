@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Topology.Manifold.TransverseGraph
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Geometry.Curvature.RoundCylinderSectionalCurvature
-import Mathlib.LinearAlgebra.Dimension.RankNullity
+module
+
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import DifferentialGeometry.Geometry.Curvature.RoundCylinderSectionalCurvature
+public import DifferentialGeometry.Topology.GraphBand
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.Manifold.TransverseGraph
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -74,7 +78,7 @@ theorem exists_diffeomorph_graph_of_positive_tangent_sectional_curvature
       dsimp only [z]
       rw [map_sub, hvw, sub_self]
     rw [hAz] at hp
-    let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+    let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
     have hzero := Geometry.metricRm04StandardAt_eq_zero_of_not_linearIndependent
       (g.prod (euclideanMetric (E := ℝ))) (e p) 0
       (mfderiv I (J.prod 𝓘(ℝ)) e p uT) (by
@@ -86,7 +90,6 @@ theorem exists_diffeomorph_graph_of_positive_tangent_sectional_curvature
   exact DifferentialGeometry.Topology.Manifold.exists_diffeomorph_graph_of_transverse_embedding
     e he hinj himm hdim
     (vertical_not_mem_range_of_positive_tangent_sectional_curvature g e hdim2 hsec)
-
 
 theorem exists_diffeomorph_graph_of_nonzero_tangent_sectional_curvature
     [CompactSpace M] [ConnectedSpace M] [ConnectedSpace N]
@@ -102,7 +105,7 @@ theorem exists_diffeomorph_graph_of_nonzero_tangent_sectional_curvature
   let _ : LocallyPathConnectedSpace M :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners I
   let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hproj (p : M) : Function.Injective
       ((ContinuousLinearMap.fst ℝ F ℝ).comp (mfderiv I (J.prod 𝓘(ℝ)) e p)) := by
     let A : E →L[ℝ] F × ℝ := mfderiv I (J.prod 𝓘(ℝ)) e p

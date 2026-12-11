@@ -3,11 +3,61 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PlaneComplex
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.LinearAlgebra.AffineSpace.Combination
-import Mathlib.Order.Fin.Finset
+/- Modified 2026-12 by the DifferentialGeometry project (Apache-2.0 §4(b) change notice): adapted to Lean 4.36.0 and Mathlib v4.36.0;
+statements unchanged unless listed; see this package's MODIFICATIONS.md. -/
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PlaneComplex
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.LinearAlgebra.AffineSpace.Combination
+public import Mathlib.Order.Fin.Finset
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.Finset.Lattice.Basic
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Abel
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+
+@[expose] public section
 
 /-!
 # Subdividing finite plane complexes by affine lines
@@ -472,7 +522,7 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
       · intro x hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
-          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_zero, AffineMap.coe_neg,
+          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_zero, FunLike.coe_neg,
             Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero, zero_sub, neg_neg,
             Matrix.cons_val, sub_self, neg_zero, Std.le_refl, zero_add, neg_sub, sub_nonneg] <;>
           (try field_simp) <;> nlinarith
@@ -480,15 +530,15 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
           simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_one,
-            Matrix.cons_val_zero, AffineMap.coe_neg, Pi.neg_apply,
+            Matrix.cons_val_zero, FunLike.coe_neg, Pi.neg_apply,
             referenceVertexAffine_planePoint, mul_zero, add_zero, neg_sub, tsub_le_iff_right,
             zero_add, Matrix.cons_val, mul_one, sub_self, neg_zero, Std.le_refl] <;>
-          (try field_simp) <;> nlinarith
+          (field_simp) <;> nlinarith
       · intro x hx
         fin_cases x <;>
           simp only [Fin.isValue, Fin.zero_eta, Finset.mem_insert, Fin.reduceEq,
             Finset.mem_singleton, or_self, or_false, referenceSplitPosition, Matrix.cons_val_zero,
-            AffineMap.coe_neg, Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero,
+            FunLike.coe_neg, Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero,
             zero_sub, neg_neg, one_ne_zero, not_false_eq_true, Finset.inter_insert_of_notMem,
             or_true, Finset.inter_singleton_of_mem, iff_false, Fin.mk_one, Fin.reduceFinMk,
             Matrix.cons_val, sub_self, neg_zero, zero_add, neg_sub] at hx ⊢ <;>
@@ -497,12 +547,12 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
         fin_cases x <;>
           simp only [Fin.isValue, Fin.zero_eta, Finset.mem_insert, zero_ne_one, Fin.reduceEq,
             Finset.mem_singleton, or_self, Fin.mk_one, or_false, referenceSplitPosition,
-            Matrix.cons_val_one, Matrix.cons_val_zero, AffineMap.coe_neg, Pi.neg_apply,
+            Matrix.cons_val_one, Matrix.cons_val_zero, FunLike.coe_neg, Pi.neg_apply,
             referenceVertexAffine_planePoint, mul_zero, add_zero, neg_sub, one_ne_zero,
             not_false_eq_true, Finset.inter_insert_of_notMem, or_true,
             Finset.inter_singleton_of_mem, iff_false, Fin.reduceFinMk, Matrix.cons_val, mul_one,
             zero_add, sub_self, neg_zero] at hx ⊢ <;>
-          (try field_simp) <;> nlinarith
+          (field_simp) <;> nlinarith
     · apply convexHull_image_inter_of_affine_separation _
         (referenceSplitPosition_injective ha0 ha1 hb0 hb1) _ _ (-referenceOuterAffine a b)
       · intro x hx
@@ -512,11 +562,11 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
       · intro x hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
-          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val, AffineMap.coe_neg,
+          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val, FunLike.coe_neg,
             Pi.neg_apply, referenceOuterAffine_planePoint, mul_zero, mul_one, zero_add, neg_sub,
             tsub_le_iff_right, ne_eq, ha0.ne', not_false_eq_true, inv_mul_cancel₀, add_zero,
             sub_self, neg_zero, Std.le_refl, hb0.ne'];
-          (try field_simp); nlinarith
+          (field_simp); nlinarith
       · intro x hx
         fin_cases x <;> simp [referenceSplitPosition, referenceOuterAffine_planePoint,
           ha0.ne', hb0.ne'] at hx ⊢
@@ -529,7 +579,7 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
       · intro x hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
-          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_zero, AffineMap.coe_neg,
+          simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_zero, FunLike.coe_neg,
             Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero, zero_sub, neg_neg,
             Matrix.cons_val, sub_self, neg_zero, Std.le_refl, zero_add, neg_sub, sub_nonneg] <;>
           (try field_simp) <;> nlinarith
@@ -537,15 +587,15 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl | rfl <;>
           simp only [referenceSplitPosition, Fin.isValue, Matrix.cons_val_one,
-            Matrix.cons_val_zero, AffineMap.coe_neg, Pi.neg_apply,
+            Matrix.cons_val_zero, FunLike.coe_neg, Pi.neg_apply,
             referenceVertexAffine_planePoint, mul_zero, add_zero, neg_sub, tsub_le_iff_right,
             zero_add, Matrix.cons_val, mul_one, sub_self, neg_zero, Std.le_refl] <;>
-          (try field_simp) <;> nlinarith
+          (field_simp) <;> nlinarith
       · intro x hx
         fin_cases x <;>
           simp only [Fin.isValue, Fin.zero_eta, Finset.mem_insert, Fin.reduceEq,
             Finset.mem_singleton, or_self, or_false, referenceSplitPosition, Matrix.cons_val_zero,
-            AffineMap.coe_neg, Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero,
+            FunLike.coe_neg, Pi.neg_apply, referenceVertexAffine_planePoint, mul_zero, add_zero,
             zero_sub, neg_neg, one_ne_zero, not_false_eq_true, Finset.inter_insert_of_notMem,
             or_true, Finset.inter_singleton_of_mem, iff_false, Fin.mk_one, Fin.reduceFinMk,
             Matrix.cons_val, sub_self, neg_zero, zero_add, neg_sub] at hx ⊢ <;>
@@ -554,12 +604,12 @@ noncomputable def referenceSplitMesh (a b : ℝ) (ha0 : 0 < a) (ha1 : a < 1)
         fin_cases x <;>
           simp only [Fin.isValue, Fin.zero_eta, Finset.mem_insert, zero_ne_one, Fin.reduceEq,
             Finset.mem_singleton, or_self, Fin.mk_one, or_false, referenceSplitPosition,
-            Matrix.cons_val_one, Matrix.cons_val_zero, AffineMap.coe_neg, Pi.neg_apply,
+            Matrix.cons_val_one, Matrix.cons_val_zero, FunLike.coe_neg, Pi.neg_apply,
             referenceVertexAffine_planePoint, mul_zero, add_zero, neg_sub, one_ne_zero,
             not_false_eq_true, Finset.inter_insert_of_notMem, or_true,
             Finset.inter_singleton_of_mem, iff_false, Fin.reduceFinMk, Matrix.cons_val, mul_one,
             zero_add, sub_self, neg_zero] at hx ⊢ <;>
-          (try field_simp) <;> nlinarith
+          (field_simp) <;> nlinarith
     · simp
     · apply convexHull_image_inter_of_affine_separation _
         (referenceSplitPosition_injective ha0 ha1 hb0 hb1) _ _ (referenceDiagonalAffine a)
@@ -1064,7 +1114,7 @@ theorem neg (f : Plane →ᵃ[ℝ] ℝ) (p q : Plane) :
     affineCutPoint (-f) p q = affineCutPoint f p q := by
   unfold affineCutPoint
   congr 1
-  simp only [AffineMap.coe_neg, Pi.neg_apply]
+  simp only [FunLike.coe_neg, Pi.neg_apply]
   by_cases h : f p - f q = 0
   · have hpq : f p = f q := sub_eq_zero.mp h
     rw [hpq]
@@ -1242,7 +1292,7 @@ theorem crossingPairs_neg : M.crossingPairs (-f) = M.crossingPairs f := by
   unfold crossingPairs
   apply Finset.filter_congr
   intro uv huv
-  simp only [AffineMap.coe_neg, Pi.neg_apply]
+  simp only [FunLike.coe_neg, Pi.neg_apply]
   ring_nf
 
 theorem refinementPoints_neg : M.refinementPoints (-f) = M.refinementPoints f := by
@@ -2040,7 +2090,6 @@ theorem strictMeshFor_triangles (v : Fin 3 → M.Vertex)
   simp [strictMeshFor, strictPatternTriangles, referenceSplitMesh,
     referenceSplitTriangles, TriangleMesh.reindex, TriangleMesh.mapAffineEquiv,
     strictVerticesEmbedding]
-  rfl
 
 theorem edgeMeshFor_triangles (v : Fin 3 → M.Vertex)
     (hv : AffineIndependent ℝ (M.position ∘ v))
@@ -2050,7 +2099,6 @@ theorem edgeMeshFor_triangles (v : Fin 3 → M.Vertex)
   simp [edgeMeshFor, edgePatternTriangles, referenceEdgeSplitMesh,
     referenceEdgeSplitTriangles, TriangleMesh.reindex, TriangleMesh.mapAffineEquiv,
     edgeVerticesEmbedding]
-  rfl
 
 theorem strictNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
     (hv : AffineIndependent ℝ (M.position ∘ v))
@@ -2069,13 +2117,13 @@ theorem strictNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
     change f ((M.strictMeshFor (-f) v hv (by simpa) (by simpa) (by simpa)).position y) ≤ 0
-    simpa only [strictMeshFor, TriangleMesh.reindex, AffineMap.coe_neg, Pi.neg_apply,
+    simpa only [strictMeshFor, TriangleMesh.reindex, FunLike.coe_neg, Pi.neg_apply,
       neg_nonneg] using hm y hy
   · left
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
     change 0 ≤ f ((M.strictMeshFor (-f) v hv (by simpa) (by simpa) (by simpa)).position y)
-    simpa only [strictMeshFor, TriangleMesh.reindex, AffineMap.coe_neg, Pi.neg_apply,
+    simpa only [strictMeshFor, TriangleMesh.reindex, FunLike.coe_neg, Pi.neg_apply,
       neg_nonpos] using hm y hy
 
 theorem edgeNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
@@ -2095,13 +2143,13 @@ theorem edgeNegativeMeshFor_monochromatic (v : Fin 3 → M.Vertex)
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
     change f ((M.edgeMeshFor (-f) v hv (by simpa) (by simpa)).position y) ≤ 0
-    simpa only [edgeMeshFor, TriangleMesh.reindex, AffineMap.coe_neg, Pi.neg_apply,
+    simpa only [edgeMeshFor, TriangleMesh.reindex, FunLike.coe_neg, Pi.neg_apply,
       neg_nonneg] using hm y hy
   · left
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Finset.mem_map.mp hx
     change 0 ≤ f ((M.edgeMeshFor (-f) v hv (by simpa) (by simpa)).position y)
-    simpa only [edgeMeshFor, TriangleMesh.reindex, AffineMap.coe_neg, Pi.neg_apply,
+    simpa only [edgeMeshFor, TriangleMesh.reindex, FunLike.coe_neg, Pi.neg_apply,
       neg_nonpos] using hm y hy
 
 theorem strictPattern_monochromatic_positive (z : Fin 5 → M.RefinedVertex f)

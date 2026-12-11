@@ -1,4 +1,8 @@
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Topology.Separation.Regular
+
+public section
 
 section
 

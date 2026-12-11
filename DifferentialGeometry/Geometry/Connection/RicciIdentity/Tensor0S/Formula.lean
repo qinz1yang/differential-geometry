@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.Tensor.RicciIdentity
+module
+
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -9,10 +12,10 @@ set_option autoImplicit false
 noncomputable section
 
 open DifferentialGeometry.Geometry.Operator
-namespace DifferentialGeometry.Tensor.RicciIdentity
+namespace DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.SlotAlgebra
+open _root_.Bundle DifferentialGeometry.Geometry.TensorField
+open DifferentialGeometry.Analysis.Multilinear
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -45,7 +48,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
     (hRm13 : rm13RealizesConnection (I := I) cov Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
-    (hnabla2 : Nabla20SRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
+    (hnabla2 : SecondNablaRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
       nabla2Alpha) :
     let X : TangentSpace I x := Xsec x
     let Y : TangentSpace I x := Ysec x
@@ -78,7 +81,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
               (Function.update
                 (fun b : Fin (s + 1) => WY b x) a
                 ((cov (fun p : M => WY a p) x) (Xsec x))) := by
-    have h := Nabla20SRealizesAt.eval_smooth_slots
+    have h := SecondNablaRealizesAt.eval_smooth_slots
       (I := I) hnabla2 Xsec WY
     simpa using h
   have hYX :
@@ -91,7 +94,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
               (Function.update
                 (fun b : Fin (s + 1) => WX b x) a
                 ((cov (fun p : M => WX a p) x) (Ysec x))) := by
-    have h := Nabla20SRealizesAt.eval_smooth_slots
+    have h := SecondNablaRealizesAt.eval_smooth_slots
       (I := I) hnabla2 Ysec WX
     simpa using h
   have hFY (p : M) :
@@ -336,7 +339,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
     have hbaseSmooth :
         ContMDiffAt I 𝓘(Real, Real) (∞ : WithTop ℕ∞) baseScalar x := by
       simpa [baseScalar] using
-        Tensor0SBundle.tensor0SField_eval_smooth_slots_contMDiffAt
+        TensorNabla.Regularity.tensor0SField_eval_smooth_slots_contMDiffAt
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           alphaSec Vsec x
     have hbase2 :
@@ -375,14 +378,14 @@ private theorem tensor0S_commutator_expansion_from_realizes
         MDifferentiableAt I 𝓘(Real, Real)
           (fun p : M => alphaSec p (fun a : Fin s => VYq q a p)) x := by
       exact
-        Tensor0SBundle.tensor0SField_eval_C1_slots_mdiffAt
+        TensorNabla.Regularity.tensor0SField_eval_C1_slots_mdiffAt
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           alphaSec (VYq q) x (hVYq_C1 q)
     have hCX_mdiff (q : Fin s) :
         MDifferentiableAt I 𝓘(Real, Real)
           (fun p : M => alphaSec p (fun a : Fin s => VXq q a p)) x := by
       exact
-        Tensor0SBundle.tensor0SField_eval_C1_slots_mdiffAt
+        TensorNabla.Regularity.tensor0SField_eval_C1_slots_mdiffAt
           (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           alphaSec (VXq q) x (hVXq_C1 q)
     have hCY_sum_mdiff :
@@ -399,8 +402,8 @@ private theorem tensor0S_commutator_expansion_from_realizes
           simp
         rw [hfun]
         exact
-          mdiffAt_finset_sum (I := I) Finset.univ
-            (fun q : Fin s => fun p : M =>
+          MDifferentiableAt.sum (t := Finset.univ)
+            (f := fun q : Fin s => fun p : M =>
               alphaSec p (fun a : Fin s => VYq q a p))
             (by intro q hq; exact hCY_mdiff q)
     have hCX_sum_mdiff :
@@ -417,8 +420,8 @@ private theorem tensor0S_commutator_expansion_from_realizes
           simp
         rw [hfun]
         exact
-          mdiffAt_finset_sum (I := I) Finset.univ
-            (fun q : Fin s => fun p : M =>
+          MDifferentiableAt.sum (t := Finset.univ)
+            (f := fun q : Fin s => fun p : M =>
               alphaSec p (fun a : Fin s => VXq q a p))
             (by intro q hq; exact hCX_mdiff q)
     have hFY_fun :
@@ -585,7 +588,7 @@ private theorem tensor0S_commutator_expansion_from_realizes
             (x := x) (v := Ysec x)
             (by intro q hq; exact hCX_mdiff q)
       rw [hsum]
-    have : CompleteSpace E := FiniteDimensional.complete Real E
+    have : CompleteSpace E := FiniteDimensional.completeSpace Real E
     have : IsManifold I 3 M := by
       exact IsManifold.of_le (I := I) (M := M)
         (by exact WithTop.coe_le_coe.2 (le_top : (3 : ℕ∞) ≤ (⊤ : ℕ∞)))
@@ -918,7 +921,7 @@ theorem tensor0S_ricciIdentity_with_torsion
     (hRm13 : rm13RealizesConnection (I := I) cov Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
-    (hnabla2 : Nabla20SRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
+    (hnabla2 : SecondNablaRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
       nabla2Alpha) :
     Tensor0SRicciIdentityWithTorsionAt (I := I) Rm13 alpha nablaAlpha
       nabla2Alpha (fun X Y => cov.torsion x X Y) := by
@@ -969,7 +972,7 @@ theorem tensor0S_ricciIdentity_of_torsionFree
     (hRm13 : rm13RealizesConnection (I := I) cov Rm13)
     (halpha : alphaSec x = alpha)
     (hnablaAlpha : nablaAlphaSec x = nablaAlpha)
-    (hnabla2 : Nabla20SRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
+    (hnabla2 : SecondNablaRealizesAt (I := I) s cov alphaSec nablaAlphaSec x
       nabla2Alpha)
     (htor : cov.torsion x = 0) :
     Tensor0SRicciIdentityAt (I := I) Rm13 alpha nabla2Alpha := by
@@ -990,7 +993,7 @@ def RicciIdentity0SAt {x : M} {s : ℕ}
     Prop :=
   comm = curvatureAction
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem ricci_identity_0s {x : M} {s : ℕ}
     (comm curvatureAction :
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (s + 2) x)
@@ -998,4 +1001,4 @@ theorem ricci_identity_0s {x : M} {s : ℕ}
     comm = curvatureAction :=
   h
 
-end DifferentialGeometry.Tensor.RicciIdentity
+end DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S

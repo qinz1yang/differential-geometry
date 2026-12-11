@@ -1,11 +1,14 @@
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointJets
-import DifferentialGeometry.Analysis.ODE.Flow.VariationalBounds
-import DifferentialGeometry.Analysis.ODE.Stability.Tube
-import DifferentialGeometry.Analysis.Calculus.Periodic.Convergence
+module
+
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Convergence
+public import DifferentialGeometry.Analysis.ODE.Flow.VariationalBounds
+public import DifferentialGeometry.Analysis.ODE.Stability.Tube
+
+public section
 
 namespace DifferentialGeometry.Analysis.ODE.Flow
 
@@ -436,9 +439,8 @@ theorem spatialJetPrefix_paramTangentVF_tendstoUniformlyOn
     exact hi k (q.1.1, q.2) ⟨⟨q.1, hq.1, rfl⟩, hq.2⟩
   have hFInf : ContinuousOn FInf (C ×ˢ J) := by
     apply ContinuousOn.prodMk ?_ continuousOn_fst
-    apply continuousOn_spatialJetPrefix
-    intro k hk
-    exact (hcInf k hk).comp
+    refine continuousOn_pi.mpr fun k => ?_
+    exact (hcInf k.val (Nat.le_of_lt_succ k.isLt)).comp
       ((continuous_fst.fst.prodMk continuous_snd).continuousOn)
       (fun q hq => ⟨⟨q.1, hq.1, rfl⟩, hq.2⟩)
   let D : Set (A × Y) := FInf '' (C ×ˢ J)
@@ -482,9 +484,8 @@ private theorem continuousOn_spatialJetPrefix_paramTangentVF
       (fun q : (X × (Q →L[ℝ] X)) × ℝ =>
         (spatialJetPrefix (n + 1) (v q.2) q.1.1, q.1)) (C ×ˢ J) := by
     apply ContinuousOn.prodMk ?_ continuousOn_fst
-    apply continuousOn_spatialJetPrefix
-    intro k hk
-    exact (hc k hk).comp ((continuous_fst.fst.prodMk continuous_snd).continuousOn)
+    refine continuousOn_pi.mpr fun k => ?_
+    exact (hc k.val (Nat.le_of_lt_succ k.isLt)).comp ((continuous_fst.fst.prodMk continuous_snd).continuousOn)
       (fun q hq => ⟨⟨q.1, hq.1, rfl⟩, hq.2⟩)
   exact (hT.comp_continuousOn hF).congr fun q hq =>
     (hTeq v q.2 (hv q.2 hq.2) q.1).symm

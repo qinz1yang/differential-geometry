@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.AsymptoticRays
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.AsymptoticRays
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
+
+public section
 
 noncomputable section
 
@@ -100,7 +104,7 @@ private theorem quasi_geodesic_endpoints_ne [FiniteDimensional ℝ E]
   have hline : geodesicLine (q 0) v hv ho (dist (q 0) (q t)) =
       geodesicLine (q 0) w hw how' (dist (q 0) (q t)) :=
     dist_eq_zero.mp (le_antisymm
-      ((dist_geodesicLine_le_of_forward_endpoint_eq (q 0) (q 0) v w hv ho hw how' he
+      ((dist_geodesicLine_le_of_common_future_endpoint (q 0) (q 0) v w hv ho hw how' he
         dist_nonneg).trans_eq (dist_self _)) dist_nonneg)
   have hclose : dist (q t) (qn s) ≤ 2 * K := by
     have hn := hnearN s hs
@@ -272,7 +276,6 @@ private theorem exists_quasi_geodesic_dist_le
   refine ⟨u, ?_⟩
   apply le_of_tendsto ((hzLim.comp hφ.tendsto_atTop).dist (hq.continuousAt.tendsto.comp hlim))
   exact Filter.Eventually.of_forall fun n => (hdist (φ n)).le
-
 
 theorem morse_lemma_line [FiniteDimensional ℝ E] (L C : ℝ) (hL : 1 ≤ L) (hC : 0 ≤ C) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ (q : ℝ → Hyperboloid E), Continuous q →

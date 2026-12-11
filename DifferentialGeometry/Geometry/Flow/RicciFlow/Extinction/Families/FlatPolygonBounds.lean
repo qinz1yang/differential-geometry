@@ -1,16 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonRampCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonLength
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamilyFrontier
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonLength
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonRampCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamilyFrontier
+
+public section
 
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+namespace DifferentialGeometry.RicciFlow.Extinction.Families
 
-open Surgery.Topology Width CurveShortening
+open DifferentialGeometry.Topology.LoopSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
@@ -39,13 +43,13 @@ theorem rfs_flat_polygon_bounds (g : SmoothRiemannianMetric I Q)
             (initialRamp c).length (fun _ => g) lambda 0 ≤ loopLength g γ.toContinuousLoop + 1 ∧
             (initialRamp c).totalCurvature (fun _ => g) lambda 0 ≤ (N : ℝ) * Real.pi) ∧
       (∀ (K : Type*) [TopologicalSpace K] (N : ℕ), 2 ≤ N →
-        ∀ v : K → Surgery.Topology.Circle → Q,
+        ∀ v : K → DifferentialGeometry.Topology.Homotopy.LoopModel.Circle → Q,
           (∀ i : Fin N, Continuous (fun k => polygonVertex (v k) N i.val)) →
           (∀ k (i : Fin N), riemannianEDistOf g (polygonVertex (v k) N i.val)
             (polygonVertex (v k) N (i.val + 1)) < ENNReal.ofReal radius) →
           ∀ m : ℕ, Continuous (fun p : K × ℝ =>
             iteratedDeriv m (fun x : ℝ =>
-              e.map (flatPolygon g P N (v p.1) (x : Surgery.Topology.Circle))) p.2)) := by
+              e.map (flatPolygon g P N (v p.1) (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))) p.2)) := by
   obtain ⟨radius, hradius, hsegment, hsmooth, _hdiag⟩ := shortSegment_neighborhood g
   refine ⟨radius, hradius, ?_, ?_⟩
   · intro N hN γ hedges
@@ -64,7 +68,7 @@ theorem rfs_flat_polygon_bounds (g : SmoothRiemannianMetric I Q)
       flatPolygon_loopLength_le g P hNpos γ c hc hseg, ?_⟩
     · intro i m hm
       set F : ℝ → EuclideanSpace ℝ (Fin d) :=
-        fun x : ℝ => e.map (flatPolygon g P N γ (x : Surgery.Topology.Circle)) with hF
+        fun x : ℝ => e.map (flatPolygon g P N γ (x : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) with hF
       change iteratedDeriv m F ((i : ℝ) / N) = 0
       set q : ℤ := i / N with hq
       set r : ℤ := i % N with hr
@@ -81,8 +85,8 @@ theorem rfs_flat_polygon_bounds (g : SmoothRiemannianMetric I Q)
       have hper : (fun y : ℝ => F (y + (q : ℝ))) = F := by
         funext y
         rw [hF]
-        change e.map (flatPolygon g P N γ ((y + (q : ℝ) : ℝ) : Surgery.Topology.Circle)) =
-          e.map (flatPolygon g P N γ (y : Surgery.Topology.Circle))
+        change e.map (flatPolygon g P N γ ((y + (q : ℝ) : ℝ) : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle)) =
+          e.map (flatPolygon g P N γ (y : DifferentialGeometry.Topology.Homotopy.LoopModel.Circle))
         rw [flatPolygon_add_int g P N γ q y]
       have hshift : iteratedDeriv m F ((r : ℝ) / N) =
           iteratedDeriv m F ((r : ℝ) / N + (q : ℝ)) := by
@@ -106,4 +110,4 @@ theorem rfs_flat_polygon_bounds (g : SmoothRiemannianMetric I Q)
     exact continuous_flatPolygon_jets_of_radius g P e
       (fun p q h => (hsegment p q h).1) hsmooth (by omega) v hv hedges m
 
-end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
+end DifferentialGeometry.RicciFlow.Extinction.Families

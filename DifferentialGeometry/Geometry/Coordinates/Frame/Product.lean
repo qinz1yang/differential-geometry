@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+
+public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-theorem extChartAt_prod (x : M) (y : N) :
+protected theorem extChartAt_prod (x : M) (y : N) :
     extChartAt (I.prod J) (x, y) = (extChartAt I x).prod (extChartAt J y) := by
   refine PartialEquiv.ext (fun z => ?_) (fun z => ?_) ?_
   · simp only [extChartAt_coe, Function.comp_apply, prodChartedSpace_chartAt,

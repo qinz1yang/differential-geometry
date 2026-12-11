@@ -1,21 +1,16 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerLocal
+module
 
-/-!
-# Connected selected carriers and their exact remaining boundary count
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerLocal
 
-The two actual connected cut pieces meet in the quotient at the selected seam, so their selected
-carrier has connected interior without a supplied product model. For a solid and host pair the
-remaining boundary sides are exactly the host sides other than the selected side. Every side
-of an unselected host self seam remains a distinct port.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert.RelativeNormalization.MixedStage
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} (σ : MixedStage Q)
 
 private def selectedCarrierPieceMap (j : Fin σ.toTorus.pairing.count)
@@ -88,7 +83,6 @@ theorem selectedCarrier_connected (j : Fin σ.toTorus.pairing.count) :
     ⟨P.quotientMap x.val, ⟨⟨x.val.val, hx⟩, rfl⟩, ⟨⟨y.val.val, hy⟩, hxy.symm⟩⟩
   exact connectedSpace_iff_univ.mpr (hcov ▸ hfc.union hinter hgc)
 
-
 theorem selectedCarrier_interior_connected (j : Fin σ.toTorus.pairing.count) :
     IsConnected ((σ.selectedCarrier j).interior :
       Set (σ.toTorus.restrictAlongPairing (σ.toTorus.seamPair j) {j}
@@ -98,7 +92,7 @@ theorem selectedCarrier_interior_connected (j : Fin σ.toTorus.pairing.count) :
   exact ⟨Manifold.dense_manifold_interior.nonempty,
     Manifold.isPreconnected_manifold_interior⟩
 
-private theorem selectedBoundary_ne_pairSide (j : Fin σ.toTorus.pairing.count)
+theorem selectedBoundary_ne_pairSide (j : Fin σ.toTorus.pairing.count)
     (a : σ.toTorus.AlongBoundarySide (σ.toTorus.seamPair j) {j}) (b : Bool) :
     a.val ≠ σ.toTorus.pairSide j b := by
   intro he
@@ -106,7 +100,7 @@ private theorem selectedBoundary_ne_pairSide (j : Fin σ.toTorus.pairing.count)
   rw [he] at hh
   cases b <;> simp [TorusPresentation.pairSide] at hh
 
-private def selectedHostSide (j : Fin σ.toTorus.pairing.count) (b : Bool) :
+def selectedHostSide (j : Fin σ.toTorus.pairing.count) (b : Bool) :
     σ.toTorus.OwnedSide (σ.hostPiece j b) :=
   ⟨σ.toTorus.pairSide j (!b), by
     change σ.toTorus.sidePiece (σ.toTorus.pairSide j (!b)) = σ.seamPiece j (!b)
@@ -177,4 +171,4 @@ theorem card_selected_boundary (j : Fin σ.toTorus.pairing.count) (b : Bool)
   rw [hone, σ.card_ownedSide_eq_kind _ (σ.hostPiece_not_mem_frozen hj b)]
   omega
 
-end GC.Seifert.RelativeNormalization.MixedStage
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedStage

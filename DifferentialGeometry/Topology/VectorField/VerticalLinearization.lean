@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.VectorField.Linearization
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Calculus.VectorField
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -57,6 +61,20 @@ theorem mfderiv_tangentBundle_proj_verticalLift (x : M) (v : TangentSpace I x) :
   rw [mfderiv_tangentBundle_proj_apply]
   rfl
 
+theorem mdifferentiableAt_fiberCurve (x : M) (v : TangentSpace I x) :
+    MDifferentiableAt 𝓘(𝕜, 𝕜) I.tangent
+      (fun t : 𝕜 => (⟨x, t • v⟩ : TangentBundle I M)) 0 := by
+  rw [mdifferentiableAt_totalSpace]
+  refine ⟨mdifferentiableAt_const, ?_⟩
+  have heq : (fun t : 𝕜 =>
+      (trivializationAt E (TangentSpace I) x (⟨x, t • v⟩ : TangentBundle I M)).2) =
+      (fun t : 𝕜 => t • v) := by
+    funext t
+    change tangentCoordChange I x x x (t • v) = t • v
+    exact tangentCoordChange_self (mem_extChartAt_source x)
+  rw [heq]
+  exact mdifferentiableAt_id.smul mdifferentiableAt_const
+
 theorem verticalLift_eq_mfderiv_fiberCurve (x : M) (v : TangentSpace I x) :
     verticalLift (I := I) x v =
       mfderiv 𝓘(𝕜, 𝕜) I.tangent
@@ -69,11 +87,8 @@ theorem verticalLift_eq_mfderiv_fiberCurve (x : M) (v : TangentSpace I x) :
     change tangentCoordChange I x x x (t • v) = t • v
     exact tangentCoordChange_self (mem_extChartAt_source x)
   have hd : MDifferentiableAt 𝓘(𝕜, 𝕜) I.tangent
-      (fun t : 𝕜 => (⟨x, t • v⟩ : TangentBundle I M)) 0 := by
-    rw [mdifferentiableAt_totalSpace]
-    refine ⟨mdifferentiableAt_const, ?_⟩
-    rw [heq]
-    exact mdifferentiableAt_id.smul mdifferentiableAt_const
+      (fun t : 𝕜 => (⟨x, t • v⟩ : TangentBundle I M)) 0 :=
+    mdifferentiableAt_fiberCurve x v
   rw [mfderiv_tangentBundle hd]
   change ((mfderiv 𝓘(𝕜, 𝕜) I (fun _ : 𝕜 => x) 0) (1 : 𝕜),
     (mfderiv 𝓘(𝕜, 𝕜) 𝓘(𝕜, E) _ 0) (1 : 𝕜)) = _
@@ -85,7 +100,6 @@ theorem verticalLift_eq_mfderiv_fiberCurve (x : M) (v : TangentSpace I x) :
   let w : E := v
   change ((0 : E), (fderiv 𝕜 (fun t : 𝕜 => t • w) 0) 1) = (0, w)
   simp [fderiv_fun_smul]
-
 
 theorem mfderiv_zeroSection_apply (x : M) (v : TangentSpace I x) :
     mfderiv I I.tangent (zeroSection E (TangentSpace I)) x v = (v, 0) := by
@@ -130,7 +144,6 @@ def linearizationAtZero {V : ∀ x : M, TangentSpace I x} {x : M}
     (hV : MDifferentiableAt I I.tangent (fun y => (⟨y, V y⟩ : TangentBundle I M)) x)
     (hzero : V x = 0) : TangentSpace I x →L[𝕜] TangentSpace I x :=
   (existsUnique_vertical_linearization hV hzero).exists.choose
-
 
 theorem tangentMap_section_eq_linearizationAtZero
     {V : ∀ x : M, TangentSpace I x} {x : M}

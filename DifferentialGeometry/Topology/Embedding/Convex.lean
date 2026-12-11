@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Diffeomorph.Convex
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Handle.Embedding
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Convex
+public import DifferentialGeometry.Topology.Handle.Embedding
+
+public section
 
 open scoped ContDiff Manifold
 

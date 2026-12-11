@@ -1,8 +1,10 @@
-import Mathlib.Topology.LocalAtTarget
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+module
 
-/-! Properness of literal full-preimage maps from the original compact carrier. -/
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -46,11 +48,6 @@ theorem compactFullPreimageMap_val {M H : Type*}
   have heq := (IsEmbedding.subtypeVal.homeomorphImage B).apply_symm_apply
     ((((Subtype.val : W → H) '' B).restrictPreimage f) x)
   exact congrArg Subtype.val heq
-
-theorem compactFullPreimage_source {M H : Type*}
-    (f : M → H) (W : Set H) (B : Set W) :
-    range (Subtype.val : (f ⁻¹' ((Subtype.val : W → H) '' B)) → M) =
-      f ⁻¹' ((Subtype.val : W → H) '' B) := Subtype.range_coe
 
 theorem isProperMap_compactFullPreimageMap {M H : Type*}
     [TopologicalSpace M] [CompactSpace M] [TopologicalSpace H] [T2Space H]

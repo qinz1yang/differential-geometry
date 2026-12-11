@@ -1,22 +1,21 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.SecondOrder
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
+module
 
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.SecondOrder
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
 open Set Function
 open scoped Topology ContDiff Matrix Manifold
 
-namespace DifferentialGeometry
-namespace PDE
-namespace DeTurck
-namespace DeTurckLinearization
+namespace DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
+
+
+open DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -24,14 +23,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-
 def chartDeTurckCorrectionHessBlock (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (d a b k : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
   (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
     chartInvGramOnE (I := I) g α k l y *
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b)) y +
-       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a)) y -
-       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y)
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b)) y +
+       DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a)) y -
+       DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b)) y)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 @[simp] lemma chartDeTurckCorrectionHessBlock_def
@@ -40,18 +38,17 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     chartDeTurckCorrectionHessBlock (I := I) g α h d a b k y =
       (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α k l y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b)) y +
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a)) y -
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y) := rfl
-
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b)) y +
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a)) y -
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b)) y) := rfl
 
 def chartDeTurckCorrectionGramDerivBlock (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (d a b k : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
   (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
-       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y -
-       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y)
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
+      (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
+       DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y -
+       DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 @[simp] lemma chartDeTurckCorrectionGramDerivBlock_def
@@ -59,20 +56,20 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     (h : ChartMetricPerturbation E) (d a b k : Fin (Module.finrank ℝ E)) (y : E) :
     chartDeTurckCorrectionGramDerivBlock (I := I) g α h d a b k y =
       (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y -
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y) := rfl
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y -
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y) := rfl
 
 def chartDeTurckCorrectionPrincipalSymbolExpr (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
   (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α k j y *
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
         ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α a b y *
             chartDeTurckCorrectionHessBlock (I := I) g α h i a b k y) +
   (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α i k y *
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
         ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α a b y *
             chartDeTurckCorrectionHessBlock (I := I) g α h j a b k y)
@@ -83,12 +80,12 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) :
     chartDeTurckCorrectionPrincipalSymbolExpr (I := I) g α h i j y =
       (∑ k : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
             ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 chartDeTurckCorrectionHessBlock (I := I) g α h i a b k y) +
       (∑ k : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
             ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 chartDeTurckCorrectionHessBlock (I := I) g α h j a b k y) := rfl
@@ -99,40 +96,40 @@ lemma chartDeTurckCorrectionPrincipalSymbolExpr_eq_explicit
     (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) :
     chartDeTurckCorrectionPrincipalSymbolExpr (I := I) g α h i j y =
       (∑ k : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
             ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
                   chartInvGramOnE (I := I) g α k l y *
-                    (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b)) y +
-                     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a)) y -
-                     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y))) +
+                    (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b)) y +
+                     DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a)) y -
+                     DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b)) y))) +
       (∑ k : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
             ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
                   chartInvGramOnE (I := I) g α k l y *
-                    (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b)) y +
-                     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a)) y -
-                     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y))) := by
+                    (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b)) y +
+                     DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a)) y -
+                     DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b)) y))) := by
   rw [chartDeTurckCorrectionPrincipalSymbolExpr_def]
   simp only [chartDeTurckCorrectionHessBlock_def]
 
 def chartDeTurckCorrectionFirstOrderRemainder (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
   (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α k j y *
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
         ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
               chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
           (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionGramDerivBlock (I := I) g α h i a b k y))) +
   (∑ k : Fin (Module.finrank ℝ E),
-      chartGramOnE (I := I) g α i k y *
+      DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
         ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
               chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
           (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
@@ -144,17 +141,17 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
     (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) :
     chartDeTurckCorrectionFirstOrderRemainder (I := I) g α h i j y =
       (∑ k : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
             ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
                   chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
               (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
                 chartInvGramOnE (I := I) g α a b y *
                   chartDeTurckCorrectionGramDerivBlock (I := I) g α h i a b k y))) +
       (∑ k : Fin (Module.finrank ℝ E),
-          chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
             ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-                DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
+                DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
                   chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
               (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
                 chartInvGramOnE (I := I) g α a b y *
@@ -166,10 +163,10 @@ lemma partialDeriv_chartLinearizedDeTurckVFPrincipal_expanded
     (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (k d : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
         (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y =
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
             chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
       ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α a b y *
@@ -180,18 +177,18 @@ lemma partialDeriv_chartLinearizedDeTurckVFPrincipal_expanded
   classical
   rw [partialDeriv_chartLinearizedDeTurckVFPrincipal (I := I) g α h k d hy]
   rw [show (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
             chartLinearizedChristoffelPrincipal (I := I) g α h a b k y +
           chartInvGramOnE (I := I) g α a b y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
               (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h a b k y')
               y)) =
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
             chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
           chartInvGramOnE (I := I) g α a b y *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
               (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h a b k y')
               y) from by
     rw [← Finset.sum_add_distrib]
@@ -202,27 +199,27 @@ lemma partialDeriv_chartLinearizedDeTurckVFPrincipal_expanded
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun b _ => ?_)
-  rw [partialDeriv_chartLinearizedChristoffelPrincipal (I := I) g α h a b k d hy,
+  rw [RicciLinearization.Symbol.partialDeriv_chartLinearizedChristoffelPrincipal (I := I) g α h a b k d hy,
     chartDeTurckCorrectionGramDerivBlock_def, chartDeTurckCorrectionHessBlock_def]
   rw [show ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y -
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y) +
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y -
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y) +
             chartInvGramOnE (I := I) g α k l y *
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b)) y +
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a)) y -
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y))) =
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b)) y +
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a)) y -
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b)) y))) =
         ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y -
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y)) +
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y -
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y)) +
         ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α k l y *
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b)) y +
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a)) y -
-               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y)) from by
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b)) y +
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a)) y -
+               DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b)) y)) from by
     rw [Finset.sum_add_distrib, mul_add]]
   ring
 
@@ -239,10 +236,10 @@ theorem chartDeTurckCorrectionSecondOrderPart_eq_principalSymbol_add_remainder
   rw [chartDeTurckCorrectionSecondOrderPart_def, chartDeTurckCorrectionPrincipalSymbolExpr_def,
     chartDeTurckCorrectionFirstOrderRemainder_def]
   have hexp : ∀ (d k : Fin (Module.finrank ℝ E)),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
           (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y =
         (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
               chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
         ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
@@ -253,18 +250,18 @@ theorem chartDeTurckCorrectionSecondOrderPart_eq_principalSymbol_add_remainder
     fun d k => partialDeriv_chartLinearizedDeTurckVFPrincipal_expanded
       (I := I) g α h k d hy
   have hsum1 : (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y) =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α h i a b k y) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
@@ -274,18 +271,18 @@ theorem chartDeTurckCorrectionSecondOrderPart_eq_principalSymbol_add_remainder
     rw [hexp i k]
     ring
   have hsum2 : (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
             (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y) =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α h j a b k y) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
@@ -322,59 +319,59 @@ theorem chartDeTurckCorrectionFirstOrderRemainder_eq_first_order_sum
     (h : ChartMetricPerturbation E) (i j : Fin (Module.finrank ℝ E)) (y : E) :
     chartDeTurckCorrectionFirstOrderRemainder (I := I) g α h i j y =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
-                (((1 / 2 : ℝ) * (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+                (((1 / 2 : ℝ) * (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
                       (chartInvGramOnE (I := I) g α a b) y *
                     chartInvGramOnE (I := I) g α k l y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
-                  ((1 / 2 : ℝ) * (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
+                  ((1 / 2 : ℝ) * (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
                       (chartInvGramOnE (I := I) g α a b) y *
                     chartInvGramOnE (I := I) g α k l y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y +
-                  (-(1 / 2 : ℝ) * (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y +
+                  (-(1 / 2 : ℝ) * (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i
                       (chartInvGramOnE (I := I) g α a b) y *
                     chartInvGramOnE (I := I) g α k l y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y)) +
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y)) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
                 (((1 / 2 : ℝ) * (chartInvGramOnE (I := I) g α a b y *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α k l) y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α k l) y)) *
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
                   ((1 / 2 : ℝ) * (chartInvGramOnE (I := I) g α a b y *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α k l) y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y +
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α k l) y)) *
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y +
                   (-(1 / 2 : ℝ) * (chartInvGramOnE (I := I) g α a b y *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α k l) y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y)))) +
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α k l) y)) *
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y)))) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
-                (((1 / 2 : ℝ) * (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+                (((1 / 2 : ℝ) * (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
                       (chartInvGramOnE (I := I) g α a b) y *
                     chartInvGramOnE (I := I) g α k l y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
-                  ((1 / 2 : ℝ) * (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
+                  ((1 / 2 : ℝ) * (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
                       (chartInvGramOnE (I := I) g α a b) y *
                     chartInvGramOnE (I := I) g α k l y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y +
-                  (-(1 / 2 : ℝ) * (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y +
+                  (-(1 / 2 : ℝ) * (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j
                       (chartInvGramOnE (I := I) g α a b) y *
                     chartInvGramOnE (I := I) g α k l y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y)) +
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y)) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
                 (((1 / 2 : ℝ) * (chartInvGramOnE (I := I) g α a b y *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α k l) y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α k l) y)) *
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
                   ((1 / 2 : ℝ) * (chartInvGramOnE (I := I) g α a b y *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α k l) y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y +
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α k l) y)) *
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y +
                   (-(1 / 2 : ℝ) * (chartInvGramOnE (I := I) g α a b y *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α k l) y)) *
-                    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y)))) := by
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α k l) y)) *
+                    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y)))) := by
   classical
   rw [chartDeTurckCorrectionFirstOrderRemainder_def]
   congr 1
@@ -410,70 +407,38 @@ section BlockLinearity
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_partialDeriv_zero
     (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((0 : ChartMetricPerturbation E) a b)) y = 0 := by
-  have hinner : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((0 : ChartMetricPerturbation E) a b) =
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) q ((0 : ChartMetricPerturbation E) a b)) y = 0 := by
+  have hinner : DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) q ((0 : ChartMetricPerturbation E) a b) =
       fun _ : E => (0 : ℝ) := by
     funext y'
     have hconst : ((0 : ChartMetricPerturbation E) a b) = fun _ : E => (0 : ℝ) := rfl
-    rw [hconst, partialDeriv_const]
-  rw [hinner, partialDeriv_const]
+    rw [hconst, Calculus.PartialDerivative.partialDeriv_const]
+  rw [hinner, Calculus.PartialDerivative.partialDeriv_const]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_zero_apply
     (p a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p ((0 : ChartMetricPerturbation E) a b) y = 0 := by
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p ((0 : ChartMetricPerturbation E) a b) y = 0 := by
   have hconst : ((0 : ChartMetricPerturbation E) a b) = fun _ : E => (0 : ℝ) := rfl
-  rw [hconst, partialDeriv_const]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_add_apply
-    (h₁ h₂ : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b)) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) y +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b)) y := by
-  have hinner : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b) =
-      fun y' => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b) y' +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b) y' := by
-    funext y'
-    have heq : ((h₁ + h₂) a b) = fun y'' => h₁ a b y'' + h₂ a b y'' := rfl
-    rw [heq, partialDeriv_add (E := E) (h₁ a b) (h₂ a b)
-          (h₁.differentiableAt a b y') (h₂.differentiableAt a b y')]
-  rw [hinner, partialDeriv_add (E := E)
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b))
-        (partialDeriv_perturbation_differentiableAt h₁ q a b y)
-        (partialDeriv_perturbation_differentiableAt h₂ q a b y)]
+  rw [hconst, Calculus.PartialDerivative.partialDeriv_const]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_add_apply
     (h₁ h₂ : ChartMetricPerturbation E) (p a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p ((h₁ + h₂) a b) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (h₁ a b) y + DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (h₂ a b) y := by
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p ((h₁ + h₂) a b) y =
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p (h₁ a b) y + DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p (h₂ a b) y := by
   have heq : ((h₁ + h₂) a b) = fun y'' => h₁ a b y'' + h₂ a b y'' := rfl
-  rw [heq, partialDeriv_add (E := E) (h₁ a b) (h₂ a b)
+  rw [heq, Calculus.PartialDerivative.partialDeriv_add (E := E) (h₁ a b) (h₂ a b)
         (h₁.differentiableAt a b y) (h₂.differentiableAt a b y)]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_smul_apply
-    (c : ℝ) (h : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b)) y =
-      c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b)) y := by
-  have hinner : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b) =
-      fun y' => c • DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b) y' := by
-    funext y'
-    have heq : ((c • h) a b) = fun y'' => c • h a b y'' := rfl
-    rw [heq, partialDeriv_const_smul (E := E) c (h a b) (h.differentiableAt a b y')]
-  rw [hinner, partialDeriv_const_smul (E := E) c
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b))
-        (partialDeriv_perturbation_differentiableAt h q a b y), smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_smul_apply
     (c : ℝ) (h : ChartMetricPerturbation E) (p a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p ((c • h) a b) y =
-      c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (h a b) y := by
+    DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p ((c • h) a b) y =
+      c * DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) p (h a b) y := by
   have heq : ((c • h) a b) = fun y'' => c • h a b y'' := rfl
-  rw [heq, partialDeriv_const_smul (E := E) c (h a b) (h.differentiableAt a b y),
+  rw [heq, Calculus.PartialDerivative.partialDeriv_const_smul (E := E) c (h a b) (h.differentiableAt a b y),
     smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -486,12 +451,12 @@ lemma chartDeTurckCorrectionHessBlock_zero
   rw [chartDeTurckCorrectionHessBlock_def]
   have hzero : (∑ l : Fin (Module.finrank ℝ E),
       chartInvGramOnE (I := I) g α k l y *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a ((0 : ChartMetricPerturbation E) l b)) y +
-         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b ((0 : ChartMetricPerturbation E) l a)) y -
-         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l ((0 : ChartMetricPerturbation E) a b)) y)) = 0 := by
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a ((0 : ChartMetricPerturbation E) l b)) y +
+         DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b ((0 : ChartMetricPerturbation E) l a)) y -
+         DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d
+            (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l ((0 : ChartMetricPerturbation E) a b)) y)) = 0 := by
     refine Finset.sum_eq_zero (fun l _ => ?_)
     rw [partialDeriv_partialDeriv_zero d a l b y,
       partialDeriv_partialDeriv_zero d b l a y,
@@ -511,9 +476,9 @@ lemma chartDeTurckCorrectionHessBlock_add
     chartDeTurckCorrectionHessBlock_def, ← mul_add, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [partialDeriv_partialDeriv_add_apply h₁ h₂ d a l b y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ d b l a y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ d l a b y]
+  rw [RicciLinearization.Symbol.partialDeriv_partialDeriv_add h₁ h₂ d a l b y,
+    RicciLinearization.Symbol.partialDeriv_partialDeriv_add h₁ h₂ d b l a y,
+    RicciLinearization.Symbol.partialDeriv_partialDeriv_add h₁ h₂ d l a b y]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -526,19 +491,19 @@ lemma chartDeTurckCorrectionHessBlock_smul
   rw [chartDeTurckCorrectionHessBlock_def, chartDeTurckCorrectionHessBlock_def]
   rw [show (∑ l : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α k l y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a ((c • h) l b)) y +
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b ((c • h) l a)) y -
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l ((c • h) a b)) y)) =
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a ((c • h) l b)) y +
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b ((c • h) l a)) y -
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l ((c • h) a b)) y)) =
       c * ∑ l : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α k l y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b)) y +
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a)) y -
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y) from by
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b)) y +
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a)) y -
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b)) y) from by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [partialDeriv_partialDeriv_smul_apply c h d a l b y,
-      partialDeriv_partialDeriv_smul_apply c h d b l a y,
-      partialDeriv_partialDeriv_smul_apply c h d l a b y]
+    rw [RicciLinearization.Symbol.partialDeriv_partialDeriv_smul c h d a l b y,
+      RicciLinearization.Symbol.partialDeriv_partialDeriv_smul c h d b l a y,
+      RicciLinearization.Symbol.partialDeriv_partialDeriv_smul c h d l a b y]
     ring]
   ring
 
@@ -551,10 +516,10 @@ lemma chartDeTurckCorrectionGramDerivBlock_zero
   classical
   rw [chartDeTurckCorrectionGramDerivBlock_def]
   have hzero : (∑ l : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a ((0 : ChartMetricPerturbation E) l b) y +
-         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b ((0 : ChartMetricPerturbation E) l a) y -
-         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l ((0 : ChartMetricPerturbation E) a b) y)) = 0 := by
+      DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
+        (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a ((0 : ChartMetricPerturbation E) l b) y +
+         DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b ((0 : ChartMetricPerturbation E) l a) y -
+         DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l ((0 : ChartMetricPerturbation E) a b) y)) = 0 := by
     refine Finset.sum_eq_zero (fun l _ => ?_)
     rw [partialDeriv_zero_apply a l b y, partialDeriv_zero_apply b l a y,
       partialDeriv_zero_apply l a b y]
@@ -586,15 +551,15 @@ lemma chartDeTurckCorrectionGramDerivBlock_smul
   classical
   rw [chartDeTurckCorrectionGramDerivBlock_def, chartDeTurckCorrectionGramDerivBlock_def]
   rw [show (∑ l : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a ((c • h) l b) y +
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b ((c • h) l a) y -
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l ((c • h) a b) y)) =
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a ((c • h) l b) y +
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b ((c • h) l a) y -
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l ((c • h) a b) y)) =
       c * ∑ l : Fin (Module.finrank ℝ E),
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b) y +
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a) y -
-           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b) y) from by
+        DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
+          (DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) a (h l b) y +
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) b (h l a) y -
+           DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) l (h a b) y) from by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun l _ => ?_)
     rw [partialDeriv_smul_apply c h a l b y, partialDeriv_smul_apply c h b l a y,
@@ -652,17 +617,17 @@ theorem chartDeTurckCorrectionPrincipalSymbolExpr_add
     rw [chartDeTurckCorrectionHessBlock_add]
     ring
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α (h₁ + h₂) i a b k y) =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α h₁ i a b k y) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α h₂ i a b k y) from by
@@ -670,17 +635,17 @@ theorem chartDeTurckCorrectionPrincipalSymbolExpr_add
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [hsplit i k, mul_add]]
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α (h₁ + h₂) j a b k y) =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α h₁ j a b k y) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α h₂ j a b k y) from by
@@ -713,12 +678,12 @@ theorem chartDeTurckCorrectionPrincipalSymbolExpr_smul
     rw [chartDeTurckCorrectionHessBlock_smul]
     ring
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α (c • h) i a b k y) =
       c * ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α h i a b k y from by
@@ -726,12 +691,12 @@ theorem chartDeTurckCorrectionPrincipalSymbolExpr_smul
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [hscale i k]; ring]
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α (c • h) j a b k y) =
       c * ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b y *
               chartDeTurckCorrectionHessBlock (I := I) g α h j a b k y from by
@@ -750,7 +715,7 @@ lemma chartDeTurckCorrectionFirstOrderRemainder_zero
   rw [chartDeTurckCorrectionFirstOrderRemainder_def]
   have hbranchA : ∀ (d k : Fin (Module.finrank ℝ E)),
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
             chartLinearizedChristoffelPrincipal (I := I) g α
               (0 : ChartMetricPerturbation E) a b k y) = 0 := by
     intro d k
@@ -781,13 +746,13 @@ theorem chartDeTurckCorrectionFirstOrderRemainder_add
     chartDeTurckCorrectionFirstOrderRemainder_def]
   have hA : ∀ (d k : Fin (Module.finrank ℝ E)),
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
             chartLinearizedChristoffelPrincipal (I := I) g α (h₁ + h₂) a b k y) =
         (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
               chartLinearizedChristoffelPrincipal (I := I) g α h₁ a b k y) +
         (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+            DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
               chartLinearizedChristoffelPrincipal (I := I) g α h₂ a b k y) := by
     intro d k
     rw [← Finset.sum_add_distrib]
@@ -814,25 +779,25 @@ theorem chartDeTurckCorrectionFirstOrderRemainder_add
     rw [chartDeTurckCorrectionGramDerivBlock_add]
     ring
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α (h₁ + h₂) a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 chartDeTurckCorrectionGramDerivBlock (I := I) g α (h₁ + h₂) i a b k y))) =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α h₁ a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 chartDeTurckCorrectionGramDerivBlock (I := I) g α h₁ i a b k y))) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α h₂ a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
@@ -841,25 +806,25 @@ theorem chartDeTurckCorrectionFirstOrderRemainder_add
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [hA i k, hB i k]; ring]
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α (h₁ + h₂) a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 chartDeTurckCorrectionGramDerivBlock (I := I) g α (h₁ + h₂) j a b k y))) =
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α h₁ a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 chartDeTurckCorrectionGramDerivBlock (I := I) g α h₁ j a b k y))) +
       (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α h₂ a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
@@ -880,10 +845,10 @@ theorem chartDeTurckCorrectionFirstOrderRemainder_smul
     smul_eq_mul]
   have hA : ∀ (d k : Fin (Module.finrank ℝ E)),
       (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
             chartLinearizedChristoffelPrincipal (I := I) g α (c • h) a b k y) =
         c * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
+          DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α a b) y *
             chartLinearizedChristoffelPrincipal (I := I) g α h a b k y := by
     intro d k
     rw [Finset.mul_sum]
@@ -907,17 +872,17 @@ theorem chartDeTurckCorrectionFirstOrderRemainder_smul
     rw [chartDeTurckCorrectionGramDerivBlock_smul]
     ring
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α (c • h) a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 chartDeTurckCorrectionGramDerivBlock (I := I) g α (c • h) i a b k y))) =
       c * ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α k j y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α k j y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) i (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
@@ -926,17 +891,17 @@ theorem chartDeTurckCorrectionFirstOrderRemainder_smul
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [hA i k, hB i k]; ring]
   rw [show (∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α (c • h) a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
                 chartDeTurckCorrectionGramDerivBlock (I := I) g α (c • h) j a b k y))) =
       c * ∑ k : Fin (Module.finrank ℝ E),
-        chartGramOnE (I := I) g α i k y *
+        DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE (I := I) g α i k y *
           ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
+              DifferentialGeometry.Analysis.Multilinear.Coordinates.partialDeriv (E := E) j (chartInvGramOnE (I := I) g α a b) y *
                 chartLinearizedChristoffelPrincipal (I := I) g α h a b k y) +
             (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
               chartInvGramOnE (I := I) g α a b y *
@@ -957,11 +922,10 @@ theorem chartDeTurckCorrectionPrincipalSymbolExpr_symm
   rw [add_comm]
   congr 1
   · refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [chartGramOnE_symm (I := I) g α i k y]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g α i k y]
   · refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [chartGramOnE_symm (I := I) g α k j y]
+    rw [DifferentialGeometry.Geometry.Metric.Coordinates.chartGramOnE_symm (I := I) g α k j y]
 
-end DeTurckLinearization
-end DeTurck
-end PDE
-end DifferentialGeometry
+
+
+end DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol

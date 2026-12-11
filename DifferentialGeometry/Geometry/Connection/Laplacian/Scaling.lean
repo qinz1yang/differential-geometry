@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTrace
-import DifferentialGeometry.Geometry.Connection.Laplacian.Map
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Map
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTrace
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+
+public section
 
 noncomputable section
 
 open Bundle CovariantDerivative
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Connection
@@ -30,7 +33,7 @@ theorem rawBundleConnLap_scaleMetric
       simp [hdim]
     simp [rawBundleConnLap]
   let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   let e := fun i => smoothOrthoFrame g x i x
   have he : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0 :=
     smoothOrthoFrame_orthonormal_at_center g x
@@ -41,7 +44,7 @@ theorem rawBundleConnLap_scaleMetric
   rw [rawBundleConnLap_eq_sum_hessian_of_orthonormal (scaleMetric c hc g) D hDσ
     (fun i => (Real.sqrt c)⁻¹ • e i) hes,
     rawBundleConnLap_eq_sum_hessian_of_orthonormal g D hDσ e he, Finset.smul_sum]
-  have hconn : LeviCivita (scaleMetric c hc g) = LeviCivita g := lcConn_scaleMetric c hc g
+  have hconn : leviCivitaConnection (scaleMetric c hc g) = leviCivitaConnection g := lcConn_scaleMetric c hc g
   rw [hconn]
   apply Finset.sum_congr rfl
   intro i _

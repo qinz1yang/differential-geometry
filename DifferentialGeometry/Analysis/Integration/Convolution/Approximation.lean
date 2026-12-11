@@ -1,10 +1,71 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
-import DifferentialGeometry.Analysis.Integration.Integral.Asymptotics
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.Asymptotics.Lemmas
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
+public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+public section
+
+section
+
+noncomputable section
+open Set Filter MeasureTheory
+open scoped Topology
+
+theorem Asymptotics.IsLittleO.integral_smul_comp_smul
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure E}
+    {f : E → F} {κ : E → ℝ} {n : ℕ}
+    (hf : f =o[𝓝 (0 : E)] (fun z => ‖z‖ ^ n))
+    (hκ : Bornology.IsBounded (Function.support κ))
+    (hi : Integrable (fun z => ‖κ z‖ * ‖z‖ ^ n) μ) :
+    (fun t : ℝ => ∫ z, κ z • f (t • z) ∂μ) =o[𝓝 0] (fun t => t ^ n) := by
+  apply Asymptotics.IsLittleO.of_bound
+  intro c hc
+  let I := ∫ z, ‖κ z‖ * ‖z‖ ^ n ∂μ
+  have hI : 0 ≤ I := integral_nonneg (fun z => by positivity)
+  let η := c / (I + 1)
+  have hη : 0 < η := div_pos hc (by positivity)
+  obtain ⟨δ, hδ, hsmall⟩ := Metric.mem_nhds_iff.mp (hf.bound hη)
+  obtain ⟨R, hR, hbound⟩ := hκ.exists_pos_norm_le
+  filter_upwards [Metric.ball_mem_nhds (0 : ℝ) (div_pos hδ hR)] with t ht
+  have ht' : ‖t‖ < δ / R := by simpa only [Metric.mem_ball, dist_zero_right] using ht
+  have hnorm (z : E) : ‖κ z • f (t • z)‖ ≤ (η * ‖t‖ ^ n) * (‖κ z‖ * ‖z‖ ^ n) := by
+    by_cases hz : κ z = 0
+    · simp only [hz, zero_smul, norm_zero, zero_mul, mul_zero, le_refl]
+    have htz : t • z ∈ Metric.ball (0 : E) δ := by
+      rw [Metric.mem_ball, dist_zero_right, norm_smul]
+      exact (mul_le_mul_of_nonneg_left (hbound z hz) (norm_nonneg t)).trans_lt
+        ((lt_div_iff₀ hR).mp ht')
+    have h := hsmall htz
+    change ‖f (t • z)‖ ≤ η * ‖‖t • z‖ ^ n‖ at h
+    rw [norm_pow, _root_.norm_norm, norm_smul, mul_pow] at h
+    rw [norm_smul]
+    calc
+      ‖κ z‖ * ‖f (t • z)‖ ≤ ‖κ z‖ * (η * (‖t‖ ^ n * ‖z‖ ^ n)) :=
+        mul_le_mul_of_nonneg_left h (norm_nonneg _)
+      _ = _ := by ring
+  have hb := norm_integral_le_of_norm_le (hi.const_mul (η * ‖t‖ ^ n)) (ae_of_all μ hnorm)
+  rw [integral_const_mul] at hb
+  change ‖∫ z, κ z • f (t • z) ∂μ‖ ≤ c * ‖t ^ n‖
+  rw [norm_pow]
+  calc
+    _ ≤ (η * ‖t‖ ^ n) * I := hb
+    _ ≤ c * ‖t‖ ^ n := by
+      have hηI : η * I ≤ c := by
+        have heq : η * (I + 1) = c := div_mul_cancel₀ c (by positivity : I + 1 ≠ 0)
+        nlinarith
+      nlinarith [pow_nonneg (norm_nonneg t) n]
+end
+
+end
 
 noncomputable section
 open Set Filter MeasureTheory Metric
@@ -78,7 +139,6 @@ private theorem fderiv_fderiv_convolution_rescale
       rw [hscale]
       ring
 
-
 private theorem tendsto_fderiv_fderiv_convolution_rescale_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -106,7 +166,6 @@ private theorem tendsto_fderiv_fderiv_convolution_rescale_zero
   rw [fderiv_fderiv_convolution_rescale hκ hc hu hr]
   rfl
 
-
 private theorem integral_hessian_mul_quadratic
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -132,7 +191,6 @@ private theorem integral_hessian_mul_quadratic
   apply integral_congr_ae
   filter_upwards with z
   exact mul_comm _ _
-
 
 private theorem integrable_mul_comp_const_sub_smul
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -210,7 +268,6 @@ private theorem tendsto_fderiv_fderiv_convolution_rescale_apply_of_isLittleO
   rw [integral_sub (hint u hu) (hint P hP.continuous.locallyIntegrable), hPint]
   field_simp [hr.ne']
   ring
-
 
 theorem DifferentialGeometry.Analysis.tendsto_fderiv_fderiv_convolution_rescale_of_isLittleO
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -290,3 +347,59 @@ theorem DifferentialGeometry.Analysis.tendstoLocallyUniformly_convolution_rescal
     have heq : z = r • (r⁻¹ • z) := by simp only [smul_smul, mul_inv_cancel₀ hr'.ne', one_smul]
     rw [Metric.mem_ball, dist_zero_right, heq, norm_smul, Real.norm_of_nonneg hr'.le]
     exact (mul_le_mul_of_nonneg_left hz' hr'.le).trans_lt ((lt_div_iff₀ hR).mp hsmall)
+
+
+theorem DifferentialGeometry.Analysis.tendsto_integral_weight_mul_norm_convolution_sub
+    {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    (G : E → V) (hG : LocallyIntegrable G μ)
+    {B : ℝ} (hB : 0 ≤ B) (hbound : ∀ z, ‖G z‖ ≤ B)
+    (ρ : ℕ → ContDiffBump (0 : E))
+    (hρ : Tendsto (fun n => (ρ n).rOut) atTop (𝓝 0))
+    {K : ℝ} (hratio : ∀ n, (ρ n).rOut ≤ K * (ρ n).rIn)
+    (ψ : E → ℝ) (hψ : Integrable ψ μ) (hψnonneg : ∀ z, 0 ≤ ψ z) :
+    (∀ n, Integrable (fun z => ψ z *
+      ‖((ρ n).normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] G) z - G z‖) μ) ∧
+    Tendsto (fun n => ∫ z, ψ z *
+      ‖((ρ n).normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] G) z - G z‖ ∂μ)
+      atTop (𝓝 0) := by
+  let Q (n : ℕ) : E → V :=
+    (ρ n).normed μ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] G
+  let e (n : ℕ) (z : E) : ℝ := ψ z * ‖Q n z - G z‖
+  have hGm : AEStronglyMeasurable G μ := hG.aestronglyMeasurable
+  have hQ (n : ℕ) : Continuous (Q n) :=
+    (ρ n).hasCompactSupport_normed.continuous_convolution_left
+      (ContinuousLinearMap.lsmul ℝ ℝ) (ρ n).continuous_normed hG
+  have hQbound (n : ℕ) (z : E) : ‖Q n z‖ ≤ B := by
+    simpa only [dist_zero_right] using
+      (dist_convolution_le (x₀ := z) (z₀ := (0 : V)) hB
+        (ρ n).support_normed_eq.subset (ρ n).nonneg_normed
+        (ρ n).integral_normed hGm (fun y _ => by
+          simpa only [dist_zero_right] using hbound y))
+  have hem (n : ℕ) : AEStronglyMeasurable (e n) μ :=
+    hψ.aestronglyMeasurable.mul ((hQ n).aestronglyMeasurable.sub hGm).norm
+  have hmajor : Integrable (fun z : E => (2 * B) * ψ z) μ :=
+    hψ.const_mul (2 * B)
+  have hebound (n : ℕ) : ∀ᵐ z ∂μ, ‖e n z‖ ≤ (2 * B) * ψ z := by
+    apply Eventually.of_forall
+    intro z
+    rw [show e n z = ψ z * ‖Q n z - G z‖ from rfl,
+      Real.norm_of_nonneg (mul_nonneg (hψnonneg z) (norm_nonneg _))]
+    calc
+      _ ≤ ψ z * (B + B) := mul_le_mul_of_nonneg_left
+        ((norm_sub_le _ _).trans (add_le_add (hQbound n z) (hbound z))) (hψnonneg z)
+      _ = _ := by ring
+  have helim : ∀ᵐ z ∂μ, Tendsto (fun n => e n z) atTop (𝓝 0) := by
+    filter_upwards [ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable
+      hρ (Eventually.of_forall hratio) hG] with z hz
+    have hz' : Tendsto (fun n => ‖Q n z - G z‖) atTop (𝓝 0) := by
+      simpa only [sub_self, norm_zero] using
+        (hz.sub (tendsto_const_nhds :
+          Tendsto (fun _ : ℕ => G z) atTop (𝓝 (G z)))).norm
+    simpa only [mul_zero] using
+      (tendsto_const_nhds : Tendsto (fun _ : ℕ => ψ z) atTop (𝓝 (ψ z))).mul hz'
+  refine ⟨fun n => hmajor.mono' (hem n) (hebound n), ?_⟩
+  simpa only [integral_zero] using
+    (tendsto_integral_of_dominated_convergence (fun z : E => (2 * B) * ψ z)
+      hem hmajor hebound helim)

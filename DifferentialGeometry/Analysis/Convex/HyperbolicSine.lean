@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Tactic.Linarith
+
+public section
 
 set_option autoImplicit false
 
@@ -36,7 +40,7 @@ theorem sinh_le_mul_sinh_div {h D : ℝ} (hh : 0 ≤ h) (hD : 0 < D) (hhD : h �
 theorem mul_sinh_le_sinh_mul_of_le {t h D : ℝ} (ht : 0 ≤ t) (hh : 0 ≤ h)
     (hD : 0 < D) (hhD : h ≤ D) :
     (t * D / sinh D) * sinh h ≤ sinh (t * h) := by
-  have hsD : 0 < sinh D := sinh_pos_iff.mpr hD
+  have : 0 < sinh D := sinh_pos_iff.mpr hD
   have hc := sinh_le_mul_sinh_div hh hD hhD
   have hm := mul_le_mul_of_nonneg_left hc (show 0 ≤ t * D / sinh D by positivity)
   have heq : (t * D / sinh D) * (h * (sinh D / D)) = t * h := by

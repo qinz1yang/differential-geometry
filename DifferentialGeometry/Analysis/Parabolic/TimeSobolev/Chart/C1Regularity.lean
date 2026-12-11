@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+public section
 
 set_option autoImplicit false
 

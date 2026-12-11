@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CloudCrossTests
+module
 
-/-!
-Two coordinate normal projections cannot approximate the same arbitrary real linear operator.
-The actual cross cloud puts every sufficiently close coverage witness in both full-radius balls.
-An isometric orthonormal coordinate change verifies the same obstruction in the ordinary
-Euclidean real plane, and preserves the cloud rather than changing its norm.
--/
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraphApplications
+public import DifferentialGeometry.Geometry.Metric.CloudCrossTests
+
+public section
 
 set_option autoImplicit false
 
@@ -13,11 +11,11 @@ noncomputable section
 
 open Set Metric
 
-namespace GC.MetricGeometry.CloudCounterexample
+namespace DifferentialGeometry.Geometry.Metric
 
 theorem horizontalNormal_one : horizontalNormal 1 = 0 := by
   apply Submodule.starProjection_orthogonal_apply_eq_zero
-  exact (mem_horizontalLine (z := (1 : ℂ))).mpr (by simp)
+  exact (mem_realAxis (z := (1 : ℂ))).mpr (by simp)
 
 theorem verticalNormal_one : verticalNormal 1 = 1 := by
   apply Submodule.starProjection_eq_self_iff.mpr
@@ -32,7 +30,7 @@ theorem coordinate_projector_gap (Q : ℂ →L[ℝ] ℂ) :
   have htriangle : ‖horizontalNormal - verticalNormal‖ ≤
       ‖Q - horizontalNormal‖ + ‖Q - verticalNormal‖ := by
     calc
-      _ = ‖(horizontalNormal - Q) + (Q - verticalNormal)‖ := by congr 1; abel
+      _ = ‖(horizontalNormal - Q) + (Q - verticalNormal)‖ := by rw [sub_add_sub_cancel]
       _ ≤ ‖horizontalNormal - Q‖ + ‖Q - verticalNormal‖ := norm_add_le _ _
       _ = ‖Q - horizontalNormal‖ + ‖Q - verticalNormal‖ := by rw [norm_sub_rev horizontalNormal Q]
   have h1 := le_max_left ‖Q - horizontalNormal‖ ‖Q - verticalNormal‖
@@ -81,7 +79,7 @@ theorem euclidean_coordinate_projector_gap
   simp only [sub_apply, hNo, hNp, zero_sub, norm_neg, hn, mul_one] at hg
   have ht : ‖No - Np‖ ≤ ‖Q - No‖ + ‖Q - Np‖ := by
     calc
-      _ = ‖(No - Q) + (Q - Np)‖ := by congr 1; abel
+      _ = ‖(No - Q) + (Q - Np)‖ := by rw [sub_add_sub_cancel]
       _ ≤ ‖No - Q‖ + ‖Q - Np‖ := norm_add_le _ _
       _ = ‖Q - No‖ + ‖Q - Np‖ := by rw [norm_sub_rev No Q]
   change (1 / 2 : ℝ) ≤ max ‖Q - No‖ ‖Q - Np‖
@@ -119,7 +117,7 @@ theorem cross_cloud_counterexample {δ : ℝ} (hδ : 0 < δ) :
           w ∈ ball (0 : ℂ) (crossRadius δ 0)) ∧
       ¬ ∃ (w : ℂ) (Q : ℂ →L[ℝ] ℂ), dist w crossPoint < crossSmall δ / 5 ∧
         ‖Q - horizontalNormal‖ ≤ 1 / 10 ∧ ‖Q - verticalNormal‖ ≤ 1 / 10 := by
-  obtain ⟨hcompact, hsubset, hs, hs1, hbounds, hlip, ho, hp, hscale⟩ := cross_packet_bounds hδ
+  obtain ⟨hcompact, hsubset, hs, hs1, hbounds, hlip, ho, hp, hscale⟩ := cross_bounds hδ
   obtain ⟨hdim, htests⟩ := cross_cloud_tests hδ
   exact ⟨hcompact, hsubset, hs, hs1, hbounds, hlip, ho, hp, hscale, hdim, htests,
     cross_near_point_membership hδ, cross_no_common_operator δ⟩
@@ -137,4 +135,4 @@ theorem no_full_ball_operator_field {δ : ℝ} (hδ : 0 < δ) :
   have hbound := max_le (h0 crossPoint hm.2) (hp crossPoint hm.1)
   linarith
 
-end GC.MetricGeometry.CloudCounterexample
+end DifferentialGeometry.Geometry.Metric

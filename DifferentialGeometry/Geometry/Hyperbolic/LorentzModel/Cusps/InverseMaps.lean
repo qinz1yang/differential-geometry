@@ -2,15 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MatchedTruncations
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MatchedTruncations
+
+@[expose] public section
 
 noncomputable section
 
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 
-namespace DifferentialGeometry.MatchedCusps
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps
 
-open Hyperbolic HyperbolicAction HyperbolicBoundary CuspCrossSections CuspMaps
+open DifferentialGeometry.Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 
 variable {n : ℕ} {hn : 1 ≤ n} {Γ Λ : Subgroup (PO n 1)} {f : Γ ≃* Λ} {r : ℝ}
 
@@ -62,7 +66,7 @@ def inverseCentersEquiv (T : MatchedTruncation hn Γ Λ f r) :
   left_inv η := (inverseLocalData T η).center_eq
   right_inv i := T.centersEquiv.injective (inverseLocalData T (T.centersEquiv i)).center_eq
 
-def MatchedTruncation.symm (T : MatchedTruncation hn Γ Λ f r) :
+protected def MatchedTruncation.symm (T : MatchedTruncation hn Γ Λ f r) :
     MatchedTruncation hn Λ Γ f.symm r where
   source := T.target
   target := T.source
@@ -78,4 +82,4 @@ theorem MatchedTruncation.symm_cuspMap (T : MatchedTruncation hn Γ Λ f r)
   (inverseLocalData T η).inverse_eq.trans
     (congrArg (fun i => (T.cuspMap i).toEquiv.symm) (inverseLocalData_center_eq T η))
 
-end DifferentialGeometry.MatchedCusps
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps

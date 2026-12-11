@@ -1,17 +1,57 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalMinimizer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Approximation
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
+module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalMinimizer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Algebra.Group.IsApply
+import all Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -20,11 +60,11 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+  (F : PointedFlowData.{u, uE, uH} (I := I) DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance AncientHamiltonJacobiEquality.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientHamiltonJacobiEquality.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance AncientHamiltonJacobiEquality.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -34,13 +74,13 @@ theorem ancient_lCost_hamilton_jacobi_eq_of_mdifferentiableAt
     (hdiff : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
       (fun z : ℝ × F.M ↦ lCost F.S 0 p z.2 (z.1 ^ 2)) (b, q)) :
     deriv (fun a ↦ lCost F.S 0 p q (a ^ 2)) b +
-        (1 / 2 : ℝ) * (F.S.base.metric (-(b ^ 2))).inner q
-          (gradientFun (F.S.base.metric (-(b ^ 2)))
+        (1 / 2 : ℝ) * (F.S.metric (-(b ^ 2))).inner q
+          (gradientFun (F.S.metric (-(b ^ 2)))
             (fun y ↦ lCost F.S 0 p y (b ^ 2)) q)
-          (gradientFun (F.S.base.metric (-(b ^ 2)))
+          (gradientFun (F.S.metric (-(b ^ 2)))
             (fun y ↦ lCost F.S 0 p y (b ^ 2)) q) -
         2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q = 0 := by
-  let g := F.S.base.metric (-(b ^ 2))
+  let g := F.S.metric (-(b ^ 2))
   let w := gradientFun g (fun y ↦ lCost F.S 0 p y (b ^ 2)) q
   let dt := deriv (fun a ↦ lCost F.S 0 p q (a ^ 2)) b
   have hupper : dt + (1 / 2 : ℝ) * g.inner q w w -
@@ -88,7 +128,7 @@ theorem ancient_lCost_hamilton_jacobi_eq_of_mdifferentiableAt
     rw [hcost, sub_self]
     exact hbound.mono fun _ ha ↦ sub_nonneg.mpr ha
   have hcontact := hmin.hasDerivAt_eq_zero (hact.sub hcurve)
-  let v : TangentSpace I q := lVelocity (I := I) alpha b
+  let v : TangentSpace I q := DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha b
   have hpair : dt + g.inner q w v =
       (1 / 2 : ℝ) * g.inner q v v + 2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q := by
     have hmetric : g.inner (alpha b) = g.inner q := congrArg _ hend
@@ -110,15 +150,41 @@ theorem ancient_lCost_hamilton_jacobi_eq_of_mdifferentiableAt
     2 * b ^ 2 * F.S.scalar (-(b ^ 2)) q = 0
   linarith
 
+private theorem ancient_redLength_time_derivative_algebra
+    (tau b value timeDeriv : ℝ) (hb2 : b ^ 2 = tau) :
+    2 * value + 2 * b * (timeDeriv * (2 * b)) =
+      2 * value + 4 * tau * timeDeriv := by
+  calc
+    _ = 2 * value + 4 * b ^ 2 * timeDeriv := by ring
+    _ = _ := by rw [hb2]
+
+private theorem ancient_redLength_hamilton_jacobi_scalar
+    (tau b value timeDeriv inner scalar : ℝ) (htau : 0 < tau) (hb2 : b ^ 2 = tau)
+    (h : 2 * value + 4 * tau * timeDeriv +
+      (1 / 2 : ℝ) * (2 * b) ^ 2 * inner - 2 * tau * scalar = 0) :
+    timeDeriv + (1 / 2 : ℝ) * inner - (1 / 2 : ℝ) * scalar +
+      value / (2 * tau) = 0 := by
+  have hs : (2 * b) ^ 2 = 4 * tau := by nlinarith only [hb2]
+  have halgebra : 4 * tau *
+      (timeDeriv + (1 / 2 : ℝ) * inner - (1 / 2 : ℝ) * scalar +
+        value / (2 * tau)) =
+      2 * value + 4 * tau * timeDeriv +
+        (1 / 2 : ℝ) * (2 * b) ^ 2 * inner - 2 * tau * scalar := by
+    rw [hs]
+    field_simp
+    ring
+  have hzero := halgebra.trans h
+  exact (mul_eq_zero.mp hzero).resolve_left (by positivity)
+
 theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {tau : ℝ} (htau : 0 < tau) (p q : F.M)
     (hdiff : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
       (fun z : ℝ × F.M ↦ redLength F.S 0 p z.2 z.1) (tau, q)) :
     deriv (fun a ↦ redLength F.S 0 p q a) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (fun y ↦ redLength F.S 0 p y tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (fun y ↦ redLength F.S 0 p y tau) q) -
+        (1 / 2 : ℝ) * (F.S.metric (-tau)).inner q
+          (gradientFun (F.S.metric (-tau)) (fun y ↦ redLength F.S 0 p y tau) q)
+          (gradientFun (F.S.metric (-tau)) (fun y ↦ redLength F.S 0 p y tau) q) -
         (1 / 2 : ℝ) * F.S.scalar (-tau) q + redLength F.S 0 p q tau / (2 * tau) = 0 := by
   let b := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
@@ -138,7 +204,10 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
       lCost F.S 0 p y (a ^ 2) = psi a y := by
     change lCost F.S 0 p y (a ^ 2) = 2 * a * redLength F.S 0 p y (a ^ 2)
     simp only [redLength, Real.sqrt_sq ha.le]
-    field_simp
+    calc
+      lCost F.S 0 p y (a ^ 2) = (lCost F.S 0 p y (a ^ 2) / (2 * a)) * (2 * a) :=
+        (div_mul_cancel₀ _ (mul_ne_zero (by norm_num) ha.ne')).symm
+      _ = _ := mul_comm _ _
   have hcostPsi : (fun z : ℝ × F.M ↦ lCost F.S 0 p z.2 (z.1 ^ 2))
       =ᶠ[𝓝 (b, q)] (fun z ↦ psi z.1 z.2) := by
     have hpos : ∀ᶠ z : ℝ × F.M in 𝓝 (b, q), 0 < z.1 :=
@@ -160,42 +229,29 @@ theorem ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
     have h := ((hasDerivAt_id b).const_mul 2).mul (htimeb.comp b (h := fun a : ℝ ↦ a ^ 2) hsq)
     apply h.congr_deriv
     simp only [id_eq, Function.comp_apply, hb2, mul_one]
-    calc
-      2 * phi tau q + 2 * b * (deriv (fun a ↦ phi a q) tau * (2 * b)) =
-          2 * phi tau q + 4 * b ^ 2 * deriv (fun a ↦ phi a q) tau := by ring
-      _ = _ := by rw [hb2]
+    exact ancient_redLength_time_derivative_algebra tau b (phi tau q)
+      (deriv (fun a ↦ phi a q) tau) hb2
   have hcostTime : HasDerivAt (fun a ↦ lCost F.S 0 p q (a ^ 2))
       (2 * phi tau q + 4 * tau * deriv (fun a ↦ phi a q) tau) b :=
     hpsitime.congr_of_eventuallyEq
       ((eventually_gt_nhds hb).mono fun a ha ↦ hscale a ha q)
   have hspace : MDifferentiableAt I 𝓘(ℝ, ℝ) (phi tau) q :=
     hdiff.comp q (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
-  have hgrad : gradientFun (F.S.base.metric (-(b ^ 2)))
+  have hgrad : gradientFun (F.S.metric (-(b ^ 2)))
       (fun y ↦ lCost F.S 0 p y (b ^ 2)) q =
-      (2 * b) • gradientFun (F.S.base.metric (-tau)) (phi tau) q := by
+      (2 * b) • gradientFun (F.S.metric (-tau)) (phi tau) q := by
     have hfun : (fun y ↦ lCost F.S 0 p y (b ^ 2)) = psi b :=
       funext (hscale b hb)
     rw [hfun, hb2]
-    change gradientFun (F.S.base.metric (-tau)) ((2 * b) • phi (b ^ 2)) q = _
+    change gradientFun (F.S.metric (-tau)) ((2 * b) • phi (b ^ 2)) q = _
     rw [hb2, gradientFun_const_smul _ _ hspace]
   rw [hcostTime.deriv, hgrad, hb2,
     DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self] at hHJ
-  have halgebra : 4 * tau *
-      (deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
-        (1 / 2 : ℝ) * F.S.scalar (-tau) q + phi tau q / (2 * tau)) =
-      2 * phi tau q + 4 * tau * deriv (fun a ↦ phi a q) tau +
-        (1 / 2 : ℝ) * (2 * b) ^ 2 * (F.S.base.metric (-tau)).inner q
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q)
-          (gradientFun (F.S.base.metric (-tau)) (phi tau) q) -
-        2 * tau * F.S.scalar (-tau) q := by
-    have hs : (2 * b) ^ 2 = 4 * tau := by nlinarith [hb2]
-    rw [hs]
-    field_simp
-    ring
-  have hzero := halgebra.trans (by simpa only [mul_assoc] using hHJ)
-  exact (mul_eq_zero.mp hzero).resolve_left (by positivity)
+  exact ancient_redLength_hamilton_jacobi_scalar tau b (phi tau q)
+    (deriv (fun a ↦ phi a q) tau)
+    ((F.S.metric (-tau)).inner q
+      (gradientFun (F.S.metric (-tau)) (phi tau) q)
+      (gradientFun (F.S.metric (-tau)) (phi tau) q))
+    (F.S.scalar (-tau) q) htau hb2 (by simpa only [mul_assoc] using hHJ)
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

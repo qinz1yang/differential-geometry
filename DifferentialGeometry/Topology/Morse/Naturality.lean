@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
+public import DifferentialGeometry.Topology.Morse.Hessian
+
+public section
 
 open Filter
 open scoped Topology Manifold ContDiff
@@ -322,7 +327,73 @@ theorem isNondegenerateCriticalPointAt_add_of_eventuallyEq_const
   exact (isNondegenerateCriticalPointAt_congr_of_eventuallyEq heq).trans
     (isNondegenerateCriticalPointAt_add_const_iff f c x)
 
-
 end Manifold
+
+section LocalTransfer
+
+variable {H H' : Type} [TopologicalSpace H] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+  {M N : Type} [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace N] [ChartedSpace H' N]
+  [I.Boundaryless] [J.Boundaryless]
+
+omit [I.Boundaryless] [J.Boundaryless] in
+theorem isCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → ℝ} {x : M}
+    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : MDifferentiableAt J 𝓘(ℝ, ℝ) f (φ x)) :
+    IsCriticalPointAt I (f ∘ φ) x ↔ IsCriticalPointAt J f (φ x) := by
+  unfold IsCriticalPointAt
+  rw [mfderiv_comp x hf (hφ.mdifferentiableAt (by simp))]
+  set L := hφ.mfderivToContinuousLinearEquiv (by simp)
+  have hL : mfderiv I J φ x = (L : TangentSpace I x →L[ℝ] TangentSpace J (φ x)) := rfl
+  rw [hL]
+  constructor
+  · intro h
+    ext v
+    have h' := congrArg (fun T : TangentSpace I x →L[ℝ] ℝ => T (L.symm v)) h
+    have h'' : mfderiv J 𝓘(ℝ, ℝ) f (φ x) (L (L.symm v)) = 0 := h'
+    rwa [L.apply_symm_apply v] at h''
+  · intro h
+    rw [h]
+    rfl
+
+theorem isNondegenerateCriticalPointAt_comp_localDiffeomorph_iff {φ : M → N} {f : N → ℝ}
+    {x : M} (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x)) :
+    IsNondegenerateCriticalPointAt I (f ∘ φ) x ↔ IsNondegenerateCriticalPointAt J f (φ x) := by
+  have hc := isCriticalPointAt_comp_iff (hφ.mdifferentiableAt (by simp))
+    (hf.mdifferentiableAt (by norm_num))
+    (hφ.mfderivToContinuousLinearEquiv (by simp)).surjective
+  by_cases hcrit : IsCriticalPointAt J f (φ x)
+  · simp only [IsNondegenerateCriticalPointAt, hc, hcrit, true_and]
+    simp only [Function.comp_apply]
+    rw [chartHessianAt_comp_mfderiv (hφ.contMDiffAt.of_le (by norm_cast)) hf hcrit]
+    let L : E ≃ₗ[ℝ] F := (hφ.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
+    let Q := chartHessianAt (fun y => f ((extChartAt J (φ x)).symm y))
+      (extChartAt J (φ x) (φ x))
+    change (QuadraticMap.associated (Q.comp L.toLinearMap)).SeparatingLeft ↔
+      (QuadraticMap.associated Q).SeparatingLeft
+    have hB : QuadraticMap.associated (Q.comp L.toLinearMap) =
+        (L.symm.arrowCongr (L.symm.arrowCongr (LinearEquiv.refl ℝ ℝ)))
+          (QuadraticMap.associated Q) := by
+      ext u v
+      simp [QuadraticMap.associated_apply]
+    rw [hB]
+    exact LinearMap.separatingLeft_congr_iff L.symm L.symm
+  · simp only [IsNondegenerateCriticalPointAt, hc, hcrit, false_and]
+
+theorem sigNeg_chartHessianAt_comp_localDiffeomorph {φ : M → N} {f : N → ℝ} {x : M}
+    (hφ : IsLocalDiffeomorphAt I J ∞ φ x) (hf : ContMDiffAt J 𝓘(ℝ, ℝ) 2 f (φ x))
+    (hcrit : IsCriticalPointAt J f (φ x)) :
+    _root_.sigNeg (chartHessianAt (fun z => f (φ ((extChartAt I x).symm z)))
+      (extChartAt I x x)) =
+      _root_.sigNeg (chartHessianAt (fun z => f ((extChartAt J (φ x)).symm z))
+        (extChartAt J (φ x) (φ x))) := by
+  apply QuadraticMap.Equivalent.sigNeg_eq
+  refine ⟨{ (hφ.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv with
+    map_app' := ?_ }⟩
+  intro v
+  rw [chartHessianAt_comp_mfderiv (hφ.contMDiffAt.of_le (by norm_cast)) hf hcrit]
+  rfl
+
+end LocalTransfer
 
 end DifferentialGeometry.Topology.Morse

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbationFamily
-import DifferentialGeometry.Topology.Morse.HessianNaturality
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Morse.HessianNaturality
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationFamily
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,6 @@ open Set Filter Function
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Morse
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
 
 theorem exists_contDiff_extensions_on_nhds {ι : Type*} {g : ι → E → ℝ}
     {S : Set E} (hS : IsOpen S) (hg : ∀ i, ContDiffOn ℝ ∞ (g i) S) {x : E} (hx : x ∈ S) :
@@ -33,7 +36,6 @@ theorem exists_contDiff_extensions_on_nhds {ι : Type*} {g : ι → E → ℝ}
 section Manifold
 variable {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M]
-
 
 theorem exists_contDiff_interiorChart_extensions {ι : Type*} {g : ι → M → ℝ}
     (hg : ∀ i, ContMDiff I 𝓘(ℝ, ℝ) ∞ (g i)) {x : M} (hx : I.IsInteriorPoint x) :

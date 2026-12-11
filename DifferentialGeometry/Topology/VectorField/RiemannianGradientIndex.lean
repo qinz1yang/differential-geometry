@@ -1,32 +1,34 @@
-import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinearization
-import DifferentialGeometry.Topology.VectorField.GradientLinearization
-import DifferentialGeometry.Tensor.QuadraticForm.MetricSignature
-import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.MetricSignature
+public import DifferentialGeometry.Topology.VectorField.GradientLinearization
+public import DifferentialGeometry.Topology.VectorField.InteriorIndexLinearization
+public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinearization
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Filter InnerProductSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry.Operator
-  DifferentialGeometry.Tensor.Coordinates
+  DifferentialGeometry.Geometry.Coordinates.MetricCompatibility
 namespace DifferentialGeometry.VectorField
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [IsManifold I ∞ M]
 
-
 theorem rieszFlat_comp_fderiv_gradientInChart
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (hx : I.IsInteriorPoint x) (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x)
     (hcrit : mfderiv I 𝓘(ℝ, ℝ) f x = 0) :
-    DifferentialGeometry.QuadraticForm.rieszFlat (metricFlatContinuousEquiv g x).toContinuousLinearMap ∘L
+    DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.rieszFlat (metricFlatContinuousEquiv g x).toContinuousLinearMap ∘L
         fderiv ℝ (gradientInChart g f x) (extChartAt I x x) =
       fderiv ℝ (gradient (fun z => f ((extChartAt I x).symm z))) (extChartAt I x x) := by
   rw [fderiv_gradient ((contDiffAt_scalarInChart hx hf).of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))]
   exact congrArg
     (fun L => (toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L L)
     (metricFlat_comp_fderiv_gradientInChart g hx hf hcrit)
-
 
 theorem det_fderiv_gradientInChart_ne_zero
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -42,10 +44,9 @@ theorem det_fderiv_gradientInChart_ne_zero
   intro h
   apply hS
   change LinearMap.det
-    ((DifferentialGeometry.QuadraticForm.rieszFlat (metricFlatContinuousEquiv g x).toContinuousLinearMap).toLinearMap.comp
+    ((DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.rieszFlat (metricFlatContinuousEquiv g x).toContinuousLinearMap).toLinearMap.comp
       (fderiv ℝ (gradientInChart g f x) (extChartAt I x x)).toLinearMap) = 0
   rw [LinearMap.det_comp, h, mul_zero]
-
 
 theorem sign_det_fderiv_gradientInChart
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -66,7 +67,7 @@ theorem sign_det_fderiv_gradientInChart
     intro v hv
     erw [metricFlatContinuousEquiv_apply_self]
     exact g.pos x v hv
-  have hs := DifferentialGeometry.QuadraticForm.sign_det_rieszFlat_comp
+  have hs := DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.sign_det_rieszFlat_comp
     (metricFlatContinuousEquiv g x).toContinuousLinearMap hb hp
     (fderiv ℝ (gradientInChart g f x) (extChartAt I x x))
   rw [rieszFlat_comp_fderiv_gradientInChart g hx hf hcrit] at hs
@@ -79,7 +80,6 @@ namespace DifferentialGeometry.VectorField
 variable {d : ℕ} {H M : Type*} [TopologicalSpace H] [TopologicalSpace M]
   [ChartedSpace H M] (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (d + 1))) H)
   [IsManifold I ∞ M]
-
 
 theorem hasContinuousIsolatedZero_gradientFun_of_hessian_nondegenerate
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -97,7 +97,6 @@ theorem hasContinuousIsolatedZero_gradientFun_of_hessian_nondegenerate
   erw [linearizationAtZero_eq_fderivWithin,
     fderivWithin_of_mem_nhds (range_mem_nhds_isInteriorPoint hx)]
   exact det_fderiv_gradientInChart_ne_zero g hx hf hcrit hnd
-
 
 theorem interiorIndex_gradientFun_eq_neg_one_pow_sigNeg
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
@@ -121,7 +120,6 @@ theorem interiorIndex_gradientFun_eq_neg_one_pow_sigNeg
   rw [interiorIndex_eq_sign_det_linearizationAtZero I hx hV hd hdet]
   erw [linearizationAtZero_gradientFun_eq_fderivInChart g hx hf hcrit]
   exact sign_det_fderiv_gradientInChart g hx hf hcrit hnd
-
 
 theorem exists_interiorIndex_gradientFun_eq_neg_one_pow_sigNeg
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}

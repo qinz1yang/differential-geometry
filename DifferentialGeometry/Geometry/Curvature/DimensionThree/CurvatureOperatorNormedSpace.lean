@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankReduction
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankReduction
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
+
+public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent
 open DifferentialGeometry.Geometry
 
 namespace NormedSpace
@@ -25,56 +29,6 @@ section
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-
-private theorem diagonal_rank_three_nonzero (d : Fin 3 → Real)
-    (h : (Matrix.diagonal d).rank = 3) : ∀ i, d i ≠ 0 := by
-  intro i hi
-  have hcard : Fintype.card {j : Fin 3 // d j ≠ 0} = 3 := by
-    have hh := h
-    rw [Matrix.rank_diagonal] at hh
-    exact_mod_cast hh
-  have hcomp : Fintype.card {j : Fin 3 // ¬ d j ≠ 0} =
-      3 - Fintype.card {j : Fin 3 // d j ≠ 0} := by
-    simpa using (Fintype.card_subtype_compl (p := fun j : Fin 3 => d j ≠ 0))
-  have hnonempty : Fintype.card {j : Fin 3 // ¬ d j ≠ 0} ≥ 1 := by
-    apply Fintype.card_pos_iff.mpr
-    exact ⟨⟨i, by simp [hi]⟩⟩
-  omega
-
-private theorem diagonal_rank_one_cases (d : Fin 3 → Real)
-    (h : (Matrix.diagonal d).rank = 1) :
-    (d 0 ≠ 0 ∧ d 1 = 0 ∧ d 2 = 0) ∨
-      (d 0 = 0 ∧ d 1 ≠ 0 ∧ d 2 = 0) ∨
-      (d 0 = 0 ∧ d 1 = 0 ∧ d 2 ≠ 0) := by
-  classical
-  have hcard : Fintype.card {i : Fin 3 // d i ≠ 0} = 1 := by
-    simpa only using (Matrix.rank_diagonal d).symm.trans h
-  have hatMostOne {i j : Fin 3} (hij : i ≠ j) (hi : d i ≠ 0) (hj : d j ≠ 0) : False := by
-    let e : Fin 2 → {k : Fin 3 // d k ≠ 0} := fun q =>
-      if hq : q = 0 then ⟨i, hi⟩ else ⟨j, hj⟩
-    have he : Function.Injective e := by
-      intro q r hqr
-      fin_cases q <;> fin_cases r <;> simp_all [e]
-    have hle := Fintype.card_le_of_injective e he
-    rw [hcard] at hle
-    norm_num at hle
-  by_cases h0 : d 0 = 0
-  · by_cases h1 : d 1 = 0
-    · by_cases h2 : d 2 = 0
-      · have hzero : d = 0 := by
-          funext i
-          fin_cases i <;> simp_all
-        rw [hzero] at h
-        simp at h
-      · exact Or.inr (Or.inr ⟨h0, h1, h2⟩)
-    · by_cases h2 : d 2 = 0
-      · exact Or.inr (Or.inl ⟨h0, h1, h2⟩)
-      · exact False.elim (hatMostOne (i := 1) (j := 2) (by decide) h1 h2)
-  · by_cases h1 : d 1 = 0
-    · by_cases h2 : d 2 = 0
-      · exact Or.inl ⟨h0, h1, h2⟩
-      · exact False.elim (hatMostOne (i := 0) (j := 2) (by decide) h0 h2)
-    · exact False.elim (hatMostOne (i := 0) (j := 1) (by decide) h0 h1)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnegative
@@ -139,7 +93,7 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
       rw [← hdiag_eq]
       exact hRrank
     have hdiag_ne' : ∀ j, Rmat j j ≠ 0 :=
-      diagonal_rank_three_nonzero (fun j => Rmat j j) hdiag_rank
+      diagonal_apply_ne_zero_of_rank_eq_three (fun j => Rmat j j) hdiag_rank
     exact hdiag_ne' i hi
   have hdiag_pos : ∀ i, 0 < Rmat i i := fun i =>
     lt_of_le_of_ne (hdiag_nonneg i) (Ne.symm (hdiag_ne i))
@@ -196,7 +150,7 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
         simpa [u] using hu
       exact hc (funext hc0)
     have hposu : 0 < g.inner x u u := g.pos x u hu
-    convert hposu using 1; try rfl
+    convert hposu using 1
     simp only [dotProduct, Matrix.mulVec, G, star_trivial]
     simp [u, vec2]
     ring
@@ -234,6 +188,36 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
   rw [← hsumform]
   exact hquad
 
+private theorem curvatureOperatorDiagonal3_halfSum_rank_trichotomy
+    (lambda mu nu : Real) (hnu : 0 ≤ nu) (horder : nu ≤ mu ∧ mu ≤ lambda)
+    (hreaction : curvatureReactionSumSquares3 nu mu lambda = 0) :
+    (curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
+        ((mu + nu) / 2)).rank = 0 ∨
+      (curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
+        ((mu + nu) / 2)).rank = 1 ∨
+      (curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
+        ((mu + nu) / 2)).rank = 3 := by
+  have hreaction' : curvatureReactionSumSquares3 lambda mu nu = 0 := by
+    unfold curvatureReactionSumSquares3 at hreaction ⊢
+    convert hreaction using 1
+    ring
+  rcases curvatureReactionSumSquares3_ordered_rank_trichotomy
+      lambda mu nu hnu horder hreaction' with hflat | hcyl | hsphere
+  · left
+    rcases hflat with ⟨hlambda0, hmu0, hnu0⟩
+    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
+      hlambda0, hmu0, hnu0]
+  · right; left
+    rcases hcyl with ⟨hlambda, hmu0, hnu0⟩
+    have hhalf : lambda / 2 ≠ 0 := by positivity
+    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
+      Matrix.rank_diagonal, hmu0, hnu0, hhalf]
+  · right; right
+    rcases hsphere with ⟨hnu, h_lam_mu, h_mu_nu⟩
+    have hhalf : nu / 2 ≠ 0 := by positivity
+    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
+      Matrix.rank_diagonal, h_lam_mu, h_mu_nu, hhalf]
+
 omit [SigmaCompactSpace M] in
 theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_ricciReactionDefectAt_eq_zero
     (g : SmoothRiemannianMetric I M)
@@ -249,19 +233,19 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_
     ricciEigen3_ordered (I := I) (M := M) g
       (metricRicciAt (I := I) (M := M) g x) hdim (by
         intro U V
-        let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
+        let basis := DifferentialGeometry.Geometry.Coordinates.coordinateFrameAtToBasis
           (I := I) x
-        let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-            DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
+        let gInv : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E →
+            DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
           fun i j =>
-            DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+            DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChartComponent
               (I := I) g x i j (extChartAt I x x)
         have hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
           simpa [basis, gInv] using
-            (DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+            (DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.inverseMetricFlatModelInChart_metricInverseInBasis_center
               (I := I) g x)
         have hcomp :
-            ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
+            ∀ i j : DifferentialGeometry.Geometry.Coordinates.CoordinateIdx (𝕜 := Real) E,
               metricRicciAt (I := I) (M := M) g x
                   (fun q : Fin 2 => if q = 0 then basis i else basis j) =
                 metricRicciAt (I := I) (M := M) g x
@@ -273,7 +257,7 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_
               (vec2 (I := I) (basis j) (basis i))
           exact metricRicciSymm (I := I) (M := M) g basis gInv hinv i j
         exact
-          DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
+          DifferentialGeometry.Geometry.Coordinates.NablaComponents.tensor0S_two_symm_of_coordFrame
             (I := I) basis (metricRicciAt (I := I) (M := M) g x) hcomp U V)
   let lambda : Real := l1 + l2 - l3
   let mu : Real := l1 + l3 - l2
@@ -297,85 +281,44 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_
       (metricRicciAt (I := I) (M := M) g x)
       (metricScalarAt (I := I) (M := M) g x)
       ((lambda + mu) / 2) ((lambda + nu) / 2) ((mu + nu) / 2) basis := by
-    constructor
-    · calc
-        metricScalarAt (I := I) (M := M) g x = ricciEigenScalar3 l1 l2 l3 := hscalar
-        _ = ricciEigenScalar3 ((lambda + mu) / 2) ((lambda + nu) / 2)
-            ((mu + nu) / 2) := by
-          dsimp [lambda, mu, nu]
-          unfold ricciEigenScalar3
-          ring
-    · intro i j
-      have h := hcompRic i j
-      fin_cases i <;> fin_cases j <;>
-        convert h using 1 <;>
-          simp [ricciDiag3, lambda, mu, nu] <;> ring
+    have hl1 : (lambda + mu) / 2 = l1 := by
+      dsimp [lambda, mu]
+      ring
+    have hl2 : (lambda + nu) / 2 = l2 := by
+      dsimp [lambda, nu]
+      ring
+    have hl3 : (mu + nu) / 2 = l3 := by
+      dsimp [mu, nu]
+      ring
+    rw [hl1, hl2, hl3]
+    exact ⟨hscalar, hdiagRic.2⟩
   have horder : nu ≤ mu ∧ mu ≤ lambda := by
-    constructor <;> dsimp [lambda, mu, nu] <;> linarith
+    constructor <;> dsimp [lambda, mu, nu] <;> linarith only [h21, h32]
   have hsectionalCone : metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x ∈
       algebraicSectionalNonnegativeCone (I := I) (M := M) :=
     algebraicCurvatureOperatorNonnegativeCone_le_sectionalNonnegativeCone hcone
-  have hsec :=
-    (metricAlgebraicCurvatureTensorAt_mem_algebraicSectionalNonnegativeCone_iff
-      (I := I) (M := M) g x).mp hsectionalCone
-  have htrace := metricRiemannFromRicci3DTraceDataAt
-    (I := I) (M := M) g x basis horth
-  have hnegdiag : RicciDiagAt (I := I)
-      (-metricRicciAt (I := I) (M := M) g x)
-      (-metricScalarAt (I := I) (M := M) g x)
-      (-((lambda + mu) / 2)) (-((lambda + nu) / 2))
-      (-((mu + nu) / 2)) basis := by
-    constructor
-    · calc
-        -metricScalarAt (I := I) (M := M) g x = -ricciEigenScalar3 l1 l2 l3 := by
-          rw [hscalar]
-        _ = ricciEigenScalar3 (-((lambda + mu) / 2)) (-((lambda + nu) / 2))
-            (-((mu + nu) / 2)) := by
-          dsimp [ricciEigenScalar3, lambda, mu, nu]
-          ring
-    · intro i j
-      change -(ricciCompAt (I := I) basis
-        (metricRicciAt (I := I) (M := M) g x) i j) = _
-      rw [hdiag.2 i j]
-      fin_cases i <;> fin_cases j <;>
-        simp [ricciDiag3]
-  have hcomp := standardRmComp_eq_diag (I := I) htrace hnegdiag
-  have hlambda_nonneg : 0 ≤ lambda := by
-    have hcurv := hsec (basis 0) (basis 1)
-    have hformula : metricRm04StandardAt (I := I) (M := M) g x
-        (basis 0) (basis 1) (basis 1) (basis 0) = lambda / 2 := by
-      rw [metricRm04StandardAt_apply]
-      change standardRmCompAt (I := I) basis
-        (metricRm04At (I := I) (M := M) g x) 0 1 1 0 = lambda / 2
-      rw [hcomp]
-      simp [standardRmDiag3, ricciDiag3, ricciEigenScalar3, delta3]
-      ring
-    rw [hformula] at hcurv
-    linarith
-  have hmu_nonneg : 0 ≤ mu := by
-    have hcurv := hsec (basis 0) (basis 2)
-    have hformula : metricRm04StandardAt (I := I) (M := M) g x
-        (basis 0) (basis 2) (basis 2) (basis 0) = mu / 2 := by
-      rw [metricRm04StandardAt_apply]
-      change standardRmCompAt (I := I) basis
-        (metricRm04At (I := I) (M := M) g x) 0 2 2 0 = mu / 2
-      rw [hcomp]
-      simp [standardRmDiag3, ricciDiag3, ricciEigenScalar3, delta3]
-      ring
-    rw [hformula] at hcurv
-    linarith
+  have hsec := mem_algebraicSectionalNonnegativeCone.mp hsectionalCone
+  have hmatrix : curvatureOperatorMatrixAt (I := I) x basis
+      (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x) =
+      curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
+        ((mu + nu) / 2) :=
+    metricCurvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
+      (I := I) (M := M) g x basis horth
+      ((lambda + mu) / 2) ((lambda + nu) / 2) ((mu + nu) / 2) hdiag
   have hnu_nonneg : 0 ≤ nu := by
-    have hcurv := hsec (basis 1) (basis 2)
-    have hformula : metricRm04StandardAt (I := I) (M := M) g x
-        (basis 1) (basis 2) (basis 2) (basis 1) = nu / 2 := by
-      rw [metricRm04StandardAt_apply]
-      change standardRmCompAt (I := I) basis
-        (metricRm04At (I := I) (M := M) g x) 1 2 2 1 = nu / 2
-      rw [hcomp]
-      simp [standardRmDiag3, ricciDiag3, ricciEigenScalar3, delta3]
+    have hcurv : 0 ≤ curvatureOperatorMatrixAt (I := I) x basis
+        (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x) 2 2 := by
+      change 0 ≤ tensor04SectionalEval (I := I) (M := M)
+        (metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x : Tensor04At x)
+        (basis 1) (basis 2)
+      exact hsec (basis 1) (basis 2)
+    rw [hmatrix] at hcurv
+    have hentry : curvatureOperatorDiagonal3 ((lambda + mu) / 2)
+        ((lambda + nu) / 2) ((mu + nu) / 2) 2 2 = nu / 2 := by
+      simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3]
       ring
-    rw [hformula] at hcurv
-    linarith
+    rw [hentry] at hcurv
+    linarith only [hcurv]
   have hreaction' : curvatureReactionSumSquares3 nu mu lambda = 0 := by
     have hdiagPerm : RicciDiagAt (I := I)
         (metricRicciAt (I := I) (M := M) g x)
@@ -386,42 +329,14 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_nonnegative_of_
     rw [← ricciReactionDefectAt_eq_curvatureReactionPolynomial3
       (I := I) (M := M) g x basis horth nu mu lambda hdiagPerm]
     exact hzero
-  have hreaction : curvatureReactionSumSquares3 lambda mu nu = 0 := by
-    unfold curvatureReactionSumSquares3 at hreaction' ⊢
-    convert hreaction' using 1
-    ring
-  obtain hcases := curvatureReactionSumSquares3_ordered_rank_trichotomy
-    lambda mu nu hnu_nonneg horder hreaction
-  rcases hcases with hflat | hcyl | hsphere
-  · left
+  have hrank : metricCurvatureOperatorRankAt (I := I) g x hdim =
+      (curvatureOperatorDiagonal3 ((lambda + mu) / 2) ((lambda + nu) / 2)
+        ((mu + nu) / 2)).rank := by
     rw [metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
-      (I := I) (M := M) g x hdim basis horth]
-    rw [metricCurvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
-      (I := I) (M := M) g x basis horth
-      ((lambda + mu) / 2) ((lambda + nu) / 2) ((mu + nu) / 2) hdiag]
-    rcases hflat with ⟨hlambda0, hmu0, hnu0⟩
-    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
-      lambda, mu, nu, hlambda0, hmu0, hnu0]
-  · right; left
-    rw [metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
-      (I := I) (M := M) g x hdim basis horth]
-    rw [metricCurvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
-      (I := I) (M := M) g x basis horth
-      ((lambda + mu) / 2) ((lambda + nu) / 2) ((mu + nu) / 2) hdiag]
-    rcases hcyl with ⟨hlambda, hmu0, hnu0⟩
-    have hhalf : lambda / 2 ≠ 0 := by positivity
-    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
-      Matrix.rank_diagonal, lambda, mu, nu, hmu0, hnu0, hhalf]
-  · right; right
-    rw [metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
-      (I := I) (M := M) g x hdim basis horth]
-    rw [metricCurvatureOperatorMatrixAt_eq_diagonal_of_ricciDiag
-      (I := I) (M := M) g x basis horth
-      ((lambda + mu) / 2) ((lambda + nu) / 2) ((mu + nu) / 2) hdiag]
-    rcases hsphere with ⟨hnu, h_lam_mu, h_mu_nu⟩
-    have hhalf : nu / 2 ≠ 0 := by positivity
-    simp [curvatureOperatorDiagonal3, sec12Ric3, sec13Ric3, sec23Ric3,
-      Matrix.rank_diagonal, lambda, mu, nu, h_lam_mu, h_mu_nu, hhalf]
+      (I := I) (M := M) g x hdim basis horth, hmatrix]
+  rw [hrank]
+  exact curvatureOperatorDiagonal3_halfSum_rank_trichotomy
+    lambda mu nu hnu_nonneg horder hreaction'
 
 omit [SigmaCompactSpace M] in
 theorem metricCurvatureOperatorRankAt_eq_zero_or_one_or_three_of_leastCurvatureOperatorEigenvalueAt_nonneg_of_ricciReactionDefectAt_eq_zero
@@ -444,7 +359,7 @@ theorem two_mul_normSq0S_metricRicciAt_eq_metricScalarAt_sq_of_metricCurvatureOp
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (hrank : metricCurvatureOperatorRankAt (I := I) g x hdim = 1) :
-    2 * normSq0S (I := I) g x 2
+    2 * DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S (I := I) g x 2
         (metricRicciAt (I := I) (M := M) g x) =
       metricScalarAt (I := I) (M := M) g x ^ 2 := by
   obtain ⟨basis, lambda, mu, nu, horth, hdiag⟩ :=
@@ -466,7 +381,7 @@ theorem two_mul_normSq0S_metricRicciAt_eq_metricScalarAt_sq_of_metricCurvatureOp
     rw [← metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
       (I := I) (M := M) g x hdim basis horth]
     exact hrank
-  have hcases := diagonal_rank_one_cases d hdrank
+  have hcases := diagonal_fin_three_rank_one_cases d hdrank
   rw [normSq0S_metricRicciAt_eq_ricciEigenNormSq3_of_ricciDiag
     (I := I) (M := M) g x basis horth
       ((mu + nu) / 2) ((lambda + nu) / 2) ((lambda + mu) / 2) hdiag,
@@ -511,7 +426,7 @@ theorem exists_metricRicciAt_nullVector_of_metricCurvatureOperatorRankAt_eq_one
     rw [← metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
       (I := I) (M := M) g x hdim basis horth]
     exact hrank
-  have hcases := diagonal_rank_one_cases d hdrank
+  have hcases := diagonal_fin_three_rank_one_cases d hdrank
   rcases hcases with hnu | hmu | hlambda
   · refine ⟨basis 2, basis.ne_zero 2, ?_⟩
     have h := hdiag.2 2 2
@@ -555,9 +470,9 @@ theorem metricCurvatureOperatorRankAt_eq_zero_or_one_of_null_sectional
       funext i
       fin_cases i <;> simp [vec2]
     rw [hvec]
-    exact Geometry.Riemannian.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
+    exact Curvature.Riemann.linearIndependent_pair_of_sectionalCurvatureDenominator_pos
       (I := I) g x a b
-      (by simpa only [Geometry.Riemannian.sectionalCurvatureDenominator_def] using hgram)
+      (by simpa only [Curvature.Riemann.sectionalCurvatureDenominator_def] using hgram)
   have hne : metricCurvatureOperatorRankAt (I := I) g x hdim ≠ 3 := by
     intro hthree
     have hpos := metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnegative

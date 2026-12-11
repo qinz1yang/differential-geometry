@@ -1,32 +1,35 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingSide
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingSide
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed
+open DifferentialGeometry.Topology.Homotopy.LoopModel
 open DifferentialGeometry.Topology.SphereSeparation (SphereSides TwoSidedSeparation)
 
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M]
+  [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M]
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] in
 theorem not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_twoSidedSeparation
     {sphere : Set M} (d : TwoSidedSeparation sphere) :
     ¬ IsPreconnected sphereᶜ ∧
       ∀ {p z : M}, p ∉ sphere → z ∉ sphere → (c : TransversePath p z sphere) →
         (c.intersection = 1 ∨ c.intersection = -1) →
           z ∉ connectedComponentIn sphereᶜ p :=
-  ⟨d.not_isPreconnected_compl, fun hp hz c hint =>
-    c.not_mem_connectedComponentIn_of_intersection d hp hz hint⟩
+  ⟨d.not_isPreconnected_compl, fun _ _ c hint =>
+    c.not_mem_connectedComponentIn_of_intersection d hint⟩
 
-omit [IsManifold I3 ∞ M] in
+omit [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] in
 theorem not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_sphereSides
     {sphere : Set M} (d : SphereSides sphere) :
     ¬ IsPreconnected sphereᶜ ∧
@@ -41,9 +44,9 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] in
+omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel ∞ M] in
 theorem open_nonnegative_sphere_separation
-    (P : PointedRiemannianManifold.{u, 0, 0} I3)
+    (P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel)
     (f : Sphere 2 → P.M) (d : TwoSidedSeparation (Set.range f)) :
     ¬ IsPreconnected (Set.range f)ᶜ ∧
       ∀ p z : P.M, p ∉ Set.range f → z ∉ Set.range f →
@@ -52,4 +55,4 @@ theorem open_nonnegative_sphere_separation
             z ∉ connectedComponentIn (Set.range f)ᶜ p :=
   not_isPreconnected_compl_and_not_mem_connectedComponentIn_of_twoSidedSeparation d
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood

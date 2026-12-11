@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle
-open scoped Manifold ContDiff
+open scoped ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian
+namespace DifferentialGeometry.Geometry.Comparison
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -68,4 +70,4 @@ theorem exists_not_mem_and_metricScalarAt_lt_of_pos_on_compact_of_finrank_eq_two
       g hcomplete hdim hnoncompact hε
     exact ⟨x, fun hxK => hne ⟨x, hxK⟩, hx⟩
 
-end DifferentialGeometry.Geometry.Riemannian
+end DifferentialGeometry.Geometry.Comparison

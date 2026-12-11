@@ -1,18 +1,22 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
+public import DifferentialGeometry.Topology.Manifold.SmoothInterval
+
+public section
 
 noncomputable section
 open Set Filter Manifold MeasureTheory
 open scoped Topology Manifold ContDiff
 open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
+namespace DifferentialGeometry.Geometry.Comparison.Variation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 lemma speedSq_eventuallyEq (g : SmoothRiemannianMetric I M)
     {d f : ℝ × ℝ → M} {p : ℝ × ℝ} (h : d =ᶠ[𝓝 p] f) :
@@ -27,7 +31,6 @@ lemma speedSq_eventuallyEq (g : SmoothRiemannianMetric I M)
       (mfderiv 𝓘(ℝ, ℝ) I (fun t => d (q.1, t)) q.2 1) = _
   rw [hq.eq_of_nhds, hv]
   rfl
-
 
 lemma energyDensities_eventuallyEq (g : SmoothRiemannianMetric I M)
     {d f : ℝ × ℝ → M} {p : ℝ × ℝ} (h : d =ᶠ[𝓝 p] f) :
@@ -54,8 +57,8 @@ theorem curveEnergy_derivatives_of_smooth_near_slice (g : SmoothRiemannianMetric
       (∫ t in (0 : ℝ)..L, secondEnergyDensity (I := I) g (Function.curry f) s t) s := by
   obtain ⟨d, hd, heq⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_global_smooth_variation_eq_jointly_near_slice hL hU hsub hf
-  have hd8 : IsSmoothVariation (I := I) (Function.curry d) := by
-    unfold IsSmoothVariation
+  have hd8 : Coordinates.IsSmoothVariation (I := I) (Function.curry d) := by
+    unfold Coordinates.IsSmoothVariation
     have hh : ContMDiff 𝓘(ℝ, ℝ × ℝ) I (8 : ℕ) d := hd.of_le (by decide)
     rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] at hh
     exact hh
@@ -86,4 +89,4 @@ theorem curveEnergy_derivatives_of_smooth_near_slice (g : SmoothRiemannianMetric
   · rw [← hDD.eq_of_nhds]
     exact (curveEnergy_deriv_hasDerivAt g (Function.curry d) hd8 0 L s).congr_of_eventuallyEq hE.deriv.symm
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Geometry.Comparison.Variation

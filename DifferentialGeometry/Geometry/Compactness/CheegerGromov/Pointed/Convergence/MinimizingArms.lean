@@ -1,25 +1,25 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MinimizingLensAngle
-import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingPath
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckArmNoReturn
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MinimizingLensAngle
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
+public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Filter Set
 open scoped Topology Manifold ContDiff ENNReal
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 universe u
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
-variable {X : PointedRiemannianSeq.{u, 0, 0} I3}
-  {P : PointedRiemannianManifold.{u, 0, 0} I3} {f : ℕ → ℕ}
+variable {X : PointedRiemannianSeq.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel}
+  {P : PointedRiemannianManifold.{u, 0, 0} DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel} {f : ℕ → ℕ}
   {F : PointedRiemannianConvergenceMaps X P f}
 
 theorem eventually_exists_minimizingArms_comparisonAngle_lt
@@ -30,19 +30,19 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
     (hsource : ∀ᶠ i in atTop, MetricComplete (X.obj (f i)))
     (hconnected : ∀ i, ConnectedSpace (X.obj (f i)).M)
     (y p z : P.M) {r θ : ℝ} (hr : 0 < r)
-    (hrp : r < metricDistance P.metric y p) (hrz : r < metricDistance P.metric y z)
-    (hθ : θ < comparisonAngle (metricDistance P.metric y p)
-      (metricDistance P.metric y z) (metricDistance P.metric p z)) :
-    ∀ᶠ i in atTop, ∃ a b : MinimizingArm (X.obj (f i)).metric (F.map i y),
-      a.length = metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
-      b.length = metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
+    (hrp : r < Neck.metricDistance P.metric y p) (hrz : r < Neck.metricDistance P.metric y z)
+    (hθ : θ < comparisonAngle (Neck.metricDistance P.metric y p)
+      (Neck.metricDistance P.metric y z) (Neck.metricDistance P.metric p z)) :
+    ∀ᶠ i in atTop, ∃ a b : Topology.ThreeManifold.MinimizingArm (X.obj (f i)).metric (F.map i y),
+      a.length = Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
+      b.length = Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
       a.point a.length = F.map i p ∧ b.point b.length = F.map i z ∧
       r < a.length ∧ r < b.length ∧
-      θ < comparisonAngle r r (metricDistance (X.obj (f i)).metric (a.point r) (b.point r)) := by
+      θ < comparisonAngle r r (Neck.metricDistance (X.obj (f i)).metric (a.point r) (b.point r)) := by
   classical
-  let E := fun i => ∃ a b : MinimizingArm (X.obj (f i)).metric (F.map i y),
-      a.length = metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
-      b.length = metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
+  let E := fun i => ∃ a b : Topology.ThreeManifold.MinimizingArm (X.obj (f i)).metric (F.map i y),
+      a.length = Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) ∧
+      b.length = Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) ∧
       a.point a.length = F.map i p ∧ b.point b.length = F.map i z ∧
       r < a.length ∧ r < b.length
   have hE : ∀ᶠ i in atTop, E i := by
@@ -55,19 +55,19 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
       ⟨MetricComplete.complete (X.obj (f i)) hi⟩
     have hyp : F.map i y ≠ F.map i p := by
       intro heq
-      have hh : metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) = 0 := by
-        simp only [heq, metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
-      change r < metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) at hip
+      have hh : Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) = 0 := by
+        simp only [heq, Neck.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
+      change r < Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) at hip
       linarith
     have hyz : F.map i y ≠ F.map i z := by
       intro heq
-      have hh : metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) = 0 := by
-        simp only [heq, metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
-      change r < metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) at hiz
+      have hh : Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) = 0 := by
+        simp only [heq, Neck.metricDistance, riemannianEDistOf_self, ENNReal.toReal_zero]
+      change r < Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) at hiz
       linarith
-    obtain ⟨a, ha, hae⟩ := exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
+    obtain ⟨a, ha, hae⟩ := DifferentialGeometry.Geometry.Geodesic.exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
       (F.map i y) (F.map i p) hyp
-    obtain ⟨b, hb, hbe⟩ := exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
+    obtain ⟨b, hb, hbe⟩ := DifferentialGeometry.Geometry.Geodesic.exists_minimizingArm_of_complete (X.obj (f i)).metric hcomplete'
       (F.map i y) (F.map i z) hyz
     exact ⟨a, b, ha, hb, hae, hbe, ha.symm ▸ hip, hb.symm ▸ hiz⟩
   let u := fun i => if h : E i then (Classical.choose h).point r else F.map i y
@@ -75,8 +75,8 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
     else F.map i y
   have hu : ∀ᶠ i in atTop,
       riemannianEDistOf (X.obj (f i)).metric (F.map i y) (u i) = ENNReal.ofReal r ∧
-      metricDistance (X.obj (f i)).metric (u i) (F.map i p) =
-        metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) - r := by
+      Neck.metricDistance (X.obj (f i)).metric (u i) (F.map i p) =
+        Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i p) - r := by
     filter_upwards [hE] with i hi
     let a := Classical.choose hi
     have hs := Classical.choose_spec (Classical.choose_spec hi)
@@ -90,8 +90,8 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
       exact hh.trans (by ring)
   have hv : ∀ᶠ i in atTop,
       riemannianEDistOf (X.obj (f i)).metric (F.map i y) (v i) = ENNReal.ofReal r ∧
-      metricDistance (X.obj (f i)).metric (v i) (F.map i z) =
-        metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) - r := by
+      Neck.metricDistance (X.obj (f i)).metric (v i) (F.map i z) =
+        Neck.metricDistance (X.obj (f i)).metric (F.map i y) (F.map i z) - r := by
     filter_upwards [hE] with i hi
     let b := Classical.choose (Classical.choose_spec hi)
     have hs := Classical.choose_spec (Classical.choose_spec hi)
@@ -111,4 +111,4 @@ theorem eventually_exists_minimizingArms_comparisonAngle_lt
   exact ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1, hs.2.2.2.2.1, hs.2.2.2.2.2,
     by simpa only [u, v, dite_eq_left hi] using hanglei⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

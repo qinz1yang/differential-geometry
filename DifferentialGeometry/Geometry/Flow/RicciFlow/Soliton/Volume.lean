@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,10 +13,10 @@ noncomputable section
 open Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Soliton
+namespace DifferentialGeometry.RicciFlow.Soliton
 
 open DifferentialGeometry.Geometry
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
@@ -22,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-private local instance : MeasurableSpace M := borel M
+local instance Volume.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem canonicalMetric_volumeMeasure
@@ -44,7 +48,7 @@ theorem canonicalMetric_volumeMeasure
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul_natCast hpos.le]
     congr 1
     ring
-  rw [canonicalMetric, riemannianVolumeMeasure_pullback,
+  rw [canonicalMetric, Analysis.Integration.Measure.riemannianVolumeMeasure_pullback,
     volume_scaleMetric, Measure.map_smul _
       (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
         (canonicalFlowParameter sigma t)).symm.continuous.measurable.aemeasurable]
@@ -66,4 +70,4 @@ theorem canonicalMetricFamily_volumeMeasure
   rw [canonicalMetricFamily_eq (I := I) g f sigma hcomplete hsol ht]
   exact canonicalMetric_volumeMeasure (I := I) g f sigma hcomplete hsol ht
 
-end DifferentialGeometry.PDE.RicciFlow.Soliton
+end DifferentialGeometry.RicciFlow.Soliton

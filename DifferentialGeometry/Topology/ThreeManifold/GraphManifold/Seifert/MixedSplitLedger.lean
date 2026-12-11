@@ -1,57 +1,23 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitStage
-import
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
+module
 
-/-!
-# The ledgers of a mixed split
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitStage
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationMoves
+public import DifferentialGeometry.Topology.Manifold.OrientationMap
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-Lane MS-b, tier MS5b (design `handoffs/20261004-design-ms-mixed-split.md` §3.6, review 30 §1.4,
-§6.2, §6.3). Fix side data `D` and capping conditions `hC` of a split seam `j` on side `b` of a
-mixed stage `σ` along a spherical cut-cap transition `X`, and the mixed stages `capStage D hC c`
-on the components `c` of the capped manifold (`MixedSplitStage`).
-
-Bijections. A closed system whose components each contain a piece splits its seams and its pieces
-over the components (`MixedClosedSystem.seamSigma`, `pieceSigma`). On the protected seams (the
-seams `≠ j` lying in `σ.prot`, since `j` is inner) and on the frozen pieces (all passive) this
-gives `protEquiv : σ.ProtSeam ≃ Σ c, (capStage D hC c).ProtSeam` and
-`frozenEquiv : σ.Frozen ≃ Σ c, (capStage D hC c).Frozen`. The image of a protected seam is the
-same old seam (`seamEquiv_protEquiv`), the image of a frozen piece the same old piece
-(`pieceEquiv_frozenEquiv`), and the protected seams of `capStage D hC c` are exactly the images of
-the old ones (`mem_capStage_prot_iff`).
-
-Collar ledger (`capCollarLedger`). The new seam is the old seam at `(sideTwist D k true t, δ₂ s)`
-read through the core, so the ledger has `reparam = sideTwist D k true`, the holonomy of the
-capped solid torus when the left side is a host port (`capCollarLedger_reparam_of_host`) and the
-identity otherwise (`capCollarLedger_reparam_of_not_host`), and `scale = δ₂`; a host port on the
-right side only enters the new matching, so a seam with host ports on both sides is covered. The
-old collar may be any map agreeing with the seam of `σ` below height `δ₂`.
-
-Frozen ledger (`capFrozenLedger`). The diffeomorphism runs old → native → new: the recast of the
-old component carrier onto the passive native piece, the identification with the piece of the
-restricted system, and `relativeCapNativePieceDiffeomorph` (`frozenDiffeo`); it commutes with
-the cut maps through the core (`frozenDiffeo_cutMap`). It preserves orientation
-(`frozenDiffeo_oriented`): the old cut map is oriented (`quotient_oriented`), the core map is
-oriented at interior core points (`core_positive`, `coreMap_orientedAt`), the new cut map is
-oriented by construction and the component inclusion is oriented, and a diffeomorphism through
-which two oriented maps into the capped manifold commute is positive.
-
-Counts. Every component contains a piece, so there are finitely many components; the inner seams
-of all `capStage D hC c` are in bijection with the inner seams `≠ j` of `σ` (`capInnerEquiv`),
-hence `∑ c, innerCount + 1 = innerCount σ` (`sum_innerCount_capStage`) and the inner count drops
-on every component (`innerCount_capStage_lt`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace MixedClosedSystem
 
@@ -101,7 +67,7 @@ def sigmaSubtypeEquiv {ι : Type*} {A : ι → Type*} (p : ∀ i, A i → Prop) 
   left_inv _ := rfl
   right_inv _ := rfl
 
-namespace RelativeNormalization.MixedStage
+namespace MixedStage
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {σ : MixedStage Q}
   {j : Fin σ.toTorus.pairing.count} {b : Bool} {h : σ.IsSplitSeam j b} {S : σ.SplitData h}
@@ -234,7 +200,7 @@ def capCollarLedger (c : ConnectedComponents X.capped.Carrier)
     · rw [h₀ _ _ hlt]
       exact fixedCapPresentation_seam D hC.pos hC.le_one _ p
     · exact ((capStage_seam_val D hC c d hp).trans ((capSeam_apply D hC _ p).trans
-        (SplitTube.coreMap_of_mem X.capping hcore))).symm
+        (Seifert.coreMap_of_mem X.capping hcore))).symm
 
 theorem capCollarLedger_reparam_of_host (c : ConnectedComponents X.capped.Carrier)
     (d : Fin (capCutSystem D hC c).seamCount) (σ₀ : Torus × ℝ → Q.Carrier)
@@ -263,20 +229,13 @@ end Collar
 
 section Orient
 
-private theorem orientation_map_trans_three {A B C : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C] (e : A ≃ₗ[ℝ] B)
-    (f : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin 3)) :
-    Orientation.map (Fin 3) (e.trans f) o =
-      Orientation.map (Fin 3) f (Orientation.map (Fin 3) e o) := by
-  induction o using Module.Ray.ind with | h v hv => rfl
-
 private theorem preservesOrientation_of_oriented {E H E' H' F G : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [FiniteDimensional ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+    [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
     {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' ∞ N]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace G]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
     {J : ModelWithCorners ℝ F G} {Y : Type*} [TopologicalSpace Y] [ChartedSpace G Y]
     [IsManifold J ∞ Y] (f : M ≃ₘ⟮I, I'⟯ N) (FM : M → Y) (FN : N → Y)
     (hFN : ∀ y, MDifferentiableAt I' J FN y) (hcomp : ∀ x, FN (f x) = FM x)
@@ -303,7 +262,7 @@ private theorem preservesOrientation_of_oriented {E H E' H' F G : Type*}
     rfl
   have hDL : Df.trans LN = LM := LinearEquiv.ext key
   apply (Orientation.map (Fin 3) LN).injective
-  have h1 := orientation_map_trans_three Df LN (oM.orientation x)
+  have h1 := orientation_map_trans Df LN (oM.orientation x)
   have e3 : O.orientation (FN (f x)) = O.orientation (FM x) := by rw [hcomp x]
   exact h1.symm.trans ((congrArg (fun L => Orientation.map (Fin 3) L (oM.orientation x))
     hDL).trans (hoM.trans (e3.symm.trans hoN.symm)))
@@ -320,47 +279,24 @@ private theorem cutMap_orientedAt {W : CompactCarrier.{u}} (G : TorusPresentatio
     G.cutMap G.quotient_smooth x]
   exact hL v
 
-theorem orientedAt_comp {E H E' H' E'' H'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
-    {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
-    {I'' : ModelWithCorners ℝ E'' H''} {A B C : Type*} [TopologicalSpace A] [ChartedSpace H A]
-    [TopologicalSpace B] [ChartedSpace H' B] [TopologicalSpace C] [ChartedSpace H'' C]
-    {f : A → B} {g : B → C} {x : A} (hf : MDifferentiableAt I I' f x)
-    (hg : MDifferentiableAt I' I'' g (f x)) {oA : Orientation ℝ (TangentSpace I x) (Fin 3)}
-    {oB : Orientation ℝ (TangentSpace I' (f x)) (Fin 3)}
-    {oC : Orientation ℝ (TangentSpace I'' (g (f x))) (Fin 3)}
-    (Hf : ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace I' (f x),
-      (∀ v, L v = mfderiv I I' f x v) ∧ Orientation.map (Fin 3) L oA = oB)
-    (Hg : ∃ L : TangentSpace I' (f x) ≃ₗ[ℝ] TangentSpace I'' (g (f x)),
-      (∀ v, L v = mfderiv I' I'' g (f x) v) ∧ Orientation.map (Fin 3) L oB = oC) :
-    ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace I'' (g (f x)),
-      (∀ v, L v = mfderiv I I'' (g ∘ f) x v) ∧ Orientation.map (Fin 3) L oA = oC := by
-  obtain ⟨L₁, h₁, o₁⟩ := Hf
-  obtain ⟨L₂, h₂, o₂⟩ := Hg
-  refine ⟨L₁.trans L₂, fun v => ?_, ?_⟩
-  · rw [mfderiv_comp x hg hf, ContinuousLinearMap.comp_apply, ← h₁, ← h₂]
-    rfl
-  · rw [orientation_map_trans_three, o₁, o₂]
-
 theorem coreMap_orientedAt {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
     (K : SphericalCapping M N T) (y : T.core)
     (hint : letI := K.coreCharts; (𝓡∂ 3).IsInteriorPoint y) :
-    ∃ L : TangentSpace (𝓡 3) y.val ≃ₗ[ℝ] TangentSpace (𝓡 3) (SplitTube.coreMap K y.val),
-      (∀ v, L v = mfderiv (𝓡 3) (𝓡 3) (SplitTube.coreMap K) y.val v) ∧
+    ∃ L : TangentSpace (𝓡 3) y.val ≃ₗ[ℝ] TangentSpace (𝓡 3) (Seifert.coreMap K y.val),
+      (∀ v, L v = mfderiv (𝓡 3) (𝓡 3) (Seifert.coreMap K) y.val v) ∧
         Orientation.map (Fin 3) L (M.orientation.orientation y.val) =
-          N.orientation.orientation (SplitTube.coreMap K y.val) := by
+          N.orientation.orientation (Seifert.coreMap K y.val) := by
   let _ := K.coreCharts
   let _ := K.coreSmooth
   obtain ⟨hi, hj, hpos⟩ := K.core_positive y hint
   have hval : MDifferentiableAt (𝓡∂ 3) (𝓡 3) (Subtype.val : T.core → M.Carrier) y :=
     K.core_induced.contMDiff.mdifferentiableAt (by simp)
-  have hcm : MDifferentiableAt (𝓡 3) (𝓡 3) (SplitTube.coreMap K) y.val :=
-    (SplitTube.isLocalDiffeomorphAt_coreMap K y hint).mdifferentiableAt (by simp)
-  have heq : SplitTube.coreMap K ∘ (Subtype.val : T.core → M.Carrier) = K.coreInclusion :=
-    funext (SplitTube.coreMap_val K)
+  have hcm : MDifferentiableAt (𝓡 3) (𝓡 3) (Seifert.coreMap K) y.val :=
+    (Seifert.isLocalDiffeomorphAt_coreMap K y hint).mdifferentiableAt (by simp)
+  have heq : Seifert.coreMap K ∘ (Subtype.val : T.core → M.Carrier) = K.coreInclusion :=
+    funext (Seifert.coreMap_val K)
   have hcomp : mfderiv (𝓡∂ 3) (𝓡 3) K.coreInclusion y =
-      (mfderiv (𝓡 3) (𝓡 3) (SplitTube.coreMap K) y.val).comp
+      (mfderiv (𝓡 3) (𝓡 3) (Seifert.coreMap K) y.val).comp
         (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : T.core → M.Carrier) y) := by
     rw [← mfderiv_comp y hcm hval, heq]
   let eV := LinearEquiv.ofBijective
@@ -373,10 +309,10 @@ theorem coreMap_orientedAt {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTu
             N.orientation.orientation p := by
     rintro p rfl
     exact ⟨eV.symm.trans eJ, fun v => rfl, hpos⟩
-  obtain ⟨L, hL, ho⟩ := key _ (SplitTube.coreMap_val K y).symm
+  obtain ⟨L, hL, ho⟩ := key _ (Seifert.coreMap_val K y).symm
   refine ⟨L, fun v => ?_, ho⟩
   rw [hL, hcomp]
-  exact congrArg (mfderiv (𝓡 3) (𝓡 3) (SplitTube.coreMap K) y.val) (eV.apply_symm_apply v)
+  exact congrArg (mfderiv (𝓡 3) (𝓡 3) (Seifert.coreMap K) y.val) (eV.apply_symm_apply v)
 
 end Orient
 
@@ -412,10 +348,10 @@ theorem frozenDiffeo_cutMap (c : ConnectedComponents X.capped.Carrier)
     (hz : ((capComponentSystem D hC c).pieceEquiv z).1 = .inl k)
     (x : (componentCarrier σ.toTorus.cutCarrier σ.toTorus.components k.1).Carrier) :
     ((capStage D hC c).toTorus.cutMap (frozenDiffeo D hC c z k hz x).val).val =
-      SplitTube.coreMap X.capping (σ.toTorus.cutMap x.val) := by
+      Seifert.coreMap X.capping (σ.toTorus.cutMap x.val) := by
   change (capSystem D hC).map _ (partCongr D hC hz.symm (passiveRecast D hC k.1 x)) = _
   exact (map_partCongr D hC hz.symm _).trans ((capMap_inl D hC k _).trans
-    (congrArg (fun y => SplitTube.coreMap X.capping (σ.toTorus.cutMap y))
+    (congrArg (fun y => Seifert.coreMap X.capping (σ.toTorus.cutMap y))
       (passivePt_passiveRecast D hC k.1 x)))
 
 theorem frozenDiffeo_oriented (c : ConnectedComponents X.capped.Carrier)
@@ -427,27 +363,27 @@ theorem frozenDiffeo_oriented (c : ConnectedComponents X.capped.Carrier)
       (componentCarrier (capStage D hC c).toTorus.cutCarrier (capStage D hC c).toTorus.components
         z).orientation := by
   refine preservesOrientation_of_oriented (frozenDiffeo D hC c z k hz)
-    (SplitTube.coreMap X.capping ∘ (σ.toTorus.cutMap ∘ Subtype.val))
+    (Seifert.coreMap X.capping ∘ (σ.toTorus.cutMap ∘ Subtype.val))
     (Subtype.val ∘ ((capStage D hC c).toTorus.cutMap ∘ Subtype.val))
     (fun y => ?_) (frozenDiffeo_cutMap D hC c z k hz) _ _ X.capped.orientation
     (fun x => ?_) (fun y => ?_)
   · exact (contMDiff_subtype_val.comp ((capStage D hC c).toTorus.quotient_smooth.comp
       contMDiff_subtype_val)).mdifferentiableAt (by simp)
   · obtain ⟨hcore, hne⟩ := hC.piece k.1 k.2.1 k.2.2 x.val x.2
-    have hint := SplitTube.isInteriorPoint_of_forall_ne X.capping ⟨_, hcore⟩ hne
-    exact orientedAt_comp
+    have hint := SphericalCapping.isInteriorPoint_core_of_forall_ne X.capping ⟨_, hcore⟩ hne
+    exact DifferentialGeometry.Topology.Manifold.orientedAt_comp
       ((σ.toTorus.quotient_smooth.comp contMDiff_subtype_val).mdifferentiableAt (by simp))
-      ((SplitTube.isLocalDiffeomorphAt_coreMap X.capping ⟨_, hcore⟩ hint).mdifferentiableAt
+      ((Seifert.isLocalDiffeomorphAt_coreMap X.capping ⟨_, hcore⟩ hint).mdifferentiableAt
         (by simp))
       (cutMap_orientedAt σ.toTorus _ x)
       (coreMap_orientedAt X.capping ⟨_, hcore⟩ hint)
-  · exact orientedAt_comp
+  · exact DifferentialGeometry.Topology.Manifold.orientedAt_comp
       (((capStage D hC c).toTorus.quotient_smooth.comp contMDiff_subtype_val).mdifferentiableAt
         (by simp))
       ((contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp))
       (cutMap_orientedAt (capStage D hC c).toTorus _ y)
       ⟨_, fun v => ClosedOrientedManifold.componentInclusionTangentEquiv_apply X.capped c _ v,
-        ClosedOrientedManifold.componentInclusion_preservesOrientation X.capped c _⟩
+        (Orientation.map (Fin 3) (ClosedOrientedManifold.componentInclusionTangentEquiv X.capped c _)).apply_symm_apply _⟩
 
 def capFrozenLedger (c : ConnectedComponents X.capped.Carrier)
     (z : Fin (capCutSystem D hC c).count)
@@ -459,16 +395,12 @@ def capFrozenLedger (c : ConnectedComponents X.capped.Carrier)
   map x := by
     obtain ⟨hcore, -⟩ := hC.piece k.1 k.2.1 k.2.2 x.val x.2
     refine ⟨⟨_, hcore⟩, rfl, ?_⟩
-    rw [← SplitTube.coreMap_of_mem X.capping hcore]
+    rw [← Seifert.coreMap_of_mem X.capping hcore]
     exact (frozenDiffeo_cutMap D hC c z k hz x).symm
 
 end Frozen
 
 section Count
-
-include D hC in
-theorem finite_capComponents : Finite (ConnectedComponents X.capped.Carrier) :=
-  Finite.of_surjective _ fun c => exists_capPiece_comp D hC c
 
 theorem card_inner_capSeam (hj : j ∉ σ.prot) :
     Fintype.card {x : CapSeam σ j // x.1 ∉ σ.prot} + 1 = σ.innerCount := by
@@ -492,29 +424,28 @@ theorem capInnerEquiv_symm_seamEquiv (x : {x : CapSeam σ j // x.1 ∉ σ.prot})
       ((capInnerEquiv D hC).symm x).2.1).1 = x.1 :=
   seamEquiv_capSeamSub D hC _ x
 
-theorem innerCount_capStage_eq_card (c : ConnectedComponents X.capped.Carrier) :
-    (capStage D hC c).innerCount = Fintype.card {d : Fin (capStage D hC c).toTorus.pairing.count //
-      d ∉ (capStage D hC c).prot} :=
-  (Fintype.card_coe _).symm.trans
-    (Fintype.card_congr (Equiv.subtypeEquivRight fun _ => Finset.mem_compl))
-
 theorem sum_innerCount_capStage :
-    (haveI := finite_capComponents D hC; letI := Fintype.ofFinite (ConnectedComponents
+    (haveI := Finite.of_surjective _ fun c => exists_capPiece_comp D hC c;
+      letI := Fintype.ofFinite (ConnectedComponents
       X.capped.Carrier); ∑ c, (capStage D hC c).innerCount) + 1 = σ.innerCount := by
-  have := finite_capComponents D hC
+  have := Finite.of_surjective _ fun c => exists_capPiece_comp D hC c
   let _ := Fintype.ofFinite (ConnectedComponents X.capped.Carrier)
   calc (∑ c, (capStage D hC c).innerCount) + 1 = Fintype.card
         (Σ c, {d : Fin (capStage D hC c).toTorus.pairing.count //
           d ∉ (capStage D hC c).prot}) + 1 := by
         rw [Fintype.card_sigma]
-        simp only [innerCount_capStage_eq_card]
+        simp only [show ∀ c, (capStage D hC c).innerCount =
+            Fintype.card {d : Fin (capStage D hC c).toTorus.pairing.count //
+              d ∉ (capStage D hC c).prot} from fun c =>
+          (Fintype.card_coe _).symm.trans
+            (Fintype.card_congr (Equiv.subtypeEquivRight fun _ => Finset.mem_compl))]
     _ = Fintype.card {x : CapSeam σ j // x.1 ∉ σ.prot} + 1 := by
         rw [Fintype.card_congr (capInnerEquiv D hC)]
     _ = σ.innerCount := card_inner_capSeam h.1
 
 theorem innerCount_capStage_lt (c : ConnectedComponents X.capped.Carrier) :
     (capStage D hC c).innerCount < σ.innerCount := by
-  have := finite_capComponents D hC
+  have := Finite.of_surjective _ fun c => exists_capPiece_comp D hC c
   let _ := Fintype.ofFinite (ConnectedComponents X.capped.Carrier)
   have h1 : (∑ c', (capStage D hC c').innerCount) + 1 = σ.innerCount :=
     sum_innerCount_capStage D hC
@@ -525,6 +456,6 @@ theorem innerCount_capStage_lt (c : ConnectedComponents X.capped.Carrier) :
 
 end Count
 
-end RelativeNormalization.MixedStage
+end MixedStage
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

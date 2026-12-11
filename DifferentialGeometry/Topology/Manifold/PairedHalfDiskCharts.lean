@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
-import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
-import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
+public import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedTransverseInverse
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -127,9 +131,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- A regular transverse double point has two source charts with a common
-closed-disk buffer and the same real seam parameter. The original map is
-injective and immersed on each chart target. -/
 theorem exists_paired_halfdisk_charts_of_transverse_double_point
     {U : ℂ → M} {S : Set ℂ} {a b : ℂ}
     (hS : IsOpen S)

@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornCollarMatching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornReparametrization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornCollarMatching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornReparametrization
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Contract
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
@@ -16,28 +21,28 @@ theorem exists_common_scale_reparametrized_horn_necks_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
         ε ≤ eta → ∀ {δ : ℝ}, 0 < δ → δ⁻¹+1 < ε⁻¹ →
-        ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ Q : ℝ, Q₀ < Q → ∀ y : Sphere 2,
+        ∃ Q₀ : ℝ, 0 < Q₀ ∧ ∀ Q : ℝ, Q₀ < Q → ∀ y : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2,
           ∃ (t δ₀ : ∀ c, P.hornIndex c → ℝ) (k : ∀ c, P.hornIndex c → ℕ)
-            (N : ∀ c e, NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
+            (N : ∀ c e, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck D.terminal.metric (δ₀ c e) (k c e))
             (a : ∀ c, P.hornIndex c → ℝ)
-            (β : ∀ c, P.hornIndex c → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
+            (β : ∀ c, P.hornIndex c → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2)
             (γ : ∀ c, P.hornIndex c → ℝ)
-            (F : ∀ c, P.hornIndex c → NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, P.hornIndex c → Set NeckCylinder)
+            (F : ∀ c, P.hornIndex c → DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder ≃ₘ⟮DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel, DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel⟯ DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
+            (K : ∀ c, P.hornIndex c → Set DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
             (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder), q.2 ≤ (P.hornCollar c e).radius → F c e q = q)
+            (hfix : ∀ c e (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder), q.2 ≤ (P.hornCollar c e).radius → F c e q = q)
             (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
             let P' := P.reparametrizeHornsOfCompactSupport F hfix K hK hF
             P'.core = P.core ∧
             ∀ c e, 0 < t c e ∧ (N c e).center = P.horn c e (y,t c e) ∧
               (N c e).scale = Q ∧ δ₀ c e ≤ ε ∧ ⌊ε⁻¹⌋₊+1 ≤ k c e ∧
               (P.hornCollar c e).radius+δ⁻¹ < a c e ∧
-              (β c e = Diffeomorph.refl (𝓡 2) (Sphere 2) ∞ ∨ β c e = sphereAntipodalDiffeomorph (n := 2)) ∧
+              (β c e = Diffeomorph.refl (𝓡 2) (DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) ∞ ∨ β c e = sphereAntipodalDiffeomorph (n := 2)) ∧
               (γ c e = 1 ∨ γ c e = -1) ∧
               (range (fun q : HalfNeckCylinder => P'.horn c e q.val) =
                 range (fun q : HalfNeckCylinder => P.horn c e q.val)) ∧
-              ∀ (q : Sphere 2) (s : ℝ), |s| ≤ δ⁻¹ →
-                ∃ hq : (β c e q,γ c e*s) ∈ neckBuffer (δ₀ c e),
+              ∀ (q : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) (s : ℝ), |s| ≤ δ⁻¹ →
+                ∃ hq : (β c e q,γ c e*s) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ c e),
                   P'.horn c e (q,a c e-s) = (N c e).chart ⟨(β c e q,γ c e*s),hq⟩ := by
   obtain ⟨eta,heta,hmatch⟩ := exists_common_scale_horn_collar_matching_tolerance
   refine ⟨eta,heta,?_⟩
@@ -49,7 +54,7 @@ theorem exists_common_scale_reparametrized_horn_necks_tolerance :
   classical
   choose a β σ ha hβ hσ F hchart K hK hKρ hfix hfixi using fun c e => (hN c e).2.2.2.2.2
   let γ : ∀ c, P.hornIndex c → ℝ := fun c e => -(σ c e)
-  have hfixed (c) (e : P.hornIndex c) (q : NeckCylinder)
+  have hfixed (c) (e : P.hornIndex c) (q : DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinder)
       (hq : q.2 ≤ (P.hornCollar c e).radius) : F c e q = q :=
     hfix c e (fun hqK => (not_lt_of_ge hq) (hKρ c e hqK).2)
   refine ⟨t,δ₀,k,N,a,β,γ,F,K,hK,hfixed,hfix,rfl,?_⟩
@@ -63,11 +68,11 @@ theorem exists_common_scale_reparametrized_horn_necks_tolerance :
   · intro q s hs
     obtain ⟨hq,hpos,heq⟩ := hchart c e q (-s) (by simpa only [abs_neg] using hs)
     have hsign : σ c e*(-s) = γ c e*s := by dsimp only [γ]; ring
-    have hq' : (β c e q,γ c e*s) ∈ neckBuffer (δ₀ c e) := hsign ▸ hq
+    have hq' : (β c e q,γ c e*s) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ c e) := hsign ▸ hq
     refine ⟨hq',?_⟩
     change P.horn c e (F c e (q,a c e-s)) = _
-    have hsub : (⟨(β c e q,σ c e*(-s)),hq⟩ : neckBuffer (δ₀ c e)) =
+    have hsub : (⟨(β c e q,σ c e*(-s)),hq⟩ : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (δ₀ c e)) =
         ⟨(β c e q,γ c e*s),hq'⟩ := Subtype.ext (Prod.ext rfl hsign)
     simpa only [sub_eq_add_neg] using heq.trans (congrArg (N c e).chart hsub)
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Contract

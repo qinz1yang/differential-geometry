@@ -1,27 +1,31 @@
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
-import DifferentialGeometry.Topology.Covering.Truncation.Homotopy
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Subpath
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+module
+
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Subpath
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
+public import DifferentialGeometry.Topology.Covering.Truncation.Homotopy
+
+public section
 
 open Set Function
 
 noncomputable section
 
 namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace Topology.Covering.UniversalCover
+
+
+
 
 theorem uc_pi1_countable_basis_refinement
     (X : Type*) [TopologicalSpace X] [Nonempty X]
     [SecondCountableTopology X]
     [LocallyPathConnectedSpace X]
-    [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X] :
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace X] :
     ∃ B : ℕ → Set X,
       (∀ n, IsOpen (B n)) ∧
       (∀ n, IsPathConnected (B n)) ∧
@@ -175,7 +179,7 @@ theorem uc_pi1_countable_basis_refinement
     · intro V hV; exact hV.1
     · intro x W hxW hWopen
       obtain ⟨Wx, hWxNhd, hWxNull⟩ :=
-        DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace.out
+        DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace.out
           (X := X) x
       have hWxW : Wx ∩ W ∈ nhds x := Filter.inter_mem hWxNhd (hWopen.mem_nhds hxW)
       have hbasis := isOpen_isPathConnected_basis (x := x)
@@ -535,12 +539,10 @@ lemma uc_pi1_countable_telescope
       (⟦_root_.Path.concat (p ∘ Fin.castSucc) (fun i => F i.castSucc)⟧)
       (⟦F (Fin.last n)⟧) (⟦c (Fin.last n).succ⟧)).symm
 
-theorem fundamentalGroup_countable_surjection_of_nullHomotopic_basis
+theorem exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
     (X : Type*) [TopologicalSpace X]
     [hsecond : SecondCountableTopology X] [hconnected : ConnectedSpace X]
-    [hlocPath : LocallyPathConnectedSpace X]
-    [hsemilocally :
-      DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace X]
+    [LocallyPathConnectedSpace X]
     (x : X)
     (B : ℕ → Set X)
     (hBopen : ∀ n, IsOpen (B n))
@@ -554,8 +556,6 @@ theorem fundamentalGroup_countable_surjection_of_nullHomotopic_basis
   classical
   let _ := hsecond
   let _ := hconnected
-  let _ := hlocPath
-  let _ := hsemilocally
   have : Nonempty X := ⟨x⟩
   have : PathConnectedSpace X := PathConnectedSpace.of_locallyPathConnectedSpace
   have hBcov : (⋃ n, B n) = (Set.univ : Set X) := by
@@ -1104,10 +1104,23 @@ theorem fundamentalGroup_countable_surjection_of_nullHomotopic_basis
   rw [hLq, hRq] at htelcast
   exact htelcast.symm
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
+theorem _root_.DifferentialGeometry.Topology.Covering.countable_fundamentalGroup
+    (X : Type*) [TopologicalSpace X] [SecondCountableTopology X]
+    [ConnectedSpace X] [LocallyPathConnectedSpace X]
+    [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace X]
+    (x : X) : Countable (FundamentalGroup X x) := by
+  classical
+  obtain ⟨B, hBopen, hBpc, hBnull, hBbasis⟩ :=
+    uc_pi1_countable_basis_refinement X
+  obtain ⟨S, hS, f, hf⟩ :=
+    exists_countable_surjection_fundamentalGroup_of_nullHomotopic_basis
+      X x B hBopen hBpc hBnull hBbasis
+  exact hf.countable
+
+
+
+
+end Topology.Covering.UniversalCover
 end DifferentialGeometry
 
 end

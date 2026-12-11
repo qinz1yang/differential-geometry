@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
+
+public section
 
 set_option autoImplicit false
 
@@ -29,7 +33,7 @@ theorem riemannOp_eq_zero_of_finrank_le_one [BoundarylessManifold I M]
     (hE : Module.finrank Real E ≤ 1)
     (x : M) (v w : TangentSpace I x) (u : V x) :
     riemannOp cov x v w u = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   obtain ⟨b, hb⟩ := (finrank_le_one_iff (K := Real) (V := TangentSpace I x)).mp hE
   obtain ⟨c, rfl⟩ := hb v
   obtain ⟨d, rfl⟩ := hb w
@@ -50,15 +54,15 @@ variable [I.Boundaryless]
 theorem metricRm04At_eq_zero_of_finrank_le_one
     (g : SmoothRiemannianMetric I M) (hE : Module.finrank Real E ≤ 1) (x : M) :
     metricRm04At (I := I) g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   ext v
   have hv : v = vec4 (I := I) (v 0) (v 1) (v 2) (v 3) := by
     ext i
     fin_cases i <;> rfl
   rw [hv]
   change metricRm04StandardAt (I := I) g x (v 0) (v 1) (v 2) (v 3) = 0
-  rw [DifferentialGeometry.rm04_eq_inner_riem,
-    riemannOp_eq_zero_of_finrank_le_one (LeviCivita g) hE, map_zero]
+  rw [DifferentialGeometry.eq_inner_riem]
+  rw [riemannOp_eq_zero_of_finrank_le_one (leviCivitaConnection g) hE, map_zero]
 
 theorem metricScalarAt_eq_zero_of_finrank_le_one
     (g : SmoothRiemannianMetric I M) (hE : Module.finrank Real E ≤ 1) (x : M) :

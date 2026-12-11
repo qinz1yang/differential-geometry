@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Relative
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Relative
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation
 
 universe u uQ uE uF uH uH'
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -26,7 +30,7 @@ theorem eventually_pairwise_approximation_and_symm_on_captured_sets
     (hG : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace I x),
       (G k).inner x v w = (g k).inner (f k x)
         (mfderiv I J (f k) (x : Q) v) (mfderiv I J (f k) (x : Q) w))
-    (hconv : MetricCInfConvergenceOnCompacts G gInf gInf)
+    (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G gInf gInf)
     (hPhi : ∀ᶠ k in atTop, ∃ Φ : PartialDiffeomorph I J Q (Y k) ∞,
       (U : Set Q) ⊆ Φ.source ∧ EqOn Φ (f k) (U : Set Q) ∧
       Φ q = b k ∧ K k ⊆ Φ '' closure (V : Set Q)) :
@@ -34,8 +38,8 @@ theorem eventually_pairwise_approximation_and_symm_on_captured_sets
       ∃ n₀ : ℕ, ∀ k l : ℕ, n₀ ≤ k → n₀ ≤ l →
         ∃ R : PartialDiffeomorph J J (Y k) (Y l) ∞,
           R (b k) = b l ∧
-          Nonempty (PartialDiffeomorphMetricApproximation (K k) eps p R (g k) (g l)) ∧
-          Nonempty (PartialDiffeomorphMetricApproximation (K l) eps p R.symm (g l) (g k)) := by
+          Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation (K k) eps p R (g k) (g l)) ∧
+          Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation (K l) eps p R.symm (g l) (g k)) := by
   let L : Set U := Subtype.val ⁻¹' closure (V : Set Q)
   have hL : IsCompact L :=
     Topology.IsInducing.subtypeVal.isCompact_preimage' hV (by
@@ -83,7 +87,7 @@ theorem eventually_pairwise_approximation_and_symm_on_captured_sets
           (mfderiv I J (β : Q → Y b) (z : Q) v)
           (mfderiv I J (β : Q → Y b) (z : Q) w)) →
       K a ⊆ α '' closure (V : Set Q) →
-      Nonempty (PartialDiffeomorphMetricApproximation (K a) eps p
+      Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation (K a) eps p
         (α.symm.trans β) (g a) (g b)) := by
     intro a b ha hb α β hUα hUβ hGα hGβ hcapα
     have hK' : IsCompact ((α : Q → Y a) '' T) :=
@@ -111,7 +115,6 @@ theorem eventually_pairwise_approximation_and_symm_on_captured_sets
       _root_.PartialDiffeomorph.symm_apply_apply Φ (hUΦ (hVU (subset_closure hq))), hΨq]
   · exact hcomparison l k hl₀ hk₀ Ψ Φ hUΨ hUΦ hGΨ hGΦ hcapΨ
 
-
 theorem eventually_pairwise_approximation_on_captured_sets
     (V U : TopologicalSpace.Opens Q) [SigmaCompactSpace U]
     (hV : IsCompact (closure (V : Set Q))) (hVU : closure (V : Set Q) ⊆ U)
@@ -121,7 +124,7 @@ theorem eventually_pairwise_approximation_on_captured_sets
     (hG : ∀ᶠ k in atTop, ∀ (x : U) (v w : TangentSpace I x),
       (G k).inner x v w = (g k).inner (f k x)
         (mfderiv I J (f k) (x : Q) v) (mfderiv I J (f k) (x : Q) w))
-    (hconv : MetricCInfConvergenceOnCompacts G gInf gInf)
+    (hconv : DifferentialGeometry.Geometry.Metric.Convergence.MetricCInfConvergenceOnCompacts G gInf gInf)
     (hPhi : ∀ᶠ k in atTop, ∃ Φ : PartialDiffeomorph I J Q (Y k) ∞,
       closure (U : Set Q) ⊆ Φ.source ∧ EqOn Φ (f k) Φ.source ∧
       Φ q = b k ∧ K k ⊆ Φ '' closure (V : Set Q)) :
@@ -129,7 +132,7 @@ theorem eventually_pairwise_approximation_on_captured_sets
       ∃ n₀ : ℕ, ∀ k l : ℕ, n₀ ≤ k → n₀ ≤ l →
         ∃ R : PartialDiffeomorph J J (Y k) (Y l) ∞,
           R (b k) = b l ∧
-          Nonempty (PartialDiffeomorphMetricApproximation (K k) eps p R (g k) (g l)) := by
+          Nonempty (MetricApproximation.PartialDiffeomorphMetricApproximation (K k) eps p R (g k) (g l)) := by
   intro eps heps heps1 p
   obtain ⟨n₀, hn₀⟩ := eventually_pairwise_approximation_and_symm_on_captured_sets
     V U hV hVU q hq b g gInf G f K hG hconv
@@ -141,4 +144,4 @@ theorem eventually_pairwise_approximation_on_captured_sets
   obtain ⟨R, hbase, hfwd, _⟩ := hn₀ k l hk hl
   exact ⟨R, hbase, hfwd⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation

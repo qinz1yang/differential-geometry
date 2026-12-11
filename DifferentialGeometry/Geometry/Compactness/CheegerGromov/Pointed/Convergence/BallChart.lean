@@ -1,15 +1,20 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseCapture
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+
+public section
+
+open DifferentialGeometry.Geometry.Metric.Convergence
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter Manifold
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -36,11 +41,11 @@ private theorem pointedMaps_eventually_fixedDomain_metric_bound
       ∃ hf : IsSmoothEmbedding J I ∞ f,
         (∀ x : U, f x = Phi.map i (e x.val)) ∧
         ∀ x : U, ∀ a : ℕ, a ≤ p →
-          metricDerivNorm a (immersionInducedMetric (X.obj (subseq i)).metric hf.isImmersion)
-            ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U)
-            ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U) x < eta := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+          metricDerivNorm a (Geometry.Metric.immersionInducedMetric (X.obj (subseq i)).metric hf.isImmersion)
+            ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U)
+            ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U) x < eta := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   obtain ⟨i0, hi0⟩ := C.converges (e '' B) (hB.image e.continuous) p eta heta
   filter_upwards [eventually_ge_atTop i0] with i hi
   obtain ⟨hsource, hsup⟩ := hi0 i hi
@@ -58,18 +63,28 @@ private theorem pointedMaps_eventually_fixedDomain_metric_bound
   have hcompact : IsCompact (metricSourceCompactSet Phi i (e '' B)) :=
     D.compact_preimage (e '' B) (hB.image e.continuous) hsource
   intro x a ha
-  have hb := (derivNorm_le_sup hcompact ha D.pullbackMetric D.limitMetric D.referenceMetric
+  have hb := (DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.derivNorm_le_sup hcompact ha D.pullbackMetric D.limitMetric D.referenceMetric
     (x := ⟨e x.val, hU ⟨x.val,x.property,rfl⟩⟩) (by exact ⟨x.val,hUB x.property,rfl⟩)).trans_lt hsup
-  have heq := metricDerivNorm_fixedDomainPullback e U (metricSourceOpenSubset Phi i) hU
+  have heq := Geometry.Metric.Convergence.metricDerivNorm_fixedDomainPullback e U (metricSourceOpenSubset Phi i) hU
     D.pullbackMetric D.limitMetric D.referenceMetric a x
   rw [canonicalSource_fixedDomain_pullback_eq_induced Phi e U i hU] at heq
-  have hlim : fixedDomainPullbackMetric e U (metricSourceOpenSubset Phi i) hU D.limitMetric =
-      (Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U :=
-    fixedDomainPullbackMetric_restrict e U (metricSourceOpenSubset Phi i) hU L.metric
+  have hlim : Geometry.Metric.Convergence.fixedDomainPullbackMetric e U (metricSourceOpenSubset Phi i) hU D.limitMetric =
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen U :=
+    Geometry.Metric.Convergence.fixedDomainPullbackMetric_restrict e U (metricSourceOpenSubset Phi i) hU L.metric
   have href : D.referenceMetric = D.limitMetric := rfl
   rw [href,hlim] at heq
   exact heq.trans_lt hb
 
+omit [SigmaCompactSpace M] [I.Boundaryless] in
+private theorem metricSourceConvergesOn_canonicalSourceData
+    (Phi : PointedRiemannianConvergenceMaps X L subseq)
+    (C : MetricConvergenceData Phi)
+    (hcanonical : ∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i)
+    (K : Set L.M) (hK : IsCompact K) (p : ℕ) :
+    metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi) K p := by
+  have heq : C.domain = CanonicalMetricCompactness.canonicalSourceData Phi := funext hcanonical
+  rw [← heq]
+  exact C.converges K hK p
 
 omit [SigmaCompactSpace M] in
 theorem exists_eventually_fixed_domain_diffeomorph_capturing_ball
@@ -85,14 +100,14 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_ball
           (∀ x : O, (Ψ x).val = Phi.map i (e x.val)) ∧
           riemannianClosedBallOf (X.obj (subseq i)).metric (Phi.map i z) r ⊆ V ∧
           ∀ y : V, ∀ a : ℕ, a ≤ p →
-            metricDerivNorm a (Diffeomorph.pullbackMetricCross ((X.obj (subseq i)).metric.restrictOpen V) Ψ)
-              ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O)
-              ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O) (Ψ.symm y) < eta := by
+            metricDerivNorm a (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((X.obj (subseq i)).metric.restrictOpen V) Ψ)
+              ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O)
+              ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O) (Ψ.symm y) < eta := by
   let _ : SigmaCompactSpace M := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   have hdim : Module.finrank ℝ F = Module.finrank ℝ E :=
     (e.mfderivToContinuousLinearEquiv (by decide) (e.symm z)).toLinearEquiv.finrank_eq
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let _ : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   let _ : LocallyCompactSpace H' := J.locallyCompactSpace
   let _ : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace H' M
   let B : Set M := e.symm '' riemannianClosedBallOf L.metric z R
@@ -100,12 +115,8 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_ball
   obtain ⟨U,hU,hBU,hUc⟩ := exists_isOpen_superset_and_isCompact_closure hB
   let O : TopologicalSpace.Opens M := ⟨U,hU⟩
   have hconv : metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi)
-      (riemannianClosedBallOf L.metric z R) 0 := by
-    intro eta heta
-    obtain ⟨i,hi⟩ := C.converges _ hcompact 0 eta heta
-    refine ⟨i,fun j hj => ?_⟩
-    have hh := hi j hj
-    rwa [hcanonical j] at hh
+      (riemannianClosedBallOf L.metric z R) 0 :=
+    metricSourceConvergesOn_canonicalSourceData Phi C hcanonical _ hcompact 0
   have hcap := pointed_metric_eventually_inverse_ball_capture (Φ := Phi) z hr
     (by norm_num : (1 : ℝ) < 2) hR hcompact hconv
   refine ⟨O,hUc,?_⟩
@@ -134,9 +145,9 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_ball
     rw [hmet]
     exact hbound (Ψ.symm y) a ha
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 
 open scoped ENNReal
 
@@ -167,17 +178,13 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_balls
           (∀ x ∈ riemannianClosedBallOf L.metric z A,
             riemannianClosedBallOf (X.obj (subseq i)).metric (Phi.map i x) r ⊆ V) ∧
           ∀ y : V, ∀ a : ℕ, a ≤ p →
-            metricDerivNorm a (Diffeomorph.pullbackMetricCross ((X.obj (subseq i)).metric.restrictOpen V) Ψ)
-              ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O)
-              ((Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O) (Ψ.symm y) < eta := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+            metricDerivNorm a (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross ((X.obj (subseq i)).metric.restrictOpen V) Ψ)
+              ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O)
+              ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross L.metric e).restrictOpen O) (Ψ.symm y) < eta := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hconv : metricSourceConvergesOn Phi (CanonicalMetricCompactness.canonicalSourceData Phi)
-      (riemannianClosedBallOf L.metric z R) 0 := by
-    intro eta heta
-    obtain ⟨i,hi⟩ := C.converges _ hcompact 0 eta heta
-    refine ⟨i,fun j hj => ?_⟩
-    have hh := hi j hj
-    rwa [hcanonical j] at hh
+      (riemannianClosedBallOf L.metric z R) 0 :=
+    metricSourceConvergesOn_canonicalSourceData Phi C hcanonical _ hcompact 0
   have hquad := pointed_metric_eventually_quadratic_bounds hcompact hconv
     (by norm_num : (0 : ℝ) < 3)
   obtain ⟨O,hO,hcharts⟩ := exists_eventually_fixed_domain_diffeomorph_capturing_ball
@@ -190,7 +197,7 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_balls
   have hdist (x : L.M) (hx : x ∈ riemannianClosedBallOf L.metric z A) :
       riemannianEDistOf (X.obj (subseq i)).metric (Phi.map i z) (Phi.map i x) ≤
         ENNReal.ofReal (2 * A) := by
-    have hd := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
+    have hd := Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
       L.metric (X.obj (subseq i)).metric (Phi.partialDiffeomorph i) z z x hA
       (by linarith : 3 * A < R) (by norm_num : (0 : ℝ) < 2) hi.1
       (fun y hy v => by
@@ -211,4 +218,4 @@ theorem exists_eventually_fixed_domain_diffeomorph_capturing_balls
     _ ≤ ENNReal.ofReal (2 * A) + ENNReal.ofReal r := add_le_add (hdist x hx) hy
     _ = ENNReal.ofReal (2 * A + r) := (ENNReal.ofReal_add (by positivity) hr).symm
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence

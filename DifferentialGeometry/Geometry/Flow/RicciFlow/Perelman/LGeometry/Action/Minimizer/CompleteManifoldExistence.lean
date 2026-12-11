@@ -1,27 +1,25 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.GlobalLowerSemicontinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Integrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.RegularizedC1Attainment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Extension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.C1Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.EulerLagrangeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function Manifold MeasureTheory Set
-open scoped ContDiff ENNReal Manifold Topology
+open _root_.Bundle Filter Function _root_.Manifold MeasureTheory Set
+open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Metric.Comparison
+open DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
 
 universe u uE uH
 
@@ -32,7 +30,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 private def rmFactor (E : Type uE) [NormedAddCommGroup E]
     [NormedSpace Real E] (K : Real) : Real :=
@@ -42,8 +40,8 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
 theorem lRmChartH1_fin
-    (S : SolutionOn (I := I) (M := M) D)
-    (hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric)
     (K T a b : Real) (ha : 0 ≤ a)
     {m : Nat} (t : Fin (m + 1) → Real)
     (htmono : Monotone t) (ht0 : t 0 = a) (htlast : t (Fin.last m) = b)
@@ -62,7 +60,7 @@ theorem lRmChartH1_fin
       (u i n).toFun r.1 ∈ Kcoord i)
     {A : Real} (hact : ∀ n, lRegularizedAction S T (alpha n) a b ≤ A)
     (hRm : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (hreg : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular) :
     ∃ (phi : Nat → Nat)
       (uLim : (i : Fin m) → timeH1 E (partitionIntervalLength t i)),
@@ -114,19 +112,19 @@ theorem lRmChartH1_fin
       (hnonneg n) (hhalfInt n)).trans (hhalf n)
   have hchart (i : Fin m) (n : Nat) :
       (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family (p i)
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
         ((u i n).deriv r)) ≤ B := by
     change (∫ r in (0 : Real)..t i.succ - t i.castSucc, (1 / 2 : Real) * inner Real
-      (chartGramOp (I := I) S.family (p i)
+      (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
         (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
       ((u i n).deriv r)) ≤ B
     have heq :=
-      (lKinetic_eq_chart_integral S T (alpha n) (p i) (t i.castSucc) (t i.succ)
+      (lKinetic_eq_chart_integral (D := D) S T (alpha n) (p i) (t i.castSucc) (t i.succ)
         (hseg i) (u i n) (hsrc i n) (hrep i n)).symm
     rw [show (∫ r in (0 : Real)..t i.succ - t i.castSucc,
         (1 / 2 : Real) * inner Real
-        (chartGramOp (I := I) S.family (p i)
+        (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
           (T - (t i.castSucc + r) ^ 2, (u i n).toFun r) ((u i n).deriv r))
         ((u i n).deriv r)) =
         ∫ s in t i.castSucc..t i.succ,
@@ -134,17 +132,17 @@ theorem lRmChartH1_fin
       calc
         _ = ∫ r in (0 : Real)..t i.succ - t i.castSucc,
             inner Real
-              (((1 / 2 : Real) • chartGramOp (I := I) S.family (p i)
+              (((1 / 2 : Real) • DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
                 (T - (t i.castSucc + r) ^ 2, (u i n).toFun r))
                 ((u i n).deriv r)) ((u i n).deriv r) := by
           apply intervalIntegral.integral_congr
           intro r _hr
           change (1 / 2 : Real) * inner Real
-              ((chartGramOp (I := I) S.family (p i)
+              ((DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
                 (T - (t i.castSucc + r) ^ 2, (u i n).toFun r))
                 ((u i n).deriv r)) ((u i n).deriv r) =
             inner Real ((1 / 2 : Real) •
-              (chartGramOp (I := I) S.family (p i)
+              (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
                 (T - (t i.castSucc + r) ^ 2, (u i n).toFun r))
                 ((u i n).deriv r)) ((u i n).deriv r)
           rw [real_inner_smul_left]
@@ -162,25 +160,25 @@ theorem lRmChartH1_fin
     change r ∈ Icc (0 : Real) (t i.succ - t i.castSucc) at hr
     apply hreg (t i.castSucc + r)
     exact ⟨by linarith [hleft i, hr.1], by linarith [hr.2, hright i]⟩
-  exact chartH1_fin (I := I) hMet p
+  exact DifferentialGeometry.Geometry.Operator.Family.Gram.chartH1_fin (I := I) hMet p
     (fun i ↦ partitionIntervalLength t i) (fun i ↦ sub_nonneg.mpr (hseg i))
     (fun i r ↦ T - (t i.castSucc + r) ^ 2) htimeCont htimeRegularity
     Kcoord hKc hKchart u (fun _ ↦ B) huK hchart
 
 theorem lRmAction_subseq
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (a b A : Real) (ha : 0 ≤ a) (hab : a ≤ b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ t ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+      normSq0S (I := I) (S.metric t) z 4 (S.rm04 t z) ≤ K)
     (alpha : Nat → Real → M)
     (halpha : ∀ n, ContMDiffOn (modelWithCornersSelf Real Real) I 1
       (alpha n) (Icc a b))
     (hE : ∀ n, IntegrableOn (fun s ↦
-      (S.base.metric T).inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)) (Icc a b))
+      (S.metric T).inner (alpha n s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)) (Icc a b))
     (hkin : ∀ n, IntervalIntegrable (lRegularizedSpeedSq S T (alpha n)) volume a b)
     (hLag : ∀ n, IntervalIntegrable (lRegularizedLagrangian S T (alpha n)) volume a b)
     (hact : ∀ n, lRegularizedAction S T (alpha n) a b ≤ A)
@@ -197,12 +195,12 @@ theorem lRmAction_subseq
   let B : Real := Q * (2 * (A - C * (b - a)))
   let R : Real := Real.sqrt (b - a) * Real.sqrt B
   let Cpt : Set M :=
-    {z : M | riemannianEDistOf (I := I) (S.base.metric T) x z ≤ ENNReal.ofReal R}
+    {z : M | riemannianEDistOf (I := I) (S.metric T) x z ≤ ENNReal.ofReal R}
   have hb : 0 ≤ b := ha.trans hab
   have hQ : 0 ≤ Q := (Real.exp_pos _).le
   have henergy (n : Nat) :
-      curveEnergy (I := I) (S.base.metric T) (alpha n) a b ≤ B := by
-    apply lRegularizedEnergy_le (I := I) S (S.base.metric T) T (alpha n) a b A C Q
+      curveEnergy (I := I) (S.metric T) (alpha n) a b ≤ B := by
+    apply lRegularizedEnergy_le (I := I) S (S.metric T) T (alpha n) a b A C Q
       hab hQ
     · intro s hs v
       exact lRegularizedMetric_le_rm (I := I) S hS K T b hb hreg hRm s
@@ -216,13 +214,13 @@ theorem lRmAction_subseq
     · exact hact n
   have hriedist (n : Nat) {s t : Real}
       (has : a ≤ s) (hst : s ≤ t) (htb : t ≤ b) :
-      riemannianEDistOf (I := I) (S.base.metric T) (alpha n s) (alpha n t) ≤
+      riemannianEDistOf (I := I) (S.metric T) (alpha n s) (alpha n t) ≤
         ENNReal.ofReal (Real.sqrt (t - s) * Real.sqrt B) := by
     have hsub : Icc s t ⊆ Icc a b := Icc_subset_Icc has htb
-    have hsubE : curveEnergy (I := I) (S.base.metric T) (alpha n) s t ≤
-        curveEnergy (I := I) (S.base.metric T) (alpha n) a b :=
-      curveEnergy_mono (I := I) (S.base.metric T) has hst htb (hE n)
-    exact edistOf_le_budget (I := I) (S.base.metric T) hst
+    have hsubE : curveEnergy (I := I) (S.metric T) (alpha n) s t ≤
+        curveEnergy (I := I) (S.metric T) (alpha n) a b :=
+      curveEnergy_mono (I := I) (S.metric T) has hst htb (hE n)
+    exact edistOf_le_budget (I := I) (S.metric T) hst
       ((halpha n).mono hsub) ((hE n).mono_set hsub)
       (hsubE.trans (henergy n))
   have hCpt : IsCompact Cpt :=
@@ -246,7 +244,7 @@ theorem lRmAction_subseq
       rw [Metric.uniformEquicontinuous_iff]
       intro ε hε
       obtain ⟨ρ, hρ, htoDist⟩ :=
-        dist_lt_riedist_compact (I := I) (S.base.metric T) Cpt hCpt hε
+        DifferentialGeometry.Geometry.Comparison.Distance.dist_lt_riedist_compact (I := I) (S.metric T) Cpt hCpt hε
       obtain ⟨δ, hδ, hmodδ⟩ := Metric.tendsto_nhds_nhds.1 hmod ρ hρ
       refine ⟨δ, hδ, ?_⟩
       intro s t hst n
@@ -295,19 +293,19 @@ theorem lRmAction_subseq
     exact tendsto_nhds_unique hlim' tendsto_const_nhds
 
 theorem lRmAction_chart_lsc
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (a b A : Real) (ha : 0 ≤ a) (hab : a ≤ b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (alpha : Nat → Real → M)
     (halpha : ∀ n, ContMDiffOn (modelWithCornersSelf Real Real) I 1
       (alpha n) (Icc a b))
     (hE : ∀ n, IntegrableOn (fun s ↦
-      (S.base.metric T).inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)) (Icc a b))
+      (S.metric T).inner (alpha n s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)) (Icc a b))
     (hkin : ∀ n, IntervalIntegrable (lRegularizedSpeedSq S T (alpha n)) volume a b)
     (hLag : ∀ n, IntervalIntegrable (lRegularizedLagrangian S T (alpha n)) volume a b)
     (hact : ∀ n, lRegularizedAction S T (alpha n) a b ≤ A)
@@ -327,15 +325,15 @@ theorem lRmAction_chart_lsc
         (Icc (0 : Real) (partitionIntervalLength t i))) ∧
       (∑ i : Fin m, (
         (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real
-          (chartGramOp (I := I) S.family (p i)
+          (DifferentialGeometry.Geometry.Operator.Family.Gram.chartGramOp (I := I) (S.family D) (p i)
             (T - (t i.castSucc + r) ^ 2, (uLim i).toFun r)
             ((uLim i).deriv r)) ((uLim i).deriv r)) +
         (∫ s in t i.castSucc..t i.succ,
           2 * s ^ 2 * S.scalar (T - s ^ 2) (gamma s)))) ≤
         liminf (fun n ↦ lRegularizedAction S T (alpha (chi n)) a b) atTop := by
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hregBack : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular := by
     intro s hs
     apply hreg
@@ -366,7 +364,7 @@ theorem lRmAction_chart_lsc
   let : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional (M := M) I
   obtain ⟨q, hq0, hqmono, ⟨m, hqm⟩, hpieces⟩ :=
-    DifferentialGeometry.Geometry.exists_compact_chart_subdivision (H := H) hab
+    DifferentialGeometry.Topology.Manifold.CurveChart.exists_compact_chart_subdivision (H := H) hab
       hgamma.continuousOn
   let t : Fin (m + 1) → Real := fun i ↦ (q i).1
   have htmono : Monotone t := fun i j hij ↦ hqmono hij
@@ -462,13 +460,13 @@ theorem lRmAction_chart_lsc
     htmono, ht0, htlast, hgammaSource, hlimRep, hlsc⟩
 
 theorem exists_lRegularizedMin_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (a b : Real) (ha : 0 ≤ a) (hab : a < b)
     (hreg : Icc (T - b ^ 2) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - b ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x y : M) (alpha0 : Real → M)
     (halpha0 : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha0)
     (h0a : alpha0 a = x) (h0b : alpha0 b = y) :
@@ -485,19 +483,19 @@ theorem exists_lRegularizedMin_rm
         MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s =
-          lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) := by
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+          lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) := by
   classical
   let costs : Set Real := {r : Real | ∃ alpha : Real → M,
     ContMDiff (modelWithCornersSelf Real Real) I 1 alpha ∧
       alpha a = x ∧ alpha b = y ∧ lRegularizedAction S T alpha a b = r}
   have hcosts : costs.Nonempty :=
     ⟨lRegularizedAction S T alpha0 a b, alpha0, halpha0, h0a, h0b, rfl⟩
-  have hMet : MetricFamilySmoothOn (I := I) (M := M) D S.family.metric :=
+  have hMet : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D (S.family D).metric :=
     hS.smoothMetric
-  have hSc : ScalarSTContOn (I := I) (M := M) S := ⟨hS.scalarCont⟩
+  have hSc : ScalarContinuousOn (I := I) (M := M) S D := ⟨hS.scalarCont⟩
   have hb : 0 ≤ b := ha.trans hab.le
   have hregBack : ∀ s ∈ Icc a b, T - s ^ 2 ∈ D.regular := by
     intro s hs
@@ -527,9 +525,11 @@ theorem exists_lRegularizedMin_rm
     exists_seq_tendsto_sInf hcosts hcosts_bdd
   choose alpha halpha hfixa hfixb hval using fun n ↦ hv n
   have hE (n : Nat) : IntegrableOn (fun s ↦
-      (S.base.metric T).inner (alpha n s)
-        (lVelocity (I := I) (alpha n) s) (lVelocity (I := I) (alpha n) s)) (Icc a b) :=
-    integrableOn_riemannianMetric_inner_lVelocity_self_of_contMDiff_one (I := I) (S.base.metric T) (alpha n) (halpha n) a b
+      (S.metric T).inner (alpha n s)
+        (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) (alpha n) s)) (Icc a b) :=
+    DifferentialGeometry.Geometry.Metric.Comparison.integrableOn_inner_mfderiv_self_of_contMDiffOn
+      (I := I) (g := S.metric T) (gamma := alpha n) (a := a) (b := b)
+      (hgamma := (halpha n).contMDiffOn)
   have hkin (n : Nat) : IntervalIntegrable
       (lRegularizedSpeedSq S T (alpha n)) volume a b :=
     intervalIntegrable_lRegularizedSpeedSq_of_contMDiffOn_one (I := I) S hMet hSc T a b hab.le (alpha n)
@@ -595,31 +595,31 @@ theorem exists_lRegularizedMin_rm
       MDifferentiableAt (modelWithCornersSelf Real Real) I gamma s ∧
         DifferentiableAt Real
           (chartRepAt (I := I) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) gamma
-            (fun r ↦ lVelocity (I := I) gamma r) s =
-          lRegularizedAccel S T s (gamma s) (lVelocity (I := I) gamma s) :=
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s) s ∧
+        covDerivAlong (I := I) (S.metric (T - s ^ 2)) gamma
+            (fun r ↦ DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma r) s =
+          lRegularizedAccel S T s (gamma s) (DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) gamma s) :=
     lMinCurve_regularity (I := I) S hS T a b hab t htmono ht0 htlast p gamma
       hgamma uLim hsrc hrep hregBack hmin'
   exact ⟨gamma, hgamma, hc1, hga, hgb, heq, hmin, hsol⟩
 
 theorem exists_lMin_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (tau : Real) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x y : M) (alpha0 : Real → M)
     (halpha0 : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha0)
     (h00 : alpha0 0 = x) (h0t : alpha0 (Real.sqrt tau) = y) :
     ∃ (alpha : Real → M) (Z : TangentSpace I x),
-      IsLRegularizedCurveOn S T alpha (Icc (0 : Real) (Real.sqrt tau)) x Z ∧
-        Set.EqOn (lRegularizedCurve S T x Z) alpha
+      IsLRegularizedCurveOn S D T alpha (Icc (0 : Real) (Real.sqrt tau)) x Z ∧
+        Set.EqOn (lRegularizedCurve S D T x Z) alpha
             (Icc (0 : Real) (Real.sqrt tau)) ∧
-          (Z, tau) ∈ lExpPosDom S T x ∧
-            lExp S T x Z tau = y ∧
+          (Z, tau) ∈ lExpPosDom S D T x ∧
+            lExp S D T x Z tau = y ∧
               alpha (Real.sqrt tau) = y ∧
               lLength S T (squareRootReparametrization alpha) 0 tau = lCost S T x y tau ∧
               ∀ delta : Real → M,
@@ -632,7 +632,7 @@ theorem exists_lMin_rm
   have hregSq : Icc (T - (Real.sqrt tau) ^ 2) T ⊆ D.regular := by
     simpa only [hsq] using hreg
   have hRmSq : ∀ q ∈ Icc (T - (Real.sqrt tau) ^ 2) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K := by
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K := by
     simpa only [hsq] using hRm
   obtain ⟨gamma, hgamma, hc1, hga, hgb, hcost, hmin, hsol⟩ :=
     exists_lRegularizedMin_rm (I := I) S hS K T hg 0 (Real.sqrt tau) le_rfl
@@ -658,17 +658,17 @@ theorem exists_lMin_rm
     have hs' : s ∈ Ioo (0 : Real) (Real.sqrt tau) := by
       simpa only [uIoo_of_le hsqrt.le] using hs
     exact halpha ⟨hs'.1.le, hs'.2.le⟩
-  let Z : TangentSpace I x := (2 : Real)⁻¹ • lVelocity (I := I) alpha 0
-  have hvel : lVelocity (I := I) alpha 0 = 2 • Z := by
-    have hreal : lVelocity (I := I) alpha 0 = (2 : Real) • Z := by
+  let Z : TangentSpace I x := (2 : Real)⁻¹ • DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0
+  have hvel : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 = 2 • Z := by
+    have hreal : DifferentialGeometry.Geometry.Metric.Defs.lVelocity (I := I) alpha 0 = (2 : Real) • Z := by
       simp only [Z]
       exact (smul_inv_smul₀ (by norm_num : (2 : Real) ≠ 0) _).symm
     exact hreal.trans (Nat.cast_smul_eq_nsmul Real 2 Z)
-  have hcurve : IsLRegularizedCurveOn S T alpha
+  have hcurve : IsLRegularizedCurveOn S D T alpha
       (Icc (0 : Real) (Real.sqrt tau)) x Z :=
     ⟨ha0, hvel, fun s hs ↦ halphaSolution s
       ⟨by linarith [hs.1], by linarith [hs.2]⟩⟩
-  have hcurveOpen : IsLRegularizedCurveOn S T alpha
+  have hcurveOpen : IsLRegularizedCurveOn S D T alpha
       (Ioo (-e) (Real.sqrt tau + e)) x Z := by
     refine ⟨ha0, hvel, ?_⟩
     simpa only [IsLRegularizedGeodesicOn, zero_sub] using halphaSolution
@@ -676,17 +676,17 @@ theorem exists_lMin_rm
     constructor <;> linarith
   have htOpen : Real.sqrt tau ∈ Ioo (-e) (Real.sqrt tau + e) := by
     constructor <;> linarith
-  have htDom : Real.sqrt tau ∈ lRegularizedDomain S T x Z :=
+  have htDom : Real.sqrt tau ∈ lRegularizedDomain S D T x Z :=
     ⟨alpha, Ioo (-e) (Real.sqrt tau + e), isOpen_Ioo, isPreconnected_Ioo,
       h0Open, htOpen, hcurveOpen⟩
-  have hmax : Set.EqOn (lRegularizedCurve S T x Z) alpha
+  have hmax : Set.EqOn (lRegularizedCurve S D T x Z) alpha
       (Icc (0 : Real) (Real.sqrt tau)) :=
     lRegularizedCurve_eqIcc S hS T (Real.sqrt tau) e hsqrt.le he hcurveOpen
-  have hdom : (Z, tau) ∈ lExpPosDom S T x :=
+  have hdom : (Z, tau) ∈ lExpPosDom S D T x :=
     (mem_lExpPosDom S T x Z tau).2 ⟨htau, htau.le, htDom⟩
-  have hExp : lExp S T x Z tau = y := by
+  have hExp : lExp S D T x Z tau = y := by
     have heq := hmax ⟨Real.sqrt_nonneg tau, le_rfl⟩
-    have heq' : lExp S T x Z tau = alpha (Real.sqrt tau) := by
+    have heq' : lExp S D T x Z tau = alpha (Real.sqrt tau) := by
       simpa only [lExp] using heq
     exact heq'.trans hat
   refine ⟨alpha, Z, hcurve, hmax, hdom, hExp, hat, ?_, ?_⟩
@@ -704,30 +704,30 @@ theorem exists_lMin_rm
     exact hmin delta hdelta hd0 hdt
 
 theorem exists_lMinimizingVector_rm
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn (I := I) S D)
     (K T : Real)
-    (hg : RiemannianMetricComplete (I := I) (S.base.metric T))
+    (hg : RiemannianMetricComplete (I := I) (S.metric T))
     (tau : Real) (htau : 0 < tau)
     (hreg : Icc (T - tau) T ⊆ D.regular)
     (hRm : ∀ q ∈ Icc (T - tau) T, ∀ z : M,
-      normSq0S (I := I) (S.base.metric q) z 4 (S.base.rm04 q z) ≤ K)
+      normSq0S (I := I) (S.metric q) z 4 (S.rm04 q z) ≤ K)
     (x y : M) (alpha0 : Real → M)
     (halpha0 : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha0)
     (h00 : alpha0 0 = x) (h0t : alpha0 (Real.sqrt tau) = y) :
     ∃ Z : TangentSpace I x,
-      (Z, tau) ∈ lMinDomain S T x ∧ lExp S T x Z tau = y := by
+      (Z, tau) ∈ lMinDomain S D T x ∧ lExp S D T x Z tau = y := by
   obtain ⟨alpha, Z, _hcurve, hmax, hdom, hExp, _hend, hcost, _hmin⟩ :=
     exists_lMin_rm (I := I) S hS K T hg tau htau hreg hRm
       x y alpha0 halpha0 h00 h0t
   refine ⟨Z, (mem_lMinDomain S T x Z tau).2 ⟨hdom, ?_⟩, hExp⟩
   calc
-    lLength S T (fun r : Real ↦ lExp S T x Z r) 0 tau =
-        lRegularizedAction S T (lRegularizedCurve S T x Z) 0 (Real.sqrt tau) := by
+    lLength S T (fun r : Real ↦ lExp S D T x Z r) 0 tau =
+        lRegularizedAction S T (lRegularizedCurve S D T x Z) 0 (Real.sqrt tau) := by
       change lLength S T
-          (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) 0 tau = _
-      rw [show (fun r : Real ↦ lRegularizedCurve S T x Z (Real.sqrt r)) =
-        squareRootReparametrization (lRegularizedCurve S T x Z) by rfl]
-      exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S T x Z) tau htau.le
+          (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) 0 tau = _
+      rw [show (fun r : Real ↦ lRegularizedCurve S D T x Z (Real.sqrt r)) =
+        squareRootReparametrization (lRegularizedCurve S D T x Z) by rfl]
+      exact lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T (lRegularizedCurve S D T x Z) tau htau.le
     _ = lRegularizedAction S T alpha 0 (Real.sqrt tau) := by
       apply lRegularizedAction_congr (I := I) S T
       intro s hs
@@ -737,6 +737,6 @@ theorem exists_lMinimizingVector_rm
     _ = lLength S T (squareRootReparametrization alpha) 0 tau :=
       (lLength_squareRootReparametrization_eq_lRegularizedAction (I := I) S T alpha tau htau.le).symm
     _ = lCost S T x y tau := hcost
-    _ = lCost S T x (lExp S T x Z tau) tau := by rw [hExp]
+    _ = lCost S T x (lExp S D T x Z tau) tau := by rw [hExp]
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman

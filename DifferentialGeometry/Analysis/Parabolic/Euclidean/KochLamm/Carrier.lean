@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Germs
-import Mathlib.Analysis.Calculus.ContDiff.Basic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Germs
+
+@[expose] public section
 
 noncomputable section
 
@@ -44,10 +48,6 @@ def kochLammSmoothPathRange (T : ℝ) :
 abbrev KochLammPathSpace (T : ℝ) :=
   {u : KochLammPathProduct (V := V) (F := F) (G := V →L[ℝ] F) T //
     u ∈ closure (kochLammSmoothPathRange (V := V) (F := F) T)}
-
-instance kochLammPathSpace_complete (T : ℝ) :
-    CompleteSpace (KochLammPathSpace (V := V) (F := F) T) :=
-  isClosed_closure.completeSpace_coe
 
 def kochLammSmoothPathRangeInclusion {T : ℝ} :
     kochLammSmoothPathRange (V := V) (F := F) T →

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.VectorField
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.VectorField
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+
+@[expose] public section
 
 noncomputable section
 
@@ -80,14 +84,13 @@ private theorem metric_spaceVectorField (x : Hyperboloid E) (v w : E) :
   rfl
 
 private theorem directional_spatialInner (x : Hyperboloid E) (u v w : E) :
-    Geometry.Connection.directionalDerivAlong (spaceVectorField u)
-      (fun y : Hyperboloid E => riemannianMetric.inner y (spaceVectorField v y) (spaceVectorField w y)) x =
+    mvfderiv (I := 𝓘(ℝ, E)) ((fun y : Hyperboloid E => riemannianMetric.inner y (spaceVectorField v y) (spaceVectorField w y))) (x) (((spaceVectorField u)) (x)) =
         fderiv ℝ (fun y : E => spatialInner y v w) x.space u := by
   have heq : (fun y : Hyperboloid E =>
       riemannianMetric.inner y (spaceVectorField v y) (spaceVectorField w y)) =
       fun y : Hyperboloid E => spatialInner (spaceDiffeomorph y) v w :=
     funext fun y => metric_spaceVectorField y v w
-  rw [heq, Geometry.Connection.directionalDerivAlong]
+  rw [heq]
   rw [mvfderiv_comp_diffeomorph (fun y : E => spatialInner y v w) spaceDiffeomorph x
     (spaceVectorField u x) ((differentiable_spatialInner v w x.space).mdifferentiableAt)]
   rw [mvfderiv_model_apply_eq_fderiv, mfderiv_spaceDiffeomorph]
@@ -105,7 +108,7 @@ private theorem mpullback_constantModelVectorField (v : E) :
 
 variable [FiniteDimensional ℝ E]
 
-private theorem bracket_spaceVectorField (x : Hyperboloid E) (v w : E) :
+theorem mlieBracket_spaceVectorField_eq_zero (x : Hyperboloid E) (v w : E) :
     VectorField.mlieBracket 𝓘(ℝ, E) (spaceVectorField v) (spaceVectorField w) x = 0 := by
   have hc (u : E) : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
       (fun y : E => (⟨y, constantModelVectorField u y⟩ : TangentBundle 𝓘(ℝ, E) E))
@@ -129,20 +132,20 @@ private theorem bracket_spaceVectorField (x : Hyperboloid E) (v w : E) :
 
 private theorem leviCivita_spaceVectorField (x : Hyperboloid E) (v w : E) :
     tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
-      (Geometry.Connection.leviCivitaConnectionOfMetric riemannianMetric
+      (Geometry.Connection.leviCivitaConnection riemannianMetric
         (spaceVectorField w) x (spaceVectorField v x)) =
       -(spatialInner x.space v w) • x.space := by
-  let A := Geometry.Connection.leviCivitaConnectionOfMetric riemannianMetric
+  let A := Geometry.Connection.leviCivitaConnection riemannianMetric
     (spaceVectorField w) x (spaceVectorField v x)
   let B := spaceVectorField (-(spatialInner x.space v w) • x.space) x
   have hpair (z : E) : riemannianMetric.inner x A (spaceVectorField z x) =
       riemannianMetric.inner x B (spaceVectorField z x) := by
-    have h := Geometry.Connection.leviCivitaConnectionOfMetric_inner_eq_koszulScalar
+    have h := Geometry.Connection.leviCivitaConnection_inner_eq_koszulScalar
       riemannianMetric (spaceVectorField v) (spaceVectorField w) (spaceVectorField z) x
       (mdifferentiableAt_spaceVectorField x v) (mdifferentiableAt_spaceVectorField x w)
       (mdifferentiableAt_spaceVectorField x z)
     rw [Geometry.Connection.koszulScalar] at h
-    simp only [directional_spatialInner, bracket_spaceVectorField, map_zero, add_zero, sub_zero] at h
+    simp only [directional_spatialInner, mlieBracket_spaceVectorField_eq_zero, map_zero, add_zero, sub_zero] at h
     rw [spatialInner_koszul] at h
     change riemannianMetric.inner x A (spaceVectorField z x) =
       riemannianMetric.inner x
@@ -168,8 +171,8 @@ private theorem leviCivita_spaceVectorField (x : Hyperboloid E) (v w : E) :
 theorem leviCivita_tangentConstAt (x : Hyperboloid E) (v w : TangentSpace 𝓘(ℝ, E) x) :
     NormedSpace.fromTangentSpace (𝕜 := ℝ) x.space
       (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) spaceDiffeomorph x
-        (Geometry.Connection.leviCivitaConnectionOfMetric riemannianMetric
-          (Geometry.Connection.tangentConstAt x w) x v)) =
+        (Geometry.Connection.leviCivitaConnection riemannianMetric
+          (DifferentialGeometry.Geometry.Connection.TensorNabla.tangentConstInChart (𝕜 := Real) (I := 𝓘(ℝ, E)) x ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) x).continuousLinearMapAt Real x w)) x v)) =
       -(riemannianMetric.inner x v w) • x.space := by
   let e := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x
   have hv : spaceVectorField (e v) x = v := e.symm_apply_apply v
@@ -197,12 +200,12 @@ private theorem chartESectionRepr_spaceVectorField (x : Hyperboloid E) (w : E) :
 
 open Geometry.Connection in
 theorem chartChristoffelContraction_eq (x : Hyperboloid E) (v w : E) :
-    Geometry.Riemannian.Geodesic.chartChristoffelContraction
+    DifferentialGeometry.Geometry.Geodesic.Equation.chartChristoffelContraction
       (I := 𝓘(ℝ, E)) riemannianMetric x v w x.space =
       -(riemannianMetric.inner x (spaceVectorField v x) (spaceVectorField w x)) • x.space := by
   let _ : T2Space (Hyperboloid E) := (spaceHomeomorph (E := E)).isEmbedding.t2Space
   have hx := self_mem_chartLeviCivitaGoodSet (I := 𝓘(ℝ, E)) x
-  have hc := LeviCivita_chart_apply (I := 𝓘(ℝ, E)) riemannianMetric x hx
+  have hc := leviCivitaConnection_chart_apply (I := 𝓘(ℝ, E)) riemannianMetric x hx
     (mdifferentiableAt_spaceVectorField x w) (spaceVectorField v x)
   rw [chartLeviCivita_apply (I := 𝓘(ℝ, E)) riemannianMetric x
     (spaceVectorField w) hx (spaceVectorField v x),
@@ -217,11 +220,11 @@ theorem chartChristoffelContraction_eq (x : Hyperboloid E) (v w : E) :
     rw [extChartAt_coe, chartAt_eq_spaceHomeomorph]
     rfl
   rw [hext] at hc
-  change leviCivitaConnectionOfMetric riemannianMetric (spaceVectorField w) x
+  change leviCivitaConnection riemannianMetric (spaceVectorField w) x
     (spaceVectorField v x) = _ at hc
   have h := leviCivita_tangentConstAt x (spaceVectorField v x) (spaceVectorField w x)
   rw [tangentConstAt_spaceVectorField, mfderiv_spaceDiffeomorph] at h
-  change leviCivitaConnectionOfMetric riemannianMetric (spaceVectorField w) x
+  change leviCivitaConnection riemannianMetric (spaceVectorField w) x
     (spaceVectorField v x) = _ at h
   rw [hc] at h
   simp only [trivFromE, tangent_trivializationAt_symmL] at h

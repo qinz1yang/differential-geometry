@@ -1,7 +1,15 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
-import DifferentialGeometry.Topology.Connected.TwoSided
+module
+
+public import DifferentialGeometry.Topology.Connected.TwoSided
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+
+public section
 
 open Set Topology
 

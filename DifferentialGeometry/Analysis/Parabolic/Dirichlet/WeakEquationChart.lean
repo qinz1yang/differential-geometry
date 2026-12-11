@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,15 +12,11 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Elliptic.WithBoundary
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Operator.WithBoundary
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Analysis.Integration.Measure.Family
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -35,16 +35,16 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 theorem IsWeakEvolutionSolution.exists_timeH1_integral_chart
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯}
     {a : ℝ → ℝ} {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M, (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
-    {f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+    {f₀ : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv hX htrace f₀ u)
     (α : M) (v : SmoothScalarDirichlet q)
@@ -53,38 +53,38 @@ theorem IsWeakEvolutionSolution.exists_timeH1_integral_chart
       w.initial = ∫ y in interior (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) (G.metric 0) α y *
           (f₀ ((extChartAt I_hs α).symm y) * scalarOnE (I := I_hs) α v.toFun y)
-        ∂(modelHaar (E := EuN)) ∧
+        ∂(Integration.Measure.Chart.modelHaar (E := EuN)) ∧
       (fun t => ∫ y in interior (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) (G.metric t) α y *
           (H1ComplDirichletToLp q (u t) ((extChartAt I_hs α).symm y) *
             scalarOnE (I := I_hs) α v.toFun y)
-        ∂(modelHaar (E := EuN))) =ᵐ[timeMeasure T] w.toFun ∧
+        ∂(Integration.Measure.Chart.modelHaar (E := EuN))) =ᵐ[timeMeasure T] w.toFun ∧
       w.deriv =ᵐ[timeMeasure T] fun t =>
         (∫ y in interior (extChartAt I_hs α).target,
           chartDensityOnE (I := I_hs) (G.metric t) α y *
             ((1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) G.metric t
                 ((extChartAt I_hs α).symm y) *
               (H1ComplDirichletToLp q (u t) ((extChartAt I_hs α).symm y) *
-                scalarOnE (I := I_hs) α v.toFun y)) ∂(modelHaar (E := EuN))) +
+                scalarOnE (I := I_hs) α v.toFun y)) ∂(Integration.Measure.Chart.modelHaar (E := EuN))) +
         ∫ y in interior (extChartAt I_hs α).target,
           chartDensityOnE (I := I_hs) (G.metric t) α y *
             H1ComplDirichletToLp q (u t) ((extChartAt I_hs α).symm y) *
             (chartVossWeylLaplacian (I := I_hs) (G.metric t) α v.toFun
                 ((extChartAt I_hs α).symm y) -
               (∑ i : Fin (Module.finrank ℝ EuN), chartCoeffOnE (I := I_hs) α (X t) i y *
-                Tensor.Coordinates.partialDeriv (E := EuN) i
+                Multilinear.Coordinates.partialDeriv (E := EuN) i
                   (scalarOnE (I := I_hs) α v.toFun) y) -
               localDivergence (I := I_hs) (G.metric t) α (X t) ((extChartAt I_hs α).symm y) *
                 scalarOnE (I := I_hs) α v.toFun y - a t * scalarOnE (I := I_hs) α v.toFun y)
-          ∂(modelHaar (E := EuN)) := by
+          ∂(Integration.Measure.Chart.modelHaar (E := EuN)) := by
   obtain ⟨w, hwinit, hwmass, hwderiv⟩ := hu.exists_timeH1_integral v
-  have hm (t : ℝ) (U : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) :
+  have hm (t : ℝ) (U : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) :
       (∫ x, U x * v.toFun x
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t))) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t))) =
       ∫ y in interior (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) (G.metric t) α y *
           (U ((extChartAt I_hs α).symm y) * scalarOnE (I := I_hs) α v.toFun y)
-        ∂(modelHaar (E := EuN)) := by
+        ∂(Integration.Measure.Chart.modelHaar (E := EuN)) := by
     simpa only [one_mul] using integral_mul_smooth_test_eq_integral_chart
       (G.metric t) α U v hv (c := fun _ => 1) measurable_const
   have htr : ContinuousOn
@@ -115,21 +115,21 @@ theorem IsWeakEvolutionSolution.exists_timeH1_integral_chart
     exact integral_mul_smooth_test_eq_integral_chart
       (G.metric t) α (H1ComplDirichletToLp q (u t)) v hv hc
 
-private local instance : MeasurableSpace EuStd :=
+local instance WeakEquationChart.euclideanMeasurableSpace : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem IsWeakEvolutionSolution.exists_timeH1_integral_euclidean
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuN, (TangentSpace I_hs : M → Type _)⟯}
     {a : ℝ → ℝ} {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M, (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
-    {f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+    {f₀ : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv hX htrace f₀ u)
     (α : M) (ψ : EuStd → ℝ)
@@ -180,19 +180,19 @@ theorem IsWeakEvolutionSolution.exists_timeH1_integral_euclidean
       DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_chartPullback_subset α hψ_cpt hs hz
     have ht : e.symm z' ∈ (extChartAt I_hs α).target := by
       have hz's := hs hz'
-      rwa [DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_eq_preimage_symm]
+      rwa [DifferentialGeometry.Analysis.Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm]
         at hz's
     have hm := (extChartAt I_hs α).map_target ht
     rwa [extChartAt_source] at hm
-  have hm (t : ℝ) (U : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+  have hm (t : ℝ) (U : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
       (c : M → ℝ) (hc : Measurable c) :
       (∫ x, c x * (U x * v.toFun x)
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t))) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t))) =
       ∫ z in Ω, ρ t z * (c (x z) * (U (x z) * ψ z)) :=
     integral_mul_chartPullback_eq_integral_euclidean (G.metric t) α U v ψ hv rfl hc
-  have hm₀ (t : ℝ) (U : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q)) :
+  have hm₀ (t : ℝ) (U : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)) :
       (∫ x, U x * v.toFun x
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t))) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t))) =
       ∫ z in Ω, ρ t z * (U (x z) * ψ z) := by
     simpa only [one_mul] using hm t U (fun _ => 1) measurable_const
   obtain ⟨w, hwinit, hwmass, hwderiv⟩ := hu.exists_timeH1_integral v
@@ -220,9 +220,9 @@ open DifferentialGeometry.Analysis.Sobolev.Chart
 
 theorem IsWeakEvolutionSolution.integral_euclidean_test
     {q : SmoothRiemannianMetric I_hs M}
-    {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
+    {D : TimeInterval.RealTimeInterval}
+    {G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamilyOn (I := I_hs) (M := M) D}
+    {hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
     {X : ℝ → Cₛ^∞⟮I_hs; EuclideanSpace ℝ (Fin n),
       (TangentSpace I_hs : M → Type _)⟯}
@@ -238,7 +238,7 @@ theorem IsWeakEvolutionSolution.integral_euclidean_test
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       |traceTimeDerivMetric (I := I_hs) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_hs) (M := M) q)}
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)
@@ -308,28 +308,28 @@ theorem IsWeakEvolutionSolution.integral_euclidean_test
       (hK.of_isClosed_subset (isClosed_tsupport _) (hs hψs t)) ((hs hψs t).trans hKt) hz
     have ht : e.symm z' ∈ (extChartAt I_hs α).target := by
       have hz's := hKt (hs hψs t hz')
-      rwa [chartTargetEuclid_eq_preimage_symm] at hz's
+      rwa [Integration.Measure.Chart.chartTargetEuclid_eq_preimage_symm] at hz's
     have hm := (extChartAt I_hs α).map_target ht
     rwa [extChartAt_source] at hm
   have hm (ψ : ℝ × EuStd → ℝ) (hψ : ContDiff ℝ ∞ ψ)
       (hψs : tsupport ψ ⊆ tsupport φ) (t : ℝ)
-      (U : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+      (U : Lp ℝ 2 (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q))
       (c : M → ℝ) (hc : Measurable c) :
       (∫ x, c x * (U x * (pull ψ hψ hψs t).toFun x)
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t))) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t))) =
       ∫ z in Ω, ρ t z * (c (x z) * (U (x z) * ψ (t, z))) :=
-    integral_mul_chartPullback_eq_integral_euclidean (G.metric t) α U
+    Elliptic.WithBoundary.integral_mul_chartPullback_eq_integral_euclidean (G.metric t) α U
       (pull ψ hψ hψs t) (fun y => ψ (t, y)) (hvsrc ψ hψ hψs t) rfl hc
-  obtain ⟨w, hw, hwd, hwi, hwT⟩ := exists_timeH1_chartPullback q α hφ hφc hφi hT hφT
+  obtain ⟨w, hw, hwd, hwi, hwT⟩ := DifferentialGeometry.Analysis.Sobolev.Chart.exists_timeH1_chartPullback q α hφ hφc hφi hT hφT
   have hwv : ∀ᵐ t ∂timeMeasure T, H1ComplDirichletToLp q (w.toFun t) =ᵐ[
-      riemannianVolumeMeasure (I := I_hs) (M := M) q] (v t).toFun := by
+      Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q] (v t).toFun := by
     filter_upwards [self_mem_ae_restrict measurableSet_Icc] with t ht
     exact hw t ht
   have h := hu.integral_timeH1_test_eq_integral hXcont hacont w v (fun t => (v' t).toFun)
     hwv hwd hwi hwT
   have hfirst :
       (∫ t, ∫ x, H1ComplDirichletToLp q (u t) x * (v' t).toFun x
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t)) ∂timeMeasure T) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric t)) ∂timeMeasure T) =
       ∫ t, ∫ z in Ω, ρ t z *
         (H1ComplDirichletToLp q (u t) (x z) * fderiv ℝ φ (t, z) (1, 0)) ∂volume ∂timeMeasure T := by
     apply integral_congr_ae
@@ -345,7 +345,7 @@ theorem IsWeakEvolutionSolution.integral_euclidean_test
     exact hG.chartGramMatrix_contDiffOn (Set.Subset.rfl) β i j
   have hin :
       (∫ x, f₀ x * (v 0).toFun x
-        ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric 0))) =
+        ∂(Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric 0))) =
       ∫ z in Ω, ρ 0 z * (f₀ (x z) * φ (0, z)) := by
     simpa only [one_mul] using hm φ hφ Subset.rfl 0 f₀ (fun _ => 1) measurable_const
   rw [hfirst, hin] at h

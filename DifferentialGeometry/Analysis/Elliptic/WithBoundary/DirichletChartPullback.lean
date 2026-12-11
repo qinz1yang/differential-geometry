@@ -1,27 +1,98 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.H1Energy
-import DifferentialGeometry.Tensor.Coordinates.PartialDerivative
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+
+@[expose] public section
+
+section
+
+noncomputable section
+
+open MeasureTheory Set
+open scoped ENNReal
+
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+theorem integral_smooth_h1_energy_le_wkpNorm_sq
+    {d : ℕ} {Ω K : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
+    (hKΩ : K ⊆ Ω) {f : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hfW : Sobolev.Euclidean.MemWkp 1 2 f Ω) :
+    (∫ x in K, f x ^ 2 +
+      ∑ i, (fderiv ℝ f x (EuclideanSpace.single i 1)) ^ 2) ≤
+        (Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 f Ω).toReal ^ 2 := by
+  classical
+  have hf1 := Sobolev.Euclidean.MemWkp.one_iff_memW1p.mp hfW
+  let D := fun i : Fin d => fun x => fderiv ℝ f x (EuclideanSpace.single i 1)
+  have hD : ∀ i, MemLp (D i) 2 (volume.restrict Ω) := fun i =>
+    (Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem hf1 i).ae_eq
+      (Sobolev.Euclidean.chosenWeakPartial_smooth_ae_eq (by norm_num) hΩ hf hf1 i)
+  have hDf : ∀ i, eLpNorm (D i) 2 (volume.restrict Ω) =
+      eLpNorm (Sobolev.Euclidean.chosenWeakPartialOrZero 2 i f Ω) 2 (volume.restrict Ω) := fun i =>
+    (eLpNorm_congr_ae
+      (Sobolev.Euclidean.chosenWeakPartial_smooth_ae_eq (by norm_num) hΩ hf hf1 i)).symm
+  have hW : (Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 f Ω).toReal =
+      (eLpNorm f 2 (volume.restrict Ω)).toReal +
+        ∑ i, (eLpNorm (D i) 2 (volume.restrict Ω)).toReal := by
+    rw [Sobolev.Euclidean.wkpNorm_succ_eq_eLpNorm_add_sum_partial 0 2 Ω f]
+    simp only [Sobolev.Euclidean.wkpNorm_zero, ← hDf]
+    rw [ENNReal.toReal_add hf1.1.eLpNorm_lt_top.ne (ENNReal.sum_ne_top.mpr fun i _ => (hD i).eLpNorm_lt_top.ne),
+      ENNReal.toReal_sum]
+    exact fun i _ => (hD i).eLpNorm_lt_top.ne
+  have hI : Integrable (fun x => f x ^ 2 + ∑ i, D i x ^ 2) (volume.restrict Ω) :=
+    hf1.1.integrable_sq.add (integrable_finsetSum _ fun i _ => (hD i).integrable_sq)
+  have hmono := integral_mono_measure (Measure.restrict_mono_set volume hKΩ)
+    (Filter.Eventually.of_forall fun x =>
+      add_nonneg (sq_nonneg (f x)) (Finset.sum_nonneg fun i _ => sq_nonneg (D i x))) hI
+  refine hmono.trans ?_
+  rw [integral_add hf1.1.integrable_sq (integrable_finsetSum _ fun i _ => (hD i).integrable_sq),
+    integral_finsetSum _ fun i _ => (hD i).integrable_sq, Integration.integral_sq_eq_l2 hf1.1]
+  simp only [Integration.integral_sq_eq_l2 (hD _)]
+  rw [hW]
+  have hs := Finset.sum_sq_le_sq_sum_of_nonneg
+    (s := Finset.univ) (fun i _ => ENNReal.toReal_nonneg
+      (a := eLpNorm (D i) 2 (volume.restrict Ω)))
+  have hf0 : 0 ≤ (eLpNorm f 2 (volume.restrict Ω)).toReal := ENNReal.toReal_nonneg
+  have hs0 : 0 ≤ ∑ i, (eLpNorm (D i) 2 (volume.restrict Ω)).toReal :=
+    Finset.sum_nonneg fun _ _ => ENNReal.toReal_nonneg
+  nlinarith
+
+theorem integral_smooth_h1_energy_le_wkpNorm_sq_of_tsupport_subset
+    {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
+    (K : Set (EuclideanSpace ℝ (Fin d))) {f : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hfc : HasCompactSupport f) (hfs : tsupport f ⊆ Ω) :
+    (∫ x in K, f x ^ 2 +
+      ∑ i, (fderiv ℝ f x (EuclideanSpace.single i 1)) ^ 2) ≤
+        (Sobolev.Euclidean.iteratedWeakSobolevNorm 1 2 f Ω).toReal ^ 2 := by
+  have hfW := Sobolev.Euclidean.MemWkp_of_smooth_compactSupport hΩ hf hfc hfs (by norm_num : (1 : ℝ≥0∞) ≤ 2) 1
+  have hfu := hfW.extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfs hfc
+  have h := integral_smooth_h1_energy_le_wkpNorm_sq isOpen_univ (subset_univ K) hf hfu
+  rwa [Sobolev.Euclidean.wkpNorm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfW hfs hfc] at h
+
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary
+
+end
+
+end
 
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 section
 
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Operator.WithBoundary
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -57,7 +128,7 @@ theorem norm_sq_smoothScalarDirichlet_eq_integral_chart
     simp only [F, image_eq_zero_of_notMem_tsupport hx, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, zero_pow, hgrad, map_zero, add_zero]
   calc
-    ‖v‖ ^ 2 = ∫ x, F x ∂riemannianVolumeMeasure (I := I_hs) (M := M) q := by
+    ‖v‖ ^ 2 = ∫ x, F x ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I_hs) (M := M) q := by
       rw [v.norm_sq_eq_inner_self, interiorSmoothScalarH1Inner_def,
         ← integral_add (v.integrable_mul v) (v.integrable_inner_grad v)]
       apply integral_congr_ae
@@ -68,13 +139,13 @@ theorem norm_sq_smoothScalarDirichlet_eq_integral_chart
     _ = ∫ y in (extChartAt I_hs α).target,
         chartDensity q α ((extChartAt I_hs α).symm y) * F ((extChartAt I_hs α).symm y)
           ∂modelHaar :=
-      Sobolev.Chart.integral_eq_integral_chartDensity_of_support_in_chart q α hF.measurable
+      Integration.Measure.Chart.integral_eq_integral_chartDensity_of_support_in_chart q α hF.measurable
         (fun x hx => hFzero x (fun h => hx (hv h)))
     _ = ∫ y in interior (extChartAt I_hs α).target,
         chartDensity q α ((extChartAt I_hs α).symm y) * F ((extChartAt I_hs α).symm y)
           ∂modelHaar := by
       apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero
-        (measurableSet_extChartAt_target (I := I_hs) α) interior_subset
+        (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I_hs) α) interior_subset
       intro y hy
       have hnot : (extChartAt I_hs α).symm y ∉ tsupport v.toFun := by
         intro hys
@@ -86,7 +157,7 @@ theorem norm_sq_smoothScalarDirichlet_eq_integral_chart
         exact hy.2 hi
       rw [hFzero _ hnot, mul_zero]
     _ = _ := by
-      apply setIntegral_congr_fun isOpen_interior.measurableSet
+      apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
       intro y hy
       have hsrc := (extChartAt I_hs α).map_target (interior_subset hy)
       rw [extChartAt_source_eq_chartAt_source (I := I_hs)] at hsrc
@@ -122,6 +193,17 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
       (hKs.trans interior_subset)
   obtain ⟨c, hc⟩ := (hK.image_of_continuousOn (hρ.mul (continuousOn_const.add hA))).bddAbove
   refine ⟨max 0 c, le_max_left _ _, ?_⟩
+  have hscalar (r a z p C : ℝ) (hr : 0 ≤ r) (ha : 0 ≤ a) (hp : 0 ≤ p)
+      (hC : r * (1 + a) ≤ C) :
+      r * (z ^ 2 + a * p) ≤ C * (z ^ 2 + p) := by
+    have hpoly : z ^ 2 + a * p ≤ (1 + a) * (z ^ 2 + p) := by
+      nlinarith only [hp, mul_nonneg ha (sq_nonneg z)]
+    calc
+      r * (z ^ 2 + a * p) ≤ r * ((1 + a) * (z ^ 2 + p)) :=
+        mul_le_mul_of_nonneg_left hpoly hr
+      _ = (r * (1 + a)) * (z ^ 2 + p) := (mul_assoc _ _ _).symm
+      _ ≤ C * (z ^ 2 + p) :=
+        mul_le_mul_of_nonneg_right hC (add_nonneg (sq_nonneg z) hp)
   intro v hv hvK
   let s : EuN → ℝ := scalarOnE (I := I_hs) α v.toFun
   let P : EuN → ℝ := fun y => ∑ k, (partialDeriv (E := EuN) k s y) ^ 2
@@ -135,7 +217,7 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
   have hP : ContinuousOn P K := by
     apply continuousOn_finsetSum
     intro k _
-    exact (((hs.continuousOn_fderiv_of_isOpen isOpen_interior (by simp)).clm_apply
+    exact (((hs.continuousOn_fderiv_of_isOpen _root_.isOpen_interior (by simp)).clm_apply
       continuousOn_const).pow 2).mono hKs
   have hQ : ContinuousOn Q K := (hs.continuousOn.mono hKs |>.pow 2).add hP
   have hF : ContinuousOn F K := by
@@ -144,7 +226,6 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
     exact (continuous_g_inner_gradFun_gradFun q v.smooth v.smooth).continuousOn.comp
       ((continuousOn_extChartAt_symm α).mono (hKs.trans interior_subset)) (mapsTo_univ _ _)
   have hchart : ‖v‖ ^ 2 = ∫ y in K, F y ∂modelHaar := by
-    rw [norm_sq_smoothScalarDirichlet_eq_integral_chart α v hv]
     have heq : (∫ y in interior (extChartAt I_hs α).target,
         chartDensityOnE (I := I_hs) q α y *
           ((scalarOnE (I := I_hs) α v.toFun y) ^ 2 +
@@ -152,7 +233,7 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
               partialDeriv (E := EuN) j (scalarOnE (I := I_hs) α v.toFun) y *
               partialDeriv (E := EuN) i (scalarOnE (I := I_hs) α v.toFun) y) ∂modelHaar) =
         ∫ y in interior (extChartAt I_hs α).target, F y ∂modelHaar := by
-      apply setIntegral_congr_fun isOpen_interior.measurableSet
+      apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
       intro y hy
       have hsrc := (extChartAt I_hs α).map_target (interior_subset hy)
       rw [extChartAt_source_eq_chartAt_source (I := I_hs)] at hsrc
@@ -163,8 +244,8 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
       rw [grad_norm_sq_chart_of_mem_interior q α (v.smooth.mdifferentiable (by simp) _) hsrc hxint,
         (extChartAt I_hs α).right_inv (interior_subset hy)]
       rfl
-    rw [heq]
-    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero isOpen_interior.measurableSet hKs
+    refine (norm_sq_smoothScalarDirichlet_eq_integral_chart α v hv).trans (heq.trans ?_)
+    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero _root_.isOpen_interior.measurableSet hKs
     intro y hy
     have hnot : (extChartAt I_hs α).symm y ∉ tsupport v.toFun := by
       intro hsupp
@@ -175,47 +256,43 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
       Function.notMem_support.mp (fun h => hnot (support_gradFun_subset q v.toFun h))
     simp only [F, s, scalarOnE, image_eq_zero_of_notMem_tsupport hnot, ne_eq,
       OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, hgrad, map_zero, add_zero, mul_zero]
-  rw [hchart, ← integral_const_mul]
-  apply setIntegral_mono_on (hF.integrableOn_compact hK) (hQ.integrableOn_compact hK |>.const_mul _)
-    hK.measurableSet
-  intro y hy
-  have hyint := hKs hy
-  have hsrc := (extChartAt I_hs α).map_target (interior_subset hyint)
-  rw [extChartAt_source_eq_chartAt_source (I := I_hs)] at hsrc
-  have hxint : extChartAt I_hs α ((extChartAt I_hs α).symm y) ∈
-      interior (extChartAt I_hs α).target := by
-    rwa [(extChartAt I_hs α).right_inv (interior_subset hyint)]
-  have hg := g_inner_gradFun_le_chartInvGramMatrix_l1Sum_mul_sum_sq_partials_of_mem_interior
-    q α (v.smooth.mdifferentiable (by simp) _) hsrc hxint
-  rw [(extChartAt I_hs α).right_inv (interior_subset hyint)] at hg
-  have hρnonneg : 0 ≤ ρ y := by
-    apply le_of_lt
-    apply chartDensity_pos q α
-    rwa [trivializationAt_baseSet_eq_chartAt_source]
-  have hAnonneg : 0 ≤ A y := Finset.sum_nonneg (fun ij _ => abs_nonneg _)
-  have hPnonneg : 0 ≤ P y := Finset.sum_nonneg (fun k _ => sq_nonneg _)
-  have hQnonneg : 0 ≤ Q y := add_nonneg (sq_nonneg _) hPnonneg
-  have hC : ρ y * (1 + A y) ≤ max 0 c :=
-    (hc ⟨y, hy, rfl⟩).trans (le_max_right _ _)
-  calc
-    F y ≤ ρ y * ((s y) ^ 2 + A y * P y) := by
-      exact mul_le_mul_of_nonneg_left (add_le_add_right hg _) hρnonneg
-    _ ≤ ρ y * ((1 + A y) * Q y) := by
-      apply mul_le_mul_of_nonneg_left _ hρnonneg
-      dsimp only [Q]
-      nlinarith [mul_nonneg hAnonneg (sq_nonneg (s y))]
-    _ = (ρ y * (1 + A y)) * Q y := by ring
-    _ ≤ max 0 c * Q y := mul_le_mul_of_nonneg_right hC hQnonneg
+  have hbound : ∀ y ∈ K, F y ≤ max 0 c * Q y := by
+    intro y hy
+    have hyint := hKs hy
+    have hsrc := (extChartAt I_hs α).map_target (interior_subset hyint)
+    rw [extChartAt_source_eq_chartAt_source (I := I_hs)] at hsrc
+    have hxint : extChartAt I_hs α ((extChartAt I_hs α).symm y) ∈
+        interior (extChartAt I_hs α).target := by
+      rwa [(extChartAt I_hs α).right_inv (interior_subset hyint)]
+    have hg := g_inner_gradFun_le_chartInvGramMatrix_l1Sum_mul_sum_sq_partials_of_mem_interior
+      q α (v.smooth.mdifferentiable (by simp) _) hsrc hxint
+    rw [(extChartAt I_hs α).right_inv (interior_subset hyint)] at hg
+    have hρnonneg : 0 ≤ ρ y := by
+      apply le_of_lt
+      apply chartDensity_pos q α
+      rwa [trivializationAt_baseSet_eq_chartAt_source]
+    have hAnonneg : 0 ≤ A y := Finset.sum_nonneg (fun ij _ => abs_nonneg _)
+    have hPnonneg : 0 ≤ P y := Finset.sum_nonneg (fun k _ => sq_nonneg _)
+    have hC : ρ y * (1 + A y) ≤ max 0 c :=
+      (hc ⟨y, hy, rfl⟩).trans (le_max_right _ _)
+    calc
+      F y ≤ ρ y * ((s y) ^ 2 + A y * P y) := by
+        exact mul_le_mul_of_nonneg_left (add_le_add_right hg _) hρnonneg
+      _ ≤ max 0 c * Q y := hscalar (ρ y) (A y) (s y) (P y) (max 0 c)
+        hρnonneg hAnonneg hPnonneg hC
+  exact hchart.le.trans
+    ((setIntegral_mono_on (hF.integrableOn_compact hK)
+      (hQ.integrableOn_compact hK |>.const_mul _) hK.measurableSet hbound).trans_eq
+        (integral_const_mul (max 0 c) Q))
 
 end
 
 section
 
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -242,7 +319,7 @@ def smoothScalarDirichletChartPullback
     tsupport_chartPullback_subset_interior α hψc hψs⟩
 
 omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-private theorem scalarOnE_chartPullback_eq
+theorem scalarOnE_chartPullback_eq_comp_toEuclidean
     (α : M) (ψ : EuStd → ℝ) {y : EuN} (hy : y ∈ (extChartAt I_hs α).target) :
     scalarOnE (I := I_hs) α (chartPullback I_hs α ψ) y = ψ (toEuclidean (E := EuN) y) := by
   have hsrc := (extChartAt I_hs α).map_target hy
@@ -250,7 +327,7 @@ private theorem scalarOnE_chartPullback_eq
   rw [scalarOnE, chartPullback_apply_of_mem α ψ hsrc, (extChartAt I_hs α).right_inv hy]
 
 omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-private theorem partialDeriv_scalarOnE_chartPullback
+theorem partialDeriv_scalarOnE_chartPullback_eq_fderiv
     (α : M) (ψ : EuStd → ℝ) {y : EuN} (hy : y ∈ interior (extChartAt I_hs α).target)
     (i : Fin (Module.finrank ℝ EuN)) :
     partialDeriv (E := EuN) i (scalarOnE (I := I_hs) α (chartPullback I_hs α ψ)) y =
@@ -258,7 +335,7 @@ private theorem partialDeriv_scalarOnE_chartPullback
   have heq : scalarOnE (I := I_hs) α (chartPullback I_hs α ψ) =ᶠ[𝓝 y]
       ψ ∘ toEuclidean (E := EuN) := by
     filter_upwards [isOpen_interior.mem_nhds hy] with z hz
-    exact scalarOnE_chartPullback_eq α ψ (interior_subset hz)
+    exact scalarOnE_chartPullback_eq_comp_toEuclidean α ψ (interior_subset hz)
   rw [partialDeriv, heq.fderiv_eq, (toEuclidean (E := EuN)).comp_right_fderiv,
     ContinuousLinearMap.comp_apply, chartModelBasis_apply]
   simp
@@ -317,8 +394,8 @@ theorem exists_norm_sq_smoothScalarDirichletChartPullback_le
     intro y hy
     change (scalarOnE (I := I_hs) α (chartPullback I_hs α ψ) y) ^ 2 +
         ∑ k, (partialDeriv (E := EuN) k (scalarOnE (I := I_hs) α (chartPullback I_hs α ψ)) y) ^ 2 = _
-    rw [scalarOnE_chartPullback_eq α ψ (interior_subset (hLs hy))]
-    simp only [partialDeriv_scalarOnE_chartPullback α ψ (hLs hy)]
+    rw [scalarOnE_chartPullback_eq_comp_toEuclidean α ψ (interior_subset (hLs hy))]
+    simp only [partialDeriv_scalarOnE_chartPullback_eq_fderiv α ψ (hLs hy)]
     rfl
   exact heq ▸ hi
 
@@ -383,4 +460,4 @@ theorem exists_norm_smoothScalarDirichletChartPullback_le_wkpNorm
 
 end
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

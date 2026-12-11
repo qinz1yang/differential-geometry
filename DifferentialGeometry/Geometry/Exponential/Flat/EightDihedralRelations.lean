@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EightAxisSubgroup
-import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
+module
 
-/-!
-An actual eight-element affine point subgroup has actual dihedral generators: a fourfold
-axis rotation and an involutive axis reversal conjugating it to its inverse. Their subgroup
-is the whole actual point subgroup, obtained from the constructed index-two stabilizer.
--/
+public import DifferentialGeometry.Geometry.Exponential.Flat.EightAxisSubgroup
+public import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
+
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +11,7 @@ noncomputable section
 
 open Module
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -59,7 +57,7 @@ private theorem index_two_four_generator_frame (K : Type*) [instK : Group K]
     index_two_pair_generates K S hi r k hZ hk⟩
 
 private theorem affine_reversal_inverse_relation (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
@@ -90,7 +88,7 @@ private theorem normal_four_representation_cases (K : Type*) [instK : Group K]
     simpa only [map_mul, map_inv] using congrArg rho he
 
 private theorem represented_four_reversal (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
-    [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)
+    (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
     (hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, γ.val x ≠ x)
     (hpos : ∀ γ : G, 0 < LinearMap.det γ.val.linearIsometryEquiv.toLinearMap)
@@ -153,4 +151,4 @@ theorem affineFree_eight_subgroup_dihedral (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     K.subtype Subtype.val_injective r k hr hnZ q hq hfix hnfix
   exact ⟨q, r, k, hq, hr, hk2, hkr, hgen, hfix, hflip⟩
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

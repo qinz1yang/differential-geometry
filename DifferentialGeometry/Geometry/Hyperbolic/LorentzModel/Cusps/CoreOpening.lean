@@ -1,30 +1,59 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
-import DifferentialGeometry.Topology.Ends.CylindricalOpening
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
+public import DifferentialGeometry.Topology.Ends.CylindricalOpening
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation
 
-open ProjectiveOrthogonalGroup (PO)
-open Hyperbolic (HUpper)
-open CuspCrossSections (endStabilizer)
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal (PO)
+open DifferentialGeometry.Hyperbolic (HUpper)
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections (endStabilizer)
 
 variable {m : ℕ}
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
-  EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
+local instance CoreOpening.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+  EquivariantMaps.subAction (Nat.le_add_left 1 m) Δ
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
-  ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
+local instance CoreOpening.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
+  ⟨fun γ => (LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance (Δ : Subgroup (PO (m + 1) 1)) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ Δ (HUpper (m + 1)) :=
-  ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
+  ⟨fun γ => LorentzModel.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
 variable {Γ : Subgroup (PO (m + 1) 1)} [DiscreteTopology Γ]
   [IsCancelSMul Γ (HUpper (m + 1))] {r : ℝ}
@@ -40,20 +69,20 @@ local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "K" => 𝓘(ℝ, Fin m → ℝ)
 local notation "J" => ModelWithCorners.prod K 𝓘(ℝ, ℝ)
 
-private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
-  OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
+local instance CoreOpening.instProperlyDiscontinuousSMulSubtypePOHAddNatOfNatMemSubgroupHUpper : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+  Orbifolds.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
-private local instance : IsCancelSMul P (HUpper (m + 1)) :=
-  EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
+local instance CoreOpening.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (m + 1)) :=
+  LorentzModel.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
-private local instance : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
+local instance CoreOpening.instChartedSpaceForallFinRealElemQuotientHUpperHAddNatOfNatOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
 theorem exists_partialDiffeomorph_horoballCylinderMap :
     ∃ A : PartialDiffeomorph J I (S × ℝ) QΓ ∞,
       (∀ c t, 0 ≤ t → (c, t) ∈ A.source) ∧
       (∀ p : S × Ici (0 : ℝ), D.horoballCylinderMap hΓ ξ p = A (p.1, p.2.val)) ∧
       A.target = πΓ '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val}) := by
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val}) := by
   let T : Diffeomorph J J (S × ℝ) (S × ℝ) ∞ :=
     { toFun := fun z => (z.1, D.level ξ - z.2)
       invFun := fun z => (z.1, D.level ξ - z.2)
@@ -66,14 +95,14 @@ theorem exists_partialDiffeomorph_horoballCylinderMap :
   · intro c t ht
     refine ⟨mem_univ _, ?_⟩
     change (D.horosphereHeightHomeomorph hΓ ξ).symm (c, D.level ξ - t) ∈
-      πP '' interior (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})
+      πP '' interior (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})
     obtain ⟨c, p, hp, rfl⟩ := c
     change πP (AsymptoticRays.rayTo p ξ.val (D.level ξ - (D.level ξ - t))) ∈ _
     refine ⟨AsymptoticRays.rayTo p ξ.val (D.level ξ - (D.level ξ - t)),
       D.horoball_inside ξ ?_, rfl⟩
     change Busemann.busemann ξ.val (AsymptoticRays.rayTo p ξ.val
       (D.level ξ - (D.level ξ - t))) ≤ D.level ξ
-    rw [HorosphereProjection.busemann_rayTo, show Busemann.busemann ξ.val p = D.level ξ from hp]
+    rw [Horosphere.busemann_rayTo, show Busemann.busemann ξ.val p = D.level ξ from hp]
     linarith
   · rintro ⟨⟨c, p, hp, rfl⟩, t⟩
     change D.horoballCylinderMap hΓ ξ (⟨πP p, ⟨p, hp, rfl⟩⟩, t) =
@@ -94,9 +123,9 @@ theorem exists_diffeomorph_interior_truncated_quotient :
       ⟨interior (πΓ '' truncatedSet (Nat.le_add_left 1 m) Γ D.centers D.level), isOpen_interior⟩
     ∃ f : Diffeomorph I I U QΓ ∞,
       (∀ x : U, (∀ ξ : D.centers, x.val ∉ πΓ '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) → f x = x.val) ∧
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) → f x = x.val) ∧
       ∀ y, (∀ ξ : D.centers, y ∉ πΓ '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) → (f.symm y).val = y := by
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) → (f.symm y).val = y := by
   classical
   let C (ξ : D.centers) : Type :=
     (Quotient.mk (MulAction.orbitRel (endStabilizer (Nat.le_add_left 1 m) Γ {ξ.val})
@@ -125,9 +154,9 @@ theorem exists_diffeomorph_interior_truncated_image
       ⟨interior ((e ∘ πΓ) '' truncatedSet (Nat.le_add_left 1 m) Γ D.centers D.level), isOpen_interior⟩
     ∃ f : Diffeomorph L L U N ∞,
       (∀ x : U, (∀ ξ : D.centers, x.val ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) → f x = x.val) ∧
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) → f x = x.val) ∧
       ∀ y, (∀ ξ : D.centers, y ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) → (f.symm y).val = y := by
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) → (f.symm y).val = y := by
   have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
     (G := Γ) (M := HUpper (m + 1)) (n := ∞) I
   have he' : IsLocalDiffeomorph I L ∞ e := by
@@ -137,7 +166,7 @@ theorem exists_diffeomorph_interior_truncated_image
   let E := he'.diffeomorphOfBijective e.bijective
   let U : TopologicalSpace.Opens QΓ :=
     ⟨interior (πΓ '' truncatedSet (Nat.le_add_left 1 m) Γ D.centers D.level), isOpen_interior⟩
-  let restriction := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo
+  let restriction := DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.toOpensDiffeo
     E.toPartialDiffeomorph (U := U) (subset_univ _)
   let V : TopologicalSpace.Opens N :=
     ⟨(E : QΓ → N) '' (U : Set QΓ), DifferentialGeometry.image_opens_isOpen
@@ -152,9 +181,9 @@ theorem exists_diffeomorph_interior_truncated_image
   let f : Diffeomorph L L V N ∞ := restriction.symm.trans (ψ.trans E)
   have houtside (y : N)
       (hy : ∀ ξ : D.centers, y ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) :
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) :
       ∀ ξ : D.centers, E.symm y ∉ πΓ '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val}) := by
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val}) := by
     intro ξ hξ
     obtain ⟨p, hp, heq⟩ := hξ
     apply hy ξ
@@ -163,18 +192,18 @@ theorem exists_diffeomorph_interior_truncated_image
     rw [heq, E.apply_symm_apply]
   have hf (x : V)
       (hx : ∀ ξ : D.centers, x.val ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) : f x = x.val := by
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) : f x = x.val := by
     have hs : (restriction.symm x).val = E.symm x.val := rfl
     have hfix := hψ (restriction.symm x) (hs.symm ▸ houtside x hx)
     change E (ψ (restriction.symm x)) = x.val
     rw [hfix, hs, E.apply_symm_apply]
   have hfi (y : N)
       (hy : ∀ ξ : D.centers, y ∉ (e ∘ πΓ) '' interior
-        (OrbifoldThinRegions.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) : (f.symm y).val = y := by
+        (Orbifolds.thinRegion (Nat.le_add_left 1 m) Γ r {ξ.val})) : (f.symm y).val = y := by
     change E ((ψ.symm (E.symm y)).val) = y
     rw [hψi (E.symm y) (houtside y hy), E.apply_symm_apply]
   dsimp only
   rw [← hV]
   exact ⟨f, hf, hfi⟩
 
-end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.FiniteCuspTruncation

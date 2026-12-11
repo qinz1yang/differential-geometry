@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
+public import DifferentialGeometry.Topology.Order.LocalBounds
+
+@[expose] public section
+
 
 set_option autoImplicit false
 
@@ -9,11 +12,11 @@ noncomputable section
 
 open scoped Topology Manifold ContDiff Bundle ENNReal
 
-namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Integral.Measure
-open Bundle Set MeasureTheory
+open DifferentialGeometry.Geometry.Comparison.NormalCoordinates
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open _root_.Bundle Set MeasureTheory
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -28,8 +31,8 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem edist_vol_pos
     [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (a : M) {r : ℝ} (hr : 0 < r) :
@@ -43,7 +46,7 @@ theorem edist_vol_pos
     exact isOpen_lt
       (by
         unfold riemannianEDistOf
-        exact DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g a)
+        exact DifferentialGeometry.Geometry.Comparison.Distance.continuous_riemannianEDist g a)
       continuous_const
   have hUne : U.Nonempty := by
     refine ⟨a, ?_⟩
@@ -83,51 +86,17 @@ private theorem normal_dens_lower
     exact mem_baseSet_trivializationAt E (TangentSpace I) p
   have hcont : ContinuousOn (normalChartDensity (I := I) g p) U := by
     simpa only [normalChartDensity, Ψ] using
-      paramDensity_continuousOn_chart (I := I) g p Ψ hUopen
+      Analysis.Integration.Measure.Parametric.paramDensity_continuousOn_chart (I := I) g p Ψ hUopen
         Set.inter_subset_left (fun w hw => hw.2)
   have hzero_pos : 0 < normalChartDensity (I := I) g p 0 := by
     simpa only [normalChartDensity, Ψ] using
-      paramDensity_pos (I := I) g Ψ hzero_source
-  let c : ℝ := normalChartDensity (I := I) g p 0 / 2
-  have hc : 0 < c := half_pos hzero_pos
-  have hc_lt : c < normalChartDensity (I := I) g p 0 := by
-    dsimp only [c]
-    linarith
+      Analysis.Integration.Measure.Parametric.paramDensity_pos (I := I) g Ψ hzero_source
   have hcontAt : ContinuousAt (normalChartDensity (I := I) g p) 0 :=
     hcont.continuousAt (hUopen.mem_nhds hzeroU)
-  have hdens_nhds :
-      {w : E | c < normalChartDensity (I := I) g p w} ∈ 𝓝 (0 : E) :=
-    (tendsto_order.1 hcontAt).1 c hc_lt
-  have hsafe : U ∩ {w : E | c < normalChartDensity (I := I) g p w} ∈
-      𝓝 (0 : E) :=
-    Filter.inter_mem (hUopen.mem_nhds hzeroU) hdens_nhds
-  obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp hsafe
-  refine ⟨c, δ, hc, hδ, ?_⟩
-  intro w hw
-  exact (hδsub hw).2.le
-
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-  [T2Space M] [T2Space (TangentBundle I M)] in
-private lemma sqrt_inner_le_norm
-    (g : SmoothRiemannianMetric I M) (p : M) (w : E) :
-    Real.sqrt (g.inner p w w) ≤
-      (Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1) * ‖w‖ := by
-  let gp := tangentBilinearFormToModel (I := I) p (g.inner p)
-  have hgp : gp w w = g.inner p w w := by
-    rfl
-  have hop : |gp w w| ≤ ‖gp‖ * ‖w‖ * ‖w‖ := by
-    simpa only [Real.norm_eq_abs] using gp.le_opNorm₂ w w
-  have hquad : g.inner p w w ≤ ‖gp‖ * ‖w‖ ^ 2 := by
-    calc
-      g.inner p w w = gp w w := hgp.symm
-      _ ≤ |gp w w| := le_abs_self _
-      _ ≤ ‖gp‖ * ‖w‖ * ‖w‖ := hop
-      _ = ‖gp‖ * ‖w‖ ^ 2 := by ring
-  have hsqrt := Real.sqrt_le_sqrt hquad
-  rw [Real.sqrt_mul (norm_nonneg gp), Real.sqrt_sq (norm_nonneg w)] at hsqrt
-  exact hsqrt.trans (by
-    nlinarith [Real.sqrt_nonneg ‖gp‖, norm_nonneg w])
+  obtain ⟨c, hc, hc_le⟩ :=
+    DifferentialGeometry.Topology.exists_pos_eventually_le_of_continuousAt hcontAt hzero_pos
+  obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp hc_le
+  exact ⟨c, δ, hc, hδ, hδsub⟩
 
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
@@ -139,17 +108,17 @@ private lemma exists_inner_bound
   refine ⟨Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1, ?_, ?_⟩
   · nlinarith [Real.sqrt_nonneg
       ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖]
-  · exact sqrt_inner_le_norm (I := I) g p
+  · exact Ball.sqrt_gInner_le_sqrt_opNorm_add_one_mul_norm (I := I) g p
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_ball_vol_low
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M] [CompactSpace M]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hEnorm : DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := M) g)
     (p : M) :
     ∃ ε ρ : ℝ, 0 < ε ∧ 0 < ρ ∧ ∀ s : ℝ, 0 < s → s ≤ ρ →
       letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
@@ -157,8 +126,8 @@ theorem exists_ball_vol_low
         (riemannianVolumeMeasure (I := I) (M := M) g (Metric.ball p s)).toReal := by
   obtain ⟨c, δ, hc, hδ, hdens⟩ := normal_dens_lower (I := I) g p
   obtain ⟨ρv, hρv, hvol⟩ :=
-    exists_metricBall_vol_ge_sc_local (I := I) (M := M) g hEnorm p
-  have hC2 : 0 < expMapC2Radius (I := I) g p := expMapC2Radius_pos (I := I) g p
+    Ball.exists_metricBall_vol_ge_sc_local (I := I) (M := M) g hEnorm p
+  have hC2 : 0 < Exponential.GaussLemma.expMapC2Radius (I := I) g p := Exponential.GaussLemma.expMapC2Radius_pos (I := I) g p
   obtain ⟨C, hC1, hinner⟩ := exists_inner_bound (I := I) g p
   have hC : 0 < C := zero_lt_one.trans_le hC1
   let a : ℝ := 1 / (2 * C)
@@ -168,18 +137,18 @@ theorem exists_ball_vol_low
     rw [div_le_one₀ (mul_pos (by norm_num) hC)]
     linarith
   let unitBallVol : ℝ≥0∞ :=
-    (modelHaar (E := E)) (Metric.ball (0 : E) (1 : ℝ))
+    (Analysis.Integration.Measure.Chart.modelHaar (E := E)) (Metric.ball (0 : E) (1 : ℝ))
   let unitVol : ℝ := unitBallVol.toReal
   have hunitVol : 0 < unitVol := by
     dsimp only [unitVol, unitBallVol]
     exact ENNReal.toReal_pos
-      (Metric.measure_ball_pos (μ := modelHaar (E := E))
+      (Metric.measure_ball_pos (μ := Analysis.Integration.Measure.Chart.modelHaar (E := E))
         (0 : E) (by norm_num : (0 : ℝ) < 1)).ne'
-      (measure_ball_lt_top (μ := modelHaar (E := E))
+      (measure_ball_lt_top (μ := Analysis.Integration.Measure.Chart.modelHaar (E := E))
         (x := (0 : E)) (r := (1 : ℝ))).ne
   let ε : ℝ := c * a ^ Module.finrank ℝ E * unitVol
   have hε : 0 < ε := mul_pos (mul_pos hc (by positivity)) hunitVol
-  let ρ : ℝ := min δ (min ρv (expMapC2Radius (I := I) g p))
+  let ρ : ℝ := min δ (min ρv (Exponential.GaussLemma.expMapC2Radius (I := I) g p))
   have hρ : 0 < ρ := by
     dsimp only [ρ]
     exact lt_min hδ (lt_min hρv hC2)
@@ -188,7 +157,7 @@ theorem exists_ball_vol_low
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
   have hsδ : s ≤ δ := hsρ.trans (min_le_left _ _)
   have hsρv : s ≤ ρv := hsρ.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hsC2 : s ≤ expMapC2Radius (I := I) g p :=
+  have hsC2 : s ≤ Exponential.GaussLemma.expMapC2Radius (I := I) g p :=
     hsρ.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hlower := hvol (c := c) (R := a * s) (s := s)
     (mul_pos ha hs)
@@ -237,8 +206,8 @@ theorem exists_ball_vol_low
   simp only [unitBallVol]
   ring
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_edist_vol
     [T3Space M] [ConnectedSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (p : M) :
@@ -273,4 +242,4 @@ theorem exists_edist_vol
   rw [← hset]
   exact hvol s hs hsρ
 
-end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+end DifferentialGeometry.Geometry.Comparison.Volume

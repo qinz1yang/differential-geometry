@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Covering.DeckAction
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+module
+
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+public import DifferentialGeometry.Topology.Covering.DeckAction
+
+public section
 
 set_option autoImplicit false
 
@@ -8,11 +12,11 @@ open scoped Topology ContDiff Manifold
 
 noncomputable section
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Topology
-namespace UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -21,7 +25,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [ConnectedSpace M] [LocallyPathConnectedSpace M]
-  [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
+  [DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless]
@@ -80,8 +84,8 @@ theorem deck_inner
   change g.inner (proj (a • p)) v w = g.inner (proj p) v w
   rw [proj_deckAct]
 
-end UniversalCover
-end Topology
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Topology.Covering.UniversalCover

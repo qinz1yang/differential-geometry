@@ -1,11 +1,61 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CompactGluing
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.Compactness.Paracompact
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 noncomputable section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -13,8 +63,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "Cylinder" => S2 × ℝ
-
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 private def inwardRadius : PartialDiffeomorph IC IC Cylinder Cylinder ∞ where
   toPartialEquiv := {
@@ -55,29 +103,13 @@ private theorem inwardRadialChart_source
   have hhi : ‖z‖ ≤ 1 := mem_closedBall_zero_iff.mp hz.1
   refine ⟨⟨?_, mem_univ _⟩, ?_⟩
   · exact norm_ne_zero_iff.mp (by linarith)
-  · change T.source (sphereDirection v z, 2 * (1 - ‖z‖))
+  · change (sphereDirection v z, 2 * (1 - ‖z‖)) ∈ T.source
     exact hT ⟨mem_univ _, by constructor <;> linarith⟩
 
 private theorem inwardRadialChart_sphere
     (T : PartialDiffeomorph IC (𝓡 3) Cylinder M ∞) (v q : S2) :
     inwardRadialChart T v (q : E3) = T (q, 0) := by
   simpa only [one_smul, sub_self, mul_zero] using inwardRadialChart_apply T v q 1 zero_lt_one
-
-private theorem image_ball_of_image_closedBall
-    (F : E3 ≃ₘ[ℝ] E3) (hF : F '' closedBall (0 : E3) 1 = closedBall (0 : E3) 1) :
-    F '' ball (0 : E3) 1 = ball (0 : E3) 1 := by
-  have h := congrArg interior hF
-  change interior (F.toHomeomorph '' closedBall (0 : E3) 1) = interior (closedBall (0 : E3) 1) at h
-  rw [← F.toHomeomorph.image_interior, interior_closedBall _ one_ne_zero] at h
-  exact h
-
-private theorem image_sphere_of_image_closedBall
-    (F : E3 ≃ₘ[ℝ] E3) (hF : F '' closedBall (0 : E3) 1 = closedBall (0 : E3) 1) :
-    F '' sphere (0 : E3) 1 = sphere (0 : E3) 1 := by
-  have h := congrArg frontier hF
-  change frontier (F.toHomeomorph '' closedBall (0 : E3) 1) = frontier (closedBall (0 : E3) 1) at h
-  rw [← F.toHomeomorph.image_frontier, frontier_closedBall _ one_ne_zero] at h
-  exact h
 
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace E3 Z] [T2Space Z] [CompactSpace Z]
   [T2Space M]
@@ -198,21 +230,29 @@ theorem exists_ball_complement_chart_of_ball_complement_and_cylinder
     rw [mem_sphere_zero_iff_norm] at hHsz
     linarith
   obtain ⟨F, hFball, V, hVo, hSV, hVH, hFH⟩ :=
-    exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph H hHs hHimage hHmap
-  have hFopen := image_ball_of_image_closedBall F hFball
-  have hFsphere := image_sphere_of_image_closedBall F hFball
+    DifferentialGeometry.Topology.Diffeomorph.exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph H hHs hHimage hHmap
+  have hFopen : F '' ball (0 : E3) 1 = ball (0 : E3) 1 := by
+    have h := congrArg interior hFball
+    change interior (F.toHomeomorph '' closedBall (0 : E3) 1) = interior (closedBall (0 : E3) 1) at h
+    rw [← F.toHomeomorph.image_interior, interior_closedBall _ one_ne_zero] at h
+    exact h
+  have hFsphere : F '' sphere (0 : E3) 1 = sphere (0 : E3) 1 := by
+    have h := congrArg frontier hFball
+    change frontier (F.toHomeomorph '' closedBall (0 : E3) 1) = frontier (closedBall (0 : E3) 1) at h
+    rw [← F.toHomeomorph.image_frontier, frontier_closedBall _ one_ne_zero] at h
+    exact h
   let Q := (b.symm.trans F.symm.toPartialDiffeomorph).trans R
   let J : Set Z := (b ∘ F) '' L
   have hJc : IsCompact J := by
     apply hLc.image_of_continuousOn
     exact (b.contMDiffOn_toFun.comp F.contMDiff.contMDiffOn
-      (fun z hz => hb (hFball ▸ mem_image_of_mem F hz.1))).continuousOn
+      (fun z hz => by exact hb (hFball ▸ mem_image_of_mem F hz.1))).continuousOn
   have hJs : J ⊆ Q.source := by
     rintro y ⟨z, hz, rfl⟩
     have hFb : F z ∈ b.source := hb (hFball ▸ mem_image_of_mem F hz.1)
     have hb' : b.symm (b (F z)) = F z := b.left_inv' hFb
     refine ⟨⟨b.map_source hFb, mem_univ _⟩, ?_⟩
-    change R.source (F.symm (b.symm (b (F z))))
+    change F.symm (b.symm (b (F z))) ∈ R.source
     rw [hb', F.symm_apply_apply]
     exact hRL hz
   have hQ (z : E3) (hz : z ∈ L) : Q (b (F z)) = R z := by

@@ -1,15 +1,18 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakDerivative
+
+@[expose] public section
 
 noncomputable section
 
 open Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold Topology
 
-namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+namespace DifferentialGeometry.Analysis.Elliptic.WithBoundary
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Integral.Measure
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -23,12 +26,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
-open DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
-open DifferentialGeometry.Analysis.Sobolev.Chart
-
+open DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction
 
 theorem dirichletLocalWeakPartialLp_dirichletNirenbergTest_expanded
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -55,7 +53,7 @@ theorem dirichletLocalWeakPartialLp_dirichletNirenbergTest_expanded
     DifferentialGeometry.Analysis.Sobolev.diffQuot k h (g : EuStd → ℝ) x +
     2 * η x * fderiv ℝ η x (EuclideanSpace.single j 1) *
       DifferentialGeometry.Analysis.Sobolev.diffQuot k h v x)
-  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u
+  have hv : MemWkp 1 2 v Ω := memWkp_chartInverse q α hΩ hΩc hΩs u
   have hf : MemWkp 1 2 f Ω :=
     (memWkp_nirenbergTestFunction_of_memWkp_local hΩ hv hη hηc k h hηs).mono_set
       (by norm_num) hΩ (subset_univ _)
@@ -73,4 +71,4 @@ theorem dirichletLocalWeakPartialLp_dirichletNirenbergTest_expanded
     ((chosenWeakPartialOrZero_memLp_of_mem hf.memW1p j).locallyIntegrable (by norm_num))
     ((hGp.restrict Ω).locallyIntegrable (by norm_num))
 
-end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+end DifferentialGeometry.Analysis.Elliptic.WithBoundary

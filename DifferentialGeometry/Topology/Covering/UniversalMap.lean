@@ -1,12 +1,16 @@
-import DifferentialGeometry.Topology.Covering.DeckAction
+module
+
+public import DifferentialGeometry.Topology.Covering.DeckAction
+
+@[expose] public section
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-private def mapFun (u : C(X, Y)) (x₀ : X) :
+def mapFun (u : C(X, Y)) (x₀ : X) :
     @UniversalCover X _ ⟨x₀⟩ → @UniversalCover Y _ ⟨u x₀⟩ :=
   fun p => ⟨u p.1, p.2.map u⟩
 
@@ -22,7 +26,7 @@ private theorem mapFun_mem_basicOpen (u : C(X, Y)) (x₀ : X)
   exact (FundamentalGroupoid.map u).map_comp
     (X := ⟨x₀⟩) (Y := ⟨p.1⟩) (Z := ⟨q.1⟩) p.2 (Path.Homotopic.Quotient.mk γ)
 
-private theorem mapFun_continuous (u : C(X, Y)) (x₀ : X) :
+theorem mapFun_continuous (u : C(X, Y)) (x₀ : X) :
     Continuous (mapFun u x₀) := by
   let : Inhabited X := ⟨x₀⟩
   let : Inhabited Y := ⟨u x₀⟩
@@ -63,7 +67,7 @@ theorem map_basePoint (u : C(X, Y)) (x₀ : X) :
   apply heq_of_eq
   rfl
 
-theorem map_smul (u : C(X, Y)) (x₀ : X)
+protected theorem map_smul (u : C(X, Y)) (x₀ : X)
     (g : FundamentalGroup X x₀) (p : @UniversalCover X _ ⟨x₀⟩) :
     letI : MulAction (FundamentalGroup X x₀) (@UniversalCover X _ ⟨x₀⟩) :=
       @deckMulAction X _ ⟨x₀⟩
@@ -79,4 +83,4 @@ theorem map_smul (u : C(X, Y)) (x₀ : X)
   exact (FundamentalGroupoid.map u).map_comp
     (X := ⟨x₀⟩) (Y := ⟨x₀⟩) (Z := ⟨p.1⟩) (FundamentalGroup.toPath g⁻¹) p.2
 
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

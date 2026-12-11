@@ -1,15 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.RiemannianCovering.ArbitraryCurvature
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
-import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicEDist
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RiemannianCovering.ArbitraryCurvature
+public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+
+public section
 
 set_option autoImplicit false
 open Set Metric Filter DifferentialGeometry
 open scoped Manifold ContDiff ENNReal Topology
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Comparison.Toponogov
+open DifferentialGeometry.Geometry.Comparison
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction
 
 universe u
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -42,7 +44,7 @@ theorem exists_pointed_limit_of_ballwise_sectional_lower_bounds
       Real.sinh (2 * (Real.sqrt (max 1 (A (8 * R))) * R)) /
       (Real.sqrt (max 1 (A (8 * R))) * ε)⌉₊) ^ Module.finrank ℝ E, ?_⟩
     intro i
-    obtain ⟨T, hcard, hT, hnet⟩ := exists_closedBall_net_of_arbitrary_sectional_lower_bound
+    obtain ⟨T, hcard, hT, hnet⟩ := RiemannianCovering.exists_closedBall_net_of_arbitrary_sectional_lower_bound
       (g i) (hmetric i) (p i) hR hε (hsec (8 * R) (by positivity) i)
     refine ⟨T, hcard, fun y hy => hT hy, fun x hx => ?_⟩
     obtain ⟨y, hy, hxy⟩ := hnet x hx
@@ -50,7 +52,6 @@ theorem exists_pointed_limit_of_ballwise_sectional_lower_bounds
   obtain ⟨Y, m, q, φ, hφ, hproper, hconv⟩ :=
     exists_pointedGHConverges_of_uniform_finite_nets p hnets
   let _ := m
-  let _ := hproper
   have hcurves := fun i (a b : X (φ i)) (ε : ℝ) (hε : 0 < ε) =>
     DifferentialGeometry.Geometry.Metric.exists_arbitrarily_short_riemannian_curve
       (g (φ i)) (hmetric (φ i)) a b hε
@@ -59,4 +60,4 @@ theorem exists_pointed_limit_of_ballwise_sectional_lower_bounds
       (hconv.arbitrarily_short_curves hcurves),
     hconv.exists_metric_segment_of_source_curves hcurves⟩
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Support
-import DifferentialGeometry.Topology.Manifold.Curve
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Support
+public import DifferentialGeometry.Topology.Manifold.Curve
+
+public section
 
 noncomputable section
 
@@ -36,9 +40,8 @@ theorem IsParallelSet.inner_covariantDerivative_eq_zero_of_fiberInfDist_localMax
   obtain ⟨ε, hε, γ, hγ, hbound, hlaunch⟩ :=
     exists_contMDiff_curve_with_velocity (n := ∞) (by simp) hx v hmax
   have hγ₀ : γ 0 = x := congrArg TotalSpace.proj hlaunch
-  have hvelocity :
-      (mfderiv 𝓘(ℝ, ℝ) I γ 0 ((NormedSpace.fromTangentSpace (0 : ℝ)).symm 1) : E) = v :=
-    congrArg (fun z : TangentBundle I M => (z.2 : E)) hlaunch
+  have hvelocity := congrArg (fun z : TangentBundle I M => (z.2 : E)) hlaunch
+  simp only [] at hvelocity
   have hJ : Icc (-ε) ε ∈ 𝓝 (0 : ℝ) := Icc_mem_nhds (neg_neg_of_pos hε) hε
   have hγd := (hγ.mdifferentiableOn (by simp)) 0 (mem_of_mem_nhds hJ)
   have hσ₀ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) (γ 0) := by
@@ -53,13 +56,8 @@ theorem IsParallelSet.inner_covariantDerivative_eq_zero_of_fiberInfDist_localMax
         (mfderiv 𝓘(ℝ, ℝ) I γ 0 ((NormedSpace.fromTangentSpace (0 : ℝ)).symm 1))) = 0 := by
     have h := hK.inner_derivAlongWithin_eq_zero_of_fiberInfDist_max hcov hmetric
       ⟨neg_neg_of_pos hε, hε⟩ hγ hZ q η hη hηnorm hc (fun t ht => by
-        have hb := hbound ht
-        change fiberInfDist K (⟨γ t, σ (γ t)⟩ : TotalSpace F V) ≤
-          fiberInfDist K (⟨x, σ x⟩ : TotalSpace F V) at hb
-        change fiberInfDist K (⟨γ t, σ (γ t)⟩ : TotalSpace F V) ≤
-          fiberInfDist K (⟨γ 0, σ (γ 0)⟩ : TotalSpace F V)
         rw [hγ₀]
-        exact hb)
+        exact hbound ht)
     rw [cov.derivAlongWithin_section hγd hσ₀, mfderivWithin_of_mem_nhds hJ] at h
     exact h
   rw [hvelocity] at htest
@@ -68,7 +66,6 @@ theorem IsParallelSet.inner_covariantDerivative_eq_zero_of_fiberInfDist_localMax
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 open DifferentialGeometry.Geometry.Connection
-
 
 theorem IsParallelSet.inner_hessian_nonpos_of_fiberInfDist_localMax
     {cov : CovariantDerivative I F V} {K : Set (TotalSpace F V)}
@@ -84,6 +81,7 @@ theorem IsParallelSet.inner_hessian_nonpos_of_fiberInfDist_localMax
     (hmax : IsLocalMax (fun y => fiberInfDist K (⟨y, σ y⟩ : TotalSpace F V)) x)
     (v : TangentSpace I x) :
     inner ℝ ν (cov.hessian base σ x v v) ≤ 0 := by
+  have : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hnear := ((contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by norm_num)).mp hσ).and hmax
   obtain ⟨ε, hε, γ, hγ, hbound, hlaunch⟩ :=
     exists_contMDiff_curve_with_velocity (n := ∞) (by simp) hx v hnear
@@ -116,8 +114,6 @@ theorem IsParallelSet.inner_hessian_nonpos_of_fiberInfDist_localMax
       hcov hmetric hx₀ (hσ₀.mdifferentiableAt (by simp)) q η hη hηnorm hc hmax₀
     have hsecond := hK.inner_second_derivAlongWithin_nonpos_of_fiberInfDist_max hcov hmetric
       ⟨neg_neg_of_pos hε, hε⟩ hγ hZ q η hη hηnorm hc (fun t ht => by
-        change fiberInfDist K (⟨γ t, σ (γ t)⟩ : TotalSpace F V) ≤
-          fiberInfDist K (⟨γ 0, σ (γ 0)⟩ : TotalSpace F V)
         rw [hγ₀]
         exact (hbound ht).2)
     rw [cov.derivAlongWithin_derivAlongWithin_section hcov base hJ hγat hσ₀,
@@ -141,9 +137,8 @@ theorem IsParallelSet.inner_rawBundleConnLap_nonpos_of_fiberInfDist_localMax
     inner ℝ ν (rawBundleConnLap g cov σ x) ≤ 0 := by
   rw [rawBundleConnLap_eq_sum_hessian_of_contMDiffAt g cov hcov hσ, inner_sum]
   exact Finset.sum_nonpos (fun _ _ =>
-    hK.inner_hessian_nonpos_of_fiberInfDist_localMax hcov hmetric (LeviCivita g) hx hσ p ν hν hνnorm
+    hK.inner_hessian_nonpos_of_fiberInfDist_localMax hcov hmetric (DifferentialGeometry.Geometry.Connection.leviCivitaConnection g) hx hσ p ν hν hνnorm
       hcontact hmax _)
-
 
 theorem IsParallelSet.exists_projection_support_of_fiberInfDist_localMax
     {cov : CovariantDerivative I F V} {K : Set (TotalSpace F V)}
@@ -168,7 +163,7 @@ theorem IsParallelSet.exists_projection_support_of_fiberInfDist_localMax
       rw [fiberInfDist, not_nonempty_iff_eq_empty.mp h, Metric.infDist_empty]
     exact hpos.ne' hz
   let _ : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  let _ : CompleteSpace (V x) := FiniteDimensional.complete ℝ (V x)
+  let _ : CompleteSpace (V x) := FiniteDimensional.completeSpace ℝ (V x)
   obtain ⟨p, ⟨hp, hmin⟩, _⟩ :=
     existsUnique_norm_sub_eq_infDist hne hclosed.isComplete hconvex (σ x)
   let r := fiberInfDist K (⟨x, σ x⟩ : TotalSpace F V)

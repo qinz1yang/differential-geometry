@@ -1,14 +1,17 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
-import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
-import DifferentialGeometry.Analysis.ODE.HyperbolicSupport
+module
+
+public import DifferentialGeometry.Analysis.ODE.HyperbolicSupport
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
+
+public section
 
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
@@ -18,8 +21,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -57,18 +60,18 @@ private theorem hyperbolicComparisonCosine_shorten_first
     rcases le_total 0 s with hs | hs
     · exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top (by
         simpa only [intrinsicGeodesic_zero, hu, Real.sqrt_one, one_mul, sub_zero] using
-          intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm o u hs)
+          Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm o u hs)
     · rw [riemannianEDist_comm]
       exact ne_top_of_le_ne_top ENNReal.ofReal_ne_top (by
         simpa only [intrinsicGeodesic_zero, hu, Real.sqrt_one, one_mul] using
-          intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm o u hs)
+          Exponential.intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm o u hs)
   have hdist : Continuous (fun s => (riemannianEDist I p (gamma s)).toReal) := by
     apply continuous_iff_continuousAt.mpr
     intro s
     apply (ENNReal.continuousAt_toReal (hfin s)).comp
       (f := fun t : ℝ => riemannianEDist I p (gamma t))
     simpa only [Function.comp_def, riemannianEDist_comm] using
-      ((continuous_riemannianEDist_to (I := I) p).comp
+      ((Exponential.continuous_riemannianEDist_to (I := I) p).comp
         (intrinsicGeodesic_contMDiff (I := I) g hEnorm o u).continuous).continuousAt
   have hf : ContinuousOn f (Icc 0 a2) :=
     (Real.continuous_cosh.comp (continuous_const.mul hdist)).continuousOn

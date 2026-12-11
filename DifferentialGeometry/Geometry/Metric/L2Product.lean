@@ -1,9 +1,14 @@
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,6 +24,16 @@ theorem prod_dist_sq_eq_add_sq (a b : WithLp 2 (E × Y)) :
     rw [prod_dist_eq_add (by norm_num : 0 < (2 : ENNReal).toReal)]
     norm_num [Real.sqrt_eq_rpow, Real.rpow_two]
   rw [h, Real.sq_sqrt (by positivity)]
+
+theorem prod_dist_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R : ℝ}
+    (hR : 0 < R) (a b : E) (s t : ℝ) :
+    dist (toLp 2 ((R * s) • a, R * s)) (toLp 2 ((R * t) • b, R * t)) =
+      R * dist (toLp 2 (s • a, s)) (toLp 2 (t • b, t)) := by
+  have h : ∀ (u : ℝ) (c : E),
+      toLp 2 ((R * u) • c, R * u) = R • toLp 2 (u • c, u) := by
+    intro u c
+    rw [← WithLp.toLp_smul, Prod.smul_mk, smul_smul, smul_eq_mul]
+  rw [h, h, dist_smul₀, Real.norm_eq_abs, abs_of_pos hR]
 
 theorem isometry_prodMk_left (u : E) : Isometry (fun y : Y => toLp 2 (u, y)) := by
   apply Isometry.of_dist_eq
@@ -70,20 +85,18 @@ noncomputable def l2ProductSlice (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) :
     intro a b
     exact e.symm.dist_eq _ _ |>.trans ((WithLp.isometry_prodMk_left u).dist_eq a b)
 
-theorem isClosed_l2ProductSlice (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) :
-    IsClosed {x : X | (e x).fst = u} :=
-  isClosed_eq ((WithLp.continuous_fst 2 E Y).comp e.continuous) continuous_const
-
 theorem completeSpace_l2_product_factor [CompleteSpace X]
     (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) : CompleteSpace Y := by
   let : CompleteSpace {x : X // (e x).fst = u} :=
-    (isClosed_l2ProductSlice e u).completeSpace_coe
+    (isClosed_eq ((WithLp.continuous_fst 2 E Y).comp e.continuous)
+      continuous_const).completeSpace_coe
   exact (e.l2ProductSlice u).completeSpace
 
 theorem properSpace_l2_product_factor [ProperSpace X]
     (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) : ProperSpace Y := by
   let : ProperSpace {x : X // (e x).fst = u} :=
-    ProperSpace.of_isClosed (isClosed_l2ProductSlice e u)
+    ProperSpace.of_isClosed
+      (isClosed_eq ((WithLp.continuous_fst 2 E Y).comp e.continuous) continuous_const)
   refine ⟨fun y r => ?_⟩
   have he := e.l2ProductSlice u
   have h : Metric.closedBall y r = he ⁻¹' Metric.closedBall (he y) r := by
@@ -93,3 +106,106 @@ theorem properSpace_l2_product_factor [ProperSpace X]
   exact he.toHomeomorph.isCompact_preimage.mpr (isCompact_closedBall _ _)
 
 end IsometryEquiv
+
+namespace DifferentialGeometry.Geometry.Metric
+
+section Congr
+
+variable {A A' Z Z' : Type*} [MetricSpace A] [MetricSpace A'] [MetricSpace Z] [MetricSpace Z']
+
+def prodCongrLeft (e : A ≃ᵢ A') : WithLp 2 (A × Z) ≃ᵢ WithLp 2 (A' × Z) where
+  toFun w := WithLp.toLp 2 (e w.fst, w.snd)
+  invFun w := WithLp.toLp 2 (e.symm w.fst, w.snd)
+  left_inv w := by
+    simp only [IsometryEquiv.symm_apply_apply, WithLp.toLp_fst, WithLp.toLp_snd]
+    rfl
+  right_inv w := by
+    simp only [IsometryEquiv.apply_symm_apply, WithLp.toLp_fst, WithLp.toLp_snd]
+    rfl
+  isometry_toFun := by
+    refine Isometry.of_dist_eq fun v w => ?_
+    refine (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ?_
+    rw [WithLp.prod_dist_sq_eq_add_sq, WithLp.prod_dist_sq_eq_add_sq]
+    simp only [WithLp.toLp_fst, WithLp.toLp_snd, e.dist_eq]
+
+theorem prodCongrLeft_apply (e : A ≃ᵢ A') (a : A) (z : Z) :
+    prodCongrLeft e (WithLp.toLp 2 (a, z)) = WithLp.toLp 2 (e a, z) := rfl
+
+def prodCongrRight (e : Z ≃ᵢ Z') : WithLp 2 (A × Z) ≃ᵢ WithLp 2 (A × Z') where
+  toFun w := WithLp.toLp 2 (w.fst, e w.snd)
+  invFun w := WithLp.toLp 2 (w.fst, e.symm w.snd)
+  left_inv w := by
+    simp only [IsometryEquiv.symm_apply_apply, WithLp.toLp_fst, WithLp.toLp_snd]
+    rfl
+  right_inv w := by
+    simp only [IsometryEquiv.apply_symm_apply, WithLp.toLp_fst, WithLp.toLp_snd]
+    rfl
+  isometry_toFun := by
+    refine Isometry.of_dist_eq fun v w => ?_
+    refine (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ?_
+    rw [WithLp.prod_dist_sq_eq_add_sq, WithLp.prod_dist_sq_eq_add_sq]
+    simp only [WithLp.toLp_fst, WithLp.toLp_snd, e.dist_eq]
+
+theorem prodCongrRight_apply (e : Z ≃ᵢ Z') (a : A) (z : Z) :
+    prodCongrRight (A := A) e (WithLp.toLp 2 (a, z)) = WithLp.toLp 2 (a, e z) := rfl
+
+end Congr
+
+section Assoc
+
+variable {A B Z : Type*} [MetricSpace A] [MetricSpace B] [MetricSpace Z]
+
+def prodAssocIso :
+    WithLp 2 (WithLp 2 (A × B) × Z) ≃ᵢ WithLp 2 (A × WithLp 2 (B × Z)) where
+  toFun w := WithLp.toLp 2 (w.fst.fst, WithLp.toLp 2 (w.fst.snd, w.snd))
+  invFun w := WithLp.toLp 2 (WithLp.toLp 2 (w.fst, w.snd.fst), w.snd.snd)
+  left_inv w := rfl
+  right_inv w := rfl
+  isometry_toFun := by
+    refine Isometry.of_dist_eq fun v w => ?_
+    refine (sq_eq_sq₀ dist_nonneg dist_nonneg).mp ?_
+    have h1 := WithLp.prod_dist_sq_eq_add_sq v w
+    have h2 := WithLp.prod_dist_sq_eq_add_sq v.fst w.fst
+    have h3 := WithLp.prod_dist_sq_eq_add_sq
+      (WithLp.toLp 2 (v.fst.fst, WithLp.toLp 2 (v.fst.snd, v.snd)) :
+        WithLp 2 (A × WithLp 2 (B × Z)))
+      (WithLp.toLp 2 (w.fst.fst, WithLp.toLp 2 (w.fst.snd, w.snd)))
+    have h4 := WithLp.prod_dist_sq_eq_add_sq
+      (WithLp.toLp 2 (v.fst.snd, v.snd) : WithLp 2 (B × Z))
+      (WithLp.toLp 2 (w.fst.snd, w.snd))
+    simp only [WithLp.toLp_fst, WithLp.toLp_snd] at h3 h4
+    rw [h3, h4, h1, h2]
+    ring
+
+end Assoc
+
+section RealLine
+
+noncomputable def realEuclideanOneIso : ℝ ≃ᵢ EuclideanSpace ℝ (Fin 1) where
+  toFun x := !₂[x]
+  invFun v := v 0
+  left_inv x := by simp
+  right_inv v := by
+    ext i
+    fin_cases i
+    simp
+  isometry_toFun := by
+    refine Isometry.of_dist_eq fun x y => ?_
+    rw [EuclideanSpace.dist_eq]
+    simp [Real.sqrt_sq_eq_abs, Real.dist_eq]
+
+theorem realEuclideanOneIso_apply (x : ℝ) : realEuclideanOneIso x = !₂[x] := rfl
+
+end RealLine
+
+theorem dist_toLp_le_add {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+    (x y : WithLp 2 (α × β)) : dist x y ≤ dist x.fst y.fst + dist x.snd y.snd := by
+  rw [WithLp.prod_dist_eq_add (by norm_num)]
+  have h2 : (2 : ENNReal).toReal = 2 := by norm_num
+  rw [h2]
+  have ha := dist_nonneg (x := x.fst) (y := y.fst)
+  have hb := dist_nonneg (x := x.snd) (y := y.snd)
+  rw [← Real.sqrt_eq_rpow, Real.rpow_two, Real.rpow_two, Real.sqrt_le_left (by positivity)]
+  nlinarith
+
+end DifferentialGeometry.Geometry.Metric

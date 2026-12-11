@@ -1,16 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman
+namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter MeasureTheory Set
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 
 universe u uE uH
 
@@ -21,13 +24,13 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M]
-variable {D : RealTimeInterval}
+variable {D : Analysis.TimeInterval.RealTimeInterval}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_cont
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (alpha : Real → M)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
     (halpha : ContinuousOn alpha (Set.uIcc a b)) :
@@ -51,8 +54,8 @@ theorem lScalar_cont
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_int
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (alpha : Real → M)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
     (halpha : ContinuousOn alpha (Set.uIcc a b)) :
@@ -64,8 +67,8 @@ theorem lScalar_int
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_lower_compact
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real)
     (ht : ∀ s ∈ Set.uIcc a b, T - s ^ 2 ∈ D.carrier)
     (K : Set M) (hK : IsCompact K) :
@@ -97,8 +100,8 @@ theorem lScalar_lower_compact
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [CompactSpace M] in
 theorem lScalar_tendsto_compact
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier)
     (K : Set M) (hK : IsCompact K)
@@ -176,8 +179,8 @@ theorem lScalar_tendsto_compact
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] in
 theorem lScalar_tendsto
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : ScalarSTContOn (I := I) (M := M) S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : ScalarContinuousOn (I := I) (M := M) S D)
     (T a b : Real) (hab : a ≤ b)
     (ht : ∀ s ∈ Set.Icc a b, T - s ^ 2 ∈ D.carrier)
     (alpha : Nat → Real → M) (alphaLim : Real → M)
@@ -251,6 +254,6 @@ theorem lScalar_tendsto
         exact h
       simpa only [P] using tendsto_const_nhds.mul hscalarAt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman
+end DifferentialGeometry.RicciFlow.Perelman
 
 end

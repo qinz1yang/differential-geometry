@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Diffeomorph.Radial
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Handle.Embedding
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Radial
+public import DifferentialGeometry.Topology.Handle.Embedding
+
+public section
 
 open scoped ContDiff Manifold
 

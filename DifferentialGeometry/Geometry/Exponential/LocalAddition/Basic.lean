@@ -1,20 +1,21 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Bundle.FiberBundleHausdorff
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+module
 
-open DifferentialGeometry.Geometry.Curvature
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+
+@[expose] public section
+
 
 noncomputable section
 
 open Bundle Manifold Set TopologicalSpace
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry
-namespace Geometry
-namespace Riemannian
-namespace Exponential
-namespace LocalAddition
+namespace DifferentialGeometry.Geometry.Exponential.LocalAddition
+
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -32,17 +33,17 @@ noncomputable def connectedComponentMetric
 
 section
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-@[reducible] private noncomputable def connectedComponentRiemannianBundle
+@[reducible] noncomputable def connectedComponentRiemannianBundle
     (g : SmoothRiemannianMetric I M) (p : M) :
     RiemannianBundle
       (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
   ⟨(connectedComponentMetric (I := I) g p).toRiemannianMetric⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem connectedComponentContinuousRiemannianBundle
+theorem connectedComponentContinuousRiemannianBundle
     (g : SmoothRiemannianMetric I M) (p : M) :
     letI : RiemannianBundle
         (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
@@ -57,7 +58,7 @@ private theorem connectedComponentContinuousRiemannianBundle
       (connectedComponentMetric (I := I) g p).contMDiff.continuous,
       fun _ _ _ => rfl⟩
 
-@[reducible] private noncomputable def connectedComponentPseudoEMetricSpace
+@[reducible] noncomputable def connectedComponentPseudoEMetricSpace
     (g : SmoothRiemannianMetric I M) (p : M) :
     letI : RiemannianBundle
         (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
@@ -73,7 +74,7 @@ private theorem connectedComponentContinuousRiemannianBundle
   exact PseudoEMetricSpace.ofRiemannianMetric I (connectedComponentOpen (I := I) p)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem connectedComponentIsRiemannianManifold
+theorem connectedComponentIsRiemannianManifold
     (g : SmoothRiemannianMetric I M) (p : M) :
     letI : RiemannianBundle
         (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
@@ -90,12 +91,12 @@ private theorem connectedComponentIsRiemannianManifold
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
-private theorem connectedComponent_isMetricNorm
+theorem connectedComponent_isMetricNorm
     (g : SmoothRiemannianMetric I M) (p : M) :
     letI : RiemannianBundle
         (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
       connectedComponentRiemannianBundle (I := I) g p
-    IsMetricNorm (I := I) (M := connectedComponentOpen (I := I) p)
+    DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.IsMetricNorm (I := I) (M := connectedComponentOpen (I := I) p)
       (connectedComponentMetric (I := I) g p) := by
   let : RiemannianBundle
       (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
@@ -120,7 +121,7 @@ noncomputable def connectedComponentDiagonalExponential
     connectedComponentPseudoEMetricSpace (I := I) g p
   letI : IsRiemannianManifold I (connectedComponentOpen (I := I) p) :=
     connectedComponentIsRiemannianManifold (I := I) g p
-  exact diagExp (I := I) (connectedComponentMetric (I := I) g p)
+  exact Variation.Smoothness.diagExp (I := I) (connectedComponentMetric (I := I) g p)
     (connectedComponent_isMetricNorm (I := I) g p)
 
 end
@@ -134,8 +135,8 @@ noncomputable def localAdditionCoordinateMap
     connectedComponentDiagonalExponential (I := I) g p ∘
     (extChartAt I.tangent z).symm
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 @[simp] theorem connectedComponentDiagonalExponential_zero
     (g : SmoothRiemannianMetric I M) (p : M) :
     connectedComponentDiagonalExponential (I := I) g p
@@ -155,17 +156,17 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
     connectedComponentPseudoEMetricSpace (I := I) g p
   let : IsRiemannianManifold I (connectedComponentOpen (I := I) p) :=
     connectedComponentIsRiemannianManifold (I := I) g p
-  change diagExp (I := I) (connectedComponentMetric (I := I) g p)
+  change Variation.Smoothness.diagExp (I := I) (connectedComponentMetric (I := I) g p)
       (connectedComponent_isMetricNorm (I := I) g p)
       (⟨connectedComponentPoint (I := I) p, (0 : E)⟩ :
         TangentBundle I (connectedComponentOpen (I := I) p)) = _
-  rw [diagExp_apply]
+  rw [Variation.diagExp_apply]
   exact Prod.ext rfl
     (expMapIntrinsic_zero (I := I) (connectedComponentMetric (I := I) g p)
       (connectedComponent_isMetricNorm (I := I) g p) (connectedComponentPoint (I := I) p))
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem connectedComponentDiagonalExponential_contMDiffAt_zero
     (g : SmoothRiemannianMetric I M) (p : M) (n : ℕ) :
     ContMDiffAt I.tangent (I.prod I) (n : ℕ∞)
@@ -186,16 +187,16 @@ theorem connectedComponentDiagonalExponential_contMDiffAt_zero
   let : IsRiemannianManifold I (connectedComponentOpen (I := I) p) :=
     connectedComponentIsRiemannianManifold (I := I) g p
   change ContMDiffAt I.tangent (I.prod I) (n : ℕ∞)
-    (diagExp (I := I) (connectedComponentMetric (I := I) g p)
+    (Variation.Smoothness.diagExp (I := I) (connectedComponentMetric (I := I) g p)
       (connectedComponent_isMetricNorm (I := I) g p))
     (⟨connectedComponentPoint (I := I) p, (0 : E)⟩ :
       TangentBundle I (connectedComponentOpen (I := I) p))
-  exact diagExp_contMDiffAt_zero (I := I)
+  exact Variation.diagExp_contMDiffAt_zero (I := I)
     (connectedComponentMetric (I := I) g p) (connectedComponent_isMetricNorm (I := I) g p)
     (connectedComponentPoint (I := I) p) n
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem localAdditionCoordinateMap_hasFDerivAt
     (g : SmoothRiemannianMetric I M) (p : M) (n : ℕ) (hn : 1 ≤ n) :
     HasFDerivAt (localAdditionCoordinateMap (I := I) g p)
@@ -218,13 +219,13 @@ theorem localAdditionCoordinateMap_hasFDerivAt
     connectedComponentPseudoEMetricSpace (I := I) g p
   let : IsRiemannianManifold I (connectedComponentOpen (I := I) p) :=
     connectedComponentIsRiemannianManifold (I := I) g p
-  have h := diagExp_hasFDerivAt_zero_linearEquiv (I := I)
+  have h := DiagonalExponential.diagExp_hasFDerivAt_zero_linearEquiv (I := I)
     (connectedComponentMetric (I := I) g p) (connectedComponent_isMetricNorm (I := I) g p)
     (connectedComponentPoint (I := I) p) n hn
   exact h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ ↦ rfl)
 
-end LocalAddition
-end Exponential
-end Riemannian
-end Geometry
-end DifferentialGeometry
+
+
+
+
+end DifferentialGeometry.Geometry.Exponential.LocalAddition

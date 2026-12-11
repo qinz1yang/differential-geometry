@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallHomology
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallHomology
+
+@[expose] public section
 
 /-! # Actual subspace chains included in the original small complex -/
 

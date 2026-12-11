@@ -1,11 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+
+public section
 
 noncomputable section
 
 open Filter Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Geometry.Metric.Family
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -15,7 +19,7 @@ theorem eventually_metric_comparison_on_compact
     [T2Space M] (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ}
     (hg : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 J
-      (fun t x => Tensor0SBundle.metricTensorField (I := I) (g t) x))
+      (fun t x => Connection.MetricCompatibility.Tensor.metricTensorField (I := I) (g t) x))
     {t₀ : ℝ} (ht₀ : t₀ ∈ J) {K : Set M} (hK : IsCompact K)
     {c C : ℝ} (hc : c < 1) (hC : 1 < C) :
     ∀ᶠ t in nhdsWithin t₀ J, ∀ x ∈ K, ∀ v : TangentSpace I x,
@@ -30,7 +34,7 @@ theorem eventually_metric_comparison_on_compact
     have hpull : Continuous (fun p : J × U => (p.1, p.2.1)) :=
       continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
     have hcomp := hq.comp hpull
-    simpa only [f, quad02, Tensor0SBundle.metricTensorField_apply, Function.comp_def] using hcomp
+    simpa only [f, tensorQuadraticForm, Connection.MetricCompatibility.Tensor.metricTensorField_apply, Function.comp_def] using hcomp
   have he : ∀ᶠ t : J in nhds ⟨t₀, ht₀⟩, ∀ p ∈ S, c < f (t, p) ∧ f (t, p) < C := by
     apply hS.eventually_forall_of_forall_eventually
     intro p hp
@@ -68,4 +72,4 @@ theorem eventually_metric_comparison_on_compact
   · have h := mul_le_mul_of_nonneg_right hbounds.2.le (mul_self_nonneg s)
     rwa [heq, hss] at h
 
-end DifferentialGeometry.Geometry.Curvature
+end DifferentialGeometry.Geometry.Metric.Family

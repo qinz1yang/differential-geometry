@@ -1,12 +1,15 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Differentiability
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor03.Differentiability
+
+@[expose] public section
+
 
 noncomputable section
 
-
 open Bundle Manifold Set FiberBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -17,83 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
-
-noncomputable local instance tensorialityModelDualNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityModelDualNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tensorialityModelBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityModelBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tensorialityModelTrilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityModelTrilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tensorialityTangentDualNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityTangentDualNormedSpace (x : M) :
-    NormedSpace ℝ (TangentSpace I x →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance tensorialityTangentDualSMulCommClass (x : M) :
-    SMulCommClass ℝ ℝ (TangentSpace I x →L[ℝ] ℝ) where
-  smul_comm a b f := by
-    ext v
-    change a * (b * f v) = b * (a * f v)
-    ring
-
-noncomputable local instance tensorialityTangentBilinearNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityTangentBilinearNormedSpace (x : M) :
-    NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toNormedSpace ℝ ℝ (TangentSpace I x)
-    (TangentSpace I x →L[ℝ] ℝ) _ _ _ _ _ _ (RingHom.id ℝ) _ ℝ _
-      (tensorialityTangentDualNormedSpace (I := I) x)
-        (tensorialityTangentDualSMulCommClass (I := I) x)
-
-local instance tensorialityTangentBilinearSMulCommClass (x : M) :
-    SMulCommClass ℝ ℝ
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) where
-  smul_comm a b f := by
-    ext v w
-    change a * (b * f v w) = b * (a * f v w)
-    ring
-
-noncomputable local instance tensorialityTangentTrilinearNormedAddCommGroup (x : M) :
-    NormedAddCommGroup
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ (TangentSpace I x)
-    (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-      _ (tensorialityTangentBilinearNormedAddCommGroup (I := I) x) _ _ _
-        (tensorialityTangentBilinearNormedSpace (I := I) x) (RingHom.id ℝ) _
-
-noncomputable local instance tensorialityTangentTrilinearNormedSpace (x : M) :
-    NormedSpace ℝ
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toNormedSpace ℝ ℝ (TangentSpace I x)
-    (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-      _ (tensorialityTangentBilinearNormedAddCommGroup (I := I) x).toSeminormedAddCommGroup
-        _ _ _ (tensorialityTangentBilinearNormedSpace (I := I) x) (RingHom.id ℝ) _ ℝ _
-          (tensorialityTangentBilinearNormedSpace (I := I) x)
-            (tensorialityTangentBilinearSMulCommClass (I := I) x)
 
 variable {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
 
@@ -343,7 +269,7 @@ lemma tensor03Scalar_tensorialAt_W
     simp only [add_apply, ContinuousLinearMap.map_add]
     abel
 
-private noncomputable def tensor03TrilinAt
+noncomputable def tensor03TrilinAt
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     {x : M} (hT : MDiffAtTensor03 T x) (v : TangentSpace I x) :
@@ -371,7 +297,7 @@ private lemma tensor03TrilinAt_apply_extend
   unfold tensor03TrilinAt
   exact mkHom₃_apply _ _ _ hY hZ hW
 
-private noncomputable def tensor03XSlot
+noncomputable def tensor03XSlot
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     {x : M} (hT : MDiffAtTensor03 T x) :

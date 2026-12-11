@@ -1,10 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
-import DifferentialGeometry.Topology.Covering.DeckGroup
-import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
-import DifferentialGeometry.Topology.StandardModel
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Cover
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+public import DifferentialGeometry.Topology.Manifold.ModelChange.StandardModel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -14,6 +16,7 @@ noncomputable section
 
 open Bundle Metric
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -26,11 +29,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
-
-private instance roundSphereFinFact (n : ℕ) :
-    Fact (Module.finrank ℝ
-      (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
-  ⟨by rw [finrank_euclideanSpace_fin]⟩
 
 theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvature
     {n : ℕ} (hn : 1 < n)
@@ -64,7 +62,7 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) := by
     exact ContinuousLinearEquiv.ofFinrankEq (by
       rw [hdim, finrank_euclideanSpace_fin])
-  let S := Topology.standardModelCopy (I := I) (M := M) e
+  let S := DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := M) e
   let : CompactSpace S.Q := S.equiv.toHomeomorph.compactSpace
   let : ConnectedSpace S.Q :=
     S.equiv.surjective.connectedSpace S.equiv.continuous
@@ -72,14 +70,14 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
   let : LocallyPathConnectedSpace S.Q :=
     ChartedSpace.locallyPathConnectedSpace
       (EuclideanSpace ℝ (Fin n)) S.Q
-  let : Riemannian.Topology.SemilocallySimplyConnectedSpace S.Q :=
-    Riemannian.Topology.manifold_semilocallySimplyConnectedSpace
+  let : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace S.Q :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace
       (I := 𝓡 n) (M := S.Q)
   let : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
     rw [finrank_euclideanSpace_fin]
     infer_instance
   let gQ : SmoothRiemannianMetric (𝓡 n) S.Q :=
-    Diffeomorph.pullbackMetricCross (I := 𝓡 n) (J := I) g S.equiv.symm
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (I := 𝓡 n) (J := I) g S.equiv.symm
   have hsecQ :
       ∀ x : S.Q, ∀ X Y : TangentSpace (𝓡 n) x,
         metricRm04StandardAt (I := 𝓡 n) (M := S.Q) gQ x X Y Y X =
@@ -88,9 +86,9 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
     intro x X Y
     rw [metricRm04Standard_pullbackCross g S.equiv.symm x X Y Y X,
       hsec,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X X,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x Y Y,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X Y]
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X X,
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x Y Y,
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X Y]
   let i0 : Fin (n + 1) := ⟨0, by omega⟩
   let i1 : Fin (n + 1) := ⟨1, by omega⟩
   let p : sphere
@@ -112,13 +110,13 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
     hn gQ c hc hsecQ p q hpq hqneg
   let proj : sphere
       (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 → S.Q :=
-    Riemannian.Topology.UniversalCover.proj ∘ d
+    DifferentialGeometry.Topology.Covering.UniversalCover.proj ∘ d
   let cover : sphere
       (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 → M :=
     S.equiv.symm ∘ proj
   have hprojSurj : Function.Surjective
-      (Riemannian.Topology.UniversalCover.proj :
-        Riemannian.Topology.UniversalCover S.Q → S.Q) := by
+      (DifferentialGeometry.Topology.Covering.UniversalCover.proj :
+        DifferentialGeometry.Topology.Covering.UniversalCover S.Q → S.Q) := by
     let : PathConnectedSpace S.Q :=
       PathConnectedSpace.of_locallyPathConnectedSpace
     intro x
@@ -126,18 +124,18 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
       PathConnectedSpace.somePath default x
     exact ⟨⟨x, Path.Homotopic.Quotient.mk gamma⟩, rfl⟩
   have hprojCont : ContMDiff (𝓡 n) (𝓡 n) ∞ proj :=
-    (Riemannian.Topology.UniversalCover.proj_contMDiff
+    (DifferentialGeometry.Topology.Covering.UniversalCover.proj_contMDiff
       (I := 𝓡 n) (M := S.Q)).comp d.contMDiff
   have hprojLocal : IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ proj :=
     isLocalDiffeomorph_comp
-      (Riemannian.Topology.UniversalCover.proj_localDiffeo
+      (DifferentialGeometry.Topology.Covering.UniversalCover.proj_localDiffeo
         (I := 𝓡 n) (M := S.Q)) d.isLocalDiffeomorph
   have hcoverLocal : IsLocalDiffeomorph (𝓡 n) I ∞ cover :=
     isLocalDiffeomorph_comp S.equiv.symm.isLocalDiffeomorph hprojLocal
   have hcoverSurj : Function.Surjective cover :=
     S.equiv.symm.surjective.comp (hprojSurj.comp d.surjective)
   have hcovering : IsCoveringMap cover :=
-    hcoverLocal.isLocalHomeomorph.covering_compact
+    isLocalHomeomorph_iff_isCoveringMap.mp hcoverLocal.isLocalHomeomorph
   have hrank : 1 < Module.rank ℝ
       (EuclideanSpace ℝ (Fin (n + 1))) :=
     Module.one_lt_rank_of_one_lt_finrank (by
@@ -153,22 +151,22 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
       apply S.equiv.symm.injective
       exact hxy
     obtain ⟨a, ha⟩ :=
-      (Riemannian.Topology.UniversalCover.proj_eq_iff_smul (d y) (d x)).mp
+      (DifferentialGeometry.Topology.Covering.UniversalCover.proj_eq_iff_smul (d y) (d x)).mp
         hproj.symm
     let phi : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
         ≃ₘ⟮𝓡 n, 𝓡 n⟯ sphere
           (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 :=
-      (d.trans (Riemannian.Topology.UniversalCover.deckDiffeo
+      (d.trans (DifferentialGeometry.Topology.Covering.UniversalCover.deckDiffeo
         (I := 𝓡 n) a)).trans d.symm
     have hphiCover (z : sphere
         (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
         cover (phi z) = cover z := by
-      change S.equiv.symm (Riemannian.Topology.UniversalCover.proj (d (phi z))) =
-        S.equiv.symm (Riemannian.Topology.UniversalCover.proj (d z))
+      change S.equiv.symm (DifferentialGeometry.Topology.Covering.UniversalCover.proj (d (phi z))) =
+        S.equiv.symm (DifferentialGeometry.Topology.Covering.UniversalCover.proj (d z))
       simp only [phi, Diffeomorph.coe_trans, Function.comp_apply,
         Diffeomorph.apply_symm_apply]
       exact congrArg S.equiv.symm
-        (Riemannian.Topology.UniversalCover.proj_deckAct a (d z))
+        (DifferentialGeometry.Topology.Covering.UniversalCover.proj_deckAct a (d z))
     let gamma : coveringDeckGroup cover :=
       ⟨phi.toEquiv, phi.contMDiff.continuous,
         phi.symm.contMDiff.continuous, hphiCover⟩
@@ -185,12 +183,12 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
   have hprojDeriv (u : TangentSpace (𝓡 n) x) :
       mfderiv (𝓡 n) (𝓡 n) proj x u =
         mfderiv (𝓡 n) (𝓡 n) d x u := by
-    rw [show proj = Riemannian.Topology.UniversalCover.proj ∘ d from rfl,
+    rw [show proj = DifferentialGeometry.Topology.Covering.UniversalCover.proj ∘ d from rfl,
       mfderiv_comp_apply x
-        ((Riemannian.Topology.UniversalCover.proj_contMDiff
+        ((DifferentialGeometry.Topology.Covering.UniversalCover.proj_contMDiff
           (I := 𝓡 n) (M := S.Q)).mdifferentiableAt (by simp))
         (d.contMDiff.mdifferentiableAt (by simp)),
-      (Riemannian.Topology.UniversalCover.hasMFDerivAt_proj
+      (DifferentialGeometry.Topology.Covering.UniversalCover.proj_hasMFDerivAt_id
         (I := 𝓡 n) (M := S.Q) (d x)).mfderiv]
     rfl
   have hcoverDeriv (u : TangentSpace (𝓡 n) x) :
@@ -207,9 +205,9 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
         (mfderiv (𝓡 n) (𝓡 n) proj x v))
       (mfderiv (𝓡 n) I S.equiv.symm (proj x)
         (mfderiv (𝓡 n) (𝓡 n) proj x w)) = _
-  rw [← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm (proj x)]
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm (proj x)]
   rw [hprojDeriv v, hprojDeriv w]
-  change (Riemannian.Topology.UniversalCover.liftedMetric
+  change (DifferentialGeometry.Topology.Covering.UniversalCover.liftedMetric
       (I := 𝓡 n) (scaleMetric c hc gQ)).inner (d x)
         (mfderiv (𝓡 n) (𝓡 n) d x v)
         (mfderiv (𝓡 n) (𝓡 n) d x w) = _
@@ -311,7 +309,7 @@ noncomputable def roundSphereQuotientOfConstantPositiveSectionalCurvature
   let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) := by
     exact ContinuousLinearEquiv.ofFinrankEq (by
       rw [hdim, finrank_euclideanSpace_fin])
-  let S := Topology.standardModelCopy (I := I) (M := M) e
+  let S := DifferentialGeometry.Topology.Manifold.ModelChange.standardModelCopy (I := I) (M := M) e
   letI : CompactSpace S.Q := S.equiv.toHomeomorph.compactSpace
   letI : ConnectedSpace S.Q :=
     S.equiv.surjective.connectedSpace S.equiv.continuous
@@ -320,15 +318,15 @@ noncomputable def roundSphereQuotientOfConstantPositiveSectionalCurvature
   letI : LocallyPathConnectedSpace S.Q :=
     ChartedSpace.locallyPathConnectedSpace
       (EuclideanSpace ℝ (Fin n)) S.Q
-  letI : Riemannian.Topology.SemilocallySimplyConnectedSpace S.Q :=
-    Riemannian.Topology.manifold_semilocallySimplyConnectedSpace
+  letI : DifferentialGeometry.Topology.Covering.SemilocallySimplyConnectedSpace S.Q :=
+    DifferentialGeometry.Topology.Covering.manifold_semilocallySimplyConnectedSpace
       (I := 𝓡 n) (M := S.Q)
   letI : NeZero
       (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
     rw [finrank_euclideanSpace_fin]
     infer_instance
   let gQ : SmoothRiemannianMetric (𝓡 n) S.Q :=
-    Diffeomorph.pullbackMetricCross
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
       (I := 𝓡 n) (J := I) g S.equiv.symm
   have hsecQ :
       ∀ x : S.Q, ∀ X Y : TangentSpace (𝓡 n) x,
@@ -340,9 +338,9 @@ noncomputable def roundSphereQuotientOfConstantPositiveSectionalCurvature
     rw [DifferentialGeometry.Geometry.Curvature.metricRm04Standard_pullbackCross
           g S.equiv.symm x X Y Y X,
       hsec,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X X,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x Y Y,
-      ← Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X Y]
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X X,
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x Y Y,
+      ← DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g S.equiv.symm x X Y]
   let i0 : Fin (n + 1) := ⟨0, by omega⟩
   let i1 : Fin (n + 1) := ⟨1, by omega⟩
   let p : sphere
@@ -368,7 +366,7 @@ noncomputable def roundSphereQuotientOfConstantPositiveSectionalCurvature
     DifferentialGeometry.scaleMetric (I := 𝓡 n) c hc gQ
   let data : RoundSphereQuotient.{0, u}
       (EuclideanSpace ℝ (Fin (n + 1))) n :=
-    roundQuotientUC g₁ d (by simpa only [g₁] using hd)
+    roundSphereQuotientOfUniversalCover g₁ d (by simpa only [g₁] using hd)
   refine ⟨data, ?_⟩
   change M ≃ₘ⟮I, 𝓡 n⟯ S.Q
   exact S.equiv

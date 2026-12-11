@@ -1,0 +1,64 @@
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHorizontalDisks
+
+public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+open DifferentialGeometry.Topology.Handle in
+attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
+
+namespace ClosedChainOrientedRowsSource
+
+variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+  {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
+  {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+
+section At
+
+variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
+  (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
+  (hεr : εr < 1 / 2) (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+
+theorem edgeSet_frontier_subset_disks (Htail : ClosedCutDecompositionFacts (S.goodCut hT hεr))
+    (F : EdgeCutFacts (S.closedStagesAt hT hεr A zero).A
+      (S.closedStagesAt hT hεr A zero).cut)
+    (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
+    (S.closedStagesAt hT hεr A zero).cut.edgeSet ∩
+        frontier (S.closedStagesAt hT hεr A zero).cut.M₂ ⊆
+      (edgeBundleOfCut (S.closedStagesAt hT hεr A zero).A
+        (S.closedStagesAt hT hεr A zero).cut F).horizontalDisks := by
+  rw [S.horizontal_disks_eq_image hT hεr A zero Htail F hNb hcw]
+  rintro x ⟨hxE, hxM⟩
+  rw [S.cut_edgeSet_eq_image hT hεr A zero (S.goodCut_edgeSet_eq hT hεr hNb hcw)] at hxE
+  have hHomeo : IsHomeomorph (M.ψ : M.X → W.Carrier) :=
+    ⟨M.ψ.continuous, M.ψ.toHomeomorph.isOpenMap, EquivLike.bijective M.ψ⟩
+  rw [S.cut_M₂_eq_image hT hεr A zero,
+    ← IsHomeomorph.image_frontier (f := (M.ψ : M.X → W.Carrier)) hHomeo _] at hxM
+  obtain ⟨y, hyE, rfl⟩ := hxE
+  obtain ⟨y', hy'M, hyy'⟩ := hxM
+  have hy : y' = y := M.ψ.injective hyy'
+  subst hy
+  obtain ⟨hyT, hysrc⟩ := S.chain.cutEdgeSet_height_le R.two_le_Δ
+    (S.goodCut hT hεr).K₃ hyE
+  exact ⟨y', ⟨hy'M, ⟨y', hysrc⟩, hyT, rfl⟩, rfl⟩
+
+end At
+
+end ClosedChainOrientedRowsSource
+
+end DifferentialGeometry.Geometry.Collapse

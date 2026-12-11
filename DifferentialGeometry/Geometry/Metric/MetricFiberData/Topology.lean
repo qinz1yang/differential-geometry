@@ -1,30 +1,23 @@
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
-import Mathlib.Topology.VectorBundle.Riemannian
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+
+@[expose] public section
 
 noncomputable section
 
 open scoped Topology
 
-namespace DifferentialGeometry.Tensor0SBundle.MetricFiberData
+namespace DifferentialGeometry.Geometry.Metric.MetricFiberData
 
 section Topological
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Space V] [FiniteDimensional ℝ V]
-
-def innerCLM (D : MetricFiberData V) : V →L[ℝ] V →L[ℝ] ℝ :=
-  D.flat.toLinearMap.toContinuousBilinearMap
-
-@[simp] theorem innerCLM_apply (D : MetricFiberData V) (v w : V) :
-    D.innerCLM v w = D.inner v w := rfl
-
-theorem continuous_inner (D : MetricFiberData V) :
-    Continuous (fun p : V × V => D.inner p.1 p.2) := by
-  let _ : IsModuleTopology ℝ V := isModuleTopologyOfFiniteDimensional
-  exact IsModuleTopology.continuous_bilinear_of_finite_left D.flat.toLinearMap
 
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
   [IsTopologicalAddGroup W] [ContinuousSMul ℝ W] [T2Space W] [FiniteDimensional ℝ W]
@@ -67,14 +60,20 @@ theorem isVonNBounded_inner_self_lt (D : MetricFiberData V) (R : ℝ) :
 
 abbrev toNormedAddCommGroupOfTopology (D : MetricFiberData V) : NormedAddCommGroup V :=
   D.toCore.toNormedAddCommGroupOfTopology
-    (D.continuous_inner.comp (continuous_id.prodMk continuous_id)).continuousAt
+    ((show Continuous (fun p : V × V => D.inner p.1 p.2) from by
+      let _ : IsModuleTopology ℝ V := isModuleTopologyOfFiniteDimensional
+      exact IsModuleTopology.continuous_bilinear_of_finite_left D.flat.toLinearMap).comp
+      (continuous_id.prodMk continuous_id)).continuousAt
     (D.isVonNBounded_inner_self_lt 1)
 
 abbrev toInnerProductSpaceOfTopology (D : MetricFiberData V) :
     letI : NormedAddCommGroup V := D.toNormedAddCommGroupOfTopology
     InnerProductSpace ℝ V :=
   InnerProductSpace.ofCoreOfTopology D.toCore
-    (D.continuous_inner.comp (continuous_id.prodMk continuous_id)).continuousAt
+    ((show Continuous (fun p : V × V => D.inner p.1 p.2) from by
+      let _ : IsModuleTopology ℝ V := isModuleTopologyOfFiniteDimensional
+      exact IsModuleTopology.continuous_bilinear_of_finite_left D.flat.toLinearMap).comp
+      (continuous_id.prodMk continuous_id)).continuousAt
     (D.isVonNBounded_inner_self_lt 1)
 
 end Topological
@@ -87,10 +86,13 @@ variable {B : Type*} {V : B → Type*}
   [∀ b, T2Space (V b)] [∀ b, FiniteDimensional ℝ (V b)]
 
 def riemannianMetric (D : ∀ b, MetricFiberData (V b)) : Bundle.RiemannianMetric V where
-  inner b := (D b).innerCLM
+  inner b := (D b).flat.toLinearMap.toContinuousBilinearMap
   symm b := (D b).inner_comm
   pos b v hv := (D b).inner_pos_of_ne_zero (v := v) hv
-  continuousAt b := ((D b).continuous_inner.comp (continuous_id.prodMk continuous_id)).continuousAt
+  continuousAt b := ((show Continuous (fun p : V b × V b => (D b).inner p.1 p.2) from by
+    let _ : IsModuleTopology ℝ (V b) := isModuleTopologyOfFiniteDimensional
+    exact IsModuleTopology.continuous_bilinear_of_finite_left (D b).flat.toLinearMap).comp
+    (continuous_id.prodMk continuous_id)).continuousAt
   isVonNBounded b := (D b).isVonNBounded_inner_self_lt 1
 
 @[simp] theorem riemannianMetric_inner (D : ∀ b, MetricFiberData (V b))
@@ -99,4 +101,4 @@ def riemannianMetric (D : ∀ b, MetricFiberData (V b)) : Bundle.RiemannianMetri
 
 end Families
 
-end DifferentialGeometry.Tensor0SBundle.MetricFiberData
+end DifferentialGeometry.Geometry.Metric.MetricFiberData

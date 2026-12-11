@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwoBuffered
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwoBuffered
+
+@[expose] public section
 
 open Set Topology
 
@@ -39,11 +43,6 @@ def DescentStepOrientableStatement : Prop :=
           (∀ θ, ((Sg.cell (c θ) : (double 3 K).space) : E × E × ℝ) = ι (δ θ)) ∧
             ¬loopClassMeets δ S.basepoint S.normalSubgroup
 
-theorem descentStepOrientableStatement_of_descentStepStatement
-    (descentStep : DescentStepStatement) : DescentStepOrientableStatement :=
-  fun S _ D₀ hD₀ hcomplexity hmapC hbuffer hloop =>
-    descentStep S D₀ hD₀ hcomplexity hmapC hbuffer hloop
-
 theorem NormalSystem.isOrientable_double_manifoldComplex
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (S : NormalSystem E) (hor : S.IsOrientableManifold) :
@@ -63,10 +62,6 @@ def LemmaTwoBufferedOrientableStatement : Prop :=
     (∀ x ∈ T.boundaryNeighborhood.space,
       S.boundaryNeighborhood.space ∈ 𝓝[S.boundaryComplex.space] (R.projection x)) →
     Nonempty (NormalSystem.EmbeddedDisk T) → Nonempty (NormalSystem.EmbeddedDisk S)
-
-theorem lemmaTwoBufferedOrientableStatement_of_lemmaTwoBufferedStatement
-    (lemmaTwo : LemmaTwoBufferedStatement) : LemmaTwoBufferedOrientableStatement :=
-  fun R _ hproper hbase hbuffer hdisk => lemmaTwo R hproper hbase hbuffer hdisk
 
 theorem lemmaTwoBufferedOrientableStatement_of_generalPosition_of_descentStepOrientable
     (generalPosition : GeneralPositionInDoubleBufferedStatement)

@@ -1,16 +1,18 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.PointwiseBound
-import Mathlib.Topology.Order.Compact
+module
 
-open DifferentialGeometry.TensorMetric
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.PointwiseBound
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm
   (exists_riemannianFiberNormSq_pointwise_bound
     riemannianFiberNormSq)
 open DifferentialGeometry.SmoothRiemannianMetric
   (metricInnerOpNorm)
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -19,8 +21,7 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

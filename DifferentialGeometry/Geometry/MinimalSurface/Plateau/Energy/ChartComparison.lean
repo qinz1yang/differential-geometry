@@ -1,11 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
-import DifferentialGeometry.Analysis.Integration.PlaneScaling
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.ConvexAnnulus
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CircleCompactness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.ConvexAnnulus
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CircleCompactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
+
+public section
 
 section
 
@@ -23,8 +24,8 @@ variable {E F M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ F] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace in
 theorem exists_disk_in_convex_chart_of_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ψ : F → M} {U K : Set F}
     (hU : IsOpen U) (hψ : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ ψ U)

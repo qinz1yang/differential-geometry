@@ -1,11 +1,15 @@
-import DifferentialGeometry.Analysis.Complex.LocalPower
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.OpenMapping
-import Mathlib.Analysis.Calculus.Deriv.Inverse
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.OpenMapping
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import DifferentialGeometry.Analysis.Complex.LocalPower
+
+public section
 
 section
 
-noncomputable section
+section
 
 open Set Filter Metric
 open scoped Topology

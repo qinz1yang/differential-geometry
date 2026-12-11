@@ -1,15 +1,20 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-open DifferentialGeometry.PDE.RicciFlow
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open Bundle Set
 open scoped Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -24,7 +29,7 @@ def Tensor02RealizesRawAt
     (T : Tensor02At (I := I) (M := M) x) : Prop :=
   ∀ v w : TangentSpace I x, T (vec2 (I := I) v w) = A x v w
 
-def rawRightLM
+def rawRightLinearMap
     (A : RawTwoTensorField (I := I) (M := M)) {x : M}
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x)
     (v : TangentSpace I x) :
@@ -42,7 +47,7 @@ def rawRightCLM
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x)
     (v : TangentSpace I x) :
     TangentSpace I x →L[Real] Real :=
-  ⟨rawRightLM (I := I) (M := M) A hA v,
+  ⟨rawRightLinearMap (I := I) (M := M) A hA v,
     LinearMap.continuous_of_finiteDimensional _⟩
 
 def rawRightTensor1
@@ -60,10 +65,10 @@ theorem rawRightTensor1_apply
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x)
     (v : TangentSpace I x) (m : Fin 1 -> TangentSpace I x) :
     rawRightTensor1 (I := I) (M := M) A hA v m = A x v (m 0) := by
-  simp [rawRightTensor1, rawRightCLM, rawRightLM,
+  simp [rawRightTensor1, rawRightCLM, rawRightLinearMap,
     continuousMultilinearCurryFin1_symm_apply]
 
-def rawCurriedLM
+def rawCurriedLinearMap
     (A : RawTwoTensorField (I := I) (M := M)) {x : M}
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x) :
     TangentSpace I x →ₗ[Real]
@@ -85,7 +90,7 @@ def rawCurriedCLM
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x) :
     TangentSpace I x →L[Real]
       ContinuousMultilinearMap Real (fun _ : Fin 1 => TangentSpace I x) Real :=
-  ⟨rawCurriedLM (I := I) (M := M) A hA,
+  ⟨rawCurriedLinearMap (I := I) (M := M) A hA,
     LinearMap.continuous_of_finiteDimensional _⟩
 
 def tensor02OfRawAt
@@ -94,7 +99,7 @@ def tensor02OfRawAt
     Tensor02At (I := I) (M := M) x :=
   (rawCurriedCLM (I := I) (M := M) A hA).uncurryLeft
 
-omit [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] in
 theorem tensor02OfRawAt_realizes
     (A : RawTwoTensorField (I := I) (M := M)) (x : M)
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x) :
@@ -103,7 +108,7 @@ theorem tensor02OfRawAt_realizes
   intro v w
   rfl
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
+omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] in
 theorem tensor02_realizes_ext
     {A : RawTwoTensorField (I := I) (M := M)} {x : M}
     {T U : Tensor02At (I := I) (M := M) x}
@@ -162,13 +167,13 @@ theorem Tensor02ReactionAt.toRawSymm_eval_of_bilin
     (A : RawTwoTensorField (I := I) (M := M)) (x : M)
     (hA : TwoTensorBilinearAt (I := I) (M := M) A x)
     (v w : TangentSpace I x) :
-    Tensor02ReactionAt.toRawSymm (I := I) (M := M) N t g A x v w =
+    DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M) N t g A x v w =
       N t g x
         (tensor02OfRawAt (I := I) (M := M)
           (rawSym2 (I := I) (M := M) A) x
           (rawSym2_bilin (I := I) (M := M) hA))
         (vec2 (I := I) v w) := by
-  unfold Tensor02ReactionAt.toRawSymm
+  unfold DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm
   rw [dite_eq_left (rawSym2_bilin (I := I) (M := M) hA)]
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] in
@@ -176,9 +181,9 @@ theorem Tensor02ReactionAt.toRawSymm_symmInputOn
     (G : Real -> SmoothRiemannianMetric I M)
     (N : Tensor02ReactionAt (I := I) (M := M)) (U : Set Real) :
     TensorReactionSymmInputOn (I := I) (M := M) G
-      (Tensor02ReactionAt.toRawSymm (I := I) (M := M) N) U := by
+      (DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M) N) U := by
   intro t ht A x v
-  unfold Tensor02ReactionAt.toRawSymm
+  unfold DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm
   rw [rawSym2_idem (I := I) (M := M) A]
 
 def TensorReactionOutputBilinearOn
@@ -192,7 +197,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
     (G : Real -> SmoothRiemannianMetric I M)
     (N : Tensor02ReactionAt (I := I) (M := M)) (U : Set Real) :
     TensorReactionOutputBilinearOn (I := I) (M := M) G
-      (Tensor02ReactionAt.toRawSymm (I := I) (M := M) N) U := by
+      (DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm (I := I) (M := M) N) U := by
   intro t ht A x
   by_cases hA : TwoTensorBilinearAt (I := I) (M := M)
       (rawSym2 (I := I) (M := M) A) x
@@ -201,7 +206,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
         (rawSym2 (I := I) (M := M) A) x hA)
     constructor
     · intro X Y Z
-      dsimp [Tensor02ReactionAt.toRawSymm]
+      dsimp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm]
       rw [dite_eq_left hA, dite_eq_left hA, dite_eq_left hA]
       change T (vec2 (I := I) (X + Y) Z) =
         T (vec2 (I := I) X Z) + T (vec2 (I := I) Y Z)
@@ -222,7 +227,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
           Function.update]
       simpa [hleft, hX, hY] using hmap
     · intro c X Z
-      dsimp [Tensor02ReactionAt.toRawSymm]
+      dsimp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm]
       rw [dite_eq_left hA, dite_eq_left hA]
       change T (vec2 (I := I) (c • X) Z) =
         c * T (vec2 (I := I) X Z)
@@ -239,7 +244,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
           Function.update]
       simpa [hleft, hX, smul_eq_mul] using hmap
     · intro X Y Z
-      dsimp [Tensor02ReactionAt.toRawSymm]
+      dsimp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm]
       rw [dite_eq_left hA, dite_eq_left hA, dite_eq_left hA]
       change T (vec2 (I := I) X (Y + Z)) =
         T (vec2 (I := I) X Y) + T (vec2 (I := I) X Z)
@@ -260,7 +265,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
           Function.update]
       simpa [hleft, hY, hZ] using hmap
     · intro c X Z
-      dsimp [Tensor02ReactionAt.toRawSymm]
+      dsimp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm]
       rw [dite_eq_left hA, dite_eq_left hA]
       change T (vec2 (I := I) X (c • Z)) =
         c * T (vec2 (I := I) X Z)
@@ -276,7 +281,7 @@ theorem Tensor02ReactionAt.toRawSymm_output_bilin
         fin_cases i <;> simp [m, vec2, DifferentialGeometry.Geometry.Curvature.vec2,
           Function.update]
       simpa [hleft, hZ, smul_eq_mul] using hmap
-  · constructor <;> simp [Tensor02ReactionAt.toRawSymm, hA]
+  · constructor <;> simp [DifferentialGeometry.Analysis.Parabolic.Tensor02ReactionAt.toRawSymm, hA]
 
 end
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.Analysis.Parabolic

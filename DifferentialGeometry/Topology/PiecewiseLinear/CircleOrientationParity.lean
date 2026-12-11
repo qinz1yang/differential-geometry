@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleDegreeOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePositiveConjugation
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleDegreeOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 open Set
 

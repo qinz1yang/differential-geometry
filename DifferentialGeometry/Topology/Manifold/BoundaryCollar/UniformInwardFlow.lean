@@ -1,27 +1,19 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInverse
+
+public section
 
 open Set Function Filter Manifold
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 open scoped Topology ContDiff
 set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Manifold.BoundaryCollar
-
-private theorem finite_positive_time {α : Type*} (a : Finset α) (f : α → ℝ)
-    (hf : ∀ x, 0 < f x) : ∃ ε : ℝ, 0 < ε ∧ ∀ x ∈ a, ε ≤ f x := by
-  classical
-  induction a using Finset.induction_on with
-  | empty => exact ⟨1, zero_lt_one, by simp⟩
-  | @insert x a _ ih =>
-    obtain ⟨ε, hε, ha⟩ := ih
-    refine ⟨min (f x) ε, lt_min (hf x) hε, ?_⟩
-    intro y hy
-    rcases Finset.mem_insert.mp hy with rfl | hy
-    · exact min_le_left _ _
-    · exact (min_le_right _ _).trans (ha y hy)
 
 private theorem integralCurveOn_congr_eqOn
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -62,7 +54,7 @@ theorem exists_uniform_boundary_flow_of_inward
     (fun p => (O p).isOpen) (by
       intro y hy
       exact mem_iUnion.mpr ⟨⟨y, hy⟩, hO ⟨y, hy⟩⟩)
-  obtain ⟨ε, hε, hετ⟩ := finite_positive_time a τ hτ
+  obtain ⟨ε, hε, hετ⟩ := DifferentialGeometry.Geometry.Exponential.exists_pos_le_finset a τ hτ
   let U : TopologicalSpace.Opens M :=
     ⟨⋃ p ∈ a, (O p : Set M), isOpen_iUnion fun p => isOpen_iUnion fun _ => (O p).isOpen⟩
   have hindex : ∀ y ∈ U, ∃ p, p ∈ a ∧ y ∈ O p := by

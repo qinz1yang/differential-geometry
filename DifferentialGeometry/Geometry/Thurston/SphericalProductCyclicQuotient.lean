@@ -1,44 +1,71 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
-import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
-import Mathlib.Topology.Homeomorph.Quotient
+module
 
-/-!
-# The cyclic `S² × ℝ` quotient is `S² × S¹`
+public import Mathlib.Topology.Homeomorph.Quotient
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Quotient
+public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
+public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
 
-Chapter 7, packet P8, tier 2. Let `A` be an orthogonal map of `ℝ³` with `det A = 1` and
-`c ≠ 0`. The rotation of `S²` by `A⁻¹` has degree one, hence is smoothly isotopic to the
-identity through an isotopy `J` that is flat near the ends. Extending `J` periodically,
-`twist t = J (t - ⌊t⌋) ∘ A ^ (-⌊t⌋)` untwists the generator `(x, s) ↦ (A x, s + c)`, and
-`cylinderUntwist (x, s) = (twist (s / c) x, e (s / c))` is a surjective local diffeomorphism
-`S² × ℝ → S² × S¹` whose fibres are the orbits of the cyclic group. Comparing with any
-presentation of `Z` by the same group gives `Z ≃ S² × S¹`
-(`cyclicCylinderQuotientIsSphereTwoTimesCircle`), discharging the named input
-`CyclicCylinderQuotientIsSphereTwoTimesCircle`; the closed `S² × ℝ` case then needs only
-`SphericalProductUniversalCover` and `DihedralCylinderQuotientIsProjectiveSum`
-(`sphericalProductStandardConnectedSum_of_universalCover_of_dihedral`).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
-namespace GC.Geometry.SphericalProduct
+namespace DifferentialGeometry.Geometry.Thurston
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "CM" => SpatialNeckCylinderModel
-
-private local instance sphereTwoFinrankFact : Fact (Module.finrank ℝ E3 = 2 + 1) :=
-  ⟨by simp⟩
 
 universe u
 
@@ -54,34 +81,11 @@ private theorem isLocalDiffeomorphAt_congr_open
     fun y hy => ?_⟩
   exact (hfg y hy.2).symm.trans (hΦ hy.1)
 
-theorem sphereDiffeomorphDegree_sphereDiffeo (B : E3 ≃ₗᵢ[ℝ] E3)
-    (hB : LinearMap.det (B.toLinearEquiv : E3 →ₗ[ℝ] E3) = 1) :
-    Manifold.sphereDiffeomorphDegree (Geometry.sphereDiffeo (n := 2) B) = 1 := by
-  let v : S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  rw [Manifold.sphereDiffeomorphDegree_eq_one_iff _ v]
-  have hext : Manifold.sphereRadialExtension (Geometry.sphereDiffeo (n := 2) B) =
-      (B : E3 → E3) := by
-    funext x
-    by_cases hx : x = 0
-    · subst hx
-      simp [Manifold.sphereRadialExtension]
-    · rw [Manifold.sphereRadialExtension_of_ne_zero _ hx, Geometry.sphereDiffeo_coe]
-      change ‖x‖ • B (‖x‖⁻¹ • x) = B x
-      rw [map_smul, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
-  rw [hext]
-  have hd : fderiv ℝ (B : E3 → E3) (v : E3) =
-      (B.toContinuousLinearEquiv : E3 →L[ℝ] E3) :=
-    B.toContinuousLinearEquiv.toContinuousLinearMap.fderiv
-  rw [hd]
-  change 0 < LinearMap.det (B.toLinearEquiv : E3 →ₗ[ℝ] E3)
-  rw [hB]
-  exact one_pos
-
 section Twist
 
 variable (A : E3 ≃ₗᵢ[ℝ] E3) (D : SphereMappingTorusIsotopy)
 
-def sphereRot (k : ℤ) : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2 := Geometry.sphereDiffeo (n := 2) (A ^ k)
+def sphereRot (k : ℤ) : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2 := DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction.sphereDiffeo (n := 2) (A ^ k)
 
 theorem sphereRot_coe (k : ℤ) (x : S2) : ((sphereRot A k x : S2) : E3) = (A ^ k) (x : E3) :=
   rfl
@@ -244,7 +248,7 @@ theorem cylinderAct_zpow_vaddConst (c : ℝ) (k : ℤ) (p : SpatialNeckCylinder)
     rw [Prod.pow_fst]
   · change ((A, AffineIsometryEquiv.vaddConst ℝ c) ^ k).2 p.2 = p.2 + k * c
     rw [Prod.pow_snd]
-    exact line_zpow_apply (fun s => by simp) k p.2
+    exact SphereLine.line_zpow_apply (fun s => by simp) k p.2
 
 theorem cylinderUntwist_eq_iff {c : ℝ} (hc : c ≠ 0) (a b : SpatialNeckCylinder) :
     cylinderUntwist A D c a = cylinderUntwist A D c b ↔
@@ -285,33 +289,6 @@ theorem cylinderUntwist_eq_iff {c : ℝ} (hc : c ≠ 0) (a b : SpatialNeckCylind
 
 end Twist
 
-theorem nonempty_diffeomorph_of_same_fibres
-    {F₂ F₃ H₂ H₃ Y W : Type*} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
-    [NormedAddCommGroup F₃] [NormedSpace ℝ F₃] [TopologicalSpace H₂] [TopologicalSpace H₃]
-    {I₂ : ModelWithCorners ℝ F₂ H₂} {I₃ : ModelWithCorners ℝ F₃ H₃}
-    [TopologicalSpace Y] [ChartedSpace H₂ Y] [TopologicalSpace W] [ChartedSpace H₃ W]
-    (p : SpatialNeckCylinder → Y) (hp : IsLocalDiffeomorph CM I₂ ∞ p)
-    (hps : Function.Surjective p) (q : SpatialNeckCylinder → W)
-    (hq : IsLocalDiffeomorph CM I₃ ∞ q) (hqs : Function.Surjective q)
-    (hfib : ∀ a b, p a = p b ↔ q a = q b) : Nonempty (Y ≃ₘ⟮I₂, I₃⟯ W) := by
-  have hpq : Topology.IsQuotientMap p :=
-    hp.isOpenMap.isQuotientMap hp.contMDiff.continuous hps
-  have hqq : Topology.IsQuotientMap q :=
-    hq.isOpenMap.isQuotientMap hq.contMDiff.continuous hqs
-  let pc : C(SpatialNeckCylinder, Y) := ⟨p, hpq.continuous⟩
-  let qc : C(SpatialNeckCylinder, W) := ⟨q, hqq.continuous⟩
-  let hY := Topology.IsQuotientMap.homeomorph (f := pc) hpq
-  let hW := Topology.IsQuotientMap.homeomorph (f := qc) hqq
-  let d : Y ≃ₜ W :=
-    hY.symm.trans ((Homeomorph.Quotient.congrRight (fun a b => hfib a b)).trans hW)
-  have hd : ∀ x, d (p x) = q x := by
-    intro x
-    have h1 : hY.symm (p x) = Quotient.mk _ x := hY.symm_apply_eq.mpr rfl
-    simp only [d, Homeomorph.trans_apply, h1]
-    rfl
-  obtain ⟨F, -⟩ := exists_diffeomorph_of_homeomorph_comp_localDiffeomorph p hp hps q hq d hd
-  exact ⟨F⟩
-
 theorem nonempty_diffeomorph_of_cyclic_presentation
     {Z : Type u} [TopologicalSpace Z] [ChartedSpace E3 Z]
     (A : E3 ≃ₗᵢ[ℝ] E3) (c : ℝ) (hA : LinearMap.det (A.toLinearEquiv : E3 →ₗ[ℝ] E3) = 1)
@@ -328,7 +305,7 @@ theorem nonempty_diffeomorph_of_cyclic_presentation
     rw [LinearMap.det_comp, hA, mul_one, LinearMap.det_id] at h
     exact h
   have hdeg : Manifold.sphereDiffeomorphDegree (sphereRot A (-1)) = 1 :=
-    sphereDiffeomorphDegree_sphereDiffeo _ hdet
+    DifferentialGeometry.Topology.Manifold.sphereDiffeomorphDegree_sphereDiffeo _ hdet
   obtain ⟨D, -, hD, hDi, hlow, hup⟩ := exists_sphereMappingTorusIsotopy_of_degree_one _ hdeg
   let v := cylinderUntwist A D c
   have hv : IsLocalDiffeomorph CM ((𝓡 2).prod (𝓡 1)) ∞ v :=
@@ -342,28 +319,7 @@ theorem nonempty_diffeomorph_of_cyclic_presentation
       exact ⟨k, rfl⟩
     · rintro ⟨k, rfl⟩
       exact ⟨_, Subgroup.mem_zpowers_iff.mpr ⟨k, rfl⟩, rfl⟩
-  exact nonempty_diffeomorph_of_same_fibres pr.proj pr.isLocalDiffeomorph pr.surjective v hv
-    (cylinderUntwist_surjective hc) hfib
+  exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres
+    pr.proj pr.isLocalDiffeomorph pr.surjective v hv (cylinderUntwist_surjective hc) hfib
 
-theorem cyclicCylinderQuotientIsSphereTwoTimesCircle :
-    CyclicCylinderQuotientIsSphereTwoTimesCircle.{u} := by
-  intro Z _ _ _ A c hA hc pr
-  exact nonempty_diffeomorph_of_cyclic_presentation A c hA hc pr
-
-theorem sphericalProductStandardConnectedSum_of_universalCover_of_dihedral
-    (hU : SphericalProductUniversalCover.{u})
-    (hD : DihedralCylinderQuotientIsProjectiveSum.{u}) :
-    GC.Endpoint.SphericalProductStandardConnectedSum.{u} :=
-  sphericalProductStandardConnectedSum_of_universalCover hU
-    cyclicCylinderQuotientIsSphereTwoTimesCircle hD
-
-theorem geometrizes_of_sphericalProductStructure_of_universalCover_of_dihedral
-    (hU : SphericalProductUniversalCover.{u})
-    (hD : DihedralCylinderQuotientIsProjectiveSum.{u})
-    (P : ConnectedClosedOrientedManifold.{u} 3)
-    (g : GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
-    GC.Endpoint.Geometrizes P :=
-  GC.Endpoint.geometrizes_of_sphericalProductStructure
-    (sphericalProductStandardConnectedSum_of_universalCover_of_dihedral hU hD) P g hg
-
-end GC.Geometry.SphericalProduct
+end DifferentialGeometry.Geometry.Thurston

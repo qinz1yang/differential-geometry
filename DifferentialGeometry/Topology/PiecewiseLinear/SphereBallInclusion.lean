@@ -3,8 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+public section
 
 open Set
 
@@ -14,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem IsPLSphere.not_subset_of_isPLBall {n : ℕ} {S B : Set E}
     (hS : IsPLSphere n S) (hB : IsPLBall n B) : ¬S ⊆ B := by
-  classical
   intro hSB
   cases n with
   | zero =>

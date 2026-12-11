@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.SquareBoundary
-import Mathlib.Topology.Homotopy.HomotopyGroup
+module
+
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Topology.Homotopy.SquareBoundary
+
+public section
 
 noncomputable section
 

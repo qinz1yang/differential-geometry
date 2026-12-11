@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+
+public section
 
 open Set
 
@@ -30,10 +34,10 @@ theorem exists_cell_dim_eq_of_sphere_cover
   have hTsphere : IsPLSphere n T.space := hTspace.symm ▸ hsphere
   obtain ⟨s, hs, hxs⟩ := T.mem_space_iff.mp (hTspace.symm ▸ hx)
   obtain ⟨t, ht, hst, htcard⟩ := exists_face_superset_card_eq_of_isPLSphere T hTsphere hs
-  have hyt : t.centroid ℝ id ∈ openSimplex t :=
+  have hyt : t.centroid ℝ id ∈ Analysis.Convex.openSimplex t :=
     centroid_mem_openSimplex (T.nonempty_of_mem_faces ht)
   have hyS : t.centroid ℝ id ∈ S :=
-    hTspace ▸ T.convexHull_subset_space ht (openSimplex_subset_convexHull t hyt)
+    hTspace ▸ T.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hyt)
   rw [hcover] at hyS
   obtain ⟨i, hyi⟩ := mem_iUnion.mp hyS
   rw [hpieces i] at hyi

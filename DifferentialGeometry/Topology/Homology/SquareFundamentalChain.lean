@@ -1,8 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
-import DifferentialGeometry.Topology.Simplex.VertexMap
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Analysis.Convex.Contractible
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBoundary
+public import DifferentialGeometry.Topology.Simplex.VertexMap
+
+@[expose] public section
 
 noncomputable section
 
@@ -85,11 +88,6 @@ def squareAffineSimplex (n : ℕ) (v : Fin (n + 1) → Square) :
     integralSingularSimplex n Square :=
   (integralSingularSimplexEquiv n Square).symm (squareAffineMap n v)
 
-@[simp] theorem squareAffineSimplex_val (n : ℕ) (v : Fin (n + 1) → Square) :
-    (TopCat.of Square).toSSetObjEquiv (Opposite.op ⦋n⦌) (squareAffineSimplex n v) =
-      squareAffineMap n v :=
-  Equiv.apply_symm_apply _ _
-
 theorem squareAffineSimplex_face_eval (n : ℕ) (v : Fin (n + 2) → Square)
     (i : Fin (n + 2)) (t : Convexity.StdSimplex ℝ (Fin (n + 1))) (i' : Fin 2) :
     (((integralSingularSimplexEquiv n Square)
@@ -99,7 +97,7 @@ theorem squareAffineSimplex_face_eval (n : ℕ) (v : Fin (n + 2) → Square)
         (squareAffineSimplex n (fun j => v (i.succAbove j)))) t i' : ℝ) := by
   simp only [integralSingularSimplexEquiv]
   rw [TopCat.toSSetObjEquiv_δ_apply]
-  rw [squareAffineSimplex_val, squareAffineSimplex_val]
+  rw [squareAffineSimplex, integralSingularSimplexEquiv, Equiv.apply_symm_apply]
   change Simplex.vertexMap (fun j => (v j i' : ℝ))
     (Convexity.StdSimplex.coordinateEquiv ℝ _ (Convexity.StdSimplex.map i.succAbove t)) = _
   rw [Convexity.StdSimplex.coordinateEquiv_map]
@@ -179,13 +177,21 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-variable {X : Type u} [TopologicalSpace X] {Y : Type u} [TopologicalSpace Y]
-variable {Z : Type u} [TopologicalSpace Z]
+section
+
+universe uX uY
+
+variable {X : Type uX} [TopologicalSpace X] {Y : Type uY} [TopologicalSpace Y]
 
 def singularSimplexImage (n : ℕ) (f : C(X, Y)) (σ : integralSingularSimplex n X) :
     integralSingularSimplex n Y :=
   ((TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌)).symm
     (f.comp ((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌) σ))
+
+end
+
+variable {X : Type u} [TopologicalSpace X] {Y : Type u} [TopologicalSpace Y]
+variable {Z : Type u} [TopologicalSpace Z]
 
 @[simp] theorem singularSimplexImage_val (n : ℕ) (f : C(X, Y)) (σ : integralSingularSimplex n X) :
     (TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌) (singularSimplexImage n f σ) =

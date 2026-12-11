@@ -3,9 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.CenteredDiskSimplexMap
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+
+public section
 
 open Set
 

@@ -2,19 +2,23 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory Matrix
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
 namespace DifferentialGeometry.GeodesicFlow
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful HyperbolicBoundary
-open BoundaryTopology AsymptoticRays HorosphereProjection MobiusBoundary LorentzExtremal
+open Hyperbolic DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology AsymptoticRays DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.MobiusTransformations DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
 variable {n m : ℕ}
 
@@ -65,12 +69,12 @@ theorem flow_add (s t : ℝ) (v : Tangent m) :
 theorem flow_smul (t : ℝ) (g : IsometryGroup m) (v : Tangent m) :
     flow (m := m) t (g • v : Tangent m) = g • (flow (m := m) t v : Tangent m) := by
   apply Prod.ext
-  · exact (BoundaryExtension.po_smul_rayTo (by omega) g v.1 v.2 t).symm
+  · exact (DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.po_smul_rayTo (by omega) g v.1 v.2 t).symm
   · rfl
 
 theorem continuous_flow : Continuous (fun p : ℝ × Tangent m => flow p.1 p.2) := by
   apply Continuous.prodMk _ continuous_snd.snd
-  apply StratumDeformation.continuous_of_val
+  apply Orbifolds.continuous_of_val
   have hx : Continuous (fun p : ℝ × Tangent m => p.2.1.val) :=
     continuous_val.comp continuous_snd.fst
   have hξ : Continuous (fun p : ℝ × Tangent m => p.2.2.val) :=
@@ -159,7 +163,7 @@ def realAction (Γ : Subgroup (IsometryGroup m)) :
 def standardTangent : Tangent m := (basepointH, ptInfty)
 
 def frameProjection (Γ : Subgroup (IsometryGroup m)) :
-    DifferentialGeometry.HomogeneousSpaceMeasure.FrameQuotient Γ → GeodesicQuotient Γ :=
+    DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.FrameQuotient Γ → GeodesicQuotient Γ :=
   Quotient.map (fun g : IsometryGroup m => g • (standardTangent : Tangent m)) fun g h hgh => by
     obtain ⟨γ, hγ⟩ := hgh
     refine ⟨γ, ?_⟩
@@ -169,7 +173,7 @@ def frameProjection (Γ : Subgroup (IsometryGroup m)) :
 
 @[simp] theorem frameProjection_projection (Γ : Subgroup (IsometryGroup m))
     (g : IsometryGroup m) :
-    frameProjection Γ (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g) =
+    frameProjection Γ (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.projection Γ g) =
       projection Γ (g • (standardTangent : Tangent m)) := rfl
 
 theorem measurable_frameProjection (Γ : Subgroup (IsometryGroup m)) :
@@ -199,37 +203,37 @@ theorem diagonal_standardTangent (t : ℝ) :
       funext i
       rcases i with j | j
       · refine Fin.lastCases ?_ (fun k => ?_) j
-        · rw [HyperbolicTransitive.boostMat_mulVec_inl_self]
+        · rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.boostMat_mulVec_inl_self]
           simp [basepointH, eTime, ptInfty_val_last, Real.sinh_eq, Real.exp_neg]
-        · rw [HyperbolicTransitive.boostMat_mulVec_inl_ne _ _ _ _ (Fin.castSucc_ne_last k)]
+        · rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.boostMat_mulVec_inl_ne _ _ _ _ (Fin.castSucc_ne_last k)]
           simp [basepointH, eTime, ptInfty_val_castSucc]
       · have hj : j = 0 := Subsingleton.elim _ _
         subst j
-        rw [HyperbolicTransitive.boostMat_mulVec_inr]
+        rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.boostMat_mulVec_inr]
         simp [basepointH, eTime, ptInfty_val_time, Real.sinh_eq, Real.exp_neg]
         ring
     change upperize _ = _
     rw [he, upperize, ite_eq_left (rayTo basepointH ptInfty t).future]
   · change actB (dilateLor (Real.exp t) (Real.exp_pos t)) ptInfty = ptInfty
-    apply BoundaryFixedPoints.boundary_fixed_of_eigen _ _ (Real.exp_ne_zero t)
+    apply DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.boundary_fixed_of_eigen _ _ (Real.exp_ne_zero t)
     rw [dilateLor_matOf]
     funext i
     rcases i with j | j
     · refine Fin.lastCases ?_ (fun k => ?_) j
-      · rw [HyperbolicTransitive.boostMat_mulVec_inl_self]
+      · rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.boostMat_mulVec_inl_self]
         simp only [ptInfty_val_last, ptInfty_val_time, Pi.smul_apply, smul_eq_mul]
         ring
-      · rw [HyperbolicTransitive.boostMat_mulVec_inl_ne _ _ _ _ (Fin.castSucc_ne_last k)]
+      · rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.boostMat_mulVec_inl_ne _ _ _ _ (Fin.castSucc_ne_last k)]
         simp [ptInfty_val_castSucc]
     · have hj : j = 0 := Subsingleton.elim _ _
       subst j
-      rw [HyperbolicTransitive.boostMat_mulVec_inr]
+      rw [DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.boostMat_mulVec_inr]
       simp only [ptInfty_val_last, ptInfty_val_time, Pi.smul_apply, smul_eq_mul]
       ring
 
 theorem frameProjection_right_diagonal (Γ : Subgroup (IsometryGroup m))
-    (t : ℝ) (q : DifferentialGeometry.HomogeneousSpaceMeasure.FrameQuotient Γ) :
-    frameProjection Γ (DifferentialGeometry.HomogeneousSpaceMeasure.right Γ (diagonal t) q) =
+    (t : ℝ) (q : DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.FrameQuotient Γ) :
+    frameProjection Γ (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.right Γ (diagonal t) q) =
       quotientFlow Γ t (frameProjection Γ q) := by
   induction q using Quotient.inductionOn with
   | h g =>
@@ -245,7 +249,7 @@ theorem exists_invariant_probability (Γ : Subgroup (IsometryGroup m))
       (∀ U : Set (GeodesicQuotient Γ), MeasurableSet U →
         (ν U = 0 ↔ volume ((fun g : IsometryGroup m =>
           projection Γ (g • standardTangent)) ⁻¹' U) = 0)) := by
-  obtain ⟨μ, hμ, hr, hn⟩ := DifferentialGeometry.HomogeneousSpaceMeasure.exists_invariant_probability Γ disc hcov
+  obtain ⟨μ, hμ, hr, hn⟩ := DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.exists_invariant_probability Γ disc hcov
   let := hμ
   let ν := μ.map (frameProjection Γ)
   refine ⟨ν, by
@@ -255,10 +259,10 @@ theorem exists_invariant_probability (Γ : Subgroup (IsometryGroup m))
   · change (μ.map (frameProjection Γ)).map (quotientFlow Γ t) = μ.map (frameProjection Γ)
     rw [Measure.map_map (measurable_quotientFlow Γ t) (measurable_frameProjection Γ)]
     have he : quotientFlow Γ t ∘ frameProjection Γ =
-        frameProjection Γ ∘ DifferentialGeometry.HomogeneousSpaceMeasure.right Γ (diagonal t) :=
+        frameProjection Γ ∘ DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.right Γ (diagonal t) :=
       funext (fun q => (frameProjection_right_diagonal Γ t q).symm)
     rw [he, ← Measure.map_map (measurable_frameProjection Γ)
-      (DifferentialGeometry.HomogeneousSpaceMeasure.measurable_right Γ (diagonal t)), (hr (diagonal t)).map_eq]
+      (DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.measurable_right Γ (diagonal t)), (hr (diagonal t)).map_eq]
   · change μ.map (frameProjection Γ) U = 0 ↔ _
     rw [Measure.map_apply (measurable_frameProjection Γ) hU,
       hn _ ((measurable_frameProjection Γ) hU)]

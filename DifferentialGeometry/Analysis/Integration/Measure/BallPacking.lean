@@ -1,8 +1,12 @@
-import Mathlib.Data.Set.Pairwise.Chain
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
-import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
-import Mathlib.Order.Zorn
-import Mathlib.Topology.MetricSpace.Cover
+module
+
+public import Mathlib.Order.Preorder.PairwiseChain
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
+public import Mathlib.Order.Zorn
+public import Mathlib.Topology.MetricSpace.Cover
+
+public section
 
 open scoped NNReal ENNReal
 
@@ -16,8 +20,7 @@ theorem isBounded_of_uniform_ball_measure_lower_bound
     Bornology.IsBounded S := by
   let δ : ℝ≥0 := ⟨2 * r, by positivity⟩
   obtain ⟨N, hN⟩ : ∃ N, Maximal (fun N : Set X => N ⊆ S ∧ Metric.IsSeparated δ N) N := by
-    apply zorn_subset
-    intro c hc hchain
+    refine zorn_subset {N : Set X | N ⊆ S ∧ Metric.IsSeparated δ N} fun c hc hchain => ?_
     refine ⟨⋃₀ c, ⟨?_, ?_⟩, ?_⟩
     · exact Set.sUnion_subset fun s hs => (hc hs).1
     · exact hchain.pairwise_sUnion.mpr fun s hs => (hc hs).2

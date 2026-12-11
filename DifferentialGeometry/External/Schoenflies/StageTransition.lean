@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FiniteTransferTarget
+module
+
+public import DifferentialGeometry.External.Schoenflies.FiniteTransferTarget
+
+@[expose] public section
 
 /-!
 # The common output of one transferred stage

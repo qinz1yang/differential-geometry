@@ -1,108 +1,62 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
+module
 
-/-!
-# The terminal move M4 of the (S⁺) normalization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
+public import DifferentialGeometry.Topology.Manifold.Orientation.LocalDiffeomorphism
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.SuccPred.Nat
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.IntervalCases
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
 
-Lane P2b: `moveTerminal : MoveTerminal` (`Seifert/Normalize.lean`), the partial assembly P2. A
-move-free elementary presentation of a closed `Q` is grouped into Seifert blocks and `Q` is shown
-to be a union of good blocks (`GoodBlockUnion`).
-
-Transfers. A `PieceTransfer` moves a piece with its owned sides and collars to another
-presentation; product pieces and `PieceBlock`s (a Seifert block on one piece with its ports) are
-carried along it, a block through an orientation preserving map. The transfers used are the
-restriction to a set of pieces (`restrictTransfer`) and the pieces off a contracted set
-(`contractTransfer`, oriented through the fold maps by `preservesOrientation_of_comp`); the merged
-piece of `contract` is the restricted carrier (`restrictContractDiffeomorph`).
-
-Star groups. A `StarGroup T d` is a product piece over `P_{d.k}` (the centre, no self-seam) with
-`d.fillingCount` solid tori on the left of seams into it, the meridians going to the filling
-slopes of `d`. The restriction of `T` to the group is a `SeifertBlock` with data `d`
-(`restrictBlock`), hence a `PieceBlock` of the contraction on its merged piece
-(`contractBlock`); a group disjoint from the contracted set survives the contraction
-(`StarGroup.transfer`, through `contractSeam`). A `Grouping T n` is `n` disjoint star groups whose
-data are good for every block (`GoodData`) and good blocks on the other pieces. Contracting the
-groups one at a time (`Grouping.nextGrouping`) ends in `BlockedPresentation.ofPieceBlocks`:
-`Grouping.exists_isGood`.
-
-Move-free presentations. Seams are flipped (`TorusPresentation.flipSeams`,
-`ElementaryPresentation.flip`) so that every solid torus whose partner is not a solid torus lies
-on the left (`solidFlip`); then each solid torus hangs on a pants at distance `≥ 2`. Every pants
-with `m ≥ 1` such arms is a centre with `m` cones (`coneData`, cones from the host coordinates of
-the meridians by `exists_cone_of_two_le_delta`); the other pieces are unfilled product blocks
-over `P₂` or `P₃`. Goodness: one cone by K10c, two cones by K10e's `filledBlockGoodness`, three
-cones and unfilled blocks directly (`seifertFactor_of_isMoveFree_of_normal`). A seam between two
-solid tori makes them the whole of `Q` (`TorusPresentation.mem_of_not_isCrossing`), a single
-block over `P₁` with no port and one filling when the distance is `≥ 1` on one side
-(`seifertFactor_of_solidSeam`, after a flip in `seifertFactor_of_solidSeam_flip`).
-
-Two configurations are local `sorry`s: two solid tori at distance `0` on both sides (the
-three-sphere; a Dehn twist must re-trivialise one solid torus, `seifertFactor_of_solidSeam_zero`)
-and a centre with a self-seam (`seifertFactor_of_centre_selfSeam`; `contract` glues every
-internal seam, so the self-seam cannot remain a seam of the block presentation).
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
-open GC.Topology (componentCarrier)
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open DifferentialGeometry.Topology (componentCarrier)
 open scoped Manifold ContDiff Topology
 
 universe u
 
-namespace GC.Seifert
-
-section Orient
-
-theorem orientation_map_trans_fin_three {A B C : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C]
-    (e : A ≃ₗ[ℝ] B) (f : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin 3)) :
-    Orientation.map (Fin 3) (e.trans f) o =
-      Orientation.map (Fin 3) f (Orientation.map (Fin 3) e o) := by
-  induction o using Module.Ray.ind with | h v hv => rfl
-
-variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
-  [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
-  {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' ∞ N]
-  {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-  [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-  {X : Type*} [TopologicalSpace X] [ChartedSpace G X] [IsManifold J ∞ X]
-
-theorem preservesOrientation_of_comp (f : M ≃ₘ⟮I, I'⟯ N) (FM : M → X) (FN : N → X)
-    (hFN : ∀ y, MDifferentiableAt I' J FN y) (hcomp : ∀ x, FN (f x) = FM x)
-    (oM : ManifoldOrientation I M 3) (oN : ManifoldOrientation I' N 3)
-    (O : ManifoldOrientation J X 3)
-    (hM : ∀ x, ∃ L : TangentSpace I x ≃ₗ[ℝ] TangentSpace J (FM x),
-      (∀ v, L v = mfderiv I J FM x v) ∧
-        Orientation.map (Fin 3) L (oM.orientation x) = O.orientation (FM x))
-    (hN : ∀ y, ∃ L : TangentSpace I' y ≃ₗ[ℝ] TangentSpace J (FN y),
-      (∀ v, L v = mfderiv I' J FN y v) ∧
-        Orientation.map (Fin 3) L (oN.orientation y) = O.orientation (FN y)) :
-    f.preservesOrientation oM oN := by
-  intro x
-  obtain ⟨LM, hLM, hoM⟩ := hM x
-  obtain ⟨LN, hLN, hoN⟩ := hN (f x)
-  let D := (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
-  have hFM : FM = FN ∘ f := funext fun x => (hcomp x).symm
-  have key : ∀ v, LN (D v) = LM v := by
-    intro v
-    rw [hLM, hLN]
-    have hc := mfderiv_comp x (hFN (f x)) (f.mdifferentiable (by simp) x)
-    rw [← hFM] at hc
-    rw [hc]
-    rfl
-  have hDL : D.trans LN = LM := LinearEquiv.ext key
-  apply (Orientation.map (Fin 3) LN).injective
-  have h1 := orientation_map_trans_fin_three D LN (oM.orientation x)
-  have e3 : O.orientation (FN (f x)) = O.orientation (FM x) := by rw [hcomp x]
-  exact h1.symm.trans ((congrArg (fun L => Orientation.map (Fin 3) L (oM.orientation x))
-    hDL).trans (hoM.trans (e3.symm.trans hoN.symm)))
-
-end Orient
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section OrientedFold
 
@@ -157,7 +111,7 @@ end ProductFibredPiece
 
 structure PieceBlock {W : CompactCarrier.{u}} (T : TorusPresentation.{u} W)
     (i : Fin T.components.count) where
-  data : SeifertData
+  data : Seifert.Data.SeifertData
   block : SeifertBlock (componentCarrier T.cutCarrier T.components i) data
   port : Fin block.presentation.externalCount ≃ T.OwnedSide i
   collar_eq : ∀ r p, p ∈ halfCollarSource →
@@ -186,7 +140,7 @@ theorem transfer_data (B : PieceBlock T i) (τ : PieceTransfer T i T' i')
 
 end PieceBlock
 
-def productData (k : ℕ) (hk1 : 1 ≤ k) (hk3 : k ≤ 3) : SeifertData where
+def productData (k : ℕ) (hk1 : 1 ≤ k) (hk3 : k ≤ 3) : Seifert.Data.SeifertData where
   k := k
   ports := k
   cones := []
@@ -305,13 +259,13 @@ theorem contractTransfer_preservesOrientation {i : Fin T.components.count} (hi :
       (componentCarrier T.cutCarrier T.components i).orientation
       (componentCarrier (T.contract S hext hk hconn).cutCarrier
         (T.contract S hext hk hconn).components (T.contractIndex S hext hk hconn hi)).orientation :=
-  preservesOrientation_of_comp _ (T.cutMap ∘ Subtype.val)
+  DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp _ (T.cutMap ∘ Subtype.val)
     (T.contractFold S hext hk ∘ Subtype.val)
-    (fun _ => ((T.contMDiff_contractFold S hext hk).comp contMDiff_subtype_val).mdifferentiableAt
+    (fun _ => (((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).comp contMDiff_subtype_val).mdifferentiableAt
       (by simp))
     (fun _ => rfl) _ _ W.orientation
     (T.isOrientedFold_cutMap.restrict T.quotient_smooth _)
-    ((T.isOrientedFold_contractFold S hext hk).restrict (T.contMDiff_contractFold S hext hk) _)
+    ((T.isOrientedFold_contractFold S hext hk).restrict ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))) _)
 
 section StarRegion
 
@@ -387,7 +341,7 @@ theorem isConnected_pieceImage' (i : Fin T.components.count) : IsConnected (T.pi
 
 theorem pieceImage'_inter_seamCollar (k : Fin T.pairing.count) (b : Bool) :
     (T.pieceImage' (T.sidePiece (T.pairSide k b)) ∩ T.seamCollar k).Nonempty := by
-  have hp : ((1 : Torus), halfPoint (1 / 2) (by norm_num)) ∈ halfCollarSource := by
+  have hp : ((1 : Torus), halfSpacePoint (1 / 2) (by norm_num)) ∈ halfCollarSource := by
     change (1 / 2 : ℝ) < 1
     norm_num
   have hmem := (T.sideCollar (T.pairSide k b)).map_source' ((T.sideCollar_source _).symm ▸ hp)
@@ -653,12 +607,12 @@ theorem restrictContractDiffeomorph_preservesOrientation :
       (T.restrictCarrier S hext).orientation
       (componentCarrier (T.contract S hext hk hconn).cutCarrier
         (T.contract S hext hk hconn).components (T.contractLast S hext hk hconn)).orientation :=
-  preservesOrientation_of_comp _ (fun r : (T.restrictCarrier S hext).Carrier => r.val)
+  DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp _ (fun r : (T.restrictCarrier S hext).Carrier => r.val)
     (T.contractFold S hext hk ∘ Subtype.val)
-    (fun _ => ((T.contMDiff_contractFold S hext hk).comp contMDiff_subtype_val).mdifferentiableAt
+    (fun _ => (((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).comp contMDiff_subtype_val).mdifferentiableAt
       (by simp))
     (fun _ => rfl) _ _ W.orientation (T.isOrientedFold_restrictCarrier_val S hext)
-    ((T.isOrientedFold_contractFold S hext hk).restrict (T.contMDiff_contractFold S hext hk) _)
+    ((T.isOrientedFold_contractFold S hext hk).restrict ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))) _)
 
 end LastPiece
 
@@ -717,11 +671,11 @@ end LastSides
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-structure StarGroup {W : CompactCarrier.{u}} (T : TorusPresentation.{u} W) (d : SeifertData) where
+structure StarGroup {W : CompactCarrier.{u}} (T : TorusPresentation.{u} W) (d : Seifert.Data.SeifertData) where
   center : Fin T.components.count
   product : ProductFibredPiece T center d.k
   arm : Fin d.fillingCount → Fin T.pairing.count
@@ -730,11 +684,11 @@ structure StarGroup {W : CompactCarrier.{u}} (T : TorusPresentation.{u} W) (d : 
   arm_injective : Function.Injective arm
   no_self : ∀ k, T.leftPiece k = center → T.rightPiece k ≠ center
   slope : ∀ l, torusUnit (T.pairing.matching (arm l)) • meridianSlope =
-    PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)
+    DehnFilling.PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)
 
 namespace StarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {d : Seifert.Data.SeifertData}
   (G : StarGroup T d)
 
 def set : Finset (Fin T.components.count) :=
@@ -910,9 +864,9 @@ def restrictBlock : SeifertBlock (T.restrictCarrier G.set hext) d where
 
 end StarGroup
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 section FlipGluing
 
@@ -1050,6 +1004,21 @@ end FlipGluing
 
 section Swap
 
+private theorem orientation_reverse_trans {A B C D : Type*}
+    [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+    [AddCommGroup C] [Module ℝ C] [AddCommGroup D] [Module ℝ D]
+    (L : A ≃ₗ[ℝ] B) (R : A ≃ₗ[ℝ] C) (S : D ≃ₗ[ℝ] A)
+    (oL : Orientation ℝ B (Fin 3)) (oR : Orientation ℝ C (Fin 3))
+    (h : Orientation.map (Fin 3) L.symm oL = -Orientation.map (Fin 3) R.symm oR) :
+    Orientation.map (Fin 3) (S.trans R).symm oR =
+      -Orientation.map (Fin 3) (S.trans L).symm oL := by
+  have hswap : Orientation.map (Fin 3) R.symm oR =
+      -Orientation.map (Fin 3) L.symm oL :=
+    (neg_neg _).symm.trans (congrArg Neg.neg h).symm
+  rw [LinearEquiv.trans_symm, LinearEquiv.trans_symm,
+    DifferentialGeometry.Topology.orientation_map_trans, DifferentialGeometry.Topology.orientation_map_trans]
+  exact (congrArg (Orientation.map (Fin 3) S.symm) hswap).trans (Orientation.map_neg _ _)
+
 theorem reversesBoundaryOrientation_swap {C : CompactCarrier.{u}}
     (l r : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hl : l.source = halfCollarSource) (hr : r.source = halfCollarSource)
@@ -1058,81 +1027,46 @@ theorem reversesBoundaryOrientation_swap {C : CompactCarrier.{u}}
     ReversesBoundaryOrientation C r (fun p => l (φ.symm p.1, p.2)) := by
   intro t
   obtain ⟨L, R, hL, hR, ho⟩ := h (φ.symm t)
-  let Φ : (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
-      (Torus × EuclideanHalfSpace 1) :=
-    φ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
   let Ψ : (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
       (Torus × EuclideanHalfSpace 1) :=
     φ.symm.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
-  have hΦ : Φ (φ.symm t, halfZero) = (t, halfZero) := Prod.ext (φ.apply_symm_apply t) rfl
-  have hΨ : Ψ (t, halfZero) = (φ.symm t, halfZero) := rfl
+  have hΨinv : Ψ.symm (φ.symm t, halfZero) = (t, halfZero) :=
+    Prod.ext (φ.apply_symm_apply t) rfl
   have hrd : MDifferentiableAt halfCollarModel C.model r (t, halfZero) :=
     r.mdifferentiableAt (by simp) (by rw [hr]; exact zero_mem_halfCollarSource t)
   have hld : MDifferentiableAt halfCollarModel C.model l (φ.symm t, halfZero) :=
     l.mdifferentiableAt (by simp) (by rw [hl]; exact zero_mem_halfCollarSource _)
-  let A := (Φ.mfderivToContinuousLinearEquiv (by simp) (φ.symm t, halfZero)).toLinearEquiv
-  let B := (Ψ.mfderivToContinuousLinearEquiv (by simp) (t, halfZero)).toLinearEquiv
-  have hAB : ∀ v, A (B v) = v := by
-    intro v
-    have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel)
-      (I'' := halfCollarModel) (t, halfZero) (Φ.mdifferentiable (by simp) (Ψ (t, halfZero)))
-      (Ψ.mdifferentiable (by simp) (t, halfZero))
-    have hid : (Φ ∘ Ψ) = id := funext fun p => Prod.ext (φ.apply_symm_apply p.1) rfl
-    rw [hid, mfderiv_id] at hc
-    exact (congrArg (fun F => F v) hc).symm
-  have hRv : ∀ w, R w = mfderiv halfCollarModel C.model r (t, halfZero) (A w) := by
-    intro w
-    rw [hR w]
-    have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel) (I'' := C.model)
-      (φ.symm t, halfZero) (hΦ ▸ hrd) (Φ.mdifferentiable (by simp) (φ.symm t, halfZero))
-    have he : (fun p : Torus × EuclideanHalfSpace 1 => r (φ p.1, p.2)) = r ∘ Φ := rfl
-    rw [he, hc]
-    change mfderiv halfCollarModel C.model r (Φ (φ.symm t, halfZero))
-        (mfderiv halfCollarModel halfCollarModel Φ (φ.symm t, halfZero) w) = _
-    rw [hΦ]
-    rfl
-  have hR'v : ∀ v, L (B v) = mfderiv halfCollarModel C.model
-      (fun p : Torus × EuclideanHalfSpace 1 => l (φ.symm p.1, p.2)) (t, halfZero) v := by
-    intro v
-    have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel) (I'' := C.model)
-      (t, halfZero) hld (Ψ.mdifferentiable (by simp) (t, halfZero))
-    have he : (fun p : Torus × EuclideanHalfSpace 1 => l (φ.symm p.1, p.2)) = l ∘ Ψ := rfl
-    rw [he, hc]
-    exact hL (B v)
-  refine ⟨A.symm.trans R, B.trans L, fun v => ?_, fun v => hR'v v, ?_⟩
-  · change R (A.symm v) = _
-    rw [hRv]
-    exact congrArg _ (A.apply_symm_apply v)
-  · have hBA : ∀ v, B.symm v = A v := fun v => by
-      have e := hAB (B.symm v)
-      rw [LinearEquiv.apply_symm_apply] at e
-      exact e.symm
-    have e1 : (A.symm.trans R).symm = R.symm.trans A := LinearEquiv.ext fun _ => rfl
-    have e2 : (B.trans L).symm = L.symm.trans A := LinearEquiv.ext fun v => hBA (L.symm v)
-    have hp : r (φ (φ.symm t), halfZero) = r (t, halfZero) := by rw [φ.apply_symm_apply]
-    have ho' := ho
-    beta_reduce at ho'
-    rw [hp] at ho'
-    have k1 : Orientation.map (Fin 3) R.symm (C.orientation.orientation (r (t, halfZero))) =
-        -Orientation.map (Fin 3) L.symm (C.orientation.orientation (l (φ.symm t, halfZero))) :=
-      ((neg_neg _).symm.trans (congrArg Neg.neg ho').symm)
-    have s1 := (congrArg (fun e => Orientation.map (Fin 3) e
-      (C.orientation.orientation (r (t, halfZero)))) e1).trans
-      (orientation_map_trans_fin_three R.symm A (C.orientation.orientation (r (t, halfZero))))
-    have s3 := (congrArg (fun e => Orientation.map (Fin 3) e
-      (C.orientation.orientation (l (φ.symm t, halfZero)))) e2).trans
-      (orientation_map_trans_fin_three L.symm A
-        (C.orientation.orientation (l (φ.symm t, halfZero))))
-    exact s1.trans ((congrArg (Orientation.map (Fin 3) A) k1).trans
-      ((Orientation.map_neg _ _).trans (congrArg Neg.neg s3.symm)))
+  have hRd : MDifferentiableAt halfCollarModel C.model
+      (fun p : Torus × EuclideanHalfSpace 1 => r (φ p.1, p.2)) (φ.symm t, halfZero) := by
+    change MDifferentiableAt halfCollarModel C.model (r ∘ Ψ.symm) (φ.symm t, halfZero)
+    exact (hΨinv ▸ hrd).comp _ (Ψ.symm.mdifferentiable (by simp) _)
+  let B : TangentSpace halfCollarModel (t, halfZero) ≃ₗ[ℝ]
+      TangentSpace halfCollarModel (φ.symm t, halfZero) :=
+    (Ψ.mfderivToContinuousLinearEquiv (by simp) (t, halfZero)).toLinearEquiv
+  have hΨd : MDifferentiableAt halfCollarModel halfCollarModel Ψ (t, halfZero) :=
+    Ψ.mdifferentiable (by simp) (t, halfZero)
+  refine ⟨B.trans R, B.trans L, fun v => ?_, fun v => ?_, ?_⟩
+  · have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel) (I'' := C.model)
+      (t, halfZero) hRd hΨd
+    have he : ((fun p : Torus × EuclideanHalfSpace 1 => r (φ p.1, p.2)) ∘ Ψ) = r :=
+      funext fun p => congrArg r (Prod.ext (φ.apply_symm_apply p.1) rfl)
+    rw [he] at hc
+    exact (hR (B v)).trans (congrArg (fun F => F v) hc).symm
+  · have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel) (I'' := C.model)
+      (t, halfZero) hld hΨd
+    exact (hL (B v)).trans (congrArg (fun F => F v) hc).symm
+  · have hp : r (φ (φ.symm t), halfZero) = r (t, halfZero) := by rw [φ.apply_symm_apply]
+    beta_reduce at ho
+    rw [hp] at ho
+    exact orientation_reverse_trans L R B _ _ ho
 
 end Swap
 
 section FlipPairing
 
-variable {C : CompactCarrier.{u}} (P : TorusPairing C) (σ : Fin P.count → Bool)
+variable {C : CompactCarrier.{u}} (P : Geometrization.GraphPresentation.TorusPairing C) (σ : Fin P.count → Bool)
 
-def flipPairing : TorusPairing C where
+def flipPairing : Geometrization.GraphPresentation.TorusPairing C where
   count := P.count
   gluing := flipGluing P.gluing σ
   leftParam k := if h : σ k then
@@ -1237,7 +1171,10 @@ def seamFlipChart (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) {W : Com
 
 theorem seamFlipChart_apply (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) {W : CompactCarrier.{u}}
     (c : PartialDiffeomorph signedCollarModel W.model (Torus × ℝ) W.Carrier ∞)
-    (p : Torus × ℝ) : seamFlipChart φ c p = c (φ.symm p.1, -p.2) := rfl
+    (p : Torus × ℝ) : seamFlipChart φ c p = c (φ.symm p.1, -p.2) := by
+  dsimp only [seamFlipChart]
+  rw [PartialDiffeomorph.trans_apply]
+  exact congrArg (fun q => c q) (seamFlipDiffeomorph_apply φ p)
 
 theorem seamFlipChart_source (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
     {W : CompactCarrier.{u}}
@@ -1317,7 +1254,7 @@ theorem flipSeam_zero (k : Fin T.pairing.count) (t : Torus) :
 theorem flipSeam_positive (k : Fin T.pairing.count) (t : Torus) (a : ℝ) (ha : 0 ≤ a)
     (h1 : a < 1) : T.flipSeam σ k (t, a) = T.flipReconstruction σ
       ((flipPairing T.pairing σ).quotientMap ((flipPairing T.pairing σ).rightCollar k
-        ((flipPairing T.pairing σ).matching k t, halfPoint a ha))) := by
+        ((flipPairing T.pairing σ).matching k t, halfSpacePoint a ha))) := by
   change _ = T.reconstruction (T.pairing.quotientMap _)
   rw [flipPairing_rightCollar, flipPairing_matching]
   unfold flipSeam
@@ -1332,7 +1269,7 @@ theorem flipSeam_positive (k : Fin T.pairing.count) (t : Torus) (a : ℝ) (ha : 
 theorem flipSeam_negative (k : Fin T.pairing.count) (t : Torus) (a : ℝ) (ha : a ≤ 0)
     (h1 : -1 < a) : T.flipSeam σ k (t, a) = T.flipReconstruction σ
       ((flipPairing T.pairing σ).quotientMap ((flipPairing T.pairing σ).leftCollar k
-        (t, halfPoint (-a) (neg_nonneg.mpr ha)))) := by
+        (t, halfSpacePoint (-a) (neg_nonneg.mpr ha)))) := by
   change _ = T.reconstruction (T.pairing.quotientMap _)
   rw [flipPairing_leftCollar]
   unfold flipSeam
@@ -1480,7 +1417,7 @@ namespace ProductFibredPiece
 variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {i : Fin T.components.count}
   {k : ℕ}
 
-def flip (P : ProductFibredPiece T i k) (σ : Fin T.pairing.count → Bool) :
+protected def flip (P : ProductFibredPiece T i k) (σ : Fin T.pairing.count → Bool) :
     ProductFibredPiece (T.flipSeams σ) i k where
   base := P.base
   port := P.port.trans (T.ownedSideFlip σ i)
@@ -1495,16 +1432,12 @@ namespace ElementaryPresentation
 
 variable {W : CompactCarrier.{u}}
 
-def flip (E : ElementaryPresentation W) (σ : Fin E.toTorus.pairing.count → Bool) :
+protected def flip (E : ElementaryPresentation W) (σ : Fin E.toTorus.pairing.count → Bool) :
     ElementaryPresentation W where
   toTorus := E.toTorus.flipSeams σ
   kind := E.kind
   kind_mem := E.kind_mem
   piece i := (E.piece i).flip σ
-
-theorem torusUnit_symm (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    torusUnit φ.symm = (torusUnit φ)⁻¹ :=
-  Units.ext rfl
 
 variable (E : ElementaryPresentation W) (σ : Fin E.toTorus.pairing.count → Bool)
 
@@ -1515,7 +1448,7 @@ theorem kind_flip (i : Fin E.toTorus.components.count) : (E.flip σ).kind i = E.
 theorem seamPiece_flip (j : Fin E.toTorus.pairing.count) (b : Bool) :
     (E.flip σ).seamPiece j b = E.seamPiece j (b ^^ σ j) := by
   cases b <;> by_cases h : σ j = true <;>
-    simp [seamPiece, flip, TorusPresentation.flipSeams, TorusPresentation.flipLeftPiece,
+    simp [seamPiece, ElementaryPresentation.flip, TorusPresentation.flipSeams, TorusPresentation.flipLeftPiece,
       TorusPresentation.flipRightPiece, h]
 
 theorem hostPiece_flip (j : Fin E.toTorus.pairing.count) (b : Bool) :
@@ -1531,13 +1464,13 @@ theorem fillingDistance_flip (j : Fin E.toTorus.pairing.count) (b : Bool) :
       ite_eq_left h
     cases b
     · simp only [h, Bool.false_xor]
-      change PrimitiveSlope.delta (torusUnit ((E.flip σ).toTorus.pairing.matching j) •
-        fiberSlope) meridianSlope = PrimitiveSlope.delta
+      change DehnFilling.PrimitiveSlope.delta (torusUnit ((E.flip σ).toTorus.pairing.matching j) •
+        fiberSlope) meridianSlope = DehnFilling.PrimitiveSlope.delta
           (torusUnit (E.toTorus.pairing.matching j) • meridianSlope) fiberSlope
-      rw [hm, torusUnit_symm, PrimitiveSlope.delta_comm,
-        ← PrimitiveSlope.delta_smul (torusUnit (E.toTorus.pairing.matching j)), smul_inv_smul]
+      rw [hm, torusUnit_symm, DehnFilling.PrimitiveSlope.delta_comm,
+        ← DehnFilling.PrimitiveSlope.delta_smul (torusUnit (E.toTorus.pairing.matching j)), smul_inv_smul]
     · simp only [h, Bool.true_xor, Bool.not_true]
-      change PrimitiveSlope.delta (torusUnit ((E.flip σ).toTorus.pairing.matching j) •
+      change DehnFilling.PrimitiveSlope.delta (torusUnit ((E.flip σ).toTorus.pairing.matching j) •
         meridianSlope) fiberSlope = _
       rw [hm, torusUnit_symm, fillingDistance_false]
   · have hm : (E.flip σ).toTorus.pairing.matching j = E.toTorus.pairing.matching j :=
@@ -1545,24 +1478,24 @@ theorem fillingDistance_flip (j : Fin E.toTorus.pairing.count) (b : Bool) :
     rw [Bool.not_eq_true] at h
     simp only [h, Bool.xor_false]
     cases b
-    · change PrimitiveSlope.delta (torusUnit ((E.flip σ).toTorus.pairing.matching j) •
-        fiberSlope) meridianSlope = PrimitiveSlope.delta
+    · change DehnFilling.PrimitiveSlope.delta (torusUnit ((E.flip σ).toTorus.pairing.matching j) •
+        fiberSlope) meridianSlope = DehnFilling.PrimitiveSlope.delta
           (torusUnit (E.toTorus.pairing.matching j) • fiberSlope) meridianSlope
       rw [hm]
-    · change PrimitiveSlope.delta (torusUnit ((E.flip σ).toTorus.pairing.matching j) •
-        meridianSlope) fiberSlope = PrimitiveSlope.delta
+    · change DehnFilling.PrimitiveSlope.delta (torusUnit ((E.flip σ).toTorus.pairing.matching j) •
+        meridianSlope) fiberSlope = DehnFilling.PrimitiveSlope.delta
           (torusUnit (E.toTorus.pairing.matching j) • meridianSlope) fiberSlope
       rw [hm]
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace StarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {d : Seifert.Data.SeifertData}
   (G : StarGroup T d) (hext : ∀ i, T.externalPiece i ∉ G.set)
   (hk : T.cutCarrier.kind = .withBoundary) (r0 : (T.restrictCarrier G.set hext).Carrier)
 
@@ -1593,9 +1526,9 @@ theorem contractBlock_data : (G.contractBlock hext hk r0).data = d := rfl
 
 end StarGroup
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ProductFibredPiece
 
@@ -1657,7 +1590,7 @@ end TorusPresentation
 
 namespace StarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {d : Seifert.Data.SeifertData}
   (G : StarGroup T d) {S : Finset (Fin T.components.count)}
   (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.kind = .withBoundary)
   (hconn : IsConnected (Set.range (T.restrictMap S) \ T.crossingSurface S))
@@ -1704,11 +1637,11 @@ def transfer : StarGroup (T.contract S hext hk hconn) d where
 
 end StarGroup
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-def GoodData (d : SeifertData) : Prop :=
+def GoodData (d : Seifert.Data.SeifertData) : Prop :=
   ∀ (V : CompactCarrier.{u}) (B : SeifertBlock V d), B.IsGoodBlock
 
 namespace PieceBlock
@@ -1728,7 +1661,7 @@ end PieceBlock
 
 namespace StarGroup
 
-variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {d : SeifertData}
+variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {d : Seifert.Data.SeifertData}
   (G : StarGroup T d) {S : Finset (Fin T.components.count)}
   (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.kind = .withBoundary)
   (hconn : IsConnected (Set.range (T.restrictMap S) \ T.crossingSurface S))
@@ -1755,7 +1688,7 @@ theorem contractIndex_mem_transfer_set {i : Fin T.components.count} (hi : i ∉ 
 end StarGroup
 
 structure Grouping {W : CompactCarrier.{u}} (T : TorusPresentation.{u} W) (n : ℕ) where
-  data : Fin n → SeifertData
+  data : Fin n → Seifert.Data.SeifertData
   group : (a : Fin n) → StarGroup T (data a)
   arm_pos : ∀ a, 0 < (data a).fillingCount
   good : ∀ a, GoodData.{u} (data a)
@@ -1776,9 +1709,9 @@ theorem exists_isGood_zero (Γ : Grouping T 0) : ∃ B : BlockedPresentation W, 
 
 end Grouping
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace Grouping
 
@@ -1877,34 +1810,34 @@ theorem Grouping.exists_isGood {W : CompactCarrier.{u}} :
   | 0, _, _, Γ => Γ.exists_isGood_zero
   | n + 1, _, hW, Γ => Grouping.exists_isGood n (T := Γ.next hW) hW (Γ.nextGrouping hW)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-theorem exists_cone_of_two_le_delta (s : PrimitiveSlope)
-    (h : 2 ≤ PrimitiveSlope.delta s fiberSlope) :
+theorem exists_cone_of_two_le_delta (s : DehnFilling.PrimitiveSlope)
+    (h : 2 ≤ DehnFilling.PrimitiveSlope.delta s fiberSlope) :
     ∃ c : ℕ × ℤ, ∃ hc : Int.gcd (c.1 : ℤ) c.2 = 1, 2 ≤ c.1 ∧
-      s = PrimitiveSlope.mk ((c.1 : ℤ), c.2) hc := by
-  induction s using PrimitiveSlope.ind with
+      s = DehnFilling.PrimitiveSlope.mk ((c.1 : ℤ), c.2) hc := by
+  induction s using DehnFilling.PrimitiveSlope.ind with
   | h v hv =>
-    rw [fiberSlope, PrimitiveSlope.delta_mk] at h
-    simp only [slopeDet, mul_one, mul_zero, sub_zero] at h
+    rw [fiberSlope, DehnFilling.PrimitiveSlope.delta_mk] at h
+    simp only [DifferentialGeometry.Topology.FundamentalGroup.slopeDet, mul_one, mul_zero, sub_zero] at h
     rcases le_or_gt 0 v.1 with h0 | h0
     · have hv1 : ((v.1.natAbs : ℕ) : ℤ) = v.1 := Int.natAbs_of_nonneg h0
       have hc : Int.gcd ((v.1.natAbs : ℕ) : ℤ) v.2 = 1 := by rw [hv1]; exact hv
       exact ⟨(v.1.natAbs, v.2), hc, h,
-        (PrimitiveSlope.mk_eq_mk_iff (w := ((v.1.natAbs : ℤ), v.2)) hv hc).mpr
+        (DehnFilling.PrimitiveSlope.mk_eq_mk_iff (w := ((v.1.natAbs : ℤ), v.2)) hv hc).mpr
           (Or.inl (Prod.ext hv1 rfl))⟩
     · have hv1 : ((v.1.natAbs : ℕ) : ℤ) = -v.1 := Int.ofNat_natAbs_of_nonpos h0.le
       have hc : Int.gcd ((v.1.natAbs : ℕ) : ℤ) (-v.2) = 1 := by
         rw [hv1, Int.gcd_neg, Int.neg_gcd]
         exact hv
       exact ⟨(v.1.natAbs, -v.2), hc, h,
-        (PrimitiveSlope.mk_eq_mk_iff (w := ((v.1.natAbs : ℤ), -v.2)) hv hc).mpr
+        (DehnFilling.PrimitiveSlope.mk_eq_mk_iff (w := ((v.1.natAbs : ℤ), -v.2)) hv hc).mpr
           (Or.inr (Prod.ext hv1 rfl))⟩
 
 def coneData (m : ℕ) (hm : m ≤ 3) (c : Fin m → ℕ × ℤ) (hc2 : ∀ l, 2 ≤ (c l).1)
-    (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1) : SeifertData where
+    (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1) : Seifert.Data.SeifertData where
   k := 3
   ports := 3 - m
   cones := List.ofFn c
@@ -1924,7 +1857,7 @@ def coneData (m : ℕ) (hm : m ≤ 3) (c : Fin m → ℕ × ℤ) (hc2 : ∀ l, 2
 theorem coneData_fillingCount (m : ℕ) (hm : m ≤ 3) (c : Fin m → ℕ × ℤ) (hc2 : ∀ l, 2 ≤ (c l).1)
     (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1) :
     (coneData m hm c hc2 hcg).fillingCount = m := by
-  simp [coneData, SeifertData.fillingCount]
+  simp [coneData, Seifert.Data.SeifertData.fillingCount]
 
 theorem coneData_fillingSlope (m : ℕ) (hm : m ≤ 3) (c : Fin m → ℕ × ℤ)
     (hc2 : ∀ l, 2 ≤ (c l).1) (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1)
@@ -1934,10 +1867,10 @@ theorem coneData_fillingSlope (m : ℕ) (hm : m ≤ 3) (c : Fin m → ℕ × ℤ
         (c (l.cast (coneData_fillingCount m hm c hc2 hcg))).2) := by
   have h0 : (coneData m hm c hc2 hcg).fillingCount =
       (coneData m hm c hc2 hcg).cones.length := by
-    simp [coneData, SeifertData.fillingCount]
+    simp [coneData, Seifert.Data.SeifertData.fillingCount]
   have hl : l = Fin.castAdd (coneData m hm c hc2 hcg).normals.length (l.cast h0) :=
     Fin.ext rfl
-  unfold SeifertData.fillingSlope
+  unfold Seifert.Data.SeifertData.fillingSlope
   conv_lhs => rw [hl, Fin.append_left]
   simp only [coneData, Fin.getElem_fin, List.getElem_ofFn]
   rfl
@@ -1947,9 +1880,9 @@ theorem goodData_coneData_one (c : Fin 1 → ℕ × ℤ) (hc2 : ∀ l, 2 ≤ (c 
     GoodData.{u} (coneData 1 (by norm_num) c hc2 hcg) :=
   fun _ B => B.isGoodBlock_of_one_filling rfl (coneData_fillingCount _ _ _ _ _)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem goodData_coneData_three (c : Fin 3 → ℕ × ℤ) (hc2 : ∀ l, 2 ≤ (c l).1)
     (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1) :
@@ -1960,9 +1893,9 @@ theorem goodData_productData (k : ℕ) (hk1 : 1 ≤ k) (hk2 : 2 ≤ k) (hk3 : k 
     GoodData.{u} (productData k hk1 hk3) :=
   fun _ B => SeifertBlock.isGoodBlock_of_fillingCount_eq_zero B (by exact hk2) rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2016,9 +1949,9 @@ theorem two_le_fillingDistance (hE : E.IsMoveFree)
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2029,12 +1962,12 @@ def armCount : ℕ := Fintype.card {j // E.IsArm c j}
 
 def armEquiv : Fin (E.armCount c) ≃ {j // E.IsArm c j} := (Fintype.equivFin _).symm
 
-def armSlope (l : Fin (E.armCount c)) : PrimitiveSlope :=
+def armSlope (l : Fin (E.armCount c)) : DehnFilling.PrimitiveSlope :=
   torusUnit (E.toTorus.pairing.matching (E.armEquiv c l).val) • meridianSlope
 
 include hE hR in
 theorem two_le_delta_armSlope (l : Fin (E.armCount c)) :
-    2 ≤ PrimitiveSlope.delta (E.armSlope c l) fiberSlope :=
+    2 ≤ DehnFilling.PrimitiveSlope.delta (E.armSlope c l) fiberSlope :=
   (E.two_le_fillingDistance hE hR (E.armEquiv c l)).2
 
 def armCone (l : Fin (E.armCount c)) : ℕ × ℤ :=
@@ -2043,7 +1976,7 @@ def armCone (l : Fin (E.armCount c)) : ℕ × ℤ :=
 theorem armCone_spec (l : Fin (E.armCount c)) :
     ∃ hc : Int.gcd ((E.armCone hE hR c l).1 : ℤ) (E.armCone hE hR c l).2 = 1,
       2 ≤ (E.armCone hE hR c l).1 ∧
-        E.armSlope c l = PrimitiveSlope.mk (((E.armCone hE hR c l).1 : ℤ),
+        E.armSlope c l = DehnFilling.PrimitiveSlope.mk (((E.armCone hE hR c l).1 : ℤ),
           (E.armCone hE hR c l).2) hc :=
   Classical.choose_spec (exists_cone_of_two_le_delta _ (E.two_le_delta_armSlope hE hR c l))
 
@@ -2053,7 +1986,7 @@ theorem armCount_le_three : E.armCount c ≤ 3 := by
   unfold armCount
   omega
 
-def centreData : SeifertData :=
+def centreData : Seifert.Data.SeifertData :=
   coneData (E.armCount c) (E.armCount_le_three c) (E.armCone hE hR c)
     (fun l => (E.armCone_spec hE hR c l).2.1) (fun l => (E.armCone_spec hE hR c l).1)
 
@@ -2076,22 +2009,22 @@ def centreGroup (hc3 : E.kind c = 3)
     exact Fin.cast_injective _ h1
   no_self := hS
   slope l := by
-    refine (E.armCone_spec hE hR c _).2.2.trans ((PrimitiveSlope.mk_eq_mk_iff _ _).mpr
+    refine (E.armCone_spec hE hR c _).2.2.trans ((DehnFilling.PrimitiveSlope.mk_eq_mk_iff _ _).mpr
       (Or.inl ?_))
     exact coneData_fillingSlope _ _ _ _ _ l
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem goodData_coneData_two (c : Fin 2 → ℕ × ℤ) (hc2 : ∀ l, 2 ≤ (c l).1)
     (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1) :
     GoodData.{u} (coneData 2 (by norm_num) c hc2 hcg) := by
   intro V B
   refine filledBlockGoodness V _ B (by simp [coneData]) ?_
-  simp [SeifertData.IsSolidTorus, coneData]
+  simp [Seifert.Data.SeifertData.IsSolidTorus, coneData]
 
 theorem goodData_coneData (m : ℕ) (hm : m ≤ 3) (h1 : 1 ≤ m) (c : Fin m → ℕ × ℤ)
     (hc2 : ∀ l, 2 ≤ (c l).1) (hcg : ∀ l, Int.gcd ((c l).1 : ℤ) (c l).2 = 1) :
@@ -2177,9 +2110,9 @@ theorem kind_ne_one_of_not_mem (hW : E.toTorus.externalCount = 0)
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2212,16 +2145,16 @@ theorem exists_isGood_blockedPresentation : ∃ B : BlockedPresentation W, B.IsG
 end ElementaryPresentation
 
 theorem seifertFactor_of_isMoveFree_of_normal {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (hE : E.IsMoveFree)
+    (E : ElementaryPresentation (Geometrization.carrier Q)) (hE : E.IsMoveFree)
     (hR : ∀ j, E.kind (E.toTorus.rightPiece j) ≠ 1)
     (hS : ∀ c, 0 < E.armCount c → ∀ k, E.toTorus.leftPiece k = c →
       E.toTorus.rightPiece k ≠ c) : SeifertFactor Q :=
   Or.inr (Or.inr (E.exists_isGood_blockedPresentation hE hR hS
     E.toTorus.externalCount_eq_zero))
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
@@ -2258,14 +2191,14 @@ theorem kind_rightPiece_flip_ne
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace TorusPresentation
 
 theorem mem_of_not_isCrossing {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (T : TorusPresentation (NoCuts.carrier Q)) (S : Finset (Fin T.components.count))
+    (T : TorusPresentation (Geometrization.carrier Q)) (S : Finset (Fin T.components.count))
     (hS : S.Nonempty) (hnc : ∀ k, ¬ T.IsCrossing S k) (i : Fin T.components.count) : i ∈ S := by
   have hcross : T.crossingSurface S = ∅ := by
     rw [Set.eq_empty_iff_forall_notMem]
@@ -2301,60 +2234,60 @@ theorem mem_of_not_isCrossing {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 end TorusPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-theorem exists_pos_of_one_le_delta (s : PrimitiveSlope)
-    (h : 1 ≤ PrimitiveSlope.delta s fiberSlope) :
+theorem exists_pos_of_one_le_delta (s : DehnFilling.PrimitiveSlope)
+    (h : 1 ≤ DehnFilling.PrimitiveSlope.delta s fiberSlope) :
     ∃ c : ℕ × ℤ, ∃ hc : Int.gcd (c.1 : ℤ) c.2 = 1, 1 ≤ c.1 ∧
-      s = PrimitiveSlope.mk ((c.1 : ℤ), c.2) hc := by
-  induction s using PrimitiveSlope.ind with
+      s = DehnFilling.PrimitiveSlope.mk ((c.1 : ℤ), c.2) hc := by
+  induction s using DehnFilling.PrimitiveSlope.ind with
   | h v hv =>
-    rw [fiberSlope, PrimitiveSlope.delta_mk] at h
-    simp only [slopeDet, mul_one, mul_zero, sub_zero] at h
+    rw [fiberSlope, DehnFilling.PrimitiveSlope.delta_mk] at h
+    simp only [DifferentialGeometry.Topology.FundamentalGroup.slopeDet, mul_one, mul_zero, sub_zero] at h
     rcases le_or_gt 0 v.1 with h0 | h0
     · have hv1 : ((v.1.natAbs : ℕ) : ℤ) = v.1 := Int.natAbs_of_nonneg h0
       have hc : Int.gcd ((v.1.natAbs : ℕ) : ℤ) v.2 = 1 := by rw [hv1]; exact hv
       exact ⟨(v.1.natAbs, v.2), hc, h,
-        (PrimitiveSlope.mk_eq_mk_iff (w := ((v.1.natAbs : ℤ), v.2)) hv hc).mpr
+        (DehnFilling.PrimitiveSlope.mk_eq_mk_iff (w := ((v.1.natAbs : ℤ), v.2)) hv hc).mpr
           (Or.inl (Prod.ext hv1 rfl))⟩
     · have hv1 : ((v.1.natAbs : ℕ) : ℤ) = -v.1 := Int.ofNat_natAbs_of_nonpos h0.le
       have hc : Int.gcd ((v.1.natAbs : ℕ) : ℤ) (-v.2) = 1 := by
         rw [hv1, Int.gcd_neg, Int.neg_gcd]
         exact hv
       exact ⟨(v.1.natAbs, -v.2), hc, h,
-        (PrimitiveSlope.mk_eq_mk_iff (w := ((v.1.natAbs : ℤ), -v.2)) hv hc).mpr
+        (DehnFilling.PrimitiveSlope.mk_eq_mk_iff (w := ((v.1.natAbs : ℤ), -v.2)) hv hc).mpr
           (Or.inr (Prod.ext hv1 rfl))⟩
 
-def lensConeData (c : ℕ × ℤ) (h2 : 2 ≤ c.1) (hc : Int.gcd (c.1 : ℤ) c.2 = 1) : SeifertData :=
+def lensConeData (c : ℕ × ℤ) (h2 : 2 ≤ c.1) (hc : Int.gcd (c.1 : ℤ) c.2 = 1) : Seifert.Data.SeifertData :=
   ⟨1, 0, [c], [], le_rfl, by norm_num, by simpa using h2, by simpa using hc, rfl⟩
 
-def lensNormalData (q : ℤ) : SeifertData :=
+def lensNormalData (q : ℤ) : Seifert.Data.SeifertData :=
   ⟨1, 0, [], [q], le_rfl, by norm_num, by simp, by simp, rfl⟩
 
 theorem lensConeData_fillingSlope (c : ℕ × ℤ) (h2 : 2 ≤ c.1) (hc : Int.gcd (c.1 : ℤ) c.2 = 1)
     (l : Fin (lensConeData c h2 hc).fillingCount) :
     (lensConeData c h2 hc).fillingSlope l = ((c.1 : ℤ), c.2) := by
-  obtain rfl : l = ⟨0, by simp [lensConeData, SeifertData.fillingCount]⟩ :=
-    Fin.ext (by have := l.isLt; simp [lensConeData, SeifertData.fillingCount] at this; omega)
+  obtain rfl : l = ⟨0, by simp [lensConeData, Seifert.Data.SeifertData.fillingCount]⟩ :=
+    Fin.ext (by have := l.isLt; simp [lensConeData, Seifert.Data.SeifertData.fillingCount] at this; omega)
   rfl
 
 theorem lensNormalData_fillingSlope (q : ℤ) (l : Fin (lensNormalData q).fillingCount) :
     (lensNormalData q).fillingSlope l = (1, q) := by
-  obtain rfl : l = ⟨0, by simp [lensNormalData, SeifertData.fillingCount]⟩ :=
-    Fin.ext (by have := l.isLt; simp [lensNormalData, SeifertData.fillingCount] at this; omega)
+  obtain rfl : l = ⟨0, by simp [lensNormalData, Seifert.Data.SeifertData.fillingCount]⟩ :=
+    Fin.ext (by have := l.isLt; simp [lensNormalData, Seifert.Data.SeifertData.fillingCount] at this; omega)
   rfl
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
 section Lens
 
-variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (NoCuts.carrier Q))
+variable {Q : ConnectedClosedOrientedManifold.{u} 3} (E : ElementaryPresentation (Geometrization.carrier Q))
   {j : Fin E.toTorus.pairing.count} (hL : E.kind (E.toTorus.leftPiece j) = 1)
   (hR1 : E.kind (E.toTorus.rightPiece j) = 1)
 
@@ -2363,9 +2296,9 @@ theorem side_eq_of_kind_one {i : Fin E.toTorus.components.count} (hi : E.kind i 
   have h := (E.pieceOfKind hi).card_ownedSide
   (Fintype.card_le_one_iff_subsingleton.mp h.le).elim s s'
 
-def lensGroup (d : SeifertData) (hk : d.k = 1) (hcount : d.fillingCount = 1)
+def lensGroup (d : Seifert.Data.SeifertData) (hk : d.k = 1) (hcount : d.fillingCount = 1)
     (hslope : ∀ l, torusUnit (E.toTorus.pairing.matching j) • meridianSlope =
-      PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)) :
+      DehnFilling.PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)) :
     StarGroup E.toTorus d where
   center := E.toTorus.rightPiece j
   product := E.pieceOfKind (hR1.trans hk.symm)
@@ -2378,9 +2311,9 @@ def lensGroup (d : SeifertData) (hk : d.k = 1) (hcount : d.fillingCount = 1)
     exact absurd this (by simp)
   slope := hslope
 
-theorem mem_lensGroup_set (d : SeifertData) (hk : d.k = 1) (hcount : d.fillingCount = 1)
+theorem mem_lensGroup_set (d : Seifert.Data.SeifertData) (hk : d.k = 1) (hcount : d.fillingCount = 1)
     (hslope : ∀ l, torusUnit (E.toTorus.pairing.matching j) • meridianSlope =
-      PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l))
+      DehnFilling.PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l))
     (i : Fin E.toTorus.components.count) :
     i ∈ (E.lensGroup hL hR1 d hk hcount hslope).set := by
   let G := E.lensGroup hL hR1 d hk hcount hslope
@@ -2408,10 +2341,10 @@ theorem mem_lensGroup_set (d : SeifertData) (hk : d.k = 1) (hcount : d.fillingCo
     · have := congrArg Subtype.val (E.side_eq_of_kind_one hL ⟨.inr (.inl k), he⟩ ⟨.inl j, rfl⟩)
       exact absurd this (by simp)
 
-def lensGrouping (d : SeifertData) (hk : d.k = 1) (hcount : d.fillingCount = 1)
+def lensGrouping (d : Seifert.Data.SeifertData) (hk : d.k = 1) (hcount : d.fillingCount = 1)
     (hports : d.ports = 0)
     (hslope : ∀ l, torusUnit (E.toTorus.pairing.matching j) • meridianSlope =
-      PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)) :
+      DehnFilling.PrimitiveSlope.mk (d.fillingSlope l) (d.isPrimitive_fillingSlope l)) :
     Grouping E.toTorus 1 where
   data _ := d
   group _ := E.lensGroup hL hR1 d hk hcount hslope
@@ -2428,12 +2361,12 @@ theorem seifertFactor_of_solidSeam (hpos : 1 ≤ E.fillingDistance j true) : Sei
   by_cases h2 : 2 ≤ c.1
   · refine Grouping.exists_isGood 1 E.toTorus.externalCount_eq_zero
       (E.lensGrouping hL hR1 (lensConeData c h2 hc) rfl rfl rfl fun l => ?_)
-    exact hs.trans ((PrimitiveSlope.mk_eq_mk_iff _ _).mpr
+    exact hs.trans ((DehnFilling.PrimitiveSlope.mk_eq_mk_iff _ _).mpr
       (Or.inl (lensConeData_fillingSlope c h2 hc l)))
   · have hc1 : c.1 = 1 := by omega
     refine Grouping.exists_isGood 1 E.toTorus.externalCount_eq_zero
       (E.lensGrouping hL hR1 (lensNormalData c.2) rfl rfl rfl fun l => ?_)
-    refine hs.trans ((PrimitiveSlope.mk_eq_mk_iff _ _).mpr (Or.inl ?_))
+    refine hs.trans ((DehnFilling.PrimitiveSlope.mk_eq_mk_iff _ _).mpr (Or.inl ?_))
     rw [lensNormalData_fillingSlope, hc1]
     rfl
 
@@ -2441,14 +2374,14 @@ end Lens
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 namespace ElementaryPresentation
 
 theorem seifertFactor_of_solidSeam_flip {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
+    (E : ElementaryPresentation (Geometrization.carrier Q)) {j : Fin E.toTorus.pairing.count}
     (hL : E.kind (E.toTorus.leftPiece j) = 1) (hR : E.kind (E.toTorus.rightPiece j) = 1)
     (h1 : 1 ≤ E.fillingDistance j false) : SeifertFactor Q := by
   let σ : Fin E.toTorus.pairing.count → Bool := fun k => decide (k = j)
@@ -2470,4 +2403,4 @@ theorem seifertFactor_of_solidSeam_flip {Q : ConnectedClosedOrientedManifold.{u}
 
 end ElementaryPresentation
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

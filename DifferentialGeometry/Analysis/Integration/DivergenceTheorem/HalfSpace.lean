@@ -1,11 +1,15 @@
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.Calculus.TangentCone.Prod
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+
+public section
 
 set_option autoImplicit false
 
@@ -115,7 +119,7 @@ theorem integral_fderivWithin_normal_half_space_of_hasCompactSupport
       filter_upwards with x
       have hiso : Isometry (fun t : Real => (x, t)) := by
         apply Isometry.of_dist_eq
-        intro t r
+        intro t _
         simp
       have hslice := hcs.comp_isClosedEmbedding hiso.isClosedEmbedding
       rw [hasCompactSupport_iff_eventuallyEq, Filter.coclosedCompact_eq_cocompact] at hslice
@@ -152,7 +156,7 @@ theorem integral_fderivWithin_tangent_half_space_eq_zero_of_hasCompactSupport
     (hu : ContDiffOn Real 1 u (univ ×ˢ Ici a)) (hcs : HasCompactSupport u) (v : E) :
     ∫ p, fderivWithin Real u (univ ×ˢ Ici a) p (v, 0)
         ∂(mu.prod (volume.restrict (Ioi a))) = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   have hint := (integrable_fderivWithin_half_space_of_hasCompactSupport (mu := mu) hu hcs)
     |>.apply_continuousLinearMap (v, 0)
   rw [integral_prod_symm _ hint]
@@ -203,7 +207,7 @@ theorem integral_trace_fderivWithin_half_space_of_hasCompactSupport
         (fderivWithin Real u (univ ×ˢ Ici a) p).toLinearMap
         ∂(mu.prod (volume.restrict (Ioi a))) =
       -∫ x, (u (x, a)).2 ∂mu := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace Real E
   let nu := mu.prod (volume.restrict (Ioi a))
   let D := fderivWithin Real u (univ ×ˢ Ici a)
   have hDint : Integrable D nu := integrable_fderivWithin_half_space_of_hasCompactSupport hu hcs

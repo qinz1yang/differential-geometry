@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusBand
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusBand
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
+
+public section
 
 open Finset Set
 

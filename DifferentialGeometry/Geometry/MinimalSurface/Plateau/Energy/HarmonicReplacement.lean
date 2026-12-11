@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
-import DifferentialGeometry.Analysis.Convex.CoordinateBox
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+module
+
+public import DifferentialGeometry.Analysis.Convex.CoordinateBox
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
+
+public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory
@@ -101,11 +103,10 @@ theorem weak_replacement_energy_le_of_memW01p_sub_of_disk_energy_minimizing_sequ
     apply Measure.restrict_congr_set
     have hnull := measure_eq_zero_iff_ae_notMem.mp (Measure.addHaar_sphere volume b a)
     filter_upwards [hnull] with x hx
-    apply propext
     exact ⟨fun h => lt_of_le_of_ne h hx, fun h => Metric.ball_subset_closedBall h⟩
   rw [heqμ] at hcomp
   let hva (i : ι) := DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball
-    (Metric.ball_subset_ball hac.le) (hvc i)
+    (_root_.Metric.ball_subset_ball hac.le) (hvc i)
   have hveq : v =ᵐ[volume.restrict (Metric.ball b a)] q := by
     filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
     exact hvq hx

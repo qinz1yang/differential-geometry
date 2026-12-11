@@ -1,0 +1,974 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame.Defs
+
+@[expose] public section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+universe u v
+
+section Generator
+
+theorem carriesFundamentalGroupOnto_of_nestedSolidTorus {Y : Type*} [TopologicalSpace Y]
+    {J T : Set Y} {S₁ S₂ Te Je : Set (EuclideanSpace ℝ (Fin 3))} (hJT : J ⊆ T)
+    (Φ : T ≃ₜ Te) (hΦ : ∀ y : T, (y : Y) ∈ J ↔ (Φ y : EuclideanSpace ℝ (Fin 3)) ∈ Je)
+    (hS₁ : IsTopologicalSolidTorus S₁) (hS₂ : IsTopologicalSolidTorus S₂)
+    (hTe : IsCombinatorialSolidTorus Te) (h₁T : S₁ ⊆ interior Te) (hT₂ : Te ⊆ interior S₂)
+    (hshell : IsToroidalShell (closure (S₂ \ S₁)) (frontier S₁) (frontier S₂))
+    (hspine : IsSpine S₁ Je) (hJe : Je ⊆ Te) :
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto J T := by
+  exact (DifferentialGeometry.Topology.carriesFundamentalGroupOnto_iff_of_homeomorph
+    hJT hJe Φ hΦ).mpr ⟨hJe, fun hsub b =>
+      (spine_inclusion_fundamental_group_bijective S₁ Te S₂ Je hS₁ hS₂ hTe h₁T hT₂ hshell hspine hsub b).2⟩
+
+end Generator
+
+section Exporters
+
+theorem biUnion_ulift_down {Λ : Type v} {M : Type*} (f : Λ → Set M) (S : Set (ULift.{u} Λ))
+    (T : Set Λ) (hST : ∀ m : ULift.{u} Λ, m ∈ S ↔ m.down ∈ T) :
+    ⋃ m ∈ S, f m.down = ⋃ m ∈ T, f m := by
+  ext x
+  simp only [mem_iUnion, exists_prop]
+  constructor
+  · rintro ⟨m, hm, hx⟩
+    exact ⟨m.down, (hST m).1 hm, hx⟩
+  · rintro ⟨m, hm, hx⟩
+    exact ⟨⟨m⟩, (hST ⟨m⟩).2 hm, hx⟩
+
+theorem iUnion_ulift_down {Λ : Type v} {M : Type*} (f : Λ → Set M) :
+    ⋃ m : ULift.{u} Λ, f m.down = ⋃ m, f m := by
+  ext x
+  simp only [mem_iUnion]
+  exact ⟨fun ⟨m, hx⟩ => ⟨m.down, hx⟩, fun ⟨m, hx⟩ => ⟨⟨m⟩, hx⟩⟩
+
+theorem finite_ulift_down {Λ : Type v} (T : Set Λ) (hT : T.Finite) :
+    {m : ULift.{u} Λ | m.down ∈ T}.Finite :=
+  (hT.image ULift.up).subset fun m hm => ⟨m.down, hm, rfl⟩
+
+theorem finite_face_of_locallyFinite {Λ : Type*} {M : Type*} [TopologicalSpace M]
+    (U : Set M) (sc : Λ → Set M) (m : Λ) (hne : ∀ l, (sc l).Nonempty)
+    (hcpt : IsCompact (sc m)) (hsub : ∀ l, sc l ⊆ U)
+    (hLF : ∀ x ∈ U, ∃ W ∈ 𝓝 x, {l | (sc l ∩ W).Nonempty}.Finite) :
+    (faceCellsInCarrier sc m).Finite := by
+  classical
+  have key : ∀ x : M, ∃ W : Set M, x ∈ sc m →
+      W ∈ 𝓝 x ∧ {l | (sc l ∩ W).Nonempty}.Finite := by
+    intro x
+    by_cases hx : x ∈ sc m
+    · obtain ⟨W, hW, hfin⟩ := hLF x (hsub m hx)
+      exact ⟨W, fun _ => ⟨hW, hfin⟩⟩
+    · exact ⟨univ, fun hx' => absurd hx' hx⟩
+  choose W hW using key
+  obtain ⟨t, hts, ht⟩ := hcpt.elim_nhds_subcover W fun x hx => (hW x hx).1
+  have hfin : (⋃ x ∈ (t : Set M), {l | (sc l ∩ W x).Nonempty}).Finite :=
+    t.finite_toSet.biUnion fun x hx => (hW x (hts x (Finset.mem_coe.mp hx))).2
+  refine hfin.subset fun l hl => ?_
+  obtain ⟨y, hy⟩ := hne l
+  obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp (ht (hl hy))
+  exact mem_iUnion₂.mpr ⟨x, Finset.mem_coe.mpr hx, ⟨y, hy, hyx⟩⟩
+
+theorem carrier_subset_and_dist_lt_of_parent {Λ : Type*} {M N : Type*} [PseudoMetricSpace N]
+    (sc : Λ → Set M) (tc car : Λ → Set N) (par : Λ → Λ) (h : M → N) (η : M → ℝ)
+    (hsrc : ∀ l, sc l ⊆ sc (par l)) (htgt : ∀ l, tc l ⊆ tc (par l))
+    (hcar : ∀ l, h '' sc (par l) ∪ tc (par l) ⊆ car (par l))
+    (hsm : ∀ l, ∀ x ∈ sc (par l), ∀ y ∈ car (par l), ∀ z ∈ car (par l), dist y z < η x) :
+    (∀ l, h '' sc l ∪ tc l ⊆ car (par l)) ∧
+      ∀ l, ∀ x ∈ sc l, ∀ y ∈ car (par l), ∀ z ∈ car (par l), dist y z < η x := by
+  constructor
+  · rintro l w (⟨x, hx, rfl⟩ | hw)
+    · exact hcar l (Or.inl ⟨x, hsrc l hx, rfl⟩)
+    · exact hcar l (Or.inr (htgt l hw))
+  · exact fun l x hx y hy z hz => hsm l x (hsrc l hx) y hy z hz
+
+theorem exists_nhds_finite_of_subset_carriers {ι κ : Type*} {Y : Type*} [TopologicalSpace Y]
+    (Y₀ : Set Y) (S : ι → Set Y) (Hc : κ → Set Y) (cr : ι → κ)
+    (hSH : ∀ i, S i ⊆ Hc (cr i)) (hHY : ∀ i, Hc (cr i) ⊆ Y₀)
+    (hfib : ∀ k, {i | cr i = k}.Finite)
+    (hLF : ∀ y ∈ Y₀, ∃ V ∈ 𝓝[Y₀] y, {k | ∃ i, cr i = k ∧ (Hc k ∩ V).Nonempty}.Finite) :
+    ∀ y ∈ ⋃ i, S i, ∃ V ∈ 𝓝 y, {i | (S i ∩ V).Nonempty}.Finite := by
+  intro y hy
+  obtain ⟨i₀, hi₀⟩ := mem_iUnion.mp hy
+  obtain ⟨V, hV, hfin⟩ := hLF y (hHY i₀ (hSH i₀ hi₀))
+  obtain ⟨O, hOopen, hyO, hOV⟩ := mem_nhdsWithin.mp hV
+  refine ⟨O, hOopen.mem_nhds hyO, ((hfin.biUnion fun k _ => hfib k).subset ?_)⟩
+  rintro i ⟨x, hx, hxO⟩
+  have hxH : x ∈ Hc (cr i) := hSH i hx
+  have hxV : x ∈ V := hOV ⟨hxO, hHY i hxH⟩
+  exact mem_iUnion₂.mpr ⟨cr i, ⟨i, rfl, ⟨x, hxH, hxV⟩⟩, rfl⟩
+
+theorem locallyFinite_subtype_of_subset_carriers {ι κ : Type*} {Y : Type*} [TopologicalSpace Y]
+    (Y₀ : Set Y) (S : ι → Set Y) (Hc : κ → Set Y) (cr : ι → κ)
+    (hSH : ∀ i, S i ⊆ Hc (cr i)) (hfib : ∀ k, {i | cr i = k}.Finite)
+    (hLF : ∀ y ∈ Y₀, ∃ V ∈ 𝓝[Y₀] y, {k | ∃ i, cr i = k ∧ (Hc k ∩ V).Nonempty}.Finite) :
+    LocallyFinite fun i => {y : Y₀ | (y : Y) ∈ S i} := by
+  intro y
+  obtain ⟨V, hV, hfin⟩ := hLF (y : Y) y.2
+  refine ⟨Subtype.val ⁻¹' V, ?_, (hfin.biUnion fun k _ => hfib k).subset ?_⟩
+  · rw [nhds_subtype_eq_comap_nhdsWithin Y₀ y]
+    exact Filter.preimage_mem_comap hV
+  · rintro i ⟨z, hz, hzV⟩
+    exact mem_iUnion₂.mpr ⟨cr i, ⟨i, rfl, ⟨(z : Y), hSH i hz, hzV⟩⟩, rfl⟩
+
+theorem locallyFinite_subtype_of_subset_of_finite_fibers {ι κ : Type*} {Y : Type*}
+    [TopologicalSpace Y] {Y₀ : Set Y} (S : ι → Set Y) (T : κ → Set Y) (cr : ι → κ)
+    (hST : ∀ i, S i ⊆ T (cr i)) (hfib : ∀ k, {i | cr i = k}.Finite)
+    (hT : LocallyFinite fun k => {y : Y₀ | (y : Y) ∈ T k}) :
+    LocallyFinite fun i => {y : Y₀ | (y : Y) ∈ S i} := by
+  intro y
+  obtain ⟨V, hV, hfin⟩ := hT y
+  refine ⟨V, hV, (hfin.biUnion fun k _ => hfib k).subset ?_⟩
+  rintro i ⟨z, hz, hzV⟩
+  exact mem_iUnion₂.mpr ⟨cr i, ⟨z, hST i hz, hzV⟩, rfl⟩
+
+theorem eqOn_of_eqOn_off_support {M N : Type*} {F F' : M → N} {C A : Set M} {Z : Set N}
+    (hoff : EqOn F' F {x ∈ C | F x ∉ Z}) (hAC : A ⊆ C) (hdisj : Disjoint (F '' A) Z) :
+    EqOn F' F A :=
+  fun x hx => hoff ⟨hAC hx, fun hz => Set.disjoint_left.mp hdisj ⟨x, hx, rfl⟩ hz⟩
+
+theorem exists_isPLHomeomorphInto_dualCellPaste {ι : Type*} {M₁ M₂ : Type u}
+    [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [TopologicalSpace M₂]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] (base : M₁ → M₂) (C : ι → Set M₁)
+    (G : ι → M₁ → M₂) (hC : ∀ i, IsClosed (C i)) (hD : ∀ i, IsClosed (G i '' C i))
+    (hG : ∀ i, IsPLHomeomorphInto 3 (G i) (C i))
+    (hcompat : ∀ i j, EqOn (G i) (G j) (C i ∩ C j))
+    (hmeet : ∀ i j, G i '' (C i ∩ C j) = G i '' C i ∩ G j '' C j)
+    (hsrc : ∀ x ∈ ⋃ i, C i, ∃ V ∈ 𝓝 x, {i | (C i ∩ V).Nonempty}.Finite)
+    (htgt : ∀ y ∈ ⋃ i, G i '' C i, ∃ V ∈ 𝓝 y, {i | (G i '' C i ∩ V).Nonempty}.Finite) :
+    ∃ F : M₁ → M₂, IsPLHomeomorphInto 3 F (⋃ i, C i) ∧ (∀ i, EqOn F (G i) (C i)) ∧
+      F '' (⋃ i, C i) = ⋃ i, G i '' C i := by
+  obtain ⟨F, hF, -, hFG, hFim⟩ :=
+    exists_isPLHomeomorphInto_union_of_locallyFinite_pieces (A := (∅ : Set M₁))
+      (B := (∅ : Set M₂)) (S := C) (T := fun i => G i '' C i) (F₀ := base) (f := G)
+      isClosed_empty isClosed_empty hC hD (isPLHomeomorphInto_empty base) (image_empty base)
+      hG (fun _ => rfl) (fun _ x hx => absurd hx.1 (notMem_empty x))
+      (fun i => by rw [empty_inter, image_empty, empty_inter]) hcompat hmeet
+      (fun x hx => hsrc x (by rwa [empty_union] at hx))
+      (fun y hy => htgt y (by rwa [empty_union] at hy))
+  rw [empty_union] at hF
+  rw [empty_union, empty_union] at hFim
+  exact ⟨F, hF, hFG, hFim⟩
+
+end Exporters
+
+section CellInterior
+
+variable {M₁ M₂ : Type*} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
+  [TopologicalSpace M₂] [T2Space M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
+
+theorem mem_interior_image_of_notMem_image_boundary {S B : Set M₁} (hS : IsPLCellOn 3 S B)
+    {G : M₁ → M₂} (hG : IsPLHomeomorphInto 3 G S) {p : M₂} (hpS : p ∈ G '' S)
+    (hpB : p ∉ G '' B) : p ∈ interior (G '' S) := by
+  obtain ⟨x, hx, rfl⟩ := hpS
+  have hkey : G '' (S \ B) = interior (G '' S) :=
+    (IsPLCellOn.image_boundary_interior hS hG).2
+  rw [← hkey]
+  exact ⟨x, ⟨hx, fun hb => hpB ⟨x, hb, rfl⟩⟩, rfl⟩
+
+end CellInterior
+
+section Frames
+
+variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
+  {M₁ M₂ : Type u} [TopologicalSpace M₁] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁]
+  [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂]
+
+def labelSimplex {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    (cr : VertexIndex 𝒦 𝒦' → Finset Ea) :
+    CutLabelOf 𝒦 𝒦' → Finset Ea
+  | .vertexBall w => cr w
+  | .tetraBall t => t.1
+  | .splitDisk e => e.1
+  | .faceDisk s => s.1
+  | .patch x => x.1.1.1
+  | .faceArc a => a.1.1.1
+  | .edgeArc i => i.1.1.1
+  | .markedPoint p => p.1.1.1
+
+def CarrierControl (U : Set M₁) (𝒦 : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
+    (η : M₁ → ℝ) (H : Finset Ea → Set M₂) : Prop :=
+  (∀ t ∈ 𝒦.complex.faces, h '' CarrierSupport 𝒦 t ⊆ interior (H t)) ∧
+  (∀ t ∈ 𝒦.complex.faces, H t ⊆ h '' U) ∧
+  (∀ y ∈ h '' U, ∃ V ∈ 𝓝[h '' U] y,
+    {t | t ∈ 𝒦.complex.faces ∧ (H t ∩ V).Nonempty}.Finite) ∧
+  (∀ t ∈ 𝒦.complex.faces, ∀ x ∈ CarrierSupport 𝒦 t, ∀ y ∈ H t, ∀ z ∈ H t,
+    dist y z < η x) ∧
+  (∀ t ∈ 𝒦.complex.faces, IsPLCellOn 3 (H t) (frontier (H t))) ∧
+  ∀ t ∈ 𝒦.complex.faces, ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, H t ⊆ c.source
+
+omit [FiniteDimensional ℝ Ea] in
+theorem exists_chart_iUnion_carrier_subset_source {U : Set M₁}
+    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {h : M₁ → M₂} {η : M₁ → ℝ}
+    {H : Finset Ea → Set M₂} (hH : CarrierControl U 𝒦 h η H)
+    (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (hQtri : ∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+      Incident w.1 s.1 → Q w ⊆ H s.1) (s : SimplexIndex 𝒦 3) :
+    ∃ c ∈ (plGroupoid 3).maximalAtlas M₂,
+      (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ⊆ c.source := by
+  obtain ⟨-, -, -, -, -, hchart⟩ := hH
+  obtain ⟨c, hc, hcs⟩ := hchart s.1 s.2.1
+  exact ⟨c, hc, iUnion₂_subset fun w hw => (hQtri w s hw).trans hcs⟩
+
+def CutFrame (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁) : Prop :=
+  IsCombinatorialManifold 3 𝒦.complex ∧
+  IsSubdivision 𝒦'.complex 𝒦.complex ∧
+  𝒦'.map = 𝒦.map ∧
+  (∀ l, IsPLCellOn (dim l) (src l) (srcBd l)) ∧
+  (∀ l, srcBd l = ⋃ m ∈ faceCellsInCarrier src l \ {l}, src m) ∧
+  (∀ l m, src l ∩ src m = ⋃ k ∈ faceCellsInCarrier src l ∩ faceCellsInCarrier src m, src k) ∧
+  (∀ l m, src m ⊆ src l → m = l ∨ dim m < dim l) ∧
+  (∀ x ∈ U, ∃ V ∈ 𝓝 x, {l | (src l ∩ V).Nonempty}.Finite) ∧
+  (⋃ l, src l) = U ∧
+  (∀ a : ArcIndex 𝒦 𝒦',
+    src (.faceArc a) = src (.vertexBall a.1.2) ∩ src (.faceDisk a.1.1)) ∧
+  (∀ p : MarkIndex 𝒦 𝒦',
+    src (.markedPoint p) = src (.splitDisk p.1.2) ∩ src (.faceDisk p.1.1)) ∧
+  (∀ x : PatchIndex 𝒦 𝒦',
+    src (.patch x) = src (.tetraBall x.1.1) ∩ src (.vertexBall x.1.2)) ∧
+  (∀ i : EdgeArcIndex 𝒦 𝒦',
+    src (.edgeArc i) = src (.tetraBall i.1.1) ∩ src (.splitDisk i.1.2)) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 s.1 → src (.faceDisk s) ∩ src (.vertexBall w) = ∅) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦'),
+    ¬ Incident e.1 s.1 → src (.faceDisk s) ∩ src (.splitDisk e) = ∅) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 t.1 → src (.tetraBall t) ∩ src (.vertexBall w) = ∅) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦'),
+    ¬ Incident e.1 t.1 → src (.tetraBall t) ∩ src (.splitDisk e) = ∅) ∧
+  (∀ l, ∃ m, dim m = 3 ∧ src l ⊆ src m) ∧
+  (∀ s : SimplexIndex 𝒦 3, src (.faceDisk s) ⊆ simplexBody 𝒦 s.1) ∧
+  (∀ t : SimplexIndex 𝒦 4, src (.tetraBall t) ⊆ CarrierSupport 𝒦 t.1) ∧
+  (∀ w : VertexIndex 𝒦 𝒦', simplexBody 𝒦' w.1 ⊆ src (.vertexBall w)) ∧
+  (∀ (w : VertexIndex 𝒦 𝒦') (e : EdgeIndex 𝒦 𝒦'),
+    (src (.vertexBall w) ∩ src (.splitDisk e)).Nonempty → w.1 ⊆ e.1) ∧
+  (∀ e : EdgeIndex 𝒦 𝒦', ∃ w w' : VertexIndex 𝒦 𝒦', w ≠ w' ∧
+    (e.1 : Set Ea) = (w.1 : Set Ea) ∪ (w'.1 : Set Ea) ∧
+      src (.splitDisk e) = src (.vertexBall w) ∩ src (.vertexBall w')) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+    Incident s.1 t.1 → src (.faceDisk s) ⊆ src (.tetraBall t)) ∧
+  ∀ s : SimplexIndex 𝒦 3, ∃ t : SimplexIndex 𝒦 4,
+    Incident s.1 t.1
+
+omit [FiniteDimensional ℝ Ea] in
+theorem finite_splitDisk_of_cutFrame {U : Set M₁}
+    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁}
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (D : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦')
+    (hD : ∀ e, src (Label.splitDisk e) ⊆ src (Label.vertexBall (D e)))
+    (w : VertexIndex 𝒦 𝒦') : {e | D e = w}.Finite := by
+  obtain ⟨-, -, -, hcell, -, -, -, hLF, hcover, -⟩ := id hframe
+  have hsub : ∀ l, src l ⊆ U := fun l => (subset_iUnion src l).trans hcover.subset
+  have hface := finite_face_of_locallyFinite U src (Label.vertexBall w)
+    (fun l => (hcell l).nonempty) (hcell _).isCompact hsub hLF
+  refine Set.Finite.of_finite_image (f := fun e =>
+    (Label.splitDisk e : CutLabelOf 𝒦 𝒦')) (hface.subset ?_) ?_
+  · rintro _ ⟨e, he, rfl⟩
+    have hsube := hD e
+    rw [show D e = w from he] at hsube
+    exact hsube
+  · intro a _ b _ hab
+    simpa using hab
+
+omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
+theorem locallyFinite_support_of_cutFrame {U : Set M₁}
+    {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁} {h : M₁ → M₂}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    (Sp : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (hframe : CutFrame U 𝒦 𝒦' src srcBd)
+    (hends : ∀ e, src (Label.splitDisk e) =
+      src (Label.vertexBall (ends e).1) ∩ src (Label.vertexBall (ends e).2))
+    (hSpQ : ∀ e, Sp e ⊆ Q (ends e).1)
+    (hQlfU : LocallyFinite fun w => {y : h '' U | (y : M₂) ∈ Q w}) :
+    LocallyFinite fun e => {y : h '' U | (y : M₂) ∈ Sp e} :=
+  locallyFinite_subtype_of_subset_of_finite_fibers Sp Q (fun e => (ends e).1) hSpQ
+    (finite_splitDisk_of_cutFrame hframe (fun e => (ends e).1)
+      (fun e => by rw [hends e]; exact inter_subset_left)) hQlfU
+
+def cutNeighborhood {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    (src : CutLabelOf 𝒦 𝒦' → Set M₁) : Set M₁ :=
+  ⋃ w : VertexIndex 𝒦 𝒦', src (.vertexBall w)
+
+def faceTorus {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    (V : VertexIndex 𝒦 𝒦' → Set M₂) (s : SimplexIndex 𝒦 3) : Set M₂ :=
+  ⋃ (a : ArcIndex 𝒦 𝒦') (_ : a.1.1 = s), V a.1.2
+
+def GraphFrame (U W : Set M₁) (h : M₁ → M₂) (ψ : M₁ → ℝ) (H : Finset Ea → Set M₂)
+    (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (src : CutLabelOf 𝒦 𝒦' → Set M₁)
+    (cr : VertexIndex 𝒦 𝒦' → Finset Ea) (f₁ : M₁ → M₂) : Prop :=
+  IsLocallyFiniteRegularNeighborhoodOf (n := 3) (cutNeighborhood src)
+    (graphSkeletonSpace 𝒦) U ∧
+  cutNeighborhood src ⊆ W ∧
+  IsPLHomeomorphInto 3 f₁ (cutNeighborhood src) ∧
+  f₁ '' cutNeighborhood src ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) ∧
+  (∀ x ∈ cutNeighborhood src, dist (f₁ x) (h x) < ψ x) ∧
+  (∀ w : VertexIndex 𝒦 𝒦',
+    h '' simplexBody 𝒦' w.1 ⊆ interior (f₁ '' src (.vertexBall w))) ∧
+  (∀ (e : EdgeIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+    (f₁ '' src (.splitDisk e) ∩ h '' simplexBody 𝒦 s.1).Nonempty →
+      Incident e.1 s.1) ∧
+  (∀ (w : VertexIndex 𝒦 𝒦') (s : SimplexIndex 𝒦 3),
+    (f₁ '' src (.vertexBall w) ∩ h '' simplexBody 𝒦 s.1).Nonempty →
+      Incident w.1 s.1) ∧
+  (∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
+    interior (faceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
+  (∀ s : SimplexIndex 𝒦 3, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (h '' simplexRim 𝒦 s.1)
+    (faceTorus (fun w => f₁ '' src (.vertexBall w)) s)) ∧
+  (∀ w : VertexIndex 𝒦 𝒦', cr w ∈ 𝒦.complex.faces) ∧
+  (∀ w : VertexIndex 𝒦 𝒦',
+    src (.vertexBall w) ⊆ CarrierSupport 𝒦 (cr w)) ∧
+  (∀ σ : Finset Ea, {w | cr w = σ}.Finite) ∧
+  ∀ w : VertexIndex 𝒦 𝒦',
+    h '' src (.vertexBall w) ∪ f₁ '' src (.vertexBall w) ⊆ H (cr w)
+
+def tetraObstacle {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (fbl : SimplexIndex 𝒦 3 → Set M₂) (t : SimplexIndex 𝒦 4) : Set M₂ :=
+  (⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.1 = t), tgtV x.1.2) ∪
+    ⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), fbl s
+
+def Exterior {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
+    (H : Finset Ea → Set M₂) (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (fbl : SimplexIndex 𝒦 3 → Set M₂) : Prop :=
+  (∀ t : SimplexIndex 𝒦 4,
+    tetraObstacle tgtV fbl t ⊆ interior (H t.1)) ∧
+  (∀ w : VertexIndex 𝒦 𝒦', h '' simplexBody 𝒦' w.1 ⊆ interior (tgtV w)) ∧
+  ∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 t.1 → ∀ y ∈ h '' simplexBody 𝒦' w.1, y ∈ H t.1 →
+      y ∉ tetraObstacle tgtV fbl t ∧
+        (connectedComponentIn (H t.1 \ tetraObstacle tgtV fbl t) y ∩
+          frontier (H t.1)).Nonempty
+
+def Trace {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂) : Prop :=
+  ∃ (r : SimplexIndex 𝒦 3 → ℕ)
+    (J : SimplexIndex 𝒦 3 → ℕ → Set M₂),
+    (∀ s, 0 < r s) ∧
+    (∀ s, ∀ i < r s, IsPolyhedralSphere (n := 3) 1 (J s i)) ∧
+    (∀ s, ∀ i < r s, ∀ j < r s, i ≠ j → Disjoint (J s i) (J s j)) ∧
+    (∀ s, fblBd s ∩ frontier (⋃ w : VertexIndex 𝒦 𝒦', tgtV w) =
+      ⋃ i < r s, J s i) ∧
+    (∀ s, fblBd s ∩ frontier (faceTorus tgtV s) = ⋃ i < r s, J s i) ∧
+    ∀ s, ∀ i < r s, ∀ e : EdgeIndex 𝒦 𝒦', Incident e.1 s.1 →
+      ∃ p, J s i ∩ tgtEBd e = {p}
+
+def NormalPlus (U : Set M₁) (h : M₁ → M₂) (η : M₁ → ℝ)
+    (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (src srcBd : CutLabelOf 𝒦 𝒦' → Set M₁) (H : Finset Ea → Set M₂)
+    (cr : VertexIndex 𝒦 𝒦' → Finset Ea) (f₁ : M₁ → M₂)
+    (tgtV tgtVBd : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fbl fblBd : SimplexIndex 𝒦 3 → Set M₂) : Prop :=
+  CutFrame U 𝒦 𝒦' src srcBd ∧
+  CarrierControl U 𝒦 h η H ∧
+  GraphFrame U U h η H 𝒦 𝒦' src cr f₁ ∧
+  Exterior 𝒦 𝒦' h H tgtV fbl ∧
+  Trace 𝒦 𝒦' tgtV tgtEBd fblBd ∧
+  (∀ w, tgtV w = f₁ '' src (.vertexBall w)) ∧
+  (∀ e, tgtE e = f₁ '' src (.splitDisk e)) ∧
+  (∀ w, IsPLCellOn 3 (tgtV w) (tgtVBd w)) ∧
+  (∀ e, IsPLCellOn 2 (tgtE e) (tgtEBd e)) ∧
+  (∀ (e : EdgeIndex 𝒦 𝒦') (w : VertexIndex 𝒦 𝒦'),
+    src (.splitDisk e) ⊆ src (.vertexBall w) → tgtE e ⊆ tgtVBd w) ∧
+  (∀ w w', w ≠ w' → tgtV w ∩ tgtV w' ⊆ ⋃ e, tgtE e) ∧
+  (∀ t : SimplexIndex 𝒦 4, h '' src (.tetraBall t) ⊆ H t.1) ∧
+  (∀ s, IsPLCellOn 3 (fbl s) (fblBd s)) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 s.1 → fbl s ∩ tgtV w = ∅) ∧
+  (∀ s s', s ≠ s' → fbl s ∩ fbl s' ⊆ interior (⋃ w, tgtV w)) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦') (Dj Jd : Set M₂),
+    IsPLCellOn 2 Dj Jd → Dj ⊆ tgtVBd w → Jd ⊆ fblBd s → Dj ∩ fblBd s = Jd →
+    (∀ e : EdgeIndex 𝒦 𝒦', Disjoint Dj (tgtE e)) →
+    (∀ s' : SimplexIndex 𝒦 3, s' ≠ s → Disjoint (Dj \ Jd) (fbl s')) → False) ∧
+  ∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦')
+    (e : EdgeIndex 𝒦 𝒦') (B B' Bb Dj Jd : Set M₂),
+    IsPLCellOn 1 B Bb → B ⊆ fblBd s → B ⊆ tgtVBd w → Bb ⊆ tgtEBd e →
+    B ∩ (⋃ e' : EdgeIndex 𝒦 𝒦', tgtE e') = Bb →
+    IsPLCellOn 1 B' Bb → B' ⊆ tgtEBd e → B ∩ B' = Bb →
+    IsPLCellOn 2 Dj Jd → Dj ⊆ tgtVBd w ∩ frontier (⋃ w, tgtV w) → Jd = B ∪ B' →
+    (∀ s' : SimplexIndex 𝒦 3, Disjoint (Dj \ Jd) (fblBd s')) → False
+
+def FaceDiskFamily {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (fblBd : SimplexIndex 𝒦 3 → Set M₂)
+    (tgtD tgtDBd : SimplexIndex 𝒦 3 → Set M₂)
+    (tgtA tgtABd : ArcIndex 𝒦 𝒦' → Set M₂)
+    (tgtP : MarkIndex 𝒦 𝒦' → Set M₂) : Prop :=
+  (∀ s, IsPLCellOn 2 (tgtD s) (tgtDBd s)) ∧
+  (∀ s, tgtD s ⊆ fblBd s) ∧
+  (∀ s, tgtD s ∩ (⋃ w : VertexIndex 𝒦 𝒦', tgtV w) = tgtDBd s) ∧
+  (∀ s, tgtDBd s ⊆ frontier (⋃ w : VertexIndex 𝒦 𝒦', tgtV w)) ∧
+  (∀ s s', s ≠ s' → Disjoint (tgtD s) (tgtD s')) ∧
+  (∀ a, IsPLCellOn 1 (tgtA a) (tgtABd a)) ∧
+  (∀ a : ArcIndex 𝒦 𝒦', tgtDBd a.1.1 ∩ tgtV a.1.2 = tgtA a) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 s.1 → tgtD s ∩ tgtV w = ∅) ∧
+  (∀ p, IsPLCellOn 0 (tgtP p) ∅) ∧
+  (∀ p : MarkIndex 𝒦 𝒦', tgtDBd p.1.1 ∩ tgtEBd p.1.2 = tgtP p) ∧
+  (∀ (s : SimplexIndex 𝒦 3) (e : EdgeIndex 𝒦 𝒦'),
+    ¬ Incident e.1 s.1 → tgtDBd s ∩ tgtEBd e = ∅) ∧
+  ∀ a : ArcIndex 𝒦 𝒦', tgtABd a = tgtA a ∩ ⋃ e : EdgeIndex 𝒦 𝒦', tgtE e
+
+def ResidualPlus {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (H : Finset Ea → Set M₂) (tgtV : VertexIndex 𝒦 𝒦' → Set M₂)
+    (tgtE tgtEBd : EdgeIndex 𝒦 𝒦' → Set M₂)
+    (tgtD : SimplexIndex 𝒦 3 → Set M₂)
+    (tgtA : ArcIndex 𝒦 𝒦' → Set M₂)
+    (tgtP : MarkIndex 𝒦 𝒦' → Set M₂)
+    (tgtR tgtRBd : SimplexIndex 𝒦 4 → Set M₂)
+    (tgtX tgtXBd : PatchIndex 𝒦 𝒦' → Set M₂)
+    (tgtI tgtIBd : EdgeArcIndex 𝒦 𝒦' → Set M₂) : Prop :=
+  (∀ t, IsPLCellOn 3 (tgtR t) (tgtRBd t)) ∧
+  (∀ x, IsPLCellOn 2 (tgtX x) (tgtXBd x)) ∧
+  (∀ i, IsPLCellOn 1 (tgtI i) (tgtIBd i)) ∧
+  (∀ x : PatchIndex 𝒦 𝒦', tgtR x.1.1 ∩ tgtV x.1.2 = tgtX x) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (w : VertexIndex 𝒦 𝒦'),
+    ¬ Incident w.1 t.1 → tgtR t ∩ tgtV w = ∅) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+    Incident s.1 t.1 → tgtR t ∩ tgtD s = tgtD s) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (s : SimplexIndex 𝒦 3),
+    ¬ Incident s.1 t.1 → tgtR t ∩ tgtD s = ∅) ∧
+  (∀ t t', t ≠ t' → tgtR t ∩ tgtR t' ⊆ ⋃ s, tgtD s) ∧
+  (∀ i : EdgeArcIndex 𝒦 𝒦', tgtR i.1.1 ∩ tgtE i.1.2 = tgtI i) ∧
+  (∀ (t : SimplexIndex 𝒦 4) (e : EdgeIndex 𝒦 𝒦'),
+    ¬ Incident e.1 t.1 → tgtR t ∩ tgtE e = ∅) ∧
+  (∀ i : EdgeArcIndex 𝒦 𝒦', tgtI i ⊆ tgtEBd i.1.2) ∧
+  (∀ t : SimplexIndex 𝒦 4, tgtRBd t =
+    (⋃ (s : SimplexIndex 𝒦 3) (_ : Incident s.1 t.1), tgtD s) ∪
+      ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.1 = t), tgtX x) ∧
+  (∀ i : EdgeArcIndex 𝒦 𝒦', tgtIBd i =
+    ⋃ (p : MarkIndex 𝒦 𝒦')
+      (_ : p.1.2 = i.1.2 ∧ Incident p.1.1.1 i.1.1.1), tgtP p) ∧
+  (∀ x : PatchIndex 𝒦 𝒦', tgtXBd x =
+    (⋃ (a : ArcIndex 𝒦 𝒦')
+      (_ : a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1), tgtA a) ∪
+    ⋃ (i : EdgeArcIndex 𝒦 𝒦')
+      (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1), tgtI i) ∧
+  (∀ (i : EdgeArcIndex 𝒦 𝒦') (p : MarkIndex 𝒦 𝒦'),
+    p.1.2 = i.1.2 → tgtP p ⊆ tgtI i → tgtP p ⊆ tgtIBd i) ∧
+  (∀ t : SimplexIndex 𝒦 4, tgtR t ⊆ H t.1) ∧
+  (∀ w : VertexIndex 𝒦 𝒦', frontier (tgtV w) ⊆
+    (⋃ (e : EdgeIndex 𝒦 𝒦') (_ : w.1 ⊆ e.1), tgtE e) ∪
+      ⋃ (x : PatchIndex 𝒦 𝒦') (_ : x.1.2 = w), tgtX x) ∧
+  ∀ e : EdgeIndex 𝒦 𝒦', tgtEBd e ⊆
+    ⋃ (i : EdgeArcIndex 𝒦 𝒦') (_ : i.1.2 = e), tgtI i
+
+def OuterTorus {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) (h : M₁ → M₂)
+    (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3)))
+    (Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
+  (∀ s : SimplexIndex 𝒦 3, ct s ∈ (plGroupoid 3).maximalAtlas M₂ ∧
+    (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ⊆
+      (ct s).source) ∧
+  (∀ s : SimplexIndex 𝒦 3, h '' simplexRim 𝒦 s.1 ⊆
+    ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ∧
+  (∀ s : SimplexIndex 𝒦 3, IsTopologicalSolidTorus (Sd s) ∧
+    IsSpine (Sd s) (ct s '' (h '' simplexRim 𝒦 s.1))) ∧
+  (∀ s : SimplexIndex 𝒦 3,
+    ct s '' (⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w) ⊆
+      interior (Sd s)) ∧
+  ∀ (s : SimplexIndex 𝒦 3) (D B : Set M₂), IsPLCellOn 2 D B →
+    B = h '' simplexRim 𝒦 s.1 →
+    ¬ D ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w
+
+def VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (h : M₁ → M₂) (src : CutLabelOf 𝒦 𝒦' → Set M₁)
+    (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
+    (Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁)
+    (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁)
+    (ε : VertexIndex 𝒦 𝒦' → ℝ) : Prop :=
+  (∀ w, 0 < ε w) ∧
+  (∀ w, IsPLCellOn 3 (Cc w) (CcBd w)) ∧
+  (∀ w, src (.vertexBall w) ⊆ Cc w ∧ Cp w ⊆ Cc w ∧ Cc w ⊆ U) ∧
+  (∀ w, ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, h '' Cc w ⊆ c.source) ∧
+  (∀ w, IsPLCellOn 3 (Cp w) (CpBd w)) ∧
+  (∀ w, simplexBody 𝒦' w.1 ⊆ interior (Cp w)) ∧
+  (∀ w, h '' Cc w ⊆ interior (Q w)) ∧
+  (∀ x ∈ ⋃ w, Cc w, ∃ V ∈ 𝓝 x, {w | (Cc w ∩ V).Nonempty}.Finite) ∧
+  (∀ e, (ends e).1 ≠ (ends e).2 ∧
+    (e.1 : Set Ea) = ((ends e).1.1 : Set Ea) ∪ ((ends e).2.1 : Set Ea) ∧
+    src (.splitDisk e) = src (.vertexBall (ends e).1) ∩ src (.vertexBall (ends e).2)) ∧
+  (∀ e, IsPolyhedralSphere (n := 3) 1 (CpBd (ends e).1 ∩ CpBd (ends e).2) ∧
+    CpBd (ends e).1 ∩ CpBd (ends e).2 ⊆ src (.splitDisk e)) ∧
+  (∀ e, IsLocallyFiniteRegularNeighborhoodOf (n := 3) (Sn e)
+      (CpBd (ends e).1 ∩ CpBd (ends e).2) U ∧
+    IsLocallyFiniteRegularNeighborhoodOf (n := 3) (Tn e)
+      (CpBd (ends e).1 ∩ CpBd (ends e).2) U) ∧
+  (∀ e, Tn e ⊆ interior (Sn e) ∧ IsTopologicalSolidTorus (Sn e) ∧
+    IsTopologicalSolidTorus (Tn e) ∧ Disjoint (Sn e) (graphSkeletonSpace 𝒦)) ∧
+  (∀ e, ∀ w, w = (ends e).1 ∨ w = (ends e).2 → Sn e ⊆ Cc w) ∧
+  (∀ e d, e ≠ d → Disjoint (Sn e) (Sn d)) ∧
+  (∀ e, Aa e = CpBd (ends e).1 ∩ Tn e ∧ IsAnnulusOn (Aa e) (Ab₀ e) (Ab₁ e)) ∧
+  (∀ e, Bb e ⊆ CpBd (ends e).2 ∧ IsAnnulusOn (Bb e) (Bb₀ e) (Bb₁ e)) ∧
+  (∀ e, Tn e ∩ CpBd (ends e).2 ⊆ Bb e \ (Bb₀ e ∪ Bb₁ e)) ∧
+  (∀ e, Bb e ⊆ interior (Sn e) ∧ Bb₀ e ∪ Bb₁ e ⊆ Sn e \ Tn e) ∧
+  (∀ e, IsAnnulusOn (Bc e) (Bc₀ e) (Bc₁ e) ∧ Bc e ⊆ Bb e ∩ interior (Tn e)) ∧
+  (∀ e, CpBd (ends e).1 ∩ CpBd (ends e).2 ⊆ Bc e \ (Bc₀ e ∪ Bc₁ e)) ∧
+  (∀ e, Ab₀ e ⊆ interior (Cp (ends e).2) ∧ Ab₁ e ∩ Cp (ends e).2 = ∅) ∧
+  (∀ e, (∃ y₀ ∈ Bb e ∩ Cp (ends e).1, ∀ z ∈ Bb e ∩ Cp (ends e).1, z ∉ Tn e →
+      z ∈ connectedComponentIn (Bb e ∩ Cp (ends e).1) y₀) ∧
+    ∃ y₀ ∈ Bb e \ Cp (ends e).1, ∀ z ∈ Bb e \ Cp (ends e).1, z ∉ Tn e →
+      z ∈ connectedComponentIn (Bb e \ Cp (ends e).1) y₀) ∧
+  (∀ e, DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₀ e) (Tn e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₁ e) (Tn e) ∧
+    DifferentialGeometry.Topology.FundamentalGroup.CarriesFundamentalGroupOnto (Ab₀ e) (Sn e)) ∧
+  (∀ w, ∀ x ∈ Cc w, Metric.ball (h x) (ε w) ⊆ interior (Q w)) ∧
+  (∀ e, ∀ x ∈ Sn e, Metric.ball (h x) (ε (ends e).1 + ε (ends e).2) ⊆
+    interior (Q (ends e).1) ∩ interior (Q (ends e).2)) ∧
+  (∀ w, ∀ x ∈ CcBd w, ∀ y ∈ h '' simplexBody 𝒦' w.1, ε w < dist (h x) y) ∧
+  (∀ w, ∀ x ∈ CpBd w, ∀ y ∈ h '' simplexBody 𝒦' w.1, ε w < dist (h x) y) ∧
+  (∀ e, ∀ x ∈ Bb₀ e ∪ Bb₁ e, ∀ y ∈ Tn e,
+    ε (ends e).1 + ε (ends e).2 < dist (h x) (h y)) ∧
+  (∀ e, ∀ x ∈ CpBd (ends e).1 \ (Aa e \ (Ab₀ e ∪ Ab₁ e)), ∀ y ∈ CpBd (ends e).2,
+    ε (ends e).1 + ε (ends e).2 < dist (h x) (h y)) ∧
+  (∀ e, ∀ x ∈ CpBd (ends e).1, ∀ y ∈ CpBd (ends e).2 \ (Bb e \ (Bb₀ e ∪ Bb₁ e)),
+    ε (ends e).1 + ε (ends e).2 < dist (h x) (h y)) ∧
+  (∀ e, ∀ x ∈ Ab₁ e, ∀ y ∈ Cp (ends e).2,
+    ε (ends e).1 + ε (ends e).2 < dist (h x) (h y)) ∧
+  (∀ e, ∀ x ∈ Bb e, ∀ y ∈ Cc (ends e).1 \ interior (Sn e),
+    ε (ends e).1 + ε (ends e).2 < dist (h x) (h y)) ∧
+  (∀ e, ∀ x ∈ Bc₀ e ∪ Bc₁ e, ∀ y ∈ Sn e \ interior (Tn e),
+    ε (ends e).1 + ε (ends e).2 < dist (h x) (h y)) ∧
+  (∀ e, ∀ w, w = (ends e).1 ∨ w = (ends e).2 →
+    ∀ x ∈ Sn e, ∀ y ∈ graphSkeletonSpace 𝒦, ε w < dist (h x) (h y)) ∧
+  (∀ e w, ∀ x ∈ Sn e, ∀ y ∈ simplexBody 𝒦' w.1,
+    ε (ends e).1 + ε w < dist (h x) (h y)) ∧
+  (∀ e w, w ≠ (ends e).1 → w ≠ (ends e).2 → ∀ x ∈ Sn e, ∀ y ∈ CpBd w,
+    ε (ends e).1 + ε w < dist (h x) (h y)) ∧
+  (∀ w w', Disjoint (Cp w) (Cp w') → ∀ x ∈ Cp w, ∀ y ∈ Cp w',
+    ε w + ε w' < dist (h x) (h y)) ∧
+  (∀ e d, e ≠ d → ∀ x ∈ Sn e, ∀ y ∈ Sn d,
+    ε (ends e).1 + ε (ends d).1 < dist (h x) (h y)) ∧
+  (∀ w, IsCompact (Kcore w) ∧ simplexBody 𝒦' w.1 ⊆ Kcore w ∧ Kcore w ⊆ Cp w \ CpBd w) ∧
+  graphSkeletonSpace 𝒦 ⊆ (⋃ w, Kcore w) ∧
+  (∀ w, ∀ F : M₁ → M₂, IsPLHomeomorphInto 3 F (Cp w) →
+    (∀ z ∈ Cp w, dist (h z) (F z) < ε w) → h '' Kcore w ⊆ interior (F '' Cp w)) ∧
+  (∀ e w, ∀ x ∈ Sn e, ∀ y ∈ Kcore w, ε (ends e).1 + ε w < dist (h x) (h y)) ∧
+  (∀ w w', w ≠ w' → ∀ x ∈ Cp w', ∀ y ∈ simplexBody 𝒦' w.1, ε w' < dist (h x) (h y)) ∧
+  (∀ w w', w ≠ w' → (¬ ∃ e : EdgeIndex 𝒦 𝒦',
+      (w = (ends e).1 ∧ w' = (ends e).2) ∨ (w = (ends e).2 ∧ w' = (ends e).1)) →
+    Disjoint (Cp w) (Cp w')) ∧
+  ∀ e d, e ≠ d →
+    Disjoint (cellThickening h Cp ε (ends e).1 ∩
+        cellThickening h Cp ε (ends e).2)
+      (cellThickening h Cp ε (ends d).1 ∩
+        cellThickening h Cp ε (ends d).2)
+
+omit [FiniteDimensional ℝ Ea] in
+theorem vertexPreparation_iff_data {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ} :
+    VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε ↔
+      VertexCellData Cp CpBd Cc CcBd Kcore h src Q ∧
+      EdgeCollarData Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ src ends ∧
+      BandAnnulusData Cp CpBd Sn Tn Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ends ∧
+      DistanceMargins Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc₀ Bc₁ ε h Q ends := by
+  constructor
+  · intro hprep
+    obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
+      c11, c12, c13, c14, c15, c16, c17, c18, c19, c20,
+      c21, c22, c23, c24, c25, c26, c27, c28, c29, c30,
+      c31, c32, c33, c34, c35, c36, c37, c38, c39, c40,
+      c41, c42, c43, c44, c45⟩ := hprep
+    exact ⟨⟨c2, c3, c4, c5, c6, c7, c8, c39, c40⟩,
+      ⟨c9, c10, c11, c12, c13, c14, c15, c21, c23, c44⟩,
+      ⟨c16, c17, c18, c19, c20, c22⟩,
+      ⟨c1, c24, c25, c26, c27, c28, c29, c30, c31, c32,
+        c33, c34, c35, c36, c37, c38, c41, c42, c43, c45⟩⟩
+  · rintro ⟨hV, hE, hB, hM⟩
+    obtain ⟨v1, v2, v3, v4, v5, v6, v7, v8, v9⟩ := hV
+    obtain ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10⟩ := hE
+    obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hB
+    obtain ⟨m1, m2, m3, m4, m5, m6, m7, m8, m9, m10,
+      m11, m12, m13, m14, m15, m16, m17, m18, m19, m20⟩ := hM
+    exact ⟨m1, v1, v2, v3, v4, v5, v6, v7,
+      e1, e2, e3, e4, e5, e6, e7,
+      b1, b2, b3, b4, b5, e8,
+      b6, e9, m2, m3, m4, m5, m6, m7, m8, m9, m10,
+      m11, m12, m13, m14, m15, m16,
+      v8, v9, m17, m18, m19, e10, m20⟩
+
+omit [FiniteDimensional ℝ Ea] in
+theorem vertexPreparation_of_data {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hV : VertexCellData Cp CpBd Cc CcBd Kcore h src Q)
+    (hE : EdgeCollarData Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ src ends)
+    (hB : BandAnnulusData Cp CpBd Sn Tn Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ends)
+    (hM : DistanceMargins Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc₀ Bc₁ ε h Q ends) :
+    VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε :=
+  vertexPreparation_iff_data.mpr ⟨hV, hE, hB, hM⟩
+
+namespace VertexCellData
+
+omit [FiniteDimensional ℝ Ea] in
+theorem ofVertexPreparation {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε) :
+    VertexCellData Cp CpBd Cc CcBd Kcore h src Q :=
+  (vertexPreparation_iff_data.mp hprep).1
+
+end VertexCellData
+
+namespace EdgeCollarData
+
+omit [FiniteDimensional ℝ Ea] in
+theorem ofVertexPreparation {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε) :
+    EdgeCollarData Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ src ends :=
+  (vertexPreparation_iff_data.mp hprep).2.1
+
+end EdgeCollarData
+
+namespace BandAnnulusData
+
+omit [FiniteDimensional ℝ Ea] in
+theorem ofVertexPreparation {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε) :
+    BandAnnulusData Cp CpBd Sn Tn Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ends :=
+  (vertexPreparation_iff_data.mp hprep).2.2.1
+
+end BandAnnulusData
+
+namespace DistanceMargins
+
+omit [FiniteDimensional ℝ Ea] in
+theorem ofVertexPreparation {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε) :
+    DistanceMargins Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc₀ Bc₁ ε h Q ends :=
+  (vertexPreparation_iff_data.mp hprep).2.2.2
+
+end DistanceMargins
+
+def PiercingConditions (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
+    (h : M₁ → M₂) (Q : VertexIndex 𝒦 𝒦' → Set M₂)
+    (ends : EdgeIndex 𝒦 𝒦' →
+      VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦')
+    (Cp CpBd Cc : VertexIndex 𝒦 𝒦' → Set M₁)
+    (Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ : EdgeIndex 𝒦 𝒦' → Set M₁)
+    (Sp Tp : EdgeIndex 𝒦 𝒦' → Set M₂) (cnt : EdgeIndex 𝒦 𝒦' → ℕ)
+    (Pg : EdgeIndex 𝒦 𝒦' → ℕ → Set M₂)
+    (G : VertexIndex 𝒦 𝒦' → M₁ → M₂) : Prop :=
+  (∀ w, IsPLHomeomorphInto 3 (G w) (Cc w)) ∧
+  (∀ w, G w '' Cc w ⊆ Q w) ∧
+  (∀ e, G (ends e).2 '' Sn e ⊆ Q (ends e).1 ∧ G (ends e).1 '' Sn e ⊆ Q (ends e).2) ∧
+  (∀ e, Sp e = G (ends e).1 '' Sn e ∧ Tp e = G (ends e).1 '' Tn e) ∧
+  LocallyFinite (fun e => {y : h '' U | (y : M₂) ∈ Sp e}) ∧
+  (∀ e d, e ≠ d → Disjoint (Sp e) (Sp d)) ∧
+  (∀ e, G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 ⊆
+    G (ends e).1 '' (Aa e \ (Ab₀ e ∪ Ab₁ e)) ∩
+      G (ends e).2 '' (Bb e \ (Bb₀ e ∪ Bb₁ e)) ∩ interior (Tp e)) ∧
+  (∀ e, G (ends e).1 '' Ab₀ e ⊆ interior (G (ends e).2 '' Cp (ends e).2) ∧
+    Disjoint (G (ends e).1 '' Ab₁ e) (G (ends e).2 '' Cp (ends e).2)) ∧
+  (∀ e, G (ends e).2 '' Bb e ⊆ interior (Sp e) ∧
+    Disjoint (G (ends e).2 '' (Bb₀ e ∪ Bb₁ e)) (Tp e)) ∧
+  (∀ e, Disjoint (Sp e) (h '' graphSkeletonSpace 𝒦)) ∧
+  (∀ w, IsPLHomeomorphInto 3 (G w) (Cp w)) ∧
+  (∀ w e, Disjoint (G w '' simplexBody 𝒦' w.1) (Sp e)) ∧
+  (∀ e w, w ≠ (ends e).1 → w ≠ (ends e).2 → Disjoint (Sp e) (G w '' CpBd w)) ∧
+  (∀ w w', Disjoint (Cp w) (Cp w') → Disjoint (G w '' Cp w) (G w' '' Cp w')) ∧
+  (∀ e, ∃ y₀ ∈ G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1,
+    ∀ z ∈ G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1, z ∉ Tp e →
+      z ∈ connectedComponentIn (G (ends e).2 '' Bb e ∩ G (ends e).1 '' Cp (ends e).1) y₀) ∧
+  (∀ e, ∃ y₀ ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1,
+    ∀ z ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1, z ∉ Tp e →
+      z ∈ connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) y₀) ∧
+  (∀ e, 0 < cnt e ∧
+    G (ends e).1 '' Aa e ∩ G (ends e).2 '' Bb e = ⋃ i < cnt e, Pg e i) ∧
+  (∀ e, ∀ i < cnt e, IsPolyhedralSphere (n := 3) 1 (Pg e i) ∧
+    Pg e i ⊆ G (ends e).1 '' (Aa e \ (Ab₀ e ∪ Ab₁ e)) ∩
+      G (ends e).2 '' (Bb e \ (Bb₀ e ∪ Bb₁ e))) ∧
+  (∀ e, ∀ i < cnt e, ∀ j < cnt e, i ≠ j → Disjoint (Pg e i) (Pg e j)) ∧
+  (∀ e, ∀ y ∈ G (ends e).1 '' Aa e ∩ G (ends e).2 '' Bb e,
+    ∃ c ∈ (plGroupoid 3).maximalAtlas M₂, y ∈ c.source ∧
+      HasPLCrossingAt (c '' (G (ends e).1 '' Aa e ∩ c.source))
+        (c '' (G (ends e).2 '' Bb e ∩ c.source)) (c y)) ∧
+  (∀ e d, e ≠ d →
+    Disjoint (G (ends e).1 '' Cp (ends e).1 ∩ G (ends e).2 '' Cp (ends e).2)
+      (G (ends d).1 '' Cp (ends d).1 ∩ G (ends d).2 '' Cp (ends d).2)) ∧
+  ∀ w w', w ≠ w' → Disjoint (h '' simplexBody 𝒦' w.1) (G w' '' Cp w')
+
+section Margins
+
+variable {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U} {h : M₁ → M₂}
+  {src : CutLabelOf 𝒦 𝒦' → Set M₁} {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+  {ends : EdgeIndex 𝒦 𝒦' →
+    VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+  {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+  {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+  {ε : VertexIndex 𝒦 𝒦' → ℝ}
+  {ct : SimplexIndex 𝒦 3 → OpenPartialHomeomorph M₂ (EuclideanSpace ℝ (Fin 3))}
+  {Sd : SimplexIndex 𝒦 3 → Set (EuclideanSpace ℝ (Fin 3))}
+  {G : VertexIndex 𝒦 𝒦' → M₁ → M₂}
+
+omit [FiniteDimensional ℝ Ea] in
+theorem faceTorus_subset_outerTorus (htor : OuterTorus 𝒦 𝒦' h Q ct Sd)
+    (D : VertexIndex 𝒦 𝒦' → Set M₂) (hD : ∀ w, D w ⊆ Q w)
+    (s : SimplexIndex 𝒦 3) :
+    faceTorus D s ⊆ (ct s).source ∧
+      ct s '' faceTorus D s ⊆ interior (Sd s) := by
+  obtain ⟨hsrc, -, -, hbuf, -⟩ := htor
+  have hsub : faceTorus D s ⊆
+      ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w := by
+    simp only [faceTorus]
+    refine iUnion₂_subset fun a ha => ?_
+    subst ha
+    exact fun y hy => mem_iUnion₂.mpr ⟨a.1.2, a.2, hD _ hy⟩
+  exact ⟨hsub.trans (hsrc s).2, (image_mono hsub).trans (hbuf s)⟩
+
+omit [FiniteDimensional ℝ Ea] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
+theorem mem_nhdsSet_iUnion_image_of_core
+    (hcov : graphSkeletonSpace 𝒦 ⊆ ⋃ w, Kcore w)
+    (hcore : ∀ w, h '' Kcore w ⊆ interior (G w '' Cp w)) :
+    (⋃ w, G w '' Cp w) ∈ nhdsSet (h '' graphSkeletonSpace 𝒦) := by
+  rw [mem_nhdsSet_iff_forall]
+  rintro _ ⟨x, hx, rfl⟩
+  obtain ⟨w, hw⟩ := mem_iUnion.mp (hcov hx)
+  exact mem_interior_iff_mem_nhds.mp
+    (interior_mono (subset_iUnion (fun v => G v '' Cp v) w) (hcore w ⟨x, hw, rfl⟩))
+
+omit [FiniteDimensional ℝ Ea] in
+theorem markerConditions
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+      Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
+    (hGp : ∀ w, IsPLHomeomorphInto 3 (G w) (Cp w))
+    (hGdist : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < ε w) :
+    (∀ w, h '' Kcore w ⊆ interior (G w '' Cp w)) ∧
+      (∀ w e, Disjoint (h '' Kcore w) (G (ends e).1 '' Sn e)) ∧
+      ∀ w w', w ≠ w' → Disjoint (h '' simplexBody 𝒦' w.1) (G w' '' Cp w') := by
+  obtain ⟨hεpos, -, hsubs, -, -, -, -, -, -, -, -, -, hsncc, -, -, -, -, -, -, -, -, -, -, -,
+    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hstab, hkmar, hvmar, -⟩ := hprep
+  have hCpCc : ∀ w, Cp w ⊆ Cc w := fun w => (hsubs w).2.1
+  refine ⟨fun w => hstab w (G w) (hGp w) fun z hz => ?_, fun w e => ?_, fun w w' hne => ?_⟩
+  · rw [dist_comm]
+    exact hGdist w z (hCpCc w hz)
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨y, hy, rfl⟩ ⟨x, hx, hxy⟩
+    have hxc : x ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) hx
+    have d1 : dist (h x) (G (ends e).1 x) < ε (ends e).1 := by
+      rw [dist_comm]; exact hGdist (ends e).1 x hxc
+    have d2 : dist (G (ends e).1 x) (h y) = 0 := by rw [hxy]; exact dist_self _
+    have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
+    linarith [hkmar e w x hx y hy, hεpos w]
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨y, hy, rfl⟩ ⟨x, hx, hxy⟩
+    have d1 : dist (h x) (G w' x) < ε w' := by
+      rw [dist_comm]; exact hGdist w' x (hCpCc w' hx)
+    have d2 : dist (G w' x) (h y) = 0 := by rw [hxy]; exact dist_self _
+    have dt := dist_triangle (h x) (G w' x) (h y)
+    linarith [hvmar w w' hne x hx y hy]
+
+omit [FiniteDimensional ℝ Ea] in
+theorem overlapConditions
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+      Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
+    (hGdist : ∀ w, ∀ z ∈ Cp w, dist (h z) (G w z) < ε w) :
+    ∀ e d, e ≠ d →
+      Disjoint (G (ends e).1 '' Cp (ends e).1 ∩ G (ends e).2 '' Cp (ends e).2)
+        (G (ends d).1 '' Cp (ends d).1 ∩ G (ends d).2 '' Cp (ends d).2) := by
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
+    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hover⟩ := hprep
+  have himg : ∀ w, G w '' Cp w ⊆ cellThickening h Cp ε w := by
+    rintro w _ ⟨z, hz, rfl⟩
+    exact mem_biUnion hz (Metric.mem_ball'.mpr (hGdist w z hz))
+  exact fun e d hne => (hover e d hne).mono (inter_subset_inter (himg _) (himg _))
+    (inter_subset_inter (himg _) (himg _))
+
+omit [FiniteDimensional ℝ Ea] in
+theorem marginConditions
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀
+      Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
+    (hGdist : ∀ w, ∀ x ∈ Cc w, dist (G w x) (h x) < ε w) :
+    (∀ w, G w '' Cc w ⊆ Q w) ∧
+      (∀ e, G (ends e).2 '' Sn e ⊆ Q (ends e).1 ∧ G (ends e).1 '' Sn e ⊆ Q (ends e).2) ∧
+      (∀ e, Disjoint (G (ends e).2 '' (Bb₀ e ∪ Bb₁ e)) (G (ends e).1 '' Tn e)) ∧
+      (∀ e, Disjoint (G (ends e).1 '' Sn e) (h '' graphSkeletonSpace 𝒦)) ∧
+      (∀ e d, e ≠ d → Disjoint (G (ends e).1 '' Sn e) (G (ends d).1 '' Sn d)) ∧
+      (∀ e, G (ends e).1 '' CpBd (ends e).1 ∩ G (ends e).2 '' CpBd (ends e).2 ⊆
+        G (ends e).1 '' (Aa e \ (Ab₀ e ∪ Ab₁ e)) ∩
+          G (ends e).2 '' (Bb e \ (Bb₀ e ∪ Bb₁ e))) ∧
+      (∀ e, Disjoint (G (ends e).1 '' Ab₁ e) (G (ends e).2 '' Cp (ends e).2)) ∧
+      (∀ w e, Disjoint (G w '' simplexBody 𝒦' w.1) (G (ends e).1 '' Sn e)) ∧
+      (∀ e w, w ≠ (ends e).1 → w ≠ (ends e).2 →
+        Disjoint (G (ends e).1 '' Sn e) (G w '' CpBd w)) ∧
+      ∀ w w', Disjoint (Cp w) (Cp w') → Disjoint (G w '' Cp w) (G w' '' Cp w') := by
+  obtain ⟨hεpos, -, hsubs, -, hcpcell, hbody, -, -, -, -, -, htn, hsncc, -, haa, -, -, hbbd,
+    -, -, -, -, -, hball, hsnball, -, -, hbt, h29, h30, h31, -, -, hgraph, h35, h36, h37,
+    htube, -⟩ := hprep
+  have hcp : ∀ w, IsPLCellOn 3 (Cp w) (CpBd w) := hcpcell
+  have hann : ∀ e, IsAnnulusOn (Aa e) (Ab₀ e) (Ab₁ e) := fun e => (haa e).2
+  have hCpCc : ∀ w, Cp w ⊆ Cc w := fun w => (hsubs w).2.1
+  have hCpBdCc : ∀ w, CpBd w ⊆ Cc w := fun w =>
+    ((hcp w).boundary_subset).trans (hCpCc w)
+  have hbodyCc : ∀ w, simplexBody 𝒦' w.1 ⊆ Cc w := fun w =>
+    ((hbody w).trans interior_subset).trans (hCpCc w)
+  have hAb₁Cc : ∀ e, Ab₁ e ⊆ Cc (ends e).1 := by
+    intro e x hx
+    refine hCpBdCc _ ?_
+    have hAasub : Aa e ⊆ CpBd (ends e).1 := by
+      rw [(haa e).1]
+      exact inter_subset_left
+    exact hAasub ((hann e).second_subset hx)
+  have h1 : ∀ w, G w '' Cc w ⊆ Q w := by
+    rintro w _ ⟨x, hx, rfl⟩
+    exact interior_subset (hball w x hx (Metric.mem_ball.mpr (hGdist w x hx)))
+  refine ⟨h1, fun e => ?_, fun e => ?_, fun e => ?_, fun e d hne => ?_, fun e => ?_,
+    fun e => ?_, fun w e => ?_, fun e w hw1 hw2 => ?_, fun w w' hdisj => ?_⟩
+  · have hmem : ∀ w, (w = (ends e).1 ∨ w = (ends e).2) → ∀ x ∈ Sn e,
+        G w x ∈ Metric.ball (h x) (ε (ends e).1 + ε (ends e).2) := by
+      intro w hw x hx
+      have hlt := hGdist w x (hsncc e w hw hx)
+      have hp1 := hεpos (ends e).1
+      have hp2 := hεpos (ends e).2
+      refine Metric.mem_ball.mpr ?_
+      rcases hw with rfl | rfl
+      · exact hlt.trans (lt_add_of_pos_right _ hp2)
+      · exact hlt.trans (lt_add_of_pos_left _ hp1)
+    constructor
+    · rintro _ ⟨x, hx, rfl⟩
+      exact interior_subset (hsnball e x hx (hmem _ (Or.inr rfl) x hx)).1
+    · rintro _ ⟨x, hx, rfl⟩
+      exact interior_subset (hsnball e x hx (hmem _ (Or.inl rfl) x hx)).2
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+    have hxc : x ∈ Cc (ends e).2 := hsncc e _ (Or.inr rfl) ((hbbd e).2 hx).1
+    have hyc : y ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) (interior_subset ((htn e).1 hy))
+    have d1 : dist (h x) (G (ends e).2 x) < ε (ends e).2 := by
+      rw [dist_comm]; exact hGdist (ends e).2 x hxc
+    have d2 : dist (G (ends e).2 x) (h y) < ε (ends e).1 := by
+      rw [← hxy]; exact hGdist (ends e).1 y hyc
+    have dt := dist_triangle (h x) (G (ends e).2 x) (h y)
+    linarith only [d1, d2, dt, hbt e x hx y hy]
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+    have hxc : x ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) hx
+    have d1 : dist (h x) (h y) < ε (ends e).1 := by
+      rw [hxy, dist_comm]; exact hGdist (ends e).1 x hxc
+    linarith only [d1, hgraph e (ends e).1 (Or.inl rfl) x hx y hy]
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+    have hxc : x ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) hx
+    have hyc : y ∈ Cc (ends d).1 := hsncc d _ (Or.inl rfl) hy
+    have d1 : dist (h x) (G (ends e).1 x) < ε (ends e).1 := by
+      rw [dist_comm]; exact hGdist (ends e).1 x hxc
+    have d2 : dist (G (ends e).1 x) (h y) < ε (ends d).1 := by
+      rw [← hxy]; exact hGdist (ends d).1 y hyc
+    have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
+    linarith only [d1, d2, dt, htube e d hne x hx y hy]
+  · rintro z ⟨⟨x, hx, rfl⟩, y, hy, hxy⟩
+    have hxc : x ∈ Cc (ends e).1 := hCpBdCc _ hx
+    have hyc : y ∈ Cc (ends e).2 := hCpBdCc _ hy
+    have d1 : dist (h x) (G (ends e).1 x) < ε (ends e).1 := by
+      rw [dist_comm]; exact hGdist (ends e).1 x hxc
+    have d2 : dist (G (ends e).1 x) (h y) < ε (ends e).2 := by
+      rw [← hxy]; exact hGdist (ends e).2 y hyc
+    have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
+    have hd : dist (h x) (h y) < ε (ends e).1 + ε (ends e).2 := dt.trans_lt (add_lt_add d1 d2)
+    have hxA : x ∈ Aa e \ (Ab₀ e ∪ Ab₁ e) := by
+      by_contra hcon
+      linarith only [hd, h29 e x ⟨hx, hcon⟩ y hy]
+    have hyB : y ∈ Bb e \ (Bb₀ e ∪ Bb₁ e) := by
+      by_contra hcon
+      linarith only [hd, h30 e x hx y ⟨hy, hcon⟩]
+    exact ⟨⟨x, hxA, rfl⟩, y, hyB, hxy⟩
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+    have hxc : x ∈ Cc (ends e).1 := hAb₁Cc e hx
+    have hyc : y ∈ Cc (ends e).2 := hCpCc _ hy
+    have d1 : dist (h x) (G (ends e).1 x) < ε (ends e).1 := by
+      rw [dist_comm]; exact hGdist (ends e).1 x hxc
+    have d2 : dist (G (ends e).1 x) (h y) < ε (ends e).2 := by
+      rw [← hxy]; exact hGdist (ends e).2 y hyc
+    have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
+    linarith only [d1, d2, dt, h31 e x hx y hy]
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨y, hy, rfl⟩ ⟨x, hx, hxy⟩
+    have hyc : y ∈ Cc w := hbodyCc w hy
+    have hxc : x ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) hx
+    have d1 : dist (h x) (G (ends e).1 x) < ε (ends e).1 := by
+      rw [dist_comm]; exact hGdist (ends e).1 x hxc
+    have d2 : dist (G (ends e).1 x) (h y) < ε w := by
+      rw [hxy]; exact hGdist w y hyc
+    have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
+    linarith only [d1, d2, dt, h35 e w x hx y hy]
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+    have hxc : x ∈ Cc (ends e).1 := hsncc e _ (Or.inl rfl) hx
+    have hyc : y ∈ Cc w := hCpBdCc w hy
+    have d1 : dist (h x) (G (ends e).1 x) < ε (ends e).1 := by
+      rw [dist_comm]; exact hGdist (ends e).1 x hxc
+    have d2 : dist (G (ends e).1 x) (h y) < ε w := by
+      rw [← hxy]; exact hGdist w y hyc
+    have dt := dist_triangle (h x) (G (ends e).1 x) (h y)
+    linarith only [d1, d2, dt, h36 e w hw1 hw2 x hx y hy]
+  · refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+    have hxc : x ∈ Cc w := hCpCc w hx
+    have hyc : y ∈ Cc w' := hCpCc w' hy
+    have d1 : dist (h x) (G w x) < ε w := by
+      rw [dist_comm]; exact hGdist w x hxc
+    have d2 : dist (G w x) (h y) < ε w' := by
+      rw [← hxy]; exact hGdist w' y hyc
+    have dt := dist_triangle (h x) (G w x) (h y)
+    linarith only [d1, d2, dt, h37 w w' hdisj x hx y hy]
+
+end Margins
+
+end Frames
+
+end DifferentialGeometry.Topology.PiecewiseLinear

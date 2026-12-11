@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HarmonicDirichlet
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HarmonicDirichlet
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -6,11 +10,9 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
@@ -23,7 +25,7 @@ variable [IsManifold I ∞ M]
 
 noncomputable def harmonicDirichletSolution
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t c : Real}
     (X : Real → (x : M) → TangentSpace I x)
     (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -32,34 +34,15 @@ noncomputable def harmonicDirichletSolution
     (hf₀_boundary : ∀ z ∈ frontier Kset, f₀ z = 0)
     (hf₀_pos : ∀ z ∈ interior Kset, 0 < f₀ z)
     (hf₀_harmonic : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
-      heatOperatorWithDrift (I := I) G q (X q) f₀ z = 0) :
+      Family.heatOperatorWithDrift (I := I) G q (X q) f₀ z = 0) :
     Real → M → Real :=
   Classical.choose (exists_local_scalar_dirichlet_solution_of_harmonic_data
     (I := I) (c := c) G X hs hst ht Kset f₀ hf₀ hf₀_boundary hf₀_pos
       hf₀_harmonic)
 
-theorem harmonic_dirichlet_solution_spec
-    [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {T s t c : Real}
-    (X : Real → (x : M) → TangentSpace I x)
-    (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
-    (Kset : Set M) (f₀ : M → Real)
-    (hf₀ : ContMDiff I 𝓘(Real, Real) ∞ f₀)
-    (hf₀_boundary : ∀ z ∈ frontier Kset, f₀ z = 0)
-    (hf₀_pos : ∀ z ∈ interior Kset, 0 < f₀ z)
-    (hf₀_harmonic : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
-      heatOperatorWithDrift (I := I) G q (X q) f₀ z = 0) :
-    IsLocalScalarDirichletSolution (I := I) G T X s t c Kset f₀
-      (harmonicDirichletSolution (c := c) G X hs hst ht Kset f₀ hf₀
-        hf₀_boundary hf₀_pos hf₀_harmonic) := by
-  exact Classical.choose_spec (exists_local_scalar_dirichlet_solution_of_harmonic_data
-    (I := I) (c := c) G X hs hst ht Kset f₀ hf₀ hf₀_boundary hf₀_pos
-      hf₀_harmonic)
-
 theorem exists_local_scalar_dirichlet_solution_of_eigenfunction_data
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t c lambda : Real}
     (X : Real → (x : M) → TangentSpace I x)
     (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -68,27 +51,32 @@ theorem exists_local_scalar_dirichlet_solution_of_eigenfunction_data
     (hf₀_boundary : ∀ z ∈ frontier Kset, f₀ z = 0)
     (hf₀_pos : ∀ z ∈ interior Kset, 0 < f₀ z)
     (hf₀_eigen : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
-      heatOperatorWithDrift (I := I) G q (X q) f₀ z = lambda * f₀ z) :
+      Family.heatOperatorWithDrift (I := I) G q (X q) f₀ z = lambda * f₀ z) :
     ∃ f : Real → M → Real,
       IsLocalScalarDirichletSolution (I := I) G T X s t c Kset f₀ f := by
-  have hTpos : 0 < T := by linarith
+  have hTpos : 0 < T := lt_of_lt_of_le (lt_of_le_of_lt hs hst) ht
   let L : Real := c - lambda
   let v : Real → M → Real := fun _ z => Real.exp (L * s) * f₀ z
   let f : Real → M → Real := fun q z => Real.exp (-L * q) * v q z
+  have hexp_diff : Differentiable Real (fun r : Real => Real.exp (-L * r)) :=
+    Real.differentiable_exp.comp ((differentiable_const (-L)).mul differentiable_id)
+  have hv_smooth : ∀ q : Real, ContMDiff I 𝓘(Real, Real) ∞ (v q) := by
+    intro q
+    exact contMDiff_const.mul hf₀
   have hv_space : ∀ q : Real, ∀ z : M,
       MDifferentiableAt I 𝓘(Real, Real) (v q) z := by
     intro q z
-    exact (contMDiff_const.mul hf₀).mdifferentiable (by simp) z
+    exact (hv_smooth q).mdifferentiable (by simp) z
   have hv_grad : ∀ q : Real, ∀ z : M,
       MDiffAt (T% fun y : M =>
         gradientFun (I := I) (G.metric q) (v q) y) z := by
     intro q z
     exact gradientFun_mdiffAt (I := I) (G.metric q)
-      (contMDiff_const.mul hf₀) z
+      (hv_smooth q) z
   have hf_cont : ContinuousOn (fun p : Real × M => f p.1 p.2)
       (Set.Icc s t ×ˢ Kset) := by
-    have hexp : Continuous (fun p : Real × M => Real.exp (-L * p.1)) := by
-      fun_prop
+    have hexp : Continuous (fun p : Real × M => Real.exp (-L * p.1)) :=
+      hexp_diff.continuous.comp continuous_fst
     have hconst : Continuous (fun _ : Real × M => Real.exp (L * s)) :=
       continuous_const
     have hf₀' : Continuous (fun p : Real × M => f₀ p.2) :=
@@ -103,13 +91,12 @@ theorem exists_local_scalar_dirichlet_solution_of_eigenfunction_data
     dsimp [f, v, L]
     have he : Real.exp (-(c - lambda) * s) *
         Real.exp ((c - lambda) * s) = 1 := by
-      rw [← Real.exp_add]
-      rw [show -(c - lambda) * s + (c - lambda) * s = 0 by ring,
-        Real.exp_zero]
+      rw [neg_mul, ← Real.exp_add, neg_add_cancel, Real.exp_zero]
     rw [← mul_assoc, he, one_mul]
   have hf_boundary : ∀ q ∈ Set.Icc s t, ∀ z ∈ frontier Kset, f q z = 0 := by
     intro q hq z hz
-    simp [f, v, hf₀_boundary z hz]
+    change Real.exp (-L * q) * (Real.exp (L * s) * f₀ z) = 0
+    rw [hf₀_boundary z hz, mul_zero, mul_zero]
   have hf_pos : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset, 0 < f q z := by
     intro q hq z hz
     exact mul_pos (Real.exp_pos _) (mul_pos (Real.exp_pos _) (hf₀_pos z hz))
@@ -117,18 +104,21 @@ theorem exists_local_scalar_dirichlet_solution_of_eigenfunction_data
       DifferentiableAt Real (fun r => f r z) q := by
     intro q hq z hz
     dsimp [f, v]
-    fun_prop
+    exact (hexp_diff.mul
+      (differentiable_const (Real.exp (L * s) * f₀ z))).differentiableAt
+  have hf_smooth : ∀ q : Real, ContMDiff I 𝓘(Real, Real) ∞ (f q) := by
+    intro q
+    exact contMDiff_const.mul (hv_smooth q)
   have hf_space : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
       MDifferentiableAt I 𝓘(Real, Real) (f q) z := by
     intro q hq z hz
-    exact (contMDiff_const.mul (contMDiff_const.mul hf₀)).mdifferentiable
-      (by simp) z
+    exact (hf_smooth q).mdifferentiable (by simp) z
   have hf_grad : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
       MDiffAt (T% fun w : M =>
         gradientFun (I := I) (G.metric q) (f q) w) z := by
     intro q hq z hz
     exact gradientFun_mdiffAt (I := I) (G.metric q)
-      (contMDiff_const.mul (contMDiff_const.mul hf₀)) z
+      (hf_smooth q) z
   have hf_equation : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
       parabolicOperatorWithDrift (I := I) G T X f q z = -c * f q z := by
     intro q hq z hz
@@ -140,8 +130,8 @@ theorem exists_local_scalar_dirichlet_solution_of_eigenfunction_data
         (fun r : Real => v r z) (Set.Icc 0 T) q :=
       differentiableWithinAt_const _
     have hscale : DifferentiableWithinAt Real
-        (fun r : Real => Real.exp (-L * r)) (Set.Icc 0 T) q := by
-      fun_prop
+        (fun r : Real => Real.exp (-L * r)) (Set.Icc 0 T) q :=
+      hexp_diff.differentiableAt.differentiableWithinAt
     have hres := parabolic_exp_rescale_identity (I := I) G T L X v q
       huniq (hv_space q) z (hv_grad q z) hv_time hscale
     have hv_op : parabolicOperatorWithDrift (I := I) G T X v q z =
@@ -151,13 +141,11 @@ theorem exists_local_scalar_dirichlet_solution_of_eigenfunction_data
         exact (hasDerivWithinAt_const (x := q) (s := Set.Icc 0 T)
           (c := v q z)).derivWithin huniq]
       simp only [zero_sub]
-      have hheat := heatOperatorWithDrift_const_smul (I := I) G q (X q)
+      have hheat := Family.heatOperatorWithDrift_const_smul (I := I) G q (X q)
         (Real.exp (L * s)) (f := f₀)
         (fun y => hf₀.mdifferentiable (by simp) y)
         (gradientFun_mdiffAt (I := I) (G.metric q) hf₀ z)
-      rw [show v q = Real.exp (L * s) • f₀ by
-        funext y
-        simp [v, smul_eq_mul], hheat,
+      rw [show v q = Real.exp (L * s) • f₀ by rfl, hheat,
         hf₀_eigen q hq z hz]
       dsimp [v]
       ring
@@ -170,7 +158,7 @@ theorem exists_local_scalar_dirichlet_solution_of_eigenfunction_data
 
 theorem eigenfunction_dirichlet_solution_spec
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t c lambda : Real}
     (X : Real → (x : M) → TangentSpace I x)
     (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
@@ -179,7 +167,7 @@ theorem eigenfunction_dirichlet_solution_spec
     (hf₀_boundary : ∀ z ∈ frontier Kset, f₀ z = 0)
     (hf₀_pos : ∀ z ∈ interior Kset, 0 < f₀ z)
     (hf₀_eigen : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
-      heatOperatorWithDrift (I := I) G q (X q) f₀ z = lambda * f₀ z) :
+      Family.heatOperatorWithDrift (I := I) G q (X q) f₀ z = lambda * f₀ z) :
     IsLocalScalarDirichletSolution (I := I) G T X s t c Kset f₀
       (Classical.choose (exists_local_scalar_dirichlet_solution_of_eigenfunction_data
         (I := I) (c := c) G X hs hst ht Kset f₀ hf₀ hf₀_boundary hf₀_pos
@@ -190,7 +178,7 @@ theorem eigenfunction_dirichlet_solution_spec
 
 theorem exists_local_scalar_dirichlet_solution_of_constant_data
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t : Real}
     (X : Real → (x : M) → TangentSpace I x)
     (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) :
@@ -198,9 +186,9 @@ theorem exists_local_scalar_dirichlet_solution_of_constant_data
       IsLocalScalarDirichletSolution (I := I) G T X s t 0 Set.univ
         (fun _ : M => (1 : Real)) f := by
   have hharmonic : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior (Set.univ : Set M),
-      heatOperatorWithDrift (I := I) G q (X q) (fun _ : M => (1 : Real)) z = 0 := by
+      Family.heatOperatorWithDrift (I := I) G q (X q) (fun _ : M => (1 : Real)) z = 0 := by
     intro q hq z hz
-    unfold heatOperatorWithDrift laplacianAt driftTerm gradientAt
+    unfold Family.heatOperatorWithDrift Family.laplacianAt Family.driftTerm Family.gradientAt
     rw [laplacian_const, gradientFun_const]
     simp
   apply exists_local_scalar_dirichlet_solution_of_harmonic_data
@@ -214,7 +202,7 @@ theorem exists_local_scalar_dirichlet_solution_of_constant_data
 
 theorem exists_local_scalar_dirichlet_solution_of_constant_data_value
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T s t c r : Real}
     (X : Real → (x : M) → TangentSpace I x)
     (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T) (hr : 0 < r) :
@@ -222,9 +210,9 @@ theorem exists_local_scalar_dirichlet_solution_of_constant_data_value
       IsLocalScalarDirichletSolution (I := I) G T X s t c Set.univ
         (fun _ : M => r) f := by
   have hharmonic : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior (Set.univ : Set M),
-      heatOperatorWithDrift (I := I) G q (X q) (fun _ : M => r) z = 0 := by
+      Family.heatOperatorWithDrift (I := I) G q (X q) (fun _ : M => r) z = 0 := by
     intro q hq z hz
-    unfold heatOperatorWithDrift laplacianAt driftTerm gradientAt
+    unfold Family.heatOperatorWithDrift Family.laplacianAt Family.driftTerm Family.gradientAt
     rw [laplacian_const, gradientFun_const]
     simp
   apply exists_local_scalar_dirichlet_solution_of_harmonic_data

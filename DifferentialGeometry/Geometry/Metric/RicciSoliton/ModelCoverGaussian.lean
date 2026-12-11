@@ -1,6 +1,48 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+module
+
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -77,19 +119,19 @@ noncomputable def gaussianSolitonModelCoveringDiffeomorph
     (hπ : solitonModelCovering (euclideanMetric (E := V))
       (gaussianPotential (E := V)) g f cover) (x : V) :
     gaussianSolitonModelCoveringDiffeomorph hπ x = cover x :=
-  rfl
+  (rfl)
 
 theorem gaussianSolitonModelCoveringDiffeomorph_pullbackMetric
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     {cover : V → M}
     (hπ : solitonModelCovering (euclideanMetric (E := V))
       (gaussianPotential (E := V)) g f cover) :
-    Diffeomorph.pullbackMetricCross g
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g
         (gaussianSolitonModelCoveringDiffeomorph hπ) =
       euclideanMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
-  rw [Diffeomorph.pullbackMetricCross_inner]
+  rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner]
   exact (solitonModelCovering_metric hπ x v w).symm
 
 theorem gaussianSolitonModelCoveringDiffeomorph_symm_pullbackMetric
@@ -97,9 +139,9 @@ theorem gaussianSolitonModelCoveringDiffeomorph_symm_pullbackMetric
     {cover : V → M}
     (hπ : solitonModelCovering (euclideanMetric (E := V))
       (gaussianPotential (E := V)) g f cover) :
-    Diffeomorph.pullbackMetricCross (euclideanMetric (E := V))
+    DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (euclideanMetric (E := V))
       (gaussianSolitonModelCoveringDiffeomorph hπ).symm = g :=
-  Diffeomorph.pullbackMetricCross_symm_eq_iff.mp
+  DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp
     (gaussianSolitonModelCoveringDiffeomorph_pullbackMetric hπ)
 
 theorem gaussianSolitonModelCoveringDiffeomorph_potential
@@ -133,17 +175,17 @@ theorem gaussianSolitonModelCoveringDiffeomorph_symm_potential
 theorem solitonModelCovering_gaussian_of_isometry
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     (e : M ≃ₘ⟮I, 𝓘(ℝ, V)⟯ V)
-    (hg : Diffeomorph.pullbackMetricCross (euclideanMetric (E := V)) e = g)
+    (hg : DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (euclideanMetric (E := V)) e = g)
     (hf : f = gaussianPotential.comp e.toContMDiffMap) :
     solitonModelCovering (euclideanMetric (E := V))
       (gaussianPotential (E := V)) g f e.symm := by
   have hcomplete : RiemannianMetricComplete (I := I)
       (localPullMetric (euclideanMetric (E := V)) e e.isLocalDiffeomorph) := by
-    rw [← Diffeomorph.pullbackMetricCross_eq_localPullMetric]
+    rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric]
     exact RiemannianMetricComplete.pullbackCross _ e normalizedGradientRicciSoliton_gaussian.1
   have hsol := normalizedGradientRicciSoliton_localPullMetric
     (normalizedGradientRicciSoliton_gaussian (E := V)) e.isLocalDiffeomorph hcomplete
-  rw [← Diffeomorph.pullbackMetricCross_eq_localPullMetric, hg] at hsol
+  rw [← DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_eq_localPullMetric, hg] at hsol
   change normalizedGradientRicciSoliton g (gaussianPotential.comp e.toContMDiffMap) at hsol
   rw [← hf] at hsol
   refine ⟨normalizedGradientRicciSoliton_gaussian, hsol, e.symm.isLocalDiffeomorph,
@@ -152,8 +194,8 @@ theorem solitonModelCovering_gaussian_of_isometry
       e.symm.toHomeomorph
   · intro x v w
     have h := congrArg (fun k : SmoothRiemannianMetric 𝓘(ℝ, V) V => k.inner x v w)
-      (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hg)
-    rw [Diffeomorph.pullbackMetricCross_inner] at h
+      (DifferentialGeometry.Geometry.Metric.Pullback.Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hg)
+    rw [DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner] at h
     exact h.symm
   · intro x
     rw [hf]
@@ -165,7 +207,7 @@ theorem exists_solitonModelCovering_gaussian_iff
     (∃ cover : V → M, solitonModelCovering (euclideanMetric (E := V))
       (gaussianPotential (E := V)) g f cover) ↔
     ∃ e : M ≃ₘ⟮I, 𝓘(ℝ, V)⟯ V,
-      Diffeomorph.pullbackMetricCross (euclideanMetric (E := V)) e = g ∧
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (euclideanMetric (E := V)) e = g ∧
       f = gaussianPotential.comp e.toContMDiffMap := by
   constructor
   · rintro ⟨cover, hcover⟩
@@ -190,7 +232,7 @@ theorem isGaussianGradientRicciSoliton_of_solitonModelCovering
     gaussianSolitonModelCoveringDiffeomorph hπ
   refine ⟨zero_lt_one, Phi.symm, 0, ?_, ?_⟩
   · calc
-      Diffeomorph.pullbackMetricCross euclideanMetric Phi.symm = g :=
+      DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross euclideanMetric Phi.symm = g :=
         gaussianSolitonModelCoveringDiffeomorph_symm_pullbackMetric hπ
       _ = scaleMetric (I := K) 1 zero_lt_one g := by
         apply SmoothRiemannianMetric.ext_inner

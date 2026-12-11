@@ -1,15 +1,19 @@
-import DifferentialGeometry.Topology.Covering.Smooth.Manifold
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Covering.Smooth.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function
 open scoped _root_.Topology _root_.Manifold ContDiff
-namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+namespace DifferentialGeometry.Topology.Covering.UniversalCover
 
 variable {X : Type*} [TopologicalSpace X] {a b c : X}
 
-private def changeBasepointMap (γ : Path.Homotopic.Quotient b a) :
+def changeBasepointMap (γ : Path.Homotopic.Quotient b a) :
     @UniversalCover X _ ⟨a⟩ → @UniversalCover X _ ⟨b⟩ :=
   fun p => ⟨p.1, γ.trans p.2⟩
 
@@ -38,7 +42,7 @@ private theorem changeBasepointMap_preimage (γ : Path.Homotopic.Quotient b a)
       ← Path.Homotopic.Quotient.trans_assoc,
       Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.refl_trans]
 
-private theorem changeBasepointMap_continuous (γ : Path.Homotopic.Quotient b a) :
+theorem changeBasepointMap_continuous (γ : Path.Homotopic.Quotient b a) :
     Continuous (changeBasepointMap γ) := by
   apply continuous_generateFrom_iff.mpr
   rintro _ ⟨p, U, hU, hp, rfl⟩
@@ -99,7 +103,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
   {a b : M}
 
-private theorem changeBasepointHomeomorph_contMDiff (γ : Path.Homotopic.Quotient b a) :
+theorem changeBasepointHomeomorph_contMDiff (γ : Path.Homotopic.Quotient b a) :
     ContMDiff I I ∞ (changeBasepointHomeomorph γ) := by
   intro x
   rw [contMDiffAt_iff_target]
@@ -160,4 +164,4 @@ theorem changeBasepointDiffeomorph_trans {c : M} (γ : Path.Homotopic.Quotient b
     (changeBasepointDiffeomorph I γ).toHomeomorph = changeBasepointHomeomorph γ := rfl
 
 end Smooth
-end DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
+end DifferentialGeometry.Topology.Covering.UniversalCover

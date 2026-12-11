@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlock
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlock
+
+@[expose] public section
 
 open Set Topology
 
@@ -38,7 +42,7 @@ def wallSystemCell (ρ : M → Ea) (s : Finset Ea) : Set M :=
   ρ ⁻¹' convexHull ℝ (s : Set Ea)
 
 def wallSystemCellInt (ρ : M → Ea) (s : Finset Ea) : Set M :=
-  ρ ⁻¹' openSimplex s
+  ρ ⁻¹' Analysis.Convex.openSimplex s
 
 def wallSystemSkeleton (Q : Geometry.SimplicialComplex ℝ Ea) (ρ : M → Ea) : Set M :=
   ⋃ s ∈ {s : Finset Ea | s ∈ Q.faces ∧ s.card ≤ 2}, wallSystemCell ρ s

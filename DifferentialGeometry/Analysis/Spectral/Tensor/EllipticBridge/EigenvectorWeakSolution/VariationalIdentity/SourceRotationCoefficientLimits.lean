@@ -1,33 +1,40 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightLimit
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightDivergence
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.CoefficientLimits
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.ChartTestDecoupling
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.L2Approximation
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.WeakPartials
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.TensorChartBilinearData
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionDirichlet
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.RotatedTestSection
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.PartitionOfUnityApproximation
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.CoefficientLimits
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.PartitionOfUnityApproximation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
+
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace Matrix
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -35,18 +42,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.TensorRSNabla
 open DifferentialGeometry.Analysis.Sobolev.Chart
-open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension hiding chartTargetEuclid
-open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
-open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
+open DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution
+
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -58,18 +57,18 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [CompleteSpace E] in
 theorem covPrincipalRotationCoeff_source_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
     Filter.Tendsto
-      (fun n => ∫ y, densityOnEuclid (I := I) g α y *
+      (fun n => ∫ y, Elliptic.densityOnEuclid (I := I) g α y *
           covPrincipalRotationCoeff (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
             α P₀ y * ψ y ∂(volume : Measure EuclN))
       atTop
-      (𝓝 (∫ y, densityOnEuclid (I := I) g α y *
-          covPrincipalRotationCoeffLimit (I := I) (M := M)
+      (𝓝 (∫ y, Elliptic.densityOnEuclid (I := I) g α y *
+          LowerOrder.covPrincipalRotationCoeffLimit (I := I) (M := M)
             g r s i α P₀ y * ψ y ∂(volume : Measure EuclN))) := by
   classical
   set μch : Measure EuclN := chartLebesgueMeasure (I := I) (M := M) α with hμch_def
@@ -77,20 +76,20 @@ theorem covPrincipalRotationCoeff_source_tendsto
     (densityOnEuclid_mul_test_memLp (I := I) (M := M) g α hψ hψ_cs hψ_support).toLp _
     with hm_def
   set glim : Lp ℝ 2 μch :=
-    (covPrincipalRotationCoeffLimit_memLp (I := I) (M := M)
+    (LowerOrder.covPrincipalRotationCoeffLimit_memLp (I := I) (M := M)
       g r s i α P₀).toLp _ with hglim_def
   set gseq : ℕ → Lp ℝ 2 μch := fun n =>
-    (covPrincipalRotationCoeff_pouSmul_memLp (I := I) (M := M)
+    (LowerOrder.covPrincipalRotationCoeff_pouSmul_memLp (I := I) (M := M)
       g r s i α P₀ n).toLp _ with hgseq_def
   have h_int_n : ∀ n : ℕ,
       ∫ y, (m : EuclN → ℝ) y * (gseq n : EuclN → ℝ) y ∂μch =
-        ∫ y, densityOnEuclid (I := I) g α y *
+        ∫ y, Elliptic.densityOnEuclid (I := I) g α y *
           covPrincipalRotationCoeff (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
             α P₀ y * ψ y ∂(volume : Measure EuclN) := by
     intro n
     have h_m_ae : (m : EuclN → ℝ) =ᵐ[μch]
-        fun y => densityOnEuclid (I := I) g α y * ψ y := by
+        fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y := by
       rw [hm_def]; exact MemLp.coeFn_toLp _
     have h_g_ae : (gseq n : EuclN → ℝ) =ᵐ[μch]
         covPrincipalRotationCoeff (I := I) (M := M) g r s
@@ -99,7 +98,7 @@ theorem covPrincipalRotationCoeff_source_tendsto
       rw [hgseq_def]; exact MemLp.coeFn_toLp _
     have h_ae_prod : (fun y => (m : EuclN → ℝ) y * (gseq n : EuclN → ℝ) y)
         =ᵐ[μch]
-        fun y => densityOnEuclid (I := I) g α y *
+        fun y => Elliptic.densityOnEuclid (I := I) g α y *
           covPrincipalRotationCoeff (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
             α P₀ y * ψ y := by
@@ -111,20 +110,20 @@ theorem covPrincipalRotationCoeff_source_tendsto
     rw [image_eq_zero_of_notMem_tsupport (fun h => hy (hψ_support h)), mul_zero]
   have h_int_lim :
       ∫ y, (m : EuclN → ℝ) y * (glim : EuclN → ℝ) y ∂μch =
-        ∫ y, densityOnEuclid (I := I) g α y *
-          covPrincipalRotationCoeffLimit (I := I) (M := M)
+        ∫ y, Elliptic.densityOnEuclid (I := I) g α y *
+          LowerOrder.covPrincipalRotationCoeffLimit (I := I) (M := M)
             g r s i α P₀ y * ψ y ∂(volume : Measure EuclN) := by
     have h_m_ae : (m : EuclN → ℝ) =ᵐ[μch]
-        fun y => densityOnEuclid (I := I) g α y * ψ y := by
+        fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y := by
       rw [hm_def]; exact MemLp.coeFn_toLp _
     have h_g_ae : (glim : EuclN → ℝ) =ᵐ[μch]
-        covPrincipalRotationCoeffLimit (I := I) (M := M)
+        LowerOrder.covPrincipalRotationCoeffLimit (I := I) (M := M)
           g r s i α P₀ := by
       rw [hglim_def]; exact MemLp.coeFn_toLp _
     have h_ae_prod : (fun y => (m : EuclN → ℝ) y * (glim : EuclN → ℝ) y)
         =ᵐ[μch]
-        fun y => densityOnEuclid (I := I) g α y *
-          covPrincipalRotationCoeffLimit (I := I) (M := M)
+        fun y => Elliptic.densityOnEuclid (I := I) g α y *
+          LowerOrder.covPrincipalRotationCoeffLimit (I := I) (M := M)
             g r s i α P₀ y * ψ y := by
       filter_upwards [h_m_ae, h_g_ae] with y hy_m hy_g
       rw [hy_m, hy_g]; ring
@@ -134,7 +133,7 @@ theorem covPrincipalRotationCoeff_source_tendsto
     rw [image_eq_zero_of_notMem_tsupport (fun h => hy (hψ_support h)), mul_zero]
   have h_tendsto_lp : Filter.Tendsto gseq atTop (𝓝 glim) := by
     rw [hgseq_def, hglim_def]
-    exact covPrincipalRotationCoeff_tendsto (I := I) (M := M)
+    exact LowerOrder.covPrincipalRotationCoeff_tendsto (I := I) (M := M)
       g r s i α P₀
   have h_main := tendsto_lp_inner_integral (μ := μch) m h_tendsto_lp
   rw [h_int_lim] at h_main
@@ -143,18 +142,18 @@ theorem covPrincipalRotationCoeff_source_tendsto
 omit [CompleteSpace E] in
 theorem covLowerOrderRotationValueCoeff_source_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
     Filter.Tendsto
-      (fun n => ∫ y, densityOnEuclid (I := I) g α y *
+      (fun n => ∫ y, Elliptic.densityOnEuclid (I := I) g α y *
           covLowerOrderRotationValueCoeff (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
             α P₀ y * ψ y ∂(volume : Measure EuclN))
       atTop
-      (𝓝 (∫ y, densityOnEuclid (I := I) g α y *
-          covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
+      (𝓝 (∫ y, Elliptic.densityOnEuclid (I := I) g α y *
+          LowerOrder.covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
             g r s i α P₀ y * ψ y ∂(volume : Measure EuclN))) := by
   classical
   set μch : Measure EuclN := chartLebesgueMeasure (I := I) (M := M) α with hμch_def
@@ -162,20 +161,20 @@ theorem covLowerOrderRotationValueCoeff_source_tendsto
     (densityOnEuclid_mul_test_memLp (I := I) (M := M) g α hψ hψ_cs hψ_support).toLp _
     with hm_def
   set glim : Lp ℝ 2 μch :=
-    (covLowerOrderRotationValueCoeffLimit_memLp (I := I) (M := M)
+    (LowerOrder.covLowerOrderRotationValueCoeffLimit_memLp (I := I) (M := M)
       g r s i α P₀).toLp _ with hglim_def
   set gseq : ℕ → Lp ℝ 2 μch := fun n =>
-    (covLowerOrderRotationValueCoeff_pouSmul_memLp (I := I) (M := M)
+    (LowerOrder.covLowerOrderRotationValueCoeff_pouSmul_memLp (I := I) (M := M)
       g r s i α P₀ n).toLp _ with hgseq_def
   have h_int_n : ∀ n : ℕ,
       ∫ y, (m : EuclN → ℝ) y * (gseq n : EuclN → ℝ) y ∂μch =
-        ∫ y, densityOnEuclid (I := I) g α y *
+        ∫ y, Elliptic.densityOnEuclid (I := I) g α y *
           covLowerOrderRotationValueCoeff (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
             α P₀ y * ψ y ∂(volume : Measure EuclN) := by
     intro n
     have h_m_ae : (m : EuclN → ℝ) =ᵐ[μch]
-        fun y => densityOnEuclid (I := I) g α y * ψ y := by
+        fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y := by
       rw [hm_def]; exact MemLp.coeFn_toLp _
     have h_g_ae : (gseq n : EuclN → ℝ) =ᵐ[μch]
         covLowerOrderRotationValueCoeff (I := I) (M := M) g r s
@@ -184,7 +183,7 @@ theorem covLowerOrderRotationValueCoeff_source_tendsto
       rw [hgseq_def]; exact MemLp.coeFn_toLp _
     have h_ae_prod : (fun y => (m : EuclN → ℝ) y * (gseq n : EuclN → ℝ) y)
         =ᵐ[μch]
-        fun y => densityOnEuclid (I := I) g α y *
+        fun y => Elliptic.densityOnEuclid (I := I) g α y *
           covLowerOrderRotationValueCoeff (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
             α P₀ y * ψ y := by
@@ -196,20 +195,20 @@ theorem covLowerOrderRotationValueCoeff_source_tendsto
     rw [image_eq_zero_of_notMem_tsupport (fun h => hy (hψ_support h)), mul_zero]
   have h_int_lim :
       ∫ y, (m : EuclN → ℝ) y * (glim : EuclN → ℝ) y ∂μch =
-        ∫ y, densityOnEuclid (I := I) g α y *
-          covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
+        ∫ y, Elliptic.densityOnEuclid (I := I) g α y *
+          LowerOrder.covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
             g r s i α P₀ y * ψ y ∂(volume : Measure EuclN) := by
     have h_m_ae : (m : EuclN → ℝ) =ᵐ[μch]
-        fun y => densityOnEuclid (I := I) g α y * ψ y := by
+        fun y => Elliptic.densityOnEuclid (I := I) g α y * ψ y := by
       rw [hm_def]; exact MemLp.coeFn_toLp _
     have h_g_ae : (glim : EuclN → ℝ) =ᵐ[μch]
-        covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
+        LowerOrder.covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
           g r s i α P₀ := by
       rw [hglim_def]; exact MemLp.coeFn_toLp _
     have h_ae_prod : (fun y => (m : EuclN → ℝ) y * (glim : EuclN → ℝ) y)
         =ᵐ[μch]
-        fun y => densityOnEuclid (I := I) g α y *
-          covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
+        fun y => Elliptic.densityOnEuclid (I := I) g α y *
+          LowerOrder.covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
             g r s i α P₀ y * ψ y := by
       filter_upwards [h_m_ae, h_g_ae] with y hy_m hy_g
       rw [hy_m, hy_g]; ring
@@ -219,7 +218,7 @@ theorem covLowerOrderRotationValueCoeff_source_tendsto
     rw [image_eq_zero_of_notMem_tsupport (fun h => hy (hψ_support h)), mul_zero]
   have h_tendsto_lp : Filter.Tendsto gseq atTop (𝓝 glim) := by
     rw [hgseq_def, hglim_def]
-    exact covLowerOrderRotationValueCoeff_tendsto (I := I) (M := M)
+    exact LowerOrder.covLowerOrderRotationValueCoeff_tendsto (I := I) (M := M)
       g r s i α P₀
   have h_main := tendsto_lp_inner_integral (μ := μch) m h_tendsto_lp
   rw [h_int_lim] at h_main
@@ -228,60 +227,60 @@ theorem covLowerOrderRotationValueCoeff_source_tendsto
 omit [CompleteSpace E] in
 theorem weightedGradCoeffDivSum_source_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
+    (i : ChartPartial.TensorEigenIdx (I := I) (M := M) g r s)
+    (α : M) (P₀ : DifferentialGeometry.Geometry.Coordinates.Tensor.Components.TensorCompIdx (E := E) r s)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
     Filter.Tendsto
       (fun n => ∫ y, (∑ l : Fin (Module.finrank ℝ E),
-          euclidPartial (E := E) l
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
             (weightedGradCoeff (I := I) (M := M) g r s
               (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
               α P₀ l) y) * ψ y ∂(volume : Measure EuclN))
       atTop
       (𝓝 (∫ y, (∑ l : Fin (Module.finrank ℝ E),
-          weightedGradCoeffDivLimit (I := I) (M := M)
+          LowerOrder.weightedGradCoeffDivLimit (I := I) (M := M)
             g r s i α P₀ l y) * ψ y ∂(volume : Measure EuclN))) := by
   classical
   set m : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
     (test_memLp (I := I) (M := M) α hψ hψ_cs).toLp _ with hm_def
   set gseq : ℕ → Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) := fun n =>
     ∑ l : Fin (Module.finrank ℝ E),
-      (euclidPartial_weightedGradCoeff_pouSmul_memLp (I := I) (M := M)
+      (LowerOrder.euclidPartial_weightedGradCoeff_pouSmul_memLp (I := I) (M := M)
         g r s i α P₀ l n).toLp _ with hgseq_def
   set glim : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
     ∑ l : Fin (Module.finrank ℝ E),
-      (weightedGradCoeffDivLimit_memLp (I := I) (M := M)
+      (LowerOrder.weightedGradCoeffDivLimit_memLp (I := I) (M := M)
         g r s i α P₀ l).toLp _ with hglim_def
   have h_m_ae : (m : EuclN → ℝ) =ᵐ[chartLebesgueMeasure (I := I) (M := M) α] ψ := by
     rw [hm_def]; exact MemLp.coeFn_toLp _
   have h_gseq_ae : ∀ n : ℕ, (gseq n : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       fun y => ∑ l : Fin (Module.finrank ℝ E),
-        euclidPartial (E := E) l
+        DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
           (weightedGradCoeff (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
             α P₀ l) y := fun n => by
     rw [hgseq_def]
     exact coeFn_finsetSum_toLp (I := I) (M := M) α
       (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-      (fun l => euclidPartial_weightedGradCoeff_pouSmul_memLp
+      (fun l => LowerOrder.euclidPartial_weightedGradCoeff_pouSmul_memLp
         (I := I) (M := M) g r s i α P₀ l n)
   have h_glim_ae : (glim : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
       fun y => ∑ l : Fin (Module.finrank ℝ E),
-        weightedGradCoeffDivLimit (I := I) (M := M)
+        LowerOrder.weightedGradCoeffDivLimit (I := I) (M := M)
           g r s i α P₀ l y := by
     rw [hglim_def]
     exact coeFn_finsetSum_toLp (I := I) (M := M) α
       (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-      (fun l => weightedGradCoeffDivLimit_memLp (I := I) (M := M)
+      (fun l => LowerOrder.weightedGradCoeffDivLimit_memLp (I := I) (M := M)
         g r s i α P₀ l)
   have h_int_n : ∀ n : ℕ,
       ∫ y, (m : EuclN → ℝ) y * (gseq n : EuclN → ℝ) y
           ∂(chartLebesgueMeasure (I := I) (M := M) α) =
         ∫ y, (∑ l : Fin (Module.finrank ℝ E),
-            euclidPartial (E := E) l
+            DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
               (weightedGradCoeff (I := I) (M := M) g r s
                 (eigenvectorPouApprox (I := I) (M := M)
                   g r s i α n)
@@ -290,7 +289,7 @@ theorem weightedGradCoeffDivSum_source_tendsto
     have h_ae_prod : (fun y => (m : EuclN → ℝ) y * (gseq n : EuclN → ℝ) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
         fun y => (∑ l : Fin (Module.finrank ℝ E),
-          euclidPartial (E := E) l
+          DifferentialGeometry.Geometry.Coordinates.euclidPartial (E := E) l
             (weightedGradCoeff (I := I) (M := M) g r s
               (eigenvectorPouApprox (I := I) (M := M) g r s i α n)
               α P₀ l) y) * ψ y := by
@@ -304,12 +303,12 @@ theorem weightedGradCoeffDivSum_source_tendsto
       ∫ y, (m : EuclN → ℝ) y * (glim : EuclN → ℝ) y
           ∂(chartLebesgueMeasure (I := I) (M := M) α) =
         ∫ y, (∑ l : Fin (Module.finrank ℝ E),
-            weightedGradCoeffDivLimit (I := I) (M := M)
+            LowerOrder.weightedGradCoeffDivLimit (I := I) (M := M)
               g r s i α P₀ l y) * ψ y ∂(volume : Measure EuclN) := by
     have h_ae_prod : (fun y => (m : EuclN → ℝ) y * (glim : EuclN → ℝ) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
         fun y => (∑ l : Fin (Module.finrank ℝ E),
-          weightedGradCoeffDivLimit (I := I) (M := M)
+          LowerOrder.weightedGradCoeffDivLimit (I := I) (M := M)
             g r s i α P₀ l y) * ψ y := by
       filter_upwards [h_m_ae, h_glim_ae] with y hy_m hy_g
       rw [hy_m, hy_g]; ring
@@ -318,16 +317,17 @@ theorem weightedGradCoeffDivSum_source_tendsto
     intro y hy
     rw [image_eq_zero_of_notMem_tsupport (fun h => hy (hψ_support h)), mul_zero]
   have h_tendsto_lp : Filter.Tendsto gseq atTop (𝓝 glim) :=
-    weightedGradCoeffDivSum_tendsto (I := I) (M := M)
-      g r s i α P₀
+    tendsto_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+      (fun l _ => LowerOrder.weightedGradCoeffDiv_tendsto (I := I) (M := M)
+        g r s i α P₀ l)
   have h_main := tendsto_lp_inner_integral
     (μ := chartLebesgueMeasure (I := I) (M := M) α) m h_tendsto_lp
   rw [h_int_lim] at h_main
   exact h_main.congr (fun n => h_int_n n)
 
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+
+
+
+end DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity
 
 end

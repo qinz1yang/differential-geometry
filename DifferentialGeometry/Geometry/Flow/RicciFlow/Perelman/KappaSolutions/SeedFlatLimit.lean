@@ -1,20 +1,31 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFlowSlices
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedScalarConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedCurvatureOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimCurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarZeroPropagation
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimCurvatureBounds
+public import DifferentialGeometry.Geometry.Curvature.PointedCurvatureOperator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFlowSlices
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedNoncollapse
+public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
+public import DifferentialGeometry.Geometry.Boundary.SmoothAnnulus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarZeroPropagation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Filter
+open _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -23,9 +34,9 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  (X : PointedFlowSeq.{u, uE, uH} (I := I))
-  (L : PointedFlowData.{u, uE, uH} (I := I) X.D) {phi : ℕ → ℕ}
-  (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
+  (X : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowSeq.{u, uE, uH} (I := I))
+  (L : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedFlowData.{u, uE, uH} (I := I) X.D) {phi : ℕ → ℕ}
+  (Phi : DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
 
 local instance seedFlatTopology : TopologicalSpace L.M := L.topology
 local instance seedFlatCharted : ChartedSpace H L.M := L.charted
@@ -52,7 +63,7 @@ theorem pointed_klim_limit_base_scalar_zero
     (hbase : Tendsto (fun i => (X.term i).S.scalar 0 (X.term i).basepoint)
       atTop (𝓝 0)) {t : ℝ} (ht : t ∈ X.D.carrier)
     (C : MetricConvergenceData (I := I) (Phi.atTime (L := L) t))
-    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+    (hcanonical : ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
       (I := I) (Phi.atTime (L := L) t) k) :
     L.S.scalar t L.basepoint = 0 := by
   have ht0 : t ≤ 0 := by
@@ -76,15 +87,15 @@ theorem pointed_klim_limit_base_scalar_zero
   exact le_antisymm hupper hnonneg
 
 theorem flat_noncollapsed_of_pointed_klim_limit_base_tendsto_zero
-    {kappa : ℝ} (hdim : Module.finrank ℝ E = 3) (hD : X.D = ancientTimeInterval)
+    {kappa : ℝ} (hdim : Module.finrank ℝ E = 3) (hD : X.D = DifferentialGeometry.Geometry.Neck.ancientTimeInterval)
     (hsource : ∀ i, KLim (I := I) kappa (X.term i)) (hphi : StrictMono phi)
     (hbase : Tendsto (fun i => (X.term i).S.scalar 0 (X.term i).basepoint)
       atTop (𝓝 0))
     (hconnected : ConnectedSpace L.M)
-    (hcomplete : ∀ t ∈ X.D.carrier, MetricComplete (I := I) (L.atTime (I := I) t))
+    (hcomplete : ∀ t ∈ X.D.carrier, DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.MetricComplete (I := I) (L.atTime (I := I) t))
     (hconv : ∀ t ∈ X.D.carrier,
       ∃ C : MetricConvergenceData (I := I) (Phi.atTime (L := L) t),
-        ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+        ∀ k, C.domain k = DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CanonicalMetricCompactness.canonicalSourceData
           (I := I) (Phi.atTime (L := L) t) k) :
     (∀ t ∈ X.D.carrier, ∀ y : L.M, L.S.scalar t y = 0) ∧
       (∀ t ∈ X.D.carrier, ∀ y : L.M, L.rmNormSq (I := I) t y = 0) ∧
@@ -106,7 +117,7 @@ theorem flat_noncollapsed_of_pointed_klim_limit_base_tendsto_zero
     have htcar : t ∈ X.D.carrier := by simpa only [hcarrier, Set.mem_Iic] using ht.le
     obtain ⟨Ct, hct⟩ := hconv t htcar
     have hz := pointed_klim_limit_base_scalar_zero X L Phi hsource hphi hbase htcar Ct hct
-    apply scalar_slice_zero_of_nonnegative_slab L hconnected
+    apply DifferentialGeometry.RicciFlow.scalar_slice_zero_of_nonnegative_slab L hconnected
       (a := t - 1) (b := t / 2) (by linarith) (by linarith) _ _ L.basepoint hz
     · intro s hs
       rw [hregular]
@@ -152,26 +163,26 @@ theorem flat_noncollapsed_of_pointed_klim_limit_base_tendsto_zero
     intro t ht
     obtain ⟨Ct, hct⟩ := hconv t ht
     have hcone : ∀ y : L.M,
-        metricAlgebraicCurvatureTensorAt (I := I) (L.S.base.metric t) y ∈
+        metricAlgebraicCurvatureTensorAt (I := I) (L.S.metric t) y ∈
           algebraicCurvatureOperatorNonnegativeCone (I := I) := by
       apply curvatureOperator_nonnegative_of_canonical_metricCGConvergence Ct hct
       intro K _hK
       refine Filter.Eventually.of_forall ?_
       intro k y _hy _hs
       change metricAlgebraicCurvatureTensorAt (I := I)
-          ((X.term (phi k)).S.base.metric t) (Phi.map k y) ∈
+          ((X.term (phi k)).S.metric t) (Phi.map k y) ∈
         algebraicCurvatureOperatorNonnegativeCone (I := I)
       apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
       intro n c v w
       have h := (hsource (phi k)).nonnegativeCurvatureOperator t ht
         (Phi.map k y) n c v w
       simpa only [algebraicCurvatureOperatorQuadraticEval,
-        metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+        metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
         metricRm04_apply] using h
     intro y n c v w
     have h := (mem_algebraicCurvatureOperatorNonnegativeCone.mp (hcone y)) n c v w
     simpa only [algebraicCurvatureOperatorQuadraticEval,
-      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, SolutionFamily.rm04,
+      metricAlgebraicCurvatureTensorAt, tensor04StandardAt, DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily.rm04,
       metricRm04_apply] using h
   refine ⟨hzero, ?_, ?_⟩
   · intro t ht y
@@ -184,15 +195,15 @@ theorem flat_noncollapsed_of_pointed_klim_limit_base_tendsto_zero
     exact hsquare.symm
   · intro time B hcurvature
     obtain ⟨Ct, hct⟩ := hconv time time.property
-    have hnc := tensor_noncollapsed_of_pointed_canonical_convergence Ct hct
+    have hnc := DifferentialGeometry.Geometry.Comparison.Noncollapse.tensor_noncollapsed_of_pointed_canonical_convergence Ct hct
       (hcomplete time time.property) kappa (fun i p r hr hcurv => by
-        let b : FlowMetricBall (X.term i).S time := ⟨p, r, hr⟩
+        let b : Noncollapsing.FlowMetricBall (X.term i).S time := ⟨p, r, hr⟩
         have hb : b.IsSpatiallyRmControlled := by
           intro z hz
           exact hcurv z hz
         exact ((hsource i).noncollapsed time b hb).2)
     exact ⟨(hsource 0).kappa_pos, hnc B.center B.radius B.radius_pos hcurvature⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 end

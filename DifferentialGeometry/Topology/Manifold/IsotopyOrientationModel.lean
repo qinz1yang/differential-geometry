@@ -1,15 +1,30 @@
-import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
+module
 
-/-!
-# Jointly smooth isotopies preserve orientation (any model with corners)
+public import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
 
-`IsotopyOrientation.lean` proves that every member of a jointly smooth isotopy starting at the
-identity preserves a given orientation, for the boundaryless three-dimensional model only. The
-argument is chart-local and works verbatim for an arbitrary model with corners `I` on a
-finite-dimensional space (in particular for manifolds with boundary, model `𝓡∂ n`): near each time
-`t₀`, the sign of the determinant of `d (J t ∘ (J t₀)⁻¹)` at a base point, read in one tangent chart,
-is continuous in `t`, hence the property "preserves the orientation" is locally constant in `t`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -24,6 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {U : Type*} [TopologicalSpace U] [ChartedSpace H U] [IsManifold I ∞ U] {n : ℕ}
 
+omit [FiniteDimensional ℝ E] in
 private theorem orientation_map_coordinates_comp_model {o : ManifoldOrientation I U n}
     (R : U ≃ₘ⟮I, I⟯ U) (x₀ : U) (T : TangentSpace I x₀ ≃ₗ[ℝ] E)
     (T' : TangentSpace I (R x₀) ≃ₗ[ℝ] E) (q : Orientation ℝ E (Fin n))
@@ -44,14 +60,14 @@ private theorem orientation_map_coordinates_comp_model {o : ManifoldOrientation 
       = Orientation.map (Fin n) T' (Orientation.map (Fin n)
           (T.symm.trans (R.mfderivToContinuousLinearEquiv (by simp) x₀).toLinearEquiv)
           (Orientation.map (Fin n) T (o.orientation x₀))) :=
-        (DifferentialGeometry.VectorBundle.map_orientation_trans_between
+        (DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between
           (T.symm.trans (R.mfderivToContinuousLinearEquiv (by simp) x₀).toLinearEquiv) T'
           (Orientation.map (Fin n) T (o.orientation x₀))).symm
     _ = Orientation.map (Fin n) T'
           (Orientation.map (Fin n) (R.mfderivToContinuousLinearEquiv (by simp) x₀).toLinearEquiv
             (o.orientation x₀)) := by
         congr 1
-        rw [← DifferentialGeometry.VectorBundle.map_orientation_trans_between T.symm
+        rw [← DifferentialGeometry.Topology.Orientation.VectorBundle.map_orientation_trans_between T.symm
           (R.mfderivToContinuousLinearEquiv (by simp) x₀).toLinearEquiv
           (Orientation.map (Fin n) T (o.orientation x₀)), hsymm]
 
@@ -79,7 +95,6 @@ private theorem preservesOrientation_iff_det_pos_model [PreconnectedSpace U]
     rw [orientation_map_coordinates_comp_model R x₀ T T' q hq] at hmap
     exact (Orientation.map (Fin n) T').injective (hmap.trans hq'.symm)
 
-/-- Along a jointly smooth isotopy, "preserves the orientation" is locally constant in time. -/
 theorem eventually_preservesOrientation_iff_of_contMDiff_isotopy [PreconnectedSpace U]
     {o : ManifoldOrientation I U n} {J : ℝ → (U ≃ₘ⟮I, I⟯ U)}
     (hJc : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × U => J q.1 q.2))
@@ -191,8 +206,6 @@ theorem eventually_preservesOrientation_iff_of_contMDiff_isotopy [PreconnectedSp
   · rw [← hRt t]
     exact Diffeomorph.preservesOrientation_trans hR ht₀
 
-/-- Every member of a jointly smooth isotopy of diffeomorphisms starting at the identity preserves
-a given orientation of a connected manifold (any model with corners, e.g. `𝓡∂ n`). -/
 theorem preservesOrientation_of_contMDiff_isotopy [PreconnectedSpace U]
     (o : ManifoldOrientation I U n) (J : ℝ → (U ≃ₘ⟮I, I⟯ U))
     (hJ0 : J 0 = Diffeomorph.refl I U ∞)
@@ -224,15 +237,24 @@ theorem preservesOrientation_of_contMDiff_isotopy [PreconnectedSpace U]
       simp only [f]
       rw [hJ0]
       simp [Diffeomorph.preservesOrientation_refl]
-    have hpos :=
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.pos_of_continuous_ne_zero_of_pos_zero
-        hfcont hfne hf0 t
+    have hpos : 0 < f t := by
+      rcases le_total (0 : ℝ) t with ht | ht
+      · by_contra hcon
+        have hneg : f t < 0 := lt_of_le_of_ne (not_lt.mp hcon) (hfne t)
+        have hsub := intermediate_value_Icc' (f := f) ht hfcont.continuousOn
+        have hmem : (0 : ℝ) ∈ Icc (f t) (f 0) := ⟨le_of_lt hneg, le_of_lt hf0⟩
+        obtain ⟨c, -, hc⟩ := hsub hmem
+        exact hfne c hc
+      · by_contra hcon
+        have hneg : f t < 0 := lt_of_le_of_ne (not_lt.mp hcon) (hfne t)
+        have hsub := intermediate_value_Icc (f := f) ht hfcont.continuousOn
+        have hmem : (0 : ℝ) ∈ Icc (f t) (f 0) := ⟨le_of_lt hneg, le_of_lt hf0⟩
+        obtain ⟨c, -, hc⟩ := hsub hmem
+        exact hfne c hc
     by_contra hcon
     simp only [f, hcon, ite_false] at hpos
     norm_num at hpos
 
-/-- Flow form: the time-`t` map of a jointly smooth flow (`Φ 0 = id` pointwise) preserves a given
-orientation of a connected manifold. -/
 theorem preservesOrientation_of_contMDiff_flow [PreconnectedSpace U]
     (o : ManifoldOrientation I U n) (Φ : ℝ → (U ≃ₘ⟮I, I⟯ U))
     (hΦ0 : ∀ x, Φ 0 x = x)

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProperConeFace
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.DualStrong
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.DualStrong
+
+public section
 
 set_option autoImplicit false
 
@@ -8,13 +10,12 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 universe u uE uH uF
 
@@ -34,7 +35,7 @@ theorem parallelProperCone_mem_innerDualZeroFace_of_terminal_eq_zero
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (P : LinearIsometricTransport F)
     (C : ProperConeFamily F)
@@ -44,7 +45,7 @@ theorem parallelProperCone_mem_innerDualZeroFace_of_terminal_eq_zero
     (y : F x₀) (hy : y ∈ ProperCone.innerDual (C x₀ : Set (F x₀)))
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V
         (innerScalarization (transportedSectionFamily F P x₀ u) y))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C x)
@@ -58,7 +59,7 @@ theorem parallelProperCone_mem_innerDualZeroFace_of_terminal_eq_zero
     (hlaplacian_cont : ∀ rho : M → Real,
       ContMDiff I 𝓘(Real, Real) ∞ rho →
       ContinuousOn (fun p : Real × M ↦
-        laplacianAt (I := I) G p.1 rho p.2)
+        Family.laplacianAt (I := I) G p.1 rho p.2)
         (spacetimeSlab (M := M) tau))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
@@ -76,7 +77,7 @@ theorem parallelProperCone_mem_innerDualZeroFace_of_terminal_eq_zero
     funext t x
     simp [phi, dualScalarization, innerScalarization, real_inner_comm]
   have hsol' : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V
         (dualScalarization (transportedSectionFamily F P x₀ u) phi) := by
     rw [hscalar]
     exact hsol
@@ -105,7 +106,7 @@ theorem parallelProperCone_mem_innerDualZeroFace_of_terminal_eq_zero_of_metricFa
     [I.Boundaryless] [T2Space M]
     [CompactSpace M] [ConnectedSpace M]
     [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     {T : Real} (hT : 0 ≤ T)
     (P : LinearIsometricTransport F)
     (C : ProperConeFamily F)
@@ -115,15 +116,15 @@ theorem parallelProperCone_mem_innerDualZeroFace_of_terminal_eq_zero_of_metricFa
     (y : F x₀) (hy : y ∈ ProperCone.innerDual (C x₀ : Set (F x₀)))
     (V : Real → M → Real)
     (hsol : IsHeatPotSupersolutionOn
-      (RealTimeInterval.closed 0 T hT) G V
+      (TimeInterval.RealTimeInterval.closed 0 T hT) G V
         (innerScalarization (transportedSectionFamily F P x₀ u) y))
     {tau : Real} (htau : tau ∈ Set.Ioo 0 T)
     (hmem : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, u t x ∈ C x)
-    {D : RealTimeInterval}
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
+    {D : TimeInterval.RealTimeInterval}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     (hslab : Set.Icc 0 tau ⊆ D.regular)
     (hconn : ∀ t ∈ Set.Icc 0 tau,
-      G.connection t = LeviCivita (I := I) (G.metric t))
+      G.connection t = leviCivitaConnection (I := I) (G.metric t))
     (L : Real)
     (hV : ∀ t : Real, t ∈ Set.Icc 0 tau → ∀ x : M, L ≤ V t x)
     {x₁ : M}

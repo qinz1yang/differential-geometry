@@ -3,16 +3,22 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.FieldHurewiczOne
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.EulerUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.HandleCount
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldCapping
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Homology.FieldHurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandleCount
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+
+@[expose] public section
 
 open Set Topology
 
@@ -151,6 +157,7 @@ theorem exists_linearMap_fieldHurewiczOne [PathConnectedSpace X] (x : X)
     exact hbd c
   refine ⟨((LinearMap.range (fieldSingularBoundaryToCycles (k := k) (X := X) 0)).liftQ Φ₁
     hle).comp (fieldSingularHomologyCycleEquiv (k := k) (X := X) 0).toLinearMap, fun a => ?_⟩
+  obtain ⟨a⟩ := a
   induction a using Path.Homotopic.Quotient.ind with
   | mk γ =>
     rw [LinearMap.comp_apply, fieldHurewiczOne_apply]
@@ -342,7 +349,7 @@ theorem IsCombinatorialManifoldWithBoundary.eulerChar_add_card_le_two
     · intro y hy
       refine ⟨?_, ?_⟩
       · rw [← hΛJ, ← hrbd] at hy
-        exact image_mono ((image_mono fun x hx => hx.1).trans hr.image_eq.subset) hy
+        exact image_mono ((image_mono fun x hx => by exact hx.1).trans hr.image_eq.subset) hy
       · rw [hM'space]
         exact image_mono (hJM i.1 i.2) hy
   choose D r hr hrbd hDM hDpt using hdisk
@@ -668,7 +675,7 @@ theorem IsHandleDecompositionOfTube.inter_inter_eq_empty
         rcases Finset.mem_insert.mp hmem with h | h
         · exact huw h
         · exact huz (Finset.mem_singleton.mp h)
-      exact subset_eq_empty (hsub.trans (hd.pseudoCellDisjoint _ h1 (Finset.card_pair huw) _ h2
+      exact eq_empty_of_subset (hsub.trans (hd.pseudoCellDisjoint _ h1 (Finset.card_pair huw) _ h2
         (Finset.card_pair hwz) hne).inter_eq.subset) rfl
     · rw [inter_assoc, hd.handleNonEdge w hw z hz hwz h2, inter_empty]
   · rw [hd.handleNonEdge u hu w hw huw h1, empty_inter]
@@ -756,7 +763,7 @@ theorem IsTube.bettiOne_sdiff_image_eq (ht : IsTube K N C D Dbd h N') [Finite K.
   let BN := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) Nc
   have hFr : frontier (derivedNeighborhood A K).space = BN.space :=
     frontier_space_eq_boundaryComplex_space hNc
-  let _ : Finite BN.faces := ((Set.toFinite Nc.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite BN.faces := ((Set.toFinite Nc.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 BN := isCombinatorialManifold_boundaryComplex Nc hNc
   have hNcconn : IsConnected Nc.space := by
     obtain ⟨x₀, hx₀⟩ := hconn.nonempty
@@ -782,7 +789,7 @@ theorem IsTube.bettiOne_sdiff_image_eq (ht : IsTube K N C D Dbd h N') [Finite K.
   obtain ⟨T, -, hTcard, hAT⟩ := exists_affineIndependent_openSimplex_superset 3
     finrank_euclideanSpace_fin (isPolyhedron_space A).isCompact.isBounded
   have hAo : IsOrientable 3 A := isOrientable_of_space_subset_convexHull A hA T hTcard
-    (hAT.trans (openSimplex_subset_convexHull T))
+    (hAT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T))
   obtain ⟨o⟩ : IsOrientable 3 Nc := IsOrientable.derivedNeighborhood hA hAo
   have hBne : BN.space.Nonempty := by
     rw [← hFr]
@@ -837,7 +844,7 @@ theorem pathConnectedSpace_frontier_and_homologyEulerChar [Finite XK.faces]
   classical
   let B := @boundaryComplex _ _ _ (Classical.decEq _) (2 + 1) XK
   have hFr : frontier XK.space = B.space := frontier_space_eq_boundaryComplex_space hX
-  let _ : Finite B.faces := ((Set.toFinite XK.faces).subset fun _ hs => hs.1).to_subtype
+  let _ : Finite B.faces := ((Set.toFinite XK.faces).subset fun _ hs => by exact hs.1).to_subtype
   have hBman : IsCombinatorialManifold 2 B := isCombinatorialManifold_boundaryComplex XK hX
   rw [hFr] at hS ⊢
   have hBo := hBman.isOrientable_of_finrank_eq_three B finrank_euclideanSpace_fin hS
@@ -849,79 +856,23 @@ theorem pathConnectedSpace_frontier_and_homologyEulerChar [Finite XK.faces]
 theorem two_mul_eulerChar_eq_sum_edgesAt [Finite K.faces] (hdim : ∀ s ∈ K.faces, s.card ≤ 2) :
     2 * eulerChar K =
       ∑ v ∈ simplicialComplexVertices K, (2 - ((edgesAt K v).ncard : ℤ)) := by
-  classical
-  let F := (Set.toFinite K.faces).toFinset
-  have hF : ∀ s, s ∈ F ↔ s ∈ K.faces := fun s => Set.Finite.mem_toFinset _
-  let F2 := F.filter (fun s => s.card = 2)
-  let VK := simplicialComplexVertices K
-  have hF1 : F.filter (fun s => s.card = 1) = VK.image (fun v => ({v} : Finset E3)) := by
-    ext s
-    simp only [Finset.mem_filter, hF, Finset.mem_image, VK, mem_simplicialComplexVertices]
-    constructor
-    · rintro ⟨hs, hcard⟩
-      obtain ⟨v, rfl⟩ := Finset.card_eq_one.mp hcard
-      exact ⟨v, hs, rfl⟩
-    · rintro ⟨v, hv, rfl⟩
-      exact ⟨hv, Finset.card_singleton v⟩
-  have hFnot : F.filter (fun s => ¬ s.card = 1) = F2 := by
-    ext s
-    simp only [Finset.mem_filter, F2]
-    constructor
-    · rintro ⟨hs, hne⟩
-      refine ⟨hs, le_antisymm (hdim s ((hF s).mp hs)) ?_⟩
-      have hpos := Finset.card_pos.mpr (K.nonempty_of_mem_faces ((hF s).mp hs))
-      omega
-    · rintro ⟨hs, hcard⟩
-      exact ⟨hs, by omega⟩
-  have hχ : eulerChar K = (VK.card : ℤ) - F2.card := by
-    change (∑ s ∈ F, -(-1 : ℤ) ^ s.card) = _
-    rw [← Finset.sum_filter_add_sum_filter_not F (fun s => s.card = 1), hFnot]
-    have h1 : ∑ s ∈ F.filter (fun s => s.card = 1), -(-1 : ℤ) ^ s.card = VK.card := by
-      rw [Finset.sum_congr rfl (f := fun s : Finset E3 => -(-1 : ℤ) ^ s.card)
-        (g := fun _ => (1 : ℤ))
-        fun s hs => by simp only [(Finset.mem_filter.mp hs).2]; norm_num]
-      rw [Finset.sum_const, hF1, Finset.card_image_of_injective _ Finset.singleton_injective]
-      simp
-    have h2 : ∑ s ∈ F2, -(-1 : ℤ) ^ s.card = -(F2.card : ℤ) := by
-      rw [Finset.sum_congr rfl (f := fun s : Finset E3 => -(-1 : ℤ) ^ s.card)
-        (g := fun _ => (-1 : ℤ))
-        fun s hs => by simp only [(Finset.mem_filter.mp hs).2]; norm_num]
-      simp
-    rw [h1, h2]
-    ring
-  have hdeg : ∀ v, ((edgesAt K v).ncard : ℤ) = ((F2.filter (fun e => v ∈ e)).card : ℤ) := by
-    intro v
-    have hset : edgesAt K v = ↑(F2.filter (fun e => v ∈ e)) := by
-      ext e
-      change (e ∈ K.faces ∧ e.card = 2 ∧ v ∈ e) ↔ e ∈ F2.filter (fun e => v ∈ e)
-      rw [Finset.mem_filter, Finset.mem_filter, hF]
-      tauto
-    rw [hset, Set.ncard_coe_finset]
-  have hsumdeg : ∑ v ∈ VK, ((F2.filter (fun e => v ∈ e)).card : ℤ) = 2 * F2.card := by
-    have h1 : ∀ v ∈ VK, ((F2.filter (fun e => v ∈ e)).card : ℤ) =
-        ∑ e ∈ F2, if v ∈ e then (1 : ℤ) else 0 := fun v _ => by
-      rw [Finset.card_filter, Nat.cast_sum]
-      exact Finset.sum_congr rfl fun e _ => by split_ifs <;> simp
-    rw [Finset.sum_congr rfl h1, Finset.sum_comm]
-    have h2 : ∀ e ∈ F2, (∑ v ∈ VK, if v ∈ e then (1 : ℤ) else 0) = 2 := by
-      intro e he
-      obtain ⟨heF, hcard⟩ := Finset.mem_filter.mp he
-      have hsub : VK.filter (fun v => v ∈ e) = e := by
-        ext v
-        simp only [Finset.mem_filter, VK, mem_simplicialComplexVertices]
-        constructor
-        · exact fun hv => hv.2
-        · intro hv
-          exact ⟨K.down_closed ((hF e).mp heF) (Finset.singleton_subset_iff.mpr hv)
-            (Finset.singleton_nonempty v), hv⟩
-      rw [← Finset.sum_filter, Finset.sum_const, hsub, hcard]
-      simp
-    rw [Finset.sum_congr rfl h2, Finset.sum_const, nsmul_eq_mul, mul_comm]
-  rw [Finset.sum_sub_distrib, Finset.sum_congr rfl fun v _ => hdeg v, hsumdeg, hχ,
-    Finset.sum_const, nsmul_eq_mul]
-  ring
+  have hV : simplicialComplexVertices K = (SimplicialComplex.finite_vertices K).toFinset := by
+    ext v
+    simp [simplicialComplexVertices]
+  rw [hV]
+  calc
+    2 * eulerChar K = 2 * SimplicialComplex.faceEulerChar K.toPreAbstractSimplicialComplex := by
+      simp [eulerChar]
+    _ = ∑ v ∈ (SimplicialComplex.finite_vertices K).toFinset,
+          (2 - ((SimplicialComplex.incidentEdges K v).ncard : ℤ)) :=
+      SimplicialComplex.two_mul_eulerChar_eq_sum_two_sub_incidentEdges K hdim
+    _ = ∑ v ∈ (SimplicialComplex.finite_vertices K).toFinset,
+          (2 - ((edgesAt K v).ncard : ℤ)) := by
+      apply Finset.sum_congr rfl
+      intro v hv
+      rfl
 
-theorem section33_faceEulerChar_handlePiece
+theorem faceEulerChar_handlePiece
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (h2 : IsPolyhedralTubeNeighborhood K h N' Ec Eint Ebd XK)
     (h34 : HasSinglePolygonTraces K h Ec XK.space)

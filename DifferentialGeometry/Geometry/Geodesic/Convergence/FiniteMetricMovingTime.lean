@@ -1,16 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+module
 
-/-!
-# G5-M at moving times (an LFR18 / LC50 ingredient for finite-order metrics)
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
 
-`finite_geodesicFlow_tendsto_at_moving_time`: under the hypotheses of G5-M on `[a, b]`, for an
-interior time `t ∈ (a, b)` and times `time i → t`, the states `(h i).geodesicFlow (p i) (time i)`
-converge to `g.geodesicFlow p∞ t` (one tangent chart around the limit state, uniform chart
-convergence on a small time interval). This is the finite-order analogue of Codex's smooth
-`geodesicFlow_tendsto_at_moving_time_of_metricCP`; in LFR18 the times are the source lengths
-`ℓ_i → ℓ` of the minimizing segments.
--/
+public section
 
 set_option autoImplicit false
 
@@ -19,18 +11,15 @@ noncomputable section
 open Set Filter Bundle Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+namespace DifferentialGeometry.Geometry.Geodesic.Convergence
 
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Analysis.Calculus.MapConvergence
+open DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **G5-M at moving times.** `C^{r+1}` metrics (`1 ≤ r`) `h i → g` in `C¹` in every extended
-chart, orbits defined on `[a, b]`, states converging at time `a`, `t ∈ (a, b)` and `time i → t`:
-`(h i).geodesicFlow (p i) (time i) → g.geodesicFlow p∞ t`. -/
 theorem finite_geodesicFlow_tendsto_at_moving_time {r : ℕ∞} (hr : 1 ≤ r)
     (h : ℕ → ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -46,7 +35,7 @@ theorem finite_geodesicFlow_tendsto_at_moving_time {r : ℕ∞} (hr : 1 ≤ r)
   have hpointwise := finite_geodesicFlow_tendsto_on_Icc hr h g hconv p pInf hab hdom hdomInf hinit
   let q := g.geodesicFlow pInf t
   let e :=
-    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
+    (DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.extChartAt I.tangent ∞ q).toOpenPartialHomeomorph
   have heSource (x : TangentBundle I M) : x ∈ e.source ↔
       x.proj ∈ (chartAt H q.proj).source := by
     change x ∈ (extChartAt I.tangent q).source ↔ _
@@ -94,8 +83,6 @@ theorem finite_geodesicFlow_tendsto_at_moving_time {r : ℕ∞} (hr : 1 ≤ r)
   filter_upwards [hstay, htimes] with i hi hs
   exact e.left_inv ((heSource _).mpr (hi (time i) hs))
 
-/-- **Consumer.** For one `C^{r+1}` metric (`1 ≤ r`), the geodesic flow is jointly sequentially
-continuous in the initial vector and an interior time of a common domain interval. -/
 theorem finite_geodesicFlow_tendsto_joint {r : ℕ∞} (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     {p : ℕ → TangentBundle I M} {pInf : TangentBundle I M} (hp : Tendsto p atTop (𝓝 pInf))
@@ -109,4 +96,4 @@ theorem finite_geodesicFlow_tendsto_joint {r : ℕ∞} (hr : 1 ≤ r)
   simp only [ContMDiffRiemannianMetric.geodesicFlow_zero _ hr]
   exact hp
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry.Geodesic.Convergence

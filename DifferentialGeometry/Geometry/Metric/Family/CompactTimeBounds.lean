@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
+
+public section
 
 noncomputable section
 
 open Set Bundle Manifold DifferentialGeometry Filter
-open DifferentialGeometry.Geometry.Curvature
 open scoped Topology ContDiff Bundle Manifold
 
 namespace DifferentialGeometry.Geometry
@@ -14,11 +16,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T2Space M]
 
-/-- The time derivative of a smooth metric is uniformly bounded relative to the
-contact metric over a compact set of base points. -/
 theorem exists_metricFamily_quadratic_deriv_bound_on_compact
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {K : Set M} (hK : IsCompact K) :
     ∃ r C : ℝ, 0 < r ∧ 0 ≤ C ∧ Metric.ball t₀ r ⊆ D.regular ∧
       ∀ t ∈ Metric.ball t₀ r, ∀ x ∈ K, ∀ v : TangentSpace 𝓘(ℝ, E) x,
@@ -33,7 +33,7 @@ theorem exists_metricFamily_quadratic_deriv_bound_on_compact
       mem_of_superset (Metric.isOpen_ball.mem_nhds hq.1) haD
     have hmap : ContinuousAt (fun p : ℝ × MetricUnitTangent (G t₀) => (p.1, p.2.val)) q :=
       (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousAt
-    exact ((continuousAt_metricFamilyQuadratic_deriv hG hreg q.2.val).comp
+    exact (((contMDiffAt_deriv_fst (contMDiffAt_metricFamilyQuadratic hG hreg q.2.val)).continuousAt).comp
       (f := fun p : ℝ × MetricUnitTangent (G t₀) => (p.1, p.2.val)) hmap).continuousWithinAt
   have hcompact := (isCompact_closedBall t₀ (a / 2)).prod (metricUnitOn_compact (G t₀) hK)
   obtain ⟨B, hB⟩ := hcompact.exists_bound_of_continuousOn
@@ -70,11 +70,9 @@ theorem exists_metricFamily_quadratic_deriv_bound_on_compact
   rw [he', norm_mul, Real.norm_eq_abs, abs_of_pos ((G t₀).pos x v hv)]
   simpa only [mul_comm] using mul_le_mul_of_nonneg_left hu ((G t₀).pos x v hv).le
 
-/-- On a compact set of base points, a smooth metric family has uniform local
-quadratic comparison and time Lipschitz bounds, without ambient compactness. -/
 theorem exists_metricFamily_quadratic_time_bounds_on_compact
-    {D : RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    (hG : MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
+    {D : Analysis.TimeInterval.RealTimeInterval} {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    (hG : DifferentialGeometry.Geometry.Metric.Family.MetricFamilySmoothOn D G) {t₀ : ℝ} (ht₀ : D.regular ∈ 𝓝 t₀)
     {K : Set M} (hK : IsCompact K) :
     ∃ r C : ℝ, 0 < r ∧ 0 ≤ C ∧ Metric.ball t₀ r ⊆ D.regular ∧
       (∀ t ∈ Metric.ball t₀ r, ∀ x ∈ K, ∀ v : TangentSpace 𝓘(ℝ, E) x,

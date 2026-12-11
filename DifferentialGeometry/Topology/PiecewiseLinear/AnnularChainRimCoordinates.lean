@@ -3,7 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsSpineRevolutionOfOfMemCellInterior
+
+@[expose] public section
 
 open Set Topology Metric
 
@@ -52,22 +57,11 @@ private theorem continuous_rotatePoint :
   · simp only [Fin.reduceFinMk, Fin.isValue, Fin.reduceEq, ↓reduceIte]
     fun_prop
 
-private theorem circle_coord_sq_eq_one (c : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
-    (c : EuclideanSpace ℝ (Fin 2)) 0 ^ 2 + (c : EuclideanSpace ℝ (Fin 2)) 1 ^ 2 = 1 := by
-  have hc : ‖(c : EuclideanSpace ℝ (Fin 2))‖ = 1 := by
-    simpa only [mem_sphere, dist_zero_right] using c.property
-  have hsq : ‖(c : EuclideanSpace ℝ (Fin 2))‖ ^ 2 = 1 := by
-    rw [hc]
-    norm_num
-  rw [EuclideanSpace.real_norm_sq_eq] at hsq
-  simpa only [Fin.sum_univ_succ, Fin.sum_univ_zero, Finset.sum_empty, add_zero,
-    Fin.succ_zero_eq_one] using hsq
-
 private theorem rotatePoint_sq (q : EuclideanSpace ℝ (Fin 3))
     (c : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
     rotatePoint q c 0 ^ 2 + rotatePoint q c 2 ^ 2 = q 0 ^ 2 := by
   rw [rotatePoint_apply_zero, rotatePoint_apply_two]
-  have hc := circle_coord_sq_eq_one c
+  have hc := circle_coord_sq_sum_eq_one c
   calc
     (q 0 * (c : EuclideanSpace ℝ (Fin 2)) 0) ^ 2 +
         (q 0 * (c : EuclideanSpace ℝ (Fin 2)) 1) ^ 2 =
@@ -233,7 +227,7 @@ private theorem revolutionOf_singleton_eq_range_rotatePoint (q : EuclideanSpace 
   · rintro ⟨c, rfl⟩
     exact mem_revolutionOf_rotatePoint hhalf ⟨q, by simp⟩ c
 
-private theorem exists_revolution_segment_homeomorph
+theorem exists_revolution_segment_homeomorph
     {p q : EuclideanSpace ℝ (Fin 3)} (hpq : p ≠ q)
     (hhalf : ∀ r ∈ segment ℝ p q, r 2 = 0 ∧ 0 < r 0) :
     ∃ e : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × unitInterval) ≃ₜ

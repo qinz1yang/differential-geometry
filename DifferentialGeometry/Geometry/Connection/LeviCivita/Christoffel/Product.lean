@@ -1,13 +1,17 @@
-import DifferentialGeometry.Geometry.Connection.Product
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+public import DifferentialGeometry.Geometry.Connection.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+
+public section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Equation
 
 variable {E H M F K N : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -17,7 +21,6 @@ variable {E H M F K N : Type*}
   [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem chartChristoffelContraction_prod
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (p : M × N) {q : M × N}
@@ -39,17 +42,19 @@ theorem chartChristoffelContraction_prod
   have hb := chartLeviCivitaGoodSet_mem_baseSet hq
   let X := (trivializationAt (E × F) (TangentSpace (I.prod J)) p).symmL ℝ q u
   have heq := connectionForm_leviCivita_prod_of_mem g h p hb X w
-  rw [connectionForm_leviCivita_apply (g.prod h) p hq,
-    connectionForm_leviCivita_apply g p.1 hq₁,
-    connectionForm_leviCivita_apply h p.2 hq₂] at heq
-  dsimp only [X, trivToE] at heq
-  rw [Trivialization.continuousLinearMapAt_symmL _ hb,
-    trivializationAt_symmL_prod p q hb] at heq
+  rw [connectionForm_leviCivita_apply (g.prod h) p hq] at heq
+  have hXu : trivToE (I.prod J) p q X = u := by
+    exact Trivialization.continuousLinearMapAt_symmL _ hb u
+  rw [hXu] at heq
+  dsimp only [X] at heq
+  rw [trivializationAt_symmL_prod p q hb] at heq
   dsimp only at heq
+  rw [connectionForm_leviCivita_apply g p.1 hq₁,
+    connectionForm_leviCivita_apply h p.2 hq₂] at heq
+  dsimp only [trivToE] at heq
   rw [Trivialization.continuousLinearMapAt_symmL _ h₁.2.1,
     Trivialization.continuousLinearMapAt_symmL _ h₂.2.1] at heq
   exact heq
-
 
 theorem chartChristoffelContraction_prod_euclideanMetric
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]

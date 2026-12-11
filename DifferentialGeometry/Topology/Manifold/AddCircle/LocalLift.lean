@@ -1,5 +1,27 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+
+public section
 
 section
 
@@ -37,6 +59,20 @@ theorem exists_contDiffWithinAt_addCircle_lift {E : Type*} [NormedAddCommGroup E
         Φ ((Φ.symm : AddCircle (1 : ℝ) → ℝ) (f p)) :=
       hΦ (Φ.toPartialEquiv.map_target hfp)
     exact h2.trans h1
+
+
+theorem contMDiffWithinAt_of_exists_addCircle_lift {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {U : Set E} {q : E} {f : E → AddCircle (1 : ℝ)} (hq : q ∈ U)
+    (h : ∃ φ : E → ℝ, ContDiffWithinAt ℝ ∞ φ U q ∧
+      (fun p => (φ p : AddCircle (1 : ℝ))) =ᶠ[𝓝[U] q] f) :
+    ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ f U q := by
+  obtain ⟨φ, hφ, hφf⟩ := h
+  have hφ' : ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ φ U q :=
+    contMDiffWithinAt_iff_contDiffWithinAt.mpr hφ
+  have hcoe : ContMDiffWithinAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞
+      (fun p => (φ p : AddCircle (1 : ℝ))) U q :=
+    (AddCircle.contMDiff_coe.contMDiffAt).comp_contMDiffWithinAt q hφ'
+  exact hcoe.congr_of_eventuallyEq hφf.symm (hφf.symm.eq_of_nhdsWithin hq)
 
 end DifferentialGeometry.Topology
 

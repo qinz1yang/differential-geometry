@@ -1,13 +1,20 @@
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.OffDiagonalCurvatureCore
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
-open DifferentialGeometry.Geometry.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+
+public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
+
+@[expose] public section
+
+open Bundle Manifold
+open scoped ContDiff
+
 
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -15,11 +22,6 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Curvature
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor0SNabla
-open DifferentialGeometry.TensorRSNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -29,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -58,6 +60,7 @@ lemma metricTrace2_def
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem metricTrace2_secondCovDeriv_eq_metricTraceHessian
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -66,7 +69,7 @@ theorem metricTrace2_secondCovDeriv_eq_metricTraceHessian
   rw [metricTrace2_def, metricTraceHessian_def]
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem rawTensorConnLap_eq_metricTrace2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -75,7 +78,7 @@ theorem rawTensorConnLap_eq_metricTrace2
   rw [metricTrace2_secondCovDeriv_eq_metricTraceHessian]
   exact rawTensorConnLap_eq_metricTraceHessian (I := I) g r s T x
 
-omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem metricTrace2_eq_gWeighted
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b) (x : M) :
@@ -102,15 +105,16 @@ theorem frame_pairing_locally_const
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem connection_smoothOrthoFrame_inner_add_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (i j : Fin (Module.finrank ℝ E)) (w : TangentSpace I x) :
     g.inner x
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
         (smoothOrthoFrame (I := I) g x j x)
       + g.inner x
         (smoothOrthoFrame (I := I) g x i x)
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x j) x w) = 0 := by
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x j) x w) = 0 := by
   classical
   have hEi : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun y => TotalSpace.mk' E (E := TangentSpace I) y
@@ -125,7 +129,7 @@ theorem connection_smoothOrthoFrame_inner_add_eq_zero
         (smoothOrthoFrame (I := I) g x j y)) x w = 0 := by
     rw [(frame_pairing_locally_const (I := I) g x i j).mfderiv_eq, mfderiv_const]
     rfl
-  have hmc := (LeviCivita_isMetricCompatible (I := I) g).apply
+  have hmc := (leviCivitaConnection_isMetricCompatible (I := I) g).apply
     (Y := fun y => smoothOrthoFrame (I := I) g x i y)
     (Z := fun y => smoothOrthoFrame (I := I) g x j y)
     (x := x) hEi hEj w
@@ -134,18 +138,19 @@ theorem connection_smoothOrthoFrame_inner_add_eq_zero
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] in
 theorem cometric_diagonal_skew
     (g : SmoothRiemannianMetric I M) (x : M)
     (i : Fin (Module.finrank ℝ E)) (w : TangentSpace I x) :
     g.inner x
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
         (smoothOrthoFrame (I := I) g x i x) = 0 := by
   have hcore := connection_smoothOrthoFrame_inner_add_eq_zero (I := I) g x i i w
   have hsymm : g.inner x
         (smoothOrthoFrame (I := I) g x i x)
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w) =
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w) =
       g.inner x
-        ((LeviCivita (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
+        ((leviCivitaConnection (I := I) g).toFun (smoothOrthoFrame (I := I) g x i) x w)
         (smoothOrthoFrame (I := I) g x i x) := g.symm x _ _
   rw [hsymm] at hcore
   linarith

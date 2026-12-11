@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
+
+public section
 
 set_option autoImplicit false
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 private theorem dist_lt_scale_of_endpoint_radius {X : Type*} [MetricSpace X]
     {p a : X} {Δ e s h : ℝ} {Λ : NNReal} {ρ : X → ℝ}
@@ -25,9 +29,9 @@ variable {X : Type u} {Y : Type v} [mX : MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {Δ β βE s η e θ : ℝ} {Λ : NNReal} {ρ : X → ℝ}
 
 theorem exists_strong_edge_near_interval_model {C : ℝ} {o : Icc (0 : ℝ) C}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q o η)
-    (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
+    (G : KleinerLottApproximation.KleinerLottApprox q o η)
+    (H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
     (hΔ : 1 ≤ Δ) (hC : 500 * Δ < C) (hβE : βE < 1 / 100)
     (hβsmall : β < βE / 100) (hβdomain : β < 1 / (100 * Δ + 100 / βE))
@@ -47,9 +51,9 @@ theorem exists_strong_edge_near_interval_model {C : ℝ} {o : Icc (0 : ℝ) C}
   simpa only [abs_zero, zero_add] using hrad
 
 theorem exists_strong_edge_near_ray_model {o : Ici (0 : ℝ)}
-    (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
-    (G : KleinerLottApprox q o η)
-    (H : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
+    (F : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), q)) β)
+    (G : KleinerLottApproximation.KleinerLottApprox q o η)
+    (H : KleinerLottApproximation.KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), o)) e)
     (hρ : LipschitzWith Λ ρ) (hρpos : ∀ x, 0 < ρ x) (hρp : ρ p = 1)
     (hΔ : 1 ≤ Δ) (hβE : βE < 1 / 100)
     (hβsmall : β < βE / 100) (hβdomain : β < 1 / (100 * Δ + 100 / βE))
@@ -68,4 +72,4 @@ theorem exists_strong_edge_near_ray_model {o : Ici (0 : ℝ)}
   apply dist_lt_scale_of_endpoint_radius hρ hρp hΔ hscale he hssmall ho
   simpa only [abs_zero, zero_add] using hrad
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

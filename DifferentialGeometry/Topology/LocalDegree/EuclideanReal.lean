@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.Real
-import DifferentialGeometry.Topology.LocalDegree.IsometricCoordinate
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+public import DifferentialGeometry.Topology.LocalDegree.IsometricCoordinate
+public import DifferentialGeometry.Topology.LocalDegree.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory Metric Set
@@ -13,15 +17,12 @@ theorem realIsolatingRadius_iff {f : ℝ → ℝ} {x R : ℝ} :
   ⟨fun h => ⟨h.pos, h.continuousOn, h.zero_iff⟩,
     fun h => ⟨h.pos, h.continuousOn, h.zero_iff⟩⟩
 
-
 theorem realIsolatedZero_iff {f : ℝ → ℝ} {x : ℝ} :
     realIsolatedZero f x ↔ isolatedZero f x :=
   exists_congr fun _ => realIsolatingRadius_iff
 
-
 def realEuclideanIsometry : ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 1) :=
   (OrthonormalBasis.singleton (Fin 1) ℝ).repr
-
 
 theorem linearSphereMap_realEuclideanIsometry_symm :
     linearSphereMap realEuclideanIsometry.symm.toContinuousLinearEquiv =

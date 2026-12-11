@@ -3,10 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Cone
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+module
+
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.Star
+public import DifferentialGeometry.Analysis.Convex.Frontier
+
+@[expose] public section
 
 open Set Topology
 
@@ -65,29 +71,29 @@ theorem simplexBoundary_faces_finite (T : Finset E) (hT : AffineIndependent ℝ 
 
 theorem openSimplex_eq_sdiff_simplexBoundary (T : Finset E)
     (hT : AffineIndependent ℝ ((↑) : T → E)) :
-    openSimplex T = convexHull ℝ (T : Set E) \ (simplexBoundary T hT).space := by
+    Analysis.Convex.openSimplex T = convexHull ℝ (T : Set E) \ (simplexBoundary T hT).space := by
   ext x
   constructor
   · intro hx
-    refine ⟨openSimplex_subset_convexHull T hx, ?_⟩
+    refine ⟨DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hx, ?_⟩
     intro hxB
     obtain ⟨s, hs, hxs⟩ := (simplexBoundary T hT).mem_space_iff.mp hxB
     exact hs.2.2 (Finset.Subset.antisymm hs.1
-      (subset_of_mem_openSimplex_of_mem_convexHull hT subset_rfl hs.1 hx hxs))
+      (DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hT subset_rfl hs.1 hx hxs))
   · rintro ⟨hx, hxB⟩
-    obtain ⟨s, hsT, hsne, hxs⟩ := exists_openSimplex_of_mem_convexHull hx
+    obtain ⟨s, hsT, hsne, hxs⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
     by_cases hs : s = T
     · rwa [hs] at hxs
     · exact (hxB ((simplexBoundary T hT).convexHull_subset_space ⟨hsT, hsne, hs⟩
-        (openSimplex_subset_convexHull s hxs))).elim
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs))).elim
 
 open Classical in
 theorem openSegment_subset_openSimplex_of_mem_openSimplex_erase {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {a p : E} (ha : a ∈ T)
-    (hp : p ∈ openSimplex (T.erase a)) : openSegment ℝ p a ⊆ openSimplex T := by
+    (hp : p ∈ Analysis.Convex.openSimplex (T.erase a)) : openSegment ℝ p a ⊆ Analysis.Convex.openSimplex T := by
   have hpT : p ∈ convexHull ℝ (T : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset a T))
-      (openSimplex_subset_convexHull _ hp)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp)
   have haT : a ∈ convexHull ℝ (T : Set E) := subset_convexHull ℝ _ ha
   have hpw := (mem_openSimplex_iff_weights_pos hT (Finset.erase_subset a T) hpT).mp hp
   have haw := (mem_openSimplex_iff_weights_pos hT (Finset.singleton_subset_iff.mpr ha) haT).mp
@@ -106,7 +112,7 @@ section Boundary
 
 theorem interior_convexHull_eq_openSimplex [FiniteDimensional ℝ E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) (hcard : T.card = Module.finrank ℝ E + 1) :
-    interior (convexHull ℝ (T : Set E)) = openSimplex T := by
+    interior (convexHull ℝ (T : Set E)) = Analysis.Convex.openSimplex T := by
   classical
   have htop : affineSpan ℝ (Set.range ((↑) : T → E)) = ⊤ :=
     hT.affineSpan_eq_top_iff_card_eq_finrank_add_one.mpr (by simpa using hcard)
@@ -137,7 +143,7 @@ theorem interior_convexHull_eq_openSimplex [FiniteDimensional ℝ E] {T : Finset
     rw [← hcoord x hxconv ⟨v, hv⟩]
     exact hx ⟨v, hv⟩
   · intro hx
-    have hxconv := openSimplex_subset_convexHull T hx
+    have hxconv := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hx
     rw [← hrange, b.interior_convexHull]
     intro v
     rw [hcoord x hxconv v]
@@ -150,14 +156,14 @@ theorem frontier_convexHull_eq_simplexBoundary [FiniteDimensional ℝ E] {T : Fi
     interior_convexHull_eq_openSimplex hT hcard]
   refine Subset.antisymm ?_ ?_
   · rintro x ⟨hx, hxnot⟩
-    obtain ⟨s, hsT, hsne, hxs⟩ := exists_openSimplex_of_mem_convexHull hx
+    obtain ⟨s, hsT, hsne, hxs⟩ := DifferentialGeometry.Analysis.Convex.exists_openSimplex_of_mem_convexHull hx
     exact (simplexBoundary T hT).convexHull_subset_space
-      ⟨hsT, hsne, fun hs => hxnot (hs ▸ hxs)⟩ (openSimplex_subset_convexHull s hxs)
+      ⟨hsT, hsne, fun hs => hxnot (hs ▸ hxs)⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
   · intro x hx
     obtain ⟨s, hs, hxs⟩ := (simplexBoundary T hT).mem_space_iff.mp hx
     refine ⟨convexHull_mono (Finset.coe_subset.mpr hs.1) hxs, fun hxopen => ?_⟩
     exact hs.2.2 (Finset.Subset.antisymm hs.1
-      (subset_of_mem_openSimplex_of_mem_convexHull hT (Finset.Subset.refl T) hs.1 hxopen hxs))
+      (DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hT (Finset.Subset.refl T) hs.1 hxopen hxs))
 
 variable [DecidableEq E]
 
@@ -181,52 +187,65 @@ theorem simplexBoundary_space (T : Finset E) (hT : AffineIndependent ℝ ((↑) 
       exact this hv
 
 theorem notMem_boundary_of_mem_openSimplex {T : Finset E}
-    (hT : AffineIndependent ℝ ((↑) : T → E)) {p : E} (hp : p ∈ openSimplex T) :
+    (hT : AffineIndependent ℝ ((↑) : T → E)) {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) :
     p ∉ ⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E) := by
   intro h
   obtain ⟨v, hv, hpv⟩ := mem_iUnion₂.mp h
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
   have hpos := (mem_openSimplex_self_iff hT hpT).mp hp v hv
   have hzero := weights_eq_zero_of_subset_of_notMem hT (Finset.erase_subset v T) hpv hv
     (Finset.notMem_erase v T)
   rw [hzero] at hpos
   exact lt_irrefl _ hpos
 
+private theorem openSegment_mem_openSimplex {T : Finset E}
+    (hT : AffineIndependent ℝ ((↑) : T → E)) {p x : E} (hp : p ∈ Analysis.Convex.openSimplex T)
+    (hx : x ∈ ⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E))
+    {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
+    p + t • (x - p) ∈ Analysis.Convex.openSimplex T := by
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
+  have hxT : x ∈ convexHull ℝ (T : Set E) := by
+    obtain ⟨v, -, hxv⟩ := mem_iUnion₂.mp hx
+    exact convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset v T)) hxv
+  have hqT : p + t • (x - p) ∈ convexHull ℝ (T : Set E) := by
+    rw [add_smul_sub_eq_combo]
+    exact (convex_convexHull ℝ _) hpT hxT (by linarith) ht0.le (by ring)
+  refine ⟨weights T (p + t • (x - p)), ?_, sum_weights hqT, sum_weights_smul hqT⟩
+  intro v hv
+  rw [add_smul_sub_eq_combo]
+  rw [weights_combo hT hpT hxT (by linarith) ht0.le (by ring) v hv]
+  have hpv : 0 < weights T p v := (mem_openSimplex_self_iff hT hpT).mp hp v hv
+  have hxv : 0 ≤ weights T x v := weights_nonneg hxT hv
+  nlinarith
+
+private theorem disjoint_boundary_openSimplex {T : Finset E}
+    (hT : AffineIndependent ℝ ((↑) : T → E)) :
+    Disjoint (⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E)) (Analysis.Convex.openSimplex T) := by
+  rw [Set.disjoint_left]
+  intro x hx hxU
+  exact notMem_boundary_of_mem_openSimplex hT hxU hx
+
 theorem not_radial_lt_one_boundary {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {p : E} (hp : p ∈ openSimplex T) {x y : E}
+    {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) {x y : E}
     (hx : x ∈ ⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E))
     (hy : y ∈ ⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E)) {t : ℝ} (ht0 : 0 < t)
     (ht1 : t < 1) (hyx : y = p + t • (x - p)) : False := by
-  obtain ⟨v, hv, hyv⟩ := mem_iUnion₂.mp hy
-  obtain ⟨u, hu, hxu⟩ := mem_iUnion₂.mp hx
-  have hxT : x ∈ convexHull ℝ (T : Set E) :=
-    convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset u T)) hxu
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
-  have hyv0 : weights T y v = 0 :=
-    weights_eq_zero_of_subset_of_notMem hT (Finset.erase_subset v T) hyv hv
-      (Finset.notMem_erase v T)
-  have hpv : 0 < weights T p v := (mem_openSimplex_self_iff hT hpT).mp hp v hv
-  have hxv : 0 ≤ weights T x v := weights_nonneg hxT hv
-  have hcombo := weights_combo hT hpT hxT (by linarith : (0 : ℝ) ≤ 1 - t) ht0.le (by ring) v hv
-  rw [← add_smul_sub_eq_combo, ← hyx, hyv0] at hcombo
-  nlinarith [mul_pos (by linarith : (0 : ℝ) < 1 - t) hpv, mul_nonneg ht0.le hxv]
+  have hyU : y ∈ Analysis.Convex.openSimplex T := by
+    rw [hyx]
+    exact openSegment_mem_openSimplex hT hp hx ht0 ht1
+  exact (disjoint_boundary_openSimplex hT).le_bot ⟨hy, hyU⟩ |>.elim
 
 theorem isRadiallyInjective_boundary {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {p : E} (hp : p ∈ openSimplex T) :
-    IsRadiallyInjective p (⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E)) := by
-  intro x hx y hy t ht hyx
-  rcases lt_trichotomy t 1 with h | h | h
-  · exact (not_radial_lt_one_boundary hT hp hx hy ht h hyx).elim
-  · rw [hyx, h, one_smul, add_sub_cancel]
-  · have hxy : x = p + t⁻¹ • (y - p) := by
-      rw [hyx, add_sub_cancel_left, smul_smul, inv_mul_cancel₀ ht.ne', one_smul, add_sub_cancel]
-    exact (not_radial_lt_one_boundary hT hp hy hx (inv_pos.mpr ht)
-      (inv_lt_one_of_one_lt₀ h) hxy).elim
+    {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) :
+    IsRadiallyInjective p (⋃ v ∈ T, convexHull ℝ ((T.erase v : Finset E) : Set E)) :=
+  DifferentialGeometry.Analysis.Convex.isRadiallyInjective_of_openSegment_subset
+    (disjoint_boundary_openSimplex hT)
+    (fun _x hx _t ht0 ht1 => openSegment_mem_openSimplex hT hp hx ht0 ht1)
 
 theorem notMem_erase_of_mem_openSimplex {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {p : E} (hp : p ∈ openSimplex T) {v : E} (hv : v ∈ T) : p ∉ T.erase v := by
+    {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) {v : E} (hv : v ∈ T) : p ∉ T.erase v := by
   intro hpv
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
   have hpos := (mem_openSimplex_self_iff hT hpT).mp hp
   have hpT' : p ∈ T := Finset.mem_of_mem_erase hpv
   have hne : v ≠ p := (Finset.ne_of_mem_erase hpv).symm
@@ -242,10 +261,10 @@ theorem notMem_erase_of_mem_openSimplex {T : Finset E} (hT : AffineIndependent �
   linarith
 
 theorem exists_mem_convexHull_insert_erase {T : Finset E}
-    (hT : AffineIndependent ℝ ((↑) : T → E)) {p : E} (hp : p ∈ openSimplex T) {x : E}
+    (hT : AffineIndependent ℝ ((↑) : T → E)) {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) {x : E}
     (hx : x ∈ convexHull ℝ (T : Set E)) :
     ∃ v ∈ T, x ∈ convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) := by
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
   have hpos : ∀ v ∈ T, 0 < weights T p v := (mem_openSimplex_self_iff hT hpT).mp hp
   have hne : T.Nonempty := by
     by_contra h
@@ -404,7 +423,7 @@ end Boundary
 theorem exists_affineIndependent_openSimplex_subset [FiniteDimensional ℝ E] {n : ℕ}
     (hn : Module.finrank ℝ E = n + 1) (p : E) {U : Set E} (hU : U ∈ 𝓝 p) :
     ∃ T : Finset E, AffineIndependent ℝ ((↑) : T → E) ∧ T.card = n + 2 ∧
-      p ∈ openSimplex T ∧ convexHull ℝ (T : Set E) ⊆ U ∧ convexHull ℝ (T : Set E) ∈ 𝓝 p := by
+      p ∈ Analysis.Convex.openSimplex T ∧ convexHull ℝ (T : Set E) ⊆ U ∧ convexHull ℝ (T : Set E) ∈ 𝓝 p := by
   classical
   obtain ⟨b⟩ := AffineBasis.exists_affineBasis_of_finiteDimensional (ι := Fin (n + 2)) (k := ℝ) (V
       := E)

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
+public import DifferentialGeometry.Topology.Quotient.OpenEmbedding
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -8,7 +13,6 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 universe u v
 
@@ -21,33 +25,31 @@ namespace CollaredGluing
 
 variable {G : CollaredGluing I X ι}
 
+omit [Finite ι] in
 theorem block_eq [IsManifold I 1 X] (i : ι) :
     (G.toBoundaryGluing).block i = (G.left i).carrier ∪ (G.right i).carrier := rfl
 
+omit [Finite ι] in
 theorem mem_block_iff [IsManifold I 1 X] {i : ι} {x : X} :
     x ∈ (G.toBoundaryGluing).block i ↔ x ∈ (G.left i).carrier ∨ x ∈ (G.right i).carrier :=
   Iff.rfl
 
-theorem isOpen_quotientMk_image_of_disjoint_blocks [IsManifold I 1 X] {U : Set X}
+omit [Finite ι] in
+theorem isOpenEmbedding_quotientMk_of_disjoint_blocks [IsManifold I 1 X] {U : Set X}
     (hU : IsOpen U) (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) :
-    IsOpen (Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' U) := by
-  have h := Topology.isOpen_quotient_mk_image_of_saturated (r := G.toBoundaryGluing.setoid)
-    (W := U) ?_ hU
-  · convert h using 2
-    rfl
-  · intro x y hxy
-    constructor
-    · intro hx
-      rcases hxy with rfl | ⟨i, hxbl, hy⟩
-      · exact hx
-      · exact ((Set.disjoint_left.mp (hdisj i)) hx hxbl).elim
-    · intro hy
-      rcases hxy with rfl | ⟨i, hxbl, hy'⟩
-      · exact hy
-      · have hybl : y ∈ (G.toBoundaryGluing).block i :=
-          hy'.symm ▸ (G.toBoundaryGluing).flip_mem_block hxbl
-        exact ((Set.disjoint_left.mp (hdisj i)) hy hybl).elim
+    IsOpenEmbedding fun x : U => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X) := by
+  refine DifferentialGeometry.Topology.isOpenEmbedding_quotientMk_of_disjoint_blocks
+    (S := ⋃ i, (G.toBoundaryGluing).block i)
+    (fun x y hxy hne => ?_) hU ?_
+  · change (G.toBoundaryGluing).rel x y at hxy
+    rcases hxy with rfl | ⟨i, hx, hy⟩
+    · exact (hne rfl).elim
+    · exact ⟨Set.mem_iUnion.mpr ⟨i, hx⟩,
+        hy ▸ Set.mem_iUnion.mpr ⟨i, (G.toBoundaryGluing).flip_mem_block hx⟩⟩
+  · rw [Set.disjoint_iUnion_right]
+    exact hdisj
 
+omit [Finite ι] in
 theorem injOn_quotientMk_of_disjoint_blocks [IsManifold I 1 X] {U : Set X}
     (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) :
     InjOn (Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid)) U := by
@@ -56,29 +58,20 @@ theorem injOn_quotientMk_of_disjoint_blocks [IsManifold I 1 X] {U : Set X}
     ((Quotient.eq'' (s₁ := G.toBoundaryGluing.setoid)).mp hxy)
   exact (Set.disjoint_left.mp (hdisj i)) hx hi
 
-theorem isOpenEmbedding_quotientMk_of_disjoint_blocks [IsManifold I 1 X] {U : Set X}
-    (hU : IsOpen U) (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) :
-    IsOpenEmbedding fun x : U => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X) := by
-  refine IsOpenEmbedding.of_continuous_injective_isOpenMap ?_ ?_ ?_
-  · exact (continuous_quotient_mk' (s := G.toBoundaryGluing.setoid)).comp continuous_subtype_val
-  · intro x y hxy
-    exact Subtype.ext (G.injOn_quotientMk_of_disjoint_blocks hdisj x.2 y.2 hxy)
-  · intro V hV
-    have hV' : IsOpen (Subtype.val '' V) := hU.isOpenMap_subtype_val V hV
-    have hdisj' : ∀ i, Disjoint (Subtype.val '' V) ((G.toBoundaryGluing).block i) := fun i =>
-      Disjoint.mono_left (by rintro _ ⟨v, -, rfl⟩; exact v.2) (hdisj i)
-    have himg : (fun x : U => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X)) '' V
-        = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' (Subtype.val '' V) :=
-      Set.image_comp _ _ _
-    rw [himg]
-    exact G.isOpen_quotientMk_image_of_disjoint_blocks hV' hdisj'
-
+omit [Finite ι] in
 theorem range_quotientMk_subtype [IsManifold I 1 X] {U : Set X} :
     Set.range (fun x : U => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X))
       = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' U := by
   have hfun : (fun x : U => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X))
       = (fun x : X => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) x) ∘ Subtype.val := rfl
   rw [hfun, Set.range_comp, Subtype.range_val]
+
+omit [Finite ι] in
+theorem isOpen_quotientMk_image_of_disjoint_blocks [IsManifold I 1 X] {U : Set X}
+    (hU : IsOpen U) (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) :
+    IsOpen (Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' U) := by
+  have h := (G.isOpenEmbedding_quotientMk_of_disjoint_blocks hU hdisj).isOpen_range
+  rwa [G.range_quotientMk_subtype (U := U)] at h
 
 noncomputable def ungluedEmbedding [IsManifold I 1 X] {U : Set X} (hU : IsOpen U)
     (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) (hne : Nonempty ↥U) :
@@ -87,12 +80,14 @@ noncomputable def ungluedEmbedding [IsManifold I 1 X] {U : Set X} (hU : IsOpen U
   exact (G.isOpenEmbedding_quotientMk_of_disjoint_blocks hU hdisj).toOpenPartialHomeomorph
     (fun x : U => Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) (x : X))
 
+omit [Finite ι] in
 theorem ungluedEmbedding_source [IsManifold I 1 X] {U : Set X} (hU : IsOpen U)
     (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) (hne : Nonempty ↥U) :
     (G.ungluedEmbedding hU hdisj hne).source = univ := by
   rw [ungluedEmbedding]
   exact IsOpenEmbedding.toOpenPartialHomeomorph_source _ _
 
+omit [Finite ι] in
 theorem ungluedEmbedding_target [IsManifold I 1 X] {U : Set X} (hU : IsOpen U)
     (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) (hne : Nonempty ↥U) :
     (G.ungluedEmbedding hU hdisj hne).target
@@ -100,6 +95,7 @@ theorem ungluedEmbedding_target [IsManifold I 1 X] {U : Set X} (hU : IsOpen U)
   rw [ungluedEmbedding, IsOpenEmbedding.toOpenPartialHomeomorph_target,
     G.range_quotientMk_subtype (U := U)]
 
+omit [Finite ι] in
 theorem ungluedEmbedding_apply [IsManifold I 1 X] {U : Set X} (hU : IsOpen U)
     (hdisj : ∀ i, Disjoint U ((G.toBoundaryGluing).block i)) (hne : Nonempty ↥U) (x : U) :
     G.ungluedEmbedding hU hdisj hne x
@@ -113,6 +109,7 @@ noncomputable def ungluedChart [IsManifold I 1 X] (f : OpenPartialHomeomorph X H
   (G.ungluedEmbedding f.open_source hdisj hne).symm.trans
     (f.subtypeRestr (s := (⟨f.source, f.open_source⟩ : TopologicalSpace.Opens X)) hne)
 
+omit [Finite ι] in
 theorem ungluedChart_source [IsManifold I 1 X] (f : OpenPartialHomeomorph X H)
     (hdisj : ∀ i, Disjoint f.source ((G.toBoundaryGluing).block i)) (hne : Nonempty ↥f.source) :
     (G.ungluedChart f hdisj hne).source
@@ -127,6 +124,7 @@ theorem ungluedChart_source [IsManifold I 1 X] (f : OpenPartialHomeomorph X H)
   · intro hq
     exact ⟨hq, (G.ungluedEmbedding f.open_source hdisj hne).symm q |>.2⟩
 
+omit [Finite ι] in
 theorem ungluedChart_target [IsManifold I 1 X] (f : OpenPartialHomeomorph X H)
     (hdisj : ∀ i, Disjoint f.source ((G.toBoundaryGluing).block i)) (hne : Nonempty ↥f.source) :
     (G.ungluedChart f hdisj hne).target = f.target := by
@@ -139,6 +137,7 @@ theorem ungluedChart_target [IsManifold I 1 X] (f : OpenPartialHomeomorph X H)
   rw [OpenPartialHomeomorph.subtypeRestr_def, OpenPartialHomeomorph.trans_target]
   exact ⟨hy, by simp [f.map_target hy]⟩
 
+omit [Finite ι] in
 theorem ungluedChart_apply [IsManifold I 1 X] (f : OpenPartialHomeomorph X H)
     (hdisj : ∀ i, Disjoint f.source ((G.toBoundaryGluing).block i)) (hne : Nonempty ↥f.source)
     {x : X} (hx : x ∈ f.source) :
@@ -151,6 +150,7 @@ theorem ungluedChart_apply [IsManifold I 1 X] (f : OpenPartialHomeomorph X H)
     OpenPartialHomeomorph.subtypeRestr_coe]
   rfl
 
+omit [Finite ι] in
 theorem ungluedChart_symm_apply [IsManifold I 1 X] (f : OpenPartialHomeomorph X H)
     (hdisj : ∀ i, Disjoint f.source ((G.toBoundaryGluing).block i)) (hne : Nonempty ↥f.source)
     {y : H} (hy : y ∈ f.target) :
@@ -202,6 +202,7 @@ theorem exists_ungluedChart [IsManifold I 1 X] {x : X}
 def ungluedLocus [IsManifold I 1 X] : Set (Quotient G.toBoundaryGluing.setoid) :=
   Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) '' (⋃ i, (G.toBoundaryGluing).block i)ᶜ
 
+omit [Finite ι] in
 theorem mem_ungluedLocus [IsManifold I 1 X] {q : Quotient G.toBoundaryGluing.setoid} :
     q ∈ G.ungluedLocus ↔ ∃ x : X, (∀ i, x ∉ (G.toBoundaryGluing).block i)
       ∧ Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) x = q := by
@@ -229,6 +230,7 @@ theorem exists_ungluedChart_of_mem_ungluedLocus [IsManifold I 1 X]
   obtain ⟨x, hx, rfl⟩ := G.mem_ungluedLocus.mp hq
   exact ⟨(G.exists_ungluedChart hx).choose, x, rfl, (G.exists_ungluedChart hx).choose_spec⟩
 
+omit [Finite ι] in
 theorem exists_left_carrier_of_mem_right_carrier [IsManifold I 1 X] {i : ι} {x : X}
     (hx : x ∈ (G.right i).carrier) :
     ∃ z : ↥(G.left i).carrier,
@@ -253,6 +255,7 @@ theorem exists_ungluedChart_or_seamChart [IsManifold I 1 X] (x : X) :
       exact ⟨i, z, (G.seamChart_zero i z).trans hz⟩
   · exact Or.inl (G.exists_ungluedChart fun i hi => hx ⟨i, hi⟩)
 
+omit [Finite ι] in
 theorem range_seamChart [IsManifold I 1 X] (i : ι) :
     Set.range (G.seamChart i) = Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) ''
       (range (G.collarLeft i) ∪ range (G.collarRight i)) := by
@@ -284,6 +287,7 @@ theorem range_seamChart [IsManifold I 1 X] (i : ι) :
       rw [G.seamChart_apply_of_nonneg i _ t.2.1]
       rw [Homeomorph.apply_symm_apply]
 
+omit [Finite ι] in
 theorem contMDiffOn_ungluedChart_trans_ungluedChart [IsManifold I ∞ X]
     {f f' : OpenPartialHomeomorph X H} (hf : f ∈ atlas H X) (hf' : f' ∈ atlas H X)
     (hd : ∀ i, Disjoint f.source ((G.toBoundaryGluing).block i))
@@ -328,7 +332,6 @@ end CollaredGluing
 
 section UnitInterval
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 theorem unitIntervalCollaredGluing_notMem_block (i : Fin 1) :
     (⟨(1 : ℝ) / 2, by norm_num⟩ : Icc (0 : ℝ) 1)

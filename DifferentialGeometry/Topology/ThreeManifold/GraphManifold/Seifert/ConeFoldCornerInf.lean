@@ -1,20 +1,15 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
+module
 
-/-!
-# The corner at the cusp `∞` of the `(p, ⊤, ⊤)` fold
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
+public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
-Lane A4, tier 2 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §5).
-`angleZeroInf` and `angleOneInf` are the arguments about `0` of the bridges `bridgeZero` (wall 0)
-and `bridgeOne` (wall 1), written with `halfArg` and `negHalfArg`: `bridgeZero` has positive and
-`bridgeOne` negative real part, so the first lies in `(-π/2, π/2)`, the second in `(π/2, 3π/2)`
-(`angleZeroInf_mem`, `angleOneInf_mem`), and both bridges are `(3/2 + G y) e^{i angle}`
-(`bridgeZero_polar`, `bridgeOne_polar`). Along every horizontal line both angles are strictly
-increasing (`exists_hasDerivAt_angleZeroInf`, `exists_hasDerivAt_angleOneInf`): the derivative is
-`2|b| B B'/(b w √P)` off the wall, where `B'/w` is the explicit derivative of the other virtual
-height divided by the wall function (`hasDerivAt_cuspZeroHeight_horizontal`,
-`hasDerivAt_coneHeight_horizontal`), and `± w'√P/(3 (3/2 + G y))` on the wall, where `w'` is the
-explicit derivative of the side function.
--/
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldShapeBridges
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Complex.Circle
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,31 +18,29 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape
 
-namespace ConeShape
+
+
+export DifferentialGeometry.Analysis (contDiffAt_halfArg_comp contDiffAt_negHalfArg_comp)
 
 variable (σ : ConeShape)
 
 def angleZeroInf (z : ℂ) : ℝ :=
-  halfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeZero z).re (σ.bridgeZero z).im
+  DifferentialGeometry.Geometry.Euclidean.halfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeZero z).re (σ.bridgeZero z).im
 
 def angleOneInf (z : ℂ) : ℝ :=
-  negHalfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeOne z).re (σ.bridgeOne z).im
-
-theorem sq_add_sq_eq_of_norm {u : ℂ} {S : ℝ} (h : ‖u‖ = S) : u.re ^ 2 + u.im ^ 2 = S ^ 2 := by
-  rw [← h, Complex.sq_norm, normSq_apply]
-  ring
+  Analysis.Complex.negHalfArg (3 / 2 + coneProfile σ.constK z.im) (σ.bridgeOne z).re (σ.bridgeOne z).im
 
 theorem bridgeZero_sq {z : ℂ} (hz : 0 < z.im) :
     (σ.bridgeZero z).re ^ 2 + (σ.bridgeZero z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 :=
-  sq_add_sq_eq_of_norm (σ.norm_bridgeZero hz)
+  Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeZero hz)
 
 theorem bridgeOne_sq {z : ℂ} (hz : z ∈ σ.domOne) :
     (σ.bridgeOne z).re ^ 2 + (σ.bridgeOne z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 :=
-  sq_add_sq_eq_of_norm (σ.norm_bridgeOne hz)
+  Complex.re_sq_add_im_sq_eq_of_norm_eq (σ.norm_bridgeOne hz)
 
 theorem outerModulus_pos (z : ℂ) : 0 < 3 / 2 + coneProfile σ.constK z.im := by
   linarith [half_le_coneProfile σ.constK_pos z.im]
@@ -55,34 +48,29 @@ theorem outerModulus_pos (z : ℂ) : 0 < 3 / 2 + coneProfile σ.constK z.im := b
 theorem bridgeZero_polar {z : ℂ} (hz : 0 < z.im) :
     σ.bridgeZero z = ((3 / 2 + coneProfile σ.constK z.im : ℝ) : ℂ) *
       exp ((σ.angleZeroInf z : ℂ) * I) := by
-  have h := halfArg_polar (σ.outerModulus_pos z)
+  have h := DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.outerModulus_pos z)
     (by linarith [σ.outerModulus_pos z, σ.bridgeZero_re_pos hz]) (σ.bridgeZero_sq hz)
   rw [angleZeroInf, ← h]
 
 theorem bridgeOne_polar {z : ℂ} (hz : z ∈ σ.domOne) :
     σ.bridgeOne z = ((3 / 2 + coneProfile σ.constK z.im : ℝ) : ℂ) *
       exp ((σ.angleOneInf z : ℂ) * I) := by
-  have h := negHalfArg_polar (σ.outerModulus_pos z)
+  have h := Analysis.Complex.negHalfArg_polar (σ.outerModulus_pos z)
     (by linarith [σ.outerModulus_pos z, σ.bridgeOne_re_neg hz.1]) (σ.bridgeOne_sq hz)
   rw [angleOneInf, ← h]
-
-theorem abs_div_lt_one_of_sq {S R J : ℝ} (hS : 0 < S + R) (hR : 0 < R)
-    (h : R ^ 2 + J ^ 2 = S ^ 2) : |J / (S + R)| < 1 := by
-  rw [abs_div, abs_of_pos hS, div_lt_one hS, abs_lt]
-  constructor <;> nlinarith
 
 theorem angleZeroInf_mem {z : ℂ} (hz : 0 < z.im) :
     σ.angleZeroInf z ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
   have hR := σ.bridgeZero_re_pos hz
   have hS : 0 < 3 / 2 + coneProfile σ.constK z.im + (σ.bridgeZero z).re := by
     linarith [σ.outerModulus_pos z]
-  have h := abs_div_lt_one_of_sq hS hR (σ.bridgeZero_sq hz)
+  have h := DifferentialGeometry.Geometry.Euclidean.abs_div_add_lt_one_of_sq_add_sq hS hR (σ.bridgeZero_sq hz)
   rw [abs_lt] at h
   have h1 := Real.arctan_strictMono h.2
   have h2 := Real.arctan_strictMono h.1
   rw [Real.arctan_one] at h1
   rw [Real.arctan_neg, Real.arctan_one] at h2
-  constructor <;> unfold angleZeroInf halfArg <;> linarith
+  constructor <;> unfold angleZeroInf DifferentialGeometry.Geometry.Euclidean.halfArg <;> linarith
 
 theorem angleOneInf_mem {z : ℂ} (hz : z ∈ σ.domOne) :
     σ.angleOneInf z ∈ Set.Ioo (Real.pi / 2) (3 * Real.pi / 2) := by
@@ -92,7 +80,7 @@ theorem angleOneInf_mem {z : ℂ} (hz : z ∈ σ.domOne) :
   have h0 := σ.bridgeOne_sq hz
   have h0' : (-(σ.bridgeOne z).re) ^ 2 + (σ.bridgeOne z).im ^ 2 =
       (3 / 2 + coneProfile σ.constK z.im) ^ 2 := by rw [neg_sq]; exact h0
-  have h := abs_div_lt_one_of_sq hS hR h0'
+  have h := DifferentialGeometry.Geometry.Euclidean.abs_div_add_lt_one_of_sq_add_sq hS hR h0'
   rw [abs_lt] at h
   have h1 := Real.arctan_strictMono h.2
   have h2 := Real.arctan_strictMono h.1
@@ -101,21 +89,7 @@ theorem angleOneInf_mem {z : ℂ} (hz : z ∈ σ.domOne) :
   have e : 3 / 2 + coneProfile σ.constK z.im + -(σ.bridgeOne z).re =
       3 / 2 + coneProfile σ.constK z.im - (σ.bridgeOne z).re := by ring
   rw [e] at h1 h2
-  constructor <;> unfold angleOneInf negHalfArg <;> linarith
-
-theorem contDiffAt_halfArg_comp {S R J : ℂ → ℝ} {z : ℂ} (hS : ContDiffAt ℝ ∞ S z)
-    (hR : ContDiffAt ℝ ∞ R z) (hJ : ContDiffAt ℝ ∞ J z) (hSR : 0 < S z + R z) :
-    ContDiffAt ℝ ∞ (fun u => halfArg (S u) (R u) (J u)) z := by
-  unfold halfArg
-  exact contDiffAt_const.mul (Real.contDiff_arctan.contDiffAt.comp z
-    (hJ.div (hS.add hR) hSR.ne'))
-
-theorem contDiffAt_negHalfArg_comp {S R J : ℂ → ℝ} {z : ℂ} (hS : ContDiffAt ℝ ∞ S z)
-    (hR : ContDiffAt ℝ ∞ R z) (hJ : ContDiffAt ℝ ∞ J z) (hSR : 0 < S z - R z) :
-    ContDiffAt ℝ ∞ (fun u => negHalfArg (S u) (R u) (J u)) z := by
-  unfold negHalfArg
-  exact contDiffAt_const.sub (contDiffAt_const.mul (Real.contDiff_arctan.contDiffAt.comp z
-    (hJ.div (hS.sub hR) hSR.ne')))
+  constructor <;> unfold angleOneInf Analysis.Complex.negHalfArg <;> linarith
 
 theorem contDiffAt_outerModulus (z : ℂ) :
     ContDiffAt ℝ ∞ (fun u : ℂ => 3 / 2 + coneProfile σ.constK u.im) z :=
@@ -136,20 +110,15 @@ theorem contDiffAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
     (reCLM.contDiff.contDiffAt.comp z hb) (imCLM.contDiff.contDiffAt.comp z hb)
     (by linarith [σ.outerModulus_pos z, σ.bridgeOne_re_neg hz.1])
 
-theorem eventually_im_pos {z : ℂ} (hz : 0 < z.im) :
-    ∀ᶠ t : ℝ in 𝓝 0, 0 < (z + t).im := by
-  simp only [add_im, ofReal_im, add_zero]
-  exact Eventually.of_forall fun _ => hz
-
 theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     ∃ D : ℝ, 0 < D ∧ HasDerivAt (fun t : ℝ => σ.angleZeroInf (z + t)) D 0 := by
   set K := σ.constK
   have hK := σ.constK_pos
   set A₀ := 3 / 2 + coneProfile K z.im with hA₀
   have hA₀pos : 0 < A₀ := σ.outerModulus_pos z
-  set η : ℝ → ℝ := fun t => cuspZeroHeight (z + t) with hη
-  have hη' : HasDerivAt η (2 * z.re / z.im) 0 := hasDerivAt_cuspZeroHeight_horizontal z
-  have hηpos : ∀ t : ℝ, 0 < η t := fun t => cuspZeroHeight_pos (by simpa using hz)
+  set η : ℝ → ℝ := fun t => Geometry.Hyperbolic.cuspZeroHeight (z + t) with hη
+  have hη' : HasDerivAt η (2 * z.re / z.im) 0 := Geometry.Hyperbolic.hasDerivAt_cuspZeroHeight_horizontal z
+  have hηpos : ∀ t : ℝ, 0 < η t := fun t => Geometry.Hyperbolic.cuspZeroHeight_pos (by simpa using hz)
   set κ := 4 * K * η 0 / (η 0 ^ 2 + K) ^ 2 * (2 / z.im) with hκ
   have hG : HasDerivAt (fun t => coneProfile K (η t)) ((z + ((0 : ℝ) : ℂ)).re * κ) 0 := by
     refine ((hasDerivAt_coneProfile hK (η 0)).comp 0 hη').congr_deriv ?_
@@ -159,14 +128,14 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     simpa using (hasDerivAt_id' (0 : ℝ)).const_add z.re
   have hPd : DifferentiableAt ℝ (fun t : ℝ => outerCofactor K (3 / 2) z.im (η t) (1 / z.im))
       0 := by
-    have hc : ContDiffAt ℝ ∞ (fun u : ℂ => outerCofactor K (3 / 2) u.im (cuspZeroHeight u)
+    have hc : ContDiffAt ℝ ∞ (fun u : ℂ => outerCofactor K (3 / 2) u.im (Geometry.Hyperbolic.cuspZeroHeight u)
         (1 / u.im)) z := by
-      have h1 := contDiffAt_cuspZeroHeight hz
+      have h1 := Geometry.Hyperbolic.contDiffAt_cuspZeroHeight hz
       have hi : ContDiffAt ℝ ∞ (fun u : ℂ => u.im) z := imCLM.contDiff.contDiffAt
       unfold outerCofactor
-      have hd : (cuspZeroHeight z ^ 2 + K) * (z.im ^ 2 + K) ≠ 0 := by positivity
+      have hd : (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + K) * (z.im ^ 2 + K) ≠ 0 := by positivity
       have hG' := (contDiff_coneProfile hK).contDiffAt (x := z.im)
-      have hG'' := (contDiff_coneProfile hK).contDiffAt (x := cuspZeroHeight z)
+      have hG'' := (contDiff_coneProfile hK).contDiffAt (x := Geometry.Hyperbolic.cuspZeroHeight z)
       exact ((((contDiffAt_const.add (hG'.comp z hi)).add (hG''.comp z h1)).pow 2).sub
         contDiffAt_const).mul (((contDiffAt_const.add (hG'.comp z hi)).sub
           (hG''.comp z h1))) |>.mul
@@ -186,22 +155,22 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     refine Eventually.of_forall fun t => ?_
     have h := outerBridge_heron hK (Or.inl rfl) (y := z.im) (η := η t) (w := (z + t).re)
       (q := 1 / z.im) (by
-        have := cuspZeroHeight_sub_im (z := z + t) (by simpa using hz)
+        have := Geometry.Hyperbolic.cuspZeroHeight_sub_im (z := z + t) (by simpa using hz)
         simpa using this)
     rw [hA₀]
     linarith [h]
-  have hpos : 0 < A₀ + ((twoCircle 0 (3 / 2) A₀ (coneProfile K (η 0)) (z + (0 : ℝ)).re
+  have hpos : 0 < A₀ + ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η 0)) (z + (0 : ℝ)).re
       (outerCofactor K (3 / 2) z.im (η 0) (1 / z.im))).re - 0) := by
     have := σ.bridgeZero_re_pos hz
     simp only [bridgeZero, outerBridge] at this
     simp only [ofReal_zero, add_zero, sub_zero, hη]
     linarith
-  have h := hasDerivAt_halfArg_twoCircle' (a := 0) (b := 3 / 2) (by norm_num) hA₀pos hG hw hPd
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := 0) (b := 3 / 2) (by norm_num) hA₀pos hG hw hPd
     hP0 hH hpos
-  have he : (fun t : ℝ => σ.angleZeroInf (z + t)) = fun t : ℝ => halfArg A₀
-      ((twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
+  have he : (fun t : ℝ => σ.angleZeroInf (z + t)) = fun t : ℝ => DifferentialGeometry.Geometry.Euclidean.halfArg A₀
+      ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
         (outerCofactor K (3 / 2) z.im (η t) (1 / z.im))).re - 0)
-      (twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
+      (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
         (outerCofactor K (3 / 2) z.im (η t) (1 / z.im))).im := by
     funext t
     simp only [angleZeroInf, bridgeZero, outerBridge, sub_zero, add_im, ofReal_im, add_zero, hη,
@@ -215,6 +184,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     have := hηpos 0
     rw [hκ]
     positivity
+  rw [ofReal_re]
   split_ifs with h0
   · positivity
   · have : 0 < coneProfile K (η 0) := by linarith
@@ -224,7 +194,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
 theorem vertexOne_ne_of_domOne {z : ℂ} (hz : z ∈ σ.domOne) : z ≠ σ.vertexOne := by
   intro h
   have := σ.discOne_ne_zero hz
-  rw [discOne, h, coneDisc_self] at this
+  rw [discOne, h, Geometry.Hyperbolic.coneDisc_self] at this
   exact this rfl
 
 theorem hasDerivAt_wallOne_horizontal {z : ℂ} (hz : 0 < z.im) :
@@ -271,7 +241,7 @@ theorem hasDerivAt_wallOne_horizontal {z : ℂ} (hz : 0 < z.im) :
   rw [hw0', zero_mul, add_zero] at huniq
   have hDpos : 0 < D 0 := by
     simp only [D, ofReal_zero, add_zero]
-    exact normSq_sub_conj_pos σ.vertexOne_im_pos hz
+    exact Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hz
   have := σ.vertexOne_im_pos
   nlinarith
 
@@ -288,16 +258,16 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
       (by simpa using hz))
     exact this
   set η : ℝ → ℝ := fun t => σ.etaOne (z + t) with hη
-  set ϖ := ‖coneDisc σ.vertexOne z‖ with hϖ
+  set ϖ := ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ with hϖ
   set κ₁ := -(4 * z.im * σ.vertexOne.im) /
     ((1 - ϖ) ^ 2 * ϖ * normSq (z - conj σ.vertexOne)) with hκ₁
   have hη' : HasDerivAt η (σ.wallOne z * κ₁) 0 := by
-    have := hasDerivAt_coneHeight_horizontal σ.vertexOne_im_pos hz.1 hzv
+    have := Geometry.Hyperbolic.hasDerivAt_coneHeight_horizontal σ.vertexOne_im_pos hz.1 hzv
     exact this
   have hϖpos : 0 < ϖ := norm_pos_iff.2 (σ.discOne_ne_zero hz)
   have hϖ1 : ϖ < 1 := σ.norm_discOne_lt_one hz.1
   have hκ₁neg : κ₁ < 0 := by
-    have : 0 < normSq (z - conj σ.vertexOne) := normSq_sub_conj_pos σ.vertexOne_im_pos hz.1
+    have : 0 < normSq (z - conj σ.vertexOne) := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hz.1
     have h1 : 0 < 1 - ϖ := by linarith
     have := σ.vertexOne_im_pos
     have := hz.1
@@ -351,19 +321,19 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
     simp only [add_im, ofReal_im, add_zero] at h
     rw [hA₀]
     linarith [h]
-  have hpos : 0 < A₀ - ((twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η 0))
+  have hpos : 0 < A₀ - ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η 0))
       (σ.wallOne (z + ((0 : ℝ) : ℂ)))
       (outerCofactor K (-(3 / 2)) z.im (η 0) (σ.cofOne (z + ((0 : ℝ) : ℂ))))).re - 0) := by
     have := σ.bridgeOne_re_neg hz.1
     simp only [bridgeOne, outerBridge] at this
     simp only [ofReal_zero, add_zero, sub_zero, hη]
     linarith
-  have h := hasDerivAt_negHalfArg_twoCircle' (a := 0) (b := -(3 / 2)) (by norm_num) hA₀pos hG
+  have h := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_aux (a := 0) (b := -(3 / 2)) (by norm_num) hA₀pos hG
     hw hPd hP0 hH hpos
-  have he : (fun t : ℝ => σ.angleOneInf (z + t)) = fun t : ℝ => negHalfArg A₀
-      ((twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
+  have he : (fun t : ℝ => σ.angleOneInf (z + t)) = fun t : ℝ => Analysis.Complex.negHalfArg A₀
+      ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
         (outerCofactor K (-(3 / 2)) z.im (η t) (σ.cofOne (z + t)))).re - 0)
-      (twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
+      (DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))
         (outerCofactor K (-(3 / 2)) z.im (η t) (σ.cofOne (z + t)))).im := by
     funext t
     simp only [angleOneInf, bridgeOne, outerBridge, sub_zero, add_im, ofReal_im, add_zero, hη,
@@ -399,6 +369,6 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
     have : 0 < -κ := by linarith
     positivity
 
-end ConeShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeShape

@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 open Set
 
@@ -206,9 +210,9 @@ theorem lipschitzWith_slabWedgeCore (c : ℝ) : LipschitzWith 3 (slabWedgeCore c
       _ = |p.1 - q.1| := by
         rw [show (c - p.1) - (c - q.1) = -(p.1 - q.1) by ring, abs_neg, max_self]
       _ ≤ dist p q := hx
-  have habsy : abs (|p.2.1| - |q.2.1|) ≤ dist p q :=
+  have : abs (|p.2.1| - |q.2.1|) ≤ dist p q :=
     (abs_abs_sub_abs_le_abs_sub _ _).trans hy
-  have habsz : abs (|p.2.2| - |q.2.2|) ≤ dist p q :=
+  have : abs (|p.2.2| - |q.2.2|) ≤ dist p q :=
     (abs_abs_sub_abs_le_abs_sub _ _).trans hz
   rw [Real.dist_eq]
   change |slabWedgeCore c p - slabWedgeCore c q| ≤ (3 : ℝ) * dist p q
@@ -232,7 +236,7 @@ theorem lipschitzWith_slabWedgeHat (c : ℝ) : LipschitzWith (3 / 4) (slabWedgeH
   apply LipschitzWith.of_dist_le_mul
   intro p q
   have hcore := (lipschitzWith_slabWedgeCore c).dist_le_mul p q
-  have hmax : |max 0 (slabWedgeCore c p) - max 0 (slabWedgeCore c q)| ≤
+  have : |max 0 (slabWedgeCore c p) - max 0 (slabWedgeCore c q)| ≤
       |slabWedgeCore c p - slabWedgeCore c q| := by
     calc
       |max 0 (slabWedgeCore c p) - max 0 (slabWedgeCore c q)| ≤
@@ -404,8 +408,8 @@ theorem image_positiveSlabFold_inter_image_negativeSlabFold {c : ℝ} (hc : 0 �
       · exact ⟨h.1.le, h.2⟩
     rcases hpnonneg with ⟨hpy0, hpz0⟩
     rcases hqnonpos with ⟨hqy0, hqz0⟩
-    have hpHat := slabWedgeHat_nonneg c p
-    have hqHat := slabWedgeHat_nonneg c q
+    have := slabWedgeHat_nonneg c p
+    have := slabWedgeHat_nonneg c q
     have hy := congrArg (fun z : ℝ × ℝ × ℝ => z.2.1) hqp
     have hz := congrArg (fun z : ℝ × ℝ × ℝ => z.2.2) hqp
     change q.2.1 - slabWedgeHat c q = p.2.1 + slabWedgeHat c p at hy
@@ -437,7 +441,7 @@ theorem image_positiveSlabFold_inter_image_negativeSlabFold {c : ℝ} (hc : 0 �
       · exact ⟨⟨le_rfl, hc⟩, Or.inl ⟨rfl, le_rfl⟩⟩
       · rw [eqOn_negativeWedgePush_id_slabBoundary c (Or.inl rfl)]
         rfl
-    · have hwc : w = (c, 0, 0) := by simpa using hw
+    · have : w = (c, 0, 0) := by simpa using hw
       subst w
       refine ⟨⟨(c, 0, 0), ?_, ?_⟩, ⟨(c, 0, 0), ?_, ?_⟩⟩
       · exact ⟨⟨hc, le_rfl⟩, Or.inl ⟨rfl, le_rfl⟩⟩

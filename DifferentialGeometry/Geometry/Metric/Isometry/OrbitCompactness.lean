@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
+
+public section
 
 namespace ContinuousMap
 

@@ -1,6 +1,8 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+module
 
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
+public section
 
 noncomputable section
 
@@ -41,7 +43,6 @@ theorem mfderiv_parameter_time {A : ℝ × M → N} {t : ℝ} {x : M}
 
 set_option backward.isDefEq.respectTransparency false in
 
-
 theorem contMDiffOn_parameter_tangentMap {A : ℝ × M → N} {T : Set ℝ}
     (hT : IsOpen T)
     (hA : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, F) ∞ A (T ×ˢ univ)) :
@@ -62,7 +63,7 @@ theorem contMDiffOn_parameter_tangentMap {A : ℝ × M → N} {T : Set ℝ}
       (hzero.prodMk contMDiff_snd)
   have hopen : IsOpen (T ×ˢ (univ : Set M)) := hT.prod isOpen_univ
   have htan := hA.contMDiffOn_tangentMapWithin (m := ∞) (by simp) hopen.uniqueMDiffOn
-  apply (htan.comp hlift.contMDiffOn (fun q hq => ⟨hq.1, mem_univ _⟩)).congr
+  apply (htan.comp hlift.contMDiffOn (fun q hq => by exact ⟨hq.1, mem_univ _⟩)).congr
   intro q hq
   dsimp only [Function.comp_apply, tangentMapWithin, lift]
   rw [mfderivWithin_of_mem_nhds (hopen.mem_nhds ⟨hq.1, mem_univ _⟩)]
@@ -127,7 +128,7 @@ theorem contMDiffOn_parameter_tangentMap_of_uniqueDiffOn {A : ℝ × M → N} {T
   have hprod : UniqueMDiffOn J (T ×ˢ (univ : Set M)) :=
     hT.uniqueMDiffOn.prod uniqueMDiffOn_univ
   have htan := hA.contMDiffOn_tangentMapWithin (m := ∞) (by simp) hprod
-  apply (htan.comp hlift.contMDiffOn (fun q hq => ⟨hq.1, mem_univ _⟩)).congr
+  apply (htan.comp hlift.contMDiffOn (fun q hq => by exact ⟨hq.1, mem_univ _⟩)).congr
   intro q hq
   dsimp only [Function.comp_apply, tangentMapWithin, lift]
   congr 1

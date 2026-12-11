@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Family.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+public section
 
 set_option autoImplicit false
 
@@ -9,7 +13,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 noncomputable section
 
 open Bundle Filter Set
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff Topology
 
@@ -44,7 +47,7 @@ private theorem derivWithin_nonpos_at_interval_right_min
   exact nonpos_of_mul_nonneg_right hnonneg (sub_neg.mpr hst)
 
 theorem derivWithin_sub_heatOperatorWithDrift_nonpos_at_time_and_space_min
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (X : ℝ → (x : M) → TangentSpace I x)
     {ψ : ℝ → M → ℝ} {s t : ℝ} (hst : s < t) {x : M}
     (htime : IsLocalMinOn (fun q => ψ q x) (Icc s t) t)
@@ -54,14 +57,14 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonpos_at_time_and_space_min
     (hgrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) (G.metric t) (ψ t) y) x) :
     derivWithin (fun q => ψ q x) (Icc s t) t -
-      heatOperatorWithDrift (I := I) G t (X t) (ψ t) x ≤ 0 := by
+      Family.heatOperatorWithDrift (I := I) G t (X t) (ψ t) x ≤ 0 := by
   have htime_nonpos := derivWithin_nonpos_at_interval_right_min hst htime
-  have hheat_nonneg := heatOperatorWithDrift_at_spatial_min_nonneg_of_isInteriorPoint
+  have hheat_nonneg := Family.heatOperatorWithDrift_at_spatial_min_nonneg_of_isInteriorPoint
     (I := I) G t (X t) hspace hx hψ.self_of_nhds hψ hgrad
   linarith
 
 theorem derivWithin_sub_heatOperatorWithDrift_nonpos_at_spacetime_min
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (X : Real → (x : M) → TangentSpace I x)
     {psi : Real → M → Real} {s t : Real} (hst : s < t) {x : M}
     (hmin : IsLocalMinOn (fun p : Real × M ↦ psi p.1 p.2)
@@ -73,7 +76,7 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonpos_at_spacetime_min
     (hgrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) (G.metric t) (psi t) y) x) :
     derivWithin (fun q : Real ↦ psi q x) (Set.Icc s t) t -
-      heatOperatorWithDrift (I := I) G t (X t) (psi t) x ≤ 0 := by
+      Family.heatOperatorWithDrift (I := I) G t (X t) (psi t) x ≤ 0 := by
   have htime_min : IsLocalMinOn (fun q : Real ↦ psi q x) (Set.Icc s t) t := by
     have hcomp := hmin.comp_continuousOn
       (s := Set.Icc s t) (g := fun q : Real ↦ (q, x))
@@ -91,13 +94,13 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonpos_at_spacetime_min
       (continuous_const.prodMk continuous_id).continuousOn (Set.mem_univ x)
     exact hcomp
   have hheat_nonneg :
-      0 ≤ heatOperatorWithDrift (I := I) G t (X t) (psi t) x :=
-    heatOperatorWithDrift_at_spatial_min_nonneg_of_isInteriorPoint
+      0 ≤ Family.heatOperatorWithDrift (I := I) G t (X t) (psi t) x :=
+    Family.heatOperatorWithDrift_at_spatial_min_nonneg_of_isInteriorPoint
       (I := I) G t (X t) hspace_min hx hpsi hpsi_near hgrad
   linarith
 
 theorem derivWithin_sub_heatOperatorWithDrift_nonpos_of_lower_support
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) Real)
     (X : Real → (x : M) → TangentSpace I x)
     {theta psi : Real → M → Real} {s t : Real} (hst : s < t) {x : M}
     (htheta_nonneg : ∀ᶠ p in 𝓝[Set.Icc s t ×ˢ (Set.univ : Set M)] (t, x),
@@ -112,7 +115,7 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonpos_of_lower_support
     (hgrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) (G.metric t) (psi t) y) x) :
     derivWithin (fun q : Real ↦ psi q x) (Set.Icc s t) t -
-      heatOperatorWithDrift (I := I) G t (X t) (psi t) x ≤ 0 := by
+      Family.heatOperatorWithDrift (I := I) G t (X t) (psi t) x ≤ 0 := by
   apply derivWithin_sub_heatOperatorWithDrift_nonpos_at_spacetime_min
     (I := I) G X hst
   · unfold IsLocalMinOn IsMinFilter
@@ -147,7 +150,7 @@ private theorem derivWithin_nonneg_at_interval_right_max
 
 theorem derivWithin_sub_heatOperatorWithDrift_nonneg_at_spacetime_max
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (X : ℝ → (x : M) → TangentSpace I x)
     {psi : ℝ → M → ℝ} {s t : ℝ} (hst : s < t) {x : M}
     (hmax : IsLocalMaxOn (fun p : ℝ × M ↦ psi p.1 p.2)
@@ -157,7 +160,7 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonneg_at_spacetime_max
     (hgrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) (G.metric t) (psi t) y) x) :
     0 ≤ derivWithin (fun q : ℝ ↦ psi q x) (Icc s t) t -
-      heatOperatorWithDrift (I := I) G t (X t) (psi t) x := by
+      Family.heatOperatorWithDrift (I := I) G t (X t) (psi t) x := by
   have htime_max : IsLocalMaxOn (fun q : ℝ ↦ psi q x) (Icc s t) t := by
     exact hmax.comp_continuousOn
       (s := Icc s t) (g := fun q : ℝ ↦ (q, x))
@@ -170,21 +173,21 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonneg_at_spacetime_max
       (s := Set.univ) (g := fun y : M ↦ (t, y))
       (by intro y hy; exact ⟨⟨hst.le, le_rfl⟩, hy⟩)
       (continuous_const.prodMk continuous_id).continuousOn (Set.mem_univ x)
-  have hlap_nonpos := laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint
+  have hlap_nonpos := Family.laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint
     (I := I) G t hspace_max hx hpsi.self_of_nhds hpsi hgrad
-  have hdrift : driftTerm (I := I) G t (X t) (psi t) x = 0 := by
-    have hneg := driftTerm_eq_zero_at_spatial_min_of_isInteriorPoint
+  have hdrift : Family.driftTerm (I := I) G t (X t) (psi t) x = 0 := by
+    have hneg := Family.driftTerm_eq_zero_at_spatial_min_of_isInteriorPoint
       (I := I) G t (X t) hspace_max.neg hx hpsi.self_of_nhds.neg
     have heq : (fun y => -psi t y) = (-1 : ℝ) • psi t := by funext y; simp
-    rw [heq, driftTerm_const_smul (I := I) G t (X t) (-1) hpsi.self_of_nhds] at hneg
+    rw [heq, Family.driftTerm_const_smul (I := I) G t (X t) (-1) hpsi.self_of_nhds] at hneg
     linarith
-  unfold heatOperatorWithDrift
+  unfold Family.heatOperatorWithDrift
   rw [hdrift, add_zero]
   exact sub_nonneg.mpr (hlap_nonpos.trans htime_nonneg)
 
 theorem derivWithin_sub_heatOperatorWithDrift_nonneg_of_lower_support
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) ℝ)
+    (G : DifferentialGeometry.Geometry.Metric.Family.MetricConnectionFamily (I := I) (M := M) ℝ)
     (X : ℝ → (x : M) → TangentSpace I x)
     {theta psi : ℝ → M → ℝ} {s t : ℝ} (hst : s < t) {x : M}
     (hmax : IsLocalMaxOn (fun p : ℝ × M ↦ theta p.1 p.2)
@@ -197,7 +200,7 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonneg_of_lower_support
     (hgrad : MDiffAt (T% fun y : M =>
       gradientFun (I := I) (G.metric t) (psi t) y) x) :
     0 ≤ derivWithin (fun q : ℝ ↦ psi q x) (Icc s t) t -
-      heatOperatorWithDrift (I := I) G t (X t) (psi t) x := by
+      Family.heatOperatorWithDrift (I := I) G t (X t) (psi t) x := by
   apply derivWithin_sub_heatOperatorWithDrift_nonneg_at_spacetime_max
     (I := I) G X hst _ hx hpsi hgrad
   change ∀ᶠ p in 𝓝[Icc s t ×ˢ (Set.univ : Set M)] (t, x), psi p.1 p.2 ≤ psi t x
@@ -205,7 +208,6 @@ theorem derivWithin_sub_heatOperatorWithDrift_nonneg_of_lower_support
   exact hsupp.trans (hmaxp.trans_eq heq.symm)
 
 end
-
 
 open Set Filter Topology in
 theorem exists_first_zero_on_compact_superlevel
@@ -280,6 +282,5 @@ theorem exists_first_zero_on_compact_superlevel
     · exact hout s hsab y hy
   exact ⟨p.1, ⟨hat, ht.2⟩, p.2, hx, hzgt,
     le_antisymm hfnonpos (hnonnegative p.1 ⟨hat.le, le_rfl⟩ p.2), hnonnegative⟩
-
 
 end DifferentialGeometry.Analysis.Parabolic

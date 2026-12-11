@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeck
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,36 +13,35 @@ noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (TruncatedNeck)
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood (TruncatedNeck)
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 namespace ObservedHistory
 
-private def strongNeckBody (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
+private def _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.strongNeckBody (K : EventData.ObservedHistory.{u}) (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) (eps : ℝ) (y : (K.stage k).Carrier) (t : ℝ)
     (first : Fin (K.eventCount + 1)) (O : Opens (K.stage k).Carrier)
     (f : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O → (K.event j).incoming.terminalRegularOpen)
-    (hf : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j hj hl)) : Prop :=
-  ∃ (hts : K.time first < s) (gflow : ℝ → SmoothRiemannianMetric ThreeModel O),
+    (hf : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f j hj hl)) : Prop :=
+  ∃ (hts : K.time first < s) (gflow : ℝ → SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel O),
     K.time first ≤ t - 1 / 5 * (G.flow.scalar t y)⁻¹ ∧
     (∀ (j : Fin K.eventCount) (hj : first ≤ j.castSucc) (hl : j.succ ≤ k),
       ∀ τ ∈ Icc (K.time j.castSucc) (K.time j.succ),
         gflow τ = localPullMetric ((K.event j).terminal.extendedMetric τ) (f j hj hl)
           (hf j hj hl)) ∧
-    (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.base.metric τ).restrictOpen O) ∧
-    IsSolutionOn ({ base := { metric := gflow } } :
-      SolutionOn (I := ThreeModel) (M := O) (RealTimeInterval.closedOpen (K.time first) s hts)) ∧
+    (∀ τ ∈ Ico (K.time k) s, gflow τ = (G.flow.metric τ).restrictOpen O) ∧
+    IsSolutionOn ({ metric := gflow } :
+      DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (K.time first) s hts) ∧
     ∃ z : O, z.val = y ∧
-      Nonempty (TruncatedNeck ({ base := { metric := gflow } } :
-        SolutionOn (I := ThreeModel) (M := O)
-          (RealTimeInterval.closedOpen (K.time first) s hts)) eps (1 / 5) z t)
+      Nonempty (TruncatedNeck ({ metric := gflow } :
+        DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := DifferentialGeometry.Topology.Manifold.Background.ThreeModel) (M := O)) (Analysis.TimeInterval.RealTimeInterval.closedOpen (K.time first) s hts) eps (1 / 5) z t)
 
-private theorem historyStrongNeck_iff_exists_strongNeckBody (K : ObservedHistory.{u})
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody (K : EventData.ObservedHistory.{u})
     (k : Fin (K.eventCount + 1)) {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s)
     (eps : ℝ) (y : (K.stage k).Carrier) (t : ℝ) :
     K.HistoryStrongNeck k G eps y t ↔ ∃ (first : Fin (K.eventCount + 1)) (hle : first ≤ k),
@@ -45,15 +50,15 @@ private theorem historyStrongNeck_iff_exists_strongNeckBody (K : ObservedHistory
         (K.backwardSurvivorTerminalMap_isLocalDiffeomorph first k hle) := by
   rfl
 
-private theorem strongNeckBody_congr (K : ObservedHistory.{u}) (k : Fin (K.eventCount + 1))
+private theorem _root_.DifferentialGeometry.RicciFlow.EventData.ObservedHistory.strongNeckBody_congr (K : EventData.ObservedHistory.{u}) (k : Fin (K.eventCount + 1))
     {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s) (eps : ℝ) (y : (K.stage k).Carrier)
     (t : ℝ) (first : Fin (K.eventCount + 1)) {O₁ O₂ : Opens (K.stage k).Carrier}
     (f₁ : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O₁ → (K.event j).incoming.terminalRegularOpen)
     (f₂ : ∀ (j : Fin K.eventCount), first ≤ j.castSucc → j.succ ≤ k →
       O₂ → (K.event j).incoming.terminalRegularOpen)
-    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₁ j hj hl))
-    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f₂ j hj hl))
+    (hf₁ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₁ j hj hl))
+    (hf₂ : ∀ j hj hl, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (f₂ j hj hl))
     (hO : O₁ = O₂)
     (hf : ∀ j hj hl (x : O₁), f₁ j hj hl x = f₂ j hj hl ⟨x.val, hO ▸ x.property⟩) :
     K.strongNeckBody k G eps y t first O₁ f₁ hf₁ ↔
@@ -69,7 +74,7 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u}) (T : ℝ) (hT : H.horizon ≤ T)
   (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) T)
-  (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+  (hS : S.flow.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
 theorem backwardSurvivorDomain_extendHorizon (first k : Fin (H.eventCount + 1))
@@ -84,11 +89,11 @@ theorem historyStrongNeck_extendHorizon_iff (k : Fin (H.eventCount + 1)) {s : �
     (G : (H.stage k).IncomingSlab (H.time k) s) (eps : ℝ) (y : (H.stage k).Carrier) (t : ℝ) :
     (H.extendHorizon T hT S hS).toHistory.HistoryStrongNeck k G eps y t ↔
       H.toHistory.HistoryStrongNeck k G eps y t := by
-  refine (ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody
+  refine (EventData.ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody
     (H.extendHorizon T hT S hS).toHistory k G eps y t).trans (Iff.trans ?_
-      (ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody H.toHistory k G eps y t).symm)
+      (EventData.ObservedHistory.historyStrongNeck_iff_exists_strongNeckBody H.toHistory k G eps y t).symm)
   refine exists_congr fun first => exists_congr fun hle => ?_
-  exact ObservedHistory.strongNeckBody_congr H.toHistory k G eps y t first _ _ _ _
+  exact EventData.ObservedHistory.strongNeckBody_congr H.toHistory k G eps y t first _ _ _ _
     (H.backwardSurvivorDomain_extendHorizon T hT S hS first k hle) fun j hj hl x => by
       apply Subtype.ext
       let A := Classical.choice x.property
@@ -120,7 +125,7 @@ theorem eventSlabsStronglyCanonical_extendHorizon_iff (ε ε₁ C1 C2 qcan : ℝ
 theorem exists_slab_stronglyCanonicalBefore_extendHorizon_closedPrefix
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+    (hG : G.flow.metric (H.time (Fin.last H.eventCount)) =
       H.initialMetric (Fin.last H.eventCount)) {T : ℝ}
     (hat : H.time (Fin.last H.eventCount) < T) (hTs : T < s) {ε ε₁ C1 C2 qcan : ℝ}
     (hcan : H.StronglyCanonicalBefore (Fin.last H.eventCount) G ε ε₁ C1 C2 qcan s)
@@ -138,7 +143,7 @@ theorem exists_slab_stronglyCanonicalBefore_extendHorizon_closedPrefix
       (∀ τ ∈ Icc ((H.extendHorizon T (hend ▸ hat.le) (G.closedPrefix T hat hTs) hG).time
           ((H.extendHorizon T (hend ▸ hat.le) (G.closedPrefix T hat hTs) hG).toHistory.activeStage
             v)) (v : ℝ),
-        G'.flow.base.metric τ =
+        G'.flow.metric τ =
           (H.extendHorizon T (hend ▸ hat.le) (G.closedPrefix T hat hTs) hG).toHistory.stageMetric
             ((H.extendHorizon T (hend ▸ hat.le) (G.closedPrefix T hat hTs) hG).toHistory.activeStage
               v) τ) ∧
@@ -153,4 +158,4 @@ theorem exists_slab_stronglyCanonicalBefore_extendHorizon_closedPrefix
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

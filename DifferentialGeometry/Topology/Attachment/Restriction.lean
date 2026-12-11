@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ universe uA uB uX
 
 variable {A : Type uA} {B : Type uB} {X : Type uX}
 
-private def adjunctionRestrictionMap (i : A → B) (φ : A → X)
+def adjunctionRestrictionMap (i : A → B) (φ : A → X)
     (T : Set X) (hφT : ∀ a, φ a ∈ T) :
     AdjunctionSpace i (fun a => (⟨φ a, hφT a⟩ : T)) → AdjunctionSpace i φ :=
   Quot.lift (Sum.elim (adjunctionCell i φ) (fun x : T => adjunctionLower (i := i) φ x.val)) (by
@@ -18,7 +22,7 @@ private def adjunctionRestrictionMap (i : A → B) (φ : A → X)
     · exact adjunction_coherence i φ a
     · exact (adjunction_coherence i φ a).symm)
 
-private theorem adjunctionRestrictionMap_not_mem
+theorem adjunctionRestrictionMap_not_mem
     (i : A → B) (φ : A → X) (hi : Injective i)
     (T : Set X) (hφT : ∀ a, φ a ∈ T)
     (q : AdjunctionSpace i (fun a => (⟨φ a, hφT a⟩ : T))) :
@@ -36,7 +40,7 @@ private theorem adjunctionRestrictionMap_not_mem
       have hyx := Manifold.Attachment.adjunctionLower_injective i φ hi he
       exact hy (hyx.symm ▸ x.property)
 
-private theorem adjunctionRestrictionMap_injective
+theorem adjunctionRestrictionMap_injective
     (i : A → B) (φ : A → X) (hi : Injective i) (hφ : Injective φ)
     (T : Set X) (hφT : ∀ a, φ a ∈ T) :
     Injective (adjunctionRestrictionMap i φ T hφT) := by
@@ -73,7 +77,7 @@ private theorem adjunctionRestrictionMap_injective
           exact congrArg (adjunctionLower (i := i) (fun a => (⟨φ a, hφT a⟩ : T)))
             (Subtype.ext (Manifold.Attachment.adjunctionLower_injective i φ hi h))
 
-private def adjunctionRestrictionToSubtype
+def adjunctionRestrictionToSubtype
     (i : A → B) (φ : A → X) (hi : Injective i)
     (T : Set X) (hφT : ∀ a, φ a ∈ T) :
     AdjunctionSpace i (fun a => (⟨φ a, hφT a⟩ : T)) →
@@ -81,7 +85,7 @@ private def adjunctionRestrictionToSubtype
   fun q => ⟨adjunctionRestrictionMap i φ T hφT q,
     adjunctionRestrictionMap_not_mem i φ hi T hφT q⟩
 
-private theorem adjunctionRestrictionToSubtype_surjective
+theorem adjunctionRestrictionToSubtype_surjective
     (i : A → B) (φ : A → X) (hi : Injective i)
     (T : Set X) (hφT : ∀ a, φ a ∈ T) :
     Surjective (adjunctionRestrictionToSubtype i φ hi T hφT) := by
@@ -100,7 +104,7 @@ private theorem adjunctionRestrictionToSubtype_surjective
 
 variable [TopologicalSpace B] [TopologicalSpace X]
 
-private theorem continuous_adjunctionRestrictionToSubtype
+theorem continuous_adjunctionRestrictionToSubtype
     (i : A → B) (φ : A → X) (hi : Injective i)
     (T : Set X) (hφT : ∀ a, φ a ∈ T) :
     Continuous (adjunctionRestrictionToSubtype i φ hi T hφT) := by

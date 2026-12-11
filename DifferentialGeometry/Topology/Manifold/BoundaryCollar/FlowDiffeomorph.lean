@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowInverse
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ProductLift
-import Mathlib.Geometry.Manifold.Diffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowEmbedding
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.FlowInverse
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ProductLift
+
+public section
 
 open Set Function Filter Manifold Topology TopologicalSpace
 open scoped ContDiff
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Boundary.Manifold
 set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
@@ -29,17 +33,17 @@ theorem exists_boundary_flow_diffeomorph
     ∃ W : Opens M, (𝓡∂ (n + 1)).boundary M ⊆ W ∧
       ∃ Ω : Opens (BoundaryManifold (𝓡∂ (n + 1)) M × Icc (0 : ℝ) ε),
         (∀ p, (p, ⟨0, ⟨le_rfl, (Fact.out : (0 : ℝ) < ε).le⟩⟩) ∈ Ω) ∧
-        ∃ e : Diffeomorph ((HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
+        ∃ e : Diffeomorph ((DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))).prod (𝓡∂ 1))
           (𝓡∂ (n + 1)) Ω W ∞,
           ∀ q : Ω, (e q : M) = F ((q.val.1 : M), (q.val.2 : ℝ)) := by
   classical
   have hε : 0 < ε := Fact.out
   let I := 𝓡∂ (n + 1)
   let B := BoundaryManifold I M
-  let J := (HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
+  let J := (DifferentialGeometry.Geometry.Boundary.Model.HasSmoothBoundary.boundaryModel I).prod (𝓡∂ 1)
   let c : B × Icc (0 : ℝ) ε → M := fun q => F ((q.1 : M), (q.2 : ℝ))
   have hc : ContMDiff J I ∞ c := hF.comp_contMDiff
-    ((boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
+    ((DifferentialGeometry.Geometry.Boundary.Metric.boundaryInclusion_contMDiff (I := I) (M := M)).prodMap
       (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := ε)))
     (fun q => ⟨hKU q.1.2, q.2.2⟩)
   have hcinj : Injective c := boundary_flow_injective hV hKU hzero hcurve hi

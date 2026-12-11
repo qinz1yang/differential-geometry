@@ -3,11 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOutermostCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeSinglePolygonTraces
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellChartDisks
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
+public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeSinglePolygonTraces
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellChartDisks
+
+public section
 
 open Set Topology
 

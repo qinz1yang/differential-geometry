@@ -1,13 +1,17 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
-import DifferentialGeometry.Topology.MetricSpace.BalancedMidpoint
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+public import DifferentialGeometry.Topology.MetricSpace.BalancedMidpoint
+
+public section
 
 set_option autoImplicit false
 
 open Set Real Metric
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 theorem pi_sub_lt_comparisonAngleNegCurvature_of_balanced_excess
     {L s ν τ : ℝ} (hL : 0 < L) (hL1 : L ≤ 1) (hν : 0 < ν) (hνhalf : ν ≤ 1 / 2)
@@ -79,4 +83,4 @@ theorem exists_balanced_midpoint_with_comparison_angle
   · rw [dist_comm z x, dist_comm z y, ← heq]
     exact pi_sub_lt_comparisonAngleNegCurvature_of_balanced_excess hL hL1 hν hνhalf hτ hlo hup hbudget
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

@@ -3,17 +3,23 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
+module
 
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Operator.GradientPullback
-import DifferentialGeometry.Geometry.Operator.Hessian.MetricClosure
-import DifferentialGeometry.Geometry.Operator.Hessian.WarpedProduct
-import DifferentialGeometry.Geometry.Operator.Hessian.Collar
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
-import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+public import DifferentialGeometry.Geometry.Operator.Hessian.Collar
+public import DifferentialGeometry.Geometry.Operator.Hessian.MetricClosure
+public import DifferentialGeometry.Geometry.Operator.Hessian.WarpedProduct
+public import DifferentialGeometry.Geometry.Operator.Pullback
+public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+
+@[expose] public section
+
 
 set_option autoImplicit false
 noncomputable section
@@ -22,18 +28,13 @@ open Bundle Manifold Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.VectorField
 open scoped Manifold ContDiff
 
-
-
-open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Geometry.Hyperbolic GC.Endpoint
+open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Topology.ThreeManifold
 open scoped Topology
 
-namespace DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
-
+namespace DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
 section Model
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -44,10 +45,9 @@ private theorem smooth_warp : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞
     (fun r : ℝ => Real.exp (-r / 2)) :=
   Real.contDiff_exp.contMDiff.comp (contMDiff_id.neg.div_const 2)
 
-/-- The canonical signed model metric, constructed from the actual base metric. -/
 private def signedModelMetric (h : SmoothRiemannianMetric I M) :
     SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (M × ℝ) :=
-  Diffeomorph.pullbackMetricCross
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross
     ((euclideanMetric (E := ℝ)).warpedProduct h (fun r => Real.exp (-r / 2))
       smooth_warp (fun _ => Real.exp_pos _))
     (Diffeomorph.prodComm I 𝓘(ℝ) M ℝ ∞)
@@ -62,7 +62,7 @@ private theorem signedModelMetric_inner (h : SmoothRiemannianMetric I M)
     exact (mfderiv_prodMk mdifferentiableAt_snd mdifferentiableAt_fst).trans (by
       rw [mfderiv_snd, mfderiv_fst]
       rfl)
-  rw [signedModelMetric, Diffeomorph.pullbackMetricCross_inner, hd,
+  rw [signedModelMetric, DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner, hd,
     SmoothRiemannianMetric.warpedProduct_inner]
   change inner ℝ v.2 w.2 + Real.exp (-p.2 / 2) ^ 2 * h.inner p.1 v.1 w.1 = _
   rw [Real.inner_apply]
@@ -78,7 +78,6 @@ section ActualCollar
 variable (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
   (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)))
 
-/-- The literal signed source strip of the actual collar. -/
 private def sourceStrip : TopologicalSpace.Opens (Torus × ℝ) :=
   ⟨{p | p.2 ∈ Ioo (-d.radius) d.radius},
     isOpen_Ioo.preimage continuous_snd⟩
@@ -105,12 +104,10 @@ private def stripCoordinates :
       (fun q => q.2.property)
       ((contMDiff_fst.prodMk (contMDiff_subtype_val.comp contMDiff_snd)).contMDiffAt)
 
-/-- Same actual collar, expressed on the open subset of the signed cylinder. -/
 private def collarCoordinates :
     (sourceStrip H T i d) ≃ₘ⟮signedCollarModel, 𝓡 3⟯ d.neighborhood :=
   (stripCoordinates H T i d).trans d.toDiffeomorph
 
-/-- The actual ambient defining height is read from the inverse of that same collar. -/
 def collarHeight (q : d.neighborhood) : ℝ := (d.toDiffeomorph.symm q).2.val
 
 def collarRho (q : d.neighborhood) : ℝ := Real.exp (-collarHeight H T i d q) - 1
@@ -142,11 +139,10 @@ private theorem mem_closure_positiveStrip (p : sourceStrip H T i d) (hp : 0 ≤ 
   apply hopen.preimage_closure_subset_closure_preimage (s := Ioi (0 : ℝ))
   simpa only [closure_Ioi, mem_preimage, mem_Ici] using hp
 
-
 private abbrev TorusE := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
 private theorem halfSpaceOneLift_eq_halfPoint {r : ℝ} (hr : 0 ≤ r) :
-    halfSpaceOneLift r = halfPoint r hr := by
+    halfSpaceOneLift r = halfSpacePoint r hr := by
   apply Subtype.ext
   apply (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).injective
   change max r 0 = r
@@ -178,14 +174,12 @@ private theorem mfderiv_halfSpaceOneLift {r : ℝ} (hr : 0 < r) :
   exact congrArg (fun P : ℝ →L[ℝ] ℝ => P a) hD
 
 private def actualPullbackMetric : SmoothRiemannianMetric signedCollarModel (sourceStrip H T i d) :=
-  Diffeomorph.pullbackMetricCross (H.metric.restrictOpen d.neighborhood)
+  DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross (H.metric.restrictOpen d.neighborhood)
     (collarCoordinates H T i d)
 
-/-- The collar's actual metric formula is derived only on the genuine positive
-half-strip, from the original cusp map and the original cusp isometry. -/
 private theorem actualPullbackMetric_inner_pos
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp))
+      d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp))
     (p : sourceStrip H T i d) (hp : 0 < p.val.2)
     (v w : TangentSpace signedCollarModel p) :
     (actualPullbackMetric H T i d).inner p v w =
@@ -226,10 +220,16 @@ private theorem actualPullbackMetric_inner_pos
   have hA : A = B.comp R := by
     have hh : A = mfderiv signedCollarModel (𝓡 3)
         (fun q : sourceStrip H T i d => (T.cuspMap i ∘ L) q.val) p := hnear.mfderiv_eq
-    rw [DifferentialGeometry.mfderiv_restrict_open,
-      mfderiv_comp p.val ((T.cuspEmbedding i).contMDiff.mdifferentiable (by simp) _) hL,
-      hDL] at hh
-    exact hh
+    have hrestrict : (mfderiv signedCollarModel (𝓡 3)
+        (fun q : sourceStrip H T i d => (T.cuspMap i ∘ L) q.val) p :
+        TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3)) =
+        mfderiv signedCollarModel (𝓡 3) (T.cuspMap i ∘ L) p.val := by
+      rw [DifferentialGeometry.mfderiv_restrict_open]
+    exact hh.trans (hrestrict.trans
+      ((mfderiv_comp p.val
+        ((T.cuspEmbedding i).contMDiff.mdifferentiable (by simp) _) hL).trans
+        (congrArg (fun P : TorusE × ℝ →L[ℝ] TorusE × EuclideanSpace ℝ (Fin 1) =>
+          B.comp P) hDL)))
   have hΦ : (mfderiv signedCollarModel (𝓡 3) Φ p :
       TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3)) = A :=
     (DifferentialGeometry.mfderiv_subtypeVal_comp (U := d.neighborhood) Φ p).symm
@@ -239,10 +239,12 @@ private theorem actualPullbackMetric_inner_pos
   let v₀ : TorusE × ℝ := v
   let w₀ : TorusE × ℝ := w
   have hmetric : (actualPullbackMetric H T i d).inner p v w = C (A v₀) (A w₀) := by
-    rw [actualPullbackMetric, Diffeomorph.pullbackMetricCross_inner, hΦ]
-    change H.metric.inner (F p) (A v₀) (A w₀) = _
-    rw [hpF]
-    rfl
+    exact (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner
+      (H.metric.restrictOpen d.neighborhood) Φ p v w).trans
+      ((congrArg₂ (fun a b : EuclideanSpace ℝ (Fin 3) => H.metric.inner (F p) a b)
+        (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P v₀) hΦ)
+        (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P w₀) hΦ)).trans
+        (congrArg (fun q : H.Carrier => H.metric.inner q (A v₀) (A w₀)) hpF))
   have hisom : C (B (R v₀)) (B (R w₀)) =
       (T.cusp i).metric.inner (L p.val) (R v₀) (R w₀) :=
     T.cuspIsometry i (L p.val) (R v₀) (R w₀)
@@ -257,13 +259,15 @@ private theorem actualPullbackMetric_inner_pos
         change v₀.2 * w₀.2 + Real.exp (-max p.val.2 0) *
           (T.cusp i).torusMetric.inner p.val.1 v₀.1 w₀.1 = _
         rw [max_eq_left hp.le]
-  rw [hmetric, hA]
-  exact hisom.trans hformula
-
+  exact hmetric.trans
+    ((congrArg₂ (fun a b : EuclideanSpace ℝ (Fin 3) => C a b)
+      (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P v₀) hA)
+      (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P w₀) hA)).trans
+      (hisom.trans hformula))
 
 private theorem actualPullback_barrier_data
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp))
+      d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp))
     (p : sourceStrip H T i d) (hp : 0 ≤ p.val.2) :
     (∀ v w : TangentSpace signedCollarModel p,
       hessFun (actualPullbackMetric H T i d)
@@ -288,10 +292,11 @@ private theorem actualPullback_barrier_data
   have hcl := mem_closure_positiveStrip H T i d p hp
   have hzero := metricCovDeriv_eq_of_eqOn_open_closure h g g
     (positiveStrip H T i d) heq' p hcl 0
-  change Tensor0SBundle.metricTensorField h p = Tensor0SBundle.metricTensorField g p at hzero
+  change MetricCompatibility.Tensor.metricTensorField h p = MetricCompatibility.Tensor.metricTensorField g p at hzero
   have hpoint (v w : TangentSpace signedCollarModel p) : h.inner p v w = g.inner p v w := by
     have hvw := congrArg (fun A => A (fun j : Fin 2 => if j = 0 then v else w)) hzero
-    simpa [Tensor0SBundle.metricTensorField_apply] using hvw
+    simpa only [MetricCompatibility.Tensor.metricTensorField_apply, ite_true,
+      ite_eq_right (by decide : (1 : Fin 2) ≠ 0)] using hvw
   constructor
   · intro v w
     have hclose := hessFun_eq_of_metric_eqOn_open_closure g h
@@ -299,14 +304,13 @@ private theorem actualPullback_barrier_data
     have hres := hessFun_restrictOpen G U (⟨F, hF⟩ : C^∞⟮signedCollarModel, Torus × ℝ; ℝ⟯) p v w
     rw [DifferentialGeometry.mfderiv_subtype_val_apply,
       DifferentialGeometry.mfderiv_subtype_val_apply] at hres
-    have hmodel := Operator.ExponentialWarpedProduct.hess_exp_neg_height_sub_one
+    have hmodel := Operator.Hessian.hess_exp_neg_height_sub_one
       (T.cusp i).torusMetric G (signedModelMetric_inner (T.cusp i).torusMetric) p.val v w
-    have hh := hclose.trans (hres.trans hmodel)
-    change hessFun h f p v w = Real.exp (-p.val.2) / 2 * (g.inner p v w + v.2 * w.2) at hh
-    rw [← hpoint] at hh
-    exact hh
+    exact (hclose.trans (hres.trans hmodel)).trans
+      (congrArg (fun x : ℝ => Real.exp (-p.val.2) / 2 * (x + v.2 * w.2))
+        (hpoint v w).symm)
   · have hgrad : gradFun h f p = gradFun g f p := by
-      apply DifferentialGeometry.Geometry.Curvature.SmoothRiemannianMetric.eq_of_inner_eq_gen g
+      apply DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.eq_of_inner_eq g
       intro v
       calc
         g.inner p (gradFun h f p) v = h.inner p (gradFun h f p) v := (hpoint _ _).symm
@@ -315,54 +319,48 @@ private theorem actualPullback_barrier_data
     have hres := gradientFun_restrictOpen G U F p (hF.mdifferentiableAt (by simp))
     simp only [gradient_eq_gradFun, Curvature.restrictOpenTangentField_apply] at hres
     change h.inner p (gradFun h f p) (gradFun h f p) = _
-    rw [hgrad, hpoint]
-    change G.inner p.val (gradFun g f p) (gradFun g f p) = _
-    rw [hres]
-    exact Operator.ExponentialWarpedProduct.inner_grad_exp_neg_height_sub_one
-      (T.cusp i).torusMetric G (signedModelMetric_inner (T.cusp i).torusMetric) p.val
+    exact (congrArg₂ (fun v w : TangentSpace signedCollarModel p => h.inner p v w)
+      hgrad hgrad).trans ((hpoint _ _).trans
+        ((congrArg₂ (fun v w : TangentSpace signedCollarModel p.val =>
+          G.inner p.val v w) hres hres).trans
+          (Operator.Hessian.inner_grad_exp_neg_height_sub_one
+            (T.cusp i).torusMetric G
+            (signedModelMetric_inner (T.cusp i).torusMetric) p.val)))
 
-/-- The exact Hessian and gradient norm of the original cusp-height profile on
-the actual ambient collar, including the original boundary. The metric and
-function are those of the same collar; no halfspace Boundaryless instance is used. -/
-theorem actual_cusp_barrier_data
-    (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp))
-    (q : d.neighborhood) (hq : 0 ≤ collarHeight H T i d q) :
-    (∀ v w : TangentSpace (𝓡 3) q,
-      hessFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q v w =
-        Real.exp (-collarHeight H T i d q) / 2 *
-          ((H.metric.restrictOpen d.neighborhood).inner q v w +
-            mvfderiv (𝓡 3) (collarHeight H T i d) q v *
-              mvfderiv (𝓡 3) (collarHeight H T i d) q w)) ∧
-    normGradSqFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q =
-      Real.exp (-2 * collarHeight H T i d q) := by
-  let Φ := collarCoordinates H T i d
-  let g := H.metric.restrictOpen d.neighborhood
-  let h := actualPullbackMetric H T i d
-  let ρ : C^∞⟮𝓡 3, d.neighborhood; ℝ⟯ :=
-    ⟨collarRho H T i d, collarRho_smooth H T i d⟩
-  obtain ⟨p, rfl⟩ := Φ.surjective q
-  have hp : 0 ≤ p.val.2 := by
-    simpa only [Diffeomorph.coe_toEquiv, Φ, collarHeight_coordinates] using hq
-  obtain ⟨hhess, hnorm⟩ := actualPullback_barrier_data H T i d heq p hp
-  have hprofile : (ρ ∘ Φ) = (fun y : sourceStrip H T i d => Real.exp (-y.val.2) - 1) :=
-    funext (collarRho_coordinates H T i d)
-  have hheight : ((collarHeight H T i d) ∘ Φ) =
-      (fun y : sourceStrip H T i d => y.val.2) :=
-    funext (collarHeight_coordinates H T i d)
+private theorem actual_barrier_data_pullback
+    (g : SmoothRiemannianMetric (𝓡 3) d.neighborhood)
+    (Φ : (sourceStrip H T i d) ≃ₘ⟮signedCollarModel, 𝓡 3⟯ d.neighborhood)
+    (ρ : C^∞⟮𝓡 3, d.neighborhood; ℝ⟯) (height : d.neighborhood → ℝ)
+    (hheight_smooth : ContMDiff (𝓡 3) 𝓘(ℝ) ∞ height)
+    (hheight : (height ∘ Φ) = (fun y : sourceStrip H T i d => y.val.2))
+    (p : sourceStrip H T i d)
+    (hhess : ∀ a b : TangentSpace signedCollarModel p,
+      hessFun (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) (ρ ∘ Φ) p a b =
+        Real.exp (-p.val.2) / 2 *
+          ((DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ).inner p a b + a.2 * b.2))
+    (hnorm : normGradSqFun (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ) (ρ ∘ Φ) p =
+      Real.exp (-2 * p.val.2)) :
+    (∀ v w : TangentSpace (𝓡 3) (Φ p),
+      hessFun g ρ (Φ p) v w = Real.exp (-p.val.2) / 2 *
+        (g.inner (Φ p) v w + mvfderiv (𝓡 3) height (Φ p) v *
+          mvfderiv (𝓡 3) height (Φ p) w)) ∧
+    normGradSqFun g ρ (Φ p) = Real.exp (-2 * p.val.2) := by
+  let h := DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross g Φ
   have hdh (a : TangentSpace signedCollarModel p) :
-      mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p)
+      mvfderiv (𝓡 3) height (Φ p)
         (mfderiv signedCollarModel (𝓡 3) Φ p a) = a.2 := by
     have hc := mvfderiv_comp_apply p
-      ((collarHeight_smooth H T i d).mdifferentiableAt (by simp))
+      (hheight_smooth.mdifferentiableAt (by simp))
       (Φ.contMDiff.mdifferentiableAt (by simp)) a
-    rw [hheight] at hc
-    change mfderiv signedCollarModel 𝓘(ℝ)
-      (fun y : sourceStrip H T i d => y.val.2) p a =
-        mvfderiv (𝓡 3) (collarHeight H T i d) (Φ p)
-          (mfderiv signedCollarModel (𝓡 3) Φ p a) at hc
-    rw [DifferentialGeometry.mfderiv_restrict_open, mfderiv_snd] at hc
-    exact hc.symm
+    have hs : mvfderiv signedCollarModel
+        (fun y : sourceStrip H T i d => y.val.2) p a = a.2 := by
+      change mfderiv signedCollarModel 𝓘(ℝ)
+        (fun y : sourceStrip H T i d => y.val.2) p a = a.2
+      rw [DifferentialGeometry.mfderiv_restrict_open, mfderiv_snd]
+      rfl
+    exact hc.symm.trans ((congrArg
+      (fun f : sourceStrip H T i d → ℝ => mvfderiv signedCollarModel f p a)
+      hheight).trans hs)
   constructor
   · intro v w
     let L := Φ.mfderivToContinuousLinearEquiv (by simp) p
@@ -374,46 +372,74 @@ theorem actual_cusp_barrier_data
     have hb : mfderiv signedCollarModel (𝓡 3) Φ p b = w := by
       rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
       exact L.apply_symm_apply w
-    have hn := hessFun_pullbackCross g Φ ρ p a b
-    change hessFun h (ρ ∘ Φ) p a b = hessFun g ρ (Φ p)
-      (mfderiv signedCollarModel (𝓡 3) Φ p a)
-      (mfderiv signedCollarModel (𝓡 3) Φ p b) at hn
-    rw [hprofile, hhess a b, ha, hb] at hn
-    have hi := Diffeomorph.pullbackMetricCross_inner g Φ p a b
-    change h.inner p a b = _ at hi
-    rw [ha, hb] at hi
-    have hda := hdh a
-    have hdb := hdh b
-    rw [ha] at hda
-    rw [hb] at hdb
-    rw [hi, ← hda, ← hdb] at hn
-    simpa only [g, ρ, ContMDiffMap.coeFn_mk, Diffeomorph.coe_toEquiv, Φ,
-      collarHeight_coordinates] using hn.symm
-  · have hn := normGradSqFun_eq_of_pullback_inner h g Φ p
+    have hn : hessFun h (ρ ∘ Φ) p a b = hessFun g ρ (Φ p) v w :=
+      (hessFun_pullbackCross g Φ ρ p a b).trans
+        (congrArg₂ (fun x y : TangentSpace (𝓡 3) (Φ p) =>
+          hessFun g ρ (Φ p) x y) ha hb)
+    have hi : h.inner p a b = g.inner (Φ p) v w :=
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Φ p a b).trans
+        (congrArg₂ (fun x y : TangentSpace (𝓡 3) (Φ p) =>
+          g.inner (Φ p) x y) ha hb)
+    have hda : mvfderiv (𝓡 3) height (Φ p) v = a.2 :=
+      (congrArg (fun x : TangentSpace (𝓡 3) (Φ p) =>
+        mvfderiv (𝓡 3) height (Φ p) x) ha.symm).trans (hdh a)
+    have hdb : mvfderiv (𝓡 3) height (Φ p) w = b.2 :=
+      (congrArg (fun x : TangentSpace (𝓡 3) (Φ p) =>
+        mvfderiv (𝓡 3) height (Φ p) x) hb.symm).trans (hdh b)
+    have hdata := (hhess a b).trans
+        (congrArg₂ (fun x y : ℝ => Real.exp (-p.val.2) / 2 * (x + y)) hi
+          (congrArg₂ (fun x y : ℝ => x * y) hda.symm hdb.symm))
+    exact hn.symm.trans hdata
+  · have hn := normGradSqFun_comp_of_pullback_inner h g
       (Φ.contMDiff.mdifferentiableAt (by simp))
-      (Diffeomorph.pullbackMetricCross_inner g Φ p)
+      (DifferentialGeometry.Geometry.Metric.Pullback.Cross.Diffeomorph.pullbackMetricCross_inner g Φ p)
       (by
         rw [← Φ.mfderivToContinuousLinearEquiv_coe (by simp)]
         exact (Φ.mfderivToContinuousLinearEquiv (by simp) p).surjective)
-      ρ (ρ.contMDiff.mdifferentiableAt (by simp))
-    rw [hprofile, hnorm] at hn
-    simpa only [g, ρ, ContMDiffMap.coeFn_mk, Diffeomorph.coe_toEquiv, Φ,
-      collarHeight_coordinates] using hn.symm
+      (ρ.contMDiff.mdifferentiableAt (by simp))
+    exact hn.symm.trans hnorm
+
+theorem cusp_barrier_data
+    (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
+      d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp))
+    (q : d.neighborhood) (hq : 0 ≤ collarHeight H T i d q) :
+    (∀ v w : TangentSpace (𝓡 3) q,
+      hessFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q v w =
+        Real.exp (-collarHeight H T i d q) / 2 *
+          ((H.metric.restrictOpen d.neighborhood).inner q v w +
+            mvfderiv (𝓡 3) (collarHeight H T i d) q v *
+              mvfderiv (𝓡 3) (collarHeight H T i d) q w)) ∧
+    normGradSqFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q =
+      Real.exp (-2 * collarHeight H T i d q) := by
+  let Φ := collarCoordinates H T i d
+  let ρ : C^∞⟮𝓡 3, d.neighborhood; ℝ⟯ :=
+    ⟨collarRho H T i d, collarRho_smooth H T i d⟩
+  obtain ⟨p, rfl⟩ := Φ.surjective q
+  have hheightp : collarHeight H T i d (Φ p) = p.val.2 :=
+    collarHeight_coordinates H T i d p
+  have hp : 0 ≤ p.val.2 := hheightp ▸ hq
+  have hprofile : (ρ ∘ Φ) = (fun y : sourceStrip H T i d => Real.exp (-y.val.2) - 1) :=
+    funext (collarRho_coordinates H T i d)
+  have hpair := hprofile.symm ▸ actualPullback_barrier_data H T i d heq p hp
+  have hdata := actual_barrier_data_pullback H T i d
+    (H.metric.restrictOpen d.neighborhood) Φ ρ (collarHeight H T i d)
+    (collarHeight_smooth H T i d)
+    (funext (collarHeight_coordinates H T i d)) p hpair.1 hpair.2
+  rw [← hheightp] at hdata
+  exact hdata
 
 end ActualCollar
 
-/-- A genuine signed collar agreeing with the original cusp map is constructed
-from that map's actual smooth embedding, without any Hessian prerequisite. -/
-theorem exists_actual_cusp_signed_collar
+theorem exists_cusp_signed_collar
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (w : ℝ) (hw : 0 < w) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)),
       d.radius ≤ w ∧
       ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-        d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp) := by
+        d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp) := by
   let := halfClosedIntervalChartedSpace hw
   let := halfClosedInterval_isManifold hw
-  let e : Ico (0 : ℝ) w → EuclideanHalfSpace 1 := fun r => halfPoint r.val r.property.1
+  let e : Ico (0 : ℝ) w → EuclideanHalfSpace 1 := fun r => halfSpacePoint r.val r.property.1
   let j : Torus × Ico (0 : ℝ) w → CuspHalfSpace := Prod.map id e
   let c : Torus × Ico (0 : ℝ) w → H.Carrier := T.cuspMap i ∘ j
   have hval := isSmoothEmbedding_halfClosedInterval_inclusion hw
@@ -466,16 +492,13 @@ theorem exists_actual_cusp_signed_collar
   obtain ⟨d, hdwidth, hd⟩ := exists_smoothTwoSidedCollar_of_halfClosedInterval hw c hc hcinj hcderiv
   exact ⟨d, hdwidth, hd⟩
 
-
-/-- Actual cusp embeddings supply an actual ambient boundary defining function
-with the exact model Hessian and gradient norm on the nonnegative collar. -/
-theorem exists_actual_cusp_barrier
+theorem exists_cusp_barrier
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (w : ℝ) (hw : 0 < w) :
     ∃ d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)),
       d.radius ≤ w ∧
       (∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-        d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp)) ∧
+        d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp)) ∧
       ∀ q : d.neighborhood, 0 ≤ collarHeight H T i d q →
         (∀ v w : TangentSpace (𝓡 3) q,
           hessFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q v w =
@@ -485,53 +508,18 @@ theorem exists_actual_cusp_barrier
                   mvfderiv (𝓡 3) (collarHeight H T i d) q w)) ∧
         normGradSqFun (H.metric.restrictOpen d.neighborhood) (collarRho H T i d) q =
           Real.exp (-2 * collarHeight H T i d q) := by
-  obtain ⟨d, hdwidth, heq⟩ := exists_actual_cusp_signed_collar H T i w hw
-  exact ⟨d, hdwidth, heq, actual_cusp_barrier_data H T i d heq⟩
+  obtain ⟨d, hdwidth, heq⟩ := exists_cusp_signed_collar H T i w hw
+  exact ⟨d, hdwidth, heq, cusp_barrier_data H T i d heq⟩
 
-end DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
+end DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
-namespace DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
+namespace DifferentialGeometry.Geometry.Hyperbolic.Cusp
 
-private theorem isCompact_collar_height_band
-    (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
-    (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)))
-    (l u : ℝ) (hl : -d.radius < l) (hu : u < d.radius) :
-    IsCompact {q : d.neighborhood | collarHeight H T i d q ∈ Icc l u} := by
-  let Φ := collarCoordinates H T i d
-  let C : Set (Torus × ℝ) := univ ×ˢ Icc l u
-  let S : Set (sourceStrip H T i d) := Subtype.val ⁻¹' C
-  have hC : IsCompact C := isCompact_univ.prod isCompact_Icc
-  have hCrange : C ⊆ range (Subtype.val : sourceStrip H T i d → Torus × ℝ) := by
-    intro p hp
-    exact ⟨⟨p, hl.trans_le hp.2.1, hp.2.2.trans_lt hu⟩, rfl⟩
-  have hS : IsCompact S :=
-    _root_.Topology.IsInducing.subtypeVal.isCompact_preimage' hC hCrange
-  have himage := hS.image Φ.contMDiff.continuous
-  have heq : Φ '' S = {q : d.neighborhood | collarHeight H T i d q ∈ Icc l u} := by
-    ext q
-    constructor
-    · rintro ⟨p, hp, rfl⟩
-      change collarHeight H T i d (collarCoordinates H T i d p) ∈ Icc l u
-      rw [collarHeight_coordinates]
-      exact hp.2
-    · intro hq
-      obtain ⟨p, rfl⟩ := Φ.surjective q
-      refine ⟨p, ⟨mem_univ _, ?_⟩, rfl⟩
-      change collarHeight H T i d (collarCoordinates H T i d p) ∈ Icc l u at hq
-      rw [collarHeight_coordinates] at hq
-      exact hq
-  rw [heq] at himage
-  exact himage
-
-/-- The original cusp metric has one compact signed band and one positive
-metric-jet tolerance. Both are chosen from the same original collar before any
-perturbed metric or physical time is introduced. No model formula is used at
-negative heights. -/
 theorem exists_compact_cusp_hessian_margin
     (H : FiniteVolumeHyperbolicModel) (T : HyperbolicTruncation H) (i : Fin T.count)
     (d : SmoothTwoSidedCollar torusModel (𝓡 3) (fun s => T.cuspMap i (s, halfZero)))
     (heq : ∀ (p : Torus × symmetricOpenInterval d.radius) (hp : 0 ≤ p.2.val),
-      d.toFun p = T.cuspMap i (p.1, halfPoint p.2.val hp)) :
+      d.toFun p = T.cuspMap i (p.1, halfSpacePoint p.2.val hp)) :
     ∃ δ ε : ℝ, 0 < δ ∧ δ < d.radius ∧ 0 < ε ∧ ε ≤ 1 / 2 ∧
       let K : Set d.neighborhood := {q | |collarHeight H T i d q| ≤ δ}
       IsCompact K ∧ ∀ q ∈ K, ∀ v : TangentSpace (𝓡 3) q, v ≠ 0 →
@@ -553,7 +541,7 @@ theorem exists_compact_cusp_hessian_margin
     have hq : collarHeight H T i d q = 0 := by
       unfold collarHeight q
       rw [Diffeomorph.symm_apply_apply]
-    have hh := (actual_cusp_barrier_data H T i d heq q hq.ge).1 v v
+    have hh := (cusp_barrier_data H T i d heq q hq.ge).1 v v
     rw [hq, neg_zero, Real.exp_zero] at hh
     have hg : 0 < g.inner q v v := g.pos q v hv
     have hsq := mul_self_nonneg (mvfderiv (𝓡 3) (collarHeight H T i d) q v)
@@ -562,34 +550,14 @@ theorem exists_compact_cusp_hessian_margin
       1 / 2 * (g.inner q v v + mvfderiv (𝓡 3) (collarHeight H T i d) q v *
         mvfderiv (𝓡 3) (collarHeight H T i d) q v) at hh
     nlinarith
-  obtain ⟨δ, hδ, hδd, hband⟩ :=
-    exists_uniform_hessian_lower_bound_on_closed_band d g hρ (1 / 4) hboundary
+  obtain ⟨δ, ε, hδ, hδd, hεpos, hε, hKgen, hband⟩ :=
+    exists_uniform_hessian_margin_and_gradient_bound d g hρ (1 / 4) hboundary
   let K : Set d.neighborhood := {q | |collarHeight H T i d q| ≤ δ}
   have hK : IsCompact K := by
-    have hc := isCompact_collar_height_band H T i d (-δ) δ (neg_lt_neg hδd) hδd
-    simpa only [K, abs_le, mem_ofPred_eq, mem_Icc] using hc
-  have hgrad : Continuous (fun q => Real.sqrt (normGradSqFun g ρ q)) :=
-    Real.continuous_sqrt.comp (normGradSqFun_continuous g hρ)
-  obtain ⟨b, hb⟩ := hK.bddAbove_image hgrad.continuousOn
-  let L : ℝ := max b 1
-  have hL : 1 ≤ L := le_max_right _ _
-  have hLpos : 0 < L := lt_of_lt_of_le zero_lt_one hL
-  let ε : ℝ := 1 / (96 * L)
-  have hden : 0 < (96 : ℝ) * L := mul_pos (by norm_num) hLpos
-  have hεpos : 0 < ε := one_div_pos.mpr hden
-  have hε : ε ≤ 1 / 2 := (div_le_iff₀ hden).mpr (by nlinarith)
-  have hεL : 12 * ε * L = (1 / 8 : ℝ) := by
-    dsimp only [ε]
-    field_simp [ne_of_gt hLpos]
-    norm_num
+    dsimp only [K]
+    simpa only [collarHeight] using hKgen
   refine ⟨δ, ε, hδ, hδd, hεpos, hε, hK, ?_⟩
   intro q hq v hv
-  refine ⟨hband q hq v hv, ?_⟩
-  have hgradL : Real.sqrt (normGradSqFun g ρ q) ≤ L :=
-    (hb (mem_image_of_mem _ hq)).trans (le_max_left _ _)
-  have hbound : 12 * ε * Real.sqrt (normGradSqFun g ρ q) ≤ (1 / 8 : ℝ) := by
-    rw [← hεL]
-    exact mul_le_mul_of_nonneg_left hgradL (mul_nonneg (by norm_num) hεpos.le)
-  exact mul_le_mul_of_nonneg_right hbound (metric_inner_self_nonneg g q v)
+  exact hband q (by simpa only [K, collarHeight] using hq) v hv
 
-end DifferentialGeometry.Geometry.Hyperbolic.CuspConvexity
+end DifferentialGeometry.Geometry.Hyperbolic.Cusp

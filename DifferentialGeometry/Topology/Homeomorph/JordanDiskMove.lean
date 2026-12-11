@@ -3,9 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PlanarJordan.GraphApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskMove
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalJordan
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskMove
+public import DifferentialGeometry.Topology.PlanarJordan.GraphApproximation
+
+public section
 
 open Set Schoenflies
 open DifferentialGeometry.Topology.PlanarJordan
@@ -92,7 +95,7 @@ theorem exists_image_closed_region_eqOn_compl {C D U : Set Plane}
     ((hfront D hD).trans hDU)
   have him (e : Plane ≃ₜ Plane) (J : Set Plane) :
       e '' closure (inside J) = closure (inside (e '' J)) := by
-    rw [e.image_closure, image_inside]
+    rw [e.image_closure, image_inside_homeomorph]
   have hpres (e : Plane ≃ₜ Plane) (hfix : EqOn e id Uᶜ) : e '' U = U := by
     have h := e.image_compl Uᶜ
     simpa only [hfix.image_eq, image_id, compl_compl] using h

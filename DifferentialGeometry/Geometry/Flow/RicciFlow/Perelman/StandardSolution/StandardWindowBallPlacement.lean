@@ -1,35 +1,33 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+public import DifferentialGeometry.Geometry.Neck.StaticCap
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (I3)
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Neck.StaticCap
+open DifferentialGeometry.Topology.ThreeManifold.CapCore (ThreeSpaceModel)
 
 private theorem norm_le_of_edist_le {Λ c L : ℝ} (hΛ : 1 ≤ Λ) (hc : 1 ≤ c) (hL : 0 ≤ L)
-    (g : SmoothRiemannianMetric I3 (EuclideanSpace ℝ (Fin 3)))
-    (hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace I3 y),
-      StandardCap.metric.inner y v v ≤ Λ * g.inner y v v)
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (EuclideanSpace ℝ (Fin 3)))
+    (hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
+      DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ Λ * g.inner y v v)
     {z y : EuclideanSpace ℝ (Fin 3)}
-    (hzy : riemannianEDistOf (I := I3) g z y ≤ ENNReal.ofReal (Real.sqrt c * L)) :
+    (hzy : riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g z y ≤ ENNReal.ofReal (Real.sqrt c * L)) :
     ‖y‖ ≤ ‖z‖ + 2 * c * Λ * (L + 1) := by
   have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ
-  have hcap := edistOf_le_of_quad (I := I3) g StandardCap.metric hΛ0 hup z y
-  have htri := riemannianEDistOf_triangle (I := I3) StandardCap.metric 0 z y
-  rw [StandardCap.edist_zero, StandardCap.edist_zero] at htri
-  have hmul : riemannianEDistOf (I := I3) StandardCap.metric z y ≤
+  have hcap := edistOf_le_of_quad (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g DifferentialGeometry.Geometry.Neck.metric hΛ0 hup z y
+  have htri := riemannianEDistOf_triangle (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.metric 0 z y
+  rw [Geometry.Neck.StandardCap.edist_zero, Geometry.Neck.StandardCap.edist_zero] at htri
+  have hmul : riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) DifferentialGeometry.Geometry.Neck.metric z y ≤
       ENNReal.ofReal (Real.sqrt Λ * (Real.sqrt c * L)) := by
     refine hcap.trans ?_
     rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
@@ -51,26 +49,26 @@ private theorem norm_le_of_edist_le {Λ c L : ℝ} (hΛ : 1 ≤ Λ) (hc : 1 ≤ 
 theorem StandardSolution.exists_ball_placement {Θ : ℝ} (hΘ : Θ < 1) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →
       ∀ (L : ℝ) (z : EuclideanSpace ℝ (Fin 3)), 0 ≤ L →
-        IsCompact (riemannianClosedBallOf (I := I3) (Q.val.metric T) z L) ∧
-          ∀ y ∈ riemannianClosedBallOf (I := I3) (Q.val.metric T) z L,
+        IsCompact (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Q.val.metric T) z L) ∧
+          ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Q.val.metric T) z L,
             ‖y‖ ≤ ‖z‖ + Λ * (L + 1) := by
   set Θp := max Θ 0 with hΘp
   have hΘp0 : 0 ≤ Θp := le_max_right _ _
   have hΘp1 : Θp < 1 := max_lt hΘ zero_lt_one
   have hlt : ENNReal.ofReal Θp < uniformStandardLifetime := by
-    rw [uniformStandardLifetime_eq_one, ← ENNReal.ofReal_one]
+    rw [uniformStandardLifetime_eq_one, ← _root_.ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hΘp1
   obtain ⟨Λ, hΛ, hcmp⟩ := uniformStandardLifetime_metricComparison Θp hΘp0 hlt
   have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ
   refine ⟨2 * Λ, by linarith, ?_⟩
   intro Q T hT L z hL
   have hTp : T ∈ Icc 0 Θp := ⟨hT.1, hT.2.trans (le_max_left _ _)⟩
-  have hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace I3 y),
-      StandardCap.metric.inner y v v ≤ Λ * (Q.val.metric T).inner y v v := by
+  have hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
+      DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ Λ * (Q.val.metric T).inner y v v := by
     intro y v
     have h := ((hcmp Q T hTp).2 y v).1
     rwa [inv_mul_le_iff₀ hΛ0] at h
-  have hplace : ∀ y ∈ riemannianClosedBallOf (I := I3) (Q.val.metric T) z L,
+  have hplace : ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Q.val.metric T) z L,
       ‖y‖ ≤ ‖z‖ + 2 * Λ * (L + 1) := by
     intro y hy
     have h := norm_le_of_edist_le (c := 1) hΛ le_rfl hL (Q.val.metric T) hup
@@ -87,38 +85,38 @@ theorem StandardSolution.exists_window_ball_placement {Θ : ℝ} (hΘ : Θ < 1) 
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∀ (D L : ℝ) (z : standardCapWindow D), 0 ≤ L →
       ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < D + 1 →
       ∀ (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →
-      ∀ g : SmoothRiemannianMetric I3 (standardCapWindow D),
-        (∀ y (v : TangentSpace I3 y),
+      ∀ g : SmoothRiemannianMetric DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel (standardCapWindow D),
+        (∀ y (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
           (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner y v v ≤
             g.inner y v v) →
-        IsCompact (riemannianClosedBallOf (I := I3) g z L) ∧
-          ∀ y ∈ riemannianClosedBallOf (I := I3) g z L,
+        IsCompact (riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g z L) ∧
+          ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g z L,
             ‖(y : EuclideanSpace ℝ (Fin 3))‖ ≤ ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) := by
   set Θp := max Θ 0 with hΘp
   have hΘp0 : 0 ≤ Θp := le_max_right _ _
   have hΘp1 : Θp < 1 := max_lt hΘ zero_lt_one
   have hlt : ENNReal.ofReal Θp < uniformStandardLifetime := by
-    rw [uniformStandardLifetime_eq_one, ← ENNReal.ofReal_one]
+    rw [uniformStandardLifetime_eq_one, ← _root_.ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr hΘp1
   obtain ⟨Λ, hΛ, hcmp⟩ := uniformStandardLifetime_metricComparison Θp hΘp0 hlt
   have hΛ0 : 0 < Λ := zero_lt_one.trans_le hΛ
   refine ⟨4 * Λ, by linarith, ?_⟩
   intro D L z hL hroom Q T hT g hg
   have hTp : T ∈ Icc 0 Θp := ⟨hT.1, hT.2.trans (le_max_left _ _)⟩
-  have hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace I3 y),
-      StandardCap.metric.inner y v v ≤ Λ * (Q.val.metric T).inner y v v := by
+  have hup : ∀ (y : EuclideanSpace ℝ (Fin 3)) (v : TangentSpace DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel y),
+      DifferentialGeometry.Geometry.Neck.metric.inner y v v ≤ Λ * (Q.val.metric T).inner y v v := by
     intro y v
     have h := ((hcmp Q T hTp).2 y v).1
     rwa [inv_mul_le_iff₀ hΛ0] at h
-  have hplace : ∀ y ∈ riemannianClosedBallOf (I := I3) g z L,
+  have hplace : ∀ y ∈ riemannianClosedBallOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g z L,
       ‖(y : EuclideanSpace ℝ (Fin 3))‖ ≤ ‖(z : EuclideanSpace ℝ (Fin 3))‖ + 4 * Λ * (L + 1) := by
     intro y hy
-    have hrestr := edistOf_le_of_quad (I := I3) g
+    have hrestr := edistOf_le_of_quad (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) g
       ((Q.val.metric T).restrictOpen (standardCapWindow D)) (c := 2) (by norm_num)
       (fun w v => by linarith [hg w v]) z y
-    have hamb := riemannianEDistOf_le_restrictOpen (I := I3) (Q.val.metric T)
+    have hamb := riemannianEDistOf_le_restrictOpen (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Q.val.metric T)
       (standardCapWindow D) z y
-    have hzy : riemannianEDistOf (I := I3) (Q.val.metric T) (z : EuclideanSpace ℝ (Fin 3))
+    have hzy : riemannianEDistOf (I := DifferentialGeometry.Topology.ThreeManifold.CapCore.ThreeSpaceModel) (Q.val.metric T) (z : EuclideanSpace ℝ (Fin 3))
         (y : EuclideanSpace ℝ (Fin 3)) ≤ ENNReal.ofReal (Real.sqrt 2 * L) := by
       refine hamb.trans (hrestr.trans ?_)
       rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
@@ -147,4 +145,4 @@ theorem StandardSolution.exists_window_ball_placement {Θ : ℝ} (hΘ : Θ < 1) 
     exact isCompact_closedBall _ _
   exact hK.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _) hplace
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

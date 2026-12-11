@@ -1,26 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+module
 
-/-!
-# LFR14, metric convergence in the charts of the smooth carrier
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Overlap
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
 
-Blueprint LFR14 (master207A.tex:25869), step 4 ("`f_{i,a}^* g_i → g` in `C^{K-1}`"), transferred
-from the limit chart parametrizations `σ a` to the extended charts of the carrier `N`.
-
-* `chartCoeff_eqOn_bilinearComp_fderiv`: in the open overlap of an extended chart with a chart
-  parametrization `σ a`, the chart coefficients of `G` are the pullback of the `σ`-coefficients
-  `b a` along the coordinate change `τ = σ a⁻¹ ∘ chart⁻¹` (chain rule; germ equality).
-* `mapCPConvergenceOn_chartCoeff_of_limit_charts`: `C^{K-1}` convergence of the pulled-back
-  coefficients in every `σ a` implies the same convergence to `chartCoeff G x` in every extended
-  chart. The pieces are arbitrary compact subsets of the OPEN overlaps
-  `target ∩ chart⁻¹⁻¹ (σ a.target ∩ ball x k)`; on such an overlap the coordinate change is `C^K`,
-  its image has `σ`-image in the compact `closedBall x k` (common regularity tail), I-CHART
-  applies, and the identities hold on the open overlap, so the global iterated derivatives are
-  moved by `MapCPConvergenceOn.congr`.
--/
+public section
 
 set_option autoImplicit false
 
@@ -29,16 +14,12 @@ noncomputable section
 open Set Filter Metric
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite
 
-open Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
+open Bundle DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Chart coefficients through a chart parametrization.** If `G` has coefficients `b` in the
-chart parametrization `σ` (of order `K ≥ 1`), then on every open set `U` of the target of the
-extended chart at `x` on which `chart⁻¹` lands in the target of `σ`, the chart coefficients of `G`
-are `τ^* b` with `τ = σ⁻¹ ∘ chart⁻¹`, provided `τ` is differentiable on `U`. -/
 theorem chartCoeff_eqOn_bilinearComp_fderiv
     {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N]
     {K : ℕ} (hK : 1 ≤ K) {n : ℕ∞ω}
@@ -60,7 +41,6 @@ theorem chartCoeff_eqOn_bilinearComp_fderiv
   have hcu : c u ∈ σ.target := hUσ hu
   have hτu : τ u ∈ σ.source := σ.toPartialEquiv.map_target hcu
   have hστ : σ (τ u) = c u := σ.toPartialEquiv.right_inv hcu
-  -- `c = σ ∘ τ` near `u`
   have hgerm : c =ᶠ[𝓝 u] σ ∘ τ := by
     filter_upwards [hU.mem_nhds hu] with y hy
     exact (σ.toPartialEquiv.right_inv (hUσ hy)).symm
@@ -74,18 +54,11 @@ theorem chartCoeff_eqOn_bilinearComp_fderiv
     rintro y _ rfl v w
     rfl
   ext v w
-  rw [chartCoeff_apply, ContinuousLinearMap.bilinearComp_apply, ← hG (τ u) hτu]
+  rw [DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.chartCoeff_apply, ContinuousLinearMap.bilinearComp_apply, ← hG (τ u) hτu]
   change G.inner (c u) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c u v) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) c u w) = _
   rw [hd]
   exact key _ _ hστ.symm _ _
 
-/-- **Metric convergence in every extended chart (LFR14, clause (c3)).** Let `N` be proper, `σ a`
-chart parametrizations of order `K ≥ 1` whose targets cover `N`, `G` a `C^{K-1}` metric with
-coefficients `b a` in `σ a` (`C^{K-1}` on the sources), and `j i : N → Y i` partial
-diffeomorphisms of order `K` whose sources eventually contain every compact set and whose pulled
-back coefficients converge in `C^{K-1}` to `b a` on the compacts of every `σ a` source. Then on
-every compact subset of the target of every extended chart at `x`, the pulled-back coefficients of
-`g i` along `j i ∘ chart⁻¹` converge in `C^{K-1}` to `chartCoeff G x`. -/
 theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
     [FiniteDimensional ℝ E] {N : Type*} [MetricSpace N] [ProperSpace N] [ChartedSpace E N]
     [IsManifold 𝓘(ℝ, E) ∞ N] {K : ℕ} (hK : 1 ≤ K)
@@ -102,30 +75,28 @@ theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
     (j : ∀ i, PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (Y i) K)
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hconv : ∀ a (S : Set E), IsCompact S → S ⊆ (σ a).source →
-      MapCPConvergenceOn S (K - 1)
+      Analysis.Calculus.MapConvergence.MapCPConvergenceOn S (K - 1)
         (fun i => pullbackMetricCoefficients (g i) ((j i : N → Y i) ∘ σ a)) (b a))
     (x : N) {L : Set E} (hL : IsCompact L) (hLt : L ⊆ (extChartAt 𝓘(ℝ, E) x).target) :
-    MapCPConvergenceOn L (K - 1)
+    Analysis.Calculus.MapConvergence.MapCPConvergenceOn L (K - 1)
       (fun i => pullbackMetricCoefficients (g i)
         ((j i : N → Y i) ∘ (extChartAt 𝓘(ℝ, E) x).symm))
       (chartCoeff G x) := by
   have hKK : K - 1 + 1 = K := by omega
   have hKle : ((K : ℕ) : ℕ∞ω) ≤ ∞ := by exact_mod_cast le_top
   set c := (extChartAt 𝓘(ℝ, E) x).symm with hc
-  -- the open overlaps
   let U : α × ℕ → Set E := fun ak =>
     (extChartAt 𝓘(ℝ, E) x).target ∩ c ⁻¹' ((σ ak.1).target ∩ ball x (ak.2 : ℝ))
   have hUo : ∀ ak, IsOpen (U ak) := fun ak =>
     (continuousOn_extChartAt_symm x).isOpen_inter_preimage (isOpen_extChartAt_target x)
       ((σ ak.1).open_target.inter isOpen_ball)
-  refine GC.MetricGeometry.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
+  refine DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.mapCPConvergenceOn_of_isCompact_subset_sUnion (S := range U)
     (by rintro _ ⟨ak, rfl⟩; exact hUo ak) ?_ hL ?_
   · rintro _ ⟨⟨a, k⟩, rfl⟩ Q hQ hQU
     let τ : E → E := (σ a).symm ∘ c
     let V : Set E := (σ a).source ∩ σ a ⁻¹' ball x (k : ℝ)
     have hVo : IsOpen V := (σ a).toOpenPartialHomeomorph.isOpen_inter_preimage isOpen_ball
     have hcU : MapsTo c (U (a, k)) (σ a).target := fun u hu => hu.2.1
-    -- the coordinate change is `C^K` on the open overlap
     have hτK : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) K τ (U (a, k)) :=
       (σ a).symm.contMDiffOn.comp (((contMDiffOn_extChartAt_symm x).of_le hKle).mono
         inter_subset_left) hcU
@@ -140,7 +111,6 @@ theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
       change σ a ((σ a).symm (c u)) ∈ ball x (k : ℝ)
       rw [hr]
       exact hu.2.2
-    -- the common regularity tail, from the larger compact `closedBall x k`
     have hf : ∀ᶠ i in atTop,
         ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) (K - 1 + 1 : ℕ) ((j i : N → Y i) ∘ σ a) V := by
       filter_upwards [hexh _ (isCompact_closedBall x (k : ℝ))] with i hi
@@ -152,8 +122,7 @@ theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
       ((hb a).mono inter_subset_left) (fun S hS hSV => hconv a S hS (hSV.trans inter_subset_left))
       hQ hQU
     refine hmain.congr (hUo (a, k)) hQU (fun i u hu => ?_) ?_
-    · -- the maps agree on the open overlap, hence their coefficients agree there
-      have hgerm : ((j i : N → Y i) ∘ c) =ᶠ[𝓝 u] (((j i : N → Y i) ∘ σ a) ∘ τ) := by
+    · have hgerm : ((j i : N → Y i) ∘ c) =ᶠ[𝓝 u] (((j i : N → Y i) ∘ σ a) ∘ τ) := by
         filter_upwards [(hUo (a, k)).mem_nhds hu] with y hy
         have hr : σ a ((σ a).symm (c y)) = c y := (σ a).toPartialEquiv.right_inv hy.2.1
         change j i (c y) = j i (σ a ((σ a).symm (c y)))
@@ -166,4 +135,4 @@ theorem mapCPConvergenceOn_chartCoeff_of_limit_charts
     obtain ⟨k, hk⟩ := exists_nat_gt (dist (c u) x)
     exact ⟨U (a, k), ⟨(a, k), rfl⟩, hLt hu, ha, mem_ball.mpr hk⟩
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite

@@ -1,30 +1,34 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Backward.SurfaceHeat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceMetricEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceMetricEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Backward.SurfaceHeat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+
+public section
 
 noncomputable section
 open Set
-open DifferentialGeometry.Analysis.Parabolic DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Integral.DivergenceTheorem
 open scoped Manifold ContDiff
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem surface_scalar_eq_profile_of_terminal_constant
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2) {a b σ : ℝ} (hab : a < b) (hσ : 0 ≤ σ)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hterminal : ∀ x, S.scalar b x = σ) :
     ∀ t ∈ Icc a b, ∀ x, S.scalar t x = σ / (1 + σ * (b - t)) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let U := S.timeRestrict (RealTimeInterval.closed a b hab.le)
-  have hU : IsSolutionOn U := isSolutionOn_timeRestrict hS hcar hreg
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
+  let U := S
+  have hU : IsSolutionOn U (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) := isSolutionOn_timeRestrict hS hcar hreg
   let r := fun t : ℝ => σ / (1 + σ * (b - t))
   have hden (t : ℝ) (ht : t ≤ b) : 0 < 1 + σ * (b - t) := by
     have hh : 0 ≤ σ * (b - t) := mul_nonneg hσ (sub_nonneg.mpr ht)
@@ -49,21 +53,21 @@ theorem surface_scalar_eq_profile_of_terminal_constant
     exact ContMDiffOn.div₀ contMDiffOn_const hd (fun p hp => (hden p.1 hp.1.2.le).ne')
   let u := fun t x => U.scalar t x - r t
   let V := fun t x => U.scalar t x + r t
-  have hu : IsHeatPotOn (RealTimeInterval.closed a b hab.le) (flowG U) V u := by
+  have hu : IsHeatPotOn (Analysis.TimeInterval.RealTimeInterval.closed a b hab.le) (DifferentialGeometry.Geometry.Metric.Family.flowG U) V u := by
     refine ⟨(scalar_joint U hU).sub hrjoint,?_,?_,?_⟩
     · exact hU.scalarCont.sub (hrcont.comp continuousOn_fst (fun _ hp => hp.1))
     · intro t ht
       exact (scalarSmoothOfSolution U t).sub contMDiff_const
     · intro t ht x
-      have hd := (Perelman.KappaSolutions.surfaceScalar_hasDerivAt U hU hdim ht x).sub
+      have hd := (RicciFlow.DimensionTwo.surfaceScalar_hasDerivAt U hU hdim ht x).sub
         (hrderiv t ht.2.le)
-      have hlap : laplacianAt (flowG U) t (u t) x =
-          ΔG (U.family.metric t) ⟨U.scalar t, scalarSmoothOfSolution U t⟩ x := by
-        change laplacian (LeviCivita (U.family.metric t)) (U.family.metric t)
+      have hlap : Family.laplacianAt (DifferentialGeometry.Geometry.Metric.Family.flowG U) t (u t) x =
+          ΔG (U.metric t) ⟨U.scalar t, scalarSmoothOfSolution U t⟩ x := by
+        change laplacian (leviCivitaConnection (U.metric t)) (U.metric t)
           (fun y => U.scalar t y - r t) x = _
-        rw [laplacian_sub_const (LeviCivita (U.family.metric t)) (U.family.metric t)
+        rw [laplacian_sub_const (leviCivitaConnection (U.metric t)) (U.metric t)
           (r t) ((scalarSmoothOfSolution U t).mdifferentiable (by simp)) x]
-        exact laplacian_levi_eq (U.family.metric t) (scalarSmoothOfSolution U t) x
+        exact laplacian_levi_eq (U.metric t) (scalarSmoothOfSolution U t) x
       apply hd.congr_deriv
       rw [hlap]
       dsimp only [V,u]
@@ -77,27 +81,27 @@ theorem surface_scalar_eq_profile_of_terminal_constant
   intro t ht x
   exact sub_eq_zero.mp (hz t ht x)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow
 
-namespace DifferentialGeometry.PDE.RicciFlow
+namespace DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [CompactSpace M] {D : RealTimeInterval}
+  [T2Space M] [CompactSpace M] {D : Analysis.TimeInterval.RealTimeInterval}
 
 theorem surface_metric_eq_scale_of_terminal_scalar_constant
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M)) (hS : IsSolutionOn S D)
     (hdim : Module.finrank ℝ E = 2) {a b σ : ℝ} (hab : a < b) (hσ : 0 ≤ σ)
     (hcar : Icc a b ⊆ D.carrier) (hreg : Ioo a b ⊆ D.regular)
     (hterminal : ∀ x, S.scalar b x = σ) :
     ∀ t ∈ Icc a b, ∀ x (v w : TangentSpace I x),
-      (S.family.metric t).inner x v w =
-        (1 + σ * (b - t)) * (S.family.metric b).inner x v w := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+      (S.metric t).inner x v w =
+        (1 + σ * (b - t)) * (S.metric b).inner x v w := by
+  let _ : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   have hR := surface_scalar_eq_profile_of_terminal_constant S hS hdim hab hσ hcar hreg hterminal
   intro t ht x v w
-  let f := fun t => (S.family.metric t).inner x v w
+  let f := fun t => (S.metric t).inner x v w
   let den := fun t : ℝ => 1 + σ * (b - t)
   have hden (s : ℝ) (hs : s ≤ b) : 0 < den s := by
     dsimp only [den]
@@ -109,7 +113,7 @@ theorem surface_metric_eq_scale_of_terminal_scalar_constant
       (continuous_const.add (continuous_const.mul (continuous_const.sub continuous_id))).continuousOn
       (fun s hs => (hden s hs.2).ne')
   have hderiv (s : ℝ) (hs : s ∈ Ioo a b) : HasDerivAt ratio 0 s := by
-    have hd := Perelman.KappaSolutions.surfaceMetric_hasDerivAt S hS hdim (hreg hs) x v w
+    have hd := RicciFlow.DimensionTwo.surfaceMetric_hasDerivAt S hS hdim (hreg hs) x v w
     rw [hR s (Ioo_subset_Icc_self hs) x] at hd
     have hden' := (((hasDerivAt_const s b).sub (hasDerivAt_id s)).const_mul σ).const_add 1
     have hquot := hd.fun_div hden' (hden s hs.2.le).ne'
@@ -130,4 +134,4 @@ theorem surface_metric_eq_scale_of_terminal_scalar_constant
   simp only [sub_self,mul_zero,add_zero,div_one] at heq
   exact (div_eq_iff (hden t ht.2).ne').mp heq |>.trans (mul_comm _ _)
 
-end DifferentialGeometry.PDE.RicciFlow
+end DifferentialGeometry.RicciFlow

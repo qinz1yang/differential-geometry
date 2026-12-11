@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ChartConvergence
+
+public section
 
 noncomputable section
 open Bundle Filter Set
-open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open DifferentialGeometry.Geometry.Coordinates.Frame
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm
 
 variable {E H M P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H]
@@ -22,7 +26,7 @@ private theorem tensor02_norm_continuousOn_in_chart
       (fun q : P × E => A q.1 ((extChartAt I x).symm q.2)
         (fun j => chartBasisVecFiber (I := I) x (slots j) ((extChartAt I x).symm q.2)))
       (S ×ˢ V)) (r : ℕ) :
-    ContinuousOn (fun q : P × E => tensor02CovDerivNormWith r (A q.1) R R
+    ContinuousOn (fun q : P × E => Bounds.tensor02CovDerivNormWith r (A q.1) R R
       ((extChartAt I x).symm q.2)) (S ×ˢ V) := by
   apply continuousOn_iff_continuous_domRestrict.mpr
   apply continuous_iff_seqContinuous.mpr
@@ -31,13 +35,13 @@ private theorem tensor02_norm_continuousOn_in_chart
   have hp := continuous_fst.tendsto q₀.val |>.comp hval
   have hz := continuous_snd.tendsto q₀.val |>.comp hval
   have hconv (slots : Fin 2 → Fin (Module.finrank ℝ E)) :=
-    mapCInfConvergenceOnCompacts_of_tendsto_parameter
+    Analysis.Calculus.MapConvergence.mapCInfConvergenceOnCompacts_of_tendsto_parameter
       (G := fun p y => A p ((extChartAt I x).symm y)
         (fun j => chartBasisVecFiber (I := I) x (slots j) ((extChartAt I x).symm y)))
       hV (hA slots) (fun n => (q n).val.1) (fun n => (q n).property.1) q₀.property.1 hp
   exact tensor02_covariant_norm_tendsto_of_smooth_chart_convergence (fun _ => R) R
     (fun n => A (q n).val.1) (A q₀.val.1) x hV hVt
-    (fun _ _ => mapCInfConvergence_const _) hconv hz.isCompact_insert_range
+    (fun _ _ => Analysis.Calculus.MapConvergence.mapCInfConvergence_const _) hconv hz.isCompact_insert_range
     (by
       rintro y (rfl | ⟨n, rfl⟩)
       · exact q₀.property.2
@@ -54,7 +58,7 @@ theorem tensor02CovDerivNormWith_joint_continuousOn
         (fun q : P × E => A q.1 ((extChartAt I x).symm q.2)
           (fun j => chartBasisVecFiber (I := I) x (slots j) ((extChartAt I x).symm q.2)))
         (S ×ˢ V)) (r : ℕ) :
-    ContinuousOn (fun q : P × M => tensor02CovDerivNormWith r (A q.1) R R q.2)
+    ContinuousOn (fun q : P × M => Bounds.tensor02CovDerivNormWith r (A q.1) R R q.2)
       (S ×ˢ U) := by
   intro q hq
   obtain ⟨V, hV, hxV, hVt, hc⟩ := hlocal q.2 hq.2
@@ -75,4 +79,4 @@ theorem tensor02CovDerivNormWith_joint_continuousOn
   filter_upwards [hs] with w hw
   simp only [Function.comp_apply, (extChartAt I q.2).left_inv hw]
 
-end DifferentialGeometry.CheegerGromovCompactness
+end DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm

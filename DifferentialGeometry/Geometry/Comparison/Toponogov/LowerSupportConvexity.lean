@@ -1,26 +1,20 @@
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import Mathlib.Analysis.Convex.Slope
+
+public section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 open Set Filter
 open scoped Topology
-
-theorem second_deriv_nonpos_of_isLocalMax {f : ℝ → ℝ} {x : ℝ}
-    (hmax : IsLocalMax f x) (hc : ContinuousAt f x) : deriv (deriv f) x ≤ 0 := by
-  by_contra h
-  have hpos : 0 < deriv (deriv f) x := lt_of_not_ge h
-  have hmin : IsLocalMin f x := isLocalMin_of_deriv_deriv_pos hpos hmax.deriv_eq_zero hc
-  have heq : f =ᶠ[𝓝 x] fun _ => f x := by
-    filter_upwards [hmax, hmin] with y h1 h2
-    exact le_antisymm h1 h2
-  have hzero : deriv (deriv f) x = 0 := by
-    simpa only [deriv_const', deriv_const] using heq.deriv.deriv_eq
-  exact (ne_of_gt hpos) hzero
 
 theorem convexOn_of_lower_support {D : Set ℝ} {f : ℝ → ℝ}
     (hD : Convex ℝ D) (hf : ContinuousOn f D)
@@ -111,7 +105,7 @@ theorem convexOn_of_lower_support {D : Set ℝ} {f : ℝ → ℝ}
   have hphi_second : deriv (deriv phi) m = deriv (deriv psi) m + 2 * eta := by
     rw [hphi_deriv.deriv_eq]
     exact (hpsiSecond.hasDerivAt.add hPsecond).deriv
-  have hnonpos := second_deriv_nonpos_of_isLocalMax hphimax
+  have hnonpos := IsLocalMax.deriv_deriv_nonpos hphimax
     (hpsiC.continuousAt.add hPcont.continuousAt)
   rw [hphi_second] at hnonpos
   linarith

@@ -1,0 +1,54 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSplitDiskIntersection
+
+public section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+theorem CompactCutStep.dim_succ
+    {K K' : Geometry.SimplicialComplex ℝ E3}
+    {m l : CompactLabelOf K K'} (h : CompactCutStep m l) :
+    boundedDim l = boundedDim m + 1 := by
+  cases m <;> cases l <;> simp_all [CompactCutStep, boundedDim]
+
+section Frame
+
+variable {C : Set E3} {K K' : Geometry.SimplicialComplex ℝ E3}
+  {src srcBd : CompactLabelOf K K' → Set E3}
+
+theorem CompactCutFrame.srcBd_subset_src
+    (hcut : CompactCutFrame C K K' src srcBd)
+    (l : CompactLabelOf K K') : srcBd l ⊆ src l := by
+  obtain ⟨_, _, _, _, _, _, hcell, _⟩ := hcut
+  exact (hcell l).boundary_subset
+
+theorem CompactCutFrame.srcBd_eq_frontier_of_dim_three
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {l : CompactLabelOf K K'} (hl : boundedDim l = 3) :
+    srcBd l = frontier (src l) := by
+  obtain ⟨_, _, _, _, _, _, hcell, _⟩ := hcut
+  have h3 : IsPLCellOn 3 (src l) (srcBd l) := by simpa only [hl] using hcell l
+  exact h3.boundary_eq_frontier
+
+theorem CompactCutFrame.eq_of_src_eq
+    (hcut : CompactCutFrame C K K' src srcBd)
+    {l m : CompactLabelOf K K'} (h : src l = src m) : l = m := by
+  have hcut' := hcut
+  obtain ⟨_, _, _, _, _, _, hcell, _⟩ := hcut
+  have hm : IsPLCellOn (boundedDim m) (src l) (srcBd m) := h ▸ hcell m
+  have hdim : boundedDim l = boundedDim m := (hcell l).dim_eq hm
+  exact hcut'.eq_of_subset_of_dim_le (by rw [h]) (le_of_eq hdim.symm)
+
+end Frame
+
+end DifferentialGeometry.Topology.PiecewiseLinear

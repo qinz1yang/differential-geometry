@@ -1,14 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
-import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
-import DifferentialGeometry.Topology.LoopSpace.CoherentSmoothing
-import DifferentialGeometry.Topology.LoopSpace.RegularRepresentatives
+module
 
+public import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
+public import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
+public import DifferentialGeometry.Topology.LoopSpace.CoherentSmoothing
+public import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
 
-
-
-
-
-
+public section
 
 noncomputable section
 
@@ -22,8 +19,6 @@ variable {K E : Type*} [TopologicalSpace K] [CompactSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
-
-
 
 theorem exists_smooth_family_leastArea_approximation
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {n : ℕ}
@@ -71,7 +66,8 @@ theorem exists_smooth_family_leastArea_approximation
   let Sfun : K → regularContractibleLoop E M :=
     fun k => ⟨⟨S₀ k, (hs k).of_le (by exact_mod_cast le_top)⟩, hSn k⟩
   have hS : Continuous Sfun := by
-    apply (continuous_regularContractibleLoop_iff e he₁ _).mpr
+    apply (continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))).mpr
     rw [← finiteRegularLoopTopology_one e he]
     exact hCr n e he 1
   let S : C(K, regularContractibleLoop E M) := ⟨Sfun, hS⟩

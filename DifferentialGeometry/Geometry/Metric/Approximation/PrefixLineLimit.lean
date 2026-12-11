@@ -1,14 +1,18 @@
-import DifferentialGeometry.Topology.MetricSpace.FiniteFamilyIsometry
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Analysis.Normed.Group.Continuity
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+public import DifferentialGeometry.Topology.MetricSpace.FiniteFamilyIsometry
+
+public section
 
 open Set Filter Metric
 open scoped Topology
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric.Approximation
 
 variable {A : ℕ → Type*} [∀ i, MetricSpace (A i)]
 variable {Y ι : Type*} [MetricSpace Y] [ProperSpace Y] [Finite ι]
@@ -88,7 +92,7 @@ theorem exists_isometric_lines_of_signed_prefixes
   have hδε : Tendsto (fun i => Δ i + ε i) atTop (𝓝 0) := by
     simpa only [zero_add] using hΔzero.add hε
   obtain ⟨γ, φ, hγ, hγ0, hφ, huniform⟩ :=
-    exists_isometry_family_subsequence_of_local_distortion g hgbase hδε hd
+    DifferentialGeometry.Topology.MetricSpace.exists_isometry_family_subsequence_of_local_distortion g hgbase hδε hd
   refine ⟨γ, φ, hγ, hγ0, hφ, ?_⟩
   intro S η hη
   filter_upwards [Filter.eventually_all.mpr (fun j =>
@@ -101,4 +105,4 @@ theorem exists_isometric_lines_of_signed_prefixes
   rw [hg (φ i) j t (ht.trans hiR)] at hh
   exact hh
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric.Approximation

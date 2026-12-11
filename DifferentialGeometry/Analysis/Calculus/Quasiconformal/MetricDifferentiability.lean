@@ -2,8 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Calculus.Stepanov
-import Mathlib.MeasureTheory.Function.Jacobian
+module
+
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import DifferentialGeometry.Analysis.Calculus.Stepanov
+public import DifferentialGeometry.Analysis.Normed.LinearMap
+public import DifferentialGeometry.Topology.MetricSpace.Distortion
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,30 +34,6 @@ theorem HasGlobalDistortion.local {f : E → E} (hf : HasGlobalDistortion f) :
     HasLocalDistortion f := by
   obtain ⟨H, hH, hb⟩ := hf
   exact ⟨H, hH, fun x => ⟨1, zero_lt_one, fun y z _ _ hyz => hb x y z hyz⟩⟩
-
-theorem radius_comparison_pow_two {f : E → E} {H : ℝ} (hH : 0 < H)
-    (hf : ∀ x y z : E, dist y x ≤ dist z x →
-      dist (f y) (f x) ≤ H * dist (f z) (f x))
-    (k : ℕ) (x y z : E) (hyz : dist y x ≤ (2 : ℝ) ^ k * dist z x) :
-    dist (f y) (f x) ≤ ((H + 1) ^ k * H) * dist (f z) (f x) := by
-  induction k generalizing x y z with
-  | zero => simpa using hf x y z (by simpa using hyz)
-  | succ k ih =>
-    let p := midpoint ℝ x y
-    have hp : dist p x = dist y x / 2 := by
-      simp [p, dist_comm, div_eq_mul_inv, mul_comm]
-    have hmid : dist (f y) (f p) ≤ H * dist (f x) (f p) :=
-      hf p y x (by simp [p, dist_left_midpoint, dist_right_midpoint])
-    have hhalf : dist p x ≤ (2 : ℝ) ^ k * dist z x := by
-      rw [hp]
-      rw [pow_succ] at hyz
-      linarith
-    calc
-      _ ≤ dist (f y) (f p) + dist (f p) (f x) := dist_triangle _ _ _
-      _ ≤ (H + 1) * dist (f p) (f x) := by rw [dist_comm (f x) (f p)] at hmid; linarith
-      _ ≤ (H + 1) * (((H + 1) ^ k * H) * dist (f z) (f x)) :=
-        mul_le_mul_of_nonneg_left (ih x p z hhalf) (by positivity)
-      _ = _ := by rw [pow_succ]; ring
 
 theorem HasGlobalDistortion.conjugate {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -80,7 +62,7 @@ theorem HasGlobalDistortion.conjugate {W : Type*}
       _ ≤ _ := mul_le_mul_of_nonneg_right hk2 dist_nonneg
   change dist (e.symm (f (e y))) (e.symm (f (e x))) ≤
     (M * B * L + 1) * dist (e.symm (f (e z))) (e.symm (f (e x)))
-  have hb := radius_comparison_pow_two hH hcomp k (e x) (e y) (e z) he
+  have hb := dist_le_mul_dist_of_dist_le_two_pow_mul hH hcomp k (e x) (e y) (e z) he
   have hz' : dist (f (e z)) (f (e x)) ≤
       L * dist (e.symm (f (e z))) (e.symm (f (e x))) := by
     simpa only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply] using
@@ -98,7 +80,7 @@ theorem ball_subset_image_ball (f : E ≃ₜ E) {x : E} {r s : ℝ} (hr : 0 < r)
     ball (f x) s ⊆ f '' ball x r := by
   intro w hw
   refine ⟨f.symm w, ?_, f.apply_symm_apply w⟩
-  by_contra! hnot
+  by_contra hnot
   simp only [mem_ball, not_lt] at hnot
   let p : ℝ → E := fun t => f.symm (f x + t • (w - f x))
   have hp : Continuous p := f.symm.continuous.comp (by fun_prop)
@@ -228,21 +210,8 @@ theorem norm_derivative_comparison {f : E → E} {x : E} {A : E →L[ℝ] E}
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem zero_or_injective_of_norm_comparison (A : E →L[ℝ] E) (H : ℝ)
     (hcomp : ∀ v w : E, ‖v‖ ≤ ‖w‖ → ‖A v‖ ≤ H * ‖A w‖) :
-    A = 0 ∨ Function.Injective A := by
-  by_cases hi : Function.Injective A
-  · exact Or.inr hi
-  left
-  obtain ⟨u, v, huv, hne⟩ := Function.not_injective_iff.mp hi
-  have hw : u - v ≠ 0 := sub_ne_zero.mpr hne
-  have hwA : A (u - v) = 0 := by rw [map_sub, huv, sub_self]
-  have hwn : 0 < ‖u - v‖ := norm_pos_iff.mpr hw
-  ext z
-  have hn : ‖(‖z‖ / ‖u - v‖) • (u - v)‖ = ‖z‖ := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (div_nonneg (norm_nonneg _) hwn.le),
-      div_mul_cancel₀ _ hwn.ne']
-  have h := hcomp z ((‖z‖ / ‖u - v‖) • (u - v)) hn.ge
-  rw [map_smul, hwA, smul_zero, norm_zero, mul_zero] at h
-  exact norm_eq_zero.mp (le_antisymm h (norm_nonneg _))
+    A = 0 ∨ Function.Injective A :=
+  ContinuousLinearMap.eq_zero_or_injective_of_norm_le_mul_norm A H hcomp
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem derivative_zero_or_injective {f : E → E} (hf : HasLocalDistortion f)
@@ -250,7 +219,8 @@ theorem derivative_zero_or_injective {f : E → E} (hf : HasLocalDistortion f)
     A = 0 ∨ Function.Injective A := by
   obtain ⟨H, _, hlocal⟩ := hf
   obtain ⟨r, hr, hcomp⟩ := hlocal x
-  exact zero_or_injective_of_norm_comparison A H (norm_derivative_comparison hr hcomp hA)
+  exact ContinuousLinearMap.eq_zero_or_injective_of_norm_le_mul_norm A H
+    (norm_derivative_comparison hr hcomp hA)
 
 theorem image_zero_derivative_null [Nontrivial E] (f : E → E) :
     μ (f '' {x | DifferentiableAt ℝ f x ∧ fderiv ℝ f x = 0}) = 0 := by
@@ -262,16 +232,11 @@ theorem image_zero_derivative_null [Nontrivial E] (f : E → E) :
     change LinearMap.det (0 : E →ₗ[ℝ] E) = 0
     rw [LinearMap.det_zero, zero_pow (Module.finrank_pos (R := ℝ) (M := E)).ne']
 
-theorem image_null_of_differentiableAt {f : E → E} {s : Set E} (hs : μ s = 0)
-    (hf : ∀ x ∈ s, DifferentiableAt ℝ f x) : μ (f '' s) = 0 :=
-  addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero μ
-    (fun x hx => (hf x hx).differentiableWithinAt) hs
-
 theorem displacement_pow_le_imageMeasure [Nontrivial E] (f : E ≃ₜ E)
     {H : ℝ} (hH : 0 < H)
     (hf : ∀ x y z : E, dist y x ≤ dist z x →
       dist (f y) (f x) ≤ H * dist (f z) (f x))
-    (x y : E) {r : ℝ} (_hr : 0 < r) (hy : dist y x ≤ r) :
+    (x y : E) {r : ℝ} (hy : dist y x ≤ r) :
     dist (f y) (f x) ^ Module.finrank ℝ E ≤
       (H ^ Module.finrank ℝ E / (μ (ball (0 : E) 1)).toReal) *
         (imageMeasure μ f (closedBall x r)).toReal := by

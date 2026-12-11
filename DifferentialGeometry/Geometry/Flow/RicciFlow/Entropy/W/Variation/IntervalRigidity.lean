@@ -1,21 +1,23 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Rigidity
-import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalConstancy
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalConstancy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Rigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 
-open DifferentialGeometry.Tensor.RSTensor
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open DifferentialGeometry.Geometry.Connection
-namespace DifferentialGeometry.PDE.RicciFlow.Entropy
+namespace DifferentialGeometry.RicciFlow.Entropy
 
 noncomputable section
 
-open Bundle Filter MeasureTheory DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter MeasureTheory
 
-open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
@@ -24,19 +26,6 @@ section Along
 variable {M : Type*} [MeasurableSpace M]
 variable {mu : Real -> Measure M} {n : Nat} {tau : Real -> Real}
 variable {scalarCurvature gradPotentialNormSq potential : Real -> M -> Real}
-
-theorem wFunctionalAlong_eq_of_hasFirstVariationAt_zero_on_Icc
-    {a b : Real} (hab : a ≤ b)
-    (hcont : ContinuousOn
-      (wFunctionalAlong mu n tau scalarCurvature gradPotentialNormSq potential)
-      (Set.Icc a b))
-    (hzero : ∀ s ∈ Set.Ioo a b,
-      WEntropyHasFirstVariationAt mu n tau scalarCurvature gradPotentialNormSq
-        potential s 0) :
-    ∀ s ∈ Set.Icc a b,
-      wFunctionalAlong mu n tau scalarCurvature gradPotentialNormSq potential s =
-        wFunctionalAlong mu n tau scalarCurvature gradPotentialNormSq potential a :=
-  DifferentialGeometry.eq_of_hasDerivAt_zero_on_Icc hab hcont hzero
 
 end Along
 
@@ -49,18 +38,17 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceIntervalRigidity : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem wFunctionalAlong_eq_of_firstVariation_eq_zero_on_Icc
     [I.Boundaryless] [CompactSpace M]
-    {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    {D Dr : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T)
       (fun r x =>
         (conjCoeff (I := I) (M := M) S (T - r) : M -> Real) x) u)
     (hpos : ∀ r : Real, r ∈ Dr.regular ∩ Set.Ioi (0 : Real) ->
@@ -69,7 +57,7 @@ theorem wFunctionalAlong_eq_of_firstVariation_eq_zero_on_Icc
     (hreg : Set.Icc a b ⊆ Dr.regular)
     (hD : ∀ r ∈ Set.Icc a b, T - r ∈ D.regular) :
     let n := Module.finrank Real E
-    let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+    let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
     let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
     let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
     let q : Real -> M -> Real := fun r x =>
@@ -91,7 +79,7 @@ theorem wFunctionalAlong_eq_of_firstVariation_eq_zero_on_Icc
   dsimp only
   intro hzero
   let n := Module.finrank Real E
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
   let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
   let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
   let q : Real -> M -> Real := fun r x =>
@@ -116,12 +104,12 @@ theorem wFunctionalAlong_eq_of_firstVariation_eq_zero_on_Icc
 
 theorem wEntropy_soliton_equation_on_Ioo_of_firstVariation_eq_zero
     [I.Boundaryless] [CompactSpace M]
-    {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    {D Dr : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T)
       (fun r x =>
         (conjCoeff (I := I) (M := M) S (T - r) : M -> Real) x) u)
     (hpos : ∀ r : Real, r ∈ Dr.regular ∩ Set.Ioi (0 : Real) ->
@@ -130,7 +118,7 @@ theorem wEntropy_soliton_equation_on_Ioo_of_firstVariation_eq_zero
     (hreg : Set.Ioo a b ⊆ Dr.regular)
     (hD : ∀ r ∈ Set.Ioo a b, T - r ∈ D.regular) :
     let n := Module.finrank Real E
-    let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+    let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
     let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
     let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
     let q : Real -> M -> Real := fun r x =>
@@ -159,7 +147,7 @@ theorem wEntropy_soliton_equation_on_Ioo_of_firstVariation_eq_zero
   dsimp only
   intro hzero s hs x
   let n := Module.finrank Real E
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
   let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
   let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
   let q : Real -> M -> Real := fun r x =>
@@ -172,12 +160,12 @@ theorem wEntropy_soliton_equation_on_Ioo_of_firstVariation_eq_zero
 
 theorem wFunctionalAlong_eq_iff_soliton_equation_on_Ioo
     [I.Boundaryless] [CompactSpace M]
-    {D Dr : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
+    {D Dr : Analysis.TimeInterval.RealTimeInterval}
+    (S : DifferentialGeometry.Geometry.Metric.SolutionBasic.SolutionFamily (I := I) (M := M))
+    (hS : IsSolutionOn (I := I) S D) (T : Real)
     (u : Real -> M -> Real)
     (hu : DifferentialGeometry.Analysis.Parabolic.IsHeatPotOn Dr
-      (reverseFamily (I := I) (M := M) (flowG (I := I) S) T)
+      (reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T)
       (fun r x =>
         (conjCoeff (I := I) (M := M) S (T - r) : M -> Real) x) u)
     (hpos : ∀ r : Real, r ∈ Dr.regular ∩ Set.Ioi (0 : Real) ->
@@ -186,7 +174,7 @@ theorem wFunctionalAlong_eq_iff_soliton_equation_on_Ioo
     (hreg : Set.Icc a b ⊆ Dr.regular)
     (hD : ∀ r ∈ Set.Icc a b, T - r ∈ D.regular) :
     let n := Module.finrank Real E
-    let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+    let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
     let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
     let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
     let q : Real -> M -> Real := fun r x =>
@@ -219,7 +207,7 @@ theorem wFunctionalAlong_eq_iff_soliton_equation_on_Ioo
   classical
   dsimp only
   let n := Module.finrank Real E
-  let G := reverseFamily (I := I) (M := M) (flowG (I := I) S) T
+  let G := reverseFamily (I := I) (M := M) (DifferentialGeometry.Geometry.Metric.Family.flowG (I := I) S) T
   let f : Real -> M -> Real := fun r => perelmanPotential n r (u r)
   let R : Real -> M -> Real := fun r x => S.scalar (T - r) x
   let q : Real -> M -> Real := fun r x =>
@@ -254,4 +242,4 @@ theorem wFunctionalAlong_eq_iff_soliton_equation_on_Ioo
 
 end
 
-end DifferentialGeometry.PDE.RicciFlow.Entropy
+end DifferentialGeometry.RicciFlow.Entropy

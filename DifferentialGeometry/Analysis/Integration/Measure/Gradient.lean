@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
-import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
-import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
-import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
+public import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
+public import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
+public import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+public import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +17,7 @@ open scoped Manifold ContDiff BigOperators Topology
 
 namespace DifferentialGeometry.Analysis
 
-open Geometry.Operator Tensor.Coordinates
+open Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -27,49 +30,8 @@ variable [LindelofSpace M]
 
 theorem measurable_inner_gradFun
     (g : SmoothRiemannianMetric I M) (f h : M → ℝ) :
-    Measurable (fun x => g.inner x (gradFun g f x) (gradFun g h x)) := by
-  borelize E
-  have hlocal (α : M) : Measurable (fun x : (chartAt H α).source =>
-      g.inner x (gradFun g f x) (gradFun g h x)) := by
-    have hc : Measurable (fun x : (chartAt H α).source => extChartAt I α x) :=
-      by
-        have hh := continuousOn_extChartAt (I := I) α
-        rw [extChartAt_source_eq_chartAt_source] at hh
-        exact hh.domRestrict.measurable
-    have hp (u : M → ℝ) (i : Fin (Module.finrank ℝ E)) :
-        Measurable (fun x : (chartAt H α).source =>
-          partialDeriv (E := E) i (scalarOnE (I := I) α u) (extChartAt I α x)) :=
-      (measurable_fderiv_apply_const ℝ (scalarOnE (I := I) α u) (chartModelBasis E i)).comp hc
-    have hg (i j : Fin (Module.finrank ℝ E)) :
-        Measurable (fun x : (chartAt H α).source => chartInvGramMatrix (I := I) g α x i j) := by
-      have hh := (chartInvGramMatrix_entry_contMDiffOn g α i j).continuousOn
-      rw [trivializationAt_baseSet_eq_chartAt_source] at hh
-      exact hh.domRestrict.measurable
-    have heq (x : (chartAt H α).source) := inner_gradFun_eq_chartInvGram_sum g α f h
-      (by simpa only [trivializationAt_baseSet_eq_chartAt_source] using x.property)
-      (by rw [(isOpen_extChartAt_target (I := I) α).interior_eq]
-          exact (extChartAt I α).map_source (by simpa only [extChartAt_source_eq_chartAt_source] using x.property))
-    simp_rw [heq]
-    exact Finset.measurable_sum _ fun i _ => Finset.measurable_sum _ fun j _ =>
-      ((hg i j).mul (hp f i)).mul (hp h j)
-  obtain ⟨s, hs, hcover⟩ := countable_cover_nhds (fun x : M => chart_source_mem_nhds H x)
-  let _ := hs.toEncodable
-  intro B hB
-  have heq : (fun x => g.inner x (gradFun g f x) (gradFun g h x)) ⁻¹' B =
-      ⋃ α : s, Subtype.val '' ((fun x : (chartAt H (α : M)).source =>
-        g.inner x (gradFun g f x) (gradFun g h x)) ⁻¹' B) := by
-    ext x
-    constructor
-    · intro hx
-      have hc : x ∈ ⋃ α ∈ s, (chartAt H α).source := by rw [hcover]; trivial
-      obtain ⟨α, hα, hxα⟩ := mem_iUnion₂.mp hc
-      exact mem_iUnion.mpr ⟨⟨α, hα⟩, ⟨x, hxα⟩, hx, rfl⟩
-    · intro hx
-      obtain ⟨α, y, hy, rfl⟩ := mem_iUnion.mp hx
-      exact hy
-  rw [heq]
-  exact MeasurableSet.iUnion fun α : s =>
-    ((chartAt H (α : M)).open_source.measurableSet).subtype_image (hlocal α hB)
+    Measurable (fun x => g.inner x (gradFun g f x) (gradFun g h x)) :=
+  Integration.Measure.measurable_inner_gradientFun g f h
 
 end Static
 
@@ -81,7 +43,7 @@ variable [SecondCountableTopology M]
 private theorem measurable_inner_gradFun_with_param_on_chart
     (g : P → SmoothRiemannianMetric I M)
     (hgram : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
-      ContinuousOn (fun p : P × M => chartGramMatrix (I := I) (g p.1) α p.2 i j)
+      ContinuousOn (fun p : P × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) α p.2 i j)
         (univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet))
     (α : M) {f h : P → M → ℝ} (hf : Continuous f.uncurry) (hh : Continuous h.uncurry) :
     Measurable (fun p : P × (chartAt H α).source =>
@@ -100,13 +62,13 @@ private theorem measurable_inner_gradFun_with_param_on_chart
     have huc : ContinuousOn (fun p : P × E => scalarOnE (I := I) α (u p.1) p.2)
         (univ ×ˢ (extChartAt I α).target) :=
       hu.comp_continuousOn (continuousOn_fst.prodMk
-        ((continuousOn_extChartAt_symm (I := I) α).comp continuousOn_snd fun _ hz => hz.2))
+        ((continuousOn_extChartAt_symm (I := I) α).comp continuousOn_snd fun _ hz => by exact hz.2))
     have hm := measurable_fderiv_with_param_of_continuousOn (f := fun p => scalarOnE (I := I) α (u p)) (isOpen_extChartAt_target (I := I) α) huc
     exact (ContinuousLinearMap.measurable_apply (chartModelBasis E i)).comp
       (hm.comp (measurable_fst.prodMk
         (((hc.subtype_mk (h := htarget)).comp measurable_snd))))
   let A : P × (chartAt H α).source → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun p => chartGramMatrix (I := I) (g p.1) α p.2
+    fun p => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) α p.2
   have hA : Continuous A := by
     apply continuous_pi
     intro i
@@ -116,7 +78,7 @@ private theorem measurable_inner_gradFun_with_param_on_chart
       (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
       (fun p => ⟨mem_univ _, by simpa only [trivializationAt_baseSet_eq_chartAt_source, Function.comp_apply] using p.2.property⟩)
   have hdet (p : P × (chartAt H α).source) : (A p).det ≠ 0 :=
-    ne_of_gt (chartGramMatrix_det_pos (g p.1) α
+    ne_of_gt (DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix_det_pos (g p.1) α
       (by simpa only [trivializationAt_baseSet_eq_chartAt_source] using p.2.property))
   have hg (i j : Fin (Module.finrank ℝ E)) :
       Measurable (fun p : P × (chartAt H α).source => chartInvGramMatrix (I := I) (g p.1) α p.2 i j) := by
@@ -142,13 +104,13 @@ theorem measurable_inner_gradFun_with_param
   classical
   borelize E
   have hgram (α : M) (i j : Fin (Module.finrank ℝ E)) :
-      ContinuousOn (fun p : P × M => chartGramMatrix (I := I) (g p.1) α p.2 i j)
+      ContinuousOn (fun p : P × M => DifferentialGeometry.Geometry.Metric.Coordinates.chartGramMatrix (I := I) (g p.1) α p.2 i j)
         (univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
     have hsnd : ContinuousOn (Prod.snd : P × M → M)
         (univ ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := continuousOn_snd
-    have hv := (chartBasisVec_contMDiffOn (I := I) α i).continuousOn.comp
+    have hv := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α i).continuousOn.comp
       hsnd (fun p hp => hp.2)
-    have hw := (chartBasisVec_contMDiffOn (I := I) α j).continuousOn.comp
+    have hw := (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVec_contMDiffOn (I := I) α j).continuousOn.comp
       hsnd (fun p hp => hp.2)
     have happ := hg.continuousOn.clm_bundle_apply₂
       (F₁ := E) (F₂ := E) (F₃ := ℝ)
@@ -186,7 +148,7 @@ end Parameter
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis
-open Geometry.Operator Tensor.Coordinates Integral.DivergenceTheorem
+open Geometry.Operator DifferentialGeometry.Analysis.Multilinear.Coordinates DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -230,14 +192,14 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-open Integral.Measure in
+open DifferentialGeometry.Analysis.Integration.Measure.Chart in
 theorem integral_inner_gradFun_eq_integral_chartDensity
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) (u h : M → ℝ)
     (hu : LocallyLipschitzOn (extChartAt I α).target (scalarOnE (I := I) α u))
     (hc : HasCompactSupport h) (hs : tsupport h ⊆ (chartAt H α).source) :
     (∫ x, g.inner x (gradFun g u x) (gradFun g h x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) g) =
+      ∂Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) =
     ∫ y in (extChartAt I α).target, chartDensityOnE g α y *
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         chartInvGramOnE g α i j y *
@@ -257,7 +219,7 @@ theorem integral_inner_gradFun_eq_integral_chartDensity
   have hfc : HasCompactSupport f := hc.of_isClosed_subset (isClosed_tsupport f) hfs
   have hfm : AEStronglyMeasurable f (chartLocalMeasure g α) :=
     (measurable_inner_gradFun g u h).aestronglyMeasurable
-  rw [integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
+  rw [Integration.Measure.integral_riemannianVolumeMeasure_eq_chartDensity_of_tsupport_subset
     g α hfc (hfs.trans hs) hfm]
   apply integral_congr_ae
   filter_upwards [ae_inner_gradFun_eq_chartInvGram_lineDeriv g α u h hu (modelHaar (E := E))]
@@ -265,7 +227,7 @@ theorem integral_inner_gradFun_eq_integral_chartDensity
   change chartDensityOnE g α y * f ((extChartAt I α).symm y) = _
   rw [show f ((extChartAt I α).symm y) = _ from hy]
 
-open Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
 
 omit [I.Boundaryless] in
 private theorem integrable_chart_iff
@@ -277,16 +239,16 @@ private theorem integrable_chart_iff
   let μ := (modelHaar (E := E)).restrict (extChartAt I α).target
   let w : E → ENNReal := fun y => ENNReal.ofReal (chartDensityOnE g α y)
   have hmap : AEMeasurable (extChartAt I α).symm (μ.withDensity w) :=
-    (aemeasurable_extChartAt_symm_restrict_target (I := I) α).mono_ac
+    (Integration.Measure.Riemannian.aemeasurable_extChartAt_symm_restrict_target (I := I) α).mono_ac
       (withDensity_absolutelyContinuous μ w)
   change Integrable f (Measure.map (extChartAt I α).symm (μ.withDensity w)) ↔ _
   have hf' : AEStronglyMeasurable f (Measure.map (extChartAt I α).symm (μ.withDensity w)) := hf
   refine (integrable_map_measure hf' hmap).trans ?_
-  have hw : AEMeasurable w μ := aemeasurable_chartDensity_symm_pullback (I := I) g α
+  have hw : AEMeasurable w μ := Integration.Measure.Riemannian.aemeasurable_chartDensity_symm_pullback (I := I) g α
   rw [integrable_withDensity_iff_integrable_smul₀' hw
     (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]
   apply integrable_congr
-  filter_upwards [ae_restrict_mem (measurableSet_extChartAt_target (I := I) α)] with y hy
+  filter_upwards [ae_restrict_mem (Integration.Measure.Riemannian.measurableSet_extChartAt_target (I := I) α)] with y hy
   have hsrc : (extChartAt I α).symm y ∈ (chartAt H α).source := by
     simpa only [extChartAt_source_eq_chartAt_source] using (extChartAt I α).map_target hy
   dsimp only [w, Function.comp_apply]
@@ -301,7 +263,7 @@ theorem integrable_inner_gradFun_of_locallyLipschitzOn_chart
     (hh : LocallyLipschitzOn (extChartAt I α).target (scalarOnE (I := I) α h))
     (hc : HasCompactSupport h) (hs : tsupport h ⊆ (chartAt H α).source) :
     Integrable (fun x => g.inner x (gradFun g u x) (gradFun g h x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
+      (Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   let f : M → ℝ := fun x => g.inner x (gradFun g u x) (gradFun g h x)
   have hfs : tsupport f ⊆ tsupport h := by
@@ -361,8 +323,8 @@ theorem integrable_inner_gradFun_of_locallyLipschitzOn_chart
     intro j _
     ring
   apply (integrableOn_iff_integrable_of_support_subset (subset_tsupport f)).mp
-  change Integrable f ((riemannianVolumeMeasure (I := I) (M := M) g).restrict (tsupport f))
-  rw [riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict g α hfc (hfs.trans hs)]
+  change Integrable f ((Integration.Measure.Riemannian.riemannianVolumeMeasure (I := I) (M := M) g).restrict (tsupport f))
+  rw [Integration.Measure.riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict g α hfc (hfs.trans hs)]
   exact hchart.integrableOn
 
 end DifferentialGeometry.Analysis

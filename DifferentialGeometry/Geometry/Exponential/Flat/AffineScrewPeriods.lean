@@ -1,17 +1,15 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
-import Mathlib.GroupTheory.Torsion
+module
 
-/-!
-Actual powers of a Euclidean screw motion translate its constructed axis. Freeness excludes
-finite-order nonidentity elements. A positive period of the actual linear part produces a
-nonzero vector in the actual translation module, without supplying a lattice or axis.
--/
+public import Mathlib.GroupTheory.Torsion
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Geometry.FlatSurface
+namespace DifferentialGeometry.Geometry.Exponential.Flat
 
 variable {V : Type*} [instV : NormedAddCommGroup V]
   [instInner : InnerProductSpace ℝ V]
@@ -79,4 +77,4 @@ theorem exists_affineScrew_period (G : Subgroup (V ≃ᵃⁱ[ℝ] V))
     rw [← he]
     exact G.pow_mem g.property n
 
-end DifferentialGeometry.Geometry.FlatSurface
+end DifferentialGeometry.Geometry.Exponential.Flat

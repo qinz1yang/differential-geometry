@@ -1,22 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
+module
 
-/-!
-# The swap of the two cones
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
 
-Lane A4b3 (design `docs/geometrization/handoffs/20261004-design-a4-cone-fold.md`, §2, two-cone
-shapes). For a shape with a second cone (`θ₂ > 0`) the swapped shape `σ.swap hθ` has the angles
-`(θ₂, θ₁)`; it has the same width `W` and the same constant `K`, and the anti-holomorphic
-isometry `swapPt z = W - z̄` carries the triangle of `σ` onto that of the swap, exchanging the
-vertices (`swap_vertexOne`, `swap_vertexTwo`), the walls `0 ↔ 1` and fixing the circle wall
-(`swap_wallSide_zero/one/two`, `swap_refl_zero/one/two`). Disc coordinates are conjugated
-(`coneDisc_swapPt`), so the virtual heights are exchanged (`swap_etaOne`, `swap_etaTwoC`), and
-under the target mirror `u ↦ -ū` the wall-1 bridge of the swap is the wall-0 bridge of `σ`
-(`swap_bridgeOne`), and on the triangle the two-cone wall-2 bridges correspond
-(`swap_bridgeTwoC`, from equal moduli and the common sign of the wall functions). Maps of the
-form `-conj ∘ g ∘ swapPt` have the regularity and the Jacobian of `g` (`contDiffAt_mirror`,
-`det_fderiv_mirror`): this is how the corner at `v₂` is obtained from the corner at `v₁` of the
-swap.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,36 +13,16 @@ noncomputable section
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 theorem outerBridge_neg_b (K y η w q : ℝ) :
     outerBridge K (-(3 / 2)) y η w q = -conj (outerBridge K (3 / 2) y η w q) := by
   have hq : outerCofactor K (-(3 / 2)) y η q = outerCofactor K (3 / 2) y η q := by
     simp [outerCofactor, abs_neg]
   apply Complex.ext
-  · simp only [outerBridge, hq, twoCircle_re, neg_re, conj_re]
+  · simp only [outerBridge, hq, DifferentialGeometry.Geometry.Euclidean.twoCircle_re, neg_re, conj_re]
     ring
-  · simp [outerBridge, hq, twoCircle_im, abs_neg]
-
-theorem twoCircle_congr_im {a b A B w P w' P' : ℝ}
-    (h : w * Real.sqrt P = w' * Real.sqrt P') :
-    twoCircle a b A B w P = twoCircle a b A B w' P' := by
-  unfold twoCircle
-  rw [h]
-
-theorem twoCircle_neg_ab (a b A B w P : ℝ) :
-    twoCircle (-a) (-b) A B w P = -conj (twoCircle a b A B w P) := by
-  apply Complex.ext
-  · simp only [twoCircle_re, neg_re, conj_re]
-    by_cases hb : b - a = 0
-    · have : -b - -a = 0 := by linarith
-      rw [hb, this]
-      simp
-    · have : -b - -a ≠ 0 := by intro h; apply hb; linarith
-      field_simp
-      ring
-  · simp only [twoCircle_im, neg_im, conj_im, neg_neg]
-    rw [show -b - -a = -(b - a) by ring, abs_neg]
+  · simp [outerBridge, hq, DifferentialGeometry.Geometry.Euclidean.twoCircle_im, abs_neg]
 
 namespace ConeShape
 
@@ -149,19 +117,19 @@ theorem swapPt_mem_triangle {z : ℂ} : σ.swapPt z ∈ (σ.swap hθ).triangle �
       rw [σ.swap_wallSide_two hθ]; exact h 2
 
 theorem swap_refl_one (z : ℂ) : (σ.swap hθ).refl 1 (σ.swapPt z) = σ.swapPt (σ.refl 0 z) := by
-  simp only [refl, swapPt, σ.swap_width hθ, map_sub, map_neg, Complex.conj_conj,
+  simp only [ConeShape.refl, swapPt, σ.swap_width hθ, map_sub, map_neg, Complex.conj_conj,
     Complex.conj_ofReal]
   ring
 
 theorem swap_refl_zero (z : ℂ) : (σ.swap hθ).refl 0 (σ.swapPt z) = σ.swapPt (σ.refl 1 z) := by
-  simp only [refl, swapPt, map_sub, Complex.conj_conj, Complex.conj_ofReal, map_mul, map_ofNat]
+  simp only [ConeShape.refl, swapPt, map_sub, Complex.conj_conj, Complex.conj_ofReal, map_mul, map_ofNat]
   ring
 
 theorem swap_refl_two {z : ℂ} (hz : 0 < z.im) :
     (σ.swap hθ).refl 2 (σ.swapPt z) = σ.swapPt (σ.refl 2 z) := by
   have h1 : (z : ℂ) - σ.centre ≠ 0 := σ.centre_ne hz
   have h2 : conj z - σ.centre ≠ 0 := σ.conj_centre_ne hz
-  simp only [refl, swapPt, σ.swap_centre hθ, map_sub, map_add, map_div₀, Complex.conj_conj,
+  simp only [ConeShape.refl, swapPt, σ.swap_centre hθ, map_sub, map_add, map_div₀, Complex.conj_conj,
     Complex.conj_ofReal, map_one, map_ofNat]
   have h3 : (σ.width : ℂ) - z - ((σ.width : ℂ) - σ.centre) ≠ 0 := by
     intro h; apply h1; linear_combination -h
@@ -170,8 +138,8 @@ theorem swap_refl_two {z : ℂ} (hz : 0 < z.im) :
   ring
 
 theorem coneDisc_swapPt (a z : ℂ) :
-    coneDisc (σ.swapPt a) (σ.swapPt z) = conj (coneDisc a z) := by
-  simp only [coneDisc, swapPt, map_div₀, map_sub, Complex.conj_conj, Complex.conj_ofReal]
+    Geometry.Hyperbolic.coneDisc (σ.swapPt a) (σ.swapPt z) = conj (Geometry.Hyperbolic.coneDisc a z) := by
+  simp only [Geometry.Hyperbolic.coneDisc, swapPt, map_div₀, map_sub, Complex.conj_conj, Complex.conj_ofReal]
   conv_lhs => rw [← neg_div_neg_eq]
   congr 1 <;> ring
 
@@ -182,11 +150,11 @@ theorem swap_discTwo (z : ℂ) : (σ.swap hθ).discTwo (σ.swapPt z) = conj (σ.
   rw [discTwo, σ.swap_vertexTwo hθ, coneDisc_swapPt, discOne]
 
 theorem swap_etaOne (z : ℂ) : (σ.swap hθ).etaOne (σ.swapPt z) = σ.etaTwoC z := by
-  simp only [etaOne, etaTwoC, coneHeight]
+  simp only [etaOne, etaTwoC, Geometry.Hyperbolic.coneHeight]
   rw [← discOne, σ.swap_discOne hθ, Complex.norm_conj, discTwo, σ.swap_vertexOne hθ, swapPt_im]
 
 theorem swap_etaTwoC (z : ℂ) : (σ.swap hθ).etaTwoC (σ.swapPt z) = σ.etaOne z := by
-  simp only [etaOne, etaTwoC, coneHeight]
+  simp only [etaOne, etaTwoC, Geometry.Hyperbolic.coneHeight]
   rw [← discTwo, σ.swap_discTwo hθ, Complex.norm_conj, discOne, σ.swap_vertexTwo hθ, swapPt_im]
 
 theorem swap_wallOne (z : ℂ) : (σ.swap hθ).wallOne (σ.swapPt z) = σ.wallZeroC z := by
@@ -226,7 +194,7 @@ theorem swap_vertexTwo_im : (σ.swap hθ).vertexTwo.im = σ.vertexOne.im := rfl
 
 theorem swap_discAngle (z : ℂ) :
     discAngle ((σ.swap hθ).discOne (σ.swapPt z)) = -discAngle (σ.discTwo z) := by
-  rw [σ.swap_discOne hθ, discAngle_conj]
+  rw [σ.swap_discOne hθ, Geometry.Euclidean.EuclidShape.discAngle_conj]
 
 theorem wallTwo_mul_normSq (z : ℂ) :
     σ.wallTwo z * normSq (z - conj σ.vertexOne) = Real.sin σ.θ₁ * σ.wallSide 2 z := by
@@ -273,8 +241,8 @@ theorem swap_bridgeTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) (hz' : σ.swapPt z ∈
   have hww : w ^ 2 * q = w' ^ 2 * q' := by linarith
   set N := normSq (z - conj σ.vertexOne)
   set N' := normSq (σ.swapPt z - conj (σ.swap hθ).vertexOne)
-  have hN : 0 < N := normSq_sub_conj_pos hv1 hz.1
-  have hN' : 0 < N' := normSq_sub_conj_pos (σ.swap hθ).vertexOne_im_pos hz'.1
+  have hN : 0 < N := Geometry.Hyperbolic.normSq_sub_conj_pos hv1 hz.1
+  have hN' : 0 < N' := Geometry.Hyperbolic.normSq_sub_conj_pos (σ.swap hθ).vertexOne_im_pos hz'.1
   have hs1 := σ.sin_θ₁_pos
   have hs2 : 0 < Real.sin σ.θ₂ :=
     Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
@@ -303,8 +271,8 @@ theorem swap_bridgeTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) (hz' : σ.swapPt z ∈
         _ = (b * Real.sqrt q') * σ.wallSide 2 z := by rw [h3]
         _ = b * σ.wallSide 2 z * Real.sqrt q' := by ring
   rw [bridgeTwoC, bridgeTwoC, σ.swap_etaOne hθ, σ.swap_etaTwoC hθ, σ.swap_constK hθ, innerBridge,
-    innerBridge, ← twoCircle_neg_ab]
-  conv_rhs => rw [twoCircle_swap, neg_neg]
+    innerBridge, ← DifferentialGeometry.Geometry.Euclidean.twoCircle_neg_neg]
+  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.twoCircle_swap, neg_neg]
   set C := (coneProfile σ.constK (σ.etaTwoC z) + coneProfile σ.constK (σ.etaOne z) + 3) *
     (9 - (coneProfile σ.constK (σ.etaTwoC z) - coneProfile σ.constK (σ.etaOne z)) ^ 2) *
       (2 * (σ.etaOne z * σ.etaTwoC z + σ.constK) /
@@ -318,25 +286,15 @@ theorem swap_bridgeTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) (hz' : σ.swapPt z ∈
     have h1 := innerCofactor_pos hK hη₂ hη₁ hq
     rw [innerCofactor_eq, ← hC] at h1
     nlinarith [h1]
-  apply twoCircle_congr_im
+  apply DifferentialGeometry.Geometry.Euclidean.twoCircle_congr_im
   rw [innerCofactor_eq, innerCofactor_eq, hC', ← hC, Real.sqrt_mul hC0, Real.sqrt_mul hC0]
   linear_combination (Real.sqrt C) * key.symm
-
-/-! ### Mirrored maps -/
 
 theorem contDiffAt_mirror {g : ℂ → ℂ} {z : ℂ} (hg : ContDiffAt ℝ ∞ g (σ.swapPt z)) :
     ContDiffAt ℝ ∞ (fun w => -conj (g (σ.swapPt w))) z := by
   have hs : ContDiffAt ℝ ∞ σ.swapPt z :=
     (contDiffAt_const.sub (conjCLE : ℂ →L[ℝ] ℂ).contDiff.contDiffAt)
   exact (-(conjCLE : ℂ →L[ℝ] ℂ)).contDiff.contDiffAt.comp z (hg.comp z hs)
-
-theorem det_neg_conj_comp (A : ℂ →L[ℝ] ℂ) :
-    ((-(conjCLE : ℂ →L[ℝ] ℂ)).comp (A.comp (-(conjCLE : ℂ →L[ℝ] ℂ)))).det = A.det := by
-  simp only [ContinuousLinearMap.det]
-  change LinearMap.det (((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) ∘ₗ
-    ((A : ℂ →ₗ[ℝ] ℂ) ∘ₗ ((-(conjCLE : ℂ →L[ℝ] ℂ) : ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ))) = _
-  rw [LinearMap.det_comp, LinearMap.det_comp, det_neg_conj_clm]
-  ring
 
 theorem det_fderiv_mirror {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt ℝ g (σ.swapPt z)) :
     (fderiv ℝ (fun w => -conj (g (σ.swapPt w))) z).det = (fderiv ℝ g (σ.swapPt z)).det := by
@@ -348,7 +306,7 @@ theorem det_fderiv_mirror {g : ℂ → ℂ} {z : ℂ} (hg : DifferentiableAt ℝ
       ((-(conjCLE : ℂ →L[ℝ] ℂ)).comp ((fderiv ℝ g (σ.swapPt z)).comp
         (-(conjCLE : ℂ →L[ℝ] ℂ)))) z :=
     (-(conjCLE : ℂ →L[ℝ] ℂ)).hasFDerivAt.comp z h1
-  rw [h2.fderiv, det_neg_conj_comp]
+  rw [h2.fderiv, DifferentialGeometry.Analysis.det_neg_conj_comp]
 
 theorem continuous_swapPt : Continuous σ.swapPt :=
   continuous_const.sub continuous_conj
@@ -357,4 +315,4 @@ end Swap
 
 end ConeShape
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

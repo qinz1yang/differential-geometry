@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -7,9 +12,9 @@ noncomputable section
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold Topology ContDiff ENNReal
 
-namespace DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+namespace DifferentialGeometry.Analysis.Sobolev.Intrinsic
 
-open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
@@ -20,7 +25,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [T2Space M] [I.Boundaryless]
-
 
 theorem eLpNorm_subcritical_le_metricL2_smooth [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M) {p : ℝ} (hp : 1 ≤ p) (hp2 : p ≤ 2)
@@ -46,14 +50,14 @@ theorem eLpNorm_subcritical_le_metricL2_smooth [NeZero (Module.finrank ℝ E)]
     exact sub_nonneg.mpr (one_div_le_one_div_of_le hp0 hp2)
   let V : ℝ≥0∞ := μ univ ^ a
   have hV : V ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg ha (measure_ne_top μ univ)
-  obtain ⟨Cs, _hCs, hSobolev⟩ := Chart.sobolev_closed g hp hpdim
+  obtain ⟨Cs, _hCs, hSobolev⟩ := Sobolev.Manifold.Embedding.sobolev_closed g hp hpdim
   obtain ⟨Cr, _hCr, hReverse⟩ :=
-    EquivalenceReverse.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
+    Intrinsic.Equivalence.IntrinsicToChart.wkpNormChart_le_const_mul_intrinsicLpComponents_smooth_uniform
       g hpE ENNReal.ofReal_ne_top
   refine ⟨ENNReal.ofReal Cs * ENNReal.ofReal Cr * V,
     ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top) hV,
     fun {u} hu => ?_⟩
-  have hchart := Equivalence.MemWkpChart_of_contMDiff hpE hu
+  have hchart := Equivalence.MemWkpChart_of_contMDiff (p := ENNReal.ofReal p) hu
   have hscalar : eLpNorm u (ENNReal.ofReal p) μ ≤ eLpNorm u 2 μ * V :=
     eLpNorm_le_eLpNorm_mul_rpow_measure_univ hpE2 hu.continuous.aestronglyMeasurable
   have hgradient : eLpNorm (fun x => Real.sqrt (g.inner x (gradFun g u x) (gradFun g u x)))
@@ -75,7 +79,6 @@ theorem eLpNorm_subcritical_le_metricL2_smooth [NeZero (Module.finrank ℝ E)]
       mul_le_mul_right (mul_le_mul_right (add_le_add hscalar hgradient) _) _
     _ = _ := by rw [← add_mul]; ac_rfl
 
-
 theorem exists_eLpNorm_gt_two_bound_smooth
     (g : SmoothRiemannianMetric I M) (hdim : 2 ≤ Module.finrank ℝ E) :
     ∃ q : ℝ, 2 < q ∧ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧
@@ -85,7 +88,7 @@ theorem exists_eLpNorm_gt_two_bound_smooth
             eLpNorm (fun x => Real.sqrt (g.inner x (gradFun g u x) (gradFun g u x))) 2
               (riemannianVolumeMeasure I M g)) := by
   let n : ℝ := Module.finrank ℝ E
-  have hn : 2 ≤ n := by
+  have : 2 ≤ n := by
     change (2 : ℝ) ≤ (Module.finrank ℝ E : ℝ)
     exact_mod_cast hdim
   let p : ℝ := 2 * n / (n + 1)
@@ -105,4 +108,4 @@ theorem exists_eLpNorm_gt_two_bound_smooth
   obtain ⟨C, hC, hbound⟩ := eLpNorm_subcritical_le_metricL2_smooth g hp hp2 hpdim
   exact ⟨_, hq, C, hC, hbound⟩
 
-end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+end DifferentialGeometry.Analysis.Sobolev.Intrinsic

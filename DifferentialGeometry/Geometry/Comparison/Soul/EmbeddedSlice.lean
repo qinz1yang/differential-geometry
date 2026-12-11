@@ -1,9 +1,31 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Topology.LocallyClosed
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Topology.LocallyClosed
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,12 +45,10 @@ def IsEmbeddedSlice (I : ModelWithCorners ℝ E H) (d : ℕ) (S : Set M) : Prop 
     FiniteDimensional ℝ A.direction ∧ x ∈ c.source ∧
       Module.finrank ℝ A.direction = d ∧ c.toPartialEquiv.IsImage S (A : Set E)
 
-
 def sliceDims (I : ModelWithCorners ℝ E H) (C : Set M) : Set ℕ :=
   {d | ∃ S : Set M, S.Nonempty ∧ S ⊆ C ∧ IsEmbeddedSlice I d S}
 
 def maxSliceDim (I : ModelWithCorners ℝ E H) (C : Set M) : ℕ := sSup (sliceDims I C)
-
 
 def maxSliceLocus (I : ModelWithCorners ℝ E H) (C : Set M) : Set M :=
   {x | ∃ S : Set M, x ∈ S ∧ S ⊆ C ∧ IsEmbeddedSlice I (maxSliceDim I C) S}
@@ -49,7 +69,6 @@ private def restrictSliceChart (c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞) (
 
 namespace IsEmbeddedSlice
 
-
 theorem of_affineSubspace (A : AffineSubspace ℝ E) [FiniteDimensional ℝ A.direction] :
     IsEmbeddedSlice 𝓘(ℝ, E) (Module.finrank ℝ A.direction) (A : Set E) := by
   intro x hx
@@ -57,7 +76,6 @@ theorem of_affineSubspace (A : AffineSubspace ℝ E) [FiniteDimensional ℝ A.di
     inferInstance, mem_univ x, rfl, ?_⟩
   intro y hy
   exact Iff.rfl
-
 
 theorem singleton [I.Boundaryless] [IsManifold I ∞ M] (x : M) :
     IsEmbeddedSlice I 0 ({x} : Set M) := by
@@ -77,14 +95,12 @@ theorem singleton [I.Boundaryless] [IsManifold I ∞ M] (x : M) :
     rw [AffineSubspace.mem_mk', Submodule.mem_bot, vsub_eq_zero_iff_eq, mem_singleton_iff]
     exact ⟨c.toPartialEquiv.injOn hy hx, congrArg c⟩
 
-
 theorem dim_le [FiniteDimensional ℝ E] {S : Set M} {d : ℕ}
     (hS : IsEmbeddedSlice I d S) (hne : S.Nonempty) : d ≤ Module.finrank ℝ E := by
   obtain ⟨x, hx⟩ := hne
   obtain ⟨c, A, hA, hxc, hdim, himage⟩ := hS x hx
   rw [← hdim]
   exact A.direction.finrank_le
-
 
 theorem inter_open {S U : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d S) (hU : IsOpen U) :
     IsEmbeddedSlice I d (S ∩ U) := by
@@ -97,7 +113,6 @@ theorem inter_open {S U : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d S) (hU : Is
     change c y ∈ (A : Set E) ↔ y ∈ S ∩ U
     have hyU : y ∈ U := interior_subset hy.2
     simpa only [mem_inter_iff, hyU, and_true] using himage.apply_mem_iff hy.1
-
 
 theorem image {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
@@ -125,7 +140,6 @@ theorem image {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'}
       rw [f.toPartialEquiv.left_inv (hsub hw)]
       exact hw
 
-
 theorem of_isOpen [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ E]
     {S : Set M} (hS : IsOpen S) : IsEmbeddedSlice I (Module.finrank ℝ E) S := by
   intro x hx
@@ -135,7 +149,6 @@ theorem of_isOpen [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ E
   · rw [AffineSubspace.direction_top, finrank_top]
   · intro y hy
     exact ⟨fun _ => interior_subset hy.2, fun _ => AffineSubspace.mem_top ℝ E _⟩
-
 
 theorem of_germ {S : Set M} {d : ℕ}
     (h : ∀ x ∈ S, ∃ N U : Set M, IsEmbeddedSlice I d N ∧ IsOpen U ∧
@@ -152,7 +165,6 @@ theorem of_germ {S : Set M} {d : ℕ}
       simpa only [mem_inter_iff, hyU, true_and] using Set.ext_iff.1 heq y
     exact (himage.apply_mem_iff hy.1).trans he.symm
 
-
 theorem isOpen [FiniteDimensional ℝ E] {S : Set M}
     (hS : IsEmbeddedSlice I (Module.finrank ℝ E) S) : IsOpen S := by
   rw [isOpen_iff_mem_nhds]
@@ -167,7 +179,6 @@ theorem isOpen [FiniteDimensional ℝ E] {S : Set M}
   rw [htop]
   exact AffineSubspace.mem_top ℝ E (c y)
 
-
 theorem isLocallyClosed {S : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d S) :
     IsLocallyClosed S := by
   apply isLocallyClosed_iff_isLocallyClosedAt.mpr
@@ -181,7 +192,7 @@ theorem isLocallyClosed {S : Set M} {d : ℕ} (hS : IsEmbeddedSlice I d S) :
     ext y
     exact (himage.apply_mem_iff y.property).symm
   rw [heq]
-  exact A.closed_of_finiteDimensional.preimage c.contMDiffOn_toFun.continuousOn.domRestrict
+  exact A.isClosed_of_finiteDimensional.preimage c.contMDiffOn_toFun.continuousOn.domRestrict
 
 theorem exists_param {S : Set E} {d : ℕ} (hS : IsEmbeddedSlice 𝓘(ℝ, E) d S)
     {x : E} (hx : x ∈ S) :
@@ -250,47 +261,31 @@ theorem exists_param {S : Set E} {d : ℕ} (hS : IsEmbeddedSlice 𝓘(ℝ, E) d 
 
 end IsEmbeddedSlice
 
-
 theorem sliceDims_nonempty [I.Boundaryless] [IsManifold I ∞ M]
     {C : Set M} (hC : C.Nonempty) : (sliceDims I C).Nonempty := by
   obtain ⟨x, hx⟩ := hC
   exact ⟨0, {x}, singleton_nonempty x, singleton_subset_iff.2 hx, IsEmbeddedSlice.singleton x⟩
-
 
 theorem sliceDims_bddAbove [FiniteDimensional ℝ E] (C : Set M) : BddAbove (sliceDims I C) := by
   refine ⟨Module.finrank ℝ E, ?_⟩
   rintro d ⟨S, hne, hsub, hS⟩
   exact hS.dim_le hne
 
-
-theorem exists_maxSlice [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ E]
-    {C : Set M} (hC : C.Nonempty) :
-    ∃ S : Set M, S.Nonempty ∧ S ⊆ C ∧ IsEmbeddedSlice I (maxSliceDim I C) S :=
-  Nat.sSup_mem (sliceDims_nonempty (I := I) hC) (sliceDims_bddAbove (I := I) C)
-
-
-theorem le_maxSliceDim [FiniteDimensional ℝ E] {C : Set M} {d : ℕ}
-    (hd : d ∈ sliceDims I C) : d ≤ maxSliceDim I C :=
-  le_csSup (sliceDims_bddAbove (I := I) C) hd
-
-
 theorem maxSliceLocus_nonempty [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ E]
     {C : Set M} (hC : C.Nonempty) : (maxSliceLocus I C).Nonempty := by
-  obtain ⟨S, ⟨x, hx⟩, hsub, hS⟩ := exists_maxSlice (I := I) hC
+  obtain ⟨S, ⟨x, hx⟩, hsub, hS⟩ :=
+    Nat.sSup_mem (sliceDims_nonempty (I := I) hC) (sliceDims_bddAbove (I := I) C)
   exact ⟨x, S, hx, hsub, hS⟩
-
 
 theorem maxSliceLocus_subset {C : Set M} : maxSliceLocus I C ⊆ C := by
   rintro x ⟨S, hx, hsub, hS⟩
   exact hsub hx
 
-
 theorem maxSliceDim_mono [FiniteDimensional ℝ E] {C D : Set M} (h : C ⊆ D) :
     maxSliceDim I C ≤ maxSliceDim I D := by
   apply csSup_le' (fun d hd => ?_)
   obtain ⟨S, hne, hSC, hS⟩ := hd
-  exact le_maxSliceDim (I := I) ⟨S, hne, hSC.trans h, hS⟩
-
+  exact le_csSup (sliceDims_bddAbove (I := I) D) ⟨S, hne, hSC.trans h, hS⟩
 
 theorem maxSliceDim_le [FiniteDimensional ℝ E] (C : Set M) :
     maxSliceDim I C ≤ Module.finrank ℝ E := by

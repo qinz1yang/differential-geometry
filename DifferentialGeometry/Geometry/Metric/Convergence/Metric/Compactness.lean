@@ -1,8 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
+module
 
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Evaluation
+public import DifferentialGeometry.Analysis.Calculus.Derivative.UniformLimit
+public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow
+
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -11,14 +18,12 @@ noncomputable section
 
 universe u uE uH
 
-namespace DifferentialGeometry
-namespace CheegerGromovCompactness
+namespace DifferentialGeometry.Geometry.Metric.Convergence
 
-open scoped Manifold ContDiff Topology BigOperators
 
-open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
-open Filter Topology
-open DifferentialGeometry.PDE.RicciFlow
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
+
+open Filter _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -207,7 +212,6 @@ theorem metricLimit_uniq
     tendsto_nhds_of_cauchySeq_of_subseq (hcauchy x v w) hpsiB.tendsto_atTop hBvw
   exact tendsto_nhds_unique hfullA hfullB
 
-
 omit [Module.Finite ℝ E] in
 theorem exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower
     [Module.Finite ℝ E]
@@ -216,7 +220,7 @@ theorem exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower
     (gRef : SmoothRiemannianMetric I M) (gSeq : Nat -> SmoothRiemannianMetric I M)
     (hbdd : forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
       forall k : Nat, forall z, z ∈ K' ->
-        metricCovDerivNorm (I := I) q (gSeq k) gRef z <= C)
+        Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z <= C)
     (hlow : ∀ x : M, ∃ c : ℝ, 0 < c ∧ ∀ᶠ k in atTop,
       ∀ v : TangentSpace I x, c * gRef.inner x v v ≤ (gSeq k).inner x v v) :
     exists phi : Nat -> Nat, StrictMono phi /\ exists gInf : SmoothRiemannianMetric I M,
@@ -227,9 +231,9 @@ theorem exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower
           metricDerivNorm (I := I) a (gSeq (phi k)) gInf gRef x < eps := by
   classical
   obtain ⟨phi0, hphi0, gInf, hconv⟩ :=
-    metricPreconv_gInf_of_eventual_pointwise_lower (I := I) hne gRef gSeq hbdd hlow
+    Compactness.metricPreconv_gInf_of_eventual_pointwise_lower (I := I) hne gRef gSeq hbdd hlow
   choose W C hWopen hxW hCcpt hWC hpatch using
-    exists_uniform_patch (I := I) gRef gSeq hbdd phi0 gInf hconv
+    Compactness.exists_uniform_patch (I := I) gRef gSeq hbdd phi0 gInf hconv
   obtain ⟨s, hscount, hscov⟩ :=
     (isLindelof_univ (X := M)).elim_countable_subcover W hWopen
       (fun y _ => Set.mem_iUnion.2 ⟨y, hxW y⟩)
@@ -243,7 +247,7 @@ theorem exists_metric_subsequence_tendsto_on_compact_of_eventual_pointwise_lower
     rw [hse] at hw
     obtain ⟨n, rfl⟩ := hw
     exact Set.mem_iUnion.2 ⟨n, hzw⟩
-  obtain ⟨phid, hphid, hPphid⟩ := exists_diag_subseq
+  obtain ⟨phid, hphid, hPphid⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n phi => forall eps : Real, 0 < eps -> exists k0 : Nat,
       forall k : Nat, k0 <= k -> forall a : Nat, a <= p ->
         forall z, z ∈ C (e n) ->
@@ -290,7 +294,7 @@ theorem exists_metric_subsequence_tendsto_on_compact
     (gRef : SmoothRiemannianMetric I M) (gSeq : Nat -> SmoothRiemannianMetric I M)
     (hbdd : forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
       forall k : Nat, forall z, z ∈ K' ->
-        metricCovDerivNorm (I := I) q (gSeq k) gRef z <= C)
+        Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z <= C)
     (hlow : exists c : Real, 0 < c /\ forall (k : Nat) (x : M) (v : TangentSpace I x),
       c * gRef.inner x v v <= (gSeq k).inner x v v) :
     exists phi : Nat -> Nat, StrictMono phi /\ exists gInf : SmoothRiemannianMetric I M,
@@ -313,7 +317,7 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_on_compact
     (gRef : SmoothRiemannianMetric I M) (gSeq : Nat -> SmoothRiemannianMetric I M)
     (hbdd : forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
       forall k : Nat, forall z, z ∈ K' ->
-        metricCovDerivNorm (I := I) q (gSeq k) gRef z <= C)
+        Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq k) gRef z <= C)
     (hlow : exists c : Real, 0 < c /\ forall (k : Nat) (x : M) (v : TangentSpace I x),
       c * gRef.inner x v v <= (gSeq k).inner x v v) :
     exists phi : Nat -> Nat, StrictMono phi /\ exists gInf : SmoothRiemannianMetric I M,
@@ -321,9 +325,9 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_on_compact
         forall a : Nat, a <= p -> forall x, x ∈ K ->
           metricDerivNorm (I := I) a (gSeq (phi k)) gInf gRef x < eps := by
   classical
-  obtain ⟨phi0, hphi0, gInf, hconv⟩ := metricPreconv_gInf (I := I) hne gRef gSeq hbdd hlow
+  obtain ⟨phi0, hphi0, gInf, hconv⟩ := Compactness.metricPreconv_gInf (I := I) hne gRef gSeq hbdd hlow
   choose W C hWopen hxW hCcpt hWC hpatch using
-    exists_uniform_patch (I := I) gRef gSeq hbdd phi0 gInf hconv
+    Compactness.exists_uniform_patch (I := I) gRef gSeq hbdd phi0 gInf hconv
   obtain ⟨s, hscount, hscov⟩ :=
     (isLindelof_univ (X := M)).elim_countable_subcover W hWopen
       (fun y _ => Set.mem_iUnion.2 ⟨y, hxW y⟩)
@@ -337,7 +341,7 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_on_compact
     rw [hse] at hw
     obtain ⟨n, rfl⟩ := hw
     exact Set.mem_iUnion.2 ⟨n, hzw⟩
-  obtain ⟨phid, hphid, hPphid⟩ := exists_diag_subseq
+  obtain ⟨phid, hphid, hPphid⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n phi => forall eps : Real, 0 < eps -> exists k0 : Nat,
       forall k : Nat, k0 <= k -> forall a : Nat, a <= p ->
         forall z, z ∈ C (e n) ->
@@ -382,7 +386,7 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_at_countable_times
     (hbdd : forall n : Nat, forall rho : Nat -> Nat, StrictMono rho ->
       forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
         forall k : Nat, forall z, z ∈ K' ->
-          metricCovDerivNorm (I := I) q (gSeq (rho k) (e n)) gRef z <= C)
+          Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (rho k) (e n)) gRef z <= C)
     (hlow : forall n : Nat, forall rho : Nat -> Nat, StrictMono rho ->
       exists c : Real, 0 < c /\ forall (k : Nat) (x : M) (v : TangentSpace I x),
         c * gRef.inner x v v <= (gSeq (rho k) (e n)).inner x v v) :
@@ -392,7 +396,7 @@ theorem exists_metric_subsequence_tendsto_in_derivative_norm_at_countable_times
           forall k : Nat, k0 <= k -> forall a : Nat, a <= p -> forall x, x ∈ K ->
             metricDerivNorm (I := I) a (gSeq (phi k) (e n)) (gNet n) gRef x < eps := by
   classical
-  obtain ⟨phi, hphi, hPphi⟩ := exists_diag_subseq
+  obtain ⟨phi, hphi, hPphi⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n rho => exists gLim : SmoothRiemannianMetric I M,
       forall eps : Real, 0 < eps -> exists k0 : Nat,
         forall k : Nat, k0 <= k -> forall a : Nat, a <= p -> forall x, x ∈ K ->
@@ -435,7 +439,7 @@ theorem exists_metric_subsequence_tendsto_on_countable_times_of_eventual_pointwi
     (hbdd : forall n : Nat, forall rho : Nat -> Nat, StrictMono rho ->
       forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
         forall k : Nat, forall z, z ∈ K' ->
-          metricCovDerivNorm (I := I) q (gSeq (rho k) (e n)) gRef z <= C)
+          Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (rho k) (e n)) gRef z <= C)
     (hlow : ∀ n : ℕ, ∀ rho : ℕ → ℕ, StrictMono rho →
       ∀ x : M, ∃ c : ℝ, 0 < c ∧ ∀ᶠ k in atTop,
         ∀ v : TangentSpace I x, c * gRef.inner x v v ≤ (gSeq (rho k) (e n)).inner x v v) :
@@ -448,7 +452,7 @@ theorem exists_metric_subsequence_tendsto_on_countable_times_of_eventual_pointwi
           forall k : Nat, k0 <= k -> forall a : Nat, a <= p -> forall x, x ∈ K ->
             metricDerivNorm (I := I) a (gSeq (phi k) (e n)) (gNet n) gRef x < eps := by
   classical
-  obtain ⟨phi, hphi, hPphi⟩ := exists_diag_subseq
+  obtain ⟨phi, hphi, hPphi⟩ := DifferentialGeometry.Analysis.Order.exists_strictMono_forall
     (fun n rho => exists gLim : SmoothRiemannianMetric I M,
       (forall x : M, Filter.Tendsto (fun k => (gSeq (rho k) (e n)).inner x)
         Filter.atTop (nhds (gLim.inner x))) /\
@@ -503,7 +507,7 @@ theorem exists_metric_subsequence_tendsto_on_countable_times
     (hbdd : forall n : Nat, forall rho : Nat -> Nat, StrictMono rho ->
       forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
         forall k : Nat, forall z, z ∈ K' ->
-          metricCovDerivNorm (I := I) q (gSeq (rho k) (e n)) gRef z <= C)
+          Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (rho k) (e n)) gRef z <= C)
     (hlow : forall n : Nat, forall rho : Nat -> Nat, StrictMono rho ->
       exists c : Real, 0 < c /\ forall (k : Nat) (x : M) (v : TangentSpace I x),
         c * gRef.inner x v v <= (gSeq (rho k) (e n)).inner x v v) :
@@ -521,8 +525,6 @@ theorem exists_metric_subsequence_tendsto_on_countable_times
   obtain ⟨c, hc, hbound⟩ := hlow n rho hrho
   exact ⟨c, hc, Filter.Eventually.of_forall fun k v => hbound k x v⟩
 
-
-
 omit [Module.Finite ℝ E] [I.Boundaryless] [SigmaCompactSpace M]
     [IsManifold I 1 M] [IsManifold I 2 M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
@@ -539,15 +541,15 @@ theorem MetricCInfConvergenceOnCompacts.metric_deriv_norm_le
   obtain ⟨k₀, hk₀⟩ := hconv {x} isCompact_singleton a η hη
   have hpoint : metricDerivNorm (I := I) a (gSeq k₀) gInf gRef x < η :=
     lt_of_le_of_lt
-      (derivNorm_le_sup (I := I) isCompact_singleton le_rfl
+      (Convergence.CovariantDerivative.derivNorm_le_sup (I := I) isCompact_singleton le_rfl
         (gSeq k₀) gInf gRef (Set.mem_singleton x))
       (hk₀ k₀ le_rfl)
-  have hsymm := metricDerivNorm_symm (I := I) a gInf (gSeq k₀) gRef x
+  have hsymm := Convergence.CovariantDerivative.metricDerivNorm_symm (I := I) a gInf (gSeq k₀) gRef x
   calc
     metricDerivNorm (I := I) a gInf g₀ gRef x ≤
         metricDerivNorm (I := I) a gInf (gSeq k₀) gRef x +
           metricDerivNorm (I := I) a (gSeq k₀) g₀ gRef x :=
-      metricDerivNorm_triangle (I := I) a gInf (gSeq k₀) g₀ gRef x
+      Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) a gInf (gSeq k₀) g₀ gRef x
     _ ≤ δ + η := by rw [hsymm]; linarith [hbound k₀]
 
 omit [Module.Finite ℝ E] in
@@ -588,7 +590,7 @@ theorem metric_subsequence_cauchy_at_time_of_dense_time_convergence
   have h2 : metricDerivNorm (I := I) a (gSeq (phi m) (e n)) (gNet n) gRef x < eps / 4 :=
     hk0 m hm a ha x hxK
   have h3 : metricDerivNorm (I := I) a (gNet n) (gSeq (phi l) (e n)) gRef x < eps / 4 := by
-    rw [metricDerivNorm_symm]
+    rw [Convergence.CovariantDerivative.metricDerivNorm_symm]
     exact hk0 l hl a ha x hxK
   have h4 : metricDerivNorm (I := I) a (gSeq (phi l) (e n)) (gSeq (phi l) t) gRef x
       <= L * |t - e n| := by
@@ -600,11 +602,11 @@ theorem metric_subsequence_cauchy_at_time_of_dense_time_convergence
         + (metricDerivNorm (I := I) a (gNet n) (gSeq (phi l) (e n)) gRef x
           + metricDerivNorm (I := I) a (gSeq (phi l) (e n)) (gSeq (phi l) t) gRef x)) := by
     refine le_trans
-      (metricDerivNorm_triangle (I := I) a (gSeq (phi m) t) (gSeq (phi m) (e n))
+      (Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) a (gSeq (phi m) t) (gSeq (phi m) (e n))
         (gSeq (phi l) t) gRef x) ?_
-    have htri2 := metricDerivNorm_triangle (I := I) a (gSeq (phi m) (e n)) (gNet n)
+    have htri2 := Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) a (gSeq (phi m) (e n)) (gNet n)
       (gSeq (phi l) t) gRef x
-    have htri3 := metricDerivNorm_triangle (I := I) a (gNet n) (gSeq (phi l) (e n))
+    have htri3 := Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) a (gNet n) (gSeq (phi l) (e n))
       (gSeq (phi l) t) gRef x
     linarith
   have hdbound : L * |t - e n| <= L * delta :=
@@ -649,7 +651,7 @@ theorem metric_sequence_tendsto_of_cauchy_and_subsequence_tendsto
     hkC k hk (psi j) hjC a ha x hxK
   have h2 : metricDerivNorm (I := I) a (gSeq (psi j)) gLim gRef x < eps / 2 :=
     hkS j hjS a ha x hxK
-  have htri := metricDerivNorm_triangle (I := I) a (gSeq k) (gSeq (psi j)) gLim gRef x
+  have htri := Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) a (gSeq k) (gSeq (psi j)) gLim gRef x
   linarith
 
 omit [Module.Finite ℝ E] in
@@ -682,7 +684,7 @@ theorem metric_limit_derivative_norm_lipschitz
   have hkS0 : kS <= k0 := Nat.le_max_left kS kT
   have hkT0 : kT <= k0 := Nat.le_max_right kS kT
   have h1 : metricDerivNorm (I := I) a (gInf s) (gSeq (phi k0) s) gRef x < eps / 2 := by
-    rw [metricDerivNorm_symm]
+    rw [Convergence.CovariantDerivative.metricDerivNorm_symm]
     exact hkS k0 hkS0 a ha x hxK
   have h2 : metricDerivNorm (I := I) a (gSeq (phi k0) s) (gSeq (phi k0) t) gRef x
       <= L * |s - t| :=
@@ -694,8 +696,8 @@ theorem metric_limit_derivative_norm_lipschitz
       + (metricDerivNorm (I := I) a (gSeq (phi k0) s) (gSeq (phi k0) t) gRef x
         + metricDerivNorm (I := I) a (gSeq (phi k0) t) (gInf t) gRef x) := by
     refine le_trans
-      (metricDerivNorm_triangle (I := I) a (gInf s) (gSeq (phi k0) s) (gInf t) gRef x) ?_
-    have htri2 := metricDerivNorm_triangle (I := I) a (gSeq (phi k0) s)
+      (Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) a (gInf s) (gSeq (phi k0) s) (gInf t) gRef x) ?_
+    have htri2 := Convergence.CovariantDerivative.metricDerivNorm_triangle (I := I) a (gSeq (phi k0) s)
       (gSeq (phi k0) t) (gInf t) gRef x
     linarith
   linarith
@@ -729,7 +731,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval_of_dense_ti
         forall t, t ∈ Set.Icc beta psiT ->
           metricDerivNormSupOn (I := I) K p (gSeq (phi' k) t) (gInf t) gRef < eps := by
   refine ⟨phi, hphi, ?_⟩
-  refine windowPreconv (I := I) K beta psiT p (fun k => gSeq (phi k)) gInf gRef L hL
+  refine Convergence.Time.windowPreconv (I := I) K beta psiT p (fun k => gSeq (phi k)) gInf gRef L hL
     (fun k => hgLip (phi k)) hInfLip (Set.range e) ?_ ?_
   · intro t ht delta hdelta
     obtain ⟨n, hn⟩ := hdense t ht delta hdelta
@@ -765,7 +767,7 @@ theorem exists_metric_subsequence_tendsto_uniformly_on_time_interval
     (hbdd : forall rho : Nat -> Nat, StrictMono rho -> forall t, t ∈ Set.Icc beta psiT ->
       forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
         forall k : Nat, forall z, z ∈ K' ->
-          metricCovDerivNorm (I := I) q (gSeq (rho k) t) gRef z <= C)
+          Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (rho k) t) gRef z <= C)
     (hlow : forall rho : Nat -> Nat, StrictMono rho -> forall t, t ∈ Set.Icc beta psiT ->
       exists c : Real, 0 < c /\ forall (k : Nat) (x : M) (v : TangentSpace I x),
         c * gRef.inner x v v <= (gSeq (rho k) t).inner x v v) :
@@ -869,7 +871,7 @@ theorem metricWindowSubsequence_of_bounds
     (hbdd : forall rho : Nat -> Nat, StrictMono rho -> forall t, t ∈ Set.Icc beta psiT ->
       forall q : Nat, forall K' : Set M, IsCompact K' -> exists C : Real,
         forall k : Nat, forall z, z ∈ K' ->
-          metricCovDerivNorm (I := I) q (gSeq (rho k) t) gRef z <= C)
+          Convergence.CovariantDerivative.Bounds.metricCovDerivNorm (I := I) q (gSeq (rho k) t) gRef z <= C)
     (hlow : forall rho : Nat -> Nat, StrictMono rho -> forall t, t ∈ Set.Icc beta psiT ->
       exists c : Real, 0 < c /\ forall (k : Nat) (x : M) (v : TangentSpace I x),
         c * gRef.inner x v v <= (gSeq (rho k) t).inner x v v) :
@@ -878,5 +880,91 @@ theorem metricWindowSubsequence_of_bounds
     ⟨exists_metric_subsequence_tendsto_uniformly_on_time_interval
       (I := I) hne K hK beta psiT p gSeq gRef e he hdense L hL hgLip hbdd hlow⟩
 
-end CheegerGromovCompactness
-end DifferentialGeometry
+omit [Module.Finite ℝ E] in
+omit [I.Boundaryless] [IsManifold I 1 M] [IsManifold I 2 M]
+    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
+    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+omit [SigmaCompactSpace M] in
+theorem metricInner_tendsto
+    [Module.Finite ℝ E]
+    (gk : Nat → SmoothRiemannianMetric I M)
+    (gLim gRef : SmoothRiemannianMetric I M) (x : M)
+    (hconv : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
+      metricDerivNorm (I := I) 0 (gk k) gLim gRef x < ε)
+    (v w : TangentSpace I x) :
+    Filter.Tendsto (fun k => (gk k).inner x v w) Filter.atTop
+      (nhds (gLim.inner x v w)) := by
+  have hmd0 : Filter.Tendsto
+      (fun k => metricDerivNorm (I := I) 0 (gk k) gLim gRef x)
+      Filter.atTop (nhds 0) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    obtain ⟨k0, hk0⟩ := hconv ε hε
+    refine ⟨k0, fun k hk => ?_⟩
+    have hnn : (0 : Real) ≤ metricDerivNorm (I := I) 0 (gk k) gLim gRef x :=
+      Real.sqrt_nonneg _
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
+    exact hk0 k hk
+  have hbound : ∀ k : Nat,
+      dist ((gk k).inner x v w) (gLim.inner x v w)
+        ≤ (Module.finrank Real (TangentSpace I x) : Real)
+            * metricDerivNorm (I := I) 0 (gk k) gLim gRef x
+            * (gRef.inner x (v + w) (v + w) + gRef.inner x v v
+                + gRef.inner x w w) := by
+    intro k
+    rw [Real.dist_eq]
+    exact metricInnerApply_diff_le (I := I) (gk k) gLim gRef x v w
+  have hb : Filter.Tendsto (fun k =>
+      (Module.finrank Real (TangentSpace I x) : Real)
+        * metricDerivNorm (I := I) 0 (gk k) gLim gRef x
+        * (gRef.inner x (v + w) (v + w) + gRef.inner x v v
+            + gRef.inner x w w)) Filter.atTop (nhds 0) := by
+    have hb0 := (hmd0.const_mul
+      ((Module.finrank Real (TangentSpace I x) : Real))).mul_const
+      (gRef.inner x (v + w) (v + w) + gRef.inner x v v + gRef.inner x w w)
+    simpa using hb0
+  rw [tendsto_iff_dist_tendsto_zero]
+  exact squeeze_zero (fun k => dist_nonneg) hbound hb
+
+omit [CompleteSpace E] [SigmaCompactSpace M] [IsManifold I 1 M] [IsManifold I 2 M]
+    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
+    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I] in
+theorem metric_limit_hasDerivWithinAt_neg_two_ricci
+    (gSeq : Nat → Real → SmoothRiemannianMetric I M)
+    (β ψ : Real)
+    (gInf : Real → SmoothRiemannianMetric I M)
+    (x : M) (v w : TangentSpace I x)
+    (hderiv : ∃ kd : Nat, ∀ k : Nat, kd ≤ k → ∀ u ∈ Set.Icc β ψ,
+      HasDerivWithinAt (fun s : Real => (gSeq k s).inner x v w)
+        (-2 * ricciTensor (I := I) (gSeq k u) x v w) (Set.Icc β ψ) u)
+    (hinner : ∀ u ∈ Set.Icc β ψ,
+      Filter.Tendsto (fun k => (gSeq k u).inner x v w)
+        Filter.atTop (nhds ((gInf u).inner x v w)))
+    (hRicConvergence : ∀ ε : Real, 0 < ε → ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k →
+      ∀ u ∈ Set.Icc β ψ,
+        |ricciTensor (I := I) (gSeq k u) x v w
+          - ricciTensor (I := I) (gInf u) x v w| < ε)
+    {t : Real} (ht : t ∈ Set.Icc β ψ) :
+    HasDerivWithinAt (fun s : Real => (gInf s).inner x v w)
+      (-2 * ricciTensor (I := I) (gInf t) x v w) (Set.Icc β ψ) t := by
+  refine DifferentialGeometry.Analysis.hasDerivWithinAt_of_tendsto_of_tendstoUniformlyOn_deriv
+    (convex_Icc β ψ) ht
+    (f := fun k s => (gSeq k s).inner x v w)
+    (f' := fun k u => -2 * ricciTensor (I := I) (gSeq k u) x v w)
+    (g := fun s => (gInf s).inner x v w)
+    (h := fun u => -2 * ricciTensor (I := I) (gInf u) x v w)
+    hderiv hinner ?_
+  intro ε hε
+  obtain ⟨k0, hk0⟩ := hRicConvergence (ε / 2) (by positivity)
+  refine ⟨k0, fun k hk u hu => ?_⟩
+  have h1 := hk0 k hk u hu
+  rw [Real.norm_eq_abs]
+  have hfactor : -2 * ricciTensor (I := I) (gSeq k u) x v w
+      - -2 * ricciTensor (I := I) (gInf u) x v w
+      = -2 * (ricciTensor (I := I) (gSeq k u) x v w
+          - ricciTensor (I := I) (gInf u) x v w) := by ring
+  rw [hfactor, abs_mul, show |(-2 : Real)| = 2 by norm_num]
+  linarith
+
+
+end DifferentialGeometry.Geometry.Metric.Convergence

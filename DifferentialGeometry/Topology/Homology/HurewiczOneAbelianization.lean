@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathEvaluation
+public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
+public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+
+@[expose] public section
 
 noncomputable section
 
@@ -89,9 +92,10 @@ theorem integralSimplexImageGen_squareSegment (f : C(Square, X)) (P Q : Square)
     (σ : integralSingularSimplex 1 X)
     (h : ∀ t : Convexity.StdSimplex ℝ (Fin 2), f (squareAffineMap 1 ![P, Q] t) =
       (integralSingularSimplexEquiv 1 X σ) t) :
-    singularSimplexImageGen 1 f (squareAffineSimplex 1 ![P, Q]) = σ := by
+    singularSimplexImage 1 f (squareAffineSimplex 1 ![P, Q]) = σ := by
   apply (integralSingularSimplexEquiv 1 X).injective
-  rw [singularSimplexImageGen_apply_val, squareAffineSimplex_coe]
+  rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
+    Equiv.apply_symm_apply]
   apply ContinuousMap.ext
   intro t
   rw [ContinuousMap.comp_apply]
@@ -101,19 +105,19 @@ theorem integralPathChain_squareSegment (f : C(Square, X)) (P Q : Square)
     (σ : integralSingularSimplex 1 X)
     (h : ∀ t : Convexity.StdSimplex ℝ (Fin 2), f (squareAffineMap 1 ![P, Q] t) =
       (integralSingularSimplexEquiv 1 X σ) t) :
-    integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1 ![P, Q])) =
+    integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1 ![P, Q])) =
       integralSimplexChain 1 σ := by
   rw [integralSimplexImageGen_squareSegment f P Q σ h]
 
 theorem singularChainImageGen_squareFundamentalChain_boundary (f : C(Square, X)) :
     (integralSingularChains X).d 2 1 (singularChainImageGen 2 f squareFundamentalChain) =
-      integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1
+      integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1
         ![squareEast, squareNorthEast])) -
-      integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1
+      integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1
         ![squareNorth, squareNorthEast])) +
-      integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1
+      integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1
         ![squareOrigin, squareEast])) -
-      integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1
+      integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1
         ![squareOrigin, squareNorth])) := by
   rw [singularChainImageGen_d_eq, squareFundamentalChain_boundary]
   simp only [map_sub, map_add, singularChainImageGen_simplex, squareSegmentChain]
@@ -299,14 +303,11 @@ theorem pathConcatSquare_right {a b c : X} (p : Path a b) (q : Path b c) (s : un
     push_cast
     ring
 
-theorem stdSimplexHomeomorphUnitInterval_coe (t : Convexity.StdSimplex ℝ (Fin 2)) :
-    ((Convexity.StdSimplex.homeomorphI t : unitInterval) : ℝ) = t.weights 1 := rfl
-
 theorem squareInterpCoord_origin_east_zero (t : Convexity.StdSimplex ℝ (Fin 2)) :
     squareInterpCoord squareOrigin squareEast t 0 = Convexity.StdSimplex.homeomorphI t := by
   apply Subtype.ext
   simp only [squareInterpCoord, Subtype.coe_mk, squareOrigin, squareEast, squarePoint_zero,
-    stdSimplexHomeomorphUnitInterval_coe]
+    Convexity.StdSimplex.homeomorphI_apply_coe]
   push_cast
   ring
 
@@ -329,7 +330,7 @@ theorem squareInterpCoord_east_northEast_one (t : Convexity.StdSimplex ℝ (Fin 
     squareInterpCoord squareEast squareNorthEast t 1 = Convexity.StdSimplex.homeomorphI t := by
   apply Subtype.ext
   simp only [squareInterpCoord, Subtype.coe_mk, squareEast, squareNorthEast, squarePoint_one,
-    stdSimplexHomeomorphUnitInterval_coe]
+    Convexity.StdSimplex.homeomorphI_apply_coe]
   push_cast
   ring
 
@@ -337,7 +338,7 @@ theorem squareInterpCoord_north_northEast_zero (t : Convexity.StdSimplex ℝ (Fi
     squareInterpCoord squareNorth squareNorthEast t 0 = Convexity.StdSimplex.homeomorphI t := by
   apply Subtype.ext
   simp only [squareInterpCoord, Subtype.coe_mk, squareNorth, squareNorthEast, squarePoint_zero,
-    stdSimplexHomeomorphUnitInterval_coe]
+    Convexity.StdSimplex.homeomorphI_apply_coe]
   push_cast
   ring
 
@@ -359,7 +360,7 @@ theorem squareInterpCoord_origin_north_one (t : Convexity.StdSimplex ℝ (Fin 2)
     squareInterpCoord squareOrigin squareNorth t 1 = Convexity.StdSimplex.homeomorphI t := by
   apply Subtype.ext
   simp only [squareInterpCoord, Subtype.coe_mk, squareOrigin, squareNorth, squarePoint_one,
-    stdSimplexHomeomorphUnitInterval_coe]
+    Convexity.StdSimplex.homeomorphI_apply_coe]
   push_cast
   ring
 
@@ -711,7 +712,7 @@ theorem hurewiczOneLoopGeneration_punit (x : PUnit.{u + 1}) : HurewiczOneLoopGen
 
 noncomputable def abelianizationEquivOfSurjectiveKerEqCommutator {G : Type*} [Group G]
     {A : Type*} [CommGroup A] (f : G →* A) (hsurj : Function.Surjective f)
-    (hker : f.ker = commutator G) : Abelianization G ≃* A :=
+    (hker : f.ker = commutator G) : Group.Abelianization G ≃* A :=
   QuotientGroup.liftEquiv (commutator G) hsurj hker.symm
 
 def hurewiczSphereMonoidHom (x : X)
@@ -730,17 +731,16 @@ theorem abelianizationHomotopyGroupOne_equiv_of_hurewiczOne (x : X)
     (hsurj : Function.Surjective (sphereHurewicz 0 x c))
     (hker : ∀ a : HomotopyGroup (Fin 1) X x, sphereHurewicz 0 x c a = 0 →
       a ∈ commutator (HomotopyGroup (Fin 1) X x)) :
-    Nonempty (Abelianization (HomotopyGroup (Fin 1) X x) ≃*
+    Nonempty (Group.Abelianization (HomotopyGroup (Fin 1) X x) ≃*
       Multiplicative (integralSingularHomology 1 X)) := by
   refine ⟨abelianizationEquivOfSurjectiveKerEqCommutator
     (hurewiczSphereMonoidHom x c hmul) ?_ ?_⟩
   · intro y
     obtain ⟨a, ha⟩ := hsurj (Multiplicative.toAdd y)
     exact ⟨a, by simpa [hurewiczSphereMonoidHom] using congrArg Multiplicative.ofAdd ha⟩
-  · refine le_antisymm ?_ (Abelianization.commutator_subset_ker _)
+  · refine le_antisymm ?_ (Group.Abelianization.commutator_le_ker _)
     intro a ha
     rw [MonoidHom.mem_ker] at ha
     exact hker a (by simpa [hurewiczSphereMonoidHom] using ha)
-
 
 end DifferentialGeometry.Topology

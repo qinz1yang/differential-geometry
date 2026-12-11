@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
-import DifferentialGeometry.Bundle.Frame
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-open DifferentialGeometry.Geometry.Curvature
+module
 
-open DifferentialGeometry.Geometry.Connection
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
+
+@[expose] public section
+
 
 
 noncomputable section
@@ -53,17 +54,6 @@ lemma smoothExtensionFiber_contMDiff (x : M) (u : V x) :
       (F := F) (V := V) x u).choose with hσ
   change ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% (fun b => σ b))
   exact σ.contMDiff
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-lemma smoothExtensionTangent_mdiff (x : M) (v : TangentSpace I x) :
-    MDiff (T% (smoothExtensionTangent (I := I) x v)) :=
-  (smoothExtensionTangent_contMDiff (I := I) x v).mdifferentiable (by simp)
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [BoundarylessManifold I M]
-    [∀ (x : M), IsTopologicalAddGroup (V x)] [∀ (x : M), ContinuousSMul ℝ (V x)] in
-lemma smoothExtensionFiber_mdiff (x : M) (u : V x) :
-    MDiff (T% (smoothExtensionFiber (I := I) (F := F) (V := V) x u)) :=
-  (smoothExtensionFiber_contMDiff (I := I) (F := F) (V := V) x u).mdifferentiable (by simp)
 
 variable {cov : CovariantDerivative I F V}
 
@@ -160,11 +150,10 @@ lemma riemannSec_eq_of_Y_eq_at
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
-    [FiniteDimensional ℝ F] in
+    [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
 private lemma covApply_eventuallyEq_of_Z_eq
     (cov : CovariantDerivative I F V)
     {Y : Π b : M, TangentSpace I b} {Z Z' : Π b : M, V b} {x : M}
-    (_hY : MDiff (T% Y))
     (hZ : MDiff (T% Z)) (hZ' : MDiff (T% Z'))
     (hZZ' : ∀ᶠ b in 𝓝 x, Z b = Z' b) :
     ∀ᶠ b in 𝓝 x, covApply cov Y Z b = covApply cov Y Z' b := by
@@ -194,8 +183,6 @@ lemma riemannSec_eq_of_Z_eventuallyEq
     (hZZ' : ∀ᶠ b in 𝓝 x, Z b = Z' b) :
     riemannSec cov X Y Z x = riemannSec cov X Y Z' x := by
   classical
-  have hY_mdiff : MDiff (T% Y) := hY.mdifferentiable (by simp)
-  have hX_mdiff : MDiff (T% X) := hX.mdifferentiable (by simp)
   have hZ_mdiff : MDiff (T% Z) := by
     have : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% Z) :=
       hZ.of_le (by exact_mod_cast le_self_add)
@@ -216,9 +203,9 @@ lemma riemannSec_eq_of_Z_eventuallyEq
   have hcXZ'_at : MDiffAt (T% (covApply cov X Z')) x :=
     covApply_mdifferentiableAt_local (cov := cov) hX_at hZ'
   have hev_cYZ : ∀ᶠ b in 𝓝 x, covApply cov Y Z b = covApply cov Y Z' b :=
-    covApply_eventuallyEq_of_Z_eq cov hY_mdiff hZ_mdiff hZ'_mdiff hZZ'
+    covApply_eventuallyEq_of_Z_eq cov (Y := Y) hZ_mdiff hZ'_mdiff hZZ'
   have hev_cXZ : ∀ᶠ b in 𝓝 x, covApply cov X Z b = covApply cov X Z' b :=
-    covApply_eventuallyEq_of_Z_eq cov hX_mdiff hZ_mdiff hZ'_mdiff hZZ'
+    covApply_eventuallyEq_of_Z_eq cov (Y := X) hZ_mdiff hZ'_mdiff hZZ'
   have hT1 : cov.toFun (covApply cov Y Z) x = cov.toFun (covApply cov Y Z') x :=
     cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       hcYZ_at hcYZ'_at Filter.univ_mem hev_cYZ
@@ -252,7 +239,7 @@ private lemma mvfderiv_apply_contMDiff
       (fun b => (tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (Y b))).2) :=
     hsnd.comp hcomp
   refine hresult.congr fun b => ?_
-  simp only [tangentMap_snd, directionalDeriv_eq]
+  simp only [tangentMap_snd]
   with_unfolding_all rfl
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
@@ -687,7 +674,7 @@ private lemma riemannOpFun_smul_right
     (covApply_mdifferentiableAt_local (cov := cov) ((hYw x).mdifferentiableAt (by simp)) hZ_le)
 
 omit [SigmaCompactSpace M] in
-private lemma riemannOpFun_add_third
+lemma riemannOpFun_add_third
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v : TangentSpace I x) (w : TangentSpace I x) (u u' : V x) :
     riemannOpFun cov x v w (u + u') = riemannOpFun cov x v w u + riemannOpFun cov x v w u' := by
@@ -715,7 +702,7 @@ private lemma riemannOpFun_add_third
   exact riemannSec_add_third_smooth (cov := cov) hX hY hZu hZu'
 
 omit [SigmaCompactSpace M] in
-private lemma riemannOpFun_smul_third
+lemma riemannOpFun_smul_third
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v w : TangentSpace I x) (c : ℝ) (u : V x) :
     riemannOpFun cov x v w (c • u) = c • riemannOpFun cov x v w u := by
@@ -737,24 +724,24 @@ private lemma riemannOpFun_smul_third
       riemannOpFun_well_defined (cov := cov) hX hY hZu hX_eq hY_eq hZu_eq]
   exact riemannSec_smul_third_smooth (cov := cov) hcsmooth hX hY hZu
 
-private def riemannOp_Zslot
+def riemannOpThirdSlot
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v w : TangentSpace I x) : V x →ₗ[ℝ] V x where
   toFun u := riemannOpFun cov x v w u
   map_add' u u' := riemannOpFun_add_third (cov := cov) x v w u u'
   map_smul' c u := riemannOpFun_smul_third (cov := cov) x v w c u
 
-private noncomputable def riemannOp_Zslot_clm
+noncomputable def riemannOpThirdSlotCLM
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v w : TangentSpace I x) : V x →L[ℝ] V x :=
   haveI : T2Space (V x) := FiberBundle.t2Space F V x
   haveI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  LinearMap.toContinuousLinearMap (riemannOp_Zslot (cov := cov) x v w)
+  LinearMap.toContinuousLinearMap (riemannOpThirdSlot (cov := cov) x v w)
 
-private def riemannOp_Yslot
+def riemannOpSecondSlot
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v : TangentSpace I x) : TangentSpace I x →ₗ[ℝ] V x →L[ℝ] V x where
-  toFun w := riemannOp_Zslot_clm (cov := cov) x v w
+  toFun w := riemannOpThirdSlotCLM (cov := cov) x v w
   map_add' w w' := by
     have : T2Space (V x) := FiberBundle.t2Space F V x
     have : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
@@ -769,18 +756,18 @@ private def riemannOp_Yslot
     change riemannOpFun cov x v (c • w) u = c • riemannOpFun cov x v w u
     exact riemannOpFun_smul_right (cov := cov) x v c w u
 
-private noncomputable def riemannOp_Yslot_clm
+noncomputable def riemannOpSecondSlotCLM
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v : TangentSpace I x) : TangentSpace I x →L[ℝ] V x →L[ℝ] V x :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap (riemannOp_Yslot (cov := cov) x v)
+  LinearMap.toContinuousLinearMap (riemannOpSecondSlot (cov := cov) x v)
 
-private def riemannOp_Xslot
+def riemannOpFirstSlot
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →L[ℝ] V x →L[ℝ] V x where
-  toFun v := riemannOp_Yslot_clm (cov := cov) x v
+  toFun v := riemannOpSecondSlotCLM (cov := cov) x v
   map_add' v v' := by
     have : T2Space (V x) := FiberBundle.t2Space F V x
     have : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
@@ -806,7 +793,7 @@ noncomputable def riemannOp
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x →L[ℝ] V x :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap (riemannOp_Xslot (cov := cov) x)
+  LinearMap.toContinuousLinearMap (riemannOpFirstSlot (cov := cov) x)
 
 omit [SigmaCompactSpace M] in
 theorem riemannOp_apply_fun
@@ -847,6 +834,38 @@ lemma riemannOp_swap
       riemannOp_apply_smooth (cov := cov) hX hY hZ,
       riemannOp_apply_smooth (cov := cov) hY hX hZ,
       riemannSec_swap]
+
+omit [SigmaCompactSpace M] in
+theorem riemannOp_congr
+    (D C : CovariantDerivative I F V)
+    [CovariantDerivative.ContMDiffCovariantDerivative D ∞]
+    [CovariantDerivative.ContMDiffCovariantDerivative C ∞]
+    (hDC : ∀ (σ : (y : M) → V y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    (x : M) : riemannOp D x = riemannOp C x := by
+  ext v w u
+  let X := smoothExtensionTangent (I := I) x v
+  let Y := smoothExtensionTangent (I := I) x w
+  let Z := smoothExtensionFiber (I := I) (F := F) (V := V) x u
+  have hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X) :=
+    smoothExtensionTangent_contMDiff x v
+  have hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y) :=
+    smoothExtensionTangent_contMDiff x w
+  have hZ : ContMDiff I (I.prod 𝓘(ℝ, F)) ((∞ : WithTop ℕ∞) + 1) (T% Z) := by
+    simpa using smoothExtensionFiber_contMDiff (I := I) (V := V) x u
+  have hZdiff : ∀ y, MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% Z) y :=
+    hZ.mdifferentiable (by simp)
+  have hcovX : covApply D X Z = covApply C X Z := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) X (hZdiff y)
+  have hcovY : covApply D Y Z = covApply C Y Z := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) Y (hZdiff y)
+  change riemannSec D X Y Z x = riemannSec C X Y Z x
+  unfold riemannSec
+  rw [hDC _ x (covApply_mdifferentiableAt (cov := D) hY hZ),
+    hDC _ x (covApply_mdifferentiableAt (cov := D) hX hZ),
+    hDC Z x (hZdiff x), hcovX, hcovY]
 
 end RiemannOpBundling
 

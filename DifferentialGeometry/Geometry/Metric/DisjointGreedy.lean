@@ -1,14 +1,10 @@
-import Mathlib.Data.List.Pairwise
-import Mathlib.Data.Finset.Card
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
 
-/-!
-# Exhaustive finite greedy selection of disjoint sets
+public import Mathlib.Data.List.Pairwise
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
-The literal pick/delete recursion and the actual library greedy filter retain every ordering
-of a pairwise disjoint finite family. An exhaustive intersecting-ball selection must contain
-every member.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +12,7 @@ noncomputable section
 
 open Set
 
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 open Classical in
 def disjointGreedyDelete {X Y : Type*} (A : X → Set Y) : ℕ → List X → List X
@@ -68,18 +64,12 @@ theorem disjointGreedyDelete_eq_exhaustive_list {X Y : Type*} (S : Finset X)
   disjointGreedyDelete_eq_list A l.length l le_rfl (disjointGreedy_pairwise S A l hn hl hd)
 
 open Classical in
-theorem disjointGreedy_eq_list {X Y : Type*} (A : X → Set Y) (l : List X)
-    (hd : l.Pairwise (fun x y => Disjoint (A x) (A y))) :
-    List.pwFilter (fun x y => Disjoint (A x) (A y)) l = l :=
-  List.pwFilter_eq_self.mpr hd
-
-open Classical in
 theorem disjointGreedy_eq_exhaustive_list {X Y : Type*} (S : Finset X) (A : X → Set Y)
     (l : List X) (hn : l.Nodup) (hl : l.toFinset = S)
     (hd : (S : Set X).PairwiseDisjoint A) :
     List.pwFilter (fun x y => Disjoint (A x) (A y)) l = l := by
   classical
-  exact disjointGreedy_eq_list A l (disjointGreedy_pairwise S A l hn hl hd)
+  exact List.pwFilter_eq_self.mpr (disjointGreedy_pairwise S A l hn hl hd)
 
 theorem exhaustive_disjoint_selection_eq {X Y : Type*} {S I : Set X} (A : X → Set Y)
     (hIS : I ⊆ S) (hd : S.PairwiseDisjoint A)
@@ -92,4 +82,4 @@ theorem exhaustive_disjoint_selection_eq {X Y : Type*} {S I : Set X} (A : X → 
   · simpa only [hxi] using hi
   · exact False.elim (Set.disjoint_left.mp (hd hx (hIS hi) hxi) hyx hyi)
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

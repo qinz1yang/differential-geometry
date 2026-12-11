@@ -1,0 +1,70 @@
+module
+
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricArea
+public import DifferentialGeometry.Geometry.Metric.ChartConvergence
+
+public section
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter Bundle Manifold DifferentialGeometry MeasureTheory
+open DifferentialGeometry.Topology
+open scoped Topology ContDiff Manifold NNReal ENNReal
+
+namespace DifferentialGeometry.Geometry
+
+variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+
+theorem exists_pos_quadratic_lower (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
+    {C' : Set E} (hC' : IsCompact C') (hCt : C' ⊆ e.target) :
+    ∃ lam : ℝ, 0 < lam ∧ ∀ y ∈ C', ∀ ξ : E, lam * ‖ξ‖ ^ 2 ≤ g.inner (e.symm y)
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) := by
+  let Q : E → E →ₗ[ℝ] E →ₗ[ℝ] ℝ := fun y => chartMetricBilinear g e y
+  have hqc : ContinuousOn (fun p : E × E => Q p.1 p.2 p.2) (C' ×ˢ Set.univ) := by
+    refine (continuousOn_chart_quadratic g he).mono ?_
+    intro p hp
+    exact hCt hp.1
+  have hqpos : ∀ y ∈ C', ∀ ξ : E, ξ ≠ 0 → 0 < Q y ξ ξ := by
+    intro y hy ξ hξ
+    have hinj := (bijective_mfderiv_chart_symm he (hCt hy)).1
+    have hne : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ ≠ 0 := fun h0 =>
+      hξ (hinj (h0.trans ((mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y).map_zero).symm))
+    change 0 < g.inner (e.symm y)
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
+    exact g.pos (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) hne
+  obtain ⟨lam, _C, hlam, _hC, hbounds⟩ :=
+    DifferentialGeometry.Analysis.exists_uniform_quadratic_form_bounds_of_compact (X := E) (V := E)
+      (K := C') hC' hqc hqpos
+  exact ⟨lam, hlam, fun y hy ξ => (hbounds y hy ξ).1⟩
+
+
+theorem area_tendsto_of_chart_metric_tendsto [T2Space M]
+    {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
+    {B : Set M} (hB : IsCompact B)
+    (hGn : ∀ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, ∀ C' : Set E, IsCompact C' →
+      C' ⊆ e.target ∩ e.symm ⁻¹' B → ∀ (k : ℕ) (ξ η : E), TendstoUniformlyOn
+        (fun n => iteratedFDeriv ℝ k (fun y => (Gn n).inner (e.symm y)
+          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η)))
+        (iteratedFDeriv ℝ k (fun y => G.inner (e.symm y)
+          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η)))
+        atTop C')
+    {q : C(closedDisk, M)} (hqB : range q ⊆ B)
+    (hqint : IntegrableOn (riemannianAreaDensity G (diskExtension q)) (Metric.closedBall 0 1)) :
+    Tendsto (fun n => riemannianDiskArea (Gn n) q) atTop (𝓝 (riemannianDiskArea G q)) :=
+  area_tendsto_of_metric_tendsto (fun _ hε => Metric.relative_metric_tendsto_of_chart_tendsto hB
+    hGn hε) hqB hqint
+
+
+
+
+
+
+
+end DifferentialGeometry.Geometry

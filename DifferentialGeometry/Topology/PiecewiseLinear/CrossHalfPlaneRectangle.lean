@@ -3,9 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
-import DifferentialGeometry.Topology.PiecewiseLinear.CurvePrism
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
+public import DifferentialGeometry.Topology.Compactness.UniformInjectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurvePrism
+
+@[expose] public section
 
 open Set Metric
 

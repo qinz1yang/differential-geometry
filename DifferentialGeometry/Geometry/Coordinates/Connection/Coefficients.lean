@@ -1,14 +1,19 @@
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.Tensor.Coordinates
+namespace DifferentialGeometry.Geometry.Coordinates.Connection
 
-open Bundle Set DifferentialGeometry.TensorLieDeriv Filter
+open _root_.Bundle Set DifferentialGeometry.Geometry.Connection.TensorNabla Filter
 open scoped Manifold ContDiff Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
@@ -82,4 +87,4 @@ theorem connCoeff_eq_christoffelAlong_coord
   rw [mfderiv_extChartAt_self]
   rfl
 
-end DifferentialGeometry.Tensor.Coordinates
+end DifferentialGeometry.Geometry.Coordinates.Connection

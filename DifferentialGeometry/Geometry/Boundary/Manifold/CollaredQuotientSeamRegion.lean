@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -8,7 +13,6 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Boundary
 
-open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 universe u v
 
@@ -30,6 +34,7 @@ private abbrev rightStrip (G : CollaredGluing I X ι) (i : ι) :
     ↥(G.right i).carrier × Ico (0 : ℝ) (G.ε i) → X :=
   fun p => G.collarRight i (p.1, icoToIcc p.2)
 
+omit [Finite ι] in
 private theorem range_leftStrip (G : CollaredGluing I X ι) (i : ι) :
     range (leftStrip G i) = range (G.collarLeftOpen i) := by
   refine Set.ext fun x => ⟨?_, ?_⟩
@@ -38,6 +43,7 @@ private theorem range_leftStrip (G : CollaredGluing I X ι) (i : ι) :
   · rintro ⟨p, rfl⟩
     exact ⟨p, (CollaredGluing.collarLeftOpen_apply G i p).symm⟩
 
+omit [Finite ι] in
 private theorem range_rightStrip (G : CollaredGluing I X ι) (i : ι) :
     range (rightStrip G i) = range (G.collarRightOpen i) := by
   refine Set.ext fun x => ⟨?_, ?_⟩
@@ -46,11 +52,13 @@ private theorem range_rightStrip (G : CollaredGluing I X ι) (i : ι) :
   · rintro ⟨p, rfl⟩
     exact ⟨p, (CollaredGluing.collarRightOpen_apply G i p).symm⟩
 
+omit [Finite ι] in
 theorem isOpen_range_collarLeftOpen_union_collarRightOpen (G : CollaredGluing I X ι)
     (h : G.CollarOpenEmbedding) (i : ι) :
     IsOpen (range (G.collarLeftOpen i) ∪ range (G.collarRightOpen i)) :=
   (isOpen_range_collarLeftOpen G h i).union (isOpen_range_collarRightOpen G h i)
 
+omit [Finite ι] in
 theorem block_subset_range_collarLeft_union_collarRight (G : CollaredGluing I X ι)
     [IsManifold I 1 X] (i : ι) :
     (G.toBoundaryGluing).block i ⊆ range (G.collarLeft i) ∪ range (G.collarRight i) := by
@@ -58,6 +66,7 @@ theorem block_subset_range_collarLeft_union_collarRight (G : CollaredGluing I X 
   · exact Or.inl ⟨(⟨x, hx⟩, ⟨0, le_rfl, (G.ε_pos i).le⟩), G.collarLeft_zero i ⟨x, hx⟩⟩
   · exact Or.inr ⟨(⟨x, hx⟩, ⟨0, le_rfl, (G.ε_pos i).le⟩), G.collarRight_zero i ⟨x, hx⟩⟩
 
+omit [Finite ι] in
 private theorem mem_range_union_of_rel (G : CollaredGluing I X ι) [IsManifold I 1 X] {i : ι}
     {x y : X} (hxy : (G.toBoundaryGluing).rel x y)
     (hx : x ∈ range (G.collarLeftOpen i) ∪ range (G.collarRightOpen i)) :
@@ -127,6 +136,7 @@ private theorem mem_range_union_of_rel (G : CollaredGluing I X ι) [IsManifold I
           exact (G.toBoundaryGluing).flip_of_mem_right z.2
         exact hflipeq.symm.trans hflip.symm
 
+omit [Finite ι] in
 theorem isOpen_quotientMk_image_range_collarOpen (G : CollaredGluing I X ι) [IsManifold I 1 X]
     (h : G.CollarOpenEmbedding) (i : ι) :
     IsOpen (Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) ''
@@ -137,6 +147,7 @@ theorem isOpen_quotientMk_image_range_collarOpen (G : CollaredGluing I X ι) [Is
   exact ⟨fun hx => G.mem_range_union_of_rel hxy hx,
     fun hy => G.mem_range_union_of_rel ((G.toBoundaryGluing).setoid.symm hxy) hy⟩
 
+omit [Finite ι] in
 theorem quotientMk_image_range_collarOpen_subset_range_seamChart (G : CollaredGluing I X ι)
     [IsManifold I 1 X] (i : ι) :
     Quotient.mk'' (s₁ := G.toBoundaryGluing.setoid) ''

@@ -1,27 +1,28 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Data.Fin.SuccPred
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Data.Fin.SuccPred
+
+@[expose] public section
 
 set_option autoImplicit false
 
 open Set Function
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Topology.Ends
 
 def HasAtLeastEnds (X : Type*) [TopologicalSpace X] (k : ℕ) : Prop :=
   ∃ K : Set X, IsCompact K ∧ ∃ x : Fin k → X,
     (∀ i, x i ∉ K) ∧ Injective (fun i => connectedComponentIn Kᶜ (x i)) ∧
       ∀ i, ¬ IsCompact (closure (connectedComponentIn Kᶜ (x i)))
 
-
 def HasExactlyEnds (X : Type*) [TopologicalSpace X] (k : ℕ) : Prop :=
   HasAtLeastEnds X k ∧ ¬ HasAtLeastEnds X (k + 1)
-
 
 def HasAtMostTwoEnds (X : Type*) [TopologicalSpace X] : Prop :=
   ¬ HasAtLeastEnds X 3
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
 
 theorem HasAtLeastEnds.mono {k l : ℕ} (h : HasAtLeastEnds X l) (hkl : k ≤ l) :
     HasAtLeastEnds X k := by
@@ -55,16 +56,13 @@ theorem hasAtLeastEnds_homeomorph_iff (e : X ≃ₜ Y) (k : ℕ) :
     HasAtLeastEnds X k ↔ HasAtLeastEnds Y k :=
   ⟨hasAtLeastEnds_map e, hasAtLeastEnds_map e.symm⟩
 
-
 theorem hasExactlyEnds_homeomorph_iff (e : X ≃ₜ Y) (k : ℕ) :
     HasExactlyEnds X k ↔ HasExactlyEnds Y k := by
   simp only [HasExactlyEnds, hasAtLeastEnds_homeomorph_iff e]
 
-
 theorem hasAtMostTwoEnds_homeomorph_iff (e : X ≃ₜ Y) :
     HasAtMostTwoEnds X ↔ HasAtMostTwoEnds Y := by
   simp only [HasAtMostTwoEnds, hasAtLeastEnds_homeomorph_iff e]
-
 
 theorem not_hasAtLeastEnds_of_compact [CompactSpace X] {k : ℕ} (hk : 0 < k) :
     ¬ HasAtLeastEnds X k := by
@@ -74,4 +72,4 @@ theorem not_hasAtLeastEnds_of_compact [CompactSpace X] {k : ℕ} (hk : 0 < k) :
 theorem hasAtMostTwoEnds_of_not_hasAtLeastEnds_two (h : ¬ HasAtLeastEnds X 2) :
     HasAtMostTwoEnds X := fun hthree => h (hthree.mono (by decide))
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Topology.Ends

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
-import DifferentialGeometry.Geometry.Comparison.LineDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LineDistance
+public import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
+
+public section
 
 set_option autoImplicit false
 
 open Set Metric
 open scoped NNReal
 
-namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+namespace DifferentialGeometry.Geometry.Comparison
 
 open Metric.EuclideanCone
 
@@ -41,4 +45,4 @@ theorem lineCoordinate_twoRayPath_mk_eq_zero_iff (a b u : Y) {r : ℝ≥0}
   · intro h
     rw [h, min_eq_right (by linarith [Real.pi_pos]), Real.cos_pi_div_two, mul_zero]
 
-end DifferentialGeometry.Geometry.Comparison.Toponogov
+end DifferentialGeometry.Geometry.Comparison

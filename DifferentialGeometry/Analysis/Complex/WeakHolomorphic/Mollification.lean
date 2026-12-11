@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -26,19 +31,9 @@ private theorem convolution_fderiv_apply
     (hc.fderiv ℝ) (hρ.continuous_fderiv (by simp)) z v]
   rfl
 
-private theorem reflected_test_fderiv
-    {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (z y v : ℂ) :
-    fderiv ℝ (fun t => ρ (z - t)) y v = -(fderiv ℝ ρ (z - y) v) := by
-  have hd := ((hρ.differentiable (by simp)) (z - y)).hasFDerivAt.comp y
-    ((hasFDerivAt_const z y).sub (hasFDerivAt_id y))
-  change (fderiv ℝ (ρ ∘ fun t => z - t) y) v = _
-  rw [hd.fderiv]
-  simp
+namespace Complex
 
-/-- A smooth compact convolution commutes with the literal weak `∂bar` equation
-where the translated kernel support remains in the original weak-equation domain.
-Both inputs need only be locally integrable; the right-hand side need not be continuous. -/
-theorem convolution_dbar_of_integral_realTestDbar_smul
+theorem convolution_dbar_of_weak_dbar_equation
     {Ω : Set ℂ} {F G : ℂ → V}
     (hF : LocallyIntegrable F volume) (hG : LocallyIntegrable G volume)
     (hweak : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → tsupport φ ⊆ Ω →
@@ -77,7 +72,7 @@ theorem convolution_dbar_of_integral_realTestDbar_smul
       (fun y => (- (1 / 2 : ℂ)) • (D 1 y + Complex.I • D Complex.I y)) := by
     funext y
     dsimp only [ψ, D]
-    rw [reflected_test_fderiv hρ, reflected_test_fderiv hρ]
+    rw [fderiv_comp_const_sub hρ, fderiv_comp_const_sub hρ]
     have hreal (r : ℝ) : (r : ℂ) • F y = r • F y :=
       IsScalarTower.algebraMap_smul ℂ r (F y)
     simp only [Complex.ofReal_neg]
@@ -93,8 +88,8 @@ theorem convolution_dbar_of_integral_realTestDbar_smul
   rw [convolution_fderiv_apply hF hρ hc, convolution_fderiv_apply hF hρ hc]
   exact hh
 
-/-- The exact `∂bar` equation for normalized bump mollifications on a buffered
-inner ball. This applies unchanged to operator-valued gauges. -/
+end Complex
+
 theorem normed_bump_convolution_dbar_eq_on_ball
     {F G : ℂ → V} (hF : LocallyIntegrable F volume) (hG : LocallyIntegrable G volume)
     {c : ℂ} {r R : ℝ}
@@ -111,13 +106,13 @@ theorem normed_bump_convolution_dbar_eq_on_ball
             (ρ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] F) z Complex.I) =
         (ρ.normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] G) z := by
   intro z hz
-  apply (convolution_dbar_of_integral_realTestDbar_smul hF hG hweak
+  apply (Complex.convolution_dbar_of_weak_dbar_equation hF hG hweak
     ρ.contDiff_normed ρ.hasCompactSupport_normed z ?_).2
   intro y hy
-  have hyz : dist y z ≤ ρ.rOut := by
+  have : dist y z ≤ ρ.rOut := by
     rw [ρ.tsupport_normed_eq] at hy
     simpa only [mem_closedBall, dist_zero_right, dist_eq_norm, sub_zero, norm_sub_rev] using hy
-  have hzc : dist z c < r := hz
+  have : dist z c < r := hz
   exact (dist_triangle y z c).trans_lt (by linarith)
 
 end DifferentialGeometry.Analysis

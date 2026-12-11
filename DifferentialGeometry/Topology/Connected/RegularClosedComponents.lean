@@ -1,10 +1,20 @@
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Frontier
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Compactness.Compact
+module
 
-open Set
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.Frontier
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+
+public section
+
+open Set Manifold
+open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
@@ -84,7 +94,6 @@ theorem frontier_inter_closure_interior_component_nonempty
   exact (frontier_inter_closure_connectedComponentIn_nonempty hU ha).mono
     (inter_subset_inter_left _ frontier_interior_subset)
 
-
 theorem frontier_connectedComponentIn_eq_iUnion [LocallyConnectedSpace X]
     (hK : IsClosed K) {ι : Type*} (F : ι → Set X)
     (hF : ∀ i, IsPreconnected (F i)) (hfront : frontier K = ⋃ i, F i)
@@ -113,6 +122,8 @@ theorem frontier_connectedComponentIn_eq_iUnion [LocallyConnectedSpace X]
 
 end DifferentialGeometry.Topology
 
+
+
 namespace DifferentialGeometry.Topology
 
 variable {X : Type*} [TopologicalSpace X] {K : Set X}
@@ -130,6 +141,70 @@ theorem interior_connectedComponentIn_eq_inter [DiscreteTopology (ConnectedCompo
 
 end DifferentialGeometry.Topology
 
+namespace DifferentialGeometry.Topology
+
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+  [T2Space M] [LocallyConnectedSpace M]
+
+theorem connectedComponentIn_spherical_boundary
+    {K : Set M} (hK : IsCompact K) (hreg : closure (interior K) = K)
+    {ι : Type*}
+    (s : ι → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M)
+    (hs : ∀ i, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (s i))
+    (hfront : frontier K = ⋃ i, range (s i))
+    {y : M} (hy : y ∈ interior K)
+    (hatlas : ∃ charts : ChartedSpace (EuclideanHalfSpace 3) K,
+      let _ := charts
+      IsManifold (𝓡∂ 3) ∞ K ∧
+        Subtype.val '' ((𝓡∂ 3).boundary K) = frontier K ∧
+        Subtype.val '' ((𝓡∂ 3).interior K) = interior K) :
+    let C := connectedComponentIn K y
+    IsCompact C ∧ IsConnected C ∧ closure (interior C) = C ∧
+      IsConnected (interior C) ∧
+      frontier C = ⋃ i ∈ {i | (range (s i) ∩ C).Nonempty}, range (s i) := by
+  obtain ⟨charts, hman, hboundary, hinterior⟩ := hatlas
+  let _ : ChartedSpace (EuclideanHalfSpace 3) K := charts
+  let _ : IsManifold (𝓡∂ 3) ∞ K := hman
+  let _ : LocallyConnectedSpace K :=
+    ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 3) K
+  let C := connectedComponentIn K y
+  have hyK : y ∈ K := interior_subset hy
+  have hyC : y ∈ C := mem_connectedComponentIn hyK
+  have hcompact : IsCompact C := isCompact_connectedComponentIn hK y
+  have hconn : IsConnected C := isConnected_connectedComponentIn_iff.mpr hyK
+  have hregC : closure (interior C) = C := closure_interior_connectedComponentIn hreg y
+  have hfrontsub : frontier C ⊆ frontier K := frontier_connectedComponentIn_subset K y
+  have hyint : y ∈ interior C :=
+    (mem_interior_iff_notMem_frontier hyC).mpr fun h => (hfrontsub h).2 hy
+  let _ : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
+  have hF (i : ι) : IsPreconnected (range (s i)) :=
+    isPreconnected_range (hs i).contMDiff.continuous
+  have hfrontC : frontier C =
+      ⋃ i, ⋃ (_ : (range (s i) ∩ C).Nonempty), range (s i) :=
+    frontier_connectedComponentIn_eq_iUnion hK.isClosed (fun i => range (s i)) hF hfront y
+  have hfront' : frontier C =
+      ⋃ i ∈ {i | (range (s i) ∩ C).Nonempty}, range (s i) := by
+    rw [hfrontC]
+    ext z
+    simp only [mem_iUnion, Set.mem_ofPred_eq, exists_prop]
+  have hpre : IsPreconnected
+      ((𝓡∂ 3).interior K ∩ connectedComponent (⟨y, hyK⟩ : K)) :=
+    DifferentialGeometry.Topology.Manifold.isPreconnected_manifold_interior_inter_connectedComponent
+      (I := 𝓡∂ 3) (M := K) ⟨y, hyK⟩
+  have himage : Subtype.val ''
+      ((𝓡∂ 3).interior K ∩ connectedComponent (⟨y, hyK⟩ : K)) = interior C := by
+    rw [image_inter Subtype.val_injective, hinterior, ← connectedComponentIn_eq_image hyK,
+      interior_connectedComponentIn_eq_inter]
+  have hpre' : IsPreconnected (interior C) := by
+    rw [← himage]
+    exact hpre.image Subtype.val continuous_subtype_val.continuousOn
+  exact ⟨hcompact, hconn, hregC, ⟨⟨y, hyint⟩, hpre'⟩, hfront'⟩
+
+end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
@@ -264,7 +339,6 @@ theorem component_union_meeting_regular_closed
     rw [heq]
     exact hWclosed.sdiff hO
   exact ⟨hRW, hlow, hregular, hfront, hremoved⟩
-
 
 theorem component_union_meeting_compact_regular_closed
     [DiscreteTopology (ConnectedComponents W)] (hWcompact : IsCompact W)

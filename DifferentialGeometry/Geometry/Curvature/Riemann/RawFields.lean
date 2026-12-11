@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +32,6 @@ abbrev RawFourTensorField :=
   (x : M) -> TangentSpace I x -> TangentSpace I x -> TangentSpace I x ->
     TangentSpace I x -> Real
 
-
 abbrev InverseMetricComponents (M : Type*) (Idx : Type*) :=
   M -> Idx -> Idx -> Real
 
@@ -42,7 +44,6 @@ def connectionRiemannCurvatureField
       (cov (fun y => (cov Z y) (X y)) x) (Y x) -
         (cov Z x) (VectorField.mlieBracket I X Y x)
 
-
 theorem connectionRiemannCurvatureField_swap
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X Y Z : RawTangentField (I := I) (M := M)) (x : M) :
@@ -52,6 +53,35 @@ theorem connectionRiemannCurvatureField_swap
   rw [VectorField.mlieBracket_swap_apply (I := I) (V := Y) (W := X) (x := x)]
   simp [map_neg, sub_eq_add_neg]
   abel
+
+theorem connectionRiemannCurvatureField_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [hD : CovariantDerivative.ContMDiffCovariantDerivative D ∞]
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    {X Y Z : RawTangentField (I := I) (M := M)} {x : M}
+    (hX : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% X) x)
+    (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% Y) x)
+    (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
+    connectionRiemannCurvatureField D X Y Z x =
+      connectionRiemannCurvatureField C X Y Z x := by
+  have hDZ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+      (fun y => (⟨y, D Z y⟩ : TotalSpace (E →L[ℝ] E)
+        (fun y => TangentSpace I y →L[ℝ] TangentSpace I y))) := by
+    rw [← contMDiffOn_univ]
+    exact hD.contMDiff.contMDiff (by simpa using hZ.contMDiffOn)
+  have hDZ_at := (hDZ x).mdifferentiableAt (by simp)
+  have hDX := hDZ_at.clm_bundle_apply hX
+  have hDY := hDZ_at.clm_bundle_apply hY
+  have hinnerX : (fun y => D Z y (X y)) = (fun y => C Z y (X y)) := by
+    funext y
+    rw [hDC Z y ((hZ y).mdifferentiableAt (by simp))]
+  have hinnerY : (fun y => D Z y (Y y)) = (fun y => C Z y (Y y)) := by
+    funext y
+    rw [hDC Z y ((hZ y).mdifferentiableAt (by simp))]
+  unfold connectionRiemannCurvatureField
+  rw [hDC _ x hDY, hDC _ x hDX,
+    hDC Z x ((hZ x).mdifferentiableAt (by simp)), hinnerX, hinnerY]
 
 section MetricTrace
 
@@ -66,7 +96,6 @@ def InverseMetricComponentsInFrame [DecidableEq Idx]
         (if i = j then 1 else 0) ∧
       (∑ k : Idx, g.inner x (frame i x) (frame k x) * gInv x k j) =
         (if i = j then 1 else 0)
-
 
 theorem invComp_symm [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M)
@@ -122,7 +151,6 @@ theorem ricciFromRiemann04TraceInFrame_apply
         gInv x k l * Riemann04 x (frame k x) X Y (frame l x) :=
   rfl
 
-
 def scalarFromRicciTraceInFrame
     (Ric : RawTwoTensorField (I := I) (M := M))
     (gInv : InverseMetricComponents M Idx)
@@ -143,9 +171,9 @@ end MetricTrace
 
 end DifferentialGeometry.Geometry.Curvature
 
-namespace DifferentialGeometry.Integral.Connection
+namespace DifferentialGeometry.Geometry.Curvature.Riemann
 
 abbrev InverseMetricComponents :=
   DifferentialGeometry.Geometry.Curvature.InverseMetricComponents
 
-end DifferentialGeometry.Integral.Connection
+end DifferentialGeometry.Geometry.Curvature.Riemann

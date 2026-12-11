@@ -1,34 +1,57 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
-import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
+module
 
-/-!
-# Actual compact carrier underlying cutting along signed torus collars
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
 
-A finite union in the product of the known carrier and a finite real coordinate space duplicates
-only the zero levels. Each side has its own nonzero label near zero; the smooth labels vanish at
-the outer edge of its compact half band. Projection reconstructs the given carrier.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint GC.GraphManifold
+open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 universe u
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3} {n : ℕ}
 
-def carrierCutSign (b : Bool) (s : ℝ) : ℝ := if b then -s else s
-
 def carrierCutTag (j : Fin n) (b : Bool) (s : ℝ) : Fin n → ℝ :=
-  fun i => if i = j then carrierCutSign b (1 - seamCut s) else 0
+  fun i => if i = j then sphereCutSign b (1 - seamCut s) else 0
 
 def carrierCutBand (c : Fin n → PartialDiffeomorph signedCollarModel (𝓡 3)
     (Torus × ℝ) Q.Carrier ∞) (j : Fin n) (b : Bool) (p : Torus × ℝ) :
     Q.Carrier × (Fin n → ℝ) :=
-  (c j (p.1, carrierCutSign b p.2), carrierCutTag j b p.2)
+  (c j (p.1, sphereCutSign b p.2), carrierCutTag j b p.2)
 
 def carrierCutOutside (c : Fin n → PartialDiffeomorph signedCollarModel (𝓡 3)
     (Torus × ℝ) Q.Carrier ∞) : Set Q.Carrier :=
@@ -61,18 +84,18 @@ theorem carrierCutBand_continuousOn
     (c : Fin n → PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) Q.Carrier ∞)
     (hs : ∀ j, (c j).source = signedCollarSource) (j : Fin n) (b : Bool) :
     ContinuousOn (carrierCutBand c j b) ((univ : Set Torus) ×ˢ Icc (0 : ℝ) (1 / 2)) := by
-  have hsign : Continuous (carrierCutSign b) := by
+  have hsign : Continuous (sphereCutSign b) := by
     cases b
     · exact continuous_id
     · exact continuous_neg
-  have hp : Continuous fun p : Torus × ℝ => (p.1, carrierCutSign b p.2) :=
+  have hp : Continuous fun p : Torus × ℝ => (p.1, sphereCutSign b p.2) :=
     continuous_fst.prodMk (hsign.comp continuous_snd)
   have hmap : ∀ p ∈ ((univ : Set Torus) ×ˢ Icc (0 : ℝ) (1 / 2)),
-      (p.1, carrierCutSign b p.2) ∈ (c j).source := by
+      (p.1, sphereCutSign b p.2) ∈ (c j).source := by
     intro p h
     rw [hs j]
-    change -1 < carrierCutSign b p.2 ∧ carrierCutSign b p.2 < 1
-    cases b <;> simp only [carrierCutSign, Bool.false_eq_true, ↓reduceIte] <;>
+    change -1 < sphereCutSign b p.2 ∧ sphereCutSign b p.2 < 1
+    cases b <;> simp only [sphereCutSign, Bool.false_eq_true, ↓reduceIte] <;>
       constructor <;> linarith [h.2.1, h.2.2]
   have htag : Continuous fun p : Torus × ℝ => carrierCutTag j b p.2 := by
     apply continuous_pi
@@ -151,7 +174,7 @@ theorem carrierCutZero_fold
     (c : Fin n → PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) Q.Carrier ∞)
     (j : Fin n) (b : Bool) (t : Torus) : carrierCutFold c (carrierCutZero c j b t) =
       c j (t, 0) := by
-  cases b <;> simp [carrierCutFold, carrierCutZero, carrierCutBand, carrierCutSign]
+  cases b <;> simp [carrierCutFold, carrierCutZero, carrierCutBand, sphereCutSign]
 
 theorem carrierCutZero_ne
     (c : Fin n → PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) Q.Carrier ∞)
@@ -159,7 +182,7 @@ theorem carrierCutZero_ne
   intro h
   have he := congrArg (fun x : CarrierCutSpace c => x.val.2 j) h
   have hc : seamCut 0 = 0 := seamCut_of_le (by norm_num)
-  simp [carrierCutZero, carrierCutBand, carrierCutTag, carrierCutSign, hc] at he
+  simp [carrierCutZero, carrierCutBand, carrierCutTag, sphereCutSign, hc] at he
   norm_num at he
 
 theorem carrierCutOutside_coordinate
@@ -192,7 +215,7 @@ theorem carrierCutOutside_coordinate
 theorem carrierCutTag_zero_of_ge (j : Fin n) (b : Bool) {s : ℝ} (hs : 1 / 2 ≤ s) :
     carrierCutTag j b s = 0 := by
   ext i
-  simp [carrierCutTag, carrierCutSign, seamCut_of_ge hs]
+  simp [carrierCutTag, sphereCutSign, seamCut_of_ge hs]
 
 theorem carrierCutBand_mem_of_height
     (c : Fin n → PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) Q.Carrier ∞)
@@ -203,16 +226,16 @@ theorem carrierCutBand_mem_of_height
   by_cases hsmall : p.2 ≤ 1 / 2
   · exact Or.inr (mem_iUnion.mpr ⟨j, mem_iUnion.mpr ⟨b, p,
       ⟨mem_univ _, hp0, hsmall⟩, rfl⟩⟩)
-  · have hsrc : (p.1, carrierCutSign b p.2) ∈ (c j).source := by
+  · have hsrc : (p.1, sphereCutSign b p.2) ∈ (c j).source := by
       rw [hs j]
-      change -1 < carrierCutSign b p.2 ∧ carrierCutSign b p.2 < 1
-      cases b <;> simp only [carrierCutSign, Bool.false_eq_true, ↓reduceIte] <;>
+      change -1 < sphereCutSign b p.2 ∧ sphereCutSign b p.2 < 1
+      cases b <;> simp only [sphereCutSign, Bool.false_eq_true, ↓reduceIte] <;>
         constructor <;> linarith
-    have hout : c j (p.1, carrierCutSign b p.2) ∈ carrierCutOutside c := by
+    have hout : c j (p.1, sphereCutSign b p.2) ∈ carrierCutOutside c := by
       apply (carrierCutOutside_coordinate c hs hd j _ hsrc).mpr
-      cases b <;> simp only [carrierCutSign, Bool.false_eq_true, ↓reduceIte] <;>
+      cases b <;> simp only [sphereCutSign, Bool.false_eq_true, ↓reduceIte] <;>
         intro h <;> linarith [h.1, h.2, lt_of_not_ge hsmall]
-    refine Or.inl ⟨c j (p.1, carrierCutSign b p.2), hout, ?_⟩
+    refine Or.inl ⟨c j (p.1, sphereCutSign b p.2), hout, ?_⟩
     exact Prod.ext rfl (carrierCutTag_zero_of_ge j b (lt_of_not_ge hsmall).le).symm
 
 def carrierCutHalfLift
@@ -229,7 +252,7 @@ theorem carrierCutHalfLift_fold
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (j : Fin n) (b : Bool) (p : halfCollarSource) :
     carrierCutFold c (carrierCutHalfLift c hs hd j b p) =
-      c j (p.val.1, carrierCutSign b (p.val.2.val 0)) := rfl
+      c j (p.val.1, sphereCutSign b (p.val.2.val 0)) := rfl
 
 theorem carrierCutZero_continuous
     (c : Fin n → PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) Q.Carrier ∞)
@@ -260,4 +283,4 @@ theorem carrierCutZero_isClosedEmbedding
     _root_.Topology.IsClosedEmbedding (carrierCutZero c j b) :=
   (carrierCutZero_continuous c hs j b).isClosedEmbedding (carrierCutZero_injective c hs j b)
 
-end GC.Seifert
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert

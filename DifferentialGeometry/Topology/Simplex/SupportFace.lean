@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import Mathlib.Analysis.Convex.StdSimplex
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 noncomputable section
 

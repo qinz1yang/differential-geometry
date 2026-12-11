@@ -1,15 +1,18 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
-import DifferentialGeometry.Geometry.Thurston.Transport
-import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
-namespace GC.Endpoint
+namespace DifferentialGeometry.Topology.ThreeManifold.Geometrization
 universe u
 
-namespace NoCuts
+
 variable (P : ConnectedClosedOrientedManifold.{u} 3)
 
 abbrev carrier : CompactCarrier.{u} where
@@ -21,29 +24,19 @@ abbrev carrier : CompactCarrier.{u} where
     (EuclideanSpace ℝ (Fin 3)) P.Carrier
   orientation := P.orientation
 
-private def openUnivDiffeomorph {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    (U : TopologicalSpace.Opens M) (h : ∀ x : M, x ∈ U) : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ M where
-  toFun := Subtype.val
-  invFun x := ⟨x, h x⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
-
 def interiorDiffeomorph : (carrier P).interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ P.Carrier :=
-  openUnivDiffeomorph _ (fun _ => BoundarylessManifold.isInteriorPoint)
+  Diffeomorph.opensOfForallMem _ (fun _ => BoundarylessManifold.isInteriorPoint)
 
 def pieceInteriorDiffeomorph :
     (carrier P).pieceInterior ⊤ ≃ₘ⟮𝓡 3, 𝓡 3⟯ P.Carrier :=
-  openUnivDiffeomorph _ (fun _ => ⟨trivial, BoundarylessManifold.isInteriorPoint⟩)
+  Diffeomorph.opensOfForallMem _ (fun _ => ⟨trivial, BoundarylessManifold.isInteriorPoint⟩)
 
 def components : (carrier P).Components where
   count := 1
   count_pos := by decide
   piece _ := ⊤
   closed _ := isClosed_univ
-  connected _ := (openUnivDiffeomorph (⊤ : TopologicalSpace.Opens P.Carrier)
+  connected _ := (Diffeomorph.opensOfForallMem (I := 𝓡 3) (⊤ : TopologicalSpace.Opens P.Carrier)
     (fun _ => trivial)).toHomeomorph.connectedSpace_iff.mpr inferInstance
   disjoint i j h := (h (Subsingleton.elim i j)).elim
   covers := by ext x; simp
@@ -97,13 +90,13 @@ theorem quotientMap_eq_reconstruction_symm :
   apply (quotientHomeomorph P).injective
   exact ((quotientHomeomorph P).apply_symm_apply x).symm
 
-def assembly : SmoothAssembly (boundary P) := by
+def smoothGluing : Smooth (boundary P) := by
   let Q := quotientManifold P
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (boundary P).Assembled := Q.charts
   let : IsManifold (𝓡 3) ∞ (boundary P).Assembled := Q.smooth
   let d := reconstruction P
   let U : TopologicalSpace.Opens Q.Carrier := ⊤
-  let e : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ Q.Carrier := openUnivDiffeomorph U (fun _ => trivial)
+  let e : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ Q.Carrier := Diffeomorph.opensOfForallMem U (fun _ => trivial)
   let di : (carrier P).interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ U :=
     ((interiorDiffeomorph P).trans d.val.symm).trans e.symm
   refine {
@@ -126,17 +119,20 @@ def assembly : SmoothAssembly (boundary P) := by
   · intro x
     rw [quotientMap_eq_reconstruction_symm]
     exact ⟨(d.val.symm.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv,
-      fun _ => rfl, (d.symm.property x)⟩
+      fun v => congrFun (congrArg DFunLike.coe
+        (Diffeomorph.mfderivToContinuousLinearEquiv_coe (d.val.symm) (by simp)
+          (x := x))) v,
+      (d.symm.property x)⟩
   · intro x
     change d.val.symm x.val = (boundary P).quotientMap x.val
     rw [quotientMap_eq_reconstruction_symm]
 
-def geometricDecomposition (G : GC.Geometry.GeometricStructure (𝓡 3) P.Carrier) :
+def geometricDecomposition (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) :
     GeometricDecomposition P where
   carrier := carrier P
   components := components P
   boundary := boundary P
-  assembly := assembly P
+  smoothGluing := smoothGluing P
   reconstruction := reconstruction P
   incompressible := fun i => i.elim0
   leftPiece := fun i => i.elim0
@@ -146,11 +142,11 @@ def geometricDecomposition (G : GC.Geometry.GeometricStructure (𝓡 3) P.Carrie
   geometry _ := by
     let : SigmaCompactSpace ((carrier P).pieceInterior ⊤) :=
       isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3)
+        (DifferentialGeometry.Topology.Compactness.isSigmaCompact_of_isOpen (𝓡 3)
           ((carrier P).pieceInterior ⊤).isOpen)
     exact (carrier P).interiorGeometryOfOriginal ⊤
       (G.pullback (pieceInteriorDiffeomorph P) :
-        GC.Geometry.GeometricStructure (𝓡 3) ((carrier P).pieceInterior ⊤))
+        DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) ((carrier P).pieceInterior ⊤))
 
-end NoCuts
-end GC.Endpoint
+
+end DifferentialGeometry.Topology.ThreeManifold.Geometrization

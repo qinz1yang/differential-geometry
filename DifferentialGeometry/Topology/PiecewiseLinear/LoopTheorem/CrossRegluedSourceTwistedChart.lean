@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
+
+@[expose] public section
 
 open Set Topology
 
@@ -45,27 +49,24 @@ theorem halfTurnSlabChart_apply {a : ℝ} {p : (ℝ × ℝ) × ℝ}
   simpa only [halfTurnSlabChart_symm, halfTurnEuclideanProjection,
     ContinuousLinearEquiv.symm_apply_apply] using h
 
-private theorem chart_comp_halfTurnProjection {U : Set (EuclideanSpace ℝ (Fin 3))}
-    (hU : IsOpen U) (q : EuclideanSpace ℝ (Fin 3))
-    (hmap : MapsTo halfTurnEuclideanProjection U (halfTurnChart q).source) :
-    IsPiecewiseAffineOn (halfTurnChart q ∘ halfTurnEuclideanProjection) U := by
-  intro x hx
-  have he : halfTurnChart q ∈ (plGroupoid 3).maximalAtlas halfTurnQuotient :=
-    (plGroupoid 3).subset_maximalAtlas (mem_range_self q)
-  have hpa := ((isPLAt_iff_of_mem_maximalAtlas
-    ((plGroupoid 3).chart_mem_maximalAtlas x) (mem_chart_source _ x)
-    he (hmap hx)).mp (isPL_halfTurnEuclideanProjection x)).2
-  change IsPiecewiseAffineWithinAt (halfTurnChart q ∘ halfTurnEuclideanProjection) univ x at hpa
-  simpa only [univ_inter] using hpa.inter_of_mem_nhds (hU.mem_nhds hx)
-
 theorem halfTurnSlabChart_mem_maximalAtlas (a : ℝ) :
     halfTurnSlabChart a ∈ (plGroupoid 3).maximalAtlas halfTurnQuotient := by
   rintro e ⟨q, rfl⟩
   let k := (halfTurnSlabChart a).symm.trans (halfTurnChart q)
   have hk : k ∈ plGroupoid 3 := by
     apply mem_plGroupoid_of_isPiecewiseAffineOn
-    exact (chart_comp_halfTurnProjection k.open_source q (fun _ h => h.2)).congr
-      fun _ _ => rfl
+    have hcomp : IsPiecewiseAffineOn
+        (halfTurnChart q ∘ halfTurnEuclideanProjection) k.source := by
+      intro x hx
+      have he : halfTurnChart q ∈ (plGroupoid 3).maximalAtlas halfTurnQuotient :=
+        (plGroupoid 3).subset_maximalAtlas (mem_range_self q)
+      have hpl := ((isPLAt_iff_of_mem_maximalAtlas
+        ((plGroupoid 3).chart_mem_maximalAtlas x) (mem_chart_source _ x)
+        he hx.2).mp (isPL_halfTurnEuclideanProjection x)).2
+      change IsPiecewiseAffineWithinAt
+        (halfTurnChart q ∘ halfTurnEuclideanProjection) univ x at hpl
+      simpa only [univ_inter] using hpl.inter_of_mem_nhds (k.open_source.mem_nhds hx)
+    exact hcomp.congr fun _ _ => rfl
   exact ⟨hk, mem_plGroupoid_of_isPiecewiseAffineOn (mem_plGroupoid_iff.mp hk).2⟩
 
 theorem halfTurnSlabChart_side {a : ℝ} {p : (ℝ × ℝ) × ℝ}

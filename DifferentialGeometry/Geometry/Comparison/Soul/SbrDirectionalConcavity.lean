@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
-import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.ChartDerivative
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
+
+public section
 
 set_option autoImplicit false
 
@@ -8,14 +11,14 @@ noncomputable section
 
 open Bundle Filter Manifold Set
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic
+open DifferentialGeometry.Geometry.Geodesic.Reparametrization
 
-namespace DifferentialGeometry.Geometry.Topology
+namespace DifferentialGeometry.Geometry.Comparison.Soul
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
   normedSpaceTangentSpaceVectorSpace
@@ -32,8 +35,8 @@ private theorem contMDiffAt_scaled_tangent_curve
     (hζ : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1 ζ t) (a : ℝ) :
     ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
       (fun s => (⟨(ζ s).proj, a • (ζ s).snd⟩ : TangentBundle I M)) t := by
-  have hs := Bundle.contMDiffAt_totalSpace.mp hζ
-  rw [Bundle.contMDiffAt_totalSpace]
+  have hs := Bundle.contMDiffAt_totalSpace_iff.mp hζ
+  rw [Bundle.contMDiffAt_totalSpace_iff]
   refine ⟨hs.1, ?_⟩
   have hcoord : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1
       (fun s => a • (trivializationAt E (TangentSpace I) (ζ t).proj (ζ s)).2) t := by
@@ -91,7 +94,7 @@ theorem exists_intrinsicGeodesic_interpolation_at_zero
   let α := intrinsicGeodesic g hEnorm p v
   let β := intrinsicGeodesic g hEnorm p w
   let τ : ℝ → M × M := fun t => (α t, β t)
-  let ζ : ℝ → TangentBundle I M := fun t => diagExpInv g hEnorm p (τ t)
+  let ζ : ℝ → TangentBundle I M := fun t => Exponential.DiagonalExponential.diagExpInv g hEnorm p (τ t)
   let p₀ : TangentBundle I M := ⟨p, (0 : E)⟩
   let z : ℝ → E × E := fun t => extChartAt I.tangent p₀ (ζ t)
   let Θ : ℝ → ℝ → M := fun c t =>
@@ -107,11 +110,11 @@ theorem exists_intrinsicGeodesic_interpolation_at_zero
   have hζ0 : ζ 0 = p₀ := by
     dsimp only [ζ]
     rw [hτ0]
-    exact diagExpInv_center g hEnorm p
+    exact Exponential.DiagonalExponential.diagExpInv_center g hEnorm p
   have hζ : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1 ζ 0 := by
-    have hInv : ContMDiffAt (I.prod I) I.tangent 1 (diagExpInv g hEnorm p) (τ 0) := by
+    have hInv : ContMDiffAt (I.prod I) I.tangent 1 (Exponential.DiagonalExponential.diagExpInv g hEnorm p) (τ 0) := by
       rw [hτ0]
-      exact diagExpInv_contMDiffAt g hEnorm p
+      exact Exponential.DiagonalExponential.diagExpInv_contMDiffAt g hEnorm p
     exact hInv.comp 0 hτ
   have hz0 : z 0 = (extChartAt I p p, 0) := by
     dsimp only [z]
@@ -135,14 +138,14 @@ theorem exists_intrinsicGeodesic_interpolation_at_zero
       (fun t => (⟨(ζ t).proj, c • (ζ t).snd⟩ : TangentBundle I M)) 0 :=
     contMDiffAt_scaled_tangent_curve hζ c
   have hΘ (c : ℝ) : ContMDiffAt 𝓘(ℝ, ℝ) I 1 (Θ c) 0 :=
-    ((intrinsicExp_smooth g hEnorm).of_le (by simp)).contMDiffAt.comp 0 (hscale c)
+    ((Exponential.Intrinsic.intrinsicExp_smooth g hEnorm).of_le (by simp)).contMDiffAt.comp 0 (hscale c)
   have hΘ0 (c : ℝ) : Θ c 0 = p := by
     dsimp only [Θ]
     rw [hζ0]
     change expMapIntrinsic g hEnorm p (c • (0 : TangentSpace I p)) = p
-    rw [smul_zero, expMapIntrinsic_zero]
+    rw [smul_zero, Exponential.expMapIntrinsic_zero]
   have hbase : ∀ᶠ t in 𝓝 (0 : ℝ), (ζ t).proj ∈ (chartAt H p).source := by
-    have hproj := (Bundle.contMDiffAt_totalSpace.mp hζ).1.continuousAt
+    have hproj := (Bundle.contMDiffAt_totalSpace_iff.mp hζ).1.continuousAt
     apply hproj.preimage_mem_nhds
     simpa only [hζ0, p₀] using
       (chartAt H p).open_source.mem_nhds (mem_chart_source H p)
@@ -156,37 +159,37 @@ theorem exists_intrinsicGeodesic_interpolation_at_zero
       simpa only [p₀, smul_zero] using
         extChartAt_source_mem_nhds (I := I.tangent) p₀
     have hgerm : (fun t => extChartAt I p (Θ c t)) =ᶠ[𝓝 (0 : ℝ)]
-        (fun t => tangentChartExp g hEnorm p ((z t).1, c • (z t).2)) := by
+        (fun t => Exponential.DiagonalExponential.tangentChartExp g hEnorm p ((z t).1, c • (z t).2)) := by
       filter_upwards [hbase, hsource] with t ht hs
       have hrescale :
           extChartAt I.tangent p₀
               (⟨(ζ t).proj, c • (ζ t).snd⟩ : TangentBundle I M) =
             ((z t).1, c • (z t).2) :=
         extChartAt_tangent_zero_fiberScale (I := I) p c ht
-      rw [← hrescale, tangentChartExp_apply,
+      rw [← hrescale, Exponential.DiagonalExponential.tangentChartExp_apply,
         (extChartAt I.tangent p₀).left_inv hs]
-    have he : HasFDerivAt (tangentChartExp g hEnorm p)
+    have he : HasFDerivAt (Exponential.DiagonalExponential.tangentChartExp g hEnorm p)
         (ContinuousLinearMap.fst ℝ E E + ContinuousLinearMap.snd ℝ E E)
         ((z 0).1, c • (z 0).2) := by
       rw [hz0]
-      simpa only [smul_zero] using tangentChartExp_hasFDerivAt_zero g hEnorm p
+      simpa only [smul_zero] using Exponential.DiagonalExponential.tangentChartExp_hasFDerivAt_zero g hEnorm p
     have hd := he.comp_hasDerivAt 0 (hzd₁.prodMk (hzd₂.const_smul c))
     change HasDerivAt
-      (fun t => tangentChartExp g hEnorm p ((z t).1, c • (z t).2))
+      (fun t => Exponential.DiagonalExponential.tangentChartExp g hEnorm p ((z t).1, c • (z t).2))
       (z'.1 + c • z'.2) 0 at hd
     exact hd.congr_of_eventuallyEq hgerm
   have hproj : ∀ᶠ t in 𝓝 (0 : ℝ), (ζ t).proj = α t := by
     have ht : Tendsto τ (𝓝 (0 : ℝ)) (𝓝 (p, p)) := by
       simpa only [ContinuousAt, hτ0] using hτ.continuousAt
-    exact ht.eventually (diagExpInv_proj g hEnorm p)
+    exact ht.eventually (Exponential.DiagonalExponential.diagExpInv_proj g hEnorm p)
   have hend : ∀ᶠ t in 𝓝 (0 : ℝ),
       expMapIntrinsic g hEnorm (ζ t).proj (ζ t).snd = β t := by
     have ht : Tendsto τ (𝓝 (0 : ℝ)) (𝓝 (p, p)) := by
       simpa only [ContinuousAt, hτ0] using hτ.continuousAt
-    exact ht.eventually (expIntr_diagExpInv g hEnorm p)
+    exact ht.eventually (Exponential.DiagonalExponential.expIntr_diagExpInv g hEnorm p)
   have hΘzero : Θ 0 =ᶠ[𝓝 (0 : ℝ)] α := by
     filter_upwards [hproj] with t ht
-    simpa only [Θ, zero_smul, expMapIntrinsic_zero] using ht
+    simpa only [Θ, zero_smul, Exponential.expMapIntrinsic_zero] using ht
   have hΘone : Θ 1 =ᶠ[𝓝 (0 : ℝ)] β := by
     filter_upwards [hend] with t ht
     simpa only [Θ, one_smul] using ht
@@ -312,4 +315,4 @@ theorem abs_intrinsicRightDerivative_sub_le
   · have hlow := (abs_le.mp hnw).1
     linarith
 
-end DifferentialGeometry.Geometry.Topology
+end DifferentialGeometry.Geometry.Comparison.Soul

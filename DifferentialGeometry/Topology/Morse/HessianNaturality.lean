@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,6 @@ open scoped ContDiff Topology
 namespace DifferentialGeometry.Morse
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-
 
 theorem fderiv_fderiv_comp_at_critical {f : F → ℝ} {c : E → F} {x : E}
     (hf : ContDiffAt ℝ 2 f (c x)) (hc : ContDiffAt ℝ 2 c x)
@@ -27,7 +30,6 @@ theorem fderiv_fderiv_comp_at_critical {f : F → ℝ} {c : E → F} {x : E}
   rw [heq.fderiv_eq]
   simpa only [comp_apply,hcrit,map_zero,ContinuousLinearMap.zero_comp,zero_add] using hd.fderiv
 
-
 theorem bijective_dual_precomp (e : E ≃L[ℝ] F) :
     Bijective ((ContinuousLinearMap.compL ℝ E F ℝ).flip e.toContinuousLinearMap) := by
   constructor
@@ -41,7 +43,6 @@ theorem bijective_dual_precomp (e : E ≃L[ℝ] F) :
     apply ContinuousLinearMap.ext
     intro v
     exact congrArg L (e.symm_apply_apply v)
-
 
 theorem bijective_fderiv_fderiv_comp_at_critical_iff {f : F → ℝ} {c : E → F} {x : E}
     (hf : ContDiffAt ℝ 2 f (c x)) (hc : ContDiffAt ℝ 2 c x)

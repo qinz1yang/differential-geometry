@@ -1,5 +1,9 @@
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.ContinuousMap.Basic
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.ContinuousMap.Basic
+
+public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,69 +1,24 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStagePlaneTypes
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyEdgeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortPacketsResidualApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupportPacket
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPackets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPacketsApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCloudPlaneCoherence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeComparisonList
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstCloudCoverage
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstComparisonList
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphAssembly
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphEdgeGroup
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTags
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortHeightComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortModelMarkerPlanes
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSegmentLocalization
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageClouds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstPruning
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstTest
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageSmallMarkers
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageTargets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeetingTcp
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroRawTcp
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroAdaptedPhysicalTest
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2K
+module
 
-/-!
-# Boundary port (lane B-PORT-A): ActualStagePlaneTypes (circle-stage closure)
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageSmallMarkers
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageFirstPruning
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StageOneCutoff
+public import DifferentialGeometry.Geometry.Collapse.Fibration.StagePlaneData
 
-GENERATED from `DifferentialGeometry/Geometry/Fibration/ActualStagePlaneTypes.lean` by
-`build-logs/scratch/B-PORT-A/gen_circle.py` (engine `portlib2.py`); do
-not edit by hand, re-run the script. Closed family → boundary family (`LocalPacketsOnB` /
-`LocalPacketsOnBF`, complete σ-compact carrier, regional `…On` families, ACTIVE edge `edgeB`); every
-ported declaration `x` ↦ `x_BAUGP` (namespaced `T.m` ↦ `TOn.m_BAUGP`). Substitution table and
-failure points: `build-logs/resume/state-B-PORT-A.md`.
--/
+@[expose] public section
 
+section SegmentLocalization
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian GC.MetricGeometry
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
@@ -71,43 +26,199 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
+section Generic
 
-/-- The model metrics of `LocalChartPacketsC14`, as a named local instance. -/
-local instance instMetricNC14_PLNt_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
-        𝓘(ℝ, E3) X}
-    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
-    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
+variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup V]
+  [NormedSpace ℝ V]
 
-/-- The model charts of `LocalChartPacketsC14`, as a named local instance. -/
-local instance instChartedNC14_PLNt_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
-        𝓘(ℝ, E3) X}
-    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
-    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
+end Generic
 
-/-- The cone metrics of `LocalChartPacketsC14`, as a named local instance. -/
-local instance instMetricCC14_PLNt_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
-    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric
-        𝓘(ℝ, E3) X}
-    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
-    {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ : ℝ}
+  {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+  [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
+  {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
+
+theorem globalBlockMap_marker_block
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        U₁ U₂ Ue₁ Ue₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁) (i : MarkerIndex L)
+        (p : X) :
+    blockVectorCLM (V := fun _ : BlockTag L Z => ℝ²) (markerTag L Z i)
+        (globalBlockMap L Z p) =
+        (ρ (markerCentre L i) * markerCutoff L i p) • blockCoord L Z
+            (markerTag L Z i) p ∧
+      blockMarkerCLM (V := fun _ : BlockTag L Z => ℝ²) (markerTag L Z i)
+          (globalBlockMap L Z p) =
+        ρ (markerCentre L i) * markerCutoff L i p := by
+  rcases i with j | j | j <;> exact ⟨rfl, rfl⟩
+
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
+
+end DifferentialGeometry.Geometry.Collapse
+end
+end SegmentLocalization
+
+section StageFirstPruning
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+section Generic
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+end Generic
+
+section Family
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc : ℝ}
+  {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+  [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
+  {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
+
+variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    V vs U₁ U₂ Ue₁ Ue₂)
+  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁)
+
+open Classical in
+def firstStageKeepTags (r : ℝ) : Finset (BlockTag L Z) :=
+  Finset.univ.filter fun t => ∀ a : MarkerIndex L, markerTag L Z a = t →
+    r / 2 < ρ (markerCentre L a)
+
+open Classical in
+theorem first_keep_own (j : L.circle.finite_centres.toFinset) :
+    (.inl j : BlockTag L Z) ∈ firstStageKeepTags L Z (ρ j.1) := by
+  rw [firstStageKeepTags, Finset.mem_filter]
+  refine ⟨Finset.mem_univ _, fun a ha => ?_⟩
+  have hr := hρ j.1
+  rcases a with j' | j' | j'
+  · have hj : j' = j := Sum.inl_injective ha
+    subst hj
+    change ρ j'.1 / 2 < ρ j'.1
+    linarith only [hr]
+  · exact absurd ha (by simp [markerTag])
+  · exact absurd ha (by simp [markerTag])
+
+open Classical in
+theorem first_keep_marker {r : ℝ} (a : MarkerIndex L)
+    (ha : ρ (markerCentre L a) ≤ r / 2) : markerTag L Z a ∉
+        firstStageKeepTags L Z r := by
+  rw [firstStageKeepTags, Finset.mem_filter]
+  rintro ⟨-, h⟩
+  exact absurd (h a rfl) (not_lt.mpr ha)
+
+open Classical in
+theorem first_prune_marker {r : ℝ} (a : MarkerIndex L)
+    (ha : ρ (markerCentre L a) ≤ r / 2) (y : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag L Z => ℝ²)) :
+    blockMarkerCLM (markerTag L Z a) (DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags L Z r) y) =
+        0 := by
+  rw [blockMarkerCLM_apply, DifferentialGeometry.Geometry.Metric.blockRestrict_apply, ite_eq_right (first_keep_marker L Z a
+      ha)]
+  rfl
+
+open Classical in
+theorem first_prune_global_map (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
+    (hx : x ∈ ball i (200 * ρ i)) :
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags L Z (ρ i)) (globalBlockMap L Z x) =
+        globalBlockMap L Z x := by
+  refine PiLp.ext fun t => ?_
+  rw [DifferentialGeometry.Geometry.Metric.blockRestrict_apply]
+  split_ifs with ht
+  · rfl
+  · rw [firstStageKeepTags, Finset.mem_filter] at ht
+    push Not at ht
+    obtain ⟨a, rfl, ha⟩ := ht (Finset.mem_univ _)
+    have hcut : markerCutoff L a x = 0 := by
+      by_contra hne
+      have h1 := ratio_bounds_of_cutoff_ne_zero L hΔ hΛ hsmall a x hne
+      have h2 := scale_mem_of_dist_lt L.lipschitz_scale hΛ (hρ i) (mem_ball.mp hx) hΛ200
+      have hri := hρ i
+      linarith only [hri, ha, h1.2, h2.1]
+    have hb := globalBlockMap_marker_block L Z a x
+    rw [hcut, mul_zero, zero_smul] at hb
+    rw [blockVectorCLM_apply] at hb
+    rw [blockMarkerCLM_apply] at hb
+    symm
+    apply WithLp.ofLp_injective
+    exact Prod.ext hb.1 hb.2
+
+open Classical in
+theorem first_prune_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
+    (hx : x ∈ ball i (200 * ρ i)) (w : TangentSpace 𝓘(ℝ, E3) x) :
+    DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z)
+        x w) =
+      mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z) x w :=
+  clm_mvfderiv_eq_of_eventually_eq _
+    (Filter.eventually_of_mem (isOpen_ball.mem_nhds hx) fun _ hy =>
+      first_prune_global_map L Z hΔ hΛ hsmall hΛ200 hy) w
+
+end Family
+
+section Packets
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+  {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
+
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
+
+end Packets
+
+end DifferentialGeometry.Geometry.Collapse
+end
+end StageFirstPruning
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
+
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -116,141 +227,111 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-/-- TCP05's graph comparison (TG) of a model `Ψ` in a chart `η` of the circle centre `c`, on the
-reference core `B(c, 200ρ(c)) ∩ {‖η‖ ≤ 8}`: value error `< e`, derivative error `≤ e|w|` (`|w|` of
-`ρ(c)⁻²g`). -/
-def tcpTG_PLN_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+def stageGraphComparison
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (eg : ℝ)
-    (Ψ : ℝ² → BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)) (η : X → ℝ²)
+    (Ψ : ℝ² → DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) (η : X → ℝ²)
     (c : X) : Prop :=
   ∀ x ∈ ball c (200 * ρ c), ‖η x‖ ≤ 8 →
-    ‖(ρ c)⁻¹ • cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero x - Ψ (η x)‖ < eg ∧
+    ‖(ρ c)⁻¹ • globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero x - Ψ (η x)‖ < eg ∧
     ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-      ‖(ρ c)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero) x w -
+      ‖(ρ c)⁻¹ • mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x w -
           fderiv ℝ Ψ (η x) (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤
         eg * Real.sqrt ((ρ c)⁻¹ ^ 2 * g.inner x w w)
 
-/-- TCP06's rank / normal clauses for a plane `W` at a preimage `q`, in the units of `ρ(i)`
-(`P_q = π_W ∘ ρ(i)⁻¹d𝓔⁰_q`: onto, normal error `≤ e`, lower bound `1/2` on `ker P_q`ᗮ, upper bound
-`3C`). -/
-def tcpNormalSpec_PLN_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+def stageNormalClauses
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (eg : ℝ)
-    (W : Submodule ℝ (BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))) (i q :
+    (W : Submodule ℝ (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) (i q :
         X) :
     Prop :=
   let Pq := W.orthogonalProjectionOnto.comp
-    ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero) q)
+    ((ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero) q)
   Function.Surjective Pq ∧
-  (∀ v, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero) q v -
-      (Pq v : BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)) ∧
+  (∀ v, ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero) q v -
+      (Pq v : DifferentialGeometry.Geometry.Metric.BlockSpace _)‖ ≤ eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)) ∧
   (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
     1 / 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
   ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)
 
 open Classical in
-/-- **Stage `0` (circle / TCP05–TCP06, `Q₁ = H`, planes of dimension `2`)**: the enhanced plane
-witness. Its reference-model table is TCP05's joint output on the SAME `Φ_a` (review 60):
-global `C²` bounds, own block, (TG), and — from the model equation and the pruning equation —
-frozen scale and CFS27's pruning. -/
-structure FirstStagePlanes_PLN_BAUGP
-    (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+structure FirstStagePlaneFamily
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (Γ sg eg : ℝ) extends
-    StagePlaneData_PLN X (BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)) ℝ²
-      P.toLocalPacketsOnB.circle.finite_centres.toFinset (gafCloud_BAUGP P.toLocalPacketsOnB P.zero
+    StagePlaneData X (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ℝ²
+      P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset (stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero
           0)
-      (gafCloudEnlarged_BAUGP P.toLocalPacketsOnB P.zero 0) where
-  /-- TCP05's circle rows `A_j` at every reference. -/
-  Ac : P.toLocalPacketsOnB.circle.finite_centres.toFinset →
-    CGPTag_BAUGP P.toLocalPacketsOnB P.zero → ℝ² →L[ℝ] ℝ²
-  /-- TCP05's circle offsets `c_j` at every reference. -/
-  cc : P.toLocalPacketsOnB.circle.finite_centres.toFinset → CGPTag_BAUGP P.toLocalPacketsOnB P.zero
+      (stageCloudEnlarged P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0) where
+  Ac : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset →
+    BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero → ℝ² →L[ℝ] ℝ²
+  cc : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset → BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero
       → ℝ²
-  /-- TCP05's scalar rows (slim, edge, zero) at every reference. -/
-  A1 : P.toLocalPacketsOnB.circle.finite_centres.toFinset →
-    CGPTag_BAUGP P.toLocalPacketsOnB P.zero → ℝ² →L[ℝ] ℝ
-  /-- TCP05's scalar offsets at every reference. -/
-  c1 : P.toLocalPacketsOnB.circle.finite_centres.toFinset → CGPTag_BAUGP P.toLocalPacketsOnB P.zero
+  scalarBlockLinearMap : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset →
+    BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero → ℝ² →L[ℝ] ℝ
+  c1 : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset → BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero
       → ℝ
-  /-- TCP05's height row at every reference. -/
-  Bτ : P.toLocalPacketsOnB.circle.finite_centres.toFinset → ℝ² →L[ℝ] ℝ
-  /-- TCP05's height offset at every reference. -/
-  cτ : P.toLocalPacketsOnB.circle.finite_centres.toFinset → ℝ
-  /-- The actual model: TCP05's model graph with the ACTUAL support lists of
-  `D_a = B(a, 10ρ(a))`. -/
-  model_eq : ∀ a, model a = tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
-    (tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1) (tcpListedEdges_BAUGP P.toLocalPacketsOnB
+  Bτ : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset → ℝ² →L[ℝ] ℝ
+  cτ : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset → ℝ
+  model_eq : ∀ a, model a = blockModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1
+    (listedBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1) (listedEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn
         a.1)
-    (Ac a) (cc a) (A1 a) (c1 a) (Bτ a) (cτ a)
-  /-- CFS27's pruning at the reference radius. -/
-  prune_eq : ∀ a, prune a = blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ
+    (Ac a) (cc a) (scalarBlockLinearMap a) (c1 a) (Bτ a) (cτ a)
+  prune_eq : ∀ a, prune a = DifferentialGeometry.Geometry.Metric.blockRestrict (firstStageKeepTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero (ρ
       a.1))
-  /-- The reference coordinates are the circle coordinates. -/
   coord_eq : ∀ a, coord a =
-    cgpCircleCoord_BAUGP P.toLocalPacketsOnB a.1 ((Set.Finite.mem_toFinset _).mp a.2)
-  /-- Global `C²` bounds of the pruned model. -/
+    circleCoord P.toLocalChartFamilyWithEdgeFamilyOn a.1 ((Set.Finite.mem_toFinset _).mp a.2)
   model_bounds : ∀ a u, ‖fderiv ℝ (prune a ∘ model a) u‖ ≤ tcpGraphConst ∧
     ‖fderiv ℝ (fderiv ℝ (prune a ∘ model a)) u‖ ≤ tcpGraphConst
-  /-- (TG) of the pruned model on the whole reference core `B(a, 200ρ(a)) ∩ {‖η_a‖ ≤ 8}`. -/
-  model_tg : ∀ a, tcpTG_PLN_BAUGP P eg (prune a ∘ model a) (coord a) a.1
-  /-- The radius preimage lies in the enlargement `Ã₁` and maps to its point. -/
-  rpre_spec : ∀ x : gafCloudEnlarged_BAUGP P.toLocalPacketsOnB P.zero 0,
-    rpre x ∈ gafStageEnlargement_BAUGP P.toLocalPacketsOnB P.zero 0 ∧
-      cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0)
+  model_tg : ∀ a, stageGraphComparison P eg (prune a ∘ model a) (coord a) a.1
+  rpre_spec : ∀ x : stageCloudEnlarged P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0,
+    rpre x ∈ stageEnlargement P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0 ∧
+      projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0)
           (rpre x) =
         x.1
-  /-- The model preimage lies in the threshold-`7` core of its reference and maps to its point. -/
-  pre_spec : ∀ x : gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0,
+  pre_spec : ∀ x : stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0,
     pre x ∈ ball (ref x).1 (200 * ρ (ref x).1) ∧ ‖coord (ref x) (pre x)‖ ≤ 7 ∧
-      cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0)
+      projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0)
           (pre x) =
         x.1
-  /-- `dim L_x = 2` and `L_x ≤ Q₁`. -/
-  dimension : ∀ x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0,
-    Module.finrank ℝ (toStagePlaneData_PLN.plane x) = gafStageDim 0 ∧
-      toStagePlaneData_PLN.plane x ≤ gafStageQ_BAUGP P.toLocalPacketsOnB P.zero 0
-  /-- FC27's (CS) for every selection of preimages, radius `Σρ(sel x)`, quality `Γ`. -/
-  cloudy : ∀ sel : BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) → X,
-    (∀ x ∈ gafCloudEnlarged_BAUGP P.toLocalPacketsOnB P.zero 0,
-      cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0)
+  dimension : ∀ x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0,
+    Module.finrank ℝ (toStagePlaneData.plane x) = gafStageDim 0 ∧
+      toStagePlaneData.plane x ≤ stageTarget P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0
+  cloudy : ∀ sel : DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) → X,
+    (∀ x ∈ stageCloudEnlarged P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0,
+      projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0)
           (sel x) =
         x) →
-    ∀ x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0,
-      hausdorffEDist (gafCloudEnlarged_BAUGP P.toLocalPacketsOnB P.zero 0 ∩ ball x (sg * ρ (sel x)
+    ∀ x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0,
+      hausdorffEDist (stageCloudEnlarged P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0 ∩ ball x (sg * ρ (sel x)
           / Γ))
-        ((AffineSubspace.mk' x (toStagePlaneData_PLN.plane x) :
-            Set (BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))) ∩
+        ((AffineSubspace.mk' x (toStagePlaneData.plane x) :
+            Set (DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) ∩
           ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))
-  /-- TCP06's rank / normal clauses at EVERY preimage, in the units of the actual reference. -/
-  normal : ∀ x (hx : x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0),
-    ∀ q, cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero q = x →
-      tcpNormalSpec_PLN_BAUGP P eg (toStagePlaneData_PLN.plane x) (ref ⟨x, hx⟩).1 q
-  /-- EDP01's scale clause: `L_x ≤ ker v_scale`. -/
-  scale_zero : ∀ x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0,
-    toStagePlaneData_PLN.plane x ≤ LinearMap.ker ((blockMarkerCLM
-      (V := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)
-      (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) :
-        BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
-      BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ)
-  /-- (PP): every preimage `q`, every retained marker with `ρ(c_a) < ρ(q)/5`: `L_x ≤ ker v_a`. -/
-  small_pp : ∀ x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0, ∀ q,
-    cgpProjMap_BAUGP P.toLocalPacketsOnB P.zero (gafStageTags_BAUGP P.toLocalPacketsOnB P.zero 0)
+  normal : ∀ x (hx : x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0),
+    ∀ q, globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero q = x →
+      stageNormalClauses P eg (toStagePlaneData.plane x) (ref ⟨x, hx⟩).1 q
+  scale_zero : ∀ x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0,
+    toStagePlaneData.plane x ≤ LinearMap.ker ((blockMarkerCLM
+      (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
+      (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
+      DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ)
+  small_pp : ∀ x ∈ stageCloud P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0, ∀ q,
+    projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (stageTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero 0)
         q = x →
-    ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) < ρ q / 5 →
-      toStagePlaneData_PLN.plane x ≤ LinearMap.ker ((blockMarkerCLM
-        (V := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)
-        (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) :
-          BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
-        BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ)
+    ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
+      ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) < ρ q / 5 →
+      toStagePlaneData.plane x ≤ LinearMap.ker ((blockMarkerCLM
+        (V := fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)
+        (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) :
+          DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
+        DifferentialGeometry.Geometry.Metric.BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ)
 
 section Exits
 
-variable {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ}
 
 end Exits
-
 
 end DifferentialGeometry.Geometry.Collapse

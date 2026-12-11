@@ -1,11 +1,15 @@
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
-import DifferentialGeometry.Geometry.Metric.LargeSupportPacking
-import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+module
+
+public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
@@ -49,9 +53,16 @@ theorem large_cloud_selected_center_geometry
           (show i ∈ T ∩ ball x (r x / δ) from ⟨hST (hIS hi),hdist⟩)).trans (hcloud x))
     simpa only [Metric.infDist, ENNReal.toReal_ofReal (mul_pos hδ (hr x x.property)).le] using
       ENNReal.toReal_mono ENNReal.ofReal_ne_top he
-  obtain ⟨hlocal,hcard⟩ := large_support_packing_of_local_scale_control I hI r (P x)
-    x (r x) b B δ (hr x x.property) hb hB (fun i hi => hr i (hIS hi)) hdisj
-    (fun i hi hdist => hscale x x.property i (hIS hi) hdist) hflat hδ hδDb
+  let J : Set H := I ∩ {i | (closedBall i (80 * b * r i) ∩ ball x (30 * b * r x)).Nonempty}
+  have hlocal : ∀ i ∈ J, r x / B ≤ r i ∧ r i ≤ B * r x ∧ dist i x < D * b * r x :=
+    DifferentialGeometry.Geometry.Metric.selected_center_geometry_of_local_scale_control
+      I r x (r x) b B (hr x x.property) hb
+      (fun i hi hdist => hscale x x.property i (hIS hi) hdist)
+  have hcard :=
+    DifferentialGeometry.Geometry.Metric.ncard_le_pow_finrank_of_pairwiseDisjoint_balls
+      I hI r (P x) x (r x) b B δ (hr x x.property) hb hB
+      (fun i hi => hr i (hIS hi)) hdisj
+      (fun i hi hdist => hscale x x.property i (hIS hi) hdist) hflat hδ hδDb
   refine ⟨by simpa only [hdim x] using hcard, ?_⟩
   intro i hi
   obtain ⟨hlo,hup,hdist⟩ := hlocal i hi
@@ -111,4 +122,4 @@ theorem exists_large_cloud_cover_of_hausdorffEDist_le
   · exact large_cloud_selected_center_geometry S T hST r P k hdim I hIS hI hdisj hr
       b B δ hb hB hδ hδinterior hscale hcloud
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

@@ -1,11 +1,19 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
-import Mathlib.LinearAlgebra.Basis.Prod
+module
+
+public import Mathlib.LinearAlgebra.Basis.Prod
+public import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
+
+@[expose] public section
+
+open DifferentialGeometry.Topology.ProjectiveSpace
 
 set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.ProjectiveSpace
 
 open Bundle Manifold Module
 open scoped Manifold ContDiff
@@ -13,9 +21,6 @@ open scoped Manifold ContDiff
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
-
-private local instance cylinderHalfTurnDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def cylinderAntipodalProductDiffeomorph : (S × ℝ) ≃ₘ⟮CI, CI⟯ (S × ℝ) :=
   sphereAntipodalDiffeomorph.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
@@ -69,7 +74,7 @@ theorem cylinderHalfTurnBasis_continuous (i : Fin 3) :
       (M := S) (M' := ℝ) (n := ∞)).continuous
   have hzero : Continuous (fun t : ℝ =>
       TotalSpace.mk' V (E := TangentSpace (𝓡 2)) (sphereEquator t) 0) :=
-    (continuous_zeroSection ℝ (F := V) (E := TangentSpace (𝓡 2))).comp
+    (Bundle.Trivialization.continuous_zeroSection ℝ (F := V) (E := TangentSpace (𝓡 2))).comp
       sphereEquator_smooth.continuous
   fin_cases i
   · change Continuous (fun t : ℝ =>
@@ -123,6 +128,6 @@ theorem cylinderHalfTurnBasis_pi_two :
       (sphereEquator 0))).symm
   · rfl
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.ProjectiveSpace
 
 end

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryFormula
-import DifferentialGeometry.Topology.ProjectiveSpace.EulerCharacteristic
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.EulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryFormula
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +16,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace (EuclideanHalfSpace 3) M] (e : K.space ≃ₜ M)
   (hboundary : e '' ((Subtype.val : K.space → E) ⁻¹' L.space) = (𝓡∂ 3).boundary M)
 include hLK e hboundary
-
 
 theorem not_boundary_homeomorphic_projectivePlane_of_geometric_pair :
     ¬Nonempty (((𝓡∂ 3).boundary M) ≃ₜ

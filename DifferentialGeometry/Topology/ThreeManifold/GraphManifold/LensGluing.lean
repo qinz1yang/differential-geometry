@@ -1,41 +1,60 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+module
 
-/-!
-# Gluing two solid tori into a lens space
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Int
+import all Mathlib.Algebra.Order.Ring.Int
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Algebra.Order.Star.Int
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
 
-Let `L = L(p, q)` and `a p + b q = 1`. The quotient of the solid torus `‖z₁‖ ≤ ‖z₂‖` is the solid
-torus `lensLeftCover.pieceSet = {h ≤ 0}` of `L` and the quotient of `‖z₂‖ ≤ ‖z₁‖` is
-`lensRightCover.pieceSet = {h ≥ 0}`, where `h` is the descended Clifford height. In the disc and
-circle coordinates of the two pieces the common boundary torus is identified by the linear map
-`lensMatching`, `(x, y) ↦ (x^{-q} y^a, x^p y^b)` with matrix `!![-q, a; p, b]` of determinant
-`-1`: the left seam at height `s` equals the right seam at height `-s` after `lensMatching`
-(`lensRight_seamMap_lensMatching`).
-
-The disjoint union of the two pieces maps to `L` by the two inclusions; we pull back the orientation
-of `L` along this fold, build the boundary gluing, the homeomorphism from its quotient onto `L`, and
-show that the two half collars induce opposite boundary orientations. The last step is a general
-statement (`reversesBoundaryOrientation_of_seam`): two half collars which fold into one signed
-collar through `s ↦ -s` and `s ↦ s` reverse the boundary orientation.
--/
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology GC.Endpoint
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
-namespace GC.GraphManifold
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 universe u
-
-theorem mfderiv_congr_point {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
-    {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M'] (f : M → M')
-    (y₁ y₂ : M) (h : y₁ = y₂) (w : TangentSpace I y₁) :
-    mfderiv I I' f y₁ w = mfderiv I I' f y₂ w := by
-  subst h
-  rfl
 
 theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     [TopologicalSpace W] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] [IsManifold (𝓡 3) ∞ W]
@@ -59,7 +78,7 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
   have hsrc : IsOpen halfCollarSource := by
     rw [← hl]
     exact l.open_source
-  have hq0 : q0 ∈ halfCollarSource := halfZero_mem_halfCollarSource t
+  have hq0 : q0 ∈ halfCollarSource := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource t
   have hq0l : q0 ∈ l.source := by
     rw [hl]
     exact hq0
@@ -67,7 +86,7 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     refine ⟨mem_univ _, ?_⟩
     change (m t, halfZero) ∈ r.source
     rw [hr]
-    exact halfZero_mem_halfCollarSource _
+    exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.zero_mem_halfCollarSource _
   have hL := l.isLocalDiffeomorphAt halfCollarModel C.model ∞ hq0l
   have hR := r'.isLocalDiffeomorphAt halfCollarModel C.model ∞ hq0r
   let L := (hL.mfderivToContinuousLinearEquiv (by simp)).toLinearEquiv
@@ -111,7 +130,9 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     have e2 := DFunLike.congr_fun (mfderiv_comp q0 hSm' (hρ.comp q0 hj)) v
     have e3 := DFunLike.congr_fun (mfderiv_comp q0 hρ hj) v
     exact (((e1.symm.trans e4).trans e2).trans (congrArg (mfderiv signedCollarModel (𝓡 3) S
-      (seamReflection y0)) e3)).trans (mfderiv_congr_point S _ _ hρy0 _)
+      (seamReflection y0)) e3)).trans (congrArg (fun L => L (mfderiv signedCollarModel signedCollarModel
+      seamReflection y0 (mfderiv halfCollarModel signedCollarModel halfCollarHeight q0 v)))
+        (_root_.mfderiv_congr_point (I := signedCollarModel) (I' := 𝓡 3) (f := S) hρy0))
   have hright : ∀ v, D (r' q0) (R v) =
       dS (mfderiv halfCollarModel signedCollarModel halfCollarHeight q0 v) := by
     intro v
@@ -137,9 +158,9 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
   have hdet : LinearMap.det ((A.trans B.symm : _ ≃ₗ[ℝ] _) :
       TangentSpace halfCollarModel q0 →ₗ[ℝ] TangentSpace halfCollarModel q0) < 0 := by
     let Sₗ : TangentSpace signedCollarModel y0 →ₗ[ℝ] EuclideanSpace ℝ (Fin 3) := dS.toLinearMap
-    rw [det_trans_symm_eq_det A B J P Sₗ]
+    rw [LinearEquiv.det_trans_symm_eq_det A B J P Sₗ]
     · rw [show LinearMap.det P = -1 from
-        det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
+        LinearEquiv.det_prodMap_id_neg (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))]
       norm_num
     · intro v
       change D (l q0) (L v) = Sₗ (P (J v))
@@ -159,7 +180,7 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     -Orientation.map (Fin 3) R.symm (C.orientation.orientation (r' q0))
   rw [hOC, hOC, hOS _ _ hpt]
   let o := O.orientation (F (l q0))
-  have key := orientation_map_symm_eq_neg_of_det_neg (finrank_halfCollarTangent q0) A B o hdet
+  have key := Orientation.orientation_map_symm_eq_neg_of_det_neg (DifferentialGeometry.Topology.Manifold.finrank_halfCollarTangent q0) A B o hdet
   have hA' : A.symm = (D (l q0)).symm.trans L.symm := LinearEquiv.ext fun _ => rfl
   have hB' : B.symm = (D (r' q0)).symm.trans R.symm := LinearEquiv.ext fun _ => rfl
   rw [hA', hB'] at key
@@ -167,7 +188,9 @@ theorem reversesBoundaryOrientation_of_seam {C : CompactCarrier.{u}} {W : Type*}
     (key.trans (congrArg Neg.neg (DifferentialGeometry.orientation_map_trans
       (D (r' q0)).symm R.symm o)))
 
-namespace TwistedCover
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TwistedCover
 
 variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] (T : TwistedCover p e W)
@@ -175,18 +198,9 @@ variable {p : ℕ} [NeZero p] {e : ℤ} {W : Type} [TopologicalSpace W]
 instance instCompactSpacePiece [CompactSpace W] : CompactSpace T.pieceSet :=
   isCompact_iff_compactSpace.mp T.isClosed_pieceSet.isCompact
 
-end TwistedCover
+end DifferentialGeometry.Topology.ThreeManifold.TwistedCover
 
-theorem lensMatching_pow_alg (p : ℕ) (x v : Circle) (b : ℤ) :
-    (x * v ^ b) ^ p = x ^ (p : ℤ) * (v ^ p) ^ b := by
-  rw [mul_pow, ← zpow_natCast (v ^ b), ← zpow_mul, mul_comm b, zpow_mul]
-  simp only [zpow_natCast]
-
-theorem lensMatching_first_alg (p : ℕ) (q : ℤ) (x v : Circle) {a b : ℤ}
-    (h : a * p + b * q = 1) : x ^ (-q) * (v ^ p) ^ a * (x * v ^ b) ^ q = v := by
-  rw [← zpow_natCast v p, ← zpow_mul, mul_zpow, ← zpow_mul, mul_comm (x ^ (-q)), mul_assoc,
-    ← mul_assoc (x ^ (-q)) (x ^ q), ← zpow_add, neg_add_cancel, zpow_zero, one_mul, ← zpow_add,
-    show (p : ℤ) * a + b * q = 1 by linarith, zpow_one]
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 section Lens
 
@@ -209,10 +223,10 @@ theorem lensMatrix_det : (lensMatrix p q hpq).det = -1 := by
   linear_combination -(lensCoeff_spec p q hpq)
 
 def lensMatrixUnit : GL (Fin 2) ℤ :=
-  GC.Seifert.PrimitiveSlope.unitOfDet (lensMatrix p q hpq) (Or.inr (lensMatrix_det p q hpq))
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.DehnFilling.PrimitiveSlope.unitOfDet (lensMatrix p q hpq) (Or.inr (lensMatrix_det p q hpq))
 
 def lensMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
-  GC.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq)
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq)
 
 omit [NeZero p] in
 theorem lensMatching_apply (t : Torus) :
@@ -222,24 +236,24 @@ theorem lensMatching_apply (t : Torus) :
 theorem lensRight_seamMap_lensMatching (t : Torus) {s : ℝ} (h₁ : -1 ≤ s) (h₂ : s ≤ 1) :
     (lensRightCover p q hpq).seamMap (lensMatching p q hpq t, -s) =
       (lensLeftCover p q hpq).seamMap (t, s) := by
-  have hu : (t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ p =
+  have hu : (t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ p =
       (lensMatching p q hpq t).2 := by
-    rw [lensMatching_apply, lensMatching_pow_alg, circleRootOf_pow]
+    rw [lensMatching_apply, DifferentialGeometry.Analysis.Circle.mul_zpow_pow, DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow]
   rw [TwistedCover.seamMap_eq_cover _ (y := (lensMatching p q hpq t, -s)) hu]
-  have hv : (lensMatching p q hpq t).1 * (t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q =
-      circleRootOf p t.2 := by
-    have h := lensMatching_first_alg p q t.1 (circleRootOf p t.2) (lensCoeff_spec p q hpq)
-    rw [circleRootOf_pow] at h
+  have hv : (lensMatching p q hpq t).1 * (t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q =
+      Analysis.SpecialFunctions.Circle.circleRootOf p t.2 := by
+    have h := DifferentialGeometry.Analysis.Circle.zpow_mul_zpow_eq_of_bezout p q t.1 (Analysis.SpecialFunctions.Circle.circleRootOf p t.2) (lensCoeff_spec p q hpq)
+    rw [DifferentialGeometry.Analysis.SpecialFunctions.Circle.circleRootOf_pow] at h
     exact h
   change lensCover p q hpq (sphereSwap (cliffordSeamMap (((lensMatching p q hpq t).1 *
-    (t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q,
-    t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq), -s))) =
-    lensCover p q hpq (cliffordSeamMap ((t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq,
-      circleRootOf p t.2), s))
+    (t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq) ^ q,
+    t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq), -s))) =
+    lensCover p q hpq (cliffordSeamMap ((t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq,
+      Analysis.SpecialFunctions.Circle.circleRootOf p t.2), s))
   rw [hv]
   exact congrArg (lensCover p q hpq)
-    (sphereSwap_cliffordSeamMap_swap (t.1 * circleRootOf p t.2 ^ lensCoeffQ p q hpq,
-      circleRootOf p t.2) h₁ h₂)
+    (sphereSwap_cliffordSeamMap_swap (t.1 * Analysis.SpecialFunctions.Circle.circleRootOf p t.2 ^ lensCoeffQ p q hpq,
+      Analysis.SpecialFunctions.Circle.circleRootOf p t.2) h₁ h₂)
 
 abbrev LensCut : Type := (lensLeftCover p q hpq).pieceSet ⊕ (lensRightCover p q hpq).pieceSet
 
@@ -288,20 +302,17 @@ theorem mfderiv_lensFold_bijective (x : LensCut p q hpq) :
 def lensCutOrientation : ManifoldOrientation (𝓡∂ 3) (LensCut p q hpq) 3 :=
   Manifold.manifoldOrientationPullback (𝓡∂ 3) (𝓡 3) finrank_euclideanSpace_fin (lensFold p q hpq)
     (contMDiff_lensFold p q hpq) (mfderiv_lensFold_bijective p q hpq)
-    (GC.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation
+    (ThreeManifold.lensSpaceFormGroup p q hpq).manifold.orientation
 
 theorem orientation_map_lensCutOrientation (x : LensCut p q hpq) :
     Orientation.map (Fin 3) (Manifold.differentialEquivOfBijective (𝓡∂ 3) (𝓡 3) (lensFold p q hpq)
       (mfderiv_lensFold_bijective p q hpq) x).toLinearEquiv
       ((lensCutOrientation p q hpq).orientation x) =
-      (GC.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation.orientation
+      (ThreeManifold.lensSpaceFormGroup p q hpq).manifold.orientation.orientation
         (lensFold p q hpq x) :=
   Manifold.orientation_map_manifoldOrientationPullback (𝓡∂ 3) (𝓡 3) finrank_euclideanSpace_fin
     (lensFold p q hpq) (contMDiff_lensFold p q hpq) (mfderiv_lensFold_bijective p q hpq)
-    (GC.Seifert.lensSpaceFormGroup p q hpq).manifold.orientation x
-
-theorem secondCountable_lensCarrier : SecondCountableTopology (LensCarrier p q hpq) :=
-  ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) _
+    (ThreeManifold.lensSpaceFormGroup p q hpq).manifold.orientation x
 
 abbrev lensCutCarrier : CompactCarrier.{0} where
   kind := .withBoundary
@@ -309,7 +320,7 @@ abbrev lensCutCarrier : CompactCarrier.{0} where
   charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (LensCut p q hpq))
   smooth := (inferInstance : IsManifold (𝓡∂ 3) ∞ (LensCut p q hpq))
   secondCountable := by
-    have := secondCountable_lensCarrier p q hpq
+    have := ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) (LensCarrier p q hpq)
     infer_instance
   orientation := lensCutOrientation p q hpq
 
@@ -507,4 +518,4 @@ theorem lensReversing :
 
 end Lens
 
-end GC.GraphManifold
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

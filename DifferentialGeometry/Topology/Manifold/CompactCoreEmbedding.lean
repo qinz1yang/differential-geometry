@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Compactness.EventualInjectivity
-import DifferentialGeometry.Topology.UniformConvergence.Injectivity
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Compactness.EventualInjectivity
+public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+public import DifferentialGeometry.Topology.UniformConvergence.Injectivity
+
+public section
 
 set_option autoImplicit false
 

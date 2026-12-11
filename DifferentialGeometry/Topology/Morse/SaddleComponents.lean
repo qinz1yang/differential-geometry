@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.LeftInverse
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import Mathlib.Analysis.Convex.Topology
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+
+public section
 
 open Set Metric
 open scoped Topology Manifold ContDiff

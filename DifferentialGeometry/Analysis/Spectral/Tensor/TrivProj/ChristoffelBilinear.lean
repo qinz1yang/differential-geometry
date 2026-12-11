@@ -1,23 +1,23 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-open DifferentialGeometry.Geometry.Operator
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
+
+@[expose] public section
 
 
 noncomputable section
 
-
-open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.DivergenceTheorem
+
+
+
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,10 +36,10 @@ noncomputable def chartChristoffelBilin
   ∑ i : Fin (Module.finrank ℝ E),
     ∑ j : Fin (Module.finrank ℝ E),
       ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-            (chartChristoffel (I := I) g α i j k (extChartAt I α b) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
+        ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.smulRight
+          (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
+            (DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -49,73 +49,17 @@ lemma chartChristoffelBilin_apply
       ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E),
           ∑ k : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) j *
-                chartChristoffel (I := I) g α i j k (extChartAt I α b)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+            (((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr v) i *
+                ((DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E).repr w) j *
+                DifferentialGeometry.Geometry.Connection.ChartBridge.Christoffel.chartChristoffel (I := I) g α i j k (extChartAt I α b)) •
+              (DifferentialGeometry.Analysis.Multilinear.Coordinates.chartModelBasis E) k := by
   classical
-  unfold chartChristoffelBilin
-  rw [sum_apply]
-  rw [sum_apply]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [sum_apply]
-  rw [sum_apply]
-  refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [sum_apply]
-  rw [sum_apply]
-  refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [ContinuousLinearMap.smulRight_apply]
-  rw [smul_apply]
-  rw [ContinuousLinearMap.smulRight_apply]
-  have hcoord_i : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap v =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i := rfl
-  have hcoord_j : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap w =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) j := rfl
-  rw [hcoord_i, hcoord_j]
-  rw [smul_smul, smul_smul]
+  simp only [chartChristoffelBilin, sum_apply, ContinuousLinearMap.smulRight_apply,
+    smul_apply, smul_smul, mul_assoc]; rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartChristoffelBilin_add_first
-    (g : SmoothRiemannianMetric I M) (α : M) (b : M) (v₁ v₂ w : E) :
-    chartChristoffelBilin (I := I) (M := M) g α b (v₁ + v₂) w =
-      chartChristoffelBilin (I := I) (M := M) g α b v₁ w +
-        chartChristoffelBilin (I := I) (M := M) g α b v₂ w := by
-  rw [show chartChristoffelBilin (I := I) (M := M) g α b (v₁ + v₂) =
-        chartChristoffelBilin (I := I) (M := M) g α b v₁ +
-          chartChristoffelBilin (I := I) (M := M) g α b v₂ from map_add _ _ _,
-      add_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartChristoffelBilin_smul_first
-    (g : SmoothRiemannianMetric I M) (α : M) (b : M) (c : ℝ) (v w : E) :
-    chartChristoffelBilin (I := I) (M := M) g α b (c • v) w =
-      c • chartChristoffelBilin (I := I) (M := M) g α b v w := by
-  rw [show chartChristoffelBilin (I := I) (M := M) g α b (c • v) =
-        c • chartChristoffelBilin (I := I) (M := M) g α b v from map_smul _ _ _,
-      smul_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartChristoffelBilin_add_second
-    (g : SmoothRiemannianMetric I M) (α : M) (b : M) (v w₁ w₂ : E) :
-    chartChristoffelBilin (I := I) (M := M) g α b v (w₁ + w₂) =
-      chartChristoffelBilin (I := I) (M := M) g α b v w₁ +
-        chartChristoffelBilin (I := I) (M := M) g α b v w₂ :=
-  map_add _ _ _
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartChristoffelBilin_smul_second
-    (g : SmoothRiemannianMetric I M) (α : M) (b : M) (v : E) (c : ℝ) (w : E) :
-    chartChristoffelBilin (I := I) (M := M) g α b v (c • w) =
-      c • chartChristoffelBilin (I := I) (M := M) g α b v w :=
-  map_smul _ _ _
-
-end TensorSpectral
-end Parabolic
-end Analysis
-end DifferentialGeometry
+end DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj
 
 end

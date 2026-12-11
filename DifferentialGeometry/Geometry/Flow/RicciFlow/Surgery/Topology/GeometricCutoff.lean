@@ -1,181 +1,146 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+public import DifferentialGeometry.Geometry.Neck.StaticCap
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Topology.Compactness.SigmaCompactOpen
+
+public section
+
+section
 
 noncomputable section
 
 open Bundle Manifold Set Filter
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
-open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 open scoped Manifold ContDiff Topology BigOperators RealInnerProductSpace
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-def cylinderTensorCovDeriv {δ : ℝ}
-    (g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ))
-    (A : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2) :
-    (a : ℕ) → Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ (a + 2)
+@[expose] def cylinderTensorCovDeriv {δ : ℝ}
+    (g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+    (A : Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2) :
+    (a : ℕ) → Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ (a + 2)
   | 0 => A
   | a + 1 => by
     simpa only [Nat.add_assoc] using metricCovDerivStep g a (cylinderTensorCovDeriv g A a)
 
-theorem cylinderTensorCovDeriv_eq_tensor02CovDeriv {δ : ℝ}
-    (g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ))
-    (A : Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2) (r : ℕ) :
-    cylinderTensorCovDeriv g A r = tensor02CovDeriv A g r := by
-  induction r with
-  | zero => rfl
-  | succ r ih =>
-      rw [cylinderTensorCovDeriv, ih]
-      rfl
-
-def InFixedHamiltonIveyRegion {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X]
-    (g : SmoothRiemannianMetric ThreeModel X) (a : ℝ) (x : X) : Prop :=
-  ∀ B : Module.Basis (Fin 3) ℝ (TangentSpace ThreeModel x),
+@[expose] def InFixedHamiltonIveyRegion {X : Type*} [TopologicalSpace X]
+    [ChartedSpace DifferentialGeometry.Topology.Homotopy.LoopModel.ThreeSpace X] [IsManifold DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ X]
+    (g : SmoothRiemannianMetric DifferentialGeometry.Topology.Manifold.Background.ThreeModel X) (a : ℝ) (x : X) : Prop :=
+  ∀ B : Module.Basis (Fin 3) ℝ (TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x),
     (∀ i j, g.inner x (B i) (B j) = if i = j then 1 else 0) →
     let C := tensor04CurvatureOperatorMatrixAt B (metricRm04At g x)
     let ν := sInf {r : ℝ | ∃ v : Fin 3 → ℝ, (∑ i, (v i)^2) = 1 ∧
       r = 2 * ∑ i, ∑ j, v i * C i j * v j}
     0 ≤ ν ∨ metricScalarAt g x ≥ (-ν) * (Real.log (a * (-ν)) - 3)
 
-variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-
-local instance terminalSecondCountable : SecondCountableTopology
-    (H.event i).incoming.terminalRegularOpen := by
-  let : SecondCountableTopology (H.stage i.castSucc).Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (H.stage i.castSucc).Carrier
-  infer_instance
-
-local instance terminalLocallyCompact : LocallyCompactSpace
-    (H.event i).incoming.terminalRegularOpen :=
-  ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
+variable (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount)
 
 structure IncomingBackwardNeck {δ : ℝ} {k : ℕ}
-    (neck : NormalizedNeck (H.event i).terminal.metric δ k) (r : ℝ) where
+    (neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric δ k) (r : ℝ) where
   radius_pos : 0 < r
   left_nonneg : 0 ≤ H.time i.succ - r^2
   stageChart : (j : Fin H.eventCount) → j.val ≤ i.val →
     H.time i.succ - r^2 < H.time j.succ →
-    C(neckBuffer δ, (H.stage j.castSucc).Carrier)
+    C(DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, (H.stage j.castSucc).Carrier)
   stageChart_smooth : ∀ j hj ha,
-    IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (stageChart j hj ha)
+    IsSmoothEmbedding DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ (stageChart j hj ha)
   terminal_chart : ∀ ha : H.time i.succ - r^2 < H.time i.succ,
     ∀ x, stageChart i le_rfl ha x = (neck.chart x).1
   crossing : ∀ (j : Fin H.eventCount) (hj : j.val < i.val),
     let next : Fin H.eventCount := ⟨j.val + 1, by omega⟩
     ∀ ha : H.time i.succ - r^2 < H.time j.succ,
     ∀ hn : H.time i.succ - r^2 < H.time next.succ,
-    ∀ x : neckBuffer δ,
+    ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ,
       (H.event j).RegularCrossing (stageChart j hj.le ha x)
         (stageChart next (by change j.val + 1 ≤ i.val; omega) hn x)
-  metric : ℝ → SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ)
+  metric : ℝ → SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)
   terminal_metric : metric 0 = neck.normalizedMetric
   metric_on_slab : ∀ (j : Fin H.eventCount) hj ha, ∀ v ∈ Ico (-1 : ℝ) 0,
     H.time j.castSucc ≤ H.time i.succ + r^2*v →
     H.time i.succ + r^2*v < H.time j.succ → ∀ x V W,
       (metric v).inner x V W = (r ^ 2)⁻¹ *
-        ((H.event j).incoming.flow.base.metric (H.time i.succ + r^2*v)).inner
+        ((H.event j).incoming.flow.metric (H.time i.succ + r^2*v)).inner
           (stageChart j hj ha x)
-          (mfderiv NeckCylinderModel ThreeModel (stageChart j hj ha) x V)
-          (mfderiv NeckCylinderModel ThreeModel (stageChart j hj ha) x W)
+          (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (stageChart j hj ha) x V)
+          (mfderiv DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel (stageChart j hj ha) x W)
   timeDifferenceJet : (b : ℕ) → (v : Icc (-1 : ℝ) 0) →
-    Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2
+    Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2
   timeDifferenceJet_eq : ∀ b v x,
     timeDifferenceJet b v x =
       iteratedDerivWithin b (fun t =>
-        (metricTensorField (metric t) x) -
-          (metricTensorField ((shrinkingCylinderMetric
+        (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField (metric t) x) -
+          (DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.metricTensorField ((DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
             ⟨min t 0, lt_of_le_of_lt (min_le_right (t : ℝ) 0)
               (show (0 : ℝ) < 1 by norm_num)⟩).restrictOpen
-              (neckBuffer δ)) x)) (Icc (-1 : ℝ) 0) v.1
+              (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)) x)) (Icc (-1 : ℝ) 0) v.1
   parabolic_closeness : ∃ η : ℝ, η < δ ∧ ∀ a b : ℕ, a + 2*b ≤ k →
-    ∀ v : Icc (-1 : ℝ) 0, ∀ x ∈ neckClosedTest δ,
-      let g := (shrinkingCylinderMetric
+    ∀ v : Icc (-1 : ℝ) 0, ∀ x ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckClosedTest δ,
+      let g := (DifferentialGeometry.Geometry.Neck.StaticCap.shrinkingCylinderMetric
         ⟨v.1, lt_of_le_of_lt v.2.2 (show (0 : ℝ) < 1 by norm_num)⟩).restrictOpen
-        (neckBuffer δ)
-      Real.sqrt (normSq0S g x (a + 2)
+        (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ)
+      Real.sqrt (DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.normSq0S g x (a + 2)
         (cylinderTensorCovDeriv g (timeDifferenceJet b v) a x)) ≤ η
-
-  metric_smooth : ∀ p : neckBuffer δ, ∀ t ∈ Icc (-1 : ℝ) 0,
-    ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
+  metric_smooth : ∀ p : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ, ∀ t ∈ Icc (-1 : ℝ) 0,
+    ∃ U : Set (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ), IsOpen U ∧ p ∈ U ∧
       U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-        (TangentSpace NeckCylinderModel) p).baseSet ∧
+        (TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) p).baseSet ∧
     ∃ V : Set ℝ, IsOpen V ∧ t ∈ V ∧
-    ∃ A : ℝ × neckBuffer δ → (EuclideanSpace ℝ (Fin 2) × ℝ) →
+    ∃ A : ℝ × DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ → (EuclideanSpace ℝ (Fin 2) × ℝ) →
         (EuclideanSpace ℝ (Fin 2) × ℝ) → ℝ,
-      (∀ v w, ContMDiffOn (𝓘(ℝ, ℝ).prod NeckCylinderModel) 𝓘(ℝ, ℝ) ∞
+      (∀ v w, ContMDiffOn (𝓘(ℝ, ℝ).prod DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) 𝓘(ℝ, ℝ) ∞
         (fun z => A z v w) (V ×ˢ U)) ∧
       ∀ s ∈ V ∩ Icc (-1 : ℝ) 0, ∀ x ∈ U, ∀ v w,
         A (s, x) v w = (metric s).inner x
           ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-            (TangentSpace NeckCylinderModel) p).symmL ℝ x v)
+            (TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) p).symmL ℝ x v)
           ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-            (TangentSpace NeckCylinderModel) p).symmL ℝ x w)
-
-theorem IncomingBackwardNeck.metric_smooth_up_to {δ : ℝ} {k : ℕ}
-    {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
-    (N : IncomingBackwardNeck H i neck r) (hscale : neck.scale = (r ^ 2)⁻¹) :
-    ∀ p : neckBuffer δ, ∀ t ∈ Icc (-1 : ℝ) 0,
-      ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
-        U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-          (TangentSpace NeckCylinderModel) p).baseSet ∧
-      ∃ V : Set ℝ, IsOpen V ∧ t ∈ V ∧
-      ∃ A : ℝ × neckBuffer δ → (EuclideanSpace ℝ (Fin 2) × ℝ) →
-          (EuclideanSpace ℝ (Fin 2) × ℝ) → ℝ,
-        (∀ v w, ContMDiffOn (𝓘(ℝ, ℝ).prod NeckCylinderModel) 𝓘(ℝ, ℝ) ∞
-          (fun z => A z v w) (V ×ˢ U)) ∧
-        ∀ s ∈ V ∩ Icc (-1 : ℝ) 0, ∀ x ∈ U, ∀ v w,
-          A (s, x) v w = (N.metric s).inner x
-            ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-              (TangentSpace NeckCylinderModel) p).symmL ℝ x v)
-            ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
-              (TangentSpace NeckCylinderModel) p).symmL ℝ x w) := by
-  let _ := hscale
-  exact N.metric_smooth
+            (TangentSpace DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) p).symmL ℝ x w)
 
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
 
-
-def RetainedBoundary (b : E.transition.trace.tubes.Boundary) : Prop :=
+@[expose] def _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.RetainedBoundary (b : E.transition.trace.tubes.Boundary) : Prop :=
   ∀ y, E.transition.trace.tubes.coreBoundarySphere b y ∈ E.transition.trace.retainedCore
 
-abbrev RetainedBoundaryIndex := {b : E.transition.trace.tubes.Boundary // E.RetainedBoundary b}
+abbrev _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.RetainedBoundaryIndex := {b : E.transition.trace.tubes.Boundary // E.RetainedBoundary b}
 
 end MetricCutCapEvent
 
 namespace MetricCutCapEvent
 
-variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {P Q : DifferentialGeometry.Topology.ThreeManifold.EventData.OrientedThreeStage.{u}} {a s : ℝ} (E : EventData.MetricCutCapEvent P Q a s)
 
-structure PresentedStaticCap (fixed : StaticCapScaffold) (D : ℝ) (m : ℕ) (η : ℝ)
+structure _root_.DifferentialGeometry.RicciFlow.EventData.MetricCutCapEvent.PresentedStaticCap (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (D : ℝ) (m : ℕ) (η : ℝ)
     (b : E.RetainedBoundaryIndex) where
   delta : ℝ
   order : ℕ
-  neck : NormalizedNeck E.terminal.metric delta order
-  witness : StaticCapWitness neck fixed D m η
+  neck : DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck E.terminal.metric delta order
+  witness : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapWitness neck fixed D m η
   inclusion : C(witness.Output, Q.Carrier)
-  inclusion_smooth : IsSmoothEmbedding ThreeModel ThreeModel ∞ inclusion
+  inclusion_smooth : IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel ∞ inclusion
   inclusion_metric : ∀ x V W, witness.metric.inner x V W =
     E.outputMetric.inner (inclusion x)
-      (mfderiv ThreeModel ThreeModel inclusion x V)
-      (mfderiv ThreeModel ThreeModel inclusion x W)
-  cap_eq : ∀ x : ThreeBall,
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel inclusion x V)
+      (mfderiv DifferentialGeometry.Topology.Manifold.Background.ThreeModel DifferentialGeometry.Topology.Manifold.Background.ThreeModel inclusion x W)
+  cap_eq : ∀ x : Topology.Manifold.ThreeBall,
     E.transition.trace.presentation
       (E.transition.trace.capping.cap b.1 x) = Sum.inl (inclusion (witness.cap x))
-  attaching_eq : (witness.attaching : Sphere 2 → Sphere 2) =
+  attaching_eq : (witness.attaching : DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2 → DifferentialGeometry.Topology.Homotopy.LoopModel.Sphere 2) =
     E.transition.trace.capping.attaching b.1
-  retainedPoint : (x : neckRetainedCollar delta) →
+  retainedPoint : (x : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar delta) →
     {p : E.transition.trace.tubes.core //
       p ∈ E.transition.trace.retainedCore}
-  retained_point_eq : ∀ x : neckRetainedCollar delta,
-    ∀ hx : x.1 ∈ neckBuffer delta,
+  retained_point_eq : ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckRetainedCollar delta,
+    ∀ hx : x.1 ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer delta,
       (retainedPoint x).1.1 = (neck.chart ⟨x.1, hx⟩).1
   retained_eq : ∀ x,
     E.transition.trace.presentation
@@ -184,9 +149,9 @@ structure PresentedStaticCap (fixed : StaticCapScaffold) (D : ℝ) (m : ℕ) (η
 
 end MetricCutCapEvent
 
-abbrev PresentedStaticCap (fixed : StaticCapScaffold) (D : ℝ) (m : ℕ) (η : ℝ)
+abbrev PresentedStaticCap (fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold) (D : ℝ) (m : ℕ) (η : ℝ)
     (b : (H.event i).RetainedBoundaryIndex) :=
-  MetricCutCapEvent.PresentedStaticCap (H.event i) fixed D m η b
+  EventData.MetricCutCapEvent.PresentedStaticCap (H.event i) fixed D m η b
 
 structure CutoffParameters where
   delta : ℝ → ℝ
@@ -196,7 +161,7 @@ structure CutoffParameters where
   delta_lt_one : ∀ t, 0 ≤ t → delta t < 1
   neckRadius_pos : ∀ t, 0 ≤ t → 0 < neckRadius t
   protectedRadius_pos : ∀ t, 0 ≤ t → 0 < protectedRadius t
-  fixed : StaticCapScaffold
+  fixed : DifferentialGeometry.Geometry.Neck.StaticCap.StaticCapScaffold
   modelRadius : ℝ
   modelRadius_pos : 0 < modelRadius
   modelOrder : ℕ
@@ -217,12 +182,12 @@ structure GeometricCutoffRecord (parameters : CutoffParameters) where
   delta_le : ∀ α, delta α ≤ parameters.delta (H.time i.succ)
   order : (H.event i).transition.trace.tubes.Index → ℕ
   order_lower : ∀ α, max (parameters.modelOrder + 6) (2 * ⌊(delta α)⁻¹⌋₊ + 4) ≤ order α
-  neck : ∀ α, NormalizedNeck (H.event i).terminal.metric (delta α) (order α)
+  neck : ∀ α, DifferentialGeometry.Geometry.Neck.StaticCap.NormalizedNeck (H.event i).terminal.metric (delta α) (order α)
   scale_eq : ∀ α, (neck α).scale = ((nominalRadius ⟨α⟩) ^ 2)⁻¹
   buffer_disjoint : Pairwise fun α β => Disjoint (Set.range (neck α).chart) (Set.range (neck β).chart)
-  tube_eq : ∀ α, ∀ x : TubeDomain, ∀ hx : (x.1, x.2.1) ∈ neckBuffer (delta α),
+  tube_eq : ∀ α, ∀ x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain, ∀ hx : (x.1, x.2.1) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta α),
     (H.event i).transition.trace.tubes.tube α x = ((neck α).chart ⟨(x.1, x.2.1), hx⟩).1
-  tube_in_buffer : ∀ α, ∀ x : TubeDomain, (x.1, x.2.1) ∈ neckBuffer (delta α)
+  tube_in_buffer : ∀ α, ∀ x : DifferentialGeometry.Topology.ThreeManifold.TubeDomain, (x.1, x.2.1) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta α)
   backward : ∀ α, IncomingBackwardNeck H i (neck α) (nominalRadius ⟨α⟩)
   retained_terminal : ∀ x ∈ (H.event i).transition.trace.retainedCore,
     x.1 ∈ (H.event i).incoming.terminalRegularRegion
@@ -254,13 +219,13 @@ structure GeometricCutoffRecord (parameters : CutoffParameters) where
     |(static b).neck.scale / (neck b.1.1).scale - 1| ≤
       parameters.recenterConstant * delta b.1.1
   recenter_chart : ∀ b : (H.event i).RetainedBoundaryIndex,
-    ∀ x : neckBuffer (static b).delta,
-    ∀ hx : (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (delta b.1.1),
+    ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (static b).delta,
+    ∀ hx : (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta b.1.1),
       (static b).neck.chart x = (neck b.1.1).chart
         ⟨(x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)), hx⟩
   recenter_in_buffer : ∀ b : (H.event i).RetainedBoundaryIndex,
-    ∀ x : neckBuffer (static b).delta,
-      (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ neckBuffer (delta b.1.1)
+    ∀ x : DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (static b).delta,
+      (x.1.1, (if b.1.2 then 1 else -1) * (1 + x.1.2)) ∈ DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer (delta b.1.1)
   old_eq_retained : (H.event i).old = (H.event i).transition.trace.retainedCore
   curvature_preserving : ∀ a : ℝ, 0 < a →
     (∀ x : (H.event i).incoming.terminalRegularOpen,
@@ -271,16 +236,16 @@ structure GeometricCutoffRecord (parameters : CutoffParameters) where
       L ≤ metricScalarAt (H.event i).terminal.metric x) →
     ∀ x : (H.stage i.succ).Carrier, L ≤ metricScalarAt (H.event i).outputMetric x
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
 
 namespace GeometricCutoffRecord
 
-def congrParameters {p q : CutoffParameters} (R : GeometricCutoffRecord H i p)
+@[expose] def congrParameters {p q : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (hdelta : p.delta (H.time i.succ) = q.delta (H.time i.succ))
     (hneck : p.neckRadius (H.time i.succ) = q.neckRadius (H.time i.succ))
     (hprotected : p.protectedRadius (H.time i.succ) = q.protectedRadius (H.time i.succ))
@@ -333,6 +298,128 @@ def congrParameters {p q : CutoffParameters} (R : GeometricCutoffRecord H i p)
         old_eq_retained := R.old_eq_retained
         curvature_preserving := R.curvature_preserving
         scalar_preserving := R.scalar_preserving }
+
+end GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace CutoffParameters
+
+@[expose] def spliceAt (p q : CutoffParameters) (s : ℝ) : CutoffParameters :=
+  { p with
+    delta := fun t => if t = s then q.delta t else p.delta t
+    neckRadius := fun t => if t = s then q.neckRadius t else p.neckRadius t
+    protectedRadius := fun t => if t = s then q.protectedRadius t else p.protectedRadius t
+    delta_pos := fun t ht => by split <;> [exact q.delta_pos t ht; exact p.delta_pos t ht]
+    delta_lt_one := fun t ht => by split <;> [exact q.delta_lt_one t ht; exact p.delta_lt_one t ht]
+    neckRadius_pos := fun t ht => by split <;> [exact q.neckRadius_pos t ht; exact p.neckRadius_pos t ht]
+    protectedRadius_pos := fun t ht => by split <;> [exact q.protectedRadius_pos t ht; exact p.protectedRadius_pos t ht] }
+
+@[simp] theorem spliceAt_delta_self (p q : CutoffParameters) (s : ℝ) :
+    (p.spliceAt q s).delta s = q.delta s := ite_eq_left rfl
+
+@[simp] theorem spliceAt_neckRadius_self (p q : CutoffParameters) (s : ℝ) :
+    (p.spliceAt q s).neckRadius s = q.neckRadius s := ite_eq_left rfl
+
+@[simp] theorem spliceAt_protectedRadius_self (p q : CutoffParameters) (s : ℝ) :
+    (p.spliceAt q s).protectedRadius s = q.protectedRadius s := ite_eq_left rfl
+
+theorem spliceAt_delta_of_ne (p q : CutoffParameters) {s t : ℝ} (h : t ≠ s) :
+    (p.spliceAt q s).delta t = p.delta t := ite_eq_right h
+
+theorem spliceAt_neckRadius_of_ne (p q : CutoffParameters) {s t : ℝ} (h : t ≠ s) :
+    (p.spliceAt q s).neckRadius t = p.neckRadius t := ite_eq_right h
+
+theorem spliceAt_protectedRadius_of_ne (p q : CutoffParameters) {s t : ℝ} (h : t ≠ s) :
+    (p.spliceAt q s).protectedRadius t = p.protectedRadius t := ite_eq_right h
+
+end CutoffParameters
+
+namespace GeometricCutoffRecord
+universe u
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+
+@[expose] def spliceParametersOfNe {p q : CutoffParameters} (R : GeometricCutoffRecord H i p)
+    {s : ℝ} (hs : H.time i.succ ≠ s) : GeometricCutoffRecord H i (p.spliceAt q s) :=
+  R.congrParameters (p.spliceAt_delta_of_ne q hs).symm
+    (p.spliceAt_neckRadius_of_ne q hs).symm
+    (p.spliceAt_protectedRadius_of_ne q hs).symm rfl rfl rfl rfl rfl
+
+@[expose] def spliceParametersAt {p q : CutoffParameters} (R : GeometricCutoffRecord H i q)
+    (hfixed : q.fixed = p.fixed) (hradius : q.modelRadius = p.modelRadius)
+    (horder : q.modelOrder = p.modelOrder) (haccuracy : q.modelAccuracy = p.modelAccuracy)
+    (hrecenter : q.recenterConstant = p.recenterConstant) :
+    GeometricCutoffRecord H i (p.spliceAt q (H.time i.succ)) :=
+  R.congrParameters (p.spliceAt_delta_self q _).symm
+    (p.spliceAt_neckRadius_self q _).symm (p.spliceAt_protectedRadius_self q _).symm
+    hfixed hradius horder haccuracy hrecenter
+
+def spliceParametersAtEvent {p q : CutoffParameters} (j : Fin H.eventCount)
+    (old : ∀ i : Fin H.eventCount, i ≠ j → GeometricCutoffRecord H i p)
+    (new : GeometricCutoffRecord H j q)
+    (hfixed : q.fixed = p.fixed) (hradius : q.modelRadius = p.modelRadius)
+    (horder : q.modelOrder = p.modelOrder) (haccuracy : q.modelAccuracy = p.modelAccuracy)
+    (hrecenter : q.recenterConstant = p.recenterConstant) :
+    ∀ i : Fin H.eventCount, GeometricCutoffRecord H i (p.spliceAt q (H.time j.succ)) := by
+  classical
+  intro i
+  by_cases hij : i = j
+  · subst i
+    exact new.spliceParametersAt hfixed hradius horder haccuracy hrecenter
+  · apply (old i hij).spliceParametersOfNe
+    intro heq
+    have hindex := H.time_strictMono.injective heq
+    exact hij (Fin.succ_injective _ hindex)
+
+end GeometricCutoffRecord
+
+namespace CutoffParameters
+universe u
+
+def spliceEarlierRecords
+    {H : EventData.ObservedHistory.{u}} {p q : CutoffParameters} {s : ℝ}
+    (hs : H.time (Fin.last H.eventCount) < s)
+    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p) :
+    ∀ i : Fin H.eventCount, GeometricCutoffRecord H i (p.spliceAt q s) := by
+  intro i
+  apply (records i).spliceParametersOfNe
+  exact ne_of_lt ((H.time_strictMono.monotone (Fin.le_last i.succ)).trans_lt hs)
+
+end CutoffParameters
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+end
+
+noncomputable section
+
+open Bundle Manifold Set Filter
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+open scoped Manifold ContDiff Topology BigOperators RealInnerProductSpace
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem cylinderTensorCovDeriv_eq_tensor02CovDeriv {δ : ℝ}
+    (g : SmoothRiemannianMetric DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel (DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ))
+    (A : Tensor0SField (I := DifferentialGeometry.Geometry.Neck.StaticCap.NeckCylinderModel) (M := DifferentialGeometry.Geometry.Neck.StaticCap.neckBuffer δ) ∞ 2) (r : ℕ) :
+    cylinderTensorCovDeriv g A r = Bounds.tensor02CovDeriv A g r := by
+  induction r with
+  | zero => rfl
+  | succ r ih =>
+      rw [cylinderTensorCovDeriv, ih]
+      rfl
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+universe u
+
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
+
+namespace GeometricCutoffRecord
 
 @[simp] theorem congrParameters_delta {p q : CutoffParameters} (R : GeometricCutoffRecord H i p)
     (hdelta : p.delta (H.time i.succ) = q.delta (H.time i.succ))
@@ -420,64 +507,14 @@ theorem congrParameters_static_heq {p q : CutoffParameters} (R : GeometricCutoff
   cases hrecenter
   rfl
 
-
 end GeometricCutoffRecord
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-
-namespace CutoffParameters
-
-def spliceAt (p q : CutoffParameters) (s : ℝ) : CutoffParameters :=
-  { p with
-    delta := fun t => if t = s then q.delta t else p.delta t
-    neckRadius := fun t => if t = s then q.neckRadius t else p.neckRadius t
-    protectedRadius := fun t => if t = s then q.protectedRadius t else p.protectedRadius t
-    delta_pos := fun t ht => by split <;> [exact q.delta_pos t ht; exact p.delta_pos t ht]
-    delta_lt_one := fun t ht => by split <;> [exact q.delta_lt_one t ht; exact p.delta_lt_one t ht]
-    neckRadius_pos := fun t ht => by split <;> [exact q.neckRadius_pos t ht; exact p.neckRadius_pos t ht]
-    protectedRadius_pos := fun t ht => by split <;> [exact q.protectedRadius_pos t ht; exact p.protectedRadius_pos t ht] }
-
-@[simp] theorem spliceAt_delta_self (p q : CutoffParameters) (s : ℝ) :
-    (p.spliceAt q s).delta s = q.delta s := ite_eq_left rfl
-
-@[simp] theorem spliceAt_neckRadius_self (p q : CutoffParameters) (s : ℝ) :
-    (p.spliceAt q s).neckRadius s = q.neckRadius s := ite_eq_left rfl
-
-@[simp] theorem spliceAt_protectedRadius_self (p q : CutoffParameters) (s : ℝ) :
-    (p.spliceAt q s).protectedRadius s = q.protectedRadius s := ite_eq_left rfl
-
-theorem spliceAt_delta_of_ne (p q : CutoffParameters) {s t : ℝ} (h : t ≠ s) :
-    (p.spliceAt q s).delta t = p.delta t := ite_eq_right h
-
-theorem spliceAt_neckRadius_of_ne (p q : CutoffParameters) {s t : ℝ} (h : t ≠ s) :
-    (p.spliceAt q s).neckRadius t = p.neckRadius t := ite_eq_right h
-
-theorem spliceAt_protectedRadius_of_ne (p q : CutoffParameters) {s t : ℝ} (h : t ≠ s) :
-    (p.spliceAt q s).protectedRadius t = p.protectedRadius t := ite_eq_right h
-
-end CutoffParameters
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace GeometricCutoffRecord
 universe u
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
-
-def spliceParametersOfNe {p q : CutoffParameters} (R : GeometricCutoffRecord H i p)
-    {s : ℝ} (hs : H.time i.succ ≠ s) : GeometricCutoffRecord H i (p.spliceAt q s) :=
-  R.congrParameters (p.spliceAt_delta_of_ne q hs).symm
-    (p.spliceAt_neckRadius_of_ne q hs).symm
-    (p.spliceAt_protectedRadius_of_ne q hs).symm rfl rfl rfl rfl rfl
-
-def spliceParametersAt {p q : CutoffParameters} (R : GeometricCutoffRecord H i q)
-    (hfixed : q.fixed = p.fixed) (hradius : q.modelRadius = p.modelRadius)
-    (horder : q.modelOrder = p.modelOrder) (haccuracy : q.modelAccuracy = p.modelAccuracy)
-    (hrecenter : q.recenterConstant = p.recenterConstant) :
-    GeometricCutoffRecord H i (p.spliceAt q (H.time i.succ)) :=
-  R.congrParameters (p.spliceAt_delta_self q _).symm
-    (p.spliceAt_neckRadius_self q _).symm (p.spliceAt_protectedRadius_self q _).symm
-    hfixed hradius horder haccuracy hrecenter
-
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
 
 @[simp] theorem spliceParametersOfNe_static {p q : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {s : ℝ} (hs : H.time i.succ ≠ s) :
@@ -508,47 +545,15 @@ theorem spliceParametersAt_neck_heq {p q : CutoffParameters} (R : GeometricCutof
     HEq (R.spliceParametersAt hfixed hradius horder haccuracy hrecenter).neck R.neck := by
   exact R.congrParameters_neck_heq _ _ _ _ _ _ _ _
 
-
-def spliceParametersAtEvent {p q : CutoffParameters} (j : Fin H.eventCount)
-    (old : ∀ i : Fin H.eventCount, i ≠ j → GeometricCutoffRecord H i p)
-    (new : GeometricCutoffRecord H j q)
-    (hfixed : q.fixed = p.fixed) (hradius : q.modelRadius = p.modelRadius)
-    (horder : q.modelOrder = p.modelOrder) (haccuracy : q.modelAccuracy = p.modelAccuracy)
-    (hrecenter : q.recenterConstant = p.recenterConstant) :
-    ∀ i : Fin H.eventCount, GeometricCutoffRecord H i (p.spliceAt q (H.time j.succ)) := by
-  classical
-  intro i
-  by_cases hij : i = j
-  · subst i
-    exact new.spliceParametersAt hfixed hradius horder haccuracy hrecenter
-  · apply (old i hij).spliceParametersOfNe
-    intro heq
-    have hindex := H.time_strictMono.injective heq
-    exact hij (Fin.succ_injective _ hindex)
-
 end GeometricCutoffRecord
 
-namespace CutoffParameters
-universe u
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-def spliceEarlierRecords
-    {H : ObservedHistory.{u}} {p q : CutoffParameters} {s : ℝ}
-    (hs : H.time (Fin.last H.eventCount) < s)
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i p) :
-    ∀ i : Fin H.eventCount, GeometricCutoffRecord H i (p.spliceAt q s) := by
-  intro i
-  apply (records i).spliceParametersOfNe
-  exact ne_of_lt ((H.time_strictMono.monotone (Fin.le_last i.succ)).trans_lt hs)
-
-
-end CutoffParameters
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 universe u
 
-variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
+variable {H : EventData.ObservedHistory.{u}} {i : Fin H.eventCount}
 
 @[simp] theorem spliceParametersOfNe_delta {p q : CutoffParameters}
     (R : GeometricCutoffRecord H i p) {s : ℝ} (hs : H.time i.succ ≠ s) :
@@ -580,9 +585,9 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   unfold spliceParametersAt
   apply congrParameters_order
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 private theorem exists_small_cutoff_precision
@@ -614,7 +619,7 @@ private theorem exists_small_cutoff_precision
 theorem exists_uniform_static_cap_scale_lower_bound
     (c ρ K : ℝ) (hc : 0 < c) (hρ : 0 < ρ) (hK : 0 < K) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧
-      ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount) (p : CutoffParameters),
+      ∀ (H : EventData.ObservedHistory.{u}) (i : Fin H.eventCount) (p : CutoffParameters),
         p.recenterConstant ≤ c → p.delta (H.time i.succ) ≤ δ₀ →
         p.neckRadius (H.time i.succ) ≤ ρ →
         ∀ R : GeometricCutoffRecord H i p,
@@ -650,4 +655,4 @@ theorem exists_uniform_static_cap_scale_lower_bound
   have hlow := (le_div_iff₀ (R.neck b.val.1).scale_pos).mp hratio
   linarith only [hscale, hlow]
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

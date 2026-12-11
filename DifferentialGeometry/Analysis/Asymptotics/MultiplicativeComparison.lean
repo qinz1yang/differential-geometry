@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+public section
 
 open Filter
 open scoped Topology
@@ -49,12 +53,12 @@ theorem tendsto_sub_zero_of_mul_add_bounds
   have hkevent : ∀ᶠ i in l, k i < epsilon / 2 :=
     hk.eventually (gt_mem_nhds (show (0 : ℝ) < epsilon / 2 by positivity))
   filter_upwards [hbounded, hfe, hgk, hevent, hkevent] with i hgi hfi hki hei hkei
-  have hbound := abs_sub_le_of_mul_add_bounds hdelta.le hgi hfi hki
+  have := abs_sub_le_of_mul_add_bounds hdelta.le hgi hfi hki
   have hmul : delta * A ≤ epsilon / 2 := by
     calc
       delta * A ≤ delta * B := mul_le_mul_of_nonneg_left hAB hdelta.le
       _ = epsilon / 2 := hdeltaB
-  have herr : max (e i) (k i) < epsilon / 2 := max_lt hei hkei
+  have : max (e i) (k i) < epsilon / 2 := max_lt hei hkei
   have hlt : |f i - g i| < epsilon := by linarith
   simpa only [Real.dist_eq, sub_zero] using hlt
 

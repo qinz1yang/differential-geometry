@@ -1,32 +1,40 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapBounds
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionBackwardStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedBufferedCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosenessWindowedWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowFlowPushforward
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.WindowComparisonGeometry
+
+public section
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Set Function Filter Bundle Manifold DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric
+open DifferentialGeometry.Geometry.Curvature.RicciRestriction DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.activeStage_eq_of_time_mem
-  ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
-  ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp
-  BackwardPointTrace.apply_point_eq_of_stage_eq
-  RetainedCoreHistory.exists_window_point_of_edist_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (activeStage_eq_of_time_mem backwardSurvivorInitialMetric_inner_le_exp)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (BackwardPointTrace.apply_point_eq_of_stage_eq RetainedCoreHistory.exists_window_point_of_edist_le)
+open DifferentialGeometry.RicciFlow.EventData.ObservedHistory (lt_time_succ_of_activeStage_eq)
 
 namespace RetainedCoreHistory
 
 universe u
-
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem exists_scalar_lower_bound_of_cap_window_trace :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
@@ -42,12 +50,12 @@ theorem exists_scalar_lower_bound_of_cap_window_trace :
       (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
     ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
-      Gk.flow.base.metric (H.time k) = H.initialMetric k →
+      Gk.flow.metric (H.time k) = H.initialMetric k →
       H.EventSlabsDerivative C qcan k →
     ∀ t : ℝ, H.time k < t → t < s → Gk.DerivativeBoundBefore C qcan t →
     ∀ (j : Fin H.eventCount) (hl : j.succ ≤ k) (y : (H.stage k).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ k hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j).static b).window x →
       t - H.time j.succ ≤ θcap * (((records j).static b).neck.scale)⁻¹ →
       ‖x.val‖ < D + 1 →
@@ -80,8 +88,8 @@ theorem exists_scalar_lower_bound_of_cap_window_trace :
     linarith only [h1, h2, hTdef, hθ]
   have hTmem : T ∈ Icc 0 Θ := ⟨hT0, hTΘ⟩
   have hclT := (hclose T ⟨hT0, le_rfl⟩).2
-  have hRS : c₀ / (1 - T) / 2 ≤ metricScalarAt (S.base.metric T) z := by
-    have h := (hlower Q (standardCapWindow D) (S.base.metric T) T hTmem z
+  have hRS : c₀ / (1 - T) / 2 ≤ metricScalarAt (S.metric T) z := by
+    have h := (hlower Q (DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow D) (S.metric T) T hTmem z
       (fun i hi => (hclT i hi z).le)).2
     rw [metricScalarAt_restrictOpen] at h
     have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
@@ -89,19 +97,19 @@ theorem exists_scalar_lower_bound_of_cap_window_trace :
   have htimeT : H.time j.succ + T / q = t := by
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
-  have hST : S.base.metric T = localPullMetric (scaleMetric q hq (gflow t)) Ξ hΞ := by
+  have hST : S.metric T = localPullMetric (scaleMetric q hq (gflow t)) Ξ hΞ := by
     have h := hS5 T
     rwa [htimeT] at h
   have hgt : gflow t = H.toHistory.backwardSurvivorIncomingMetric j.succ k hl G L t :=
     hS2 t ⟨hkt.le, le_rfl⟩
   have hpoint : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
-  have hscalarT : metricScalarAt (S.base.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
+  have hscalarT : metricScalarAt (S.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hgt,
-      ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
-        (Gk.flow.base.metric t) hL, hpoint]
+      EventData.ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
+        (Gk.flow.metric t) hL, hpoint]
     rfl
   have h1T : 0 < 1 - T := by linarith only [hTΘ, hΘ1]
-  have hG : Gk.flow.scalar t y = q * metricScalarAt (S.base.metric T) z := by
+  have hG : Gk.flow.scalar t y = q * metricScalarAt (S.metric T) z := by
     rw [hscalarT, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul]
   have hdiv : c₀ / (1 - T) / 2 * (1 - T) = c₀ / 2 := by field_simp
   rw [hG]
@@ -131,7 +139,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
     ∀ (j : Fin H.eventCount) (hl : j.succ ≤ H.toHistory.activeStage t)
       (y : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier)
       (A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl y)
-      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
+      (b : (H.toHistory.event j).RetainedBoundaryIndex) (x : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       A.point j.succ le_rfl hl = ((records j).static b).window x → ‖x.val‖ < D + 1 →
       qcan ≤ Cbirth * ((records j).static b).neck.scale →
       1 ≤ a₀ * ((records j).static b).neck.scale →
@@ -205,7 +213,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
       have hk' : H.time (Fin.last H.eventCount) < t' := hk ▸ hkv
       have hb := hB H p₀ δbound ρbound records hfam hδb hRp hmp hζp qcan a₀ τ hqcan hτΘ.le hHI
         hlow (Fin.last H.eventCount) H.horizon
-        ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.final_initial hlt) hder t' hk'
+        ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.horizon_slab_initial_metric hlt) hder t' hk'
         (ht't.trans_le t.2.2) hdbb j hji (A.point (Fin.last H.eventCount) hji hit)
         (A.restrictLast hji hit) b x hmark hage' hxD hbirth haq
       rw [hτeq] at hb
@@ -215,14 +223,14 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
           (A.point (Fin.last H.eventCount) hji hit) =
           ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).flow.scalar t'
             (A.point (Fin.last H.eventCount) hji hit) := by
-        rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)]
+        rw [EventData.ObservedHistory.stageMetric_last_of_lt (h := hlt)]
         rfl
       change c * q ≤ (1 - τ) * metricScalarAt (H.toHistory.stageMetric _ t') _
       rw [← heq, hsl]
       exact hb
     · obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hk
       have hti : t' < H.time i.succ :=
-        ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc H.toHistory v i hi.symm
+        EventData.ObservedHistory.lt_time_succ_of_activeStage_eq H.toHistory v i hi.symm
       have hji : j.succ ≤ i.castSucc := hi ▸ hjv
       have hit : i.castSucc ≤ H.toHistory.activeStage t := hi ▸ hkt
       have hder : H.EventSlabsDerivative C qcan i.castSucc :=
@@ -243,7 +251,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
       have hsl : metricScalarAt (H.toHistory.stageMetric i.castSucc t')
           (A.point i.castSucc hji hit) =
           (H.toHistory.event i).incoming.flow.scalar t' (A.point i.castSucc hji hit) := by
-        rw [ObservedHistory.stageMetric_castSucc_apply]
+        rw [EventData.ObservedHistory.stageMetric_castSucc_apply]
         rfl
       change c * q ≤ (1 - τ) * metricScalarAt (H.toHistory.stageMetric _ t') _
       rw [← heq, hsl]
@@ -268,20 +276,95 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem initialMetric_inner_le_exp_of_normSq_le_at (K : ObservedHistory.{u})
+theorem initialMetric_inner_le_exp_of_normSq_le (K : EventData.ObservedHistory.{u})
     (t : Icc (0 : ℝ) K.horizon) (x : (K.stage (K.activeStage t)).Carrier) {C : ℝ}
     (hbound : ∀ r ∈ Icc (K.time (K.activeStage t)) (t : ℝ),
       normSq0S (K.stageMetric (K.activeStage t) r) x 4
         (metricRm04At (K.stageMetric (K.activeStage t) r) x) ≤ C)
-    (w : TangentSpace ThreeModel x) :
+    (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel x) :
     (K.initialMetric (K.activeStage t)).inner x w w ≤
       Real.exp (18 * Real.sqrt C * ((t : ℝ) - K.time (K.activeStage t))) *
         (K.stageMetric (K.activeStage t) t).inner x w w := by
   have hta := K.activeStage_time_le t
   have h := K.stageMetric_inner_le_exp_of_normSq_le (K.activeStage t) x le_rfl
-    (fun i hi => ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc K t i hi) t.2.2 hbound
+    (fun i hi => EventData.ObservedHistory.lt_time_succ_of_activeStage_eq K t i hi) t.2.2 hbound
     ⟨le_rfl, hta⟩ ⟨hta, le_rfl⟩ w
   rwa [K.stageMetric_initial, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hta)] at h
+
+private theorem exp_metric_distortion_compose (L a b c v : ℝ) :
+    Real.exp (18 * L * (b - a)) * (Real.exp (18 * L * (c - b)) * v) =
+      Real.exp (18 * L * (c - a)) * v := by
+  rw [← mul_assoc, ← Real.exp_add]
+  congr 2
+  ring
+
+theorem sqrt_exp_eighteen_mul_eq_exp_nine_mul (L T : ℝ) :
+    Real.sqrt (Real.exp (18 * L * T)) = Real.exp (9 * L * T) := by
+  rw [show 18 * L * T = 9 * L * T + 9 * L * T by ring,
+    Real.exp_add, Real.sqrt_mul_self (Real.exp_pos _).le]
+
+private theorem backwardSurvivorInitialMetric_inner_le_exp_at (K : EventData.ObservedHistory.{u})
+    (t : Icc (0 : ℝ) K.horizon) (first : Fin (K.eventCount + 1))
+    (hle : first ≤ K.activeStage t) (a : Icc (0 : ℝ) K.horizon)
+    (ha : (a : ℝ) = K.time first) (haStage : K.activeStage a = first) (hat : a ≤ t)
+    {L : ℝ} (hL : 0 ≤ L) (q : K.backwardSurvivorDomain first (K.activeStage t) hle)
+    (hbound : ∀ (v : Icc (0 : ℝ) K.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+      normSq0S (K.stageMetric (K.activeStage v) v)
+          (((Classical.choice q.property).restrictFirst (le_of_eq haStage.symm)
+            (K.activeStage_mono hat)).point (K.activeStage v) (K.activeStage_mono hav)
+            (K.activeStage_mono hvt)) 4
+        (metricRm04At (K.stageMetric (K.activeStage v) v)
+          (((Classical.choice q.property).restrictFirst (le_of_eq haStage.symm)
+            (K.activeStage_mono hat)).point (K.activeStage v) (K.activeStage_mono hav)
+            (K.activeStage_mono hvt))) ≤ L ^ 2)
+    (w : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q) :
+    (K.backwardSurvivorInitialMetric first (K.activeStage t) hle first le_rfl hle).inner q w w ≤
+      Real.exp (18 * L * ((t : ℝ) - K.time first)) *
+        ((K.stageMetric (K.activeStage t) t).restrictOpen
+          (K.backwardSurvivorDomain first (K.activeStage t) hle)).inner q w w := by
+  have hb1 : ∀ v : Icc (0 : ℝ) K.horizon, K.time first ≤ v →
+      (v : ℝ) ≤ K.time (K.activeStage t) →
+      ∀ (hf : first ≤ K.activeStage v)
+        (hl : K.activeStage v ≤ K.activeStage t),
+        normSq0S (K.stageMetric (K.activeStage v) v)
+            ((Classical.choice q.property).point (K.activeStage v) hf hl) 4
+          (metricRm04At (K.stageMetric (K.activeStage v) v)
+            ((Classical.choice q.property).point (K.activeStage v) hf hl)) ≤
+          L ^ 2 := fun v hv1 hv2 _ _ =>
+    hbound v (by change (a : ℝ) ≤ v; rw [ha]; exact hv1)
+      (hv2.trans (K.activeStage_time_le t))
+  have hb2 : ∀ s ∈ Icc (K.time (K.activeStage t)) (t : ℝ),
+      normSq0S (K.stageMetric (K.activeStage t) s) q.val 4
+        (metricRm04At (K.stageMetric (K.activeStage t) s) q.val) ≤
+        L ^ 2 := by
+    intro s hs
+    let v : Icc (0 : ℝ) K.horizon :=
+      ⟨s, (K.time_nonneg _).trans hs.1, hs.2.trans t.2.2⟩
+    have hav : K.activeStage v = K.activeStage t :=
+      EventData.ObservedHistory.activeStage_eq_of_time_mem K v _ hs.1 (fun i' h =>
+        hs.2.trans_lt
+          (EventData.ObservedHistory.lt_time_succ_of_activeStage_eq K t i' h))
+    have huv : a ≤ v := by
+      change (a : ℝ) ≤ s
+      rw [ha]
+      exact (K.time_strictMono.monotone hle).trans hs.1
+    have hb := hbound v huv hs.2
+    have heq := BackwardPointTrace.apply_point_eq_of_stage_eq
+      ((Classical.choice q.property).restrictFirst (le_of_eq haStage.symm)
+        (K.activeStage_mono hat))
+      (fun m x => normSq0S (K.stageMetric m s) x 4
+        (metricRm04At (K.stageMetric m s) x))
+      hav (K.activeStage_mono huv) (K.activeStage_mono hs.2)
+      (K.activeStage_mono hat) le_rfl
+    rw [BackwardPointTrace.endpoint_eq] at heq
+    exact heq.symm.le.trans hb
+  have h1 := EventData.ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp K hle q hb1 w
+  have h2 := initialMetric_inner_le_exp_of_normSq_le K t q.val hb2 w
+  rw [Real.sqrt_sq hL] at h1 h2
+  rw [SmoothRiemannianMetric.restrictOpen_inner]
+  calc _ ≤ _ := h1
+    _ ≤ _ := mul_le_mul_of_nonneg_left h2 (Real.exp_pos _).le
+    _ = _ := exp_metric_distortion_compose _ _ _ _ _
 
 theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
@@ -290,7 +373,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
       metricScalarAt ((records i).static b).witness.metric (((records i).static b).witness.cap z))
     (hacc : p.modelAccuracy ≤ 1 / 2)
     {M r Dcap Dstar : ℝ} {phi : ℝ → ℝ}
-    (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
+    (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)
     (hlast : H.toHistory.activeStage t = Fin.last H.eventCount →
       ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -310,19 +393,19 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
           (B.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono hwv)
             (H.toHistory.activeStage_mono hvt)) ≤ 2 * M)
     (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
-    (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+    (hwin : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) * r < Dcap) :
     ∃ (j : Fin H.eventCount) (hl : j.succ ≤ H.toHistory.activeStage t)
       (A : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl y)
       (b : (H.toHistory.event j).RetainedBoundaryIndex)
       (zs : (H.toHistory.stage (H.toHistory.activeStage t)).Carrier)
       (Az : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hl zs)
-      (x xc : standardCapWindow p.modelRadius),
+      (x xc : DifferentialGeometry.Geometry.Neck.StaticCap.standardCapWindow p.modelRadius),
       zs ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y r ∧
       (∀ p' : (H.toHistory.stage j.castSucc).Carrier,
         ¬ (H.toHistory.event j).RegularCrossing p' (Az.point j.succ le_rfl hl)) ∧
       Az.point j.succ le_rfl hl = ((records j).static b).window xc ∧
-      ‖xc.val‖ ≤ StandardCap.transitionEnd ∧
+      ‖xc.val‖ ≤ DifferentialGeometry.Geometry.Neck.transitionEnd ∧
       A.point j.succ le_rfl hl = ((records j).static b).window x ∧ ‖x.val‖ < Dcap ∧
       riemannianEDistOf (H.toHistory.initialMetric j.succ) (((records j).static b).window xc)
           (A.point j.succ le_rfl hl) ≤
@@ -355,7 +438,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
       hfj.trans ((Fin.castSucc_lt_succ (i := j)).le.trans hf'), hl', w, hw, A', hno'⟩
     have h1 : j'.val ≤ j.val := hjmax j' hmem
     have h2 : j.val + 1 ≤ j'.val := hf'
-    omega
+    exact (Nat.not_succ_le_self j.val) (h2.trans h1)
   have hr : 0 < r := by
     have h : riemannianEDistOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y z <
         ENNReal.ofReal r := hz
@@ -407,15 +490,15 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
       rw [((records j).static b).scalar_eq, ← hzc, H.toHistory.event_output j,
         ← H.toHistory.stageMetric_initial]
       exact heq.symm.le.trans hb
-    linarith [hscale j b zc]
+    linarith only [h2, hscale j b zc]
   have hΛ0 : 0 ≤ 8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M := by
     have := hphi.pos 0
     have := hphi.pos 1
-    have : 0 ≤ M := by linarith
+    have : 0 ≤ M := zero_le_one.trans hM
     positivity
   have hlocal : ∀ q : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj,
       q.val ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y r →
-      ∀ v : TangentSpace ThreeModel q,
+      ∀ v : TangentSpace DifferentialGeometry.Topology.Manifold.Background.ThreeModel q,
         (H.toHistory.backwardSurvivorInitialMetric j.succ (H.toHistory.activeStage t) hlj j.succ
           le_rfl hlj).inner q v v ≤
         Real.exp (18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
@@ -424,51 +507,8 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
             (H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj)).inner
             q v v := by
     intro q hq v
-    have hb1 : ∀ v : Icc (0 : ℝ) H.toHistory.horizon, H.toHistory.time j.succ ≤ v →
-        (v : ℝ) ≤ H.toHistory.time (H.toHistory.activeStage t) →
-        ∀ (hf : j.succ ≤ H.toHistory.activeStage v)
-          (hl : H.toHistory.activeStage v ≤ H.toHistory.activeStage t),
-          normSq0S (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
-              ((Classical.choice q.property).point (H.toHistory.activeStage v) hf hl) 4
-            (metricRm04At (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
-              ((Classical.choice q.property).point (H.toHistory.activeStage v) hf hl)) ≤
-            (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := fun v hv1 hv2 _ _ =>
-      hRm q.val hq (Classical.choice q.property) v hv1
-        (hv2.trans (H.toHistory.activeStage_time_le t))
-    have hb2 : ∀ s ∈ Icc (H.toHistory.time (H.toHistory.activeStage t)) (t : ℝ),
-        normSq0S (H.toHistory.stageMetric (H.toHistory.activeStage t) s) q.val 4
-          (metricRm04At (H.toHistory.stageMetric (H.toHistory.activeStage t) s) q.val) ≤
-          (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by
-      intro s hs
-      let v : Icc (0 : ℝ) H.toHistory.horizon :=
-        ⟨s, (H.toHistory.time_nonneg _).trans hs.1, hs.2.trans t.2.2⟩
-      have hav : H.toHistory.activeStage v = H.toHistory.activeStage t :=
-        ObservedHistory.activeStage_eq_of_time_mem H.toHistory v _ hs.1 (fun i' h =>
-          hs.2.trans_lt
-            (ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc H.toHistory t i' h))
-      have huv : u' ≤ v := by
-        change H.toHistory.time j.succ ≤ s
-        exact (H.toHistory.time_strictMono.monotone hlj).trans hs.1
-      have hb := hRm q.val hq (Classical.choice q.property) v huv hs.2
-      have heq := BackwardPointTrace.apply_point_eq_of_stage_eq
-        ((Classical.choice q.property).restrictFirst (le_of_eq hau'.symm)
-          (H.toHistory.activeStage_mono hu't))
-        (fun m x => normSq0S (H.toHistory.stageMetric m s) x 4
-          (metricRm04At (H.toHistory.stageMetric m s) x))
-        hav (H.toHistory.activeStage_mono huv) (H.toHistory.activeStage_mono hs.2)
-        (H.toHistory.activeStage_mono hu't) le_rfl
-      rw [BackwardPointTrace.endpoint_eq] at heq
-      exact heq.symm.le.trans hb
-    have h1 := ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp H.toHistory hlj q hb1 v
-    have h2 := initialMetric_inner_le_exp_of_normSq_le_at H.toHistory t q.val hb2 v
-    rw [Real.sqrt_sq hΛ0] at h1 h2
-    rw [SmoothRiemannianMetric.restrictOpen_inner]
-    calc _ ≤ _ := h1
-      _ ≤ _ := mul_le_mul_of_nonneg_left h2 (Real.exp_pos _).le
-      _ = _ := by
-        rw [← mul_assoc, ← Real.exp_add]
-        congr 2
-        ring
+    exact backwardSurvivorInitialMetric_inner_le_exp_at H.toHistory t j.succ hlj u' rfl hau'
+      hu't hΛ0 q (hRm q.val hq (Classical.choice q.property)) v
   have hyz : riemannianEDistOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y zs <
       ENNReal.ofReal r := hzs
   let y' : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj :=
@@ -497,7 +537,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
     (H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj j.succ le_rfl hlj)
     (H.toHistory.backwardSurvivorMap_isLocalDiffeomorph _ _ hlj j.succ le_rfl hlj) one_pos
     (fun x v => by
-      rw [one_mul, ObservedHistory.backwardSurvivorInitialMetric, localPullMetric_inner])
+      rw [one_mul, EventData.ObservedHistory.backwardSurvivorInitialMetric, localPullMetric_inner])
     y' z'
   have hΦz : H.toHistory.backwardSurvivorMap j.succ (H.toHistory.activeStage t) hlj j.succ le_rfl
       hlj z' = As.point j.succ le_rfl hlj :=
@@ -506,11 +546,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
       ((t : ℝ) - H.toHistory.time j.succ))) =
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
         ((t : ℝ) - H.toHistory.time j.succ)) := by
-    rw [show 18 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
-        ((t : ℝ) - H.toHistory.time j.succ) =
-        9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - H.toHistory.time j.succ) +
-        9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - H.toHistory.time j.succ)
-        by ring, Real.exp_add, Real.sqrt_mul_self (Real.exp_pos _).le]
+    exact sqrt_exp_eighteen_mul_eq_exp_nine_mul _ _
   set dd := Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
       ((t : ℝ) - H.toHistory.time j.succ)) * r with hdd
   have hnear : riemannianEDistOf (H.toHistory.initialMetric j.succ)
@@ -523,9 +559,9 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
           ((t : ℝ) - H.toHistory.time j.succ))) * r) := hz''
     rw [hexp] at h3
     refine hmap.trans ?_
-    rw [Real.sqrt_one, ENNReal.ofReal_one, one_mul]
+    rw [Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul]
     exact h3.le
-  have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+  have hwin' : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
       (Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) * r) <
         Dcap := by
     rw [← mul_assoc]
@@ -534,7 +570,8 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
       ((t : ℝ) - u)) * r := by
     have hu : (u : ℝ) ≤ H.toHistory.time j.succ := hu'u
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hr.le
-    exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    exact mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ))
+      (mul_nonneg (by norm_num) hΛ0)
   obtain ⟨x, hxn', hxeq⟩ :=
     RetainedCoreHistory.exists_window_point_of_edist_le H records hcan hacc j b hsM hDstar
       hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
@@ -545,7 +582,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
 
 theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
-    ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
+    ∀ Dstar : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar →
     ∃ Rrad : ℝ, Dstar + 1 < Rrad ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
     ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ ζ₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
     ∀ (H : RetainedCoreHistory.{u}) (p₀ : CutoffParameters)
@@ -558,7 +595,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces :
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i b, qcan ≤ Cbirth * ((records i).static b).neck.scale) →
       (∀ i b, 1 ≤ a₀ * ((records i).static b).neck.scale) →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
     ∀ u t : Icc (0 : ℝ) H.toHistory.horizon, u ≤ t →
       (H.toHistory.activeStage t = Fin.last H.eventCount →
         ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -580,7 +617,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces :
           metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
             (B.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono hwv)
               (H.toHistory.activeStage_mono hvt)) ≤ 2 * M) →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * M) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * M) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) * ((t : ℝ) - u)) * ρ < Dcap →
       2 * M * ((t : ℝ) - u) * (1 - θcap) ≤ c * θcap →
       H.toHistory.isTracedRegion t y ρ ((t : ℝ) - u) (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ∨
@@ -592,7 +629,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces :
   obtain ⟨ε₀, hε₀, hsc⟩ := exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
     Dstar hDs
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζh, hδ₀, hC⟩ :=
-    hC Dstar (StandardCap.transitionEnd_pos.trans hDs)
+    hC Dstar (DifferentialGeometry.Geometry.Neck.transitionEnd_pos.trans hDs)
   refine ⟨R, hDR, m₀, hm₀, min ζ₀ ε₀, δ₀, lt_min hζ₀ hε₀, (min_le_left _ _).trans hζh, hδ₀, ?_⟩
   intro H p₀ δbound ρbound p records hfam hδb hRp hmp hζp qcan a₀ hqcan hHI hlow hbirth haq
     phi hphi hpinch u t hut hlast hslabs hcurrent hfinal y M ρ Dcap θcap hρ hut' hM hθ0 hθΘ hDc
@@ -640,7 +677,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces :
     exact hscal y hyB u' huj hu't (A.restrictFirst (le_of_eq hau'.symm)
       (H.toHistory.activeStage_mono hu't)) v hu'v hvt
 
-private theorem sqrt_mul_exp_mul_div_sqrt_eq {K Q R T A : ℝ} (hQ : 0 ≤ Q) (hR : 0 < R) :
+theorem sqrt_exp_metric_distortion_rescale {K Q R T A : ℝ} (hQ : 0 ≤ Q) (hR : 0 < R) :
     Real.sqrt (8 * (Q * R)) * Real.exp (9 * (K * (Q * R)) * (T / R)) * (A / Real.sqrt R) =
       Real.sqrt (8 * Q) * Real.exp (9 * K * Q * T) * A := by
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
@@ -650,7 +687,7 @@ private theorem sqrt_mul_exp_mul_div_sqrt_eq {K Q R T A : ℝ} (hQ : 0 ≤ Q) (h
   rw [h1, h2]
   field_simp
 
-private theorem two_mul_mul_one_sub_le_of_le {c T Q R θcap : ℝ} (hc : 0 < c) (hT : 0 < T)
+theorem two_mul_mul_one_sub_le_of_thetaCap_bounds {c T Q R θcap : ℝ} (hc : 0 < c) (hT : 0 < T)
     (hQ : 0 < Q) (hR : 0 < R) (hθ4 : 1 / 4 ≤ θcap) (hθ : 1 - c / (8 * T * Q) ≤ θcap) :
     2 * (Q * R) * (T / R) * (1 - θcap) ≤ c * θcap := by
   have h1 : 2 * (Q * R) * (T / R) = 2 * Q * T := by field_simp
@@ -664,7 +701,7 @@ private theorem two_mul_mul_one_sub_le_of_le {c T Q R θcap : ℝ} (hc : 0 < c) 
 
 theorem exists_isTracedRegion_or_capWindowPoint_at_scale :
     ∃ c : ℝ, 0 < c ∧ ∀ Θ : ℝ, 0 < Θ → Θ < 1 → ∀ C : ℝ≥0, ∃ Cbirth : ℝ, 0 < Cbirth ∧
-    ∀ Dstar : ℝ, StandardCap.transitionEnd < Dstar →
+    ∀ Dstar : ℝ, DifferentialGeometry.Geometry.Neck.transitionEnd < Dstar →
     ∃ Rrad : ℝ, Dstar + 1 < Rrad ∧ ∃ m₀ : ℕ, 4 ≤ m₀ ∧
     ∃ ζ₀ δ₀ : ℝ, 0 < ζ₀ ∧ ζ₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
     ∀ (H : RetainedCoreHistory.{u}) (p₀ : CutoffParameters)
@@ -677,7 +714,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale :
       (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →
       (∀ i b, qcan ≤ Cbirth * ((records i).static b).neck.scale) →
       (∀ i b, 1 ≤ a₀ * ((records i).static b).neck.scale) →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
+    ∀ phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → H.EventSlabsPinched phi →
     ∀ u t : Icc (0 : ℝ) H.toHistory.horizon, u ≤ t →
       (H.toHistory.activeStage t = Fin.last H.eventCount →
         ∃ h : H.time (Fin.last H.eventCount) < H.horizon,
@@ -701,7 +738,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale :
           metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
             (B.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono hwv)
               (H.toHistory.activeStage_mono hvt)) ≤ 2 * (Q * R)) →
-      2 * StandardCap.transitionEnd + Real.sqrt (8 * Q) *
+      2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * Q) *
         Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * Q * T) * A < Dcap →
       H.toHistory.isTracedRegion t y (A / Real.sqrt R) (T / R)
           (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R)) ∨
@@ -720,17 +757,17 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale :
     nlinarith [mul_nonpos_of_nonpos_of_nonneg (not_lt.mp h) hR.le]
   have htu : (t : ℝ) - u = T / R := by rw [hu]; ring
   have hTR : 0 < T / R := div_pos hT hR
-  have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * (Q * R)) *
+  have hwin' : 2 * DifferentialGeometry.Geometry.Neck.transitionEnd + Real.sqrt (8 * (Q * R)) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R)) * ((t : ℝ) - u)) *
         (A / Real.sqrt R) < Dcap := by
-    rw [htu, sqrt_mul_exp_mul_div_sqrt_eq hQ.le hR]
+    rw [htu, sqrt_exp_metric_distortion_rescale hQ.le hR]
     exact hwin
   have h := hD H p₀ δbound ρbound records hfam hδb hRp hmp hζp qcan a₀ hqcan hHI hlow hbirth haq
     phi hphi hpinch u t hut hlast hslabs hcurrent hfinal y (Q * R) (A / Real.sqrt R) Dcap θcap
     (div_pos hA (Real.sqrt_pos.mpr hR)) (by linarith) hQR (by linarith) hθΘ hDc hscal hwin'
-    (by rw [htu]; exact two_mul_mul_one_sub_le_of_le hc hT hQ hR hθ4 hθ)
+    (by rw [htu]; exact two_mul_mul_one_sub_le_of_thetaCap_bounds hc hT hQ hR hθ4 hθ)
   rwa [htu] at h
 
 end RetainedCoreHistory
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery.Topology

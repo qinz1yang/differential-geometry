@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
-import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
+public import DifferentialGeometry.External.Schoenflies.Graph.TwoConnected
+
+@[expose] public section
 
 /-!
 # A cycle, as two paths sharing their ends, is 2-connected

@@ -1,19 +1,27 @@
-import DifferentialGeometry.Topology.Manifold.OrientationCoverCanonical
-import DifferentialGeometry.Topology.Manifold.CoveringTangentAtlas
+module
 
+public import DifferentialGeometry.Topology.Manifold.CoveringTangentAtlas
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverCanonical
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
 
+public section
 
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology Manifold ContDiff
-open DifferentialGeometry.VectorBundle
+open DifferentialGeometry.Topology.Orientation.VectorBundle
 
 namespace DifferentialGeometry.Topology.Manifold
 
 variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
 theorem tangentOrientationCanonical_chart (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim
@@ -42,7 +50,7 @@ theorem tangentOrientationCanonical_chart (hdim : Module.finrank ℝ E = n) :
   change Orientation.map (Fin n) A (tangentOrientationCanonical hdim y) = _
   rw [← hcomp]
   exact (map_orientation_trans_between P B (tangentOrientationCanonical hdim y)).symm.trans
-    ((congrArg (Orientation.map (Fin n) B) (tangentOrientationCanonical_projects hdim y)).trans
+    ((congrArg (Orientation.map (Fin n) B) ((Orientation.map (Fin n) P).apply_symm_apply y.snd)).trans
       (tangentOrientation_chart hdim x.proj y.proj hb y.snd).2.symm)
 
 theorem tangentOrientationCanonical_compatible (hdim : Module.finrank ℝ E = n) :
@@ -67,7 +75,7 @@ theorem tangentOrientationCanonical_compatible (hdim : Module.finrank ℝ E = n)
   intro y hy
   have hb : y.proj ∈ (chartAt E x.proj).source := by
     simpa only [OpenPartialHomeomorph.symm_symm, IsLocalHomeomorph.localInverseAt_symm,
-      Set.mem_preimage, tangentOrientationProjection] using hy.1.2
+      Set.mem_preimage] using hy.1.2
   exact (tangentOrientationCanonical_chart hdim x y hy.1 hb).trans hy.2
 
 end DifferentialGeometry.Topology.Manifold

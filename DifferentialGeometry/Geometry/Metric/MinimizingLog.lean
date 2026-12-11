@@ -1,12 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.UniformExponential
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+module
 
+public import DifferentialGeometry.Geometry.Metric.UniformExponential
 
+@[expose] public section
 
 noncomputable section
 
 open Bundle Manifold Set Filter DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent DifferentialGeometry.Geometry.Exponential.DiagonalExponential
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry
@@ -17,41 +18,33 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [T2Space M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] TensorField.tangentSpaceNormedAddCommGroup
+  TensorField.tangentSpaceNormedSpace
 
 variable [RiemannianBundle (TangentSpace I : M → Type _)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (TangentSpace I : M → Type _)]
 
-
-
 def minimizingLog (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (I := I) (M := M) g)
     (x y : M) : TangentSpace I x :=
   if h : Manifold.riemannianEDist I x y ≠ ⊤ then
-    (minExp_of_ne_top (I := I) g hg x y h).choose else 0
-
+    (Exponential.minExp_of_ne_top (I := I) g hg x y h).choose else 0
 
 theorem minimizingLog_exp (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (I := I) (M := M) g)
     {x y : M} (h : Manifold.riemannianEDist I x y ≠ ⊤) :
-    expMapIntrinsic (I := I) g hg x (minimizingLog g hg x y) = y := by
+    Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hg x (minimizingLog g hg x y) = y := by
   rw [minimizingLog, dite_eq_left h]
-  exact (minExp_of_ne_top (I := I) g hg x y h).choose_spec.1
-
+  exact (Exponential.minExp_of_ne_top (I := I) g hg x y h).choose_spec.1
 
 theorem minimizingLog_norm (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (I := I) (M := M) g)
     {x y : M} (h : Manifold.riemannianEDist I x y ≠ ⊤) :
     Real.sqrt (g.inner x (minimizingLog g hg x y) (minimizingLog g hg x y)) =
       (Manifold.riemannianEDist I x y).toReal := by
   rw [minimizingLog, dite_eq_left h]
-  exact (minExp_of_ne_top (I := I) g hg x y h).choose_spec.2
-
+  exact (Exponential.minExp_of_ne_top (I := I) g hg x y h).choose_spec.2
 
 def minimizingDiagLog (g : SmoothRiemannianMetric I M) (hg : IsMetricNorm (I := I) (M := M) g)
     (p : M × M) : TangentBundle I M := TotalSpace.mk' E p.1 (minimizingLog g hg p.1 p.2)
-
-
-
 
 theorem minimizingDiagLog_eventually_eq_branch (g : SmoothRiemannianMetric I M)
     (hg : IsMetricNorm (I := I) (M := M) g) (p : M) :
@@ -69,7 +62,7 @@ theorem minimizingDiagLog_eventually_eq_branch (g : SmoothRiemannianMetric I M)
     exact diagExpInv_center (I := I) g hg p
   have hN : ContinuousAt (fun y : M × M =>
       Real.sqrt (g.inner (B.inv y).proj (B.inv y).2 (B.inv y).2)) (p, p) :=
-    (metricQuad_cont g).sqrt.continuousAt.comp hBi
+    (DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).sqrt.continuousAt.comp hBi
   have hsmallB : ∀ᶠ y in 𝓝 (p, p),
       Real.sqrt (g.inner (B.inv y).proj (B.inv y).2 (B.inv y).2) < ε := by
     apply hN.eventually (gt_mem_nhds ?_)
@@ -90,8 +83,8 @@ theorem minimizingDiagLog_eventually_eq_branch (g : SmoothRiemannianMetric I M)
     rw [minimizingLog_norm g hg hfin]
     exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hyD.le).trans_eq (ENNReal.toReal_ofReal hε.le)
   · exact hyB.le
-  · have hlog : diagExp (I := I) g hg (minimizingDiagLog g hg y) = y := by
-      change (y.1, expMapIntrinsic (I := I) g hg y.1 (minimizingLog g hg y.1 y.2)) = y
+  · have hlog : Exponential.Variation.Smoothness.diagExp (I := I) g hg (minimizingDiagLog g hg y) = y := by
+      change (y.1, Exponential.Intrinsic.Geodesic.expMapIntrinsic (I := I) g hg y.1 (minimizingLog g hg y.1 y.2)) = y
       rw [minimizingLog_exp g hg hfin]
     rw [hlog]
     exact hyinv.symm.trans (by rw [standardDiagonalInverseBranch_inv])

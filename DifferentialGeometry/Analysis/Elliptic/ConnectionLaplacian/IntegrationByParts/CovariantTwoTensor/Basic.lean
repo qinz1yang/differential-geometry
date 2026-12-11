@@ -1,29 +1,25 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Pointwise
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
-import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.MixedCompatibility
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Support
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
+module
 
-open DifferentialGeometry.TensorMetric (modelInnerAt modelInnerAt_apply tensorInnerPointwise
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
+public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
+public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
+public import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
+
+open DifferentialGeometry.Geometry.Metric.PointwiseInner (modelInnerAt modelInnerAt_apply tensorInnerPointwise
   tensorInnerPointwise_add_left tensorInnerPointwise_smul_left)
-open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
-
-open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Geometry.TensorField
     CovariantDerivative
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
@@ -31,13 +27,12 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Tensor.TensorRSRiemannian
-open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
-    DifferentialGeometry.TensorMetricLowering
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+open DifferentialGeometry.Analysis.Integration.L2.SmoothSections
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+open DifferentialGeometry.Geometry.Connection.CovariantGradient
+open DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS
+open DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -47,7 +42,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -61,18 +56,22 @@ def dirichletForm
     (TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g 0 2 T b X))
     (TensorRSSpace.toModel (v.toSection b))
   map_add' X Y := by
+    let : CovariantDerivative.ContMDiffCovariantDerivative
+        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g 0 2 T b (X + Y) =
         tensorCovDerivAt (I := I) (M := M) g 0 2 T b X +
           tensorCovDerivAt (I := I) (M := M) g 0 2 T b Y := by
-      change (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      change (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => T.toSection y) b (X + Y) = _
       rw [ContinuousLinearMap.map_add]
       rfl
     rw [hcov, TensorRSSpace.toModel_add, tensorInnerPointwise_add_left]
   map_smul' c X := by
+    let : CovariantDerivative.ContMDiffCovariantDerivative
+        (leviCivitaConnection (I := I) g) ∞ := leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
     have hcov : tensorCovDerivAt (I := I) (M := M) g 0 2 T b (c • X) =
         c • tensorCovDerivAt (I := I) (M := M) g 0 2 T b X := by
-      change (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      change (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => T.toSection y) b (c • X) = _
       rw [ContinuousLinearMap.map_smul]
       rfl
@@ -82,6 +81,7 @@ def dirichletForm
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 @[simp] lemma dirichletForm_apply
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (b : M)
     (X : TangentSpace I b) :
@@ -93,66 +93,68 @@ omit [SigmaCompactSpace M] in
 def dirichletVF
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (b : M) :
     TangentSpace I b :=
-  metricSharp (I := I) g b (dirichletForm (I := I) (M := M) g T v b)
+  DifferentialGeometry.Geometry.Metric.metricSharp (I := I) g b (dirichletForm (I := I) (M := M) g T v b)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 lemma inner_dirichletVF
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (b : M)
     (X : TangentSpace I b) :
     g.inner b (dirichletVF (I := I) (M := M) g T v b) X =
       dirichletForm (I := I) (M := M) g T v b X := by
   rw [dirichletVF]
-  exact inner_metricSharp (I := I) g b (dirichletForm (I := I) (M := M) g T v b) X
+  exact DifferentialGeometry.Geometry.Metric.inner_metricSharp (I := I) g b (dirichletForm (I := I) (M := M) g T v b) X
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma dirichletForm_chartBasis_component_contMDiffOn
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (α : M)
     (j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M => dirichletForm (I := I) (M := M) g T v b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (chartAt H α).source := by
   have hcov_section : ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
       (fun b : M => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
         (E := fun y : M => TensorRSSpace 0 2 I y) b
         (tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))
+          (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    tensorCovDeriv_chartBasis_contMDiffOn (I := I) (M := M) g 0 2 T α j
+    Spectral.Tensor.Variational.tensorCovDeriv_chartBasis_contMDiffOn (I := I) (M := M) g 0 2 T α j
   have hcov_lowered : ContMDiffOn I 𝓘(ℝ, Tensor0SModel (0 + 2) ℝ E) ∞
       (fun b : M => loweredCompose (I := I) (M := M) g 0 2 α b
         (TensorRSSpace.toModel
           (tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    TensorMetricLowering.contMDiffOn_loweredCompose_of_section_contMDiffOn
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose_of_section_contMDiffOn
       (I := I) (M := M) g 0 2
       (fun b : M => tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)) α hcov_section
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)) α hcov_section
   have hv_lowered : ContMDiffOn I 𝓘(ℝ, Tensor0SModel (0 + 2) ℝ E) ∞
       (fun b : M => loweredCompose (I := I) (M := M) g 0 2 α b
         (TensorRSSpace.toModel (v.toSection b)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    TensorMetricLowering.contMDiffOn_loweredCompose (I := I) (M := M) g 0 2 v.toSection α
+    DifferentialGeometry.Geometry.Metric.PointwiseInner.contMDiffOn_loweredCompose (I := I) (M := M) g 0 2 v.toSection α
   have hinner : ContMDiffOn I 𝓘(ℝ) ∞
       (fun b : M =>
         tensorInnerPointwise (I := I) (M := M) g 0 2 b
           (TensorRSSpace.toModel
             (tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b)))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b)))
           (TensorRSSpace.toModel (v.toSection b)))
       (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.TensorRSRiemannian.chartLocal_contMDiff_inner_of_smooth_sections
+    DifferentialGeometry.Tensor.chartLocal_contMDiff_inner_of_smooth_sections
       (I := I) (M := M) g 0 2
       (fun b : M => tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
+        (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) α j b))
       (fun b : M => v.toSection b) α hcov_lowered hv_lowered
   have hbase_eq : (trivializationAt E (TangentSpace I) α).baseSet =
       (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.trivializationAt_baseSet_eq_chartAt_source
+    DifferentialGeometry.Geometry.Coordinates.Frame.trivializationAt_baseSet_eq_chartAt_source
       (I := I) α
   rw [hbase_eq] at hinner
   refine hinner.congr ?_
@@ -161,6 +163,7 @@ private lemma dirichletForm_chartBasis_component_contMDiffOn
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 lemma dirichletVF_contMDiff
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -179,6 +182,7 @@ def dirichletVFSection
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 @[simp] lemma dirichletVFSection_apply
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (b : M) :
     dirichletVFSection (I := I) (M := M) g T v b =
@@ -195,25 +199,26 @@ lemma divergence_g_chartBasis_metricTrace_self
       ∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
         chartInvGramMatrix (I := I) g b b m n *
           g.inner b
-            ((LeviCivita (I := I) g).toFun Z.toFun b
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b m b))
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b n b) := by
+            ((leviCivitaConnection (I := I) g).toFun Z.toFun b
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b m b))
+            (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b n b) := by
   classical
   have hb_source : b ∈ (chartAt H b).source := mem_chart_source H b
   have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) b := by
     rw [mem_chartLeviCivitaGoodSet_iff_mem_extChartAt_source (I := I) b b]
     exact mem_extChartAt_source (I := I) b
-  rw [voss_weyl_divergence_formula (I := I) g b Z hb_source]
+  rw [Integration.DivergenceTheorem.Local.voss_weyl_divergence_formula (I := I) g b Z hb_source]
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g b Z hb_good]
-  rw [metricTrace_eq_coord_covariant_divergence (I := I) g b Z hb_good]
+  have htrace := metricTrace_eq_coord_covariant_divergence (I := I) g b Z hb_good
+  rw [htrace]
   rw [Finset.sum_add_distrib]
   congr 1
   rw [show (∑ i : Fin (Module.finrank ℝ E),
           chartCoeffOnE (I := I) b Z i (extChartAt I b b) *
             ∑ k : Fin (Module.finrank ℝ E),
-              chartChristoffel (I := I) g b i k k (extChartAt I b b)) =
+              ChartBridge.Christoffel.chartChristoffel (I := I) g b i k k (extChartAt I b b)) =
         ∑ i : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g b i k k (extChartAt I b b) *
+          ChartBridge.Christoffel.chartChristoffel (I := I) g b i k k (extChartAt I b b) *
             chartCoeffOnE (I := I) b Z i (extChartAt I b b) from by
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [Finset.mul_sum]
@@ -222,7 +227,7 @@ lemma divergence_g_chartBasis_metricTrace_self
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [chartChristoffel_symm (I := I) g b k i i]
+  rw [ChartBridge.chartChristoffel_symm (I := I) g b k i i]
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -233,12 +238,12 @@ lemma divergence_g_eq_smoothOrthoFrame_trace
     divergenceG (I := I) g Z b =
       ∑ i : Fin (Module.finrank ℝ E),
         g.inner b
-          ((LeviCivita (I := I) g).toFun Z.toFun b
+          ((leviCivitaConnection (I := I) g).toFun Z.toFun b
             (smoothOrthoFrame (I := I) g b i b))
           (smoothOrthoFrame (I := I) g b i b) := by
   classical
   set L : TangentSpace I b →L[ℝ] TangentSpace I b :=
-    (LeviCivita (I := I) g).toFun Z.toFun b with hL_def
+    (leviCivitaConnection (I := I) g).toFun Z.toFun b with hL_def
   set Hb : TangentSpace I b →L[ℝ] TangentSpace I b →L[ℝ] ℝ :=
     (g.inner b).comp L with hHb_def
   have hHb_apply : ∀ u w : TangentSpace I b, Hb u w = g.inner b (L u) w := by
@@ -253,26 +258,26 @@ lemma divergence_g_eq_smoothOrthoFrame_trace
   rw [divergence_g_chartBasis_metricTrace_self (I := I) g Z b]
   rw [show (∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g b b m n *
-            g.inner b (L (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b m b))
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) b n b)) =
+            g.inner b (L (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b m b))
+              (DifferentialGeometry.Geometry.Coordinates.Frame.chartBasisVecFiber (I := I) b n b)) =
         ∑ m : Fin (Module.finrank ℝ E), ∑ n : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g b b m n *
-            Hb ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) b) m)
-              ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) b) n) from ?_]
+            Hb ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) b) m)
+              ((DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis (I := I) b) n) from ?_]
   · rw [← htrace]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [hHb_apply]
   · refine Finset.sum_congr rfl (fun m _ => ?_)
     refine Finset.sum_congr rfl (fun n _ => ?_)
     rw [hHb_apply, chartBasisVecFiber_self (I := I) b m,
-      chartBasisVecFiber_self (I := I) b n, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
+      chartBasisVecFiber_self (I := I) b n, DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply,
+      DifferentialGeometry.Geometry.Coordinates.Frame.centeredChartTangentBasis_apply]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma tangentSectionAction_inner_dirichletVF
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (b : M) :
-    tangentSectionAction (I := I) B
+    DirectionalDerivative.tangentSectionAction (I := I) B
         (fun y : M => g.inner y
           (dirichletVFSection (I := I) (M := M) g T v y) (B y)) b =
       tensorInnerPointwise (I := I) (M := M) g 0 2 b
@@ -293,10 +298,10 @@ private lemma tangentSectionAction_inner_dirichletVF
     rw [dirichletVFSection_apply, inner_dirichletVF, dirichletForm_apply,
       tensorInnerScalar_apply, covDerivAlongVFSection_apply]
     rfl
-  rw [show tangentSectionAction (I := I) B
+  rw [show DirectionalDerivative.tangentSectionAction (I := I) B
           (fun y : M => g.inner y
             (dirichletVFSection (I := I) (M := M) g T v y) (B y)) =
-        tangentSectionAction (I := I) B
+        DirectionalDerivative.tangentSectionAction (I := I) B
           (tensorInnerScalar (I := I) (M := M) g 0 2
             (covDerivAlongVFSection (I := I) (M := M) g T.toSection B)
             v.toSection) from by rw [hfun]]
@@ -316,12 +321,12 @@ private lemma tangentSectionAction_inner_dirichletVF
     toModel_liftedTensorSection_covDerivAlongVFSection (I := I) (M := M) g
       v.toSection B b]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma divergence_dirichletVF_summand_eq
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (b : M)
     (i : Fin (Module.finrank ℝ E)) :
     g.inner b
-        ((LeviCivita (I := I) g).toFun
+        ((leviCivitaConnection (I := I) g).toFun
           (dirichletVFSection (I := I) (M := M) g T v).toFun b
           (smoothOrthoFrame (I := I) g b i b))
         (smoothOrthoFrame (I := I) g b i b) =
@@ -349,7 +354,7 @@ private lemma divergence_dirichletVF_summand_eq
     (V := fun y : M => Z y) (W := fun y : M => B y)
     Z.contMDiff B.contMDiff
     (x := b) ((B : ∀ y, TangentSpace I y) b)
-  have hprod : tangentSectionAction (I := I) B
+  have hprod : DirectionalDerivative.tangentSectionAction (I := I) B
         (fun y : M => g.inner y (Z y) (B y)) b =
       tensorInnerPointwise (I := I) (M := M) g 0 2 b
           (TensorRSSpace.toModel
@@ -364,38 +369,38 @@ private lemma divergence_dirichletVF_summand_eq
     simpa only [hZ_def] using
       tangentSectionAction_inner_dirichletVF (I := I) (M := M) g T v B b
   have haccel : g.inner b (Z b)
-        ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
           ((B : ∀ y, TangentSpace I y) b)) =
       tensorInnerPointwise (I := I) (M := M) g 0 2 b
         (TensorRSSpace.toModel
           (tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-            ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+            ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
               ((B : ∀ y, TangentSpace I y) b))))
         (TensorRSSpace.toModel (v.toSection b)) := by
     rw [hZ_def, dirichletVFSection_apply, inner_dirichletVF, dirichletForm_apply]
   have hsummand : g.inner b
-        ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
+        ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
           ((B : ∀ y, TangentSpace I y) b))
         ((B : ∀ y, TangentSpace I y) b) =
-      tangentSectionAction (I := I) B (fun y : M => g.inner y (Z y) (B y)) b
+      DirectionalDerivative.tangentSectionAction (I := I) B (fun y : M => g.inner y (Z y) (B y)) b
         - g.inner b (Z b)
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
     rw [tangentSectionAction_def]
     rw [hleib]; ring
   change g.inner b
-      ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
+      ((leviCivitaConnection (I := I) g).toFun (fun y : M => Z y) b
         ((B : ∀ y, TangentSpace I y) b))
       ((B : ∀ y, TangentSpace I y) b) = _
   rw [hsummand, hprod, haccel]
   rw [covDerivAlong_covDerivAlongVFSection_eq (I := I) (M := M) g T.toSection B b,
     TensorRSSpace.toModel_add, tensorInnerPointwise_add_left]
   have haccel_eq :
-      (tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g)).toFun
+      (tensorRSCovariantDerivative I M 0 2 (leviCivitaConnection (I := I) g)).toFun
           (fun y : M => T.toSection y) b
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b (B b)) =
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b (B b)) =
         tensorCovDerivAt (I := I) (M := M) g 0 2 T b
-          ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
+          ((leviCivitaConnection (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := rfl
   rw [haccel_eq]
   rw [show covDerivAlongVFSection (I := I) (M := M) g T.toSection B b =
@@ -408,9 +413,10 @@ private lemma divergence_dirichletVF_summand_eq
   ring
 
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 private lemma tensorCovDerivPointwiseInner_eq_smoothOrthoFrame_diag
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (b : M) :
-    tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b =
+    Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b =
       ∑ i : Fin (Module.finrank ℝ E),
         tensorInnerPointwise (I := I) (M := M) g 0 2 b
           (TensorRSSpace.toModel
@@ -480,16 +486,16 @@ private lemma tensorCovDerivPointwiseInner_eq_smoothOrthoFrame_diag
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply,
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm_apply_apply]
     exact hB_orth i j
-  rw [tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
+  rw [Spectral.Tensor.Variational.tensorCovDerivPointwiseInner_eq_orthoFrame_diag_sum
     (I := I) (M := M) g 0 2 T v b frame hframe_orth]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [hframe_eq i, tangentSpaceModelContinuousLinearEquiv_apply]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma divergence_dirichletVF_eq
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) (b : M) :
     divergenceG (I := I) g (dirichletVFSection (I := I) (M := M) g T v) b =
-      tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b
+      Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b
         + tensorInnerPointwise (I := I) (M := M) g 0 2 b
             (TensorRSSpace.toModel
               (rawTensorConnLap (I := I) g 0 2 (fun y : M => T.toSection y) b))
@@ -526,7 +532,7 @@ lemma divergence_dirichletVF_eq
                 (smoothOrthoFrame (I := I) g b i) (smoothOrthoFrame (I := I) g b i)
                 (fun y : M => T.toSection y) b) from by
       refine Finset.sum_congr rfl (fun i _ => ?_); rw [one_smul]]
-    rw [tensorInnerPointwise_sum_left (I := I) (M := M) g 0 2 b Finset.univ _ _ _]
+    rw [Spectral.Tensor.Variational.tensorInnerPointwise_sum_left (I := I) (M := M) g 0 2 b Finset.univ _ _ _]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [one_mul]
   · exact map_sum (tensorRSSpaceContinuousLinearEquiv (I := I) 0 2 b)
@@ -534,13 +540,14 @@ lemma divergence_dirichletVF_eq
         (smoothOrthoFrame (I := I) g b i) (smoothOrthoFrame (I := I) g b i)
         (fun y : M => T.toSection y) b) Finset.univ
 
+omit [BoundarylessManifold I M] in
 theorem green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
     (g : SmoothRiemannianMetric I M) (T v : SmoothCcTensor g 0 2) :
-    tensorL2Inner (I := I) (M := M) g 0 (2 + 1)
+    Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 (2 + 1)
         (covGrad (I := I) (M := M) g 0 2 T).toFun
         (covGrad (I := I) (M := M) g 0 2 v).toFun =
-      - tensorL2Inner (I := I) (M := M) g 0 2
-          (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun := by
+      - Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
+          (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun := by
   classical
   set μ := riemannianVolumeMeasure (I := I) (M := M) g with hμ_def
   set Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
@@ -548,9 +555,9 @@ theorem green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
   have hZ_cs : HasCompactSupport (Z : ∀ x, TangentSpace I x) :=
     HasCompactSupport.of_compactSpace _
   have hdiv_zero : ∫ b, divergenceG (I := I) g Z b ∂μ = 0 :=
-    integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Z hZ_cs
+    Integration.DivergenceTheorem.Global.integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Z hZ_cs
   have hpt : ∀ b : M, divergenceG (I := I) g Z b =
-      tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b
+      Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b
         + tensorInnerPointwise (I := I) (M := M) g 0 2 b
             (TensorRSSpace.toModel
               (rawTensorConnLap (I := I) g 0 2 (fun y : M => T.toSection y) b))
@@ -558,13 +565,13 @@ theorem green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
     intro b; rw [hZ_def]; exact divergence_dirichletVF_eq (I := I) (M := M) g T v b
   rw [integral_congr_ae (Filter.Eventually.of_forall hpt)] at hdiv_zero
   have hcross_cont : Continuous
-      (fun b : M => tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b) := by
-    rw [show (fun b : M => tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b) =
+      (fun b : M => Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b) := by
+    rw [show (fun b : M => Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b) =
           fun b : M => tensorInnerPointwise (I := I) (M := M) g 0 (2 + 1) b
             (TensorRSSpace.toModel ((covGrad (I := I) (M := M) g 0 2 T).toSection b))
             (TensorRSSpace.toModel ((covGrad (I := I) (M := M) g 0 2 v).toSection b)) from by
       funext b
-      exact (tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
+      exact (Spectral.Tensor.CovGrad.Bridge.tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
         (I := I) (M := M) g 0 2 T v b)]
     exact (tensorInnerScalar_contMDiff (I := I) (M := M) g 0 (2 + 1)
       (covGrad (I := I) (M := M) g 0 2 T).toSection
@@ -580,37 +587,37 @@ theorem green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
             (TensorRSSpace.toModel (v.toSection b))) =
           fun b : M => tensorInnerPointwise (I := I) (M := M) g 0 2 b
             (TensorRSSpace.toModel
-              ((rawTensorConnLapSmooth (I := I) g 0 2 T).toSection b))
+              ((DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T).toSection b))
             (TensorRSSpace.toModel (v.toSection b)) from by
       funext b
-      rw [rawTensorConnLapSmooth_toSection_apply (I := I) g 0 2 T b]]
+      rw [DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply (I := I) g 0 2 T b]]
     exact (tensorInnerScalar_contMDiff (I := I) (M := M) g 0 2
-      (rawTensorConnLapSmooth (I := I) g 0 2 T).toSection v.toSection).continuous
+      (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T).toSection v.toSection).continuous
   have hcross_int : Integrable
-      (fun b : M => tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+      (fun b : M => Spectral.Tensor.Variational.tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2 T v b) μ :=
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hcross_cont (HasCompactSupport.of_compactSpace _)
   have hsecond_int : Integrable
       (fun b : M => tensorInnerPointwise (I := I) (M := M) g 0 2 b
           (TensorRSSpace.toModel
             (rawTensorConnLap (I := I) g 0 2 (fun y : M => T.toSection y) b))
           (TensorRSSpace.toModel (v.toSection b))) μ :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hsecond_cont (HasCompactSupport.of_compactSpace _)
   rw [integral_add hcross_int hsecond_int] at hdiv_zero
   rw [tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
     (I := I) (M := M) g 0 2 T v, ← hμ_def]
-  rw [show tensorL2Inner (I := I) (M := M) g 0 2
-        (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun =
+  rw [show Integration.L2.Pairing.tensorL2Inner (I := I) (M := M) g 0 2
+        (DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun =
       ∫ b, tensorInnerPointwise (I := I) (M := M) g 0 2 b
           (TensorRSSpace.toModel
             (rawTensorConnLap (I := I) g 0 2 (fun y : M => T.toSection y) b))
           (TensorRSSpace.toModel (v.toSection b)) ∂μ from ?_]
   · linarith [hdiv_zero]
-  · unfold tensorL2Inner
+  · unfold Integration.L2.Pairing.tensorL2Inner
     rw [← hμ_def]
     refine integral_congr_ae (Filter.Eventually.of_forall (fun b => ?_))
-    simp only [SmoothCcTensor.toFun_apply, rawTensorConnLapSmooth_toSection_apply]
+    simp only [SmoothCcTensor.toFun_apply, DifferentialGeometry.Geometry.Connection.Laplacian.rawTensorConnLapSmooth_toSection_apply]
 
 end Elliptic
 end Analysis

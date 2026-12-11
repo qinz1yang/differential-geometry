@@ -2,19 +2,23 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ParabolicRegions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ShortDisplacementCompactness
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ParabolicRegions
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ShortDisplacementCompactness
+
+@[expose] public section
 
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.ProjectiveOrthogonalGroup
+open DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal
 open scoped Topology
 
-namespace DifferentialGeometry.OrbifoldStrata
+namespace DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds
 
-open Hyperbolic HyperbolicAction HyperbolicFaithful
-open BoundaryStabilizer OrbifoldCompactness
+open DifferentialGeometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary
 
 variable {n : ℕ}
 
@@ -101,7 +105,7 @@ theorem eventually_closedSmallElements_subset (hn : 1 ≤ n) (Γ : Subgroup (PO 
   have hc (γ : Γ) : IsClosed (A γ) := by
     have hcont : Continuous (fun y : HUpper n =>
         dist ((poMulAction hn).smul (γ : PO n 1) y) y) := by
-      simpa only [dist_comm] using LatticeCompactness.continuous_displacement hn γ
+      simpa only [dist_comm] using Lattices.continuous_displacement hn γ
     exact isClosed_le hcont continuous_const
   filter_upwards [hA.iInter_compl_mem_nhds hc x] with y hy
   intro g hg
@@ -151,14 +155,14 @@ theorem fixedLocus_nonempty_iff_finite (hn : 1 ≤ n) (D : Subgroup (PO n 1))
     (fixedLocus hn D).Nonempty ↔ Finite D := by
   constructor
   · rintro ⟨p, hp⟩
-    let := EquivariantMap.subAction hn D
-    let : Finite (MulAction.stabilizer D p) := EquivariantMap.finite_stabilizer hn D hD p
+    let := EquivariantMaps.subAction hn D
+    let : Finite (MulAction.stabilizer D p) := EquivariantMaps.finite_stabilizer hn D hD p
     let f : D → MulAction.stabilizer D p := fun γ => ⟨γ, hp γ⟩
     exact Finite.of_injective f (fun _ _ he => congrArg Subtype.val he)
   · intro hfinite
     let := hfinite
     let := Fintype.ofFinite D
-    obtain ⟨p, hp, _⟩ := EquivariantMap.exists_fixed_point_of_finite_subgroup hn D
+    obtain ⟨p, hp, _⟩ := EquivariantMaps.exists_fixed_point_of_finite_subgroup hn D
     exact ⟨p, fun γ => hp γ γ.property⟩
 
 def fixedStratum (hn : 1 ≤ n) (Γ : Subgroup (PO n 1)) (ε : ℝ)
@@ -224,9 +228,9 @@ theorem exists_boundedShortLocus_for_fixedStratum (hn : 1 ≤ n) (Γ : Subgroup 
     (hΓ : IsDiscrete (SetLike.coe Γ)) (ε : ℝ) {σ : Set (HUpper n)} (hσ : σ.Nonempty) :
     ∃ N : ℕ, fixedStratum hn Γ ε σ ⊆ boundedShortLocus hn Γ ε N := by
   obtain ⟨p, hp⟩ := hσ
-  let := EquivariantMap.subAction hn Γ
+  let := EquivariantMaps.subAction hn Γ
   let H := MulAction.stabilizer Γ p
-  let : Finite H := EquivariantMap.finite_stabilizer hn Γ hΓ p
+  let : Finite H := EquivariantMaps.finite_stabilizer hn Γ hΓ p
   refine ⟨Nat.card H, fun x hx => ?_⟩
   apply mem_boundedShortLocus_of_finite_subgroup hn Γ ε H
   intro γ hγ
@@ -252,7 +256,7 @@ theorem isCompact_closure_quotient_fixedStratum (hn : 1 ≤ n)
     (Γ : Subgroup (PO n 1)) (hΓ : IsDiscrete (SetLike.coe Γ))
     [HasFundamentalDomain Γ (PO n 1)] (hcov : covolume Γ (PO n 1) ≠ ⊤)
     {ε : ℝ} (hε : 0 < ε) {σ : Set (HUpper n)} (hσ : σ.Nonempty) :
-    letI := EquivariantMap.subAction hn Γ
+    letI := EquivariantMaps.subAction hn Γ
     IsCompact (closure ((Quotient.mk (MulAction.orbitRel Γ (HUpper n))) ''
       fixedStratum hn Γ ε σ)) := by
   obtain ⟨K, hK, hcover⟩ := exists_compact_cover_closure_fixedStratum hn Γ hΓ hcov hε hσ
@@ -275,7 +279,7 @@ theorem image_closedSmallElements_conj (hn : 1 ≤ n) (Γ : Subgroup (PO n 1))
     refine ⟨(δ : PO n 1)⁻¹ * g * δ, ⟨?_, ?_⟩, ?_⟩
     · exact Γ.mul_mem (Γ.mul_mem (Γ.inv_mem δ.property) hg.1) δ.property
     · have h := hg.2
-      rw [dist_comm, LatticeCompactness.displacement_conj, dist_comm] at h
+      rw [dist_comm, Lattices.displacement_conj, dist_comm] at h
       exact h
     · change (δ : PO n 1) * ((δ : PO n 1)⁻¹ * g * δ) * (δ : PO n 1)⁻¹ = g
       group
@@ -388,11 +392,11 @@ theorem exists_finite_parabolic_neighbors (hn : 1 ≤ n)
     (Γ : Subgroup (PO n 1)) (hΓ : IsDiscrete (SetLike.coe Γ))
     [HasFundamentalDomain Γ (PO n 1)] (hcov : covolume Γ (PO n 1) ≠ ⊤)
     {ε : ℝ} (hε : 0 < ε) {σ : Set (HUpper n)} (hσ : σ.Nonempty) :
-    ∃ S : Set (HyperbolicBoundary.BoundaryH n), S.Finite ∧
-      ∀ ξ : HyperbolicBoundary.BoundaryH n,
+    ∃ S : Set (LorentzModel.Boundary.BoundaryH n), S.Finite ∧
+      ∀ ξ : LorentzModel.Boundary.BoundaryH n,
         (closure (fixedStratum hn Γ ε σ) ∩
           closure (ParabolicRegions.region hn Γ ε ξ)).Nonempty →
-          ∃ δ : Γ, (HyperbolicBoundary.poBoundaryMulAction hn).smul (δ : PO n 1) ξ ∈ S := by
+          ∃ δ : Γ, (LorentzModel.Boundary.poBoundaryMulAction hn).smul (δ : PO n 1) ξ ∈ S := by
   obtain ⟨K, hK, hcover⟩ := exists_compact_cover_closure_fixedStratum hn Γ hΓ hcov hε hσ
   refine ⟨{ξ | (ParabolicRegions.closedRegion hn Γ ε ξ ∩ K).Nonempty},
     ParabolicRegions.finite_centers_meeting_compact hn Γ hΓ ε hK, ?_⟩
@@ -406,4 +410,4 @@ theorem exists_finite_parabolic_neighbors (hn : 1 ≤ n)
   exact ⟨δ, (poMulAction hn).smul (δ : PO n 1) x,
     ParabolicRegions.closure_region_subset_closedRegion hn Γ hΓ ε _ h, hδ⟩
 
-end DifferentialGeometry.OrbifoldStrata
+end DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds

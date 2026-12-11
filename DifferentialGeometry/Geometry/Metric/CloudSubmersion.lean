@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
-import DifferentialGeometry.Topology.Manifold.NormalSectionSubmersion
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
+public import DifferentialGeometry.Topology.Manifold.NormalSectionSubmersion
+
+public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric DifferentialGeometry.Analysis
 open scoped BigOperators NNReal ContDiff Manifold
-namespace GC.MetricGeometry
+namespace DifferentialGeometry.Geometry.Metric
 universe u
 
 theorem exists_uniform_cloud_local_submersion
@@ -112,4 +116,4 @@ theorem exists_uniform_cloud_local_submersion
   intro z hz
   exact (((hlocal x₀ hx₀ v hv).2.1 z hz).2).trans_lt hKδ
 
-end GC.MetricGeometry
+end DifferentialGeometry.Geometry.Metric

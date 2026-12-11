@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
-import DifferentialGeometry.Topology.Double.Basic
-import DifferentialGeometry.Topology.Double.SeamPatch
-import Mathlib.Logic.Relation
+module
+
+public import Mathlib.Logic.Relation
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
+public import DifferentialGeometry.Topology.Double.SeamPatch
+
+@[expose] public section
 
 open Set Function Topology Relation
 open scoped Manifold ContDiff
@@ -9,7 +12,7 @@ open scoped Manifold ContDiff
 noncomputable section
 set_option autoImplicit false
 
-namespace DifferentialGeometry.Topology
+namespace DifferentialGeometry.Geometry.Boundary.Manifold
 
 section
 
@@ -32,27 +35,27 @@ private theorem subtypeSelfRel_trans {B : Set X} {u v w : X ⊕ X}
   · subst h; exact h2
   · rcases h2 with h | ⟨c, hvc, hwc⟩ | ⟨c, hwc, hvc⟩
     · exact Or.inr (Or.inl ⟨b, hbu, h ▸ hvb⟩)
-    · exact absurd (hvb.symm.trans hvc) (by simp)
+    · exact absurd (hvb.symm.trans hvc) (fun h => by cases h)
     · have hbc : (b : X) = (c : X) := Sum.inr.inj (hvb.symm.trans hvc)
       exact Or.inl (hbu.trans ((congrArg Sum.inl hbc).trans hwc.symm))
   · rcases h2 with h | ⟨c, hvc, hwc⟩ | ⟨c, hwc, hvc⟩
     · exact Or.inr (Or.inr ⟨b, h ▸ hbv, hub⟩)
     · have hbc : (b : X) = (c : X) := Sum.inl.inj (hbv.symm.trans hvc)
       exact Or.inl (hub.trans ((congrArg Sum.inr hbc).trans hwc.symm))
-    · exact absurd (hbv.symm.trans hvc) (by simp)
+    · exact absurd (hbv.symm.trans hvc) (fun h => by cases h)
 
 private theorem subtypeSelfRel_of_adjunctionRel {B : Set X} {u v : X ⊕ X}
-    (h : adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X) u v) :
+    (h : DifferentialGeometry.Topology.adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X) u v) :
     subtypeSelfRel B u v := by
   obtain ⟨c, h | h⟩ := h
   · exact Or.inr (Or.inl ⟨c, h.1, h.2⟩)
   · exact Or.inr (Or.inr ⟨c, h.1, h.2⟩)
 
 theorem eqvGen_adjunctionRel_subtypeVal_self_iff (B : Set X) (u v : X ⊕ X) :
-    EqvGen (adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) u v ↔
+    EqvGen (DifferentialGeometry.Topology.adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) u v ↔
       (u = v ∨ (∃ b : B, u = Sum.inl (b : X) ∧ v = Sum.inr (b : X)) ∨
         (∃ b : B, v = Sum.inl (b : X) ∧ u = Sum.inr (b : X))) := by
-  change EqvGen (adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) u v ↔
+  change EqvGen (DifferentialGeometry.Topology.adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) u v ↔
     subtypeSelfRel B u v
   constructor
   · intro h
@@ -73,29 +76,29 @@ end
 variable {X : Type*} [TopologicalSpace X]
 
 theorem doublePositive_eq_doubleNegative_iff (B : Set X) (x y : X) :
-    doublePositive B x = doubleNegative B y ↔ x = y ∧ x ∈ B := by
-  have hfn : ∀ z : X, doublePositive B z = Quot.mk
-      (adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) (Sum.inl z) := fun _ => rfl
-  have hfn' : ∀ z : X, doubleNegative B z = Quot.mk
-      (adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) (Sum.inr z) := fun _ => rfl
-  rw [hfn x, hfn' y, Quot.eq, eqvGen_adjunctionRel_subtypeVal_self_iff]
+    DifferentialGeometry.Topology.doublePositive B x = DifferentialGeometry.Topology.doubleNegative B y ↔ x = y ∧ x ∈ B := by
+  have hfn : DifferentialGeometry.Topology.doublePositive B x = Quot.mk
+      (DifferentialGeometry.Topology.adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) (Sum.inl x) := rfl
+  have hfn' : DifferentialGeometry.Topology.doubleNegative B y = Quot.mk
+      (DifferentialGeometry.Topology.adjunctionRel (Subtype.val : B → X) (Subtype.val : B → X)) (Sum.inr y) := rfl
+  rw [hfn, hfn', Quot.eq, eqvGen_adjunctionRel_subtypeVal_self_iff]
   constructor
   · rintro (h | ⟨b, h1, h2⟩ | ⟨b, h1, h2⟩)
-    · exact absurd h (by simp)
+    · exact absurd h (fun h => by cases h)
     · exact ⟨Sum.inl.inj h1 |>.trans (Sum.inr.inj h2).symm, (Sum.inl.inj h1) ▸ b.2⟩
-    · exact absurd h1 (by simp)
+    · exact absurd h1 (fun h => by cases h)
   · rintro ⟨rfl, hx⟩
     exact Or.inr (Or.inl ⟨⟨x, hx⟩, rfl, rfl⟩)
 
 theorem doublePositive_eq_doubleNegative_singleton_zero :
-    doublePositive ({0} : Set ℝ) 0 = doubleNegative ({0} : Set ℝ) 0 :=
+    DifferentialGeometry.Topology.doublePositive ({0} : Set ℝ) 0 = DifferentialGeometry.Topology.doubleNegative ({0} : Set ℝ) 0 :=
   (doublePositive_eq_doubleNegative_iff _ _ _).mpr ⟨rfl, rfl⟩
 
 theorem doublePositive_ne_doubleNegative_singleton_one :
-    doublePositive ({0} : Set ℝ) 0 ≠ doubleNegative ({0} : Set ℝ) 1 := by
+    DifferentialGeometry.Topology.doublePositive ({0} : Set ℝ) 0 ≠ DifferentialGeometry.Topology.doubleNegative ({0} : Set ℝ) 1 := by
   intro h
   have h01 : (0 : ℝ) = 1 := ((doublePositive_eq_doubleNegative_iff _ _ _).mp h).1
-  norm_num at h01
+  exact zero_ne_one h01
 
 section SeamPatch
 
@@ -108,14 +111,14 @@ variable [CompactSpace X] [T2Space X]
 
 theorem doubleSeamPatch_apply_eq (ha : 0 < a) (b b' : B) {q : B × ℝ}
     (hq : |q.2| < a) :
-    doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b q =
-      doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b' q := by
-  rw [doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b hq,
-    doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b' hq]
+    DifferentialGeometry.Topology.doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b q =
+      DifferentialGeometry.Topology.doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b' q := by
+  exact (DifferentialGeometry.Topology.doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b hq).trans
+    (DifferentialGeometry.Topology.doubleSeamPatch_apply B r hr hz hn c hheight hsmall hc ha b' hq).symm
 
 end SeamPatch
 
-end DifferentialGeometry.Topology
+end DifferentialGeometry.Geometry.Boundary.Manifold
 
 namespace DifferentialGeometry.Geometry.Boundary
 
@@ -128,6 +131,7 @@ variable {ι : Type v} [Finite ι]
 
 namespace CollaredGluing
 
+omit [Finite ι] in
 theorem rel_collarRight_attaching [IsManifold I 1 X] (G : CollaredGluing I X ι) (i : ι)
     (z : ↥(G.left i).carrier) :
     (G.toBoundaryGluing).rel

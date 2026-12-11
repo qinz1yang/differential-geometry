@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SpeedDerivative
-import DifferentialGeometry.Geometry.Geodesic.Chart.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,11 +13,10 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Toponogov
 
-open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Metric.TensorInner.Tangent
+open DifferentialGeometry.Geometry.Geodesic.Equation
+open DifferentialGeometry.Geometry.Comparison.HopfRinow
+open DifferentialGeometry.Geometry.Comparison.Variation.Curve
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -52,7 +51,6 @@ structure SmoothGeodesicRepresentative
   agrees : Set.EqOn curve c.curve (Set.Icc 0 c.length)
   geodesicOn : IsGeodesicOn (I := I) g curve (Set.Icc 0 c.length)
 
-
 structure SmoothGeodesicNeighborhoodExtension
     {g : SmoothRiemannianMetric I M} {p q : M}
     (c : RealizedMinimizingConnector (I := I) g p q) where
@@ -65,7 +63,6 @@ structure SmoothGeodesicNeighborhoodExtension
     (Set.Ioo (-margin) (c.length + margin))
   agrees : Set.EqOn curve c.curve (Set.Icc 0 c.length)
 
-
 def SmoothGeodesicRepresentative.toSmoothRepresentative
     {g : SmoothRiemannianMetric I M} {p q : M}
     {c : RealizedMinimizingConnector (I := I) g p q}
@@ -73,7 +70,6 @@ def SmoothGeodesicRepresentative.toSmoothRepresentative
   curve := r.curve
   smooth := r.smooth
   agrees := r.agrees
-
 
 def SmoothGeodesicNeighborhoodExtension.toSmoothNeighborhoodExtension
     {g : SmoothRiemannianMetric I M} {p q : M}
@@ -312,8 +308,8 @@ theorem nonempty_smoothRepresentative_iff_neighborhoodExtension
   · rintro ⟨e⟩
     exact e.exists_smoothRepresentative
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem hasEndpointContinuation_of_unitSpeed
     (g : SmoothRiemannianMetric I M) {gamma : ℝ → M} {a b : ℝ}
@@ -324,7 +320,7 @@ theorem hasEndpointContinuation_of_unitSpeed
         (mfderiv 𝓘(ℝ, ℝ) I gamma t 1) = 1)
     (hgeo : IsGeodesicOn (I := I) g gamma (Set.Ioo a b))
     (hlim : Tendsto gamma (nhdsWithin b (Set.Iio b)) (nhds y)) :
-    HasEndpointContinuation (I := I) g gamma b := by
+    hasGeodesicExtension (I := I) g gamma b := by
   let : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
@@ -401,7 +397,7 @@ theorem RealizedMinimizingConnector.hasEndpointContinuation_comp_neg
     {g : SmoothRiemannianMetric I M} {p q : M}
     (c : RealizedMinimizingConnector (I := I) g p q)
     (hL : 0 < c.length) :
-    HasEndpointContinuation (I := I) g (fun t : ℝ ↦ c.curve (-t)) 0 := by
+    hasGeodesicExtension (I := I) g (fun t : ℝ ↦ c.curve (-t)) 0 := by
   let gammaRev : ℝ → M := fun t ↦ c.curve (-t)
   have hmapsOpen : MapsTo (fun t : ℝ ↦ -t) (Set.Ioo (-c.length) 0)
       (Set.Icc 0 c.length) := by
@@ -454,14 +450,14 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem hasEndpointContinuation_congr_left
     (g : SmoothRiemannianMetric I M) {gamma gamma' : ℝ → M} {b : ℝ}
-    (h : HasEndpointContinuation (I := I) g gamma b)
+    (h : hasGeodesicExtension (I := I) g gamma b)
     (heq : gamma' =ᶠ[nhdsWithin b (Set.Iio b)] gamma) :
-    HasEndpointContinuation (I := I) g gamma' b := by
+    hasGeodesicExtension (I := I) g gamma' b := by
   obtain ⟨eta, delta, hdelta, hgeo, hmdiff, hmatch⟩ := h
   exact ⟨eta, delta, hdelta, hgeo, hmdiff, heq.trans hmatch⟩
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+attribute [-instance] DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Geometry.TensorField.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
 theorem RealizedMinimizingConnector.exists_smoothGeodesicNeighborhoodExtension
     {g : SmoothRiemannianMetric I M} {p q : M}
@@ -514,7 +510,7 @@ theorem RealizedMinimizingConnector.exists_smoothGeodesicNeighborhoodExtension
     have hagree := hrevExtAgree (-t) (by linarith [ht.1])
     simpa only [gammaLeft, gammaRev, neg_neg] using hagree
   have hrightEndpoint :
-      HasEndpointContinuation (I := I) g c.curve c.length := by
+      hasGeodesicExtension (I := I) g c.curve c.length := by
     apply hasEndpointContinuation_of_unitSpeed g q hL
     · exact c.smooth.mono (fun _ ht ↦ ⟨ht.1.le, ht.2.le⟩)
     · exact c.unitSpeed
@@ -538,7 +534,7 @@ theorem RealizedMinimizingConnector.exists_smoothGeodesicNeighborhoodExtension
     filter_upwards [Ioo_mem_nhdsLT hL] with t ht
     exact hleftAgree ht
   have hrightForLeft :
-      HasEndpointContinuation (I := I) g gammaLeft c.length :=
+      hasGeodesicExtension (I := I) g gammaLeft c.length :=
     hasEndpointContinuation_congr_left g hrightEndpoint hleftEventually
   obtain ⟨gammaFinal, bRight, hbRight, hfinalGeo, hfinalCont,
       hfinalAgreeLeft⟩ :=
@@ -561,7 +557,7 @@ theorem RealizedMinimizingConnector.exists_smoothGeodesicNeighborhoodExtension
     rw [closure_Ioo hL.ne]
   have hfinalSmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ gammaFinal
       (Set.Ioo (-bLeft) bRight) :=
-    isGeodesicOn_contMDiffOn_infty
+    DifferentialGeometry.Geometry.Geodesic.Chart.isGeodesicOn_contMDiffOn_infty
       (I := I) g isOpen_Ioo hfinalGeo hfinalCont
   let margin : ℝ := min bLeft (bRight - c.length)
   have hmargin : 0 < margin := by
@@ -633,7 +629,7 @@ theorem SmoothGeodesicRepresentative.unitSpeed_Icc
         (mfderiv 𝓘(ℝ, ℝ) I r.curve t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I r.curve t (1 : ℝ)) = 1 := by
   let f : ℝ → ℝ → M := fun _ t ↦ r.curve t
-  have hf : IsSmoothVariation (I := I) f := by
+  have hf : DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.IsSmoothVariation (I := I) f := by
     change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (8 : ℕ)
       (fun z : ℝ × ℝ ↦ r.curve z.2)
     have h8le : ((8 : ℕ) : WithTop ℕ∞) ≤

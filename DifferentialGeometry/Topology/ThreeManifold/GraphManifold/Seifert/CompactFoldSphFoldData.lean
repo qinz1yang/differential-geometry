@@ -1,26 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBijective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphInjective
+module
 
-/-!
-# The fold data of the spherical compact triangles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBijective
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCover
 
-Lane CF-S3, tier 3, curvature `+4` (design `docs/geometrization/handoffs/
-20261004-design-cf-compact-triangle-fold.md`, §7, the interface `CompactShape.FoldData` of
-`SF/CompactFoldSpec.lean`). For a spherical `CompactShape` (`(2,2,n)`, `(2,3,3)`, `(2,3,4)`,
-`(2,3,5)` in any order) the fold is the core-replaced map `F` of `exists_sphFoldCore_bijOn` for
-`sphPreFold`, with the good set and cover of `CompactFoldSphGood`, `CompactFoldSphCover` and the
-injectivity `injOn_sphPreFold` (`exists_foldData_spherical`); `nonempty_foldData_of_sphCore`
-assembles the fields from the conclusions of the core replacement:
-* `U` is the open set of the core replacement (the core disc, a neighbourhood of the core circle
-  and the part of the good set outside the core, minus `0`);
-* the wall neighbourhoods are `sphWallNbhd G' sphPreFoldParams i` of `CompactFoldSphWalls` for
-  the open set `G'` of points of the good set outside the closed core disc, where `F = sphPreFold`
-  and the reflection identities `sphPreFold_refl` hold; the walls lie outside the core with its
-  margin (`sphCore_add_le_of_wall`), hence in `G'`;
-* the apex radii come from continuity: near each vertex the points lie outside the closed core
-  disc and in the germ piece of that vertex (`exists_sphApexRadius`).
--/
+public import Mathlib.Topology.Order.OrderClosed
+
+public section
 
 set_option autoImplicit false
 
@@ -29,9 +14,9 @@ noncomputable section
 open Complex Set Filter Metric
 open scoped ComplexConjugate ContDiff Topology
 
-namespace GC.Seifert
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape
 
-namespace CompactShape
+
 
 variable {σ : CompactShape}
 
@@ -40,30 +25,17 @@ section Spherical
 variable (hs : σ.curv = .spherical)
 include hs
 
-omit hs in
-theorem sphMoebInv_near {a : ℂ} {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ > 0, ∀ z : ℂ, 1 + conj a * z ≠ 0 → ‖sphMoeb a z‖ < δ → ‖z - a‖ < ε := by
-  have hc : ContinuousAt (sphMoebInv a) 0 :=
-    (continuousAt_id.add continuousAt_const).div
-      (continuousAt_const.sub (continuousAt_const.mul continuousAt_id)) (by simp)
-  obtain ⟨δ, hδ, hδε⟩ := Metric.continuousAt_iff.1 hc ε hε
-  refine ⟨δ, hδ, fun z hz hq => ?_⟩
-  have h := hδε (x := sphMoeb a z) (by rwa [dist_zero_right])
-  rw [sphMoebInv_sphMoeb hz, dist_eq_norm] at h
-  have e : sphMoebInv a 0 = a := by simp [sphMoebInv]
-  rwa [e] at h
-
 theorem chartOne_of_apexDisc {z : ℂ} {ρ : ℝ} (hz : z ∈ σ.apexDisc σ.vertexOne ρ) :
     1 + conj σ.vertexOne * z ≠ 0 ∧ ‖σ.rotOne z‖ < ρ := by
   obtain ⟨h1, h2⟩ := hz
-  rw [eps_sph hs] at h1
+  rw [σ.eps_of_sph hs] at h1
   refine ⟨by convert h1 using 1; push_cast; ring, ?_⟩
   rwa [norm_rotOne_sph hs, ← disc_sph hs]
 
 theorem chartTwo_of_apexDisc {z : ℂ} {ρ : ℝ} (hz : z ∈ σ.apexDisc σ.vertexTwo ρ) :
     1 + conj σ.vertexTwo * z ≠ 0 ∧ ‖σ.rotTwo z‖ < ρ := by
   obtain ⟨h1, h2⟩ := hz
-  rw [eps_sph hs] at h1
+  rw [σ.eps_of_sph hs] at h1
   refine ⟨by convert h1 using 1; push_cast; ring, ?_⟩
   rwa [norm_rotTwo_sph hs, ← disc_sph hs]
 
@@ -93,7 +65,7 @@ theorem exists_sphApexRadius :
     rw [h0, wallSide_zero_zero_sph] at this
     exact lt_irrefl 0 this
   obtain ⟨ε₁, hε₁, hb₁⟩ := Metric.isOpen_iff.1 O1 _ m1
-  obtain ⟨δ₁, hδ₁, hn₁⟩ := sphMoebInv_near (a := σ.vertexOne) hε₁
+  obtain ⟨δ₁, hδ₁, hn₁⟩ := Complex.exists_norm_sub_lt_of_norm_sphMoeb_lt (a := σ.vertexOne) hε₁
   have hv2A := vertexTwo_mem_sphPieceApexTwo hs
   set O2 : Set ℂ := σ.sphPieceApexTwo ∩ ({z : ℂ | z ≠ 0} ∩ {z | r < ‖σ.rotTwo z - c‖})
   have O2o : IsOpen O2 := (isOpen_sphPieceApexTwo hs).inter O1
@@ -104,14 +76,14 @@ theorem exists_sphApexRadius :
     rw [h0, wallSide_one_zero_sph] at this
     exact lt_irrefl 0 this
   obtain ⟨ε₂, hε₂, hb₂⟩ := Metric.isOpen_iff.1 O2o _ m2
-  obtain ⟨δ₂, hδ₂, hn₂⟩ := sphMoebInv_near (a := σ.vertexTwo) hε₂
+  obtain ⟨δ₂, hδ₂, hn₂⟩ := Complex.exists_norm_sub_lt_of_norm_sphMoeb_lt (a := σ.vertexTwo) hε₂
   set O3 : Set ℂ := {z | 1 + conj σ.vertexOne * z ≠ 0 ∧ σ.sphGermRadius < ‖σ.rotOne z‖ ∧
     1 + σ.vertexTwo * z ≠ 0 ∧ σ.sphGermRadius < ‖σ.rotTwo z‖} ∩ {z | r < ‖σ.rotTwo z - c‖}
   have O3o : IsOpen O3 := by
     refine IsOpen.inter (isOpen_iff_mem_nhds.2 fun z hz => ?_) hfo
     obtain ⟨a1, a2, a3, a4⟩ := hz
-    filter_upwards [ev_chartOne_sph a1, EuclidShape.ev_lt (continuousAt_normRotOne_sph hs a1) a2,
-      ev_chartTwo_sph a3, EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs a3) a4] with
+    filter_upwards [ev_chartOne_sph a1, continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs a1) a2,
+      ev_chartTwo_sph a3, continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs a3) a4] with
       u c1 c2 c3 c4
     exact ⟨c1, c2, c3, c4⟩
   have m3 : (0 : ℂ) ∈ O3 := by
@@ -228,6 +200,6 @@ theorem exists_foldData_spherical (σ : CompactShape) (hs : σ.curv = .spherical
       (injOn_sphPreFold hs)
   exact nonempty_foldData_of_sphCore hs hUo h0U hTU hUmem hF hdet hagree hbij
 
-end CompactShape
 
-end GC.Seifert
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactShape

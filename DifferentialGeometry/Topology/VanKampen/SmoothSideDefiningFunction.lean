@@ -3,13 +3,49 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Handle.Manifold
-import Mathlib.Geometry.Manifold.Submersion
-import DifferentialGeometry.Topology.Manifold.RegularSublevelBoundary
-import DifferentialGeometry.Topology.Manifold.SmoothSignedClamp
-import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
+module
+
+public import Mathlib.Geometry.Manifold.Submersion
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.RegularSublevelBoundary
+public import DifferentialGeometry.Topology.Manifold.SmoothSignedClamp
+public import DifferentialGeometry.Topology.VanKampen.SmoothCollarRealization
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.FunLike.Basic
+import all Mathlib.Basic.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -140,25 +176,25 @@ theorem not_isCriticalPointAt_collarSignedValue_of_eq_zero
   exact heq.symm.trans hcrit
 
 noncomputable def rescaledTime (x : h.neighborhood) : ℝ :=
-  (ThreeManifold.TwoSidedCollar.realHomeomorphIoo h.radius h.radius_pos).symm
+  (VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo h.radius h.radius_pos).symm
     (h.toDiffeomorph.symm x).2
 
 theorem finiteTime_neg_iff_rescaledTime_neg (x : h.neighborhood) :
     h.finiteTime x < 0 ↔ h.rescaledTime x < 0 := by
-  let ψ := ThreeManifold.TwoSidedCollar.realHomeomorphIoo h.radius h.radius_pos
+  let ψ := VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo h.radius h.radius_pos
   have happ : ψ (h.rescaledTime x) = (h.toDiffeomorph.symm x).2 := by
     exact ψ.apply_symm_apply _
-  have hsign := ThreeManifold.TwoSidedCollar.realHomeomorphIoo_neg_iff
+  have hsign := VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo_neg_iff
     h.radius h.radius_pos (h.rescaledTime x)
   rw [happ] at hsign
   exact hsign
 
 theorem finiteTime_pos_iff_rescaledTime_pos (x : h.neighborhood) :
     0 < h.finiteTime x ↔ 0 < h.rescaledTime x := by
-  let ψ := ThreeManifold.TwoSidedCollar.realHomeomorphIoo h.radius h.radius_pos
+  let ψ := VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo h.radius h.radius_pos
   have happ : ψ (h.rescaledTime x) = (h.toDiffeomorph.symm x).2 := by
     exact ψ.apply_symm_apply _
-  have hsign := ThreeManifold.TwoSidedCollar.realHomeomorphIoo_pos_iff
+  have hsign := VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo_pos_iff
     h.radius h.radius_pos (h.rescaledTime x)
   rw [happ] at hsign
   exact hsign
@@ -167,9 +203,9 @@ theorem toTwoSidedCollar_toFun_rescaledTime (x : h.neighborhood) :
     h.toTwoSidedCollar.toFun ((h.toDiffeomorph.symm x).1, h.rescaledTime x) = x.1 := by
   rw [h.toTwoSidedCollar_toFun]
   have happ :
-      ThreeManifold.TwoSidedCollar.realHomeomorphIoo h.radius h.radius_pos
+      VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo h.radius h.radius_pos
           (h.rescaledTime x) = (h.toDiffeomorph.symm x).2 := by
-    exact (ThreeManifold.TwoSidedCollar.realHomeomorphIoo
+    exact (VanKampen.TwoSidedCollarSeparation.TwoSidedCollar.realHomeomorphIoo
       h.radius h.radius_pos).apply_symm_apply _
   rw [happ]
   change (h.toDiffeomorph ((h.toDiffeomorph.symm x).1,
@@ -282,7 +318,7 @@ theorem sideDefiningFunction_pos_iff (x : M) :
     · have hxnotpos : x ∉ h.toTwoSidedCollar.positiveSide := fun hxpos =>
         Set.disjoint_left.mp h.toTwoSidedCollar.disjoint_negativeSide_positiveSide hxneg hxpos
       simp [hxneg, hxnotpos]
-    · have hxcomp : x ∈ h.toTwoSidedCollar.complement := by
+    · have hxcomp : x ∈ ((Set.range e)ᶜ : Set M) := by
         intro hxrange
         have hxneigh : x ∈ h.neighborhood := by
           rcases hxrange with ⟨s, rfl⟩
@@ -300,7 +336,7 @@ theorem sideDefiningFunction_eq_zero_iff (x : M) :
   constructor
   · intro hxzero
     by_contra hxrange
-    have hxcomp : x ∈ h.toTwoSidedCollar.complement := hxrange
+    have hxcomp : x ∈ ((Set.range e)ᶜ : Set M) := hxrange
     rw [h.toTwoSidedCollar.complement_eq_negativeSide_union_positiveSide] at hxcomp
     rcases hxcomp with hxneg | hxpos
     · have := (h.sideDefiningFunction_neg_iff x).mpr hxneg
@@ -599,7 +635,7 @@ theorem neighborhood_union_constantSides :
   · exact Or.inl (Or.inl hxN)
   · have hxrange : x ∉ Set.range e := fun hxzero =>
       hxN (h.zeroSlice_subset_neighborhood hxzero)
-    have hxcomp : x ∈ h.toTwoSidedCollar.complement := hxrange
+    have hxcomp : x ∈ ((Set.range e)ᶜ : Set M) := hxrange
     rw [h.toTwoSidedCollar.complement_eq_negativeSide_union_positiveSide] at hxcomp
     have hxcore : x ∉ h.centralCore := fun hxcore =>
       hxN (h.centralCore_subset_neighborhood hxcore)
@@ -735,7 +771,7 @@ theorem negativeSideSublevel_isBoundaryPoint_iff
       (SublevelSpace h₃.sideDefiningFunction 0) _
       h₃.negativeSideSublevelChartedSpace x ↔
       x.1 ∈ Set.range e := by
-  rw [manifoldSublevelBoundary_iff_mem_levelSet
+  rw [DifferentialGeometry.Topology.Manifold.manifoldSublevelBoundary_iff_mem_levelSet
     J₃ h₃.sideDefiningFunction 0
     h₃.contMDiff_sideDefiningFunction
     h₃.not_isCriticalPointAt_sideDefiningFunction_of_eq_zero]
@@ -835,7 +871,7 @@ theorem positiveSideSublevel_isBoundaryPoint_iff
       (SublevelSpace h₃.oppositeSideDefiningFunction 0) _
       h₃.positiveSideSublevelChartedSpace x ↔
       x.1 ∈ Set.range e := by
-  rw [manifoldSublevelBoundary_iff_mem_levelSet
+  rw [DifferentialGeometry.Topology.Manifold.manifoldSublevelBoundary_iff_mem_levelSet
     J₃ h₃.oppositeSideDefiningFunction 0
     h₃.contMDiff_oppositeSideDefiningFunction
     h₃.not_isCriticalPointAt_oppositeSideDefiningFunction_of_eq_zero]

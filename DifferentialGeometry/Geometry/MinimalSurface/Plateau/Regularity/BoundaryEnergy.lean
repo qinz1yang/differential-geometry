@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryCap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Subsets
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
-import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundaryCap
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Subsets
+
+public section
 
 noncomputable section
 
@@ -25,7 +30,6 @@ private theorem integral_annulus_closedDisk_eq_boundaryLens_sdiff (f : ℂ → �
   apply setIntegral_congr_set
   filter_upwards [hzero] with z hz
   have hne : dist z (-1) ≠ a := hz
-  apply propext
   change ((a ≤ dist z (-1) ∧ dist z (-1) ≤ b) ∧ dist z 0 ≤ 1) ↔
     ((dist z (-1) ≤ b ∧ dist z 0 ≤ 1) ∧ ¬ (dist z (-1) ≤ a ∧ dist z 0 ≤ 1))
   constructor
@@ -96,7 +100,7 @@ theorem exists_uniform_boundary_energy_contraction
   have hScap : S ⊆ boundaryLens (2 * s) := fun z hz => ⟨hz.1.2, hz.2⟩
   have hsub : boundaryLens s ⊆ boundaryLens (2 * s) := by
     intro z hz
-    exact ⟨(closedBall_subset_closedBall (by linarith : s ≤ 2 * s)) hz.1, hz.2⟩
+    exact ⟨(_root_.Metric.closedBall_subset_closedBall (by linarith : s ≤ 2 * s)) hz.1, hz.2⟩
   have hdi : IntegrableOn d (closedBall (0 : ℂ) 1) := integrable_diskMapEnergyDensity g hu
   have hd0 (z : ℂ) : 0 ≤ d z := by
     dsimp only [d, diskMapEnergyDensity]
@@ -343,14 +347,14 @@ theorem exists_uniform_boundary_energy_dyadic_decay
   have huLip (n : ℕ) : ∃ K : ℝ≥0, ∀ x y : closedDisk,
       riemannianEDistOf g (u n x) (u n y) ≤ (K : ℝ≥0∞) * edist x y := (hu n).2
   choose Ku hKu using huLip
-  let v : ℕ → ℝ → C(closedDisk, M) := fun n d => rotatedDiskMap (u n) (ζ d)
+  let v : ℕ → ℝ → C(closedDisk, M) := fun n d => MinimalSurface.Plateau.Energy.rotatedDiskMap (u n) (ζ d)
   let en : ℕ → ℝ → ℂ → ℝ := fun n d => diskMapEnergyDensity g (diskExtension (v n d))
   have hvLip (n : ℕ) (d : ℝ) (x y : closedDisk) :
       riemannianEDistOf g (v n d x) (v n d y) ≤ (Ku n : ℝ≥0∞) * edist x y :=
     riemannian_lipschitz_rotatedDiskMap g (hKu n) (ζ d) x y
   have hvtrace (n : ℕ) (d t : ℝ) :
       v n d (diskBoundary (t : loopCircle)) = γ ((Ψ n d t : ℝ) : loopCircle) :=
-    rotatedDiskMap_trace_lift (u n) γ (ψ n) (htrace n) d t
+    MinimalSurface.Plateau.Energy.rotatedDiskMap_trace_lift (u n) γ (ψ n) (htrace n) d t
   have hvtotal (n : ℕ) (d : ℝ) : riemannianDiskEnergy g (v n d) =
       riemannianDiskEnergy g (u n) :=
     integral_diskMapEnergyDensity_rotatedDiskMap g (u n) (ζ d)
@@ -403,7 +407,7 @@ theorem exists_uniform_boundary_energy_dyadic_decay
       filter_upwards [hsmall] with n hn
       have hsubset : boundaryLens (radius k) ⊆ boundaryLens δ := by
         intro z hz
-        exact ⟨(closedBall_subset_closedBall (hradle k)) hz.1, hz.2⟩
+        exact ⟨(_root_.Metric.closedBall_subset_closedBall (hradle k)) hz.1, hz.2⟩
       have hsmallk : (∫ z in boundaryLens (2 * radius (k + 1)), en n d z) ≤ ε₀ := by
         rw [hradstep]
         exact (setIntegral_mono_set ((hdi n).mono_set inter_subset_right)

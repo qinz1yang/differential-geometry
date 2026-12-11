@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
+module
+
+public import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
+public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+
+public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

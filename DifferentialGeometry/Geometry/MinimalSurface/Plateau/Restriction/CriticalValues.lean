@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.CompactTargetCriticalValues
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,11 +12,7 @@ open Set Metric Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold
 
-/-- Both literal disks used by the proper-restriction seed have locally finite
-critical values away from their SAME induced trace. The original restriction's
-Morrey property is derived from the original disk and metric. No alternative
-filling, new parametrization, or boundary singleton premise is introduced. -/
-theorem IMS03Embeddedness.ConsumerAudit.actual_proper_restriction_pair_critical_values_away_trace
+theorem Embeddedness.proper_restriction_pair_critical_values_away_trace
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
     [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
-import DifferentialGeometry.Topology.VectorField.Transport
+module
+
+public import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
+public import DifferentialGeometry.Topology.VectorField.Transport
+
+public section
 
 set_option autoImplicit false
 open Set Bundle
@@ -11,7 +15,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-private theorem contMDiff_restrict
+theorem contMDiff_restrict
     (U : TopologicalSpace.Opens M) {V : ∀ x : M, TangentSpace I x}
     (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)) U) :
     ContMDiff I I.tangent ∞ (fun x : U => (⟨x, V x.val⟩ : TangentBundle I U)) := by
@@ -22,7 +26,7 @@ private theorem contMDiff_restrict
   apply h.congr_of_eventuallyEq
   exact Filter.Eventually.of_forall fun y => congrArg
     (fun v : TangentSpace I y => (⟨y, v⟩ : TangentBundle I U))
-    (DifferentialGeometry.Manifold.mpullback_openSubtype I U ⟨x⟩ V y).symm
+    (DifferentialGeometry.Topology.VectorField.mpullback_openSubtype I U ⟨x⟩ V y).symm
 
 theorem contMDiff_tangentSection_opens_iff
     (U : TopologicalSpace.Opens M) (W : ∀ x : U, TangentSpace I x) :
@@ -60,11 +64,5 @@ theorem contMDiff_tangentSection_restrict_opens_iff
     have hh := (contMDiff_tangentSection_opens_iff U _).mp hV
     exact ((contMDiffAt_subtype_iff (x := (⟨x, hx⟩ : U))).mp (hh ⟨x, hx⟩)).contMDiffWithinAt
   · exact contMDiff_restrict U
-
-theorem contMDiff_tangentSection_restrict_opens
-    (U : TopologicalSpace.Opens M) {V : ∀ x : M, TangentSpace I x}
-    (hV : ContMDiffOn I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)) U) :
-    ContMDiff I I.tangent ∞ (fun x : U => (⟨x, V x.val⟩ : TangentBundle I U)) :=
-  (contMDiff_tangentSection_restrict_opens_iff U V).mpr hV
 
 end DifferentialGeometry.VectorField

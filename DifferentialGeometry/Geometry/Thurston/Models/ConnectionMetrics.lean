@@ -1,49 +1,25 @@
-import DifferentialGeometry.Geometry.Thurston.Atlas
+module
 
-/-!
-# Connection metrics in coordinates and the fixed Thurston models (GM03, local form)
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Thurston.Atlas
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
-On `ModelCoordinates` with coordinates `(x, y, z)`, a diagonal base coframe `σ = (a dx, b dy)`
-and a connection one-form `α = A dx + B dy` (coefficients depending on `(x, y)` only) give the
-connection metric `a² dx² + b² dy² + (dz + α)²` (`connectionInner`). `BaseCoframe.gaussCurvature`
-is the Gauss curvature of the base and `FibreConnection.HasCurvature α σ c` says `dα = c dA_σ`.
-
-Normal forms per model, with constants `(κ, c)` proved: `flat` (κ = 0), `hyperbolic`
-`e^{-2y} dx² + dy²` (κ = -1), `round R` the stereographic chart of the sphere of radius `R`
-(κ = 1 / R²); `nil = -x dy` over `flat` (c = -1), `universalSL2 = e^{-y} dx` over `hyperbolic`
-(c = 1), `hopf = (x dy - y dx) / (1 + x² + y²)` over `round (1/2)` (c = 2). The coframes are
-literally `coordinateCoframe .hyperbolicProduct`, `.nil`, `.universalSL2`; `flat` with `α = 0`
-is the Euclidean inner product, and `round 1` with `α = 0` is the pullback of
-`unitCylinderMetric` along inverse stereographic projection times the identity
-(`stereoCylinderChart`). Hence a chart in which a metric is literally one of these expressions is
-a model chart: `ConnectionAtlas.hasThurstonAtlas` for the six models of `ConnectionModel`.
-
-S³: `hopfParam (x, y, z) = (e^{iz}, (x + iy) e^{iz}) / √(1 + x² + y²)` maps `ModelCoordinates`
-to the round unit three-sphere, `2π`-periodically in `z` (`hopfParam_periodic`, fibre length
-`2π`), and pulls `sphericalModelMetric` back to the connection metric of `(round (1/2), hopf)`,
-curvature 4 and `c = 2` (`sphericalModelMetric_hopfParam`); `hopfChart a` is its inverse on
-`a - π < z < a + π` (an `arg` branch), giving the model charts for S³.
-
-Scaling: `FibreScaledAtlas g σ α ℓ` (metric `h + ℓ² (dz + α)²`) is `ConnectionAtlas g σ (ℓ • α)`;
-the reflections `y ↦ -y`, `x ↦ -x` flip the sign of `c`; so `h_κ + ℓ² (dz + c α_m)²` is modelled
-on model `m` as soon as `ℓ c = ±1` (`FibreScaledAtlas.hasThurstonAtlas`). A homothety by `λ²`
-is the connection metric of `(λ σ, λ α)` with constants `(κ / λ², c / λ)`
-(`connectionInner_homothety`, `gaussCurvature_smul`, `HasCurvature.homothety`).
-Global realizability of the constants by block parameters is not addressed here.
--/
+@[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
-open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+open DifferentialGeometry.Geometry.Metric.Product
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
-namespace GC.Geometry
-
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+namespace DifferentialGeometry.Geometry
 
 structure BaseCoframe where
   xScale : ℝ → ℝ → ℝ
@@ -67,7 +43,7 @@ def flat : BaseCoframe := ⟨fun _ _ => 1, fun _ _ => 1⟩
 
 def hyperbolic : BaseCoframe := ⟨fun _ y => Real.exp (-y), fun _ _ => 1⟩
 
-def round (R : ℝ) : BaseCoframe :=
+protected def round (R : ℝ) : BaseCoframe :=
   ⟨fun x y => 2 * R / (1 + x ^ 2 + y ^ 2), fun x y => 2 * R / (1 + x ^ 2 + y ^ 2)⟩
 
 instance : SMul ℝ BaseCoframe := ⟨fun l σ => ⟨l • σ.xScale, l • σ.yScale⟩⟩
@@ -97,7 +73,7 @@ theorem gaussCurvature_hyperbolic (x y : ℝ) : hyperbolic.gaussCurvature x y = 
   simp
 
 theorem gaussCurvature_round {R : ℝ} (hR : R ≠ 0) (x y : ℝ) :
-    (round R).gaussCurvature x y = 1 / R ^ 2 := by
+    (BaseCoframe.round R).gaussCurvature x y = 1 / R ^ 2 := by
   have hD (a b : ℝ) : 1 + a ^ 2 + b ^ 2 ≠ 0 := by positivity
   have hs (s t : ℝ) : deriv (fun s' => 2 * R / (1 + s' ^ 2 + t ^ 2)) s =
       -(2 * R * (2 * s)) / (1 + s ^ 2 + t ^ 2) ^ 2 := by
@@ -138,11 +114,10 @@ theorem gaussCurvature_round {R : ℝ} (hR : R ≠ 0) (x y : ℝ) :
         ((hasDerivAt_pow 2 y).const_add (1 + x ^ 2)) (hD x y)
     rw [h.deriv]
     simp
-  simp only [gaussCurvature, round, area, hfs, hft, hx, hy]
+  simp only [gaussCurvature, BaseCoframe.round, area, hfs, hft, hx, hy]
   have := hD x y
   field_simp
   ring
-
 
 theorem gaussCurvature_smul {l : ℝ} (hl : l ≠ 0) (σ : BaseCoframe) (x y : ℝ) :
     (l • σ).gaussCurvature x y = σ.gaussCurvature x y / l ^ 2 := by
@@ -236,7 +211,6 @@ theorem hasCurvature_hopf : hopf.HasCurvature (.round (1 / 2)) 2 := by
   field_simp
   ring
 
-
 theorem HasCurvature.smul {α : FibreConnection} {σ : BaseCoframe} {c : ℝ}
     (h : α.HasCurvature σ c) (l : ℝ) : (l • α).HasCurvature σ (l * c) := by
   intro x y
@@ -299,31 +273,24 @@ theorem inverseStereoAmbient_mem (p : ModelCoordinates) :
   unfold stereoDenom
   ring
 
-private abbrev coordL (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
-private theorem hasFDerivAt_coord (p : ModelCoordinates) (i : Fin 3) :
-    HasFDerivAt (fun q : ModelCoordinates => q i) (coordL i) p :=
-  PiLp.hasFDerivAt_apply 2 p i
-
 private theorem hasFDerivAt_stereoDenom (p : ModelCoordinates) :
-    HasFDerivAt stereoDenom ((2 * p 0) • coordL 0 +
-      (2 * p 1) • coordL 1) p := by
-  have h := (((hasFDerivAt_coord p 0).pow 2).const_add 1).add ((hasFDerivAt_coord p 1).pow 2)
+    HasFDerivAt stereoDenom ((2 * p 0) • Thurston.Models.coord 0 +
+      (2 * p 1) • Thurston.Models.coord 1) p := by
+  have h := (((show HasFDerivAt (fun q : ModelCoordinates => q 0) (Thurston.Models.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).pow 2).const_add 1).add ((show HasFDerivAt (fun q : ModelCoordinates => q 1) (Thurston.Models.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1).pow 2)
   refine h.congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
   simp
 
 private theorem hasFDerivAt_stereoDenom_inv (p : ModelCoordinates) :
     HasFDerivAt (fun q => (stereoDenom q)⁻¹)
-      ((-(stereoDenom p ^ 2)⁻¹) • ((2 * p 0) • coordL 0 +
-        (2 * p 1) • coordL 1)) p := by
+      ((-(stereoDenom p ^ 2)⁻¹) • ((2 * p 0) • Thurston.Models.coord 0 +
+        (2 * p 1) • Thurston.Models.coord 1)) p := by
   have h := (hasFDerivAt_inv (stereoDenom_pos p).ne').comp p (hasFDerivAt_stereoDenom p)
   refine h.congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
   simp
   ring
 
 theorem contDiff_inverseStereoAmbient : ContDiff ℝ ∞ inverseStereoAmbient := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coordL j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (Thurston.Models.coord j).contDiff
   have hD : ContDiff ℝ ∞ stereoDenom := by unfold stereoDenom; fun_prop
   have hne : ∀ q, stereoDenom q ≠ 0 := fun q => (stereoDenom_pos q).ne'
   refine contDiff_euclidean.2 fun i => ?_
@@ -342,54 +309,44 @@ theorem fderiv_inverseStereoAmbient_apply (p v : ModelCoordinates) :
         (2 * v 1 * stereoDenom p - 2 * p 1 * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
           stereoDenom p ^ 2,
         2 * (2 * p 0 * v 0 + 2 * p 1 * v 1) / stereoDenom p ^ 2] := by
-  have hψ := contDiff_inverseStereoAmbient
   have hcomp (i : Fin 3) : (fderiv ℝ inverseStereoAmbient p v) i =
       fderiv ℝ (fun q => inverseStereoAmbient q i) p v := by
     have h := ((PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) i).hasFDerivAt.comp p
-      ((hψ.differentiable (by decide)) p).hasFDerivAt).fderiv
-    rw [show (fun q => inverseStereoAmbient q i) =
-      (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) i) ∘ inverseStereoAmbient from rfl, h]
-    rfl
+      ((contDiff_inverseStereoAmbient.differentiable (by decide)) p).hasFDerivAt).fderiv
+    exact (congrArg (fun f : ModelCoordinates →L[ℝ] ℝ => f v) h).symm
   have hinv := hasFDerivAt_stereoDenom_inv p
-  have hpos := (stereoDenom_pos p).ne'
-  have e0 : (fderiv ℝ inverseStereoAmbient p v) 0 =
-      (2 * v 0 * stereoDenom p - 2 * p 0 * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
-        stereoDenom p ^ 2 := by
-    have h : HasFDerivAt (fun q => 2 * q 0 * (stereoDenom q)⁻¹) _ p :=
-      ((hasFDerivAt_coord p 0).const_mul 2).mul hinv
-    have hf : (fun q => inverseStereoAmbient q 0) = fun q => 2 * q 0 * (stereoDenom q)⁻¹ := by
-      funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
-    rw [hcomp, hf, h.fderiv]
-    simp
-    field_simp
+  have hInv : (stereoDenom p)⁻¹ = stereoDenom p * (stereoDenom p ^ 2)⁻¹ := by
+    rw [← inv_pow, pow_two, ← mul_assoc, mul_inv_cancel₀ (stereoDenom_pos p).ne', one_mul]
+  have hcoord (i : Fin 3) :
+      fderiv ℝ (fun q : ModelCoordinates => 2 * q i / stereoDenom q) p v =
+        (2 * v i * stereoDenom p - 2 * p i * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
+          stereoDenom p ^ 2 := by
+    have h : HasFDerivAt (fun q => 2 * q i * (stereoDenom q)⁻¹) _ p :=
+      ((show HasFDerivAt (fun q : ModelCoordinates => q i) (Thurston.Models.coord i) p from PiLp.hasFDerivAt_apply 2 p i).const_mul 2).mul hinv
+    simp only [div_eq_mul_inv]
+    rw [h.fderiv]
+    change 2 * p i * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
+      (stereoDenom p)⁻¹ * (2 * v i) = _
+    rw [hInv]
     ring
-  have e1 : (fderiv ℝ inverseStereoAmbient p v) 1 =
-      (2 * v 1 * stereoDenom p - 2 * p 1 * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
-        stereoDenom p ^ 2 := by
-    have h : HasFDerivAt (fun q => 2 * q 1 * (stereoDenom q)⁻¹) _ p :=
-      ((hasFDerivAt_coord p 1).const_mul 2).mul hinv
-    have hf : (fun q => inverseStereoAmbient q 1) = fun q => 2 * q 1 * (stereoDenom q)⁻¹ := by
-      funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
-    rw [hcomp, hf, h.fderiv]
-    simp
-    field_simp
-    ring
-  have e2 : (fderiv ℝ inverseStereoAmbient p v) 2 =
-      2 * (2 * p 0 * v 0 + 2 * p 1 * v 1) / stereoDenom p ^ 2 := by
-    have h : HasFDerivAt (fun q => (q 0 ^ 2 + q 1 ^ 2 - 1) * (stereoDenom q)⁻¹) _ p :=
-      ((((hasFDerivAt_coord p 0).pow 2).add ((hasFDerivAt_coord p 1).pow 2)).sub_const
-        1).mul hinv
-    have hf : (fun q => inverseStereoAmbient q 2) =
-        fun q => (q 0 ^ 2 + q 1 ^ 2 - 1) * (stereoDenom q)⁻¹ := by
-      funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
-    rw [hcomp, hf, h.fderiv]
-    simp
-    field_simp
-    unfold stereoDenom
-    ring
+  have hthird : (fun q : ModelCoordinates => inverseStereoAmbient q 2) =
+      fun q => 1 - 2 * (stereoDenom q)⁻¹ := by
+    funext q
+    change (q 0 ^ 2 + q 1 ^ 2 - 1) / stereoDenom q = _
+    rw [show q 0 ^ 2 + q 1 ^ 2 - 1 = stereoDenom q - 2 by unfold stereoDenom; ring,
+      sub_div, div_self (stereoDenom_pos q).ne', div_eq_mul_inv]
   ext i
   fin_cases i
-  exacts [e0, e1, e2]
+  · rw [hcomp]
+    exact hcoord 0
+  · rw [hcomp]
+    exact hcoord 1
+  · change (fderiv ℝ inverseStereoAmbient p v) 2 =
+      2 * (2 * p 0 * v 0 + 2 * p 1 * v 1) / stereoDenom p ^ 2
+    rw [hcomp, hthird, ((hinv.const_mul 2).const_sub 1).fderiv]
+    change -(2 * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1))) = _
+    rw [div_eq_mul_inv]
+    ring
 
 def inverseStereo (p : ModelCoordinates) : SpatialNeckSphere :=
   ⟨inverseStereoAmbient p, inverseStereoAmbient_mem p⟩
@@ -431,17 +388,11 @@ theorem roundMetric_inverseStereo (p v w : ModelCoordinates) :
   unfold stereoDenom
   ring
 
-theorem unitCylinderMetric_inner_apply (y : SpatialNeckCylinder)
-    (V W : TangentSpace SpatialNeckCylinderModel y) :
-    unitCylinderMetric.inner y V W =
-      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y.1 V.1 W.1 + V.2 * W.2 :=
-  rfl
-
 def cylinderParam (p : ModelCoordinates) : SpatialNeckCylinder := (inverseStereo p, p 2)
 
 theorem contMDiff_cylinderParam :
     ContMDiff (𝓡 3) SpatialNeckCylinderModel ∞ cylinderParam :=
-  contMDiff_inverseStereo.prodMk (coordL 2).contDiff.contMDiff
+  contMDiff_inverseStereo.prodMk (Thurston.Models.coord 2).contDiff.contMDiff
 
 theorem unitCylinderMetric_cylinderParam (p v w : ModelCoordinates) :
     unitCylinderMetric.inner (cylinderParam p)
@@ -451,7 +402,7 @@ theorem unitCylinderMetric_cylinderParam (p v w : ModelCoordinates) :
   have hd : MDifferentiableAt (𝓡 3) (𝓡 2) inverseStereo p :=
     contMDiff_inverseStereo.contMDiffAt.mdifferentiableAt (by decide)
   have h2 : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) (fun q : ModelCoordinates => q 2) p :=
-    ((coordL 2).contDiff (n := ∞)).contMDiff.contMDiffAt.mdifferentiableAt (by decide)
+    ((Thurston.Models.coord 2).contDiff (n := ∞)).contMDiff.contMDiffAt.mdifferentiableAt (by decide)
   have hprod : mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p =
       (mfderiv (𝓡 3) (𝓡 2) inverseStereo p).prod
         (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun q : ModelCoordinates => q 2) p) :=
@@ -459,7 +410,7 @@ theorem unitCylinderMetric_cylinderParam (p v w : ModelCoordinates) :
   have hlin (u : ModelCoordinates) :
       mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun q : ModelCoordinates => q 2) p u = u 2 := by
     rw [mfderiv_eq_fderiv]
-    exact congrArg (fun L : ModelCoordinates →L[ℝ] ℝ => L u) (coordL 2).fderiv
+    exact congrArg (fun L : ModelCoordinates →L[ℝ] ℝ => L u) (Thurston.Models.coord 2).fderiv
   have h1 (u : ModelCoordinates) :
       (mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p u).1 =
         mfderiv (𝓡 3) (𝓡 2) inverseStereo p u := by
@@ -467,7 +418,19 @@ theorem unitCylinderMetric_cylinderParam (p v w : ModelCoordinates) :
   have h2' (u : ModelCoordinates) :
       (mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p u).2 = u 2 := by
     rw [hprod]; exact hlin u
-  rw [unitCylinderMetric_inner_apply, h1, h1, h2', h2']
+  let V' : EuclideanSpace ℝ (Fin 2) × ℝ :=
+    mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p v
+  let W' : EuclideanSpace ℝ (Fin 2) × ℝ :=
+    mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p w
+  have hmain := unitCylinderMetric_inner (cylinderParam p).1 (cylinderParam p).2
+    V'.1 W'.1 V'.2 W'.2
+  change unitCylinderMetric.inner ((cylinderParam p).1, (cylinderParam p).2)
+    (V'.1, V'.2) (W'.1, W'.2) =
+    (2 / stereoDenom p) ^ 2 * (v 0 * w 0 + v 1 * w 1) + v 2 * w 2
+  rw [hmain]
+  rw [show V'.1 = mfderiv (𝓡 3) (𝓡 2) inverseStereo p v from h1 v,
+    show W'.1 = mfderiv (𝓡 3) (𝓡 2) inverseStereo p w from h1 w,
+    show V'.2 = v 2 from h2' v, show W'.2 = w 2 from h2' w]
   exact congrArg (· + v 2 * w 2) (roundMetric_inverseStereo p v w)
 
 def stereoProjAmbient (u : EuclideanSpace ℝ (Fin 3)) (t : ℝ) : ModelCoordinates :=
@@ -524,7 +487,7 @@ theorem contMDiffOn_stereoProj :
   have hG : ContDiffAt ℝ ∞ (fun z : EuclideanSpace ℝ (Fin 3) × ℝ => stereoProjAmbient z.1 z.2)
       ((y.1 : EuclideanSpace ℝ (Fin 3)), y.2) := by
     have hc (j : Fin 3) : ContDiff ℝ ∞ (fun z : EuclideanSpace ℝ (Fin 3) × ℝ => z.1 j) :=
-      (coordL j).contDiff.comp contDiff_fst
+      (Thurston.Models.coord j).contDiff.comp contDiff_fst
     have hne : (1 : ℝ) - (y.1 : EuclideanSpace ℝ (Fin 3)) 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hy)
     refine contDiffAt_euclidean.2 fun i => ?_
     fin_cases i
@@ -552,7 +515,6 @@ def stereoCylinderChart :
   open_target := isOpen_univ
   contMDiffOn_toFun := contMDiffOn_stereoProj
   contMDiffOn_invFun := contMDiff_cylinderParam.contMDiffOn
-
 
 theorem connectionInner_round_zero (R : ℝ) (p v w : ModelCoordinates) :
     connectionInner (.round R) 0 p v w =
@@ -587,7 +549,6 @@ theorem stereoCylinderChart_inner (y : SpatialNeckCylinder) (hy : y ∈ stereoCy
   rw [h]
   exact (connectionInner_round_zero 1 _ _ _).trans (by rw [mul_one])
 
-
 def hopfFrame (p : ModelCoordinates) : EuclideanSpace ℝ (Fin 4) :=
   !₂[Real.cos (p 2), Real.sin (p 2), p 0 * Real.cos (p 2) - p 1 * Real.sin (p 2),
     p 0 * Real.sin (p 2) + p 1 * Real.cos (p 2)]
@@ -611,7 +572,7 @@ theorem hopfAmbient_mem (p : ModelCoordinates) :
   nlinarith [norm_nonneg (hopfAmbient p)]
 
 theorem contDiff_hopfFrame : ContDiff ℝ ∞ hopfFrame := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coordL j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (Thurston.Models.coord j).contDiff
   refine contDiff_euclidean.2 fun i => ?_
   fin_cases i
   · change ContDiff ℝ ∞ (fun q : ModelCoordinates => Real.cos (q 2))
@@ -628,7 +589,7 @@ theorem contDiff_hopfFrame : ContDiff ℝ ∞ hopfFrame := by
 theorem contDiff_hopfAmbient : ContDiff ℝ ∞ hopfAmbient := by
   have hD : ContDiff ℝ ∞ stereoDenom := by
     have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) :=
-      (coordL j).contDiff
+      (Thurston.Models.coord j).contDiff
     unfold stereoDenom; fun_prop
   have hs : ContDiff ℝ ∞ (fun q => Real.sqrt (stereoDenom q)) :=
     hD.sqrt fun q => (stereoDenom_pos q).ne'
@@ -648,12 +609,12 @@ theorem fderiv_hopfFrame_apply (p v : ModelCoordinates) :
     rw [show (fun q => hopfFrame q i) =
       (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 4 => ℝ) i) ∘ hopfFrame from rfl, h]
     rfl
-  have hx := hasFDerivAt_coord p 0
-  have hy := hasFDerivAt_coord p 1
+  have hx := show HasFDerivAt (fun q : ModelCoordinates => q 0) (Thurston.Models.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0
+  have hy := show HasFDerivAt (fun q : ModelCoordinates => q 1) (Thurston.Models.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1
   have hc : HasFDerivAt (fun q : ModelCoordinates => Real.cos (q 2)) _ p :=
-    (hasFDerivAt_coord p 2).cos
+    (show HasFDerivAt (fun q : ModelCoordinates => q 2) (Thurston.Models.coord 2) p from PiLp.hasFDerivAt_apply 2 p 2).cos
   have hs : HasFDerivAt (fun q : ModelCoordinates => Real.sin (q 2)) _ p :=
-    (hasFDerivAt_coord p 2).sin
+    (show HasFDerivAt (fun q : ModelCoordinates => q 2) (Thurston.Models.coord 2) p from PiLp.hasFDerivAt_apply 2 p 2).sin
   have e0 : (fderiv ℝ hopfFrame p v) 0 = -Real.sin (p 2) * v 2 := by
     rw [hcomp]
     change fderiv ℝ (fun q : ModelCoordinates => Real.cos (q 2)) p v = _
@@ -789,7 +750,6 @@ theorem hopfParam_periodic (p q : ModelCoordinates) (h0 : q 0 = p 0) (h1 : q 1 =
   simp only [hopfParam, hopfAmbient, hopfFrame, stereoDenom, h0, h1, h2, Real.cos_add_two_pi,
     Real.sin_add_two_pi]
 
-
 def hopfAngleCoord (a : ℝ) (u : EuclideanSpace ℝ (Fin 4)) : ℂ :=
   ((u 0 * Real.cos a + u 1 * Real.sin a : ℝ) : ℂ) +
     ((u 1 * Real.cos a - u 0 * Real.sin a : ℝ) : ℂ) * Complex.I
@@ -817,15 +777,6 @@ theorem normSq_hopfAngleCoord (a : ℝ) (u : EuclideanSpace ℝ (Fin 4)) :
   rw [Complex.normSq_apply, hopfAngleCoord_re, hopfAngleCoord_im]
   linear_combination (u 0 ^ 2 + u 1 ^ 2) * Real.sin_sq_add_cos_sq a
 
-theorem contDiffAt_arg {z : ℂ} (hz : z ∈ Complex.slitPlane) :
-    ContDiffAt ℝ ∞ Complex.arg z := by
-  have hlog := (Complex.contDiffAt_log hz (n := ∞)).restrict_scalars ℝ
-  have h := Complex.imCLM.contDiff.contDiffAt.comp z hlog
-  have hfun : (Complex.imCLM ∘ Complex.log) = Complex.arg := by
-    funext w
-    exact Complex.log_im w
-  rwa [hfun] at h
-
 def hopfChartAmbient (a : ℝ) (u : EuclideanSpace ℝ (Fin 4)) : ModelCoordinates :=
   !₂[(u 2 * u 0 + u 3 * u 1) / (u 0 ^ 2 + u 1 ^ 2),
     (u 3 * u 0 - u 2 * u 1) / (u 0 ^ 2 + u 1 ^ 2), a + Complex.arg (hopfAngleCoord a u)]
@@ -851,7 +802,8 @@ theorem contDiffAt_hopfChartAmbient (a : ℝ) {u : EuclideanSpace ℝ (Fin 4)}
   · change ContDiffAt ℝ ∞ (fun u : EuclideanSpace ℝ (Fin 4) =>
       a + Complex.arg (hopfAngleCoord a u)) u
     exact contDiffAt_const.add
-      ((contDiffAt_arg hu).comp u (contDiff_hopfAngleCoord a).contDiffAt)
+      ((DifferentialGeometry.Topology.contDiffAt_arg_of_mem_slitPlane hu).comp u
+        (contDiff_hopfAngleCoord a).contDiffAt)
 
 theorem hopfAngleCoord_hopfAmbient (a : ℝ) (q : ModelCoordinates) :
     hopfAngleCoord a (hopfAmbient q) = ((Real.sqrt (stereoDenom q))⁻¹ : ℝ) *
@@ -1063,30 +1015,6 @@ def ConnectionAtlas (g : SmoothRiemannianMetric I M) (σ : BaseCoframe) (α : Fi
     Prop :=
   CoordinateInnerAtlas g (connectionInner σ α)
 
-theorem inner_trans_of_inner {F G K₁ K₂ N P : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
-    [TopologicalSpace K₁] [TopologicalSpace K₂] {J : ModelWithCorners ℝ F K₁}
-    {L : ModelWithCorners ℝ G K₂} [TopologicalSpace N] [ChartedSpace K₁ N]
-    [TopologicalSpace P] [ChartedSpace K₂ P] (g : SmoothRiemannianMetric I M)
-    (e : PartialDiffeomorph J I N M ∞) (Θ : PartialDiffeomorph L J P N ∞)
-    (q : N → F → F → ℝ) (r : P → G → G → ℝ)
-    (he : ∀ y ∈ e.source, ∀ v w : TangentSpace J y,
-      g.inner (e y) (mfderiv J I e y v) (mfderiv J I e y w) = q y v w)
-    (hΘ : ∀ y ∈ Θ.source, ∀ v w : TangentSpace L y,
-      q (Θ y) (mfderiv L J Θ y v) (mfderiv L J Θ y w) = r y v w)
-    (y : P) (hy : y ∈ (Θ.trans e).source) (v w : TangentSpace L y) :
-    g.inner ((Θ.trans e) y) (mfderiv L I (Θ.trans e) y v) (mfderiv L I (Θ.trans e) y w) =
-      r y v w := by
-  have hyΘ : y ∈ Θ.source := hy.1
-  have hye : Θ y ∈ e.source := hy.2
-  have hΘd : MDifferentiableAt L J Θ y := Θ.mdifferentiableAt (by decide) hyΘ
-  have hed : MDifferentiableAt J I e (Θ y) := e.mdifferentiableAt (by decide) hye
-  have hcomp (u : TangentSpace L y) :
-      mfderiv L I (Θ.trans e) y u = mfderiv J I e (Θ y) (mfderiv L J Θ y u) :=
-    mfderiv_comp_apply y hed hΘd u
-  rw [hcomp, hcomp]
-  exact (he (Θ y) hye _ _).trans (hΘ y hyΘ v w)
-
 theorem CoordinateInnerAtlas.of_linearEquiv {g : SmoothRiemannianMetric I M}
     {q r : ModelCoordinates → ModelCoordinates → ModelCoordinates → ℝ}
     (L : ModelCoordinates ≃L[ℝ] ModelCoordinates)
@@ -1112,8 +1040,11 @@ theorem ConnectionAtlas.coordinateModelAtlas {g : SmoothRiemannianMetric I M}
 theorem ConnectionAtlas.modelAtlas_euclidean {g : SmoothRiemannianMetric I M}
     (h : ConnectionAtlas g .flat 0) : ModelAtlas g euclideanModelMetric := by
   intro x
-  obtain ⟨e, hx, he⟩ := h x
-  exact ⟨e, hx, fun p hp v w => (he p hp v w).trans (connectionInner_euclidean p v w)⟩
+  exact (CoordinateInnerAtlas.of_linearEquiv (g := g)
+    (q := connectionInner .flat 0)
+    (r := fun p v w => euclideanModelMetric.inner p v w)
+    (ContinuousLinearEquiv.refl ℝ ModelCoordinates)
+    (fun p v w => connectionInner_euclidean p v w) h) x
 
 theorem ConnectionAtlas.modelAtlas_sphericalProduct {g : SmoothRiemannianMetric I M}
     (h : ConnectionAtlas g (.round 1) 0) : ModelAtlas g sphericalProductModelMetric := by
@@ -1226,10 +1157,8 @@ theorem connectionInner_reflect (m : ConnectionModel) :
       connectionInner m.base ((-1 : ℝ) • m.form) (L p) (L v) (L w) =
         connectionInner m.base m.form p v w := by
   cases m
-  all_goals first
-    | exact ⟨ContinuousLinearEquiv.refl ℝ _, fun p v w => by
-        simp only [ConnectionModel.form, FibreConnection.smul_zero']; rfl⟩
-    | skip
+  all_goals try exact ⟨ContinuousLinearEquiv.refl ℝ _, fun p v w => by
+      simp only [ConnectionModel.form, FibreConnection.smul_zero']; rfl⟩
   · refine ⟨diagonalEquiv 1 (-1) 1 one_ne_zero (by norm_num) one_ne_zero, fun p v w => ?_⟩
     simp [connectionInner, connectionCoframe, ConnectionModel.base, ConnectionModel.form,
       BaseCoframe.flat, FibreConnection.nil, Fin.sum_univ_three]
@@ -1294,4 +1223,4 @@ theorem connectionInner_homothety (σ : BaseCoframe) (α : FibreConnection) {l :
   simp [connectionInner, connectionCoframe, Fin.sum_univ_three]
   ring
 
-end GC.Geometry
+end DifferentialGeometry.Geometry

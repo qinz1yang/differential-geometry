@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
 
-noncomputable section
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+public section
+
+section
 
 open Set Function
 open scoped ContDiff
@@ -17,7 +21,6 @@ namespace DifferentialGeometry.Analysis
 variable {K E F : Type*} [TopologicalSpace K]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-
 
 theorem continuous_deriv_family_comp {f : K × ℝ → E} {g : E → F} {U : Set E}
     (hU : IsOpen U) (hg : ContDiffOn ℝ 1 g U)
@@ -31,8 +34,6 @@ theorem continuous_deriv_family_comp {f : K × ℝ → E} {g : E → F} {U : Set
       one_ne_zero |>.hasFDerivAt.comp_hasDerivAt p.2 (hf p.1 p.2).hasDerivAt).deriv
   simp_rw [heq]
   exact ((hg.continuousOn_fderiv_of_isOpen hU le_rfl).comp_continuous hc hmap).clm_apply hd
-
-
 
 theorem continuous_iteratedDeriv_family_comp {f : K × ℝ → E} {g : E → F} {U : Set E}
     (hU : IsOpen U) (hg : ContDiffOn ℝ ∞ g U)
@@ -131,7 +132,6 @@ end DifferentialGeometry.Analysis
 
 section
 
-
 namespace DifferentialGeometry.Analysis
 
 theorem continuousOn_iteratedFDerivWithin_prod
@@ -162,7 +162,6 @@ end DifferentialGeometry.Analysis
 end
 
 namespace DifferentialGeometry.Analysis
-
 
 theorem continuousOn_iteratedFDerivWithin_comp_graph
     {P F : Type*} [TopologicalSpace P] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -197,7 +196,7 @@ theorem continuousOn_iteratedFDerivWithin_comp_graph
 end DifferentialGeometry.Analysis
 end
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology ContDiff Pointwise
@@ -288,7 +287,7 @@ theorem eventually_uniform_iteratedFDerivWithin_prod_slice
 end DifferentialGeometry.Analysis
 end
 
-noncomputable section
+section
 open Set Filter
 open scoped ContDiff Topology Pointwise
 namespace DifferentialGeometry.Analysis
@@ -336,17 +335,54 @@ private theorem iteratedFDerivWithin_spatial_Icc
   simpa only [Function.comp_def, ContinuousLinearMap.inr_apply, Prod.mk_add_mk,
     zero_add, add_zero] using hcomp
 
+private theorem continuousOn_iteratedFDeriv_spatial_Icc_aux
+    {f : ℝ × E → F} {a b : ℝ} {V : Set E} {n : ℕ∞ω}
+    (hV : IsOpen V) (hf : ContDiffOn ℝ n f (Icc a b ×ˢ V))
+    (m : ℕ) (hm : m ≤ n) :
+    ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ m (fun y => f (q.1, y)) q.2)
+      (Icc a b ×ˢ V) := by
+  rcases lt_trichotomy a b with hab | hab | hab
+  · have hfull := hf.continuousOn_iteratedFDerivWithin hm
+      ((uniqueDiffOn_Icc hab).prod hV.uniqueDiffOn)
+    have hh := (ContinuousMultilinearMap.compContinuousLinearMapL
+      (fun _ : Fin m => ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn hfull
+    exact hh.congr fun q hq => iteratedFDerivWithin_spatial_Icc hab hV hf hq.1 hq.2 m hm
+  · subst hab
+    have hslice : ContDiffOn ℝ n (fun y : E => f (a, y)) V :=
+      hf.comp (contDiff_prodMk_right (a : ℝ)).contDiffOn
+        (fun y hy => by simp only [mem_prod, mem_Icc]; exact ⟨⟨le_rfl, le_rfl⟩, hy⟩)
+    have hcts : ContinuousOn
+        (fun q : ℝ × E => iteratedFDerivWithin ℝ m (fun y => f (a, y)) V q.2)
+        (Icc a a ×ˢ V) :=
+      (hslice.continuousOn_iteratedFDerivWithin hm hV.uniqueDiffOn).comp continuousOn_snd
+        (fun q hq => hq.2)
+    refine hcts.congr ?_
+    rintro ⟨t, y⟩ hq
+    have ht : t = a := by simpa using hq.1
+    subst ht
+    exact (iteratedFDerivWithin_of_isOpen m hV hq.2).symm
+  · have hempty : Icc a b = ∅ := Icc_eq_empty (not_le.mpr hab)
+    rw [hempty, empty_prod]
+    exact continuousOn_empty _
+
+
+namespace Calculus.IteratedDerivative
+
+theorem continuousOn_iteratedFDeriv_spatial_Icc
+    {f : ℝ × E → F} {a b : ℝ} {V : Set E}
+    (hV : IsOpen V) (hf : ContDiffOn ℝ ∞ f (Icc a b ×ˢ V)) (m : ℕ) :
+    ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ m (fun y => f (q.1, y)) q.2)
+      (Icc a b ×ˢ V) :=
+  continuousOn_iteratedFDeriv_spatial_Icc_aux hV hf m (by exact_mod_cast le_top)
+
+end Calculus.IteratedDerivative
+
 theorem continuousOn_iteratedFDeriv_spatial_Icc
     {f : ℝ × E → F} {a b : ℝ} {V : Set E} {n : ℕ∞ω}
     (hab : a < b) (hV : IsOpen V) (hf : ContDiffOn ℝ n f (Icc a b ×ˢ V))
     (m : ℕ) (hm : m ≤ n) :
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ m (fun y => f (q.1, y)) q.2)
-      (Icc a b ×ˢ V) := by
-  have hfull := hf.continuousOn_iteratedFDerivWithin hm
-    ((uniqueDiffOn_Icc hab).prod hV.uniqueDiffOn)
-  have hh := (ContinuousMultilinearMap.compContinuousLinearMapL
-    (fun _ : Fin m => ContinuousLinearMap.inr ℝ ℝ E)).continuous.comp_continuousOn hfull
-  exact hh.congr fun q hq => iteratedFDerivWithin_spatial_Icc hab hV hf hq.1 hq.2 m hm
-
+      (Icc a b ×ˢ V) :=
+  (fun _ => continuousOn_iteratedFDeriv_spatial_Icc_aux hV hf m hm) hab
 
 end DifferentialGeometry.Analysis
